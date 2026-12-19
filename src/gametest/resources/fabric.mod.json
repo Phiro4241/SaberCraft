@@ -57,10 +57,14 @@
 			"com.phiro.sabercraft.gametest.Phase31GameTest",
 			"com.phiro.sabercraft.gametest.Phase32GameTest",
 			"com.phiro.sabercraft.gametest.Phase33GameTest",
-			"com.phiro.sabercraft.gametest.MediaGameTest"
+			"com.phiro.sabercraft.gametest.MediaGameTest",
+			"com.phiro.sabercraft.gametest.VideoGameTest"
 		]
 	},
 	"depends": {
 		"sabercraft": "*"
-	}
+	},
+	"mixins": [
+		"sabercraft-video.mixins.json"
+	]
 }

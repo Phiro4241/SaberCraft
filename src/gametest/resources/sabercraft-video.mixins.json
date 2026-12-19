@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.phiro.sabercraft.gametest.video.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CameraVideoMixin",
+    "FilmCameraVideoMixin",
+    "GuiVideoMixin",
+    "MinecraftVideoMixin",
+    "SoundEngineAccessor",
+    "SoundEngineVideoMixin",
+    "SoundManagerAccessor",
+    "TimerVideoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
