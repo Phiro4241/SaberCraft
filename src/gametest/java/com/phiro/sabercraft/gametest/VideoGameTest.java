@@ -123,6 +123,8 @@ public class VideoGameTest implements FabricClientGameTest {
 			try {
 				this.scene("probe", this::probe);
 				this.scene("ignite", this::ignite);
+				this.scene("hook", this::hook);
+				this.scene("hook2", this::hook2);
 				this.scene("colors", this::colors);
 				this.scene("combat", this::combat);
 				this.scene("force", this::force);
@@ -145,6 +147,18 @@ public class VideoGameTest implements FabricClientGameTest {
 				this.scene("takedown2", this::storyTakedown2);
 				this.scene("cell2", this::storyCell2);
 				this.scene("duel2", this::storyDuel2);
+				this.scene("duel3", this::storyDuel3);
+				this.scene("vent3", this::storyVent3);
+				this.scene("duel4", this::storyDuel4);
+				this.scene("duel5", this::storyDuel5);
+				this.scene("takedown3", () -> {
+					this.bright();
+					this.storyTakedown2();
+				});
+				this.scene("saber2", () -> {
+					this.bright();
+					this.storySaber();
+				});
 				this.scene("sneak3", this::storySneak3);
 				this.scene("vent2", () -> {
 					this.bright();
@@ -257,6 +271,158 @@ public class VideoGameTest implements FabricClientGameTest {
 		this.igniteOne(Outfit.OBI_WAN, "kenobi", "blue", "tatooine", 12600, "ignite_blue");
 		this.igniteOne(Outfit.LUKE, "skywalker", "green", "endor", 13200, "ignite_green");
 		this.igniteOne(Outfit.AHSOKA, "tano", "white", "naboo", 13400, "ignite_white");
+	}
+
+	/** The short's first image: an ignition close to the lens, then strikes at it (several looks to choose from). */
+	void hook() {
+		this.hookOne(Outfit.VADER, "dark_lord", "red", "mustafar", 12750, false, "hook_red");
+		this.hookOne(Outfit.VADER, "dark_lord", "red", "mustafar", 13400, true, "hook_rednv");
+		this.hookOne(Outfit.OBI_WAN, "kenobi", "blue", "tatooine", 12600, false, "hook_blue");
+		this.hookOne(Outfit.LUKE, "skywalker", "green", "endor", 12750, false, "hook_green");
+	}
+
+	/** The first image again, staged: Vader on Mustafar's black rock between pools of lava (their glow lights him). */
+	void hook2() {
+		this.clearing(12);
+		this.server.runCommand("execute as @p at @s run fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 minecraft:blackstone");
+		this.server.runCommand("execute as @p at @s run fill ~-12 ~-2 ~-12 ~12 ~-2 ~12 minecraft:blackstone");
+		int[][] pools = {{-3, -5, -2, -4}, {3, -6, 5, -5}, {-6, -1, -5, 1}, {4, 1, 5, 3}, {-2, 4, 0, 5}, {2, -3, 2, -3}, {-5, -8, -3, -8}, {6, -9, 8, -8}, {-9, -5, -8, -3}, {0, -10, 1, -9}};
+
+		for (int[] pool : pools) {
+			this.server.runCommand(String.format(Locale.ROOT, "execute as @p at @s run fill ~%d ~-1 ~%d ~%d ~-1 ~%d minecraft:lava", pool[0], pool[1], pool[2], pool[3]));
+		}
+
+		int[][] embers = {{-1, -3}, {1, -6}, {4, -2}, {-4, 2}, {-7, -6}, {7, -4}, {2, 2}, {-2, -8}, {5, -11}, {-6, 4}};
+
+		for (int[] ember : embers) {
+			this.server.runCommand(String.format(Locale.ROOT, "execute as @p at @s run setblock ~%d ~-1 ~%d minecraft:magma_block", ember[0], ember[1]));
+		}
+
+		this.context.runOnClient(client -> {
+			OutfitClient.choose(Outfit.VADER.id().toString());
+			ImmersionConfig.get().planet = "mustafar";
+		});
+		this.server.runCommand("gamemode survival @a");
+		this.server.runCommand("effect give @a minecraft:fire_resistance infinite 0 true");
+		this.server.runCommand("item replace entity @a hotbar.0 with " + saber("dark_lord", "red"));
+		this.select(1);
+		this.server.runCommand("time set 12900");
+		this.context.getInput().lookAt(180.0F, 0.0F);
+		this.hud(true);
+		this.waitSky();
+		this.context.waitTicks(40);
+		Vec3 at = this.on(s -> this.me(s).position());
+		// from (start, end), at (start, end), roll (start, end), field of view; the push-in takes 1.2 s
+		double[][] looks = {
+				{0.35, 0.30, -2.05, 0.30, 0.38, -1.75, 0.22, 1.45, 0.0, 0.25, 1.55, 0.0, -6.0, -3.0, 84.0},
+				{1.10, 2.60, -0.55, 1.02, 2.50, -0.50, 0.05, 1.40, 0.0, 0.05, 1.45, 0.0, 0.0, 0.0, 84.0},
+				{0.95, 1.30, -3.10, 0.80, 1.30, -2.60, 0.28, 1.35, 0.0, 0.30, 1.38, 0.0, -12.0, -7.0, 64.0},
+				{0.90, 0.45, -5.60, 0.80, 0.50, -5.00, 0.25, 1.25, 0.0, 0.25, 1.30, 0.0, 0.0, 0.0, 58.0},
+				{-0.90, 0.60, -2.30, -0.70, 0.70, -2.00, 0.30, 1.50, 0.0, 0.32, 1.58, 0.0, 9.0, 5.0, 80.0},
+				{0.25, 1.45, -3.60, 0.25, 1.40, -2.90, 0.25, 1.30, 0.0, 0.25, 1.32, 0.0, 0.0, 0.0, 62.0},
+		};
+
+		for (int i = 0; i < looks.length; i++) {
+			double[] l = looks[i];
+			this.camera((t, p) -> {
+				double k = ease(Mth.clamp((t - 0.2) / 1.2, 0.0, 1.0));
+				Vec3 from = at.add(Mth.lerp(k, l[0], l[3]), Mth.lerp(k, l[1], l[4]), Mth.lerp(k, l[2], l[5]));
+				Vec3 to = at.add(Mth.lerp(k, l[6], l[9]), Mth.lerp(k, l[7], l[10]), Mth.lerp(k, l[8], l[11]));
+				return look(from, to, (float) Mth.lerp(k, l[12], l[13]), (float) l[14]);
+			});
+			this.record("hook2_" + (char) ('a' + i), () -> {
+				this.context.waitTicks(4);
+				this.select(0);
+				this.context.waitTicks(17);
+
+				for (int n = 0; n < 3; n++) {
+					this.context.getInput().pressKey(options -> options.keyAttack);
+					this.context.waitTicks(10);
+				}
+
+				this.context.waitTicks(6);
+			});
+			this.select(1);
+			this.context.waitTicks(30);
+		}
+
+		this.camera(null);
+		this.server.runCommand("effect clear @a");
+		this.server.runCommand("execute as @p at @s run fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 minecraft:grass_block");
+	}
+
+	private void hookOne(Outfit outfit, String hilt, String color, String planet, int time, boolean nightVision, String name) {
+		this.clearing(8);
+		this.context.runOnClient(client -> {
+			OutfitClient.choose(outfit.id().toString());
+			ImmersionConfig.get().planet = planet;
+		});
+		this.server.runCommand("gamemode survival @a");
+		this.server.runCommand("item replace entity @a hotbar.0 with " + saber(hilt, color));
+		this.select(1);
+		this.server.runCommand("time set " + time);
+
+		if (nightVision) {
+			this.server.runCommand("effect give @a minecraft:night_vision infinite 0 true");
+		}
+
+		this.context.getInput().lookAt(180.0F, 0.0F);
+		this.hud(true);
+		this.waitSky();
+		this.context.waitTicks(30);
+		Vec3 at = this.on(s -> this.me(s).position());
+		// The player faces north (-z), the right hand to the east (+x): the blade stands up and out to +x.
+		// Each look: from (start, end), at (start, end), roll (start, end), field of view; a push-in over 1.2 s.
+		double[][] looks = {
+				{0.30, 1.35, -2.15, 0.36, 1.32, -1.60, 0.55, 1.55, 0.0, 0.60, 1.62, 0.0, 0.0, 0.0, 60.0},
+				{0.80, 0.35, -1.55, 0.68, 0.45, -1.30, 0.45, 1.55, 0.0, 0.48, 1.65, 0.0, -10.0, -5.0, 68.0},
+				{-0.65, 1.15, -1.85, -0.42, 1.22, -1.50, 0.55, 1.55, 0.0, 0.58, 1.62, 0.0, 14.0, 9.0, 60.0},
+				{1.45, 2.55, -1.25, 1.30, 2.40, -1.05, 0.20, 1.20, 0.0, 0.22, 1.25, 0.0, 0.0, 0.0, 72.0},
+				{0.55, 1.50, -3.10, 0.50, 1.45, -2.30, 0.50, 1.45, 0.0, 0.52, 1.50, 0.0, -14.0, -8.0, 56.0},
+		};
+
+		for (int i = 0; i < looks.length; i++) {
+			double[] l = looks[i];
+			this.camera((t, p) -> {
+				double k = ease(Mth.clamp((t - 0.2) / 1.2, 0.0, 1.0));
+				Vec3 from = at.add(Mth.lerp(k, l[0], l[3]), Mth.lerp(k, l[1], l[4]), Mth.lerp(k, l[2], l[5]));
+				Vec3 to = at.add(Mth.lerp(k, l[6], l[9]), Mth.lerp(k, l[7], l[10]), Mth.lerp(k, l[8], l[11]));
+				return look(from, to, (float) Mth.lerp(k, l[12], l[13]), (float) l[14]);
+			});
+			this.record(name + "_" + (char) ('a' + i), () -> {
+				this.context.waitTicks(4);
+				this.select(0);
+				this.context.waitTicks(17);
+
+				for (int n = 0; n < 4; n++) {
+					this.context.getInput().pressKey(options -> options.keyAttack);
+					this.context.waitTicks(10);
+				}
+
+				this.context.waitTicks(6);
+			});
+			this.select(1);
+			this.context.waitTicks(30);
+		}
+
+		// The spin, close and low, the blade sweeping past the lens (the spin's cooldown is six seconds).
+		this.select(0);
+		this.context.waitTicks(40);
+		double[][] spins = {{0.25, 0.55, -1.75, 0.2, 1.35, 0.0, -6.0, 72.0}, {-0.9, 1.25, -1.9, 0.1, 1.3, 0.0, 8.0, 66.0}, {0.2, 2.9, -1.3, 0.0, 1.0, 0.0, 0.0, 74.0}};
+
+		for (int i = 0; i < spins.length; i++) {
+			double[] l = spins[i];
+			this.camera((t, p) -> look(at.add(l[0], l[1], l[2] + 0.12 * Math.min(t, 2.0)), at.add(l[3], l[4], l[5]), (float) l[6], (float) l[7]));
+			this.record(name + "_spin" + (char) ('a' + i), () -> {
+				this.context.waitTicks(5);
+				this.context.getInput().pressKey(com.phiro.sabercraft.client.ability.SaberAbilityClient.SPIN_KEY);
+				this.context.waitTicks(34);
+			});
+			this.context.waitTicks(100);
+		}
+
+		this.camera(null);
+		this.server.runCommand("effect clear @a");
 	}
 
 	private void igniteOne(Outfit outfit, String hilt, String color, String planet, int time, String name) {
@@ -657,10 +823,23 @@ public class VideoGameTest implements FabricClientGameTest {
 
 	/** The game's brightness settings for the dark ship (as a player would set them in the menus). */
 	void bright() {
+		// SABERCRAFT_VIDEO_BRIGHT: the story's brightness level of the menu (2 "bright", 3 "Maximal").
+		String level = System.getenv("SABERCRAFT_VIDEO_BRIGHT");
+		int chosen = level == null || level.isBlank() ? 2 : Integer.parseInt(level.trim());
 		this.context.runOnClient(client -> {
-			ImmersionConfig.get().storyBrightness = 2;
+			ImmersionConfig.get().storyBrightness = chosen;
 			client.options.gamma().set(1.0);
 		});
+	}
+
+	/** The trooper's armour on the player: one hero through all the story's shots. */
+	void armour() {
+		this.server.runOnServer(s -> {
+			if (this.session(s) != null) {
+				StoryTesting.putOnArmour(this.session(s));
+			}
+		});
+		this.context.waitTicks(2);
 	}
 
 	/** The saber the story gives (Ilyra's green blade) in the hand. */
@@ -1030,6 +1209,7 @@ public class VideoGameTest implements FabricClientGameTest {
 	void storySaber() {
 		this.server.runCommand("gamemode survival @a");
 		this.enter(5, "m6.saber", 20);
+		this.armour();
 		this.unseen();
 		this.dump("m6.saber");
 		this.hud(true);
@@ -1257,6 +1437,7 @@ public class VideoGameTest implements FabricClientGameTest {
 		this.server.runCommand("gamemode survival @a");
 		this.bright();
 		this.enter(1, "m2.kestrel", 20);
+		this.armour();
 		this.unseen();
 		this.hud(true);
 		this.context.runOnClient(client -> Video.hideScreens = true);
@@ -1299,6 +1480,7 @@ public class VideoGameTest implements FabricClientGameTest {
 		this.server.runCommand("gamemode survival @a");
 		this.bright();
 		this.enter(4, "m5.r2", 30);
+		this.armour();
 		this.hud(true);
 		this.context.runOnClient(client -> {
 			Video.hideScreens = true;
@@ -1402,6 +1584,7 @@ public class VideoGameTest implements FabricClientGameTest {
 		this.server.runCommand("gamemode survival @a");
 		this.bright();
 		this.enter(4, "m5.route", 20);
+		this.armour();
 		this.unseen();
 		this.flags("trust.hale", "droid.m31");
 		this.server.runOnServer(s -> Story.updateDroids(this.session(s)));
@@ -1592,6 +1775,370 @@ public class VideoGameTest implements FabricClientGameTest {
 			}
 		});
 		this.camera(null);
+	}
+
+	/** The crawl way seen from inside it, ahead of the player (looking back at them crawling towards the camera). */
+	void storyVent3() {
+		this.server.runCommand("gamemode survival @a");
+		this.bright();
+		this.enter(4, "m5.route", 20);
+		this.armour();
+		this.unseen();
+		this.hud(true);
+		this.context.runOnClient(client -> Video.hideScreens = true);
+		BlockPos d = this.destroyer();
+		// ahead (z), up, to the side, and whether the camera goes along with the player
+		double[][] looks = {{2.3, 0.5, 0.0, 1.0}, {3.1, 0.62, 0.22, 1.0}, {4.2, 0.45, 0.0, 0.0}, {1.7, 0.4, -0.2, 1.0}};
+
+		for (int i = 0; i < looks.length; i++) {
+			double[] l = looks[i];
+			this.putIn(d, new Vec3(24.5, H, -3.2), 0.0F, 6.0F);
+			this.context.waitTicks(20);
+			Vec3 start = this.context.computeOnClient(client -> client.player.position());
+			Tracker me = new Tracker(0.15);
+			this.camera((t, p) -> {
+				LocalPlayer player = mc().player;
+
+				if (player == null) {
+					return null;
+				}
+
+				Vec3 at = me.at(t, player.getPosition(p));
+				Vec3 from = (l[3] > 0.5 ? at : start).add(l[2], l[1], l[0]);
+				return look(from, at.add(0.0, 0.32, 0.0), 0.0F, 74.0F);
+			});
+			this.record("story_vent3_" + (char) ('a' + i), () -> {
+				this.context.getInput().holdKey(options -> options.keyUp);
+				this.context.waitTicks(60);
+				this.context.getInput().releaseKey(options -> options.keyUp);
+			});
+			this.camera(null);
+		}
+	}
+
+	/** The duel once more, for the short's fight: lower and closer, his moves seen from in front (several looks of each). */
+	void storyDuel3() {
+		this.server.runCommand("gamemode survival @a");
+		this.bright();
+		this.enter(5, "m6.duel", 0);
+		this.armour();
+		this.flags("saber.taken", "droid.m31", "droid.r2v7");
+		this.server.runOnServer(s -> Story.updateDroids(this.session(s)));
+		this.server.runCommand("effect give @a minecraft:resistance 100000 4 true");
+		this.server.runCommand("effect give @a minecraft:regeneration 100000 4 true");
+		this.storySaberInHand();
+		this.hud(true);
+		this.context.runOnClient(client -> {
+			Video.hideScreens = true;
+			Video.fovOverride = FILM_FOV;
+		});
+		this.put(new Vec3(40.5, H, -21.0), 180.0F, 0.0F);
+		String film = this.film(200);
+
+		if (film != null) {
+			this.record("story_duel3_film", () -> {
+				for (int i = 0; i < 400 && this.filmOn(); i++) {
+					this.context.waitTick();
+				}
+
+				this.context.waitTicks(4);
+			});
+		}
+
+		this.skipFilms(300);
+		this.converse();
+		this.storySaberInHand();
+		this.put(new Vec3(40.5, H, -34.0), 0.0F, 0.0F);
+		this.context.waitTicks(30);
+		this.dump("duel3");
+		// His spin, from in front of him: low and close, then a little higher from the side.
+		double[][] spins = {{2.7, 0.5, 0.35, 1.45, 76.0}, {3.3, -1.4, 1.15, 1.25, 70.0}, {2.2, 0.0, 2.6, 0.9, 80.0}};
+
+		for (int i = 0; i < spins.length; i++) {
+			double[] l = spins[i];
+			this.apart(6.5);
+			this.camera(this.beforeHim(l[0], l[1], l[2], l[3], (float) l[4]));
+			this.record("story_duel3_spin" + (char) ('a' + i), () -> {
+				this.context.waitTicks(5);
+				this.server.runOnServer(s -> StoryTesting.spinNow(this.session(s), this.session(s).figure("shadow")));
+
+				for (int n = 0; n < 13; n++) {
+					this.faceHim();
+					this.context.waitTicks(4);
+				}
+			});
+			this.context.waitTicks(30);
+		}
+
+		// His throw: the staff coming at the camera (beside the player), and from his side.
+		for (int i = 0; i < 3; i++) {
+			this.apart(7.0);
+			this.camera(i == 0 ? this.duelBehind(1.5, 1.45, 1.2) : i == 1 ? this.beforeHim(4.6, 0.9, 1.1, 1.3, 62.0F) : this.duelSide(4.2, 1.3, 1.2));
+			this.record("story_duel3_throw" + (char) ('a' + i), () -> {
+				this.context.waitTicks(5);
+				this.server.runOnServer(s -> StoryTesting.throwNow(this.session(s), this.session(s).figure("shadow")));
+
+				for (int n = 0; n < 13; n++) {
+					this.faceHim();
+					this.context.waitTicks(4);
+				}
+			});
+			this.context.waitTicks(40);
+		}
+
+		// His rush with the ring, at the camera.
+		for (int i = 0; i < 2; i++) {
+			this.apart(7.0);
+			this.camera(i == 0 ? this.duelBehind(1.6, 1.35, 1.2) : this.beforeHim(5.2, -0.8, 0.6, 1.3, 66.0F));
+			this.record("story_duel3_rush" + (char) ('a' + i), () -> {
+				this.context.waitTicks(5);
+				this.server.runOnServer(s -> StoryTesting.rushNow(this.session(s), this.session(s).figure("shadow")));
+
+				for (int n = 0; n < 14; n++) {
+					this.faceHim();
+					this.context.waitTicks(4);
+				}
+			});
+			this.context.waitTicks(40);
+		}
+
+		// The exchange of blows, close: from each side, over the player's shoulder, over his.
+		for (int i = 0; i < 4; i++) {
+			this.apart(2.4);
+			this.camera(i == 0 ? this.duelSide(2.5, 1.15, 1.15) : i == 1 ? this.duelSide(-2.2, 0.55, 1.25) : i == 2 ? this.duelBehind(1.9, 1.55, 1.3) : this.behindHim(1.9, 1.75));
+			this.record("story_duel3_blows" + (char) ('a' + i), () -> {
+				for (int n = 0; n < 9; n++) {
+					this.faceHim();
+					this.context.getInput().pressKey(options -> options.keyAttack);
+					this.context.waitTicks(n % 3 == 2 ? 12 : 8);
+				}
+			});
+			this.context.waitTicks(20);
+		}
+
+		this.camera(null);
+		// Half his strength: the scene in the middle of the fight, then the ring's mode.
+		this.server.runOnServer(s -> StoryTesting.halfStrength(this.session(s), this.session(s).figure("shadow"), this.me(s)));
+		String mid = this.film(40);
+
+		if (mid != null) {
+			this.record("story_duel3_mid", () -> {
+				for (int i = 0; i < 400 && this.filmOn(); i++) {
+					this.context.waitTick();
+				}
+
+				this.context.waitTicks(4);
+			});
+		}
+
+		this.skipFilms(60);
+		this.converse();
+		double[][] rings = {{2.9, 0.6, 0.4, 1.45, 76.0}, {3.6, -1.5, 1.2, 1.25, 68.0}};
+
+		for (int i = 0; i < rings.length; i++) {
+			double[] l = rings[i];
+			this.apart(6.5);
+			this.server.runOnServer(s -> StoryTesting.ringModeNow(this.session(s), this.session(s).figure("shadow")));
+			this.camera(this.beforeHim(l[0], l[1], l[2], l[3], (float) l[4]));
+			this.record("story_duel3_ring" + (char) ('a' + i), () -> {
+				for (int n = 0; n < 16; n++) {
+					this.faceHim();
+					this.context.waitTicks(4);
+				}
+			});
+			this.context.waitTicks(20);
+		}
+
+		this.apart(2.4);
+		this.camera(this.duelSide(2.6, 1.0, 1.2));
+		this.record("story_duel3_blows2", () -> {
+			for (int n = 0; n < 9; n++) {
+				this.faceHim();
+				this.context.getInput().pressKey(options -> options.keyAttack);
+				this.context.waitTicks(n % 3 == 2 ? 12 : 8);
+			}
+		});
+		this.camera(null);
+	}
+
+	/** Redo of the exchange of blows: three-quarter views that hold both fighters in an upright picture. */
+	void storyDuel4() {
+		this.server.runCommand("gamemode survival @a");
+		this.bright();
+		this.enter(5, "m6.duel", 0);
+		this.armour();
+		this.flags("saber.taken", "droid.m31", "droid.r2v7");
+		this.server.runOnServer(s -> Story.updateDroids(this.session(s)));
+		this.server.runCommand("effect give @a minecraft:resistance 100000 4 true");
+		this.server.runCommand("effect give @a minecraft:regeneration 100000 4 true");
+		this.storySaberInHand();
+		this.hud(true);
+		this.context.runOnClient(client -> {
+			Video.hideScreens = true;
+			Video.fovOverride = FILM_FOV;
+		});
+		this.put(new Vec3(40.5, H, -21.0), 180.0F, 0.0F);
+		this.film(200);
+		this.skipFilms(300);
+		this.converse();
+		this.storySaberInHand();
+		this.put(new Vec3(40.5, H, -34.0), 0.0F, 0.0F);
+		this.context.waitTicks(30);
+		// across the line between them, along it (from the middle toward him), height, the look along and up, the lens
+		double[][] views = {{2.4, -2.4, 1.4, 0.4, 1.0, 70.0}, {-2.4, 2.6, 1.5, -0.3, 1.0, 70.0}, {3.8, 0.0, 0.45, 0.0, 0.95, 84.0}, {2.8, -1.6, 2.6, 0.2, 0.8, 72.0}, {-2.2, -2.0, 0.6, 0.5, 1.1, 76.0}};
+
+		for (int i = 0; i < views.length; i++) {
+			double[] v = views[i];
+			this.apart(2.4);
+			this.camera(this.duelAngle(v[0], v[1], v[2], v[3], v[4], (float) v[5]));
+			this.record("story_duel4_" + (char) ('a' + i), () -> {
+				for (int n = 0; n < 9; n++) {
+					this.faceHim();
+					this.context.getInput().pressKey(options -> options.keyAttack);
+					this.context.waitTicks(n % 3 == 2 ? 12 : 8);
+				}
+			});
+			this.context.waitTicks(20);
+		}
+
+		this.camera(null);
+	}
+
+	/** Redo of the exchange of blows for an upright picture: over each fighter's shoulder with a long lens. */
+	void storyDuel5() {
+		this.server.runCommand("gamemode survival @a");
+		this.bright();
+		this.enter(5, "m6.duel", 0);
+		this.armour();
+		this.flags("saber.taken", "droid.m31", "droid.r2v7");
+		this.server.runOnServer(s -> Story.updateDroids(this.session(s)));
+		this.server.runCommand("effect give @a minecraft:resistance 100000 4 true");
+		this.server.runCommand("effect give @a minecraft:regeneration 100000 4 true");
+		this.storySaberInHand();
+		this.hud(true);
+		this.context.runOnClient(client -> {
+			Video.hideScreens = true;
+			Video.fovOverride = FILM_FOV;
+		});
+		this.put(new Vec3(40.5, H, -21.0), 180.0F, 0.0F);
+		this.film(200);
+		this.skipFilms(300);
+		this.converse();
+		this.storySaberInHand();
+		this.put(new Vec3(40.5, H, -34.0), 0.0F, 0.0F);
+		this.context.waitTicks(30);
+		// over whom (0 the player, 1 him), back, to the side, height, the look's height on the other, the lens
+		double[][] views = {{0, 1.3, 0.55, 1.75, 1.25, 48.0}, {1, 1.4, -0.6, 1.85, 1.2, 48.0}, {0, 1.0, -0.5, 0.7, 1.5, 56.0}, {1, 1.1, 0.5, 0.75, 1.3, 56.0}, {0, 1.7, 0.7, 2.1, 1.0, 44.0}, {1, 2.0, 0.0, 2.2, 1.0, 44.0}};
+
+		for (int i = 0; i < views.length; i++) {
+			double[] v = views[i];
+			this.apart(2.4);
+			this.camera(this.shoulder(v[0] > 0.5, v[1], v[2], v[3], v[4], (float) v[5]));
+			this.record("story_duel5_" + (char) ('a' + i), () -> {
+				for (int n = 0; n < 9; n++) {
+					this.faceHim();
+					this.context.getInput().pressKey(options -> options.keyAttack);
+					this.context.waitTicks(n % 3 == 2 ? 12 : 8);
+				}
+			});
+			this.context.waitTicks(20);
+		}
+
+		// From the side, far enough for both and their blades.
+		this.apart(2.4);
+		this.camera(this.duelAngle(5.8, 0.0, 0.9, 0.0, 1.0, 84.0F));
+		this.record("story_duel5_side", () -> {
+			for (int n = 0; n < 9; n++) {
+				this.faceHim();
+				this.context.getInput().pressKey(options -> options.keyAttack);
+				this.context.waitTicks(n % 3 == 2 ? 12 : 8);
+			}
+		});
+		this.camera(null);
+	}
+
+	/** Over one fighter's shoulder at the other (back along the line between them, to the side, up), a long lens. */
+	Video.Shot shoulder(boolean overHim, double back, double side, double height, double look, float fov) {
+		Tracker near = new Tracker(0.2);
+		Tracker far = new Tracker(0.3);
+		Tracker dir = new Tracker(0.6);
+		return notInFilm((t, p) -> {
+			LocalPlayer player = mc().player;
+			Vec3 him = figureAt("shadow", p);
+
+			if (player == null || him == null) {
+				return null;
+			}
+
+			Vec3 me = player.getPosition(p);
+			Vec3 n = near.at(t, overHim ? him : me);
+			Vec3 f = far.at(t, overHim ? me : him);
+			Vec3 line = f.subtract(n).multiply(1.0, 0.0, 1.0);
+			line = dir.at(t, line.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, -1.0) : line.normalize());
+			Vec3 across = new Vec3(-line.z, 0.0, line.x);
+			Vec3 from = n.subtract(line.scale(back)).add(across.scale(side)).add(0.0, height, 0.0);
+			return look(from, f.add(0.0, look, 0.0), 0.0F, fov);
+		});
+	}
+
+	/** The camera off the line between the two (across it, along it from the middle toward him), on the middle. */
+	Video.Shot duelAngle(double side, double along, double height, double lookAlong, double lookUp, float fov) {
+		Tracker middle = new Tracker(0.3);
+		Tracker dir = new Tracker(0.7);
+		return notInFilm((t, p) -> {
+			LocalPlayer player = mc().player;
+			Vec3 him = figureAt("shadow", p);
+
+			if (player == null || him == null) {
+				return null;
+			}
+
+			Vec3 me = player.getPosition(p);
+			Vec3 m = middle.at(t, me.add(him).scale(0.5));
+			Vec3 line = him.subtract(me).multiply(1.0, 0.0, 1.0);
+			line = dir.at(t, line.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, -1.0) : line.normalize());
+			Vec3 across = new Vec3(-line.z, 0.0, line.x);
+			Vec3 from = m.add(across.scale(side)).add(line.scale(along)).add(0.0, height, 0.0);
+			return look(from, m.add(line.scale(lookAlong)).add(0.0, lookUp, 0.0), 0.0F, fov);
+		});
+	}
+
+	/** Sets the player that far from him (an open place, on the side the player is on), facing him. */
+	void apart(double distance) {
+		this.server.runOnServer(s -> {
+			StorySession session = this.session(s);
+			Figure him = session.figure("shadow");
+			Vec3 at = him.position();
+			Vec3 me = session.local(Story.DESTROYER);
+			Vec3 away = me.subtract(at).multiply(1.0, 0.0, 1.0);
+			away = away.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, -1.0) : away.normalize();
+			Vec3 spot = StoryTesting.openSpot(session, him, distance, at.add(away.scale(distance)));
+			Vec3 world = spot.add(Vec3.atLowerCornerOf(session.destroyer));
+			this.me(s).teleportTo(s.getLevel(com.phiro.sabercraft.interior.ShipInteriors.DIMENSION), world.x, world.y, world.z, java.util.Set.of(), 0.0F, 0.0F, true);
+		});
+		this.context.waitTicks(4);
+		this.faceHim();
+	}
+
+	/** In front of him, on the line to the player (dist along it, side across it): looking up at him. */
+	Video.Shot beforeHim(double dist, double side, double height, double look, float fov) {
+		Tracker him = new Tracker(0.3);
+		Tracker dir = new Tracker(0.9);
+		return notInFilm((t, p) -> {
+			LocalPlayer player = mc().player;
+			Vec3 h0 = figureAt("shadow", p);
+
+			if (player == null || h0 == null) {
+				return null;
+			}
+
+			Vec3 h = him.at(t, h0);
+			Vec3 line = player.getPosition(p).subtract(h).multiply(1.0, 0.0, 1.0);
+			line = dir.at(t, line.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, 1.0) : line.normalize());
+			Vec3 across = new Vec3(-line.z, 0.0, line.x);
+			Vec3 from = h.add(line.scale(dist)).add(across.scale(side)).add(0.0, height, 0.0);
+			return look(from, h.add(0.0, look, 0.0), 0.0F, fov);
+		});
 	}
 
 	/** Behind him, over his shoulder, at the player. */
