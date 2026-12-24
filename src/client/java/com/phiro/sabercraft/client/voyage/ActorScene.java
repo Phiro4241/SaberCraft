@@ -48,6 +48,8 @@ public final class ActorScene {
 	private static float gap = 2.0F;
 	private static double drawnAt = -1.0;
 	private static int drawn;
+	/** Where the camera is in the frame being drawn, relative to {@link #origin}. */
+	private static Vec3 eye = Vec3.ZERO;
 
 	private ActorScene() {
 	}
@@ -108,6 +110,15 @@ public final class ActorScene {
 	static void clear() {
 		ACTORS.clear();
 		DEFS.clear();
+	}
+
+	/** Where the camera is in the frame being drawn, relative to the corner of the place (for what turns to it). */
+	public static Vec3 eye() {
+		return eye;
+	}
+
+	static void eye(Vec3 at) {
+		eye = at;
 	}
 
 	/** The corner of the place everyone is relative to. */
@@ -188,6 +199,8 @@ public final class ActorScene {
 		Frustum frustum = context.levelState().cameraRenderState.cullFrustum;
 		Vec3 corner = Vec3.atLowerCornerOf(origin);
 		Vec3 eye = camera.subtract(corner);
+		eye(eye);
+		com.phiro.sabercraft.client.voyage.figure.Figures.level(level, origin);
 		MeshPainter painter = new MeshPainter();
 		MeshBuilder b = painter.pen();
 		drawn = 0;

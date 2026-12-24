@@ -1,0 +1,472 @@
+package com.phiro.sabercraft.client.voyage.figure;
+
+import net.minecraft.util.Mth;
+
+import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.network.VoyageActorsPayload;
+import com.phiro.sabercraft.voyage.Actor;
+
+/**
+ * Phase 34: how one actor moves, kept from frame to frame: what it does now and did before (every
+ * change flows into the next, nothing jumps), where its feet stand, how its cloth and hair swing.
+ */
+final class Motion {
+	final FigureModel model;
+	final Build b;
+	final int seed;
+	/** A share of its own (0..1) for whatever shall differ from person to person. */
+	final float own;
+	final Rig rig = new Rig();
+
+	// The moment.
+	ActorView a;
+	/** Seconds of the clock, since the last frame, since the act began, since it holds itself so. */
+	float t;
+	float dt;
+	float age;
+	float poseAge;
+	String act = "";
+	String held = "";
+	Actor.Pose pose = Actor.Pose.STAND;
+	Actor.Pose poseBefore = Actor.Pose.STAND;
+	/** How it goes: blocks a second; 0 standing .. 1 walking; 0 walking .. 1 running; how far through a stride (0..1). */
+	float speed;
+	float walk;
+	float run;
+	float phase;
+	/** 1 while it stands still on both feet: an act may move hips and feet. */
+	float still = 1.0F;
+	/** The head's turn against the body (degrees, + to the left) and down. */
+	float turn;
+	float look;
+	boolean led;
+	boolean enemy;
+	/** What the right hand holds (or what goes with the act), and the left. */
+	Things.Thing right;
+	Things.Thing left;
+
+	final Stance now = new Stance();
+	private final Stance goal = new Stance();
+	/** What is left of the way from what it did before. */
+	private final Stance rest = new Stance();
+	private float blend;
+	private float blendTime = 0.3F;
+	private boolean begun;
+	private float lastTime;
+	private float lastWalked;
+	private float lastYaw;
+	private int restStyle = -1;
+	/** The feet's own yaw (world), right and left, for turning on the spot. */
+	private float footYawR;
+	private float footYawL;
+	private float stepR = 1.0F;
+	private float stepL = 1.0F;
+	private float stepFromR;
+	private float stepFromL;
+	private float turnRate;
+	/** Springs: angle and speed for each hanging thing (see {@link Rig#hang}). */
+	private final float[] spring = new float[16];
+	private final float[] springV = new float[16];
+	private float lastSpeed;
+	private float lastHipY;
+	private float lift;
+	/** How far a saber's blade is out (0..1); a ring saber's turning speed and angle (radians). */
+	float bladeOut = 1.0F;
+	float spin;
+	float ringAngle;
+	final net.minecraft.core.BlockPos.MutableBlockPos at = new net.minecraft.core.BlockPos.MutableBlockPos();
+	/** An act has set the place of the second grip itself. */
+	boolean gripSet;
+	/** The whole figure turned about itself (degrees): a whirl. */
+	float whirl;
+	/** The rising from the floor: seconds left. */
+	float rising;
+	boolean fellForward;
+	float fallTurn;
+
+	Motion(FigureModel model, int seed) {
+		this.model = model;
+		this.b = model.build;
+		this.seed = seed;
+		this.own = hash(seed, 77);
+	}
+
+	/** An even number 0..1 from two whole ones. */
+	static float hash(int a, int b) {
+		int h = a * 0x9E3779B1 ^ b * 0x85EBCA77;
+		h ^= h >>> 15;
+		h *= 0x2C1B3C6D;
+		h ^= h >>> 12;
+		h *= 0x297A2D39;
+		h ^= h >>> 15;
+		return (h >>> 8) / 16777216.0F;
+	}
+
+	float hash(int k) {
+		return hash(this.seed, k);
+	}
+
+	/** Wanders smoothly between -1 and 1 as x grows (one turn a unit). */
+	float wander(float x, int k) {
+		int i = Mth.floor(x);
+		float f = x - i;
+		f = f * f * (3.0F - 2.0F * f);
+		float a = hash(this.seed + k * 131, i);
+		float c = hash(this.seed + k * 131, i + 1);
+		return (a + (c - a) * f) * 2.0F - 1.0F;
+	}
+
+	static float smooth(float x) {
+		float k = Mth.clamp(x, 0.0F, 1.0F);
+		return k * k * (3.0F - 2.0F * k);
+	}
+
+	/** 0 before {@code from}, 1 after {@code to}, smooth between. */
+	static float step(float from, float to, float x) {
+		return smooth((x - from) / (to - from));
+	}
+
+	/** 0 .. 1 .. 0: up between a and b, down between c and d. */
+	static float bell(float a, float b, float c, float d, float x) {
+		return step(a, b, x) * (1.0F - step(c, d, x));
+	}
+
+	/** What it does changes now: flow into it within {@code seconds}. */
+	void flow(float seconds) {
+		if (this.begun) {
+			this.blend = 1.0F;
+			this.blendTime = seconds;
+		}
+	}
+
+	/** Works out the figure for this frame. */
+	void update(ActorView a) {
+		this.a = a;
+		float t = a.time;
+
+		if (this.begun && t == this.lastTime) {
+			return;
+		}
+
+		this.dt = this.begun ? Mth.clamp(t - this.lastTime, 0.0F, 0.1F) : 0.0F;
+		this.lastTime = t;
+		this.t = t;
+		this.enemy = a.flag(VoyageActorsPayload.ENEMY);
+		this.led = a.flag(VoyageActorsPayload.LED);
+		String act = a.act();
+		String held = a.held();
+		boolean changed = false;
+		float before = this.age;
+		this.age = a.actAge / 20.0F;
+
+		if (!act.equals(this.act) || this.age < before - 0.3F) {
+			boolean fight = act.startsWith("strike") || act.equals("fire") || act.equals("block") || act.equals("cast") || act.equals("push");
+			this.flow(fight ? 0.09F : act.startsWith("windup") ? 0.16F : 0.34F);
+			changed = true;
+			this.act = act;
+		}
+
+		if (!held.equals(this.held) || changed || !this.begun) {
+			if (!held.equals(this.held)) {
+				this.flow(0.3F);
+
+				if (this.begun && held.contains("saber")) {
+					// Drawn: the blade shoots out.
+					this.bladeOut = 0.0F;
+				}
+			}
+
+			this.held = held;
+			this.right = Things.right(held, act);
+			this.left = Things.left(held, act);
+		}
+
+		if (a.pose != this.pose) {
+			this.poseBefore = this.pose;
+			this.pose = a.pose;
+			this.poseAge = 0.0F;
+			boolean up = this.poseBefore == Actor.Pose.DOWN && this.pose != Actor.Pose.DOWN || this.poseBefore == Actor.Pose.LIE;
+			this.rising = up ? 1.1F : 0.0F;
+			this.flow(this.pose == Actor.Pose.DOWN ? 0.12F : up ? 0.35F : 0.55F);
+
+			if (this.pose == Actor.Pose.DOWN) {
+				// Falls away from what struck it: backwards mostly, forwards when hit from behind.
+				float from = Mth.wrapDegrees(a.reactYaw() - a.yaw);
+				boolean hit = a.react() != 0 && a.reactAge < 30.0F;
+				this.fellForward = hit ? Math.abs(from) > 110.0F : this.hash(5) > 0.62F;
+				this.fallTurn = hit ? Mth.clamp(this.fellForward ? Mth.wrapDegrees(from + 180.0F) : from, -60.0F, 60.0F) * -0.5F : (this.hash(6) - 0.5F) * 60.0F;
+			}
+		} else if (!this.begun) {
+			this.pose = a.pose;
+			this.poseAge = 10.0F;
+			this.fellForward = this.hash(5) > 0.62F;
+			this.fallTurn = (this.hash(6) - 0.5F) * 60.0F;
+		}
+
+		this.poseAge += this.dt;
+		this.rising = Math.max(0.0F, this.rising - this.dt);
+		this.bladeOut = Math.min(1.0F, this.bladeOut + this.dt * 3.6F);
+		this.gait();
+		this.feetTurn();
+		float turn = Mth.clamp(-Mth.wrapDegrees(a.head - a.yaw), -80.0F, 80.0F);
+		float ease = this.begun ? Math.min(1.0F, this.dt * 9.0F) : 1.0F;
+		this.turn += (turn - this.turn) * ease;
+		this.look += (Mth.clamp(a.headPitch, -50.0F, 50.0F) - this.look) * ease;
+		// The stance wanted now, and what is left of the one before.
+		Stance goal = this.goal;
+		this.whirl = 0.0F;
+		this.gripSet = false;
+		Moves.pose(goal, this);
+
+		if (this.blend == 1.0F) {
+			for (int i = 0; i < Stance.SIZE; i++) {
+				this.rest.v[i] = this.now.v[i] - goal.v[i];
+			}
+		}
+
+		if (this.blend > 0.0F) {
+			this.blend = Math.max(0.0F, this.blend - this.dt / this.blendTime);
+
+			if (this.blend == 1.0F) {
+				this.blend = 0.9999F;
+			}
+
+			float k = this.blend * this.blend * this.blend * (this.blend * (this.blend * 6.0F - 15.0F) + 10.0F);
+
+			for (int i = 0; i < Stance.SIZE; i++) {
+				this.now.v[i] = goal.v[i] + this.rest.v[i] * k;
+			}
+		} else {
+			this.now.set(goal);
+		}
+
+		this.begun = true;
+		Stance shown = goal;
+		shown.set(this.now);
+		Moves.alive(shown, this);
+		Fighting.react(shown, this);
+		this.swing(shown);
+		this.rig.carryR = this.right == null ? 0 : this.right.carry;
+		this.rig.carryL = this.left == null ? 0 : this.left.carry;
+
+		this.rig.tilt = this.right != null && this.right.hold == Things.Hold.READ ? 38.0F : 0.0F;
+
+		if (this.right != null) {
+			this.rig.atX = this.right.atX;
+			this.rig.atY = this.right.atY;
+			this.rig.atZ = this.right.atZ;
+
+			if (!this.gripSet) {
+				this.rig.gripX = this.right.gripX;
+				this.rig.gripY = this.right.gripY;
+				this.rig.gripZ = this.right.gripZ;
+			}
+		}
+
+		this.rig.solve(shown, this.b);
+	}
+
+	/** The stance last shown (the face, the fingers). */
+	Stance shown() {
+		return this.goal;
+	}
+
+	/** Steps go exactly as far as the ground passes below: the planted foot stays where it is. */
+	private void gait() {
+		ActorView a = this.a;
+		float moved = this.begun ? a.walked - this.lastWalked : 0.0F;
+		this.lastWalked = a.walked;
+
+		if (moved < 0.0F || moved > 3.0F) {
+			moved = 0.0F;
+		}
+
+		this.speed = a.speed * 20.0F;
+		boolean walks = this.pose == Actor.Pose.STAND || this.pose == Actor.Pose.CROUCH || this.pose == Actor.Pose.LEAN;
+		float leg = this.b.leg * a.def.scale();
+		float goal = walks ? smooth((this.speed - 0.08F) / 0.7F) : 0.0F;
+		float ease = this.begun ? Math.min(1.0F, this.dt * 10.0F) : 1.0F;
+		this.walk += (goal - this.walk) * ease;
+
+		if (this.walk < 0.004F && goal == 0.0F) {
+			this.walk = 0.0F;
+		}
+
+		float run = smooth((this.speed - 3.1F * leg / 0.72F) / 1.2F);
+		this.run += (run - this.run) * (this.begun ? Math.min(1.0F, this.dt * 6.0F) : 1.0F);
+		this.phase += moved / this.stride();
+		this.phase -= Mth.floor(this.phase);
+
+		if (this.walk == 0.0F) {
+			// The next walk begins with the feet passing.
+			this.phase = 0.35F + (this.hash(3) > 0.5F ? 0.5F : 0.0F);
+		}
+
+		this.still = Math.max(0.0F, 1.0F - this.walk * 1.6F) * (this.pose == Actor.Pose.STAND ? 1.0F : 0.0F);
+	}
+
+	/** How far one goes with two steps (blocks). */
+	float stride() {
+		float leg = this.b.leg * this.a.def.scale();
+		float v = this.speed * 0.72F / leg;
+		float walk = leg * Mth.clamp(0.95F + 0.36F * v, 0.95F, 1.95F) * this.b.stride;
+		float run = leg * Mth.clamp(2.1F + 0.34F * v, 2.6F, 4.6F);
+		return Math.max(0.15F, Mth.lerp(this.run, walk, run));
+	}
+
+	/** The same in a stance's own measure. */
+	float strideOfStance() {
+		return this.stride() / this.a.def.scale() * Build.HIP / this.b.leg;
+	}
+
+	/** Standing, the feet stay where they are while the body turns a little; turned further they step after it, one by one. */
+	private void feetTurn() {
+		float yaw = this.a.yaw;
+
+		if (!this.begun || this.walk > 0.3F || this.pose != Actor.Pose.STAND) {
+			this.footYawR = yaw;
+			this.footYawL = yaw;
+			this.stepR = 1.0F;
+			this.stepL = 1.0F;
+			this.turnRate = 0.0F;
+			this.lastYaw = yaw;
+			return;
+		}
+
+		float d = Mth.wrapDegrees(yaw - this.lastYaw);
+		this.lastYaw = yaw;
+		this.turnRate += ((this.dt > 0.0F ? d / this.dt : 0.0F) - this.turnRate) * Math.min(1.0F, this.dt * 8.0F);
+		float right = Mth.wrapDegrees(yaw - this.footYawR);
+		float left = Mth.wrapDegrees(yaw - this.footYawL);
+		boolean calm = Math.abs(this.turnRate) < 12.0F;
+		float most = calm ? 7.0F : 34.0F;
+
+		// (The foot on the side it turns to goes first.)
+		if (this.stepR >= 1.0F && this.stepL >= 1.0F) {
+			boolean toRight = right + left > 0.0F;
+
+			if (Math.abs(right) > most && (toRight || Math.abs(left) <= most)) {
+				this.stepR = 0.0F;
+				this.stepFromR = this.footYawR;
+			} else if (Math.abs(left) > most) {
+				this.stepL = 0.0F;
+				this.stepFromL = this.footYawL;
+			}
+		}
+
+		float pace = this.dt / 0.26F * this.b.tempo * (1.0F + Math.abs(this.turnRate) / 220.0F);
+
+		if (this.stepR < 1.0F) {
+			this.stepR = Math.min(1.0F, this.stepR + pace);
+			float ahead = Mth.clamp(this.turnRate * 0.1F, -30.0F, 30.0F);
+			this.footYawR = this.stepFromR + Mth.wrapDegrees(yaw + ahead - this.stepFromR) * smooth(this.stepR);
+		}
+
+		if (this.stepL < 1.0F) {
+			this.stepL = Math.min(1.0F, this.stepL + pace);
+			float ahead = Mth.clamp(this.turnRate * 0.1F, -30.0F, 30.0F);
+			this.footYawL = this.stepFromL + Mth.wrapDegrees(yaw + ahead - this.stepFromL) * smooth(this.stepL);
+		}
+	}
+
+	/** The feet of someone standing, turned against the body as they still stand; lifted while they step. */
+	void plant(Stance s) {
+		float right = Mth.wrapDegrees(this.a.yaw - this.footYawR);
+		float left = Mth.wrapDegrees(this.a.yaw - this.footYawL);
+
+		if (right != 0.0F || this.stepR < 1.0F) {
+			this.plant(s, -1, right, this.stepR);
+		}
+
+		if (left != 0.0F || this.stepL < 1.0F) {
+			this.plant(s, 1, left, this.stepL);
+		}
+
+		float mean = (right + left) * 0.5F;
+		s.add(Stance.HIP_YAW, Mth.clamp(mean * 0.55F, -30.0F, 30.0F));
+		s.add(Stance.BACK_YAW, Mth.clamp(-mean * 0.55F, -30.0F, 30.0F));
+	}
+
+	private void plant(Stance s, int side, float off, float step) {
+		int f = Stance.foot(side);
+		float r = off * Mth.DEG_TO_RAD;
+		float c = Mth.cos(r);
+		float n = Mth.sin(r);
+		float x = s.v[f];
+		float z = s.v[f + 2];
+		// (Off + : the body has turned right, the foot is left behind to its left.)
+		s.v[f] = x * c + z * n;
+		s.v[f + 2] = z * c - x * n;
+		s.v[f + Stance.YAW] += off;
+
+		if (step < 1.0F) {
+			float up = Mth.sin(step * Mth.PI);
+			s.v[f + 1] += up * 0.06F;
+			s.v[f + Stance.PITCH] += up * 14.0F;
+		}
+	}
+
+	// --- What hangs ---------------------------------------------------------------------------------------------
+
+	/** A weight on a thread: drawn to its goal, swinging on, coming to rest. */
+	private void pull(int i, float goal, float stiff, float damp) {
+		float h = Math.min(this.dt, 0.05F);
+		int steps = this.dt > 0.025F ? 2 : 1;
+
+		for (int k = 0; k < steps; k++) {
+			this.springV[i] += (goal - this.spring[i]) * stiff * h / steps;
+			this.springV[i] *= Math.max(0.0F, 1.0F - damp * h / steps);
+			this.spring[i] += this.springV[i] * h / steps;
+		}
+
+		this.rig.hang[i] = this.spring[i];
+	}
+
+	/** Cloth, hair and dangling things lag behind the body, stream in a run, swing out after a turn. */
+	private void swing(Stance s) {
+		float v = this.speed;
+		float push = this.dt > 0.0F ? Mth.clamp((v - this.lastSpeed) / this.dt, -20.0F, 20.0F) : 0.0F;
+		this.lastSpeed = v;
+		float hip = s.v[Stance.HIP_Y];
+		float rise = this.dt > 0.0F ? Mth.clamp((hip - this.lastHipY) / this.dt, -4.0F, 4.0F) : 0.0F;
+		this.lastHipY = hip;
+		this.lift += (rise - this.lift) * Math.min(1.0F, this.dt * 14.0F);
+		float air = Math.min(58.0F, v * 7.0F + v * v * 0.55F) - this.lift * 16.0F + push * 0.7F;
+		float beat = Mth.sin(this.phase * Mth.TWO_PI * 2.0F) * (2.0F + this.run * 5.0F) * this.walk;
+		float gust = this.wander(this.t * 0.7F, 21) * 2.0F + this.wander(this.t * 2.3F, 22) * (0.6F + Math.min(5.0F, v * 0.8F));
+		float round = Mth.clamp(this.turnRate * 0.09F, -30.0F, 30.0F);
+		float sway = Mth.sin(this.phase * Mth.TWO_PI) * 4.0F * this.walk;
+		this.pull(0, air * 0.75F + beat * 0.5F + gust * 0.5F, 90.0F, 11.0F);
+		this.pull(1, air + beat + gust, 60.0F, 8.0F);
+		this.pull(2, air * 1.15F - beat + gust * 1.6F, 40.0F, 6.0F);
+		this.pull(3, air * 1.05F + beat + gust, 70.0F, 8.0F);
+		this.pull(4, air * 1.35F - beat * 1.4F + gust * 2.0F, 45.0F, 5.5F);
+		this.pull(5, air * 0.6F + beat + gust * 0.5F, 80.0F, 8.0F);
+		this.pull(6, air * 0.95F - beat * 1.5F + gust, 50.0F, 6.0F);
+		this.pull(7, air * 0.15F + Mth.sin(this.phase * Mth.TWO_PI) * 9.0F * this.walk, 60.0F, 4.0F);
+		this.pull(8, round + sway * 0.4F, 60.0F, 7.0F);
+		this.pull(9, round * 1.3F + sway * 0.6F, 45.0F, 6.0F);
+		this.pull(10, round * 1.5F - sway * 0.6F, 35.0F, 5.0F);
+		this.pull(11, round + sway * 0.6F, 60.0F, 7.0F);
+		this.pull(12, round * 1.4F - sway, 45.0F, 5.5F);
+		this.pull(13, round * 0.8F + sway * 0.8F, 60.0F, 7.0F);
+		this.pull(14, round * 1.2F - sway, 45.0F, 6.0F);
+		this.rig.lying = s.v[Stance.HIP_PITCH] < -55.0F || s.v[Stance.HIP_PITCH] > 65.0F || Math.abs(s.v[Stance.HIP_ROLL]) > 55.0F;
+		// What hangs from the hand swings with the arm.
+		this.rig.swingX = Mth.clamp(air * 0.25F + Mth.sin(this.phase * Mth.TWO_PI + 0.8F) * 13.0F * this.walk + this.wander(this.t * 0.4F, 30) * 2.5F, -40.0F, 40.0F);
+		this.rig.swingZ = this.wander(this.t * 0.5F, 31) * 3.0F + sway * 0.5F;
+	}
+
+	/** Which way of standing about it has now (see {@link Moves#rest}); a change flows. */
+	int restStyle(int style) {
+		if (style != this.restStyle) {
+			if (this.restStyle >= 0) {
+				this.flow(0.6F);
+			}
+
+			this.restStyle = style;
+		}
+
+		return this.restStyle;
+	}
+}

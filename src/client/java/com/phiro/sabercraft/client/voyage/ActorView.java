@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.client.voyage;
 
+import org.jspecify.annotations.Nullable;
+
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.Actor;
 
@@ -42,6 +44,8 @@ public final class ActorView {
 	public Actor.Pose poseBefore = Actor.Pose.STAND;
 	/** A value of its own for each model to keep something from frame to frame. */
 	public final float[] memory = new float[16];
+	/** Whatever its model keeps of it from frame to frame (gone when the actor is). */
+	public @Nullable Object kept;
 	/** Distance to the camera (blocks). */
 	public double distance;
 
@@ -95,6 +99,11 @@ public final class ActorView {
 
 	public int react() {
 		return this.now.react();
+	}
+
+	/** From where the reaction came (world yaw). */
+	public float reactYaw() {
+		return this.now.reactYaw();
 	}
 
 	public float health() {

@@ -26,7 +26,7 @@ final class Raster {
 	private final List<Glass> glass = new ArrayList<>();
 	private static final Map<BlockQuads.Texture, BlockQuads.Texture[]> MIPS = new ConcurrentHashMap<>();
 
-	private record Glass(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright, double distance) {
+	private record Glass(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright, double distance, float alpha, boolean add, boolean cull) {
 	}
 
 	Raster(int w, int h, Vec3 eye, double yaw, double pitch, double fov, Sky sky) {
@@ -136,7 +136,7 @@ final class Raster {
 			double d = Math.sqrt(sq(xyz[0] + xyz[6] - 2 * this.ex) + sq(xyz[1] + xyz[7] - 2 * this.ey) + sq(xyz[2] + xyz[8] - 2 * this.ez));
 
 			synchronized (this.glass) {
-				this.glass.add(new Glass(xyz.clone(), uv, texture, tint, light.clone(), bright, d));
+				this.glass.add(new Glass(xyz.clone(), uv, texture, tint, light.clone(), bright, d, 1.0F, false, false));
 			}
 
 			return;
@@ -144,6 +144,19 @@ final class Raster {
 
 		this.draw(xyz, uv, texture, tint, light, bright, false);
 	}
+
+	/** Phase 34: a quad of the atlas seen through ({@code alpha}), or whose light is added. */
+	void see(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, float alpha, boolean add) {
+		double d = Math.sqrt(sq(xyz[0] + xyz[6] - 2 * this.ex) + sq(xyz[1] + xyz[7] - 2 * this.ey) + sq(xyz[2] + xyz[8] - 2 * this.ez));
+
+		synchronized (this.glass) {
+			this.glass.add(new Glass(xyz.clone(), uv, texture, tint, light.clone(), true, d, alpha, add, true));
+		}
+	}
+
+	private float glassAlpha = 1.0F;
+	private boolean glassAdd;
+	private boolean glassCull;
 
 	private static double sq(double v) {
 		return v * v;
@@ -185,7 +198,7 @@ final class Raster {
 		double ny = uz * vx - ux * vz;
 		double nz = ux * vy - uy * vx;
 
-		if (!blend && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
+		if ((!blend || this.glassCull) && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
 			return;
 		}
 
@@ -310,11 +323,12 @@ final class Raster {
 					}
 
 					if (blend) {
-						float k = alpha / 255.0F;
+						float k = alpha / 255.0F * this.glassAlpha;
+						float keep = this.glassAdd ? 1.0F : 1.0F - k;
 						int old = this.colour[o];
-						r = r * k + (old >> 16 & 255) / 255.0F * (1 - k);
-						g = g * k + (old >> 8 & 255) / 255.0F * (1 - k);
-						bl = bl * k + (old & 255) / 255.0F * (1 - k);
+						r = r * k + (old >> 16 & 255) / 255.0F * keep;
+						g = g * k + (old >> 8 & 255) / 255.0F * keep;
+						bl = bl * k + (old & 255) / 255.0F * keep;
 					} else {
 						this.depth[o] = (float) inv;
 					}
@@ -329,6 +343,9 @@ final class Raster {
 		this.glass.sort(Comparator.comparingDouble(Glass::distance).reversed());
 
 		for (Glass g : this.glass) {
+			this.glassAlpha = g.alpha;
+			this.glassAdd = g.add;
+			this.glassCull = g.cull;
 			this.draw(g.xyz, g.uv, g.texture, g.tint, g.light, g.bright, true);
 		}
 

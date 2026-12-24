@@ -774,6 +774,41 @@ public final class MeshBuilder {
 
 	// --- Output --------------------------------------------------------------------------------
 
+	/** Phase 34: the pen's transform as it is now, for who works out many corners themselves ({@link #raw}). */
+	public Matrix4f transform(Matrix4f into) {
+		return into.set(this.matrix);
+	}
+
+	/**
+	 * Phase 34: a finished quad, handed on as it is (the pen does not matter): four corners in the
+	 * builder's base space (counter-clockwise from the front), each with its place in the atlas
+	 * ({@link #atlasU}), one normal, a colour for each corner. {@code light}: a packed light, -1 full
+	 * brightness, -2 the light of the block it is in. The arrays are copied.
+	 */
+	public void raw(Layer layer, float[] corners, float nx, float ny, float nz, int[] cornerColours, int light, int anim) {
+		if (light == -2) {
+			for (int i = 0; i < 15; i += 3) {
+				int c = i < 12 ? i / 3 * 5 : 0;
+				this.samples[i] = Mth.floor(corners[c] + nx * 0.45F);
+				this.samples[i + 1] = Mth.floor(corners[c + 1] + ny * 0.45F);
+				this.samples[i + 2] = Mth.floor(corners[c + 2] + nz * 0.45F);
+			}
+		}
+
+		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light, anim,
+				this.samples);
+		this.quads++;
+	}
+
+	/** Phase 34: where a place of a tile (0..1) is in the atlas. */
+	public static float atlasU(int tile, float u) {
+		return (tile % InteriorAtlas.GRID + INSET + Mth.clamp(u, 0.0F, 1.0F) * (1.0F - 2.0F * INSET)) / InteriorAtlas.GRID;
+	}
+
+	public static float atlasV(int tile, float v) {
+		return (tile / InteriorAtlas.GRID + INSET + Mth.clamp(v, 0.0F, 1.0F) * (1.0F - 2.0F * INSET)) / InteriorAtlas.GRID;
+	}
+
 	/** A quad with UVs in tile space (0..1). */
 	private void emitTile(Vector3f[] p, float[] u, float[] v, Vector3f n) {
 		this.emit(p, u, v, n);

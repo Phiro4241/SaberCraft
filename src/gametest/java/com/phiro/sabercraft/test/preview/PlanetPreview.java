@@ -38,6 +38,9 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --at mark[,back,up] out.png            the view from a named place (optionally from behind it)
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
+ * --actor "look,act,held,pose,age,speed[,yaw] [key=value..]" out.png   an actor (a strip: age 0-2/8), see {@link ActorSheet}
+ * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
+ * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --check                                builds everything, reports, looks for faults
  * </pre>
@@ -129,6 +132,21 @@ public final class PlanetPreview {
 					}, args[++i]);
 					done(args[i], start);
 				}
+				case "--actor" -> {
+					ActorSheet.draw(List.of(args[++i]), args[++i], width / 8, height / 2, 0, quads, atlas);
+					done(args[i], start);
+				}
+				case "--actors" -> {
+					int columns = 0;
+
+					if (args[i + 1].matches("\\d+")) {
+						columns = Integer.parseInt(args[++i]);
+					}
+
+					ActorSheet.draw(ActorSheet.lines(args[++i]), args[++i], width / 8, height / 2, columns, quads, atlas);
+					done(args[i], start);
+				}
+				case "--bench" -> ActorSheet.bench(args[++i].split(","), 400);
 				case "--check" -> code = PlanetCheck.run();
 				default -> throw new IllegalArgumentException(args[i]);
 			}
