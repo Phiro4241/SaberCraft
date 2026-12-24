@@ -208,7 +208,7 @@ public final class VoyageInput {
 
 	/** The attack key: a stroke of the saber is told to the server, which finds whom it reaches. The swing goes on as always. */
 	public static void attack(Minecraft client) {
-		if (!free(client) || !SaberVariant.canHold(client.player.getMainHandItem())) {
+		if (!free(client) || !SaberVariant.canHold(client.player.getMainHandItem()) && !VoyageClient.has("tmp.fists")) {
 			return;
 		}
 

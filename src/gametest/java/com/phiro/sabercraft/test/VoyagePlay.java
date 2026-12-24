@@ -50,6 +50,12 @@ import com.phiro.sabercraft.voyage.Where;
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
+ * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
+ * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
+ * duel ring|hammer [phase]              a great opponent there, the fight begins (flag tmp.won when beaten)
+ * easy / normal / hard                 the difficulty
+ * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
  */
@@ -110,7 +116,11 @@ public final class VoyagePlay {
 				this.loaded();
 			}
 			case "at" -> {
-				this.server(s -> s.tp(Where.map(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0), (float) number(words, 4, 0))));
+				this.server(s -> {
+					Where there = Where.map(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0), (float) number(words, 4, 0));
+					s.safe(there);
+					s.tp(there);
+				});
 				this.context.runOnClient(client -> client.player.setXRot((float) number(words, 5, 0)));
 				this.loaded();
 			}
@@ -180,6 +190,38 @@ public final class VoyagePlay {
 				this.server(s -> s.fail("fail.down"));
 				this.context.waitTicks(60);
 			}
+			case "foe" -> this.foe(words);
+			case "duel" -> this.duel(first, (int) number(words, 2, 1));
+			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
+			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
+			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));
+			case "guard" -> {
+				if (first.equals("on")) {
+					this.context.getInput().holdKey(GLFW.GLFW_KEY_R);
+				} else {
+					this.context.getInput().releaseKey(GLFW.GLFW_KEY_R);
+				}
+
+				this.context.waitTicks(2);
+			}
+			case "hp" -> {
+				if (words.length > 1) {
+					this.server(s -> s.player().setHealth(Float.parseFloat(first)));
+				}
+
+				SaberCraft.LOGGER.info("PLAY health {}", this.<Float>compute(s -> s.player().getHealth()));
+			}
+			case "skills" -> this.server(s -> {
+				for (String flag : List.of("skill.echo", "skill.push", "skill.pull", "skill.leap", "skill.lamplight", "up.wide", "up.return", "up.riposte", "up.throw", "up.air",
+						"up.focus2", "up.push2", "up.leap2")) {
+					if (words.length < 2 || flag.startsWith(first)) {
+						s.set(flag);
+					}
+				}
+			});
+			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "tally" -> SaberCraft.LOGGER.info("PLAY tally {}", this.<String>compute(VoyageBot::tally));
+			case "fresh" -> this.server(VoyageBot::fresh);
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
@@ -438,6 +480,55 @@ public final class VoyagePlay {
 		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
 			throw new AssertionError("the film cannot be skipped");
 		}
+	}
+
+	// --- Fights --------------------------------------------------------------------------------------------------
+
+	private void foe(String[] words) {
+		this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
+		String kind = words[1];
+		int count = words.length > 2 ? (int) number(words, 2, 1) : 1;
+		this.server(s -> {
+			Where at;
+
+			if (words.length > 5) {
+				at = Where.map(number(words, 3, 0), number(words, 4, 0), number(words, 5, 0), (float) number(words, 6, 0));
+			} else if (words.length > 3) {
+				at = Where.of(words[3]);
+			} else {
+				Vec3 look = Vec3.directionFromRotation(0.0F, s.player().getYRot());
+				Vec3 to = s.pos().add(look.scale(10.0));
+				double floor = s.ways(s.place()).floor(to.x, to.y, to.z, 4.0);
+				at = new Where(s.place(), new Vec3(to.x, Double.isNaN(floor) ? to.y : floor, to.z), s.player().getYRot() + 180.0F);
+			}
+
+			for (int i = 0; i < count; i++) {
+				int number = s.add("tmp.foes", 1);
+				var actor = com.phiro.sabercraft.voyage.Fights.foe(s, "foe" + number, kind, at.step((i - (count - 1) / 2.0) * 2.2, 0.0, 0.0));
+				com.phiro.sabercraft.voyage.Fights.group(actor, "test");
+			}
+		});
+	}
+
+	private void duel(String kind, int phase) {
+		this.server(s -> {
+			com.phiro.sabercraft.voyage.Kit.hands(s, true);
+			Vec3 look = Vec3.directionFromRotation(0.0F, s.player().getYRot());
+			Vec3 middle = s.pos().add(look.scale(6.0));
+			double floor = s.ways(s.place()).floor(middle.x, middle.y, middle.z, 4.0);
+			Where at = new Where(s.place(), new Vec3(middle.x, Double.isNaN(floor) ? middle.y : floor, middle.z), s.player().getYRot() + 180.0F);
+			var actor = s.cast("boss", kind.equals("ring") ? "jorin" : "stroud", at);
+			com.phiro.sabercraft.voyage.fight.Boss boss = kind.equals("ring") ? new com.phiro.sabercraft.voyage.fight.RingDuelist(s, actor)
+					.turn(2, x -> x.set("tmp.fists")).turn(3, x -> x.unset("tmp.fists"))
+					: new com.phiro.sabercraft.voyage.fight.HammerCaptain(s, actor).helpers("storm", 1, List.of(at.step(8.0, 0.0, -4.0)));
+			boss.arena(at.at(), 14.0).from(phase).beaten(x -> x.set("tmp.won")).begin(s, "who.kestrel");
+		});
+	}
+
+	/** What the bot may know besides what it sees: whether it goes on. */
+	private boolean state() {
+		return this.compute(s -> !s.failing() && s.actors().stream().anyMatch(a -> !a.down() && !a.safe && (a.side == com.phiro.sabercraft.voyage.Actor.Side.ENEMY
+				|| a.side == com.phiro.sabercraft.voyage.Actor.Side.WILD)));
 	}
 
 	// --- The session ---------------------------------------------------------------------------------------------

@@ -1101,8 +1101,14 @@ public final class VoyageSession {
 		return this.film != null && this.film.skipping;
 	}
 
-	void asQuest(String quest, Runnable run) {
+	/** Runs something as part of a quest (what a fighter's or a thing's end sets off belongs to the quest it was made for). */
+	public void asQuest(String quest, Runnable run) {
 		this.as(quest, run);
+	}
+
+	/** The quest whose code runs now (empty: none). */
+	public String current() {
+		return this.current;
 	}
 
 	/** Into black, a moment there, and out again (ticks), with words in it (a text key or empty). */
@@ -1163,6 +1169,13 @@ public final class VoyageSession {
 		this.cue("open", data);
 	}
 
+	private String fightMusic = "";
+
+	/** The piece a fight brings with it, where neither the stage nor anyone else asks for one (empty: none). */
+	public void fightMusic(String piece) {
+		this.fightMusic = piece;
+	}
+
 	/** The piece of music asked for while the stage lasts (empty: as the place has it, {@code none}: silence). */
 	public void music(String piece) {
 		this.music = piece;
@@ -1170,7 +1183,7 @@ public final class VoyageSession {
 
 	private void tellMusic() {
 		Quest.Stage by = this.ruling(stage -> stage.music != null);
-		String want = !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : "";
+		String want = !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : this.fightMusic;
 
 		if (!want.equals(this.musicNow)) {
 			this.musicNow = want;
@@ -1236,6 +1249,7 @@ public final class VoyageSession {
 		this.actors.clear();
 		this.data.clear();
 		this.music = "";
+		this.fightMusic = "";
 		this.progress.flags.removeIf(flag -> flag.startsWith("tmp."));
 		this.progress.counts.keySet().removeIf(name -> name.startsWith("tmp."));
 		this.worldDirty = true;
@@ -1469,7 +1483,7 @@ public final class VoyageSession {
 	// --- Telling the client ----------------------------------------------------------------------------------------------------
 
 	private void tell(ServerPlayer player) {
-		if (this.ticks % 2 == 0 || this.film != null) {
+		if (this.ticks % 2 == 0 || this.film != null || this.threatened()) {
 			this.tellActors(player);
 		}
 
@@ -1525,7 +1539,8 @@ public final class VoyageSession {
 
 			int flags = (this.speaks(actor) ? VoyageActorsPayload.TALKS : 0) | (actor.side == Actor.Side.ENEMY ? VoyageActorsPayload.ENEMY : 0)
 					| (actor.side == Actor.Side.FRIEND ? VoyageActorsPayload.FRIEND : 0) | (actor.side == Actor.Side.WILD ? VoyageActorsPayload.WILD : 0)
-					| (!actor.safe && actor.health < actor.maxHealth ? VoyageActorsPayload.HURT : 0) | (actor.brain != null ? VoyageActorsPayload.LED : 0);
+					| (!actor.safe && actor.health < actor.maxHealth ? VoyageActorsPayload.HURT : 0) | (actor.brain != null ? VoyageActorsPayload.LED : 0)
+					| (actor.solid ? VoyageActorsPayload.SOLID : 0);
 			snaps.add(new VoyageActorsPayload.Snap(actor.id, (float) actor.x, (float) actor.y, (float) actor.z, actor.yaw, actor.headYaw, actor.headPitch, actor.pitch,
 					actor.roll, actor.moved, (byte) actor.pose.ordinal(), actor.act, (int) Math.max(0, this.ticks - actor.actSince), actor.held, (byte) actor.mark, flags,
 					actor.state, actor.progress, (byte) actor.react, (int) Math.min(2000, Math.max(0, this.ticks - actor.reactSince)), actor.reactYaw,

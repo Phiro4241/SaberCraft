@@ -71,6 +71,8 @@ public final class Actor {
 	public boolean attentive = true;
 	/** Takes no damage. */
 	public boolean safe = true;
+	/** Something one bumps into and can stand on (a crate, a lift): its body is a box ({@link #radius}, {@link #height}). */
+	public boolean solid;
 	/** A mark over it: 0 none, 1 a question, 2 noticed, 3 wants to talk (a quest), 4 a trader. */
 	public int mark;
 	/** Free bits for its model (lit, angry, wounded...), sent along. */
@@ -92,6 +94,8 @@ public final class Actor {
 	private float speed;
 	/** How fast it moved in the last tick (blocks a tick), for the legs. */
 	public float moved;
+	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
+	public float driven;
 	private float arriveYaw = Float.NaN;
 	private int blocked;
 	private @Nullable Track track;
@@ -345,7 +349,8 @@ public final class Actor {
 		}
 
 		if (this.way.isEmpty()) {
-			this.moved = 0.0F;
+			this.moved = this.driven;
+			this.driven = 0.0F;
 			return;
 		}
 
