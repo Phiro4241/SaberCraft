@@ -1,0 +1,213 @@
+package com.phiro.sabercraft.voyage.vehicle;
+
+import java.util.Collection;
+
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/**
+ * Phase 34: someone who drives a speeder along a course: looks ahead along the line, slows down before
+ * bends, steers round what stands in the way and round others, and finds back when stuck. Moves like
+ * the player's own ({@link RideBody}); two actors are led by it, the speeder and who sits on it.
+ */
+public final class Rider {
+	public final RideBody body = new RideBody(false);
+	public final Course course;
+	public final Actor craft;
+	public final @Nullable Actor person;
+	/** How far along the course (points of its line). */
+	public double along;
+	/** How fast it drives: 1 as fast as the speeder goes without a boost. */
+	public double pace = 1.0;
+	/** Drives beside the line, blocks to the right. */
+	public double lane;
+	public boolean finished;
+	private int stuck;
+	private int dodge;
+	private double dodgeSide;
+	private int jolt;
+
+	/** The actors are cast by whoever makes it ({@code speeder:N} and the person). */
+	public Rider(Course course, Actor craft, @Nullable Actor person, double along, double lane) {
+		this.course = course;
+		this.craft = craft;
+		this.person = person;
+		this.along = along;
+		this.lane = lane;
+	}
+
+	/** Sets it down at its place on the line. */
+	public void place(VoyageSession s) {
+		float yaw = this.course.yaw(this.along);
+		Vec3 at = this.beside(this.along);
+		Vec3 world = s.world(at);
+		this.body.put(world.x, world.y + 0.55, world.z, yaw);
+		this.show(s);
+	}
+
+	private Vec3 beside(double along) {
+		float yaw = this.course.yaw(along);
+		double a = Math.toRadians(yaw);
+		return this.course.at(along).add(-Math.cos(a) * this.lane, 0.0, -Math.sin(a) * this.lane);
+	}
+
+	/** Something hit it: it staggers for a moment. */
+	public void jolt(int ticks) {
+		this.jolt = Math.max(this.jolt, ticks);
+	}
+
+	public Vec3 pos(VoyageSession s) {
+		return s.local(this.body.pos());
+	}
+
+	/** A tick on its way; others: whom it does not run into. */
+	public void tick(VoyageSession s, Collection<Rider> others, @Nullable Vec3 player) {
+		ServerLevel level = s.level();
+		Vec3 here = this.pos(s);
+		this.along = this.course.follow(here, this.along);
+
+		if (this.along >= this.course.length() - 1.5) {
+			this.finished = true;
+		}
+
+		if (!level.isLoaded(BlockPos.containing(this.body.pos()))) {
+			// Far from everybody: it goes along the line, nobody sees how.
+			this.along += this.pace * 0.5;
+			Vec3 to = this.course.at(this.along);
+			OsmaraMap map = OsmaraMap.get();
+			double y = Math.max(to.y, map.surface((int) to.x, (int) to.z) + 1.0);
+			Vec3 world = s.world(new Vec3(to.x, y + 0.55, to.z));
+			this.body.put(world.x, world.y, world.z, this.course.yaw(this.along));
+			this.show(s);
+			return;
+		}
+
+		double speed = this.body.speed();
+		Vec3 aim = this.beside(Math.min(this.course.length(), this.along + 3.0 + speed * 6.5));
+		float want = Where.look(here, aim);
+		double off = Mth.wrapDegrees(want - this.body.yaw);
+
+		// Who drives close beside it: a little room.
+		for (Rider other : others) {
+			if (other != this) {
+				off += this.apart(here, other.pos(s));
+			}
+		}
+
+		if (player != null) {
+			off += this.apart(here, player) * 0.7;
+		}
+
+		// Something in the way: round it, on the side with more room.
+		if (this.dodge > 0) {
+			this.dodge--;
+			off += this.dodgeSide * 30.0;
+		} else if (speed > 0.25 && (s.age() + this.craft.id & 1) == 0) {
+			double far = 5.0 + speed * 11.0;
+			double middle = this.look(level, 0.0, far);
+
+			if (middle < far) {
+				double left = this.look(level, -17.0, far);
+				double right = this.look(level, 17.0, far);
+				this.dodgeSide = Math.abs(left - right) < 0.5 ? Math.signum(off == 0.0 ? 1.0 : off) : right > left ? 1.0 : -1.0;
+				this.dodge = 5;
+			}
+		}
+
+		double steer = Mth.clamp(off / 24.0, -1.0, 1.0);
+		double bend = this.course.bend(this.along);
+		double top = this.pace * Mth.clamp(1.28 - bend / 95.0, 0.42, 1.0) * (Math.abs(off) > 50.0 ? 0.5 : 1.0);
+		double throttle = this.finished ? -0.6 : speed > top * this.body.tune().speed() * 1.25 ? -1.0 : Math.min(1.0, top);
+		boolean boost = !this.finished && this.pace > 1.0 && bend < 28.0 && Math.abs(off) < 14.0;
+
+		if (this.jolt > 0) {
+			this.jolt--;
+			throttle = 0.0;
+			steer = Math.sin(this.jolt * 0.9) * 0.8;
+			boost = false;
+		}
+
+		this.body.tick(level, RideBody.Surface.NONE, throttle, steer, boost, false);
+
+		// Pace over 1 is a better speeder, as far as its boost does not do it.
+		if (!this.finished && this.pace > 1.0 && !boost) {
+			this.body.vx *= 1.0 + (this.pace - 1.0) * 0.02;
+			this.body.vz *= 1.0 + (this.pace - 1.0) * 0.02;
+		}
+
+		// Stuck: back onto the line a little further on.
+		this.stuck = speed < 0.12 && !this.finished && this.jolt == 0 ? this.stuck + 1 : 0;
+
+		if (this.stuck > 45 || this.body.y < s.origin().getY() + this.course.at(this.along).y - 14.0) {
+			this.stuck = 0;
+			this.along = Math.min(this.course.length(), this.along + 4.0);
+			this.place(s);
+			Vec3 f = this.body.ahead();
+			this.body.vx = f.x * 0.6;
+			this.body.vz = f.z * 0.6;
+		}
+
+		this.show(s);
+	}
+
+	private double apart(Vec3 here, Vec3 other) {
+		Vec3 d = other.subtract(here);
+		double far = d.horizontalDistance();
+
+		if (far > 4.5 || Math.abs(d.y) > 3.0) {
+			return 0.0;
+		}
+
+		Vec3 f = this.body.ahead();
+		double side = -d.x * f.z + d.z * f.x;
+		return (side >= 0.0 ? -1.0 : 1.0) * (4.5 - far) * 7.0;
+	}
+
+	/** How far it is free ahead, that many degrees aside. */
+	private double look(ServerLevel level, double degrees, double far) {
+		double a = Math.toRadians(this.body.yaw + degrees);
+		Vec3 from = this.body.pos().add(0.0, 1.25, 0.0);
+		Vec3 to = from.add(-Math.sin(a) * far, Math.tan(Math.toRadians(-this.body.pitch * 0.7)) * far, Math.cos(a) * far);
+		HitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+		return hit.getType() == HitResult.Type.MISS ? far : hit.getLocation().distanceTo(from);
+	}
+
+	private void show(VoyageSession s) {
+		Vec3 at = this.pos(s);
+		seat(this.craft, this.person, at, this.body.yaw, this.body.pitch, this.body.roll);
+		this.craft.progress = (float) Math.min(1.0, this.body.speed() / 1.6);
+	}
+
+	/** Puts a speeder and who sits on it at a place (planet's map; the middle of its underside). */
+	public static void seat(Actor craft, @Nullable Actor person, Vec3 at, float yaw, float pitch, float roll) {
+		craft.x = at.x;
+		craft.y = at.y;
+		craft.z = at.z;
+		craft.yaw = yaw;
+		craft.headYaw = yaw;
+		craft.pitch = pitch;
+		craft.roll = roll;
+
+		if (person != null) {
+			person.x = at.x;
+			person.y = at.y;
+			person.z = at.z;
+			person.yaw = yaw;
+			person.pitch = pitch;
+			person.roll = roll;
+			person.headYaw = yaw;
+			person.pose = Actor.Pose.RIDE;
+		}
+	}
+}

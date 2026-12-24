@@ -39,6 +39,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
+ * --zoom f                               models f times as large
  * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
  * --check                                builds everything, reports, looks for faults
  * </pre>
@@ -50,6 +51,7 @@ public final class PlanetPreview {
 	private static double hour = 11.0;
 	private static double tide = -1.0;
 	private static boolean fog = true;
+	private static double zoom = 1.0;
 	private static double @Nullable [] air;
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
@@ -75,6 +77,7 @@ public final class PlanetPreview {
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
 				case "--no-fog" -> fog = false;
+				case "--zoom" -> zoom = Double.parseDouble(args[++i]);
 				case "--air" -> air = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
 				case "--size" -> {
 					String[] s = args[++i].split("x");
@@ -293,9 +296,9 @@ public final class PlanetPreview {
 		for (int side = 0; side < 2; side++) {
 			double yaw = side == 0 ? 145.0 : -35.0;
 			double angle = Math.toRadians(yaw);
-			double back = size * 1.45 + 0.6;
-			Vec3 eye = middle.add(Math.sin(angle) * back, size * 0.55, -Math.cos(angle) * back);
-			double pitch = Math.toDegrees(Math.atan2(size * 0.55, back));
+			double back = (size * 1.45 + 0.6) / zoom;
+			Vec3 eye = middle.add(Math.sin(angle) * back, size * 0.55 / zoom, -Math.cos(angle) * back);
+			double pitch = Math.toDegrees(Math.atan2(size * 0.55 / zoom, back));
 			Raster raster = new Raster(w, height, eye, yaw, pitch, 50.0, new Sky(13.0, -1.0, false));
 
 			for (int x = -8; x < 8; x++) {
@@ -355,6 +358,11 @@ public final class PlanetPreview {
 		float cos = (float) Math.cos(Math.toRadians(yaw));
 		float sin = (float) Math.sin(Math.toRadians(yaw));
 		return (layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			if (layer == MeshBuilder.Layer.LIGHT) {
+				// (Added light cannot be shown here.)
+				return;
+			}
+
 			BlockQuads.Quad quad = new BlockQuads.Quad();
 
 			for (int i = 0; i < 4; i++) {

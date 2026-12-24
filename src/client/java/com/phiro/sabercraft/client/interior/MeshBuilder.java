@@ -588,6 +588,24 @@ public final class MeshBuilder {
 		return sum;
 	}
 
+	/** Phase 34: any four points with their places in the pen's tile (0..1), seen from the side {@code outward} points to. They may lie a little askew. */
+	public MeshBuilder quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, float u0, float v0, float u1, float v1, Vector3f outward) {
+		Vector3f n = new Vector3f(c).sub(a).cross(new Vector3f(d).sub(b));
+
+		if (n.lengthSquared() < 1.0E-12F) {
+			return this;
+		}
+
+		n.normalize();
+
+		if (n.dot(outward) < 0.0F) {
+			n.negate();
+		}
+
+		this.emit(new Vector3f[] {a, b, c, d}, new float[] {u0, u1, u1, u0}, new float[] {v0, v0, v1, v1}, n);
+		return this;
+	}
+
 	/** A flat polygon facing {@code direction} (its points in either order). */
 	public MeshBuilder polyFacing(List<Vector3f> points, Vector3f direction) {
 		Vector3f n = new Vector3f();
