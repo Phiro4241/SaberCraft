@@ -78,8 +78,7 @@ final class Crew {
 		Wardrobe w = new Wardrobe(b).colours(0xE8BC94, 0x67452E, 0x6E7A4A);
 		w.trunk(InteriorAtlas.CREW_SMUGGLER_TORSO, PeopleTiles.BACK, WHITE, 0.0F, 1.0F, -0.07F);
 		// (The waistcoat's back is black.)
-		w.t.all().tint(0x2E2E32).tile(PeopleTiles.BACK).tube(Tailor.BACK, Tailor.ring(Rig.CHEST, b.torso, b.chestW + 0.002F, -b.chestD - 0.004F, 0.0F),
-				Tailor.ring(Rig.BELLY, b.torso * 0.45F, b.waistW + 0.003F, -b.bellyD - 0.004F, 0.0F), Tailor.ring(Rig.PELVIS, b.torso * 0.13F, b.hipW + 0.003F, -b.hipD - 0.004F, 0.0F));
+		w.behind(PeopleTiles.BACK, 0x2E2E32, 0.004F);
 		w.sleeves(InteriorAtlas.CREW_SMUGGLER_ARM, WHITE, 0.004F, 0.9F).hands(0);
 		w.legs(InteriorAtlas.CREW_SMUGGLER_LEGS, WHITE, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x2C221A, 0.012F, 0.86F);
 		// The waistcoat hangs open.

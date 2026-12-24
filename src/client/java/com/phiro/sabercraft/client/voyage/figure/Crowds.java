@@ -748,7 +748,7 @@ final class Crowds {
 
 		this.w.belt(this.leather, 0.026F, false).pouches(this.leather, 0.026F, this.one(50, 1 | 8, 2 | 4, 1 | 2 | 16)).atBelt("holster", -this.b.hipW - 0.04F, -this.b.hipD - 0.03F, false);
 
-		if (this.pick(65, 3) == 0) {
+		if (this.pick(65, 3) == 0 && dress < 3) {
 			this.w.straps(PeopleTiles.BANDOLIER, this.leather, 0.03F, true);
 		}
 

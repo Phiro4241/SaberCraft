@@ -127,6 +127,16 @@ final class Wardrobe {
 		return this;
 	}
 
+	/** Another cloth over the back alone. */
+	Wardrobe behind(int tile, int colour, float g) {
+		Tailor t = this.t.solid().tint(colour).tile(tile);
+		Ring[] fine = this.rings(g, 1.0F, -0.07F);
+		t.mid().tube(Tailor.BACK, fine);
+		t.far().tube(Tailor.BACK, fine[0], fine[fine.length - 1]);
+		t.all();
+		return this;
+	}
+
 	Wardrobe shirt(int front, int back, int colour) {
 		return this.trunk(front, back, colour, 0.0F, 1.0F, -0.07F);
 	}
@@ -189,11 +199,11 @@ final class Wardrobe {
 	Wardrobe tails(int front, int back, int colour, int lining, float g, float gap, float length) {
 		Tailor t = this.t.solid().tint(colour).all();
 		float w = this.b.hipW + g;
-		float y0 = this.b.torso * 0.02F;
+		float y0 = this.b.torso * 0.1F;
 		float y1 = -this.b.leg * 0.47F * length;
 		float zf = this.b.hipD + g;
 		float zb = -this.b.hipD - g;
-		float flare = 0.022F + 0.03F * length;
+		float flare = 0.022F + 0.03F * length + (this.skirtOut > 0.0F ? 0.034F : 0.0F);
 
 		for (int side = -1; side <= 1; side += 2) {
 			int flap = side < 0 ? Rig.FLAP_R : Rig.FLAP_L;
@@ -1250,7 +1260,9 @@ final class Wardrobe {
 		float h = this.b.torso;
 		float z = -this.b.chestD - 0.014F;
 		float low = -this.b.leg * length;
-		float[][] rows = {{h * 0.99F, half * 0.86F, z}, {h * 0.48F, half, z}, {h * -0.02F, half * 1.1F, z}, {low, half * 1.24F, z}};
+		// (It keeps clear of a skirt.)
+		float out = this.skirtOut > 0.0F ? Math.max(0.0F, this.skirtOut - this.b.chestD) + 0.03F : 0.0F;
+		float[][] rows = {{h * 0.99F, half * 0.86F, z}, {h * 0.48F, half, z}, {h * -0.02F, half * 1.1F, z - out * 1.6F}, {low, half * 1.24F, z - out + low * this.skirtFlare}};
 		int[] bones = {Rig.CAPE1, Rig.CAPE2, Rig.CAPE3, Rig.CAPE3};
 		t.tint(colour).tile(tile).drape(-1, rows, bones);
 		t.mid().tint(inside).drape(1, rows, bones);

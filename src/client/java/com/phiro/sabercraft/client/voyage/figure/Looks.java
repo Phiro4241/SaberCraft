@@ -582,8 +582,7 @@ final class Looks {
 		Wardrobe w = new Wardrobe(b).colours(0x8E6044, 0xA6A29C, 0x4A3A2C);
 		w.legs(PeopleTiles.TROUSERS, 0xC9C0A8, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x4A3626, 0.012F, 0.95F);
 		w.trunk(Folk2Tiles.FLEET_FRONT, PeopleTiles.BACK, 0xFFFFFF, 0.01F, 1.0F, -0.07F);
-		w.t.all().tint(0x55697F).tile(PeopleTiles.COAT_BACK).tube(Tailor.BACK, Tailor.ring(Rig.CHEST, b.torso, b.chestW + 0.011F, -b.chestD - 0.013F, 0.0F),
-				Tailor.ring(Rig.BELLY, b.torso * 0.45F, b.waistW + 0.012F, -b.bellyD - 0.013F, 0.0F), Tailor.ring(Rig.PELVIS, b.torso * -0.07F, b.hipW + 0.012F, -b.hipD - 0.013F, 0.0F));
+		w.behind(PeopleTiles.COAT_BACK, 0x55697F, 0.014F);
 		w.sleeves(PeopleTiles.SLEEVE, 0x55697F, 0.014F, 1.0F).cuffs(0xDCD2B6, 0.02F, 0.8F, 1.0F).hands(0x3E3630);
 		w.armband(1, PeopleTiles.LINEN, 0x1A1A1E, 0.02F, 0.42F, 0.66F);
 		w.collar(PeopleTiles.FELT, 0x55697F, 0.06F, 0.014F);
