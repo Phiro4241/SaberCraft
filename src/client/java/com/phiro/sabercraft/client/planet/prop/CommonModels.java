@@ -330,8 +330,8 @@ final class CommonModels {
 			crate(k, 1.86, 0.44, 0.56, CommonTiles.WOOD_GREY, 0xFFFFFFFF, true);
 			handles(k, 0.93, 0.3);
 			k.mat(CommonTiles.SCRIPT, 0xFF4A4038).onSouth(-0.35, 0.14, 0.35, 0.33, 0.284, 0, 0, 1, 0.55);
-			k.mat(CommonTiles.ROPE).tube(0.02, 4, false, 0.5, 0, 0.3, 0.5, 0.49, 0.3, 0.5, 0.49, -0.3, 0.5, 0, -0.3);
-			k.tube(0.02, 4, false, -0.5, 0, 0.3, -0.5, 0.49, 0.3, -0.5, 0.49, -0.3, -0.5, 0, -0.3);
+			k.mat(CommonTiles.ROPE).soft(0.02, 4, 0.5, 0, 0.3, 0.5, 0.49, 0.3, 0.5, 0.49, -0.3, 0.5, 0, -0.3);
+			k.soft(0.02, 4, -0.5, 0, 0.3, -0.5, 0.49, 0.3, -0.5, 0.49, -0.3, -0.5, 0, -0.3);
 		}
 	}
 
@@ -626,8 +626,8 @@ final class CommonModels {
 			return Kit.p(cx * out * sx, up * sy + (j == 5 ? 0.01 : 0), cz * out * sz);
 		});
 		k.mat(CommonTiles.ROPE);
-		k.tube(0.02, 4, false, -0.35 * sx, 0.02, sz * 1.16, -0.35 * sx, 0.53 * sy, sz * 0.88, -0.33 * sx, 0.96 * sy, sz * 0.72, -0.3 * sx, sy * 1.04, 0, -0.33 * sx, 0.96 * sy, -sz * 0.72, -0.35 * sx, 0.53 * sy, -sz * 0.88, -0.35 * sx, 0.02, -sz * 1.16);
-		k.tube(0.02, 4, false, 0.35 * sx, 0.02, sz * 1.16, 0.35 * sx, 0.53 * sy, sz * 0.88, 0.33 * sx, 0.98 * sy, sz * 0.72, 0.3 * sx, sy * 1.06, 0, 0.33 * sx, 0.98 * sy, -sz * 0.72, 0.35 * sx, 0.53 * sy, -sz * 0.88, 0.35 * sx, 0.02, -sz * 1.16);
+		k.soft(0.02, 4, -0.35 * sx, 0.02, sz * 1.16, -0.35 * sx, 0.53 * sy, sz * 0.88, -0.33 * sx, 0.96 * sy, sz * 0.72, -0.3 * sx, sy * 1.04, 0, -0.33 * sx, 0.96 * sy, -sz * 0.72, -0.35 * sx, 0.53 * sy, -sz * 0.88, -0.35 * sx, 0.02, -sz * 1.16);
+		k.soft(0.02, 4, 0.35 * sx, 0.02, sz * 1.16, 0.35 * sx, 0.53 * sy, sz * 0.88, 0.33 * sx, 0.98 * sy, sz * 0.72, 0.3 * sx, sy * 1.06, 0, 0.33 * sx, 0.98 * sy, -sz * 0.72, 0.35 * sx, 0.53 * sy, -sz * 0.88, 0.35 * sx, 0.02, -sz * 1.16);
 		// A corner of what lies under it, and two stones on the hem.
 		k.at(sx * 0.62, 0, sz * 0.62, 22);
 		k.mat(CommonTiles.WOOD_GREY).box(-0.3, 0.02, -0.25, 0.3, 0.3, 0.32).end();

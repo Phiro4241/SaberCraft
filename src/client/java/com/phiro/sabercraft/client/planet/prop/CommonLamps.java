@@ -582,7 +582,7 @@ final class CommonLamps {
 		k.mat(CommonTiles.PAINT, 0xFFB8C0BC).bev(-1.06, 2.68, -0.13, 1.06, 2.84, 0.13, 0.03, Kit.ALL);
 		k.holo(kind == 0 ? CommonTiles.HOLO_A : CommonTiles.HOLO_B, tone, 235);
 		k.onSouth(-0.86, 0.46, 0.86, 2.6, 0.02, 0, 0, 1, 1).onNorth(-0.86, 0.46, 0.86, 2.6, -0.02, 0, 0, 1, 1).lit();
-		k.mat(CommonTiles.CABLES).tube(0.03, 5, false, 0.8, 0.12, -0.22, 0.86, 0.05, -0.42, 1.2, 0.03, -0.5, 1.6, 0.03, -0.46);
+		k.mat(CommonTiles.CABLES).soft(0.03, 5, 0.8, 0.12, -0.22, 0.86, 0.05, -0.42, 1.2, 0.03, -0.5, 1.6, 0.03, -0.46);
 	}
 
 	// --- Cloth ---------------------------------------------------------------------------------------------

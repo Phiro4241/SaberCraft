@@ -3,6 +3,7 @@ package com.phiro.sabercraft.client.planet.prop;
 import java.util.List;
 
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 import net.minecraft.util.Mth;
 
@@ -204,8 +205,9 @@ final class Kit {
 
 	/** A rectangle of the material: its top left corner seen from the front, the edges right and down; {@code turned}: the grain runs down. */
 	Kit face(Vector3f o, Vector3f du, Vector3f dv, boolean turned) {
-		float w = (turned ? dv : du).length() / this.scale;
-		float h = (turned ? du : dv).length() / this.scale;
+		float size = this.scale <= 0.0F ? 1.0F : this.scale;
+		float w = (turned ? dv : du).length() / size;
+		float h = (turned ? du : dv).length() / size;
 
 		if (w < 1.0E-4F || h < 1.0E-4F) {
 			return this;
@@ -586,6 +588,26 @@ final class Kit {
 		return this.tube(radius, segments, closed, at);
 	}
 
+	/** A soft line through points: ropes, hoses and cables that lie or hang loosely; two pieces between each pair of points. */
+	Kit soft(double radius, int segments, double... xyz) {
+		int n = xyz.length / 3;
+		Vector3f[] at = new Vector3f[(n - 1) * 2 + 1];
+
+		for (int i = 0; i < n; i++) {
+			at[i * 2] = p(xyz[i * 3], xyz[i * 3 + 1], xyz[i * 3 + 2]);
+		}
+
+		for (int i = 0; i + 1 < n; i++) {
+			Vector3f a = at[Math.max(0, i - 1) * 2];
+			Vector3f b = at[i * 2];
+			Vector3f c = at[i * 2 + 2];
+			Vector3f d = at[Math.min(n - 1, i + 2) * 2];
+			at[i * 2 + 1] = new Vector3f(b).add(c).mul(0.5625F).sub(new Vector3f(a).add(d).mul(0.0625F));
+		}
+
+		return this.tube(radius, segments, false, at);
+	}
+
 	Kit tube(double radius, int segments, boolean closed, Vector3f[] at) {
 		int n = at.length;
 		Vector3f[][] rings = new Vector3f[n][segments];
@@ -694,6 +716,21 @@ final class Kit {
 		return this.tube(rod, segments, true, at);
 	}
 
+	/** Bolt heads in a row from one point to another. */
+	Kit bolts(double ax, double ay, double az, double bx, double by, double bz, int count, double size) {
+		double e = size / 2;
+
+		for (int i = 0; i < count; i++) {
+			double t = count == 1 ? 0.5 : i / (double) (count - 1);
+			double x = ax + (bx - ax) * t;
+			double y = ay + (by - ay) * t;
+			double z = az + (bz - az) * t;
+			this.box(x - e, y - e, z - e, x + e, y + e, z + e);
+		}
+
+		return this;
+	}
+
 	/** A bow of a round rod in the plane through its two ends and {@code up}; for handles and brackets. */
 	Kit bow(double ax, double ay, double az, double bx, double by, double bz, double hx, double hy, double hz, double rod, int steps, int segments) {
 		Vector3f[] at = new Vector3f[steps + 1];
@@ -738,6 +775,16 @@ final class Kit {
 
 	/** A surface of na x nb pieces; a runs to the right and b down as seen from its front. The tile covers {@code scale} blocks, or all of it once with scale 0. */
 	Kit surface(int na, int nb, Surface f) {
+		return this.surface(na, nb, f, null);
+	}
+
+	/** Which pieces of a surface are missing. */
+	@FunctionalInterface
+	interface Hole {
+		boolean at(int i, int j);
+	}
+
+	Kit surface(int na, int nb, Surface f, @Nullable Hole hole) {
 		Vector3f[][] at = new Vector3f[na + 1][nb + 1];
 
 		for (int i = 0; i <= na; i++) {
@@ -767,9 +814,32 @@ final class Kit {
 
 		for (int i = 0; i < na; i++) {
 			for (int j = 0; j < nb; j++) {
+				if (hole != null && hole.at(i, j)) {
+					continue;
+				}
+
 				float u0 = su * (i % pu) / pu;
 				float v0 = sv * (j % pv) / pv;
 				this.quad(at[i][j], at[i][j + 1], at[i + 1][j + 1], at[i + 1][j], u0, v0, u0 + su / pu, v0 + sv / pv);
+			}
+		}
+
+		return this;
+	}
+
+	/** A part of a tile (u0, v0 to u1, v1) laid once over a surface: pictures on curved things. */
+	Kit surface(int na, int nb, Surface f, @Nullable Hole hole, double u0, double v0, double u1, double v1) {
+		for (int i = 0; i < na; i++) {
+			for (int j = 0; j < nb; j++) {
+				if (hole != null && hole.at(i, j)) {
+					continue;
+				}
+
+				float a = i / (float) na;
+				float b = j / (float) nb;
+				float c = (i + 1) / (float) na;
+				float d = (j + 1) / (float) nb;
+				this.quad(f.at(a, b), f.at(a, d), f.at(c, d), f.at(c, b), u0 + (u1 - u0) * a, v0 + (v1 - v0) * b, u0 + (u1 - u0) * c, v0 + (v1 - v0) * d);
 			}
 		}
 
