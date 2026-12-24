@@ -55,6 +55,7 @@ public class SaberCraft implements ModInitializer {
 		com.phiro.sabercraft.story.Story.init();
 		// Phase 34: the planet of chapter 2.
 		com.phiro.sabercraft.planet.OsmaraWorld.init();
+		com.phiro.sabercraft.voyage.Voyage.init();
 		LOGGER.info("SaberCraft initialized");
 	}
 

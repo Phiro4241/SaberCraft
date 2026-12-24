@@ -138,7 +138,7 @@ public final class Seats {
 		ServerLevel level = (ServerLevel) player.level();
 		Vec3 at = seat.at().add(origin.getX(), origin.getY(), origin.getZ());
 		// Phase 22: a seat one of the story's people sits on stays theirs.
-		Component sitter = com.phiro.sabercraft.story.Story.sitterAt(origin, at);
+		Component sitter = com.phiro.sabercraft.story.Stories.sitterAt(origin, at);
 
 		if (sitter != null) {
 			return Component.translatableWithFallback("sabercraft.seat.taken", "%s is sitting there.", sitter);

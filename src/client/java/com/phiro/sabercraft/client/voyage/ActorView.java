@@ -1,0 +1,122 @@
+package com.phiro.sabercraft.client.voyage;
+
+import com.phiro.sabercraft.network.VoyageActorsPayload;
+import com.phiro.sabercraft.voyage.Actor;
+
+/**
+ * Phase 34: an actor as it is drawn in one frame: between the server's last two words of it. Its
+ * position is relative to the corner of the place ({@link ActorScene#origin}).
+ */
+public final class ActorView {
+	private static final Actor.Pose[] POSES = Actor.Pose.values();
+
+	public final int id;
+	public final VoyageActorsPayload.Def def;
+	/** The model's name and what stands after its colon. */
+	public final String model;
+	public final String variant;
+	VoyageActorsPayload.Snap last;
+	VoyageActorsPayload.Snap now;
+	long lastAt;
+	long nowAt;
+	/** The position drawn. */
+	public double x;
+	public double y;
+	public double z;
+	public float yaw;
+	public float head;
+	public float headPitch;
+	public float pitch;
+	public float roll;
+	/** How fast it goes (blocks a tick, smoothed) and how far its legs have gone (blocks walked). */
+	public float speed;
+	public float walked;
+	/** Seconds of the frame clock (the same for all). */
+	public float time;
+	/** How long the animation and the reaction have gone on (ticks, fractions too). */
+	public float actAge;
+	public float reactAge;
+	/** How long the actor has held this pose, 0 to 1 in the first half second (to blend into it), and the one before. */
+	public float poseIn = 1.0F;
+	public Actor.Pose pose = Actor.Pose.STAND;
+	public Actor.Pose poseBefore = Actor.Pose.STAND;
+	/** A value of its own for each model to keep something from frame to frame. */
+	public final float[] memory = new float[16];
+	/** Distance to the camera (blocks). */
+	public double distance;
+
+	ActorView(VoyageActorsPayload.Def def, VoyageActorsPayload.Snap snap, long at) {
+		this.id = def.id();
+		this.def = def;
+		int colon = def.look().indexOf(':');
+		this.model = colon < 0 ? def.look() : def.look().substring(0, colon);
+		this.variant = colon < 0 ? "" : def.look().substring(colon + 1);
+		this.last = snap;
+		this.now = snap;
+		this.lastAt = at;
+		this.nowAt = at;
+		this.pose = POSES[Math.floorMod(snap.pose(), POSES.length)];
+		this.poseBefore = this.pose;
+	}
+
+	void receive(VoyageActorsPayload.Snap snap, long at) {
+		this.last = this.now;
+		this.lastAt = this.nowAt;
+		this.now = snap;
+		this.nowAt = at;
+		Actor.Pose next = POSES[Math.floorMod(snap.pose(), POSES.length)];
+
+		if (next != this.pose) {
+			this.poseBefore = this.pose;
+			this.pose = next;
+			this.poseIn = 0.0F;
+		}
+	}
+
+	public String key() {
+		return this.def.key();
+	}
+
+	public String act() {
+		return this.now.act();
+	}
+
+	public String held() {
+		return this.now.held();
+	}
+
+	public int state() {
+		return this.now.state();
+	}
+
+	public float progress() {
+		return this.last.progress() + (this.now.progress() - this.last.progress()) * this.share;
+	}
+
+	public int react() {
+		return this.now.react();
+	}
+
+	public float health() {
+		return this.now.health();
+	}
+
+	public boolean flag(int bit) {
+		return (this.now.flags() & bit) != 0;
+	}
+
+	public int mark() {
+		return this.now.mark();
+	}
+
+	/** A number from the variant ({@code docker:12} is 12), else from its id: the same for the same person. */
+	public int seed() {
+		try {
+			return this.variant.isEmpty() ? this.def.key().hashCode() : Integer.parseInt(this.variant);
+		} catch (NumberFormatException e) {
+			return this.variant.hashCode();
+		}
+	}
+
+	float share;
+}

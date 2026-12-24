@@ -125,6 +125,7 @@ public class SaberCraftClient implements ClientModInitializer {
 		com.phiro.sabercraft.client.story.StoryClient.init();
 		// Phase 34: the planet of chapter 2.
 		com.phiro.sabercraft.client.planet.OsmaraClient.init();
+		com.phiro.sabercraft.client.voyage.VoyageClient.init();
 		ClientTickEvents.END_CLIENT_TICK.register(SaberCraftClient::handleKeys);
 
 		SaberCraft.LOGGER.info(

@@ -362,7 +362,7 @@ public final class Droids {
 		// Phase 24: in the story the ability key always reaches the story's droid, even when the
 		// client still named one gone (respawned at a checkpoint) or far off (left behind, stuck):
 		// the droid of that kind is meant, and ability() brings it back if it is away.
-		if (com.phiro.sabercraft.story.Story.playing(player) && action.equals("ability")) {
+		if (com.phiro.sabercraft.story.Stories.playing(player) && action.equals("ability")) {
 			DroidType meant = null;
 
 			if (player.level().getEntity(entityId) instanceof DroidEntity named && named.owner().equals(player.getUUID())) {
@@ -383,7 +383,7 @@ public final class Droids {
 		if (!(player.level().getEntity(entityId) instanceof DroidEntity droid) || droid.isRemoved()
 				|| droid.distanceToSqr(player.getEyePosition()) > (TARGET_RANGE + 2.0) * (TARGET_RANGE + 2.0)
 				// Phase 19: in the story the key means a droid without looking at it (it may be behind in a shaft).
-				|| !player.hasLineOfSight(droid) && !com.phiro.sabercraft.story.Story.playing(player)) {
+				|| !player.hasLineOfSight(droid) && !com.phiro.sabercraft.story.Stories.playing(player)) {
 			return null;
 		}
 
@@ -414,7 +414,7 @@ public final class Droids {
 
 		// Phase 22: in a story only the droid keys work (its ability, wait/follow): no droid is
 		// called, sent home or brought back from the menu or a command; the story decides.
-		if (com.phiro.sabercraft.story.Story.playing(player) && !action.equals("ability") && !action.equals("stay")) {
+		if (com.phiro.sabercraft.story.Stories.playing(player) && !action.equals("ability") && !action.equals("stay")) {
 			return com.phiro.sabercraft.story.Story.lockedMessage();
 		}
 
@@ -520,7 +520,7 @@ public final class Droids {
 	 * R2-V7 and M-31 (never "R2-D2"), elsewhere the type's name.
 	 */
 	static Component name(ServerPlayer player, DroidType type) {
-		if (com.phiro.sabercraft.story.Story.playing(player)) {
+		if (com.phiro.sabercraft.story.Stories.playing(player)) {
 			Component story = com.phiro.sabercraft.story.Story.droidName(type);
 
 			if (story != null) {
@@ -536,7 +536,7 @@ public final class Droids {
 		Component name = name(player, type);
 
 		if ((droid == null || droid.level() != player.level() || droid.distanceToSqr(player) > ABILITY_RANGE_SQR)
-				&& com.phiro.sabercraft.story.Story.playing(player) && !narrowNow(player)) {
+				&& com.phiro.sabercraft.story.Stories.playing(player) && !narrowNow(player)) {
 			// Phase 24: in the story a droid left behind (stuck somewhere, gone with a checkpoint)
 			// comes back to the player first: the key never does nothing.
 			if (droid != null && droid.isStaying()) {
@@ -570,7 +570,7 @@ public final class Droids {
 		}
 
 		// Phase 19: in the story the droids do what the story needs (distract, scout, hack, scan).
-		Component story = com.phiro.sabercraft.story.Story.droidAbility(player, type);
+		Component story = com.phiro.sabercraft.story.Stories.droidAbility(player, type);
 
 		if (story != null) {
 			// A short wait of its own (a few seconds), so the droid is not used every tick.
@@ -581,7 +581,7 @@ public final class Droids {
 		}
 
 		// Phase 22: in the story a droid is never the player's own (no repairs, no scans of mobs).
-		if (com.phiro.sabercraft.story.Story.playing(player)) {
+		if (com.phiro.sabercraft.story.Stories.playing(player)) {
 			return Component.translatableWithFallback("sabercraft.story.droid.nothing", "%s has nothing to do here.", name);
 		}
 

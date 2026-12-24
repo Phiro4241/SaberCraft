@@ -165,7 +165,7 @@ public final class SaberCraftCommands {
 
 	/** Phase 22: whether the command's player is in a story (then told it is locked). */
 	private static boolean inStory(CommandContext<CommandSourceStack> context) {
-		return context.getSource().getPlayer() != null && com.phiro.sabercraft.story.Story.refuse(context.getSource().getPlayer());
+		return context.getSource().getPlayer() != null && com.phiro.sabercraft.story.Stories.refuse(context.getSource().getPlayer());
 	}
 
 	private static int challenge(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

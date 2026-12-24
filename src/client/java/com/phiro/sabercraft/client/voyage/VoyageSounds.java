@@ -1,0 +1,53 @@
+package com.phiro.sabercraft.client.voyage;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+
+/** Phase 34: the sounds and the music the server asks for in the second chapter. */
+public final class VoyageSounds {
+	private static String piece = "";
+
+	private VoyageSounds() {
+	}
+
+	static void init() {
+		VoyageClient.on("sound", tag -> play(tag.getStringOr("id", ""), tag.getFloatOr("volume", 1.0F), tag.getFloatOr("pitch", 1.0F), VoyageClient.at(tag)));
+		VoyageClient.on("music", tag -> piece = tag.getStringOr("piece", ""));
+	}
+
+	static void clear() {
+		piece = "";
+	}
+
+	static void tick(Minecraft client) {
+	}
+
+	/** The piece the story asks for now (empty: as the place has it, {@code none}: silence). */
+	public static String piece() {
+		String film = FilmPlayer.music();
+		return film != null ? film : piece;
+	}
+
+	/** Plays a sound of the mod: everywhere, or at a place (world). */
+	public static void play(String id, float volume, float pitch, @Nullable Vec3 at) {
+		Minecraft client = Minecraft.getInstance();
+
+		if (id.isEmpty() || client.level == null) {
+			return;
+		}
+
+		SoundEvent event = SoundEvent.createVariableRangeEvent(SaberCraft.id(id));
+
+		if (at == null) {
+			client.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, volume));
+		} else {
+			client.getSoundManager().play(new SimpleSoundInstance(event, SoundSource.NEUTRAL, volume, pitch, client.level.getRandom(), at.x, at.y, at.z));
+		}
+	}
+}

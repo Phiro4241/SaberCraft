@@ -1,0 +1,489 @@
+package com.phiro.sabercraft.client.voyage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.SectionPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.interior.ArrivalFilm;
+import com.phiro.sabercraft.client.planet.OsmaraSky;
+import com.phiro.sabercraft.client.story.FilmCamera;
+import com.phiro.sabercraft.client.story.StoryKeys;
+import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Films;
+import com.phiro.sabercraft.voyage.Point;
+import com.phiro.sabercraft.voyage.Script;
+
+/**
+ * Phase 34: a film of the second chapter on the client ({@link Film}): the way into black, the wait
+ * for the world round the place, the camera along its shots, the words, and out again.
+ */
+public final class FilmPlayer {
+	/** From when on it can be skipped (ticks), and how long the picture comes back after it. */
+	private static final int SKIP_AFTER = 20;
+	private static final int AFTERGLOW = 12;
+
+	private static @Nullable Film film;
+	/** Into black before it (counting down), whether the player stands in their place, whether it runs. */
+	private static int dip;
+	private static int dipLength = 9;
+	private static boolean placed;
+	private static boolean ready;
+	private static boolean running;
+	private static int age;
+	private static int waited;
+	private static int afterglow;
+	private static boolean hudHidden;
+	private static boolean skipped;
+	private static int lastShot = -1;
+
+	private FilmPlayer() {
+	}
+
+	static void init() {
+		VoyageClient.on("film", tag -> begin(tag.getStringOr("id", ""), tag.getIntOr("dip", 9)));
+		VoyageClient.on("film.placed", tag -> placed = true);
+		VoyageClient.on("film.go", tag -> go());
+		VoyageClient.on("film.end", tag -> end());
+	}
+
+	private static void begin(String id, int dipTicks) {
+		Minecraft client = Minecraft.getInstance();
+		Film next = Films.get(id);
+
+		if (next == null) {
+			SaberCraft.LOGGER.warn("Voyage: no film {}", id);
+			return;
+		}
+
+		TalkScreen.close();
+
+		if (film == null) {
+			hudHidden = client.gui.hud.isHidden();
+		}
+
+		film = next;
+		dipLength = dipTicks;
+		dip = dipTicks;
+		placed = false;
+		ready = false;
+		running = false;
+		skipped = false;
+		age = 0;
+		waited = 0;
+		lastShot = -1;
+		FilmCamera.reset();
+
+		if (!hudHidden && !client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+		}
+
+		client.gui.setScreen(new FilmScreen());
+	}
+
+	private static void go() {
+		if (film != null) {
+			running = true;
+			age = 0;
+		}
+	}
+
+	private static void end() {
+		if (film == null) {
+			return;
+		}
+
+		Minecraft client = Minecraft.getInstance();
+		film = null;
+		running = false;
+		afterglow = AFTERGLOW;
+		OsmaraSky.grey(0.0F);
+		FilmCamera.reset();
+
+		if (!hudHidden && client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+		}
+
+		if (client.gui.screen() instanceof FilmScreen) {
+			client.gui.setScreen(null);
+		}
+	}
+
+	static void clear() {
+		end();
+		afterglow = 0;
+	}
+
+	static void tick(Minecraft client) {
+		if (afterglow > 0) {
+			afterglow--;
+		}
+
+		if (film == null || client.isPaused()) {
+			return;
+		}
+
+		if (client.gui.screen() == null) {
+			client.gui.setScreen(new FilmScreen());
+		}
+
+		if (dip > 0) {
+			dip--;
+		}
+
+		if (!running) {
+			waited++;
+
+			// The world round the place has to be there (and drawn once) before the picture begins.
+			if (placed && !ready && (dip <= 0 && there(client) || waited > 240)) {
+				ready = true;
+				VoyageClient.send("film.ready", film.id);
+			}
+
+			return;
+		}
+
+		age++;
+	}
+
+	private static boolean there(Minecraft client) {
+		if (client.player == null || client.level == null || client.gui.screen() != null && !(client.gui.screen() instanceof FilmScreen)) {
+			return false;
+		}
+
+		int cx = SectionPos.blockToSectionCoord(client.player.getX());
+		int cz = SectionPos.blockToSectionCoord(client.player.getZ());
+		int distance = Math.min(6, client.options.getEffectiveRenderDistance() - 1);
+
+		for (int dx = -distance; dx <= distance; dx++) {
+			for (int dz = -distance; dz <= distance; dz++) {
+				if (client.level.getChunkSource().getChunk(cx + dx, cz + dz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false) == null) {
+					return false;
+				}
+			}
+		}
+
+		return waited > 14 && (client.levelRenderer.hasRenderedAllSections() || waited > 120);
+	}
+
+	/** Whether a film goes on (also the way into it). */
+	public static boolean running() {
+		return film != null;
+	}
+
+	public static @Nullable String name() {
+		return film == null ? null : film.id;
+	}
+
+	private static float time(float partial) {
+		return running ? Math.min(film.length() - 0.01F, age + partial) : 0.0F;
+	}
+
+	public static Film.@Nullable Shot shot(float partial) {
+		return film == null || film.shots().isEmpty() ? null : film.shots().get(film.shotAt(time(partial)));
+	}
+
+	/** The music the film wants: null: none of its own. */
+	public static @Nullable String music() {
+		return film == null ? null : film.music;
+	}
+
+	// --- The camera ----------------------------------------------------------------------------------------
+
+	private static final class Stage implements Point.Stage {
+		private final float partial;
+		private final Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+
+		Stage(float partial) {
+			this.partial = partial;
+		}
+
+		@Override
+		public Vec3 feet(String key) {
+			ActorView actor = key.isEmpty() ? null : ActorScene.actor(key);
+
+			if (actor != null) {
+				return new Vec3(actor.x, actor.y, actor.z);
+			}
+
+			return Minecraft.getInstance().player.getPosition(this.partial).subtract(this.corner);
+		}
+
+		@Override
+		public float yaw(String key) {
+			ActorView actor = key.isEmpty() ? null : ActorScene.actor(key);
+			return actor != null ? actor.yaw : Minecraft.getInstance().player.getViewYRot(this.partial);
+		}
+	}
+
+	private static float ease(Film.Ease ease, float u) {
+		return switch (ease) {
+			case SMOOTH -> u * u * (3.0F - 2.0F * u);
+			case EVEN -> u;
+			case OUT -> 1.0F - (1.0F - u) * (1.0F - u);
+			case IN -> u * u;
+		};
+	}
+
+	/** The camera now, or null: the game's own. */
+	public static ArrivalFilm.@Nullable Shot camera(float partial) {
+		Film.Shot shot = shot(partial);
+		Minecraft client = Minecraft.getInstance();
+
+		if (shot == null || client.player == null || shot.eyes || !running && dip > 0) {
+			return null;
+		}
+
+		ActorScene.place(partial);
+		Stage stage = new Stage(partial);
+		Vec3 corner = stage.corner;
+		float t = time(partial);
+		FilmCamera.Plan plan = at -> {
+			float u = ease(shot.ease, Mth.clamp((at - shot.from) / Math.max(1.0F, shot.to - shot.from), 0.0F, 1.0F));
+			Vec3 camera = shot.camera.in(stage).lerp(shot.cameraEnd.in(stage), u).add(corner);
+			Vec3 look = shot.look.in(stage).lerp(shot.lookEnd.in(stage), u).add(corner);
+			return look(camera, look);
+		};
+		ArrivalFilm.Shot planned = plan.at(t);
+
+		if (shot.fitted) {
+			float u = ease(shot.ease, Mth.clamp((t - shot.from) / Math.max(1.0F, shot.to - shot.from), 0.0F, 1.0F));
+			Vec3 at = shot.look.in(stage).lerp(shot.lookEnd.in(stage), u).add(corner);
+			Vec3 back = planned.position().subtract(at);
+			// (Of a view into the distance only the last few blocks before the camera have to be clear.)
+			double reach = Math.min(1.0, back.length() * 0.4);
+			Vec3 about = back.lengthSqr() < 1.0E-4 ? at : back.length() > 14.0 ? planned.position().subtract(back.normalize().scale(4.0)) : at.add(back.normalize().scale(reach));
+			List<AABB> bodies = new ArrayList<>();
+
+			if (!shot.without) {
+				bodies.add(client.player.getBoundingBox().move(client.player.getPosition(partial).subtract(client.player.position())));
+			}
+
+			for (ActorView actor : ActorScene.actors()) {
+				if (actor.def.scale() * actor.def.height() < 3.0F && actor.distance < 30.0) {
+					bodies.add(VoyageInput.box(actor).move(corner));
+				}
+			}
+
+			planned = FilmCamera.settle(film.id + ":" + film.shotAt(t), t, shot.from, shot.to, plan, about, bodies, shot.without ? null : client.player.getEyePosition(partial));
+		}
+
+		if (shot.shake > 0.0F) {
+			double s = shot.shake;
+			planned = new ArrivalFilm.Shot(planned.position().add(Math.sin(t * 1.9) * 0.05 * s, Math.sin(t * 2.7 + 1.0) * 0.05 * s, Math.sin(t * 2.3 + 2.0) * 0.05 * s),
+					planned.yaw() + (float) (Math.sin(t * 2.1) * 0.5 * s), planned.pitch() + (float) (Math.sin(t * 2.9 + 0.5) * 0.4 * s));
+		}
+
+		return planned;
+	}
+
+	static ArrivalFilm.Shot look(Vec3 camera, Vec3 at) {
+		Vec3 to = at.subtract(camera);
+		return new ArrivalFilm.Shot(camera, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+	}
+
+	/** How much closer or wider the picture is (1: as always). */
+	public static float fov(float partial) {
+		Film.Shot shot = running ? shot(partial) : null;
+
+		if (shot == null) {
+			return 1.0F;
+		}
+
+		float u = ease(shot.ease, Mth.clamp((time(partial) - shot.from) / Math.max(1.0F, shot.to - shot.from), 0.0F, 1.0F));
+		return Mth.lerp(u, shot.fov, shot.fovEnd);
+	}
+
+	/** Whether the player is seen from outside now. */
+	public static boolean outside(float partial) {
+		Film.Shot shot = running ? shot(partial) : null;
+		return shot != null && !shot.eyes && !shot.black;
+	}
+
+	/** Whether the player's own body is left out of the picture. */
+	public static boolean withoutPlayer() {
+		Film.Shot shot = running ? shot(0.0F) : null;
+		return shot != null && shot.without;
+	}
+
+	/** Black over the game after a film (0..1), for the HUD. */
+	static float afterglow(float partial) {
+		return film != null ? 0.0F : Mth.clamp((afterglow - partial) / AFTERGLOW, 0.0F, 1.0F);
+	}
+
+	public static boolean isScreen(@Nullable Screen screen) {
+		return screen instanceof FilmScreen;
+	}
+
+	// --- The picture -----------------------------------------------------------------------------------------
+
+	private static final class FilmScreen extends Screen {
+		FilmScreen() {
+			super(Component.empty());
+		}
+
+		@Override
+		protected void init() {
+			org.lwjgl.glfw.GLFW.glfwSetInputMode(Minecraft.getInstance().getWindow().handle(), org.lwjgl.glfw.GLFW.GLFW_CURSOR,
+					org.lwjgl.glfw.GLFW.GLFW_CURSOR_HIDDEN);
+		}
+
+		@Override
+		public void removed() {
+			org.lwjgl.glfw.GLFW.glfwSetInputMode(Minecraft.getInstance().getWindow().handle(), org.lwjgl.glfw.GLFW.GLFW_CURSOR,
+					org.lwjgl.glfw.GLFW.GLFW_CURSOR_NORMAL);
+		}
+
+		@Override
+		public boolean keyPressed(KeyEvent event) {
+			// Only Space and Escape skip; nothing else does anything here.
+			if (film != null && running && age >= SKIP_AFTER && film.skips && !skipped && StoryKeys.skipsFilm(event)) {
+				skipped = true;
+				VoyageClient.send("film.skip", film.id);
+			}
+
+			return true;
+		}
+
+		@Override
+		public boolean keyReleased(KeyEvent event) {
+			return true;
+		}
+
+		@Override
+		public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+			return true;
+		}
+
+		@Override
+		public boolean mouseReleased(MouseButtonEvent event) {
+			return true;
+		}
+
+		@Override
+		public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+			return true;
+		}
+
+		@Override
+		public boolean shouldCloseOnEsc() {
+			return false;
+		}
+
+		@Override
+		public boolean isPauseScreen() {
+			return false;
+		}
+
+		@Override
+		public boolean isInGameUi() {
+			return true;
+		}
+
+		@Override
+		public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		}
+
+		@Override
+		public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+			if (film == null) {
+				return;
+			}
+
+			int bar = Math.max(18, this.height / 9);
+
+			if (!running || skipped) {
+				float in = skipped ? 1.0F : Mth.clamp(1.0F - (dip - a) / dipLength, 0.0F, 1.0F);
+				int rise = Math.round(bar * in);
+				graphics.fill(0, 0, this.width, this.height, Math.round(in * 255.0F) << 24);
+				graphics.fill(0, 0, this.width, rise, 0xFF000000);
+				graphics.fill(0, this.height - rise, this.width, this.height, 0xFF000000);
+				return;
+			}
+
+			float t = time(a);
+			Film.Shot shot = film.shots().get(film.shotAt(t));
+			OsmaraSky.grey(shot.grey);
+			float cover = shot.black ? 1.0F : 0.0F;
+
+			if (shot.fadeIn > 0) {
+				cover = Math.max(cover, 1.0F - (t - shot.from) / shot.fadeIn);
+			}
+
+			if (shot.fadeOut > 0) {
+				cover = Math.max(cover, 1.0F - (shot.to - t) / shot.fadeOut);
+			}
+
+			// Every film comes out of black and goes back into it.
+			float edge = Math.max(1.0F - t / 8.0F, 1.0F - (film.length() - t) / 8.0F);
+
+			if (cover > 0.0F) {
+				graphics.fill(0, 0, this.width, this.height, Math.round(Mth.clamp(cover, 0.0F, 1.0F) * 255.0F) << 24 | (shot.white && !shot.black ? 0xF6F8FA : 0));
+			}
+
+			if (edge > 0.0F) {
+				graphics.fill(0, 0, this.width, this.height, Math.round(Mth.clamp(edge, 0.0F, 1.0F) * 255.0F) << 24);
+			}
+
+			graphics.fill(0, 0, this.width, bar, 0xFF000000);
+			graphics.fill(0, this.height - bar, this.width, this.height, 0xFF000000);
+
+			for (Film.Title title : film.titles()) {
+				if (t >= title.from() && t < title.to()) {
+					float in = Mth.clamp(Math.min(t - title.from(), title.to() - t) / 14.0F, 0.0F, 1.0F);
+					VoyageHud.title(graphics, this.font, this.width, this.height, title.key(), title.under(), in);
+				}
+			}
+
+			for (Film.Line line : film.lines()) {
+				if (t >= line.from() && t < line.to()) {
+					float in = Mth.clamp(Math.min(t - line.from(), line.to() - t) / 5.0F, 0.0F, 1.0F);
+					this.words(graphics, bar, line, in);
+				}
+			}
+
+			if (film.skips && t >= SKIP_AFTER && t < 130.0F) {
+				int alpha = Math.round(Mth.clamp(Math.min(t - SKIP_AFTER, 130.0F - t) / 10.0F, 0.0F, 1.0F) * 150.0F);
+				Component skip = Component.translatable("sabercraft.story.film.skip");
+				graphics.text(this.font, skip, this.width - this.font.width(skip) - 8, bar / 2 - 4, Math.max(4, alpha) << 24 | 0xB8C0CC);
+			}
+		}
+
+		private void words(GuiGraphicsExtractor graphics, int bar, Film.Line line, float in) {
+			int alpha = Math.max(4, Math.round(in * 255.0F));
+			boolean scene = line.voice() == Script.Voice.SCENE;
+			Component name = line.speaker().isEmpty() ? Component.empty() : VoyageHud.name(line.speaker());
+			List<FormattedCharSequence> rows = this.font.split(VoyageClient.text(line.key()), Math.max(120, Math.min(420, this.width - 60)));
+			int count = Math.min(3, rows.size());
+			int high = (line.speaker().isEmpty() ? 0 : 11) + 10 * count;
+			int y = Math.min(this.height - bar + Math.max(2, (bar - high) / 2), this.height - 4 - high);
+
+			if (!line.speaker().isEmpty()) {
+				graphics.centeredText(this.font, name, this.width / 2, y, alpha << 24 | VoyageHud.colour(line.speaker(), line.voice() == Script.Voice.RADIO));
+				y += 11;
+			}
+
+			for (int i = 0; i < count; i++) {
+				graphics.centeredText(this.font, rows.get(i), this.width / 2, y + i * 10, alpha << 24 | (scene ? 0xB0B8C4 : 0xECEFF4));
+			}
+		}
+	}
+
+	// --- For the tests ------------------------------------------------------------------------------------------
+
+	public static int ageForTest() {
+		return running ? age : -1;
+	}
+}

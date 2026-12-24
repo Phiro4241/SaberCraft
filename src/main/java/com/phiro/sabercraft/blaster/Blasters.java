@@ -126,7 +126,7 @@ public final class Blasters {
 		});
 		ServerPlayNetworking.registerGlobalReceiver(SelectBlasterPayload.TYPE, (payload, context) -> {
 			// Phase 22: not while a story runs.
-			if (!com.phiro.sabercraft.story.Story.refuse(context.player())) {
+			if (!com.phiro.sabercraft.story.Stories.refuse(context.player())) {
 				select(context.player(), payload);
 			}
 		});

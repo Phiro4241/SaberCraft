@@ -38,6 +38,10 @@ public abstract class CameraMixin {
 	@Shadow
 	private boolean detached;
 	@Shadow
+	private float xRot;
+	@Shadow
+	private float yRot;
+	@Shadow
 	@Final
 	private Quaternionf rotation;
 	@Shadow
@@ -58,7 +62,15 @@ public abstract class CameraMixin {
 
 	@Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
 	private void sabercraft$storyZoom(float partialTicks, CallbackInfoReturnable<Float> cir) {
-		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks);
+		// Phase 34: a film of the second chapter closes in or opens as it was written, whatever the setting.
+		float film = com.phiro.sabercraft.client.voyage.FilmPlayer.fov(partialTicks);
+
+		if (film != 1.0F) {
+			cir.setReturnValue(cir.getReturnValueF() * film);
+			return;
+		}
+
+		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks) * com.phiro.sabercraft.client.voyage.TalkScreen.fov(partialTicks);
 
 		if (scale != 1.0F) {
 			float effect = net.minecraft.client.Minecraft.getInstance().options.fovEffectScale().get().floatValue();
@@ -89,6 +101,22 @@ public abstract class CameraMixin {
 			}
 
 			return;
+		}
+
+		// Phase 34: a film of the second chapter.
+		com.phiro.sabercraft.client.interior.ArrivalFilm.Shot shot = com.phiro.sabercraft.client.voyage.FilmPlayer.camera(partialTicks);
+
+		if (shot != null) {
+			this.setRotation(shot.yaw(), shot.pitch());
+			this.setPosition(shot.position());
+			this.detached = com.phiro.sabercraft.client.voyage.FilmPlayer.outside(partialTicks) && !com.phiro.sabercraft.client.voyage.FilmPlayer.withoutPlayer();
+			return;
+		}
+
+		float[] shaking = com.phiro.sabercraft.client.voyage.VoyageEffects.shaking(partialTicks);
+
+		if (shaking[0] != 0.0F || shaking[1] != 0.0F) {
+			this.setRotation(this.yRot + shaking[0], this.xRot + shaking[1]);
 		}
 
 		if (this.detached) {

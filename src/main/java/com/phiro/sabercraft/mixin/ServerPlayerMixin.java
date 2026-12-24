@@ -35,7 +35,7 @@ abstract class ServerPlayerMixin {
 	private void sabercraft$keepStorySaber(ItemStack stack, boolean randomly, boolean thrownFromHand, CallbackInfoReturnable<ItemEntity> info) {
 		ServerPlayer player = (ServerPlayer) (Object) this;
 
-		if (com.phiro.sabercraft.story.Story.keepSaber(player, stack)) {
+		if (com.phiro.sabercraft.story.Stories.keepSaber(player, stack)) {
 			info.setReturnValue(null);
 		}
 	}

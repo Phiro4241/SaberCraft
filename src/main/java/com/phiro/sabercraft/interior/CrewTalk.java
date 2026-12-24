@@ -104,7 +104,7 @@ public final class CrewTalk {
 		}
 
 		// Phase 19: in a story's ship the people are the story's (spoken to through the story).
-		if (com.phiro.sabercraft.story.Story.at(origin) != null) {
+		if (com.phiro.sabercraft.story.Stories.holds(origin)) {
 			return false;
 		}
 

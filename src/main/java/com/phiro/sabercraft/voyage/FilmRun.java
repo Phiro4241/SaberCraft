@@ -1,0 +1,184 @@
+package com.phiro.sabercraft.voyage;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Phase 34: a film going on, on the server: it begins when the client says that the world round it
+ * is there, lets everything happen at its tick, and at its end (or when it is skipped) leaves
+ * everything as the film leaves it.
+ */
+final class FilmRun {
+	/** How long the client's word is waited for at most (ticks), and how long the way into black takes. */
+	private static final int WAIT = 300;
+	private static final int DIP = 9;
+
+	private final VoyageSession session;
+	final Film film;
+	private final String quest;
+	private final @Nullable Runnable then;
+	private int age = -1;
+	private int waited;
+	private int event;
+	private boolean over;
+	private boolean placed;
+	private @Nullable Vec3 stand;
+	boolean skipping;
+
+	FilmRun(VoyageSession session, Film film, String quest, @Nullable Runnable then) {
+		this.session = session;
+		this.film = film;
+		this.quest = quest;
+		this.then = then;
+	}
+
+	void begin() {
+		ServerPlayer player = this.session.player();
+		player.stopUsingItem();
+		player.setDeltaMovement(Vec3.ZERO);
+		player.setInvulnerable(true);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", this.film.id);
+		tag.putInt("dip", DIP);
+		this.session.cue("film", tag);
+		this.session.dirty = true;
+	}
+
+	private void place() {
+		this.placed = true;
+		Where at = this.film.stand(this.session);
+
+		if (at != null) {
+			this.session.tp(at);
+		}
+
+		this.stand = this.session.pos();
+	}
+
+	/** The client has the world round the player and the black before the first picture. */
+	void ready(String id) {
+		if (id.equals(this.film.id) && this.placed && this.age < 0) {
+			this.age = 0;
+			this.start();
+		}
+	}
+
+	private void start() {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", this.film.id);
+		this.session.cue("film.go", tag);
+	}
+
+	void tick() {
+		ServerPlayer player = this.session.player();
+
+		if (this.age < 0) {
+			this.waited++;
+
+			if (this.waited == DIP) {
+				this.place();
+				CompoundTag tag = new CompoundTag();
+				tag.putString("id", this.film.id);
+				this.session.cue("film.placed", tag);
+			}
+
+			if (this.waited > WAIT) {
+				this.age = 0;
+				this.start();
+			}
+
+			return;
+		}
+
+		if (this.stand != null && this.session.pos().distanceToSqr(this.stand) > 0.04 && this.film.stand(this.session) != null) {
+			// Pushed or fallen: back to the place in the picture.
+			Vec3 at = this.session.world(this.stand);
+			player.teleportTo(at.x, at.y, at.z);
+		}
+
+		player.setDeltaMovement(Vec3.ZERO);
+
+		while (this.event < this.film.events().size() && this.film.events().get(this.event).at() <= this.age) {
+			Film.Event now = this.film.events().get(this.event++);
+			this.session.asQuest(this.quest, () -> now.then().accept(this.session));
+
+			if (this.over) {
+				return;
+			}
+		}
+
+		this.age++;
+
+		if (this.age >= this.film.length()) {
+			this.finish();
+		}
+	}
+
+	/** The player skips it: everything that would still have happened, at once. */
+	void skip() {
+		if (this.over) {
+			return;
+		}
+
+		this.skipping = true;
+
+		if (!this.placed) {
+			this.place();
+		}
+
+		while (this.event < this.film.events().size()) {
+			Film.Event now = this.film.events().get(this.event++);
+			this.session.asQuest(this.quest, () -> now.then().accept(this.session));
+		}
+
+		// Whoever is still on their way is there.
+		for (Actor actor : java.util.List.copyOf(this.session.actors())) {
+			actor.endRide();
+			Vec3 goal = actor.goal();
+
+			if (goal != null && actor.quest.equals(this.quest)) {
+				actor.arriveNow();
+			}
+		}
+
+		this.finish();
+	}
+
+	private void finish() {
+		this.over = true;
+		Where end = this.film.end(this.session);
+
+		if (end != null) {
+			this.session.tp(end);
+		}
+
+		this.close();
+
+		if (this.then != null) {
+			this.then.run();
+		}
+	}
+
+	/** Broken off (the player is put back, or leaves): nothing follows from it. */
+	void abort() {
+		if (!this.over) {
+			this.over = true;
+			this.close();
+		}
+	}
+
+	private void close() {
+		this.session.player().setInvulnerable(false);
+
+		if (this.session.film == this) {
+			this.session.film = null;
+		}
+
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", this.film.id);
+		this.session.cue("film.end", tag);
+		this.session.dirty = true;
+	}
+}

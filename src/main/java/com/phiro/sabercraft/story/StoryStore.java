@@ -46,7 +46,7 @@ public final class StoryStore {
 	}
 
 	/** The progress of a player (a new one when there is none or it cannot be read). */
-	static StoryProgress load(MinecraftServer server, UUID player) {
+	public static StoryProgress load(MinecraftServer server, UUID player) {
 		Path file = folder(server).resolve(player + ".json");
 
 		if (!Files.isRegularFile(file)) {
@@ -63,12 +63,12 @@ public final class StoryStore {
 	}
 
 	/** Whether a player has a saved progress. */
-	static boolean exists(MinecraftServer server, UUID player) {
+	public static boolean exists(MinecraftServer server, UUID player) {
 		return Files.isRegularFile(folder(server).resolve(player + ".json"));
 	}
 
 	/** Writes a player's progress. */
-	static void save(MinecraftServer server, UUID player, StoryProgress progress) {
+	public static void save(MinecraftServer server, UUID player, StoryProgress progress) {
 		Path file = folder(server).resolve(player + ".json");
 
 		try {
@@ -101,7 +101,7 @@ public final class StoryStore {
 	}
 
 	/** Whether a player's own inventory is in the stash. */
-	static boolean hasStash(MinecraftServer server, UUID player) {
+	public static boolean hasStash(MinecraftServer server, UUID player) {
 		return Files.isRegularFile(stashFile(server, player));
 	}
 
@@ -110,7 +110,7 @@ public final class StoryStore {
 	 * it. Refuses (returns false, leaving everything as it is) if there is a stash already or it
 	 * cannot be written: nothing may be lost.
 	 */
-	static boolean stash(ServerPlayer player) {
+	public static boolean stash(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		Path file = stashFile(server, player.getUUID());
 
@@ -158,7 +158,7 @@ public final class StoryStore {
 	 * Gives the stashed inventory back (what the player holds now, from the story, is dropped
 	 * first) and removes the stash. Returns whether there was one.
 	 */
-	static boolean unstash(ServerPlayer player) {
+	public static boolean unstash(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		Path file = stashFile(server, player.getUUID());
 		@Nullable CompoundTag root;

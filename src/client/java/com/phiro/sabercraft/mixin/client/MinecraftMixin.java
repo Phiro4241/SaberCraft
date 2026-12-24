@@ -29,6 +29,8 @@ abstract class MinecraftMixin {
 
 		// Phase 19: a stroke in the story's fight (the swing itself goes on).
 		com.phiro.sabercraft.client.story.StoryInput.attack((Minecraft) (Object) this);
+		// Phase 34: and in the second chapter's.
+		com.phiro.sabercraft.client.voyage.VoyageInput.attack((Minecraft) (Object) this);
 	}
 
 	/** Phase 18: the use key on someone of a ship's crew speaks to them. */
@@ -43,6 +45,7 @@ abstract class MinecraftMixin {
 		// clicks on).
 		if (com.phiro.sabercraft.client.interior.InteriorClient.heldAfterHatch(client)
 				|| com.phiro.sabercraft.client.story.StoryInput.use(client)
+				|| com.phiro.sabercraft.client.voyage.VoyageInput.use(client)
 				|| com.phiro.sabercraft.client.interior.InteriorClient.hatchIntent(client)
 				|| com.phiro.sabercraft.client.interior.InteriorClient.hatch(client)
 				|| com.phiro.sabercraft.client.interior.InteriorClient.talk(client)) {

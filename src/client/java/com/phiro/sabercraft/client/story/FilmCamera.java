@@ -79,7 +79,7 @@ public final class FilmCamera {
 
 	/** A film's planned camera at a moment (ticks). */
 	@FunctionalInterface
-	interface Plan {
+	public interface Plan {
 		ArrivalFilm.Shot at(float t);
 	}
 
@@ -142,7 +142,7 @@ public final class FilmCamera {
 	}
 
 	/** A film ended or a new one begins: nothing kept from the last shot. */
-	static void reset() {
+	public static void reset() {
 		shotKey = "";
 		lastShown = null;
 		lastShownKey = "";
@@ -164,7 +164,7 @@ public final class FilmCamera {
 	 * @param bodies the people in the picture (the camera keeps out of them)
 	 * @param eye the player's eyes now (the camera keeps out of their head), or null
 	 */
-	static ArrivalFilm.Shot settle(String key, float t, float from, float to, Plan plan, Vec3 about, List<AABB> bodies, @Nullable Vec3 eye) {
+	public static ArrivalFilm.Shot settle(String key, float t, float from, float to, Plan plan, Vec3 about, List<AABB> bodies, @Nullable Vec3 eye) {
 		ArrivalFilm.Shot raw = plan.at(t);
 		ClientLevel level = Minecraft.getInstance().level;
 

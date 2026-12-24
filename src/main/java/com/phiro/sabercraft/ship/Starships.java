@@ -462,7 +462,7 @@ public final class Starships {
 	 */
 	public static @Nullable Component command(ServerPlayer player, String action, String id) {
 		// Phase 22: no ships called, flown off or sent home while a story runs (menu or command).
-		if (com.phiro.sabercraft.story.Story.playing(player)) {
+		if (com.phiro.sabercraft.story.Stories.playing(player)) {
 			player.sendOverlayMessage(com.phiro.sabercraft.story.Story.lockedMessage());
 			return com.phiro.sabercraft.story.Story.lockedMessage();
 		}

@@ -228,7 +228,7 @@ public final class InteriorSystems {
 
 		// Phase 20: the people of a story walk through doors too (chasing, sent somewhere). Phase
 		// 29: with where they mean to go (a door opens for them only on their way).
-		com.phiro.sabercraft.story.Story.figuresAt(origin, (key, at, intent, duelist) -> {
+		com.phiro.sabercraft.story.Stories.figuresAt(origin, (key, at, intent, duelist) -> {
 			NOW.put(key, at);
 			list.add(new Mover(false, at, WAS.get(key), WAS2.get(key), intent));
 		});
@@ -488,7 +488,7 @@ public final class InteriorSystems {
 
 		if (Console.STORAGE.equals(console.action())) {
 			// Phase 24: in a story's ship the containers stay shut (nothing of the story is put away in them).
-			if (com.phiro.sabercraft.story.Story.at(origin) != null) {
+			if (com.phiro.sabercraft.story.Stories.holds(origin)) {
 				return;
 			}
 

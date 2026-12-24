@@ -856,7 +856,7 @@ public final class ShipInteriors {
 			if (exit != null && aboard.zoneTicks >= EXIT_TICKS) {
 				// Phase 19: the story's ships lead where the story goes (the Falcon's ramp into the
 				// Star Destroyer's airlock), not out into the world.
-				if (com.phiro.sabercraft.story.Story.exit(player)) {
+				if (com.phiro.sabercraft.story.Stories.exit(player)) {
 					aboard.armed = false;
 					aboard.zoneTicks = 0;
 					return;

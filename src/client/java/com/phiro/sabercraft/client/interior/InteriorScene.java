@@ -406,7 +406,7 @@ public final class InteriorScene {
 				(anim, quad) -> anim == ANIM_LAMP ? lamp : factor(anim, quad, seconds), alpha, brightness, glow, tint));
 	}
 
-	private static RenderType renderType(Layer layer) {
+	static RenderType renderType(Layer layer) {
 		return switch (layer) {
 			case SOLID -> RenderTypes.entityCutoutCull(ATLAS);
 			case GLOW -> RenderTypes.eyes(ATLAS);

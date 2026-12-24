@@ -1,0 +1,482 @@
+package com.phiro.sabercraft.voyage;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.character.OutfitSync;
+import com.phiro.sabercraft.droid.DroidType;
+import com.phiro.sabercraft.droid.Droids;
+import com.phiro.sabercraft.interior.ShipInteriors;
+import com.phiro.sabercraft.network.VoyageActionPayload;
+import com.phiro.sabercraft.network.VoyagePayload;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
+import com.phiro.sabercraft.story.Story;
+import com.phiro.sabercraft.story.StoryDifficulty;
+import com.phiro.sabercraft.story.StoryProgress;
+import com.phiro.sabercraft.story.StoryStore;
+
+/**
+ * Phase 34: the second chapter from outside: who is in it, how one gets in and out, and what the
+ * rest of the mod asks. The first chapter ({@link Story}) runs beside it, untouched; one is only
+ * ever in one of them.
+ */
+public final class Voyage {
+	private static final Map<UUID, VoyageSession> SESSIONS = new HashMap<>();
+	/** A difficulty chosen before the first start, until then. */
+	private static final Map<UUID, String> PENDING = new HashMap<>();
+
+	private Voyage() {
+	}
+
+	public static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(Voyage::tick);
+		ServerPlayNetworking.registerGlobalReceiver(VoyageActionPayload.TYPE, (payload, context) -> action(context.player(), payload));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> server.execute(() -> joined(handler.getPlayer())));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			VoyageSession session = SESSIONS.remove(handler.getPlayer().getUUID());
+
+			if (session != null) {
+				keep(session);
+				OutfitSync.override(handler.getPlayer(), null);
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			for (VoyageSession session : List.copyOf(SESSIONS.values())) {
+				keep(session);
+			}
+
+			SESSIONS.clear();
+			PENDING.clear();
+		});
+		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+			if (entity instanceof ServerPlayer player && SESSIONS.get(player.getUUID()) instanceof VoyageSession session) {
+				// Nobody dies in the story: one is put back.
+				player.setHealth(1.0F);
+				session.fail("fail.down");
+				return false;
+			}
+
+			return true;
+		});
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (entity instanceof ServerPlayer player && SESSIONS.get(player.getUUID()) instanceof VoyageSession session) {
+				// Nothing hurts in a film, a conversation or while one is put back.
+				return !session.filming() && !session.talking() && !session.failing();
+			}
+
+			return true;
+		});
+	}
+
+	private static void keep(VoyageSession session) {
+		try {
+			session.end();
+			session.save();
+		} catch (RuntimeException error) {
+			SaberCraft.LOGGER.warn("Voyage: could not keep the progress of {}", session.player, error);
+		}
+	}
+
+	// --- Who is in it ----------------------------------------------------------------------------------
+
+	public static @Nullable VoyageSession session(ServerPlayer player) {
+		return SESSIONS.get(player.getUUID());
+	}
+
+	static java.util.Collection<VoyageSession> sessions() {
+		return SESSIONS.values();
+	}
+
+	public static boolean playing(@Nullable ServerPlayer player) {
+		return player != null && SESSIONS.containsKey(player.getUUID());
+	}
+
+	/** The owner of the ships' plots of a player's second chapter (their own ships, and the first chapter's, have others). */
+	public static UUID owner(UUID player) {
+		return UUID.nameUUIDFromBytes(("sabercraft.voyage." + player).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+	}
+
+	/** Where one is put back while no place is kept yet. */
+	static Where start() {
+		return Where.known("falcon:bunk") ? Where.of("falcon:bunk") : Where.map(300.5, OsmaraMap.get().surface(300, 256) + 1, 256.5, 90.0F);
+	}
+
+	/** Puts a player into the chapter: {@code "continue"}, {@code "restart"} or the name of a main quest to play again. */
+	public static @Nullable Component enter(ServerPlayer player, String how) {
+		MinecraftServer server = player.level().getServer();
+
+		if (server.getLevel(Osmara.DIMENSION) == null || server.getLevel(ShipInteriors.DIMENSION) == null) {
+			return Component.translatable("sabercraft.story.no_interiors");
+		}
+
+		if (player.isSpectator() || !player.isAlive()) {
+			return Component.translatable("sabercraft.story.not_now");
+		}
+
+		VoyageSession running = SESSIONS.get(player.getUUID());
+
+		if (running != null) {
+			running.save();
+		}
+
+		if (Story.playing(player)) {
+			Story.leave(player);
+		}
+
+		VoyageProgress progress = running != null ? running.progress : VoyageStore.load(server, player.getUUID());
+		String pending = PENDING.remove(player.getUUID());
+
+		if (pending != null && !progress.started) {
+			progress.difficulty = pending;
+		}
+
+		if ("restart".equals(how)) {
+			progress = anew(progress, new VoyageProgress());
+			progress.finished = false;
+		} else if (!"continue".equals(how)) {
+			String snapshot = progress.snapshots.get(how);
+
+			if (snapshot == null) {
+				return Component.translatable("sabercraft.story.locked", Component.keybind("key.sabercraft.menu"));
+			}
+
+			progress = replay(progress, VoyageStore.read(snapshot), how);
+		}
+
+		if (!progress.active) {
+			if (!StoryStore.hasStash(server, player.getUUID()) && !StoryStore.stash(player)) {
+				return Component.translatable("sabercraft.story.stash_failed");
+			}
+
+			progress.stashed = true;
+			progress.returnDimension = player.level().dimension().identifier().toString();
+			progress.returnX = player.getX();
+			progress.returnY = player.getY();
+			progress.returnZ = player.getZ();
+			progress.returnYaw = player.getYRot();
+			progress.returnPitch = player.getXRot();
+			progress.returnMode = player.gameMode.getGameModeForPlayer().getName();
+			progress.ownDroids = Droids.crew(player).stream().map(DroidType::id).toList();
+			progress.active = true;
+		}
+
+		if (running != null) {
+			running.end();
+		}
+
+		SESSIONS.remove(player.getUUID());
+		OsmaraWorld.prepare();
+		BlockPos falcon = ShipInteriors.storyPlot(server, owner(player.getUUID()), Where.FALCON);
+		VoyageSession session = new VoyageSession(player.getUUID(), server, progress, free(), falcon);
+		SESSIONS.put(player.getUUID(), session);
+		player.setGameMode(GameType.ADVENTURE);
+		Droids.replaceCrew(player, List.of());
+		boolean fresh = !progress.started;
+
+		if (fresh) {
+			progress.started = true;
+			takeOver(server, player.getUUID(), progress);
+		}
+
+		session.putBack();
+
+		if (session.stages().isEmpty() && !progress.finished) {
+			for (Quest quest : Quests.main()) {
+				if (!progress.quests.containsKey(quest.id)) {
+					session.start(quest.id);
+					break;
+				}
+			}
+		}
+
+		session.save();
+		session.tellState();
+		SaberCraft.LOGGER.info("{} entered the second chapter ({}, day {}, quests {})", player.getPlainTextName(), how, progress.day, progress.quests);
+		return null;
+	}
+
+	/** The lowest number of a planet nobody is on. */
+	private static int free() {
+		Set<Integer> used = new HashSet<>();
+		SESSIONS.values().forEach(session -> used.add(session.index));
+		int index = 0;
+
+		while (used.contains(index)) {
+			index++;
+		}
+
+		return index;
+	}
+
+	/** What outlasts a new start: the way back out, the difficulty, the main quests one may choose. */
+	private static VoyageProgress anew(VoyageProgress old, VoyageProgress fresh) {
+		fresh.active = old.active;
+		fresh.stashed = old.stashed;
+		fresh.returnDimension = old.returnDimension;
+		fresh.returnX = old.returnX;
+		fresh.returnY = old.returnY;
+		fresh.returnZ = old.returnZ;
+		fresh.returnYaw = old.returnYaw;
+		fresh.returnPitch = old.returnPitch;
+		fresh.returnMode = old.returnMode;
+		fresh.ownDroids = old.ownDroids;
+		fresh.difficulty = old.difficulty;
+		fresh.finished = old.finished;
+		return fresh;
+	}
+
+	/** A main quest again: everything of the story as it was then; what was found, bought and learnt since stays. */
+	private static VoyageProgress replay(VoyageProgress now, VoyageProgress then, String quest) {
+		VoyageProgress progress = anew(now, then);
+		progress.started = true;
+		progress.active = now.active;
+		progress.snapshots.putAll(now.snapshots);
+		progress.places.addAll(now.places);
+		progress.people.addAll(now.people);
+		now.flags.stream().filter(flag -> flag.startsWith("got.") || flag.startsWith("up.") || flag.startsWith("skill.")).forEach(progress.flags::add);
+		now.counts.forEach((name, value) -> {
+			if (!name.startsWith("c2.")) {
+				progress.counts.merge(name, value, Math::max);
+			}
+		});
+		progress.quests.entrySet().removeIf(entry -> !VoyageProgress.DONE.equals(entry.getValue()) && Quests.get(entry.getKey()) instanceof Quest q && q.main());
+		now.quests.forEach((id, stage) -> {
+			if (Quests.get(id) instanceof Quest q && !q.main() && VoyageProgress.DONE.equals(stage)) {
+				progress.quests.put(id, stage);
+			}
+		});
+		progress.quests.remove(quest);
+		return progress;
+	}
+
+	/** What the first chapter decided, as {@code ch1.*}. */
+	private static void takeOver(MinecraftServer server, UUID player, VoyageProgress progress) {
+		if (!StoryStore.exists(server, player)) {
+			return;
+		}
+
+		StoryProgress before = StoryStore.load(server, player);
+
+		for (String flag : before.flags) {
+			if (!flag.startsWith("tmp.")) {
+				progress.flags.add("ch1." + flag);
+			}
+		}
+
+		if (before.finished) {
+			progress.flags.add("ch1.finished");
+		}
+
+		progress.difficulty = before.difficulty;
+	}
+
+	/** Takes a player out of the chapter: their things, droids, game mode and place back. */
+	public static void leave(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		VoyageSession session = SESSIONS.remove(player.getUUID());
+		VoyageProgress progress = session != null ? session.progress : VoyageStore.load(server, player.getUUID());
+
+		if (session != null) {
+			if (session.film != null) {
+				session.film.abort();
+			}
+
+			session.end();
+		}
+
+		if (!progress.active) {
+			return;
+		}
+
+		player.closeContainer();
+		player.setInvulnerable(false);
+		StoryStore.unstash(player);
+		OutfitSync.override(player, null);
+		Droids.replaceCrew(player, progress.ownDroids.stream().flatMap(id -> DroidType.byId(id).stream()).toList());
+		player.setGameMode(GameType.byName(progress.returnMode, GameType.SURVIVAL));
+		progress.active = false;
+		progress.stashed = false;
+		progress.flags.removeIf(flag -> flag.startsWith("tmp."));
+		VoyageStore.save(server, player.getUUID(), progress);
+
+		if (player.getVehicle() != null) {
+			player.stopRiding();
+		}
+
+		Identifier id = Identifier.tryParse(progress.returnDimension);
+		ServerLevel level = id != null ? server.getLevel(ResourceKey.create(Registries.DIMENSION, id)) : null;
+
+		if (level == null || level.dimension().equals(ShipInteriors.DIMENSION) || Osmara.is(level)) {
+			level = server.overworld();
+			BlockPos spawn = level.getRespawnData().globalPos().pos();
+			player.teleportTo(level, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, Set.of(), progress.returnYaw, 0.0F, true);
+		} else {
+			player.teleportTo(level, progress.returnX, progress.returnY, progress.returnZ, Set.of(), progress.returnYaw, progress.returnPitch, true);
+		}
+
+		tell(player, progress);
+		SaberCraft.LOGGER.info("{} left the second chapter", player.getPlainTextName());
+	}
+
+	private static void joined(ServerPlayer player) {
+		VoyageProgress progress = VoyageStore.load(player.level().getServer(), player.getUUID());
+
+		if (progress.active && !Story.playing(player)) {
+			if (enter(player, "continue") != null) {
+				leave(player);
+			}
+		} else {
+			tell(player, progress);
+		}
+	}
+
+	// --- Every tick ----------------------------------------------------------------------------------------
+
+	private static void tick(MinecraftServer server) {
+		for (VoyageSession session : List.copyOf(SESSIONS.values())) {
+			ServerPlayer player = session.player();
+
+			if (player == null) {
+				SESSIONS.remove(session.player);
+				continue;
+			}
+
+			boolean there = session.on(Where.FALCON) ? ShipInteriors.isInterior(player.level()) : Osmara.is(player.level());
+
+			if (!there && player.isAlive()) {
+				// Out of the chapter's places some other way (a command): it ends for now.
+				leave(player);
+				continue;
+			}
+
+			session.tick();
+		}
+	}
+
+	// --- Network ----------------------------------------------------------------------------------------------
+
+	private static void action(ServerPlayer player, VoyageActionPayload payload) {
+		VoyageSession session = SESSIONS.get(player.getUUID());
+
+		switch (payload.action()) {
+			case "enter" -> {
+				Component refused = enter(player, payload.text());
+
+				if (refused != null) {
+					player.sendSystemMessage(refused, true);
+				}
+			}
+			case "leave" -> leave(player);
+			case "difficulty" -> difficulty(player, session, payload.text());
+			case "state" -> {
+				if (session != null) {
+					session.action("state", "", payload.data());
+				} else {
+					tell(player, VoyageStore.load(player.level().getServer(), player.getUUID()));
+				}
+			}
+			default -> {
+				if (session != null) {
+					session.action(payload.action(), payload.text(), payload.data());
+				}
+			}
+		}
+	}
+
+	private static void difficulty(ServerPlayer player, @Nullable VoyageSession session, String id) {
+		String chosen = StoryDifficulty.of(id).id;
+
+		if (session != null) {
+			session.progress.difficulty = chosen;
+			session.save();
+			session.tellState();
+			return;
+		}
+
+		VoyageProgress progress = VoyageStore.load(player.level().getServer(), player.getUUID());
+
+		if (progress.started) {
+			progress.difficulty = chosen;
+			VoyageStore.save(player.level().getServer(), player.getUUID(), progress);
+		} else {
+			PENDING.put(player.getUUID(), chosen);
+			progress.difficulty = chosen;
+		}
+
+		tell(player, progress);
+	}
+
+	/** What the menu shows of a saved chapter. */
+	static CompoundTag summary(VoyageProgress progress) {
+		CompoundTag tag = new CompoundTag();
+		tag.putBoolean("started", progress.started);
+		tag.putBoolean("finished", progress.finished);
+		tag.putString("difficulty", progress.difficulty);
+		tag.putInt("day", progress.day);
+		tag.putLong("ticks", progress.ticks);
+		ListTag main = new ListTag();
+
+		for (Quest quest : Quests.main()) {
+			CompoundTag one = new CompoundTag();
+			one.putString("id", quest.id);
+			one.putInt("number", quest.number);
+			one.putBoolean("open", progress.snapshots.containsKey(quest.id));
+			one.putBoolean("done", VoyageProgress.DONE.equals(progress.quests.get(quest.id)));
+			main.add(one);
+		}
+
+		tag.put("main", main);
+		return tag;
+	}
+
+	private static void tell(ServerPlayer player, VoyageProgress progress) {
+		if (ServerPlayNetworking.canSend(player, VoyagePayload.TYPE)) {
+			CompoundTag tag = summary(progress);
+			tag.putBoolean("in", false);
+			ServerPlayNetworking.send(player, new VoyagePayload("state", tag));
+		}
+	}
+
+	// --- What the rest of the mod asks ---------------------------------------------------------------------------
+
+	/** For the tests: into the chapter without any quest, at a place. */
+	public static VoyageSession enterForTest(ServerPlayer player, VoyageProgress progress) {
+		VoyageStore.save(player.level().getServer(), player.getUUID(), progress);
+		SESSIONS.remove(player.getUUID());
+		enter(player, "continue");
+		return SESSIONS.get(player.getUUID());
+	}
+
+	/** The words of a list of texts for the client. */
+	static ListTag strings(List<String> texts) {
+		ListTag list = new ListTag();
+		texts.forEach(text -> list.add(StringTag.valueOf(text)));
+		return list;
+	}
+}

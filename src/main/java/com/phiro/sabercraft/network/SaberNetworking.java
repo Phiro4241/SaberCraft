@@ -24,7 +24,7 @@ public final class SaberNetworking {
 		PayloadTypeRegistry.serverboundPlay().register(SelectSaberVariantPayload.TYPE, SelectSaberVariantPayload.CODEC);
 		// Phase 22: no changing the saber while a story runs (the story's saber is Ilyra's).
 		ServerPlayNetworking.registerGlobalReceiver(SelectSaberVariantPayload.TYPE, (payload, context) -> {
-			if (!com.phiro.sabercraft.story.Story.refuse(context.player())) {
+			if (!com.phiro.sabercraft.story.Stories.refuse(context.player())) {
 				handle(context.player(), payload);
 			}
 		});
@@ -75,6 +75,10 @@ public final class SaberNetworking {
 		PayloadTypeRegistry.clientboundPlay().register(StoryStatePayload.TYPE, StoryStatePayload.CODEC);
 		// Phase 34: the planet's hour, tide, weather and what is shown on it.
 		PayloadTypeRegistry.clientboundPlay().register(PlanetStatePayload.TYPE, PlanetStatePayload.CODEC);
+		// Phase 34: the second chapter (what it tells the client, who is near, what the player does).
+		PayloadTypeRegistry.clientboundPlay().register(VoyagePayload.TYPE, VoyagePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(VoyageActorsPayload.TYPE, VoyageActorsPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(VoyageActionPayload.TYPE, VoyageActionPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryFiguresPayload.TYPE, StoryFiguresPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryDialogPayload.TYPE, StoryDialogPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryCuePayload.TYPE, StoryCuePayload.CODEC);

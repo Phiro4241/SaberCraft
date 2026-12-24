@@ -1,0 +1,1818 @@
+package com.phiro.sabercraft.voyage;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.interior.ShipInteriors;
+import com.phiro.sabercraft.network.PlanetStatePayload;
+import com.phiro.sabercraft.network.VoyageActorsPayload;
+import com.phiro.sabercraft.network.VoyagePayload;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
+import com.phiro.sabercraft.story.StoryDifficulty;
+
+/**
+ * Phase 34: one player in the second chapter: where they are, what is known, who is about, which
+ * quests run. This is what quests, films and everything else of the chapter are written with.
+ */
+public final class VoyageSession {
+	/** How far the people near the player are told to the client, and how near things to use. */
+	private static final double SEEN = 104.0;
+	private static final double SPOTS = 28.0;
+	/** How long a day takes: hours a tick (half an hour for a day and a night). */
+	static final double PACE = 24.0 / (30.0 * 60.0 * 20.0);
+	/** The pause between a failure and being put back (ticks). */
+	private static final int FALLING = 26;
+
+	public final UUID player;
+	public final MinecraftServer server;
+	public final RandomSource random = RandomSource.create();
+	VoyageProgress progress;
+	/** The number of this player's planet, and the corner of the Falcon's plot. */
+	final int index;
+	final BlockPos falcon;
+	private String place = Where.PLANET;
+
+	private final Map<String, Actor> actors = new LinkedHashMap<>();
+	private final Map<String, Spot> spots = new LinkedHashMap<>();
+	private final Map<Class<?>, Object> data = new HashMap<>();
+	private final Map<String, Integer> timers = new HashMap<>();
+	private final Map<String, Integer> stageAge = new HashMap<>();
+	private final List<Later> later = new ArrayList<>();
+	private final Map<String, Ways> ways = new HashMap<>();
+
+	private record Later(int at, String quest, Runnable then) {
+	}
+
+	/** The quest whose code runs now (what it casts and lays out belongs to it). */
+	private String current = "";
+	private boolean restored;
+	private int failing;
+	private String failure = "";
+	private int ticks;
+	boolean dirty = true;
+	private boolean unsaved;
+	private boolean worldDirty = true;
+
+	@Nullable VoyageTalk talk;
+	@Nullable FilmRun film;
+
+	private float tide;
+	private float weather;
+	private double hourTo = Double.NaN;
+	private double hourStep;
+	private String music = "";
+	private @Nullable String musicNow;
+	private final Set<Integer> told = new HashSet<>();
+	private final Map<Integer, String> toldLook = new HashMap<>();
+	private String spotsTold = "";
+	private @Nullable Vec3 markerTold;
+
+	VoyageSession(UUID player, MinecraftServer server, VoyageProgress progress, int index, BlockPos falcon) {
+		this.player = player;
+		this.server = server;
+		this.progress = progress;
+		this.index = index;
+		this.falcon = falcon;
+	}
+
+	// --- The player and where they are -----------------------------------------------------------------
+
+	public ServerPlayer player() {
+		return this.server.getPlayerList().getPlayer(this.player);
+	}
+
+	/** {@link Where#PLANET}, {@link Where#FALCON} or {@link Where#SPACE}. */
+	public String place() {
+		return this.place;
+	}
+
+	public boolean on(String place) {
+		return this.place.equals(place);
+	}
+
+	public ServerLevel level() {
+		return this.level(this.place);
+	}
+
+	public ServerLevel level(String place) {
+		return java.util.Objects.requireNonNull(this.server.getLevel(Where.FALCON.equals(place) ? ShipInteriors.DIMENSION : Osmara.DIMENSION));
+	}
+
+	/** The corner of a place in its level. */
+	public BlockPos origin(String place) {
+		return switch (place) {
+			case Where.FALCON -> this.falcon;
+			case Where.SPACE -> Osmara.origin(this.index).offset(Osmara.ORBIT_OFFSET, 0, 0);
+			default -> Osmara.origin(this.index);
+		};
+	}
+
+	public BlockPos origin() {
+		return this.origin(this.place);
+	}
+
+	/** A point of the player's place in the world, and back. */
+	public Vec3 world(Vec3 at) {
+		return at.add(Vec3.atLowerCornerOf(this.origin()));
+	}
+
+	public Vec3 local(Vec3 world) {
+		return world.subtract(Vec3.atLowerCornerOf(this.origin()));
+	}
+
+	/** Where the player is, in the space of their place. */
+	public Vec3 pos() {
+		return this.local(this.player().position());
+	}
+
+	public Vec3 eye() {
+		return this.local(this.player().getEyePosition());
+	}
+
+	/** Puts the player there at once (behind black, or where it is not seen). */
+	public void tp(Where where) {
+		ServerPlayer player = this.player();
+
+		if (player.getVehicle() != null) {
+			player.stopRiding();
+		}
+
+		boolean other = !where.place().equals(this.place);
+		this.place = where.place();
+
+		if (Where.FALCON.equals(where.place())) {
+			ShipInteriors.storyBoard(player, Voyage.owner(this.player), Where.FALCON, where.at(), where.yaw());
+		} else {
+			Vec3 at = where.at().add(Vec3.atLowerCornerOf(this.origin(where.place())));
+
+			if (other) {
+				this.planet(true);
+			}
+
+			player.teleportTo(this.level(where.place()), at.x, at.y, at.z, Set.of(), where.yaw(), 0.0F, true);
+			player.setDeltaMovement(Vec3.ZERO);
+			player.resetFallDistance();
+		}
+
+		this.dirty = true;
+	}
+
+	/** Behind black: out of the picture, there, and back into it. {@code then} is called as the picture comes back. */
+	public void travel(Where where, @Nullable Runnable then) {
+		this.fade(12, 10, 14, "");
+		this.after(13, () -> {
+			this.tp(where);
+
+			if (then != null) {
+				then.run();
+			}
+		});
+	}
+
+	public boolean near(Vec3 at, double radius) {
+		return this.pos().distanceToSqr(at) <= radius * radius;
+	}
+
+	/** Whether the player is that near to a mark (or a spot aboard). */
+	public boolean near(String where, double radius) {
+		Where at = Where.of(where);
+		return at.place().equals(this.place) && this.near(at.at(), radius);
+	}
+
+	/** Whether the player is in a zone of the map (any whose name begins with that). */
+	public boolean in(String zone) {
+		return this.on(Where.PLANET) && OsmaraMap.get().zone(this.pos(), zone) != null;
+	}
+
+	/** The name of the zone with that prefix the player is in, or empty. */
+	public String zone(String prefix) {
+		OsmaraMap.Zone zone = this.on(Where.PLANET) ? OsmaraMap.get().zone(this.pos(), prefix) : null;
+		return zone == null ? "" : zone.name();
+	}
+
+	// --- What is known -----------------------------------------------------------------------------------
+
+	public VoyageProgress progress() {
+		return this.progress;
+	}
+
+	public StoryDifficulty difficulty() {
+		return StoryDifficulty.of(this.progress.difficulty);
+	}
+
+	public boolean has(String flag) {
+		return this.progress.flags.contains(flag);
+	}
+
+	public void set(String flag) {
+		if (this.progress.flags.add(flag)) {
+			this.changed(flag);
+		}
+	}
+
+	public void unset(String flag) {
+		if (this.progress.flags.remove(flag)) {
+			this.changed(flag);
+		}
+	}
+
+	public void set(String flag, boolean on) {
+		if (on) {
+			this.set(flag);
+		} else {
+			this.unset(flag);
+		}
+	}
+
+	private void changed(String flag) {
+		this.dirty = true;
+
+		if (flag.startsWith("w.")) {
+			this.worldDirty = true;
+		}
+
+		this.unsaved |= !flag.startsWith("tmp.");
+	}
+
+	/** Shows or takes back a change to the world (an overlay of the map); {@code tmp}: only while the stage lasts. */
+	public void show(String overlay, boolean on) {
+		this.set("w." + overlay, on);
+	}
+
+	/** A change to the world that a stage makes and that is gone when it begins again. */
+	public void showNow(String overlay, boolean on) {
+		this.set("tmp.w." + overlay, on);
+		this.worldDirty = true;
+	}
+
+	public int count(String name) {
+		return this.progress.counts.getOrDefault(name, 0);
+	}
+
+	public void count(String name, int value) {
+		this.progress.counts.put(name, value);
+		this.dirty = true;
+		this.unsaved = true;
+	}
+
+	public int add(String name, int amount) {
+		int now = this.count(name) + amount;
+		this.count(name, now);
+		return now;
+	}
+
+	/** Credits earned (or, below 0, spent); shown on the screen. */
+	public void give(int credits) {
+		this.add("credits", credits);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "credits");
+		tag.putInt("amount", credits);
+		this.cue("gain", tag);
+	}
+
+	/** Resonance found: what saber techniques are learnt with. */
+	public void resonance(int amount) {
+		this.add("resonance", amount);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "resonance");
+		tag.putInt("amount", amount);
+		this.cue("gain", tag);
+	}
+
+	/** Something is found and kept: a flag {@code got.<item>}, shown with its name ({@code item.<item>}). */
+	public boolean item(String item) {
+		if (this.has("got." + item)) {
+			return false;
+		}
+
+		this.set("got." + item);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", item);
+		tag.putInt("amount", 1);
+		this.cue("gain", tag);
+		return true;
+	}
+
+	/** An entry in the journal ({@code note.<id>.title}, {@code note.<id>}). */
+	public void note(String id) {
+		if (!this.progress.journal.contains(id)) {
+			this.progress.journal.add(id);
+			this.dirty = true;
+			this.unsaved = true;
+			this.toast("note", "note." + id + ".title");
+		}
+	}
+
+	// --- Quests -----------------------------------------------------------------------------------------
+
+	/** Whether the quest runs (begun and not over). */
+	public boolean active(String quest) {
+		String stage = this.progress.quests.get(quest);
+		return stage != null && !VoyageProgress.DONE.equals(stage);
+	}
+
+	public boolean done(String quest) {
+		return VoyageProgress.DONE.equals(this.progress.quests.get(quest));
+	}
+
+	/** Whether that stage goes on now ({@code quest.stage}). */
+	public boolean at(String stage) {
+		int dot = stage.indexOf('.');
+		return dot > 0 && stage.substring(dot + 1).equals(this.progress.quests.get(stage.substring(0, dot)));
+	}
+
+	public Quest.@Nullable Stage stage(String quest) {
+		Quest q = Quests.get(quest);
+		String stage = this.progress.quests.get(quest);
+		return q == null || stage == null ? null : q.get(stage);
+	}
+
+	/** The stages that go on now, the tracked quest's first. */
+	public List<Quest.Stage> stages() {
+		List<Quest.Stage> list = new ArrayList<>();
+
+		for (String id : List.copyOf(this.progress.quests.keySet())) {
+			Quest.Stage stage = this.stage(id);
+
+			if (stage != null) {
+				list.add(id.equals(this.progress.tracked) ? 0 : list.size(), stage);
+			}
+		}
+
+		return list;
+	}
+
+	/** Begins a quest (nothing if it was begun already). */
+	public void start(String quest) {
+		Quest q = Quests.get(quest);
+
+		if (q == null) {
+			SaberCraft.LOGGER.warn("Voyage: no quest {}", quest);
+			return;
+		}
+
+		if (this.progress.quests.containsKey(quest)) {
+			return;
+		}
+
+		this.progress.quests.put(quest, "");
+
+		if (q.main()) {
+			this.progress.quests.remove(quest);
+			this.progress.snapshots.put(quest, VoyageStore.snapshot(this.progress));
+			this.progress.quests.put(quest, "");
+		}
+
+		if (q.main() || this.progress.tracked.isEmpty()) {
+			this.progress.tracked = quest;
+		}
+
+		if (!q.secret) {
+			CompoundTag tag = new CompoundTag();
+			tag.putString("quest", quest);
+			tag.putInt("number", q.number);
+			this.cue("quest", tag);
+		}
+
+		this.go(quest, q.first().id);
+	}
+
+	/** Goes to a stage of a quest. */
+	public void go(String quest, String stage) {
+		Quest q = Quests.get(quest);
+		Quest.Stage next = q == null ? null : q.get(stage);
+
+		if (next == null) {
+			SaberCraft.LOGGER.warn("Voyage: no stage {}.{}", quest, stage);
+			return;
+		}
+
+		this.leaveStage(quest);
+		this.progress.quests.put(quest, stage);
+		this.progress.latest = quest;
+		this.enterStage(next, false);
+		this.dirty = true;
+		this.save();
+	}
+
+	/** The next stage of a quest, if it is at {@code stage} still (or it is over). */
+	public void next(String quest, String stage) {
+		Quest q = Quests.get(quest);
+
+		if (q == null || !stage.equals(this.progress.quests.get(quest))) {
+			return;
+		}
+
+		String after = q.after(stage);
+
+		if (after == null) {
+			this.finish(quest);
+		} else {
+			this.go(quest, after);
+		}
+	}
+
+	/** The next stage of the quest whose code runs. */
+	public void next() {
+		String stage = this.progress.quests.get(this.current);
+
+		if (stage != null) {
+			this.next(this.current, stage);
+		}
+	}
+
+	/** A quest is over. */
+	public void finish(String quest) {
+		Quest q = Quests.get(quest);
+
+		if (q == null || !this.active(quest)) {
+			return;
+		}
+
+		this.leaveStage(quest);
+		this.progress.quests.put(quest, VoyageProgress.DONE);
+
+		if (quest.equals(this.progress.tracked)) {
+			this.progress.tracked = "";
+
+			for (Quest.Stage stage : this.stages()) {
+				this.progress.tracked = stage.quest.id;
+
+				if (stage.quest.main()) {
+					break;
+				}
+			}
+		}
+
+		this.release(quest);
+
+		if (!q.secret) {
+			CompoundTag tag = new CompoundTag();
+			tag.putString("quest", quest);
+			tag.putInt("number", q.number);
+			tag.putBoolean("done", true);
+			this.cue("quest", tag);
+		}
+
+		if (q.reward != null) {
+			this.as(quest, () -> q.reward.accept(this));
+		}
+
+		this.dirty = true;
+		this.save();
+	}
+
+	private void leaveStage(String quest) {
+		Quest.Stage stage = this.stage(quest);
+
+		if (stage != null && stage.leave != null) {
+			this.as(quest, () -> stage.leave.accept(this));
+		}
+
+		this.later.removeIf(later -> later.quest.equals(quest) && !quest.isEmpty());
+		this.spots.values().removeIf(spot -> spot.quest.equals(quest) && !quest.isEmpty());
+	}
+
+	private void enterStage(Quest.Stage stage, boolean restored) {
+		this.stageAge.put(stage.quest.id, 0);
+
+		if (!Double.isNaN(stage.hour)) {
+			this.hour(stage.hour);
+		}
+
+		boolean before = this.restored;
+		this.restored = restored;
+		this.as(stage.quest.id, () -> {
+			if (stage.enter != null) {
+				stage.enter.accept(this);
+			}
+		});
+		this.restored = before;
+	}
+
+	/** Runs something as part of a quest. */
+	private void as(String quest, Runnable run) {
+		String before = this.current;
+		this.current = quest;
+
+		try {
+			run.run();
+		} finally {
+			this.current = before;
+		}
+	}
+
+	/** Whether the stage begins again (after a failure or a login), not for the first time. */
+	public boolean restored() {
+		return this.restored;
+	}
+
+	/** How long the stage of the quest whose code runs has gone on (ticks). */
+	public int age() {
+		return this.stageAge.getOrDefault(this.current, 0);
+	}
+
+	/** Chooses the quest shown on the screen. */
+	public void track(String quest) {
+		if (this.active(quest)) {
+			this.progress.tracked = quest;
+			this.dirty = true;
+			this.unsaved = true;
+		}
+	}
+
+	// --- Time ---------------------------------------------------------------------------------------------
+
+	/** Ticks since the session began. */
+	public int time() {
+		return this.ticks;
+	}
+
+	/** Does something later (forgotten when the quest goes on to another stage or one is put back). */
+	public void after(int ticks, Runnable then) {
+		this.later.add(new Later(this.ticks + Math.max(1, ticks), this.current, then));
+	}
+
+	/** Sets a clock running down. */
+	public void timer(String name, int ticks) {
+		this.timers.put(name, this.ticks + ticks);
+	}
+
+	/** Whether a clock still runs. */
+	public boolean timer(String name) {
+		return this.timers.getOrDefault(name, 0) > this.ticks;
+	}
+
+	/** What is left of it. */
+	public int left(String name) {
+		return Math.max(0, this.timers.getOrDefault(name, 0) - this.ticks);
+	}
+
+	/** Whether something may happen again (and if so, not for so long). */
+	public boolean every(String name, int ticks) {
+		if (this.timer(name)) {
+			return false;
+		}
+
+		this.timer(name, ticks);
+		return true;
+	}
+
+	/** The hour of the day (0 to 24). */
+	public double hour() {
+		return this.progress.hour;
+	}
+
+	/** Sets the clock at once (behind black, or a little). A new day begins when it goes back. */
+	public void hour(double hour) {
+		double off = hour - this.progress.hour;
+
+		if (off < -0.5) {
+			this.progress.day++;
+		}
+
+		this.progress.hour = hour;
+		this.hourTo = Double.NaN;
+		this.tide = this.wantedTide();
+		this.planet(Math.abs(off) > 0.3);
+		this.dirty = true;
+	}
+
+	/** The hour goes on quickly to that one within so many ticks (one sees the light change). */
+	public void hourTo(double hour, int ticks) {
+		double way = hour - this.progress.hour;
+
+		if (way < 0.0) {
+			way += 24.0;
+		}
+
+		this.hourTo = hour;
+		this.hourStep = way / Math.max(1, ticks);
+		this.planet(false);
+	}
+
+	public boolean night() {
+		return this.progress.hour >= 20.5 || this.progress.hour < 5.5;
+	}
+
+	/** How high the fog stands: 0 none, 1 as every night (just below the town), more: over the quay. */
+	public float tide() {
+		return this.tide;
+	}
+
+	/** What the hour brings by itself. */
+	public static float tideAt(double hour) {
+		if (hour >= 18.0) {
+			return (float) Math.min(1.0, (hour - 18.0) / 2.5);
+		}
+
+		return hour < 4.5 ? 1.0F : hour < 6.5 ? (float) (1.0 - (hour - 4.5) / 2.0) : 0.0F;
+	}
+
+	/** The fog's height in the world. */
+	public static float tideHeight(float tide) {
+		return tide <= 0.0F ? 0.0F : 40.0F + 34.0F * tide;
+	}
+
+	private float wantedTide() {
+		Quest.Stage by = this.ruling(stage -> !Float.isNaN(stage.tide));
+
+		if (this.data.get(TideHold.class) instanceof TideHold hold) {
+			return hold.tide;
+		}
+
+		return by != null ? by.tide : tideAt(this.progress.hour);
+	}
+
+	private record TideHold(float tide) {
+	}
+
+	/** Holds the fog at a height until {@link #tideFree} (besides what the stage says). */
+	public void tideHold(float tide) {
+		this.data.put(TideHold.class, new TideHold(tide));
+	}
+
+	public void tideFree() {
+		this.data.remove(TideHold.class);
+	}
+
+	/** How bad the weather gets (0..1), gradually. */
+	public void weather(float weather) {
+		this.weather = weather;
+		this.planet(false);
+	}
+
+	private Quest.@Nullable Stage ruling(java.util.function.Predicate<Quest.Stage> says) {
+		Quest.Stage found = null;
+
+		for (Quest.Stage stage : this.stages()) {
+			if (says.test(stage) && (found == null || stage.quest.main() || stage.quest.id.equals(this.progress.latest))) {
+				found = stage;
+			}
+		}
+
+		return found;
+	}
+
+	/** Whether the residents live their day (no quest has the town to itself). */
+	public boolean life() {
+		return this.ruling(stage -> !stage.life) == null;
+	}
+
+	/** Whether one may travel by the map now; else why not (a text key). */
+	public @Nullable String travelRefused() {
+		if (this.film != null || this.talk != null || this.failing > 0) {
+			return "map.travel.not_now";
+		}
+
+		if (this.data.get(Threat.class) instanceof Threat threat && threat.until > this.ticks) {
+			return "map.travel.enemies";
+		}
+
+		return this.ruling(stage -> !stage.travel) != null ? "map.travel.quest" : null;
+	}
+
+	private static final class Threat {
+		int until;
+	}
+
+	/** Someone is after the player: no journeys, no rest, the music of a fight for a while. */
+	public void threat(int ticks) {
+		Threat threat = this.data(Threat.class, Threat::new);
+		threat.until = Math.max(threat.until, this.ticks + ticks);
+	}
+
+	public boolean threatened() {
+		return this.data.get(Threat.class) instanceof Threat threat && threat.until > this.ticks;
+	}
+
+	// --- People and things ------------------------------------------------------------------------------------
+
+	public @Nullable Actor actor(String key) {
+		return this.actors.get(key);
+	}
+
+	public Collection<Actor> actors() {
+		return this.actors.values();
+	}
+
+	/** Everyone in the player's place within that distance (not hidden), nearest first. */
+	public List<Actor> around(Vec3 at, double radius) {
+		List<Actor> list = new ArrayList<>();
+
+		for (Actor actor : this.actors.values()) {
+			if (!actor.hidden && actor.place.equals(this.place) && at.distanceToSqr(actor.pos()) <= radius * radius) {
+				list.add(actor);
+			}
+		}
+
+		list.sort(java.util.Comparator.comparingDouble(actor -> actor.pos().distanceToSqr(at)));
+		return list;
+	}
+
+	/** Adds an actor of one's own making. */
+	public Actor add(Actor actor) {
+		actor.quest = actor.quest.isEmpty() ? this.current : actor.quest;
+		this.actors.put(actor.key, actor);
+		return actor;
+	}
+
+	/**
+	 * Someone is there for the quest whose code runs: made if they are not about yet, else taken
+	 * from their day (a resident) and put there.
+	 */
+	public Actor cast(String key, Where where) {
+		Actor actor = this.actors.get(key);
+
+		if (actor == null) {
+			actor = People.make(key, where);
+			this.actors.put(key, actor);
+		} else {
+			actor.at(where);
+			actor.hidden = false;
+			actor.pose = Actor.Pose.STAND;
+			actor.act("");
+		}
+
+		actor.quest = this.current;
+		return actor;
+	}
+
+	public Actor cast(String key, String where) {
+		return this.cast(key, Where.of(where));
+	}
+
+	/** Someone of a kind without a name of their own ({@code storm}, {@code docker}). */
+	public Actor cast(String key, String look, Where where) {
+		Actor actor = new Actor(key, look, where);
+		People.fit(actor);
+		actor.quest = this.current;
+		this.actors.put(key, actor);
+		return actor;
+	}
+
+	/** They are not needed any more: a resident goes back to their day, anyone else is gone. */
+	public void dismiss(String key) {
+		Actor actor = this.actors.get(key);
+
+		if (actor != null) {
+			actor.quest = "";
+
+			if (People.resident(key)) {
+				actor.brain = null;
+				actor.stop();
+				actor.act("");
+				actor.talk = "";
+			} else {
+				this.actors.remove(key);
+			}
+		}
+	}
+
+	/** Everyone and everything a quest had is given back. */
+	void release(String quest) {
+		for (Actor actor : List.copyOf(this.actors.values())) {
+			if (actor.quest.equals(quest)) {
+				this.dismiss(actor.key);
+			}
+		}
+
+		this.spots.values().removeIf(spot -> spot.quest.equals(quest));
+	}
+
+	public void remove(Actor actor) {
+		this.actors.remove(actor.key, actor);
+	}
+
+	/** Beaten: lies down, and is gone after a while when nobody looks. */
+	public void fall(Actor actor) {
+		actor.stop();
+		actor.health = 0.0F;
+		actor.pose = Actor.Pose.DOWN;
+		actor.act("");
+		actor.talks = false;
+		actor.mark = 0;
+		actor.remember("fell", this.ticks);
+	}
+
+	/**
+	 * Someone goes somewhere on foot ({@code speed} blocks a second: 1.4 strolling, 2.4 in a hurry,
+	 * 4.5 running); then {@code then}. Without a way there (or too far off to be seen) they are
+	 * there after the time it would take.
+	 */
+	public void walk(Actor actor, Where to, double speed, @Nullable Runnable then) {
+		if (!to.place().equals(actor.place)) {
+			actor.at(to);
+
+			if (then != null) {
+				then.run();
+			}
+
+			return;
+		}
+
+		Ways ways = this.ways(actor.place);
+		String quest = this.current;
+		Runnable arrived = then == null ? null : () -> this.as(quest, then);
+		List<Vec3> way = actor.place.equals(this.place) && ways.loaded(actor.x, actor.z) && ways.loaded(to.at().x, to.at().z)
+				? ways.find(actor.pos(), to.at(), 24000) : null;
+
+		if (way == null) {
+			// Straight there, as far as nobody sees it; the distance keeps its time.
+			way = List.of(to.at());
+
+			if (this.near(actor.pos(), 60.0) && this.on(actor.place)) {
+				SaberCraft.LOGGER.debug("Voyage: no way for {} from {} to {}", actor.key, actor.pos(), to.at());
+			}
+		}
+
+		actor.pose = actor.pose == Actor.Pose.CROUCH ? Actor.Pose.CROUCH : Actor.Pose.STAND;
+		actor.act("");
+		actor.walk(way, (float) speed, to.yaw(), arrived);
+	}
+
+	public void walk(String key, String to, double speed, @Nullable Runnable then) {
+		Actor actor = this.actor(key);
+
+		if (actor != null) {
+			this.walk(actor, Where.of(to), speed, then);
+		} else if (then != null) {
+			then.run();
+		}
+	}
+
+	public void walk(String key, String to, double speed) {
+		this.walk(key, to, speed, null);
+	}
+
+	/** The ways on foot of a place. */
+	public Ways ways(String place) {
+		return this.ways.computeIfAbsent(place, p -> new Ways(this.level(p), this.origin(p)));
+	}
+
+	/** Lays out a thing to use for the quest whose code runs (gone when its stage is over). */
+	public Spot spot(String id, Vec3 at) {
+		Spot spot = new Spot(id, this.place, at);
+		return this.spot(spot);
+	}
+
+	public Spot spot(String id, String where) {
+		Where at = Where.of(where);
+		return this.spot(new Spot(id, at.place(), at.at().add(0.0, 1.1, 0.0)));
+	}
+
+	public Spot spot(Spot spot) {
+		spot.quest = this.current;
+		this.spots.put(spot.id, spot);
+		return spot;
+	}
+
+	public void unspot(String id) {
+		this.spots.remove(id);
+	}
+
+	public @Nullable Spot spot(String id) {
+		return this.spots.get(id);
+	}
+
+	/** What a feature keeps for this session. */
+	@SuppressWarnings("unchecked")
+	public <T> T data(Class<T> type, Supplier<T> fresh) {
+		return (T) this.data.computeIfAbsent(type, t -> fresh.get());
+	}
+
+	// --- Words --------------------------------------------------------------------------------------------------
+
+	/** Opens a conversation; {@code then} when it is over. The people named turn to the player. */
+	public void talk(String conversation, @Nullable Runnable then, String... people) {
+		Script.Talk talk = Script.talk(conversation);
+
+		if (talk == null) {
+			SaberCraft.LOGGER.warn("Voyage: no conversation {}", conversation);
+
+			if (then != null) {
+				then.run();
+			}
+
+			return;
+		}
+
+		if (this.talk != null) {
+			this.talk.close(false);
+		}
+
+		String quest = this.current;
+		VoyageTalk run = new VoyageTalk(this, talk, List.of(people), then == null ? null : () -> this.as(quest, then));
+		this.talk = run;
+		run.begin();
+	}
+
+	public void talk(String conversation, String... people) {
+		this.talk(conversation, null, people);
+	}
+
+	public boolean talking() {
+		return this.talk != null;
+	}
+
+	/** A short line over the hotbar. */
+	public void hint(String key) {
+		this.words("hint", key);
+	}
+
+	/** A card at the side: something new ({@code kind}: note, place, person, item, skill, tip). */
+	public void toast(String kind, String key) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("kind", kind);
+		tag.putString("key", key);
+		this.cue("toast", tag);
+	}
+
+	/** Large words across the screen (a place reached, a boss). */
+	public void title(String key, String under) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("key", key);
+		tag.putString("under", under);
+		this.cue("title", tag);
+	}
+
+	/** Someone says a line while the game goes on: over the comlink, or (an actor about) aloud over their head. */
+	public void radio(String speaker, String key) {
+		this.line(speaker, key, true);
+	}
+
+	public void bark(String speaker, String key) {
+		this.line(speaker, key, false);
+	}
+
+	private void line(String speaker, String key, boolean radio) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("who", speaker);
+		tag.putString("key", key);
+		tag.putBoolean("radio", radio);
+		Actor actor = this.actor(speaker);
+		tag.putInt("actor", actor != null && !radio ? actor.id : 0);
+		tag.putString("name", actor != null ? actor.name : "who." + speaker);
+		this.cue("line", tag);
+	}
+
+	/** A line from a pool of calls ({@code == ~pool}) that fits now; false: none does. */
+	public boolean call(String speaker, String pool) {
+		String key = this.pick(pool);
+
+		if (key != null) {
+			this.bark(speaker, key);
+		}
+
+		return key != null;
+	}
+
+	/** The key of a line of a pool that fits now (not the one picked last), or null. */
+	public @Nullable String pick(String pool) {
+		Script.Talk talk = Script.talk("~" + pool);
+
+		if (talk == null) {
+			return null;
+		}
+
+		List<Integer> fits = new ArrayList<>();
+		int last = this.count("tmp.pick." + pool) - 1;
+		int special = 0;
+
+		for (Script.Step step : talk.steps()) {
+			if (step instanceof Script.Say say && say.when().test(this) && say.number() != last) {
+				// What fits just now comes before what always fits.
+				if (say.when() != Cond.ALWAYS) {
+					special++;
+				}
+
+				fits.add(say.when() != Cond.ALWAYS ? 0 : fits.size(), say.number());
+			}
+		}
+
+		if (fits.isEmpty()) {
+			return null;
+		}
+
+		int number = special > 0 && this.random.nextFloat() < 0.7F ? fits.get(this.random.nextInt(special)) : fits.get(this.random.nextInt(fits.size()));
+		this.progress.counts.put("tmp.pick." + pool, number + 1);
+		return "~" + pool + "." + number;
+	}
+
+	private void words(String kind, String key) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("key", key);
+		this.cue(kind, tag);
+	}
+
+	// --- Picture and sound ------------------------------------------------------------------------------------------
+
+	/** Tells the client something once (see the client's cues). */
+	public void cue(String kind, CompoundTag data) {
+		ServerPlayer player = this.player();
+
+		if (player != null && ServerPlayNetworking.canSend(player, VoyagePayload.TYPE)) {
+			ServerPlayNetworking.send(player, new VoyagePayload(kind, data));
+		}
+	}
+
+	/** Runs a film; {@code then} when it is over or was skipped. */
+	public void film(String id, @Nullable Consumer<VoyageSession> then) {
+		Film film = Films.get(id);
+
+		if (film == null) {
+			SaberCraft.LOGGER.warn("Voyage: no film {}", id);
+
+			if (then != null) {
+				then.accept(this);
+			}
+
+			return;
+		}
+
+		if (this.talk != null) {
+			this.talk.close(false);
+		}
+
+		if (this.film != null) {
+			this.film.skip();
+		}
+
+		String quest = this.current;
+		FilmRun run = new FilmRun(this, film, quest, then == null ? null : () -> this.as(quest, () -> then.accept(this)));
+		this.film = run;
+		run.begin();
+	}
+
+	public boolean filming() {
+		return this.film != null;
+	}
+
+	/** Whether a skipped film's happenings are caught up on just now. */
+	public boolean skipping() {
+		return this.film != null && this.film.skipping;
+	}
+
+	void asQuest(String quest, Runnable run) {
+		this.as(quest, run);
+	}
+
+	/** Into black, a moment there, and out again (ticks), with words in it (a text key or empty). */
+	public void fade(int in, int stay, int out, String words) {
+		CompoundTag tag = new CompoundTag();
+		tag.putInt("in", in);
+		tag.putInt("stay", stay);
+		tag.putInt("out", out);
+		tag.putString("key", words);
+		this.cue("fade", tag);
+	}
+
+	/** The picture shakes ({@code strength} about 0.2 to 2). */
+	public void shake(double strength, int ticks) {
+		CompoundTag tag = new CompoundTag();
+		tag.putDouble("strength", strength);
+		tag.putInt("ticks", ticks);
+		this.cue("shake", tag);
+	}
+
+	/** A sound of the mod heard everywhere ({@code voyage.bell}). */
+	public void sound(String id) {
+		this.sound(id, null, 1.0F, 1.0F);
+	}
+
+	/** A sound at a point of the player's place. */
+	public void sound(String id, @Nullable Vec3 at, float volume, float pitch) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", id);
+		tag.putFloat("volume", volume);
+		tag.putFloat("pitch", pitch);
+
+		if (at != null) {
+			put(tag, this.world(at));
+		}
+
+		this.cue("sound", tag);
+	}
+
+	/** Something to be seen at a point (a client effect by its name: {@code dust}, {@code sparks}, {@code blast}...). */
+	public void effect(String name, Vec3 at, double size) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("name", name);
+		tag.putDouble("size", size);
+		put(tag, this.world(at));
+		this.cue("effect", tag);
+	}
+
+	public static void put(CompoundTag tag, Vec3 at) {
+		tag.putDouble("x", at.x);
+		tag.putDouble("y", at.y);
+		tag.putDouble("z", at.z);
+	}
+
+	/** Opens a screen of the client ({@code shop}, a small game...). */
+	public void open(String screen, CompoundTag data) {
+		data.putString("screen", screen);
+		this.cue("open", data);
+	}
+
+	/** The piece of music asked for while the stage lasts (empty: as the place has it, {@code none}: silence). */
+	public void music(String piece) {
+		this.music = piece;
+	}
+
+	private void tellMusic() {
+		Quest.Stage by = this.ruling(stage -> stage.music != null);
+		String want = !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : "";
+
+		if (!want.equals(this.musicNow)) {
+			this.musicNow = want;
+			CompoundTag tag = new CompoundTag();
+			tag.putString("piece", want);
+			this.cue("music", tag);
+		}
+	}
+
+	// --- Failing and being put back ---------------------------------------------------------------------------------------
+
+	/** From now on one is put back here outside a quest's own places. */
+	public void safe(Where where) {
+		this.progress.safePlace = where.place();
+		this.progress.safeX = where.at().x;
+		this.progress.safeY = where.at().y;
+		this.progress.safeZ = where.at().z;
+		this.progress.safeYaw = where.yaw();
+		this.unsaved = true;
+	}
+
+	Where safe() {
+		if (this.progress.safePlace.isEmpty()) {
+			return Voyage.start();
+		}
+
+		return new Where(this.progress.safePlace, new Vec3(this.progress.safeX, this.progress.safeY, this.progress.safeZ), this.progress.safeYaw);
+	}
+
+	/** It went wrong: into black with a word why, then back to the beginning of the stage. */
+	public void fail(String words) {
+		if (this.failing > 0 || this.film != null) {
+			return;
+		}
+
+		this.failing = FALLING;
+		this.failure = words;
+		this.progress.failures++;
+		this.fade(10, FALLING, 16, words);
+		this.sound("voyage.fail");
+	}
+
+	public boolean failing() {
+		return this.failing > 0;
+	}
+
+	/** Everything as it is at the beginning of each quest's stage, the player at the place to begin from. */
+	void putBack() {
+		ServerPlayer player = this.player();
+		this.failing = 0;
+
+		if (this.talk != null) {
+			this.talk.close(false);
+		}
+
+		if (this.film != null) {
+			this.film.abort();
+		}
+
+		this.later.clear();
+		this.timers.clear();
+		this.spots.clear();
+		this.actors.clear();
+		this.data.clear();
+		this.music = "";
+		this.progress.flags.removeIf(flag -> flag.startsWith("tmp."));
+		this.progress.counts.keySet().removeIf(name -> name.startsWith("tmp."));
+		this.worldDirty = true;
+		player.setHealth(player.getMaxHealth());
+		player.removeAllEffects();
+		player.clearFire();
+		player.getFoodData().setFoodLevel(20);
+		player.setAirSupply(player.getMaxAirSupply());
+
+		Quest.Stage latest = this.stage(this.progress.latest);
+		Where back = null;
+
+		if (latest != null && latest.back != null) {
+			back = latest.back.apply(this);
+		} else {
+			for (Quest.Stage stage : this.stages()) {
+				if (stage.quest.main() && stage.back != null) {
+					back = stage.back.apply(this);
+				}
+			}
+		}
+
+		this.showWorld();
+		this.tp(back == null ? this.safe() : back);
+
+		for (Feature feature : Features.all()) {
+			feature.begin(this);
+		}
+
+		// The main mission last: what it says of the hour and the people counts.
+		List<Quest.Stage> stages = new ArrayList<>(this.stages());
+		stages.sort(java.util.Comparator.comparingInt(stage -> stage.quest.main() ? 1 : 0));
+
+		for (Quest.Stage stage : stages) {
+			this.enterStage(stage, true);
+		}
+
+		this.told.clear();
+		this.musicNow = null;
+		this.planet(true);
+		this.dirty = true;
+	}
+
+	// --- Every tick ----------------------------------------------------------------------------------------------------------
+
+	void tick() {
+		ServerPlayer player = this.player();
+		this.ticks++;
+		this.progress.ticks++;
+
+		if (this.failing > 0) {
+			if (--this.failing == 0) {
+				this.putBack();
+			} else {
+				player.setDeltaMovement(Vec3.ZERO);
+			}
+
+			return;
+		}
+
+		if (player.tickCount % 100 == 0) {
+			player.getFoodData().setFoodLevel(20);
+		}
+
+		this.clock();
+
+		if (this.film != null) {
+			this.film.tick();
+		}
+
+		if (this.talk != null) {
+			this.talk.tick();
+		}
+
+		for (Later later : List.copyOf(this.later)) {
+			if (later.at <= this.ticks && this.later.remove(later)) {
+				this.as(later.quest, later.then);
+			}
+		}
+
+		for (Feature feature : Features.all()) {
+			feature.tick(this);
+		}
+
+		this.moveActors(player);
+
+		for (Quest.Stage stage : this.stages()) {
+			// (An earlier one may have changed it.)
+			if (this.stage(stage.quest.id) != stage) {
+				continue;
+			}
+
+			this.stageAge.merge(stage.quest.id, 1, Integer::sum);
+
+			if (stage.tick != null && this.film == null) {
+				this.as(stage.quest.id, () -> stage.tick.accept(this));
+			}
+
+			if (stage.until != null && this.film == null && this.talk == null && this.stage(stage.quest.id) == stage && stage.until.test(this)) {
+				this.next(stage.quest.id, stage.id);
+			}
+		}
+
+		if (this.ticks % 20 == 7) {
+			for (Quest quest : Quests.all()) {
+				if (quest.opens != null && !this.progress.quests.containsKey(quest.id) && this.film == null && this.talk == null && quest.opens.test(this)) {
+					this.start(quest.id);
+				}
+			}
+		}
+
+		this.tellMusic();
+		this.showWorld();
+		this.tell(player);
+
+		if (this.unsaved && this.ticks % 200 == 0) {
+			this.save();
+		}
+	}
+
+	private void clock() {
+		if (!Double.isNaN(this.hourTo)) {
+			this.advance(this.hourStep);
+			double off = this.hourTo - this.progress.hour;
+
+			if (Math.abs(off) <= this.hourStep * 1.01 || Math.abs(off) >= 24.0 - this.hourStep * 1.01) {
+				this.progress.hour = this.hourTo;
+				this.hourTo = Double.NaN;
+			}
+		} else if (this.film == null && this.ruling(stage -> stage.still) == null) {
+			this.advance(PACE);
+		}
+
+		float want = this.wantedTide();
+		this.tide += Math.clamp(want - this.tide, -0.0025F, 0.0025F);
+
+		if (this.ticks % 10 == 0) {
+			this.planet(false);
+		}
+	}
+
+	private void advance(double hours) {
+		this.progress.hour += hours;
+
+		if (this.progress.hour >= 24.0) {
+			this.progress.hour -= 24.0;
+			this.progress.day++;
+		}
+	}
+
+	/** The fog at once as high as it should be. */
+	public void tideNow() {
+		this.tide = this.wantedTide();
+		this.planet(true);
+	}
+
+	private Set<String> overlays() {
+		Set<String> shown = new LinkedHashSet<>();
+
+		for (String flag : this.progress.flags) {
+			if (flag.startsWith("w.")) {
+				shown.add(flag.substring(2));
+			} else if (flag.startsWith("tmp.w.")) {
+				shown.add(flag.substring(6));
+			}
+		}
+
+		shown.retainAll(OsmaraMap.get().overlays());
+		return shown;
+	}
+
+	private void showWorld() {
+		if (this.worldDirty) {
+			this.worldDirty = false;
+			this.planet(false);
+			OsmaraWorld.show(this.level(Where.PLANET), this.index, this.overlays());
+			this.ways.clear();
+		}
+	}
+
+	private void planet(boolean jump) {
+		ServerPlayer player = this.player();
+		Quest.Stage by = this.ruling(stage -> !Float.isNaN(stage.weather));
+		double pace = !Double.isNaN(this.hourTo) ? this.hourStep : this.film != null || this.ruling(stage -> stage.still) != null ? 0.0 : PACE;
+
+		if (ServerPlayNetworking.canSend(player, PlanetStatePayload.TYPE)) {
+			ServerPlayNetworking.send(player, new PlanetStatePayload(this.progress.hour, pace, tideHeight(this.tide), by != null ? by.weather : this.weather, jump,
+					this.overlays()));
+		}
+	}
+
+	private void moveActors(ServerPlayer player) {
+		Vec3 feet = this.pos();
+		boolean free = this.film == null;
+
+		for (Actor actor : List.copyOf(this.actors.values())) {
+			if (actor.actSince < 0L) {
+				actor.actSince = this.ticks;
+			}
+
+			if (actor.down()) {
+				// Gone when nobody looks, at the latest after two minutes.
+				double fell = actor.memory("fell");
+
+				if (fell > 0.0 && !People.resident(actor.key) && (this.ticks - fell > 2400 || this.ticks - fell > 300 && actor.distance(feet) > 40.0)) {
+					this.actors.remove(actor.key);
+				}
+
+				continue;
+			}
+
+			boolean here = actor.place.equals(this.place);
+
+			if (actor.brain != null && here && free) {
+				actor.brain.tick(this, actor);
+			}
+
+			actor.step(here && free && actor.brain == null ? feet : null);
+
+			if (actor.brain == null && here && !actor.walking() && free && actor.attentive && this.talk == null) {
+				if (actor.distance(feet) < 5.0) {
+					actor.lookAt(this.eye(), 7.0F, false);
+				} else {
+					actor.lookAhead(5.0F);
+				}
+			}
+		}
+	}
+
+	// --- Telling the client ----------------------------------------------------------------------------------------------------
+
+	private void tell(ServerPlayer player) {
+		if (this.ticks % 2 == 0 || this.film != null) {
+			this.tellActors(player);
+		}
+
+		Vec3 marker = this.marker();
+
+		if (this.ticks % 5 == 0 && (marker == null) != (this.markerTold == null) || marker != null && this.markerTold != null && marker.distanceToSqr(this.markerTold) > 0.25
+				&& this.ticks % 5 == 0) {
+			this.dirty = true;
+		}
+
+		if (this.ticks % 4 == 0) {
+			this.tellSpots();
+		}
+
+		if (this.dirty && this.ticks % 3 == 0) {
+			this.dirty = false;
+			this.tellState();
+		}
+	}
+
+	private @Nullable Vec3 marker() {
+		Quest.Stage stage = this.stage(this.progress.tracked);
+
+		if (stage == null || stage.goal == null) {
+			return null;
+		}
+
+		Vec3[] at = new Vec3[1];
+		this.as(stage.quest.id, () -> at[0] = stage.goal.apply(this));
+		return at[0];
+	}
+
+	private void tellActors(ServerPlayer player) {
+		if (!ServerPlayNetworking.canSend(player, VoyageActorsPayload.TYPE)) {
+			return;
+		}
+
+		List<VoyageActorsPayload.Def> defs = new ArrayList<>();
+		List<VoyageActorsPayload.Snap> snaps = new ArrayList<>();
+		Vec3 feet = this.pos();
+		boolean all = this.film != null || this.on(Where.SPACE);
+
+		for (Actor actor : this.actors.values()) {
+			if (actor.hidden || !actor.place.equals(this.place) || !all && actor.distance(feet) > SEEN * Math.max(1.0F, actor.scale)) {
+				continue;
+			}
+
+			if (!this.told.contains(actor.id) || !actor.look.equals(this.toldLook.get(actor.id))) {
+				this.told.add(actor.id);
+				this.toldLook.put(actor.id, actor.look);
+				defs.add(new VoyageActorsPayload.Def(actor.id, actor.key, actor.look, actor.name, actor.scale, actor.radius, actor.height));
+			}
+
+			int flags = (this.speaks(actor) ? VoyageActorsPayload.TALKS : 0) | (actor.side == Actor.Side.ENEMY ? VoyageActorsPayload.ENEMY : 0)
+					| (actor.side == Actor.Side.FRIEND ? VoyageActorsPayload.FRIEND : 0) | (actor.side == Actor.Side.WILD ? VoyageActorsPayload.WILD : 0)
+					| (!actor.safe && actor.health < actor.maxHealth ? VoyageActorsPayload.HURT : 0) | (actor.brain != null ? VoyageActorsPayload.LED : 0);
+			snaps.add(new VoyageActorsPayload.Snap(actor.id, (float) actor.x, (float) actor.y, (float) actor.z, actor.yaw, actor.headYaw, actor.headPitch, actor.pitch,
+					actor.roll, actor.moved, (byte) actor.pose.ordinal(), actor.act, (int) Math.max(0, this.ticks - actor.actSince), actor.held, (byte) actor.mark, flags,
+					actor.state, actor.progress, (byte) actor.react, (int) Math.min(2000, Math.max(0, this.ticks - actor.reactSince)), actor.reactYaw,
+					actor.maxHealth <= 0.0F ? 1.0F : actor.health / actor.maxHealth));
+		}
+
+		ServerPlayNetworking.send(player, new VoyageActorsPayload(this.origin(), this.ticks, defs, snaps));
+	}
+
+	/** Whether speaking to them would open something now. */
+	boolean speaks(Actor actor) {
+		return this.film == null && this.talk == null && !actor.down() && actor.side != Actor.Side.ENEMY && (actor.talks || this.conversation(actor) != null);
+	}
+
+	/** The conversation a quest has with them now, or null. */
+	private Quest.@Nullable Stage conversation(Actor actor) {
+		for (Quest.Stage stage : this.stages()) {
+			var talk = stage.talks.get(actor.key);
+
+			if (talk != null && talk.apply(this) != null) {
+				return stage;
+			}
+		}
+
+		return null;
+	}
+
+	private void tellSpots() {
+		ListTag list = new ListTag();
+		StringBuilder known = new StringBuilder(this.place);
+
+		if (this.film == null) {
+			Vec3 feet = this.pos();
+
+			for (Spot spot : this.spots.values()) {
+				if (spot.place.equals(this.place) && feet.distanceToSqr(spot.at) < SPOTS * SPOTS) {
+					CompoundTag tag = new CompoundTag();
+					tag.putString("id", spot.id);
+					tag.putString("text", spot.text);
+					tag.putFloat("radius", spot.radius);
+					tag.putFloat("reach", spot.reach);
+					tag.putInt("hold", spot.hold);
+					tag.putBoolean("shown", spot.shown);
+					put(tag, this.world(spot.at));
+					list.add(tag);
+					known.append('|').append(spot.id).append(spot.text).append(spot.hold).append(spot.shown).append(spot.at.x).append(spot.at.z);
+				}
+			}
+		}
+
+		String now = known.toString();
+
+		if (!now.equals(this.spotsTold)) {
+			this.spotsTold = now;
+			CompoundTag tag = new CompoundTag();
+			tag.put("spots", list);
+			this.cue("spots", tag);
+		}
+	}
+
+	private static ListTag strings(Iterable<String> all) {
+		ListTag list = new ListTag();
+		all.forEach(text -> list.add(StringTag.valueOf(text)));
+		return list;
+	}
+
+	/** What the client shows: goals, credits, what was found. */
+	void tellState() {
+		CompoundTag tag = Voyage.summary(this.progress);
+		tag.putBoolean("in", true);
+		tag.putString("place", this.place);
+		tag.put("flags", strings(this.progress.flags));
+		CompoundTag counts = new CompoundTag();
+		this.progress.counts.forEach(counts::putInt);
+		tag.put("counts", counts);
+		ListTag quests = new ListTag();
+
+		for (Map.Entry<String, String> entry : this.progress.quests.entrySet()) {
+			Quest quest = Quests.get(entry.getKey());
+
+			if (quest == null) {
+				continue;
+			}
+
+			CompoundTag q = new CompoundTag();
+			q.putString("id", quest.id);
+			q.putInt("number", quest.number);
+			q.putString("stage", entry.getValue());
+			Quest.Stage stage = quest.get(entry.getValue());
+
+			if (stage != null && !stage.silent) {
+				q.putString("goal", stage.text());
+				ListTag parts = new ListTag();
+				stage.parts.forEach((id, done) -> {
+					CompoundTag part = new CompoundTag();
+					part.putString("key", stage.text() + "." + id);
+					part.putBoolean("done", done.test(this));
+					parts.add(part);
+				});
+				q.put("parts", parts);
+			}
+
+			quests.add(q);
+		}
+
+		tag.put("quests", quests);
+		tag.putString("tracked", this.progress.tracked);
+		tag.put("journal", strings(this.progress.journal));
+		tag.put("places", strings(this.progress.places));
+		tag.put("people", strings(this.progress.people));
+		Vec3 marker = this.marker();
+		this.markerTold = marker;
+
+		if (marker != null) {
+			Quest.Stage stage = this.stage(this.progress.tracked);
+			CompoundTag at = new CompoundTag();
+			put(at, marker);
+			at.putString("place", stage == null ? this.place : stage.goalPlace);
+			tag.put("marker", at);
+		}
+
+		for (Feature feature : Features.all()) {
+			feature.state(this, tag);
+		}
+
+		this.cue("state", tag);
+	}
+
+	// --- What the player does --------------------------------------------------------------------------------------------------------
+
+	void action(String action, String text, CompoundTag data) {
+		if (this.failing > 0) {
+			return;
+		}
+
+		switch (action) {
+			case "next" -> {
+				if (this.talk != null) {
+					this.talk.next(data.getIntOr("line", -1));
+				}
+			}
+			case "answer" -> {
+				if (this.talk != null) {
+					this.talk.answer(data.getIntOr("line", -1), data.getIntOr("answer", 0));
+				}
+			}
+			case "film.ready" -> {
+				if (this.film != null) {
+					this.film.ready(text);
+				}
+			}
+			case "film.skip" -> {
+				if (this.film != null && this.film.film.id.equals(text) && this.film.film.skips) {
+					this.film.skip();
+				}
+			}
+			case "talk" -> this.speak(text);
+			case "use" -> this.use(text);
+			case "track" -> this.track(text);
+			case "state" -> {
+				this.told.clear();
+				this.spotsTold = "";
+				this.musicNow = null;
+				this.dirty = true;
+			}
+			default -> {
+				for (Feature feature : Features.all()) {
+					if (feature.action(this, action, text, data)) {
+						return;
+					}
+				}
+			}
+		}
+	}
+
+	private void speak(String key) {
+		Actor actor = this.actor(key);
+
+		if (actor == null || this.talk != null || this.film != null || !this.speaks(actor) || actor.pos().distanceTo(this.pos()) > 5.5) {
+			return;
+		}
+
+		Quest.Stage stage = this.conversation(actor);
+
+		if (stage != null) {
+			this.as(stage.quest.id, () -> {
+				String conversation = stage.talks.get(key).apply(this);
+
+				if (conversation != null) {
+					this.talk(conversation, key);
+				}
+			});
+			return;
+		}
+
+		for (Feature feature : Features.all()) {
+			if (feature.talk(this, actor)) {
+				return;
+			}
+		}
+
+		String own = actor.talk.isEmpty() ? key : actor.talk;
+
+		if (Script.talk(own) != null) {
+			this.talk(own, key);
+		} else {
+			this.call(key, own);
+		}
+	}
+
+	private void use(String id) {
+		Spot spot = this.spots.get(id);
+
+		if (spot == null || this.talk != null || this.film != null || !spot.place.equals(this.place) || this.eye().distanceTo(spot.at) > spot.reach + spot.radius + 1.5) {
+			return;
+		}
+
+		for (Quest.Stage stage : this.stages()) {
+			Consumer<VoyageSession> use = stage.uses.get(id);
+
+			if (use != null) {
+				this.as(stage.quest.id, () -> use.accept(this));
+				return;
+			}
+		}
+
+		if (spot.then != null) {
+			this.as(spot.quest, () -> spot.then.accept(this));
+			return;
+		}
+
+		for (Feature feature : Features.all()) {
+			if (feature.use(this, spot)) {
+				return;
+			}
+		}
+	}
+
+	// --- The script's commands ------------------------------------------------------------------------------------------------------------
+
+	/** Does what a line of the script says ({@code set x; give 20; do m1.open}). */
+	public void run(List<Script.Command> commands) {
+		for (Script.Command command : commands) {
+			this.run(command);
+		}
+	}
+
+	private void run(Script.Command command) {
+		String first = command.arg(0);
+		String second = command.arg(1);
+
+		switch (command.word()) {
+			case "set" -> this.set(first);
+			case "unset" -> this.unset(first);
+			case "add" -> this.add(first, second.isEmpty() ? 1 : Integer.parseInt(second));
+			case "give" -> this.give(Integer.parseInt(first));
+			case "resonance" -> this.resonance(Integer.parseInt(first));
+			case "item" -> this.item(first);
+			case "note" -> this.note(first);
+			case "start" -> this.start(first);
+			case "next" -> {
+				if (first.isEmpty()) {
+					this.next();
+				} else {
+					this.next(first, this.progress.quests.getOrDefault(first, ""));
+				}
+			}
+			case "go" -> {
+				int dot = first.indexOf('.');
+				this.go(first.substring(0, dot), first.substring(dot + 1));
+			}
+			case "sound" -> this.sound(first);
+			case "music" -> this.music(first);
+			case "act" -> {
+				Actor actor = this.actor(first);
+
+				if (actor != null) {
+					actor.act(second);
+				}
+			}
+			case "hold" -> {
+				Actor actor = this.actor(first);
+
+				if (actor != null) {
+					actor.hold(second);
+				}
+			}
+			case "walk" -> this.walk(first, second, command.arg(2).isEmpty() ? 1.6 : Double.parseDouble(command.arg(2)));
+			case "dismiss" -> this.dismiss(first);
+			case "hint" -> this.hint(first);
+			case "do" -> Hooks.run(first, this);
+			default -> SaberCraft.LOGGER.warn("Voyage: no command {}", command.word());
+		}
+	}
+
+	// --- Saving --------------------------------------------------------------------------------------------------------------------------
+
+	void save() {
+		this.unsaved = false;
+		Set<String> temporary = new LinkedHashSet<>();
+		this.progress.flags.removeIf(flag -> flag.startsWith("tmp.") && temporary.add(flag));
+		Map<String, Integer> counts = new HashMap<>();
+		this.progress.counts.entrySet().removeIf(entry -> entry.getKey().startsWith("tmp.") && counts.put(entry.getKey(), entry.getValue()) == null);
+		VoyageStore.save(this.server, this.player, this.progress);
+		this.progress.flags.addAll(temporary);
+		this.progress.counts.putAll(counts);
+	}
+
+	void end() {
+		for (Feature feature : Features.all()) {
+			feature.end(this);
+		}
+	}
+}

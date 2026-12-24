@@ -1,0 +1,443 @@
+package com.phiro.sabercraft.voyage;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Phase 34: someone (or something) of the second chapter: a resident, a companion, an enemy, a
+ * creature. Not an entity: the server moves it, the client draws it ({@code look} names its model).
+ * Its place is in the space of the place it is in ({@link Where}).
+ *
+ * <p>An actor does one thing at a time: it stands, plays an {@link #act}, walks a way, or is led by
+ * a {@link Brain} (fighters, creatures, companions).
+ */
+public final class Actor {
+	/** How it holds itself. */
+	public enum Pose {
+		STAND, SIT, LIE, KNEEL, CROUCH, DOWN, LEAN, SWIM, RIDE, GROUND
+	}
+
+	/** Whose side it is on. */
+	public enum Side {
+		NEUTRAL, FRIEND, ENEMY, WILD
+	}
+
+	private static int nextId = 1;
+
+	public final int id = nextId++;
+	/** The name everything calls it by ({@code sefa}, {@code m4.guard3}): one of a kind in a session. */
+	public final String key;
+	/** The model, with its variant: {@code sefa}, {@code storm}, {@code fogjaw}, {@code docker:12}. */
+	public String look;
+	/** The text key of its name ({@code who.sefa}), empty: nameless. */
+	public String name;
+	public String place;
+	public double x;
+	public double y;
+	public double z;
+	public float yaw;
+	/** Where it looks (world yaw), and how far up or down. */
+	public float headYaw;
+	public float headPitch;
+	/** How it is tilted (degrees; ships, lifts, things that fall). */
+	public float pitch;
+	public float roll;
+	public Pose pose = Pose.STAND;
+	/** What it does with its hands ({@code talk}, {@code hammer}, {@code drink}...; empty: nothing), since when. */
+	public String act = "";
+	public long actSince;
+	/** What it holds ({@code e11}, {@code lamp}, {@code saber:ff2a22}, {@code mug}...; empty: nothing). */
+	public String held = "";
+	public Side side = Side.NEUTRAL;
+	public float health = 20.0F;
+	public float maxHealth = 20.0F;
+	/** Its size (1: as its model is made) and its body (half the width, the height) for hits and the crosshair. */
+	public float scale = 1.0F;
+	public float radius = 0.35F;
+	public float height = 1.85F;
+	/** Not drawn, not hit, not spoken to. */
+	public boolean hidden;
+	/** Whether the player can speak to it now (a conversation or a call of its own). */
+	public boolean talks;
+	/** Whether it turns its head to a player who stands near. */
+	public boolean attentive = true;
+	/** Takes no damage. */
+	public boolean safe = true;
+	/** A mark over it: 0 none, 1 a question, 2 noticed, 3 wants to talk (a quest), 4 a trader. */
+	public int mark;
+	/** Free bits for its model (lit, angry, wounded...), sent along. */
+	public int state;
+	/** A value for its model (0..1: a wind-up, how far a door is...), sent along. */
+	public float progress;
+	/** What leads it, if not a script. */
+	public @Nullable Brain brain;
+	/** The quest it was cast for (empty: it belongs to the world). */
+	public String quest = "";
+	/** The conversation it opens, when no quest has another for it (empty: {@code == <key>}, else its calls). */
+	public String talk = "";
+	/** Values of whoever leads it. */
+	public final Map<String, Double> memory = new HashMap<>();
+
+	// Walking.
+	private final Deque<Vec3> way = new ArrayDeque<>();
+	private @Nullable Runnable arrived;
+	private float speed;
+	/** How fast it moved in the last tick (blocks a tick), for the legs. */
+	public float moved;
+	private float arriveYaw = Float.NaN;
+	private int blocked;
+	private @Nullable Track track;
+	private int trackAge;
+	/** Hit just now: the reaction shown and since when. */
+	public int react;
+	public long reactSince;
+	public float reactYaw;
+
+	public Actor(String key, String look, Where where) {
+		this.key = key;
+		this.look = look;
+		this.name = Script.has("who." + key) ? "who." + key : "";
+		this.place = where.place();
+		this.at(where);
+	}
+
+	// --- Where it is ---------------------------------------------------------------------------------
+
+	public Vec3 pos() {
+		return new Vec3(this.x, this.y, this.z);
+	}
+
+	public Vec3 eye() {
+		return new Vec3(this.x, this.y + this.height * this.scale * 0.88, this.z);
+	}
+
+	public Where where() {
+		return new Where(this.place, this.pos(), this.yaw);
+	}
+
+	public AABB box() {
+		double r = this.radius * this.scale;
+		return new AABB(this.x - r, this.y, this.z - r, this.x + r, this.y + this.height * this.scale, this.z + r);
+	}
+
+	/** Puts it there at once. */
+	public Actor at(Where where) {
+		this.stop();
+		this.place = where.place();
+		this.x = where.at().x;
+		this.y = where.at().y;
+		this.z = where.at().z;
+		this.yaw = where.yaw();
+		this.headYaw = where.yaw();
+		this.headPitch = 0.0F;
+		return this;
+	}
+
+	public double distance(Vec3 point) {
+		return Math.sqrt(point.distanceToSqr(this.x, this.y, this.z));
+	}
+
+	// --- What it does --------------------------------------------------------------------------------
+
+	/** Plays an animation until told otherwise (empty: none). */
+	public Actor act(String act) {
+		if (!this.act.equals(act)) {
+			this.act = act;
+			this.actSince = -1L;
+		}
+
+		return this;
+	}
+
+	public Actor pose(Pose pose) {
+		this.pose = pose;
+		return this;
+	}
+
+	public Actor hold(String held) {
+		this.held = held;
+		return this;
+	}
+
+	public Actor side(Side side) {
+		this.side = side;
+		return this;
+	}
+
+	public Actor health(float health) {
+		this.health = health;
+		this.maxHealth = health;
+		this.safe = false;
+		return this;
+	}
+
+	public Actor body(float radius, float height) {
+		this.radius = radius;
+		this.height = height;
+		return this;
+	}
+
+	public Actor talk(String conversation) {
+		this.talk = conversation;
+		this.talks = true;
+		return this;
+	}
+
+	public Actor named(String key) {
+		this.name = key;
+		return this;
+	}
+
+	public boolean down() {
+		return this.pose == Pose.DOWN || this.health <= 0.0F;
+	}
+
+	/** Shows a reaction (see the client's figures), from that direction. */
+	public void react(int kind, float yaw, long time) {
+		this.react = kind;
+		this.reactSince = time;
+		this.reactYaw = yaw;
+	}
+
+	// --- Walking -------------------------------------------------------------------------------------
+
+	/** Walks along these points (a way found, or one written by hand); then {@code arrived} is called. */
+	public void walk(List<Vec3> points, float blocksPerSecond, float endYaw, @Nullable Runnable arrived) {
+		this.way.clear();
+		this.way.addAll(points);
+		this.speed = blocksPerSecond / 20.0F;
+		this.arrived = arrived;
+		this.arriveYaw = endYaw;
+		this.blocked = 0;
+
+		if (points.isEmpty()) {
+			this.arrive();
+		}
+	}
+
+	public void stop() {
+		this.way.clear();
+		this.track = null;
+		this.arrived = null;
+		this.arriveYaw = Float.NaN;
+		this.moved = 0.0F;
+	}
+
+	/** Goes along a track from now on (ships, lifts); then {@code arrived} is called. */
+	public Actor ride(Track track, @Nullable Runnable arrived) {
+		this.stop();
+		this.track = track;
+		this.trackAge = 0;
+		this.arrived = arrived;
+		Vec3 at = track.at(0.0F);
+		this.x = at.x;
+		this.y = at.y;
+		this.z = at.z;
+		return this;
+	}
+
+	/** Where its track ends, at once (a film skipped). */
+	public void endRide() {
+		if (this.track != null) {
+			this.trackAge = this.track.length();
+			this.rideOn();
+		}
+	}
+
+	private void rideOn() {
+		Track track = this.track;
+
+		if (track == null) {
+			return;
+		}
+
+		Vec3 at = track.at(this.trackAge);
+		float[] way = track.way(this.trackAge, this.yaw);
+		this.moved = (float) at.distanceTo(this.pos());
+		this.x = at.x;
+		this.y = at.y;
+		this.z = at.z;
+		this.yaw = way[0];
+		this.headYaw = way[0];
+		this.pitch = Mth.approach(this.pitch, way[1], 4.0F);
+		this.roll = Mth.approach(this.roll, way[2], 4.0F);
+
+		if (this.trackAge++ >= track.length()) {
+			Runnable then = this.arrived;
+			this.track = null;
+			this.arrived = null;
+			this.moved = 0.0F;
+
+			if (then != null) {
+				then.run();
+			}
+		}
+	}
+
+	public boolean walking() {
+		return !this.way.isEmpty() || this.track != null;
+	}
+
+	public @Nullable Vec3 goal() {
+		return this.way.isEmpty() ? null : this.way.peekLast();
+	}
+
+	/** The points of its way within that distance (for doors that open before it). */
+	public List<Vec3> ahead(double distance) {
+		List<Vec3> points = new java.util.ArrayList<>();
+		Vec3 last = this.pos();
+		double left = distance;
+
+		for (Vec3 point : this.way) {
+			left -= point.distanceTo(last);
+			points.add(point);
+			last = point;
+
+			if (left < 0.0) {
+				break;
+			}
+		}
+
+		return points;
+	}
+
+	/** At the end of its way, at once. */
+	public void arriveNow() {
+		Vec3 goal = this.goal();
+
+		if (goal != null) {
+			this.x = goal.x;
+			this.y = goal.y;
+			this.z = goal.z;
+			this.way.clear();
+			this.arrive();
+		}
+	}
+
+	private void arrive() {
+		Runnable then = this.arrived;
+
+		if (!Float.isNaN(this.arriveYaw)) {
+			this.yaw = this.arriveYaw;
+			this.headYaw = this.arriveYaw;
+		}
+
+		this.stop();
+
+		if (then != null) {
+			then.run();
+		}
+	}
+
+	/** One tick along its way. {@code stand}: a point it must not walk into (the player), or null. */
+	void step(@Nullable Vec3 stand) {
+		if (this.track != null) {
+			this.rideOn();
+			return;
+		}
+
+		if (this.way.isEmpty()) {
+			this.moved = 0.0F;
+			return;
+		}
+
+		double left = this.speed;
+		double fromX = this.x;
+		double fromZ = this.z;
+
+		// Someone in the way: it waits a moment, then goes on past them.
+		if (stand != null && this.blocked < 40) {
+			Vec3 next = this.way.peekFirst();
+			double dx = next.x - this.x;
+			double dz = next.z - this.z;
+			double length = Math.max(1.0E-4, Math.hypot(dx, dz));
+			double ahead = ((stand.x - this.x) * dx + (stand.z - this.z) * dz) / length;
+
+			if (stand.distanceToSqr(this.x, this.y, this.z) < 1.0 && ahead > 0.1) {
+				this.blocked++;
+				this.moved = 0.0F;
+				return;
+			}
+		}
+
+		while (left > 1.0E-5 && !this.way.isEmpty()) {
+			Vec3 next = this.way.peekFirst();
+			double dx = next.x - this.x;
+			double dy = next.y - this.y;
+			double dz = next.z - this.z;
+			double flat = Math.hypot(dx, dz);
+
+			if (flat > 0.02) {
+				float goal = (float) Math.toDegrees(Math.atan2(-dx, dz));
+				this.yaw = Mth.approachDegrees(this.yaw, goal, 16.0F);
+			}
+
+			if (flat <= left) {
+				this.x = next.x;
+				this.y = next.y;
+				this.z = next.z;
+				left -= flat;
+				this.way.pollFirst();
+			} else {
+				double share = left / flat;
+				this.x += dx * share;
+				this.z += dz * share;
+				// Up a step quickly, down it as soon as it is over the edge.
+				double rise = dy * Math.min(1.0, share * 1.6);
+				this.y += dy > 0.0 ? Math.max(rise, Math.min(dy, 0.12)) : rise;
+				left = 0.0;
+			}
+		}
+
+		this.headYaw = Mth.approachDegrees(this.headYaw, this.yaw, 14.0F);
+		this.moved = (float) Math.hypot(this.x - fromX, this.z - fromZ);
+
+		if (this.way.isEmpty()) {
+			this.arrive();
+		}
+	}
+
+	/** Turns the head (and, when far round, the body too if {@code body}) towards a point. */
+	public void lookAt(Vec3 point, float degreesPerTick, boolean body) {
+		Vec3 eye = this.eye();
+		double dx = point.x - eye.x;
+		double dz = point.z - eye.z;
+
+		if (dx * dx + dz * dz < 1.0E-4) {
+			return;
+		}
+
+		float goal = (float) Math.toDegrees(Math.atan2(-dx, dz));
+		float pitch = (float) -Math.toDegrees(Math.atan2(point.y - eye.y, Math.hypot(dx, dz)));
+
+		if (body) {
+			this.yaw = Mth.approachDegrees(this.yaw, goal, degreesPerTick);
+		}
+
+		float turn = Mth.clamp(Mth.wrapDegrees(goal - this.yaw), -70.0F, 70.0F);
+		this.headYaw = Mth.approachDegrees(this.headYaw, this.yaw + turn, degreesPerTick);
+		this.headPitch = Mth.approach(this.headPitch, Mth.clamp(pitch, -45.0F, 45.0F), degreesPerTick * 0.6F);
+	}
+
+	/** The head back to straight ahead. */
+	public void lookAhead(float degreesPerTick) {
+		this.headYaw = Mth.approachDegrees(this.headYaw, this.yaw, degreesPerTick);
+		this.headPitch = Mth.approach(this.headPitch, 0.0F, degreesPerTick * 0.6F);
+	}
+
+	public double memory(String name) {
+		return this.memory.getOrDefault(name, 0.0);
+	}
+
+	public void remember(String name, double value) {
+		this.memory.put(name, value);
+	}
+}
