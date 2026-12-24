@@ -65,7 +65,7 @@ def _():
 @tile("wood_painted", "planks with old light paint flaking off (tint it)")
 def _():
     img = planks((226, 224, 216), 6009, 4, 0.07, 0.5, 0.05)
-    return chipped(img, 6010, 0.4, planks((126, 112, 94), 6009, 4, 0.2, 0.42), 0.1, base=9)
+    return chipped(img, 6010, 0.335, planks((150, 134, 114), 6009, 4, 0.16, 0.5), 0.06, base=15, rim=1.12)
 
 
 @tile("wood_sign", "smooth painted boards for signs, a little worn (tint it)")

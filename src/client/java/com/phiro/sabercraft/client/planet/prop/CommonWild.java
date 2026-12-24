@@ -307,7 +307,7 @@ final class CommonWild {
 	}
 
 	/** A long flat skull with eye holes and teeth, looking to +z, s long. */
-	private static void smallSkull(Kit k, double s) {
+	static void smallSkull(Kit k, double s) {
 		k.mat(CommonTiles.BONE);
 		k.surface(8, 6, (a, b) -> {
 			double lon = -Math.PI * 2 * a;

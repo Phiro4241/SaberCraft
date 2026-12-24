@@ -474,6 +474,11 @@ final class Kit {
 		return this.turned(segments, 0.0, 1, rh);
 	}
 
+	/** The same about an axis through x, z; the heights count from y. */
+	Kit latheAt(double x, double y, double z, int segments, double... rh) {
+		return this.at(x, y, z).lathe(segments, rh).end();
+	}
+
 	/** The same, only a part of the way round: {@code from} and {@code to} in degrees (0: east, 90: south). */
 	Kit latheArc(int segments, double from, double to, double... rh) {
 		return this.spin(segments, Math.toRadians(from), Math.toRadians(to), 1, rh);
