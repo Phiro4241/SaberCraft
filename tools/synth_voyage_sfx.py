@@ -163,7 +163,8 @@ def hall(x, name="hall", wet=0.3, tail=1.0):
     """A little of a room (the game has none), mono."""
     n = len(x) + int(tail * RATE)
     y = np.zeros(good_size(n))
-    y[:len(x)] = x
+    # (What is still sounding at its end runs out instead of stopping.)
+    y[:len(x)] = x * edges(len(x), .0003, min(.5, len(x) / RATE * .15))
     wet_ = convolve(np.stack([y, y]), room(name), False).mean(axis=0)[:n]
     y = y[:n] + wet * wet_
     return y * np.concatenate([np.ones(n - int(.3 * tail * RATE)), np.linspace(1, 0, int(.3 * tail * RATE)) ** 1.5])
@@ -1012,7 +1013,7 @@ def children_far(rng, i):
     s = 16.0
     x = np.zeros(int(s * RATE))
 
-    for k in range(15):
+    for k in range(22):
         call = babble(rng, rng.uniform(300, 420), int(rng.integers(1, 5)), 1, 1.2)
         around(x, rng.uniform(0, s), call * rng.uniform(.3, 1))
 
