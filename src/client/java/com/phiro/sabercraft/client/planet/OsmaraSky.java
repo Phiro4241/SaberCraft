@@ -40,6 +40,10 @@ public final class OsmaraSky {
 		grey = amount;
 	}
 
+	static float grey() {
+		return grey;
+	}
+
 	/** What the game shall see for an attribute, or null: its own answer. */
 	public static @Nullable Object value(EnvironmentAttribute<?> attribute, float partial) {
 		if (!OsmaraClient.active()) {
@@ -80,12 +84,13 @@ public final class OsmaraSky {
 			return number(hour, 0) * (1.0F - 0.25F * OsmaraClient.weather(partial)) * (1.0F - 0.4F * grey);
 		}
 
+		// (Where the air is painted over the picture, its own stars and clouds are in it.)
 		if (attribute == EnvironmentAttributes.STAR_BRIGHTNESS) {
-			return number(hour, 1) * (1.0F - closed(partial));
+			return OsmaraAir.painting() ? 0.0F : number(hour, 1) * (1.0F - closed(partial));
 		}
 
 		if (attribute == EnvironmentAttributes.CLOUD_COLOR) {
-			return fade(argb(hour, 4), 1.0F - 0.9F * closed(partial));
+			return OsmaraAir.painting() ? 0 : fade(argb(hour, 4), 1.0F - 0.9F * closed(partial));
 		}
 
 		if (attribute == EnvironmentAttributes.FOG_START_DISTANCE) {
@@ -104,7 +109,7 @@ public final class OsmaraSky {
 	}
 
 	/** The sun's angle: 0 at noon, 90 when it sets (degrees). */
-	private static float sun(double hour) {
+	static float sun(double hour) {
 		return (float) ((hour - 12.7) * 15.0 * (hour > 5.0 && hour < 20.4 ? 0.93 : 0.95));
 	}
 
@@ -143,6 +148,10 @@ public final class OsmaraSky {
 	}
 
 	private static int muted(int c) {
+		return muted(c, grey);
+	}
+
+	static int muted(int c, float grey) {
 		if (grey <= 0.0F) {
 			return c;
 		}
@@ -179,12 +188,13 @@ public final class OsmaraSky {
 		};
 	}
 
-	private static int rgb(double hour, int what) {
+	/** A colour of the hour; what: 0 sky, 1 fog, 2 light, 3 light in the dark, 4 clouds, 5 dawn. */
+	static int rgb(double hour, int what) {
 		int i = at(hour);
 		return lerp(between(i, hour), colour(DAY[i], what), colour(DAY[i + 1], what));
 	}
 
-	private static int argb(double hour, int what) {
+	static int argb(double hour, int what) {
 		int i = at(hour);
 		float t = between(i, hour);
 		int a = colour(DAY[i], what);
@@ -210,7 +220,7 @@ public final class OsmaraSky {
 		return r << 16 | g << 8 | bl;
 	}
 
-	private static int scale(int c, float f) {
+	static int scale(int c, float f) {
 		return lerp(f, 0, c);
 	}
 

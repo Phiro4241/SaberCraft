@@ -39,6 +39,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
+ * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
  * --check                                builds everything, reports, looks for faults
  * </pre>
  */
@@ -49,6 +50,7 @@ public final class PlanetPreview {
 	private static double hour = 11.0;
 	private static double tide = -1.0;
 	private static boolean fog = true;
+	private static double @Nullable [] air;
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
 
@@ -73,6 +75,7 @@ public final class PlanetPreview {
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
 				case "--no-fog" -> fog = false;
+				case "--air" -> air = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
 				case "--size" -> {
 					String[] s = args[++i].split("x");
 					width = Integer.parseInt(s[0]);
@@ -260,9 +263,10 @@ public final class PlanetPreview {
 		z0 = Math.floorDiv(z0, 16) * 16;
 		int n = Math.floorDiv(r * 2 + 31, 16) * 16;
 		Cells cells = new Cells(map, x0, z0, n);
-		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog));
+		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog && air == null));
 		cells.draw(raster, eye);
-		save(raster.finish(), width, height, out);
+		int[] pixels = raster.finish();
+		save(air == null ? pixels : AirPreview.paint(pixels, raster.depth(), width, height, eye, yaw, pitch, fov, hour, tide, air), width, height, out);
 	}
 
 	/** A model on a neutral floor, seen from its front right and its back left. */

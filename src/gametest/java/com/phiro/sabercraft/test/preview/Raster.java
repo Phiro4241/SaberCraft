@@ -325,6 +325,11 @@ final class Raster {
 		}
 	}
 
+	/** 1 / distance ahead of each pixel, 0: nothing there. */
+	float[] depth() {
+		return this.depth;
+	}
+
 	int[] finish() {
 		this.glass.sort(Comparator.comparingDouble(Glass::distance).reversed());
 

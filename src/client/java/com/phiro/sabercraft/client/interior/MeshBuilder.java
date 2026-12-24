@@ -56,6 +56,7 @@ public final class MeshBuilder {
 	// The pen.
 	private int tile = InteriorAtlas.WHITE;
 	private @Nullable Vector3f lightA;
+	private @Nullable Vector3f shine;
 	private @Nullable Vector3f lightB;
 	private float lightInner;
 	private float lightRadius;
@@ -240,6 +241,12 @@ public final class MeshBuilder {
 	public MeshBuilder sun(Vector3f direction, float ambient) {
 		this.sun = direction == null ? null : new Vector3f(direction).normalize();
 		this.sunAmbient = ambient;
+		return this;
+	}
+
+	/** Phase 34: shaded as if it faced this way, whichever way it does (dust and smoke that turn to the eye), null: as it is. */
+	public MeshBuilder shadedAs(@Nullable Vector3f normal) {
+		this.shine = normal;
 		return this;
 	}
 
@@ -811,7 +818,7 @@ public final class MeshBuilder {
 
 	private void emitOne(Vector3f[] p, float[] u, float[] v, Vector3f localNormal, boolean back) {
 		this.matrix.normal(this.normalMatrix);
-		Vector3f n = this.normalMatrix.transform(new Vector3f(localNormal)).normalize();
+		Vector3f n = this.shine != null ? this.shine : this.normalMatrix.transform(new Vector3f(localNormal)).normalize();
 		int col = this.tile % InteriorAtlas.GRID;
 		int row = this.tile / InteriorAtlas.GRID;
 		float cell = 1.0F / InteriorAtlas.GRID;

@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +22,8 @@ import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.TalkScreen;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageEffects;
+import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Cond;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Quests;
@@ -38,7 +41,7 @@ import com.phiro.sabercraft.voyage.Where;
  * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
- * at 300 86 250 [yaw pitch]            the player to a point of the map
+ * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -50,6 +53,10 @@ import com.phiro.sabercraft.voyage.Where;
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * hold w ctrl / release w / release    keys (or mouse1, mouse2) held until they are let go; release alone: all of them
+ * mouse 200 -30 [ticks]                the mouse moved so far (pixels), spread over some ticks
+ * view first|back|front                the camera behind the player or not
+ * effect blast 2 [forward up]          an effect in front of the camera
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
  */
@@ -110,7 +117,10 @@ public final class VoyagePlay {
 				this.loaded();
 			}
 			case "at" -> {
-				this.server(s -> s.tp(Where.map(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0), (float) number(words, 4, 0))));
+				double x = number(words, 1, 0);
+				double z = number(words, 3, 0);
+				double y = words[2].equals("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05 : number(words, 2, 0);
+				this.server(s -> s.tp(Where.map(x, y, z, (float) number(words, 4, 0))));
 				this.context.runOnClient(client -> client.player.setXRot((float) number(words, 5, 0)));
 				this.loaded();
 			}
@@ -165,6 +175,34 @@ public final class VoyagePlay {
 				int key = key(first);
 				this.context.getInput().holdKeyFor(key, (int) number(words, 2, 2));
 			}
+			case "hold" -> {
+				for (int i = 1; i < words.length; i++) {
+					this.hold(words[i], true);
+				}
+			}
+			case "release" -> {
+				for (String word : words.length > 1 ? List.of(words).subList(1, words.length) : List.copyOf(this.held)) {
+					this.hold(word, false);
+				}
+			}
+			case "mouse" -> {
+				int ticks = Math.max(1, (int) number(words, 3, 1));
+
+				for (int i = 0; i < ticks; i++) {
+					this.context.getInput().moveCursor(number(words, 1, 0) / ticks, number(words, 2, 0) / ticks);
+					this.context.waitTick();
+				}
+			}
+			case "view" -> this.context.runOnClient(client -> client.options.setCameraType(switch (first) {
+				case "back" -> CameraType.THIRD_PERSON_BACK;
+				case "front" -> CameraType.THIRD_PERSON_FRONT;
+				default -> CameraType.FIRST_PERSON;
+			}));
+			case "effect" -> this.context.runOnClient(client -> {
+				Vec3 eye = client.gameRenderer.mainCamera().position();
+				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
+				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
+			});
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
@@ -185,6 +223,28 @@ public final class VoyagePlay {
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");
+		}
+	}
+
+	private final List<String> held = new ArrayList<>();
+
+	private void hold(String name, boolean down) {
+		if (down && !this.held.contains(name)) {
+			this.held.add(name);
+		} else if (!down) {
+			this.held.remove(name);
+		}
+
+		int button = name.equals("mouse1") ? GLFW.GLFW_MOUSE_BUTTON_LEFT : name.equals("mouse2") ? GLFW.GLFW_MOUSE_BUTTON_RIGHT : -1;
+
+		if (button >= 0 && down) {
+			this.context.getInput().holdMouse(button);
+		} else if (button >= 0) {
+			this.context.getInput().releaseMouse(button);
+		} else if (down) {
+			this.context.getInput().holdKey(key(name));
+		} else {
+			this.context.getInput().releaseKey(key(name));
 		}
 	}
 
