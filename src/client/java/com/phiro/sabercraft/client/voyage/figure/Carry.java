@@ -63,7 +63,11 @@ final class Carry {
 
 		switch (thing.hold) {
 			case DOWN -> {
-				if (sits) {
+				if (thing.is("archammer") && !sits) {
+					// Too heavy to swing along: its head hangs ahead.
+					s.hand(side, 0.37F, 0.86F + bob, 0.06F + beat).hangs(side, 0.0F).elbow(side, 0.5F, 0.0F, -0.9F);
+					blade(s, m, side, 0.1F, -0.66F, 0.72F);
+				} else if (sits) {
 					s.hand(side, 0.17F, 0.9F, 0.25F).hangs(side, 0.0F).elbow(side, 0.8F, -0.4F, -0.6F).wrist(side, -0.2F, 0.0F, 1.0F, 0.0F, 1.0F, 0.1F);
 				} else if (thing.carry == 1) {
 					// Something that hangs is kept clear of the leg.
@@ -155,8 +159,8 @@ final class Carry {
 				}
 			}
 			case HUG -> {
-				s.hand(-1, 0.0F, 1.07F, 0.27F).hangs(-1, 0.0F).elbow(-1, 0.9F, -0.5F, 0.1F).wrist(-1, -0.95F, 0.1F, 0.0F, 0.0F, 1.0F, 0.2F).open(-1, 0.6F);
-				s.hand(1, 0.02F, 1.13F, 0.285F).hangs(1, 0.0F).elbow(1, 0.9F, -0.5F, 0.1F).wrist(1, -0.95F, 0.1F, 0.0F, 0.0F, 1.0F, 0.2F).open(1, 0.6F);
+				s.hand(-1, -0.02F, 0.955F, 0.3F).hangs(-1, 0.0F).elbow(-1, 0.9F, -0.5F, 0.1F).wrist(-1, -0.95F, 0.1F, 0.0F, 0.0F, 1.0F, 0.2F).open(-1, 0.6F);
+				s.hand(1, 0.05F, 1.06F, 0.3F).hangs(1, 0.0F).elbow(1, 0.9F, -0.5F, 0.1F).wrist(1, -0.95F, 0.1F, 0.0F, 0.0F, 1.0F, 0.2F).open(1, 0.6F);
 			}
 		}
 	}

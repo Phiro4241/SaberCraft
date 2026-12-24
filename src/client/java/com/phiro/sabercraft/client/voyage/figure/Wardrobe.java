@@ -17,6 +17,9 @@ final class Wardrobe {
 	/** What their skin is like (scales, plain). */
 	int skinTile = PeopleTiles.SKIN;
 	int earTile = PeopleTiles.SKIN_EAR;
+	/** How far a skirt stands out before the hips, and how much more for every block down. */
+	private float skirtOut;
+	private float skirtFlare;
 	/** The back of their hands. */
 	int handTile = PeopleTiles.HAND;
 	/** Something will be worn over the hair: it stays flat under it. */
@@ -247,6 +250,9 @@ final class Wardrobe {
 		float top = this.b.torso * 0.12F;
 		Ring a = Tailor.ring(Rig.PELVIS, Rig.PELVIS, -w, top, zb, w, zf, 1.0F);
 
+		this.skirtOut = zf;
+		this.skirtFlare = flare / low;
+
 		if (low <= knee + 0.02F) {
 			Ring c = Tailor.ring(Rig.SKIRT_F, Rig.SKIRT_B, -w - flare, -low, zb - flare, w + flare, zf + flare, 0.88F);
 			t.tube(Tailor.SIDES, a, c);
@@ -278,27 +284,34 @@ final class Wardrobe {
 		t.all();
 	}
 
+	private static boolean last(int i, int n) {
+		return i == n - 1;
+	}
+
 	/** An apron before belly and thighs, close to the body, its edges drawn round the sides. */
 	Wardrobe apron(int colour, float g, float top, float length) {
 		Tailor t = this.t.solid().tint(colour).all();
 		float y = -this.b.leg * 0.47F * length;
 		float h = this.b.torso;
-		float[] at = top > 0.5F ? new float[] {top, 0.4F, 0.08F} : new float[] {top, 0.08F};
+		boolean over = this.skirtOut > 0.0F;
+		float seat = over ? 0.12F : 0.08F;
+		float[] at = top > 0.5F ? new float[] {top, 0.4F, seat} : new float[] {top, seat};
 		float v = 0.0F;
 
 		for (int i = 0; i < at.length; i++) {
 			// (Narrower on the chest.)
 			float f = at[i];
 			float w = this.width(f) * (f > 0.5F ? 0.72F : 0.96F);
-			float z = this.depth(f) + g;
+			float z = last(i, at.length) && over ? Math.max(this.depth(f) + g, this.skirtOut + 0.014F) : this.depth(f) + g;
 			float next = i + 1 < at.length ? at[i + 1] : 0.0F;
-			boolean last = i == at.length - 1;
+			boolean last = last(i, at.length);
 			float w1 = last ? this.b.hipW * 1.06F : this.width(next) * 0.96F;
-			float z1 = last ? this.depth(0.08F) + g + 0.035F : this.depth(next) + g;
+			float z1 = last ? Math.max(this.depth(0.08F) + g + 0.035F, this.skirtOut - y * this.skirtFlare + 0.018F)
+					: over && last(i + 1, at.length) ? Math.max(this.depth(next) + g, this.skirtOut + 0.014F) : this.depth(next) + g;
 			float y1 = last ? y : h * next;
 			int p = bone(f);
 			int q = last ? Rig.SKIRT_F : bone(next);
-			float v1 = last ? 1.0F : v + 0.45F * (f - next) / (top - 0.08F);
+			float v1 = last ? 1.0F : v + 0.45F * (f - next) / (top - seat);
 			t.part(PeopleTiles.APRON, 0.0F, v, 1.0F, v1);
 			t.quad(p, -w, h * f, z, q, -w1, y1, z1, q, w1, y1, z1, p, w, h * f, z, 1.0F, last ? 0.9F : 1.0F);
 			// Its sides go back round the hips.
@@ -1161,12 +1174,13 @@ final class Wardrobe {
 		Tailor t = this.t.solid().tint(colour).all().cloth(tile, 0.55F);
 		float h = this.b.torso;
 		float x = this.b.shoulderX() + this.b.armW + g;
-		float zf = this.b.chestD + g + 0.012F;
+		float zf = Math.max(this.b.chestD, this.depth(low)) + g + 0.016F;
 		float zb = -this.b.chestD - g - 0.012F;
 		int c = Rig.CHEST;
 		int[] pads = {Rig.PAD_R, Rig.PAD_L};
 		// (Its lower corners go with the arms.)
-		int[] arms = {Rig.UPPER_R, Rig.UPPER_L};
+		int[] fronts = {Rig.WRAP_FR, Rig.WRAP_FL};
+		int[] backs = {Rig.WRAP_BR, Rig.WRAP_BL};
 		// (The pads' own space begins at the shoulder joint.)
 		float sy = h - 0.06F;
 		float sx = this.b.shoulderX();
@@ -1177,22 +1191,23 @@ final class Wardrobe {
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1;
 			int p = pads[i];
-			int e = arms[i];
+			int e = fronts[i];
+			int r = backs[i];
 			float ox = s * (x - sx);
-			float oy = top - sy - 0.035F;
+			float oy = top - sy - 0.022F;
 			float ly = down - sy;
 			float lx = s * (x - sx + 0.02F);
 
 			if (s < 0) {
 				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, p, ox, oy, zb, p, ox, oy, zf, c, s * neck, top + 0.02F, zf * 0.7F, 1.04F, 1.0F);
 				t.quad(p, ox, oy, zf, e, lx, ly, zf + 0.012F, c, 0.0F, down - 0.03F, zf + 0.016F, c, s * neck, top + 0.02F, zf * 0.7F, 1.0F, 0.86F);
-				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, e, lx, ly, zb - 0.012F, p, ox, oy, zb, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zb, e, lx, ly, zb - 0.012F, e, lx, ly, zf + 0.012F, p, ox, oy, zf, 0.96F, 0.84F);
+				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, r, lx, ly, zb - 0.012F, p, ox, oy, zb, 1.0F, 0.86F);
+				t.quad(p, ox, oy, zb, r, lx, ly, zb - 0.012F, e, lx, ly, zf + 0.012F, p, ox, oy, zf, 0.96F, 0.84F);
 			} else {
 				t.quad(p, ox, oy, zb, c, s * neck, top + 0.02F, zb * 0.7F, c, s * neck, top + 0.02F, zf * 0.7F, p, ox, oy, zf, 1.04F, 1.04F);
 				t.quad(c, s * neck, top + 0.02F, zf * 0.7F, c, 0.0F, down - 0.03F, zf + 0.016F, e, lx, ly, zf + 0.012F, p, ox, oy, zf, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zb, e, lx, ly, zb - 0.012F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, c, s * neck, top + 0.02F, zb * 0.7F, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zf, e, lx, ly, zf + 0.012F, e, lx, ly, zb - 0.012F, p, ox, oy, zb, 0.96F, 0.84F);
+				t.quad(p, ox, oy, zb, r, lx, ly, zb - 0.012F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, c, s * neck, top + 0.02F, zb * 0.7F, 1.0F, 0.86F);
+				t.quad(p, ox, oy, zf, e, lx, ly, zf + 0.012F, r, lx, ly, zb - 0.012F, p, ox, oy, zb, 0.96F, 0.84F);
 			}
 		}
 

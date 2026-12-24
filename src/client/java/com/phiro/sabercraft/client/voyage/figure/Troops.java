@@ -243,6 +243,7 @@ final class Troops {
 		b.rest = 1;
 		b.life = 0.7F;
 		b.mood = -0.2F;
+		b.pistol = true;
 		int tint = new int[] {0x8C9188, 0x6E7354, 0x34343A, 0x8C9188}[n / 2 % 4];
 		Wardrobe w = new Wardrobe(b).colours(of[0], of[1], of[2]);
 		w.trunk(InteriorAtlas.CREW_UNIFORM_TUNIC, PeopleTiles.BACK, tint, 0.0F, 1.0F, -0.07F);

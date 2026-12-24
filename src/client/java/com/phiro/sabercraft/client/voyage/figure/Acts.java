@@ -541,6 +541,18 @@ final class Acts {
 			}
 			case "hug" -> {
 				float rock = Mth.sin(t * 1.4F);
+
+				if (m.right != null && m.right.hold == Things.Hold.HUG) {
+					// Something small is held close, the cheek on it.
+					s.add(Stance.BACK_ROLL, rock * 3.0F);
+					s.add(Stance.HIP_X, rock * 0.012F * still);
+					s.add(Stance.HEAD_ROLL, 12.0F);
+					s.add(Stance.HEAD_PITCH, 12.0F);
+					s.v[Stance.LOOK] = 0.0F;
+					s.face(0.3F, 0.5F, 0.0F, 1.0F);
+					return;
+				}
+
 				s.hand(-1, 0.03F, 1.24F, 0.42F).belongs(-1, 0.0F, 0.0F).hangs(-1, 0.0F).elbow(-1, 1.0F, -0.35F, 0.2F).wrist(-1, -0.95F, 0.15F, -0.1F, 0.0F, 0.9F, 0.0F).open(-1, 1.0F);
 				s.hand(1, 0.01F, 1.08F, 0.44F).belongs(1, 0.0F, 0.0F).hangs(1, 0.0F).elbow(1, 1.0F, -0.35F, 0.2F).wrist(1, -0.95F, 0.0F, -0.1F, 0.0F, 0.9F, 0.0F).open(1, 1.0F);
 				s.add(Stance.BACK_PITCH, 7.0F);

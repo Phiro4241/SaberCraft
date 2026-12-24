@@ -71,6 +71,7 @@ final class Crew {
 	private static FigureModel dax() {
 		Build b = new Build();
 		b.swagger = 0.8F;
+		b.pistol = true;
 		b.rest = 3;
 		b.life = 1.15F;
 		b.mood = 0.25F;
@@ -176,6 +177,7 @@ final class Crew {
 		Build b = new Build().broad(0.95F);
 		b.life = 0.6F;
 		b.tempo = 0.9F;
+		b.pistol = true;
 		b.rest = plain ? 2 : 1;
 		Wardrobe w = new Wardrobe(b).colours(0xF6D8C6, 0xD9C99C, 0x6A8AA0);
 

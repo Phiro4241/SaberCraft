@@ -54,6 +54,8 @@ final class Build {
 	float mood;
 	/** Feet apart (blocks from the middle). */
 	float feet = 0.115F;
+	/** Has a pistol at the belt, not a rifle: aims with that. */
+	boolean pistol;
 	/** A limp, 0..1. */
 	float limp;
 

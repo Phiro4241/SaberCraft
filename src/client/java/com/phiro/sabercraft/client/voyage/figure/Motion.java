@@ -179,6 +179,10 @@ final class Motion {
 			this.held = held;
 			this.right = Things.right(held, act);
 			this.left = Things.left(held, act);
+
+			if (this.b.pistol && this.right != null && held.isEmpty() && this.right.is("rifle")) {
+				this.right = Things.of("pistol");
+			}
 		}
 
 		if (a.pose != this.pose) {

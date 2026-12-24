@@ -69,6 +69,7 @@ final class FigureModel {
 		int light = -2;
 		boolean echo;
 		float echoStrength = 1.0F;
+		float tall = 1.8F;
 		float eyeX;
 		float eyeY;
 		float eyeZ;
@@ -194,7 +195,7 @@ final class FigureModel {
 			float face = Math.abs(nx * ex + ny * ey + nz * ez) / d;
 			float rim = 1.0F - face;
 			rim *= rim;
-			float up = Mth.clamp((c[k + 1] - pen.world[10]) / 1.8F, 0.0F, 1.0F);
+			float up = Mth.clamp((c[k + 1] - pen.world[10]) / pen.tall, 0.0F, 1.0F);
 			// Bands of light that wander up through it.
 			float band = 0.5F + 0.5F * Mth.sin(c[k + 1] * 9.0F - pen.time * 2.6F + c[k] * 2.0F);
 			int colour = this.colours[q * 4 + i];

@@ -19,6 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.voyage.figure.Figures;
 import com.phiro.sabercraft.client.voyage.OfflineActor;
 import com.phiro.sabercraft.voyage.Actor;
 
@@ -341,6 +342,11 @@ final class ActorSheet {
 					System.out.printf(Locale.ROOT, "detail %d: %.4f ms a figure, %d quads a figure%n", detail, ms / frames / actors.length, count[0] / frames / actors.length);
 				}
 			}
+		}
+
+		for (String look : looks) {
+			float[] size = Figures.size(look);
+			System.out.printf(Locale.ROOT, "%s %.2f high, %.2f broad, quads %d %d %d%n", look, size[0], size[1], Figures.quads(look, 2), Figures.quads(look, 1), Figures.quads(look, 0));
 		}
 	}
 }

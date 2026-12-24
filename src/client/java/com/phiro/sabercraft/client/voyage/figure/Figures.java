@@ -52,6 +52,7 @@ public final class Figures {
 
 		ActorModels.add("echo", Figures::draw);
 		Droids.init();
+		Voices.init();
 	}
 
 	/** The level that lights them (none in the offline preview: then each block lights what is in it). */
@@ -85,6 +86,12 @@ public final class Figures {
 		return model;
 	}
 
+	/** How tall a look is, and how broad with its arms (blocks; for {@code Folk}). */
+	public static float[] size(String look) {
+		Build b = model(look).build;
+		return new float[] {b.height(), (b.shoulderX() + b.armW) * 2.0F};
+	}
+
 	/** How many quads a look has at each detail (for the preview). */
 	public static int quads(String look, int detail) {
 		return model(look).details[detail].length;
@@ -116,6 +123,7 @@ public final class Figures {
 		pen.time = m.t;
 		pen.seed = m.seed;
 		pen.echo = echo;
+		pen.tall = m.b.height() * a.def.scale();
 
 		if (echo) {
 			Vec3 eye = ActorScene.eye();

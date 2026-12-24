@@ -64,7 +64,12 @@ final class Rig {
 	/** What the right and the left hand hold. */
 	static final int ITEM_R = 43;
 	static final int ITEM_L = 44;
-	static final int COUNT = 45;
+	/** Where a shawl lies on the right and the left arm: its front goes with an arm that is raised ahead, its back with one drawn back. */
+	static final int WRAP_FR = 45;
+	static final int WRAP_BR = 46;
+	static final int WRAP_FL = 47;
+	static final int WRAP_BL = 48;
+	static final int COUNT = 49;
 
 	static final int N = 12;
 
@@ -253,6 +258,23 @@ final class Rig {
 		child(m, HEAD, SMILE, 0.0F, Mth.clamp(v[Stance.SMILE], -1.0F, 1.0F) * 0.011F * k, 0.0F);
 	}
 
+	/** A bone at the shoulder between its pad (0) and the upper arm (1). */
+	private void wrap(int pad, int upper, int bone, float k) {
+		float[] m = this.m;
+		int o = bone * N;
+
+		for (int i = 0; i < 3; i++) {
+			m[o + 3 + i] = m[pad + 3 + i] + (m[upper + 3 + i] - m[pad + 3 + i]) * k;
+			m[o + 6 + i] = m[pad + 6 + i];
+			m[o + 9 + i] = m[pad + 9 + i];
+		}
+
+		normal(m, o + 3);
+		cross(m, o + 3, o + 6, o);
+		normal(m, o);
+		cross(m, o, o + 3, o + 6);
+	}
+
 	/** A place of a stance fitted to this body, relative to where the chest is when it stands. */
 	private static float fitX(float x, Build b) {
 		float a = Math.abs(x);
@@ -366,6 +388,10 @@ final class Rig {
 		cross(m, p, p + 3, p + 6);
 		normal(m, p + 6);
 		cross(m, p + 3, p + 6, p);
+		// (How far the arm is raised ahead of the chest.)
+		float raised = -(m[u + 3] * m[c + 6] + m[u + 4] * m[c + 7] + m[u + 5] * m[c + 8]);
+		this.wrap(p, u, side < 0 ? WRAP_FR : WRAP_FL, Motion.step(-0.06F, 0.3F, raised) * 0.82F);
+		this.wrap(p, u, side < 0 ? WRAP_BR : WRAP_BL, Motion.step(-0.06F, 0.3F, -raised) * 0.82F);
 		// The hand: as the forearm runs, or as the stance wants it.
 		int fore = upper + 2;
 		int palm = upper + 3;
