@@ -245,8 +245,8 @@ final class Rig {
 
 		for (int side = -1; side <= 1; side += 2) {
 			int bone = side < 0 ? BROW_R : BROW_L;
-			child(m, HEAD, bone, side * b.headW * 0.42F, b.headH * 0.6F + (brow > 0.0F ? brow * 0.022F : brow * 0.012F) * k, 0.0F);
-			roll(m, bone, side * (brow < 0.0F ? -brow * 14.0F : -brow * 5.0F));
+			child(m, HEAD, bone, side * b.headW * 0.42F, b.headH * 0.615F + (brow > 0.0F ? brow * 0.022F : brow * 0.012F) * k, 0.0F);
+			roll(m, bone, side * (brow < 0.0F ? -brow * 16.0F : -brow * 5.0F) - side * 2.5F);
 		}
 
 		child(m, HEAD, MOUTH, 0.0F, 0.0F, 0.0F);
@@ -561,6 +561,13 @@ final class Rig {
 		return (float) Math.atan2(z, -y + left) * Mth.RAD_TO_DEG;
 	}
 
+	/** How far a joint is to the left of the hips' middle. */
+	private float aside(int bone) {
+		int p = PELVIS * N;
+		int o = bone * N + 9;
+		return (this.m[o] - this.m[p + 9]) * this.m[p] + (this.m[o + 1] - this.m[p + 10]) * this.m[p + 1] + (this.m[o + 2] - this.m[p + 11]) * this.m[p + 2];
+	}
+
 	private void cloth(float[] v, Build b) {
 		float[] m = this.m;
 		float[] h = this.hang;
@@ -572,16 +579,28 @@ final class Rig {
 		float drag = h[0] * 0.35F;
 		float knee = b.leg * 0.47F;
 		float rise = b.torso * 0.1F;
-		child(m, PELVIS, SKIRT_F, 0.0F, rise, 0.0F);
-		child(m, PELVIS, SKIRT_B, 0.0F, rise, 0.0F);
+		// (It goes with the knees sideways, and spreads when they are apart.)
+		float kr = this.aside(KNEE_R);
+		float kl = this.aside(KNEE_L);
+		float aside = (kr + kl) * 0.4F;
+		float wide = Mth.clamp((Math.max(kl - aside, aside - kr) + b.shinW + 0.02F) / (b.hipW + 0.014F), 1.0F, 1.6F);
+		child(m, PELVIS, SKIRT_F, aside, rise, 0.0F);
+		child(m, PELVIS, SKIRT_B, aside, rise, 0.0F);
+		scale(m, SKIRT_F * N, wide);
+		scale(m, SKIRT_B * N, wide);
 		child(m, PELVIS, FLAP_R, 0.0F, rise, 0.0F);
 		child(m, PELVIS, FLAP_L, 0.0F, rise, 0.0F);
 		pitch(m, SKIRT_F, -Math.max(front * 0.96F - 1.0F, -drag * 0.4F));
 		pitch(m, SKIRT_B, -Math.min(back * 0.96F + 1.0F, 6.0F - drag + Math.max(0.0F, back)));
 		pitch(m, FLAP_R, -(right * 0.9F - drag * 0.3F));
 		pitch(m, FLAP_L, -(left * 0.9F - drag * 0.3F));
+		float fr = this.aside(FOOT_R);
+		float fl = this.aside(FOOT_L);
+		float low = Mth.clamp((Math.max(fl - aside, aside - fr) + b.shinW + 0.03F) / ((b.hipW + 0.03F) * wide), 1.0F, 1.5F);
 		child(m, SKIRT_F, HEM_F, 0.0F, -knee - rise, 0.0F);
 		child(m, SKIRT_B, HEM_B, 0.0F, -knee - rise, 0.0F);
+		scale(m, HEM_F * N, low);
+		scale(m, HEM_B * N, low);
 		float shinR = this.ahead(KNEE_R, FOOT_R, 0.0F);
 		float shinL = this.ahead(KNEE_L, FOOT_L, 0.0F);
 		float f = Math.max(shinR, shinL);

@@ -337,7 +337,7 @@ def _():
     put(img, 0, 16, ["................"] * 6 + [".llllllllllllll.", "..ssssssssssss.."], m)
     put(img, 16, 16, ["................"] * 4 + ["....pppppppp....", "..pppppppppppp..", ".llllllllllllll.", "..phhhhhhhhhhp..", "...pppppppppp..."], m)
     put(img, 32, 16, ["................"] * 6 + ["..llllllllllll.."], m)
-    put(img, 48, 16, ["................"] * 5 + ["s..............s", ".llllllllllllll.", "..s..s..s..s.s..", "................"], m)
+    put(img, 48, 16, ["................"] * 5 + ["s..............s", ".llllllllllllll.", "..ssssssssssss..", "................"], m)
     # Open: teeth above, dark behind; wide open.
     o = {"d": (58, 22, 24), "t": (240, 236, 226), "r": (170, 80, 78), "p": (190, 116, 106)}
     put(img, 0, 32, ["................"] * 3 + ["..pppppppppppp..", ".pttttttttttttp.", ".pddddddddddddp.", ".pddddddddddddp.", ".pdddrrrrrrdddp.", "..pppppppppppp.."], o)

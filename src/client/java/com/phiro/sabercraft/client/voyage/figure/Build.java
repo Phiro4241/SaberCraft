@@ -98,6 +98,9 @@ final class Build {
 		this.bellyD *= (1.0F + k) / 2.0F;
 		this.hipD *= (1.0F + k) / 2.0F;
 		this.feet *= (1.0F + k) / 2.0F;
+		// (Longer arms go with broad shoulders: they still meet before the chest.)
+		this.upper *= 1.0F + (k - 1.0F) * 0.3F;
+		this.fore *= 1.0F + (k - 1.0F) * 0.3F;
 		return this;
 	}
 

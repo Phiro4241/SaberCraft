@@ -34,7 +34,8 @@ import com.phiro.sabercraft.voyage.Actor;
  *
  * Keys: {@code from=SIT} (the pose before), {@code before=act}, {@code react=3:90} (a hit from the
  * right as the act begins), {@code spin=120} (degrees a second), {@code head=40}, {@code look=-20},
- * {@code detail=1}, {@code view=30:10:1} (camera round it, down, how near), {@code progress=},
+ * {@code detail=1}, {@code view=30:10:1:0.9} (camera round it, down, how near,
+ * at which share of its height), {@code progress=},
  * {@code state=}, {@code enemy=1}, {@code label=...}.
  */
 final class ActorSheet {
@@ -114,6 +115,7 @@ final class ActorSheet {
 		float yaw = f.length > 6 && !f[6].isEmpty() ? Float.parseFloat(f[6]) : 28.0F;
 		float down = 8.0F;
 		float near = 1.0F;
+		float aim = 0.5F;
 		String from = "";
 		String before = "";
 		String label = null;
@@ -145,6 +147,7 @@ final class ActorSheet {
 					yaw = Float.parseFloat(v[0]);
 					down = v.length > 1 ? Float.parseFloat(v[1]) : down;
 					near = v.length > 2 ? Float.parseFloat(v[2]) : near;
+					aim = v.length > 3 ? Float.parseFloat(v[3]) : aim;
 				}
 				case "progress" -> actor.progress = Float.parseFloat(value);
 				case "state" -> actor.state = Integer.parseInt(value);
@@ -197,7 +200,7 @@ final class ActorSheet {
 			cell.down = down;
 			cell.near = near;
 			cell.size = Math.max(1.0F, actor.height());
-			cell.middle = cell.size * 0.5F;
+			cell.middle = cell.size * aim;
 			cell.ground = actor.ground() - start;
 			cell.label = label != null && ages.length == 1 ? label : label != null ? label + String.format(Locale.ROOT, " %.2f", goalAge) : ages.length > 1
 					? String.format(Locale.ROOT, "%s %s %.2f", look, act.isEmpty() ? goal.name().toLowerCase(Locale.ROOT) : act, goalAge)

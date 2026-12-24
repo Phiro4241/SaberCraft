@@ -116,8 +116,8 @@ final class Acts {
 				float a = Mth.clamp(m.turn, -70.0F, 70.0F) * Mth.DEG_TO_RAD * (1.0F - 0.26F);
 				float up = Mth.sin(Mth.clamp(-m.look, -40.0F, 50.0F) * Mth.DEG_TO_RAD);
 				float ox = 0.2F * hand;
-				float x = ox + Mth.sin(a) * (0.6F + jab);
-				float z = Mth.cos(a) * (0.6F + jab);
+				float x = ox + Mth.sin(a) * (0.68F + jab);
+				float z = Mth.cos(a) * (0.68F + jab);
 				s.hand(hand, x * hand, 1.37F + up * 0.5F, z).hangs(hand, 0.0F).belongs(hand, 0.0F, 0.0F).elbow(hand, 0.5F, -0.8F, 0.0F).open(hand, 1.0F);
 				s.wrist(hand, Mth.sin(a) * hand, up * 0.7F, Mth.cos(a), -0.6F, 0.75F, 0.0F);
 				s.add(Stance.BACK_YAW, hand * -9.0F);
@@ -130,7 +130,7 @@ final class Acts {
 				float swing = Mth.sin(c * 3.2F * 11.0F);
 				Stance to = Moves.TO.get();
 				to.set(s);
-				reach(to, hand, 0.43F + swing * 0.085F, 1.74F - Math.abs(swing) * 0.015F, 0.1F).elbow(hand, 0.9F, -0.55F, 0.1F).wrist(hand, 0.1F + swing * 0.5F, 1.0F, 0.05F, -0.8F, 0.1F, 0.1F).open(hand, 1.0F);
+				reach(to, hand, 0.5F + swing * 0.095F, 1.82F - Math.abs(swing) * 0.02F, 0.08F).elbow(hand, 0.9F, -0.55F, 0.1F).wrist(hand, 0.1F + swing * 0.5F, 1.0F, 0.05F, -0.8F, 0.1F, 0.1F).open(hand, 1.0F);
 				to.add(Stance.BACK_ROLL, hand * -4.0F);
 				to.add(Stance.SHRUG_R, hand < 0 ? 0.03F : 0.0F);
 				to.add(Stance.SHRUG_L, hand > 0 ? 0.03F : 0.0F);

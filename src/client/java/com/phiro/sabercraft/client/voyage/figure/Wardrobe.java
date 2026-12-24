@@ -14,6 +14,15 @@ final class Wardrobe {
 	int skin = 0xD8A888;
 	int hair = 0x4A3424;
 	int eyes = 0x5A4630;
+	/** What their skin is like (scales, plain). */
+	int skinTile = PeopleTiles.SKIN;
+	int earTile = PeopleTiles.SKIN_EAR;
+	/** The back of their hands. */
+	int handTile = PeopleTiles.HAND;
+	/** Something will be worn over the hair: it stays flat under it. */
+	boolean covered;
+	/** The colour of a face that is painted ready (0: their skin's). */
+	int faceColour;
 	/** Heights of the trunk, as shares of it (hips 0, neck 1). */
 	private static final float[] CUTS = {1.0F, 0.7F, 0.4F, 0.1F, -0.07F};
 
@@ -198,7 +207,7 @@ final class Wardrobe {
 				t.quad(flap, in, y0, zf, flap, inner, y1, zf + flare, flap, wide, y1, zf + flare, flap, out, y0, zf, 0.96F, 0.86F);
 			}
 
-			t.part(back, 0.0F, 0.4F, 0.3F, 1.0F);
+			t.part(back, 0.0F, 0.78F, 0.3F, 1.0F);
 
 			if (side < 0) {
 				t.quad(Rig.SKIRT_B, out, y0, zb, Rig.SKIRT_B, wide, y1, zb - flare, flap, wide, y1, zf + flare, flap, out, y0, zf, 0.94F, 0.84F);
@@ -218,7 +227,7 @@ final class Wardrobe {
 			t.tint(colour);
 		}
 
-		t.all().part(back, 0.0F, 0.4F, 1.0F, 1.0F);
+		t.all().part(back, 0.0F, 0.78F, 1.0F, 1.0F);
 		int o = Rig.SKIRT_B;
 		t.quad(o, w, y0, zb, o, w + flare, y1, zb - flare, o, -w - flare, y1, zb - flare, o, -w, y0, zb, 0.96F, 0.86F);
 		t.near().tint(lining).cloth(PeopleTiles.LINEN);
@@ -269,27 +278,60 @@ final class Wardrobe {
 		t.all();
 	}
 
-	/** An apron before belly and thighs. */
+	/** An apron before belly and thighs, close to the body, its edges drawn round the sides. */
 	Wardrobe apron(int colour, float g, float top, float length) {
 		Tailor t = this.t.solid().tint(colour).all();
-		float w = this.b.hipW * 0.86F;
 		float y = -this.b.leg * 0.47F * length;
-		float z = Math.max(this.b.hipD, this.b.bellyD) + g;
-		float up = this.b.torso * top;
-		t.part(PeopleTiles.APRON, 0.0F, 0.0F, 1.0F, 0.45F);
-		t.quad(top > 0.55F ? Rig.CHEST : Rig.BELLY, -w * 0.8F, up, z, Rig.PELVIS, -w, 0.04F, z, Rig.PELVIS, w, 0.04F, z, top > 0.55F ? Rig.CHEST : Rig.BELLY, w * 0.8F,
-				up, z, 1.0F, 1.0F);
-		t.part(PeopleTiles.APRON, 0.0F, 0.45F, 1.0F, 1.0F);
-		t.quad(Rig.PELVIS, -w, 0.04F, z, Rig.SKIRT_F, -w * 1.08F, y, z + 0.03F, Rig.SKIRT_F, w * 1.08F, y, z + 0.03F, Rig.PELVIS, w, 0.04F, z, 1.0F, 0.9F);
-		t.near().tint(Tailor.shade(0xFF000000 | colour, 0.6F));
-		t.quad(Rig.PELVIS, w, 0.04F, z - 0.004F, Rig.SKIRT_F, w * 1.08F, y, z + 0.026F, Rig.SKIRT_F, -w * 1.08F, y, z + 0.026F, Rig.PELVIS, -w, 0.04F, z - 0.004F, 1.0F,
-				0.9F);
+		float h = this.b.torso;
+		float[] at = top > 0.5F ? new float[] {top, 0.4F, 0.08F} : new float[] {top, 0.08F};
+		float v = 0.0F;
+
+		for (int i = 0; i < at.length; i++) {
+			// (Narrower on the chest.)
+			float f = at[i];
+			float w = this.width(f) * (f > 0.5F ? 0.72F : 0.96F);
+			float z = this.depth(f) + g;
+			float next = i + 1 < at.length ? at[i + 1] : 0.0F;
+			boolean last = i == at.length - 1;
+			float w1 = last ? this.b.hipW * 1.06F : this.width(next) * 0.96F;
+			float z1 = last ? this.depth(0.08F) + g + 0.035F : this.depth(next) + g;
+			float y1 = last ? y : h * next;
+			int p = bone(f);
+			int q = last ? Rig.SKIRT_F : bone(next);
+			float v1 = last ? 1.0F : v + 0.45F * (f - next) / (top - 0.08F);
+			t.part(PeopleTiles.APRON, 0.0F, v, 1.0F, v1);
+			t.quad(p, -w, h * f, z, q, -w1, y1, z1, q, w1, y1, z1, p, w, h * f, z, 1.0F, last ? 0.9F : 1.0F);
+			// Its sides go back round the hips.
+			t.part(PeopleTiles.APRON, 0.0F, v, 0.12F, v1);
+			float back = this.b.hipD * (last ? 0.2F : 0.4F);
+			t.quad(p, w, h * f, z, q, w1, y1, z1, last ? Rig.SKIRT_F : q, w1 + 0.012F, y1, z1 - back - g, p, w + 0.012F, h * f, z - back - g, 0.94F, 0.84F);
+			t.quad(p, -w - 0.012F, h * f, z - back - g, last ? Rig.SKIRT_F : q, -w1 - 0.012F, y1, z1 - back - g, q, -w1, y1, z1, p, -w, h * f, z, 0.94F, 0.84F);
+
+			if (last) {
+				t.near().tint(Tailor.shade(0xFF000000 | colour, 0.6F));
+				t.quad(p, w, h * f, z - 0.004F, q, w1, y1, z1 - 0.004F, q, -w1, y1, z1 - 0.004F, p, -w, h * f, z - 0.004F, 1.0F, 0.9F);
+				t.tint(colour);
+			}
+
+			v = v1;
+		}
+
+		if (top > 0.5F) {
+			// The strap round the neck.
+			t.near().cloth(PeopleTiles.LINEN).on(Rig.CHEST);
+
+			for (int side = -1; side <= 1; side += 2) {
+				float x = side * this.width(top) * 0.6F;
+				t.box(x - 0.016F, h * top - 0.02F, this.depth(top) + g - 0.006F, x + 0.016F, h + g, this.depth(top) + g + 0.004F);
+			}
+		}
+
 		// Its band and the knot behind.
 		t.near().tint(colour).part(PeopleTiles.BELT, 0.45F, 0.54F, 1.0F, 1.0F);
 		Ring a = this.ring(0.24F, g + 0.002F, 1.0F);
 		Ring c = this.ring(0.17F, g + 0.002F, 1.0F);
 		t.tube(Tailor.LEFT | Tailor.RIGHT | Tailor.BACK, a, c);
-		t.on(Rig.PELVIS).cloth(PeopleTiles.LINEN).box(-0.05F, this.b.torso * 0.13F, -this.b.hipD - g - 0.03F, 0.05F, this.b.torso * 0.24F, -this.b.hipD - g);
+		t.on(Rig.PELVIS).cloth(PeopleTiles.LINEN).box(-0.05F, h * 0.13F, -this.b.hipD - g - 0.03F, 0.05F, h * 0.24F, -this.b.hipD - g);
 		t.all();
 		return this;
 	}
@@ -432,10 +474,11 @@ final class Wardrobe {
 
 	/** A bare arm from {@code from} down (0 the shoulder, 0.5 the elbow). */
 	Wardrobe bareArm(int side, float from) {
-		return this.skinArm(side, PeopleTiles.SKIN, this.skin, from);
+		return this.arm(side, this.skinTile, this.skin, from);
 	}
 
-	private Wardrobe skinArm(int side, int tile, int colour, float from) {
+	/** An arm of its own cloth, metal or skin as slim as a bare one. */
+	Wardrobe arm(int side, int tile, int colour, float from) {
 		Tailor t = this.t.solid().tint(colour).all();
 		int k = side < 0 ? 0 : Rig.ARM;
 		float a = this.b.armW * 0.9F;
@@ -461,7 +504,7 @@ final class Wardrobe {
 	Wardrobe hand(int side, int glove) {
 		int palm = side < 0 ? Rig.PALM_R : Rig.PALM_L;
 		Tailor t = this.t.solid().all().on(palm);
-		int tile = glove == 0 ? PeopleTiles.HAND : PeopleTiles.GLOVE;
+		int tile = glove == 0 ? this.handTile : PeopleTiles.GLOVE;
 		t.tint(glove == 0 ? this.skin : glove);
 		float w = this.b.handW;
 		float x = w * 0.74F;
@@ -515,7 +558,7 @@ final class Wardrobe {
 
 	/** Bare shins (and feet if {@code feet}). */
 	Wardrobe bareLegs(float from, boolean feet) {
-		Tailor t = this.t.solid().tint(this.skin).all().tile(PeopleTiles.SKIN);
+		Tailor t = this.t.solid().tint(this.skin).all().tile(this.skinTile);
 		float half = (this.b.leg - Build.ANKLE * this.b.footL / 0.24F) * 0.5F;
 		float s = this.b.shinW * 0.86F;
 
@@ -610,12 +653,13 @@ final class Wardrobe {
 		Ring top = Tailor.ring(Rig.HEAD, h, w, -d, d);
 		Ring mid = Tailor.ring(Rig.HEAD, h * 0.3F, w, -d, d);
 		Ring low = Tailor.ring(Rig.HEAD, 0.0F, w * 0.93F, -d * 0.93F, d * 0.95F);
-		t.mid().tile(face).tube(Tailor.FRONT, top, mid, low);
-		t.tile(PeopleTiles.SKIN_EAR).tube(Tailor.LEFT, top, mid, low);
+		t.mid().tint(this.faceColour != 0 ? this.faceColour : this.skin).tile(face).tube(Tailor.FRONT, top, mid, low);
+		t.tint(this.skin);
+		t.tile(this.earTile).tube(Tailor.LEFT, top, mid, low);
 		t.mirror(true).tube(Tailor.RIGHT, top, mid, low).mirror(false);
-		t.tile(PeopleTiles.SKIN).tube(Tailor.BACK | Tailor.TOP | Tailor.BOTTOM, top, mid, low);
-		t.far().tile(face).box(-w, 0.0F, -d, w, h, d, Tailor.FRONT);
-		t.tile(PeopleTiles.SKIN).box(-w, 0.0F, -d, w, h, d, Tailor.ALL & ~Tailor.FRONT);
+		t.tile(this.skinTile).tube(Tailor.BACK | Tailor.TOP | Tailor.BOTTOM, top, mid, low);
+		t.far().tint(this.faceColour != 0 ? this.faceColour : this.skin).tile(face).box(-w, 0.0F, -d, w, h, d, Tailor.FRONT);
+		t.tint(this.skin).tile(PeopleTiles.SKIN).box(-w, 0.0F, -d, w, h, d, Tailor.ALL & ~Tailor.FRONT);
 
 		// The neck.
 		t.mid().on(Rig.CHEST).tint(Tailor.shade(0xFF000000 | this.skin, 0.82F)).box(-w * 0.52F, this.b.torso - 0.01F, -d * 0.62F, w * 0.52F, this.b.torso + this.b.neck + 0.03F, d * 0.5F,
@@ -696,14 +740,22 @@ final class Wardrobe {
 		t.sheet(-hw, y - hh, hw, y + hh, d + 0.003F, true, false);
 		t.near().tint(Tailor.shade(0xFF8C4A40, 1.0F)).plain().on(Rig.SMILE);
 		float p = w / 32.0F;
+		y += hh * 0.17F;
 		t.sheet(-hw * 0.86F - p, y - p * 0.4F, -hw * 0.86F + p, y + p * 0.9F, d + 0.0042F, true, false);
 		t.sheet(hw * 0.86F - p, y - p * 0.4F, hw * 0.86F + p, y + p * 0.9F, d + 0.0042F, true, false);
+		y -= hh * 0.17F;
 		t.near().white().cell(PeopleTiles.MOUTHS, 0, 2).when(FigureModel.SPEAKS).on(Rig.MOUTH);
 		t.sheet(-hw * 0.86F, y - hh * 1.05F, hw * 0.86F, y + hh * 0.95F, d + 0.0046F, true, false);
 		t.when(FigureModel.ALWAYS).all();
 	}
 
 	// --- Hair ----------------------------------------------------------------------------------------------------
+
+	/** Something will be worn over the hair: see {@link #covered}. */
+	Wardrobe under() {
+		this.covered = true;
+		return this;
+	}
 
 	/** The names of the hair cuts {@link #hair} knows. */
 	static final int CROP = 0;
@@ -730,8 +782,21 @@ final class Wardrobe {
 		float w = this.b.headW;
 		float d = this.b.headD;
 		float h = this.b.headH;
+
+		if (this.covered) {
+			// Only what shows below a hat's rim.
+			t.box(-w - g, h * Math.max(front, 0.8F), d * 0.55F, w + g, h * 0.86F, d + g, Tailor.ALL & ~Tailor.BACK & ~Tailor.TOP);
+			t.box(-w - g, h * back, -d - g, w + g, h * 0.86F, -d * 0.45F, Tailor.ALL & ~Tailor.TOP);
+
+			for (int side = -1; side <= 1; side += 2) {
+				t.box(side * (w - 0.004F), h * Math.min(sides, 0.72F), -d * 0.45F, side * (w + g), h * 0.86F, d * cheek, (side < 0 ? Tailor.RIGHT : Tailor.LEFT) | Tailor.FRONT | Tailor.BOTTOM);
+			}
+
+			return;
+		}
+
 		// The top and what falls over the brow; the back; the sides before the ears as far as the cheek.
-		t.block(-w - g, h * front, d * 0.55F, w + g, h + up, d + g, g * 0.4F, g * 0.4F, 0.0F, 0.0F, Tailor.ALL & ~Tailor.BACK);
+		t.block(-w - g, h * front, d * 0.55F - g, w + g, h + up, d + g, g * 0.4F, g * 0.4F, 0.0F, 0.0F, Tailor.ALL & ~Tailor.BACK);
 		t.block(-w - g, h * 0.72F, -d - g, w + g, h + up, d * 0.55F, g * 0.4F, 0.0F, 0.0F, 0.0F, Tailor.ALL & ~Tailor.FRONT);
 		t.box(-w - g, h * back, -d - g, w + g, h * 0.72F, -d * 0.45F, Tailor.ALL & ~Tailor.TOP);
 
@@ -746,6 +811,10 @@ final class Wardrobe {
 
 	/** A lock of hair: a small slanted block at a place of the head. */
 	private void tuft(float x, float y, float z, float half, float high, float pitch, float roll) {
+		if (this.covered) {
+			return;
+		}
+
 		int from = this.t.quads();
 		this.t.block(x - half, y, z - half, x + half, y + high, z + half, half * 0.45F, half * 0.45F, 0.0F, 0.0F, Tailor.ALL & ~Tailor.BOTTOM);
 		this.t.turn(from, 0, pitch, x, y, z).turn(from, 2, roll, x, y, z);
@@ -762,6 +831,11 @@ final class Wardrobe {
 			case CROP -> this.scalp(PeopleTiles.HAIR_CROP, 0.018F, 0.01F, 0.52F, 0.28F, 0.86F, 0.25F);
 			case PART -> {
 				this.scalp(plain, 0.03F, 0.014F, 0.5F, 0.22F, 0.84F, 0.3F);
+
+				if (this.covered) {
+					break;
+				}
+
 				t.near();
 				// Combed over to one side.
 				t.block(-w - 0.016F, h * 0.8F, d * 0.2F, w * 0.35F, h + 0.045F, d + 0.024F, 0.01F, 0.01F, 0.0F, 0.0F, Tailor.ALL);
@@ -775,11 +849,11 @@ final class Wardrobe {
 				t.near();
 				this.tuft(-w * 0.35F, h, -d * 0.2F, 0.055F, 0.085F, -14.0F, 18.0F);
 				this.tuft(w * 0.2F, h, -d * 0.65F, 0.055F, 0.08F, -34.0F, -8.0F);
-				t.tile(PeopleTiles.HAIR_FRINGE).sheet(-w * 1.02F, h * 0.62F, w * 0.7F, h * 0.96F, d + 0.02F, true, false);
+				t.tile(PeopleTiles.HAIR_FRINGE).sheet(-w * 1.02F, h * 0.66F, w * 0.7F, h * (this.covered ? 0.86F : 0.97F), d + 0.02F, true, false);
 			}
 			case BOB -> {
 				this.scalp(plain, 0.024F, 0.022F, 0.14F, 0.06F, 0.74F, 0.72F);
-				t.near().tile(PeopleTiles.HAIR_FRINGE).sheet(-w * 1.05F, h * 0.58F, w * 1.05F, h * 0.9F, d + 0.025F, true, false);
+				t.near().tile(PeopleTiles.HAIR_FRINGE).sheet(-w * 1.05F, h * 0.655F, w * 1.05F, h * (this.covered ? 0.86F : 0.95F), d + 0.025F, true, false);
 			}
 			case LONG, WAVES -> {
 				int tile = cut == WAVES ? PeopleTiles.HAIR_WAVY : plain;
@@ -807,14 +881,27 @@ final class Wardrobe {
 				t.near().tint(0xB08A4A).plain().box(-0.04F, h * -0.82F, -d - 0.066F, 0.04F, h * -0.74F, -d - 0.004F);
 			}
 			case CURLS -> {
-				this.scalp(PeopleTiles.HAIR_CURLS, 0.075F, 0.05F, 0.4F, 0.12F, 0.8F, 0.3F);
-				t.mid();
-				this.tuft(-w * 0.75F, h * 0.86F, d * 0.5F, 0.075F, 0.09F, 30.0F, 30.0F);
-				this.tuft(w * 0.75F, h * 0.86F, d * 0.5F, 0.075F, 0.09F, 30.0F, -30.0F);
-				this.tuft(-w * 0.2F, h * 0.95F, d * 0.75F, 0.07F, 0.08F, 40.0F, 0.0F);
+				this.scalp(PeopleTiles.HAIR_CURLS, 0.03F, 0.026F, 0.4F, 0.14F, 0.82F, 0.3F);
+
+				if (this.covered) {
+					break;
+				}
+
+				// A cloud: a rounder cap over the first, puffs at the sides, behind and over the brow.
+				t.mid().tint(this.hair).cloth(PeopleTiles.HAIR_CURLS, 0.42F).on(Rig.HEAD);
+				t.block(-w - 0.03F, h * 0.86F, -d - 0.03F, w + 0.03F, h + 0.1F, d + 0.02F, 0.085F, 0.085F, -0.012F, -0.012F, Tailor.SIDES | Tailor.TOP);
+				t.block(-w * 0.8F, h * 0.3F, -d - 0.09F, w * 0.8F, h * 1.0F, -d, 0.05F, 0.03F, 0.05F, 0.03F, Tailor.ALL);
+
+				for (int side = -1; side <= 1; side += 2) {
+					t.block(side * w * 0.96F - 0.0F, h * 0.42F, -d * 0.86F, side * (w + 0.07F), h * 0.98F, d * 0.42F, 0.0F, 0.06F, 0.0F, 0.05F, Tailor.ALL);
+				}
+
 				t.near();
-				this.tuft(w * 0.35F, h, -d * 0.1F, 0.08F, 0.09F, 0.0F, -12.0F);
-				this.tuft(-w * 0.45F, h, -d * 0.4F, 0.08F, 0.09F, -20.0F, 12.0F);
+				this.tuft(-w * 0.55F, h * 0.9F, d * 0.86F, 0.07F, 0.085F, 48.0F, 14.0F);
+				this.tuft(w * 0.1F, h * 0.92F, d * 0.9F, 0.075F, 0.085F, 52.0F, -4.0F);
+				this.tuft(w * 0.68F, h * 0.89F, d * 0.84F, 0.065F, 0.08F, 48.0F, -18.0F);
+				this.tuft(-w * 0.3F, h + 0.05F, -d * 0.2F, 0.08F, 0.07F, -12.0F, 10.0F);
+				this.tuft(w * 0.4F, h + 0.05F, d * 0.1F, 0.075F, 0.07F, 14.0F, -12.0F);
 			}
 			case LOCKS -> {
 				this.scalp(PeopleTiles.HAIR_LOCKS, 0.03F, 0.02F, 0.3F, 0.1F, 0.84F, 0.2F);
@@ -840,10 +927,14 @@ final class Wardrobe {
 				}
 			}
 			case CREST -> {
-				t.solid().tint(this.hair).all().on(Rig.HEAD).cloth(plain, 0.4F);
-				t.block(-0.045F, h * 0.96F, -d * 0.7F, 0.045F, h + 0.09F, d * 0.95F, 0.012F, 0.05F, 0.0F, 0.0F, Tailor.ALL);
-				t.block(-0.042F, h * 0.3F, -d - 0.05F, 0.042F, h + 0.05F, -d * 0.6F, 0.01F, 0.0F, 0.01F, 0.0F, Tailor.ALL);
-				t.near().tint(Tailor.shade(0xFF000000 | this.hair, 1.15F)).cloth(PeopleTiles.HAIR_CROP).box(-w - 0.003F, h * 0.42F, -d - 0.003F, w + 0.003F, h + 0.003F, d * 0.9F,
+				if (!this.covered) {
+					t.solid().tint(this.hair).all().on(Rig.HEAD).cloth(plain, 0.4F);
+					t.block(-0.062F, h * 0.84F, d * 0.5F, 0.062F, h + 0.12F, d + 0.035F, 0.014F, 0.035F, 0.0F, 0.0F, Tailor.ALL);
+					t.block(-0.062F, h * 0.96F, -d * 0.75F, 0.062F, h + 0.1F, d * 0.62F, 0.014F, 0.03F, 0.0F, 0.0F, Tailor.ALL);
+					t.block(-0.058F, h * 0.24F, -d - 0.06F, 0.058F, h + 0.06F, -d * 0.6F, 0.012F, 0.0F, 0.014F, 0.0F, Tailor.ALL);
+				}
+
+				t.near().tint(Tailor.shade(0xFF000000 | this.hair, 0.8F)).cloth(PeopleTiles.HAIR_CROP).on(Rig.HEAD).box(-w - 0.004F, h * 0.42F, -d - 0.004F, w + 0.004F, h * (this.covered ? 0.86F : 1.0F) + 0.004F, d * 0.9F,
 						Tailor.ALL & ~Tailor.FRONT & ~Tailor.BOTTOM);
 			}
 			case SWEPT -> {
@@ -959,17 +1050,24 @@ final class Wardrobe {
 		return this;
 	}
 
+	/** A hat's crown in the needle's cloth: straight as far as the skull goes, narrower above it. */
+	void crown(float w, float d, float low, float high, float in) {
+		float edge = this.b.headH + 0.012F;
+		this.t.box(-w, low, -d, w, edge, d, Tailor.SIDES);
+		this.t.block(-w, edge, -d, w, high, d, in, in, 0.0F, 0.0F, Tailor.SIDES | Tailor.TOP);
+	}
+
 	/** A knitted cap pulled over the ears. */
 	Wardrobe beanie(int colour, boolean bobble) {
 		Tailor t = this.t.solid().tint(colour).all().on(Rig.HEAD).cloth(PeopleTiles.WOOL, 0.36F);
 		float w = this.b.headW + 0.022F;
 		float d = this.b.headD + 0.022F;
 		float h = this.b.headH;
-		t.block(-w, h * 0.8F, -d, w, h + 0.055F, d, 0.03F, 0.03F, 0.0F, 0.0F, Tailor.SIDES | Tailor.TOP);
+		this.crown(w, d, h * 0.8F, h + 0.075F, 0.04F);
 		t.mid().tint(Tailor.shade(0xFF000000 | colour, 0.86F)).box(-w - 0.012F, h * 0.7F, -d - 0.012F, w + 0.012F, h * 0.86F, d + 0.012F);
 
 		if (bobble) {
-			t.near().tint(0xE8DCC0).block(-0.04F, h + 0.045F, -0.04F, 0.04F, h + 0.12F, 0.04F, 0.012F, 0.012F, 0.012F, 0.012F, Tailor.ALL);
+			t.near().tint(0xE8DCC0).block(-0.04F, h + 0.07F, -0.04F, 0.04F, h + 0.145F, 0.04F, 0.012F, 0.012F, 0.012F, 0.012F, Tailor.ALL);
 		}
 
 		t.all();
@@ -983,7 +1081,7 @@ final class Wardrobe {
 		float d = this.b.headD + 0.014F;
 		float h = this.b.headH;
 		float y = h * 0.84F;
-		t.block(-w, y, -d, w, y + tall, d, 0.035F, 0.035F, 0.0F, 0.0F, Tailor.SIDES | Tailor.TOP);
+		this.crown(w, d, y, y + tall + 0.02F, 0.04F);
 		t.block(-w - brim, y - 0.012F, -d - brim, w + brim, y + 0.022F, d + brim, brim * 0.35F, brim * 0.35F, 0.0F, 0.0F, Tailor.ALL);
 		t.near().tint(band).cloth(PeopleTiles.LINEN).box(-w - 0.004F, y + 0.02F, -d - 0.004F, w + 0.004F, y + 0.062F, d + 0.004F, Tailor.SIDES);
 		t.all();
@@ -996,7 +1094,7 @@ final class Wardrobe {
 		float w = this.b.headW + 0.018F;
 		float d = this.b.headD + 0.018F;
 		float h = this.b.headH;
-		t.block(-w, h * 0.78F, -d, w, h + 0.07F, d, 0.05F, 0.05F, 0.0F, 0.0F, Tailor.SIDES | Tailor.TOP);
+		this.crown(w, d, h * 0.78F, h + 0.085F, 0.06F);
 		int from = t.quads();
 		t.box(-w - 0.03F, h * 0.78F, d - 0.02F, w + 0.03F, h * 0.78F + 0.018F, d + 0.075F);
 		t.turn(from, 0, -14.0F, 0.0F, h * 0.78F, d);
@@ -1067,6 +1165,8 @@ final class Wardrobe {
 		float zb = -this.b.chestD - g - 0.012F;
 		int c = Rig.CHEST;
 		int[] pads = {Rig.PAD_R, Rig.PAD_L};
+		// (Its lower corners go with the arms.)
+		int[] arms = {Rig.UPPER_R, Rig.UPPER_L};
 		// (The pads' own space begins at the shoulder joint.)
 		float sy = h - 0.06F;
 		float sx = this.b.shoulderX();
@@ -1077,6 +1177,7 @@ final class Wardrobe {
 		for (int i = 0; i < 2; i++) {
 			int s = i == 0 ? -1 : 1;
 			int p = pads[i];
+			int e = arms[i];
 			float ox = s * (x - sx);
 			float oy = top - sy - 0.035F;
 			float ly = down - sy;
@@ -1084,14 +1185,14 @@ final class Wardrobe {
 
 			if (s < 0) {
 				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, p, ox, oy, zb, p, ox, oy, zf, c, s * neck, top + 0.02F, zf * 0.7F, 1.04F, 1.0F);
-				t.quad(p, ox, oy, zf, p, lx, ly, zf + 0.012F, c, 0.0F, down - 0.03F, zf + 0.016F, c, s * neck, top + 0.02F, zf * 0.7F, 1.0F, 0.86F);
-				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, p, lx, ly, zb - 0.012F, p, ox, oy, zb, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zb, p, lx, ly, zb - 0.012F, p, lx, ly, zf + 0.012F, p, ox, oy, zf, 0.96F, 0.84F);
+				t.quad(p, ox, oy, zf, e, lx, ly, zf + 0.012F, c, 0.0F, down - 0.03F, zf + 0.016F, c, s * neck, top + 0.02F, zf * 0.7F, 1.0F, 0.86F);
+				t.quad(c, s * neck, top + 0.02F, zb * 0.7F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, e, lx, ly, zb - 0.012F, p, ox, oy, zb, 1.0F, 0.86F);
+				t.quad(p, ox, oy, zb, e, lx, ly, zb - 0.012F, e, lx, ly, zf + 0.012F, p, ox, oy, zf, 0.96F, 0.84F);
 			} else {
 				t.quad(p, ox, oy, zb, c, s * neck, top + 0.02F, zb * 0.7F, c, s * neck, top + 0.02F, zf * 0.7F, p, ox, oy, zf, 1.04F, 1.04F);
-				t.quad(c, s * neck, top + 0.02F, zf * 0.7F, c, 0.0F, down - 0.03F, zf + 0.016F, p, lx, ly, zf + 0.012F, p, ox, oy, zf, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zb, p, lx, ly, zb - 0.012F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, c, s * neck, top + 0.02F, zb * 0.7F, 1.0F, 0.86F);
-				t.quad(p, ox, oy, zf, p, lx, ly, zf + 0.012F, p, lx, ly, zb - 0.012F, p, ox, oy, zb, 0.96F, 0.84F);
+				t.quad(c, s * neck, top + 0.02F, zf * 0.7F, c, 0.0F, down - 0.03F, zf + 0.016F, e, lx, ly, zf + 0.012F, p, ox, oy, zf, 1.0F, 0.86F);
+				t.quad(p, ox, oy, zb, e, lx, ly, zb - 0.012F, c, 0.0F, down - (pointed ? 0.22F : 0.03F), zb - 0.02F, c, s * neck, top + 0.02F, zb * 0.7F, 1.0F, 0.86F);
+				t.quad(p, ox, oy, zf, e, lx, ly, zf + 0.012F, e, lx, ly, zb - 0.012F, p, ox, oy, zb, 0.96F, 0.84F);
 			}
 		}
 
@@ -1195,7 +1296,7 @@ final class Wardrobe {
 			t.box(x - r, y - r, z, x - r + 0.007F, y + r, z + 0.007F);
 			t.box(x + r - 0.007F, y - r, z, x + r, y + r, z + 0.007F);
 			t.box(side * (w + 0.004F), y + 0.01F, -0.02F, side * (w + 0.012F), y + 0.02F, z);
-			t.box(side * (w * 0.42F + r), y + 0.01F, z, side * (w + 0.012F), y + 0.02F, z + 0.007F);
+			t.box(side * (w * 0.42F + r), y + 0.01F, z, side * (w + 0.006F), y + 0.02F, z + 0.007F);
 		}
 
 		t.box(-w * 0.42F + r, y + 0.006F, z, w * 0.42F - r, y + 0.014F, z + 0.007F);
@@ -1253,6 +1354,276 @@ final class Wardrobe {
 	Wardrobe lamp(int bone, double x, double y, double z, double half, int colour, int anim) {
 		this.t.near().on(bone).glow(anim).tint(colour).plain().box(x - half, y - half, z - half, x + half, y + half, z + half);
 		this.t.solid().all().white();
+		return this;
+	}
+
+	// --- What only a few wear -------------------------------------------------------------------------------------------
+
+	/** A mechanical arm from the shoulder down, its hand of metal. */
+	Wardrobe metalArm(int side, int tint) {
+		int k = side < 0 ? 0 : Rig.ARM;
+		float a = this.b.armW;
+		float f = this.b.foreW;
+		float wrist = this.b.fore - 0.05F;
+		Tailor t = this.t;
+		this.arm(side, PeopleTiles.ARM_METAL, tint, 0.0F);
+		t.solid().mid().white().tile(PeopleTiles.ARM_METAL);
+		// The shoulder's cup, the plate over the upper arm, the elbow's axle, pistons beside the forearm.
+		t.on(Rig.UPPER_R + k).part(PeopleTiles.ARM_METAL, 0.0F, 0.0F, 1.0F, 0.42F).tint(tint).block(-a * 1.18F, -this.b.upper * 0.62F, -a * 1.18F, a * 1.18F, 0.075F, a * 1.18F, 0.016F, 0.016F,
+				0.01F, 0.01F, Tailor.ALL);
+		t.near().tint(0xB0ACA2).tile(PeopleTiles.METAL).on(Rig.ELBOW_R + k).box(-a * 1.3F, -0.042F, -0.042F, a * 1.3F, 0.042F, 0.042F);
+		t.tint(0xD8D2C4).on(Rig.FORE_R + k);
+		t.box(-f * 1.12F, -wrist * 0.86F, f * 0.45F, -f * 0.7F, -0.05F, f * 1.1F).box(f * 0.7F, -wrist * 0.86F, f * 0.45F, f * 1.12F, -0.05F, f * 1.1F);
+		t.tint(0x54504C).box(-f * 0.98F, -wrist - 0.01F, -f * 0.98F, f * 0.98F, -wrist + 0.035F, f * 0.98F);
+		int palm = side < 0 ? Rig.PALM_R : Rig.PALM_L;
+		float w = this.b.handW;
+		float x = w * 0.78F;
+		t.all().tint(0xA8A296).tile(PeopleTiles.METAL).on(palm).when(side < 0 ? FigureModel.FIST_R : FigureModel.FIST_L).box(-x, -w, -w * 0.95F, x, w, w * 0.86F, Tailor.ALL & ~Tailor.BACK);
+		t.when(side < 0 ? FigureModel.OPEN_R : FigureModel.OPEN_L);
+
+		for (int i = 0; i < 3; i++) {
+			float y = (i - 1) * w * 0.66F;
+			t.box(-x * 0.5F, y - w * 0.24F, w * 0.3F, x * 0.5F, y + w * 0.24F, w * 1.6F);
+		}
+
+		t.box(-x * 0.7F, -w, -w * 0.95F, x * 0.7F, w, w * 0.35F);
+		t.when(FigureModel.ALWAYS).all();
+		return this;
+	}
+
+	/** A strip of cloth round the upper arm. */
+	Wardrobe armband(int side, int tile, int colour, float g, float from, float to) {
+		Tailor t = this.t.solid().mid().tint(colour).tile(tile).on(side < 0 ? Rig.UPPER_R : Rig.UPPER_L);
+		float a = this.b.armW + g;
+		t.box(-a, -this.b.upper * to, -a, a, -this.b.upper * from, a, Tailor.SIDES);
+		t.all();
+		return this;
+	}
+
+	/** Two bands of cloth hanging from the neck down the front to {@code low} (blocks from the hips), a narrow collar behind. */
+	Wardrobe stole(int tile, int colour, float half, float g, float low) {
+		Tailor t = this.t.solid().tint(colour).all();
+		float h = this.b.torso;
+		float z = this.b.chestD + g;
+		float zb = Math.max(this.b.hipD, this.b.bellyD) + g;
+		float x = this.b.chestW * 0.42F;
+		float all = h - low;
+
+		for (int side = -1; side <= 1; side += 2) {
+			float c = side * x;
+			float v = (h * 0.52F) / all;
+			float w = (h * 0.95F) / all;
+			t.part(tile, 0.0F, 0.0F, 1.0F, v);
+			t.quad(Rig.CHEST, c - half, h + g, z * 0.86F, Rig.BELLY, c - half, h * 0.48F, z, Rig.BELLY, c + half, h * 0.48F, z, Rig.CHEST, c + half, h + g, z * 0.86F, 1.0F, 1.0F);
+			t.part(tile, 0.0F, v, 1.0F, w);
+			t.quad(Rig.BELLY, c - half, h * 0.48F, z, Rig.PELVIS, c - half, h * 0.05F, zb, Rig.PELVIS, c + half, h * 0.05F, zb, Rig.BELLY, c + half, h * 0.48F, z, 1.0F, 1.0F);
+			t.part(tile, 0.0F, w, 1.0F, 1.0F);
+			t.quad(Rig.PELVIS, c - half, h * 0.05F, zb, Rig.SKIRT_F, c - half, low, zb + 0.035F, Rig.SKIRT_F, c + half, low, zb + 0.035F, Rig.PELVIS, c + half, h * 0.05F, zb, 1.0F, 0.9F);
+			t.part(tile, 0.0F, 0.0F, 1.0F, 0.2F).on(Rig.CHEST).box(c - half, h + g - 0.004F, -this.b.chestD * 0.9F, c + half, h + g + 0.012F, z * 0.86F, Tailor.TOP | Tailor.LEFT | Tailor.RIGHT);
+		}
+
+		t.part(tile, 0.0F, 0.0F, 1.0F, 0.25F).on(Rig.CHEST).box(-x - half, h * 0.76F, -this.b.chestD - g, x + half, h + g + 0.012F, -this.b.chestD * 0.9F, Tailor.BACK | Tailor.TOP);
+		t.all();
+		return this;
+	}
+
+	/** One broad strip hanging before and behind, from the belt (or the neck, {@code top} 1) down to {@code low}. */
+	Wardrobe tabard(int tile, int colour, float half, float g, float top, float low, boolean behind) {
+		Tailor t = this.t.solid().tint(colour).all();
+		float h = this.b.torso;
+		float z = Math.max(Math.max(this.b.hipD, this.b.bellyD), this.b.chestD) + g;
+		float up = h * top;
+		float knee = -this.b.leg * 0.47F;
+
+		for (int side = 0; side < (behind ? 2 : 1); side++) {
+			int f = side == 0 ? 1 : -1;
+			int s = side == 0 ? Rig.SKIRT_F : Rig.SKIRT_B;
+			int e = side == 0 ? Rig.HEM_F : Rig.HEM_B;
+			int from = top > 0.55F ? Rig.CHEST : top > 0.2F ? Rig.BELLY : Rig.PELVIS;
+			float mid = Math.max(low, knee);
+			t.part(tile, 0.0F, 0.0F, 1.0F, low < knee ? 0.6F : 1.0F);
+			t.quad(from, -f * half, up, f * z, s, -f * half * 1.06F, mid, f * (z + 0.03F), s, f * half * 1.06F, mid, f * (z + 0.03F), from, f * half, up, f * z, 1.0F, 0.92F);
+
+			if (low < knee) {
+				t.part(tile, 0.0F, 0.6F, 1.0F, 1.0F);
+				t.quad(s, -f * half * 1.06F, mid, f * (z + 0.03F), e, -f * half * 1.1F, low, f * (z + 0.05F), e, f * half * 1.1F, low, f * (z + 0.05F), s, f * half * 1.06F, mid,
+						f * (z + 0.03F), 0.92F, 0.8F);
+			}
+
+			// (Its other side.)
+			t.near().tint(Tailor.shade(0xFF000000 | colour, 0.6F)).part(tile, 0.0F, 0.6F, 1.0F, 1.0F);
+			int o = low < knee ? e : s;
+			float y0 = low < knee ? mid : up;
+			t.quad(low < knee ? s : from, f * half * 1.06F, y0, f * (z + (low < knee ? 0.026F : -0.004F)), o, f * half * 1.1F, low, f * (z + 0.024F), o, -f * half * 1.1F, low, f * (z + 0.024F),
+					low < knee ? s : from, -f * half * 1.06F, y0, f * (z + (low < knee ? 0.026F : -0.004F)), 1.0F, 0.9F);
+			t.all().tint(colour);
+		}
+
+		return this;
+	}
+
+	/** Beads, shells or coins on a string before the chest: {@code n} of them, hanging {@code drop} deep. */
+	Wardrobe beads(int colour, int second, int n, float size, float drop, float g) {
+		Tailor t = this.t.solid().near().on(Rig.CHEST).plain();
+		float h = this.b.torso;
+		float w = this.b.headW * 0.72F;
+
+		for (int i = 0; i < n; i++) {
+			double a = Math.PI * i / (n - 1.0);
+			float x = (float) (-Math.cos(a) * w);
+			float y = (float) (h + 0.004F - Math.sin(a) * drop);
+			float z = this.b.chestD + g - (float) (1.0 - Math.sin(a)) * 0.03F;
+			float s = size * (0.7F + 0.3F * (float) Math.sin(a));
+			t.tint(i % 2 == 0 ? colour : second).block(x - s, y - s, z, x + s, y + s, z + s * 1.4F, s * 0.4F, 0.0F, s * 0.4F, 0.0F, Tailor.ALL);
+		}
+
+		t.all();
+		return this;
+	}
+
+	/** A small flat thing with a picture, facing ahead. */
+	Wardrobe badge(int bone, int tile, int colour, double x, double y, double z, double halfX, double halfY) {
+		this.t.solid().near().on(bone).tint(colour).tile(tile).sheet(x - halfX, y - halfY, x + halfX, y + halfY, z, true, false);
+		this.t.all().white();
+		return this;
+	}
+
+	/** Something small and square on a bone, in the needle's plain colour. */
+	Wardrobe bit(int bone, int colour, double x0, double y0, double z0, double x1, double y1, double z1) {
+		this.t.solid().near().on(bone).tint(colour).plain().box(x0, y0, z0, x1, y1, z1);
+		this.t.all().white();
+		return this;
+	}
+
+	/** A cloth laid over one shoulder, hanging before and behind. */
+	Wardrobe towel(int side, int tile, int colour) {
+		Tailor t = this.t.solid().tint(colour).mid().tile(tile);
+		float h = this.b.torso;
+		float x = side * this.b.chestW * 0.68F;
+		float z = this.b.chestD + 0.035F;
+		t.on(Rig.CHEST).part(tile, 0.0F, 0.0F, 1.0F, 0.3F).box(x - 0.065F, h + 0.018F, -z, x + 0.065F, h + 0.034F, z, Tailor.TOP | Tailor.LEFT | Tailor.RIGHT);
+		t.tile(tile).sheet(x - 0.065F, h * 0.52F, x + 0.065F, h + 0.034F, z, true, true);
+		t.sheet(x - 0.065F, h * 0.42F, x + 0.065F, h + 0.034F, -z, false, true);
+		t.all();
+		return this;
+	}
+
+	/** Two hoops, rings or wraps round the forearm. */
+	Wardrobe bracelets(int side, int colour, int n) {
+		Tailor t = this.t.solid().near().on(side < 0 ? Rig.FORE_R : Rig.FORE_L).tint(colour).plain();
+		float f = this.b.foreW * 0.94F;
+
+		for (int i = 0; i < n; i++) {
+			float y = -this.b.fore + 0.085F + i * 0.028F;
+			t.box(-f, y, -f, f, y + 0.014F, f);
+		}
+
+		t.all();
+		return this;
+	}
+
+	/** A closed helmet over the head: front, sides and top, {@code g} thicker than the head; {@code low}: how far below the chin. */
+	Wardrobe helmet(int front, int side, int top, int colour, float g, float low) {
+		Tailor t = this.t.solid().tint(colour).all().on(Rig.HEAD);
+		float w = this.b.headW + g;
+		float d = this.b.headD + g;
+		float h = this.b.headH + g;
+		t.tile(front).box(-w, -low, -d, w, h, d, Tailor.FRONT);
+		t.tile(side).box(-w, -low, -d, w, h, d, Tailor.LEFT | Tailor.RIGHT | Tailor.BACK);
+		t.tile(top).box(-w, -low, -d, w, h, d, Tailor.TOP);
+		t.part(side, 0.0F, 0.9F, 1.0F, 1.0F).tint(Tailor.shade(0xFF000000 | colour, 0.5F)).box(-w, -low, -d, w, h, d, Tailor.BOTTOM);
+		t.white();
+		return this;
+	}
+
+	/** Plates of armour over chest, belly, back, shoulders, forearms and shins, over a painted suit: they stand off a little. */
+	Wardrobe plates(int torso, int limb, int colour, float g) {
+		Tailor t = this.t.solid().tint(colour).mid();
+		float h = this.b.torso;
+		float w = this.b.chestW + g * 0.7F;
+		float d = this.b.chestD;
+		// The breastplate and the back's (the upper part of the picture), a little narrower at the edges.
+		t.on(Rig.CHEST).part(torso, 0.06F, 0.02F, 0.94F, 0.40F).block(-w * 0.96F, h * 0.61F, d - 0.004F, w * 0.96F, h * 0.985F, d + g, 0.014F, 0.0F, 0.014F, 0.0F, Tailor.ALL & ~Tailor.BACK);
+		t.mirror(true).block(-w * 0.96F, h * 0.56F, -d - g, w * 0.96F, h * 0.985F, -d + 0.004F, 0.014F, 0.0F, 0.014F, 0.0F, Tailor.ALL & ~Tailor.FRONT).mirror(false);
+
+		for (int i = 0; i < 2; i++) {
+			int arm = i * Rig.ARM;
+			int leg = i * Rig.LEG;
+			int s = i == 0 ? -1 : 1;
+			float a = this.b.armW + g * 0.8F;
+			float f = this.b.foreW + g * 0.7F;
+			float th = this.b.thighW + g * 0.6F;
+			float sh = this.b.shinW + g * 0.6F;
+			float fore = this.b.fore - 0.05F;
+			float half = (this.b.leg - Build.ANKLE * this.b.footL / 0.24F) * 0.5F;
+			t.mid().on(i == 0 ? Rig.PAD_R : Rig.PAD_L).part(limb, 0.08F, 0.02F, 0.92F, 0.38F).block(s < 0 ? -a * 1.12F : -a * 0.7F, -0.1F, -a, s < 0 ? a * 0.7F : a * 1.12F, 0.085F, a, 0.022F,
+					0.022F, 0.0F, 0.0F, Tailor.ALL);
+			t.near().on(Rig.FORE_R + arm).part(limb, 0.08F, 0.54F, 0.92F, 0.90F).block(-f, -fore * 0.96F, -f, f, -0.045F, f, 0.004F, 0.004F, 0.008F, 0.008F, Tailor.ALL);
+			t.on(Rig.THIGH_R + leg).part(limb, 0.08F, 0.02F, 0.92F, 0.38F).block(-th, -half * 0.86F, -th, th, -half * 0.12F, th, 0.012F, 0.012F, 0.004F, 0.004F, Tailor.ALL);
+			t.on(Rig.SHIN_R + leg).part(limb, 0.08F, 0.54F, 0.92F, 0.90F).block(-sh, -half, -sh, sh, -half * 0.16F, sh, 0.004F, 0.004F, 0.006F, 0.006F, Tailor.ALL);
+			t.on(Rig.KNEE_R + leg).part(limb, 0.3F, 0.38F, 0.7F, 0.52F).block(-sh * 0.8F, -0.06F, sh * 0.5F, sh * 0.8F, 0.06F, sh * 1.18F, 0.01F, 0.0F, 0.01F, 0.0F, Tailor.ALL & ~Tailor.BACK);
+		}
+
+		t.all();
+		return this;
+	}
+
+	/** Heavy plates stacked on a shoulder, each a little smaller than the one below. */
+	Wardrobe pauldron(int side, int tile, int colour, int n, float size) {
+		Tailor t = this.t.solid().tint(colour).mid().tile(tile).on(side < 0 ? Rig.PAD_R : Rig.PAD_L);
+		float a = this.b.armW * size;
+
+		for (int i = 0; i < n; i++) {
+			float g = a * (1.0F - 0.05F * i);
+			float y = 0.11F - i * 0.085F;
+			float out = g * 1.24F;
+			int from = t.quads();
+			t.block(side < 0 ? -out : -g * 0.72F, y - 0.1F, -g * 1.14F, side < 0 ? g * 0.72F : out, y, g * 1.14F, 0.018F, 0.016F, 0.0F, 0.0F, Tailor.ALL);
+			t.turn(from, 2, side * -7.0F * i, 0.0F, y, 0.0F);
+		}
+
+		t.all();
+		return this;
+	}
+
+	/** Goods and tools at the belt: a wrench, a hammer, a bell, a hook, a small bottle. */
+	Wardrobe atBelt(String what, float x, float g, boolean behind) {
+		Tailor t = this.t.solid().near().on(Rig.PELVIS);
+		float y = this.b.torso * 0.13F;
+		float z = (behind ? -1 : 1) * (this.b.hipD + g + 0.02F);
+
+		switch (what) {
+			case "wrench" -> t.tint(0x9A9C9C).tile(PeopleTiles.METAL).box(x - 0.014F, y - 0.2F, z - 0.01F, x + 0.014F, y, z + 0.01F).box(x - 0.034F, y - 0.235F, z - 0.012F, x + 0.034F, y - 0.19F,
+					z + 0.012F);
+			case "mallet" -> t.tint(0x8A6A48).tile(PeopleTiles.WOOD).box(x - 0.013F, y - 0.03F, z - 0.013F, x + 0.013F, y + 0.13F, z + 0.013F).box(x - 0.06F, y - 0.1F, z - 0.034F, x + 0.06F,
+					y - 0.03F, z + 0.034F);
+			case "chisel" -> t.tint(0xA8AAAA).tile(PeopleTiles.METAL).box(x - 0.011F, y - 0.13F, z - 0.008F, x + 0.011F, y, z + 0.008F).tint(0xA05A3A).plain().box(x - 0.015F, y, z - 0.012F,
+					x + 0.015F, y + 0.06F, z + 0.012F);
+			case "bell" -> t.tint(0xD0A050).tile(PeopleTiles.METAL).block(x - 0.045F, y - 0.1F, z - 0.045F, x + 0.045F, y - 0.01F, z + 0.045F, 0.018F, 0.018F, 0.0F, 0.0F, Tailor.ALL)
+					.tint(0x6A4A2A).plain().box(x - 0.01F, y - 0.12F, z - 0.01F, x + 0.01F, y - 0.1F, z + 0.01F);
+			case "hook" -> t.tint(0x8E8A84).plain().box(x - 0.009F, y - 0.16F, z - 0.009F, x + 0.009F, y, z + 0.009F).box(x - 0.009F, y - 0.175F, z - 0.009F, x + 0.055F, y - 0.157F, z + 0.009F)
+					.box(x + 0.037F, y - 0.16F, z - 0.009F, x + 0.055F, y - 0.11F, z + 0.009F);
+			case "flask" -> t.tint(0x4A7A72).tile(PeopleTiles.METAL).block(x - 0.035F, y - 0.13F, z - 0.02F, x + 0.035F, y - 0.02F, z + 0.02F, 0.01F, 0.0F, 0.0F, 0.0F, Tailor.ALL).tint(0xB08A50)
+					.plain().box(x - 0.012F, y - 0.02F, z - 0.012F, x + 0.012F, y + 0.012F, z + 0.012F);
+			case "keys" -> {
+				t.tint(0xC8A860).plain();
+
+				for (int i = 0; i < 3; i++) {
+					t.box(x - 0.03F + i * 0.026F, y - 0.1F - i % 2 * 0.02F, z - 0.004F, x - 0.018F + i * 0.026F, y - 0.01F, z + 0.004F);
+				}
+			}
+			case "rope" -> t.tint(0xC4AC80).cloth(PeopleTiles.ROPE, 0.3F).box(x - 0.055F, y - 0.17F, z - 0.02F, x - 0.025F, y, z + 0.02F).box(x + 0.025F, y - 0.17F, z - 0.02F, x + 0.055F, y, z + 0.02F)
+					.box(x - 0.055F, y - 0.19F, z - 0.02F, x + 0.055F, y - 0.16F, z + 0.02F);
+			case "hilt" -> t.tint(0xB8BABC).tile(PeopleTiles.METAL).box(x - 0.02F, y - 0.18F, z - 0.02F, x + 0.02F, y + 0.03F, z + 0.02F).tint(0x3A3430).plain().box(x - 0.023F, y - 0.14F, z - 0.023F,
+					x + 0.023F, y - 0.07F, z + 0.023F).tint(0xC8A050).box(x - 0.024F, y - 0.03F, z - 0.024F, x + 0.024F, y - 0.01F, z + 0.024F);
+			case "holster" -> t.tint(0x2E2622).cloth(PeopleTiles.LEATHER).block(x - 0.035F, y - 0.2F, z - 0.045F, x + 0.035F, y + 0.01F, z + 0.045F, 0.0F, 0.0F, 0.008F, 0.014F, Tailor.ALL)
+					.tint(0x1C1A1A).plain().box(x - 0.018F, y + 0.01F, z - 0.02F, x + 0.018F, y + 0.07F, z + 0.028F);
+			case "helmet" -> t.white().tile(InteriorAtlas.CREW_TROOPER_HELMET_SIDE).box(x - 0.1F, y - 0.26F, z - 0.13F, x + 0.1F, y - 0.03F, z + 0.12F).tile(InteriorAtlas.CREW_TROOPER_HELMET)
+					.box(x - 0.1F, y - 0.26F, z - 0.13F, x + 0.1F, y - 0.03F, z + 0.121F, Tailor.FRONT);
+			default -> throw new IllegalArgumentException(what);
+		}
+
+		t.all().white();
 		return this;
 	}
 

@@ -683,15 +683,15 @@ final class Fighting {
 		float feet = afoot ? 1.0F - m.walk * 0.7F : 0.0F;
 
 		switch (kind) {
-			case 1 -> lurch(s, px, pz, 0.45F * hit(t, 0.05F, 0.4F), feet, 0.0F);
+			case 1 -> lurch(s, px, pz, 0.7F * hit(t, 0.05F, 0.45F), feet, 0.0F);
 			case 2 -> {
 				float k = hit(t, 0.07F, 0.8F);
-				lurch(s, px, pz, 0.9F * k, feet, Mth.sin(Mth.clamp(t / 0.5F, 0.0F, 1.0F) * Mth.PI));
+				lurch(s, px, pz, 1.2F * k, feet, Mth.sin(Mth.clamp(t / 0.5F, 0.0F, 1.0F) * Mth.PI));
 				flail(s, m, k * 0.6F, t);
 			}
 			case 3 -> {
 				float k = hit(t, 0.08F, 1.2F);
-				lurch(s, px, pz, 1.35F * k, feet, Mth.sin(Mth.clamp(t / 0.6F, 0.0F, 1.0F) * Mth.PI));
+				lurch(s, px, pz, 1.6F * k, feet, Mth.sin(Mth.clamp(t / 0.6F, 0.0F, 1.0F) * Mth.PI));
 				s.add(Stance.HIP_Y, -0.11F * k * feet);
 				flail(s, m, k * 0.8F, t);
 			}
