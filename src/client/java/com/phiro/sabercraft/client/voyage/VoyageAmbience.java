@@ -175,6 +175,8 @@ public final class VoyageAmbience {
 	private static float hourBefore = -1.0F;
 	private static long hushedUntil;
 	private static float volume;
+	/** For the tests: the last single sounds. */
+	private static final List<String> HEARD = new ArrayList<>();
 
 	private VoyageAmbience() {
 	}
@@ -401,15 +403,21 @@ public final class VoyageAmbience {
 		double heard = far > 60.0 ? 60.0 + (far - 60.0) * 0.12 : far;
 		Vec3 from = client.gameRenderer.mainCamera().position().add(far < 0.01 ? Vec3.ZERO : way.scale(heard / far));
 		float gain = Math.min(1.0F, loud * Math.min(1.0F, volume));
+
+		if (HEARD.size() >= 12) {
+			HEARD.removeFirst();
+		}
+
+		HEARD.add(sound + " " + Math.round(gain * 100.0F) + " at " + Math.round(far));
 		client.getSoundManager().play(new SimpleSoundInstance(SaberCraft.id("voyage." + sound), SoundSource.AMBIENT, gain, pitch, SoundInstance.createUnseededRandom(), false, 0,
 				SoundInstance.Attenuation.LINEAR, from.x, from.y, from.z, false));
 	}
 
-	/** For the tests: the loops playing now and how loud each is. */
+	/** For the tests: the loops playing now and how loud each is, and the last single sounds (how loud, how far). */
 	public static String describe() {
 		StringBuilder text = new StringBuilder();
 		LOOPS.forEach((name, loop) -> text.append(text.isEmpty() ? "" : ", ").append(name).append(' ').append(Math.round(loop.getVolume() * 100.0F)));
-		return text.toString();
+		return text + "; heard " + HEARD;
 	}
 
 	/** One loop while it plays: follows its target, comes from its place. */
