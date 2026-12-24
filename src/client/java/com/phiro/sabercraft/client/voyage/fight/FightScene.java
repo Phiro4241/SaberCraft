@@ -11,7 +11,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
@@ -47,7 +46,6 @@ final class FightScene {
 	}
 
 	private static final List<Drawn> ALL = new ArrayList<>();
-	private static @Nullable Vec3 ledge;
 
 	private FightScene() {
 	}
@@ -70,20 +68,15 @@ final class FightScene {
 
 	static void clear() {
 		ALL.clear();
-		ledge = null;
 	}
 
 	static void tick(Minecraft client) {
 		ALL.removeIf(drawn -> ++drawn.age > drawn.ticks);
 	}
 
-	static @Nullable Vec3 ledge() {
-		return ledge;
-	}
-
 	static void leapt(Vec3 at) {
 		ALL.add(new Drawn("ring", at.add(0.0, 0.1, 0.0), at, 1.6, 8, 0x9CC8E8));
-		FightFx.sound("force.jump", 0.9F, 1.1F, null);
+		FightFx.sound("voyage.force_leap", 0.9F, 1.0F, null);
 	}
 
 	private static void draw(MeshBuilder b, float partial, Vec3 eye, Frustum frustum) {
@@ -111,6 +104,17 @@ final class FightScene {
 				case "shield" -> {
 					Vec3 at = from.lerp(to, t);
 					disc(b, at, 0.5F, drawn.colour, drawn.age + partial);
+				}
+				case "gust" -> gust(b, from, to, (float) drawn.size, t, eye, drawn.colour);
+				case "tug" -> {
+					// Runs from there to the hand.
+					for (int i = 0; i < 5; i++) {
+						float at = Math.max(0.0F, t * 1.4F - i * 0.1F);
+
+						if (at < 1.0F) {
+							ringAt(b, from.lerp(to, at), to.subtract(from).normalize(), (float) drawn.size * (1.0F - at * 0.6F), 0.03F, Math.round((1.0F - t) * 170.0F) << 24 | drawn.colour);
+						}
+					}
 				}
 				case "pulse" -> pulse(b, from, (float) drawn.size, t, drawn.colour);
 				default -> {
@@ -153,6 +157,49 @@ final class FightScene {
 
 	private static Vector3f v(Vec3 at) {
 		return new Vector3f((float) at.x, (float) at.y, (float) at.z);
+	}
+
+	static void ring(MeshBuilder b, Vec3 at, float radius, float wide, int argb) {
+		if (argb >>> 24 > 3) {
+			glow(b, argb).ring((float) at.x, (float) at.y + 0.04F, (float) at.z, Math.max(0.01F, radius - wide), radius, 28, true);
+			b.white();
+		}
+	}
+
+	/** A ring that stands across a way. */
+	private static void ringAt(MeshBuilder b, Vec3 at, Vec3 way, float radius, float wide, int argb) {
+		if (argb >>> 24 < 4 || radius < 0.02F) {
+			return;
+		}
+
+		Vec3 side = Math.abs(way.y) > 0.95 ? new Vec3(1.0, 0.0, 0.0) : new Vec3(-way.z, 0.0, way.x).normalize();
+		Vec3 up = side.cross(way).normalize();
+		glow(b, argb);
+		int segments = 20;
+
+		for (int i = 0; i < segments; i++) {
+			float a0 = i * Mth.TWO_PI / segments;
+			float a1 = (i + 1) * Mth.TWO_PI / segments;
+			Vec3 d0 = side.scale(Mth.cos(a0)).add(up.scale(Mth.sin(a0)));
+			Vec3 d1 = side.scale(Mth.cos(a1)).add(up.scale(Mth.sin(a1)));
+			b.poly(List.of(v(at.add(d0.scale(radius))), v(at.add(d1.scale(radius))), v(at.add(d1.scale(radius - wide))), v(at.add(d0.scale(radius - wide)))));
+		}
+
+		b.white();
+	}
+
+	/** The push: rings of pressed air that run ahead and widen. */
+	private static void gust(MeshBuilder b, Vec3 from, Vec3 to, float size, float t, Vec3 eye, int rgb) {
+		Vec3 way = to.subtract(from).normalize();
+
+		for (int i = 0; i < 4; i++) {
+			float at = t * 1.25F - i * 0.11F;
+
+			if (at > 0.02F && at < 1.0F) {
+				int alpha = Math.round((1.0F - at) * (i == 0 ? 190.0F : 90.0F));
+				ringAt(b, from.lerp(to, at), way, 0.25F + size * at, i == 0 ? 0.09F : 0.05F, alpha << 24 | rgb);
+			}
+		}
 	}
 
 	/** A ring on the ground. */

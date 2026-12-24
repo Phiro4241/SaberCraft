@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Kit;
+import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.VoyageSession;
 
@@ -64,13 +65,13 @@ public final class Jaw extends Foe {
 			return;
 		}
 
-		boolean lit = Lamps.safe(s, at);
+		boolean lit = Lamps.safe(s, at) || Force.shines(s, at);
 
 		if (lit && this.scared < this.now) {
 			// Not into the light: round it, further out.
 			this.pressing = false;
 			this.ring = Math.max(this.ring, 11.0);
-		} else if (Lamps.safe(s, a.pos())) {
+		} else if (Lamps.safe(s, a.pos()) || Force.shines(s, a.pos())) {
 			this.scare(s, 30);
 		}
 

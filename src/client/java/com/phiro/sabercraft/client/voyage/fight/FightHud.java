@@ -79,9 +79,11 @@ final class FightHud implements HudElement {
 		float partial = delta.getGameTimeDeltaPartialTick(false);
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
+		ForceScene.hud(graphics, client, client.font, width, height, partial);
 		edges(graphics, width, height, partial);
 		hurtFrom(graphics, client, width, height, partial);
 		wounded(graphics, client, width, height, partial);
+		mates(graphics, client, width, height, partial);
 		minds(graphics, client, width, height, partial);
 		hit(graphics, width, height, partial);
 		beside(graphics, client, width, height, partial);
@@ -248,6 +250,45 @@ final class FightHud implements HudElement {
 			if (alpha > 8) {
 				graphics.fill(x - 1, y - 1, x + wide + 1, y + 2, alpha / 2 << 24 | 0x0A1018);
 				graphics.fill(x, y, x + Math.max(1, Math.round(wide * actor.health())), y + 1, alpha << 24 | 0xE86A50);
+			}
+		}
+	}
+
+	/** Those who go with the player: hurt, at work, or on their knees (then one finds them wherever one looks). */
+	private static void mates(GuiGraphicsExtractor graphics, Minecraft client, int width, int height, float partial) {
+		ListTag mates = FightClient.told.getListOrEmpty("mates");
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+
+		for (int i = 0; i < mates.size(); i++) {
+			CompoundTag mate = mates.getCompoundOrEmpty(i);
+			ActorView actor = ActorScene.actor(mate.getIntOr("id", 0));
+
+			if (actor == null) {
+				continue;
+			}
+
+			Vec3 at = corner.add(actor.x, actor.y + actor.def.height() * actor.def.scale() + 0.3, actor.z);
+			float[] on = VoyageHud.project(client, at, width, height);
+			boolean seen = on != null && on[0] > 20 && on[0] < width - 20 && on[1] > 20 && on[1] < height - 50;
+			int down = mate.getIntOr("down", 0);
+
+			if (down > 0) {
+				float x = seen ? on[0] : width / 2.0F + Mth.clamp(angle(client, at, partial) / 60.0F, -1.0F, 1.0F) * (width / 2.0F - 26.0F);
+				float y = seen ? on[1] - 6.0F : height / 2.0F + 14.0F;
+				int beat = Math.round(170.0F + 85.0F * Mth.sin((FightClient.age + partial) * 0.3F));
+				int cx = Math.round(x);
+				int cy = Math.round(y);
+				// A hand's breadth of red that runs out, and whose it is.
+				graphics.fill(cx - 13, cy - 1, cx + 13, cy + 2, 0xA00A1018);
+				graphics.fill(cx - 12, cy, cx - 12 + 24 * down / 100, cy + 1, beat << 24 | 0xFF6A50);
+				graphics.centeredText(client.font, VoyageClient.text(actor.def.name()), cx, cy - 11, beat << 24 | 0xFFC8B8);
+			} else if (seen && actor.distance < 24.0) {
+				int work = mate.getIntOr("work", 0);
+				int share = work > 0 ? work : mate.getIntOr("health", 100);
+				int x = Math.round(on[0]) - 10;
+				int y = Math.round(on[1]);
+				graphics.fill(x - 1, y - 1, x + 21, y + 2, 0x700A1018);
+				graphics.fill(x, y, x + Math.max(1, 20 * share / 100), y + 1, 0xC0000000 | (work > 0 ? VoyageHud.LAMP : 0x7CC48A));
 			}
 		}
 	}

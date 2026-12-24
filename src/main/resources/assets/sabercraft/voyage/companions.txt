@@ -1,0 +1,110 @@
+# What those who go with the player call out. (Phase 34)
+
+$fail.companion = Niemand war rechtzeitig da. | Nobody got there in time.
+
+== ~mate.fight
+Bin bei dir! | I'm with you!
+Links von dir! | On your left!
+Da vorne, mehrere! | Up ahead, several!
+
+== ~mate.clear
+Das war's. | That's it.
+Alle noch da? Gut. | Everyone still here? Good.
+Weiter. | Moving on.
+
+== ~mate.down
+Mich hat's erwischt! | I'm hit!
+Ich brauch kurz Hilfe! | Could use a hand here!
+
+== ~mate.thanks
+Danke. | Thanks.
+Geht wieder. | I'm all right.
+
+== ~mate.hurt
+Du blutest. Deckung! | You're bleeding. Get to cover!
+Hol Luft, ich halte sie auf! | Catch your breath, I'll hold them off!
+
+== ~mate.come
+Bin dabei. | Right behind you.
+Nach dir. | After you.
+
+== ~mate.stay
+Ich bleib hier. | I'll stay here.
+
+== ~mate.kestrel.fight
+Ich nehm die hinten. | I'll take the ones at the back.
+Und ich hatte das Ding gerade geputzt. | And I'd just cleaned this thing.
+Deck mir den Rücken, ich deck dir deinen. | Cover my back, I'll cover yours.
+
+== ~mate.kestrel.clear
+Ruhig. Horch kurz. ... Gut. | Quiet. Listen. ... Good.
+Notiert: Das war knapp. | Noted: that was close.
+
+== ~mate.kestrel.idle
+Falls du überlegst: Türen gehen nicht vom Anstarren auf. Hab ich versucht. | In case you're pondering: staring at doors doesn't open them. I've tried.
+Hier stimmt die Frequenz nicht. Alles brummt einen halben Ton zu tief. | The frequency's off here. Everything hums half a tone low.
+Ich zähl die Ausgänge. Immer. | I count the exits. Always.
+
+== ~mate.kestrel.down
+Das war mein guter Arm! | That was my good arm!
+
+== ~mate.kestrel.thanks
+Bleibt unter uns. | That stays between us.
+Danke. Ich schreib's auf die Liste. | Thanks. I'll put it on the list.
+
+== ~mate.tamsin.fight
+Ich hab sie im Blick. Geh du ran. | I've got eyes on them. You go in.
+Tief bleiben, ich schieß über dich! | Stay low, I'm shooting over you!
+
+== ~mate.tamsin.clear
+Spur kalt. Weiter. | Trail's cold. On we go.
+Sauber. Fast. | Clean. Almost.
+
+== ~mate.tamsin.idle
+Trink was. Du vergisst das immer. | Drink something. You always forget.
+Der Wind dreht. Merk dir, von wo wir gekommen sind. | Wind's turning. Remember which way we came.
+
+== ~mate.tamsin.thanks
+Diesmal bist du stehen geblieben. | This time you stopped.
+
+== ~mate.hale.fight
+Wenn Sie gestatten. | If you'll permit me.
+Zwei Schützen, einer davon schlecht. | Two marksmen, one of them poor.
+
+== ~mate.hale.clear
+Man wird uns vermissen. Oder die. | We'll be missed. Or they will.
+
+== ~mate.hale.idle
+Ich warte. Darin hat man mich ausgebildet. | I'm waiting. I was trained for it.
+Hier riecht es nach Vorsatz. | It smells of intent here.
+
+== ~mate.hale.down
+Wie unpassend. | How inconvenient.
+
+== ~mate.hale.thanks
+Verbindlichsten Dank. Im Ernst. | Much obliged. I mean it.
+
+== ~mate.rorrak.fight
+Hraaaugh! | Hraaaugh!
+Grrrwaah! | Grrrwaah!
+
+== ~mate.rorrak.clear
+Mrrf. | Mrrf.
+
+== ~mate.rorrak.idle
+Rrruh? | Rrruh?
+
+== ~mate.rorrak.down
+Hrrnn ... | Hrrnn ...
+
+== ~mate.rorrak.thanks
+Wruff. | Wruff.
+
+== ~mate.rorrak.hurt
+Hrraa! Rraa! | Hrraa! Rraa!
+
+== ~mate.rorrak.come
+Wrrf. | Wrrf.
+
+== ~mate.rorrak.stay
+Hrm. | Hrm.

@@ -66,6 +66,7 @@ public final class FightClient {
 		});
 		FightFx.init();
 		FightScene.init();
+		ForceScene.init();
 		FightHud.init();
 		// Before Minecraft reads the clicks (the key that swaps the hands is the bacta here).
 		ClientTickEvents.START_CLIENT_TICK.register(FightClient::before);
@@ -111,6 +112,7 @@ public final class FightClient {
 		FightFx.tick(client);
 		FightHud.tick(client);
 		FightScene.tick(client);
+		ForceScene.tick(client);
 		carry(client);
 		fists(client);
 		leap(client);
@@ -123,6 +125,7 @@ public final class FightClient {
 		seen = 0.0F;
 		FightFx.clear();
 		FightScene.clear();
+		ForceScene.clear();
 	}
 
 	// --- Keys ---------------------------------------------------------------------------------------------------
@@ -240,12 +243,12 @@ public final class FightClient {
 	}
 
 	private static void tryLeap(Minecraft client, LocalPlayer player) {
-		if (leapt || !VoyageClient.has("skill.leap") || player.isInWater() || player.getVehicle() != null || told.getIntOr("leap", 0) > 0 || SaberAbilityClient.stamina() < 14.0F) {
+		if (leapt || !VoyageClient.has("skill.leap") || player.isInWater() || player.getVehicle() != null || VoyageClient.has("tmp.silence") || ForceScene.leapWaits() || SaberAbilityClient.stamina() < 14.0F) {
 			return;
 		}
 
 		leapt = !player.onGround();
-		Vec3 aim = FightScene.ledge();
+		Vec3 aim = ForceScene.ledge();
 		Vec3 speed = com.phiro.sabercraft.voyage.force.Leap.speed(player.position(), player.getLookAngle(), aim, VoyageClient.has("up.leap2"));
 		player.setDeltaMovement(speed);
 		player.resetFallDistance();
@@ -359,7 +362,9 @@ public final class FightClient {
 			double off = Math.hypot(dx, dz);
 
 			if (off < room && off > 1.0E-3 && dy > -1.7 && dy < actor.def.height() * actor.def.scale() - 0.1) {
-				double push = Math.min(0.12, (room - off) * 0.35);
+				// Through one's own people one gets: they step aside.
+				boolean own = actor.flag(VoyageActorsPayload.FRIEND) && actor.flag(VoyageActorsPayload.LED);
+				double push = Math.min(0.12, (room - off) * 0.35) * (own ? 0.25 : 1.0);
 				player.push(dx / off * push, 0.0, dz / off * push);
 			}
 		}
@@ -370,6 +375,11 @@ public final class FightClient {
 	/** How long the blade has been held up (ticks), -1: it is not. */
 	static int lamp() {
 		return lampHeld ? lampTicks : -1;
+	}
+
+	/** The blade in the player's own view: held up while it is a lamp ({@code SaberCombat}). */
+	public static com.phiro.sabercraft.client.combat.FirstPersonPose hand(com.phiro.sabercraft.client.combat.FirstPersonPose pose, float partial) {
+		return VoyageClient.active() ? ForceScene.hand(pose, partial) : pose;
 	}
 
 	/** The Focus key of the first chapter ({@code StoryClient} passes it on). */
@@ -384,5 +394,4 @@ public final class FightClient {
 	static String keyName(KeyMapping key) {
 		return key.getTranslatedKeyMessage().getString();
 	}
-
 }

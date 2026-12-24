@@ -1176,6 +1176,13 @@ public final class VoyageSession {
 		this.fightMusic = piece;
 	}
 
+	private String overMusic = "";
+
+	/** The piece of something that comes before all else while it lasts (a duel, a memory; empty: none). */
+	public void overMusic(String piece) {
+		this.overMusic = piece;
+	}
+
 	/** The piece of music asked for while the stage lasts (empty: as the place has it, {@code none}: silence). */
 	public void music(String piece) {
 		this.music = piece;
@@ -1183,7 +1190,7 @@ public final class VoyageSession {
 
 	private void tellMusic() {
 		Quest.Stage by = this.ruling(stage -> stage.music != null);
-		String want = !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : this.fightMusic;
+		String want = !this.overMusic.isEmpty() ? this.overMusic : !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : this.fightMusic;
 
 		if (!want.equals(this.musicNow)) {
 			this.musicNow = want;
@@ -1250,6 +1257,7 @@ public final class VoyageSession {
 		this.data.clear();
 		this.music = "";
 		this.fightMusic = "";
+		this.overMusic = "";
 		this.progress.flags.removeIf(flag -> flag.startsWith("tmp."));
 		this.progress.counts.keySet().removeIf(name -> name.startsWith("tmp."));
 		this.worldDirty = true;

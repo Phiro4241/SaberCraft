@@ -660,7 +660,7 @@ public abstract class Foe implements Brain {
 			Actor other = target.actor();
 
 			if (this.actor.distance(other.pos()) <= blow.reach() + other.radius) {
-				Fights.hit(s, other, new Hit(Kind.SABER, blow.damage() * 1.2F, this.actor.pos(), false));
+				Fights.hit(s, other, new Hit(Kind.SABER, Mate.share(s, this.actor, other, blow.damage() * 1.2F), this.actor.pos(), false));
 			}
 
 			return;

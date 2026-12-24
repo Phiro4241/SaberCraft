@@ -152,7 +152,7 @@ public final class Bolts {
 				it.remove();
 
 				if (tracer.hits() && !tracer.to().down()) {
-					Fights.hit(s, tracer.to(), new Brain.Hit(Brain.Kind.BOLT, tracer.damage(), tracer.by().pos(), false));
+					Fights.hit(s, tracer.to(), new Brain.Hit(Brain.Kind.BOLT, Mate.share(s, tracer.by(), tracer.to(), tracer.damage()), tracer.by().pos(), false));
 				}
 			}
 		}

@@ -55,6 +55,8 @@ import com.phiro.sabercraft.voyage.Where;
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
  * duel ring|hammer [phase]              a great opponent there, the fight begins (flag tmp.won when beaten)
  * easy / normal / hard                 the difficulty
+ * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
+ * hold j / let j                       a key held from now on, let go
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
@@ -191,6 +193,13 @@ public final class VoyagePlay {
 				this.context.waitTicks(60);
 			}
 			case "foe" -> this.foe(words);
+			case "prop" -> {
+				this.context.waitTicks(3);
+				this.server(s -> VoyageProps.put(s, words));
+			}
+			case "tell" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(s -> VoyageProps.tell(s, first)));
+			case "hold" -> this.context.getInput().holdKey(key(first));
+			case "let" -> this.context.getInput().releaseKey(key(first));
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
@@ -240,6 +249,7 @@ public final class VoyagePlay {
 			case "tab" -> GLFW.GLFW_KEY_TAB;
 			case "up" -> GLFW.GLFW_KEY_UP;
 			case "down" -> GLFW.GLFW_KEY_DOWN;
+			case "alt" -> GLFW.GLFW_KEY_LEFT_ALT;
 			default -> name.toUpperCase(Locale.ROOT).charAt(0);
 		};
 	}

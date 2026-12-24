@@ -195,6 +195,10 @@ final class FightFx {
 				sound("story.body_fall", 1.0F, 0.8F, at);
 				dust(level, at.subtract(0.0, 1.0, 0.0), 10, 0.5);
 			}
+			case "shine" -> {
+				flash(0xFFF6DC, 0.3F, 9);
+				ForceScene.shone();
+			}
 			case "takedown" -> {
 				sound("force.grip", 0.6F, 1.2F, at);
 				VoyageEffects.shake(0.2F, 5);

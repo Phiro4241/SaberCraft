@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 import com.phiro.sabercraft.client.saber.SaberHandState;
 import com.phiro.sabercraft.client.saber.SaberTracker;
+import com.phiro.sabercraft.client.voyage.fight.FightClient;
 
 /**
  * Connects the fighting animation with Minecraft's rendering. The mixins in
@@ -95,7 +96,7 @@ public final class SaberCombat {
 		float now = tracker.time(partialTick);
 		FirstPersonPose pose = state.firstPerson(now, new FirstPersonPose());
 		float weight = state.weight(now, partialTick);
-		return weight >= 1.0F ? pose : FirstPersonPose.REST.copy().lerpTo(pose, weight);
+		return FightClient.hand(weight >= 1.0F ? pose : FirstPersonPose.REST.copy().lerpTo(pose, weight), partialTick);
 	}
 
 	/** The third-person data of an entity for this frame, or {@code null}. */

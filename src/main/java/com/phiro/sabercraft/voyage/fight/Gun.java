@@ -17,5 +17,7 @@ public record Gun(BlasterType type, float damage, int aim, int pause, int random
 	/** What people of the harbour have under the counter. */
 	public static final Gun OLD = new Gun(BlasterType.DL44, 3.0F, 13, 34, 20, 0.0F, 22.0, "blaster.dl44");
 	public static final Gun REBEL = new Gun(BlasterType.REBEL, 3.0F, 11, 26, 16, 0.25F, 28.0, "blaster.rebel");
+	/** A steady hand from a distance, on the player's side: seldom and well. */
+	public static final Gun MARKSMAN = new Gun(BlasterType.A280, 6.0F, 22, 60, 30, 0.0F, 48.0, "blaster.a280");
 	public static final Gun PROBE = new Gun(BlasterType.STUN, 1.5F, 12, 26, 12, 0.5F, 20.0, "blaster.ezra");
 }

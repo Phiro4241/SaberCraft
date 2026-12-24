@@ -42,6 +42,12 @@ public record FoeKind(String id, String look, String held, float health, float r
 				new Blow("swing", 14, 2.6, 60.0, 3.0F, 0.2F, 0.4, 24),
 				new Blow("kick", 12, 2.3, 45.0, 2.0F, 0.2F, 0.7, 22)), 22, 4.0F));
 		add(new FoeKind("gunman", "man", "pistol", 16.0F, 0.35F, 1.85F, 1.4, 4.2, 22.0, Gun.OLD, 5.0, 12.0, List.of(KICK), 30, 4.0F));
+		// Those who go with the player ({@code Companions}): with a gun, with their hands, from afar.
+		add(new FoeKind("friend", "rebel", "pistol", 60.0F, 0.34F, 1.82F, 1.6, 4.6, 26.0, Gun.REBEL, 4.0, 14.0, List.of(KICK), 40, 8.0F));
+		add(new FoeKind("friend.strong", "rorrak", "", 90.0F, 0.42F, 2.15F, 1.7, 4.8, 26.0, null, 0.0, 3.0, List.of(
+				new Blow("swing", 13, 2.8, 70.0, 7.0F, 0.0F, 0.6, 26),
+				new Blow("bash", 14, 2.6, 60.0, 8.0F, 0.0F, 1.0, 30)), 26, 20.0F));
+		add(new FoeKind("friend.long", "tamsin", "longrifle", 55.0F, 0.33F, 1.78F, 1.6, 4.8, 40.0, Gun.MARKSMAN, 6.0, 30.0, List.of(KICK), 40, 8.0F));
 		add(new FoeKind("probe", "probe", "", 12.0F, 0.4F, 0.9F, 1.8, 4.4, 24.0, Gun.PROBE, 5.0, 11.0, List.of(), 0, 4.0F));
 		add(new FoeKind("fogjaw", "fogjaw", "", 14.0F, 0.42F, 0.95F, 1.4, 6.4, 22.0, null, 0.0, 2.5, List.of(
 				new Blow("lunge", 14, 2.1, 60.0, 3.5F, 0.24F, 0.5, 26),

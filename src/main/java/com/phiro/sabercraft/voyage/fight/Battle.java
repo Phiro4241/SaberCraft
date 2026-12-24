@@ -14,6 +14,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -285,12 +286,13 @@ public final class Battle {
 	}
 
 	private static void music(VoyageSession s, FightData d) {
+		String over = Force.music(s);
+
 		if (d.boss != null && d.bossActor != null && !d.bossActor.down()) {
 			String own = d.boss.music();
 
 			if (!own.isEmpty()) {
-				d.music = own;
-				d.musicUntil = s.time() + 60;
+				over = own;
 			}
 		} else if (s.threatened()) {
 			int men = 0;
@@ -322,6 +324,7 @@ public final class Battle {
 		}
 
 		s.fightMusic(d.music);
+		s.overMusic(over);
 	}
 
 	/** Whether that brain is one that fights by itself. */

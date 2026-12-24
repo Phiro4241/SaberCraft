@@ -28,7 +28,7 @@ public final class Focus {
 			return;
 		}
 
-		if (d.focus < 1.0F || !s.threatened()) {
+		if (d.focus < 1.0F || !s.threatened() || s.has("tmp.silence")) {
 			s.sound("voyage.force_fail", null, 0.6F, 1.0F);
 			return;
 		}

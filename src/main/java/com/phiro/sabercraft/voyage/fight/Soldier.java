@@ -49,7 +49,7 @@ public class Soldier extends Foe {
 	private int parries;
 	private int callAt = -1;
 	private boolean strafeLeft;
-	private Target target = Target.PLAYER;
+	protected Target target = Target.PLAYER;
 
 	public Soldier(Actor actor, FoeKind kind) {
 		super(actor, kind);
@@ -131,8 +131,18 @@ public class Soldier extends Foe {
 		}
 	}
 
+	/** Where a friend holds on to while it fights (its post; {@code Mate}: the player), or null: it goes where it likes. */
+	protected @Nullable Vec3 anchor(VoyageSession s) {
+		return this.friendly() ? this.home : null;
+	}
+
+	/** How far from there it goes. */
+	protected double leash() {
+		return 6.0;
+	}
+
 	/** Whom it fights: the player, or whoever of the other side is nearest (the player's friends too). */
-	private void choose(VoyageSession s) {
+	protected void choose(VoyageSession s) {
 		if (this.actor.side == Actor.Side.ENEMY && !Fights.crowded(s)) {
 			this.target = Target.PLAYER;
 			return;
@@ -151,6 +161,12 @@ public class Soldier extends Foe {
 			}
 
 			double off = other.pos().distanceTo(this.actor.pos());
+			Vec3 anchor = this.anchor(s);
+
+			// With bare hands only at whoever comes near what it holds.
+			if (this.friendly() && this.kind.gun() == null && anchor != null && other.pos().distanceTo(anchor) > this.leash() + 3.0) {
+				continue;
+			}
 
 			if (off < nearest) {
 				nearest = off;
@@ -166,7 +182,7 @@ public class Soldier extends Foe {
 	}
 
 	/** The rifle comes down. */
-	private void lower() {
+	protected void lower() {
 		if (this.aiming >= 0) {
 			this.aiming = -1;
 			this.actor.act("");
@@ -180,7 +196,7 @@ public class Soldier extends Foe {
 
 	// --- In a fight ------------------------------------------------------------------------------------------
 
-	private void fight(VoyageSession s) {
+	protected void fight(VoyageSession s) {
 		Actor a = this.actor;
 		Vec3 at = this.target.pos(s);
 		double distance = Math.hypot(at.x - a.x, at.z - a.z);
@@ -426,7 +442,9 @@ public class Soldier extends Foe {
 	/** Looks for a better place, one a tick: a clear line, the right distance, something to hide behind, away from the others. */
 	private void place(VoyageSession s, Vec3 at, double distance) {
 		Actor a = this.actor;
-		boolean bad = this.now - this.blindSince > 30 || distance < this.kind.near() * 0.75 && this.now % 20 == 0 || distance > this.kind.far() * 1.35;
+		Vec3 anchor = this.anchor(s);
+		boolean strayed = anchor != null && this.now % 10 == 0 && a.pos().distanceTo(anchor) > this.leash() + 2.5;
+		boolean bad = strayed || this.now - this.blindSince > 30 || distance < this.kind.near() * 0.75 && this.now % 20 == 0 || distance > this.kind.far() * 1.35;
 
 		if (this.guard && !bad) {
 			return;
@@ -483,6 +501,14 @@ public class Soldier extends Foe {
 
 	private Vec3 candidate(VoyageSession s, Vec3 at, double distance) {
 		Actor a = this.actor;
+		Vec3 anchor = this.anchor(s);
+
+		if (anchor != null) {
+			double angle = random(s).nextDouble() * Math.PI * 2.0;
+			double r = 1.8 + random(s).nextDouble() * (this.leash() - 1.8);
+			return anchor.add(Math.cos(angle) * r, 0.0, Math.sin(angle) * r);
+		}
+
 		List<Vec3> marks = Fights.coverMarks(s, a.pos(), 18.0);
 
 		if (!marks.isEmpty() && this.looked % 2 == 0) {
