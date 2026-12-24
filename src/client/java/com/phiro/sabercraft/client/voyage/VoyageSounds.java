@@ -23,9 +23,13 @@ public final class VoyageSounds {
 
 	static void clear() {
 		piece = "";
+		VoyageMusic.clear();
+		VoyageAmbience.clear();
 	}
 
 	static void tick(Minecraft client) {
+		VoyageMusic.tick(client);
+		VoyageAmbience.tick(client);
 	}
 
 	/** The piece the story asks for now (empty: as the place has it, {@code none}: silence). */
@@ -34,15 +38,14 @@ public final class VoyageSounds {
 		return film != null ? film : piece;
 	}
 
-	/** The piece to be played now, or null: silence. */
+	/** The piece to be played now, or null: silence (see {@link VoyageMusic}). */
 	public static @Nullable String wanted() {
-		String piece = piece();
-		return piece.isEmpty() || piece.equals("none") ? null : piece;
+		return VoyageMusic.wanted();
 	}
 
 	/** The mood of it, for how fast it changes (see {@code StoryMusic}). */
 	public static String mood() {
-		return FilmPlayer.running() ? "film" : "story";
+		return VoyageMusic.mood();
 	}
 
 	/** Plays a sound of the mod: everywhere, or at a place (world). */
@@ -51,6 +54,13 @@ public final class VoyageSounds {
 
 		if (id.isEmpty() || client.level == null) {
 			return;
+		}
+
+		if (id.equals("voyage.silence_on")) {
+			// (At most a minute, should nobody say that it is over.)
+			VoyageAmbience.hush(1200);
+		} else if (id.equals("voyage.silence_off")) {
+			VoyageAmbience.hush(20);
 		}
 
 		SoundEvent event = SoundEvent.createVariableRangeEvent(SaberCraft.id(id));

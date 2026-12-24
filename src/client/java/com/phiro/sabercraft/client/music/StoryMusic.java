@@ -101,7 +101,7 @@ public final class StoryMusic {
 			// the new one to play before it fades (no gap), both on the equal-power curve.
 			boolean up = rising(was, mood);
 			float fade = up ? Math.max(RISE_MIN, crossfade * 0.4F) : calming(was, mood) ? Math.max(40.0F, crossfade * 2.0F) : Math.max(STORY_MIN, crossfade);
-			MusicPiece next = piece != null ? new MusicPiece(SaberCraft.id(piece), true, Math.max(10.0F, fade)) : null;
+			MusicPiece next = piece != null ? new MusicPiece(SaberCraft.id(piece), !once(piece), Math.max(10.0F, fade)) : null;
 			fadeOut(up ? fade * 1.5F : fade, next);
 			playing = piece;
 			changes++;
@@ -111,7 +111,7 @@ public final class StoryMusic {
 				current = next;
 				client.getSoundManager().play(next);
 			}
-		} else if (current != null && !current.isPlaying(client) && !current.fadingOut() && current.age() > 40 && piece != null) {
+		} else if (current != null && !current.isPlaying(client) && !current.fadingOut() && current.age() > 40 && piece != null && !once(piece)) {
 			// A looping piece the sound engine dropped (a reload): start it again.
 			MusicPiece again = new MusicPiece(SaberCraft.id(piece), true, 20.0F);
 			current = again;
@@ -224,6 +224,11 @@ public final class StoryMusic {
 		}
 
 		return calmTurn % 2 == 0 ? STEALTH : CORRIDORS;
+	}
+
+	/** Phase 34: whether a piece of the second chapter has an end (it is played once, and stays silent then). */
+	private static boolean once(String piece) {
+		return com.phiro.sabercraft.client.voyage.VoyageMusic.once(piece);
 	}
 
 	private static final List<String> LADDER = List.of("calm", "tension", "after", "search", "chase");

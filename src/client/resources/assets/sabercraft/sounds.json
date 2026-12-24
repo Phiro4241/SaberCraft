@@ -1792,5 +1792,1889 @@
         "stream": true
       }
     ]
+  },
+  "music.voyage_keelhaven": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/keelhaven",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_keelhaven_night": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/keelhaven_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_market": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/market",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_cantina": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/cantina",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_aboard": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/aboard",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_quay": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/quay",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_mistwharf": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/mistwharf",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_names": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/names",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_highlands": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/highlands",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_lighthouse": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/lighthouse",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_oldquay": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/oldquay",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_house": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/house",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_basin": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/basin",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_basin_night": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/basin_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_flats": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/flats",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_ribs": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/ribs",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_trench": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/trench",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_ruins": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/ruins",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_choir": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/choir",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_fort": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/fort",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_dusk": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/dusk",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_gauge": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/gauge",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_thorne": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/thorne",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_space": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/space",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_fight_1": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/fight_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_fight_2": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/fight_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_creatures": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/creatures",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_chase": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/chase",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_race": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/race",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_tide": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/tide",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_boss_stroud": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/boss_stroud",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_boss_crab": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/boss_crab",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_boss_warden": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/boss_warden",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_jorin_1": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/jorin_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_jorin_2": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/jorin_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_jorin_3": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/jorin_3",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_lullaby": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/lullaby",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_truth": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/truth",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_farewell": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/farewell",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_dawn": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/dawn",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_hale": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/hale",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_elin": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/elin",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_epilogue": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/epilogue",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_credits": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/credits",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_sting_danger": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/sting_danger",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_sting_clear": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/sting_clear",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_sting_find": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/sting_find",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_sting_place": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/sting_place",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_sting_tide": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/sting_tide",
+        "stream": true
+      }
+    ]
+  },
+  "voyage.bell": {
+    "subtitle": "subtitles.sabercraft.voyage.bell",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bell1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "sabercraft:voyage/bell2",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.bell_low": {
+    "subtitle": "subtitles.sabercraft.voyage.bell_low",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bell_low",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "voyage.bell_extra": {
+    "subtitle": "subtitles.sabercraft.voyage.bell_extra",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bell_extra",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.tone_near": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tone_near",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.tone_far": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tone_far",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.dream_fog": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/dream_fog"
+      }
+    ]
+  },
+  "voyage.lullaby_hum": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lullaby_hum"
+      }
+    ]
+  },
+  "voyage.musicbox": {
+    "subtitle": "subtitles.sabercraft.voyage.musicbox",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/musicbox",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.lamp_on": {
+    "subtitle": "subtitles.sabercraft.voyage.lamp_on",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lamp_on",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.lamp_out": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lamp_out1"
+      },
+      {
+        "name": "sabercraft:voyage/lamp_out2"
+      }
+    ]
+  },
+  "voyage.lamp_low": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lamp_low1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/lamp_low2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.fog_rise": {
+    "subtitle": "subtitles.sabercraft.voyage.fog_rise",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fog_rise",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.fog_wind": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fog_wind",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.wind_high": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wind_high",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.wind_plain": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wind_plain",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.wind_canyon": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wind_canyon",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.sea_memory": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/sea_memory",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.gull": {
+    "subtitle": "subtitles.sabercraft.voyage.gull",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/gull1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/gull2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/gull3",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/gull4",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.cat_purr": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cat_purr",
+        "attenuation_distance": 6
+      }
+    ]
+  },
+  "voyage.cat_meow": {
+    "subtitle": "subtitles.sabercraft.voyage.cat_meow",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cat_meow1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cat_meow2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cat_meow3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.strider_call": {
+    "subtitle": "subtitles.sabercraft.voyage.strider_call",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/strider_call1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/strider_call2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/strider_call3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.strider_step": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/strider_step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/strider_step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/strider_step3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.ray_song": {
+    "subtitle": "subtitles.sabercraft.voyage.ray_song",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ray_song1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/ray_song2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/ray_song3",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/ray_song4",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.jaw_growl": {
+    "subtitle": "subtitles.sabercraft.voyage.jaw_growl",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/jaw_growl1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/jaw_growl2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/jaw_growl3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.jaw_bark": {
+    "subtitle": "subtitles.sabercraft.voyage.jaw_bark",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/jaw_bark1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/jaw_bark2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/jaw_bark3",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.jaw_bite": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/jaw_bite1"
+      },
+      {
+        "name": "sabercraft:voyage/jaw_bite2"
+      }
+    ]
+  },
+  "voyage.jaw_yelp": {
+    "subtitle": "subtitles.sabercraft.voyage.jaw_yelp",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/jaw_yelp1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/jaw_yelp2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.crab_click": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crab_click1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/crab_click2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/crab_click3",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/crab_click4",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.crab_wake": {
+    "subtitle": "subtitles.sabercraft.voyage.crab_wake",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crab_wake1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/crab_wake2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.crab_slam": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crab_slam1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "sabercraft:voyage/crab_slam2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.mother_roar": {
+    "subtitle": "subtitles.sabercraft.voyage.mother_roar",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/mother_roar1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "sabercraft:voyage/mother_roar2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.mother_step": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/mother_step1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/mother_step2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/mother_step3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.singer_call": {
+    "subtitle": "subtitles.sabercraft.voyage.singer_call",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/singer_call1",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "sabercraft:voyage/singer_call2",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "sabercraft:voyage/singer_call3",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "voyage.singer_deep": {
+    "subtitle": "subtitles.sabercraft.voyage.singer_deep",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/singer_deep1",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "sabercraft:voyage/singer_deep2",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "voyage.speeder_idle": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_idle",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.speeder_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_loop",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.speeder_boost": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_boost",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.speeder_mount": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_mount"
+      }
+    ]
+  },
+  "voyage.speeder_crash": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_crash",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.boat_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/boat_loop",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.lift_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lift_loop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.lift_stop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/lift_stop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.crane_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crane_loop",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.winch": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/winch",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.engine_pass": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/engine_pass1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "sabercraft:voyage/engine_pass2",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.freighter_pass": {
+    "subtitle": "subtitles.sabercraft.voyage.freighter_pass",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/freighter_pass1",
+        "attenuation_distance": 192
+      },
+      {
+        "name": "sabercraft:voyage/freighter_pass2",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "voyage.tie_pass": {
+    "subtitle": "subtitles.sabercraft.voyage.tie_pass",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tie_pass1",
+        "attenuation_distance": 192
+      },
+      {
+        "name": "sabercraft:voyage/tie_pass2",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "voyage.falcon_land": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/falcon_land",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.falcon_start": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/falcon_start",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.door_heavy": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/door_heavy",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.door_wood": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/door_wood1"
+      },
+      {
+        "name": "sabercraft:voyage/door_wood2"
+      }
+    ]
+  },
+  "voyage.door_imp": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/door_imp1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/door_imp2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.grate": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/grate",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.market_murmur": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/market_murmur",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.cantina_murmur": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_murmur",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.dock_work": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/dock_work",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.hammer": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/hammer1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/hammer2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/hammer3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.weld_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/weld_loop",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.cart": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cart",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.steps_crowd": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/steps_crowd",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.children_far": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/children_far",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.cloth_flap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cloth_flap1"
+      },
+      {
+        "name": "sabercraft:voyage/cloth_flap2"
+      },
+      {
+        "name": "sabercraft:voyage/cloth_flap3"
+      }
+    ]
+  },
+  "voyage.rope_creak": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/rope_creak1"
+      },
+      {
+        "name": "sabercraft:voyage/rope_creak2"
+      },
+      {
+        "name": "sabercraft:voyage/rope_creak3"
+      },
+      {
+        "name": "sabercraft:voyage/rope_creak4"
+      }
+    ]
+  },
+  "voyage.house_creak": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/house_creak1"
+      },
+      {
+        "name": "sabercraft:voyage/house_creak2"
+      },
+      {
+        "name": "sabercraft:voyage/house_creak3"
+      }
+    ]
+  },
+  "voyage.water_drip": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/water_drip1"
+      },
+      {
+        "name": "sabercraft:voyage/water_drip2"
+      },
+      {
+        "name": "sabercraft:voyage/water_drip3"
+      },
+      {
+        "name": "sabercraft:voyage/water_drip4"
+      }
+    ]
+  },
+  "voyage.steam": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/steam1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/steam2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.geyser": {
+    "subtitle": "subtitles.sabercraft.voyage.geyser",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/geyser1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/geyser2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.salt_crunch": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/salt_crunch1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/salt_crunch2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/salt_crunch3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/salt_crunch4",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/salt_crunch5",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.mill_turn": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/mill_turn",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.salt_rain": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/salt_rain",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.kelp_hum": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/kelp_hum",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.imp_air": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/imp_air",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.wind_inside": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wind_inside",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.town_inside": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/town_inside",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.force_echo": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_echo",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.echo_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/echo_loop",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "voyage.force_push": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_push1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/force_push2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.force_pull": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_pull1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/force_pull2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.force_leap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_leap1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/force_leap2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.force_lamplight": {
+    "subtitle": "subtitles.sabercraft.voyage.force_lamplight",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_lamplight",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.force_fail": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_fail",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.stone_1": {
+    "subtitle": "subtitles.sabercraft.voyage.stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.stone_2": {
+    "subtitle": "subtitles.sabercraft.voyage.stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.stone_3": {
+    "subtitle": "subtitles.sabercraft.voyage.stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.stone_4": {
+    "subtitle": "subtitles.sabercraft.voyage.stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_4",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.stone_5": {
+    "subtitle": "subtitles.sabercraft.voyage.stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_5",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.stone_wrong": {
+    "subtitle": "subtitles.sabercraft.voyage.stone_wrong",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/stone_wrong",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.door_stone": {
+    "subtitle": "subtitles.sabercraft.voyage.door_stone",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/door_stone",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.pillar_rise": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/pillar_rise",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.pillar_sink": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/pillar_sink",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.choir_awake": {
+    "subtitle": "subtitles.sabercraft.voyage.choir_awake",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/choir_awake",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "voyage.silence_on": {
+    "subtitle": "subtitles.sabercraft.voyage.silence_on",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/silence_on",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.silence_off": {
+    "subtitle": "subtitles.sabercraft.voyage.silence_off",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/silence_off",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.quake": {
+    "subtitle": "subtitles.sabercraft.voyage.quake",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/quake",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.fail": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fail"
+      }
+    ]
+  },
+  "voyage.ui_note": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_note"
+      }
+    ]
+  },
+  "voyage.ui_item": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_item"
+      }
+    ]
+  },
+  "voyage.ui_coin": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_coin1"
+      },
+      {
+        "name": "sabercraft:voyage/ui_coin2"
+      }
+    ]
+  },
+  "voyage.ui_skill": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_skill"
+      }
+    ]
+  },
+  "voyage.ui_open": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_open"
+      }
+    ]
+  },
+  "voyage.ui_close": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_close"
+      }
+    ]
+  },
+  "voyage.ui_tick": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ui_tick"
+      }
+    ]
+  },
+  "voyage.game_ok": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/game_ok1"
+      },
+      {
+        "name": "sabercraft:voyage/game_ok2"
+      }
+    ]
+  },
+  "voyage.game_bad": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/game_bad"
+      }
+    ]
+  },
+  "voyage.game_done": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/game_done"
+      }
+    ]
+  },
+  "voyage.race_count": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/race_count"
+      }
+    ]
+  },
+  "voyage.race_go": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/race_go"
+      }
+    ]
+  },
+  "voyage.race_gate": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/race_gate"
+      }
+    ]
+  },
+  "voyage.race_won": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/race_won"
+      }
+    ]
+  },
+  "voyage.race_done": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/race_done"
+      }
+    ]
+  },
+  "voyage.speeder_throw": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/speeder_throw",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.shield_hit": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/shield_hit1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/shield_hit2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/shield_hit3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.arc_hammer": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/arc_hammer1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/arc_hammer2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.arc_charge": {
+    "subtitle": "subtitles.sabercraft.voyage.arc_charge",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/arc_charge",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.magnet_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/magnet_loop",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.coupling_burst": {
+    "subtitle": "subtitles.sabercraft.voyage.coupling_burst",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/coupling_burst",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.probe_hum": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/probe_hum",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.probe_alert": {
+    "subtitle": "subtitles.sabercraft.voyage.probe_alert",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/probe_alert",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_step": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_step1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/warden_step2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/warden_step3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_beam": {
+    "subtitle": "subtitles.sabercraft.voyage.warden_beam",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_beam",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_rail": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_rail",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_field": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_field",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.warden_break": {
+    "subtitle": "subtitles.sabercraft.voyage.warden_break",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_break",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.alarm_loop": {
+    "subtitle": "subtitles.sabercraft.voyage.alarm_loop",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/alarm_loop",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.comm_in": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/comm_in"
+      }
+    ]
+  },
+  "voyage.comm_out": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/comm_out"
+      }
+    ]
+  },
+  "voyage.glass_break": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/glass_break1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/glass_break2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.wood_break": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wood_break1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/wood_break2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.fire_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fire_loop",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.crowd_panic": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crowd_panic",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.crowd_cheer": {
+    "subtitle": "subtitles.sabercraft.voyage.crowd_cheer",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crowd_cheer",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.voice_low_1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_low_1",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_low_2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_low_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_low_3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_low_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_low_4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_low_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_mid_1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_mid_1",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_mid_2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_mid_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_mid_3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_mid_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_mid_4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_mid_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_high_1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_high_1",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_high_2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_high_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_high_3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_high_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_high_4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_high_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.breath": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/breath1",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/breath2",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/breath3",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "voyage.heartbeat": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/heartbeat",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "voyage.voice_low": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_low_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_low_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_low_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_low_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_mid": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_mid_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_mid_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_mid_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_mid_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.voice_high": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/voice_high_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_high_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_high_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/voice_high_4",
+        "attenuation_distance": 12
+      }
+    ]
   }
 }

@@ -31,12 +31,13 @@ OUT = os.path.join(SOUNDS, "voyage")
 ALL = {}
 
 
-def sound(name, peak=0.6, takes=1, loop=0.0, loud=None, range_=16, subtitle=False, quality=None, volume=1.0):
-    """Registers a sound. ``loop``: its length in seconds; ``loud``: a loop's (or a long sound's) loudness in LUFS instead of a peak."""
+def sound(name, peak=0.6, takes=1, loop=0.0, loud=None, range_=16, subtitle=False, quality=None, wide=False):
+    """Registers a sound. ``loop``: its length in seconds; ``loud``: a loop's (or a long sound's) loudness in LUFS instead of a peak;
+    ``wide``: all around (two rolls of the dice, left and right; the game cannot put such a one at a place)."""
 
     def keep(make):
-        ALL[name] = dict(make=make, peak=peak, takes=takes, loop=loop, loud=loud, range=range_, subtitle=subtitle, quality=quality if quality is not None else 2 if loop else 4,
-                         volume=volume)
+        ALL[name] = dict(make=make, peak=peak, takes=takes, loop=loop, loud=loud, range=range_, subtitle=subtitle, quality=quality if quality is not None else 1 if wide else 2 if loop else 4,
+                         wide=wide)
         return make
 
     return keep
@@ -369,7 +370,7 @@ def fog_rise(rng, i):
     return hall(x + .5 * deep, "deep", .5, 2.0)
 
 
-@sound("fog_wind", loop=14.0, loud=-27, range_=32)
+@sound("fog_wind", loop=14.0, loud=-27, range_=32, wide=True)
 def fog_wind(rng, i):
     s = 14.0
     x = hiss(s, 70, 700, rng, -4, True) * (.7 + .3 * drift(s, 5, rng))
@@ -388,24 +389,24 @@ def _wind(rng, s, a, b, whistle, gust, count):
     return x
 
 
-@sound("wind_high", loop=18.0, loud=-25, range_=32)
+@sound("wind_high", loop=18.0, loud=-25, range_=32, wide=True)
 def wind_high(rng, i):
     return _wind(rng, 18.0, 140, 5200, ((620, .22), (870, .16), (1240, .08)), .5, 9)
 
 
-@sound("wind_plain", loop=18.0, loud=-26, range_=32)
+@sound("wind_plain", loop=18.0, loud=-26, range_=32, wide=True)
 def wind_plain(rng, i):
     x = _wind(rng, 18.0, 110, 3600, ((410, .12),), .4, 6)
     # Dry salt that runs over the ground.
     return x + hiss(18.0, 3500, 9000, rng, 0, True) * np.clip(drift(18.0, 11, rng), 0, 1) ** 2 * .10
 
 
-@sound("wind_canyon", loop=18.0, loud=-26, range_=32)
+@sound("wind_canyon", loop=18.0, loud=-26, range_=32, wide=True)
 def wind_canyon(rng, i):
     return hall_loop(_wind(rng, 18.0, 70, 1500, ((165, .5), (247, .35), (330, .2)), .45, 5), "deep", .5)
 
 
-@sound("sea_memory", loop=20.0, loud=-25, range_=32)
+@sound("sea_memory", loop=20.0, loud=-25, range_=32, wide=True)
 def sea_memory(rng, i):
     """Surf, as somebody remembers it: soft at the edges, no gulls."""
     s = 20.0
@@ -1098,7 +1099,7 @@ def mill_turn(rng, i):
     return x
 
 
-@sound("salt_rain", loop=12.0, loud=-26, range_=32)
+@sound("salt_rain", loop=12.0, loud=-26, range_=32, wide=True)
 def salt_rain(rng, i):
     """Weather of this place: salt and ash, blown against everything."""
     s = 12.0
@@ -1107,7 +1108,7 @@ def salt_rain(rng, i):
     return x + hiss(s, 90, 700, rng, -4, True) * (.6 + .4 * drift(s, 6, rng)) * .5
 
 
-@sound("kelp_hum", loop=16.0, loud=-29, range_=32)
+@sound("kelp_hum", loop=16.0, loud=-29, range_=32, wide=True)
 def kelp_hum(rng, i):
     """The petrified kelp glows, and very quietly it rings."""
     s = 16.0
@@ -1121,11 +1122,34 @@ def kelp_hum(rng, i):
     return hall_loop(x + hiss(s, 80, 500, rng, -4, True) * .15, "deep", .6)
 
 
-@sound("imp_air", loop=10.0, loud=-29, range_=24)
+@sound("imp_air", loop=10.0, loud=-29, range_=24, wide=True)
 def imp_air(rng, i):
     """Filtered air and a transformer: rooms of the garrison and the station."""
     s = 10.0
     return hiss(s, 120, 1800, rng, -4, True) * .5 + shape(engine(s, 100, rng, 6, 1.0, .02, 0, (1000, 2000, 0)), low(900, 1)) * .25
+
+
+@sound("wind_inside", loop=16.0, loud=-32, range_=32, wide=True, quality=0)
+def wind_inside(rng, i):
+    """The weather through a wall: only its weight, and now and then the crack of a window."""
+    s = 16.0
+    x = hiss(s, 45, 260, rng, -4, True) * (.6 + .4 * drift(s, 6, rng))
+    return x + hiss(s, 505, 560, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 2 * .10 + hiss(s, 1010, 1100, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 3 * .03
+
+
+@sound("town_inside", loop=20.0, loud=-32, range_=32, wide=True, quality=0)
+def town_inside(rng, i):
+    """The town through a wall: steps, a cart, somebody calling, no words."""
+    s = 20.0
+    x = murmur(rng, s, 26, "plaza", .5, 500) * .8
+
+    for k in range(46):
+        around(x, rng.uniform(0, s), thump(.2, rng.uniform(70, 120), rng, .2, .03, .2, (100, 700)) * rng.uniform(.1, .6))
+
+    for at in (3.1, 3.7, 4.3, 12.4, 13.0):
+        around(x, at, take("anvil", 55, .6, 1.2, 0) * .3)
+
+    return shape(x + hiss(s, 60, 300, rng, -4, True) * .1, chain(low(480, 2)))
 
 
 # --- The Force, stones, silence --------------------------------------------------------------------------------------------------------
@@ -1219,7 +1243,7 @@ def stone(rng, midi, s=5.0, wrong=False):
 
 
 for number_, pitch_ in enumerate(STONES):
-    ALL[f"stone_{number_ + 1}"] = dict(make=(lambda p: lambda rng, i: stone(rng, p))(pitch_), peak=.6, takes=1, loop=0, loud=None, range=64, subtitle=True, quality=4, volume=1.0)
+    ALL[f"stone_{number_ + 1}"] = dict(make=(lambda p: lambda rng, i: stone(rng, p))(pitch_), peak=.6, takes=1, loop=0, loud=None, range=64, subtitle=True, quality=4, wide=False)
 
 
 @sound("stone_wrong", .6, range_=48, subtitle=True)
@@ -1374,6 +1398,43 @@ def game_bad(rng, i):
 @sound("game_done", .42)
 def game_done(rng, i):
     return notes_((("celesta", 0, 69, .7), ("celesta", .1, 74, .7), ("celesta", .2, 78, .7), ("celesta", .3, 81, .8), ("handpan", .3, 62, .6), ("handpan", .3, 69, .5)), 2.2, "hall", .4)
+
+
+@sound("race_count", .4)
+def race_count(rng, i):
+    return notes_((("handpan", 0, 57, .8), ("block", 0, 62, .5), ("doum", 0, 40, .4)), .9)
+
+
+@sound("race_go", .5)
+def race_go(rng, i):
+    return notes_((("handpan", 0, 69, .8), ("handpan", 0, 76, .7), ("glock", 0, 88, .3), ("block", 0, 74, .5), ("crash", 0, 60, .25)), 1.8, "hall", .3)
+
+
+@sound("race_gate", .34)
+def race_gate(rng, i):
+    return notes_((("celesta", 0, 76, .8), ("celesta", .055, 83, .8), ("glock", .055, 95, .15)), .9)
+
+
+@sound("race_won", .5)
+def race_won(rng, i):
+    return notes_((("dulcimer", 0, 62, .7), ("dulcimer", .13, 66, .7), ("dulcimer", .26, 69, .8), ("dulcimer", .39, 74, 1), ("handpan", .39, 62, .7), ("handpan", .39, 69, .6),
+                   ("jingle", .39, 60, .3), ("clap", .39, 60, .3), ("dulcimer", .65, 71, .7), ("dulcimer", .78, 74, 1), ("dulcimer", .78, 78, .8), ("handpan", .78, 62, .8),
+                   ("jingle", .78, 60, .3), ("clap", .78, 60, .3)), 3.0, "hall", .35)
+
+
+@sound("race_done", .42)
+def race_done(rng, i):
+    return notes_((("dulcimer", 0, 69, .8), ("dulcimer", .16, 66, .7), ("dulcimer", .32, 64, .8), ("handpan", .32, 57, .6)), 2.2, "hall", .35)
+
+
+@sound("speeder_throw", .5, range_=32)
+def speeder_throw(rng, i):
+    """Something heavy leaves a hand at full speed."""
+    s = .7
+    t = axis(s)
+    x = moving(hiss(s, 150, 6000, rng, -3), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / np.interp(a, [0, .12, .5], [350, 1500, 260])) / .9) ** 4)) * arch(t, s, .22)
+    put(x, 0, take("clank", 58, .5, None, 1), .25)
+    return x
 
 
 # --- Fights and machines -----------------------------------------------------------------------------------------------------------------------------
@@ -1608,7 +1669,7 @@ def _voice(rng, base, tract, i):
 for kind_, base_, tract_ in (("low", 105, .95), ("mid", 165, 1.05), ("high", 245, 1.2)):
     for number_ in range(4):
         ALL[f"voice_{kind_}_{number_ + 1}"] = dict(make=(lambda b, tr, k: lambda rng, i: _voice(rng, b, tr, k))(base_, tract_, number_), peak=.22, takes=1, loop=0, loud=None, range=12,
-                                                   subtitle=False, quality=2, volume=1.0)
+                                                   subtitle=False, quality=2, wide=False)
 
 
 @sound("breath", .4, 3, range_=10)
@@ -1630,7 +1691,18 @@ def heartbeat(rng, i):
 def make(name, take_=0):
     """A finished sound: levelled, clean at both ends."""
     it = ALL[name]
-    rng = rng_of("sfx", name, take_)
+
+    if it["wide"]:
+        left, right = finished(name, take_), finished(name, take_, 1)
+        x = np.stack([left * .8 + right * .2, right * .8 + left * .2])
+        return x * db(it["loud"] - lufs(x))
+
+    return finished(name, take_)
+
+
+def finished(name, take_, side=0):
+    it = ALL[name]
+    rng = rng_of("sfx", name, take_, *([side] if side else []))
     x = np.asarray(it["make"](rng, take_), dtype=float)
 
     if it["loop"]:
@@ -1681,7 +1753,7 @@ def entries():
         out["music.voyage_" + name] = {"sounds": [{"name": "sabercraft:music/voyage/" + name, "stream": True}]}
 
     for name, it in ALL.items():
-        entry = {"subtitle": "subtitles.sabercraft.voyage." + name.rstrip("_12345") if name.startswith("stone_") and name != "stone_wrong" else "subtitles.sabercraft.voyage." + name} if it["subtitle"] else {}
+        entry = {"subtitle": "subtitles.sabercraft.voyage." + ("stone" if name[-1].isdigit() else name)} if it["subtitle"] else {}
         entry["sounds"] = []
 
         for file in files(name):
