@@ -239,6 +239,10 @@ public final class FilmPlayer {
 
 	/** The camera now, or null: the game's own. */
 	public static ArrivalFilm.@Nullable Shot camera(float partial) {
+		if (testCamera != null) {
+			return testCamera;
+		}
+
 		Film.Shot shot = shot(partial);
 		Minecraft client = Minecraft.getInstance();
 
@@ -309,7 +313,7 @@ public final class FilmPlayer {
 	/** Whether the player is seen from outside now. */
 	public static boolean outside(float partial) {
 		Film.Shot shot = running ? shot(partial) : null;
-		return shot != null && !shot.eyes && !shot.black;
+		return testCamera != null || shot != null && !shot.eyes && !shot.black;
 	}
 
 	/** Whether the player's own body is left out of the picture. */
@@ -482,6 +486,13 @@ public final class FilmPlayer {
 	}
 
 	// --- For the tests ------------------------------------------------------------------------------------------
+
+	private static ArrivalFilm.@Nullable Shot testCamera;
+
+	/** A camera of its own for a picture (null: none). */
+	public static void cameraForTest(ArrivalFilm.@Nullable Shot shot) {
+		testCamera = shot;
+	}
 
 	public static int ageForTest() {
 		return running ? age : -1;

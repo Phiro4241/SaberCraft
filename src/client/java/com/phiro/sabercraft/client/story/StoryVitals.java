@@ -56,14 +56,14 @@ public final class StoryVitals {
 
 	/** Whether the story's HUD stands in for Minecraft's now (only while a story runs). */
 	public static boolean hidesVanilla() {
-		return StoryClient.active();
+		return StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active();
 	}
 
 	/** Once a tick: what a hit took fades out slowly. */
 	static void tick(Minecraft client) {
 		Player player = client.player;
 
-		if (player == null || !StoryClient.active()) {
+		if (player == null || !hidesVanilla()) {
 			shown = -1.0F;
 			lag = -1.0F;
 			return;

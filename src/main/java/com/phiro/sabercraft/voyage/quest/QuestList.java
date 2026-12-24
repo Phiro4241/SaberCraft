@@ -10,6 +10,7 @@ public final class QuestList {
 	}
 
 	public static List<Quest> all() {
-		return List.of();
+		return List.of(
+				Mission1.quest());
 	}
 }

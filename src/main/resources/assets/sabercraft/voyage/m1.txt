@@ -1,0 +1,129 @@
+# Mission 1. (Phase 34)
+
+$quest.m1 = Kielwasser | Wake
+$quest.m1.about = Ein Lied, das keiner kennt. Ein Ton, den es zweimal gibt. | A song nobody knows. A note that exists twice.
+$goal.m1.crew = Hör dich an Bord um. | Hear what the others have found out.
+$goal.m1.crew.kestrel = Kestrel am Technikplatz | Kestrel at the engineering station
+$goal.m1.crew.mira = Mira im Aufenthaltsraum | Mira in the main hold
+$goal.m1.crew.dax = Dax im Cockpit | Dax in the cockpit
+
+# The dream.
+$m1.dream.1 = Zähl die Lampen. Bei zehn sind wir da. | Count the lamps. At ten we're there.
+$m1.dream.2 = Und wenn ich mich verzähle? | And if I lose count?
+$m1.dream.3 = Dann fangen wir von vorn an. | Then we start again.
+$m1.dream.4 = Nicht umdrehen. Du zuerst. | Don't look back. You first.
+$m1.dream.5 = Acht. Neun. | Eight. Nine.
+$m1.wake.1 = {player}? Falls du wach bist: Ich hab da was. Falls nicht: Ich hab da trotzdem was. | {player}? If you're awake: I've got something. If you're not: I've still got something.
+
+== m1.kestrel
+[m1.kestrel] -> again
+kestrel: Du redest im Schlaf. | You talk in your sleep.
+* Was hab ich gesagt? | What did I say?
+* Und du hörst zu? | And you listen? -> spy
+kestrel: Zahlen. Bis neun. Dann warst du still, als hätte jemand das Licht ausgemacht. | Numbers. Up to nine. Then you went quiet, like somebody turned off the light.
+-> tracker
+@spy
+kestrel: Ich war elf Monate Spionin. Ich höre auch zu, wenn ich nicht will. | I was a spy for eleven months. I listen even when I don't want to.
+kestrel: Du hast gezählt. Bis neun. | You were counting. Up to nine.
+@tracker
+~: Auf dem Tisch liegt der Peilsender aus dem Zerstörer, in dreißig Einzelteilen. Jedes Teil ist beschriftet. | The tracker from the destroyer lies on the desk in thirty pieces. Every piece has a label.
+kestrel: Wir dachten, das Ding sucht Menschen. Tut es nicht. Es sucht einen Ton. | We thought this thing looks for people. It doesn't. It looks for a note.
+* Einen Ton? | A note?
+* Kristalle singen nicht. | Crystals don't sing. -> sing
+kestrel: Hör selbst. Das hier bist du. <<sound voyage.tone_near>> | Listen. This one is you.
+-> second
+@sing
+kestrel: Deiner schon. Das hier bist du. <<sound voyage.tone_near>> | Yours does. This one is you.
+@second
+kestrel: Und das hier ist nicht von dir. <<sound voyage.tone_far>> | And this one isn't.
+~: Derselbe Ton. Tiefer im Raum, älter, wie durch Wasser. | The same note. Further away, older, as if through water.
+* Woher kommt er? | Where does it come from?
+kestrel: Osmara. Ein Planet, dem vor zweiundzwanzig Jahren das Meer abhandengekommen ist. In einer Nacht. | Osmara. A planet that lost its ocean twenty-two years ago. In one night.
+kestrel: Dass man ein Meer verlieren kann, wusste ich auch nicht. | I didn't know you could lose an ocean either.
+* Hört Nachtschatten das auch? | Does Nightshade hear it too?
+kestrel: Nachtschatten ist blind. Aber wer es gebaut hat, hat Ohren. Ich gebe uns ein paar Tage Vorsprung. Höchstens. | Nightshade is blind. But whoever built it has ears. I'd say we're a few days ahead. At best.
+[ch1.trust.hale] kestrel: Und bevor du fragst: Von Hale keine Spur. Falls ich ihn zuerst finde, frage ich nicht dich, was ich mit ihm mache. | And before you ask: no trace of Hale. If I find him first, I won't be asking you what to do with him.
+[!ch1.trust.hale] kestrel: Und bevor du fragst: Von Hale keine Spur. Du hattest recht mit ihm. Ich hätte nur gern unrecht gehabt. | And before you ask: no trace of Hale. You were right about him. I'd just have liked to be wrong.
+kestrel: Rede mit den anderen. Dax fliegt schon hin. Ich hab nicht gefragt. <<set m1.kestrel>> | Talk to the others. Dax is already on the way. I didn't ask.
+-> END
+@again
+kestrel: Osmara. Derselbe Ton. Mehr weiß ich, wenn wir unten sind. | Osmara. The same note. I'll know more once we're down there.
+
+== m1.mira
+[m1.mira] -> again
+mira: Du siehst furchtbar aus. Setz dich. | You look awful. Sit down.
+* Alle sagen heute so nette Dinge. | Everybody's so nice today. -> nice
+* Was sagt die Flotte? | What does the fleet say?
+@fleet
+mira: Drei Tage. So lange dürfen wir uns auf Osmara umsehen. Danach entscheiden andere. | Three days. That's how long we may look around on Osmara. After that, others decide.
+* Worüber entscheiden sie? | Decide what?
+* Drei Tage sind viel für die Flotte. | Three days is a lot, for the fleet. -> much
+~: Sie räumt drei Datenchips in eine gerade Reihe. Sie lagen schon gerade. | She arranges three data chips in a straight row. They were straight before.
+mira: Über das Übliche. | The usual.
+-> close
+@nice
+mira: Ich bin nett. Wäre ich ehrlich, hättest du jetzt einen Spiegel. | I am being nice. If I were being honest, I'd have handed you a mirror.
+-> fleet
+@much
+mira: Ja. Das habe ich auch gedacht. | Yes. I thought so too.
+~: Sie sagt es zu den Datenchips. | She says it to the data chips.
+@close
+mira: Wir gehen hin, wir finden die Quelle, wir gehen wieder. Keine Helden. Von denen habe ich genug Briefe geschrieben. <<set m1.mira>> | We go there, we find the source, we leave. No heroes. I've written enough letters about those.
+-> END
+@again
+mira: Iss etwas, bevor wir landen. Das ist kein Rat. | Eat something before we land. That's not advice.
+
+== m1.dax
+[m1.dax] -> again
+dax: Ah, das Wunderkind. Nicht anfassen. Auch nicht das. Vor allem nicht das. | Ah, the prodigy. Don't touch anything. Not that either. Especially not that.
+* Was macht das? | What does it do?
+* Kennst du Osmara? | Do you know Osmara? -> osmara
+dax: Weiß ich nicht. Deshalb ja. | No idea. That's the point.
+@osmara
+dax: Osmara. Ich war mal da. Salz im Essen, Salz im Bett, Salz im Triebwerk. Und abends kommt der Nebel und alle tun so, als wäre das normal. | Osmara. I've been there. Salt in the food, salt in the bed, salt in the engines. And at night the fog comes in and everyone acts like that's normal.
+* Und warum bist du nicht geblieben? | And why didn't you stay?
+* Wem schuldest du Geld? | Who do you owe money? -> money
+dax: Ich bleibe nirgends. Ist besser für alle. | I don't stay anywhere. It's better for everyone.
+-> rorrak
+@money
+dax: Das ist eine sehr verletzende Frage. | That is a very hurtful question.
+dax: Dem Wirt. Vierhundert. Und eine Entschuldigung, die kostet mehr. | The innkeeper. Four hundred. And an apology, which is worth more.
+@rorrak
+rorrak: Hrrraugh. Wruff. | Hrrraugh. Wruff.
+dax: Er sagt, er freut sich auf das Meer. Ich hab's ihm noch nicht gesagt. <<set m1.dax>> | He says he's looking forward to the ocean. I haven't told him yet.
+-> END
+@again
+dax: Vier Minuten. Schnall dich an. Oder halt dich an was fest, das nicht ich bin. | Four minutes. Strap in. Or hold on to something that isn't me.
+
+== m1.tamsin
+[m1.tamsin] -> again
+tamsin: Hab dir die gute Koje überlassen. Die, in der es nur von einer Seite zieht. | Left you the good bunk. The one that's only draughty on one side.
+* Wie geht es dir? | How are you?
+* Du hättest zur Flotte gekonnt. | You could have gone to the fleet. -> fleet
+tamsin: Ich wache auf und suche die Zellentür. Dann finde ich keine. Schöner Moment. Jeden Morgen. | I wake up and look for the cell door. Then I don't find one. Lovely moment. Every morning.
+-> close
+@fleet
+tamsin: Ja. Da wäre ich eine Nummer auf der Liste gewesen. Hier bin ich die, die den Kaffee versteckt. | Yes. I'd have been a number on a list there. Here I'm the one who hides the coffee.
+@close
+tamsin: Du hast die Tür aufgemacht, {player}. Du hättest auch weitergehen können. Ich vergesse so was nicht. Weder das eine noch das andere. <<set m1.tamsin>> | You opened that door, {player}. You could have walked on. I don't forget things like that. Neither one nor the other.
+-> END
+@again
+tamsin: Der Kaffee ist hinter dem Verbandskasten. Du weißt es nicht von mir. | The coffee's behind the medkit. You didn't hear it from me.
+
+== m1.rorrak
+~: Rorrak hält eine Leitung in jeder Hand und eine dritte zwischen den Zähnen. | Rorrak has a cable in each hand and a third between his teeth.
+rorrak: Mrrf. | Mrrf.
+* Kann ich helfen? | Can I help?
+* Ich geh dann mal. | I'll just go.
+~: Er sieht dich an, dann die Leitung, dann wieder dich. Es ist ein freundliches Nein. | He looks at you, then at the cable, then at you again. It's a friendly no.
+
+== m1.r2v7
+r2v7: Bwiip. Diiuu ... diiuu. | Bweep. Deeoo ... deeoo.
+~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | It plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
+* Woher hast du das? | Where did you get that?
+* Hör auf. Bitte. | Stop it. Please. -> stop
+r2v7: Bwuup. | Bwoop.
+~: Sein Auge dreht sich zu dir. Von dir, heißt das. | Its eye turns to you. From you, that means.
+-> END
+@stop
+~: Er hört auf. In deinem Kopf geht es weiter. | It stops. In your head it goes on.

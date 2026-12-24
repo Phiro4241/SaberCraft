@@ -1,0 +1,24 @@
+# Who is who: the names over conversations. (Phase 34)
+
+$who.kestrel = Kestrel | Kestrel
+$who.mira = Mira Sen | Mira Sen
+$who.dax = Dax Orren | Dax Orren
+$who.rorrak = Rorrak | Rorrak
+$who.tamsin = Tamsin Rhee | Tamsin Rhee
+$who.hale = Corvan Hale | Corvan Hale
+$who.r2v7 = R2-V7 | R2-V7
+$who.m31 = M-31 | M-31
+$who.voice = Eine Stimme | A voice
+
+# The words of the screen.
+$use.talk = Sprechen | Talk
+$gain.credits = Credits | credits
+$gain.resonance = Resonanz | resonance
+$toast.place = Entdeckt | Discovered
+$toast.person = Kennengelernt | Met
+$toast.side = Neue Aufgabe | New task
+$toast.side.done = Aufgabe erledigt | Task done
+$toast.main.done = Mission abgeschlossen | Mission complete
+$toast.note = Neu im Journal | New in the journal
+$toast.item = Gefunden | Found
+$fail.down = Noch nicht. | Not yet.

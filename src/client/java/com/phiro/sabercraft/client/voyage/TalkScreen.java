@@ -119,6 +119,30 @@ public final class TalkScreen extends Screen {
 		return "RADIO".equals(this.voice);
 	}
 
+	/** Whether this screen put the HUD away (the bar, the hand, the crosshair). */
+	private static boolean hid;
+
+	@Override
+	protected void init() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (!client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+			hid = true;
+		}
+	}
+
+	@Override
+	public void removed() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (hid && client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+		}
+
+		hid = false;
+	}
+
 	// --- Every tick ------------------------------------------------------------------------------------------
 
 	@Override

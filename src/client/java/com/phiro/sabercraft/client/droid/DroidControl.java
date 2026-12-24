@@ -106,6 +106,17 @@ public final class DroidControl {
 		long now = Util.getMillis();
 		Entity droid = target;
 
+		// Phase 34: in the second chapter its own droids answer the key.
+		if ("ability".equals(action) && com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
+			if (now - lastSent >= DEBOUNCE_MILLIS) {
+				lastSent = now;
+				sent++;
+				com.phiro.sabercraft.client.voyage.VoyageClient.send("droid", "");
+			}
+
+			return true;
+		}
+
 		// Phase 19: in the story the ability key needs no look at a droid: the one that fits does it.
 		if (droid == null && "ability".equals(action) && com.phiro.sabercraft.client.story.StoryClient.active()) {
 			int id = storyDroid(player);

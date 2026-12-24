@@ -1237,6 +1237,7 @@ public final class VoyageSession {
 
 		this.showWorld();
 		this.tp(back == null ? this.safe() : back);
+		Kit.fit(this);
 
 		for (Feature feature : Features.all()) {
 			feature.begin(this);

@@ -1,0 +1,14 @@
+# The first mission.
+enter m1.wake ch1.opt.prisoner
+wait 80; shot m1_dream
+watch 60
+until at:m1.crew 10
+wait 20; shot m1_quarters
+tp falcon:hold; look @kestrel; wait 5; shot m1_hold
+talk kestrel; wait 30; shot m1_kestrel
+answer 2
+through
+expect m1.kestrel
+talk mira; through
+talk dax; through 2 2
+wait 10

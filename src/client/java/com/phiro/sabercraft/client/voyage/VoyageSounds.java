@@ -34,6 +34,17 @@ public final class VoyageSounds {
 		return film != null ? film : piece;
 	}
 
+	/** The piece to be played now, or null: silence. */
+	public static @Nullable String wanted() {
+		String piece = piece();
+		return piece.isEmpty() || piece.equals("none") ? null : piece;
+	}
+
+	/** The mood of it, for how fast it changes (see {@code StoryMusic}). */
+	public static String mood() {
+		return FilmPlayer.running() ? "film" : "story";
+	}
+
 	/** Plays a sound of the mod: everywhere, or at a place (world). */
 	public static void play(String id, float volume, float pitch, @Nullable Vec3 at) {
 		Minecraft client = Minecraft.getInstance();

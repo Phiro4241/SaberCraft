@@ -11,6 +11,7 @@ public final class FilmList {
 	}
 
 	public static List<Supplier<List<Film>>> all() {
-		return List.of();
+		return List.of(
+				Mission1::films);
 	}
 }

@@ -261,7 +261,7 @@ final class StoryModels {
 	}
 
 	/** The faces of the story's own people; everyone else looks like the crew. */
-	private static CrewModels.Look look(String speaker, Crew crew, int seed) {
+	static CrewModels.Look look(String speaker, Crew crew, int seed) {
 		if (Crew.TROOPER.equals(crew.kind())) {
 			return CrewModels.look(crew, seed);
 		}
@@ -695,8 +695,14 @@ final class StoryModels {
 
 	/** M-31: a mouse droid, tipped over in a tangle of cable, its eye blinking for help. */
 	private static void mouse(MeshBuilder b, StoryClient.Pose pose, float t) {
-		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 		b.push().translate(pose.x(), pose.y(), pose.z()).rotateY(-pose.yaw()).rotateZ(16.0F);
+		mouse(b);
+		b.pop();
+	}
+
+	/** Phase 34: M-31 where the pen stands (also for the second chapter). */
+	static void mouse(MeshBuilder b) {
+		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 		b.fit(InteriorAtlas.IMP_BLACK);
 		b.box(-0.15F, 0.06F, -0.26F, 0.15F, 0.27F, 0.24F);
 		b.tile(InteriorAtlas.IMP_METAL, 1.0F);
@@ -712,13 +718,18 @@ final class StoryModels {
 		b.layer(Layer.GLOW).fullBright().anim(InteriorScene.ANIM_BLINK).colour(0xFFFF3A2A).fit(InteriorAtlas.IMP_CEILING_LIGHT_GLOW);
 		b.box(-0.03F, 0.14F, 0.27F, 0.03F, 0.19F, 0.275F, MeshBuilder.SOUTH);
 		b.layer(Layer.SOLID).worldLight().white().anim(0);
-		b.pop();
 	}
 
 	/** R2-V7: an astromech clamped to the wall by a restraining bolt, its lights flickering. */
 	private static void astromech(MeshBuilder b, StoryClient.Pose pose, float t) {
-		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 		b.push().translate(pose.x(), pose.y(), pose.z()).rotateY(-pose.yaw());
+		astromech(b);
+		b.pop();
+	}
+
+	/** Phase 34: R2-V7 where the pen stands (also for the second chapter). */
+	static void astromech(MeshBuilder b) {
+		b.layer(Layer.SOLID).worldLight().white().anim(0).twoSided(false);
 		// The legs at the sides, the middle foot.
 		b.tile(InteriorAtlas.IMP_METAL_LIGHT, 1.0F);
 
@@ -747,6 +758,5 @@ final class StoryModels {
 		b.anim(InteriorScene.ANIM_BLINK).colour(0xFFFF4030);
 		b.box(0.1F, 0.76F, 0.2F, 0.13F, 0.79F, 0.205F, MeshBuilder.SOUTH);
 		b.layer(Layer.SOLID).worldLight().white().anim(0);
-		b.pop();
 	}
 }

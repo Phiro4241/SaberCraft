@@ -285,12 +285,14 @@ public final class Script {
 				return;
 			}
 
+			// (The commands may stand at the end or before the English.)
 			List<Command> commands = List.of();
-			int open = line.lastIndexOf("<<");
+			int open = line.indexOf("<<");
 
 			if (open >= 0) {
+				int shut = line.indexOf(">>", open);
 				commands = commands(line.substring(open));
-				line = line.substring(0, open).strip();
+				line = (line.substring(0, open) + line.substring(shut + 2)).strip();
 			}
 
 			String speaker = "";
@@ -334,11 +336,12 @@ public final class Script {
 			}
 
 			List<Command> commands = List.of();
-			int open = line.lastIndexOf("<<");
+			int open = line.indexOf("<<");
 
 			if (open >= 0) {
+				int shut = line.indexOf(">>", open);
 				commands = commands(line.substring(open));
-				line = line.substring(0, open).strip();
+				line = (line.substring(0, open) + line.substring(shut + 2)).strip();
 			}
 
 			String target = null;

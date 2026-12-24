@@ -69,7 +69,8 @@ public final class StoryMusic {
 
 	/** Whether the story's music plays now (the other music holds back then). Called every tick by {@link SaberMusic}. */
 	static boolean tick(Minecraft client, float crossfade) {
-		boolean wanted = ImmersionConfig.get().music && client.level != null && client.player != null && StoryClient.active();
+		boolean wanted = ImmersionConfig.get().music && client.level != null && client.player != null
+				&& (StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active());
 
 		if (!wanted) {
 			if (owns) {
@@ -138,6 +139,12 @@ public final class StoryMusic {
 	 * own (the duel, the escape); over a calm one the mood of the danger.
 	 */
 	private static @Nullable String wantedPiece() {
+		// Phase 34: the second chapter chooses for itself.
+		if (com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
+			mood = com.phiro.sabercraft.client.voyage.VoyageSounds.mood();
+			return com.phiro.sabercraft.client.voyage.VoyageSounds.wanted();
+		}
+
 		// Phase 20: a film has its own music.
 		// (Phase 24: a short scene without music of its own keeps the piece playing.)
 		String film = com.phiro.sabercraft.client.story.StoryCinema.active() ? com.phiro.sabercraft.client.story.StoryCinema.music() : null;

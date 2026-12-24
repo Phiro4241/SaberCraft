@@ -126,6 +126,8 @@ public final class Quest {
 		boolean still;
 		float tide = Float.NaN;
 		float weather = Float.NaN;
+		/** One is put back in it with the saber in hand (else with empty hands). */
+		boolean armed;
 		/** The piece of music (null: as the place has it). */
 		@Nullable String music;
 		/** Whether one may travel from place to place, and whether the residents live their day. */
@@ -253,6 +255,12 @@ public final class Quest {
 
 		public Stage music(String piece) {
 			this.music = piece;
+			return this;
+		}
+
+		/** A fight: whoever is put back in it has the saber in hand. */
+		public Stage armed() {
+			this.armed = true;
 			return this;
 		}
 

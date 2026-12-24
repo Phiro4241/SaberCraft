@@ -1,0 +1,85 @@
+package com.phiro.sabercraft.gametest;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.CameraType;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.planet.OsmaraMap;
+
+/**
+ * Phase 34: plays the scripts under {@code assets/sabercraft-gametest/play} (see {@link VoyagePlay}).
+ * {@code VOYAGE_PLAY} plays others instead: names of them, a file, or the commands themselves.
+ */
+public class VoyageGameTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		int distance = Integer.parseInt(System.getenv().getOrDefault("PLANET_DISTANCE", "10"));
+		context.runOnClient(client -> {
+			client.options.renderDistance().set(distance);
+			client.options.setCameraType(CameraType.FIRST_PERSON);
+			client.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
+		});
+		OsmaraMap.get().buildAll();
+
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			VoyagePlay play = new VoyagePlay(context, world);
+			List<String> failures = new ArrayList<>();
+
+			for (String[] script : scripts()) {
+				try {
+					play.play(script[0], script[1]);
+					SaberCraft.LOGGER.info("PLAY {} done", script[0]);
+				} catch (AssertionError error) {
+					SaberCraft.LOGGER.error("PLAY {} failed", script[0], error);
+					failures.add(error.getMessage());
+				}
+			}
+
+			world.getServer().runOnServer(server -> com.phiro.sabercraft.voyage.Voyage.leave(server.getPlayerList().getPlayers().getFirst()));
+			context.waitTicks(20);
+
+			if (!failures.isEmpty()) {
+				throw new AssertionError(String.join("\n", failures));
+			}
+		}
+	}
+
+	private static List<String[]> scripts() {
+		String wanted = System.getenv().getOrDefault("VOYAGE_PLAY", "");
+		List<String[]> scripts = new ArrayList<>();
+		Path folder = FabricLoader.getInstance().getModContainer("sabercraft-gametest").orElseThrow().findPath("assets/sabercraft-gametest/play").orElse(null);
+
+		try {
+			if (wanted.isEmpty()) {
+				try (Stream<Path> files = Files.list(folder)) {
+					for (Path file : files.sorted().toList()) {
+						scripts.add(new String[] {file.getFileName().toString().replace(".play", ""), Files.readString(file, StandardCharsets.UTF_8)});
+					}
+				}
+			} else if (wanted.contains(" ") || wanted.contains("\n")) {
+				scripts.add(new String[] {"inline", wanted});
+			} else {
+				for (String name : wanted.split(",")) {
+					Path file = name.contains("/") ? Path.of(name) : folder.resolve(name + ".play");
+					scripts.add(new String[] {file.getFileName().toString().replace(".play", ""), Files.readString(file, StandardCharsets.UTF_8)});
+				}
+			}
+		} catch (IOException error) {
+			throw new AssertionError("no such play: " + wanted, error);
+		}
+
+		return scripts;
+	}
+}

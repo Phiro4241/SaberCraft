@@ -127,7 +127,7 @@ public abstract class SaberMenuScreen extends Screen {
 	 * not (the server refuses them too).
 	 */
 	public static boolean lockedInStory(Tab tab) {
-		return com.phiro.sabercraft.client.story.StoryClient.active() && tab != Tab.STORY && tab != Tab.MUSIC && tab != Tab.SOUND && tab != Tab.GRAPHICS;
+		return (com.phiro.sabercraft.client.story.StoryClient.active() || com.phiro.sabercraft.client.voyage.VoyageClient.active()) && tab != Tab.STORY && tab != Tab.MUSIC && tab != Tab.SOUND && tab != Tab.GRAPHICS;
 	}
 
 	/** The area to start with: the saber when one is held, the character otherwise. */

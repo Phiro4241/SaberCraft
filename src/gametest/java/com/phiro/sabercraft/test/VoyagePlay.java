@@ -1,0 +1,495 @@
+package com.phiro.sabercraft.gametest;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.MouseButtonInfo;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.interior.ArrivalFilm;
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.FilmPlayer;
+import com.phiro.sabercraft.client.voyage.TalkScreen;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.voyage.Cond;
+import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Quests;
+import com.phiro.sabercraft.voyage.Script;
+import com.phiro.sabercraft.voyage.Voyage;
+import com.phiro.sabercraft.voyage.VoyageProgress;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/**
+ * Phase 34: plays the second chapter from a list of simple commands (one a line, or parted by
+ * {@code ;}), as the tests and whoever builds it need it. {@code #} begins a comment.
+ *
+ * <pre>
+ * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
+ * enter - [flags]                      into the chapter without a quest (free play), at the last place
+ * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
+ * at 300 86 250 [yaw pitch]            the player to a point of the map
+ * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
+ * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
+ * shot name                            a picture (screenshots/name.png)
+ * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
+ * expect cond                          fails if it does not hold
+ * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
+ * film id / watch / skip               a film from the beginning; waits for its end; the skip key
+ * run set x; give 20                   commands of the script
+ * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
+ * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
+ * </pre>
+ */
+public final class VoyagePlay {
+	private final ClientGameTestContext context;
+	private final TestSingleplayerContext world;
+	private final List<String> problems = new ArrayList<>();
+	private static ArrivalFilm.@Nullable Shot camera;
+
+	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
+		this.context = context;
+		this.world = world;
+	}
+
+	/** Plays it all. What fails is thrown at the end of the first failing command. */
+	public void play(String name, String script) {
+		int number = 0;
+
+		for (String line : script.replace(';' + "\n", "\n").split("\n")) {
+			number++;
+			String text = line.strip();
+
+			if (text.isEmpty() || text.startsWith("#")) {
+				continue;
+			}
+
+			for (String part : text.startsWith("run ") ? new String[] {text} : text.split(";")) {
+				String command = part.strip();
+
+				if (command.isEmpty()) {
+					continue;
+				}
+
+				SaberCraft.LOGGER.info("PLAY {}:{} {}", name, number, command);
+
+				try {
+					this.command(command);
+				} catch (RuntimeException | AssertionError error) {
+					this.context.takeScreenshot("failed_" + name + "_" + number);
+					throw new AssertionError(name + ", line " + number + " (" + command + "): " + error.getMessage() + "\n" + this.describe(), error);
+				}
+			}
+		}
+	}
+
+	private static double number(String[] words, int index, double other) {
+		return index < words.length ? Double.parseDouble(words[index]) : other;
+	}
+
+	private void command(String command) {
+		String[] words = command.split("\\s+");
+		String first = words.length > 1 ? words[1] : "";
+
+		switch (words[0]) {
+			case "enter" -> this.enter(first, words.length > 2 ? words[2] : "");
+			case "tp" -> {
+				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
+				this.loaded();
+			}
+			case "at" -> {
+				this.server(s -> s.tp(Where.map(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0), (float) number(words, 4, 0))));
+				this.context.runOnClient(client -> client.player.setXRot((float) number(words, 5, 0)));
+				this.loaded();
+			}
+			case "look" -> this.look(words);
+			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
+			case "cam" -> this.camera(words);
+			case "shot" -> {
+				this.context.waitTicks(1);
+				this.context.takeScreenshot(first);
+			}
+			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
+			case "until" -> {
+				int most = (int) (number(words, words.length - 1, Double.NaN) * 20.0);
+				String cond = command.substring(6, command.length() - words[words.length - 1].length()).strip();
+				this.until(cond, most);
+			}
+			case "expect" -> {
+				String cond = command.substring(7);
+
+				if (!this.test(cond)) {
+					throw new AssertionError("does not hold: " + cond);
+				}
+			}
+			case "talk" -> {
+				this.context.runOnClient(client -> VoyageClient.send("talk", first));
+				this.context.waitTicks(4);
+			}
+			case "use" -> {
+				this.context.runOnClient(client -> VoyageClient.send("use", first));
+				this.context.waitTicks(4);
+			}
+			case "answer" -> {
+				int answer = (int) number(words, 1, 1) - 1;
+				this.say(answer);
+			}
+			case "next" -> this.say(-1);
+			case "through" -> this.through(words);
+			case "film" -> {
+				this.server(s -> s.film(first, null));
+				this.context.waitTicks(3);
+			}
+			case "watch" -> this.watch((int) (number(words, 1, 180.0) * 20.0));
+			case "skip" -> this.skip();
+			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
+			case "hour" -> this.server(s -> s.hour(Double.parseDouble(first)));
+			case "tide" -> this.server(s -> {
+				s.tideHold(Float.parseFloat(first));
+				s.tideNow();
+			});
+			case "weather" -> this.server(s -> s.weather(Float.parseFloat(first)));
+			case "key" -> {
+				int key = key(first);
+				this.context.getInput().holdKeyFor(key, (int) number(words, 2, 2));
+			}
+			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+			case "hud" -> this.context.runOnClient(client -> {
+				if (client.gui.hud.isHidden() == first.equals("on")) {
+					client.gui.hud.toggle();
+				}
+			});
+			case "stage" -> this.server(s -> {
+				int dot = first.indexOf('.');
+				s.go(first.substring(0, dot), first.substring(dot + 1));
+			});
+			case "die" -> {
+				this.server(s -> s.fail("fail.down"));
+				this.context.waitTicks(60);
+			}
+			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
+			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
+			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
+			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
+			default -> throw new IllegalArgumentException("no such command");
+		}
+	}
+
+	private static int key(String name) {
+		return switch (name) {
+			case "space" -> GLFW.GLFW_KEY_SPACE;
+			case "esc" -> GLFW.GLFW_KEY_ESCAPE;
+			case "enter" -> GLFW.GLFW_KEY_ENTER;
+			case "shift" -> GLFW.GLFW_KEY_LEFT_SHIFT;
+			case "ctrl" -> GLFW.GLFW_KEY_LEFT_CONTROL;
+			case "tab" -> GLFW.GLFW_KEY_TAB;
+			case "up" -> GLFW.GLFW_KEY_UP;
+			case "down" -> GLFW.GLFW_KEY_DOWN;
+			default -> name.toUpperCase(Locale.ROOT).charAt(0);
+		};
+	}
+
+	// --- Into the chapter ----------------------------------------------------------------------------------
+
+	private void enter(String stage, String extra) {
+		this.world.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			VoyageProgress progress = new VoyageProgress();
+			progress.started = true;
+
+			for (String flag : extra.split(",")) {
+				int is = flag.indexOf('=');
+
+				if (is > 0) {
+					progress.counts.put(flag.substring(0, is), Integer.parseInt(flag.substring(is + 1)));
+				} else if (!flag.isBlank()) {
+					progress.flags.add(flag);
+				}
+			}
+
+			int dot = stage.indexOf('.');
+			Quest quest = dot < 0 ? null : Quests.get(stage.substring(0, dot));
+
+			for (Quest before : Quests.main()) {
+				if (quest == null || quest.main() && before.number < quest.number) {
+					progress.quests.put(before.id, "done");
+				}
+			}
+
+			if (quest != null) {
+				if (quest.get(stage.substring(dot + 1)) == null) {
+					throw new IllegalArgumentException("no stage " + stage);
+				}
+
+				progress.quests.put(quest.id, stage.substring(dot + 1));
+				progress.tracked = quest.id;
+				progress.latest = quest.id;
+			}
+
+			Voyage.enterForTest(player, progress);
+		});
+		this.context.waitTicks(10);
+		this.loaded();
+	}
+
+	/** Waits until the world round the player is there and drawn. */
+	private void loaded() {
+		this.context.waitTicks(4);
+
+		for (int i = 0; i < 80; i++) {
+			this.context.waitTicks(3);
+			boolean there = this.context.computeOnClient(client -> {
+				int cx = client.player.chunkPosition().x();
+				int cz = client.player.chunkPosition().z();
+				int d = Math.min(5, client.options.getEffectiveRenderDistance() - 1);
+
+				for (int x = -d; x <= d; x++) {
+					for (int z = -d; z <= d; z++) {
+						if (client.level.getChunk(cx + x, cz + z, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false) == null) {
+							return false;
+						}
+					}
+				}
+
+				return client.levelRenderer.hasRenderedAllSections();
+			});
+
+			if (there) {
+				return;
+			}
+		}
+	}
+
+	// --- The player ------------------------------------------------------------------------------------------
+
+	private void look(String[] words) {
+		String at = words[1];
+
+		if (at.matches("-?[0-9.]+")) {
+			float yaw = (float) number(words, 1, 0);
+			float pitch = (float) number(words, 2, 0);
+			this.context.runOnClient(client -> {
+				client.player.setYRot(yaw);
+				client.player.setXRot(pitch);
+			});
+		} else {
+			Vec3 point = this.point(at);
+			this.context.runOnClient(client -> face(client, point));
+		}
+
+		this.context.waitTicks(2);
+	}
+
+	/** An actor's chest or a mark, in the world. */
+	private Vec3 point(String at) {
+		return this.compute(s -> {
+			if (at.startsWith("@")) {
+				var actor = s.actor(at.substring(1));
+
+				if (actor == null) {
+					throw new IllegalArgumentException("nobody named " + at);
+				}
+
+				return s.world(actor.pos().add(0.0, actor.height * actor.scale * 0.7, 0.0));
+			}
+
+			return s.world(Where.of(at).at().add(0.0, 1.2, 0.0));
+		});
+	}
+
+	private static void face(Minecraft client, Vec3 point) {
+		Vec3 way = point.subtract(client.player.getEyePosition());
+		client.player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
+		client.player.setXRot((float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
+	}
+
+	private void go(Where to, double seconds) {
+		Vec3 goal = this.compute(s -> s.world(to.at()));
+		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
+
+		try {
+			for (int i = 0; i < seconds * 20.0; i++) {
+				double left = this.context.computeOnClient(client -> {
+					if (client.gui.screen() != null) {
+						return -1.0;
+					}
+
+					Vec3 way = goal.subtract(client.player.position());
+					client.player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
+					client.player.setXRot(5.0F);
+					return way.horizontalDistance();
+				});
+
+				if (left < 0.8) {
+					return;
+				}
+
+				this.context.waitTick();
+			}
+		} finally {
+			this.context.getInput().releaseKey(GLFW.GLFW_KEY_W);
+		}
+
+		throw new AssertionError("did not get to " + to.at());
+	}
+
+	private void camera(String[] words) {
+		if (words[1].equals("off")) {
+			this.context.runOnClient(client -> FilmPlayer.cameraForTest(null));
+			return;
+		}
+
+		ArrivalFilm.Shot shot;
+
+		if (words[1].matches("-?[0-9.]+")) {
+			Vec3 at = this.compute(s -> s.world(new Vec3(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0))));
+			shot = new ArrivalFilm.Shot(at, (float) number(words, 4, 0), (float) number(words, 5, 0));
+		} else {
+			Vec3 at = this.point(words[1]);
+			float yaw = this.compute(s -> words[1].startsWith("@") ? s.actor(words[1].substring(1)).yaw : Where.of(words[1]).yaw());
+			Vec3 from = new Where("", at, yaw).step(number(words, 2, 0), number(words, 3, 0.4), number(words, 4, 3.0)).at();
+			Vec3 way = at.subtract(from);
+			shot = new ArrivalFilm.Shot(from, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
+		}
+
+		this.context.runOnClient(client -> FilmPlayer.cameraForTest(shot));
+		this.context.waitTicks(3);
+	}
+
+	// --- Conversations and films -------------------------------------------------------------------------------
+
+	private void say(int answer) {
+		int before = TalkScreen.linesForTest();
+		this.context.runOnClient(client -> {
+			if (!(client.gui.screen() instanceof TalkScreen talk)) {
+				throw new AssertionError("nobody speaks");
+			}
+
+			talk.goForTest(answer);
+		});
+
+		for (int i = 0; i < 40; i++) {
+			this.context.waitTick();
+
+			if (TalkScreen.linesForTest() != before || !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				return;
+			}
+		}
+
+		throw new AssertionError("the conversation stands still");
+	}
+
+	private void through(String[] words) {
+		int turn = 1;
+
+		for (int i = 0; i < 200; i++) {
+			int answers = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.answersForTest() : -1);
+
+			if (answers < 0) {
+				return;
+			}
+
+			if (answers == 0) {
+				this.say(-1);
+			} else {
+				int pick = (int) number(words, turn, 1);
+				turn++;
+				this.say(Math.clamp(pick, 1, answers) - 1);
+			}
+		}
+
+		throw new AssertionError("the conversation does not end");
+	}
+
+	private void watch(int most) {
+		for (int i = 0; i < most; i++) {
+			if (!this.context.computeOnClient(client -> FilmPlayer.running())) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError("the film does not end");
+	}
+
+	private void skip() {
+		for (int i = 0; i < 400 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
+			if (this.context.computeOnClient(client -> FilmPlayer.ageForTest()) > 22) {
+				this.context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
+			}
+
+			this.context.waitTick();
+		}
+
+		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
+			throw new AssertionError("the film cannot be skipped");
+		}
+	}
+
+	// --- The session ---------------------------------------------------------------------------------------------
+
+	private interface Act {
+		void on(VoyageSession session);
+	}
+
+	private interface Ask<T> {
+		T of(VoyageSession session);
+	}
+
+	private void server(Act act) {
+		this.world.getServer().runOnServer(server -> act.on(session(server)));
+		this.context.waitTicks(1);
+	}
+
+	private <T> T compute(Ask<T> ask) {
+		return this.world.getServer().computeOnServer(server -> ask.of(session(server)));
+	}
+
+	private static VoyageSession session(net.minecraft.server.MinecraftServer server) {
+		VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+		if (session == null) {
+			throw new AssertionError("the player is not in the chapter");
+		}
+
+		return session;
+	}
+
+	private boolean test(String cond) {
+		return this.compute(s -> Cond.of(cond).test(s));
+	}
+
+	private void until(String cond, int most) {
+		for (int i = 0; i < most; i += 2) {
+			if (this.test(cond)) {
+				return;
+			}
+
+			this.context.waitTicks(2);
+		}
+
+		throw new AssertionError("not within " + most + " ticks: " + cond);
+	}
+
+	private String describe() {
+		return this.world.getServer().computeOnServer(server -> {
+			VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
+					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.key).toList());
+		});
+	}
+}
