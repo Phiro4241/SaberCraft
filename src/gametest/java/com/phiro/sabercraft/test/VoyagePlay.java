@@ -51,6 +51,7 @@ import com.phiro.sabercraft.voyage.Where;
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
+ * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
  * </pre>
  */
 public final class VoyagePlay {
@@ -183,6 +184,10 @@ public final class VoyagePlay {
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
+			case "sound" -> this.context.runOnClient(client -> SaberCraft.LOGGER.info("PLAY sound: music {}, engine {} ({} audible), around: {}", com.phiro.sabercraft.client.voyage.VoyageMusic.describe(),
+					com.phiro.sabercraft.client.music.StoryMusic.playing(), com.phiro.sabercraft.client.music.StoryMusic.audibleForTest(),
+					com.phiro.sabercraft.client.voyage.VoyageAmbience.describe()));
+			case "threat" -> this.server(s -> s.threat((int) number(words, 1, 100.0)));
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");
 		}

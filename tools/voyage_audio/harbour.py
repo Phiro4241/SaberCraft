@@ -199,10 +199,10 @@ def aboard():
     lead.play("clarinet", CREW + " C4:.5 F4 G4 A4:1.5 C5:.5 D5 | E5:1.5 D5:.5 C5:1 G4 | A4:.5 C5 A4 G4:1.5 F4:.5 D4 | E4:2 F4:2' |", 8, .5)
     piano = p.bus("piano", -1, "hold", .35, pan=.2)
     piano.play("piano", LULLABY, 16, .52, arc=.16)
-    piano.play("piano", "r:2 F3+C4:2 | r:2 E3+C4 | r D3+A3 | r D3+Bb3 | r:2 F3+C4:2 | r:2 G3+C4 | r Bb2+F3 | r C3+G3 |", 0, .34)
+    piano.play("piano", "r:2 F3+C4:2 | r:2 E3+C4 | r D3+Bb3 | r E3+C4 | r:2 F3+C4:2 | r:2 G3+C4 | r Bb2+F3 | r C3+G3 |", 0, .34)
     piano.play("piano", "r:3 A5:.5 C6 | r:4 | r:3 G5:.5 A5 | r:4 | r:2 C6:.5 A5 G5 F5 | r:4 | r:4 | r:4 |", 20, .36)
     bow = p.bus("cello", -2, "hall", .4, pan=-.1)
-    bow.play("cello", "A3:3 D4:1 | E4:2 C4 | C4:3 F4:1 | D4:4' | Bb3:2 D4 | C4:2 F4 | D4:1.5 E4:.5 F4:1 D4 | E4:4' |", 24, .6)
+    bow.play("cello", "A3:3 D4:1 | E4:2 C4 | C4:3 F4:1 | D4:4' | Bb3:2 D4 | C4:2 F4 | D4:1.5 E4:.5 F4:1 D4 | F4:2 E4:2' |", 24, .6)
     bow.play("cello", "F3:4 | E3:4' | r:4 | D3:4' |", 16, .4)
     bass = p.bus("bass", -6, "hold", .08, lp=1500)
     bass.bass("upright", whole, "R:2 (5:1 (a:1", vel=.6, low=33)
@@ -218,7 +218,7 @@ def quay():
     """Somebody waited here. The song a line at a time, and long nothing between; the last note is never the right one."""
     p = Piece("quay", 57, 4, 24, loudness=-20, human=.02, tempo=[(0, 1), (3, .95), (4, 1.02), (9, .95), (10, 1), (18, 1.04), (22, .93), (24, 1)],
               contour=[(0, -2), (6, -1), (14, 1), (18, 1), (22, -1), (24, -2)])
-    whole = p.set("Dm9 | Dm9 | Fmaj7 | Am7 | Bbmaj9 | Bbmaj9 | Fmaj9/A | Gsus2 | Dm9 | Am7/C | Bbmaj7 | F/A | Gm9 | Dm/F | Em7b5 | A7sus4 | Dm9 | C/D | Bbmaj7/D | Fmaj7/C | "
+    whole = p.set("Dm9 | Dm9 | Fmaj7 | Am7 | Bbmaj9 | Bbmaj9 | Fmaj9/A | Gsus2 | Dm9 | Am7/C | Bbmaj7 | F/A | Gm9 | Dm/F | Em7b5 | A7sus4:2 A7:2 | Dm9 | C/D | Bbmaj7/D | Fmaj7/C | "
                   "Gm9/Bb | Asus4:2 A7:2 | Dm9 | Dm9", 4, 50, 74)
     p.bus("strings", -5, "cathedral", .6, hp=100).pad("sordino", whole, vel=.45, dyn=[(0, .35), (4, .7), (10, 1), (16, 1.1), (22, .5), (24, .35)])
     bow = p.bus("cello", 1, "wide", .45, pan=-.08)
@@ -337,7 +337,7 @@ def lighthouse():
     """Five beats, as a light goes round: harp and piano turn, a cello tells it, glass where the beam would pass. 5/4."""
     p = Piece("lighthouse", 98, 5, 36, loudness=-19, human=.013, tempo=[(0, 1), (3, .98), (4, 1), (19, .97), (20, 1), (35, .97), (36, 1)])
     middle = "Gmaj7 | D/F# | Em9 | Bm7 | Gmaj7 | A6 | F#m7 | Bm9 | Gmaj7 | D/A | Em7:3 A7sus4:2 | F#sus4:3 F#7:2"
-    whole = p.set(" | ".join(("Bm9 | Bm9/A | Gmaj7 | F#m7", KEEPER_CHORDS, KEEPER_CHORDS, middle, "Bm9 | Bm9/A | Gmaj9 | F#sus4")), 4, 50, 74)
+    whole = p.set(" | ".join(("Bm9 | Bm9/A | Gmaj7 | F#m7", KEEPER_CHORDS, KEEPER_CHORDS, middle, "Bm9 | Bm9/A | Gmaj9 | F#sus4:2 F#7:3")), 4, 50, 74)
     turn = p.bus("harp", -3, "wide", .35, pan=-.2, echo=(2.5, .4, .3))
     turn.arp("harp", whole, ["b 1 2 3 1^ 2^ 1^ 3 2 1", "b 2 3 1^ 2^ 3 1^ 2 3 1"], .5, vel=.45, restart=False, spread=.4, dyn=[(0, .8), (12, 1), (20, .8), (30, 1.1), (36, .8)])
     bow = p.bus("cello", 0, "wide", .4, pan=.05)
@@ -348,7 +348,7 @@ def lighthouse():
     keys.play("piano", "r:5 | r:3 F#5:1 E5 | r:5 | r:3 D5:1 C#5 | r:5 | r:3 C#5:1 E5 | r:5 | r:3 F#5:1 D5 | r:5 | r:3 A5:1 F#5 | r:5 | r:5 |", 20, .4)
     wood = p.bus("clarinet", -3, "wide", .4, pan=.28)
     wood.play("clarinet", "r:3 F#4:2 | E4:3' r:2 | r:3 D4:2 | C#4:3' r:2 | r:3 F#4:2 | A4:3 E4:2 | G4:3 F#4:2 | E4:5' |", 12, .45)
-    wood.play("clarinet", "B4:3 F#4:2 | A4:3 F#4:2 | G4:2 B4 A4:1 | A#4:3 F#4:2' |", 28, .55)
+    wood.play("clarinet", "B4:3 F#4:2 | A4:3 F#4:2 | G4:2 B4 A4:1 | B4:2 A#4:3' |", 28, .55)
     p.bus("strings", -6, "wide", .5, hp=90).pad("sordino", whole, vel=.45, dyn=[(0, .4), (8, .7), (14, .9), (20, .7), (30, 1.25), (34, .6), (36, .4)])
     p.bus("low", -8, "wide", .2).bass("celli", whole, "R", vel=.45, low=30, dyn=[(0, .5), (12, 1), (36, .6)])
     beam = p.bus("beam", -8, "cathedral", .7, dry=.6)

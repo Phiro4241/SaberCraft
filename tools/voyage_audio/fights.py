@@ -460,9 +460,10 @@ def jorin_1():
     reed_.play("duduk", cutting, 4, .76)
     reed_.play("duduk", cutting, 32, .84)
     brass = p.bus("brass", -1, "wide", .3)
-    brass.play("horns", ARMS.replace("E4:3 C4:1'", "Ab3:3 F3:1'"), 12, .8)
-    brass.play("trombones", "D3+A3:1.5>s D3+A3:.5s r:2 | D3+A3:1s r C3+G3:2 | F2+C3:1.5>s F2+C3:.5s r:2 | D3+Ab3:3 r:1 |", 12, .76, times=2)
-    brass.play("trombones", "D3+A3:1.5>s D3+A3:.5s r:2 | D3+A3:1s r C3+G3:2 | F2+C3:1.5>s F2+C3:.5s r:2 | D3+Ab3:3 r:1 |", 32, .86, times=2)
+    second = " D3+A3:1.5>s D3+A3:.5s r:2 | Eb3+Bb3:1s r Eb3+G3:2 | G2+D3:1.5>s G2+D3:.5s Ab2+Eb3:2 | D3+A3:3 r:1 |"
+    brass.play("horns", "A3:1.5 D4:.5 C4 A3 G3:1 | F3:1 A3 G3:2' | A3:1.5 C4:.5 F4:1 C4 | Ab3:3 F3:1' | A3:1.5 D4:.5 E4 F4 E4:1 | G4:1.5 F4:.5 Eb4:1 Bb3 | Bb3:1 D4 C4 Eb4 | D4:4' |", 12, .8)
+    brass.play("trombones", "D3+A3:1.5>s D3+A3:.5s r:2 | D3+A3:1s r C3+G3:2 | F2+C3:1.5>s F2+C3:.5s r:2 | D3+Ab3:3 r:1 |" + second, 12, .76)
+    brass.play("trombones", "D3+A3:1.5>s D3+A3:.5s r:2 | D3+A3:1s r C3+G3:2 | F2+C3:1.5>s F2+C3:.5s r:2 | D3+Ab3:3 r:1 |" + second, 32, .86)
     # He sings it. Nobody has told him.
     his = p.bus("man", 1, "cathedral", .5, pan=-.1)
     his.play("man", "A3:2 D4 | C4:1 Ab3 G3:2~ | F3:2 Gb3 | Ab3:4' | A3:2 D4 | Eb4:1 F4 Eb4:2 | D4:1 C4 Ab3:2~ | D3:4' |", 20, .7)

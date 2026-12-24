@@ -37,7 +37,7 @@ def truth():
               tempo=[(0, .96), (3.5, .92), (4, 1), (7.5, .92), (8, 1.02), (14, 1.05), (15.6, .86), (16, .95), (20, .9), (24, .75)], contour=[(0, -2), (8, 0), (14, 1.5), (16, 0), (20, -1.5), (24, -3)])
     one = "Dm9 | Dm/C | Bbmaj7 | A7sus4:2 A7:2"
     two = "Dm | C/E | F | Gm7:2 A7/C#:2 | Dm:2 C:2 | Bbmaj7:2 F/A:2 | Gm9:2 Em7b5:2 | A7sus4:2 A7:2"
-    three = "Bbmaj7 | F/A | Gm9 | Dm/F | Ebmaj7 | Bb/D:2 Asus4:2 | Dm9 | Dm9"
+    three = "Bbmaj7 | F/A | Gm9 | Dm/F | Ebmaj7 | Bb/D:2 A7:2 | Dm9 | Dm9"
     keys = p.bus("piano", 0, "hall", .35, pan=-.05)
     keys.play("piano", "r:1 A4:1 F4 E4 | D4:3 r:1 | r:1 D4 F4 A4 | G4:2 E4:2 | r:1 A4 F4 G4 | A4:1.5 D5:.5 C5:1 A4 | Bb4:1.5 A4:.5 F4:1 D4 | E4:3 C#4:1 |", 0, .52, arc=.18)
     keys.play("piano", "D3+A3:4 | C3+A3:4 | Bb2+F3:4 | A2+E3:4 | D3+F3:4 | C3+F3:4 | Bb2+F3:4 | A2+G3:4 |", 0, .4)
@@ -50,7 +50,7 @@ def truth():
     bow.play("cello", "D4:3 C4:1 | A3:4' | Bb3:2 A3:1 G3 | A3:4' | G3:2 Eb4 | D4:2 C#4 | D4:4~ | D4:4' |", 16, .56)
     strings = p.bus("strings", -3, "wide", .5, hp=90)
     strings.pad("sordino", p.set(" | ".join((two, three)), 4, 52, 76, wrap=False), 8, .55, dyn=[(0, .3), (4, .9), (7, 1.25), (8, .8), (12, .7), (16, .3)])
-    p.bus("violins", -3, "wide", .45, hp=200).play("violins", "A5:2 F5 | G5:4' | A5:1.5 G5:.5 E5:1 C5 | D5:2 E5:2' | r:4 | r:4 | r:4 | D6:4~ | D6:2 A5 | A5:4~ | A5:4' |", 12, .5, dyn=[(0, .7), (3, 1.2), (4, .6), (11, .5)])
+    p.bus("violins", -3, "wide", .45, hp=200).play("violins", "A5:2 G5 | F5:4' | Bb5:1.5 A5:.5 G5:1 E5 | D5:2 E5:2' | r:4 | r:4 | r:4 | D6:4~ | D6:2 A5 | A5:4~ | A5:4' |", 12, .5, dyn=[(0, .7), (3, 1.2), (4, .6), (11, .5)])
     p.bus("low", -7, "wide", .2).bass("celli", p.set(" | ".join((two, three)), 3, 52, 70, wrap=False), "R", 8, .5, low=33)
     return p
 
@@ -73,7 +73,7 @@ def farewell():
     bow.play("cello", "G4:1.5 F#4:.5 E4:1 B3 | D4:2 F#4:1 A4 | G4:1.5 F#4:.5 E4:1 C4 | D4:4' | C4:1.5 D4:.5 E4:1 G4 | B4:2 A4:1 G4 | A4:1.5 G4:.5 F4:1 C5 | A4:2 F#4:2' |", 8, .66)
     bow.play("cello", "D4:2 B3 | A3:2 D4 | E4:2 G4 | G4:2 E4 | G4:2 E4:1 G4 | C5:2 A4 | A4:2 Eb4 | D4:4~ | D4:4' |", 16, .6)
     high_ = p.bus("fiddle", -1, "wide", .4, pan=.2, hp=190)
-    high_.play("fiddle", song.replace("A4:1 G4 A4 D4 | G4:4'", "A4:1 G4 F#4 A4 | Eb5:4"), 16, .62, oct=0)
+    high_.play("fiddle", song.replace("E4:1 G4 C5:1.5 B4:.5 | A4:1 G4 A4 D4 | G4:4'", "C5:1 B4 A4 G4 | Eb5:4~ | D5:4'"), 16, .62, oct=0)
     wood = p.bus("clarinet", -4, "hall", .4, pan=.3)
     wood.play("clarinet", "r:2 B4:1 D5 | F#5:2 D5 | E5:2 G5 | B4:4' | C5:2 E5 | E5:2 D5 | C5:2 A4 | C5:2 D5' |", 8, .45)
     p.bus("strings", -5, "wide", .5, hp=100).pad("sordino", whole, vel=.5, dyn=[(0, .15), (8, .8), (16, 1.2), (22, .8), (26, .2)])

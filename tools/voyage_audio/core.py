@@ -448,6 +448,33 @@ def write_ogg(path, x, quality):
                         "-fflags", "+bitexact", "-flags:a", "+bitexact", path], check=True)
 
 
+def write_loop(path, x, quality):
+    """As :func:`write_ogg`, for what plays round and round. The encoder does not know that the end leads into the beginning and leaves a small step there: it is
+    measured in the finished file and led out of the way in the last and first milliseconds."""
+    x = np.atleast_2d(x)
+    y = x.copy()
+    width = 300
+    ramp = np.sin(np.linspace(0, np.pi / 2, width)) ** 2
+    best = None
+
+    for _ in range(4):
+        write_ogg(path, y, quality)
+        back = read_ogg(path)
+        step = (back[:, 0] - back[:, -1]) - (x[:, 0] - x[:, -1])
+        size = np.abs(step).max()
+
+        if best is None or size < best[0]:
+            best = (size, y.copy())
+
+        if size < 0.0012:
+            return
+
+        y[:, -width:] += step[:, None] / 2 * ramp
+        y[:, :width] -= step[:, None] / 2 * ramp[::-1]
+
+    write_ogg(path, best[1], quality)
+
+
 def read_ogg(path):
     """A sound file as (channels, n)."""
     channels = int(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=channels", "-of", "csv=p=0", path], capture_output=True, text=True,

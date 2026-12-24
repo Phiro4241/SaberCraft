@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 
 from voyage_audio import look  # noqa: E402
 from voyage_audio.core import (RATE, bell, chain, convolve, db, edges, good_size, high, hz, low, lufs, modal, moving, noise, rng_of, room, saturate, shape,  # noqa: E402
-                               slow_noise, write_ogg)
+                               slow_noise, write_loop, write_ogg)
 from voyage_audio.instruments import STRUCK, VOICES, inhale, line, take  # noqa: E402
 from voyage_audio.score import tune  # noqa: E402
 from voyage_audio.themes import LULLABY, LULLABY_1, WRONG  # noqa: E402
@@ -1814,7 +1814,7 @@ def main():
         for k, file in enumerate(files(name)):
             x = make(name, k)
             path = os.path.join(options["--out"], file + ".ogg")
-            write_ogg(path, x, ALL[name]["quality"])
+            (write_loop if ALL[name]["loop"] else write_ogg)(path, x, ALL[name]["quality"])
             print(look.report(file, x, bool(ALL[name]["loop"])) + f"  {os.path.getsize(path) / 1024:.0f} KiB", flush=True)
 
             if options["--look"]:

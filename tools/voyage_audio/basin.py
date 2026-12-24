@@ -29,10 +29,10 @@ def basin():
     bow.play("cello", SEA, 16, .64, oct=-1)
     bow.play("cello", "B3:1.5 C4:.5 D4:1 G4 | E4:3 C4:1 | A3:1 C4 E4:1.5 G4:.5 | F4:2 D4:2' | B3:1.5 C4:.5 D4:1 G4 | F#4:3 D4:1 | E4:1.5 D4:.5 B3:1 G3 | A3:4' |", 24, .6)
     wood = p.bus("clarinet", -4, "wide", .45, pan=.35)
-    wood.play("clarinet", "r:2 B4:1 G4 | G4:3 E4:1 | A4:4 | F4:4' | D5:2 B4 | A4:2 C5 | B4:2 A4 | B4:4' |", 16, .45)
+    wood.play("clarinet", "r:2 B4:1 G4 | G4:3 E4:1 | A4:4 | F4:4' | D5:2 B4 | A4:2 C5 | B4:2 A4 | C5:2 B4:2' |", 16, .45)
     pipe = p.bus("flute", -5, "wide", .5, pan=.3)
     pipe.play("flute", "r:2 B5:1 A5 | G5:4 | r:2 E5:1 G5 | A5:4' | r:2 B5:1 D6 | C6:3 A5:1 | G5:2 F#5 | G5:4' |", 32, .5)
-    pipe.play("flute", "r:2 G5:.5 A5 B5:1 | A5:1.5 G5:.5 E5:2 | r:4 | r:4 | r:2 G5:.5 A5 B5:1 | A5:1.5 F#5:.5 D5:2 | G5:4~ | F#5:4' |", 24, .42)
+    pipe.play("flute", "r:2 G5:.5 A5 B5:1 | A5:1.5 G5:.5 E5:2 | r:4 | r:4 | r:2 G5:.5 A5 B5:1 | A5:1.5 F#5:.5 D5:2 | G5:4~ | G5:2 F#5:2' |", 24, .42)
     low_ = p.bus("low", -6, "wide", .15)
     low_.bass("celli", whole, "R", vel=.5, low=31, dyn=[(0, .5), (16, .9), (34, 1.1), (42, .5)])
     low_.bass("basses", whole, "R", vel=.5, low=31, dyn=[(0, .4), (16, .8), (34, 1.2), (42, .4)])
@@ -61,7 +61,7 @@ def basin_night():
     bow = p.bus("cello", 0, "cathedral", .5, pan=-.15)
     # The sea's tune, sunk into minor.
     bow.play("cello", "G3:2 D4:1.5 Eb4:.5 | D4:3 Bb3:1 | C4:2 A3:1.5 G3:.5 | A3:4' | G3:2 D4:1.5 Eb4:.5 | F4:2 Eb4:1 C4 | D4:2 A3:1.5 Bb3:.5 | G3:4' |", 8, .55)
-    bow.play("cello", "Bb3:2 G3 | F3:3 D3:1 | Eb3:2 G3:1.5 F3:.5 | D3:4' |", 20, .45)
+    bow.play("cello", "C4:2 A3 | G3:3 Eb3:1 | D3:2 G3:1.5 F3:.5 | D3:4' |", 20, .45)
     deep = p.bus("singer", -3, "deep", .8, pan=0)
     singer = VOICES["stone"].but(glide=.55, players=2, width=.25, vibrato=(2.2, 25, .9))
     deep.play(singer, "r:4 | r:4 | G2:3 D3:1~ | C3:4' | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | G2:2 Bb2~ | A2:4' | r:4 | r:4 | D3:3 G2:1~ | G2:4' | r:4 | r:4 | r:4 | r:4 | r:2 Eb3:2 | D3:4~ | G2:4' | r:4 | r:4 | r:4 | r:4 | r:4 |",
@@ -83,15 +83,15 @@ MIRRORED = "E5:4 | F#5:2 C#5:1 A4 | G#4:1 B4:3 | D#5:1 C#5 E5:2 |"
 def flats():
     """White ground, and the sky in it: each phrase is answered by itself backwards. Harmonics, piano, glass, heat."""
     p = Piece("flats", 58, 4, 26, loudness=-19.5, human=.02, tempo=[(0, 1), (9, .96), (10, 1), (17, .96), (18, 1), (26, 1)])
-    one = "Amaj9 | E/G# | F#m9 | B/A"
-    back = "B/A | F#m9 | E/G# | Amaj9"
+    one = "Amaj9 | E/G# | F#m9 | A69"
+    back = "A69 | F#m9 | E/G# | Amaj9"
     middle = "C#m7 | B/D# | Emaj7 | F#m9:2 B:2 | C#m7 | Amaj7#11 | G#m7 | Bsus4:2 B:2"
     whole = p.set(" | ".join(("Asus2 | B/A", one, back, middle, one, back)), 4, 52, 76)
     keys = p.bus("piano", 0, "cathedral", .5, pan=-.05, echo=(1.5, .3, .18))
     keys.play("piano", MIRROR + " " + MIRRORED, 2, .56, arc=.16)
-    keys.play("piano", "A2+E3+B3:4 | G#2+E3+B3:4 | F#2+C#3+A3:4 | A2+D#3+B3:4 | A2+D#3+B3:4 | F#2+C#3+A3:4 | G#2+E3+B3:4 | A2+E3+C#4:4 |", 2, .38)
+    keys.play("piano", "A2+E3+B3:4 | G#2+E3+B3:4 | F#2+C#3+A3:4 | A2+E3+B3:4 | A2+E3+B3:4 | F#2+C#3+A3:4 | G#2+E3+B3:4 | A2+E3+C#4:4 |", 2, .38)
     keys.play("piano", MIRROR + " " + MIRRORED, 18, .6, arc=.16, oct=1)
-    keys.play("piano", "A2+E3+B3:4 | G#2+E3+B3:4 | F#2+C#3+A3:4 | A2+D#3+B3:4 | A2+D#3+B3:4 | F#2+C#3+A3:4 | G#2+E3+B3:4 | A2+E3+C#4:4 |", 18, .42)
+    keys.play("piano", "A2+E3+B3:4 | G#2+E3+B3:4 | F#2+C#3+A3:4 | A2+E3+B3:4 | A2+E3+B3:4 | F#2+C#3+A3:4 | G#2+E3+B3:4 | A2+E3+C#4:4 |", 18, .42)
     high_ = p.bus("harmonics", -5, "cathedral", .6, hp=300)
     high_.pad("harmonics", whole, vel=.42, which=(1, 2, 3), oct=1, dyn=[(0, .8), (10, .7), (14, 1.1), (18, .8), (26, .8)])
     p.bus("strings", -7, "cathedral", .5, hp=100).pad("sordino", whole, vel=.42, dyn=[(0, .4), (8, .7), (14, 1.2), (18, .8), (26, .4)])

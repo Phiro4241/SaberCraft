@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
 
 from voyage_audio import look  # noqa: E402
-from voyage_audio.core import db, limit, read_ogg, true_peaks, write_ogg  # noqa: E402
+from voyage_audio.core import db, limit, read_ogg, true_peaks, write_loop, write_ogg  # noqa: E402
 from voyage_audio.themes import PIECES  # noqa: E402
 
 for module in ("harbour", "basin", "empire", "fights", "heart"):
@@ -38,7 +38,7 @@ def render(name, out, pictures):
 
     for _ in range(3):
         # The encoder rounds waves differently and may overshoot: a little lower then.
-        write_ogg(path, sound, made.quality)
+        (write_loop if made.loop else write_ogg)(path, sound, made.quality)
         back = read_ogg(path)
         over = 20 * np.log10(true_peaks(back).max()) + 1.6
 
