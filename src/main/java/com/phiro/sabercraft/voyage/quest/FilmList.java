@@ -12,6 +12,21 @@ public final class FilmList {
 
 	public static List<Supplier<List<Film>>> all() {
 		return List.of(
-				Mission1::films);
+				Mission1::films,
+				Mission2::films,
+				Mission3::films,
+				Mission4::films,
+				Mission5::films,
+				Mission6::films,
+				Mission7::films,
+				Mission8::films,
+				Mission9::films,
+				Mission10::films,
+				SideCatch::films,
+				SideGrave::films,
+				SideDroids::films,
+				SideRush::films,
+				SideGauge::films,
+				SideBounties::films);
 	}
 }

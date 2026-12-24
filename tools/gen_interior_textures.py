@@ -2092,20 +2092,78 @@ def _():
     return img
 
 
+# --- The planet's tiles (Phase 34) -----------------------------------------------------------------
+#
+# Everything drawn on the planet of the second chapter (props, people, creatures, ships) has its tiles
+# in groups of their own: tools/tiles/<group>.py paints them with the helpers of this file (it begins
+# with "from gen_interior_textures import *"), each group has its own stretch of the atlas, and its
+# numbers go into client/interior/tiles/<Group>Tiles.java. So work on one group never moves another's.
+
+GROUPS = {  # name: (first tile, how many at most)
+    "common": (160, 64), "harbour": (224, 48), "home": (272, 64), "people": (336, 144), "creatures": (480, 48),
+    "ships": (528, 48), "imperial": (576, 64), "deep": (640, 48), "wilds": (688, 48), "upper": (736, 48),
+    "oldquay": (784, 48), "outposts": (832, 64), "effects": (896, 48), "folk2": (944, 80),
+}
+
+
+def groups():
+    """The tiles of the groups: {group: [(name, fn, comment)]}."""
+    import importlib
+    global TILES
+    found = {}
+    # (The groups import this file by its name: the same list has to be filled.)
+    sys.modules.setdefault("gen_interior_textures", sys.modules[__name__])
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiles"))
+    own = list(TILES)
+    for group, (first, most) in GROUPS.items():
+        if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tiles", group + ".py")):
+            continue
+        del TILES[:]
+        importlib.import_module(group)
+        if len(TILES) > most:
+            raise SystemExit("too many tiles in group " + group)
+        found[group] = list(TILES)
+    TILES[:] = own
+    return found
+
+
 def main():
-    if len(TILES) > GRID * GRID:
+    if len(TILES) > min(first for first, _ in GROUPS.values()):
         raise SystemExit("too many tiles")
     atlas = np.zeros((GRID * TILE, GRID * TILE, 4))
     names = []
-    for i, (name, fn, comment) in enumerate(TILES):
-        img = fn()
-        img = np.clip(img, 0, 1)
+
+    def put(i, fn):
+        img = np.clip(fn(), 0, 1)
         tx, ty = i % GRID, i // GRID
         atlas[ty * TILE:(ty + 1) * TILE, tx * TILE:(tx + 1) * TILE] = img
+
+    for i, (name, fn, comment) in enumerate(TILES):
+        put(i, fn)
         names.append((name, i, comment))
+    planet = []
+    for group, tiles in groups().items():
+        lines = [
+            "package com.phiro.sabercraft.client.interior.tiles;",
+            "",
+            "/** Phase 34: the tiles of {@code tools/tiles/%s.py}, written by {@code tools/gen_interior_textures.py}: do not edit by hand. */" % group,
+            "public final class %sTiles {" % group.capitalize(),
+        ]
+        for k, (name, fn, comment) in enumerate(tiles):
+            i = GROUPS[group][0] + k
+            put(i, fn)
+            planet.append((group + "." + name, i, comment))
+            if comment:
+                lines.append("\t/** %s */" % comment)
+            lines.append("\tpublic static final int %s = %d;" % (name.upper(), i))
+        lines += ["", "\tprivate %sTiles() {" % group.capitalize(), "\t}", "}", ""]
+        folder = os.path.join(os.path.dirname(OUT_JAVA), "tiles")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, group.capitalize() + "Tiles.java"), "w") as f:
+            f.write("\n".join(lines))
     out = Image.fromarray((atlas * 255 + 0.5).astype(np.uint8), "RGBA")
     os.makedirs(os.path.dirname(OUT_PNG), exist_ok=True)
-    out.save(OUT_PNG, optimize=True)
+    out.save(OUT_PNG)
 
     lines = [
         "package com.phiro.sabercraft.client.interior;",
@@ -2131,9 +2189,13 @@ def main():
     print("tiles:", len(TILES), "->", OUT_PNG, os.path.getsize(OUT_PNG), "bytes")
 
     if "--sheet" in sys.argv:
+        # (--sheet group: only that group's tiles.)
+        after = sys.argv[sys.argv.index("--sheet") + 1:]
+        if after:
+            names = [(n[len(after[0]) + 1:], i, c) for n, i, c in planet if n.startswith(after[0] + ".")]
         scale = 2
         cols = 8
-        rows = (len(TILES) + cols - 1) // cols
+        rows = (len(names) + cols - 1) // cols
         sheet = Image.new("RGB", (cols * (TILE * scale + 8), rows * (TILE * scale + 20)), (30, 30, 30))
         dr = ImageDraw.Draw(sheet)
         for i, (name, idx, _) in enumerate(names):
@@ -2144,7 +2206,7 @@ def main():
             x, y = (i % cols) * (TILE * scale + 8), (i // cols) * (TILE * scale + 20)
             sheet.paste(bg, (x + 4, y + 16))
             dr.text((x + 4, y + 2), name[:22], fill=(230, 230, 230))
-        sheet.save("/tmp/claude-0/interior_atlas_sheet.png")
+        sheet.save(os.environ.get("SHEET", "/tmp/interior_atlas_sheet.png"))
 
 
 if __name__ == "__main__":

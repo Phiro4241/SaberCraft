@@ -40,6 +40,7 @@ public final class OsmaraMap {
 				map = instance;
 
 				if (map == null) {
+					com.phiro.sabercraft.planet.prop.Props.declare();
 					map = new OsmaraMap(OsmaraAreas.all());
 					instance = map;
 				}

@@ -207,15 +207,7 @@ public final class Voyage {
 
 		session.putBack();
 
-		if (session.stages().isEmpty() && !progress.finished) {
-			for (Quest quest : Quests.main()) {
-				if (!progress.quests.containsKey(quest.id)) {
-					session.start(quest.id);
-					break;
-				}
-			}
-		}
-
+		session.nextMain();
 		session.save();
 		session.tellState();
 		SaberCraft.LOGGER.info("{} entered the second chapter ({}, day {}, quests {})", player.getPlainTextName(), how, progress.day, progress.quests);

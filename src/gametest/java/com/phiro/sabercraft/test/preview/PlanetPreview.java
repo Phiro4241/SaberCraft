@@ -168,7 +168,8 @@ public final class PlanetPreview {
 				int z = box[1] + j;
 				int y = 230;
 
-				while (y > 0 && map.at(x, y, z).isAir()) {
+				// (Thin layers are drawn with the ground below them.)
+				while (y > 0 && (map.at(x, y, z).isAir() || map.at(x, y, z).is(Blocks.SNOW))) {
 					y--;
 				}
 

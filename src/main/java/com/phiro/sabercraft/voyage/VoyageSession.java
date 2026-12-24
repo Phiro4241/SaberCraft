@@ -485,6 +485,29 @@ public final class VoyageSession {
 
 		this.dirty = true;
 		this.save();
+
+		if (q.main()) {
+			this.after(40, this::nextMain);
+		}
+	}
+
+	/** The next main mission begins, if none goes on. */
+	void nextMain() {
+		if (this.progress.finished || this.stages().stream().anyMatch(stage -> stage.quest.main())) {
+			return;
+		}
+
+		for (Quest quest : Quests.main()) {
+			if (!this.progress.quests.containsKey(quest.id)) {
+				this.start(quest.id);
+				return;
+			}
+		}
+	}
+
+	/** Something the client is told with the state has changed. */
+	public void dirty() {
+		this.dirty = true;
 	}
 
 	private void leaveStage(String quest) {

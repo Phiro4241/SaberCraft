@@ -50,5 +50,6 @@ public final class PropModels {
 		}
 
 		ready = true;
+		com.phiro.sabercraft.client.planet.prop.PropGroups.init();
 	}
 }
