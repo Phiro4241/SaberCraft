@@ -35,7 +35,7 @@ public final class Figures {
 
 	private static final Map<String, Maker> MAKERS = new HashMap<>();
 	private static final Map<String, FigureModel> MODELS = new HashMap<>();
-	private static final FigureModel.Pen PEN = new FigureModel.Pen();
+	static final FigureModel.Pen PEN = new FigureModel.Pen();
 	private static @Nullable BlockAndLightGetter level;
 	private static BlockPos corner = BlockPos.ZERO;
 
@@ -112,7 +112,7 @@ public final class Figures {
 
 		FigureModel.Pen pen = PEN;
 		pen.take(b, m.rig.m, Rig.COUNT);
-		pen.light = light(a, m);
+		pen.light = light(a, m.b.height() * 0.6F, m.at);
 		pen.time = m.t;
 		pen.seed = m.seed;
 		pen.echo = echo;
@@ -175,14 +175,14 @@ public final class Figures {
 	}
 
 	/** One light for the whole figure, soft from block to block. */
-	private static int light(ActorView a, Motion m) {
+	static int light(ActorView a, float height, BlockPos.MutableBlockPos at) {
 		BlockAndLightGetter in = level;
 
 		if (in == null) {
 			return -2;
 		}
 
-		float up = Math.min(1.1F, m.b.height() * 0.6F) * a.def.scale();
+		float up = Math.min(1.1F, height) * a.def.scale();
 		double x = a.x - 0.5;
 		double z = a.z - 0.5;
 		int x0 = Mth.floor(x);
@@ -193,7 +193,6 @@ public final class Figures {
 		float block = 0.0F;
 		float sky = 0.0F;
 		float all = 0.0F;
-		BlockPos.MutableBlockPos at = m.at;
 
 		for (int i = 0; i < 4; i++) {
 			float w = ((i & 1) == 0 ? 1.0F - fx : fx) * ((i & 2) == 0 ? 1.0F - fz : fz);

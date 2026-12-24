@@ -44,6 +44,7 @@ final class Looks {
 		Crew.all(to);
 		Troops.all(to);
 		Crowds.all(to);
+		Droids.all(to);
 	}
 
 	// --- The harbour ----------------------------------------------------------------------------------------------------
@@ -367,14 +368,45 @@ final class Looks {
 			t.mid().on(Rig.HEAD).block(side * b.headW - 0.012F, b.headH * -0.06F, -b.headD * 0.8F, side * (b.headW + 0.03F) + 0.004F, b.headH * 0.8F, b.headD * 0.3F, 0.0F, 0.05F, 0.01F, 0.05F, Tailor.ALL);
 		}
 
-		// The collar stands up before the mouth.
+		// The collar stands up before the mouth, higher behind the head; a coin on a chain.
 		t.all().tint(0x5A3450).cloth(PeopleTiles.FELT, 0.4F).on(Rig.CHEST);
 		float h = b.torso;
-		float x = b.headW + 0.05F;
-		float d = b.headD + 0.05F;
-		t.block(-x, h - 0.05F, -d - 0.06F, x, h + b.neck + b.headH * 0.36F, d + 0.05F, -0.02F, -0.02F, 0.02F, 0.02F, Tailor.SIDES);
-		t.near().tint(0xB08A4A).block(-x - 0.003F, h + b.neck + b.headH * 0.32F, -d - 0.063F, x + 0.003F, h + b.neck + b.headH * 0.36F, d + 0.053F, -0.02F, -0.02F, -0.018F, -0.018F, Tailor.SIDES);
-		t.mid().tint(0x2E1C2A).box(-x + 0.004F, h + 0.02F, -d - 0.05F, x - 0.004F, h + b.neck + b.headH * 0.3F, d + 0.04F, Tailor.TOP);
+		float x = b.headW + 0.03F;
+		float d = b.headD + 0.03F;
+		float up = h + b.neck + b.headH * 0.2F;
+		float high = h + b.neck + b.headH * 0.44F;
+		int c = Rig.CHEST;
+		// (Its front is cut in the middle: two lapels.)
+		t.quad(c, -x - 0.02F, high, -d - 0.05F, c, -x + 0.01F, h - 0.05F, -d - 0.02F, c, -x + 0.01F, h - 0.05F, d, c, -x - 0.015F, up, d + 0.05F, 1.0F, 0.7F);
+		t.quad(c, x + 0.015F, up, d + 0.05F, c, x - 0.01F, h - 0.05F, d, c, x - 0.01F, h - 0.05F, -d - 0.02F, c, x + 0.02F, high, -d - 0.05F, 1.0F, 0.7F);
+		t.quad(c, x + 0.02F, high, -d - 0.05F, c, x - 0.01F, h - 0.05F, -d - 0.02F, c, -x + 0.01F, h - 0.05F, -d - 0.02F, c, -x - 0.02F, high, -d - 0.05F, 1.0F, 0.7F);
+		t.quad(c, -x - 0.015F, up, d + 0.05F, c, -x + 0.01F, h - 0.05F, d, c, -0.02F, h - 0.06F, d + 0.02F, c, -0.05F, up - 0.03F, d + 0.075F, 1.0F, 0.7F);
+		t.quad(c, 0.05F, up - 0.03F, d + 0.075F, c, 0.02F, h - 0.06F, d + 0.02F, c, x - 0.01F, h - 0.05F, d, c, x + 0.015F, up, d + 0.05F, 1.0F, 0.7F);
+		t.tint(0x3A2234);
+		t.quad(c, -x - 0.015F, up, d + 0.047F, c, -x + 0.013F, h - 0.05F, d, c, -x + 0.013F, h - 0.05F, -d - 0.02F, c, -x - 0.017F, high, -d - 0.047F, 1.0F, 0.6F);
+		t.quad(c, x + 0.017F, high, -d - 0.047F, c, x - 0.013F, h - 0.05F, -d - 0.02F, c, x - 0.013F, h - 0.05F, d, c, x + 0.012F, up, d + 0.047F, 1.0F, 0.6F);
+		t.quad(c, -x - 0.017F, high, -d - 0.047F, c, -x + 0.013F, h - 0.05F, -d - 0.017F, c, x - 0.013F, h - 0.05F, -d - 0.017F, c, x + 0.017F, high, -d - 0.047F, 1.0F, 0.6F);
+		t.quad(c, 0.05F, up - 0.03F, d + 0.072F, c, -0.02F, h - 0.06F, d + 0.017F, c, -x + 0.01F, h - 0.05F, d - 0.003F, c, -x - 0.012F, up, d + 0.047F, 0.8F, 0.6F);
+		t.quad(c, x + 0.012F, up, d + 0.047F, c, x - 0.01F, h - 0.05F, d - 0.003F, c, 0.02F, h - 0.06F, d + 0.017F, c, 0.05F, up - 0.03F, d + 0.072F, 0.8F, 0.6F);
+		// Its gold hem.
+		t.near().tint(0xC79C50).plain();
+		t.bar(-x - 0.02F, high, -d - 0.05F, x + 0.02F, high, -d - 0.05F, 0.008F);
+
+		for (int side = -1; side <= 1; side += 2) {
+			t.bar(side * (x + 0.02F), high, -d - 0.05F, side * (x + 0.015F), up, d + 0.05F, 0.008F).bar(side * (x + 0.015F), up, d + 0.05F, side * 0.05F, up - 0.03F, d + 0.075F, 0.008F);
+			t.bar(side * 0.07F, h * 0.9F, b.chestD + 0.04F, 0.0F, h * 0.66F, b.chestD + 0.045F, 0.006F);
+		}
+
+		t.tint(0xE2BC5E).tile(Folk2Tiles.EYE_GLOW).box(-0.036F, h * 0.59F, b.chestD + 0.036F, 0.036F, h * 0.67F, b.chestD + 0.05F);
+		t.mid().tint(0xC79C50).plain().on(Rig.HEAD).bar(-b.headW - 0.004F, b.headH * 0.93F, 0.0F, b.headW + 0.004F, b.headH * 0.93F, 0.0F, 0.01F);
+		// Folds over the brow.
+		t.near().tint(0x8E82A2).tile(PeopleTiles.SKIN);
+
+		for (int i = 0; i < 3; i++) {
+			float half = b.headW * (0.72F - i * 0.13F);
+			t.block(-half, b.headH * (0.87F + i * 0.045F), b.headD - 0.002F, half, b.headH * (0.895F + i * 0.045F), b.headD + 0.011F, 0.01F, 0.0F, 0.01F, 0.0F, Tailor.ALL);
+		}
+
 		t.all().white();
 		return w.done();
 	}

@@ -8,9 +8,9 @@ public final class Folk2Tiles {
 	public static final int SCALES = 945;
 	/** people: a fin: rays and thin skin between them, a ragged edge (tinted, cut out) */
 	public static final int FIN = 946;
-	/** people: a long smooth face: fine bands of colour from the brow down past the eyes, slits for a nose (tinted) */
+	/** people: a long smooth face: three broad bands of colour over the brow, one down past each eye, slits for a nose (tinted) */
 	public static final int FACE_TALL = 947;
-	/** people: skin of the tall ones: bands of colour running back over the head (tinted) */
+	/** people: skin of the tall ones: broad bands of colour running back over the head (tinted) */
 	public static final int SKIN_TALL = 948;
 	/** people: a bare forearm with an old blue tattoo: an anchor, waves (tinted) */
 	public static final int TATTOO = 949;

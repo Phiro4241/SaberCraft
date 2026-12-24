@@ -116,26 +116,28 @@ def _():
     return img
 
 
-@tile("face_tall", "people: a long smooth face: fine bands of colour from the brow down past the eyes, slits for a nose (tinted)")
+@tile("face_tall", "people: a long smooth face: three broad bands of colour over the brow, one down past each eye, slits for a nose (tinted)")
 def _():
     img = face(3790, nose=0.0, chin=False)
     ys, xs = np.mgrid[0:TILE, 0:TILE].astype(float)
-    for k in range(5):
-        x = np.abs(xs - 31.5) - (7 + k * 5.2) - 2.2 * np.sin(ys / 9.0 + k)
-        mul(img, np.clip(1 - np.abs(x) / 1.5, 0, 1) * np.clip((34 + k * 5 - ys) / 12, 0, 1), -0.42)
+    for k in range(3):
+        y = 3 + k * 8 + np.floor(np.abs(xs - 31.5) / 4.0) * 1.0
+        mul(img, ((ys > y) & (ys < y + 4 - k * 0.5)).astype(float) * (np.abs(xs - 31.5) > 5 + k * 5), -0.3)
     for s in (-1, 1):
+        x = 31.5 + s * 24
+        mul(img, ((np.abs(xs - x) < 2.5) & (ys > 25) & (ys < 52)).astype(float), -0.3)
         rect(img, 31 + s * 3, 37, 32 + s * 3, 42, factor=0.45)
-        soft_line(img, 31.5 + s * 17, 40, 31.5 + s * 12, 62, 1.6, -0.24)
     return img
 
 
-@tile("skin_tall", "people: skin of the tall ones: bands of colour running back over the head (tinted)")
+@tile("skin_tall", "people: skin of the tall ones: broad bands of colour running back over the head (tinted)")
 def _():
     img = light(0.93)
     grain(img, 3791, 0.04)
     ys, xs = np.mgrid[0:TILE, 0:TILE].astype(float)
-    v = (ys * 0.9 + 3.4 * np.sin(xs / 10.0) + 1.5 * np.sin(xs / 4.1)) % 12.8
-    mul(img, np.clip(1 - np.abs(v - 6) / 2.0, 0, 1) * np.clip((46 - ys) / 14, 0, 1), -0.4)
+    for k in range(3):
+        y = 5 + k * 11 + np.floor(3.0 * np.sin(xs / 64.0 * 2 * np.pi + k))
+        mul(img, ((ys > y) & (ys < y + 5 - k)).astype(float), -0.3)
     return img
 
 

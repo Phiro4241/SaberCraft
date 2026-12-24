@@ -145,19 +145,18 @@ final class Sparks {
 		puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, x, y, z, 0.42F * k, 0.0F, alpha(0.34F * k, colour));
 	}
 
-	/** A cone of light out of a lamp. */
 	private static void beam(MeshBuilder b, float[] w, int r) {
-		b.push();
-		float[] at = {w[r + 6] * 0.15F + w[r + 9], w[r + 7] * 0.15F + w[r + 10], w[r + 8] * 0.15F + w[r + 11]};
-		puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, at[0], at[1], at[2], 0.14F, 0.0F, alpha(0.7F, 0xFFF0C8));
+		cone(b, w, r, 0.15F, 0.025F, 0.42F, 2.6F, 0xFFF0C8, 0.3F);
+	}
+
+	/** A cone of light out of a lamp that looks along its bone's z: from {@code start} on, so wide at its two ends, so long. */
+	static void cone(MeshBuilder b, float[] w, int r, float start, float near, float far, float len, int colour, float strength) {
+		float[] at = {w[r + 6] * start + w[r + 9], w[r + 7] * start + w[r + 10], w[r + 8] * start + w[r + 11]};
+		puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, at[0], at[1], at[2], 0.115F + near, 0.0F, alpha(0.7F, colour));
 
 		for (int side = 0; side < 2; side++) {
 			// Two crossed sheets that fade out.
 			int o = r + (side == 0 ? 0 : 3);
-			float near = 0.025F;
-			float far = 0.42F;
-			float len = 2.6F;
-
 			for (int face = 0; face < 2; face++) {
 				float s = face == 0 ? 1.0F : -1.0F;
 
@@ -171,15 +170,13 @@ final class Sparks {
 					CORNERS[k + 2] = at[2] + w[o + 2] * e + w[r + 8] * d;
 					CORNERS[k + 3] = MeshBuilder.atlasU(PeopleTiles.GLOW_SOFT, i < 2 ? 0.04F : 0.96F);
 					CORNERS[k + 4] = MeshBuilder.atlasV(PeopleTiles.GLOW_SOFT, 0.5F);
-					TINTS[i] = alpha(end ? 0.0F : 0.3F, 0xFFF0C8);
+					TINTS[i] = alpha(end ? 0.0F : strength, colour);
 				}
 
 				int n = r + (side == 0 ? 3 : 0);
 				b.raw(MeshBuilder.Layer.GLOW, CORNERS, w[n] * s, w[n + 1] * s, w[n + 2] * s, TINTS, -1, 0);
 			}
 		}
-
-		b.pop();
 	}
 
 	/** Lightning that runs over the body. */

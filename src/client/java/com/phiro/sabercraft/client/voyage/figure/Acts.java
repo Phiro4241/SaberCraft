@@ -39,8 +39,8 @@ final class Acts {
 	}
 
 	static void crossed(Stance s, Motion m) {
-		s.hand(-1, -0.135F, 1.05F, 0.215F).hangs(-1, 0.0F).belongs(-1, 0.0F, 0.0F).elbow(-1, 0.75F, -0.65F, 0.15F).wrist(-1, -0.98F, 0.12F, -0.12F, 0.0F, 1.0F, 0.1F).open(-1, 0.6F);
-		s.hand(1, -0.12F, 1.12F, 0.175F).hangs(1, 0.0F).belongs(1, 0.0F, 0.0F).elbow(1, 0.75F, -0.65F, 0.2F).wrist(1, -0.95F, 0.2F, -0.25F, 0.0F, 1.0F, 0.1F).open(1, 0.4F);
+		s.hand(-1, -0.215F, 1.085F, 0.195F).hangs(-1, 0.0F).belongs(-1, 0.0F, 0.0F).elbow(-1, 0.55F, -0.95F, 0.12F).wrist(-1, -0.9F, 0.2F, -0.35F, 0.1F, 1.0F, 0.2F).open(-1, 0.35F);
+		s.hand(1, -0.2F, 1.1F, 0.125F).hangs(1, 0.0F).belongs(1, 0.0F, 0.0F).elbow(1, 0.55F, -0.95F, 0.15F).wrist(1, -0.95F, 0.2F, -0.25F, 0.0F, 1.0F, 0.1F).open(1, 0.4F);
 		s.add(Stance.BACK_PITCH, -2.0F);
 	}
 
