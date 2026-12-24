@@ -22,6 +22,14 @@ import com.phiro.sabercraft.client.combat.SaberCombat;
 public abstract class LivingEntityRendererMixin {
 	@Inject(method = "setupRotations", at = @At("TAIL"))
 	private void sabercraft$moveWholeBody(LivingEntityRenderState state, PoseStack poseStack, float bodyRot, float entityScale, CallbackInfo ci) {
+		// Phase 34: leaning with a speeder.
+		float[] posture = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.vehicle.RiderPose.POSTURE);
+
+		if (posture != null) {
+			com.phiro.sabercraft.client.voyage.vehicle.RiderPose.lean(poseStack, posture);
+			return;
+		}
+
 		SaberCombat.ThirdPersonData data = ((FabricRenderState) state).getData(SaberCombat.THIRD_PERSON);
 
 		if (data != null && state.deathTime <= 0.0F) {

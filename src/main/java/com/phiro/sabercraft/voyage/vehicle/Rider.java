@@ -187,6 +187,7 @@ public final class Rider {
 		Vec3 at = this.pos(s);
 		seat(this.craft, this.person, at, this.body.yaw, this.body.pitch, this.body.roll);
 		this.craft.progress = (float) Math.min(1.0, this.body.speed() / 1.6);
+		this.craft.moved = (float) this.body.speed();
 	}
 
 	/** Puts a speeder and who sits on it at a place (planet's map; the middle of its underside). */

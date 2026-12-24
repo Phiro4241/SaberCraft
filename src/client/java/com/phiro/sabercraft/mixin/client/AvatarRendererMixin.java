@@ -47,6 +47,14 @@ public abstract class AvatarRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V",
 			at = @At("TAIL"))
 	private void sabercraft$hideArmorOfCharacters(Avatar avatar, AvatarRenderState state, float partialTicks, CallbackInfo info) {
+		// Phase 34: who rides sits, and leans with what they sit on.
+		float[] posture = com.phiro.sabercraft.client.voyage.vehicle.Seat.posture(avatar, partialTicks);
+		((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState) state).setData(com.phiro.sabercraft.client.voyage.vehicle.RiderPose.POSTURE, posture);
+
+		if (posture != null) {
+			com.phiro.sabercraft.client.voyage.vehicle.RiderPose.extract(state, posture);
+		}
+
 		OutfitClient.Look look = OutfitClient.look(avatar.getUUID());
 
 		// A character's cape belongs to the costume: it shows even when the player turned the

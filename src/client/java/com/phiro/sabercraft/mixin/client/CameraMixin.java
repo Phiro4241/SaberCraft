@@ -70,7 +70,8 @@ public abstract class CameraMixin {
 			return;
 		}
 
-		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks) * com.phiro.sabercraft.client.voyage.TalkScreen.fov(partialTicks);
+		float scale = com.phiro.sabercraft.client.story.StoryClient.fovScale(partialTicks) * com.phiro.sabercraft.client.voyage.TalkScreen.fov(partialTicks)
+				* com.phiro.sabercraft.client.voyage.vehicle.Seat.fov(partialTicks);
 
 		if (scale != 1.0F) {
 			float effect = net.minecraft.client.Minecraft.getInstance().options.fovEffectScale().get().floatValue();
@@ -113,6 +114,18 @@ public abstract class CameraMixin {
 			return;
 		}
 
+		// Phase 34: whoever sits in something (a speeder, a fighter) sees as that has it.
+		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(partialTicks);
+
+		if (seat != null) {
+			float[] thrown = com.phiro.sabercraft.client.voyage.VoyageEffects.shaking(partialTicks);
+			this.setRotation(seat.yaw() + thrown[0], Math.clamp(seat.pitch() + thrown[1], -90.0F, 90.0F));
+			this.sabercraft$lean(seat.roll() + thrown[2]);
+			this.setPosition(seat.at());
+			this.detached = seat.outside();
+			return;
+		}
+
 		float[] shaking = com.phiro.sabercraft.client.voyage.VoyageEffects.shaking(partialTicks);
 
 		if (shaking[0] != 0.0F || shaking[1] != 0.0F) {
@@ -131,13 +144,18 @@ public abstract class CameraMixin {
 
 		this.setRotation(pose.yaw(), pose.pitch());
 
-		if (pose.roll() != 0.0F) {
-			this.rotation.rotateZ((float) Math.toRadians(-pose.roll()));
+		this.sabercraft$lean(pose.roll());
+		this.setPosition(pose.position());
+	}
+
+	/** Leans the view to its right by so many degrees. */
+	@org.spongepowered.asm.mixin.Unique
+	private void sabercraft$lean(float roll) {
+		if (roll != 0.0F) {
+			this.rotation.rotateZ((float) Math.toRadians(-roll));
 			this.forwards.set(0.0F, 0.0F, -1.0F).rotate(this.rotation);
 			this.up.set(0.0F, 1.0F, 0.0F).rotate(this.rotation);
 			this.left.set(-1.0F, 0.0F, 0.0F).rotate(this.rotation);
 		}
-
-		this.setPosition(pose.position());
 	}
 }

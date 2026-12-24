@@ -27,4 +27,14 @@ public abstract class HumanoidModelMixin {
 		SaberCombat.applyThirdPerson((HumanoidModel<?>) (Object) this, state, data);
 		ci.cancel();
 	}
+
+	/** Phase 34: hands on the handlebar. */
+	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
+	private void sabercraft$handlebar(HumanoidRenderState state, CallbackInfo ci) {
+		float[] posture = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.vehicle.RiderPose.POSTURE);
+
+		if (posture != null) {
+			com.phiro.sabercraft.client.voyage.vehicle.RiderPose.pose((HumanoidModel<?>) (Object) this, posture);
+		}
+	}
 }

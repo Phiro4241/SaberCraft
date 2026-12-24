@@ -25,6 +25,9 @@ public final class Speeder {
 	private static final int[] PLANKS = {ShipsTiles.PLANK_PAINT};
 	private static final int[] TAR = {ShipsTiles.PLANK};
 
+	/** How far the handlebar is turned while the next one is drawn, degrees (+ = right). */
+	public static float steer;
+
 	private Speeder() {
 	}
 
@@ -129,6 +132,7 @@ public final class Speeder {
 		// Handlebar, instruments, the little screen.
 		b.fit(ShipsTiles.PLATE);
 		b.pipe(0.030F, 5, 0.0F, 0.58F, 0.72F, 0.0F, 0.90F, 0.60F);
+		b.push().translate(0.0, 0.0, 0.64).rotateY(-steer).translate(0.0, 0.0, -0.64);
 		b.pipe(0.022F, 5, -0.36F, 1.02F, 0.44F, -0.16F, 0.96F, 0.58F, 0.16F, 0.96F, 0.58F, 0.36F, 1.02F, 0.44F);
 		b.fit(ShipsTiles.LEATHER);
 		b.pipe(0.030F, 5, -0.38F, 1.026F, 0.425F, -0.27F, 0.993F, 0.505F).pipe(0.030F, 5, 0.27F, 0.993F, 0.505F, 0.38F, 1.026F, 0.425F);
@@ -141,6 +145,8 @@ public final class Speeder {
 		b.layer(Layer.GLASS).colourAlpha(0x5096B4B8).fit(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE).twoSided(true);
 		b.quad(new Vector3f(-0.15F, 1.235F, 0.60F), new Vector3f(0.15F, 1.235F, 0.60F), new Vector3f(0.195F, 0.98F, 0.70F), new Vector3f(-0.195F, 0.98F, 0.70F), 0, 0, 1, 1, new Vector3f(0, 0, 1));
 		b.layer(Layer.SOLID).worldLight().white().twoSided(false);
+
+		b.pop();
 
 		// The harbour lamp at the bow.
 		b.fit(ShipsTiles.BRASS);
@@ -157,6 +163,22 @@ public final class Speeder {
 		}
 
 		fire(b, throttle, seconds);
+	}
+
+	/** Only a shape of light: the ghost of a ride. */
+	public static void ghost(MeshBuilder b, float seconds) {
+		float pulse = 0.34F + 0.06F * (float) Math.sin(seconds * 4.0);
+		b.layer(Layer.LIGHT).fullBright().twoSided(true).colour(shade(0x7CE8FF, pulse * 0.45F));
+		int[] pale = {com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE};
+		Loft.skin(b, 4.0F, pale, 1, 0, 6, true, KEEL);
+		Loft.skin(b, 4.0F, pale, 1, 0, 6, true, Loft.moved(FLOAT, 1.0F, 0.62F, 0.0F, 0.0F));
+		Loft.skin(b, 4.0F, pale, 1, 0, 6, true, Loft.moved(FLOAT, 1.0F, -0.62F, 0.0F, 0.0F));
+		b.fit(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE);
+		Loft.drum(b, 0.0F, 0.70F, -1.56F, -0.70F, 0.27F, 0.31F, 8, true, true);
+		b.box(-0.20, 0.70, -0.42, 0.20, 1.24, -0.12).box(-0.13, 1.28, -0.38, 0.13, 1.54, -0.12);
+		b.colour(shade(0x7CE8FF, pulse));
+		b.pipe(0.02F, 4, 0.0F, 0.67F, -1.3F, 0.0F, 0.62F, 0.4F, 0.0F, 0.90F, 1.86F, 0.0F, 0.34F, 1.1F, 0.0F, 0.16F, -0.3F, 0.0F, 0.34F, -1.36F);
+		b.twoSided(false).layer(Layer.SOLID).worldLight().white();
 	}
 
 	/** The fire of the drum and of the pipes. */

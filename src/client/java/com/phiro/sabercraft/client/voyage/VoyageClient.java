@@ -50,6 +50,7 @@ public final class VoyageClient {
 		VoyageSounds.init();
 		VoyageEffects.init();
 		VoyageScreens.init();
+		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
 	}
 
 	/** Takes everything the server says of that kind. */

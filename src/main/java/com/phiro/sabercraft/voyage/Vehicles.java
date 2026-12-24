@@ -338,6 +338,9 @@ public final class Vehicles implements Feature {
 		tag.putString("what", "off");
 		tag.putBoolean("quiet", true);
 		s.cue("ride", tag);
+		tag = new CompoundTag();
+		tag.putString("what", "clear");
+		s.cue("ride.game", tag);
 		show(s, r);
 	}
 

@@ -203,6 +203,7 @@ public final class VoyagePlay {
 				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
+			case "ride" -> this.ride(words);
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
@@ -334,6 +335,87 @@ public final class VoyagePlay {
 	}
 
 	// --- The player ------------------------------------------------------------------------------------------
+
+	/** ride speeder|boat|off|call|fog|where, ride race x z x z ... [with rivals], ride chase x z x z ... */
+	private void ride(String[] words) {
+		String what = words.length > 1 ? words[1] : "";
+
+		switch (what) {
+			case "speeder" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.speeder(s, false));
+			case "boat" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.boat(s));
+			case "off" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.off(s));
+			case "call" -> this.server(s -> SaberCraft.LOGGER.info("PLAY called: {}", com.phiro.sabercraft.voyage.Vehicles.call(s)));
+			case "stop" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.stopGame(s));
+			case "where" -> {
+				String text = this.context.computeOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+				return b == null ? "none" : String.format("speed %.2f at %.1f %.1f %.1f over %.2f yaw %.0f pitch %.0f roll %.0f flying %s, player off by %.2f", b.speed(), b.x, b.y, b.z, b.y - b.ground, b.yaw,
+						b.pitch, b.roll, b.flying, client.player.position().distanceTo(b.pos()));
+				});
+				SaberCraft.LOGGER.info("PLAY ride " + text);
+			}
+			case "race", "chase" -> {
+				java.util.List<String> rivals = new java.util.ArrayList<>();
+				double[] xz = new double[words.length - 2];
+				int n = 0;
+
+				for (int i = 2; i < words.length; i++) {
+					if (Character.isLetter(words[i].charAt(0))) {
+						rivals.add(words[i]);
+					} else {
+						xz[n++] = Double.parseDouble(words[i]);
+					}
+				}
+
+				double[] way = java.util.Arrays.copyOf(xz, n);
+				this.server(s -> {
+					var course = com.phiro.sabercraft.voyage.vehicle.Course.through("test", way);
+
+					if (what.equals("race")) {
+						com.phiro.sabercraft.voyage.Vehicles.race(s, course, rivals, result -> SaberCraft.LOGGER.info("PLAY race over: {}", result));
+					} else {
+						var actor = s.cast("test.runner", rivals.isEmpty() ? "dax" : rivals.getFirst(), new com.phiro.sabercraft.voyage.Where(com.phiro.sabercraft.voyage.Where.PLANET, course.at(4.0), course.yaw(4.0)));
+						com.phiro.sabercraft.voyage.Vehicles.speeder(s, new com.phiro.sabercraft.voyage.Where(com.phiro.sabercraft.voyage.Where.PLANET, course.at(0.0).add(0.0, 0.6, 0.0), course.yaw(0.5)), false);
+						com.phiro.sabercraft.voyage.Vehicles.chase(s, actor, course, () -> SaberCraft.LOGGER.info("PLAY chase over")).throwing(70);
+					}
+				});
+			}
+			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
+			case "along" -> this.along(words);
+			default -> throw new IllegalArgumentException("no such ride");
+		}
+	}
+
+	/** ride along seconds x z x z ...: steers from point to point with the keys. */
+	private void along(String[] words) {
+		int ticks = (int) (Double.parseDouble(words[2]) * 20.0);
+		int[] at = {3};
+
+		for (int i = 0; i < ticks && at[0] + 1 < words.length; i++) {
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null) {
+					return;
+				}
+
+				Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+				double dx = Double.parseDouble(words[at[0]]) - (b.x - corner.x);
+				double dz = Double.parseDouble(words[at[0] + 1]) - (b.z - corner.z);
+
+				if (dx * dx + dz * dz < 36.0) {
+					at[0] += 2;
+				}
+
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
+				boolean fast = Math.abs(off) < 35.0F || b.speed() < 0.5;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(fast, false, off < -4.0F, off > 4.0F, false, false, Math.abs(off) < 10.0F);
+			});
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
+	}
 
 	private void look(String[] words) {
 		String at = words[1];

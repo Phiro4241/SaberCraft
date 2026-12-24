@@ -1,0 +1,26 @@
+# Riding, races, chases, flying. (Phase 34)
+
+$use.ride.speeder = Aufsteigen | Get on
+$hint.speeder.inside = Hier drin hört dich kein Speeder. Geh nach draußen. | No speeder can hear you in here. Go outside.
+$hint.speeder.room = Hier ist zu wenig Platz für deinen Speeder. | There isn't enough room for your speeder here.
+$hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.
+$fail.lost = Du hast die Spur verloren. | You have lost the trail.
+
+# The keys.
+$ride.key.go = Gas geben | Speed up
+$ride.key.brake = Bremsen, zurück | Brake, back up
+$ride.key.steer = Lenken | Steer
+$ride.key.boost = Schub | Boost
+$ride.key.hop = Hüpfen | Hop
+$ride.key.off = Absteigen | Get off
+$ride.close = Haarscharf | That was close
+
+# Races.
+$race.go = Los | Go
+$race.place = Platz %s/%s | Place %s/%s
+$race.missed = Tor verpasst. Fahr zurück. | You missed a gate. Turn around.
+$race.giveup = Aufgeben | Give up
+$race.won = Gewonnen | You win
+$race.finished = Platz %s | Place %s
+$race.home = Im Ziel | Finished
+$race.best = Neue Bestzeit | New best time
