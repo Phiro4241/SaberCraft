@@ -7,7 +7,7 @@ package com.phiro.sabercraft.client.interior;
  */
 public final class InteriorAtlas {
 	public static final int TILE = 64;
-	public static final int GRID = 16;
+	public static final int GRID = 32;
 
 	/** Star Destroyer plating: big plates */
 	public static final int IMP_HULL_A = 0;

@@ -2,7 +2,7 @@
 
 Every surface of the walkable Star Destroyer and Millennium Falcon that the client draws as a model
 (wall panels, floors, ceilings, consoles, screens, pipes, the outer hull plating, engine glow) takes
-its picture from one atlas: 16 x 16 tiles of 64 x 64 pixels. Everything is painted here in code
+its picture from one atlas: 32 x 32 tiles (16 x 16 until Phase 33) of 64 x 64 pixels. Everything is painted here in code
 from noise, panel lines, rivets and light masks; nothing is taken from films or games. The look is
 inspired by the two ships (cold grey Imperial panels with light strips, the worn off-white padding
 and the cluttered machinery of a freighter), not copied.
@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 TILE = 64
-GRID = 16
+GRID = 32
 OUT_PNG = os.path.join("src", "client", "resources", "assets", "sabercraft", "textures", "interior", "atlas.png")
 OUT_JAVA = os.path.join("src", "client", "java", "com", "phiro", "sabercraft", "client", "interior", "InteriorAtlas.java")
 

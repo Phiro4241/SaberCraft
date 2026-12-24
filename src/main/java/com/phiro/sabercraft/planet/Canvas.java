@@ -1,0 +1,382 @@
+package com.phiro.sabercraft.planet;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Phase 34: what an {@link Area} builds with (map space). Cells it does not touch keep the land (or
+ * what an area before it built). Besides blocks it places props (models the client bakes into the
+ * land, with their own collision), and names places ("marks") and rooms ("zones") the story uses.
+ */
+public final class Canvas {
+	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
+	private final OsmaraMap map;
+	private final OsmaraMap.Built own;
+	private final Area area;
+
+	Canvas(OsmaraMap map, OsmaraMap.Built own, Area area) {
+		this.map = map;
+		this.own = own;
+		this.area = area;
+	}
+
+	// --- Cells -------------------------------------------------------------------------------------
+
+	public boolean inside(int x, int y, int z) {
+		return x >= this.area.x0() && x < this.area.x1() && z >= this.area.z0() && z < this.area.z1() && y >= 0 && y < Osmara.HEIGHT;
+	}
+
+	public BlockState get(int x, int y, int z) {
+		if (y < 0 || y >= Osmara.HEIGHT) {
+			return AIR;
+		}
+
+		BlockState mine = this.own.get(x, y, z);
+		return mine != null ? mine : this.map.before(this.own.order, x, y, z);
+	}
+
+	/** Puts a block (outside the area's bounds nothing happens). */
+	public void set(int x, int y, int z, BlockState state) {
+		if (this.inside(x, y, z)) {
+			this.own.set(x, y, z, state);
+		}
+	}
+
+	public void set(int x, int y, int z, OsmaraBlocks.Cube cube) {
+		this.set(x, y, z, cube.state());
+	}
+
+	public void set(int x, int y, int z, Block block) {
+		this.set(x, y, z, block.defaultBlockState());
+	}
+
+	public void air(int x, int y, int z) {
+		this.set(x, y, z, AIR);
+	}
+
+	public boolean isAir(int x, int y, int z) {
+		return this.get(x, y, z).isAir();
+	}
+
+	/** Whether a cell is empty or holds only something one walks through (grass, an anchor, snow). */
+	public boolean open(int x, int y, int z) {
+		BlockState state = this.get(x, y, z);
+		return state.isAir() || OsmaraBlocks.anchor(state) || !state.blocksMotion();
+	}
+
+	/** The highest solid cell of the land alone (without what areas built). */
+	public int land(int x, int z) {
+		return this.map.surface(x, z);
+	}
+
+	/** The highest solid cell now, looking down from {@code from}. */
+	public int top(int x, int z, int from) {
+		for (int y = Math.min(from, Osmara.HEIGHT - 1); y > 0; y--) {
+			if (!this.open(x, y, z)) {
+				return y;
+			}
+		}
+
+		return 0;
+	}
+
+	public int top(int x, int z) {
+		return this.top(x, z, Osmara.HEIGHT - 1);
+	}
+
+	// --- Shapes ------------------------------------------------------------------------------------
+
+	/** A block chosen by the place (for mixed walls and floors). */
+	@FunctionalInterface
+	public interface Paint {
+		/** The block for a cell, or null to leave it. */
+		BlockState at(int x, int y, int z);
+	}
+
+	/** A mix of materials: each cell takes one of them, always the same one. */
+	public static Paint mix(int seed, Object... materials) {
+		BlockState[] states = new BlockState[materials.length];
+
+		for (int i = 0; i < materials.length; i++) {
+			states[i] = state(materials[i]);
+		}
+
+		return (x, y, z) -> states[(int) (Noise.hash(x, y, z, seed) * states.length)];
+	}
+
+	/** Mostly {@code main}, here and there one of the others ({@code share}: 0..1). */
+	public static Paint worn(int seed, float share, Object main, Object... others) {
+		BlockState base = state(main);
+		BlockState[] states = new BlockState[others.length];
+
+		for (int i = 0; i < others.length; i++) {
+			states[i] = state(others[i]);
+		}
+
+		return (x, y, z) -> Noise.hash(x, y, z, seed) < share ? states[(int) (Noise.hash(x, y, z, seed + 1) * states.length)] : base;
+	}
+
+	/** A block state from a state, a block or one of the planet's cubes. */
+	public static BlockState state(Object material) {
+		return switch (material) {
+			case BlockState state -> state;
+			case Block block -> block.defaultBlockState();
+			case OsmaraBlocks.Cube cube -> cube.state();
+			case OsmaraBlocks.Family family -> family.full();
+			default -> throw new IllegalArgumentException("Not a material: " + material);
+		};
+	}
+
+	/** Fills a box; both corners included, in any order. */
+	public void fill(int xa, int ya, int za, int xb, int yb, int zb, Paint paint) {
+		for (int y = Math.min(ya, yb); y <= Math.max(ya, yb); y++) {
+			for (int x = Math.min(xa, xb); x <= Math.max(xa, xb); x++) {
+				for (int z = Math.min(za, zb); z <= Math.max(za, zb); z++) {
+					BlockState state = paint.at(x, y, z);
+
+					if (state != null) {
+						this.set(x, y, z, state);
+					}
+				}
+			}
+		}
+	}
+
+	public void fill(int xa, int ya, int za, int xb, int yb, int zb, Object material) {
+		BlockState state = state(material);
+		this.fill(xa, ya, za, xb, yb, zb, (Paint) (x, y, z) -> state);
+	}
+
+	public void clear(int xa, int ya, int za, int xb, int yb, int zb) {
+		this.fill(xa, ya, za, xb, yb, zb, AIR);
+	}
+
+	/** The four walls of a box (no floor, no ceiling). */
+	public void walls(int xa, int ya, int za, int xb, int yb, int zb, Paint paint) {
+		int x0 = Math.min(xa, xb);
+		int x1 = Math.max(xa, xb);
+		int z0 = Math.min(za, zb);
+		int z1 = Math.max(za, zb);
+		this.fill(x0, ya, z0, x1, yb, z1, (x, y, z) -> x == x0 || x == x1 || z == z0 || z == z1 ? paint.at(x, y, z) : null);
+	}
+
+	public void walls(int xa, int ya, int za, int xb, int yb, int zb, Object material) {
+		BlockState state = state(material);
+		this.walls(xa, ya, za, xb, yb, zb, (Paint) (x, y, z) -> state);
+	}
+
+	/** A flat disc of cells whose middles lie within {@code radius} of a point. */
+	public void disc(double cx, int y, double cz, double radius, Paint paint) {
+		for (int x = (int) Math.floor(cx - radius); x <= Math.ceil(cx + radius); x++) {
+			for (int z = (int) Math.floor(cz - radius); z <= Math.ceil(cz + radius); z++) {
+				if (Math.hypot(x + 0.5 - cx, z + 0.5 - cz) <= radius) {
+					BlockState state = paint.at(x, y, z);
+
+					if (state != null) {
+						this.set(x, y, z, state);
+					}
+				}
+			}
+		}
+	}
+
+	/** An upright pillar or tower, solid. */
+	public void cylinder(double cx, int y0, double cz, double radius, int y1, Paint paint) {
+		for (int y = y0; y <= y1; y++) {
+			this.disc(cx, y, cz, radius, paint);
+		}
+	}
+
+	/** The wall of a round tower: cells between two radii. */
+	public void tube(double cx, int y0, double cz, double inner, double outer, int y1, Paint paint) {
+		for (int y = y0; y <= y1; y++) {
+			this.disc(cx, y, cz, outer, (x, yy, z) -> Math.hypot(x + 0.5 - cx, z + 0.5 - cz) > inner ? paint.at(x, yy, z) : null);
+		}
+	}
+
+	/** Cells along a line in space, {@code radius} thick (0: one cell). */
+	public void line(double xa, double ya, double za, double xb, double yb, double zb, double radius, Paint paint) {
+		double length = Math.sqrt((xb - xa) * (xb - xa) + (yb - ya) * (yb - ya) + (zb - za) * (zb - za));
+		int steps = Math.max(1, (int) Math.ceil(length * 2.0));
+
+		for (int i = 0; i <= steps; i++) {
+			double t = i / (double) steps;
+			this.ball(xa + (xb - xa) * t, ya + (yb - ya) * t, za + (zb - za) * t, radius, paint);
+		}
+	}
+
+	public void ball(double cx, double cy, double cz, double radius, Paint paint) {
+		if (radius < 0.5) {
+			int x = (int) Math.floor(cx);
+			int y = (int) Math.floor(cy);
+			int z = (int) Math.floor(cz);
+			BlockState state = paint.at(x, y, z);
+
+			if (state != null) {
+				this.set(x, y, z, state);
+			}
+
+			return;
+		}
+
+		for (int x = (int) Math.floor(cx - radius); x <= Math.ceil(cx + radius); x++) {
+			for (int y = (int) Math.floor(cy - radius); y <= Math.ceil(cy + radius); y++) {
+				for (int z = (int) Math.floor(cz - radius); z <= Math.ceil(cz + radius); z++) {
+					double dx = x + 0.5 - cx;
+					double dy = y + 0.5 - cy;
+					double dz = z + 0.5 - cz;
+
+					if (dx * dx + dy * dy + dz * dz <= radius * radius) {
+						BlockState state = paint.at(x, y, z);
+
+						if (state != null) {
+							this.set(x, y, z, state);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/** Fills down from {@code y} to the ground under a cell (posts, foundations). */
+	public void down(int x, int y, int z, Paint paint) {
+		for (int yy = y; yy > 1; yy--) {
+			if (!this.open(x, yy, z)) {
+				return;
+			}
+
+			BlockState state = paint.at(x, yy, z);
+
+			if (state != null) {
+				this.set(x, yy, z, state);
+			}
+		}
+	}
+
+	/** Water in a cell. */
+	public void water(int x, int y, int z) {
+		this.set(x, y, z, Blocks.WATER.defaultBlockState());
+	}
+
+	/** A block turned to a side, for blocks that have one (lanterns, barrels, ladders, ...). */
+	public static BlockState facing(Block block, Direction side) {
+		BlockState state = block.defaultBlockState();
+
+		if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+			return state.setValue(BlockStateProperties.HORIZONTAL_FACING, side);
+		}
+
+		return state.hasProperty(BlockStateProperties.FACING) ? state.setValue(BlockStateProperties.FACING, side) : state;
+	}
+
+	// --- Props -------------------------------------------------------------------------------------
+
+	/**
+	 * Places a prop ({@link PropType}) with its foot's middle at a point (map space), turned by
+	 * {@code yaw} degrees (0: its front to the south, 90: west, as a player looks). Its cell must be
+	 * open: the prop hangs on it (an anchor is put there). Returns whether it could be placed.
+	 */
+	public boolean prop(PropType type, double x, double y, double z, float yaw, int variant) {
+		int cx = (int) Math.floor(x);
+		int cy = (int) Math.floor(y + 0.001);
+		int cz = (int) Math.floor(z);
+
+		if (!this.inside(cx, cy, cz)) {
+			return false;
+		}
+
+		// The cell it hangs on: its own, else the nearest open one above or beside.
+		int[] cell = this.anchorCell(cx, cy, cz);
+
+		if (cell == null) {
+			return false;
+		}
+
+		BlockState there = this.get(cell[0], cell[1], cell[2]);
+
+		if (!OsmaraBlocks.anchor(there)) {
+			this.own.set(cell[0], cell[1], cell[2], there.getFluidState().isEmpty() ? OsmaraBlocks.ANCHOR : OsmaraBlocks.ANCHOR_WET);
+		}
+
+		OsmaraMap.Prop prop = new OsmaraMap.Prop(type, x, y, z, yaw, variant, BlockPos.asLong(cell[0], cell[1], cell[2]));
+		this.own.props.add(prop);
+
+		for (AABB box : type.solid(prop)) {
+			this.solid(box);
+		}
+
+		return true;
+	}
+
+	public boolean prop(PropType type, double x, double y, double z, float yaw) {
+		return this.prop(type, x, y, z, yaw, (int) (Noise.hash((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z), 901) * 1024));
+	}
+
+	public boolean prop(String id, double x, double y, double z, float yaw) {
+		return this.prop(PropType.of(id), x, y, z, yaw);
+	}
+
+	public boolean prop(String id, double x, double y, double z, float yaw, int variant) {
+		return this.prop(PropType.of(id), x, y, z, yaw, variant);
+	}
+
+	private int[] anchorCell(int x, int y, int z) {
+		int[][] order = {{0, 0, 0}, {0, 1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 2, 0}, {1, 1, 0}, {-1, 1, 0}, {0, 1, 1}, {0, 1, -1}};
+
+		for (int[] o : order) {
+			BlockState state = this.get(x + o[0], y + o[1], z + o[2]);
+
+			if (this.inside(x + o[0], y + o[1], z + o[2]) && (state.isAir() || OsmaraBlocks.anchor(state) || state.is(Blocks.WATER) || state.is(Blocks.BARRIER))) {
+				return new int[] {x + o[0], y + o[1], z + o[2]};
+			}
+		}
+
+		return null;
+	}
+
+	/** Makes a box (map space) solid without showing anything: its cells collide with exactly this shape. */
+	public void solid(AABB box) {
+		for (int x = (int) Math.floor(box.minX + 1.0E-4); x <= (int) Math.floor(box.maxX - 1.0E-4); x++) {
+			for (int y = (int) Math.floor(box.minY + 1.0E-4); y <= (int) Math.floor(box.maxY - 1.0E-4); y++) {
+				for (int z = (int) Math.floor(box.minZ + 1.0E-4); z <= (int) Math.floor(box.maxZ - 1.0E-4); z++) {
+					BlockState state = this.get(x, y, z);
+
+					if (state.isAir()) {
+						this.set(x, y, z, Blocks.BARRIER);
+					} else if (!OsmaraBlocks.anchor(state) && !state.is(Blocks.BARRIER)) {
+						continue;
+					}
+
+					this.own.shape(x, y, z, new AABB(Math.max(0.0, box.minX - x), Math.max(0.0, box.minY - y), Math.max(0.0, box.minZ - z),
+							Math.min(1.0, box.maxX - x), Math.min(1.0, box.maxY - y), Math.min(1.0, box.maxZ - z)));
+				}
+			}
+		}
+	}
+
+	// --- Names -------------------------------------------------------------------------------------
+
+	/** Names a place to stand (the feet, map space) and the way one looks there. */
+	public void mark(String name, double x, double y, double z, float yaw) {
+		OsmaraMap.Mark before = this.own.marks.put(name, new OsmaraMap.Mark(name, x, y, z, yaw));
+
+		if (before != null) {
+			throw new IllegalStateException("Mark named twice: " + name);
+		}
+	}
+
+	/** Names a room or a quarter: {@code indoors} keeps wind, rain and fog out and mutes the outside. */
+	public void zone(String name, double x0, double y0, double z0, double x1, double y1, double z1, boolean indoors) {
+		this.own.zones.add(new OsmaraMap.Zone(name, new AABB(x0, y0, z0, x1, y1, z1), indoors));
+	}
+
+	/** A number 0..1 that belongs to a cell. */
+	public float random(int x, int y, int z, int salt) {
+		return Noise.hash(x, y, z, salt);
+	}
+}

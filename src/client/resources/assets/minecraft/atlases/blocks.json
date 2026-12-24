@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "prefix": "block/osmara/",
+      "source": "block/osmara"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sabercraft:interior/atlas"
+    }
+  ]
+}

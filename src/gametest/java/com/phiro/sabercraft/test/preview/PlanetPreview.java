@@ -1,0 +1,660 @@
+package com.phiro.sabercraft.test.preview;
+
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
+
+import javax.imageio.ImageIO;
+
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.SharedConstants;
+import net.minecraft.core.Direction;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.planet.PropModels;
+import com.phiro.sabercraft.planet.Noise;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
+
+/**
+ * Development tool (Phase 34, not part of the mod): draws pictures of the planet without the game,
+ * in seconds: the same map, the same block models and props, a plain light. For building and
+ * looking again quickly; the last look is always in the game.
+ *
+ * <pre>
+ * --map out.png [x0,z0,x1,z1]            the land from above
+ * --cam x,y,z,yaw,pitch[,fov] out.png    a view (map space, as a player looks)
+ * --at mark[,back,up] out.png            the view from a named place (optionally from behind it)
+ * --prop id[,variant] out.png            a prop, from two sides
+ * --model class#method out.png           a static method(MeshBuilder), from two sides
+ * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
+ * --check                                builds everything, reports, looks for faults
+ * </pre>
+ */
+public final class PlanetPreview {
+	private static int width = 1280;
+	private static int height = 720;
+	private static int radius = 112;
+	private static double hour = 11.0;
+	private static double tide = -1.0;
+	private static boolean fog = true;
+	private static BlockQuads quads;
+	private static BlockQuads.Texture atlas;
+
+	private PlanetPreview() {
+	}
+
+	public static void main(String[] args) throws Exception {
+		System.setProperty("java.awt.headless", "true");
+		SharedConstants.tryDetectVersion();
+		Bootstrap.bootStrap();
+		Path root = Path.of(System.getProperty("preview.root", "."));
+		Path jar = Path.of(System.getProperty("preview.client"));
+		quads = new BlockQuads(jar, List.of(root.resolve("src/client/resources"), root.resolve("src/main/resources")));
+		atlas = quads.texture("sabercraft:interior/atlas");
+		int code = 0;
+
+		for (int i = 0; i < args.length; i++) {
+			long start = System.nanoTime();
+
+			switch (args[i]) {
+				case "--hour" -> hour = Double.parseDouble(args[++i]);
+				case "--tide" -> tide = Double.parseDouble(args[++i]);
+				case "--radius" -> radius = Integer.parseInt(args[++i]);
+				case "--no-fog" -> fog = false;
+				case "--size" -> {
+					String[] s = args[++i].split("x");
+					width = Integer.parseInt(s[0]);
+					height = Integer.parseInt(s[1]);
+				}
+				case "--map" -> {
+					String out = args[++i];
+					int[] box = {-64, -64, 832, 832};
+
+					if (i + 1 < args.length && !args[i + 1].startsWith("--")) {
+						box = Arrays.stream(args[++i].split(",")).mapToInt(Integer::parseInt).toArray();
+					}
+
+					map(out, box);
+					done(out, start);
+				}
+				case "--cam" -> {
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					view(new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 75.0, args[++i]);
+					done(args[i], start);
+				}
+				case "--at" -> {
+					String[] parts = args[++i].split(",");
+					OsmaraMap.Mark mark = OsmaraMap.get().mark(parts[0]);
+					double back = parts.length > 1 ? Double.parseDouble(parts[1]) : 0.0;
+					double up = parts.length > 2 ? Double.parseDouble(parts[2]) : 0.0;
+					double a = Math.toRadians(mark.yaw());
+					Vec3 eye = mark.at().add(Math.sin(a) * back, 1.62 + up, -Math.cos(a) * back);
+					view(eye, mark.yaw(), Math.toDegrees(Math.atan2(up, Math.max(back, 1.0))), 75.0, args[++i]);
+					done(args[i], start);
+				}
+				case "--prop" -> {
+					String[] parts = args[++i].split(",");
+					PropModels.Model model = PropModels.of(parts[0]);
+
+					if (model == null) {
+						throw new IllegalArgumentException("No model for prop " + parts[0]);
+					}
+
+					int variant = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+					sheet(b -> model.draw(b, variant), args[++i]);
+					done(args[i], start);
+				}
+				case "--model" -> {
+					String[] parts = args[++i].split("#");
+					Method method = Class.forName(parts[0]).getDeclaredMethod(parts[1], MeshBuilder.class);
+					method.setAccessible(true);
+					sheet(b -> {
+						try {
+							method.invoke(null, b);
+						} catch (ReflectiveOperationException e) {
+							throw new IllegalStateException(e);
+						}
+					}, args[++i]);
+					done(args[i], start);
+				}
+				case "--check" -> code = PlanetCheck.run();
+				default -> throw new IllegalArgumentException(args[i]);
+			}
+		}
+
+		System.exit(code);
+	}
+
+	private static void done(String out, long start) {
+		System.out.printf("%s (%.1f s)%n", out, (System.nanoTime() - start) / 1.0E9);
+	}
+
+	private static void save(int[] pixels, int w, int h, String out) throws Exception {
+		BufferedImage image = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+		image.setRGB(0, 0, w, h, pixels, 0, w);
+		File file = new File(out);
+
+		if (file.getParentFile() != null) {
+			Files.createDirectories(file.getParentFile().toPath());
+		}
+
+		ImageIO.write(image, out.endsWith(".jpg") ? "jpg" : "png", file);
+	}
+
+	// --- From above --------------------------------------------------------------------------------
+
+	private static void map(String out, int[] box) throws Exception {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		int w = box[2] - box[0];
+		int h = box[3] - box[1];
+		int[] tops = new int[w * h];
+		int[] pixels = new int[w * h];
+		IntStream.range(0, h).parallel().forEach(j -> {
+			for (int i = 0; i < w; i++) {
+				int x = box[0] + i;
+				int z = box[1] + j;
+				int y = 230;
+
+				while (y > 0 && map.at(x, y, z).isAir()) {
+					y--;
+				}
+
+				tops[i + j * w] = y;
+				pixels[i + j * w] = average(map.at(x, y, z), Noise.hash(x, y, z, 1));
+			}
+		});
+		int[] shaded = new int[w * h];
+
+		for (int j = 0; j < h; j++) {
+			for (int i = 0; i < w; i++) {
+				int y = tops[i + j * w];
+				int west = i > 0 ? tops[i - 1 + j * w] : y;
+				int north = j > 0 ? tops[i + (j - 1) * w] : y;
+				double slope = Math.max(-1.0, Math.min(1.0, ((y - west) + (y - north)) * 0.16));
+				double light = 0.80 + slope * 0.35 + (y - 70) * 0.0022;
+				shaded[i + j * w] = scale(pixels[i + j * w], light);
+
+				if ((box[0] + i) % 100 == 0 && ((box[1] + j) % 10) < 2 || (box[1] + j) % 100 == 0 && (box[0] + i) % 10 < 2) {
+					shaded[i + j * w] = 0xFF4040;
+				}
+			}
+		}
+
+		save(shaded, w, h, out);
+	}
+
+	private static int average(BlockState state, float hash) {
+		List<List<BlockQuads.Quad>> all = quads.of(state);
+		List<BlockQuads.Quad> list = all.get((int) (hash * all.size()));
+
+		for (BlockQuads.Quad quad : list) {
+			if (quad.face == Direction.UP) {
+				return tint(mean(quad.texture), state, quad.tint);
+			}
+		}
+
+		return list.isEmpty() ? 0x707070 : tint(mean(list.getFirst().texture), state, list.getFirst().tint);
+	}
+
+	private static int mean(BlockQuads.Texture t) {
+		long r = 0;
+		long g = 0;
+		long b = 0;
+		long n = 0;
+
+		for (int c : t.argb()) {
+			if (c >>> 24 > 30) {
+				r += c >> 16 & 255;
+				g += c >> 8 & 255;
+				b += c & 255;
+				n++;
+			}
+		}
+
+		return n == 0 ? 0x808080 : (int) (r / n) << 16 | (int) (g / n) << 8 | (int) (b / n);
+	}
+
+	private static int scale(int c, double f) {
+		int r = (int) Math.min(255, (c >> 16 & 255) * f);
+		int g = (int) Math.min(255, (c >> 8 & 255) * f);
+		int b = (int) Math.min(255, (c & 255) * f);
+		return r << 16 | g << 8 | b;
+	}
+
+	/** The planet's colours for grass and leaves (as the client has them). */
+	private static int tint(int c, BlockState state, int index) {
+		if (index < 0) {
+			return c;
+		}
+
+		int t = state.is(Blocks.WATER) ? 0x5FA8A6 : state.is(Blocks.REDSTONE_WIRE) ? 0xB02010 : 0xB7A777;
+		return (c >> 16 & 255) * (t >> 16 & 255) / 255 << 16 | (c >> 8 & 255) * (t >> 8 & 255) / 255 << 8 | (c & 255) * (t & 255) / 255;
+	}
+
+	// --- A view ------------------------------------------------------------------------------------
+
+	private static void view(Vec3 eye, double yaw, double pitch, double fov, String out) throws Exception {
+		OsmaraMap map = OsmaraMap.get();
+		int r = radius;
+		int x0 = (int) Math.floor(eye.x) - r;
+		int z0 = (int) Math.floor(eye.z) - r;
+		// Blocks behind the eye are not needed: the box is moved ahead a little.
+		double a = Math.toRadians(yaw);
+		x0 += (int) Math.round(-Math.sin(a) * r * 0.55 * Math.cos(Math.toRadians(pitch)));
+		z0 += (int) Math.round(Math.cos(a) * r * 0.55 * Math.cos(Math.toRadians(pitch)));
+		x0 = Math.floorDiv(x0, 16) * 16;
+		z0 = Math.floorDiv(z0, 16) * 16;
+		int n = Math.floorDiv(r * 2 + 31, 16) * 16;
+		Cells cells = new Cells(map, x0, z0, n);
+		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog));
+		cells.draw(raster, eye);
+		save(raster.finish(), width, height, out);
+	}
+
+	/** A model on a neutral floor, seen from its front right and its back left. */
+	private static void sheet(java.util.function.Consumer<MeshBuilder> model, String out) throws Exception {
+		List<BlockQuads.Quad> list = new ArrayList<>();
+		model.accept(new MeshBuilder(sink(list, 0.0, 0.0, 0.0, 0.0F)));
+		float[] lo = {1.0E9F, 1.0E9F, 1.0E9F};
+		float[] hi = {-1.0E9F, -1.0E9F, -1.0E9F};
+
+		for (BlockQuads.Quad quad : list) {
+			for (int i = 0; i < 12; i++) {
+				lo[i % 3] = Math.min(lo[i % 3], quad.xyz[i]);
+				hi[i % 3] = Math.max(hi[i % 3], quad.xyz[i]);
+			}
+		}
+
+		System.out.printf("%d quads, x %.2f..%.2f, y %.2f..%.2f, z %.2f..%.2f%n", list.size(), lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]);
+		double size = Math.max(1.0, Math.max(hi[0] - lo[0], Math.max(hi[1] - lo[1], hi[2] - lo[2])));
+		Vec3 middle = new Vec3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+		int w = width / 2;
+		int[] both = new int[width * height];
+		BlockQuads.Texture floor = quads.texture("minecraft:block/light_gray_concrete");
+
+		for (int side = 0; side < 2; side++) {
+			double yaw = side == 0 ? 145.0 : -35.0;
+			double angle = Math.toRadians(yaw);
+			double back = size * 1.45 + 0.6;
+			Vec3 eye = middle.add(Math.sin(angle) * back, size * 0.55, -Math.cos(angle) * back);
+			double pitch = Math.toDegrees(Math.atan2(size * 0.55, back));
+			Raster raster = new Raster(w, height, eye, yaw, pitch, 50.0, new Sky(13.0, -1.0, false));
+
+			for (int x = -8; x < 8; x++) {
+				for (int z = -8; z < 8; z++) {
+					BlockQuads.Quad quad = new BlockQuads.Quad();
+					float fx = x + (float) Math.floor(middle.x);
+					float fz = z + (float) Math.floor(middle.z);
+					float y = Math.min(0.0F, lo[1]);
+					System.arraycopy(new float[] {fx, y, fz, fx, y, fz + 1, fx + 1, y, fz + 1, fx + 1, y, fz}, 0, quad.xyz, 0, 12);
+					System.arraycopy(new float[] {0, 0, 0, 1, 1, 1, 1, 0}, 0, quad.uv, 0, 8);
+					quad.texture = floor;
+					float shade = (x + z & 1) == 0 ? 0.50F : 0.56F;
+					raster.quad(quad.xyz, quad.uv, floor, 0xFFFFFF, new float[] {shade, shade, shade, shade}, false);
+				}
+			}
+
+			for (BlockQuads.Quad quad : list) {
+				float shade = quad.bright ? 1.0F : shade(quad);
+				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright);
+			}
+
+			int[] pixels = raster.finish();
+
+			for (int j = 0; j < height; j++) {
+				System.arraycopy(pixels, j * w, both, j * width + side * w, w);
+			}
+		}
+
+		save(both, width, height, out);
+	}
+
+	/** How bright a quad is by the way it faces, as the game shades. */
+	static float shade(BlockQuads.Quad q) {
+		float ux = q.xyz[3] - q.xyz[0];
+		float uy = q.xyz[4] - q.xyz[1];
+		float uz = q.xyz[5] - q.xyz[2];
+		float vx = q.xyz[9] - q.xyz[0];
+		float vy = q.xyz[10] - q.xyz[1];
+		float vz = q.xyz[11] - q.xyz[2];
+		float nx = uy * vz - uz * vy;
+		float ny = uz * vx - ux * vz;
+		float nz = ux * vy - uy * vx;
+		float l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+
+		if (l < 1.0E-9F) {
+			return 1.0F;
+		}
+
+		nx /= l;
+		ny /= l;
+		nz /= l;
+		return nx * nx * 0.6F + ny * ny * (ny > 0 ? 1.0F : 0.5F) + nz * nz * 0.8F;
+	}
+
+	/** Collects a model's quads, moved and turned to a place. */
+	static MeshBuilder.Sink sink(List<BlockQuads.Quad> out, double x, double y, double z, float yaw) {
+		float cos = (float) Math.cos(Math.toRadians(yaw));
+		float sin = (float) Math.sin(Math.toRadians(yaw));
+		return (layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			BlockQuads.Quad quad = new BlockQuads.Quad();
+
+			for (int i = 0; i < 4; i++) {
+				float px = p[i * 5];
+				float pz = p[i * 5 + 2];
+				quad.xyz[i * 3] = (float) (x + px * cos - pz * sin);
+				quad.xyz[i * 3 + 1] = (float) (y + p[i * 5 + 1]);
+				quad.xyz[i * 3 + 2] = (float) (z + px * sin + pz * cos);
+				quad.uv[i * 2] = p[i * 5 + 3];
+				quad.uv[i * 2 + 1] = p[i * 5 + 4];
+			}
+
+			quad.texture = atlas;
+			quad.tint = colours[0];
+			quad.bright = lightMode == 1 || layer == MeshBuilder.Layer.GLOW || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.LIGHT;
+			quad.cull = null;
+			// (Which of the layers are drawn see-through is kept in the face, a preview's shortcut.)
+			quad.shade = layer == MeshBuilder.Layer.SOLID;
+			out.add(quad);
+		};
+	}
+
+	/** The cells round the eye, with their light. */
+	private static final class Cells {
+		private static final int H = 224;
+		private final OsmaraMap map;
+		private final int x0;
+		private final int z0;
+		private final int n;
+		private final BlockState[] cells;
+		private final byte[] sky;
+		private final byte[] block;
+
+		Cells(OsmaraMap map, int x0, int z0, int n) {
+			this.map = map;
+			this.x0 = x0;
+			this.z0 = z0;
+			this.n = n;
+			this.cells = new BlockState[n * n * H];
+			this.sky = new byte[n * n * H];
+			this.block = new byte[n * n * H];
+			map.buildAll();
+			IntStream.range(0, (n / 16) * (n / 16)).parallel().forEach(i -> map.chunk((x0 >> 4) + i % (n / 16), (z0 >> 4) + i / (n / 16),
+					(x, y, z, state) -> {
+						if (y < H) {
+							this.cells[this.at(x - x0, y, z - z0)] = state;
+						}
+					}));
+			this.light();
+		}
+
+		private int at(int i, int y, int k) {
+			return (i + k * this.n) * H + y;
+		}
+
+		private boolean in(int i, int y, int k) {
+			return i >= 0 && k >= 0 && i < this.n && k < this.n && y >= 0 && y < H;
+		}
+
+		private void light() {
+			int[] queue = new int[1 << 22];
+			int head = 0;
+			int tail = 0;
+
+			for (int i = 0; i < this.n; i++) {
+				for (int k = 0; k < this.n; k++) {
+					for (int y = H - 1; y >= 0; y--) {
+						int c = this.at(i, y, k);
+						BlockState s = this.cells[c];
+
+						if (s != null && !s.propagatesSkylightDown()) {
+							break;
+						}
+
+						this.sky[c] = 15;
+					}
+				}
+			}
+
+			for (int i = 1; i < this.n - 1; i++) {
+				for (int k = 1; k < this.n - 1; k++) {
+					for (int y = 0; y < H; y++) {
+						int c = this.at(i, y, k);
+
+						if (this.sky[c] == 15 && (this.dark(i + 1, y, k) || this.dark(i - 1, y, k) || this.dark(i, y, k + 1) || this.dark(i, y, k - 1)) && tail < queue.length) {
+							queue[tail++] = c;
+						}
+					}
+				}
+			}
+
+			this.spread(this.sky, queue, head, tail);
+			tail = 0;
+
+			for (int c = 0; c < this.cells.length; c++) {
+				BlockState s = this.cells[c];
+
+				if (s != null && s.getLightEmission() > 0) {
+					this.block[c] = (byte) s.getLightEmission();
+					queue[tail++] = c;
+				}
+			}
+
+			this.spread(this.block, queue, 0, tail);
+		}
+
+		private boolean dark(int i, int y, int k) {
+			int c = this.at(i, y, k);
+			return this.sky[c] == 0 && (this.cells[c] == null || !this.cells[c].isSolidRender());
+		}
+
+		private void spread(byte[] light, int[] queue, int head, int tail) {
+			int mask = queue.length - 1;
+			long h = head;
+			long t = tail;
+
+			while (h < t) {
+				int c = queue[(int) (h++ & mask)];
+				int y = c % H;
+				int col = c / H;
+				int i = col % this.n;
+				int k = col / this.n;
+				int level = light[c];
+
+				for (Direction d : Direction.values()) {
+					int ii = i + d.getStepX();
+					int yy = y + d.getStepY();
+					int kk = k + d.getStepZ();
+
+					if (!this.in(ii, yy, kk)) {
+						continue;
+					}
+
+					int o = this.at(ii, yy, kk);
+					BlockState s = this.cells[o];
+					int next = level - Math.max(1, s == null ? 0 : s.getLightDampening());
+
+					if (next > light[o] && t - h < mask) {
+						light[o] = (byte) next;
+						queue[(int) (t++ & mask)] = o;
+					}
+				}
+			}
+		}
+
+		private boolean opaque(int i, int y, int k) {
+			if (!this.in(i, y, k)) {
+				return false;
+			}
+
+			BlockState s = this.cells[this.at(i, y, k)];
+			return s != null && s.isSolidRender();
+		}
+
+		/** The light at a corner of a face: the mean of the open cells round it, darker the more are solid. */
+		private float corner(Raster raster, float x, float y, float z, Direction d) {
+			float sky = 0;
+			float block = 0;
+			int open = 0;
+			int solid = 0;
+
+			for (int m = 0; m < 4; m++) {
+				float e = 0.25F;
+				float da = (m & 1) == 0 ? -e : e;
+				float db = (m & 2) == 0 ? -e : e;
+				float px = x + d.getStepX() * 0.3F + (d.getAxis() == Direction.Axis.X ? 0 : da);
+				float py = y + d.getStepY() * 0.3F + (d.getAxis() == Direction.Axis.Y ? 0 : d.getAxis() == Direction.Axis.X ? da : db);
+				float pz = z + d.getStepZ() * 0.3F + (d.getAxis() == Direction.Axis.Z ? 0 : db);
+				int i = (int) Math.floor(px);
+				int yy = (int) Math.floor(py);
+				int k = (int) Math.floor(pz);
+
+				if (!this.in(i, yy, k)) {
+					sky += 15;
+					open++;
+				} else if (this.opaque(i, yy, k)) {
+					solid++;
+				} else {
+					int c = this.at(i, yy, k);
+					sky += this.sky[c];
+					block += this.block[c];
+					open++;
+				}
+			}
+
+			if (open == 0) {
+				return 0.02F;
+			}
+
+			return raster.sky.light(sky / open, block / open) * (1.0F - solid * 0.17F);
+		}
+
+		void draw(Raster raster, Vec3 eye) {
+			int threads = 4;
+			List<List<Runnable>> none = List.of();
+			IntStream.range(0, threads).parallel().forEach(part -> {
+				float[] xyz = new float[12];
+				float[] light = new float[4];
+
+				for (int k = part; k < this.n; k += threads) {
+					for (int i = 0; i < this.n; i++) {
+						if (!raster.column(this.x0 + i, this.z0 + k)) {
+							continue;
+						}
+
+						for (int y = 1; y < H; y++) {
+							BlockState s = this.cells[this.at(i, y, k)];
+
+							if (s == null) {
+								continue;
+							}
+
+							this.block(raster, s, i, y, k, xyz, light);
+						}
+					}
+				}
+			});
+		}
+
+		private void block(Raster raster, BlockState s, int i, int y, int k, float[] xyz, float[] light) {
+			int x = this.x0 + i;
+			int z = this.z0 + k;
+
+			if (OsmaraBlocks.anchor(s)) {
+				int c = this.at(i, y, k);
+				float l = raster.sky.light(this.sky[c], this.block[c]);
+
+				for (OsmaraMap.Prop prop : this.map.props(x, y, z)) {
+					PropModels.Model model = PropModels.of(prop.type().id);
+
+					if (model == null) {
+						System.err.println("No model for prop " + prop.type().id);
+						continue;
+					}
+
+					List<BlockQuads.Quad> list = new ArrayList<>();
+					model.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop.variant());
+
+					for (BlockQuads.Quad q : list) {
+						Arrays.fill(light, q.bright ? 1.0F : l * shade(q));
+						raster.quad(q.xyz, q.uv, q.texture, q.tint, light, q.bright);
+					}
+				}
+
+				return;
+			}
+
+			boolean hidden = this.opaque(i + 1, y, k) && this.opaque(i - 1, y, k) && this.opaque(i, y + 1, k) && this.opaque(i, y - 1, k)
+					&& this.opaque(i, y, k + 1) && this.opaque(i, y, k - 1);
+
+			if (hidden) {
+				return;
+			}
+
+			if (!s.getFluidState().isEmpty()) {
+				BlockState above = y + 1 < H ? this.cells[this.at(i, y + 1, k)] : null;
+
+				if (above == null || above.getFluidState().isEmpty()) {
+					float t = y + 0.88F;
+					float[] p = {x, t, z, x, t, z + 1, x + 1, t, z + 1, x + 1, t, z};
+					float l = this.corner(raster, i + 0.5F, y + 0.9F, k + 0.5F, Direction.UP);
+					raster.quad(p, new float[] {0, 0, 0, 1, 1, 1, 1, 0}, quads.texture("minecraft:block/water_still"), 0x5FA8A6, new float[] {l, l, l, l}, false);
+				}
+			}
+
+			if (!s.getFluidState().isEmpty() && s.is(Blocks.WATER)) {
+				return;
+			}
+
+			List<List<BlockQuads.Quad>> variants = quads.of(s);
+			List<BlockQuads.Quad> list = variants.size() == 1 ? variants.getFirst() : variants.get((int) (Noise.hash(x, y, z, 5) * variants.size()));
+
+			for (BlockQuads.Quad q : list) {
+				if (q.cull != null) {
+					int ii = i + q.cull.getStepX();
+					int yy = y + q.cull.getStepY();
+					int kk = k + q.cull.getStepZ();
+
+					if (this.opaque(ii, yy, kk)) {
+						continue;
+					}
+
+					if (this.in(ii, yy, kk)) {
+						BlockState other = this.cells[this.at(ii, yy, kk)];
+
+						if (other != null && other.getBlock() == s.getBlock() && !s.isSolidRender() && q.texture.translucent()) {
+							continue;
+						}
+					}
+				}
+
+				for (int v = 0; v < 4; v++) {
+					xyz[v * 3] = x + q.xyz[v * 3];
+					xyz[v * 3 + 1] = y + q.xyz[v * 3 + 1];
+					xyz[v * 3 + 2] = z + q.xyz[v * 3 + 2];
+				}
+
+				float shade = q.shade ? shade(q) : 1.0F;
+
+				for (int v = 0; v < 4; v++) {
+					light[v] = q.bright ? 1.0F : shade * this.corner(raster, i + q.xyz[v * 3], y + q.xyz[v * 3 + 1], k + q.xyz[v * 3 + 2], q.face);
+				}
+
+				raster.quad(xyz, q.uv, q.texture, q.tint >= 0 ? tint(0xFFFFFF, s, q.tint) : 0xFFFFFF, light, q.bright);
+			}
+		}
+	}
+}
