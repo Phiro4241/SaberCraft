@@ -307,6 +307,22 @@ public final class MeshBuilder {
 		return this.rect(new Vector3f(ox, oy, oz), new Vector3f(ux, uy, uz), new Vector3f(vx, vy, vz));
 	}
 
+	/**
+	 * Phase 34: any four corners (counter-clockwise as seen from the front: top left, bottom left,
+	 * bottom right, top right; the last two may be the same) with their places in the pen's tile
+	 * ({@code uv}: four pairs, 0..1), for lofted hulls, cloth, turned shapes.
+	 */
+	public MeshBuilder quad(Vector3f a, Vector3f b, Vector3f c, Vector3f d, float... uv) {
+		Vector3f n = new Vector3f(c).sub(a).cross(new Vector3f(d).sub(b));
+
+		if (n.lengthSquared() < 1.0E-12F) {
+			return this;
+		}
+
+		this.emit(new Vector3f[] {a, b, c, d}, new float[] {uv[0], uv[2], uv[4], uv[6]}, new float[] {uv[1], uv[3], uv[5], uv[7]}, n.normalize());
+		return this;
+	}
+
 	/** A flat convex polygon, counter-clockwise as seen from the front. */
 	public MeshBuilder poly(List<Vector3f> points) {
 		if (points.size() < 3) {

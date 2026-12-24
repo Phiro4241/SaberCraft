@@ -132,7 +132,12 @@ final class Raster {
 
 	/** Draws a quad (world space); see-through ones wait until all others are drawn. */
 	void quad(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright) {
-		if (texture.translucent() && !texture.name().endsWith("atlas")) {
+		this.quad(xyz, uv, texture, tint, light, bright, false);
+	}
+
+	/** As above; {@code clear}: a prop's quad from one of the see-through layers. */
+	void quad(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright, boolean clear) {
+		if (clear || texture.translucent() && !texture.name().endsWith("atlas")) {
 			double d = Math.sqrt(sq(xyz[0] + xyz[6] - 2 * this.ex) + sq(xyz[1] + xyz[7] - 2 * this.ey) + sq(xyz[2] + xyz[8] - 2 * this.ez));
 
 			synchronized (this.glass) {
@@ -185,7 +190,7 @@ final class Raster {
 		double ny = uz * vx - ux * vz;
 		double nz = ux * vy - uy * vx;
 
-		if (!blend && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
+		if ((!blend || texture.name().endsWith("atlas")) && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
 			return;
 		}
 
@@ -310,7 +315,7 @@ final class Raster {
 					}
 
 					if (blend) {
-						float k = alpha / 255.0F;
+						float k = alpha / 255.0F * (tint >>> 24 == 0 ? 1.0F : (tint >>> 24) / 255.0F);
 						int old = this.colour[o];
 						r = r * k + (old >> 16 & 255) / 255.0F * (1 - k);
 						g = g * k + (old >> 8 & 255) / 255.0F * (1 - k);

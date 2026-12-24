@@ -38,6 +38,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --at mark[,back,up] out.png            the view from a named place (optionally from behind it)
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
+ * --tilt t                               how far from above the next props are seen (0.55; 1: steep)
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --check                                builds everything, reports, looks for faults
  * </pre>
@@ -49,6 +50,7 @@ public final class PlanetPreview {
 	private static double hour = 11.0;
 	private static double tide = -1.0;
 	private static boolean fog = true;
+	private static double tilt = 0.55;
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
 
@@ -73,6 +75,7 @@ public final class PlanetPreview {
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
 				case "--no-fog" -> fog = false;
+				case "--tilt" -> tilt = Double.parseDouble(args[++i]);
 				case "--size" -> {
 					String[] s = args[++i].split("x");
 					width = Integer.parseInt(s[0]);
@@ -280,7 +283,7 @@ public final class PlanetPreview {
 		}
 
 		System.out.printf("%d quads, x %.2f..%.2f, y %.2f..%.2f, z %.2f..%.2f%n", list.size(), lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]);
-		double size = Math.max(1.0, Math.max(hi[0] - lo[0], Math.max(hi[1] - lo[1], hi[2] - lo[2])));
+		double size = Math.max(0.5, Math.max(hi[0] - lo[0], Math.max(hi[1] - lo[1], hi[2] - lo[2])));
 		Vec3 middle = new Vec3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
 		int w = width / 2;
 		int[] both = new int[width * height];
@@ -289,9 +292,9 @@ public final class PlanetPreview {
 		for (int side = 0; side < 2; side++) {
 			double yaw = side == 0 ? 145.0 : -35.0;
 			double angle = Math.toRadians(yaw);
-			double back = size * 1.45 + 0.6;
-			Vec3 eye = middle.add(Math.sin(angle) * back, size * 0.55, -Math.cos(angle) * back);
-			double pitch = Math.toDegrees(Math.atan2(size * 0.55, back));
+			double back = size * 1.3 + 0.35;
+			Vec3 eye = middle.add(Math.sin(angle) * back, size * tilt, -Math.cos(angle) * back);
+			double pitch = Math.toDegrees(Math.atan2(size * tilt, back));
 			Raster raster = new Raster(w, height, eye, yaw, pitch, 50.0, new Sky(13.0, -1.0, false));
 
 			for (int x = -8; x < 8; x++) {
@@ -310,7 +313,7 @@ public final class PlanetPreview {
 
 			for (BlockQuads.Quad quad : list) {
 				float shade = quad.bright ? 1.0F : shade(quad);
-				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright);
+				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright, !quad.shade);
 			}
 
 			int[] pixels = raster.finish();
@@ -591,7 +594,7 @@ public final class PlanetPreview {
 
 					for (BlockQuads.Quad q : list) {
 						Arrays.fill(light, q.bright ? 1.0F : l * shade(q));
-						raster.quad(q.xyz, q.uv, q.texture, q.tint, light, q.bright);
+						raster.quad(q.xyz, q.uv, q.texture, q.tint, light, q.bright, !q.shade);
 					}
 				}
 
