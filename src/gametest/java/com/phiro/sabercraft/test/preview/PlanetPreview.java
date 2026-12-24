@@ -622,6 +622,14 @@ public final class PlanetPreview {
 			List<List<BlockQuads.Quad>> variants = quads.of(s);
 			List<BlockQuads.Quad> list = variants.size() == 1 ? variants.getFirst() : variants.get((int) (Noise.hash(x, y, z, 5) * variants.size()));
 
+			if (s.is(Blocks.SNOW) && y > 0 && this.cells[this.at(i, y - 1, k)] != null) {
+				OsmaraBlocks.Cube below = OsmaraBlocks.cubeOf(this.cells[this.at(i, y - 1, k)]);
+
+				if (below != null) {
+					list = quads.layer(below, s.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) / 8.0F);
+				}
+			}
+
 			for (BlockQuads.Quad q : list) {
 				if (q.cull != null) {
 					int ii = i + q.cull.getStepX();

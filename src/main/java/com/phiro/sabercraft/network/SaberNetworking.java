@@ -73,6 +73,8 @@ public final class SaberNetworking {
 		// Phase 19: the story mode (the menu and what one does in it; what the client is to show).
 		PayloadTypeRegistry.serverboundPlay().register(StoryActionPayload.TYPE, StoryActionPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryStatePayload.TYPE, StoryStatePayload.CODEC);
+		// Phase 34: the planet's hour, tide, weather and what is shown on it.
+		PayloadTypeRegistry.clientboundPlay().register(PlanetStatePayload.TYPE, PlanetStatePayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryFiguresPayload.TYPE, StoryFiguresPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryDialogPayload.TYPE, StoryDialogPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(StoryCuePayload.TYPE, StoryCuePayload.CODEC);

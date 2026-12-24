@@ -27,4 +27,13 @@ abstract class PlayerMixin {
 			info.cancel();
 		}
 	}
+
+	/** Phase 34: nobody but a builder in creative mode works on the planet's blocks (the client does not even start). */
+	@Inject(method = "blockActionRestricted", at = @At("HEAD"), cancellable = true)
+	private void sabercraft$planetStays(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.level.GameType mode,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> info) {
+		if (com.phiro.sabercraft.planet.Osmara.is(level) && !mode.isCreative()) {
+			info.setReturnValue(true);
+		}
+	}
 }

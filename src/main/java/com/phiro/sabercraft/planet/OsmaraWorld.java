@@ -1,0 +1,141 @@
+package com.phiro.sabercraft.planet;
+
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.ChunkPos;
+
+import com.phiro.sabercraft.SaberCraft;
+
+/**
+ * Phase 34: the planet in the world: its chunks are copied from {@link OsmaraMap} whenever they are
+ * needed and never saved (nothing on the planet is built by players, and what a story changes is
+ * kept with the story and shown as overlays), so a new version of the mod always shows the new
+ * land and old worlds do not grow.
+ */
+public final class OsmaraWorld {
+	/** The overlays shown on each planet, by its number. */
+	private static final Map<Integer, Set<String>> SHOWN = new ConcurrentHashMap<>();
+	/** Changing cells by hand: no neighbour hears of it, no light source is dropped, clients see it. */
+	public static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+
+	private OsmaraWorld() {
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> SHOWN.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> SHOWN.clear());
+	}
+
+	/** Builds the map in the background (when a story on it may soon begin). */
+	public static void prepare() {
+		if (!OsmaraMap.get().ready()) {
+			Thread thread = new Thread(() -> {
+				try {
+					OsmaraMap.get().buildAll();
+				} catch (RuntimeException e) {
+					SaberCraft.LOGGER.error("The planet could not be built", e);
+				}
+			}, "SaberCraft planet");
+			thread.setDaemon(true);
+			thread.setPriority(Thread.NORM_PRIORITY - 1);
+			thread.start();
+		}
+	}
+
+	/** Fills a new chunk of the planet's dimension. (On the world's own workers.) */
+	public static void fill(ChunkAccess chunk) {
+		ChunkPos pos = chunk.getPos();
+		int wx = pos.getMinBlockX();
+		int wz = pos.getMinBlockZ();
+		int mx = Osmara.mapX(wx);
+		int mz = Osmara.mapZ(wz);
+
+		if (Osmara.index(wx) < 0 || Math.floorDiv(wz + Osmara.SPACING / 4, Osmara.SPACING) != 1 || !Osmara.land(mx, mz)) {
+			return;
+		}
+
+		LevelChunkSection[] sections = chunk.getSections();
+		OsmaraMap.get().chunk(mx >> 4, mz >> 4, shown(Osmara.index(wx)), (x, y, z, state) -> sections[y >> 4].setBlockState(x & 15, y & 15, z & 15, state, false));
+	}
+
+	/** The overlays shown on a planet. */
+	public static Set<String> shown(int index) {
+		return SHOWN.getOrDefault(index, Set.of());
+	}
+
+	/** Shows exactly these overlays on a planet; what is loaded already changes at once. */
+	public static void show(ServerLevel level, int index, Set<String> wanted) {
+		Set<String> before = shown(index);
+
+		if (before.equals(wanted)) {
+			return;
+		}
+
+		SHOWN.put(index, Set.copyOf(wanted));
+		OsmaraMap map = OsmaraMap.get();
+		Set<Long> chunks = new HashSet<>();
+
+		for (String name : before) {
+			if (!wanted.contains(name)) {
+				chunks.addAll(map.overlayChunks(name));
+			}
+		}
+
+		for (String name : wanted) {
+			if (!before.contains(name)) {
+				chunks.addAll(map.overlayChunks(name));
+			}
+		}
+
+		BlockPos origin = Osmara.origin(index);
+
+		for (long key : chunks) {
+			int cx = (int) (key >> 32);
+			int cz = (int) key;
+
+			if (level.getChunkSource().getChunkNow((origin.getX() >> 4) + cx, (origin.getZ() >> 4) + cz) != null) {
+				refresh(level, map, origin, cx, cz, before, wanted);
+			}
+		}
+	}
+
+	private static void refresh(ServerLevel level, OsmaraMap map, BlockPos origin, int cx, int cz, Set<String> before, Set<String> wanted) {
+		Map<Long, BlockState> cells = new java.util.HashMap<>();
+
+		// Every cell that differed goes back to the land, then what is shown now goes over it.
+		for (String name : before) {
+			map.overlay(name, cx, cz, (x, y, z, state) -> cells.put(BlockPos.asLong(x, y, z), map.at(x, y, z)));
+		}
+
+		for (String name : wanted) {
+			map.overlay(name, cx, cz, (x, y, z, state) -> cells.put(BlockPos.asLong(x, y, z), state));
+		}
+
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+
+		for (Map.Entry<Long, BlockState> cell : cells.entrySet()) {
+			at.set(cell.getKey()).move(origin);
+
+			if (level.getBlockState(at) != cell.getValue()) {
+				level.setBlock(at, cell.getValue(), QUIET);
+			}
+		}
+	}
+
+	/** Whether a block may change by itself or be worked on there: only doors move. */
+	public static boolean fixed(BlockState state) {
+		return !(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) && !state.is(Blocks.AIR);
+	}
+}

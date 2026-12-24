@@ -66,6 +66,47 @@ public final class OsmaraBlocks {
 		return Collections.unmodifiableList(CUBES);
 	}
 
+	/** What walking on the planet's materials sounds like. */
+	public static net.minecraft.world.level.block.SoundType sound(BlockState state) {
+		Cube cube = cubeOf(state);
+
+		if (cube == null) {
+			return state.getSoundType();
+		}
+
+		String name = cube.name();
+
+		if (name.startsWith("hull") || name.startsWith("imp_") || name.startsWith("machine") || name.equals("grating") || name.startsWith("deck") || name.equals("portholes")) {
+			return net.minecraft.world.level.block.SoundType.COPPER;
+		}
+
+		if (name.startsWith("salt_turf") || name.equals("heath") || name.equals("shelf_moss")) {
+			return net.minecraft.world.level.block.SoundType.GRASS;
+		}
+
+		if (name.startsWith("salt")) {
+			return net.minecraft.world.level.block.SoundType.CALCITE;
+		}
+
+		if (name.equals("seafloor") || name.equals("ripple_sand") || name.equals("deep_silt")) {
+			return net.minecraft.world.level.block.SoundType.SAND;
+		}
+
+		if (name.equals("shell_grit") || name.equals("algae_crust") || name.equals("road")) {
+			return net.minecraft.world.level.block.SoundType.GRAVEL;
+		}
+
+		if (name.equals("dried_mud")) {
+			return net.minecraft.world.level.block.SoundType.PACKED_MUD;
+		}
+
+		if (name.startsWith("leviathan")) {
+			return net.minecraft.world.level.block.SoundType.BONE_BLOCK;
+		}
+
+		return name.startsWith("choir") ? net.minecraft.world.level.block.SoundType.DEEPSLATE_TILES : net.minecraft.world.level.block.SoundType.STONE;
+	}
+
 	/** The cube a state is, or null. */
 	public static @Nullable Cube cubeOf(BlockState state) {
 		if (!state.is(Blocks.NOTE_BLOCK) || !state.getValue(NoteBlock.POWERED)) {
@@ -171,6 +212,9 @@ public final class OsmaraBlocks {
 	public static final Cube BARNACLE_STONE = cube("barnacle_stone", 2);
 	/** Turf of short grey-gold salt grass on earth (its side shows the earth). */
 	public static final Cube SALT_TURF = cube("salt_turf", 3, true, false);
+	/** The same earth under heather, and under damp moss. */
+	public static final Cube HEATH = cube("heath", 2, true, false);
+	public static final Cube SHELF_MOSS = cube("shelf_moss", 2, true, false);
 	public static final Cube ROAD = cube("road", 2);
 	/** The salt pans: smooth, cracked, dirty; the grey silt of the sea floor; broken shells. */
 	public static final Cube SALT = cube("salt", 3);
@@ -178,9 +222,15 @@ public final class OsmaraBlocks {
 	public static final Cube SALT_DIRTY = cube("salt_dirty", 2);
 	public static final Cube SEAFLOOR = cube("seafloor", 3);
 	public static final Cube SHELL_GRIT = cube("shell_grit", 2);
+	/** More of the sea floor: pale rippled sand, red-brown mud in dry flakes, a crust of dead algae. */
+	public static final Cube RIPPLE_SAND = cube("ripple_sand", 3);
+	public static final Cube DRIED_MUD = cube("dried_mud", 2);
+	public static final Cube ALGAE_CRUST = cube("algae_crust", 2);
 	/** The rock of the deep, blue-black, with veins that glow faintly. */
 	public static final Cube ABYSS_STONE = cube("abyss_stone", 3);
 	public static final Cube ABYSS_VEIN = cube("abyss_vein", 2, false, true);
+	public static final Cube ABYSS_BAND = cube("abyss_band", 2);
+	public static final Cube DEEP_SILT = cube("deep_silt", 2);
 	/** The bones of the great singers, old and porous. */
 	public static final Cube BONE = cube("leviathan_bone", 2);
 	/** Kelp turned to stone, with its light still in it. */
@@ -287,6 +337,15 @@ public final class OsmaraBlocks {
 			Blocks.RED_SANDSTONE_STAIRS, Blocks.RED_SANDSTONE_SLAB, Blocks.RED_SANDSTONE_WALL, null, null, null, null, Blocks.SMOOTH_RED_SANDSTONE,
 			Blocks.CUT_RED_SANDSTONE, Blocks.CHISELED_RED_SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE_STAIRS, Blocks.SMOOTH_RED_SANDSTONE_SLAB,
 			Blocks.CUT_RED_SANDSTONE_SLAB);
+
+	/**
+	 * A thin layer on top of a cube, 1 to 7 eighths high: ground that rises gently instead of in
+	 * steps. It is vanilla snow; the mod's client draws it with the texture of the cube below it
+	 * (on other blocks it stays snow, that is: salt that drifted there).
+	 */
+	public static BlockState layer(int eighths) {
+		return Blocks.SNOW.defaultBlockState().setValue(BlockStateProperties.LAYERS, Math.clamp(eighths, 1, 8));
+	}
 
 	/** The cell a prop hangs on: a block one walks through and that shows nothing itself (the mod's client draws the prop there). */
 	public static final BlockState ANCHOR = Blocks.SCULK_VEIN.defaultBlockState().setValue(BlockStateProperties.DOWN, true).setValue(BlockStateProperties.UP, true)

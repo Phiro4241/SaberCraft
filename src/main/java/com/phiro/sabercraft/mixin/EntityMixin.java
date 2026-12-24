@@ -37,4 +37,12 @@ abstract class EntityMixin {
 			info.cancel();
 		}
 	}
+
+	/** Phase 34: the planet's own materials sound like what they look like. */
+	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "playStepSound", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;"))
+	private net.minecraft.world.level.block.SoundType sabercraft$planetSteps(BlockState state,
+			com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.level.block.SoundType> original) {
+		return com.phiro.sabercraft.planet.Osmara.is(((Entity) (Object) this).level()) ? com.phiro.sabercraft.planet.OsmaraBlocks.sound(state) : original.call(state);
+	}
 }

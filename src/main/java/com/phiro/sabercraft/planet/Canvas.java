@@ -16,13 +16,38 @@ import net.minecraft.world.phys.AABB;
 public final class Canvas {
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 	private final OsmaraMap map;
-	private final OsmaraMap.Built own;
+	private final OsmaraMap.Built base;
+	/** What is being built on: the area itself, or one of its overlays. */
+	private OsmaraMap.Built own;
+	private String overlay;
 	private final Area area;
 
 	Canvas(OsmaraMap map, OsmaraMap.Built own, Area area) {
 		this.map = map;
+		this.base = own;
 		this.own = own;
 		this.area = area;
+	}
+
+	/**
+	 * What is different while something holds, by its name ("fort.gate.open"): everything
+	 * {@code change} builds is there only while the story shows that overlay ({@code OsmaraWorld.show}).
+	 * Several areas may add to the same overlay; within one area it can be added to more than once.
+	 */
+	public void overlay(String name, Runnable change) {
+		if (this.overlay != null) {
+			throw new IllegalStateException("Overlay in an overlay: " + name);
+		}
+
+		this.overlay = name;
+		this.own = this.base.overlays.computeIfAbsent(name, unused -> new OsmaraMap.Built(this.base.order, this.area));
+
+		try {
+			change.run();
+		} finally {
+			this.own = this.base;
+			this.overlay = null;
+		}
 	}
 
 	// --- Cells -------------------------------------------------------------------------------------
@@ -37,7 +62,12 @@ public final class Canvas {
 		}
 
 		BlockState mine = this.own.get(x, y, z);
-		return mine != null ? mine : this.map.before(this.own.order, x, y, z);
+
+		if (mine == null && this.own != this.base) {
+			mine = this.base.get(x, y, z);
+		}
+
+		return mine != null ? mine : this.map.before(this.base.order, x, y, z);
 	}
 
 	/** Puts a block (outside the area's bounds nothing happens). */
@@ -72,6 +102,19 @@ public final class Canvas {
 	/** The highest solid cell of the land alone (without what areas built). */
 	public int land(int x, int z) {
 		return this.map.surface(x, z);
+	}
+
+	/** The height one stands at on a spot, thin layers included, looking down from {@code from}. */
+	public double ground(double x, double z, int from) {
+		int xx = (int) Math.floor(x);
+		int zz = (int) Math.floor(z);
+		int y = this.top(xx, zz, from) + 1;
+		BlockState state = this.get(xx, y, zz);
+		return state.is(Blocks.SNOW) ? y + (state.getValue(BlockStateProperties.LAYERS) - 1) / 8.0 : y;
+	}
+
+	public double ground(double x, double z) {
+		return this.ground(x, z, Osmara.HEIGHT - 1);
 	}
 
 	/** The highest solid cell now, looking down from {@code from}. */
@@ -299,11 +342,13 @@ public final class Canvas {
 
 		BlockState there = this.get(cell[0], cell[1], cell[2]);
 
-		if (!OsmaraBlocks.anchor(there)) {
+		// (A thin layer stays: props hang on it as well.)
+		if (!OsmaraBlocks.anchor(there) && !there.is(Blocks.SNOW)) {
 			this.own.set(cell[0], cell[1], cell[2], there.getFluidState().isEmpty() ? OsmaraBlocks.ANCHOR : OsmaraBlocks.ANCHOR_WET);
 		}
 
-		OsmaraMap.Prop prop = new OsmaraMap.Prop(type, x, y, z, yaw, variant, BlockPos.asLong(cell[0], cell[1], cell[2]));
+		OsmaraMap.Prop prop = new OsmaraMap.Prop(type, x, y, z, yaw, variant, BlockPos.asLong(cell[0], cell[1], cell[2]),
+				this.overlay);
 		this.own.props.add(prop);
 
 		for (AABB box : type.solid(prop)) {
@@ -331,7 +376,7 @@ public final class Canvas {
 		for (int[] o : order) {
 			BlockState state = this.get(x + o[0], y + o[1], z + o[2]);
 
-			if (this.inside(x + o[0], y + o[1], z + o[2]) && (state.isAir() || OsmaraBlocks.anchor(state) || state.is(Blocks.WATER) || state.is(Blocks.BARRIER))) {
+			if (this.inside(x + o[0], y + o[1], z + o[2]) && (state.isAir() || OsmaraBlocks.anchor(state) || state.is(Blocks.SNOW) || state.is(Blocks.WATER) || state.is(Blocks.BARRIER))) {
 				return new int[] {x + o[0], y + o[1], z + o[2]};
 			}
 		}
@@ -348,7 +393,7 @@ public final class Canvas {
 
 					if (state.isAir()) {
 						this.set(x, y, z, Blocks.BARRIER);
-					} else if (!OsmaraBlocks.anchor(state) && !state.is(Blocks.BARRIER)) {
+					} else if (!OsmaraBlocks.anchor(state) && !state.is(Blocks.SNOW) && !state.is(Blocks.BARRIER)) {
 						continue;
 					}
 
@@ -363,7 +408,7 @@ public final class Canvas {
 
 	/** Names a place to stand (the feet, map space) and the way one looks there. */
 	public void mark(String name, double x, double y, double z, float yaw) {
-		OsmaraMap.Mark before = this.own.marks.put(name, new OsmaraMap.Mark(name, x, y, z, yaw));
+		OsmaraMap.Mark before = this.base.marks.put(name, new OsmaraMap.Mark(name, x, y, z, yaw));
 
 		if (before != null) {
 			throw new IllegalStateException("Mark named twice: " + name);
@@ -372,7 +417,7 @@ public final class Canvas {
 
 	/** Names a room or a quarter: {@code indoors} keeps wind, rain and fog out and mutes the outside. */
 	public void zone(String name, double x0, double y0, double z0, double x1, double y1, double z1, boolean indoors) {
-		this.own.zones.add(new OsmaraMap.Zone(name, new AABB(x0, y0, z0, x1, y1, z1), indoors));
+		this.base.zones.add(new OsmaraMap.Zone(name, new AABB(x0, y0, z0, x1, y1, z1), indoors));
 	}
 
 	/** A number 0..1 that belongs to a cell. */

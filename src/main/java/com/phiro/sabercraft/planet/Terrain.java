@@ -1,7 +1,6 @@
 package com.phiro.sabercraft.planet;
 
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import static com.phiro.sabercraft.planet.Noise.clamp;
@@ -64,6 +63,9 @@ public final class Terrain {
 		public double bone;
 		public double deep;
 		public double road;
+		/** 0..1: how much this is a broken bank of stone on the sea floor, and bare mountain. */
+		public double reef;
+		public double bare;
 		/** The surface: the highest solid cell (filled by {@link Terrain#column}). */
 		public int surface;
 	}
@@ -181,6 +183,8 @@ public final class Terrain {
 		}
 
 		c.top = top + this.detail.fbm(x, z, 11.0, 2) * (1.0 - c.road) * 0.7;
+		c.bare = onRidge ? smooth(0.1, 0.6, this.shape.ridge(x, z, 70.0, 4)) * 0.6 + smooth(50.0, -30.0, z) * 0.4
+				: smooth(0.12, 0.45, mountain) * smooth(108.0, 128.0, top);
 
 		// --- The sea floor ---
 		double off = Math.max(-c.shelf, 0.0);
@@ -190,11 +194,12 @@ public final class Terrain {
 		c.salt = smooth(140.0, 96.0, Math.hypot((x - 366.0) / 1.15, z - 566.0) + this.shape.fbm(x, z, 50.0, 3) * 26.0);
 		c.salt = Math.max(c.salt, smooth(84.0, 50.0, Math.hypot(x - 170.0, z - 636.0) + this.shape.fbm(x, z, 40.0, 3) * 18.0));
 		double dunes = this.shape.ridge(x * 0.7 + z * 0.35, z * 0.9 - x * 0.2, 44.0, 3);
-		double lumps = this.shape.fbm(x, z, 90.0, 3) * 6.0 + dunes * 5.0 - 2.5;
+		double lumps = this.shape.fbm(x, z, 100.0, 2) * 7.0 + dunes * 4.0 - 2.0;
 		// Weathered reefs: low broken banks of stone.
 		double reef = smooth(0.62, 0.80, this.shape.ridge(x + 500.0, z, 95.0, 3)) * (4.0 + this.detail.fbm(x, z, 14.0, 3) * 7.0);
+		c.reef = clamp(reef * 0.4, 0.0, 1.0) * (1.0 - c.salt);
 		floor += (lumps + Math.max(0.0, reef)) * (1.0 - c.salt * 0.96);
-		floor = lerp(c.salt, floor, 51.0 + this.detail.fbm(x, z, 30.0, 2) * 0.5);
+		floor = lerp(c.salt, floor, 51.5 + this.detail.fbm(x, z, 30.0, 2) * 0.35);
 
 		// Rib Valley: a bowl with a rim of hills.
 		double bowl = Math.hypot(x - 604.0, (z - 648.0) * 1.15) + this.shape.fbm(x, z, 40.0, 3) * 12.0;
@@ -215,7 +220,7 @@ public final class Terrain {
 		if (c.trench < 2.4) {
 			// (The walls themselves are cut in space, see solid(); this is the bottom.)
 			floor -= smooth(2.4, 1.3, c.trench) * 5.0;
-			c.trenchBottom = at[1] + this.detail.fbm(x, z, 16.0, 3) * 3.0 + smooth(0.45, 1.0, c.trench) * 6.0;
+			c.trenchBottom = at[1] + this.detail.fbm(x, z, 22.0, 3) * 3.4 + smooth(0.4, 1.0, c.trench) * 7.0;
 		}
 
 		c.deep = Math.max(smooth(730.0, 812.0, x + this.shape.fbm(x, z, 60.0, 2) * 14.0), smooth(728.0, 806.0, z + this.shape.fbm(x, z, 60.0, 2) * 14.0));
@@ -230,11 +235,15 @@ public final class Terrain {
 			double dx = x - STACKS[i];
 			double dz = z - STACKS[i + 1];
 
-			if (Math.abs(dx) > r + 12.0 || Math.abs(dz) > r + 12.0) {
+			if (Math.abs(dx) > r * 1.5 + 12.0 || Math.abs(dz) > r * 1.5 + 12.0) {
 				continue;
 			}
 
-			double in = r - Math.hypot(dx, dz) + this.detail.fbm(x, z, 9.0, 2) * 3.0;
+			// Not round: long in one direction, with bays.
+			double turn = STACKS[i] * 1.7 + STACKS[i + 1];
+			double along = dx * Math.cos(turn) + dz * Math.sin(turn);
+			double across = dz * Math.cos(turn) - dx * Math.sin(turn);
+			double in = r - Math.hypot(along * 0.82, across * 1.16) + this.detail.fbm(x, z, 13.0, 3) * (3.0 + r * 0.22);
 
 			if (in > c.stack) {
 				c.stack = in;
@@ -278,7 +287,7 @@ public final class Terrain {
 		int highest = 0;
 		boolean nearCliff = Math.abs(c.shelf) < 26.0 || Math.abs(c.ridge) < 26.0;
 		boolean nearTrench = c.trench < 2.4;
-		boolean nearStack = c.stack > -9.0;
+		boolean nearStack = c.stack > -13.0;
 		double limit = Math.max(c.floor, Math.max(c.shelf > -14.0 || c.ridge > -14.0 ? c.top : 0.0, nearStack ? c.stackTop : 0.0)) + 3.0;
 
 		for (int y = 0; y < max; y++) {
@@ -298,11 +307,16 @@ public final class Terrain {
 
 			if (!solid && y <= c.top) {
 				double lean = (y - 58.0) * 0.20;
-				solid = c.shelf + n > lean || c.ridge + n > (y - 58.0) * 0.17;
+				// (The old waterline: a notch the waves cut.)
+				double waves = 2.4 * Math.exp(-(y - 78.5) * (y - 78.5) / 8.0);
+				solid = c.shelf + n > lean + waves || c.ridge + n > (y - 58.0) * 0.17 + waves;
 			}
 
 			if (!solid && nearStack && y <= c.stackTop) {
-				solid = c.stack + n * 0.7 > (y - 56.0) * 0.055 && y > c.floor;
+				// A broad foot, worn back where the waves once broke, the head leaning over it.
+				double foot = 6.5 * Math.exp(-(y - 57.0) / 5.0);
+				double waves = 2.6 * Math.exp(-(y - 78.5) * (y - 78.5) / 9.0);
+				solid = c.stack + n * 0.8 + foot > (y - 56.0) * 0.045 + waves && y > c.floor;
 			}
 
 			if (solid && nearTrench && y > trenchBottom) {
@@ -338,6 +352,13 @@ public final class Terrain {
 	private static final BlockState BARNACLES = OsmaraBlocks.BARNACLE_STONE.state();
 	private static final BlockState ABYSS = OsmaraBlocks.ABYSS_STONE.state();
 	private static final BlockState ABYSS_VEIN = OsmaraBlocks.ABYSS_VEIN.state();
+	private static final BlockState ABYSS_BAND = OsmaraBlocks.ABYSS_BAND.state();
+	private static final BlockState SILT = OsmaraBlocks.DEEP_SILT.state();
+	private static final BlockState SAND = OsmaraBlocks.RIPPLE_SAND.state();
+	private static final BlockState MUD = OsmaraBlocks.DRIED_MUD.state();
+	private static final BlockState ALGAE = OsmaraBlocks.ALGAE_CRUST.state();
+	private static final BlockState HEATH = OsmaraBlocks.HEATH.state();
+	private static final BlockState MOSS = OsmaraBlocks.SHELF_MOSS.state();
 	private static final BlockState TURF = OsmaraBlocks.SALT_TURF.state();
 	private static final BlockState EARTH = Blocks.PACKED_MUD.defaultBlockState();
 	private static final BlockState ROAD = OsmaraBlocks.ROAD.state();
@@ -350,7 +371,8 @@ public final class Terrain {
 
 		if (h < 47.0) {
 			double v = this.paint.at(x * 0.09, y * 0.12, z * 0.09);
-			return v > 0.44 ? ABYSS_VEIN : ABYSS;
+			int band = Math.floorMod((int) Math.floor(h * 1.0 + this.paint.at(x * 0.04, y * 0.05, z * 0.04) * 3.0), 13);
+			return v > 0.44 ? ABYSS_VEIN : band == 2 || band == 3 || band == 8 ? ABYSS_BAND : band == 11 && h > 24.0 ? DARK : ABYSS;
 		}
 
 		int band = Math.floorMod((int) Math.floor(h), 23);
@@ -376,7 +398,11 @@ public final class Terrain {
 		int z = c.z;
 		int depth = 0;
 		double patch = this.paint.fbm(x, z, 26.0, 3);
-		boolean buried = Math.abs(c.shelf) > 24.0 && Math.abs(c.ridge) > 24.0 && c.trench > 2.6 && c.stack < -9.0;
+		// Great fields of one ground each, their borders frayed.
+		double fray = this.detail.fbm(x, z, 5.0, 2) * 0.10;
+		double field = this.paint.fbm(x + 900.0, z, 120.0, 3) + fray;
+		double other = this.paint.fbm(x, z + 900.0, 80.0, 3) - fray;
+		boolean buried = Math.abs(c.shelf) > 24.0 && Math.abs(c.ridge) > 24.0 && c.trench > 2.6 && c.stack < -13.0;
 
 		for (int y = max - 1; y >= 0; y--) {
 			if (out[y] == null) {
@@ -401,10 +427,10 @@ public final class Terrain {
 
 				if (c.road > 0.5 && depth == 1 && !ledge) {
 					out[y] = patch > 0.25 ? GRAVEL : ROAD;
-				} else if (open && !ledge && patch > -0.42) {
-					out[y] = depth == 1 ? patch > 0.40 ? EARTH : TURF : EARTH;
-				} else if (depth == 1 && ledge && patch > 0.12) {
-					out[y] = TURF;
+				} else if (open && !ledge && c.bare + patch * 0.5 < 0.42) {
+					out[y] = depth > 1 ? EARTH : patch > 0.46 ? EARTH : field > 0.16 ? HEATH : other > 0.18 ? MOSS : TURF;
+				} else if (depth == 1 && ledge && patch > 0.02) {
+					out[y] = other > 0.0 ? MOSS : TURF;
 				} else {
 					out[y] = this.rock(x, y, z);
 				}
@@ -414,11 +440,19 @@ public final class Terrain {
 
 			if (c.trench < 1.7 && y < 46) {
 				double v = this.paint.at(x * 0.11, y * 0.11, z * 0.11);
-				out[y] = depth == 1 && y < trenchBottom + 2.5 && v > -0.1 ? SEAFLOOR : v > 0.46 ? ABYSS_VEIN : ABYSS;
+				out[y] = depth <= 2 && y < trenchBottom + 1.5 && patch < 0.42 ? patch < -0.3 ? SHELLS : SILT
+						: depth == 1 && patch > 0.25 ? SILT : v > 0.46 ? ABYSS_VEIN : this.rock(x, Math.min(y, 40), z);
 				continue;
 			}
 
-			if (land || c.stack > 0.0 && y > c.floor) {
+			if (y > c.floor) {
+				// A stack: its head carries turf, its ledges sand and shells.
+				out[y] = depth <= 2 && y > c.stackTop - 3.0 && y > 74 && patch > -0.3 ? depth == 1 ? other > 0.0 ? MOSS : TURF : EARTH
+						: depth == 1 && patch > 0.1 && y < 76 ? SHELLS : this.rock(x, y, z);
+				continue;
+			}
+
+			if (land) {
 				out[y] = depth == 1 && patch > 0.3 && y < 72 ? SHELLS : this.rock(x, y, z);
 				continue;
 			}
@@ -428,23 +462,47 @@ public final class Terrain {
 				out[y] = this.rock(x, y, z);
 			} else if (c.salt > 0.55) {
 				out[y] = depth > 1 ? SALT_DIRTY : polygonEdge(x, z) < 0.7 ? SALT_CRACKED : SALT;
+			} else if (c.reef > 0.45 + fray * 2.0) {
+				out[y] = depth == 1 && patch > 0.1 ? patch > 0.3 ? ALGAE : SHELLS : this.rock(x, y, z);
 			} else if (c.bone > 0.5) {
-				out[y] = patch > 0.22 ? SHELLS : patch < -0.34 ? SALT_DIRTY : SEAFLOOR;
-			} else if (c.salt > 0.1 || patch > 0.34) {
-				out[y] = this.paint.at(x * 0.2, z * 0.2) > 0.1 ? SALT : SALT_DIRTY;
+				out[y] = patch > 0.22 ? SHELLS : patch < -0.34 ? SALT_DIRTY : other > 0.1 ? SAND : SEAFLOOR;
+			} else if (c.salt > 0.12 + patch * 0.4) {
+				out[y] = patch > 0.1 ? SALT : SALT_DIRTY;
+			} else if (patch > 0.42) {
+				out[y] = SHELLS;
+			} else if (field > 0.13) {
+				out[y] = SAND;
+			} else if (field < -0.15) {
+				out[y] = MUD;
+			} else if (other > 0.16) {
+				out[y] = ALGAE;
+			} else if (other < -0.26) {
+				out[y] = SALT_DIRTY;
 			} else {
-				out[y] = patch < -0.30 ? SHELLS : SEAFLOOR;
+				out[y] = SEAFLOOR;
+			}
+		}
+
+		int s = c.surface;
+
+		// Ground rises in eighths, not in steps (only where it is ground, not where rock was cut).
+		if (s + 1 < max && c.salt <= 0.62) {
+			boolean trench = c.trench < 1.5;
+			double height = trench ? trenchBottom : s <= c.floor ? c.floor : c.top;
+			int eighths = (int) Math.round((height - s) * 8.0);
+
+			if (s == (int) Math.floor(height) && eighths > 0 && (trench || c.stack < -4.0) && OsmaraBlocks.cubeOf(out[s]) != null) {
+				out[s + 1] = OsmaraBlocks.layer(Math.min(eighths, 7));
 			}
 		}
 
 		// The ridges of the salt's great cracked tiles.
-		int s = c.surface;
 
 		if (c.salt > 0.62 && s + 1 < max && s <= c.floor + 1.0) {
 			double e = polygonEdge(x, z);
 
 			if (e < 0.75) {
-				out[s + 1] = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, e < 0.38 ? 2 : 1);
+				out[s + 1] = OsmaraBlocks.layer(e < 0.38 ? 2 : 1);
 			}
 		}
 	}

@@ -261,7 +261,7 @@ def _(v):
 
 
 def turf(seed):
-    img = flat((172, 163, 112))
+    img = flat((168, 158, 118))
     h = fbm(seed, 6, 3)
     mul(img, 1.0 + (h - 0.5) * 0.45 + (px(seed) - 0.5) * 0.34)
     blend(img, (201, 188, 134), (px(seed + 1) > 0.86) * 0.7)
@@ -276,6 +276,58 @@ def _(v):
     blend(img, (170, 150, 118), (px(214 + v) > 0.93) * 0.8)
     edge = (3 + noise(217 + v, 8)[0] * 4 + (rng(220 + v).random(N) - 0.4) * 3).astype(int)
     top = turf(223 + v)
+    for x in range(N):
+        e = max(2, edge[x])
+        img[:e, x] = top[:e, x]
+        img[e, x, :3] *= 0.72
+    return img
+
+
+def heather(seed):
+    img = turf(seed)
+    h = fbm(seed + 4, 7, 3)
+    blend(img, (122, 92, 88), np.clip((h - 0.42) * 6, 0, 1) * 0.75)
+    blend(img, (178, 112, 124), ((px(seed + 5) > 0.84) & (h > 0.46)) * 0.75)
+    blend(img, (98, 98, 72), (px(seed + 6) > 0.86) * 0.6)
+    return img
+
+
+@tex("heath_top")
+def _(v):
+    return heather(1200)
+
+
+@tex("heath", 2)
+def _(v):
+    img = stone((130, 104, 80), 1210 + v, 0.22, 0.10)
+    edge = (4 + noise(1217 + v, 8)[0] * 4 + (rng(1220 + v).random(N) - 0.4) * 3).astype(int)
+    top = heather(1223 + v)
+    for x in range(N):
+        e = max(2, edge[x])
+        img[:e, x] = top[:e, x]
+        img[e, x, :3] *= 0.72
+    return img
+
+
+def mossy(seed):
+    img = flat((126, 132, 92))
+    h = fbm(seed, 6, 3)
+    mul(img, 1.0 + (h - 0.5) * 0.4 + (px(seed) - 0.5) * 0.26)
+    blend(img, (158, 158, 104), (px(seed + 1) > 0.86) * 0.6)
+    blend(img, (92, 104, 82), (px(seed + 2) > 0.86) * 0.6)
+    return img
+
+
+@tex("shelf_moss_top")
+def _(v):
+    return mossy(1240)
+
+
+@tex("shelf_moss", 2)
+def _(v):
+    img = stone((128, 104, 80), 1250 + v, 0.22, 0.10)
+    edge = (4 + noise(1257 + v, 8)[0] * 5 + (rng(1260 + v).random(N) - 0.4) * 3).astype(int)
+    top = mossy(1263 + v)
     for x in range(N):
         e = max(2, edge[x])
         img[:e, x] = top[:e, x]
@@ -328,6 +380,35 @@ def _(v):
     return img
 
 
+@tex("ripple_sand", 3)
+def _(v):
+    img = flat((207, 190, 156))
+    yy, xx = np.mgrid[0:N, 0:N]
+    wave = np.sin((yy + 1.8 * np.sin(xx * 2 * np.pi / N + v * 2.1) + 0.8 * np.sin(xx * 4 * np.pi / N + v)) * 2 * np.pi / 5.333)
+    mul(img, 1.0 + wave * 0.05 + (fbm(1270 + v, 4, 3) - 0.5) * 0.12 + (px(1273 + v) - 0.5) * 0.08)
+    return blend(img, (236, 226, 204), (px(1276 + v) > 0.975) * 0.7)
+
+
+@tex("dried_mud", 2)
+def _(v):
+    img = stone((150, 114, 88), 1280 + v, 0.16, 0.08)
+    a, b, who = worley(1283 + v, 9)
+    mul(img, 0.92 + rng(1284 + v).random(9)[who] * 0.18)
+    lip = np.clip(1.0 - np.abs(b - a - 2.2) / 1.0, 0, 1)
+    blend(img, (184, 148, 118), lip * 0.55)
+    return blend(img, (92, 66, 52), np.clip(1.4 - (b - a), 0, 1) * 0.8)
+
+
+@tex("algae_crust", 2)
+def _(v):
+    img = stone((134, 128, 100), 1290 + v, 0.18, 0.12)
+    h = fbm(1293 + v, 5, 3)
+    blend(img, (112, 78, 84), np.clip((h - 0.55) * 7, 0, 1) * 0.55)
+    blend(img, (96, 110, 84), np.clip((0.42 - h) * 7, 0, 1) * 0.55)
+    blend(img, (176, 164, 130), (px(1296 + v) > 0.93) * 0.6)
+    return img
+
+
 @tex("shell_grit", 2)
 def _(v):
     img = flat((172, 158, 138))
@@ -346,6 +427,19 @@ def _(v):
 def _(v):
     img = strata((52, 60, 74), 290 + v, 0.22)
     return cracks(img, 295 + v, 6, (26, 30, 42), 0.6, 1.0)
+
+
+@tex("abyss_band", 2)
+def _(v):
+    return strata((84, 98, 112), 1300 + v, 0.18)
+
+
+@tex("deep_silt", 2)
+def _(v):
+    img = flat((88, 98, 106))
+    mul(img, 1.0 + (fbm(1310 + v, 4, 3) - 0.5) * 0.26 + (px(1313 + v) - 0.5) * 0.12)
+    blend(img, (132, 140, 142), (px(1316 + v) > 0.96) * 0.7)
+    return blend(img, (56, 64, 76), (px(1319 + v) > 0.93) * 0.6)
 
 
 def vein(v):

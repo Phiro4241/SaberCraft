@@ -3,20 +3,33 @@ package com.phiro.sabercraft.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.phiro.sabercraft.interior.ProxyShapes;
 import com.phiro.sabercraft.interior.ShipInteriors;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
 
 /**
  * Phase 16: in the ship interiors some invisible barriers collide with a shape instead of a full
@@ -74,6 +87,11 @@ abstract class BlockStateBaseMixin {
 		if (world != null && ShipInteriors.isInterior(world) && ProxyShapes.at(pos) != null) {
 			info.setReturnValue(false);
 		}
+
+		// Phase 34: and the props of the planet.
+		if (world != null && Osmara.is(world) && OsmaraMap.get().shape(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ())) != null) {
+			info.setReturnValue(false);
+		}
 	}
 
 	private void sabercraft$shape(BlockGetter level, BlockPos pos, CallbackInfoReturnable<VoxelShape> info) {
@@ -87,6 +105,45 @@ abstract class BlockStateBaseMixin {
 			if (shape != null) {
 				info.setReturnValue(shape);
 			}
+		} else if (level instanceof Level world && Osmara.is(world)) {
+			this.sabercraft$prop(pos, info, outline);
+		}
+	}
+
+	/**
+	 * Phase 34: on the planet barriers, the cells props hang on and thin layers collide with what
+	 * the props there look like.
+	 */
+	private void sabercraft$prop(BlockPos pos, CallbackInfoReturnable<VoxelShape> info, boolean outline) {
+		BlockState state = (BlockState) (Object) this;
+		boolean anchor = OsmaraBlocks.anchor(state);
+
+		if (!anchor && !state.is(Blocks.BARRIER) && !state.is(Blocks.SNOW)) {
+			return;
+		}
+
+		VoxelShape shape = OsmaraMap.get().shape(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()));
+
+		if (shape != null) {
+			info.setReturnValue(state.is(Blocks.SNOW) ? Shapes.or(shape, Block.column(16.0, 0.0, (state.getValue(SnowLayerBlock.LAYERS) - (outline ? 0 : 1)) * 2.0)) : shape);
+		} else if (anchor) {
+			info.setReturnValue(Shapes.empty());
+		}
+	}
+
+	/** Phase 34: on the planet nothing changes because something beside it did (note blocks keep their looks, sand hangs). */
+	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
+	private void sabercraft$fixedShape(LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos other, BlockState otherState,
+			RandomSource random, CallbackInfoReturnable<BlockState> info) {
+		if (level instanceof Level world && Osmara.is(world) && OsmaraWorld.fixed((BlockState) (Object) this)) {
+			info.setReturnValue((BlockState) (Object) this);
+		}
+	}
+
+	@Inject(method = "handleNeighborChanged", at = @At("HEAD"), cancellable = true)
+	private void sabercraft$fixedNeighbour(Level level, BlockPos pos, Block block, Orientation orientation, boolean moved, CallbackInfo info) {
+		if (Osmara.is(level)) {
+			info.cancel();
 		}
 	}
 }

@@ -1,0 +1,441 @@
+package com.phiro.sabercraft.client.planet;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+
+import org.jspecify.annotations.Nullable;
+
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
+import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.util.TriState;
+
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.planet.Noise;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
+
+/**
+ * Phase 34: how the planet's materials look. The vanilla block states that stand for them (see
+ * {@link OsmaraBlocks}) are drawn with the planet's textures, and the cells props hang on with
+ * those props, but only while the player is in the planet's dimension; everywhere else each block
+ * looks as it always did. All of it goes into the chunk meshes, so it costs what blocks cost.
+ */
+public final class OsmaraModels {
+	private OsmaraModels() {
+	}
+
+	public static void init() {
+		ModelLoadingPlugin.register(plugin -> plugin.modifyBlockModelAfterBake().register(ModelModifier.WRAP_PHASE, (model, context) -> wrap(model, context.state(),
+				context.baker())));
+	}
+
+	private static BlockStateModel wrap(BlockStateModel model, BlockState state, ModelBaker baker) {
+		OsmaraBlocks.Cube cube = OsmaraBlocks.cubeOf(state);
+
+		if (cube != null) {
+			return new CubeModel(model, look(cube, baker));
+		}
+
+		if (OsmaraBlocks.anchor(state)) {
+			return new AnchorModel(model, material(baker, "sabercraft:interior/atlas"));
+		}
+
+		if (state.is(Blocks.SNOW)) {
+			return new LayerModel(model, state.getValue(SnowLayerBlock.LAYERS) / 8.0F, baker, material(baker, "sabercraft:interior/atlas"));
+		}
+
+		OsmaraBlocks.Family family = OsmaraBlocks.familyOf(state.getBlock());
+		return family != null ? new FamilyModel(model, family, baker) : model;
+	}
+
+	private static Material.Baked material(ModelBaker baker, String sprite) {
+		return baker.materials().get(new Material(net.minecraft.resources.Identifier.parse(sprite)), () -> "SaberCraft planet");
+	}
+
+	/** The pictures of a cube: sides by variant, top and bottom, and the light on them (or null). */
+	private record Look(Material.Baked[] sides, Material.Baked @Nullable [] glow, Material.@Nullable Baked top) {
+		int variant(int x, int y, int z) {
+			return this.sides.length == 1 ? 0 : (int) (Noise.hash(x, y, z, 5) * this.sides.length);
+		}
+	}
+
+	private static Look look(OsmaraBlocks.Cube cube, ModelBaker baker) {
+		String base = SaberCraft.MOD_ID + ":block/osmara/" + cube.name();
+		Material.Baked[] sides = new Material.Baked[cube.variants()];
+		Material.Baked[] glow = cube.glow() ? new Material.Baked[cube.variants()] : null;
+
+		for (int v = 0; v < sides.length; v++) {
+			String name = cube.variants() > 1 ? base + "_" + (v + 1) : base;
+			sides[v] = material(baker, name);
+
+			if (glow != null) {
+				glow[v] = material(baker, name + "_glow");
+			}
+		}
+
+		return new Look(sides, glow, cube.top() ? material(baker, base + "_top") : null);
+	}
+
+	/** Whether the planet is what is being drawn. */
+	private static boolean here() {
+		return OsmaraClient.active();
+	}
+
+	private static final class CubeModel extends WrapperBlockStateModel {
+		private final Look look;
+
+		CubeModel(BlockStateModel model, Look look) {
+			super(model);
+			this.look = look;
+		}
+
+		@Override
+		public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<Direction> cull) {
+			if (!here()) {
+				super.emitQuads(emitter, level, pos, state, random, cull);
+				return;
+			}
+
+			int v = this.look.variant(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()));
+
+			for (Direction side : Direction.values()) {
+				if (cull.test(side)) {
+					continue;
+				}
+
+				boolean flat = side.getAxis() == Direction.Axis.Y && this.look.top != null;
+				emitter.square(side, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F).uvUnitSquare().materialBake(flat ? this.look.top : this.look.sides[v], QuadEmitter.BAKE_NORMALIZED);
+				emitter.color(-1, -1, -1, -1).cullFace(side).chunkLayer(ChunkSectionLayer.SOLID);
+				emitter.emit();
+
+				if (this.look.glow != null && !flat) {
+					emitter.square(side, 0.0F, 0.0F, 1.0F, 1.0F, -0.0015F).uvUnitSquare().materialBake(this.look.glow[v], QuadEmitter.BAKE_NORMALIZED);
+					emitter.color(-1, -1, -1, -1).cullFace(side).chunkLayer(ChunkSectionLayer.TRANSLUCENT).emissive(true).diffuseShade(false)
+							.ambientOcclusion(TriState.FALSE);
+					emitter.emit();
+				}
+			}
+		}
+
+		@Override
+		public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return here() ? null : super.createGeometryKey(level, pos, state, random);
+		}
+
+		@Override
+		public Material.Baked particleMaterial() {
+			return here() ? this.look.sides[0] : super.particleMaterial();
+		}
+
+		@Override
+		public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+			return here() ? this.look.sides[0] : super.particleMaterial(level, pos, state);
+		}
+
+		@Override
+		public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return super.materialFlags(level, pos, state, random) | (here() && this.look.glow != null ? BakedQuad.FLAG_TRANSLUCENT : 0);
+		}
+	}
+
+	/** Stairs, slabs, doors, fences: the vanilla shapes with other pictures. */
+	private static final class FamilyModel extends WrapperBlockStateModel {
+		private final Map<TextureAtlasSprite, Material.Baked> swap = new IdentityHashMap<>();
+		private final OsmaraBlocks.Family family;
+		private final Map<String, Material.Baked> pictures = new HashMap<>();
+
+		FamilyModel(BlockStateModel model, OsmaraBlocks.Family family, ModelBaker baker) {
+			super(model);
+			this.family = family;
+			family.textures.forEach((vanilla, own) -> this.pictures.put(vanilla, material(baker, SaberCraft.MOD_ID + ":block/osmara/" + own)));
+			List<BlockStateModelPart> parts = new ArrayList<>();
+
+			for (int i = 0; i < 8; i++) {
+				model.collectParts(RandomSource.create(i * 7919L), parts);
+			}
+
+			for (BlockStateModelPart part : parts) {
+				this.learn(part.getQuads(null));
+
+				for (Direction side : Direction.values()) {
+					this.learn(part.getQuads(side));
+				}
+			}
+		}
+
+		private void learn(List<BakedQuad> quads) {
+			for (BakedQuad quad : quads) {
+				TextureAtlasSprite sprite = quad.materialInfo().sprite();
+				String path = sprite.contents().name().getPath();
+				Material.Baked own = this.pictures.get(path.startsWith("block/") ? path.substring(6) : path);
+
+				if (own != null) {
+					this.swap.put(sprite, own);
+				}
+			}
+		}
+
+		@Override
+		public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<Direction> cull) {
+			if (!here()) {
+				super.emitQuads(emitter, level, pos, state, random, cull);
+				return;
+			}
+
+			List<BlockStateModelPart> parts = new ArrayList<>(4);
+			this.wrapped.collectParts(random, parts);
+
+			for (BlockStateModelPart part : parts) {
+				this.emit(emitter, part.getQuads(null), null);
+
+				for (Direction side : Direction.values()) {
+					if (!cull.test(side)) {
+						this.emit(emitter, part.getQuads(side), side);
+					}
+				}
+			}
+		}
+
+		private void emit(QuadEmitter emitter, List<BakedQuad> quads, @Nullable Direction cull) {
+			for (BakedQuad quad : quads) {
+				emitter.fromBakedQuad(quad).cullFace(cull);
+				TextureAtlasSprite from = quad.materialInfo().sprite();
+				Material.Baked own = this.swap.get(from);
+
+				if (own != null) {
+					TextureAtlasSprite to = own.sprite();
+					float du = from.getU1() - from.getU0();
+					float dv = from.getV1() - from.getV0();
+
+					for (int i = 0; i < 4; i++) {
+						float u = (emitter.u(i) - from.getU0()) / du;
+						float v = (emitter.v(i) - from.getV0()) / dv;
+						emitter.uv(i, to.getU0() + (to.getU1() - to.getU0()) * u, to.getV0() + (to.getV1() - to.getV0()) * v);
+					}
+
+					emitter.color(-1, -1, -1, -1).animated(false);
+				}
+
+				emitter.emit();
+			}
+		}
+
+		@Override
+		public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return here() ? null : super.createGeometryKey(level, pos, state, random);
+		}
+
+		@Override
+		public Material.Baked particleMaterial() {
+			return here() && !this.swap.isEmpty() ? this.swap.values().iterator().next() : super.particleMaterial();
+		}
+	}
+
+	/** Snow: a thin layer of whatever cube lies below it. */
+	private static final class LayerModel extends WrapperBlockStateModel {
+		private final float height;
+		private final Look[] looks;
+		private final Material.Baked atlas;
+
+		LayerModel(BlockStateModel model, float height, ModelBaker baker, Material.Baked atlas) {
+			super(model);
+			this.height = height;
+			this.atlas = atlas;
+			this.looks = new Look[OsmaraBlocks.cubes().size()];
+
+			for (OsmaraBlocks.Cube cube : OsmaraBlocks.cubes()) {
+				this.looks[cube.index()] = look(cube, baker);
+			}
+		}
+
+		@Override
+		public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<Direction> cull) {
+			if (!here()) {
+				super.emitQuads(emitter, level, pos, state, random, cull);
+				return;
+			}
+
+			props(emitter, level, pos, this.atlas);
+			BlockPos under = pos.below();
+			OsmaraBlocks.Cube cube = OsmaraBlocks.cubeOf(level.getBlockState(under));
+
+			if (cube == null) {
+				super.emitQuads(emitter, level, pos, state, random, cull);
+				return;
+			}
+
+			Look look = this.looks[cube.index()];
+			Material.Baked picture = look.top != null ? look.top : look.sides[look.variant(Osmara.mapX(under.getX()), under.getY(), Osmara.mapZ(under.getZ()))];
+			emitter.square(Direction.UP, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F - this.height).uvUnitSquare().materialBake(picture, QuadEmitter.BAKE_NORMALIZED);
+			emitter.color(-1, -1, -1, -1).chunkLayer(ChunkSectionLayer.SOLID);
+			emitter.emit();
+
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				BlockState beside = level.getBlockState(pos.relative(side));
+
+				if (cull.test(side) || beside.is(Blocks.SNOW) && beside.getValue(SnowLayerBlock.LAYERS) / 8.0F >= this.height) {
+					continue;
+				}
+
+				emitter.square(side, 0.0F, 0.0F, 1.0F, this.height, 0.0F);
+				emitter.uv(0, 0.0F, 0.0F).uv(1, 0.0F, this.height).uv(2, 1.0F, this.height).uv(3, 1.0F, 0.0F).materialBake(picture, QuadEmitter.BAKE_NORMALIZED);
+				// (Soft: these small steps are meant to be read as a slope, not as edges.)
+				int soft = 0xFFE4E4E4;
+				emitter.color(soft, soft, soft, soft).cullFace(side).chunkLayer(ChunkSectionLayer.SOLID).diffuseShade(false).ambientOcclusion(TriState.FALSE);
+				emitter.emit();
+			}
+		}
+
+		@Override
+		public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return here() ? null : super.createGeometryKey(level, pos, state, random);
+		}
+
+		@Override
+		public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return super.materialFlags(level, pos, state, random) | (here() ? BakedQuad.FLAG_TRANSLUCENT : 0);
+		}
+	}
+
+	private static final class AnchorModel extends WrapperBlockStateModel {
+		private final Material.Baked atlas;
+
+		AnchorModel(BlockStateModel model, Material.Baked atlas) {
+			super(model);
+			this.atlas = atlas;
+		}
+
+		@Override
+		public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<Direction> cull) {
+			if (!here()) {
+				super.emitQuads(emitter, level, pos, state, random, cull);
+				return;
+			}
+
+			props(emitter, level, pos, this.atlas);
+		}
+
+		@Override
+		public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return here() ? null : super.createGeometryKey(level, pos, state, random);
+		}
+
+		@Override
+		public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
+			return super.materialFlags(level, pos, state, random) | (here() ? BakedQuad.FLAG_TRANSLUCENT : 0);
+		}
+	}
+
+	// --- Props -------------------------------------------------------------------------------------
+
+	private static void props(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, Material.Baked atlas) {
+		int mx = Osmara.mapX(pos.getX());
+		int mz = Osmara.mapZ(pos.getZ());
+
+		for (OsmaraMap.Prop prop : OsmaraMap.get().props(mx, pos.getY(), mz)) {
+			PropModels.Model model = prop.overlay() == null || OsmaraClient.shown(prop.overlay()) ? PropModels.of(prop.type().id) : null;
+
+			if (model != null) {
+				model.draw(new MeshBuilder(new PropSink(emitter, level, pos, atlas.sprite(), (float) (prop.x() - mx), (float) (prop.y() - pos.getY()),
+						(float) (prop.z() - mz), prop.yaw())), prop.variant());
+			}
+		}
+	}
+
+	/** Takes a prop's quads, turns them to their place and gives each the light of where it is. */
+	private static final class PropSink implements MeshBuilder.Sink {
+		private final QuadEmitter emitter;
+		private final BlockAndTintGetter level;
+		private final BlockPos pos;
+		private final TextureAtlasSprite sprite;
+		private final float x;
+		private final float y;
+		private final float z;
+		private final float cos;
+		private final float sin;
+		private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+		private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap lights = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
+
+		PropSink(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, TextureAtlasSprite sprite, float x, float y, float z, float yaw) {
+			this.emitter = emitter;
+			this.level = level;
+			this.pos = pos;
+			this.sprite = sprite;
+			this.x = x;
+			this.y = y;
+			this.z = z;
+			this.cos = (float) Math.cos(Math.toRadians(yaw));
+			this.sin = (float) Math.sin(Math.toRadians(yaw));
+			this.lights.defaultReturnValue(-1);
+		}
+
+		private int light(float px, float py, float pz) {
+			this.at.set(this.pos.getX() + (int) Math.floor(px), this.pos.getY() + (int) Math.floor(py), this.pos.getZ() + (int) Math.floor(pz));
+			long key = this.at.asLong();
+			int light = this.lights.get(key);
+
+			if (light == -1) {
+				light = this.level.getBlockState(this.at).isSolidRender() ? 0 : LightCoordsUtil.getLightCoords(this.level, this.at);
+				this.lights.put(key, light);
+			}
+
+			return light;
+		}
+
+		@Override
+		public void quad(MeshBuilder.Layer layer, float[] p, float nx, float ny, float nz, int[] colours, int lightMode, int fixedLight, int anim, int[] samples) {
+			if (layer == MeshBuilder.Layer.LIGHT) {
+				return;
+			}
+
+			boolean bright = lightMode == 1 || layer == MeshBuilder.Layer.GLOW || layer == MeshBuilder.Layer.HOLO;
+			boolean clear = layer != MeshBuilder.Layer.SOLID;
+			float tx = nx * this.cos - nz * this.sin;
+			float tz = nx * this.sin + nz * this.cos;
+			float shade = bright ? 1.0F : tx * tx * 0.6F + ny * ny * (ny > 0 ? 1.0F : 0.5F) + tz * tz * 0.8F;
+
+			for (int i = 0; i < 4; i++) {
+				float px = p[i * 5];
+				float pz = p[i * 5 + 2];
+				float wx = this.x + px * this.cos - pz * this.sin;
+				float wy = this.y + p[i * 5 + 1];
+				float wz = this.z + px * this.sin + pz * this.cos;
+				this.emitter.pos(i, wx, wy, wz);
+				this.emitter.uv(i, this.sprite.getU(p[i * 5 + 3]), this.sprite.getV(p[i * 5 + 4]));
+				int c = colours[i];
+				// Darker close to the ground, where little light gets.
+				float low = bright ? 1.0F : shade * (0.80F + 0.20F * Math.min(1.0F, Math.max(0.0F, p[i * 5 + 1]) * 2.2F));
+				this.emitter.color(i, c & 0xFF000000 | (int) ((c >> 16 & 255) * low) << 16 | (int) ((c >> 8 & 255) * low) << 8 | (int) ((c & 255) * low));
+				this.emitter.lightmap(i, bright ? LightCoordsUtil.FULL_BRIGHT : this.light(wx + tx * 0.35F, wy + ny * 0.35F + 0.02F, wz + tz * 0.35F));
+			}
+
+			this.emitter.cullFace(null).diffuseShade(false).ambientOcclusion(TriState.FALSE).emissive(bright)
+					.chunkLayer(clear ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT).animated(false).tintIndex(-1);
+			this.emitter.emit();
+		}
+	}
+}

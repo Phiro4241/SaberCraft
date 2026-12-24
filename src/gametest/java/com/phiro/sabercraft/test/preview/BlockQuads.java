@@ -503,6 +503,39 @@ final class BlockQuads {
 		return out;
 	}
 
+	/** A thin layer over a cube, in the cube's own texture (see {@code OsmaraBlocks.layer}). */
+	List<Quad> layer(OsmaraBlocks.Cube cube, float height) {
+		String name = "sabercraft:block/osmara/" + cube.name();
+		Texture t = this.texture(cube.top() ? name + "_top" : cube.variants() > 1 ? name + "_1" : name);
+		List<Quad> out = new ArrayList<>();
+
+		for (Direction d : Direction.values()) {
+			if (d == Direction.DOWN) {
+				continue;
+			}
+
+			Quad quad = face(d, t, false);
+
+			for (int i = 0; i < 4; i++) {
+				quad.xyz[i * 3 + 1] *= height;
+			}
+
+			if (d == Direction.UP) {
+				quad.cull = null;
+			} else {
+				for (int i = 0; i < 4; i++) {
+					quad.uv[i * 2 + 1] *= height;
+				}
+
+				quad.shade = false;
+			}
+
+			out.add(quad);
+		}
+
+		return out;
+	}
+
 	private List<Quad> cube(Texture side, Texture top, @Nullable Texture glow) {
 		List<Quad> out = new ArrayList<>();
 

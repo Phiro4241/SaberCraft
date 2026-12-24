@@ -29,9 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * serves every player's planet. Safe to use from many threads at once.
  */
 public final class OsmaraMap {
-	/** Raised whenever the land or an area changes: planets made by an older version are made anew. */
-	public static final int VERSION = 1;
-
 	private static volatile @Nullable OsmaraMap instance;
 
 	/** The map of the game (its areas are {@link OsmaraAreas#all}). */
@@ -52,8 +49,8 @@ public final class OsmaraMap {
 		return map;
 	}
 
-	/** A prop placed on the map ({@code cell}: the anchor it hangs on). */
-	public record Prop(PropType type, double x, double y, double z, float yaw, int variant, long cell) {
+	/** A prop placed on the map ({@code cell}: the anchor it hangs on; {@code overlay}: there only while that is shown). */
+	public record Prop(PropType type, double x, double y, double z, float yaw, int variant, long cell, @Nullable String overlay) {
 	}
 
 	/** A named place to stand and look. */
@@ -80,6 +77,8 @@ public final class OsmaraMap {
 		final List<Zone> zones = new ArrayList<>();
 		/** Collision boxes of cells with a shape of their own (map space cell to boxes in the cell). */
 		final Long2ObjectOpenHashMap<List<AABB>> boxes = new Long2ObjectOpenHashMap<>();
+		/** What is different while something holds (a gate open, a tower fallen), by its name. */
+		final Map<String, Built> overlays = new LinkedHashMap<>();
 		private long lastKey = Long.MIN_VALUE;
 		private short @Nullable [] last;
 
@@ -149,8 +148,40 @@ public final class OsmaraMap {
 			this.boxes.computeIfAbsent(BlockPos.asLong(x, y, z), unused -> new ArrayList<>(2)).add(box);
 		}
 
-		int cells() {
-			return this.sections.size() * 4096;
+		void finish() {
+			this.last = null;
+			this.lastKey = Long.MIN_VALUE;
+			this.overlays.values().forEach(Built::finish);
+		}
+
+		/** Hands on every cell this touched (also those it emptied) in a chunk. */
+		void cells(int cx, int cz, Sink out) {
+			for (int sy = 0; sy < Osmara.HEIGHT >> 4; sy++) {
+				short[] section = this.sections.get(key(cx, sy, cz));
+
+				if (section == null) {
+					continue;
+				}
+
+				for (int i = 0; i < 4096; i++) {
+					if (section[i] != 0) {
+						out.set((cx << 4) + (i & 15), (sy << 4) + (i >> 8), (cz << 4) + (i >> 4 & 15), this.palette.get(section[i]));
+					}
+				}
+			}
+		}
+
+		/** The chunks this touched. */
+		java.util.Set<Long> chunks() {
+			java.util.Set<Long> chunks = new java.util.HashSet<>();
+
+			for (long key : this.sections.keySet()) {
+				int cx = (int) (key >> 40 << 44 >> 44);
+				int cz = (int) (key << 28 >> 44);
+				chunks.add((long) cx << 32 | cz & 0xFFFFFFFFL);
+			}
+
+			return chunks;
 		}
 	}
 
@@ -287,8 +318,7 @@ public final class OsmaraMap {
 				Area area = this.areas.get(i);
 				Built made = new Built(i, area);
 				area.build(new Canvas(this, made, area));
-				made.last = null;
-				made.lastKey = Long.MIN_VALUE;
+				made.finish();
 				this.built[i] = made;
 			}
 
@@ -303,6 +333,11 @@ public final class OsmaraMap {
 		}
 
 		this.names();
+	}
+
+	/** Whether everything is built (names and shapes can be asked for without waiting). */
+	public boolean ready() {
+		return this.names != null;
 	}
 
 	/** What is in a cell before an area adds to it: the last earlier area that touched it, or the land. */
@@ -382,6 +417,37 @@ public final class OsmaraMap {
 		}
 	}
 
+	/** The same with what some overlays change (also where they leave nothing: air is handed on there). */
+	public void chunk(int cx, int cz, java.util.Collection<String> overlays, Sink out) {
+		this.chunk(cx, cz, out);
+
+		for (String name : overlays) {
+			this.overlay(name, cx, cz, out);
+		}
+	}
+
+	/** What an overlay changes in a chunk. */
+	public void overlay(String name, int cx, int cz, Sink out) {
+		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
+			built.cells(cx, cz, out);
+		}
+	}
+
+	/** The chunks an overlay changes something in (x in the upper, z in the lower half). */
+	public java.util.Set<Long> overlayChunks(String name) {
+		java.util.Set<Long> chunks = new java.util.HashSet<>();
+
+		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
+			chunks.addAll(built.chunks());
+		}
+
+		return chunks;
+	}
+
+	public java.util.Set<String> overlays() {
+		return Collections.unmodifiableSet(this.names().overlays.keySet());
+	}
+
 	@FunctionalInterface
 	public interface Sink {
 		void set(int x, int y, int z, BlockState state);
@@ -395,6 +461,7 @@ public final class OsmaraMap {
 		final List<Zone> zones = new ArrayList<>();
 		final Long2ObjectOpenHashMap<List<Prop>> props = new Long2ObjectOpenHashMap<>();
 		final Long2ObjectOpenHashMap<VoxelShape> shapes = new Long2ObjectOpenHashMap<>();
+		final Map<String, List<Built>> overlays = new java.util.TreeMap<>();
 	}
 
 	private Names names() {
@@ -422,24 +489,33 @@ public final class OsmaraMap {
 
 				names.zones.addAll(built.zones);
 
-				for (Prop prop : built.props) {
-					names.props.computeIfAbsent(prop.cell(), unused -> new ArrayList<>(1)).add(prop);
-				}
+				add(names, built);
 
-				for (Long2ObjectMap.Entry<List<AABB>> entry : built.boxes.long2ObjectEntrySet()) {
-					VoxelShape shape = Shapes.empty();
-
-					for (AABB box : entry.getValue()) {
-						shape = Shapes.or(shape, Shapes.box(box.minX, box.minY, box.minZ, Math.max(box.maxX, box.minX + 0.01), Math.max(box.maxY, box.minY + 0.01),
-								Math.max(box.maxZ, box.minZ + 0.01)));
-					}
-
-					names.shapes.put(entry.getLongKey(), shape);
+				for (Map.Entry<String, Built> overlay : built.overlays.entrySet()) {
+					names.overlays.computeIfAbsent(overlay.getKey(), unused -> new ArrayList<>(1)).add(overlay.getValue());
+					add(names, overlay.getValue());
 				}
 			}
 
 			this.names = names;
 			return names;
+		}
+	}
+
+	private static void add(Names names, Built built) {
+		for (Prop prop : built.props) {
+			names.props.computeIfAbsent(prop.cell(), unused -> new ArrayList<>(1)).add(prop);
+		}
+
+		for (Long2ObjectMap.Entry<List<AABB>> entry : built.boxes.long2ObjectEntrySet()) {
+			VoxelShape shape = names.shapes.getOrDefault(entry.getLongKey(), Shapes.empty());
+
+			for (AABB box : entry.getValue()) {
+				shape = Shapes.or(shape, Shapes.box(box.minX, box.minY, box.minZ, Math.max(box.maxX, box.minX + 0.01), Math.max(box.maxY, box.minY + 0.01),
+						Math.max(box.maxZ, box.minZ + 0.01)));
+			}
+
+			names.shapes.put(entry.getLongKey(), shape);
 		}
 	}
 
@@ -498,7 +574,7 @@ public final class OsmaraMap {
 		return Collections.unmodifiableCollection(this.names().props.values());
 	}
 
-	/** What a barrier or an anchor collides with (map space), or null: a barrier is a full block, an anchor nothing. */
+	/** What the props in a cell collide with (map space), or null: nothing said (a barrier is a full block then, an anchor nothing). */
 	public @Nullable VoxelShape shape(int x, int y, int z) {
 		return this.names().shapes.get(BlockPos.asLong(x, y, z));
 	}

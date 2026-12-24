@@ -288,7 +288,7 @@ public final class ShipInteriors {
 
 	/** Whether a player may not build there: in an interior, unless in creative mode. */
 	public static boolean protectedFor(Level level, @Nullable Player player) {
-		return isInterior(level) && (player == null || !player.isCreative());
+		return (isInterior(level) || com.phiro.sabercraft.planet.Osmara.is(level)) && (player == null || !player.isCreative());
 	}
 
 	/** The plan of a spot in the interiors dimension (from its coordinates), or {@code null}. */
