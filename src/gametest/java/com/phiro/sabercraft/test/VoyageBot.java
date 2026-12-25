@@ -219,6 +219,30 @@ final class VoyageBot {
 		String act = sight.act == null ? "" : sight.act;
 		boolean crab = sight.model.equals("crabmother");
 
+		if (sight.model.equals("oldtooth") && act.endsWith(".pounce")) {
+			// Aslant out of the leap: it is aimed when it ducks, so the step comes after that.
+			if (sight.progress < 0.2F) {
+				this.blind = this.random.nextDouble() < errs;
+			}
+
+			boolean flies = act.startsWith("strike");
+
+			if (this.blind) {
+				this.only();
+			} else {
+				this.only(tick / 200 % 2 == 0 ? GLFW.GLFW_KEY_A : GLFW.GLFW_KEY_D);
+
+				if (flies && !this.sprang && sight.dash) {
+					this.context.getInput().pressKey(GLFW.GLFW_KEY_LEFT_ALT);
+				}
+			}
+
+			this.sprang = flies;
+			return true;
+		}
+
+		this.sprang = false;
+
 		if (!crab && !sight.model.equals("warden")) {
 			return false;
 		}
@@ -357,6 +381,7 @@ final class VoyageBot {
 	}
 
 	private int jumpAt = -1;
+	private boolean sprang;
 	private boolean slamming;
 
 	private void leap(int tick) {

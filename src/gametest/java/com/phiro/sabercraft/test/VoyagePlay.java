@@ -306,6 +306,14 @@ public final class VoyagePlay {
 				}
 			}
 			case "fresh" -> this.server(VoyageBot::fresh);
+			case "mother" -> this.server(s -> {
+				// What becomes of the great crab after the fight.
+				if (first.equals("leaves")) {
+					TestArenas.mother.leaves(s, s.actor("boss").where().step(0.0, 0.0, 12.0).at(), x -> x.set("tmp.left"));
+				} else {
+					TestArenas.mother.dies(s);
+				}
+			});
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
 			case "cast" -> this.server(s -> {

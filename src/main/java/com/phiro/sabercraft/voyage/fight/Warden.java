@@ -40,7 +40,7 @@ import com.phiro.sabercraft.voyage.Where;
  * </pre>
  */
 public class Warden extends Boss {
-	public static final FoeKind KIND = new FoeKind("warden", "warden", "", 240.0F, 1.2F, 2.6F, 2.0, 4.6, 60.0, null, 0.0, 7.0, List.of(), 20, 60.0F);
+	public static final FoeKind KIND = new FoeKind("warden", "warden", "", 330.0F, 1.2F, 2.6F, 2.0, 4.6, 60.0, null, 0.0, 7.0, List.of(), 20, 60.0F);
 	/** Bits of {@link Actor#state}, as its figure knows them. */
 	public static final int FLOOR = 1;
 	public static final int MOOD = 2;

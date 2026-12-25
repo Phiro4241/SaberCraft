@@ -585,9 +585,101 @@ public final class Wildlife implements Feature {
 					this.cat(s, g, l);
 				}
 			}
+			case JAWS -> this.prowl(s, g);
 			default -> {
-				// (Hunters and crabs are led by the fights.)
+				// (Crabs are led by the fights.)
 			}
+		}
+	}
+
+	/**
+	 * A pack nobody has met yet goes through the fog, nose down, and its ways lead nearer to the player.
+	 * Close by it has their scent: a howl, a moment to draw or to get to a lamp, then it comes. (From
+	 * then on, and whenever it has seen the player itself, the fights lead it.)
+	 */
+	private void prowl(VoyageSession s, Group g) {
+		int now = s.time();
+		Life first = null;
+		double x = 0.0;
+		double z = 0.0;
+		int n = 0;
+
+		for (Life l : g.lives) {
+			if (l.a.down() || !(l.a.brain instanceof com.phiro.sabercraft.voyage.fight.Jaw jaw)) {
+				continue;
+			}
+
+			if (jaw.awake()) {
+				g.home = l.a.pos();
+				return;
+			}
+
+			first = first == null ? l : first;
+			x += l.a.x;
+			z += l.a.z;
+			n++;
+		}
+
+		if (first == null) {
+			return;
+		}
+
+		Vec3 me = s.pos();
+		Vec3 pack = new Vec3(x / n, first.a.y, z / n);
+		double d = Math.max(0.5, Math.hypot(me.x - pack.x, me.z - pack.z));
+
+		if (now % 10 == 0) {
+			boolean scent = d < 17.0 && Math.abs(me.y - pack.y) < 5.0 && !Lamps.safe(s, me) && s.life() && !s.talking();
+			first.mood = scent ? first.mood + 1 : Math.max(0, first.mood - 1);
+
+			if (first.mood == 9) {
+				first.a.act("howl");
+				s.sound("voyage.jaw_growl", first.a.eye(), 1.8F, 1.5F);
+				g.until = now + 200;
+
+				for (Life l : g.lives) {
+					l.a.lookAt(s.eye(), 40.0F, true);
+				}
+			} else if (first.mood >= 13) {
+				first.mood = 0;
+				first.a.act("");
+				Fights.raise(s, first.a.key.substring(0, first.a.key.lastIndexOf('.')));
+				return;
+			}
+		}
+
+		if (now < g.until) {
+			return;
+		}
+
+		// On, in a wide bow round where the player is, a little nearer every time.
+		g.until = now + 150 + s.random.nextInt(130);
+		double angle = Math.atan2(pack.z - me.z, pack.x - me.x) + (s.random.nextBoolean() ? 1.0 : -1.0) * (0.35 + s.random.nextDouble() * 0.7);
+		double r = Math.max(11.0, d - 5.0 - s.random.nextDouble() * 6.0);
+		Vec3 to = me.add(Math.cos(angle) * r, 0.0, Math.sin(angle) * r);
+		double far = Math.max(0.5, Math.hypot(to.x - pack.x, to.z - pack.z));
+		double step = Math.min(1.0, 16.0 / far);
+		Vec3 middle = new Vec3(pack.x + (to.x - pack.x) * step, pack.y, pack.z + (to.z - pack.z) * step);
+		float yaw = (float) Math.toDegrees(Math.atan2(-(me.x - middle.x), me.z - middle.z));
+		var ways = s.ways(Where.PLANET);
+
+		for (Life l : g.lives) {
+			if (l.a.brain instanceof com.phiro.sabercraft.voyage.fight.Jaw jaw && !l.a.down()) {
+				double turn = l.number * 2.4 + now * 0.01;
+				Vec3 own = middle.add(Math.cos(turn) * (1.5 + l.number * 0.7), 0.0, Math.sin(turn) * (1.5 + l.number * 0.7));
+				double floor = ways.floor(own.x, own.y + 1.0, own.z, 5.0);
+
+				if (!Double.isNaN(floor) && !Lamps.safe(s, own) && VoyageSession.tideHeight(s.tide()) > floor + 1.6) {
+					jaw.post(new Vec3(own.x, floor, own.z), yaw + s.random.nextFloat() * 80.0F - 40.0F);
+					l.a.act(s.random.nextInt(3) == 0 ? "sniff" : "");
+				}
+			}
+		}
+
+		g.home = middle;
+
+		if (s.random.nextInt(3) == 0) {
+			s.sound("voyage.jaw_growl", first.a.eye(), 1.2F, 0.8F + s.random.nextFloat() * 0.2F);
 		}
 	}
 

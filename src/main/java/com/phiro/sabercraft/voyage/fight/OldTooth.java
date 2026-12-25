@@ -26,7 +26,7 @@ public class OldTooth extends Boss {
 	/** Bit of {@link Actor#state}: the net it has worn for years is gone. */
 	public static final int FREE = 2;
 
-	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.8, 4.5, 20.0, 50, 34, 7);
+	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.6, 4.5, 20.0, 90, 36, 7);
 	private static final Move AGAIN = new Move(new Blow("pounce", 17, 1.5, 180.0, 5.0F, 0.0F, 0.9, 0, Blow.BREAKS), 0.0, 0.0, 24.0, 0, 38, 6);
 	private static final Move SNAP = new Move(new Blow("snap", 14, 2.0, 50.0, 3.5F, 0.16F, 0.5, 0), 1.0, 0.0, 4.4, 20, 20);
 	private static final Move SWEEP = new Move(new Blow("sweep", 17, 2.4, 110.0, 4.0F, 0.2F, 0.9, 0), 0.8, 0.0, 4.6, 60, 24);
@@ -60,7 +60,7 @@ public class OldTooth extends Boss {
 	@Override
 	protected void enters(VoyageSession s, int phase) {
 		this.tempo = phase == 1 ? 1.0F : 1.14F;
-		this.rest = phase == 1 ? 40 : 28;
+		this.rest = phase == 1 ? 46 : 32;
 
 		if (phase == 2) {
 			this.actor.state |= FREE;

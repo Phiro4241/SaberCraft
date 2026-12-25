@@ -43,6 +43,8 @@ final class Fogjaw extends Beast {
 	private static final int GILLS = 0;
 	private static final int VEINS = 1;
 	private static final int EYES = 2;
+	/** The shine of the eyes, all one sees of it in thick fog. */
+	private static final int SHINE = 3;
 	private static final int THROAT = 3;
 
 	private static final int NET = 1;
@@ -211,6 +213,11 @@ final class Fogjaw extends Beast {
 				if (s.near()) {
 					s.spike(JAW, x * 0.86F, 0.01F, z - 0.03F, x * 0.9F, 0.01F + l * (fang ? 0.72F : 0.85F), z - 0.02F, 0.01F, 3);
 				}
+			}
+
+			if (!elder || side > 0) {
+				s.when(OPEN).tile(PeopleTiles.GLOW_SOFT).glow(SHINE, elder ? 0xFFD070 : 0xE8F08C).both(true).wave(0.0F, 0.0F);
+				s.picture(HEAD, side * 0.15F, 0.06F, 0.15F, side, 0.1F, 0.8F, 0.115F, 0.115F).when(0).both(false);
 			}
 
 			if (s.mid()) {
@@ -428,6 +435,8 @@ final class Fogjaw extends Beast {
 		look.deep[VEINS] = 0.65F;
 		look.rate[VEINS] = 0.5F + this.angry * 0.6F;
 		look.bright[EYES] = dim;
+		look.bright[SHINE] = dim * (0.25F + this.swims * 0.6F + this.angry * 0.15F);
+		look.deep[SHINE] = 0.0F;
 	}
 
 	/** Wind-ups and blows: crouched and drawn back, then all of it at once. */
