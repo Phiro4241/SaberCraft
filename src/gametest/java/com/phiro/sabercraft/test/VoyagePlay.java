@@ -49,6 +49,7 @@ import com.phiro.sabercraft.voyage.Where;
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
  * expect cond                          fails if it does not hold
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
+ * talking [seconds]                    waits until a conversation begins
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
@@ -185,6 +186,7 @@ public final class VoyagePlay {
 			}
 			case "next" -> this.say(-1);
 			case "through" -> this.through(words);
+			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
@@ -767,6 +769,19 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("the conversation does not end");
+	}
+
+	/** Waits until somebody speaks to the player. */
+	private void talking(int most) {
+		for (int i = 0; i < most; i++) {
+			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError("nobody says anything");
 	}
 
 	private void watch(int most) {
