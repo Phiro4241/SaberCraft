@@ -139,6 +139,11 @@ public final class Quest {
 			this.id = id;
 		}
 
+		/** Where one is put back in it (null: at the last safe place). */
+		public @Nullable Where begins(VoyageSession session) {
+			return this.back == null ? null : this.back.apply(session);
+		}
+
 		/** One is put back here in this stage. */
 		public Stage at(String where) {
 			this.back = session -> Where.of(where);

@@ -1,0 +1,23 @@
+# To look at: the films of the fifth mission, two pictures a shot, and the talks as one sees them.
+soft
+lang de
+enter m5.morning ch1.opt.prisoner,c2.hale.saved,falcon.landed,has.lamp,skill.echo
+wait 6; shots l5_page 2
+tp falcon:couch.1 0.9 0 -1.7; wait 10; talk elin; wait 24; shot l5_t_elin; through
+enter m5.legend ch1.opt.prisoner,c2.hale.saved,falcon.landed,has.lamp,skill.echo
+tp town.market.mid; wait 80; talk merrit; wait 24; shot l5_t_merrit; next; next; wait 20; shot l5_t_merrit2; through
+enter m5.winch ch1.opt.prisoner,c2.hale.saved,has.lamp,skill.echo
+wait 20; look @tamsin; shot l5_winch; talk tamsin; wait 24; shot l5_t_tamsin; through; wait 60; shot l5_winch2
+stage m5.lift; wait 120; shot l5_ride1; look 120 20; wait 100; shot l5_ride2; look -60 10; wait 100; shot l5_ride3
+enter m5.forest skill.echo,has.lamp
+wait 6; shots l5_forest 2; wait 20; shot l5_forest_go
+tp ruin.gate; wait 40; shot l5_gate
+enter m5.stones skill.echo,has.lamp
+wait 60; shot l5_stones; use echo.m5.walk; wait 150; shot l5_echo1; wait 120; shot l5_echo2; wait 60; shot l5_echo3
+stage m5.lintel; wait 60; shot l5_lintel
+enter m5.trapped skill.echo
+wait 6; shots l5_trapped 2
+wait 60; look 0 -18; shot l5_hold; hold j; wait 40; look 0 -30; wait 30; look 0 -40; shot l5_hold2; until m5.rusk.out 20; let j; wait 30; heard; wait 20; shot l5_t_rusk; through 1 1 1 2 1 1 2
+until at:m5.piers 20; wait 80; shot l5_piers
+enter m5.light skill.echo,skill.pull,skill.push,has.lamp
+wait 60; shot l5_light1; tp ruin.mirror.1; wait 10; use m5.mirror.1; wait 60; shot l5_light2; tp ruin.mirror.2; wait 10; use m5.mirror.2; wait 60; shot l5_light3

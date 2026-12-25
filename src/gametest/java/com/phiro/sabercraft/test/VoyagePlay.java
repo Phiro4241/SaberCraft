@@ -346,6 +346,12 @@ public final class VoyagePlay {
 			case "stage" -> this.server(s -> {
 				int dot = first.indexOf('.');
 				s.go(first.substring(0, dot), first.substring(dot + 1));
+				// (Far from where it happens: there.)
+				Where at = Quests.get(first.substring(0, dot)).get(first.substring(dot + 1)).begins(s);
+
+				if (at != null && (!at.place().equals(s.place()) || at.at().distanceTo(s.pos()) > 30.0)) {
+					s.tp(at);
+				}
 			});
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));

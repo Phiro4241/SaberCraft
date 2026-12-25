@@ -1,0 +1,25 @@
+# To look at: the sixth mission, films, table, house, game, stairs, roofs, lamp.
+soft
+lang de
+enter m6.supper c2.hale.saved,ch1.opt.prisoner,skill.echo,skill.pull,skill.push,met.sefa,c2.glove.back
+wait 80; shot l6_table1; look 60 5; shot l6_table2; use m6.sit; wait 60; shot l6_t1; through 2; wait 2
+enter m6.supper c2.hale.dead,skill.echo,skill.pull,skill.push,met.sefa
+wait 60; use m6.sit; wait 50; shot l6_e1; next; wait 24; shot l6_e2; next; wait 24; shot l6_e3; through 1 1 1 1 1 1; wait 30; shot l6_e4
+at 286.4 84 321 0 5; wait 60; look @sefa; shot l6_sefa; talk sefa; wait 24; shot l6_t_sefa; through
+until at:m6.quay 20; at 282.6 84 334 90 10; wait 60; shot l6_quay1; at 290 84 345 0 0; wait 40; shot l6_quay2; at 293.8 85 355 0 5; wait 60; shot l6_hall
+at 303.4 85 357.9 180 12; wait 10; shot l6_thing; use m6.thing.table; wait 30; shot l6_thing2
+stage m6.box; wait 40; tp house.musicbox; wait 20; use m6.box; wait 40; shot l6_box1; use m6.box; wait 30; shot l6_box2; ui solve; wait 4; shots l6_whistle 2
+wait 20; shot l6_seek1; at 291 85 354.6 90 20; wait 5; use m6.hide.stairs; wait 40; shot l6_seek2; wait 120; shot l6_seek3; until tmp.seek>=3 60; wait 20; shot l6_seek4; use m6.whistle; wait 4
+until at:m6.night 60; shots l6_night 3
+wait 60; shot l6_frame0; at 295.9 90 357.6 -90 5; wait 3; shots l6_names 3
+heard; wait 24; shot l6_s0; through 2
+at 290.4 90 361.2 115 -5; heard; wait 24; shot l6_s1; next; wait 20; shot l6_s1b; through 2 2
+heard; wait 24; shot l6_s2; through 1 1
+heard; wait 24; shot l6_s3; through 1
+heard; wait 24; shot l6_s4; through 1 1
+heard; wait 24; shot l6_s5; through 1; wait 20; shot l6_s5b
+heard; wait 24; shot l6_s6; through 1 1
+wait 60; at 293.2 98 364.5 -90 -38; wait 60; shot l6_leap1; stage m6.roofs; wait 60; shot l6_roofs1; at 308.6 99.5 366.4 -120 20; wait 20; shot l6_roofs2; at 338 84.2 361.5 -90 5; wait 40; shot l6_quayend
+until at:m6.lamp 20; at 354 84 361.5 -90 0; wait 200; shot l6_l0; talk wenna; wait 24; shot l6_l1; through 1 1; wait 20; shot l6_l2; use m6.light; wait 4; shots l6_lit 3; heard; wait 24; shot l6_l3; through 3
+film m6.dark; shots l6_dark 3
+wait 60; at 286.6 84 322.4 0 10; wait 40; shot l6_home1; talk sefa; wait 24; shot l6_home2; through 2 2; look town.quay.lamp; wait 10; shot l6_home3
