@@ -66,7 +66,7 @@ public final class Grave {
 
 	public static void after(Quest quest) {
 		quest.stage("echo")
-				.goal(s -> STONE.add(0.0, 1.3, 0.0))
+				.goal(s -> Force.listening(s) ? null : STONE.add(0.0, 1.3, 0.0))
 				.enter(Grave::echo)
 				.tick(s -> Side.release(s, "bo", "oswin", "wenna", "oda"));
 
@@ -165,6 +165,8 @@ public final class Grave {
 		if (!s.has("tmp.s2.bo") && (!bo.walking() && s.near(bo.pos(), 5.0) || s.near(bo.pos(), 3.0))) {
 			s.set("tmp.s2.bo");
 			Actor there = bo;
+			// (Not into one's face, wherever one stands.)
+			there.stop();
 			there.act("");
 			s.after(16, () -> s.talk("s2.bo", () -> {
 				s.set("s2.bo");

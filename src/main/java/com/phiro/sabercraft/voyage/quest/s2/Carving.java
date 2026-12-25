@@ -34,7 +34,8 @@ public final class Carving {
 					Side.release(s, "bo", "oswin", "wenna");
 					Side.fetch(s, "oda", Leads.ODA, 16.0, "scrub");
 				})
-				.talk("oda", s -> Side.quiet(s) ? "s2.tell" : null);
+				.talk("oda", s -> Side.quiet(s) ? "s2.tell" : null)
+				.until(s -> s.has("tmp.s2.told"));
 
 		quest.stage("carve")
 				.at(s -> BEFORE)

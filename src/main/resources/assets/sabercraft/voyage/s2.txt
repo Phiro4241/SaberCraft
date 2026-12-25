@@ -221,7 +221,7 @@ oda: Nein. Ich habe es nur gehört. Du hast es gesehen. | No. I've only heard it
 oda: Das fragst du mich, und ich habe das Messer. Genau so geht es schief. | You're asking me, and I'm the one with the knife. That's exactly how it goes wrong.
 @knife
 ~: Sie hält dir das Messer hin, mit dem Griff zuerst. | She holds the knife out to you, handle first.
-oda: Fang mit dem ersten Strich an. Senkrecht. Der Rest ergibt sich. | Start with the first stroke. Straight down. The rest follows.
+oda: Fang mit dem ersten Strich an. Senkrecht. Der Rest ergibt sich. <<set tmp.s2.told>> | Start with the first stroke. Straight down. The rest follows.
 
 $s2.carve.1 = Tiefer. Es soll ja halten. | Deeper. It's meant to last.
 $s2.carve.2 = Halt. Bis hierher ist es noch jeder von beiden. | Stop. Up to here it's still either of them.
