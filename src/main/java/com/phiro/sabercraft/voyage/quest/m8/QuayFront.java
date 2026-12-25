@@ -23,11 +23,12 @@ import com.phiro.sabercraft.voyage.fight.Foe;
 final class QuayFront {
 	private static final Where START = Where.map(322.6, 86.0, 264.8, -90.0F);
 	private static final List<Where> OUT = List.of(
-			Where.map(338.4, 86.0, 263.4, 90.0F), Where.map(340.2, 86.0, 266.2, 90.0F), Where.map(336.8, 86.0, 265.2, 90.0F), Where.map(329.6, 86.0, 279.4, 120.0F));
-	private static final Plea.Case FISHER = new Plea.Case("fisher", "fisher:6", "rod", Where.map(326.6, 86.0, 288.6, 0.0F), Where.of("town.market.quay"), 2);
-	private static final Where SLIP = Where.of("town.slip.top");
+			Where.map(338.4, 86.0, 263.4, 90.0F), Where.map(340.2, 86.0, 266.2, 90.0F), Where.map(336.8, 86.0, 265.2, 90.0F), Where.map(326.6, 86.0, 274.6, 150.0F));
+	private static final Plea.Case FISHER = new Plea.Case("fisher", "fisher:6", "rod", Where.map(329.0, 86.0, 287.0, 60.0F), Where.of("town.market.quay"), 2, Where.map(330.4, 86.0, 292.6, 170.0F));
+	/** At the head of the slipway, where the gap is that the barricade leaves. */
+	private static final Where SLIP = Where.map(308.5, 86.0, 277.2, -90.0F);
 	/** Where those from below come up, and where they run to. */
-	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), SLIP, Where.map(308.6, 86.0, 268.6, 90.0F), Where.of("town.market.quay"), Where.of("town.market.mid"));
+	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), Where.map(312.5, 85.0, 277.2, 90.0F), SLIP, Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(305.6, 86.0, 268.6, 180.0F), Where.of("town.market.quay"), Where.of("town.market.mid"));
 
 	private QuayFront() {
 	}
@@ -44,7 +45,7 @@ final class QuayFront {
 				.until(s -> s.has("tmp.m8.held") && !s.talking());
 
 		Night.at(quest, "slip", 21.0, Night.EDGE + 0.02F)
-				.at(s -> Where.map(312.0, 86.0, 270.4, 0.0F))
+				.at(s -> Where.map(315.6, 86.0, 273.8, 56.0F))
 				.armed()
 				.music("music.voyage_tide")
 				.goal(s -> s.has("tmp.m8.crab") ? null : SLIP.at().add(0.0, 1.6, 0.0))
@@ -63,8 +64,8 @@ final class QuayFront {
 		s.actor("mira").hold("pistol");
 		Night.defender(s, "m8.d1", "docker:4", "thug", "harpoon", Where.map(326.6, 86.0, 262.6, -90.0F));
 		Night.defender(s, "m8.d2", "woman:5", "thug", "broom", Where.map(326.2, 86.0, 267.6, -90.0F));
-		Night.defender(s, "m8.d3", "fisher:4", "gunman", "rifle", Where.map(323.6, 86.0, 262.0, -90.0F));
-		Actor sefa = s.cast("sefa", Where.map(322.4, 86.0, 259.6, 0.0F));
+		Night.defender(s, "m8.d3", "fisher:4", "gunman", "rifle", Where.map(323.6, s.has("c2.barricades") ? 88.5 : 86.0, 262.0, -90.0F));
+		Actor sefa = s.cast("sefa", Where.map(318.6, 86.0, 263.2, -70.0F));
 		sefa.hold("book");
 		sefa.act("write");
 
@@ -142,7 +143,7 @@ final class QuayFront {
 		Night.lamps(s, true);
 		Lamps.put(s, Town.lamp(9), true);
 		s.dismiss("m8.first");
-		Companions.stay(s, "mira", Where.map(314.6, 86.0, 273.0, 60.0F));
+		Companions.stay(s, "mira", Where.map(317.4, 86.0, 272.6, 60.0F));
 
 		// Bo's boat lies below in the fog, between them and what is out there.
 		Actor boat = Town.thing(s, "m8.bo.boat", "fogboat", Where.map(336.4, VoyageSession.tideHeight(Night.EDGE) - 2.0, 281.4, 80.0F));
@@ -161,7 +162,7 @@ final class QuayFront {
 		if (s.done("s3")) {
 			Actor seventeen = s.cast("seventeen", Where.of("town.slip.middle"));
 			seventeen.hold("crate");
-			s.after(70, () -> s.walk(seventeen, SLIP.plus(-1.6, 0.0, 1.6), 2.6, () -> s.bark("seventeen", "m8.slip.17")));
+			s.after(70, () -> s.walk(seventeen, Where.map(306.4, 86.0, 278.6, -60.0F), 2.6, () -> s.bark("seventeen", "m8.slip.17")));
 		}
 
 		s.after(boats ? 210 : 170, () -> crab(s));

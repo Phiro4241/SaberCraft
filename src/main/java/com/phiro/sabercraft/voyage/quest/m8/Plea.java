@@ -14,8 +14,8 @@ import com.phiro.sabercraft.voyage.Where;
  * and are carried to the infirmary: nobody dies of it, but it is counted.
  */
 final class Plea {
-	/** Whose voice, what they hold, where they stand, where they run to, how many are after them. */
-	record Case(String id, String look, String held, Where at, Where home, int jaws) {
+	/** Whose voice, what they hold, where they stand, where they run to, how many are after them and from where. */
+	record Case(String id, String look, String held, Where at, Where home, int jaws, Where from) {
 		String key() {
 			return "m8.plea." + this.id;
 		}
@@ -43,7 +43,7 @@ final class Plea {
 		});
 		who.hold(plea.held);
 		who.act(plea.held.isEmpty() ? "cower" : "sweep");
-		List<Actor> jaws = Fights.pack(s, plea.key() + ".jaws", "fogjaw", plea.jaws, plea.at.plus(4.2, 0.0, 2.6));
+		List<Actor> jaws = Fights.pack(s, plea.key() + ".jaws", "fogjaw", plea.jaws, plea.from);
 
 		for (Actor jaw : jaws) {
 			Fights.prey(jaw, who);

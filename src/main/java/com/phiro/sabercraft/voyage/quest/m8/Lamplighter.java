@@ -17,7 +17,7 @@ import com.phiro.sabercraft.voyage.Where;
  */
 final class Lamplighter {
 	private static final String ID = "lamps";
-	private static final Where NILO = Where.map(273.4, 86.0, 259.6, -60.0F);
+	private static final Where NILO = Where.map(274.5, 86.0, 259.5, -60.0F);
 	/** Where the wind comes from at the lamp in the lane, and for how long one stands in it. */
 	private static final Vec3 WIND = new Vec3(0.86, 0.0, 0.5).normalize();
 	private static final int STANDS = 70;

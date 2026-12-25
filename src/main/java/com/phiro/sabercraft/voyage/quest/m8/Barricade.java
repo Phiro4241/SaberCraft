@@ -28,11 +28,11 @@ final class Barricade {
 			new Load(1, "crate:2", Where.map(296.6, 86.0, 258.2, 10.0F), Where.map(301.4, 86.0, 262.0, 0.0F), 1.0, 0.7, 1.3),
 			new Load(2, "prop:wardrobe", Where.map(290.4, 86.0, 266.8, 180.0F), Where.map(301.4, 86.0, 263.6, -90.0F), 1.2, 0.6, 2.2),
 			new Load(3, "prop:stove_iron", Where.map(292.8, 86.0, 259.4, 0.0F), Where.map(301.4, 86.0, 265.2, -90.0F), 1.5, 0.55, 1.2),
-			new Load(4, "prop:anchor", Where.map(307.6, 86.0, 266.4, 30.0F), Where.map(302.6, 86.0, 264.4, -90.0F), 1.7, 0.7, 1.5));
+			new Load(4, "prop:anchor", Where.map(308.4, 86.0, 265.3, 30.0F), Where.map(302.6, 86.0, 264.4, -90.0F), 1.7, 0.7, 1.5));
 
 	/** Where those stand who hand things on. */
 	private static final List<Where> ROW = List.of(
-			Where.map(290.2, 86.0, 262.6, -90.0F), Where.map(292.6, 86.0, 262.9, -90.0F), Where.map(295.0, 86.0, 263.1, -90.0F), Where.map(297.4, 86.0, 263.3, -90.0F));
+			Where.map(290.2, 86.0, 263.5, -90.0F), Where.map(292.6, 86.0, 263.6, -90.0F), Where.map(295.0, 86.0, 263.5, -90.0F), Where.map(297.4, 86.0, 263.4, -90.0F));
 
 	private Barricade() {
 	}
@@ -81,7 +81,7 @@ final class Barricade {
 			one.act("serve");
 		}
 
-		Town.carries(s, "m8.walk.1", "child:7", "basket", Where.map(284.6, 86.0, 266.0, -90.0F), Where.map(289.4, 86.0, 264.2, -90.0F), 1.9);
+		Town.carries(s, "m8.walk.1", "child:9", "basket", Where.map(284.6, 86.0, 266.0, -90.0F), Where.map(289.2, 86.0, 263.6, -90.0F), 1.9);
 		Town.carries(s, "m8.walk.2", "old:3", "bucket", Where.map(281.8, 86.0, 259.8, -90.0F), Where.map(298.8, 86.0, 261.4, -90.0F), 1.2);
 	}
 

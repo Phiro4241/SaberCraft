@@ -17,6 +17,9 @@ final class Crew {
 	static final Where WENNA = Where.map(285.8, 87.0, 226.2, 30.0F);
 	static final Where HALE = Where.map(281.2, 87.0, 225.2, -110.0F);
 
+	/** Those who listen to the old story. */
+	private static final int[] TALES = {1, 4, 6, 10, 13};
+
 	private Crew() {
 	}
 
@@ -28,7 +31,7 @@ final class Crew {
 
 	static void about(VoyageSession s) {
 		s.cast("dax", "falcon.outside").act("push");
-		s.cast("rorrak", s.has("c2.barricades") ? Where.map(296.4, 86.0, 241.6, -90.0F) : Where.map(303.4, 86.0, 259.6, 60.0F)).hold("crate");
+		s.cast("rorrak", s.has("c2.barricades") ? Where.map(296.6, 86.0, 239.6, -90.0F) : Where.map(303.4, 86.0, 259.6, 60.0F)).hold("crate");
 		s.cast("kestrel", Where.map(314.6, 86.0, 261.6, 180.0F)).act("tinker");
 		Town.thing(s, "m8.speaker", "prop:dusk_speaker", Where.map(314.6, 86.0, 260.6, 0.0F));
 		s.cast("m31", Where.map(306.2, 86.0, 260.2, 90.0F));
@@ -70,7 +73,7 @@ final class Crew {
 			double angle = Math.toRadians(-60 + i * 30);
 			double x = merrit.x + Math.sin(angle) * 2.3;
 			double z = merrit.z - Math.cos(angle) * 2.3;
-			Actor child = Town.thing(s, "m8.child." + i, "child:" + (i * 3 + 1), Where.map(x, 86.0, z, Where.look(new net.minecraft.world.phys.Vec3(x, 86.0, z), merrit.pos())));
+			Actor child = Town.thing(s, "m8.child." + i, "child:" + TALES[i], Where.map(x, 86.0, z, Where.look(new net.minecraft.world.phys.Vec3(x, 86.0, z), merrit.pos())));
 			child.pose(Actor.Pose.GROUND);
 			child.act(i == 2 ? "laugh" : "listen");
 		}

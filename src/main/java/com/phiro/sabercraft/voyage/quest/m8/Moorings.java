@@ -52,7 +52,7 @@ final class Moorings {
 	}
 
 	private static void begin(VoyageSession s) {
-		s.cast("juna", Where.map(338.4, 70.0, 286.6, -60.0F)).hold("rope");
+		s.cast("juna", Where.map(338.6, 72.0, 282.3, -60.0F)).hold("rope");
 
 		if (s.count("m8.tied") < first(s)) {
 			s.count("m8.tied", first(s));

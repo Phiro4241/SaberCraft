@@ -25,7 +25,7 @@ final class TowerFront {
 
 	private static final List<Charge> CHARGES = List.of(
 			new Charge("a", Where.map(270.2, 87.0, 245.6, 0.0F), 1150),
-			new Charge("b", Where.map(270.6, 87.0, 252.6, 40.0F), 1700),
+			new Charge("b", Where.map(270.6, 86.0, 252.6, 40.0F), 1700),
 			new Charge("c", Where.map(266.4, 87.0, 241.8, 80.0F), 1450));
 	private static final Where WELL = Where.of("town.well");
 	/** The side nobody has looked at. */
@@ -75,13 +75,13 @@ final class TowerFront {
 			}
 		});
 		Fights.attack(vosk);
-		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 87.0, 251.6, -90.0F)));
-		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 87.0, 254.6, -90.0F)));
+		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 86.0, 251.6, -90.0F)));
+		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
 		Companions.stay(s, "mira", Where.map(281.4, 87.0, 241.6, 60.0F));
 		s.overhear("mira", "m8.tower.1");
 		s.after(90, () -> {
 			// Out of a roof hatch, with her tools between her teeth.
-			Companions.stay(s, "kestrel", Where.map(279.4, 87.0, 249.0, 90.0F));
+			Companions.stay(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));
 			s.bark("kestrel", "m8.tower.2");
 			s.hint("hint.m8.well");
 		});

@@ -259,6 +259,10 @@ public final class Afternoon {
 			who.mark = finished(s, task) || over(s) ? 0 : 3;
 		}
 
+		if (!s.has("c2.nets")) {
+			Town.thing(s, "m8.heap", "prop:net_heap", Where.map(292.8, 86.0, 301.8, 20.0F));
+		}
+
 		Crew.about(s);
 	}
 

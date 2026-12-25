@@ -20,16 +20,16 @@ import com.phiro.sabercraft.voyage.Where;
  * with the shuttle.
  */
 final class GateFront {
-	private static final Where START = Where.map(286.4, 87.0, 251.6, 0.0F);
+	private static final Where START = Where.map(281.8, 87.0, 241.4, -100.0F);
 	/** The way through the gatehouse, and the field that shuts it. */
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
 	private static final Where DENN = Where.map(297.2, 86.0, 237.2, 60.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
 	/** Those who want in, and where they run then. */
-	private static final List<String> LOOKS = List.of("woman:4", "child:2", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
-	private static final List<Where> IN = List.of(Where.map(302.4, 86.0, 238.6, 90.0F), Where.map(292.0, 86.0, 238.4, 90.0F), Where.map(280.4, 87.0, 243.4, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
+	private static final List<String> LOOKS = List.of("woman:4", "child:12", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
+	private static final List<Where> IN = List.of(Where.map(301.4, 86.0, 238.6, 90.0F), Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
 	private static final Where BACK = Where.map(301.4, 86.0, 232.4, 0.0F);
-	private static final List<Where> COME = List.of(Where.map(304.6, 86.0, 237.4, 90.0F), Where.map(305.2, 86.0, 239.8, 90.0F), Where.map(303.4, 86.0, 241.4, 90.0F));
+	private static final List<Where> COME = List.of(Where.map(301.4, 86.0, 236.6, 90.0F), Where.map(301.6, 86.0, 239.4, 90.0F), Where.map(303.4, 86.0, 241.4, 90.0F));
 
 	private GateFront() {
 	}
@@ -132,7 +132,7 @@ final class GateFront {
 		vosk.act("point");
 		s.after(10, () -> s.bark("m8.officer", "m8.land.5"));
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
-		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.2, 86.0, 236.8, 90.0F), Where.map(294.2, 86.0, 241.4, 90.0F)));
+		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.2, 86.0, 236.8, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
 		Companions.stay(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 
 		if (Afternoon.tamsin(s)) {

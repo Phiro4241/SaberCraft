@@ -58,6 +58,7 @@ final class Nets {
 		}
 
 		s.cast("bo", "town.shed").act("mend");
+		s.dismiss("m8.heap");
 
 		for (int i = 0; i < POLES.size(); i++) {
 			Town.thing(s, "m8.net." + i, "prop:net_poles", POLES.get(i));

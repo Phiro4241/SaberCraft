@@ -60,7 +60,7 @@ final class Denn {
 
 	/** The one who is not to hear it. */
 	static void guard(VoyageSession s) {
-		Actor officer = s.cast("m8.officer", "officer:2", Where.map(296.2, 86.0, 235.6, 40.0F)).named("who.m8.officer");
+		Actor officer = s.cast("m8.officer", "officer:2", Where.map(296.6, 86.0, 236.6, 40.0F)).named("who.m8.officer");
 		officer.hold("datapad");
 		officer.act("read");
 		officer.attentive = false;

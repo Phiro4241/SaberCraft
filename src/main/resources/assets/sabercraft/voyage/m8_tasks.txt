@@ -564,7 +564,7 @@ oswin: Hab ich doch gesagt. Gibt es nicht. | I told you. There's no such thing.
 
 == m8.nets
 [m8.met.nets] -> ask
-~: Er sitzt vor einem Netz, das bis zur Schuppentür reicht. Und dahinter weiter. <<set m8.met.nets>> | He's sitting before a net that reaches as far as the shed door. And carries on behind it.
+~: Er steht vor einem Netz, das bis in den Schuppen reicht. Und dahinter weiter. <<set m8.met.nets>> | He's standing over a net that reaches back into the shed. And carries on behind it.
 bo: Hrm. | Hrm.
 * Hrm. | Hrm.
 * Was machst du da? | What are you doing?

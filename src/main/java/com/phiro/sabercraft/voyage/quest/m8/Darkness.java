@@ -225,8 +225,8 @@ final class Darkness {
 
 	// --- From lamp to lamp -----------------------------------------------------------------------------------------------
 
-	private static final Plea.Case HEDDA = new Plea.Case("hedda", "old:9", "broom", Where.map(280.9, 88.0, 291.6, 0.0F), Where.map(280.4, 88.0, 285.4, 0.0F), 2);
-	private static final Plea.Case NURSE = new Plea.Case("carrier", "man:8", "", Where.map(272.6, 87.0, 246.0, 0.0F), Where.of("town.medic"), 2);
+	private static final Plea.Case HEDDA = new Plea.Case("hedda", "old:9", "broom", Where.map(280.9, 88.0, 291.6, 0.0F), Where.map(280.4, 88.0, 285.4, 0.0F), 2, Where.map(277.4, 88.0, 294.6, -130.0F));
+	private static final Plea.Case NURSE = new Plea.Case("carrier", "man:8", "", Where.map(272.6, 87.0, 246.0, 0.0F), Where.of("town.medic"), 2, Where.map(270.0, 87.0, 249.4, -140.0F));
 
 	private static int wanted(VoyageSession s) {
 		return Town.LAMPS;

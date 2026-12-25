@@ -21,8 +21,12 @@ final class Heads {
 	}
 
 	private static final List<Missing> MISSING = List.of(
-			new Missing("speeder", new Vec3(316.2, 86.0, 270.0)), new Missing("enemies", new Vec3(326.8, 86.0, 261.0)), new Missing("debt", new Vec3(310.4, 86.0, 276.0)),
+			new Missing("speeder", new Vec3(317.4, 86.0, 267.4)), new Missing("enemies", new Vec3(326.8, 86.0, 261.0)), new Missing("debt", new Vec3(309.8, 86.0, 275.6)),
 			new Missing("asleep", new Vec3(307.2, 86.0, 263.2)), new Missing("boards", new Vec3(331.4, 86.0, 266.4)));
+
+	private static final List<Where> TIRED = List.of(
+			Where.map(311.8, 86.0, 264.6, 200.0F), Where.map(314.8, 86.0, 273.4, 150.0F), Where.map(322.6, 86.0, 264.4, 20.0F),
+			Where.map(321.6, 86.0, 271.4, 200.0F), Where.map(326.4, 86.0, 270.6, -90.0F), Where.map(317.4, 86.0, 260.4, 10.0F));
 
 	private Heads() {
 	}
@@ -111,11 +115,11 @@ final class Heads {
 		sefa.act("write");
 
 		// Nine people came on this.
-		Actor speeder = Town.thing(s, "m8.speeder", "speeder:0", Where.map(316.8, 86.0, 271.0, 60.0F));
+		Actor speeder = Town.thing(s, "m8.speeder", "speeder:0", Where.map(318.8, 86.0, 268.8, 8.0F));
 		speeder.solid = true;
-		Actor juna = s.cast("juna", Where.map(315.4, 86.0, 269.6, -120.0F));
+		Actor juna = s.cast("juna", Where.map(317.6, 86.0, 267.9, 60.0F));
 		juna.pose(Actor.Pose.GROUND);
-		row(s, "m8.nine", new String[] {"woman:4", "child:2", "old:4", "man:2", "child:9"}, 317.6, 268.0, 1.0, 0.35, 170.0F);
+		row(s, "m8.nine", new String[] {"woman:4", "child:12", "old:4", "man:2", "child:9"}, 314.8, 265.6, 1.05, 0.12, -10.0F);
 
 		// A helmet between them, upside down; somebody drinks out of it.
 		Actor soldier = Town.thing(s, "m8.bare", "prisoner:14", Where.map(326.2, 86.0, 260.4, 0.0F));
@@ -124,8 +128,8 @@ final class Heads {
 		broom.pose(Actor.Pose.GROUND);
 		broom.hold("mug");
 
-		s.cast("hesk", Where.map(310.0, 86.0, 275.2, -120.0F)).act("weigh");
-		Actor owes = Town.thing(s, "m8.owes", "man:7", Where.map(311.2, 86.0, 276.4, 60.0F));
+		s.cast("hesk", Where.map(309.0, 86.0, 275.4, -80.0F)).act("weigh");
+		Actor owes = Town.thing(s, "m8.owes", "man:7", Where.map(310.6, 86.0, 275.5, 80.0F));
 		owes.pose(Actor.Pose.GROUND).act("warm");
 
 		Actor rorrak = s.cast("rorrak", Where.map(306.8, 86.0, 262.6, -90.0F));
@@ -136,10 +140,10 @@ final class Heads {
 			child.pose(Actor.Pose.GROUND).act(i == 0 ? "" : "sleep");
 		}
 
-		Actor oda = s.cast("oda", Where.map(331.4, 86.0, 267.2, 150.0F));
+		Actor oda = s.cast("oda", Where.map(331.5, 86.0, 266.4, 120.0F));
 		oda.pose(Actor.Pose.SIT);
 		oda.act(s.has("c2.oswin.dead") ? "paint" : "");
-		Town.thing(s, "m8.boards", "prop:driftwood_big", Where.map(330.4, 86.0, 266.0, 70.0F));
+		Town.thing(s, "m8.boards", "prop:driftwood_big", Where.map(329.9, 86.0, 266.2, 70.0F));
 
 		s.cast("mira", Where.map(334.2, 86.0, 262.0, -20.0F)).hold("datapad");
 		s.cast("dax", Where.map(329.2, 86.0, 263.2, -90.0F)).act("");
@@ -159,7 +163,7 @@ final class Heads {
 		}
 
 		for (int i = 0; i < 6; i++) {
-			Actor one = Town.thing(s, "m8.tired." + i, List.of("docker:4", "farmer:5", "old:7", "woman:9", "fisher:4", "man:3").get(i), Where.map(311.8 + i * 3.1, 86.0, i % 2 == 0 ? 259.6 : 272.4, i % 2 == 0 ? 0.0F : 180.0F));
+			Actor one = Town.thing(s, "m8.tired." + i, List.of("docker:4", "farmer:5", "old:7", "woman:9", "fisher:4", "man:3").get(i), TIRED.get(i));
 			one.pose(Actor.Pose.GROUND).act(i % 3 == 0 ? "warm" : i % 3 == 1 ? "sleep" : "");
 		}
 
