@@ -14,7 +14,7 @@ $goal.s2.three.flowers = Die Blumen: Sie wachsen nur beim Wal, unten vor Nebelst
 $goal.s2.three.lamp = Die Lampe: Noch eine, die keiner anzündet, steht auf dem Kap. | The lamp: there's another nobody lights, out on the cape.
 $goal.s2.three.lamp.late = Die Lampe: Frag Wenna. Oder ihre Küche. | The lamp: ask Wenna. Or her kitchen.
 $goal.s2.three.length = Die zwei Meter: Oswin weiß, wer damals nicht heimkam. | The two metres: Oswin knows who never came home.
-$goal.s2.three.length.late = Die zwei Meter: Oswin hat alles aufgeschrieben. Oben im Turm. | The two metres: Oswin wrote everything down. Up in the tower.
+$goal.s2.three.length.late = Die zwei Meter: Oswin hat alles aufgeschrieben. Das Heft liegt bei der Glocke. | The two metres: Oswin wrote everything down. The notebook is by the bell.
 $goal.s2.echo = Geh noch einmal zum Stein. Er hat etwas behalten. | Go back to the stone. It has kept something.
 $goal.s2.bo = Jemand kommt den Hang herauf. | Somebody is coming up the slope.
 $goal.s2.tell = Sag es Oda. | Tell Oda.
@@ -74,7 +74,7 @@ oda: Die gefallen mir am wenigsten. | Those I like least of all.
 oda: Vierhundertelf hängen hier, und bei jedem war ich die Erste, die es wusste. Einmal möchte ich die Zweite sein. | Four hundred and eleven are hanging here, and with every one of them I was the first to know. Just once I'd like to be the second.
 @who
 [!c2.oswin.dead] oda: Wer damals nicht heimkam, weiß Oswin. Der zählt jeden Abend nach, ob er will oder nicht. <<set tmp.s2.sent>> | Oswin knows who never came home. He counts them every evening, whether he wants to or not.
-[c2.oswin.dead] oda: Wer damals nicht heimkam, hat Oswin aufgeschrieben. Das Heft liegt noch oben im Turm. Er hat sich ja selbst nicht gehört. <<set tmp.s2.sent>> | Oswin wrote down who never came home. The notebook is still up in the tower. He couldn't hear himself, after all.
+[c2.oswin.dead] oda: Wer damals nicht heimkam, hat Oswin aufgeschrieben. Das Heft liegt unten auf dem Platz, bei der Glocke. Hingelegt hat es keiner, sagen alle. <<set tmp.s2.sent>> | Oswin wrote down who never came home. The notebook is down in the square, by the bell. Nobody put it there, everybody says.
 
 # --- By the whale -------------------------------------------------------------------------------------------------------------------------
 
@@ -199,7 +199,8 @@ bo: Morgen, hab ich gedacht. Jeden Tag. | Tomorrow, I thought. Every day.
 -> END
 @asked
 bo: Nein. | No.
-~: Er sieht zum Turm hinüber. | He looks across at the tower.
+[!done:m8] ~: Er sieht zum Turm hinüber. | He looks across at the tower.
+[done:m8] ~: Er sieht dorthin, wo der Turm stand. | He looks across to where the tower stood.
 bo: Ich hab immer gehofft, es fragt mal einer. | I always hoped somebody would.
 
 # --- The wall -----------------------------------------------------------------------------------------------------------------------------
@@ -233,10 +234,11 @@ $s2.carve.none = Ein Strich. | One stroke.
 # --- Tam ----------------------------------------------------------------------------------------------------------------------------------
 
 == s2.end.tam
-~: Oswin hat den Finger auf dem T. Er ist seine hundertelf Stufen hinuntergestiegen und dann den ganzen Berg hinauf, ohne Pause. | Oswin has his finger on the T. He has come down his hundred and eleven steps and then all the way up the hill, without a rest.
+[done:m8] ~: Oswin hat den Finger auf dem T. Er ist den ganzen Berg heraufgekommen, mit dem Ende vom Seil in der Tasche, ohne Pause. | Oswin has his finger on the T. He has come all the way up the hill, with the end of the rope in his pocket, without a rest.
+[!done:m8] ~: Oswin hat den Finger auf dem T. Er ist seine hundertelf Stufen hinuntergestiegen und dann den ganzen Berg hinauf, ohne Pause. | Oswin has his finger on the T. He has come down his hundred and eleven steps and then all the way up the hill, without a rest.
 oswin: Die ganze Zeit? | All this time?
 bo: Ja. | Yes.
-oswin: Oben auf dem Hang. Wo man den Turm hört. | Up on the slope. Where you can hear the tower.
+oswin: Oben auf dem Hang. Wo man die Glocke hört. | Up on the slope. Where you can hear the bell.
 bo: Ja. | Yes.
 ~: Oda hobelt an einem Brett, das schon lange glatt ist. | Oda is planing a board that has been smooth for a long time.
 oswin: Dann ist er ja gar nicht zu spät. Er war schon da. Ich hab bloß woanders gewartet. | Then he wasn't late at all. He was here already. I was just waiting in the wrong place.

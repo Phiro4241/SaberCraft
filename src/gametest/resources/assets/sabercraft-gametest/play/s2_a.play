@@ -5,6 +5,8 @@ small on
 loose on
 enter - skills
 done m1 m2
+# (What plays before it may have left behind.)
+run unset w.mist.burnt; unset w.mist.mended; unset w.mist.boats.afloat; unset w.town.water; unset w.town.tower.fallen; unset w.town.damaged; unset c2.oswin.dead; unset c2.taken.wenna; unset c2.jorin.home; unset s1.free; unset s1.landed; unset s1.waited; unset s1.knot; unset s1.lamp; unset s1.plate; unset s2.tam; unset s2.jorin; unset s2.none; unset s3.told; unset s3.kept; unset s3.lied
 hour 13.5
 tp cemetery.grave
 run start s2

@@ -23,6 +23,10 @@ public final class Leads {
 	private static final Vec3 LETTER = new Vec3(303.0, 86.0, 366.25);
 	private static final Vec3 NOTCH = new Vec3(258.7, 106.75, 245.7);
 	private static final Vec3 BOOK = new Vec3(259.95, 105.79, 253.35);
+	/** Where his tower's bell lies when the tower has fallen: there he sits by day, there his notebook was put. */
+	private static final Where BELL = Where.map(281.9, 87.0, 235.6, 38.0F);
+	private static final Vec3 CRATE = new Vec3(282.4, 87.0, 236.4);
+	private static final Vec3 LAID = CRATE.add(0.0, 0.46, 0.0);
 
 	private Leads() {
 	}
@@ -77,7 +81,7 @@ public final class Leads {
 	/** The marker is at the nearest of those that are open. */
 	private static @Nullable Vec3 nearest(VoyageSession s) {
 		Vec3 best = null;
-		Vec3[] open = {s.has("s2.flowers") ? null : head(s, "bo", WHALE.add(0.0, 1.4, 0.0)), s.has("s2.lamp") ? null : lamp(s), s.has("s2.length") ? null : dead(s) ? BOOK.add(0.0, 0.5, 0.0) : head(s, "oswin", Where.of("town.tower.home").at().add(0.0, 1.8, 0.0))};
+		Vec3[] open = {s.has("s2.flowers") ? null : head(s, "bo", WHALE.add(0.0, 1.4, 0.0)), s.has("s2.lamp") ? null : lamp(s), s.has("s2.length") ? null : dead(s) ? book(s).add(0.0, 0.5, 0.0) : head(s, "oswin", his(s).at().add(0.0, 1.8, 0.0))};
 
 		if (open[0] != null && (s.actor("bo") == null || !s.actor("bo").quest.equals("s2"))) {
 			open[0] = WHALE.add(0.0, 1.4, 0.0);
@@ -90,6 +94,18 @@ public final class Leads {
 		}
 
 		return best;
+	}
+
+	private static boolean fallen(VoyageSession s) {
+		return s.has("w.town.tower.fallen");
+	}
+
+	private static Where his(VoyageSession s) {
+		return fallen(s) ? BELL : Where.of("town.tower.home");
+	}
+
+	private static Vec3 book(VoyageSession s) {
+		return fallen(s) ? LAID : BOOK;
 	}
 
 	private static Vec3 lamp(VoyageSession s) {
@@ -129,14 +145,22 @@ public final class Leads {
 		}
 
 		if (!s.has("s2.length")) {
-			see(s, "notch", NOTCH, 0.4F, "s2.tower.notch");
+			if (!fallen(s)) {
+				see(s, "notch", NOTCH, 0.4F, "s2.tower.notch");
+			}
 
 			if (dead(s)) {
-				thing(s, "s2.book", "thing:notebook", BOOK, 30.0F);
-				Side.spot(s, "s2.book", BOOK.add(0.0, 0.05, 0.0)).text("s2.book").radius(0.4F).reach(3.0F).then(x -> {
+				Vec3 book = book(s);
+
+				if (fallen(s)) {
+					thing(s, "s2.crate", "prop:crate_small:1", CRATE, 24.0F);
+				}
+
+				thing(s, "s2.book", "thing:notebook", book, 30.0F);
+				Side.spot(s, "s2.book", book.add(0.0, 0.05, 0.0)).text("s2.book").radius(0.4F).reach(3.0F).then(x -> {
 					x.unspot("s2.book");
 					x.note("s2.book");
-					x.sound("voyage.cloth_flap", BOOK, 0.5F, 1.4F);
+					x.sound("voyage.cloth_flap", book, 0.5F, 1.4F);
 					x.set("s2.length");
 					x.after(100, () -> all(x));
 				});
@@ -173,7 +197,7 @@ public final class Leads {
 		}
 
 		if (!s.has("s2.length") && !dead(s)) {
-			Side.fetch(s, "oswin", Where.of("town.tower.home"), 7.0, "drink");
+			Side.fetch(s, "oswin", his(s), 7.0, fallen(s) ? "listen" : "drink");
 		}
 
 		// (What was said is remembered by the talks themselves, in the two flags.)

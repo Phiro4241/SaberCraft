@@ -5,6 +5,8 @@ small on
 loose on
 enter - skills
 done m1 m2 m3 m4 m5 m6
+# (What plays before it may have left behind.)
+run unset w.mist.burnt; unset w.mist.mended; unset w.mist.boats.afloat; unset w.town.water; unset w.town.tower.fallen; unset w.town.damaged; unset c2.oswin.dead; unset c2.taken.wenna; unset c2.jorin.home; unset s1.free; unset s1.landed; unset s1.waited; unset s1.knot; unset s1.lamp; unset s1.plate; unset s2.tam; unset s2.jorin; unset s2.none; unset s3.told; unset s3.kept; unset s3.lied
 run start s2
 wait 5
 stage s2.three
@@ -50,7 +52,7 @@ shot s2b_board_j
 
 enter - skills
 done m1 m2 m3 m4 m5 m6 m7 m8
-run set c2.oswin.dead; set c2.taken.wenna
+run set c2.oswin.dead; set c2.taken.wenna; set w.town.tower.fallen; set w.town.damaged
 run start s2
 wait 5
 stage s2.three
@@ -61,7 +63,7 @@ by s2.letter 1.6
 shot s2b_slip
 use s2.letter
 wait 160
-tp town.tower.home
+at 284.6 87 236.8 100 20
 wait 60
 by s2.book 1.4
 shot s2b_book
