@@ -791,6 +791,16 @@ final class DuskFit {
 	}
 
 	private static void towers(Canvas c, Lamps lamps) {
+		for (int y = 132; y <= 160; y += 4) {
+			for (int i = 0; i < 2; i++) {
+				lamps.field((int) Math.floor(Soft.px(689.0, y * 40.0 + i * 180.0, 4.2)), y, (int) Math.floor(Soft.pz(89.0, y * 40.0 + i * 180.0, 4.2)), 12);
+
+				if (y < 153) {
+					lamps.field((int) Math.floor(Soft.px(647.0, y * 40.0 + i * 180.0, 4.2)), y, (int) Math.floor(Soft.pz(43.0, y * 40.0 + i * 180.0, 4.2)), 12);
+				}
+			}
+		}
+
 		for (int y = 134; y <= 158; y += 5) {
 			for (int i = 0; i < 2; i++) {
 				double a = 227.6 + (y % 2 == 0 ? 90.0 : -90.0) + i * 180.0;

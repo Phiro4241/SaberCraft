@@ -71,10 +71,11 @@ final class DuskChange {
 			boolean dark = n >= 3 && n <= 5;
 			boolean glass = n >= 11 && n <= 13;
 			boolean two = n == 14;
+			boolean gate = n == 1;
 			door(c, n, into(c, (x, y, z) -> {
 				int up = y >= UPPER && two ? y - UPPER : y - foot;
 				return dark ? (up % 3 == 1 ? OsmaraBlocks.IMP_STRIP : up == 0 ? OsmaraBlocks.IMP_HAZARD : OsmaraBlocks.IMP_PANEL_DARK).state() : glass ? Blocks.STAINED_GLASS.lightBlue().defaultBlockState()
-						: up == 1 ? OsmaraBlocks.WARD_TILE_STRIPE.state() : up == 0 ? OsmaraBlocks.IMP_PANEL.state() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
+						: gate && up == 3 ? OsmaraBlocks.IMP_STRIP.state() : up == 1 ? OsmaraBlocks.WARD_TILE_STRIPE.state() : up == 0 ? OsmaraBlocks.IMP_PANEL.state() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
 			}));
 		}
 	}
