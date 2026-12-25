@@ -22,7 +22,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * </pre>
  */
 public class OldTooth extends Boss {
-	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 190.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
+	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 160.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
 	/** Bit of {@link Actor#state}: the net it has worn for years is gone. */
 	public static final int FREE = 2;
 
