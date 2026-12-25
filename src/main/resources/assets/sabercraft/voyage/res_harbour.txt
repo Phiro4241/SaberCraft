@@ -385,7 +385,7 @@ marl: Dann wische ich nicht mehr unter deinem Stuhl. | Then I stop wiping under 
 ~: Er meint es als Drohung. Es klingt wie ein Zuhause. | He means it as a threat. It sounds like a home.
 
 == r.marl.debt
-[done:m1, !res.marl.even] <<about marl 3>>
+[done:m1, !res.marl.even, !done:m10] <<about marl 3>>
 ~: Hinter der Theke hängt ein Schiffsschild ohne Schiff. Der Name ist mit Klebeband verdeckt. | Behind the bar hangs a ship's nameplate without a ship. The name is covered with tape.
 * Erzähl mir von dem Schiff. | Tell me about the ship.
 * Was fehlt dir mehr? Die vierhundert oder das Schiff? | Which do you miss more? The four hundred or the ship? -> miss
@@ -441,7 +441,7 @@ marl: Sag das nie wieder in diesem Raum. Hier verkehren Leute. | Never say that 
 marl: Er war dreimal an der Theke und hat dreimal Wasser bestellt. Bei DEM. Es arbeitet in ihm. | He's been to the bar three times and ordered water three times. HIM. Something's at work in there.
 
 == r.marl.sorry
-[done:m4] <<about marl 5 with:dax>>
+[done:m4, !done:m10] <<about marl 5 with:dax>>
 ~: Dax steht vor der Theke wie vor einem Richter. Marl poliert ein Glas, das man nicht weiter polieren kann. | Dax stands at the bar as if before a judge. Marl polishes a glass that can't be polished any further.
 dax: Ich hab gedacht, du bist drin. Das ist wahr. Aber ich hab nicht nachgesehen. Das ist auch wahr. | I thought you were in. That's true. But I didn't check. That's true too.
 marl: Und? | And?

@@ -1,0 +1,661 @@
+# What one overhears: two people of the coast, a few lines, while one happens to be near. (Phase 34)
+#
+# [condition] <<chat WHO WHOM WHERE HOURS once|w0.5>>: who begins and who answers (names, kinds, "any",
+# "troop"), in which zones ("-": anywhere), from-to o'clock ("-": always), only once or how rarely.
+# a: the first, b: the second. Not the same one twice within half an hour.
+
+# --- The market ------------------------------------------------------------------------------------------------------
+
+== x.turnip
+<<chat woman,man,farmer any quarter.market 7-19>>
+a: Das ist keine Rübe. | That isn't a turnip.
+b: Was soll es sonst sein? | What else would it be?
+a: Ich weiß es nicht. Es hat gezuckt. | I don't know. It twitched.
+b: Dann ist sie frisch. | Then it's fresh.
+
+== x.salt
+<<chat any any quarter.market 7-19>>
+a: Zwei Credits für Salz? Ich wohne auf Salz! | Two credits for salt? I live on salt!
+b: Das ist gewaschenes Salz. | This is washed salt.
+a: Womit denn gewaschen? | Washed with what?
+b: Das ist mein Geschäftsgeheimnis. | That's my trade secret.
+
+== x.pot
+<<chat any any quarter.market 8-19>>
+a: Der Topf hat einen Sprung. | This pot's got a crack in it.
+b: Das ist kein Sprung, das ist eine Landkarte. | That's not a crack, it's a map.
+a: Von was? | Of what?
+b: Von da, wo er runtergefallen ist. | Of where I dropped it.
+
+== x.cousin
+<<chat woman woman quarter.market 7-19>>
+a: Und dann hat sie gesagt, sie zieht in die Oberstadt. | And then she said she's moving to the upper town.
+b: Nein. | No.
+a: Doch. Wegen der Luft. | Yes. For the air.
+b: Es ist dieselbe Luft! | It's the same air!
+a: Aber sie kommt von weiter oben. | But it comes from higher up.
+
+== x.lamps
+[!done:m8] <<chat any any quarter.market 9-20>>
+a: Du kaufst schon die dritte Lampe. | That's your third lamp.
+b: Eine für vorn, eine für hinten. | One for the front, one for the back.
+a: Und die hier? | And this one?
+b: ... Die Kleine schläft nicht. | ... The little one can't sleep.
+
+== x.fishsoup
+[!done:m10] <<chat docker,man docker,man,woman quarter.market 11-20>>
+a: Was ist da drin? | What's in this?
+b: Fischsuppe. | Fish soup.
+a: Da ist kein Fisch. | There's no fish.
+b: Da ist auch keine Suppe. Iss. | There's no soup either. Eat up.
+
+== x.roofway
+<<chat child child quarter.market,quarter.houses 8-19 once>>
+a: Ich war oben! Auf den Stoffen! | I was up there! On the awnings!
+b: Lügst du? | Are you fibbing?
+a: Beim Netzmacher aufs Dach, dann über die Rippe, dann springen. Man kommt über den GANZEN Markt. | Onto the roof at the net maker's, then along the rib, then jump. You can get across the WHOLE market.
+b: Und runter? | And down?
+a: Durch die Kürbisse. | Through the pumpkins.
+
+== x.whiteones
+[!done:m8] <<chat any any quarter.market 8-19>>
+a: Nicht hinsehen. | Don't look.
+b: Wohin? | Where?
+a: Dahin, wo du gerade hinsiehst. | Where you're looking.
+b: Er hat nur Käse gekauft. | He only bought cheese.
+a: Er hat BEZAHLT. Da stimmt was nicht. | He PAID. Something's not right.
+
+== x.stall
+[done:m8] <<chat any any quarter.market 7-19>>
+a: Gehört das Dach dir? | Is that roof yours?
+b: Nein. Aber es passt. | No. But it fits.
+a: Es ist meins. | It's mine.
+b: Dann wohnst du jetzt mit hier. | Then you live here too now.
+
+== x.pasks1
+[!done:m8] <<chat nilo bexa quarter.market 7-19>>
+a: Kann jemand der Dame gegenüber sagen, dass ihre Waage lügt? | Could somebody tell the lady opposite that her scales are lying?
+b: Kann jemand dem Herrn gegenüber sagen, dass er sie repariert hat? | Could somebody tell the gentleman opposite that he's the one who fixed them?
+a: ... | ...
+a: Gut repariert ist sie trotzdem. | They're well fixed all the same.
+
+== x.pasks2
+[!done:m8] <<chat bexa nilo quarter.market 7-19>>
+b: Es wird kalt heute. | It's going to be cold today.
+a: Mit wem redet er? | Who's he talking to?
+b: Mit dem Wetter. | To the weather.
+a: Dann soll das Wetter ihm sagen, sein Schal liegt auf dem Ofen. | Then the weather can tell him his scarf's on the stove.
+
+== x.pasks3
+[done:m8] <<chat bexa nilo quarter.market 7-19>>
+a: Nilo. | Nilo.
+b: Ja, Bexa? | Yes, Bexa?
+a: Nichts. Ich probiere es nur aus. | Nothing. I'm just trying it out.
+b: Und? | And?
+a: Man muss gar nicht schreien. | You don't have to shout at all.
+
+== x.hesk.list
+[done:m1, !done:m8] <<chat hesk troop,man quarter.market,in.cantina - once>>
+a: Der Preis hat sich geändert. | The price has changed.
+b: Seit wann? | Since when?
+a: Seit du gefragt hast. | Since you asked.
+
+== x.radio
+[done:m3, !done:s5] <<chat old,man any quarter.market,in.cantina,quarter.quay - once>>
+a: Mein Empfänger hat gestern gezählt. | My receiver was counting last night.
+b: Gezählt? | Counting?
+a: Ganz leise. Eine Stimme. Bis achtundvierzig, dann von vorn. Irgendwo zwischen den Sendern, unten bei der Neun. | Very quietly. A voice. Up to forty-eight, then back to the start. Somewhere between the stations, down near the nine.
+b: Kauf dir einen neuen. | Buy a new one.
+
+# --- The quay and the dock --------------------------------------------------------------------------------------------------
+
+== x.net
+<<chat fisher fisher,woman quarter.quay 5-20>>
+a: Dein Netz hat ein Loch. | Your net's got a hole in it.
+b: Mein Netz BESTEHT aus Löchern. | My net is MADE of holes.
+a: Ein großes, mein ich. | A big one, I mean.
+b: Das ist für die großen Fische. Damit die mich in Ruhe lassen. | That's for the big fish. So they'll leave me alone.
+
+== x.crate
+<<chat docker docker,man quarter.quay,quarter.dock 6-19>>
+a: Heb du an. | You lift.
+b: Ich hab gestern gehoben. | I lifted yesterday.
+a: Gestern war sie leer. | It was empty yesterday.
+b: Deshalb hab ich ja gehoben. | That's why I lifted.
+
+== x.sneeze
+<<chat docker docker quarter.dock,quarter.quay 6-19 once>>
+a: Die Kiste hat geniest. | That crate just sneezed.
+b: Kisten niesen nicht. | Crates don't sneeze.
+a: Gesundheit, hab ich gesagt. Und sie hat Danke gesagt. | I said bless you. And it said thank you.
+b: Dann stell sie zum Zoll. | Then put it with customs.
+
+== x.carida
+<<chat docker docker,man quarter.dock 6-19 w0.6>>
+a: Was steht da drauf? "Carida, Depot C-3". | What does it say here? "Carida, Depot C-3".
+b: Falsch geliefert. Seit einem Jahr. | Wrong delivery. A year ago.
+a: Und wenn die das vermissen? | What if they miss it?
+b: Die haben gerade andere Sorgen. | They've got other worries just now.
+
+== x.tide
+<<chat fisher,docker fisher,old,docker quarter.quay 15-20>>
+a: Heute kommt er früher. | It's coming in early today.
+b: Woran siehst du das? | How can you tell?
+a: Die Katzen sitzen oben. | The cats are sitting up high.
+b: ... Ich hol die Leinen ein. | ... I'll bring the lines in.
+
+== x.bucket
+<<chat man,docker woman,man quarter.quay,quarter.houses 6-19>>
+a: Wo ist der Eimer? | Where's the bucket?
+b: Welcher Eimer? | Which bucket?
+a: DER Eimer. Wir haben einen Eimer. | THE bucket. We've got one bucket.
+b: Ach, der. Der ist jetzt eine Lampe. | Oh, that. That's a lamp now.
+
+== x.seven
+<<chat old fisher,docker,man quarter.quay,quarter.houses 17-22>>
+a: Sieben. Hast du gezählt? | Seven. Did you count?
+b: Er macht immer noch einen. | He always does one more.
+a: Das ist Gewohnheit. | That's just habit.
+b: Ja. | Yes.
+a: ... | ...
+a: Ich hab seinen Jungen gekannt. | I knew his boy.
+
+== x.lamp.quay
+[!done:m6] <<chat woman,man old,woman quarter.quay 16-23 once>>
+a: Warum brennt die eigentlich nie? Die große da? | Why's that one never lit? The big one there?
+b: Kaputt. | Broken.
+a: Seit wann? | Since when?
+b: ... Der Wind geht heute von Osten. | ... The wind's from the east today.
+
+== x.lamp.lit
+[c2.lamp.lit] <<chat woman,old,fisher any quarter.quay,quarter.houses - once>>
+a: Hast du sie gesehen? Drüben? | Did you see it? Over there?
+b: Ich hab kein Auge zugemacht. | I didn't sleep a wink.
+a: Wegen dem Licht? | Because of the light?
+b: Nein. Weil ich aufgestanden bin und die Tür aufgemacht hab. Einfach so. Und dann stand ich da. | No. Because I got up and opened the door. Just like that. And then I stood there.
+
+== x.falcon
+[done:m1, !done:m8] <<chat docker docker,man quarter.dock 6-19>>
+a: Das Ding fliegt? | That thing flies?
+b: Es ist gelandet. | It landed.
+a: Das ist nicht dasselbe. | That's not the same.
+
+== x.rorrak
+[done:m1] <<chat docker rorrak quarter.dock 6-19>>
+a: Kannst du mal ... Nein, nicht das Ganze! Nur die Seite! | Could you just ... No, not all of it! Just the one side!
+b: Wrruh? | Wrruh?
+a: Ist schon gut. Stell es irgendwo hin. Irgendwo, wo eine Mauer ist. | Never mind. Put it down somewhere. Somewhere with a wall behind it.
+
+== x.cove
+<<chat man,docker hesk,man,docker in.cantina,quarter.quay 18-24 once>>
+a: Das Zeug kommt nicht durchs Tor. | The stuff doesn't come through the gate.
+b: Sondern? | How, then?
+a: Westlich. Unter den Klippen, wo die Möwen im Kreis fliegen. Man muss bei Ebbe gehen. | West. Under the cliffs, where the gulls fly in circles. You have to go at low tide.
+b: Es ist immer Ebbe. | It's always low tide.
+a: Bei Nebelebbe, du Fisch. | Low FOG tide, you fish.
+
+== x.wreck.hang
+<<chat docker,man docker,fisher quarter.dock,in.cantina 6-24 once>>
+a: Der alte Frachter an der Klippe, der so schief hängt. Im Maschinenraum brennt Licht. | That old freighter on the cliff, the one that hangs crooked. There's a light in the engine room.
+b: Da ist seit Jahren keiner. | There's been nobody there for years.
+a: Eben. | Exactly.
+
+== x.seventeen
+[!done:s3] <<chat dockdroid,docker seventeen quarter.dock - once>>
+a: Einheit siebzehn. Ladeliste? | Unit seventeen. Loading list?
+b: Achtundzwanzig Passagiere. Rampe schließen. | Twenty-eight passengers. Close the ramp.
+a: Das ist keine Kiste. | That's not a crate.
+b: Nein. | No.
+b: ... Ich vergesse immer, was danach kam. | ... I always forget what came after that.
+
+== x.r2.seventeen
+[done:m1] <<chat r2v7 seventeen quarter.dock ->>
+a: Bwiip? | Bweep?
+b: Nein. Ich habe keine Bonbons. | No. I have no sweets.
+a: Diiuu. | Deeoo.
+b: Ich habe eine Dichtung. | I have a gasket.
+a: BWIIP! | BWEEP!
+
+== x.boats
+[done:m10] <<chat fisher,docker fisher,docker,man quarter.quay,quarter.dock 6-21>>
+a: Und das soll schwimmen? | And that's supposed to float?
+b: Mein Großvater ist damit bis zum Riff gefahren. | My grandfather took it out as far as the reef.
+a: Es ist ein Hühnerstall. | It's a chicken coop.
+b: Jetzt. | Now it is.
+
+== x.wet
+[done:m10] <<chat child old,woman,man quarter.quay,quarter.dock 7-19>>
+a: Ist das tief? | Is it deep?
+b: Bis zum Knöchel. | Up to your ankle.
+a: Wird es noch tiefer? | Will it get deeper?
+b: Ja. | Yes.
+a: Wann muss ich dann heim? | So when do I have to go home?
+b: ... Gar nicht. Das ist das Schöne. | ... You don't. That's the lovely thing.
+
+# --- Houses, stairs, the well ------------------------------------------------------------------------------------------------------------
+
+== x.three
+<<chat woman old,woman quarter.houses 7-20>>
+a: Meine drei haben die Treppe eingeseift. | My three soaped the stairs.
+b: Warum denn das? | What on earth for?
+a: Damit es schneller geht. | To make it quicker.
+b: Und? | And?
+a: Mein Mann war sehr schnell. | My husband was very quick.
+
+== x.well
+<<chat woman,man woman,man,old quarter.houses 6-19>>
+a: Das Wasser schmeckt nach Metall. | The water tastes of metal.
+b: Das ist der Eimer. | That's the bucket.
+a: Der Eimer ist aus Holz. | The bucket's made of wood.
+b: Dann trink ihn schnell. | Then drink it quickly.
+
+== x.crab.well
+[!done:s6] <<chat woman,old woman,man quarter.houses 6-20 once>>
+a: Da unten im Brunnen klopft was. | There's something knocking down in the well.
+b: Das ist der Eimer. | That's the bucket.
+a: Der Eimer steht hier. | The bucket's right here.
+b: ... Frag Hesk. Der hat einen Zettel dafür. | ... Ask Hesk. He's got a piece of paper for it.
+
+== x.captain
+<<chat old child,woman,man quarter.houses,in.house2 8-20>>
+a: Backbord! | Port!
+b: Das ist Ihr Balkon, Herr Kapitän. | That's your balcony, Captain.
+a: Dann eben Balkon! Hart Balkon! | Balcony, then! Hard a-balcony!
+
+== x.sisters
+<<chat old old quarter.houses,quarter.market 8-19>>
+a: Du hast geschnarcht. | You were snoring.
+b: Das warst du. | That was you.
+a: Ich war wach. | I was awake.
+b: Dann hast du im Wachen geschnarcht. | Then you were snoring awake.
+
+== x.denn.aunts
+[!done:m8] <<chat old,woman old,woman quarter.houses,quarter.market 8-19 w1.4>>
+a: Der Junge steht schon wieder an der Schranke. In dem Ding. | The boy's at the barrier again. In that thing.
+b: Er isst wenigstens. Die geben ihnen zu essen. | At least he eats. They feed them.
+a: Ich wink ihm immer. | I always wave to him.
+b: Und? | And?
+a: Er winkt mit dem kleinen Finger. Damit es keiner merkt. | He waves back with his little finger. So that nobody notices.
+
+== x.tunnel
+<<chat child child quarter.houses 8-19 once>>
+a: Hinter dem Weinkeller geht es weiter. | It goes on behind the wine cellar.
+b: Wohin? | Where to?
+a: Unter ALLES. Da sind Zeichen an der Wand. Sieben Striche im Kreis. | Under EVERYTHING. There are signs on the wall. Seven lines in a circle.
+b: Hast du sie gemacht? | Did you draw them?
+a: Nein. Die waren schon alt, als sie alt waren. | No. They were already old when they were old.
+
+== x.sleep
+[!done:m6] <<chat woman,man woman,man quarter.houses,quarter.market 7-12>>
+a: Du siehst müde aus. | You look tired.
+b: Ich hab wieder das Lied geträumt. | I dreamt that song again.
+a: Welches Lied? | What song?
+b: ... Keins. | ... No song.
+
+== x.window
+[done:m6, !done:m8] <<chat old,woman woman,man quarter.houses - once>>
+a: Ich hab heute Nacht das Fenster aufgemacht. | I opened the window last night.
+b: Bei dem Nebel? | In that fog?
+a: Ich wollte hören, ob noch einer ruft. | I wanted to hear if anyone was still calling.
+b: Und? | And?
+a: Zweiundzwanzig Jahre zu spät. Aber ich hab gehorcht. | Twenty-two years too late. But I listened.
+
+== x.names.kids
+[!done:m8] <<chat old old,woman quarter.houses,area.names - once>>
+a: Neunundzwanzig waren es. | Twenty-nine there were.
+b: Sei still. | Be quiet.
+a: Ich sag ja nur die Zahl. | I'm only saying the number.
+b: Die Zahl ist das Schlimmste. | The number's the worst of it.
+
+== x.quaycat
+<<chat child child,old quarter.houses,quarter.market,quarter.quay 8-19>>
+a: Die Katze hat Flossen am Ohr. | That cat's got fins on its ears.
+b: Die sind zum Zuhören. | Those are for listening.
+a: Unter Wasser? | Under water?
+b: Früher. Jetzt hört sie nur noch Kühlschränke. | It used to be. Now it only listens to fridges.
+
+== x.tag.rules
+<<chat child child quarter.houses,area.uppertown 9-19>>
+a: Du bist Sturmtruppe, ich bin Jedi. | You're the trooper, I'm the Jedi.
+b: Ich war gestern schon Sturmtruppe! | I was the trooper yesterday!
+a: Du kannst es halt so gut. Du triffst nie. | You're just so good at it. You never hit anything.
+
+== x.teacher
+<<chat child child area.uppertown 8-19>>
+a: Was ist siebenundzwanzig mal vier? | What's twenty-seven times four?
+b: Viel. | A lot.
+a: Das hab ich auch geschrieben. | That's what I put.
+
+== x.barricade
+[done:m7, !done:m8] <<chat any any quarter.houses,quarter.market,quarter.quay ->>
+a: Und das soll halten? Ein Schrank? | And that's supposed to hold? A wardrobe?
+b: Der Schrank von meiner Mutter. | My mother's wardrobe.
+a: ... Dann hält er. | ... Then it'll hold.
+
+== x.morning.after
+[done:m8, !done:m10] <<chat any any quarter.houses,quarter.market,quarter.quay 6-20>>
+a: Meine Tür steht jetzt immer offen. | My door stays open these days.
+b: Hast du keine Angst? | Aren't you afraid?
+a: Doch. Deshalb ja. | I am. That's why.
+
+== x.voice
+[done:m7, !done:m8] <<chat woman,man old,man,woman quarter.houses,quarter.market,in.cantina - once>>
+a: "Gehen Sie bitte früh zu Bett." Meine Mutter hat das so gesagt. | "Please go to bed early." My mother used to say it like that.
+b: Und dann? | And then?
+a: Dann ist sie weggegangen. | Then she went away.
+
+# --- The cantina ---------------------------------------------------------------------------------------------------------------------------------------
+
+== x.joke
+<<chat docker,man docker,man,fisher in.cantina 16-24>>
+a: Geht ein Fisch in eine Bar. | A fish walks into a bar.
+b: Und? | And?
+a: Nichts. Das war vor zweiundzwanzig Jahren. | Nothing. That was twenty-two years ago.
+b: Der ist nicht lustig. | That's not funny.
+a: Meine Rede. | My point exactly.
+
+== x.blocks
+<<chat man:42,scientist,man any in.cantina 18-24 once>>
+a: Stell dir vor, alles wäre aus Würfeln. | Imagine if everything were made of blocks.
+b: Was, alles? | What, everything?
+a: Die Wände. Das Meer. Wir. | The walls. The sea. Us.
+b: Marl! Der hier kriegt nichts mehr! | Marl! This one's had enough!
+
+== x.dice
+<<chat docker,fisher docker,man in.cantina 16-24>>
+a: Sechs. | Six.
+b: Du hast gar nicht gewürfelt. | You haven't even rolled.
+a: Ich kenn mein Glück. | I know my luck.
+b: Der Becher ist leer. | The cup's empty.
+a: Siehst du? So ein Pech ist auch sechs. | You see? Luck that bad counts as six.
+
+== x.debt
+[done:m1, !res.marl.even, !done:m10] <<chat dax marl in.cantina 17-24 once>>
+a: Schönes Glas. | Nice glass.
+b: Vierhundert. | Four hundred.
+a: Für das Glas? | For the glass?
+b: Du weißt genau, wofür. | You know perfectly well what for.
+a: Ich nehm dann Wasser. | I'll have water, then.
+
+== x.debt2
+[res.marl.even, !done:m10] <<chat marl dax in.cantina 17-24>>
+a: Deine Füße. | Your feet.
+b: Auf dem Boden, Chef. | On the floor, boss.
+a: ... Ich wollte es nur mal wieder sagen. | ... I just wanted to say it again.
+
+== x.pip.marl
+[done:m1] <<chat pip marl in.cantina 6-22>>
+a: ... und das vierte hatte ZWEI Köpfe! | ... and the fourth one had TWO heads!
+b: Gestern hatte es einen. | It had one yesterday.
+a: Das andere war gestern noch zu. | The other one was still shut yesterday.
+b: Iss. | Eat.
+
+== x.caro.marl
+[!done:m8] <<chat marl caro in.cantina 17-24 once>>
+a: Spiel was Lustiges. | Play something cheerful.
+b: Das war lustig. | That was cheerful.
+a: Der Lange da hinten weint. | The tall fellow at the back is crying.
+b: Aber er lächelt dabei. | But he's smiling.
+
+== x.sailor
+<<chat fisher docker,man,woman in.cantina 17-24 once>>
+a: Ich hab den Alten gesehen. Altzahn. Draußen an der Rinne. | I saw the old one. Old Tooth. Out by the channel.
+b: Den gibt es nicht. | There's no such thing.
+a: Er hat mein Boot angesehen, wie du dein Brot ansiehst. | He looked at my boat the way you look at your bread.
+b: Hesk zahlt für so was. | Hesk pays for that sort of thing.
+a: Hesk hat ihn auch noch nicht gesehen. | Hesk hasn't seen him either.
+
+== x.race
+[!done:s4] <<chat man,docker docker,man in.cantina,quarter.dock - once>>
+a: Die Zwillinge haben wieder gewonnen. | The twins won again.
+b: Welcher von beiden? | Which of them?
+a: Das ist ja der Betrug. | That's how they cheat.
+b: Juna sollte mitfahren. | Juna ought to race.
+a: Juna fährt mit. Sie sagt nur nicht, wann. | Juna does race. She just doesn't say when.
+
+== x.closing
+<<chat docker,man docker,man,fisher in.cantina 21-24>>
+a: Ich geh dann mal. | I'd better be off.
+b: Das sagst du seit einer Stunde. | You've been saying that for an hour.
+a: Draußen ist er heute so laut. | It's so loud out there tonight.
+b: ... Komm. Wir gehen zusammen. | ... Come on. We'll go together.
+
+== x.toast
+[done:m8, !done:m10] <<chat docker,fisher docker,fisher,woman in.cantina - once>>
+a: Auf die, die geblieben sind. | To the ones who stayed.
+b: Auf die, die geholt wurden. | To the ones who were fetched.
+a: Kann man auf beide trinken? | Can you drink to both?
+b: Man muss. | You have to.
+
+== x.mira.sefa
+[c2.mira.left] <<chat sefa mira in.harbour,quarter.quay,in.cantina - once>>
+a: Du schreibst eine Acht wie eine Drei. | You write an eight like a three.
+b: Dienstvorschrift. | Regulations.
+a: Hier ist eine Acht ein Boot mit zwei Leuten. Mach sie rund. | Here an eight is a boat with two people in it. Make it round.
+
+== x.oswin.sefa
+[!c2.oswin.dead] <<chat sefa oswin quarter.quay,quarter.houses,in.cantina,quarter.market ->>
+a: Du hast heute zu früh geläutet. | You rang too early today.
+b: Hm? | Eh?
+a: ZU FRÜH. | TOO EARLY.
+b: Ja, dir auch. | Yes, and to you.
+
+# --- Children, crew ------------------------------------------------------------------------------------------------------------------------------------------
+
+== x.pip.elin
+[done:m4, !c2.taken.elin / done:m9] <<chat pip elin quarter.quay,falcon,in.medic - once>>
+a: Ich hab neun Nebelhunde gesehen! | I saw nine fogjaws!
+b: Drei. | Three.
+a: Woher willst du das wissen? | How would you know?
+b: Du guckst bei neun nach oben. Bei drei guckst du geradeaus. | You look up when you say nine. You look straight ahead when you say three.
+a: ... Es waren große drei. | ... They were big threes.
+
+== x.pip.elin2
+[done:m10] <<chat elin pip quarter.quay,quarter.dock,falcon 7-20>>
+a: Da ist eine Welle. | There's a wave.
+b: Wo? | Where?
+a: Jetzt nicht mehr. | Not any more.
+b: Da! | There!
+a: Das ist eine andere. | That's a different one.
+
+== x.elin.ansa
+[done:m4, !done:m8] <<chat elin ansa in.medic - once>>
+a: Der Mann hat dreimal gestöhnt. | The man groaned three times.
+b: Das ist gut. Vorhin waren es acht. | That's good. Earlier it was eight.
+a: Dann ist er bei null gesund? | So he's well at nought?
+b: Fast immer. | Nearly always.
+
+== x.hale.kestrel
+[done:m7, !c2.hale.dead] <<chat kestrel hale falcon,quarter.dock - once>>
+a: Zucker? | Sugar?
+b: Ist das eine Falle? | Is this a trap?
+a: Es ist Zucker. | It's sugar.
+b: ... Zwei Stück, bitte. | ... Two, please.
+a: Notiert. | Noted.
+
+== x.mira.dax
+[done:m1, !done:m7] <<chat mira dax falcon,in.cantina,quarter.quay - once>>
+a: Wie lange noch? | How much longer?
+b: Zwei Tage. Drei, wenn du weiter fragst. | Two days. Three if you go on asking.
+a: Wir haben keine drei. | We haven't got three.
+b: Wieso, was ist in drei Tagen? | Why, what happens in three days?
+a: ... Nichts. Beeil dich einfach. | ... Nothing. Just hurry up.
+
+== x.rorrak.m31
+[done:m1] <<chat rorrak m31 falcon ->>
+a: Hrrrm. Wrraa hrm. | Hrrrm. Wrraa hrm.
+b: Er sagt, die Suppe ist kalt. | He says the soup is cold.
+a: Wrraaah! | Wrraaah!
+b: Ich habe den Teil mit deiner Mutter weggelassen. | I left out the part about your mother.
+
+== x.kestrel.dax
+[done:m1] <<chat kestrel dax falcon - once>>
+a: Hier ist eine Wanze. | There's a bug in here.
+b: Vom Imperium? | The Empire's?
+a: Mit Beinen. | With legs.
+b: Das ist Harald. Lass den in Ruhe. | That's Harold. Leave him alone.
+
+== x.tamsin.troop
+[done:m1, !done:m8] <<chat storm tamsin - ->>
+a: Was machen Sie hier? | What are you doing here?
+b: Ich stehe. | Standing.
+a: Warum? | Why?
+b: Sie stehen doch auch. | You're standing too.
+a: Ich werde dafür bezahlt! | I get paid for it!
+b: Und? Lohnt es sich? | And? Is it worth it?
+
+== x.wenna.elin
+[done:m9] <<chat elin wenna quarter.quay,in.house - once>>
+a: Du hast zwölf Knöpfe, aber nur elf Löcher. | You've got twelve buttons but only eleven holes.
+b: Der eine ist für jemand anderen. | One of them's for somebody else.
+a: Passt er dem? | Does it fit him?
+b: Das finden wir gerade heraus. | We're just finding out.
+
+# --- The soldiers -------------------------------------------------------------------------------------------------------------------------------------------------
+
+== x.troop.boots
+<<chat troop troop area.keelhaven ->>
+a: Meine Stiefel sind undicht. | My boots leak.
+b: Hier gibt es kein Wasser. | There's no water here.
+a: Eben. Woher kommt es dann? | Exactly. So where's it coming from?
+
+== x.troop.watch
+<<chat troop troop area.keelhaven ->>
+a: Was bewachen wir eigentlich? | What are we actually guarding?
+b: Den Kontrollpunkt. | The checkpoint.
+a: Und was macht der Kontrollpunkt? | And what does the checkpoint do?
+b: Der wird bewacht. | It gets guarded.
+
+== x.troop.letter
+<<chat troop troop area.keelhaven - once>>
+a: Meine Tochter hat geschrieben. | My daughter wrote to me.
+b: Was denn? | What does she say?
+a: Sie fragt, ob ich die Guten bin. | She asks if I'm the good guys.
+b: Und? Was schreibst du? | And? What'll you write?
+a: Dass das Wetter schlecht ist. | That the weather's bad.
+
+== x.troop.fog
+<<chat troop troop area.keelhaven 17-24>>
+a: Ich hab da draußen was singen hören. | I heard something singing out there.
+b: Hast du es gemeldet? | Did you report it?
+a: Der Leutnant hat gefragt: Melodie oder Text? | The lieutenant asked: tune or lyrics?
+
+== x.troop.captain
+[!done:m4] <<chat troop troop area.keelhaven - once>>
+a: Der Hauptmann hat gestern den Kran umgeworfen. | The captain knocked the crane over yesterday.
+b: Im Dienst? | On duty?
+a: Aus Langeweile. Mit der Schulter. | Out of boredom. With his shoulder.
+
+== x.troop.after
+[done:m4, !done:m8] <<chat troop troop area.keelhaven ->>
+a: Wer hat jetzt das Kommando? | Who's in command now?
+b: Ich glaube, du. | I think you are.
+a: Ich bin seit März dabei. | I only joined in March.
+b: Ich seit April. | I joined in April.
+
+== x.troop.denn
+[!done:m8] <<chat troop denn area.keelhaven - once>>
+a: Aro. Du bist doch von hier. Was heißt "Trockene Füße"? | Aro. You're from round here. What does "dry feet" mean?
+b: Viel Glück. | Good luck.
+a: Das hat die Alte zu mir gesagt. Mit so einem Blick. | That's what the old woman said to me. With a sort of look.
+b: Dann heißt es was anderes. | Then it means something else.
+
+# --- The upper town, the names, the farms -----------------------------------------------------------------------------------------------------------------------------
+
+== x.upper.dust
+<<chat any any area.uppertown 7-21>>
+a: Man müsste mal die Brüstung streichen. | Somebody really ought to paint the parapet.
+b: Welche Farbe? | What colour?
+a: Blau. | Blue.
+b: ... Warum ausgerechnet blau? | ... Why blue, of all things?
+a: Dann sieht man von hier wieder was Blaues. | So there'd be something blue to see from here again.
+
+== x.upper.tarn
+[!done:m8] <<chat any any area.uppertown 7-21 once>>
+a: Der Velis verbeugt sich so tief, eines Tages fällt er um. | Velis bows so low, one day he'll topple over.
+b: Er hat letztes Jahr die Getreidesteuer halbiert. | He had the grain tax halved last year.
+a: Wie denn? | How?
+b: Mit Verbeugen. | By bowing.
+
+== x.upper.table
+<<chat woman,man man,woman,old area.uppertown,area.farms - once>>
+a: Der Tisch auf der Klippe ist noch immer gedeckt. | The table on the cliff's still laid.
+b: Zwei Teller? | Two plates?
+a: Zwei Teller. Der Wein ist jedes Jahr ein anderer. | Two plates. The wine's a different one every year.
+b: Dann kommt jemand. | Then somebody comes.
+a: Einer. Es fehlt immer nur ein Glas. | One of them does. There's only ever one glass used.
+
+== x.names.flowers
+[!done:s2] <<chat old,woman old,woman area.names,area.cemetery - once>>
+a: Beim Stein ohne Namen lagen wieder Blumen. | There were flowers at the stone without a name again.
+b: Von wem? | Who from?
+a: Ich hab nur Schritte gehört. Schritt, Schritt, Stock. | I only heard footsteps. Step, step, stick.
+
+== x.names.first
+<<chat man,woman child area.names 9-18>>
+a: Da oben. Das ist dein Großvater. | Up there. That's your grandfather.
+b: Der ist aber kurz. | He's very short.
+a: Das ist nur der Name. | That's just his name.
+b: War er länger? | Was he longer?
+a: Viel länger. | Much longer.
+
+== x.names.wood
+<<chat oda old,woman area.names 7-19>>
+b: Schreibst du ihn mit einem T oder mit zweien? | Do you spell him with one T or two?
+a: Wie hat er es gemacht? | How did he do it?
+b: Er konnte nicht schreiben. | He couldn't write.
+a: Dann darfst du dir eins aussuchen. | Then you may choose.
+
+== x.farm.sheep
+<<chat farmer,man farmer,woman,man area.farms 6-19>>
+a: Der Wind hat das Schaf umgeworfen. | The wind's knocked the sheep over.
+b: Welches? | Which one?
+a: Das, das immer umfällt. | The one that always falls over.
+b: Dann war es nicht der Wind. | Then it wasn't the wind.
+
+== x.farm.skull
+<<chat farmer,old farmer,man,child area.farms,in.cantina - once>>
+a: Unter dem großen Schädel im Rippental zieht es. | There's a draught under the big skull in Rib Valley.
+b: Schädel ziehen immer. | There's always a draught in skulls.
+a: Von UNTEN. | From BELOW.
+
+== x.farm.rain
+[done:m10] <<chat farmer farmer,woman,old area.farms ->>
+a: Was machst du mit dem Eimer? | What are you doing with that bucket?
+b: Ich warte auf Regen. | Waiting for rain.
+a: Das kann Tage dauern. | That could take days.
+b: Ich hab zweiundzwanzig Jahre. Auf die Tage kommt es nicht an. | I've done twenty-two years. A few days don't matter.
+
+== x.mist.rope
+<<chat fisher,man fisher,woman area.mistwharf ->>
+a: Bind dich fest. | Tie yourself on.
+b: Ich steh auf dem Steg. | I'm standing on the jetty.
+a: Der Steg war gestern länger. | The jetty was longer yesterday.
+
+== x.mist.bo
+[!done:s1] <<chat fisher fisher,old,woman area.mistwharf,quarter.quay - once>>
+a: Bo fährt wieder raus. Allein. | Bo's going out again. Alone.
+b: Hinter dem Großen her? | After the big one?
+a: Er sagt, der Große ist hinter ihm her. | He says the big one's after him.
+b: Hat er gesagt? Ganze Worte? | He said that? In words?
+a: Er hat gebrummt. Aber in der Richtung. | He grunted. But along those lines.
+
+# --- About the player ----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+== x.about.kind
+[c2.kind>=4] <<chat any any area.keelhaven - once>>
+a: Da drüben. Die Lampe, der Junge, der Nebel, weißt du? | Over there. The lamp, the boy, the fog, you know?
+b: Ach! Ich hab mir mehr Schultern vorgestellt. | Oh! I'd pictured more in the way of shoulders.
+a: Bei Pip sind es auch mehr. | There are more in Pip's version.
+
+== x.about.feared
+[c2.feared>=4] <<chat any any area.keelhaven - once>>
+a: Geh nicht zu dicht ran. | Don't get too close.
+b: Warum? | Why?
+a: Das Ding am Gürtel. Meine Schwester hat es gesehen. Es zischt. | That thing on the belt. My sister saw it. It hisses.
+
+== x.about.speeder
+[c2.speeding>=2] <<chat woman,old,man any quarter.market - once>>
+a: Hör mal. Ist das ein Motor? | Listen. Is that an engine?
+b: Wo? | Where?
+a: Nein. Doch nicht. Ich hör ihn jetzt überall. | No. It isn't. I hear it everywhere now.

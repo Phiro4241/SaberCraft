@@ -1,0 +1,598 @@
+# What people on the coast call out, mutter and answer. (Phase 34)
+#
+# Looked up as "pool.<who>", then "pool.<kind>", then "pool": greet (somebody passes them), say (they
+# are spoken to and have no name), call (to nobody in particular; also by place: call.market), react.*
+# (what happens to them), watch.* (the patrol). c2.kind and c2.feared: how one is spoken of.
+
+# --- As one passes ------------------------------------------------------------------------------------------------------
+
+== ~greet
+[day, !c2.feared>=5] Tag. | Morning.
+[day, !c2.feared>=5] Trockene Füße. | Dry feet.
+[!done:m1] Neu hier? Man sieht's. Du gehst, als wäre da unten noch Wasser. | New here? It shows. You walk as if there were still water down there.
+[!done:m1] Fremde Schuhe. Fremdes Gesicht. Na, wird schon. | Strange shoes. Strange face. Oh well, never mind.
+[done:m1, !done:m3] Du bist das mit der Lampe. Der Kleine erzählt von nichts anderem. | You're the one with the lamp. The little one talks of nothing else.
+[done:m1, !done:m4] Bleibst du länger? Nein? Schade. Oder auch besser so. | Staying long? No? Shame. Or maybe it's for the best.
+[night, !c2.feared>=5] Spät noch unterwegs. Lampe voll? | Out late. Lamp full?
+[fog] Geh heim. Heute riecht er süß, das ist nie gut. | Go home. It smells sweet tonight, that's never good.
+[done:m4, !done:m7] In der Zollfeste brennt noch was. Ich hab heute zum ersten Mal beim Frühstück gepfiffen. | Something's still burning at the Customs Fort. I whistled at breakfast today for the first time.
+[done:m6, !done:m8] Beim Alten Kai war Licht. Sag ich nur. Ich frag nicht. | There was a light at the Old Quay. I'm just saying. I'm not asking.
+[done:m7, !done:m8] Hast du die Stimme gehört? Die hat "bitte" gesagt. Das ist das Schlimme. | Did you hear that voice? It said "please". That's what's so awful.
+[done:m8] Lampe hoch! | Lamp up!
+[done:m8] Du. Danke. So, das war's schon. | You. Thanks. There, that's all.
+[done:m10] Hast du es gerochen? Das ist das Meer. Ich dachte, bei uns ist was verstopft. | Did you smell it? That's the sea. I thought our drain was blocked.
+[c2.kind>=4] Ach, du bist's. Setz dich ruhig, wo Platz ist. | Oh, it's you. Do sit down wherever there's room.
+[c2.kind>=6] Von dir hab ich meiner Schwester geschrieben. Nur Gutes. | I wrote to my sister about you. Only good things.
+[c2.feared>=3] ... Guten Tag. | ... Good day.
+[c2.feared>=5] Wir haben nichts. Wirklich nicht. | We don't have anything. Honestly.
+[c2.speeding>=2] Heute zu Fuß? Gott sei Dank. | On foot today? Thank goodness.
+
+== ~greet.docker
+[!c2.feared>=5] Obacht, Rücken! | Mind your back!
+[!c2.feared>=5] Moin. | Morning.
+[done:m1, !done:m8] Euer Schiff tropft. Wollt ich nur sagen. Es tropft schön gleichmäßig. | Your ship's dripping. Just thought I'd say. It drips very evenly.
+[done:m3, !done:m8] Wenn der mit dem Fell ein Rohr trägt, stehen drei von uns nur so rum. Das ist nicht gut für uns. | When the furry one carries a pipe, three of us just stand about. It's not good for us.
+[done:m8] Pack mal mit an! Nein, du nicht. Du hast schon. | Give us a hand! No, not you. You've done your bit.
+[done:m10] Wasser im Dock! Weißt du, was das heißt? Ich muss schwimmen lernen. | Water in the dock! Know what that means? I've got to learn to swim.
+[c2.feared>=5] Ich seh dich nicht. Ich seh hier nur Kisten. | I can't see you. All I see is crates.
+
+== ~greet.fisher
+[!c2.feared>=5] Petri. | Tight nets.
+Netze voll, Kübel leer. Frag nicht, wie das geht. | Nets full, buckets empty. Don't ask me how.
+[!done:m10] Früher hat man hier geangelt. Jetzt warten wir nur noch höflich. | We used to fish here. Now we just wait politely.
+[done:s1] Bo hat von dir gesprochen. Drei Sätze. Drei! | Bo talked about you. Three sentences. Three!
+[done:m10] Ich hab heute einen gefangen. Er war so klein, ich hab mich entschuldigt. | I caught one today. It was so small I apologised.
+
+== ~greet.woman
+[day, !c2.feared>=5] Tag auch. | Hello there.
+[!done:m8] Kinn hoch. Dann sieht man die Pfützen nicht. | Chin up. Then you can't see the puddles.
+[done:m1, !done:m8] Iss was Warmes. Du siehst aus wie dreimal gewaschen. | Eat something warm. You look like you've been through the wash three times.
+[done:m8] Meine Tür ist offen. Sag einfach meinen Namen. Welchen? Irgendeinen. | My door's open. Just say my name. Which one? Any will do.
+[c2.kind>=4] Für dich hätte ich noch ein Stück Kuchen. Gestern. Tut mir leid. | I'd have had a piece of cake for you. Yesterday. Sorry.
+[c2.feared>=4] Komm, Schatz. Wir nehmen die andere Seite. | Come on, darling. We'll take the other side.
+
+== ~greet.old
+Langsam, langsam. Du kommst ja doch an. | Slowly, slowly. You'll get there anyway.
+[!done:m8] Früher war mehr Hafen. | There used to be more harbour.
+[!done:m6] Dieses Gesicht. Hab ich dich nicht schon mal ... Nein. Zu lange her. | That face. Haven't I seen you ... No. Too long ago.
+[done:m6] Du hast als Kind die Möwen gefüttert. Mit meinem Brot. | You used to feed the gulls when you were little. With my bread.
+[done:m10] Ich hab es noch mal gesehen. Jetzt kann es von mir aus regnen. | I've seen it once more. It can rain now for all I care.
+
+== ~greet.child
+Hast du eine Muschel? Hast du wirklich keine? | Got a shell? Haven't you got one, really?
+Pip sagt, du kannst fliegen. | Pip says you can fly.
+[has.speeder] Darf ich mal hupen? | Can I beep the horn?
+[!done:m8] Was ist unter dem Mantel? Ist es ein Schwert? Es ist ein Schwert, oder? | What's under your coat? Is it a sword? It's a sword, isn't it?
+[done:m8] Ich bin auf eurem Schiff geflogen! Es ist gar nicht geflogen, aber ich war drin! | I flew on your ship! It didn't actually fly, but I was in it!
+[done:m10] Das Wasser ist NASS! | The water's WET!
+[c2.feared>=5] Mama sagt, ich darf nicht mit dir reden. | Mum says I'm not to talk to you.
+
+== ~greet.farmer
+Von oben kommt heute Wind. Von unten kommt Nebel. Und ich steh in der Mitte. | Wind from above today. Fog from below. And me in the middle.
+Rüben? Ich hab Rüben. Ich hab immer Rüben. | Turnips? I've got turnips. I've always got turnips.
+[done:m10] Es riecht nach Regen. Nach richtigem. Ich hab die Eimer rausgestellt, alle. | It smells of rain. Proper rain. I've put the buckets out, every one of them.
+
+== ~greet.scientist
+Pscht. Ich verzähle mich sonst bei den Inseln. | Shh. I'll lose count of the islands.
+
+== ~greet.storm
+Weitergehen. | Move along.
+[!c2.feared>=3] Nicht trödeln. | No dawdling.
+[c2.feared>=3] Dich haben wir im Blick. | We've got our eye on you.
+[night] Ausgangssperre ist, wenn ich es sage. Also: bald. | Curfew is when I say so. So: soon.
+[done:m4] Papiere. ... Ach, vergiss es. Ist sowieso alles verbrannt. | Papers. ... Oh, forget it. Everything's burnt anyway.
+
+== ~greet.officer
+Haben Sie eine Genehmigung, hier so zu stehen? | Do you have a permit for standing there like that?
+Ich merke mir Gesichter. Ihres war nicht schwer. | I remember faces. Yours wasn't difficult.
+
+== ~greet.repair
+Bwt. | Bwt.
+Tik-tik. | Tik-tik.
+
+== ~greet.dockdroid
+Vorsicht. Schwere Last. Vorsicht. Gar keine Last. | Caution. Heavy load. Caution. No load at all.
+Guten Tag. Sie stehen auf einer Markierung. | Good day. You are standing on a marking.
+
+# People who have a name.
+== ~greet.sefa
+Uhrzeit notiert. | Time noted.
+[!done:m1] Du warst doch eben erst da. Seite neun, Zeile vier. | You were here just now. Page nine, line four.
+[done:m8] Vollzählig. Weitergehen. | All present. Carry on.
+== ~greet.juna
+Nicht reden, ich zähl Schrauben. | Don't talk, I'm counting bolts.
+[has.speeder] Wie läuft er? Nein, sag nichts, ich hör's an deinen Haaren. | How's it running? No, don't tell me, I can see it from your hair.
+== ~greet.marl
+Schuhe. | Shoes.
+[night] Küche ist zu. Für dich ist sie ein bisschen offen. | Kitchen's shut. It's a bit open for you.
+== ~greet.pip
+[done:m1, !done:m8] Das ist {player}! Das ist {player}! Ich KENNE {player}! | That's {player}! That's {player}! I KNOW {player}!
+[done:m8] Guten Tag. ... Hast du gehört? Ganz erwachsen. | Good day. ... Did you hear that? Ever so grown-up.
+Rate, was ich hinter dem Rücken hab. Nein. Nein. Auch nicht. | Guess what I've got behind my back. No. No. Not that either.
+== ~greet.oswin
+Hm? | Eh?
+Schöner Tag. SAG ICH, SCHÖNER TAG. | Nice day. I SAID, NICE DAY.
+== ~greet.nilo
+Sag meiner Frau, sie soll nicht so gucken. | Tell my wife to stop staring.
+[done:m8] Meine Frau ist übrigens hier. Direkt neben mir. Unglaublich. | My wife is here, by the way. Right next to me. Incredible.
+== ~greet.bexa
+Sag meinem Mann, ich gucke, wie ich will. | Tell my husband I'll stare how I like.
+[done:m8] Er hat heute meine Kisten getragen. Ohne Rechnung. | He carried my crates today. Without a bill.
+== ~greet.denn
+[!done:m8] Weiterge ... Tag. | Move al ... Hello.
+[done:m8] Ich geh noch immer im Gleichschritt. Achte mal drauf. Links, rechts. Ich krieg es nicht weg. | I still march. Look at my feet. Left, right. I can't get rid of it.
+== ~greet.hesk
+Das war kein Zwinkern. Das war Staub. | That wasn't a wink. That was dust.
+== ~greet.merrit
+Hab ich dir schon die mit dem Fisch erzählt? | Have I told you the one about the fish?
+== ~greet.caro
+Mm-hm-hm. Du klingst heute nach e-Moll. | Mm-hm-hm. You sound like E minor today.
+== ~greet.ansa
+Das Humpeln da. Links. Komm später vorbei. | That limp. The left one. Come and see me later.
+== ~greet.oda
+Friede. Und Vorsicht, frisch gefegt. | Peace. And mind, I've just swept.
+== ~greet.tarn
+Schriftlich, bitte. | In writing, please.
+== ~greet.dax
+Falls jemand fragt: Ich bin im Cockpit. | If anyone asks: I'm in the cockpit.
+== ~greet.mira
+Du bist noch ganz. Gut. | You're in one piece. Good.
+== ~greet.kestrel
+Hinter dir ist frei. | You're clear behind.
+== ~greet.tamsin
+Na, Seil. | Hello, rope.
+== ~greet.rorrak
+Wrruh! | Wrruh!
+== ~greet.r2v7
+Bwiip! | Bweep!
+== ~greet.m31
+Guten Tag. Das ist die Übersetzung. | Good day. That's the translation.
+== ~greet.hale
+Guten Tag. Ich stehe im Weg, nehme ich an. | Good day. I'm in the way, I take it.
+== ~greet.elin
+Nummer elf. | Number eleven.
+== ~greet.wenna
+Schritt, Schritt, Zögern, Schritt. Tag. | Step, step, hesitation, step. Hello.
+== ~greet.seventeen
+Guten Tag, Passagier. | Good day, passenger.
+== ~greet.bo
+Hm. | Hm.
+== ~greet.jorin
+Geh ruhig vor. Ich habe Zeit. | You go ahead. I have time.
+
+# --- Those without a name, when they are spoken to -----------------------------------------------------------------------------
+
+== ~say
+Ich? Nein, ich wohn hier nur. | Me? No, I just live here.
+Frag Sefa. Wenn die es nicht weiß, war es nicht. | Ask Sefa. If she doesn't know, it never happened.
+[!done:m1] Zum Hafen da lang. Zum Meer auch. Also, wo es mal war. | The harbour's that way. So's the sea. Well, where it used to be.
+[!done:m6] Schönes Wetter. Reden wir vom Wetter. | Lovely weather. Let's talk about the weather.
+[!done:m6] Lieder? Nein. Ich bin unmusikalisch. Wir sind alle unmusikalisch. | Songs? No. I'm not musical. None of us is musical.
+[done:m1, !done:m8] Wenn es siebenmal schlägt, bist du drin. Wenn es achtmal schlägt, sag nichts. | When it strikes seven you're indoors. When it strikes eight, you don't mention it.
+[done:m4, !done:m8] Mein Schwager ist wieder da. Aus der Feste. Er schläft und schläft. | My brother-in-law's back. From the fort. He just sleeps and sleeps.
+[done:m7, !done:m8] "Gehen Sie bitte früh zu Bett." Ich hab die Kinder seitdem nicht mehr aus den Augen gelassen. | "Please go to bed early." I haven't let the children out of my sight since.
+[done:m8, !done:m10] Unser Dach ist beim Nachbarn. Er sagt, er gibt es zurück. | Our roof's at the neighbours'. They say they'll give it back.
+[done:m8] Weißt du, wer mir geholfen hat? Tarn. Mit den Händen. | Do you know who helped me? Tarn. With his hands.
+[done:m10] Ich hab ein Boot im Keller. Seit zweiundzwanzig Jahren stolper ich darüber. HA! | I've got a boat in the cellar. I've been tripping over it for twenty-two years. HA!
+[night] Ich geh ja schon. | I'm going, I'm going.
+[c2.feared>=5] Bitte. Ich hab Kinder. | Please. I've got children.
+[c2.kind>=5] Brauchst du was? Im Ernst. Ich hab Werkzeug und einen freien Nachmittag. | Do you need anything? I mean it. I've got tools and a free afternoon.
+
+== ~say.docker
+Vier Tonnen Schrott, zwei Hände. Rechne selber. | Four tons of scrap, two hands. Do the sums.
+Pause ist, wenn Sefa nicht guckt. Sefa guckt immer. | It's break time when Sefa's not looking. Sefa's always looking.
+Die Kiste da? Die steht seit einem Jahr da. Keiner weiß, was drin ist. Sie hat mal geniest. | That crate? It's been there for a year. Nobody knows what's in it. It sneezed once.
+[!done:m10] Schwimmdock ohne Schwimmen. Wir nennen es Dock. | A floating dock without the floating. We just call it a dock.
+[done:m8] Wir haben die Kräne umgeworfen. Mit Absicht! Darf man das sagen? | We knocked the cranes over. On purpose! Are we allowed to say that?
+[done:m10] Morgen schwimmt das erste. Wir haben gelost, wer drinsitzt. | The first one floats tomorrow. We drew lots for who gets to sit in it.
+
+== ~say.fisher
+Nebelfisch. Schmeckt wie Fisch, an den man sich erinnert. | Fog fish. Tastes like fish you're remembering.
+Bo fährt noch tief raus. Wir anderen haben Familie. | Bo still goes out deep. The rest of us have families.
+Siehst du die Leine da? Achtzig Meter. Unten ist etwas, das daran zupft. Ich zieh sie nicht hoch. | See that line? Eighty metres. There's something at the bottom that tugs on it. I'm not pulling it up.
+[done:m10] Meine Netze sind für Nebel gemacht. Die Fische gehen durch. Ich lach mich kaputt. | My nets are made for fog. The fish go straight through. It cracks me up.
+
+== ~say.old
+Zweiundzwanzig Jahre. Man gewöhnt sich an alles. Das ist gelogen, aber man sagt es so. | Twenty-two years. You get used to anything. It's a lie, but people say it.
+Setz dich her. Du musst nichts sagen. Das kann ich auch allein. | Come and sit here. You needn't say anything. I can do that by myself.
+[!done:m6] Kinder? Es gab hier früher mehr Kinder. Schönes Wetter heute. | Children? There used to be more children here. Lovely weather today.
+[done:m6] Ich war wach in der Nacht. Wir waren alle wach. Die ganze Stadt lag da und war wach. | I was awake that night. We were all awake. The whole town lay there, awake.
+[done:m10] Da. Hörst du das? Das hab ich meinem Mann immer vorgemacht, weil er es vergessen hatte. Schhhh. So. Genau so. | There. Do you hear that? I used to do it for my husband, because he'd forgotten. Shhhh. Like that. Just like that.
+
+== ~say.child
+Du bist es! Dich hab ich gerade gefangen! | It's you! I just caught you!
+Ich bin gar nicht hier. Ich bin im Bett. Sag das, wenn jemand fragt. | I'm not here. I'm in bed. Say that if anybody asks.
+Meine Schwester sagt, unter dem Haus wohnt der Nebel. Ich hab ihm Brot hingelegt. | My sister says the fog lives under the house. I put some bread out for it.
+Im Tunnel unter dem Markt ist eine Tür, die niemand aufmacht. Wir haben geklopft. Es hat zurückgeklopft. | There's a door in the tunnel under the market that nobody opens. We knocked. It knocked back.
+[done:m8] Oswin hat gesagt, ich darf läuten, wenn ich an das Seil komme. Ich esse jetzt viel. | Oswin said I can ring when I'm tall enough to reach the rope. I'm eating a lot now.
+[done:m10] Ich hab ihm Guten Morgen gesagt. Dem Meer. Es hat erst nicht verstanden. | I said good morning to it. To the sea. It didn't understand at first.
+
+== ~say.farmer
+Oben sagen sie, wir sind Unterstädter. Unten sagen sie, wir sind Oberstädter. Die Schafe sagen gar nichts. | Up there they say we're lower town. Down here they say we're upper town. The sheep say nothing.
+Wind mahlt, Nebel tränkt, und ich steh daneben und nehm das Geld. | The wind does the milling, the fog does the watering, and I stand by and take the money.
+Oben auf der Klippe ist ein Tisch für zwei gedeckt. Seit Jahren. Ich mäh drum herum. | There's a table laid for two up on the cliff. Has been for years. I mow around it.
+
+== ~say.scientist
+Diese Karte ist falsch. Diese auch. Diese ist richtig, aber von einem anderen Planeten. | This map is wrong. So is this one. This one's right, but it's of a different planet.
+
+== ~say.storm
+Keine Gespräche. ... Wie spät ist es eigentlich? | No talking. ... What time is it, by the way?
+Der Helm bleibt auf. Vorschrift. Ich hab seit gestern eine Wimper im Auge. | The helmet stays on. Regulations. I've had an eyelash in my eye since yesterday.
+[c2.feared>=3] Abstand! | Keep back!
+[done:m4] Uns hat keiner gesagt, wo wir jetzt hingehören. Also stehen wir hier. | Nobody's told us where we belong now. So we're standing here.
+
+== ~say.officer
+Beschwerden schriftlich. In dreifacher Ausfertigung. An niemanden. | Complaints in writing. In triplicate. To nobody.
+Ich habe nichts gegen Sie persönlich. Das kommt noch. | I have nothing against you personally. That will come.
+
+== ~say.repair
+Bwt-bwt. | Bwt-bwt.
+Tik. | Tik.
+
+== ~say.dockdroid
+Diese Einheit ist im Dienst. Diese Einheit ist immer im Dienst. Diese Einheit beschwert sich nicht. | This unit is on duty. This unit is always on duty. This unit is not complaining.
+[done:s3] Siebzehn hat uns etwas erzählt. Wir haben es alle gespeichert. | Seventeen told us something. We have all saved it.
+
+# Asleep, or nearly.
+== ~asleep
+Hmmmgeh weg. | Mmmgo away.
+Noch fünf ... | Five more ...
+... und dann war da ein Schiff ... | ... and then there was a ship ...
+== ~asleep.marl
+Wir haben zu. | We're closed.
+== ~asleep.sefa
+... elf rein ... | ... eleven in ...
+== ~asleep.pip
+... und dann hab ich gesagt ... | ... and then I said ...
+== ~asleep.elin
+... siebenundsechzig ... | ... sixty-seven ...
+== ~asleep.rorrak
+Hrrrrnnnn. | Hrrrrnnnn.
+== ~asleep.dax
+Bin wach. Bin wach. Wer fliegt? | I'm awake. I'm awake. Who's flying?
+== ~asleep.tarn
+... selbstverständlich ... | ... of course ...
+== ~asleep.nilo
+... sag meiner Frau ... | ... tell my wife ...
+== ~asleep.bexa
+... sag ihm, er schnarcht ... | ... tell him he's snoring ...
+== ~asleep.hale
+Ich bin wach. Was brauchst du? | I'm awake. What do you need?
+
+# --- Called out to nobody in particular ---------------------------------------------------------------------------------------------------
+
+== ~call.market
+[day] Rüben! Und noch mehr Rüben! | Turnips! And even more turnips!
+[day] Heute frisch! Also, heute aufgetaut! | Fresh today! Well, thawed today!
+[day] Töpfe! Halten Wasser! Falls ihr mal welches habt! | Pots! They hold water! If you ever have any!
+[day] Probieren kostet nichts! Schlucken schon! | Tasting's free! Swallowing isn't!
+Wer hat meinen Karren wieder quer gestellt? | Who left my cart sideways again?
+[!done:m8] Nicht so laut, die Weißen kommen. | Keep it down, here come the white ones.
+[fog] Planen runter! Planen runter! | Awnings down! Awnings down!
+[done:m8] Bretter! Wer braucht Bretter? Ich hab ein halbes Haus übrig! | Planks! Who needs planks? I've got half a house left over!
+[done:m10, day] Fisch! Echter! Er war gestern noch beleidigt! | Fish! Real fish! It was still sulking yesterday!
+
+== ~call.quay
+[!done:m10] Steht flach heute. | Lies flat today.
+Hol über! ... Ach, alte Gewohnheit. | Boat ahoy! ... Oh, old habit.
+[night] Neun Uhr, und alles dunkel. | Nine o'clock, and all's dark.
+[fog] Da. Da vorn hat es sich bewegt. ... Nein. Doch. Nein. | There. Something moved out there. ... No. Yes. No.
+Wo ist die zweite Leine? Es gibt keine zweite Leine? Wieso hab ich dann diese hier? | Where's the second line? There isn't a second line? Then why have I got this one?
+[done:m10] Es sind zwei Handbreit! ZWEI! | It's two hands deep! TWO!
+
+== ~call.dock
+Langsam ... langsam ... LANGSAM hab ich gesagt! | Slowly ... slowly ... SLOWLY, I said!
+Hat jemand den Zwölfer gesehen? Den Zwölferschlüssel? Der war gestern noch da. | Anybody seen the twelve? The number twelve spanner? It was here yesterday.
+Das hält. ... Das hält nicht. ... Jetzt hält es. | That'll hold. ... That won't hold. ... Now it'll hold.
+Wer hat hier Vogel gekritzelt? | Who scratched a bird on this?
+[done:m1, !done:m8] Vorsicht mit dem Stück, das gehört noch zum Falken! | Careful with that bit, it's still part of the Falcon!
+[done:m10] Pumpen aus! Sonst pumpen wir es gleich wieder weg! | Pumps off! Or we'll pump it all away again!
+
+== ~call.houses
+Essen! Essen, hab ich gesagt! | Dinner! Dinner, I said!
+Wer hat die Leine genommen? Da hing meine Wäsche dran! | Who took the line? My washing was on that!
+[night] Ruhe da unten! | Quiet down there!
+[!done:m8] Fenster zu, es zieht. | Close the window, there's a draught.
+[done:m8] Lass es offen. | Leave it open.
+Treppe ist frisch gewischt! Ich sag's nur EINMAL! | I've just washed the stairs! I'm only saying it ONCE!
+
+== ~call.cantina
+[night] Noch eins! | One more!
+Und da sag ich: Das ist kein Boot, das ist meine Schwiegermutter! | So I said: that's not a boat, that's my mother-in-law!
+Wer schummelt hier? ... Außer mir? | Who's cheating here? ... Apart from me?
+Marl! Deine Suppe hat mich angeguckt! | Marl! Your soup looked at me!
+Nicht auf den Platz. Da sitzt der Alte. ... Ja, ich weiß, dass er nicht da ist. | Not that seat. That's the old man's. ... Yes, I know he isn't here.
+[!done:m8] Setz dich weg vom Fenster. Nur so. | Sit away from the window. No reason.
+[done:m8] Auf Oswins Arme! | To Oswin's arms!
+[done:m10] Auf das Nasse! | To the wet stuff!
+
+== ~call.names
+Hier. Hier steht er. | Here. Here he is.
+Ich hab dir das Brot mitgebracht, das du nicht magst. | I've brought you the bread you don't like.
+Wieder ein Jahr. | Another year.
+[done:m10] Es ist wieder da. Du hättest gelacht. | It's back. You'd have laughed.
+
+== ~call.uppertown
+Von hier oben sieht es fast ordentlich aus. | From up here it looks almost tidy.
+Die Leiter gehört der Stadt! Der STADT! | That ladder belongs to the town! The TOWN!
+[done:m8] Bei mir schlafen elf Leute im Flur. Ich hab gekocht wie noch nie. | I've got eleven people sleeping in my hallway. I've never cooked so much in my life.
+
+== ~call.farms
+Na komm. Na komm schon, du Mistvieh. Gutes Mistvieh. | Come on. Come on then, you brute. Good brute.
+Wind dreht. | Wind's turning.
+Wer hat das Gatter aufgelassen? ... Ich. Ich war das. | Who left the gate open? ... Me. It was me.
+
+== ~call.cemetery
+So. Sauber bist du. | There. You're clean.
+Heute mal kein Wind. | No wind today, for once.
+
+== ~call.mistwharf
+Hier oben trägt jedes Brett einen Namen. Das da heißt Vorsicht. | Every plank up here has a name. That one's called Careful.
+Zieh! ... Nichts. Zieh trotzdem. | Pull! ... Nothing. Pull anyway.
+[fog] Er kommt. Lampen an. | Here it comes. Lamps on.
+
+== ~call.oldquay
+Ich such nur nach Holz. | I'm only looking for wood.
+Hier hat mal jemand gepfiffen. Vorhin. | Somebody was whistling here. Just now.
+
+== ~call.child
+Du bist es! | You're it!
+Nein, DU! | No, YOU!
+Eins, zwei, fünf, ich komme! | One, two, five, coming!
+Das gilt nicht! | That doesn't count!
+Ich bin der Nebel! Huuuu! | I'm the fog! Whooo!
+[done:m8] Ich bin die Glocke! Bong! Bong! | I'm the bell! Bong! Bong!
+
+== ~call.storm
+Sektor drei: nichts. Sektor vier: auch nichts. Sektor fünf: eine Katze. | Sector three: nothing. Sector four: also nothing. Sector five: a cat.
+Wer hat gesagt, Küste wäre schön? | Who said the coast would be nice?
+Weitergehen. Alle. Auch die Möwe. | Move along. Everybody. The gull too.
+[fog] Lampen prüfen. ... Prüft sie noch mal. | Check your lamps. ... Check them again.
+
+== ~call.officer
+Ordnung ist, wenn ich nicht fragen muss. | Order is when I don't have to ask.
+
+== ~call.repair
+Bwt. | Bwt.
+Tik-tik-tik. | Tik-tik-tik.
+
+== ~call.dockdroid
+Kiste elf an Platz elf. Kiste zwölf an Platz elf. Fehler. | Crate eleven to space eleven. Crate twelve to space eleven. Error.
+
+== ~call.sefa
+Elf raus, elf rein. So mag ich das. | Eleven out, eleven in. That's how I like it.
+[fog] Wer fehlt? Wer fehlt noch? | Who's missing? Who else is missing?
+== ~call.juna
+Komm schon, Schätzchen. Komm ... AU. | Come on, sweetheart. Come ... OW.
+Vierundzwanzig Schrauben raus, dreiundzwanzig rein. Passt. | Twenty-four bolts out, twenty-three in. Good enough.
+== ~call.marl
+Letzte Runde ist, wenn ich es sage. | Last orders is when I say so.
+Die Füße. Vom. Tisch. | Feet. Off. The table.
+== ~call.pip
+Botengang! Achtung! Ich bin ein Botengang! | Errand! Look out! I'm an errand!
+[done:m1] ... und da waren es NEUN Stück, und jedes war so groß wie das Dock ... | ... and there were NINE of them, and each one was as big as the dock ...
+== ~call.oswin
+Hat hier jemand was gesagt? | Did somebody say something?
+== ~call.nilo
+Schrauben! Muttern! Dinge, die einmal zusammengehört haben! | Bolts! Nuts! Things that once belonged together!
+== ~call.bexa
+Salz! Gutes Salz! Nicht das von drüben, das ist Sand! | Salt! Good salt! Not the stuff from over there, that's sand!
+== ~call.merrit
+... und keiner von ihnen hat je wieder Fisch gegessen. Ende. | ... and not one of them ever ate fish again. The end.
+== ~call.caro
+Mm-hm-hm, hm ... nein. Hm-hm, hm. | Mm-hm-hm, hm ... no. Hm-hm, hm.
+== ~call.ansa
+Der Nächste. ... Keiner? Umso besser. | Next. ... Nobody? All the better.
+== ~call.oda
+So. Jetzt stehst du gerade. | There. Now you're straight.
+== ~call.seventeen
+Passagiere bitte aufrücken. ... Korrektur. | Passengers, please move along. ... Correction.
+== ~call.dax
+Wo ist mein guter Schraubenzieher? Wer hat meinen schlechten durch einen noch schlechteren ersetzt? | Where's my good screwdriver? Who's swapped my bad one for a worse one?
+== ~call.mira
+Vier. Fünf. ... Fünf. Gut. | Four. Five. ... Five. Good.
+== ~call.kestrel
+Notiert. | Noted.
+== ~call.elin
+Neunundachtzig. Neunzig. Möwe. | Eighty-nine. Ninety. Gull.
+== ~call.wenna
+Ich höre euch. Alle. | I can hear you. All of you.
+== ~call.bo
+Hm. | Hm.
+
+# --- What happens to them --------------------------------------------------------------------------------------------------------------------
+
+== ~react.flee
+Rein! Alle rein! | Inside! Everybody inside!
+Weg hier! | Get away!
+Nicht schon wieder! | Not again!
+Lauf! | Run!
+Zu die Tür! Zu! | Shut the door! Shut it!
+== ~react.flee.child
+Mama! | Mum!
+Aaaah! | Aaaah!
+
+== ~react.blade
+Oh. Oh nein. | Oh. Oh no.
+Mach das aus. Bitte. | Put that out. Please.
+[!done:m8] Weißt du, was die mit der ganzen Straße machen, wenn sie das sehen? | Do you know what they'll do to the whole street if they see that?
+[!done:m8] Steck es weg! Hier hat jeder Augen! | Put it away! Everyone's got eyes here!
+Das letzte Mal, dass ich so ein Licht gesehen hab, ist jemand nicht heimgekommen. | Last time I saw a light like that, somebody didn't come home.
+[done:m8] Schon gut. Die ist von uns. Also, das Licht. | It's all right. That one's ours. The light, I mean.
+[done:m8] Ist was? Kommt wieder was? | What is it? Is something coming again?
+[c2.feared>=4] Schon wieder. Kommt, wir gehen. | Not again. Come on, we're leaving.
+== ~react.blade.old
+So eins hatte sie auch. ... Vergiss es. | She had one like that. ... Never mind.
+Das summt ja. Ich hatte vergessen, dass es summt. | It hums. I'd forgotten that it hums.
+Steck es weg, Kind. | Put it away, child.
+== ~react.blade.child
+Boah. | Wow.
+Darf ich mal? | Can I have a go?
+Das ist echt! Das ist ECHT! | It's real! It's REAL!
+Kann man damit Brot schneiden? | Can you cut bread with that?
+== ~react.blade.denn
+Mach das aus, ich muss das sonst sehen! | Put that out, or I'll have to have seen it!
+== ~react.blade.sefa
+Nicht in meinem Hafen. | Not in my harbour.
+== ~react.blade.marl
+Nicht hier drin. Die Wände haben Kinder. | Not in here. We've got children about.
+== ~react.blade.tarn
+Ich drehe mich jetzt um. Bis zehn. | I am now going to turn round. Until ten.
+== ~react.blade.hesk
+Vier Augen, und alle auf einmal geblendet. | Four eyes, and all of them dazzled at once.
+== ~react.blade.juna
+Was ist denn da für eine Zelle drin? Zeig mal! | What sort of cell's in that? Let me see!
+== ~react.blade.elin
+Der singt auch. Hörst du? Ganz leise. | That one sings too. Can you hear? Very softly.
+== ~react.blade.wenna
+... Dieser Ton. Mach ihn aus. | ... That note. Turn it off.
+== ~react.blade.oswin
+Ist das elektrisch? | Is that electric?
+== ~react.blade.dax
+Drinnen wird das nicht gemacht. Hatten wir gesagt. | Not indoors. We agreed.
+== ~react.blade.pip
+{player}! Mach noch mal den Dreh! Den Dreh! | {player}! Do the spin again! The spin!
+
+== ~react.bump
+He! | Hey!
+Augen auf! | Watch it!
+Hoppla. | Whoops.
+Ich steh hier. Schon länger. | I'm standing here. Have been for a while.
+[c2.kind>=4] Nichts passiert. | No harm done.
+[c2.feared>=4] Entschuldigung. Mein Fehler. Entschuldigung. | Sorry. My fault. Sorry.
+== ~react.bump.again
+Sag mal, geht's noch? | Are you all right in the head?
+Machst du das mit Absicht? | Are you doing that on purpose?
+Such dir einen anderen Pfosten! | Find another post!
+== ~react.bump.troop
+Zurücktreten! | Step back!
+Anfassen verboten. | No touching.
+== ~react.bump.droid
+Kollision registriert. | Collision registered.
+Bwt! | Bwt!
+== ~react.bump.docker
+Rücken, hab ich gesagt! | Back, I said! Mind your back!
+Du bist aber keine Kiste. | You're no crate.
+== ~react.bump.old
+Langsam, langsam. | Slowly, slowly.
+== ~react.bump.child
+Fang mich doch! | Catch me then!
+Du hast mich! Jetzt bin ich! | You got me! Now I'm it!
+== ~react.bump.rorrak
+Mrrf. | Mrrf.
+== ~react.bump.wenna
+Ich bin die Blinde. Nur zur Erinnerung. | I'm the blind one. Just a reminder.
+
+== ~react.stare
+Ist was? | What?
+Hab ich was im Gesicht? | Have I got something on my face?
+[!done:m1] Bei uns fragt man, bevor man glotzt. | Round here we ask before we stare.
+Du guckst, als würdest du mich zeichnen. | You're looking at me as if you were drawing me.
+... Ja? | ... Yes?
+[c2.feared>=4] Ich hab nichts gesagt. Zu niemandem. | I haven't said anything. To anyone.
+[c2.kind>=4] Alles in Ordnung mit dir? | Are you all right?
+== ~react.stare.child
+Wer zuerst blinzelt! ... Verloren! | First one to blink! ... You lose!
+Was guckst du? Was guckst DU? Was GUCKST du? | What are you looking at? What are YOU looking at? What are you LOOKING at?
+== ~react.stare.troop
+Gibt es ein Problem? | Is there a problem?
+Augen geradeaus. | Eyes front.
+== ~react.stare.droid
+Blickkontakt seit vier Sekunden. Zweck? | Eye contact for four seconds. Purpose?
+Bwt? | Bwt?
+== ~react.stare.hesk
+Du hast nur zwei. Du verlierst. | You only have two. You'll lose.
+== ~react.stare.mira
+Was? Habe ich etwas übersehen? | What? Have I missed something?
+== ~react.stare.dax
+Ich weiß. Das Licht hier ist sehr vorteilhaft. | I know. The light in here is very flattering.
+== ~react.stare.hale
+Ich halte das länger aus. Ich wurde dafür bezahlt. | I can keep this up longer. I used to be paid for it.
+== ~react.stare.elin
+Zweiunddreißig. So lange hast du geguckt. | Thirty-two. That's how long you looked.
+== ~react.stare.wenna
+Du starrst. Es kitzelt. | You're staring. It tickles.
+
+== ~react.speeder
+Bist du verrückt? | Are you mad?
+Das ist ein MARKT! | This is a MARKET!
+Meine Eier! | My eggs!
+Links! LINKS fahren! | Left! Keep LEFT!
+Juna! JUNA! Dein Ding frisst Leute! | Juna! JUNA! That thing of yours is eating people!
+[c2.speeding>=3] Da kommt das Ding schon wieder! Alle an die Wand! | Here comes that thing again! Everyone to the wall!
+
+== ~react.rain
+Mist. Die Wäsche. | Blast. The washing.
+Asche. Wieder Asche. | Ash. Ash again.
+[done:m10] Regen! REGEN! Bleib doch mal stehen! | Rain! RAIN! Do stand still for a moment!
+Unterstellen! | Take cover!
+
+== ~react.cat
+Na, du. | Hello, you.
+Wem gehörst du denn? Dir selber. Verstehe. | Who do you belong to? Yourself. I see.
+Du riechst nach Fisch. Woher hast du Fisch? | You smell of fish. Where did you get fish?
+
+== ~react.after
+Sind sie weg? | Are they gone?
+Lebst du? Ja? Gut. Ich auch. | Are you alive? Yes? Good. Me too.
+Das wischt wieder keiner weg. | And nobody's going to clean that up again.
+Mach auf. Ist vorbei. Glaub ich. | Open up. It's over. I think.
+[c2.kind>=4] Bist du verletzt? Setz dich doch. | Are you hurt? Do sit down.
+
+# --- The patrol ------------------------------------------------------------------------------------------------------------------------------------
+
+== ~watch.blade
+Halt! Was hast du da in der Hand? | Halt! What's that in your hand?
+Du da! Stehen bleiben! | You there! Stay where you are!
+Ist das ... Hey! HEY! | Is that ... Hey! HEY!
+== ~watch.again
+Schon wieder du. Weg damit. Sofort. | You again. Put it away. Now.
+Ich dachte, wir hätten uns verstanden. | I thought we understood each other.
+== ~watch.last
+Letzte Warnung! | Last warning!
+Ich zähle bis drei! Zwei hatten wir schon! | I'm counting to three! We've already had two!
+== ~watch.better
+Geht doch. ... Weitergehen. | There we are. ... Move along.
+Ich hab nichts gesehen. Du hast nichts gesehen. | I didn't see anything. You didn't see anything.
+== ~watch.lost
+Weg. ... Schreib auf: Lampe, geflüchtet. | Gone. ... Put down: lamp, escaped.
+Verdammt. Eben war da noch jemand. | Damn. There was somebody there a second ago.
+== ~watch.stop
+Stehen bleiben! | Stop!
+Hiergeblieben! | Stay right there!
+== ~watch.fire
+Feuer! | Open fire!
+Verstärkung! Wir haben hier einen Jedi! | Backup! We've got a Jedi here!
+Schießt! SCHIESST! | Shoot! SHOOT!
+
+== watch.search
+storm: Hände dahin, wo ich sie sehe. Was hast du unter dem Mantel? | Hands where I can see them. What have you got under your coat?
+* [!c2.watch.lied] Eine Lampe. Man braucht hier eine. | A lamp. You need one here. -> lamp
+* [c2.watch.lied] Immer noch die Lampe. | Still the lamp. -> lamp2
+* [credits>=20] (Zwanzig Credits hinhalten.) | (Hold out twenty credits.) -> pay
+* Durchsuch mich doch. | Go on, search me. -> search
+* (Die Hand an die Klinge legen.) | (Put your hand on the blade.) -> draw
+@lamp
+~: Sie sehen sich an. Es ist erstaunlich, wie viel man an zwei Helmen ablesen kann. | They look at each other. It is remarkable how much you can read from two helmets.
+storm: Eine Lampe. Die summt. | A lamp. That hums.
+* Billiges Modell. | It's a cheap model.
+storm: ... Meine zu Hause auch. Weitergehen. <<set c2.watch.lied>> | ... So does mine at home. Move along.
+-> END
+@lamp2
+storm: Die Lampe. Natürlich. Der Hauptmann hat herzlich gelacht, als ich ihm davon erzählt habe. | The lamp. Of course. The captain had a good laugh when I told him about it.
+~: Das Gewehr hebt sich ein Stück. | The rifle comes up a little.
+* [credits>=20] (Zwanzig Credits hinhalten.) | (Hold out twenty credits.) -> pay
+* Dann eben so. | Have it your way. -> draw
+* (Langsam die Hände heben.) | (Slowly raise your hands.) -> search
+@pay
+~: Die Credits verschwinden in einem Handschuh. Es geht sehr schnell. Er macht das nicht zum ersten Mal. <<give -20>> | The credits vanish into a glove. It is done very quickly. This isn't his first time.
+storm: Gebühr für das Führen einer Lampe. Weitergehen. | Fee for carrying a lamp. Move along.
+-> END
+@search
+~: Er klopft dich ab. Er findet ein Stück Brot, eine Muschel und etwas, das er lieber nicht gefunden hätte. | He pats you down. He finds a piece of bread, a shell and something he would rather not have found.
+* Ist das ein Problem? | Is that a problem?
+~: Er sieht seinen Kameraden an. Dann die leere Straße hinter dir. Dann steckt er es sehr vorsichtig zurück. | He looks at his comrade. Then at the empty street behind you. Then he puts it back, very carefully.
+storm: Ich hab in elf Tagen Dienstschluss. Elf Tage. Ich hab ein Brot gefunden, verstanden? Weitergehen. | I'm out in eleven days. Eleven days. I found some bread, understood? Move along.
+-> END
+@draw
+storm: Das ist ein ... Feuer! <<do watch.fight>> | That's a ... Open fire!

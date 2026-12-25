@@ -34,7 +34,7 @@ public final class Crowd {
 	private int number;
 	private int others;
 	/** Doors with a room behind, to come from and go to. */
-	private @Nullable List<Place> doors;
+	private static volatile @Nullable List<Place> doors;
 
 	Crowd(Life life) {
 		this.life = life;
@@ -356,11 +356,11 @@ public final class Crowd {
 		}
 	}
 
-	private List<Place> doors() {
-		List<Place> doors = this.doors;
+	static List<Place> doors() {
+		List<Place> all = doors;
 
-		if (doors == null) {
-			doors = new ArrayList<>();
+		if (all == null) {
+			all = new ArrayList<>();
 
 			for (OsmaraMap.Mark mark : OsmaraMap.get().marks()) {
 				String name = mark.name();
@@ -369,15 +369,15 @@ public final class Crowd {
 					Place place = Place.of(name);
 
 					if (place != null) {
-						doors.add(place);
+						all.add(place);
 					}
 				}
 			}
 
-			this.doors = doors;
+			doors = all;
 		}
 
-		return doors;
+		return all;
 	}
 
 	/** The nearest room to run or go to, null: none within that. */
@@ -385,7 +385,7 @@ public final class Crowd {
 		Place best = null;
 		double least = within;
 
-		for (Place place : this.doors()) {
+		for (Place place : doors()) {
 			double d = place.at().distanceTo(at) + Math.abs(place.at().y - at.y) * 1.5;
 
 			if (d < least) {
@@ -399,7 +399,7 @@ public final class Crowd {
 
 	/** A room near a point the player does not see into. */
 	private @Nullable Place door(VoyageSession s, Vec3 near) {
-		List<Place> all = new ArrayList<>(this.doors());
+		List<Place> all = new ArrayList<>(doors());
 		all.removeIf(place -> place.at().distanceTo(near) > 70.0 || place.at().distanceTo(s.pos()) < 5.0);
 		all.sort(java.util.Comparator.comparingDouble(place -> place.at().distanceTo(near) + Math.floorMod(place.name().hashCode() + s.time() / 40, 17)));
 

@@ -49,10 +49,27 @@ public final class Life {
 	private long worst;
 	private int counted;
 
+	private static volatile boolean ready;
+	private static volatile boolean asked;
+
 	/** Reads and places everything ahead of time (not on the server's thread: it takes a moment). */
 	public static void prepare() {
 		Day.all();
 		Loop.all();
+		Talks.people();
+		Chatter.written();
+		Crowd.doors();
+		ready = true;
+	}
+
+	/** Whether everything is read; asks for it otherwise. */
+	private static boolean ready() {
+		if (!ready && !asked) {
+			asked = true;
+			Streets.later(Life::prepare);
+		}
+
+		return ready;
 	}
 
 	public static Life of(VoyageSession s) {
@@ -73,6 +90,10 @@ public final class Life {
 	public void begin(VoyageSession s) {
 		this.fresh = 0;
 		this.hourBefore = s.hour();
+
+		if (!ready()) {
+			return;
+		}
 
 		for (String who : Day.all().keySet()) {
 			this.cast(s, who, true);
@@ -128,6 +149,11 @@ public final class Life {
 				}
 
 				actor = People.make(who, place.where());
+
+				if (!day.look().isEmpty()) {
+					actor.look = day.look();
+				}
+
 				s.add(actor);
 				actor.quest = "";
 			}
@@ -258,6 +284,11 @@ public final class Life {
 	// --- Every tick --------------------------------------------------------------------------------------------------
 
 	public void tick(VoyageSession s) {
+		if (!ready()) {
+			this.fresh = 0;
+			return;
+		}
+
 		long start = System.nanoTime();
 		int now = s.time();
 		Vec3 me = s.pos();

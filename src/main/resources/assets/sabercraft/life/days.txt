@@ -1,6 +1,6 @@
 # The days of everyone with a name (Phase 34; read by voyage.folk.Day).
 #
-#   = who [condition] home:<place> speed:1.35
+#   = who [condition] home:<place> speed:1.35 look:<another look>
 #   HOUR [condition] stop | stop | stop
 #   | stop | stop                                 (goes on with the line before)
 #
@@ -333,4 +333,11 @@
 9.1 [done:m7] town.medic.bed2 nod+think 40-60 | town.quay.bench.seat hum+think 90-140 | town.quay.lamp+0.8,0.4 scrub+think 40-60
 17.5 [!done:m7] house.kitchen.seat think+drink:cup 80-120 | house.jetty lookout+hum 50-80
 17.6 [done:m7] town.quay.bench.seat hum+think 90-140 | town.quay.edge+-2.6,0 think 40-60
+21 house.kitchen.seat drink:cup+think 90-140
+
+= jorin [chapter2.done, c2.jorin.home] home:house.kitchen.seat speed:1.2 look:jorin:bare
+0 house.jetty think 100-160 | house.kitchen.seat sleep 160-240
+6 house.garden tinker:tool+think 60-90 | house.dining sweep:broom+think 50-80
+9.4 town.quay.south haul:rope+think 60-100 | town.quay.bench2.seat think+listen 90-140 | town.quay.gate ~carry:crate stretch+lookout 30-50
+17.6 town.quay.bench2.seat hum+think 90-140 | town.quay.lamp+-0.9,0.5 light:torch+think 40-60
 21 house.kitchen.seat drink:cup+think 90-140

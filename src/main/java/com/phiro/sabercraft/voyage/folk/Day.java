@@ -21,7 +21,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * rules stand at its head). Of several days of one person the first whose condition holds counts;
  * if none does, they are nowhere (dead, taken, not yet here).
  */
-record Day(String who, Cond when, String homeName, double speed, List<Entry> entries) {
+record Day(String who, Cond when, String homeName, double speed, String look, List<Entry> entries) {
 	/** From that hour on it goes round these stops (if the condition holds). */
 	record Entry(double hour, Cond when, List<Stop> stops) {
 	}
@@ -130,16 +130,19 @@ record Day(String who, Cond when, String homeName, double speed, List<Entry> ent
 					String[] words = head.strip().split("\\s+");
 					String home = "";
 					double speed = 1.35;
+					String look = "";
 
 					for (int i = 1; i < words.length; i++) {
 						if (words[i].startsWith("home:")) {
 							home = words[i].substring(5);
 						} else if (words[i].startsWith("speed:")) {
 							speed = Double.parseDouble(words[i].substring(6));
+						} else if (words[i].startsWith("look:")) {
+							look = words[i].substring(5);
 						}
 					}
 
-					day = new Day(words[0], when, home, speed, new ArrayList<>());
+					day = new Day(words[0], when, home, speed, look, new ArrayList<>());
 					days.computeIfAbsent(words[0], unused -> new ArrayList<>()).add(day);
 					continue;
 				}

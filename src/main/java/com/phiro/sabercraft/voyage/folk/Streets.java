@@ -42,6 +42,17 @@ final class Streets {
 	private Streets() {
 	}
 
+	/** Something else that takes a moment and nobody waits for. */
+	static void later(Runnable what) {
+		WORKER.execute(() -> {
+			try {
+				what.run();
+			} catch (RuntimeException error) {
+				com.phiro.sabercraft.SaberCraft.LOGGER.error("Voyage life: could not be read", error);
+			}
+		});
+	}
+
 	/** What of the world's changes stands on this player's planet now. */
 	static Set<String> shown(VoyageSession s) {
 		return OsmaraWorld.shown(Osmara.index(s.origin(Where.PLANET).getX()));
