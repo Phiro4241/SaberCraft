@@ -115,6 +115,14 @@ final class FortLand {
 			fencePost(c, x, 102, x % 4 == 2, x == 372);
 		}
 
+		// Two steps up to the forecourt.
+		for (int x = 375; x <= 377; x++) {
+			c.fill(x, 103, 102, x, 104, 103, OsmaraBlocks.FORT_CONCRETE_STAINED);
+			c.set(x, 105, 102, OsmaraBlocks.FORT.slab());
+			c.set(x, 105, 103, OsmaraBlocks.FORT.full());
+			c.clear(x, 106, 102, x, 109, 103);
+		}
+
 		c.prop("container", 368.9, 105, 98.4, 0, 2);
 		c.prop("container", 371.7, 105, 98.9, 180, 4);
 		c.prop("container", 369.7, 107.5, 98.6, 3, 11);
@@ -291,25 +299,42 @@ final class FortLand {
 		// Up on its back: a nest of plates behind a torn sheet, from which one sees over crane and wall.
 		c.fill(371, 120, 84, 371, 128, 84, OsmaraBlocks.STEEL.full());
 		c.clear(370, 121, 83, 370, 131, 84);
-		c.fill(367, 128, 79, 371, 128, 84, OsmaraBlocks.DECK_PLATE);
+		c.fill(366, 128, 79, 371, 128, 84, OsmaraBlocks.DECK_PLATE);
 		c.clear(367, 129, 79, 371, 132, 84);
 		c.air(370, 128, 84);
 		Building.ladder(c, 370, 121, 84, Direction.WEST, 128);
 
 		for (int z = 79; z <= 84; z++) {
 			c.set(372, 128, z, OsmaraBlocks.HULL_GREY);
-			c.set(372, 129, z, z == 81 || z == 82 ? OsmaraBlocks.STEEL.slab() : OsmaraBlocks.HULL_RUST.state());
-			c.set(366, 128, z, OsmaraBlocks.HULL_WHITE);
+			c.set(372, 129, z, z == 79 ? OsmaraBlocks.HULL_RUST.state() : Blocks.AIR.defaultBlockState());
+			c.set(365, 128, z, OsmaraBlocks.HULL_WHITE);
 		}
 
 		for (int x = 367; x <= 371; x++) {
-			c.set(x, 129, 85, x == 369 ? OsmaraBlocks.STEEL.slab() : OsmaraBlocks.HULL_GREY.state());
+			c.set(x, 129, 85, x == 368 ? OsmaraBlocks.HULL_GREY.state() : OsmaraBlocks.STEEL.slab());
 		}
 
-		c.set(366, 129, 79, OsmaraBlocks.HULL_TEAL);
-		c.set(366, 129, 80, OsmaraBlocks.STEEL.slab());
-		c.prop("cushions", 367.9, 129, 80.4, 0, 2);
-		c.prop("tarp_heap", 368.2, 129, 83.6, 90, 1);
+		// Its tail fin still stands: rungs lead up to a lookout across its top.
+		for (int y = 128; y <= 134; y++) {
+			for (int z = 75 + (y - 128) / 2; z <= 83 + (y - 128) / 3; z++) {
+				if (Noise.hash(368, y, z, 58) > 0.06F || z > 79) {
+					c.set(368, y, z, skin.at(368, y, z));
+				}
+			}
+		}
+
+		c.fill(367, 134, 80, 372, 134, 85, OsmaraBlocks.DECK_PLATE);
+		c.set(372, 134, 85, OsmaraBlocks.GRATING);
+		c.set(370, 134, 80, OsmaraBlocks.GRATING);
+		c.fill(369, 133, 82, 370, 133, 82, OsmaraBlocks.STEEL.full());
+		c.set(371, 133, 82, OsmaraBlocks.STEEL.stairs(Direction.WEST, true));
+		c.fill(367, 135, 79, 367, 135, 80, OsmaraBlocks.HULL_TEAL);
+		c.fill(368, 135, 79, 368, 136, 79, OsmaraBlocks.HULL_WHITE);
+		c.air(367, 134, 82);
+		Building.ladder(c, 367, 129, 82, Direction.WEST, 134);
+		c.prop("cushions", 370.3, 135, 84.3, 0, 2);
+		c.prop("crate_small", 368.6, 135, 80.6, 10, 2);
+		c.prop("tarp_heap", 370.4, 129, 80.6, 90, 1);
 		c.prop("engine_nacelle", 369.5, 116.2, 87.2, 8, 1);
 		c.prop("bedroll", 367.8, 120, 83.4, 90, 0);
 		c.prop("lantern_off", 367.6, 121, 84.4, 30, 0);

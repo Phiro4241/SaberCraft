@@ -19,8 +19,9 @@ final class FortMarks {
 		c.mark("fort.road", 371.5, c.ground(371, 120), 120.5, -130);
 		c.mark("fort.gate", 379.5, 106, 112.5, -90);
 		c.mark("fort.gate.in", 391.5, 106, 112.5, -90);
-		c.mark("fort.lookout", 370.4, 129, 81.6, -52);
-		c.mark("fort.lookout.2", 368.5, 121, 84.4, -50);
+		c.mark("fort.lookout", 372.4, 135, 82.6, -52);
+		c.mark("fort.lookout.2", 370.9, 129, 81.6, -52);
+		c.mark("fort.wreck", 368.6, 121, 84.6, -50);
 
 		c.mark("fort.yard", 396.5, 106, 112.5, -90);
 		c.mark("fort.yard.middle", 408.0, 106, 112.0, 90);
