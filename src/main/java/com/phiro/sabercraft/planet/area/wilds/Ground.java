@@ -41,6 +41,32 @@ final class Ground {
 	Ground(Canvas c) {
 		this.c = c;
 		Arrays.fill(this.feet, Float.NaN);
+		prepare(c);
+	}
+
+	/** Has the land made where it has to be asked (at cliffs, stacks, the canyon), by all cores at once: that is most of the work here. */
+	private static void prepare(Canvas c) {
+		java.util.stream.IntStream.range(0, N / 16 * (N / 16)).parallel().forEach(i -> {
+			Terrain terrain = new Terrain();
+			Terrain.Column k = new Terrain.Column();
+			int x0 = i % (N / 16) * 16;
+			int z0 = i / (N / 16) * 16;
+
+			for (int j = 0; j < 25; j++) {
+				terrain.column(x0 + j % 5 * 4 - (j % 5) / 4, z0 + j / 5 * 4 - (j / 5) / 4, k);
+
+				// (High in the mountains only few cells are asked for.)
+				if (cut(k) && !(k.shelf > 26.5 && k.top > 118.0)) {
+					c.land(x0, z0);
+					return;
+				}
+			}
+		});
+	}
+
+	/** Whether the land here is more than a height with a layer on it: near cliffs and stacks it leans over, has ledges and holes. */
+	private static boolean cut(Terrain.Column k) {
+		return Math.abs(k.shelf) < 26.5 || Math.abs(k.ridge) < 26.5 || k.trench < 2.7 || k.stack > -13.5 || k.top > 118.0 && (k.shelf > 0.0 || k.ridge > 0.0);
 	}
 
 	static boolean on(int x, int z) {
@@ -95,9 +121,8 @@ final class Ground {
 	private void look(int x, int z, int i) {
 		Terrain.Column k = this.column;
 		this.terrain.column(x, z, k);
-		boolean cut = Math.abs(k.shelf) < 26.5 || Math.abs(k.ridge) < 26.5 || k.trench < 2.7 || k.stack > -13.5 || k.top > 118.0 && (k.shelf > 0.0 || k.ridge > 0.0);
 
-		if (cut) {
+		if (cut(k)) {
 			int y = this.c.land(x, z);
 			BlockState over = this.c.get(x, y + 1, z);
 			this.feet[i] = (float) (y + 1 + (over.is(Blocks.SNOW) ? (over.getValue(BlockStateProperties.LAYERS)) / 8.0 : 0.0));

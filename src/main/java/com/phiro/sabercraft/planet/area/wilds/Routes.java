@@ -25,6 +25,8 @@ final class Routes {
 	static final double[][] QUARRY_PATH = {{152, 64}, {148, 54}, {145, 47}};
 
 	private static final Noise ROUGH = new Noise(7721);
+	/** The land's own noise for small forms. */
+	private static final Noise LAND = new Noise(7102);
 
 	private Routes() {
 	}
@@ -104,21 +106,41 @@ final class Routes {
 
 	private static final List<double[][]> PATHS = List.of(ORGAN_PATH, AMPHI_PATH, LISTEN_PATH, BIRD_PATH, GRAVES_PATH, SUMMIT_PATH, QUARRY_PATH);
 
-	/** The land's own roads as points. */
+	/** The land's own roads as points, bent like the land draws them. */
 	static List<double[][]> roads() {
 		List<double[][]> all = new java.util.ArrayList<>();
 
 		for (double[] road : Terrain.roads()) {
-			double[][] points = new double[road.length / 3][];
+			List<double[]> points = new java.util.ArrayList<>();
 
-			for (int i = 0; i < points.length; i++) {
-				points[i] = new double[] {road[i * 3], road[i * 3 + 1]};
+			for (int i = 0; i + 5 < road.length; i += 3) {
+				int n = (int) Math.ceil(Math.hypot(road[i + 3] - road[i], road[i + 4] - road[i + 1]) / 7.0);
+
+				for (int k = i == 0 ? 0 : 1; k <= n; k++) {
+					double t = k / (double) n;
+					points.add(bent(road[i] + (road[i + 3] - road[i]) * t, road[i + 1] + (road[i + 4] - road[i + 1]) * t));
+				}
 			}
 
-			all.add(points);
+			all.add(points.toArray(new double[0][]));
 		}
 
 		return all;
+	}
+
+	/** (The land asks at a point moved by these fields whether the road is there: here the way back.) */
+	private static double[] bent(double x, double z) {
+		double px = x;
+		double pz = z;
+
+		for (int i = 0; i < 5; i++) {
+			double dx = LAND.fbm(px, pz, 24.0, 2) * 4.0;
+			double dz = LAND.fbm(px + 90.0, pz, 24.0, 2) * 4.0;
+			px = x - dx;
+			pz = z - dz;
+		}
+
+		return new double[] {px, pz};
 	}
 
 	static List<double[][]> shelfWays() {

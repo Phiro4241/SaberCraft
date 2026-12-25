@@ -126,6 +126,35 @@ final class Growth {
 		}
 	}
 
+	/** The shelf's grass: wide patches that run into each other, shorter and taller, with bare ground between them. */
+	void meadows() {
+		int cell = 5;
+		Noise patch = new Noise(7741);
+
+		for (int cz = 0; cz < 440 / cell; cz++) {
+			for (int cx = 6; cx < 400 / cell; cx++) {
+				int id = 40000 + cz * 128 + cx;
+				double x = (cx + 0.1 + 0.8 * this.r(id, 1)) * cell;
+				double z = (cz + 0.1 + 0.8 * this.r(id, 2)) * cell;
+				double thick = patch.fbm(x, z, 34.0, 2);
+
+				if (thick < 0.02 || Places.near(x, z, 1.0) || !this.g.kind(x, z).shelf() || this.g.feet(x, z) > 122.0) {
+					continue;
+				}
+
+				double way = this.toWay(x, z);
+
+				if (way > 45.0 && this.r(id, 3) > 0.4) {
+					continue;
+				}
+
+				Ground.Kind kind = this.g.kind(x, z);
+				int form = kind == Ground.Kind.HEATH ? 2 : thick > 0.26 ? 1 : this.r(id, 4) < 0.14 ? 3 : 0;
+				this.one(id, x, z, 1.3, "w_meadow", form);
+			}
+		}
+	}
+
 	private void cluster(int id, double x, double z) {
 		Ground.Kind kind = this.g.kind(x, z);
 		float what = this.r(id, 5);

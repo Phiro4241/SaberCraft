@@ -11,9 +11,10 @@ public final class WildsBuild {
 	}
 
 	public static void build(Canvas c) {
-		last = System.nanoTime();
+		last = now();
 		Ground g = new Ground(c);
 		Routes.build(g);
+		Dressing.brooks(g);
 		time("ways");
 		Races.build(g);
 		time("races");
@@ -27,6 +28,10 @@ public final class WildsBuild {
 		SitesWest.build(g);
 		time("south");
 		Lamps.build(g);
+		Dressing.ramps(g);
+		Dressing.roads(g);
+		RaceGear.build(g);
+		Dressing.westEdge(g);
 		Spots.beasts(g);
 		Spots.lanes(c);
 		Routes.signs(g);
@@ -52,7 +57,9 @@ public final class WildsBuild {
 
 		growth.forms();
 		time("forms");
+		growth.count += Dressing.drift(g);
 		growth.clusters();
+		growth.meadows();
 		time("clusters");
 		growth.strewn();
 		time("strewn");
@@ -64,9 +71,14 @@ public final class WildsBuild {
 		}
 	}
 
+	/** The time this thread has worked (others may be busy on the same machine). */
+	private static long now() {
+		return TIMES ? java.lang.management.ManagementFactory.getThreadMXBean().getCurrentThreadCpuTime() : 0L;
+	}
+
 	private static void time(String what) {
 		if (TIMES) {
-			long now = System.nanoTime();
+			long now = now();
 			System.out.printf("wilds: %s %.0f ms%n", what, (now - last) / 1.0E6);
 			last = now;
 		}

@@ -211,6 +211,22 @@ final class Track {
 		}
 	}
 
+	/** Calls for every cell within {@code reach} of it, once. */
+	void each(double reach, Cell cell) {
+		this.cells(reach, cell);
+	}
+
+	/** The same line, lower by so much. */
+	Track sunk(double by) {
+		double[] low = this.y.clone();
+
+		for (int i = 0; i < low.length; i++) {
+			low[i] -= by;
+		}
+
+		return new Track(this.x, this.z, low);
+	}
+
 	interface Cell {
 		void at(int x, int z, double along, double side);
 	}

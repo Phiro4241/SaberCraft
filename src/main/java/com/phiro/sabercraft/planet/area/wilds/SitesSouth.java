@@ -65,9 +65,9 @@ final class SitesSouth {
 		}
 
 		// Its bed on the shelf, down from a pan of old salt.
-		Track bed = Track.over(g, 3, 0.4, new double[][] {{172, 392}, {176, 398}, {184, 402}, {185.5, 409.5}});
+		Track bed = Track.over(g, 3, 0.4, new double[][] {{190, 401}, {187.6, 403.4}, {186, 406}, {185.5, 409.5}});
 		bed.lay(g, 1.3, 1.6, 0.0, (x, z, along, side, kind) -> Math.abs(side) < 2.2 ? OsmaraBlocks.SALT.state() : OsmaraBlocks.SALT_DIRTY.state());
-		Make.cover(g, 171, 390, 5.0, OsmaraBlocks.SALT.state(), 1001);
+		Make.cover(g, 190, 400.5, 3.6, OsmaraBlocks.SALT.state(), 1001);
 		g.again(175, 400, 195, 417);
 
 		for (int i = 0; i < 5; i++) {
