@@ -124,7 +124,7 @@ final class Lamplighter {
 			s.set("tmp.m8.round");
 
 			if (s.actor("m8.guard") != null) {
-				s.walk("m8.guard", "town.upper.gate.out", 1.5, () -> s.dismiss("m8.guard"));
+				s.walk("m8.guard", "upper.gate.out", 1.5, () -> s.dismiss("m8.guard"));
 			}
 
 			Lamps.put(s, Town.lamp(6), s.has("m8.lamp.6"));

@@ -366,14 +366,14 @@ final class Darkness {
 			} else {
 				s.set("m8.gate.late");
 				s.showNow("upper.gate.shut", false);
-				s.sound("voyage.door_heavy", Where.of("town.upper.gate").at(), 2.0F, 0.7F);
+				s.sound("voyage.door_heavy", Where.of("upper.gate").at(), 2.0F, 0.7F);
 				s.after(20, () -> s.overhear("tarn", "m8.relight.late"));
 
 				for (int i = 0; i < 6; i++) {
 					Actor one = s.actor("m8.stairs." + i);
 
 					if (one != null) {
-						s.after(20 + i * 8, () -> s.walk(one, Where.of("town.upper.square"), 3.8, () -> s.dismiss(one.key)));
+						s.after(20 + i * 8, () -> s.walk(one, Where.of("upper.square"), 3.8, () -> s.dismiss(one.key)));
 					}
 				}
 			}

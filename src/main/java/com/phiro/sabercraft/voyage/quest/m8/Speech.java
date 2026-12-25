@@ -113,7 +113,7 @@ final class Speech {
 						s.walk(sefa, Where.map(338.0, 86.0, 263.7, 0.0F), 1.1, () -> up(s));
 					}
 				})
-				.show(58, s -> s.sound("voyage.crate_scrape", CRATE.at(), 0.7F, 1.0F));
+				.show(58, s -> s.sound("voyage.chair_scrape", CRATE.at(), 0.7F, 1.0F));
 		film.shot(120, Point.at(336.2, 87.6, 265.9), Point.at(338.6, 88.35, 264.7), Point.at(336.4, 87.7, 265.7), Point.at(338.6, 88.4, 264.7)).fov(0.72).without()
 				.at(0, Speech::up)
 				.say(22, "sefa", "m8.speech.1");

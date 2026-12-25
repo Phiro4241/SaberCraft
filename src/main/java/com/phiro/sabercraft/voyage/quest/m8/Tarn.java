@@ -47,7 +47,7 @@ final class Tarn {
 		} else if (s.restored()) {
 			s.cast("tarn", BALCONY).act("lookout");
 		} else {
-			Actor tarn = s.cast("tarn", "town.upper.tarn.desk");
+			Actor tarn = s.cast("tarn", "upper.tarn.desk");
 			s.walk(tarn, BALCONY, 1.8, () -> tarn.act("lookout"));
 		}
 	}

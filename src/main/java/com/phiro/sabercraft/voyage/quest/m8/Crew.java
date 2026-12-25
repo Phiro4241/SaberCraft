@@ -27,7 +27,7 @@ final class Crew {
 	}
 
 	static void about(VoyageSession s) {
-		s.cast("dax", "town.falcon.outside").act("push");
+		s.cast("dax", "falcon.outside").act("push");
 		s.cast("rorrak", s.has("c2.barricades") ? Where.map(296.4, 86.0, 241.6, -90.0F) : Where.map(303.4, 86.0, 259.6, 60.0F)).hold("crate");
 		s.cast("kestrel", Where.map(314.6, 86.0, 261.6, 180.0F)).act("tinker");
 		Town.thing(s, "m8.speaker", "prop:dusk_speaker", Where.map(314.6, 86.0, 260.6, 0.0F));

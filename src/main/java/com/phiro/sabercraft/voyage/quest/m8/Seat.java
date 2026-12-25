@@ -25,7 +25,7 @@ final class Seat {
 	/** What flies out: its look, how large, where to. */
 	private static final Object[][] THINGS = {
 			{"prop:crate_metal", 0.8F, 309.8, 226.0}, {"prop:crate_wood", 0.8F, 311.0, 233.6}, {"prop:barrel", 0.8F, 308.4, 232.6}, {"prop:canisters", 0.9F, 311.8, 224.6},
-			{"prop:lifebuoy", 1.0F, 307.8, 229.6}, {"prop:machine_block", 0.45F, 313.0, 235.0}, {"prop:hammock", 0.5F, 308.0, 224.4}, {"prop:suitcase", 0.8F, 309.2, 231.6}, {"prop:gears_wall", 0.4F, 313.4, 223.4}};
+			{"prop:lifebuoy", 1.0F, 307.8, 229.6}, {"prop:machine_block", 0.45F, 313.0, 235.0}, {"prop:hammock", 0.5F, 308.0, 224.4}, {"prop:oq_suitcase", 0.8F, 309.2, 231.6}, {"prop:gears_wall", 0.4F, 313.4, 223.4}};
 	/** The machine that made coffee, sometimes: its look, and where it ends. */
 	private static final String MACHINE = "prop:machine_tall";
 	private static final float SMALL = 0.36F;
