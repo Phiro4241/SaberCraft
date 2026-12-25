@@ -68,6 +68,7 @@ final class Crew {
 	private static void tales(VoyageSession s) {
 		Actor merrit = s.cast("merrit", Where.map(287.4, 86.0, 271.4, 180.0F));
 		merrit.pose(Actor.Pose.SIT).act("think");
+		Town.thing(s, "m8.stool", "prop:stool", Where.map(287.4, 86.0, 271.4, 20.0F)).solid = false;
 
 		for (int i = 0; i < 5; i++) {
 			double angle = Math.toRadians(-60 + i * 30);

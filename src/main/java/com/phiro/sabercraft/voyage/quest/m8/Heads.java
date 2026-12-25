@@ -141,7 +141,7 @@ final class Heads {
 		}
 
 		Actor oda = s.cast("oda", Where.map(331.5, 86.0, 266.4, 120.0F));
-		oda.pose(Actor.Pose.SIT);
+		oda.pose(Actor.Pose.GROUND);
 		oda.act(s.has("c2.oswin.dead") ? "paint" : "");
 		Town.thing(s, "m8.boards", "prop:driftwood_big", Where.map(329.9, 86.0, 266.2, 70.0F));
 

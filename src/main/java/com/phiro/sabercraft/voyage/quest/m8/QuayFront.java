@@ -45,7 +45,7 @@ final class QuayFront {
 				.until(s -> s.has("tmp.m8.held") && !s.talking());
 
 		Night.at(quest, "slip", 21.0, Night.EDGE + 0.02F)
-				.at(s -> Where.map(315.6, 86.0, 273.8, 56.0F))
+				.at(s -> Where.map(316.7, 86.0, 274.3, 64.0F))
 				.armed()
 				.music("music.voyage_tide")
 				.goal(s -> s.has("tmp.m8.crab") ? null : SLIP.at().add(0.0, 1.6, 0.0))
