@@ -71,7 +71,7 @@ public final class Strikes {
 			one(s, near.get(i), i == 0 ? damage : damage * 0.7F, heavy, riposte);
 		}
 
-		if (blade && falls && s.has("up.air") && player.fallDistance > 0.8) {
+		if (blade && falls && s.has("up.air") && player.fallDistance > 0.3) {
 			air(s, near);
 		}
 	}
