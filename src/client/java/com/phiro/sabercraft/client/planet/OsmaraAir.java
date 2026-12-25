@@ -56,6 +56,11 @@ public final class OsmaraAir {
 		PROJECTION.set(projection);
 	}
 
+	/** What the world is drawn with in this frame. */
+	public static Matrix4fc projection() {
+		return PROJECTION;
+	}
+
 	/** The rooms the air stays out of (planet's map). */
 	static List<AirFrame.Room> rooms() {
 		return rooms;

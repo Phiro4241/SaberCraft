@@ -27,6 +27,7 @@ public final class Sheets {
 		KeyMappingHelper.registerKeyMapping(LAMP);
 		ClientTickEvents.END_CLIENT_TICK.register(Sheets::tick);
 		SheetHud.init();
+		LampLight.init();
 		VoyageScreens.add("read", tag -> SheetScreen.of(new ReadSheet(tag.getStringOr("id", ""))));
 		VoyageScreens.add("game", tag -> SheetScreen.of(GameSheet.of(tag)));
 		VoyageScreens.add("shop", tag -> SheetScreen.of(new ShopSheet(tag)));
@@ -48,6 +49,7 @@ public final class Sheets {
 
 	private static void tick(Minecraft client) {
 		SheetHud.tick(client);
+		LampLight.tick(client);
 		boolean free = VoyageInput.free(client);
 
 		if (VoyageClient.active()) {
