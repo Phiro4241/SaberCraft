@@ -102,6 +102,8 @@ public final class VoyagePlay {
 	private final List<String> problems = new ArrayList<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
 	private boolean loose;
+	/** The window is small but for the pictures. */
+	private boolean small;
 	private static ArrivalFilm.@Nullable Shot camera;
 
 	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -146,7 +148,7 @@ public final class VoyagePlay {
 				try {
 					this.command(command);
 				} catch (RuntimeException | AssertionError error) {
-					this.context.takeScreenshot("failed_" + name + "_" + number);
+					this.picture("failed_" + name + "_" + number);
 
 					if (this.loose) {
 						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
@@ -205,7 +207,7 @@ public final class VoyagePlay {
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
-				this.context.takeScreenshot(TestScreenshotOptions.of(first).withSize(854, 480));
+				this.picture(first);
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
 			case "until" -> {
@@ -343,6 +345,11 @@ public final class VoyagePlay {
 				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
 				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
+			// (Only the window: as far to see as ever, the pictures as large as ever, and faster.)
+			case "small" -> {
+				this.small = !first.equals("off");
+				this.window(this.small);
+			}
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
@@ -983,6 +990,24 @@ public final class VoyagePlay {
 	}
 
 	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
+	private void window(boolean small) {
+		this.context.runOnClient(client -> client.getWindow().setWindowed(small ? 256 : 854, small ? 144 : 480));
+	}
+
+	/** A picture; in a small window that window is large for as long as it takes. */
+	private void picture(String name) {
+		if (this.small) {
+			this.window(false);
+			this.context.waitTicks(2);
+		}
+
+		this.context.takeScreenshot(TestScreenshotOptions.of(name).withSize(854, 480));
+
+		if (this.small) {
+			this.window(true);
+		}
+	}
+
 	private void shots(String name, int each) {
 		for (int i = 0; i < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
 			this.context.waitTick();
@@ -1008,7 +1033,7 @@ public final class VoyagePlay {
 					return;
 				}
 
-				this.context.takeScreenshot("%s_%02d_%d".formatted(name, i, k));
+				this.picture("%s_%02d_%d".formatted(name, i, k));
 			}
 		}
 

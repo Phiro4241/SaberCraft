@@ -1,7 +1,8 @@
 # The night on hard, with little done.
+small
 loose on
-enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
 lang de
+enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
 hard
 until at:m8.dusk 5
 talking 25; wait 10; wait 1
@@ -9,7 +10,7 @@ through 1 1 1 1 1; until at:m8.quay 90
 until tmp.m8.on 25; wait 1
 bot 80 tmp.m8.dim; until tmp.m8.dim 60
 at 325.2 86 270.4; wait 10; use light.town.lamp.8; wait 50
-until tmp.m8.plea.fisher 30; at 325.0 86 285.4 -30 5; wait 4; wait 1
+until tmp.m8.plea.fisher 30; at 327.4 86 284.4 -32 6; wait 4; wait 1
 bot 60 m8.saved.fisher; wait 10; bot 60 at:m8.slip; until at:m8.slip 40
 enter m8.slip c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
 until tmp.m8.crab 25; wait 50; wait 1
@@ -45,15 +46,16 @@ through 1 1 1; wait 60; wait 1; until at:m8.rope 30
 enter m8.rope c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
 at 291.4 86 267.2 0 5; talking 10; wait 6; wait 1
 through 1 1 1; until tmp.m8.go 5
-at 289.6 86 264; wait 20; bot 9 at:m8.seat
-at 287.0 86 259.4; wait 20; bot 9 at:m8.seat
-at 285.2 86 256; wait 20; bot 9 at:m8.seat
-at 284.6 87 249; wait 20; bot 9 at:m8.seat
-at 285.4 87 243; wait 20; bot 9 at:m8.seat; wait 1
-at 288.0 87 240.6; wait 20; bot 9 at:m8.seat
-at 293 86 239.6; wait 20; bot 9 at:m8.seat
-at 298 86 239; wait 20; bot 9 at:m8.seat
-at 303 86 239.6; wait 20; bot 9 at:m8.seat
+at 289.6 86 264.6; wait 20; bot 9 at:m8.seat
+at 284.6 86 260.6; wait 20; bot 9 at:m8.seat
+at 278.4 86 258.4; wait 20; bot 9 at:m8.seat
+at 274.4 86 253.6; wait 20; bot 9 at:m8.seat
+at 275.6 87 246.4; wait 20; bot 9 at:m8.seat
+at 280.4 87 242.0; wait 20; bot 9 at:m8.seat; wait 1
+at 286.0 87 241.6; wait 20; bot 9 at:m8.seat
+at 290.6 86 241.0; wait 20; bot 9 at:m8.seat
+at 296 86 238.8; wait 20; bot 9 at:m8.seat
+at 301.2 86 239.4; wait 20; bot 9 at:m8.seat
 at 305 83 233; wait 20; bot 9 at:m8.seat
 at 308.6 81 230.6; wait 20; bot 9 at:m8.seat
 at 310.6 80 230.4; wait 20; bot 9 at:m8.seat
@@ -85,7 +87,7 @@ enter m8.comes c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,
 watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken.elin
 enter m8.heads c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory,c2.oswin.dead,c2.taken.elin
 wait 80; wait 1
-at 318.6 86 269.6; wait 50
+at 316.4 86 266.8; wait 50
 at 326.6 86 262.4; wait 50; wait 1
 at 311 86 273.6; wait 50
 at 308.6 86 263.4; wait 50; wait 1

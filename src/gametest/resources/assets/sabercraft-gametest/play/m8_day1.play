@@ -1,4 +1,5 @@
 # The afternoon with nobody's help: the board, and the eight things one after the other, as they are asked for.
+small
 loose on
 enter m8.ready skill.push,skill.pull,skill.leap,skill.echo
 lang de
@@ -7,7 +8,7 @@ wait 60; shot d1_board; expect !m8.owed
 # lamps
 enter m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14
 at 279.6 86 263.9 100 5; wait 60; talk bexa; through 1 1 1; until at:m8.lamps 5; wait 20; shot d1_lamps1
-at 275 86 260.4 90 5; wait 20; talk nilo; wait 10; shot d1_lamps2; through 1 1 1; until m8.l.wicks 3
+at 277 86 260.9 118 6; wait 20; talk nilo; wait 10; shot d1_lamps2; through 1 1 1; until m8.l.wicks 3
 at 279.6 86 263.9 100 5; wait 10; talk bexa; through 2; until m8.l.oil 3
 at 292.0 86 262.6 -50 -10; wait 40; use light.town.lamp.3; until m8.lamp.3 8; wait 24; shot d1_lamps3
 at 271.4 86 268.0; wait 30; use light.town.lamp.4; until m8.lamp.4 8
@@ -27,7 +28,7 @@ at 297.4 86.0 260.8 17.1; look @m8.load.1; wait 10; hold j; wait 14; at 298.6 86
 at 296.6 86 268.6; wait 6; talk m8.owner; through 3; until m8.b.coat 3
 at 293.4 86.0 265.4 65.0 8.9; wait 10; hold j; wait 14; at 297.6 86.0 264.9 -108.9 7.4; until m8.b.2 8; release
 at 295.6 86.0 260.6 113.2 18.5; wait 10; hold j; wait 14; at 299.0 86.0 262.2 -38.7 14.9; until m8.b.3 8; release
-at 305.6 86.0 262.6 -27.8 11.5; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+at 305.6 86.0 262.6 -46.0 14.7; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
 cam 306 89.4 270 120 18; wait 3; shot d1_bar2; cam off
 until at:m8.afternoon 25; expect c2.barricades; expect m8.light=4
 wait 20; at 294 86 262 -90 3; wait 20; shot d1_bar3

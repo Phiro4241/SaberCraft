@@ -1,4 +1,5 @@
 # The afternoon with everybody who has a reason to help: each of the eight costs half the light. In English.
+small
 loose on
 enter m8.ready done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,skill.push,skill.pull,skill.leap,skill.echo
 lang en
@@ -28,7 +29,7 @@ at 292.6 86 299.6; look @bo; wait 60; talk bo; wait 6; shot d2_nets0; through 1 
 at 299.6 86.0 293.4 0 5; wait 10; shot d2_nets1; at 301.4 86.0 294.8 90.0 0.6; wait 10; use m8.hole.2; until m8.holes=3 5
 at 293.9 86.0 296.0 0 13.1; wait 10; use m8.hole.3; until m8.holes=4 5; wait 100
 at 306.8 86.0 277.2 -117.9 -8.6; wait 30; shot d2_nets2; key j 3; until m8.n.left 5; at 306.8 86.0 281.2 -62.1 -8.6; wait 10; key j 3; until m8.n.right 5; wait 60
-at 303 86 279.2 -90 -3; wait 5; shot d2_nets3
+at 305.6 86.0 275.0 -47.6 -5.3; wait 5; shot d2_nets3
 until at:m8.afternoon 25; expect c2.nets; expect m8.light=2
 
 # the others: what is different with help
@@ -40,7 +41,7 @@ until at:m8.afternoon 25; expect c2.lamps; expect m8.light=3
 enter m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,m8.b.coat,m8.b.1,m8.b.2,m8.b.3,c2.town=3,m8.light=3
 run set m8.on.barricades; until at:m8.barricades 3
 at 287 86 262.2 -90 5; wait 50; shot d2_bar1
-at 305.6 86.0 262.6 -27.8 11.5; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+at 305.6 86.0 262.6 -46.0 14.7; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
 until at:m8.afternoon 25; expect c2.barricades; expect m8.light=4
 
 enter m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=4,m8.light=4
