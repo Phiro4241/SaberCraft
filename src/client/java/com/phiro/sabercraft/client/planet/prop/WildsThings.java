@@ -50,6 +50,7 @@ final class WildsThings {
 		PropModels.add("w_kite", Kit.of(WildsThings::kite));
 		PropModels.add("w_jars", Kit.of(WildsThings::jars));
 		PropModels.add("w_buoy", Kit.of(WildsThings::buoy));
+		PropModels.add("w_target", Kit.of(k -> k.mat(WildsTiles.DISH).onSouth(-1.4, -1.4, 1.4, 1.4, 0.03, 0, 0, 1, 1)));
 	}
 
 	// --- By the way -------------------------------------------------------------------------------------
@@ -65,20 +66,20 @@ final class WildsThings {
 
 	/** Poles that mark the ways of the basin: crooked driftwood, rags that show the wind. v: the first colour; with a lamp on a crook. */
 	private static void pole(Kit k, boolean lamp) {
-		double h = lamp ? 2.75 : 2.3 + 0.7 * k.r(1);
+		double h = lamp ? 3.5 : 3.1 + 1.0 * k.r(1);
 		double bx = 0.18 * (k.r(2) - 0.5);
 		double bz = 0.18 * (k.r(3) - 0.5);
 		k.mat(WildsTiles.BLEACHED, 0xFFE8DCC8);
-		k.bar(0, -0.25, 0, bx, h * 0.55, bz, 0.085, 0.07, 6);
-		k.bar(bx, h * 0.55, bz, bx * 0.2, h, bz * 0.4, 0.07, 0.045, 6);
-		k.mat(CommonTiles.ROCK).rock(0.16, -0.06, 0.1, 0.24, 0.2, 0.2, k.v & 63, true).rock(-0.17, -0.06, 0.06, 0.2, 0.17, 0.22, (k.v + 5) & 63, true).rock(0.02, -0.06, -0.2, 0.2, 0.15, 0.18, (k.v + 9) & 63, true);
+		k.bar(0, -0.25, 0, bx, h * 0.55, bz, 0.12, 0.1, 6);
+		k.bar(bx, h * 0.55, bz, bx * 0.2, h, bz * 0.4, 0.1, 0.06, 6);
+		k.mat(CommonTiles.ROCK).rock(0.2, -0.06, 0.12, 0.32, 0.28, 0.28, k.v & 63, true).rock(-0.22, -0.06, 0.08, 0.28, 0.24, 0.3, (k.v + 5) & 63, true).rock(0.02, -0.06, -0.25, 0.28, 0.22, 0.26, (k.v + 9) & 63, true);
 		int[] cloth = {0xFFB4503E, 0xFF4F8F88, 0xFFD9A94E, 0xFFE4DCC8};
 
 		for (int i = 0; i < 3; i++) {
-			rag(k, bx * 0.4, h - 0.12 - i * 0.16, bz * 0.5, 0.55 + 0.35 * k.r(i + 5), 0.16, cloth[Math.floorMod(k.v + (i == 1 ? 1 : 0), 4)], i);
+			rag(k, bx * 0.4, h - 0.14 - i * 0.24, bz * 0.5, 1.0 + 0.6 * k.r(i + 5), 0.27, cloth[Math.floorMod(k.v + (i == 1 ? 1 : 0), 4)], i);
 		}
 
-		k.mat(CommonTiles.ROPE).latheAt(bx * 0.4, h - 0.5, bz * 0.5, 6, 0.075, 0, 0.085, 0.08, 0.07, 0.4, 0.06, 0.44);
+		k.mat(CommonTiles.ROPE).latheAt(bx * 0.4, h - 0.75, bz * 0.5, 6, 0.1, 0, 0.115, 0.08, 0.1, 0.6, 0.08, 0.66);
 
 		if (lamp) {
 			k.mat(CommonTiles.IRON).bow(bx * 0.3, h - 0.35, bz * 0.4, 0, h - 0.22, 0.55, 0, 0.34, 0.1, 0.022, 6, 4);
@@ -698,7 +699,7 @@ final class WildsThings {
 		k.at(0.3, 0, 0.6).spot(WildsTiles.GLASSY, 0xFFFFFFFF, 0, 0.02, 0, 2.2).end();
 	}
 
-	/** Salt running down a rock like water: eight blocks high, its foot on the ground, before a wall at its back. v & 1: narrow. */
+	/** Salt running down a rock like water: eight blocks high, its foot on the ground, before a wall at its back. v & 1: narrow; v & 2: without a heap below (more of it comes down under it). */
 	private static void saltfall(Kit k) {
 		double w = (k.v & 1) == 1 ? 0.75 : 1.5;
 
@@ -711,7 +712,9 @@ final class WildsThings {
 			k.both(false).lit();
 		}
 
-		k.mat(CommonTiles.GRAIN).heap(0, -0.05, 0.45, w * 1.5, 0.9, 1.3, k.v & 31, 0.35);
+		if ((k.v & 2) == 0) {
+			k.mat(CommonTiles.GRAIN).heap(0, -0.05, 0.45, w * 1.5, 0.9, 1.3, k.v & 31, 0.35);
+		}
 	}
 
 	/** Somebody's harbour, knee-high. v % 3: 0 a row of houses, 1 a church of a tower and huts, 2 a lighthouse that shines. */

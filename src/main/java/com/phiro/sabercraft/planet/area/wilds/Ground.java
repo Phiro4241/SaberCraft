@@ -171,6 +171,10 @@ final class Ground {
 			return Kind.MOSS;
 		}
 
+		if (k.shelf > 0.0 && k.top > 84.0 || k.ridge > 0.0 && k.top > 84.0) {
+			return cube == OsmaraBlocks.SEAFLOOR || cube == OsmaraBlocks.SHELL_GRIT ? Kind.EARTH : Kind.ROCK;
+		}
+
 		if (cube == OsmaraBlocks.DEEP_SILT) {
 			return Kind.SILT;
 		}
@@ -202,6 +206,43 @@ final class Ground {
 		return cube == OsmaraBlocks.SALT_DIRTY ? Kind.SALT_DIRTY : cube == OsmaraBlocks.SEAFLOOR ? Kind.SEAFLOOR : Kind.ROCK;
 	}
 
+	/** How deep in a field of sand a spot lies: below 0.13 there is none. */
+	double sand(int x, int z) {
+		return this.paint.fbm(x + 900.0, z, 120.0, 3) + this.detail.fbm(x, z, 5.0, 2) * 0.10;
+	}
+
+	/** Free of everything within {@code r} blocks (looked at in eight directions and in the middle). */
+	boolean free(double x, double z, double r, int most) {
+		if (this.taken(x, z) > most) {
+			return false;
+		}
+
+		for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4;
+
+			if (this.taken(x + Math.cos(a) * r, z + Math.sin(a) * r) > most) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/** Whether the ground is the same height (within {@code most}) over a square of {@code r} blocks to each side. */
+	boolean level(double x, double z, int r, double most) {
+		double y = this.feet(x, z);
+
+		for (int i = -r; i <= r; i += r) {
+			for (int k = -r; k <= r; k += r) {
+				if (Math.abs(this.feet(x + i, z + k) - y) > most) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
 	// --- Changing it --------------------------------------------------------------------------------------
 
 	/** What the land there would show on top: its cube. */
@@ -222,6 +263,11 @@ final class Ground {
 		};
 	}
 
+	/** Boards: the only top that may lie half a block high. */
+	private static boolean boards(BlockState top) {
+		return top == OsmaraBlocks.DRIFTWOOD.full();
+	}
+
 	/**
 	 * Gives a column a new height and a new top: fills up with {@code body} or cuts away what is over it (as far up as the old
 	 * ground went and four cells more), a thin layer makes the rest of the height where the top is one of the planet's cubes.
@@ -235,7 +281,9 @@ final class Ground {
 		boolean cube = OsmaraBlocks.cubeOf(top) != null;
 		int eighths = (int) Math.round(height * 8.0);
 
-		if (!cube) {
+		if (boards(top)) {
+			eighths = Math.floorDiv(eighths + 2, 4) * 4;
+		} else if (!cube) {
 			eighths = Math.floorDiv(eighths + 4, 8) * 8;
 		}
 
@@ -258,12 +306,26 @@ final class Ground {
 		}
 
 		if (rest > 0) {
-			this.c.set(x, base, z, OsmaraBlocks.layer(rest));
+			this.c.set(x, base, z, boards(top) ? OsmaraBlocks.DRIFTWOOD.slab() : OsmaraBlocks.layer(rest));
 		} else {
 			this.c.air(x, base, z);
 		}
 
 		this.feet[z * N + x] = (float) (base + rest / 8.0);
+	}
+
+	/** Something solid stands there now, its highest block at {@code y}. */
+	void raise(int x, int z, int y) {
+		if (on(x, z)) {
+			this.feet[z * N + x] = y + 1.0F;
+		}
+	}
+
+	/** Half a block more stands on it (a slab). */
+	void halve(int x, int z) {
+		if (on(x, z)) {
+			this.feet[z * N + x] += 0.5F;
+		}
 	}
 
 	/** Only another surface; the height stays. */

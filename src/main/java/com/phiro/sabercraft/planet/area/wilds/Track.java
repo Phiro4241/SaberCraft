@@ -221,7 +221,7 @@ final class Track {
 	 */
 	void lay(Ground g, double half, double blend, double bank, Surface surface) {
 		this.cells(half + blend, (x, z, along, side) -> {
-			if (!Ground.on(x, z)) {
+			if (!Ground.on(x, z) || Places.inside(x, z)) {
 				return;
 			}
 
@@ -264,7 +264,7 @@ final class Track {
 	 */
 	void cut(Ground g, double half, Canvas.Paint wall, Surface surface) {
 		this.cells(half + 1.0, (x, z, along, side) -> {
-			if (!Ground.on(x, z)) {
+			if (!Ground.on(x, z) || Places.inside(x, z)) {
 				return;
 			}
 

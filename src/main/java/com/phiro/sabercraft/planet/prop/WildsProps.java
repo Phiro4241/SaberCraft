@@ -22,8 +22,8 @@ public final class WildsProps {
 		PropType.declare("w_stones", -0.5, 0, -0.45, 0.5, 0.45, 0.45);
 		PropType.declare("w_boulder", -1.05, 0, -0.9, 1.05, 1.4, 0.9);
 		// Along the ways.
-		PropType.declare("w_pole", -0.1, 0, -0.1, 0.1, 2.2, 0.1);
-		PropType.declare("w_pole_lamp", -0.1, 0, -0.1, 0.1, 2.6, 0.1);
+		PropType.declare("w_pole", -0.12, 0, -0.12, 0.12, 2.8, 0.12);
+		PropType.declare("w_pole_lamp", -0.12, 0, -0.12, 0.12, 3.3, 0.12);
 		PropType.declare("w_post", -0.12, 0, -0.12, 0.12, 3.0, 0.12);
 		PropType.declare("w_sign");
 		PropType.declare("w_milestone", -0.28, 0, -0.13, 0.28, 0.85, 0.13);
@@ -52,6 +52,7 @@ public final class WildsProps {
 		PropType.declare("w_tripod", -0.2, 0, -0.2, 0.2, 1.6, 0.2);
 		PropType.declare("w_barrier", -4.2, 0, -0.2, -3.8, 7.4, 0.2, 3.8, 0, -0.2, 4.2, 7.4, 0.2, -4.0, 1.0, 0.0, 4.0, 5.0, 0.6);
 		PropType.declare("w_kite");
+		PropType.declare("w_target");
 		PropType.declare("w_jars", -0.3, 0, -0.3, 0.3, 0.6, 0.3);
 		PropType.declare("w_buoy", -0.45, 0, -0.45, 0.45, 1.6, 0.45);
 	}
