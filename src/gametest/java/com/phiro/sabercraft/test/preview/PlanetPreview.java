@@ -45,6 +45,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
  * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
+ * --show overlay[,overlay]               shows these overlays in the pictures after it ("-": none)
  * --zoom f                               models f times as large
  * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
  * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
@@ -61,6 +62,8 @@ public final class PlanetPreview {
 	private static double tilt = 0.55;
 	private static double zoom = 1.0;
 	private static double @Nullable [] air;
+	/** The overlays shown (without --show: none, but all their props where an anchor stands). */
+	private static @Nullable List<String> shown;
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
 
@@ -86,6 +89,7 @@ public final class PlanetPreview {
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
 				case "--no-fog" -> fog = false;
 				case "--backs" -> Raster.backs = true;
+				case "--show" -> shown = args[++i].equals("-") ? List.of() : List.of(args[i].split(","));
 				case "--tilt" -> tilt = Double.parseDouble(args[++i]);
 				case "--zoom" -> zoom = Double.parseDouble(args[++i]);
 				case "--air" -> air = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
@@ -471,10 +475,11 @@ public final class PlanetPreview {
 			this.sky = new byte[n * n * H];
 			this.block = new byte[n * n * H];
 			map.buildAll();
-			IntStream.range(0, (n / 16) * (n / 16)).parallel().forEach(i -> map.chunk((x0 >> 4) + i % (n / 16), (z0 >> 4) + i / (n / 16),
+			List<String> overlays = shown == null ? List.of() : shown;
+			IntStream.range(0, (n / 16) * (n / 16)).parallel().forEach(i -> map.chunk((x0 >> 4) + i % (n / 16), (z0 >> 4) + i / (n / 16), overlays,
 					(x, y, z, state) -> {
 						if (y < H) {
-							this.cells[this.at(x - x0, y, z - z0)] = state;
+							this.cells[this.at(x - x0, y, z - z0)] = state.isAir() ? null : state;
 						}
 					}));
 			this.light();
@@ -654,10 +659,16 @@ public final class PlanetPreview {
 
 			// (Props hang on thin layers too.)
 			if (OsmaraBlocks.anchor(s) || s.is(Blocks.SNOW) && !this.map.props(x, y, z).isEmpty()) {
+			// (Props hang on anchors and on thin layers.)
+			if (OsmaraBlocks.anchor(s) || s.is(Blocks.SNOW)) {
 				int c = this.at(i, y, k);
 				float l = raster.sky.light(this.sky[c], this.block[c]);
 
 				for (OsmaraMap.Prop prop : this.map.props(x, y, z)) {
+					if (shown != null && prop.overlay() != null && !shown.contains(prop.overlay())) {
+						continue;
+					}
+
 					PropModels.Model model = PropModels.of(prop.type().id);
 
 					if (model == null) {

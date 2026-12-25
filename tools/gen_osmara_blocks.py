@@ -1191,6 +1191,27 @@ def _(v):
     return blend(img, (170, 172, 172), (np.repeat(rng(1002).random((N, 1)), N, 1) > 0.88) * 0.3)
 
 
+# --- Old quay and lighthouse -----------------------------------------------------------------------
+
+
+@tex("clear")
+def _(v):
+    """Nothing at all: for what one climbs (the net or the ladder is a prop before it)."""
+    return np.zeros((N, N, 4))
+
+
+@tex("salt_soft")
+def _(v):
+    """Salt drifted together, soft: long ripples, no cracks, a little bluish in the hollows."""
+    img = flat((233, 230, 220))
+    y, x = np.mgrid[0:N, 0:N]
+    w = np.sin((y + 2.2 * np.sin(x * 2 * np.pi / N) + 3.0 * noise(7301, 4)) * 2 * np.pi * 4 / N)
+    mul(img, 1.0 + 0.035 * w)
+    blend(img, (196, 206, 206), np.clip((fbm(7302, 4) - 0.52) * 1.5, 0, 0.4) + np.clip(-w - 0.5, 0, 1) * 0.18)
+    mul(img, 0.965 + 0.07 * px(7303))
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     written = []

@@ -294,6 +294,12 @@ public final class OsmaraBlocks {
 	public static final Cube CHOIR_PILLAR = cube("choir_pillar", 1, true, false);
 	public static final Cube CHOIR_PILLAR_LIT = cube("choir_pillar_lit", 1, true, true);
 
+	// --- Whole -------------------------------------------------------------------------------------
+
+	/** Plaster without a single damaged spot (the first variant alone): houses as they were when they were new. */
+	public static final Cube PLASTER_SAND_WHOLE = cube("plaster_sand_1");
+	public static final Cube PLASTER_BLUE_WHOLE = cube("plaster_blue_1");
+
 	// --- Families ----------------------------------------------------------------------------------
 
 	/** Shelfstone as masonry. */
@@ -337,6 +343,13 @@ public final class OsmaraBlocks {
 			Blocks.RED_SANDSTONE_STAIRS, Blocks.RED_SANDSTONE_SLAB, Blocks.RED_SANDSTONE_WALL, null, null, null, null, Blocks.SMOOTH_RED_SANDSTONE,
 			Blocks.CUT_RED_SANDSTONE, Blocks.CHISELED_RED_SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE_STAIRS, Blocks.SMOOTH_RED_SANDSTONE_SLAB,
 			Blocks.CUT_RED_SANDSTONE_SLAB);
+
+	/** Something to climb that shows nothing itself: nets, rope ladders and rungs stand before it as props. */
+	public static final Family CLIMB = new Family("climb", Map.of("twisting_vines_plant", "clear", "twisting_vines", "clear"), Blocks.TWISTING_VINES_PLANT, null, null,
+			null, null, null, null, null, Blocks.TWISTING_VINES);
+	/** Salt drifted deep and loose: one falls softly into it. */
+	public static final Family SOFT_SALT = new Family("soft_salt", Map.of("hay_block_side", "salt_soft", "hay_block_top", "salt_soft"), Blocks.HAY_BLOCK, null, null,
+			null, null, null, null, null);
 
 	/**
 	 * A thin layer on top of a cube, 1 to 7 eighths high: ground that rises gently instead of in

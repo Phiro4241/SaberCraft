@@ -32,5 +32,6 @@ public final class OldQuay implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		com.phiro.sabercraft.planet.area.oldquay.OldTown.build(c);
 	}
 }

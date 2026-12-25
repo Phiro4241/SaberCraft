@@ -161,10 +161,10 @@ final class HarbourBoats {
 		k.board(-p.x, p.y - 0.035, p.z - wide / 2, p.x, p.y, p.z + wide / 2);
 	}
 
-	private static final Lines ROW = new Lines(3.7, 1.4, 0.58, 0.72, 0.24);
+	static final Lines ROW = new Lines(3.7, 1.4, 0.58, 0.72, 0.24);
 
 	/** A small open boat: paint of a colour above, tar below. */
-	private static void rowHull(Kit k, int paint, int trim, @Nullable BoatHole hole) {
+	static void rowHull(Kit k, int paint, int trim, @Nullable BoatHole hole) {
 		k.mat(HarbourTiles.CLINKER_TAR);
 		skin(k, ROW, 0, 0.6, 10, 3, 0, false, hole);
 		k.mat(HarbourTiles.CLINKER, paint);
@@ -247,7 +247,7 @@ final class HarbourBoats {
 	}
 
 	/** An oar from its handle to its blade. */
-	private static void oar(Kit k, double ax, double ay, double az, double bx, double by, double bz) {
+	static void oar(Kit k, double ax, double ay, double az, double bx, double by, double bz) {
 		k.mat(CommonTiles.BOARD_GREY, 0xFFF4E4C8).bar(ax, ay, az, ax + (bx - ax) * 0.76, ay + (by - ay) * 0.76, az + (bz - az) * 0.76, 0.022, 0.026, 5);
 		k.mat(CommonTiles.WOOD_PAINTED, Kit.pickOf(k, 77)).beam(ax + (bx - ax) * 0.74, ay + (by - ay) * 0.74, az + (bz - az) * 0.74, bx, by, bz, 0.13, 0.022);
 	}
