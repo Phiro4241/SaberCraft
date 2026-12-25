@@ -5,7 +5,7 @@ $quest.s5.about = Jeden Abend zählt jemand bis achtundvierzig. | Every evening 
 
 $goal.s5.voice = Eine Stimme, irgendwo im Südwesten hinter dem Salz. | A voice, somewhere in the south-west, beyond the salt.
 $goal.s5.hatch = Da unten zählt jemand. | Somebody is counting down there.
-$goal.s5.hatch.power = Der Maschinenraum hat noch Öl gerochen | The engine room still smelled of oil
+$goal.s5.hatch.power = Der Maschinenraum roch noch nach Öl | The engine room still smelled of oil
 $goal.s5.nine = Hinter dem Maschinenraum drehen sich Spulen. | Behind the engine room, reels are turning.
 $goal.s5.tape = Das siebte Band klemmt. | The seventh tape is stuck.
 $goal.s5.horns = Draußen braucht sie die Hörner. Der Schalter ist am Sicherungsbrett. | She needs the horns outside. The switch is on the fuse board.
