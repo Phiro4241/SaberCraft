@@ -36,15 +36,15 @@ use s3.rope
 look @s3.boat
 wait 20
 shot s3b_rope
-times 3 | use s3.pull ; wait 26
+times 3 | until !tmp.s3.gust 6 ; use s3.pull ; wait 4
 shot s3b_pull
-until spot:s3.hold 1
-wait 10
+until tmp.s3.gust 8
+wait 24
 use s3.pull
 wait 10
 shot s3b_gust
 wait 60
-times 7 | use s3.pull ; wait 24
+times 5 | until !tmp.s3.gust 6 ; use s3.pull ; wait 4
 until spot:s3.hold 20
 wait 10
 shot s3b_last

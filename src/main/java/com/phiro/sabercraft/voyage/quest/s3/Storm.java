@@ -55,8 +55,14 @@ final class Storm {
 					s.fogAt(FOG);
 					s.tideNow();
 					s.fresh(Night.class, Night::new);
+					s.unset("tmp.s3.gust");
 					Actor boat = Memory.figure(s, "s3.boat", "fogboat", EDGE + FIRST, Z, 90.0F, "boat", (int) FIRST);
 					boat.y = FOG;
+					// (His lamp in the fog all round him: else the boat is a dark thing in the dark.)
+					Actor glow = s.cast("s3.glow", "fogglow:FFB45A:3:3", Where.map(EDGE + FIRST, FOG - 0.6, Z, 0.0F));
+					glow.attentive = false;
+					glow.name = "";
+					glow.progress = 0.75F;
 					Actor young = Memory.figure(s, "s3.young", "docker:9", EDGE + FIRST, Z, 90.0F, "", 0);
 					young.name = "who.s3.young";
 					Actor coil = s.cast("s3.coil", "prop:rope_coil:1", Where.map(COIL.x, COIL.y, COIL.z, 30.0F));
@@ -164,6 +170,14 @@ final class Storm {
 		boat.roll = (float) (Math.sin(t * 0.083) * 13.0 * wild);
 		boat.pitch = (float) (Math.cos(t * 0.09) * 8.0 * wild);
 		boat.state = (int) Math.round(at);
+		Actor glow = s.actor("s3.glow");
+
+		if (glow != null) {
+			glow.x = boat.x;
+			glow.y = FOG - 0.5;
+			glow.z = boat.z;
+			glow.progress = night.part == Part.GONE ? 0.3F : 0.7F + 0.12F * (float) Math.sin(t * 0.21);
+		}
 
 		if (night.part != Part.ASHORE) {
 			young.x = boat.x - 0.9;
@@ -220,7 +234,8 @@ final class Storm {
 		night.wind++;
 
 		if (night.wind == CALM - 14) {
-			// One hears it come.
+			// One hears it come. (The flag is for whoever plays it by script.)
+			s.set("tmp.s3.gust");
 			s.sound("voyage.fog_wind", s.pos().add(6.0, 1.0, 0.0), 1.6F, 0.75F);
 		} else if (night.wind == CALM) {
 			night.gusts++;
@@ -234,6 +249,7 @@ final class Storm {
 
 			if (night.wind >= CALM + BLOW) {
 				night.wind = 0;
+				s.unset("tmp.s3.gust");
 			}
 		}
 	}
