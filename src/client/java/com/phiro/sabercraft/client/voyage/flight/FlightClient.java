@@ -180,6 +180,8 @@ public final class FlightClient implements Seat.Holder {
 
 		if (auto) {
 			fly(player, b);
+		} else if (free && b.calls() != null) {
+			draw(player, b.calls().subtract(eye == null ? b.pilot() : eye.at()));
 		}
 
 		age++;
@@ -213,6 +215,14 @@ public final class FlightClient implements Seat.Holder {
 		boolean torpedo = client.options.keyUse.isDown() || auto && battle != null && battle.time % 40 < 2;
 		return new Battle.Input(player.getYRot(), player.getXRot(), (keys.forward() ? 1.0F : 0.0F) - (keys.backward() ? 1.0F : 0.0F), (keys.right() ? 1.0F : 0.0F) - (keys.left() ? 1.0F : 0.0F),
 				keys.sprint() || client.options.keySprint.isDown(), keys.jump(), fire, torpedo, inside(client));
+	}
+
+	/** Something calls the eye: the look goes a part of the way by itself. */
+	private static void draw(LocalPlayer player, Vec3 to) {
+		float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
+		float pitch = (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance()));
+		player.setYRot(player.getYRot() + Mth.clamp(Mth.wrapDegrees(yaw - player.getYRot()) * 0.14F, -9.0F, 9.0F));
+		player.setXRot(player.getXRot() + Mth.clamp((pitch - player.getXRot()) * 0.14F, -6.0F, 6.0F));
 	}
 
 	/** Turns the player's look to where someone who knows the way would look. */

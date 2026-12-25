@@ -50,11 +50,18 @@ public final class Flight implements Feature {
 
 		/**
 		 * When something happens. At the guns: {@code wave.N}, {@code wave.N.done}, {@code ram}, {@code rammed}.
-		 * In the fighter: {@code stage.N}, {@code stage.N.wave.M}, {@code stage.N.done}, {@code ram},
-		 * {@code freighter.hit}, {@code freighter.lost}, {@code convoy.safe}, {@code canyon.in}, {@code canyon.out},
-		 * {@code hunter}, {@code hunter.crash}, {@code core.in}, {@code core.hall}, {@code coupling.N} (N are left),
-		 * {@code core.open}, {@code core.hit}, {@code escape}, {@code out}, {@code shield.gone}. In both:
-		 * {@code kill.first}, {@code hull.low}, {@code lost}, {@code again}, {@code won}.
+		 * In the fighter: {@code stage.N}, {@code stage.N.done}; cave: {@code daylight}; convoy: {@code sprats},
+		 * {@code nets}, {@code net.caught}, {@code net.cut}, {@code bait}, {@code bait.awake}, {@code mines},
+		 * {@code angler}, {@code second}, {@code boat.hit}, {@code boat.lost}, {@code near.gate}, {@code convoy.lost},
+		 * {@code fence}; gate: {@code gate.codes}, {@code lock.N}, {@code gate.open}, {@code harpoon},
+		 * {@code harpoon.cut}, {@code boat.taken}, {@code boat.through}, {@code boats.N} (so many came through);
+		 * wreck: {@code wreck.go}, {@code wreck.in}, {@code gap}, {@code trench}, {@code turbines}, {@code collapse},
+		 * {@code flak}, {@code hunter}, {@code hunter.crash}, {@code mate.hit}, {@code wreck.out}, {@code mate.near},
+		 * {@code mate.sprats}, {@code mate.line}, {@code mate.safe}; relay: {@code relay.go}, {@code quiet},
+		 * {@code relay.in}, {@code shutters}, {@code cleaners}, {@code cleaners.off}, {@code hall}, {@code reed.N} (N
+		 * are left), {@code silence}, {@code song}, {@code trapped}, {@code blade}, {@code blade.done},
+		 * {@code way.out}, {@code out}. In both: {@code kill.first}, {@code hull.low}, {@code shield.gone},
+		 * {@code lost}, {@code again}, {@code won}.
 		 */
 		public Fight on(String event, Runnable what) {
 			this.on.computeIfAbsent(event, k -> new ArrayList<>()).add(what);
@@ -93,9 +100,10 @@ public final class Flight implements Feature {
 	}
 
 	/**
-	 * In the fighter. stages: one string each: {@code "fight tie:4 / tie:3 ram:1"} (waves between the strokes),
-	 * {@code "escort 3 tie:3 left / tie:4"} (so many freighters), {@code "canyon tie:3"} (through the wreck, so many
-	 * hunters), {@code "core 4 tie:2"} (into the station, so many couplings).
+	 * In the small ship. stages: one string each, flown one after the other, each a place to begin again at:
+	 * {@code "cave"} (out through the tunnel of the cove), {@code "convoy 3 [codes]"} (so many boats to the fence),
+	 * {@code "gate 3 [codes]"} (its locks; with codes it opens by itself), {@code "wreck"} (through three hulls at
+	 * speed, and somebody to fetch), {@code "relay"} (into the station and out again).
 	 */
 	public static Fight sortie(VoyageSession s, List<String> stages, Runnable then) {
 		return begin(s, "sortie", "sortie", stages, then);

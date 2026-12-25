@@ -1119,6 +1119,11 @@ final class SortieBattle extends PilotBattle {
 		}
 	}
 
+	@Override
+	@Nullable Vec3 calls() {
+		return this.blade != null && this.phase == 4 && this.phaseTime < 46 ? this.blade.pos() : null;
+	}
+
 	// --- The tunnels -------------------------------------------------------------------------------------------
 
 	@Override
@@ -2095,7 +2100,7 @@ final class SortieBattle extends PilotBattle {
 	/** It stands in the light of the way out, and turns, and is gone. */
 	private void shadow(Ship ship) {
 		ship.timer++;
-		double goal = this.phase == 4 ? this.exit + 22.0 : this.ear.length() + 60.0;
+		double goal = this.phase == 4 ? this.hall1 + 5.0 : this.ear.length() + 60.0;
 		double step = this.phase == 4 ? Math.min(2.4, (ship.along - goal) * 0.06) : -Math.min(5.0, this.phaseTime * 0.07);
 		ship.along -= step;
 		double on = Math.min(ship.along, this.ear.length());
@@ -2415,6 +2420,10 @@ final class SortieBattle extends PilotBattle {
 			this.daylight(b, eye);
 		}
 
+		if (this.blade != null && this.phase >= 4) {
+			this.dawn(b, eye);
+		}
+
 		if (this.song > 0.0F && this.within) {
 			this.rings(b, partial);
 		}
@@ -2606,28 +2615,22 @@ final class SortieBattle extends PilotBattle {
 		b.twoSided(false).layer(Layer.SOLID).worldLight().white();
 	}
 
-	/** It sings back: rings of light that run along the walls. */
+	/** It sings back: light runs along the walls, ring by ring. */
 	private void rings(MeshBuilder b, float partial) {
-		b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.STREAK);
-		int sides = 28;
+		this.ear.sing(b, this.hall0 + 2.0, this.hall1 - 2.0, (this.phaseTime + partial) / 20.0F, this.song);
+	}
 
-		for (int k = 0; k < 5; k++) {
-			double t = ((this.phaseTime + partial) / 150.0 + k / 5.0) % 1.0;
-			double a = this.hall0 + 6.0 + t * (this.hall1 - this.hall0 - 12.0);
-			float r = this.ear.wide(a) - 1.4F;
-			float bright = this.song * (float) Math.sin(t * Math.PI);
+	/** Behind the black one it is bright: the way out. */
+	private void dawn(MeshBuilder b, Eye eye) {
+		Vector3f[] s = eye.sides();
+		Vector3f to = eye.ahead().negate();
+		float k = Math.min(1.0F, (this.phase == 4 ? this.phaseTime : 200) / 24.0F) * (this.within ? 1.0F : 0.0F);
+		b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.DOT);
 
-			for (int i = 0; i < sides; i++) {
-				double p = Math.PI * 2.0 * i / sides;
-				double q = Math.PI * 2.0 * (i + 1) / sides;
-				float wave = 0.6F + 0.4F * (float) Math.sin(p * 5.0 + k + this.phaseTime * 0.06);
-				b.colour(Sparks.shade(k % 2 == 0 ? 0xFFC890 : 0x9CC8FF, bright * wave));
-				Vector3f p0 = this.ear.at(a - 1.6, Math.cos(p) * r, Math.sin(p) * r).toVector3f();
-				Vector3f q0 = this.ear.at(a - 1.6, Math.cos(q) * r, Math.sin(q) * r).toVector3f();
-				Vector3f p1 = this.ear.at(a + 1.6, Math.cos(p) * r, Math.sin(p) * r).toVector3f();
-				Vector3f q1 = this.ear.at(a + 1.6, Math.cos(q) * r, Math.sin(q) * r).toVector3f();
-				b.quad(p0, p1, q1, q0, 0.0F, 0.42F, 1.0F, 0.58F, this.ear.at(a).subtract(new Vec3(p0)).normalize().toVector3f());
-			}
+		for (int i = 0; i < 4; i++) {
+			Vec3 at = this.ear.at(Math.min(this.ear.length(), this.exit + 34.0 + i * 14.0));
+			b.colour(Sparks.shade(i % 2 == 0 ? 0xFFE2B8 : 0xBFD8FF, (0.62F - i * 0.10F) * k));
+			Sparks.board(b, (float) at.x, (float) at.y, (float) at.z, 44.0F + i * 16.0F, 0.0F, s[0], s[1], to);
 		}
 
 		b.twoSided(false).layer(Layer.SOLID).worldLight().white();
@@ -2715,7 +2718,10 @@ final class SortieBattle extends PilotBattle {
 				b.multiply(new Matrix4f().rotate(new Quaternionf().rotationTo(new Vector3f(0.0F, 1.0F, 0.0F), n.toVector3f()))).scale(1.9F, 1.9F, 1.9F);
 				Blockade.reed(b, ship.open, this.dead ? 0.0F : Mth.sin(seconds * 47.0F + ship.number) * (0.35F + 0.65F * ship.open), ship.hit < 3, seconds, ship.number >= 9);
 			}
-			case BLADE -> Stormcraft.blade(b, 1.0F, 2, seconds);
+			case BLADE -> {
+				b.scale(2.1F, 2.1F, 2.1F);
+				Stormcraft.blade(b, 1.0F, 2, seconds);
+			}
 			default -> super.drawShip(b, ship, detail, seconds);
 		}
 	}

@@ -442,6 +442,41 @@ final class Route {
 				| Math.round((colour & 255) * (tint & 255) / 255.0F * k);
 	}
 
+	/** The walls sing: a slow wave of light goes along them from one place to another. */
+	void sing(MeshBuilder b, double from, double to, float seconds, float much) {
+		int first = Math.max(0, this.ring(from));
+		int last = Math.min(this.rings - 2, this.ring(to));
+
+		for (int i = first; i <= last; i++) {
+			Vec3 middle = this.at[i].lerp(this.at[i + 1], 0.5);
+
+			for (int s = 0; s < SIDES; s++) {
+				if (!this.there(i, s)) {
+					continue;
+				}
+
+				float turn = Mth.TWO_PI * s / SIDES;
+				float wave = 0.5F + 0.5F * Mth.sin(i * 0.62F - seconds * 2.6F + 0.8F * Mth.sin(turn * 2.0F + seconds * 0.5F));
+				float k = much * (0.10F + 0.90F * wave * wave * wave) * (0.86F + 0.14F * Mth.sin(i * 5.3F + s * 3.1F + seconds * 3.0F));
+				int colour = Sparks.mix(0xFFB870, 0x78C8F0, 0.5F + 0.5F * Mth.sin(i * 0.21F + turn));
+				Vector3f p = this.corner(i, s, -0.12);
+				Vector3f q = this.corner(i + 1, s, -0.12);
+				Vector3f r = this.corner(i + 1, s + 1, -0.12);
+				Vector3f t = this.corner(i, s + 1, -0.12);
+				Vector3f in = middle.toVector3f().sub(new Vector3f(p).add(r).mul(0.5F)).normalize();
+				b.layer(Layer.LIGHT).fullBright().fit(ShipsTiles.STATION).colour(Sparks.shade(colour, 0.62F * k)).quad(p, q, r, t, 0, 0, 1, 1, in);
+
+				if (i % 2 == 0) {
+					Vector3f x = this.corner(i, s, -0.4);
+					Vector3f y = this.corner(i, s + 1, -0.4);
+					b.layer(Layer.GLOW).fit(ShipsTiles.LAMP).colour(Sparks.shade(Sparks.mix(colour, 0xFFFFFF, 0.4F * k), 0.05F + 0.95F * k)).pipe(0.10F + 0.10F * k, 4, x.x, x.y, x.z, y.x, y.y, y.z);
+				}
+			}
+		}
+
+		b.layer(Layer.SOLID).worldLight().white();
+	}
+
 	/** The walls from one ring to another, everything that does not move. The pen gives no light of its own (no sun in here). */
 	void draw(MeshBuilder b, int from, int to) {
 		b.layer(Layer.SOLID).fullBright();

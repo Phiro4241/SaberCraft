@@ -135,6 +135,11 @@ abstract class Battle {
 
 	abstract void step(Input in);
 
+	/** A moment in which the player's look is gently drawn to something (the hands stay free); most of the time nothing. */
+	@Nullable Vec3 calls() {
+		return null;
+	}
+
 	final void look(float yaw, float pitch) {
 		this.liveYaw = yaw;
 		this.livePitch = pitch;
