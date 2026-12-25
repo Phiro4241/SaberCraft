@@ -40,6 +40,7 @@ import com.phiro.sabercraft.voyage.Where;
  *
  * <pre>
  * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
+ * enter m8.ready done:s1,done:s3       ... with these side quests done
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
@@ -600,6 +601,9 @@ public final class VoyagePlay {
 						progress.flags.add(skill);
 						progress.flags.add("hinted." + skill);
 					}
+				} else if (flag.startsWith("done:")) {
+					// (A side quest that is over.)
+					progress.quests.put(flag.substring(5), "done");
 				} else if (is > 0) {
 					progress.counts.put(flag.substring(0, is), Integer.parseInt(flag.substring(is + 1)));
 				} else if (!flag.isBlank()) {

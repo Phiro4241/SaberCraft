@@ -1,5 +1,5 @@
 # The night on hard, with little done.
-soft
+loose on
 enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
 lang de
 hard
