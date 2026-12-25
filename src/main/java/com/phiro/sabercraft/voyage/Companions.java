@@ -24,7 +24,7 @@ import com.phiro.sabercraft.voyage.fight.Mate;
  * <pre>
  * Companions.follow(s, "kestrel");                                       // comes along, fights too
  * Companions.fights(s, "elin", false);                                   // ... keeps out of it
- * Companions.task(s, "kestrel", Where.of("dusk.panel"), "type", 160, x -> x.set("m9.door"));
+ * Companions.task(s, "kestrel", Where.of("dusk.panel"), "type", 160, () -> s.set("m9.door"));
  * Companions.stay(s, "tamsin", Where.of("dusk.gallery"));                // holds that place
  * Companions.say(s, "kestrel", "m9.k1");                                 // near by aloud, else over the comlink
  * </pre>
