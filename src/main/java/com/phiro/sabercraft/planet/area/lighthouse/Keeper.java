@@ -211,7 +211,7 @@ final class Keeper {
 		c.fill(481, GROUND, 240, 481, GROUND + 1, 241, OsmaraBlocks.DRIFTWOOD);
 		c.fill(479, GROUND, 242, 480, GROUND + 1, 242, OsmaraBlocks.DRIFTWOOD);
 		Building.pent(c, 478, GROUND + 3, 239, 481, 242, Direction.EAST, Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 5302).gable().over(1).pitch(0.5).holes(0.12));
-		c.prop("trough", 475.6, GROUND, 241.8, 180, 0);
+		c.prop("light_trough", 475.6, GROUND, 241.8, 180, 0);
 		c.prop("tarp_heap", 479.9, GROUND, 240.9, 0, 1);
 		c.prop("bucket", 476.9, GROUND, 241.9, 0, 0);
 		c.prop("bones", 479.0, GROUND, 236.6, 40, 1);
@@ -328,7 +328,7 @@ final class Keeper {
 		c.prop("map_wall", 470.4, y + 1.2, 231.5, 180, 0);
 		c.prop("bookcase", 477.4, y, 228.8, 90, 2);
 		c.prop("books_stack", 476.3, y, 229.6, 30, 1);
-		c.prop("telescope", 467.8, y, 227.6, 90, 0);
+		c.prop("oq_telescope", 467.8, y, 227.6, 90, 0);
 		c.prop("guide_rope_2", 470.4, y + 1.0, 231.45, 180, 1);
 		c.prop("clock_wall", 471.7, y + 2.6, 221.5, 0, 1);
 		c.prop("vines_hung", 469.5, y + 4, 224.5, 0, 2);

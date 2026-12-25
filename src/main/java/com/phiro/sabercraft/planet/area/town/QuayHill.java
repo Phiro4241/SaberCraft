@@ -124,7 +124,7 @@ final class QuayHill {
 		c.prop("books_stack", 347.2, y, 311.6, 10.0F, 0);
 		c.prop("chair_wood", 346.4, y, 311.4, -90.0F, 1);
 		c.prop("kettle", 343.8, y, 312.8, 0.0F, 2);
-		c.prop("telescope", 346.9, y, 312.5, -90.0F, 0);
+		c.prop("dock_telescope", 346.9, y, 312.5, -90.0F, 0);
 		DockKit.wall(c, "photos", 347, y + 1.35, 312, Direction.WEST, 5);
 		DockKit.wall(c, "clock_wall", 344, y + 1.5, 309, Direction.SOUTH, 2);
 		c.mark("town.signal", 345.0, y, 311.4, -90);

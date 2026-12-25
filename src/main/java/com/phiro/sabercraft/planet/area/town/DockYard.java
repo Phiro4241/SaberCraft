@@ -122,7 +122,7 @@ final class DockYard {
 		c.prop("chair_wood", 303.2, y + 2.5, 226.6, -100.0F, 1);
 		c.prop("crate_small", 303.9, y + 2.5, 225.8, 30.0F, 0);
 		c.prop("cups", 303.9, y + 2.95, 225.8, 0.0F, 0);
-		c.prop("telescope", 304.1, y + 2.5, 227.8, -80.0F, 1);
+		c.prop("dock_telescope", 304.1, y + 2.5, 227.8, -80.0F, 1);
 		// Boards from the street over the gap.
 		c.fill(301, 85, 225, 301, 85, 227, OsmaraBlocks.QUAY_BLOCK);
 

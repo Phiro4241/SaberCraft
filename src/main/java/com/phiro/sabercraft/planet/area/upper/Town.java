@@ -325,7 +325,7 @@ final class Town {
 		Building.lamp(this.c, "lamp_wall", 233.5, LOW + 2.4, 235.4, -90, 0);
 		Building.lamp(this.c, "lamp_wall", 227.5, LOW + 2.4, 235.4, 90, 0);
 		Building.lamp(this.c, "lamp_wall", 227.5, LOW + 2.4, 241.6, 90, 1);
-		this.c.prop("telescope", 230.5, top + 1, 238.0, -90, 0);
+		this.c.prop("upper_telescope", 230.5, top + 1, 238.0, -90, 0);
 		this.c.prop("salt_plant", 227.4, LOW, 243.6, 0, 2);
 
 		// The leaves of the gate: open they stand along the walls.
@@ -568,7 +568,7 @@ final class Town {
 		// A way out to the south, to the track over the hill.
 		this.c.clear(226, LOOKOUT, 293, 227, LOOKOUT + 2, 296);
 		this.c.fill(226, LOOKOUT - 1, 293, 227, LOOKOUT - 1, 296, PAVING);
-		this.c.prop("telescope", 232.0, LOOKOUT, 288.6, -90, 0);
+		this.c.prop("upper_telescope", 232.0, LOOKOUT, 288.6, -90, 0);
 		this.c.prop("mast_rigging", 225.8, LOOKOUT, 292.4, 40, 1);
 		this.c.prop("bench_wood", 229.6, LOOKOUT, 293.0, 180, 1);
 		this.c.prop("table_low", 228.4, LOOKOUT, 291.6, 10, 1);

@@ -154,7 +154,7 @@ final class Stores {
 		c.prop("rug_long", 327.2, F, 339.4, 20, 1);
 		c.prop("bed_child", 321.6, F, 336.4, 14, 3);
 		c.prop("doll", 321.7, F + 0.44, 336.2, 30, 2);
-		c.prop("telescope", 327.4, F, 336.4, 140, 0);
+		c.prop("oq_telescope", 327.4, F, 336.4, 140, 0);
 		c.prop("handcart", 326.2, F, 338.6, 200, 1);
 		c.prop("clock_stand", 327.6, F, 333.6, 120, 1);
 		c.prop("crane_hook", 324.5, top - 2, 334.5, 0, 12);

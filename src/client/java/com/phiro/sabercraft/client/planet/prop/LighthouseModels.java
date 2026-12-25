@@ -32,7 +32,7 @@ final class LighthouseModels {
 		PropModels.add("shell_chime", Kit.of(LighthouseModels::chime));
 		PropModels.add("boat_shelf", Kit.of(LighthouseModels::boatShelf));
 		PropModels.add("boat_bench", Kit.of(LighthouseModels::boatBench));
-		PropModels.add("trough", Kit.of(LighthouseModels::trough));
+		PropModels.add("light_trough", Kit.of(LighthouseModels::trough));
 		PropModels.add("veg_row", Kit.of(LighthouseModels::vegRow));
 		PropModels.add("cargo_net_4", Kit.of(LighthouseModels::cargoNet));
 		PropModels.add("rope_ladder_2", Kit.of(LighthouseModels::ropeLadder));

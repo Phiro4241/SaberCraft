@@ -101,7 +101,7 @@ final class DockCrane {
 		Building.lamp(c, "stove_small", 304.3, y, 218.3, 90.0F, 1);
 		c.prop("kite", 303.2, y + 1.4, 218.5, 180.0F, 1);
 		c.prop("kite", 304.5, y + 1.6, 212.8, 90.0F, 3);
-		c.prop("telescope", 304.0, y, 215.4, -95.0F, 0);
+		c.prop("dock_telescope", 304.0, y, 215.4, -95.0F, 0);
 		c.prop("table_low", 301.8, y, 216.6, 90.0F, 2);
 		c.prop("books_stack", 301.7, y + 0.42, 216.9, 20.0F, 1);
 		c.prop("shelf_jars", 301.5, y + 1.0, 216.0, -90.0F, 2);

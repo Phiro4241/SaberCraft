@@ -304,7 +304,7 @@ final class TownTunnels {
 		TownKit.against(c, "stove_iron_off", 272, y, 312, E, 0, 1);
 		c.prop("doll", 274.0, y + 0.45, 314.6, 170, 3);
 		Building.light(c, 276, y + 1, 312, 9);
-		c.mark("find.town.5", 273.4, y, 311.4, -30);
+		c.mark("find.town.9", 273.4, y, 311.4, -30);
 		c.prop("toy_boat", 285.4, y, 308.6, 40, 0);
 		Building.light(c, 270, y + 1, 309, 8);
 		Building.light(c, 283, y + 1, 309, 8);

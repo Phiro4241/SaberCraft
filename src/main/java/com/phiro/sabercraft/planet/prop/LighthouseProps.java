@@ -27,7 +27,7 @@ public final class LighthouseProps {
 		PropType.declare("shell_chime");
 		PropType.declare("boat_shelf");
 		PropType.declare("boat_bench", -1.45, 0, -0.35, 1.45, 0.46, 0.35, -1.6, 0.46, -0.5, 1.6, 1.0, -0.3);
-		PropType.declare("trough", -0.65, 0, -0.22, 0.65, 0.45, 0.22);
+		PropType.declare("light_trough", -0.65, 0, -0.22, 0.65, 0.45, 0.22);
 		PropType.declare("veg_row", -1.0, 0, -0.35, 1.0, 0.22, 0.35);
 
 		// The climb: nets, ladders (looks only: something to climb has to be there in blocks), nests, a boat hung on ropes, the hoist's basket.

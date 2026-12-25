@@ -283,7 +283,7 @@ final class Wild {
 		Building.lamp(c, "lantern", 158.4, y + 6, 79.0, 0, 2);
 		c.prop("star_stone", 158.2, y + 10, 79.4, -90, 0);
 		c.prop("chest", 158.8, y + 10, 80.8, -140, 3);
-		c.prop("telescope", 158.9, y + 10, 77.4, 100, 0);
+		c.prop("upper_telescope", 158.9, y + 10, 77.4, 100, 0);
 		c.mark("highlands.tower", 160.9, y, 86.0, 180);
 		c.mark("highlands.leap1", 159.6, y + 10, 79.4, 90);
 		c.mark("find.highlands.3", 159.8, y + 10, 80.2, 60);

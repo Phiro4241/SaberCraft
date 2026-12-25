@@ -43,7 +43,7 @@ public final class OldQuayProps {
 		PropType.declare("oq_towels");
 		PropType.declare("oq_drawer_desk", -0.8, 0, -0.38, 0.8, 0.78, 0.38);
 		PropType.declare("oq_ray");
-		PropType.declare("telescope", -0.3, 0, -0.3, 0.3, 1.4, 0.3);
+		PropType.declare("oq_telescope", -0.3, 0, -0.3, 0.3, 1.4, 0.3);
 
 		for (String id : LIT) {
 			PropType.declare("lit_" + id);

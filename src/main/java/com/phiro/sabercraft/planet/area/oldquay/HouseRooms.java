@@ -425,7 +425,7 @@ final class HouseRooms {
 
 	private void attic() {
 		double y = ATTIC;
-		this.put("telescope", 307.0, y, 359.6, -98, 0);
+		this.put("oq_telescope", 307.0, y, 359.6, -98, 0);
 		this.put("stool", 306.0, y, 360.3, 0, 1);
 		this.put("cushions", 304.6, y, 361.4, 0, 0);
 		this.put("table_low", 304.4, y, 359.4, 90, 2);

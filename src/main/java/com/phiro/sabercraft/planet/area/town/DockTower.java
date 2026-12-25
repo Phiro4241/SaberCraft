@@ -172,7 +172,7 @@ final class DockTower {
 		// Inside: whoever stands here talks the ships in.
 		c.prop("console", 343.4, y, 204.9, 180.0F, 0);
 		c.prop("console", 346.6, y, 204.7, 200.0F, 2);
-		c.prop("ship_wheel", 344.9, y, 203.0, 0.0F, 0);
+		c.prop("dock_wheel", 344.9, y, 203.0, 0.0F, 0);
 		c.prop("engine_telegraph", 346.4, y, 202.6, 0.0F, 0);
 		c.prop("machine_tall", 349.3, y, 198.0, 90.0F, 0);
 		c.prop("machine_tall", 349.3, y, 199.1, 90.0F, 1);
@@ -255,7 +255,7 @@ final class DockTower {
 		c.prop("tide_bell_large", 338.2, 86, 247.4, 180.0F, 1);
 		c.prop("bench_iron", 330.6, 86, 249.0, 0.0F, 0);
 		c.prop("bench_iron", 334.0, 86, 249.1, 0.0F, 2);
-		c.prop("telescope", 345.6, 86, 248.6, -50.0F, 0);
+		c.prop("dock_telescope", 345.6, 86, 248.6, -50.0F, 0);
 		c.prop("fog_horn", 347.2, 86, 249.0, -60.0F, 2);
 		c.prop("planter", 328.2, 86, 249.2, 0.0F, 2);
 		c.prop("flag_pole", 341.0, 86, 249.2, -80.0F, 0);

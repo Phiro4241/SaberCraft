@@ -142,7 +142,7 @@ final class DockWorkshop {
 		c.mark("town.workshop.loft", 310.4, y, 256.4, 180);
 		// The terrace: a deck chair, a glass, washing, a grave of a droid turned into a flower pot.
 		c.prop("chair_arm", 309.2, y, 251.4, 160.0F, 2);
-		c.prop("telescope", 310.2, y, 251.0, -130.0F, 1);
+		c.prop("dock_telescope", 310.2, y, 251.0, -130.0F, 1);
 		c.prop("planter", 314.2, y, 250.6, 180.0F, 1);
 		c.prop("kelp_pot", 315.2, y, 252.2, 0.0F, 0);
 		c.prop("airer", 312.4, y, 251.3, 20.0F, 6);

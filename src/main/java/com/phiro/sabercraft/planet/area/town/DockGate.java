@@ -134,7 +134,7 @@ final class DockGate {
 		c.prop("books_stack", 296.4, y, 243.4, 0.0F, 1);
 		c.prop("lifebuoy", 296.5, y + 0.6, 242.5, 90.0F, 1);
 		wall(c, "picture", 294, y + 1.0, 245, Direction.NORTH, 3);
-		c.prop("telescope", 296.2, y, 239.9, -90.0F, 1);
+		c.prop("dock_telescope", 296.2, y, 239.9, -90.0F, 1);
 		Building.lamp(c, "lamp_oil_hung", 294.5, y + 2, 238.5, 0.0F, 1);
 		Building.light(c, 295, y + 1, 243, 7);
 		c.mark("town.dock.gateroom", 295.4, y, 240.6, 0);

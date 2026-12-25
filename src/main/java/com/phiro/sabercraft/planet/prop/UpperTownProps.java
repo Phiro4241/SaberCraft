@@ -47,7 +47,7 @@ public final class UpperTownProps {
 		PropType.declare("crest_banner");
 		PropType.declare("covered_chair", -0.42, 0, -0.42, 0.42, 1.05, 0.42);
 		PropType.declare("covered_big", -1.1, 0, -0.5, 1.1, 1.2, 0.5);
-		PropType.declare("telescope", -0.3, 0, -0.3, 0.3, 1.5, 0.3);
+		PropType.declare("upper_telescope", -0.3, 0, -0.3, 0.3, 1.5, 0.3);
 		PropType.declare("well_gear", -1.1, 0, -0.15, -0.9, 2.0, 0.15, 0.9, 0, -0.15, 1.1, 2.0, 0.15);
 		PropType.declare("sign_scratch");
 		PropType.declare("glass_panel");

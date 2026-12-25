@@ -34,7 +34,7 @@ public final class Keelhaven implements Area {
 
 	@Override
 	public void build(Canvas c) {
-		DockSide.build(c);
 		TownSide.build(c);
+		DockSide.build(c);
 	}
 }

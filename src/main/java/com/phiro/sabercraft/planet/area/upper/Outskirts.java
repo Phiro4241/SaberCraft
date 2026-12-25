@@ -184,7 +184,7 @@ final class Outskirts {
 		c.prop("chest", 147.6, y + 4, 294.4, -45, 2);
 		Building.lamp(c, "lantern", 148.6, y + 4, 293.4, 0, 1);
 		c.prop("bedroll", 149.6, y + 4, 293.6, 90, 0);
-		c.prop("telescope", 147.4, y + 4, 296.0, 90, 0);
+		c.prop("upper_telescope", 147.4, y + 4, 296.0, 90, 0);
 		c.mark("upper.leap1", 148.8, y + 4, 295.0, 135);
 		c.mark("find.upper.8", 148.4, y + 4, 294.8, 135);
 		c.mark("upper.ruin", 150.9, y, 299.4, 180);

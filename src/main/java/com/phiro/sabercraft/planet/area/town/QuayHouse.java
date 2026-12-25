@@ -83,7 +83,7 @@ final class QuayHouse {
 		against(c, "sink", 326, up, 251, Direction.SOUTH, 0.0, 1);
 		wall(c, "photos", 321, up + 1.4, 253, Direction.EAST, 12);
 		wall(c, "picture", 324, up + 1.2, 257, Direction.NORTH, 5);
-		c.prop("telescope", 326.5, up, 252.4, -80.0F, 0);
+		c.prop("dock_telescope", 326.5, up, 252.4, -80.0F, 0);
 		c.prop("toy_boat", 326.4, up + 0.9, 253.6, 20.0F, 2);
 		c.prop("rug_big", 323.8, up + 0.01, 254.8, 90.0F, 1);
 		Building.lamp(c, "lamp_floor", 323.7, up, 257.4, 0.0F, 1);

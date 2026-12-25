@@ -39,9 +39,9 @@ public final class DockProps {
 		// The ship in the hall.
 		PropType.declare("ship_frame", -3.7, 1.6, -0.12, -3.3, 6.4, 0.12, 3.3, 1.6, -0.12, 3.7, 6.4, 0.12);
 		// A bridge, a lookout.
-		PropType.declare("ship_wheel", -0.35, 0, -0.25, 0.35, 1.3, 0.25);
+		PropType.declare("dock_wheel", -0.35, 0, -0.25, 0.35, 1.3, 0.25);
 		PropType.declare("engine_telegraph", -0.18, 0, -0.18, 0.18, 1.15, 0.18);
-		PropType.declare("telescope", -0.2, 0, -0.2, 0.2, 1.2, 0.2);
+		PropType.declare("dock_telescope", -0.2, 0, -0.2, 0.2, 1.2, 0.2);
 		PropType.declare("harbour_book", -0.35, 0, -0.25, 0.35, 1.05, 0.25);
 		PropType.declare("dock_letters");
 		PropType.declare("gate_gear");

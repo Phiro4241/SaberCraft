@@ -97,7 +97,7 @@ final class QuayFloor {
 				? OsmaraBlocks.HULL_RUST.state() : OsmaraBlocks.HULL_WHITE.state());
 		c.fill(332, y + 3, 253, 336, y + 3, 256, OsmaraBlocks.STEEL.slab());
 		c.clear(335, y, 254, 335, y + 1, 254);
-		c.prop("ship_wheel", 333.6, y, 255.0, -90.0F, 1);
+		c.prop("dock_wheel", 333.6, y, 255.0, -90.0F, 1);
 		c.prop("mast", 341.0, y, 255.0, 90.0F, 2);
 		c.prop("anchor", 343.4, y, 254.6, -90.0F, 0);
 		c.prop("cargo_pallet", 337.2, y, 253.7, 4.0F, 1);
@@ -242,7 +242,7 @@ final class QuayFloor {
 		Building.lamp(c, "lantern", 335.5, y + 0.6, 293.5, 0.0F, 0);
 		c.prop("shelf_books", 334.5, y + 1.0, 293.5, 0.0F, 3);
 		c.prop("photos", 334.5, y + 1.0, 295.5, 180.0F, 17);
-		c.prop("ship_wheel", 335.4, y, 294.6, -90.0F, 2);
+		c.prop("dock_wheel", 335.4, y, 294.6, -90.0F, 2);
 		c.prop("kettle", 334.4, y, 293.6, 0.0F, 1);
 		DockKit.line(c, "span_wire", 336.4, y + 3.4, 292.4, 331.9, 85.4, 292.4);
 		DockKit.line(c, "span_wire", 336.4, y + 3.4, 296.4, 331.9, 85.4, 296.4);

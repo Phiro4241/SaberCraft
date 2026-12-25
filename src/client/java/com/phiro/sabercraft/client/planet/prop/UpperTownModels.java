@@ -28,7 +28,7 @@ final class UpperTownModels {
 		PropModels.add("crest_banner", Kit.of(UpperTownModels::crest));
 		PropModels.add("covered_chair", Kit.of(UpperTownModels::coveredChair));
 		PropModels.add("covered_big", Kit.of(UpperTownModels::coveredBig));
-		PropModels.add("telescope", Kit.of(UpperTownModels::telescope));
+		PropModels.add("upper_telescope", Kit.of(UpperTownModels::telescope));
 		PropModels.add("well_gear", Kit.of(UpperTownModels::wellGear));
 		PropModels.add("sign_scratch", Kit.of(UpperTownModels::scratch));
 		PropModels.add("glass_panel", Kit.of(UpperTownModels::glassPanel));

@@ -174,7 +174,7 @@ final class TownHall {
 		Building.window(c, Window.TALL, X1, C, 210, Direction.EAST, s, 1);
 		Building.window(c, Window.TALL, X1, C, 217, Direction.EAST, s, 1);
 		Building.balcony(c, X1, C, 213, Direction.EAST, 9, 3, OsmaraBlocks.DRIFTWOOD);
-		c.prop("telescope", 233.4, C, 215.6, -90, 0);
+		c.prop("upper_telescope", 233.4, C, 215.6, -90, 0);
 		c.prop("planter", 232.7, C, 209.7, -90, 2);
 		c.prop("chair_wood", 232.8, C, 216.4, -100, 2);
 		Building.lamp(c, "lamp_wall", 232.5, C + 2.2, 211.5, -90, 0);

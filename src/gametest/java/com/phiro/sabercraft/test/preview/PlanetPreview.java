@@ -657,8 +657,6 @@ public final class PlanetPreview {
 			int x = this.x0 + i;
 			int z = this.z0 + k;
 
-			// (Props hang on thin layers too.)
-			if (OsmaraBlocks.anchor(s) || s.is(Blocks.SNOW) && !this.map.props(x, y, z).isEmpty()) {
 			// (Props hang on anchors and on thin layers.)
 			if (OsmaraBlocks.anchor(s) || s.is(Blocks.SNOW)) {
 				int c = this.at(i, y, k);

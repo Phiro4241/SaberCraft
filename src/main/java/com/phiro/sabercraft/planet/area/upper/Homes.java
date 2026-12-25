@@ -79,7 +79,7 @@ final class Homes {
 		b.mark("upper.house1.bed", 0.4, 0, 1.2, 90);
 		// Top: the world as it was. Light from all sides.
 		At t = a.up(8);
-		t.p("table_long", -1.4, 0, 1.2, 90, 2).p("globe_sea", -3.0, 0, -1.6, 0, 0).p("telescope", 0.2, 0, 3.0, 0, 0).p("telescope", -3.2, 0, 2.2, 60, 0).p("desk_papers", -0.6, 0, -2.9, 180, 0).p("stool", -0.6, 0, -1.7, 180, 1);
+		t.p("table_long", -1.4, 0, 1.2, 90, 2).p("globe_sea", -3.0, 0, -1.6, 0, 0).p("upper_telescope", 0.2, 0, 3.0, 0, 0).p("upper_telescope", -3.2, 0, 2.2, 60, 0).p("desk_papers", -0.6, 0, -2.9, 180, 0).p("stool", -0.6, 0, -1.7, 180, 1);
 		t.p("map_wall", 3.1, 1.0, 2.6, 135, 0).p("books_stack", -1.4, 0.77, 0.4, 0, 0).p("shells", -1.3, 0.77, 2.0, 0, 1).p("basket", 2.2, 0, 3.0, 0, 3).l("lantern", -1.4, 0.77, 1.4, 0, 0).l("lamp_oil_hung", 0.0, 4, 0.0, 0, 1);
 		t.p("sign_scratch", -3.9, 0.3, 0.0, -90, 1).mark("find.upper.3", -2.6, 0, -0.4, 90).mark("upper.house1.maps", 0.2, 0, 1.4, 90);
 		c.mark("upper.house1.door", 192.6, y, 211.5, 90);
@@ -297,7 +297,7 @@ final class Homes {
 		u.l("lantern_hung", 3.6, 3, 5.6, 0, 1);
 		At v = new At(c, 227, first, z0 + 1);
 		v.p("bed_wood", 1.4, 0, 1.4, 0, 1).p("wardrobe", 3.4, 0, 0.5, 0, 1).p("desk_papers", 4.0, 0, 8.2, -90, 1).p("chair_arm", 2.8, 0, 8.2, -90, 2).p("bookcase", 0.5, 0, 7.6, -90, 12).p("bookcase", 0.5, 0, 8.9, -90, 13).p("map_wall", 1.6, 1.0, 10.5, 180, 0);
-		v.p("table_side", 2.4, 0, 0.7, 0, 0).l("lamp_table", 2.4, 0.62, 0.7, 0, 2).p("names_ship", 2.6, 1.2, 5.4, 90, 0).p("rug_big", 2.6, 0.01, 5.6, 0, 1).p("telescope", 4.2, 0, 5.4, -90, 0).p("photos", 0.5, 1.3, 2.4, -90, 8).p("shelf_shells", 3.4, 1.3, 10.5, 180, 4);
+		v.p("table_side", 2.4, 0, 0.7, 0, 0).l("lamp_table", 2.4, 0.62, 0.7, 0, 2).p("names_ship", 2.6, 1.2, 5.4, 90, 0).p("rug_big", 2.6, 0.01, 5.6, 0, 1).p("upper_telescope", 4.2, 0, 5.4, -90, 0).p("photos", 0.5, 1.3, 2.4, -90, 8).p("shelf_shells", 3.4, 1.3, 10.5, 180, 4);
 		v.l("lamp_floor", 0.9, 0, 6.2, -90, 0);
 		v.mark("upper.house4.bed", 2.6, 0, 1.8, 90).mark("upper.house4.study", 2.8, 0, 7.2, -90);
 		// The ladder to the hold of the hull: his cargo, his last flag.

@@ -26,9 +26,9 @@ final class DockModels {
 		PropModels.add("slip_cradle", Kit.of(DockModels::cradle));
 		PropModels.add("davit", Kit.of(DockModels::davit));
 		PropModels.add("ship_frame", Kit.of(DockModels::frame));
-		PropModels.add("ship_wheel", Kit.of(DockModels::wheel));
+		PropModels.add("dock_wheel", Kit.of(DockModels::wheel));
 		PropModels.add("engine_telegraph", Kit.of(DockModels::telegraph));
-		PropModels.add("telescope", Kit.of(DockModels::telescope));
+		PropModels.add("dock_telescope", Kit.of(DockModels::telescope));
 		PropModels.add("harbour_book", Kit.of(DockModels::book));
 		PropModels.add("dock_letters", Kit.of(DockModels::letters));
 		PropModels.add("gate_gear", Kit.of(DockModels::gear));

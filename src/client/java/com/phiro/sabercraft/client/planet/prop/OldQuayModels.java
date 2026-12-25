@@ -45,7 +45,7 @@ final class OldQuayModels {
 		PropModels.add("oq_towels", Kit.of(OldQuayModels::towels));
 		PropModels.add("oq_drawer_desk", Kit.of(OldQuayModels::drawerDesk));
 		PropModels.add("oq_ray", Kit.of(OldQuayModels::ray));
-		PropModels.add("telescope", Kit.of(OldQuayModels::telescope));
+		PropModels.add("oq_telescope", Kit.of(OldQuayModels::telescope));
 		PropModels.add("oq_mist", Kit.of(OldQuayModels::mist));
 		PropModels.add("oq_papers", Kit.of(OldQuayModels::papers));
 
