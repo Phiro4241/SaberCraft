@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.fight.Boss;
+import com.phiro.sabercraft.voyage.fight.Fx;
 
 /**
  * Phase 34: the call over the comlink ({@code up.call}, sold by a trader): once a day the ship
@@ -110,14 +111,19 @@ public final class Call implements Feature {
 		int turn = 0;
 
 		for (Actor target : targets(s)) {
-			s.after(1 + turn++ * 4, () -> {
+			int wait = 1 + turn++ * 4;
+			s.after(wait, () -> {
+				s.sound("ship.falcon.laser", ship.pos(), 1.0F, 0.95F + (float) Math.random() * 0.1F);
+				Fx.draw(s, "bolt", ship.pos().add(0.0, -0.6, 0.0), target.pos().add(0.0, 0.4, 0.0), 3.0, 4, 0xFF7A4A);
+			});
+			s.after(wait + 4, () -> {
 				Vec3 at = target.pos();
-				s.sound("ship.falcon.laser", at.add(0.0, 8.0, 0.0), 0.9F, 0.95F + (float) Math.random() * 0.1F);
 				s.effect("blast", at.add(0.0, 0.2, 0.0), 1.6);
-				s.effect("dust", at, 1.4);
+				s.effect("dust", at, 2.2);
+				s.effect("debris", at, 1.0);
 				s.sound("ship.small_blast", at, 0.9F, 1.0F);
 				s.shake(0.35, 8);
-				Fights.hit(s, target, new Brain.Hit(Brain.Kind.BLAST, target.brain instanceof Boss ? 5.0F : 14.0F, ship.pos(), true));
+				Fights.hit(s, target, new Brain.Hit(Brain.Kind.BLAST, target.brain instanceof Boss ? 5.0F : 24.0F, ship.pos(), true));
 			});
 		}
 	}

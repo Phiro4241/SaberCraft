@@ -25,6 +25,8 @@ public final class SheetHud implements HudElement {
 	private static float ember = 1.0F;
 	private static float emberShown = 1.0F;
 	private static float shown;
+	/** How far the low lines make way for the one the game itself writes there (the name of a room, of a thing taken in hand). */
+	private static float raise;
 
 	private SheetHud() {
 	}
@@ -70,6 +72,7 @@ public final class SheetHud implements HudElement {
 			thought = "";
 		}
 
+		raise += ((((com.phiro.sabercraft.mixin.client.HudAccessor) client.gui.hud).sabercraft$overlayMessageTime() > 0 ? 14.0F : 0.0F) - raise) * 0.4F;
 		emberShown += (ember - emberShown) * 0.15F;
 		shown += ((lamp ? 1.0F : 0.0F) - shown) * 0.2F;
 	}
@@ -114,8 +117,7 @@ public final class SheetHud implements HudElement {
 
 		float h = rows.size() * 10.0F;
 		float cx = ink.width / 2.0F;
-		// (Above the line the game itself writes there: the name of a room, of a thing taken in hand.)
-		float y = ink.height - 77.0F - h;
+		float y = ink.height - 64.0F - h - raise;
 		int mid = Ink.tone(0x04141A, 0.74F * in);
 		int none = Ink.tone(0x04141A, 0.0F);
 		ink.sweep(cx - w / 2.0F - 34.0F, y - 5.0F, cx - w / 2.0F, y + h + 4.0F, none, mid);
