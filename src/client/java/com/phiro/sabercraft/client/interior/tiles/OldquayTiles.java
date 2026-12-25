@@ -46,6 +46,8 @@ public final class OldquayTiles {
 	public static final int BARRIER_PAINT = 804;
 	/** folded grey paper with print on it */
 	public static final int PAPER_BOAT = 805;
+	/** a flat shred of fog, soft at all its edges, thicker and thinner (alpha, tint it) */
+	public static final int MIST = 806;
 
 	private OldquayTiles() {
 	}

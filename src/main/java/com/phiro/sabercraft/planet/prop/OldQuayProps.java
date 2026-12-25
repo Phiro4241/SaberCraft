@@ -21,6 +21,8 @@ public final class OldQuayProps {
 		PropType.declare("oq_lamp_off", -0.2, 0, -0.2, 0.2, 3.0, 0.2);
 		PropType.declare("oq_board", -0.75, 0, -0.1, 0.75, 1.9, 0.1);
 		PropType.declare("oq_boom_4");
+		PropType.declare("oq_mist");
+		PropType.declare("oq_papers");
 		PropType.declare("oq_swing", -1.35, 0, -0.1, -1.15, 2.4, 0.1, 1.15, 0, -0.1, 1.35, 2.4, 0.1);
 
 		// The Quay House.

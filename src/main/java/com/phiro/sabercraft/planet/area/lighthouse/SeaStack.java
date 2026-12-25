@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.lighthouse;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 
 /** Phase 34: the sea stack from the causeway to the lamp: puts its parts together. */
@@ -16,6 +17,7 @@ public final class SeaStack {
 		Rests.soften(c, 430, 192, 508, 268);
 		marks(c);
 		zones(c);
+		Building.join(c, 430, 50, 190, 510, 150, 270);
 	}
 
 	private static void zones(Canvas c) {

@@ -428,3 +428,11 @@ def _():
     paste(img, ink.array(), 0, 0, 0.7)
     mul(img, np.where(np.abs(XX - YY) < 1, 0.8, 1.0) * np.where(np.abs(XX - 32) < 1, 0.86, 1.0))
     return img
+
+
+@tile("mist", "a flat shred of fog, soft at all its edges, thicker and thinner (alpha, tint it)")
+def _():
+    img = solid((255, 255, 255))
+    d = np.hypot((XX - 31.5) / 31.5, (YY - 31.5) / 31.5)
+    img[..., 3] = np.clip((1.02 - d) * 1.5, 0, 1) ** 1.4 * np.clip(soft(9160, 4) * 0.9 + soft(9161, 9) * 0.9 - 0.35, 0, 1)
+    return img

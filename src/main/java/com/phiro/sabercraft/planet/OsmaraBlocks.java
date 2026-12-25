@@ -294,6 +294,12 @@ public final class OsmaraBlocks {
 	public static final Cube CHOIR_PILLAR = cube("choir_pillar", 1, true, false);
 	public static final Cube CHOIR_PILLAR_LIT = cube("choir_pillar_lit", 1, true, true);
 
+	// --- Whole -------------------------------------------------------------------------------------
+
+	/** Plaster without a single damaged spot (the first variant alone): houses as they were when they were new. */
+	public static final Cube PLASTER_SAND_WHOLE = cube("plaster_sand_1");
+	public static final Cube PLASTER_BLUE_WHOLE = cube("plaster_blue_1");
+
 	// --- Families ----------------------------------------------------------------------------------
 
 	/** Shelfstone as masonry. */

@@ -46,6 +46,8 @@ final class OldQuayModels {
 		PropModels.add("oq_drawer_desk", Kit.of(OldQuayModels::drawerDesk));
 		PropModels.add("oq_ray", Kit.of(OldQuayModels::ray));
 		PropModels.add("telescope", Kit.of(OldQuayModels::telescope));
+		PropModels.add("oq_mist", Kit.of(OldQuayModels::mist));
+		PropModels.add("oq_papers", Kit.of(OldQuayModels::papers));
 
 		for (String id : OldQuayProps.LIT) {
 			// The lit lamp a hair larger than the dead one, so that it covers it.
@@ -261,7 +263,15 @@ final class OldQuayModels {
 		boolean bent = (k.v & 1) == 1;
 		int paint = k.pick(0, Kit.OCHRE, Kit.OCHRE, Kit.RED);
 		double r = 0.4;
-		k.at(0, r, 0);
+		boolean steep = (k.v & 4) != 0;
+
+		// (Steep: 50 degrees down towards +x, its middle at the origin.)
+		if (steep) {
+			k.at(0, 0, 0, 0, 0, -50);
+		} else {
+			k.at(0, r, 0);
+		}
+
 		k.mat(CommonTiles.PAINT, paint);
 
 		for (int i = 0; i < 4; i++) {
@@ -294,7 +304,10 @@ final class OldQuayModels {
 		}
 
 		k.end();
-		k.mat(CommonTiles.SALT_CRUST).onTop(-1.6, -0.6, 0.2, 0.7, 0.01, 0, 0, 1, 1);
+
+		if (!steep) {
+			k.mat(CommonTiles.SALT_CRUST).onTop(-1.6, -0.6, 0.2, 0.7, 0.01, 0, 0, 1, 1);
+		}
 	}
 
 	/** A swing between two posts: 0 one rope torn, its board hanging; 1 whole. */
@@ -371,10 +384,12 @@ final class OldQuayModels {
 		k.end();
 	}
 
-	/** A board with coat hooks at a child's height, 2.6 wide, a painted picture over each: ten (variant & 1: nine). A few small coats, a cap, a satchel stayed. Variant >> 1: which. */
+	/** A board with coat hooks at a child's height, 2.6 wide, a painted picture over each: ten (variant & 1: nine). A few small coats, a cap, a satchel stayed (variant & 8: all are there). Variant >> 1 & 3: which. */
 	private static void hooks(Kit k) {
 		int n = (k.v & 1) == 1 ? 9 : 10;
-		int which = k.v >> 1;
+		int which = k.v >> 1 & 3;
+		// As it was: something hangs on every hook.
+		boolean full = (k.v & 8) != 0;
 		k.mat(CommonTiles.WOOD_PAINTED, 0xFF9DB8AC).bev(-1.3, 1.16, -0.5, 1.3, 1.44, -0.465, 0.01, Kit.ALL);
 		k.mat(CommonTiles.BOARD_BROWN).box(-1.32, 1.62, -0.5, 1.32, 1.65, -0.27);
 
@@ -387,7 +402,7 @@ final class OldQuayModels {
 			int sign = (i + which * 10) % 16;
 			k.mat(OldquayTiles.HOOK_SIGNS).onSouth(x - 0.065, 1.29, x + 0.065, 1.42, -0.462, (sign % 4) * 0.25, (sign / 4) * 0.25, (sign % 4 + 1) * 0.25, (sign / 4 + 1) * 0.25);
 			k.mat(CommonTiles.IRON).tube(0.009, 4, false, x, 1.25, -0.465, x, 1.2, -0.43, x, 1.19, -0.4, x, 1.23, -0.375);
-			float r = k.r(i + 200);
+			float r = full ? k.r(i + 200) < 0.62F ? 0.1F : 0.2F + 0.19F * k.r(i + 220) : k.r(i + 200);
 
 			if (r < 0.2F) {
 				smallCoat(k, x, which * 10 + i);
@@ -430,12 +445,13 @@ final class OldQuayModels {
 		}
 	}
 
-	/** Boots and shoes in a row under the hooks, 2.4 long: pairs of all sizes, gaps between them. */
+	/** Boots and shoes in a row under the hooks, 2.4 long: pairs of all sizes, gaps between them (variant & 8: none). */
 	private static void boots(Kit k) {
 		k.mat(CommonTiles.BOARD_GREY).box(-1.25, 0.0, -0.49, 1.25, 0.05, -0.2);
 
 		for (int i = 0; i < 9; i++) {
-			if (k.r(i) < 0.45) {
+			// (Variant & 8: all of them are there.)
+			if ((k.v & 8) == 0 && k.r(i) < 0.45) {
 				continue;
 			}
 
@@ -750,6 +766,47 @@ final class OldQuayModels {
 			double x = (i % 2 == 0 ? -1 : 1) * w * 0.5;
 			double z = 1.4 + (i / 2) * 0.62;
 			k.holo(CommonTiles.PAINT, tint, 44).quad(Kit.p(x - w * 0.42, 0.025, z - 0.27), Kit.p(x - w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z - 0.27), 0, 0, 0.4, 0.4);
+		}
+
+		k.both(false).lit();
+	}
+
+	/** Loose sheets on the floor, 1.6 across: lists, or (bit 0) children's drawings. */
+	private static void papers(Kit k) {
+		boolean drawn = (k.v & 1) == 1;
+
+		for (int i = 0; i < 9; i++) {
+			double far = 0.12 + k.r(i + 10) * 0.7;
+			double a = k.r(i + 30) * Math.PI * 2;
+			double u = k.r(i + 50) < 0.5 ? 0 : 0.5;
+			double w = k.r(i + 70) < 0.5 ? 0 : 0.5;
+			k.at(Math.cos(a) * far, 0.008 + i * 0.003, Math.sin(a) * far, k.r(i + 90) * 360, (k.r(i + 110) - 0.5) * 6, 0);
+			k.mat(drawn ? OldquayTiles.KIDS_A + i % 3 : OldquayTiles.PAPER_BOAT).both(true).onTop(-0.13, -0.17, 0.13, 0.17, 0, u, w, u + 0.5, w + 0.5).both(false).end();
+		}
+	}
+
+	/** Fog that has crept onto the stones: flat shreds over one another, 7 x 5 and knee high; with bit 0 it falls over an edge at +z. */
+	private static void mist(Kit k) {
+		boolean falls = (k.v & 1) == 1;
+
+		for (int i = 0; i < 9; i++) {
+			double a = k.r(i * 3 + 1) * Math.PI * 2;
+			double x = (k.r(i * 3 + 2) - 0.5) * 3.4;
+			double z = (k.r(i * 3 + 3) - 0.5) * 2.0;
+			double y = 0.06 + i * 0.085;
+			double w = 2.0 + k.r(i + 60) * 1.3;
+			double ux = Math.cos(a) * w;
+			double uz = Math.sin(a) * w * 0.7;
+			double lift = (k.r(i + 80) - 0.5) * 0.24;
+			k.holo(OldquayTiles.MIST, 0xC4D2DA, 34).both(true).quad(Kit.p(x - ux, y + lift, z - uz), Kit.p(x + uz, y, z - ux), Kit.p(x + ux, y - lift * 0.4, z + uz), Kit.p(x - uz, y, z + ux), 0, 0, 1, 1);
+		}
+
+		for (int i = 0; falls && i < 6; i++) {
+			double x = -2.6 + i * 1.04;
+			double w = 1.1 + k.r(i + 30) * 0.8;
+			double low = -1.6 - k.r(i + 40) * 2.4;
+			double z = 0.62 + k.r(i + 50) * 0.3;
+			k.holo(OldquayTiles.MIST, 0xC4D2DA, 40).both(true).quad(Kit.p(x - w, 0.5, z - 1.1), Kit.p(x - w * 0.8, low, z + 0.4), Kit.p(x + w * 0.8, low, z + 0.4), Kit.p(x + w, 0.5, z - 1.1), 0, 0, 1, 1);
 		}
 
 		k.both(false).lit();

@@ -443,7 +443,7 @@ final class Keeper {
 		c.mark("light.table.seat2", 468.2, ROOM, 230.4, -135);
 		c.mark("light.table", 470.5, ROOM, 230.0, 70);
 		c.mark("light.stove", 473.9, ROOM, 231.0, 0);
-		c.mark("light.bed", 477.2, ROOM, 225.2, 180);
+		c.mark("light.bed", 477.2, ROOM + 0.55, 225.2, 0);
 		c.mark("light.stairs", 469.5, ROOM, 224.5, 180);
 		c.mark("light.shop", 474.5, SHOP, 228.5, -45);
 		c.mark("light.watch", 475.0, WATCH, 226.5, 135);
