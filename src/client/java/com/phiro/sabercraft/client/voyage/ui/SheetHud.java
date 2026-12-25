@@ -107,12 +107,12 @@ public final class SheetHud implements HudElement {
 
 	/** How much room such a line takes. */
 	public static float high(Ink ink, String words) {
-		return ink.split(words, Math.min(320.0F, ink.width * 0.62F), Ink.TEXT).size() * 10.0F + 16.0F;
+		return ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
 	/** A line low in the picture, on a breath of dark glass. */
 	static void thought(Ink ink, String words, float in) {
-		float wide = Math.min(320.0F, ink.width * 0.62F);
+		float wide = Math.min(320.0F, ink.width * 0.74F);
 		List<String> rows = ink.split(words, wide, Ink.TEXT);
 		float w = 0.0F;
 

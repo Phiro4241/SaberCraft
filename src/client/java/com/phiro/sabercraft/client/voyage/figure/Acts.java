@@ -690,6 +690,18 @@ final class Acts {
 				to.add(Stance.BACK_YAW, hand * -10.0F + hand * 22.0F * pull);
 				s.toward(to, go);
 			}
+			case "touch" -> {
+				// Somebody who sees with the hand: it lies flat on what is before them and goes a little to and fro.
+				float go = Motion.step(0.0F, 1.0F, Mth.clamp(m.age / 0.9F, 0.0F, 1.0F));
+				float slide = Moves.plateau(m, 0.5F, 57);
+				Stance to = Moves.TO.get();
+				to.set(s);
+				reach(to, hand, 0.12F + 0.05F * slide, 0.98F + 0.05F * Mth.sin(t * 0.8F), 0.41F).elbow(hand, 0.6F, -0.8F, 0.0F).wrist(hand, 0.0F, 0.85F, 0.35F, -0.2F, -0.3F, 0.9F);
+				to.add(Stance.BACK_PITCH, 9.0F);
+				to.add(Stance.HEAD_YAW, hand * 16.0F);
+				to.add(Stance.HEAD_PITCH, -4.0F);
+				s.toward(to, go);
+			}
 			case "knock" -> {
 				float c = round(m, 3.2F);
 				float k = Motion.bell(0.0F, 0.1F, 0.45F, 0.6F, c);

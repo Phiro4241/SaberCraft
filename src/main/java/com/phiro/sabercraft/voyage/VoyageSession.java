@@ -702,6 +702,23 @@ public final class VoyageSession {
 		this.data.remove(TideHold.class);
 	}
 
+	private record FogHold(double height) {
+	}
+
+	/** The fog stands exactly that high in the world, whatever the hour says (a flood that comes up out of a depth); NaN: no more. */
+	public void fogAt(double height) {
+		if (Double.isNaN(height)) {
+			this.data.remove(FogHold.class);
+		} else {
+			this.data.put(FogHold.class, new FogHold(height));
+		}
+	}
+
+	/** How high the fog stands now in the world. */
+	public double fogHeight() {
+		return this.data.get(FogHold.class) instanceof FogHold hold ? hold.height : tideHeight(this.tide);
+	}
+
 	/** How bad the weather is meant to be now (0..1). */
 	public float weather() {
 		Quest.Stage by = this.ruling(stage -> !Float.isNaN(stage.weather));
@@ -953,6 +970,11 @@ public final class VoyageSession {
 		return this.spot(new Spot(id, at.place(), at.at().add(0.0, 1.1, 0.0)));
 	}
 
+	/** The same exactly there, in whatever place that is (aboard, while the quest goes on outside). */
+	public Spot spot(String id, Where at) {
+		return this.spot(new Spot(id, at.place(), at.at()));
+	}
+
 	public Spot spot(Spot spot) {
 		spot.quest = this.current;
 		this.spots.put(spot.id, spot);
@@ -1039,6 +1061,12 @@ public final class VoyageSession {
 	}
 
 	public void bark(String speaker, String key) {
+		if (speaker.equals("me")) {
+			// (Nobody stands there to hang it over: what one thinks or sees oneself goes low in the picture.)
+			Finds.say(this, key);
+			return;
+		}
+
 		this.line(speaker, key, false, false);
 	}
 
@@ -1500,7 +1528,7 @@ public final class VoyageSession {
 		double pace = !Double.isNaN(this.hourTo) ? this.hourStep : this.film != null || this.ruling(stage -> stage.still) != null ? 0.0 : PACE;
 
 		if (ServerPlayNetworking.canSend(player, PlanetStatePayload.TYPE)) {
-			ServerPlayNetworking.send(player, new PlanetStatePayload(this.progress.hour, pace, tideHeight(this.tide), by != null ? by.weather : this.weather, jump,
+			ServerPlayNetworking.send(player, new PlanetStatePayload(this.progress.hour, pace, (float) this.fogHeight(), by != null ? by.weather : this.weather, jump,
 					this.overlays()));
 		}
 	}

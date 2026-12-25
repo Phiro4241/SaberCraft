@@ -567,7 +567,15 @@ public final class Voyage {
 	/** For the tests: into the chapter without any quest, at a place. */
 	public static VoyageSession enterForTest(ServerPlayer player, VoyageProgress progress) {
 		VoyageStore.save(player.level().getServer(), player.getUUID(), progress);
-		SESSIONS.remove(player.getUUID());
+		VoyageSession before = SESSIONS.remove(player.getUUID());
+
+		if (before != null) {
+			// (A film, a talk or a memory of the test before must not go on.)
+			before.cue("film.end", new CompoundTag());
+			before.cue("talk.end", new CompoundTag());
+			before.cue("echo", new CompoundTag());
+		}
+
 		enter(player, "continue");
 		return SESSIONS.get(player.getUUID());
 	}

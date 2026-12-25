@@ -1,0 +1,113 @@
+# Mission 5: the halls of the old people. (Phase 34)
+
+# --- An echo: a walk with children, long ago.
+$m5.echo1.1 = Nicht so laut. Die hören gut. | Not so loud. They have good ears.
+$m5.echo1.2 = Wer denn? | Who has?
+$m5.echo1.3 = Frag sie. Mit dem Lied. | Ask them. With the song.
+$m5.echo1.4 = Und jetzt? | And now?
+$m5.echo1.5 = Jetzt warten wir, ob jemand antwortet. | Now we wait and see if anyone answers.
+$m5.echo1.6 = Und wenn keiner antwortet? | And if nobody does?
+$m5.echo1.7 = Dann singen wir es eben noch mal. | Then we just sing it again.
+
+$m5.echo2.1 = Du bist schwer. | You're heavy.
+$m5.echo2.2 = Bin ich gar nicht. | I am not.
+$m5.echo2.3 = Wie ein Haus bist du. Wie zwei Häuser. | Heavy as a house. Heavy as two houses.
+$m5.echo2.4 = Dann lass mich doch runter. | Then put me down.
+$m5.echo2.5 = Nee. | Nah.
+
+$m5.echo3.1 = Kommst du immer wieder? | Do you always come back?
+$m5.echo3.2 = Hab ich dich je warten lassen? | Have I ever kept you waiting?
+$m5.echo3.3 = Einmal. | Once.
+$m5.echo3.4 = Wie lange? | How long?
+$m5.echo3.5 = Zwölf Lampen. | Twelve lamps.
+$m5.echo3.6 = Ich komm immer wieder, Großer. Das ist das Einzige, was ich richtig gut kann. | I always come back, big fellow. It's the one thing I'm properly good at.
+
+# --- The stones.
+$m5.stones.look = Fünf Steine. An jedem ein paar Punkte aus Gold: eins, zwei, drei, vier, fünf. | Five stones. On each a few dots of gold: one, two, three, four, five.
+$m5.stones.again = Er wird dunkel. Von vorn. | It goes dark. From the start.
+$m5.stones.near = Einer der Steine zittert ganz leicht. | One of the stones is trembling, ever so slightly.
+$m5.stones.voice = Da unten singt jemand mit. | Somebody down there is singing along.
+$m5.stones.last = Er hört auf. Vor dem letzten Ton. | He stops. Just before the last note.
+$m5.stones.door = ... | ...
+
+# --- The lintel.
+$m5.trap.1 = Stehen bleiben. Ich hör dich. Der Stein über mir hört dich auch. | Stop there. I can hear you. So can the stone above me.
+$m5.trap.2 = Hast du ein Seil dabei? Nein. Ist ja auch egal. | Did you bring a rope? No. Well, never mind.
+$m5.trap.3 = Du gehst jetzt schön langsam rückw ... | Now you're going to walk back, nice and slow, and th ...
+$m5.trap.4 = ... | ...
+$m5.trap.5 = Was machst du da. | What are you doing.
+$m5.trap.6 = Was immer du da machst: Hör nicht auf. | Whatever you're doing: don't stop.
+$m5.hold.1 = Höher! Mein Bein! | Higher! My leg!
+$m5.hold.2 = Gleich ... gleich ... | Nearly ... nearly ...
+$m5.hold.3 = Raus! Ich bin raus! Lass bloß nicht ... | I'm out! I'm out! Whatever you do, don't let g ...
+$m5.hold.4 = Er kippt! Weg damit! | It's tipping! Get it away from us!
+$m5.hold.5 = Nicht loslassen! | Don't let go!
+
+== m5.rusk
+~: Er tastet sich ab wie jemand, der seinen Schlüssel sucht. Arme. Beine. Helm. Alles da. | He pats himself down like a man looking for his keys. Arms. Legs. Helmet. All there.
+rusk: Das Ding wiegt so viel wie ein Haus. | That thing weighs as much as a house.
+* Wie zwei Häuser. | As two houses.
+* Ich weiß nicht, wie ich das gemacht habe. | I don't know how I did that. -> how
+* ... | ...
+rusk: Dann hab ich mich verschätzt. Kommt vor, von unten. | Then I misjudged. Happens, from underneath.
+-> carried
+@how
+rusk: Du hast die Hand gehoben, und er hat es sich anders überlegt. Mehr hab ich nicht gesehen. Ich hatte die Augen zu. | You raised your hand and it changed its mind. That's all I saw. I had my eyes shut.
+@carried
+~: Er setzt sich auf einen Brocken und schraubt eine Flasche auf. Seine Hände brauchen drei Anläufe. | He sits down on a chunk of stone and unscrews a bottle. His hands need three goes at it.
+rusk: Mich hat mal was Großes aus der Tiefe hochgetragen. Und jetzt hält mir einer das Dach. Langsam gehen mir die Ausreden aus. | Something big carried me up from the deep once. And now somebody holds up the roof. I'm running out of excuses.
+* Ausreden wofür? | Excuses for what?
+* Was machst du hier unten? | What are you doing down here? -> diving
+rusk: Dafür, dass ich nicht raufgehe. | For not going back up.
+-> him
+@diving
+rusk: Tauchen. | Diving.
+* Hier ist kein Wasser. | There's no water here.
+* Und? Was gefunden? | And? Found anything? -> found
+rusk: Das sagen die oben auch immer. Darum bin ich unten. | That's what they keep saying up there. That's why I'm down here.
+-> him
+@found
+rusk: Dich. | You.
+@him
+* Bist du allein hier? | Are you alone down here?
+* [got.m5.drawing] (Ihm die Zeichnung zeigen.) | (Show him the drawing.) -> drawing
+-> alone
+@drawing
+~: Er dreht das Blatt richtig herum. Es war richtig herum. | He turns the page the right way up. It was the right way up.
+rusk: Da sitzt er ja. | There he is, then.
+@alone
+rusk: Einer kommt manchmal. Schwarzer Mantel, gute Manieren. Fragt jedes Mal, ob ich was brauche. | One comes by now and then. Black coat, good manners. Asks me every time if I need anything.
+rusk: Letzten Winter lag eine Decke vorm Zelt. | Last winter there was a blanket outside my tent.
+* Du weißt, wer das ist. | You know who that is.
+* Ist er jetzt hier? | Is he here now? -> now
+rusk: Ich weiß, wer die Decke hingelegt hat. | I know who left the blanket.
+-> mother
+@now
+rusk: Seit drei Tagen. Er isst nichts. Ich hab ihm Suppe hingestellt. Gut, das versteh ich. | Three days now. He isn't eating. I left him some soup. All right, I can see why.
+@mother
+rusk: Dazwischen wohnt noch wer. Die Mutter. Groß wie ein Fährhaus, und sie hat Eier. | There's someone else living in between. The Mother. Big as a ferry house, and she's got eggs.
+rusk: Lass sie in die Säulen rennen. Und wenn sie müde ist, geh einen Schritt zurück. Probier's wenigstens. | Let her run into the pillars. And when she's tired, take a step back. At least try it.
+* Ich versprech nichts. | I'm not promising anything. <<set c2.rusk.noword>>
+* Einen Schritt zurück. Gut. | One step back. All right. <<set c2.rusk.word>>
+rusk: Ich seh nach dem Lift. Wenn du rauswillst, willst du schnell raus. <<set c2.rusk.saved; give 0>> | I'll see to the lift. When you want out, you'll want out fast.
+~: Er steht auf, klopft dem Stein, der ihn fast erschlagen hätte, auf die Kante, wie man einem alten Hund auf den Rücken klopft. Dann geht er. | He gets up and pats the edge of the stone that nearly killed him, the way you'd pat an old dog. Then he goes.
+
+# --- The piers.
+$m5.chalk.4 = „Drei Klötze, drei Pfeiler. Schieben. Einer beißt. R.“ | "Three blocks, three piers. Push. One of them bites. R."
+$m5.piers.1 = Schwer genug. Der Pfeiler kommt. | Heavy enough. The pier is rising.
+$m5.piers.2 = Der dritte Klotz liegt oben auf dem Schutt. | The third block is up there on the rubble.
+$m5.piers.side = Von dieser Seite schiebst du ihn nur in den Ring zurück. | From this side you only push it back into its ring.
+$m5.piers.lost = Der Klotz ist abgestürzt. Oben im Staub liegt er wieder da, als wäre nichts gewesen. | The block went over the edge. And there it lies again in the dust, as if nothing had happened.
+$m5.piers.pull = Der zweite Klotz steht neben seinem Ring. Zieh ihn hinein. | The second block stands beside its ring. Pull it in.
+$m5.piers.3 = Das war nicht der Klotz. | That wasn't the block.
+
+# --- Light.
+$m5.light.head = Das Licht ging genau durch deinen Kopf. | The light went straight through your head.
+$m5.light.hint = Der Strahl ist in Kopfhöhe. {sneak}: ducken | The beam is at head height. {sneak}: duck
+$m5.light.stuck = Der letzte Spiegel klemmt. Von Hand geht da nichts. | The last mirror is stuck. No moving it by hand.
+
+# --- The mother.
+$m5.mother.eggs = Hinter ihr, in der Mulde: siebzehn Lichter. Sie atmen. | Behind her, in the hollow: seventeen lights. They're breathing.
+$m5.mother.hint = {use} halten: die Klinge senken. Oder schlag zu. | Hold {use}: lower the blade. Or strike.
+$m5.mother.spared = Sie sieht dich an, bis du klein genug bist. Dann dreht sie sich um. | She looks at you until you are small enough. Then she turns away.
+$m5.mother.killed = Sie legt sich um die Mulde. Als wäre noch Zeit, sie zu wärmen. | She curls around the hollow. As if there were still time to keep it warm.

@@ -44,7 +44,9 @@ import com.phiro.sabercraft.voyage.Where;
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
+ * heard [seconds]                      waits until somebody speaks to the player
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * step cageB 652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
@@ -196,6 +198,7 @@ public final class VoyagePlay {
 			}
 			case "look" -> this.look(words);
 			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
+			case "step" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
@@ -232,6 +235,7 @@ public final class VoyagePlay {
 			case "next" -> this.say(-1);
 			case "through" -> this.through(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
+			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
@@ -800,6 +804,22 @@ public final class VoyagePlay {
 		client.player.setXRot((float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
 	}
 
+	/** Waits until that figure's height is between the two (a lift, say), then walks straight to x z. */
+	private void step(String actor, double x, double z, double low, double high) {
+		for (int i = 0; i < 1200; i++) {
+			double y = this.compute(s -> s.actor(actor) == null ? Double.NaN : s.actor(actor).y);
+
+			if (y >= low && y <= high) {
+				this.go(Where.map(x, y, z, 0.0F), 6.0);
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError(actor + " never came to " + low + ".." + high);
+	}
+
 	private void go(Where to, double seconds) {
 		Vec3 goal = this.compute(s -> s.world(to.at()));
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
@@ -874,6 +894,19 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("the conversation stands still");
+	}
+
+	/** Waits until somebody speaks to the player. */
+	private void heard(int most) {
+		for (int i = 0; i < most; i++) {
+			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError("nobody says anything");
 	}
 
 	private void through(String[] words) {

@@ -23,7 +23,8 @@ final class HouseRooms {
 	static {
 		int n = 0;
 		double[] west = {353.75, 355.1, 360.1, 361.45, 362.8, 364.15, 365.5};
-		double[] east = {353.65, 354.95, 356.25, 357.55, 362.45, 363.75, 365.05, 366.35};
+		// (The last two were pushed together, every evening.)
+		double[] east = {353.65, 354.95, 356.25, 357.55, 362.45, 363.75, 365.42, 366.35};
 
 		for (double z : west) {
 			BEDS[n++] = new double[] {299.82, z, -90};
@@ -101,6 +102,24 @@ final class HouseRooms {
 		Changes.hide(this.c, 308, GROUND, 362, 308, GROUND + 3, 365, 9);
 		this.c.prop("oq_stove", 308.5, GROUND, 363.9, 90, 0);
 		light(this.c, 306.8, GROUND + 0.5, 363.9, 13);
+	}
+
+	/** Inside {@code house.candle}: somebody has been here and has lit the lamps: by the stove, on the landing, beside the music box, on the stairs. */
+	void candle() {
+		for (Lamp l : this.lamps) {
+			boolean stove = l.id.equals("lamp_table") && l.y < FIRST;
+			boolean landing = l.id.equals("lamp_oil_hung") && l.x < 298 && l.y > FIRST && l.y < SECOND;
+			boolean box = l.id.equals("lantern") && l.x > 298 && l.y > FIRST && l.y < SECOND;
+
+			if (stove || landing || box) {
+				this.c.prop("lit_" + l.id, l.x, l.y, l.z, l.yaw, l.variant);
+				light(this.c, l.x, l.y + 0.4, l.z, landing ? 13 : 11);
+			}
+		}
+
+		// And one that somebody has set down on the lowest step of the upper flight.
+		Building.lamp(this.c, "lantern", 289.45, FIRST + 1, 360.3, 25);
+		light(this.c, 289.5, FIRST + 2, 361.5, 13);
 	}
 
 	/** A light in the cell, or in the nearest free one round it. */

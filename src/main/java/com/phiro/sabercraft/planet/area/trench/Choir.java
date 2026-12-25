@@ -683,6 +683,11 @@ public final class Choir {
 				Rock.glow(c, x(i * 51.4, 36), HIGH + 3, z(i * 51.4, 36), 8);
 			}
 		});
+		// A lamp on the floor before the drum, for somebody who has been waiting there.
+		c.overlay("choir.lamp", () -> {
+			com.phiro.sabercraft.planet.Building.lamp(c, "lantern", 691.8, Y, 379.3, 20);
+			Rock.glow(c, 690.5, Y + 2, 379.5, 13);
+		});
 		c.overlay("choir.light", () -> {
 			// The first water, in the channel round the ring and between the seats.
 			for (int x = 660; x <= 721; x++) {

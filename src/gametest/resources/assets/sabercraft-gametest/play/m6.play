@@ -1,0 +1,69 @@
+# The sixth mission, whole: Hale and Tamsin aboard, the lamp lit, a word that is kind.
+enter m6.supper c2.hale.saved,ch1.opt.prisoner,skill.echo,skill.pull,skill.push,met.sefa,c2.glove.back
+wait 60; shot m6_table
+tp falcon:couch.0 1.6 0 0.4; wait 5
+talk mira; through 1
+use m6.sit; wait 60
+through 2 1 2 1 2; wait 20
+expect at:m6.air
+at 286.4 84 321 0 5; wait 60
+talk sefa; through 2 1 1; wait 10
+expect at:m6.quay
+# a break on the way
+quit; wait 20; again; wait 40
+expect at:m6.quay
+at 282.6 84 334 90 10; wait 10; use m6.look.feast; wait 20
+at 293.8 85 355 0 5; wait 30
+expect at:m6.house; shot m6_hall
+tp house.hooks; wait 5; use m6.thing.hooks; wait 20
+at 303.4 85 357.9 180 12; wait 5; use m6.thing.table; wait 40
+at 303.6 85 361.4 -40 12; wait 5; use m6.thing.cup; wait 40
+tp house.dorm.window; wait 5; use m6.thing.beds; wait 80
+expect at:m6.box
+tp house.musicbox; wait 20; use m6.box; wait 40; use m6.box; wait 30; ui solve
+until at:m6.seek 30
+wait 20; watch 40; wait 40
+at 291 85 354.6 90 20; wait 5
+use m6.hide.stairs
+until tmp.seek>=3 40
+wait 20; use m6.whistle
+until at:m6.night 40
+wait 20; watch 90; wait 20
+expect at:m6.frame
+expect c2.whistled
+# lost on the way: the same stage again
+die; wait 40
+expect at:m6.frame
+at 295.9 90 357.6 -90 5
+until at:m6.stairs 60
+heard; through 2
+at 290.4 90 361.2 115 -5
+heard; through 2 2
+heard; through 1 1
+heard; through 1
+heard; through 1 1
+heard; through 1
+heard; through 1 1
+until at:m6.leap 20
+expect c2.ilyra.forgive
+quit; wait 20; again; wait 60
+expect at:m6.leap
+at 293.2 98 364.5 -90 -38; wait 100
+key space 3; wait 6; key space 3; wait 60
+expect skill.leap
+until at:m6.roofs 10
+at 308.6 99.5 366.4 0 0; look -120 30; wait 10
+key space 3; wait 6; key space 3; wait 60
+at 338 84.2 361.5 -90 5; wait 20
+expect at:m6.lamp
+at 354 84 361.5 -90 0; wait 200
+talk wenna; heard; through 1 1; wait 10
+use m6.light; wait 60; watch 20; heard; shot m6_lamp
+through 3
+until at:m6.home 20
+expect c2.lamp.lit
+at 286.6 84 322.4 0 10; wait 40
+talk sefa; through 2 2
+tp falcon:bunk; wait 10; use m6.bed
+until done:m6 20
+expect skill.leap
