@@ -30,7 +30,7 @@ public final class Morning {
 	/** Where one sets off: the head of the old slip. */
 	private static final Where HEAD = Where.map(312.0, 86.0, 279.5, -90.0F);
 	/** The test lap below the town (map x, z), driven twice. */
-	private static final double[][] LAP = {{364, 296}, {386, 314}, {408, 312}, {405, 290}, {412, 266}, {418, 243}, {413, 213}, {398, 198}, {380, 197}, {372, 224}, {359, 247}, {356, 268}};
+	private static final double[][] LAP = {{364, 296}, {386, 314}, {408, 312}, {405, 290}, {412, 266}, {416, 246}, {407, 233}, {406, 214}, {398, 198}, {380, 197}, {372, 224}, {359, 247}, {356, 268}};
 	/** So many ticks are Juna's own time. */
 	private static final int BEST = 800;
 
@@ -238,44 +238,47 @@ public final class Morning {
 				s.hint("m2.hint.boost");
 			}
 			case 5 -> s.radio("juna", "m2.test.4");
-			case 8 -> {
+			case 9 -> {
 				s.radio("juna", "m2.test.3");
 				s.hint("m2.hint.hop");
 			}
-			case 15 -> herd(s);
-			case 17 -> s.radio("juna", "m2.test.5");
-			case 19 -> s.radio("juna", "m2.test.6");
-			case 23 -> s.radio("juna", "m2.test.7");
+			case 16 -> herd(s);
+			case 18 -> s.radio("juna", "m2.test.5");
+			case 20 -> s.radio("juna", "m2.test.6");
+			case 25 -> s.radio("juna", "m2.test.7");
 			default -> {
 			}
 		}
 	}
 
-	/** Five great animals fall in beside the player and run along for a while. */
+	/** Five great animals come up from the low ground on the right and run along for a while. */
 	private static void herd(VoyageSession s) {
-		double[][] way = {{392, 292}, {397, 268}, {402, 245}, {398, 222}, {384, 206}, {366, 192}, {356, 170}};
+		double[][] way = {{419, 292}, {421, 268}, {424, 250}, {421, 234}, {413, 220}, {407, 206}, {390, 197}, {372, 212}, {362, 236}};
 
 		for (int i = 0; i < 5; i++) {
-			double back = i * 4.2;
-			double side = (i % 2 == 0 ? 0.0 : -4.6) - (i == 4 ? 3.0 : 0.0);
+			double back = i * 4.4;
+			double side = (i % 2) * 3.4 + (i == 4 ? 1.6 : 0.0);
 			Track track = null;
 
-			for (double[] point : way) {
-				double x = point[0] + side;
-				double z = point[1] + back;
-				double y = OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0;
-				track = track == null ? Track.from(x, y, z) : track.to(24 + i % 3, x, y, z);
+			for (int k = 0; k + 1 < way.length; k++) {
+				// (Every few steps the ground is asked again: they run on it, not through it.)
+				for (int part = 0; part < 4; part++) {
+					double x = Mth.lerp(part / 4.0, way[k][0], way[k + 1][0]) + side;
+					double z = Mth.lerp(part / 4.0, way[k][1], way[k + 1][1]) + (k < 6 ? back : 0.0);
+					double y = OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0;
+					double far = Math.hypot(way[k + 1][0] - way[k][0], way[k + 1][1] - way[k][1]) / 4.0;
+					track = track == null ? Track.from(x, y, z) : track.to(Math.max(2, (int) Math.round(far / 1.12)), x, y, z);
+				}
 			}
 
 			String key = "m2.herd." + i;
-			Vec3 from = track.at(0.0F);
-			Actor one = s.cast(key, "strider:" + (i * 7 + 3), new Where(Where.PLANET, from, 180.0F));
+			Actor one = s.cast(key, "strider:" + (i * 7 + 3), new Where(Where.PLANET, track.at(0.0F), 180.0F));
 			one.attentive = false;
 			one.scale = i == 2 ? 0.62F : 0.95F + 0.05F * i;
 			one.ride(track, () -> s.dismiss(key));
 		}
 
-		s.sound("voyage.strider_call", new Vec3(394.0, 62.0, 284.0), 2.0F, 1.0F);
+		s.sound("voyage.strider_call", new Vec3(419.0, 60.0, 286.0), 2.0F, 1.0F);
 	}
 
 	private static void ridden(VoyageSession s, Race.Result result) {
@@ -312,7 +315,7 @@ public final class Morning {
 				.show(4, s -> s.sound("voyage.salt_crunch", new Vec3(305.6, 86.4, 265.8), 0.7F, 0.9F))
 				.show(50, s -> s.sound("voyage.salt_crunch", new Vec3(305.6, 86.4, 265.8), 0.7F, 1.0F))
 				// Shutters, roofs, the tower, birds.
-				.shot(110, Point.at(292.0, 103.0, 286.0), Point.at(268.0, 104.0, 252.0), Point.at(295.0, 104.0, 280.0), Point.at(266.0, 107.0, 250.0))
+				.shot(110, Point.at(294.0, 104.0, 281.6), Point.at(267.0, 105.0, 251.0), Point.at(296.2, 104.8, 277.6), Point.at(266.0, 107.0, 250.0))
 				.free().without()
 				.at(0, s -> {
 					s.dismiss("m2.sweeper");

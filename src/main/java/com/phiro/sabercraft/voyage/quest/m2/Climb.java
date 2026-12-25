@@ -231,6 +231,19 @@ public final class Climb {
 
 	/** Gusts at the three bare corners: one hears them come, and whoever ducks stays where they are. */
 	private static void wind(VoyageSession s) {
+		if (s.restored() && !s.has("tmp.fell")) {
+			s.set("tmp.fell");
+
+			if (s.add("help.m2.climb", 1) == 2) {
+				s.after(70, () -> s.radio("dax", "m2.climb.calm"));
+			}
+		}
+
+		// (After two falls it has blown itself out.)
+		if (s.count("help.m2.climb") >= 2) {
+			return;
+		}
+
 		for (int i = 1; i <= 3; i++) {
 			Where corner = Where.of("light.wind." + i);
 
@@ -239,7 +252,11 @@ public final class Climb {
 			}
 
 			s.sound("voyage.wind_high", s.pos(), 1.4F, 1.1F);
-			s.hint("m2.hint.wind");
+
+			if (s.add("tmp.gusts", 1) < 3) {
+				s.hint("m2.hint.wind");
+			}
+
 			double a = Math.toRadians(corner.yaw());
 			Vec3 way = new Vec3(-Math.sin(a), 0.0, Math.cos(a));
 

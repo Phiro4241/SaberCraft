@@ -1764,6 +1764,262 @@ for kind_, base_, tract_ in (("low", 105, .95), ("mid", 165, 1.05), ("high", 245
                                                    subtitle=False, quality=2, wide=False)
 
 
+# --- Fights between ships ---------------------------------------------------------------------------------
+
+def bolt(s, top, bottom, rng, bend=.05, harm=9, tilt=.8, grit=.5, air_=.35, band=(900, 9000)):
+    """A shot of our own make: a torn tone that drops, with a crack of air in front."""
+    t = axis(s)
+    f = bottom + (top - bottom) * np.exp(-t / bend)
+    phase = turn(f * (1 + .03 * slow_noise(len(t), 60, rng)))
+    x = sum(np.sin(2 * np.pi * k * phase + k * k * .7) * k ** -tilt * (k * f < RATE * .4) for k in range(1, harm + 1))
+    x *= np.exp(-t / (s * .24)) * np.minimum(1, t / .0015)
+    x += hiss(s, *band, rng, -2) * np.exp(-t / .018) * air_ * 3
+    return saturate(x * .5, grit)
+
+
+@sound("flight_turret", .62, 3, range_=48)
+def flight_turret(rng, i):
+    """Four heavy barrels in a frame that takes the kick: two and two."""
+    x = np.zeros(int(.75 * RATE))
+    put(x, .0, bolt(.5, 1500, (150, 142, 160)[i], rng, .055, 12, .75, .7), .8)
+    put(x, .045, bolt(.5, 1250, (120, 128, 114)[i], rng, .06, 12, .75, .7), .7)
+    put(x, .0, thump(.6, 62, rng, .8, .09, .5, (80, 1200)), .9)
+    put(x, .11, take("clank", (47, 49, 46)[i], .5, None, i), .16)
+    return hall(x, "room", .18, .4)
+
+
+@sound("flight_xwing_gun", .5, 3, range_=48)
+def flight_xwing_gun(rng, i):
+    x = np.zeros(int(.6 * RATE))
+    put(x, 0, bolt(.42, (2300, 2150, 2450)[i], 260, rng, .045, 9, .9, .45), .8)
+    put(x, .03, bolt(.36, 1800, 210, rng, .05, 7, .9, .45, .2), .45)
+    put(x, 0, thump(.3, 95, rng, .6, .04, .3), .45)
+    return x
+
+
+@sound("flight_tie_gun", .5, 3, range_=128)
+def flight_tie_gun(rng, i):
+    """Theirs: hollow, a little out of tune with itself."""
+    x = np.zeros(int(.7 * RATE))
+    put(x, 0, bolt(.5, (1350, 1240, 1420)[i], 330, rng, .09, 6, .55, .6, .25, (1500, 6000)), .7)
+    put(x, .006, bolt(.5, (1430, 1330, 1500)[i], 352, rng, .085, 5, .6, .6, .1), .55)
+    return hall(x, "plaza", .22, .5)
+
+
+@sound("flight_hit", .3, 2, range_=16)
+def flight_hit(rng, i):
+    """It struck: a dry spark, more felt than heard."""
+    x = np.zeros(int(.35 * RATE))
+    put(x, 0, hiss(.06, 1800, 9000, rng) * np.exp(-axis(.06) / .008), .7)
+    put(x, .002, take("tick", (62, 65)[i], .7, None, i), .5)
+    put(x, .0, thump(.2, 150, rng, .3, .025, .3), .4)
+    return x
+
+
+@sound("flight_kill", .4, range_=16)
+def flight_kill(rng, i):
+    x = np.zeros(int(.9 * RATE))
+    put(x, 0, thump(.4, 85, rng, .6, .06, .5), .7)
+    put(x, .0, hiss(.12, 1200, 8000, rng) * np.exp(-axis(.12) / .02), .5)
+
+    for k, midi in enumerate((57, 64)):
+        put(x, .05 + .085 * k, take("mallet", midi, .6, None, k) if "mallet" in STRUCK else take("tick", midi, .7, None, k), .5)
+
+    return hall(x, "room", .2, .4)
+
+
+@sound("flight_hot", .5, range_=16)
+def flight_hot(rng, i):
+    """The barrels have had enough: steam, and a tone that sinks."""
+    s = 1.7
+    t = axis(s)
+    steam_ = hiss(s, 1200, 9000, rng, -2) * np.exp(-t / .5) * np.minimum(1, t / .03) * np.clip(1 + .3 * slow_noise(len(t), 25, rng), 0, 2)
+    f = curve(t, [(0, 660), (.25, 620), (.9, 330), (s, 280)])
+    tone = (sine(f) + .4 * sine(2.01 * f)) * edges(len(t), .01, .8) * (1 + .5 * np.sign(np.sin(2 * np.pi * 11 * t))) * .35
+    return steam_ * .5 + tone + thump(s, 70, rng, .4, .08, .6) * .5
+
+
+@sound("flight_blast", .8, 3, range_=256)
+def flight_blast(rng, i):
+    """A ship that was one a moment ago."""
+    s = 3.4
+    t = axis(s)
+    x = thump(s, (44, 50, 40)[i], rng, 1.4, .3, 1.0, (60, 2600)) * 1.1
+    x += hiss(s, 60, 5000, rng, -4) * (np.exp(-t / .35) + .35 * np.exp(-((t - .28) / .16) ** 2)) * np.minimum(1, t / .004) * .8
+    x += hiss(s, 1000, 9000, rng, -2) * np.exp(-t / .05) * .6
+
+    for at in rng.beta(1.2, 3, 16) * 2.4 + .12:
+        put(x, at, take("clank", rng.uniform(46, 74), .6, None, int(at * 20)), .28 * np.exp(-at / 1.2))
+
+    x += hiss(s, 300, 3500, rng, -3) * fall(t, .9, .2) * np.clip(slow_noise(len(t), 28, rng) - .4, 0, 3) * .25
+    return hall(saturate(x, .7), "plaza", .35, .9)
+
+
+@sound("flight_hull", .75, 3, range_=32)
+def flight_hull(rng, i):
+    """The ship is struck, and one sits in it."""
+    s = 1.8
+    t = axis(s)
+    x = thump(s, (52, 47, 58)[i], rng, 1.1, .16, .8, (60, 1800))
+    x += metal(s, (118, 104, 131)[i], rng, 34, 14, .42) * .55
+    x += hiss(s, 700, 7000, rng, -2) * np.exp(-t / .03) * .5
+    put(x, .16, creak(rng, .8, (150, 135, 165)[i]), .22)
+
+    for at in rng.uniform(.15, 1.1, 5):
+        put(x, at, take("tick", rng.uniform(50, 66), .5, None, int(at * 9)), .14)
+
+    return hall(saturate(x, .6), "room", .25, .5)
+
+
+@sound("flight_shield", .55, 2, range_=32)
+def flight_shield(rng, i):
+    s = 1.1
+    t = axis(s)
+    ring = sum(np.sin(2 * np.pi * f * t * (1 - .03 * t) + k) * np.exp(-t / (.32 / (1 + k * .4))) for k, f in enumerate((196, 293, 441, 662, 881)))
+    crackle = hiss(s, 2200, 10000, rng) * np.clip(slow_noise(len(t), 60, rng) - .5, 0, 3) * np.exp(-t / .22)
+    return hall(ring * .22 * (1, 1.05)[i] + crackle * .35 + thump(s, 88, rng, .5, .07, .4) * .8, "room", .2, .4)
+
+
+@sound("flight_alarm", .42, range_=24)
+def flight_alarm(rng, i):
+    """An old ship's own alarm: a horn that has been meaning to be replaced."""
+    s = 1.25
+    t = axis(s)
+    f = np.where(t % .5 < .25, 466.0, 370.0) * (1 + .004 * np.sin(2 * np.pi * 31 * t))
+    x = np.tanh(2.2 * sine(f)) + .4 * sine(2 * f) + .2 * sine(3.01 * f)
+    gate = np.where((t % .25) < .21, 1.0, .15) * edges(len(t), .01, .12)
+    return hall(shape(x * np.convolve(gate, np.ones(200) / 200, "same"), chain(bell(900, 7), high(260), low(3800, 1))), "room", .22, .4)
+
+
+@sound("flight_boost", .34, range_=32)
+def flight_boost(rng, i):
+    s = 1.8
+    t = axis(s)
+    up = curve(t, [(0, 70), (.3, 190), (.9, 170), (s, 120)])
+    x = sum(np.sin(2 * np.pi * k * turn(up) + k * k) * k ** -.7 for k in range(1, 22)) * .25
+    jet = moving(hiss(s, 150, 9000, rng, -3), lambda a, f: 1 / (1 + (f / (500 + 7000 * np.exp(-np.clip(a - .12, 0, 9) / .6) * np.clip(a / .12, 0, 1))) ** 3))
+    return saturate((x + jet * 1.1) * arch(t, s, .14, .8), .5)
+
+
+@sound("flight_roll", .42, 2, range_=24)
+def flight_roll(rng, i):
+    """The world goes round once: air, and what is not tied down."""
+    s = 1.1
+    t = axis(s)
+    sweep = moving(hiss(s, 120, 7000, rng, -3), lambda a, f: 1 / (1 + ((f - (400 + 2600 * np.sin(np.pi * np.clip(a / s, 0, 1)) ** 2)) / 700) ** 2))
+    x = sweep * arch(t, s, .45, .7) * 1.4
+
+    for at in (.3, .52, .74):
+        put(x, at + rng.uniform(-.03, .03), take("clank", rng.uniform(58, 70), .35, None, int(at * 10) + i), .1)
+
+    return x
+
+
+@sound("flight_crash", .8, range_=64)
+def flight_crash(rng, i):
+    s = 3.0
+    t = axis(s)
+    x = thump(s, 42, rng, 1.6, .3, 1.0, (60, 3000)) + metal(s, 96, rng, 46, 18, .7) * .7
+    x += hiss(s, 500, 8000, rng, -2) * (np.exp(-t / .06) + .4 * fall(t, .7, .1) * np.clip(slow_noise(len(t), 24, rng), 0, 2)) * .5
+
+    for at in (.1, .22, .4, .61, .95, 1.4):
+        put(x, at + rng.uniform(0, .05), take("clank", rng.uniform(44, 70), .8, None, int(at * 10)), .5)
+
+    return hall(saturate(x, .7), "plaza", .3, .7)
+
+
+@sound("flight_scrape", .5, 2, range_=24)
+def flight_scrape(rng, i):
+    s = .8
+    t = axis(s)
+    x = creak(rng, s, (320, 260)[i], 5000) * .8 + metal(s, (210, 180)[i], rng, 26, 14, .3) * .35
+    return saturate((x + hiss(s, 1200, 9000, rng, -2) * np.clip(1 + slow_noise(len(t), 45, rng), 0, 2.5) * .22) * arch(t, s, .25, .6), .5)
+
+
+@sound("flight_lock", .3, range_=16)
+def flight_lock(rng, i):
+    x = np.zeros(int(.5 * RATE))
+
+    for k, at in enumerate((0, .09, .18)):
+        t = axis(.07 if k < 2 else .2)
+        put(x, at, (sine(np.full(len(t), 1174.0)) + .3 * sine(np.full(len(t), 2349.0))) * edges(len(t), .003, .03 if k < 2 else .12), .5)
+
+    return x
+
+
+@sound("flight_torpedo", .46, range_=64)
+def flight_torpedo(rng, i):
+    s = 2.2
+    t = axis(s)
+    f = curve(t, [(0, 120), (.12, 520), (.6, 380), (s, 150)])
+    x = sum(np.sin(2 * np.pi * k * turn(f * (1 + .01 * slow_noise(len(t), 40, rng)))) * k ** -.9 for k in range(1, 12)) * .3 * np.exp(-t / .8)
+    x += hiss(s, 200, 7000, rng, -3) * arch(t, s, .1, .9) * .8 + thump(s, 60, rng, .9, .1, .6)
+    return hall(saturate(x, .5), "room", .2, .5)
+
+
+@sound("flight_jump", .7, range_=256)
+def flight_jump(rng, i):
+    """Something large arrives or leaves faster than light: a breath in, a blow, a long nothing."""
+    s = 4.6
+    t = axis(s)
+    blow = 1.5
+    inhale_ = hiss(s, 80, 6000, rng, -3) * np.where(t < blow, np.exp((t - blow) / .32), 0) * .9
+    f = np.where(t < blow, 60 + 420 * np.exp((t - blow) / .3), 60)
+    draw = sum(np.sin(2 * np.pi * k * turn(f)) / k for k in range(1, 8)) * np.where(t < blow, np.exp((t - blow) / .4), 0) * .4
+    x = inhale_ + draw
+    put(x, blow, thump(2.6, 34, rng, 1.8, .5, .7, (40, 1200)), 1.2)
+    put(x, blow, hiss(2.4, 100, 9000, rng, -4) * np.exp(-axis(2.4) / .3), .7)
+    return hall(saturate(x, .5), "plaza", .5, 1.4)
+
+
+@sound("flight_falcon_loop", loop=4.0, loud=-23, range_=32)
+def flight_falcon_loop(rng, i):
+    """From inside the turret: the old freighter works for its living."""
+    x = engine(4.0, 52, rng, 22, .75, .4, 3.0, (120, 2400, .45))
+    rattle = grains(4.0, 60, rng, 900, 3600, .006, loop=True) * .05
+    return shape(x + rattle, chain(bell(110, 5), low(2800, 1)))
+
+
+@sound("flight_xwing_loop", loop=4.0, loud=-22, range_=32)
+def flight_xwing_loop(rng, i):
+    x = engine(4.0, 118, rng, 20, .7, .2, 0, (500, 6000, .4))
+    return saturate(shape(x, chain(bell(330, 5), bell(1300, 3))) * .3, .4) + engine(4.0, 590, rng, 3, 1.2, .1, 0, (700, 900, 0)) * .05
+
+
+@sound("ship_start", .65, range_=96)
+def ship_start(rng, i):
+    """A small ship gets up."""
+    s = 4.6
+    t = axis(s)
+    up = curve(t, [(0, 38), (1.2, 88), (2.6, 150), (s, 128)])
+    x = sum(np.sin(2 * np.pi * k * turn(up) + k * k) * k ** -.8 for k in range(1, 20)) * .28
+    jets = moving(hiss(s, 150, 9000, rng, -3), lambda a, f: 1 / (1 + (f / np.interp(a, [0, 1.6, 2.6, s], [400, 2400, 6000, 900])) ** 2.5))
+    return hall((x + jets * (.3 + .6 * rise(t, 2))) * curve(t, [(0, 0), (.5, .4), (2.3, 1), (3.4, .7), (s, 0)]), "plaza", .3, .5)
+
+
+@sound("ship_land", .6, range_=96)
+def ship_land(rng, i):
+    s = 5.0
+    t = axis(s)
+    down = curve(t, [(0, 135), (2.4, 104), (3.8, 60), (s, 38)])
+    x = sum(np.sin(2 * np.pi * k * turn(down) + k * k) * k ** -.85 for k in range(1, 20)) * .28
+    jets = moving(hiss(s, 150, 8000, rng, -3), lambda a, f: 1 / (1 + (f / np.interp(a, [0, 1.6, 3.0, 3.9, s], [900, 3200, 4200, 1200, 300])) ** 2.5))
+    out = (x + jets * .8) * curve(t, [(0, .1), (1.2, .9), (3.0, 1), (3.8, .45), (s, 0)])
+
+    for at in (3.3, 3.42):
+        put(out, at, thump(.8, 58, rng, .4, .1, .5), .8)
+        put(out, at, take("clank", 50, .7, None, 1), .35)
+
+    put(out, 4.1, hiss(.9, 1500, 8000, rng) * np.exp(-axis(.9) / .25), .2)
+    return hall(out, "plaza", .3, .5)
+
+
+@sound("ship_loop", loop=4.0, loud=-22, range_=96)
+def ship_loop(rng, i):
+    """A ship that hangs in the air or goes by slowly."""
+    return shape(engine(4.0, 74, rng, 18, .8, .25, 1.5, (250, 4000, .4)), chain(bell(180, 4), low(3600, 1)))
+
+
 @sound("breath", .4, 3, range_=10)
 def breath(rng, i):
     s = (1.9, 2.2, 1.7)[i]

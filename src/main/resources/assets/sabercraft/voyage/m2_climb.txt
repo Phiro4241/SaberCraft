@@ -57,4 +57,5 @@ $m2.climb.dax = Ich sehe dich durch das Fernglas. Du bist der kleine Punkt, der 
 $m2.climb.dax2 = Nicht runtersehen. ... Du hast runtergesehen, oder? | Don't look down. ... You looked down, didn't you?
 $m2.climb.dax3 = Ich habe Rorrak zwanzig gesetzt, dass du es schaffst. Er hat zwanzig gesetzt, dass du die Treppe übersiehst. | I bet Rorrak twenty that you'll make it. He bet twenty that you'll miss the stairs.
 $m2.climb.kestrel = Da oben bewegt sich etwas. Jemand fegt. Bei dem Wind. | Something's moving up there. Somebody's sweeping. In this wind.
+$m2.climb.calm = Der Wind lässt nach. Rorrak sagt, er hat ihn darum gebeten. | The wind's dropping. Rorrak says he had a word with it.
 $m2.climb.stairs = Welche Treppe? | What stairs?
