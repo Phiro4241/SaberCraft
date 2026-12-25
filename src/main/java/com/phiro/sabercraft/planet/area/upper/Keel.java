@@ -39,7 +39,7 @@ public final class Keel {
 	/** Whether the seam stands open in a bay (between two ribs) on a side. */
 	public static boolean open(int slot, int bay, double side) {
 		double[] s = SLOTS[slot];
-		return bay >= s[1] && bay < s[2] && (bay * 7 + slot * 5 + (side > 0 ? 3 : 0)) % 6 != 0;
+		return bay >= s[1] && bay < s[2] && (bay * 7 + slot * 5 + (side > 0 ? 2 : 0)) % 4 < (slot == 1 ? 2 : 1);
 	}
 
 	private static double end(double high) {

@@ -328,10 +328,10 @@ final class NamesModels {
 
 	/** Light that falls in through an open seam: the foot is the seam's middle, it falls towards +z and down; by day it is bright, by night it is not there. */
 	private static void beam(Kit k) {
-		double length = 7.4;
+		double length = 9.0;
 		double wide = 1.7 + 0.5 * k.r(1);
-		double lean = k.r(2, 2.6, 4.2);
-		int alpha = 30 + (int) (22 * k.r(3));
+		double lean = k.r(2, 1.3, 2.4);
+		int alpha = 52 + (int) (30 * k.r(3));
 
 		for (int i = 0; i < 2; i++) {
 			double o = i * 0.35 - 0.17;
@@ -393,6 +393,16 @@ final class NamesModels {
 			}
 
 			k.b.quad(Kit.p(0, 0, 0), p[0], p[1], p[2], uv);
+		}
+
+		k.both(false);
+		// The corners of the hole in the wall.
+		k.mat(UpperTiles.RIB, 0xFFB8AA94).both(true);
+
+		for (int i = 0; i < 4; i++) {
+			double sx = i % 2 == 0 ? 1 : -1;
+			double sy = i < 2 ? 1 : -1;
+			k.quad(Kit.p(sx * 1.15, sy * 2.06, 0.02), Kit.p(sx * 2.06, sy * 2.06, 0.02), Kit.p(sx * 2.06, sy * 1.15, 0.02), Kit.p(sx * 1.6, sy * 1.6, 0.02), 0, 0, 0.5, 0.5);
 		}
 
 		k.both(false);

@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.upper.UpperBuild;
 
 /** Phase 34: Keelhaven's upper town on its terrace, and the House of Names. */
 public final class UpperTown implements Area {
@@ -32,5 +33,6 @@ public final class UpperTown implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		UpperBuild.build(c);
 	}
 }
