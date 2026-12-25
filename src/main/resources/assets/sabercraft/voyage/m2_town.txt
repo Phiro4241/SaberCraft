@@ -1,0 +1,248 @@
+# Mission 2, second part: a question nobody likes, and a tower at noon. (Phase 34)
+
+$goal.m2.ask = Frag in der Stadt nach dem Lied. | Ask in town about the song.
+$goal.m2.ask.one = Jemand, der etwas weiß | Somebody who knows something
+$goal.m2.ask.two = Jemand, der etwas verschweigt | Somebody who's keeping something back
+$goal.m2.ask.three = Jemand, der lieber geht | Somebody who'd rather leave
+$goal.m2.tower = Der Glöckner sitzt oben im Turm. | The bell-ringer is up in his tower.
+
+$use.m2.string = Die neue Saite zupfen | Pluck the new string
+
+# The woman with the book.
+== m2.ask.sefa
+[m2.ask.sefa] -> again
+sefa: Heute früh: eine Person raus, eine rein. Und dieses Ding mit dem Krach. | This morning: one person out, one in. And that thing with the noise.
+* Gestern Abend, das Lied. Was ist das für eins? | That song last night. What is it?
+* Warum gehen alle, wenn jemand summt? | Why does everyone leave when somebody hums? -> leave
+sefa: Kenne ich nicht. | Don't know it.
+-> hands
+@leave
+sefa: Feierabend. | Closing time.
+@hands
+~: Die Metallhand liegt ganz ruhig auf dem Tisch. Die andere hat das Buch aufgeschlagen, weit hinten, ohne dass Sefa hinsieht. Sie findet die Seite blind. | The metal hand lies quite still on the desk. The other one has opened the book, far back, without Sefa looking. It finds the page by itself.
+* Deine Hand kennt es. | Your hand knows it. -> caught
+* Dann entschuldige die Störung. | Then sorry to have bothered you.
+sefa: Du störst nicht. Du zählst nur falsch. | You're not bothering me. You're just counting wrong.
+~: Sie klappt das Buch zu. Einen Finger lässt sie drin. <<set m2.ask.sefa>> | She shuts the book. She leaves one finger in it.
+-> END
+@caught
+~: Sie sieht auf die Hand hinunter wie auf jemanden, der im falschen Moment geredet hat. | She looks down at the hand as if at somebody who has spoken at the wrong moment.
+sefa: Auf dieser Seite steht eine Zeile, die ich nicht zumachen kann. Seit zweiundzwanzig Jahren. Mehr sage ich nicht, solange die Tür offen ist. <<set m2.ask.sefa; set m2.caught.sefa; resonance 1>> | There's a line on this page that I can't close. Not for twenty-two years. I'm saying no more than that while the door's open.
+* Die Tür ist zu. | The door is shut.
+* Danke, Sefa. | Thank you, Sefa.
+sefa: Die meine ich nicht. | Not that one.
+-> END
+@again
+sefa: Ich zähle. | I'm counting.
+
+# The two who only talk through others.
+== m2.ask.pasks
+[m2.ask.pasks] -> again
+nilo: Sag meiner Frau, wir haben Kundschaft. | Tell my wife we've got a customer.
+bexa: Sag meinem Mann, ich habe Augen. | Tell my husband I've got eyes.
+* Ich suche ein Lied. | I'm looking for a song.
+* Kennt ihr das? (Die fünf Töne summen.) | Do you know this? (Hum the five notes.) -> hum
+bexa: Lieder führen wir nicht. Tücher. Salz. Ein Rest Knöpfe. | We don't stock songs. Cloth. Salt. A few buttons.
+-> fold
+@hum
+~: Du kommst bis zum dritten Ton. | You get as far as the third note.
+bexa: Nein. | No.
+@fold
+~: Bexa faltet ein Tuch. Sie faltet es wieder auf. Sie faltet es noch einmal. Es ist ein sehr kleines Tuch, kaum größer als deine Hand. | Bexa folds a cloth. She unfolds it. She folds it again. It is a very small cloth, not much bigger than your hand.
+nilo: Bexa. | Bexa.
+~: Es ist das erste Mal, dass er sie direkt anspricht. | It's the first time he has spoken to her directly.
+bexa: Nie gehört, das Lied. Nie. | Never heard it, that song. Never.
+* Für wen war das Tuch? | Who was the cloth for? -> caught
+* Schönes Tuch. | It's a nice cloth.
+bexa: Das ist nicht zu verkaufen. <<set m2.ask.pasks>> | It isn't for sale.
+-> END
+@caught
+~: Sie legt es in die unterste Kiste. Nilo stellt sich so hin, dass du sie nicht mehr sehen kannst. | She puts it in the bottom box. Nilo moves to where you can't see her any more.
+nilo: Wir haben dort drüben Brot ausgefahren, früher. Jeden Morgen. Ein ganzes Blech. Dann eines Morgens nicht mehr. | We used to deliver bread over there. Every morning. A whole tray. Then one morning we didn't.
+* Wo drüben? | Over where?
+nilo: Kauf eine Schraube oder geh. Bitte. <<set m2.ask.pasks; set m2.caught.pasks; resonance 1>> | Buy a bolt or go. Please.
+-> END
+@again
+nilo: Sag meiner Frau ... Nein. Schon gut. | Tell my wife ... No. Never mind.
+
+# The one who gets up.
+== m2.ask.tarn
+[m2.ask.tarn] -> again
+~: Ein Mann in einem sehr sauberen Mantel sitzt am Brunnen und liest eine Bekanntmachung. Er hat sie selbst geschrieben, man sieht es an den Lippen. | A man in a very clean coat is sitting at the well, reading a proclamation. He wrote it himself, you can tell from his lips.
+tarn: Willkommen in Kielhafen. Tarn Velis, Stadtsprecher. Wenn Sie Fragen haben, bitte schriftlich. | Welcome to Keelhaven. Tarn Velis, town speaker. If you have questions, in writing, please.
+* Nur eine kurze. Es geht um ein Lied. | Just a quick one. It's about a song.
+* Was steht in der Bekanntmachung? | What does the proclamation say? -> paper
+@song
+tarn: Musik fällt in die Zuständigkeit der Kneipe. | Music is the cantina's responsibility.
+* Es war einmal ein Kinderlied, glaube ich. | I think it was a children's song.
+* (Es ihm vorsummen.) | (Hum it for him.)
+~: Er faltet das Papier. Er legt drei Münzen auf den Brunnenrand, obwohl er nichts gekauft hat. | He folds his paper. He puts three coins on the rim of the well, although he hasn't bought anything.
+tarn: Es gibt hier Leute, die nachts wieder schlafen können. Es hat sie sehr viel Mühe gekostet. | There are people here who can sleep at night again. It cost them a great deal of effort.
+~: Er steht auf. Er geht. Er geht sehr aufrecht, bis zur Ecke. <<set m2.ask.tarn; set met.tarn>> | He gets up. He leaves. He walks very straight, as far as the corner.
+-> END
+@paper
+tarn: Dass nach Einbruch der Dunkelheit nicht gesungen werden soll. | That there is to be no singing after dark.
+* Seit wann? | Since when?
+* Steht da auch ein Grund? | Does it give a reason?
+tarn: Seit heute. | Since today.
+-> song
+@again
+tarn: Schriftlich. Bitte. | In writing. Please.
+
+# The one who isn't from here.
+== m2.ask.ansa
+[m2.ask.ansa] -> again
+ansa: Setz dich, mach dich frei, wo tut es weh. | Sit down, shirt off, where does it hurt.
+* Nirgends. Ich habe nur eine Frage. | Nowhere. I've just got a question.
+* Überall ein bisschen. | A bit of everywhere. -> all
+ansa: Das sind die Schlimmsten. | Those are the worst ones.
+-> song
+@all
+ansa: Das nennt man Leben. Dagegen habe ich nichts da. | That's called being alive. I've nothing for that in stock.
+@song
+ansa: Also? | Well?
+* Kennst du ein Lied, das hier keiner singen will? | Do you know a song nobody here wants to sing?
+ansa: Ich bin zugezogen. Vierzehn Jahre. Das heißt, in sechzig bin ich von hier. | I'm not local. Fourteen years. That means I'll be local in another sixty.
+ansa: Aber ich weiß, was sie im Fieber summen. Alle dasselbe. Docker, Fischer, einmal ein Leutnant. Ich habe beim ersten Mal gefragt. | But I know what they hum when they've got a fever. The same thing, all of them. Dockers, fishers, once a lieutenant. The first time, I asked.
+* Und? | And?
+ansa: Ich bekam eine Flasche Schnaps geschenkt und keine Antwort. Es war sehr guter Schnaps. | I was given a bottle of schnapps and no answer. It was very good schnapps.
+~: Sie notiert etwas. Dann streicht sie es durch. | She makes a note. Then she crosses it out.
+ansa: Es ist ein Schlaflied. So viel höre ich. Man singt es nicht für sich. Man singt es für jemanden, der nicht schlafen will. <<set m2.ask.ansa; set met.ansa>> | It's a lullaby. I can hear that much. You don't sing it for yourself. You sing it for somebody who won't go to sleep.
+-> END
+@again
+ansa: Tut es inzwischen weh? | Does it hurt yet?
+
+# The one in uniform.
+== m2.ask.denn
+[m2.ask.denn] -> again
+denn: Halt. Ach, du bist es. Halt trotzdem, kurz. | Halt. Oh, it's you. Halt anyway, just for a second.
+* Kennst du ein altes Lied von hier? | Do you know an old song from around here?
+* Hat deine Oma gesungen? | Did your gran sing? -> gran
+denn: Im Dienst kenne ich keine Lieder. | I don't know any songs on duty.
+~: Er sieht nach links. Er sieht nach rechts. Er schiebt den Helm ein Stück hoch. | He looks left. He looks right. He pushes his helmet up a little.
+@gran
+denn: Meine Oma hat immer was gesummt, beim Kartoffelschälen. Meine Mutter hat ihr die Hand auf den Mund gelegt. Nicht böse. So wie man eine Tür zumacht, wenn es zieht. | My gran always hummed something when she peeled potatoes. My mother used to put a hand over her mouth. Not angrily. The way you shut a door when there's a draught.
+* Hast du gefragt, warum? | Did you ask why?
+* Wie ging es? | How did it go? -> how
+denn: Ich hab gedacht, das ist bei allen so. <<set m2.ask.denn>> | I thought it was like that in every family.
+-> END
+@how
+~: Er macht den Mund auf. Dann sieht er seinen Kollegen, und der Helm sitzt wieder gerade. <<set m2.ask.denn>> | He opens his mouth. Then he sees his colleague, and the helmet is straight again.
+denn: Weitergehen, bitte. | Move along, please.
+-> END
+@again
+denn: Ich hab nichts gesagt. Oder? | I didn't say anything. Did I?
+
+# Others one may look in on.
+== m2.caro
+[m2.caro] -> again
+~: Sie zieht eine neue Saite auf. Dabei summt sie, ohne es zu merken. Vier Töne stimmen. | She's fitting a new string. She's humming as she does, without noticing. Four of the notes are right.
+* Der dritte ist höher. | The third one's higher.
+* (Zuhören.) | (Listen.) -> listen
+~: Sie versucht es. Der Raum wird ein kleines bisschen größer. | She tries it. The room gets just a little bigger.
+caro: Ach so. Ja dann. <<set m2.caro; set m2.caro.taught>> | Oh, I see. Well then.
+* Spielst du es heute Abend? | Will you play it tonight?
+* Pass auf, wer zuhört. | Mind who's listening.
+caro: Nicht heute. Aber jetzt weiß ich, dass ich es könnte. Das ist wie ein Messer im Stiefel. | Not tonight. But now I know I could. It's like having a knife in your boot.
+-> END
+@listen
+~: Beim dritten Ton bleibt sie jedes Mal kurz stehen, als wäre dort eine Stufe. <<set m2.caro>> | At the third note she stops for a moment every time, as if there were a step.
+caro: Da fehlt was, oder? Sag nichts. Ich finde das selbst. | Something's missing, isn't it? Don't tell me. I'll find it myself.
+-> END
+@again
+caro: Abends wieder. Ohne Zugabe. | Back tonight. No encores.
+
+== m2.merrit
+[m2.merrit] -> again
+merrit: Ich schulde dir eine Geschichte. | I owe you a story.
+* Eine wahre? | A true one?
+* Ist darin ein Lied? | Is there a song in it? -> song
+merrit: Eine kurze. Es war einmal eine Stadt, die hat etwas vergessen. Sie hat sich dabei sehr viel Mühe gegeben. | A short one. Once there was a town that forgot something. It took a great deal of trouble over it.
+* Und dann? | And then?
+merrit: Dann kam jemand und hat gefragt. Weiter bin ich noch nicht. <<set m2.merrit>> | Then somebody came along and asked. That's as far as I've got.
+-> END
+@song
+merrit: In jeder guten. Aber das Lied steht nie drin. Da steht nur: "Und sie sangen." Das ist feige, ich weiß. <<set m2.merrit>> | There is in every good one. But the song itself is never written down. It just says "and they sang". Cowardly, I know.
+-> END
+@again
+merrit: Frag ruhig weiter. Es steht dir. | You keep asking. It suits you.
+
+== m2.ask.marl
+marl: Ich hab gesagt, frag die, die nicht antworten. | I told you: ask the ones who don't answer.
+* Du antwortest auch nicht. | You're not answering either.
+marl: Eben. Und jetzt weißt du, wie das klingt. | Exactly. And now you know what it sounds like.
+
+== m2.ask.dax
+dax: Ich habe den Fischverkäufer gefragt. Er hat mir einen Fisch geschenkt, damit ich gehe. | I asked the fishmonger. He gave me a fish to make me leave.
+~: Er hat drei Fische. | He has three fish.
+
+$m2.ask.kestrel1 = Zwei haben mich angelogen und einer hat mich eingeladen. Wie läuft es bei dir? | Two lied to me and one asked me to dinner. How are you getting on?
+$m2.ask.kestrel2 = Hörst du das? Zwölf Uhr. Der Einzige in dieser Stadt, der freiwillig Lärm macht, sitzt da oben. | Hear that? Twelve o'clock. The only one in this town who makes noise of his own free will is sitting up there.
+
+# Up in the tower.
+$m2.oswin.up = Die vierte Stufe fehlt! Und die neunte! | The fourth rung's missing! And the ninth!
+$m2.oswin.up2 = Die neunte habe ich dir gerade gesagt! | I just told you about the ninth!
+
+== m2.oswin
+~: Er sitzt neben der Glocke auf einer Kiste und isst eine Zwiebel. Er hat zwei Becher hingestellt. | He's sitting on a crate beside the bell, eating an onion. He has put out two mugs.
+oswin: Ich habe dich gestern schon erwartet. Du kannst schreien, das macht mir nichts. | I was expecting you last night. You can shout, I don't mind.
+* DAS LIED. | THE SONG.
+* (Dich neben ihn setzen.) | (Sit down next to him.) -> sit
+oswin: Ja, ja. Nicht so laut. | Yes, yes. No need to shout.
+-> who
+@sit
+~: Ihr seht eine Weile hinunter auf die Dächer. Es sind lauter Schiffe, die auf dem Kopf stehen. | For a while you look down at the roofs together. They are all ships, standing on their heads.
+oswin: Du fragst nicht gleich. Gut. Die anderen fragen immer gleich, und dann ärgern sie sich über die Antwort. | You don't ask right away. Good. The others always ask right away, and then the answer annoys them.
+@who
+[m1.hummed] oswin: Wo hast du es her? | Where did you get it from?
+[!m1.hummed] oswin: Der Droide hat es von dir. Woher hast du es? | The droid got it from you. Where did you get it?
+* Aus einem Traum. | From a dream.
+* Ich weiß es nicht. | I don't know.
+~: Er hört auf zu kauen. | He stops chewing.
+oswin: Es gibt nur ein Haus, in dem das gesungen wurde. | There's only one house where that was ever sung.
+
+$m2.tower.1 = Da unten, wo keiner mehr hingeht. Das Kaihaus. | Down there, where nobody goes any more. The Quay House.
+$m2.tower.2 = Lauter Kinder. Von überall her. Morgens hat man sie bis hier oben gehört. | Full of children. From all over. In the mornings you could hear them from up here.
+$m2.tower.3 = Dann ging das Meer. In einer Nacht. Und am Morgen war es still. | Then the sea went. In one night. And in the morning it was quiet.
+
+== m2.oswin2
+~: Er schält die Zwiebel weiter, ganz dünn. Seine Augen tränen. Das kann an der Zwiebel liegen. | He goes on peeling the onion, very thinly. His eyes are watering. That may be the onion.
+* Was ist mit den Kindern passiert? | What happened to the children?
+* Warum redet niemand darüber? | Why does nobody talk about it? -> why
+oswin: Es heißt, ein Schiff. Es heißt, der Nebel. Es heißt sehr viel, wenn keiner dabei gewesen sein will. | Some say a ship. Some say the fog. People say all sorts of things when nobody wants to have been there.
+-> tam
+@why
+oswin: Weil alle etwas gehört haben in der Nacht. Und keiner die Tür aufgemacht hat. | Because everybody heard something that night. And nobody opened their door.
+~: Er sagt nicht: ich auch nicht. Er sieht die Zwiebel an. | He doesn't say: nor did I. He looks at the onion.
+@tam
+[m1.eighth] -> eighth
+-> tower
+@eighth
+~: Seine Hand liegt am Seil, so wie andere eine Hand auf die Schulter von jemandem legen. | His hand is on the rope the way others put a hand on somebody's shoulder.
+* Der achte Schlag. Für wen ist der? | The eighth stroke. Who is it for?
+* (Nicht nach dem achten Schlag fragen.) | (Don't ask about the eighth stroke.) -> tower
+oswin: Mein Tam war an dem Abend draußen beim Fischen. Er kommt immer zu spät. <<set m2.tam>> | My Tam was out fishing that evening. He's always late.
+~: Er sagt "kommt". Nicht "kam". | He says "he's". Not "he was".
+@tower
+~: Er zeigt mit dem Messer nach Osten. Aus dem trockenen Meer ragt ein Fels, und auf dem Fels steht ein Turm. | He points east with his knife. There's a rock standing out of the dry sea, and on the rock stands a tower.
+oswin: Frag die Frau am blinden Licht. Sie redet mit niemandem. | Ask the woman at the blind light. She talks to nobody.
+* Warum sollte sie dann mit mir reden? | Then why should she talk to me?
+* Und wer ist sie? | And who is she? -> she
+oswin: Vielleicht redet sie mit dir. | Maybe she'll talk to you.
+-> rope
+@she
+oswin: Kam vor zwei Jahren. Hat den Schlüssel genommen, ohne zu fragen, welcher es ist. <<set m2.key.hint>> | Came two years ago. Took the key without asking which one it was.
+@rope
+oswin: Und jetzt halt dir die Ohren zu. Oder zieh mit. | And now cover your ears. Or give me a hand.
+* (Mit am Seil ziehen.) | (Pull the rope with him.) -> pull
+* (Die Ohren zuhalten.) | (Cover your ears.)
+<<sound voyage.bell; set m2.oswin>>
+~: Der Schlag geht durch dich hindurch und kommt auf der anderen Seite wieder heraus. | The stroke goes right through you and comes out the other side.
+-> END
+@pull
+<<sound voyage.bell; set m2.oswin; set m2.rope>>
+~: Das Seil hebt dich fast von den Füßen. Er lacht, zum ersten Mal, ohne einen Ton. Oder du hörst ihn nur nicht. | The rope nearly lifts you off your feet. He laughs, for the first time, without a sound. Or you just can't hear him.
+
+== m2.oswin.after
+oswin: WAS? | WHAT?
+~: Er zwinkert. | He winks.

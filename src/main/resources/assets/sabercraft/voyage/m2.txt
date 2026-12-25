@@ -1,0 +1,4 @@
+# Mission 2. (Phase 34)
+
+$quest.m2 = Der blinde Leuchtturm | The Blind Lighthouse
+$quest.m2.about = Eine Stadt, die nicht antwortet. Ein Licht, das niemand anmacht. | A town that won't answer. A light that nobody lights.

@@ -1,0 +1,282 @@
+# Mission 2, last part: bad tea, three mirrors, and what a railing remembers. (Phase 34)
+
+$goal.m2.door = Folge ihr hinein. | Follow her inside.
+$goal.m2.tea = Setz dich zu ihr. | Sit down with her.
+$goal.m2.lens = Dreh die drei Spiegel, bis das Licht hinunterläuft. | Turn the three mirrors until the light runs down.
+$goal.m2.lens.one = Der Spiegel, der das Licht fängt | The mirror that catches the light
+$goal.m2.lens.two = Der Spiegel, der es weitergibt | The mirror that passes it on
+$goal.m2.lens.three = Der Spiegel, der es fallen lässt | The mirror that lets it drop
+$goal.m2.lesson = Geh zu ihr auf die Galerie. | Join her on the gallery.
+$goal.m2.echo = Leg die Hand auf das Geländer und hör zu. | Put your hand on the railing and listen.
+$goal.m2.after = Sprich mit Wenna. | Talk to Wenna.
+$goal.m2.leave = Der Korb hängt vorn an der Kante. | The basket's hanging out at the edge.
+$goal.m2.down = Halt dich fest. | Hold on.
+
+$use.m2.sit = Hinsetzen | Sit down
+$use.m2.mirror = Spiegel drehen | Turn the mirror
+$use.m2.ride = In den Korb steigen | Get into the basket
+$use.m2.cups = Das Regal ansehen | Look at the shelf
+$use.m2.chair = Den zweiten Stuhl ansehen | Look at the second chair
+
+# She sweeps.
+$m2.top.1 = Du trittst links schwerer auf als rechts. | You tread harder on the left than on the right.
+
+== m2.wenna
+~: Sie hat sich nicht umgedreht. Sie fegt das Salz von den Steinen. Der Wind bringt es zurück. Sie fegt es noch einmal. | She hasn't turned round. She's sweeping the salt off the stones. The wind brings it back. She sweeps it again.
+wenna: Und du bist die Treppe nicht gegangen. | And you didn't take the stairs.
+* Es gibt eine Treppe? | There are stairs?
+* Guten Tag. | Good afternoon. -> day
+wenna: Es gab eine. | There were.
+-> who
+@day
+wenna: Ist es einer? Von hier aus klingt er windig. | Is it a good one? From up here it sounds windy.
+@who
+~: Sie dreht sich um. Ihre Augen sind offen und sehen an dir vorbei, eine Handbreit über deine Schulter. Über beide läuft eine Narbe, sehr gerade. | She turns round. Her eyes are open and look past you, a hand's breadth over your shoulder. A scar runs across both of them, very straight.
+wenna: Diesen Schritt würde ich überall ... | That step I'd know any ...
+~: Sie klopft den Besen an der Mauer aus. Länger, als er es braucht. | She knocks the broom clean on the wall. For longer than it needs.
+wenna: Solche Schritte, meine ich. Ganz allgemein. Leute, die etwas wollen. | Steps like that, I mean. In general. People who want something.
+* Oswin schickt mich. | Oswin sent me.
+* Ich will nur etwas fragen. | I only want to ask something. -> ask
+wenna: Dann ist er also immer noch nicht taub genug. | So he still isn't deaf enough.
+-> tea
+@ask
+wenna: "Nur." Mit "nur" fängt hier jede Überschwemmung an. | "Only." Every flood around here starts with "only".
+@tea
+wenna: Füße abtreten. Es gibt Tee. Er ist nicht gut. <<set met.wenna>> | Wipe your feet. There's tea. It isn't good.
+
+== m2.wenna.wait
+wenna: Die Tür klemmt. Schulter. | The door sticks. Shoulder.
+
+$m2.thought.cups = Eine Tasse mit Sprung. Eine Tasse ohne Henkel. Eine Tasse, die so sauber ist, dass sie niemandem gehören kann. | One cup with a crack. One cup without a handle. One cup so clean it can't belong to anybody.
+$m2.thought.chair = Zwei Stühle. Auf dem einen ist das Polster durchgesessen. Auf dem anderen liegt noch der Staub vom Tischler. | Two chairs. The seat of one is worn through. The other still has the carpenter's dust on it.
+
+# Tea.
+== m2.tea
+~: Sie hält einen Finger in die Tasse und gießt, bis es heiß wird. Sie verschüttet keinen Tropfen. <<sound voyage.tea_pour>> | She holds a finger in the cup and pours until it gets hot. She doesn't spill a drop.
+[m2.tea] -> packet
+wenna: Trink. | Drink.
+-> sip
+@packet
+~: Das Päckchen in deiner Jacke raschelt. Sie hebt den Kopf. | The packet in your jacket rustles. She lifts her head.
+* (Das Päckchen auf den Tisch legen.) | (Put the packet on the table.) -> give
+* (Trinken.) | (Drink.) -> sip
+@give
+~: Sie zieht es zu sich heran, ohne zu fragen, was es ist. Sie riecht daran. Lange. | She pulls it towards her without asking what it is. She smells it. For a long time.
+wenna: Das ist der gute. Und du weißt natürlich nicht, von wem. | That's the good one. And of course you don't know who it's from.
+* Keine Ahnung. | No idea.
+* Ich habe es versprochen. | I promised. -> promised
+wenna: Du lügst schlecht. Das ist selten geworden. <<set m2.tea.given; resonance 1>> | You're a bad liar. That's getting rare.
+-> sip
+@promised
+wenna: Dann halt es. <<set m2.tea.given; resonance 1>> | Then keep it.
+~: Sie sagt das sehr ernst, für ein Päckchen Tee. | She says it very gravely, for a packet of tea.
+@sip
+~: Der Tee schmeckt, als hätte jemand ein Seil gekocht. | The tea tastes as if somebody had boiled a rope.
+* Er ist furchtbar. | It's terrible. -> honest
+* Ich hatte schon schlimmeren. | I've had worse. -> worse
+* (Austrinken.) | (Finish it.)
+~: Sie hört dir beim Schlucken zu. | She listens to you swallow.
+wenna: Tapfer. Dumm, aber tapfer. Das war kein Kompliment. <<set m2.tea.drunk>> | Brave. Stupid, but brave. That wasn't a compliment.
+-> knee
+@worse
+wenna: Wo? | Where?
+* Auf einem Sternenzerstörer. | On a star destroyer.
+* Bei Dax an Bord. | On board with Dax.
+wenna: Dann stimmt es also, dass sie dort gar nichts können. | Then it's true they can't do anything properly there.
+-> knee
+@honest
+wenna: Gut. Dann können wir reden. Die Höflichen kommen meistens nicht bis hier herauf. | Good. Then we can talk. The polite ones don't usually make it up here.
+@knee
+wenna: Streck das Bein aus. Die Narbe am Knie zieht, wenn der Wind auf West dreht. | Stretch your leg. That scar on your knee aches when the wind goes round to the west.
+~: Du hast nichts von einer Narbe gesagt. | You haven't said anything about a scar.
+* Woher wissen Sie das? | How do you know that?
+* (Das Bein ausstrecken.) | (Stretch your leg.) -> leg
+wenna: Du gehst so. | It's the way you walk.
+~: Es ist eine gute Antwort. Sie kommt nur ein wenig schnell. | It's a good answer. It just comes a little quickly.
+-> what
+@leg
+~: Es hilft. | It helps.
+@what
+wenna: Und jetzt sag mir, was du hörst. Nicht, was du denkst. Was du hörst. | And now tell me what you hear. Not what you think. What you hear.
+* Den Wind. | The wind. -> wind
+* Ihren Löffel. | Your spoon. -> spoon
+* Etwas summt. Tief unten. | Something's humming. A long way down. -> hum
+@wind
+wenna: Den hört jeder. Noch einmal. | Anyone can hear that. Again.
+-> again
+@spoon
+~: Der Löffel hält an. | The spoon stops.
+wenna: Und jetzt? | And now?
+@again
+~: Du hörst den Ofen. Ein Seil an einem Haken. Darunter, viel tiefer, als der Felsen lang ist, etwas, das nicht aufhört. | You hear the stove. A rope on a hook. Beneath that, much deeper than the rock is tall, something that doesn't stop.
+* Es summt. | There's a humming.
+@hum
+wenna: Seit wann hörst du das? | Since when have you heard it?
+* Seit gestern. | Since yesterday.
+* Schon immer, glaube ich. | Always, I think. -> always
+~: Sie rührt weiter, in einer leeren Tasse. | She goes on stirring, in an empty cup.
+-> song
+@always
+~: Sie legt den Löffel hin. Sie braucht zwei Versuche, um die Untertasse zu finden. <<set m2.always>> | She puts the spoon down. It takes her two tries to find the saucer.
+@song
+wenna: Frag schon. | Go on, ask.
+* Im Ort sagt man, Sie wissen etwas über ein Lied. | In town they say you know something about a song.
+* Erzählen Sie mir vom Kaihaus. | Tell me about the Quay House. -> house
+wenna: Im Ort sagt man etwas? Das ist neu. | In town they say something? That's new.
+wenna: Es ist ein Schlaflied. Für Kinder, die auf jemanden warten. | It's a lullaby. For children who are waiting for somebody.
+* Was ist aus den Kindern geworden? | What became of the children?
+-> children
+@house
+wenna: Neun Fenster zur Seeseite, und immer war eins davon offen. Es hat gezogen wie in einem Boot. | Nine windows to the sea, and one of them was always open. It was as draughty as a boat.
+* Sie waren dort. | You were there.
+* Was ist aus den Kindern geworden? | What became of the children? -> children
+wenna: Man hat dort Tee bekommen. Besseren. | One used to be given tea there. Better tea.
+@children
+wenna: Das frage ich mich jeden Abend. | I ask myself that every evening.
+~: Der Wind drückt gegen die Tür, und einen Moment lang hört sie nur auf ihn. | The wind leans on the door, and for a moment she listens to nothing else.
+wenna: Ich antworte nicht gern im Sitzen. Kannst du mit einem Schraubenschlüssel umgehen? | I don't like answering questions sitting down. Do you know which end of a spanner is which?
+* Wofür? | What for?
+* Halbwegs. | More or less.
+wenna: Die Linse ist verstimmt. Ich kann sie nicht sehen. Ich kann sie nur hören, und sie klingt schief. Hilf mir, dann helfe ich dir. <<set m2.tea.done>> | The lens is out of tune. I can't see it. I can only hear it, and it sounds crooked. Help me, and I'll help you.
+
+# When the blade is lit in her house.
+$m2.saber.1 = Mach das aus. | Put that out.
+$m2.saber.2 = Nicht in diesem Haus. | Not in this house.
+$m2.thought.saber = Sie hat aufgehört, sich zu bewegen, als es zu summen begann. Die Tasse in ihrer Hand ist leer. Sie hat es nicht gemerkt. | She stopped moving when it began to hum. The cup in her hand is empty. She hasn't noticed.
+
+# The mirrors.
+$m2.lens.up = Drei Treppen. Die mittlere lügt. | Three flights. The middle one lies.
+$m2.lens.first = Der hier vorn fängt das Licht. Er ist beleidigt, weil ihn zweiundzwanzig Jahre lang niemand geputzt hat. | This one at the front catches the light. It's offended because nobody's cleaned it in twenty-two years.
+$m2.lens.second = Wärmer. Der nächste gibt es weiter. Wenn er will. | Warmer. The next one passes it on. If it feels like it.
+$m2.lens.third = Und der dritte lässt es fallen. Das ist das Schwerste. Loslassen. | And the third one lets it drop. That's the hardest part. Letting go.
+$m2.lens.left = Es läuft dir nicht weg. Es ist Licht. Gut, doch, es läuft dir weg. Beeil dich. | It won't run away. It's light. Well, all right, it will run away. Hurry up.
+
+$game.m2.lens.1.title = Der erste Spiegel | The first mirror
+$game.m2.lens.1.goal = Führ das Licht zur Marke. | Lead the light to the mark.
+$game.m2.lens.2.title = Der zweite Spiegel | The second mirror
+$game.m2.lens.2.goal = Führ das Licht zur Marke. | Lead the light to the mark.
+$game.m2.lens.3.title = Der dritte Spiegel | The third mirror
+$game.m2.lens.3.goal = Führ das Licht in den Schacht. | Lead the light into the shaft.
+
+$m2.light.1 = Da. | There.
+$m2.light.2 = Da bist du ja. | There you are.
+
+== m2.lens.done
+~: Sie hält beide Hände in den Strahl, als wäre er Wasser. Ihre Augen stehen offen darin und blinzeln nicht. | She's holding both hands in the beam as if it were water. Her eyes are open in it and don't blink.
+wenna: Und? Wie sieht es aus? | Well? What does it look like?
+* Hell. | Bright. -> bright
+* Es fällt bis nach ganz unten. Im Licht tanzt Staub. | It falls right to the bottom. There's dust dancing in it. -> dust
+* Sie zünden die Lampe nie an, oder? | You never light the lamp, do you? -> lamp
+@bright
+wenna: Hell. Und wie ist das Meer so? Nass? | Bright. And what's the sea like? Wet?
+* Es fällt bis nach unten. Im Licht tanzt Staub. | It falls to the bottom. There's dust dancing in it.
+@dust
+wenna: Weiter. | Go on.
+* Unten auf dem Boden ist eine Stelle ganz blank. Da hat oft jemand gestanden. | There's a spot on the floor down there that's worn smooth. Somebody used to stand there a lot.
+* Auf der Treppe liegt ein Strich aus Licht, auf jeder Stufe einer. | There's a line of light on the stairs, one on every step.
+~: Sie nickt, sehr langsam, wie jemand, der eine Rechnung nachprüft. <<set m2.told>> | She nods, very slowly, like somebody checking a sum.
+wenna: Danke. Die meisten sagen "hell". | Thank you. Most people say "bright".
+-> end
+@lamp
+wenna: Nein. | No.
+* Warum nicht? | Why not?
+wenna: Weil dann jemand kommt. | Because then somebody will come.
+* Ist das schlecht? | Is that bad?
+* Wer? | Who?
+wenna: Das überlege ich seit zwei Jahren. <<set m2.why.dark>> | I've been thinking about that for two years.
+@end
+wenna: Komm mit raus. Ich bezahle meine Schulden, solange es noch hell ist. | Come outside. I pay my debts while there's still light.
+
+# On the gallery.
+== m2.lesson
+wenna: Im Ort heißt es, wir hätten vergessen. Leute vergessen. Orte nicht. Orte sind schlecht im Vergessen. | In town they say we've forgotten. People forget. Places don't. Places are bad at forgetting.
+* Was heißt das? | What does that mean?
+* Und dieser Ort? | And this place? -> this
+wenna: Dass dieses Geländer mehr weiß als der ganze Stadtrat. | It means this railing knows more than the entire town council.
+-> hand
+@this
+wenna: Der besonders. | This one especially.
+@hand
+wenna: Leg die Hand darauf. Nicht so. Du willst es nicht erwürgen. | Put your hand on it. Not like that. You're not trying to strangle it.
+~: Das Eisen ist kalt. Dann ist es nur noch Eisen. Dann ist es nicht einmal mehr das. | The iron is cold. Then it's only iron. Then it isn't even that.
+wenna: Und jetzt tu nichts. Das ist der schwere Teil. Wer lauscht, hört nur sich selbst. Lass es reden. | And now do nothing. That's the hard part. If you strain, you'll only hear yourself. Let it talk.
+* Sie hören das auch? | You can hear it too?
+* (Nichts tun.) | (Do nothing.) -> go
+wenna: Nein. Ich drehe mich so lange um. <<set skill.echo>> | No. I'll turn my back while you do.
+-> END
+@go
+~: Sie dreht sich um und geht zur Tür. Drei Schritte. Du hörst jeden davon. <<set skill.echo>> | She turns and goes to the door. Three steps. You hear every one of them.
+
+$m2.echo.1 = Sechsundzwanzig. Siebenundzwanzig. Achtundzwanzig. | Twenty-six. Twenty-seven. Twenty-eight.
+$m2.echo.2 = Achtundzwanzig. | Twenty-eight.
+$m2.echo.3 = Komm schon. Mach sie an. Ich sehe doch herüber. | Come on. Light it. I'm looking, can't you see I'm looking.
+$m2.echo.4 = Ich habe gesagt: bevor sie ausgeht. | I said: before it goes out.
+$m2.echo.5 = Dann flieg. Ins Salz. Sollen sie im Salz suchen. | Go, then. Into the salt. Let them look in the salt.
+
+== m2.after
+~: Wenna steht in der Tür, mit dem Rücken zur Galerie. Sie hat sich nicht bewegt. | Wenna is standing in the doorway with her back to the gallery. She hasn't moved.
+wenna: Hat sie sich umgedreht? | Did she turn round?
+* Nein. | No.
+* Ihr Gesicht habe ich nicht gesehen. | I didn't see her face. -> face
+wenna: Nein. Das hat sie nicht. | No. She didn't.
+-> who
+@face
+wenna: Da hast du nichts verpasst. | You didn't miss anything.
+@who
+~: Das Eisen unter deiner Hand ist wieder nur Eisen. | The iron under your hand is only iron again.
+* Wer war sie? | Who was she? -> was
+* Auf wen hat sie gewartet? | Who was she waiting for? -> wait
+@wait
+wenna: Auf ein Licht. Drüben am Kai. | For a light. Over on the quay.
+* Es ist nicht angegangen. | It didn't come on.
+wenna: Nein. | No.
+* Wer war sie? | Who was she?
+@was
+wenna: Jemand, der zu viel versprochen hat. | Somebody who promised too much.
+~: Du wartest. Es kommt nichts mehr. | You wait. Nothing more comes.
+* Das Schiff ist nach Süden geflogen. Ins Salz. | The ship went south. Into the salt.
+wenna: Da liegt es noch. Es heißt "Zweites Versprechen". Frag mich nicht, wer sich solche Namen ausdenkt. | It's still there. It's called the "Second Promise". Don't ask me who comes up with names like that.
+wenna: Fahr hin. Und sieh es dir an. Richtig. Nicht so, wie sie es sich hier ansehen. | Go there. And look at it. Properly. Not the way they look at it here.
+* Kommen Sie mit? | Will you come?
+* Warum helfen Sie mir? | Why are you helping me? -> why
+wenna: Und wer fegt dann hier? | And who'd do the sweeping?
+-> name
+@why
+[m2.told] wenna: Weil du "Staub" gesagt hast und nicht "hell". | Because you said "dust" and not "bright".
+[!m2.told] wenna: Weil du gefragt hast. Die anderen stellen Öl hin und laufen. | Because you asked. The others put down their oil and run.
+@name
+~: Sie hält dir die Tür auf. Du gehst noch nicht. | She holds the door for you. You don't go yet.
+* Sie haben mich nicht nach meinem Namen gefragt. | You haven't asked me my name.
+* Danke für den Tee. | Thank you for the tea. -> tea
+~: Einen Moment lang ist der Wind das Einzige, was etwas sagt. | For a moment the wind is the only one saying anything.
+wenna: Nein. <<set m2.name>> | No.
+-> basket
+@tea
+wenna: Lüg nicht. | Don't lie.
+@basket
+wenna: Vorn an der Kante hängt ein Korb. Der trägt dich hinunter. | There's a basket out at the edge. It'll carry you down.
+* Warum haben Sie mich damit nicht hochgezogen? | Why didn't you pull me up in it?
+* Es gibt einen Korb. | There's a basket. -> is
+wenna: Wer klettert, will wirklich. Vertreter rufen von unten. <<set m2.after>> | People who climb mean it. Salesmen shout from the bottom.
+-> END
+@is
+wenna: Es gibt einen Korb. <<set m2.after>> | There's a basket.
+
+== m2.wenna.leave
+wenna: Nimm das hier mit. Für deine Lampe. Sie rußt, ich rieche es bis hierher. | Take this with you. For your lamp. It's sooting, I can smell it from here.
+~: Ein Docht, von Hand geflochten, sehr eng. So etwas dauert einen ganzen Abend. <<set up.lamp; set m2.wick>> | A wick, plaited by hand, very tight. That sort of thing takes a whole evening.
+* Danke, Wenna. | Thank you, Wenna.
+* Ich komme wieder. | I'll be back. -> back
+wenna: Schulter an die Tür. Von außen klemmt sie auch. | Shoulder to the door. It sticks from the outside too.
+-> END
+@back
+~: Sie steht schon mit der Hand an der Klinke. Die Hand schließt sich. | She already has her hand on the latch. The hand closes.
+wenna: Das sagen sie. <<set m2.back.promised>> | That's what they say.
+
+# Only for those who stay and listen.
+$m2.listen = Trockene Füße, kleines Licht. | Dry feet, little light.
+
+# Down.
+$m2.down.kestrel = Ich habe die Linie. Kielhafen, Turm, genau nach Süden. Sie endet in der Salzebene. | I've got the line. Keelhaven, tower, due south. It ends on the Salt Flats.
+$m2.down.kestrel2 = Laut Karte liegt da nichts. Das steht extra da. "Hier liegt nichts." | According to the chart there's nothing there. It actually says so. "Nothing here."
+$m2.down.dax = Du hast da oben Tee getrunken? Drei Stunden? Wir haben Wetten abgeschlossen, ob du tot bist! | You've been drinking tea up there? For three hours? We've been taking bets on whether you were dead!
