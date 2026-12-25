@@ -1,0 +1,109 @@
+# The nameless grave: left and come back at every step, and the ending nobody but two are there for.
+lang de
+soft
+enter - skills
+done m1 m2 m3 m4 m5 m6
+run set c2.taken.wenna; start s2
+wait 5
+tp cemetery.grave
+wait 40
+by s2.lamp 1.6
+use s2.lamp
+wait 60
+quit
+wait 20
+again
+wait 40
+expect s2.saw.lamp
+use s2.stone
+wait 60
+use s2.flowers
+wait 60
+use s2.ground
+until at:s2.oda 40
+run go s2 three
+wait 10
+run set s2.flowers; set s2.length
+quit
+wait 20
+again
+wait 20
+tp house.kitchen
+wait 60
+by s2.letter 1.6
+wait 10
+use s2.letter
+wait 100
+shot s2c_letter
+until at:s2.echo 30
+quit
+wait 20
+again
+tp cemetery.grave
+wait 60
+at 198.4 104.2 149.9 125 12
+wait 20
+use echo.s2.grave
+wait 200
+quit
+wait 20
+again
+wait 40
+expect at:s2.echo
+use echo.s2.grave
+until at:s2.bo 90
+quit
+wait 20
+again
+tp cemetery.grave
+wait 20
+at 197.6 104 148.4 -20 0
+wait 90
+shot s2c_bo
+talking 60
+wait 24
+through 2 2
+until at:s2.tell 8
+wait 40
+shot s2c_bo_kneels
+stage s2.carve
+wait 60
+use s2.stroke
+wait 80
+quit
+wait 20
+again
+wait 60
+expect at:s2.carve
+shot s2c_carve_again
+use s2.stroke
+wait 80
+use s2.stroke
+wait 100
+shot s2c_choice
+use s2.hook
+until at:s2.after 20
+wait 60
+quit
+wait 20
+again
+wait 60
+expect at:s2.after
+at 198.9 104.0 298.4 -50 0
+talking 12
+wait 24
+shot s2c_alone
+through 1
+talking 12
+through 1
+shots s2c_last 5
+until done:s2 40
+wait 20
+at 199.8 104 299.9 -90 0
+wait 10
+shot s2c_board_j
+quit
+wait 20
+again
+wait 60
+shot s2c_board_again
