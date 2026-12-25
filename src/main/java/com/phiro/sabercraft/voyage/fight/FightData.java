@@ -74,6 +74,8 @@ public final class FightData {
 	/** Counted for the tests: damage taken, blows by what became of them. */
 	public float damage;
 	public final Map<String, Integer> tally = new LinkedHashMap<>();
+	/** Fought with bare hands a tick ago. */
+	boolean bare;
 	public long nanos;
 	/** The most any one tick took, and how many took more than two thousandths of a second. */
 	public long worst;

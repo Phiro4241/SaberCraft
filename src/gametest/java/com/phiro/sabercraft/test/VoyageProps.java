@@ -29,6 +29,9 @@ import com.phiro.sabercraft.voyage.force.Movable;
  * prop friend f 3 0 2                  a townsman who fights beside the player
  * prop foe a storm 0 0 8 [180]         an enemy of its own group, turned away from the player (180: towards)
  * prop patrol a -4 0 9 4 0 9           it goes from one to the other
+ * prop hazard 0 0 6                    the opponent of a duel is stunned there while the flag tmp.power is set
+ * prop tear                            its shield is torn away (flag tmp.torn)
+ * prop rest r 0 0 2                    a place to rest (use rest.r)
  * prop wave w storm 2 0 0 12           so many come in there (flag tmp.cleared.w once they are down)
  * </pre>
  */
@@ -87,6 +90,17 @@ final class VoyageProps {
 				Fights.wave(s, id, words[3], (int) number(words, 4, 2), java.util.List.of(at(s, words, 5)));
 				s.set("tmp.wave." + id);
 			}
+			case "hazard" -> {
+				if (s.actor("boss").brain instanceof com.phiro.sabercraft.voyage.fight.Boss boss) {
+					boss.hazard(at(s, words, 2).at(), 4.0, 80, x -> x.has("tmp.power"));
+				}
+			}
+			case "tear" -> {
+				if (s.actor("boss").brain instanceof com.phiro.sabercraft.voyage.fight.HammerCaptain captain && captain.tearShield(s)) {
+					s.set("tmp.torn");
+				}
+			}
+			case "rest" -> com.phiro.sabercraft.voyage.fight.Healing.place(s, id, at(s, words, 3));
 			default -> throw new IllegalArgumentException("no such thing to set up: " + what);
 		}
 	}

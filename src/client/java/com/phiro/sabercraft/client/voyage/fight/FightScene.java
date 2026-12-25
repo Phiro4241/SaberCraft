@@ -340,16 +340,46 @@ final class FightScene {
 		star(b, at, eye, (breaks ? 0.34F : 0.24F) * (0.6F + 0.4F * much), Math.round(much * 255.0F) << 24 | (breaks ? 0xFF6A30 : 0xF4F0D8));
 	}
 
+	/** A point of light with thin rays, soft towards its edge. */
 	static void star(MeshBuilder b, Vec3 at, Vec3 eye, float size, int argb) {
 		Vec3 to = eye.subtract(at).normalize();
 		Vec3 side = new Vec3(to.z, 0.0, -to.x).normalize();
 		Vec3 up = to.cross(side);
-		streak(b, at.subtract(side.scale(size)), at.add(side.scale(size)), eye, size * 0.07F, argb);
-		streak(b, at.subtract(up.scale(size)), at.add(up.scale(size)), eye, size * 0.07F, argb);
-		Vec3 diagonal = side.add(up).scale(0.4);
-		Vec3 other = side.subtract(up).scale(0.4);
-		streak(b, at.subtract(diagonal.scale(size)), at.add(diagonal.scale(size)), eye, size * 0.1F, argb);
-		streak(b, at.subtract(other.scale(size)), at.add(other.scale(size)), eye, size * 0.1F, argb);
+		Vec3 one = side.add(up).normalize();
+		Vec3 other = side.subtract(up).normalize();
+
+		for (int i = 0; i < 3; i++) {
+			// (Each a little shorter and brighter than the one behind it.)
+			float share = 1.0F - 0.3F * i;
+			int colour = faint(argb, 0.22F + 0.2F * i);
+			ray(b, at, side, up, size * share, size * 0.05F, colour);
+			ray(b, at, up, side, size * share, size * 0.05F, colour);
+			ray(b, at, one, other, size * share * 0.5F, size * 0.045F, colour);
+			ray(b, at, other, one, size * share * 0.5F, size * 0.045F, colour);
+		}
+
+		for (int i = 0; i < 5; i++) {
+			float radius = size * (0.4F - 0.075F * i);
+			List<Vector3f> round = new java.util.ArrayList<>();
+
+			for (int k = 0; k < 12; k++) {
+				double angle = k * Math.PI / 6.0;
+				round.add(v(at.add(side.scale(Math.cos(angle) * radius)).add(up.scale(Math.sin(angle) * radius))));
+			}
+
+			glow(b, faint(argb, 0.07F + 0.06F * i)).poly(round);
+		}
+
+		b.white();
+	}
+
+	private static int faint(int argb, float share) {
+		return Math.round((argb >>> 24) * share) << 24 | argb & 0xFFFFFF;
+	}
+
+	/** One ray both ways, pointed at its ends. */
+	private static void ray(MeshBuilder b, Vec3 at, Vec3 along, Vec3 across, float length, float half, int argb) {
+		glow(b, argb).poly(List.of(v(at.add(along.scale(length))), v(at.add(across.scale(half))), v(at.subtract(along.scale(length))), v(at.subtract(across.scale(half)))));
 	}
 
 	/** The shield on an arm: a curved pane of light in front. */

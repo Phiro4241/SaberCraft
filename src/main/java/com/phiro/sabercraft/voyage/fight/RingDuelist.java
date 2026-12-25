@@ -73,7 +73,7 @@ public class RingDuelist extends Boss {
 	private static final double RING = 1.05;
 	/** The whirl: how long, how fast he comes along, how often it hits. */
 	private static final int WHIRL = 24;
-	private static final int REHIT = 9;
+	private static final int REHIT = 12;
 
 	private Style[] styles = {Style.HUNTER, Style.SILENCE, Style.TIDE};
 	private Style style = Style.HUNTER;
@@ -124,7 +124,7 @@ public class RingDuelist extends Boss {
 			case SILENCE -> 0.95F;
 			case TIDE -> 1.12F;
 		};
-		this.soft = this.style == Style.SILENCE ? 2.1F : 1.0F;
+		this.soft = this.style == Style.SILENCE ? 2.6F : 1.0F;
 		this.rest = this.style == Style.SILENCE ? 34 : this.style == Style.TIDE ? 15 : 20;
 		this.stands = this.style == Style.SILENCE ? 2.9 : 3.6;
 		this.actor.hold(this.style == Style.SILENCE ? "ringstaff" : "ringsaber");

@@ -226,9 +226,21 @@ public abstract class Boss extends Foe {
 		SaberAbilities.freshForStory(s.player());
 		Fights.boss(s, this.actor, title);
 		this.enters(s, this.phase);
+
+		if (this.phase > 1) {
+			this.turns(s, this.phase);
+		}
 	}
 
-	/** Begins with that phase (a stage in the middle of the fight): its health is what is left then. */
+	private void turns(VoyageSession s, int phase) {
+		Consumer<VoyageSession> then = this.turns.get(phase);
+
+		if (then != null) {
+			s.asQuest(this.actor.quest, () -> then.accept(s));
+		}
+	}
+
+	/** Begins with that phase (a stage in the middle of the fight): its health is what is left then, and what its {@link #turn} says happens too. */
 	public Boss from(int phase) {
 		this.phase = Math.clamp(phase, 1, this.ends.length + 1);
 
@@ -1067,11 +1079,7 @@ public abstract class Boss extends Foe {
 		}
 
 		this.enters(s, phase);
-		Consumer<VoyageSession> then = this.turns.get(phase);
-
-		if (then != null) {
-			s.asQuest(this.actor.quest, () -> then.accept(s));
-		}
+		this.turns(s, phase);
 	}
 
 	// --- Leaps -------------------------------------------------------------------------------------------------------------------

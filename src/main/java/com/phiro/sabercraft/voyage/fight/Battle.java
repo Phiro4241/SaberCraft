@@ -55,6 +55,16 @@ public final class Battle {
 			squad.tick(s);
 		}
 
+		boolean bare = s.has("tmp.fists");
+
+		if (bare && Kit.drawn(s)) {
+			// No blade lights now, whatever the hand reaches for.
+			Kit.hands(s, false);
+		} else if (!bare && d.bare && s.threatened()) {
+			Kit.hands(s, true);
+		}
+
+		d.bare = bare;
 		boolean drawn = Kit.drawn(s);
 
 		if (drawn && !d.drawn && !s.filming()) {
