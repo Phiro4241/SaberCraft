@@ -82,6 +82,8 @@ public final class Folk {
 		kind("dockdroid", 0.46F, 1.85F, "");
 		kind("repair", 0.26F, 0.95F, "");
 		kind("probe", 0.45F, 2.1F, "");
+		// The beasts.
+		kind("strider", 0.7F, 3.2F, "");
 		kind("interrogator", 0.32F, 1.75F, "");
 	}
 
