@@ -33,6 +33,9 @@ final class DockLamps {
 			new Lamp("lamp_crook", 334.6, 86, 249.0, 90, 0, 0), new Lamp("lantern", 340.5, 86.6, 267.5, 0, 2, 0), new Lamp("lamp_cage", 327.5, 88.6, 250.5, -90, 3, 0),
 			new Lamp("lamp_crook", 313.4, 86, 302.4, 90, 2, 0), new Lamp("lamp_crook", 328.4, 97, 314.6, 180, 1, 0)};
 
+	/** Where the two masts' light falls: on the pad and before the hall. */
+	private static final int[][] POOLS = {{318, 83, 219}, {331, 83, 219}, {318, 83, 230}, {331, 83, 230}, {324, 83, 213}, {310, 83, 226}, {339, 83, 225}};
+
 	private DockLamps() {
 	}
 
@@ -45,10 +48,20 @@ final class DockLamps {
 				c.mark("town.lamp." + lamp.number, lamp.x - 1.0, y, lamp.z, -90);
 			}
 		}
+
+		for (int[] at : POOLS) {
+			Building.light(c, at[0], at[1], at[2], 13);
+		}
 	}
 
 	/** In an overlay: all dark, their glass dead. */
 	static void out(Canvas c) {
+		for (int[] at : POOLS) {
+			if (c.get(at[0], at[1], at[2]).is(Blocks.LIGHT)) {
+				c.set(at[0], at[1], at[2], DockKit.NOTHING);
+			}
+		}
+
 		for (Lamp lamp : ALL) {
 			int x = (int) Math.floor(lamp.x);
 			int z = (int) Math.floor(lamp.z);
