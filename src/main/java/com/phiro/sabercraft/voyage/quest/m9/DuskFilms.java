@@ -142,8 +142,8 @@ public final class DuskFilms {
 				.at(0, s -> s.actor("thorne").act("warm"))
 				.say(12, "thorne", "m9.core.1")
 				.show(92, s -> s.sound("voyage.arc_charge", new Vec3(668.0, 159.0, 58.6), 1.0F, 0.7F))
-				.shot(120, Point.at(671.6, 159.9, 74.2), Point.at(668.2, 159.3, 62.0), Point.at(671.2, 159.7, 73.6), Point.at(668.1, 159.4, 62.0))
-				.fov(0.86)
+				.shot(120, Point.at(669.7, 159.8, 66.6), Point.at(668.05, 159.4, 61.0), Point.at(669.3, 159.65, 65.2), Point.at(668.05, 159.45, 61.0))
+				.fov(0.72, 0.68).free()
 				.at(0, s -> {
 					s.show("dusk.core.gone", true);
 					Actor thorne = s.actor("thorne");
@@ -159,12 +159,13 @@ public final class DuskFilms {
 					s.sound("voyage.coupling_burst", new Vec3(668.0, 159.0, 60.0), 0.8F, 0.6F);
 				})
 				.show(18, s -> s.sound("voyage.door_imp"))
-				.shot(150, Point.at(668.4, 159.7, 62.4), Point.at(668.0, 159.8, 80.0), Point.at(668.2, 159.6, 65.8), Point.at(668.0, 160.6, 84.0))
-				.fadeIn(16).without()
+				// Two chairs, and behind the windows somebody who does not look back.
+				.shot(150, Point.at(668.3, 159.8, 64.4), Point.at(668.0, 160.0, 80.0), Point.at(668.2, 159.6, 66.4), Point.at(668.0, 160.4, 82.0))
+				.fadeIn(16).without().free().fov(0.88, 0.78)
 				.at(0, s -> {
-					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(676.0, 150.0, 104.0, 20.0F));
+					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(688.0, 146.0, 101.0, 60.0F));
 					shuttle.state = 2;
-					shuttle.ride(Track.from(676.0, 146.0, 104.0).to(60, 670.0, 160.0, 106.0).to(60, 664.0, 166.0, 118.0).bank(14.0).to(60, 640.0, 160.0, 160.0), null);
+					shuttle.ride(Track.from(688.0, 146.0, 101.0).to(46, 678.0, 155.0, 97.5).to(54, 667.0, 159.6, 96.4).to(60, 646.0, 166.0, 101.0).bank(10.0).to(50, 600.0, 172.0, 130.0), null);
 				})
 				.show(4, s -> s.sound("ship.flyby_heavy", new Vec3(670.0, 160.0, 100.0), 1.4F, 0.8F))
 				.radio(40, "thorne", "m9.core.3")
