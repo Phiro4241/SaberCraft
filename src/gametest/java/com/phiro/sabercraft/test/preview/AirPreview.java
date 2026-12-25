@@ -40,6 +40,7 @@ final class AirPreview {
 		frame.wind = frame.seconds * 9.0;
 		frame.pixel = (float) (2.0 * Math.tan(Math.toRadians(fov) / 2.0) / h);
 		test(frame, air);
+		fill(frame);
 		Matrix4f view = view(yaw, pitch);
 		Matrix4f projection = projection(fov, w, h);
 		frame.camera(new Matrix4f(projection).mul(view), (float) w / h);
@@ -173,6 +174,39 @@ final class AirPreview {
 
 		GLFW.glfwDestroyWindow(window);
 		return done;
+	}
+
+	/** Phase 34: the planet whose rooms and lamps the air knows (null: neither). */
+	static com.phiro.sabercraft.planet.OsmaraMap map;
+
+	/** The rooms and lamps next to the eye, chosen as the game chooses them (OsmaraAir, FogSea). */
+	private static void fill(AirFrame frame) {
+		if (map == null) {
+			return;
+		}
+
+		Vec3 eye = new Vec3(frame.x, frame.y, frame.z);
+		var rooms = map.zones().stream().filter(com.phiro.sabercraft.planet.OsmaraMap.Zone::indoors).map(com.phiro.sabercraft.planet.OsmaraMap.Zone::box).toList();
+		rooms.stream().filter(b -> b.distanceToSqr(eye) < 6400.0).sorted(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(eye))).limit(6)
+				.forEach(b -> frame.rooms.add(new AirFrame.Room(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ)));
+		java.util.List<AirFrame.Lamp> lamps = new java.util.ArrayList<>();
+
+		for (int x = (int) eye.x - 62; x <= eye.x + 62; x++) {
+			for (int z = (int) eye.z - 62; z <= eye.z + 62; z++) {
+				for (int y = 40; y <= 110; y++) {
+					int light = map.at(x, y, z).getLightEmission();
+					Vec3 at = new Vec3(x + 0.5, y + 0.5, z + 0.5);
+
+					if (light >= 9 && at.distanceTo(eye) < 62.0 && rooms.stream().noneMatch(b -> b.contains(at))
+							&& lamps.stream().noneMatch(l -> Math.abs(l.x() - at.x) + Math.abs(l.y() - at.y) + Math.abs(l.z() - at.z) < 3.2)) {
+						float fade = (float) Math.clamp((62.0 - at.distanceTo(eye)) / 14.0, 0.0, 1.0);
+						lamps.add(new AirFrame.Lamp(at.x, at.y, at.z, light / 15.0F * 0.55F * fade, 0xFFC47A, 0.0F, 0.0F, 0.0F, 0.0F));
+					}
+				}
+			}
+		}
+
+		lamps.stream().sorted(java.util.Comparator.comparingDouble(l -> new Vec3(l.x(), l.y(), l.z()).distanceTo(eye))).limit(14).forEach(frame.lamps::add);
 	}
 
 	/** Some lamps and a swimmer to look at: --air weather,seconds,1. */

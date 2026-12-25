@@ -32,5 +32,6 @@ public final class Mistwharf implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		com.phiro.sabercraft.planet.area.mist.Village.build(c);
 	}
 }
