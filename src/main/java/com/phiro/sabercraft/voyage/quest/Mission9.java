@@ -212,8 +212,9 @@ public final class Mission9 {
 					s.after(130, () -> Dusk.say(s, "hall"));
 				});
 
+		// (Its cage comes down round both: whoever was elsewhere in the hall is in it all the same.)
 		quest.stage("cage")
-				.at("dusk.warden.out")
+				.at(s -> DuskFilms.CAGED)
 				.held()
 				.armed()
 				.hour(4.5, true)
@@ -224,15 +225,20 @@ public final class Mission9 {
 						s.show("dusk.anchor." + n + ".cut", true);
 					}
 
-					s.showNow("dusk.warden.cage", true);
-					s.sound("voyage.crab_slam", Where.of("dusk.warden.middle").at(), 1.4F, 0.7F);
-					s.shake(1.4, 24);
-					Warden warden = warden(s);
-					warden.from(3);
-					warden.beaten(VoyageSession::next);
-					warden.begin(s, "who.warden");
-					s.after(30, () -> Dusk.voice(s, "cage"));
+					if (s.restored()) {
+						caged(s);
+					} else {
+						s.film("m9.cage", Mission9::caged);
+					}
 				});
+	}
+
+	private static void caged(VoyageSession s) {
+		s.showNow("dusk.warden.cage", true);
+		Warden warden = warden(s);
+		warden.from(3);
+		warden.beaten(VoyageSession::next);
+		warden.begin(s, "who.warden");
 	}
 
 	private static void arena(VoyageSession s) {

@@ -509,7 +509,7 @@ public final class Endings {
 				.at(156, s -> s.effect("splash", new Vec3(526.0, Crossing.fog(), 264.0), 14.0))
 				.show(40, s -> s.sound("voyage.geyser", new Vec3(480.0, 68.0, 294.0), 2.0F, 0.6F))
 				.show(74, s -> s.sound("voyage.singer_call", new Vec3(476.0, 74.0, 292.0), 2.4F, 0.78F))
-				.show(150, s -> s.sound("voyage.boom_far", new Vec3(476.0, 68.0, 290.0), 1.6F, 0.6F))
+				.show(150, s -> s.sound("voyage.quake", new Vec3(476.0, 68.0, 290.0), 1.6F, 0.6F))
 				.say(120, elin ? "elin" : "wenna", "m10.deep.2")
 				.shot(150, seat(-1.6, 2.7, -6.6), Point.at(350.0, 76.0, 267.0), seat(-4.0, 6.4, -14.0), Point.at(352.0, 77.0, 268.0))
 				.free()

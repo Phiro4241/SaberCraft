@@ -10,14 +10,18 @@ import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Warden;
 
 /** Phase 34: the films of the ninth mission. */
 public final class DuskFilms {
+	/** Where one stands when its cage has come down. */
+	public static final Where CAGED = Where.map(668.0, 140.0, 62.2, 0.0F);
+
 	private DuskFilms() {
 	}
 
 	public static List<Film> all() {
-		return List.of(flight(false), flight(true), keeper(), core(), out(true), out(false));
+		return List.of(flight(false), flight(true), keeper(), cage(), core(), out(true), out(false));
 	}
 
 	/** Low over the fog, up along the cliff, the house in its lamps; then two on foot. */
@@ -117,6 +121,43 @@ public final class DuskFilms {
 				.shot(60, Point.by("", 1.7, 2.3, -3.4), Point.near("warden", 0.0, 0.8, 0.0), Point.by("", 1.4, 2.1, -2.9), Point.near("warden", 0.0, 0.8, 0.0))
 				.show(20, s -> s.sound("story.siren"))
 				.fadeOut(6);
+	}
+
+	/** It has fallen from its rail, and does what it was built for. */
+	private static Film cage() {
+		return Film.of("m9.cage")
+				.stand(s -> CAGED)
+				.end(s -> CAGED)
+				.shot(46, Point.at(665.7, 140.5, 63.4), Point.at(668.0, 141.6, 66.0), Point.at(665.9, 140.45, 63.0), Point.at(668.0, 142.0, 66.0))
+				.fov(0.86)
+				.at(0, s -> {
+					Actor warden = s.cast("warden", "warden", Where.map(668.0, 140.0, 66.0, 180.0F));
+					warden.attentive = false;
+					warden.state = Warden.FLOOR | Warden.MOOD * 3 | Warden.DAMAGE * 2 | Warden.ARM << 4;
+					warden.act("shake");
+				})
+				.show(4, s -> s.sound("voyage.warden_rail", new Vec3(668.0, 141.0, 66.0), 1.3F, 0.5F))
+				.show(6, s -> s.effect("sparks", new Vec3(668.0, 142.4, 66.0), 1.2))
+				.show(26, s -> s.sound("voyage.probe_alert", new Vec3(668.0, 141.0, 66.0), 1.4F, 0.5F))
+				.show(30, s -> s.sound("voyage.winch", new Vec3(668.0, 148.0, 66.0), 1.4F, 0.6F))
+				.shot(74, Point.at(676.4, 147.2, 56.6), Point.at(667.6, 141.4, 65.0), Point.at(675.4, 146.6, 55.6), Point.at(667.6, 141.4, 64.8))
+				.fov(0.9, 0.84)
+				.at(0, s -> {
+					s.showNow("dusk.warden.cage", true);
+					s.actor("warden").act("scan");
+				})
+				.show(0, s -> {
+					s.sound("voyage.crab_slam", new Vec3(668.0, 141.0, 66.0), 1.5F, 0.7F);
+					s.sound("voyage.door_heavy", new Vec3(668.0, 141.0, 66.0), 1.5F, 0.6F);
+					s.effect("dust", new Vec3(664.4, 140.4, 62.4), 2.6);
+					s.effect("dust", new Vec3(671.6, 140.4, 69.6), 2.6);
+					s.effect("dust", new Vec3(671.6, 140.4, 62.4), 2.6);
+					s.shake(1.6, 22);
+				})
+				.radio(14, "thorne", "m9.voice.cage")
+				.shot(40, Point.by("", 1.1, 2.0, -0.8), Point.near("warden", 0.0, 0.9, 0.0), Point.by("", 0.9, 1.9, -0.6), Point.near("warden", 0.0, 1.0, 0.0))
+				.at(6, s -> s.actor("warden").act("ready"))
+				.fadeOut(4);
 	}
 
 	/** She takes it out of its place, and the light goes with it. */
