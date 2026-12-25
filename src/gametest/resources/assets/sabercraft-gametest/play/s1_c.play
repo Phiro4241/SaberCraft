@@ -12,8 +12,11 @@ shot s1c_late
 run start s1
 wait 60
 by bo
+wait 16
+by bo
 wait 6
 talk bo
+wait 10
 shot s1c_late_talk
 through 1 1
 until at:s1.mend 6
@@ -21,6 +24,7 @@ wait 20
 stage s1.bank
 wait 40
 talking 10
+wait 24
 shot s1c_talk
 through 2 1
 wait 30
@@ -50,6 +54,7 @@ until at:s1.end 60
 wait 80
 shot s1c_end0
 talking 60
+wait 24
 shot s1c_end1
 through 1 1 1
 until done:s1 20

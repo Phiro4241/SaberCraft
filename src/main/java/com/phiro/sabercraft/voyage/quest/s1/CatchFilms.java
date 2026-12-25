@@ -81,9 +81,9 @@ public final class CatchFilms {
 
 	/** She cannot come up to it; so she brings the sea along. */
 	private static Film free() {
-		return Film.of("s1.free").stand(s -> Where.map(563.2, 70.0, 504.0, 120.0F)).music("none")
+		return Film.of("s1.free").stand(s -> Where.map(562.7, 70.0, 505.4, 130.0F)).music("none")
 				.at(0, s -> {
-					with(s, "bo", bo -> bo.at(Where.map(564.6, 70.0, 504.6, 100.0F)).act(""));
+					with(s, "bo", bo -> bo.at(Where.map(563.9, 70.0, 506.0, 115.0F)).act(""));
 					with(s, "s1.calf", calf -> {
 						calf.at(Bank.CALF).act("thrash");
 						calf.state = 0;

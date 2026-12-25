@@ -128,9 +128,11 @@ shot s3b_behind2
 until !tmp.nothing 1
 wait 40
 by s3.woman 2.2
+wait 16
+by s3.woman 2.2
 wait 6
-shot s3b_woman
 talk s3.woman
+wait 10
 wait 20
 shot s3b_report
 through 2

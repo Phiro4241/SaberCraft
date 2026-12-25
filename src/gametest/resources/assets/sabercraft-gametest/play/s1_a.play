@@ -11,8 +11,11 @@ until at:s1.jetty 5
 wait 60
 shot s1a_jetty
 by bo
-wait 10
+wait 16
+by bo
+wait 6
 talk bo
+wait 10
 shot s1a_talk
 through 1 1
 until at:s1.mend 6

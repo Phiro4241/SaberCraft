@@ -267,7 +267,7 @@ final class SideModels {
 
 		if (cut > 0) {
 			b.push();
-			CarvedNames.draw(b, a.variant.substring(0, cut), Integer.parseInt(a.variant.substring(cut + 1)), Mth.clamp(a.progress(), 0.0F, 1.0F), -0.45);
+			CarvedNames.draw(b, a.variant.substring(0, cut), Integer.parseInt(a.variant.substring(cut + 1)), Mth.clamp(a.progress(), 0.0F, 1.0F), -0.391);
 			b.pop();
 		}
 	}

@@ -13,7 +13,11 @@ tp house.kitchen
 wait 60
 shot s2b_kitchen
 by wenna
+wait 16
+by wenna
+wait 6
 talk wenna
+wait 10
 through 1 1
 until at:s2.echo 20
 stage s2.carve
@@ -31,6 +35,7 @@ wait 90
 shot s2b_jw0
 at 198.9 104.0 298.4 -50 0
 talking 10
+wait 24
 shot s2b_jw1
 through 1
 talking 10
@@ -77,6 +82,7 @@ wait 90
 shot s2b_none0
 at 196.9 104.1 148.8 110 5
 talking 10
+wait 24
 shot s2b_none1
 through 1
 wait 20
@@ -96,10 +102,12 @@ stage s2.after
 wait 90
 at 198.0 104.0 300.9 -60 0
 talking 10
+wait 24
 shot s2b_late
 through 2
 wait 60
 talking 20
+wait 24
 shot s2b_late2
 through 1
 skip
@@ -112,6 +120,7 @@ stage s2.after
 wait 90
 at 199.0 104.0 298.4 -60 0
 talking 10
+wait 24
 shot s2b_self
 through 1 1
 talking 20
@@ -126,6 +135,7 @@ stage s2.after
 wait 90
 at 196.9 104.1 148.8 110 5
 talking 10
+wait 24
 shot s2b_two
 through 1
 use s2.light

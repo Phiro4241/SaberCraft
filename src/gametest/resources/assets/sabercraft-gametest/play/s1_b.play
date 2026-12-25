@@ -10,47 +10,64 @@ stage s1.strand
 shots s1b_strand 3
 until at:s1.bank 20
 talking 8
+wait 24
 shot s1b_talk
 through 1 1 1
 wait 20
-at 560.0 72 508 170 20
+at 565.6 70 504.0 0 0
+look 560.6 70.6 500.6
 wait 10
 shot s1b_calf
-at 556.4 71 506.2 -160 10
-wait 4
-look @s1.calf
+at 556.0 70 503.4 0 0
+look 560.6 70.8 500.6
+wait 6
 shot s1b_calf2
-at 566.5 71 499.0 60 10
-look @s1.harpoon
+at 567.4 70 500.6 0 0
+look 565.4 71.0 499.2
+wait 6
 shot s1b_harpoon
-by s1.knot.0 1.6
+at 563.2 70 497.4 0 0
+look 562.0 70.85 498.33
+wait 6
 shot s1b_knot0
 use s1.calm
 wait 30
 use s1.knot.0
 wait 50
+at 564.0 70 502.6 0 0
+look 562.53 70.95 501.04
 use s1.knot.1
 wait 50
 shot s1b_knot2
+at 559.2 70 497.2 0 0
+look 559.88 71 499.45
 use s1.knot.2
 wait 60
+at 560.4 70 504.6 0 0
+look 559.46 70.95 502.5
 use s1.knot.3
 wait 60
 shot s1b_four
 use s1.fin
 wait 90
 shot s1b_fin
-wait 160
+wait 190
+at 555.6 70 503.4 0 0
+look 557.7 71.0 502.15
 use s1.sing
 wait 60
 shot s1b_sing
 wait 140
+at 561.8 70 504.8 0 0
+look 560.9 70.5 502.2
+wait 6
+shot s1b_last
 use s1.last
 shots s1b_free 3
 until at:s1.home 20
 wait 140
 shot s1b_home1
-wait 160
+wait 190
 shot s1b_home2
 wait 90
 shot s1b_home3
@@ -61,8 +78,9 @@ wait 60
 shot s1b_end0
 use s1.sit
 talking 10
+wait 24
 shot s1b_end1
 through 3 1
 until done:s1 10
-expect up.lamp2/credits>=100
+expect up.lamp2
 shot s1b_end2

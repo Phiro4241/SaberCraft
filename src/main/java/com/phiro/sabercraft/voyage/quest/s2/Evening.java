@@ -85,7 +85,7 @@ public final class Evening {
 				s.cast("oda", PLANES).hold("tool").act("scrub");
 			}
 			default -> {
-				at(s, "bo", 195.5, 145.9).hold("flower");
+				at(s, "bo", 195.9, 146.3).hold("flower");
 
 				if (Leads.wenna(s)) {
 					at(s, "wenna", 194.9, 149.2);

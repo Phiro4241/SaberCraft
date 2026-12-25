@@ -398,13 +398,15 @@ public final class VoyagePlay {
 					// (A thing to use: a step from it, where one can stand.)
 					Vec3 thing = s.spot(first).at;
 
-					for (int i = 0; i < 16; i++) {
+					for (int i = 0; i < 32; i++) {
 						double a = i * Math.PI / 8.0;
 						Vec3 at = thing.add(Math.sin(a) * number(words, 2, 1.7), 0.0, Math.cos(a) * number(words, 2, 1.7));
 						double floor = s.ways(s.place()).floor(at.x, at.y, at.z, 2.0);
 
-						if (!Double.isNaN(floor)) {
-							Vec3 on = new Vec3(at.x, floor, at.z);
+						Vec3 on = new Vec3(at.x, floor, at.z);
+
+						// (Not in a wall, and not in another room.)
+						if (!Double.isNaN(floor) && (i > 15 || free(s, on, thing))) {
 							s.tp(new Where(s.place(), on, Where.look(on, thing)));
 							return;
 						}
@@ -887,6 +889,15 @@ public final class VoyagePlay {
 
 			return s.world(Where.of(at).at().add(0.0, 1.2, 0.0));
 		});
+	}
+
+	private static boolean free(VoyageSession s, Vec3 on, Vec3 thing) {
+		var player = s.player();
+		Vec3 feet = s.world(on);
+		var sight = s.level().clip(new net.minecraft.world.level.ClipContext(feet.add(0.0, 1.62, 0.0), s.world(thing).add(0.0, 0.1, 0.0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+				net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+		return s.level().noCollision(player, player.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(feet).deflate(0.02))
+				&& sight.getLocation().distanceTo(s.world(thing)) < 0.9;
 	}
 
 	private static void face(Minecraft client, Vec3 point) {

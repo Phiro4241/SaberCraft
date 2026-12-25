@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
 
 /**
  * Phase 34: a bank that shows for an hour, and what lies on it. A harpoon stands in the salt, the
@@ -64,6 +65,7 @@ final class Bank {
 	/** Whoever and whatever is there, for the film before it and for the stage. */
 	static void set(VoyageSession s) {
 		Sea.ashore(s);
+		Wildlife.quiet(s, true);
 		s.dismiss("s1.line");
 		s.dismiss("s1.buoy");
 		s.dismiss("s1.buoy.2");
@@ -76,6 +78,7 @@ final class Bank {
 		calf.state = 1;
 		Actor bo = s.cast("bo", BO);
 		bo.attentive = true;
+		bo.talks = false;
 		bo.act("");
 	}
 
@@ -259,8 +262,8 @@ final class Bank {
 			beast.fin = true;
 			x.actor("s1.calf").act("sleep");
 			x.bark("me", "s1.bank.fin.2");
-			x.after(70, () -> x.bark("bo", "s1.bank.fin.3"));
-			x.after(150, () -> {
+			x.after(100, () -> x.bark("bo", "s1.bank.fin.3"));
+			x.after(180, () -> {
 				x.sound("voyage.singer_call", new Vec3(588.0, 70.0, 478.0), 3.4F, 0.72F);
 				x.after(56, () -> {
 					if (!x.has("tmp.s1.armed")) {

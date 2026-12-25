@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
 
 /**
  * Phase 34: the boat at night: the player at the tiller, Bo in the bow. What the server knows of the
@@ -69,9 +70,12 @@ final class Sea {
 		bo.stop();
 		bo.attentive = false;
 		bo.talk = "";
+		bo.talks = false;
 		bo.pose(Actor.Pose.STAND).hold("").act("");
 		Vehicles.with(s, "bo");
 		s.set("tmp.boat.dark", dark);
+		// (What lives out there this night is told here; nobody comes to hunt.)
+		Wildlife.quiet(s, true);
 	}
 
 	/** Ashore again. */

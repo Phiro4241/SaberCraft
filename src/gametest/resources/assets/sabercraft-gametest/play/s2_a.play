@@ -29,7 +29,11 @@ tp names.in
 wait 60
 shot s2a_names
 by oda
+wait 16
+by oda
+wait 6
 talk oda
+wait 10
 through 1 1
 until at:s2.three 6
 wait 10
@@ -53,6 +57,7 @@ shot s2a_bo_comes
 until tmp.s2.poured 40
 by bo
 talking 6
+wait 24
 shot s2a_whale_talk
 through 1 1 1 1 1 1
 until s2.flowers 5
@@ -63,9 +68,11 @@ shot s2a_tin
 use s2.tin
 wait 80
 by wenna
-wait 5
-shot s2a_wenna
+wait 16
+by wenna
+wait 6
 talk wenna
+wait 10
 through 1 1 1 1
 until s2.lamp 5
 tp town.tower.home
@@ -74,9 +81,11 @@ use s2.notch
 wait 20
 shot s2a_notch
 by oswin
-wait 5
-shot s2a_oswin
+wait 16
+by oswin
+wait 6
 talk oswin
+wait 10
 through 1 1 2 1
 until s2.length 5
 until at:s2.echo 25
@@ -103,6 +112,7 @@ until at:s2.bo 20
 wait 90
 shot s2a_bo1
 talking 40
+wait 24
 shot s2a_bo2
 through 1 1 1
 until at:s2.tell 5
@@ -111,7 +121,11 @@ shot s2a_bo3
 tp names.in
 wait 60
 by oda
+wait 16
+by oda
+wait 6
 talk oda
+wait 10
 through 1 1
 until at:s2.carve 5
 wait 40
@@ -131,6 +145,7 @@ wait 90
 shot s2a_after0
 at 199.0 104.0 298.6 -60 0
 talking 10
+wait 24
 shot s2a_after1
 through 1 1
 talking 10

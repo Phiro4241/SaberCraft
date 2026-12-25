@@ -14,10 +14,11 @@ at 312.3 80 220 165 8
 wait 60
 shot s3c_dock
 by seventeen 2.4
-wait 60
-look @seventeen
-shot s3c_seventeen
+wait 16
+by seventeen 2.4
+wait 6
 talk seventeen
+wait 10
 through 1 1 1
 until at:s3.crate 10
 wait 40
@@ -89,8 +90,11 @@ until at:s3.tell 40
 wait 40
 shot s3c_after
 by seventeen 2.2
+wait 16
+by seventeen 2.2
 wait 6
 talk seventeen
+wait 10
 through 1 1 1 1 1
 until s3.told 6
 wait 10

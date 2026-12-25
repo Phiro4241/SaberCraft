@@ -19,7 +19,7 @@ public final class Carving {
 	private static final Where ODA = Where.map(200.5, 104.0, 301.75, -140.0F);
 	private static final Where BOARD = Where.map(201.5, 105.0, 300.0, 90.0F);
 	/** The stem of the first letter, on the wall. */
-	private static final Vec3 STEM = new Vec3(201.92, 105.47, 299.75);
+	private static final Vec3 STEM = new Vec3(201.9, 105.47, 299.75);
 
 	private Carving() {
 	}

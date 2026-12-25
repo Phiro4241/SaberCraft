@@ -8,8 +8,11 @@ hour 11
 run start s3
 wait 40
 by seventeen 2.4
-wait 10
+wait 16
+by seventeen 2.4
+wait 6
 talk seventeen
+wait 10
 through 1 2 1
 until at:s3.pumps 10
 wait 40

@@ -532,9 +532,11 @@ final class NamesModels {
 			return;
 		}
 
-		k.mat(UpperTiles.PLAQUES).quarter(kind, -w, 0.06, w, h + 0.06, -0.5 + (kind == 0 ? 0.05 : 0.085));
+		k.mat(UpperTiles.PLAQUES).quarter(kind, -w, 0.06, w, h + 0.06, -0.392);
 
 		if (kind == 0) {
+			// (Before the boards of its neighbours, which reach into the frame.)
+			k.mat(CommonTiles.WOOD_BROWN).box(-w, 0.06, -0.48, w, h + 0.06, -0.393, Kit.SIDES | Kit.UP);
 			k.mat(UpperTiles.RIB);
 			k.box(-w - 0.08, 0, -0.5, w + 0.08, 0.07, -0.38).box(-w - 0.08, h + 0.05, -0.5, w + 0.08, h + 0.13, -0.38);
 			k.box(-w - 0.08, 0.05, -0.5, -w + 0.01, h + 0.07, -0.39).box(w - 0.01, 0.05, -0.5, w + 0.08, h + 0.07, -0.39);

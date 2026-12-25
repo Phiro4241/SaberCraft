@@ -11,6 +11,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
 import com.phiro.sabercraft.voyage.quest.Side;
 import com.phiro.sabercraft.voyage.quest.Sit;
 
@@ -345,6 +346,7 @@ public final class Shore {
 
 	private static void ends(VoyageSession s) {
 		Sea.ashore(s);
+		Wildlife.quiet(s, false);
 		s.dismiss("s1.calf");
 		s.dismiss("s1.below");
 		Kit.hands(s, false);
@@ -355,6 +357,7 @@ public final class Shore {
 			Actor bo = s.cast("bo", BO_SEAT);
 			bo.pose(Actor.Pose.SIT).hold("").act("mend");
 			bo.talk = "";
+			bo.talks = false;
 			s.music("music.voyage_mistwharf");
 			s.spot("s1.sit", SEAT.at().add(0.0, 0.5, 0.0)).text("s1.sit").radius(1.0F).reach(3.6F).then(x -> {
 				x.unspot("s1.sit");

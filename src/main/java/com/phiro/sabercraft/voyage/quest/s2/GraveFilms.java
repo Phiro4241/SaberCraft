@@ -58,7 +58,7 @@ public final class GraveFilms {
 					}
 				})
 				.show(10, s -> s.sound("voyage.house_creak", new Vec3(196.0, 108.0, 292.0), 0.7F, 0.8F))
-				.shot(300, Point.at(190.9, 105.7, 145.0), Point.at(196.0, 104.0, 148.4), Point.at(190.6, 106.4, 144.5), Point.at(198.0, 105.4, 150.0)).fov(0.95).without()
+				.shot(300, Point.at(190.5, 104.9, 149.7), Point.at(195.4, 104.2, 148.0), Point.at(189.7, 106.2, 150.5), Point.at(198.6, 105.5, 149.8)).fov(0.95).without()
 				.at(0, s -> {
 					s.music("music.voyage_farewell");
 					String end = Evening.end(s);
@@ -83,7 +83,7 @@ public final class GraveFilms {
 
 	/** Somebody has made some light. (Alone: she who used to fill it is not there.) */
 	private static Film light(boolean alone) {
-		Film film = Film.of(alone ? "s2.light.alone" : "s2.light").stand(s -> Side.ground(s, 197.0, 103.6, 149.0, 125.0F)).music("music.voyage_farewell")
+		Film film = Film.of(alone ? "s2.light.alone" : "s2.light").stand(s -> Side.ground(s, 194.5, 103.6, 145.7, 21.0F)).music("music.voyage_farewell")
 				.shot(150, Point.at(196.6, 104.5, 150.2), Point.at(193.9, 104.4, 147.4), Point.at(196.9, 104.7, 149.6), Point.at(194.0, 104.6, 147.2)).fov(0.86)
 				.at(0, s -> {
 					Evening.people(s);
@@ -96,7 +96,7 @@ public final class GraveFilms {
 			film.say(40, "wenna", "s2.none.1");
 		}
 
-		film.shot(420, Point.at(190.9, 105.7, 145.0), Point.at(196.0, 104.2, 148.6), Point.at(189.9, 107.2, 143.4), Point.at(199.0, 105.4, 151.0)).fov(0.95);
+		film.shot(420, Point.at(190.5, 104.9, 149.7), Point.at(195.6, 104.2, 148.2), Point.at(189.2, 107.0, 151.0), Point.at(199.0, 105.4, 150.4)).fov(0.95);
 
 		for (int i = 0; i < 7; i++) {
 			film.show(6 + i * 24, s -> rings(s, false));

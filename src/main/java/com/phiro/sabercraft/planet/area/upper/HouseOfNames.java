@@ -292,7 +292,8 @@ final class HouseOfNames {
 				}
 
 				double x = 194 + side * (this.room[z - STERN] - 0.5);
-				this.c.prop("names_panel", x, FEET, z + 1, side < 0 ? -90 : 90, z * 3 + (side > 0 ? 1 : 0));
+				// (Beside the free place hangs one without a lamp before its neighbour.)
+				this.c.prop("names_panel", x, FEET, z + 1, side < 0 ? -90 : 90, z * 3 + (side > 0 ? z == 298 ? 1001 : 1 : 0));
 
 				if (z > STERN + 8) {
 					this.c.prop("names_lamps", x, FEET + 4.0, z + 1, side < 0 ? -90 : 90, z + (side > 0 ? 40 : 0));
@@ -650,11 +651,19 @@ final class HouseOfNames {
 		double x = 194 + this.room[299 - STERN] - 0.5;
 		this.c.prop("names_plaque", x, FEET + 1.0, 300.0, 90, 0);
 		this.c.mark("names.new", x - 1.6, FEET, 300.0, -90);
-		this.c.overlay("names.carved.jorin", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 1));
-		this.c.overlay("names.carved.tam", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 2));
-		this.c.overlay("names.carved.stroke", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 4));
+		this.carved("names.carved.jorin", x, 1);
+		this.carved("names.carved.tam", x, 2);
+		this.carved("names.carved.stroke", x, 4);
 		this.c.zone("area.names", 180, 95, 256, 209, 130, 320, false);
 		this.c.zone("in.names", 184, FEET - 0.5, 274.6, 204, 123, 315, true);
 		this.c.zone("in.names.crypt", 185, FEET - 8, 281, 203, FEET - 1, 304, true);
+	}
+
+	/** The free place with something on it, and a small lamp before it. (A prop alone is no change of the land that a client would see at once; the light is.) */
+	private void carved(String overlay, double x, int kind) {
+		this.c.overlay(overlay, () -> {
+			this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, kind);
+			Building.light(this.c, x - 1.0, FEET + 2, 300.0, 10);
+		});
 	}
 }

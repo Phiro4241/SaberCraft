@@ -74,8 +74,11 @@ public final class RideHud implements HudElement {
 		RideBody b = RideClient.body;
 
 		if (b != null) {
-			speed(graphics, font, width, height, b, partial);
-			keys(graphics, client.options, font, width, height, partial);
+			// (Nobody has to know the keys of an engine that is off, nor how fast it goes.)
+			if (!VoyageClient.has("tmp.boat.dead")) {
+				speed(graphics, font, width, height, b, partial);
+				keys(graphics, client.options, font, width, height, partial);
+			}
 		}
 
 		if (RideGame.racing) {
