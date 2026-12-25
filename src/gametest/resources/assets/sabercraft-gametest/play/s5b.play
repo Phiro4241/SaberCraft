@@ -1,7 +1,7 @@
 # Side quest 5: the two other endings, English, begun at the hatch; the second after the last mission.
 enter - falcon.landed,has.speeder,seen.ride.speeder
 done m1 m2 m3
-loose on; lang en; wait 40; hour 19
+loose on; quick window; lang en; wait 40; hour 19
 at 181 ~ 634 90 10; wait 40
 mark w.hatch 176 ~ 634.6 0; go w.hatch 10; wait 20
 expect at:s5.hatch; shot s5b_hatch

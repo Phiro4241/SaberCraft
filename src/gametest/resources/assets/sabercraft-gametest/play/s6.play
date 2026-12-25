@@ -1,7 +1,7 @@
 # Side quest 6, German: the four sheets in the order of the table, wrong turns at the board, somebody let go, a beast beaten, a bucket kept, a lamp that says nothing; the fifth sheet.
 enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,skill.pull,skill.leap,skill.lamplight,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.lamplight
 done m1 m2 m3 m4
-loose on; lang de; wait 40; hour 14
+loose on; quick window; lang de; wait 40; hour 14
 run start s6
 at 300.2 86 262.4 180 5; wait 20; heard 10; shot s6_board
 # the third sheet, another one after all, then the first

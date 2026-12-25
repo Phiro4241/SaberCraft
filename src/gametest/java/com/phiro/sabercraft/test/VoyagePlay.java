@@ -967,6 +967,7 @@ public final class VoyagePlay {
 				throw new AssertionError("nobody speaks");
 			}
 
+			SaberCraft.LOGGER.info("PLAY says {}, {} answers{}", talk.keyForTest(), talk.answersForTest(), answer < 0 ? "" : ": number " + (answer + 1));
 			talk.goForTest(answer);
 		});
 

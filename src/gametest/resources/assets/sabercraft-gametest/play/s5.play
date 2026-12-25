@@ -1,7 +1,7 @@
 # Side quest 5 from the dial to the glass: the engine done wrong and right, the tape, out and back by the numbers; three endings, both languages, a login in between, after the last mission.
 enter - falcon.landed,has.speeder,seen.ride.speeder
 done m1 m2 m3
-loose on; lang de; wait 40; hour 12
+loose on; quick window; lang de; wait 40; hour 12
 at 348.4 53 505.6 0 10
 wait 30
 by s5.radio.0; wait 5; shot s5_radio

@@ -375,7 +375,8 @@ final class Ruins {
 	private static void passage(Canvas c) {
 		// East, then north; a round vault five high.
 		hall(c, 717, 246, 720, 270, Y, (x, z) -> x == 717 || x == 720 ? 4 : 5);
-		c.clear(717, Y, 266, 717, Y + 3, 270);
+		// (Through its western wall the doorway of the first hall goes on.)
+		c.clear(716, Y, 266, 717, Y + 3, 270);
 
 		for (int z = 249; z <= 264; z += 5) {
 			for (int x : new int[] {717, 720}) {
@@ -458,6 +459,10 @@ final class Ruins {
 				}
 			}
 		}
+
+		// The passage comes in through its western wall.
+		c.fill(725, Y, 247, 726, Y + 4, 250, (x, y, z) -> y < Y + 5 - (z == 247 || z == 250 ? 1 : 0) ? Blocks.AIR.defaultBlockState() : null);
+		c.fill(725, Y - 1, 247, 726, Y - 1, 250, FLOOR);
 
 		// The front part: two rows of round pillars.
 		for (int z : new int[] {250, 256}) {
@@ -680,6 +685,8 @@ final class Ruins {
 	private static void water(Canvas c) {
 		// From the long hall round a corner.
 		hall(c, 732, 310, 736, 318, Y, (x, z) -> x == 732 || x == 736 ? 4 : 5);
+		// (Its northern wall is the doorway of the second hall.)
+		c.clear(732, Y, 309, 736, Y + 3, 309);
 		c.fill(732, Y, 308, 736, Y + 3, 311, (x, y, z) -> z < 310 ? null : Blocks.AIR.defaultBlockState());
 
 		// The cave: natural rock, old floors standing in it.

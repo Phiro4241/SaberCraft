@@ -1,6 +1,6 @@
 # Side quest 6 after the last mission: everybody finds other words; nobody answers the call; the pot; the recall.
 enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,c2.denn.free
-loose on; lang de; wait 40; hour 11
+loose on; quick window; lang de; wait 40; hour 11
 run start s6
 at 300.2 86 262.4 180 5; heard 10; through 1 1; wait 10; expect at:s6.crash
 stage s6.pilot; wait 60; talk vesko; through 2 1 1 1 2 1; wait 60; expect s6.a.dock
