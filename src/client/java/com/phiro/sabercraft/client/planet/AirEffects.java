@@ -35,6 +35,7 @@ public final class AirEffects {
 		VoyageEffects.add("glow", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.7, size * 1.1).life(34).in(9).colour(0xFFD9A0).alpha(0.9));
 		VoyageEffects.add("ring", (level, at, size) -> Puffs.add(at, EffectsTiles.RING).light().size(size * 0.2, size * 1.8).life(24).in(2).colour(0xBFEFE6).alpha(0.8));
 		VoyageEffects.add("lampflare", AirEffects::lampflare);
+		VoyageEffects.add("glint", AirEffects::glint);
 		VoyageEffects.add("debris", AirEffects::debris);
 		VoyageEffects.add("leaves", AirEffects::leaves);
 		VoyageEffects.add("embers", AirEffects::embers);
@@ -142,6 +143,12 @@ public final class AirEffects {
 			Puffs.add(at, EffectsTiles.FLAKE).speed(Math.cos(a) * v, 0.12 + 0.18 * random.nextDouble() * Math.sqrt(size), Math.sin(a) * v).gravity(0.017).drag(0.97)
 					.size(0.03 + 0.05 * random.nextDouble(), 0.03).life(24 + random.nextInt(20)).turn(random.nextInt(360), spread(random) * 14.0).colour(0xFFFBF2).lit(level).bounce();
 		}
+	}
+
+	/** The sun in a piece of glass, far away. */
+	private static void glint(ClientLevel level, Vec3 at, double size) {
+		Puffs.add(at, EffectsTiles.STAR).light().size(size * 0.5, size * 2.2).life(9).in(2).colour(0xFFFFFF);
+		Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.8, size * 1.1).life(7).in(2).colour(0xFFFFF0).alpha(0.9);
 	}
 
 	private static void lampflare(ClientLevel level, Vec3 at, double size) {

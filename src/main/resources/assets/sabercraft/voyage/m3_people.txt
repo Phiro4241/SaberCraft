@@ -33,7 +33,7 @@ tamsin: Das ist ein Anfang. Kein guter. | That's a start. Not a good one.
 * Wie bist du rausgekommen? | How did you get out?
 * Du lebst. | You're alive.
 tamsin: Das Schiff ist auseinandergebrochen. Meine Tür auch. Andere warten auf Hilfe, ich hab auf Materialermüdung gewartet. | The ship broke apart. So did my door. Other people wait for help. I waited for metal fatigue.
-~: Sie springt herunter. Sie landet weich, und trotzdem hält sie sich danach kurz die Seite. | She jumps down. She lands softly, and still holds her side for a moment.
+~: Sie springt herunter. Sie landet weich, und trotzdem hält sie sich danach kurz die Seite. <<do m3.jump>> | She jumps down. She lands softly, and still holds her side for a moment.
 tamsin: Tamsin Rhee. Graue Staffel. Oder was davon übrig ist, also ich. | Tamsin Rhee. Grey Squadron. Or what's left of it, which is me.
 * Und warum bist du hier? | And why are you here?
 * {player}. | {player}.
@@ -42,7 +42,7 @@ tamsin: Weil du hier bist. Ich folge dir seit der Stadt. Ich wollte wissen, für
 tamsin: Und jetzt seh ich dich zwei Stunden lang Kindergurte zählen. | And now I've watched you counting children's belts for two hours.
 * Irgendwer muss es tun. | Somebody has to.
 * Ich weiß selbst nicht, warum. | I don't know why myself. <<add m3.tamsin.true>>
-tamsin: Der Logbuchkern steckt nicht im Tresor. Den Tresor hatten schon andere offen. Such da, wo die Notraketen sind. | The log core isn't in the safe. Other people have had the safe open. Look where they keep the flares.
+tamsin: Der Logbuchkern steckt nicht im Tresor. Den Tresor hatten schon andere offen. Such da, wo Soldaten nicht suchen. | The log core isn't in the safe. Other people have had the safe open. Look where soldiers don't.
 * Danke. | Thanks.
 * Heißt das, du hilfst mir? | Does that mean you're helping me?
 tamsin: Das heißt, ich sitze auf dem Dach und hab eine Waffe. Mehr heißt es nicht. <<set m3.tamsin.met>> | It means I'm sitting on the roof and I've got a gun. That's all it means.
@@ -100,7 +100,6 @@ kestrel^: Nur noch eins: Auf der Liste der Jäger steht eine, die nicht auf dem 
 * Sechs. | Six.
 kestrel^: Jemand, der nicht gefragt werden will. | Somebody who doesn't want to be asked.
 
-$m3.glint.k = {player}. Nicht hinsehen. Auf dem Kamm im Südwesten hat eben etwas geblitzt. | {player}. Don't look. Something just flashed on the ridge, to the south-west.
 $m3.glint.t = Nicht hinsehen. Kamm, Südwesten. Da hat jemand ein Fernglas und keine Ahnung von der Sonne. | Don't look. Ridge, south-west. Somebody's got binoculars and no idea about the sun.
 $m3.glint.2 = Jetzt. Ganz beiläufig. | Now. Casually.
 $m3.glint.3 = Er rennt! | He's running!

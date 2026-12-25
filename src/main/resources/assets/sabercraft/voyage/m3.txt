@@ -18,14 +18,13 @@ $goal.m3.hale = Geh hin. | Go to him.
 $goal.m3.legs = Setz dich, wenn du willst. | Sit down, if you like.
 
 $use.m3.board = Die Spuren auslegen | Lay out the traces
-$use.m3.log = Etwas steckt hinter der Klappe | There's something behind the flap
+$use.m3.log = Ein Bündel hängt noch da | One bundle is still hanging here
 $use.m3.boat = Das kleine Boot aufheben | Pick up the little boat
 $use.m3.sit = An die Kante setzen | Sit down on the edge
 $use.m3.cockpit = Den Kursspeicher einschalten | Switch on the course memory
 $use.m3.coat = Ein Mantel am Haken | A coat on a hook
+$use.m3.seat = Hinsetzen | Sit down
 $use.m3.well = Wasser schöpfen | Draw some water
-
-$fail.m3.lost = Nur noch Staub. | Nothing but dust.
 
 # On the way.
 $m3.ready.dax = Das Lied zeigt mitten in die Salzebene. Da ist nichts. Da ist so viel nichts, dass die Karte aufhört. | The song points right into the middle of the Salt Flats. There's nothing there. There's so much nothing that the map stops.
@@ -37,12 +36,12 @@ $m3.arrive.2 = Schau dir an, wie es liegt. | Look at the way it's lying.
 $m3.arrive.k = „Zweites Versprechen“. Steht am Bug. Ein Kinderbuchname für ein Schiff. | "Second Promise". It's on the bow. Funny name for a ship. Sounds like a children's book.
 
 # What one sees when one looks closely.
-$m3.see.belts = Achtundzwanzig Sitze, achtundzwanzig Gurte. Ganz hinten ist einer abgeschnitten und neu vernäht. Sehr kurz. | Twenty-eight seats, twenty-eight belts. At the very back one has been cut and sewn again. Very short.
-$m3.see.cups = Neunundzwanzig Becher, abgewaschen. Unter jedem stand ein Name. Jemand hat sie ausgekratzt, einen nach dem anderen. Ordentlich. | Twenty-nine mugs, washed up. There was a name on the bottom of each. Somebody scratched them out, one by one. Neatly.
-$m3.see.log = In Ölpapier gewickelt, hinter der Klappe für die Notraketen. Hier sucht man zuletzt. | Wrapped in oilcloth, behind the flap for the flares. The last place anybody would look.
+$m3.see.belts = Achtundzwanzig Sitze, achtundzwanzig Gurte. Ganz hinten ist einer mit dem Messer gekürzt. Der Rest liegt noch auf dem Boden. | Twenty-eight seats, twenty-eight belts. At the very back one was cut short with a knife. The rest of it is still lying on the floor.
+$m3.see.cups = Achtundzwanzig kleine Becher und ein großer, abgewaschen. Unter jedem Haken stand ein Name. Jemand hat die Namen ausgekratzt, einen nach dem anderen. Ordentlich. | Twenty-eight small mugs and a big one, washed up. There was a name under every hook. Somebody scratched them out, one by one. Neatly.
+$m3.see.log = In ein Kinderhemd gewickelt: der Logbuchkern. Bis hierher hat keiner gesucht. Es waren ja nur kleine Haken. | Wrapped in a child's shirt: the log core. Nobody searched this far. They were only little hooks, after all.
 $m3.see.scorch = Die Ränder der Löcher sind nach innen gebogen. Eine gerade Reihe, von oben. | The edges of the holes are bent inwards. A straight row, from above.
 $m3.see.boat = Eine Lampe, ein J. Der Kiel ist blank vom Anfassen. | A lamp, a J. The keel is shiny from being held.
-$m3.see.ramp = Die Kurbel der Rampe hängt wieder an ihrem Haken. | The hand crank for the ramp is back on its hook.
+$m3.see.ramp = Die Rampe ist ausgefahren bis zum letzten Zahn. So etwas fällt nicht auf. So etwas kurbelt jemand herunter. | The ramp is out to its very last notch. A thing like that doesn't fall open. Somebody winds it down.
 $m3.see.crust = Das Salz unter dem Bug ist zu Glas geschmolzen. Darunter, älter: der Abdruck einer Kufe. | The salt under the bow has melted to glass. Underneath, older: the print of a landing skid.
 $m3.see.cockpit = Zwei Kurse. Der erste führt fort von Osmara. Der zweite wieder hierher, neunzehn Stunden später. | Two courses. The first leads away from Osmara. The second leads back here, nineteen hours later.
 $m3.see.coat = Ein Frauenmantel. In der Tasche ein Streichholzheft, leer bis auf das letzte. | A woman's coat. In the pocket a book of matches, empty except for the last one.
@@ -51,11 +50,14 @@ $m3.see.well = Kalt, und kein bisschen salzig. Jemand hat ein Schild hingehängt
 # Nudges: from whoever is there.
 $m3.nudge.belts = Der große Raum in der Mitte. Zähl mal die Sitze. | The big room in the middle. Try counting the seats.
 $m3.nudge.cups = Warst du schon in der Küche? Da stehen noch die Becher. | Have you been to the galley yet? The mugs are still there.
-$m3.nudge.log = Wo würdest du was verstecken, das keiner finden soll? Nicht im Tresor. | Where would you hide something nobody's supposed to find? Not in the safe.
+$m3.nudge.log = Wo würdest du was verstecken, das keiner finden soll? Geh mal nach oben, zum Gepäck. | Where would you hide something nobody's supposed to find? Try upstairs, where they kept the luggage.
 $m3.nudge.scorch = Von außen hab ich Löcher gesehen. Geh mal ganz herum. | I saw holes from the outside. Walk all the way round.
-$m3.nudge.boat = In den Kabinen liegt noch Kram auf dem Boden. | There's still stuff on the floor in the cabins.
+$m3.nudge.boat = Im großen Raum ist Salz hereingeweht. Schau, was drin steckt. | Salt has blown into the big room. See what's stuck in it.
 $m3.nudge.ramp = Wie sind die eigentlich hier rausgekommen? | How did they get out of here, anyway?
 $m3.nudge.crust = Schau dir das Salz an. Vorn, unter dem Bug. | Have a look at the salt. At the front, under the bow.
+
+$m3.see.ridge = Zwei Knie, zwei Ellenbogen, im Salz abgedrückt. Und kein Krümel Salz darauf. | Two knees, two elbows, printed in the salt. And not a grain of salt has settled in them.
+$m3.see.seat = Du setzt dich, nur kurz. Der Gurt geht bei dir nicht zu. | You sit down, just for a moment. The belt won't close on you.
 
 $m3.found.1 = Hm. | Hm.
 $m3.found.3 = Das passt nicht zusammen. | That doesn't add up.
@@ -88,3 +90,25 @@ farmer: Zwei Tage später kamen die Flieger und haben aufgeräumt. Mein Vater ha
 @quiet
 farmer: Ruhig war's, als das Meer weg war. Jetzt ist es bloß leise. | It was quiet when the sea was gone. Now it just doesn't make a sound.
 -> ship
+
+# --- What the room remembers ---
+
+$m3.seats.1 = Abzählen. So laut, dass ich es hinten höre. | Count off. Loud enough for me to hear it at the back.
+$m3.seats.2 = Eins! | One!
+$m3.seats.3 = Zwei. | Two.
+$m3.seats.4 = Drei! Er hat mich getreten. | Three! He kicked me.
+$m3.seats.5 = Vier. Hab ich nicht. | Four. Did not.
+$m3.seats.6 = … elf. Zwölf. | ... eleven. Twelve.
+$m3.seats.7 = Neunzehn! | Nineteen!
+$m3.seats.8 = … sechsundzwanzig. Siebenundzwanzig. | ... twenty-six. Twenty-seven.
+$m3.seats.9 = Und du? | And you?
+$m3.seats.10 = Achtundzwanzig. | Twenty-eight.
+$m3.seats.11 = Der ist dir viel zu weit. Halt mal still. | That's much too big for you. Hold still.
+$m3.seats.12 = Und er? | What about him?
+$m3.seats.13 = Er kommt nach. | He'll come after us.
+$m3.seats.14 = Versprochen? | Promise?
+$m3.seats.15 = Versprochen. | Promise.
+$m3.seats.16 = Das hat er auch gesagt. | That's what he said, too.
+$m3.seats.me = Deine Hand liegt auf dem letzten Sitz. Du weißt nicht, seit wann. | Your hand is resting on the last seat. You don't know since when.
+
+$item.m3.boat = Ein kleines Boot aus Holz | A little wooden boat
