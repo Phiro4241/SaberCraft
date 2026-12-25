@@ -20,7 +20,7 @@ import net.minecraft.util.Mth;
 public final class VoyageCredits {
 	private static final int GOLD = 0xE8C46A;
 	private static final int CREAM = 0xF2ECDC;
-	private static final int PALE = 0xB9B3A4;
+	private static final int PALE = 0xD6CCB4;
 	/** Ticks between two rows, and how long one takes to come. */
 	private static final int STEP = 11;
 	private static final int IN = 16;
@@ -79,12 +79,14 @@ public final class VoyageCredits {
 
 		switch (kind) {
 			case "title" -> {
+				veil(graphics, width, height, 70, 110, in(t, 0) * all * 0.3F);
 				tracked(graphics, font, words(head), width / 2.0F, height * 0.36F, 1.0F, 3, GOLD, in(t, 0) * all);
 				rule(graphics, width / 2, Math.round(height * 0.36F) + 15, Math.round(54 * in(t, 6)), in(t, 6) * all);
 				large(graphics, font, rows.isEmpty() ? "" : words(rows.getFirst().name), width, Math.round(height * 0.36F) + 25, in(t, 14) * all);
 			}
 			case "line" -> {
 				String text = words(head);
+				veil(graphics, width, height, font.width(text) / 2 + 8, 80, in(t, 0) * all * 0.34F);
 				graphics.text(font, text, (width - font.width(text)) / 2, height / 2 - 4, colour(CREAM, in(t, 0) * all));
 			}
 			case "credit" -> {
@@ -104,6 +106,7 @@ public final class VoyageCredits {
 		int high = 24 + rows.size() * 17;
 		int y = (height - high) / 2;
 		int left = (width - WIDE) / 2;
+		veil(graphics, width, height, WIDE / 2 + 16, 92, in(t, 0) * all * 0.62F);
 		tracked(graphics, font, words(head), width / 2.0F, y, 1.0F, 2, GOLD, in(t, 0) * all);
 		rule(graphics, width / 2, y + 13, Math.round(WIDE / 2.0F * in(t, 4)), in(t, 4) * all * 0.8F);
 		y += 24;
@@ -134,6 +137,19 @@ public final class VoyageCredits {
 			}
 
 			y += 17;
+		}
+	}
+
+	/** The picture goes a little darker behind the words, softly to both sides. */
+	private static void veil(GuiGraphicsExtractor graphics, int width, int height, int half, int soft, float strong) {
+		for (int x = 0; x < width; x += 2) {
+			float off = (Math.abs(x + 1 - width / 2.0F) - half) / soft;
+			float share = 1.0F - Mth.clamp(off, 0.0F, 1.0F);
+			int alpha = Math.round(share * share * (3.0F - 2.0F * share) * strong * 255.0F);
+
+			if (alpha > 3) {
+				graphics.fill(x, 0, x + 2, height, alpha << 24 | 0x0B0D12);
+			}
 		}
 	}
 

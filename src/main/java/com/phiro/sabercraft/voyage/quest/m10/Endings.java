@@ -108,6 +108,7 @@ public final class Endings {
 
 	/** He stands on the plate that gives way, the one who was taken waits by the gap, the great one is still there. */
 	private static void scene(VoyageSession s) {
+		s.show("choir.light", false);
 		s.show("choir.sunk.2", true);
 		s.showNow("choir.lamps", true);
 		s.showNow("choir.awake", true);
@@ -235,7 +236,7 @@ public final class Endings {
 				.stand(s -> aboard(-1.35, 0.0))
 				.end("town.slip.foot")
 				.music("music.voyage_dawn")
-				.shot(170, Point.at(398.0, 78.0, 306.0), Point.at(360.0, 74.0, 276.0), Point.at(392.0, 73.0, 300.0), Point.at(356.0, 76.0, 274.0))
+				.shot(170, seat(-3.5, 5.2, -13.0), Point.at(352.0, 77.0, 268.0), seat(-1.6, 2.7, -6.6), Point.at(350.0, 76.0, 267.0))
 				.fadeIn(40).free()
 				.at(0, s -> {
 					boat(s, elin, true);
@@ -275,15 +276,16 @@ public final class Endings {
 		}
 
 		// Two on a bench, a hand's breadth apart, and nobody knows how to begin.
-		return film.shot(196, Point.at(336.6, 87.7, 271.2), Point.at(341.6, 87.0, 266.8), Point.at(336.0, 88.4, 272.4), Point.at(343.0, 87.0, 266.0))
-				.fadeIn(16).without()
+		return film.shot(210, Point.at(338.6, 87.5, 262.7), Point.at(341.7, 87.2, 265.5), Point.at(336.0, 88.7, 260.0), Point.at(342.0, 88.2, 265.6))
+				.fadeIn(16).without().free().fov(0.8, 0.86)
 				.at(0, s -> {
-					s.dismiss(elin ? "elin" : "dax");
-					Actor mother = s.cast("wenna", Where.map(341.75, 86.5, 266.9, 90.0F));
-					mother.at(Where.map(341.75, 86.5, 266.9, 90.0F));
+					s.dismiss("elin");
+					s.dismiss("dax");
+					Actor mother = s.cast("wenna", Where.map(341.75, 86.5, 265.95, 90.0F));
+					mother.at(Where.map(341.75, 86.5, 265.95, 90.0F));
 					mother.pose(Actor.Pose.SIT).act("listen");
 					Actor jorin = s.actor("jorin");
-					jorin.at(Where.map(341.75, 86.5, 265.7, 90.0F));
+					jorin.at(Where.map(341.75, 86.5, 264.8, 90.0F));
 					jorin.pose(Actor.Pose.SIT).act("");
 				})
 				.at(80, s -> s.actor("wenna").act("handhold"))
@@ -363,20 +365,21 @@ public final class Endings {
 				.stand(s -> aboard(-1.35, 0.0))
 				.end("town.slip.foot")
 				.music("music.voyage_dawn")
-				.shot(170, Point.at(398.0, 78.0, 306.0), Point.at(360.0, 74.0, 276.0), Point.at(392.0, 73.0, 300.0), Point.at(356.0, 76.0, 274.0))
+				.shot(170, seat(-3.5, 5.2, -13.0), Point.at(352.0, 77.0, 268.0), seat(-1.6, 2.7, -6.6), Point.at(350.0, 76.0, 267.0))
 				.fadeIn(40).free()
 				.at(0, s -> {
 					boat(s, elin, false);
 					quay(s, elin);
 					helmet(s, Where.map(347.5, 86.0, 263.2, -60.0F));
+					s.actor("sefa").at(Where.map(350.4, 86.0, 256.4, -20.0F));
 				})
 				.show(30, s -> s.sound("voyage.gull", new Vec3(360.0, 90.0, 280.0), 1.0F, 1.0F))
-				.shot(120, Point.at(350.2, 87.3, 265.6), Point.at(347.4, 86.2, 263.2), Point.at(349.4, 86.7, 264.9), Point.at(347.5, 86.2, 263.2))
-				.fov(0.8).without()
+				.shot(120, Point.at(349.9, 86.9, 264.8), Point.at(347.5, 86.4, 263.2), Point.at(349.0, 86.55, 264.1), Point.at(347.5, 86.28, 263.2))
+				.fov(0.8, 0.72).without().free()
 				.show(10, s -> s.sound("voyage.sea_memory", new Vec3(350.0, 84.0, 264.0), 0.9F, 1.0F))
 				.radio(46, "dax", "m10.quay.3")
-				.shot(150, Point.at(349.4, 87.6, 260.2), Point.at(346.4, 87.0, 264.4), Point.at(349.8, 87.8, 260.0), Point.at(346.4, 87.0, 264.2))
-				.fov(0.86).without()
+				.shot(150, Point.at(349.4, 86.8, 265.6), Point.at(346.9, 86.9, 263.4), Point.at(349.9, 86.9, 266.1), Point.at(346.9, 87.0, 263.4))
+				.fov(0.82).without().free()
 				.at(0, s -> {
 					Actor wenna = s.cast("wenna", Where.map(346.4, 86.0, 264.6, -90.0F));
 					wenna.at(Where.map(346.6, 86.0, 263.6, -80.0F));
@@ -433,8 +436,8 @@ public final class Endings {
 				// Three seconds of nothing.
 				.shot(70, Point.at(690.0, 26.0, 398.0), Point.at(690.0, 5.0, 398.2), Point.at(690.0, 24.0, 398.0), Point.at(690.0, 5.0, 398.2))
 				.free().grey(0.3)
-				.shot(150, Point.at(684.6, 18.2, 378.4), Point.at(688.2, 17.7, 382.8), Point.at(685.0, 18.0, 378.8), Point.at(688.2, 17.8, 382.8))
-				.fov(0.88)
+				.shot(150, Point.at(685.6, 18.1, 379.2), Point.at(688.1, 17.7, 382.6), Point.at(685.9, 18.0, 379.6), Point.at(688.1, 17.8, 382.6))
+				.fov(0.8).free()
 				.at(16, s -> {
 					// Where the stone is missing stands one more of them; eleven, with one lamp's glass at his belt.
 					Actor kid = Ring.echo(s, "m10.last", "echo:child:28", new Where(Where.PLANET, GAP.add(0.2, 0.0, 0.3), 180.0F), 1.0F);
@@ -464,30 +467,38 @@ public final class Endings {
 				.stand(s -> aboard(-1.35, 0.0))
 				.end("town.slip.foot")
 				.music("none")
-				.shot(150, Point.at(366.0, 74.0, 304.0), Point.at(376.0, 67.0, 284.0), Point.at(364.0, 71.0, 300.0), Point.at(376.0, 67.0, 284.0))
+				.shot(150, Point.at(367.6, 72.4, 298.6), Point.at(376.0, 67.4, 284.0), Point.at(369.4, 69.6, 294.6), Point.at(375.6, 67.2, 283.8))
 				.fadeIn(40).free()
 				.at(0, s -> {
 					boat(s, elin, false);
 					quay(s, elin);
 				})
 				.show(90, s -> s.sound("voyage.singer_call", new Vec3(440.0, 70.0, 300.0), 2.0F, 0.9F))
-				.shot(116, seat(-0.9, 1.6, 2.6), seat(0.0, 1.25, 0.3), seat(-0.7, 1.6, 2.4), seat(0.0, 1.3, 0.3))
-				.fov(0.86)
+				.shot(116, seat(-1.9, 1.95, 2.9), seat(-0.1, 1.6, 0.8), seat(-1.7, 1.95, 2.7), seat(-0.1, 1.62, 0.8))
+				.fov(0.84).free()
+				.at(0, s -> s.actor("kestrel").act("listen"))
 				.say(12, "kestrel", "m10.deep.1")
-				.shot(190, Point.at(368.0, 72.0, 280.0), Point.at(460.0, 68.0, 296.0), Point.at(370.0, 71.0, 281.0), Point.at(460.0, 70.0, 296.0))
-				.free().without().fov(0.74, 0.64)
+				// Between two rocks, against the sun, and it takes its time.
+				.shot(214, Point.at(462.0, 71.0, 290.0), Point.at(532.0, 71.0, 294.0), Point.at(464.0, 70.4, 291.0), Point.at(532.0, 73.0, 293.0))
+				.free().without().fov(0.78, 0.7)
 				.at(0, s -> {
 					s.music("music.voyage_dawn");
 					double fog = Crossing.fog();
-					Actor singer = s.cast("m10.far", "singer", Where.map(520.0, fog - 24.0, 330.0, 40.0F));
+					Actor singer = s.cast("m10.far", "singer", Where.map(534.0, fog - 36.0, 344.0, 180.0F));
 					singer.attentive = false;
 					singer.safe = true;
-					singer.ride(Track.from(520.0, fog - 26.0, 336.0).to(60, 492.0, fog - 6.0, 316.0).to(80, 466.0, fog - 2.0, 297.0).to(60, 446.0, fog - 8.0, 282.0).to(50, 428.0, fog - 26.0, 268.0), () -> s.dismiss("m10.far"));
+					singer.act("sing");
+					singer.ride(Track.from(534.0, fog - 36.0, 344.0).to(52, 531.0, fog - 6.0, 317.0).to(58, 528.0, fog + 7.0, 296.0).to(58, 526.0, fog - 6.0, 274.0).to(50, 524.0, fog - 36.0, 250.0), () -> s.dismiss("m10.far"));
 				})
-				.at(76, s -> s.actor("m10.far").act("sing"))
-				.show(78, s -> s.sound("voyage.singer_call", new Vec3(430.0, 74.0, 296.0), 2.4F, 0.78F))
-				.say(100, elin ? "elin" : "wenna", "m10.deep.2")
-				.shot(150, Point.at(398.0, 78.0, 306.0), Point.at(360.0, 74.0, 276.0), Point.at(392.0, 73.0, 300.0), Point.at(356.0, 76.0, 274.0))
+				.at(40, s -> s.effect("spray", new Vec3(530.0, Crossing.fog(), 306.0), 12.0))
+				.at(56, s -> s.effect("splash", new Vec3(530.0, Crossing.fog(), 310.0), 12.0))
+				.at(142, s -> s.effect("spray", new Vec3(526.0, Crossing.fog(), 260.0), 12.0))
+				.at(156, s -> s.effect("splash", new Vec3(526.0, Crossing.fog(), 264.0), 14.0))
+				.show(40, s -> s.sound("voyage.geyser", new Vec3(480.0, 68.0, 294.0), 2.0F, 0.6F))
+				.show(74, s -> s.sound("voyage.singer_call", new Vec3(476.0, 74.0, 292.0), 2.4F, 0.78F))
+				.show(150, s -> s.sound("voyage.boom_far", new Vec3(476.0, 68.0, 290.0), 1.6F, 0.6F))
+				.say(120, elin ? "elin" : "wenna", "m10.deep.2")
+				.shot(150, seat(-1.6, 2.7, -6.6), Point.at(350.0, 76.0, 267.0), seat(-4.0, 6.4, -14.0), Point.at(352.0, 77.0, 268.0))
 				.free()
 				.say(16, "kestrel", "m10.deep.3")
 				.fadeOut(44);
@@ -496,7 +507,7 @@ public final class Endings {
 	// --- The boat and the quay in the first light ------------------------------------------------------------------------------------
 
 	/** The boat heads for the great lamp. */
-	private static final float HEADS = 58.0F;
+	private static final float HEADS = 122.0F;
 
 	private static Where aboard(double ahead, double left) {
 		return new Where(Where.PLANET, step(left, 0.34, ahead), HEADS);
@@ -548,7 +559,7 @@ public final class Endings {
 
 	/** His helmet, and nobody in it. */
 	static Actor helmet(VoyageSession s, Where where) {
-		Actor helmet = s.cast("m10.helmet", "jorin:helmet", new Where(where.place(), where.at().subtract(0.0, 1.55, 0.0), where.yaw()));
+		Actor helmet = s.cast("m10.helmet", "jorin:helmet", new Where(where.place(), where.at().subtract(0.0, 1.36, 0.0), where.yaw()));
 		helmet.name = "";
 		helmet.attentive = false;
 		helmet.safe = true;

@@ -489,15 +489,7 @@ public final class Choir {
 
 			int number = k;
 			pillar(c, "singer", k, px, Y + 1, pz, in(a));
-			c.overlay("choir.singer", () -> {
-			// So that one sees who has come up behind the broken edge.
-			for (int y = 11; y <= 32; y += 7) {
-				Rock.glow(c, 683.0, y, 392.6, 15);
-				Rock.glow(c, 697.0, y, 392.6, 15);
-				Rock.glow(c, 690.0, y + 3, 389.6, 15);
-			}
-		});
-		c.overlay("choir.awake", () -> {
+			c.overlay("choir.awake", () -> {
 				pillar(c, "singer_lit", number, px, Y + 1, pz, in(a));
 				Rock.glow(c, x(a, RING - 1.4), Y + 3, z(a, RING - 1.4), 11);
 
@@ -604,6 +596,18 @@ public final class Choir {
 		}
 
 		Rock.ledge(c, 1.6, 4, 9.0, (x, y, z) -> null, OsmaraBlocks.QUAY.slab(), 680, 6, 393, 672, 6.5, 396, 664, 9.5, 393, 660.5, 13, 386, 660, 17, 379.5, 665.5, 17, 377.0);
+		c.overlay("choir.singer", () -> {
+			// So that one sees who has come up behind the broken edge, and who stands in front of it.
+			for (int y = 11; y <= 32; y += 7) {
+				Rock.glow(c, 683.0, y, 392.6, 15);
+				Rock.glow(c, 697.0, y, 392.6, 15);
+				Rock.glow(c, 690.0, y + 3, 389.6, 15);
+			}
+
+			Rock.glow(c, 687.0, 20, 379.6, 12);
+			Rock.glow(c, 685.6, 20, 389.6, 12);
+			Rock.glow(c, 685.0, 18, 399.4, 13);
+		});
 		c.mark("choir.depth", 679.5, c.ground(679.5, 393.3, 10), 393.3, 180);
 	}
 
