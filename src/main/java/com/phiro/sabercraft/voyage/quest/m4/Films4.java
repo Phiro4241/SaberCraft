@@ -90,12 +90,14 @@ public final class Films4 {
 					s.showNow("fort.alarm", false);
 					s.showNow("fort.gate.half", false);
 				})
-				.shot(100, Point.by("", 0.7, 2.1, -3.0), Point.at(396.0, 111.5, 112.2), Point.by("", 0.6, 2.0, -2.6), Point.at(396.0, 112.5, 112.4))
+				.shot(64, Point.at(410.4, 107.7, 105.4), Point.at(415.4, 107.0, 108.0), Point.at(411.0, 107.5, 105.7), Point.at(415.4, 107.1, 108.0))
 				.fadeIn(10)
 				.at(30, s -> s.actor("elin").act("point"))
-				.say(34, "elin", "m4.alarm.1")
-				.shot(80, Point.at(398.6, 113.9, 111.6), Point.near("hale", 0.0, 1.5, 0.0), Point.at(397.6, 113.8, 111.9), Point.near("hale", 0.0, 1.55, 0.0))
-				.fov(0.8)
+				.shot(84, Point.at(414.2, 107.6, 106.6), Point.at(396.0, 111.5, 112.2), Point.at(413.6, 107.8, 106.8), Point.at(393.0, 113.4, 112.8))
+				.fov(0.9, 0.62)
+				.say(8, "elin", "m4.alarm.1")
+				.shot(86, Point.at(394.7, 113.7, 111.2), Point.near("hale", 0.0, 1.5, 0.0), Point.at(394.4, 113.7, 111.6), Point.near("hale", 0.0, 1.55, 0.0))
+				.fov(0.9)
 				.radio(14, "storm", "m4.alarm.2")
 				.at(40, s -> {
 					s.showNow("fort.alarm", true);
@@ -131,7 +133,7 @@ public final class Films4 {
 					s.cast("elin", Where.map(386.4, 106.0, 112.6, 90.0F));
 					s.cast("hale", "fort.control.desk").act("steer");
 				})
-				.shot(96, Point.at(371.4, 107.0, 115.4), Point.at(384.0, 107.2, 112.4), Point.at(372.2, 107.1, 114.8), Point.at(380.0, 107.0, 112.2))
+				.shot(96, Point.at(369.6, 107.4, 112.0), Point.at(386.0, 107.8, 112.4), Point.at(371.4, 107.2, 112.0), Point.at(382.0, 107.2, 112.4))
 				.fadeIn(8)
 				.at(4, s -> s.walk("elin", "fort.gate", 2.6, null))
 				.say(52, "elin", "m4.left.1")
@@ -143,8 +145,8 @@ public final class Films4 {
 				.fov(0.8)
 				.radio(16, "hale", "m4.left.2")
 				.say(66, "elin", "m4.left.3")
-				.shot(130, Point.at(396.6, 113.7, 115.2), Point.near("hale", 0.0, 1.4, 0.0), Point.at(396.0, 113.6, 114.8), Point.near("hale", 0.0, 1.5, 0.0))
-				.fov(0.8)
+				.shot(130, Point.at(389.8, 113.9, 116.4), Point.near("hale", 0.4, 1.2, -0.4), Point.at(390.2, 113.8, 115.9), Point.near("hale", 0.2, 1.4, -0.2))
+				.fov(0.9)
 				.show(0, s -> s.sound("voyage.hammer", Where.of("fort.control").at(), 1.4F, 0.6F))
 				.show(46, s -> s.sound("voyage.hammer", Where.of("fort.control").at(), 1.6F, 0.6F))
 				.say(16, "hale", "m4.left.4")

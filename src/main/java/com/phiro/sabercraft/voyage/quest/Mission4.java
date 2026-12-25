@@ -122,7 +122,7 @@ public final class Mission4 {
 
 		quest.stage("out")
 				.at(s -> Watch.PLACE)
-				.held().armed()
+				.held()
 				.hour(19.0, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
@@ -157,7 +157,7 @@ public final class Mission4 {
 
 		quest.stage("lift")
 				.at("fort.crate")
-				.held().armed()
+				.held()
 				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
@@ -170,7 +170,7 @@ public final class Mission4 {
 
 		quest.stage("cliff")
 				.at("fort.cliff")
-				.held().armed()
+				.held()
 				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
@@ -263,7 +263,7 @@ public final class Mission4 {
 		// The ways meet again: through the house and the vaults to the cells.
 		quest.stage("inside")
 				.at(s -> Where.of(s.has("m4.way.crane") ? "fort.crate.in" : s.has("m4.way.roof") ? "fort.roofs.1" : "fort.grate.in"))
-				.held().armed()
+				.held()
 				.hour(19.5, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("fort.cells")
@@ -286,7 +286,7 @@ public final class Mission4 {
 
 		quest.stage("cells")
 				.at(s -> Where.of(s.has("m4.way.walk") ? "fort.cells" : "fort.cell.1.door"))
-				.held().armed()
+				.held()
 				.hour(19.6, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal(s -> Where.of(s.has("m4.code") ? "fort.elin.door" : "fort.switch.cells").at())
@@ -333,7 +333,7 @@ public final class Mission4 {
 
 		quest.stage("up")
 				.at("fort.elin.door")
-				.held().armed()
+				.held()
 				.hour(19.8, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("fort.cells.stair")

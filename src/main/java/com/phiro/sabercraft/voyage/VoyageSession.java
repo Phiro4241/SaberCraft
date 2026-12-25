@@ -1023,15 +1023,21 @@ public final class VoyageSession {
 
 	/** Someone says a line while the game goes on: over the comlink, or (an actor about) aloud over their head. */
 	public void radio(String speaker, String key) {
-		this.line(speaker, key, true);
+		this.line(speaker, key, true, false);
 	}
 
 	public void bark(String speaker, String key) {
-		this.line(speaker, key, false);
+		this.line(speaker, key, false, false);
 	}
 
-	private void line(String speaker, String key, boolean radio) {
+	/** Something that is meant to be overheard: up to 40 blocks away, and also while the speaker is out of the picture (then it is written low, with the name). */
+	public void overhear(String speaker, String key) {
+		this.line(speaker, key, false, true);
+	}
+
+	private void line(String speaker, String key, boolean radio, boolean far) {
 		CompoundTag tag = new CompoundTag();
+		tag.putBoolean("far", far);
 		tag.putString("who", speaker);
 		tag.putString("key", key);
 		tag.putBoolean("radio", radio);
