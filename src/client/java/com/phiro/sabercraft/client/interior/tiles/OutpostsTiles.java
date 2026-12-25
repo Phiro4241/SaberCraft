@@ -10,7 +10,7 @@ public final class OutpostsTiles {
 	public static final int LIST28 = 834;
 	/** the ship's log: lines of the script, a course that ends (alpha = brightness) */
 	public static final int LOG_SCREEN = 835;
-	/** soot round a point where something struck, rays outwards (alpha) */
+	/** soot round a place where something burnt in, drawn out to one side (alpha) */
 	public static final int SCORCH = 836;
 	/** the ship's sign: two moons over a hull, a lamp in it (alpha) */
 	public static final int LINER_EMBLEM = 837;

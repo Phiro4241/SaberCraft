@@ -192,6 +192,9 @@ final class WreckRooms {
 			put(c, STERN, "wreck_bell", 79.6, i == 0 ? -3.0 : i == 1 ? 3.0 : 0.0, i == 2 ? 4.4 : -1.0, 0, i);
 		}
 
+		Vec3 end = STERN.at(Ship.TRANSOM[0], Ship.TRANSOM[1], Ship.TRANSOM[2]);
+		c.prop("wreck_transom", end.x, end.y, end.z, 0, STERN.index);
+
 		for (int i = 0; i < Ship.MARKS.length; i++) {
 			Part p = i == 0 ? BOW : STERN;
 
@@ -216,7 +219,7 @@ final class WreckRooms {
 
 	private static void marks(Canvas c) {
 		mark(c, "wreck.ramp", BOW, 10.4, -14.2, -2.0, 90);
-		mark(c, "wreck.door", BOW, 10.4, -4.6, MAIN, 90);
+		mark(c, "wreck.door", BOW, 10.4, -3.6, MAIN, 90);
 		mark(c, "wreck.cockpit", BOW, 5.9, 0.0, MAIN, 0);
 		mark(c, "wreck.cabin", BOW, 9.9, 3.4, MAIN, 90);
 		mark(c, "wreck.seats", BOW, 13.6, -0.2, MAIN, 180);

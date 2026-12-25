@@ -12,6 +12,7 @@ import json
 import os
 import sys
 
+import math
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -1241,16 +1242,25 @@ def _(v):
 
 @tex("salt_crystal", 2)
 def _(v):
-    """Halite: clear cubes grown into each other."""
-    img = flat((206, 222, 226))
+    """Halite: clear faces grown into each other, a breath of rose and sea in them, their edges bright."""
+    img = flat((238, 236, 232))
     r = rng(7480 + v)
-    for _k in range(26):
-        x, y, s = int(r.integers(0, N)), int(r.integers(0, N)), int(r.integers(4, 11))
-        tone = 0.86 + r.random() * 0.24
-        for i in range(s):
-            for j in range(s):
-                f = tone * (1.20 if i == 0 or j == 0 else 0.76 if i == s - 1 or j == s - 1 else 1.0 + 0.10 * (1 - (i + j) / s))
-                img[(y + i) % N, (x + j) % N, :3] = np.clip(np.array((206, 222, 226)) / 255.0 * f, 0, 1)
+    pts = [(r.random() * N, r.random() * N, 0.90 + 0.14 * r.random(), int(r.integers(0, 4)), r.random() * 6.28) for _k in range(11)]
+    tones = np.array(((244, 240, 235), (240, 224, 220), (222, 236, 234), (248, 246, 242)), dtype=float)
+    for y in range(N):
+        for x in range(N):
+            ds = []
+            for i, (px, py, t, c, a) in enumerate(pts):
+                dx = (x - px + N / 2) % N - N / 2
+                dy = (y - py + N / 2) % N - N / 2
+                ds.append((abs(dx) * 0.8 + abs(dy) + 0.35 * math.hypot(dx, dy), i, dx, dy))
+            ds.sort()
+            d, i, dx, dy = ds[0]
+            px, py, t, c, a = pts[i]
+            f = t * (1.0 + 0.010 * (dx * math.cos(a) + dy * math.sin(a)))
+            if ds[1][0] - d < 1.1:
+                f = 1.08
+            img[y, x, :3] = np.clip(tones[c] / 255.0 * f, 0, 1)
     return img
 
 

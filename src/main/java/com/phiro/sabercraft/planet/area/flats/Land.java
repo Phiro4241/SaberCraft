@@ -40,18 +40,21 @@ final class Land {
 		});
 	}
 
-	/** An arch of halite, grown over a spring that dried up; the way leads through. */
+	/** An arch of halite, grown over a spring that dried up; the way leads through: 12 wide at its foot, 9 high. */
 	private static void arch(Canvas c) {
-		Plain.mass(c, 364, 52, 504, 398, 66, 534, Plain::crystal, (x, y, z) -> {
+		Plain.mass(c, 362, 52, 500, 400, 68, 538, Plain::crystal, (x, y, z) -> {
 			// Its plane stands across the way (which runs east south east here).
 			double dx = x - 380.5;
 			double dz = z - 519.0;
 			double along = dx * 0.956 + dz * 0.292;
 			double across = dz * 0.956 - dx * 0.292;
 			double up = y - 52.0;
-			double ring = Math.hypot(across / 1.0, (up + 1.0) / 1.12) - 7.6;
-			double thick = 1.7 + 1.1 * Math.max(0.0, 1.0 - up / 5.0) + Plain.rough(x, y * 0.7, z) * 1.1;
-			return Math.hypot(ring, along * 1.05) - thick;
+			// A lopsided bow: the northern leg stands steeper.
+			double wide = across < 0.0 ? 8.0 : 9.2;
+			double ring = (Math.hypot(across / wide, (up + 1.0) / 11.6) - 1.0) * 8.4;
+			double foot = Math.max(0.0, 1.0 - up / 4.0);
+			double thick = 1.55 + 1.3 * foot * foot + Plain.rough(x, y * 0.6, z) * 0.9;
+			return Math.hypot(ring, along * (0.92 - 0.25 * foot)) - thick;
 		});
 	}
 

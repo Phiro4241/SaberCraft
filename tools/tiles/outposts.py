@@ -81,18 +81,21 @@ def _():
     return back
 
 
-@tile("scorch", "soot round a point where something struck, rays outwards (alpha)")
+@tile("scorch", "soot round a place where something burnt in, drawn out to one side (alpha)")
 def _():
-    d = np.hypot(XX - 31.5, YY - 31.5)
-    a = np.arctan2(YY - 31.5, XX - 31.5)
-    rays = 0.5 + 0.5 * np.sin(a * 9 + 1.3) * 0.6 + 0.4 * np.sin(a * 17 + 0.4) * 0.6
-    r = 12 + rays * 15 + (soft(9315, 6) - 0.5) * 12
-    k = np.clip((r - d) / 9.0, 0, 1)
-    img = solid((26, 22, 22))
-    hot = np.clip((9.5 - d) / 3.0, 0, 1)
-    blend(img, (118, 92, 78), np.clip((13 - d) / 4.0, 0, 1) * np.clip((d - 7) / 3.0, 0, 1) * 0.8)
-    blend(img, (8, 8, 10), hot)
-    img[..., 3] = steps(np.where(px(9316, 2) * 0.35 + k * 0.85 > 0.42, np.clip(k * 1.15, 0, 1), 0), 6)
+    x = (XX - 27) / np.where(XX > 27, 1.35, 0.9)
+    y = (YY - 32) * (1.0 + np.clip(XX - 27, 0, 40) * 0.010)
+    d = np.hypot(x, y)
+    n = soft(9315, 5) * 0.55 + soft(9316, 11) * 0.45
+    k = np.clip(1.25 - d / (13 + n * 17), 0, 1)
+    streak = np.clip(np.sin(YY * 0.9 + n * 5) * 0.5 + 0.5, 0, 1) * np.clip((XX - 34) / 14, 0, 1)
+    img = solid((44, 36, 33))
+    blend(img, (112, 86, 70), np.clip((0.42 - k) * 3, 0, 1) * 0.7)
+    blend(img, (18, 16, 17), np.clip((k - 0.62) * 3, 0, 1))
+    a = np.clip(k * 1.3 - streak * 0.25 - (1 - n) * 0.18, 0, 1)
+    a[:2] = a[-2:] = 0
+    a[:, :2] = a[:, -2:] = 0
+    img[..., 3] = steps(np.where(px(9317, 2) * 0.25 + a > 0.22, a, 0), 7)
     return img
 
 

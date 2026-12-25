@@ -11,6 +11,8 @@ public final class Flats {
 		Land.build(c);
 		Wreck.build(c);
 		WreckRooms.build(c);
+		Camp.build(c);
+		Field.build(c);
 		way(c);
 		places(c);
 	}
@@ -36,7 +38,7 @@ public final class Flats {
 		double[][] finds = {{313.5, 520.5}, {338.5, 598.5}, {380.5, 528.5}, {397.5, 619.5}, {452.5, 611.5}, {410.5, 496.5}, {309.5, 563.5}};
 
 		for (int i = 0; i < finds.length; i++) {
-			c.mark("find.flats." + (i + 1), finds[i][0], c.ground(finds[i][0], finds[i][1], 70), finds[i][1], 0);
+			c.mark("find.flats." + (i + 1), finds[i][0], c.ground(finds[i][0], finds[i][1], i == 5 ? Plain.TOP + 1 : 70), finds[i][1], 0);
 		}
 
 		c.mark("crabs.f1", 306.5, c.ground(306.5, 633.5), 633.5, 0);

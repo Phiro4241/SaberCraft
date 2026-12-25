@@ -37,7 +37,7 @@ final class WreckThings {
 				b.rotateX(((tilt - 3) / 7 - 3) * 10.0F).rotateZ(((tilt - 3) % 7 - 3) * 10.0F);
 			}
 
-			b.rotateY((float) Leaning.yaw(v));
+			b.rotateY((float) Leaning.yaw(v)).translate(0.0, -Leaning.sunk(v), 0.0);
 			PropModels.of(Leaning.thing(v)).draw(b, Leaning.variant(v));
 			b.pop();
 		});
@@ -55,6 +55,7 @@ final class WreckThings {
 		add("wreck_bell", WreckThings::bell);
 		add("wreck_bench", WreckThings::bench);
 		add("wreck_lamp", WreckThings::lamp);
+		add("wreck_transom", WreckThings::transom);
 		PropModels.add("wreck_mark", Kit.of(WreckThings::mark));
 		PropModels.add("wreck_cables", Kit.of(WreckThings::cables));
 	}
@@ -538,6 +539,73 @@ final class WreckThings {
 
 	// --- Unturned: laid on the skin ----------------------------------------------------------------------
 
+	/** The stern's end, seen from behind: plates in two colours with a slight bulge, three dead engines (its foot: {@link Ship#TRANSOM}). */
+	private static void transom(Kit k) {
+		double u = Ship.TRANSOM[0];
+		double foot = Ship.TRANSOM[2];
+
+		for (int side = -1; side <= 1; side += 2) {
+			for (int row = 2; row < Ship.ROWS; row++) {
+				double[] low = Ship.skin(79.5, row, side, 0.03);
+				double[] high = Ship.skin(79.5, row + 1, side, 0.03);
+				int n = 5;
+				// The rim, where the skin ends.
+				double[] low0 = Ship.skin(78.9, row, side, 0.03);
+				double[] high0 = Ship.skin(78.9, row + 1, side, 0.03);
+				k.mat(CommonTiles.RUST, 0xFFD8C8B8);
+				Vector3f r0 = Kit.p(high0[0], high0[1] - foot, u - 78.9);
+				Vector3f r1 = Kit.p(low0[0], low0[1] - foot, u - 78.9);
+				Vector3f r2 = Kit.p(low[0], low[1] - foot, u - 79.62);
+				Vector3f r3 = Kit.p(high[0], high[1] - foot, u - 79.62);
+
+				if (side > 0) {
+					k.quad(r0, r1, r2, r3, 0, 0, 0.7, 1);
+				} else {
+					k.quad(r3, r2, r1, r0, 0, 0, 0.7, 1);
+				}
+
+				for (int i = 0; i < n; i++) {
+					double a = i / (double) n;
+					double b = (i + 1.0) / n;
+					Vector3f[] q = new Vector3f[4];
+
+					for (int e = 0; e < 4; e++) {
+						double t = e < 2 ? a : b;
+						double[] at = e == 0 || e == 3 ? high : low;
+						double bulge = 0.75 * (1.0 - t * t) * Math.clamp((at[1] + 6.0) / 5.0, 0.0, 1.0) * Math.clamp((Ship.high(79.5) - at[1]) / 5.0, 0.0, 1.0);
+						q[e] = Kit.p(at[0] * t, at[1] - foot, u - 79.62 - bulge);
+					}
+
+					float chance = com.phiro.sabercraft.planet.Noise.hash(i / 2, row / 2, side, 347);
+					int base = row < 8 ? 0xFF9E4A3C : row >= 10 && row < 12 ? GREEN : CREAM;
+					k.mat(chance > 0.86 ? CommonTiles.RUST : row < 8 ? HarbourTiles.HULL_LOW : HarbourTiles.HULL_PLATE, Kit.shade(base, 0.86 + 0.12 * chance));
+					double v1 = 1.0 - row % 2 * 0.5;
+
+					if (side > 0) {
+						k.quad(q[3], q[2], q[1], q[0], i % 2 * 0.5, v1 - 0.5, i % 2 * 0.5 + 0.5, v1);
+					} else {
+						k.quad(q[0], q[1], q[2], q[3], i % 2 * 0.5, v1 - 0.5, i % 2 * 0.5 + 0.5, v1);
+					}
+				}
+			}
+		}
+
+		for (int i = -1; i <= 1; i++) {
+			double r = i == 0 ? 1.7 : 1.25;
+			k.at(i * 3.9, (i == 0 ? 1.6 : 0.4) - foot, u - 79.9, 0, -90, 0);
+			k.mat(HarbourTiles.HEAT_METAL).lathe(18, r * 1.12, -0.2, r * 1.15, 0.35, r, 0.8, r * 1.02, 1.5, r * 0.94, 1.55, r * 0.8, 0.9);
+			k.mat(CommonTiles.RUST, 0xFF6A5A50).lathe(18, r * 0.8, 0.9, r * 0.34, 0.6, r * 0.3, 1.0, 0, 1.15);
+			k.mat(CommonTiles.IRON, 0xFF4A4644);
+
+			for (int j = 0; j < 8; j++) {
+				double a = j * Math.PI / 4;
+				k.beam(Math.cos(a) * r * 0.3, 0.86, Math.sin(a) * r * 0.3, Math.cos(a) * r * 0.86, 0.96, Math.sin(a) * r * 0.86, 0.06, 0.18);
+			}
+
+			k.end();
+		}
+	}
+
 	/**
 	 * Pictures on the hull's outside (variant: number x 8 + side (4: starboard) + part): scorch marks where something struck, the ship's sign. Their places:
 	 * {@link Ship#MARKS}.
@@ -549,15 +617,20 @@ final class WreckThings {
 		boolean sign = at[3] > 0.0;
 		double size = at[2];
 		Vec3 real = Ship.markFoot(p, (k.v >> 3) % Ship.MARKS.length, side);
-		k.glass(sign ? OutpostsTiles.LINER_EMBLEM : OutpostsTiles.SCORCH, 0xFFFFFF, sign ? 225 : 250);
-		int n = 6;
+		k.glass(sign ? OutpostsTiles.LINER_EMBLEM : OutpostsTiles.SCORCH, 0xFFFFFF, sign ? 225 : 215);
+		int n = sign ? 6 : 12;
 		k.surface(n, n, (a, b) -> {
 			double u = at[0] + (side > 0 ? 0.5 - a : a - 0.5) * -size;
 			double row = at[1] + (0.5 - b) * size;
 			double[] q = Ship.skin(u, row, side, 0.035);
 			Vec3 w = p.at(u, q[0], q[1]);
 			return Kit.p(w.x - real.x, w.y - real.y, w.z - real.z);
-		}, null, 0, 0, 1, 1);
+		}, sign ? null : (i, j) -> {
+			// (Not over the hole itself.)
+			double u = at[0] + (side > 0 ? 0.5 - (i + 0.5) / n : (i + 0.5) / n - 0.5) * -size;
+			double[] q = Ship.skin(u, at[1] + (0.5 - (j + 0.5) / n) * size, side, 0.0);
+			return Ship.gap(p, u, q[0], q[1]) > -0.45;
+		}, 0, 0, 1, 1);
 		k.lit();
 	}
 

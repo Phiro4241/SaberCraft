@@ -59,8 +59,13 @@ public final class Leaning {
 		return c.prop("wreck_thing", at.x, at.y, at.z, 0, code(part.index, look, id, variant));
 	}
 
-	/** Puts a thing on the ground, tipped forward and to its side, turned like a prop. */
-	public static boolean ground(Canvas c, String id, double x, double y, double z, float yaw, double pitch, double roll, int variant) {
-		return c.prop("wreck_thing", x, y, z, yaw, code(tilt(pitch, roll), 0, id, variant));
+	/** How deep a thing is sunk into the ground (its foot stands on it, so that it gets the light up there): blocks in eighths, 0 to 3.8. */
+	public static double sunk(int code) {
+		return (code >>> 26 & 31) / 8.0;
+	}
+
+	/** Puts a thing on the ground, tipped forward and to its side, turned like a prop, sunk {@code deep} blocks into it (0 to 3.8). */
+	public static boolean ground(Canvas c, String id, double x, double y, double z, float yaw, double pitch, double roll, double deep, int variant) {
+		return c.prop("wreck_thing", x, y, z, yaw, code(tilt(pitch, roll), 0, id, variant) | Math.clamp((int) Math.round(deep * 8.0), 0, 31) << 26);
 	}
 }

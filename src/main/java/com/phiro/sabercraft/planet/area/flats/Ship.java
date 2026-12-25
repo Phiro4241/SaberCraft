@@ -258,8 +258,11 @@ public final class Ship {
 			{0, 17.6, -4.4, 6.6, 1.5}, {0, 4.6, -4.4, 2.0, 1.2}, {2, 66.4, -1.6, 9.2, 2.4}, {2, 77.6, -6.0, 4.4, 1.3}, {0, 14.4, 7.9, -2.0, 1.0}, {2, 59.0, -5.4, 5.0, 1.1}};
 
 	/** What is laid on the skin outside: along, row, size, 1: the ship's sign, 0: scorched. */
-	public static final double[][] MARKS = {{16.0, 17.2, 4.4, 1}, {75.4, 13.2, 6.0, 0}, {72.0, 10.6, 2.4, 0}, {69.6, 12.4, 1.8, 0}, {77.2, 9.4, 2.0, 0}, {66.4, 17.6, 2.2, 0}, {59.6, 15.8, 2.6, 0},
-			{74.0, 17.0, 1.6, 0}};
+	public static final double[][] MARKS = {{16.0, 17.2, 4.4, 1}, {75.4, 13.2, 7.4, 0}, {72.0, 10.6, 1.8, 0}, {69.6, 13.4, 1.4, 0}, {77.6, 9.6, 1.6, 0}, {66.4, 17.6, 2.4, 0}, {60.6, 13.8, 4.4, 0},
+			{71.6, 19.0, 5.0, 0}};
+
+	/** Behind the stern's end: along, to the side, height: the foot of the prop that closes it. */
+	public static final double[] TRANSOM = {82.4, 0.0, -1.0};
 
 	/** Where such a picture's prop stands: outside before it. */
 	public static Vec3 markFoot(Part p, int index, int side) {
