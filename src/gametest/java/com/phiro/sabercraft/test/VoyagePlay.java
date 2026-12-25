@@ -900,6 +900,10 @@ public final class VoyagePlay {
 			if (at.startsWith("@")) {
 				var actor = s.actor(at.substring(1));
 
+				if (actor == null && s.spot(at.substring(1)) != null) {
+					return s.world(s.spot(at.substring(1)).at);
+				}
+
 				if (actor == null) {
 					throw new IllegalArgumentException("nobody named " + at);
 				}

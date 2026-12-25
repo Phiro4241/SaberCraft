@@ -15,7 +15,7 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
 /** Phase 34: what this client knows of a race or a chase: the server counts, here it is only shown. */
-final class RideGame {
+public final class RideGame {
 	/** A gate (place's map): where, which way. */
 	record Gate(Vec3 at, float yaw) {
 	}
@@ -59,6 +59,11 @@ final class RideGame {
 	static int lap() {
 		int each = Math.max(1, (GATES.size() - 1) / laps);
 		return Math.min(laps, (Math.max(1, gate) - 1) / each + 1);
+	}
+
+	/** Whether a race is under way: its own display says all there is to know then. */
+	public static boolean busy() {
+		return racing && finishAge < 0 && time > 0;
 	}
 
 	static boolean racing() {
