@@ -665,7 +665,7 @@ def speeder_mount(rng, i):
     return x
 
 
-@sound("speeder_crash", .85, range_=64)
+@sound("speeder_crash", .78, range_=64)
 def speeder_crash(rng, i):
     s = 2.6
     t = axis(s)
@@ -1446,7 +1446,7 @@ def shield_hit(rng, i):
     return hall(x, "room", .25, .3)
 
 
-@sound("arc_hammer", .85, 2, range_=48)
+@sound("arc_hammer", .7, 2, range_=48)
 def arc_hammer(rng, i):
     s = 1.6
     t = axis(s)
@@ -1479,7 +1479,7 @@ def magnet_loop(rng, i):
     return engine(4.0, 50, rng, 18, .55, .06, 6.0, (800, 3000, .06)) + spark(rng, 4.0, True) * .06
 
 
-@sound("coupling_burst", .85, range_=64, subtitle=True)
+@sound("coupling_burst", .7, range_=64, subtitle=True)
 def coupling_burst(rng, i):
     s = 2.2
     t = axis(s)
@@ -1539,7 +1539,7 @@ def warden_field(rng, i):
     return x + np.sin(2 * np.pi * 524 * t + 6 * np.sin(2 * np.pi * 3 * t / s)) * .15 * swing(s, 6)
 
 
-@sound("warden_break", .8, range_=96, subtitle=True)
+@sound("warden_break", .7, range_=96, subtitle=True)
 def warden_break(rng, i):
     s = 4.5
     t = axis(s)
