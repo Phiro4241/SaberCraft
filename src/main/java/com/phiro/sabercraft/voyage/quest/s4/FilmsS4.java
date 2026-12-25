@@ -64,7 +64,7 @@ public final class FilmsS4 {
 		return Film.of("s4.walks").stand(s -> Where.map(719.0, Grid.ground(719.0, 692.4), 692.4, 80.0F)).music("music.voyage_lullaby")
 				.at(0, s -> {
 					Actor kesh = s.cast("kesh", Where.map(712.4, Grid.ground(712.4, 691.8), 691.8, 80.0F));
-					kesh.act("").hold("");
+					kesh.act("").hold("lantern");
 					s.walk(kesh, Light.brow(-0.2, 60.0F), 1.7, null);
 					s.cast("juna", Light.brow(-1.8, -100.0F)).act("").hold("");
 				})
@@ -73,7 +73,7 @@ public final class FilmsS4 {
 				.at(0, s -> {
 					Actor kesh = s.cast("kesh", Light.brow(0.2, -95.0F));
 					kesh.stop();
-					kesh.act("");
+					kesh.act("").hold("lantern");
 				})
 				.at(30, s -> act(s, "kesh", "talk"))
 				.at(84, s -> act(s, "kesh", ""))
