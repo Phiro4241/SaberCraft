@@ -110,7 +110,13 @@ final class Rooms {
 		c.prop("gauge_paper", 164.9, A, 633.4, 140, 1);
 		c.prop("clock_wall", 167.5, A + 1.6, 632.2, 90, 1);
 		c.prop("photos", 167.5, A + 1.0, 636.2, 90, 3);
-		c.prop("stool", 167.2, A, 636.2, 0, 1);
+		c.prop("table_side", 167.35, A, 636.2, 90, 1);
+		c.prop("radio", 167.4, A + 0.6, 636.2, 90, 0);
+		c.prop("stool", 166.4, A, 636.4, 0, 1);
+		Building.run(c, "pipe", 3, net.minecraft.core.Direction.SOUTH, new int[][] {{160, A + 2, 631}, {167, A + 2, 631}});
+		Building.run(c, "cable", 1, net.minecraft.core.Direction.WEST, new int[][] {{167, A + 2, 632}, {167, A + 2, 638}});
+		c.prop("vent_wall", 160.5, A + 2.1, 637.2, -90, 1);
+		c.prop("junction_box", 167.5, A + 1.1, 635.2, 90, 2);
 		battery(c, 167.5, A + 2.1, 633.4, 90);
 		c.prop("rug_big", 164.4, A, 635.3, 90, 0);
 		c.prop("barrel", 160.6, A, 637.4, 0, 1);
@@ -136,6 +142,8 @@ final class Rooms {
 		c.prop("rug_long", 163.6, A, 627.4, 0, 1);
 		c.prop("toy_boat", 163.15, A + 0.6, 625.6, 30, 1);
 		c.prop("gauge_horn", 165.9, A + 2.0, 629.5, 180, 0);
+		Building.run(c, "pipe", 3, net.minecraft.core.Direction.SOUTH, new int[][] {{163, A + 2, 625}, {167, A + 2, 625}});
+		c.prop("bucket", 166.2, A, 629.4, 0, 0);
 		c.prop("chair_arm", 165.6, A, 628.7, 150, 1);
 		c.prop("books_stack", 164.9, A, 629.3, 10, 2);
 		wakes(c, "gauge_lamp_off", "gauge_lamp", 164.5, A + 2, 627.4, 0, 0, 14);
