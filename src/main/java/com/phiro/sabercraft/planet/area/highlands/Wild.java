@@ -28,6 +28,7 @@ final class Wild {
 	static void build(Canvas c) {
 		nose(c);
 		pond(c);
+		ribs(c);
 		tower(c);
 		west(c);
 		hollow(c);
@@ -141,6 +142,43 @@ final class Wild {
 		c.prop("bedroll", hx, c.ground(hx, hz, 104), hz, 90, 2);
 		c.prop("campfire_off", hx + 2.0, c.ground(hx + 2.0, hz + 1.0, 104), hz + 1.0, 0, 0);
 		c.mark("find.highlands.2", hx + 0.6, c.ground(hx + 0.6, hz + 1.4, 104), hz + 1.4, 90);
+	}
+
+	/** The eastern meadow: ribs of the old seabed break through the turf, between them walls that nobody mends any more. */
+	private static void ribs(Canvas c) {
+		// Middle x, z, half length, half width, height, turn in degrees.
+		double[][] all = {{227.5, 103.5, 8.5, 2.9, 3.6, 24}, {199.0, 90.5, 7.5, 2.6, 3.0, -14}, {229.5, 121.0, 6.5, 2.4, 2.4, 12}, {205.5, 128.0, 5.5, 2.0, 1.9, -20},
+				{225.0, 91.0, 3.6, 1.6, 1.5, 30}, {208.0, 88.0, 3.2, 1.5, 1.4, -8}};
+
+		for (double[] rib : all) {
+			double cos = Math.cos(Math.toRadians(rib[5]));
+			double sin = Math.sin(Math.toRadians(rib[5]));
+
+			for (int x = (int) (rib[0] - rib[2]) - 1; x <= rib[0] + rib[2] + 1; x++) {
+				for (int z = (int) (rib[1] - rib[2]) - 1; z <= rib[1] + rib[2] + 1; z++) {
+					double dx = x + 0.5 - rib[0];
+					double dz = z + 0.5 - rib[1];
+					double u = (dx * cos + dz * sin) / rib[2];
+					double v = (dz * cos - dx * sin) / rib[3];
+					double r = Math.hypot(u, v) + 0.35 * (Noise.hash(x / 2, z, 8, 406) - 0.5);
+
+					if (r >= 1.0) {
+						continue;
+					}
+
+					// Steep to the north, a long slope to the south: how the layers lie.
+					double h = rib[4] * (1.0 - r * r) * (v < 0.0 ? 1.0 : 1.0 - 0.45 * v);
+					int top = c.land(x, z);
+
+					for (int y = top - 1; y <= top + (int) Math.round(h); y++) {
+						c.set(x, y, z, CLIFF.at(x, y, z));
+					}
+				}
+			}
+		}
+
+		Turf.wall(c, 3, new double[] {193.0, 100.0}, new double[] {203.0, 96.4}, new double[] {212.0, 95.0});
+		Turf.wall(c, 3, new double[] {219.0, 125.6}, new double[] {226.0, 114.0});
 	}
 
 	/** A round pond that drinks the fog; the animals know it. */
