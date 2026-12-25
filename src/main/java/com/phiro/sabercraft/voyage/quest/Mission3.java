@@ -87,7 +87,14 @@ public final class Mission3 {
 						}
 					}
 				})
-				.until(s -> Traces.enough(s) && (Traces.aboard(s) || s.has("m3.tamsin.met")) && !s.talking());
+				.until(s -> {
+					if (Traces.enough(s) && (Traces.aboard(s) || s.has("m3.tamsin.met"))) {
+						// (Not the next one in the row: that is where somebody else turns up.)
+						s.go(ID, "board");
+					}
+
+					return false;
+				});
 
 		// (Only if nobody opened her door, back then.)
 		quest.stage("tamsin")

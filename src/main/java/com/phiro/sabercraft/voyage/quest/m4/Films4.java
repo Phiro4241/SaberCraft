@@ -66,11 +66,11 @@ public final class Films4 {
 				.free()
 				.fov(0.75)
 				.say(18, "elin", "m4.room.1")
-				.shot(64, Point.by("elin", 0.95, 0.35, 1.35), Point.by("elin", 0.0, 0.22, 0.35), Point.by("elin", 0.8, 0.36, 1.3), Point.by("elin", 0.0, 0.22, 0.35))
+				.shot(64, Point.by("elin", 0.95, 0.8, 1.35), Point.by("elin", 0.0, 0.5, 0.4), Point.by("elin", 0.8, 0.78, 1.3), Point.by("elin", 0.0, 0.5, 0.4))
 				.free()
 				.fov(0.8)
 				.say(10, "elin", "m4.room.2")
-				.shot(110, Point.at(434.6, 100.7, 115.6), Point.at(430.0, 99.7, 111.8), Point.at(434.2, 100.6, 115.8), Point.at(428.6, 99.8, 112.4))
+				.shot(110, Point.at(431.9, 100.4, 114.6), Point.at(430.9, 99.9, 111.4), Point.at(431.3, 100.35, 114.8), Point.at(429.3, 99.95, 112.4))
 				.at(6, s -> {
 					Actor girl = s.actor("elin");
 

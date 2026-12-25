@@ -249,13 +249,25 @@ public final class Ways {
 		}
 
 		double far = hale.distance(s.pos());
+		Vec3 goal = hale.goal();
+
+		// He does not leave a prisoner behind: he stands and waits for whoever looks round.
+		if (far < 3.6 || goal == null || goal.distanceTo(s.pos()) < goal.distanceTo(hale.pos())) {
+			hale.waits = false;
+		} else if (far > 5.5) {
+			hale.waits = true;
+		}
+
+		if (hale.waits) {
+			hale.lookAt(s.eye(), 8.0F, true);
+		}
 
 		if (far > 7.0 && s.every("m4.near", 120)) {
 			s.bark("hale", "m4.side.near");
 		}
 
-		if (far > 15.0) {
-			if (s.add("tmp.strayed", 1) > 70) {
+		if (far > 16.0) {
+			if (s.add("tmp.strayed", 1) > 160) {
 				s.fail("fail.m4.stray");
 			}
 		} else {
