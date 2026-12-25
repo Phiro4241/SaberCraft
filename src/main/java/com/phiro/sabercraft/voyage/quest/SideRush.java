@@ -47,7 +47,15 @@ public final class SideRush {
 
 		quest.stage("c")
 				.goal("wilds.race.c")
-				.enter(Grid::begin)
+				.enter(s -> {
+					Grid.begin(s);
+
+					if (s.count("s4.bet") > 0) {
+						// (Nobody takes bets on this one: what was put on it comes back.)
+						s.give(s.count("s4.bet"));
+						s.count("s4.bet", 0);
+					}
+				})
 				.tick(s -> Grid.tick(s, "c", false))
 				.talk("juna", s -> Grid.says(s, "juna", "s4.c.early"))
 				.use("s4.board.c", s -> Finds.say(s, "s4.board.c"));
