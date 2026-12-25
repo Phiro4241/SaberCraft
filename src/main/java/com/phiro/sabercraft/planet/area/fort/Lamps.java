@@ -12,7 +12,7 @@ import com.phiro.sabercraft.planet.OsmaraBlocks;
 
 /** Phase 34: the Empire's lamps of one place: it remembers where they hang, so that an overlay can put them all out or make the alarm lamps shine. */
 public final class Lamps {
-	private record Lamp(String id, double x, double y, double z, float yaw, int lx, int ly, int lz, int level) {
+	private record Lamp(String id, double x, double y, double z, float yaw, int variant, int lx, int ly, int lz, int level) {
 	}
 
 	private final Canvas c;
@@ -25,11 +25,23 @@ public final class Lamps {
 
 	/** A lamp whose light falls {@code ahead} cells before it and {@code down} under it. {@code id} has a dead twin {@code id_off}. */
 	public void hang(String id, double x, double y, double z, double yaw, double ahead, double down, int level) {
+		this.hang(id, 0, x, y, z, yaw, ahead, down, level);
+	}
+
+	public void hang(String id, int variant, double x, double y, double z, double yaw, double ahead, double down, int level) {
 		double a = Math.toRadians(yaw);
-		Lamp lamp = new Lamp(id, x, y, z, (float) yaw, (int) Math.floor(x - Math.sin(a) * ahead), (int) Math.floor(y - down), (int) Math.floor(z + Math.cos(a) * ahead), level);
-		this.c.prop(id, x, y, z, lamp.yaw, 0);
+		Lamp lamp = new Lamp(id, x, y, z, (float) yaw, variant, (int) Math.floor(x - Math.sin(a) * ahead), (int) Math.floor(y - down), (int) Math.floor(z + Math.cos(a) * ahead), level);
+		this.c.prop(id, x, y, z, lamp.yaw, variant);
 		Works.light(this.c, lamp.lx, lamp.ly, lamp.lz, level);
 		this.cold.add(lamp);
+	}
+
+	/** Light without a lamp of its own: it goes out with the others. */
+	public void field(int x, int y, int z, int level) {
+		if (this.c.isAir(x, y, z)) {
+			Works.light(this.c, x, y, z, level);
+			this.cold.add(new Lamp("", x + 0.5, y, z + 0.5, 0.0F, 0, x, y, z, level));
+		}
 	}
 
 	public void spot(double x, double y, double z, double yaw, int level) {
@@ -47,7 +59,7 @@ public final class Lamps {
 	/** An alarm lamp: dead until {@link #ring}. */
 	public void alarm(double x, double y, double z, double yaw) {
 		double a = Math.toRadians(yaw);
-		this.alarm.add(new Lamp("fort_alarm", x, y, z, (float) yaw, (int) Math.floor(x - Math.sin(a)), (int) Math.floor(y), (int) Math.floor(z + Math.cos(a)), 7));
+		this.alarm.add(new Lamp("fort_alarm", x, y, z, (float) yaw, 0, (int) Math.floor(x - Math.sin(a)), (int) Math.floor(y), (int) Math.floor(z + Math.cos(a)), 7));
 		this.c.prop("fort_alarm_off", x, y, z, (float) yaw, 0);
 	}
 
@@ -64,8 +76,10 @@ public final class Lamps {
 	public void out(double share, int seed) {
 		for (Lamp lamp : this.cold) {
 			if (this.c.random((int) lamp.x, (int) lamp.y, (int) lamp.z, seed) < share) {
-				remove(this.c, lamp.x, lamp.y, lamp.z, 0);
-				this.c.prop(lamp.id + "_off", lamp.x, lamp.y, lamp.z, lamp.yaw, 0);
+				if (!lamp.id.isEmpty()) {
+					remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+					this.c.prop(lamp.id + "_off", lamp.x, lamp.y, lamp.z, lamp.yaw, lamp.variant);
+				}
 
 				if (this.c.get(lamp.lx, lamp.ly, lamp.lz).is(Blocks.LIGHT)) {
 					this.c.air(lamp.lx, lamp.ly, lamp.lz);
