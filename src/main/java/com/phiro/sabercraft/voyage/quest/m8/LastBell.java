@@ -21,7 +21,7 @@ import com.phiro.sabercraft.voyage.Where;
 final class LastBell {
 	private static final Vec3 BELL = Where.of("town.tower.bell").at();
 	private static final Vec3 ROPE = Where.of("town.tower.rope").at();
-	private static final Where TOP = Where.of("town.tower.ladder").plus(0.0, 0.0, 1.0);
+	private static final Where TOP = Where.map(259.3, 105.0, 249.5, -53.0F);
 	private static final int SWING = Bellrope.SWING;
 	private static final int WINDOW = 11;
 

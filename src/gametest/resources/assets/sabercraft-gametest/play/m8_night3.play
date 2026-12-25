@@ -75,7 +75,7 @@ talking 20; wait 6; shot night3_hands
 through 2; until at:m8.four 40
 reach m8.four c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,skill.lamplight,hinted.skill.lamplight,m8.memory
 hard
-wait 20; bot 12 at:m8.eight; at 262 105 248.6; until at:m8.eight 8
+wait 20; bot 12 at:m8.eight; at 259.3 105 249.5 -53 5; until at:m8.eight 8
 reach m8.eight c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,skill.lamplight,hinted.skill.lamplight,m8.memory
 hard
 talking 12; wait 6; shot night3_top
@@ -98,10 +98,10 @@ watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken
 reach m8.heads c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,skill.lamplight,hinted.skill.lamplight,m8.memory,c2.oswin.dead,c2.taken.elin
 hard
 wait 80; shot night3_heads1; fps; tally
-at 316.4 86 266.8; wait 50
-at 326.6 86 262.4; wait 50; shot night3_heads2
-at 311 86 273.6; wait 50
-at 308.6 86 263.4; wait 50; shot night3_heads3
+at 316.4 86 263.4; look @juna; wait 50; shot night3_heads5
+at 326.6 86 263.2; look @m8.broom; wait 50; shot night3_heads2
+at 311 86 273.2; look @hesk; wait 50; shot night3_heads6
+at 310.2 86 264.4; look @rorrak; wait 50; shot night3_heads3
 at 331.4 86 265.4; wait 50
 expect m8.found=5; at 335.4 86 263.6; wait 10; talk mira; through 1; talk dax; through 1; talk sefa; wait 6; shot night3_heads4
 through 1 1; until done:m8 30; until at:m9.plan 20; wait 40; shot night3_next
