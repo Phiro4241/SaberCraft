@@ -86,10 +86,23 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 		this.until("the second chapter does not go on from the title screen", client -> VoyageClient.active(), 400);
 		context.waitTicks(60);
 		context.takeScreenshot("chapters_from_title");
+
+		if (!this.inside()) {
+			throw new AssertionError("the server does not know that the chapter goes on");
+		}
+
 		context.runOnClient(client -> client.disconnectFromWorld(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE));
 		context.waitTicks(40);
 		context.runOnClient(client -> client.gui.setScreen(new TitleScreen()));
 		context.waitTicks(10);
+	}
+
+	/** What the server says about the chapter of the one who plays. */
+	private boolean inside() {
+		return this.context.computeOnClient(client -> {
+			var server = client.getSingleplayerServer();
+			return server != null && client.player != null && server.submit(() -> Voyage.session(server.getPlayerList().getPlayer(client.player.getUUID())) != null).join();
+		});
 	}
 
 	private void inWorld(TestServerContext server) {

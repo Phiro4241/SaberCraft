@@ -257,7 +257,7 @@ public final class ChaptersSheet extends Glass {
 		ink.engraved(title, x0 + 1.0F, y, Ink.tone(LAMP, 0.95F), SMALL, 1.0F);
 		String world = this.link.world();
 
-		if (world != null) {
+		if (world != null && !world.isEmpty()) {
 			ink.right(ink.fit(Words.of("chap.world", world), (x1 - x0) * 0.55F, SMALL), x1 - 1.0F, y, Ink.tone(DIM, 1.0F), SMALL);
 		}
 
@@ -302,7 +302,7 @@ public final class ChaptersSheet extends Glass {
 
 		float x = x0;
 
-		if (this.link.world() != null) {
+		if (this.link.world() != null && this.link.known()) {
 			this.link("worlds", Words.of("chap.world.other"), x, y);
 			return;
 		}

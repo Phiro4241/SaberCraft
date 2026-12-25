@@ -51,6 +51,9 @@ public final class Voyage {
 	/** A difficulty chosen before the first start, until then. */
 	private static final Map<UUID, String> PENDING = new HashMap<>();
 
+	/** Who has just come into the world (they are on the server's list only a moment later). */
+	private static final Set<UUID> JOINED = new HashSet<>();
+
 	private Voyage() {
 	}
 
@@ -59,9 +62,10 @@ public final class Voyage {
 		Folk.init();
 		ServerTickEvents.END_SERVER_TICK.register(Voyage::tick);
 		ServerPlayNetworking.registerGlobalReceiver(VoyageActionPayload.TYPE, (payload, context) -> action(context.player(), payload));
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> server.execute(() -> joined(handler.getPlayer())));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> JOINED.add(handler.getPlayer().getUUID()));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			VoyageSession session = SESSIONS.remove(handler.getPlayer().getUUID());
+			JOINED.remove(handler.getPlayer().getUUID());
 
 			if (session != null) {
 				keep(session);
@@ -75,6 +79,7 @@ public final class Voyage {
 
 			SESSIONS.clear();
 			PENDING.clear();
+			JOINED.clear();
 		});
 		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
 			if (entity instanceof ServerPlayer player && SESSIONS.get(player.getUUID()) instanceof VoyageSession session) {
@@ -435,6 +440,15 @@ public final class Voyage {
 	// --- Every tick ----------------------------------------------------------------------------------------
 
 	private static void tick(MinecraftServer server) {
+		for (UUID id : List.copyOf(JOINED)) {
+			ServerPlayer player = server.getPlayerList().getPlayer(id);
+
+			if (player != null && !player.hasDisconnected()) {
+				JOINED.remove(id);
+				joined(player);
+			}
+		}
+
 		for (VoyageSession session : List.copyOf(SESSIONS.values())) {
 			ServerPlayer player = session.player();
 
