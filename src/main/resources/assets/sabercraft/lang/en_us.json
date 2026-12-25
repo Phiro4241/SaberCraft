@@ -1189,7 +1189,7 @@
   "sabercraft.story.droid.r2_busy": "R2-V7 is already working on a lock.",
   "sabercraft.story.droid.r2_hack": "R2-V7 plugs in and starts hacking. It beeps; anyone nearby will hear it.",
   "sabercraft.story.droid.r2_scan": "R2-V7 scans the area: anyone nearby is shown for a few seconds.",
-  "sabercraft.story.end": "Nightshade is blind, for now. But the tracker caught your signature, and the Shadowblade lives. Chapter 2 will follow. In the story menu (%s) you can play any mission again. When you leave the story you get your things back, and Ilyra's lightsaber with them.",
+  "sabercraft.story.end": "Nightshade is blind, for now. But the tracker caught your signature, and the Shadowblade lives. Chapter 2 is waiting: in the story menu (%s), under “Chapters”, you set out whenever you like. Any mission can be played again there, too. When you leave the story you get your things back, and Ilyra's lightsaber with them.",
   "sabercraft.story.hint.calm": "They call off the search but stay wary: more guards in the corridors.",
   "sabercraft.story.hint.cell_open": "The force field dies. The cell is open.",
   "sabercraft.story.hint.detected": "Detected! Break line of sight and hide.",
