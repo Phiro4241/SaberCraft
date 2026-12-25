@@ -398,7 +398,8 @@ public final class VoyageHud implements HudElement {
 			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", in(title, partial, 16.0F), time);
 		}
 
-		float y = 9.0F;
+		// (In a cockpit what is to be done stands at the top, in the middle.)
+		float y = com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : 9.0F;
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);

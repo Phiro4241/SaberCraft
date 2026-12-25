@@ -1,6 +1,5 @@
 # The voice, and three noons.
 enter m7.voice c2.hale.saved,m7.tilde.stayed,c2.fleet.wait
-loose on
 lang de
 wait 6; shots m7_voice 2
 until at:m7.hour 20
