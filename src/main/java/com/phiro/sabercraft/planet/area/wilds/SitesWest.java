@@ -41,7 +41,7 @@ final class SitesWest {
 		Building.lamp(c, "lantern", 34.0, y, 484.4, 0, 1);
 		Building.lamp(c, "lantern", 25.2, y, 481.6, 0, 2);
 
-		for (int[] light : new int[][] {{30, 5, 482}, {24, 4, 476}, {36, 4, 476}, {31, 9, 473}, {21, 9, 486}}) {
+		for (int[] light : new int[][] {{30, 5, 482}, {24, 4, 476}, {36, 4, 476}, {31, 9, 473}, {21, 9, 486}, {28, 2, 479}, {34, 2, 479}, {31, 3, 475}}) {
 			Building.light(c, light[0], y + light[1], light[2], 13);
 		}
 

@@ -84,7 +84,7 @@ final class Routes {
 			int variant = seed * 4 + (Noise.hash(n, seed, 3, 631) < 0.3F ? 1 : 0) + 4 * n;
 
 			if (lamp) {
-				double yaw = track.yaw(along) + (side > 0 ? 90.0 : -90.0);
+				double yaw = track.yaw(along) + (side > 0 ? -90.0 : 90.0);
 				lampPole(g, at[0], at[1], yaw, variant);
 			} else {
 				g.put("w_pole", at[0], at[1], 0, variant);

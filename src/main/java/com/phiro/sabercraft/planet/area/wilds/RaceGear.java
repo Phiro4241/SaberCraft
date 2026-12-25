@@ -35,7 +35,7 @@ final class RaceGear {
 
 				if (n == 2 && (side > 0) == (i % 2 == 0)) {
 					// The night course has a lamp at every gate.
-					Routes.lampPole(g, at[0], at[1], track.yaw(along) + (side > 0 ? 90 : -90), 2 + 4 * i);
+					Routes.lampPole(g, at[0], at[1], track.yaw(along) + (side > 0 ? -90 : 90), 2 + 4 * i);
 				}
 
 				double[] pole = n == 2 && (side > 0) == (i % 2 == 0) ? track.beside(along + 1.4, side * 5.4) : at;
@@ -151,12 +151,12 @@ final class RaceGear {
 			double[] at = track.beside(where[i][0], side * where[i][1]);
 
 			if (!Places.inside((int) at[0], (int) at[1]) && g.taken(at[0], at[1]) < 2) {
-				g.put(things[i], at[0], at[1], track.yaw(where[i][0]) + side * 90.0, i + n * 3 + (i == 0 ? 7 : 0));
+				g.put(things[i], at[0], at[1], track.yaw(where[i][0]) - side * 90.0, i + n * 3 + (i == 0 ? 7 : 0));
 				g.take(at[0], at[1], 1.2, 2);
 			}
 		}
 
 		double[] at = track.beside(3.0, side * 6.4);
-		Make.look(g, "race." + "abc".charAt(n), at[0], at[1], track.yaw(3.0) - side * 90.0);
+		Make.look(g, "race." + "abc".charAt(n), at[0], at[1], track.yaw(3.0) + side * 90.0);
 	}
 }

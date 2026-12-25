@@ -84,8 +84,8 @@ final class SitesShelf {
 
 		for (int i = 0; i < 7; i++) {
 			double a = Math.toRadians(i * 360.0 / 7 + 180.0);
-			double px = x - Math.sin(a) * 4.6;
-			double pz = z + Math.cos(a) * 4.6;
+			double px = x - Math.sin(a) * 3.75;
+			double pz = z + Math.cos(a) * 3.75;
 			double yaw = Math.toDegrees(a) + 180.0;
 
 			if (i == 2) {
@@ -115,7 +115,7 @@ final class SitesShelf {
 			Building.ladder(c, 257, y - 1, 44, Direction.SOUTH, y - 1);
 			Building.ladder(c, 258, y - 1, 44, Direction.SOUTH, y - 1);
 		});
-		c.mark("push.w2", 258.0, y, 47.2, 180);
+		c.mark("push.w2", 256.4, y, 46.9, -150);
 		c.prop("choir_inlay_lit", x, low, z - 1.0, 0, 1);
 		c.prop("singer_broken", 255.4, low, 51.4, -140, 1);
 		Building.light(c, x, low + 2, z - 1.0, 9);

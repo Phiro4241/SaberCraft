@@ -112,7 +112,7 @@ final class Dressing {
 				double[] at = track.beside(along, side);
 
 				if (roadside(g, at, 1)) {
-					g.put("w_milestone", at[0], at[1], track.yaw(along) + (side > 0 ? 90 : -90), n + (int) (along / 58.0));
+					g.put("w_milestone", at[0], at[1], track.yaw(along) + (side > 0 ? -90 : 90), n + (int) (along / 58.0));
 					g.take(at[0], at[1], 1.2, 2);
 				}
 			}
@@ -141,10 +141,10 @@ final class Dressing {
 			}
 		}
 
-		shrine(g, 300.5, 149.5, 0, 0);
-		shrine(g, 96.0, 214.0, -90, 1);
-		shrine(g, 187.0, 389.5, 30, 2);
-		shrine(g, 152.5, 314.0, 160, 3);
+		shrine(g, Routes.roads().get(1), 104.0, 0);
+		shrine(g, Routes.roads().get(3), 92.0, 1);
+		shrine(g, Routes.roads().get(2), 66.0, 2);
+		shrine(g, Routes.roads().get(3), 226.0, 3);
 
 		// Lamps where the ways part.
 		for (double[] at : new double[][] {{258.4, 176.2, 30}, {205.4, 318.0, -30}, {190.4, 374.4, 200}, {98.6, 283.4, 90}, {314.4, 146.8, 180}}) {
@@ -159,21 +159,46 @@ final class Dressing {
 		return Ground.on((int) at[0], (int) at[1]) && !Places.near(at[0], at[1], 2.0) && g.taken(at[0], at[1]) <= most && g.steep(at[0], at[1]) < 3.0;
 	}
 
-	/** A boat set on end with a light in it, for those who did not come back; something to sit on. */
-	private static void shrine(Ground g, double x, double z, double yaw, int variant) {
-		if (Places.near(x, z, 1.0)) {
+	/** A boat set on end with a light in it, for those who did not come back; something to sit on. It stands where the ground beside the road is most level. */
+	private static void shrine(Ground g, double[][] road, double along, int variant) {
+		Track track = Track.over(g, 4, 0.34, road);
+		double best = 99.0;
+		double[] at = null;
+		double yaw = 0.0;
+
+		for (double off = -24.0; off <= 24.0; off += 4.0) {
+			for (double side : new double[] {5.4, -5.4}) {
+				double[] p = track.beside(along + off, side);
+
+				if (Places.near(p[0], p[1], 3.0) || !g.free(p[0], p[1], 2.0, 1)) {
+					continue;
+				}
+
+				double bad = Math.abs(g.feet(p[0], p[1]) - p[2]) + 0.7 * g.steep(p[0], p[1]) + Math.abs(off) * 0.02;
+
+				if (bad < best) {
+					best = bad;
+					at = p;
+					yaw = track.yaw(along + off) + (side > 0 ? -90.0 : 90.0);
+				}
+			}
+		}
+
+		if (at == null || best > 5.0) {
 			return;
 		}
 
-		Make.pad(g, x, z, 2.2, 2.0);
-		g.put("w_shrine", x, z, yaw, variant);
+		double x = at[0];
+		double z = at[1];
 		double a = Math.toRadians(yaw);
+		Make.pad(g, x, z, 1.8, 2.0);
+		g.put("w_shrine", x, z, yaw, variant);
 		Building.light(g.c, x - Math.sin(a) * 0.8, g.feet(x, z) + 1.2, z + Math.cos(a) * 0.8, 11);
 		g.put("bench_stone", x + Math.cos(a) * 2.6, z + Math.sin(a) * 2.6, yaw, variant);
 
-		for (int i = 0; i < 4; i++) {
-			double b = a + (i - 1.5) * 0.9 + Math.PI;
-			g.put("w_violet", x - Math.sin(b) * 1.9, z + Math.cos(b) * 1.9, i * 70, i);
+		for (int i = 0; i < 3; i++) {
+			double b = a + (i - 1.0) * 0.9 + Math.PI;
+			g.put("w_violet", x - Math.sin(b) * 1.6, z + Math.cos(b) * 1.6, i * 70, i);
 		}
 
 		g.take(x, z, 3.0, 2);
@@ -223,7 +248,7 @@ final class Dressing {
 					}
 
 					g.again((int) at[0] - 1, (int) at[1] - 1, (int) at[0] + 1, (int) at[1] + 1);
-					Make.lamp(g, "lamp_crook", at[0], at[1], track.yaw(along) + (side > 0 ? 90 : -90), i);
+					Make.lamp(g, "lamp_crook", at[0], at[1], track.yaw(along) + (side > 0 ? -90 : 90), i);
 					break;
 				}
 			}

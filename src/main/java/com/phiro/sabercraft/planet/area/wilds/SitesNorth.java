@@ -185,7 +185,9 @@ final class SitesNorth {
 		Building.light(c, mx + 0.9, y + 1.2, mz + 0.4, 12);
 		Building.lamp(c, "lantern", 396.4, y, 28.6, 0, 1);
 		Building.lamp(c, "lantern", 391.8, y, 20.0, 0, 2);
-		Building.light(c, 387, y + 4, 27, 11);
+		Building.light(c, 387, y + 4, 27, 12);
+		Building.light(c, 391, y + 2, 24, 13);
+		Building.light(c, 384, y + 3, 28, 12);
 		c.prop("fort_tally", 392.0, y + 1.2, 32.5, 180, 2);
 
 		for (int i = 0; i < 9; i++) {

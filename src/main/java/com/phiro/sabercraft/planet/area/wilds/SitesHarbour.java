@@ -313,7 +313,7 @@ final class SitesHarbour {
 			double x = 524.0 + 22.0 * Noise.hash(i, 1, 2, 863);
 			double zz = z + 7.0 * (Noise.hash(i, 2, 2, 863) - 0.5);
 
-			if (Math.hypot(x - 535.5, zz - 317.5) > 1.6) {
+			if (Math.hypot(x - 535.5, zz - 317.5) > 1.6 && Math.hypot(x - 537.2, zz - 317.8) > 1.3) {
 				g.put("w_violet", x, zz, 0, i);
 			}
 		}
