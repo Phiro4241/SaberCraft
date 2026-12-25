@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
@@ -23,9 +24,13 @@ public final class VoyageSounds {
 
 	static void clear() {
 		piece = "";
+		VoyageMusic.clear();
+		VoyageAmbience.clear();
 	}
 
 	static void tick(Minecraft client) {
+		VoyageMusic.tick(client);
+		VoyageAmbience.tick(client);
 	}
 
 	/** The piece the story asks for now (empty: as the place has it, {@code none}: silence). */
@@ -34,23 +39,29 @@ public final class VoyageSounds {
 		return film != null ? film : piece;
 	}
 
-	/** The piece to be played now, or null: silence. */
+	/** The piece to be played now, or null: silence (see {@link VoyageMusic}). */
 	public static @Nullable String wanted() {
-		String piece = piece();
-		return piece.isEmpty() || piece.equals("none") ? null : piece;
+		return VoyageMusic.wanted();
 	}
 
 	/** The mood of it, for how fast it changes (see {@code StoryMusic}). */
 	public static String mood() {
-		return FilmPlayer.running() ? "film" : "story";
+		return VoyageMusic.mood();
 	}
 
 	/** Plays a sound of the mod: everywhere, or at a place (world). */
 	public static void play(String id, float volume, float pitch, @Nullable Vec3 at) {
 		Minecraft client = Minecraft.getInstance();
 
-		if (id.isEmpty() || client.level == null) {
+		if (id.isEmpty() || client.level == null || !Identifier.isValidPath(id)) {
 			return;
+		}
+
+		if (id.equals("voyage.silence_on")) {
+			// (At most a minute, should nobody say that it is over.)
+			VoyageAmbience.hush(1200);
+		} else if (id.equals("voyage.silence_off")) {
+			VoyageAmbience.hush(20);
 		}
 
 		SoundEvent event = SoundEvent.createVariableRangeEvent(SaberCraft.id(id));

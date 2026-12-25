@@ -1,0 +1,1826 @@
+#!/usr/bin/env python3
+"""Phase 34: the sounds of the second chapter (all synthesised, no samples), and their entries in sounds.json.
+
+    python3 tools/synth_voyage_sfx.py [name...] [--look folder] [--out folder] [--json] [--list]
+
+Names are exact (``bell``) or with ``*`` (``jaw_*``); none: all sounds. ``--json`` only writes the entries of the
+music and the sounds into sounds.json. Each sound has its own random stream (from its name), so adding one
+never changes another. All are mono (heard from a place); loops run round their end without a seam.
+"""
+
+import fnmatch
+import json
+import os
+import sys
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import numpy as np  # noqa: E402
+
+from voyage_audio import look  # noqa: E402
+from voyage_audio.core import (RATE, bell, chain, convolve, db, edges, good_size, high, hz, low, lufs, modal, moving, noise, rng_of, room, saturate, shape,  # noqa: E402
+                               slow_noise, write_loop, write_ogg)
+from voyage_audio.instruments import STRUCK, VOICES, inhale, line, take  # noqa: E402
+from voyage_audio.score import tune  # noqa: E402
+from voyage_audio.themes import LULLABY, LULLABY_1, WRONG  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOUNDS = os.path.join(ROOT, "src/client/resources/assets/sabercraft/sounds")
+OUT = os.path.join(SOUNDS, "voyage")
+ALL = {}
+
+
+def sound(name, peak=0.6, takes=1, loop=0.0, loud=None, range_=16, subtitle=False, quality=None, wide=False):
+    """Registers a sound. ``loop``: its length in seconds; ``loud``: a loop's (or a long sound's) loudness in LUFS instead of a peak;
+    ``wide``: all around (two rolls of the dice, left and right; the game cannot put such a one at a place)."""
+
+    def keep(make):
+        ALL[name] = dict(make=make, peak=peak, takes=takes, loop=loop, loud=loud, range=range_, subtitle=subtitle, quality=quality if quality is not None else 1 if wide else 2 if loop else 4,
+                         wide=wide)
+        return make
+
+    return keep
+
+
+# --- Small tools ------------------------------------------------------------------------------------------
+
+def axis(seconds):
+    return np.arange(int(round(seconds * RATE))) / RATE
+
+
+def hiss(seconds, a, b, rng, slope=0.0, loop=False):
+    """Band noise, RMS 1."""
+    n = int(round(seconds * RATE))
+    return noise(n if loop else good_size(max(n, 4096)), a, b, rng, slope)[:n]
+
+
+def fall(t, seconds, start=0.0):
+    return np.where(t >= start, np.exp(-np.maximum(0, t - start) / seconds), 0.0)
+
+
+def rise(t, seconds):
+    x = np.clip(t / seconds, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def arch(t, seconds, peak=0.35, sharp=1.0):
+    """Up to the peak and down again over the length."""
+    x = np.clip(t / seconds, 0, 1)
+    return np.where(x < peak, np.sin(np.pi / 2 * x / peak), np.cos(np.pi / 2 * (x - peak) / (1 - peak))) ** (2 * sharp)
+
+
+def turn(freq, n=None):
+    """The phase (in periods) of a frequency over time."""
+    return np.cumsum(np.broadcast_to(freq, (n,)) if n else freq) / RATE
+
+
+def sine(freq, n=None):
+    return np.sin(2 * np.pi * turn(freq, n))
+
+
+def curve(t, points):
+    """A smooth line through (second, value) points."""
+    x = np.interp(t, [a for a, _ in points], [b for _, b in points])
+    width = max(3, int(0.02 * RATE))
+    kernel = np.hanning(width)
+    padded = np.concatenate([np.full(width, x[0]), x, np.full(width, x[-1])])
+    size = good_size(len(padded) + width)
+    out = np.fft.irfft(np.fft.rfft(padded, size) * np.fft.rfft(kernel / kernel.sum(), size), size)
+    return out[width + width // 2:][:len(x)]
+
+
+def around(loop, start, event):
+    """Adds an event to a loop; what runs over the end comes in at the beginning."""
+    i = int(start * RATE) % len(loop)
+
+    while len(event):
+        m = min(len(loop) - i, len(event))
+        loop[i:i + m] += event[:m]
+        event = event[m:]
+        i = 0
+
+
+def put(out, start, event, gain=1.0):
+    i = int(start * RATE)
+    m = min(len(out) - i, len(event))
+
+    if m > 0:
+        out[i:i + m] += event[:m] * gain
+
+
+def swing(seconds, times, phase=0.0):
+    """A slow wave that fits a loop, 0..1."""
+    return 0.5 + 0.5 * np.sin(2 * np.pi * (times * axis(seconds) / seconds + phase))
+
+
+def drift(seconds, count, rng):
+    """A slow random line round 0 (about -1..1) that ends where it begins."""
+    n = int(round(seconds * RATE))
+    bins = np.zeros(n // 2 + 1, dtype=complex)
+    k = np.arange(1, count + 1)
+    bins[1:count + 1] = (rng.normal(size=count) + 1j * rng.normal(size=count)) / k ** 0.5
+    x = np.fft.irfft(bins, n)
+    return x / (np.abs(x).max() + 1e-12)
+
+
+def throat(pitch, forms, rng, rasp=0.0, air=0.1, tilt=1.0, seed=0):
+    """A voice of any size: a source at a pitch (Hz over time) through resonances ``[(Hz over time or fixed, width, level)]``."""
+    n = len(pitch)
+    wobble = 1 + rasp * 0.02 * slow_noise(n, 45, rng) + rasp * 0.012 * slow_noise(n, 90, rng)
+    phase = turn(pitch * wobble)
+    top = max(3, int(9000 / max(30.0, float(np.median(pitch)))))
+    k = np.arange(1, min(top, 90) + 1)
+    x = np.zeros(n)
+
+    for i in k:
+        x += np.sin(2 * np.pi * i * phase + rng.uniform(0, 6.28) * 0.6) * i ** -tilt * (i * pitch < RATE * .45)
+
+    if rasp:
+        x *= 1 + rasp * 0.5 * np.clip(slow_noise(n, 55, rng), -1.5, 1.5)
+        # A second fold that swings at half the pitch.
+        x *= 1 + rasp * 0.35 * np.sin(np.pi * phase)
+
+    breath = noise(good_size(max(n, 4096)), 200, 9000, rng, -3)[:n]
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) + air * breath
+    step = 512
+    grid = [np.interp(np.arange(0, n + step * 6, step), np.arange(n), np.broadcast_to(f, (n,))) for f, _, _ in forms]
+
+    def gains(at, f):
+        row = np.clip(at[:, 0] * RATE / step, 0, len(grid[0]) - 1).astype(int)
+        g = np.full((len(at), f.shape[1]), 0.02)
+
+        for (_, width, level), centres in zip(forms, grid):
+            c = centres[row][:, None]
+            g = g + level / np.sqrt(1 + ((f - c) / (width / 2)) ** 2 * (1 + 0.25 * ((f - c) / width) ** 2))
+
+        return g
+
+    return moving(np.concatenate([x, np.zeros(max(0, 4096 - n))]), gains, 1024)[:n]
+
+
+def hall(x, name="hall", wet=0.3, tail=1.0):
+    """A little of a room (the game has none), mono."""
+    n = len(x) + int(tail * RATE)
+    y = np.zeros(good_size(n))
+    # (What is still sounding at its end runs out instead of stopping.)
+    y[:len(x)] = x * edges(len(x), .0003, min(.5, len(x) / RATE * .15))
+    wet_ = convolve(np.stack([y, y]), room(name), False).mean(axis=0)[:n]
+    y = y[:n] + wet * wet_
+    return y * np.concatenate([np.ones(n - int(.3 * tail * RATE)), np.linspace(1, 0, int(.3 * tail * RATE)) ** 1.5])
+
+
+def hall_loop(x, name="hall", wet=0.3):
+    return x + wet * convolve(np.stack([x, x]), room(name), True).mean(axis=0)
+
+
+def sing(instrument, text, unit, seed, vel=0.6, oct=0, breathe=False, tail=0.5):
+    """A tune by one instrument, mono, dry."""
+    notes, length = tune(text)
+    out = np.zeros(int((length * unit + tail + 0.6) * RATE))
+    rng = rng_of("sing", seed)
+
+    if instrument in STRUCK:
+        for i, (start, _, pitches, _) in enumerate(notes):
+            for p in pitches:
+                put(out, 0.5 + start * unit, take(instrument, p + 12 * oct, vel, None, i))
+
+        return out
+
+    events = []
+
+    for start, long, pitches, marks in notes:
+        end = (start + long) * unit - (min(.25, long * unit * .3) if "'" in marks else 0)
+        events.append((0.5 + start * unit + rng.normal(0, .012), end - start * unit, pitches[0] + 12 * oct, vel + rng.normal(0, .04) + .012 * (pitches[0] - 67), marks))
+
+    from voyage_audio.instruments import phrases
+
+    for i, phrase in enumerate(phrases(events)):
+        begin, x = line(phrase, VOICES[instrument] if isinstance(instrument, str) else instrument, seed * 100 + i)
+
+        if breathe:
+            put(out, max(0, begin - .4), inhale(.42, rng), .5)
+
+        put(out, max(0, begin), x.mean(axis=0) * 1.4)
+
+    return out
+
+
+def thump(seconds, pitch, rng, drop=0.6, length=0.12, dirt=0.3, band=(100, 1500)):
+    """A dull blow."""
+    t = axis(seconds)
+    x = sine(pitch * (1 + drop * np.exp(-t / 0.03))) * np.exp(-t / length)
+    return x + hiss(seconds, *band, rng, -3) * np.exp(-t / (length * 0.35)) * dirt
+
+
+def metal(seconds, base, rng, count=30, spread=12.0, ring=0.5, dull=0.12, crooked=1.0):
+    """Struck sheet or iron."""
+    r = np.sort(np.concatenate([[1.0], 1 + spread * rng.beta(1.1, 2.2, count - 1) * crooked]))
+    return _one(modal(base * r, r ** -.4 * rng.uniform(.4, 1, count), ring / (1 + dull * r) * rng.uniform(.5, 1.3, count), seconds, rng.uniform(0, 6.28, count), .0004))
+
+
+def _one(x):
+    return x / (np.abs(x).max() + 1e-12)
+
+
+def grains(seconds, count, rng, a, b, length=0.004, shape_=None, loop=False):
+    """Many tiny clicks (sand, salt, splinters, sparks)."""
+    n = int(round(seconds * RATE))
+    out = np.zeros(n)
+
+    for _ in range(int(count)):
+        at = rng.random() if shape_ is None else shape_(rng)
+        f = rng.uniform(a, b)
+        size = length * rng.uniform(.4, 1.8)
+        m = max(32, int(size * 5 * RATE))
+        t = np.arange(m) / RATE
+        event = np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / size) * rng.uniform(.15, 1) ** 2
+
+        if loop:
+            around(out, at * seconds, event)
+        else:
+            put(out, at * seconds, event)
+
+    return out
+
+
+# --- Bells and the song --------------------------------------------------------------------------------------
+
+def tide_bell(midi, seconds, vel, rng, room_="wide", wet=.35, crack=0.0):
+    x = take("tide_bell", midi, vel, seconds, int(rng.integers(0, 4)))
+    n = len(x)
+
+    if crack:
+        x = x + crack * _one(modal(hz(midi) * np.array([1.037, 2.11, 3.37, 4.9]), [1, .7, .5, .3], [.8, .5, .3, .2], n / RATE + .001, 0)[:n])
+
+    return hall(x * edges(n, .0005, seconds * .45), room_, wet, 1.5)
+
+
+@sound("bell", .7, 2, range_=128, subtitle=True)
+def bell_(rng, i):
+    return tide_bell(57 + 5 * i, 7.0, .85, rng)
+
+
+@sound("bell_low", .75, range_=160, subtitle=True)
+def bell_low(rng, i):
+    return tide_bell(43, 9.0, .9, rng)
+
+
+@sound("bell_extra", .6, range_=128, subtitle=True)
+def bell_extra(rng, i):
+    # The stroke that is one too many: softer, an old crack in it, and very long.
+    return tide_bell(50, 9.0, .5, rng, "cathedral", .5, .10)
+
+
+@sound("tone_near", .3, range_=12)
+def tone_near(rng, i):
+    """A tracker's tone that turns out to be a tune."""
+    x = np.zeros(int(6.2 * RATE))
+
+    for start, long, pitches, _ in tune(LULLABY_1.replace("|", "") + " F4:1 G4 A4:2")[0]:
+        t = axis(long * .62 + .25)
+        f = float(hz(pitches[0] + 12))
+        note = (np.sin(2 * np.pi * f * t + .8 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .3)) + .2 * np.sin(2 * np.pi * f * 3 * t) * np.exp(-t / .15)) * rise(t, .012)
+        put(x, start * .62, note * edges(len(t), .008, .2) * (1 + .1 * np.sin(2 * np.pi * 6 * t)))
+
+    return hall(x + .012 * hiss(6.2, 1500, 7000, rng), "metal", .22, .8)
+
+
+@sound("tone_far", .32, range_=12)
+def tone_far(rng, i):
+    """The same tune from somebody else: lower, wrong in one place, half lost in the noise."""
+    x = np.zeros(int(6.6 * RATE))
+
+    for start, long, pitches, _ in tune("A4:1 D5 C5:.5 Ab4 G4:1 F4:1 Gb4 Ab4:2")[0]:
+        t = axis(long * .66 + .3)
+        f = float(hz(pitches[0])) * (1 + .004 * np.sin(2 * np.pi * 3.1 * t))
+        put(x, start * .66, (sine(f) + .35 * sine(f * 2.006) + .15 * sine(f * 3.01)) * edges(len(t), .05, .25))
+
+    lost = np.clip(.75 + .5 * slow_noise(len(x), 5, rng), .1, 1.2)
+    static = hiss(6.6, 700, 5200, rng) * np.clip(.5 - .45 * slow_noise(len(x), 4, rng), 0, 1.5) * .07
+    return hall(saturate(shape(x, chain(high(300), low(2600))) * lost + static, .4), "metal", .35, 1.0)
+
+
+@sound("dream_fog", loud=-27, range_=16)
+def dream_fog(rng, i):
+    """The dream's air: fog, water that is not there, a lamp that creaks."""
+    s = 18.0
+    t = axis(s)
+    x = hiss(s, 90, 800, rng, -4) * (.5 + .3 * slow_noise(len(t), .35, rng)) * .5
+    surf = np.clip(np.sin(2 * np.pi * t / 6.5 - .8), 0, 1) ** 2
+    x += hiss(s, 400, 3500, rng, -4) * surf * .22
+    x += sine(73.4 * (1 + .002 * slow_noise(len(t), .5, rng))) * .3 + sine(110.0 * (1 + .002 * slow_noise(len(t), .5, rng))) * .2 * swing(s, 2)
+    put(x, 4.0, take("tide_bell", 45, .4, 8.0, 1), .5)
+
+    for at in (7.6, 13.2):
+        put(x, at, creak(rng, 1.1, 380), .12)
+
+    return hall(x * edges(len(t), 2.5, 4.0), "wide", .5, 1.5)
+
+
+@sound("lullaby_hum", .32, range_=16)
+def lullaby_hum(rng, i):
+    return hall(sing("child", LULLABY, 60 / 67, 7, .58, breathe=True), "hall", .3, 1.4)
+
+
+@sound("musicbox", .5, range_=20, subtitle=True)
+def musicbox(rng, i):
+    return hall(sing("musicbox", LULLABY, 60 / 74, 3, .7, oct=1, tail=2.5) + .01 * hiss(60 / 74 * 16 + 3.1, 2000, 8000, rng), "room", .35, .5)
+
+
+# --- Light -------------------------------------------------------------------------------------------------------
+
+@sound("lamp_on", .55, range_=20, subtitle=True)
+def lamp_on(rng, i):
+    t = axis(1.9)
+    x = np.zeros(len(t))
+    put(x, 0, take("clank", 74, .5, None, 1), .35)
+    whoosh = hiss(1.9, 120, 2600, rng, -4) * (rise(t - .16, .07) * np.exp(-np.maximum(0, t - .25) / .22)) * 1.1
+    flame = hiss(1.9, 90, 900, rng, -4) * rise(t - .25, .3) * .3 * (1 + .4 * slow_noise(len(t), 14, rng))
+    x += whoosh + flame
+    put(x, .2, take("cup", 86, .5, 1.4, 2), .16)
+    return hall(x * edges(len(t), .001, .7), "room", .2, .4)
+
+
+@sound("lamp_out", .45, 2, range_=16)
+def lamp_out(rng, i):
+    t = axis(1.1)
+    x = hiss(1.1, 250, 4200, rng, -4) * (rise(t, .02) * np.exp(-t / .11))
+    x += hiss(1.1, 80, 600, rng, -3) * np.exp(-t / .2) * .5
+    x += hiss(1.1, 2500, 8000, rng) * fall(t, .25, .12) * .08
+    return x * edges(len(t), .002, .3)
+
+
+@sound("lamp_low", .35, 2, range_=12)
+def lamp_low(rng, i):
+    """A flame that gutters."""
+    t = axis(1.7)
+    beat = np.clip(slow_noise(len(t), 11, rng), 0, 2) ** 1.5
+    return (hiss(1.7, 100, 1500, rng, -4) * beat + hiss(1.7, 1800, 7000, rng) * beat ** 2 * .1) * edges(len(t), .1, .5)
+
+
+# --- Fog, wind, water, animals of the air ---------------------------------------------------------------------------
+
+@sound("fog_rise", loud=-22, range_=64, subtitle=True)
+def fog_rise(rng, i):
+    s = 9.0
+    t = axis(s)
+    up = arch(t, s, .6)
+    x = moving(hiss(s, 60, 2500, rng, -4), lambda a, f: 1 / (1 + (f / (200 + 900 * np.clip(a / s, 0, 1) ** 1.5)) ** 4)) * up
+    deep = throat(curve(t, [(0, 48), (4, 62), (9, 55)]), [(180, 90, 1), (420, 120, .5), (900, 250, .15)], rng, .1, .3) * up ** 1.5
+    return hall(x + .5 * deep, "deep", .5, 2.0)
+
+
+@sound("fog_wind", loop=14.0, loud=-27, range_=32, wide=True)
+def fog_wind(rng, i):
+    s = 14.0
+    x = hiss(s, 70, 700, rng, -4, True) * (.7 + .3 * drift(s, 5, rng))
+    hum_ = hiss(s, 190, 235, rng, 0, True) * np.clip(drift(s, 6, rng), 0, 1) * .5 + hiss(s, 280, 340, rng, 0, True) * np.clip(drift(s, 6, rng), 0, 1) * .3
+    return hall_loop(x + hum_, "deep", .4)
+
+
+def _wind(rng, s, a, b, whistle, gust, count):
+    x = hiss(s, a, b * .4, rng, -4, True) * (.65 + gust * drift(s, count, rng))
+    bright = np.clip(.4 + gust * 1.3 * drift(s, count, rng), 0, 2)
+    x = x + hiss(s, b * .3, b, rng, -3, True) * bright ** 2 * .35
+
+    for f, level in whistle:
+        x = x + hiss(s, f * .96, f * 1.05, rng, 0, True) * np.clip(drift(s, count + 3, rng), 0, 1) ** 1.5 * level
+
+    return x
+
+
+@sound("wind_high", loop=18.0, loud=-25, range_=32, wide=True)
+def wind_high(rng, i):
+    return _wind(rng, 18.0, 140, 5200, ((620, .22), (870, .16), (1240, .08)), .5, 9)
+
+
+@sound("wind_plain", loop=18.0, loud=-26, range_=32, wide=True)
+def wind_plain(rng, i):
+    x = _wind(rng, 18.0, 110, 3600, ((410, .12),), .4, 6)
+    # Dry salt that runs over the ground.
+    return x + hiss(18.0, 3500, 9000, rng, 0, True) * np.clip(drift(18.0, 11, rng), 0, 1) ** 2 * .10
+
+
+@sound("wind_canyon", loop=18.0, loud=-26, range_=32, wide=True)
+def wind_canyon(rng, i):
+    return hall_loop(_wind(rng, 18.0, 70, 1500, ((165, .5), (247, .35), (330, .2)), .45, 5), "deep", .5)
+
+
+@sound("sea_memory", loop=20.0, loud=-25, range_=32, wide=True)
+def sea_memory(rng, i):
+    """Surf, as somebody remembers it: soft at the edges, no gulls."""
+    s = 20.0
+    x = hiss(s, 60, 500, rng, -3, True) * .35
+    t = axis(s)
+
+    for k, (at, size) in enumerate(((0.5, 1.0), (7.1, .8), (13.4, .95))):
+        n = int(8.5 * RATE)
+        u = np.arange(n) / RATE
+        up = np.where(u < 3.2, (u / 3.2) ** 2.2, np.exp(-(u - 3.2) / 1.5))
+        wave_ = noise(good_size(n), 150, 7000, rng, -4)[:n]
+        wave_ = moving(wave_, lambda a, f: 1 / (1 + (f / (400 + 4200 * np.where(a < 3.2, (np.clip(a, 0, 9) / 3.2) ** 3, np.exp(-(a - 3.2) / .9)))) ** 3))
+        around(x, at, wave_ * up * size * 1.6 * edges(n, .5, 1.0))
+
+    return hall_loop(x, "wide", .35)
+
+
+@sound("gull", .34, 4, range_=40, subtitle=True)
+def gull(rng, i):
+    """Dockgulls: two short barks and a cry that breaks."""
+    calls = ((.16, .2, .55), (.5, .3), (.14, .14, .14, .3), (.65,))[i]
+    x = np.zeros(int(2.4 * RATE))
+    at = 0.02
+
+    for k, long in enumerate(calls):
+        t = axis(long)
+        base = 1250 * rng.uniform(.92, 1.1) * (1.0 if long > .25 else 1.12)
+        pitch = curve(t, [(0, base * .75), (long * .2, base * 1.18), (long * .55, base), (long, base * .7)])
+        call = throat(pitch, [(1900, 500, 1), (3100, 600, .7), (4800, 900, .3)], rng, .5, .12, .7) * arch(t, long, .25, .5)
+        put(x, at, call)
+        at += long + rng.uniform(.05, .11)
+
+    return hall(x, "plaza", .3, .6)
+
+
+@sound("cat_purr", loop=3.0, loud=-32, range_=6)
+def cat_purr(rng, i):
+    s = 3.0
+    t = axis(s)
+    # Breathing in and out, 26 beats a second, nearly even.
+    beat = np.clip(np.sin(2 * np.pi * (26 * t + .15 * np.sin(2 * np.pi * t / s))), 0, 1) ** 3
+    breath = .65 + .35 * np.sin(2 * np.pi * t / s * 1)
+    return (hiss(s, 60, 700, rng, -5, True) * beat + hiss(s, 700, 3500, rng, -3, True) * beat * .10) * breath
+
+
+@sound("cat_meow", .3, 3, range_=12, subtitle=True)
+def cat_meow(rng, i):
+    long = (.55, .8, .38)[i]
+    t = axis(long)
+    base = (620, 560, 700)[i]
+    pitch = curve(t, [(0, base * .85), (long * .3, base * 1.25), (long * .65, base * 1.1), (long, base * .72)])
+    first = curve(t, [(0, 450), (long * .35, 1150), (long, 500)])
+    second = curve(t, [(0, 2300), (long * .4, 1700), (long, 1100)])
+    return throat(pitch, [(first, 160, 1), (second, 260, .6), (3600, 500, .15)], rng, .06, .06, .9) * arch(t, long, .3, .6)
+
+
+# --- Creatures ----------------------------------------------------------------------------------------------------------
+
+@sound("strider_call", .42, 3, range_=64, subtitle=True)
+def strider_call(rng, i):
+    """Tall and gentle: a hollow double note, like blowing over a bottle as big as a house."""
+    long = (2.2, 1.6, 2.8)[i]
+    t = axis(long)
+    f = (196, 220, 175)[i]
+    pitch = curve(t, [(0, f * .8), (.25, f), (long * .55, f * 1.02), (long * .62, f * 1.5), (long, f * 1.42)]) * (1 + .008 * np.sin(2 * np.pi * 5.2 * t))
+    x = sine(pitch) + .3 * sine(pitch * 2) + .22 * sine(pitch * 3) + .07 * sine(pitch * 5)
+    x = x * arch(t, long, .3, .7) + hiss(long, 300, 1800, rng, -4) * arch(t, long, .3, .7) * .22
+    return hall(x, "wide", .45, 1.6)
+
+
+@sound("strider_step", .4, 3, range_=24)
+def strider_step(rng, i):
+    x = thump(.5, rng.uniform(52, 64), rng, .4, .07, .4, (80, 900))
+    return x + grains(.5, 45, rng, 2200, 8000, .003, lambda r: r.beta(1.5, 7)) * .5
+
+
+@sound("ray_song", .4, 4, range_=48, subtitle=True)
+def ray_song(rng, i):
+    """Veilrays: glass that glides."""
+    long = (3.2, 2.6, 3.8, 2.2)[i]
+    t = axis(long)
+    notes = ((698, 880, 784), (587, 698, 523), (523, 784, 880), (880, 698, 587))[i]
+    pitch = curve(t, [(0, notes[0]), (long * .3, notes[0]), (long * .5, notes[1]), (long * .7, notes[1] * 1.01), (long, notes[2])]) * (1 + .004 * np.sin(2 * np.pi * 6.1 * t))
+    x = sine(pitch) + .35 * sine(pitch * 1.004) + .16 * sine(pitch * 2.01) + .08 * sine(pitch * 2.76)
+    return hall(x * arch(t, long, .4, .8) + hiss(long, 2000, 7000, rng) * arch(t, long, .5) * .02, "cathedral", .7, 2.2)
+
+
+def growl(rng, long, base, bend, forms, rasp, sharp=.6, peak=.3):
+    t = axis(long)
+    pitch = curve(t, [(0, base), (long * .35, base * bend), (long, base * .8)])
+    return throat(pitch, forms, rng, rasp, .35, .75) * arch(t, long, peak, sharp)
+
+
+@sound("jaw_growl", .5, 3, range_=24, subtitle=True)
+def jaw_growl(rng, i):
+    long = (1.5, 1.9, 1.2)[i]
+    open_ = curve(axis(long), [(0, 330), (long * .5, 520), (long, 350)])
+    return growl(rng, long, (68, 60, 76)[i], 1.15, [(open_, 180, 1), (1050, 260, .6), (2400, 500, .25)], 1.3)
+
+
+@sound("jaw_bark", .5, 3, range_=40, subtitle=True)
+def jaw_bark(rng, i):
+    """Seal and wolf."""
+    long = (.32, .27, .38)[i]
+    t = axis(long)
+    open_ = curve(t, [(0, 420), (long * .3, 900), (long, 480)])
+    x = growl(rng, long, (175, 200, 155)[i], 1.35, [(open_, 220, 1), (1500, 350, .7), (2900, 600, .35)], .8, .4, .2)
+    return hall(np.concatenate([x, np.zeros(int(.1 * RATE))]), "plaza", .25, .4)
+
+
+@sound("jaw_bite", .6, 2, range_=16)
+def jaw_bite(rng, i):
+    x = np.zeros(int(.5 * RATE))
+    put(x, 0, growl(rng, .22, 120, 1.3, [(700, 250, 1), (1600, 400, .7)], 1.0, .4, .5), .6)
+    put(x, .13 + .02 * i, take("bone", 62, .9, None, i))
+    put(x, .137 + .02 * i, take("bone", 74, .8, None, i + 1), .7)
+    return x
+
+
+@sound("jaw_yelp", .35, 2, range_=24, subtitle=True)
+def jaw_yelp(rng, i):
+    t = axis(.42)
+    pitch = curve(t, [(0, 420), (.06, 760), (.18, 640), (.42, 300)]) * (1.0, 1.12)[i]
+    return throat(pitch, [(900, 260, 1), (1900, 400, .6), (3200, 600, .3)], rng, .3, .15, .8) * arch(t, .42, .15, .5)
+
+
+@sound("crab_click", .4, 4, range_=20)
+def crab_click(rng, i):
+    x = np.zeros(int(.7 * RATE))
+    at = 0.0
+
+    for k in range((3, 5, 2, 6)[i]):
+        put(x, at, take("bone", rng.uniform(70, 82), rng.uniform(.5, .9), None, k), rng.uniform(.6, 1))
+        at += rng.uniform(.035, .1)
+
+    return x
+
+
+@sound("crab_wake", .6, 2, range_=32, subtitle=True)
+def crab_wake(rng, i):
+    """A rock that gets up."""
+    s = 1.7
+    t = axis(s)
+    x = hiss(s, 90, 1300, rng, -3) * np.clip(slow_noise(len(t), 16, rng), 0, 2) * arch(t, s, .4) * .7
+    x += grains(s, 160, rng, 900, 5000, .004, lambda r: r.beta(2, 3)) * .6
+
+    for at in (.35, .62, .8, 1.02):
+        put(x, at + rng.uniform(-.04, .04), take("bone", rng.uniform(52, 62), .8, None, i), .7)
+
+    return x
+
+
+@sound("crab_slam", .8, 2, range_=40)
+def crab_slam(rng, i):
+    x = thump(1.3, 48, rng, .9, .16, .8, (80, 2500))
+    put(x, 0, take("bone", 48, 1, None, i), .7)
+    return hall(x + grains(1.3, 200, rng, 1200, 6000, .004, lambda r: .02 + .98 * r.beta(1.2, 6)) * .5, "plaza", .3, .5)
+
+
+@sound("mother_roar", .75, 2, range_=96, subtitle=True)
+def mother_roar(rng, i):
+    """The Cliffmother: stone that screams, and under it somebody who is afraid for her young."""
+    s = (3.0, 3.6)[i]
+    t = axis(s)
+    open_ = curve(t, [(0, 260), (s * .3, 620), (s * .7, 540), (s, 280)])
+    low_ = throat(curve(t, [(0, 38), (s * .3, 52), (s, 34)]), [(open_, 200, 1), (1300, 380, .6), (2700, 700, .3)], rng, 1.6, .5, .6)
+    high_ = throat(curve(t, [(0, 180), (s * .25, 330), (s * .6, 300), (s, 150)]), [(open_ * 2, 400, 1), (3300, 700, .5)], rng, 1.2, .3, .7)
+    x = (low_ + .45 * high_) * arch(t, s, .3, .6)
+    return hall(saturate(_one(x) * 1.5, .6), "deep", .35, 1.8)
+
+
+@sound("mother_step", .7, 3, range_=48)
+def mother_step(rng, i):
+    x = thump(1.0, rng.uniform(38, 46), rng, .5, .15, .5, (60, 1200))
+    put(x, .03, take("bone", rng.uniform(44, 50), .8, None, i), .35)
+    return hall(x + grains(1.0, 80, rng, 900, 4500, .004, lambda r: r.beta(1.3, 5)) * .35, "cathedral", .3, .8)
+
+
+@sound("singer_call", .55, 3, range_=256, subtitle=True, quality=3)
+def singer_call(rng, i):
+    """A deepsinger, sixty metres long: it slides from one note of the song to the next."""
+    long = (8.0, 6.5, 9.5)[i]
+    t = axis(long)
+    a = ((110, 146.8, 130.8), (87.3, 98, 110), (146.8, 164.8, 110))[i]
+    pitch = curve(t, [(0, a[0] * .84), (long * .12, a[0]), (long * .35, a[0]), (long * .47, a[1]), (long * .68, a[1] * 1.01), (long * .85, a[2]), (long, a[2] * .9)])
+    pitch = pitch * (1 + .006 * np.sin(2 * np.pi * 3.3 * t) * rise(t, long * .5))
+    form = curve(t, [(0, 240), (long * .4, 520), (long * .7, 380), (long, 220)])
+    x = throat(pitch, [(form, 110, 1), (760, 160, .45), (1350, 260, .16)], rng, .12, .12, 1.0) + .5 * sine(pitch / 2)
+    return hall(x * arch(t, long, .35, .7), "deep", .8, 4.0)
+
+
+@sound("singer_deep", .6, 2, range_=256, subtitle=True, quality=3)
+def singer_deep(rng, i):
+    """So low that one feels it first."""
+    long = (10.0, 12.0)[i]
+    t = axis(long)
+    f = (43.7, 36.7)[i]
+    pitch = curve(t, [(0, f * .8), (long * .3, f), (long * .6, f * 1.335), (long, f * 1.12)])
+    x = throat(pitch, [(130, 70, 1), (290, 90, .5), (620, 200, .12)], rng, .25, .15, .9) + .6 * sine(pitch)
+    return hall(x * arch(t, long, .4, .8), "deep", .7, 4.0)
+
+
+# --- Vehicles and harbour machines -------------------------------------------------------------------------------------------
+
+def engine(s, base, rng, count=14, slope=.9, rough=.25, beat=0.0, air_=(300, 3000, .2)):
+    """A motor that hums: harmonics that fit the loop, a slight unevenness, its air."""
+    t = axis(s)
+    base = round(base * s) / s
+    x = np.zeros(len(t))
+    wander = .35 * np.sin(2 * np.pi * 2 * t / s) + .2 * np.sin(2 * np.pi * 5 * t / s + 1)
+
+    for k in range(1, count + 1):
+        for off, level in ((0, 1.0), (1 / s, .5), (-2 / s, .35)):
+            x += np.sin(2 * np.pi * (k * base + off) * t + k * wander * rough * 3 + rng.uniform(0, 6.28)) * level * k ** -slope * rng.uniform(.6, 1.2)
+
+    x /= np.sqrt(np.mean(x ** 2))
+
+    if beat:
+        beat = round(beat * s) / s
+        x *= 1 + .5 * np.sin(2 * np.pi * beat * t) ** 3
+
+    return x + hiss(s, air_[0], air_[1], rng, -3, True) * air_[2] * (1 + .2 * drift(s, 12, rng))
+
+
+@sound("speeder_idle", loop=4.0, loud=-26, range_=24)
+def speeder_idle(rng, i):
+    return shape(engine(4.0, 58, rng, 16, .8, .3, 7.0, (500, 4500, .22)), chain(bell(240, 5), low(3800, 1)))
+
+
+@sound("speeder_loop", loop=4.0, loud=-21, range_=48)
+def speeder_loop(rng, i):
+    x = engine(4.0, 96, rng, 24, .6, .25, 0, (600, 7000, .5))
+    whine = engine(4.0, 780, rng, 3, 1.3, .15, 0, (800, 900, 0)) * .16
+    return saturate(shape(x, chain(bell(400, 6), bell(1500, 4))) * .3, .5) + whine * .3
+
+
+@sound("speeder_boost", .42, range_=48)
+def speeder_boost(rng, i):
+    s = 2.0
+    t = axis(s)
+    up = curve(t, [(0, 90), (.35, 240), (1.0, 210), (s, 150)])
+    x = sum(np.sin(2 * np.pi * k * turn(up) + k) * k ** -.7 for k in range(1, 20)) * .25
+    jet = moving(hiss(s, 200, 9000, rng, -2), lambda a, f: 1 / (1 + (f / (700 + 6000 * np.exp(-np.clip(a - .1, 0, 9) / .5) * np.clip(a / .1, 0, 1))) ** 3))
+    return saturate((x + jet) * arch(t, s, .16, .8), .4)
+
+
+@sound("speeder_mount", .35, range_=16)
+def speeder_mount(rng, i):
+    x = np.zeros(int(1.4 * RATE))
+    put(x, 0, thump(.3, 90, rng, .2, .05, .3), .6)
+    put(x, .16, take("clank", 60, .6, None, 1), .4)
+    put(x, .38, take("tick", 58, .7, None, 1), .5)
+    t = axis(1.0)
+    put(x, .4, sum(np.sin(2 * np.pi * k * turn(curve(t, [(0, 28), (.5, 62), (1.0, 58)]))) / k for k in range(1, 14)) * rise(t, .2) * edges(len(t), .01, .35), .45)
+    return x
+
+
+@sound("speeder_crash", .78, range_=64)
+def speeder_crash(rng, i):
+    s = 2.6
+    t = axis(s)
+    x = thump(s, 58, rng, 1.0, .2, 1.0, (100, 4000)) + metal(s, 180, rng, 40, 16, .5) * .7
+
+    for at in (.12, .3, .47, .72, 1.05):
+        put(x, at + rng.uniform(0, .05), take("clank", rng.uniform(52, 72), .8, None, int(at * 10)), .6)
+
+    x += hiss(s, 800, 6000, rng, -2) * fall(t, .6, .15) * np.clip(slow_noise(len(t), 22, rng), 0, 2) * .3
+    return hall(x, "plaza", .3, .6)
+
+
+@sound("boat_loop", loop=6.0, loud=-24, range_=40)
+def boat_loop(rng, i):
+    """The fog boat: a slow old motor under wood, cloth that breathes."""
+    x = engine(6.0, 41, rng, 14, .9, .4, 5.0, (150, 1800, .3))
+    around(x, 1.2, creak(rng, .7, 260) * .5)
+    around(x, 4.1, creak(rng, .9, 210) * .5)
+    return shape(x, chain(bell(160, 5), low(2600, 1)))
+
+
+@sound("lift_loop", loop=4.0, loud=-24, range_=32)
+def lift_loop(rng, i):
+    x = engine(4.0, 72, rng, 12, 1.0, .3, 0, (300, 2500, .15))
+
+    for k in range(8):
+        around(x, k * .5 + .02, take("clank", 50 + (k % 2) * 4, .5, None, k) * .8)
+
+    return shape(x, low(3500, 1))
+
+
+@sound("lift_stop", .6, range_=32)
+def lift_stop(rng, i):
+    x = np.zeros(int(1.5 * RATE))
+    put(x, 0, thump(1.0, 62, rng, .4, .12, .4))
+    put(x, .01, take("clank", 45, .9, None, 1), .8)
+    put(x, .22, take("clank", 52, .5, None, 2), .4)
+    return hall(x, "plaza", .25, .4)
+
+
+@sound("crane_loop", loop=5.0, loud=-24, range_=48)
+def crane_loop(rng, i):
+    x = engine(5.0, 64, rng, 12, .9, .35, 0, (400, 3200, .2))
+    chainy = grains(5.0, 90, rng, 1500, 5200, .006, None, True) * .8
+    around(x, 2.0, creak(rng, 1.4, 520) * .8)
+    return x + chainy
+
+
+@sound("winch", loop=3.0, loud=-24, range_=24)
+def winch(rng, i):
+    x = np.zeros(int(3.0 * RATE))
+
+    for k in range(24):
+        around(x, k * .125 + rng.normal(0, .003) + .01, take("tick", 40 + (k % 3), rng.uniform(.6, .9), None, k) * 1.0)
+        around(x, k * .125 + .02, take("clank", 64, .3, None, k) * .3)
+
+    return x + shape(engine(3.0, 50, rng, 8, 1.1, .3, 0, (300, 1500, .1)), low(900, 1)) * .1
+
+
+def passing(s, base, rng, near, count=16, slope=.8, jet=.6, sink=.8, whine=0.0, rough=0.0):
+    """Something flies past: louder, brighter, then lower in pitch and gone."""
+    t = axis(s)
+    x_ = (t - near) / (s * .13)
+    distance = np.sqrt(1 + x_ ** 2)
+    shift = 1 - .10 * np.tanh(x_ * .8)
+    x = np.zeros(len(t))
+    phase = turn(base * shift)
+
+    for k in range(1, count + 1):
+        x += np.sin(2 * np.pi * k * phase + rng.uniform(0, 6.28)) * k ** -slope * (1 + rough * slow_noise(len(t), 30, rng) * .4)
+
+    if whine:
+        x += whine * (sine(base * 17.3 * shift) + .6 * sine(base * 17.45 * shift))
+
+    x /= np.sqrt(np.mean(x ** 2))
+    air_ = moving(hiss(s, 80, 9000, rng, -3), lambda a, f: 1 / (1 + (f / (500 + 6500 / np.sqrt(1 + ((a - near) / (s * .10)) ** 2) ** 1.5)) ** 2.5))
+    out = (x * (1 - jet) + air_ * jet) / distance ** (1.4 * sink)
+    return hall(out * edges(len(t), s * .18, s * .25), "plaza", .2, .8)
+
+
+@sound("engine_pass", .65, 2, range_=128)
+def engine_pass(rng, i):
+    return passing(5.0, (74, 92)[i], rng, 2.2)
+
+
+@sound("freighter_pass", .75, 2, range_=192, subtitle=True)
+def freighter_pass(rng, i):
+    return passing(10.0, (38, 46)[i], rng, 4.6, 22, .7, .5, .6, 0, 1.0)
+
+
+@sound("tie_pass", .5, 2, range_=192, subtitle=True)
+def tie_pass(rng, i):
+    """Imperial fighters of our own make: two torn harmonies beating against each other."""
+    s = 3.4
+    t = axis(s)
+    near = 1.5
+    u = (t - near) / .45
+    shift = 1 - .14 * np.tanh(u * .7)
+    a = throat(310 * shift * (1.0, 1.1)[i], [(900, 300, 1), (2100, 500, .8), (3600, 800, .5)], rng, .9, .5, .4)
+    b = throat(365 * shift * (1.0, 1.1)[i], [(1200, 350, 1), (2800, 600, .7)], rng, .9, .3, .4)
+    return hall(saturate((a + b) / np.sqrt(1 + u ** 2) ** 1.5 * edges(len(t), .5, .9), .6), "plaza", .25, .7)
+
+
+@sound("falcon_land", .65, range_=96)
+def falcon_land(rng, i):
+    s = 7.5
+    t = axis(s)
+    down = curve(t, [(0, 92), (3.5, 74), (5.6, 46), (7.5, 26)])
+    x = sum(np.sin(2 * np.pi * k * turn(down) + k * k) * k ** -.8 for k in range(1, 26)) * .3
+    level = curve(t, [(0, .1), (1.5, .9), (4.0, 1), (5.4, .5), (7.5, 0)])
+    jets = moving(hiss(s, 100, 8000, rng, -3), lambda a, f: 1 / (1 + (f / np.interp(a, [0, 2, 4.2, 5.5, 7.5], [800, 2600, 4200, 1200, 300])) ** 2.5))
+    out = (x + jets * .9) * level
+
+    for at, gain in ((4.6, .9), (4.72, .7), (4.95, .8)):
+        put(out, at, thump(1.0, 46, rng, .4, .14, .5), gain)
+        put(out, at, take("clank", 43, .8, None, 1), gain * .5)
+
+    put(out, 5.9, hiss(1.4, 1500, 8000, rng) * np.exp(-axis(1.4) / .35), .22)
+    return hall(out, "plaza", .3, .5)
+
+
+@sound("falcon_start", .7, range_=128)
+def falcon_start(rng, i):
+    s = 7.0
+    t = axis(s)
+    up = curve(t, [(0, 24), (1.4, 52), (2.8, 78), (4.5, 110), (7.0, 96)])
+    x = sum(np.sin(2 * np.pi * k * turn(up) + k * k) * k ** -.75 for k in range(1, 26)) * .3
+    cough = 1 - .8 * np.exp(-((t - .95) / .07) ** 2) - .6 * np.exp(-((t - 1.25) / .05) ** 2)
+    level = curve(t, [(0, 0), (.6, .35), (2.5, .75), (4.2, 1), (5.4, .75), (7.0, 0)])
+    jets = moving(hiss(s, 100, 9000, rng, -3), lambda a, f: 1 / (1 + (f / np.interp(a, [0, 2, 3.8, 5.2, 7.0], [300, 1200, 6000, 3000, 700])) ** 2.5))
+    return hall((x + jets * (.3 + .7 * rise(t, 3))) * level * cough, "plaza", .3, .5)
+
+
+def creak(rng, s, base, dark=2500):
+    """Wood or rope under load: a stick-slip that changes its mind."""
+    t = axis(s)
+    rate = np.clip(curve(t, [(0, 18), (s * .3, 38), (s * .6, 24), (s, 52)]) * (1 + .25 * slow_noise(len(t), 7, rng)), 6, 90)
+    phase = turn(rate)
+    ticks = np.zeros(len(t))
+    ticks[np.nonzero(np.diff(np.floor(phase)) > 0)[0]] = 1.0
+    ticks *= np.clip(1 + .5 * slow_noise(len(t), 30, rng), .2, 2)
+    r = np.array([1, 1.52, 1.93, 2.7, 3.12, 4.3, 5.25, 7.1, 9.6])
+    freqs = base * r * rng.uniform(.97, 1.03, len(r))
+    body = modal(freqs, r ** -.5 * np.minimum(1, (dark / freqs) ** 1.5), .035 / r ** .6, .12, 0, .0003)
+    size = good_size(len(t) + len(body))
+    x = np.fft.irfft(np.fft.rfft(ticks, size) * np.fft.rfft(body, size), size)[:len(t)]
+    # Fibres.
+    x = _one(x) + hiss(s, 900, 7000, rng, -3) * np.clip(slow_noise(len(t), 30, rng), 0, 2) * .02
+    return _one(x) * arch(t, s, .4, .5)
+
+
+@sound("door_heavy", .7, range_=32)
+def door_heavy(rng, i):
+    s = 2.6
+    x = np.zeros(int(s * RATE))
+    put(x, 0, take("clank", 48, .8, None, 1), .5)
+    put(x, .15, creak(rng, 1.6, 190), .5)
+    put(x, .1, hiss(1.7, 60, 500, rng, -3) * arch(axis(1.7), 1.7, .5) * .25)
+    put(x, 1.75, thump(.8, 55, rng, .3, .16, .6))
+    put(x, 1.76, take("clank", 41, .9, None, 2), .4)
+    return hall(x, "hall", .25, .6)
+
+
+@sound("door_wood", .5, 2, range_=16)
+def door_wood(rng, i):
+    x = np.zeros(int(1.2 * RATE))
+    put(x, 0, take("tick", 46, .8, None, i), .6)
+    put(x, .07, creak(rng, (.55, .75)[i], (420, 350)[i]), .35)
+    put(x, (.66, .86)[i], thump(.3, 105, rng, .2, .045, .5, (200, 2200)), .7)
+    return hall(x, "room", .25, .3)
+
+
+@sound("door_imp", .55, 2, range_=24)
+def door_imp(rng, i):
+    """Clean, quick, shut: air and a rail."""
+    s = .95
+    t = axis(s)
+    x = hiss(s, 500, 7000, rng, -2) * (np.exp(-((t - .06) / .035) ** 2) + .6 * np.exp(-((t - .34) / .11) ** 2))
+    x += sine(curve(t, [(0, 260), (.4, 520 if i == 0 else 180), (s, 400)])) * np.exp(-((t - .3) / .13) ** 2) * .7
+    put(x, .47, thump(.35, 85, rng, .3, .05, .6, (200, 3000)), 1.4)
+    return x
+
+
+@sound("grate", .6, range_=24)
+def grate(rng, i):
+    s = 1.8
+    t = axis(s)
+    x = metal(s, 210, rng, 36, 14, .35) * .5
+    scrape = shape(hiss(s, 700, 6500, rng, -1), chain(bell(1300, 12, .2), bell(2900, 10, .2))) * np.clip(.4 + .8 * slow_noise(len(t), 24, rng), 0, 2) * arch(t, s * .8, .4) * .35
+    x += scrape
+    put(x, 1.35, take("clank", 48, .9, None, 1), .8)
+    return hall(x, "hall", .3, .5)
+
+
+# --- The town ---------------------------------------------------------------------------------------------------------------------
+
+def babble(rng, base, syllables, loud=1.0, quick=1.0):
+    """A few words of nobody: vowels between vowels, a melody of speech."""
+    parts = []
+    forms = ((700, 1200), (480, 1900), (330, 2200), (460, 850), (560, 1500), (640, 1050))
+    at = 0.0
+    lengths = rng.uniform(.09, .2, syllables) / quick
+    s = lengths.sum() + .1
+    t = axis(s)
+    pitch_points, one, two, level = [(0, base)], [], [], np.zeros(len(t))
+
+    for k, long in enumerate(lengths):
+        a, b = forms[int(rng.integers(0, len(forms)))]
+        pitch_points.append((at + long * .4, base * (1.16 - .28 * k / syllables) * rng.uniform(.9, 1.14)))
+        one.append((at + long * .4, a * rng.uniform(.92, 1.1)))
+        two.append((at + long * .4, b * rng.uniform(.92, 1.1)))
+        u = (t - at) / long
+        level += np.where((u >= 0) & (u < 1), np.sin(np.pi * np.clip(u, 0, 1)) ** .7, 0) * rng.uniform(.6, 1)
+        at += long
+
+    pitch = curve(t, pitch_points)
+    x = throat(pitch, [(curve(t, one), 110, 1), (curve(t, two), 170, .45), (2700, 350, .16)], rng, .18, .08, 1.0)
+    # Consonants: a little noise where the voice dips.
+    hush = np.clip(1 - level, 0, 1) * (np.convolve(level, np.ones(1), "same") * 0 + 1)
+    x = x * level + hiss(s, 1800, 7500, rng) * hush * np.clip(slow_noise(len(t), 12, rng), 0, 2) * .06
+    return x * edges(len(t), .02, .06) * loud
+
+
+def murmur(rng, s, voices, room_, wet, far=2600):
+    x = np.zeros(int(s * RATE))
+
+    for k in range(voices):
+        base = rng.choice([rng.uniform(95, 140), rng.uniform(165, 235)])
+        distance = rng.uniform(.12, 1) ** 1.5
+        x_ = babble(rng, base, int(rng.integers(4, 13)), 1.0, rng.uniform(.85, 1.2))
+        x_ = shape(np.pad(x_, (0, good_size(len(x_)) - len(x_))), low(900 + far * distance, 1))[:len(x_)]
+        around(x, rng.uniform(0, s), x_ * distance)
+
+    return hall_loop(x, room_, wet)
+
+
+@sound("market_murmur", loop=20.0, loud=-24, range_=32)
+def market_murmur(rng, i):
+    s = 20.0
+    x = murmur(rng, s, 105, "plaza", .45)
+
+    for k in range(9):
+        around(x, rng.uniform(0, s), take(rng.choice(["block", "clank", "tick", "stomp"]), rng.uniform(55, 72), .5, None, k) * .5)
+
+    around(x, 6.0, grains(.9, 25, rng, 3500, 9000, .012) * .35)
+    return x + hiss(s, 150, 1500, rng, -3, True) * .05
+
+
+@sound("cantina_murmur", loop=20.0, loud=-24, range_=24)
+def cantina_murmur(rng, i):
+    s = 20.0
+    x = murmur(rng, s, 80, "tavern", .6, 2000)
+
+    for k in range(12):
+        # Glasses, plates, a chair.
+        around(x, rng.uniform(0, s), take(("cup", "cup", "block", "stomp")[k % 4], (rng.uniform(84, 96) if k % 4 < 2 else 58), rng.uniform(.3, .7), .6, k) * (.4 if k % 4 < 2 else .5))
+
+    for k in range(3):
+        around(x, 2.5 + 6.2 * k, laugh(rng, rng.choice([130, 210])) * .7)
+
+    return x
+
+
+def laugh(rng, base):
+    x = np.zeros(int(1.4 * RATE))
+    at = 0.0
+
+    for k in range(int(rng.integers(4, 7))):
+        t = axis(.13)
+        put(x, at, throat(np.full(len(t), base * (1.25 - .07 * k)) * (1 + .1 * np.sin(np.pi * t / .13)), [(720, 130, 1), (1250, 180, .5), (2600, 350, .15)], rng, .2, .3) * arch(t, .13, .3) * .9 ** k)
+        at += rng.uniform(.15, .19)
+
+    return x
+
+
+@sound("dock_work", loop=20.0, loud=-25, range_=40)
+def dock_work(rng, i):
+    s = 20.0
+    x = shape(engine(s, 55, rng, 8, 1.1, .2, 0, (200, 1400, .4)), low(700, 1)) * .06
+
+    for start, count, gap, pitch, gain in ((.8, 5, .46, 57, .5), (8.2, 4, .52, 55, .45), (14.6, 6, .43, 57, .4)):
+        for k in range(count):
+            around(x, start + k * gap + rng.normal(0, .015), take("anvil", pitch, rng.uniform(.5, .8), 1.2, k) * gain)
+
+    around(x, 4.4, creak(rng, 1.8, 480) * .3)
+    around(x, 12.0, grains(1.6, 60, rng, 1500, 5000, .007) * .35)
+    around(x, 17.8, take("clank", 45, .7) * .5)
+    around(x, 6.6, thump(.6, 70, rng, .3, .1, .5) * .4)
+
+    for k in range(4):
+        around(x, 3 + 4.7 * k, shape(np.pad(babble(rng, 125, 4), (0, 4096)), low(1500, 1)) * .25)
+
+    return hall_loop(x, "plaza", .5)
+
+
+@sound("hammer", .55, 3, range_=24)
+def hammer(rng, i):
+    x = np.zeros(int(1.2 * RATE))
+    put(x, 0, take("anvil", (60, 62, 59)[i], .85, 1.1, i))
+    put(x, 0, thump(.2, 180, rng, .2, .02, .5, (300, 4000)), .4)
+    return hall(x, "room", .2, .3)
+
+
+@sound("weld_loop", loop=5.0, loud=-27, range_=20)
+def weld_loop(rng, i):
+    s = 5.0
+    crackle = np.clip(noise(int(s * RATE), 20, 90, rng), 0, 3) ** 2
+    x = hiss(s, 1200, 9500, rng, -1, True) * (.15 + .5 * crackle) * (.6 + .4 * np.sign(drift(s, 7, rng) + .4))
+    return x + engine(s, 100, rng, 8, .7, .02, 0, (1000, 2000, 0)) * .12
+
+
+@sound("cart", loop=5.0, loud=-26, range_=20)
+def cart(rng, i):
+    s = 5.0
+    x = hiss(s, 70, 700, rng, -3, True) * (.7 + .3 * drift(s, 20, rng)) * .3
+
+    for k in range(16):
+        around(x, k * s / 16 + rng.normal(0, .02) + .05, take("block", rng.uniform(40, 48), rng.uniform(.4, .8), None, k) * .8)
+
+    around(x, .9, creak(rng, .5, 700, 4000) * .35)
+    around(x, 3.4, creak(rng, .5, 740, 4000) * .35)
+    return x
+
+
+@sound("steps_crowd", loop=8.0, loud=-27, range_=20)
+def steps_crowd(rng, i):
+    x = np.zeros(int(8.0 * RATE))
+
+    for walker in range(9):
+        gap = rng.uniform(.46, .62)
+        count = int(round(8.0 / gap))
+        gain = rng.uniform(.25, 1)
+        first = rng.uniform(0, gap)
+        tone = rng.uniform(80, 130)
+
+        for k in range(count):
+            step = thump(.16, tone * (1.08 if k % 2 else 1), rng, .2, .022, .8, (250, 3200)) * edges(int(round(.16 * RATE)), .002, .05)
+            around(x, first + k * 8.0 / count + rng.normal(0, .012), step * gain * rng.uniform(.7, 1))
+
+    return hall_loop(x, "plaza", .35)
+
+
+@sound("children_far", loop=16.0, loud=-31, range_=40)
+def children_far(rng, i):
+    s = 16.0
+    x = np.zeros(int(s * RATE))
+
+    for k in range(22):
+        call = babble(rng, rng.uniform(300, 420), int(rng.integers(1, 5)), 1, 1.2)
+        around(x, rng.uniform(0, s), call * rng.uniform(.3, 1))
+
+    around(x, 5.0, laugh(rng, 390) * .9)
+    around(x, 11.5, laugh(rng, 350) * .7)
+    return hall_loop(shape(x, chain(low(2400, 1), high(300))), "wide", 1.2)
+
+
+@sound("cloth_flap", .4, 3, range_=16)
+def cloth_flap(rng, i):
+    s = .9
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for at in np.cumsum(rng.uniform(.09, .24, (3, 4, 2)[i])):
+        put(x, at, hiss(.18, 120, 2600, rng, -4) * arch(axis(.18), .18, .15), rng.uniform(.5, 1))
+
+    return x
+
+
+@sound("rope_creak", .35, 4, range_=16)
+def rope_creak(rng, i):
+    return creak(rng, (1.1, .8, 1.5, 1.9)[i], (300, 420, 240, 190)[i])
+
+
+@sound("house_creak", .35, 3, range_=16)
+def house_creak(rng, i):
+    x = creak(rng, (1.3, .7, 1.8)[i], (150, 230, 120)[i], 1500)
+    x = np.pad(x, (0, int(.4 * RATE)))
+    put(x, len(x) / RATE - .45, take("block", 44, .5, None, i), .3)
+    return hall(x, "hall", .3, .5)
+
+
+@sound("water_drip", .35, 4, range_=16)
+def water_drip(rng, i):
+    t = axis(.35)
+    f = (820, 1040, 690, 1260)[i]
+    x = sine(f * (1 + .9 * (1 - np.exp(-t / .022)))) * np.exp(-t / .028) * rise(t, .001)
+    x += .25 * sine(f * 1.7 * (1 + .5 * (1 - np.exp(-np.maximum(0, t - .06) / .015)))) * fall(t, .018, .06)
+    return hall(x, "cathedral", .5, 1.4)
+
+
+@sound("steam", .45, 2, range_=20)
+def steam(rng, i):
+    s = (1.3, 2.2)[i]
+    t = axis(s)
+    return hiss(s, 1400, 11000, rng, -1) * rise(t, .04) * np.exp(-t / (s * .3)) * (1 + .15 * slow_noise(len(t), 25, rng)) * edges(len(t), .005, .3)
+
+
+@sound("geyser", .8, 2, range_=64, subtitle=True)
+def geyser(rng, i):
+    s = 5.0
+    t = axis(s)
+    rumble = hiss(s, 35, 260, rng, -2) * rise(t, .9) * np.exp(-np.maximum(0, t - 1.2) / 1.3) * .8
+    jet = moving(hiss(s, 200, 9500, rng, -2), lambda a, f: 1 / (1 + (f / (300 + 6500 * np.clip((a - .8) / .25, 0, 1) * np.exp(-np.clip(a - 1.1, 0, 9) / 1.6))) ** 3))
+    x = rumble + jet * np.where(t < .8, 0, 1) * rise(t - .8, .15) * np.exp(-np.maximum(0, t - 1.3) / 1.0)
+    return hall(x + grains(s, 260, rng, 2500, 8000, .003, lambda r: .3 + .7 * r.beta(1.5, 2.2)) * .3, "wide", .25, .8)
+
+
+@sound("salt_crunch", .35, 5, range_=12)
+def salt_crunch(rng, i):
+    s = .34
+    t = axis(s)
+    x = grains(s, 70, rng, 1800, 8500, .0022, lambda r: r.beta(1.5, 4)) * .7
+    x += hiss(s, 700, 5200, rng, -2) * (np.exp(-((t - .035) / .022) ** 2) + .6 * np.exp(-((t - .13) / .03) ** 2)) * .4
+    return x + thump(s, 85, rng, .2, .03, .2) * .5
+
+
+@sound("mill_turn", loop=6.0, loud=-27, range_=32)
+def mill_turn(rng, i):
+    """A wind wheel: three sails a turn, dry bearings."""
+    s = 6.0
+    x = np.zeros(int(s * RATE))
+
+    for k in range(6):
+        around(x, k + rng.normal(0, .02) + .1, hiss(.9, 120, 1900, rng, -4) * arch(axis(.9), .9, .4) * rng.uniform(.8, 1) * .7)
+
+    around(x, .4, creak(rng, .9, 560, 3500) * .35)
+    around(x, 3.4, creak(rng, .9, 530, 3500) * .35)
+
+    for k in range(12):
+        around(x, k * .5 + .2, take("tick", 36, .4, None, k) * .2)
+
+    return x
+
+
+@sound("salt_rain", loop=12.0, loud=-26, range_=32, wide=True)
+def salt_rain(rng, i):
+    """Weather of this place: salt and ash, blown against everything."""
+    s = 12.0
+    x = hiss(s, 1500, 10000, rng, -2, True) * (.55 + .35 * drift(s, 9, rng)) * .5
+    x += grains(s, 1500, rng, 2500, 9000, .0018, None, True) * .55
+    return x + hiss(s, 90, 700, rng, -4, True) * (.6 + .4 * drift(s, 6, rng)) * .5
+
+
+@sound("kelp_hum", loop=16.0, loud=-29, range_=32, wide=True)
+def kelp_hum(rng, i):
+    """The petrified kelp glows, and very quietly it rings."""
+    s = 16.0
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for k, f in enumerate((146.8, 220, 293.7, 349.2, 440, 587.3, 698.5)):
+        f = round(f * s) / s
+        x += np.sin(2 * np.pi * f * t + 2 * np.sin(2 * np.pi * (1 + k % 3) * t / s)) * np.clip(drift(s, 5, rng), 0, 1) ** 1.3 / (1 + k * .35)
+
+    return hall_loop(x + hiss(s, 80, 500, rng, -4, True) * .15, "deep", .6)
+
+
+@sound("imp_air", loop=10.0, loud=-29, range_=24, wide=True)
+def imp_air(rng, i):
+    """Filtered air and a transformer: rooms of the garrison and the station."""
+    s = 10.0
+    return hiss(s, 120, 1800, rng, -4, True) * .5 + shape(engine(s, 100, rng, 6, 1.0, .02, 0, (1000, 2000, 0)), low(900, 1)) * .25
+
+
+@sound("wind_inside", loop=16.0, loud=-32, range_=32, wide=True, quality=0)
+def wind_inside(rng, i):
+    """The weather through a wall: only its weight, and now and then the crack of a window."""
+    s = 16.0
+    x = hiss(s, 45, 260, rng, -4, True) * (.6 + .4 * drift(s, 6, rng))
+    return x + hiss(s, 505, 560, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 2 * .10 + hiss(s, 1010, 1100, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 3 * .03
+
+
+@sound("town_inside", loop=20.0, loud=-32, range_=32, wide=True, quality=0)
+def town_inside(rng, i):
+    """The town through a wall: steps, a cart, somebody calling, no words."""
+    s = 20.0
+    x = murmur(rng, s, 26, "plaza", .5, 500) * .8
+
+    for k in range(46):
+        around(x, rng.uniform(0, s), thump(.2, rng.uniform(70, 120), rng, .2, .03, .2, (100, 700)) * rng.uniform(.1, .6))
+
+    for at in (3.1, 3.7, 4.3, 12.4, 13.0):
+        around(x, at, take("anvil", 55, .6, 1.2, 0) * .3)
+
+    return shape(x + hiss(s, 60, 300, rng, -4, True) * .1, chain(low(480, 2)))
+
+
+# --- The Force, stones, silence --------------------------------------------------------------------------------------------------------
+
+@sound("force_echo", .5, range_=20)
+def force_echo(rng, i):
+    """A place remembers: a breath backwards, and three notes of the song arrive before they are played."""
+    s = 2.6
+    t = axis(s)
+    back = sum(np.pad(take("cup", p, .6, 1.8, k), (0, int(.1 * RATE)))[:int(1.7 * RATE)] for k, p in enumerate((69, 74, 81)))[::-1]
+    x = np.zeros(len(t))
+    put(x, 0, back * np.linspace(0, 1, len(back)) ** 1.5, .5)
+    x += moving(hiss(s, 200, 6000, rng, -3), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / (400 + 2400 * np.clip(a / 1.7, 0, 1) ** 2)) * 2.2) ** 4)) * np.where(t < 1.7, (t / 1.7) ** 2, np.exp(-(t - 1.7) / .15)) * .35
+    put(x, 1.7, take("handpan", 62, .6), .4)
+    return hall(x, "cathedral", .5, 1.6)
+
+
+@sound("echo_loop", loop=8.0, loud=-29, range_=14)
+def echo_loop(rng, i):
+    s = 8.0
+    t = axis(s)
+    x = hiss(s, 500, 3000, rng, -3, True) * np.clip(drift(s, 9, rng), 0, 1) * .25
+
+    for k, p in enumerate((62, 69, 74, 77)):
+        f = round(float(hz(p)) * s) / s
+        x += np.sin(2 * np.pi * f * t) * np.clip(np.sin(2 * np.pi * (t / s * (1 + k % 2) + k * .27)), 0, 1) ** 2 * .3
+
+    return hall_loop(x, "cathedral", .7)
+
+
+def force_wave(rng, s, up, points, body, drop, tail="hall"):
+    t = axis(s)
+    x = moving(hiss(s, 60, 7000, rng, -3), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / np.interp(a, [p[0] for p in points], [p[1] for p in points])) / 1.1) ** 4))
+    level = np.where(t < up, (t / up) ** 2, np.exp(-(t - up) / (s * .2)))
+    low_ = sine(curve(t, [(0, body[0]), (up, body[1]), (s, body[2])])) * level
+    return hall((x + low_ * .9) * level, tail, .3, .6) + 0 * drop
+
+
+@sound("force_push", .6, 2, range_=32)
+def force_push(rng, i):
+    x = force_wave(rng, 1.2, .07, [(0, 300), (.07, 1500), (.5, 380), (1.2, 150)], (70, 105, 38), 0)
+    put(x, .06, thump(.6, 52, rng, .8, .14, .5), .9)
+    return x
+
+
+@sound("force_pull", .55, 2, range_=32)
+def force_pull(rng, i):
+    return force_wave(rng, 1.2, .62, [(0, 180), (.6, 1700), (.75, 500), (1.2, 200)], (45, 120, 70), 0)
+
+
+@sound("force_leap", .55, 2, range_=24)
+def force_leap(rng, i):
+    x = force_wave(rng, 1.3, .16, [(0, 250), (.16, 700), (.8, 2600), (1.3, 1800)], (60, 90, 190), 0)
+    put(x, .1, take("handpan", 69, .5), .18)
+    return x
+
+
+@sound("force_lamplight", .6, range_=32, subtitle=True)
+def force_lamplight(rng, i):
+    """The blade held up: warm, and everything out there takes a step back."""
+    s = 2.8
+    t = axis(s)
+    x = sum(sine(float(hz(p)) * (1 + .002 * slow_noise(len(t), 3, rng))) * g for p, g in ((50, .5), (57, .5), (62, .6), (66, .45), (69, .5), (74, .3), (78, .2)))
+    x = x * np.where(t < .5, rise(t, .5), np.exp(-(t - .5) / .8))
+    x += moving(hiss(s, 200, 9000, rng, -2), lambda a, f: 1 / (1 + (f / (500 + 7000 * np.clip(a / .45, 0, 1) ** 2 * np.exp(-np.clip(a - .5, 0, 9) / .5))) ** 3)) * np.where(t < .5, (t / .5) ** 2, np.exp(-(t - .5) / .5)) * .7
+    return hall(x, "cathedral", .4, 1.2)
+
+
+@sound("force_fail", .4, range_=12)
+def force_fail(rng, i):
+    return force_wave(rng, .6, .12, [(0, 300), (.12, 700), (.6, 120)], (80, 95, 45), 0, "room")
+
+
+STONES = (50, 53, 55, 57, 60)
+
+
+def stone(rng, midi, s=5.0, wrong=False):
+    """A pillar answers: struck stone, then a voice of the same pitch grows out of it."""
+    t = axis(s)
+    f = float(hz(midi))
+    pitch = np.full(len(t), f) * (1 + .003 * np.sin(2 * np.pi * 3.2 * t))
+    voice = throat(pitch, [(330, 90, 1), (620, 110, .7), (1150, 200, .3), (2300, 400, .1)], rng, .05, .1, .9)
+    x = voice / np.abs(voice).max() * np.where(t < .5, rise(t, .5), np.exp(-(t - .5) / 1.3)) * .6
+
+    if wrong:
+        x += .5 * throat(pitch * 1.066, [(350, 90, 1), (700, 130, .7), (1300, 250, .3)], rng, .5, .1, .8) / 3 * np.exp(-t / .8)
+
+    put(x, 0, take("stone_bar", midi + 12, .8), .5)
+    put(x, 0, take("cup", midi + 24, .5), .15)
+    return hall(x, "deep", .5, 2.5)
+
+
+for number_, pitch_ in enumerate(STONES):
+    ALL[f"stone_{number_ + 1}"] = dict(make=(lambda p: lambda rng, i: stone(rng, p))(pitch_), peak=.6, takes=1, loop=0, loud=None, range=64, subtitle=True, quality=4, wide=False)
+
+
+@sound("stone_wrong", .6, range_=48, subtitle=True)
+def stone_wrong(rng, i):
+    return stone(rng, 51, 3.0, True)
+
+
+@sound("door_stone", .75, range_=48, subtitle=True)
+def door_stone(rng, i):
+    s = 4.2
+    t = axis(s)
+    grind = hiss(s, 45, 900, rng, -3) * np.clip(.7 + .5 * slow_noise(len(t), 18, rng), 0, 2) * curve(t, [(0, 0), (.3, 1), (3.2, .9), (3.6, 0), (s, 0)])
+    x = grind + grains(s, 420, rng, 700, 4500, .004, lambda r: r.uniform(.05, .85)) * .35
+    put(x, 3.45, thump(.75, 40, rng, .5, .2, .6))
+    return hall(x, "cathedral", .4, 1.4)
+
+
+def pillar(rng, up):
+    s = 3.4
+    t = axis(s)
+    x = hiss(s, 40, 700, rng, -3) * np.clip(.7 + .4 * slow_noise(len(t), 14, rng), 0, 2) * arch(t, s, .45) * .8
+    f = curve(t, [(0, 73.4 if up else 110), (s, 110 if up else 65.4)])
+    x += throat(f, [(300, 90, 1), (600, 120, .6), (1200, 240, .2)], rng, .1, .1) / 3 * arch(t, s, .5)
+    put(x, 2.9 if up else .05, thump(.5, 44, rng, .5, .16, .5), .8)
+    return hall(x, "deep", .4, 1.6)
+
+
+@sound("pillar_rise", .7, range_=48)
+def pillar_rise(rng, i):
+    return pillar(rng, True)
+
+
+@sound("pillar_sink", .7, range_=48)
+def pillar_sink(rng, i):
+    return pillar(rng, False)
+
+
+@sound("choir_awake", .75, range_=192, subtitle=True, quality=3)
+def choir_awake(rng, i):
+    """All of them, one after the other, and then together."""
+    s = 11.0
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for k, midi in enumerate((38, 45, 50, 53, 55, 57, 60, 62, 69)):
+        f = float(hz(midi)) * (1 + .003 * slow_noise(len(t), 1.5, rng))
+        level = rise(t - .55 * k, 2.2) * np.where(t < 8, 1, np.exp(-(t - 8) / 1.1))
+        x += throat(f, [(curve(t, [(0, 300), (6, 620), (11, 400)]), 110, 1), (1100, 220, .5), (2500, 450, .15)], rng, .04, .12, .9) * level * (.35 if midi > 50 else .5)
+
+    return hall(x, "deep", .6, 3.0)
+
+
+@sound("silence_on", .7, range_=64, subtitle=True)
+def silence_on(rng, i):
+    """All sound is pulled into one point. What follows it is nothing."""
+    s = 2.4
+    t = axis(s)
+    up = np.clip(t / 2.0, 0, 1)
+    x = moving(hiss(s, 80, 9000, rng, -2), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / (120 * 2 ** (6 * np.clip(a / 2.0, 0, 1) ** 1.5))) / .8) ** 4)) * up ** 3
+    x += sine(curve(t, [(0, 60), (2.0, 990)])) * up ** 3 * .5
+    return x * np.where(t < 2.0, 1, np.exp(-(t - 2.0) / .004))
+
+
+@sound("silence_off", .7, range_=64, subtitle=True)
+def silence_off(rng, i):
+    s = 3.0
+    t = axis(s)
+    x = thump(s, 36, rng, .9, .5, .5, (50, 900))
+    x += moving(hiss(s, 60, 9000, rng, -3), lambda a, f: 1 / (1 + (f / (250 + 6000 * np.exp(-a / .35))) ** 3)) * np.exp(-t / .6) * .9
+    return hall(x, "deep", .4, 1.5)
+
+
+@sound("quake", loud=-18, range_=96, subtitle=True, quality=3)
+def quake(rng, i):
+    s = 6.5
+    t = axis(s)
+    x = hiss(s, 22, 180, rng, -1) * np.clip(.8 + .5 * slow_noise(len(t), 7, rng), 0, 2) + hiss(s, 150, 900, rng, -4) * np.clip(slow_noise(len(t), 9, rng), 0, 2) * .4
+    x = x * arch(t, s, .35) + grains(s, 300, rng, 500, 3500, .005, lambda r: r.beta(2, 2.5)) * .3
+    return hall(x, "deep", .3, 1.0)
+
+
+# --- The hand of the game --------------------------------------------------------------------------------------------------------------------
+
+def notes_(spec, seconds, room_="room", wet=.2):
+    x = np.zeros(int(seconds * RATE))
+
+    for kind, at, midi, gain in spec:
+        put(x, at, take(kind, midi, .75, None, int(at * 100) % 4), gain)
+
+    return hall(x * edges(len(x), .0005, seconds * .4), room_, wet, .3)
+
+
+@sound("fail", .5)
+def fail(rng, i):
+    t = axis(2.6)
+    x = notes_((("piano", 0, 50, .7), ("piano", .02, 57, .5), ("piano", .42, 56, .6), ("piano", .44, 44, .6)), 2.6, "hall", .4)
+    return x
+
+
+@sound("ui_note", .32)
+def ui_note(rng, i):
+    """Paper, and a tap of the pencil."""
+    s = .45
+    t = axis(s)
+    x = hiss(s, 1500, 9000, rng, -2) * (np.exp(-((t - .06) / .03) ** 2) + .7 * np.exp(-((t - .17) / .04) ** 2)) * np.clip(1 + .6 * slow_noise(len(t), 60, rng), 0, 2) * .3
+    put(x, .27, take("block", 74, .5, None, 1), .5)
+    return x
+
+
+@sound("ui_item", .34)
+def ui_item(rng, i):
+    return notes_((("handpan", 0, 69, .8), ("handpan", .085, 74, .8), ("cup", .085, 86, .15)), 1.0)
+
+
+@sound("ui_coin", .34, 2)
+def ui_coin(rng, i):
+    return notes_((("glock", 0, 88 + i, .5), ("glock", .06, 93 + i, .6), ("jingle", .0, 60, .15)), .7)
+
+
+@sound("ui_skill", .42)
+def ui_skill(rng, i):
+    return notes_((("handpan", 0, 62, .8), ("handpan", .13, 69, .8), ("handpan", .26, 74, .9), ("cup", .39, 81, .4), ("clear_bell", .39, 62, .4)), 2.6, "cathedral", .5)
+
+
+@sound("ui_open", .26)
+def ui_open(rng, i):
+    t = axis(.3)
+    return hiss(.3, 400, 4000, rng, -3) * arch(t, .3, .3) * .25 + np.pad(take("block", 67, .5, None, 1), (0, len(t)))[:len(t)] * .6
+
+
+@sound("ui_close", .26)
+def ui_close(rng, i):
+    t = axis(.25)
+    return hiss(.25, 300, 2500, rng, -3) * arch(t, .25, .2) * .25 + np.pad(take("block", 60, .5, None, 1), (0, len(t)))[:len(t)] * .6
+
+
+@sound("ui_tick", .18)
+def ui_tick(rng, i):
+    return take("tick", 50, .6, None, 1)
+
+
+@sound("game_ok", .34, 2)
+def game_ok(rng, i):
+    return notes_((("celesta", 0, 74 + 2 * i, .8), ("celesta", .07, 81 + 2 * i, .7)), .9)
+
+
+@sound("game_bad", .32)
+def game_bad(rng, i):
+    return notes_((("marimba", 0, 51, .9), ("marimba", .09, 50, .9), ("clank", 0, 50, .12)), .6)
+
+
+@sound("game_done", .42)
+def game_done(rng, i):
+    return notes_((("celesta", 0, 69, .7), ("celesta", .1, 74, .7), ("celesta", .2, 78, .7), ("celesta", .3, 81, .8), ("handpan", .3, 62, .6), ("handpan", .3, 69, .5)), 2.2, "hall", .4)
+
+
+@sound("race_count", .4)
+def race_count(rng, i):
+    return notes_((("handpan", 0, 57, .8), ("block", 0, 62, .5), ("doum", 0, 40, .4)), .9)
+
+
+@sound("race_go", .5)
+def race_go(rng, i):
+    return notes_((("handpan", 0, 69, .8), ("handpan", 0, 76, .7), ("glock", 0, 88, .3), ("block", 0, 74, .5), ("crash", 0, 60, .25)), 1.8, "hall", .3)
+
+
+@sound("race_gate", .34)
+def race_gate(rng, i):
+    return notes_((("celesta", 0, 76, .8), ("celesta", .055, 83, .8), ("glock", .055, 95, .15)), .9)
+
+
+@sound("race_won", .5)
+def race_won(rng, i):
+    return notes_((("dulcimer", 0, 62, .7), ("dulcimer", .13, 66, .7), ("dulcimer", .26, 69, .8), ("dulcimer", .39, 74, 1), ("handpan", .39, 62, .7), ("handpan", .39, 69, .6),
+                   ("jingle", .39, 60, .3), ("clap", .39, 60, .3), ("dulcimer", .65, 71, .7), ("dulcimer", .78, 74, 1), ("dulcimer", .78, 78, .8), ("handpan", .78, 62, .8),
+                   ("jingle", .78, 60, .3), ("clap", .78, 60, .3)), 3.0, "hall", .35)
+
+
+@sound("race_done", .42)
+def race_done(rng, i):
+    return notes_((("dulcimer", 0, 69, .8), ("dulcimer", .16, 66, .7), ("dulcimer", .32, 64, .8), ("handpan", .32, 57, .6)), 2.2, "hall", .35)
+
+
+@sound("speeder_throw", .5, range_=32)
+def speeder_throw(rng, i):
+    """Something heavy leaves a hand at full speed."""
+    s = .7
+    t = axis(s)
+    x = moving(hiss(s, 150, 6000, rng, -3), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / np.interp(a, [0, .12, .5], [350, 1500, 260])) / .9) ** 4)) * arch(t, s, .22)
+    put(x, 0, take("clank", 58, .5, None, 1), .25)
+    return x
+
+
+# --- Fights and machines -----------------------------------------------------------------------------------------------------------------------------
+
+@sound("shield_hit", .65, 3, range_=24)
+def shield_hit(rng, i):
+    x = metal(.9, (260, 300, 235)[i], rng, 26, 9, .14, .1) + thump(.9, 95, rng, .4, .05, .5, (300, 5000)) * .8
+    return hall(x, "room", .25, .3)
+
+
+@sound("arc_hammer", .7, 2, range_=48)
+def arc_hammer(rng, i):
+    s = 1.6
+    t = axis(s)
+    x = thump(s, 44, rng, 1.0, .2, .8, (100, 3000)) + metal(s, 120, rng, 30, 14, .4) * .4
+    return hall(x + spark(rng, s) * np.exp(-t / .3) * .7, "plaza", .3, .5)
+
+
+def spark(rng, s, loop=False):
+    """A live arc: mains hum torn into strips."""
+    n = int(round(s * RATE))
+    t = axis(s)
+    f = 100.0 if not loop else round(100 * s) / s
+    buzz = np.sign(np.sin(2 * np.pi * f * t)) * .4 + np.sign(np.sin(2 * np.pi * f * 2 * t)) * .3
+    torn = np.clip(noise(n if loop else good_size(n), 15, 140, rng)[:n], -1, 3) + 1
+    return shape(buzz * torn + hiss(s, 1500, 9000, rng, 0, loop) * torn ** 2 * .3, chain(high(180, 1), low(8000, 1))) if loop else (
+        buzz * torn + hiss(s, 1500, 9000, rng) * torn ** 2 * .3)
+
+
+@sound("arc_charge", .6, range_=40, subtitle=True)
+def arc_charge(rng, i):
+    s = 1.5
+    t = axis(s)
+    up = np.clip(t / 1.4, 0, 1)
+    x = sum(np.sin(2 * np.pi * k * turn(curve(t, [(0, 90), (1.4, 420), (s, 430)]))) / k for k in range(1, 12)) * up ** 1.5 * .5
+    return (x + spark(rng, s) * up ** 2 * .5) * edges(len(t), .02, .06)
+
+
+@sound("magnet_loop", loop=4.0, loud=-23, range_=40)
+def magnet_loop(rng, i):
+    return engine(4.0, 50, rng, 18, .55, .06, 6.0, (800, 3000, .06)) + spark(rng, 4.0, True) * .06
+
+
+@sound("coupling_burst", .7, range_=64, subtitle=True)
+def coupling_burst(rng, i):
+    s = 2.2
+    t = axis(s)
+    x = thump(s, 50, rng, 1.0, .18, 1.0, (100, 6000)) + spark(rng, s) * np.exp(-t / .5) * .8 + hiss(s, 1500, 10000, rng) * fall(t, .5, .1) * .25
+    return hall(x + grains(s, 160, rng, 2500, 9000, .008, lambda r: r.beta(1.3, 4)) * .4, "plaza", .3, .6)
+
+
+@sound("probe_hum", loop=4.0, loud=-28, range_=20)
+def probe_hum(rng, i):
+    s = 4.0
+    t = axis(s)
+    return engine(s, 132, rng, 7, 1.1, .12, 3.0, (900, 3500, .08)) + np.sin(2 * np.pi * 1320 * t + 3 * np.sin(2 * np.pi * 2 * t / s)) * .05
+
+
+@sound("probe_alert", .3, range_=48, subtitle=True)
+def probe_alert(rng, i):
+    x = np.zeros(int(1.1 * RATE))
+
+    for k in range(4):
+        t = axis(.12)
+        f = (1480, 1100)[k % 2]
+        put(x, k * .16, np.sin(2 * np.pi * f * t + 2.2 * np.sin(2 * np.pi * f * .5 * t)) * edges(len(t), .004, .02))
+
+    return hall(x, "metal", .2, .3)
+
+
+@sound("warden_step", .75, 3, range_=48)
+def warden_step(rng, i):
+    x = thump(1.0, (50, 46, 54)[i], rng, .4, .13, .5) + metal(1.0, (150, 135, 165)[i], rng, 24, 9, .22) * .6
+    t = axis(1.0)
+    x += sine(curve(t, [(0, 380), (.14, 220), (1.0, 200)])) * np.exp(-((t - .1) / .06) ** 2) * .25
+    return hall(x, "metal", .35, .5)
+
+
+@sound("warden_beam", loop=3.0, loud=-20, range_=48, subtitle=True)
+def warden_beam(rng, i):
+    x = engine(3.0, 110, rng, 30, .45, .08, 0, (2000, 9000, .3))
+    return saturate(shape(x, chain(bell(900, 6), bell(2600, 6))) * .3, .6) * (1 + .15 * np.sin(2 * np.pi * 24 * axis(3.0)))
+
+
+@sound("warden_rail", loop=3.0, loud=-23, range_=48)
+def warden_rail(rng, i):
+    s = 3.0
+    x = shape(hiss(s, 250, 6000, rng, -2, True), chain(bell(740, 14, .15), bell(1650, 12, .15), bell(3100, 8, .2))) * (.7 + .3 * drift(s, 14, rng)) * .3
+
+    for k in range(6):
+        around(x, k * .5 + .05, take("clank", 57, .5, None, k) * .6)
+
+    return x + engine(s, 84, rng, 8, 1.0, .1, 0, (300, 900, 0)) * .15
+
+
+@sound("warden_field", loop=4.0, loud=-24, range_=40)
+def warden_field(rng, i):
+    s = 4.0
+    t = axis(s)
+    x = engine(s, 65.5, rng, 12, .8, .3, 1.5, (400, 2500, .15))
+    return x + np.sin(2 * np.pi * 524 * t + 6 * np.sin(2 * np.pi * 3 * t / s)) * .15 * swing(s, 6)
+
+
+@sound("warden_break", .7, range_=96, subtitle=True)
+def warden_break(rng, i):
+    s = 4.5
+    t = axis(s)
+    x = thump(s, 40, rng, 1.0, .35, 1.0, (60, 5000)) + metal(s, 95, rng, 60, 20, .9) * .8
+
+    for at in np.sort(rng.beta(1.2, 2.5, 16)) * 3.4:
+        put(x, at, take("clank", rng.uniform(42, 74), rng.uniform(.5, 1), None, int(at * 7)), rng.uniform(.3, .8))
+
+    down = sum(np.sin(2 * np.pi * k * turn(curve(t, [(0, 240), (2.5, 40), (s, 20)]))) / k for k in range(1, 16)) * np.exp(-t / 1.4) * .5
+    return hall(saturate((x + down + spark(rng, s) * fall(t, .5, .4) * .4) * .7, .4), "metal", .35, 1.0)
+
+
+@sound("alarm_loop", loop=4.0, loud=-19, range_=96, subtitle=True)
+def alarm_loop(rng, i):
+    """The fort's horn: two tones, a breath of iron between."""
+    s = 4.0
+    x = np.zeros(int(s * RATE))
+
+    for k in range(2):
+        t = axis(1.25)
+        f = curve(t, [(0, 200), (.12, 311), (1.05, 311), (1.25, 240)])
+        around(x, k * 2.0 + .02, throat(f, [(620, 200, 1), (1400, 300, .8), (2600, 500, .5)], rng, .35, .1, .5) * edges(len(t), .05, .16))
+
+    return hall_loop(x, "plaza", .4)
+
+
+@sound("comm_in", .24)
+def comm_in(rng, i):
+    t = axis(.34)
+    x = hiss(.34, 900, 5000, rng) * np.exp(-t / .05) * .25
+    put(x, .06, sine(np.full(int(.05 * RATE), 1175.)) * edges(int(.05 * RATE), .003, .01), .5)
+    put(x, .14, sine(np.full(int(.09 * RATE), 1568.)) * edges(int(.09 * RATE), .003, .03), .5)
+    return x
+
+
+@sound("comm_out", .2)
+def comm_out(rng, i):
+    t = axis(.3)
+    x = np.zeros(len(t))
+    put(x, .0, sine(np.full(int(.05 * RATE), 1568.)) * edges(int(.05 * RATE), .003, .01), .5)
+    put(x, .08, sine(np.full(int(.07 * RATE), 1047.)) * edges(int(.07 * RATE), .003, .03), .5)
+    return x + hiss(.3, 900, 5000, rng) * fall(t, .04, .15) * .25
+
+
+@sound("glass_break", .7, 2, range_=32)
+def glass_break(rng, i):
+    s = 1.5
+    t = axis(s)
+    x = hiss(s, 1500, 11000, rng) * np.exp(-t / .02) * .5 + thump(s, 160, rng, .3, .02, .3) * .4
+
+    for at in rng.beta(1.1, 3.6, 42) * 1.2:
+        f = rng.uniform(2200, 9500)
+        put(x, at, modal([f, f * 1.51, f * 2.27], [1, .6, .3], [.05, .03, .02], .3, 0), rng.uniform(.1, .5))
+
+    return x
+
+
+@sound("wood_break", .75, 2, range_=32)
+def wood_break(rng, i):
+    s = 1.3
+    x = thump(s, 82, rng, .3, .07, .9, (200, 4500))
+
+    for at in rng.beta(1.2, 3.2, 26) * .9:
+        put(x, at, take("block", rng.uniform(46, 76), rng.uniform(.4, 1), None, int(at * 40)), rng.uniform(.2, .8))
+
+    put(x, .1, creak(rng, .6, 300, 3500), .4)
+    return x + grains(s, 90, rng, 1500, 6500, .003, lambda r: r.beta(1.3, 3)) * .4
+
+
+@sound("fire_loop", loop=10.0, loud=-24, range_=24)
+def fire_loop(rng, i):
+    s = 10.0
+    x = hiss(s, 50, 500, rng, -3, True) * (.6 + .4 * drift(s, 30, rng)) * .5 + hiss(s, 500, 4000, rng, -4, True) * np.clip(.3 + drift(s, 40, rng), 0, 2) * .2
+
+    for k in range(70):
+        around(x, rng.uniform(0, s), thump(.07, rng.uniform(300, 1300), rng, .5, .006, 1.2, (800, 8000)) * rng.uniform(.1, 1) ** 2)
+
+    return x
+
+
+@sound("crowd_panic", loop=10.0, loud=-22, range_=48)
+def crowd_panic(rng, i):
+    s = 10.0
+    x = np.zeros(int(s * RATE))
+
+    for k in range(46):
+        long = rng.uniform(.3, .9)
+        t = axis(long)
+        base = rng.choice([rng.uniform(180, 260), rng.uniform(320, 480)])
+        call = throat(curve(t, [(0, base * .9), (long * .3, base * 1.3), (long, base * .85)]), [(800, 160, 1), (1350, 220, .7), (2800, 400, .3)], rng, .35, .25, .8) * arch(t, long, .2, .5)
+        around(x, rng.uniform(0, s), call * rng.uniform(.15, 1) ** 1.5)
+
+    for k in range(26):
+        around(x, rng.uniform(0, s), babble(rng, rng.uniform(150, 300), 4, .6, 1.4))
+
+    return hall_loop(x, "plaza", .5)
+
+
+@sound("crowd_cheer", loud=-18, range_=64, subtitle=True, quality=3)
+def crowd_cheer(rng, i):
+    s = 5.5
+    x = np.zeros(int(s * RATE))
+
+    for k in range(75):
+        long = rng.uniform(.7, 2.2)
+        t = axis(long)
+        base = rng.choice([rng.uniform(140, 210), rng.uniform(260, 400)])
+        vowel = rng.choice([1, 0])
+        f1, f2 = ((760, 1200), (420, 850))[vowel]
+        call = throat(curve(t, [(0, base * .85), (long * .25, base * 1.25), (long * .7, base * 1.15), (long, base * .8)]), [(f1, 150, 1), (f2, 200, .7), (2700, 400, .3)], rng, .3, .2, .8)
+        put(x, rng.beta(1.2, 2.5) * (s - long), call * arch(t, long, .25, .5), rng.uniform(.2, 1))
+
+    for k in range(260):
+        put(x, rng.beta(1.6, 1.8) * (s - .3), take("clap", 60, rng.uniform(.4, .9), None, k), rng.uniform(.1, .45))
+
+    return hall(x * edges(len(x), .15, 1.6), "plaza", .4, .8)
+
+
+def _voice(rng, base, tract, i):
+    """A talk blip: one syllable without a word."""
+    s = (.085, .1, .075, .11)[i]
+    t = axis(s)
+    f1, f2 = ((620, 1150), (450, 1750), (500, 900), (700, 1350))[i]
+    pitch = curve(t, [(0, base * (1.0, 1.08, .94, 1.02)[i]), (s, base * (.94, 1.0, 1.0, .9)[i])])
+    return throat(pitch, [(f1 * tract, 130 * tract, 1), (f2 * tract, 200 * tract, .5), (2700 * tract, 380, .18)], rng, .12, .06, 1.0) * arch(t, s, .3, .5)
+
+
+for kind_, base_, tract_ in (("low", 105, .95), ("mid", 165, 1.05), ("high", 245, 1.2)):
+    for number_ in range(4):
+        ALL[f"voice_{kind_}_{number_ + 1}"] = dict(make=(lambda b, tr, k: lambda rng, i: _voice(rng, b, tr, k))(base_, tract_, number_), peak=.22, takes=1, loop=0, loud=None, range=12,
+                                                   subtitle=False, quality=2, wide=False)
+
+
+@sound("breath", .4, 3, range_=10)
+def breath(rng, i):
+    s = (1.9, 2.2, 1.7)[i]
+    x = np.zeros(int(s * RATE))
+    put(x, 0, inhale(.75, rng, 1.05))
+    put(x, .85, inhale(s - .95, rng, .8)[::-1], .8)
+    return x
+
+
+@sound("heartbeat", .7, range_=10)
+def heartbeat(rng, i):
+    return take("heart", 60, .9)
+
+
+# --- Writing ---------------------------------------------------------------------------------------------------------------------------------------------
+
+def make(name, take_=0):
+    """A finished sound: levelled, clean at both ends."""
+    it = ALL[name]
+
+    if it["wide"]:
+        left, right = finished(name, take_), finished(name, take_, 1)
+        x = np.stack([left * .8 + right * .2, right * .8 + left * .2])
+        return x * db(it["loud"] - lufs(x))
+
+    return finished(name, take_)
+
+
+def finished(name, take_, side=0):
+    it = ALL[name]
+    rng = rng_of("sfx", name, take_, *([side] if side else []))
+    x = np.asarray(it["make"](rng, take_), dtype=float)
+
+    if it["loop"]:
+        n = int(round(it["loop"] * RATE))
+
+        if len(x) != n:
+            raise ValueError(f"{name}: a loop of {n} samples has {len(x)}")
+
+        x = shape(x, high(30, 2))
+    else:
+        x = shape(np.pad(x, (0, good_size(len(x) + 2000) - len(x))), high(25, 2))[:len(x)] * edges(len(x), .0008, min(.08, len(x) / RATE * .2))
+
+    if it["loud"] is not None:
+        x = x * db(it["loud"] - lufs(np.stack([x, x]) / 2 ** .5))
+        top = np.abs(x).max()
+
+        if top > .75:
+            # Round the peaks off rather than turn it down.
+            x = .75 * np.tanh(x / .75)
+    else:
+        x = x / np.abs(x).max()
+        width = int(.06 * RATE)
+        power = np.add.reduceat(x ** 2, np.arange(0, len(x), width)) / width
+        thin = -10 * np.log10(power.max() + 1e-12) - 11.0
+
+        if thin > 0:
+            # One needle must not decide how loud the whole is: it is rounded.
+            x = np.tanh(x * db(min(thin, 9.0)))
+            x /= np.abs(x).max()
+
+        x = x * it["peak"]
+
+    return x
+
+
+def files(name):
+    it = ALL[name]
+    return [name + (str(k + 1) if it["takes"] > 1 else "") for k in range(it["takes"])]
+
+
+def entries():
+    """What sounds.json must say of the chapter's music and sounds."""
+    import synth_voyage
+
+    out = {}
+
+    for name in synth_voyage.PIECES:
+        out["music.voyage_" + name] = {"sounds": [{"name": "sabercraft:music/voyage/" + name, "stream": True}]}
+
+    for name, it in ALL.items():
+        entry = {"subtitle": "subtitles.sabercraft.voyage." + ("stone" if name[-1].isdigit() else name)} if it["subtitle"] else {}
+        entry["sounds"] = []
+
+        for file in files(name):
+            one = {"name": "sabercraft:voyage/" + file}
+
+            if it["range"] != 16:
+                one["attenuation_distance"] = it["range"]
+
+            entry["sounds"].append(one)
+
+        out["voyage." + name] = entry
+
+    for kind in ("low", "mid", "high"):
+        # Any syllable of a voice.
+        out["voyage.voice_" + kind] = {"sounds": [{"name": f"sabercraft:voyage/voice_{kind}_{k}", "attenuation_distance": 12} for k in range(1, 5)]}
+
+    return out
+
+
+def write_entries():
+    path = os.path.join(os.path.dirname(SOUNDS), "sounds.json")
+
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    known = json.loads(text)
+    before = {k: v for k, v in known.items() if not k.startswith(("voyage.", "music.voyage_"))}
+    before.update(entries())
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(before, indent=2, ensure_ascii=False) + ("\n" if text.endswith("\n") else ""))
+
+    print(f"sounds.json: {len(before)} events")
+
+
+def main():
+    args = sys.argv[1:]
+    options = {"--look": "", "--out": OUT}
+
+    for option in list(options):
+        if option in args:
+            i = args.index(option)
+            options[option] = args[i + 1]
+            del args[i:i + 2]
+
+    if "--list" in args:
+        for name, it in ALL.items():
+            print(f"{name:18s} takes {it['takes']}  {'loop ' + str(it['loop']) + ' s' if it['loop'] else ''}  heard {it['range']} blocks")
+
+        return
+
+    if "--json" in args:
+        write_entries()
+        return
+
+    for name in [n for n in ALL if not args or any(fnmatch.fnmatch(n, a) for a in args)]:
+        for k, file in enumerate(files(name)):
+            x = make(name, k)
+            path = os.path.join(options["--out"], file + ".ogg")
+            (write_loop if ALL[name]["loop"] else write_ogg)(path, x, ALL[name]["quality"])
+            print(look.report(file, x, bool(ALL[name]["loop"])) + f"  {os.path.getsize(path) / 1024:.0f} KiB", flush=True)
+
+            if options["--look"]:
+                os.makedirs(options["--look"], exist_ok=True)
+                look.spectrogram(x, os.path.join(options["--look"], file + ".png"), 600, 260)
+
+
+if __name__ == "__main__":
+    main()

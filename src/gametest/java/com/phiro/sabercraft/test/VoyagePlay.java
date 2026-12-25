@@ -52,6 +52,7 @@ import com.phiro.sabercraft.voyage.Where;
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
+ * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
  * </pre>
  */
 public final class VoyagePlay {
@@ -200,6 +201,10 @@ public final class VoyagePlay {
 			});
 			case "walkto" -> this.server(s -> s.walk(s.actor(first), Where.map(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0), 0.0F), number(words, 5, 1.6), null));
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
+			case "sound" -> this.context.runOnClient(client -> SaberCraft.LOGGER.info("PLAY sound: music {}, engine {} ({} audible), around: {}", com.phiro.sabercraft.client.voyage.VoyageMusic.describe(),
+					com.phiro.sabercraft.client.music.StoryMusic.playing(), com.phiro.sabercraft.client.music.StoryMusic.audibleForTest(),
+					com.phiro.sabercraft.client.voyage.VoyageAmbience.describe()));
+			case "threat" -> this.server(s -> s.threat((int) number(words, 1, 100.0)));
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");
 		}

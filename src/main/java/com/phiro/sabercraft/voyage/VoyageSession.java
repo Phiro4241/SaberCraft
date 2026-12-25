@@ -730,6 +730,9 @@ public final class VoyageSession {
 		threat.until = Math.max(threat.until, this.ticks + ticks);
 	}
 
+	/** What the client knows of it. */
+	private boolean threatTold;
+
 	public boolean threatened() {
 		return this.data.get(Threat.class) instanceof Threat threat && threat.until > this.ticks;
 	}
@@ -1484,6 +1487,11 @@ public final class VoyageSession {
 			this.tellSpots();
 		}
 
+		if (this.threatened() != this.threatTold) {
+			this.threatTold = !this.threatTold;
+			this.dirty = true;
+		}
+
 		if (this.dirty && this.ticks % 3 == 0) {
 			this.dirty = false;
 			this.tellState();
@@ -1597,6 +1605,8 @@ public final class VoyageSession {
 		CompoundTag tag = Voyage.summary(this.progress);
 		tag.putBoolean("in", true);
 		tag.putString("place", this.place);
+		// (For the music.)
+		tag.putBoolean("fight", this.threatTold);
 		tag.put("flags", strings(this.progress.flags));
 		CompoundTag counts = new CompoundTag();
 		this.progress.counts.forEach(counts::putInt);
