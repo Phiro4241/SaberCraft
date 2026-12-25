@@ -43,6 +43,31 @@ final class RideScene {
 		return hour < 6.6 || hour > 18.2 || OsmaraClient.weather(1.0F) > 0.35F || FogSea.depth(at, 1.0F) > -0.6;
 	}
 
+	/** Whoever rides along behind the player ({@code Vehicles.with}): there where the player's client has the speeder. */
+	public static void pillion(float partial) {
+		RideBody ride = RideClient.drawn();
+
+		if (ride == null || ride.boat) {
+			return;
+		}
+
+		for (com.phiro.sabercraft.client.voyage.ActorView a : ActorScene.actors()) {
+			if (com.phiro.sabercraft.client.voyage.VoyageClient.has("tmp.pillion." + a.key())) {
+				Vec3 at = ride.pos(partial).subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+				double yaw = Math.toRadians(ride.yaw(partial));
+				double low = 1.0 - a.def.scale();
+				a.x = at.x + Math.sin(yaw) * 0.58;
+				a.y = at.y + low * 0.72 - Math.sin(Math.toRadians(ride.pitch(partial))) * -0.58;
+				a.z = at.z - Math.cos(yaw) * 0.58;
+				a.yaw = ride.yaw(partial);
+				a.head = a.yaw;
+				a.pitch = ride.pitch(partial);
+				a.roll = ride.roll(partial);
+				a.speed = 0.0F;
+			}
+		}
+	}
+
 	private static void draw(MeshBuilder b, float partial, Vec3 eye, Frustum frustum) {
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 		RideBody ride = RideClient.drawn();

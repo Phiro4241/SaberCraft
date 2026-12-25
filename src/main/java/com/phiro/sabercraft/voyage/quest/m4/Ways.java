@@ -1,0 +1,242 @@
+package com.phiro.sabercraft.voyage.quest.m4;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Track;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/** Phase 34: the three ways into the fort: in the crane's crate over the wall, along the cliff, on Hale's arm through the gate. */
+public final class Ways {
+	private static final double X0 = 376.5;
+	private static final double Z = 91.5;
+	private static final double TOP = 117.45;
+	/** Over the wall walk, where it hangs. */
+	private static final double WALL = 386.3;
+	private static final double X1 = 395.0;
+	/** Ticks: off the ground, at the top, over the wall, on again, over the hatch, down. */
+	private static final int LIFT = 20;
+	private static final int UP = LIFT + 150;
+	private static final int OVER = UP + 136;
+
+	private Ways() {
+	}
+
+	// --- The crane -----------------------------------------------------------------------------------------------
+
+	/** The two at the lever box. */
+	public static void droids(VoyageSession s) {
+		s.cast("r2v7", "fort.crane").yaw = 180.0F;
+		Actor m31 = s.cast("m31", Where.of("fort.crane").plus(0.75, 0.0, 0.35));
+		m31.yaw = 150.0F;
+	}
+
+	/** The player is in the crate: off it goes. */
+	public static void lift(VoyageSession s) {
+		s.show("fort.crate.away", true);
+		s.tp(Where.map(X0, 105.17, Z, -90.0F));
+		int hangs = s.has("m4.tip.juna") ? 60 : 130;
+		Actor tray = s.cast("m4.tray", "lift:1", Where.map(X0, 105.0, Z, 0.0F));
+		s.after(26, () -> {
+			s.sound("voyage.crane_loop", tray.pos().add(0.0, 4.0, 0.0), 1.0F, 1.0F);
+			// (It rests at each corner: else the curve would swing over it.)
+			tray.ride(Track.from(X0, 105.0, Z).rest(LIFT).to(UP - LIFT, X0, TOP, Z).rest(6).to(OVER - UP - 6, WALL, TOP, Z).rest(hangs).to(120, X1, TOP, Z).rest(8).to(150, X1, 106.02, Z).level(),
+					() -> landed(s));
+		});
+		s.after(26 + 60, () -> s.radio("m31", "m4.lift.1"));
+		s.after(26 + OVER, () -> {
+			s.sound("voyage.lift_stop", tray.pos().add(0.0, 4.0, 0.0), 1.0F, 0.8F);
+			s.shake(0.5, 10);
+			s.set("tmp.hangs");
+			s.radio("m31", s.has("m4.tip.juna") ? "m4.lift.2.juna" : "m4.lift.2");
+		});
+
+		if (hangs > 100) {
+			s.after(26 + OVER + 34, () -> s.bark("g.wall.1", "m4.lift.3"));
+			s.after(26 + OVER + 74, () -> s.bark("g.wall.2", "m4.lift.4"));
+			s.after(26 + OVER + 100, () -> s.bark("g.wall.1", "m4.lift.5"));
+			s.after(26 + OVER + hangs, () -> s.bark("g.wall.2", "m4.lift.6"));
+		} else {
+			s.after(26 + OVER + 20, () -> s.bark("g.wall.1", "m4.lift.3"));
+		}
+
+		s.after(26 + OVER + hangs + 30, () -> s.unset("tmp.hangs"));
+	}
+
+	/** Two below look up while it hangs: whoever stands sticks out over its sides. */
+	public static void lifting(VoyageSession s) {
+		Actor tray = s.actor("m4.tray");
+
+		if (tray == null) {
+			return;
+		}
+
+		tray.state = (int) Math.max(0.0, Math.round(122.0 - tray.y - 4.2));
+		Vec3 pos = s.pos();
+
+		// Out of it after all: over the wall one is where one is.
+		if (s.age() > 40 && (Math.abs(pos.x - tray.x) > 2.4 || Math.abs(pos.z - tray.z) > 2.4)) {
+			if (pos.x > 388.0) {
+				landed(s);
+			} else if (pos.y < tray.y - 3.0) {
+				s.fail("fail.fall");
+			}
+
+			return;
+		}
+
+		if (s.has("tmp.hangs") && !s.player().isShiftKeyDown() && !s.has("tmp.spotted")) {
+			int seen = s.add("tmp.stood", 1);
+
+			if (seen == 14) {
+				s.bark("g.wall.1", "m4.lift.7");
+				s.hint("hint.m4.sneak");
+			} else if (seen > 52) {
+				s.set("tmp.spotted");
+				s.set("m4.loud");
+				s.bark("g.wall.1", "m4.lift.8");
+				Fights.raise(s, "wall");
+			}
+		}
+	}
+
+	private static void landed(VoyageSession s) {
+		s.set("m4.way.crane");
+		s.show("fort.crate.landed", true);
+		s.dismiss("m4.tray");
+		s.sound("voyage.lift_stop", s.pos(), 1.0F, 1.0F);
+		s.radio("m31", "m4.lift.9");
+		s.go("m4", "inside");
+	}
+
+	// --- The path ------------------------------------------------------------------------------------------------
+
+	/** The narrow place where the gulls sit. */
+	private static boolean gulls(Vec3 at) {
+		return at.x > 381.0 && at.x < 396.0 && at.z > 135.0 && at.y > 98.0 && at.y < 108.0;
+	}
+
+	public static void path(VoyageSession s) {
+		s.cast("m4.gulls", "gulls:7", Where.map(389.0, 101.0, 140.5, 0.0F)).hidden = true;
+		// Two on the catwalk under the landing pad; they look at the sea and talk.
+		Fights.guard(Garrison.man(s, "g.pad.1", "storm", "pad", "fort.catwalk"));
+		s.actor("g.pad.1").yaw = 180.0F;
+		Fights.guard(Garrison.man(s, "g.pad.2", "storm", "pad", "fort.post.11"));
+		s.spot("m4.grate", "fort.grate").hold(34).radius(1.0F);
+	}
+
+	public static void onPath(VoyageSession s) {
+		Vec3 pos = s.pos();
+
+		if (gulls(pos) && !s.has("m4.tip.marl") && !s.player().isShiftKeyDown() && s.player().getDeltaMovement().horizontalDistanceSqr() + s.player().getKnownMovement().horizontalDistanceSqr() > 0.004) {
+			int steps = s.add("tmp.steps", 1);
+
+			if (steps == 8) {
+				s.hint("hint.m4.sneak");
+				s.sound("voyage.gull", pos.add(3.0, 1.0, 0.0), 0.8F, 1.1F);
+				s.after(26, () -> s.bark("g.wall.1", "m4.cliff.1"));
+			} else if (steps == 40) {
+				startle(s, pos);
+				s.after(24, () -> s.bark("g.wall.1", "m4.cliff.2"));
+			} else if (steps == 80) {
+				startle(s, pos);
+				s.set("m4.loud");
+				s.bark("g.wall.1", "m4.cliff.3");
+				Fights.noise(s, pos, 40.0);
+			}
+		} else if (gulls(pos) && s.has("m4.tip.marl") && s.every("m4.fish", 100000)) {
+			startle(s, pos.add(0.0, -6.0, 14.0));
+			com.phiro.sabercraft.voyage.Finds.say(s, "m4.cliff.fish");
+		}
+
+		// Under the catwalk: what the two above say.
+		if (pos.y < 96.0 && pos.x > 404.0 && !s.has("m4.heard.pad") && !Fights.alarm(s, "pad")) {
+			s.set("m4.heard.pad");
+			chat(s, "m4.cliff.talk.", new int[] {1, 2, 1, 2, 1, 2, 1, 1}, "g.pad.1", "g.pad.2");
+		}
+
+		String zone = s.zone("in.fort.");
+
+		if (zone.startsWith("in.fort.drain") && pos.x < 409.5 || zone.startsWith("in.fort.vaults") || s.near("fort.roofs.1", 3.5) || pos.y > 109.0 && pos.x > 422.0) {
+			s.set("m4.way.cliff");
+			s.set("m4.way.roof", pos.y > 105.0);
+			s.go("m4", "inside");
+		}
+	}
+
+	private static void startle(VoyageSession s, Vec3 at) {
+		Actor gulls = s.actor("m4.gulls");
+
+		if (gulls != null) {
+			gulls.hidden = false;
+		}
+
+		for (int i = 0; i < 3; i++) {
+			int n = i;
+			s.after(1 + i * 7, () -> s.sound("voyage.gull", at.add(n * 2.0 - 2.0, 2.0, 2.0), 1.4F, 0.9F + n * 0.12F));
+		}
+
+		s.effect("dust", at.add(0.0, 0.2, 1.2), 0.8);
+	}
+
+	/** Two who talk over the player's head: one line after the other, each as long as it takes to read. */
+	public static void chat(VoyageSession s, String key, int[] who, String one, String two) {
+		int at = 10;
+
+		for (int i = 0; i < who.length; i++) {
+			String line = key + (i + 1);
+			String speaker = who[i] == 1 ? one : two;
+			s.after(at, () -> {
+				Actor actor = s.actor(speaker);
+
+				if (actor != null && !actor.down() && Fights.seen(s) < 0.99F) {
+					actor.act("talk");
+					s.overhear(speaker, line);
+				}
+			});
+			at += com.phiro.sabercraft.voyage.Film.reading(line) + 12;
+		}
+	}
+
+	public static void grate(VoyageSession s) {
+		s.show("open.fort.grate", true);
+		s.unspot("m4.grate");
+		s.sound("voyage.grate", Where.of("fort.grate").at(), 0.9F, 1.0F);
+		Fights.noise(s, s.pos(), 5.0);
+	}
+
+	// --- The gate ------------------------------------------------------------------------------------------------
+
+	/** Bound, without a blade, beside him; nobody thinks anything of it. */
+	public static void bound(VoyageSession s) {
+		s.set("tmp.unarmed");
+		s.set("tmp.bound");
+		Fights.truce(s, 100);
+	}
+
+	/** Whoever is led away walks beside the one who leads. */
+	public static void beside(VoyageSession s) {
+		Fights.truce(s, 60);
+		Actor hale = s.actor("hale");
+
+		if (hale == null || s.talking() || s.filming()) {
+			return;
+		}
+
+		double far = hale.distance(s.pos());
+
+		if (far > 7.0 && s.every("m4.near", 120)) {
+			s.bark("hale", "m4.side.near");
+		}
+
+		if (far > 15.0) {
+			if (s.add("tmp.strayed", 1) > 70) {
+				s.fail("fail.m4.stray");
+			}
+		} else {
+			s.count("tmp.strayed", 0);
+		}
+	}
+}

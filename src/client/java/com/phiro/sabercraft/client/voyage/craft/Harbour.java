@@ -31,6 +31,22 @@ public final class Harbour {
 		windwheel(b, 25.0F, 0, 2);
 	}
 
+	/** The tray of the crane at the customs fort (its prop, but it moves), under so many blocks of cable. */
+	public static void tray(MeshBuilder b, int cable) {
+		b.layer(Layer.SOLID).worldLight().white();
+		com.phiro.sabercraft.client.planet.PropModels.Model model = com.phiro.sabercraft.client.planet.PropModels.of("fort_lift");
+
+		if (model != null) {
+			model.draw(b, 0);
+		}
+
+		b.layer(Layer.SOLID).worldLight().white().fit(ShipsTiles.PLATE);
+
+		if (cable > 0) {
+			b.box(-0.045, 4.2, -0.045, 0.045, 4.2 + cable, 0.045);
+		}
+	}
+
 	/** A goods lift: a floor of planks 4 x 4 in an iron frame, rails on two sides, chains to a yoke. Zero: the middle of its floor. */
 	public static void lift(MeshBuilder b, float seconds, int detail, boolean lamp) {
 		b.layer(Layer.SOLID).worldLight().white();

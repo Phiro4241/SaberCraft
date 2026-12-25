@@ -1,0 +1,175 @@
+# Mission 4. (Phase 34)
+
+$quest.m4 = Vierzehn Stufen | Fourteen Steps
+$quest.m4.about = Eine Festung, ein Kind, ein Mann ohne Uniform. Und morgen früh ist es zu spät. | A fort, a child, a man without a uniform. And tomorrow morning is too late.
+
+$goal.m4.ready = Wenn du so weit bist: Hale wartet auf dem Wrack über der Zollfeste. | When you're ready: Hale is waiting on the wreck above the Customs Fort.
+$goal.m4.arrive = Der Ausguck | The lookout
+$goal.m4.watch = Sieh dir die Feste an. | Take a good look at the fort.
+$goal.m4.watch.ways = Drei Wege hinein | Three ways in
+$goal.m4.watch.weak = Zwei schwache Stellen | Two weak spots
+$goal.m4.plan = Sprich mit Hale. | Talk to Hale.
+$goal.m4.out = Geh hinein. Wie, ist deine Sache. | Get inside. How is up to you.
+$goal.m4.out.crane = Der Kran: R2-V7 steht am Hebel | The crane: R2-V7 is at the lever
+$goal.m4.out.cliff = Der Schmugglerpfad unter der Mauer | The smugglers' path under the wall
+$goal.m4.out.gate = Das Tor: Hale wartet an der Straße | The gate: Hale is waiting by the road
+$goal.m4.crane = Steig in die Kiste. | Get into the crate.
+$goal.m4.lift = Unten bleiben. | Stay low.
+$goal.m4.cliff = Unter der Mauer entlang | Along under the wall
+$goal.m4.cliff.grate = Das alte Abflussrohr in der Höhle | The old drain in the cave
+$goal.m4.cliff.roof = Oder hinauf, über die Dächer | Or up, across the roofs
+$goal.m4.walk = Geh neben Hale. Langsam. | Walk beside Hale. Slowly.
+$goal.m4.inside = Zu den Zellen, unter dem Hof | To the cells, below the yard
+$goal.m4.cells = Finde Elin. | Find Elin.
+$goal.m4.cells.code = Das Zahlenfeld im Zellengang | The keypad in the cell corridor
+$goal.m4.cells.elin = Die runde Tür am Ende | The round door at the end
+$goal.m4.up = Hinauf in den Hof. Elin hält sich an dir fest. | Up to the yard. Elin is holding on to you.
+$goal.m4.stroud = Captain Stroud | Captain Stroud
+$goal.m4.stroud2 = Captain Stroud | Captain Stroud
+$goal.m4.after = Er hat noch etwas zu sagen. | He has something left to say.
+$goal.m4.gate = Das Tor ist offen. Noch. | The gate is open. For now.
+$goal.m4.run = Zum Speeder, an die Straße | To the speeder, down by the road
+$goal.m4.ride = Nach Hause, am Rand des Nebels entlang | Home, along the edge of the fog
+$goal.m4.halt = Elin will kurz anhalten. | Elin wants to stop for a moment.
+$goal.m4.home = Bring sie auf den Falken. | Take her aboard the Falcon.
+
+$hint.m4.glass = [Benutzen] nimmt das Fernglas wieder herunter. | [Use] puts the binoculars down again.
+$hint.m4.sneak = Geduckt sieht und hört dich kaum jemand. | Crouched, you're hard to see and hard to hear.
+$hint.m4.call = Such dir einen Weg. Hale geht in jedem Fall durch das Tor. | Pick your way. Hale goes through the gate either way.
+
+$fail.m4.shut = Das Tor ist zu. | The gate is shut.
+$fail.m4.elin = Sie haben Elin. | They have Elin.
+$fail.m4.hale = Hale hat es nicht geschafft. | Hale didn't make it.
+
+$use.m4.glass = Durch das Fernglas sehen | Look through the binoculars
+$use.m4.glass.down = Absetzen | Put them down
+$use.m4.crate = Einsteigen | Climb in
+$use.m4.grate = Das Gitter anheben | Lift the grate
+$use.m4.code = Das Zahlenfeld | The keypad
+$use.m4.cell = Aufmachen | Open it
+$use.m4.elin.door = An die Tür gehen | Go to the door
+$use.m4.elin.open = Aufmachen | Open it
+$use.m4.stew = Den Eintopf nachsalzen | Salt the stew
+$use.m4.log = Das Dienstbuch des Captains | The captain's log
+$use.m4.lists = Die Steuerlisten | The tax lists
+$use.m4.lists.burn = Ins Feuer damit | Into the fire
+$use.m4.power = Den Hauptschalter umlegen | Throw the main switch
+$use.m4.shed = Den Schuppen verriegeln | Bolt the shed
+$use.m4.pebbles = Eine Schachtel mit der Aufschrift „Hale, E.“ | A box marked "Hale, E."
+$use.m4.lamp = An der Wand ist etwas eingeritzt | Something is scratched into the wall
+$use.m4.noise.generator = Gegen den Generator treten | Kick the generator
+$use.m4.noise.bell = An der Glocke ziehen | Ring the bell
+$use.m4.noise.radio = Das Funkgerät aufdrehen | Turn up the radio
+$use.m4.lever = Den Hebel festklemmen | Wedge the lever
+$use.m4.speeder = Mit Elin losfahren | Ride off with Elin
+$use.m4.edge = An die Kante setzen | Sit down on the edge
+$use.m4.on = Weiterfahren | Ride on
+
+# Before it begins.
+$m4.ready.1 = {player}, falls du vorher in der Stadt bist: Drei Leute kennen das Ding von innen. | {player}, if you stop in town first: three people know that place from the inside.
+$m4.ready.2 = Juna hat den Kran repariert. Marl hat den Pfad benutzt. Und Denn hat da Wache gestanden. | Juna fixed the crane. Marl used the path. And Denn stood guard there.
+
+# The arrival.
+$m4.arrive.1 = Du bist pünktlich. Das bin ich nicht gewohnt. | You're on time. I'm not used to that.
+$m4.arrive.2 = Früher hat man hier Fisch verzollt. | They used to charge duty on fish here.
+$m4.arrive.3 = Ihr Fenster geht aufs Meer. Von hier aus sieht man es nicht. | Her window faces the sea. You can't see it from here.
+$m4.arrive.4 = Ich sehe trotzdem seit zwei Stunden hin. | I've been looking at it for two hours anyway.
+$m4.arrive.5 = Ich habe euch beide im Bild. Nur damit er das weiß. | I've got you both in view. Just so he knows.
+
+# What he says to what is seen.
+$m4.saw.crane = Der Kran. Salzfilter, seit heute früh. Was in der Kiste liegt, sieht sich keiner an. Man lädt es nur ab. | The crane. Salt filters, since this morning. Nobody looks at what's in the crate. They just unload it.
+$m4.saw.cliff = Der Schmugglerpfad. Auf der Karte im Hafenamt steht „eingestürzt“. Die Karte haben Schmuggler gezeichnet. | The smugglers' path. The map in the harbour office says "collapsed". Smugglers drew that map.
+$m4.saw.gate = Zwei Mann am Tor. Wer hineinwill, braucht einen Grund. Ein Gefangener ist ein Grund. | Two men at the gate. If you want in, you need a reason. A prisoner is a reason.
+$m4.saw.wall = Die auf der Mauer schauen nach innen. Sie bewachen etwas. Sie erwarten nichts. | The ones on the wall are facing in. They're guarding something. They aren't expecting anything.
+$m4.saw.power = Hörst du ihn husten? Ein Generator für Licht, Kran und Tor. Beim Zoll wurde immer gespart. | Hear it cough? One generator for the lights, the crane and the gate. Customs never got any money.
+$m4.saw.captain = Captain Stroud. Er grüßt jeden einzelnen Mann. Unterschätz ihn nicht, er meint es ernst. | Captain Stroud. He salutes every single man. Don't underestimate him. He means it.
+$m4.saw.pad = Die Landeplattform. Leer, bis morgen um sechs. Dann holen sie sie ab. | The landing pad. Empty, until six tomorrow. Then they come for her.
+$m4.saw.shed = Sondendroiden, im Schuppen. Sie schlafen. Der Riegel ist außen. | Probe droids, in the shed. Asleep. The bolt's on the outside.
+$m4.saw.mess = Rauch. Es gibt Eintopf. Das halbe Haus ist zwanzig Minuten lang mit Kauen beschäftigt. | Smoke. It's stew tonight. Half the garrison will be busy chewing for twenty minutes.
+$m4.look.crane = Links unten. Das Gelbe über dem Ladehof. | Down on the left. The yellow thing above the loading yard.
+$m4.look.gate = Folg der Straße. Irgendwo hört sie auf. | Follow the road. It stops somewhere.
+$m4.look.cliff = Ganz rechts. Wo der Boden aufhört. | Far right. Where the ground ends.
+$m4.look.weak = Nicht nur die Türen. Sieh dir an, was sie falsch machen. | Not just the doors. Look at what they're doing wrong.
+$m4.look.enough = Das reicht. Komm her. | That's enough. Come here.
+
+== m4.tip.juna
+juna: Der Kran an der Feste? Den hab ich repariert. Zweimal. Bezahlt haben sie einmal. | The crane at the fort? I fixed it. Twice. They paid once.
+* Und jetzt läuft er? | And it works now?
+* Hält er mich aus? | Will it carry me?
+juna: Er bleibt über der Mauer hängen. Jedes Mal. Dachte, das merkt keiner. | It gets stuck above the wall. Every time. I figured nobody'd notice.
+juna: Wenn du also drüber hängst: Kopf runter und nicht zappeln. Der grüne Hebel, zweimal kurz. Dann läuft er weiter. | So if you're hanging up there: head down, no wriggling. Green lever, two short pulls. Then it goes on.
+* Ich sag's R2. | I'll tell R2.
+juna: Und wenn er runterfällt, war ich's nicht. <<set m4.tip.juna>> | And if it falls down, it wasn't me.
+
+== m4.tip.marl
+marl: Den Pfad gibt es nicht. | There is no path.
+* Du bist ihn gegangen. | You've walked it.
+* Schade. | Pity. -> pity
+marl: Zweihundertmal. Mit Fässern. | Two hundred times. With barrels.
+-> gulls
+@pity
+~: Er poliert ein Glas, das sauber ist. Dann stellt er es hin. | He polishes a glass that's already clean. Then he puts it down.
+marl: Zweihundertmal bin ich ihn gegangen. Mit Fässern. | Two hundred times I walked it. With barrels.
+@gulls
+marl: Die Soldaten waren nie das Problem. Die Möwen. Die sitzen an der engen Stelle, und wenn einer rennt, schreien sie das ganze Haus wach. | The soldiers were never the problem. The gulls were. They sit right where it's narrow, and if somebody runs, they scream the whole place awake.
+marl: Hier. Fischköpfe. Wirf sie weit. <<set m4.tip.marl; sound voyage.ui_item>> | Here. Fish heads. Throw them far.
+* Du bist ein guter Mensch, Marl. | You're a good man, Marl.
+* Das riecht. | That smells.
+marl: Sag's keinem. | Don't tell anyone.
+
+== m4.tip.denn
+denn: Ich darf nicht über die Feste reden. | I'm not allowed to talk about the fort.
+* Dann rede ich, und du nickst. | Then I'll talk and you nod.
+* Da sitzt ein Kind in der Zelle. | There's a child in a cell up there. -> child
+~: Er nickt. Dann merkt er es. | He nods. Then he notices.
+-> word
+@child
+~: Er sieht sich um. Dann sehr lange auf seine Stiefel. | He looks around. Then at his boots, for a long time.
+denn: Das hat uns keiner gesagt. | Nobody told us that.
+@word
+denn: Am Tor fragen sie nach dem Tageswort. Der Captain sucht es aus. Heute ist es „Trockene Füße“. | They ask for the word of the day at the gate. The captain picks it. Today it's "dry feet".
+denn: Das sagen die Leute hier, wenn jemand hinausfährt. Er fand es höflich. <<set m4.tip.denn>> | It's what people say here when somebody goes out. He thought it was polite.
+* Danke, Denn. | Thanks, Denn.
+* Du hast nichts gesagt. | You didn't say a thing.
+denn: Ich hab hier nur gestanden. | I was only standing here.
+
+== m4.plan
+hale: So. Drei Türen, und keine davon ist eine. | So. Three doors, and none of them is one.
+hale: Der Kran bringt dich ins Lager. Der Pfad bringt dich in die Keller. Und durch das Tor kommst du mit mir. | The crane takes you to the store. The path takes you to the vaults. And the gate takes you with me.
+* Mit dir? | With you?
+* Und wenn ich den Kran nehme? | And if I take the crane?
+hale: Ich gehe auf jeden Fall durch das Tor. Meine Marke gilt, bis jemand bei der richtigen Stelle nachfragt. Allein glaubt man mir eine halbe Stunde. Mit einem Gefangenen eine ganze. | I'm going through the gate either way. My badge is good until somebody asks the right office. Alone, they'll believe me for half an hour. With a prisoner, a full one.
+kestrel^: Mit einem Gefangenen. Ich höre zu, {player}. Ich höre sehr genau zu. | With a prisoner. I'm listening, {player}. I'm listening very closely.
+hale: Sie hat recht. Ich würde mir auch nicht trauen. | She's right. I wouldn't trust me either.
+[ch1.trust.hale] hale: Beim letzten Mal habe ich dich in Zelle zwei geschickt. | Last time, I sent you to cell two.
+[!ch1.trust.hale] hale: Du hast mir schon einmal nicht geglaubt. Es war das Klügste, was an dem Tag jemand getan hat. | You didn't believe me once before. It was the smartest thing anybody did that day.
+* Ich weiß. | I know.
+* Und diesmal? | And this time?
+~: Er antwortet nicht sofort. Der Ascheregen läuft ihm in den Kragen. | He doesn't answer right away. The ash rain runs down his collar.
+hale: Unten im Zellengang ist ein Zahlenfeld. Sieben-eins-vier. | There's a keypad down in the cell corridor. Seven-one-four.
+* [ch1.trust.hale] Den Code kenne ich. | I know that code.
+* Und der stimmt? | And that's the right one?
+hale: Diesmal stimmt er. | This time it's right.
+* Kommt sie mit, wenn sie mich nicht kennt? | Will she come with somebody she doesn't know? -> no
+* Wie erkenne ich sie? | How will I know her?
+hale: Sie ist sechs. So viele Sechsjährige haben sie da unten nicht. | She's six. They don't have that many six-year-olds down there.
+-> stairs
+@no
+hale: Nein. | No.
+@stairs
+hale: Sie wird dich etwas fragen. Bei uns zu Hause gibt es eine Treppe. Vierzehn Stufen, die neunte ist kaputt. | She'll ask you something. There's a staircase at home. Fourteen steps, and the ninth one's broken.
+hale: Ich wollte sie seit zwei Jahren reparieren. | I'd been meaning to fix it for two years.
+* Warum hast du's nicht getan? | Why didn't you?
+* Vierzehn. Die neunte. | Fourteen. The ninth. -> right
+hale: Weil sie jedes Mal drüberspringt. Und „neun“ ruft. | Because she jumps over it, every time. And shouts "nine".
+-> go
+@right
+hale: Vergiss es nicht. Sie fragt nur einmal. Das hat sie von ihrer Mutter. | Don't forget it. She only asks once. She gets that from her mother.
+@go
+[c2.hale.cold] hale: Du musst mich nicht mögen. Merk dir nur die Treppe. | You don't have to like me. Just remember the stairs.
+[c2.hale.heard] hale: Du hast mir auf der Brücke zugehört. Das hätte nicht jeder getan. | You listened to me on the bridge. Not everybody would have.
+hale: Ich warte an der Straße. Falls du das Tor willst. | I'll be waiting by the road. In case you want the gate.
+~: Er zieht einen Kragen gerade, der nicht mehr da ist. <<set m4.planned>> | He straightens a collar that isn't there any more.
+
+== m4.plan.again
+hale: Vierzehn Stufen. Die neunte ist kaputt. Sieben-eins-vier. | Fourteen steps. The ninth one's broken. Seven-one-four.

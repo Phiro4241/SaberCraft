@@ -1,0 +1,116 @@
+# Mission 3: the ones one meets. (Phase 34)
+
+# --- Tamsin, whom nobody let out ---
+
+== m3.tamsin
+tamsin: Nicht umdrehen. | Don't turn round.
+[!m3.tamsin.level] ~: Eine Stimme über dir. Und ein Gewehr, das jemand leise entsichert hat. | A voice above you. And a rifle, with the safety just clicked off.
+[m3.tamsin.level] ~: Eine Stimme hinter dir. Und ein Gewehr, das jemand leise entsichert hat. | A voice behind you. And a rifle, with the safety just clicked off.
+* Wer ist da? | Who's there?
+* Ich drehe mich jetzt um. | I'm going to turn round now. -> turn
+tamsin: Rate mal. | Take a guess.
+-> cell
+@turn
+tamsin: Natürlich tust du das. Diesmal schon. | Of course you are. This time.
+@cell
+tamsin: Die Tenebris. Zelle drei. Ich hab deine Schritte gehört. Sie sind vor meiner Tür stehen geblieben. Dann sind sie weitergegangen. | The Tenebris. Cell three. I heard your steps. They stopped at my door. Then they went on.
+* Ich wusste nicht, dass da jemand ist. | I didn't know there was anybody in there. -> knew
+* Es war keine Zeit. | There wasn't time. -> time
+* Es tut mir leid. | I'm sorry. <<add m3.tamsin.true>> -> sorry
+@knew
+tamsin: Ich hab geklopft. | I knocked.
+* … | ...
+* Dann hab ich es gehört. | Then I heard it. <<add m3.tamsin.true>>
+~: Der Lauf sinkt um eine Handbreit. Nicht aus Freundlichkeit. Das Gewehr ist schwer. | The barrel drops by a hand's width. Not out of kindness. The rifle's heavy.
+-> out
+@time
+tamsin: Ich weiß. Ich hab mitgezählt. Du bist vier Sekunden stehen geblieben. | I know. I counted. You stood there for four seconds.
+* Und dann bin ich gegangen. Ja. | And then I left. Yes. <<add m3.tamsin.true>>
+* Vier Sekunden sind lang, wenn geschossen wird. | Four seconds is a long time when you're being shot at.
+-> out
+@sorry
+tamsin: Das ist ein Anfang. Kein guter. | That's a start. Not a good one.
+@out
+* Wie bist du rausgekommen? | How did you get out?
+* Du lebst. | You're alive.
+tamsin: Das Schiff ist auseinandergebrochen. Meine Tür auch. Andere warten auf Hilfe, ich hab auf Materialermüdung gewartet. | The ship broke apart. So did my door. Other people wait for help. I waited for metal fatigue.
+[m3.tamsin.level] ~: Sie kommt durch den Mittelgang. Leise, und trotzdem hält sie sich die Seite. <<do m3.jump>> | She comes down the aisle. Quietly, and still she's holding her side.
+[!m3.tamsin.level] ~: Sie springt herunter. Sie landet weich, und trotzdem hält sie sich danach kurz die Seite. <<do m3.jump>> | She jumps down. She lands softly, and still holds her side for a moment.
+tamsin: Tamsin Rhee. Graue Staffel. Oder was davon übrig ist, also ich. | Tamsin Rhee. Grey Squadron. Or what's left of it, which is me.
+* Und warum bist du hier? | And why are you here?
+* {player}. | {player}.
+tamsin: Weil du hier bist. Ich folge dir seit der Stadt. Ich wollte wissen, für wen du anhältst. | Because you are. I've been following you since town. I wanted to know who you do stop for.
+~: Sie sieht zum Wrack. | She looks at the wreck.
+tamsin: Und jetzt seh ich dich zwei Stunden lang Kindergurte zählen. | And now I've watched you counting children's belts for two hours.
+* Irgendwer muss es tun. | Somebody has to.
+* Ich weiß selbst nicht, warum. | I don't know why myself. <<add m3.tamsin.true>>
+[wreck.log] tamsin: Den Logbuchkern hast du. Die Soldaten haben zwei Tage danach gesucht. | You've got the log core. The soldiers spent two days looking for it.
+[!wreck.log] tamsin: Der Logbuchkern steckt nicht im Tresor. Den Tresor hatten schon andere offen. Such da, wo Soldaten nicht suchen. | The log core isn't in the safe. Other people have had the safe open. Look where soldiers don't.
+* Danke. | Thanks.
+* Heißt das, du hilfst mir? | Does that mean you're helping me?
+tamsin: Das heißt, ich sitze auf dem Dach und hab eine Waffe. Mehr heißt es nicht. <<set m3.tamsin.met>> | It means I'm sitting on the roof and I've got a gun. That's all it means.
+
+== m3.tamsin.roof
+tamsin: Ich bin nicht hier. Ich sitze nur zufällig da, wo man alles sieht. | I'm not here. I just happen to be sitting where you can see everything.
+
+# At the end of the day.
+== m3.tamsin.end
+~: Tamsin hat den Speeder ausrollen lassen. Sie steigt nicht ab. | Tamsin has let her speeder roll to a stop. She doesn't get off.
+tamsin: Du fährst wie eine Möwe im Sturm. | You ride like a gull in a storm.
+* Ich hab angehalten, als es zählte. | I stopped when it mattered.
+* Du auch. | So did you.
+[m3.tamsin.true>=2] -> stay
+tamsin: Mag sein. Ich bin noch eine Weile in der Gegend. Falls du mal wieder an einer Tür vorbeikommst. | Maybe. I'll be around for a while. In case you walk past another door.
+-> END
+@stay
+tamsin: Du lügst schlecht. Das ist gut. Ich hatte sechs Wochen lang nur Leute, die es konnten. | You're a bad liar. That's good. For six weeks I only had people who were good at it.
+* Auf dem Falken ist ein Platz frei. | There's a seat free on the Falcon.
+* Komm mit. | Come with us.
+tamsin: Hat die Koje eine Tür? | Does the bunk have a door?
+* Einen Vorhang. | A curtain.
+* Wir hängen sie aus. | We'll take it off its hinges.
+tamsin: Vorhang ist gut. <<set c2.tamsin>> | A curtain's good.
+
+# --- The log ---
+
+== m3.log
+~: Der Kern klickt zweimal. Dann hat Kestrel ihn. | The core clicks twice. Then Kestrel has it.
+kestrel^: Sitzplan. Achtundzwanzig Plätze. Name, Alter, Zielort, abgehakt. Jemand mit schöner Handschrift. | A seating plan. Twenty-eight seats. Name, age, destination, ticked off. Somebody with lovely handwriting.
+* Lies vor. | Read it out.
+* Wie alt? | How old?
+kestrel^: Elf. Neun. Sieben. Zwölf. Sechs. | Eleven. Nine. Seven. Twelve. Six.
+~: Sie hört auf vorzulesen. Man hört sie tippen. Dann hört man sie nicht mehr tippen. | She stops reading. You can hear her typing. Then you can't hear her typing any more.
+kestrel^: {player}. Ich hab die Liste neben die andere gelegt. Nachtschatten. Die siebenundzwanzig, die sie jagen. | {player}. I've put it next to the other list. Nightshade. The twenty-seven they're hunting.
+* Und? | And?
+* Sag's nicht. | Don't say it. -> dont
+@number
+kestrel^: Fünfundzwanzig sind dieselben. Zwei sind tot, schon länger. Es ist kein Zufallsfund von irgendeiner Maschine. Es ist ein Kinderheim. | Twenty-five of them are the same. Two are dead, for some time now. That's not something a machine turned up by chance. It's a children's home.
+-> last
+@dont
+kestrel^: Doch. Einer muss. | I have to. Somebody does.
+-> number
+@last
+~: Du rechnest mit, ob du willst oder nicht. | You do the sums whether you want to or not.
+* Das Haus am Kai. | The Quay House.
+* Das macht siebenundzwanzig. Es sind achtundzwanzig Plätze. | That makes twenty-seven. There are twenty-eight seats.
+kestrel^: Platz achtundzwanzig hat keinen Namen. Da steht nur: „Fünf Jahre. Gurt gekürzt.“ | Seat twenty-eight has no name. It just says: "Five years old. Belt shortened."
+~: Es ist sehr hell draußen. Irgendwo tropft Sand. | It's very bright outside. Somewhere sand is dripping.
+kestrel^: Bist du noch da? | Are you still there?
+* Ja. | Yes.
+* (Nichts sagen.) | (Say nothing.)
+kestrel^: Okay. Ich sag jetzt nichts Kluges. | Okay. I'm not going to say anything clever now.
+kestrel^: Nur noch eins: Auf der Liste der Jäger steht eine, die nicht auf dem Schiff war. Ganz unten, nachgetragen. Elin. Sechs. Der Nachname ist geschwärzt. <<set c2.wreck.log>> | Just one more thing. There's somebody on the hunters' list who wasn't on that ship. Right at the bottom, added later. Elin. Six. The surname's been blacked out.
+* Wer schwärzt einen Nachnamen? | Who blacks out a surname?
+* Sechs. | Six.
+kestrel^: Jemand, der nicht gefragt werden will. | Somebody who doesn't want to be asked.
+
+$m3.glint.t = Nicht hinsehen. Kamm, Südwesten. Da hat jemand ein Fernglas und keine Ahnung von der Sonne. | Don't look. Ridge, south-west. Somebody's got binoculars and no idea about the sun.
+$m3.glint.2 = Jetzt. Ganz beiläufig. | Now. Casually.
+$m3.glint.3 = Er rennt! | He's running!
+
+$m3.chase.1 = Ohne Uniform. Ohne Kennung. Der Speeder ist gestohlen, und er fährt ihn wie ein Dienstfahrzeug. | No uniform. No ID. That speeder's stolen, and he's riding it like a staff car.
+$m3.chase.2 = Achtung, die Schlote! | Watch out for the vents!
+$m3.chase.3 = Herde voraus. Fahr nicht hinein. Bitte. Die haben Namen. | Herd ahead. Don't ride into them. Please. They have names.
+$m3.chase.4 = Moment. Dreh den Kopf noch mal, du … | Hang on. Turn your head again, you ...
+$m3.chase.5 = Den Rücken kenne ich. | I know that back.
+$m3.chase.6 = Da vorn ist die alte Eisenbahnbrücke. Er weiß hoffentlich, dass die nicht fertig ist. | The old railway bridge is up ahead. I hope he knows it doesn't go all the way.

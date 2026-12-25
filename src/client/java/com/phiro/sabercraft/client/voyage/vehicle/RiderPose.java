@@ -31,13 +31,38 @@ public final class RiderPose {
 		state.leftHandItemState.clear();
 	}
 
+	/** How much lower one sits than one stands. */
+	public static final float LOW = 0.64F;
+
 	public static void lean(PoseStack pose, float[] p) {
+		if (p[3] > 1.5F) {
+			pose.translate(0.0F, -LOW, 0.0F);
+			return;
+		}
+
 		pose.mulPose(Axis.XP.rotationDegrees(-p[0]));
 		pose.mulPose(Axis.ZP.rotationDegrees(-p[1]));
 	}
 
 	public static void pose(HumanoidModel<?> model, float[] p) {
 		float turn = p[4] * Mth.DEG_TO_RAD;
+
+		if (p[3] > 1.5F) {
+			// On an edge: legs over it, hands beside, leaning back a little.
+			model.rightLeg.xRot = -1.02F;
+			model.leftLeg.xRot = -1.14F;
+			model.rightLeg.yRot = 0.14F;
+			model.leftLeg.yRot = -0.10F;
+			model.rightLeg.zRot = 0.02F;
+			model.leftLeg.zRot = -0.02F;
+			model.rightArm.xRot = 0.34F;
+			model.leftArm.xRot = -0.62F;
+			model.rightArm.yRot = 0.0F;
+			model.leftArm.yRot = 0.22F;
+			model.rightArm.zRot = 0.20F;
+			model.leftArm.zRot = -0.04F;
+			return;
+		}
 
 		if (p[3] > 0.5F) {
 			// Astride: bent forward over the bar, knees out, feet back.

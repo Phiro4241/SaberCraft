@@ -47,7 +47,14 @@ public final class CraftActors {
 			Fighters.xwing(b, STRIPES[Math.floorMod(number(a), STRIPES.length)], soft(a, 3, (a.state() & 8) != 0 ? 1.0F : 0.0F, 0.9F), 1.0F - legs(a), a.memory[1], detail, a.time, a.memory[0] > 0.02F);
 		});
 		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> Fighters.tie(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time));
-		ActorModels.add("lift", 128.0F, 8.0F, (b, a, detail) -> Harbour.lift(b, a.time, detail, Lamps.on()));
+		// (lift:1: the tray on the crane of the customs fort; state: how many blocks of cable are over its hook.)
+		ActorModels.add("lift", 160.0F, 16.0F, (b, a, detail) -> {
+			if (number(a) == 1) {
+				Harbour.tray(b, a.state());
+			} else {
+				Harbour.lift(b, a.time, detail, Lamps.on());
+			}
+		});
 		ActorModels.add("crate", 72.0F, 1.6F, (b, a, detail) -> Harbour.crate(b, number(a), detail));
 		// state 1: it burns, 2: it does not, 0: as the hour says.
 		ActorModels.add("lamp", 128.0F, 4.0F, (b, a, detail) -> Harbour.lamp(b, number(a), a.state() == 1 || a.state() == 0 && Lamps.on(), detail, a.time));

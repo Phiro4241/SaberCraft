@@ -62,7 +62,7 @@ public final class Boards {
 				new Card("ramp", "wreck", "wreck.ramp"),
 				new Card("crust", "saltflats", "wreck.crust")),
 				List.of(
-						question("fall", "ramp+log", "belts+ramp", "cups+log", "belts+log", "cups+ramp", "belts+cups"),
+						question("fall", "ramp+log", "belts+ramp", "cups+log", "belts+log", "cups+ramp", "belts+cups", "ramp+crust", "belts+crust", "cups+crust", "log+crust"),
 						question("shot", "scorch+crust", "scorch+log", "scorch+ramp"),
 						question("who", "belts+cups", "belts+boat", "cups+boat")));
 	}

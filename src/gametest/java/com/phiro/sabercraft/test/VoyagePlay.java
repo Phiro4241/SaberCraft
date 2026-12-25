@@ -43,14 +43,17 @@ import com.phiro.sabercraft.voyage.Where;
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
- * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
+ * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
  * expect cond                          fails if it does not hold
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
+ * talking [seconds]                    waits until a conversation begins
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
+ * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
+ * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
@@ -66,6 +69,7 @@ import com.phiro.sabercraft.voyage.Where;
  * ride speeder|boat|off|race|chase|along ...   see there
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
+ * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
@@ -103,6 +107,8 @@ public final class VoyagePlay {
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
 	public void play(String name, String script) {
 		int number = 0;
+		boolean soft = false;
+		boolean lost = false;
 
 		for (String line : script.replace(';' + "\n", "\n").split("\n")) {
 			number++;
@@ -119,6 +125,17 @@ public final class VoyagePlay {
 					continue;
 				}
 
+				if (command.equals("soft")) {
+					soft = true;
+					continue;
+				}
+
+				// (After a mistake: on with the next beginning.)
+				if (lost && !command.startsWith("enter ")) {
+					continue;
+				}
+
+				lost = false;
 				SaberCraft.LOGGER.info("PLAY {}:{} {}", name, number, command);
 
 				try {
@@ -131,9 +148,22 @@ public final class VoyagePlay {
 						continue;
 					}
 
+					if (soft) {
+						SaberCraft.LOGGER.info("PLAY FAILED {}, line {} ({}): {} {}", name, number, command, error.getMessage(), this.describe());
+						this.problems.add(name + ", line " + number + " (" + command + "): " + error.getMessage());
+						this.context.runOnClient(client -> client.gui.setScreen(null));
+						this.command("release");
+						lost = true;
+						break;
+					}
+
 					throw new AssertionError(name + ", line " + number + " (" + command + "): " + error.getMessage() + "\n" + this.describe(), error);
 				}
 			}
+		}
+
+		if (!this.problems.isEmpty()) {
+			throw new AssertionError(String.join("\n", this.problems));
 		}
 	}
 
@@ -201,12 +231,17 @@ public final class VoyagePlay {
 			}
 			case "next" -> this.say(-1);
 			case "through" -> this.through(words);
+			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
 			}
 			case "watch" -> this.watch((int) (number(words, 1, 180.0) * 20.0));
 			case "skip" -> this.skip();
+			case "sees" -> this.sees(words);
+			case "reel" -> this.reel(first, (int) number(words, 2, 40));
+			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
+					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
 			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
 			case "hour" -> this.server(s -> s.hour(Double.parseDouble(first)));
 			case "tide" -> this.server(s -> {
@@ -736,7 +771,7 @@ public final class VoyagePlay {
 				client.player.setXRot(pitch);
 			});
 		} else {
-			Vec3 point = this.point(at);
+			Vec3 point = this.point(at).add(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0));
 			this.context.runOnClient(client -> face(client, point));
 		}
 
@@ -864,6 +899,19 @@ public final class VoyagePlay {
 		throw new AssertionError("the conversation does not end");
 	}
 
+	/** Waits until somebody speaks to the player. */
+	private void talking(int most) {
+		for (int i = 0; i < most; i++) {
+			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError("nobody says anything");
+	}
+
 	private void watch(int most) {
 		for (int i = 0; i < most; i++) {
 			if (!this.context.computeOnClient(client -> FilmPlayer.running())) {
@@ -874,6 +922,37 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("the film does not end");
+	}
+
+	/** Pictures of the running film, as many as a contact sheet needs; the ticks of the film in their names. */
+	private void reel(String name, int every) {
+		int next = 0;
+
+		for (int i = 0; i < 4000 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
+			int age = this.context.computeOnClient(client -> FilmPlayer.ageForTest());
+
+			if (age >= next) {
+				next = age - age % every + every;
+				this.context.takeScreenshot(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
+			}
+
+			this.context.waitTick();
+		}
+	}
+
+	/** Whether nothing stands between the player's eyes and marks of the map. */
+	private void sees(String[] words) {
+		for (int i = 1; i < words.length; i++) {
+			String[] part = words[i].split("/");
+			SaberCraft.LOGGER.info("PLAY sees {}: {}", words[i], this.<String>compute(s -> {
+				Vec3 at = Where.of(part[0]).at().add(part.length > 1 ? Double.parseDouble(part[1]) : 0.0, part.length > 2 ? Double.parseDouble(part[2]) : 1.0, part.length > 3 ? Double.parseDouble(part[3]) : 0.0);
+				Vec3 eye = s.eye();
+				var hit = s.level().clip(new net.minecraft.world.level.ClipContext(s.world(eye), s.world(at), net.minecraft.world.level.ClipContext.Block.VISUAL,
+						net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()));
+				return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? "free, " + Math.round(at.distanceTo(eye)) + " away"
+						: "hidden, " + Math.round(s.local(hit.getLocation()).distanceTo(at) * 10.0) / 10.0 + " short of it at " + s.local(hit.getLocation());
+			}));
+		}
 	}
 
 	private void skip() {

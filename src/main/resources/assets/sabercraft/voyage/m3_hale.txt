@@ -1,0 +1,134 @@
+# Mission 3: a man on a bridge. (Phase 34)
+
+$m3.bridge.1 = Mir ist die Brücke ausgegangen. | I seem to have run out of bridge.
+
+== m3.hale
+~: Er dreht sich nicht um. Er legt beide Hände neben sich auf den Beton, dahin, wo man sie sieht. | He doesn't turn round. He puts both hands on the concrete beside him, where they can be seen.
+hale: Ich hatte mir das anders überlegt. Mit mehr Haltung. | I'd planned this differently. With more poise.
+* Hale. | Hale. -> name
+* Steh auf. | Get up. -> up
+* (Das Schwert ziehen.) | (Draw your blade.) <<set m3.hale.drawn; sound saber.ignite; do m3.draw>>
+~: Das Summen ist laut hier draußen. Er hört ihm eine Weile zu. | The hum is loud out here. He listens to it for a while.
+hale: So klingt das also. Ich habe elf Berichte darüber geschrieben. | So that's what it sounds like. I've written eleven reports about it.
+-> who
+@name
+hale: Nur Corvan. Den Lieutenant haben sie mir mit der Jacke abgenommen. | Just Corvan. They took the Lieutenant along with the jacket.
+-> who
+@up
+hale: Gleich. Meine Knie sind älter als mein Rang. Und den habe ich nicht mehr. | In a minute. My knees are older than my rank. And I don't have that any more.
+@who
+kestrel^: Ist er das? | Is that him?
+* Das ist er. | That's him.
+kestrel^: Ist er bewaffnet? | Is he armed?
+~: Er schiebt seinen Blaster mit zwei Fingern über die Kante. Es dauert lange, bis man etwas hört. | With two fingers he pushes his blaster over the edge. It takes a long time before you hear anything.
+* Nicht mehr. | Not any more.
+kestrel^: Dann sag ich das jetzt einmal, und danach tu ich so, als hätte ich es nie gesagt. Da ist eine Kante, {player}. | Then I'll say this once, and afterwards I'll pretend I never did. There's an edge right there, {player}.
+~: Es ist sehr still. Man hört jedes Wort aus deinem Komlink. | It's very quiet. You can hear every word from your comlink.
+hale: Sie hat recht. Es wäre das Vernünftigste. | She's right. It would be the sensible thing.
+[ch1.trust.hale] hale: Du hast mir vertraut, und ich habe dich in Zelle zwei geschickt. Ich habe danach gut geschlafen. Das solltest du wissen, bevor du mir zuhörst. | You trusted me, and I sent you to cell two. I slept well afterwards. You should know that before you listen to me.
+[!ch1.trust.hale] hale: Du hast mir damals nicht getraut. „Unkooperativ“, habe ich in meinen Bericht geschrieben. Es war als Kompliment gemeint. | You didn't trust me back then. "Uncooperative", I wrote in my report. I meant it as a compliment.
+* Du hast uns den ganzen Tag beobachtet. Warum? | You've been watching us all day. Why?
+* Rede. | Talk.
+* (Warten.) | (Wait.)
+hale: Ich wollte sehen, ob du dasselbe findest wie ich. Die Sitze. Die Liste. | I wanted to see whether you'd find what I found. The seats. The list.
+hale: Als sie dir die Namen vorgelesen hat, konnte ich es an deinem Rücken sehen. | When she read you the names, I could tell from your back.
+* Welche Zeile ist deine? | Which line is yours? -> line
+* Du stehst nicht auf der Liste. | You're not on the list.
+hale: Nein. | No.
+@line
+~: Er räuspert sich, wie vor einer Meldung. | He clears his throat, as if he were about to report.
+hale: Die letzte. Nachgetragen. Den Nachnamen habe ich selbst geschwärzt, solange ich noch durfte. | The last one. Added later. I blacked out the surname myself, while I was still allowed to.
+~: Der Wind geht durch die Brücke. Irgendwo unter euch klappert ein loses Blech. <<do m3.music>> | The wind goes through the bridge. Somewhere below you a loose plate is rattling.
+hale: Elin ist sechs. Sie zählt. Stufen, Vögel, Leute in der Bahn. Andere Kinder singen vor sich hin. Sie zählt. | Elin's six. She counts. Steps, birds, people on the train. Other children sing to themselves. She counts.
+* Deine Tochter. | Your daughter.
+* (Nichts sagen.) | (Say nothing.)
+hale: Vor einem Jahr war eine Frau bei uns in der Küche. Von einer Abteilung, die ich nicht kannte. Sehr freundlich. Sie hat Elin eine einzige Frage gestellt: ob sie manchmal etwas hört. | A year ago there was a woman in our kitchen. From a department I'd never heard of. Very kind. She asked Elin a single question: whether she sometimes hears things.
+hale: Und Elin hat gesagt: „Vier Töne.“ | And Elin said, "Four notes."
+* Und dann stand sie auf der Liste. | And then she was on the list.
+* Und du? | And you?
+hale: Ich habe verhandelt. Das kann ich. Zelle zwei, eure Funkcodes, den Namen eurer Spionin. Dafür streichen sie eine Zeile. | I negotiated. I'm good at that. Cell two, your comm codes, the name of your spy. In return they'd strike out one line.
+hale: Ich habe geliefert. Ich bin ein zuverlässiger Mensch. | I delivered. I'm a reliable man.
+kestrel^: Elf Stunden. | Eleven hours.
+~: Er hebt zum ersten Mal den Kopf. | He raises his head for the first time.
+kestrel^: So lange haben sie mich befragt, nachdem du „Bleib, wo du bist“ gesagt hast. Nur damit die Zahl auch mal jemand hört. | That's how long they questioned me, after you said "Stay where you are". Just so somebody gets to hear the number.
+hale: Ich weiß. Ich habe vor der Tür gestanden. | I know. I was standing outside the door.
+~: Danach sagt lange keiner etwas, auch das Komlink nicht. | Then nobody says anything for a long time, not even the comlink.
+* Und die Zeile? | And the line?
+* Haben sie sie gestrichen? | Did they strike it out?
+hale: Dafür war sie nie vorgesehen. Am Dienstag haben sie Elin aus der Schule geholt. Ich war in einem anderen Gebäude. Ich hatte einen Termin. | They were never going to. On Tuesday they fetched Elin from school. I was in another building. I had an appointment.
+hale: In der Mitteilung stand: „Wir danken für die Zusammenarbeit.“ | The notice said, "Thank you for your cooperation."
+~: Er lacht nicht. Es wäre auch kein gutes Lachen geworden. | He doesn't laugh. It wouldn't have been a good laugh, either.
+* Wo ist sie? | Where is she?
+* Warum gerade ich? | Why me? -> me
+hale: In der Zollfeste. Unter dem Hof, hinter einer runden Tür, mit Fenster aufs Meer. Sie wird es komisch finden, dass keins da ist. | In the Customs Fort. Below the yard, behind a round door, with a window facing the sea. She'll think it's funny that there isn't one.
+-> badge
+@me
+hale: Du bist auf einem Sternzerstörer in den Arrestblock gegangen, obwohl es eine Falle war. Und du bist wieder herausgekommen. Beides kann ich nicht. | You walked into the cell block of a Star Destroyer even though it was a trap. And you got out again. I can't do either.
+hale: Sie ist in der Zollfeste. Unter dem Hof, hinter einer runden Tür. | She's in the Customs Fort. Below the yard, behind a round door.
+@badge
+hale: Wenn der Transport kommt, bringen sie sie auf die Station. Von dort holt keiner jemanden zurück. | When the transport comes, they'll take her up to the station. Nobody gets anybody back from there.
+hale: Ich habe eine Dienstmarke, die noch ein paar Tage gilt. Ich habe den Grundriss. Was ich nicht habe, ist jemand, dem ich zutraue, wieder herauszukommen. | I've got a badge that's good for another few days. I've got the floor plan. What I don't have is somebody I'd trust to get back out.
+* Warum sollte ich dir glauben? | Why should I believe you?
+* Und wenn es wieder Zelle zwei ist? | And if it's cell two all over again? -> two
+hale: Solltest du nicht. Ich würde dir davon abraten. | You shouldn't. I'd advise against it.
+-> stone
+@two
+hale: Dann steht diesmal ein zweites Bett darin. | Then this time there'll be a second bed in it.
+@stone
+~: Er greift in die Jacke, sehr langsam, und legt etwas zwischen euch auf den Beton. Einen Kieselstein. Jemand hat eine Neun daraufgemalt. | He reaches into his jacket, very slowly, and puts something on the concrete between you. A pebble. Somebody's painted a nine on it.
+hale: Sie hat vierzehn davon, für jede Treppenstufe einen. Die neunte Stufe ist kaputt. Den Stein bekommt sie zurück, wenn ich die Stufe repariert habe. | She's got fourteen of them, one for each step of our stairs. The ninth step's broken. She gets the stone back when I've fixed it.
+* (Den Stein ansehen.) | (Look at the pebble.)
+* (Den Stein in seine Richtung schieben.) | (Push the pebble back towards him.) <<set m3.stone>>
+~: Eine Neun, in Blau. Der Bauch ist etwas zu groß geraten. | A nine, in blue. The belly has come out a bit too big.
+hale: Du musst nicht nett sein. Ich brauche nur ein Ja oder ein Nein. | You don't have to be nice. All I need is a yes or a no.
+* Ich hole sie da raus. Und dann will ich dich nie wieder sehen. | I'll get her out of there. And then I never want to see you again. -> cold
+* Wir holen sie. Erzähl mir von der Treppe. | We'll get her. Tell me about the stairs. -> heard
+* Für sie. Nicht für dich. | For her. Not for you. -> cold
+@heard
+~: Er sieht dich an. Es ist nicht das Lächeln von damals. Es ist überhaupt kein Lächeln. <<set c2.hale.heard>> | He looks at you. It isn't the smile from back then. It isn't a smile at all.
+hale: Eine schlechte Treppe. Sie knarrt. Man hört jeden, der nach Hause kommt. | It's a bad staircase. It creaks. You can hear everybody who comes home.
+-> end
+@cold
+hale: Das ist mehr, als ich angeboten hätte. <<set c2.hale.cold>> | That's more than I would have offered.
+@end
+kestrel^: Ich komme mit. | I'm coming, too.
+* Kestrel … | Kestrel ...
+* Für Elin? | For Elin?
+kestrel^: Einer muss dabei sein, der ihm nicht zuhört. | Somebody has to be there who isn't listening to him.
+~: Hale nimmt den Stein und steckt ihn wieder ein, auf die Seite, auf der das Herz ist. Man sieht, dass er das nicht für dich macht. <<set m3.hale.done>> | Hale takes the pebble and puts it away again, on the side where the heart is. You can see he isn't doing it for you.
+
+# --- Afterwards, on the edge ---
+
+== m3.legs.heard
+~: Ihr sitzt nebeneinander. Vier Beine über sehr viel Luft. | You sit side by side. Four legs over a great deal of air.
+hale: Elin würde fragen, wie tief das ist. | Elin would ask how deep it is.
+* Sehr. | Very.
+* Wirf was runter und zähl mit. | Drop something and count.
+~: Er sucht ein Stück Beton. Nicht den Kieselstein. Dann lässt er es los. | He looks for a piece of concrete. Not the pebble. Then he lets go.
+hale: Eins. Zwei. Drei. Vier. Fünf. | One. Two. Three. Four. Five.
+~: Ganz unten macht etwas „tock“. <<sound voyage.salt_crunch>> | Far below, something goes "tock".
+hale: Sie hätte sechs gesagt. Sie zählt schneller, wenn sie sich freut. | She'd have said six. She counts faster when she's happy.
+kestrel^: {player}? Er ist noch da, oder? | {player}? He's still there, isn't he?
+* Ja. | Yes.
+kestrel^: Dann stell mich leiser. | Then turn me down.
+~: Du hältst das Komlink ans Ohr. | You hold the comlink to your ear.
+kestrel^: Es waren neun Stunden. Nicht elf. Ich wollte, dass es zweistellig ist. | It was nine hours. Not eleven. I wanted it to have two digits.
+* Neun reichen auch. | Nine's enough.
+* Ich sag's ihm nicht. | I won't tell him.
+kestrel^: Er weiß es. Er stand davor. Er hat nichts gesagt. | He knows. He was outside. He didn't say a word.
+kestrel^: Das ärgert mich am meisten. Komm nach Hause. <<set m3.legs>> | That's what annoys me most. Come home.
+
+== m3.legs.cold
+~: Hale ist schon gegangen, zu Fuß, die Gleise entlang. Er hat nicht gefragt, ob ihn jemand mitnimmt. | Hale has already left, on foot, along the tracks. He didn't ask anybody for a lift.
+~: Du sitzt da, wo er gesessen hat. Der Beton ist noch warm. | You sit where he was sitting. The concrete's still warm.
+kestrel^: {player}? Ist er weg? | {player}? Has he gone?
+* Ja. | Yes.
+* Er kommt wieder. Zur Feste. | He'll be back. At the fort.
+kestrel^: Es waren neun Stunden. Nicht elf. | It was nine hours. Not eleven.
+* Was? | What?
+* (Warten.) | (Wait.)
+kestrel^: Ich wollte, dass es zweistellig ist. Er stand vor der Tür. Er weiß, dass es neun waren. Und er hat nichts gesagt. | I wanted it to have two digits. He was outside the door. He knows it was nine. And he didn't say a word.
+~: Der Schatten der Brücke liegt schon auf der anderen Seite. | The shadow of the bridge has already reached the other side.
+* Das macht es nicht besser. | That doesn't make it any better.
+* Vielleicht ein bisschen. | Maybe a little.
+kestrel^: Nein. Komm nach Hause. <<set m3.legs>> | No. Come home.

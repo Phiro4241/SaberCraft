@@ -215,7 +215,7 @@ public final class Chase {
 				c.v = new Vec3(c.v.x * 0.55, Math.abs(c.v.y) > 0.12 ? Math.abs(c.v.y) * 0.4 : 0.0, c.v.z * 0.55);
 
 				if (c.age < 40) {
-					s.effect("dust", s.world(a.pos()), 0.7);
+					s.effect("dust", a.pos(), 0.7);
 				}
 			}
 
@@ -224,8 +224,8 @@ public final class Chase {
 			double near = a.pos().add(0.0, 0.5, 0.0).distanceTo(player.add(0.0, 0.6, 0.0));
 
 			if (near < 1.75) {
-				s.effect("debris", s.world(a.pos().add(0.0, 0.5, 0.0)), 1.2);
-				s.effect("sparks", s.world(a.pos().add(0.0, 0.7, 0.0)), 1.0);
+				s.effect("debris", a.pos().add(0.0, 0.5, 0.0), 1.2);
+				s.effect("sparks", a.pos().add(0.0, 0.7, 0.0), 1.0);
 				s.sound("voyage.speeder_crash", a.pos(), 0.9F, 1.1F);
 				s.shake(1.1, 12);
 				Vehicles.push(s, new Vec3((s.random.nextDouble() - 0.5) * 0.3, 0.12, (s.random.nextDouble() - 0.5) * 0.3), 0.48);
@@ -267,19 +267,18 @@ public final class Chase {
 			}
 
 			g.burst++;
-			Vec3 world = s.world(g.at);
 
 			if (g.burst < 16) {
 				if (g.burst % 5 == 1) {
-					s.effect("steam", world, 0.7);
+					s.effect("steam", g.at, 0.7);
 				}
 			} else if (g.burst == 16) {
 				s.sound("voyage.geyser", g.at, 1.6F, 1.0F);
-				s.effect("saltburst", world, 2.4);
+				s.effect("saltburst", g.at, 2.4);
 				s.shake(0.4, 10);
 			} else if (g.burst < 42) {
 				if (g.burst % 3 == 0) {
-					s.effect("spray", world.add(0.0, 0.4, 0.0), 2.6);
+					s.effect("spray", g.at.add(0.0, 0.4, 0.0), 2.6);
 				}
 
 				if (near < 2.6 && player.y - g.at.y < 6.0) {

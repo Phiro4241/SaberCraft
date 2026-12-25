@@ -92,7 +92,21 @@ public final class Seat {
 
 	/** How the player is drawn: pitch, roll, yaw of what they sit in; null: as always. */
 	public static float @Nullable [] posture(Object entity, float partial) {
-		return now == null || entity != Minecraft.getInstance().player ? null : now.posture(partial);
+		if (entity != Minecraft.getInstance().player) {
+			return null;
+		}
+
+		if (now == null) {
+			// On an edge, a bench, the ground: the story says so.
+			return sits() ? new float[] {0.0F, 0.0F, Minecraft.getInstance().player.getViewYRot(partial), 2.0F, 0.0F} : null;
+		}
+
+		return now.posture(partial);
+	}
+
+	/** Whether the player sits down where they are (flag {@code tmp.sits}): drawn so, and with the eyes lower. */
+	public static boolean sits() {
+		return com.phiro.sabercraft.client.voyage.VoyageClient.has("tmp.sits");
 	}
 
 	/** The eye of the camera from a point backwards, no further than the next wall. */

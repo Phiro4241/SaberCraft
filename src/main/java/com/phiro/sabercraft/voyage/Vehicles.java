@@ -46,6 +46,8 @@ public final class Vehicles implements Feature {
 		@Nullable Race race;
 		@Nullable Chase chase;
 		boolean parked;
+		/** Who sits behind the player. */
+		@Nullable String with;
 	}
 
 	private static Riding of(VoyageSession s) {
@@ -101,6 +103,21 @@ public final class Vehicles implements Feature {
 	/** The boat where the player is. */
 	public static void boat(VoyageSession s) {
 		mount(s, true, false, s.pos(), s.player().getYRot());
+	}
+
+	/** Someone sits behind the player on the speeder (null: nobody any more). A stage says it anew when it begins. */
+	public static void with(VoyageSession s, @Nullable String actor) {
+		Riding r = of(s);
+
+		if (r.with != null && !r.with.equals(actor)) {
+			s.unset("tmp.pillion." + r.with);
+		}
+
+		r.with = actor;
+
+		if (actor != null) {
+			s.set("tmp.pillion." + actor);
+		}
 	}
 
 	/** Whether the speeder hangs over the fog as over ground (else it dives into it). */
@@ -380,6 +397,15 @@ public final class Vehicles implements Feature {
 			r.chase = null;
 			chase.stop(s);
 			chase.tell(s);
+		}
+
+		Actor behind = r.with == null ? null : s.actor(r.with);
+
+		if (behind != null && r.on) {
+			// (Their place is only a rough one here: the player's client knows it exactly.)
+			behind.stop();
+			behind.at(new Where(s.place(), s.pos(), s.player().getYRot()));
+			behind.pose = Actor.Pose.RIDE;
 		}
 
 		if (!r.on) {
