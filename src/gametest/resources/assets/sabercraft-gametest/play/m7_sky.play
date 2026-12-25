@@ -1,10 +1,14 @@
-# The sortie, flown by the test pilot.
-enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard
-normal
+# The sortie, flown by the test pilot: the last two parts with pictures, then all of it on three difficulties.
+quick window
+enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard,flight.m7.sky=2
 lang de
 fly auto on
-wait 100; shot m7s_1; wait 160; shot m7s_2; wait 160; shot m7s_3; wait 200; shot m7s_4; wait 300; shot m7s_5; wait 300; shot m7s_6; wait 300; shot m7s_7; wait 300; shot m7s_8; fly where
-wait 400; shot m7s_9; wait 300; shot m7s_10; wait 300; shot m7s_11; wait 300; shot m7s_12; wait 300; shot m7s_13; fly where
-until at:m7.tall 400
+wait 60; shot m7s_w1; wait 500; shot m7s_w2; wait 250; shot m7s_w3; wait 200; shot m7s_w4; wait 200; shot m7s_w5; fly where; wait 200; shot m7s_w6; fly where
+enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard,flight.m7.sky=3
+fly auto on
+wait 170; shot m7s_r1; wait 170; shot m7s_r2; wait 170; shot m7s_r3; wait 170; shot m7s_r4; wait 170; shot m7s_r5; wait 170; shot m7s_r6; wait 170; shot m7s_r7; fly where
+wait 170; shot m7s_r8; wait 170; shot m7s_r9; wait 170; shot m7s_r10; wait 170; shot m7s_r11; wait 170; shot m7s_r12; wait 170; shot m7s_r13; wait 170; shot m7s_r14; fly where
+until at:m7.tall 300
+wait 20; shot m7s_tall
 fly auto off
-wait 10; shot m7s_14
+quick off
