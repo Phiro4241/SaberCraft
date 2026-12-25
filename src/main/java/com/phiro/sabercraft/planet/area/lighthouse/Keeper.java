@@ -419,7 +419,7 @@ final class Keeper {
 			c.prop("light_lens_glow", MX, LAMP, MZ, 90, 0);
 
 			for (int i = 0; i < 5; i++) {
-				double x = MX - 1.2 - i * 8.0;
+				double x = MX - 4.6 - i * 8.0;
 				c.prop("light_beam_wide", x, LAMP + 1.53, MZ, 90, i);
 			}
 
@@ -451,7 +451,7 @@ final class Keeper {
 		c.mark("light.mirror.1", MX - 2.35, LAMP, MZ + 2.35, 45);
 		c.mark("light.mirror.2", MX - 2.35, LAMP, MZ - 2.35, 135);
 		c.mark("light.mirror.3", MX + 2.35, LAMP, MZ - 2.35, -135);
-		c.mark("light.gallery", 464.8, LAMP, 226.5, 90);
+		c.mark("light.gallery", 465.5, LAMP, 229.5, 78);
 		c.mark("light.gallery.north", 472.5, LAMP, 219.6, 180);
 		c.mark("light.behind", MX + 8.4, BEHIND, MZ + 0.1, -90);
 		c.mark("light.boat", 459.6, GROUND, 227.6, 90);

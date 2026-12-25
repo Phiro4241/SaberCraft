@@ -293,7 +293,8 @@ final class Tower {
 						c.set(x, LAMP - 1, z, r < 2.3 ? OsmaraBlocks.GRATING.state() : OsmaraBlocks.DECK_PLATE.state());
 					}
 				} else if (r <= 6.4) {
-					boolean rib = Math.abs((a + 11.25) % 22.5 - 11.25) < 4.2;
+					// (No rib in the west: there the light goes out, through one wide window.)
+					boolean rib = Math.abs((a + 11.25) % 22.5 - 11.25) < 4.2 && Math.abs(a - 180.0) > 10.0;
 					c.set(x, LAMP, z, STONE.at(x, LAMP, z));
 
 					for (int y = LAMP + 1; y <= LAMP + 5; y++) {

@@ -221,36 +221,43 @@ final class LighthouseModels {
 
 	/**
 	 * A piece of the great beam along +z, 8 long; the variant is its place in the row (0 to 4). Three round
-	 * shells of thin light in each other: soft from the side, and from inside a glow all round without edges.
+	 * shells of thin light in each other, each running out to a point farther from the lamp. The game leaves
+	 * out whatever is thinner than a tenth, so the beam can only fade by its shape, not by paler light.
 	 */
 	private static void wideBeam(Kit k) {
-		int sides = 16;
-		double r0 = 0.55 + k.v * 0.45;
-		double r1 = r0 + 0.45;
+		int sides = 14;
+		int rings = 4;
 		k.at(0, 0.5, 0);
-		k.holo(OldquayTiles.BEAM, WARM, k.v == 0 ? 20 : 36 - k.v * 4).both(true);
+		k.holo(CommonTiles.GLOW_SPOT, WARM, 34).both(true);
 
 		for (int shell = 0; shell < 3; shell++) {
-			double f = 1.0 - shell * 0.3;
+			for (int j = 0; j < rings; j++) {
+				double z0 = 8.0 * j / rings;
+				double z1 = 8.0 * (j + 1) / rings;
+				double r0 = beamRadius(shell, k.v * 8 + z0);
+				double r1 = beamRadius(shell, k.v * 8 + z1);
 
-			for (int i = 0; i < sides; i++) {
-				double a = Math.PI * 2 * i / sides;
-				double b = Math.PI * 2 * (i + 1) / sides;
-				double ax = Math.cos(a) * f;
-				double ay = Math.sin(a) * f;
-				double bx = Math.cos(b) * f;
-				double by = Math.sin(b) * f;
-				k.quad(Kit.p(ax * r1, ay * r1, 8), Kit.p(ax * r0, ay * r0, 0), Kit.p(bx * r0, by * r0, 0), Kit.p(bx * r1, by * r1, 8), 0.44, 0, 0.56, 1);
+				if (r0 <= 0.0) {
+					continue;
+				}
+
+				for (int i = 0; i < sides; i++) {
+					double a = Math.PI * 2 * i / sides;
+					double b = Math.PI * 2 * (i + 1) / sides;
+					k.quad(Kit.p(Math.cos(a) * r1, Math.sin(a) * r1, z1), Kit.p(Math.cos(a) * r0, Math.sin(a) * r0, z0),
+							Kit.p(Math.cos(b) * r0, Math.sin(b) * r0, z0), Kit.p(Math.cos(b) * r1, Math.sin(b) * r1, z1), 0.48, 0.48, 0.52, 0.52);
+				}
 			}
 		}
 
-		if (k.v == 4) {
-			// The far end is closed by a glow, else one looks through a dark hole from the gallery.
-			k.holo(CommonTiles.GLOW_SPOT, WARM, 110);
-			k.quad(Kit.p(-r1, r1, 7.9), Kit.p(-r1, -r1, 7.9), Kit.p(r1, -r1, 7.9), Kit.p(r1, r1, 7.9), 0, 0, 1, 1);
-		}
-
 		k.both(false).lit().end();
+	}
+
+	/** How wide a shell of the great beam is at a distance from its beginning; 0: it has run out. */
+	private static double beamRadius(int shell, double z) {
+		double end = 40.0 - shell * 7.0;
+		double run = Math.clamp((end - z) / 22.0, 0.0, 1.0);
+		return (0.6 + z * 0.055) * (1.0 - shell * 0.3) * Math.sqrt(run);
 	}
 
 	/** The round stone in the floor on which the light falls, 2.8 wide, with a sill one feels with the foot. */
