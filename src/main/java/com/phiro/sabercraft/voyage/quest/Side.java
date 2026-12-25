@@ -85,6 +85,26 @@ public final class Side {
 		}
 	}
 
+	/** There on foot, but round the player if they stand in the way. */
+	public static void past(VoyageSession s, Actor actor, Where to, double speed, @Nullable Runnable then) {
+		Vec3 from = actor.pos();
+		Vec3 way = new Vec3(to.at().x - from.x, 0.0, to.at().z - from.z);
+		Vec3 me = new Vec3(s.pos().x - from.x, 0.0, s.pos().z - from.z);
+		double far = way.length();
+		double along = far < 0.5 ? -1.0 : me.dot(way) / far;
+		double beside = far < 0.5 ? 9.0 : (me.x * way.z - me.z * way.x) / far;
+
+		if (along < 0.0 || along > far || Math.abs(beside) > 1.3) {
+			s.walk(actor, to, speed, then);
+			return;
+		}
+
+		// (On the side of them where there is more room already.)
+		double off = beside > 0.0 ? beside - 1.7 : beside + 1.7;
+		Where round = ground(s, from.x + way.x / far * along + way.z / far * off, from.y, from.z + way.z / far * along - way.x / far * off, to.yaw());
+		s.walk(actor, round, speed, () -> s.walk(actor, to, speed, then));
+	}
+
 	/** One's own thoughts about something, one after the other, never over those before; how many ticks until the last is read. */
 	public static int think(VoyageSession s, String... keys) {
 		Thoughts thoughts = s.data(Thoughts.class, Thoughts::new);

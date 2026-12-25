@@ -171,7 +171,7 @@ public final class Grave {
 			s.after(16, () -> s.talk("s2.bo", () -> {
 				s.set("s2.bo");
 				there.hold("");
-				s.walk(there, facing(by(s, 1.9, 1.0, 0.0F), STONE), 1.0, () -> {
+				Side.past(s, there, facing(by(s, 1.9, 1.0, 0.0F), STONE), 1.0, () -> {
 					there.pose(Actor.Pose.KNEEL);
 					there.act("pray");
 				});

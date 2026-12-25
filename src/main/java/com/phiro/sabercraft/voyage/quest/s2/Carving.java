@@ -48,17 +48,16 @@ public final class Carving {
 
 	private static void begins(VoyageSession s) {
 		Kit.hands(s, false);
-		Actor oda = s.cast("oda", ODA);
-		oda.act("crossed");
-		oda.talk = "";
-
-		if (!s.near(BEFORE.at(), 7.0)) {
-			// (From wherever the two have spoken: over to the wall.)
-			s.fade(10, 8, 12, "");
-			s.after(11, () -> s.tp(BEFORE));
-		}
-
-		s.after(24, () -> first(s, 1));
+		// (From wherever the two have spoken: over to the wall.)
+		s.fade(10, 8, 12, "");
+		s.after(11, () -> {
+			s.tp(BEFORE);
+			Actor oda = s.cast("oda", ODA);
+			oda.act("crossed");
+			oda.talk = "";
+			oda.talks = false;
+		});
+		s.after(34, () -> first(s, 1));
 	}
 
 	private static void cut(VoyageSession s, String name, int strokes, double from, double to, int ticks) {
