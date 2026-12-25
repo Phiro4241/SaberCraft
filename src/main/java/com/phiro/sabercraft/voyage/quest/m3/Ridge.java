@@ -21,7 +21,7 @@ public final class Ridge {
 	private Ridge() {
 	}
 
-	static Vec3 eyes() {
+	public static Vec3 eyes() {
 		return Where.of("wreck.ridge").at().add(0.0, 0.9, 0.0);
 	}
 

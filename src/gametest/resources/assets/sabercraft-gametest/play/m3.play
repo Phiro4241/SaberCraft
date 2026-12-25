@@ -24,7 +24,7 @@ until at:m3.log 60
 heard 20; shot m3_log; through 1 1 1 1
 until at:m3.glint 10
 quit; wait 40; again; expect at:m3.glint
-tp travel.wreck; look wreck.ridge; wait 100; look wreck.ridge; shot m3_ridge
+at 374 ~52 590 60 -10; look wreck.ridge; wait 100; look wreck.ridge; shot m3_ridge
 until tmp.gone 20
 wait 10; skip
 until at:m3.chase 20

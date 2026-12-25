@@ -179,7 +179,8 @@ public final class Mission3 {
 				.held()
 				.hour(15.5, true).weather(0.0F)
 				.music("none")
-				.goal(s -> null)
+				// (Whoever does not find it with the words alone is shown where after a while.)
+				.goal(s -> s.age() > 560 ? Ridge.eyes() : null)
 				.enter(s -> {
 					Traces.roof(s);
 					Ridge.lies(s);
@@ -192,7 +193,7 @@ public final class Mission3 {
 					}
 
 					// (Whoever comes too near is seen as well.)
-					if (!s.has("tmp.gone") && (s.has("tmp.caught") || s.near("wreck.ridge", 26.0) || s.age() > 2400)) {
+					if (!s.has("tmp.gone") && (s.has("tmp.caught") || s.near("wreck.ridge", 26.0) || s.age() > 1900)) {
 						s.set("tmp.gone");
 						s.film("m3.glint", VoyageSession::next);
 					}

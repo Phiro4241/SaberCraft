@@ -10,7 +10,7 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: the fort through the field glass: what there is to see, and what somebody who knows it says to it. */
 public final class Watch {
 	/** Where one lies with the glass. */
-	public static final Where PLACE = Where.map(371.6, 135.0, 85.5, -42.0F);
+	public static final Where PLACE = Where.map(372.6, 135.0, 85.5, -42.0F);
 	private static final List<String> WAYS = List.of("crane", "gate", "cliff");
 	private static final double FAR = 130.0;
 	/** Over the hall where they eat. */

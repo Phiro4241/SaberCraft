@@ -29,17 +29,17 @@ public final class Films4 {
 				.shot(95, Point.at(371.0, 108.0, 114.5), Point.at(380.8, 109.4, 112.8), Point.at(372.2, 107.9, 114.2), Point.at(380.8, 109.4, 112.8))
 				.shot(110, Point.by("hale", 1.5, 1.9, -3.2), Point.by("hale", -3.0, -2.2, 8.0), Point.by("hale", 1.1, 1.75, -2.6), Point.by("hale", -3.0, -2.4, 8.0))
 				.say(34, "hale", "m4.arrive.1")
-				.shot(170, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))
+				.shot(188, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))
 				.fov(0.8)
 				.say(20, "hale", "m4.arrive.2")
 				.at(92, s -> hale(s).act("think"))
 				.say(98, "hale", "m4.arrive.3")
-				.shot(120, Point.at(375.6, 136.3, 81.8), Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5), Point.at(375.2, 136.3, 82.2),
+				.shot(192, Point.at(375.6, 136.3, 81.8), Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5), Point.at(375.2, 136.3, 82.2),
 						Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5))
 				.say(16, "hale", "m4.arrive.4")
 				.at(20, s -> hale(s).act("lookout").hold("binoculars"))
 				.fadeOut(10)
-				.radio(84, "kestrel", "m4.arrive.5");
+				.radio(102, "kestrel", "m4.arrive.5");
 	}
 
 	private static Actor hale(VoyageSession s) {
@@ -70,7 +70,7 @@ public final class Films4 {
 				.free()
 				.fov(0.8)
 				.say(10, "elin", "m4.room.2")
-				.shot(110, Point.at(431.9, 100.4, 114.6), Point.at(430.9, 99.9, 111.4), Point.at(431.3, 100.35, 114.8), Point.at(429.3, 99.95, 112.4))
+				.shot(118, Point.at(431.9, 100.4, 114.6), Point.at(430.9, 99.9, 111.4), Point.at(431.3, 100.35, 114.8), Point.at(429.3, 99.95, 112.4))
 				.at(6, s -> {
 					Actor girl = s.actor("elin");
 
@@ -219,7 +219,7 @@ public final class Films4 {
 				.fov(0.75)
 				.music("music.voyage_elin")
 				.say(16, "elin", "m4.saved.6")
-				.say(70, "hale", "m4.saved.7")
+				.say(78, "hale", "m4.saved.7")
 				.at(104, s -> {
 					Actor girl = s.actor("elin");
 
@@ -245,10 +245,10 @@ public final class Films4 {
 				.shot(130, Point.from("falcon:bunk", 1.2, 1.5, 2.0), Point.near("elin", 0.0, 0.3, 0.0), Point.from("falcon:bunk", 1.0, 1.3, 1.7), Point.near("elin", 0.0, 0.3, 0.0))
 				.without()
 				.fadeIn(26)
-				.shot(110, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))
+				.shot(130, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))
 				.fov(0.8)
 				.say(20, "kestrel", "m4.sleep.1")
-				.say(70, "me", "m4.sleep.2")
+				.say(84, "me", "m4.sleep.2")
 				.fadeOut(10);
 	}
 }

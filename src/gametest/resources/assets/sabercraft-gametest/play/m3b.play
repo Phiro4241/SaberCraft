@@ -10,7 +10,7 @@ until at:m3.tamsin 20
 heard 10; shot m3b_tamsin
 # leaves in the middle of what she says
 next; quit; wait 40; again; expect at:m3.tamsin
-heard 20; through 1 3 1 1 1 1 1 2 1
+heard 20; through 1 3 1 1 2 1 1
 until at:m3.search 10
 at 443 ~52 586 0 0; look at 443.1 56.4 579.6; wait 40; expect wreck.scorch
 tp wreck.luggage; wait 5; look at 368.3 60 565.7; use m3.log; wait 10; expect wreck.log
@@ -30,7 +30,7 @@ ride follow 150
 until at:m3.bridge 60
 wait 10; skip
 until at:m3.hale 20
-by hale 3 1; talk hale; through 3 1 1 3 2 1 1 1 1 1 1 2 2 1 1
+by hale 3 1; talk hale; through 3 1 1 3 2 1 1 1 1 1 2 3 2 1 1
 until at:m3.legs 10
 heard 20; through 1 1 1
 quit; wait 40; again; expect at:m3.legs

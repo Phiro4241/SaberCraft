@@ -238,6 +238,13 @@ public final class Film {
 
 	private Film say(int at, String speaker, String key, Script.Voice voice) {
 		int from = this.start() + at;
+
+		// (Never two over each other: the one before makes room.)
+		if (!this.lines.isEmpty() && this.lines.getLast().to > from && this.lines.getLast().from + 20 < from) {
+			Line last = this.lines.removeLast();
+			this.lines.add(new Line(last.from, from, last.speaker, last.key, last.voice));
+		}
+
 		this.lines.add(new Line(from, from + reading(key), speaker, key, voice));
 		return this;
 	}
