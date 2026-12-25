@@ -98,7 +98,7 @@ tilde: Es wird ein schöner Tag. Man sieht es am Nebel. Der hat es eilig. | It's
 ~: Darunter, kleiner: „Bitte.“ | Underneath, smaller: "Please."
 
 == m7.dax.town
-~: Er hängt mit dem Oberkörper in einer Klappe der „Geduld“. | The top half of him is inside a hatch of the "Patience".
+~: Er macht ein Tau los. Er macht es wieder fest. Es gehört zur „Geduld“. | He unties a rope. He ties it up again. It belongs to the "Patience".
 dax: Ich flieg die hier. Sefa sagt, der Name passt zu mir, und dann hat sie gelacht. Ich hab die Frau noch nie lachen hören. | I'm flying this one. Sefa says the name suits me, and then she laughed. I've never heard that woman laugh.
 * Pass auf dich auf. | Look after yourself.
 * Du fliegst also weg. | So you're flying off. -> away

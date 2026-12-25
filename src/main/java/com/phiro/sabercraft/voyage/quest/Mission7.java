@@ -69,7 +69,7 @@ public final class Mission7 {
 
 		town(quest.stage("town")
 				.at("falcon.outside")
-				.goal(s -> s.has("m7.sefa") ? Where.of("town.workshop.bench").at().add(0.0, 1.0, 0.0) : Where.of("town.quay").at().add(5.0, 1.0, 6.0))
+				.goal(s -> s.has("m7.sefa") ? Where.of("town.workshop.bench").at().add(0.0, 1.0, 0.0) : Harbour7.SEFA.at().add(0.0, 1.0, 0.0))
 				.hour(6.2)
 				.part("sefa", "m7.sefa")
 				.part("coil", "m7.coil")

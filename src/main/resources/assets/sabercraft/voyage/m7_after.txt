@@ -9,7 +9,7 @@ $m7.voice.6 = Lassen Sie die Kinder heute ruhig einmal im großen Bett schlafen.
 $m7.voice.7 = Und gehen Sie bitte früh zu Bett. | And please go to bed early.
 $m7.voice.title = Alle Kanäle | All channels
 
-$m7.back.1 = Da kommt sie! Da kommt sie, sie hat noch beide Flügel! | There she is! There she is, she's still got both wings!
+$m7.cheer = Da kommt sie! Da kommt sie, sie hat noch beide Flügel! | There she is! There she is, she's still got both wings!
 
 == m7.back
 ~: Juna sieht zuerst das Boot an. Dann dich. Dann wieder das Boot. | Juna looks at the boat first. Then at you. Then at the boat again.

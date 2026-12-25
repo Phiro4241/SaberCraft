@@ -1,5 +1,6 @@
 # The films of the morning, two pictures a shot.
 enter m7.order ch1.opt.prisoner,c2.hale.saved
+loose on
 lang de
 wait 6; shots m7_order 2
 until at:m7.hold 20

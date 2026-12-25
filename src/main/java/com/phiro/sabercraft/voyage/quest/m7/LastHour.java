@@ -37,7 +37,7 @@ public final class LastHour {
 		if (!s.has("m7.back")) {
 			Actor juna = s.cast("juna", Where.map(303.0, 104.0, 206.0, -90.0F));
 			s.after(30, () -> {
-				s.overhear("juna", "m7.back.1");
+				s.overhear("juna", "m7.cheer");
 				s.walk(juna, Where.map(310.9, 104.0, 206.6, -100.0F), 4.8, () -> s.talk("m7.back", "juna"));
 			});
 		} else {
@@ -47,18 +47,18 @@ public final class LastHour {
 
 	/** Those who are down at the quay by now. */
 	static void people(VoyageSession s) {
-		s.cast("sefa", Where.map(344.4, 86.0, 275.6, -40.0F)).pose(Actor.Pose.STAND).act("write").hold("book");
-		s.cast("dax", Where.map(337.2, 86.45, 257.0, -60.0F)).pose(Actor.Pose.SIT).act("drink").hold("mug");
-		thing(s, "m7.box", "prop:crate_small:1", Where.map(337.2, 86.0, 257.0, 20.0F));
+		s.cast("sefa", Where.map(346.8, 86.0, 268.6, -40.0F)).pose(Actor.Pose.STAND).act("write").hold("book");
+		s.cast("dax", Where.map(336.6, 86.45, 261.5, -40.0F)).pose(Actor.Pose.SIT).act("drink").hold("mug");
+		thing(s, "m7.box", "prop:crate_small:1", Where.map(336.6, 86.0, 261.5, 20.0F));
 		s.cast("mira", "town.bastion.seat").pose(Actor.Pose.SIT).act(s.has("c2.fleet.wait") ? "read" : "think").hold(s.has("c2.fleet.wait") ? "letter" : "");
 		s.cast("kestrel", Where.map(331.8, 86.0, 262.8, 150.0F)).pose(Actor.Pose.KNEEL).act("repair").hold("wrench");
-		s.cast("kesh", Where.map(339.2, 86.0, 272.8, -60.0F)).pose(Actor.Pose.STAND).act("lookout").hold("");
-		s.cast("elin", Where.map(347.6, 86.0, 257.6, -80.0F)).pose(Actor.Pose.STAND).act("").hold("");
-		s.cast("wenna", Where.map(329.6, 86.0, 271.0, -70.0F)).pose(Actor.Pose.STAND).act("listen").hold("cane");
-		s.cast("rorrak", Where.map(340.6, 86.0, 252.4, -90.0F)).pose(Actor.Pose.STAND).act("crossed").hold("");
+		s.cast("kesh", Where.map(348.6, 86.0, 261.0, -84.0F)).pose(Actor.Pose.STAND).act("lookout").hold("");
+		s.cast("elin", "town.quay.bench2.seat").pose(Actor.Pose.SIT).act("").hold("");
+		s.cast("wenna", Where.map(326.4, 86.0, 265.8, -70.0F)).pose(Actor.Pose.STAND).act("listen").hold("cane");
+		s.cast("rorrak", Where.map(330.0, 86.0, 263.4, -60.0F)).pose(Actor.Pose.STAND).act("crossed").hold("");
 
 		if (Morning.hale(s)) {
-			s.cast("hale", Where.map(346.0, 86.0, 256.2, -60.0F)).pose(Actor.Pose.STAND).act("").hold("");
+			s.cast("hale", Where.map(344.3, 86.0, 260.2, -70.0F)).pose(Actor.Pose.STAND).act("").hold("");
 		}
 
 		if (Morning.tamsin(s)) {

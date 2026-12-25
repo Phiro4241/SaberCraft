@@ -1,0 +1,29 @@
+# Aboard and in town: a morning, a side taken, three boats, a bench, a note, a coil; then to the cove.
+enter m7.wake ch1.opt.prisoner,c2.hale.saved,c2.codes
+lang de
+wait 90; shot m7a_wake
+tp falcon:hold 0 0 0; wait 20; shot m7a_table
+tp falcon:couch.0 1.6 0 0.4; wait 5; use m7.see.dax; wait 20; shot m7a_boot
+talk mira; talking 20; shot m7a_mira; through 1 1
+until at:m7.order 20
+wait 10; skip
+until at:m7.hold 20
+talking 20; wait 20; shot m7a_hold; through 1 1 1 2
+expect m7.side.mira
+until at:m7.town 20
+wait 60; shot m7a_out
+at 343.2 86 268.0 -110 5; wait 60; shot m7a_quay
+at 347.0 86 267.9 -110 5; talk sefa; talking 20; wait 20; shot m7a_sefa; through 1 1 1
+expect m7.sefa
+tp town.quay.bench.seat 1.6 0 1.4; look @m7.tilde; talk m7.tilde; talking 20; wait 20; shot m7a_tilde; through 3 1 1
+wait 60; shot m7a_goes
+expect m7.tilde.aboard; expect m7.hat
+at 347.4 86 261.4 -90 5; talk dax; talking 20; wait 20; shot m7a_dax; through 1 1
+expect m7.dax
+tp town.bastion.seat 0.6 0 2.2; look @mira; talk mira; talking 20; wait 20; shot m7a_paper; through 1 1 1
+expect m7.mira.ok
+tp town.workshop.bench 0 0 -0.6; wait 20; shot m7a_bench; use m7.note; talking 20; shot m7a_note; through; wait 20; use m7.pretty; wait 20; shot m7a_pretty; use m7.coil
+until at:m7.way 20
+wait 20; tp cove.path.foot 0 0 0
+until at:m7.cove 20
+wait 20; shot m7a_cove

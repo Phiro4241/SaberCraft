@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage.quest.m7;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
@@ -12,9 +13,13 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: three old boats at the quay that no water has come to for twenty-two years, and those who go aboard. */
 public final class Harbour7 {
 	/** Where they hang beside the quay (the middle of each, its feet), and the ends of their gangways. */
-	static final double[][] BOATS = {{358.0, 82.4, 283.0}, {358.0, 82.4, 247.0}, {376.0, 82.8, 264.0}};
+	static final double[][] BOATS = {{358.0, 82.4, 275.0}, {360.0, 82.4, 238.0}, {376.0, 82.8, 262.0}};
 	/** The one everybody goes aboard of. */
-	private static final Vec3 PLANK = new Vec3(351.4, 86.0, 275.0);
+	private static final Vec3 PLANK = new Vec3(352.0, 86.0, 265.5);
+	/** She stands where nobody gets past her. */
+	public static final Where SEFA = Where.map(348.8, 86.0, 267.3, 70.0F);
+	/** The way of the row, from the plank back along the quay. */
+	private static final double[][] ROW = {{349.7, 265.5}, {347.0, 265.6}, {346.7, 262.2}, {345.2, 261.5}, {328.0, 261.8}};
 	private static final Where TILDE = Where.of("town.quay.bench.seat");
 	private static final String[] FOLK = {"old:3", "woman:7", "child:4", "man:5", "old:1", "woman:2", "child:9", "man:11", "old:6", "woman:12"};
 
@@ -43,8 +48,8 @@ public final class Harbour7 {
 	public static void enter(VoyageSession s) {
 		boats(s);
 		thing(s, "m7.plank", "prop:gangway:0", new Where(Where.PLANET, PLANK.add(0.9, 0.0, 0.0), 90.0F));
-		s.cast("sefa", Where.map(346.6, 86.0, 270.8, 60.0F)).pose(Actor.Pose.STAND).act("write").hold("book");
-		s.cast("dax", Where.map(349.0, 86.0, 279.6, -90.0F)).pose(Actor.Pose.STAND).act("repair").hold("wrench");
+		s.cast("sefa", SEFA).pose(Actor.Pose.STAND).act("write").hold("book");
+		s.cast("dax", Where.map(349.3, 86.0, 261.9, -96.0F)).pose(Actor.Pose.STAND).act("mend").hold("rope");
 		s.cast("mira", "town.bastion.seat").pose(Actor.Pose.SIT).act("write").hold("letter");
 
 		if (!s.has("m7.tilde.aboard")) {
@@ -79,18 +84,39 @@ public final class Harbour7 {
 	private static void next(VoyageSession s, int number, boolean there) {
 		String key = "m7.folk." + number;
 		int look = Math.floorMod(number * 3 + s.add("tmp.folk", 1), FOLK.length);
-		double along = there ? number * 1.9 : 14.5;
+		double along = there ? number * 1.9 : 19.0;
 		Vec3 from = row(along);
-		Actor one = s.cast(key, FOLK[look], new Where(Where.PLANET, from, -90.0F));
+		Actor one = s.cast(key, FOLK[look], new Where(Where.PLANET, from, ahead(along)));
 		one.name = "";
 		one.attentive = false;
 		one.act("").hold(look % 3 == 0 ? "sack" : look % 3 == 1 ? "basket" : "");
 		one.remember("along", along);
 	}
 
-	/** The row: from the plank back along the quay. */
+	/** So far along the row, from the plank back. */
 	private static Vec3 row(double along) {
-		return along < 3.2 ? new Vec3(350.0 - along, 86.0, 275.0) : new Vec3(346.8 - (along - 3.2) * 0.35, 86.0, 275.0 + (along - 3.2) * 0.9);
+		double left = along;
+
+		for (int i = 0; i + 1 < ROW.length; i++) {
+			double dx = ROW[i + 1][0] - ROW[i][0];
+			double dz = ROW[i + 1][1] - ROW[i][1];
+			double length = Math.hypot(dx, dz);
+
+			if (left <= length || i + 2 == ROW.length) {
+				double share = Math.min(1.0, left / length);
+				return new Vec3(ROW[i][0] + dx * share, 86.0, ROW[i][1] + dz * share);
+			}
+
+			left -= length;
+		}
+
+		return new Vec3(ROW[0][0], 86.0, ROW[0][1]);
+	}
+
+	/** Which way one looks who stands there in the row. */
+	private static float ahead(double along) {
+		Vec3 to = row(Math.max(0.0, along - 0.5)).subtract(row(along));
+		return along < 0.6 ? -90.0F : (float) Math.toDegrees(Math.atan2(-to.x, to.z));
 	}
 
 	public static void tick(VoyageSession s) {
@@ -142,9 +168,17 @@ public final class Harbour7 {
 			if (i == first && least < 0.6) {
 				aboard(s, one, () -> next(s, number, false));
 			} else {
-				double along = Math.max(0.0, one.memory("along") - 1.9);
+				double was = one.memory("along");
+				double along = Math.max(0.0, was - 1.9);
 				one.remember("along", along);
-				one.walk(List.of(one.pos(), row(along)), 1.1F, along < 3.2 ? -90.0F : 160.0F, null);
+				List<Vec3> way = new ArrayList<>();
+
+				for (double back = was; back > along; back -= 0.6) {
+					way.add(row(back));
+				}
+
+				way.add(row(along));
+				one.walk(way, 1.1F, ahead(along), null);
 			}
 		}
 	}
@@ -152,7 +186,7 @@ public final class Harbour7 {
 	/** Up the plank and in at the hatch. */
 	static void aboard(VoyageSession s, Actor one, @Nullable Runnable then) {
 		one.remember("along", 99.0);
-		one.walk(List.of(one.pos(), PLANK, PLANK.add(3.0, 1.5, 0.0), PLANK.add(4.4, 1.7, 0.0)), 1.2F, -90.0F, () -> {
+		one.walk(List.of(one.pos(), PLANK.add(-2.0, 0.0, 0.0), PLANK.add(1.4, 1.5, 0.0), PLANK.add(2.8, 1.7, 0.0)), 1.2F, -90.0F, () -> {
 			s.remove(one);
 
 			if (then != null) {
@@ -177,6 +211,6 @@ public final class Harbour7 {
 
 		tilde.at(TILDE.step(0.0, 0.0, 0.7));
 		tilde.pose(Actor.Pose.STAND).act("").hold("sack");
-		s.walk(tilde, new Where(Where.PLANET, PLANK.add(-1.4, 0.0, 0.0), -90.0F), 1.0, () -> aboard(s, tilde, null));
+		s.walk(tilde, new Where(Where.PLANET, PLANK.add(-2.6, 0.0, 0.0), -90.0F), 1.0, () -> aboard(s, tilde, null));
 	}
 }
