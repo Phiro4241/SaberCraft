@@ -26,7 +26,7 @@ final class Heads {
 
 	static void stages(Quest quest) {
 		Night.at(quest, "heads", 0.7, 1.1F)
-				.at(s -> Where.map(335.8, 86.0, 264.9, 90.0F))
+				.at(s -> Where.map(334.9, 86.0, 264.9, 90.0F))
 				.music("music.voyage_farewell")
 				.goal(Heads::way)
 				.enter(Heads::morning)
@@ -99,7 +99,7 @@ final class Heads {
 		Town.clear(s);
 		Night.lamps(s, true);
 		s.show("town.damaged", true);
-		Actor sefa = s.cast("sefa", Where.map(337.8, 86.0, 262.8, 60.0F));
+		Actor sefa = s.cast("sefa", Where.map(336.4, 86.0, 262.2, 40.0F));
 		sefa.hold("book");
 		sefa.act("write");
 
@@ -140,15 +140,15 @@ final class Heads {
 		if (!Taken.child(s)) {
 			Actor elin = s.cast("elin", ELIN);
 			elin.pose(Actor.Pose.SIT);
-			s.cast("pip", Where.map(340.7, 86.0, 267.1, -100.0F)).act("handhold");
+			s.cast("pip", Where.map(339.7, 86.0, 267.3, -60.0F)).act("handhold");
 		} else {
-			s.cast("wenna", Where.map(343.4, 86.0, 266.2, -90.0F)).act("listen");
-			s.cast("pip", Where.map(340.7, 86.0, 267.1, -100.0F)).pose(Actor.Pose.GROUND);
+			s.cast("wenna", Where.map(343.4, 86.0, 259.7, -90.0F)).act("listen");
+			s.cast("pip", Where.map(339.7, 86.0, 267.3, -60.0F)).pose(Actor.Pose.GROUND);
 			Town.thing(s, "m8.pebbles", "prop:shells", ELIN);
 		}
 
 		if (s.has("c2.hale.saved")) {
-			s.cast("hale", Where.map(347.4, 86.0, 264.0, -90.0F));
+			s.cast("hale", Where.map(349.0, 86.0, 264.4, -90.0F));
 		}
 
 		for (int i = 0; i < 6; i++) {

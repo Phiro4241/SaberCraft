@@ -1,0 +1,155 @@
+# Mission 8: the quiet, and the count. (Phase 34)
+
+$goal.m8.heads = Sefa zählt. Fünf Ecken sieht sie von hier nicht. | Sefa's counting. There are five corners she can't see from here.
+$goal.m8.heads.found = Zähl für sie | Count for her
+
+$m8.silence.1 = Es ist still. | It's quiet.
+$m8.silence.2 = Sie sitzen nur da. Sie warten auf jemanden. | They're just sitting there. They're waiting for somebody.
+
+$m8.film.sefa = Zweck des Aufenthalts? | Purpose of your stay?
+
+== m8.jorin.elin
+~: Er sieht sie an. Er braucht einen Moment, bis er begreift, dass sie eine Antwort will. | He looks at her. It takes him a moment to understand that she wants an answer.
+jorin: Abholen. | Collection.
+sefa: Name? | Name?
+jorin: Steht schon drin. Zweiundzwanzig Jahre weiter vorn. | It's in there already. Twenty-two years further back.
+~: Sefa blättert nicht. Sie weiß, welche Zeile. | Sefa doesn't turn the pages. She knows which line.
+[c2.lamp.lit] jorin: Drüben brennt eine. Ich bin zweimal stehen geblieben. | There's one burning, over there. I stopped twice.
+[c2.lamp.lit] ~: Er sagt nicht, welche Lampe. Er sieht dich dabei auch nicht an. | He doesn't say which lamp. He doesn't look at you, either.
+[!c2.lamp.lit] jorin: Drüben war es dunkel. Ich hatte es mir gedacht. | It was dark, over there. I'd thought it would be.
+* Was willst du? | What do you want?
+* (Die Klinge anzünden.) | (Light the blade.) -> blade
+-> offer
+@blade
+~: Neben jeder Tür steht etwas auf. Und vor jeder Tür steht jemand. | Beside every door something gets up. And in front of every door somebody's standing.
+jorin: So hoch. Ja. Das hast du behalten. | That high. Yes. You remembered.
+~: Er wartet, bis du die Klinge wieder unten hast. Er hat Zeit. | He waits until you've lowered it again. He has time.
+@offer
+jorin: Ich gehe. Und die gehen mit. Alle, bis in die letzte Gasse. | I'm leaving. And they'll leave with me. All of them, down to the last lane.
+jorin: Ich nehme nur eine mit. | I'm only taking one with me.
+* Nein. | No.
+* Nimm mich. | Take me. -> me
+~: Er nickt, als wäre das eine gute Antwort auf eine andere Frage. | He nods as if that were a good answer to some other question.
+-> elin
+@me
+jorin: Dich hab ich schon mal weggeschickt. Das mach ich nicht noch mal. Du kommst von allein. | I sent you away once. I won't do that again. You'll come by yourself.
+@elin
+[c2.hale.saved] hale: Nehmen Sie mich. Bitte. | Take me. Please.
+[c2.hale.saved] jorin: Sie singen nicht. | You don't sing.
+~: Vom Sockel der Lampe kommt eine kleine Stimme. | A small voice comes from the plinth of the lamp.
+elin: Es sind einundfünfzig. | There are fifty-one.
+jorin: Dreiundfünfzig. Zwei sind hinter dem Haus. | Fifty-three. Two are behind the house.
+elin: Und dann gehen die alle? | And then they all go?
+jorin: Alle. | All of them.
+~: Sie rechnet. Man kann sehen, was herauskommt. Sie rutscht vom Sockel. | She does the sum. You can see what it comes to. She slides down off the plinth.
+* Elin. Nein. | Elin. No.
+* Ich hol dich. Hörst du? | I'm coming to get you. Do you hear? -> fetch
+elin: Zweitausendeinhundert ist mehr als eins. | Two thousand one hundred is more than one.
+-> home
+@fetch
+elin: Ich weiß. Ich zähl so lange. | I know. I'll count till then.
+@home
+jorin: Ich bring sie nach Hause. | I'm bringing her home.
+
+== m8.jorin.wenna
+~: Er sieht sie an. Er braucht einen Moment, bis er begreift, dass sie eine Antwort will. | He looks at her. It takes him a moment to understand that she wants an answer.
+jorin: Abholen. | Collection.
+sefa: Name? | Name?
+jorin: Steht schon drin. Zweiundzwanzig Jahre weiter vorn. | It's in there already. Twenty-two years further back.
+[c2.lamp.lit] jorin: Drüben brennt eine. Ich bin zweimal stehen geblieben. | There's one burning, over there. I stopped twice.
+[!c2.lamp.lit] jorin: Drüben war es dunkel. Ich hatte es mir gedacht. | It was dark, over there. I'd thought it would be.
+* Was willst du? | What do you want?
+* (Die Klinge anzünden.) | (Light the blade.) -> blade
+-> offer
+@blade
+~: Neben jeder Tür steht etwas auf. Und vor jeder Tür steht jemand. | Beside every door something gets up. And in front of every door somebody's standing.
+jorin: So hoch. Ja. Das hast du behalten. | That high. Yes. You remembered.
+@offer
+jorin: Das Kind. Dann gehe ich, und die gehen mit. Alle, bis in die letzte Gasse. | The child. Then I'll leave, and they'll leave with me. All of them, down to the last lane.
+~: Hinter dir steht Elin. Sie sollte auf dem Schiff sein. Pip hält ihre Hand mit beiden Händen. | Elin's behind you. She ought to be on the ship. Pip's holding her hand with both of his.
+elin: Wenna hat gefehlt. Da hat die Zahl nicht gestimmt. | Wenna was missing. So the number was wrong.
+* Nein. | No.
+* Nimm mich. | Take me. -> me
+-> wenna
+@me
+jorin: Dich hab ich schon mal weggeschickt. Das mach ich nicht noch mal. Du kommst von allein. | I sent you away once. I won't do that again. You'll come by yourself.
+@wenna
+wenna: Jorin. | Jorin.
+~: Den Namen hat hier zweiundzwanzig Jahre lang keiner gesagt. Er atmet ein. Er atmet aus. Er vergisst das nächste Mal. | Nobody's said that name here for twenty-two years. He breathes in. He breathes out. He forgets the next one.
+jorin: Du hast gesagt, bevor die Lampe ausgeht. | You said, before the lamp goes out.
+wenna: Ja. Ich bin spät dran. | Yes. I'm running late.
+~: Sie geht zwei Schritte auf ihn zu. Sie weiß genau, wo er steht. | She takes two steps towards him. She knows exactly where he's standing.
+jorin: Ich brauche eine, die singt. | I need somebody who sings.
+wenna: Und wer, glaubst du, hat es euch beigebracht? | And who do you suppose taught you?
+elin: Ich komm mit! | I'm coming, too!
+wenna: Du bleibst hier. Den Weg kenn ich. Es ist der einzige, den ich kenne. | You're staying here. I know the way. It's the only one I do know.
+* Du musst das nicht. | You don't have to do this.
+* Ich hol dich da raus. | I'll get you out of there. -> fetch
+wenna: Doch. Das ist ja das Angenehme daran. | I do, though. That's the restful part.
+-> END
+@fetch
+wenna: Dann komm mit trockenen Füßen. | Then mind you keep your feet dry.
+
+$m8.film.elin1 = Deine Hand ist kalt. | Your hand's cold.
+$m8.film.name = Jorin. | Jorin.
+$m8.film.elin2 = Nein. Höher. | No. Higher.
+$m8.film.wenna1 = Deine Hände sind größer geworden. | Your hands have got bigger.
+$m8.film.elin3 = Sie zählt laut. Damit ich's höre. | She's counting out loud. So I can hear.
+$m8.film.wenna2 = Vierundzwanzig. Fünfundzwanzig. | Twenty-four. Twenty-five.
+$m8.film.wenna3 = Einunddreißig. Zweiunddreißig. | Thirty-one. Thirty-two.
+
+# --- The count.
+
+$m8.heads.1 = Keiner geht ins Bett. Erst wird gezählt. | Nobody's going to bed. First we count.
+
+== m8.heads.go
+~: Sie schreibt, ohne aufs Papier zu sehen. | She's writing without looking at the page.
+sefa: Fünf Ecken seh ich von hier nicht. Geh hin. Zähl für mich. | There are five corners I can't see from here. Go and look. Count for me.
+* Setz dich doch mal. | Why don't you sit down.
+* Mach ich. | I will.
+sefa: Wenn es stimmt. | When it adds up.
+
+$m8.found.speeder = Neun. Auf einem Speeder. Schreib das auf, das glaubt mir keiner. | Nine. On one speeder. Write it down, nobody'll believe me.
+$m8.found.enemies = Zwei. Der da gehört zu mir. Frag nicht. | Two. He's with me. Don't ask.
+$m8.found.debt = Zwei. Er schuldet mir jetzt zweimal etwas. | Two. He owes me twice over now.
+$m8.found.asleep = Pscht. Er schläft. | Shh. He's asleep.
+$m8.found.boards = Eine. Und sieben leere Bretter. Ich darf sie alle wieder mitnehmen. | One. And seven blank boards. I get to take them all home again.
+$m8.found.boards.long = Eine. Sechs Bretter kann ich wieder mitnehmen. | One. Six boards I can take home again.
+
+== m8.heads.mira
+~: Sie steht da und hält ein Huhn. Es ist nicht klar, wessen. | She's standing there holding a chicken. It isn't clear whose.
+mira: Dreihundert Meter Hafen, zwei Dutzend Besen. Und sie haben ihn gehalten. | Three hundred metres of harbour, two dozen brooms. And they held it.
+* Du auch. | So did you.
+* Warum hältst du ein Huhn? | Why are you holding a chicken? -> hen
+mira: Ich habe nur gesagt, wo links ist. | I only told them which way was left.
+-> END
+@hen
+mira: Jemand hat gesagt: "Halt mal." | Somebody said: "Hold this."
+
+== m8.heads.dax
+~: Er hat eine leere Tasse in der Hand. Er sieht hinein, als könnte sich das noch ändern. | He's holding an empty mug. He's looking into it as if that might still change.
+dax: Frag nicht nach Kaffee. | Don't ask about coffee.
+* Einundvierzig, Dax. | Forty-one, Dax.
+* (Danebenstellen.) | (Stand next to him.) -> stand
+dax: Einundvierzig. | Forty-one.
+-> END
+@stand
+~: Ihr seht beide auf den Nebel. Er geht zurück, eine Handbreit in der Minute. Keiner von euch sagt: endlich. | You both look at the fog. It's going down, a hand's breadth a minute. Neither of you says: at last.
+
+== m8.heads.sum
+* Neun. Zwei. Zwei. Vier. Eine. | Nine. Two. Two. Four. One.
+~: Der Metallarm klickt mit. Sie rechnet. Sie rechnet noch einmal. Und noch einmal. | The metal arm clicks along. She adds it up. She adds it up again. And again.
+[!c2.oswin.dead] sefa: Zweitausendeinhundertdrei. | Two thousand one hundred and three.
+[c2.oswin.dead] sefa: Zweitausendeinhundertzwei. | Two thousand one hundred and two.
+[c2.oswin.dead] ~: Den einen schreibt sie mit Tinte. Die Uhrzeit weiß die ganze Stadt. | One of them she writes in ink. The whole town knows the time.
+~: Dann nimmt sie den Bleistift. Sie bricht ihn durch, sieht die beiden Hälften an und schreibt mit der kürzeren. | Then she takes the pencil. She snaps it, looks at the two halves, and writes with the shorter one.
+[c2.taken.elin] sefa: Elin Hale. Ausgelaufen mit der Flut. | Elin Hale. Out with the tide.
+[c2.taken.wenna] sefa: Wenna. Nur Wenna. Ausgelaufen mit der Flut. | Wenna. Just Wenna. Out with the tide.
+* Warum mit Bleistift? | Why in pencil?
+* Ich hole sie zurück. | I'm bringing her back. -> back
+sefa: Weil ich es ausradieren will. <<set m8.counted>> | Because I mean to rub it out.
+-> END
+@back
+sefa: Ich weiß. Darum Bleistift. <<set m8.counted>> | I know. That's why it's in pencil.
+
+$m8.three = Drei Uhr. | Three o'clock.

@@ -1,23 +1,30 @@
+# The night's fronts, only looked at.
 loose on
-enter - has.lamp,skill.echo,skill.push,skill.pull,skill.leap,w.town.barricades,w.town.quay.lamp.lit
-hour 22; weather 0.4
-tide 1.36
-at 320 86 266 -90 5; wait 60; shot l1_quay136
-tide 1.42
-at 320 86 266 -90 5; wait 60; shot l2_quay142
-cam 312 96 280 -60 18; wait 10; shot l3_quayhigh; cam off
-run set w.town.lamps.out
-at 292 86 262 -90 5; wait 60; shot l4_market_dark
-at 280 87 244 100 -10; wait 40; shot l5_square_dark
-run set tmp.lamp
-wait 20; shot l6_square_lamp
-at 262 87 249 0 -40; wait 40; shot l7_towerin
-at 260.5 105 248 0 0; wait 40; shot l8_towerhome
-at 262 109.5 249 0 0; wait 40; shot l9_bell
-cam 285 97 262 130 -5; wait 10; shot l10_towerout; cam off
-at 292.6 78 281 0 0; wait 40; shot l11_cellar
-at 305 80 230 90 0; wait 40; shot l12_dock
-cam 300 92 236 -120 25; wait 10; shot l13_dockhigh; cam off
-at 338 66 288 -60 0; wait 40; shot l14_slipfoot
-fps
-where
+enter m8.quay c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+lang de
+wait 30; shot k_quay1; wait 120; shot k_quay2; cam 334 88 268 60 10; wait 4; shot k_quay3; cam 320 93 254 -40 30; wait 4; shot k_quay4; cam off
+wait 110; shot k_quay5; wait 60; shot k_quay6; fps; folk
+bot 90 at:m8.slip; shot k_quay7; tally
+enter m8.slip c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 60; shot k_slip1; look town.slip.middle; wait 60; shot k_slip2; cam 306 91 284 -80 20; wait 4; shot k_slip3; cam off
+until tmp.m8.crab 20; wait 60; shot k_slip4; wait 40; shot k_slip5; wait 40; shot k_slip6; fps
+bot 90 at:m8.gatehouse; tally
+enter m8.gatehouse c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 80; shot k_gate1; at 287 87 240 -90 3; wait 6; talking 10; wait 10; shot k_gate2; cam 291 90 246 -140 20; wait 4; shot k_gate3; cam off
+through 1 1 1; until at:m8.landing 10; wait 60; shot k_land1; cam 282 94 250 -120 25; wait 4; shot k_land2; cam off; fps; folk
+bot 120 at:m8.dark; tally; shot k_land3
+enter m8.relight c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 40; shot k_rel1; cam 270 94 254 -140 30; wait 4; shot k_rel2; cam off
+at 274 86 266 100 0; wait 60; shot k_rel3; wait 60; shot k_rel4; at 280 88 283 0 0; wait 40; shot k_rel5
+at 252 95 240 -80 10; wait 40; shot k_rel6; fps
+enter m8.tower c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 60; shot k_tow1; cam 284 94 240 70 25; wait 4; shot k_tow2; cam off; wait 100; shot k_tow3
+bot 40 at:m8.rope; tally; shot k_tow4
+enter m8.rope c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 60; shot k_rope1; at 290 86 268 -40 5; talking 10; wait 20; shot k_rope2; through 1 1; wait 60; shot k_rope3; cam 280 95 264 -80 30; wait 4; shot k_rope4; cam off
+wait 200; shot k_rope5; fps
+enter m8.four c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
+wait 40; shot k_four1; at 276 87 246 80 0; wait 30; shot k_four2; at 262 105 248 0 0; until at:m8.eight 5; talking 10; wait 20; shot k_eight1; cam 256 109 256 -140 25; wait 4; shot k_eight2; cam off
+through 1 1 1; wait 60; shot k_eight3
+at 262 109.5 249 0 -10; wait 30; shot k_eight4
+log

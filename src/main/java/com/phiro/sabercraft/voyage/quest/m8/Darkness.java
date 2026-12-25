@@ -377,8 +377,9 @@ final class Darkness {
 					}
 				}
 			}
-		} else if (lamp != 4) {
-			s.after(16, () -> s.bark("me", "m8.relit." + lamp));
+		} else if (burning(s) < wanted(s)) {
+			int count = burning(s);
+			s.after(16, () -> s.bark("me", "m8.relit." + count));
 		}
 	}
 
@@ -423,70 +424,93 @@ final class Darkness {
 
 	// --- The film --------------------------------------------------------------------------------------------------------
 
-	private static final Vec3 ROAD = new Vec3(343.0, 84.0, 361.2);
+	/** Where they stop, on the way to the ship: a street that is no more. */
+	private static final Vec3 ROAD = new Vec3(306.6, 84.0, 346.2);
+	private static final double[][] LAMPS = {{308.9, 344.9}, {317.5, 347.5}, {326.0, 351.5}};
 
-	/** Another night, another fog, one lamp; seen from very far down. */
+	/** Another night, another fog, one lamp; seen from very far down. (The small one only ever from behind.) */
 	static Film film() {
-		Film film = Film.of("m8.memory").stand(s -> new Where(Where.PLANET, ROAD.add(-7.0, 0.0, 2.4), -90.0F)).end(s -> new Where(Where.PLANET, MIDDLE, 90.0F)).music("none");
+		Film film = Film.of("m8.memory").stand(s -> new Where(Where.PLANET, ROAD.add(-7.6, 0.0, 0.4), -80.0F)).end(s -> new Where(Where.PLANET, MIDDLE, 90.0F)).music("none");
 		film.at(0, s -> {
-			s.tideHold(1.27F);
+			s.tideHold(1.25F);
 			s.tideNow();
+			s.hour(18.2);
 			s.sound("voyage.fog_wind", null, 0.7F, 0.8F);
-			Actor boy = Town.thing(s, "m8.then.boy", "child:2", new Where(Where.PLANET, ROAD, -90.0F));
+
+			for (int i = 0; i < LAMPS.length; i++) {
+				Town.thing(s, "m8.then.lamp." + i, "lamp:0", Where.map(LAMPS[i][0], 84.0, LAMPS[i][1], 0.0F)).state = 1;
+			}
+
+			Actor boy = Town.thing(s, "m8.then.boy", "child:2", new Where(Where.PLANET, ROAD, -75.0F));
 			boy.named("who.m6.boy");
 			boy.hold("lantern");
 			boy.act("handhold");
-			Actor small = Town.thing(s, "m8.then.small", "child:7", new Where(Where.PLANET, ROAD.add(-0.15, 0.0, 0.62), -90.0F));
+			Actor small = Town.thing(s, "m8.then.small", "child:7", new Where(Where.PLANET, ROAD.add(-0.2, 0.0, 0.7), -75.0F));
 			small.scale = 0.72F;
 			small.act("handhold");
-			boy.ride(Town.line(ROAD.add(-1.6, 0.0, 0.0), ROAD.add(2.2, 0.0, 0.0), 86), null);
-			small.ride(Town.line(ROAD.add(-1.75, 0.0, 0.62), ROAD.add(2.05, 0.0, 0.62), 86), null);
+			boy.ride(Town.line(ROAD.add(-3.4, 0.0, -0.7), ROAD.add(0.4, 0.0, 0.0), 96), null);
+			small.ride(Town.line(ROAD.add(-3.6, 0.0, 0.0), ROAD.add(0.2, 0.0, 0.7), 96), null);
 		});
-		film.shot(86, Point.at(339.0, 84.8, 362.6), Point.at(345.4, 85.1, 361.2), Point.at(341.4, 84.8, 362.5), Point.at(347.4, 85.1, 361.2)).fov(0.86).grey(0.45).fadeIn(20).white().without();
-		film.shot(66, Point.at(346.1, 85.5, 361.0), Point.at(345.05, 84.95, 361.85), Point.at(346.0, 85.45, 361.1), Point.at(345.05, 84.95, 361.85)).fov(0.66).grey(0.45).without()
+		film.shot(96, Point.at(301.4, 84.8, 347.0), Point.at(310.0, 85.4, 346.2), Point.at(303.4, 84.8, 347.5), Point.at(311.0, 85.4, 346.6)).fov(0.8).grey(0.45).fadeIn(20).white().without()
+				.show(62, s -> {
+					// The first of the lamps behind them, or the last one before them: it goes out.
+					Actor lamp = s.actor("m8.then.lamp.2");
+
+					if (lamp != null) {
+						lamp.state = 2;
+						s.sound("voyage.lamp_out", lamp.pos().add(0.0, 3.0, 0.0), 1.2F, 0.9F);
+					}
+				});
+		film.shot(66, Point.at(306.1, 84.75, 348.4), Point.at(306.55, 85.2, 346.2), Point.at(306.1, 84.75, 348.3), Point.at(306.55, 85.2, 346.2)).fov(0.66).grey(0.45).without()
 				.at(0, s -> {
-					stop(s, "m8.then.boy", 0.0, -30.0F);
-					stop(s, "m8.then.small", 0.62, -140.0F);
+					stop(s, "m8.then.boy", ROAD, 5.0F);
+					stop(s, "m8.then.small", ROAD.add(-0.3, 0.0, 0.8), -165.0F);
 				})
 				.say(4, "me", "m8.memory.1");
 		// He goes down on one knee, so that it is not so far.
-		film.shot(100, Point.at(344.4, 84.95, 362.4), Point.at(345.3, 85.1, 361.1), Point.at(344.5, 84.95, 362.3), Point.at(345.3, 85.1, 361.1)).fov(0.66).grey(0.4).without()
+		film.shot(100, Point.at(305.75, 84.95, 347.75), Point.at(306.6, 84.95, 346.2), Point.at(305.8, 84.95, 347.65), Point.at(306.6, 84.95, 346.2)).fov(0.6).grey(0.4).without()
 				.at(0, s -> {
 					Actor boy = s.actor("m8.then.boy");
 
 					if (boy != null) {
 						boy.pose(Actor.Pose.KNEEL).act("");
-						boy.yaw = 20.0F;
-						boy.headYaw = 20.0F;
+						boy.yaw = 18.0F;
+						boy.headYaw = 18.0F;
 					}
 				})
 				.say(8, "m8.then.boy", "m8.memory.2");
-		film.shot(120, Point.at(344.9, 84.8, 361.95), Point.at(345.4, 85.5, 361.0), Point.at(344.95, 84.8, 361.85), Point.at(345.3, 86.3, 361.0)).fov(0.7).grey(0.3).without()
-				.at(14, s -> {
+		film.shot(120, Point.at(306.9, 84.7, 348.1), Point.at(306.5, 85.4, 346.2), Point.at(306.8, 84.7, 347.9), Point.at(306.3, 85.9, 346.2)).fov(0.7).grey(0.3).without()
+				.at(6, s -> {
 					Actor boy = s.actor("m8.then.boy");
 
 					if (boy != null) {
 						boy.pose(Actor.Pose.STAND).act("light");
 					}
 				})
-				.show(26, s -> s.sound("voyage.lamp_on", ROAD.add(2.2, 2.0, 0.0), 0.8F, 1.2F))
+				.show(26, s -> s.sound("voyage.lamp_on", ROAD.add(0.0, 1.4, 0.0), 0.8F, 1.2F))
 				.say(16, "m8.then.boy", "m8.memory.3")
 				.fadeOut(26).white()
 				.at(119, s -> {
 					s.dismiss("m8.then.boy");
 					s.dismiss("m8.then.small");
+
+					for (int i = 0; i < LAMPS.length; i++) {
+						s.dismiss("m8.then.lamp." + i);
+					}
+
+					s.hour(21.8);
 					s.tideFree();
 					s.tideNow();
 				});
 		return film;
 	}
 
-	private static void stop(VoyageSession s, String key, double side, float yaw) {
+	private static void stop(VoyageSession s, String key, Vec3 at, float yaw) {
 		Actor one = s.actor(key);
 
 		if (one != null) {
 			one.endRide();
-			one.at(new Where(Where.PLANET, ROAD.add(2.2, 0.0, side), yaw));
+			one.at(new Where(Where.PLANET, at, yaw));
 		}
 	}
 }

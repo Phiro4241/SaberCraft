@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m8;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.world.phys.Vec3;
 
@@ -9,6 +10,7 @@ import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -18,10 +20,12 @@ import com.phiro.sabercraft.voyage.Where;
  */
 final class Taken {
 	private static final Where START = Where.map(276.6, 87.0, 244.6, -90.0F);
-	private static final Where PLAYER = Where.map(337.4, 86.0, 264.9, -90.0F);
-	/** Where he stops: under the lamp. */
-	private static final Where STOPS = Where.map(341.4, 86.0, 263.6, 90.0F);
-	private static final Where COMES = Where.map(349.0, 86.0, 263.4, 90.0F);
+	private static final Where PLAYER = Where.map(334.9, 86.0, 264.9, -90.0F);
+	/** Where he stops: under the lamp, on this side of its plinth. */
+	private static final Where STOPS = Where.map(339.2, 86.0, 263.3, 90.0F);
+	/** The edge, and the corner of the way round the plinth. */
+	private static final Where COMES = Where.map(350.6, 86.0, 264.0, 90.0F);
+	private static final Where CORNER = Where.map(347.0, 86.0, 261.1, 90.0F);
 	private static final Where ELIN = Where.map(341.75, 86.5, 266.5, 90.0F);
 	/** Where they sit: at both sides of the way to the quay. */
 	private static final double[][] ROWS = {
@@ -104,20 +108,20 @@ final class Taken {
 
 	/** Those who are by the lamp when he comes. */
 	private static void around(VoyageSession s) {
-		s.cast("sefa", Where.map(337.6, 86.0, 262.3, -80.0F)).hold("book");
+		s.cast("sefa", Where.map(335.8, 86.0, 262.0, -75.0F)).hold("book");
 
 		if (child(s)) {
 			s.cast("elin", ELIN).pose(Actor.Pose.SIT).act("count");
-			s.cast("pip", Where.map(340.7, 86.0, 267.1, -100.0F)).act("handhold");
-			s.cast("wenna", Where.map(343.6, 86.0, 266.4, -110.0F)).act("listen");
+			s.cast("pip", Where.map(339.3, 86.0, 267.5, -120.0F)).act("handhold");
+			s.cast("wenna", Where.map(343.4, 86.0, 259.7, 20.0F)).act("listen");
 		} else {
-			s.cast("wenna", Where.map(343.0, 86.0, 265.8, -90.0F)).act("listen");
-			s.cast("elin", Where.map(333.2, 86.0, 266.4, -90.0F));
-			s.cast("pip", Where.map(332.6, 86.0, 265.5, -90.0F)).act("handhold");
+			s.cast("wenna", Where.map(338.0, 86.0, 266.2, -100.0F)).act("listen");
+			s.cast("elin", Where.map(332.9, 86.0, 266.5, -90.0F)).act("handhold");
+			s.cast("pip", Where.map(332.6, 86.0, 265.7, -90.0F)).act("handhold");
 		}
 
 		if (s.has("c2.hale.saved")) {
-			s.cast("hale", Where.map(338.8, 86.0, 267.3, -90.0F)).hold("pistol");
+			s.cast("hale", Where.map(336.6, 86.0, 267.4, -75.0F)).hold("pistol");
 		}
 	}
 
@@ -133,178 +137,154 @@ final class Taken {
 	static Film comes() {
 		Film film = Film.of("m8.comes").stand(s -> PLAYER).end(s -> PLAYER).music("none");
 		// Out over the edge: nothing. A step, and one that is heavier.
-		film.shot(80, Point.at(338.0, 88.2, 266.0), Point.at(356.0, 87.0, 263.6), Point.at(338.6, 88.1, 265.8), Point.at(356.0, 87.0, 263.6)).without().fadeIn(12)
-				.at(0, s -> {
-					Actor jorin = s.actor("jorin");
-
-					if (jorin != null) {
-						jorin.at(Where.map(362.0, 86.0, 263.4, 90.0F));
-						jorin.ride(Town.line(new Vec3(362.0, 86.0, 263.4), COMES.at(), 170), null);
-					}
-				})
-				.show(18, s -> steps(s, 6));
-		film.shot(64, Point.at(331.0, 86.9, 263.0), Point.at(328.4, 86.7, 266.9), Point.at(331.2, 87.0, 263.2), Point.at(333.4, 86.8, 267.0))
+		film.shot(110, Point.at(339.4, 88.0, 259.9), Point.at(355.0, 87.0, 264.0), Point.at(339.8, 87.9, 260.0), Point.at(355.0, 87.0, 264.0)).without().fadeIn(12)
+				.at(0, s -> with(s, "jorin", jorin -> {
+					jorin.at(Where.map(366.0, 86.0, 265.0, 90.0F));
+					jorin.ride(Track.from(366.0, 86.0, 265.0).to(170, COMES.at().x, 86.0, COMES.at().z).to(52, CORNER.at().x, 86.0, CORNER.at().z).level(), null);
+				}))
+				.show(18, s -> steps(s, 7));
+		// They all turn their heads.
+		film.shot(70, Point.at(330.4, 86.9, 264.9), Point.at(333.0, 86.6, 262.3), Point.at(330.6, 87.0, 265.0), Point.at(333.0, 86.6, 262.3)).fov(0.8).without()
 				.show(0, s -> s.sound("voyage.hum_wrong", COMES.at(), 1.6F, 1.0F));
-		film.shot(96, Point.at(342.6, 87.0, 265.6), Point.at(352.0, 87.3, 263.4), Point.at(342.4, 87.1, 265.4), Point.at(348.0, 87.4, 263.4)).without().fov(0.8)
-				.at(30, s -> {
-					Actor jorin = s.actor("jorin");
-
-					if (jorin != null) {
-						jorin.endRide();
-						jorin.at(COMES);
-						s.walk(jorin, STOPS, 1.15, null);
-					}
-				});
-		film.shot(60, Point.at(339.4, 87.6, 264.2), Point.at(337.6, 87.5, 262.3), Point.at(339.2, 87.6, 264.0), Point.at(337.6, 87.5, 262.3)).fov(0.8).without()
-				.show(20, s -> {
-					Actor sefa = s.actor("sefa");
-
-					if (sefa != null) {
-						sefa.act("");
-					}
-				})
-				.say(8, "sefa", "m8.film.sefa");
+		film.shot(100, Point.at(340.4, 87.0, 260.3), Point.at(348.0, 87.4, 261.5), Point.at(340.2, 87.1, 260.4), Point.at(346.0, 87.4, 261.1)).without().fov(0.8)
+				.at(36, s -> with(s, "jorin", jorin -> {
+					jorin.endRide();
+					jorin.at(CORNER);
+					jorin.ride(Track.from(CORNER.at().x, 86.0, CORNER.at().z).to(100, 341.0, 86.0, 261.0).to(44, STOPS.at().x, 86.0, STOPS.at().z).level(), null);
+				}))
+				.show(36, s -> steps(s, 4));
+		film.shot(70, Point.at(337.6, 87.6, 263.6), Point.at(335.8, 87.5, 262.0), Point.at(337.5, 87.6, 263.5), Point.at(335.8, 87.5, 262.0)).fov(0.72).without()
+				.at(0, s -> with(s, "sefa", sefa -> sefa.act("")))
+				.say(16, "sefa", "m8.film.sefa");
 		// Three breaths under the lamp.
-		film.shot(130, Point.at(338.8, 86.8, 265.4), Point.at(341.6, 88.2, 263.6), Point.at(338.9, 86.7, 265.2), Point.at(341.9, 89.6, 263.9)).without()
-				.at(0, s -> {
-					Actor jorin = s.actor("jorin");
-
-					if (jorin != null) {
-						jorin.arriveNow();
-						jorin.at(STOPS);
-						jorin.headPitch = -34.0F;
-					}
-				})
+		film.shot(130, Point.at(336.4, 86.6, 266.2), Point.at(340.0, 89.2, 263.6), Point.at(336.6, 86.6, 266.0), Point.at(340.2, 90.0, 263.8)).without()
+				.at(0, s -> with(s, "jorin", jorin -> {
+					jorin.endRide();
+					jorin.at(STOPS);
+					jorin.headPitch = -34.0F;
+				}))
 				.show(20, s -> s.sound("voyage.breath", STOPS.at(), 1.0F, 0.8F))
 				.show(58, s -> s.sound("voyage.breath", STOPS.at(), 1.0F, 0.8F))
 				.show(96, s -> s.sound("voyage.breath", STOPS.at(), 1.0F, 0.8F));
-		film.shot(50, Point.at(338.9, 87.5, 264.7), Point.at(341.4, 87.6, 263.6)).fov(0.72).without()
-				.at(0, s -> {
-					Actor jorin = s.actor("jorin");
-
-					if (jorin != null) {
-						jorin.headPitch = 0.0F;
-					}
-				});
+		film.shot(56, Point.at(336.8, 87.5, 264.3), Point.at(339.2, 87.6, 263.3)).fov(0.72).without()
+				.at(0, s -> with(s, "jorin", jorin -> jorin.headPitch = 0.0F));
 		return film;
 	}
 
+	private static void with(VoyageSession s, String key, Consumer<Actor> then) {
+		Actor actor = s.actor(key);
+
+		if (actor != null) {
+			then.accept(actor);
+		}
+	}
+
+	/** One foot is set down as if it did not belong to him. */
 	private static void steps(VoyageSession s, int count) {
 		for (int i = 0; i < count; i++) {
 			boolean left = i % 2 == 0;
-			s.after(1 + i * 19, () -> s.sound("voyage.steps_crowd", COMES.at(), left ? 0.7F : 0.35F, left ? 0.5F : 0.62F));
+			s.after(1 + i * 19, () -> s.sound("voyage.steps_crowd", s.actor("jorin") == null ? COMES.at() : s.actor("jorin").pos(), left ? 0.7F : 0.35F, left ? 0.5F : 0.62F));
 		}
 	}
 
 	/** Hand in hand, she on the side of the houses. What sat gets up and goes with them. */
 	static Film goesChild() {
 		Film film = Film.of("m8.goes.elin").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").unskippable();
-		film.shot(100, Point.at(339.8, 87.0, 265.8), Point.at(341.6, 87.0, 265.0), Point.at(340.0, 87.0, 265.6), Point.at(341.6, 86.9, 264.6)).fov(0.7).without()
+		film.shot(104, Point.at(336.9, 87.0, 264.2), Point.at(339.3, 87.0, 263.8), Point.at(337.1, 87.0, 264.1), Point.at(339.3, 87.0, 263.8)).fov(0.7).without()
 				.at(0, s -> {
-					Actor elin = s.actor("elin");
-					Actor pip = s.actor("pip");
-					Actor jorin = s.actor("jorin");
-
-					if (elin != null && jorin != null) {
+					with(s, "elin", elin -> {
 						elin.pose(Actor.Pose.STAND).act("");
-						elin.at(Where.map(341.0, 86.0, 265.4, 170.0F));
-						s.walk(elin, Where.map(341.1, 86.0, 264.35, 170.0F), 0.9, () -> elin.act("handhold"));
+						elin.at(Where.map(339.7, 86.0, 266.2, 170.0F));
+						s.walk(elin, Where.map(339.3, 86.0, 264.2, 170.0F), 1.1, () -> elin.act("handhold"));
+					});
+					with(s, "jorin", jorin -> {
+						jorin.at(STOPS.facing(20.0F));
 						jorin.hold("");
 						jorin.act("handhold");
-					}
-
-					if (pip != null) {
-						pip.act("");
-					}
+					});
+					with(s, "pip", pip -> pip.act(""));
 				})
-				.say(8, "elin", "m8.film.elin1");
-		film.shot(64, Point.at(338.9, 86.9, 266.3), Point.at(340.7, 86.9, 267.1)).fov(0.75).without()
-				.at(0, s -> pair(s, "elin", 0.85))
-				.show(4, s -> {
-					Actor pip = s.actor("pip");
-
-					if (pip != null) {
-						pip.act("think");
-					}
-				});
-		film.shot(96, Point.at(342.2, 87.5, 267.4), Point.at(344.6, 87.2, 264.8), Point.at(342.4, 87.5, 267.2), Point.at(345.6, 87.2, 264.4)).fov(0.85).without()
-				.say(14, "wenna", "m8.film.name")
-				.at(30, s -> slower(s));
-		film.shot(130, Point.at(336.4, 88.4, 263.0), Point.at(348.0, 86.8, 264.4), Point.at(336.0, 88.8, 262.6), Point.at(354.0, 86.8, 264.0)).without()
-				.at(0, s -> rise(s))
-				.show(30, s -> s.sound("voyage.hum_wrong", COMES.at(), 0.8F, 1.0F))
-				.say(56, "elin", "m8.film.elin2");
-		film.shot(150, Point.at(334.0, 90.4, 268.8), Point.at(346.0, 87.6, 264.0), Point.at(332.0, 92.0, 270.4), Point.at(346.0, 88.6, 264.0)).without()
-				.at(0, s -> s.tideHold(1.2F))
-				.at(60, s -> gone(s, "elin"))
-				.fadeOut(30);
+				.say(44, "elin", "m8.film.elin1");
+		film.shot(64, Point.at(337.6, 87.0, 266.8), Point.at(339.3, 86.95, 267.5)).fov(0.72).without()
+				.at(0, s -> {
+					pair(s, "elin");
+					with(s, "pip", pip -> {
+						pip.yaw = 60.0F;
+						pip.headYaw = 60.0F;
+					});
+				})
+				.show(14, s -> with(s, "pip", pip -> pip.headPitch = 24.0F));
+		film.shot(96, Point.at(345.8, 87.3, 260.6), Point.at(343.0, 87.2, 260.4), Point.at(346.6, 87.3, 260.7), Point.at(344.2, 87.2, 260.5)).fov(0.85).without()
+				.say(30, "wenna", "m8.film.name")
+				.at(56, s -> s.sound("voyage.breath", new Vec3(343.6, 87.4, 260.6), 1.0F, 0.7F));
+		film.shot(130, Point.at(341.2, 87.9, 260.4), Point.at(348.4, 86.9, 262.2), Point.at(341.6, 88.1, 260.2), Point.at(350.4, 86.9, 263.4)).fov(0.9).without()
+				.at(0, Taken::rise)
+				.show(20, s -> s.sound("voyage.hum_wrong", COMES.at(), 0.8F, 1.0F))
+				.say(48, "elin", "m8.film.elin2")
+				.show(98, s -> s.sound("voyage.lullaby_hum", COMES.at(), 0.7F, 0.85F));
+		leaves(film, "elin");
 		return film;
 	}
 
-	/** She goes ahead of him by half a step, because she knows the way. */
+	/** She goes beside him, because she knows the way. */
 	static Film goesWoman() {
 		Film film = Film.of("m8.goes.wenna").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").unskippable();
-		film.shot(100, Point.at(339.6, 87.5, 265.6), Point.at(342.0, 87.5, 264.4), Point.at(339.8, 87.5, 265.4), Point.at(342.0, 87.5, 264.2)).fov(0.72).without()
+		film.shot(110, Point.at(336.9, 87.5, 264.2), Point.at(339.3, 87.5, 263.8), Point.at(337.1, 87.5, 264.1), Point.at(339.3, 87.5, 263.8)).fov(0.76).without()
 				.at(0, s -> {
-					Actor wenna = s.actor("wenna");
-					Actor jorin = s.actor("jorin");
-
-					if (wenna != null && jorin != null) {
+					with(s, "wenna", wenna -> {
 						wenna.act("");
-						s.walk(wenna, Where.map(342.0, 86.0, 264.35, 150.0F), 0.8, () -> wenna.act("handhold"));
+						wenna.at(Where.map(338.9, 86.0, 265.4, 170.0F));
+						s.walk(wenna, Where.map(339.3, 86.0, 264.25, 170.0F), 0.8, () -> wenna.act("handhold"));
+					});
+					with(s, "jorin", jorin -> {
+						jorin.at(STOPS.facing(20.0F));
 						jorin.hold("");
 						jorin.act("handhold");
-					}
+					});
 				})
-				.say(20, "wenna", "m8.film.wenna1");
-		film.shot(76, Point.at(335.6, 87.1, 265.0), Point.at(333.0, 87.0, 265.9), Point.at(335.4, 87.1, 265.0), Point.at(333.0, 87.0, 265.9)).fov(0.78).without()
-				.at(0, s -> pair(s, "wenna", 0.9))
+				.say(42, "wenna", "m8.film.wenna1");
+		film.shot(76, Point.at(335.6, 87.0, 265.9), Point.at(332.9, 86.95, 266.1), Point.at(335.4, 87.0, 265.9), Point.at(332.9, 86.95, 266.1)).fov(0.74).without()
+				.at(0, s -> pair(s, "wenna"))
 				.say(10, "elin", "m8.film.elin3");
-		film.shot(110, Point.at(345.4, 87.6, 266.8), Point.at(345.0, 87.4, 264.2), Point.at(346.6, 87.6, 266.8), Point.at(347.2, 87.4, 264.0)).fov(0.85).without()
-				.say(24, "wenna", "m8.film.wenna2");
-		film.shot(130, Point.at(336.4, 88.4, 263.0), Point.at(348.0, 86.8, 264.4), Point.at(336.0, 88.8, 262.6), Point.at(354.0, 86.8, 264.0)).without()
-				.at(0, s -> rise(s))
-				.say(40, "wenna", "m8.film.wenna3");
-		film.shot(150, Point.at(334.0, 90.4, 268.8), Point.at(346.0, 87.6, 264.0), Point.at(332.0, 92.0, 270.4), Point.at(346.0, 88.6, 264.0)).without()
-				.at(0, s -> s.tideHold(1.2F))
-				.at(60, s -> gone(s, "wenna"))
-				.fadeOut(30);
+		film.shot(90, Point.at(345.8, 87.5, 260.6), Point.at(343.0, 87.4, 260.6), Point.at(346.8, 87.5, 260.7), Point.at(344.4, 87.4, 260.7)).fov(0.85).without()
+				.say(14, "wenna", "m8.film.wenna2");
+		film.shot(124, Point.at(341.2, 87.9, 260.4), Point.at(348.4, 86.9, 262.2), Point.at(341.6, 88.1, 260.2), Point.at(350.4, 86.9, 263.4)).fov(0.9).without()
+				.at(0, Taken::rise)
+				.say(34, "wenna", "m8.film.wenna3");
+		leaves(film, "wenna");
 		return film;
 	}
 
-	/** The two of them out along the mole and off its end, where the fog carries him. */
-	private static void pair(VoyageSession s, String who, double speed) {
-		Actor one = s.actor(who);
-		Actor jorin = s.actor("jorin");
-
-		if (one == null || jorin == null) {
-			return;
-		}
-
-		jorin.at(Where.map(341.8, 86.0, 263.7, -90.0F));
-		one.at(Where.map(341.9, 86.0, 264.5, -90.0F));
-		int ticks = (int) (14.0 / speed * 20.0);
-		jorin.act("handhold");
-		one.act("handhold");
-		jorin.ride(Town.line(jorin.pos(), new Vec3(355.8, 85.9, 263.4), ticks), null);
-		one.ride(Town.line(one.pos(), new Vec3(355.9, 85.9, 264.2), ticks), null);
+	/** From high up: the two of them, then nobody. The fog goes with them, a hand's breadth at a time. */
+	private static void leaves(Film film, String who) {
+		film.shot(150, Point.at(339.0, 91.6, 257.4), Point.at(351.0, 87.0, 264.0), Point.at(337.6, 93.4, 256.4), Point.at(351.0, 87.6, 264.0)).without()
+				.at(0, s -> s.tideHold(1.2F))
+				.at(130, s -> gone(s, who))
+				.fadeOut(24);
 	}
 
-	private static void slower(VoyageSession s) {
-		s.sound("voyage.breath", s.actor("jorin") == null ? null : s.actor("jorin").pos(), 1.0F, 0.7F);
+	/** The two of them round the plinth and off the edge, where the fog carries him; he on the outer side. */
+	private static void pair(VoyageSession s, String who) {
+		with(s, "jorin", jorin -> {
+			jorin.at(STOPS.facing(180.0F));
+			jorin.act("handhold");
+			jorin.ride(Track.from(339.3, 86.0, 262.6).to(50, 340.6, 86.0, 260.6).to(150, 347.4, 86.0, 260.6).to(90, 350.4, 86.0, 263.4).to(160, 357.4, 85.7, 263.8).level(), null);
+		});
+		with(s, who, one -> {
+			one.at(Where.map(339.6, 86.0, 263.6, 180.0F));
+			one.act("handhold");
+			one.ride(Track.from(339.8, 86.0, 263.2).to(50, 340.4, 86.0, 261.4).to(150, 347.0, 86.0, 261.4).to(90, 349.8, 86.0, 264.2).to(160, 357.4, 85.7, 264.6).level(), null);
+		});
 	}
 
 	/** Row by row they get up and go after him, past everybody. */
 	private static void rise(VoyageSession s) {
 		for (int i = 0; i < ROWS.length; i++) {
-			Actor jaw = s.actor("m8.sits." + i);
-
-			if (jaw != null) {
-				s.after(4 + (ROWS.length - i) * 5, () -> {
-					jaw.pose(Actor.Pose.STAND);
-					s.walk(jaw, Where.map(348.6, 86.0, 262.0 + jaw.id % 5, -90.0F), 3.4, () -> s.dismiss(jaw.key));
-				});
-			}
+			int number = i;
+			with(s, "m8.sits." + i, jaw -> s.after(4 + (ROWS.length - number) * 6, () -> {
+				jaw.pose(Actor.Pose.STAND);
+				s.walk(jaw, Where.map(350.6, 86.0, 262.6 + number % 4 * 0.9, -90.0F), 3.4, () -> s.dismiss(jaw.key));
+			}));
 		}
 	}
 

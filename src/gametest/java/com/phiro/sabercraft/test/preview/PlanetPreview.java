@@ -42,7 +42,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --backs                                shows faces seen from behind in magenta (what is inside out or one-sided)
  * --sample area class#method             first builds a static method(Canvas) into an area (to try something out)
  * --actor "look,act,held,pose,age,speed[,yaw] [key=value..]" out.png   an actor (a strip: age 0-2/8), see {@link ActorSheet}
- * --stand "look,act,held,pose,age,x,y,z,yaw[,pitch,head,headpitch,progress]"   an actor in the views after it ("-": none any more)
+ * --stand "look,act,held,pose,age,x,y,z,yaw[,pitch,head,headpitch,progress,state]"   an actor in the views after it ("-": none any more)
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
  * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them

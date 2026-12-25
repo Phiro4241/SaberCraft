@@ -224,7 +224,12 @@ public final class Afternoon {
 					creeps(s, task);
 					Town.built(s);
 				})
-				.tick(Afternoon::calls);
+				.tick(Afternoon::calls)
+				.tick(s -> {
+					if (!id.equals("boats")) {
+						Moorings.swim(s);
+					}
+				});
 	}
 
 	/** It is done: what it cost in light, and what the town has now. */
@@ -300,6 +305,7 @@ public final class Afternoon {
 
 	private static void tick(VoyageSession s) {
 		calls(s);
+		Moorings.swim(s);
 
 		if (over(s) && !s.has("tmp.m8.dark")) {
 			s.set("tmp.m8.dark");

@@ -77,9 +77,8 @@ final class GateFront {
 			Actor shuttle = Town.thing(s, "m8.shuttle", "shuttle", Where.map(410.0, 150.0, 262.0, 90.0F));
 			s.sound("voyage.freighter_pass", Where.map(340.0, 110.0, 250.0, 0.0F).at(), 5.0F, 0.9F);
 			shuttle.ride(Track.from(410.0, 150.0, 262.0).to(90, 344.0, 122.0, 250.0).to(110, 312.0, 112.0, 214.0).to(70, 314.5, 104.6, 202.0), () -> s.sound("voyage.ship_land", Where.of("town.dock.pad2").at(), 4.0F, 0.8F));
-			s.after(30, () -> s.overhear("kestrel", "m8.land.1"));
-			s.after(150, () -> s.radio("kestrel", "m8.land.1"));
-			s.after(250, () -> s.radio("kestrel", "m8.land.2"));
+			s.after(50, () -> s.radio("kestrel", "m8.land.1"));
+			s.after(210, () -> s.radio("kestrel", "m8.land.2"));
 		} else {
 			Town.thing(s, "m8.shuttle", "shuttle", Where.of("town.dock.pad2").plus(0.0, 0.6, 0.0));
 		}

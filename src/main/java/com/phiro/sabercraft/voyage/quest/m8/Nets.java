@@ -19,9 +19,9 @@ final class Nets {
 	private static final String ID = "nets";
 	/** The nets hung out to be mended, and where in them the holes are. */
 	private static final List<Where> POLES = List.of(
-			Where.map(294.6, 86.0, 298.2, 0.0F), Where.map(298.8, 86.0, 300.4, 90.0F), Where.map(296.8, 86.0, 303.8, 0.0F));
+			Where.map(287.6, 86.0, 298.0, 0.0F), Where.map(294.8, 86.0, 297.8, 0.0F), Where.map(299.6, 86.0, 295.6, 90.0F));
 	private static final List<Vec3> HOLES = List.of(
-			new Vec3(293.7, 87.3, 298.2), new Vec3(298.8, 87.0, 301.2), new Vec3(298.8, 87.6, 299.4), new Vec3(296.1, 87.2, 303.8));
+			new Vec3(286.7, 87.3, 298.0), new Vec3(295.7, 87.0, 297.8), new Vec3(299.6, 87.6, 294.8), new Vec3(293.9, 87.2, 297.8));
 	/** The two ropes at the head of the slipway, and what hangs between them. */
 	private static final Where LEFT = Where.map(310.2, 86.0, 275.4, 0.0F);
 	private static final Where RIGHT = Where.map(310.2, 86.0, 283.0, 180.0F);

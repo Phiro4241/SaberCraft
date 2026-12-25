@@ -12,8 +12,8 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: dusk under the lamp: somebody ought to say something, and nobody can. */
 final class Speech {
 	/** Where she stands in the end: on a crate beneath the lamp. */
-	static final Where CRATE = Where.map(341.6, 86.0, 264.7, 90.0F);
-	static final Where PLAYER = Where.map(334.2, 86.0, 264.9, -90.0F);
+	static final Where CRATE = Where.map(338.6, 86.0, 264.7, 90.0F);
+	static final Where PLAYER = Where.map(333.6, 86.0, 264.9, -90.0F);
 	/** The crowd in rows across the mole: look, x, z, what they hold. */
 	private static final Object[][] CROWD = {
 			{"docker:4", 331.4, 262.9, "harpoon"}, {"woman:6", 331.8, 266.6, ""}, {"fisher:4", 330.3, 265.4, "rod"}, {"old:7", 330.0, 263.7, "basket"},
@@ -60,28 +60,28 @@ final class Speech {
 		Vec3 crate = CRATE.at();
 		Actor box = Town.thing(s, "m8.crate", "crate:1", Where.map(crate.x, 86.0, crate.z, 12.0F));
 		box.scale = 0.8F;
-		stands(s, "sefa", 339.2, 262.4, "book", "");
-		stands(s, "marl", 337.0, 262.2, "", "crossed");
-		stands(s, "dax", 336.6, 267.0, "", "hips");
-		stands(s, "rorrak", 335.2, 268.0, "", "");
-		stands(s, "mira", 338.4, 267.2, "", "");
-		stands(s, "juna", 334.8, 262.0, "wrench", "");
-		stands(s, "ansa", 336.0, 263.0, "", "crossed");
-		stands(s, "kestrel", 333.2, 262.2, "", "crossed");
-		stands(s, "bo", 338.0, 261.4, "", "");
-		stands(s, "wenna", 340.2, 267.9, "", "listen");
+		stands(s, "sefa", 336.8, 262.2, "book", "");
+		stands(s, "marl", 335.6, 262.3, "", "crossed");
+		stands(s, "dax", 334.4, 266.9, "", "hips");
+		stands(s, "rorrak", 332.6, 268.0, "", "");
+		stands(s, "mira", 336.2, 267.4, "", "");
+		stands(s, "juna", 333.2, 262.0, "wrench", "");
+		stands(s, "ansa", 334.6, 263.2, "", "crossed");
+		stands(s, "kestrel", 331.2, 262.0, "", "crossed");
+		stands(s, "bo", 337.0, 261.4, "", "");
+		stands(s, "wenna", 338.0, 267.8, "", "listen");
 		Crew.elin(s);
 
 		if (s.has("c2.hale.saved")) {
-			stands(s, "hale", 342.6, 268.4, "", "");
+			stands(s, "hale", 340.4, 268.2, "", "");
 		}
 
 		if (Afternoon.tamsin(s)) {
-			stands(s, "tamsin", 333.0, 267.6, "rope", "");
+			stands(s, "tamsin", 330.4, 268.0, "rope", "");
 		}
 
 		if (s.has("c2.gate")) {
-			stands(s, "tarn", 339.0, 265.9, "letter", "");
+			stands(s, "tarn", 334.7, 265.8, "letter", "");
 		}
 
 		for (int i = 0; i < CROWD.length; i++) {
@@ -105,23 +105,23 @@ final class Speech {
 	/** The shortest speech this town has ever heard. */
 	static Film film() {
 		Film film = Film.of("m8.speech").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell");
-		film.shot(84, Point.at(326.4, 88.9, 262.0), Point.at(341.4, 87.4, 264.8), Point.at(328.0, 88.7, 262.4), Point.at(341.4, 87.6, 264.8)).without()
+		film.shot(84, Point.at(326.4, 88.9, 262.0), Point.at(338.4, 87.4, 264.8), Point.at(328.0, 88.7, 262.4), Point.at(338.4, 87.6, 264.8)).without()
 				.at(6, s -> {
 					Actor sefa = s.actor("sefa");
 
 					if (sefa != null) {
-						s.walk(sefa, Where.map(341.0, 86.0, 263.8, 0.0F), 1.3, () -> up(s));
+						s.walk(sefa, Where.map(338.0, 86.0, 263.7, 0.0F), 1.1, () -> up(s));
 					}
 				})
 				.show(58, s -> s.sound("voyage.crate_scrape", CRATE.at(), 0.7F, 1.0F));
-		film.shot(120, Point.at(338.9, 87.5, 265.8), Point.at(341.6, 88.25, 264.7), Point.at(339.2, 87.6, 265.6), Point.at(341.6, 88.3, 264.7)).fov(0.72).without()
+		film.shot(120, Point.at(336.2, 87.6, 265.9), Point.at(338.6, 88.35, 264.7), Point.at(336.4, 87.7, 265.7), Point.at(338.6, 88.4, 264.7)).fov(0.72).without()
 				.at(0, Speech::up)
 				.say(22, "sefa", "m8.speech.1");
-		film.shot(96, Point.at(342.7, 88.9, 263.9), Point.at(335.0, 87.2, 265.4), Point.at(342.8, 89.0, 264.3), Point.at(335.0, 87.2, 265.0)).fov(0.86)
+		film.shot(96, Point.at(339.7, 89.0, 263.9), Point.at(332.0, 87.2, 265.4), Point.at(339.8, 89.1, 264.2), Point.at(332.0, 87.2, 265.0)).fov(0.86)
 				.say(8, "sefa", "m8.speech.2");
-		film.shot(116, Point.at(339.4, 87.9, 263.6), Point.at(341.6, 88.35, 264.7), Point.at(339.6, 87.9, 263.7), Point.at(341.6, 88.35, 264.7)).fov(0.62).without()
+		film.shot(116, Point.at(336.6, 87.9, 263.5), Point.at(338.6, 88.45, 264.7), Point.at(336.8, 87.95, 263.6), Point.at(338.6, 88.45, 264.7)).fov(0.62).without()
 				.say(6, "sefa", "m8.speech.3");
-		film.shot(64, Point.at(335.4, 87.6, 263.8), Point.at(336.6, 87.5, 267.0), Point.at(335.2, 87.6, 264.0), Point.at(336.6, 87.5, 267.0)).fov(0.7).without()
+		film.shot(64, Point.at(333.2, 87.6, 263.9), Point.at(334.4, 87.5, 266.9), Point.at(333.0, 87.6, 264.1), Point.at(334.4, 87.5, 266.9)).fov(0.7).without()
 				.show(18, s -> {
 					Actor dax = s.actor("dax");
 
@@ -131,7 +131,7 @@ final class Speech {
 				})
 				.say(8, "sefa", "m8.speech.4");
 		// Behind them, over the edge, without a sound.
-		film.shot(150, Point.at(345.6, 86.9, 267.6), Point.at(350.4, 85.9, 262.6), Point.at(345.2, 87.4, 268.0), Point.at(350.0, 86.2, 262.4)).without()
+		film.shot(150, Point.at(345.6, 87.3, 268.9), Point.at(351.4, 85.9, 262.6), Point.at(345.0, 87.7, 269.2), Point.at(351.0, 86.2, 262.4)).without()
 				.at(0, s -> {
 					s.tideHold(Night.EDGE);
 					s.hourTo(20.3, 140);

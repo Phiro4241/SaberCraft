@@ -156,6 +156,8 @@ public final class Life {
 
 				if (!day.look().isEmpty()) {
 					actor.look = day.look();
+				} else if (who.equals("denn") && s.has("c2.denn.free")) {
+					actor.look = "denn:bare";
 				}
 
 				s.add(actor);

@@ -256,11 +256,12 @@ final class ActorSheet {
 		String[] f = spec.split(",", -1);
 		float[] n = new float[8];
 
-		for (int i = 5; i < f.length; i++) {
+		for (int i = 5; i < Math.min(f.length, 13); i++) {
 			n[i - 5] = Float.parseFloat(f[i]);
 		}
 
 		OfflineActor actor = new OfflineActor(f[0], 7, 100.0F);
+		actor.state = f.length > 13 ? Integer.parseInt(f[13]) : actor.state;
 		actor.held = f[2].equals("-") ? "" : f[2].isEmpty() ? actor.held : f[2];
 		actor.pose = f[3].isEmpty() ? actor.pose : Actor.Pose.valueOf(f[3]);
 		actor.progress = f.length > 12 ? n[7] : 0.0F;

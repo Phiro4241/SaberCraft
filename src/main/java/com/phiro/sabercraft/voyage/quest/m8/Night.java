@@ -29,7 +29,7 @@ final class Night {
 
 	/** A stage of the night: nobody else about, no journeys, the clock stands. */
 	static Quest.Stage at(Quest quest, String id, double hour, float tide) {
-		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide));
+		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide)).tick(Moorings::swim);
 	}
 
 	private static void set(VoyageSession s, float tide) {
@@ -53,9 +53,16 @@ final class Night {
 			Lamps.fill(s, 1.0F);
 		}
 
-		if (s.has("c2.nets")) {
-			Nets.hang(s, 1.0F);
-		}
+		// (What the stage before took away, as it was in the afternoon.)
+		s.after(1, () -> {
+			if (s.has("c2.nets") && s.actor("m8.net") == null) {
+				Nets.hang(s, 1.0F);
+			}
+
+			if (s.has("c2.boats") && s.actor("m8.boat.0") == null) {
+				Moorings.lie(s);
+			}
+		});
 	}
 
 	static String stage(VoyageSession s) {

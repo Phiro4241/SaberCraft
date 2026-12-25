@@ -137,4 +137,21 @@ final class Moorings {
 			boat.body(1.15F, 0.42F);
 		}
 	}
+
+	/** They lie on the fog, wherever it stands. */
+	static void swim(VoyageSession s) {
+		if (!s.has("c2.boats")) {
+			return;
+		}
+
+		double at = VoyageSession.tideHeight(s.tide()) + 0.2;
+
+		for (int i = 0; i < ROW.length; i++) {
+			Actor boat = s.actor("m8.boat." + i);
+
+			if (boat != null && Math.abs(boat.y - at) > 0.02) {
+				boat.y += Math.clamp(at - boat.y, -0.12, 0.12);
+			}
+		}
+	}
 }
