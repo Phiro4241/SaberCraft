@@ -263,6 +263,8 @@ public final class Mission3 {
 	}
 
 	public static List<Film> films() {
-		return Films3.all();
+		List<Film> films = Films3.all();
+		films.forEach(Film::sheathed);
+		return films;
 	}
 }

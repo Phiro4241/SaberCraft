@@ -37,6 +37,7 @@ public final class Mission1 {
 		films.addAll(Harbour.films());
 		films.addAll(FogWalk.films());
 		films.addAll(Evening.films());
+		films.forEach(Film::sheathed);
 		return films;
 	}
 

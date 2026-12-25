@@ -54,6 +54,10 @@ final class FilmRun {
 			this.session.tp(at);
 		}
 
+		if (this.film.sheathed) {
+			Kit.hands(this.session, false);
+		}
+
 		this.stand = this.session.pos();
 	}
 

@@ -82,6 +82,8 @@ public final class Film {
 	public @Nullable String music;
 	/** Whether it may be skipped. */
 	public boolean skips = true;
+	/** The player has the blade put away in it, however they came. */
+	public boolean sheathed;
 
 	private Film(String id) {
 		this.id = id;
@@ -206,6 +208,12 @@ public final class Film {
 	/** The fades of the last shot are white. */
 	public Film white() {
 		this.shots.getLast().white = true;
+		return this;
+	}
+
+	/** The blade is put away before its first picture. */
+	public Film sheathed() {
+		this.sheathed = true;
 		return this;
 	}
 

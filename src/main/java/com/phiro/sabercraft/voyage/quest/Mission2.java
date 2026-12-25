@@ -36,6 +36,8 @@ public final class Mission2 {
 		films.addAll(Town.films());
 		films.addAll(Climb.films());
 		films.addAll(Lantern.films());
+		// (In the one with the light the blade may well be what gives it.)
+		films.stream().filter(film -> !film.id.equals("m2.light")).forEach(Film::sheathed);
 		return films;
 	}
 }

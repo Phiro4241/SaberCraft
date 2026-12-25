@@ -243,6 +243,7 @@ public final class Films4 {
 					s.cast("kestrel", "falcon:quarters.table").act("crossed");
 				})
 				.shot(130, Point.from("falcon:bunk", 1.2, 1.5, 2.0), Point.near("elin", 0.0, 0.3, 0.0), Point.from("falcon:bunk", 1.0, 1.3, 1.7), Point.near("elin", 0.0, 0.3, 0.0))
+				.without()
 				.fadeIn(26)
 				.shot(110, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))
 				.fov(0.8)

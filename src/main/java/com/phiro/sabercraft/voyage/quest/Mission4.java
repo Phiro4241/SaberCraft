@@ -545,6 +545,9 @@ public final class Mission4 {
 	}
 
 	public static List<Film> films() {
-		return Films4.all();
+		List<Film> films = Films4.all();
+		// (Only before the fight in the yard it stays where it is.)
+		films.stream().filter(film -> !film.id.equals("m4.alarm")).forEach(Film::sheathed);
+		return films;
 	}
 }
