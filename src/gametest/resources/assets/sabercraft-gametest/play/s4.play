@@ -7,7 +7,7 @@ expect at:s4.a
 at 361.5 ~ 303 -135 12; wait 60
 shot s4_a_people
 cam 372 68 300 100 18; wait 5; shot s4_a_row; cam off
-by s4.board.a 2.2; wait 5; use s4.board.a; wait 40; shot s4_a_board
+by s4.board.a 2.2; use s4.board.a; wait 40; cam @s4.board.a 0.2 0.3 2.6; wait 3; shot s4_a_board; cam off
 by nilo
 talk nilo; through 2; expect s4.bet=20
 by kesh; talk kesh; through 1
@@ -24,7 +24,7 @@ at 602 ~ 455 -130 10; wait 60; shot s4_b_people
 by juna; talk juna; shot s4_b_juna; through 1 1 2
 by twin; talk twin; through 1
 at 556 ~ 322 150 5; wait 60; shot s4_b_rock
-by twin2 2.4 0.8; wait 10; shot s4_b_twin2; talk twin2; through 2 1 1; wait 10; expect s4.twin.key
+by twin2; wait 10; shot s4_b_twin2; talk twin2; through 2 1 1; wait 10; expect s4.twin.key
 quit; wait 30; again; wait 60; expect at:s4.b,s4.twin.key
 at 602 ~ 455 -130 10; wait 40; by kesh; talk kesh; through 1
 by juna; talk juna; through 1

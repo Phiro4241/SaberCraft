@@ -19,9 +19,12 @@ public final class FilmsS4 {
 	}
 
 	private static Point by(Course course, double blocks, double side, double up) {
-		Where at = Grid.beside(course, blocks, side);
-		double floor = Math.max(at.at().y, course.at(blocks / 2.0).y);
-		return Point.at(at.at().x, floor + up, at.at().z);
+		Where at = Grid.beside(course, Math.max(blocks, 0.0), side);
+		double floor = Math.max(at.at().y, course.at(Math.max(blocks, 0.0) / 2.0).y);
+		// (A course has nothing before its line: straight back from there.)
+		double back = Math.min(blocks, 0.0);
+		double a = Math.toRadians(course.yaw(0.5));
+		return Point.at(at.at().x - Math.sin(a) * back, floor + up, at.at().z + Math.cos(a) * back);
 	}
 
 	private static Point line(Course course, double blocks, double up) {
