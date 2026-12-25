@@ -56,6 +56,7 @@ public final class Voyage {
 
 	public static void init() {
 		Aboard.init();
+		Folk.init();
 		ServerTickEvents.END_SERVER_TICK.register(Voyage::tick);
 		ServerPlayNetworking.registerGlobalReceiver(VoyageActionPayload.TYPE, (payload, context) -> action(context.player(), payload));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> server.execute(() -> joined(handler.getPlayer())));

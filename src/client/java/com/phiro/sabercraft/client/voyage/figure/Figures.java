@@ -1,0 +1,296 @@
+package com.phiro.sabercraft.client.voyage.figure;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.BlockAndLightGetter;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.interior.CrewActors;
+import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.voyage.ActorModels;
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
+
+/**
+ * Phase 34: everyone who walks on two legs in the second chapter. A look is a body ({@link Build})
+ * dressed once by {@link Wardrobe}; every actor has a {@link Motion} of its own that moves it.
+ *
+ * <p>A new look: a method in {@link Looks} (or {@link Crowds}) that makes a {@link FigureModel}, put
+ * into its table. A new act: a case in {@link Acts}. A new thing to hold: an entry in {@link Things}.
+ */
+public final class Figures {
+	/** Makes a look from what stands after its name's colon. */
+	@FunctionalInterface
+	interface Maker {
+		FigureModel make(String variant);
+	}
+
+	private static final Map<String, Maker> MAKERS = new HashMap<>();
+	private static final Map<String, FigureModel> MODELS = new HashMap<>();
+	static final FigureModel.Pen PEN = new FigureModel.Pen();
+	private static @Nullable BlockAndLightGetter level;
+	private static BlockPos corner = BlockPos.ZERO;
+
+	private Figures() {
+	}
+
+	/** Makes all looks known to {@link ActorModels}. */
+	public static void init() {
+		Looks.all(MAKERS);
+
+		for (String name : MAKERS.keySet()) {
+			ActorModels.add(name, Figures::draw);
+		}
+
+		ActorModels.add("echo", Figures::draw);
+		Droids.init();
+		Voices.init();
+	}
+
+	/** The level that lights them (none in the offline preview: then each block lights what is in it). */
+	public static void level(@Nullable BlockAndLightGetter in, BlockPos origin) {
+		level = in;
+		corner = origin;
+	}
+
+	/** The names of all looks (for the contact sheets). */
+	public static Iterable<String> looks() {
+		return new java.util.TreeSet<>(MAKERS.keySet());
+	}
+
+	static FigureModel model(String look) {
+		FigureModel model = MODELS.get(look);
+
+		if (model == null) {
+			int colon = look.indexOf(':');
+			String name = colon < 0 ? look : look.substring(0, colon);
+			Maker maker = MAKERS.get(name);
+
+			if (maker == null) {
+				SaberCraft.LOGGER.warn("Voyage: no look {}", look);
+				maker = MAKERS.get("man");
+			}
+
+			model = maker.make(colon < 0 ? "" : look.substring(colon + 1));
+			MODELS.put(look, model);
+		}
+
+		return model;
+	}
+
+	/** How tall a look is, and how broad with its arms (blocks; for {@code Folk}). */
+	public static float[] size(String look) {
+		Build b = model(look).build;
+		return new float[] {b.height(), (b.shoulderX() + b.armW) * 2.0F};
+	}
+
+	/** How many quads a look has at each detail (for the preview). */
+	public static int quads(String look, int detail) {
+		return model(look).details[detail].length;
+	}
+
+	/** Drawn by {@link ActorScene}: the pen stands at the feet, turned the way it looks. */
+	static void draw(MeshBuilder b, ActorView a, int detail) {
+		boolean echo = a.model.equals("echo");
+		Motion m;
+
+		if (a.kept instanceof Motion kept) {
+			m = kept;
+		} else {
+			String look = echo ? a.variant : a.def.look();
+			m = new Motion(model(look), seed(look, a));
+			a.kept = m;
+		}
+
+		m.update(a);
+		boolean whirls = m.whirl != 0.0F;
+
+		if (whirls) {
+			b.push().rotateY(m.whirl);
+		}
+
+		FigureModel.Pen pen = PEN;
+		pen.take(b, m.rig.m, Rig.COUNT);
+		pen.light = light(a, m.b.height() * 0.6F, m.at);
+		pen.time = m.t;
+		pen.seed = m.seed;
+		pen.echo = echo;
+		pen.tall = m.b.height() * a.def.scale();
+
+		if (echo) {
+			Vec3 eye = ActorScene.eye();
+			pen.eyeX = (float) eye.x;
+			pen.eyeY = (float) eye.y;
+			pen.eyeZ = (float) eye.z;
+			// It wavers now and then, as something half remembered does.
+			pen.echoStrength = 0.86F + 0.14F * m.wander(m.t * 1.7F, 101) - 0.35F * Motion.step(0.72F, 0.9F, m.wander(m.t * 0.6F, 102));
+		}
+
+		pen.groups = groups(m, a);
+		m.model.draw(b, pen, detail);
+
+		if (m.right != null) {
+			thing(b, m, m.right, -1, pen, detail);
+		}
+
+		if (m.left != null) {
+			thing(b, m, m.left, 1, pen, detail);
+		}
+
+		if (detail > 0) {
+			Sparks.draw(b, m, pen, detail);
+		}
+
+		if (whirls) {
+			b.pop();
+		}
+	}
+
+	/** Its own number: from what stands after the look's last colon, else from its key. */
+	private static int seed(String look, ActorView a) {
+		int colon = look.lastIndexOf(':');
+
+		if (colon >= 0) {
+			try {
+				return Integer.parseInt(look.substring(colon + 1)) * 7717 + look.charAt(0);
+			} catch (NumberFormatException e) {
+				return look.hashCode();
+			}
+		}
+
+		return a.def.key().hashCode();
+	}
+
+	private static int groups(Motion m, ActorView a) {
+		Stance s = m.shown();
+		int groups = 1 << FigureModel.ALWAYS;
+		groups |= s.v[Stance.LIDS] > 0.5F ? 1 << FigureModel.LIDS : 0;
+		groups |= s.v[Stance.MOUTH] > 0.5F ? 1 << FigureModel.SPEAKS : 1 << FigureModel.SILENT;
+		// (Whoever holds something in the hand has it shut.)
+		boolean right = s.v[Stance.HAND_R + Stance.OPEN] > 0.5F && (m.right == null || m.right.carry > 1 || m.right.hold == Things.Hold.PALM);
+		boolean left = s.v[Stance.HAND_L + Stance.OPEN] > 0.5F && m.left == null;
+		groups |= 1 << (right ? FigureModel.OPEN_R : FigureModel.FIST_R) | 1 << (left ? FigureModel.OPEN_L : FigureModel.FIST_L);
+		groups |= (a.state() & 1) != 0 ? 1 << FigureModel.EXTRA_1 : 1 << FigureModel.EXTRA_2;
+		return groups;
+	}
+
+	/** One light for the whole figure, soft from block to block. */
+	static int light(ActorView a, float height, BlockPos.MutableBlockPos at) {
+		BlockAndLightGetter in = level;
+
+		if (in == null) {
+			return -2;
+		}
+
+		float up = Math.min(1.1F, height) * a.def.scale();
+		double x = a.x - 0.5;
+		double z = a.z - 0.5;
+		int x0 = Mth.floor(x);
+		int z0 = Mth.floor(z);
+		float fx = (float) (x - x0);
+		float fz = (float) (z - z0);
+		int y = Mth.floor(a.y + up);
+		float block = 0.0F;
+		float sky = 0.0F;
+		float all = 0.0F;
+
+		for (int i = 0; i < 4; i++) {
+			float w = ((i & 1) == 0 ? 1.0F - fx : fx) * ((i & 2) == 0 ? 1.0F - fz : fz);
+
+			if (w < 0.02F) {
+				continue;
+			}
+
+			at.set(corner.getX() + x0 + (i & 1), corner.getY() + y, corner.getZ() + z0 + (i >> 1));
+			int lb = in.getBrightness(LightLayer.BLOCK, at);
+			int ls = in.getBrightness(LightLayer.SKY, at);
+
+			// (A solid block beside it is no shadow.)
+			if (lb == 0 && ls == 0 && in.getBlockState(at).canOcclude()) {
+				continue;
+			}
+
+			block += lb * w;
+			sky += ls * w;
+			all += w;
+		}
+
+		if (all <= 0.0F) {
+			return LightCoordsUtil.pack(3, 0);
+		}
+
+		return Math.round(block / all * 16.0F) | Math.round(sky / all * 16.0F) << 16;
+	}
+
+	// --- What is in the hands ---------------------------------------------------------------------------------
+
+	private static final float[] FIST = new float[3];
+	private static final float[] GRIP = new float[3];
+	private static final float[] SIDE = new float[3];
+
+	private static void thing(MeshBuilder b, Motion m, Things.Thing thing, int side, FigureModel.Pen pen, int detail) {
+		if (thing.hold == Things.Hold.RING) {
+			ring(b, m, thing, side, pen);
+			return;
+		}
+
+		int groups = pen.groups;
+		pen.groups = 1;
+		thing.model(side).draw(b, pen, detail);
+		pen.groups = groups;
+
+		if (thing.hold == Things.Hold.SABER) {
+			float out = m.bladeOut;
+
+			if (out > 0.02F) {
+				int o = (side < 0 ? Rig.ITEM_R : Rig.ITEM_L) * Rig.N;
+				float[] w = m.rig.m;
+				b.push().translate(w[o + 9], w[o + 10], w[o + 11]).basis(new Vector3f(w[o], w[o + 1], w[o + 2]), new Vector3f(w[o + 3], w[o + 4], w[o + 5]),
+						new Vector3f(w[o + 6], w[o + 7], w[o + 8]));
+				float hum = 1.0F + 0.012F * Mth.sin(m.t * 31.0F);
+
+				if (pen.echo) {
+					b.layer(MeshBuilder.Layer.GLOW).fullBright().colourAlpha(0x90FFF2D0).fit(0).box(-0.018F, 0.11F, -0.018F, 0.018F, 0.11F + Things.BLADE * out, 0.018F);
+				} else {
+					CrewActors.blade(b, 0.11F, 0.11F + Things.BLADE * out * hum, thing.colour);
+				}
+
+				b.pop();
+			}
+		}
+	}
+
+	private static void ring(MeshBuilder b, Motion m, Things.Thing thing, int side, FigureModel.Pen pen) {
+		int o = (side < 0 ? Rig.ITEM_R : Rig.ITEM_L) * Rig.N;
+		float[] w = m.rig.m;
+
+		for (int i = 0; i < 3; i++) {
+			FIST[i] = w[o + 9 + i];
+			GRIP[i] = w[o + 3 + i];
+			SIDE[i] = w[o + 6 + i];
+		}
+
+		Vec3 eye = ActorScene.eye();
+		boolean spins = m.act.equals("windup.spin") || m.act.equals("strike.spin") || m.act.equals("windup.whirl") || m.act.equals("strike.whirl") || m.act.equals("cast");
+		m.spin += ((spins ? 22.0F : 0.0F) - m.spin) * Math.min(1.0F, m.dt * 5.0F);
+		m.ringAngle = (m.ringAngle + m.spin * m.dt) % Mth.TWO_PI;
+
+		if (m.spin < 0.5F) {
+			// It comes to rest with a blade where the hold wants it.
+			m.ringAngle += (Math.round(m.ringAngle / Mth.PI) * Mth.PI - m.ringAngle) * Math.min(1.0F, m.dt * 8.0F);
+		}
+
+		boolean lit = !thing.is("ringstaff");
+		float blur = Mth.clamp((m.spin - 6.0F) / 14.0F, 0.0F, 1.0F);
+		CrewActors.ringSaber(b, FIST, GRIP, SIDE, m.ringAngle, lit ? m.bladeOut : 0.0F, lit ? Mth.clamp(m.bladeOut * 1.6F - 0.6F, 0.0F, 1.0F) : 0.0F, thing.colour, lit ? blur : 0.0F,
+				new Vector3f((float) eye.x, (float) eye.y, (float) eye.z));
+	}
+}

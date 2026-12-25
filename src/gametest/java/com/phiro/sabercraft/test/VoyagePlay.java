@@ -50,6 +50,7 @@ import com.phiro.sabercraft.voyage.Where;
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
  */
@@ -182,6 +183,22 @@ public final class VoyagePlay {
 			}
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
+			case "cast" -> this.server(s -> {
+				var actor = s.cast(first, words[2], Where.map(number(words, 3, 0), number(words, 4, 0), number(words, 5, 0), (float) number(words, 6, 0)));
+
+				if (words.length > 7 && !words[7].equals("-")) {
+					actor.act(words[7]);
+				}
+
+				if (words.length > 8 && !words[8].equals("-")) {
+					actor.hold(words[8]);
+				}
+
+				if (words.length > 9) {
+					actor.pose(com.phiro.sabercraft.voyage.Actor.Pose.valueOf(words[9]));
+				}
+			});
+			case "walkto" -> this.server(s -> s.walk(s.actor(first), Where.map(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0), 0.0F), number(words, 5, 1.6), null));
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");

@@ -61,7 +61,7 @@ public final class ActorModels {
 		}
 
 		ready = true;
-		com.phiro.sabercraft.client.interior.CrewActors.init();
+		com.phiro.sabercraft.client.voyage.figure.Figures.init();
 	}
 
 	/** Someone whose model is missing: a grey figure, so that it is noticed. */

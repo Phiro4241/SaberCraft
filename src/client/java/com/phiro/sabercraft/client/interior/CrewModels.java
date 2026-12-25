@@ -1086,7 +1086,7 @@ final class CrewModels {
 	}
 
 	/** A blade from {@code from} to {@code to} along y: a white core in its colour's glow. */
-	private static void blade(MeshBuilder b, float from, float to, int colour) {
+	static void blade(MeshBuilder b, float from, float to, int colour) {
 		float lo = Math.min(from, to);
 		float hi = Math.max(from, to);
 		float out = Math.signum(to - from);

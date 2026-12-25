@@ -1,0 +1,54 @@
+# The names of the people of the second chapter (those who are not in cast.txt). (Phase 34)
+
+$who.sefa = Sefa Brann | Sefa Brann
+$who.oswin = Oswin Teel | Oswin Teel
+$who.juna = Juna Falk | Juna Falk
+$who.marl = Marl Quint | Marl Quint
+$who.bo = Bo Harkin | Bo Harkin
+$who.oda = Schwester Oda | Sister Oda
+$who.pip = Pip | Pip
+$who.ansa = Dr. Ansa Reik | Dr. Ansa Reik
+$who.nilo = Nilo Pask | Nilo Pask
+$who.bexa = Bexa Pask | Bexa Pask
+$who.tarn = Tarn Velis | Tarn Velis
+$who.denn = Korporal Denn Aro | Corporal Denn Aro
+$who.hesk = Hesk | Hesk
+$who.merrit = Der alte Merrit | Old Merrit
+$who.caro = Caro | Caro
+$who.seventeen = Siebzehn | Seventeen
+$who.wenna = Wenna | Wenna
+$who.ilyra = Ilyra Voss | Ilyra Voss
+$who.elin = Elin Hale | Elin Hale
+$who.thorne = Direktorin Thorne | Director Thorne
+$who.stroud = Captain Varrik Stroud | Captain Varrik Stroud
+$who.vane = Kommodore Ister Vane | Commodore Ister Vane
+# (Before and after he has said his name.)
+$who.jorin = Die Schattenklinge | The Shadowblade
+$who.jorin.named = Jorin | Jorin
+$who.corin = Corin | Corin
+$who.rusk = Rusk | Rusk
+$who.kesh = Kesh | Kesh
+$who.twin = Der eine Zwilling | The one twin
+$who.twin2 = Der andere Zwilling | The other twin
+# Whoever has no name of their own.
+$who.storm = Sturmtruppler | Stormtrooper
+$who.shock = Schocktruppler | Shock trooper
+$who.scout = Späher | Scout
+$who.heavy = Schwerer Truppler | Heavy trooper
+$who.elite = Elitewache | Elite guard
+$who.officer = Offizier | Officer
+$who.docker = Hafenarbeiter | Docker
+$who.fisher = Fischer | Fisher
+$who.farmer = Farmer | Farmer
+$who.woman = Frau | Woman
+$who.man = Mann | Man
+$who.child = Kind | Child
+$who.old = Alte Seele | Old soul
+$who.rebel = Rebell | Rebel
+$who.scientist = Forscher | Scientist
+$who.patient = Patient | Patient
+$who.prisoner = Gefangener | Prisoner
+$who.dockdroid = Ladedroide | Dock droid
+$who.repair = Reparaturdroide | Repair droid
+$who.probe = Sondendroide | Probe droid
+$who.interrogator = Verhördroide | Interrogation droid
