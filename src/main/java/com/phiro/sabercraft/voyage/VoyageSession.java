@@ -764,6 +764,13 @@ public final class VoyageSession {
 		threat.until = Math.max(threat.until, this.ticks + ticks);
 	}
 
+	/** Nobody is after the player any more, as from now (a bout is over). */
+	public void threatOff() {
+		if (this.data.get(Threat.class) instanceof Threat threat) {
+			threat.until = this.ticks;
+		}
+	}
+
 	/** What the client knows of it. */
 	private boolean threatTold;
 

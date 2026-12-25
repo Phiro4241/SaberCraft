@@ -133,7 +133,7 @@ final class Minds {
 		}
 
 		// A fight: everybody runs.
-		boolean fight = s.threatened();
+		boolean fight = s.threatened() && !this.life.sport;
 
 		if (fight && !this.danger) {
 			this.danger = true;

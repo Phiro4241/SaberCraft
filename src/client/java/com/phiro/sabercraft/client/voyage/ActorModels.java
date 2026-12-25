@@ -55,8 +55,19 @@ public final class ActorModels {
 
 	public static @Nullable Model of(String look) {
 		init();
-		return ALL.get(look);
+		Model model = ALL.get(look);
+		return model == null && look.equals("prop") ? PROP : model;
 	}
+
+	/** {@code prop:<id>} or {@code prop:<id>:<variant>}: any prop of the land as a thing that can be moved or taken away. */
+	private static final Model PROP = (b, a, detail) -> {
+		String[] name = a.variant.split(":");
+		com.phiro.sabercraft.client.planet.PropModels.Model model = com.phiro.sabercraft.client.planet.PropModels.of(name[0]);
+
+		if (model != null) {
+			model.draw(b, name.length > 1 ? Integer.parseInt(name[1]) : 0);
+		}
+	};
 
 	public static float range(String look) {
 		return RANGE.getOrDefault(look, 96.0F);

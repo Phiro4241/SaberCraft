@@ -98,6 +98,18 @@ public final class Skies implements Feature {
 		}
 	}
 
+	/** Whether nobody of the harbour's day has the second pad; if so nobody comes there for so many ticks (a quest or a small event has it). */
+	public static boolean pad(VoyageSession s, int ticks) {
+		Sky sky = sky(s);
+
+		if (!sky.docked.isEmpty()) {
+			return false;
+		}
+
+		sky.dock = Math.max(sky.dock, ticks);
+		return true;
+	}
+
 	/** Flies a ship along a track as a ship does (leans into turns, keeps its nose up); at its end it turns to endYaw (NaN: not). */
 	public static void fly(VoyageSession s, Actor ship, Track track, float endYaw, @Nullable Runnable then) {
 		start(s, ship, new Flown(ship, track, endYaw, then));

@@ -39,6 +39,9 @@ public final class Life {
 	/** How many without a name there may be (-1: as the hour and the place have it). */
 	public int most = -1;
 
+	/** A bout for fun goes on: nobody runs from it. */
+	boolean sport;
+
 	/** Ticks since the player came to where they are all at once (what is set up then is not seen coming). */
 	int fresh;
 	private @Nullable Vec3 before;
@@ -59,6 +62,7 @@ public final class Life {
 		Talks.people();
 		Chatter.written();
 		Crowd.doors();
+		Happenings.prepare();
 		ready = true;
 	}
 

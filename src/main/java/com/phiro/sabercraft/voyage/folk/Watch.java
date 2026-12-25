@@ -249,6 +249,11 @@ public final class Watch {
 		this.state = State.CALM;
 		this.squad = new ArrayList<>();
 		this.first = null;
+		this.strike(s, squad);
+	}
+
+	/** These soldiers go for the player, now. */
+	void strike(VoyageSession s, List<Soul> squad) {
 		this.rest(s, 14000);
 		s.add("c2.feared", 2);
 		s.set("c2.watch.fought");
@@ -260,7 +265,7 @@ public final class Watch {
 			}
 
 			Actor a = soul.a;
-			this.life.forget(soul);
+			this.life.crowd.lend(soul);
 			Fights.attack(Fights.group(Fights.foe(s, a.key, soul.kind().equals("officer") ? "officer" : soul.kind().equals("scout") ? "scout" : "storm", a.look, a.where()), group));
 		}
 

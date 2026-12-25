@@ -70,6 +70,8 @@ import com.phiro.sabercraft.voyage.Where;
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
+ * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
+ * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
  * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
  * easy / normal / hard                 the difficulty
@@ -280,8 +282,51 @@ public final class VoyagePlay {
 					s.progress().quests.put(words[i], "done");
 				}
 			});
+			case "event" -> {
+				for (int i = 0; !this.<Boolean>compute(s -> com.phiro.sabercraft.voyage.SmallEvents.start(s, first)); i++) {
+					if (i > 30) {
+						throw new AssertionError("no room for it");
+					}
+
+					this.context.waitTicks(3);
+				}
+			}
+			case "step" -> {
+				List<String> steps = List.of(first.split("/"));
+				int most = (int) (number(words, 2, 30.0) * 20.0);
+
+				for (int i = 0; !steps.contains(this.<String>compute(s -> com.phiro.sabercraft.voyage.folk.Happenings.of(s).step())); i += 2) {
+					if (i > most) {
+						throw new AssertionError("not at that step: " + this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell));
+					}
+
+					this.context.waitTicks(2);
+				}
+			}
+			case "events" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell));
+			case "dialogs" -> {
+				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.TalkRun.all(s, first));
+				SaberCraft.LOGGER.info("PLAY {}", told);
+			}
 			case "by" -> this.server(s -> {
 				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
+
+				if (actor == null && s.spot(first) != null) {
+					// (A thing to use: a step from it, where one can stand.)
+					Vec3 thing = s.spot(first).at;
+
+					for (int i = 0; i < 16; i++) {
+						double a = i * Math.PI / 8.0;
+						Vec3 at = thing.add(Math.sin(a) * number(words, 2, 1.7), 0.0, Math.cos(a) * number(words, 2, 1.7));
+						double floor = s.ways(s.place()).floor(at.x, at.y, at.z, 2.0);
+
+						if (!Double.isNaN(floor)) {
+							Vec3 on = new Vec3(at.x, floor, at.z);
+							s.tp(new Where(s.place(), on, Where.look(on, thing)));
+							return;
+						}
+					}
+				}
 
 				if (actor == null) {
 					throw new IllegalStateException("nobody by that name: " + first);

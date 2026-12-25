@@ -1,0 +1,79 @@
+# Small events in the streets, the first four: each joined and brought to its good end.
+enter - has.lamp,credits=200
+done m1 m3
+hour 10
+hud on
+at 284 87 255 -40
+wait 40
+event cart
+step comes 5
+wait 60
+by evcarter 6 1.5
+shot ev_cart_1
+step broke 40
+by evcarter 4.5 1.5
+wait 20
+shot ev_cart_2
+talk evcarter
+through 1
+by ev.cart.load0
+use ev.cart.load0
+by ev.cart.load1
+use ev.cart.load1
+by ev.cart.load2
+use ev.cart.load2
+wait 10
+by evcarter 3 1
+step talks 12
+wait 5
+shot ev_cart_3
+through 1
+wait 60
+shot ev_cart_4
+step none 60
+expect ev.cart.good
+event quarrel
+by evdock1 4.5 2.2
+wait 60
+shot ev_quarrel_1
+talk evdock1
+through 2
+wait 50
+shot ev_quarrel_2
+step none 60
+hour 19.8
+at 284 87 245 -40
+wait 30
+event lamp
+by evlight 4.5 1.6
+wait 50
+shot ev_lamp_1
+talk evlight
+through 1
+by ev.lamp.light 1.8
+use ev.lamp.light
+step thanks/talks 5
+wait 30
+shot ev_lamp_2
+through 1
+step none 30
+expect ev.lamp.good
+hour 12
+at 330 86 286 -40
+wait 30
+event gull
+by evfisher 4 1.5
+wait 50
+shot ev_gull_1
+by ev.gull.cut0
+use ev.gull.cut0
+by ev.gull.cut1
+use ev.gull.cut1
+by ev.gull.cut2
+use ev.gull.cut2
+wait 14
+shot ev_gull_2
+wait 40
+shot ev_gull_3
+folk
+events

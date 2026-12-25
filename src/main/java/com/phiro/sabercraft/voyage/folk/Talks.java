@@ -135,6 +135,10 @@ final class Talks {
 			life.chatter.stop(s, soul);
 		}
 
+		if (soul.kept && soul.mood == Soul.Mood.NONE && Happenings.of(s).talk(soul)) {
+			return true;
+		}
+
 		if (actor.pose == Actor.Pose.LIE) {
 			if (s.every("life.asleep", 60)) {
 				life.chatter.say(s, soul, "asleep");

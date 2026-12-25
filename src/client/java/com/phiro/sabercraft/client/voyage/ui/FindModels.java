@@ -61,6 +61,10 @@ public final class FindModels {
 				crystal(b, colour, detail, time);
 				glint(b, 0.0F, 0.30F, 0.0F, colour, time, 1.1F);
 			}
+			case "bottle" -> {
+				bottle(b, detail);
+				glint(b, 0.0F, 0.16F, 0.0F, 0x9FF0D8, time, 1.0F);
+			}
 			case "pad" -> {
 				pad(b, detail, time);
 				glint(b, 0.08F, 0.16F, 0.0F, 0x9FD8FF, time, 0.8F);
@@ -109,6 +113,19 @@ public final class FindModels {
 	private static int shade(int rgb, float much) {
 		float f = Math.clamp(much, 0.0F, 1.0F);
 		return 0xFF000000 | Math.round((rgb >> 16 & 255) * f) << 16 | Math.round((rgb >> 8 & 255) * f) << 8 | Math.round((rgb & 255) * f);
+	}
+
+	/** A green bottle on its side, half in the sand, something rolled up in it. */
+	private static void bottle(MeshBuilder b, int detail) {
+		int n = detail > 0 ? 10 : 6;
+		b.push().layer(Layer.SOLID).worldLight().translate(0.0, 0.05, 0.0).rotateY(35.0F).rotateX(8.0F);
+		b.fit(ShipsTiles.PONTOON).colour(0x5E9C84);
+		b.can(new Vector3f(0.0F, 0.0F, -0.14F), new Vector3f(0.0F, 0.0F, 0.20F), 0.052F, 0.052F, n, 1.0F, true, false);
+		b.can(new Vector3f(0.0F, 0.0F, 0.06F), new Vector3f(0.0F, 0.0F, 0.07F), 0.052F, 0.020F, n, 1.0F, false, false);
+		b.can(new Vector3f(0.0F, 0.0F, 0.13F), new Vector3f(0.0F, 0.0F, 0.06F), 0.020F, 0.020F, n, 1.0F, false, true);
+		b.fit(ShipsTiles.CANVAS).colour(0xE9DDBF);
+		b.can(new Vector3f(0.0F, 0.0F, 0.17F), new Vector3f(0.0F, 0.0F, 0.055F), 0.013F, 0.015F, 6, 1.0F, false, true);
+		b.white().pop();
 	}
 
 	/** A shell as long as a hand: a coil that opens into a wide mouth, a brass rim round it that somebody has set there. */

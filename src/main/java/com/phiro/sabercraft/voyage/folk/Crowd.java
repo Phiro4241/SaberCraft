@@ -115,7 +115,7 @@ public final class Crowd {
 		}
 	}
 
-	private void gone(VoyageSession s, Soul soul) {
+	void gone(VoyageSession s, Soul soul) {
 		this.all.remove(soul);
 		this.life.forget(soul);
 		s.remove(soul.a);
@@ -328,13 +328,35 @@ public final class Crowd {
 
 	/** Makes somebody without a name, for the crowd or for a small event. */
 	Soul make(VoyageSession s, String look, Place from) {
-		Actor a = s.cast(KEY + this.number++, look, from.where());
+		return this.make(s, KEY + this.number++, look, from);
+	}
+
+	Soul make(VoyageSession s, String key, String look, Place from) {
+		Actor a = s.cast(key, look, from.where());
 		a.quest = "";
 		a.name = "";
 		a.talks = true;
 		a.pose = from.pose();
 		Soul soul = new Soul(a, false);
 		soul.walker.put(from);
+		this.all.add(soul);
+		this.life.souls.put(a.key, soul);
+		return soul;
+	}
+
+	/** Gives somebody away for good (to a fight, say): their actor stays, they are no more of the crowd. */
+	void lend(Soul soul) {
+		this.all.remove(soul);
+		this.life.forget(soul);
+	}
+
+	/** Takes in somebody who stands about already. */
+	Soul adopt(Actor a) {
+		a.quest = "";
+		a.name = "";
+		a.talks = true;
+		a.attentive = true;
+		Soul soul = new Soul(a, false);
 		this.all.add(soul);
 		this.life.souls.put(a.key, soul);
 		return soul;
@@ -398,7 +420,7 @@ public final class Crowd {
 	}
 
 	/** A room near a point the player does not see into. */
-	private @Nullable Place door(VoyageSession s, Vec3 near) {
+	@Nullable Place door(VoyageSession s, Vec3 near) {
 		List<Place> all = new ArrayList<>(doors());
 		all.removeIf(place -> place.at().distanceTo(near) > 70.0 || place.at().distanceTo(s.pos()) < 5.0);
 		all.sort(java.util.Comparator.comparingDouble(place -> place.at().distanceTo(near) + Math.floorMod(place.name().hashCode() + s.time() / 40, 17)));

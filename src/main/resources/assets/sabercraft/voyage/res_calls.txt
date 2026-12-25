@@ -26,6 +26,11 @@
 [c2.feared>=3] ... Guten Tag. | ... Good day.
 [c2.feared>=5] Wir haben nichts. Wirklich nicht. | We don't have anything. Honestly.
 [c2.speeding>=2] Heute zu Fuß? Gott sei Dank. | On foot today? Thank goodness.
+[ev.cart.good, day] Da ist ja die Hilfe mit den Rüben. | There's our turnip rescue.
+[ev.locked.good] Hast du nicht neulich nachts bei uns geklopft? Die halbe Straße stand im Bett. | Wasn't it you knocking the other night? Half the street sat bolt upright.
+[ev.lamp.good, night] Eine mehr. ... Das sagt man so. | One more. ... It's just something we say.
+[ev.patrol.good, !done:m8] Das mit dem Brot. Hab ich gesehen. Hat keiner gesehen. Verstehst du? | That business with the bread. I saw it. Nobody saw it. You understand?
+[ev.patrol.left, !done:m8, !ev.patrol.good] Der mit dem Brotkorb kommt nicht mehr hier vorbei. | The one with the bread basket doesn't come this way any more.
 
 == ~greet.docker
 [!c2.feared>=5] Obacht, Rücken! | Mind your back!
@@ -35,6 +40,12 @@
 [done:m8] Pack mal mit an! Nein, du nicht. Du hast schon. | Give us a hand! No, not you. You've done your bit.
 [done:m10] Wasser im Dock! Weißt du, was das heißt? Ich muss schwimmen lernen. | Water in the dock! Know what that means? I've got to learn to swim.
 [c2.feared>=5] Ich seh dich nicht. Ich seh hier nur Kisten. | I can't see you. All I see is crates.
+[ev.quarrel.good] He, Schiedsrichter! Wir hätten da noch ein Fass! | Hey, ref! We've got a barrel we can't agree on!
+[ev.quarrel.left] Lang und Brocken reden wieder miteinander. Leider. | Stretch and Boulder are talking again. Sadly.
+[ev.duel.good, ev.duel.won] Du bist das vom Übungsdeck. Sie humpelt immer noch. Glücklich. | You're the one from the training deck. She's still limping. Happily.
+[ev.duel.good, !ev.duel.won] Drei Treffer hat sie, sagt sie. Gegen DICH, sagt sie. Jedem. | Three touches, she says. Against YOU, she says. To everyone.
+[ev.ship.good] Die »Zuversicht« fliegt wieder. Zischt woanders. | The Good Cheer's flying again. Hissing somewhere else.
+[ev.inspection.good, !done:m8] Vier C. Mit Durchschlag. Wir haben Tränen gelacht. | Four C. In duplicate. We cried laughing.
 
 == ~greet.fisher
 [!c2.feared>=5] Petri. | Tight nets.
@@ -42,6 +53,9 @@ Netze voll, Kübel leer. Frag nicht, wie das geht. | Nets full, buckets empty. D
 [!done:m10] Früher hat man hier geangelt. Jetzt warten wir nur noch höflich. | We used to fish here. Now we just wait politely.
 [done:s1] Bo hat von dir gesprochen. Drei Sätze. Drei! | Bo talked about you. Three sentences. Three!
 [done:m10] Ich hab heute einen gefangen. Er war so klein, ich hab mich entschuldigt. | I caught one today. It was so small I apologised.
+[ev.gull.good] Da oben, siehst du die? Die kreist seit Tagen über dir. Ich sag nur. | Up there, see that one? It's been circling over you for days. I'm just saying.
+[ev.gull.left] Seit neulich fliegt hier eine Möwe mit einem Messer. | There's been a gull flying around with a knife lately.
+[ev.singer.good, night] Sechs Jahre singt er das jetzt. Danke, dass du ihn heimgebracht hast. | Six years he's been singing that. Thanks for seeing him home.
 
 == ~greet.woman
 [day, !c2.feared>=5] Tag auch. | Hello there.
@@ -57,6 +71,9 @@ Langsam, langsam. Du kommst ja doch an. | Slowly, slowly. You'll get there anywa
 [!done:m6] Dieses Gesicht. Hab ich dich nicht schon mal ... Nein. Zu lange her. | That face. Haven't I seen you ... No. Too long ago.
 [done:m6] Du hast als Kind die Möwen gefüttert. Mit meinem Brot. | You used to feed the gulls when you were little. With my bread.
 [done:m10] Ich hab es noch mal gesehen. Jetzt kann es von mir aus regnen. | I've seen it once more. It can rain now for all I care.
+[ev.letter.truth] Sie schreibt ihm jetzt jeden zweiten Tag. Mit links. Damit es gerecht ist. | She writes to him every other day now. With her left. To make it fair.
+[ev.letter.kind] Sie hat ihre Brille wieder. Und den Brief hat sie auch noch mal gelesen. Sie war nicht böse auf dich. Nur still. | She's got her glasses back. And she's read the letter again. She wasn't angry with you. Just quiet.
+[ev.thief.good] Ein Dieb? Hier? Ich seh so schlecht. Du auch, hab ich gehört. | A thief? Here? My eyes are so bad. Yours too, I hear.
 
 == ~greet.child
 Hast du eine Muschel? Hast du wirklich keine? | Got a shell? Haven't you got one, really?
@@ -66,6 +83,10 @@ Pip sagt, du kannst fliegen. | Pip says you can fly.
 [done:m8] Ich bin auf eurem Schiff geflogen! Es ist gar nicht geflogen, aber ich war drin! | I flew on your ship! It didn't actually fly, but I was in it!
 [done:m10] Das Wasser ist NASS! | The water's WET!
 [c2.feared>=5] Mama sagt, ich darf nicht mit dir reden. | Mum says I'm not to talk to you.
+[ev.hide.good] Du bist das! Spielst du noch mal? Diesmal find ich ein BESSERES Fass! | It's you! Will you play again? I'll find a BETTER barrel this time!
+[ev.hide.left] Du hast uns nicht gefunden. Wir waren GENAU HIER. | You didn't find us. We were RIGHT HERE.
+[ev.cat.good] Admiral grüßt dich. Also, sie hat geblinzelt. | Admiral says hello. I mean, she blinked.
+[ev.thief.shoes] Mein Bruder hat jetzt Schuhe. Sie quietschen. Wir hören ihn IMMER kommen. | My brother's got shoes now. They squeak. We can ALWAYS hear him coming.
 
 == ~greet.farmer
 Von oben kommt heute Wind. Von unten kommt Nebel. Und ich steh in der Mitte. | Wind from above today. Fog from below. And me in the middle.
