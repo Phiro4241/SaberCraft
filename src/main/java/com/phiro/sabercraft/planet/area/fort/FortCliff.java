@@ -66,14 +66,14 @@ final class FortCliff {
 					boolean rim = !neck && r > 9.2;
 					boolean line = Math.abs(r - 7.0) < 0.5;
 					c.clear(x, 110, z, x, 114, z);
-					c.set(x, 109, z, rim ? OsmaraBlocks.IMP_HAZARD.state() : line ? OsmaraBlocks.FORT_CONCRETE_STAINED.state()
+					c.set(x, 109, z, rim ? (Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(z + 0.5 - PZ, x + 0.5 - PX))), 30) < 9 ? OsmaraBlocks.IMP_HAZARD : OsmaraBlocks.IMP_PANEL_DARK).state() : line ? OsmaraBlocks.FORT_CONCRETE_STAINED.state()
 							: Noise.hash(x, 1, z, 114) < 0.1F ? OsmaraBlocks.GRATING.state() : OsmaraBlocks.DECK_PLATE.state());
 
 					if (r <= 9.4 && !neck) {
 						boolean rib = Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(z + 0.5 - PZ, x + 0.5 - PX))), 45) < 8 || r > 8.4 || r < 2.2;
 						c.set(x, 108, z, rib ? OsmaraBlocks.FORT_CONCRETE.state() : OsmaraBlocks.STEEL.topSlab());
 					} else if (neck) {
-						c.down(x, 108, z, (a, y, b) -> y > 104 || a == 429 || a == 435 ? OsmaraBlocks.FORT_CONCRETE.state() : null);
+						c.down(x, 108, z, (a, y, b) -> y > 106 || (a == 429 || a == 435) && (Math.floorMod(b, 5) == 0 || y == 106 && Math.floorMod(b, 5) != 2) ? OsmaraBlocks.FORT_CONCRETE.state() : null);
 					}
 				}
 			}
@@ -154,15 +154,14 @@ final class FortCliff {
 		}
 
 		// Where the ledge ends: a landing stage of planks, a ladder and a fallen flight down to the green terrace.
-		planks(c, 393, 102, 137, 398, 139, 0.12);
+		planks(c, 393, 102, 137, 398, 138, 0.0);
+		planks(c, 393, 102, 139, 398, 139, 0.3);
 		Building.stilts(c, 394, 100, 137, 398, 139, 4, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
 
 		for (int y = 88; y <= 101; y++) {
 			c.set(398, y, 136, ROCK.at(398, y, 136));
 		}
 
-		c.air(398, 101, 137);
-		Building.ladder(c, 398, 88, 137, Direction.SOUTH, 101);
 		c.clear(398, 88, 138, 398, 90, 139);
 
 		// The terrace: ground at 87, some steps down to the east.
@@ -177,6 +176,9 @@ final class FortCliff {
 				}
 			}
 		}
+
+		c.air(398, 101, 137);
+		Building.ladder(c, 398, 88, 137, Direction.SOUTH, 101);
 
 		// Round the corner on planks to the cave.
 		planks(c, 408, 88, 136, 413, 137, 0.1);

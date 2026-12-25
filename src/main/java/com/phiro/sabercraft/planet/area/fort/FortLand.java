@@ -29,7 +29,7 @@ final class FortLand {
 
 				c.fill(x, Math.min(land, 104), z, x, 104, z, rock);
 				c.set(x, 105, z, OsmaraBlocks.QUAY_BLOCK);
-				c.clear(x, 106, z, x, Math.max(106, land), z);
+				c.clear(x, 106, z, x, Math.max(107, land + 2), z);
 			}
 		}
 
@@ -96,7 +96,7 @@ final class FortLand {
 		// Rails of the crane, sunk into the yard.
 		for (int x = 368; x <= 382; x++) {
 			c.set(x, 104, 88, OsmaraBlocks.DECK_PLATE);
-			c.set(x, 104, 95, OsmaraBlocks.DECK_PLATE);
+			c.set(x, 104, 94, OsmaraBlocks.DECK_PLATE);
 		}
 
 		c.fill(373, 104, 90, 378, 104, 93, OsmaraBlocks.IMP_HAZARD);
@@ -115,22 +115,22 @@ final class FortLand {
 			fencePost(c, x, 102, x % 4 == 2, x == 372);
 		}
 
-		c.prop("container", 369.6, 105, 97.2, 0, 2);
-		c.prop("container", 372.3, 105, 98.2, 180, 4);
-		c.prop("container", 370.3, 107.5, 97.6, 0, 11);
-		c.prop("container_open", 381.2, 105, 98.0, 180, 5);
-		c.prop("cargo_pallet", 371.4, 105, 91.5, 0, 0);
-		c.prop("cargo_pallet", 373.0, 105, 88.6, 90, 3);
-		c.prop("cargo_pallet", 380.8, 105, 91.2, 90, 1);
-		c.prop("crate_imperial", 379.5, 105, 88.9, 20, 0);
-		c.prop("crate_imperial", 380.7, 105, 88.6, 90, 1);
-		c.prop("crate_imperial", 379.9, 105.9, 88.7, 8, 2);
+		c.prop("container", 368.9, 105, 98.4, 0, 2);
+		c.prop("container", 371.7, 105, 98.9, 180, 4);
+		c.prop("container", 369.7, 107.5, 98.6, 3, 11);
+		c.prop("container_open", 381.6, 105, 98.6, 180, 5);
+		c.prop("cargo_pallet", 370.4, 105, 91.5, 0, 0);
+		c.prop("cargo_pallet", 374.4, 105, 87.9, 90, 3);
+		c.prop("cargo_pallet", 381.6, 105, 91.8, 90, 1);
+		c.prop("crate_imperial", 381.6, 105, 89.4, 20, 0);
+		c.prop("crate_imperial", 382.4, 105, 88.4, 90, 1);
+		c.prop("crate_imperial", 381.8, 105.9, 89.3, 8, 2);
 		c.prop("crate_stack", 368.5, 105, 88.3, 0, 1);
 		c.prop("drum", 377.2, 105, 100.6, 0, 1);
 		c.prop("drum", 378.1, 105, 100.9, 0, 2);
 		c.prop("handcart", 375.6, 105, 99.9, 120, 0);
 		c.prop("scale_floor", 368.3, 105, 92.3, -90, 1);
-		c.prop("chain_pile", 377.0, 105, 95.6, 0);
+		c.prop("chain_pile", 377.4, 105, 96.2, 0);
 		Building.lamp(c, "floodlight", 367.6, 105, 94.5, -90, 0);
 	}
 
@@ -281,16 +281,40 @@ final class FortLand {
 		}
 
 		// The open stern: a platform where somebody sat and counted the guards.
-		c.fill(366, 120, 83, 372, 120, 85, OsmaraBlocks.DECK_PLATE);
-		c.clear(367, 121, 82, 371, 123, 85);
+		c.fill(366, 120, 84, 372, 120, 85, OsmaraBlocks.DECK_PLATE);
+		c.fill(367, 119, 83, 371, 119, 83, OsmaraBlocks.DECK_PLATE);
+		c.clear(367, 120, 83, 371, 123, 83);
+		c.clear(367, 121, 84, 371, 123, 85);
 		c.set(366, 121, 85, OsmaraBlocks.HULL_RUST);
 		c.set(372, 121, 85, OsmaraBlocks.HULL_GREY);
 		c.set(366, 122, 85, OsmaraBlocks.HULL_WHITE);
+		// Up on its back: a nest of plates behind a torn sheet, from which one sees over crane and wall.
+		c.fill(371, 120, 84, 371, 128, 84, OsmaraBlocks.STEEL.full());
+		c.clear(370, 121, 83, 370, 131, 84);
+		c.fill(367, 128, 79, 371, 128, 84, OsmaraBlocks.DECK_PLATE);
+		c.clear(367, 129, 79, 371, 132, 84);
+		c.air(370, 128, 84);
+		Building.ladder(c, 370, 121, 84, Direction.WEST, 128);
+
+		for (int z = 79; z <= 84; z++) {
+			c.set(372, 128, z, OsmaraBlocks.HULL_GREY);
+			c.set(372, 129, z, z == 81 || z == 82 ? OsmaraBlocks.STEEL.slab() : OsmaraBlocks.HULL_RUST.state());
+			c.set(366, 128, z, OsmaraBlocks.HULL_WHITE);
+		}
+
+		for (int x = 367; x <= 371; x++) {
+			c.set(x, 129, 85, x == 369 ? OsmaraBlocks.STEEL.slab() : OsmaraBlocks.HULL_GREY.state());
+		}
+
+		c.set(366, 129, 79, OsmaraBlocks.HULL_TEAL);
+		c.set(366, 129, 80, OsmaraBlocks.STEEL.slab());
+		c.prop("cushions", 367.9, 129, 80.4, 0, 2);
+		c.prop("tarp_heap", 368.2, 129, 83.6, 90, 1);
 		c.prop("engine_nacelle", 369.5, 116.2, 87.2, 8, 1);
-		c.prop("bedroll", 367.8, 121, 83.2, 90, 0);
-		c.prop("lantern_off", 368.9, 121, 82.7, 30, 0);
-		c.prop("crate_small", 371.3, 121, 83.4, 10, 1);
-		c.prop("cups", 371.3, 121.45, 83.4, 0, 1);
+		c.prop("bedroll", 367.8, 120, 83.4, 90, 0);
+		c.prop("lantern_off", 367.6, 121, 84.4, 30, 0);
+		c.prop("crate_small", 367.5, 121, 85.3, 10, 1);
+		c.prop("cups", 367.5, 121.45, 85.3, 0, 1);
 		c.prop("scrap_heap", 369.4, 107.6, 60.5, 0, 6);
 		c.prop("crate_metal", 368.0, 109.6, 64.4, 30, 2);
 		c.prop("scrap_big", 376.0, c.ground(376, 70), 70.6, 40, 3);

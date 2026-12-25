@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Blocks;
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Canvas.Paint;
+import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.fort.Works.Face;
 
@@ -13,7 +14,11 @@ import com.phiro.sabercraft.planet.area.fort.Works.Face;
 final class FortWalls {
 	private static final Paint OLD = Works.old(5, 106);
 	private static final Paint CONCRETE = Works.concrete(6);
-	static final Paint METAL_FLOOR = Canvas.worn(41, 0.07F, OsmaraBlocks.IMP_FLOOR, OsmaraBlocks.GRATING);
+	static final Paint METAL_FLOOR = (x, y, z) -> {
+		// Plates in fields, a lighter joint every four cells, some torn up to the grating.
+		float r = Noise.hash(x, y, z, 41);
+		return (r < 0.05F ? OsmaraBlocks.GRATING : Math.floorMod(x, 4) == 0 || Math.floorMod(z, 4) == 0 ? OsmaraBlocks.DECK_PLATE : OsmaraBlocks.IMP_FLOOR).state();
+	};
 
 	private FortWalls() {
 	}
@@ -66,12 +71,12 @@ final class FortWalls {
 		c.fill(387, 111, 91, 388, 111, 92, OsmaraBlocks.QUAY.full());
 
 		for (int z = 93; z <= 99; z += 2) {
-			c.prop("railing_1", 387.95, 112, z + 0.5, 90, (z & 3) + 8);
+			c.prop("railing_1", 387.6, 112, z + 0.5, 90, (z & 3) + 8);
 		}
 
 		Building.run(c, "cable", 0, Direction.WEST, new int[] {382, 107, 98}, new int[] {382, 107, 92});
 		c.prop("junction_box", 382.5, 107, 99.5, 90, 2);
-		Building.lamp(c, "lamp_cage", 386.5, 112.0, 102.3, 180, 1);
+		Building.lamp(c, "lamp_cage", 387.5, 113.3, 102.5, 180, 1);
 	}
 
 	// --- The gate block ------------------------------------------------------------------------------
@@ -143,7 +148,7 @@ final class FortWalls {
 
 	private static void guardRoom(Canvas c) {
 		Works.hollow(c, 384, 106, 104, 392, 110, 108, METAL_FLOOR, Works.panels(2, true));
-		Works.lining(c, 384, 106, 104, 392, 110, 108, Works.panels(1, true), Works.panels(5, false), Works.panels(1, true));
+		Works.lining(c, 384, 106, 104, 392, 110, 108, Works.panels(1, true), Works.panels(5, false), (x, y, z) -> (z == 103 ? OsmaraBlocks.IMP_STRIP : OsmaraBlocks.IMP_PANEL_DARK).state());
 		// The wall to the passage stayed as it was.
 		c.fill(385, 106, 109, 392, 110, 109, OLD);
 		new Face(c, 390, 109, Direction.WEST, Direction.NORTH).doorway(0, 0, 106, 3, 1);
@@ -154,7 +159,7 @@ final class FortWalls {
 		c.fill(378, 108, 105, 381, 108, 107, Blocks.AIR);
 		// The stair up to the control room.
 		Building.stairs(c, OsmaraBlocks.STEEL, Works.panels(2, true), null, 1, new int[] {385, 106, 104}, new int[] {392, 112, 104});
-		c.clear(386, 111, 104, 392, 111, 104);
+		c.clear(389, 111, 104, 391, 111, 104);
 		c.set(392, 111, 104, OsmaraBlocks.IMP_FLOOR);
 		c.set(384, 111, 105, OsmaraBlocks.IMP_LIGHT);
 		c.set(388, 111, 106, OsmaraBlocks.IMP_LIGHT);
@@ -164,7 +169,7 @@ final class FortWalls {
 
 	private static void armoury(Canvas c) {
 		Works.hollow(c, 384, 106, 116, 392, 110, 120, METAL_FLOOR, Works.panels(3, true));
-		Works.lining(c, 384, 106, 116, 392, 110, 120, Works.panels(1, true), Works.panels(7, true), Works.panels(1, true));
+		Works.lining(c, 384, 106, 116, 392, 110, 120, Works.panels(1, true), Works.panels(7, false), (x, y, z) -> OsmaraBlocks.IMP_STRIP.state());
 		c.fill(385, 106, 115, 392, 110, 115, OLD);
 		new Face(c, 390, 115, Direction.EAST, Direction.NORTH).doorway(0, 0, 106, 3, 1);
 		new Face(c, 387, 121, Direction.WEST, Direction.SOUTH).doorway(0, 0, 106, 3, 2);
@@ -177,9 +182,9 @@ final class FortWalls {
 	}
 
 	private static void control(Canvas c) {
-		Works.hollow(c, 384, 112, 104, 392, 116, 120, METAL_FLOOR, Works.panels(4, true));
-		c.clear(386, 111, 104, 391, 111, 104);
-		Works.lining(c, 384, 112, 104, 392, 116, 120, Works.panels(1, true), Works.panels(8, false), Works.panels(1, true));
+		Works.hollow(c, 384, 112, 104, 392, 116, 120, METAL_FLOOR, Works.panels(4, false));
+		c.clear(389, 111, 104, 391, 111, 104);
+		Works.lining(c, 384, 112, 104, 392, 116, 120, Works.panels(1, true), Works.panels(8, false), (x, y, z) -> (x == 383 ? OsmaraBlocks.IMP_STRIP : OsmaraBlocks.IMP_PANEL_DARK).state());
 
 		// A bay of glass over the yard, standing out one cell.
 		c.fill(394, 111, 106, 395, 111, 118, Works.panels(9, true));
@@ -273,9 +278,9 @@ final class FortWalls {
 		// A door to the yard's porch, one to the roof of the south range.
 		c.clear(393, 106, 124, 393, 108, 124);
 		c.set(393, 109, 124, OsmaraBlocks.MASONRY.full());
-		c.clear(393, 112, 128, 393, 114, 129);
-		c.set(393, 115, 128, OsmaraBlocks.MASONRY.stairs(Direction.NORTH, true));
-		c.set(393, 115, 129, OsmaraBlocks.MASONRY.stairs(Direction.SOUTH, true));
+		c.clear(393, 112, 125, 393, 114, 126);
+		c.set(393, 115, 125, OsmaraBlocks.MASONRY.stairs(Direction.NORTH, true));
+		c.set(393, 115, 126, OsmaraBlocks.MASONRY.stairs(Direction.SOUTH, true));
 
 		// Windows: old arched ones, narrowed by steel plates.
 		for (int z : new int[] {125, 130}) {
@@ -328,6 +333,7 @@ final class FortWalls {
 		// A hole at its foot, behind a heap of crates: fog ate the concrete there.
 		c.clear(384, 104, 82, 384, 105, 82);
 		c.set(384, 106, 82, OsmaraBlocks.FORT.topSlab());
+		c.fill(384, 104, 82, 384, 105, 82, Blocks.IRON_BARS);
 	}
 
 	private static void wallPart(Canvas c, int x, int z, boolean post, boolean old) {

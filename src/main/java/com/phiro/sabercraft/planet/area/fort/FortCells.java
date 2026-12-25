@@ -72,9 +72,10 @@ final class FortCells {
 		Works.bars(c, 391, Y, 107, 393, Y + 3, 107);
 		Works.bars(c, 394, Y, 102, 394, Y + 3, 106);
 		c.clear(394, Y, 104, 394, Y + 1, 104);
-		Works.light(c, 392, Y + 3, 104, 9);
-		Works.light(c, 396, Y + 3, 110, 7);
-		Works.light(c, 396, Y + 3, 119, 6);
+		Works.light(c, 392, Y + 3, 104, 12);
+		Works.light(c, 396, Y + 3, 110, 11);
+		Works.light(c, 396, Y + 3, 119, 9);
+		Works.light(c, 397, Y + 3, 99, 10);
 	}
 
 	private static void block(Canvas c) {
@@ -84,7 +85,7 @@ final class FortCells {
 		c.fill(403, Y - 1, 112, 423, Y - 1, 112, OsmaraBlocks.GRATING);
 		c.fill(402, Y, 109, 424, Y + 4, 109, Works.panels(83, false));
 		c.fill(402, Y, 115, 424, Y + 4, 115, OLD);
-		c.fill(402, Y + 4, 109, 424, Y + 4, 109, Works.panels(83, true));
+		c.fill(402, Y + 4, 109, 424, Y + 4, 109, OsmaraBlocks.IMP_STRIP);
 		c.clear(402, Y, 111, 402, Y + 2, 113);
 		c.fill(402, Y + 3, 111, 402, Y + 3, 113, OsmaraBlocks.IMP_HAZARD);
 
@@ -100,7 +101,7 @@ final class FortCells {
 
 			if (x != 413) {
 				c.set(x + 2, Y + 5, 112, OsmaraBlocks.IMP_LIGHT);
-				Works.light(c, x + 2, Y + 3, 112, 11);
+				Works.light(c, x + 2, Y + 3, 112, 14);
 			}
 		}
 
@@ -146,7 +147,8 @@ final class FortCells {
 		c.clear(436, Y + 2, 112, 447, Y + 2, 112);
 		c.set(437, Y + 1, 112, OsmaraBlocks.QUAY.full());
 		Works.light(c, 437, Y + 2, 112, 9);
-		Works.light(c, 434, Y + 2, 112, 6);
+		Works.light(c, 434, Y + 2, 112, 11);
+		Works.light(c, 431, Y + 2, 113, 9);
 	}
 
 	/** Where they ask questions: under the gate. */
@@ -165,21 +167,25 @@ final class FortCells {
 	private static void ducts(Canvas c) {
 		// A cable duct behind the southern cells, from the power room's shaft to the vaults; grilles look into each cell.
 		c.fill(402, Y - 1, 121, 412, Y + 2, 123, OLD);
-		c.fill(403, Y - 1, 122, 411, Y - 1, 122, OsmaraBlocks.GRATING);
+		c.fill(403, Y - 1, 122, 410, Y - 1, 122, OsmaraBlocks.GRATING);
 		c.clear(402, Y, 122, 411, Y + 1, 122);
 		c.clear(402, Y, 121, 402, Y + 1, 121);
 		c.set(402, Y - 1, 121, OsmaraBlocks.GRATING);
 		c.set(402, Y - 1, 122, OsmaraBlocks.GRATING);
 
-		for (int x : new int[] {406, 411}) {
+		for (int x : new int[] {406, 409}) {
 			c.set(x, Y + 1, 121, Blocks.IRON_BARS);
 		}
 
-		c.fill(411, Y - 1, 123, 413, 104, 126, OLD);
-		c.clear(412, Y, 122, 412, Y + 1, 124);
-		c.fill(412, Y - 1, 122, 412, Y - 1, 125, OsmaraBlocks.GRATING);
-		c.clear(412, Y, 125, 412, 106, 125);
-		Works.light(c, 407, Y + 1, 122, 4);
+		c.fill(409, Y - 1, 123, 411, 104, 129, OLD);
+		c.clear(410, Y, 122, 410, Y + 1, 128);
+		c.fill(410, Y - 1, 122, 410, Y - 1, 128, OsmaraBlocks.GRATING);
+		c.fill(411, Y, 122, 411, Y + 1, 122, OLD);
+		c.clear(410, Y, 128, 410, 105, 128);
+		Building.ladder(c, 410, Y, 128, Direction.NORTH, 105);
+		FortWalls.hatch(c, 410, 106, 128, Direction.NORTH);
+		Works.light(c, 407, Y + 1, 122, 5);
+		Works.light(c, 410, Y + 1, 126, 5);
 
 		// The old drain: a shaft in the vaults' corner, a low tunnel under everything to the cave in the cliff.
 		c.fill(391, 86, 120, 393, Y - 2, 124, OLD);

@@ -1,0 +1,94 @@
+package com.phiro.sabercraft.planet.area.fort;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+
+/** Phase 34: the Empire's lamps of one place: it remembers where they hang, so that an overlay can put them all out or make the alarm lamps shine. */
+public final class Lamps {
+	private record Lamp(String id, double x, double y, double z, float yaw, int lx, int ly, int lz, int level) {
+	}
+
+	private final Canvas c;
+	private final List<Lamp> cold = new ArrayList<>();
+	private final List<Lamp> alarm = new ArrayList<>();
+
+	public Lamps(Canvas c) {
+		this.c = c;
+	}
+
+	/** A lamp whose light falls {@code ahead} cells before it and {@code down} under it. {@code id} has a dead twin {@code id_off}. */
+	public void hang(String id, double x, double y, double z, double yaw, double ahead, double down, int level) {
+		double a = Math.toRadians(yaw);
+		Lamp lamp = new Lamp(id, x, y, z, (float) yaw, (int) Math.floor(x - Math.sin(a) * ahead), (int) Math.floor(y - down), (int) Math.floor(z + Math.cos(a) * ahead), level);
+		this.c.prop(id, x, y, z, lamp.yaw, 0);
+		Works.light(this.c, lamp.lx, lamp.ly, lamp.lz, level);
+		this.cold.add(lamp);
+	}
+
+	public void spot(double x, double y, double z, double yaw, int level) {
+		this.hang("fort_spot", x, y, z, yaw, 1.6, 0.6, level);
+	}
+
+	public void tube(double x, double y, double z, double yaw, int level) {
+		this.hang("fort_tube", x, y, z, yaw, 1.0, 0.0, level);
+	}
+
+	public void search(double x, double y, double z, double yaw, int level) {
+		this.hang("fort_searchlight", x, y, z, yaw, 2.0, -1.0, level);
+	}
+
+	/** An alarm lamp: dead until {@link #ring}. */
+	public void alarm(double x, double y, double z, double yaw) {
+		double a = Math.toRadians(yaw);
+		this.alarm.add(new Lamp("fort_alarm", x, y, z, (float) yaw, (int) Math.floor(x - Math.sin(a)), (int) Math.floor(y), (int) Math.floor(z + Math.cos(a)), 7));
+		this.c.prop("fort_alarm_off", x, y, z, (float) yaw, 0);
+	}
+
+	/** (In an overlay.) The alarm lamps shine red. */
+	public void ring() {
+		for (Lamp lamp : this.alarm) {
+			remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+			this.c.prop("fort_alarm", lamp.x, lamp.y, lamp.z, lamp.yaw, 0);
+			Works.light(this.c, lamp.lx, lamp.ly, lamp.lz, lamp.level);
+		}
+	}
+
+	/** (In an overlay.) The lamps are dead: all, or those whose place hashes under {@code share}. */
+	public void out(double share, int seed) {
+		for (Lamp lamp : this.cold) {
+			if (this.c.random((int) lamp.x, (int) lamp.y, (int) lamp.z, seed) < share) {
+				remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+				this.c.prop(lamp.id + "_off", lamp.x, lamp.y, lamp.z, lamp.yaw, 0);
+
+				if (this.c.get(lamp.lx, lamp.ly, lamp.lz).is(Blocks.LIGHT)) {
+					this.c.air(lamp.lx, lamp.ly, lamp.lz);
+				}
+			}
+		}
+	}
+
+	/** (In an overlay.) Takes away what stands there: a prop's anchor and the cells it fills, {@code reach} cells round its foot, {@code reach + 1} up. */
+	public static void remove(Canvas c, double x, double y, double z, int reach) {
+		int cx = (int) Math.floor(x);
+		int cy = (int) Math.floor(y + 0.001);
+		int cz = (int) Math.floor(z);
+
+		for (int px = cx - reach; px <= cx + reach; px++) {
+			for (int pz = cz - reach; pz <= cz + reach; pz++) {
+				for (int py = cy; py <= cy + reach + (reach > 0 ? 1 : 0); py++) {
+					BlockState there = c.get(px, py, pz);
+
+					if (OsmaraBlocks.anchor(there) || there.is(Blocks.BARRIER)) {
+						c.air(px, py, pz);
+					}
+				}
+			}
+		}
+	}
+}

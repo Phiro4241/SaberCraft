@@ -29,6 +29,7 @@ final class CustomsFortModels {
 		PropModels.add("fort_barricade", Kit.of(CustomsFortModels::barricade));
 		PropModels.add("fort_barricade_broken", Kit.of(CustomsFortModels::barricadeBroken));
 		PropModels.add("fort_floor_cable", Kit.of(CustomsFortModels::floorCable));
+		PropModels.add("fort_lift", Kit.of(CustomsFortModels::lift));
 		PropModels.add("fort_lever", Kit.of(CustomsFortModels::lever));
 		PropModels.add("fort_banner", Kit.of(CustomsFortModels::banner));
 		PropModels.add("fort_wheel", Kit.of(CustomsFortModels::wheel));
@@ -211,6 +212,38 @@ final class CustomsFortModels {
 		}
 	}
 
+	/** The crane's cargo crate: a steel tray with three high sides, one steps in from +z; four slings to a hook 4 up. */
+	private static void lift(Kit k) {
+		k.mat(ImperialTiles.ARMOUR_DARK).box(-1.2, 0, -1.2, 1.2, 0.16, 1.2);
+		k.mat(CommonTiles.HAZARD).scale(0.8).box(-1.21, 0.02, -1.21, 1.21, 0.15, 1.21, Kit.SIDES);
+		k.mat(ImperialTiles.ARMOUR, 0xFF9AA0A8).bev(-1.2, 0.16, -1.2, 1.2, 1.3, -1.1, 0.03, Kit.ALL).bev(-1.2, 0.16, -1.1, -1.1, 1.3, 1.2, 0.03, Kit.ALL).bev(1.1, 0.16, -1.1, 1.2, 1.3, 1.2, 0.03, Kit.ALL);
+		k.mat(ImperialTiles.ARMOUR_DARK);
+
+		for (int i = 0; i < 4; i++) {
+			double x = (i & 1) == 0 ? -1.15 : 1.15;
+			double z = i < 2 ? -1.15 : 1.15;
+			k.box(x - 0.07, 0.16, z - 0.07, x + 0.07, 1.42, z + 0.07);
+		}
+
+		for (int i = 0; i < 3; i++) {
+			double x = -0.6 + i * 0.6;
+			k.box(x - 0.03, 0.2, -1.24, x + 0.03, 1.28, -1.2).box(-1.24, 0.2, x - 0.03, -1.2, 1.28, x + 0.03).box(1.2, 0.2, x - 0.03, 1.24, 1.28, x + 0.03);
+		}
+
+		k.mat(ImperialTiles.WHEEL, 0xFF343A44).onNorth(-0.4, 0.3, 0.4, 1.1, -1.206, 0, 0, 1, 1);
+		k.mat(CommonTiles.STEEL);
+
+		for (int i = 0; i < 4; i++) {
+			double x = (i & 1) == 0 ? -1.15 : 1.15;
+			double z = i < 2 ? -1.15 : 1.15;
+			k.bar(x, 1.4, z, x * 0.05, 3.7, z * 0.05, 0.02, 0.02, 4);
+		}
+
+		k.mat(CommonTiles.PAINT, YELLOW).bev(-0.2, 3.7, -0.16, 0.2, 4.2, 0.16, 0.05, Kit.ALL);
+		k.mat(CommonTiles.TUFT, 0xFFD8C890).heap(-0.5, 0.16, -0.6, 0.6, 0.12, 0.4, 2, 0.7);
+		k.mat(CommonTiles.CANVAS_WORN, 0xFF7A8070).bev(0.3, 0.16, -1.05, 1.05, 0.62, -0.45, 0.08, Kit.ALL);
+	}
+
 	/** A box on a post with three levers and a red knob. */
 	private static void lever(Kit k) {
 		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.1, 0, -0.1, 0.1, 0.7, 0.1).box(-0.25, 0, -0.22, 0.25, 0.05, 0.22);
@@ -248,9 +281,11 @@ final class CustomsFortModels {
 	}
 
 	private static void wheel(Kit k) {
+		k.at(0, 0, -0.5).size(1.65).at(0, 0, 0.5);
 		k.mat(ImperialTiles.ARMOUR_DARK).at(0, 0, -0.5, 0, 90, 0).lathe(20, 1.12, 0, 1.12, 0.06, 1.04, 0.1, 0, 0.1).end();
 		k.mat(ImperialTiles.WHEEL, 0xFFC9CED6).onSouth(-0.92, -0.92, 0.92, 0.92, -0.395, 0, 0, 1, 1);
 		k.mat(CommonTiles.RUST).bolts(-0.95, 0.4, -0.4, -0.95, -0.4, -0.4, 2, 0.07).bolts(0.95, 0.4, -0.4, 0.95, -0.4, -0.4, 2, 0.07);
+		k.end().end();
 	}
 
 	/** The old customs' stone; on half of them the Empire screwed a plate over it. */

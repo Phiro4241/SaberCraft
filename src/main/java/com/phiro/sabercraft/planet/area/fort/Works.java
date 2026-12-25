@@ -196,6 +196,58 @@ public final class Works {
 
 	// --- Rooms ---------------------------------------------------------------------------------------
 
+	/** A room to furnish: its cells x0..x1, z0..z1, the feet's height {@code y}. {@code n, s, w, e} put a prop with its back to that wall, {@code up} over the floor. */
+	public record Room(Canvas c, int x0, int y, int z0, int x1, int z1) {
+		public Room n(String id, double x, double up, int variant) {
+			return this.in(id, x, up, this.z0 + 0.5, 0, variant);
+		}
+
+		public Room s(String id, double x, double up, int variant) {
+			return this.in(id, x, up, this.z1 + 0.5, 180, variant);
+		}
+
+		public Room w(String id, double z, double up, int variant) {
+			return this.in(id, this.x0 + 0.5, up, z, -90, variant);
+		}
+
+		public Room e(String id, double z, double up, int variant) {
+			return this.in(id, this.x1 + 0.5, up, z, 90, variant);
+		}
+
+		public Room in(String id, double x, double up, double z, double yaw, int variant) {
+			this.c.prop(id, x, this.y + up, z, (float) yaw, variant);
+			return this;
+		}
+
+		/** A lamp (a prop that {@link Building#lamp} knows). */
+		public Room lamp(String id, double x, double up, double z, double yaw, int variant) {
+			Building.lamp(this.c, id, x, this.y + up, z, (float) yaw, variant);
+			return this;
+		}
+
+		public Room light(int x, int up, int z, int level) {
+			Works.light(this.c, x, this.y + up, z, level);
+			return this;
+		}
+
+		/** Light tubes on the walls, and what they shine. */
+		public Room tubeN(double x, int up, int level) {
+			return this.n("fort_tube", x, up, 0).light((int) x, up, this.z0, level);
+		}
+
+		public Room tubeS(double x, int up, int level) {
+			return this.s("fort_tube", x, up, 0).light((int) x, up, this.z1, level);
+		}
+
+		public Room tubeW(double z, int up, int level) {
+			return this.w("fort_tube", z, up, 0).light(this.x0, up, (int) z, level);
+		}
+
+		public Room tubeE(double z, int up, int level) {
+			return this.e("fort_tube", z, up, 0).light(this.x1, up, (int) z, level);
+		}
+	}
+
 	/** An empty room: floor under {@code y}, its cells free up to {@code top}, a ceiling over it. The walls stay as they are. */
 	public static void hollow(Canvas c, int x0, int y, int z0, int x1, int top, int z1, Paint floor, Paint ceiling) {
 		c.fill(x0, y - 1, z0, x1, y - 1, z1, floor);
@@ -241,6 +293,18 @@ public final class Works {
 						light(c, px, y - 1, pz, level);
 					}
 				}
+			}
+		}
+	}
+
+	/** Lights a room evenly: an invisible light every {@code step} cells at a height, where the cells are empty. */
+	public static void glow(Canvas c, int x0, int y, int z0, int x1, int z1, int step, int level) {
+		int nx = Math.max(1, Math.round((x1 - x0 + 1) / (float) step));
+		int nz = Math.max(1, Math.round((z1 - z0 + 1) / (float) step));
+
+		for (int i = 0; i < nx; i++) {
+			for (int k = 0; k < nz; k++) {
+				light(c, (int) Math.floor(x0 + (i + 0.5) * (x1 - x0 + 1) / nx), y, (int) Math.floor(z0 + (k + 0.5) * (z1 - z0 + 1) / nz), level);
 			}
 		}
 	}

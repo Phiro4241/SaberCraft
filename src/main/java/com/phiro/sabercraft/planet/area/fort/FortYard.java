@@ -153,11 +153,6 @@ final class FortYard {
 		c.fill(400, 111, 131, 402, 111, 132, Blocks.TINTED_GLASS);
 		c.walls(399, 112, 130, 403, 112, 133, OsmaraBlocks.FORT.slab());
 
-		// The shaft of the cable duct, in the power room's corner.
-		c.clear(412, 104, 126, 412, 105, 126);
-		c.set(412, 105, 126, Blocks.AIR.defaultBlockState());
-		Building.ladder(c, 412, 99, 125, Direction.NORTH, 105);
-		c.clear(412, 106, 126, 412, 107, 126);
 	}
 
 	// --- The crane -----------------------------------------------------------------------------------

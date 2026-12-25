@@ -80,10 +80,18 @@ final class FortTower {
 
 				if (r > 6.0 && r <= 8.0) {
 					double a = Math.toRadians(angle(x, z));
-					double top = 119.4 + 2.6 * Math.cos(a - 0.5) + 2.2 * Works.noise(Math.cos(a) * 1.7 + 3.0, r * 0.2, Math.sin(a) * 1.7);
+					double sea = Math.max(0.0, Math.cos(a - 0.45));
+					double top = 118.6 + 9.6 * Math.pow(sea, 1.3) + 3.0 * Works.noise(Math.cos(a) * 2.6 + 3.0, r * 0.2, Math.sin(a) * 2.6);
+
+					// (Its lamp room had windows all round: empty now, one looks through them from the office behind.)
+					double pier = Math.abs(Math.floorMod((int) angle(x, z) + 14, 32) - 16.0);
 
 					for (int y = 119; y <= top; y++) {
-						c.set(x, y, z, BANDS.at(x, y, z));
+						if (r <= 7.0 || pier < 9.0 && y >= 119 && y <= 121) {
+							continue;
+						}
+
+						c.set(x, y, z, y == 122 && pier < 9.0 ? OsmaraBlocks.QUAY.full() : BANDS.at(x, y, z));
 					}
 
 					if (top % 1.0 > 0.5 && c.isAir(x, (int) top + 1, z)) {
@@ -166,7 +174,9 @@ final class FortTower {
 					}
 				}
 
-				if (r <= 9.2) {
+				boolean ruin = r > 7.0 && !c.isAir(x, 123, z);
+
+				if (r <= 9.2 && !ruin && !(r > 8.0 && between(a, 325, 90))) {
 					c.set(x, 123, z, r > 8.2 ? OsmaraBlocks.IMP_PANEL_DARK.state() : Works.concrete(66).at(x, 123, z));
 
 					if (r > 7.0 && r <= 8.2 && c.isAir(x, 122, z)) {
@@ -174,7 +184,7 @@ final class FortTower {
 					}
 				}
 
-				if (r > 8.2 && r <= 9.2) {
+				if (r > 8.2 && r <= 9.2 && !between(a, 325, 90)) {
 					c.set(x, 124, z, OsmaraBlocks.FORT.slab());
 				}
 			}

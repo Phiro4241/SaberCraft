@@ -178,8 +178,8 @@ final class FortHouse {
 		Building.ladder(c, 392, 112, 86, Direction.SOUTH, 117);
 		FortWalls.hatch(c, 392, 118, 86, Direction.SOUTH);
 
-		for (int x = 393; x <= 397; x += 4) {
-			c.prop("railing_4", x + 1.0, 112, 87.95, 0, 4);
+		for (int x = 394; x <= 396; x += 2) {
+			c.prop("railing_2", x, 112, 87.95, 0, x);
 		}
 
 		// Down to the vaults: a wide old stair at the back of the store.

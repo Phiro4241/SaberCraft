@@ -21,6 +21,7 @@ public final class CustomsFortProps {
 		PropType.declare("fort_barricade", -1.1, 0, -0.2, 1.1, 1.25, 0.2);
 		PropType.declare("fort_barricade_broken", -0.8, 0, -0.2, 0.8, 0.3, 0.2);
 		PropType.declare("fort_floor_cable");
+		PropType.declare("fort_lift", -1.2, 0, -1.2, 1.2, 0.16, 1.2, -1.2, 0.16, -1.2, 1.2, 1.3, -1.08, -1.2, 0.16, -1.08, -1.08, 1.3, 1.2, 1.08, 0.16, -1.08, 1.2, 1.3, 1.2);
 		PropType.declare("fort_lever", -0.35, 0, -0.25, 0.35, 1.1, 0.25);
 
 		// Signs and lamps.
