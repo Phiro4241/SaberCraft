@@ -385,6 +385,17 @@ final class SitesHarbour {
 		c.prop("light_shaft", 512.5, y, 176.0, 0, 1);
 		Building.light(c, 512, y + 3, 176, 9);
 		Building.light(c, 512, y + 14, 176, 9);
+		// Behind a grating in its northern wall somebody has hidden something. (Pushed in: {@code open.w3}.)
+		c.clear(511, y, 164, 513, y + 2, 172);
+		c.fill(511, y, 169, 513, y + 2, 169, Blocks.IRON_BARS);
+		c.fill(510, y, 163, 514, y + 3, 163, Make.LOW);
+		c.overlay("open.w3", () -> c.fill(511, y, 169, 513, y + 2, 169, Blocks.AIR));
+		Building.join(c, 510, y, 168, 514, y + 3, 170);
+		c.mark("push.w3", 512.5, y, 171.8, 180);
+		c.prop("chest", 512.5, y, 165.0, 0, 2);
+		c.prop("bedroll", 511.7, y, 167.0, 10, 1);
+		Building.light(c, 513, y + 1, 166, 7);
+		Make.findAt(g, 42, 513.2, y, 166.4, 200);
 		c.zone("in.wilds.chimney", 505, y - 1, 169, 520, 90, 184, true);
 		g.again(498, 165, 528, 192);
 		// The top.

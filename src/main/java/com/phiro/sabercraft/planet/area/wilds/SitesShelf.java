@@ -9,6 +9,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Phase 34: the small places up on the shelf, off its roads. */
 final class SitesShelf {
+	/** The floor of the listeners' hut: a shaft comes up into it from below. */
+	static int hut;
+
 	private SitesShelf() {
 	}
 
@@ -93,6 +96,31 @@ final class SitesShelf {
 			}
 		}
 
+		// Below the ring a room, older than the seats. A stone lies on its stairs. (Pushed away: {@code open.w2}.)
+		Canvas c = g.c;
+		int low = y - 7;
+		c.cylinder(x, low - 1, z - 1.0, 5.2, y - 3, (px, py, pz) -> OsmaraBlocks.CHOIR_STONE.state());
+		c.cylinder(x, low, z - 1.0, 4.2, low + 3, Make.AIR);
+		c.disc(x, low - 1, z - 1.0, 4.2, (px, py, pz) -> OsmaraBlocks.CHOIR_FLOOR.state());
+		c.fill(257, low, 44, 258, y - 1, 45, Make.AIR);
+		c.fill(256, low, 43, 259, y - 2, 43, OsmaraBlocks.CHOIR_STONE);
+		c.fill(256, low, 44, 256, y - 2, 45, OsmaraBlocks.CHOIR_STONE);
+		c.fill(259, low, 44, 259, y - 2, 45, OsmaraBlocks.CHOIR_STONE);
+		c.clear(257, low, 44, 258, low + 2, 47);
+		Building.ladder(c, 257, low, 44, Direction.SOUTH, y - 1);
+		Building.ladder(c, 258, low, 44, Direction.SOUTH, y - 1);
+		c.fill(257, y - 1, 44, 258, y - 1, 45, OsmaraBlocks.CHOIR_FLOOR);
+		c.overlay("open.w2", () -> {
+			c.fill(257, y - 1, 45, 258, y - 1, 45, Blocks.AIR);
+			Building.ladder(c, 257, y - 1, 44, Direction.SOUTH, y - 1);
+			Building.ladder(c, 258, y - 1, 44, Direction.SOUTH, y - 1);
+		});
+		c.mark("push.w2", 258.0, y, 47.2, 180);
+		c.prop("choir_inlay_lit", x, low, z - 1.0, 0, 1);
+		c.prop("singer_broken", 255.4, low, 51.4, -140, 1);
+		Building.light(c, x, low + 2, z - 1.0, 9);
+		Make.findAt(g, 41, 260.0, low, 51.0, 140);
+		c.zone("in.wilds.below", 253, low, 44, 263, low + 4, 54, true);
 		// Somebody still comes here in the evening.
 		double top = g.feet(253.2, 42.3);
 		g.c.prop("cushions", 253.2, top, 42.3, 25, 2);
@@ -175,6 +203,7 @@ final class SitesShelf {
 		int hx = 377;
 		int hz = 34;
 		int hy = Make.pad(g, hx + 2.5, hz + 2, 4.0, 3.0);
+		hut = hy;
 		c.fill(hx, hy, hz, hx + 5, hy + 3, hz + 4, concrete);
 		c.clear(hx + 1, hy, hz + 1, hx + 4, hy + 2, hz + 3);
 		c.clear(hx + 5, hy, hz + 2, hx + 5, hy + 1, hz + 2);

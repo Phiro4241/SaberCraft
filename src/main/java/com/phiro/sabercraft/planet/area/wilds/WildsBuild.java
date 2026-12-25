@@ -21,6 +21,11 @@ public final class WildsBuild {
 		time("shelf");
 		SitesHarbour.build(g);
 		time("harbour");
+		SitesNorth.build(g);
+		time("north");
+		SitesSouth.build(g);
+		SitesWest.build(g);
+		time("south");
 		Lamps.build(g);
 		Spots.beasts(g);
 		Spots.lanes(c);
