@@ -1264,6 +1264,36 @@ public final class SaberAbilities {
 		}
 	}
 
+	/**
+	 * Phase 34: the second chapter's Force costs stamina as the saber's own abilities do: takes it if
+	 * enough is left. Returns whether it was.
+	 */
+	public static boolean draw(ServerPlayer player, float cost) {
+		AbilityConfig config = AbilityConfig.get();
+
+		if (!config.staminaEnabled) {
+			return true;
+		}
+
+		State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+
+		if (state.stamina < cost) {
+			sendStamina(player, state);
+			return false;
+		}
+
+		spend(state, config, cost, player.level().getGameTime());
+		sendStamina(player, state);
+		return true;
+	}
+
+	/** Phase 34: shows a pause of the second chapter's Force at the key it is on (its own rules count it). */
+	public static void showCooldown(ServerPlayer player, SaberAbility ability, int left, int total) {
+		if (ServerPlayNetworking.canSend(player, AbilityCooldownPayload.TYPE)) {
+			ServerPlayNetworking.send(player, new AbilityCooldownPayload(ability, left, Math.max(total, left)));
+		}
+	}
+
 	/** Phase 28: what {@link #strainGuard} did to the guard. */
 	public static final int GUARD_HELD = 0;
 	public static final int GUARD_STRAINED = 1;

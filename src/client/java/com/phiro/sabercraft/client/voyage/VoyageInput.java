@@ -13,6 +13,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.client.voyage.fight.FightClient;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.saber.SaberVariant;
@@ -208,7 +209,12 @@ public final class VoyageInput {
 
 	/** The attack key: a stroke of the saber is told to the server, which finds whom it reaches. The swing goes on as always. */
 	public static void attack(Minecraft client) {
-		if (!free(client) || !SaberVariant.canHold(client.player.getMainHandItem())) {
+		if (!free(client)) {
+			return;
+		}
+
+		if (!SaberVariant.canHold(client.player.getMainHandItem()) && !VoyageClient.has("tmp.fists")) {
+			FightClient.draw(client);
 			return;
 		}
 

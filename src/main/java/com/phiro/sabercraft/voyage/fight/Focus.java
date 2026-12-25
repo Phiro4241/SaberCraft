@@ -1,0 +1,55 @@
+package com.phiro.sabercraft.voyage.fight;
+
+import net.minecraft.nbt.CompoundTag;
+
+import com.phiro.sabercraft.voyage.VoyageSession;
+
+/**
+ * Phase 34: the Focus of the first chapter: it fills while fighting (faster when parrying); when it
+ * is full, everyone else has only half their time for a few seconds. Learnt further
+ * ({@code up.focus2}) it holds a second charge.
+ */
+public final class Focus {
+	private static final int TICKS = 80;
+	private static final float A_TICK = 0.0022F;
+
+	private Focus() {
+	}
+
+	static float most(VoyageSession s) {
+		return s.has("up.focus2") ? 2.0F : 1.0F;
+	}
+
+	/** The focus key. */
+	public static void use(VoyageSession s) {
+		FightData d = FightData.of(s);
+
+		if (d.focusTicks > 0 || s.filming() || s.talking()) {
+			return;
+		}
+
+		if (d.focus < 1.0F || !s.threatened() || s.has("tmp.silence")) {
+			s.sound("voyage.force_fail", null, 0.6F, 1.0F);
+			return;
+		}
+
+		d.focus -= 1.0F;
+		d.focusTicks = TICKS;
+		s.sound("story.focus_in", null, 1.0F, 1.0F);
+		CompoundTag tag = new CompoundTag();
+		tag.putInt("ticks", TICKS);
+		s.cue("focus", tag);
+	}
+
+	static void tick(VoyageSession s) {
+		FightData d = FightData.of(s);
+
+		if (d.focusTicks > 0) {
+			if (--d.focusTicks == 0) {
+				s.sound("story.focus_out", null, 1.0F, 1.0F);
+			}
+		} else if (d.focus < most(s)) {
+			d.focus = Math.min(most(s), d.focus + (s.threatened() ? A_TICK : A_TICK * 0.35F));
+		}
+	}
+}

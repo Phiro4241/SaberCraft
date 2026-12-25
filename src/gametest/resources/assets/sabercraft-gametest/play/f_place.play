@@ -1,0 +1,70 @@
+# Over an edge, things to strike to pieces, bacta, rest, what a place does to a great opponent, a crab turned over.
+enter - skill.push,skill.pull
+at 282.5 86 262.5 0 5
+wait 20
+draw
+wait 30
+normal
+fresh
+# over an edge
+cmd execute at @p run fill ~-3 ~-12 ~8 ~3 ~-1 ~22 minecraft:air
+prop foe e storm 0 0 6.6 180
+wait 4
+look @e
+key b 2
+wait 50
+tell e
+until tmp.cleared.e 3
+# something to strike to pieces
+at 302.5 86 262.5 0 5
+prop thing t 0 0 2
+look @prop.t
+attack
+wait 20
+attack
+wait 20
+attack
+wait 20
+shot f_thing
+expect tmp.broken.t
+# rest, bacta
+hp 6
+bacta 1
+key f 2
+wait 60
+hp
+hp 6
+prop rest r 0 0 2
+use rest.r
+wait 50
+hp
+# a duel: the place helps
+at 312.5 86 262.5 0 5
+bacta 0
+draw
+duel hammer
+wait 30
+prop tear
+expect tmp.torn
+wait 100
+prop hazard 0 0 0
+run set tmp.power
+wait 200
+tally
+tallied stunned
+# crab turned
+die
+draw
+at 302.5 86 262.5 0 5
+prop foe c limecrab 0 0 5 180
+wait 4
+fresh
+rouse c
+wait 6
+look @c
+key b 2
+wait 10
+tell c
+shot f_crab
+wait 20
+tallied crab_over

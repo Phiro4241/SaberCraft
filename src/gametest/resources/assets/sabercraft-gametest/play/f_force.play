@@ -1,0 +1,69 @@
+# Carry, hurl, push, rail, lever, leap, lamp, thrown blade, a place that remembers.
+enter - skill.push,skill.pull,skill.leap,skill.lamplight,skill.echo,up.throw
+at 282.5 86 262.5 0 5
+draw
+wait 60
+prop crate a 0 0 6
+prop slot a -3 0 4
+wait 10
+look @prop.a; wait 6
+hold j; wait 12; look 34 6
+until tmp.slot.a 3
+let j
+prop crate b 1 0 3
+look 0 0; look @prop.b; wait 6
+hold j; wait 14
+prop foe v storm 0 0 11
+wait 3; look @v; wait 14
+key b 2
+let j
+wait 14
+tell v
+tallied push
+look 0 0
+prop foe w storm 0 0 9
+wait 2; look @w
+key z 2
+wait 40
+tell w
+tallied throw
+bot 20
+at 282.5 86 262.5 0 5
+prop slab s -2 0 6
+look @prop.s; wait 5
+hold j; wait 20; look 22 -25
+until tmp.slab.s 6
+let j
+look 0 0
+prop lever l 3 1.5 6
+look -26.6 1; wait 5
+key j 3
+until tmp.lever.l 3
+at 302.5 86 262.5 0 5
+cmd execute at @p run fill ~-1 ~ ~7 ~1 ~2 ~9 minecraft:stone
+wait 5
+prop ledge 0 0 7
+look 0 -12
+wait 20
+shot f_ledge
+key space 3; wait 6; key space 3
+wait 30
+tallied leap
+where
+at 302.5 86 262.5 0 5
+cmd execute at @p run fill ~-1 ~ ~7 ~1 ~2 ~9 minecraft:air
+at 312.5 86 262.5 0 5
+prop echo e1 0 0 2.5
+wait 60
+use echo.e1
+wait 70
+shot f_echo
+until tmp.heard.e1 12
+wait 40
+foe fogjaw 3
+rouse
+wait 30
+hold h; wait 12
+shot f_lamp
+let h
+tallied lamplight

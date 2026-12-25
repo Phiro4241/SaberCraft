@@ -53,6 +53,7 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
 		com.phiro.sabercraft.client.voyage.craft.CraftFeel.init();
 		com.phiro.sabercraft.client.voyage.flight.FlightClient.init();
+		com.phiro.sabercraft.client.voyage.fight.FightClient.init();
 	}
 
 	/** Takes everything the server says of that kind. */

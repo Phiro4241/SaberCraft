@@ -11,6 +11,7 @@
     "CameraMixin",
     "ClientPacketListenerMixin",
     "BiomeColorsMixin",
+    "EntityCollideMixin",
     "EntityRenderDispatcherMixin",
     "EnvironmentAttributeProbeMixin",
     "FogRendererMixin",

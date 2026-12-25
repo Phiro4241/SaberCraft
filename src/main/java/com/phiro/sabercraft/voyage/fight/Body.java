@@ -1,0 +1,321 @@
+package com.phiro.sabercraft.voyage.fight;
+
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Ways;
+
+/**
+ * Phase 34: how an actor that a {@link com.phiro.sabercraft.voyage.Brain} leads gets about: a step
+ * where it wants to go, on the real ground (up and down steps, a hop up a block, never over an edge
+ * by itself), and what throws it about (a blow, the Force), with walls, edges and falls. The ground
+ * comes from {@link Ways}, which keeps it, so a step costs next to nothing.
+ */
+public final class Body {
+	private static final double STEP = 0.62;
+	private static final double HOP = 1.12;
+	private static final double DOWN = 1.3;
+	private static final double GRAVITY = 0.08;
+	/** From this height on a fall hurts, and what each block more takes. */
+	private static final double SAFE_FALL = 3.2;
+	private static final float FALL_DAMAGE = 3.0F;
+
+	/** What throws it about (blocks a tick). */
+	public double vx;
+	public double vy;
+	public double vz;
+	public boolean ground = true;
+	/** Held by something (the Force): no gravity, no steps. */
+	public boolean held;
+	/** It never goes further than this from {@link #middle} (0: anywhere). */
+	public double bound;
+	public Vec3 middle = Vec3.ZERO;
+	/** Whether it may hop up a block. */
+	public boolean hops = true;
+	private double highest = Double.NaN;
+	private int falling;
+	/** Ran into something in this tick (a wall): how fast it was. */
+	public double hitWall;
+	/** Could not go where it wanted in this tick. */
+	public boolean blocked;
+	/** How far it fell when it landed in this tick (0: it did not). */
+	public double landed;
+
+	/** Something throws it: away from a point, that fast, and up. */
+	public void push(Actor actor, Vec3 from, double speed, double up) {
+		Vec3 away = new Vec3(actor.x - from.x, 0.0, actor.z - from.z);
+		away = away.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, 1.0) : away.normalize();
+		this.vx += away.x * speed;
+		this.vz += away.z * speed;
+
+		if (up > 0.0) {
+			this.vy = Math.max(this.vy, up);
+			this.ground = false;
+		}
+	}
+
+	public void rest() {
+		this.vx = 0.0;
+		this.vy = 0.0;
+		this.vz = 0.0;
+		this.highest = Double.NaN;
+		this.falling = 0;
+	}
+
+	public boolean thrown() {
+		return this.vx * this.vx + this.vz * this.vz > 0.0025 || !this.ground;
+	}
+
+	/**
+	 * One tick: goes by {@code wx, wz} (blocks) if there is ground for it, is carried on by what
+	 * threw it, falls. Returns whether it fell out of the world.
+	 */
+	public boolean tick(VoyageSession s, Actor a, double wx, double wz) {
+		this.hitWall = 0.0;
+		this.blocked = false;
+		this.landed = 0.0;
+		double fromX = a.x;
+		double fromZ = a.z;
+
+		if (this.held) {
+			a.driven = 0.0F;
+			this.highest = Double.NaN;
+			return false;
+		}
+
+		Ways ways = s.ways(a.place);
+
+		if (!ways.loaded(a.x, a.z)) {
+			return false;
+		}
+
+		if (this.ground && wx * wx + wz * wz > 1.0E-8) {
+			this.walk(s, ways, a, wx, wz);
+		}
+
+		if (this.vx * this.vx + this.vz * this.vz > 1.0E-6) {
+			this.fly(s, ways, a);
+			double drag = this.ground ? 0.7 : 0.94;
+			this.vx *= drag;
+			this.vz *= drag;
+
+			if (this.vx * this.vx + this.vz * this.vz < 1.0E-4) {
+				this.vx = 0.0;
+				this.vz = 0.0;
+			}
+		}
+
+		if (this.bound > 0.0) {
+			double dx = a.x - this.middle.x;
+			double dz = a.z - this.middle.z;
+			double off = Math.hypot(dx, dz);
+
+			if (off > this.bound) {
+				a.x = this.middle.x + dx / off * this.bound;
+				a.z = this.middle.z + dz / off * this.bound;
+				this.blocked = true;
+			}
+		}
+
+		boolean gone = this.stand(s, ways, a);
+		a.driven = (float) Math.hypot(a.x - fromX, a.z - fromZ);
+		return gone;
+	}
+
+	private void walk(VoyageSession s, Ways ways, Actor a, double wx, double wz) {
+		double r = Math.max(0.28, a.radius * a.scale * 0.85);
+
+		if (this.step(s, ways, a, wx, wz, r)) {
+			return;
+		}
+
+		// Along the wall, whichever way it goes on.
+		if (Math.abs(wx) > Math.abs(wz)) {
+			if (Math.abs(wx) > 1.0E-3 && this.step(s, ways, a, wx, 0.0, r) || Math.abs(wz) > 1.0E-3 && this.step(s, ways, a, 0.0, wz, r)) {
+				return;
+			}
+		} else if (Math.abs(wz) > 1.0E-3 && this.step(s, ways, a, 0.0, wz, r) || Math.abs(wx) > 1.0E-3 && this.step(s, ways, a, wx, 0.0, r)) {
+			return;
+		}
+
+		this.blocked = true;
+	}
+
+	private boolean step(VoyageSession s, Ways ways, Actor a, double dx, double dz, double r) {
+		double length = Math.hypot(dx, dz);
+		double x = a.x + dx;
+		double z = a.z + dz;
+		double floor = this.floor(ways, x, a.y, z);
+
+		if (Double.isNaN(floor)) {
+			return false;
+		}
+
+		// Its front too, not only its middle (one who is stuck inside something may get out).
+		double front = this.floor(ways, a.x + dx / length * (r + length), floor, a.z + dz / length * (r + length));
+
+		if (Double.isNaN(front) && !Double.isNaN(ways.floor(a.x, a.y, a.z, STEP))) {
+			return false;
+		}
+
+		if (floor - a.y > STEP) {
+			if (!this.hops) {
+				return false;
+			}
+
+			// A hop up onto it.
+			this.vy = 0.42;
+			this.ground = false;
+			this.vx = dx / length * 0.16;
+			this.vz = dz / length * 0.16;
+			return true;
+		}
+
+		a.x = x;
+		a.z = z;
+		return true;
+	}
+
+	private double floor(Ways ways, double x, double y, double z) {
+		double near = ways.floor(x, y, z, STEP);
+
+		if (!Double.isNaN(near)) {
+			return near;
+		}
+
+		double up = ways.floor(x, y + HOP / 2.0 + 0.3, z, HOP / 2.0);
+
+		if (!Double.isNaN(up) && up - y <= HOP) {
+			return up;
+		}
+
+		double down = ways.floor(x, y - DOWN / 2.0, z, DOWN / 2.0);
+		return Double.isNaN(down) ? Double.NaN : down;
+	}
+
+	/** Carried on: into a wall it stops, over an edge it goes. */
+	private void fly(VoyageSession s, Ways ways, Actor a) {
+		double speed = Math.hypot(this.vx, this.vz);
+		int steps = Math.max(1, (int) Math.ceil(speed / 0.3));
+
+		for (int i = 0; i < steps; i++) {
+			double x = a.x + this.vx / steps;
+			double z = a.z + this.vz / steps;
+
+			if (!this.free(s, ways, a, x, z)) {
+				if (this.free(s, ways, a, x, a.z)) {
+					z = a.z;
+					this.vz = 0.0;
+				} else if (this.free(s, ways, a, a.x, z)) {
+					x = a.x;
+					this.vx = 0.0;
+				} else {
+					this.hitWall = speed;
+					this.vx = 0.0;
+					this.vz = 0.0;
+					return;
+				}
+
+				this.hitWall = speed;
+			}
+
+			a.x = x;
+			a.z = z;
+		}
+	}
+
+	/** Whether its body has room there at its height (up a step too). */
+	private boolean free(VoyageSession s, Ways ways, Actor a, double x, double z) {
+		double floor = ways.floor(x, a.y, z, STEP);
+
+		if (!Double.isNaN(floor)) {
+			return true;
+		}
+
+		double r = Math.max(0.2, Math.min(0.45, a.radius * a.scale * 0.8));
+		double low = this.ground ? STEP : 0.05;
+		AABB box = new AABB(x - r, a.y + low, z - r, x + r, a.y + Math.max(low + 0.3, a.height * a.scale * 0.9), z + r);
+		return s.level(a.place).noCollision(box.move(Vec3.atLowerCornerOf(s.origin(a.place))));
+	}
+
+	/** On the ground, or down to it. */
+	private boolean stand(VoyageSession s, Ways ways, Actor a) {
+		if (this.ground) {
+			double floor = ways.floor(a.x, a.y, a.z, STEP);
+
+			if (Double.isNaN(floor)) {
+				double lower = ways.floor(a.x, a.y - 0.75, a.z, 0.75);
+
+				if (!Double.isNaN(lower)) {
+					floor = lower;
+				}
+			}
+
+			if (!Double.isNaN(floor)) {
+				a.y = floor > a.y ? Math.min(floor, a.y + 0.28) : Math.max(floor, a.y - 0.4);
+				this.vy = 0.0;
+				this.highest = Double.NaN;
+				this.falling = 0;
+				return false;
+			}
+
+			this.ground = false;
+			this.vy = Math.min(this.vy, 0.0);
+		}
+
+		if (Double.isNaN(this.highest)) {
+			this.highest = a.y;
+		}
+
+		this.falling++;
+		double before = a.y;
+		double y = a.y + this.vy;
+		this.vy = Math.max(-1.6, (this.vy - GRAVITY) * 0.98);
+		this.highest = Math.max(this.highest, y);
+
+		if (y <= before) {
+			// The first floor on the way down.
+			double floor = Double.NaN;
+
+			for (double at = before + 0.05; at >= y - 0.05; at -= 0.4) {
+				double found = ways.floor(a.x, at, a.z, 0.41);
+
+				if (!Double.isNaN(found) && found <= before + 0.3 && found >= y - 0.02) {
+					floor = Double.isNaN(floor) ? found : Math.max(floor, found);
+				}
+			}
+
+			if (!Double.isNaN(floor)) {
+				a.y = floor;
+				this.ground = true;
+				this.landed = Math.max(0.0, this.highest - floor);
+				this.vy = 0.0;
+				this.vx *= 0.4;
+				this.vz *= 0.4;
+				this.highest = Double.NaN;
+				this.falling = 0;
+				return false;
+			}
+		}
+
+		a.y = y;
+		return this.falling > 120 || a.y < -8.0;
+	}
+
+	/** What a fall that far takes. */
+	public static float hurt(double fallen) {
+		return fallen <= SAFE_FALL ? 0.0F : (float) (fallen - SAFE_FALL) * FALL_DAMAGE;
+	}
+
+	/** Which way a point is (degrees), as an actor faces. */
+	public static float yaw(double dx, double dz) {
+		return (float) Math.toDegrees(Math.atan2(-dx, dz));
+	}
+
+	public static Vec3 look(float yaw) {
+		return new Vec3(-Mth.sin(yaw * Mth.DEG_TO_RAD), 0.0, Mth.cos(yaw * Mth.DEG_TO_RAD));
+	}
+}

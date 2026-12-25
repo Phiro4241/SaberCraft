@@ -1289,6 +1289,9 @@ static final int CHECKPOINT_TICKS = 60;
 		while (FOCUS_KEY.consumeClick()) {
 			if (active() && client.gui.screen() == null) {
 				send(StoryActionPayload.FOCUS, "", 0);
+			} else if (com.phiro.sabercraft.client.voyage.VoyageInput.free(client)) {
+				// Phase 34: the second chapter's fights know it too.
+				com.phiro.sabercraft.client.voyage.fight.FightClient.focus();
 			}
 		}
 

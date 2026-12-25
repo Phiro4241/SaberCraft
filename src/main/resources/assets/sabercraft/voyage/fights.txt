@@ -1,0 +1,59 @@
+# Fights, the Force, companions: words on the screen and short calls.
+
+$use.takedown = Außer Gefecht setzen | Take down
+$use.rest = Ausruhen | Rest
+$use.echo = Hinhören | Listen
+$use.helpup = Aufhelfen | Help up
+$use.echo_end = Loslassen | Let go
+$use.force_pull = Heranziehen | Pull
+$use.force_push = Wegstoßen | Push
+$use.force_throw = Schleudern | Hurl
+$hint.skill.echo = Manche Orte summen leise. Geh hin und hör zu. | Some places hum quietly. Go there and listen.
+$hint.skill.pull = {pull} halten: heranziehen und tragen | Hold {pull}: pull and carry
+$hint.skill.push = {push}: wegstoßen | {push}: push away
+$hint.skill.leap = In der Luft noch einmal {jump}: Flutsprung | {jump} once more in the air: tideleap
+$hint.skill.lamplight = {lamp} halten: die Klinge als Lampe | Hold {lamp}: the blade as a lamp
+$hint.up.throw = {throw}: Klinge werfen | {throw}: throw the blade
+$hint.guard = {guard} halten: Deckung, {dash}: ausweichen | Hold {guard}: guard, {dash}: dodge
+$hint.focus = {focus}: Fokus | {focus}: Focus
+$hint.heal = {heal}: Bacta | {heal}: bacta
+$hint.takedown = Von hinten und leise: {use} | Quietly, from behind: {use}
+$fight.no_bacta = Kein Bacta mehr. | No bacta left.
+$fight.well = Alles noch dran. | Still in one piece.
+$fight.no_rest = Nicht jetzt. | Not now.
+$fail.fall = Zu tief. | Too far down.
+
+== ~foe.spot
+Da ist wer! | Someone is there!
+Halt! Stehen bleiben! | Halt! Stop right there!
+Kontakt! | Contact!
+Da drüben! | Over there!
+
+== ~foe.what
+War da was? | Was that something?
+Hast du das gehört? | Did you hear that?
+Ich seh mal nach. | I'll have a look.
+Wer ist da? | Who's there?
+
+== ~foe.search
+Muss hier irgendwo sein. | Got to be around here.
+Weit kann das nicht sein. | Can't have gone far.
+Ecken prüfen. | Check the corners.
+
+== ~foe.body
+Mann am Boden! | Man down!
+Hier liegt einer von uns! | One of ours is lying here!
+
+== ~foe.mandown
+Wir verlieren Leute! | We're losing people!
+Abstand halten! | Keep your distance!
+Der war gut in Form! | He was in good shape!
+
+== ~foe.call
+Verstärkung! Sofort! | Backup! Now!
+Zentrale, wir brauchen hier Leute! | Control, we need people here!
+
+== ~foe.man.spot
+Das wird teuer. | This is going to cost you.
+Falsche Gasse. | Wrong alley.
+Hübsches Leuchtding. | Nice glow stick.

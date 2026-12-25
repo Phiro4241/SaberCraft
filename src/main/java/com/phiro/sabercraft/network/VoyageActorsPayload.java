@@ -26,6 +26,8 @@ public record VoyageActorsPayload(BlockPos origin, long time, List<Def> defs, Li
 	public static final int HURT = 16;
 	/** It does not turn its head by itself (it is told where to look). */
 	public static final int LED = 32;
+	/** One bumps into it and can stand on it. */
+	public static final int SOLID = 64;
 
 	/** Who an actor is: its key, its model, the key of its name, its size and body. */
 	public record Def(int id, String key, String look, String name, float scale, float radius, float height) {

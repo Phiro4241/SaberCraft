@@ -399,7 +399,7 @@ public final class VoyageHud implements HudElement {
 			return;
 		}
 
-		List<FormattedCharSequence> rows = font.split(VoyageClient.text(hint.key), Math.min(300, width - 40));
+		List<FormattedCharSequence> rows = font.split(com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)), Math.min(300, width - 40));
 		int y = height - 62 - rows.size() * 10;
 
 		for (FormattedCharSequence row : rows) {
