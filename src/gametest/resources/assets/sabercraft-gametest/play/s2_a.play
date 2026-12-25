@@ -1,0 +1,142 @@
+# The nameless grave, early in the story: all four looks, the three leads, the echo, the board.
+lang de
+soft
+enter - skills
+done m1 m2
+hour 13.5
+tp cemetery.grave
+run start s2
+until at:s2.grave 5
+wait 40
+at 197.2 104 149.4 120 14
+wait 20
+shot s2a_grave
+by s2.stone 2
+use s2.stone
+wait 130
+shot s2a_stone
+use s2.lamp
+wait 40
+shot s2a_lamp
+use s2.flowers
+wait 40
+use s2.ground
+until at:s2.oda 40
+wait 20
+shot s2a_goal
+tp names.in
+wait 60
+shot s2a_names
+by oda
+talk oda
+through 1 1
+until at:s2.three 6
+wait 10
+shot s2a_three
+tp wilds.whale
+wait 60
+shot s2a_whale
+by s2.can 2
+wait 5
+shot s2a_can
+use s2.can
+wait 60
+by s2.prints 2
+shot s2a_prints
+use s2.prints
+wait 160
+at 537.5 53.1 321.5 130 5
+wait 10
+look @bo
+shot s2a_bo_comes
+until tmp.s2.poured 40
+by bo
+talking 6
+shot s2a_whale_talk
+through 1 1 1 1 1 1
+until s2.flowers 5
+tp light.table
+wait 60
+by s2.tin 2
+shot s2a_tin
+use s2.tin
+wait 80
+by wenna
+wait 5
+shot s2a_wenna
+talk wenna
+through 1 1 1 1
+until s2.lamp 5
+tp town.tower.home
+wait 60
+use s2.notch
+wait 20
+shot s2a_notch
+by oswin
+wait 5
+shot s2a_oswin
+talk oswin
+through 1 1 2 1
+until s2.length 5
+until at:s2.echo 25
+at 198.4 104.2 149.9 125 12
+wait 60
+use echo.s2.grave
+wait 80
+shot s2a_echo1
+wait 150
+shot s2a_echo2
+wait 130
+shot s2a_echo3
+wait 170
+shot s2a_echo4
+wait 120
+shot s2a_echo5
+wait 200
+shot s2a_echo6
+wait 240
+shot s2a_echo7
+wait 130
+shot s2a_echo8
+until at:s2.bo 20
+wait 90
+shot s2a_bo1
+talking 40
+shot s2a_bo2
+through 1 1 1
+until at:s2.tell 5
+wait 60
+shot s2a_bo3
+tp names.in
+wait 60
+by oda
+talk oda
+through 1 1
+until at:s2.carve 5
+wait 40
+shot s2a_carve0
+use s2.stroke
+wait 80
+use s2.stroke
+wait 40
+shot s2a_carve1
+wait 60
+expect !tmp.s2.hook
+use s2.cross
+wait 30
+shot s2a_carve2
+until at:s2.after 20
+wait 90
+shot s2a_after0
+at 199.0 104.0 298.6 -60 0
+talking 10
+shot s2a_after1
+through 1 1
+talking 10
+through 1
+shots s2a_last 3
+until done:s2 40
+wait 20
+at 199.8 104 299.9 -90 0
+wait 10
+shot s2a_board

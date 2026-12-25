@@ -9,9 +9,11 @@ run start s1
 until at:s1.jetty 5
 wait 60
 shot s1a_jetty
+by bo
+wait 10
 talk bo
 shot s1a_talk
-through 1
+through 1 1
 until at:s1.mend 6
 wait 20
 shot s1a_mend
@@ -73,4 +75,3 @@ shot s1a_tow1
 ride hold @s1.calf 24 8 0.45 at:s1.strand
 shot s1a_tow2
 ride hold @s1.calf 100 8 0.45 at:s1.strand/at:s1.bank
-run add tmp.zero 0

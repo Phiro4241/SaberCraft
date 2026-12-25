@@ -1,8 +1,11 @@
 # The bank: undoing the knots, singing; home; the jetty in the morning.
 lang de
 soft
-enter s1.strand skills
+enter - skills
 done m1 m2
+run start s1
+wait 10
+stage s1.strand
 shots s1b_strand 3
 until at:s1.bank 20
 talking 8
@@ -19,3 +22,46 @@ shot s1b_calf2
 at 566.5 71 499.0 60 10
 look @s1.harpoon
 shot s1b_harpoon
+by s1.knot.0 1.6
+shot s1b_knot0
+use s1.calm
+wait 30
+use s1.knot.0
+wait 50
+use s1.knot.1
+wait 50
+shot s1b_knot2
+use s1.knot.2
+wait 60
+use s1.knot.3
+wait 60
+shot s1b_four
+use s1.fin
+wait 90
+shot s1b_fin
+wait 160
+use s1.sing
+wait 60
+shot s1b_sing
+wait 140
+use s1.last
+shots s1b_free 3
+until at:s1.home 20
+wait 140
+shot s1b_home1
+wait 160
+shot s1b_home2
+wait 90
+shot s1b_home3
+wait 120
+shot s1b_home4
+until at:s1.end 60
+wait 60
+shot s1b_end0
+use s1.sit
+talking 10
+shot s1b_end1
+through 3 1
+until done:s1 10
+expect up.lamp2/credits>=100
+shot s1b_end2

@@ -652,6 +652,7 @@ final class HouseOfNames {
 		this.c.mark("names.new", x - 1.6, FEET, 300.0, -90);
 		this.c.overlay("names.carved.jorin", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 1));
 		this.c.overlay("names.carved.tam", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 2));
+		this.c.overlay("names.carved.stroke", () -> this.c.prop("names_plaque", x - 0.03, FEET + 1.0, 300.0, 90, 4));
 		this.c.zone("area.names", 180, 95, 256, 209, 130, 320, false);
 		this.c.zone("in.names", 184, FEET - 0.5, 274.6, 204, 123, 315, true);
 		this.c.zone("in.names.crypt", 185, FEET - 8, 281, 203, FEET - 1, 304, true);

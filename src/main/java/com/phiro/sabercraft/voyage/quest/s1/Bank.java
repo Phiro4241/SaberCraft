@@ -48,7 +48,7 @@ final class Bank {
 	}
 
 	static void stages(Quest quest) {
-		Night.night(quest.stage("strand")).empty().silent().film("s1.strand");
+		Night.night(quest.stage("strand").at(s -> HERE)).empty().silent().film("s1.strand");
 		quest.stage("bank")
 				.at(s -> HERE)
 				.held()

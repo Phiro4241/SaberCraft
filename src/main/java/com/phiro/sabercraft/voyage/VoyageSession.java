@@ -1733,6 +1733,10 @@ public final class VoyageSession {
 				q.putString("goal", stage.text());
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
+					if (stage.shown.containsKey(id) && !stage.shown.get(id).test(this)) {
+						return;
+					}
+
 					CompoundTag part = new CompoundTag();
 					part.putString("key", stage.text() + "." + id);
 					part.putBoolean("done", done.test(this));
