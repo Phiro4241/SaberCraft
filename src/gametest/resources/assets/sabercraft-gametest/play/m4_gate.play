@@ -14,7 +14,7 @@ until at:m4.meet 10
 wait 60; at 396.4 106 112.6 -90 0; heard 30; shot m4c_meet; through 1 1
 until at:m4.down 10
 # looks round for a while: he waits; then beside him again
-wait 400; expect at:m4.down; by hale 2.4 0; wait 60; by hale 2.4 0; wait 60; by hale 2.4 0; wait 60; by hale 2.4 0; wait 60; by hale 2.4 0; heard 40; shot m4c_down; through 1 1
+wait 400; expect at:m4.down; heard 60 hale; shot m4c_down; through 1 1
 until at:m4.cells 10
 wait 40; by m4.code 1.2; use m4.code; wait 10; through 1; expect m4.code
 tp fort.elin.door -1.2 0 0; look fort.elin.door; wait 5; use m4.elin.door; wait 10; through 1 1 2 2

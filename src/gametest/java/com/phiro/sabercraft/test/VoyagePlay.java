@@ -45,7 +45,7 @@ import com.phiro.sabercraft.voyage.Where;
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * look at 382.9 57.1 570.6             at a point of the map
- * heard [seconds]                      waits until somebody speaks to the player
+ * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -255,7 +255,7 @@ public final class VoyagePlay {
 			case "next" -> this.say(-1);
 			case "through" -> this.through(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
-			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));
+			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0), words.length > 2 ? words[2] : "");
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
@@ -985,10 +985,20 @@ public final class VoyagePlay {
 	}
 
 	/** Waits until somebody speaks to the player. */
-	private void heard(int most) {
+	private void heard(int most, String along) {
 		for (int i = 0; i < most; i++) {
 			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
 				return;
+			}
+
+			if (!along.isEmpty() && i % 15 == 0) {
+				this.server(s -> {
+					com.phiro.sabercraft.voyage.Actor actor = s.actor(along);
+
+					if (actor != null && !s.talking() && actor.distance(s.pos()) > 3.2) {
+						s.tp(actor.where().step(0.9, 0.0, -1.2));
+					}
+				});
 			}
 
 			this.context.waitTick();

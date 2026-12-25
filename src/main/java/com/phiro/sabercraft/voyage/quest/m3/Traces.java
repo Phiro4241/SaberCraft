@@ -28,7 +28,7 @@ public final class Traces {
 			.add("scorch", s -> Ship.STERN.at(74.0, 7.4, 0.4), 13.0, 2.4, 18, s -> found(s, "scorch"))
 			.add("boat", s -> Ship.BOW.at(22.7, 5.2, Ship.MAIN + 0.35), 4.6, 0.7, 12, s -> found(s, "boat"))
 			.add("ramp", s -> Ship.BOW.at(10.4, -9.4, Ship.MAIN - 1.0), 10.0, 1.8, 24, s -> found(s, "ramp"))
-			.add("crust", s -> crust(), 6.5, 1.8, 16, s -> found(s, "crust"));
+			.add("crust", s -> crust(), 8.5, 2.6, 16, s -> found(s, "crust"));
 	/** What nobody needs. */
 	private static final Sight CORNERS = new Sight("m3.")
 			.add("ridge", "wreck.ridge", 0.0, 0.1, 0.0, 6.0, 1.6, 14, s -> Finds.say(s, "m3.see.ridge"))
