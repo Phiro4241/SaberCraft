@@ -464,7 +464,8 @@ public final class VoyageHud implements HudElement {
 		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
 			// Close by, but not in the picture (behind one on the saddle, beside one's field glass): one hears it all the same.
 			if (far || actor.distance < 8.0) {
-				low(ink, name(actor).getString() + ": " + VoyageClient.text(line.key).getString(), in);
+				// (Somebody without a name only says it.)
+				low(ink, (actor.def.name().isEmpty() ? "" : name(actor).getString() + ": ") + VoyageClient.text(line.key).getString(), in);
 			}
 
 			return;

@@ -8,8 +8,11 @@ import org.jspecify.annotations.Nullable;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Residents;
+import com.phiro.sabercraft.voyage.Skies;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
 
 /** Phase 34: after midnight: a burnt quay, everybody on it, and somebody who counts them three times. */
 final class Heads {
@@ -50,6 +53,10 @@ final class Heads {
 						s.after(44, () -> {
 							s.tideFree();
 							Town.clear(s);
+							// The town is everybody's again.
+							Skies.quiet(s, false);
+							Wildlife.quiet(s, false);
+							Residents.quiet(s, false);
 							s.tp(Where.of("town.harbour.guest"));
 							s.set("tmp.m8.finish");
 						});

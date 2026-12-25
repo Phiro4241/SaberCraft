@@ -31,7 +31,7 @@ public final class Afternoon {
 	static final List<Task> TASKS = List.of(
 			new Task("lamps", "c2.lamps", "bexa", Where.map(277.9, 86.0, 262.9, 200.0F), s -> s.done("s2")),
 			new Task("barricades", "c2.barricades", "marl", Where.map(298.4, 86.0, 266.2, -110.0F), s -> s.count("c2.prisoners") > 0),
-			new Task("boats", "c2.boats", "juna", Where.map(310.6, 86.0, 277.2, -40.0F), Afternoon::tamsin),
+			new Task("boats", "c2.boats", "juna", Where.map(306.8, 86.0, 276.6, 70.0F), Afternoon::tamsin),
 			new Task("infirmary", "c2.infirmary", "ansa", Where.of("town.medic.desk"), s -> s.has("c2.hale.saved")),
 			new Task("gate", "c2.gate", "tarn", Where.of("upper.tarn.desk"), s -> s.has("res.tarn.door")),
 			new Task("denn", "m8.denn", "denn", Where.of("town.checkpoint"), s -> s.has("res.denn.next") || s.has("res.denn.almost")),

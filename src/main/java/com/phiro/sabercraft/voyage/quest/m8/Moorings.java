@@ -10,6 +10,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
 
 /**
  * Phase 34: five boats adrift on the fog beside the slipway. One leaps from one to the next with a
@@ -37,6 +38,9 @@ final class Moorings {
 				.tide(TIDE)
 				.goal(Moorings::way)
 				.enter(Moorings::begin)
+				// (Crabs would sit on the first boat.)
+				.enter(s -> Wildlife.quiet(s, true))
+				.leave(s -> Wildlife.quiet(s, false))
 				.talk("juna", "m8.boats.juna")
 				.talk("tamsin", "m8.boats.tamsin")
 				.part("tied", s -> s.count("m8.tied") >= LIE.length)

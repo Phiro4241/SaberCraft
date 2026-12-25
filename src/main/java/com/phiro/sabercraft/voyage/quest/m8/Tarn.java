@@ -15,9 +15,9 @@ import com.phiro.sabercraft.voyage.Where;
 final class Tarn {
 	private static final String ID = "gate";
 	private static final Where BALCONY = Where.map(233.6, 109.0, 213.6, -60.0F);
-	private static final Where GATE = Where.map(224.4, 100.0, 239.2, -90.0F);
-	/** Before the gate, on her own chair. */
-	private static final Where CHAIR = Where.map(231.2, 100.0, 237.6, 90.0F);
+	private static final Where GATE = Where.map(228.4, 100.0, 239.2, -90.0F);
+	/** Before the gate, on her own chair (one sees her through the bars). */
+	private static final Where CHAIR = Where.map(232.3, 100.0, 239.2, 90.0F);
 
 	private Tarn() {
 	}
@@ -63,7 +63,7 @@ final class Tarn {
 			s.set("tmp.m8.down");
 
 			if (tarn.distance(GATE.at()) > 3.0) {
-				s.walk(tarn, GATE, 2.9, () -> tarn.act("think"));
+				s.walk(tarn, GATE, 3.6, () -> tarn.act("think"));
 			}
 		}
 

@@ -353,7 +353,15 @@ final class Town {
 				}
 			}
 
-			this.c.prop("notices", 231.5, LOW + 1.5, 237.2, -90, 2);
+			// A barred opening, to see who knocks.
+			BlockState bars = Blocks.IRON_BARS.defaultBlockState().setValue(net.minecraft.world.level.block.IronBarsBlock.NORTH, true).setValue(net.minecraft.world.level.block.IronBarsBlock.SOUTH, true);
+
+			for (int z = 238; z <= 239; z++) {
+				this.c.set(230, LOW + 1, z, bars);
+				this.c.set(230, LOW + 2, z, bars);
+			}
+
+			this.c.prop("notices", 231.5, LOW + 1.5, 237.0, -90, 2);
 			this.c.prop("crate_wood", 228.4, LOW, 236.6, 10, 1);
 		});
 		this.c.mark("upper.gate", 227.0, LOW, 238.5, -90);
