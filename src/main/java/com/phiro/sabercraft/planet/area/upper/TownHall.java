@@ -29,7 +29,7 @@ final class TownHall {
 
 	static void build(Canvas c) {
 		Canvas.Paint stone = Canvas.worn(81, 0.14F, OsmaraBlocks.MASONRY, OsmaraBlocks.SHELFSTONE, Blocks.END_STONE);
-		Canvas.Paint plaster = Canvas.worn(82, 0.04F, OsmaraBlocks.PLASTER_SAND, OsmaraBlocks.MASONRY);
+		Canvas.Paint plaster = Canvas.worn(82, 0.16F, Blocks.END_STONE, OsmaraBlocks.PLASTER_SAND, OsmaraBlocks.MASONRY);
 		// (Tiles below, boards on the upper floors, which are the ceilings too.)
 		Style s = Style.stone(OsmaraBlocks.ROOF_SEA, 81).wall((x, y, z) -> (y < B ? stone : plaster).at(x, y, z)).wood(OsmaraBlocks.BOATWOOD)
 				.floor((x, y, z) -> Canvas.state(y < A ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.DRIFTWOOD));
@@ -242,7 +242,7 @@ final class TownHall {
 
 	/** On top: the speaker's room. He works, eats and sleeps here; everything looks to the window. */
 	private static void speaker(At a) {
-		a.p("rug_big", 11.8, 0.01, 6.0, 0, 1);
+		a.p("rug_big", 11.8, 0.01, 6.0, 0, 1).p("rug_long", 2.6, 0.01, 7.6, 0, 2).p("rug_round", 7.6, 0.01, 6.4, 0, 0);
 		a.p("desk_papers", 12.6, 0, 6.2, 90, 1).p("chair_arm", 11.3, 0, 6.2, -90, 1).p("books_stack", 12.7, 0.79, 5.6, 80, 0).l("lamp_table", 12.8, 0.79, 6.8, 0, 1);
 		a.p("chair_wood", 14.2, 0, 7.6, 70, 2).p("chair_wood", 14.2, 0, 4.2, 110, 2);
 		// Along the west wall his sofa with a blanket, never made up; a chest half packed for years.
