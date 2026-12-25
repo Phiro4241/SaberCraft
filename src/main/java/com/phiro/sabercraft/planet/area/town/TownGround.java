@@ -79,6 +79,11 @@ final class TownGround {
 					continue;
 				}
 
+				// (The paving frays out towards the hill.)
+				if (x < 256 && z > 274 && NOISE.fbm(x * 1.4, z * 1.4, 6.0, 2) * 5.0 + 253.0 > x) {
+					continue;
+				}
+
 				int feet = c.land(x, z) + 1;
 
 				if (Math.abs(feet - G) <= 2 && (z <= 310 || feet > G - 2) || z > 250 && z < 300 && x > 262 && feet < G + 4) {

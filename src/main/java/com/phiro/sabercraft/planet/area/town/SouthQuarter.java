@@ -122,8 +122,33 @@ overturned(c, top);
 		}
 	}
 
+	/** A garden bed: soil from the hill behind a kerb of old stones. */
+	private static void bed(Canvas c, int x0, int z0, int x1, int z1) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				boolean rim = x == x0 || x == x1 || z == z0 || z == z1;
+
+				if (!c.open(x, Y, z) || c.open(x, Y - 1, z)) {
+					continue;
+				}
+
+				if (!rim) {
+					c.set(x, Y - 1, z, Noise.hash(x, 6, z, 351) < 0.5F ? OsmaraBlocks.HEATH.state() : OsmaraBlocks.SALT_TURF.state());
+				} else if (Noise.hash(x, 7, z, 352) < 0.85F) {
+					c.set(x, Y, z, (Noise.hash(x, 8, z, 353) < 0.3F ? OsmaraBlocks.QUAY : OsmaraBlocks.MASONRY).slab());
+				}
+			}
+		}
+	}
+
 	/** The common ground between the houses: a bow stuck in the stones that sails every afternoon, washing, a pole with too many cables. */
 	private static void commons(Canvas c) {
+		bed(c, 275, 292, 278, 295);
+		bed(c, 266, 296, 269, 299);
+		c.prop("tuft_flower", 276.4, Y, 293.6, 0, 1);
+		c.prop("tuft", 277.6, Y, 294.4, 0, 2);
+		c.prop("kelp_pot", 267.4, Y, 297.4, 0, 1);
+		c.prop("tuft_flower", 268.6, Y, 298.3, 0, 2);
 		c.prop("hull_bow", 273.4, Y, 291.8, -120, 0);
 		c.prop("crate_wood", 271.6, Y, 291.4, 20, 1);
 		c.prop("toy_boat", 271.6, Y + 0.9, 291.4, 60, 2);
