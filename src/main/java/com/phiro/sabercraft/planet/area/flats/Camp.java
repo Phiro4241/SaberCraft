@@ -154,8 +154,10 @@ final class Camp {
 		runners(c, x0, z0, x1, z1, Direction.Axis.X);
 		int top = Building.shell(c, x0, y, z0, x1, z1, s, 3);
 		c.fill(x0, Y, z0, x1, Y, z0, s.wood().slab());
-		Building.hullRoof(c, x0, top, z0, x1, z1, Direction.Axis.X, 4, 2, Canvas.worn(312, 0.25F, OsmaraBlocks.BOATWOOD, OsmaraBlocks.DRIFTWOOD), OsmaraBlocks.BOATWOOD,
-				OsmaraBlocks.DRIFTWOOD.full());
+		// A boat upside down: two painted strakes at the wale, bare planks up to the keel.
+		Canvas.Paint paint = Canvas.mix(312, OsmaraBlocks.BOATWOOD);
+		Canvas.Paint planks = Canvas.mix(313, OsmaraBlocks.DRIFTWOOD);
+		Building.hullRoof(c, x0, top, z0, x1, z1, Direction.Axis.X, 4, 2, (x, yy, z) -> (yy == top || yy == top + 2 ? paint : planks).at(x, yy, z), OsmaraBlocks.BOATWOOD, OsmaraBlocks.DRIFTWOOD.full());
 		Building.door(c, Door.HOOD, x1, y, 500, Direction.EAST, s, 1);
 		Building.window(c, Window.WIDE, 325, y + 1, z1, Direction.SOUTH, s, 2);
 		Building.window(c, Window.SHUTTERED, 324, y + 1, z0, Direction.NORTH, s, 3);
