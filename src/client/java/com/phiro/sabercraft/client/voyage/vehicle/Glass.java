@@ -28,7 +28,7 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
 public final class Glass implements Seat.Holder, HudElement {
 	private static final Glass SELF = new Glass();
 	/** How near it brings things. */
-	private static final float NEAR = 0.19F;
+	private static final float NEAR = 0.27F;
 	private static boolean on;
 	private static float up;
 	private static float up0;

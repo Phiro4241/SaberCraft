@@ -19,6 +19,7 @@ m31: Er sagt, das macht es schlimmer. | He says that makes it worse.
 m31: Drinnen setzt er dich im Lager ab. Bitte unten bleiben. Du stehst sonst über den Rand. <<set m4.crane.ready>> | He'll put you down in the store. Please stay low. Otherwise you stick out over the edge.
 -> END
 @juna
+m31: Er fragt, ob es etwas gibt, was er wissen sollte. | He's asking if there's anything he should know.
 * Über der Mauer hängt er. Der grüne Hebel, zweimal kurz. | It gets stuck above the wall. Green lever, two short pulls.
 ~: Die beiden sehen sich an. Dann den grünen Hebel. | The two of them look at each other. Then at the green lever.
 m31: R2-V7 sagt, das hätte er selbst herausgefunden. <<set m4.crane.ready>> | R2-V7 says he'd have worked that out himself.
@@ -69,11 +70,11 @@ hale: Hände nach vorn. Nicht so. Du siehst aus, als wolltest du jemanden umarme
 * So sehe ich immer aus. | I always look like this.
 hale: Schlecht gelaunt. Gut. Bleib so. Und bleib neben mir. <<set m4.bound>> | Bad mood. Good. Stay like that. And stay next to me.
 
-$m4.walk.near = Neben mir. Nicht dahinter. | Next to me. Not behind me.
-$m4.walk.1 = Sie sehen auf die Handschellen, nicht auf dein Gesicht. Das ist der Trick bei Handschellen. | They look at the binders, not at your face. That's the trick with binders.
-$m4.walk.2 = Ich habe das vier Jahre lang gemacht. Mit echten Schlössern. | I did this for four years. With real locks.
+$m4.side.near = Neben mir. Nicht dahinter. | Next to me. Not behind me.
+$m4.side.1 = Sie sehen auf die Handschellen, nicht auf dein Gesicht. Das ist der Trick bei Handschellen. | They look at the binders, not at your face. That's the trick with binders.
+$m4.side.2 = Ich habe das vier Jahre lang gemacht. Mit echten Schlössern. | I did this for four years. With real locks.
 
-== m4.gate
+== m4.sergeant
 ~: Der Sergeant am Tor hat eine Liste. Er sieht nicht auf. | The sergeant at the gate has a list. He doesn't look up.
 officer: Lieutenant. Sie stehen nicht auf der Liste. | Lieutenant. You're not on the list.
 hale: Ich schreibe die Listen. | I write the lists.

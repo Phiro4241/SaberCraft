@@ -14,7 +14,7 @@ public final class Watch {
 	private static final List<String> WAYS = List.of("crane", "gate", "cliff");
 	private static final double FAR = 130.0;
 	private static final Sight SIGHT = new Sight("m4.saw.")
-			.add("crane", "fort.crane", -1.0, 14.0, -3.0, FAR, 3.6, 16, s -> says(s, "crane"))
+			.add("crane", "fort.crane", -1.0, 17.0, 0.0, FAR, 3.6, 16, s -> says(s, "crane"))
 			.add("gate", "fort.gate", 1.0, 2.0, 0.0, FAR, 3.0, 16, s -> says(s, "gate"))
 			.add("cliff", "fort.cliff", 4.0, 0.0, 0.0, FAR, 4.0, 16, s -> says(s, "cliff"))
 			.add("wall", Watch::wall, FAR, 1.8, 14, s -> says(s, "wall"))
@@ -38,10 +38,16 @@ public final class Watch {
 		s.timer("m4.nudge", 420);
 	}
 
+	/** It lies there to be taken. */
+	public static void lies(VoyageSession s) {
+		s.spot("m4.glass", PLACE.at().add(0.0, 0.9, 0.3)).radius(0.9F);
+	}
+
 	/** Takes the glass, there where one sees most. */
 	public static void take(VoyageSession s) {
 		s.tp(PLACE.facing(s.player().getYRot()));
 		s.set("tmp.glass");
+		s.unspot("m4.glass");
 		s.spot("m4.glass.down", s.eye()).radius(3.0F).secret().then(Watch::down);
 		s.timer("m4.nudge", 420);
 
@@ -53,6 +59,7 @@ public final class Watch {
 	public static void down(VoyageSession s) {
 		s.unset("tmp.glass");
 		s.unspot("m4.glass.down");
+		lies(s);
 	}
 
 	public static void tick(VoyageSession s) {

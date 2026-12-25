@@ -42,7 +42,7 @@ import com.phiro.sabercraft.voyage.Where;
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
- * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
+ * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
@@ -641,7 +641,7 @@ public final class VoyagePlay {
 				client.player.setXRot(pitch);
 			});
 		} else {
-			Vec3 point = this.point(at);
+			Vec3 point = this.point(at).add(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0));
 			this.context.runOnClient(client -> face(client, point));
 		}
 

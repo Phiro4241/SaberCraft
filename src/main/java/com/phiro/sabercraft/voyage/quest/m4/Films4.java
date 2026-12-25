@@ -20,23 +20,22 @@ public final class Films4 {
 	/** Dusk, the fort from the sea, the wall, and on the wreck above it a man who has been here for hours. */
 	private static Film arrive() {
 		return Film.of("m4.arrive")
-				.stand(s -> Where.map(368.4, 135.0, 82.0, -55.0F))
+				.stand(s -> Where.map(370.4, 135.0, 82.6, -62.0F))
 				.music("none")
-				.shot(150, Point.at(346.0, 113.0, 150.0), Point.at(404.0, 122.0, 108.0), Point.at(352.0, 119.0, 144.0), Point.at(404.0, 121.0, 108.0))
+				.shot(140, Point.at(352.0, 110.5, 141.0), Point.at(404.0, 120.0, 108.0), Point.at(357.0, 116.0, 136.0), Point.at(404.0, 119.0, 108.0))
 				.fadeIn(30)
 				.at(6, s -> s.sound("voyage.wind_high"))
 				.show(20, s -> s.sound("voyage.bell_low", Where.of("fort.gate").at(), 3.0F, 0.8F))
-				.title(34, 96, "place.fort", "")
 				.shot(95, Point.at(373.6, 107.2, 105.0), Point.at(379.0, 108.6, 113.0), Point.at(373.2, 107.4, 107.6), Point.at(380.0, 109.0, 113.2))
-				.shot(110, Point.from("fort.lookout", 1.6, 2.1, -4.6), Point.near("hale", 6.0, -1.0, 4.0), Point.from("fort.lookout", 1.1, 1.9, -4.1), Point.near("hale", 6.0, -1.0, 4.0))
+				.shot(110, Point.by("hale", 1.5, 1.9, -3.2), Point.by("hale", -3.0, -2.2, 8.0), Point.by("hale", 1.1, 1.75, -2.6), Point.by("hale", -3.0, -2.4, 8.0))
 				.say(34, "hale", "m4.arrive.1")
 				.shot(170, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))
 				.fov(0.8)
 				.say(20, "hale", "m4.arrive.2")
 				.at(92, s -> hale(s).act("think"))
 				.say(98, "hale", "m4.arrive.3")
-				.shot(120, Point.at(376.8, 135.6, 88.4), Point.between(Point.near("hale", 0.0, 1.2, 0.0), Point.near("", 0.0, 1.4, 0.0), 0.5), Point.at(376.2, 135.7, 87.8),
-						Point.between(Point.near("hale", 0.0, 1.2, 0.0), Point.near("", 0.0, 1.4, 0.0), 0.5))
+				.shot(120, Point.at(375.6, 136.3, 81.8), Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5), Point.at(375.2, 136.3, 82.2),
+						Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5))
 				.say(16, "hale", "m4.arrive.4")
 				.at(20, s -> hale(s).act("lookout").hold("binoculars"))
 				.fadeOut(10)
@@ -63,10 +62,10 @@ public final class Films4 {
 				})
 				.shot(84, Point.by("elin", -0.55, 0.9, 1.75), Point.near("elin", 0.0, 0.72, 0.0), Point.by("elin", -0.4, 0.86, 1.55), Point.near("elin", 0.0, 0.74, 0.0))
 				.fov(0.75)
-				.say(18, "elin", "m4.elin.1")
+				.say(18, "elin", "m4.room.1")
 				.shot(64, Point.by("elin", 1.0, 0.12, 1.15), Point.by("elin", 0.0, 0.05, 0.35), Point.by("elin", 0.85, 0.14, 1.1), Point.by("elin", 0.0, 0.05, 0.35))
 				.fov(0.8)
-				.say(10, "elin", "m4.elin.2")
+				.say(10, "elin", "m4.room.2")
 				.shot(110, Point.at(434.6, 100.7, 115.6), Point.at(430.0, 99.7, 111.8), Point.at(434.2, 100.6, 115.8), Point.at(428.6, 99.8, 112.4))
 				.at(6, s -> {
 					Actor girl = s.actor("elin");
@@ -76,7 +75,7 @@ public final class Films4 {
 						s.walk(girl, Where.map(429.3, 99.0, 112.5, 90.0F), 1.3, null);
 					}
 				})
-				.say(30, "elin", "m4.elin.3")
+				.say(30, "elin", "m4.room.3")
 				.fadeOut(8);
 	}
 

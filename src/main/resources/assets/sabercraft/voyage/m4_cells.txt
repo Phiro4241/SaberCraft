@@ -179,9 +179,9 @@ elin: Jetzt kannst du aufmachen. | You can open it now.
 @wrong
 ~: Stille. Dann gehen die kleinen Schritte wieder auf und ab, als wärst du nicht da. <<set m4.door.tried>> | Silence. Then the small steps go up and down again, as if you weren't there.
 
-$m4.elin.1 = Die Schuhe hab ich schon an. | I've already got my shoes on.
-$m4.elin.2 = Seit Dienstag. | Since Tuesday.
-$m4.elin.3 = Vier Schritte bis zur Tür. Ich hab's oft geübt. | Four steps to the door. I've practised a lot.
+$m4.room.1 = Die Schuhe hab ich schon an. | I've already got my shoes on.
+$m4.room.2 = Seit Dienstag. | Since Tuesday.
+$m4.room.3 = Vier Schritte bis zur Tür. Ich hab's oft geübt. | Four steps to the door. I've practised a lot.
 
 == m4.elin
 elin: Rennen wir, oder schleichen wir? | Are we running or sneaking?
@@ -195,6 +195,7 @@ elin: Worauf? | On what?
 elin: Dann schleichen wir erst und rennen dann. | Then first we sneak and then we run.
 @stones
 [!m4.pebbles] -> hand
+~: Sie sieht die Schachtel, bevor du sie ihr hinhältst. | She sees the box before you hold it out.
 * Das hier ist deins. | This is yours.
 ~: Sie macht die Schachtel auf. Kieselsteine. Sie zählt mit den Augen, die Lippen bewegen sich nicht. | She opens the box. Pebbles. She counts with her eyes; her lips don't move.
 elin: Dreizehn. | Thirteen.

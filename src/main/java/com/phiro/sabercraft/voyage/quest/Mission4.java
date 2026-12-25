@@ -71,7 +71,7 @@ public final class Mission4 {
 		quest.stage("arrive")
 				.at("fort.lookout")
 				.silent().held()
-				.hour(DUSK, true).weather(0.45F)
+				.hour(DUSK, true).weather(0.2F)
 				.enter(s -> {
 					Vehicles.off(s);
 					Garrison.outside(s);
@@ -83,7 +83,7 @@ public final class Mission4 {
 		quest.stage("watch")
 				.at(s -> Where.map(369.8, 135.0, 84.0, -50.0F))
 				.held()
-				.hour(DUSK, true).weather(0.45F)
+				.hour(DUSK, true).weather(0.2F)
 				.music("music.voyage_fort")
 				.goal(s -> Watch.PLACE.at())
 				.enter(s -> {
@@ -92,7 +92,7 @@ public final class Mission4 {
 					hale(s);
 					Actor stroud = s.cast("stroud", "fort.yard.boss").act("lookout");
 					stroud.attentive = false;
-					s.spot("m4.glass", Watch.PLACE.at().add(0.0, 0.9, 0.3)).radius(0.9F);
+					Watch.lies(s);
 				})
 				.use("m4.glass", Watch::take)
 				.part("ways", Watch::ways)
@@ -104,7 +104,7 @@ public final class Mission4 {
 		quest.stage("plan")
 				.at(s -> Watch.PLACE)
 				.held()
-				.hour(DUSK, true).weather(0.45F)
+				.hour(DUSK, true).weather(0.2F)
 				.music("music.voyage_fort")
 				.goal("@hale")
 				.enter(s -> {
@@ -123,7 +123,7 @@ public final class Mission4 {
 		quest.stage("out")
 				.at(s -> Watch.PLACE)
 				.held().armed()
-				.hour(19.0, true).weather(0.55F)
+				.hour(19.0, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
 					Garrison.outside(s);
@@ -158,7 +158,7 @@ public final class Mission4 {
 		quest.stage("lift")
 				.at("fort.crate")
 				.held().armed()
-				.hour(19.2, true).weather(0.55F)
+				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
 					Garrison.outside(s);
@@ -171,7 +171,7 @@ public final class Mission4 {
 		quest.stage("cliff")
 				.at("fort.cliff")
 				.held().armed()
-				.hour(19.2, true).weather(0.55F)
+				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.enter(s -> {
 					Garrison.outside(s);
@@ -186,7 +186,7 @@ public final class Mission4 {
 		quest.stage("walk")
 				.at("fort.road")
 				.held()
-				.hour(19.2, true).weather(0.55F)
+				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("@hale")
 				.enter(s -> {
@@ -194,15 +194,15 @@ public final class Mission4 {
 					Ways.bound(s);
 					Actor hale = s.cast("hale", Where.of("fort.road").step(-1.2, 0.0, 0.8));
 					s.after(30, () -> s.walk(hale, Where.map(378.4, 106.0, 113.4, -90.0F), 1.5, () -> s.set("tmp.there")));
-					s.after(60, () -> s.bark("hale", "m4.walk.1"));
-					s.after(190, () -> s.bark("hale", "m4.walk.2"));
+					s.after(60, () -> s.bark("hale", "m4.side.1"));
+					s.after(190, () -> s.bark("hale", "m4.side.2"));
 				})
 				.tick(s -> {
 					Ways.beside(s);
 
 					if (s.has("tmp.there") && !s.has("tmp.asked") && s.near(s.actor("hale").pos(), 5.0)) {
 						s.set("tmp.asked");
-						s.talk("m4.gate", () -> s.after(24, () -> s.go(ID, "meet")), "hale", "g.gate.2");
+						s.talk("m4.sergeant", () -> s.after(24, () -> s.go(ID, "meet")), "hale", "g.gate.2");
 					}
 				})
 				.until(s -> false);
@@ -210,7 +210,7 @@ public final class Mission4 {
 		quest.stage("meet")
 				.at("fort.gate")
 				.held()
-				.hour(19.3, true).weather(0.55F)
+				.hour(19.3, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("@hale")
 				.enter(s -> {
@@ -237,7 +237,7 @@ public final class Mission4 {
 		quest.stage("down")
 				.at(s -> Where.map(398.0, 106.0, 111.6, -70.0F))
 				.held()
-				.hour(19.3, true).weather(0.55F)
+				.hour(19.3, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("@hale")
 				.enter(s -> {
@@ -264,7 +264,7 @@ public final class Mission4 {
 		quest.stage("inside")
 				.at(s -> Where.of(s.has("m4.way.crane") ? "fort.crate.in" : s.has("m4.way.roof") ? "fort.roofs.1" : "fort.grate.in"))
 				.held().armed()
-				.hour(19.5, true).weather(0.55F)
+				.hour(19.5, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("fort.cells")
 				.enter(s -> {
@@ -287,7 +287,7 @@ public final class Mission4 {
 		quest.stage("cells")
 				.at(s -> Where.of(s.has("m4.way.walk") ? "fort.cells" : "fort.cell.1.door"))
 				.held().armed()
-				.hour(19.6, true).weather(0.55F)
+				.hour(19.6, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal(s -> Where.of(s.has("m4.code") ? "fort.elin.door" : "fort.switch.cells").at())
 				.enter(s -> {
@@ -334,7 +334,7 @@ public final class Mission4 {
 		quest.stage("up")
 				.at("fort.elin.door")
 				.held().armed()
-				.hour(19.8, true).weather(0.55F)
+				.hour(19.8, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal("fort.cells.stair")
 				.enter(s -> {
@@ -358,7 +358,7 @@ public final class Mission4 {
 		quest.stage("stroud")
 				.at(s -> Yard.STAIR)
 				.held().armed()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.goal("@stroud")
 				.enter(s -> {
 					Yard.shut(s);
@@ -383,7 +383,7 @@ public final class Mission4 {
 		quest.stage("stroud2")
 				.at(s -> Where.map(412.0, 106.0, 111.0, 80.0F))
 				.held().armed()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.goal("@stroud")
 				.enter(s -> {
 					Yard.shut(s);
@@ -397,7 +397,7 @@ public final class Mission4 {
 		quest.stage("after")
 				.at(s -> Where.map(405.4, 106.0, 112.4, -90.0F))
 				.held()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.music("none")
 				.goal("@stroud")
 				.enter(s -> {
@@ -411,7 +411,7 @@ public final class Mission4 {
 		quest.stage("gate")
 				.at(s -> Where.map(397.6, 106.0, 112.4, 90.0F))
 				.held().armed()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.music("music.voyage_fight_1")
 				.enter(Yard::gate)
 				.use("m4.lever", Yard::lever)
@@ -421,19 +421,19 @@ public final class Mission4 {
 		quest.stage("left")
 				.at("fort.gate")
 				.silent().held()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.enter(s -> s.film("m4.left", after -> after.go(ID, "ride")));
 
 		quest.stage("saved")
 				.at("fort.gate")
 				.silent().held()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.enter(s -> s.film("m4.saved", after -> after.go(ID, "run")));
 
 		quest.stage("run")
 				.at(s -> Where.map(378.2, 106.0, 113.0, 60.0F))
 				.held().armed()
-				.hour(DARK, true).weather(0.55F)
+				.hour(DARK, true).weather(0.3F)
 				.music("music.voyage_fight_2")
 				.goal(s -> Home.road().at())
 				.enter(Home::run)

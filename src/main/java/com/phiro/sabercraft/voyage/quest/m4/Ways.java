@@ -228,7 +228,7 @@ public final class Ways {
 		double far = hale.distance(s.pos());
 
 		if (far > 7.0 && s.every("m4.near", 120)) {
-			s.bark("hale", "m4.walk.near");
+			s.bark("hale", "m4.side.near");
 		}
 
 		if (far > 15.0) {
