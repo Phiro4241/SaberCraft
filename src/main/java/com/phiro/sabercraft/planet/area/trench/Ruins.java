@@ -652,8 +652,11 @@ final class Ruins {
 		c.mark("ruin.chasm", 733.5, bottom, 284.5, 0);
 		c.mark("ruin.chasm.cave", 750.0, bottom, 288.5, -90);
 		c.prop("mist", 734, bottom + 0.6, 290, 0, 17);
-		Rock.glow(c, 731, bottom + 3, 292, 10);
-		Rock.glow(c, 738, bottom + 3, 287, 10);
+		Rock.glow(c, 731, bottom + 3, 292, 13);
+		Rock.glow(c, 738, bottom + 3, 287, 13);
+		Rock.glow(c, 733, Y + 1, 286, 11);
+		Rock.glow(c, 737, Y + 1, 291, 11);
+		Rock.glow(c, 731, Y + 1, 291, 11);
 	}
 
 	private static void pier(Canvas c, double px, double pz, int top, int bottom) {
