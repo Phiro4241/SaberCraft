@@ -85,6 +85,8 @@ public final class Folk {
 		// The beasts.
 		kind("strider", 0.7F, 3.2F, "");
 		kind("fogjaw", 0.42F, 0.95F, "");
+		kind("gull", 0.2F, 0.42F, "");
+		kind("cat", 0.2F, 0.42F, "");
 		kind("crab", 0.75F, 1.15F, "");
 		kind("crabmother", 2.6F, 3.8F, "");
 		kind("ray", 1.5F, 0.6F, "");
