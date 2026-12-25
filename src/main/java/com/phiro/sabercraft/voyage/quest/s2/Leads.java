@@ -57,7 +57,8 @@ public final class Leads {
 		quest.stage("oda")
 				.goal(s -> head(s, "oda", ODA.at().add(0.0, 2.0, 0.0)))
 				.tick(s -> Side.fetch(s, "oda", ODA, 16.0, "scrub"))
-				.talk("oda", "s2.oda");
+				.talk("oda", "s2.oda")
+				.until(s -> s.has("tmp.s2.sent"));
 
 		quest.stage("three")
 				.goal(Leads::nearest)

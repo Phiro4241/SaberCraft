@@ -75,7 +75,8 @@ final class Dock {
 						Actor seventeen = s.cast("seventeen", s.actor("seventeen") != null ? s.actor("seventeen").where() : HIS);
 						s.walk(seventeen, HIS, 1.2, null);
 					}
-				});
+				})
+				.until(s -> s.has("tmp.s3.asked"));
 
 		quest.stage("crate")
 				.goal(s -> LID.add(0.0, 1.0, 0.0))
@@ -149,7 +150,8 @@ final class Dock {
 							}
 						});
 					}
-				});
+				})
+				.until(s -> s.has("tmp.s3.in"));
 	}
 
 	/** Four clicks: they are his again. */

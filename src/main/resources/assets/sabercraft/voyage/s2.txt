@@ -73,8 +73,8 @@ oda: Die gefallen mir am wenigsten. | Those I like least of all.
 @self
 oda: Vierhundertelf hängen hier, und bei jedem war ich die Erste, die es wusste. Einmal möchte ich die Zweite sein. | Four hundred and eleven are hanging here, and with every one of them I was the first to know. Just once I'd like to be the second.
 @who
-[!c2.oswin.dead] oda: Wer damals nicht heimkam, weiß Oswin. Der zählt jeden Abend nach, ob er will oder nicht. <<next>> | Oswin knows who never came home. He counts them every evening, whether he wants to or not.
-[c2.oswin.dead] oda: Wer damals nicht heimkam, hat Oswin aufgeschrieben. Das Heft liegt noch oben im Turm. Er hat sich ja selbst nicht gehört. <<next>> | Oswin wrote down who never came home. The notebook is still up in the tower. He couldn't hear himself, after all.
+[!c2.oswin.dead] oda: Wer damals nicht heimkam, weiß Oswin. Der zählt jeden Abend nach, ob er will oder nicht. <<set tmp.s2.sent>> | Oswin knows who never came home. He counts them every evening, whether he wants to or not.
+[c2.oswin.dead] oda: Wer damals nicht heimkam, hat Oswin aufgeschrieben. Das Heft liegt noch oben im Turm. Er hat sich ja selbst nicht gehört. <<set tmp.s2.sent>> | Oswin wrote down who never came home. The notebook is still up in the tower. He couldn't hear himself, after all.
 
 # --- By the whale -------------------------------------------------------------------------------------------------------------------------
 

@@ -237,7 +237,7 @@ seventeen: Ich habe gefragt, wie viele es sind. | I asked how many there are.
 * Was ist in der Kiste, Siebzehn? | What's in the crate, Seventeen?
 seventeen: Das steht auf keiner Liste. Ich trage sie jeden Tag von hier nach dort. Sie ist fast leer. Ich habe nie nachgesehen. | It is not on any list. I carry it from here to there every day. It is almost empty. I have never looked.
 * Warum nicht? | Why not?
-seventeen: Das steht auch auf keiner Liste. <<next>> | That is not on any list either.
+seventeen: Das steht auch auf keiner Liste. <<set tmp.s3.asked>> | That is not on any list either.
 
 == s3.tell
 seventeen: Sie haben gezählt. | You have counted.
@@ -310,7 +310,7 @@ seventeen: Dann setzen Sie sie bitte ein. Von links nach rechts. | Then please p
 @loud
 seventeen: Das Loch hat Schrauben für beides. Von links nach rechts, bitte. | The hole has screws for both. From left to right, please.
 @in
-~: Es klickt viermal. Er steht ganz still. Dann fängt sein Fuß an zu klopfen. <<do s3.puts; next>> | It clicks four times. He stands quite still. Then his foot begins to tap.
+~: Es klickt viermal. Er steht ganz still. Dann fängt sein Fuß an zu klopfen. <<do s3.puts; set tmp.s3.in>> | It clicks four times. He stands quite still. Then his foot begins to tap.
 
 $s3.beat.1 = Takt: vier. | Beat: four.
 $s3.beat.2 = Sie stehen auf dem Platz von Sechzehn. | You are standing in Sixteen's place.
