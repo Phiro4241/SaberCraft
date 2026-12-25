@@ -245,9 +245,9 @@ final class Outskirts {
 		Building.lamp(c, "lantern", 222.7, y + 0.43, 317.3, 0, 2);
 		c.fill(219, y, 311, 219, y + 2, 311, OsmaraBlocks.DRIFTWOOD.fence);
 		Building.lights(c, 219.5, y + 2.8, 311.5, x - 1.0, y + 4.0, z - 1.0, 1, 9);
-		c.mark("upper.summer", 224.0, y, 315.6, 60);
+		c.mark("upper.summer", 223.1, y, 315.1, 60);
 		c.mark("upper.summer.seat", 221.6, y, 318.4, -130);
-		Building.street(c, Street.TRACK, 1.8, 44, new double[] {229, 296}, new double[] {227.5, 303}, new double[] {224.5, 309});
+		Building.street(c, Street.TRACK, 1.8, 44, new double[] {227, 298}, new double[] {226.5, 303}, new double[] {224.5, 309});
 	}
 
 	/** Plants, stones, trees, thin on the wide ground and thicker at walls. */

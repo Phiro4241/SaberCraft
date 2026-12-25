@@ -305,7 +305,7 @@ final class Homes {
 		At h = new At(c, x0 + 1, top, z0 + 1);
 		h.p("crate_stack", 8.0, 0, 3.0, 20, 1).p("rope_coil", 6.0, 0, 7.6, 0, 1).p("tarp_heap", 10.0, 0, 5.4, 90, 1).p("figurehead", 11.4, 0.4, 5.5, 90, 1).p("chest", 9.6, 0, 8.4, 160, 2).p("hammock", 5.4, 0.6, 4.4, 0, 0);
 		h.l("lantern", 8.6, 0, 6.2, 0, 1).mark("find.upper.6", 8.8, 0, 7.0, -90).mark("upper.house4.hold", 6.6, 0, 5.6, -90);
-		c.mark("upper.house4.door", 215.8, y, 253.9, -90);
+		c.mark("upper.house4.door", 215.8, y, 253.0, -90);
 		c.zone("in.upper.house4", x0, y - 0.5, z0, x1 + 1, top + 7, z1 + 1, true);
 		c.prop("salt_plant", 217.6, y, 248.6, 0, 0);
 		c.prop("salt_plant", 217.6, y, 257.6, 0, 5);

@@ -200,10 +200,11 @@ final class Town {
 		// North to the highlands, south to the Old Quay.
 		Building.street(this.c, Street.UPPER, 4, 23, new double[] {208.0, LOW, 227}, new double[] {207.9, LOW, 214}, new double[] {208.4, LOW, 206}, new double[] {207.5, 101, 199});
 		Building.street(this.c, Street.UPPER, 4, 24, new double[] {214, LOW, 242}, new double[] {214.5, LOW, 262}, new double[] {214, 99, 268}, new double[] {213.5, 98, 274});
-		Building.street(this.c, Street.TRACK, 5, 25, new double[] {213.5, 274}, new double[] {212, 290}, new double[] {210.5, 306}, new double[] {210, 318});
-		Building.street(this.c, Street.TRACK, 4, 26, new double[] {210, 320}, new double[] {190, 320}, new double[] {170, 320}, new double[] {150, 321}, new double[] {138, 322});
+		Building.street(this.c, Street.TRACK, 5, 25, new double[] {213.5, 98, 274}, new double[] {213, 100, 281}, new double[] {212, 101, 290}, new double[] {211, 102, 300}, new double[] {210, 103, 318});
+		Building.street(this.c, Street.TRACK, 4, 26, new double[] {210, 103, 320}, new double[] {182, 103, 320}, new double[] {174, 101, 320}, new double[] {168, 100, 320}, new double[] {160, 100, 320}, new double[] {151, 103, 321},
+				new double[] {145, 104, 321}, new double[] {138, 105, 322});
 		// On the terrace: the lane between garden and houses.
-		Building.street(this.c, Street.UPPER, 2.4, 27, new double[] {201, HIGH, 228.9}, new double[] {193, HIGH, 228.4}, new double[] {192.5, HIGH, 217.5}, new double[] {190.5, HIGH, 217.2});
+		Building.street(this.c, Street.UPPER, 2.4, 27, new double[] {198.4, HIGH, 228.9}, new double[] {193, HIGH, 228.4}, new double[] {192.5, HIGH, 217.5}, new double[] {190.5, HIGH, 217.2});
 	}
 
 	// --- The square ------------------------------------------------------------------------------------------
@@ -560,6 +561,9 @@ final class Town {
 			}
 		}
 
+		// A way out to the south, to the track over the hill.
+		this.c.clear(226, LOOKOUT, 293, 227, LOOKOUT + 2, 296);
+		this.c.fill(226, LOOKOUT - 1, 293, 227, LOOKOUT - 1, 296, PAVING);
 		this.c.prop("telescope", 232.0, LOOKOUT, 288.6, -90, 0);
 		this.c.prop("mast_rigging", 225.8, LOOKOUT, 292.4, 40, 1);
 		this.c.prop("bench_wood", 229.6, LOOKOUT, 293.0, 180, 1);

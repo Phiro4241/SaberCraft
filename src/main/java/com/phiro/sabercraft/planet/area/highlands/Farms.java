@@ -10,7 +10,6 @@ import com.phiro.sabercraft.planet.Canvas.Paint;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.upper.At;
-import com.phiro.sabercraft.planet.area.upper.Bits;
 import com.phiro.sabercraft.planet.area.upper.Land;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
@@ -76,8 +75,9 @@ final class Farms {
 		Building.street(c, Street.TRACK, 1.8, 53, new double[] {130, 107}, new double[] {126, 101}, new double[] {122.5, 97.5});
 		Building.street(c, Street.TRACK, 1.8, 54, new double[] {122.5, 97.5}, new double[] {110, 101}, new double[] {98.5, 101});
 		Building.street(c, Street.TRACK, 1.8, 55, new double[] {126, 101}, new double[] {140, 106}, new double[] {151, 104});
-		Building.street(c, Street.TRACK, 2, 56, new double[] {130, 107}, new double[] {130.4, 119}, new double[] {126, 124});
-		Building.street(c, Street.TRACK, 1.8, 57, new double[] {130, 135}, new double[] {140, 136.6}, new double[] {152, 134.5}, new double[] {152.4, 118});
+		Building.street(c, Street.TRACK, 1.4, 56, new double[] {130, 107}, new double[] {131.8, 110}, new double[] {131.6, 117.5}, new double[] {129.5, 120.5}, new double[] {127, 123});
+		Building.street(c, Street.TRACK, 2, 59, new double[] {105, 108, 122}, new double[] {98, 108, 119}, new double[] {96.6, 108, 109}, new double[] {98.5, 109, 103}, new double[] {98.5, 109, 100});
+		Building.street(c, Street.TRACK, 1.8, 57, new double[] {130, 108, 135}, new double[] {140, 108, 136.6}, new double[] {150, 108, 136}, new double[] {152.4, 109, 129}, new double[] {152.5, 109, 118});
 		Building.street(c, Street.TRACK, 1.6, 58, new double[] {98, 129.5}, new double[] {88, 126}, new double[] {86.6, 121}, new double[] {74, 110}, new double[] {73.4, 101});
 
 		for (int x = 100; x <= 129; x++) {
@@ -565,11 +565,11 @@ final class Farms {
 		}
 
 		c.prop("basket", 152.4, Land.ground(c, 152.4, 123.0), 123.0, 0, 1);
-		c.prop("crate_open", 153.0, Land.ground(c, 153.0, 131.4), 131.4, 30, 3);
-		c.prop("handcart", 146.6, Land.ground(c, 146.6, 137.6), 137.6, -30, 2);
+		c.prop("crate_open", 155.0, Land.ground(c, 155.0, 131.8), 131.8, 30, 3);
+		c.prop("handcart", 144.6, Land.ground(c, 144.6, 133.6), 133.6, -30, 2);
 		c.prop("barrel_open", 146.4, Land.ground(c, 146.4, 130.4), 130.4, 0, 3);
 		c.prop("sacks", 146.6, Land.ground(c, 146.6, 122.0), 122.0, 80, 1);
-		Building.lamp(c, "lamp_crook", 152.6, Land.ground(c, 152.6, 127.0), 127.0, 0, 4);
+		Building.lamp(c, "lamp_crook", 154.2, Land.ground(c, 154.2, 123.2), 123.2, 90, 4);
 		c.mark("farms.racks", 152.5, Land.ground(c, 152.5, 129.0), 129.0, -60);
 	}
 

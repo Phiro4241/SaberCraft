@@ -22,7 +22,7 @@ final class Wild {
 
 	/** The road between the graves and the farms, before anything stands beside it. */
 	static void road(Canvas c) {
-		Building.street(c, Street.TRACK, 3, 74, new double[] {170, 140}, new double[] {156, 138.4}, new double[] {146, 139.4}, new double[] {134, 136.4}, new double[] {124, 131});
+		Building.street(c, Street.TRACK, 3, 74, new double[] {170, 107, 140}, new double[] {156, 108, 138.4}, new double[] {146, 108, 139.4}, new double[] {134, 108, 136.4}, new double[] {124, 108, 131});
 	}
 
 	static void build(Canvas c) {
@@ -110,7 +110,7 @@ final class Wild {
 			}
 		}
 
-		Building.street(c, Street.TRACK, 1.4, 71, new double[] {152.6, 121}, new double[] {157, 118}, new double[] {162, 115.5}, new double[] {168, 113}, new double[] {175, 112.4});
+		Building.street(c, Street.TRACK, 1.4, 71, new double[] {152.6, 109, 121}, new double[] {157, 109, 118}, new double[] {162, 110, 115.5}, new double[] {168, 113, 113}, new double[] {174, feet, 112.4});
 
 		// The table: a cloth, two plates, a jar of flowers, a lamp; two chairs that look at the sea.
 		double tx = 180.4;

@@ -62,8 +62,9 @@ final class Cemetery {
 	}
 
 	private static void paths(Canvas c) {
-		Building.street(c, Street.TRACK, 3, 61, new double[] {207, 189}, new double[] {206.5, 186}, new double[] {192, 181}, new double[] {183, 170}, new double[] {180.5, 154}, new double[] {177.5, 145}, new double[] {170, 140});
-		Building.street(c, Street.UPPER, 2, 62, new double[] {206.5, 186}, new double[] {206.5, 175});
+		Building.street(c, Street.TRACK, 3, 61, new double[] {208, 101, 200}, new double[] {207, 102, 190}, new double[] {206.5, 102, 186}, new double[] {192, 103, 181}, new double[] {183, 103.5, 170}, new double[] {180.5, 104, 154}, new double[] {177.5, 105, 146},
+				new double[] {170, 107, 140});
+		Building.street(c, Street.UPPER, 2, 62, new double[] {206.5, 102, 186}, new double[] {206.5, 103, 180}, new double[] {206.5, 103, 175});
 		// Trodden grass, not a street: only a few stones.
 		double[][][] ways = {{{206.5, 176}, {205.5, 170}, {203.0, 164}, {201.5, 161}}, {{203, 158.5}, {212, 158.5}, {221, 158.5}, {226, 158.5}}, {{198, 157}, {195.5, 151}, {195, 146}}, {{206, 171}, {213, 172}, {218, 168.5}}};
 

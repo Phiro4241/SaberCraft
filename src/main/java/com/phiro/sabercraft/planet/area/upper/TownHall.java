@@ -195,7 +195,7 @@ final class TownHall {
 		c.prop("notices", 219.0, A + 1.4, 221.5, 0, 6);
 		c.prop("crest_banner", 224.5, C + 1.6, 221.5, 0, 0);
 		c.prop("bench_wood", 228.6, A, 221.6, 0, 0);
-		c.mark("upper.hall.door", 224.9, A, 225.0, 180);
+		c.mark("upper.hall.door", 224.0, A, 225.0, 180);
 	}
 
 	/** One long flight along the north wall, with a landing at the registry. */
