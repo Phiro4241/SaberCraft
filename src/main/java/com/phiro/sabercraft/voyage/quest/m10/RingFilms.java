@@ -80,7 +80,7 @@ public final class RingFilms {
 				.show(0, s -> s.sound("voyage.lift_loop", new Vec3(652.0, 30.0, 308.0), 1.0F, 0.9F))
 				.show(108, s -> s.sound("voyage.lift_stop", new Vec3(652.0, 21.0, 308.0), 1.0F, 1.0F))
 				.shot(104, Point.by("kestrel", 0.55, 1.5, 1.75), Point.by("kestrel", 0.05, 1.42, 0.0), Point.by("kestrel", 0.35, 1.52, 1.55), Point.by("kestrel", 0.05, 1.46, 0.0))
-				.fov(0.86)
+				.fov(0.9).free()
 				.at(0, s -> {
 					s.dismiss("m10.lift");
 					Below.holders(s, true);
