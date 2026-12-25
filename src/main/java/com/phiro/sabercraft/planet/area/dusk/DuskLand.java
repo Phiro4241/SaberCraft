@@ -85,7 +85,7 @@ final class DuskLand {
 				int y = c.top(x, z) + 1;
 				BlockState under = c.get(x, y - 1, z);
 
-				if (y < 130 || y > 172 || !c.isAir(x, y, z) || !(under.is(Blocks.SNOW_BLOCK) || OsmaraBlocks.cubeOf(under) != null) || Plans.PAD.cell(x, z) < 0.5) {
+				if (y < 130 || y > 172 || !c.isAir(x, y, z) || !(under.is(Blocks.SNOW_BLOCK) || OsmaraBlocks.cubeOf(under) != null) || Plans.PAD.cell(x, z) < 0.5 || DuskGear.swept(x, z)) {
 					continue;
 				}
 

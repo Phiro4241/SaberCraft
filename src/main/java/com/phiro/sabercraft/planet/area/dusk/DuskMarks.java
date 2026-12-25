@@ -200,7 +200,7 @@ final class DuskMarks {
 		}
 
 		// a: outside before the gate and to the pad. b: the round corridor. c: ward and laboratory. d: below, round the reactor's wall. e: the upper corridor. f: north of the houses.
-		patrol(c, "a", new double[][] {{660.0, GROUND, 110.0}, {676.0, GROUND, 109.6}, {697.4, GROUND, 106.6}, {700.4, GROUND, 92.4}});
+		patrol(c, "a", new double[][] {{660.0, GROUND, 110.0}, {676.0, GROUND, 109.6}, {697.4, GROUND, 106.6}, {686.0, GROUND, 104.6}});
 		patrol(c, "b", polar(new double[] {60.0, 138.0, 222.0, 318.0}, 19.2, GROUND));
 		patrol(c, "c", new double[][] {{629.6, GROUND, 52.0}, {630.6, GROUND, 80.0}, {640.6, GROUND, 50.4}, {668.0, GROUND, 40.4}});
 		patrol(c, "d", polar(new double[] {56.0, 100.0, 146.0, 206.0}, 22.4, LOW));

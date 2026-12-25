@@ -25,9 +25,34 @@ final class DuskGear {
 		crown(c);
 		deck(c);
 		pad(c);
+		path(c);
 		ropeWay(c);
 		roofs(c);
 		lamps(c);
+	}
+
+	/** The swept way from the gate to the rope way and the pad: even, so that nobody has to climb. */
+	private static void path(Canvas c) {
+		for (int x = 655; x <= 706; x++) {
+			for (int z = 100; z <= 111; z++) {
+				if (!swept(x, z)) {
+					continue;
+				}
+
+				if (c.land(x, z) > GROUND - 1 || c.open(x, GROUND, z)) {
+					c.clear(x, GROUND, z, x, GROUND + 6, z);
+				}
+
+				for (int y = Math.min(c.land(x, z), GROUND - 2); y < GROUND; y++) {
+					c.set(x, y, z, y == GROUND - 1 && Math.floorMod(x, 6) == 0 ? OsmaraBlocks.GRATING : OsmaraBlocks.FORT_CONCRETE);
+				}
+			}
+		}
+	}
+
+	/** Where they keep the snow away. */
+	static boolean swept(int x, int z) {
+		return x >= 656 && x < 684 && z >= 108 && z <= 110 || x >= 683 && x <= 700 && z >= 106 && z <= 109 && (x < 695 || z < 109) || x >= 698 && x <= 705 && z >= 103 && z <= 107;
 	}
 
 	// --- The crown -----------------------------------------------------------------------------------
