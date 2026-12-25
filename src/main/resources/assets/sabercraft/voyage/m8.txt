@@ -1,0 +1,196 @@
+# Mission 8: the afternoon, the board, those who are about. (Phase 34)
+
+$quest.m8 = Die große Flut | The Great Tide
+$quest.m8.about = Acht Dinge, Licht für fünf. | Eight things, light enough for five.
+
+$goal.m8.ready = Sefa wartet an der Lampe am Kai. | Sefa's waiting by the lamp on the quay.
+$goal.m8.afternoon.5 = Acht Dinge stehen auf der Tafel. Das Licht reicht für fünf. | Eight things on the board. Light enough for five.
+$goal.m8.afternoon.4 = Das Licht reicht noch für vier. | There's light enough for four more.
+$goal.m8.afternoon.3 = Der Nebel kriecht die Rampe hoch. Zeit für drei. | The fog's creeping up the slipway. Time for three.
+$goal.m8.afternoon.2 = Die Schatten sind lang. Zwei gehen noch. | The shadows are long. Two more, perhaps.
+$goal.m8.afternoon.1 = Eins geht noch. | One more.
+$goal.m8.afternoon.0 = Es wird dunkel. | It's getting dark.
+$goal.m8.afternoon.lamps = Lampenöl. Bexa, am Markt. | Lamp oil. Bexa, at the market.
+$goal.m8.afternoon.barricades = Barrikade. Marl, am Marktende. | Barricade. Marl, end of the market.
+$goal.m8.afternoon.boats = Boote. Juna, an der Rampe. | Boats. Juna, by the slipway.
+$goal.m8.afternoon.infirmary = Betten. Ansa, Krankenstation. | Beds. Ansa, infirmary.
+$goal.m8.afternoon.gate = Das obere Tor. Tarn, Oberstadt. | The upper gate. Tarn, upper town.
+$goal.m8.afternoon.denn = Denn. Kontrollpunkt. | Denn. Checkpoint.
+$goal.m8.afternoon.bell = Glockenseil. Oswin, am Turm. | Bell rope. Oswin, by the tower.
+$goal.m8.afternoon.nets = Netze. Bo, am Schuppen. | Nets. Bo, by the shed.
+$goal.m8.afternoon.dark = Zurück zur Lampe am Kai. | Back to the lamp on the quay.
+
+$m8.ready.1 = Wenn du mit dem Himmel fertig bist: Ich steh unten am Kai. | When you're done with the sky: I'm down on the quay.
+$m8.ready.2 = Iss vorher was. Das ist keine Bitte. | Eat something first. That's not a request.
+$m8.ready.3 = Komm her. Lies. | Come here. Read this.
+$m8.dark = Das war's an Licht. Kommt an die Lampe. Alle. | That's it for daylight. Come to the lamp. Everybody.
+
+$m8.hour.15 = Drei Uhr! Drei! Es ist drei Uhr! | Three o'clock! Three! It's three o'clock!
+$m8.hour.16 = Vier Uhr, und Oswin spart das Seil! Vier Uhr! | Four o'clock, and Oswin's saving the rope! Four o'clock!
+$m8.hour.17 = Fünf! Es ist fünf! Wer hat meinen Löffel? | Five! It's five! Who's got my spoon?
+$m8.hour.18 = Sechs! Alle Kinder rein! Ich nicht! Sechs! | Six! All children indoors! Not me! Six!
+
+# --- The board.
+
+== m8.list
+~: Sie hat die Tafel aus dem Hafenkontor geholt. Sonst stehen da Schiffe drauf. Heute stehen da acht Zeilen.
+| She's brought the board out of the harbour office. Usually it lists ships. Today there are eight lines on it.
+sefa: Acht Sachen. Bis es dunkel ist, schaffst du fünf. | Eight things. You'll get through five before dark.
+* Und die anderen drei? | And the other three?
+* Dann machen wir sechs. | Then we'll make it six. -> six
+* Wer hat das ausgesucht? | Who picked these? -> who
+sefa: Die fehlen dann. | Those we'll be short of.
+-> after
+@six
+sefa: Ich mag dich. Fünf. | I like you. Five.
+-> after
+@who
+sefa: Alle. Jeder hat was gerufen. Ich hab aufgeschrieben, was zweimal kam. | Everybody. They all shouted something. I wrote down whatever came up twice.
+@after
+~: Sie sieht ins Becken. Der Nebel steht schon am Fuß der Rampe. Um drei Uhr nachmittags.
+| She looks down into the basin. The fog's already at the foot of the slipway. At three in the afternoon.
+sefa: Zweiundzwanzig Jahre lang wusste ich auf die Minute, wann er kommt. Heute rate ich. | Twenty-two years I've known to the minute when it comes. Today I'm guessing.
+* Wie hoch kommt er? | How high will it come?
+* Haben die Leute Angst? | Are people afraid? -> fear
+sefa: Der Pegel hat gesagt: höher als die Lampe. Dann hat er nichts mehr gesagt. | The gauge said: higher than the lamp. Then it stopped saying anything.
+-> go
+@fear
+sefa: Frag sie nicht danach. Gib ihnen was zu tragen. | Don't ask them that. Give them something to carry.
+@go
+[m8.owed] sefa: Und ein paar von denen schulden dir was. Das spart Stunden. Nutz es aus, ich mach es auch. | And some of them owe you. That saves hours. Make the most of it, I always do.
+sefa: Such dir was aus. Falsch gibt es nicht. Es gibt nur zu wenig Tag. <<set m8.list>> | Take your pick. There's no wrong one. There's just not enough day.
+
+== m8.sefa.board
+~: Sie hält die Kreide wie andere Leute ein Messer. | She holds the chalk the way other people hold a knife.
+[c2.town=0] sefa: Noch keine Zeile durch. Ich hab extra eine lange Kreide genommen. | Not a line crossed off yet. I took a long piece of chalk specially.
+[c2.town>=1, c2.town<4] sefa: Eine Zeile durchstreichen ist das Schönste am Schreiben. Mach weiter. | Crossing out a line is the best part of writing. Keep going.
+[c2.town>=4] sefa: Man kann die Tafel fast wieder für Schiffe nehmen. | You could almost use this board for ships again.
+* Was ist am wichtigsten? | What matters most?
+* Bin schon weg. | I'm off.
+sefa: Das weiß ich morgen früh. | I'll know tomorrow morning.
+
+== m8.sefa.over
+sefa: Bleib hier. Jetzt kommen sie alle. | Stay here. They're all coming now.
+
+# --- Those who are about.
+
+== m8.dax
+[m8.dax.asked] -> again
+~: Er schiebt eine Kiste von der linken Seite des Frachtraums auf die rechte. Dann sieht er sie an und schiebt sie zurück.
+| He pushes a crate from the left side of the hold to the right. Then he looks at it and pushes it back.
+dax: Ich räum auf. | I'm tidying up.
+* Du räumst um. | You're rearranging.
+* Wie viele Leute passen da rein? | How many people would fit in there? -> fit
+dax: Das ist die Vorstufe. | That's how it starts.
+* Wie viele Leute passen da rein? | How many people would fit in there?
+@fit
+dax: Acht. Sitzend. Vierzig, wenn sich alle mögen. | Eight. Sitting down. Forty, if they all get on.
+~: Er sieht nicht dich an, sondern die Kiste. | He isn't looking at you. He's looking at the crate.
+dax: Falls du fragst, ob sie heute Nacht fliegt: Der Tank ist voll. Mehr sag ich nicht. <<set m8.dax.asked>> | If you're asking whether she flies tonight: the tank's full. That's all I'm saying.
+-> END
+@again
+dax: Vierzig. Ich hab's noch mal ausgemessen. Mit Rorrak als Maßeinheit. | Forty. I measured again. Using Rorrak as the unit.
+
+== m8.rorrak
+~: Er trägt etwas, das vor Kurzem noch eine Theke war. | He's carrying something that until recently was a bar counter.
+rorrak: Hrraa. Wruh. | Hrraa. Wruh.
+* Ist das Marls Theke? | Is that Marl's bar?
+* Brauchst du Hilfe? | Need a hand? -> hand
+~: Er legt einen Finger an die Schnauze. | He puts a finger to his muzzle.
+-> END
+@hand
+~: Er überlegt ehrlich. Dann gibt er dir einen Nagel. | He gives it honest thought. Then he hands you a nail.
+
+== m8.mira
+~: Vor ihr stehen sieben Leute mit Besen, Haken und einem Gewehr. Das Gewehr hält ein Kind. Sie nimmt es ihm weg.
+| Seven people stand before her with brooms, hooks and one rifle. A child is holding the rifle. She takes it away.
+mira: Noch mal. Links ist da, wo der Kran steht. | Once more. Left is where the crane is.
+* Und wenn der Kran umfällt? | And if the crane falls over?
+* Wird das was? | Will this work? -> work
+mira: Dann ist es auch da. | Then it's still there.
+-> END
+@work
+[c2.mira.left] mira: Ich habe heute Morgen eine Flotte verlassen. Das hier hört besser zu. | I left a fleet this morning. This lot listens better.
+[!c2.mira.left] mira: Auf der Akademie hätte ich sie durchfallen lassen. Alle sieben. Und dann hätte ich sie mitgenommen. | At the academy I'd have failed them. All seven. And then I'd have taken them with me.
+
+== m8.kestrel
+~: Sie liegt halb in einem Lautsprecher. Nur die Stiefel sprechen. | She's halfway inside a loudspeaker. Only her boots do the talking.
+kestrel: Wenn Thorne heute Abend noch mal "bitte" sagt, sagt sie es durch ein nasses Kissen. | If Thorne says "please" once more tonight, she'll be saying it through a wet pillow.
+* Kannst du sie ganz abstellen? | Can you switch her off altogether?
+* Schön hier oben? | Comfy in there? -> comfy
+kestrel: Könnte ich. Aber wenn sie redet, weiß ich, wo sie sitzt. | I could. But as long as she talks, I know where she's sitting.
+-> END
+@comfy
+kestrel: Es ist der einzige Ort in dieser Stadt, an dem mir keiner einen Schrank in die Hand drückt. | It's the only place in this town where nobody shoves a wardrobe into my hands.
+
+== m8.elin
+[m8.elin.stone] -> again
+~: Sie sitzt auf dem Sockel der Lampe. Neben ihr liegt eine lange Reihe Kieselsteine. | She's sitting on the plinth of the lamp. Beside her lies a long row of pebbles.
+elin: Das sind die Kinder, die heute Nacht in den Keller gehen. Einundvierzig. | These are the children going down to the cellar tonight. Forty-one.
+* Und wo liegst du? | And which one's you?
+* Gut gezählt. | Well counted. -> good
+elin: Ich zähl mich nicht mit. Wer zählt, zählt nicht. | I don't count me. Whoever's counting doesn't count.
+-> count
+@good
+elin: Ich hab dreimal gezählt. Mich hab ich weggelassen. Wer zählt, zählt nicht. | I counted three times. I left me out. Whoever's counting doesn't count.
+@count
+* Doch. Zweiundvierzig. | You do. Forty-two.
+* (Einen Stein dazulegen.) | (Add a pebble.)
+~: Sie denkt sehr lange darüber nach. Dann rückt sie den Stein genau in die Reihe. <<set m8.elin.stone>> | She thinks about it for a very long time. Then she nudges the pebble exactly into line.
+elin: Der mit dem roten Licht kommt heute. Oder? | The one with the red light's coming today. Isn't he?
+* Ich glaube, ja. | I think so.
+* Ich pass auf. | I'll be watching.
+elin: Er singt den vierten Ton zu tief. Vielleicht hat ihm das nie einer gesagt. | He sings the fourth note too low. Maybe nobody's ever told him.
+-> END
+@again
+elin: Zweiundvierzig. Ich hab noch mal nachgesehen. | Forty-two. I checked again.
+
+== m8.wenna
+~: Sie rollt Verbände auf. Jede Rolle ist genau so dick wie die davor. | She's rolling bandages. Every roll is exactly as thick as the one before.
+wenna: Dein linker Schuh ist offen. | Your left shoe's undone.
+* Hört man das? | You can hear that?
+* Du solltest nicht hier sein. | You shouldn't be here. -> here
+wenna: Man hört alles, wenn keiner redet. Heute redet keiner. Sie klopfen alle nur. | You can hear everything when nobody talks. Nobody's talking today. They're all just hammering.
+-> END
+@here
+wenna: Ich war zweiundzwanzig Jahre lang nicht hier. Es hat sich nicht bewährt. | I wasn't here for twenty-two years. It didn't work out.
+
+== m8.hale
+~: Er faltet Laken. Die Ecken sind so scharf, dass Dr. Reik sie zweimal angefasst hat. | He's folding sheets. The corners are so sharp that Dr Reik has touched them twice.
+hale: Neun Uhr. Ein Shuttle, zwanzig Mann. Sie werden am Kontrollpunkt landen und zuerst zur Glocke wollen. | Nine o'clock. One shuttle, twenty men. They'll land by the checkpoint, and they'll want the bell first.
+* Woher weißt du das? | How do you know?
+* Warum die Glocke? | Why the bell? -> bell
+hale: Ich habe diesen Plan geschrieben. Für eine andere Stadt. | I wrote the plan. For a different town.
+-> END
+@bell
+hale: Weil eine Stadt ohne Glocke aus zweitausend Leuten besteht, die einzeln Angst haben. | Because a town without a bell is two thousand people being frightened one at a time.
+
+== m8.tamsin
+tamsin: Kellertür geht nach innen auf. Wer baut denn so was? | The cellar door opens inwards. Who builds a thing like that?
+* Ist das schlimm? | Is that bad?
+* Du zählst wieder Ausgänge. | You're counting exits again. -> exits
+tamsin: Wenn siebzig Leute drücken, ja. | If seventy people are pushing, yes.
+~: Sie sieht die Angeln an, wie andere Leute Kuchen ansehen. | She's eyeing the hinges the way other people eye cake.
+-> END
+@exits
+tamsin: Einer. Darum häng ich sie nachher aus. | One. That's why I'm taking it off later.
+
+== m8.merrit
+~: Um ihn herum sitzen elf Kinder und warten. Er wartet auch. | Eleven children sit around him, waiting. He's waiting, too.
+merrit: Gleich fällt mir was ein. | It'll come to me in a minute.
+* Lass dir Zeit. | Take your time.
+* Erzähl was mit Lampen. | Tell one with lamps in it. -> lamps
+merrit: Hab ich ja. Bis heute Abend. | I've got some. Till tonight.
+-> END
+@lamps
+~: Elf Köpfe drehen sich zu dir um. Jemand flüstert: "Ist das die Lampe?" | Eleven heads turn to look at you. Somebody whispers: "Is that the lamp?"
+merrit: Jetzt hast du es verraten. | Now you've given it away.
+
+== m8.m31
+m31: Ich habe eine Liste der Dinge erstellt, die eine Barrikade nicht ist. Rorrak hat sie eingebaut. | I have compiled a list of things that are not a barricade. Rorrak has built it in.
+* Die Liste? | The list?
+* Gut mitgedacht. | Good thinking. -> good
+m31: Sie war aus Pappe. Er sagt, jedes bisschen hilft. | It was on cardboard. He says every little helps.
+-> END
+@good
+m31: Danke. Ich bin heute auf eine Art beunruhigt, für die ich noch kein Wort habe. | Thank you. Today I am uneasy in a way I have no word for yet.

@@ -1,0 +1,170 @@
+package com.phiro.sabercraft.voyage.quest.m8;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.story.StoryDifficulty;
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Lamps;
+import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Residents;
+import com.phiro.sabercraft.voyage.Skies;
+import com.phiro.sabercraft.voyage.Vehicles;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.Wildlife;
+
+/** Phase 34: what every stage of that night has in common: the hour, the fog, the lamps, the bell, those who run, help after failures. */
+final class Night {
+	/** How high the fog stands: at the edge of the quay, knee-deep in the streets, to the chest. */
+	static final float EDGE = 1.33F;
+	static final float KNEE = 1.40F;
+	static final float CHEST = 1.44F;
+	private static final Vec3 BELL = Where.of("town.tower.bell").at();
+
+	private Night() {
+	}
+
+	/** A stage of the night: nobody else about, no journeys, the clock stands. */
+	static Quest.Stage at(Quest quest, String id, double hour, float tide) {
+		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide));
+	}
+
+	private static void set(VoyageSession s, float tide) {
+		s.set("has.lamp");
+		s.tideFree();
+		Vehicles.off(s);
+		Skies.quiet(s, true);
+		Wildlife.quiet(s, true);
+		Residents.quiet(s, true);
+		s.show("town.barricades", s.has("c2.barricades"));
+		s.showNow("upper.gate.shut", !s.has("c2.gate") && !s.has("m8.gate.late"));
+
+		if (s.restored()) {
+			s.tideNow();
+			int failed = s.add("help.m8." + stage(s), 1);
+
+			if (failed >= 2) {
+				s.set("tmp.m8.help");
+			}
+
+			Lamps.fill(s, 1.0F);
+		}
+
+		if (s.has("c2.nets")) {
+			Nets.hang(s, 1.0F);
+		}
+	}
+
+	static String stage(VoyageSession s) {
+		Quest.Stage stage = s.stage(Afternoon.ID);
+		return stage == null ? "" : stage.id;
+	}
+
+	/** Whether it has gone wrong twice here: everything a little easier then. */
+	static boolean help(VoyageSession s) {
+		return s.has("tmp.m8.help");
+	}
+
+	/** How many of them, by the difficulty and what went wrong. */
+	static int many(VoyageSession s, int normal) {
+		int more = s.difficulty() == StoryDifficulty.EASY ? -1 : s.difficulty() == StoryDifficulty.HARD ? 1 : 0;
+		return Math.max(1, normal + (normal >= 3 ? more : 0) - (help(s) ? 1 : 0));
+	}
+
+	// --- The bell ------------------------------------------------------------------------------------------------------
+
+	/** So many strokes: one the quay, two the market, three the tower. */
+	static void bell(VoyageSession s, int strokes) {
+		for (int i = 0; i < strokes; i++) {
+			s.after(1 + i * 30, () -> s.sound("voyage.bell", BELL, 6.0F, 1.0F));
+		}
+	}
+
+	// --- The lamps -----------------------------------------------------------------------------------------------------
+
+	/** Every lamp of the streets burns, or none does. */
+	static void lamps(VoyageSession s, boolean burn) {
+		s.showNow("town.lamps.out", !burn);
+
+		for (int i = 1; i <= Town.LAMPS; i++) {
+			Lamps.put(s, Town.lamp(i), burn);
+		}
+	}
+
+	/** Whether the place lies in a light that keeps them off. */
+	static boolean light(VoyageSession s, Vec3 at) {
+		return Lamps.safe(s, at) || com.phiro.sabercraft.voyage.Force.shines(s, at);
+	}
+
+	// --- People ----------------------------------------------------------------------------------------------------------
+
+	/** Somebody who stands at their post and fights when it comes to it: nobody dies of it, they go down and are carried off. */
+	static Actor defender(VoyageSession s, String key, String look, String kind, String held, Where where) {
+		Actor actor = s.actor(key);
+
+		if (actor == null || actor.down()) {
+			actor = look.isEmpty() ? s.cast(key, where) : s.cast(key, look, where);
+		} else {
+			actor.at(where);
+		}
+
+		actor.talks = false;
+		Fights.ally(s, key, kind, where);
+		actor.hold(held);
+		actor.health(help(s) ? 90.0F : 60.0F);
+		Fights.then(actor, x -> hurt(x, key));
+		return actor;
+	}
+
+	/** Somebody was hurt: a number for the infirmary, a word, and hands that carry them off. */
+	static void hurt(VoyageSession s, String key) {
+		s.add("m8.hurt", 1);
+		s.after(30, () -> s.call(key, "~m8.hurt"));
+		s.after(140, () -> {
+			Actor actor = s.actor(key);
+
+			if (actor != null && actor.down()) {
+				Actor bearer = Town.thing(s, "m8.bearer." + key, "docker:" + (s.count("m8.hurt") % 7 + 1), new Where(Where.PLANET, actor.pos().add(1.2, 0.0, 0.4), 0.0F));
+				bearer.act("hug");
+				s.after(50, () -> {
+					s.dismiss(key);
+					s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.dismiss(bearer.key));
+				});
+			}
+		});
+	}
+
+	/** People run past, one after the other, with what they could carry, and are gone at the end of their way. */
+	static void run(VoyageSession s, String group, List<String> looks, List<Where> way, int apart) {
+		String[] loads = {"basket", "", "doll", "bucket", "", "sack", "lantern", ""};
+
+		for (int i = 0; i < looks.size(); i++) {
+			int number = i;
+			s.after(1 + i * apart, () -> {
+				Actor one = Town.thing(s, group + "." + number, looks.get(number), way.get(0));
+				one.hold(loads[Math.floorMod(number * 3 + looks.size(), loads.length)]);
+				leg(s, one, way, 1);
+			});
+		}
+	}
+
+	private static void leg(VoyageSession s, Actor one, List<Where> way, int next) {
+		if (next >= way.size()) {
+			s.dismiss(one.key);
+		} else {
+			s.walk(one, way.get(next).plus((one.id % 3 - 1) * 0.6, 0.0, (one.id % 2) * 0.6), 4.2 + one.id % 4 * 0.2, () -> leg(s, one, way, next + 1));
+		}
+	}
+
+	/** Everyone who still fights lets go of it. */
+	static void rest(VoyageSession s) {
+		for (Actor actor : List.copyOf(s.actors())) {
+			if (actor.quest.equals(Afternoon.ID) && actor.side == Actor.Side.FRIEND && !actor.down()) {
+				Fights.rest(s, actor);
+			}
+		}
+	}
+}

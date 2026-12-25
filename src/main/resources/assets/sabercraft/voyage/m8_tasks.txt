@@ -1,0 +1,596 @@
+# Mission 8: the eight things on the board. (Phase 34)
+
+$goal.m8.lamps = Öl von Bexa, Dochte von Nilo. | Oil from Bexa, wicks from Nilo.
+$goal.m8.lamps.wicks = Frag Nilo nach den Dochten. | Ask Nilo for the wicks.
+$goal.m8.lamps.oil = Sag Bexa, was sie kosten. | Tell Bexa what they cost.
+$goal.m8.lamps.lamps = Sechs Lampen füllen und anzünden. | Fill and light six lamps.
+$goal.m8.barricades = Mach das Ende vom Markt dicht. | Block the end of the market.
+$goal.m8.barricades.placed = Vier Sachen, die keiner tragen kann. | Four things nobody can carry.
+$goal.m8.boats = Fünf Boote, ein Seil. | Five boats, one rope.
+$goal.m8.boats.tied = Von Boot zu Boot. Jedes am vorigen festmachen. | From boat to boat. Tie each one to the last.
+$goal.m8.infirmary = Betten für Ansa. | Beds for Ansa.
+$goal.m8.infirmary.beds = Das Lager am Kontrollpunkt ist abgeschlossen. | The store by the checkpoint is locked.
+$goal.m8.infirmary.ribbons = Ansa will dir etwas zeigen. | Ansa has something to show you.
+$goal.m8.gate = Tarn steht auf dem Balkon. | Tarn's out on the balcony.
+$goal.m8.gate.view = Rede mit ihm. | Talk to him.
+$goal.m8.gate.key = Unten am Tor. | Down at the gate.
+$goal.m8.denn = Denn hat eine Tante. | Denn has an aunt.
+$goal.m8.denn.hedda = Tante Hedda wohnt in der Gasse. | Aunt Hedda lives in the lane.
+$goal.m8.denn.jacket = Leg ihm die Jacke hin. | Leave the jacket where he'll see it.
+$goal.m8.bell = Ein neues Seil für die Glocke. | A new rope for the bell.
+$goal.m8.bell.up = Bring es hinauf und mach es am Joch fest. | Take it up and tie it to the yoke.
+$goal.m8.bell.ring = Zieh, wenn das Seil knarrt. | Pull when the rope creaks.
+$goal.m8.nets = Bos Netze. | Bo's nets.
+$goal.m8.nets.holes = Vier Löcher sind sich nicht einig. | Four of the holes disagree.
+$goal.m8.nets.hoist = Zieh es hoch. Links und rechts. | Haul it up. Left and right.
+
+$hint.m8.lamps = Vor der Lampe {use} halten | Hold {use} at the lamp
+$hint.m8.load = {pull} halten: anheben, hintragen, loslassen | Hold {pull}: lift, carry, let go
+$hint.m8.boats = In der Luft noch einmal {jump} | {jump} once more in mid-air
+$hint.m8.holes = Such die Löcher im Netz | Find the holes in the net
+$hint.m8.hoist = {pull}: am Seil ziehen | {pull}: haul on the rope
+$hint.m8.pull = {use}, sobald das Seil knarrt | {use} the moment the rope creaks
+
+$use.m8.store = Schloss aufmachen | Pick the lock
+$use.m8.table = Jacke hinlegen | Put down the jacket
+$use.m8.coil = Seil aufnehmen | Take the rope
+$use.m8.yoke = Seil festmachen | Tie the rope
+$use.m8.pull = Ziehen | Pull
+$use.m8.tie = Festmachen | Tie up
+$use.m8.hole = Knoten | Knot
+
+$game.m8.store.title = Kaiserliches Vorhängeschloss | Imperial padlock
+
+$who.m8.guard = Wache | Guard
+$who.m8.owner = Frau mit Schrank | Woman with a wardrobe
+$who.m8.officer = Leutnant Vosk | Lieutenant Vosk
+$who.m8.hedda = Tante Hedda | Aunt Hedda
+$who.m8.mother = Frau Velis | Mrs Velis
+$who.m8.docker = Ein Docker | A docker
+
+# --- Lamps: oil and wicks.
+
+== m8.lamps
+[m8.met.lamps] -> ask
+~: Vor ihr stehen zwölf Kanister. Sie stehen so, dass man sie von gegenüber gut sieht. <<set m8.met.lamps>>
+| Twelve cans stand in front of her. They're arranged so that they can be seen from across the way.
+bexa: Lampenöl. Was jetzt in den Lampen ist, reicht bis neun. Die Nacht geht bis sechs. | Lamp oil. What's in the lamps now lasts till nine. The night lasts till six.
+bexa: Und Öl brennt nicht ohne Docht. Die Dochte hat mein Mann. | And oil won't burn without a wick. My husband has the wicks.
+* Er steht da drüben. | He's right over there.
+bexa: Siehst du. Du hast Talent für Diplomatie. | You see? You've a gift for diplomacy.
+@ask
+bexa: Frag ihn, was er dafür haben will. Sag nicht, dass ich frage. | Ask him what he wants for them. Don't say I'm asking.
+* Ich frag ihn. | I'll ask him. -> yes
+* Später. | Later.
+bexa: Das sage ich ihm seit zwanzig Jahren auch. | That's what I've been telling him for twenty years.
+-> END
+@yes
+bexa: Beiläufig. | Casually. <<set m8.on.lamps>>
+
+== m8.lamps.wait
+bexa: Hat er gefragt, wer fragt? | Did he ask who's asking?
+-> END
+
+== m8.lamps.nilo
+nilo: Meine Frau schickt dich. | My wife sent you.
+* Nein. | No.
+* Ich soll das nicht sagen. | I'm not supposed to say.
+~: Er sieht an dir vorbei. Gegenüber sortiert jemand sehr laut Kanister. | He looks past you. Across the way, somebody's sorting cans very loudly.
+nilo: Zwölf Dochte. Kosten nichts. Sag ihr das genau so: nichts. | Twelve wicks. They cost nothing. Tell her just like that: nothing.
+* Sonst noch was? | Anything else?
+* Nichts. Verstanden. | Nothing. Got it. -> end
+nilo: Sie soll heute Nacht nicht allein am Stand stehen. Sag, das hat Tarn verordnet. | She's not to be on her own at the stall tonight. Say Tarn's decreed it. <<set m8.l.said>>
+* Das merkt sie. | She'll notice.
+* Ich sag's ihr. | I'll tell her.
+nilo: Darum geht es ja. | That's the idea.
+@end
+~: Er gibt dir die Dochte einzeln. Jeden sieht er vorher kurz an. <<set m8.l.wicks>> | He hands you the wicks one at a time. Each one gets a brief look first.
+
+== m8.lamps.nilo.2
+nilo: Was hat sie gesagt? Nein, sag's nicht. Doch. | What did she say? No, don't tell me. Do.
+* Geh selber fragen. | Go and ask her yourself.
+nilo: Bist du verrückt? | Are you mad?
+
+== m8.lamps.back
+bexa: Und? | Well?
+* Sie kosten nichts. | They cost nothing. -> nothing
+* [m8.l.said] Tarn hat verordnet, dass du heute Nacht nicht allein hier stehst. | Tarn's decreed you're not to be here on your own tonight. -> decree
+@nothing
+bexa: Nichts! Das ist ja unverschämt. | Nothing! The cheek of it.
+-> give
+@decree
+~: Sie hört auf zu sortieren. Kurz. | She stops sorting. Briefly.
+bexa: Sag Tarn, ich stehe, wo ich will. Und er soll seinen Schal mitbringen. | Tell Tarn I'll stand where I like. And he's to bring his scarf.
+@give
+bexa: Sechs Lampen halten die Straßen zusammen. Zwei am Platz, zwei am Markt, eine in der Gasse, eine an der großen Treppe. Voll machen, anzünden, weiter. <<set m8.l.oil>>
+| Six lamps hold the streets together. Two on the square, two at the market, one in the lane, one by the big stairs. Fill, light, next.
+
+== m8.lamps.bexa.2
+bexa: Wenn du an seinem Stand vorbeikommst: Er steht krumm. Der Stand. Nicht er. Er auch. | If you pass his stall: it's crooked. The stall. Not him. Him too.
+
+== m8.lamps.guard
+[m8.l.round] -> END
+m8.guard: Die da bleibt aus. | That one stays dark.
+* Wer sagt das? | Says who?
+* Warum? | Why?
+m8.guard: Befehl von heute Mittag. Keine Lampen nach acht. "Die Bürger schlafen im Dunkeln besser." | Orders, as of noon. No lamps after eight. "Citizens sleep better in the dark."
+~: Er hat es auswendig gelernt. Es klingt nicht, als hätte es bei ihm geholfen. | He's learnt it by heart. It doesn't sound as if it's helped him.
+* Und wo schläfst du heute Nacht? | And where are you sleeping tonight?
+* Hast du mal da runtergesehen? | Have you looked down there? -> down
+m8.guard: Im Container. Unten am Dock. | In the container. Down by the dock.
+@down
+~: Ihr seht beide zum Becken. Der Nebel ist schon wieder ein Stück höher. | You both look toward the basin. The fog's come up a little more.
+m8.guard: Ich hab jetzt meine Runde. Die dauert ungefähr so lange wie eine Lampe. | I'm off on my rounds. They take about as long as a lamp does.
+* Gute Runde. | Good rounds.
+* Danke. | Thank you. -> thanks
+m8.guard: Mach sie hell. | Make it a bright one. <<set m8.l.round>>
+-> END
+@thanks
+m8.guard: Wofür? Ich hab nichts gesehen. Mach sie hell. | What for? I saw nothing. Make it a bright one. <<set m8.l.round>>
+
+$m8.lamp.1 = Die geht noch? Die hat doch mein Vater kaputt gemacht! | That one still works? My father broke it!
+$m8.lamp.2 = Gut. Dann sehe ich wenigstens, wovor ich weglaufe. | Good. At least I'll see what I'm running from.
+$m8.lamp.3 = Noch mal! Mach sie noch mal aus und noch mal an! | Again! Put it out and light it again!
+$m8.lamp.4 = Fünfzehn Jahre war die dunkel. Ich hatte vergessen, wie hässlich die Straße ist. Schön. | Fifteen years that one's been dark. I'd forgotten how ugly this street is. Lovely.
+$m8.lamp.5 = Na also. Jetzt trägt sie sich selbst. | There. Now it'll carry itself.
+$m8.lamp.6 = Oben an der Treppe steht jemand mit Helm und sieht sehr gründlich in die andere Richtung. | At the top of the stairs somebody in a helmet is looking very thoroughly the other way.
+$m8.wind.1 = Der Wind! Von der Seeseite! Stell dich davor! | The wind! From the sea side! Stand in front of it!
+$m8.wind.2 = Wieder aus. Dein Rücken muss in den Wind, nicht deine Nase. | Out again. It's your back that goes to the wind, not your nose.
+$m8.wind.3 = So. Jetzt nicht weggehen. | That's it. Now don't move.
+
+== m8.done.lamps
+bexa: Sag meinem Mann, von hier aus sieht man ihn jetzt sehr gut. | Tell my husband one can see him very well from here now.
+* Soll ich ihm das sagen? | Shall I tell him?
+* Sag's ihm selber. | Tell him yourself.
+bexa: Um Himmels willen, nein. | Good heavens, no.
+
+# --- The barricade.
+
+== m8.barricades
+[m8.met.barricades] -> ask
+~: Er steht vor einem Haufen Hausrat und liest ihn wie eine Speisekarte. <<set m8.met.barricades>> | He's standing before a heap of household goods, reading it like a menu.
+marl: Schon mal eine Barrikade gebaut? | Ever built a barricade?
+* Nein. | No.
+* Eher welche weggeräumt. | I've mostly removed them.
+marl: Ich drei. Gegen die Steuer. Gehalten hat keine, aber die Steuer ist zu spät gekommen. | I've built three. Against the taxman. None of them held, but the taxman was late.
+marl: Unten das Schwere, oben das, woran die Leute hängen. Dann gibt sich jeder Mühe. | Heavy things at the bottom, and on top the things people are fond of. That way everybody makes an effort.
+@ask
+marl: Vier Stück kriegt keiner von der Stelle. Rorrak hat's am Rücken, sagt er. Also, er sagt "Hrraa". | There are four pieces nobody can shift. Rorrak's done his back in, he says. Well, he says "Hrraa".
+* Ich mach das. | Leave it to me. -> yes
+* Später. | Later.
+marl: Später ist um neun. | Later is nine o'clock.
+-> END
+@yes
+marl: Ohne Anfassen? Zeig her. Darauf warte ich seit Wochen. <<set m8.on.barricades>> | Without touching? Go on, then. I've been waiting weeks to see that.
+
+== m8.barricades.marl
+marl: Lücke für einen Mann lassen. Nicht für zwei. Einer ist ein Gast, zwei sind ein Problem. | Leave a gap for one man. Not for two. One's a guest, two's a problem.
+
+== m8.barricades.rorrak
+~: Er drückt gegen einen Container, der sich nicht bewegt. Der Container ist ihm egal. Er wärmt sich auf. | He's leaning into a container that isn't moving. He doesn't care about the container. He's warming up.
+
+== m8.barricades.owner
+~: Ihre Hand liegt auf der Schranktür. Sie steht da schon länger. | Her hand's on the wardrobe door. She's been standing there a while.
+m8.owner: Der ist von meiner Mutter. | It was my mother's.
+* Dann bleibt er hier. | Then it stays here.
+* Darf ich? | May I?
+* (Warten.) | (Wait.)
+m8.owner: Sie hat damals zwei Kinder darin versteckt. Zwei Tage lang. Der weiß, wie das geht. | She hid two children in it, back then. For two days. It knows how it's done.
+~: Sie macht ihn auf, nimmt den letzten Mantel heraus und zieht ihn an. Er ist ihr zu groß. | She opens it, takes out the last coat and puts it on. It's too big for her.
+m8.owner: So. Jetzt kann er wieder arbeiten. <<set m8.b.coat>> | There. Now it can go back to work.
+
+== m8.barricades.owner.2
+m8.owner: Mit den Türen nach innen, bitte. Falls doch noch jemand reinmuss. | Doors facing in, please. In case somebody needs to get inside after all.
+
+$m8.load.1 = Links! Das andere Links! ... Ja. Da. | Left! The other left! ... Yes. There.
+$m8.load.2 = Ein bisschen schief. Bei meiner Mutter stand er auch schief. | A bit crooked. It was crooked at my mother's, too.
+$m8.load.3 = Vorsicht, der ist noch ... heiß. Jetzt weiß ich, wo mein Mittagessen ist. | Careful, that one's still ... hot. So that's where my lunch went.
+$m8.load.4 = Der Anker von der Morgenstern. Hat dreißig Jahre nichts gehalten. Heute darf er. | The Morning Star's anchor. Hasn't held a thing for thirty years. Tonight it gets to.
+$m8.load.end = So. Und jetzt alle! Oben drauf, was ihr nicht vermissen wollt! | Right. Now everybody! On top goes whatever you don't want to lose!
+
+== m8.done.barricades
+marl: Hält. | It'll hold.
+* Und wenn nicht? | And if it doesn't?
+* Schönste Barrikade der Stadt. | Prettiest barricade in town. -> pretty
+marl: Dann kommen sie zu spät. Alte Schule. | Then they'll be late. Old school.
+-> END
+@pretty
+marl: Es ist die einzige mit Tischdecke. | It's the only one with a tablecloth.
+
+# --- Five boats and a rope.
+
+== m8.boats
+[m8.met.boats] -> ask
+~: Unten neben der Rampe schaukeln fünf Boote. Auf nichts. <<set m8.met.boats>> | Down beside the slipway five boats are bobbing. On nothing.
+juna: Fünf Boote, ein Motor. Und unten in den alten Rümpfen wohnen elf Familien, die behaupten, das Wetter wird schon. | Five boats, one engine. And down in the old hulls there are eleven families who say the weather will be fine.
+* Und wie holt man die mit einem Motor? | And how do you fetch them with one engine?
+juna: Wie Enten. Eins vorn, vier hintendran. | Like ducks. One in front, four behind.
+@ask
+[c2.tamsin / ch1.opt.prisoner] juna: Tamsin hat schon zwei zusammen. Die knotet, als wär sie auf der Flucht. | Tamsin's got two tied already. She ties knots like she's on the run.
+juna: Einer muss mit dem Seil rüber. Von Boot zu Boot. Ich kann nicht, ich muss ... den Motor halten. | Somebody has to take the rope across. Boat to boat. I can't, I've got to ... hold the engine.
+* Gib her. | Hand it over. -> yes
+* Hast du Angst vor dem Nebel? | Are you scared of the fog? -> scared
+* Später. | Later.
+juna: Klar. Die laufen nicht weg. Also, doch. Langsam. | Sure. They're not going anywhere. Well, they are. Slowly.
+-> END
+@scared
+juna: Nein. Ich hab Angst vor dem, was er behält. | No. I'm scared of what it keeps.
+~: Sie drückt dir das Seil in die Hand, bevor du etwas dazu sagen kannst. | She pushes the rope into your hand before you can say anything to that.
+@yes
+juna: Nicht runtersehen. Hat mein Vater immer gesagt. Und dann hat er runtergesehen. <<set m8.on.boats>> | Don't look down. My father always said that. And then he looked down.
+
+== m8.boats.juna
+juna: Spring, wenn es auf dich zukommt. Nicht, wenn es weggeht. | Jump when it's coming toward you. Not when it's leaving.
+
+== m8.boats.tamsin
+tamsin: Palstek. Den kriegt nur einer wieder auf, der es wirklich will. | Bowline. Only comes undone for somebody who really means it.
+
+$m8.tied.1 = Ente eins! | Duck one!
+$m8.tied.2 = Zwei! | Two!
+$m8.tied.3 = Drei! Nicht so weit außen treten! | Three! Don't step so near the edge!
+$m8.tied.4 = Vier! Mir wird schon vom Zusehen schlecht! | Four! I'm feeling sick just watching!
+$m8.tied.5 = Fünf! Bleib drauf, ich hol euch ran! | Five! Stay on, I'll bring you in!
+$m8.fell = Weiß. Weiß. Weiß. | White. White. White.
+$m8.fell.1 = Weich, oder? Ab der Mitte nicht mehr! | Soft, isn't it? Not past the middle!
+$m8.fell.2 = Doppelt springen! Du kannst das doch, ich hab's gesehen! | Jump twice! You can do that, I've seen you!
+$m8.ducks = Guck dir das an. Papa hätte gelacht. | Look at that. Dad would've laughed.
+
+== m8.done.boats
+juna: Bo guckt sich die Knoten an und sagt "Hrm". Das ist ein Heiratsantrag. | Bo looks at the knots and says "Hrm". That's a marriage proposal.
+* Fährst du heute Nacht? | Are you going out tonight?
+* Hast du runtergesehen? | Did you look down? -> down
+juna: Bo fährt. Ich steh hier und schrei. Schreien kann ich. | Bo is. I'll stand here and shout. I'm good at shouting.
+-> END
+@down
+juna: Ja. War halb so schlimm. War schlimm. Aber halb. | Yes. It was half as bad as I thought. It was bad. But half.
+
+# --- Beds, and ribbons in three colours.
+
+== m8.infirmary
+[m8.met.infirmary] -> ask
+~: Sie zählt die Betten. Das dauert nicht lange. <<set m8.met.infirmary>> | She's counting the beds. It doesn't take long.
+ansa: Fünf. Ich habe fünf Betten und eine Stadt. | Five. I have five beds and a town.
+@ask
+ansa: Am Kontrollpunkt liegen vierzig Feldbetten im Lager. Unbenutzt. Den Herren ist der Boden zu nah am Boden. | There are forty camp beds in the store by the checkpoint. Unused. The gentlemen find them too close to the ground.
+* Ich frage höflich. | I'll ask nicely. -> yes
+* Ich frage nicht. | I won't ask. -> yes
+* Später. | Later.
+ansa: Sag das den Leuten, die nachher drauf liegen wollen. | Tell that to the people who'll be wanting to lie on them.
+-> END
+@yes
+ansa: Wenn das Schloss klemmt: unten links treten. Hat mir ein Patient verraten. Ein Imperialer. <<set m8.on.infirmary>> | If the lock sticks, kick it bottom left. A patient told me that. One of theirs.
+
+== m8.infirmary.wait
+ansa: Vierzig. Oder zwanzig. Oder eins mehr als jetzt. | Forty. Or twenty. Or one more than now.
+
+$m8.beds.go = Drei Leute, die eben noch Karten gespielt haben, stehen auf einmal da und fassen an. | Three people who were playing cards a moment ago are suddenly there, lending a hand.
+
+== m8.infirmary.ribbons
+ansa: Drei Farben. Rot: sofort. Gelb: bald. Grün: kann warten und dabei helfen. Heute Nacht hab ich keine Zeit, es zu erklären, also jetzt. | Three colours. Red: right now. Yellow: soon. Green: can wait, and help while waiting. Tonight there'll be no time to explain, so it's now.
+~: Drei Leute haben sich als Verletzte gemeldet. Einer stirbt schon, bevor er richtig liegt. | Three people have volunteered to be wounded. One's dying before he's properly lying down.
+pip: Aaaah! Mein Bein! Meine Arme! Alle drei! | Aaaah! My leg! My arms! All three of them!
+* Rot. | Red. -> pipred
+* Gelb. | Yellow. -> pipred
+* Grün. | Green.
+ansa: Richtig. Wer so schreit, hat Luft. | Right. Anybody who can yell like that has air in them.
+pip: Ich hab ÜBERLEBT? | I SURVIVED?
+-> merrit
+@pipred
+ansa: Das war mein letztes. Für ein aufgeschlagenes Knie. Wer so schreit, hat Luft: grün. | That was my last one. On a grazed knee. Anybody who can yell like that has air in them: green.
+@merrit
+merrit: Ach, mir geht es gut. Kümmert euch um die anderen. Mir ist nur ein bisschen kalt. | Oh, I'm fine. See to the others. I'm just a little cold.
+~: Er lächelt. Er macht das sehr gut. | He smiles. He's very good at this.
+* Rot. | Red. -> cold
+* Gelb. | Yellow.
+* Grün. | Green.
+ansa: Und in zehn Minuten ist er tot. Wer friert und lächelt, kommt zuerst. | And in ten minutes he's dead. The ones who are cold and smiling come first.
+-> third
+@cold
+ansa: Ja. Wer friert und lächelt, kommt zuerst. | Yes. The ones who are cold and smiling come first.
+@third
+[c2.hale.saved] hale: Ich bin der Dritte. Man hat mir gesagt, ich soll etwas Harmloses spielen. | I'm the third. I was told to play something harmless.
+[!c2.hale.saved] m8.docker: Ich bin der Dritte. Ich soll was Harmloses spielen, hat sie gesagt. | I'm the third. Play something harmless, she said.
+wenna: Der atmet links nicht. | That one's not breathing on the left.
+~: Es wird still. Wenna hat nicht einmal den Kopf gehoben. | It goes quiet. Wenna hasn't even raised her head.
+* Zieh das Hemd hoch. | Lift your shirt.
+* Wie lange schon? | Since when? -> since
+[c2.hale.saved] hale: Es ist eine alte Naht. Sie ist nur heute Morgen wieder jünger geworden. | It's an old seam. It merely got younger again this morning.
+[!c2.hale.saved] m8.docker: Eine Kiste. Heute Mittag. Ich dachte, das geht weg. | A crate. Noon today. I thought it'd go away.
+-> red
+@since
+[c2.hale.saved] hale: Seit dem Frühstück. Ich wollte die Übung nicht stören. | Since breakfast. I didn't want to disrupt the exercise.
+[!c2.hale.saved] m8.docker: Seit heute Mittag. Ich wollte nicht stören. | Since noon. I didn't want to be a bother.
+@red
+~: Ansa bindet ihm das rote Band selbst um. Ziemlich fest. | Ansa ties the red ribbon on him herself. Rather tightly.
+ansa: Das war die Prüfung. Bestanden hat Wenna. | That was the test. Wenna passed.
+wenna: Man muss nur zuhören. Es ist nicht einmal schwer. | One only has to listen. It isn't even hard.
+ansa: Zwei Männer, eine Tür, ein Bett. Jetzt hab ich zwanzig davon. Verschwinde, bevor ich dich einstelle. <<set m8.i.taught>>
+| Two people, one bed, straight through that door. I've got twenty of them now. Get out before I hire you.
+
+== m8.done.infirmary
+ansa: Zwanzig Betten, alle gemacht. Ich hab noch nie so gehofft, dass etwas leer bleibt. | Twenty beds, all made up. I've never hoped so hard that something stays empty.
+
+# --- The gate.
+
+== m8.gate
+[m8.met.gate] -> ask
+~: Vor ihm liegt ein Blatt. Oben steht: "Bürger von Keelhaven." Darunter steht nichts. <<set m8.met.gate>> | There's a sheet of paper before him. At the top it says "Citizens of Keelhaven". Below that it says nothing.
+tarn: Das obere Tor bleibt heute Nacht geschlossen. Ich bedaure das. Ich bedaure es seit heute Mittag. | The upper gate stays shut tonight. I regret that. I've been regretting it since noon.
+* Warum? | Why?
+* Da unten sind zweitausend Leute. | There are two thousand people down there.
+tarn: Weil es im Vertrag steht. Bei Unruhen ist das Tor zu schließen. Dafür schießen sie nicht auf die Oberstadt. | Because it's in the treaty. In case of unrest the gate is to be shut. In return they don't fire on the upper town.
+* Und auf die untere? | And on the lower one?
+* Das ist keine Unruhe. Das ist Nebel. | It isn't unrest. It's fog.
+tarn: Dazu steht nichts im Vertrag. | The treaty doesn't say.
+@ask
+tarn: Kommen Sie. Von hier aus kann ich nicht nachdenken. Der Schreibtisch ist immer meiner Meinung. | Come along. I can't think in here. The desk always agrees with me.
+* Gehen wir. | Let's go. -> yes
+* Später. | Later.
+tarn: Natürlich. Das sage ich auch immer. | Of course. It's what I always say.
+-> END
+@yes
+~: Er nimmt den Schlüssel vom Haken und tut so, als hätte er es nicht getan. <<set m8.on.gate>> | He takes the key off its hook and pretends he hasn't.
+
+== m8.gate.balcony
+~: Von hier oben sieht man alles. Sie tragen Tische auf die Straße. Betten. Einen Schrank. | You can see everything from up here. They're carrying tables into the street. Beds. A wardrobe.
+tarn: Das ist der Tisch von den Falks. An dem habe ich einmal gegessen. | That's the Falks' table. I ate at it once.
+* Wie viele passen in Ihren Sitzungssaal? | How many would fit in your council chamber? -> hall
+* Wer hat damals neben Ihnen gesessen? | Who sat next to you, back then? -> falk
+* Sie haben Angst. | You're afraid. -> afraid
+@hall
+tarn: Vierhundert. Mit Stühlen. | Four hundred. With chairs.
+* Und ohne? | And without?
+tarn: ... Sechshundert. | ... Six hundred.
+~: Er sieht aus, als hätte er sich beim Rechnen erwischt. <<set m8.g.self>> | He looks as if he's caught himself doing sums.
+-> chair
+@falk
+tarn: Junas Vater. Er hat mir das Salz gegeben und gefragt, ob ich glücklich bin. Vier Wochen später ist er hinausgefahren. | Juna's father. He passed me the salt and asked if I was happy. Four weeks later he sailed out.
+* Und? Waren Sie es? | Well? Were you?
+tarn: Ich habe gesagt, die Suppe sei ausgezeichnet. <<set m8.g.self>> | I said the soup was excellent.
+-> chair
+@afraid
+tarn: Ja. Das ist mein Beruf. Ich habe Angst, damit es die anderen nicht müssen. | Yes. It's my profession. I'm afraid so that the others needn't be.
+* Klappt das? | Does it work?
+* Heute haben sie trotzdem welche. | They are today, all the same.
+tarn: Nein. | No.
+@chair
+~: Er beugt sich über das Geländer. Unten vor dem Tor steht ein Stuhl. Auf dem Stuhl sitzt jemand, mit einem Korb auf den Knien.
+| He leans over the railing. Down in front of the gate stands a chair. On the chair sits somebody with a basket in her lap.
+tarn: Wer ist das? | Who is that?
+* Die Erste. | The first one.
+* Sie sieht aus, als hätte sie Zeit. | She looks as if she has time.
+tarn: Sie hat ein Tuch um. Ein blaues. Das ist ... | She's wearing a scarf. A blue one. That's ...
+~: Er sagt nicht, wer das ist. Er geht sehr schnell die Treppe hinunter. Er hat noch nie eine Treppe schnell genommen. <<set m8.g.seen>>
+| He doesn't say who it is. He goes down the stairs very fast. He's never taken a staircase fast in his life.
+
+== m8.gate.mother
+~: Sie sitzt auf einem Küchenstuhl, den sie selbst heraufgetragen haben muss. | She's sitting on a kitchen chair she must have carried up herself.
+m8.mother: Ich bin nur etwas früh. Ich war immer gern früh. | I'm only a little early. I always did like being early.
+* Wie lange sitzen Sie schon hier? | How long have you been sitting here?
+* Das Tor ist zu. | The gate's shut. -> shut
+m8.mother: Seit heute Mittag. Mein Sohn arbeitet da drin. Ich möchte ihn nicht drängen. | Since noon. My son works in there. I wouldn't want to push him.
+-> END
+@shut
+m8.mother: Das ist doch kein Zustand. Das ist nur ein Tor. | That's not a state of affairs, dear. That's just a gate.
+
+== m8.gate.key
+~: Er steht auf der einen Seite des Gitters. Seine Mutter sitzt auf der anderen. Keiner von beiden sagt etwas. | He's standing on one side of the bars. His mother's sitting on the other. Neither says a word.
+m8.mother: Du bist dünn geworden, Tarn. | You've got thin, Tarn.
+tarn: Du solltest doch hier oben wohnen, Mama. Ich habe dir ein Zimmer. Es hat Morgensonne. | You were meant to be living up here, Mama. I've got you a room. It gets the morning sun.
+m8.mother: Da kenne ich doch keinen. | But I don't know anybody there.
+* (Nichts sagen.) | (Say nothing.) -> quiet
+* Sie könnte alle mitbringen, die sie kennt. | She could bring everybody she does know. -> bring
+* [m8.g.self] Sechshundert ohne Stühle. | Six hundred without chairs. -> sum
+* Machen Sie das Tor auf. | Open the gate.
+tarn: Drängen Sie mich nicht! | Don't push me!
+m8.mother: Es drängt dich keiner, Junge. Es zieht nur. | Nobody's pushing you, dear. There's just a draught.
+-> turn
+@quiet
+~: Es dauert lange. Unten in der Stadt hämmert jemand, hört auf und hämmert weiter. | It takes a long time. Down in the town somebody's hammering, stops, and goes on hammering.
+m8.mother: Es zieht hier ein bisschen. | There's a bit of a draught here.
+-> turn
+@bring
+m8.mother: Oh, das sind viele. | Oh, that's a lot of people.
+tarn: Wie viele, Mama? | How many, Mama?
+m8.mother: Na, alle. | Well, all of them.
+-> turn
+@sum
+tarn: Mit Stühlen vierhundert. Es ist sonderbar. Ich habe in diesem Saal zwanzig Jahre lang über Stühle abgestimmt. | Four hundred with. It's a curious thing. I've spent twenty years in that chamber voting about chairs.
+@turn
+~: Er sieht den Schlüssel in seiner Hand an, als hätte ihn jemand anderes dort hineingelegt. | He looks at the key in his hand as if somebody else had put it there.
+tarn: Ein Stadtsprecher verliert keine Schlüssel. | A town speaker does not lose keys.
+* Er könnte ihn stecken lassen. | He might leave it in the lock.
+* Nein. Das hier ist mit Absicht. | No. This one's on purpose. -> purpose
+tarn: Das wäre sehr nachlässig von ihm. <<set m8.g.key>> | That would be very careless of him.
+-> END
+@purpose
+tarn: Mit Absicht. Ja. Das steht mir vermutlich gar nicht. <<set m8.g.key>> | On purpose. Yes. I don't suppose it suits me at all.
+
+$m8.gate.draught = Danke, Junge. Den Stuhl lass ruhig stehen. Für den Nächsten. | Thank you, dear. Leave the chair. For the next one.
+
+== m8.done.gate
+tarn: Ich habe den Satz auf dem Blatt fertig geschrieben. "Bürger von Keelhaven: Bitte Schuhe abtreten." | I've finished the sentence on that sheet. "Citizens of Keelhaven: please wipe your feet."
+* Das ist ein guter Satz. | It's a good sentence.
+* Und der Vertrag? | And the treaty? -> treaty
+tarn: Mein bester. | My best.
+-> END
+@treaty
+tarn: Den habe ich unter das kurze Tischbein gelegt. | I've put it under the short table leg.
+
+# --- What may not be said aloud.
+
+== m8.denn
+[m8.met.denn] -> ask
+~: Hinter ihm steht ein Offizier mit einem Datapad. Er sieht nicht her. Noch nicht. <<set m8.met.denn>> | Behind him stands an officer with a datapad. He isn't looking. Not yet.
+@ask
+denn: Taschen auf, bitte. | Open your bag, please.
+~: Er redet weiter, ohne die Lippen zu bewegen. Er kann das nicht besonders gut. | He goes on talking without moving his lips. He isn't particularly good at it.
+denn: Geh weg. Geh heute einfach weg. | Go away. Just go away today.
+* (leise) Was passiert heute Nacht? | (quietly) What happens tonight?
+* Nur Salz und Socken. | Just salt and socks. -> socks
+* Später. | Later. -> later
+denn: (leise) Um neun kommt ein Shuttle. Wir sollen das Tor hier zumachen, wenn die Leute rauswollen. Von innen. Ich hab den Schlüssel. | (quietly) A shuttle's coming at nine. We're to shut the barrier when people want out. From the inside. I've got the key.
+-> looks
+@socks
+denn: Salz. Und Socken. (leise) Um neun kommt ein Shuttle. Dann sollen wir das Tor hier zumachen, vor den Leuten. Ich hab den Schlüssel. | Salt. And socks. (quietly) A shuttle's coming at nine. Then we're to shut the barrier in people's faces. I've got the key.
+@looks
+~: Der Offizier hebt den Kopf. | The officer looks up.
+* (laut) Sind wir hier fertig? | (aloud) Are we done here?
+* (leise) Und machst du es? | (quietly) And will you? -> will
+denn: (laut) Linke Tasche. (leise) Danke. | (aloud) Left pocket. (quietly) Thanks.
+-> aunt
+@will
+m8.officer: Gibt es ein Problem, Aro? | Is there a problem, Aro?
+denn: Socken, Sir. Drei Stück. | Socks, sir. Three of them.
+m8.officer: Drei. | Three.
+denn: Eine fehlt, Sir. | One's missing, sir.
+~: Der Offizier sieht wieder auf sein Datapad. Man merkt, dass er heute noch Schlimmeres zu lesen hat. | The officer goes back to his datapad. You can tell he's got worse things to read today.
+@aunt
+denn: (leise) Tante Hedda wohnt in der Gasse hinter dem Platz. Sag ihr, sie soll heute hoch in die Oberstadt. Sag nicht, dass das von mir kommt. <<set m8.on.denn>>
+| (quietly) Aunt Hedda lives in the lane behind the square. Tell her to go to the upper town today. Don't say it came from me.
+-> END
+@later
+denn: (laut) Weitergehen. (leise) Ja. Besser. | (aloud) Move along. (quietly) Yes. Better.
+
+== m8.denn.wait
+denn: (leise) Nicht stehen bleiben. (laut) Nicht stehen bleiben! | (quietly) Don't stop here. (aloud) Don't stop here!
+
+== m8.denn.officer
+m8.officer: Es gibt hier nichts zu sehen. Ich sehe es mir seit sechs Monaten an. | There's nothing to see here. I've been looking at it for six months.
+
+== m8.denn.hedda
+~: Sie fegt vor ihrer Tür. In vier Stunden steht hier der Nebel, und sie fegt. | She's sweeping her doorstep. In four hours the fog will be standing here, and she's sweeping.
+* Sie sollen heute hoch in die Oberstadt. | You're to go up to the upper town today.
+* Ich soll nicht sagen, wer mich schickt. | I'm not to say who sent me. -> who
+m8.hedda: Hat er gesagt, du sollst nicht sagen, dass er das gesagt hat? | Did he say not to say he'd said so?
+* Ja. | Yes.
+* Wer? | Who?
+-> lie
+@who
+m8.hedda: Dann war es Denn. | Then it was Denn.
+@lie
+m8.hedda: Der Junge konnte noch nie lügen. Darum haben sie ihm einen Helm gegeben. | That boy never could lie. That's why they gave him a helmet.
+~: Sie stellt den Besen weg und greift hinter die Tür. Eine Fischerjacke, geflickt, sauber. | She puts the broom aside and reaches behind the door. A fisherman's jacket, mended, clean.
+m8.hedda: Die hängt seit zwei Jahren da. Ich lüfte sie jeden Sonntag. | It's been hanging there for two years. I air it every Sunday.
+* Was soll ich ihm sagen? | What shall I tell him?
+* Und Sie? Gehen Sie hoch? | What about you? Are you going up? -> up
+m8.hedda: Gar nichts. Leg sie hin, wo er sie sieht. Wo die Knöpfe sind, weiß er. <<set m8.d.jacket>> | Nothing at all. Put it where he'll see it. He knows where the buttons are.
+-> END
+@up
+m8.hedda: Wenn er die anhat. <<set m8.d.jacket>> | When he's wearing that.
+
+== m8.denn.hedda.2
+m8.hedda: Am linken Ärmel fehlt ein Knopf. Den hab ich hier. Den kann er sich abholen. | There's a button missing on the left sleeve. I've got it here. He can come and get it.
+
+== m8.denn.sleeve
+~: Die Jacke liegt zwischen euch auf dem Tisch. Der Offizier liest. | The jacket's lying on the table between you. The officer's reading.
+denn: (laut) Zivile Gegenstände sind hier nicht ... | (aloud) Civilian items are not to be ...
+~: Er hört auf. Er streicht mit dem Handschuh über den Ärmel. Der Handschuh merkt davon nichts. Er zieht ihn aus. | He stops. He runs his glove over the sleeve. The glove can't feel it. He takes it off.
+denn: Sie hat den Ellbogen geflickt. | She's mended the elbow.
+* Sie lüftet sie jeden Sonntag. | She airs it every Sunday.
+* Ein Knopf fehlt. Den holst du dir ab. | There's a button missing. You're to collect it.
+* (Weitergehen.) | (Move along.) -> on
+~: Er sagt nichts. Der Helm nickt. Es ist nicht ganz klar, ob er davon weiß. | He says nothing. The helmet nods. It isn't quite clear whether he knows.
+@on
+denn: (laut) Weitergehen, bitte. (leise) Um neun. <<set m8.d.told>> | (aloud) Move along, please. (quietly) At nine.
+
+== m8.done.denn
+~: Die Jacke liegt nicht mehr auf dem Tisch. Unter seiner Rüstung sitzt etwas ein bisschen schief. | The jacket isn't on the table any more. Under his armour something sits a little crooked.
+denn: (laut) Weitergehen. | (aloud) Move along.
+
+# --- The rope.
+
+== m8.bell
+[m8.met.bell] -> ask
+oswin: Was? <<set m8.met.bell>> | What?
+* Ich hab noch gar nichts gesagt. | I haven't said anything yet.
+oswin: Dann hab ich richtig gehört. | Then I heard right.
+@ask
+oswin: Das Seil ist so alt wie ich, und man sieht es uns beiden an. Fünfzig Schläge gibt es noch her. Heute Nacht brauch ich fünfhundert. | That rope's as old as I am, and it shows on both of us. It's got fifty strokes left. Tonight I'll need five hundred.
+[done:s3] oswin: Siebzehn hat mir das neue schon raufgetragen. Hat gefragt, warum. Hab ich gesagt: weil. Hat er gesagt: verstanden. | Seventeen's carried the new one up already. Asked me why. I said: because. He said: understood.
+[!done:s3] oswin: Das neue liegt da. Achtzig Pfund. Rauf komm ich. Rauf mit Seil, da muss ich mich entscheiden. | The new one's over there. Eighty pounds. I can get up. Up with a rope, I'd have to choose.
+* Ich bring es rauf. | I'll see to it. -> yes
+* Später. | Later.
+oswin: Drei vor vier! | Three minutes to four!
+-> END
+@yes
+oswin: Du nimmst das Seil. Ich nehm die Stufen. <<set m8.on.bell>> | You take the rope. I'll take the stairs.
+
+== m8.bell.climb
+oswin: Rauf geht's da. Runter auch, aber schneller. | That's the way up. It's the way down, too, only faster.
+
+$m8.rope.heavy = Das Seil riecht nach Teer und ist schwerer als ein Mensch. | The rope smells of tar and weighs more than a person.
+$m8.rope.tied = Fest? Gut. Dann komm her, bevor du mir verloren gehst. | Tight? Good. Then come over here before I lose you.
+
+== m8.bell.signs
+oswin: Jetzt pass auf, heute Nacht frag ich nicht noch mal. Ein Schlag: der Kai. Zwei: der Markt. Drei: der Turm. | Now listen, I won't be asking again tonight. One stroke: the quay. Two: the market. Three: the tower.
+* Und vier? | And four?
+* Einer Kai, zwei Markt, drei Turm. | One quay, two market, three tower. -> right
+oswin: Vier gibt es nicht. Wenn es vier sind, hab ich mich verzählt oder ich brauch dich. | There isn't a four. If it's four, I've lost count or I need you.
+-> tam
+@right
+oswin: Was? | What?
+* EINER KAI! | ONE QUAY!
+oswin: Schrei doch nicht so. | No need to shout.
+@tam
+~: Er legt die Hand an die Glocke, wie man einem Pferd die Hand auflegt. | He puts his hand on the bell the way you'd put a hand on a horse.
+oswin: Tam hat immer zu früh gezogen. Man muss warten, bis sie will. Sie sagt es einem. Sie knarrt. | Tam always pulled too soon. You've got to wait until she wants to. She tells you. She creaks.
+* Zeig es mir. | Show me.
+* Was, wenn ich zu spät ziehe? | What if I pull too late? -> late
+oswin: Nein. Du ziehst, ich red dazwischen. <<set m8.r.signs>> | No. You pull, I'll interrupt.
+-> END
+@late
+oswin: Dann ziehst du gegen eine Tonne Bronze. Das gewinnt immer die Bronze. <<set m8.r.signs>> | Then you're pulling against a ton of bronze. The bronze always wins.
+
+== m8.bell.again
+oswin: Einer Kai, zwei Markt, drei Turm. Hab ich dir das schon gesagt? | One quay, two market, three tower. Have I told you that?
+
+$m8.pull.now = Jetzt. | Now.
+$m8.pull.early = Zu früh. Sie ist noch unterwegs. | Too soon. She's still on her way.
+$m8.pull.late = Zu spät. Da war sie schon wieder weg. | Too late. She'd gone again.
+$m8.pull.alone = Gut. Jetzt sag ich nichts mehr. | Good. Now I'll keep quiet.
+$m8.pull.end = Das hat Tam in einem Jahr nicht gelernt. Er hat sich lieber drangehängt. | Tam didn't learn that in a year. He'd rather swing on it.
+
+== m8.done.bell
+oswin: Das hält. Das hält länger als ich. | That'll hold. It'll hold longer than me.
+* Heute Nacht hältst du mit. | Tonight you're holding, too.
+* Was sind vier Schläge? | What are four strokes? -> four
+oswin: Was? Ja. Fischsuppe, danke. | What? Yes. Fish soup, thank you.
+-> END
+@four
+oswin: Hab ich doch gesagt. Gibt es nicht. | I told you. There's no such thing.
+
+# --- The nets.
+
+== m8.nets
+[m8.met.nets] -> ask
+~: Er sitzt vor einem Netz, das bis zur Schuppentür reicht. Und dahinter weiter. <<set m8.met.nets>> | He's sitting before a net that reaches as far as the shed door. And carries on behind it.
+bo: Hrm. | Hrm.
+* Hrm. | Hrm.
+* Was machst du da? | What are you doing?
+~: Er zeigt auf das Netz. Dann auf die Rampe. Dann macht er mit der Hand etwas, das "quer" heißt. | He points to the net. Then to the slipway. Then his hand does something that means "across".
+@ask
+[done:s1] bo: Das große ist fertig. Von neulich. Zwei Löcher noch. | The big one's done. From the other night. Two holes left.
+[!done:s1] bo: Ein Netz ist ein Haufen Löcher, die sich einig sind. Vier sind es nicht. | A net's a heap of holes that have come to an agreement. Four of them haven't.
+* Ich such sie. | I'll find them. -> yes
+* Später. | Later.
+bo: Hrm. | Hrm.
+-> END
+@yes
+bo: Über, unter, durch. <<set m8.on.nets>> | Over, under, through.
+
+== m8.nets.bo
+bo: Fühlen. Nicht gucken. | Feel for them. Don't look.
+
+== m8.nets.hoist
+bo: Beide Seiten gleich. Sonst fischt es schief. | Both sides level. Else it fishes crooked.
+
+$m8.knot.1 = Das ist kein Knoten. Das ist ein Wunsch. ... Fester. | That's not a knot. That's a wish. ... Tighter.
+$m8.knot.2 = Hrm. | Hrm.
+$m8.knot.3 = Besser. | Better.
+$m8.knot.4 = Den hätt ich nicht gefunden. | I'd have missed that one.
+$m8.nets.up = Fängt nichts. Soll auch nichts fangen. Soll nur nein sagen. | Won't catch a thing. Isn't meant to. It's only meant to say no.
+
+== m8.done.nets
+~: Er sieht hinauf zum Netz. Er steht so da, wie andere vor einem Haus stehen, das sie gebaut haben. | He's looking up at the net. He stands the way other people stand in front of a house they've built.
+bo: Hrm. | Hrm.

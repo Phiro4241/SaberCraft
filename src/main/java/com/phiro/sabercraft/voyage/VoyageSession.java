@@ -1730,9 +1730,13 @@ public final class VoyageSession {
 			Quest.Stage stage = quest.get(entry.getValue());
 
 			if (stage != null && !stage.silent) {
-				q.putString("goal", stage.text());
+				q.putString("goal", stage.words == null ? stage.text() : stage.text() + "." + stage.words.apply(this));
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
+					if (stage.listed.containsKey(id) && !stage.listed.get(id).test(this)) {
+						return;
+					}
+
 					CompoundTag part = new CompoundTag();
 					part.putString("key", stage.text() + "." + id);
 					part.putBoolean("done", done.test(this));

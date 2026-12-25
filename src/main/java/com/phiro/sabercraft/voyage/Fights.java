@@ -248,6 +248,15 @@ public final class Fights implements Feature {
 		return actor;
 	}
 
+	/** A fog creature goes for somebody else instead (null: the player again), until it is struck from near by or they are down. */
+	public static Actor prey(Actor actor, @Nullable Actor prey) {
+		if (actor.brain instanceof Jaw jaw) {
+			jaw.prey(prey);
+		}
+
+		return actor;
+	}
+
 	/** Forgets the player (a truce). */
 	public static Actor calm(Actor actor) {
 		Foe foe = brain(actor);

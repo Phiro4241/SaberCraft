@@ -1,0 +1,230 @@
+package com.phiro.sabercraft.voyage.quest.m8;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Companions;
+import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Force;
+import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.force.Movable;
+
+/**
+ * Phase 34: the third front: the foot of the bell tower. What they have put there ticks, faster and
+ * faster; the well is deep enough for it. Whoever put it there is not going to be fetched any more.
+ */
+final class TowerFront {
+	/** Something that ticks: where it lies, and how long it has. */
+	private record Charge(String id, Where at, int ticks) {
+	}
+
+	private static final List<Charge> CHARGES = List.of(
+			new Charge("a", Where.map(270.2, 87.0, 245.6, 0.0F), 1150),
+			new Charge("b", Where.map(270.6, 87.0, 252.6, 40.0F), 1700),
+			new Charge("c", Where.map(266.4, 87.0, 241.8, 80.0F), 1450));
+	private static final Where WELL = Where.of("town.well");
+	/** The side nobody has looked at. */
+	private static final Vec3 BACK = new Vec3(255.4, 91.0, 255.0);
+
+	private TowerFront() {
+	}
+
+	static void stages(Quest quest) {
+		Night.at(quest, "tower", 22.7, Night.KNEE - 0.03F)
+				.at(s -> Where.map(279.6, 87.0, 243.2, 60.0F))
+				.armed()
+				.music("music.voyage_fight_2")
+				.goal(TowerFront::way)
+				.enter(TowerFront::begin)
+				.part("charges", s -> s.has("tmp.m8.quiet"))
+				.part("men", s -> Fights.cleared(s, "m8.t"))
+				.tick(TowerFront::tick)
+				.until(s -> s.has("tmp.m8.stands") && !s.talking());
+	}
+
+	/** With a barricade in their way they only got two of them as far as this. */
+	private static List<Charge> charges(VoyageSession s) {
+		return s.has("c2.barricades") ? CHARGES.subList(0, 2) : CHARGES;
+	}
+
+	private static void begin(VoyageSession s) {
+		Town.clear(s);
+		Night.lamps(s, true);
+
+		for (Charge charge : charges(s)) {
+			Movable movable = Force.movable(s, "m8.charge." + charge.id, "prop:canisters", charge.at, 0.6).size(0.5, 0.9);
+			movable.actor.attentive = false;
+			movable.to(WELL, x -> drowned(x, charge));
+			s.timer("m8.fuse." + charge.id, charge.ticks + (Night.help(s) ? 500 : 0));
+		}
+
+		Actor vosk = Fights.foe(s, "m8.vosk", "officer", "officer:2", Where.map(271.6, 87.0, 248.4, -90.0F));
+		vosk.named("who.m8.officer");
+		Fights.group(vosk, "m8.t");
+		Fights.tough(vosk, 1.6F, 1.0F);
+		Fights.then(vosk, x -> {
+			Actor beaten = x.actor("m8.vosk");
+
+			if (beaten != null) {
+				beaten.look = "officer:2";
+			}
+		});
+		Fights.attack(vosk);
+		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 87.0, 251.6, -90.0F)));
+		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 87.0, 254.6, -90.0F)));
+		Companions.stay(s, "mira", Where.map(281.4, 87.0, 241.6, 60.0F));
+		s.overhear("mira", "m8.tower.1");
+		s.after(90, () -> {
+			// Out of a roof hatch, with her tools between her teeth.
+			Companions.stay(s, "kestrel", Where.map(279.4, 87.0, 249.0, 90.0F));
+			s.bark("kestrel", "m8.tower.2");
+			s.hint("hint.m8.well");
+		});
+		s.after(240, () -> {
+			Movable last = Force.movable(s, "m8.charge.b");
+
+			if (last != null && !last.placed()) {
+				Vec3 at = last.actor.pos();
+				Companions.task(s, "kestrel", new Where(Where.PLANET, at.add(1.1, 0.0, 0.2), 90.0F), "repair", s.difficulty().ordinal() == 0 ? 160 : 260, () -> {
+					Movable charge = Force.movable(s, "m8.charge.b");
+
+					if (charge != null && !s.has("tmp.m8.gone.b")) {
+						s.set("tmp.m8.gone.b");
+						charge.actor.look = "prop:canisters";
+						s.sound("voyage.game_ok", charge.actor.pos(), 1.4F, 1.0F);
+						s.bark("kestrel", "m8.tower.3");
+					}
+				});
+			}
+		});
+	}
+
+	private static void drowned(VoyageSession s, Charge charge) {
+		if (s.has("tmp.m8.gone." + charge.id)) {
+			return;
+		}
+
+		s.set("tmp.m8.gone." + charge.id);
+		s.after(8, () -> {
+			s.dismiss("m8.charge." + charge.id);
+			s.sound("voyage.flight_blast", WELL.at().add(0.0, -4.0, 0.0), 2.4F, 0.6F);
+			s.effect("dust", WELL.at().add(0.0, 1.6, 0.0), 3.0);
+			s.shake(0.5, 18);
+		});
+	}
+
+	private static @Nullable Vec3 way(VoyageSession s) {
+		Vec3 best = null;
+
+		for (Charge charge : charges(s)) {
+			Movable movable = Force.movable(s, "m8.charge." + charge.id);
+
+			if (movable != null && !s.has("tmp.m8.gone." + charge.id)) {
+				if (movable.held()) {
+					return WELL.at().add(0.0, 2.4, 0.0);
+				}
+
+				Vec3 at = movable.actor.pos().add(0.0, 1.8, 0.0);
+
+				if (best == null || s.pos().distanceToSqr(at) < s.pos().distanceToSqr(best)) {
+					best = at;
+				}
+			}
+		}
+
+		return best;
+	}
+
+	private static void tick(VoyageSession s) {
+		boolean all = true;
+
+		for (Charge charge : charges(s)) {
+			if (s.has("tmp.m8.gone." + charge.id)) {
+				continue;
+			}
+
+			all = false;
+			Movable movable = Force.movable(s, "m8.charge." + charge.id);
+
+			if (movable == null) {
+				continue;
+			}
+
+			int left = s.left("m8.fuse." + charge.id);
+
+			if (s.every("m8.tick." + charge.id, left > 700 ? 40 : left > 300 ? 20 : left > 120 ? 10 : 5)) {
+				s.sound("voyage.ui_tick", movable.actor.pos().add(0.0, 0.8, 0.0), 1.6F, left > 300 ? 0.9F : 1.3F);
+				s.effect("electric", movable.actor.pos().add(0.0, 1.0, 0.0), 0.12);
+			}
+
+			if (left <= 0) {
+				blows(s, charge, movable);
+			}
+		}
+
+		if (all && !s.has("tmp.m8.quiet")) {
+			s.set("tmp.m8.quiet");
+		}
+
+		Actor vosk = s.actor("m8.vosk");
+
+		if (all && Fights.cleared(s, "m8.t") && !s.has("tmp.m8.word") && vosk != null) {
+			s.set("tmp.m8.word");
+			s.music("none");
+			// He sits up; there is nothing left for him to do.
+			s.after(60, () -> {
+				vosk.brain = null;
+				vosk.side = Actor.Side.NEUTRAL;
+				vosk.safe = true;
+				vosk.health = vosk.maxHealth;
+				vosk.pose(Actor.Pose.GROUND).act("");
+				vosk.hold("");
+				vosk.talks = true;
+			});
+			s.after(90, () -> s.talk("m8.vosk", () -> last(s), "m8.vosk", "mira", "kestrel"));
+		}
+	}
+
+	private static void blows(VoyageSession s, Charge charge, Movable movable) {
+		s.set("tmp.m8.gone." + charge.id);
+		Vec3 at = movable.actor.pos();
+		s.dismiss("m8.charge." + charge.id);
+		s.effect("blast", at.add(0.0, 1.0, 0.0), 2.4);
+		s.sound("voyage.flight_blast", at, 3.0F, 0.8F);
+		s.shake(1.0, 26);
+
+		if (s.near(at, 5.0)) {
+			s.player().hurtServer(s.level(), s.player().damageSources().magic(), 8.0F);
+		}
+
+		if (at.distanceTo(Where.of("town.tower.foot").at()) < 12.0 && s.add("tmp.m8.hits", 1) >= 2) {
+			s.fail("fail.m8.tower");
+		}
+	}
+
+	/** One of them nobody has counted. */
+	private static void last(VoyageSession s) {
+		s.after(24, () -> {
+			s.effect("blast", BACK, 3.0);
+			s.sound("voyage.flight_blast", BACK, 4.0F, 0.7F);
+			s.shake(1.2, 40);
+		});
+		s.after(40, () -> s.sound("voyage.stone_wrong", BACK, 2.0F, 0.5F));
+		s.after(86, () -> s.overhear("oswin", "m8.tower.4"));
+		s.after(96, () -> Night.bell(s, 1));
+		s.after(150, () -> s.bark("kestrel", "m8.tower.5"));
+		s.after(236, () -> {
+			Actor marl = s.cast("marl", Where.map(280.4, 87.0, 256.0, 10.0F));
+			marl.hold("lantern");
+			Vec3 me = s.pos();
+			s.walk(marl, new Where(Where.PLANET, me.add(marl.pos().subtract(me).normalize().scale(2.6)), Float.NaN), 5.0, null);
+			s.after(30, () -> s.overhear("marl", "m8.tower.6"));
+			s.after(110, () -> s.set("tmp.m8.stands"));
+		});
+	}
+}

@@ -1,0 +1,23 @@
+loose on
+enter - has.lamp,skill.echo,skill.push,skill.pull,skill.leap,w.town.barricades,w.town.quay.lamp.lit
+hour 22; weather 0.4
+tide 1.36
+at 320 86 266 -90 5; wait 60; shot l1_quay136
+tide 1.42
+at 320 86 266 -90 5; wait 60; shot l2_quay142
+cam 312 96 280 -60 18; wait 10; shot l3_quayhigh; cam off
+run set w.town.lamps.out
+at 292 86 262 -90 5; wait 60; shot l4_market_dark
+at 280 87 244 100 -10; wait 40; shot l5_square_dark
+run set tmp.lamp
+wait 20; shot l6_square_lamp
+at 262 87 249 0 -40; wait 40; shot l7_towerin
+at 260.5 105 248 0 0; wait 40; shot l8_towerhome
+at 262 109.5 249 0 0; wait 40; shot l9_bell
+cam 285 97 262 130 -5; wait 10; shot l10_towerout; cam off
+at 292.6 78 281 0 0; wait 40; shot l11_cellar
+at 305 80 230 90 0; wait 40; shot l12_dock
+cam 300 92 236 -120 25; wait 10; shot l13_dockhigh; cam off
+at 338 66 288 -60 0; wait 40; shot l14_slipfoot
+fps
+where

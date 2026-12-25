@@ -121,6 +121,10 @@ public final class Quest {
 		final Map<String, Consumer<VoyageSession>> uses = new HashMap<>();
 		/** Parts of it that may be left out, with their own text ({@code goal.<quest>.<stage>.<part>}): done as soon as that holds. */
 		final Map<String, Predicate<VoyageSession>> parts = new LinkedHashMap<>();
+		/** Parts that are only listed while that holds. */
+		final Map<String, Predicate<VoyageSession>> listed = new HashMap<>();
+		/** What follows its key in the text on the screen (null: nothing), for a stage whose words change. */
+		@Nullable Function<VoyageSession, String> words;
 		/** The hour set when it begins (NaN: as it is) and whether the clock stands still. */
 		double hour = Double.NaN;
 		boolean still;
@@ -228,6 +232,18 @@ public final class Quest {
 
 		public Stage part(String id, String flag) {
 			return this.part(id, session -> session.has(flag));
+		}
+
+		/** A part that is only listed while {@code listed} holds. */
+		public Stage part(String id, Predicate<VoyageSession> done, Predicate<VoyageSession> listed) {
+			this.listed.put(id, listed);
+			return this.part(id, done);
+		}
+
+		/** Its text on the screen changes: {@code goal.<quest>.<stage>.<what this gives>}. */
+		public Stage words(Function<VoyageSession, String> words) {
+			this.words = words;
+			return this;
 		}
 
 		public Stage hour(double hour) {
