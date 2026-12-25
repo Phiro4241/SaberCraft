@@ -402,7 +402,7 @@ final class Route {
 		}
 
 		if (this.style == Style.STATION) {
-			return ring % 4 == 0 ? 0xD8ECFF : ring % 12 == 2 ? 0xFF5040 : 0;
+			return ring % 4 == 0 ? ring % 12 == 8 ? 0x8CE8DC : 0xFFCE90 : 0;
 		}
 
 		int h = new Random(this.seed * 97L + ring).nextInt(100);
@@ -483,11 +483,11 @@ final class Route {
 					Vector3f t1 = new Vector3f(p).lerp(t, (k + 1) / (float) parts);
 					Vector3f q1 = new Vector3f(q).lerp(r, k / (float) parts);
 					Vector3f r1 = new Vector3f(q).lerp(r, (k + 1) / (float) parts);
-					b.layer(Layer.SOLID).fit(tile).colour(Sparks.shade(this.lit(i, cave ? 0xB4AEA4 : station ? 0xD4DAE2 : 0xC8C4BC), shade));
+					b.layer(Layer.SOLID).fit(tile).colour(Sparks.shade(this.lit(i, cave ? 0xB4AEA4 : station ? 0xF0E4CC : 0xC8C4BC), shade));
 					b.twoSided(this.torn[i] > 0.1F).quad(p1, q1, r1, t1, 0, 0, 1, 1, in).twoSided(false);
 
 					if (station && !this.dark && tile == ShipsTiles.STATION && s % 3 == 0) {
-						b.layer(Layer.GLOW).fit(ShipsTiles.STATION_GLOW).colour(i / 6 % 2 == 0 ? 0xBFE2FF : 0xFFC890).quad(p1, q1, r1, t1, 0, 0, 1, 1, in);
+						b.layer(Layer.GLOW).fit(ShipsTiles.STATION_GLOW).colour(i / 6 % 3 == 0 ? 0x9CE8E0 : 0xFFC890).quad(p1, q1, r1, t1, 0, 0, 1, 1, in);
 					}
 				}
 			}
@@ -679,7 +679,7 @@ final class Route {
 		double up = d.dot(this.up[best]);
 		double out = Math.hypot(left, up);
 
-		if (Math.abs(on) > STEP * 1.5 || this.torn[best] > 0.6F || out > this.thick[best] + size || out < 1.0E-3 || this.open(best, left, up)) {
+		if (Math.abs(on) > STEP * 1.5 || this.torn[best] > 0.6F || out > this.thick[best] + size || out < this.wide[best] || this.open(best, left, up)) {
 			return null;
 		}
 

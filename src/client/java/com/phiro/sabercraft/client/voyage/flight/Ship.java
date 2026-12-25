@@ -14,7 +14,7 @@ final class Ship {
 		/** What the blockade has: small ones in schools, layers of mines, pairs with a net, mines, ... */
 		SPRAT(9.0F, 2.6F), ANGLER(84.0F, 5.0F), NETTER(30.0F, 3.4F), MINE(5.0F, 2.4F),
 		/** ... the locks of its gate and the winch of its harpoon; in the relay the cleaners and the reeds. */
-		LOCK(110.0F, 5.0F), WINCH(120.0F, 5.0F), CLEANER(8.0F, 2.2F), REED(76.0F, 5.4F),
+		LOCK(110.0F, 5.0F), WINCH(120.0F, 5.0F), CLEANER(8.0F, 2.2F), REED(84.0F, 9.0F),
 		/** One that nobody can hit. */
 		BLADE(9999.0F, 5.0F);
 

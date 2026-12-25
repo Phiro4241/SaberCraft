@@ -898,10 +898,14 @@ final class SortieBattle extends PilotBattle {
 		for (int i = 0; i < 4; i++) {
 			double a = Math.PI * 0.5 * i + Math.PI * 0.25;
 			double z = this.hall + (i % 2 == 0 ? -20.0 : 20.0);
-			double r = this.ear.wide(z) - 6.0;
+			double r = this.ear.wide(z) - 3.0;
 			Vec3 at = this.ear.at(z, Math.cos(a) * r, Math.sin(a) * r);
 			Ship c = new Ship(Ship.Kind.REED, true, at, 0.0F, 0.0F);
 			c.goal = this.ear.at(z).subtract(at).normalize();
+			// (Its place is its middle, not its foot.)
+			c.x = c.x0 = at.x + c.goal.x * 6.0;
+			c.y = c.y0 = at.y + c.goal.y * 6.0;
+			c.z = c.z0 = at.z + c.goal.z * 6.0;
 			c.mode = Ship.Mode.STILL;
 			c.number = i;
 			this.ships.add(c);
@@ -2305,7 +2309,7 @@ final class SortieBattle extends PilotBattle {
 				// (Long: nearest point of its axis.)
 				d = d.subtract(ship.ahead().scale(Mth.clamp(d.dot(ship.ahead()), -11.0, 11.0)));
 			} else if (ship.kind == Ship.Kind.REED && ship.goal != null) {
-				d = d.subtract(ship.goal.scale(Mth.clamp(d.dot(ship.goal), -4.0, 10.0)));
+				d = d.subtract(ship.goal.scale(Mth.clamp(d.dot(ship.goal), -8.0, 18.0)));
 			}
 
 			double far = d.length();
@@ -2333,7 +2337,11 @@ final class SortieBattle extends PilotBattle {
 			double side = me.z < FENCE ? -1.0 : 1.0;
 			this.me.z = FENCE + side * 6.0;
 			this.sparks.hit(me, Vec3.ZERO, RED_LIGHT, true);
-			this.bounce(new Vec3(0.0, 0.0, side), 16.0F);
+			this.sparks.ring(me, 2.0, 0.8, RED_LIGHT, 10);
+			this.bounce(new Vec3(0.0, 0.0, side), 10.0F);
+			// (It throws one back, so that nobody leans on it.)
+			this.speed = new Vec3(this.speed.x * 0.4, this.speed.y * 0.4, side * 3.4);
+			this.me.speed = 0.4;
 			this.once("fence");
 		}
 
@@ -2371,7 +2379,9 @@ final class SortieBattle extends PilotBattle {
 		}
 
 		this.drawMe(b, eye, partial);
+		this.shade(b, 1.0F);
 		this.drawShips(b, eye, partial);
+		sun(b);
 		this.drawBolts(b, eye, partial);
 
 		for (Pair p : this.pairs) {
@@ -2702,7 +2712,7 @@ final class SortieBattle extends PilotBattle {
 			case WINCH -> Blockade.winch(b, this.hooked == null ? 0.0F : seconds * 240.0F, ship.hit < 3, seconds);
 			case REED -> {
 				Vec3 n = ship.goal == null ? new Vec3(0.0, 1.0, 0.0) : ship.goal;
-				b.multiply(new Matrix4f().rotate(new Quaternionf().rotationTo(new Vector3f(0.0F, 1.0F, 0.0F), n.toVector3f()))).scale(1.15F, 1.15F, 1.15F);
+				b.multiply(new Matrix4f().rotate(new Quaternionf().rotationTo(new Vector3f(0.0F, 1.0F, 0.0F), n.toVector3f()))).scale(1.9F, 1.9F, 1.9F);
 				Blockade.reed(b, ship.open, this.dead ? 0.0F : Mth.sin(seconds * 47.0F + ship.number) * (0.35F + 0.65F * ship.open), ship.hit < 3, seconds, ship.number >= 9);
 			}
 			case BLADE -> Stormcraft.blade(b, 1.0F, 2, seconds);
@@ -2901,7 +2911,7 @@ final class SortieBattle extends PilotBattle {
 						this.pilotTurn = null;
 					}
 
-					return this.pilotTurn == null ? best.kind == Ship.Kind.REED && best.goal != null ? best.pos().add(best.goal.scale(3.0)) : lead(me, best.pos(), best.moved(), GUN) : this.pilotTurn;
+					return this.pilotTurn == null ? best.kind == Ship.Kind.REED && best.goal != null ? best.pos().add(best.goal.scale(5.0)) : lead(me, best.pos(), best.moved(), GUN) : this.pilotTurn;
 				}
 
 				double turn = this.time * 0.02;

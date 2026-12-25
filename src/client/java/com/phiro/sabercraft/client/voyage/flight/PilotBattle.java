@@ -306,7 +306,7 @@ abstract class PilotBattle extends Battle {
 			if (!this.within) {
 				Route.Place p = r.find(m.pos());
 
-				if (p.along() > 4.0 && p.along() < r.length() - 8.0 && p.out() < r.wide(p.along()) && (p.along() < 80.0 || r.sky(p.along()))) {
+				if (p.along() > 4.0 && p.along() < r.length() - 8.0 && p.out() < r.wide(p.along())) {
 					this.within = true;
 					this.along = p.along();
 					this.entered(r);
@@ -725,6 +725,23 @@ abstract class PilotBattle extends Battle {
 		return this.failed > 0;
 	}
 
+	/** In a tunnel the light is another: from its lamps, or none. (Ends with {@link #sun}.) */
+	void shade(MeshBuilder b, float more) {
+		if (this.within && this.route != null && !this.route.sky(this.along)) {
+			if (this.route.dark) {
+				b.space(new Vector3f(0.3F, 1.0F, 0.2F), 0.07F * more, 0.20F);
+			} else {
+				b.space(new Vector3f(0.3F, 1.0F, 0.2F), Math.min(0.62F, 0.34F * more), 0.86F);
+			}
+		} else {
+			b.space(SpaceSky.SUN, Math.min(0.6F, FlightScene.AMBIENT * more));
+		}
+	}
+
+	static void sun(MeshBuilder b) {
+		b.space(SpaceSky.SUN, FlightScene.AMBIENT).layer(Layer.SOLID).worldLight().white();
+	}
+
 	/** The own ship and what belongs to her: her wake, the wheelhouse round one, the threads, the lines of speed. */
 	void drawMe(MeshBuilder b, Eye eye, float partial) {
 		if (this.failed > 0) {
@@ -733,6 +750,8 @@ abstract class PilotBattle extends Battle {
 
 		float seconds = (this.time + partial) / 20.0F;
 		Vec3 at = this.me.pos(partial);
+		// (A little lighter than all else: one looks at her the whole time.)
+		this.shade(b, 1.3F);
 		b.push().translate(at.x, at.y, at.z).multiply(this.lie(partial)).scale(SCALE, SCALE, SCALE);
 		float power = this.dead ? 0.0F : 0.55F + (float) Mth.clamp(this.me.speed * 0.12, 0.0, 0.3) + 0.5F * this.boost;
 		boolean in = this.inside && this.won == 0;
@@ -745,6 +764,7 @@ abstract class PilotBattle extends Battle {
 		}
 
 		b.pop();
+		sun(b);
 		this.thread(b, eye, partial);
 		this.lines(b, eye, partial);
 	}
@@ -827,7 +847,8 @@ abstract class PilotBattle extends Battle {
 
 	/** What the one at the wheel has round them: the frame of the windows, the dials, the wheel, something on a string. (In the ship's own measure.) */
 	private void wheelhouse(MeshBuilder b, float seconds, float partial) {
-		b.space(SpaceSky.SUN, 0.36F).layer(Layer.SOLID).worldLight();
+		this.shade(b, 1.4F);
+		b.layer(Layer.SOLID).worldLight();
 		// The posts of the front window, the beam over it, the sill.
 		b.fit(ShipsTiles.PLATE_PAINT).colour(0xE9E1CE);
 
@@ -883,6 +904,6 @@ abstract class PilotBattle extends Battle {
 		float wy = 1.74F - (float) Math.cos(hang) * 0.26F;
 		b.fit(ShipsTiles.ROPE).colour(0xC8B48C).pipe(0.006F, 3, 0.33F, 1.74F, 1.16F, wx, wy, 1.16F);
 		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(wx, wy, 1.16F), new Vector3f((float) Math.sin(hang) * 0.10F, -(float) Math.cos(hang) * 0.10F, 0.0F), 0.018F, 0.022F, 7, 1.0F, true, true);
-		b.space(SpaceSky.SUN, FlightScene.AMBIENT).layer(Layer.SOLID).worldLight().white();
+		sun(b);
 	}
 }
