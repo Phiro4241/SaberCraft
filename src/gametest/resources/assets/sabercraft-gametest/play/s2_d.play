@@ -1,0 +1,59 @@
+# The nameless grave, early in the story: who comes up the slope, what is told, the first name, and its evening.
+lang de
+soft
+loose on
+enter - skills
+done m1 m2
+hour 17
+tp cemetery.grave
+run start s2
+wait 5
+stage s2.bo
+at 197.4 104.2 149.3 125 12
+wait 90
+shot s2a_bo1
+talking 40
+wait 24
+shot s2a_bo2
+through 1 1 1
+until at:s2.tell 5
+wait 60
+shot s2a_bo3
+tp names.in
+wait 60
+by oda
+wait 16
+by oda
+wait 6
+talk oda
+wait 10
+through 1 1
+until at:s2.carve 5
+wait 40
+shot s2a_carve0
+use s2.stroke
+wait 80
+use s2.stroke
+wait 40
+shot s2a_carve1
+wait 60
+expect !tmp.s2.hook
+use s2.cross
+wait 30
+shot s2a_carve2
+until at:s2.after 20
+wait 90
+shot s2a_after0
+at 199.0 104.0 298.6 -60 0
+talking 10
+wait 24
+shot s2a_after1
+through 1 1
+talking 10
+through 1
+shots s2a_last 3
+until done:s2 40
+wait 20
+at 199.8 104 299.9 -90 0
+wait 10
+shot s2a_board
