@@ -98,7 +98,8 @@ final class Night {
 
 		if (age == 50) {
 			s.bark("bo", "s1.out.1");
-		} else if (age == 130) {
+		} else if (age == 230) {
+			// (Not before the keys of the boat have gone from the screen.)
 			s.hint("hint.s1.slow");
 		}
 

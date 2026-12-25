@@ -148,7 +148,11 @@ public final class RideHud implements HudElement {
 
 		float in = Mth.clamp(Math.min((200.0F - keysFor + partial) / 12.0F, (keysFor - partial) / 20.0F), 0.0F, 1.0F);
 
-		if (keysBoat) {
+		if (keysBoat && RideClient.lock) {
+			// (Out there nobody gets off.)
+			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
+					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"});
+		} else if (keysBoat) {
 			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
 					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"}, new Object[] {options.keyShift, "ride.key.off"});
 		} else {
