@@ -433,9 +433,10 @@ final class SitesSouth {
 		c.mark("find.w38", 563.0, y, 763.0, 300);
 		g.takeBox(553, 741, 567, 766, 2);
 
+		Routes.piece(g, new double[] {561.6, 54.0, 741.6}, new double[] {563.5, 54.4, 741.5}, new double[] {573, 58.7, 741.0});
 		// A lamp for whoever comes back out of the fog.
-		Routes.lampPole(g, 556.4, 742.6, 200, 3);
-		Routes.lampPole(g, 563.6, 743.4, 150, 7);
+		Routes.lampPole(g, 557.0, 744.8, 200, 3);
+		Routes.lampPole(g, 562.4, 744.8, 150, 7);
 	}
 
 	/** Twelve boats stand on end in a ring. One place is empty. */

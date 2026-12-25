@@ -38,6 +38,10 @@ final class Ground {
 	private final float[] feet = new float[N * N];
 	private final byte[] kind = new byte[N * N];
 	private final byte[] taken = new byte[N * N];
+	/** The cells of the ramps: what is laid beside them leaves them alone. */
+	private final java.util.BitSet firm = new java.util.BitSet(N * N);
+	/** Where one drives: the middle of every way and course. */
+	private final java.util.BitSet lane = new java.util.BitSet(N * N);
 
 	Ground(Canvas c) {
 		this.c = c;
@@ -437,6 +441,46 @@ final class Ground {
 				}
 			}
 		}
+	}
+
+	/** Whether a spot lies in the middle of a way or a course: nothing tall may stand there. */
+	boolean lane(double x, double z) {
+		int xx = (int) Math.floor(x);
+		int zz = (int) Math.floor(z);
+		return on(xx, zz) && this.lane.get(zz * N + xx);
+	}
+
+	boolean firm(int x, int z) {
+		return on(x, z) && this.firm.get(z * N + x);
+	}
+
+	void setFirm(int x, int z) {
+		if (on(x, z)) {
+			this.firm.set(z * N + x);
+		}
+	}
+
+	void setLane(int x, int z) {
+		if (on(x, z)) {
+			this.lane.set(z * N + x);
+		}
+	}
+
+	/** The nearest spot (within four blocks, about as high) that is no lane, or null. */
+	double[] aside(double x, double z) {
+		for (double r = 0.0; r <= 4.0; r += 0.5) {
+			for (int i = 0; i < 16; i++) {
+				double a = i * Math.PI / 8.0;
+				double px = x + Math.cos(a) * r;
+				double pz = z + Math.sin(a) * r;
+
+				if (!this.lane(px, pz) && Math.abs(this.feet(px, pz) - this.feet(x, z)) < 1.3 && (r == 0.0 || this.taken(px, pz) < 2 || r > 1.5)) {
+					return new double[] {px, pz};
+				}
+			}
+		}
+
+		return null;
 	}
 
 	void takeBox(int x0, int z0, int x1, int z1, int how) {

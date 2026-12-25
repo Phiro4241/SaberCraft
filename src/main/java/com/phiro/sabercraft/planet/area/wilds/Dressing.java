@@ -16,11 +16,14 @@ final class Dressing {
 	/** Two dry brooks from the hills, each under a bridge. */
 	static void brooks(Ground g) {
 		brook(g, 0, new double[][] {{62, 216}, {78, 219}, {93, 223}, {108, 226}, {122, 234}, {132, 236}});
-		brook(g, 1, new double[][] {{160, 344}, {176, 350}, {192, 355}, {198, 357}, {212, 352}, {226, 353}});
+		brook(g, 1, new double[][] {{307, 112}, {302, 127}, {299, 142}, {300, 158}, {296, 170}, {288, 181}, {281, 191}});
 	}
 
 	private static void brook(Ground g, int seed, double[][] points) {
-		Track bed = Track.over(g, 4, 0.5, points).sunk(2.6);
+		Track land = Track.over(g, 4, 0.5, points).sunk(2.6);
+		// (The coast road runs on a bank where the second one passes under it.)
+		Track bed = seed == 1 ? land.level(300.0, 158.0, 97.8, 0.12) : land;
+		double[] bridge = points[seed == 1 ? 3 : 2];
 		Canvas c = g.c;
 		List<double[][]> roads = Routes.roads();
 		Track[] over = new Track[roads.size()];
@@ -45,7 +48,7 @@ final class Dressing {
 
 			double low = bed.y[(int) along];
 
-			if (road < 3.4) {
+			if (road < 3.5) {
 				// Under the bridge.
 				int feet = (int) Math.floor(g.feet(x, z) + 1.0E-4);
 
@@ -61,7 +64,7 @@ final class Dressing {
 					}
 				}
 
-				if (road > 2.5 && d < 3.6) {
+				if (road > 2.45 && d < 3.6) {
 					c.set(x, feet, z, OsmaraBlocks.MASONRY.wall.defaultBlockState());
 					g.raise(x, z, feet);
 				}
@@ -70,7 +73,7 @@ final class Dressing {
 				return;
 			}
 
-			if (g.taken(x + 0.5, z + 0.5) > 1) {
+			if (g.taken(x + 0.5, z + 0.5) > 1 && road > 4.5) {
 				return;
 			}
 
@@ -96,7 +99,7 @@ final class Dressing {
 			}
 		}
 
-		Building.join(c, (int) points[2][0] - 9, 80, (int) points[2][1] - 9, (int) points[2][0] + 9, 120, (int) points[2][1] + 9);
+		Building.join(c, (int) bridge[0] - 9, 80, (int) bridge[1] - 9, (int) bridge[0] + 9, 120, (int) bridge[1] + 9);
 	}
 
 	/** Milestones, walls, shrines, lamps on the coast roads. */
@@ -149,8 +152,12 @@ final class Dressing {
 		// Lamps where the ways part.
 		for (double[] at : new double[][] {{258.4, 176.2, 30}, {205.4, 318.0, -30}, {190.4, 374.4, 200}, {98.6, 283.4, 90}, {314.4, 146.8, 180}}) {
 			if (!Places.near(at[0], at[1], 1.0)) {
-				Make.lamp(g, "lamp_crook", at[0], at[1], at[2], 1);
-				g.take(at[0], at[1], 1.0, 2);
+				double[] beside = g.aside(at[0], at[1]);
+
+				if (beside != null) {
+					Make.lamp(g, "lamp_crook", beside[0], beside[1], at[2], 1);
+					g.take(beside[0], beside[1], 1.0, 2);
+				}
 			}
 		}
 	}

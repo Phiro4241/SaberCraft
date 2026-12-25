@@ -17,10 +17,9 @@ final class Routes {
 			Lines.COVE_WEST, Lines.WEST_GAUGE, Lines.SALT_SOUTH};
 	/** The shelf's paths that are not among the land's own roads. */
 	static final double[][] ORGAN_PATH = {{262, 170}, {268, 150}, {282, 128}, {287, 108}, {286, 97}};
-	static final double[][] AMPHI_PATH = {{286, 97}, {276, 80}, {264, 66}, {258, 56}};
-	static final double[][] LISTEN_PATH = {{286, 97}, {306, 84}, {330, 66}, {352, 50}, {376, 40}, {390, 33}};
-	static final double[][] BIRD_PATH = {{390, 33}, {398, 26}, {403, 22}};
-	static final double[][] GRAVES_PATH = {{197, 356}, {212, 366}, {226, 376}, {236, 383}};
+	static final double[][] AMPHI_PATH = {{286, 97}, {276, 80}, {264, 66}, {262.5, 64}};
+	static final double[][] LISTEN_PATH = {{286, 97}, {306, 84}, {330, 66}, {352, 50}, {366, 44}, {378, 42.5}, {385, 40.2}, {388, 37.9}};
+	static final double[][] GRAVES_PATH = {{202, 352.5}, {207, 356}, {214, 362}, {226, 376}, {236, 383}};
 	static final double[][] SUMMIT_PATH = {{92, 254}, {76, 262}, {58, 254}, {44, 258}, {33, 253}};
 	static final double[][] QUARRY_PATH = {{152, 64}, {148, 54}, {145, 47}};
 
@@ -45,6 +44,17 @@ final class Routes {
 	private static void basin(Ground g, double[][] points) {
 		Track track = Track.over(g, 4, 0.36, points);
 		track.lay(g, 2.6, 3.0, 0.8, (x, z, along, side, kind) -> ruts(g, x, z, along, side, kind));
+	}
+
+	/** A piece of way at given heights, {@code {x, feet, z}}: where something built later has changed the ground. */
+	static void piece(Ground g, double[]... points) {
+		Track.at(points).lay(g, 2.6, 3.0, 0.8, (x, z, along, side, kind) -> ruts(g, x, z, along, side, kind));
+	}
+
+	/** A piece of path over the land as it is now; it ends at {@code feet}. */
+	static void path(Ground g, double feet, double[]... points) {
+		double[] end = points[points.length - 1];
+		Track.over(g, 3, 0.4, points).level(end[0], end[1], feet, 0.4).lay(g, 1.5, 3.0, 0.8, (x, z, along, side, kind) -> trodden(g, x, z, side));
 	}
 
 	/** Two ruts, worn ground between them; planks where the mud would swallow a wheel. */
@@ -104,7 +114,7 @@ final class Routes {
 
 	// --- On the shelf -------------------------------------------------------------------------------------------
 
-	private static final List<double[][]> PATHS = List.of(ORGAN_PATH, AMPHI_PATH, LISTEN_PATH, BIRD_PATH, GRAVES_PATH, SUMMIT_PATH, QUARRY_PATH);
+	private static final List<double[][]> PATHS = List.of(ORGAN_PATH, AMPHI_PATH, LISTEN_PATH, GRAVES_PATH, SUMMIT_PATH, QUARRY_PATH);
 
 	/** The land's own roads as points, bent like the land draws them. */
 	static List<double[][]> roads() {
@@ -150,13 +160,20 @@ final class Routes {
 	}
 
 	private static void shelf(Ground g) {
-		for (double[][] road : roads()) {
-			cobbled(g, road);
-		}
-
+		// (The roads last: where a path leaves one, the road keeps its height.)
 		for (double[][] path : PATHS) {
 			Track track = Track.over(g, 3, 0.4, path);
+
+			if (path == GRAVES_PATH) {
+				// Up out of the cutting the road runs in.
+				track = track.level(path[0][0], path[0][1], 97.0, 0.45);
+			}
+
 			track.lay(g, 1.5, 3.0, 0.8, (x, z, along, side, kind) -> trodden(g, x, z, side));
+		}
+
+		for (double[][] road : roads()) {
+			cobbled(g, road);
 		}
 	}
 
@@ -195,7 +212,7 @@ final class Routes {
 	/** South: down to the ferry's old landing place. */
 	static final double[][] FERRY_RAMP = {{186, 97, 385}, {200, 93, 396}, {222, 84, 403}, {244, 75, 404}, {262, 66, 409}, {271, 61, 417}};
 	/** North: from the fort road down the cliff in three legs. */
-	static final double[][] NORTH_RAMP = {{316, 102.4, 153}, {333, 97, 167}, {345, 89, 183}, {353, 86, 190}, {361, 81, 178}, {371, 76, 172}, {376, 70, 188}, {378, 64.8, 204}};
+	static final double[][] NORTH_RAMP = {{316, 102.6, 153}, {322, 102.6, 157.5}, {333, 97, 167}, {345, 89, 183}, {353, 86, 190}, {361, 81, 178}, {371, 76, 172}, {374.8, 70, 187}, {373.6, 64.6, 200}};
 
 	private static void ramps(Ground g) {
 		for (double[][] line : List.of(FERRY_RAMP, NORTH_RAMP)) {
@@ -215,7 +232,15 @@ final class Routes {
 	static final int JETTY = 7;
 
 	/** A way sign: pairs of a place and the point {@code x, z} one goes to from here. */
-	static void sign(Ground g, double x, double z, double... arms) {
+	static void sign(Ground g, double px, double pz, double... arms) {
+		double[] at = g.aside(px, pz);
+
+		if (at == null) {
+			return;
+		}
+
+		double x = Math.floor(at[0]) + 0.5;
+		double z = Math.floor(at[1]) + 0.5;
 		g.put("w_post", x, z, 0, (int) (x * 3 + z));
 
 		for (int i = 0; i * 3 < arms.length; i++) {

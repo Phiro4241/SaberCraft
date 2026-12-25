@@ -25,9 +25,16 @@ final class RaceGear {
 			double along = track.nearest(gates[i][0], gates[i][1]);
 
 			for (int side = -1; side <= 1; side += 2) {
-				double[] at = track.beside(along, side * 5.2);
+				double wide = 5.2;
 
-				if (Places.inside((int) at[0], (int) at[1])) {
+				// (Not on a way or another course that runs beside this one.)
+				while (wide < 9.0 && g.lane(track.beside(along, side * wide)[0], track.beside(along, side * wide)[1])) {
+					wide += 0.6;
+				}
+
+				double[] at = track.beside(along, side * wide);
+
+				if (wide >= 9.0 || Places.inside((int) at[0], (int) at[1])) {
 					continue;
 				}
 
@@ -38,7 +45,12 @@ final class RaceGear {
 					Routes.lampPole(g, at[0], at[1], track.yaw(along) + (side > 0 ? -90 : 90), 2 + 4 * i);
 				}
 
-				double[] pole = n == 2 && (side > 0) == (i % 2 == 0) ? track.beside(along + 1.4, side * 5.4) : at;
+				double[] pole = n == 2 && (side > 0) == (i % 2 == 0) ? track.beside(along + 1.4, side * (wide + 0.2)) : at;
+
+				if (g.lane(pole[0], pole[1])) {
+					pole = track.beside(along - 1.4, side * (wide + 0.2));
+				}
+
 				g.put("w_race_pole", pole[0], pole[1], yaw, n + 3 * i);
 				g.take(pole[0], pole[1], 1.0, 2);
 			}
@@ -54,7 +66,7 @@ final class RaceGear {
 				for (int k = 0; k < 2; k++) {
 					double[] at = track.beside(along + 2 + k * 5, outside);
 
-					if (g.taken(at[0], at[1]) < 2 && !Places.inside((int) at[0], (int) at[1]) && Math.abs(g.feet(at[0], at[1]) - at[2]) < 3.0) {
+					if (g.taken(at[0], at[1]) < 2 && !g.lane(at[0], at[1]) && !Places.inside((int) at[0], (int) at[1]) && Math.abs(g.feet(at[0], at[1]) - at[2]) < 3.0) {
 						g.put("w_race_turn", at[0], at[1], in + 180.0 + bend * 0.3, bend > 0 ? 0 : 1);
 						g.take(at[0], at[1], 1.4, 2);
 					}
@@ -75,7 +87,9 @@ final class RaceGear {
 				continue;
 			}
 
-			if (jump(g, track, middle, n, i)) {
+			double[] ramp = track.beside(middle, 3.5);
+
+			if (!g.lane(ramp[0], ramp[1]) && jump(g, track, middle, n, i)) {
 				jumps++;
 			}
 		}

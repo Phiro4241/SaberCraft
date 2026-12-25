@@ -256,6 +256,12 @@ final class Track {
 
 			int i = (int) along;
 			double d = Math.abs(side);
+
+			// (Its banks leave the ramps as they are.)
+			if (d > half && g.firm(x, z)) {
+				return;
+			}
+
 			double old = g.feet(x, z);
 			double want;
 
@@ -284,6 +290,10 @@ final class Track {
 			}
 
 			g.take(x, z, d <= half + 1.2 ? 2 : 1);
+
+			if (d < half * 0.4 + 1.5) {
+				g.setLane(x, z);
+			}
 		});
 	}
 
@@ -301,6 +311,7 @@ final class Track {
 			double d = Math.abs(side);
 			int top = g.c.top(x, z);
 			boolean rim = d > half;
+			g.setFirm(x, z);
 			int base = (int) Math.floor(this.y[i] + 1.0E-6);
 
 			if (rim) {

@@ -33,7 +33,7 @@ final class SitesShelf {
 		g.put("bench_wood", 287.4, 96.6, 176, 3);
 		g.put("campfire_off", 284.2, 95.2, 0, 2);
 		g.put("wind_sock", 293.4, 89.6, 0, 1);
-		g.put("tool_rack", 281.6, 88.2, 0, 4);
+		g.put("tool_rack", 285.4, 86.8, 10, 4);
 		g.put("scrap_heap", 292.0, 93.4, 40, 5);
 		Building.span(g.c, "span_flags", 293.4, g.feet(293.4, 89.6) + 3.0, 89.6, 288.6, g.feet(288.6, 89.4) + 4.6, 89.4, 3);
 		Make.look(g, "organ", 285.5, 91.8, 180);
@@ -128,8 +128,18 @@ final class SitesShelf {
 		Make.look(g, "amphitheatre", x, z + 2.8, 180);
 		Make.find(g, 6, 262.6, 34.4, 20);
 		Make.keep(g, x, z, 7.0);
+		steps(g, 1.9, new double[] {258.8, y, 55.0}, new double[] {260.0, y - 1.0, 57.6}, new double[] {263.4, 102.5, 65.4});
 		g.put("star_stone", 268.6, 58.8, 60, 2);
 		g.take(268.6, 58.8, 1.5, 2);
+	}
+
+	/** Steps along a line {@code {x, feet, z}}, {@code half} blocks to both sides. */
+	private static void steps(Ground g, double half, double[]... line) {
+		Track track = Track.at(line);
+		track.each(half, (x, z, along, side) -> {
+			step(g, x, z, Math.round(track.y[(int) along] * 2.0) * 0.5);
+			g.take(x, z, 2);
+		});
 	}
 
 	/** A stone step whose top lies on whole or half blocks. */
@@ -218,7 +228,36 @@ final class SitesShelf {
 		Make.lookAt(g, "listeners", hx + 3.5, hy, hz + 3.4, 180);
 		Make.findAt(g, 3, hx + 2.6, hy, hz + 1.4, 90);
 		g.takeBox(hx - 2, hz - 2, hx + 9, hz + 7, 2);
+		Routes.path(g, y - 3.4, new double[] {354, 48.8}, new double[] {366, 44}, new double[] {378, 43.4}, new double[] {385, 40.6}, new double[] {387, 38.6});
+		boardwalk(g, y);
 		Make.keep(g, face, mz, 12.0);
+	}
+
+	/** Round the mirror's southern end there is only air: boards on long posts lead to the seat in front of it and to the stairs down the cliff. */
+	private static void boardwalk(Ground g, int y) {
+		Canvas c = g.c;
+		BlockState board = OsmaraBlocks.DRIFTWOOD.full();
+		BlockState half = OsmaraBlocks.DRIFTWOOD.slab();
+		c.clear(387, y - 3, 37, 395, y + 2, 39);
+		c.clear(393, y - 1, 32, 395, y + 2, 36);
+		// (Half a block with every step.)
+		c.fill(387, y - 4, 37, 388, y - 4, 39, board);
+		c.fill(388, y - 3, 37, 388, y - 3, 39, half);
+		c.fill(389, y - 3, 37, 390, y - 3, 39, board);
+		c.fill(390, y - 2, 37, 390, y - 2, 39, half);
+		c.fill(391, y - 2, 36, 395, y - 2, 39, board);
+		c.fill(393, y - 1, 36, 394, y - 1, 36, half);
+		c.set(395, y - 1, 36, board);
+		c.fill(393, y - 1, 32, 395, y - 1, 35, board);
+		Building.stilts(c, 391, y - 3, 37, 395, 39, 4, OsmaraBlocks.DRIFTWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
+		BlockState rail = OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState();
+		Building.railing(c, rail, 0.0, new int[] {391, y - 1, 39}, new int[] {395, y - 1, 39}, new int[] {395, y - 1, 37});
+		Building.railing(c, rail, 0.0, new int[] {395, y, 36}, new int[] {395, y, 32});
+		Building.join(c, 390, y - 8, 31, 396, y + 1, 40);
+		g.again(387, 31, 396, 40);
+		g.takeBox(387, 31, 397, 41, 2);
+		g.again(386, 36, 390, 42);
+		Make.lamp(g, "lamp_crook", 389.0, 41.2, 150, 2);
 	}
 
 	/** Two graves with one date, over the sea that was not there any more. */
