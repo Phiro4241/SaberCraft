@@ -85,14 +85,16 @@ public final class Ring {
 			return;
 		}
 
-		// (The silence after a part begins when it is over, films and all.)
-		if (s.has("tmp.asks") || s.talking() || s.filming() || far > (part == 0 ? 7.2 : 9.0)) {
+		// (The silence after a part begins when it is over, films and all. Nothing is ever asked for later,
+		// or a quick listener would hear a part twice.)
+		if (s.talking() || s.filming() || s.has("tmp.hands")) {
+			s.timer("m5.quiet", part == 0 ? 1 : QUIET[part - 1]);
 			return;
 		}
 
-		s.set("tmp.asks");
-		int quiet = part == 0 ? 1 : QUIET[part - 1];
-		s.after(quiet, () -> asks(s));
+		if (far <= (part == 0 ? 7.2 : 9.0) && !s.timer("m5.quiet")) {
+			asks(s);
+		}
 	}
 
 	/** One hears him long before one sees him; between the parts he goes on with it, softly. */
@@ -107,10 +109,9 @@ public final class Ring {
 	}
 
 	private static void asks(VoyageSession s) {
-		s.unset("tmp.asks");
 		int part = s.count("m5.ring");
 
-		if (part >= PARTS.length || s.filming() || s.talking() || s.failing()) {
+		if (part >= PARTS.length || s.failing()) {
 			return;
 		}
 
@@ -126,6 +127,8 @@ public final class Ring {
 	/** That part is over. */
 	private static void over(VoyageSession s, int part) {
 		s.count("m5.ring", part + 1);
+		s.unset("tmp.hands");
+		s.timer("m5.quiet", QUIET[part]);
 		Actor jorin = s.actor("jorin");
 
 		if (part == 3) {
@@ -164,6 +167,7 @@ public final class Ring {
 	/** Once more, though there is nothing left to strike with. */
 	public static void again(VoyageSession s) {
 		int part = s.count("m5.ring");
+		s.set("tmp.hands");
 		s.after(2, () -> {
 			s.player().swing(InteractionHand.MAIN_HAND, true);
 			s.sound("voyage.cloth_flap", null, 1.0F, 1.4F);
@@ -174,8 +178,7 @@ public final class Ring {
 
 	private static void disarm(VoyageSession s, int next) {
 		s.set("c2.jorin.fought");
-		s.unset("tmp.asks");
-		s.set("tmp.asks");
+		s.set("tmp.hands");
 		boolean sat = Sit.sits(s);
 		Sit.up(s);
 		s.film("m5.disarm", x -> {
@@ -189,7 +192,7 @@ public final class Ring {
 				}
 
 				x.count("m5.ring", next);
-				x.unset("tmp.asks");
+				x.unset("tmp.hands");
 			}, "jorin"));
 		});
 	}

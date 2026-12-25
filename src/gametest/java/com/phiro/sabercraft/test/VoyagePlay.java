@@ -60,6 +60,7 @@ import com.phiro.sabercraft.voyage.Where;
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
+ * monkey 8 [seed]                      somebody plays who listens to nobody: walks, jumps, strikes, answers anything, skips, for so many seconds
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
@@ -342,6 +343,7 @@ public final class VoyagePlay {
 				this.context.waitTicks(10);
 				this.loaded();
 			}
+			case "monkey" -> this.monkey((int) (number(words, 1, 8.0) * 20.0), (long) number(words, 2, 1.0));
 			case "die" -> {
 				this.server(s -> s.fail("fail.down"));
 				this.context.waitTicks(60);
@@ -1100,6 +1102,62 @@ public final class VoyagePlay {
 		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
 			throw new AssertionError("the film cannot be skipped");
 		}
+	}
+
+	/**
+	 * Plays like somebody who listens to nobody. What it leaves behind is what a mission has to cope
+	 * with; whatever the script says after it has to work all the same.
+	 */
+	private void monkey(int ticks, long seed) {
+		java.util.Random random = new java.util.Random(seed);
+		String[] keys = {"w", "a", "s", "d", "shift", "ctrl"};
+		int left = ticks;
+
+		while (left > 0) {
+			int before = left;
+
+			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				this.through(new String[] {"through", "" + (1 + random.nextInt(4)), "" + (1 + random.nextInt(4)), "" + (1 + random.nextInt(4)), "" + (1 + random.nextInt(4))});
+				left -= 20;
+				continue;
+			}
+
+			if (this.context.computeOnClient(client -> client.gui.screen() != null)) {
+				this.context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+				this.context.waitTicks(3);
+				left -= 3;
+				continue;
+			}
+
+			switch (random.nextInt(12)) {
+				case 0, 1, 2 -> {
+					String key = keys[random.nextInt(keys.length)];
+					this.hold(key, !this.held.contains(key));
+				}
+				case 3, 4 -> {
+					float yaw = random.nextFloat() * 360.0F - 180.0F;
+					float pitch = random.nextFloat() * 70.0F - 30.0F;
+					this.context.runOnClient(client -> {
+						client.player.setYRot(yaw);
+						client.player.setXRot(pitch);
+					});
+				}
+				case 5 -> this.context.getInput().holdKeyFor(GLFW.GLFW_KEY_SPACE, 2);
+				case 6, 7 -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+				case 8 -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+				case 9 -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !com.phiro.sabercraft.voyage.Kit.drawn(s)));
+				case 10 -> this.context.getInput().holdKeyFor(new int[] {key("e"), key("b"), key("v"), key("r"), key("f")}[random.nextInt(5)], 3);
+				default -> {
+				}
+			}
+
+			int wait = 2 + random.nextInt(9);
+			this.context.waitTicks(wait);
+			left = before - wait;
+		}
+
+		this.command("release");
+		this.context.waitTicks(2);
 	}
 
 	// --- Fights --------------------------------------------------------------------------------------------------
