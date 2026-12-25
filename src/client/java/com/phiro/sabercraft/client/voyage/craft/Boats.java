@@ -37,8 +37,13 @@ public final class Boats {
 
 	/** The fog boat. throttle 0..1, lamp: burns; steer: degrees of its wheel. */
 	public static void fogboat(MeshBuilder b, float throttle, boolean lamp, int detail, float seconds, float steer) {
+		fogboat(b, throttle, lamp, detail, seconds, steer, 0x4E7A78);
+	}
+
+	/** The same in another paint (the boats that lie at the stilt village). */
+	public static void fogboat(MeshBuilder b, float throttle, boolean lamp, int detail, float seconds, float steer, int paint) {
 		b.layer(Layer.SOLID).worldLight().white().twoSided(true);
-		b.colour(0x4E7A78);
+		b.colour(paint);
 		Loft.skin(b, 0.8F, new int[] {ShipsTiles.PLANK_PAINT}, 3, 0, 1, false, HULL);
 		Loft.skin(b, 0.8F, new int[] {ShipsTiles.PLANK_PAINT}, 5, 5, 6, false, HULL);
 		b.white();

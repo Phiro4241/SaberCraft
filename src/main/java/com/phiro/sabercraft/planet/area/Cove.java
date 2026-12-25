@@ -32,5 +32,6 @@ public final class Cove implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		com.phiro.sabercraft.planet.area.cove.Den.build(c);
 	}
 }
