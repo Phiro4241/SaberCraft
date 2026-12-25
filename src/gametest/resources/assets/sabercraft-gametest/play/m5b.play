@@ -1,0 +1,38 @@
+# The fifth mission the other way: nobody of the old friends about, the mother killed, the blade drawn in the ring. In German.
+lang de
+enter m5.morning c2.hale.left,falcon.landed,has.lamp,skill.echo
+wait 60; watch 30; wait 20
+tp falcon:couch.1 0.9 0 -1.7; wait 5
+talk elin; through 2 2 2 2 2 2 2 2 2
+expect at:m5.legend
+tp town.market.mid; wait 30
+talk merrit; through 1 1 1 1 1
+stage m5.winch; wait 40
+at 645.6 47 306.4 130 5; wait 10; shot m5b_winch
+talk dax; through 2 2 2
+expect m5.winch
+stage m5.mercy; wait 70
+at 757.6 20 372.4 -135 0; wait 6; look @mother; draw; wait 44; attack
+until at:m5.climb 40
+expect c2.mother.killed
+tp choir.balcony; wait 20
+until at:m5.ring 10
+watch 40; wait 10
+at 690.4 16 372.6 0 0; draw; wait 14
+answer 4; wait 100; watch 10; wait 24
+through 1; wait 70
+through 3; wait 60; shot m5b_after
+expect c2.jorin.fought
+through 3; wait 70
+through 3 1; wait 70
+through 3; wait 220
+watch 20; wait 80
+through 1 1 1; wait 90
+through 1 2; wait 80
+through 1 1 1 1; wait 90
+watch 40; wait 20
+expect at:m5.quake
+stage m5.hand; wait 20; watch 30; wait 60
+shot m5b_above
+through 2 2 2
+until done:m5 60

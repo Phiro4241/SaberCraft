@@ -1,0 +1,114 @@
+# The fifth mission, whole: with Tamsin, Hale in the sick bay, the ring listened to.
+enter m5.morning ch1.opt.prisoner,c2.hale.saved,falcon.landed,has.lamp,skill.echo
+wait 60; shot m5_page
+watch 30; wait 20
+tp falcon:couch.1 0.9 0 -1.7; wait 5
+talk elin; through 1 1 1 1 1 1 1 1
+expect at:m5.legend
+expect got.m5.glove
+talk dax; through 2
+tp town.market.mid; wait 30
+look @merrit; wait 5; shot m5_market
+talk merrit; through 2 1 1 1 1
+expect at:m5.road
+tp town.harbour.desk 1.2 0 1.5; wait 30
+talk sefa; through 1 1 1 1
+expect c2.book.signed
+tp trench.rim; wait 40
+until at:m5.winch 20
+# back after a break, before the lift
+quit; wait 20; again; wait 40
+expect at:m5.winch
+at 645.6 47 306.4 130 5; wait 10; shot m5_winch
+talk tamsin; through 1 1 1 1 1
+at 643.4 47 302.2 90 5; wait 5
+use m5.winch; wait 20
+expect at:m5.lift
+at 652.0 47.05 302 -90 5
+wait 200; shot m5_ride
+until at:m5.forest 40
+watch 40; wait 20; shot m5_forest
+tp ruin.gate; wait 20
+tp ruin.hall1; wait 40
+expect at:m5.stones
+shot m5_stones
+tp ruin.stone.4; wait 6; use m5.stone.4; wait 8
+tp ruin.stone.1; wait 6; use m5.stone.1; wait 8
+tp ruin.stone.5; wait 6; use m5.stone.5; wait 8
+tp ruin.stone.4; wait 6; use m5.stone.4; wait 8
+tp ruin.stone.3; wait 6; use m5.stone.3; wait 220
+tp ruin.stone.4; wait 6; use m5.stone.4; wait 110
+expect at:m5.lintel
+at 734.3 24 251.4 0 0
+wait 60
+watch 30; wait 10
+expect at:m5.hold
+look 0 -18; wait 10; hold j; wait 40; look 0 -30; wait 30; look 0 -40
+until m5.rusk.out 20
+let j; wait 30; look 0 -35; wait 40; key b 3
+wait 130
+through 1 1 1 2 1 1 2
+wait 20
+expect at:m5.piers
+expect skill.pull
+# falls there, and is back at the same place
+die; wait 40
+expect at:m5.piers
+tp ruin.push.1 0 0 -2.2; wait 4; look 0 8; wait 10; key b 3
+until m5.pier.1 14
+run set m5.pier.2; run set m5.pier.3
+at 739 24 301 0 0; wait 20
+expect at:m5.light
+tp ruin.mirror.1; wait 10; use m5.mirror.1; wait 60
+tp ruin.mirror.2; wait 10; use m5.mirror.2; wait 60
+tp ruin.mirror.3; wait 10; look -6 -2; wait 6; key b 3; wait 60
+shot m5_light
+at 752.5 24 350.5 0 0; wait 20
+expect at:m5.mother
+at 752.5 20 365.4 0 0; wait 20
+watch 40; wait 20
+quick on; easy; skill 5 0.05; bacta 6
+bot 240 at:m5.mercy
+quick off; wait 60
+at 755.6 20 374.4 -135 0; wait 6; look @mother; wait 40; shot m5_mercy
+use m5.lower
+until at:m5.climb 30
+expect c2.mother.spared
+tp choir.balcony; wait 20
+until at:m5.ring 10
+watch 40; wait 10
+at 690.4 16 371 0 0; wait 30; shot m5_ring
+through 2; wait 90
+# quits in the middle of the talk: it goes on where it was
+quit; wait 20; again; wait 60
+expect at:m5.ring
+through 2; wait 80
+through 2 1 2; wait 70
+through 3; wait 220
+watch 20; wait 80
+through 2 1 2; wait 90
+through 2 1; wait 80; shot m5_tea
+through 2 1 2 1; wait 90
+watch 40; wait 20
+expect at:m5.quake
+expect c2.jorin.spoke
+at 662 21 303 90 0; wait 20
+expect at:m5.cages
+at 652 21.3 302 0 0; wait 20
+step cageA 652 304.8 27.95 28.2
+step cageB 652 308 27.6 28.3
+step cageB 652 310.9 31.7 32.4
+step cageC 652 314 31.6 32.3
+step cageC 652 311 34.7 35.4
+until at:m5.rise 10
+at 652 35 305 0 0
+step cageB 652 308 34.4 35.3
+step cageB 652 304.9 38.7 39.4
+step cageB 652 308 38.6 39.4
+step cageB 652 310.9 42.7 43.4
+step cageC 652 314 42.2 42.7
+wait 60; watch 40; wait 60
+expect at:m5.above; shot m5_above
+through 1 1 1
+until done:m5 60
+expect skill.push

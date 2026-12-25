@@ -205,7 +205,7 @@ sefa: Ich zähl die Leute raus, und ich zähl sie rein. Wenn eine Zeile offen bl
 sefa: Eine. | One.
 -> close
 @back
-sefa: Das sagen sie alle. Die meisten stimmt's. | They all say that. Mostly it's true.
+sefa: Das sagen sie alle. Bei den meisten stimmt's. | They all say that. Mostly it's true.
 @close
 sefa: Trockene Füße. <<set c2.book.signed>> | Dry feet.
 

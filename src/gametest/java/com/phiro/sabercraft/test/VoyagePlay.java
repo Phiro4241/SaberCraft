@@ -44,6 +44,7 @@ import com.phiro.sabercraft.voyage.Where;
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * step cageB 652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
@@ -63,6 +64,7 @@ import com.phiro.sabercraft.voyage.Where;
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along ...   see there
+ * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
@@ -148,6 +150,7 @@ public final class VoyagePlay {
 			}
 			case "look" -> this.look(words);
 			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
+			case "step" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
@@ -250,6 +253,12 @@ public final class VoyagePlay {
 			});
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
+			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? "de_de" : "en_us"));
+			case "again" -> {
+				this.world.getServer().runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
+				this.context.waitTicks(10);
+				this.loaded();
+			}
 			case "die" -> {
 				this.server(s -> s.fail("fail.down"));
 				this.context.waitTicks(60);
@@ -663,6 +672,22 @@ public final class VoyagePlay {
 		Vec3 way = point.subtract(client.player.getEyePosition());
 		client.player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
 		client.player.setXRot((float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
+	}
+
+	/** Waits until that figure's height is between the two (a lift, say), then walks straight to x z. */
+	private void step(String actor, double x, double z, double low, double high) {
+		for (int i = 0; i < 1200; i++) {
+			double y = this.compute(s -> s.actor(actor) == null ? Double.NaN : s.actor(actor).y);
+
+			if (y >= low && y <= high) {
+				this.go(Where.map(x, y, z, 0.0F), 6.0);
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError(actor + " never came to " + low + ".." + high);
 	}
 
 	private void go(Where to, double seconds) {

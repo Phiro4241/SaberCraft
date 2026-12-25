@@ -51,6 +51,7 @@ public final class Films6 {
 	private static Film whistle() {
 		return Film.of("m6.whistle").stand(s -> Where.map(292.9, 85.0, 359.9, 160.0F)).music("none")
 				.at(0, s -> {
+					s.showNow("house.night22", true);
 					figure(s, "m6.boy", "child:2", BOY).pose(Actor.Pose.SIT);
 					figure(s, "m6.small", "child:7", CHILD).pose(Actor.Pose.SIT).scale = 0.72F;
 				})
@@ -163,17 +164,22 @@ public final class Films6 {
 					});
 				})
 				.say(8, "m6.boy", "m6.night.9")
-				// Out into the fog.
-				.shot(170, Point.at(292.7, 85.6, 344.8), Point.at(293.8, 85.7, 351.0), Point.at(292.5, 85.7, 343.4), Point.at(294.0, 85.6, 347.4)).fov(0.86).fadeOut(30).without()
+				// The others are gone already. Out into the fog.
+				.shot(170, Point.at(292.5, 85.6, 359.2), Point.at(293.7, 85.9, 351.0), Point.at(292.9, 85.6, 357.4), Point.at(293.8, 85.75, 348.0)).fov(0.8).fadeOut(30).without()
 				.at(0, s -> {
+					for (int i = 0; i < ROWS.length; i++) {
+						s.dismiss("m6.kid." + i);
+					}
+
+					s.dismiss("m6.ilyra");
 					with(s, "m6.boy", a -> {
-						a.at(Where.map(293.5, 85.0, 352.6, 180.0F));
+						a.at(Where.map(293.5, 85.0, 355.8, 180.0F));
 						a.pose(Actor.Pose.STAND);
-						s.walk(a, Where.map(294.1, 84.0, 341.0, 180.0F), 1.05, null);
+						s.walk(a, Where.map(293.7, 84.0, 344.6, 180.0F), 1.05, null);
 					});
 					with(s, "m6.small", a -> {
-						a.at(Where.map(294.4, 85.0, 353.2, 180.0F));
-						s.walk(a, Where.map(295.0, 84.0, 341.6, 180.0F), 1.05, null);
+						a.at(Where.map(294.3, 85.0, 356.1, 180.0F));
+						s.walk(a, Where.map(294.4, 84.0, 344.9, 180.0F), 1.05, null);
 					});
 				})
 				.show(4, s -> s.sound("voyage.door_wood", Where.of("house.door").at(), 0.8F, 0.8F))
