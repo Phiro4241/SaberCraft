@@ -39,7 +39,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * </pre>
  */
 public class CrabMother extends Boss {
-	public static final FoeKind KIND = new FoeKind("crabmother", "crabmother", "", 250.0F, 2.6F, 3.8F, 1.3, 3.3, 60.0, null, 0.0, 7.0, List.of(), 20, 60.0F);
+	public static final FoeKind KIND = new FoeKind("crabmother", "crabmother", "", 380.0F, 2.6F, 3.8F, 1.3, 3.3, 60.0, null, 0.0, 7.0, List.of(), 20, 60.0F);
 	/** Bits of {@link Actor#state} (as the small ones have them, and more). */
 	public static final int OVER = 2;
 	public static final int SIDLES = 4;
@@ -610,11 +610,11 @@ public class CrabMother extends Boss {
 
 		boolean rears = this.state == State.WINDUP && this.move == SLAM;
 
-		if (push && (rears || this.state == State.OPEN && (a.state & OVER) == 0) && this.clock - this.turnedAt > 200) {
+		if (push && (rears || this.state == State.OPEN && (a.state & OVER) == 0) && this.clock - this.turnedAt > 360) {
 			this.turnedAt = this.clock;
 			this.chain.clear();
 			this.open(s, 74);
-			this.counts = 8;
+			this.counts = 7;
 			a.state |= OVER;
 			a.act("turned");
 			a.react(2, Body.yaw(s.pos().x - a.x, s.pos().z - a.z), s.time());

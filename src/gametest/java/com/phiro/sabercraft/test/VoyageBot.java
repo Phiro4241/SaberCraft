@@ -90,7 +90,7 @@ final class VoyageBot {
 				double rate = sight.progress > before && before > 0.0F ? sight.progress - before : 0.07;
 				double left = (1.0 - sight.progress) / Math.max(0.03, rate);
 				before = sight.progress;
-				boolean coming = sight.act != null && sight.act.startsWith("windup.") && sight.distance < 6.5;
+				boolean coming = sight.act != null && sight.act.startsWith("windup.") && sight.distance < (sight.act.endsWith("pounce") ? 18.0 : 6.5);
 
 				if (!coming) {
 					since = -1;

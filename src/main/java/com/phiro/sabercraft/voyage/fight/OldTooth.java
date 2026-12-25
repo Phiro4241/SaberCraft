@@ -22,11 +22,11 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * </pre>
  */
 public class OldTooth extends Boss {
-	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 120.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
+	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 150.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
 	/** Bit of {@link Actor#state}: the net it has worn for years is gone. */
 	public static final int FREE = 2;
 
-	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.4, 6.0, 20.0, 60, 34, 7);
+	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.8, 4.5, 20.0, 50, 34, 7);
 	private static final Move AGAIN = new Move(new Blow("pounce", 17, 1.5, 180.0, 5.0F, 0.0F, 0.9, 0, Blow.BREAKS), 0.0, 0.0, 24.0, 0, 38, 6);
 	private static final Move SNAP = new Move(new Blow("snap", 14, 2.0, 50.0, 3.5F, 0.16F, 0.5, 0), 1.0, 0.0, 4.4, 20, 20);
 	private static final Move SWEEP = new Move(new Blow("sweep", 17, 2.4, 110.0, 4.0F, 0.2F, 0.9, 0), 0.8, 0.0, 4.6, 60, 24);
@@ -39,6 +39,7 @@ public class OldTooth extends Boss {
 	private int turnAt;
 	private int growled;
 	private int shied = -1000;
+	private int sprung = -1000;
 	private Vec3 from = Vec3.ZERO;
 	private Vec3 to = Vec3.ZERO;
 	private boolean met;
@@ -46,7 +47,7 @@ public class OldTooth extends Boss {
 	public OldTooth(VoyageSession s, Actor actor) {
 		super(s, actor, KIND);
 		this.ends = new float[] {0.5F};
-		this.rest = 44;
+		this.rest = 40;
 		this.stands = 10.0;
 		this.piece = "music.voyage_creatures";
 	}
@@ -59,7 +60,7 @@ public class OldTooth extends Boss {
 	@Override
 	protected void enters(VoyageSession s, int phase) {
 		this.tempo = phase == 1 ? 1.0F : 1.14F;
-		this.rest = phase == 1 ? 46 : 34;
+		this.rest = phase == 1 ? 40 : 28;
 
 		if (phase == 2) {
 			this.actor.state |= FREE;
@@ -90,6 +91,10 @@ public class OldTooth extends Boss {
 	@Override
 	protected boolean roams(VoyageSession s, double distance) {
 		Actor a = this.actor;
+
+		if (distance < 5.0 && this.pause > 8 && this.clock - this.sprung > 80 && this.springs(s)) {
+			return true;
+		}
 
 		if (this.clock >= this.turnAt) {
 			this.turnAt = this.clock + 70 + s.random.nextInt(90);
@@ -126,6 +131,41 @@ public class OldTooth extends Boss {
 		this.go(s, new Vec3(x, Double.isNaN(floor) ? me.y : floor, z), near ? this.kind.run() : this.pause < 10 ? 2.2 : 4.2, 0.8);
 		a.act(near || this.pause > 24 ? "" : "stalk");
 		return true;
+	}
+
+	/** Whoever sticks to it is left behind: with one leap it is off into the fog again. */
+	private boolean springs(VoyageSession s) {
+		Actor a = this.actor;
+		Vec3 me = s.pos();
+		Vec3 middle = this.middle();
+		double away = Math.atan2(a.z - me.z, a.x - me.x);
+
+		for (int i = 0; i < 7; i++) {
+			// Rather aslant than straight back, and never against the edge of its ground.
+			double angle = away + this.side * (0.5 + i * 0.45);
+			Vec3 to = a.pos().add(Math.cos(angle) * 8.0, 0.0, Math.sin(angle) * 8.0);
+			double floor = s.ways(a.place).floor(to.x, a.y, to.z, 2.5);
+
+			if (Double.isNaN(floor) || Math.hypot(to.x - middle.x, to.z - middle.z) > this.wide() - 0.5 || Math.hypot(to.x - me.x, to.z - me.z) < 6.0) {
+				continue;
+			}
+
+			this.sprung = this.clock;
+			a.yaw = Body.yaw(to.x - a.x, to.z - a.z);
+			this.fly(new Vec3(to.x, floor, to.z), 13, 1.5);
+			a.act("strike.pounce");
+			s.sound("voyage.jaw_bark", a.eye(), 1.1F, 0.7F);
+			return true;
+		}
+
+		return false;
+	}
+
+	@Override
+	protected void touches(VoyageSession s) {
+		super.touches(s);
+		this.actor.act("stalk");
+		this.pause = this.scaled(s, 10 + s.random.nextInt(16));
 	}
 
 	@Override
@@ -262,7 +302,7 @@ public class OldTooth extends Boss {
 	/** An animal has no guard: what reaches it counts, though not in full while it is on the watch. */
 	@Override
 	protected float share(VoyageSession s, Hit hit, float from, boolean behind) {
-		return behind ? 0.8F : 0.5F;
+		return behind ? 0.6F : 0.35F;
 	}
 
 	@Override
