@@ -523,6 +523,41 @@ public final class Choir {
 		}
 	}
 
+	/** Water in the channel, but only where it is held on every side: nowhere does it run out over the floor or the edge. */
+	private static void channel(Canvas c) {
+		java.util.Set<Long> cells = new java.util.HashSet<>();
+
+		for (int x = 660; x <= 721; x++) {
+			for (int z = 330; z <= 392; z++) {
+				double r = Math.hypot(x + 0.5 - CX, z + 0.5 - CZ);
+
+				if (r > 26.9 && r < 28.6 && c.isAir(x, Y, z) && !c.isAir(x, Y - 1, z)) {
+					cells.add(cell(x, z));
+				}
+			}
+		}
+
+		boolean open = true;
+
+		while (open) {
+			open = cells.removeIf(at -> {
+				int x = (int) (at >> 32);
+				int z = (int) (long) at;
+				return runs(c, cells, x + 1, z) || runs(c, cells, x - 1, z) || runs(c, cells, x, z + 1) || runs(c, cells, x, z - 1);
+			});
+		}
+
+		cells.forEach(at -> c.water((int) (at >> 32), Y, (int) (long) at));
+	}
+
+	private static long cell(int x, int z) {
+		return (long) x << 32 | z;
+	}
+
+	private static boolean runs(Canvas c, java.util.Set<Long> cells, int x, int z) {
+		return c.isAir(x, Y, z) && !cells.contains(cell(x, z));
+	}
+
 	private static void inlay(Canvas c, String id, double up) {
 		int p = TrenchProps.PATCH;
 
@@ -749,15 +784,7 @@ public final class Choir {
 		});
 		c.overlay("choir.light", () -> {
 			// The first water, in the channel round the ring and between the seats.
-			for (int x = 660; x <= 721; x++) {
-				for (int z = 330; z <= 392; z++) {
-					double r = Math.hypot(x + 0.5 - CX, z + 0.5 - CZ);
-
-					if (r > 26.9 && r < 28.6 && c.isAir(x, Y, z) && !c.isAir(x, Y - 1, z)) {
-						c.water(x, Y, z);
-					}
-				}
-			}
+			channel(c);
 
 			for (int i = 0; i < 5; i++) {
 				double along = -14 + i * 7;

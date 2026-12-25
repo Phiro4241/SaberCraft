@@ -54,6 +54,10 @@ public final class TalkScreen extends Screen {
 	private long drawn;
 	private static int open;
 	private static int openBefore;
+	/** How far the picture has moved up to somebody who is not quite near, and how far it should (0 to 1). */
+	private static float closer;
+	private static float closerBefore;
+	private static float wanted;
 	private static int lines;
 
 	private TalkScreen() {
@@ -217,6 +221,7 @@ public final class TalkScreen extends Screen {
 		Vec3 at = corner.add(to.x, to.y + to.face(), to.z);
 		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(1.0F);
 		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : client.player.getEyePosition());
+		wanted = close(way.length());
 
 		if (way.horizontalDistanceSqr() < 0.04) {
 			return;
@@ -229,7 +234,21 @@ public final class TalkScreen extends Screen {
 		client.player.setXRot(client.player.getXRot() + (pitch - client.player.getXRot()) * share);
 	}
 
+	/** How much closer the picture is for somebody that far away: across a table one still sees a face. */
+	private static float close(double far) {
+		return Mth.clamp((float) (far - 2.6) / 3.6F, 0.0F, 1.0F);
+	}
+
 	static void tickAll(Minecraft client) {
+		closerBefore = closer;
+		closer += (wanted - closer) * 0.14F;
+
+		if (open == 0) {
+			wanted = 0.0F;
+			closer = 0.0F;
+			closerBefore = 0.0F;
+		}
+
 		openBefore = open;
 		open = Mth.clamp(open + (client.gui.screen() instanceof TalkScreen ? 1 : -1), 0, 10);
 	}
@@ -242,7 +261,7 @@ public final class TalkScreen extends Screen {
 	/** The picture closes in a little while one talks. */
 	public static float fov(float partial) {
 		float in = Mth.lerp(partial, openBefore, open) / 10.0F;
-		return 1.0F - 0.12F * in * in * (3.0F - 2.0F * in);
+		return 1.0F - (0.12F + 0.24F * Mth.lerp(partial, closerBefore, closer)) * in * in * (3.0F - 2.0F * in);
 	}
 
 	// --- Input ---------------------------------------------------------------------------------------------------

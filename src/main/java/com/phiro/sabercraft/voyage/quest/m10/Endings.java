@@ -257,7 +257,7 @@ public final class Endings {
 		if (lit) {
 			film.shot(120, seat(0.9, 2.0, 0.2), Point.at(344.5, 94.0, 264.5), seat(0.8, 2.0, 0.5), Point.at(344.5, 94.0, 264.5))
 					.fov(0.62, 0.5)
-					.at(20, s -> s.effect("glow", new Vec3(344.5, 95.0, 264.5), 4.0))
+					.at(20, s -> s.effect("glow", new Vec3(344.5, 96.0, 264.5), 4.0))
 					.shot(96, seat(0.86, 1.98, 2.9), seat(0.06, 1.72, 1.0), seat(0.74, 1.96, 2.7), seat(0.06, 1.74, 1.0))
 					.free().fov(0.72)
 					.say(16, NAMED, "m10.home.4");
@@ -272,7 +272,7 @@ public final class Endings {
 					.at(60, s -> {
 						s.show("town.quay.lamp.lit", true);
 						s.actor("dax").act("lookout");
-						s.effect("glow", new Vec3(344.5, 95.0, 264.5), 4.0);
+						s.effect("glow", new Vec3(344.5, 96.0, 264.5), 4.0);
 					})
 					.radio(84, "dax", "m10.home.7")
 					.shot(110, seat(0.86, 1.98, 2.9), seat(0.06, 1.72, 1.0), seat(0.74, 1.96, 2.7), seat(0.06, 1.74, 1.0))
@@ -560,6 +560,10 @@ public final class Endings {
 
 	/** Who has stood there all night. */
 	private static void quay(VoyageSession s, boolean elin) {
+		if (s.has("c2.lamp.lit")) {
+			s.show("town.quay.lamp.lit", true);
+		}
+
 		s.cast("dax", Where.map(343.4, 88.0, 264.5, -90.0F)).act("lookout");
 		s.cast("sefa", Where.map(347.5, 86.0, 261.7, -90.0F)).hold("book");
 

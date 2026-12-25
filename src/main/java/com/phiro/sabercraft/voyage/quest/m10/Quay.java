@@ -71,6 +71,10 @@ public final class Quay {
 	}
 
 	private static void people(VoyageSession s) {
+		if (s.has("c2.lamp.lit")) {
+			s.show("town.quay.lamp.lit", true);
+		}
+
 		// By the lamp: those who stay.
 		s.cast("dax", Where.map(343.4, 88.0, 264.5, 90.0F)).act("crossed");
 		Actor sefa = s.cast("sefa", Where.map(338.4, 86.0, 262.8, 100.0F));
