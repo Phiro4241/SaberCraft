@@ -317,11 +317,43 @@ final class FightScene {
 		var hit = client.level.clip(new ClipContext(from.add(corner), end.add(corner), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, client.player));
 		end = hit.getType() == HitResult.Type.MISS ? end : hit.getLocation().subtract(corner);
 		float flicker = 0.8F + 0.2F * Mth.sin(actor.time * 40.0F);
-		streak(b, from, end, eye, locked ? 0.022F : 0.009F, Math.round((locked ? 235 : 120) * flicker) << 24 | (locked ? 0xFF5038 : 0xE83020));
+		beam(b, from, end, eye, locked ? 0.022F : 0.009F, Math.round((locked ? 235 : 120) * flicker) << 24 | (locked ? 0xFF5038 : 0xE83020));
 
 		if (hit.getType() != HitResult.Type.MISS) {
 			star(b, end, eye, locked ? 0.12F : 0.07F, 0xE0000000 | 0xFF5038);
 		}
+	}
+
+	/** A line of light that stays thin where it passes close by the eye. */
+	private static void beam(MeshBuilder b, Vec3 from, Vec3 to, Vec3 eye, float half, int argb) {
+		Vec3 way = to.subtract(from);
+		double length = way.length();
+
+		if (length < 0.01) {
+			return;
+		}
+
+		Vec3 one = way.scale(1.0 / length);
+		double near = Mth.clamp(eye.subtract(from).dot(one), 0.0, length);
+		double[] at = {0.0, near - 9.0, near - 5.0, near - 3.0, near - 1.6, near - 0.7, near, near + 0.7, near + 1.6, near + 3.0, near + 5.0, near + 9.0, length};
+		glow(b, argb);
+		double before = 0.0;
+
+		for (double next : at) {
+			double until = Mth.clamp(next, before, length);
+
+			if (until - before > 0.01) {
+				Vec3 a = from.add(one.scale(before));
+				Vec3 c = from.add(one.scale(until));
+				Vec3 side = one.cross(eye.subtract(a.add(c).scale(0.5))).normalize();
+				Vec3 s0 = side.scale(Math.min(half, 0.0028 * a.distanceTo(eye)));
+				Vec3 s1 = side.scale(Math.min(half, 0.0028 * c.distanceTo(eye)));
+				b.poly(List.of(v(a.add(s0)), v(a.subtract(s0)), v(c.subtract(s1)), v(c.add(s1))));
+				before = until;
+			}
+		}
+
+		b.white();
 	}
 
 	/** A blow begins: a small star at the hand; reddish when no guard holds it. */
