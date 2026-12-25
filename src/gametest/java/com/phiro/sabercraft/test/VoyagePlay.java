@@ -229,6 +229,10 @@ public final class VoyagePlay {
 				}
 			});
 			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "skill" -> {
+				VoyageBot.delay = (int) number(words, 1, 6.0);
+				VoyageBot.errs = number(words, 2, 0.2);
+			}
 			case "tally" -> SaberCraft.LOGGER.info("PLAY tally {}", this.<String>compute(VoyageBot::tally));
 			case "fresh" -> this.server(VoyageBot::fresh);
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));

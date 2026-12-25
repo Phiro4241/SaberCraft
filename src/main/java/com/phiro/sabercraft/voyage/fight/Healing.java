@@ -2,6 +2,7 @@ package com.phiro.sabercraft.voyage.fight;
 
 import net.minecraft.server.level.ServerPlayer;
 
+import com.phiro.sabercraft.story.StoryDifficulty;
 import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -71,6 +72,11 @@ public final class Healing {
 		// All is calm: it passes by itself.
 		if (s.threatened()) {
 			d.healAt = s.time();
+
+			// (In a fight nothing heals by itself, but for the easy way.)
+			if (s.difficulty() != StoryDifficulty.EASY && player.getFoodData().getFoodLevel() > 17) {
+				player.getFoodData().setFoodLevel(17);
+			}
 		} else if (s.time() - d.healAt > 80 && s.time() % 8 == 0 && player.getHealth() < player.getMaxHealth() && !s.failing()) {
 			player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + 1.0F));
 		}

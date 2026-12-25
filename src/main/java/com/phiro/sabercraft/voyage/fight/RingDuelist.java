@@ -36,7 +36,7 @@ public class RingDuelist extends Boss {
 		HUNTER, SILENCE, TIDE
 	}
 
-	public static final FoeKind KIND = new FoeKind("duelist", "jorin", "ringsaber", 270.0F, 0.36F, 1.92F, 1.9, 5.4, 40.0, null, 0.0, 4.0, List.of(), 20, 20.0F);
+	public static final FoeKind KIND = new FoeKind("duelist", "jorin", "ringsaber", 400.0F, 0.36F, 1.92F, 1.9, 5.4, 40.0, null, 0.0, 4.0, List.of(), 20, 20.0F);
 
 	// name, wind-up, reach, arc, damage, strain, push, rest, flags | weight, from, to, pause, opening, lock
 	private static final Move SWEEP = new Move(new Blow("sweep", 16, 3.3, 80.0, 3.5F, 0.3F, 0.45, 0, Blow.CLASH), 1.0, 0.0, 4.4, 20, 26);

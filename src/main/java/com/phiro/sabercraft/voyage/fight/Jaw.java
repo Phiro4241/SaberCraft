@@ -37,6 +37,20 @@ public final class Jaw extends Foe {
 	protected void think(VoyageSession s) {
 		Actor a = this.actor;
 
+		if (this.flees) {
+			double dx = a.x - s.pos().x;
+			double dz = a.z - s.pos().z;
+			double distance = Math.max(0.2, Math.hypot(dx, dz));
+			this.go(s, this.ground(s, new Vec3(a.x + dx / distance * 9.0, a.y, a.z + dz / distance * 9.0), this.home), this.kind.run(), 1.0);
+
+			if (distance > 26.0 && !Senses.sees(s, a.eye()) || distance > 50.0) {
+				s.remove(a);
+				this.squad.men.remove(this);
+			}
+
+			return;
+		}
+
 		if (!this.awake()) {
 			this.pressing = false;
 			this.routine(s);
@@ -53,17 +67,6 @@ public final class Jaw extends Foe {
 		double dx = a.x - at.x;
 		double dz = a.z - at.z;
 		double distance = Math.max(0.2, Math.hypot(dx, dz));
-
-		if (this.flees) {
-			this.go(s, this.ground(s, new Vec3(a.x + dx / distance * 9.0, a.y, a.z + dz / distance * 9.0), this.home), this.kind.run(), 1.0);
-
-			if (distance > 30.0 && !Senses.sees(s, a.eye()) || distance > 60.0) {
-				s.remove(a);
-				this.squad.men.remove(this);
-			}
-
-			return;
-		}
 
 		boolean lit = Lamps.safe(s, at) || Force.shines(s, at);
 
@@ -197,6 +200,8 @@ public final class Jaw extends Foe {
 				if (!foe.actor.down() && foe instanceof Jaw jaw) {
 					jaw.flees = true;
 					jaw.pressing = false;
+					jaw.actor.side = Actor.Side.NEUTRAL;
+					jaw.actor.safe = true;
 				}
 			}
 

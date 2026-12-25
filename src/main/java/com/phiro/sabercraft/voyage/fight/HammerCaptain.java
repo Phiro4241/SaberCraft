@@ -24,7 +24,7 @@ import com.phiro.sabercraft.voyage.Where;
  * </pre>
  */
 public class HammerCaptain extends Boss {
-	public static final FoeKind KIND = new FoeKind("captain", "stroud", "hammer", 190.0F, 0.42F, 2.05F, 1.5, 4.4, 40.0, null, 0.0, 4.0, List.of(), 20, 30.0F);
+	public static final FoeKind KIND = new FoeKind("captain", "stroud", "hammer", 230.0F, 0.42F, 2.05F, 1.5, 4.4, 40.0, null, 0.0, 4.0, List.of(), 20, 30.0F);
 
 	private static final Move SLAM = new Move(new Blow("slam", 25, 3.7, 38.0, 6.0F, 0.0F, 0.9, 0, Blow.BREAKS), 1.0, 0.0, 6.0, 120, 40, 14);
 	private static final Move SWING = new Move(new Blow("swing", 18, 3.4, 85.0, 4.0F, 0.36F, 0.7, 0, Blow.CLASH), 1.2, 0.0, 4.4, 20, 28);
@@ -308,7 +308,7 @@ public class HammerCaptain extends Boss {
 			this.go(s, s.pos(), 2.9, 1.4);
 		}
 
-		if (distance <= move.blow().reach() && age - this.hitAt >= 11) {
+		if (distance <= move.blow().reach() && age - this.hitAt >= 12) {
 			this.hitAt = age;
 			s.sound("saber.swing", this.actor.eye(), 1.0F, 0.6F);
 
@@ -318,7 +318,7 @@ public class HammerCaptain extends Boss {
 			}
 		}
 
-		return age >= 34;
+		return age >= 30;
 	}
 
 	@Override

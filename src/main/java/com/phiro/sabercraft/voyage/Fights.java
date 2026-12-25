@@ -7,13 +7,10 @@ import java.util.function.Consumer;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Boss;
 import com.phiro.sabercraft.voyage.fight.Crab;
@@ -435,7 +432,8 @@ public final class Fights implements Feature {
 			return 0.0F;
 		}
 
-		if (actor.side == Actor.Side.ENEMY || actor.side == Actor.Side.WILD) {
+		if (!(brain instanceof Boss) && (actor.side == Actor.Side.ENEMY || actor.side == Actor.Side.WILD)) {
+			// (A great opponent has its own measure of it.)
 			damage /= switch (s.difficulty()) {
 				case EASY -> 0.8F;
 				case NORMAL -> 1.0F;

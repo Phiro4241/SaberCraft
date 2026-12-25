@@ -176,6 +176,10 @@ public abstract class Foe implements Brain {
 		} else {
 			a.state &= ~STUNNED;
 
+			if (a.act.equals("stagger")) {
+				a.act("");
+			}
+
 			if (this.blow != null) {
 				this.strike(s);
 			} else if (this.body.thrown()) {

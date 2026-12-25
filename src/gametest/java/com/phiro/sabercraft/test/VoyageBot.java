@@ -16,6 +16,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -55,6 +56,9 @@ final class VoyageBot {
 		int guard = 0;
 		int side = GLFW.GLFW_KEY_A;
 		int tick = 0;
+		int healed = -100;
+		int slammed = -1;
+		int jumped = -100;
 
 		try {
 			for (; tick < most; tick++) {
@@ -81,11 +85,33 @@ final class VoyageBot {
 					since++;
 				}
 
+				// A quick bacta when it hurts and nobody winds up.
+				if (!coming && this.context.computeOnClient(client -> client.player.getHealth() < 8.0F && VoyageClient.count("bacta") > 0) && tick - healed > 60) {
+					healed = tick;
+					this.context.getInput().pressKey(GLFW.GLFW_KEY_F);
+				}
+
 				if (tick % 60 == 0) {
 					side = this.random.nextBoolean() ? GLFW.GLFW_KEY_A : GLFW.GLFW_KEY_D;
 				}
 
-				if (coming && since >= delay && !wrong) {
+				// A wave runs out from a blow on the ground: over it.
+				if (sight.act != null && sight.act.equals("strike.slam") && slammed < 0 && tick - jumped > 8) {
+					slammed = tick + (int) Math.round(Math.max(1.0, (sight.distance - 2.2) / 0.45)) - 1 + (this.random.nextDouble() < errs ? 5 : 0);
+				}
+
+				if (slammed >= 0 && tick >= slammed) {
+					this.context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
+					slammed = -1;
+					jumped = tick;
+				}
+
+				boolean whirl = sight.act != null && sight.act.equals("strike.spin") && sight.distance < 5.0;
+
+				if (whirl && !wrong) {
+					// Out of a whirl, the guard up.
+					this.only(GLFW.GLFW_KEY_S, sight.distance < 3.4 ? GLFW.GLFW_KEY_R : side);
+				} else if (coming && since >= delay && !wrong) {
 					if (sight.breaks) {
 						// Out of its way: to the side.
 						this.only(GLFW.GLFW_KEY_S, side);

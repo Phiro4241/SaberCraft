@@ -10,6 +10,9 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 
 /** Phase 34: shock waves along the ground: they run outwards evenly, and one jumps over them (or away through them). */
 public final class Waves {
+	/** So near the middle it is still rising: whoever got out of the blow itself is safe there. */
+	private static final double RISES = 1.6;
+
 	private static final class Wave {
 		final Vec3 at;
 		final double speed;
@@ -54,7 +57,7 @@ public final class Waves {
 			wave.radius += slow ? 0.0 : wave.speed;
 			double off = Math.hypot(me.x - wave.at.x, me.z - wave.at.z);
 
-			if (!wave.met && off <= wave.radius + 0.25 && off >= before - 0.45 && Math.abs(me.y - wave.at.y) < 2.5) {
+			if (!wave.met && off >= RISES && off <= wave.radius + 0.25 && off >= before - 0.45 && Math.abs(me.y - wave.at.y) < 2.5) {
 				wave.met = true;
 				double floor = s.ways(s.place()).floor(me.x, me.y - 0.5, me.z, 1.4);
 				boolean over = !s.player().onGround() && (Double.isNaN(floor) || me.y - floor > 0.22);

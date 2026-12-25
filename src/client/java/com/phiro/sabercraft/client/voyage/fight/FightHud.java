@@ -281,7 +281,10 @@ final class FightHud implements HudElement {
 				// A hand's breadth of red that runs out, and whose it is.
 				graphics.fill(cx - 13, cy - 1, cx + 13, cy + 2, 0xA00A1018);
 				graphics.fill(cx - 12, cy, cx - 12 + 24 * down / 100, cy + 1, beat << 24 | 0xFF6A50);
-				graphics.centeredText(client.font, VoyageClient.text(actor.def.name()), cx, cy - 11, beat << 24 | 0xFFC8B8);
+
+				if (!seen || actor.distance > 9.0) {
+					graphics.centeredText(client.font, VoyageClient.text(actor.def.name()), cx, cy - 11, beat << 24 | 0xFFC8B8);
+				}
 			} else if (seen && actor.distance < 24.0) {
 				int work = mate.getIntOr("work", 0);
 				int share = work > 0 ? work : mate.getIntOr("health", 100);

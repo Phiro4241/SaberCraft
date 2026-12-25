@@ -25,6 +25,7 @@ import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageInput;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
+import com.phiro.sabercraft.saber.SaberVariant;
 import com.phiro.sabercraft.voyage.Actor;
 
 /**
@@ -182,6 +183,13 @@ public final class FightClient {
 		}
 
 		slipAge++;
+	}
+
+	/** The attack key with an empty hand while someone is after the player: the blade first. */
+	public static void draw(Minecraft client) {
+		if ((told.getBooleanOr("hunted", false) || told.getBooleanOr("fight", false)) && SaberVariant.canHold(client.player.getInventory().getItem(0))) {
+			client.player.getInventory().setSelectedSlot(0);
+		}
 	}
 
 	/** Whether the player fights with bare hands now. */
