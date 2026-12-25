@@ -279,6 +279,6 @@ final class SitesNorth {
 		}
 
 		g.put("scrap_big", 482.0, 6.8, 20, 2);
-		Make.look(g, "barrier", 470.8, 11.0, 180);
+		Make.look(g, "barrier", 479.2, 12.2, 180);
 	}
 }

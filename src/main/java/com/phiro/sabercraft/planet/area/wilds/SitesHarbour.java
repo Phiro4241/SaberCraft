@@ -96,12 +96,12 @@ final class SitesHarbour {
 		c.prop("bed_box", x + 1.9, y, z - 0.4, 90, 3);
 		c.prop("table_side", x - 1.6, y, z + 1.0, 0, 1);
 		c.prop("cups", x - 1.6, y + 0.62, z + 1.0, 0, 5);
-		c.prop("shelf_books", x + 0.4, y + 1.4, z - 1.98, 0, 2);
+		c.prop("shelf_books", x - 0.5, y + 1.4, z - 1.5, 0, 2);
 		Building.lamp(c, "lantern_hung", x + 0.5, y + 3.0, z + 0.5, 0, 1);
 		c.prop("rug_round", x + 0.5, y, z + 1.0, 0, 1);
 		c.zone("in.wilds.anchor", x - 2, y, z - 2, x + 3, y + 4, z + 3, true);
 		g.again(x - 11, z - 7, x + 11, z + 7);
-		Building.lamp(c, "lamp_wall", x + 1.6, y + 1.6, z + 4.05, 0, 1);
+		Building.lamp(c, "lamp_wall", x + 1.6, y + 1.6, z + 4.5, 0, 1);
 		g.put("lifebuoy", x + 3.6, z + 4.4, 200, 1);
 		g.put("kelp_pot", x - 1.2, z + 4.7, 0, 2);
 		g.put("bench_wood", x - 3.4, z + 5.2, 0, 1);
@@ -112,7 +112,7 @@ final class SitesHarbour {
 		}
 
 		Make.look(g, "anchor", x + 1.8, z + 5.6, 170);
-		Make.lookAt(g, "anchor.shelf", x + 0.4, y, z - 0.6, 180);
+		Make.lookAt(g, "anchor.shelf", x - 0.4, y, z + 0.2, 180);
 		Make.findAt(g, 11, x - 0.6, y, z + 0.2, 60);
 		Make.keep(g, x, z, 9.0);
 	}
@@ -250,14 +250,19 @@ final class SitesHarbour {
 		Building.window(c, Building.Window.SMALL, x + 6, y + 1, z + 7, Direction.EAST, s, 3);
 		Building.window(c, Building.Window.SMALL, x, y + 1, z + 3, Direction.WEST, s, 4);
 		Building.hullRoof(c, x, y + 3, z, x + 6, z + 8, Direction.Axis.Z, 4, 4, Make.patchy(852, 4.0, 0.25, OsmaraBlocks.HULL_TEAL, OsmaraBlocks.HULL_RUST), OsmaraBlocks.BOATWOOD, Building.axis(Blocks.WARPED_STEM.defaultBlockState(), Direction.Axis.Y));
+		// (Sawn out of the boat, so that one gets to the door; what hangs over it is his only word to visitors.)
+		c.clear(x + 7, y, z + 3, x + 7, y + 2, z + 5);
+		c.fill(x + 7, y, z + 2, x + 7, y + 2, z + 2, Blocks.WARPED_STEM);
+		c.fill(x + 7, y, z + 6, x + 7, y + 2, z + 6, Blocks.WARPED_STEM);
+		c.prop("sign_board", x + 8.5, y + 2.9, z + 4.5, -90, 1);
 		c.zone("in.wilds.hermit", x + 1, y, z + 1, x + 6, y + 6, z + 8, true);
 		Building.lamp(c, "stove_iron", x + 1.7, y, z + 1.6, -45, 2);
 		c.prop("bed_box", x + 1.9, y, z + 6.6, -90, 1);
 		c.prop("table_plank", x + 3.4, y, z + 3.9, 90, 2);
 		c.prop("chair_wood", x + 4.4, y, z + 4.1, 80, 1);
-		c.prop("shelf_books", x + 3.5, y + 1.2, z + 1.03, 0, 4);
+		c.prop("shelf_books", x + 3.5, y + 1.2, z + 1.5, 0, 4);
 		c.prop("net_table", x + 4.6, y, z + 7.2, 180, 1);
-		c.prop("shelf_shells", x + 1.03, y + 1.2, z + 4.4, -90, 1);
+		c.prop("shelf_shells", x + 1.5, y + 1.2, z + 4.4, -90, 1);
 		Building.lamp(c, "lamp_oil_hung", x + 3.5, y + 2.2, z + 4.5, 0, 1);
 		g.again(x - 2, z - 2, x + 9, z + 14);
 		// His yard: a fence of oars, kale in a boat, washing.
@@ -273,7 +278,7 @@ final class SitesHarbour {
 		g.put("w_pole", x + 9.4, z - 3.0, 0, 2);
 		g.put("w_pole", x + 9.0, z + 12.4, 0, 6);
 		Building.span(c, "span_laundry", x + 9.4, y + 2.6, z - 3.0, x + 5.4, y + 2.8, z - 0.2, 3);
-		Make.look(g, "hermit", x + 8.2, z + 5.0, 90);
+		Make.look(g, "hermit", x + 10.4, z + 4.5, 90);
 		Make.lookAt(g, "hermit.table", x + 3.4, y, z + 2.6, 0);
 		Make.find(g, 15, x - 1.8, z + 6.0, 270);
 		Make.keep(g, x + 4, z + 4, 9.5);
@@ -328,11 +333,13 @@ final class SitesHarbour {
 		Make.ridge(g, Make.LOW, new double[] {516.0, 60, 168.0, 3.4}, new double[] {517.0, 69, 166.0, 3.0}, new double[] {520.0, 74.5, 162.8, 2.4}, new double[] {524.6, 76.5, 158.2, 2.0}, new double[] {529.0, 75.5, 153.4, 2.0},
 				new double[] {532.6, 71.5, 149.6, 2.6}, new double[] {534.4, 64, 147.8, 3.2}, new double[] {535.0, 57, 147.0, 3.8});
 		g.c.set(530, 72, 152, OsmaraBlocks.SHELFSTONE_DARK);
-		g.c.prop("w_rope_swing", 530.5, 71.4, 152.5, 130, 1);
+		// (A spur hangs down from it, so that the board is where one can sit on it.)
+		g.c.fill(530, 68, 152, 530, 70, 152, OsmaraBlocks.SHELFSTONE_DARK);
+		g.c.prop("w_rope_swing", 530.5, 67.65, 152.5, 0, 1);
 		g.again(512, 143, 540, 171);
 		g.take(516, 167, 4.0, 2);
 		g.take(534.5, 147.5, 4.5, 2);
-		Make.look(g, "swing", 528.4, 150.2, 230);
+		Make.look(g, "swing", 528.6, 150.4, -45);
 		Make.find(g, 17, 538.6, 151.8, 40);
 	}
 
@@ -640,7 +647,7 @@ final class SitesHarbour {
 		}
 
 		c.prop("doll", x0 + 7.0, d + 0.47, z0 + 5.6, 200, 1);
-		c.prop("photos", x0 + 7.5, d + 1.4, z0 + 2.02, 0, 2);
+		c.prop("photos", x0 + 7.5, d + 1.4, z0 + 2.5, 0, 2);
 		c.prop("ship_wheel", x0 + 10.4, d + 4.0, z0 + 4.0, -90, 1);
 		Building.ladder(c, x0 + 12, d, z0 + 2, Direction.EAST, d + 2);
 		c.prop("lifebuoy", x0 + 12.05, d + 1.0, z0 + 5.6, -90, 1);

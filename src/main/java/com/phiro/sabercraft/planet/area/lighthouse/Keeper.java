@@ -116,9 +116,9 @@ final class Keeper {
 		c.set(463, ROOM + 2, 224, OsmaraBlocks.DRIFTWOOD.fence);
 		c.set(463, ROOM + 2, 225, OsmaraBlocks.DRIFTWOOD.fence);
 		// The bench: a boat, turned to where the sun goes down.
-		c.prop("boat_bench", 458.9, GROUND, 226.4, 90, 0);
 		c.fill(458, GROUND - 1, 224, 459, GROUND - 1, 228, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.SHELFSTONE.state() : null);
 		c.clear(457, GROUND, 224, 460, GROUND + 3, 228);
+		c.prop("boat_bench", 458.9, GROUND, 226.4, 90, 0);
 		c.prop("table_side", 459.4, GROUND, 224.2, 90, 1);
 		c.prop("cups", 459.4, GROUND + 0.6, 224.2, 40, 0);
 		c.prop("cairn", 457.6, c.ground(457.6, 222.4, 116), 222.4, 20);

@@ -116,11 +116,13 @@ final class SitesShelf {
 			Building.ladder(c, 258, y - 1, 44, Direction.SOUTH, y - 1);
 		});
 		c.mark("push.w2", 256.4, y, 46.9, -150);
-		c.prop("choir_inlay_lit", x, low, z - 1.0, 0, 1);
+		c.prop("w_seven", x, low, z - 1.0, 180, 1);
+		c.prop("shells", x - 1.4, low + 0.08, z - 0.2, 20, 1);
+		Building.lamp(c, "lantern", x + 1.9, low, z + 1.6, 30, 0);
 		c.prop("singer_broken", 255.4, low, 51.4, -140, 1);
 		Building.light(c, x, low + 2, z - 1.0, 9);
 		Make.findAt(g, 41, 260.0, low, 51.0, 140);
-		Make.lookAt(g, "seven", 257.8, low, 48.6, 0);
+		Make.lookAt(g, "seven", 257.8, low, 46.4, 0);
 		c.zone("in.wilds.below", 253, low, 44, 263, low + 4, 54, true);
 		// Somebody still comes here in the evening.
 		double top = g.feet(253.2, 42.3);
@@ -201,7 +203,7 @@ final class SitesShelf {
 		c.mark("view.5", face - 2.5, top, mz + 0.5, -80);
 		c.prop("telescope", face - 1.2, top, mz + 2.6, -80, 1);
 		c.prop("chair_wood", face - 2.6, top, mz - 1.8, -70, 2);
-		c.prop("w_target", face - 2.95, my + 0.5, mz + 0.5, -90, 0);
+		c.prop("w_target", face - 1.95, my + 0.5, mz + 0.5, -90, 0);
 		// The seat in the mirror's focus, where the whole sea can be heard.
 		c.fill(face + 5, y, mz, face + 5, y + 5, mz, OsmaraBlocks.FORT.wall.defaultBlockState());
 		c.prop("fort_chair", face + 6.9, y, mz + 0.7, 90, 1);
@@ -223,7 +225,7 @@ final class SitesShelf {
 		c.prop("bed_iron", hx + 1.7, hy, hz + 2.4, 0, 1);
 		c.prop("console", hx + 3.6, hy, hz + 1.5, 0, 2);
 		c.prop("stool", hx + 3.6, hy, hz + 2.7, 180, 1);
-		c.prop("fort_tally", hx + 1.03, hy + 0.8, hz + 2.0, -90, 1);
+		c.prop("fort_tally", hx + 1.5, hy + 0.8, hz + 2.0, -90, 1);
 		c.zone("in.wilds.hut", hx + 1, hy, hz + 1, hx + 5, hy + 3, hz + 4, true);
 		g.again(hx - 1, hz - 1, hx + 6, hz + 5);
 		Make.lookAt(g, "listeners", hx + 3.5, hy, hz + 3.4, 180);
@@ -293,7 +295,7 @@ final class SitesShelf {
 		c.prop("harbour_book", 23.4, y, 247.6, 0, 3);
 		c.prop("candles", 23.4, y + 1.05, 247.5, 0, 1);
 		Building.light(c, 23.5, y + 1.4, 248.5, 10);
-		c.prop("photos", 21.03, y + 1.4, 249.6, -90, 4);
+		c.prop("photos", 21.5, y + 1.4, 249.6, -90, 4);
 		c.zone("in.wilds.summit", 21, y, 247, 25, y + 3, 251, true);
 		g.again(17, 243, 27, 255);
 		g.put("flag_pole", 28.6, 246.6, 0, 3);

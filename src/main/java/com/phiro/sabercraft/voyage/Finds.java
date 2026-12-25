@@ -56,6 +56,9 @@ public final class Finds implements Feature {
 					"credits.46:4", "credits.47:10", "credits.48:5", "credits.49:9", "credits.50:6", "crate.20:18", "credits.51:7", "credits.52:3", "crate.21:18", "credits.53:12",
 					"credits.54:7", "credits.55:9", "credits.56:8", "credits.57:5", "credits.58:11", "credits.59:4", "credits.60:6", "credits.61:7", "credits.62:5", "credits.63:6",
 					"credits.64:8", "crate.22:20", "credits.65:10", "credits.66:7", "credits.67:5", "crate.23:22", "crate.24:26", "crate.25:20", "credits.68:9"}};
+	/** Things to look at that are not before one who stands on their mark (map space). */
+	private static final Map<String, Vec3> THINGS = Map.of("town.cantina.stage", new Vec3(287.6, 84.9, 282.5), "town.tower.bell", new Vec3(260.9, 112.3, 250.5),
+			"town.roofs.3", new Vec3(288.5, 100.4, 265.4), "wilds.swing", new Vec3(531.2, 60.6, 152.6), "wilds.hermit", new Vec3(441.2, 58.2, 403.5), "farms.barn", new Vec3(133.4, 109.2, 129.4));
 	/** How many of each there are in all (some come from quests). */
 	public static final Map<String, Integer> ALL = new LinkedHashMap<>();
 	/** Within so many blocks a thing is there, and can be used. */
@@ -211,7 +214,7 @@ public final class Finds implements Feature {
 			double off = Where.of(mark).at().distanceToSqr(at);
 
 			if (off < HAND * HAND && s.spot(key) == null && !s.has(key) && free(s, Where.of(mark).at())) {
-				s.asQuest("", () -> s.spot(key, ahead(s, Where.of(mark))).text("look").radius(0.9F).reach(3.6F).secret().then(x -> look(x, key)));
+				s.asQuest("", () -> s.spot(key, ahead(s, mark)).text("look").radius(0.9F).reach(3.6F).secret().then(x -> look(x, key)));
 			} else if (off > (HAND + 4.0) * (HAND + 4.0)) {
 				s.unspot(key);
 			}
@@ -231,8 +234,13 @@ public final class Finds implements Feature {
 		return true;
 	}
 
-	/** What one looks at from a mark: a little before it, as far as nothing is in the way. */
-	private static Vec3 ahead(VoyageSession s, Where where) {
+	/** What one looks at from a mark: a little before it, as far as nothing is in the way, or the thing itself where that is somewhere else. */
+	private static Vec3 ahead(VoyageSession s, String mark) {
+		if (THINGS.get(mark) instanceof Vec3 thing) {
+			return thing;
+		}
+
+		Where where = Where.of(mark);
 		Vec3 from = s.world(where.at().add(0.0, 1.35, 0.0));
 		double rad = Math.toRadians(where.yaw());
 		Vec3 way = new Vec3(-Math.sin(rad), -0.22, Math.cos(rad));

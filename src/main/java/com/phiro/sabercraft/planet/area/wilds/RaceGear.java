@@ -162,6 +162,17 @@ final class RaceGear {
 		String[] things = {"sign_board", "bench_wood", "bench_wood", "barrel", "crate_stack", "flag_pole"};
 		double[][] where = {{3, 7.4}, {6, 8.2}, {9, 8.2}, {12, 7.8}, {13.6, 8.6}, {0.5, 8.4}};
 
+		// (On level ground: where the shore goes up in steps a low board or a bench would be half in the next one. The board last, it is read.)
+		for (int i = things.length - 1; i >= 0; i--) {
+			double[] at = track.beside(where[i][0], side * (i == 0 ? 6.9 : where[i][1]));
+
+			if (!Places.inside((int) at[0], (int) at[1]) && g.taken(at[0], at[1]) < 2) {
+				// (Cut into the slope, not piled up before it: as high as the ground is towards the track.)
+				double[] fore = track.beside(where[i][0], side * (where[i][1] - 2.2));
+				Make.pad(g, at[0], at[1], i == 0 ? 1.9 : i < 3 ? 1.4 : 0.9, 1.0, (int) Math.floor(Math.min(g.feet(at[0], at[1]), g.feet(fore[0], fore[1])) + 0.6));
+			}
+		}
+
 		for (int i = 0; i < things.length; i++) {
 			double[] at = track.beside(where[i][0], side * where[i][1]);
 
