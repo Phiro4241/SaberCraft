@@ -1,0 +1,163 @@
+package com.phiro.sabercraft.planet.area.town;
+
+import com.phiro.sabercraft.planet.Building;
+import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Canvas.Paint;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraBlocks.Family;
+import java.util.Map;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/**
+ * Phase 34: small helpers for the town's builders: furniture against walls, laid tables, beds and seats with their
+ * marks, cuts into the hill, things taken away in an overlay.
+ */
+final class TownKit {
+	/** The lower town's usual height for the feet. */
+	static final int G = 86;
+	static final BlockState AIR = Blocks.AIR.defaultBlockState();
+	static final BlockState BEAM = Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState();
+	static final BlockState TAR_BEAM = Blocks.STRIPPED_WARPED_STEM.defaultBlockState();
+	/** An empty cell no prop hangs on: where a base prop is taken away in an overlay. */
+	private static final BlockState NOTHING = Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0);
+	/** How far the backs of things that stand against a wall lie behind their middle. */
+	private static final Map<String, Double> BACKS = Map.ofEntries(Map.entry("wardrobe", 0.28), Map.entry("chest_drawers", 0.25), Map.entry("cupboard", 0.25),
+			Map.entry("bookcase", 0.18), Map.entry("settle", 0.33), Map.entry("stove_iron", 0.4), Map.entry("stove_iron_off", 0.4), Map.entry("stove_tiled", 0.48),
+			Map.entry("stove_small", 0.36), Map.entry("clock_stand", 0.2), Map.entry("harmonium", 0.35), Map.entry("altar", 0.35), Map.entry("bed_box", 0.7), Map.entry("chest", 0.4),
+			Map.entry("desk_papers", 0.38), Map.entry("workbench", 0.46), Map.entry("droid_bench", 0.42), Map.entry("net_table", 0.38), Map.entry("bench_wood", 0.26),
+			Map.entry("machine_tall", 0.45), Map.entry("gas_bottles", 0.22), Map.entry("planter", 0.26), Map.entry("table_side", 0.24), Map.entry("smoke_rack", 0.4),
+			Map.entry("scale_floor", 0.5), Map.entry("crate_metal", 0.42), Map.entry("bench_iron", 0.42), Map.entry("console", 0.45), Map.entry("chair_arm", 0.46));
+
+	private TownKit() {
+	}
+
+	static float yaw(Direction out) {
+		return Building.yaw(out);
+	}
+
+	/** Something that hangs on a wall: the free cell before the wall, the way it looks. */
+	static void wall(Canvas c, String id, int x, double y, int z, Direction out, int variant) {
+		if (id.startsWith("lamp_") || id.equals("porthole_lit")) {
+			Building.lamp(c, id, x + 0.5, y, z + 0.5, yaw(out), variant);
+		} else {
+			c.prop(id, x + 0.5, y, z + 0.5, yaw(out), variant);
+		}
+	}
+
+	/** Something that stands with its back to a wall: the free cell before the wall, moved {@code along} the wall (to {@code out.getClockWise()}). */
+	static void against(Canvas c, String id, int x, double y, int z, Direction out, double along, int variant) {
+		double back = BACKS.getOrDefault(id, 0.5);
+		double in = 0.5 - back - 0.02;
+		Direction side = out.getClockWise();
+		double px = x + 0.5 - out.getStepX() * in + side.getStepX() * along;
+		double pz = z + 0.5 - out.getStepZ() * in + side.getStepZ() * along;
+
+		if (id.equals("stove_iron") || id.equals("stove_small") || id.equals("stove_tiled") || id.equals("droid_bench") || id.equals("altar")) {
+			Building.lamp(c, id, px, y, pz, yaw(out), variant);
+		} else {
+			c.prop(id, px, y, pz, yaw(out), variant);
+		}
+	}
+
+	static void against(Canvas c, String id, int x, double y, int z, Direction out, int variant) {
+		against(c, id, x, y, z, out, 0.0, variant);
+	}
+
+	/** A bed with its head to a side ({@code x, z}: the head's cell), and a mark on it to sleep ({@code town.} is put before it; null: none). */
+	static void bed(Canvas c, String id, int x, double y, int z, Direction head, int variant, String mark) {
+		Direction foot = head.getOpposite();
+		double px = x + 0.5 + foot.getStepX() * 0.52;
+		double pz = z + 0.5 + foot.getStepZ() * 0.52;
+		c.prop(id, px, y, pz, yaw(foot), variant);
+
+		if (mark != null) {
+			double high = switch (id) {
+				case "bed_child", "bed_bunk" -> 0.42;
+				case "med_bed" -> 0.72;
+				default -> 0.55;
+			};
+			c.mark("town." + mark, px, y + high, pz, yaw(foot));
+		}
+	}
+
+	/** A chair, stool or bench at a point, looking to {@code yaw}, and a mark on it to sit ({@code town.} is put before it; null: none). */
+	static void seat(Canvas c, String id, double x, double y, double z, float yaw, int variant, String mark) {
+		c.prop(id, x, y, z, yaw, variant);
+
+		if (mark != null) {
+			double a = Math.toRadians(yaw);
+			double ahead = id.equals("settle") || id.equals("bench_iron") ? 0.08 : 0.0;
+			c.mark("town." + mark, x - Math.sin(a) * ahead, y, z + Math.cos(a) * ahead, yaw);
+		}
+	}
+
+	/** Cuts a passage's room out of a hill: everything above {@code feet} in a box, up to the sky. */
+	static void open(Canvas c, int x0, int feet, int z0, int x1, int z1) {
+		c.clear(x0, feet, z0, x1, feet + 22, z1);
+	}
+
+	/** Ground at one height with a paving; filled up below, cleared above. */
+	static void ground(Canvas c, int x, int feet, int z, BlockState top) {
+		int high = Math.max(feet + 4, c.top(x, z, feet + 24));
+
+		for (int y = feet; y <= high; y++) {
+			c.air(x, y, z);
+		}
+
+		c.set(x, feet - 1, z, top);
+		c.down(x, feet - 2, z, (a, b, d) -> OsmaraBlocks.SHELFSTONE.state());
+	}
+
+	/** Is a point in a polygon {x, z, x, z, ...}? */
+	static boolean in(double[] p, double x, double z) {
+		boolean in = false;
+
+		for (int i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+			if (p[i + 1] > z != p[j + 1] > z && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) {
+				in = !in;
+			}
+		}
+
+		return in;
+	}
+
+	/** In an overlay: takes away the props, their collision and their light in a box (nothing hangs there any more). */
+	static void gone(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1) {
+		for (int x = x0; x <= x1; x++) {
+			for (int y = y0; y <= y1; y++) {
+				for (int z = z0; z <= z1; z++) {
+					BlockState state = c.get(x, y, z);
+
+					if (OsmaraBlocks.anchor(state)) {
+						c.set(x, y, z, NOTHING);
+					} else if (state.is(Blocks.LIGHT) || state.is(Blocks.BARRIER)) {
+						c.set(x, y, z, AIR);
+					}
+				}
+			}
+		}
+	}
+
+	/** Burnt wood and soot. */
+	static Paint burnt(int seed) {
+		return Canvas.mix(seed, Blocks.CRIMSON_HYPHAE, Blocks.COAL_BLOCK, Blocks.BLACKSTONE, Blocks.CRACKED_NETHER_BRICKS);
+	}
+
+	/** Shelves of a family as a flat board against a wall (a trapdoor lying in the upper half). */
+	static BlockState board(Family wood, Direction out) {
+		return Building.shutter(wood, out, false, true);
+	}
+
+	/** Steps one can always walk: a stair block at (x, y, z) whose high side lies to {@code high}. */
+	static void step(Canvas c, Family stone, int x, int y, int z, Direction high) {
+		c.set(x, y, z, stone.stairs(high));
+	}
+
+	/** A mark of the town. */
+	static void mark(Canvas c, String name, double x, double y, double z, float yaw) {
+		c.mark("town." + name, x, y, z, yaw);
+	}
+}

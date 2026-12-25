@@ -20,6 +20,7 @@ public final class Props {
 		HighlandsProps.declare();
 		UpperTownProps.declare();
 		KeelhavenProps.declare();
+		TownProps.declare();
 		OldQuayProps.declare();
 		LighthouseProps.declare();
 		MistwharfProps.declare();
