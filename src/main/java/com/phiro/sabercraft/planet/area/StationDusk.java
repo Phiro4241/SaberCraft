@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.dusk.DuskPlan;
 
 /** Phase 34: The station on the ridge. */
 public final class StationDusk implements Area {
@@ -32,5 +33,6 @@ public final class StationDusk implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		DuskPlan.build(c);
 	}
 }
