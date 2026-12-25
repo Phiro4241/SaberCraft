@@ -103,6 +103,8 @@ public abstract class Boss extends Foe {
 	protected float soft = 1.0F;
 	/** Its music in this phase (empty: whatever the stage has). */
 	protected String piece = "";
+	/** So many strokes count in one opening. */
+	protected int counts = HITS_PER_OPENING;
 
 	private final Map<Integer, String> films = new HashMap<>();
 	private final Map<Integer, Consumer<VoyageSession>> turns = new HashMap<>();
@@ -359,6 +361,70 @@ public abstract class Boss extends Foe {
 		return this.awake() ? this.piece : "";
 	}
 
+	// --- For beasts and machines (a fencer has no need of these) -----------------------------------------------
+
+	/** Every tick of the fight, before anything else. */
+	protected void lives(VoyageSession s) {
+	}
+
+	/** Whether it comes nearer while it winds up. */
+	protected boolean closes(Move move) {
+		return true;
+	}
+
+	/** Whether it can get to the player from where it is ({@code usual}: as one who walks). */
+	protected boolean reaches(VoyageSession s, double distance, boolean usual) {
+		return usual;
+	}
+
+	/** Between two moves; returns whether it has seen to itself where it goes. */
+	protected boolean roams(VoyageSession s, double distance) {
+		return false;
+	}
+
+	/** What counts of a stroke when it does not stand open (0: none, it glances off). */
+	protected float share(VoyageSession s, Hit hit, float from, boolean behind) {
+		return switch (this.state) {
+			case WINDUP, ACTIVE -> behind ? 0.6F : hit.heavy() ? 0.25F : 0.0F;
+			default -> behind ? 0.7F : 0.0F;
+		};
+	}
+
+	/** A moment of its breaking off between two phases ({@code age} from 1); returns whether the next one may begin. */
+	protected boolean between(VoyageSession s, int age) {
+		if (age == 14) {
+			double off = this.actor.distance(s.pos());
+
+			if (off < 7.0) {
+				Blow.shove(s, this.actor.pos(), 1.0 - off * 0.08, 0.32);
+			}
+
+			Fx.draw(s, "ring", this.actor.pos().add(0.0, 0.1, 0.0), this.actor.pos(), 6.0, 12, 0xF0DCC0);
+			s.sound("saber.push", this.actor.eye(), 1.2F, 0.7F);
+			s.shake(0.9, 14);
+			this.actor.act("cast");
+		} else if (age == 24 && this.middle != null && this.actor.distance(this.middle) > 4.0) {
+			this.fly(this.middle, 16, 2.4);
+		}
+
+		return age >= 46;
+	}
+
+	/** How it is when it is beaten. */
+	protected void yields(VoyageSession s) {
+		this.actor.act("beaten");
+		this.actor.pose = Actor.Pose.KNEEL;
+	}
+
+	/** The middle of the arena (else where it began). */
+	protected Vec3 middle() {
+		return this.middle != null ? this.middle : this.home;
+	}
+
+	protected double wide() {
+		return this.radius > 0.0 ? this.radius : 14.0;
+	}
+
 	// --- Every tick ----------------------------------------------------------------------------------------------
 
 	@Override
@@ -394,6 +460,7 @@ public abstract class Boss extends Foe {
 		this.headLate = this.headBefore;
 		this.headBefore = a.headYaw;
 		this.hold(s);
+		this.lives(s);
 
 		if (this.due && this.state != State.TURN) {
 			this.breaksOff(s);
@@ -542,7 +609,7 @@ public abstract class Boss extends Foe {
 
 		if ((this.clock & 3) == 0) {
 			this.sees = Senses.sees(s, a.eye());
-			boolean canGo = level && (distance < 3.5 || this.body.ground && s.ways(a.place).straight(a.pos(), me)) && this.sees;
+			boolean canGo = this.reaches(s, distance, level && (distance < 3.5 || this.body.ground && s.ways(a.place).straight(a.pos(), me)) && this.sees);
 			this.cannot = canGo ? Math.max(0, this.cannot - 12) : this.cannot + 4;
 		}
 
@@ -575,7 +642,11 @@ public abstract class Boss extends Foe {
 
 		if (this.pause > 0) {
 			this.pause--;
-			this.paces(s, distance);
+
+			if (!this.roams(s, distance)) {
+				this.paces(s, distance);
+			}
+
 			return;
 		}
 
@@ -585,7 +656,7 @@ public abstract class Boss extends Foe {
 			this.chain.clear();
 			this.wind(s, chosen, 1.0);
 			this.chain.addAll(this.follows(s, chosen));
-		} else {
+		} else if (!this.roams(s, distance)) {
 			this.go(s, me, this.kind.run() * this.tempo, 1.3);
 		}
 	}
@@ -719,7 +790,7 @@ public abstract class Boss extends Foe {
 			this.face(s.eye(), left > this.blowLength / 2 ? 14.0F : 6.0F);
 			double off = Math.hypot(s.pos().x - a.x, s.pos().z - a.z);
 
-			if (off > move.blow.reach() * 0.72 && off < move.blow.reach() + 3.0 && !move.blow.is(Blow.LOW)) {
+			if (off > move.blow.reach() * 0.72 && off < move.blow.reach() + 3.0 && !move.blow.is(Blow.LOW) && this.closes(move)) {
 				this.step(s, s.pos(), this.kind.run() * 0.62 * this.tempo);
 			}
 		}
@@ -865,14 +936,13 @@ public abstract class Boss extends Foe {
 		boolean behind = Math.abs(Mth.wrapDegrees(from - this.headLate)) > 100.0F && this.clock >= this.awareUntil;
 		float share = switch (this.state) {
 			case OPEN -> {
-				if (++this.hits >= HITS_PER_OPENING) {
+				if (++this.hits >= this.counts) {
 					this.left = Math.min(this.left, this.t + 6);
 				}
 
 				yield 1.0F;
 			}
-			case WINDUP, ACTIVE -> behind ? 0.6F : hit.heavy() ? 0.25F : 0.0F;
-			default -> behind ? 0.7F : 0.0F;
+			default -> this.share(s, hit, from, behind);
 		};
 
 		if (behind && this.state != State.OPEN) {
@@ -934,7 +1004,7 @@ public abstract class Boss extends Foe {
 		}
 	}
 
-	private void guardBreaks(VoyageSession s) {
+	protected void guardBreaks(VoyageSession s) {
 		this.poise = 1.0F;
 		this.open(s, 26);
 		this.actor.react(3, Body.yaw(s.pos().x - this.actor.x, s.pos().z - this.actor.z), s.time());
@@ -1001,8 +1071,7 @@ public abstract class Boss extends Foe {
 			this.state = State.BEATEN;
 			this.actor.safe = true;
 			this.actor.health = Math.min(this.actor.health, 0.5F);
-			this.actor.act("beaten");
-			this.actor.pose = Actor.Pose.KNEEL;
+			this.yields(s);
 			this.actor.react(3, Body.yaw(s.pos().x - this.actor.x, s.pos().z - this.actor.z), s.time());
 			s.set("tmp.beaten." + this.actor.key);
 			SaberAbilities.strictGuard(s.player(), null);
@@ -1046,20 +1115,7 @@ public abstract class Boss extends Foe {
 			return;
 		}
 
-		if (this.t == 14) {
-			double off = this.actor.distance(s.pos());
-
-			if (off < 7.0) {
-				Blow.shove(s, this.actor.pos(), 1.0 - off * 0.08, 0.32);
-			}
-
-			Fx.draw(s, "ring", this.actor.pos().add(0.0, 0.1, 0.0), this.actor.pos(), 6.0, 12, 0xF0DCC0);
-			s.sound("saber.push", this.actor.eye(), 1.2F, 0.7F);
-			s.shake(0.9, 14);
-			this.actor.act("cast");
-		} else if (this.t == 24 && this.middle != null && this.actor.distance(this.middle) > 4.0) {
-			this.fly(this.middle, 16, 2.4);
-		} else if (this.t >= 46) {
+		if (this.between(s, this.t)) {
 			this.due = false;
 			this.phase++;
 			this.next(s, this.phase);

@@ -53,7 +53,7 @@ public final class Craft {
 		return switch (kind(look)) {
 			case "falcon", "freighter", "shuttle", "xwing", "tie", "windwheel", "singer" -> 4.0F;
 			case "skiff", "fogboat" -> 2.0F;
-			case "speeder", "lift", "gulls", "strider", "ray", "calf", "crabmother", "oldtooth", "warden" -> 1.6F;
+			case "speeder", "lift", "gulls", "strider", "ray", "calf", "crabmother", "oldtooth", "warden", "anchor" -> 1.6F;
 			default -> 1.0F;
 		};
 	}

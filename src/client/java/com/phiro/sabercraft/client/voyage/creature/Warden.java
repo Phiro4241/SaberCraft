@@ -14,8 +14,8 @@ import com.phiro.sabercraft.client.voyage.ActorView;
  *
  * <p>State bits: 1 fallen to the floor; 2 and 4 its mood (0 calm, 1 watchful, 2 angry, 3 failing);
  * 8 the eye lies open (its shutters are gone); 16 and 32 how badly it is damaged (0..3); 64 the
- * cage is shut round the eye; 128 its field pulls; 1 &lt;&lt; (8 + n) arm n (0..5) is torn off; bits 16
- * to 23 the height of the rail over its place in quarters of a block.
+ * cage is shut round the eye; 128 its field pulls; 1 &lt;&lt; (8 + n) arm n (0..5) is torn off. What
+ * it holds on to: {@code rail:<y>}, the height of its rail in the place it is in; nothing: no rail.
  *
  * <p>Acts: scan, sleep, wake, windup/strike of low, high (beams from two arms, at the height of the
  * ankle and of the breast), pull, throw, slam, stab, spin, fall, shake; stagger, open, dead.
@@ -28,7 +28,6 @@ final class Warden extends Beast {
 	static final int CAGED = 64;
 	static final int PULLS = 128;
 	static final int ARM = 8;
-	static final int RAIL = 16;
 
 	private static final int HUB = 0;
 	private static final int RING = 1;
@@ -85,6 +84,9 @@ final class Warden extends Beast {
 	private float spin;
 	private float sag;
 	private float rail;
+	private float ground = -9.0F;
+	private String held = "";
+	private double railY = Double.NaN;
 	private float lookX;
 	private float lookY;
 	private float swingX;
@@ -178,11 +180,11 @@ final class Warden extends Beast {
 				// A beam: a hot core, a wide shine; long, thin, along z.
 				for (int plane = 0; plane < 2; plane++) {
 					int p = plane;
-					s.tile(CreaturesTiles.GLOW_LINE).glow(BEAMS, 0xFF5A3C, 0.8F).both(true).wave(0.0F, 0.9F);
+					s.tile(CreaturesTiles.GLOW_LINE).glow(BEAMS, 0xFF5A3C, 0.9F).both(true).wave(0.9F, 0.0F);
 					int bone = BEAM + i;
-					s.surface(1, 10, 1.0F, 1.0F, (u, v, out) -> beam(p, u, v, 0.17F, bone, out));
+					s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.24F, bone, out));
 					s.glow(BEAMS, 0xFFE8D0, 1.0F).both(true);
-					s.surface(1, 10, 1.0F, 1.0F, (u, v, out) -> beam(p, u, v, 0.06F, bone, out));
+					s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.09F, bone, out));
 				}
 			}
 
@@ -386,8 +388,8 @@ final class Warden extends Beast {
 		this.speedZ += (-this.swingZ * 26.0F - this.speedZ * 2.2F - this.ahead * 0.9F + this.hitZ * this.hit * 26.0F) * dt;
 		this.swingX = Mth.clamp(this.swingX + this.speedX * dt, -0.4F, 0.4F);
 		this.swingZ = Mth.clamp(this.swingZ + this.speedZ * dt, -0.4F, 0.4F);
-		float up = (state >> RAIL & 255) / 4.0F;
-		this.rail = this.begun && Math.abs(up - this.rail) < 3.0F ? ease(this.rail, up, dt * 8.0F) : up;
+		float up = this.over(a);
+		this.rail = up;
 
 		Feet feet = this.feet;
 		feet.stride = 1.9F;
@@ -423,6 +425,11 @@ final class Warden extends Beast {
 		for (int i = 0; i < 3; i++) {
 			b.child(RING, FLAP + i, 0.0F, 0.0F, i == 0 ? 0.0F : 0.02F * sin(t * 17.0F + i * 2.0F) * this.flaps);
 			b.pitch(FLAP + i, i == 0 ? 0.0F : sin(t * 11.0F + i) * 2.5F * this.flaps);
+		}
+
+		if (hang > 0.5F && !Float.isNaN(this.rail)) {
+			double under = this.floor(this.x, this.z, 1.0, 5.0);
+			this.ground = Double.isNaN(under) ? -9.0F : (float) (under - this.y) / this.scale;
 		}
 
 		this.eye(a, mood, w);
@@ -463,7 +470,7 @@ final class Warden extends Beast {
 		look.deep[TIPS] = 0.35F;
 		look.rate[TIPS] = 3.0F;
 		look.bright[BEAMS] = Math.max(this.beam, this.lines * 0.22F) * on;
-		look.deep[BEAMS] = 0.18F;
+		look.deep[BEAMS] = 0.22F;
 		look.rate[BEAMS] = 5.0F;
 		look.bright[FIELD] = this.pull * on;
 		look.deep[FIELD] = 0.6F;
@@ -471,6 +478,21 @@ final class Warden extends Beast {
 		look.bright[WOUNDS] = (0.55F + 0.45F * this.failing) * (1.0F - this.down * 0.8F);
 		look.deep[WOUNDS] = 0.6F;
 		look.rate[WOUNDS] = 0.9F;
+	}
+
+	/** How far over it its rail runs (0: there is none). */
+	private float over(ActorView a) {
+		if (!a.held().equals(this.held)) {
+			this.held = a.held();
+
+			try {
+				this.railY = this.held.startsWith("rail:") ? Double.parseDouble(this.held.substring(5)) : Double.NaN;
+			} catch (NumberFormatException e) {
+				this.railY = Double.NaN;
+			}
+		}
+
+		return Double.isNaN(this.railY) ? 0.0F : (float) Math.max(0.5, this.railY - a.y);
 	}
 
 	private void eye(ActorView a, int mood, float w) {
@@ -648,6 +670,14 @@ final class Warden extends Beast {
 				gy = Mth.lerp(this.down, gy, 0.08F);
 				gz = Mth.lerp(this.down, gz, cz * (2.5F + this.own(i + 9) * 0.6F));
 				bend = 1.0F - this.down * 0.5F;
+			}
+
+			if (hang > 0.5F && gy < this.ground + 0.14F) {
+				// (Hanging low: the arms splay on the floor instead of going through it.)
+				float deep = Math.min(1.6F, this.ground + 0.14F - gy);
+				gy = this.ground + 0.14F;
+				gx *= 1.0F + deep * 0.55F;
+				gz *= 1.0F + deep * 0.55F;
 			}
 
 			int k = i * 3;

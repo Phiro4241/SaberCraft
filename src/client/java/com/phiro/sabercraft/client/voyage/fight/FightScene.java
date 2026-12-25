@@ -105,6 +105,15 @@ final class FightScene {
 					Vec3 at = from.lerp(to, t);
 					disc(b, at, 0.5F, drawn.colour, drawn.age + partial);
 				}
+				case "salt" -> {
+					// A lump thrown in a high bow, crumbs behind it.
+					for (int i = 0; i < 4; i++) {
+						float at = Math.max(0.0F, t - i * 0.03F);
+						Vec3 p = from.lerp(to, at).add(0.0, from.distanceTo(to) * 0.9 * at * (1.0F - at), 0.0);
+						glow(b, (i == 0 ? 0xF0000000 : 0x60000000) | drawn.colour).sphere(v(p), (float) drawn.size * (1.0F - i * 0.2F), 7, 5);
+						b.white();
+					}
+				}
 				case "gust" -> gust(b, from, to, (float) drawn.size, t, eye, drawn.colour);
 				case "tug" -> {
 					// Runs from there to the hand.

@@ -18,6 +18,7 @@ public final class Beasts {
 		ActorModels.add("singer", 420.0F, 34.0F, (b, a, detail) -> Beast.draw(b, a, detail, Deep::new));
 		ActorModels.add("calf", 200.0F, 4.5F, (b, a, detail) -> Beast.draw(b, a, detail, Deep::new));
 		ActorModels.add("warden", 200.0F, 6.0F, (b, a, detail) -> Beast.draw(b, a, detail, Warden::new));
+		ActorModels.add("anchor", 200.0F, 13.0F, (b, a, detail) -> Beast.draw(b, a, detail, Anchor::new));
 		ActorModels.add("oldtooth", 160.0F, 3.0F, (b, a, detail) -> Beast.draw(b, a, detail, Fogjaw::new));
 	}
 }
