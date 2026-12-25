@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
 
 /** Phase 34: what the fights of one session keep. Gone (and made anew) whenever the player is put back. */
 public final class FightData {
@@ -87,6 +88,9 @@ public final class FightData {
 	String told = "";
 	int healing;
 	int healAt;
+	/** Where the player last stood on dry ground, and for how long (ticks) they have been in deep water. */
+	@Nullable Where dry;
+	int wet;
 
 	public static FightData of(VoyageSession s) {
 		return s.data(FightData.class, FightData::new);

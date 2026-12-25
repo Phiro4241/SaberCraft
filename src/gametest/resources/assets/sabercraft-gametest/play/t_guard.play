@@ -1,5 +1,9 @@
 soft
-# Somebody pushed into the pool before the gate climbs out of it.
+# Nobody stays in the water: the player gets over an edge, is brought back from the deep, and so do others.
+enter m10.way c2.mother.spared,c2.fleet.wait,c2.tamsin,c2.taken.wenna,skills
+at 657.3 21 317.5 -90 5; wait 20; at 687 19 303 -90 0; wait 10; hold w; wait 40; release; where; shot tp_edge
+at 662 21 335 0 0; wait 30; at 704 4 398 180 0; wait 40; shot tp_deep; wait 170; where; shot tp_back
+at 664.5 21 333 -38 5; wait 10; hold w; until at:m10.ring 20; release
 enter m10.guard c2.mother.killed,c2.fleet.wait,c2.tamsin,c2.taken.wenna,skills
 wait 30; tough; at 688.6 21 310.2 160 0; wait 10; look @m10.g0; key b 3; wait 20; where; shot tg_wet; wait 40; where; shot tg_out
 tough off; draw; win 90 tmp.m10.cleared; where

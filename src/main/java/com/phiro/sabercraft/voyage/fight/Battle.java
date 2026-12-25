@@ -49,6 +49,7 @@ public final class Battle {
 		SaberThrow.tick(s);
 		Focus.tick(s);
 		Healing.tick(s);
+		Ashore.tick(s);
 		d.settle(s);
 
 		for (Squad squad : List.copyOf(d.squads.values())) {

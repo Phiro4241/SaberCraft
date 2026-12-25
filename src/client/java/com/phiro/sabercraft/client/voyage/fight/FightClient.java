@@ -118,6 +118,7 @@ public final class FightClient {
 		carry(client);
 		fists(client);
 		leap(client);
+		climb(client);
 	}
 
 	private static void clear() {
@@ -232,6 +233,26 @@ public final class FightClient {
 		CompoundTag tag = new CompoundTag();
 		tag.putInt("value", value);
 		VoyageClient.send("force", what, tag);
+	}
+
+	/** Out of the water over an edge a block above it: it is enough to go on against it. */
+	private static void climb(Minecraft client) {
+		LocalPlayer player = client.player;
+
+		if (!player.isInWater() || !player.horizontalCollision || player.getVehicle() != null || !client.options.keyUp.isDown() || !VoyageInput.free(client)) {
+			return;
+		}
+
+		AABB here = player.getBoundingBox();
+		AABB ahead = here.move(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(0.4));
+
+		for (double up = 0.5; up <= 1.8; up += 0.1) {
+			if (client.level.noCollision(player, ahead.move(0.0, up, 0.0)) && client.level.noCollision(player, here.move(0.0, up, 0.0))) {
+				Vec3 way = player.getDeltaMovement();
+				player.setDeltaMovement(way.x, Math.max(way.y, 0.45), way.z);
+				return;
+			}
+		}
 	}
 
 	/** The jump key once more in the air. */

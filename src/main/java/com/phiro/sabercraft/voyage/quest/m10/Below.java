@@ -55,7 +55,10 @@ public final class Below {
 				})
 				.talk("trooper", "m10.trooper")
 				.tick(s -> {
-					if (!s.has("w.choir.wall.broken") && !s.has("tmp.m10.mother") && !s.talking() && s.near(Where.of("choir.gate").at(), 6.5)) {
+					if (within(s)) {
+						// There is no guard for those who come through the wall.
+						s.go(ID, "ring");
+					} else if (!s.has("w.choir.wall.broken") && !s.has("tmp.m10.mother") && !s.talking() && s.near(Where.of("choir.gate").at(), 6.5)) {
 						s.set("tmp.m10.mother");
 						s.film("m10.mother", x -> {
 							x.radio("kestrel", "m10.mother.4");
@@ -66,8 +69,7 @@ public final class Below {
 							}
 						});
 					}
-				})
-				.until(Below::within);
+				});
 
 		quest.stage("guard")
 				.at(s -> FOOT)
