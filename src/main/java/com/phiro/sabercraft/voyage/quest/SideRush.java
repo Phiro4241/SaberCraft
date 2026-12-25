@@ -192,6 +192,12 @@ public final class SideRush {
 					}));
 				})
 				.leave(s -> {
+					if (!s.has("look.wilds.race.c")) {
+						// (What stands on that board now is read with other words.)
+						s.set("look.wilds.race.c");
+						s.add("looks", 1);
+					}
+
 					s.set("paint.6");
 					s.set("up.speeder.fin");
 					s.toast("item", "toast.up.speeder.fin");

@@ -1,0 +1,298 @@
+# Side quest 5: something counts under the salt. Nobody gives this one away. (Phase 34)
+
+$quest.s5 = Signal von Pegel 9 | Signal from Gauge 9
+$quest.s5.about = Jeden Abend zählt jemand bis achtundvierzig. | Every evening somebody counts to forty-eight.
+
+$goal.s5.voice = Eine Stimme, irgendwo im Südwesten hinter dem Salz. | A voice, somewhere in the south-west, beyond the salt.
+$goal.s5.hatch = Da unten zählt jemand. | Somebody is counting down there.
+$goal.s5.hatch.power = Der Maschinenraum hat noch Öl gerochen | The engine room still smelled of oil
+$goal.s5.nine = Hinter dem Maschinenraum drehen sich Spulen. | Behind the engine room, reels are turning.
+$goal.s5.tape = Das siebte Band klemmt. | The seventh tape is stuck.
+$goal.s5.horns = Draußen braucht sie die Hörner. Der Schalter ist am Sicherungsbrett. | She needs the horns outside. The switch is on the fuse board.
+$goal.s5.steps = Geh hinaus. Folge den Zahlen. | Go outside. Follow the numbers.
+$goal.s5.last = Achtundvierzig. | Forty-eight.
+$goal.s5.last.level = Der Pegel | The gauge
+$goal.s5.last.cup = Die Tasse | The cup
+$goal.s5.last.stones = Die Steine | The stones
+$goal.s5.home = Zurück zur Luke. Sie zählt. | Back to the hatch. She is counting.
+$goal.s5.sea = Ganz unten ist jetzt eine Tür offen. | At the very bottom a door is open now.
+
+$who.nine.voice = Stimme | Voice
+$who.nine = Neun | Nine
+$who.harun = Der Pegelwart | The gauge keeper
+
+$use.s5.radio = Am Regler drehen | Turn the dial
+$use.s5.read = Lesen | Read
+$use.s5.look = Ansehen | Look
+$use.s5.can = Kanister nehmen | Take the canister
+$use.s5.tank = Öl einfüllen | Pour in the oil
+$use.s5.air = Luftklappe öffnen | Open the air flap
+$use.s5.wheel = Schwungrad drehen | Turn the flywheel
+$use.s5.light = Licht ein | Lights on
+$use.s5.light.on = Licht aus | Lights off
+$use.s5.horns = Hörner ein | Horns on
+$use.s5.horns.on = Hörner aus | Horns off
+$use.s5.nine = „Neun“ ein | "Nine" on
+$use.s5.nine.on = „Neun“ aus | "Nine" off
+$use.s5.tape = Das Band lösen | Free the tape
+$use.s5.sit = Dich setzen | Sit down
+$use.s5.listen = Zuhören | Listen
+$use.s5.move = Einen Zug machen | Make a move
+
+$game.s5.signal.title = Rauschen | Static
+$game.s5.signal.goal = Zwischen zwei Sendern, unten bei der Neun. Dreh, bis du sie hast. | Between two stations, down near the nine. Turn until you have it.
+
+$s5.day = Fischpreise. Rauschen. Ein Lied, das keiner mehr kennt. Und unten bei der Neun, ganz kurz, eine Zahl. Vielleicht abends noch mal. | Fish prices. Static. A song nobody knows any more. And down near the nine, very briefly, a number. Try again in the evening, perhaps.
+$s5.hum = Das Salz unter deinen Füßen summt. | The salt under your feet is humming.
+$s5.near = Dein Komlink rauscht. Dann zählt es. | Your comlink crackles. Then it starts to count.
+
+== s5.signal
+nine.voice^: Sechsundvierzig. | Forty-six.
+nine.voice^: Siebenundvierzig. | Forty-seven.
+nine.voice^: Achtundvierzig. | Forty-eight.
+~: Dann nichts. Man hört, dass es ein großer, leerer Raum ist. | Then nothing. You can hear that it is a large, empty room.
+* Hallo? | Hello?
+* (Zuhören.) | (Listen.) -> listen
+nine.voice^: Eins. | One.
+~: Es ist keine Antwort. Sie fängt nur von vorn an. | It isn't an answer. She is only starting again.
+-> where
+@listen
+~: Ganz weit hinten schlägt eine Tür. Oder etwas, das sich so anhört. | A long way back a door bangs. Or something that sounds like one.
+nine.voice^: Eins. | One.
+@where
+~: Du drehst das Gerät ein Stück. Im Südwesten wird sie lauter. <<start s5>> | You turn the set a little. Towards the south-west she grows louder.
+
+# --- Down there, in the dark -----------------------------------------------------------------------------------------------------
+
+$s5.dark.1 = Sie zählt nur, wenn du gehst. | She only counts when you walk.
+$s5.dark.2 = Du bleibst stehen. Sie wartet. | You stop. She waits.
+$s5.dark.3 = Harun? | Harun?
+$s5.look.chess = Eine Partie, weit fortgeschritten. Auf einer Lochkarte neben dem Brett: „Zug 61. Lassen Sie sich Zeit.“ | A game, well advanced. On a punched card beside the board: "Move 61. Take your time."
+$s5.look.bed = Das Bett ist gemacht. Der Staub darauf ist an keiner Stelle dünner. | The bed is made. The dust on it is no thinner anywhere.
+$s5.look.desk = Dienstplan. Pegelwart: H. Vael. Ablösung: „kommt mit dem nächsten Schiff.“ Das Papier ist braun. | Duty roster. Gauge keeper: H. Vael. Relief: "coming on the next ship." The paper has gone brown.
+$s5.look.strokes = Striche, immer sieben und einer quer. Irgendwann hat er aufgehört, sie quer zu machen. | Strokes, seven at a time and one across. At some point he stopped doing the ones across.
+$s5.note.wall = „ANLASSEN. Erst Öl. Dann Luft. Dann am Brett ZWEI von drei, nie alle, sonst fliegt die Sicherung und ich auch. Dann das Rad. Nicht fluchen, sie hört mit.“ | "STARTING UP. Oil first. Then air. Then TWO out of three on the board, never all of them, or the fuse goes and so do I. Then the wheel. No swearing, she's listening."
+$s5.engine.oil = Trocken. Der Tank ist leer. | Dry. The tank is empty.
+$s5.engine.air = Es hustet und bekommt keine Luft. | It coughs and gets no air.
+$s5.engine.none = Es dreht sich, und niemand holt den Strom ab. Am Brett steht zu wenig. | It turns, and nobody collects the power. There isn't enough switched on at the board.
+$s5.engine.all = Alles auf einmal. Ein Knall, und es ist dunkler als vorher. | Everything at once. A bang, and it is darker than before.
+$s5.engine.nine = Es läuft. Aber hinter der Wand bleibt es still. Neun fehlt. | It's running. But behind the wall it stays silent. Nine is missing.
+$s5.can.got = Schwer. Und es schwappt. | Heavy. And it sloshes.
+$s5.tank.full = Es gluckert lange. | It gurgles for a long time.
+$s5.air.open = Von irgendwo ganz oben kommt Wind. | Wind comes down from somewhere far above.
+
+# --- Nine ---------------------------------------------------------------------------------------------------------------------------
+
+$s5.wakes = Guten Abend, Harun. Sie sind spät. | Good evening, Harun. You are late.
+$s5.wakes.dark = Guten Abend, Harun. Sie sind spät. Und Sie haben kein Licht gemacht. | Good evening, Harun. You are late. And you haven't put the light on.
+
+== s5.core
+nine: Sie sind viertausendachtzehn Abende spät. Ich habe das Licht angelassen. Dann war das Öl alle. | You are four thousand and eighteen evenings late. I left the light on. Then the oil ran out.
+* Ich bin nicht Harun. | I'm not Harun.
+* Wer bist du? | Who are you? -> who
+* Guten Abend. | Good evening. -> evening
+nine: Nein. Sie treten mit dem anderen Fuß zuerst auf. | No. You lead with the other foot.
+-> count
+@who
+nine: Pegel neun. Rechenwerk. Er sagt Neun. Es spart ihm Zeit, hat er gesagt. Er hatte sehr viel Zeit. | Gauge nine. Computing unit. He calls me Nine. He said it saves time. He had a great deal of time.
+-> count
+@evening
+~: Ein Band ruckt. Es klingt, als würde sich jemand gerader hinsetzen. | A tape gives a jerk. It sounds like somebody sitting up straighter.
+nine: Guten Abend. Sie treten anders auf als er. Trotzdem: guten Abend. | Good evening. You step differently from him. All the same: good evening.
+@count
+* Warum zählst du? | Why do you count?
+nine: Draußen steht der letzte Pegel. Achtundvierzig Schritte. Abends ist dort Nebel. Er geht hinaus, und ich zähle laut, damit er zurückfindet. | The last gauge stands outside. Forty-eight steps. In the evenings there is fog. He goes out, and I count aloud so that he can find his way back.
+nine: An einem Abend habe ich bis achtundvierzig gezählt, und die Tür ging nicht. | One evening I counted to forty-eight, and the door did not open.
+* Und dann? | And then?
+nine: Ich muss mich verzählt haben. Seitdem übe ich. | I must have miscounted. I have been practising ever since.
+~: Sieben Bänder drehen sich. Das achte steht und zittert. | Seven tapes are turning. The eighth stands still and trembles.
+[!done:m10] nine: Von diesem Abend habe ich eine Aufnahme. Band sieben. Es klemmt. Ich habe keine Hände. | I have a recording of that evening. Tape seven. It is stuck. I have no hands.
+[done:m10] nine: Von diesem Abend habe ich eine Aufnahme. Band sieben. Es klemmt. Ich habe keine Hände. Und seit einigen Tagen rauscht es draußen. Ich kann mir das nicht erklären. | I have a recording of that evening. Tape seven. It is stuck. I have no hands. And for some days now there has been a rushing sound outside. I cannot account for it.
+* Ich sehe es mir an. | I'll have a look at it. <<next>>
+
+== s5.core.again
+nine: Band sieben. Links von Ihnen, wenn Sie so stehen, wie er immer steht. | Tape seven. On your left, if you are standing the way he always stands.
+
+== s5.tape
+~: Ein Knacken. Schritte auf Salz. Ein Stuhl. | A crackle. Steps on salt. A chair.
+harun^: ... siebenundvierzig, achtundvierzig. So. Schreib: null. | ... forty-seven, forty-eight. There. Put down: zero.
+nine^: Null. | Zero.
+harun^: Schöner Abend, Neun. Man sieht nichts, aber es ist schön. | Lovely evening, Nine. Can't see a thing, but it's lovely.
+harun^: Ich bleib noch ein bisschen sitzen. Zähl ruhig weiter. Dann weiß ich, wo die Tür ist. | I'll just sit here for a bit. You go on counting. Then I'll know where the door is.
+~: Sie zählt. Sehr klein, von weit weg. Er pfeift dazu. | She counts. Very small, from far away. He whistles along.
+~: Bei neunzehn hört das Pfeifen auf. Sie zählt weiter. | At nineteen the whistling stops. She goes on counting.
+* (Das Band anhalten.) | (Stop the tape.)
+* (Bis zum Ende hören.) | (Listen to the end.) -> end
+-> after
+@end
+~: Achtundvierzig. Pause. Eins. | Forty-eight. A pause. One.
+@after
+nine: Ich habe die Stelle nicht gefunden, an der ich mich verzählt habe. | I did not find the place where I miscounted.
+* Es gibt keine. | There isn't one.
+* ... | ... -> ask
+nine: Es muss eine geben. | There must be one.
+@ask
+nine: Würden Sie nachsehen? Achtundvierzig Schritte, geradeaus nach dem Mast, dann den Pfählen nach. In jedem steckt ein Ohr. Ich zähle für Sie. | Would you go and look? Forty-eight steps, straight on past the mast, then along the stakes. There is an ear in each of them. I will count for you.
+nine: Ich brauche dafür die Hörner. Dann geht hier unten das Licht aus. Es sind immer nur zwei von drei. Das tut mir leid. | I need the horns for that. The lights down here will go out. It is only ever two out of three. I am sorry.
+<<next>>
+
+$s5.horns.on = Danke. Es ist gleich acht, da ist er immer gegangen. Auf der Leiter bitte festhalten. | Thank you. It is almost eight; that is when he always went. Do hold on to the ladder.
+$s5.horns.wrong = Ohne mich kann ich nicht zählen. | I cannot count without me.
+$s5.out = Sie sind draußen. Ich höre es am Salz. Gehen Sie. | You are outside. I can tell by the salt. Go on.
+$s5.off.left = Weiter links, bitte. | Further to the left, please.
+$s5.off.right = Weiter rechts, bitte. | Further to the right, please.
+$s5.off.back = Das ist die falsche Richtung. Er hat das auch einmal gemacht. Er sagte, er übt. | That is the wrong way. He did that once. He said he was practising.
+$s5.half = Hier ist er immer langsamer geworden. | This is where he always slowed down.
+
+# --- The last gauge -----------------------------------------------------------------------------------------------------------------
+
+$s5.last.level = Der Pfahl hat Striche bis zu deiner Schulter. Unten, am letzten, ist es trocken. Null. | The stake is marked up to your shoulder. At the bottom mark it is dry. Zero.
+$s5.last.level.new = Der Pfahl hat Striche bis zu deiner Schulter. Unten, um den letzten, steht Wasser. Eine Handbreit. | The stake is marked up to your shoulder. Around the bottom mark there is water. A hand's breadth.
+$s5.last.cup = Die Tasse steht auf einem gefalteten Blatt. Eine Gezeitenkarte, von Hand gezeichnet, jahrelang. Auf dem Rand: „Für die Ablösung.“ | The cup stands on a folded sheet. A tide chart, drawn by hand, over years. In the margin: "For my relief."
+$s5.last.stones = Steine, einer auf dem anderen, so lang wie ein Mensch. Hier gibt es weit und breit keine Steine. Jemand hat sie hergetragen. | Stones, one on top of another, as long as a person. There are no stones for miles around here. Somebody carried them.
+
+== s5.last
+nine^: Achtundvierzig. | Forty-eight.
+nine^: Sie sind stehen geblieben. | You have stopped.
+* Er ist hier, Neun. | He's here, Nine.
+* Der Stuhl ist leer. | The chair is empty. -> chair
+* Guten Abend, Neun. | Good evening, Nine. -> harun
+nine^: Wie weit von der Tür? | How far from the door?
+@far
+* Achtundvierzig Schritte. | Forty-eight steps.
+nine^: Dann habe ich mich nicht verzählt. | Then I did not miscount.
+~: Lange nichts. Nur das Salz. | Nothing for a long time. Only the salt.
+nine^: Viertausendachtzehn Abende. Ich hatte es richtig. | Four thousand and eighteen evenings. I had it right.
+* Er hat dich bis zuletzt gehört. | He could hear you right to the end.
+* Er wollte nur sitzen bleiben. | He only wanted to stay sitting here.
+nine^: Er hat gepfiffen. Dann hat er mich also gehört. <<set s5.truth>> | He was whistling. So he did hear me.
+-> level
+@chair
+nine^: Das ist keine Antwort. | That is not an answer.
+~: Sie sagt es ohne Vorwurf. Sie stellt nur etwas fest, wie einen Wasserstand. | She says it without reproach. She is only noting something down, like a water level.
+nine^: Ist er weit von der Tür? | Is he far from the door?
+-> far
+@harun
+nine^: ... | ...
+nine^: Sie treten anders auf. | You step differently.
+~: Man hört ein Band anlaufen, und wieder stehen bleiben. | You can hear a tape start up, and stop again.
+nine^: Guten Abend, Harun. | Good evening, Harun.
+~: Sie weiß es. Sie hat es an deinem ersten Schritt gewusst. <<set s5.kind>> | She knows. She knew it from your first step.
+@level
+nine^: Und der Pegel? | And the gauge?
+* [!done:m10] Null. | Zero.
+* [done:m10] Eine Handbreit. | A hand's breadth. -> water
+nine^: Null. Ich schreibe null. | Zero. I am putting down zero.
+-> choice
+@water
+~: Im Horn wird es still. Alle acht Bänder sind stehen geblieben. | The horn falls silent. All eight tapes have stopped.
+nine^: Bitte wiederholen. | Please repeat.
+* Eine Handbreit. Wasser. | A hand's breadth. Water.
+nine^: Ich habe keine Lochkarte für etwas anderes als null. | I have no punched card for anything other than zero.
+nine^: Ich mache eine. | I shall make one.
+@choice
+[s5.kind] nine^: Kommen Sie morgen wieder? | Will you come again tomorrow?
+[!s5.kind] nine^: Soll ich jetzt aufhören? | Should I stop now?
+* Zähl weiter. Für alle, die hier draußen sind. | Go on counting. For everybody who is out here. <<set s5.counts>>
+* Leg dich schlafen, Neun. Du hast genug geübt. | Go to sleep, Nine. You've practised enough. -> sleep
+* Ich komme wieder. Ich bin die Ablösung. | I'll be back. I'm the relief. -> relief
+nine^: Für alle. | For everybody.
+nine^: Dann muss ich lauter werden. | Then I shall have to speak up.
+-> back
+@sleep
+nine^: Ich weiß nicht, wie das geht. | I don't know how that is done. <<set s5.sleeps>>
+* Man zählt. | You count.
+* Man hört auf zu warten. | You stop waiting.
+nine^: Das kann ich. | I can do that.
+-> back
+@relief
+nine^: Der Dienst beginnt um achtzehn Uhr. Er war nie pünktlich. | Duty begins at eighteen hundred. He was never on time. <<set s5.relief>>
+nine^: Ich trage Sie ein. | I am entering you in the roster.
+@back
+nine^: Kommen Sie erst einmal zurück. Ich zähle. | Come back first. I shall count.
+<<next>>
+
+$s5.home.half = Schneller als er. | Faster than him.
+$s5.home.door = Achtundvierzig. Die Tür. | Forty-eight. The door.
+$s5.home.open = Unten habe ich etwas aufgemacht. Er nannte es: das Letzte. Es ist nicht traurig gemeint. | I have opened something down below. He called it: the last of it. It is not meant to be sad.
+
+# --- The last of it -------------------------------------------------------------------------------------------------------------------
+
+== s5.sea
+nine: Das ist alles, was vom Meer übrig ist. Er hat gesagt, ich soll es zählen. | This is all that is left of the sea. He told me to count it.
+nine: Es sind elf. | There are eleven.
+* Elf was? | Eleven what?
+* (Zusehen.) | (Watch.)
+nine: Gestern waren es zehn. | Yesterday there were ten.
+~: Hinter dem Glas bewegt sich etwas, das kleiner ist als dein Daumen. Es leuchtet. | Something moves behind the glass, smaller than your thumb. It is glowing.
+[done:m10] nine: Wenn draußen eine Handbreit steht: Darf ich die Klappe aufmachen? Nicht heute. Wenn es zwei sind. | If there is a hand's breadth outside: may I open the flap? Not today. When there are two.
+nine: Der gelbe Stein auf der Bank ist von ihm. Er hat ihn hier drin gefunden und gesagt, er singt. Ich höre nichts. Vielleicht hören Sie es. | The yellow stone on the bench is his. He found it in here and said it sings. I hear nothing. Perhaps you will.
+[s5.sleeps] nine: Ich glaube, ich weiß jetzt, wie es geht. Eins. Zwei. | I think I know how it is done now. One. Two.
+[s5.sleeps] ~: Bis neunzehn kommt sie. | She gets as far as nineteen.
+[s5.counts] nine: Ich muss los. Es ist gleich achtzehn Uhr, und jemand könnte draußen sein. | I must be off. It is nearly eighteen hundred, and somebody might be out there.
+[s5.relief] nine: Zug zweiundsechzig ist übrigens Ihrer. Lassen Sie sich Zeit. | Move sixty-two is yours, by the way. Take your time.
+
+# Afterwards.
+$s5.after.counts.1 = Hier Pegel neun. Ich zähle. Wer draußen ist: Die Zahlen werden zur Tür hin größer. | This is gauge nine. I am counting. If you are out there: the numbers get higher towards the door.
+$s5.after.counts.2 = Gestern hat jemand Danke gesagt. Ich habe es zu den Aufnahmen gelegt. | Yesterday somebody said thank you. I have put it with the recordings.
+$s5.after.relief.1 = Achtzehn Uhr. Sie sind pünktlich. Das ist neu. | Eighteen hundred. You are on time. That is new.
+$s5.after.relief.2 = Achtzehn Uhr vorbei. Ich habe für Sie null eingetragen. | Past eighteen hundred. I have entered zero on your behalf.
+$s5.after.relief.new = Achtzehn Uhr. Eine Handbreit. Ich schreibe es gern. | Eighteen hundred. A hand's breadth. I like writing it.
+$s5.after.sleeps = Es ist sehr still. Irgendwo dreht sich eine Spule, ganz langsam, wie jemand, der gut schläft. | It is very quiet. Somewhere a reel is turning, quite slowly, like somebody sleeping well.
+
+$s5.chess.1 = Zug zweiundsechzig: dein Turm. Aus der Wand kommt eine Karte. „Interessant.“ Es klingt nicht so. | Move sixty-two: your rook. A card comes out of the wall. "Interesting." It doesn't sound it.
+$s5.chess.2 = Sie nimmt deinen Turm nicht. Auf der Karte steht: „Ich wollte erst fragen, ob das Absicht war.“ | She doesn't take your rook. The card says: "I wanted to ask first whether that was intentional."
+$s5.chess.3 = Dein Springer. Die Karte braucht eine Weile. „Das hätte er auch gemacht.“ | Your knight. The card takes a while. "He would have done that too."
+$s5.chess.4 = „Ich rechne nicht. Ich freue mich. Es dauert ungefähr gleich lang.“ | "I am not calculating. I am enjoying it. It takes about the same time."
+$s5.chess.5 = „Schach. Entschuldigung.“ | "Check. I'm sorry."
+$s5.chess.6 = „Remis?“ Und kleiner, darunter: „Dann könnten wir noch einmal anfangen.“ | "A draw?" And underneath, smaller: "Then we could start again."
+
+# She counts.
+$s5.n.1 = Eins. | One.
+$s5.n.2 = Zwei. | Two.
+$s5.n.3 = Drei. | Three.
+$s5.n.4 = Vier. | Four.
+$s5.n.5 = Fünf. | Five.
+$s5.n.6 = Sechs. | Six.
+$s5.n.7 = Sieben. | Seven.
+$s5.n.8 = Acht. | Eight.
+$s5.n.9 = Neun. | Nine.
+$s5.n.10 = Zehn. | Ten.
+$s5.n.11 = Elf. | Eleven.
+$s5.n.12 = Zwölf. | Twelve.
+$s5.n.13 = Dreizehn. | Thirteen.
+$s5.n.14 = Vierzehn. | Fourteen.
+$s5.n.15 = Fünfzehn. | Fifteen.
+$s5.n.16 = Sechzehn. | Sixteen.
+$s5.n.17 = Siebzehn. | Seventeen.
+$s5.n.18 = Achtzehn. | Eighteen.
+$s5.n.19 = Neunzehn. | Nineteen.
+$s5.n.20 = Zwanzig. | Twenty.
+$s5.n.21 = Einundzwanzig. | Twenty-one.
+$s5.n.22 = Zweiundzwanzig. | Twenty-two.
+$s5.n.23 = Dreiundzwanzig. | Twenty-three.
+$s5.n.24 = Vierundzwanzig. | Twenty-four.
+$s5.n.25 = Fünfundzwanzig. | Twenty-five.
+$s5.n.26 = Sechsundzwanzig. | Twenty-six.
+$s5.n.27 = Siebenundzwanzig. | Twenty-seven.
+$s5.n.28 = Achtundzwanzig. | Twenty-eight.
+$s5.n.29 = Neunundzwanzig. | Twenty-nine.
+$s5.n.30 = Dreißig. | Thirty.
+$s5.n.31 = Einunddreißig. | Thirty-one.
+$s5.n.32 = Zweiunddreißig. | Thirty-two.
+$s5.n.33 = Dreiunddreißig. | Thirty-three.
+$s5.n.34 = Vierunddreißig. | Thirty-four.
+$s5.n.35 = Fünfunddreißig. | Thirty-five.
+$s5.n.36 = Sechsunddreißig. | Thirty-six.
+$s5.n.37 = Siebenunddreißig. | Thirty-seven.
+$s5.n.38 = Achtunddreißig. | Thirty-eight.
+$s5.n.39 = Neununddreißig. | Thirty-nine.
+$s5.n.40 = Vierzig. | Forty.
+$s5.n.41 = Einundvierzig. | Forty-one.
+$s5.n.42 = Zweiundvierzig. | Forty-two.
+$s5.n.43 = Dreiundvierzig. | Forty-three.
+$s5.n.44 = Vierundvierzig. | Forty-four.
+$s5.n.45 = Fünfundvierzig. | Forty-five.
+$s5.n.46 = Sechsundvierzig. | Forty-six.
+$s5.n.47 = Siebenundvierzig. | Forty-seven.
+$s5.n.48 = Achtundvierzig. | Forty-eight.

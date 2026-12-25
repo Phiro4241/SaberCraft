@@ -156,9 +156,9 @@ $s4.b.wharf = Oben auf Nebelsteg hängen sie überm Geländer. Lächeln! | They'
 == s4.a.first
 ~: Jemand haut dir auf die Schulter. Dann noch jemand. Dann jemand, der dich verwechselt. | Somebody slaps you on the shoulder. Then somebody else. Then somebody who has mistaken you for someone.
 juna: Platz eins! Auf MEINEM Speeder! Na gut, auf deinem. Den ICH gebaut hab! | First place! On MY speeder! All right, on yours. Which I built!
-[!s4.kesh.braked] -> next
-* Kesh hat gebremst. | Kesh braked.
+* [s4.kesh.braked] Kesh hat gebremst. | Kesh braked.
 * Und der Zwilling? | And the twin? -> twin
+[!s4.kesh.braked] -> next
 ~: Sie sieht zu Kesh hinüber. Er putzt seine Brille. | She glances over at Kesh. He is cleaning his goggles.
 juna: Macht er immer. Kurz vorm Ziel geht ihm das Gas aus. Seit ich ihn kenne. <<set s4.brakes>> | He always does. Just before the line he runs out of throttle. Ever since I've known him.
 juna: Ich hab ihm mal den ganzen Motor zerlegt deswegen. Da ist nichts. | I took his whole engine apart over it once. There's nothing wrong with it.
@@ -249,7 +249,7 @@ twin2: Siehst du? Jetzt sind wir schon zu dritt. | See? Now there are three of u
 == s4.b.after
 [s4.place>=3] -> third
 [s4.place<=1] juna: Platz eins! Hast du die auf Nebelsteg gehört? Einer hat seinen Hut runtergeworfen. Er will ihn wiederhaben. | First place! Did you hear them up on Mistwharf? Somebody threw his hat down. He wants it back.
-[s4.place==2] juna: Platz zwei, und alle vier Seiten vom Speeder sind noch dran. An der Riffkante ist das ein Sieg. | Second place, and all four sides of the speeder are still on. At Reef Edge that counts as winning.
+[s4.place=2] juna: Platz zwei, und alle vier Seiten vom Speeder sind noch dran. An der Riffkante ist das ein Sieg. | Second place, and all four sides of the speeder are still on. At Reef Edge that counts as winning.
 [!s4.twin.key] -> falk
 ~: Zwei Onos stehen nebeneinander und zeigen aufeinander. | Two Onos stand side by side, pointing at each other.
 twin: Das war unfair. | That wasn't fair.
@@ -404,19 +404,18 @@ kesh: Am Morgen haben mich alle gefragt, wie er gefahren ist. Keiner hat gefragt
 * Neunundvierzig Sekunden. | Forty-nine seconds.
 kesh: Eine, die stehen bleibt. Eine, die ihm keiner wegnimmt. | One that would stand. One nobody would take away from him.
 kesh: Und dann kommt sie an. Zwölf Jahre alt, auf einem Ding aus drei Dingen. Und fährt dagegen. Jede Nacht. | And then she turns up. Twelve years old, on a thing made out of three things. And races against it. Every night.
-kesh: Montags denk ich immer: Heute sag ich's ihr. Dann füll ich die Laterne. | On Mondays I always think: today I'll tell her. Then I fill the lantern.
-<<set s4.truth>>
+kesh: Montags denk ich immer: Heute sag ich's ihr. Dann füll ich die Laterne. <<set s4.truth>> | On Mondays I always think: today I'll tell her. Then I fill the lantern.
 * Sie steht da oben. Sag es ihr. | She's standing up there. Tell her. -> you
 * Ich sag es ihr. | I'll tell her. -> me
 * Sie muss es nicht wissen. | She doesn't have to know. -> none
 @you
 kesh: Jetzt? | Now?
 * Heute ist Montag. | It's Monday.
-~: Er stellt die Kanne ab. Er nimmt sie wieder. Er stellt sie ab. <<set s4.by.kesh; do s4.walks>> | He puts the can down. He picks it up again. He puts it down.
+~: Er stellt die Kanne ab. Er nimmt sie wieder. Er stellt sie ab. <<set s4.by.kesh>> | He puts the can down. He picks it up again. He puts it down.
 -> END
 @me
 kesh: Sag ihr das mit der Kapuze. | Tell her the bit about the hood.
-~: Mehr sagt er nicht. Er setzt sich zu den Booten, als wäre er eins. <<set s4.by.me; do s4.me>> | He says no more. He sits down with the boats as if he were one of them.
+~: Mehr sagt er nicht. Er setzt sich zu den Booten, als wäre er eins. <<set s4.by.me>> | He says no more. He sits down with the boats as if he were one of them.
 -> END
 @none
 kesh: Das denk ich auch. Jeden Montag. | That's what I think, too. Every Monday.

@@ -45,6 +45,9 @@ final class Voices {
 		VoyageHud.voice("dax", 0xF0D890, 0.88F);
 		VoyageHud.voice("tamsin", 0xA8D08A, 1.08F);
 		VoyageHud.voice("hale", 0xB4BCCC, 0.9F);
+		// Someone under the salt.
+		VoyageHud.voice("nine", 0xA8D8C0, 1.08F);
+		VoyageHud.voice("harun", 0xC8BCA0, 0.76F);
 		// Soldiers and droids.
 		VoyageHud.voice("storm", 0xD8DCE0, 0.9F);
 		VoyageHud.voice("shock", 0xF08078, 0.88F);

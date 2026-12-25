@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.quest.s4;
 import java.util.List;
 
 import com.phiro.sabercraft.voyage.Feature;
+import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -30,6 +31,14 @@ public final class Rerun implements Feature {
 		for (String id : COURSES) {
 			String key = "s4.again." + id;
 			Where board = Where.of("wilds.race." + id);
+
+			if (id.equals("c")) {
+				if (!may || !s.near(board.at(), 9.0)) {
+					s.unspot("s4.read.c");
+				} else if (s.spot("s4.read.c") == null) {
+					s.asQuest("", () -> s.spot("s4.read.c", board.at().add(0.0, 1.0, 0.0)).text("s4.board").radius(0.8F).reach(3.4F).then(x -> Finds.say(x, "s4.board.c.new")));
+				}
+			}
 
 			if (!may || !s.near(board.at(), 24.0)) {
 				s.unspot(key);
