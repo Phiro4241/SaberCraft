@@ -141,6 +141,7 @@ public final class SideBounties {
 				})
 				.tick(s -> {
 					Actor scout = s.actor("s6.scout");
+					Boots.halt(s);
 
 					if (s.has("s6.scouts.gone")) {
 						if (!s.talking() && s.every("s6.over", 400)) {

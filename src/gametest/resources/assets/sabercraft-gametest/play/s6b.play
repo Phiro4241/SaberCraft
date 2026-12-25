@@ -1,6 +1,6 @@
 # Side quest 6, English: one taken in after all, a beast let go, a helmet for a house, something smashed; logged out at bad moments; the fight lost once.
 enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,skill.pull,skill.leap,skill.lamplight,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.lamplight
-done m1 m2 m3 m4 m5
+done m1 m2 m3
 loose on; quick window; lang en; wait 40; hour 11
 run start s6
 at 300.2 86 262.4 180 5; heard 10; shot s6b_board; through 1 1; wait 10; expect at:s6.crash
@@ -12,12 +12,12 @@ run unset s6.a.caught; unset s6.scouts.gone; set s6.a.dock
 wait 5
 # the other two endings with the trackers
 enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
-done m1 m2 m3 m4 m5
+done m1 m2 m3
 lang en; hour 11; wait 20
 run start s6
 stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; next; shot s6b_scouts; through 3; reach s6.board 30
 enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
-done m1 m2 m3 m4 m5
+done m1 m2 m3
 lang en; hour 11; wait 20; bacta 3
 run start s6
 stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; through 4; draw; wait 20; shot s6b_scouts_fight; bot 60 at:s6.board; reach s6.board 20

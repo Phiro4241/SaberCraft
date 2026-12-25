@@ -1,8 +1,8 @@
 # Side quest 6, German: the four sheets in the order of the table, wrong turns at the board, somebody let go, a beast beaten, a bucket kept, a lamp that says nothing; the fifth sheet.
 enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,skill.pull,skill.leap,skill.lamplight,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.lamplight,said.r.hesk.first
-done m1 m2 m3 m4
-loose on; quick window; lang de; wait 40; hour 14
-at 300.2 86 262.4 180 5; wait 60; expect !at:s6.board; shot s6_hesk; talk hesk; shot s6_offer; through 2; wait 20; heard 10; shot s6_board
+done m1 m2 m3
+loose on; quick window; lang de; wait 40; hour 12
+at 300.2 86 262.4 180 5; wait 200; expect !at:s6.board; shot s6_hesk; by hesk; talk hesk; shot s6_offer; through 2; wait 20; heard 10; shot s6_board
 # the third sheet, another one after all, then the first
 through 4 3 1 2; wait 20; expect at:s6.crash
 wait 60; talk hesk; heard 5; shot s6_other; through 1; wait 40; expect at:s6.board
@@ -23,7 +23,7 @@ at 441 63 32 100 0; wait 30; expect at:s6.pilot
 at 435.4 66 26.6 90 5; wait 40; shot s6_vesko
 cam @vesko 1.4 0.5 2.6; shot s6_vesko_face; cam off
 by vesko 2.8 0.6; talk vesko; shot s6_vesko_talk; through 1 1 2 1 1; wait 10; expect at:s6.search,s6.a.free
-wait 60; shot s6_scouts1; wait 80; shot s6_scouts2
+at 433.0 66 26.6 -65 10; wait 50; shot s6_scouts1; wait 60; shot s6_scouts2
 at 433.6 66 27 -70 5; heard 20; shot s6_scouts_talk; through 1 1
 wait 60; shot s6_scouts_go; reach s6.board 30; wait 10; expect s6.a.done
 quit; wait 30; again; wait 60; expect at:s6.board

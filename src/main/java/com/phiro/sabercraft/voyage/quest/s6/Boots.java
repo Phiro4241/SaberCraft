@@ -139,6 +139,22 @@ public final class Boots {
 		s.walk(two, Where.map(436.2, 66.0, 28.8, 100.0F), 1.5, null);
 	}
 
+	/** They stop a few steps before whoever stands in their way, not under their nose. */
+	public static void halt(VoyageSession s) {
+		if (s.has("s6.scouts.gone")) {
+			return;
+		}
+
+		for (String key : List.of("s6.scout", "s6.scout2")) {
+			Actor actor = s.actor(key);
+
+			if (actor != null && actor.walking() && s.near(actor.pos(), key.equals("s6.scout") ? 2.7 : 3.8)) {
+				actor.stop();
+				actor.lookAt(s.eye(), 180.0F, true);
+			}
+		}
+	}
+
 	public static void leave(VoyageSession s) {
 		for (String key : List.of("s6.scout", "s6.scout2")) {
 			Actor actor = s.actor(key);
