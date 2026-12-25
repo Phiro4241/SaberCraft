@@ -64,6 +64,17 @@ final class Droid {
 					body(player, false);
 				}
 			}
+
+			if (server.getTickCount() % 100 == 0) {
+				// The day's load: one a day.
+				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+					VoyageSession session = Voyage.session(player);
+
+					if (session != null && session.has("tmp.s3.load") && session.count("s3.load.day") != session.progress().day + 1) {
+						session.unset("tmp.s3.load");
+					}
+				}
+			}
 		});
 	}
 
@@ -147,6 +158,12 @@ final class Droid {
 	static void line(VoyageSession s, int n) {
 		int now = s.count("tmp.s3.line");
 		s.count("tmp.s3.line", now == n ? n + 1000 : n);
+	}
+
+	/** What he says aloud stands there too. */
+	static void says(VoyageSession s, int n) {
+		line(s, n);
+		s.sound("voyage.voice_low_" + (1 + s.random.nextInt(4)), null, 0.6F, 0.62F);
 	}
 
 	/** The same with a number in it. */

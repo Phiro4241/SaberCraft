@@ -153,30 +153,39 @@ public final class DroidEye implements HudElement {
 			}
 		}
 
-		int y = height - 58;
+		// (Up on the left: low in the picture stand what others say and what one may do.)
+		int most = Math.min(230, width / 2 - 40);
+		int y = 38;
 
-		for (int i = LINES.size() - 1; i >= 0; i--) {
+		for (int i = 0; i < LINES.size(); i++) {
 			Written written = LINES.get(i);
 			int age = now - written.since;
 			boolean newest = i == LINES.size() - 1;
 			String all = written.text.getString().toUpperCase(Locale.ROOT);
 			String seen = newest ? all.substring(0, Math.min(all.length(), age + 1)) : all;
-			List<FormattedCharSequence> rows = font.split(Component.literal(seen), Math.min(330, width - 80));
-			int alpha = newest ? 0xF0 : (int) (Mth.clamp(1.0F - (now - LINES.get(i + 1).since) / 90.0F, 0.0F, 1.0F) * 0x78);
+			List<FormattedCharSequence> rows = font.split(Component.literal(seen), most);
+			int alpha = newest ? 0xF4 : (int) (Mth.clamp(1.0F - (now - LINES.get(i + 1).since) / 100.0F, 0.0F, 1.0F) * 0x80);
 
 			if (alpha < 8) {
 				continue;
 			}
 
-			y -= rows.size() * 10;
+			int high = rows.size() * 11;
+			graphics.fill(26, y - 2, 27, y + high - 2, alpha << 24 | AMBER);
 
 			for (int row = 0; row < rows.size(); row++) {
 				int wide = font.width(rows.get(row));
-				graphics.fill(width / 2 - wide / 2 - 4, y + row * 10 - 1, width / 2 + wide / 2 + 4, y + row * 10 + 9, alpha / 2 << 24 | 0x140E06);
-				graphics.text(font, rows.get(row), width / 2 - wide / 2, y + row * 10, alpha << 24 | AMBER, false);
+				graphics.fill(29, y + row * 11 - 2, 29 + wide + 6, y + row * 11 + 9, alpha * 5 / 8 << 24 | 0x140E06);
+				graphics.text(font, rows.get(row), 32, y + row * 11, alpha << 24 | AMBER, false);
 			}
 
-			y -= 3;
+			if (newest && age < all.length() + 40 && age / 5 % 2 == 0 && !rows.isEmpty()) {
+				// The place where he writes on.
+				int end = 32 + font.width(rows.getLast()) + 2;
+				graphics.fill(end, y + high - 11, end + 4, y + high - 4, alpha << 24 | AMBER);
+			}
+
+			y += high + 5;
 		}
 	}
 }

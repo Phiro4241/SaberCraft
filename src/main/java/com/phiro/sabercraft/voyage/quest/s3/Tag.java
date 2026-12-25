@@ -95,7 +95,8 @@ final class Tag {
 		Droid.line(s, 202);
 		s.data(Game.class, Game::new).called = 1;
 		s.after(80, () -> s.bark("s3.kid.1", "s3.tag2.2"));
-		s.after(150, () -> {
+		s.after(100, () -> Droid.line(s, 203));
+		s.after(190, () -> {
 			if (s.data(Game.class, Game::new).caught == 0) {
 				Droid.line(s, 204);
 			}
@@ -370,13 +371,13 @@ final class Tag {
 
 	private static void am(VoyageSession s) {
 		s.unspot("s3.am");
-		s.overhear("seventeen", "s3.tag2.14");
+		Droid.says(s, 215);
 		Shift.tone(s, 3, 0.7F);
 		s.after(14, () -> {
 			for (int i = 0; i < 4; i++) {
 				s.sound("voyage.voice_high_" + (1 + i), s.pos().add(i - 1.5, 1.0, 2.0), 0.9F, 1.15F);
 			}
 		});
-		s.after(Film.reading("s3.tag2.14") + 10, () -> Memory.ends(s, "s3.see.anchor"));
+		s.after(Film.reading("s3.line.215") + 10, () -> Memory.ends(s, "s3.see.anchor"));
 	}
 }

@@ -386,6 +386,9 @@ Wenn du einen Namen suchst: von links nach rechts, und dann mit dem Finger. | If
 [!done:m8] Vierhundertelf. Und Platz. Der Platz ist das, was mir Sorgen macht. | Four hundred and eleven. And room for more. It's the room that worries me.
 [active:s2] Der Stein draußen hat heute wieder Blumen. Blaue. | The stone outside has flowers again today. Blue ones.
 [done:s2] Der Stein hat jetzt etwas zu sagen. Man geht anders an ihm vorbei. | The stone has something to say now. You walk past it differently.
+[s2.tam] Drei Buchstaben. So lange habe ich noch für keinen Namen gebraucht. | Three letters. No name has ever taken me so long.
+[s2.jorin, !done:m10] Auf dem Stein steht jetzt einer, der noch frieren kann. Das ist gegen die Regeln. Ich habe die Regeln gemacht. | There's a name on that stone now of somebody who can still be cold. It's against the rules. I made the rules.
+[s2.none] Sie fragen mich, was der Strich heißt. Ich sage: Er heißt, dass da jemand liegt. | They ask me what the stroke stands for. I tell them: it stands for somebody lying there.
 [night] Die Tür bleibt nachts auf. Die da drin gehen ja nicht. | The door stays open at night. It's not as if they're leaving.
 [c2.feared>=4] Von dir schnitze ich manchmal den ersten Buchstaben und lege ihn wieder weg. Gib auf dich acht. | Sometimes I carve your first letter and put it away again. Take care of yourself.
 [done:m8] Ich habe heute einen Löffel geschnitzt. Einfach so. Er ist schief. Ich bin sehr stolz. | I carved a spoon today. Just like that. It's crooked. I'm very proud.

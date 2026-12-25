@@ -142,6 +142,10 @@ final class Count {
 			boy.headPitch = -18.0F;
 		}
 
+		if (row.asked && !s.talking() && me.distanceTo(WOMAN) < 2.9) {
+			s.talk("s3.report", "s3.woman");
+		}
+
 		if (row.hidden && !row.found && boy != null && me.distanceTo(BEHIND) < 3.3) {
 			row.found = true;
 			boy.name = "s3.tag.boy";
@@ -176,7 +180,10 @@ final class Count {
 				woman.act("");
 			}
 
-			s.after(56, () -> row.asked = true);
+			s.after(56, () -> {
+				row.asked = true;
+				Droid.line(s, 411);
+			});
 		}
 	}
 

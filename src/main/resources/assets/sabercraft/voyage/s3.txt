@@ -143,7 +143,7 @@ $s3.tag2.10 = Hier oben gilt nicht! | It doesn't count up here!
 $s3.tag2.11 = He! He, he, he! | Hey! Hey, hey, hey!
 $s3.tag2.12 = Ich auch! Ich auch! | Me too! Me too!
 $s3.tag2.13 = Und jetzt bist du! | And now you're it!
-$s3.tag2.14 = Ich bin. | I am.
+$s3.line.215 = "Ich bin." | "I am."
 
 # Core three.
 $s3.line.301 = Nacht. Sturm aus Nordost. Alle anderen: drinnen. | Night. Gale from the north-east. Everybody else: indoors.
@@ -163,12 +163,12 @@ $s3.storm.1 = Hier! Hierher! Fang! | Here! Over here! Catch!
 $s3.storm.2 = Zieh doch! | Pull, will you!
 $s3.storm.3 = Nicht loslassen! | Don't let go!
 $s3.storm.4 = Mann. Mann! Hast du das gesehen? | Man. Oh man! Did you see that?
-$s3.storm.5 = Ja. | Yes.
+$s3.line.315 = "Ja." | "Yes."
 $s3.storm.6 = Dein Arm! | Your arm!
-$s3.storm.7 = Ich habe zwei. | I have two.
+$s3.line.316 = "Ich habe zwei." | "I have two."
 $s3.storm.8 = Halt still. Das ist mein gutes. | Hold still. This is my good one.
 $s3.storm.9 = Sag meinem Vater nicht, dass ich draußen war. | Don't tell my father I was out there.
-$s3.storm.10 = Bestätigt. | Confirmed.
+$s3.line.317 = "Bestätigt." | "Confirmed."
 
 # Core four.
 $s3.line.401 = Nacht. Nebel. Auftrag: Passagiere zählen. | Night. Fog. Order: count the passengers.
@@ -181,6 +181,7 @@ $s3.line.407 = Gemeldet: achtundzwanzig. Abweichung: keine. | Reported: twenty-e
 $s3.line.408 = Berichtigung. Gemeldet: achtundzwanzig. | Correction. Reported: twenty-eight.
 $s3.line.409 = Ich habe mich noch nie verzählt. | I have never miscounted.
 $s3.line.410 = Auch diesmal nicht. | Nor did I this time.
+$s3.line.411 = Zu melden bei: verantwortlich. | To be reported to: in charge.
 $s3.count.1 = Zähl du, Siebzehn. Ich trau meinen Fingern nicht mehr. | You count, Seventeen. I don't trust my fingers any more.
 $s3.count.2 = Noch mal. | Again.
 $s3.count.3 = Noch mal. Bitte. | Again. Please.
@@ -329,7 +330,3 @@ $s3.next.2 = Nächster Eintrag: Schaukel. Gebaut: für zwei. | Next entry: a swi
 $s3.next.3 = Nächster Eintrag: ein Anker. Darunter wohnt es sich trocken. | Next entry: an anchor. Living under it is dry.
 $s3.next.4 = Nächster Eintrag: Steine. Zählbar bis zwölf. | Next entry: stones. Countable up to twelve.
 $s3.next.5 = Nächster Eintrag: herausgeschraubt. Ordentlich. | Next entry: unscrewed. Tidily.
-
-== s3.load
-seventeen: Ihre Ladung. Täglich eine. | Your load. One a day.
-~: Er stellt dir etwas hin und rückt es gerade. <<do s3.load>> | He puts something down for you and straightens it.

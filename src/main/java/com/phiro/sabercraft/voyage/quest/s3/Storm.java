@@ -338,7 +338,7 @@ final class Storm {
 		s.after(48, () -> young.pose(Actor.Pose.STAND).act("laugh"));
 		int at = 62;
 		at = says(s, at, "s3.young", 4);
-		at = says(s, at, "seventeen", 5);
+		at = replies(s, at, 315);
 		int look = at;
 		s.after(look, () -> {
 			Vec3 me = s.pos();
@@ -349,7 +349,7 @@ final class Storm {
 			s.walk(young, Where.map(Math.min(357.2, to.x), Memory.F, to.z, Where.look(to, me)), 1.5, () -> young.act("touch"));
 		});
 		at = says(s, at + 14, "s3.young", 6);
-		at = says(s, at, "seventeen", 7);
+		at = replies(s, at, 316);
 		int tie = at;
 		s.after(tie, () -> {
 			young.act("tinker");
@@ -359,9 +359,14 @@ final class Storm {
 		int tell = at + 26;
 		s.after(tell, () -> young.act("listen"));
 		at = says(s, tell, "s3.young", 9);
-		at = says(s, at, "seventeen", 10);
+		at = replies(s, at, 317);
 		s.after(at, () -> Droid.line(s, 311));
 		s.after(at + Film.reading("s3.line.311"), () -> Memory.ends(s, "s3.see.clock"));
+	}
+
+	private static int replies(VoyageSession s, int at, int n) {
+		s.after(Math.max(1, at), () -> Droid.says(s, n));
+		return at + Film.reading("s3.line." + n) + 4;
 	}
 
 	private static int says(VoyageSession s, int at, String who, int n) {

@@ -281,6 +281,8 @@ final class Dock {
 	/** What he hands out once a day since then. */
 	static void load(VoyageSession s) {
 		s.set("tmp.s3.load");
+		// (It is said again tomorrow: see Droid.watch.)
+		s.unset("said.r.seventeen.load");
 		int day = s.progress().day + 1;
 
 		if (s.count("s3.load.day") != day) {

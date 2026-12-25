@@ -377,6 +377,11 @@ public final class VoyageHud implements HudElement {
 	}
 
 	static Component name(ActorView actor) {
+		if (actor.def.name().contains(".tag.")) {
+			// (What hangs over them is only what somebody takes them for.)
+			return VoyageClient.text("who." + actor.def.key().replaceAll("\\.\\d+$", ""));
+		}
+
 		return actor.def.name().isEmpty() ? VoyageClient.text("use.talk") : VoyageClient.text(actor.def.name());
 	}
 

@@ -262,6 +262,8 @@ Setz dich. Nicht auf die Katze. Es gibt keine Katze? Dann ist es ein Kissen. | S
 [night] Du solltest schlafen. Ich auch. Wir sind beide schlecht darin. | You should be asleep. So should I. We're both bad at it.
 [done:m6] Dein Knie. Ja, das linke. Ich höre es bis hier. | Your knee. Yes, the left one. I can hear it from here.
 [c2.lamp.lit, done:m6] Sie brennt noch. Ich rieche es. Sag nichts. | It's still burning. I can smell it. Don't say anything.
+[s2.jorin, !done:m10] Oda hat mich an den Stein geführt. Ich habe es mit dem Finger gelesen. Zweimal. | Oda took me to the stone. I read it with my finger. Twice.
+[s2.tam] Oswin hat gestern angeklopft. Er hat nichts gewollt. Er hat Tee getrunken und nichts gewollt. | Oswin knocked yesterday. He didn't want anything. He drank his tea and didn't want anything.
 [c2.feared>=4] Jemand hat mir heute erzählt, vor wem man hier Angst hat. Ich habe gelacht. Dann nicht mehr. | Somebody told me today who people here are afraid of. I laughed. Then I stopped.
 
 # --- Jorin, if he came home --------------------------------------------------------------------------------------------------------------
