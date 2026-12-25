@@ -14,7 +14,7 @@ wait 110; shot r1_dark4
 until m8.memory 20
 shots r1_memory 2
 wait 30; shot r1_dark5
-hold b; wait 50; shot r1_dark6; wait 60; release
+hold h; wait 50; shot r1_dark6; wait 60; release
 talking 20; wait 20; shot r1_dark7; through 1 1 1
 enter m8.seat c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
 talking 20; wait 20; shot r1_seat1; cam 304 84 226 -60 18; wait 5; shot r1_seat2; cam off

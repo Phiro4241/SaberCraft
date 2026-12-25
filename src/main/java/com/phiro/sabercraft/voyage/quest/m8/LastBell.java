@@ -22,7 +22,7 @@ final class LastBell {
 	private static final Vec3 BELL = Where.of("town.tower.bell").at();
 	private static final Vec3 ROPE = Where.of("town.tower.rope").at();
 	private static final Where TOP = Where.of("town.tower.ladder").plus(0.0, 0.0, 1.0);
-	private static final int SWING = 46;
+	private static final int SWING = Bellrope.SWING;
 	private static final int WINDOW = 11;
 
 	private LastBell() {
@@ -107,6 +107,7 @@ final class LastBell {
 		if (s.spot("m8.pull") == null) {
 			s.spot("m8.pull", ROPE.add(0.0, 1.3, 0.0)).text("m8.pull").radius(1.2F).reach(4.2F);
 			s.count("tmp.m8.swing", SWING / 2);
+			s.count("tmp.m8.turn", 0);
 			s.hint("hint.m8.pull");
 		}
 
@@ -122,13 +123,11 @@ final class LastBell {
 	}
 
 	private static void pull(VoyageSession s) {
-		int swing = s.count("tmp.m8.swing") % SWING;
-		int off = Math.min(swing, SWING - swing);
+		int hit = Bellrope.pulled(s, WINDOW + s.count("tmp.m8.missed") * 2);
 		Actor oswin = s.actor("oswin");
 
-		if (off > WINDOW + s.count("tmp.m8.missed") * 2) {
-			s.add("tmp.m8.missed", 1);
-			s.sound("voyage.rope_creak", ROPE, 0.8F, 0.6F);
+		if (hit <= 0) {
+			s.add("tmp.m8.missed", hit < 0 ? 1 : 0);
 			return;
 		}
 
@@ -165,68 +164,97 @@ final class LastBell {
 	/** The eighth stroke, together; then the tower goes, and a new rope does not. */
 	static Film both() {
 		Film film = Film.of("m8.both").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").unskippable();
-		film.shot(70, Point.at(283.0, 94.0, 256.0), Point.at(263.0, 107.0, 250.0), Point.at(282.0, 93.0, 255.0), Point.at(263.0, 107.4, 250.0)).without()
-				.show(24, s -> rings(s, 1.0F));
-		film.shot(54, Point.at(286.4, 90.0, 239.0), Point.at(263.0, 104.0, 250.0)).without().shake(0.35)
+		film.shot(76, Point.at(272.0, 114.0, 272.0), Point.at(263.0, 105.0, 250.0), Point.at(271.2, 113.4, 269.4), Point.at(263.0, 105.6, 250.0)).fov(0.8).without()
+				.show(26, s -> rings(s, 1.0F));
+		film.shot(54, Point.at(250.5, 111.6, 258.5), Point.at(263.4, 109.2, 250.2), Point.at(250.9, 111.4, 258.0), Point.at(263.4, 109.4, 250.2)).fov(0.7).without().shake(0.35)
 				.show(0, s -> crumbles(s))
 				.show(20, s -> crumbles(s));
-		film.shot(40, Point.at(290.0, 97.0, 262.0), Point.at(262.0, 100.0, 250.0)).without().shake(0.7)
+		film.shot(46, Point.at(292.0, 112.0, 252.0), Point.at(262.5, 103.0, 250.0), Point.at(292.4, 112.0, 252.0), Point.at(262.5, 98.0, 250.0)).fov(0.8).without().shake(0.7)
 				.show(0, s -> crumbles(s))
-				.at(12, s -> falls(s))
+				.at(14, s -> falls(s))
 				.fadeOut(8);
 		film.black(56).show(6, s -> s.sound("voyage.rope_creak", null, 1.4F, 0.6F)).show(30, s -> s.sound("voyage.rope_creak", null, 1.2F, 0.7F));
-		film.shot(150, Point.at(277.8, 88.0, 242.6), Point.at(275.4, 87.8, 246.0), Point.at(278.2, 88.3, 242.2), Point.at(275.4, 87.9, 246.0)).fadeIn(20)
+		film.shot(150, Point.at(277.0, 87.7, 244.4), Point.at(275.3, 87.6, 246.1), Point.at(277.3, 87.9, 244.0), Point.at(275.3, 87.65, 246.1)).fov(0.7).fadeIn(20).without()
 				.at(0, s -> {
-					Actor oswin = s.cast("oswin", Where.map(275.2, 87.0, 246.2, -40.0F));
+					Actor oswin = s.cast("oswin", Where.map(275.2, 87.0, 246.2, -135.0F));
 					oswin.pose(Actor.Pose.GROUND).act("");
 					oswin.hold("hawser");
 				})
 				.say(34, "oswin", "m8.film.oswin1")
 				.say(98, "oswin", "m8.film.oswin2");
-		film.shot(60, Point.at(280.0, 91.0, 240.0), Point.at(266.0, 90.0, 250.0), Point.at(281.0, 92.0, 239.0), Point.at(266.0, 90.0, 250.0)).fadeOut(16);
+		// And there it lies, with a crack in it.
+		film.shot(84, Point.at(284.2, 88.6, 236.4), Point.at(275.6, 87.9, 245.0), Point.at(285.0, 89.6, 235.6), Point.at(275.6, 88.0, 245.0)).fov(0.7).fadeOut(18).without();
 		return film;
 	}
 
 	/** The player is down; he is not. Everybody in the town counts along. */
 	static Film alone() {
 		Film film = Film.of("m8.alone").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").unskippable();
-		film.shot(90, Point.at(278.4, 88.3, 243.4), Point.at(264.0, 106.0, 250.0), Point.at(278.0, 88.4, 243.7), Point.at(264.0, 107.0, 250.0))
+		film.shot(90, Point.at(278.2, 88.1, 237.6), Point.at(265.5, 99.0, 247.5), Point.at(277.8, 88.1, 237.9), Point.at(265.5, 101.0, 247.5)).fov(0.9).without()
 				.at(0, s -> people(s));
-		film.shot(96, Point.at(270.2, 109.4, 256.2), Point.at(263.4, 109.0, 250.4), Point.at(269.2, 109.4, 255.2), Point.at(263.0, 109.2, 250.4)).without().free()
+		film.shot(96, Point.at(260.2, 107.0, 247.0), Point.at(261.8, 106.6, 251.0), Point.at(260.35, 106.95, 247.4), Point.at(261.7, 106.6, 251.0)).fov(0.8).without()
 				.at(0, s -> {
-					Actor oswin = s.cast("oswin", Where.map(261.6, 105.0, 251.0, -100.0F));
+					Actor oswin = s.cast("oswin", Where.map(261.6, 105.0, 251.0, 172.0F));
 					oswin.hold("hammer");
 					oswin.act("");
 				})
 				.say(14, "oswin", "m8.film.tam")
-				.at(76, s -> {
+				.at(66, s -> {
 					Actor oswin = s.actor("oswin");
 
 					if (oswin != null) {
+						oswin.yaw = -100.0F;
+						oswin.headYaw = -100.0F;
 						oswin.act("hammer");
 					}
 				});
-		film.shot(80, Point.at(283.0, 88.6, 238.0), Point.at(272.0, 90.0, 246.0), Point.at(283.6, 88.8, 237.4), Point.at(272.0, 90.4, 246.0))
-				.show(4, s -> rings(s, 0.96F));
-		film.shot(56, Point.at(290.0, 97.0, 262.0), Point.at(262.0, 103.0, 250.0)).without().shake(0.6)
+		// Down there they all look up, and she counts.
+		film.shot(84, Point.at(268.4, 88.3, 243.0), Point.at(273.2, 88.2, 240.0), Point.at(269.4, 88.4, 242.8), Point.at(273.5, 88.35, 239.7)).fov(0.7).without()
+				.show(10, s -> rings(s, 0.96F));
+		film.shot(60, Point.at(292.0, 112.0, 252.0), Point.at(262.5, 103.0, 250.0), Point.at(292.4, 112.0, 252.0), Point.at(262.5, 97.0, 250.0)).fov(0.8).without().shake(0.6)
 				.at(0, s -> s.dismiss("oswin"))
 				.show(0, s -> crumbles(s))
 				.at(26, s -> falls(s))
 				.fadeOut(10);
 		film.black(50);
-		film.shot(130, Point.at(281.4, 88.2, 240.6), Point.at(277.6, 88.0, 239.6), Point.at(281.8, 88.3, 240.8), Point.at(277.6, 88.1, 239.6)).fadeIn(24).without()
-				.say(40, "sefa", "m8.film.eight");
-		film.shot(70, Point.at(284.0, 91.0, 233.0), Point.at(266.0, 88.0, 250.0), Point.at(285.0, 92.0, 232.0), Point.at(266.0, 88.0, 250.0)).fadeOut(18).without();
+		// It lies on the square, and she lays her hand on it.
+		film.shot(100, Point.at(282.6, 87.9, 234.6), Point.at(279.4, 88.3, 238.4), Point.at(282.4, 87.95, 234.8), Point.at(279.3, 88.3, 238.4)).fov(0.75).fadeIn(24).without()
+				.at(0, LastBell::mourn);
+		film.shot(110, Point.at(277.2, 88.4, 235.6), Point.at(279.4, 88.2, 238.0), Point.at(277.3, 88.45, 236.0), Point.at(279.1, 88.35, 238.3)).fov(0.7).without()
+				.say(26, "sefa", "m8.film.eight");
+		film.shot(80, Point.at(285.2, 90.4, 241.4), Point.at(279.0, 87.8, 238.2), Point.at(286.0, 91.6, 242.4), Point.at(279.0, 88.0, 238.2)).fov(0.8).fadeOut(24).without();
 		return film;
 	}
 
-	private static void people(VoyageSession s) {
-		s.cast("sefa", Where.map(277.4, 87.0, 239.4, 50.0F)).hold("book");
-		List<String> looks = List.of("docker:4", "old:9", "woman:6", "child:4", "farmer:5");
+	private record Stands(String look, double x, double z, float yaw) {
+	}
 
-		for (int i = 0; i < looks.size(); i++) {
-			Town.thing(s, "m8.stand." + i, looks.get(i), Where.map(273.4 + i * 1.7, 87.0, 241.6 - i % 2 * 1.4, 60.0F - i * 8.0F));
+	private static final List<Stands> BELOW = List.of(new Stands("docker:4", 270.4, 240.8, 50.0F), new Stands("old:9", 272.2, 241.4, 60.0F), new Stands("woman:6", 275.2, 241.0, 65.0F),
+			new Stands("child:4", 271.6, 239.4, 55.0F), new Stands("farmer:5", 276.6, 239.2, 70.0F));
+
+	private static void people(VoyageSession s) {
+		s.cast("sefa", Where.map(273.6, 87.0, 239.6, 62.0F)).hold("book");
+		s.cast("mira", Where.map(274.6, 87.0, 238.2, 60.0F));
+
+		for (int i = 0; i < BELOW.size(); i++) {
+			Stands one = BELOW.get(i);
+			Actor actor = Town.thing(s, "m8.stand." + i, one.look, Where.map(one.x, 87.0, one.z, one.yaw));
+			actor.headPitch = -34.0F;
 		}
+	}
+
+	/** Around what came down. */
+	private static void mourn(VoyageSession s) {
+		double[][] at = {{274.4, 240.8, -120.0}, {273.6, 242.0, -125.0}, {275.6, 242.4, -130.0}, {275.8, 240.0, -115.0}, {272.8, 239.6, -110.0}};
+
+		for (int i = 0; i < at.length; i++) {
+			Town.thing(s, "m8.stand." + i, BELOW.get(i).look, Where.map(at[i][0], 87.0, at[i][1], (float) at[i][2]));
+		}
+
+		s.cast("mira", Where.map(276.2, 87.0, 238.6, -105.0F));
+		Actor sefa = s.cast("sefa", Where.map(277.2, 87.0, 239.6, -125.0F));
+		sefa.hold("");
+		s.walk(sefa, Where.map(278.7, 87.0, 238.6, -125.0F), 0.9, () -> sefa.act("touch"));
 	}
 
 	private static void rings(VoyageSession s, float pitch) {

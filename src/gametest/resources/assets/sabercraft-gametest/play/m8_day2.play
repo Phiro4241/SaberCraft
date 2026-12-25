@@ -1,0 +1,48 @@
+# The afternoon with everybody who has a reason to help: all eight, in English.
+soft
+enter m8.ready done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,skill.push,skill.pull,skill.leap,skill.echo
+lang en
+at 334 86 264.6 -90 3; wait 80; talk sefa; through 2 1 1 1; until at:m8.afternoon 5; expect m8.owed
+wait 60; shot d2_board; cam 312 90 262 -50 18; wait 5; shot d2_drill; cam off
+# Denn
+at 302 86 237.6 90 3; wait 60; shot d2_denn0; talk denn; through 1 1 1; until at:m8.denn 5
+at 283 88 289.6; look @m8.hedda; wait 50; talk m8.hedda; wait 8; shot d2_denn1; through 1 1 1; until m8.d.jacket 3
+tp town.checkpoint.desk 1.4 0 0; wait 20; use m8.table; talking 8; wait 12; shot d2_denn2; through 1; until at:m8.afternoon 8; expect m8.denn; expect m8.light=1
+# the bell
+at 269.4 87 247.6 80 3; wait 60; talk oswin; wait 6; shot d2_bell0; through 1 1; until at:m8.bell 5
+at 262 105 249.4 160 0; wait 40; shot d2_bell1; use m8.yoke; until m8.r.tied 6; wait 40; talk oswin; through 2 2; until m8.r.signs 3; wait 6
+at 260.6 105 249.6 0 0; look @oswin; wait 2; shot d2_bell2
+until tmp.m8.swing>=45 6; use m8.pull
+until tmp.m8.swing>=91 6; use m8.pull
+until tmp.m8.swing>=137 6; use m8.pull
+until tmp.m8.swing>=183 6; use m8.pull
+until tmp.m8.swing>=229 6; use m8.pull
+until tmp.m8.swing>=275 6; use m8.pull
+until at:m8.afternoon 14; expect c2.bell; expect m8.strokes>=6
+# the nets
+at 292.6 86 299.6; look @bo; wait 60; talk bo; wait 6; shot d2_nets0; through 1 1 1; until at:m8.nets 5; expect m8.holes=2
+at 299.6 86.0 293.4 0 5; wait 10; shot d2_nets1; at 301.4 86.0 294.8 90.0 0.6; wait 10; use m8.hole.2; until m8.holes=3 5
+at 293.9 86.0 296.0 0 13.1; wait 10; use m8.hole.3; until m8.holes=4 5; wait 100
+at 306.8 86.0 277.2 -117.9 -8.6; wait 30; shot d2_nets2; key j 3; until m8.n.left 5; at 306.8 86.0 281.2 -62.1 -8.6; wait 10; key j 3; until m8.n.right 5; wait 60
+at 303 86 279.2 -90 -3; wait 5; shot d2_nets3; until at:m8.afternoon 10; expect c2.nets; expect m8.light=3
+# the others: only what is different with help
+run set m8.on.lamps; until at:m8.lamps 3; wait 20; shot d2_lamps; run set m8.l.wicks; set m8.l.oil; set m8.l.round; set m8.lamp.1; set m8.lamp.2; set m8.lamp.3; set m8.lamp.4; set m8.lamp.5
+at 260.6 91 241.4; wait 60; use light.town.lamp.6; until at:m8.afternoon 16; expect c2.lamps
+run set m8.on.barricades; until at:m8.barricades 3
+at 287 86 262.2 -90 5; wait 50; shot d2_bar1
+at 299.0 86.0 259.6 120.3 19.2; wait 10; hold j; wait 14; look -45.0 15.9; until m8.b.1 6; release
+at 296.6 86 268.6; wait 6; talk m8.owner; through 3; until m8.b.coat 3
+at 293.4 86.0 265.4 65.0 8.9; wait 10; hold j; wait 14; at 297.6 86.0 264.9 -108.9 7.4; until m8.b.2 8; release
+at 295.6 86.0 260.6 113.2 18.5; wait 10; hold j; wait 14; at 299.0 86.0 262.2 -38.7 14.9; until m8.b.3 8; release
+at 305.6 86.0 262.6 -27.8 11.5; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+until at:m8.afternoon 14
+run set m8.on.boats; until at:m8.boats 3; at 341.6 75.4 284.4 -100 15; wait 50; expect m8.tied=2; shot d2_boats; talk tamsin; through 1
+at 351.8 75.4 282.6 -45 10; wait 10; use m8.tie.2; until m8.tied=3 5
+at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
+at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until at:m8.afternoon 25; expect c2.boats
+run set m8.on.infirmary; until at:m8.infirmary 3; run set m8.i.open; at 284 87 231.8 180 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1; until at:m8.afternoon 10
+run set m8.on.gate; until at:m8.gate 3; at 231.4 109 214.6; look @tarn; wait 160; talk tarn; through 2 1 1; until m8.g.seen 3
+at 229.0 100 239.0 90 3; wait 200; talk tarn; through 1 2; until at:m8.afternoon 14
+expect c2.town=8; expect m8.light=8; wait 60; at 300 86 262 -90 0; wait 20; shot d2_all
+at 333.6 86 264.6 -90 3; until at:m8.dusk 5
+log

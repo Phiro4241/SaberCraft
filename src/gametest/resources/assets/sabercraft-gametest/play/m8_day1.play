@@ -1,0 +1,52 @@
+# The afternoon with nobody's help: the board, and five of the eight things, as they are asked for; then it is dark.
+soft
+enter m8.ready skill.push,skill.pull,skill.leap,skill.echo
+lang de
+at 334 86 264.6 -90 3; wait 80; shot d1_ready; talk sefa; through 1 1 1 1; until at:m8.afternoon 5
+wait 60; shot d1_board; expect !m8.owed
+# lamps
+at 279.6 86 263.9 100 5; wait 40; talk bexa; through 1 1 1; until at:m8.lamps 5; wait 20; shot d1_lamps1
+at 275 86 260.4 90 5; wait 20; talk nilo; wait 10; shot d1_lamps2; through 1 1 1; until m8.l.wicks 3
+at 279.6 86 263.9 100 5; wait 10; talk bexa; through 2; until m8.l.oil 3
+at 292.0 86 262.6; look town.lamp.3 0 1.6 0; wait 40; use light.town.lamp.3; until m8.lamp.3 8; wait 24; shot d1_lamps3
+at 271.4 86 268.0; wait 30; use light.town.lamp.4; until m8.lamp.4 8
+at 281.4 87 235.4; wait 30; use light.town.lamp.1; until m8.lamp.1 8
+at 277.4 87 248.8; wait 30; use light.town.lamp.2; until m8.lamp.2 8
+at 278.0 88 293.4; wait 30; use light.town.lamp.5; wait 70; expect !m8.lamp.5; shot d1_wind1
+at 280.6 88 295.4 120 5; wait 10; use light.town.lamp.5; until m8.lamp.5 10; shot d1_wind2
+at 262.6 91 242.4; wait 20; talk m8.guard; wait 8; shot d1_guard; through 1 1 1; until m8.l.round 3; wait 20
+at 260.6 91 241.4; wait 30; use light.town.lamp.6; until m8.lamp.6 8
+until at:m8.afternoon 10; expect c2.lamps; expect c2.town=1; expect m8.light=2
+# barricade
+wait 100; at 300.2 86 264.6; look @marl; wait 40; shot d1_bar0; talk marl; through 1 1 1; until at:m8.barricades 5
+at 287 86 262.2 -90 5; wait 50; shot d1_bar1
+at 299.0 86.0 259.6 120.3 19.2; wait 10; hold j; wait 14; look -45.0 15.9; until m8.b.1 6; release
+at 296.6 86 268.6; wait 6; talk m8.owner; through 3; until m8.b.coat 3
+at 293.4 86.0 265.4 65.0 8.9; wait 10; hold j; wait 14; at 297.6 86.0 264.9 -108.9 7.4; until m8.b.2 8; release
+at 295.6 86.0 260.6 113.2 18.5; wait 10; hold j; wait 14; at 299.0 86.0 262.2 -38.7 14.9; until m8.b.3 8; release
+at 305.6 86.0 262.6 -27.8 11.5; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+cam 306 89.4 270 120 18; wait 3; shot d1_bar2; cam off
+until at:m8.afternoon 14; expect c2.barricades; wait 20; at 294 86 262 -90 3; wait 20; shot d1_bar3
+# boats
+at 308.6 86 278.2; look @juna; wait 60; talk juna; wait 8; shot d1_boats0; through 1 1 1; until at:m8.boats 5
+at 336.6 71.4 285.0; look @m8.boat.0; wait 60; shot d1_boats1
+at 341.6 75.4 284.4 -100 15; wait 10; use m8.tie.0; until m8.tied=1 5
+at 346.4 75.4 280.4 -110 10; wait 10; shot d1_boats2; use m8.tie.1; until m8.tied=2 5
+at 351.8 75.4 282.6 -45 10; wait 10; use m8.tie.2; until m8.tied=3 5
+at 354.4 70 285.0; wait 60; where; shot d1_boats3
+at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
+at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until m8.tied=5 5; wait 90; shot d1_boats4; where
+until at:m8.afternoon 20; expect c2.boats; where
+# infirmary
+at 283.9 87 233.4 180 5; wait 60; shot d1_inf0; at 283.9 87 231.6; talk ansa; through 1 1 1; until at:m8.infirmary 5
+tp town.checkpoint.store 0 0 1.4; wait 30; shot d1_inf1; use m8.store; wait 20; ui solve; until m8.i.open 6; wait 90; shot d1_inf2
+at 288 87 240 -90 5; wait 60; shot d1_inf3; at 284 87 231.8 180 8; wait 50; shot d1_inf4; talk ansa; through 1 2 1 1 1; until at:m8.afternoon 10; expect c2.infirmary
+wait 60; at 284 87 231.8 180 8; wait 10; shot d1_inf5
+# the gate above
+tp town.upper.tarn.desk 1.6 0 1.6; look @tarn; wait 50; shot d1_gate0; talk tarn; through 1 1 1; until at:m8.gate 5; wait 100; shot d1_gate1
+at 231.4 109 214.6; look @tarn; wait 60; shot d1_gate2; talk tarn; through 1 1 1; until m8.g.seen 3
+at 229.0 100 239.0 90 3; wait 200; shot d1_gate3; talk m8.mother; through 1; talk tarn; wait 6; shot d1_gate4; through 3 1 1; until m8.g.key 3; wait 60; shot d1_gate5
+until at:m8.afternoon 12; expect c2.gate; expect c2.town=5; expect m8.light=10
+wait 90; at 300 86 262 -90 0; wait 20; shot d1_over; 
+at 333.6 86 264.6 -90 3; until at:m8.dusk 5; wait 10; shot d1_dusk
+log

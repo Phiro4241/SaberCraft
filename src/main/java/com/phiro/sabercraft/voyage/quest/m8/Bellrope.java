@@ -19,7 +19,7 @@ final class Bellrope {
 	private static final Vec3 BELL = Where.of("town.tower.bell").at();
 	private static final Vec3 ROPE = Where.of("town.tower.rope").at();
 	/** From one stroke to the next; how early or late one may pull. */
-	private static final int SWING = 46;
+	static final int SWING = 46;
 	private static final int WINDOW = 9;
 	private static final int STROKES = 6;
 
@@ -106,6 +106,7 @@ final class Bellrope {
 		if (s.spot("m8.pull") == null) {
 			s.spot("m8.pull", ROPE.add(0.0, 1.3, 0.0)).text("m8.pull").radius(1.1F).reach(4.0F);
 			s.count("tmp.m8.swing", SWING / 2);
+			s.count("tmp.m8.turn", 0);
 			s.hint("hint.m8.pull");
 		}
 
@@ -123,18 +124,35 @@ final class Bellrope {
 		}
 	}
 
+	/** One pull for every time it swings: 0 if there has been one already, 1 if it was the moment, else -1 (too late) or -2 (too early). */
+	static int pulled(VoyageSession s, int window) {
+		int count = s.count("tmp.m8.swing");
+		int turn = (count + SWING / 2) / SWING;
+
+		if (s.count("tmp.m8.turn") == turn) {
+			return 0;
+		}
+
+		s.count("tmp.m8.turn", turn);
+		int swing = count % SWING;
+
+		if (Math.min(swing, SWING - swing) <= window) {
+			return 1;
+		}
+
+		s.sound("voyage.rope_creak", ROPE, 0.8F, 0.6F);
+		s.shake(0.15, 6);
+		return swing < SWING / 2 ? -1 : -2;
+	}
+
 	private static void pull(VoyageSession s) {
-		int swing = s.count("tmp.m8.swing") % SWING;
-		int off = Math.min(swing, SWING - swing);
+		int hit = pulled(s, WINDOW + (s.count("tmp.m8.missed") >= 4 ? 5 : 0));
 		int strokes = s.count("m8.strokes");
 		Actor oswin = s.actor("oswin");
 
-		if (off > WINDOW + (s.count("tmp.m8.missed") >= 4 ? 5 : 0)) {
-			s.sound("voyage.rope_creak", ROPE, 0.8F, 0.6F);
-			s.shake(0.15, 6);
-
-			if (s.add("tmp.m8.missed", 1) % 2 == 1) {
-				s.bark("oswin", swing < SWING / 2 ? "m8.pull.late" : "m8.pull.early");
+		if (hit <= 0) {
+			if (hit < 0 && s.add("tmp.m8.missed", 1) % 2 == 1) {
+				s.bark("oswin", hit == -1 ? "m8.pull.late" : "m8.pull.early");
 			}
 
 			return;
