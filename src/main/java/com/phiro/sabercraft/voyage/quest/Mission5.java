@@ -106,9 +106,7 @@ public final class Mission5 {
 					s.dismiss("merrit");
 					s.dismiss("sefa");
 					Mission5Crew.rope(s);
-					Cages.down(s);
-					s.actor("cageA").endRide();
-					s.actor("cageA").at(Where.map(652.0, 47.0, 302.0, 0.0F));
+					Cages.waits(s);
 
 					if (s.has("m5.winch")) {
 						winch(s);
@@ -133,9 +131,7 @@ public final class Mission5 {
 					Mission5Crew.rope(s);
 
 					if (s.actor("cageA") == null) {
-						Cages.down(s);
-						s.actor("cageA").endRide();
-						s.actor("cageA").at(Where.map(652.0, 47.0, 302.0, 0.0F));
+						Cages.waits(s);
 					}
 				})
 				.tick(Mission5::lift)
@@ -421,7 +417,7 @@ public final class Mission5 {
 			s.spot("m5.kettle", fire.plus(0.0, 0.6, 0.0).at()).text("m5.kettle").radius(0.8F).then(x -> {
 				x.unspot("m5.kettle");
 				x.set("c2.kettle");
-				x.sound("voyage.steam_hiss", fire.at(), 0.6F, 1.2F);
+				x.sound("voyage.steam", fire.at(), 0.6F, 1.2F);
 				x.bark("me", "m5.camp.kettle");
 			});
 		}

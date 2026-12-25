@@ -34,10 +34,10 @@ public final class Films5 {
 	private static Film page() {
 		return Film.of("m5.page").stand("falcon:bunk").music("none")
 				.black(24)
-				.show(4, s -> s.sound("voyage.scrub", null, 0.4F, 1.7F))
-				.shot(84, Point.by("elin", 0.62, 1.42, 0.86), Point.by("elin", -0.05, 0.62, 0.46), Point.by("elin", 0.5, 1.34, 0.92), Point.by("elin", -0.05, 0.66, 0.44)).fov(0.62).fadeIn(16)
+				.show(4, s -> s.sound("voyage.cloth_flap", null, 0.25F, 1.7F))
+				.shot(84, Point.by("elin", 0.42, 1.22, 0.16), Point.by("elin", -0.02, 0.56, 0.40), Point.by("elin", 0.34, 1.14, 0.12), Point.by("elin", -0.02, 0.58, 0.40)).fov(0.56).fadeIn(16)
 				.shot(74, Point.by("elin", -1.05, 0.72, 2.05), Point.by("elin", 0.0, 0.86, 0.0), Point.by("elin", -0.95, 0.74, 1.95), Point.by("elin", 0.0, 0.88, 0.0)).fov(0.66)
-				.shot(80, Point.at(20.6, 9.0, 25.4), Point.at(15.6, 7.9, 31.0), Point.at(20.0, 8.8, 25.9), Point.at(16.6, 7.8, 31.4)).fov(0.9);
+				.shot(80, Point.at(13.6, 8.7, 27.2), Point.at(21.0, 8.0, 33.0), Point.at(14.0, 8.6, 27.4), Point.at(23.0, 8.0, 32.6)).fov(0.92);
 	}
 
 	/** Down below: it grows, it shines, and something very large goes over it. */

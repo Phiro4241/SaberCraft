@@ -67,6 +67,7 @@ public final class QuayHouse {
 		base.furnish();
 		HouseRooms.marks(c);
 		c.overlay("house.lit", base::lit);
+		c.overlay("house.candle", base::candle);
 		c.overlay("house.night22", () -> {
 			restore(c, whole);
 			new HouseRooms(c, true).furnish();

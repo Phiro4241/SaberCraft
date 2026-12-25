@@ -328,11 +328,16 @@ public final class Cages {
 		of(s).jobs.clear();
 	}
 
-	/** The ride down in the morning: the first cage, slowly, with a halt where the rope has always caught. */
-	public static void down(VoyageSession s) {
-		Actor cage = cage(s, "cageA", A, 47.0);
+	/** The cages in the morning: the first one waits at the top. */
+	public static Actor waits(VoyageSession s) {
 		cage(s, "cageB", B, FOOT);
 		cage(s, "cageC", C, MID);
+		return cage(s, "cageA", A, 47.0);
+	}
+
+	/** The ride down in the morning: the first cage, slowly, with a halt where the rope has always caught. */
+	public static void down(VoyageSession s) {
+		Actor cage = waits(s);
 		cage.ride(Track.from(X, 47.0, A).rest(50).to(210, X, 36.0, A).to(8, X, 35.0, A).rest(56).to(16, X, 34.4, A).to(230, X, 23.0, A).to(34, X, FOOT, A), () -> {
 			s.sound("voyage.lift_stop", cage.pos(), 1.2F, 0.8F);
 			s.shake(0.4, 10);

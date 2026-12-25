@@ -2255,6 +2255,31 @@
       }
     ]
   },
+  "voyage.whistle": {
+    "subtitle": "subtitles.sabercraft.voyage.whistle",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/whistle",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.whistle_try": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/whistle_try"
+      }
+    ]
+  },
+  "voyage.musicbox_stuck": {
+    "subtitle": "subtitles.sabercraft.voyage.musicbox_stuck",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/musicbox_stuck",
+        "attenuation_distance": 20
+      }
+    ]
+  },
   "voyage.lamp_on": {
     "subtitle": "subtitles.sabercraft.voyage.lamp_on",
     "sounds": [

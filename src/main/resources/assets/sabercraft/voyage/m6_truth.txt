@@ -1,0 +1,215 @@
+# Mission 6: what the door frame says, and who is sitting on the stairs. (Phase 34)
+
+$m6.frame.1 = Neunundzwanzig Kerben. Mit einem Taschenmesser, immer an einem Geburtstag. | Twenty-nine notches. Cut with a pocket knife, always on somebody's birthday.
+$m6.frame.2 = Fast alle haben einen Namen. Die da oben nicht. | Nearly all of them have a name. That one up there doesn't.
+$m6.frame.3 = Die unterste hat zwei. | The lowest has two.
+
+== m6.wenna
+~: Auf der Treppe sitzt jemand. Sie hat ihre Tasse mitgebracht. | Someone is sitting on the stairs. She has brought her cup along.
+wenna: Ich hab die Betten jeden Abend gezählt. Neunundzwanzig. | I counted the beds every evening. Twenty-nine.
+~: Sie sagt es zu der Wand gegenüber. | She says it to the wall opposite.
+* Wie lange sitzt du schon da? | How long have you been sitting there?
+* Da steht mein Name. | My name is on there. -> name
+* Wozu brauchst du Licht? | What do you need a light for? -> light
+* ... | ... -> quiet
+wenna: Seit du die Haustür offen gelassen hast. Das hast du auch damals nicht gelernt. | Since you left the front door open. You never learned that back then either.
+-> reach
+@name
+wenna: Ganz unten, ja. Du hast darauf bestanden, dass ich das Messer gerade halte. | Right at the bottom, yes. You insisted that I hold the knife straight.
+-> reach
+@light
+wenna: Ich nicht. | I don't.
+-> reach
+@quiet
+wenna: Auch gut. In diesem Haus musste noch nie jemand etwas sagen. | That's fine too. Nobody ever had to say anything in this house.
+@reach
+~: Sie stellt die Tasse auf die Stufe und geht quer durch den Flur. Neun Schritte. Sie zählt sie nicht einmal mehr. <<do m6.reach>> | She puts the cup on the step and walks across the landing. Nine steps. She doesn't even count them any more.
+~: Ihre Finger finden den Türrahmen. An der untersten Kerbe bleiben sie liegen. | Her fingers find the door frame. They come to rest on the lowest notch.
+wenna: Das zweite Wort hat er selbst geritzt. Seine Kerbe ist da oben, die ohne Namen. Er hat gesagt, er gehört da runter. | He cut the second word himself. His own notch is up there, the one with no name. He said he belonged down here.
+
+== m6.wenna.who
+wenna: Jorin. So heißt er. Falls er es dir nicht gesagt hat. | Jorin. That's his name. In case he didn't tell you.
+* Du bist Ilyra Voss. | You're Ilyra Voss.
+* Er lässt fragen, ob du immer noch so furchtbaren Tee kochst. | He wants to know if you still make such terrible tea. -> tea
+* Wer bist du? | Who are you? -> who
+wenna: Ilyra Voss ist tot. Es gibt eine amtliche Meldung. Er hat sie selbst geschrieben. | Ilyra Voss is dead. There's an official report. He wrote it himself.
+-> talked
+@who
+wenna: Jemand, der sich um eins verzählt hat. | Someone who was out by one.
+-> talked
+@tea
+~: Das trifft. Man sieht es nur an der Tasse. | That goes in. You can only tell by the cup.
+wenna: Das hat er gesagt? | He said that?
+@talked
+wenna: Dann hat er dich gefunden. Und du bist wieder raufgekommen. Hat er ... | So he found you. And you came back up. Did he ...
+~: Sie bringt die Frage nicht zu Ende. | She doesn't finish the question.
+* [!c2.jorin.fought] Er hat geredet. | He talked.
+* [c2.jorin.fought] Ich hab zugeschlagen. Er hat mir die Klinge weggenommen und weitergeredet. | I went for him. He took my blade away and carried on talking.
+* [c2.glove.back] Er hat gefragt, ob dem Kind noch kalt ist. | He asked if the child was still cold. -> cold
+wenna: Das war schon immer das Schlimmste. Wenn er ruhig geworden ist. | That was always the worst of it. When he went quiet and calm.
+-> END
+@cold
+~: Sie dreht den Kopf weg. Das ist unnötig, sie kann dich ja nicht sehen. Sie tut es trotzdem. | She turns her head away. There's no need to, she can't see you. She does it anyway.
+
+== m6.wenna.night
+~: Sie dreht die Tasse, bis der Henkel wieder da ist, wo er war. | She turns the cup until the handle is back where it was.
+* Er sagt, ich soll dich fragen, womit die Lampe gebrannt hat. | He says to ask you what the lamp was burning.
+* Erzähl mir von der Nacht. | Tell me about that night. -> night
+~: Sie stellt die Tasse ab. Sie trifft die Stufe erst beim zweiten Mal. | She puts the cup down. She only finds the step at the second try.
+wenna: Das kommt zum Schluss. Sonst komm ich nicht bis dahin. | That comes last. Or I won't get that far.
+@night
+wenna: Achtundzwanzig Sitze. Ich hab dreimal gezählt, unten an der Tür, jedem die Hand auf den Kopf. Es wurden nicht weniger. | Twenty-eight seats. I counted three times, down by the door, my hand on every head. There were never any fewer of you.
+wenna: Zuletzt standen am Kai noch zwei. Ein großes Kind und ein kleines. | In the end there were two left on the quay. A big one and a little one.
+wenna: Ich hab gesagt, ich komm wieder, bevor die Lampe ausgeht. Da hat er dich hochgehoben und mir hingehalten. | I said I'd be back before the lamp went out. And he picked you up and held you out to me.
+* Warum hast du ihn stehen lassen? | Why did you leave him standing there?
+* Er war elf. | He was eleven. -> eleven
+* ... | ... -> eleven
+wenna: Weil er gesagt hat: Los. Und weil ich froh war, dass es jemand gesagt hat. | Because he said: go. And because I was glad that somebody had said it.
+-> END
+@eleven
+wenna: Elf und zwei Monate. Er hat gesagt: Los. Und ich war froh, dass es jemand gesagt hat. | Eleven years and two months. He said: go. And I was glad that somebody had said it.
+
+== m6.wenna.back
+wenna: Sie waren hinter uns her. Ich hab das Schiff ins Salz gesetzt und euch zu Fuß weggebracht. Die Kleinen getragen, immer zwei. | They were after us. I put the ship down in the salt and got you away on foot. Carried the little ones, two at a time.
+wenna: Neunzehn Stunden. Dann war ich wieder am Kai. | Nineteen hours. Then I was back on the quay.
+~: Sie hält die Hand flach in die Luft, über etwas, das nicht da ist. | She holds her palm flat in the air, over something that isn't there.
+wenna: Kein Mensch. Und die Lampe war aus. | Not a soul. And the lamp was out.
+wenna: Aber das Glas war noch warm. | But the glass was still warm.
+* ... | ...
+* Wie lange brennt so eine Lampe? | How long does a lamp like that burn?
+wenna: Zehn Stunden. Dann ist das Öl alle. | Ten hours. Then the oil's gone.
+~: Du rechnest. Sie lässt dir die Zeit dafür. | You do the sum. She gives you the time for it.
+wenna: Ich hab die Schale ausgekippt. Dochte. Späne vom Geländer. Ein Schuh. Die Knöpfe von seinem Mantel, bis auf einen halben. | I tipped out the bowl. Wicks. Splinters off the railing. A shoe. The buttons from his coat, all but one half.
+wenna: Neun Stunden. Damit ich den Kai finde. | Nine hours. So that I'd find the quay.
+
+== m6.wenna.us
+wenna: Danach hab ich euch verteilt. Achtundzwanzig Türen, zwanzig Welten. Und jedem das Lied aus dem Kopf genommen, damit euch keiner daran findet. | After that I spread you out. Twenty-eight doors, twenty worlds. And took the song out of every head, so that nobody could find you by it.
+wenna: Bei dir hat es nicht richtig gehalten. Du hast im Schlaf gesummt. | It never quite held with you. You hummed in your sleep.
+* Du hast mich die ganze Zeit erkannt. | You knew it was me the whole time.
+* Du hast mir alles weggenommen. | You took everything away from me. -> took
+wenna: Am Schritt. Da hattest du am Turm noch gar nicht geklopft. | By your step. You hadn't even knocked at the tower yet.
+-> eyes
+@took
+wenna: Ja. Es sollte weg sein, damit du noch da bist. Ich hab keine bessere Rechnung gefunden. | Yes. It had to be gone so that you'd still be here. I never found a better sum.
+@eyes
+* Und deine Augen? | And your eyes?
+* Und er? | And him?
+wenna: Vor zwei Jahren stand er vor mir. Ich hab mich gefreut. Eine ganze Sekunde lang. | Two years ago he was standing in front of me. I was happy. For one whole second.
+wenna: Er hat gesagt, dann muss ich den leeren Kai nicht mehr sehen. Er hat es nett gemeint. | He said, this way I wouldn't have to look at the empty quay any more. He meant it kindly.
+~: Sie fasst nicht an die Binde. Sie lässt die Hände, wo sie sind. | She doesn't touch the blindfold. She leaves her hands where they are.
+
+== m6.wenna.choice
+~: Unten im Haus schlägt eine Tür, vom Wind. Sie wartet, bis es wieder still ist. Dann macht sie den Rücken gerade. | A door bangs somewhere downstairs, in the wind. She waits until it's quiet again. Then she straightens her back.
+wenna: So. Jetzt du. | There. Now you.
+* Du hast achtundzwanzig von uns rausgebracht. | You got twenty-eight of us out. <<set c2.ilyra.forgive>>
+* Du hättest umdrehen müssen. | You should have turned round. -> turned <<set c2.ilyra.blame>>
+* (Dich neben sie setzen.) | (Sit down next to her.) -> sit <<set c2.ilyra.silent>>
+wenna: Lass das. Ich hab mich an die andere Zahl gewöhnt. | Don't. I've got used to the other number.
+~: Aber sie hält dir ihre Tasse hin. Der Tee ist kalt. Er ist immer noch furchtbar. | But she holds out her cup to you. The tea is cold. It's still terrible.
+-> END
+@turned
+wenna: Ja. | Yes.
+~: Sie wartet, ob noch etwas kommt. Dann nickt sie, als hättest du ihr etwas zurückgegeben, das ihr gehört. | She waits to see if there's more. Then she nods, as if you had given back something that belongs to her.
+wenna: Das hat mir noch keiner gesagt. Alle waren immer so freundlich. | Nobody's ever said that to me. Everyone has always been so kind.
+-> END
+@sit
+~: Die Stufe ist schmal. Ihre Schulter ist spitz und warm. <<do m6.beside>> | The step is narrow. Her shoulder is sharp and warm.
+~: Nach einer Weile summt sie. Vier Töne. Vor dem fünften hört sie auf, und du nimmst ihn. | After a while she hums. Four notes. She stops before the fifth, and you take it.
+
+== m6.wenna.him
+wenna: Willst du wissen, wie er war? | Do you want to know what he was like?
+* Ja. | Yes.
+* Ich weiß, wie er ist. | I know what he is like. -> now
+wenna: Er hat beim Essen gezählt, ob alle was haben. Das letzte Stück Brot hat er weitergegeben und gesagt, er mag kein Brot. | At meals he counted whether everyone had some. He'd pass on the last piece of bread and say he didn't like bread.
+wenna: Er mochte Brot. | He liked bread.
+-> roof
+@now
+wenna: Nein. Du weißt, was er tut. | No. You know what he does.
+@roof
+~: Sie steht auf. Es dauert ein bisschen. <<do m6.rises>> | She gets up. It takes a little while.
+wenna: Ihr zwei seid jeden Abend vom Dach gesprungen. Jeden verdammten Abend. | The two of you jumped off the roof every evening. Every blasted evening.
+* Und du hast es uns verboten. | And you forbade it.
+* Vom Dach? | Off the roof?
+wenna: Nein. Ich hab euch das Landen beigebracht. | No. I taught you how to land.
+wenna: Deine Beine wissen das noch. Komm. <<set m6.truth>> | Your legs still know. Come on.
+
+# --- On the roof.
+$m6.leap.1 = Das Loch da oben? Das wart ihr. Die eine Landung, die nicht geklappt hat. | That hole up there? That was you two. The one landing that didn't work out.
+$m6.leap.2 = Nicht springen wollen. Drüben sein wollen. | Don't want to jump. Want to be across.
+$m6.leap.3 = Na also. Jetzt zum Lampenmacher, und dann weiter zum Kai. Ich nehm die Treppe. | There you are. Now across to the lampmaker's, and on to the quay. I'll take the stairs.
+$m6.leap.4 = Noch mal. Runterfallen konntet ihr schon immer. | Again. Falling was never your problem.
+$m6.leap.5 = Dann eben unten herum. Der Kai läuft nicht weg. | Along the ground, then. The quay isn't going anywhere.
+$m6.roofs.1 = Bitte sag mir, dass das Absicht ist. | Please tell me that this is deliberate.
+$m6.roofs.2 = Ich hatte dich auf dem Boden abgelegt. Als Eintrag. | I had you filed under ground level.
+
+# --- At the berth.
+== m6.lamp
+~: Wenna geht bis an die Kante. Sie zählt die Schritte, man sieht es an den Lippen. | Wenna walks right to the edge. She is counting the steps, you can see it on her lips.
+wenna: Steht der Koffer noch da? | Is the suitcase still there?
+* Ja. | Yes.
+* Wem gehört er? | Whose is it?
+wenna: Den hat er für dich gepackt. Beides konnte er nicht tragen. Du warst schwer wie zwei Häuser, hat er immer gesagt. | He packed it for you. He couldn't carry both. Heavy as two houses, he always said you were.
+~: Sie holt eine kleine Flasche aus dem Mantel. Das Glas ist blank gerieben, wie etwas, das man jeden Tag in der Hand hat. | She takes a small flask out of her coat. The glass is rubbed bright, like a thing that's held every day.
+wenna: Gutes Öl. Seit zwei Jahren steh ich jeden Abend hier und nehm es wieder mit heim. | Good oil. For two years I've stood here every evening and taken it home again.
+* Warum? | Why?
+* Soll ich? | Shall I? -> shall
+wenna: Eine Lampe heißt, dass jemand kommt. Ich wollte nicht noch mal lügen. | A lamp means that someone is coming. I didn't want to lie a second time.
+-> give
+@shall
+wenna: Das frag ich mich seit zwei Jahren. | I've been asking myself that for two years.
+@give
+~: Sie drückt dir die Flasche in die Hand. <<item m6.flask; set m6.flask>> | She presses the flask into your hand.
+wenna: Ich sag nichts dazu. Ich seh es ja nicht einmal. | I won't say a word. I can't even see it.
+
+== m6.lamp.lit
+wenna: Es riecht wie damals. | It smells the way it did then.
+~: Drüben in der Stadt geht eine zweite an, groß wie ein Haus. Dann, weit draußen im Nebel, pfeift jemand. Zwei Töne. <<do m6.whistles>> | Over in the town a second one comes on, as big as a house. Then, far out in the fog, someone whistles. Two notes.
+~: Wennas Hand schließt sich um deinen Arm. | Wenna's hand closes round your arm.
+wenna: War das der Wind? | Was that the wind?
+* Nein. | No. -> no
+* Ja. | Yes. -> wind
+* (Zurückpfeifen.) | (Whistle back.) -> back
+@back
+~: Du pfeifst. Mach den Mund, als wärst du beleidigt. Es kommt nichts mehr zurück, aber es ist eine andere Stille als vorher. <<do m6.answers; set c2.whistled.back>> | You whistle. Do your mouth like you're offended. Nothing more comes back, but it's a different silence from before.
+-> stay
+@wind
+wenna: Du lügst wie er. Viel zu freundlich. | You lie the way he does. Much too kindly.
+-> stay
+@no
+~: Sie sagt nichts. Sie lässt nur den Arm nicht los. <<set c2.whistle.told>> | She says nothing. She just doesn't let go of your arm.
+@stay
+wenna: Geh schlafen. Ich bleib hier, bis sie ausgeht. | Go and get some sleep. I'll stay until it burns out.
+
+== m6.lamp.dark
+wenna: Gut. Dann lügt heute wenigstens keiner. | Good. Then at least nobody's lying tonight.
+~: Weit draußen im Nebel steht ein rotes Licht. Es steht da eine ganze Weile. | Far out in the fog there's a red light. It stands there for quite a while.
+wenna: Ist da was? | Is something out there?
+* Er ist da. | He's there.
+* Nichts. | Nothing. -> nothing
+~: Sie hebt die Hand. Nicht hoch. Nur so weit, dass es noch kein Winken ist. Dann ist das Licht weg. <<do m6.gone; set c2.dark.told>> | She raises her hand. Not high. Just short of a wave. Then the light is gone.
+-> stay
+@nothing
+wenna: Du lügst wie er. Viel zu freundlich. | You lie the way he does. Much too kindly.
+@stay
+wenna: Behalt die Flasche. Öl wird nicht schlecht. | Keep the flask. Oil doesn't go off.
+
+$m6.lamp.m31 = Ich bringe sie nach Hause. Sie sagt, sie braucht mich nicht. Ich habe es zur Kenntnis genommen. | I shall see her home. She says she doesn't need me. I have made a note of that.
+== m6.wenna.late
+[c2.lamp.lit] wenna: Sie flackert nicht mehr. Hörst du? Wenn sie ruhig brennt, summt das Glas. | It's stopped flickering. Can you hear? When it burns steady, the glass hums.
+[!c2.lamp.lit] wenna: Ich steh hier nur. Das darf man. | I'm only standing here. That's allowed.
+[c2.ilyra.blame] wenna: Und du hattest recht, vorhin. Ich sag das nur, damit du nicht wach liegst. | And you were right, before. I'm only saying it so you won't lie awake.
+[c2.ilyra.forgive] wenna: Achtundzwanzig. Ich probier die Zahl gerade aus. | Twenty-eight. I'm just trying the number on.
+[c2.ilyra.silent] wenna: Du sitzt gut neben jemandem. Das kann nicht jeder. | You're good at sitting next to people. Not everyone is.
+
+# --- Aboard, late.
+== m6.late.dax
+~: Dax sitzt auf der Rampe und tut so, als würde er ein Scharnier ölen. | Dax is sitting on the ramp pretending to oil a hinge.
+dax: Ich hab die Tür offen gelassen. | I left the door open.
+* Ist mir aufgefallen. | I noticed.
+* Du hast gewartet. | You waited up. -> waited
+dax: Es zieht. Ich sag's nur. | There's a draught. I'm just saying.
+-> END
+@waited
+dax: Das Scharnier hat gewartet. | The hinge waited up.
+
+$m6.late.plate = Auf dem Tisch steht dein Teller, mit einem zweiten zugedeckt. Es ist noch warm. | Your plate is on the table, covered with a second one. It's still warm.

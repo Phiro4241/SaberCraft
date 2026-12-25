@@ -328,6 +328,51 @@ def musicbox(rng, i):
     return hall(sing("musicbox", LULLABY, 60 / 74, 3, .7, oct=1, tail=2.5) + .01 * hiss(60 / 74 * 16 + 3.1, 2000, 8000, rng), "room", .35, .5)
 
 
+def whistled(rng, notes, air=.16, wobble=.004):
+    """Lips, not an instrument: a sine with breath round it. ``notes``: ``[(from second, to second, Hz, how much of it comes out)]``."""
+    s = notes[-1][1] + .25
+    t = axis(s)
+    x = np.zeros(len(t))
+    points = []
+
+    for a, b, hz_, _ in notes:
+        points += [(a, hz_ * .97), (a + .05, hz_), (b, hz_ * .995)]
+
+    pitch = curve(t, points) * (1 + wobble * slow_noise(len(t), 6, rng))
+    level = np.zeros(len(t))
+
+    for a, b, _, much in notes:
+        level += much * np.clip((t - a) / .035, 0, 1) * np.clip((b - t) / .07, 0, 1) * (t >= a) * (t <= b)
+
+    x += sine(pitch) * level + .06 * sine(pitch * 2) * level
+    breath = np.zeros(len(t))
+
+    for a, b, _, _ in notes:
+        breath += np.clip((t - a + .04) / .04, 0, 1) * np.clip((b + .05 - t) / .1, 0, 1) * (t >= a - .04) * (t <= b + .05)
+
+    return x + hiss(s, 1500, 7000, rng, -2) * breath * air
+
+
+@sound("whistle", .3, range_=24, subtitle=True)
+def whistle(rng, i):
+    """Two notes; somebody is called."""
+    return hall(whistled(rng, [(.03, .30, 1760, .85), (.33, .86, 2349, 1)]), "room", .3, .7)
+
+
+@sound("whistle_try", .26, range_=16)
+def whistle_try(rng, i):
+    """Mostly air, and at the end nearly a note."""
+    return hall(whistled(rng, [(.03, .32, 1650, .05), (.42, .80, 2050, .22)], .42, .03), "room", .2, .4)
+
+
+@sound("musicbox_stuck", .45, range_=20, subtitle=True)
+def musicbox_stuck(rng, i):
+    """Three notes, and a tooth that is not there."""
+    x = sing("musicbox", "A4:1 D5 C5:.5 |", 60 / 74, 3, .7, oct=1, tail=1.6)
+    put(x, 60 / 74 * 2.62, hiss(.02, 1200, 5000, rng) * np.linspace(1, 0, int(round(.02 * RATE))), .5)
+    return hall(x + .008 * hiss(len(x) / RATE, 2000, 8000, rng)[:len(x)], "room", .3, .5)
+
+
 # --- Light -------------------------------------------------------------------------------------------------------
 
 @sound("lamp_on", .55, range_=20, subtitle=True)
