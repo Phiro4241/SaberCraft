@@ -75,6 +75,11 @@ public final class Course {
 		return new Course(name, gates);
 	}
 
+	/** A course through gates that someone set up by hand (their feet, the way one drives through). */
+	public static Course through(String name, List<Gate> gates) {
+		return new Course(name, gates);
+	}
+
 	private static Vec3 spline(Vec3 a, Vec3 b, Vec3 c, Vec3 d, double t) {
 		double t2 = t * t;
 		double t3 = t2 * t;

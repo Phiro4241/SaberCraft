@@ -76,7 +76,7 @@ public final class OsmaraBlocks {
 
 		String name = cube.name();
 
-		if (name.startsWith("hull") || name.startsWith("imp_") || name.startsWith("machine") || name.equals("grating") || name.startsWith("deck") || name.equals("portholes")) {
+		if (name.startsWith("hull") || name.startsWith("imp_") || name.startsWith("machine") || name.equals("grating") || name.startsWith("deck") || name.equals("portholes") || name.equals("liner_wall") || name.equals("liner_low") || name.equals("gauge_low") || name.equals("gauge_high")) {
 			return net.minecraft.world.level.block.SoundType.COPPER;
 		}
 
@@ -299,6 +299,22 @@ public final class OsmaraBlocks {
 	/** Plaster without a single damaged spot (the first variant alone): houses as they were when they were new. */
 	public static final Cube PLASTER_SAND_WHOLE = cube("plaster_sand_1");
 	public static final Cube PLASTER_BLUE_WHOLE = cube("plaster_blue_1");
+
+	// --- Salt flats, the great wreck, the tide gauge -------------------------------------------------
+
+	/** Coloured crusts round the pools of the salt flats; halite in clear cubes. */
+	public static final Cube SALT_ROSE = cube("salt_rose", 2);
+	public static final Cube SALT_OCHRE = cube("salt_ochre", 2);
+	public static final Cube SALT_GREEN = cube("salt_green");
+	public static final Cube SALT_CRYSTAL = cube("salt_crystal", 2);
+	/** A passenger ship from inside: cream panels over sea green ones; floor cloth in large checks. */
+	public static final Cube LINER_WALL = cube("liner_wall", 3);
+	public static final Cube LINER_LOW = cube("liner_low", 2);
+	public static final Cube LINER_FLOOR = cube("liner_floor", 2);
+	/** An old station's oil paint: bottle green below, cream above; red rubber with studs. */
+	public static final Cube GAUGE_LOW = cube("gauge_low", 2);
+	public static final Cube GAUGE_HIGH = cube("gauge_high", 2);
+	public static final Cube GAUGE_FLOOR = cube("gauge_floor");
 
 	// --- Families ----------------------------------------------------------------------------------
 

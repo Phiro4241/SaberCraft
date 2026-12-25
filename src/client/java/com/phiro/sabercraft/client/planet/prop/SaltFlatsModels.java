@@ -6,5 +6,7 @@ final class SaltFlatsModels {
 	}
 
 	static void init() {
+		WreckModels.init();
+		FlatsLand.init();
 	}
 }
