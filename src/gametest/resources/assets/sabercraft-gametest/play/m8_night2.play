@@ -5,7 +5,7 @@ lang en
 enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap
 easy
 until at:m8.dusk 5
-talking 60; wait 10; shot night2_dusk
+talking 60; wait 10; shot night2_dusk; fps; tally
 through 1 1 1 1 1; until at:m8.quay 90
 wait 30; die; wait 60; until at:m8.quay 20; wait 40
 until tmp.m8.on 25; shot night2_quay1
@@ -26,12 +26,12 @@ reach m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.ech
 easy
 wait 30; die; wait 60; until at:m8.landing 20; wait 40
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-wait 40; shot night2_land
+wait 40; shot night2_land; fps; tally
 bot 200 tmp.m8.beaten; tally; until at:m8.dark 40
 reach m8.dark c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap
 easy
 until m8.memory 40; watch; wait 30
-hold h; until tmp.m8.shone 10; wait 10; shot night2_light; release
+hold h; until tmp.m8.shone 10; wait 10; shot night2_light; fps; tally; release
 talking 12; wait 6; through 1 1 1; until at:m8.relight 10
 reach m8.relight c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,skill.lamplight,m8.memory
 easy
@@ -95,7 +95,7 @@ until tmp.m8.swing>=321 8; use m8.pull
 until tmp.m8.end 5; talking 10; through 1 1 1; until at:m8.falls 10; watch; until at:m8.silence 10; expect c2.oswin.dead
 reach m8.silence c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,skill.lamplight,m8.memory,m8.elin.aboard,c2.oswin.dead
 easy
-wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; shot night2_silence
+wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; shot night2_silence; fps; tally
 at 331 86 264.6 -90 3; until at:m8.comes 6
 reach m8.comes c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,skill.lamplight,m8.memory,m8.elin.aboard,c2.oswin.dead
 easy
@@ -104,7 +104,7 @@ watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken
 reach m8.heads c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,skill.lamplight,m8.memory,m8.elin.aboard,c2.oswin.dead,c2.taken.wenna
 easy
 wait 20; quit; wait 40; again; until at:m8.heads 20; wait 60
-wait 80; shot night2_heads1
+wait 80; shot night2_heads1; fps; tally
 at 316.4 86 266.8; wait 50
 at 326.6 86 262.4; wait 50; shot night2_heads2
 at 311 86 273.6; wait 50

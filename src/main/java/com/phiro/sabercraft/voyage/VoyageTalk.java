@@ -15,7 +15,7 @@ final class VoyageTalk {
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
-	private final List<String> people;
+	private List<String> people;
 	private final @Nullable Runnable then;
 	private int at;
 	private Script.@Nullable Say line;
@@ -37,6 +37,8 @@ final class VoyageTalk {
 
 	void begin() {
 		Vec3 feet = this.session.pos();
+		// (Whoever goes about their day at the other end of the town has no part in it: else it would be over at once.)
+		this.people = this.people.stream().filter(key -> !this.gone(key)).toList();
 
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
@@ -71,13 +73,16 @@ final class VoyageTalk {
 
 		// Taken away (put in another place by something else): it is over.
 		for (String key : this.people) {
-			Actor actor = this.session.actor(key);
-
-			if (actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > 24.0) {
+			if (this.gone(key)) {
 				this.close(true);
 				return;
 			}
 		}
+	}
+
+	private boolean gone(String key) {
+		Actor actor = this.session.actor(key);
+		return actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > 24.0;
 	}
 
 	/** Works on through the script to the next line that is said. */
