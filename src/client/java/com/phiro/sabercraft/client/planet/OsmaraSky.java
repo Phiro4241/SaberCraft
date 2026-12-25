@@ -135,7 +135,7 @@ public final class OsmaraSky {
 		return lerp(Math.clamp((day - 0.34F) / 0.6F, 0.0F, 1.0F), 0x24474E, 0xC6CEC6);
 	}
 
-	private static int fog(double hour, float partial) {
+	static int fog(double hour, float partial) {
 		int c = rgb(hour, 1);
 		float storm = OsmaraClient.weather(partial);
 

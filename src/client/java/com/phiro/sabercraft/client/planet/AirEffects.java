@@ -22,6 +22,7 @@ public final class AirEffects {
 	}
 
 	static void init() {
+		ActorScene.layer(PlainSea::draw);
 		ActorScene.layer(Motes::draw);
 		ActorScene.layer(Puffs::draw);
 		VoyageEffects.add("dust", (level, at, size) -> cloud(level, at, size, 9, DUST, 0.55, 0.05, 26, 0.0));
