@@ -106,6 +106,24 @@ public final class AreaWalk {
 					i += 4;
 					count(n);
 				}
+				case "hover" -> {
+					int[] n = numbers(args, i + 1, 4);
+					i += 4;
+
+					for (int x = n[0]; x <= n[2]; x++) {
+						for (int z = n[1]; z <= n[3]; z++) {
+							for (int y = 40; y < 140; y++) {
+								if (map.at(x, y, z).is(Blocks.SNOW) && !map.at(x, y - 1, z).blocksMotion()) {
+									System.out.println("thin ground over nothing " + x + " " + y + " " + z);
+								}
+							}
+						}
+					}
+				}
+				case "hung" -> {
+					hung(numbers(args, i + 1, 4), java.util.Set.of(args[i + 5].split(",")));
+					i += 5;
+				}
 				case "near" -> {
 					near(args[i + 1], numbers(args, i + 2, 4), Double.parseDouble(args[i + 6]));
 					i += 6;
@@ -160,6 +178,20 @@ public final class AreaWalk {
 			}
 		}));
 		System.out.println(all[0] + " props " + kinds);
+	}
+
+	/** Things for walls that have no wall behind them (a window, or nothing). */
+	private static void hung(int[] box, java.util.Set<String> kinds) {
+		map.allProps().forEach(list -> list.forEach(p -> {
+			if (kinds.contains(p.type().id) && p.x() >= box[0] && p.x() < box[2] && p.z() >= box[1] && p.z() < box[3]) {
+				double a = Math.toRadians(p.yaw());
+				BlockState behind = map.at((int) Math.floor(p.x() + Math.sin(a)), (int) Math.floor(p.y() + 0.2), (int) Math.floor(p.z() - Math.cos(a)));
+
+				if (!behind.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) {
+					System.out.printf("hung on nothing: %s %.1f %.1f %.1f yaw %.0f: %s%n", p.type().id, p.x(), p.y(), p.z(), p.yaw(), behind.getBlock().getDescriptionId());
+				}
+			}
+		}));
 	}
 
 	/** Props of one kind (a prefix) in a box that stand closer together than so many blocks. */

@@ -59,7 +59,9 @@ final class Under {
 		c.prop("doll", 526.7, y, 402.4, -60, 3);
 		c.prop("bucket", 532.4, y, 400.4, 0, 0);
 		c.prop("shells", 532.0, y, 403.6, 0, 1);
-		c.prop("drawings", 522.5, y + 0.8, 401.9, 0, 9);
+		// A wind break of old boards, full of drawings.
+		c.fill(521, y - 1, 400, 523, y + 1, 400, (a, b, d) -> c.open(a, b, d) ? a == 522 ? OsmaraBlocks.BOATWOOD.full() : OsmaraBlocks.DRIFTWOOD.full() : null);
+		c.prop("drawings", 522.5, y + 0.9, 401.5, 0, 9);
 		c.prop("stool", 522.6, y, 403.4, 0, 1);
 		c.prop("mist_float_candles", 523.4, y, 402.0, 0, 2);
 		Building.span(c, "span_flags", 526.4, y + 3.4, 399.4, 533.6, y + 3.0, 405.4, 3);

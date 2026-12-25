@@ -244,6 +244,14 @@ final class Ship {
 			}
 		}
 
+		// Ropes round it, a glass, something to sit on: whoever has the watch stays till morning.
+		c.prop("railing_rope_2", 537.5, 99, 389.12, 0, 1);
+		c.prop("railing_rope_2", 537.5, 99, 393.88, 180, 2);
+		c.prop("railing_rope_2", 535.12, 99, 391.5, 90, 3);
+		c.prop("railing_rope_2", 539.88, 99, 391.5, -90, 4);
+		c.prop("telescope", 538.6, 99, 392.6, -50, 1);
+		c.prop("cushions", 535.8, 99, 391.6, 0, 3);
+		Building.lamp(c, "lantern", 538.7, 99, 389.6, 0, 1);
 		c.mark("view.3", MAST - 0.6, 99, 390.2, 158);
 		c.mark("mist.mast", MAST - 0.6, 99, 392.9, 20);
 

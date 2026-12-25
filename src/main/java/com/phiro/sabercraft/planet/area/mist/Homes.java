@@ -65,7 +65,7 @@ final class Homes {
 		c.prop("map_wall", 553.5, y + 1.0, 426.6, -90, 1);
 		c.prop("coat_rack", 553.5, y, 429.9, -90, 5);
 		c.prop("oq_boots", 553.4, y, 430.2, -90, 2);
-		c.prop("clock_wall", 558.9, y + 2.0, 432.5, 180, 0);
+		c.prop("clock_wall", 559.7, y + 2.0, 432.5, 180, 0);
 		c.prop("lifebuoy", 556.4, y + 1.8, 432.5, 180, 1);
 		Building.lamp(c, "lamp_oil_hung", 555.5, y + 2.4, 428.5, 0, 1);
 		c.prop("basket", 559.6, y, 426.8, 0, 1);
@@ -166,7 +166,7 @@ final class Homes {
 		c.prop("curtain", 504.5, first + 1.0, 383.0, -90, 3);
 		c.prop("kite", 510.6, first + 1.7, 386.5, 180, 1);
 		c.prop("drawings", 504.5, first + 1.1, 381.4, -90, 6);
-		c.prop("photos", 507.2, first + 1.5, 380.5, 0, 3);
+		c.prop("photos", 505.0, first + 1.5, 380.5, 0, 3);
 		c.prop("chest", 512.0, first, 384.0, 90, 0);
 		c.prop("basket", 512.2, first, 385.8, 0, 2);
 		c.prop("shelf_books", 512.5, first + 1.5, 381.9, 90, 4);
@@ -359,7 +359,7 @@ final class Homes {
 		c.prop("rug_round", 577.5, y, 427.5, 0, 0);
 		c.prop("mist_nights", 576.3, y, 424.3, -25, 4);
 		c.prop("cupboard", 576.4, y, 430.6, 205, 1);
-		c.prop("map_wall", 574.6, y + 1.3, 425.6, -45, 4);
+		c.prop("clock_wall", 575.4, y + 1.9, 425.5, 0, 2);
 
 		MistKit.climb(c, "ladder_wood_2", 575, y, 429, Direction.EAST, y + 4);
 		c.clear(575, y + 3, 429, 575, y + 3, 429);
@@ -404,7 +404,7 @@ final class Homes {
 		c.prop("cradle", 519.6, y, 427.2, 20, 1);
 		c.prop("tide_mark", 520.5, y + 0.4, 429.4, 90, 1);
 		c.prop("oq_boots", 515.4, y, 425.6, -90, 1);
-		c.prop("photos", 515.5, y + 1.2, 429.0, -90, 6);
+		c.prop("photos", 515.5, y + 1.2, 430.4, -90, 6);
 		MistKit.climb(c, "ladder_wood_2", 515, y, 425, Direction.SOUTH, top - 1);
 		c.prop("crate_small", 519.4, top, 427.4, 10, 1);
 		c.prop("nest", 518.6, top, 429.5, 0, 1);

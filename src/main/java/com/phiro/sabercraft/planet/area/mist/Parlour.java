@@ -104,8 +104,8 @@ final class Parlour {
 		c.prop("telescope", 554.0, y, 393.3, -90, 1);
 		c.prop("globe_sea", 553.6, y, 389.5, 0, 0);
 		c.prop("bookcase", 551.6, y, 387.3, 0, 3);
-		c.prop("map_wall", 549.4, y + 0.8, 395.4, 180, 0);
-		c.prop("map_wall", 551.4, y + 0.7, 395.4, 180, 2);
+		c.prop("map_wall", 548.0, y + 0.8, 395.4, 180, 0);
+		c.prop("photos", 550.9, y + 1.3, 395.5, 180, 4);
 		c.prop("mist_logs", 552.9, y, 395.1, 180, 0);
 		c.prop("photos", 547.5, y + 1.3, 391.2, -90, 4);
 		c.prop("coat_rack", 547.5, y, 394.8, -90, 3);

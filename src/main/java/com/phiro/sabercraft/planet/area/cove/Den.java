@@ -40,6 +40,7 @@ public final class Den {
 		galleries(c);
 		secret(c);
 		sky(c);
+		brink(c);
 		Growth.build(c);
 		light(c);
 		names(c);
@@ -171,6 +172,41 @@ public final class Den {
 
 		c.prop("motes", x + 0.5, Y + 3, z + 0.5, 0, 1);
 		c.prop("motes", x + 0.2, Y + 9, z + 0.8, 0, 2);
+	}
+
+	/** The cliff's top: no thin ground over the shafts; both of them hidden from whoever flies by. */
+	private static void brink(Canvas c) {
+		for (int x = 54; x <= 124; x++) {
+			for (int z = 424; z <= 494; z++) {
+				for (int y = 60; y <= 124; y++) {
+					if (c.get(x, y, z).is(Blocks.SNOW) && c.open(x, y - 1, z)) {
+						c.air(x, y, z);
+					}
+				}
+			}
+		}
+
+		// The chimney: an old boat somebody left up here, by chance just beside the hole; stones, thorns, a net.
+		put(c, "boat_row_upturned", 68.6, 440.4, 124, 24, 2);
+		put(c, "driftwood_big", 60.6, 433.6, 124, 70, 1);
+		put(c, "cairn", 69.4, 436.8, 124, 0, 2);
+		put(c, "net_heap", 66.8, 443.2, 124, 40, 1);
+
+		// The hole over the deck: a rim of stones, thorns that lean over it.
+		double[][] rim = {{58.6, 440.8, 0}, {60.2, 443.6, 1}, {63.2, 433.2, 2}, {58.4, 437.0, 1}, {79.0, 446.6, 0}, {86.6, 450.6, 1}, {84.6, 446.2, 2}, {80.0, 453.0, 1}, {86.0, 453.4, 0}, {78.4, 450.4, 2},
+				{83.0, 454.0, 2}, {81.8, 445.0, 1}};
+
+		for (int i = 0; i < rim.length; i++) {
+			put(c, rim[i][2] == 0 ? "rock_big" : rim[i][2] == 1 ? "shrub_dry" : "rock_cluster", rim[i][0], rim[i][1], 124, i * 67 % 360, i);
+		}
+
+		for (int i = 0; i < 14; i++) {
+			double a = i * 2.399;
+			double r = 5.0 + Noise.hash(i, 1, 0, 8533) * 4.0;
+			double mx = i % 2 == 0 ? 63.5 : 82.5;
+			double mz = i % 2 == 0 ? 438.5 : 449.5;
+			put(c, i % 5 == 0 ? "tuft_flower" : "tuft", mx + Math.cos(a) * r, mz + Math.sin(a) * r, 124, i * 40, i);
+		}
 	}
 
 	/** Lamps over the deck and the corners where people work, and the faint light that lets one see how large the cave is. */
