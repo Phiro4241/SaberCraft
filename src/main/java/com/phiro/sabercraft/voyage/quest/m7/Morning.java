@@ -76,7 +76,7 @@ public final class Morning {
 		String id = "m7.see." + what;
 
 		if (!s.has(id)) {
-			s.spot(id, at).text("m7.look").radius(0.7F).then(x -> {
+			s.spot(id, Where.falcon(at.x, at.y, at.z, 0.0F)).text("m7.look").radius(0.7F).then(x -> {
 				x.set(id);
 				x.unspot(id);
 				x.bark("me", id);

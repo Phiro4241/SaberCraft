@@ -2,7 +2,6 @@ package com.phiro.sabercraft.voyage.quest;
 
 import java.util.List;
 
-import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Hooks;
@@ -226,7 +225,8 @@ public final class Mission7 {
 			return;
 		}
 
-		Vec3 at = Where.of("town.workshop.bench").step(0.0, 1.0, 0.9).at();
+		// (With their place: the player is still aboard when this stage begins.)
+		Where at = Where.of("town.workshop.bench").step(0.0, 1.0, 0.9);
 
 		if (!s.has("m7.note")) {
 			s.spot("m7.note", at).text("m7.note").radius(0.8F).then(x -> x.talk("m7.note", () -> {
@@ -237,8 +237,8 @@ public final class Mission7 {
 			return;
 		}
 
-		Vec3 left = Where.of("town.workshop.bench").step(0.55, 1.0, 0.9).at();
-		Vec3 right = Where.of("town.workshop.bench").step(-0.55, 1.0, 0.9).at();
+		Where left = Where.of("town.workshop.bench").step(0.55, 1.0, 0.9);
+		Where right = Where.of("town.workshop.bench").step(-0.55, 1.0, 0.9);
 		s.spot("m7.coil", left).text("m7.coil").radius(0.4F).hold(6).then(x -> {
 			x.unspot("m7.coil");
 			x.unspot("m7.pretty");
