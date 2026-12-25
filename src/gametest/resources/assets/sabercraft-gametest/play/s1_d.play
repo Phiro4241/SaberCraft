@@ -1,6 +1,7 @@
 # The night on the fog: strayed too far, left and come back at sea and on the bank, loud, too close, and the line that goes.
 lang en
 soft
+loose on
 small on
 enter - skills
 done m1 m2
@@ -34,7 +35,7 @@ wait 60
 expect at:s1.tow
 shot s1d_tow_again
 # (Nobody drives: the line goes; then close enough for another.)
-until s1.snaps 60
+until s1.snaps>=1 60
 wait 30
 shot s1d_snapped
 ride hold @s1.calf 40 5 0.5 s1.never
@@ -43,6 +44,7 @@ stage s1.bank
 talking 10
 through 1 1
 wait 20
+at 563.2 70 497.4 0 0
 use s1.knot.0
 wait 40
 quit

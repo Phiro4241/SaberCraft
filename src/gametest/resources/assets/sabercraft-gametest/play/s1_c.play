@@ -43,15 +43,24 @@ through 1 1 1
 wait 10
 use s1.harpoon
 wait 30
+at 556.9 70 504.2 0 0
+look 558.5 71 502.5
+wait 6
+shot s1c_before
 use s1.strike
 wait 60
 shot s1c_struck
 until at:s1.home 30
-wait 120
+wait 100
 shot s1c_dark1
-wait 120
+ride hold 598/502 25 5 0.45
+ride hold 608/480 25 5 0.45
 shot s1c_dark2
-until at:s1.end 60
+ride hold 600/462 25 5 0.45
+ride hold 580/454 25 5 0.45
+shot s1c_dark3
+ride hold 552/452 40 3 0.45 at:s1.end
+until at:s1.end 10
 wait 80
 shot s1c_end0
 talking 60

@@ -787,7 +787,7 @@ public final class VoyagePlay {
 		}
 	}
 
-	/** ride hold @key|x/z seconds near fastest [cond]: steers after someone (or to a point) and stays that near, never faster than that, until the condition holds. */
+	/** ride hold @key|x/z seconds near fastest [cond]: steers after someone (or to a point, until it is there) and stays that near, never faster than that, until the condition holds. */
 	private void holds(String[] words) {
 		int ticks = (int) (Double.parseDouble(words[3]) * 20.0);
 		double near = Double.parseDouble(words[4]);
@@ -795,6 +795,14 @@ public final class VoyagePlay {
 
 		for (int i = 0; i < ticks; i++) {
 			if (words.length > 6 && i % 5 == 0 && this.compute(s -> Cond.of(words[6]).test(s))) {
+				break;
+			}
+
+			if (i % 5 == 0 && !words[2].startsWith("@") && this.compute(s -> {
+				String[] xz = words[2].split("/");
+				return Math.hypot(s.pos().x - Double.parseDouble(xz[0]), s.pos().z - Double.parseDouble(xz[1])) < near;
+			})) {
+				// (There.)
 				break;
 			}
 
