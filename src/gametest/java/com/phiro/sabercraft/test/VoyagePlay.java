@@ -207,6 +207,7 @@ public final class VoyagePlay {
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
 			case "ride" -> this.ride(words);
+			case "fly" -> this.fly(command, words);
 			case "craft" -> this.craft(words);
 			case "mark" -> this.mark(words);
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
@@ -229,6 +230,38 @@ public final class VoyagePlay {
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");
+		}
+	}
+
+	/**
+	 * fly turret WAVE | WAVE ..., fly sortie STAGE | STAGE ...: begins one; fly from N: at which wave or stage the
+	 * next begins; fly auto on|off: flown by itself; fly skip: what is to be done is done; fly lose; fly where.
+	 */
+	private void fly(String command, String[] words) {
+		switch (words[1]) {
+			case "turret", "sortie" -> {
+				List<String> script = java.util.Arrays.stream(command.substring(command.indexOf(words[1]) + 6).split("\\|")).map(String::strip).toList();
+				Runnable then = () -> SaberCraft.LOGGER.info("PLAY flight over");
+				this.server(s -> {
+					if (words[1].equals("turret")) {
+						com.phiro.sabercraft.voyage.Flight.turret(s, script, then);
+					} else {
+						com.phiro.sabercraft.voyage.Flight.sortie(s, script, then);
+					}
+				});
+			}
+			case "from" -> this.server(s -> {
+				s.count("flight.turret", (int) number(words, 2, 0));
+				s.count("flight.sortie", (int) number(words, 2, 0));
+			});
+			case "auto" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.auto(words[2].equals("on")));
+			case "skip" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.skip());
+			case "lose" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.lose());
+			case "where" -> {
+				String text = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.where());
+				SaberCraft.LOGGER.info("PLAY {}", text);
+			}
+			default -> throw new IllegalArgumentException("fly " + words[1]);
 		}
 	}
 

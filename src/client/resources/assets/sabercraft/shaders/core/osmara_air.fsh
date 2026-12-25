@@ -629,6 +629,23 @@ void main() {
 		}
 	}
 
+	// Heat over the flats: by day the far ground shines like water that is not there, and wavers.
+	float heat = Sun.w * smoothstep(0.22, 0.55, Sun.y) * (1.0 - Storm.x) * (1.0 - Storm.x);
+
+	if (!open && !sea && heat > 0.01 && end >= far && way.y < 0.0 && way.y > -0.06 && far > 50.0) {
+		float t = Eye.w / 1024.0;
+		float turn = atan(way.z, way.x) * 0.3183099;
+		float low = -way.y;
+		float waver = noise(vec2(turn * 14.0, low * 11.0 - t * 260.0), 0.0).r - 0.5;
+		float ripple = noise(vec2(turn * 31.0 + t * 40.0, low * 37.0 + t * 420.0), 0.0).g - 0.5;
+		float edge = low + waver * 0.013 + ripple * 0.006;
+		float pool = smoothstep(0.44, 0.62, noise(vec2(turn * 5.0, low * 1.7 + 0.31), 0.0).r + ripple * 0.10);
+		float a = heat * smoothstep(0.034, 0.022, edge) * smoothstep(0.0, 0.006, edge) * pool * smoothstep(60.0, 130.0, far) * 0.62;
+		vec3 tone = dome(normalize(vec3(way.x, 0.03 + low * 3.0 + waver * 0.05, way.z)));
+		colour += tone * a * left;
+		left *= 1.0 - a;
+	}
+
 	if (open && Frame.w > 0.0) {
 		float clear = 1.0 - Storm.x;
 		colour += sky(way, clamp(clear * 1.2, 0.0, 1.0)) * left;

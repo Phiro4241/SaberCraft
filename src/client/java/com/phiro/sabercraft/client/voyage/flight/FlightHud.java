@@ -28,7 +28,7 @@ final class FlightHud implements HudElement {
 	private static final int FOE = 0xFF6A4C;
 	private static final int FRIEND = 0x8CF0A8;
 	private static final int SHIELD = 0x6CC8F0;
-	private static final int KEYS = 260;
+	private static final int KEYS = 190;
 
 	private FlightHud() {
 	}
@@ -349,7 +349,7 @@ final class FlightHud implements HudElement {
 
 	private void state(GuiGraphicsExtractor g, Font font, Battle b, @Nullable SortieBattle sortie, int width, int height, float partial) {
 		int middle = width / 2;
-		int y = height - 16;
+		int y = height - 14;
 		boolean low = b.hull < 35.0F;
 		int hull = low ? b.time / 5 % 2 == 0 ? FOE : 0xFFB0A0 : VoyageHud.LAMP;
 		this.lamps(g, middle - 70, y, 35, b.hull / 100.0F, hull, b.hurt < 6 && b.hull < 100.0F && (sortie == null || sortie.shield <= 0.0F));
@@ -359,8 +359,8 @@ final class FlightHud implements HudElement {
 			return;
 		}
 
-		this.lamps(g, middle - 70, y - 9, 35, sortie.shield / 100.0F, SHIELD, sortie.hurt < 6);
-		g.text(font, VoyageClient.text("flight.shield"), middle - 74 - font.width(VoyageClient.text("flight.shield")), y - 10, with(0.75F, VoyageHud.TEXT));
+		this.lamps(g, middle - 70, y - 11, 35, sortie.shield / 100.0F, SHIELD, sortie.hurt < 6);
+		g.text(font, VoyageClient.text("flight.shield"), middle - 74 - font.width(VoyageClient.text("flight.shield")), y - 12, with(0.75F, VoyageHud.TEXT));
 
 		// Torpedoes, one each, and the speed.
 		for (int i = 0; i < SortieBattle.TORPEDOES; i++) {
@@ -434,7 +434,7 @@ final class FlightHud implements HudElement {
 		}
 
 		// The beginning of a wave stands large in the sky for a moment.
-		if (b instanceof TurretBattle guns && guns.rest > 0 && guns.rest < 60 && b.outcome == Battle.Outcome.GOING) {
+		if (b instanceof TurretBattle guns && guns.rest > 0 && guns.rest < 60 && b.hull > 0.0F && b.outcome == Battle.Outcome.GOING) {
 			float t = (60 - guns.rest + partial) / 60.0F;
 			float a = Mth.clamp(Math.min(t * 6.0F, (1.0F - t) * 5.0F), 0.0F, 1.0F);
 			RideHud.big(g, font, words, middle, height / 4, 1.9F + 0.15F * t, with(a, 0xF4EFE4));
@@ -477,20 +477,25 @@ final class FlightHud implements HudElement {
 	}
 
 	private void keys(GuiGraphicsExtractor g, Options o, Font font, int width, int height, float partial) {
+		// (First what one cannot do without, then the rest: few at a time.)
 		float t = FlightClient.age + partial - 30.0F;
+		int part = (int) Math.floor(t / KEYS);
+		t -= part * KEYS;
 
-		if (t < 0.0F || t > KEYS) {
+		if (part < 0 || part > (FlightClient.turret ? 0 : 1)) {
 			return;
 		}
 
-		float in = Mth.clamp(Math.min(t / 12.0F, (KEYS - t) / 20.0F), 0.0F, 1.0F);
+		float in = Mth.clamp(Math.min(t / 12.0F, (KEYS - t) / 14.0F), 0.0F, 1.0F);
 
 		if (FlightClient.turret) {
 			RideHud.card(g, font, width - 12, height - 40, in, new Object[] {"flight.mouse", "flight.key.aim"}, new Object[] {o.keyAttack, "flight.key.fire"});
+		} else if (part == 0) {
+			RideHud.card(g, font, width - 12, height - 40, in, new Object[] {"flight.mouse", "flight.key.steer"}, new Object[] {o.keyUp, o.keyDown, "flight.key.speed"}, new Object[] {o.keyAttack, "flight.key.fire"},
+					new Object[] {o.keySprint, "flight.key.boost"});
 		} else {
-			RideHud.card(g, font, width - 12, height - 40, in, new Object[] {"flight.mouse", "flight.key.steer"}, new Object[] {o.keyUp, o.keyDown, "flight.key.speed"},
-					new Object[] {o.keyLeft, o.keyRight, "flight.key.slide"}, new Object[] {o.keySprint, "flight.key.boost"}, new Object[] {o.keyJump, "flight.key.roll"}, new Object[] {o.keyAttack, "flight.key.fire"},
-					new Object[] {o.keyUse, "flight.key.torpedo"}, new Object[] {o.keyTogglePerspective, "flight.key.view"});
+			RideHud.card(g, font, width - 12, height - 40, in, new Object[] {o.keyUse, "flight.key.torpedo"}, new Object[] {o.keyJump, "flight.key.roll"}, new Object[] {o.keyLeft, o.keyRight, "flight.key.slide"},
+					new Object[] {o.keyTogglePerspective, "flight.key.view"});
 		}
 	}
 }

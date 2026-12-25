@@ -191,10 +191,13 @@ public final class VoyageHud implements HudElement {
 		boolean plain = !FilmPlayer.running() && !client.gui.hud.isHidden() && (client.gui.screen() == null || client.gui.screen().isInGameUi() && !TalkScreen.is(client.gui.screen()));
 
 		if (plain && client.gui.screen() == null) {
-			goals(graphics, font, width);
-			marker(graphics, client, font, width, height, partial);
-			things(graphics, client, width, height, partial);
-			prompt(graphics, client, font, width, height, partial);
+			if (!com.phiro.sabercraft.client.voyage.flight.FlightClient.flying()) {
+				goals(graphics, font, width);
+				marker(graphics, client, font, width, height, partial);
+				things(graphics, client, width, height, partial);
+				prompt(graphics, client, font, width, height, partial);
+			}
+
 			hints(graphics, font, width, height, partial);
 			passing(graphics, client, font, width, height, partial);
 		}

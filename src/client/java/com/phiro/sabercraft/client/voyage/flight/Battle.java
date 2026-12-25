@@ -188,7 +188,7 @@ abstract class Battle {
 		this.dying();
 		this.sparks.tick();
 
-		if (this.hull < 35.0F && !this.lowTold) {
+		if (this.hull < 35.0F && this.hull > 0.0F && !this.lowTold) {
 			this.lowTold = true;
 			this.out.event("hull.low");
 		} else if (this.hull > 60.0F) {

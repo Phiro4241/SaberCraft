@@ -264,6 +264,12 @@ public final class FlightClient implements Seat.Holder {
 
 		@Override
 		public void event(String name) {
+			LAST.add(name);
+
+			if (LAST.size() > 12) {
+				LAST.removeFirst();
+			}
+
 			VoyageClient.send("flight", name);
 		}
 
@@ -298,6 +304,9 @@ public final class FlightClient implements Seat.Holder {
 
 	// --- For the tests -------------------------------------------------------------------------------
 
+	/** What happened last. */
+	private static final java.util.ArrayDeque<String> LAST = new java.util.ArrayDeque<>();
+
 	public static void auto(boolean on) {
 		auto = on;
 	}
@@ -319,7 +328,7 @@ public final class FlightClient implements Seat.Holder {
 	public static String where() {
 		Battle b = battle;
 		return b == null ? "no flight" : (turret ? "turret" : "sortie") + " time " + b.time + " at " + b.at() + " " + b.outcome + " hull " + Math.round(b.hull) + " kills " + b.kills + " ships " + b.ships.size() + " bolts "
-				+ b.bolts.size() + " quads " + FlightScene.quads + " tries " + tries
+				+ b.bolts.size() + " quads " + FlightScene.quads + " tries " + tries + " " + LAST
 				+ (b instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " task " + s.task() + " pos " + s.me.pos() + " in " + s.within() : "") + (FilmPlayer.running() ? " film" : "");
 	}
 }
