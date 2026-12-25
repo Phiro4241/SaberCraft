@@ -30,9 +30,9 @@ final class Night {
 	private Night() {
 	}
 
-	/** A stage of the night: nobody else about, no journeys, the clock stands. */
+	/** A stage of the night: nobody else about, no journeys, the clock stands. (A clear sky: the dust of a storm is seen from above the fog only, and one goes through its top all the time.) */
 	static Quest.Stage at(Quest quest, String id, double hour, float tide) {
-		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide)).tick(Moorings::swim).tick(Night::fell);
+		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.0F).enter(s -> set(s, tide)).tick(Moorings::swim).tick(Night::fell);
 	}
 
 	private static void set(VoyageSession s, float tide) {

@@ -157,7 +157,7 @@ final class Taken {
 				.at(0, s -> with(s, "sefa", sefa -> sefa.act("")))
 				.say(16, "sefa", "m8.film.sefa");
 		// Three breaths under the lamp.
-		film.shot(130, Point.at(336.4, 86.6, 266.2), Point.at(340.0, 89.2, 263.6), Point.at(336.6, 86.6, 266.0), Point.at(340.2, 90.0, 263.8)).without()
+		film.shot(130, Point.at(336.9, 86.7, 265.6), Point.at(339.6, 88.5, 263.0), Point.at(337.0, 86.7, 265.5), Point.at(339.7, 89.0, 262.9)).without()
 				.at(0, s -> with(s, "jorin", jorin -> {
 					jorin.endRide();
 					jorin.at(STOPS);

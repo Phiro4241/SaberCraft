@@ -27,7 +27,7 @@ final class Speech {
 		quest.stage("dusk")
 				.at(s -> PLAYER)
 				.silent().held().empty()
-				.hour(19.2, true).tide(1.0F).weather(0.15F)
+				.hour(19.2, true).tide(1.0F).weather(0.03F)
 				.music("none")
 				.enter(s -> {
 					s.tideFree();

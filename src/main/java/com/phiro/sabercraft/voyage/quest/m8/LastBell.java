@@ -165,9 +165,9 @@ final class LastBell {
 	/** The eighth stroke, together; then the tower goes, and a new rope does not. */
 	static Film both() {
 		Film film = Film.of("m8.both").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").unskippable();
-		film.shot(76, Point.at(272.0, 114.0, 272.0), Point.at(263.0, 105.0, 250.0), Point.at(271.2, 113.4, 269.4), Point.at(263.0, 105.6, 250.0)).fov(0.8).without()
+		film.shot(76, Point.at(272.0, 114.0, 272.0), Point.at(263.0, 109.6, 250.0), Point.at(271.2, 113.4, 269.4), Point.at(263.0, 110.2, 250.0)).fov(0.8).without()
 				.show(26, s -> rings(s, 1.0F));
-		film.shot(54, Point.at(250.5, 111.6, 258.5), Point.at(263.4, 109.2, 250.2), Point.at(250.9, 111.4, 258.0), Point.at(263.4, 109.4, 250.2)).fov(0.7).without().shake(0.35)
+		film.shot(54, Point.at(254.2, 110.8, 255.2), Point.at(262.6, 112.0, 250.5), Point.at(254.6, 110.9, 254.8), Point.at(262.6, 112.1, 250.5)).fov(0.7).without().shake(0.35)
 				.show(0, s -> crumbles(s))
 				.show(20, s -> crumbles(s));
 		film.shot(46, Point.at(292.0, 112.0, 252.0), Point.at(262.5, 103.0, 250.0), Point.at(292.4, 112.0, 252.0), Point.at(262.5, 98.0, 250.0)).fov(0.8).without().shake(0.7)
@@ -184,7 +184,7 @@ final class LastBell {
 				.say(34, "oswin", "m8.film.oswin1")
 				.say(98, "oswin", "m8.film.oswin2");
 		// And there it lies, with a crack in it.
-		film.shot(84, Point.at(284.2, 88.6, 236.4), Point.at(275.6, 87.9, 245.0), Point.at(285.0, 89.6, 235.6), Point.at(275.6, 88.0, 245.0)).fov(0.7).fadeOut(18).without();
+		film.shot(96, Point.at(281.4, 88.4, 232.6), Point.at(279.4, 88.2, 238.6), Point.at(282.2, 89.3, 231.6), Point.at(279.2, 88.3, 238.6)).fov(0.7).fadeOut(18).without();
 		return film;
 	}
 

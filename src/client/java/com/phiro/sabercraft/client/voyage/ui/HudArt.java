@@ -315,6 +315,10 @@ public final class HudArt {
 			if (cx - w / 2.0F - 6.0F < other[2] && cx + w / 2.0F + 6.0F > other[0] && top - 4.0F < other[3] && top + h + 6.0F > other[1] && other[1] - h - 7.0F > 3.0F) {
 				top = other[1] - h - 7.0F;
 				i = -1;
+
+				if (top - 4.0F < goalsFoot && cx + w / 2.0F + 6.0F > goalsLeft) {
+					cx = Math.max(w / 2.0F + 9.0F, goalsLeft - w / 2.0F - 6.0F);
+				}
 			}
 		}
 
