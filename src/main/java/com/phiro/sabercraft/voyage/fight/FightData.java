@@ -60,6 +60,8 @@ public final class FightData {
 	// The Focus.
 	public float focus = 1.0F;
 	public int focusTicks;
+	/** Ticks somebody has been after the player without a pause. */
+	int fought;
 
 	// Being seen.
 	float seen;
