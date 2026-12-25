@@ -320,8 +320,8 @@ final class Wrecks {
 	/** The gorge in the north: bones, old stones by the way, the first cold lights. */
 	private static void gorge(Canvas c) {
 		// Two stones like posts under the bridge of rock: someone marked the way down, very long ago.
-		for (double[] p : new double[][] {{629.5, 206.5, 8}, {637.5, 209.5, 6}, {613.5, 176.5, 5}, {640.5, 226.5, 7}}) {
-			int foot = c.top((int) p[0], (int) p[1], 45);
+		for (double[] p : new double[][] {{629.5, 215.5, 8, 36}, {637.5, 217.5, 6, 36}, {611.5, 177.5, 6, 50}, {641.5, 229.5, 7, 36}}) {
+			int foot = c.top((int) p[0], (int) p[1], (int) p[3]) + 1;
 
 			for (int y = foot - 1; y < foot + p[2]; y++) {
 				int up = y - foot;
@@ -329,11 +329,11 @@ final class Wrecks {
 			}
 		}
 
-		on(c, "statue_fallen", 634.0, 212.4, 45, 0.15, 30, 2);
-		on(c, "bone_rib", 619.0, 190.0, 45, 0.2, 20, 0);
-		on(c, "bone_rib", 621.6, 192.6, 45, 0.3, 26, 1);
-		on(c, "bone_rib", 624.4, 195.0, 45, 0.2, 30, 2);
-		on(c, "skull", 628.0, 198.4, 45, 0.1, 40, 0);
+		on(c, "statue_fallen", 634.0, 212.4, 36, 0.15, 30, 2);
+		on(c, "bone_rib", 619.0, 190.0, 39, 0.2, 20, 0);
+		on(c, "bone_rib", 621.6, 192.6, 39, 0.3, 26, 1);
+		on(c, "bone_rib", 624.4, 195.0, 39, 0.2, 30, 2);
+		on(c, "skull", 628.0, 198.4, 39, 0.1, 40, 0);
 		on(c, "cairn", 607.4, 158.6, 50, 0, 0, 0);
 		on(c, "cairn", 617.0, 183.0, 50, 0, 60, 1);
 		on(c, "sign_post", 604.6, 153.0, 55, 0, 150, 1);
@@ -348,7 +348,7 @@ final class Wrecks {
 		on(c, "rock_cluster", 621.0, 178.0, 45, 0.1, 0, 1);
 
 		for (double[] g : new double[][] {{631, 203, 3}, {638, 212, 3}, {630, 221, 3}, {620, 193, 3}, {642, 227, 3}}) {
-			int y = c.top((int) g[0], (int) g[1], 45);
+			int y = c.top((int) g[0], (int) g[1], 37);
 			Rock.glow(c, g[0], y + g[2], g[1], 7);
 		}
 
@@ -376,7 +376,7 @@ final class Wrecks {
 		on(c, "rock_cluster", 694.0, 513.0, 24, 0.1, 60, 0);
 		on(c, "crystal", 727.0, 548.0, 24, 0, 0, 1);
 
-		for (double[] g : new double[][] {{695, 523, 3}, {710, 530, 3}, {686, 446, 3}, {720, 545, 4}, {735, 565, 3}, {700, 497, 3}, {744, 560, 3}}) {
+		for (double[] g : new double[][] {{695, 523, 3}, {710, 530, 3}, {686, 446, 3}, {720, 545, 4}, {735, 565, 3}, {700, 497, 3}, {744, 560, 3}, {722, 515, 4}, {726, 530, 4}, {704, 540, 4}, {698, 530, 4}, {714, 470, 5}, {680, 460, 5}, {690, 512, 4}, {712, 505, 4}}) {
 			int y = c.top((int) g[0], (int) g[1], 26);
 			Rock.glow(c, g[0], y + g[2], g[1], 7);
 		}
