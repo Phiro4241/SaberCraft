@@ -906,6 +906,8 @@ public final class VoyagePlay {
 					return;
 				} catch (AssertionError e) {
 					// (The machine stood still just then: the next time it comes by, as anybody would.)
+					SaberCraft.LOGGER.info("PLAY hop: {}", e.getMessage());
+
 					if (++tries > 3) {
 						throw e;
 					}
@@ -920,6 +922,7 @@ public final class VoyagePlay {
 
 	private void go(Where to, double seconds) {
 		Vec3 goal = this.compute(s -> s.world(to.at()));
+		StringBuilder way = new StringBuilder();
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
 
 		try {
@@ -929,14 +932,19 @@ public final class VoyagePlay {
 						return -1.0;
 					}
 
-					Vec3 way = goal.subtract(client.player.position());
-					client.player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
+					Vec3 ahead = goal.subtract(client.player.position());
+					client.player.setYRot((float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)));
 					client.player.setXRot(5.0F);
-					return way.horizontalDistance();
+					return ahead.horizontalDistance();
 				});
 
 				if (left < 0.8) {
 					return;
+				}
+
+				if (i % 8 == 0) {
+					String now = this.context.computeOnClient(client -> String.format(Locale.ROOT, " %.1f/%.1f/%s", left, client.player.getY(), client.player.input.keyPresses.forward() ? "w" : "-"));
+					way.append(now);
 				}
 
 				this.context.waitTick();
@@ -945,7 +953,7 @@ public final class VoyagePlay {
 			this.context.getInput().releaseKey(GLFW.GLFW_KEY_W);
 		}
 
-		throw new AssertionError("did not get to " + to.at());
+		throw new AssertionError("did not get to " + to.at() + ":" + way);
 	}
 
 	private void camera(String[] words) {
