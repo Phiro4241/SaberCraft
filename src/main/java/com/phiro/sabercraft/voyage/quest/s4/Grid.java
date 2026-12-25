@@ -3,12 +3,11 @@ package com.phiro.sabercraft.voyage.quest.s4;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.vehicle.Course;
@@ -47,7 +46,7 @@ public final class Grid {
 	}
 
 	public static double ground(double x, double z) {
-		return OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0;
+		return Ground.at(x, z);
 	}
 
 	public static Course course(String id) {

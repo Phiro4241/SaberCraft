@@ -4,10 +4,10 @@ import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -54,7 +54,7 @@ public final class Boots {
 	}
 
 	private static Vec3 ground(VoyageSession s, double x, double z) {
-		double top = OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0;
+		double top = Ground.at(x, z);
 		double floor = s.ways(Where.PLANET).floor(x, top + 1.0, z, 4.0);
 		return new Vec3(x, Double.isNaN(floor) ? top : floor, z);
 	}

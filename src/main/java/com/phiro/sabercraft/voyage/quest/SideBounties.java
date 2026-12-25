@@ -7,11 +7,11 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Quest;
@@ -166,7 +166,7 @@ public final class SideBounties {
 
 	private static void look(VoyageSession s, String what, Vec3 at, String text, float radius, float reach) {
 		if (!s.has("s6.saw." + what) && !(what.equals("helmet") && s.has("s6.helmet"))) {
-			double ground = OsmaraMap.get().surface((int) Math.floor(at.x), (int) Math.floor(at.z)) + 1.0;
+			double ground = Ground.at(at.x, at.z);
 			s.spot("s6.crash." + what, new Vec3(at.x, Math.max(at.y, ground + 0.4), at.z)).text(text).radius(radius).reach(reach);
 		}
 	}

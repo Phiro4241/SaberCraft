@@ -3,8 +3,8 @@ package com.phiro.sabercraft.voyage.quest.s5;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -128,7 +128,7 @@ public final class Count {
 	}
 
 	static Vec3 ground(double x, double z) {
-		return new Vec3(x, OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0, z);
+		return Ground.point(x, z);
 	}
 
 	public static double length() {

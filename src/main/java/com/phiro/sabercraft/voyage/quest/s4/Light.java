@@ -22,7 +22,7 @@ public final class Light {
 	private static final Vec3 PLACE = new Vec3(726.6, 52.0, 692.2);
 	private static final Vec3 LAMP = new Vec3(724.6, 53.0, 692.1);
 	private static final Vec3 CANS = new Vec3(723.3, 53.0, 687.6);
-	private static final double[] BROW = {697.5, 695.5};
+	private static final double[] BROW = {700.3, 694.2};
 	private static final double[] WAY = {504, 738, 524, 729, 564, 724, 604, 732, 644, 724, 676, 708, 688, 700, 698, 695.5};
 	private static final double[] COMES = {741, 733, 736, 719, 729, 705, 721.5, 698.5};
 	private static final String[] LINES = {"s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
@@ -46,7 +46,7 @@ public final class Light {
 	}
 
 	static Where brow(double side, float yaw) {
-		double x = BROW[0] + side * 0.4;
+		double x = BROW[0];
 		double z = BROW[1] + side;
 		return Where.map(x, Grid.ground(x, z), z, yaw);
 	}

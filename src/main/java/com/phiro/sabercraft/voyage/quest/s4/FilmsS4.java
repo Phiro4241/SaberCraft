@@ -69,17 +69,18 @@ public final class FilmsS4 {
 					s.cast("juna", Light.brow(-1.8, -100.0F)).act("").hold("");
 				})
 				.shot(110, Point.at(722.0, 55.0, 687.4), Point.at(708.0, 58.0, 692.4), Point.at(720.0, 55.4, 687.8), Point.at(704.0, 61.0, 693.4)).fadeIn(12).fov(0.8)
-				.shot(120, Point.at(703.0, 67.6, 701.4), Point.at(697.6, 67.4, 694.6), Point.at(701.8, 67.6, 700.6), Point.at(697.6, 67.4, 694.6)).fov(0.7).free()
+				.shot(120, Point.at(704.6, 66.8, 689.8), Point.at(700.3, 66.2, 693.4), Point.at(703.9, 66.9, 690.1), Point.at(700.3, 66.3, 693.4)).fov(0.7).without().free()
 				.at(0, s -> {
-					Actor kesh = s.cast("kesh", Light.brow(0.6, 172.0F));
+					Actor kesh = s.cast("kesh", Light.brow(0.2, -95.0F));
 					kesh.stop();
 					kesh.act("");
 				})
-				.at(40, s -> act(s, "kesh", "talk"))
+				.at(30, s -> act(s, "kesh", "talk"))
+				.at(84, s -> act(s, "kesh", ""))
 				.at(96, s -> act(s, "juna", "shakehead"))
-				.shot(130, Point.at(724.6, 54.6, 696.4), Point.at(700.0, 63.0, 694.0), Point.at(724.9, 54.4, 695.6), Point.at(700.0, 63.0, 694.0)).fov(0.6).fadeOut(24)
-				.at(10, s -> act(s, "kesh", ""))
-				.at(60, s -> act(s, "kesh", "sit_floor"));
+				.shot(130, Point.at(722.6, 54.8, 692.4), Point.at(700.0, 63.0, 694.0), Point.at(722.6, 54.8, 693.4), Point.at(700.3, 65.4, 693.5)).fov(0.6, 0.36).without().fadeOut(24)
+				.at(20, s -> act(s, "kesh", "sit_floor"))
+				.at(66, s -> act(s, "juna", "sit_floor"));
 	}
 
 	private static void act(VoyageSession s, String key, String act) {
@@ -92,21 +93,28 @@ public final class FilmsS4 {
 	private static Film board() {
 		return Film.of("s4.board").stand(s -> Board.STAND).music("music.voyage_basin")
 				.at(0, Board::people)
-				.shot(80, Point.at(427.4, 54.7, 459.6), Point.at(423.4, 54.5, 456.8), Point.at(426.6, 54.7, 459.0), Point.at(423.4, 54.5, 456.8)).fadeIn(24).fov(0.72)
-				.at(0, s -> act(s, "juna", "scrub"))
+				.shot(80, Point.at(427.2, 55.0, 458.6), Point.at(424.2, 54.6, 456.5), Point.at(426.5, 54.95, 457.9), Point.at(424.1, 54.65, 456.5)).fadeIn(24).fov(0.72)
+				.at(0, s -> kneels(s, "scrub"))
 				.show(10, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.4F, 1.6F))
 				.say(26, "juna", "s4.film.1")
-				.shot(84, Point.at(425.2, 54.9, 459.4), Point.at(428.0, 54.5, 462.0), Point.at(425.5, 54.9, 459.6), Point.at(428.0, 54.5, 462.0)).fov(0.62).free()
+				.shot(84, Point.at(425.9, 54.0, 461.9), Point.at(428.2, 53.4, 462.2), Point.at(425.6, 54.2, 461.5), Point.at(428.2, 53.4, 462.2)).fov(0.62).without()
 				.say(10, "kesh", "s4.film.2")
-				.shot(58, Point.at(421.2, 54.6, 456.0), Point.at(423.5, 54.5, 457.6), Point.at(421.35, 54.6, 456.1), Point.at(423.5, 54.5, 457.6)).fov(0.6).free()
-				.at(0, s -> act(s, "juna", ""))
+				.shot(58, Point.at(422.3, 55.4, 457.9), Point.at(424.1, 54.9, 456.6), Point.at(422.5, 55.6, 456.9), Point.at(424.1, 55.0, 456.7)).fov(0.62).without()
+				.at(0, s -> kneels(s, "write"))
 				.say(8, "juna", "s4.film.3")
-				.shot(96, Point.at(424.7, 55.1, 459.0), Point.at(423.4, 54.7, 456.4), Point.at(424.5, 55.05, 458.8), Point.at(423.4, 54.7, 456.4)).fov(0.56).free()
-				.at(0, s -> act(s, "juna", "write"))
+				.shot(96, Point.at(425.8, 55.2, 456.9), Point.at(424.0, 54.8, 456.5), Point.at(425.5, 55.3, 457.4), Point.at(424.0, 54.7, 456.3)).fov(0.6, 0.56).without()
 				.show(6, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.35F, 1.9F))
 				.show(30, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.35F, 1.8F))
 				.say(34, "~", "s4.film.4")
 				.shot(90, Point.at(432.0, 57.5, 452.6), Point.at(421.0, 53.0, 464.0), Point.at(433.4, 58.6, 451.2), Point.at(420.0, 53.0, 465.0)).fov(0.9).fadeOut(16)
-				.at(0, s -> act(s, "juna", ""));
+				.at(80, Board::people);
+	}
+
+	/** On her knees before the board, the blade in her hand. */
+	private static void kneels(VoyageSession s, String act) {
+		if (s.actor("juna") instanceof Actor juna) {
+			juna.pose(Actor.Pose.KNEEL);
+			juna.act(act);
+		}
 	}
 }
