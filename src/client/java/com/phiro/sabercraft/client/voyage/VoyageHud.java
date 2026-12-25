@@ -472,7 +472,7 @@ public final class VoyageHud implements HudElement {
 		Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(actor.x, actor.y + actor.def.height() * actor.def.scale() + 0.35, actor.z);
 		float[] on = project(client, at, width, height);
 
-		boolean under = on != null && title != null && on[1] < height * 0.5F;
+		boolean under = on != null && title != null && on[1] < height * 0.66F;
 
 		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || under || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
 			// Close by, but not in the picture (behind one on the saddle, beside one's field glass, under a title): one hears it all the same.
