@@ -18,7 +18,7 @@ wait 200; shot m7e_g1; wait 250; shot m7e_g2; wait 250; shot m7e_g3; fly where
 fly auto off
 enter m7.vane c2.codes,c2.wreck.log,c2.prisoners,m7.boats=2,m7.taken
 lang en
-talking 30; wait 40; shot m7e_v1; next; wait 40; shot m7e_v2; next; wait 40; shot m7e_v3
+talking 30; wait 40; shot m7e_v1; next; wait 40; shot m7e_v2; answer 2; wait 40; shot m7e_v3; next; wait 40; shot m7e_v4
 enter m7.voice c2.fleet.refuse
 lang en
 wait 4; shots m7e_voice 1
