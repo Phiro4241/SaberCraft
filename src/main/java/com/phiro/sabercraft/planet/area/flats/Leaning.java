@@ -1,0 +1,66 @@
+package com.phiro.sabercraft.planet.area.flats;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.planet.Canvas;
+
+/**
+ * Phase 34: things that do not stand upright: any prop of the {@link #THINGS list}, as crooked as a part of the wreck, or tipped by hand (boats half sunk in
+ * salt). One prop {@code wreck_thing}; its variant says which thing, how it leans, which way it looks and its own variant. Tilts 0 to 2: the parts of the
+ * {@link Ship}; from 3 on: {@code 3 + pitch * 7 + roll}, both 0 to 6 for -30 to 30 degrees in steps of 10.
+ */
+public final class Leaning {
+	/** What can lean (only ever add at the end). */
+	public static final List<String> THINGS = List.of("bed_iron", "table_side", "books_stack", "lantern_off", "photos", "chest", "crate_open", "crate_small", "barrel", "basket",
+			"doll", "kettle", "soup_pot", "plates", "bread", "chair_wood", "stool", "desk_papers", "coat_rack", "mirror", "cushions", "toy_blocks", "drawings", "medicine_cabinet",
+			"sacks", "machine_block", "machine_tall", "gas_bottles", "junction_box", "lamp_cage_off", "crate_stack", "tool_rack", "boat_row", "boat_row_broken", "boat_fishing",
+			"boat_fishing_broken", "boat_launch", "boat_launch_broken", "buoy_big", "tide_gauge", "sign_post", "anchor_big", "barrel_lying", "rope_coil", "lifebuoy", "harbour_board",
+			"mast", "drum", "poster", "bedroll", "wash_tub", "lute", "tide_bell_small", "boat_row_upturned", "scrap_heap", "lamp_oil_hung_off", "bucket", "crate_metal", "container",
+			"engine_nacelle", "bench_wood", "power_pole", "hull_bow", "pots_hung");
+
+	private Leaning() {
+	}
+
+	public static int code(int tilt, double yaw, String id, int variant) {
+		int thing = THINGS.indexOf(id);
+
+		if (thing < 0) {
+			throw new IllegalArgumentException("Cannot lean: " + id);
+		}
+
+		return thing | tilt << 7 | Math.floorMod((int) Math.round(yaw / 11.25), 32) << 13 | (variant & 255) << 18;
+	}
+
+	public static String thing(int code) {
+		return THINGS.get((code & 127) % THINGS.size());
+	}
+
+	public static int tilt(int code) {
+		return code >> 7 & 63;
+	}
+
+	public static double yaw(int code) {
+		return (code >> 13 & 31) * 11.25;
+	}
+
+	public static int variant(int code) {
+		return code >> 18 & 255;
+	}
+
+	public static int tilt(double pitch, double roll) {
+		return 3 + (int) Math.round((Math.clamp(pitch, -30, 30) + 30) / 10.0) * 7 + (int) Math.round((Math.clamp(roll, -30, 30) + 30) / 10.0);
+	}
+
+	/** Puts a thing aboard: along, to the side, over a floor; {@code look}: 0 to the nose, 90 to starboard, 180 to the stern, -90 to port. */
+	public static boolean aboard(Canvas c, Ship.Part part, String id, double u, double s, double v, double look, int variant) {
+		Vec3 at = part.at(u, s, v);
+		return c.prop("wreck_thing", at.x, at.y, at.z, 0, code(part.index, look, id, variant));
+	}
+
+	/** Puts a thing on the ground, tipped forward and to its side, turned like a prop. */
+	public static boolean ground(Canvas c, String id, double x, double y, double z, float yaw, double pitch, double roll, int variant) {
+		return c.prop("wreck_thing", x, y, z, yaw, code(tilt(pitch, roll), 0, id, variant));
+	}
+}
