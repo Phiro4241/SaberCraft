@@ -1212,6 +1212,122 @@ def _(v):
     return img
 
 
+# --- Salt flats, the great wreck, the tide gauge ------------------------------------------------------
+
+
+def crust(rgb, light, seed):
+    """Mineral crust round a pool: knobbly, a little wet, pale where it dried."""
+    img = flat(rgb)
+    h = fbm(seed, 6, 3) * 0.6 + worley(seed + 1, 22)[0] / 9.0 * -0.35 + 0.35
+    mul(img, 1.0 + (fbm(seed + 2, 4, 3) - 0.5) * 0.22 + (px(seed + 3) - 0.5) * 0.07)
+    blend(img, light, np.clip((fbm(seed + 4, 5, 3) - 0.50) * 5, 0, 0.75))
+    return relief(img, h, 1.5)
+
+
+@tex("salt_rose", 2)
+def _(v):
+    return crust((222, 164, 152), (240, 222, 212), 7400 + v * 11)
+
+
+@tex("salt_ochre", 2)
+def _(v):
+    return crust((216, 166, 92), (240, 218, 170), 7430 + v * 11)
+
+
+@tex("salt_green", 1)
+def _(v):
+    return crust((158, 184, 132), (222, 226, 184), 7460)
+
+
+@tex("salt_crystal", 2)
+def _(v):
+    """Halite: clear cubes grown into each other."""
+    img = flat((206, 222, 226))
+    r = rng(7480 + v)
+    for _k in range(26):
+        x, y, s = int(r.integers(0, N)), int(r.integers(0, N)), int(r.integers(4, 11))
+        tone = 0.86 + r.random() * 0.24
+        for i in range(s):
+            for j in range(s):
+                f = tone * (1.20 if i == 0 or j == 0 else 0.76 if i == s - 1 or j == s - 1 else 1.0 + 0.10 * (1 - (i + j) / s))
+                img[(y + i) % N, (x + j) % N, :3] = np.clip(np.array((206, 222, 226)) / 255.0 * f, 0, 1)
+    return img
+
+
+def liner(v, low):
+    """A passenger ship's inner wall: cream panels above, sea green ones with a rail below, old water marks."""
+    img = stone((92, 138, 134) if low else (214, 205, 182), 7500 + v + low * 20, 0.08, 0.03, 3)
+    f = np.ones((N, N))
+    f[0, :] = 1.10 if low else 1.04
+    f[31, :] = 0.62 if low else 0.80
+    if low:
+        img[0:4, :, :3] = stone((226, 218, 196), 7509, 0.05, 0.03, 3)[0:4, :, :3]
+        f[4, :] = 0.6
+        f[27, :] = 0.8
+    for x in (0, 16) if v != 1 else (8,):
+        f[:, x] *= 0.74
+        f[:, (x + 1) % N] *= 1.08
+        for y in (7, 24) if low else (3, 28):
+            f[y, (x + 3) % N] *= 0.7
+    mul(img, f)
+    streak = np.repeat(noise(7506 + v + low * 7, 16)[:1, :], N, 0) * np.linspace(0.3, 1.0, N)[:, None]
+    blend(img, (132, 100, 66), np.clip((streak - 0.52) * 2.4, 0, 0.5 if v else 0.3))
+    if v == 2:
+        m = fbm(7511, 4, 3) + (px(7512) - 0.5) * 0.12
+        blend(img, (112, 84, 64), np.clip((m - 0.60) * 8, 0, 0.9))
+    return img
+
+
+@tex("liner_wall", 3)
+def _(v):
+    return liner(v, 0)
+
+
+@tex("liner_low", 2)
+def _(v):
+    return liner(v, 1)
+
+
+@tex("liner_floor", 2)
+def _(v):
+    """Worn ship's floor cloth, large checks in sea green and cream."""
+    yy, xx = np.mgrid[0:N, 0:N]
+    img = flat((198, 188, 162))
+    blend(img, (88, 128, 122), (((xx // 16) + (yy // 16)) % 2 == 0) * 1.0)
+    mul(img, 1.0 + (fbm(7520 + v, 4, 4) - 0.5) * 0.24 + (px(7523 + v) - 0.5) * 0.07)
+    f = np.ones((N, N))
+    f[::16, :] = 0.8
+    f[:, ::16] = 0.8
+    mul(img, f)
+    return blend(img, (120, 104, 84), np.clip((fbm(7526 + v, 5, 3) - 0.58) * 6, 0, 0.8))
+
+
+@tex("gauge_low", 2)
+def _(v):
+    """Oil paint in bottle green, thick, chipped down to the grey undercoat."""
+    img = plates((78, 112, 96), 7540 + v, 32, 0.10 if v else 0.0, chips=0.32, chip_rgb=(150, 152, 142), rivets=True)
+    return img
+
+
+@tex("gauge_high", 2)
+def _(v):
+    """The upper wall: cream paint, yellowed, a rust run at a seam."""
+    img = plates((220, 208, 176), 7550 + v, 32, 0.16 if v else 0.0, chips=0.26, chip_rgb=(168, 160, 138), rivets=False)
+    return blend(img, (170, 140, 96), np.clip((fbm(7553 + v, 3, 3) - 0.55) * 2, 0, 0.35))
+
+
+@tex("gauge_floor", 1)
+def _(v):
+    """Dark red rubber with round studs, trodden pale."""
+    img = flat((112, 54, 46))
+    yy, xx = np.mgrid[0:N, 0:N]
+    d = np.hypot(xx % 8 - 3.5, yy % 8 - 3.5)
+    mul(img, np.where(d < 2.2, 1.22, 1.0))
+    mul(img, np.where((d >= 2.2) & (d < 3.2) & ((xx % 8 + yy % 8) > 7), 0.72, 1.0))
+    mul(img, 1.0 + (fbm(7560, 4, 3) - 0.5) * 0.24 + (px(7561) - 0.5) * 0.05)
+    return blend(img, (156, 128, 110), np.clip((fbm(7562, 3, 3) - 0.55) * 3, 0, 0.55))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     written = []

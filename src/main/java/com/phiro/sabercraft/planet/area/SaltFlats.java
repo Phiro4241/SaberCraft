@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.flats.Flats;
 
 /** Phase 34: The salt pans with the great wreck. */
 public final class SaltFlats implements Area {
@@ -32,5 +33,6 @@ public final class SaltFlats implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		Flats.build(c);
 	}
 }

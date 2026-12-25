@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.ribs.Valley;
 
 /** Phase 34: The bones of a great singer, the hunters' camp, the cave under the skull. */
 public final class RibValley implements Area {
@@ -32,5 +33,6 @@ public final class RibValley implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		Valley.build(c);
 	}
 }

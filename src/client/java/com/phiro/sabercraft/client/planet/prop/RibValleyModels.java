@@ -6,5 +6,6 @@ final class RibValleyModels {
 	}
 
 	static void init() {
+		BoneModels.init();
 	}
 }
