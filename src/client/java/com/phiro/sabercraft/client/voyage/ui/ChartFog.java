@@ -41,6 +41,33 @@ final class ChartFog {
 				this.known[x + z * SIDE] = Math.max(best, walked(cells, bx, bz));
 			}
 		}
+
+		// (What one has walked is kept in squares: their corners are rubbed away.)
+		for (int i = 0; i < 2; i++) {
+			rub(this.known, 1, SIDE);
+			rub(this.known, SIDE, 1);
+		}
+	}
+
+	/** Every point becomes the middle of its row of five. */
+	private static void rub(float[] of, int step, int next) {
+		float[] row = new float[SIDE];
+
+		for (int line = 0; line < SIDE; line++) {
+			for (int i = 0; i < SIDE; i++) {
+				float sum = 0.0F;
+
+				for (int k = -2; k <= 2; k++) {
+					sum += of[line * next + Math.clamp(i + k, 0, SIDE - 1) * step];
+				}
+
+				row[i] = sum / 5.0F;
+			}
+
+			for (int i = 0; i < SIDE; i++) {
+				of[line * next + i * step] = row[i];
+			}
+		}
 	}
 
 	private static float walked(boolean[] cells, float x, float z) {

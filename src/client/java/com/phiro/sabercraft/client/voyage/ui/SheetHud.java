@@ -114,7 +114,8 @@ public final class SheetHud implements HudElement {
 
 		float h = rows.size() * 10.0F;
 		float cx = ink.width / 2.0F;
-		float y = ink.height - 64.0F - h;
+		// (Above the line the game itself writes there: the name of a room, of a thing taken in hand.)
+		float y = ink.height - 77.0F - h;
 		int mid = Ink.tone(0x04141A, 0.74F * in);
 		int none = Ink.tone(0x04141A, 0.0F);
 		ink.sweep(cx - w / 2.0F - 34.0F, y - 5.0F, cx - w / 2.0F, y + h + 4.0F, none, mid);

@@ -228,7 +228,8 @@ public final class Finds implements Feature {
 			}
 
 			if (!got && off < HAND * HAND && s.spot(key) == null) {
-				s.asQuest("", () -> s.spot(key, find.where.at().add(0.0, 0.25, 0.0)).text("find." + find.kind).hold(crate ? 22 : 0).radius(0.75F).reach(3.4F).then(x -> take(x, find)));
+				Vec3 lies = actor.pos().add(0.0, 0.25, 0.0);
+				s.asQuest("", () -> s.spot(key, lies).text("find." + find.kind).hold(crate ? 22 : 0).radius(0.75F).reach(3.4F).then(x -> take(x, find)));
 			} else if (off > (HAND + 4.0) * (HAND + 4.0) || got) {
 				s.unspot(key);
 			}
@@ -342,7 +343,7 @@ public final class Finds implements Feature {
 			s.remove(actor);
 		}
 
-		s.effect("glow", find.where.at().add(0.0, 0.3, 0.0), 0.7);
+		s.effect("glow", (s.actor("find." + find.id) instanceof Actor it ? it.pos() : find.where.at()).add(0.0, 0.3, 0.0), 0.7);
 
 		switch (find.kind) {
 			case "credits" -> {
