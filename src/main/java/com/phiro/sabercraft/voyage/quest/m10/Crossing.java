@@ -23,6 +23,8 @@ public final class Crossing {
 	static final Vec3 MAST = new Vec3(633.0, 0.0, 306.0);
 	private static final double WIDE = 46.0;
 	private static final float FAST = 0.66F;
+	/** Up to here nobody gets, however fast, before what is under them has shown itself. */
+	private static final double WAITS = 578.0;
 
 	/** Somebody in a boat: where they stand or sit in it. */
 	private record Seat(Actor who, double left, double up, double ahead) {
@@ -74,7 +76,7 @@ public final class Crossing {
 				.enter(Crossing::begin)
 				.tick(Crossing::tick)
 				.leave(Vehicles::off)
-				.until(s -> s.age() > 100 && Math.hypot(s.pos().x - MAST.x, s.pos().z - MAST.z) < 15.0);
+				.until(s -> s.data(Sail.class, Sail::new).beat >= 4 && Math.hypot(s.pos().x - MAST.x, s.pos().z - MAST.z) < 15.0);
 	}
 
 	private static void begin(VoyageSession s) {
@@ -215,6 +217,7 @@ public final class Crossing {
 		}
 
 		bounds(s, me);
+		thick(s, sail, me);
 		beats(s, sail, me);
 	}
 
@@ -228,6 +231,24 @@ public final class Crossing {
 		} else if ((Math.abs(off) > WIDE || me.x < FROM.x - 14.0) && s.every("m10.back", 30)) {
 			Vehicles.push(s, new Vec3(me.x < FROM.x - 14.0 ? 0.3 : 0.04, 0.0, Math.abs(off) > WIDE ? -Math.signum(off) * 0.24 : 0.0), 0.25);
 			s.sound("voyage.fog_wind", me, 0.8F, 0.8F);
+		}
+	}
+
+	/**
+	 * Whoever simply drives on is held up by the fog, softly: a boat that is told to drift drifts in
+	 * the end, and the mast is not reached before the scene is over.
+	 */
+	private static void thick(VoyageSession s, Sail sail, Vec3 me) {
+		if (sail.beat > 3 || s.time() % 2 != 0) {
+			return;
+		}
+
+		double near = Mth.clamp((me.x - (WAITS - 60.0)) / 60.0, 0.0, 1.0);
+		double told = sail.beat == 3 ? 1.0 : sail.beat == 2 ? Mth.clamp((sail.since - 230) / 80.0, 0.0, 1.0) : 0.0;
+		double slow = Math.max(near * 0.16, told * 0.07);
+
+		if (slow > 0.005) {
+			Vehicles.push(s, me.x > WAITS ? new Vec3(-0.02, 0.0, 0.0) : Vec3.ZERO, slow);
 		}
 	}
 
@@ -250,13 +271,13 @@ public final class Crossing {
 
 				boolean back = sail.since > 330 && s.player().getLookAngle().x < -0.3;
 
-				if (back || sail.since > 430) {
+				if (back || sail.since > 430 || me.x > 480.0 && sail.since > 100) {
 					s.after(back ? 16 : 0, () -> s.radio("bo", many(s) ? "m10.sea.many" : "m10.sea.few"));
 					beat(sail);
 				}
 			}
 			case 1 -> {
-				if (sail.since > 130 && me.x > 440.0 || me.x > 500.0) {
+				if (sail.since > 130 && me.x > 440.0 || me.x > 500.0 && sail.since > 70) {
 					beat(sail);
 					s.music("none");
 					s.sound("voyage.singer_deep", me.add(-6.0, -14.0, 0.0), 1.6F, 0.62F);

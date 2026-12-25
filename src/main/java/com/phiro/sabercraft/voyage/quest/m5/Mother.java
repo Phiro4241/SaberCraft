@@ -89,6 +89,9 @@ public final class Mother {
 
 	/** She has crept before the hollow and gets no further. Nobody says what is to be done. */
 	public static void falls(VoyageSession s) {
+		// (Whoever left in the middle of what follows is asked again.)
+		s.unset("c2.mother.spared");
+		s.unset("c2.mother.killed");
 		s.showNow("ruin.arena.shut", false);
 		s.overMusic("none");
 		Actor actor = s.actor("mother");

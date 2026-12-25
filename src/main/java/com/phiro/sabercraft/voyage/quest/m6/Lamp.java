@@ -22,6 +22,11 @@ public final class Lamp {
 	}
 
 	public static void enter(VoyageSession s) {
+		// (Nothing is decided before it is over.)
+		s.unset("c2.lamp.lit");
+		s.show("oldquay.lamp.lit", false);
+		s.show("town.quay.lamp.lit", false);
+
 		if (s.has("m6.flask")) {
 			wenna(s);
 			offers(s);

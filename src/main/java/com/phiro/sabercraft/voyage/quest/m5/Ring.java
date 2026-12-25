@@ -58,6 +58,11 @@ public final class Ring {
 			s.after(4, () -> Sit.down(s, BESIDE));
 		}
 
+		if (s.count("m5.ring") >= PARTS.length) {
+			// (Everything is said: left just before it shook.)
+			s.after(50, () -> s.next("m5", "ring"));
+		}
+
 		if (!s.has("m5.ring.seen")) {
 			s.set("m5.ring.seen");
 			s.film("m5.ring", null);
@@ -80,7 +85,8 @@ public final class Ring {
 			return;
 		}
 
-		if (s.has("tmp.asks") || far > (part == 0 ? 7.2 : 9.0)) {
+		// (The silence after a part begins when it is over, films and all.)
+		if (s.has("tmp.asks") || s.talking() || s.filming() || far > (part == 0 ? 7.2 : 9.0)) {
 			return;
 		}
 

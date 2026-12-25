@@ -24,6 +24,10 @@ public final class LightHall {
 			s.showNow("ruin.bridge." + i, true);
 		}
 
+		if (s.count("m5.mirrors") >= 3) {
+			s.show("ruin.door3.open", true);
+		}
+
 		offer(s);
 	}
 

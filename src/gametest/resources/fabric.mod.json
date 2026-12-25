@@ -4,6 +4,9 @@
 	"version": "1.0.0",
 	"name": "SaberCraft Game Tests",
 	"environment": "*",
+	"mixins": [
+		"sabercraft-gametest.mixins.json"
+	],
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"com.phiro.sabercraft.gametest.BladeScreenshotGameTest",

@@ -23,6 +23,11 @@ public final class SingStones {
 	}
 
 	public static void enter(VoyageSession s) {
+		if (s.has("m5.stones.open")) {
+			// (Left between the last tone and the door.)
+			open(s);
+		}
+
 		for (int i = 1; i <= 5; i++) {
 			int stone = i;
 			Where at = Where.of("ruin.stone." + i);

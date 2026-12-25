@@ -149,7 +149,7 @@ public final class VoyagePlay {
 				try {
 					this.command(command);
 				} catch (RuntimeException | AssertionError error) {
-					this.context.takeScreenshot("failed_" + name + "_" + number);
+					this.picture("failed_" + name + "_" + number);
 
 					if (this.loose) {
 						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
@@ -173,6 +173,17 @@ public final class VoyagePlay {
 		if (!this.problems.isEmpty()) {
 			throw new AssertionError(String.join("\n", this.problems));
 		}
+	}
+
+	/** A picture; this frame is drawn in any case. */
+	private void picture(String name) {
+		this.picture(TestScreenshotOptions.of(name));
+	}
+
+	private void picture(TestScreenshotOptions options) {
+		Sparse.full(true);
+		this.context.takeScreenshot(options);
+		Sparse.full(false);
 	}
 
 	private static double number(String[] words, int index, double other) {
@@ -208,7 +219,7 @@ public final class VoyagePlay {
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
-				this.context.takeScreenshot(TestScreenshotOptions.of(first).withSize(854, 480));
+				this.picture(TestScreenshotOptions.of(first).withSize(854, 480));
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
 			case "until" -> {
@@ -652,6 +663,12 @@ public final class VoyagePlay {
 
 	/** Waits until the world round the player is there and drawn. */
 	private void loaded() {
+		Sparse.full(true);
+		this.waitsForWorld();
+		Sparse.full(false);
+	}
+
+	private void waitsForWorld() {
 		this.context.waitTicks(4);
 
 		for (int i = 0; i < 80; i++) {
@@ -1018,7 +1035,7 @@ public final class VoyagePlay {
 					return;
 				}
 
-				this.context.takeScreenshot("%s_%02d_%d".formatted(name, i, k));
+				this.picture("%s_%02d_%d".formatted(name, i, k));
 			}
 		}
 
@@ -1049,7 +1066,7 @@ public final class VoyagePlay {
 
 			if (age >= next) {
 				next = age - age % every + every;
-				this.context.takeScreenshot(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
+				this.picture(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
 			}
 
 			this.context.waitTick();

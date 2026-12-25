@@ -262,7 +262,10 @@ public final class WaysIn {
 		Actor launderer = Dusk.staff(s, "launderer", "scientist:7", "dusk.hide.1", "cower");
 		launderer.attentive = false;
 		s.after(26, () -> {
-			s.actor("rorrak").attentive = true;
+			if (s.actor("rorrak") != null) {
+				s.actor("rorrak").attentive = true;
+			}
+
 			Companions.follow(s, "rorrak");
 			s.bark("rorrak", "m9.rorrak.wall.done");
 		});
@@ -416,7 +419,11 @@ public final class WaysIn {
 			s.after(26, () -> s.sound("voyage.comm_in", new Vec3(709.4, 141.6, 38.0), 1.0F, 1.3F));
 			s.after(64, () -> {
 				Dusk.open(s, 2);
-				s.actor("hale").attentive = true;
+
+				if (s.actor("hale") != null) {
+					s.actor("hale").attentive = true;
+				}
+
 				s.set("tmp.m9.rung");
 				s.timer("m9.open", 66);
 			});

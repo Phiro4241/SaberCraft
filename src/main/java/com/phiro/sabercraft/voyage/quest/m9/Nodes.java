@@ -50,6 +50,10 @@ public final class Nodes {
 				.hour(4.1, true)
 				.music("music.voyage_fight_2")
 				.enter(s -> {
+					if (s.restored()) {
+						s.add("help.m9.reactor", 1);
+					}
+
 					for (int n = 1; n <= 5; n++) {
 						s.show("dusk.node." + n + ".off", false);
 					}

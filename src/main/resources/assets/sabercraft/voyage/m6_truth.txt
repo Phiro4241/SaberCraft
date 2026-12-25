@@ -101,9 +101,9 @@ wenna: Er hat gesagt, dann muss ich den leeren Kai nicht mehr sehen. Er hat es n
 == m6.wenna.choice
 ~: Unten im Haus schlägt eine Tür, vom Wind. Sie wartet, bis es wieder still ist. Dann macht sie den Rücken gerade. | A door bangs somewhere downstairs, in the wind. She waits until it's quiet again. Then she straightens her back.
 wenna: So. Jetzt du. | There. Now you.
-* Du hast achtundzwanzig von uns rausgebracht. | You got twenty-eight of us out. <<set c2.ilyra.forgive>>
-* Du hättest umdrehen müssen. | You should have turned round. -> turned <<set c2.ilyra.blame>>
-* (Dich neben sie setzen.) | (Sit down next to her.) -> sit <<set c2.ilyra.silent>>
+* Du hast achtundzwanzig von uns rausgebracht. | You got twenty-eight of us out. <<unset c2.ilyra.blame; unset c2.ilyra.silent; set c2.ilyra.forgive>>
+* Du hättest umdrehen müssen. | You should have turned round. -> turned <<unset c2.ilyra.forgive; unset c2.ilyra.silent; set c2.ilyra.blame>>
+* (Dich neben sie setzen.) | (Sit down next to her.) -> sit <<unset c2.ilyra.forgive; unset c2.ilyra.blame; set c2.ilyra.silent>>
 wenna: Lass das. Ich hab mich an die andere Zahl gewöhnt. | Don't. I've got used to the other number.
 ~: Aber sie hält dir ihre Tasse hin. Der Tee ist kalt. Er ist immer noch furchtbar. | But she holds out her cup to you. The tea is cold. It's still terrible.
 -> END
