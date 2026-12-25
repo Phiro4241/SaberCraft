@@ -22,6 +22,8 @@ final class VoyageTalk {
 	private int at;
 	private Script.@Nullable Say line;
 	private List<Script.Answer> shown = List.of();
+	/** Whose answers those are: of the line said, or of the one that could have been said instead. */
+	private Script.@Nullable Say asks;
 	private boolean over;
 	/** Those of the people who really stand here; the others are somewhere else and only heard. */
 	private final List<String> here = new ArrayList<>();
@@ -146,12 +148,37 @@ final class VoyageTalk {
 		return this.talk.id() + "." + say.number() + "." + answer.number();
 	}
 
+	/**
+	 * Of several lines with conditions one behind the other the answers stand below the last one. If
+	 * that one is not said, they are the answers to the one said instead of it.
+	 */
+	private Script.Say asks(Script.Say say) {
+		if (say.when() == Cond.ALWAYS || !say.answers().isEmpty()) {
+			return say;
+		}
+
+		for (int i = this.at; i < this.talk.steps().size(); i++) {
+			if (!(this.talk.steps().get(i) instanceof Script.Say next) || next.when() == Cond.ALWAYS || next.when().test(this.session)) {
+				return say;
+			}
+
+			if (!next.answers().isEmpty()) {
+				this.at = i + 1;
+				return next;
+			}
+		}
+
+		return say;
+	}
+
 	private void say(Script.Say say) {
 		this.line = say;
 		this.shown = new ArrayList<>();
+		Script.Say asks = this.asks(say);
+		this.asks = asks;
 
-		for (Script.Answer answer : say.answers()) {
-			if (answer.when().test(this.session) && !(answer.once() && this.session.progress.said.contains(this.said(say, answer)))) {
+		for (Script.Answer answer : asks.answers()) {
+			if (answer.when().test(this.session) && !(answer.once() && this.session.progress.said.contains(this.said(asks, answer)))) {
 				this.shown.add(answer);
 			}
 		}
@@ -181,9 +208,9 @@ final class VoyageTalk {
 		for (Script.Answer answer : this.shown) {
 			CompoundTag one = new CompoundTag();
 			one.putInt("number", answer.number());
-			one.putString("key", this.talk.id() + "." + say.number() + "." + answer.number());
+			one.putString("key", this.said(asks, answer));
 			// (Asked before: shown paler.)
-			one.putBoolean("said", this.session.progress.said.contains(this.said(say, answer)));
+			one.putBoolean("said", this.session.progress.said.contains(this.said(asks, answer)));
 			answers.add(one);
 		}
 
@@ -217,7 +244,7 @@ final class VoyageTalk {
 
 		for (Script.Answer one : this.shown) {
 			if (one.number() == answer) {
-				this.session.progress.said.add(this.said(this.line, one));
+				this.session.progress.said.add(this.said(this.asks == null ? this.line : this.asks, one));
 				this.line = null;
 				this.session.run(one.commands());
 

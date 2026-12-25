@@ -133,6 +133,7 @@ pip: Morgen sind es zwölf. Merk dir das, falls dich jemand fragt. <<set m1.pip.
 @shell
 [m1.pip.owed] pip: Und du schuldest mir noch was. Ich sag dir, wenn mir was einfällt. | And you still owe me. I'll tell you when I've thought of something.
 [m1.pip.sorry] pip: Marl hab ich gesagt, dass es meine Idee war. War's ja auch. Fast. | I told Marl it was my idea. It was, too. Nearly.
+~: Er hält dir die Muschel hin, ohne sie loszulassen. | He holds the shell out to you without letting go of it.
 * Hörst du dir die Muschel noch einmal an? | Will you listen to the shell again?
 * Zeigst du sie Marl? | Will you show Marl? -> marl
 pip: Schon dreimal. Sie wird jedes Mal ein bisschen trauriger. Ist das normal? <<set m1.eve.pip>> | Three times already. It gets a bit sadder every time. Is that normal?
