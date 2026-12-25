@@ -1,0 +1,73 @@
+# The bank once more: by the harpoon, by doing nothing; left and come back; after the village has burnt.
+lang en
+soft
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10
+run set w.mist.burnt; set w.town.water; set w.mist.boats.afloat
+hour 10
+tp mist.jetty
+wait 40
+shot s1c_late
+run start s1
+wait 60
+by bo
+wait 6
+talk bo
+shot s1c_late_talk
+through 1 1
+until at:s1.mend 6
+wait 20
+stage s1.bank
+wait 40
+talking 10
+shot s1c_talk
+through 2 1
+wait 30
+use s1.harpoon
+wait 30
+shot s1c_harpoon
+quit
+wait 30
+again
+wait 60
+shot s1c_again
+where
+talking 10
+through 1 1 1
+wait 10
+use s1.harpoon
+wait 30
+use s1.strike
+wait 60
+shot s1c_struck
+until at:s1.home 30
+wait 120
+shot s1c_dark1
+wait 120
+shot s1c_dark2
+until at:s1.end 60
+wait 80
+shot s1c_end0
+talking 60
+shot s1c_end1
+through 1 1 1
+until done:s1 20
+expect s1.landed
+wait 60
+shot s1c_end2
+
+enter - skills
+done m1 m2
+run start s1
+wait 5
+stage s1.bank
+talking 10
+through 1 1 1
+wait 1200
+shot s1c_wait1
+wait 1200
+shot s1c_wait2
+until s1.waited 200
+wait 40
+shot s1c_wait3
+where

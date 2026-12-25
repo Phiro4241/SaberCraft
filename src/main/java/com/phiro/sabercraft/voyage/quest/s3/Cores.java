@@ -68,6 +68,12 @@ final class Cores {
 		}
 
 		core.scale = 1.0F;
+		if (place.core == 3) {
+			Actor cloth = s.cast("s3.cloth", "thing:cloth", new Where(Where.PLANET, place.at.add(0.0, -0.02, 0.0), 0.0F));
+			cloth.attentive = false;
+			cloth.name = "";
+		}
+
 		s.spot("s3.core", place.at.add(0.0, 0.12, 0.0)).text("s3.core").radius(0.55F).reach(place.core == 2 ? 4.6F : 3.4F).hold(10).secret().then(x -> takes(x, place));
 	}
 

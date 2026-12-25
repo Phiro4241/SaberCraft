@@ -242,6 +242,13 @@ final class SideModels {
 				// The sleeve.
 				b.colour(ghost ? 0xD03E8E5A : 0xFF2E7048).pipe(0.055F, 6, -0.3F, 0.26F, 0.16F, -0.26F, 0.16F, 0.3F, -0.2F, 0.03F, 0.36F);
 			}
+			case "cloth" -> {
+				// Once green; a corner hangs over the edge.
+				b.colour(0xFF5E7A5C).box(-0.21, 0.0, -0.17, 0.2, 0.012, 0.16);
+				b.colour(0xFF6B886A).push().rotateY(24.0F).box(-0.17, 0.012, -0.12, 0.15, 0.03, 0.14).pop();
+				b.colour(0xFF526C52).box(-0.23, 0.0, -0.05, -0.15, 0.05, 0.1).box(0.13, 0.0, -0.13, 0.22, 0.045, 0.03).box(-0.06, 0.0, 0.12, 0.09, 0.04, 0.2);
+				b.colour(0xFF5E7A5C).box(-0.08, -0.16, 0.185, 0.07, 0.03, 0.2);
+			}
 			case "spade" -> {
 				b.colour(ghost ? 0x90B8D0E0 : 0xFF8A6A48).pipe(0.022F, 6, 0.0F, 0.25F, 0.0F, 0.0F, 1.2F, 0.0F);
 				b.pipe(0.02F, 5, -0.09F, 1.2F, 0.0F, 0.09F, 1.2F, 0.0F);
