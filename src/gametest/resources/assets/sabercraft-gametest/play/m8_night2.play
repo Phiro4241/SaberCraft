@@ -58,15 +58,15 @@ reach m8.rope c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,s
 easy
 at 291.4 86 267.2 0 5; talking 10; wait 6; shot night2_rope1
 through 1 1 1; until tmp.m8.go 5
-at 289 86 267 180 5; wait 50; bot 12 tmp.m8.along>=1; wait 40; bot 12 tmp.m8.along>=1; until tmp.m8.along>=1 30
-at 287.6 86 262.6 60 5; wait 50; bot 12 tmp.m8.along>=2; wait 40; bot 12 tmp.m8.along>=2; until tmp.m8.along>=2 30; look @m8.kid.2; wait 5; shot night2_rope2
-at 280.6 86 259 60 5; wait 50; bot 12 tmp.m8.along>=3; wait 40; bot 12 tmp.m8.along>=3; until tmp.m8.along>=3 30
-at 274.8 86 254.6 150 5; wait 50; bot 12 tmp.m8.along>=4; wait 40; bot 12 tmp.m8.along>=4; until tmp.m8.along>=4 30; look @m8.kid.2; wait 5; shot night2_rope4
-at 276.8 87 247.4 180 5; wait 50; bot 12 tmp.m8.along>=5; wait 40; bot 12 tmp.m8.along>=5; until tmp.m8.along>=5 30; look @m8.kid.2; wait 5; shot night2_rope5
-at 281.6 87 242.6 -90 5; wait 50; bot 12 tmp.m8.along>=6; wait 40; bot 12 tmp.m8.along>=6; until tmp.m8.along>=6 30
-at 289.4 86 241.4 -100 5; wait 50; bot 12 tmp.m8.along>=7; wait 40; bot 12 tmp.m8.along>=7; until tmp.m8.along>=7 30; look @m8.kid.5; wait 5; shot night2_rope7
-at 296.4 86 239 -90 5; wait 50; bot 12 tmp.m8.along>=8; wait 40; bot 12 tmp.m8.along>=8; until tmp.m8.along>=8 30
-at 301.6 86 238.8 -160 10; wait 50; bot 12 tmp.m8.along>=9; wait 40; bot 12 tmp.m8.along>=9; until tmp.m8.along>=9 30
+at 289 86 267 180 5; wait 50; bot 12 tmp.m8.along>=1; at 289 86 267 180 5; wait 40; bot 12 tmp.m8.along>=1; at 289 86 267 180 5; until tmp.m8.along>=1 30
+at 287.6 86 262.6 60 5; wait 50; bot 12 tmp.m8.along>=2; at 287.6 86 262.6 60 5; wait 40; bot 12 tmp.m8.along>=2; at 287.6 86 262.6 60 5; until tmp.m8.along>=2 30; look @m8.kid.2; wait 5; shot night2_rope2
+at 280.6 86 259 60 5; wait 50; bot 12 tmp.m8.along>=3; at 280.6 86 259 60 5; wait 40; bot 12 tmp.m8.along>=3; at 280.6 86 259 60 5; until tmp.m8.along>=3 30
+at 274.8 86 254.6 150 5; wait 50; bot 12 tmp.m8.along>=4; at 274.8 86 254.6 150 5; wait 40; bot 12 tmp.m8.along>=4; at 274.8 86 254.6 150 5; until tmp.m8.along>=4 30; look @m8.kid.2; wait 5; shot night2_rope4
+at 276.8 87 247.4 180 5; wait 50; bot 12 tmp.m8.along>=5; at 276.8 87 247.4 180 5; wait 40; bot 12 tmp.m8.along>=5; at 276.8 87 247.4 180 5; until tmp.m8.along>=5 30; look @m8.kid.2; wait 5; shot night2_rope5
+at 281.6 87 242.6 -90 5; wait 50; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; wait 40; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; until tmp.m8.along>=6 30
+at 289.4 86 241.4 -100 5; wait 50; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; wait 40; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; until tmp.m8.along>=7 30; look @m8.kid.5; wait 5; shot night2_rope7
+at 296.4 86 239 -90 5; wait 50; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; wait 40; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; until tmp.m8.along>=8 30
+at 301.6 86 238.8 -160 10; wait 50; bot 12 tmp.m8.along>=9; at 301.6 86 238.8 -160 10; wait 40; bot 12 tmp.m8.along>=9; at 301.6 86 238.8 -160 10; until tmp.m8.along>=9 30
 at 305 83 233; wait 60; at 309 80 230.4
 until at:m8.seat 60
 reach m8.seat c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,skill.lamplight,hinted.skill.lamplight,m8.memory
