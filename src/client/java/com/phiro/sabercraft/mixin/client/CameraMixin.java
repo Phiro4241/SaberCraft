@@ -142,6 +142,12 @@ public abstract class CameraMixin {
 			return;
 		}
 
+		// Phase 34: who sits on an edge has their eyes lower.
+		if (com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
+			this.setPosition(this.entity.getEyePosition(partialTicks).subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0));
+			return;
+		}
+
 		CockpitView.Pose pose = CockpitView.pose(this.entity, partialTicks);
 
 		if (pose == null) {

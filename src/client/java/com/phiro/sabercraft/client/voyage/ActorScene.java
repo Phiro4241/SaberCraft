@@ -182,6 +182,8 @@ public final class ActorScene {
 			a.reactAge = to.reactAge() + clientTime + partial;
 			a.poseIn = Math.min(1.0F, a.poseIn + passed / 9.0F);
 		}
+
+		com.phiro.sabercraft.client.voyage.vehicle.RideClient.pillion(partial);
 	}
 
 	private static void submit(LevelRenderContext context) {

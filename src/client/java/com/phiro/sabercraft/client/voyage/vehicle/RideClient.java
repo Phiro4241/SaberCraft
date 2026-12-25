@@ -217,6 +217,11 @@ public final class RideClient implements Seat.Holder {
 		return b.boat || b.ground == Double.NEGATIVE_INFINITY || b.y - b.ground > 2.5 ? b.y : b.ground;
 	}
 
+	/** Whoever rides along behind the player: there where the speeder is drawn. */
+	public static void pillion(float partial) {
+		RideScene.pillion(partial);
+	}
+
 	static @Nullable RideBody drawn() {
 		return body != null ? body : left;
 	}

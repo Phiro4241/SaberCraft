@@ -164,7 +164,9 @@ public final class Craft {
 	public static double[][] list(String kind, int number, int state) {
 		return switch (kind) {
 			case "falcon" -> (state & 2) != 0 ? new double[0][] : BOXES.computeIfAbsent((state & 1) != 0 ? "falcon.down" : "falcon.up", key -> falcon(key.endsWith("down")));
-			case "lift" -> BOXES.computeIfAbsent(kind, key -> new double[][] {{-2.0, -0.34, -2.0, 2.0, 0.0, 2.0}, {1.87, 0.0, -2.0, 1.99, 1.10, 2.0}, {-1.99, 0.0, -2.0, -1.87, 1.10, 2.0},
+			// The tray of a crane: three high sides, open to the +z of it.
+			case "lift" -> number == 1 ? BOXES.computeIfAbsent("lift1", key -> new double[][] {{-1.2, -0.3, -1.2, 1.2, 0.16, 1.2}, {-1.2, 0.16, -1.2, 1.2, 1.3, -1.08}, {-1.2, 0.16, -1.2, -1.08, 1.3, 1.2},
+					{1.08, 0.16, -1.2, 1.2, 1.3, 1.2}}) : BOXES.computeIfAbsent(kind, key -> new double[][] {{-2.0, -0.34, -2.0, 2.0, 0.0, 2.0}, {1.87, 0.0, -2.0, 1.99, 1.10, 2.0}, {-1.99, 0.0, -2.0, -1.87, 1.10, 2.0},
 					{1.86, 0.0, 1.86, 1.98, 2.9, 1.98}, {-1.98, 0.0, 1.86, -1.86, 2.9, 1.98}, {1.86, 0.0, -1.98, 1.98, 2.9, -1.86}, {-1.98, 0.0, -1.98, -1.86, 2.9, -1.86}});
 			case "crate" -> BOXES.computeIfAbsent("crate" + Math.floorMod(number, 3), key -> switch (Math.floorMod(number, 3)) {
 				case 0 -> new double[][] {{-0.5, 0.0, -0.5, 0.5, 1.0, 0.5}};
