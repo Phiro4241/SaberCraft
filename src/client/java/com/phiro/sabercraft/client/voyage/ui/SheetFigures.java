@@ -7,6 +7,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.character.Outfit;
+import com.phiro.sabercraft.client.character.OutfitClient;
 import com.phiro.sabercraft.client.menu.ModelPreview;
 import com.phiro.sabercraft.saber.SaberVariant;
 
@@ -29,8 +31,16 @@ final class SheetFigures {
 			return false;
 		}
 
-		InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1), Math.round((y1 - y0) * 0.42F), 0.0625F, mouseX, mouseY,
-				client.player);
+		// (What it wears is written down while it is made ready to be drawn.)
+		OutfitClient.tryOn = outfit.isEmpty() ? Outfit.PLAIN : SaberCraft.id(outfit);
+
+		try {
+			InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1), Math.round((y1 - y0) * 0.42F), 0.0625F, mouseX,
+					mouseY, client.player);
+		} finally {
+			OutfitClient.tryOn = null;
+		}
+
 		return true;
 	}
 }

@@ -313,11 +313,18 @@ public final class OutfitClient {
 		return id == null ? Optional.empty() : Outfit.byId(id);
 	}
 
+	/** Phase 34: an outfit held in front of the mirror: while it is set, the player's own picture wears it ({@link Outfit#PLAIN}: none). */
+	public static @Nullable Identifier tryOn;
+
 	/** The look of a player, or null for the plain skin. */
 	public static @Nullable Look look(UUID player) {
 		Minecraft client = Minecraft.getInstance();
 
 		if (client.player != null && client.player.getUUID().equals(player)) {
+			if (tryOn != null) {
+				return Outfit.byAnyId(tryOn).map(OutfitClient::lookOf).orElse(null);
+			}
+
 			// Phase 19: the story's disguise (put on by the server) over one's own choice.
 			// Phase 23: before the disguise the story puts on the plain skin, so neither a chosen
 			// character nor a skin file of one's own carries into the story.
@@ -327,7 +334,8 @@ public final class OutfitClient {
 				return null;
 			}
 
-			if (forced != null && Outfit.STORY.stream().anyMatch(outfit -> outfit.id().equals(forced))) {
+			// (Phase 34: in the second chapter the server knows what is worn.)
+			if (forced != null && (com.phiro.sabercraft.client.voyage.VoyageClient.active() || Outfit.STORY.stream().anyMatch(outfit -> outfit.id().equals(forced)))) {
 				return Outfit.byAnyId(forced).map(OutfitClient::lookOf).orElse(null);
 			}
 

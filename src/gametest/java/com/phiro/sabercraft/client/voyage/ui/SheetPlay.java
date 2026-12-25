@@ -21,7 +21,9 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * ui shop nilo / ui game router id [step] / ui lamp / ui finds      the server opens a trader or a game; the hand lamp; looks for the marks anew
  * ui press id                 presses something on the screen;  ui point id: only points at it;  ui ids: what is there (log)
  * ui solve [seconds]          plays the open game to its end
- * ui is book|shop|game|read|none [seconds]        waits until such a screen (or none) is open, fails otherwise
+ * ui is book|shop|game|read|chapters|none [seconds]        waits until such a screen (or none) is open, fails otherwise
+ * ui chapters                 the choice of the chapter (in the chapter: its menu);  ui title: that of the title screen
+ * ui finish m1                a quest is over;  ui replay m1|-: fails unless that mission is played once more (or none)
  * ui lang de|en / ui scale 3 / ui close
  * </pre>
  */
@@ -31,7 +33,7 @@ public final class SheetPlay {
 		void run(java.util.function.Consumer<VoyageSession> act);
 	}
 
-	private static final Map<String, Class<? extends Sheet>> KINDS = Map.of("book", Book.class, "shop", ShopSheet.class, "game", GameSheet.class, "read", ReadSheet.class);
+	private static final Map<String, Class<? extends Sheet>> KINDS = Map.of("book", Book.class, "shop", ShopSheet.class, "game", GameSheet.class, "read", ReadSheet.class, "chapters", ChaptersSheet.class);
 
 	private SheetPlay() {
 	}
@@ -52,6 +54,19 @@ public final class SheetPlay {
 			case "game" -> {
 				server.run(s -> Games.open(s, first, words[3], words.length > 4 ? Integer.parseInt(words[4]) : 2, x -> SaberCraft.LOGGER.info("PLAY game {} solved", words[3])));
 				context.waitTicks(4);
+			}
+			case "chapters" -> {
+				context.runOnClient(client -> client.gui.setScreen(Chapters.screen(null)));
+				context.waitTicks(10);
+			}
+			case "finish" -> server.run(s -> s.finish(first));
+			case "replay" -> {
+				String[] is = {""};
+				server.run(s -> is[0] = s.progress().replay.isEmpty() ? "-" : s.progress().replay);
+
+				if (!first.equals(is[0])) {
+					throw new AssertionError("played once more: " + is[0]);
+				}
 			}
 			case "lamp" -> {
 				context.runOnClient(client -> VoyageClient.send("lamp", ""));
