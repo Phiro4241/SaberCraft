@@ -445,6 +445,11 @@ public abstract class Foe implements Brain {
 
 	protected boolean faced;
 
+	/** How many cells it looks at for a way, at most. */
+	protected int effort() {
+		return 2600;
+	}
+
 	/** One step of the way there ({@code speed} blocks a second). Returns whether it is there. */
 	protected boolean go(VoyageSession s, Vec3 goal, double speed, double near) {
 		Actor a = this.actor;
@@ -470,7 +475,7 @@ public abstract class Foe implements Brain {
 		} else if ((this.way == null || goal.distanceToSqr(this.wayTo) > 6.0) && this.now - this.wayAt > 24 && FightData.of(s).mayPath(s)) {
 			this.wayAt = this.now;
 			this.wayTo = goal;
-			this.way = ways.find(a.pos(), goal, 2600);
+			this.way = ways.find(a.pos(), goal, this.effort());
 
 			if (this.way != null) {
 				this.way = new ArrayList<>(this.way);

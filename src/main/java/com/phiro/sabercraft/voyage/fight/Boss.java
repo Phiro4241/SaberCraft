@@ -335,6 +335,12 @@ public abstract class Boss extends Foe {
 		return 2.0;
 	}
 
+	/** (Its arena is small; where no way leads it leaps.) */
+	@Override
+	protected int effort() {
+		return 700;
+	}
+
 	@Override
 	protected void think(VoyageSession s) {
 	}
