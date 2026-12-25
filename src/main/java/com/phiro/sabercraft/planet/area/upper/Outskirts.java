@@ -123,7 +123,7 @@ final class Outskirts {
 		// A shed of old hatches.
 		Style s = Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 141);
 		int top = Building.shell(c, 173, y, 291, 177, 295, s, 3);
-		Building.pent(c, 173, top, 291, 177, 295, Direction.NORTH, s.gable().pitch(0.5));
+		Building.gable(c, 173, top, 291, 177, 295, Direction.Axis.X, s.gable().pitch(1.0));
 		Building.door(c, Building.Door.PLAIN, 175, y, 291, Direction.NORTH, s, 1);
 		Building.window(c, Building.Window.SMALL, 173, y + 1, 293, Direction.WEST, s, 1);
 		c.prop("tool_rack", 176.5, y + 1.3, 293.4, 90, 2);
@@ -168,7 +168,7 @@ final class Outskirts {
 
 					// What is left of the upper floor.
 					if (Math.cos(a - Math.toRadians(-140)) > 0.45 && r > 1.6) {
-						c.set(x, y + 4, z, r > 3.4 || Noise.hash(x, z, 3, 83) < 0.8 ? OsmaraBlocks.DRIFTWOOD.full() : OsmaraBlocks.DRIFTWOOD.topSlab());
+						c.set(x, y + 3, z, r > 3.4 || Noise.hash(x, z, 3, 83) < 0.8 ? OsmaraBlocks.DRIFTWOOD.full() : OsmaraBlocks.DRIFTWOOD.topSlab());
 					}
 				}
 			}
@@ -179,14 +179,14 @@ final class Outskirts {
 		c.prop("rubble", 152.4, y, 298.6, 0, 5);
 		c.prop("campfire_off", 150.6, y, 297.0, 0, 1);
 		c.prop("bones", 153.2, y, 295.4, 0, 2);
-		c.prop("vines_hung", 149.4, y + 3, 295.6, 0, 7);
+		c.prop("vines_hung", 149.4, y + 2, 295.6, 0, 7);
 		// On high: a chest, a lamp somebody still fills.
-		c.prop("chest", 147.6, y + 5, 294.4, -45, 2);
-		Building.lamp(c, "lantern", 148.6, y + 5, 293.4, 0, 1);
-		c.prop("bedroll", 149.6, y + 5, 293.6, 90, 0);
-		c.prop("telescope", 147.4, y + 5, 296.0, 90, 0);
-		c.mark("upper.leap1", 148.8, y + 5, 295.0, 135);
-		c.mark("find.upper.8", 148.4, y + 5, 294.8, 135);
+		c.prop("chest", 147.6, y + 4, 294.4, -45, 2);
+		Building.lamp(c, "lantern", 148.6, y + 4, 293.4, 0, 1);
+		c.prop("bedroll", 149.6, y + 4, 293.6, 90, 0);
+		c.prop("telescope", 147.4, y + 4, 296.0, 90, 0);
+		c.mark("upper.leap1", 148.8, y + 4, 295.0, 135);
+		c.mark("find.upper.8", 148.4, y + 4, 294.8, 135);
 		c.mark("upper.ruin", 150.9, y, 299.4, 180);
 	}
 

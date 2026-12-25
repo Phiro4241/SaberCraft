@@ -219,7 +219,7 @@ final class Wild {
 					} else if (h < 0) {
 						c.set(x, y + h, z, OsmaraBlocks.SHELFSTONE_BAND);
 					} else {
-						boolean floor = h == 5 && Math.cos(a - 2.4) > -0.25 || h == 10 && Math.cos(a - 2.6) > 0.35;
+						boolean floor = h == 5 && Math.cos(a - 2.4) > -0.25 || h == 9 && Math.cos(a - 2.6) > 0.35;
 						c.set(x, y + h, z, floor ? OsmaraBlocks.DRIFTWOOD.full() : Blocks.AIR.defaultBlockState());
 					}
 				}
@@ -243,12 +243,12 @@ final class Wild {
 		c.prop("sign_scratch", 158.0, y + 6.2, 76.6, 45, 1);
 		c.prop("bedroll", 159.4, y + 6, 80.6, 20, 1);
 		Building.lamp(c, "lantern", 158.4, y + 6, 79.0, 0, 2);
-		c.prop("star_stone", 158.2, y + 11, 79.4, -90, 0);
-		c.prop("chest", 158.8, y + 11, 80.8, -140, 3);
-		c.prop("telescope", 158.9, y + 11, 77.4, 100, 0);
+		c.prop("star_stone", 158.2, y + 10, 79.4, -90, 0);
+		c.prop("chest", 158.8, y + 10, 80.8, -140, 3);
+		c.prop("telescope", 158.9, y + 10, 77.4, 100, 0);
 		c.mark("highlands.tower", 160.9, y, 86.0, 180);
-		c.mark("highlands.leap1", 159.6, y + 11, 79.4, 90);
-		c.mark("find.highlands.3", 159.8, y + 11, 80.2, 60);
+		c.mark("highlands.leap1", 159.6, y + 10, 79.4, 90);
+		c.mark("find.highlands.3", 159.8, y + 10, 80.2, 60);
 		c.mark("find.highlands.4", 159.6, y + 6, 79.6, 90);
 		c.prop("tree_wind", 152.6, Land.ground(c, 152.6, 82.0), 82.0, 0, 71);
 		Turf.wall(c, 2, new double[] {150, 87}, new double[] {171, 88});

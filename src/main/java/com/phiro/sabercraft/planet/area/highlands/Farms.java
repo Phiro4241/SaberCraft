@@ -315,7 +315,7 @@ final class Farms {
 		At a = new At(c, x0 - 3, y, z0);
 		a.p("bed_bunk", 0.6, 0, 1.2, 0, 1).p("bed_bunk", 1.9, 0, 1.2, 0, 4).p("bed_bunk", 3.2, 0, 1.2, 0, 6).p("table_low", 4.2, 0, 4.2, 0, 2).p("doll", 4.0, 0.43, 4.1, 30, 1).p("toy_blocks", 2.8, 0, 4.4, 0, 1).p("crate_small", 5.6, 0, 0.7, 0, 0);
 		a.p("shelf_jars", 0.5, 1.2, 4.2, -90, 3).p("drawings", 0.5, 1.0, 5.8, -90, 5).p("sign_scratch", 3.2, 0.9, 6.5, 180, 0).p("radio", 5.6, 0.52, 0.7, 0, 1).p("bucket", 0.6, 0, 6.4, 0, 0).p("cushions", 1.4, 0, 5.6, 0, 1).p("poster", 5.4, 0.9, 6.5, 180, 5);
-		a.l("lantern", 4.5, 0.43, 4.3, 0, 1).l("candles", 5.4, 0, 2.2, 0, 1);
+		a.l("lantern", 4.5, 0.43, 4.3, 0, 1).l("candles", 5.4, 0, 2.2, 0, 1).l("lantern_hung", 2.4, 2, 3.4, 0, 2);
 		c.mark("find.highlands.1", x0 + 0.6, y, z0 + 5.4, 160);
 		c.zone("in.farms.cellar", x0 - 3, y - 0.5, z0, x1 + 1, y + 3, z1 + 1, true);
 	}
@@ -327,7 +327,7 @@ final class Farms {
 		int top = Building.shell(c, 119, y, 138, 126, 143, s, 3);
 		c.clear(119, y, 138, 126, y + 4, 143);
 		top = Building.storey(c, 119, y, 138, 126, 143, s, 3);
-		Building.pent(c, 119, top, 138, 126, 143, Direction.NORTH, s.gable().pitch(0.5));
+		Building.gable(c, 119, top, 138, 126, 143, Direction.Axis.X, s.gable().pitch(1.0));
 		Building.door(c, Door.DOUBLE, 122, y, 138, Direction.NORTH, s, 1);
 		Building.window(c, Window.WIDE, 119, y + 1, 141, Direction.WEST, s, 1);
 		Building.window(c, Window.SHUTTERED, 126, y + 1, 140, Direction.EAST, s, 2);
