@@ -25,7 +25,7 @@ public final class Lantern {
 	private static final double GOLD = 16.4;
 	private static final Where STOVE = Where.map(472.7, 113.0, 230.3, -20.0F);
 	/** Upstairs: beside the lens, in the beam, in the door to the gallery. */
-	private static final Where BESIDE = Where.map(468.5, 132.0, 229.0, -120.0F);
+	private static final Where BESIDE = Where.map(468.5, 132.0, 228.4, -120.0F);
 	private static final Where BEAM = Where.map(470.0, 132.0, 226.5, -90.0F);
 	private static final Where DOORWAY = Where.map(467.0, 132.0, 224.5, -90.0F);
 	private static final Where OUTSIDE = Where.map(465.3, 132.0, 226.4, 100.0F);
@@ -131,7 +131,13 @@ public final class Lantern {
 					Actor wenna = wenna(s, s.restored() ? DOORWAY : OUTSIDE);
 					Climb.basket(s, Climb.EDGE);
 					s.walk(wenna, DOORWAY, 1.3, () -> wenna.act("crossed"));
-					Force.echo(s, "m2.gallery", HAND, Lantern::remembered);
+
+					// (Whoever left after the last word goes on from there.)
+					if (s.has("echo.m2.gallery")) {
+						s.film("m2.course", VoyageSession::next);
+					} else {
+						Force.echo(s, "m2.gallery", HAND, Lantern::remembered);
+					}
 				});
 
 		quest.stage("after")
@@ -157,6 +163,7 @@ public final class Lantern {
 				.music("music.voyage_lighthouse")
 				.enter(s -> {
 					Pathfinder.found(s, "wreck");
+					s.show("light.door.shut", false);
 					wenna(s, INSIDE).act("listen");
 					Climb.basket(s, Climb.EDGE);
 				})
@@ -356,10 +363,11 @@ public final class Lantern {
 		}
 
 		Vec3 door = Where.of("light.door").at();
-		boolean out = s.pos().x < door.x - 0.1 && s.pos().y > 111.0;
+		boolean out = s.pos().x < door.x - 1.0 && s.pos().y > 111.0;
 
 		if (out && !s.has("tmp.shut")) {
 			s.set("tmp.shut");
+			s.show("light.door.shut", true);
 			s.sound("voyage.door_wood", door, 1.0F, 0.9F);
 			s.timer("tmp.listen", 100);
 		}
@@ -397,6 +405,7 @@ public final class Lantern {
 		s.after(300, () -> s.radio("dax", "m2.down.dax"));
 		s.after(14, () -> basket.ride(Track.from(Climb.EDGE.x, Climb.EDGE.y, Climb.EDGE.z).to(70, Climb.LOW.x, Climb.EDGE.y + 0.6, Climb.LOW.z).rest(16).to(360, Climb.LOW.x, Climb.LOW.y, Climb.LOW.z).level(), () -> {
 			s.set("tmp.low");
+			s.show("light.door.shut", false);
 			s.sound("voyage.lift_stop", Climb.LOW, 1.0F, 1.1F);
 			s.after(30, s::next);
 		}));
@@ -406,8 +415,8 @@ public final class Lantern {
 
 	public static List<Film> films() {
 		Film light = Film.of("m2.light")
-				.stand(s -> Where.map(469.6, 132.0, 229.0, -160.0F))
-				.end(s -> Where.map(469.0, 132.0, 228.6, -150.0F))
+				.stand(s -> Where.map(469.4, 132.0, 228.4, -160.0F))
+				.end(s -> Where.map(469.0, 132.0, 228.4, -150.0F))
 				.music("music.voyage_dawn")
 				// It wakes from mirror to mirror.
 				.shot(110, Point.at(467.0, 134.0, 224.0), Point.at(472.5, 133.6, 226.5), Point.at(467.4, 133.6, 224.2), Point.at(472.5, 133.2, 226.5))

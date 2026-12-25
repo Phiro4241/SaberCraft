@@ -110,6 +110,7 @@ public final class Harbour {
 				.at("town.quay")
 				.silent()
 				.held()
+				.empty()
 				.hour(DUSK, true)
 				.tide(LOW)
 				.music("none")

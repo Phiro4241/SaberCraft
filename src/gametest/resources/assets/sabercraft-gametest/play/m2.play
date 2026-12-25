@@ -53,7 +53,7 @@ wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.lesson 15
 at 466.6 132 226.4 90 0; until tmp.asked 15; wait 10; through 1 1 1 1
 until at:m2.echo 10
-wait 20; use m2.gallery; wait 300; shot m2_echo
+wait 20; use echo.m2.gallery; wait 300; shot m2_echo
 until at:m2.after 60
 wait 10; talk wenna; through 1 1 1 1 1 1
 until at:m2.leave 10
