@@ -11,7 +11,6 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * the viewpoints ({@code view.1} to {@code view.6}) one learns the land all round.
  */
 public final class Pathfinder implements Feature {
-	private static final int VIEWS = 6;
 	private static final double SEEN = 150.0;
 
 	/** The chart as this session knows it. */
@@ -32,12 +31,11 @@ public final class Pathfinder implements Feature {
 
 	@Override
 	public void begin(VoyageSession session) {
-		for (int i = 1; i <= VIEWS; i++) {
-			String mark = "view." + i;
+		for (var mark : OsmaraMap.get().marks("view.")) {
+			String view = mark.name();
 
-			if (Where.known(mark) && !session.has("got." + mark)) {
-				int number = i;
-				session.spot(mark, mark).text("view").hold(14).radius(1.4F).reach(4.5F).then(s -> look(s, number));
+			if (!session.has(flag(view))) {
+				session.spot(view, view).text("view").hold(14).radius(1.4F).reach(4.5F).then(s -> look(s, view));
 			}
 		}
 	}
@@ -79,7 +77,7 @@ public final class Pathfinder implements Feature {
 		session.sound("voyage.ui_note", null, 0.8F, 0.75F);
 		session.dirty = true;
 
-		if (OsmaraMap.get().hasMark("travel." + name)) {
+		if (Places.of(name) instanceof Places.Place place && place.way()) {
 			session.toast("place", "place." + name);
 		}
 	}
@@ -106,14 +104,12 @@ public final class Pathfinder implements Feature {
 	}
 
 	/** Looking out from a viewpoint: what lies round it is on the chart, places by their name. */
-	private static void look(VoyageSession session, int number) {
-		String view = "view." + number;
-
-		if (session.has("got." + view)) {
+	private static void look(VoyageSession session, String view) {
+		if (session.has(flag(view))) {
 			return;
 		}
 
-		session.set("got." + view);
+		session.set(flag(view));
 		session.unspot(view);
 		Vec3 at = session.pos();
 		clear(session, at, SEEN);
@@ -127,6 +123,11 @@ public final class Pathfinder implements Feature {
 		session.title(view, view + ".about");
 		session.sound("voyage.wind_high", null, 0.7F, 1.0F);
 		session.after(16, () -> session.sound("voyage.ui_note", null, 0.8F, 0.6F));
-		session.after(40, () -> session.resonance(2));
+		session.after(40, () -> session.resonance(view.matches("view\\.\\d+") ? 2 : 1));
+	}
+
+	/** The six great ones ({@code view.1} to {@code view.6}) are counted among the finds, those with a name are not. */
+	private static String flag(String view) {
+		return (view.matches("view\\.\\d+") ? "got." : "seen.") + view;
 	}
 }

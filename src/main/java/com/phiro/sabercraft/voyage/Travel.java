@@ -56,7 +56,7 @@ public final class Travel implements Feature {
 			return "map.travel.unknown";
 		}
 
-		Where where = ship ? ship(s) : Where.of("travel." + id);
+		Where where = ship ? ship(s) : Where.of(java.util.Objects.requireNonNull(place.arrival()));
 
 		if (s.on(where.place()) && s.near(where.at(), 7.0)) {
 			return "map.travel.here";
@@ -158,7 +158,7 @@ public final class Travel implements Feature {
 			if (place.way()) {
 				CompoundTag way = new CompoundTag();
 				way.putString("id", place.id());
-				Vec3 at = Where.of("travel." + place.id()).at();
+				Vec3 at = Where.of(java.util.Objects.requireNonNull(place.arrival())).at();
 				way.putBoolean("low", Places.low(at.y));
 				ways.add(way);
 			}

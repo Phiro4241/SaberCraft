@@ -23,7 +23,19 @@ public final class Places {
 	public record Place(String id, double x, double z, double reach) {
 		/** Whether a way leads there by the chart. */
 		public boolean way() {
-			return OsmaraMap.get().hasMark("travel." + this.id);
+			return this.arrival() != null;
+		}
+
+		/** The mark one arrives at: {@code travel.<id>}, else another one of the kind within the place (its short name). */
+		public @Nullable String arrival() {
+			String own = "travel." + this.id;
+
+			if (OsmaraMap.get().hasMark(own)) {
+				return own;
+			}
+
+			return OsmaraMap.get().marks("travel.").stream().filter(mark -> this.id.contains(mark.name().substring(7)) && Math.hypot(mark.x() - this.x, mark.z() - this.z) < this.reach)
+					.map(OsmaraMap.Mark::name).findFirst().orElse(null);
 		}
 	}
 

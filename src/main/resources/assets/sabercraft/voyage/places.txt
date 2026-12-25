@@ -47,6 +47,14 @@ $view.5 = Ausblick: Hochland | View: Highlands
 $view.5.about = Wind, Räder, und kein Laut aus dem Becken. | Wind, wheels, and not a sound from the basin.
 $view.6 = Ausblick: Westkante | View: Western Edge
 $view.6.about = Die Straßen von früher enden alle in der Luft. | The old roads all end in mid-air.
+$view.upper = Über den Dächern | Above the roofs
+$view.upper.about = Oben sieht man die Lampen. Den Rest lässt man besser unten. | From up here you see the lamps. The rest is better left down there.
+$view.farms = Zwischen den Windrädern | Between the wind wheels
+$view.farms.about = Der Wind fragt hier niemanden um Erlaubnis. | The wind asks no one's leave up here.
+$view.cemetery = Über den Steinen | Above the stones
+$view.cemetery.about = Sie liegen alle mit dem Gesicht zum Meer. | They all lie facing the sea.
+$view.highlands = Am Rand des Hochlands | On the edge of the highlands
+$view.highlands.about = Bis hierher kam das Wasser nie. Der Nebel schon. | The water never came this far. The fog did.
 $use.view = Ausschau halten | Look out
 
 $map.on_the_way = Unterwegs | On the way
