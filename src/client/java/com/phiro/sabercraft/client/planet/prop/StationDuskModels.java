@@ -30,6 +30,8 @@ final class StationDuskModels {
 		PropModels.add("dusk_node_off", Kit.of(k -> node(k, false)));
 		PropModels.add("dusk_rod", Kit.of(StationDuskModels::rod));
 		PropModels.add("dusk_core_ring", Kit.of(StationDuskModels::coreRing));
+		PropModels.add("dusk_core_column", Kit.of(StationDuskModels::coreColumn));
+		PropModels.add("dusk_tarp", Kit.of(StationDuskModels::tarp));
 		PropModels.add("dusk_rail", Kit.of(StationDuskModels::rail));
 		PropModels.add("dusk_rail_cut", Kit.of(StationDuskModels::railCut));
 		PropModels.add("dusk_anchor", Kit.of(StationDuskModels::anchor));
@@ -260,6 +262,68 @@ final class StationDuskModels {
 	}
 
 	/** A ring round the core, its clamps and struts. */
+	private static void coreColumn(Kit k) {
+		int[] colours = {0xFFE9FDFF, 0xFF8FE4F2, 0xFF5CC4DC, 0xFFB6F2FA, 0xFF3FA6C6, 0xFF7BDCEC};
+		k.bright().both(true);
+
+		// Twelve ribbons of light, wound round each other.
+		for (int i = 0; i < 12; i++) {
+			double a0 = i * Math.PI / 6.0;
+			double wide = Math.PI / 6.0 * (i % 3 == 0 ? 0.62 : 1.04);
+			k.mat(ImperialTiles.SOFT_LAMP, colours[i % 6]);
+			k.surface(2, 18, (a, b) -> {
+				double t = a0 + a * wide + b * 1.9 + 0.12 * Math.sin(b * 9.0 + a0);
+				double r = 1.02 + 0.2 * Math.sin(b * Math.PI * 2.0 + a0 * 2.0);
+				return Kit.p(Math.cos(t) * r, b * 7.0, Math.sin(t) * r);
+			});
+		}
+
+		k.mat(ImperialTiles.SOFT_LAMP, 0xFFF4FFFF).lathe(10, 0.72, 0, 0.72, 7);
+		k.both(false).lit();
+		k.glass(ImperialTiles.SHELL, 0xBFEFF6, 44).lathe(20, 1.86, 0, 1.86, 7).lit();
+		k.mat(ImperialTiles.ARMOUR_DARK);
+
+		// Its frame: six thin uprights, hoops.
+		for (int i = 0; i < 6; i++) {
+			k.at(0, 0, 0, i * 60).box(-0.08, 0, 1.84, 0.08, 7, 2.02).end();
+		}
+
+		k.mat(ImperialTiles.SHELL, WHITE);
+
+		for (double y : new double[] {0.0, 2.3, 4.6, 6.8}) {
+			k.lathe(20, 1.82, y, 2.1, y, 2.1, y + 0.2, 1.82, y + 0.2);
+		}
+	}
+
+	/** Something with short wings under a grey cloth, tied down; it has not flown for years. */
+	private static void tarp(Kit k) {
+		int nx = 22;
+		int nz = 30;
+		k.mat(ImperialTiles.SEAT_CLOTH, k.kind(2) == 0 ? 0xFF9BA7A9 : 0xFFA59A86).both(true);
+		k.surface(nx, nz, (a, b) -> {
+			double x = (a - 0.5) * 2.0;
+			double z = (b - 0.5) * 2.0;
+			double body = Math.exp(-x * x * 9.0) * (1.75 - 0.5 * Math.max(0, z) - 0.35 * Math.max(0, -z - 0.3));
+			double wing = 0.95 * Math.exp(-Math.pow((z + 0.25) / 0.34, 4.0)) * (1.0 - 0.18 * x * x);
+			double fin = 0.75 * Math.exp(-Math.pow((z + 0.78) / 0.16, 2.0)) * Math.exp(-x * x * 26.0);
+			double edge = Math.max(Math.abs(x), Math.abs(z));
+			double fall = Math.min(1.0, (1.0 - edge) / 0.14);
+			double fold = 0.05 * Math.sin(x * 21.0 + z * 6.0) * Math.sin(z * 17.0 - x * 4.0) + 0.035 * k.r((int) (a * nx) * 31 + (int) (b * nz));
+			double y = Math.max(0.42, Math.max(body, wing) + fin) * Math.sqrt(Math.max(0.0, fall)) + fold;
+			double spread = 1.0 + 0.03 * Math.sin((x + z) * 12.0) * (1.0 - fall);
+			return Kit.p(x * 2.5 * spread, Math.max(0.02, y), z * 3.4 * spread);
+		});
+		k.both(false).mat(CommonTiles.ROPE, 0xFFD8CDB4);
+
+		for (int i = 0; i < 3; i++) {
+			double z = -2.2 + i * 1.9;
+			double top = i == 0 ? 1.0 : 1.62;
+			k.soft(0.035, 5, -2.75, 0.02, z, -1.4, i == 1 ? 1.12 : 0.92, z, 0, top + 0.28, z, 1.4, i == 1 ? 1.12 : 0.92, z, 2.75, 0.02, z);
+		}
+
+		k.mat(ImperialTiles.ARMOUR_DARK).box(-2.9, 0, -2.35, -2.6, 0.14, -2.05).box(2.6, 0, -2.35, 2.9, 0.14, -2.05).box(-2.9, 0, 1.45, -2.6, 0.14, 1.75).box(2.6, 0, 1.45, 2.9, 0.14, 1.75);
+	}
+
 	private static void coreRing(Kit k) {
 		double r = 3.5;
 		k.mat(ImperialTiles.WINDING, 0xFFC8B8A8);

@@ -306,7 +306,7 @@ final class DuskWings {
 		Plan plan = Plans.HANGAR;
 		int y = GROUND;
 		Soft.room(c, plan, y, 151, (px, py, pz) -> (px == 704 || px == 720 ? OsmaraBlocks.IMP_HAZARD : px > 704 && px < 720 ? c.random(px / 3, 0, pz / 3, 6) < 0.3F ? OsmaraBlocks.DECK_PLATE
-				: OsmaraBlocks.IMP_FLOOR : OsmaraBlocks.FORT_CONCRETE).state());
+				: OsmaraBlocks.FORT_CONCRETE : OsmaraBlocks.IMP_FLOOR).state());
 		Soft.lining(c, plan, y, 151, (px, py, pz) -> Math.floorMod(pz, 8) < 2 ? OsmaraBlocks.FORT_CONCRETE.state() : py < y + 3 ? OsmaraBlocks.IMP_PANEL.state()
 				: py == y + 8 ? OsmaraBlocks.IMP_STRIP.state() : Blocks.SMOOTH_QUARTZ.defaultBlockState());
 		Soft.cove(c, plan, 152, 3.6, 7.0);
@@ -385,6 +385,8 @@ final class DuskWings {
 			}
 		});
 		c.clear(701, y, 38, 704, y + 2, 39);
+		// Her window: north, over the roofs and the masts.
+		band(c, Plans.OFFICE, y + 1, y + 3, 246.0, 294.0, 12.0, 2.0, GLASS);
 		// A low hatch in the little dome, behind the air unit.
 		c.clear(704, y, 33, 705, y + 1, 36);
 	}

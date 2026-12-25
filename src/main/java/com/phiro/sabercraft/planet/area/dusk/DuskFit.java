@@ -7,6 +7,7 @@ import static com.phiro.sabercraft.planet.area.dusk.Plans.Z;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.fort.Lamps;
 import com.phiro.sabercraft.planet.area.fort.Works;
 import net.minecraft.core.Direction;
@@ -635,14 +636,30 @@ final class DuskFit {
 		Building.light(c, 704.0, y + 3, 66.0, 12);
 		Building.light(c, 721.0, y + 3, 70.0, 12);
 		c.prop("pad_ring", 712.0, y, 71.0, 0.0F, 0);
-		double[][] crates = {{722.6, 58.4, 10, 1}, {720.8, 57.4, 80, 0}, {722.8, 60.6, 95, 2}, {705.0, 57.0, 0, 1}, {707.0, 56.6, 12, 0}, {723.2, 77.4, 90, 1}, {722.4, 79.4, 70, 2}, {703.6, 80.0, 20, 0},
-				{706.4, 77.0, 94, 1}, {717.4, 62.6, 30, 1}, {718.8, 63.2, 5, 0}, {707.4, 66.4, 75, 2}};
+		double[][] crates = {{722.6, 58.4, 10, 1}, {722.8, 60.6, 95, 2}, {705.0, 57.0, 0, 1}, {707.0, 56.6, 12, 0}, {723.2, 77.4, 90, 1}, {713.0, 57.8, 14, 2}, {722.4, 79.4, 70, 2}, {703.6, 80.0, 20, 0},
+				{706.4, 77.0, 94, 1}, {716.0, 79.8, 30, 1}, {716.4, 66.8, 5, 0}};
 
 		for (double[] crate : crates) {
 			c.prop("dusk_crate", crate[0], y, crate[1], (float) crate[2], (int) crate[3] + 4 * (int) (crate[0] % 3));
 		}
 
 		c.prop("fort_cradle", 721.6, y, 66.6, 90.0F, 1);
+		// Two that never leave: one under its cloth, one in parts. The middle is free for whoever lands.
+		c.prop("dusk_tarp", 720.0, y, 61.2, 20.0F, 0);
+		c.prop("fort_skimmer", 706.8, y, 61.4, -30.0F, 0);
+		c.prop("engine_nacelle", 721.6, y, 81.6, 80.0F, 0);
+		c.prop("fuel_tank", 703.2, y, 76.2, 90.0F, 1);
+		// A beam under the roof with a hook on it, and light on the pillars.
+		c.fill(700, y + 9, 73, 724, y + 9, 73, OsmaraBlocks.STEEL.full());
+		c.fill(700, y + 10, 73, 724, y + 10, 73, (px, py, pz) -> c.isAir(px, py, pz) && px % 6 == 0 ? OsmaraBlocks.STEEL.full() : null);
+		c.prop("crane_hook", 716.5, y + 8.9, 73.5, 0.0F, 0);
+
+		for (int z = 56; z <= 81; z += 8) {
+			for (int side = 0; side < 2; side++) {
+				lamps.hang("fort_tube", 0, side == 0 ? 700.5 : 724.5, y + 2.6, z + 1.0, side == 0 ? -90 : 90, 1.2, 0.0, 12);
+			}
+		}
+
 		c.prop("fuel_pump", 723.4, y, 72.6, 90.0F, 0);
 		c.prop("fuel_hose", 721.8, y, 73.6, 60.0F, 0);
 		wall(c, "tool_rack", 712.0, y, 57.0, Direction.NORTH, 0);

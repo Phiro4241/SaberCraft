@@ -52,14 +52,14 @@ final class DuskCore {
 		Soft.fill(c, walk, LOW, 137, Blocks.AIR);
 		Soft.lining(c, walk, LOW, 137, (x, y, z) -> {
 			double a = Soft.angle(X, Z, x + 0.5, z + 0.5) % 18.0;
-			return (a < 3.2 ? OsmaraBlocks.FORT_CONCRETE : y == LOW + 4 ? OsmaraBlocks.IMP_STRIP : c.random(x, y, z, 21) < 0.16F ? OsmaraBlocks.MACHINE : OsmaraBlocks.IMP_PANEL_DARK).state();
+			return (a < 3.2 ? OsmaraBlocks.FORT_CONCRETE : y == LOW + 4 ? OsmaraBlocks.IMP_STRIP : c.random(x, y, z, 21) < 0.16F ? OsmaraBlocks.MACHINE : y > LOW + 4 ? OsmaraBlocks.IMP_PANEL_DARK : OsmaraBlocks.IMP_PANEL).state();
 		});
 		// The floor: a dark ring, a line of hazard paint at its edge, gratings where the cables run.
 		Soft.fill(c, walk, LOW - 1, LOW - 1, (x, y, z) -> {
 			double r = Math.hypot(x + 0.5 - X, z + 0.5 - Z);
 			double a = Soft.angle(X, Z, x + 0.5, z + 0.5);
 			boolean cable = Math.abs((a - 54.0) % 72.0) < 4.5 * 12.0 / r;
-			return (r < Plans.PIT + 1.2 ? OsmaraBlocks.IMP_HAZARD : cable ? OsmaraBlocks.GRATING : r > 15.6 ? OsmaraBlocks.FORT_CONCRETE : OsmaraBlocks.IMP_FLOOR).state();
+			return (r < Plans.PIT + 1.2 ? OsmaraBlocks.IMP_HAZARD : cable ? OsmaraBlocks.GRATING : r > 15.6 ? OsmaraBlocks.IMP_FLOOR : OsmaraBlocks.FORT_CONCRETE).state();
 		});
 		// The pit: rings of light going down, water of light at its bottom.
 		Soft.fill(c, pit.grow(1.0), 115, LOW - 2, OsmaraBlocks.IMP_PANEL_DARK);
@@ -67,7 +67,8 @@ final class DuskCore {
 		Soft.fill(c, pit, 116, 116, OsmaraBlocks.CORE_GLASS);
 		Soft.lining(c, pit, 117, LOW - 2, (x, y, z) -> y % 4 == 2 ? OsmaraBlocks.IMP_STRIP.state() : (x + z) % 5 == 0 ? OsmaraBlocks.MACHINE.state() : OsmaraBlocks.IMP_PANEL_DARK.state());
 		// The core: a column of light in a cage of rings.
-		Soft.fill(c, Plan.circle(X, Z, 2.3), 117, 138, OsmaraBlocks.CORE_GLASS);
+		Soft.fill(c, Plan.circle(X, Z, 2.3), 117, 119, OsmaraBlocks.CORE_GLASS);
+		Soft.fill(c, Plan.circle(X, Z, 1.8), 120, 134, Blocks.BARRIER);
 		Soft.fill(c, Plan.circle(X, Z, 3.6), 135, 137, OsmaraBlocks.IMP_PANEL_DARK);
 		Soft.fill(c, Plan.circle(X, Z, 3.6), 117, 119, OsmaraBlocks.IMP_PANEL_DARK);
 		Soft.fill(c, Plan.circle(X, Z, 3.3), 127, 127, OsmaraBlocks.IMP_PANEL_DARK);
@@ -83,14 +84,14 @@ final class DuskCore {
 			double a = Soft.angle(X, Z, x + 0.5, z + 0.5);
 			boolean spoke = Math.abs((a + 45.0) % 90.0 - 45.0) < 40.0 / r;
 			return (r < 2.2 ? OsmaraBlocks.GRATING : r > 5.0 && r < 6.0 ? OsmaraBlocks.IMP_HAZARD : r > 13.4 ? OsmaraBlocks.GRATING : spoke && r > 6.0 ? OsmaraBlocks.DECK_PLATE
-					: OsmaraBlocks.IMP_FLOOR).state();
+					: r < 5.0 ? OsmaraBlocks.IMP_FLOOR : OsmaraBlocks.FORT_CONCRETE).state();
 		});
 		// Its wall: ribs of concrete, dark plates and machines between them, a cornice of light.
 		Soft.lining(c, hall, GROUND, 153, (x, y, z) -> {
 			double a = Soft.angle(X, Z, x + 0.5, z + 0.5) % 22.5;
 			boolean rib = a < 4.5 || a > 18.0;
 			return (rib ? OsmaraBlocks.FORT_CONCRETE : y == 147 ? OsmaraBlocks.IMP_STRIP : y == GROUND ? OsmaraBlocks.IMP_HAZARD : c.random(x, y, z, 23) < 0.12F ? OsmaraBlocks.MACHINE
-					: OsmaraBlocks.IMP_PANEL_DARK).state();
+					: y > 147 || y < GROUND + 3 ? OsmaraBlocks.IMP_PANEL_DARK : OsmaraBlocks.IMP_PANEL).state();
 		});
 		// Ribs that lean in under the ceiling.
 		for (int i = 0; i < 8; i++) {

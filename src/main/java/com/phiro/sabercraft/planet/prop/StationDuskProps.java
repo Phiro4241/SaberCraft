@@ -9,12 +9,13 @@ public final class StationDuskProps {
 
 	static void declare() {
 		// The crown of antennas, the rope way, the machines.
-		for (String id : new String[] {"dusk_needle", "dusk_ring", "dusk_rope_ladder", "dusk_core_ring", "dusk_rail", "dusk_rail_cut", "dusk_anchor_rod", "dusk_cage_lid", "dusk_camera", "dusk_speaker",
+		for (String id : new String[] {"dusk_needle", "dusk_ring", "dusk_rope_ladder", "dusk_core_column", "dusk_core_ring", "dusk_rail", "dusk_rail_cut", "dusk_anchor_rod", "dusk_cage_lid", "dusk_camera", "dusk_speaker",
 				"dusk_slats"}) {
 			PropType.declare(id);
 		}
 
 		PropType.declare("dusk_buttress", -1.1, 0, -1.2, 1.1, 1.6, 1.2);
+		PropType.declare("dusk_tarp", -1.0, 0, -3.1, 1.0, 1.5, 3.1, -2.4, 0, -2.2, 2.4, 0.9, 0.5);
 		PropType.declare("dusk_cabin", -1.1, 0, -1.5, 1.1, 0.95, 1.5, -1.1, 0.95, -1.5, -1.0, 3.2, 1.5, 1.0, 0.95, -1.5, 1.1, 3.2, 1.5, -1.0, 0.95, -1.5, 1.0, 1.4, -0.9, -1.1, 2.95, -1.5, 1.1, 3.2, 1.5);
 		PropType.declare("dusk_pulley", -0.9, 0, -0.6, 0.3, 1.4, 0.6);
 		PropType.declare("dusk_node", -0.5, 0, -0.5, 0.5, 2.4, 0.5);

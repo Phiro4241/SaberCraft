@@ -94,6 +94,12 @@ final class DuskHeart {
 		}
 
 		Building.light(c, X, y + 9, Z, 11);
+
+		for (int i = 0; i < 8; i++) {
+			lamps.field((int) Plans.x(i * 45.0 + 22.5, 8.0), y + 5, (int) Plans.z(i * 45.0 + 22.5, 8.0), 14);
+			lamps.field((int) Plans.x(i * 45.0, 13.4), y + 3, (int) Plans.z(i * 45.0, 13.4), 13);
+			lamps.field((int) Plans.x(i * 45.0, 13.0), y + 9, (int) Plans.z(i * 45.0, 13.0), 13);
+		}
 	}
 
 	// --- The reactor ---------------------------------------------------------------------------------
@@ -129,6 +135,13 @@ final class DuskHeart {
 
 		at(c, "dusk_console", 0.0, 16.0, y, 180, 1);
 		at(c, "dusk_console", 198.0, 16.0, y, 180, 2);
+
+		c.prop("dusk_core_column", X, 120, Z, 0.0F);
+		c.prop("dusk_core_column", X, 128, Z, 24.0F);
+
+		for (int i = 0; i < 10; i++) {
+			lamps.field((int) Plans.x(i * 36.0 + 9.0, 13.4), y + 3, (int) Plans.z(i * 36.0 + 9.0, 13.4), 13);
+		}
 
 		for (int up : new int[] {120, 124, 132, 134}) {
 			c.prop("dusk_core_ring", X, up, Z, up * 9.0F);

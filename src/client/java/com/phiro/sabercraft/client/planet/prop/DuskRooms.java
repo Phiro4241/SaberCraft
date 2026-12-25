@@ -481,14 +481,14 @@ final class DuskRooms {
 		}
 
 		int seg = kind == 0 ? 20 : 30;
-		k.mat(ImperialTiles.SHELL, WHITE).lathe(seg, r - 0.14, 0.1, r - 0.14, 0.22, r + 0.14, 0.22, r + 0.14, 0.1);
+		k.mat(ImperialTiles.SHELL, WHITE).lathe(seg, r - 0.27, 0.1, r - 0.24, 0.24, r + 0.24, 0.24, r + 0.27, 0.1);
 		k.mat(ImperialTiles.SOFT_LAMP, light);
 
 		if (on) {
 			k.bright();
 		}
 
-		k.lathe(seg, r + 0.13, 0.1, r, 0.03, r - 0.13, 0.1).lit();
+		k.lathe(seg, r + 0.26, 0.1, r + 0.1, 0.02, r - 0.1, 0.02, r - 0.26, 0.1).lit();
 		k.mat(CommonTiles.STEEL, 0xFFE4E8EA);
 
 		for (int i = 0; i < 3; i++) {
