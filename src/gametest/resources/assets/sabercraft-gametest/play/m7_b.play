@@ -1,5 +1,4 @@
 # In the cove: a cloth, a ship, a coil, two engines and one note; then out through the rock.
-quick window
 enter m7.cove m7.coil,m7.tilde.stayed
 lang de
 wait 40; shot m7b_cove
@@ -27,4 +26,3 @@ wait 60; shot m7b_hall; wait 100; shot m7b_song
 until at:m7.off 90
 fly auto off
 wait 10; skip
-quick off

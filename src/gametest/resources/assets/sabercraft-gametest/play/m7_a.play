@@ -1,5 +1,4 @@
 # Aboard and in town: a morning, a side taken, three boats, a bench, a note, a coil; then to the cove.
-quick window
 enter m7.wake ch1.opt.prisoner,c2.hale.saved,c2.codes
 lang de
 wait 90; shot m7a_wake
@@ -28,4 +27,3 @@ until at:m7.way 20
 wait 20; tp cove.path.foot 0 0 0
 until at:m7.cove 20
 wait 20; shot m7a_cove
-quick off

@@ -1,5 +1,4 @@
 # What comes after the flight, stage by stage.
-quick window
 enter m7.tall c2.hale.saved,c2.codes,c2.wreck.log,m7.boats=3
 lang de
 wait 6; shots m7l_tall 1
@@ -26,4 +25,3 @@ until at:m7.noon 60
 wait 6; watch
 until done:m7 40
 wait 100; shot m7l_end; where
-quick off

@@ -1,5 +1,4 @@
 # The sortie, flown by the test pilot: the last two parts with pictures, then all of it on three difficulties.
-quick window
 enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard,flight.m7.sky=2
 lang de
 fly auto on
@@ -11,4 +10,3 @@ wait 170; shot m7s_r8; wait 170; shot m7s_r9; wait 170; shot m7s_r10; wait 170; 
 until at:m7.tall 300
 wait 20; shot m7s_tall
 fly auto off
-quick off
