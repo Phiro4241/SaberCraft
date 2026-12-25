@@ -66,6 +66,7 @@ expect tmp.s1.up
 wait 50
 shot s1a_fish
 reach s1.second 20
+expect !tmp.s1.up
 ride hold 625/483 20 2 0.3
 shot s1a_point
 ride hold @s1.buoy.2 30 3.5 0.14 s1.never

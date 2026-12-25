@@ -249,6 +249,8 @@ final class Night {
 		Work work = s.fresh(Work.class, Work::new);
 		work.haul = haul;
 		work.heard = heard;
+		// (Each net comes up for itself.)
+		s.unset("tmp.s1.up");
 	}
 
 	/**

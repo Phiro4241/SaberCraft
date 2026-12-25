@@ -298,7 +298,11 @@ final class Bank {
 			x.after(150, () -> {
 				calf.act("nuzzle");
 				x.bark("me", "s1.bank.lifts");
-				last(x);
+
+				// (Whoever has taken the harpoon meanwhile has to put it back first.)
+				if (!x.has("tmp.s1.armed")) {
+					last(x);
+				}
 			});
 		});
 	}

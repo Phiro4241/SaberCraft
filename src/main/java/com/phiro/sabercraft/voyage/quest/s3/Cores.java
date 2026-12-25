@@ -52,6 +52,8 @@ final class Cores {
 						back(s);
 					}
 
+					// (This one is to be heard again.)
+					s.unset("tmp.s3.found");
 					lay(s, place);
 				})
 				.tick(s -> sounds(s, place));
