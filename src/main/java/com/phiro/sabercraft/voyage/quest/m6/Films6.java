@@ -72,7 +72,7 @@ public final class Films6 {
 				.say(6, "me", "m6.whistle.4")
 				.say(58, "m6.boy", "m6.whistle.5")
 				.shot(108, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without().free()
-				.show(4, s -> s.sound("voyage.whistle", CHILD.at(), 0.8F, 1.12F))
+				.show(4, s -> s.sound("voyage.whistle_song", CHILD.at(), 0.8F, 1.12F))
 				.at(20, s -> with(s, "m6.boy", a -> a.act("laugh")))
 				.at(56, s -> with(s, "m6.boy", a -> a.act("")))
 				.say(40, "m6.boy", "m6.whistle.7");

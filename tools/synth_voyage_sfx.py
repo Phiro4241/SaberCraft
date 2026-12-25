@@ -444,8 +444,8 @@ def whistled(rng, notes, air=.16, wobble=.004):
     return x + hiss(s, 1500, 7000, rng, -2) * breath * air
 
 
-@sound("whistle", .3, range_=24, subtitle=True)
-def whistle(rng, i):
+@sound("whistle_song", .3, range_=24, subtitle=True)
+def whistle_song(rng, i):
     """Two notes; somebody is called."""
     return hall(whistled(rng, [(.03, .30, 1760, .85), (.33, .86, 2349, 1)]), "room", .3, .7)
 

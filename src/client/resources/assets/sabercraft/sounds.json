@@ -2323,11 +2323,11 @@
       }
     ]
   },
-  "voyage.whistle": {
-    "subtitle": "subtitles.sabercraft.voyage.whistle",
+  "voyage.whistle_song": {
+    "subtitle": "subtitles.sabercraft.voyage.whistle_song",
     "sounds": [
       {
-        "name": "sabercraft:voyage/whistle",
+        "name": "sabercraft:voyage/whistle_song",
         "attenuation_distance": 24
       }
     ]

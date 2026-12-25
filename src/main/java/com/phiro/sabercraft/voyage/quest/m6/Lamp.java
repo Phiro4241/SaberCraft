@@ -96,10 +96,10 @@ public final class Lamp {
 	public static void whistles(VoyageSession s) {
 		s.show("town.quay.lamp.lit", true);
 		s.sound("voyage.lamp_on", null, 0.6F, 0.5F);
-		s.after(56, () -> s.sound("voyage.whistle", s.pos().add(16.0, 4.0, 5.0), 1.6F, 0.62F));
+		s.after(56, () -> s.sound("voyage.whistle_song", s.pos().add(16.0, 4.0, 5.0), 1.6F, 0.62F));
 	}
 
 	public static void whistlesBack(VoyageSession s) {
-		s.sound("voyage.whistle", null, 1.0F, 0.86F);
+		s.sound("voyage.whistle_song", null, 1.0F, 0.86F);
 	}
 }

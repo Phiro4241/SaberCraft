@@ -235,7 +235,7 @@ public final class Life {
 	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
 	public void settle(VoyageSession s) {
 		for (Soul soul : List.copyOf(this.souls.values())) {
-			if (!soul.named || soul.lent) {
+			if (!soul.named || soul.lent || this.lend(soul)) {
 				continue;
 			}
 
@@ -325,6 +325,10 @@ public final class Life {
 			}
 		}
 
+		for (Soul soul : this.souls.values()) {
+			this.lend(soul);
+		}
+
 		this.minds.tick(s);
 
 		for (Soul soul : List.copyOf(this.souls.values())) {
@@ -344,8 +348,8 @@ public final class Life {
 
 	/** The streets are given to a quest, or back to the people. */
 	private void changed(VoyageSession s, boolean life) {
-		for (Soul soul : this.souls.values()) {
-			if (soul.lent) {
+		for (Soul soul : List.copyOf(this.souls.values())) {
+			if (soul.lent || this.lend(soul)) {
 				continue;
 			}
 
@@ -362,6 +366,25 @@ public final class Life {
 		}
 	}
 
+	/** Whether a quest (or something else) has them now: from then on nobody here moves them. */
+	private boolean lend(Soul soul) {
+		Actor a = soul.a;
+
+		if (a.quest.isEmpty() && a.brain == null && !a.down()) {
+			return false;
+		}
+
+		if (!soul.lent) {
+			soul.lent = true;
+			soul.walker.elsewhere();
+			soul.mood = Soul.Mood.NONE;
+			soul.now = null;
+			this.leave(soul);
+		}
+
+		return true;
+	}
+
 	private void soul(VoyageSession s, Soul soul, int now) {
 		Actor a = soul.a;
 
@@ -370,15 +393,7 @@ public final class Life {
 			return;
 		}
 
-		if (!a.quest.isEmpty() || a.brain != null || a.down()) {
-			if (!soul.lent) {
-				soul.lent = true;
-				soul.walker.elsewhere();
-				soul.mood = Soul.Mood.NONE;
-				soul.now = null;
-				this.leave(soul);
-			}
-
+		if (this.lend(soul)) {
 			return;
 		}
 

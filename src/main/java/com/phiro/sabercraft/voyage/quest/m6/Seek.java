@@ -143,7 +143,7 @@ public final class Seek {
 		}
 
 		if (state == 3 && s.left("m6.waits") == 150) {
-			s.sound("voyage.whistle", boy.eye(), 0.9F, 1.0F);
+			s.sound("voyage.whistle_song", boy.eye(), 0.9F, 1.0F);
 		}
 	}
 
@@ -171,7 +171,7 @@ public final class Seek {
 		s.sound("voyage.heartbeat", null, 0.5F, 1.4F);
 		s.after(80, () -> {
 			boy.act("whistle");
-			s.sound("voyage.whistle", boy.eye(), 1.0F, 1.0F);
+			s.sound("voyage.whistle_song", boy.eye(), 1.0F, 1.0F);
 			s.timer("m6.waits", 300);
 			s.count("tmp.seek", 3);
 			Vec3 front = hide.seat.step(0.0, 0.55, 1.0).at();
