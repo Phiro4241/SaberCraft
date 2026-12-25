@@ -13,7 +13,7 @@ final class WildsModels {
 	}
 
 	static void init() {
-		PropModels.add("w_meadow", Kit.of(k -> meadow(k, 14, 1.85)));
+		PropModels.add("w_meadow", Kit.of(k -> meadow(k, 21, 2.45)));
 		PropModels.add("w_tuft", Kit.of(k -> meadow(k, 5, 0.75)));
 		PropModels.add("w_violet", Kit.of(WildsModels::violet));
 		PropModels.add("w_reeds", Kit.of(WildsModels::reeds));

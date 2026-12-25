@@ -10,10 +10,18 @@ final class Growth {
 	private final Ground g;
 	/** Points of the ways, every eight blocks. */
 	private final List<double[]> ways = new ArrayList<>();
+	/** How many props stand in each patch of 48 x 48 blocks, and how many may. */
+	private final int[] patches = new int[16 * 16];
+	private static final int MOST = 32;
 	int count;
 
 	Growth(Ground g) {
 		this.g = g;
+		g.c.props().forEach(prop -> this.patches[patch(prop.x(), prop.z())]++);
+	}
+
+	private static int patch(double x, double z) {
+		return Math.clamp((int) (z / 48.0), 0, 15) * 16 + Math.clamp((int) (x / 48.0), 0, 15);
 	}
 
 	void way(double[][] points) {
@@ -133,6 +141,13 @@ final class Growth {
 
 	/** The shelf's grass: wide patches that run into each other, shorter and taller, with bare ground between them. */
 	void meadows() {
+		// (First beside the ways, where they are seen best; what a patch has left goes to the open land.)
+		this.meadows(0.0, 16.0);
+		this.meadows(16.0, 45.0);
+		this.meadows(45.0, 999.0);
+	}
+
+	private void meadows(double from, double to) {
 		int cell = 5;
 		Noise patch = new Noise(7741);
 
@@ -149,13 +164,13 @@ final class Growth {
 
 				double way = this.toWay(x, z);
 
-				if (way > 45.0 && this.r(id, 3) > 0.4) {
+				if (way < from || way >= to || way > 45.0 && this.r(id, 3) > 0.4) {
 					continue;
 				}
 
 				Ground.Kind kind = this.g.kind(x, z);
 				int form = kind == Ground.Kind.HEATH ? 2 : thick > 0.26 ? 1 : this.r(id, 4) < 0.14 ? 3 : 0;
-				this.one(id, x, z, 1.3, "w_meadow", form);
+				this.one(id, x, z, 1.6, "w_meadow", form);
 			}
 		}
 	}
@@ -292,6 +307,10 @@ final class Growth {
 	boolean one(int id, double x, double z, double r, String what, int kind) {
 		boolean small = r <= 1.0;
 
+		if (this.patches[patch(x, z)] >= MOST) {
+			return false;
+		}
+
 		if (Places.near(x, z, 1.0) || !this.g.free(x, z, r, small ? 1 : 0) || this.g.steep(x, z) > (what.equals("w_meadow") ? 1.6 : what.equals("w_lying") ? 0.3 : 3.2)) {
 			return false;
 		}
@@ -312,6 +331,7 @@ final class Growth {
 		this.g.put(what, x, z, yaw, variant);
 		this.g.take(x, z, r, small ? 1 : 2);
 		this.count++;
+		this.patches[patch(x, z)]++;
 		return true;
 	}
 
