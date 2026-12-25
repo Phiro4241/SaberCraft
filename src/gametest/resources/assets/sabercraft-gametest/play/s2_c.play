@@ -1,6 +1,7 @@
 # The nameless grave: left and come back at every step, and the ending nobody but two are there for.
 lang de
 soft
+small on
 enter - skills
 done m1 m2 m3 m4 m5 m6
 run set c2.taken.wenna; start s2

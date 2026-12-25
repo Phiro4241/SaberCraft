@@ -1,6 +1,7 @@
 # The bank once more: by the harpoon, by doing nothing; left and come back; after the village has burnt.
 lang en
 soft
+small on
 loose on
 enter - skills
 done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10

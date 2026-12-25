@@ -1,6 +1,7 @@
 # The night on the fog: strayed too far, left and come back at sea and on the bank, loud, too close, and the line that goes.
 lang en
 soft
+small on
 enter - skills
 done m1 m2
 run start s1

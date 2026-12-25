@@ -93,6 +93,7 @@ import com.phiro.sabercraft.voyage.Where;
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
+ * small on                             a small window (pictures stay as large): more ticks a second
  * snap strike.slam windup.throw         the bot takes a picture of these the next time it sees them
  * </pre>
  */
@@ -155,7 +156,7 @@ public final class VoyagePlay {
 				try {
 					this.command(command);
 				} catch (RuntimeException | AssertionError error) {
-					this.context.takeScreenshot("failed_" + name + "_" + number);
+					this.context.takeScreenshot(TestScreenshotOptions.of("failed_" + name + "_" + number).withSize(854, 480));
 
 					if (this.loose) {
 						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
@@ -352,6 +353,8 @@ public final class VoyagePlay {
 				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
 				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
+			// (Only the window: as far to see as ever, the pictures as large as ever, and faster.)
+			case "small" -> this.context.runOnClient(client -> client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144));
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
@@ -1072,7 +1075,7 @@ public final class VoyagePlay {
 					return;
 				}
 
-				this.context.takeScreenshot("%s_%02d_%d".formatted(name, i, k));
+				this.context.takeScreenshot(TestScreenshotOptions.of("%s_%02d_%d".formatted(name, i, k)).withSize(854, 480));
 			}
 		}
 
