@@ -1,0 +1,266 @@
+# The rounds of the people without a name (Phase 34; read by voyage.folk.Loop).
+#
+#   = id look[,look..][+with+with] from-to[,from-to] [xN] [wN] [once] [condition]
+#   stop | stop | stop                              (as in days.txt; goes on after a leading "|")
+#
+# One of the looks goes round the stops at these hours; who comes after + goes along beside or behind
+# (a child is led by the hand; behind storm/officer they march in file). xN: so many of it at a time.
+# wN: how often it is chosen. once: through the stops once, then home. They only are about near the
+# player, come out of doors and round corners and go the same way. A stop nobody else has is chosen.
+
+# --- The market -----------------------------------------------------------------------------------------------
+
+= market.fish fisher 6-14 w2
+town.market.fish weigh:fish+trade+wave+mend:net 60-120 | town.market.fish+0.9,0.1 scrub:brush+count:fish 30-60
+= market.fruit woman,farmer 7-18.5 w2
+town.market.fruit trade+wave+count:basket+weigh:scales 60-120 | town.market.fruit+-0.9,0.1 think+crossed 30-50
+= market.pots man,old 8-18 w1.6
+town.market.pots scrub+trade+think 60-120
+= market.lamps woman,man 8-18.8 w1.4
+town.market.lamps repair:lantern+trade+think 60-120
+= market.spices old,woman 7.5-18 w1.4
+town.market.spices weigh:scales+trade+wave 60-110
+= market.soup docker,man 10-20 w2
+town.market.soup cook:ladle+pour:ladle+talk+wave 60-120
+= market.curios man,old 9-17.5
+town.market.curios think+scrub+trade 60-110
+= shop.1 woman,man,woman 7-18.5 x3 w2.4
+town.market.fruit+0.2,1.7,180 trade:basket+point+think 14-30 | town.market.fish.front talk+shakehead+trade 14-26 | town.market.spices+0.2,1.6,180 think+trade+nod 14-26 | town.market.pots+0.1,2.9,180 think+point 12-20
+| town.market.mid ~:basket think 6-12
+= shop.2 docker,man,farmer 8-19 x2 w1.6
+town.market.nilo.front+0.9,0.2 trade:tool+shrug+point 16-30 | town.market.lamps+0,1.7,180 think+trade 14-24 | town.market.hesk.front+-0.7,0.3 read+think 10-20 | town.market.soup+0.4,1.7,180 eat:bread+talk 20-40
+= shop.3 old,woman 8-17.5 x2 w1.6
+town.market.bexa.front+0.8,0.2 trade+talk+nod 20-36 | town.market.curios+0.3,1.7,180 think+point 14-24 | town.market.fruit+-0.8,1.7,180 talk+shakehead 14-24 | town.market.table2.seat think+drink:cup 40-70
+= child.hand.1 woman,man,old+child 7.5-18.5 x2 w2
+town.market.mid think+talk 10-20 | town.market.fruit+0.9,1.8,180 trade+point 14-24 | town.square talk 14-24 | town.well think 12-20 | town.commons.play+1.5,0.5 talk+crossed 20-40
+= soup.eat docker,docker,woman,man 11-14.5,17.5-20 x2 w1.8
+town.market.table1.seat eat:bread+drink:mug+talk 50-90 | town.market.table2.seat eat:bread+listen 50-90
+= sweep.market old,man 5.5-8,18.5-20.5 w1.6
+town.market.mid+1,0.6 sweep:broom 20-40 | town.market+1,1 sweep:broom 20-40 | town.idle.7 sweep:broom+stretch 20-40 | town.idle.6 sweep:broom 20-36
+= haggle docker,man 9-17 w1.2
+town.market.hesk.front+1.4,1.2,-30 read:datapad+think+crossed 30-60 | town.market.quay+0,-1.4 talk+shrug 20-40
+= water.1 woman,man,old 6-19 x2 w1.4
+town.well haul:bucket+pour:bucket 14-24 | town.house4.door+1.6,0.4 ~carry:bucket knock 6-9 | town.well+1,0.4 talk+stretch 14-26 | town.house1.door+1.2,0.6 ~carry:bucket pour:bucket 8-12
+
+# --- The dock and the quay --------------------------------------------------------------------------------------------
+
+= dock.carry docker,docker,man 6-18.5 x3 w2.6
+town.dock.cargo+0.6,-0.8 haul:crate+stretch 8-16 | town.dock.hall+-1.4,1.4 ~carry:crate count+stretch 8-14 | town.idle.13 ~carry:crate talk+stretch 10-18 | town.dock.cargo+-1,1 think 8-12
+= dock.tally man,woman 7-18
+town.idle.11 count:datapad+write:datapad+point 30-50 | town.dock.fuel+1.5,0 write:datapad+think 20-36 | town.dock.hall+2,2 count:datapad 20-30
+= dock.weld docker,man 7-18 x2 w1.5
+town.dock.weld.1 weld:welder 40-70 | town.dock.weld.4 weld:welder+hammer:hammer 40-70 | town.dock.gears hammer:hammer+repair:wrench 30-60
+= dock.repair repair,repair,dockdroid 0-24 x2 w1.8
+town.dock.weld.4+1.5,1 repair 20-40 | town.dock.fuel+-1,0.6 repair 20-40 | town.idle.13+1.4,0 think 10-18 | town.dock.hall+3,1.2 repair 20-40
+= dock.edge docker,docker 9-17.5,11.5-13 w1.4
+town.dock.corner.seat smoke:pipe+eat:bread+laugh 50-90 | town.idle.12 stretch+talk 20-40
+= quay.carry docker,docker,fisher 6-18.5 x3 w2.4
+town.quay.plaza+1.2,-1.4 haul:sack 8-14 | town.harbour.door+1.6,0.4 ~carry:sack stretch+talk 8-14 | town.quay.north+0.8,-1.2 ~carry:crate count 8-14 | town.workshop.door+1.6,-0.6 ~carry:crate knock+talk 8-14
+= quay.smoke docker,old,fisher 7-21.5 x2 w2
+town.quay.edge+-3.4,0.1 !lean+smoke:pipe+lookout 50-90 | town.quay.south+0.6,0 smoke:pipe+think+talk 40-70
+= quay.fish fisher,old,man 5-19 x2 w1.8
+town.bastion.walk+0,0 fish:rod 90-160 | town.quay.lift.top+1.4,0 fish:rod 90-160
+= quay.nets fisher,fisher,woman 6-18 x2 w2
+town.idle.17 mend:net 50-90 | town.quay.gate+-1.6,-2 mend:net+talk 50-90 | town.lamp.10+0.6,-1.4 mend:net+hum 50-90
+= quay.bench old,old,woman 8-20 x2 w1.8
+town.quay.bench2.seat think+hum 70-120 | town.house5.bench.seat hum+think+listen 70-120
+= quay.look woman,man 16.5-20 x2 w1.8
+town.quay.edge+4.4,0.1 lookout+wave+think 40-70 | town.quay+1.5,-2 lookout+think 30-50
+= quay.barrow docker,man 7-17.5 w1.4
+town.idle.18 haul:rope+stretch 10-18 | town.idle.20 ~push:_ stretch+talk 10-18 | town.quay.south+-1,-1 ~push:_ haul:rope 12-20 | town.quay.plaza+-1,2 ~push:_ think 8-14
+= quay.club fisher,docker 14-22 w1.2
+town.quay.club talk+laugh+drink:mug 40-80 | town.idle.18 talk+crossed 30-50
+= shed.boat docker,fisher 7.5-18 w1.2
+town.shed hammer:hammer+paint:brush 50-90 | town.idle.20 ~carry:crate stretch+think 14-24
+= yard.droid repair,dockdroid 0-24 w1.2
+town.droidyard+1.4,-0.4 repair 40-70 | town.droidyard.bench think 30-60
+= yard.fix man,woman 9-18 w1.2
+town.droidyard.bench tinker:tool+repair:wrench 50-90 | town.droidyard+1.6,1 think+point 14-24
+
+# --- Houses and stairs, the commons ---------------------------------------------------------------------------------------------------
+
+= stairs.talk woman,old,man+woman 8-20 x2 w1.8
+town.idle.2 talk+laugh+shakehead 40-70 | town.idle.4 talk+point+nod 40-70 | town.notice read+talk 20-36
+= notice man,docker,farmer 7.5-19 x2 w1.2
+town.notice+0.8,0.3 read+shakehead+think 20-40 | town.harbour.board+0.9,0.2 read+think 20-36 | town.idle.3 talk+shrug 24-44
+= square.sit old,man,woman 8-20 w1.6
+town.well.seat think+hum+listen 60-110 | town.terrace.seat think+lookout 60-110
+= wash woman,man 7-15 x2 w1.7
+town.wash scrub+scrub+hum 50-90 | town.wash+1.3,0.2 scrub+talk 40-80 | town.idle.8 ~carry:basket stretch 10-16
+= captain old:4 7-21 w1.4
+town.house2.table.seat think+read:book+drink:mug 60-110 | town.terrace.seat lookout:binoculars+think 60-110 | town.house2.wheel steer+hum+lookout 40-70
+= netmaker woman:6 6.5-20 w1.4
+town.house1.work.seat mend:net+hum 80-140 | town.house1.table.seat eat:bread+drink:mug 40-70
+= clock old:9 8-19.5 w1.2
+town.house4.shop+0.4,0.6 tinker:tool+think 70-120 | town.house4.in listen+think 20-40
+= potter man:3 7-19 w1.4
+town.house8.wheel.seat tinker+hum 80-140 | town.house8.table.seat drink:mug+think 40-60 | town.house8.door sweep:broom+stretch 20-36
+= sisters old:12+old:15 9-19 w1.5
+town.house5.door+0.8,1 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
+= mother3 woman:11 6-21 w1.5
+town.house3.in cook:ladle+scrub 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+1,0.8 sweep:broom+wave+lookout 24-44
+= tag child+child+child 8.5-12,14-18.6 w2.2
+town.commons.play laugh+dance 5-9 *4 | town.idle.10 count+point 3-6 *4 | town.commons.play+-5,2 dance 3-6 *4 | town.wash+-1.6,-2 laugh+wave 3-6 *4 | town.idle.9+1,0 stretch 3-5 *4
+= tag2 child+child 9-12.5,14-18.4 w1.7
+town.square+2.6,1 dance+laugh 5-9 *3.8 | town.idle.1 point+laugh 4-7 *3.8 | town.lamp.2+1,1 hum+count 4-7 *3.8 | town.idle.3+0,1.4 wave 3-6 *3.8
+= kid.fish child 9-18 w1.2
+town.quay.ledge.seat fish:rod+hum 60-120 | town.slip.top+1.2,1.4 count:shell+think 20-40
+= kid.sit child,child 10-18.5 x2 w1.3
+town.commons.table.seat write:drawing+hum 50-90 | town.house3.door+-1.6,1.4 count:shell+hum 30-60 | town.house3.table2.seat write:drawing+hum 40-70
+= kid.watch child 9-18 w1
+town.dock.gallery lookout+point 30-60 | town.checkpoint+3.4,2.6,-90 lookout+salute 16-30 ?!done:m8
+= sweeper woman,old,man 6-9,16-19 x2 w1.2
+town.idle.5 sweep:broom+stretch 24-44 | town.house7.door+1.8,1 sweep:broom 20-36 | town.idle.8 sweep:broom+talk 24-40
+= shutters man,woman 18.3-20 x2 w1.8 once
+town.house4.door+1.4,0.7,180 open+knock 8-12 | town.house1.door+-1.4,0.6,180 open+lookout 8-12 | town.lamp.1 light:torch 6-10
+= lamps old,man 18.4-20.2 w2.2 once
+town.lamp.1 light:torch 6-9 | town.lamp.2 light:torch 6-9 | town.lamp.4 light:torch 6-9 | town.lamp.3 light:torch 6-9 | town.lamp.9 light:torch 6-9 | town.lamp.8 light:torch 6-9 | town.lamp.7 light:torch 6-9 | town.lamp.10 light:torch 6-9
+= lamps.out old,man 5.6-6.8 w1.6 once
+town.lamp.7 stretch+count 6-9 | town.lamp.8 count 6-9 | town.lamp.9 stretch 6-9 | town.lamp.3 count 6-9 | town.lamp.2 count 6-9 | town.lamp.1 stretch 6-9
+= stroll man+woman 17-22.5 x2 w1.7
+town.quay+1.6,1 lookout+listen 30-50 | town.quay.plaza talk+laugh 20-36 | town.slip.top+-1,-1 lookout+talk 24-40 | town.square+1.5,-1 talk 20-36
+= home.late docker,man 21-24,0-1.6 x2 w1.6
+town.idle.7 ~:lantern hum+think 6-12 | town.idle.2 ~:lantern stretch 6-10 | town.idle.5 ~:lantern think 6-12
+= watch.night docker,fisher 21-24,0-5.4 x2 w2.4
+town.quay.plaza+0,1.4 lookout:lantern+think 40-70 | town.slip.top+0.6,0.4 ~:lantern lookout:lantern 40-70 | town.quay.south+0,-1 ~:lantern lookout:lantern+think 40-70 | town.quay.gate+0.4,-2 ~:lantern lookout:lantern 30-50
+= baker man,woman 3.6-6.4 w2
+town.house5.door+2,1.4 ~carry:basket knock 6-10 | town.market.mid ~carry:basket stretch 10-18 | town.harbour.door+1,0.8 ~carry:basket knock 6-10 | town.house1.door+1.4,1 ~carry:basket knock 6-10
+= drunk docker,man 22.5-24,0-2.6 w1.4
+town.idle.7+1,1 dance+sing 16-30 *0.8 | town.market.table2.seat sleep+think 60-100 *0.8 | town.well+1.2,1 think+sing 20-40 *0.8
+= cabin man,woman 7-18 w1
+town.idle.9+-1.4,0.6 talk+think 30-50 | town.lamp.5 lookout+stretch 20-36 | town.gate.south+-1.4,1.6 lookout+talk 24-44
+
+# --- The cantina ---------------------------------------------------------------------------------------------------------------------------
+
+= cantina.bar docker,fisher,man,woman 15.5-24,0-0.9 x3 w2.6
+town.cantina.stool1.seat drink:mug+talk 70-120 | town.cantina.stool2.seat drink:mug+laugh 70-120 | town.cantina.stool3.seat drink:mug+think 70-120
+= cantina.table docker,man,woman,farmer 11.5-14.5,16.5-24,0-0.8 x4 w3
+town.cantina.table1.seat drink:mug+eat:bread+laugh 90-150 | town.cantina.table4.seat drink:mug+talk 90-150 | town.cantina.booth3.seat drink:mug+talk+listen 90-150 | town.cantina.booth.seat drink:mug+think 90-150
+= cantina.table2 docker,old,fisher,woman 17-24,0-0.8 x3 w2.6
+town.cantina.booth1b.seat listen+drink:mug+nod 90-150 | town.cantina.booth3b.seat talk+drink:mug+laugh 90-150 | town.cantina.booth2b.seat talk+drink:mug+shrug 90-150
+= cantina.stand docker,man 18-23.6 x2 w1.8
+town.cantina.bar+1,0.6 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | town.cantina.in+-1.6,1 crossed+talk 30-50
+= cantina.dance woman+man 19-23.4 w1.6
+town.cantina.stage+2,2.2 dance+laugh 40-70 | town.cantina.in+1,1.2 drink:mug+talk 30-50
+= cantina.block man:42 18.5-23 w0.8
+town.cantina.gallery.seat drink:mug+think+point 90-150
+= cantina.serve woman:21 11-14.5,17-23.6 w2
+town.cantina.bar+-1.2,0.4 pour:jug+think 8-14 | town.cantina.table1.seat+0.7,1.1,150 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
+
+# --- The Empire --------------------------------------------------------------------------------------------------------------------------------
+
+= post.1 storm 5-23 w3 [!done:m8, !w.town.checkpoint.gone]
+town.checkpoint.guard1 guard+lookout 90-160 | town.checkpoint.guard2 guard+lookout+crossed 60-110
+= post.2 storm 6-22 w3 [!done:m8, !w.town.checkpoint.gone]
+town.checkpoint.guard2 guard+lookout 90-160 | town.checkpoint.guard1 guard+lookout 60-110
+= patrol.market storm+storm 7-21 w2.4 [!done:m8, !w.town.checkpoint.gone]
+town.dock.gate+-1.4,1.4 lookout 10-18 | town.square+-1,1.4 lookout+talk 14-26 | town.market.mid+-1,-1 lookout+point 14-26 | town.idle.7 lookout 10-18 | town.quay.plaza+0.6,2 lookout 16-30 | town.quay.north+-1.4,0.6 lookout 14-26
+= patrol.houses officer+storm+storm 8-19 w1.6 [!done:m8, !w.town.checkpoint.gone]
+town.checkpoint+1.6,0.4 talk+point 16-30 | town.idle.1 lookout+point 12-22 | town.idle.4 lookout 12-20 | town.idle.8 lookout+point 14-24 | town.idle.9 lookout 10-18 | town.shed+-1.4,1 lookout+point 12-20
+= patrol.night storm+storm 20-24,0-6 w2 [!done:m8, !w.town.checkpoint.gone]
+town.checkpoint+1.4,0.8 lookout 16-30 | town.idle.2 lookout:torch 10-18 | town.idle.5 lookout:torch 12-20 | town.lamp.9+1,1 lookout 10-18 | town.quay.plaza+1,-2 lookout 16-26
+
+# --- After the great night ------------------------------------------------------------------------------------------------------------------------
+
+= mend.1 docker,man,woman 7-18.5 x3 w3.4 [done:m8, !chapter2.done]
+town.quay.plaza+-1.6,1.4 hammer:hammer+haul:rope 40-70 | town.market.mid+1.4,1.4 ~carry:crate hammer:hammer+stretch 40-70 | town.idle.7+0.8,-0.8 ~carry:crate sweep:broom 30-60 | town.quay.north+2,0.6 repair:tool+hammer:hammer 40-70
+= mend.2 woman,old,farmer 8-18 x2 w2.4 [done:m8, !chapter2.done]
+town.market.quay+1,1 sweep:broom+think 30-60 | town.idle.19 scrub:brush+stretch 30-60 | town.lamp.8 repair:lantern 20-40
+= mourn old,woman,man 7-20 x2 w1.8 [c2.oswin.dead]
+town.tower.foot+0.6,0.8 pray+think 40-70 | town.square+0.6,2 think 20-40
+= water.see child+child 7-18.5 w2 [w.town.water]
+town.dock.corner+1.2,0.6 point+laugh+dance 30-60 | town.dock.gallery point+wave 20-40
+
+# --- The upper town ----------------------------------------------------------------------------------------------------------------------------------
+
+= up.square woman,man,old 7-20 x3 w2
+upper.idle.1 talk+nod+think 30-60 | upper.idle.3 talk+shrug 30-60 | upper.idle.4 lookout+think 24-44 | upper.idle.7 talk+laugh 30-60
+= up.well woman,farmer 6.5-19 x2 w1.8
+upper.well haul:bucket+pour:bucket 14-24 | upper.house2.door+1,0.6 ~carry:bucket knock 6-10 | upper.idle.5 ~carry:bucket stretch+talk 14-24 | upper.house1.door+1,0.4 ~carry:basket knock 6-10
+= up.guard man:7 6-22 w2
+upper.gate+1.2,0.4 lookout+crossed+talk 60-110 | upper.gate.out+-1.4,0 lookout+think 40-70
+= up.teacher woman:9 8-13 w2
+upper.school talk+point+read:book 60-100 | upper.school+0.4,1 write:slate+nod 30-50
+= up.pupils child,child,child 8-13 x3 w3
+upper.school.kid.1 write:slate+listen 60-110 | upper.school.kid.2 listen+write:slate 60-110 | upper.school.kid.3 count+listen 60-110
+= up.play child+child 13-18.5 w2.2
+upper.school.yard dance+laugh 6-12 *3.8 | upper.idle.7+1,1 point+laugh 5-9 *3.8 | upper.school.swing laugh+wave 10-20 *3.8
+= up.clerk man:17 8.5-17.5 w1.4
+upper.registry+0.8,0.6 write:pen+read:book 50-90 | upper.hall.in ~carry:book think 10-18 | upper.hall.door+1,0.8 stretch+talk 16-30
+= up.wait farmer,old,woman 9-17 x2 w1.4
+upper.hall.seat think 40-70 | upper.hall.door+-1.2,1 think+crossed+talk 30-50
+= up.garden old,woman 7-18 x2 w1.4
+upper.garden scrub:tool+pour:jug 40-70 | upper.garden.seat think+hum 60-100 | upper.pond think+lookout 40-60
+= up.widow old:22 9-21 w1.1
+upper.house2.table.seat drink:cup+think 60-100 | upper.house2.stove cook:ladle 30-50 | upper.idle.6 talk+lookout 30-50
+= up.maps scientist:3 9-22 w1.1
+upper.house1.table.seat read:book+write:pen 60-110 | upper.house1.in think+read:book 30-50 | upper.square+-2,2 think+point 20-30
+= up.lookout man,old 5-22 w1.4
+upper.lookout lookout:binoculars+think 60-100 | upper.lookout.seat think+hum 60-100
+= up.pair man+woman 17-22 w1.5
+upper.stairs.top+-1,1.6 lookout+talk 40-70 | upper.square+2,-1 talk+laugh 30-50 | upper.idle.8 talk 24-44
+= up.pilgrim old,woman 9-16 w1
+upper.shrine pray 50-80 | upper.stones think+pray 40-60
+
+# --- The House of Names, the graves ----------------------------------------------------------------------------------------------------------------------
+
+= names.pray old,woman,man,fisher 6-21 x3 w2.4
+names.bench.seat pray+think 70-120 | names.idle.2 pray+read 40-70 | names.new+0.8,0.6 think+pray 40-70 | names.wall+1.4,0.6 read+think 40-70
+= names.come woman,old,man+child 9-18 w1.6
+names.forecourt+1,0.6 talk+think 20-36 | names.in+1,1 pray+think 30-50 | names.wall+-1.6,0.6 read+point 30-50
+= names.garden old,woman 8-18 w1.2
+names.garden+1.4,0 scrub:tool+pour:jug 40-70 | names.forecourt+-1.4,1 sweep:broom 30-50
+= graves old,woman,man 8-18.5 x3 w2
+cemetery.idle.1 pray+think 50-90 | cemetery.idle.2 think:flower+pray 40-70 | cemetery.bench.seat think 60-110 | cemetery.sea.seat lookout+think 60-110
+= graves.pair old+woman 9-17 w1.2
+cemetery.tree+0.8,0.8 talk+pray 40-60 | cemetery.gate+0.8,-1.4 talk 20-36
+
+# --- The farms --------------------------------------------------------------------------------------------------------------------------------------------------
+
+= farm.field farmer,farmer,woman 6-18.5 x3 w2.6
+farms.fields.work scrub:tool+haul:basket+stretch 40-80 | farms.idle.5 scrub:tool+stretch 40-80 | farms.fields haul:sack+think 30-60 | farms.shed ~carry:basket count 12-20
+= farm.barn farmer,man 6-18 x2 w1.8
+farms.barn ~carry:sack haul:sack+stretch 20-40 | farms.idle.4 hammer:hammer+repair:tool 30-50 | farms.racks ~carry:fish count:fish+mend:net 30-50
+= farm.pen farmer,child 6.5-18 x2 w1.8
+farms.pen.4+1,2 beckon+count 30-60 | farms.trough pour:bucket+scrub:brush 24-44 | farms.pen.1+1.4,1 beckon+think 30-50
+= farm.wife woman:4 6-21 w1.8
+farms.house.stove cook:ladle+scrub 40-70 | farms.house.table.seat mend+eat:bread 50-90 | farms.house.door+1,0.8 sweep:broom+lookout 24-44
+= farm.old old:7 7-21 w1.6
+farms.house2.table.seat think+drink:mug 60-110 | farms.house2.door+1,0.8 smoke:pipe+lookout 40-70 | farms.idle.6 think+point 24-44
+= farm.kid child,child+child 9-18 w1.6
+farms.idle.1 dance+laugh 8-14 *3.4 | farms.idle.2 count+point 8-14 *3.4 | farms.yard dance+wave 8-14 *3.4
+= farm.mill man,farmer 7-17 w1
+farms.mill2+0,2,180 repair:tool+lookout 40-60 | farms.mill1+0,2,180 repair:tool+think 40-60
+
+# --- The village on stilts (its marks may be missing) ------------------------------------------------------------------------------------------------------------------
+
+= mist.nets fisher,fisher,woman 5-19 x3 w2.4
+mist.nets mend:net+haul:net 50-90 | mist.idle.1 mend:net+talk 40-70 | mist.jetty+1.2,0.4 mend:net+lookout 40-70
+= mist.smokehouse old,woman 6-18.5 w2
+mist.smoke cook:fish+stretch 50-90 | mist.idle.2 ~carry:fish talk+stretch 24-44
+= mist.elder old:18 8-20 w2
+mist.elder think+talk+hum 60-110 | mist.elder.seat read:book+drink:cup 60-110 | mist.square+0.8,0.6 talk+point 30-50 | mist.tree.1.seat hum+think 60-100
+= mist.elder.night old:18 20.4-24,0-7.6 w1.2
+mist.elder.bed sleep 300-400
+= mist.shop woman:14 7.5-18.5 w1.6
+mist.shop trade+count:coins+think 60-110
+= mist.talk fisher,woman,man 7-21 x3 w2
+mist.idle.3 talk+laugh 30-60 | mist.idle.4 lookout+think 30-60 | mist.square talk+nod 24-44 | mist.idle.5 smoke:pipe+lookout 40-60
+= mist.kids child+child 9-18.5 w1.8
+mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing.top wave+lookout 8-14 *3.2
+= mist.night fisher 20-24,0-5 w2
+mist.landing.top lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
+= mist.keeper woman:31 10-23.6 w2.4
+mist.tavern.keeper pour:jug+scrub:mug+talk 70-130 | mist.tavern.galley cook:ladle+hum 40-70
+= mist.guests fisher,old,woman,man 11-14,17-23.6 x4 w2.4
+mist.tavern.bar.1.seat drink:mug+talk 60-120 | mist.tavern.bar.2.seat drink:mug+laugh 60-120 | mist.tavern.3.seat eat:bread+drink:mug 60-120 | mist.tavern.4.seat listen+drink:mug 60-120 | mist.tavern.5.seat think+drink:mug 60-120
+= mist.music man:40 18.4-23.5 w1.6
+mist.tavern.stage.seat play:lute+sing+drink:mug 80-140
+= mist.teacher woman:22 8-12.4 w1.6
+mist.school talk+point+read:book 60-110
+= mist.pupils child 8-12.4 x3 w2
+mist.school.1.seat listen+write:slate+talk 80-130 | mist.school.2.seat listen+write:slate+laugh 80-130 | mist.school.3.seat write:slate+think 80-130
+= mist.work docker,fisher,woman,repair 6.5-18.4 x4 w2
+mist.work.1 hammer+repair:wrench 50-90 | mist.work.2 mend:net+stretch 50-90 | mist.work.3 ~carry:crate count+talk 30-50 | mist.work.4 scrub+sweep 40-70 | mist.work.5 repair:wrench+think 50-80 | mist.work.6 haul:rope+lookout 40-70
+= mist.rest old,fisher,woman 7-21 x3 w1.6
+mist.tree.2.seat talk+eat:bread 60-100 | mist.tree.3.seat listen+smoke:pipe 60-100 | mist.north.seat lookout+hum 60-100 | mist.west.seat think+drink:cup 60-100 | mist.jetty.seat fish:rod 80-120

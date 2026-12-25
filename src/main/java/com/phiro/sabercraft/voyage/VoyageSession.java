@@ -764,6 +764,13 @@ public final class VoyageSession {
 		threat.until = Math.max(threat.until, this.ticks + ticks);
 	}
 
+	/** Nobody is after the player any more, as from now (a bout is over). */
+	public void threatOff() {
+		if (this.data.get(Threat.class) instanceof Threat threat) {
+			threat.until = this.ticks;
+		}
+	}
+
 	/** What the client knows of it. */
 	private boolean threatTold;
 
@@ -843,7 +850,7 @@ public final class VoyageSession {
 		if (actor != null) {
 			actor.quest = "";
 
-			if (People.resident(key)) {
+			if (Residents.keeps(this, key)) {
 				actor.brain = null;
 				actor.stop();
 				actor.act("");
@@ -998,6 +1005,11 @@ public final class VoyageSession {
 
 	public boolean talking() {
 		return this.talk != null;
+	}
+
+	/** Whether that one takes part in the conversation going on. */
+	public boolean talking(String key) {
+		return this.talk != null && this.talk.with(key);
 	}
 
 	/** A short line over the hotbar. */
@@ -1500,7 +1512,7 @@ public final class VoyageSession {
 				// Gone when nobody looks, at the latest after two minutes.
 				double fell = actor.memory("fell");
 
-				if (fell > 0.0 && !People.resident(actor.key) && (this.ticks - fell > 2400 || this.ticks - fell > 300 && actor.distance(feet) > 40.0)) {
+				if (fell > 0.0 && !Residents.keeps(this, actor.key) && (this.ticks - fell > 2400 || this.ticks - fell > 300 && actor.distance(feet) > 40.0)) {
 					this.actors.remove(actor.key);
 				}
 
@@ -1884,6 +1896,9 @@ public final class VoyageSession {
 			case "dismiss" -> this.dismiss(first);
 			case "hint" -> this.hint(first);
 			case "do" -> Hooks.run(first, this);
+			case "about", "chat" -> {
+				// (Whose conversation it is: read by the residents.)
+			}
 			default -> SaberCraft.LOGGER.warn("Voyage: no command {}", command.word());
 		}
 	}

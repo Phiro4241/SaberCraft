@@ -1,0 +1,343 @@
+# The days of everyone with a name (Phase 34; read by voyage.folk.Day).
+#
+#   = who [condition] home:<place> speed:1.35 look:<another look>
+#   HOUR [condition] stop | stop | stop
+#   | stop | stop                                 (goes on with the line before)
+#
+# From that hour on they go round these stops, until the next line whose condition holds. Of several
+# days of one person the first whose condition holds counts; if none does, they are not on the coast.
+# Conditions as in the script (done:m4, !c2.x, count>=3, a / b).
+#
+#   stop = place [~gait] [acts] [seconds from-to] [*speed] [?condition without blanks]
+#   place = a mark (….seat one sits, ….bed one lies), mark+left,forward,turn beside it,
+#           falcon:spot aboard, @x,y,z,yaw
+#   ~gait = what they do while walking there: ~carry:crate
+#   acts  = act or act:held, several with +, chosen in turns: write:pen+read:book; !lean = the pose
+#   *2.2  = goes there so fast (blocks a second)
+
+# --- The harbour -----------------------------------------------------------------------------------------------------
+
+= sefa home:town.harbour.bed speed:1.4
+0 town.harbour.bed
+5 town.harbour.table.seat eat:bread+drink:mug+read:book 40-80
+5.8 town.quay.edge lookout+count:datapad 25-45 | town.quay.lamp lookout+think 15-25 | town.harbour.desk write:pen 20-30 | town.quay.north count:datapad+nod 20-35
+8.5 town.harbour.desk.seat write:pen+read:book+think 60-120 | town.harbour.board read+point+write:pen 20-35 | town.dock.gate count:datapad+talk 25-40 | town.harbour.desk write:pen+think 30-50
+| town.dock.corner lookout+count:datapad 20-30
+12.4 town.market.table1.seat eat:bread+drink:mug+listen 60-100
+13.3 town.harbour.desk.seat write:pen+read:book 60-110 | town.quay.plaza count:datapad+talk 20-40 | town.harbour.board read+write:pen 20-30 | town.quay.north lookout+wave 20-35
+17.2 town.quay.edge lookout+count:datapad 40-70 | town.quay lookout+wave 25-40
+19.3 town.harbour.desk.seat write:book+think+read:book 80-140 | town.harbour.door crossed+lookout 20-35
+20.6 [!night / done:m1] town.cantina.stool1.seat drink:mug+talk+listen 90-150
+21.9 town.harbour.desk write:pen+read:book 40-60 | town.harbour.door lookout 15-20
+22.7 town.harbour.bed
+
+= oswin [!c2.oswin.dead] home:town.tower.bed speed:1.0
+0 town.tower.bed
+5.8 town.tower.rope think+stretch 30-50 | town.tower.bell lookout 20-30
+6.2 town.tower.rope ring 30-40 | town.tower.bell lookout+stretch 30-50
+7.5 town.tower.home drink:mug+think 40-70 | town.tower.bell scrub:brush+lookout 30-60
+9.5 town.well.seat think+hum+listen 80-140 | town.square lookout+nod 20-35 | town.notice read+shakehead 20-30
+12.2 town.market.table2.seat eat:bread+drink:mug 60-100
+13.3 town.quay.bench.seat think+hum 90-150 | town.quay.edge lookout 30-50
+15.6 town.tower.foot stretch 10-20 | town.tower.home tinker:tool+hum 50-80 | town.tower.bell scrub:brush+lookout 40-60
+17.9 town.tower.rope think+stretch 20-30 | town.tower.bell lookout 20-30
+18.55 town.tower.rope ring 40-55
+19.35 town.tower.bell lookout+hum 40-80 | town.tower.home drink:mug+read:letter 50-80
+22 town.tower.bed
+
+= juna home:town.workshop.bed speed:1.75
+0 town.workshop.bed
+7 town.workshop.terrace stretch+eat:bread 25-40 | town.workshop.bench drink:mug+think 20-30
+8 town.workshop.speeder repair:wrench+tinker:tool+weld:welder 30-60 | town.workshop.bench tinker:tool+hammer:hammer 30-50 | town.workshop.gate think+hum+paint:brush 15-30
+| town.workshop+1.2,0.4 ~carry:crate count+think 10-20
+12.6 town.workshop.terrace eat:bread+drink:mug+lookout 40-70
+13.4 town.workshop.speeder repair:wrench+weld:welder+hum 40-70 | town.workshop.bench tinker:tool+hammer:hammer 30-50 | town.dock.hall ~carry:crate talk+tinker:tool 25-45 *2
+| town.droidyard repair:wrench+think 20-35
+18.6 town.training lookout+stretch 30-50 | town.training.seat think+hum 40-60
+20.3 town.cantina.stool3.seat drink:mug+laugh+talk 80-130 | town.cantina.stage+1.6,1.4,180 dance+laugh 15-30
+22.4 town.workshop.speeder tinker:tool+hum 60-90 | town.workshop.terrace think 40-60
+23.6 town.workshop.bed
+
+= marl home:town.cantina.marl.bed speed:1.25
+0 town.cantina.marl scrub:mug+pour:jug+crossed 40-60
+1.3 town.cantina.marl.bed
+8.6 town.cantina.kitchen cook:ladle+eat:bread 40-60 | town.cantina.marl pour:mug+think 20-30
+10 town.cantina.door sweep:broom+talk 30-50 | town.cantina.marl+0.8,-0.2 scrub:mug+think 40-60 | town.cantina.kitchen cook:ladle 40-60
+| town.market.fish.front think+weigh:fish 20-30 | town.cantina.bar scrub:brush 25-40
+15.5 town.cantina.marl pour:mug+scrub:mug+talk 50-90 | town.cantina.office.seat write:pen+count:coins 50-80
+17.6 town.cantina.marl pour:mug+scrub:mug+laugh+listen 60-110 | town.cantina.bar serve:tray+talk 12-20 | town.cantina.marl+-0.9,0.2 pour:jug+nod 30-50
+
+= pip home:town.cantina.pip.bed speed:2.3
+0 town.cantina.pip.bed
+6.8 town.cantina.kitchen eat:bread 20-30
+7.4 town.market.mid ~carry:basket count+point 8-14 | town.market.bexa.front ~carry:basket stretch+hum 8-14 | town.harbour.desk+-1.2,0.6,90 salute+point 10-18 | town.workshop.gate wave+point 10-16
+| town.quay.edge lookout+wave 12-20 | town.well count+dance 10-20
+10.5 town.slip.pip count:shell+hum+point 25-45 | town.slip.top think+count:shell 15-25 | town.quay.plaza ~carry:basket wave+dance 10-18 | town.quay.bench.seat hum+count:shell 25-40
+12.8 town.cantina.table1.seat eat:bread+talk 30-50
+13.5 town.slip.pip count:shell+hum 25-45 | town.commons.play dance+laugh+point 25-40 | town.market.nilo.front point+think 12-20 | town.dock.corner lookout+point+wave 20-35
+| town.tower.foot wave+think 10-18
+17.5 town.quay lookout+wave+hum 20-40 | town.quay.north dance+wave 10-20
+18.9 town.cantina.stool4.seat eat:bread+talk+laugh+point 60-100
+21 town.cantina.pip.bed
+
+= bo home:mist.bo.bed speed:1.2
+0 mist.bo.bed
+4.6 mist.jetty mend:net+lookout 40-70 | mist.jetty.end repair:tool+lookout 40-60 | mist.nets mend:net+haul:net 40-60
+7.2 town.market.fish+-1.6,0.3 ~carry:fish weigh:fish+mend:net+talk 50-90 | town.market.fish.front crossed+talk 20-35
+9 town.quay.gate+1,-1.5 mend:net+think 50-80 | town.slip.top mend:net+lookout 40-70
+12 town.cantina.table3.seat drink:mug+think+mend:net 80-130
+13.8 town.quay.south mend:net+lookout+hum 60-100 | town.quay.edge+1.8,0 lookout 30-50
+15.95 town.quay.south mend:net+lookout+hum 60-100 | town.quay.edge+1.8,0 lookout 30-50
+16 mist.jetty mend:net+lookout 50-80 | mist.jetty.end haul:rope+lookout 40-60 | mist.square talk+nod 30-50
+18.75 town.cantina.table3.seat drink:mug+think+mend:net 80-130
+18.8 mist.bo.chair.seat smoke:pipe+mend:net 80-120 | mist.bo.seat smoke:pipe+lookout 60-90
+22 mist.bo.bed
+
+= seventeen home:town.droidyard speed:1.0
+0 town.droidyard
+5.5 town.dock.cargo ~carry:crate count+think 15-25 | town.dock.hall ~carry:crate count 15-25 | town.idle.13 think 15-20
+11.9 town.droidyard think 60-90
+12.8 town.dock.cargo ~carry:crate count 15-25 | town.dock.hall count+repair:wrench 20-30 | town.dock.corner think+count 20-40 | town.dock.fuel ~carry:crate repair:wrench 20-30
+18.4 town.dock.corner think 50-80 | town.dock.cargo ~carry:crate count 15-25
+20.5 town.droidyard
+
+= denn [!c2.denn.free] home:town.house5.bed speed:1.35
+0 town.house5.bed
+6 town.checkpoint.guard1+0.6,0 stretch+lookout 30-50 | town.checkpoint guard:pistol+lookout 40-70
+7.5 town.checkpoint guard+lookout+crossed 50-90 | town.checkpoint.desk write:pen+read:datapad 30-50 | town.dock.gate+-1.4,0 lookout+think 25-40
+12.2 town.house5.bench.seat eat:bread+think+listen 50-80
+13 town.checkpoint guard+lookout+think 50-90 | town.checkpoint.desk write:pen+read:datapad 40-60 | town.square lookout+nod 25-40
+18.3 town.checkpoint lookout+stretch 40-60 | town.checkpoint.desk write:pen 30-40
+19.5 town.quay.bench2.seat think 60-90 | town.house5.bench.seat think+read:letter 40-60
+21 town.house5.table.seat eat:bread+listen+laugh 60-90
+22.2 town.house5.bed
+= denn home:town.house5.bed speed:1.35
+0 town.house5.bed
+7 town.quay.plaza ~carry:crate talk+stretch 20-35 | town.barricade.3 hammer:hammer+repair:tool 40-60 | town.house5.bench.seat talk+laugh 40-60
+12.2 town.market.table1.seat eat:bread+talk 50-80
+13.2 town.quay.north ~carry:crate hammer:hammer+stretch 40-60 | town.checkpoint sweep:broom+think 30-50 | town.harbour.board read+talk 20-30
+18.5 town.quay.bench2.seat think+listen 60-90
+20 town.cantina.stool4.seat drink:mug+laugh+talk 80-120
+22.5 town.house5.bed
+
+# --- The market -----------------------------------------------------------------------------------------------------------
+
+= nilo home:town.house4.bed speed:1.35
+0 town.house4.bed
+6.7 town.house4.table.seat eat:bread+drink:mug 40-60
+7.6 town.market.nilo tinker:tool+count:coins+point+wave 60-110 | town.market.nilo+0.8,0.2 weigh:scales+think 40-60 | town.market.bexa.front+0.9,0.3 talk+shrug+point 12-20
+12.5 town.market.nilo eat:bread+shrug 40-60
+13.2 town.market.nilo tinker:tool+wave+trade 60-110 | town.market.nilo+0.8,0.2 count:coins+think 40-60 | town.workshop.door talk+trade:tool 20-30
+18.4 town.market.nilo count:coins+carry:crate 25-40
+19 town.house4.shop tinker:tool+repair:tool 60-90 | town.house4.in stretch 10-15
+20.7 town.cantina.stool2.seat drink:mug+talk+shrug 80-120
+22.3 town.house4.bed
+
+= bexa home:town.house4.guest speed:1.3
+0 @264.3,95.6,226.0,0,bed
+6.2 town.house4.shop cook:ladle+hum 30-50
+7.3 town.market.bexa weigh:scales+wave+trade 60-110 | town.market.bexa+-0.9,0.2 sweep:broom+hum 25-40 | town.market.spices think+weigh:bread 15-25
+12.3 town.market.bexa eat:bread+talk+shakehead 40-60
+13 town.market.bexa weigh:scales+wave+trade 60-110 | town.market.bexa.front crossed+talk 20-35 | town.market.nilo.front crossed+point+shakehead 12-20
+18.3 town.market.bexa count:coins+sweep:broom 30-50
+19.1 town.house4.shop cook:ladle+hum 40-60 | town.house4.table.seat mend+hum 60-90
+22 @264.3,95.6,226.0,0,bed
+
+= hesk home:town.house7.bed speed:1.2
+0 town.house7.radio.seat listen+write:pen 80-120
+2 town.house7.bed
+9.5 town.market.hesk think+read:datapad+crossed 70-120 | town.market.hesk+0.8,0.1 write:pen+lookout 40-70
+14 town.house7.shop count:coins+think 50-80 | town.house7.radio.seat listen+write:pen 60-90
+16 town.market.hesk think+read:datapad+crossed 70-120 | town.alley.seat lookout+think 40-60
+19.5 town.cantina.table2.seat drink:mug+think+lookout 100-160
+22.6 town.house7.radio.seat listen+write:pen 80-120
+
+= merrit home:town.cabin.bed speed:0.95
+0 town.cabin.bed
+7.4 town.cabin.table.seat drink:mug+think 50-80
+9 town.market.table2.seat talk+laugh+point 90-150 | town.market.mid talk+point 25-40
+12.4 town.market.soup+0.4,1.6,180 eat:bread+nod 40-60
+13.4 town.well.seat talk+hum+point 90-150 | town.commons.table.seat talk+laugh 80-130
+17 town.quay.bench2.seat think+hum 70-110
+19.2 town.cantina.booth.seat talk+drink:mug+laugh 120-180
+22.8 town.cabin.bed
+
+= caro home:upper.house3.chair.seat speed:1.3
+0 town.cantina.stage play:lute+sing 80-120 | town.cantina.stool4.seat drink:mug+laugh 30-50
+1 upper.house3.chair.seat sleep 200-300
+9.8 upper.house3.table.seat drink:mug+eat:bread 40-60
+11 upper.house3.harmonium.seat ring+think 60-90 | upper.house3.chair.seat play:lute+think 50-80 | upper.idle.7 hum+stretch 20-30
+14 upper.square+2,1 play:lute+sing 50-80 | upper.well hum+listen 20-30
+15.6 town.square.seat play:lute+hum+think 70-110 | town.commons.play play:lute+dance 40-60
+17.6 town.cantina.stage play:lute+think 40-60 | town.cantina.stool4.seat eat:bread+talk 40-60
+18.9 town.cantina.stage play:lute+sing 90-150 | town.cantina.stage+0.9,0.3 play:flute 40-70 | town.cantina.stool4.seat drink:mug+laugh+talk 25-45
+
+# --- The infirmary, the upper town ----------------------------------------------------------------------------------------------
+
+= ansa home:town.medic.bed3.bed speed:1.55
+0 town.medic.desk.seat write:pen+sleep 60-100 | town.medic.bed1+0.4,0 think+read:slate 20-30
+2 town.medic.bed3.bed
+6 town.medic.desk drink:mug+read:slate 30-40 | town.medic stretch+drink:mug 20-30
+7 town.medic.bed1 write:slate+think 30-50 | town.medic.desk write:pen+read:slate 30-50 | town.medic.bed2 tinker:needle+nod 30-50 | town.medic.in ~carry:basket count 15-20
+11.4 town.house5.door ~carry:basket knock+talk 20-30 | town.house3.in ~carry:basket talk+nod 25-40 | town.medic.in stretch 10-15
+12.7 town.medic smoke:_+crossed+think 40-60 | town.medic.desk.seat eat:bread+write:pen 40-60
+13.6 town.medic.bed2 write:slate+think 30-50 | town.medic.desk write:pen 40-60 | town.medic.bed1 tinker:needle+nod 30-50
+18 town.quay.bench.seat think 30-50 | town.quay lookout+stretch 20-30
+19.2 town.medic.desk.seat write:pen+read:slate 80-120 | town.medic.bed1 think 20-30
+21.2 [!done:m8] town.cantina.booth3.seat drink:mug+think 60-90
+22.4 town.medic.desk.seat write:pen+think 80-120 | town.medic.bed2 think+write:slate 20-30
+
+= tarn home:upper.house4.bed speed:1.3
+0 upper.house4.bed
+6.8 upper.house4.table.seat eat:bread+read:letter 50-80
+8 upper.tarn.desk.seat write:pen+read:letter+think 80-130 | upper.tarn.desk read:letter+think 30-50 | upper.registry write:pen+read:book 30-50 | upper.balcony lookout+think 25-40
+11.8 upper.square talk+nod 30-45 | upper.gate talk+lookout 25-40 | town.checkpoint+1.6,1 talk+nod 30-45 ?!done:m8
+13 upper.hall.seat eat:bread+think 40-60
+13.8 upper.tarn.desk.seat write:pen+think 80-130 | upper.registry write:pen 30-50 | upper.tarn.guest talk+nod 30-45 | upper.balcony lookout 25-40
+18.1 upper.gate.out lookout+think 30-50 | upper.square+1,2 nod+talk 20-30
+19.4 upper.tarn.sofa.seat drink:cup+read:book+think 90-140 | upper.balcony think 40-60
+21 upper.house4.table.seat eat:bread+think 60-90
+22.2 upper.house4.bed
+
+= oda home:names.oda.bed speed:1.05
+0 names.oda.bed
+5.2 names.altar pray+light:torch 50-80 | names.oda.table.seat eat:bread+drink:mug 40-60
+6.6 names.oda scrub:tool+think 80-130 | names.wall paint:brush+hum 50-80 | names.new scrub:tool+pray 40-70
+11 cemetery.oda sweep:broom+pray 50-80 | cemetery.grave pray+think 40-60 | cemetery.gate lookout+sweep:broom 25-40
+12.6 names.garden eat:bread+think 40-60
+13.4 names.oda scrub:tool+hum 80-130 | names.wall paint:brush+think 50-80 | names.bench.seat read:book+pray 50-80 | names.forecourt sweep:broom 30-50
+17.6 names.altar light:torch+pray 60-90 | names.forecourt lookout 30-40
+19.6 names.oda.table.seat eat:bread+read:book 80-120 | names.altar pray 60-90
+21.3 names.oda.bed
+
+# --- The crew of the ship (from the first evening on; before that a quest has them) --------------------------------------------------------
+
+= dax [!done:m1] home:falcon:cockpit
+0 falcon:cockpit
+= dax home:falcon:pilot speed:1.45
+0 falcon:pilot sleep 200-300
+7.5 falcon:galley drink:mug+eat:bread 30-50 | falcon:cockpit tinker:tool+think 40-60
+9 falcon:engine repair:wrench+crossed 40-60 | falcon.outside+1.2,1.4 lookout+think+talk 40-60 | town.dock.corner lookout+crossed 30-50 | falcon:cockpit.left tinker:tool+think 50-80
+12.6 town.market.nilo.front trade+shrug+point 25-40 | town.market.table1.seat eat:bread+talk 50-80
+14 falcon.outside+1.2,1.4 repair:wrench+think 40-60 | town.dock.pad2.edge lookout+crossed 30-50 | town.dock.corner.seat think+laugh 50-80 | town.workshop.gate talk+shrug 20-35
+17.8 town.cantina.booth2.seat drink:mug+talk+laugh 100-160 | town.cantina.bar talk+shrug 25-40
+23.4 falcon:pilot sleep 200-300
+
+= rorrak [!done:m1] home:falcon:engine
+0 falcon:engine
+= rorrak home:falcon:couch.1 speed:1.5
+0 falcon:couch.1 sleep 200-300
+6.5 falcon:engine.drive repair:wrench+weld:welder 60-90 | falcon:engine tinker:tool+think 40-60
+9 town.dock.hall ~carry:crate repair:wrench+hammer:hammer 50-80 | town.dock.fuel ~carry:crate stretch+repair:wrench 30-50 | falcon.outside+-1.4,1.2 repair:wrench 40-60 | town.dock.cargo ~carry:crate count 15-20
+13 falcon:galley eat:bread+drink:mug 40-60
+14 town.dock.hall repair:wrench+weld:welder 60-90 | town.dock.gears repair:wrench+think 40-60 | falcon:engine.drive repair:wrench 50-80
+19 town.cantina.table2.seat eat:bread+drink:mug+laugh 90-140
+21.6 falcon:engine tinker:tool 40-60 | falcon:couch.1 think+hum 60-90
+23 falcon:couch.1 sleep 200-300
+
+= mira [!done:m1] home:falcon:hold
+0 falcon:hold
+= mira [c2.mira.left] home:town.harbour.room speed:1.35
+0 town.harbour.room think 60-90
+7 town.quay.edge+-1.5,0 lookout+think 50-80 | town.harbour.guest read:datapad+talk 50-80 | town.quay.plaza ~carry:crate talk 25-40
+12.5 town.market.table2.seat eat:bread+read:letter 50-80
+13.5 town.harbour.guest write:pen+talk 60-90 | town.quay.gate lookout+think 40-60 | town.quay.south ~carry:crate count 20-30
+19 town.quay.bench.seat think 60-90 | town.cantina.booth1b.seat drink:mug+listen 80-120
+22.5 town.harbour.room write:pen+think 60-90
+= mira home:falcon:hold.table speed:1.4
+0 falcon:hold.table read:datapad+think 80-120
+7 town.quay.edge+-1.5,0 lookout+think 50-80 | town.quay read:datapad 40-60
+10 falcon:hold.table read:datapad+write:pen+point 70-110 | falcon:hold.station listen+read:datapad 50-80 | falcon.outside+-1.2,2.2 think+read:datapad 30-50
+13 town.harbour.guest talk+read:datapad 50-80 | town.quay.bench2.seat eat:bread+read:datapad 50-80
+15.5 falcon:hold.table write:pen+think 70-110 | falcon:cockpit.door listen+think 40-60
+18 town.quay.edge+-1.5,0 lookout+think 60-90
+19.4 town.cantina.booth1b.seat drink:mug+listen+read:datapad 80-120
+22 falcon:hold.table read:datapad+think 80-120
+
+= kestrel [!done:m1] home:falcon:station.seat
+0 falcon:station.seat
+= kestrel home:falcon:station.seat speed:1.55
+0 falcon:station.seat type+listen 80-120 | falcon:couch.2 sleep 200-300
+7.5 falcon:station.seat type+drink:mug 70-110 | falcon:hold.north think+read:datapad 30-50
+10 town.house1.roof.seat tinker:tool+listen+write:datapad 90-140 | town.roofs.1 lookout:binoculars+listen 40-60
+12.8 town.market.curios think+tinker:tool 25-40 | town.market.nilo.front trade:tool+think 25-40 | town.notice read+shrug 20-30
+14.4 falcon:station.seat type+listen 80-130 | falcon:hold.ladder tinker:tool 30-40
+17.6 town.house1.roof.seat listen+tinker:tool+think 90-130
+20 town.cantina.booth3b.seat drink:mug+type:datapad+think 80-120
+22 falcon:station.seat type+listen 80-130
+
+= tamsin [!done:m1] home:falcon:cargo
+0 falcon:cargo
+= tamsin [ch1.opt.prisoner / c2.tamsin] home:falcon:cargo.south speed:1.55
+0 falcon:cargo.south stretch+think 60-90 | falcon:couch.0 sleep 160-240
+6.4 town.gate.south+1,1 lookout+crossed 60-90 | town.training stretch+aim:pistol 40-60
+9.5 town.gate.south+1,1 lookout+tinker:pistol 60-100 | town.quay.gate lookout+crossed 40-60
+13 town.quay.bench2.seat eat:bread+lookout 40-60 | town.market.quay lookout+crossed 30-50
+14.5 town.training stretch+aim:pistol 40-60 | town.training.seat tinker:pistol 50-80 | town.gate.south+1,1 lookout+crossed 60-90
+19 town.quay.edge+2.2,0 lookout+think 50-80 | town.cantina.gallery.seat drink:mug+lookout+think 90-140
+23 falcon:cargo.south stretch+think 60-90 | falcon:couch.0 sleep 160-240
+
+= r2v7 [!done:m1] home:falcon:hold.south
+0 falcon:hold.south
+= r2v7 home:town.dock.corner speed:1.5
+0 falcon:hold.south
+7 town.dock.hall repair 25-40 | town.dock.corner lookout 20-35 | falcon.outside+2,2.4 repair 30-50 | town.idle.13 think 15-25 | town.dock.fuel repair 20-30
+18 town.quay.plaza lookout 20-35 | town.dock.corner lookout 30-50
+20 falcon:hold.south think 60-90 | falcon:engine repair 30-50 | falcon:cockpit.door think 30-50
+
+= m31 [!done:m1] home:falcon:hold.west
+0 falcon:hold.west
+= m31 home:falcon:hold.west speed:1.4
+0 falcon:hold.west think 60-90 | falcon:hold.east think 40-60 | falcon:quarters think 40-60
+8 falcon:galley think 30-50 | falcon:hold.west think 40-60 | falcon:cockpit.door think 30-50 | falcon:ramp lookout 20-40 | falcon:engine think 30-40
+
+# --- Those who come later --------------------------------------------------------------------------------------------------------
+
+= hale [done:m3, !done:m4] home:falcon:hold.east speed:1.3
+0 falcon:hold.east think 80-120 | falcon:couch.0 think 80-120
+= hale [done:m4, c2.hale.saved, !done:m7, !c2.hale.dead] home:town.medic.bed1.bed speed:1.0
+0 town.medic.bed1.bed
+8 town.medic.bed1.bed sleep 200-300 | town.medic.bed1 stretch+think 20-30 ?done:m5
+= hale [done:m7, c2.hale.saved, !c2.hale.dead] home:falcon:hold.east speed:1.25
+0 falcon:couch.0 sleep 200-300
+6.5 falcon:hold.table read:datapad+think 60-90 | falcon:hold.east stretch+think 30-50
+10 town.dock.hall repair:wrench+think 40-60 | falcon.outside+-1.6,3 think+lookout 40-60 | falcon:hold.table write:pen 50-80
+14 town.quay.edge+3.2,0 lookout+think 60-90 | town.dock.corner.seat think 60-90
+18 falcon:hold.table read:datapad+drink:mug 60-90 | falcon:hold.east think 40-60
+22 falcon:couch.0 sleep 200-300
+= hale [done:m9, c2.hale.found, !c2.hale.dead] home:town.medic.bed1.bed speed:1.0
+0 town.medic.bed1.bed
+9 town.medic think+lookout 40-60 | town.medic.bed1.bed sleep 100-160 | town.quay.bench.seat think 80-120
+
+= elin [done:m4, !c2.taken.elin / done:m9] home:falcon:hold.table speed:1.5
+0 falcon:couch.1 sleep 200-300
+7 falcon:hold.table write:drawing+hum 80-130 | falcon:hold.north count+hum 20-35
+9.5 [!done:m8 / done:m9] town.medic.desk+1.2,0.4 write:drawing+count 50-80 | town.medic.in count+hum 20-30 | town.medic.bed1+-0.7,0.2 think+hum 40-60 ?c2.hale.saved
+12.8 [!done:m8 / done:m9] town.quay.bench.seat eat:bread+count 40-60
+14 [!done:m8 / done:m9] town.slip.pip+-1,0.3 count:shell+hum 40-60 | town.quay lookout+count+hum 30-50 | town.slip.top count+laugh 20-35
+18 falcon:hold.table write:drawing+hum 80-130 | falcon:hold.west think+hum 30-40
+21 falcon:couch.1 sleep 200-300
+
+= wenna [!done:m6] home:light.bed speed:0.95
+0 light.bed
+5.4 light.table.seat drink:cup+think 60-90 | light.stove+-1.2,-1.2 cook:_ 30-50
+7.5 light.garden tinker:tool+hum 50-80 | light.table.seat mend+think 80-120
+12 light.table.seat eat:bread+drink:cup 50-80
+13 light.garden think+hum 50-80 | light.top+-2,1 lookout+think 40-60
+19 light.table.seat drink:cup+think+hum 90-140
+22.4 light.bed
+= wenna [done:m6, !c2.taken.wenna / done:m9] home:house.kitchen.seat speed:1.0
+0 house.kitchen.seat sleep 160-240
+5.6 house.kitchen drink:cup+think 40-60 | house.garden pray+think 60-90
+9 [!done:m7] house.dining sweep:broom+hum 50-80 | house.garden tinker:tool+think 60-90 | house.kitchen.stove+-1,-0.6 cook:_ 30-50
+9.1 [done:m7] town.medic.bed2 nod+think 40-60 | town.quay.bench.seat hum+think 90-140 | town.quay.lamp+0.8,0.4 scrub+think 40-60
+17.5 [!done:m7] house.kitchen.seat think+drink:cup 80-120 | house.jetty lookout+hum 50-80
+17.6 [done:m7] town.quay.bench.seat hum+think 90-140 | town.quay.edge+-2.6,0 think 40-60
+21 house.kitchen.seat drink:cup+think 90-140
+
+= jorin [chapter2.done, c2.jorin.home] home:house.kitchen.seat speed:1.2 look:jorin:bare
+0 house.jetty think 100-160 | house.kitchen.seat sleep 160-240
+6 house.garden tinker:tool+think 60-90 | house.dining sweep:broom+think 50-80
+9.4 town.quay.south haul:rope+think 60-100 | town.quay.bench2.seat think+listen 90-140 | town.quay.gate ~carry:crate stretch+lookout 30-50
+17.6 town.quay.bench2.seat hum+think 90-140 | town.quay.lamp+-0.9,0.5 light:torch+think 40-60
+21 house.kitchen.seat drink:cup+think 90-140

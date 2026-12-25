@@ -506,7 +506,7 @@ final class HouseOfNames {
 		}
 
 		// The door to it.
-		int dx = 200;
+		int dx = 199;
 		this.c.set(dx, FEET, SCREEN, OsmaraBlocks.DRIFTWOOD.door(Direction.SOUTH, false, true));
 		this.c.set(dx, FEET + 1, SCREEN, OsmaraBlocks.DRIFTWOOD.door(Direction.SOUTH, true, true));
 		this.c.set(dx, FEET + 2, SCREEN, Building.axis(beam, Direction.Axis.X));

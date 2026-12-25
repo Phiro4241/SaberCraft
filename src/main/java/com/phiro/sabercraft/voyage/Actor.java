@@ -380,6 +380,14 @@ public final class Actor {
 			double dz = next.z - this.z;
 			double flat = Math.hypot(dx, dz);
 
+			if (flat < 0.06 && Math.abs(dy) > 0.7) {
+				// A ladder: hand over hand.
+				this.y += Mth.clamp(dy, -0.11, 0.1);
+				this.moved = 0.09F;
+				this.headYaw = Mth.approachDegrees(this.headYaw, this.yaw, 14.0F);
+				return;
+			}
+
 			if (flat > 0.02) {
 				float goal = (float) Math.toDegrees(Math.atan2(-dx, dz));
 				this.yaw = Mth.approachDegrees(this.yaw, goal, 16.0F);

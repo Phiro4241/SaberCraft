@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -69,7 +70,13 @@ import com.phiro.sabercraft.voyage.Where;
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
+ * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
+ * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
+ * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
+ * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
+ * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
+ * quick window                         only the tiny window: walks and waits go faster, pictures keep their size
  * easy / normal / hard                 the difficulty
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
@@ -151,7 +158,7 @@ public final class VoyagePlay {
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
-				this.context.takeScreenshot(first);
+				this.context.takeScreenshot(TestScreenshotOptions.of(first).withSize(854, 480));
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
 			case "until" -> {
@@ -262,14 +269,90 @@ public final class VoyagePlay {
 			case "tell" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(s -> VoyageProps.tell(s, first)));
 			case "let" -> this.context.getInput().releaseKey(key(first));
 			case "quick" -> this.context.runOnClient(client -> {
-				boolean on = first.equals("on");
-				client.options.renderDistance().set(on ? 2 : 10);
-				client.getWindow().setWindowed(on ? 256 : 854, on ? 144 : 480);
+				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
+				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
-			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
+			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
+			case "clock" -> this.server(s -> s.hourTo(Double.parseDouble(first), (int) number(words, 2, 1200.0)));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
+			case "folk" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Residents::tell));
+			case "done" -> this.server(s -> {
+				s.progress().quests.clear();
+
+				for (int i = 1; i < words.length; i++) {
+					s.progress().quests.put(words[i], "done");
+				}
+			});
+			case "event" -> {
+				for (int i = 0; !this.<Boolean>compute(s -> com.phiro.sabercraft.voyage.SmallEvents.start(s, first)); i++) {
+					if (i > 30) {
+						throw new AssertionError("no room for it");
+					}
+
+					this.context.waitTicks(3);
+				}
+			}
+			case "step" -> {
+				List<String> steps = List.of(first.split("/"));
+				int most = (int) (number(words, 2, 30.0) * 20.0);
+
+				for (int i = 0; !steps.contains(this.<String>compute(s -> com.phiro.sabercraft.voyage.folk.Happenings.of(s).step())); i += 2) {
+					if (i > most) {
+						throw new AssertionError("not at that step: " + this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell));
+					}
+
+					this.context.waitTicks(2);
+				}
+			}
+			case "events" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell));
+			case "dialogs" -> {
+				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.TalkRun.all(s, first));
+				SaberCraft.LOGGER.info("PLAY {}", told);
+			}
+			case "by" -> this.server(s -> {
+				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
+
+				if (actor == null && s.spot(first) != null) {
+					// (A thing to use: a step from it, where one can stand.)
+					Vec3 thing = s.spot(first).at;
+
+					for (int i = 0; i < 16; i++) {
+						double a = i * Math.PI / 8.0;
+						Vec3 at = thing.add(Math.sin(a) * number(words, 2, 1.7), 0.0, Math.cos(a) * number(words, 2, 1.7));
+						double floor = s.ways(s.place()).floor(at.x, at.y, at.z, 2.0);
+
+						if (!Double.isNaN(floor)) {
+							Vec3 on = new Vec3(at.x, floor, at.z);
+							s.tp(new Where(s.place(), on, Where.look(on, thing)));
+							return;
+						}
+					}
+				}
+
+				if (actor == null) {
+					throw new IllegalStateException("nobody by that name: " + first);
+				}
+
+				com.phiro.sabercraft.voyage.Ways ways = s.ways(actor.place);
+				Vec3 on = null;
+
+				// (There, or as far off in another direction, where nothing is between.)
+				for (int turn : new int[] {0, 45, -45, 90, -90, 135, -135, 180}) {
+					Where at = new Where(actor.place, actor.pos(), actor.yaw + turn).step(number(words, 3, 1.5), 0.0, -number(words, 2, 3.5));
+					double floor = ways.floor(at.at().x, at.at().y, at.at().z, 1.4);
+					Vec3 one = Double.isNaN(floor) ? null : new Vec3(at.at().x, floor, at.at().z);
+
+					if (one != null && ways.straight(one, actor.pos())) {
+						on = one;
+						break;
+					}
+				}
+
+				on = on == null ? actor.where().step(0.0, 0.0, 1.5).at() : on;
+				s.tp(new Where(actor.place, on, Where.look(on, actor.pos())));
+			});
 			case "bring" -> this.server(s -> SaberCraft.LOGGER.info("PLAY bring {}: {}", first, com.phiro.sabercraft.voyage.Wildlife.bring(s, first)));
 			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));
 			case "guard" -> {

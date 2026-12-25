@@ -44,6 +44,7 @@ public final class OsmaraWorld {
 			Thread thread = new Thread(() -> {
 				try {
 					OsmaraMap.get().buildAll();
+					com.phiro.sabercraft.voyage.folk.Life.prepare();
 				} catch (RuntimeException e) {
 					SaberCraft.LOGGER.error("The planet could not be built", e);
 				}

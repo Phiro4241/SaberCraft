@@ -2,8 +2,11 @@ package com.phiro.sabercraft.voyage;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Set;
 
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
@@ -12,15 +15,32 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
 
 /**
  * Phase 34: ways on foot over the land and through the houses, for everyone the server moves. Each
  * column is read once from the blocks as they stand (with their real shapes: steps, slabs, thin
  * layers, things that stand about) and kept until the world changes.
+ *
+ * <p>Wooden doors are no walls: a way may lead through them (a little dearer than one without), and
+ * whoever comes to one near the player opens it (see {@link com.phiro.sabercraft.voyage.folk.Doors}).
+ * Ladders are climbed, where there are no stairs.
+ *
+ * <p>The residents' long ways are not looked for in the world but in the map it is copied from
+ * ({@link #over}), on a thread of their own.
  */
 public final class Ways {
 	/** What a walker steps up without a jump, jumps up, and drops down. */
@@ -30,19 +50,45 @@ public final class Ways {
 	private static final double HEAD = 1.75;
 	private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
-	private final Level level;
+	/** (Null: read from the map.) */
+	private final @org.jspecify.annotations.Nullable Level level;
 	private final BlockPos origin;
+	/** What differs from the map as it was built, when read from it. */
+	private final Set<String> overlays;
 	/** The floors of a column (heights in the place's space, low to high). */
 	private final Long2ObjectOpenHashMap<double[]> floors = new Long2ObjectOpenHashMap<>();
+	/** The cells with the foot of a door. */
+	private final LongOpenHashSet doors = new LongOpenHashSet();
+	/** The cells with a ladder. */
+	private final LongOpenHashSet ladders = new LongOpenHashSet();
 
 	Ways(Level level, BlockPos origin) {
 		this.level = level;
 		this.origin = origin;
+		this.overlays = Set.of();
+	}
+
+	private Ways(Set<String> overlays) {
+		this.level = null;
+		this.origin = BlockPos.ZERO;
+		this.overlays = overlays;
+	}
+
+	/** The ways over the whole planet as the map has it, with these overlays: no world needed. (One thread at a time.) */
+	public static Ways over(Set<String> overlays) {
+		return new Ways(Set.copyOf(overlays));
 	}
 
 	/** The world changed: everything is read anew. */
 	void forget() {
 		this.floors.clear();
+		this.doors.clear();
+		this.ladders.clear();
+	}
+
+	/** Whether people open it by hand as they come to it. */
+	public static boolean door(BlockState state) {
+		return state.getBlock() instanceof DoorBlock door && door.type().canOpenByHand();
 	}
 
 	private static long column(int x, int z) {
@@ -71,7 +117,7 @@ public final class Ways {
 
 	/** Whether the blocks at that place are there to be read. */
 	public boolean loaded(double x, double z) {
-		return this.level.hasChunk(this.origin.getX() + Mth.floor(x) >> 4, this.origin.getZ() + Mth.floor(z) >> 4);
+		return this.level == null ? Osmara.land(Mth.floor(x), Mth.floor(z)) : this.level.hasChunk(this.origin.getX() + Mth.floor(x) >> 4, this.origin.getZ() + Mth.floor(z) >> 4);
 	}
 
 	private double[] floors(int x, int z) {
@@ -82,6 +128,15 @@ public final class Ways {
 			return known;
 		}
 
+		if (this.level == null) {
+			if (!Osmara.land(x, z)) {
+				return NONE;
+			}
+
+			this.chunk(x >> 4, z >> 4);
+			return this.floors.getOrDefault(key, NONE);
+		}
+
 		int wx = this.origin.getX() + x;
 		int wz = this.origin.getZ() + z;
 
@@ -89,14 +144,58 @@ public final class Ways {
 			return NONE;
 		}
 
-		List<Double> found = new ArrayList<>();
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		int top = Math.min(this.level.getMaxY(), this.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, wx, wz) + 3);
+		double[] floors = this.scan(x, z, top, this.level.getMinY(), y -> this.level.getBlockState(pos.set(wx, y, wz)), (state, y) -> state.getCollisionShape(this.level, pos.set(wx, y, wz)));
+		this.floors.put(key, floors);
+		return floors;
+	}
+
+	/** Reads a whole chunk of the map. */
+	private void chunk(int cx, int cz) {
+		int height = Osmara.HEIGHT;
+		BlockState[] cells = new BlockState[256 * height];
+		int[] tops = new int[256];
+		OsmaraMap map = OsmaraMap.get();
+		map.chunk(cx, cz, this.overlays, (x, y, z, state) -> {
+			int column = (x & 15) + (z & 15) * 16;
+			cells[column * height + y] = state;
+			tops[column] = Math.max(tops[column], y);
+		});
+		BlockState air = Blocks.AIR.defaultBlockState();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+		for (int i = 0; i < 256; i++) {
+			int x = (cx << 4) + (i & 15);
+			int z = (cz << 4) + (i >> 4);
+			int column = i * height;
+			this.floors.put(column(x, z), this.scan(x, z, tops[i], 0, y -> cells[column + y] == null ? air : cells[column + y], (state, y) -> {
+				boolean anchor = OsmaraBlocks.anchor(state);
+
+				if (anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW)) {
+					// (As the world has it, see the mixin of the block states.)
+					VoxelShape own = map.shape(x, y, z);
+					VoxelShape plain = anchor ? Shapes.empty() : state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
+					return own == null ? plain : state.is(Blocks.SNOW) ? Shapes.or(own, plain) : own;
+				}
+
+				return state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
+			}));
+		}
+	}
+
+	private interface Shaped {
+		VoxelShape of(BlockState state, int y);
+	}
+
+	/** The floors of a column, low to high. */
+	private double[] scan(int x, int z, int top, int bottom, java.util.function.IntFunction<BlockState> states, Shaped shapes) {
+		List<Double> found = new ArrayList<>();
 		// From the sky down: how much room there is over each surface.
 		double ceiling = 1.0E9;
 
-		for (int y = top; y >= this.level.getMinY(); y--) {
-			BlockState state = this.level.getBlockState(pos.set(wx, y, wz));
+		for (int y = top; y >= bottom; y--) {
+			BlockState state = states.apply(y);
 
 			if (state.isAir()) {
 				continue;
@@ -107,7 +206,20 @@ public final class Ways {
 				continue;
 			}
 
-			VoxelShape shape = state.getCollisionShape(this.level, pos);
+			if (door(state)) {
+				if (state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER) {
+					this.doors.add(BlockPos.asLong(x, y - this.origin.getY(), z));
+				}
+
+				continue;
+			}
+
+			if (state.getBlock() instanceof LadderBlock) {
+				this.ladders.add(BlockPos.asLong(x, y - this.origin.getY(), z));
+				continue;
+			}
+
+			VoxelShape shape = shapes.of(state, y);
 
 			if (shape.isEmpty()) {
 				continue;
@@ -118,6 +230,11 @@ public final class Ways {
 			double high = up == Double.NEGATIVE_INFINITY ? Double.NaN : y + up;
 			double low = y + shape.min(Direction.Axis.Y);
 
+			if (Double.isNaN(high) && sliver(shape)) {
+				// (The very edge of something that stands in the next column.)
+				continue;
+			}
+
 			if (!Double.isNaN(high) && ceiling - high >= HEAD) {
 				found.add(high - this.origin.getY());
 			}
@@ -126,9 +243,27 @@ public final class Ways {
 		}
 
 		Collections.reverse(found);
-		double[] floors = found.stream().mapToDouble(Double::doubleValue).toArray();
-		this.floors.put(key, floors);
-		return floors;
+		return found.stream().mapToDouble(Double::doubleValue).toArray();
+	}
+
+	private static boolean sliver(VoxelShape shape) {
+		for (net.minecraft.world.phys.AABB box : shape.toAabbs()) {
+			if (box.minX < 0.85 && box.maxX > 0.15 && box.minZ < 0.85 && box.maxZ > 0.15) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/** Whether there is a door to go through at that place. */
+	public boolean door(int x, double y, int z) {
+		return this.doors.contains(BlockPos.asLong(x, Mth.floor(y + 0.1), z));
+	}
+
+	/** Whether one can hold on to a ladder there, the feet at that height (at its top: stand over it). */
+	private boolean ladder(int x, int y, int z) {
+		return this.ladders.contains(BlockPos.asLong(x, y, z)) || this.ladders.contains(BlockPos.asLong(x, y - 1, z));
 	}
 
 	private static final double[] NONE = {};
@@ -181,17 +316,114 @@ public final class Ways {
 			return null;
 		}
 
-		Vec3 end = new Vec3(to.x, goalY, to.z);
+		return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, goalY, to.z), Map.of(), limit);
+	}
 
-		if (from.distanceToSqr(end) < 3600.0 && this.straight(new Vec3(from.x, startY, from.z), end)) {
-			return this.follow(new Vec3(from.x, startY, from.z), end);
+	/**
+	 * A way to where one can stand beside a point (a seat, a bed, a place behind things), from where
+	 * one can stand beside another: the best of both, or null. The first of its points is where it
+	 * begins, the last where one stands before sitting down.
+	 */
+	public @org.jspecify.annotations.Nullable List<Vec3> beside(Where from, boolean leaves, Where to, boolean arrives, int limit) {
+		List<Vec3> way = this.beside(from, leaves, to, arrives, limit, 2.05);
+		// (Behind a table, in a corner: from a little farther off.)
+		return way == null && (leaves || arrives) ? this.beside(from, leaves, to, arrives, limit, 3.1) : way;
+	}
+
+	private @org.jspecify.annotations.Nullable List<Vec3> beside(Where from, boolean leaves, Where to, boolean arrives, int limit, double reach) {
+		Map<Long, Double> begins = this.stands(from, leaves, reach);
+		Map<Long, Double> ends = this.stands(to, arrives, reach);
+
+		if (begins.isEmpty() || ends.isEmpty()) {
+			return null;
+		}
+
+		List<Vec3> best = null;
+
+		for (long start : begins.entrySet().stream().sorted(Map.Entry.comparingByValue()).limit(reach > 2.1 ? 8 : 3).map(Map.Entry::getKey).toList()) {
+			Vec3 first = leaves ? new Vec3(nodeX(start) + 0.5, nodeY(start), nodeZ(start) + 0.5) : new Vec3(from.at().x, nodeY(start), from.at().z);
+			Vec3 last = null;
+
+			if (ends.size() == 1) {
+				long end = ends.keySet().iterator().next();
+				last = arrives ? new Vec3(nodeX(end) + 0.5, nodeY(end), nodeZ(end) + 0.5) : new Vec3(to.at().x, nodeY(end), to.at().z);
+			}
+
+			List<Vec3> way = this.find(first, last == null ? new Vec3(to.at().x, to.at().y, to.at().z) : last, last == null ? ends : Map.of(), limit);
+
+			if (way != null) {
+				best = new ArrayList<>(way.size() + 1);
+				best.add(first);
+				best.addAll(way);
+				break;
+			}
+		}
+
+		return best;
+	}
+
+	/** Where one can stand at a place, or round it ({@code beside}: it is a seat or a bed), each with how little it suits. */
+	private Map<Long, Double> stands(Where where, boolean beside, double reach) {
+		Vec3 at = where.at();
+		Map<Long, Double> all = new HashMap<>();
+		int x = Mth.floor(at.x);
+		int z = Mth.floor(at.z);
+
+		if (!beside) {
+			double floor = this.floor(at.x, at.y, at.z, 0.7);
+
+			if (!Double.isNaN(floor)) {
+				all.put(node(x, z, eighths(floor)), 0.0);
+				return all;
+			}
+		}
+
+		double rad = Math.toRadians(where.yaw());
+
+		for (int dx = -3; dx <= 3; dx++) {
+			for (int dz = -3; dz <= 3; dz++) {
+				double ox = x + dx + 0.5 - at.x;
+				double oz = z + dz + 0.5 - at.z;
+				double off = Math.hypot(ox, oz);
+
+				if (off > reach) {
+					continue;
+				}
+
+				for (double floor : this.floors(x + dx, z + dz)) {
+					double rise = floor - at.y;
+
+					// (Not on the seat itself, nor on the table before it.)
+					if (rise > (beside ? 0.3 : 0.7) || rise < -1.15) {
+						continue;
+					}
+
+					double front = off < 0.01 ? 0.0 : (-Math.sin(rad) * ox + Math.cos(rad) * oz) / off;
+					all.put(node(x + dx, z + dz, eighths(floor)), off * 2.0 + (front < -0.3 && beside ? 2.5 : 0.0) + Math.abs(rise) * 1.5);
+				}
+			}
+		}
+
+		return all;
+	}
+
+	/** The way itself, both ends on the ground; {@code ends}: it may end at any of these instead (each with what that costs). */
+	private @org.jspecify.annotations.Nullable List<Vec3> find(Vec3 from, Vec3 end, Map<Long, Double> ends, int limit) {
+		double startY = from.y;
+		double goalY = end.y;
+		Vec3 to = end;
+		boolean one = ends.isEmpty();
+
+		if (one && from.distanceToSqr(end) < 3600.0 && this.straight(from, end)) {
+			return this.follow(from, end);
 		}
 
 		int gx = Mth.floor(to.x);
 		int gz = Mth.floor(to.z);
 		long start = node(Mth.floor(from.x), Mth.floor(from.z), eighths(startY));
 		long goal = node(gx, gz, eighths(goalY));
-		record Open(long node, double cost) {
+		// (Before one of several places: the way there is not over before what it costs to stand just there.)
+		record Open(long node, double cost, boolean last) {
 		}
 		PriorityQueue<Open> open = new PriorityQueue<>((a, b) -> Double.compare(a.cost, b.cost));
 		Long2DoubleOpenHashMap costs = new Long2DoubleOpenHashMap();
@@ -199,23 +431,54 @@ public final class Ways {
 		LongOpenHashSet done = new LongOpenHashSet();
 		costs.defaultReturnValue(Double.MAX_VALUE);
 		costs.put(start, 0.0);
-		open.add(new Open(start, 0.0));
+		open.add(new Open(start, 0.0, false));
 
 		while (!open.isEmpty() && done.size() < limit) {
-			long node = open.poll().node;
+			Open next0 = open.poll();
+			long node = next0.node;
+
+			if (next0.last) {
+				return node == start ? List.of(from) : this.trace(came, start, node, from, new Vec3(nodeX(node) + 0.5, nodeY(node), nodeZ(node) + 0.5));
+			}
 
 			if (!done.add(node)) {
 				continue;
 			}
 
-			if (node == goal) {
-				return this.trace(came, start, goal, new Vec3(from.x, startY, from.z), end);
+			if (one && node == goal) {
+				return this.trace(came, start, goal, from, end);
+			}
+
+			if (!one && ends.containsKey(node)) {
+				open.add(new Open(node, costs.get(node) + ends.get(node), true));
 			}
 
 			int x = nodeX(node);
 			int z = nodeZ(node);
 			double y = nodeY(node);
 			double cost = costs.get(node);
+
+			// Up and down ladders, slowly, one after the other.
+			for (int side = -1; !this.ladders.isEmpty() && side < 4; side++) {
+				int nx = side < 0 ? x : x + SIDES[side][0];
+				int nz = side < 0 ? z : z + SIDES[side][1];
+				this.floors(nx, nz);
+
+				for (int ny = Mth.ceil(y - 1.1); ny <= y + 1.1; ny++) {
+					if (!this.ladder(nx, ny, nz) || side >= 0 && Math.abs(ny - y) > STEP) {
+						continue;
+					}
+
+					long next = node(nx, nz, eighths(ny));
+					double total = cost + (side < 0 ? 2.6 * Math.abs(ny - y) : 2.0);
+
+					if (next != node && total < costs.get(next)) {
+						costs.put(next, total);
+						came.put(next, node);
+						open.add(new Open(next, total + Math.max(0.0, Math.max(Math.abs(gx - nx), Math.abs(gz - nz)) - (one ? 0.0 : 2.5)), false));
+					}
+				}
+			}
 
 			for (int side = 0; side < SIDES.length; side++) {
 				int nx = x + SIDES[side][0];
@@ -240,6 +503,16 @@ public final class Ways {
 
 					// Not along walls and edges when there is room.
 					step += this.narrow(nx, floor, nz) * 0.35;
+
+					if (!this.doors.isEmpty() && this.door(nx, floor, nz)) {
+						// Through a door only straight on, and rather not at all.
+						if (side >= 4) {
+							continue;
+						}
+
+						step += 2.5;
+					}
+
 					long next = node(nx, nz, eighths(floor));
 					double total = cost + step;
 
@@ -248,7 +521,7 @@ public final class Ways {
 						came.put(next, node);
 						double dx = Math.abs(gx - nx);
 						double dz = Math.abs(gz - nz);
-						open.add(new Open(next, total + Math.max(dx, dz) + 0.4142 * Math.min(dx, dz)));
+						open.add(new Open(next, total + Math.max(0.0, Math.max(dx, dz) + 0.4142 * Math.min(dx, dz) - (one ? 0.0 : 2.5)), false));
 					}
 				}
 			}

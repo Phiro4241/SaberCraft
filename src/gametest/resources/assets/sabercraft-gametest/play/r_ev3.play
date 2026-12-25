@@ -1,0 +1,79 @@
+# Small events in the streets: a ship in trouble, the patrol, the inspection, the thief.
+enter - has.lamp,credits=200
+done m1 m3
+hour 10
+quick on
+at 302 86 246 -40
+wait 40
+event ship
+wait 160
+cam town.dock.pad2.side 6 3 -6
+shot ev_ship_1
+cam off
+step leaks 60
+by evpilot 4 1.5
+wait 20
+shot ev_ship_2
+by ev.ship.valve 1.8
+use ev.ship.valve
+step thanks/talks 5
+by evpilot 3 1
+step talks 10
+wait 5
+shot ev_ship_3
+through 1
+step none 60
+expect ev.ship.good
+at 302 86 256 90
+wait 30
+event inspection
+by evdocker 4.5 2
+wait 60
+shot ev_insp_1
+talk evdocker
+through 1
+by evofficer -2.5 1
+talk evofficer
+through 1 1
+wait 60
+shot ev_insp_2
+step none 60
+expect ev.inspection.good
+at 286 87 250 -40
+wait 30
+event patrol
+step asks 60
+by evporter 5 2.5
+wait 60
+shot ev_patrol_1
+talk evtroop1
+by evtroop1 -2.2 1
+talk evtroop1
+through 1
+wait 40
+by evporter 3 1
+step talks 20
+shot ev_patrol_2
+through 1
+step none 20
+expect ev.patrol.good
+at 286 86 262 -40
+wait 30
+event thief
+step runs 60
+shot ev_thief_1
+wait 30
+by evthief 1.6 0
+step talks 5
+wait 5
+shot ev_thief_2
+through 1 1
+step back 5
+by evtrader 2.5 1
+talk evtrader
+wait 5
+shot ev_thief_3
+through 2
+step none 10
+folk
+quick off

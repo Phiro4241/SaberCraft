@@ -1,0 +1,581 @@
+# The market and the cantina: Nilo and Bexa, Hesk, Merrit, Caro. (Phase 34; the rules: res_harbour.txt)
+
+# --- Nilo ---------------------------------------------------------------------------------------------------
+
+== r.nilo.first
+[!done:m8] <<about nilo 9>>
+nilo: Anfassen erlaubt. Umdrehen erlaubt. Dranriechen: dann musst du es nehmen. | Touching allowed. Turning over allowed. Smelling: then you have to take it.
+* Verkaufst du viel? | Do you sell much?
+* Redest du inzwischen wieder mit deiner Frau? | Are you speaking to your wife again? -> wife
+nilo: Ich verkaufe wenig, aber mit Überzeugung. | I sell little, but with conviction.
+-> END
+@wife
+nilo: Ich habe nie aufgehört. Ich rede nur über Bande. | I never stopped. I just play it off the cushion.
+bexa: Sag ihm, ich höre das! | Tell him I can hear that!
+nilo: Siehst du? Es funktioniert. | See? It works.
+
+== r.nilo.why
+[done:m1, !done:m6] <<about nilo 3>>
+~: Er sortiert Schrauben nach einer Ordnung, die nur er versteht. | He is sorting screws by a system only he understands.
+* Worüber habt ihr euch eigentlich gestritten? | What did you two actually fall out about?
+* Zwanzig Jahre? | Twenty years? -> years
+nilo: Über eine Lampe. Ob man sie ins Fenster stellt oder nicht. | About a lamp. Whether to put it in the window or not.
+* Und? | And?
+~: Er hat plötzlich eine Schraube in der Hand, die in keine Schachtel passt. | Suddenly he's holding a screw that doesn't fit any of the boxes.
+nilo: Wir haben sie nicht reingestellt. <<set res.pasks.lamp>> | We didn't put it there.
+-> END
+@years
+nilo: Neunzehn sagt sie. Ich zähle den Winter mit, in dem wir gar nichts gesagt haben. | Nineteen, she says. I count the winter when we didn't say anything at all.
+
+== r.nilo.after1
+[done:m1, !done:m3] <<about nilo 6>>
+nilo: Du warst unten auf der Rampe. Mit MEINER Batterie in der Lampe. | You were down on the ramp. With MY battery in the lamp.
+* Die Lampe war von Sefa. | The lamp was Sefa's.
+* Sie hat gehalten. | It lasted. -> held
+nilo: Und wo kauft Sefa Batterien? | And where does Sefa buy batteries?
+-> free
+@held
+nilo: Natürlich hat sie gehalten. Bexa hat gesagt, die taugen nichts. Sag ihr das. Sag ihr genau das. | Of course it lasted. Bexa said they were no good. Tell her. Tell her exactly that.
+@free
+nilo: Hier. Kostet nichts. Sag's nicht weiter, ich habe einen Ruf. <<give 15>> | Here. On the house. Don't spread it around, I have a reputation.
+
+== r.nilo.after3
+[done:m3, !done:m4] <<about nilo 6>>
+nilo: Falls du auf der Ebene Teile gesehen hast: Ich kaufe. Falls sie von DEM Schiff sind: Ich kaufe nicht. | If you saw parts out on the flats: I'm buying. If they're from THAT ship: I'm not.
+* Warum nicht? | Why not?
+* Du weißt, welches ich meine. | You know which one I mean. -> know
+nilo: Alles hat einen Preis. Fast. | Everything has a price. Almost.
+-> END
+@know
+nilo: Ich habe ihm die letzte Pumpe eingebaut. Am Nachmittag davor. Sie lief gut. Das wüsste ich gern: ob sie bis zum Schluss gelaufen ist. | I fitted her last pump. The afternoon before. It ran well. I'd like to know that: whether it kept running to the end.
+* Sie ist gelandet. Heil. | She landed. In one piece. <<set res.nilo.pump; add c2.kind 1>>
+nilo: Danke. | Thank you.
+
+== r.nilo.after4
+[done:m4, !done:m6] <<about nilo 6>>
+nilo: Neuerdings habe ich imperiale Türgriffe im Sortiment. Massenhaft. Weißt du etwas darüber? | I've recently acquired a line of Imperial door handles. Masses of them. Know anything about that?
+* Nein. | No.
+* Wie viel kostet einer? | How much is one? -> price
+nilo: Schön. Dann sind wir schon zwei. | Splendid. That makes two of us.
+-> END
+@price
+nilo: Für dich? Du hast sie doch schon mal in der Hand gehabt. | For you? You've had your hand on them already, haven't you.
+
+== r.nilo.after6
+[done:m6, !done:m8] <<about nilo 6>>
+nilo: Kann ich dich etwas fragen, das sie nicht hört? | Can I ask you something she won't hear?
+* Natürlich. | Of course.
+* Sie hört alles. | She hears everything. -> all
+-> ask
+@all
+nilo: Auch wieder wahr. | Also true.
+@ask
+nilo: Wir wohnen vorn raus. Man sieht den Kai. Hat er ... War ihm kalt? | Our place faces the front. You can see the quay. Was he ... Was he cold?
+* Er hatte einen Schal. | He had a scarf.
+* Er hat gewartet. Mehr weiß ich nicht. | He was waiting. That's all I know. -> waited
+nilo: Der war von uns. Grün, oder? Bexa hat ihn vom Balkon geworfen. In der Nacht. Weiter haben wir uns nicht getraut. <<set res.pasks.scarf>> | It was ours. Green, wasn't it? Bexa threw it from the balcony. In the night. That was as far as we dared.
+-> END
+@waited
+nilo: Bexa hat einen Schal vom Balkon geworfen. In der Nacht. Weiter haben wir uns nicht getraut. <<set res.pasks.scarf>> | Bexa threw a scarf from the balcony. In the night. That was as far as we dared.
+
+== r.nilo.after8
+[done:m8, !done:m10] <<about nilo 6>>
+nilo: Sie hat meinen Namen gerufen. | She shouted my name.
+* Bexa? | Bexa?
+* Direkt? | Directly? -> direct
+nilo: Als das Dach kam. "Nilo". Nicht "Sag meinem Mann, das Dach kommt". | When the roof came down. "Nilo." Not "Tell my husband the roof is coming down".
+-> END
+@direct
+nilo: Ganz ohne Umweg. Ich bin so erschrocken, dass ich stehen geblieben bin. Das Dach fiel genau dahin, wo ich hingewollt hätte. | No detour at all. I was so startled I stopped dead. The roof came down exactly where I'd been heading.
+
+== r.nilo.after10
+[done:m10] <<about nilo 6>>
+nilo: Boote. Alle wollen plötzlich Boote. Ich habe dreihundert Speederteile und einen halben Anker. | Boats. Suddenly everybody wants boats. I've got three hundred speeder parts and half an anchor.
+* Und was sagt Bexa? | What does Bexa say?
+* Bau Boote daraus. | Make boats out of them. -> build
+nilo: Frag sie selbst. ... Nein. Warte. Ich frage sie. | Ask her yourself. ... No. Wait. I'll ask her.
+~: Er geht hinüber. Es sind elf Schritte. Er hat sie wohl noch nie gezählt. | He walks over. It's eleven steps. He has probably never counted them.
+-> END
+@build
+nilo: Mit einem halben Anker? ... Gib mir bis morgen. | With half an anchor? ... Give me until tomorrow.
+
+== r.nilo.menu
+nilo: Teile, Schrauben, Kristalle ohne Fragen. | Parts, bolts, crystals without questions.
+* Lass sehen. | Let me see. <<do shop.nilo>>
++ [!done:m8] Soll ich Bexa etwas ausrichten? | Shall I give Bexa a message? -> tell
+* Heute nicht. | Not today.
+nilo: Heute nicht. Der beliebteste Artikel auf diesem Markt. | Not today. The most popular item in this market.
+-> END
+@tell
+nilo: Ja. Sag ihr, dass ihr Zelt links schief hängt. | Yes. Tell her that her awning's crooked on the left.
+~: Er sieht hinüber, und einen Moment lang sieht er gar nicht das Zelt an. <<set res.nilo.tell>> | He looks across, and for a moment it isn't the awning he's looking at.
+
+# --- Bexa ----------------------------------------------------------------------------------------------------------
+
+== r.bexa.first
+[!done:m8] <<about bexa 9>>
+bexa: Komm ans Licht. Dreh dich. Hm. Wer hat dir DAS angezogen? | Come into the light. Turn round. Hm. Who put you in THAT?
+* Ich selbst. | I did.
+* Es ist praktisch. | It's practical. -> practical
+bexa: Das erklärt es. Setz dich, Schatz, ich mache dir einen guten Preis und ein besseres Gesicht. | That explains it. Sit down, love, I'll do you a good price and a better face.
+-> END
+@practical
+bexa: Praktisch ist ein Sack auch. | So's a sack.
+nilo: Sag ihr, Säcke habe ich! | Tell her I've got sacks!
+bexa: Sag ihm, ich weiß, ich habe ihn geheiratet. | Tell him I know, I married one.
+
+== r.bexa.tell
+[res.nilo.tell, !done:m8] <<about bexa 5>>
+bexa: Und? Was will er? | Well? What does he want?
+* Dein Zelt hängt links schief. | Your awning's crooked on the left.
+* Ich soll dich grüßen. | He sends his love. -> greet
+bexa: Es hängt rechts zu hoch. Sag ihm das. | It's too high on the right. Tell him that.
+~: Sie rückt es links zurecht, als du dich umdrehst. | She straightens it on the left as soon as you turn away.
+-> END
+@greet
+~: Sie sieht dich an, dann den Stand gegenüber, dann wieder dich. | She looks at you, then at the stall opposite, then back at you.
+bexa: Du lügst schlecht. Mach das öfter. <<add c2.kind 1>> | You're a bad liar. Do it more often.
+
+== r.bexa.after1
+[done:m1, !done:m3] <<about bexa 6>>
+bexa: Drei Stiche hier, vier am Ärmel. Nebelhund? | Three stitches here, four on the sleeve. Fogjaw?
+* Zwei. | Two.
+* Ich bin gestolpert. | I tripped. -> tripped
+bexa: Leg ab, das dauert fünf Minuten. Und Pip bekommt eine Mütze, damit er endlich eine hat, die man ihm abbeißen kann. | Take it off, five minutes. And I'm making Pip a hat, so there's finally one to be bitten off.
+-> END
+@tripped
+bexa: Über Zähne. | Over teeth.
+~: Sie näht es, während du es noch anhast. Sie sticht dich genau einmal. Mit Absicht, glaubst du. | She stitches it while you're still wearing it. She pricks you exactly once. On purpose, you think.
+
+== r.bexa.lamp
+[res.pasks.lamp, !done:m6] <<about bexa 4>>
+bexa: Er hat dir von der Lampe erzählt. | He told you about the lamp.
+* Nur, dass ihr gestritten habt. | Only that you quarrelled.
+* Welches Fenster war es? | Which window was it? -> window
+bexa: ICH wollte sie hineinstellen. Schreib das irgendwo auf. | I was the one who wanted to put it there. Write that down somewhere.
+~: Sie faltet dasselbe Tuch dreimal. | She folds the same cloth three times.
+bexa: Aber ich habe es auch nicht getan. Das ist der Teil, über den wir nicht reden. | But I didn't do it either. That's the part we don't talk about.
+-> END
+@window
+bexa: Das zum Kai. | The one facing the quay.
+
+== r.bexa.after3
+[done:m3, !done:m4] <<about bexa 6>>
+bexa: Salz frisst Stoff. Salz frisst alles. Bring mir das nächste Mal die Jacke, BEVOR sie steht. | Salt eats cloth. Salt eats everything. Next time bring me that jacket BEFORE it stands up by itself.
+* Sie steht mir. | It suits me.
+* Verkaufst du auch Salz? | You sell salt too, don't you? -> salt
+bexa: Der war gut. Den erzähle ich ihm. Also ... jemand soll ihn ihm erzählen. | That was a good one. I'll tell him that. Well ... somebody should tell him that.
+-> END
+@salt
+bexa: Achtzehn Sorten. Das da ist vom Grund der Bucht. Rosa. Weißt du, warum es rosa ist? Ich auch nicht. Kostet doppelt. | Eighteen kinds. This one's from the bottom of the bay. Pink. Do you know why it's pink? Me neither. Costs double.
+
+== r.bexa.after4
+[done:m4, !done:m6] <<about bexa 6>>
+bexa: Das Kind braucht Schuhe. Wer entführt denn ein Kind ohne Schuhe? | That child needs shoes. Who kidnaps a child without shoes?
+* Das Imperium. | The Empire.
+* Was kosten sie? | What do they cost? -> cost
+bexa: Keine Kinderstube. | No upbringing.
+-> done
+@cost
+bexa: Frag mich das noch mal, und du zahlst sie wirklich. | Ask me that again and you really will pay for them.
+@done
+bexa: Sie hat sich blaue ausgesucht. Weil blau lauter klingt, wenn man läuft, sagt sie. Ich verkaufe seit dreißig Jahren Schuhe. Es stimmt. | She picked blue ones. Because blue sounds louder when you walk, she says. I've been selling shoes for thirty years. She's right.
+
+== r.bexa.after6
+[done:m6, !done:m8] <<about bexa 6>>
+~: Sie fragt nicht. Sie legt dir etwas um die Schultern. Es ist grün und sehr weich. | She doesn't ask. She lays something round your shoulders. It's green and very soft.
+bexa: Ich habe damals zwei gestrickt. Einen habe ich noch. | I knitted two of them, back then. I still have one.
+* Danke. | Thank you.
+[res.pasks.scarf] bexa: Er hat dir also erzählt, wo der andere hin ist. | So he told you where the other one went.
+[!res.pasks.scarf] bexa: Den anderen habe ich vom Balkon geworfen. Er hat ihn gefangen. Er hat hochgeschaut und gewinkt. | The other I threw from the balcony. He caught it. He looked up and waved.
+~: Sie zieht den einen Handschuh glatt, obwohl er schon glatt ist. | She smooths the one glove, though it is smooth already.
+* Es war mehr, als alle anderen getan haben. | It was more than anyone else did.
+bexa: Das ist das Schlimmste, was mir je einer Nettes gesagt hat. | That's the worst nice thing anyone has ever said to me.
+
+== r.bexa.after8
+[done:m8, !done:m10] <<about bexa 6>>
+bexa: Ich habe ihn am Kragen gepackt. Zwanzig Jahre verheiratet, und ich wusste nicht, wie leicht er ist. | I grabbed him by the collar. Twenty years married, and I never knew how light he is.
+* Er sagt, du hast seinen Namen gerufen. | He says you shouted his name.
+* Redet ihr jetzt? | So are you talking now? -> talk
+bexa: Das war der kürzeste Weg. | It was the shortest way.
+-> END
+@talk
+bexa: Wir haben die ganze Nacht geredet. Heute Morgen haben wir beschlossen, wieder damit aufzuhören. Es ist so viel netter, wenn jemand dazwischensteht. | We talked all night. This morning we decided to stop again. It's so much nicer with somebody in between.
+
+== r.bexa.after10
+[done:m10] <<about bexa 6 with:nilo>>
+bexa: Sag meinem Mann, dass die Lampe im Fenster steht. | Tell my husband the lamp is in the window.
+* Die Lampe steht im Fenster. | The lamp is in the window.
+* Sag es ihm selbst. | Tell him yourself. -> self
+nilo: Sag meiner Frau, ich habe sie hineingestellt. | Tell my wife I'm the one who put it there.
+-> both
+@self
+bexa: Nilo. Die Lampe steht im Fenster. | Nilo. The lamp is in the window.
+nilo: Ich weiß, Bex. Ich hab sie hineingestellt. | I know, Bex. I put it there.
+@both
+~: Beide sehen zum Kai. Dann streiten sie sich darüber, wer das Öl bezahlt. | They both look towards the quay. Then they argue about who's paying for the oil.
+
+== r.bexa.last
+[done:m10] <<about bexa 3>>
+bexa: Badekleidung, Schatz. Ich muss mir ausdenken, was das ist. | Bathing clothes, love. I'll have to invent what that is.
+* Weniger Stoff. | Less cloth.
+* Etwas mit Schwimmflügeln. | Something with water wings. -> wings
+bexa: Dann muss es teurer werden. | Then it'll have to cost more.
+-> END
+@wings
+bexa: Für Kinder? | For children?
+* Für Dax. | For Dax.
+
+== r.bexa.menu
+bexa: Was darf's sein, Schatz? | What will it be, love?
+* Zeig mir, was du hast. | Show me what you've got. <<do shop.bexa>>
++ [res.pasks.scarf] Der grüne Schal. | The green scarf. -> scarf
+* Ich schaue nur. | Just looking.
+bexa: Dann schau wenigstens so, dass ER es sieht. | Then at least look so that HE can see it.
+-> END
+@scarf
+bexa: Ich habe noch Wolle davon. Man weiß ja nie, wer friert. | I've still got some of that wool. You never know who's going to be cold.
+
+# --- Hesk ------------------------------------------------------------------------------------------------------------------
+
+== r.hesk.first
+[!done:m8] <<about hesk 9>>
+~: Zwei Augen lesen. Eines sieht dich an. Das vierte passt auf die anderen auf. | Two eyes are reading. One is looking at you. The fourth keeps watch over the others.
+hesk: Näher. Ich schreie nicht. Schreien ist gratis und deshalb nichts wert. | Closer. I don't shout. Shouting is free and therefore worthless.
+* Womit handelst du? | What do you deal in?
+* Und wenn ich nichts verstehe? | And if I can't understand you? -> not
+hesk: Mit Abwesenden. | People who aren't here.
+-> END
+@not
+hesk: Dann hast du etwas verpasst. Das passiert jedem, der nicht zahlt. | Then you've missed something. It happens to everybody who doesn't pay.
+
+== r.hesk.s6
+[done:m1] <<about hesk 8 quest:s6>>
+hesk: Vier Aufträge. Keiner davon ist, was draufsteht. | Four contracts. None of them is what it says.
+* Warum sagst du mir das? | Why are you telling me?
+* Lass sehen. | Let me see. -> yes
+hesk: Weil die Letzten, denen ich es nicht gesagt habe, sich beschwert haben. Soweit sie noch konnten. | Because the last ones I didn't tell complained. As far as they were able.
+* Lass sehen. | Let me see. -> yes
+* Kein Interesse. | Not interested.
+hesk: Das sagt jeder. Beim ersten Mal. | Everybody says that. The first time.
+-> END
+@yes
+hesk: Tot, lebendig oder "etwas dazwischen". Lies das Kleingedruckte. Ich schreibe es sehr gern. <<start s6>> | Dead, alive or "something in between". Read the small print. I so enjoy writing it.
+
+== r.hesk.after1
+[done:m1, !done:m3] <<about hesk 6>>
+hesk: Gestern hat jemand nach dir gefragt. Nicht nach dem Namen. Nach dem Ton. | Yesterday someone was asking about you. Not about your name. About the note.
+* Wer? | Who?
+* Was hast du gesagt? | What did you say? -> said
+hesk: Eine Stimme. Höflich. Bezahlt im Voraus und will nichts zurück. Solche Kunden machen mir Gänsehaut, und ich habe Schuppen. | A voice. Polite. Pays in advance and wants no change. Customers like that give me goosebumps, and I have scales.
+-> END
+@said
+hesk: Dass ich vier Augen habe und keine Ohren. | That I have four eyes and no ears.
+
+== r.hesk.radio
+[done:m3] <<about hesk 3>>
+hesk: Für dich. Gratis. Merk dir das Datum. | For you. Free of charge. Remember the date.
+~: Er schiebt dir einen Zettel hin. Darauf stehen Zahlen, immer dieselben, jeden Abend zur gleichen Zeit. | He slides you a slip of paper. Numbers on it, always the same, every evening at the same hour.
+* Was ist das? | What is it?
+* Warum gratis? | Why free? -> free
+hesk: Mein Funk fängt es nach der Glocke. Jemand zählt. Seit Jahren. Dort draußen wohnt niemand. | My radio picks it up after the bell. Somebody counting. For years. Nobody lives out there.
+-> END
+@free
+hesk: Weil ich es loswerden will. | Because I want to be rid of it.
+~: Alle vier Augen sehen gleichzeitig auf den Zettel. Das hast du noch nie gesehen. <<set res.hesk.gauge>> | All four eyes look at the slip at the same time. You've never seen that before.
+
+== r.hesk.after3
+[done:m3, !done:m4] <<about hesk 6>>
+hesk: Ein Major ohne Uniform. Achtzehntausend. | A major without a uniform. Eighteen thousand.
+* Willst du mich etwas fragen? | Is there something you want to ask me?
+* Ein guter Preis. | A good price. -> price
+hesk: Nein. Ich will, dass du weißt, dass ich nicht frage. Das kostet dich einen Gefallen. | No. I want you to know that I'm not asking. That costs you one favour.
+-> END
+@price
+hesk: Ein schlechter Preis. So viel zahlt man nur für jemanden, der etwas weiß. | A bad price. You only pay that much for somebody who knows something.
+
+== r.hesk.after4
+[done:m4, !done:m6] <<about hesk 6>>
+hesk: Die Liste. Siebenundzwanzig. Ich habe jetzt eine Zeile lesen können. Eine einzige. | The list. Twenty-seven. I've managed to read one line now. Just the one.
+* Elin Hale. | Elin Hale.
+* Und? | And? -> and
+hesk: Alter: sechs. Preis: keiner. Darunter handschriftlich: "Bitte warm halten." | Age: six. Price: none. Below it, handwritten: "Please keep her warm."
+-> chill
+@and
+hesk: Da stand ein Alter. Man schreibt kein Alter auf einen Kopfgeldzettel. Man schreibt eine Zahl darauf, aber nicht diese. | It gave an age. You don't put an age on a bounty sheet. You put a number on it, but not that one.
+@chill
+hesk: Ich habe gestern zum ersten Mal einen Auftrag verbrannt. Es riecht wie Haare. | Yesterday I burned a contract for the first time. It smells like hair.
+
+== r.hesk.after6
+[done:m6, !done:m8] <<about hesk 6>>
+hesk: Die leere Zeile auf der Liste. Die ohne Namen. | The empty line on the list. The one with no name.
+* Was ist mit der? | What about it?
+* Das bin ich. | That's me. -> me
+hesk: Du fragst, als wüsstest du es. Das genügt mir. | You ask as if you knew. That will do me.
+-> END
+@me
+hesk: Ich weiß. Ich habe es am ersten Abend gewusst. Du hast gefragt, ob dein Name auf einer Liste steht. Das fragen nur zwei Sorten Leute. | I know. I knew it the first evening. You asked whether your name was on a list. Only two kinds of people ask that.
+
+== r.hesk.after8
+[done:m8, !done:m10] <<about hesk 6>>
+hesk: Ich habe heute Nacht jemanden aus dem Wasser ... aus dem Nebel gezogen. Ohne Auftrag. | Last night I pulled somebody out of the water ... out of the fog. Without a contract.
+* Wen? | Whom?
+* Wie fühlt es sich an? | How does it feel? -> feel
+hesk: Jemanden mit Schulden bei mir. Ich bin doch nicht verrückt. | Somebody who owes me money. I'm not mad.
+~: Das vierte Auge sieht weg. Es ist das ehrliche. | The fourth eye looks away. That's the honest one.
+-> END
+@feel
+hesk: Wie ein Verlust. Ich verbuche es unter Werbung. | Like a loss. I'm entering it under advertising.
+
+== r.hesk.after10
+[done:m10] <<about hesk 6>>
+hesk: Fünfundzwanzig Leute, die nicht wissen, was sie sind. Irgendwo da draußen. | Twenty-five people who don't know what they are. Somewhere out there.
+* Suchst du sie? | Are you looking for them?
+* Was kostet das? | What does that cost? -> cost
+hesk: Ich suche nicht. Ich habe nur die Augen offen. Es sind ja genug. | I don't look for people. I just keep my eyes open. There are enough of them.
+-> END
+@cost
+~: Er schreibt eine Zahl auf, streicht sie durch und schreibt eine kleinere darunter. Dann streicht er die auch durch. | He writes down a number, crosses it out and writes a smaller one below. Then he crosses that out too.
+
+== r.hesk.menu
+hesk: Leise. Was? | Quietly. What?
+* Was weißt du? | What do you know? <<do shop.hesk>>
++ [res.hesk.gauge] Die Stimme, die zählt. | The voice that counts. -> voice
+* Nichts. | Nothing.
+hesk: Nichts ist mein teuerster Artikel. | Nothing is my most expensive item.
+-> END
+@voice
+hesk: Salzebene, Süden. Man braucht ein Funkgerät und schlechten Schlaf. | The salt flats, to the south. You need a radio and trouble sleeping.
+
+# --- Merrit ------------------------------------------------------------------------------------------------------------------------
+
+== r.merrit.first
+[!done:m8] <<about merrit 9>>
+merrit: Ah. Noch jemand mit Ohren. Setz dich, die Beine kosten extra. | Ah. Somebody else with ears. Sit down, legs cost extra.
+* Du schuldest mir noch eine Geschichte. | You still owe me a story.
+* Sind die Geschichten wahr? | Are the stories true? -> true
+merrit: Ich schulde allen eine Geschichte. Deshalb lebe ich noch. | I owe everybody a story. That's why I'm still alive.
+-> END
+@true
+merrit: Wahr ist, dass ich sie erzähle. Für den Rest musst du hinlaufen. | What's true is that I tell them. For the rest you'll have to walk there yourself.
+
+== r.merrit.skull
+[done:m1] <<about merrit 4>>
+merrit: Kennst du die vom Riesen, der sich zum Schlafen legte und vergaß, wieder aufzustehen? | Do you know the one about the giant who lay down to sleep and forgot to get up again?
+* Erzähl. | Tell me.
+* Das ist das Rippental. | That's the Rib Valley. -> valley
+merrit: Er träumt noch. Man sagt, unter seinem Kopf ist es warm, und wer sich klein macht, kann hineinkriechen und den Traum ansehen. <<set res.tale.skull>> | He's still dreaming. They say it's warm beneath his head, and if you make yourself small you can crawl in and look at the dream.
+-> END
+@valley
+merrit: Erwachsene! Immer gleich eine Adresse. Ja. Unter dem Schädel, wo der Kiefer fehlt. Mach dich klein. <<set res.tale.skull>> | Grown-ups! Always straight to the address. Yes. Under the skull, where the jaw is missing. Make yourself small.
+
+== r.merrit.lens
+[done:m2, !done:m6] <<about merrit 4>>
+merrit: Ein Leuchtturmwärter hatte einmal zwei Zimmer. In einem wohnte er. In das andere ging er, wenn er sich schämte. | Once a lighthouse keeper had two rooms. He lived in one. He went into the other when he was ashamed.
+* Und wo war das zweite? | And where was the second?
+* Warum schämte er sich? | Why was he ashamed? -> why
+merrit: Hinter dem Licht. Da sucht keiner. Da ist man ja geblendet. <<set res.tale.lens>> | Behind the light. Nobody looks there. You're dazzled, after all.
+-> END
+@why
+merrit: Er war eingeschlafen. Nur einmal. Einmal reicht bei Leuchttürmen. Er sitzt immer noch hinter der Linse, sagt man. Oder etwas von ihm. <<set res.tale.lens>> | He had fallen asleep. Just once. With lighthouses once is enough. He still sits behind the lens, they say. Or something of his does.
+
+== r.merrit.after1
+[done:m1, !done:m3] <<about merrit 6>>
+merrit: Der Junge erzählt es inzwischen besser als ich. Zwölf Hunde. Ich hätte mich nur bis neun getraut. | The boy tells it better than I do by now. Twelve fogjaws. I'd only have dared go up to nine.
+* Er hat bei dir gelernt. | He learned from you.
+* Es waren fünf. | It was five. -> five
+merrit: Dann habe ich doch etwas richtig gemacht. Kinder hatte ich keine. Nur Zuhörer. | Then I did something right after all. I had no children. Only listeners.
+-> END
+@five
+merrit: Es waren so viele, dass du allein warst. Wie viele das genau sind, ist eine Sache für Buchhalter. | There were so many that you were alone. How many that is exactly is a matter for bookkeepers.
+
+== r.merrit.table
+[done:m3] <<about merrit 3>>
+merrit: Es gibt einen Tisch auf einer Klippe. Gedeckt für zwei. Jeden Morgen ist er sauber gewischt. | There's a table on a cliff. Laid for two. Every morning it has been wiped clean.
+* Von wem? | By whom?
+* Wo? | Where? -> where
+merrit: Von einem, der sicher ist, dass sie nur aufgehalten wurde. <<set res.tale.table>> | By someone who is certain she was only held up.
+-> END
+@where
+merrit: Hinter den Windhöfen, wo der Weg aufhört. Setz dich nicht. Es sind ihre Stühle. <<set res.tale.table>> | Beyond the Wind Farms, where the path ends. Don't sit down. Those are their chairs.
+
+== r.merrit.after3
+[done:m3, !done:m4] <<about merrit 6>>
+merrit: Du hast das Schiff gefunden, das es nicht gibt. | You found the ship that doesn't exist.
+* Es liegt da ganz offen. | It's lying right out in the open.
+* Wer hat gesagt, dass es das nicht gibt? | Who said it doesn't exist? -> who
+merrit: Ja. Das ist die beste Art, etwas zu verstecken. Man muss nur alle bitten, nicht hinzusehen. | Yes. That's the best way to hide something. You just have to ask everybody not to look.
+-> END
+@who
+merrit: Wir alle. Einstimmig. Es ist das Einzige, worin sich diese Stadt je einig war. | All of us. Unanimously. It's the only thing this town ever agreed on.
+
+== r.merrit.after4
+[done:m4, !done:m6] <<about merrit 6>>
+merrit: Kennst du die vom Ring aus Steinen? Den hat keiner gebaut. Der ist gewachsen, sagen die einen. Der hat sich hingestellt, sagen die anderen. | Do you know the one about the ring of stones? Nobody built it. It grew, some say. It stood up by itself, say others.
+* Und was macht er? | And what does it do?
+* Wo ist er? | Where is it? -> where
+merrit: Er hält das Meer an der Hand. Hat es gehalten. | It holds the sea by the hand. Used to hold it.
+-> END
+@where
+merrit: Tiefer, als ich gehen würde. Und ich gehe jeden Abend auf den Abtritt hinter der Kantine. | Deeper than I'd go. And I go to the privy behind the cantina every night.
+
+== r.merrit.after6
+[done:m6, !done:m8] <<about merrit 6>>
+merrit: Heute keine Geschichte. | No story today.
+* Warum nicht? | Why not?
+* Dann eine wahre. | A true one, then. -> true
+merrit: Weil du sie jetzt kennst. Ich habe zweiundzwanzig Jahre lang alles erzählt, nur die nicht. Riesen, Türme, Tische. Hast du gemerkt, dass in jeder einer wartet? | Because you know it now. For twenty-two years I've told everything but that one. Giants, towers, tables. Did you notice there's somebody waiting in every single one?
+-> END
+@true
+merrit: Ein alter Mann saß am Fenster und dachte: Morgen erzähle ich das jemandem. | An old man sat at his window and thought: tomorrow I'll tell someone about this.
+~: Er wartet einen Moment. Mehr kommt nicht. Das war sie. | He waits a moment. There is no more. That was it.
+
+== r.merrit.house
+[done:m6] <<about merrit 3>>
+merrit: Man sagt, das Haus am Alten Kai weint in seinen Keller. | They say the house on the Old Quay cries into its cellar.
+* Häuser weinen nicht. | Houses don't cry.
+* Was ist in dem Keller? | What's in the cellar? -> what
+merrit: Dann ist es wohl ein Rohrbruch. Seit zweiundzwanzig Jahren. Sieh trotzdem nach. <<set res.tale.cellar>> | Then it must be a burst pipe. For twenty-two years. Go and look anyway.
+-> END
+@what
+merrit: Alles, was die Kinder nicht mitnehmen durften. Achtundzwanzig Sitze, und kein einziges Gepäcknetz. <<set res.tale.cellar>> | Everything the children weren't allowed to take. Twenty-eight seats and not a single luggage net.
+
+== r.merrit.after8
+[done:m8, !done:m10] <<about merrit 6>>
+merrit: Ich saß mit vierzig Kindern in einem Keller und mir fiel nichts ein. Gar nichts. | I sat in a cellar with forty children and couldn't think of anything. Nothing at all.
+* Was hast du gemacht? | What did you do?
+* Und Pip? | And Pip? -> pip
+merrit: Ich hab gesagt: Erzählt IHR mir eine. Es kamen sehr viele Lampen darin vor. | I said: YOU tell me one. There were a great many lamps in it.
+-> END
+@pip
+merrit: Pip hat erzählt. Die ganze Nacht. Von jemandem mit einer Handlampe. Es waren achtundvierzig Hunde. | Pip did the telling. All night. About somebody with a hand lamp. There were forty-eight fogjaws.
+
+== r.merrit.after10
+[done:m10] <<about merrit 6>>
+merrit: Von hier ist das Meer am schönsten. | The sea is at its finest from here.
+* Ja. | Yes.
+* Es ist ziemlich klein. | It's rather small. -> small
+~: Ihr sagt beide nichts. Es ist eine Handbreit tief und sehr blau. | Neither of you says anything. It's a hand's breadth deep and very blue.
+-> END
+@small
+merrit: Das war ich auch mal. Wart ab. | So was I, once. Give it time.
+
+== ~r.merrit
+Komm wieder, wenn es dunkel ist. Bei Licht glaubt mir keiner. | Come back when it's dark. Nobody believes me in the light.
+[res.tale.skull] Warst du schon bei dem Riesen? Leise reingehen. Er schläft. | Have you been to see the giant? Go in quietly. He's asleep.
+[res.tale.lens, !done:m8] Hinter dem Licht. Mehr sag ich nicht. Das hab ich schon dreimal nicht gesagt. | Behind the light. I'll say no more. That's the third time I've said no more.
+Die Dächer über dem Markt, weißt du? Meine Knie wissen es noch. Vom Netzhaus bis zur Schmugglerluke, ohne einmal die Straße zu berühren. | The roofs over the market, you know? My knees still remember. From the net-maker's to the smugglers' hatch without touching the street once.
+Unter der Stadt ist noch eine. Kleiner, nasser und mit schlechterem Wein. Die Pumpen wissen den Weg. | There's another town under this one. Smaller, wetter and with worse wine. The pumps know the way.
+Im Westen sind die Klippen hohl. Frag Marl. Nein, frag ihn nicht. Sag, du fragst nicht. | The cliffs are hollow in the west. Ask Marl. No, don't ask him. Tell him you're not asking.
+[done:m8] Ich sammle gerade Enden. Ich hab nur Anfänge vorrätig. | I'm collecting endings just now. I've only got beginnings in stock.
+
+# --- Caro -----------------------------------------------------------------------------------------------------------------------------
+
+== r.caro.first
+[!done:m8] <<about caro 9>>
+caro: Du gehst in Vierteln. Weißt du das? Eins, zwei, drei, kurz stehen bleiben. | You walk in quarter notes. Did you know that? One, two, three, brief stop.
+* Und was bist du? | And what are you?
+* Ich gehe normal. | I walk normally. -> normal
+caro: Synkope. Ich komm überall ein bisschen zu spät und tu so, als gehört es so. | Syncopated. I turn up a little late everywhere and pretend it's meant to be like that.
+-> END
+@normal
+caro: Das sagen alle Viertel. | That's what all quarter notes say.
+
+== r.caro.song1
+[done:m1, !done:m4] <<about caro 5>>
+caro: Fünf Töne. Seit dem Abend. Ich spiel was anderes, und da sind sie. Ich schlafe ein, und da sind sie. Sing mir den Rest. | Five notes. Ever since that evening. I play something else and there they are. I fall asleep and there they are. Sing me the rest.
+* (Die erste Zeile summen.) | (Hum the first line.) -> hum
+* Marl würde mich umbringen. | Marl would kill me. -> marl
+* Das gehört nicht mir. | It isn't mine to give.
+caro: Doch. Man hört es dir an. Aber gut. Es drängt nicht. Fünf Töne sind ein guter Anfang. | It is. One can hear that. But fine. No hurry. Five notes make a good start.
+-> END
+@marl
+caro: Marl ist im Keller, Fässer zählen. Bis sieben, und dann fängt er wieder von vorn an. | Marl's in the cellar counting barrels. Up to seven, and then he starts over.
+* (Die erste Zeile summen.) | (Hum the first line.) -> hum
+* Ein andermal. | Another time. -> END
+@hum
+~: Sie spielt es dir nach. Beim zweiten Mal stimmt es. Beim dritten Mal tut es weh. <<set res.caro.song1; add c2.kind 1>> | She plays it back to you. The second time it's right. The third time it hurts.
+caro: Oh. Es geht gar nicht traurig weiter. Es klingt nur so, weil alle hier aufhören, bevor es weitergeht. | Oh. It doesn't go on sadly at all. It only sounds that way because everybody here stops before it goes on.
+
+== r.caro.song2
+[done:m4, !done:m8, res.caro.song1] <<about caro 5>>
+caro: Die Kleine aus der Feste hat mir die zweite Zeile verkauft. Für einen Keks. | The little one from the fort sold me the second line. For a biscuit.
+* Ein fairer Preis. | A fair price.
+* Und jetzt? | And now? -> now
+caro: Zwei Kekse. Sie verhandelt wie Bexa. | Two biscuits. She bargains like Bexa.
+@now
+caro: Jetzt fehlt mir die dritte. Ich glaub, da geht es hoch. Es MUSS hochgehen. | Now I'm missing the third. I think that's where it goes up. It HAS to go up.
+* (Die dritte Zeile summen.) | (Hum the third line.) <<set res.caro.song3>>
+* Es geht hoch. | It goes up. <<set res.caro.song3>>
+~: Sie hört mit geschlossenen Augen zu. Ihre Finger finden es schon. | She listens with her eyes closed. Her fingers are already finding it.
+
+== r.caro.after1
+[done:m1, !done:m3] <<about caro 6>>
+caro: Neue Saite. Von Nilo. Er sagt, es ist Klaviersaite. Bexa sagt, es ist Angelschnur. Sie klingt nach beidem. | New string. From Nilo. He says it's piano wire. Bexa says it's fishing line. It sounds like both.
+* Spielst du heute Abend? | Are you playing tonight?
+* Warum bist du hier geblieben? | Why did you stay here? -> stay
+caro: Jeden Abend. Außer sie werfen. | Every evening. Unless they throw things.
+-> END
+@stay
+caro: Ich war auf Tournee. Acht Planeten in neun Tagen. Hier ist der Transporter kaputtgegangen, und ich hab zum ersten Mal seit Jahren geschlafen. | I was on tour. Eight planets in nine days. The transport broke down here, and for the first time in years I slept.
+
+== r.caro.after3
+[done:m3, !done:m4] <<about caro 6>>
+caro: Wie klingt sie, die Ebene? | What does it sound like, out on the flats?
+* Nach gar nichts. | Like nothing at all.
+* Es knackt. Bei Hitze. | It cracks. In the heat. -> crack
+caro: Das ist selten. Das ist das Teuerste, was es gibt. Ich zahl dir ein Getränk, wenn du mir morgen eine Flasche davon mitbringst. | That's rare. That's the most expensive thing there is. I'll buy you a drink if you bring me a bottle of it tomorrow.
+-> END
+@crack
+~: Sie klopft es sofort auf den Tisch. Trocken, unregelmäßig. Es stimmt genau. | She taps it out on the table at once. Dry, uneven. It's exactly right.
+
+== r.caro.after4
+[done:m4, !done:m6] <<about caro 6>>
+caro: Das Kind singt. Einfach so. Mitten auf dem Kai. Und weißt du, was die Leute gemacht haben? | That child sings. Just like that. In the middle of the quay. And do you know what people did?
+* Weggesehen? | Looked away?
+* Zugehört? | Listened? -> listened
+caro: Langsamer gegangen. Alle. Als hätte jemand das Tempo rausgenommen. | Walked more slowly. All of them. As if somebody had taken the tempo down.
+-> END
+@listened
+caro: So getan, als müssten sie ihre Schuhe binden. Die ganze Straße. Denn auch, und der hat Stiefel. | Pretended to be tying their shoes. The whole street. Denn too, and he wears boots.
+
+== r.caro.after6
+[done:m6, !done:m8] <<about caro 6>>
+caro: Du gehst nicht mehr in Vierteln. | You're not walking in quarter notes any more.
+* Sondern? | What then?
+* Ich habe das ganze Lied gehört. | I've heard the whole song. -> whole
+caro: Wie jemand, der neben einem Kleineren hergeht. | Like someone walking beside somebody smaller.
+-> END
+@whole
+[res.caro.song1] caro: Dann sag mir eins: Endet es zu Hause? | Then tell me one thing: does it end at home?
+[!res.caro.song1] caro: Du musst es mir nicht vorsingen. Nur eins: Endet es zu Hause? | You don't have to sing it to me. Just one thing: does it end at home?
+~: Sie hat die Hand flach auf den Saiten, damit nichts klingt. | She keeps her hand flat on the strings so that nothing sounds.
+* Es endet mit einer Lampe. | It ends with a lamp.
+caro: Ja. Das ist dasselbe. | Yes. That's the same thing.
+
+== r.caro.after8
+[done:m8, !done:m10] <<about caro 6>>
+[res.caro.song1] caro: Ich hab es gespielt. Im Keller, als das Licht ausging. Ich hatte ja die Zeilen von dir. | I played it. In the cellar, when the lights went out. I had the lines from you, after all.
+[!res.caro.song1] caro: Im Keller hat jemand angefangen zu singen, als das Licht ausging. Ich hab einfach die Akkorde darunter gesucht. | In the cellar somebody began to sing when the lights went out. I just searched for the chords underneath.
+~: Sie zupft einen Ton und wartet, bis er ganz weg ist. | She plucks one note and waits until it is quite gone.
+* Was ist passiert? | What happened?
+caro: Sie konnten es alle. Ich hab elf Jahre in einer Stadt gespielt, die ein Lied auswendig kann, und keiner hat es mir gesagt. | They all knew it. I've played eleven years in a town that knows a song by heart, and nobody told me.
+~: Sie wischt die Laute ab. Sie ist gar nicht nass. | She wipes down her lute. It isn't even wet.
+
+== r.caro.after10
+[done:m10] <<about caro 6>>
+caro: Vierhundertundeins. | Four hundred and one.
+* Was? | What?
+* Lieder? | Songs? -> songs
+caro: So viele kann ich jetzt. Es war immer vierhundert. Ich hab nie eins dazugenommen, weil die runde Zahl so schön war. | That's how many I know now. It was always four hundred. I never added one because I liked the round number.
+-> END
+@songs
+[res.caro.song1] caro: Das letzte ist von dir. Ich spiel es heute Abend, und diesmal hört keiner auf zu trinken. | The last one's from you. I'm playing it tonight, and this time nobody will stop drinking.
+[!res.caro.song1] caro: Das letzte ist von hier. Ich spiel es heute Abend, und diesmal hört keiner auf zu trinken. | The last one's from here. I'm playing it tonight, and this time nobody will stop drinking.
+
+== ~r.caro
+[!done:m8] Psst. Da drüben streiten zwei in Moll. | Shh. Two people over there are quarrelling in a minor key.
+Wünsch dir was. Aber nicht das mit dem Fischer. Bitte nicht das mit dem Fischer. | Any requests? But not the one about the fisherman. Please not the one about the fisherman.
+[res.caro.song1, !done:m8] Ich übe es nur unten im Keller. Die Fässer sind ein gutes Publikum. Voll und still. | I only practise it down in the cellar. The barrels are a good audience. Full and quiet.
+[night, !done:m8] Noch drei Lieder, dann werfen sie. Kenn ich. | Three more songs, then they'll start throwing things. I know them.
+[done:m8] Seit neulich singen sie mit. Alle. Furchtbar. Bitte nie wieder aufhören. | Lately they sing along. All of them. Dreadful. I hope they never stop.

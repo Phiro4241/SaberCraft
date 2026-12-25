@@ -1,0 +1,65 @@
+# Small events in the streets: a bout on the deck, somebody locked out, somebody who sings; the patrol fought.
+enter - has.lamp,credits=200
+done m1 m3
+hour 10
+quick on
+at 329 86 288 -40
+wait 40
+event duel
+by evfencer 3 1
+wait 40
+shot ev_duel_1
+talk evfencer
+through 1
+step ready 50
+at 333.5 97 305 0
+wait 20
+shot ev_duel_2
+draw
+step fights 10
+wait 20
+shot ev_duel_3
+bot 60 ev.duel.good
+step talks/done 5
+step talks 10
+wait 10
+shot ev_duel_4
+through 1
+step none 10
+expect !c2.threat
+hour 22.5
+at 262 92 238 -40
+wait 40
+event locked
+by evlocked 4 1.5
+wait 60
+shot ev_locked_1
+talk evlocked
+through 1
+by ev.locked.knock 1.7
+use ev.locked.knock
+wait 40
+use ev.locked.knock
+wait 40
+use ev.locked.knock
+step talks 8
+wait 6
+shot ev_locked_2
+through 2
+step none 10
+wait 60
+shot ev_locked_3
+at 300 86 262 90
+wait 30
+event singer
+by evsinger 3.5 1.4
+wait 70
+shot ev_singer_1
+talk evsinger
+through 1
+wait 60
+by evsinger 4 0.5
+wait 60
+shot ev_singer_2
+events
+quick off
