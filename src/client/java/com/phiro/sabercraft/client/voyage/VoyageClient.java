@@ -55,6 +55,8 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.flight.FlightClient.init();
 		com.phiro.sabercraft.client.voyage.fight.FightClient.init();
 		com.phiro.sabercraft.client.voyage.ui.Sheets.init();
+		com.phiro.sabercraft.client.voyage.quest.HeightNames.init();
+		com.phiro.sabercraft.client.voyage.quest.Sitting.init();
 	}
 
 	/** Takes everything the server says of that kind. */

@@ -1,0 +1,259 @@
+# Mission 5: the ring of stones. (Phase 34)
+
+$m5.ring.blade = Er hat sie zwischen euch hingelegt. In die Mitte, sehr genau. | He has laid it down between you. In the middle, very precisely.
+
+== m5.ring
+~: Er hört auf zu summen. Er dreht sich nicht um. | He stops humming. He doesn't turn round.
+jorin: Du setzt immer noch den linken Fuß zuerst. | You still put your left foot first.
+* Dreh dich um. | Turn around.
+* Kennen wir uns? | Do we know each other? -> know
+* ... | ... -> quiet
+* [!c2.jorin.fought] (Zuschlagen.) | (Strike.) -> END <<do m5.disarm>>
+jorin: Gleich. Lass mich kurz so tun, als wärst du noch kleiner. | In a moment. Let me pretend you're still smaller, just briefly.
+-> END
+@know
+jorin: Das wollte ich dich fragen. | I was going to ask you that.
+-> END
+@quiet
+jorin: Und du sagst immer noch nichts, wenn du Angst hast. Das war praktisch, damals. | And you still go quiet when you're scared. It was useful, back then.
+
+== m5.ring.lamps
+jorin: Wie viele Lampen waren es? | How many lamps were there?
+* Welche Lampen? | What lamps?
+* Neun. | Nine. -> nine
+* Zehn. | Ten. -> ten
+* [!c2.jorin.fought] (Zuschlagen.) | (Strike.) -> END <<do m5.disarm>>
+jorin: Am Weg zum Schiff. Du hast gezählt. Ich hab gesagt, bei zehn sind wir da. | On the way to the ship. You were counting. I said, at ten we're there.
+-> END
+@nine
+~: Seine Schultern bewegen sich. Es dauert, bis du begreifst, dass er ausgeatmet hat. <<set c2.jorin.nine>> | His shoulders move. It takes you a while to understand that he has breathed out.
+jorin: Neun. Ja. Die zehnte stand schon hinter mir. | Nine. Yes. The tenth one was already behind me.
+-> END
+@ten
+jorin: Nein. Das hab ich nur gesagt, damit du weitergehst. | No. I only said that to keep you walking.
+
+== m5.ring.sit
+jorin: Setz dich. Ich tu dir nichts. | Sit down. I won't hurt you.
+* Heute nicht, meinst du. | Not today, you mean.
+* (Dich setzen.) | (Sit down.) -> sit
+* (Stehen bleiben.) | (Stay standing.) -> stand
+jorin: Ich plane nur bis zur Flut. Das hab ich mir angewöhnt. | I only plan as far as the tide. It's a habit.
+-> gift
+@sit
+~: Der Stein ist warm. Er rückt ein Stück, ohne hinzusehen, wie man es bei jemandem tut, der schon immer da gesessen hat. <<set c2.jorin.sat>> | The stone is warm. He shifts over without looking, the way you do for someone who has always sat there.
+-> gift
+@stand
+jorin: Auch gut. Die meisten stehen. | That's fine too. Most people stand.
+@gift
+* [got.m5.glove] (Ihm den Handschuh hinhalten.) | (Hold out the glove.) -> glove
+* Drei Tage sitzt du schon hier. Worauf wartest du? | You've been sitting here for three days. What are you waiting for?
+* Du hast Menschen umgebracht. | You've killed people. -> killed
+* [!c2.jorin.fought] (Zuschlagen.) | (Strike.) -> END <<do m5.disarm>>
+jorin: Bis du es hörst. Ich wusste nicht, ob du kommst. Ich dachte nur, falls. | For you to hear it. I didn't know if you'd come. I just thought, in case.
+-> END
+@killed
+jorin: Ja. | Yes.
+~: Er wartet. Als hättest du noch nicht zu Ende gesprochen. | He waits. As if you hadn't finished.
+jorin: Willst du die Zahl? Ich weiß sie. Ich zähle alles. | Do you want the number? I know it. I count everything.
+* Nein. | No.
+* Ja. | Yes. -> number
+-> END
+@number
+jorin: Dann wärst du der erste Mensch, der sie erfährt. Überleg dir, ob du das tragen willst. <<set c2.jorin.number>> | Then you'd be the first person to know. Think about whether you want to carry that.
+-> END
+@glove
+~: Er nimmt ihn. Er zieht ihn nicht an, er legt ihn auf sein Knie und streicht den geflickten Daumen glatt. <<set c2.glove.back>> | He takes it. He doesn't put it on. He lays it on his knee and smooths the mended thumb.
+jorin: Ist ihr noch kalt? | Is she still cold?
+* Nicht mehr. | Not any more.
+* Sie ist sechs. Du hast sie in eine Zelle gesperrt. | She's six. You put her in a cell. -> cell
+jorin: Gut. | Good.
+-> END
+@cell
+jorin: Die Zelle war vor mir da. Die Decke nicht. | The cell was there before me. The blanket wasn't.
+
+== m5.ring.song
+jorin: Sagt sie, dass ich es falsch singe? | Does she say I sing it wrong?
+* Eine Stelle. Immer dieselbe. | One bit. Always the same one.
+* [c2.jorin.fought] (Noch einmal zuschlagen.) | (Strike again.) -> END <<do m5.again>>
+* (Die Stelle richtig summen.) | (Hum it the right way.) -> hum
+* Du singst es, damit Leute stillhalten. | You sing it so people hold still. -> still
+jorin: Ich weiß. Ich hab vergessen, wie sie geht. Da hab ich eine erfunden. Man kann ein Lied nicht mit einem Loch singen. | I know. I forgot how it goes. So I made one up. You can't sing a song with a hole in it.
+-> END
+@still
+jorin: Nein. Sie halten still, weil sie mich hören. Ich singe, weil ich mich sonst höre. | No. They hold still because they hear me. I sing because otherwise I'd hear me.
+-> END
+@hum
+~: Vier Töne. Du weißt nicht, woher du sie hast. Einer der Steine draußen im Dunkeln nimmt den letzten auf und hält ihn. <<sound voyage.stone_4; set c2.jorin.hummed>> | Four notes. You don't know where you got them. One of the stones out in the dark takes the last one and holds it.
+~: Er sagt sehr lange nichts. | For a very long time he says nothing.
+jorin: So ging das. | So that's how it went.
+
+== m5.ring.face
+jorin: Du erinnerst dich wirklich nicht. | You really don't remember.
+* Nein. | No.
+* An deine Stimme. Ein bisschen. | Your voice. A little. -> voice
+* Hilf mir. | Help me. -> help
+jorin: Gut. Dann hat sie sauber gearbeitet. | Good. Then she did a clean job.
+-> seat
+@voice
+~: Er sieht auf seine Hände. | He looks at his hands.
+jorin: Die war damals höher. | It was higher, back then.
+-> seat
+@help
+jorin: Das hab ich schon mal gemacht. | I've done that once already.
+@seat
+jorin: Ich hab dir meinen Platz gegeben. | I gave you my seat.
+* Welchen Platz? | What seat?
+* Ich hab nicht darum gebeten. | I didn't ask for it. -> asked
+* ... | ... -> silent
+jorin: Den achtundzwanzigsten. Ich hab dreimal durchgezählt. Es wurden nicht mehr. | The twenty-eighth. I counted three times. There were never any more.
+-> who
+@asked
+jorin: Nein. Du hast geschrien. Man musste dir die Finger einzeln aufmachen. | No. You screamed. Your fingers had to be opened one by one.
+-> who
+@silent
+~: Er nickt, als wäre das eine Antwort. Vielleicht ist es eine. | He nods as if that were an answer. Perhaps it is.
+@who
+jorin: Sie hat gesagt, sie kommt wieder, bevor die Lampe ausgeht. Und ich war groß. Groß sein heißt, dass man wartet. | She said she'd be back before the lamp went out. And I was big. Being big means you wait.
+* Wer hat das gesagt? | Who said that?
+* Wie lange hast du gewartet? | How long did you wait? -> long
+jorin: Ihr Name gehört mir. Einen Rest darf ich behalten. | Her name is mine. I'm allowed to keep something.
+-> END
+@long
+jorin: Länger als die Lampe. | Longer than the lamp.
+
+== m5.ring.list
+~: Er dreht den Helm in den Händen, einmal herum, bis er dich ansieht. | He turns the helmet in his hands, once round, until it is looking at you.
+* Und die Liste? Siebenundzwanzig Leute, die du jagst? | And the list? Twenty-seven people you're hunting?
+* Was willst du von mir? | What do you want from me? -> want
+jorin: Ich jage sie nicht. Ich sammle sie ein. | I'm not hunting them. I'm bringing them in.
+@want
+jorin: Ich will, dass alle hier sind. Hier sucht keiner mehr. Dann geh ich herum und zähle, und es stimmt. | I want everyone here. Nobody searches here any more. Then I walk around and count, and it adds up.
+* Und dann? | And then?
+* Sie wollen vielleicht nicht gezählt werden. | They may not want to be counted. -> counted
+* [!c2.jorin.fought] (Zuschlagen.) | (Strike.) -> END <<do m5.disarm>>
+~: Er setzt an. Es kommt nichts. Es ist die einzige Frage, auf die er nicht vorbereitet ist. | He begins to answer. Nothing comes. It is the one question he hasn't prepared for.
+jorin: Dann ist es still. | Then it's quiet.
+-> END
+@counted
+jorin: Das sagen Kinder immer, wenn man sie abends hereinruft. | That's what children always say when you call them in at night.
+
+== m5.ring.tea
+jorin: Von allein findet keiner hierher. Wer hat dir beigebracht, Steinen zuzuhören? | Nobody finds this place alone. Who taught you to listen to stones?
+* Niemand. | Nobody. -> nobody
+* Eine alte Frau. | An old woman.
+* Das geht dich nichts an. | That's none of your business. -> none
+jorin: Kocht sie immer noch so furchtbaren Tee? | Does she still make such terrible tea?
+~: Es ist sehr still im Kreis. | It is very quiet in the ring.
+-> tea
+@nobody
+jorin: Du lügst mit dem ganzen Gesicht. Das hattest du auch schon immer. <<set c2.jorin.lied>> | You lie with your whole face. You always did.
+-> lives
+@none
+jorin: Dann hast du sie gern. | Then you're fond of her.
+@lives
+jorin: Die Haare zu, die Worte spitz, der Tee eine Strafe. | Hair tied up, words sharp, tea a punishment.
+@tea
+* Woher weißt du das? | How do you know that?
+* ... | ... -> alive
+jorin: Weil ich sie zuletzt gesehen habe. Und sie mich. | Because I was the last thing she saw.
+@alive
+jorin: Sie lebt also noch. Ich hatte das anders gemeldet. | So she's still alive. I'd reported otherwise.
+* Lass sie in Ruhe. | Leave her alone.
+* Wer ist sie? | Who is she? -> ask
+jorin: Das tu ich. Seit zwei Jahren. Du ahnst nicht, wie viel Ruhe. | I am. For two years now. You've no idea how alone.
+@ask
+jorin: Frag sie, womit die Lampe gebrannt hat. | Ask her what the lamp was burning.
+* Welche Lampe? | Which lamp?
+* Warum fragst du sie nicht selbst? | Why don't you ask her yourself? -> self
+jorin: Sie weiß, welche. <<set c2.jorin.lamp>> | She'll know which.
+-> END
+@self
+jorin: Weil sie dann antwortet. <<set c2.jorin.lamp>> | Because then she'd answer.
+
+# What he says once he has taken the blade.
+== m5.ring.disarmed
+~: Er schaltet deine Klinge aus, wie man bei Tisch eine Kerze ausdrückt, und legt sie zwischen euch auf den Stein. | He switches your blade off the way one pinches out a candle at the table, and lays it on the stone between you.
+jorin: Die rechte Schulter. Sie sagt es an. Lass dir das von jemandem abgewöhnen, der dich mag. | The right shoulder. It gives you away. Get someone who likes you to break you of that.
+* Bring es zu Ende. | Finish it, then.
+* Gib sie mir zurück. | Give it back. -> back
+* ... | ... -> back
+jorin: Zu Ende. Ich hab zweiundzwanzig Jahre an einem Anfang gearbeitet. | Finish. I've spent twenty-two years working on a start.
+-> END
+@back
+jorin: Da liegt sie. Nimm sie, wenn du gehst. Wir reden noch. | There it is. Take it when you leave. We're still talking.
+
+== m5.ring.again
+~: Diesmal steht er nicht einmal auf. Er hat dein Handgelenk, bevor du weißt, dass du ausgeholt hast. | This time he doesn't even stand up. He has your wrist before you know you've swung.
+jorin: Hast du es jetzt? | Is that out of your system now?
+
+$m5.quake.1 = Das waren wir nicht. | That wasn't us.
+$m5.quake.2 = Das ist zu früh. | It's too soon.
+$m5.quake.3 = Geh. Lauf. Links zuerst. | Go. Run. Left foot first.
+$m5.quake.4 = Und du? | And you?
+$m5.quake.5 = Ich kenn den Weg im Dunkeln, kleines Licht. | I know the way in the dark, little light.
+$m5.run.1 = Die Flut. Sie ist zwei Stunden zu früh. | The tide. It's two hours early.
+$m5.run.2 = Hierher! Zum Lift! | Over here! To the lift!
+$m5.cage.1 = Ich dreh, du springst! | I'll crank, you jump!
+$m5.cage.2 = Der hält nicht lange! Weiter! | That one won't hold! Keep going!
+$m5.cage.3 = Drüben! Der dritte! | Over there! The third one!
+$m5.cage.4 = Nicht nach unten sehen! | Don't look down!
+
+# --- Above.
+== m5.above.tamsin
+~: Eine Hand. Ein Ruck. Dann liegst du auf Brettern, und jemand sitzt schwer atmend neben dir. | A hand. A heave. Then you're lying on planks, and someone is sitting next to you, breathing hard.
+tamsin: Dreimal. Ich hab gesagt, dreimal ziehen. | Three. I said tug three times.
+* Ich hatte die Hände voll. | I had my hands full.
+* Wie oft hab ich denn? | How often did I? -> often
+-> face
+@often
+tamsin: Gar nicht. Ich bin einfach dageblieben. | You didn't. I just stayed.
+@face
+tamsin: Du bist weiß wie die Ebene. Was war da unten? | You're white as the flats. What was down there?
+* Jemand, der mich kennt. | Someone who knows me.
+* Später. | Later. -> later
+tamsin: Und du? | And you?
+* Ich ihn nicht. | I don't know him.
+* ... | ...
+~: Sie fragt nicht weiter. Sie knotet das Seil von deinem Handgelenk und wickelt es sehr ordentlich auf. | She doesn't ask any more. She unties the rope from your wrist and winds it up very neatly.
+-> END
+@later
+tamsin: Gut. Ich kann später. | All right. I can do later.
+
+== m5.above.dax
+~: Eine große, haarige Hand. Ein Ruck. Dann liegst du auf Brettern. | A large, hairy hand. A heave. Then you're lying on planks.
+dax: Achtundvierzig. Er zieht, ich zähle. Achtundvierzig Mal leer. | Forty-eight. He pulls, I count. Forty-eight times empty.
+* Du bist dageblieben. | You stayed.
+* Neunundvierzig. | Forty-nine. -> nine
+dax: Sag das nicht so. Ich hatte keinen Schlüssel für den Wagen. | Don't say it like that. I didn't have the key to the cart.
+~: Der Schlüssel steckt in seiner Brusttasche. Man sieht den Anhänger. | The key is in his breast pocket. The tag's sticking out.
+-> face
+@nine
+rorrak: Hraaah. | Hraaah.
+dax: Er sagt, das zählt nicht, da war was dran. | He says that one doesn't count, there was something on it.
+@face
+dax: Was war da unten? | What was down there?
+* Jemand, der mich kennt. | Someone who knows me.
+* Frag morgen. | Ask me tomorrow. -> END
+dax: Das ist schlimmer als ein Monster, oder? | That's worse than a monster, isn't it?
+
+== m5.above.rusk
+~: Rusk steht am Rand und sieht in das, was heraufkommt. Der Helm hängt ihm auf dem Rücken. | Rusk is standing at the edge, looking at what's coming up. His helmet hangs on his back.
+rusk: Zwei Jahre. Und die Laternen sind immer noch hässlich. | Two years. And the lanterns are still ugly.
+* Bleibst du oben? | Are you staying up here?
+* Danke. Für den Lift. | Thanks. For the lift. -> lift
+rusk: Eine Nacht. Dann streit ich mich mit jemandem und geh wieder. | One night. Then I'll have a row with someone and go back.
+-> mother
+@lift
+rusk: Ich hab ein Rad gedreht. Du hast ein Dach gehalten. Fang nicht an zu rechnen. | I turned a wheel. You held up a roof. Don't start doing sums.
+@mother
+[c2.mother.spared] rusk: Sie hat gesungen, die Mutter. Vorhin. Hab ich noch nie gehört. Danke für den Schritt zurück. | She was singing, the Mother. Just now. Never heard that before. Thanks for the step back.
+[c2.mother.killed] rusk: Hinten ist es still. Du musst nichts sagen. | It's quiet back there. You don't have to say anything.
+[c2.mother.killed] ~: Er sagt es freundlich. Das ist das Schlimme daran. | He says it kindly. That's the worst of it.
+
+$m5.end.1 = {player}? Hier ist Elin. Ich darf eigentlich nicht an den Funk. | {player}? This is Elin. I'm not really allowed on the radio.
+$m5.end.2 = Hat er den Handschuh? | Has he got the glove?
+$m5.end.3 = Er hat ihn. | He's got it.
+$m5.end.4 = Gut. Dann hat er wieder zwei. | Good. Then he's got two again.
+$m5.end.5 = Nein. Den hab ich noch. | No. I've still got it.
+$m5.end.6 = Dann musst du noch mal hin. | Then you'll have to go again.
+$m5.end.7 = Hafenbuch, Eintrag: zurück. Zwei Stunden nach der Flut. Ich hab nicht geschlafen. Lampe hoch. | Harbour book, entry: returned. Two hours after the tide. I didn't sleep. Lamp up.

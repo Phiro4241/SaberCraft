@@ -566,6 +566,8 @@ final class Ruins {
 			c.prop("rubble_big", 737.4, Y, 258.6, 20);
 			c.prop("rubble", 732.6, Y, 257.6, 90);
 		});
+		// (While it moves, the mission draws it.)
+		c.overlay("ruin.lintel.gone", () -> c.fill(NX - 3, Y + 5, 259, NX + 3, Y + 6, 262, Blocks.AIR));
 		// For good: it lies broken beside the way.
 		c.overlay("ruin.lintel.broken", () -> {
 			c.fill(NX - 3, Y + 5, 259, NX + 3, Y + 6, 262, Blocks.AIR);

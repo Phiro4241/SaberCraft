@@ -10,7 +10,7 @@ import net.minecraft.util.Mth;
 
 /** Phase 34: how the player looks from outside while they ride: astride, leaning along, hands on the bar. */
 public final class RiderPose {
-	/** Pitch, roll, yaw of the vehicle, 1 = astride (0 = standing), degrees of the handlebar. */
+	/** Pitch, roll, yaw of the vehicle, 1 = astride (0 = standing, 2 = on a seat, hands on the knees), degrees of the handlebar. */
 	public static final RenderStateDataKey<float[]> POSTURE = RenderStateDataKey.create(() -> "sabercraft:riding");
 
 	private RiderPose() {
@@ -32,12 +32,33 @@ public final class RiderPose {
 	}
 
 	public static void lean(PoseStack pose, float[] p) {
+		if (p[3] > 1.5F) {
+			// The feet of the player are on top of the seat, the hips have to be.
+			pose.translate(0.0F, -0.6F, 0.0F);
+		}
+
 		pose.mulPose(Axis.XP.rotationDegrees(-p[0]));
 		pose.mulPose(Axis.ZP.rotationDegrees(-p[1]));
 	}
 
 	public static void pose(HumanoidModel<?> model, float[] p) {
 		float turn = p[4] * Mth.DEG_TO_RAD;
+
+		if (p[3] > 1.5F) {
+			model.rightLeg.xRot = -1.42F;
+			model.leftLeg.xRot = -1.42F;
+			model.rightLeg.yRot = 0.10F;
+			model.leftLeg.yRot = -0.10F;
+			model.rightLeg.zRot = 0.0F;
+			model.leftLeg.zRot = 0.0F;
+			model.rightArm.xRot = -0.72F;
+			model.leftArm.xRot = -0.72F;
+			model.rightArm.yRot = -0.12F;
+			model.leftArm.yRot = 0.12F;
+			model.rightArm.zRot = 0.03F;
+			model.leftArm.zRot = -0.03F;
+			return;
+		}
 
 		if (p[3] > 0.5F) {
 			// Astride: bent forward over the bar, knees out, feet back.
