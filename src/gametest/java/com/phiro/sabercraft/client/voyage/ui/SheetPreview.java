@@ -25,6 +25,7 @@ public final class SheetPreview implements Sheet.Host {
 	private static int[] behind;
 	private static int behindWide;
 	private static int behindHigh;
+	private static final java.util.Set<String> MISSING = new java.util.HashSet<>();
 	private CompoundTag state = new CompoundTag();
 	private Sheet sheet;
 	private boolean open = true;
@@ -83,8 +84,11 @@ public final class SheetPreview implements Sheet.Host {
 			String text = texts.get(key);
 
 			if (text == null) {
-				System.out.println("no text " + key);
-				return key;
+				if (MISSING.add(key)) {
+					System.out.println("no text " + key);
+				}
+
+				return key.endsWith(".quest.s1") ? "Ein Beispiel" : key.endsWith(".quest.s2") ? "Noch ein Beispiel" : key;
 			}
 
 			return text.replace("{player}", "Phiro");
@@ -195,6 +199,11 @@ public final class SheetPreview implements Sheet.Host {
 	@Override
 	public void send(String action, String text, CompoundTag data) {
 		System.out.println("  -> " + action + " " + text + " " + data);
+	}
+
+	@Override
+	public float[] self() {
+		return new float[] {352.0F, 300.0F, 220.0F};
 	}
 
 	@Override

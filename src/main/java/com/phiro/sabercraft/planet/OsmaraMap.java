@@ -117,6 +117,34 @@ public final class OsmaraMap {
 			return (y & 15) << 8 | (z & 15) << 4 | x & 15;
 		}
 
+		private void tops(short[] tops) {
+			for (Long2ObjectMap.Entry<short[]> entry : this.sections.long2ObjectEntrySet()) {
+				long key = entry.getLongKey();
+				int x0 = (int) (key << 4 >> 44) * 16;
+				int z0 = (int) (key << 28 >> 44) * 16;
+				int y0 = (short) key * 16;
+				short[] section = entry.getValue();
+
+				for (int c = 0; c < 256; c++) {
+					int x = x0 + (c & 15);
+					int z = z0 + (c >> 4);
+
+					if (x < 0 || z < 0 || x >= Osmara.SIZE || z >= Osmara.SIZE) {
+						continue;
+					}
+
+					for (int y = 15; y >= 0; y--) {
+						BlockState state = this.palette.get(section[y << 8 | c]);
+
+						if (state != null && !state.isAir()) {
+							tops[x + z * Osmara.SIZE] = (short) Math.max(tops[x + z * Osmara.SIZE], y0 + y);
+							break;
+						}
+					}
+				}
+			}
+		}
+
 		/** (Only while building: one thread.) */
 		@Nullable BlockState get(int x, int y, int z) {
 			short[] section = this.section(x >> 4, y >> 4, z >> 4, false);
@@ -432,6 +460,20 @@ public final class OsmaraMap {
 		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
 			built.cells(cx, cz, out);
 		}
+	}
+
+	/**
+	 * How high what was built stands in each column of the map (x + z * size; 0: nothing there), for
+	 * drawing a chart. Builds everything if it is not yet: not for the thread of the picture.
+	 */
+	public short[] roofs() {
+		short[] tops = new short[Osmara.SIZE * Osmara.SIZE];
+
+		for (int i = 0; i < this.built.length; i++) {
+			this.built(i).tops(tops);
+		}
+
+		return tops;
 	}
 
 	/** The chunks an overlay changes something in (x in the upper, z in the lower half). */

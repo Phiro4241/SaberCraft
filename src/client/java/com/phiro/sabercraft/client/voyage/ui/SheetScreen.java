@@ -160,7 +160,9 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 			this.extractPanorama(graphics, a);
 		}
 
-		this.extractBlurredBackground(graphics);
+		if (this.sheet.blurs() || this.minecraft.level == null) {
+			this.extractBlurredBackground(graphics);
+		}
 	}
 
 	@Override
@@ -201,6 +203,18 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	@Override
 	public CompoundTag state() {
 		return VoyageClient.state();
+	}
+
+	@Override
+	public float @Nullable [] self() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.player == null || !com.phiro.sabercraft.planet.Osmara.is(client.level)) {
+			return null;
+		}
+
+		var at = com.phiro.sabercraft.planet.Osmara.toMap(client.player.position());
+		return new float[] {(float) at.x, (float) at.z, client.player.getYRot()};
 	}
 
 	@Override

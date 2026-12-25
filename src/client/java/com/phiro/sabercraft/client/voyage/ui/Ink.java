@@ -13,6 +13,8 @@ import java.util.List;
  * <p>Within a layer everything drawn lies under all words; {@link #layer} begins the next one.
  */
 public abstract class Ink {
+	/** The size of ordinary words. */
+	public static final float TEXT = 1.0F;
 	/** The size of the picture (units of the interface). */
 	public final float width;
 	public final float height;

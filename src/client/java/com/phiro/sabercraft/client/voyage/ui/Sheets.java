@@ -8,7 +8,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
 import com.phiro.sabercraft.client.SaberCraftClient;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageInput;
+import com.phiro.sabercraft.client.voyage.VoyageScreens;
 
 /** Phase 34: which screens the second chapter has, and the keys that open them. */
 public final class Sheets {
@@ -24,18 +26,45 @@ public final class Sheets {
 		KeyMappingHelper.registerKeyMapping(CHART);
 		KeyMappingHelper.registerKeyMapping(LAMP);
 		ClientTickEvents.END_CLIENT_TICK.register(Sheets::tick);
+		SheetHud.init();
+		VoyageScreens.add("read", tag -> SheetScreen.of(new ReadSheet(tag.getStringOr("id", ""))));
+		VoyageScreens.add("shop", tag -> SheetScreen.of(new ShopSheet(tag)));
+		VoyageScreens.add("book", tag -> SheetScreen.of(Book.page(tag.getStringOr("page", ""))));
+		VoyageClient.on("chart", Book::told);
+		VoyageClient.on("learnt", AbilitiesSheet::learnt);
+		VoyageClient.on("shop", tag -> {
+			if (SheetScreen.shown() instanceof ShopSheet shop) {
+				shop.told(tag);
+			}
+		});
+		VoyageClient.on("travel", tag -> SheetHud.say(tag.getStringOr("refused", "")));
+	}
+
+	/** Opens the book of the chapter at one of its pages (empty: where it was open last). */
+	public static void book(String page) {
+		SheetScreen.open(Book.page(page));
 	}
 
 	private static void tick(Minecraft client) {
+		SheetHud.tick(client);
 		boolean free = VoyageInput.free(client);
+
+		if (VoyageClient.active()) {
+			// (Drawn while one is still busy with other things.)
+			ChartLand.get();
+		}
 
 		while (CHART.consumeClick()) {
 			if (free) {
+				book("chart");
 				free = false;
 			}
 		}
 
 		while (LAMP.consumeClick()) {
+			if (free) {
+				VoyageClient.send("lamp", "");
+			}
 		}
 	}
 }

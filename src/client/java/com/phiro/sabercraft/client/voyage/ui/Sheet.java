@@ -32,6 +32,11 @@ public abstract class Sheet {
 		/** What the state says of the chapter. */
 		CompoundTag state();
 
+		/** Where the player stands on the chart (map x, z, and the way they look in degrees), or null: not on the coast. */
+		default float @Nullable [] self() {
+			return null;
+		}
+
 		/** A turning lightsaber (hilt and colour) in a box; false: cannot be drawn here. */
 		boolean saber(Ink ink, String hilt, String colour, float yaw, float x0, float y0, float x1, float y1);
 
@@ -144,6 +149,11 @@ public abstract class Sheet {
 
 	/** Whether being hurt closes it. */
 	public boolean careful() {
+		return true;
+	}
+
+	/** Whether the world behind it is out of focus. */
+	public boolean blurs() {
 		return true;
 	}
 
@@ -538,6 +548,11 @@ public abstract class Sheet {
 				this.ink.line(cx + 4.0F, area.y1 - 5.0F + n, cx, area.y1 - 2.0F + n, 1.0F, Ink.tone(LAMP, 0.8F));
 			}
 		}
+	}
+
+	/** Whether the keys (not the mouse) went to this one. */
+	protected boolean pointedByKeys(String id) {
+		return this.byKeys && this.at.equals(id);
 	}
 
 	/** Back to its top. */

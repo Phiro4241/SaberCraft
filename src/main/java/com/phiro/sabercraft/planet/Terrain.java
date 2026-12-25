@@ -253,6 +253,11 @@ public final class Terrain {
 
 	}
 
+	/** The roads (x, z, height, ...), for the chart. */
+	public static double[][] roads() {
+		return ROADS;
+	}
+
 	private void roads(int x, int z, Column c, double top) {
 		double best = 7.0;
 		double height = top;

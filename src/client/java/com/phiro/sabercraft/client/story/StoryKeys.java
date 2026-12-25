@@ -104,7 +104,7 @@ public final class StoryKeys {
 
 		// Phase 34: the films and conversations of the second chapter as those of the first.
 		boolean film = StoryCinema.isFilmScreen(screen) || com.phiro.sabercraft.client.voyage.FilmPlayer.isScreen(screen);
-		boolean box = screen instanceof DialogScreen || com.phiro.sabercraft.client.voyage.TalkScreen.is(screen);
+		boolean box = screen instanceof DialogScreen || com.phiro.sabercraft.client.voyage.TalkScreen.is(screen) || com.phiro.sabercraft.client.voyage.ui.SheetScreen.is(screen);
 
 		if ((film || box) && action == GLFW.GLFW_REPEAT) {
 			// A key held down never skips or goes on by itself.

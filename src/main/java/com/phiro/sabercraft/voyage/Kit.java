@@ -49,7 +49,7 @@ public final class Kit {
 	/** The saber as it is now. */
 	public static ItemStack saber(VoyageSession session) {
 		ItemStack stack = new ItemStack(Items.NETHERITE_SWORD);
-		new SaberVariant(SaberVariant.SENTINEL, SaberVariant.GREEN, SaberVariant.SORESU).applyTo(stack);
+		Wardrobe.saber(session).applyTo(stack);
 		stack.set(DataComponents.CUSTOM_NAME, Component.translatable("sabercraft.story.item.ilyra_saber"));
 		return stack;
 	}
