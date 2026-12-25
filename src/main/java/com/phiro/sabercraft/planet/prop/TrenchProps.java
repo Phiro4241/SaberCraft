@@ -38,6 +38,11 @@ public final class TrenchProps {
 		return number >= SINGERS ? 1.35 : 0.52 + 0.14 * Noise.hash(number, 1, 2, 811);
 	}
 
+	/** How high the sing-stone of a number (0 to 4) stands. */
+	public static double stoneHeight(int number) {
+		return 2.7 + number * 1.15;
+	}
+
 	static void declare() {
 		PropType.declare("singer");
 		PropType.declare("singer_lit");
@@ -55,5 +60,37 @@ public final class TrenchProps {
 		PropType.declare("statue_fallen", -0.8, 0, -2.0, 0.8, 0.9, 2.0);
 		PropType.declare("bowl_flame", -0.45, 0, -0.45, 0.45, 1.3, 0.45);
 		PropType.declare("bowl_dead", -0.45, 0, -0.45, 0.45, 1.3, 0.45);
+		// What grew and grows there.
+		PropType.declare("kelp_frond");
+		PropType.declare("kelp_hang");
+		PropType.declare("kelp_branch");
+		PropType.declare("kelp_crown");
+		PropType.declare("polyps");
+		PropType.declare("polyps_wall");
+		PropType.declare("crystal", -0.3, 0, -0.3, 0.3, 0.9, 0.3);
+		PropType.declare("crystal_big", -0.6, 0, -0.6, 0.6, 2.0, 0.6);
+		PropType.declare("stalactite");
+		PropType.declare("stalagmite", -0.35, 0, -0.35, 0.35, 1.2, 0.35);
+		PropType.declare("crab_moult", -1.2, 0, -1.0, 1.2, 1.0, 1.0);
+		PropType.declare("eggs", -0.8, 0, -0.8, 0.8, 0.7, 0.8);
+		// The halls.
+		PropType.declare("sing_stone", -0.85, 0, -0.55, 0.85, 3.0, 0.55);
+		PropType.declare("sing_stone_lit");
+		PropType.declare("mirror_disc", -0.7, 0, -0.5, 0.7, 2.6, 0.5);
+		PropType.declare("mirror_disc_lit", -0.7, 0, -0.5, 0.7, 2.6, 0.5);
+		PropType.declare("light_ray");
+		PropType.declare("light_bridge", -1.5, -0.2, -2.0, 1.5, 0.0, 2.0);
+		// The salt miners, the railway, a diver.
+		PropType.declare("lift_rail");
+		PropType.declare("lift_wheel", -0.5, 0, -1.4, 0.5, 3.0, 1.4);
+		PropType.declare("lift_winch", -1.5, 0, -0.9, 1.5, 1.8, 0.9);
+		PropType.declare("truss_8", -4.0, 0, -0.15, 4.0, 3.0, 0.15);
+		PropType.declare("track_4", -2.0, 0, -1.25, 2.0, 0.12, 1.25);
+		PropType.declare("trestle_8");
+		PropType.declare("salt_wagon", -1.8, 0, -1.1, 1.8, 2.1, 1.1);
+		PropType.declare("dive_bell", -1.2, 0, -1.2, 1.2, 2.9, 1.2);
+		PropType.declare("dive_helmet");
+		PropType.declare("dive_suit", -0.8, 0, -0.3, 0.8, 2.0, 0.3);
+		PropType.declare("air_pump", -0.8, 0, -0.5, 0.8, 1.6, 0.5);
 	}
 }

@@ -45,7 +45,11 @@ public final class Deep {
 
 			return Math.max(1.0, wide[z] - crack(z));
 		});
+		Descent.build(c);
+		Arena.build(c);
+		Ruins.build(c);
 		Choir.cave(c);
 		Choir.build(c);
+		Kelp.build(c);
 	}
 }

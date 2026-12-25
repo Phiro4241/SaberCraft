@@ -314,9 +314,12 @@ def _():
     a = np.exp(-(np.abs(x) * 9) ** 2) * 0.9 + np.exp(-(d * 11) ** 2) * 0.55 * (d > -0.02) + 0.14 * (d > 0)
     beads = np.clip(np.sin(t * 44 + np.abs(x) * 10), 0, 1) ** 6 * np.exp(-((np.abs(x) - half * 0.5) * 12) ** 2) * 0.8 * (d > 0)
     a = (a + beads) * (0.35 + 0.65 * t) * np.clip((1.0 - np.abs(y)) * 10, 0, 1)
-    img = _white(a)
+    # (Where it gets faint it gets dark, see _shine.)
+    img = np.ones((N, N, 4))
+    img[..., 3] = np.where(a > 0.10, 0.62 + 0.38 * np.clip(a, 0, 1), 0)
     gold = np.clip((t - 0.55) * 2.4, 0, 1)[..., None]
     img[..., :3] = np.array((0.45, 1.0, 0.86)) * (1 - gold) + np.array((1.0, 0.88, 0.50)) * gold
+    img[..., :3] *= (0.40 + 0.60 * np.clip(a * 1.3, 0, 1))[..., None]
     return img
 
 
