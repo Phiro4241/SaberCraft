@@ -31,6 +31,7 @@ final class Wild {
 		tower(c);
 		west(c);
 		hollow(c);
+		fold(c);
 		roads(c);
 		grow(c);
 	}
@@ -175,12 +176,12 @@ final class Wild {
 			c.prop(kinds[i % kinds.length], x, Land.ground(c, x, z), z, i * 60, i * 5 + 2);
 		}
 
-		c.prop("bench_wood", 200.0, Land.ground(c, 200.0, 104.4), 104.4, -130 + 90, 1);
+		c.prop("bench_wood", 199.4, Land.ground(c, 199.4, 111.6), 111.6, -80, 1);
 		c.prop("bucket", 201.6, Land.ground(c, 201.6, 103.2), 103.2, 0, 1);
 		c.prop("tamarisk", 217.6, Land.ground(c, 217.6, 104.4), 104.4, 0, 2);
 		c.prop("tamarisk", 215.4, Land.ground(c, 215.4, 117.4), 117.4, 0, 6);
-		c.prop("toy_boat", 204.8, 99.9, 111.0, 60, 2);
-		c.mark("highlands.pond", 200.6, Land.ground(c, 200.6, 106.0), 106.0, -60);
+		c.prop("toy_boat", 204.8, 100.0, 111.0, 60, 2);
+		c.mark("highlands.pond", 198.2, Land.ground(c, 198.2, 108.6), 108.6, -80);
 		c.mark("highlands.herd.1", 216.4, Land.ground(c, 216.4, 113.0), 113.0, 60);
 		c.mark("highlands.herd.2", 205.4, Land.ground(c, 205.4, 118.2), 118.2, 170);
 		c.mark("highlands.herd.3", 213.0, Land.ground(c, 213.0, 101.2), 101.2, 20);
@@ -270,8 +271,7 @@ final class Wild {
 		land.lay();
 		c.prop("star_stone", x - 1.6, Land.ground(c, x - 1.6, z), z, -90, 2);
 		c.prop("bench_stone", x + 1.0, Land.ground(c, x + 1.0, z - 2.4), z - 2.4, -90, 1);
-		c.prop("ribbons", x + 0.6, Land.ground(c, x + 0.6, z + 3.0) + 2.4, z + 3.0, 0, 4);
-		c.fill((int) (x + 0.6), y, (int) (z + 3.0), (int) (x + 0.6), y + 2, (int) (z + 3.0), OsmaraBlocks.DRIFTWOOD.fence);
+		Turf.pole(c, 58, 115, 4);
 		c.prop("dew_basin", x + 2.0, Land.ground(c, x + 2.0, z + 1.4), z + 1.4, 0, 1);
 		Bits.glow(c, "grave_lamp", x - 1.0, Land.ground(c, x - 1.0, z + 1.0), z + 1.0, 0, 2, 12);
 		c.mark("highlands.stone", x + 0.6, Land.ground(c, x + 0.6, z), z, 90);
@@ -284,41 +284,66 @@ final class Wild {
 		double cx = 81.0;
 		double cz = 187.0;
 
-		for (int i = 0; i < 6; i++) {
-			double x = cx - 6.0 + i * 2.3;
-			double high = 5.6 - 0.32 * (i - 2) * (i - 2);
-			double g = Land.ground(c, x, cz);
+		for (int i = 0; i < 7; i++) {
+			double x = cx - 7.0 + i * 2.2;
+			double wide = 2.5 - 0.09 * (i - 3) * (i - 3);
 
 			for (int side = -1; side <= 1; side += 2) {
-				if (i == 4 && side > 0) {
-					continue;
-				}
-
-				double bx = x;
-				double by = g - 1;
-				double bz = cz + side * 3.4;
-
-				for (int k = 1; k <= 5; k++) {
-					double t = k / 5.0;
-					double nx = x + 0.5 * t;
-					double ny = g - 1 + high * Math.sin(t * Math.PI * 0.5);
-					double nz = cz + side * (3.4 + 0.7 * Math.sin(t * Math.PI) - 2.4 * t * t);
-					c.line(bx, by, bz, nx, ny, nz, k < 4 ? 0.55 : 0.4, Canvas.mix(1, OsmaraBlocks.BONE));
-					bx = nx;
-					by = ny;
-					bz = nz;
+				if (i == 5 && side > 0) {
+					c.prop("bones", x + 0.4, Land.ground(c, x + 0.4, cz + 2.8), cz + 2.8, 30, 3);
+				} else {
+					double z = cz - side * wide;
+					c.prop("bone_rib", x, Land.ground(c, x, z), z, side > 0 ? 0 : 180, i * 3 + side);
 				}
 			}
 		}
 
-		c.prop("bones", 90.0, Land.ground(c, 90.0, 186.0), 186.0, 0, 1);
-		c.prop("vines_hung", 80.0, Land.ground(c, 80.0, 184.6) + 4, 184.6, 0, 3);
-		c.prop("shells", 77.4, Land.ground(c, 77.4, 188.6), 188.6, 0, 2);
-		c.prop("sign_scratch", 84.6, Land.ground(c, 84.6, 190.0), 191.2, 180, 1);
-		c.prop("crate_small", 82.4, Land.ground(c, 82.4, 187.8), 187.8, 20, 1);
-		c.mark("find.highlands.7", 82.0, Land.ground(c, 82.0, 186.6), 186.6, 0);
+		c.prop("skull", cx + 9.6, Land.ground(c, cx + 9.6, cz + 0.4), cz + 0.4, -75, 0);
+		Turf.pole(c, 87, 189, 3);
+		c.prop("shells", 77.4, Land.ground(c, 77.4, 187.6), 187.6, 0, 2);
+		c.prop("campfire_off", 80.4, Land.ground(c, 80.4, 187.2), 187.2, 0, 1);
+		c.prop("cushions", 78.6, Land.ground(c, 78.6, 186.4), 186.4, 0, 3);
+		c.prop("star_stone", 72.0, Land.ground(c, 72.0, 187.0), 187.0, -90, 4);
+		c.mark("find.highlands.7", 74.0, Land.ground(c, 74.0, 187.0), 187.0, 90);
 		c.mark("highlands.hollow", 88.4, Land.ground(c, 88.4, 183.0), 183.0, 50);
 		Building.street(c, Street.TRACK, 1.6, 73, new double[] {94, 178}, new double[] {90, 180}, new double[] {88, 183.6});
+	}
+
+	/** A fold for the animals on the south slope, round, of loose stone; and in the north a boat where no water ever was. */
+	private static void fold(Canvas c) {
+		double cx = 141.0;
+		double cz = 188.0;
+		double[] last = null;
+
+		for (int i = 0; i <= 14; i++) {
+			double a = Math.PI * 2 * i / 14 + 0.4;
+			double[] p = {cx + Math.cos(a) * 6.4, cz + Math.sin(a) * 5.6};
+
+			if (last != null && i != 11) {
+				Turf.wall(c, 0, last, p);
+			}
+
+			last = p;
+		}
+
+		c.prop("feed_rack", cx - 1.6, Land.ground(c, cx - 1.6, cz + 1.4), cz + 1.4, 20, 1);
+		c.prop("trough", cx + 2.2, Land.ground(c, cx + 2.2, cz - 1.0), cz - 1.0, 80, 1);
+		c.prop("hay_bale", cx - 3.4, Land.ground(c, cx - 3.4, cz - 1.2), cz - 1.2, 30, 4);
+		c.prop("tree_wind", cx - 8.0, Land.ground(c, cx - 8.0, cz - 2.0), cz - 2.0, 0, 88);
+		c.prop("wind_bells", cx + 9.0, Land.ground(c, cx + 9.0, cz - 3.0), cz - 3.0, 60, 2);
+		c.mark("highlands.herd.4", cx, Land.ground(c, cx, cz), cz, 60);
+		c.mark("highlands.herd.5", cx + 2.4, Land.ground(c, cx + 2.4, cz + 2.4), cz + 2.4, -120);
+		c.mark("highlands.fold", cx + 7.6, Land.ground(c, cx + 7.6, cz - 6.6), cz - 6.6, 40);
+
+		double bx = 222.0;
+		double bz = 84.0;
+		c.prop("boat_fishing_broken", bx, Land.ground(c, bx, bz), bz, 118, 3);
+		c.prop("driftwood_big", bx - 5.6, Land.ground(c, bx - 5.6, bz + 2.4), bz + 2.4, 40, 1);
+		c.prop("tamarisk", bx + 3.8, Land.ground(c, bx + 3.8, bz + 3.6), bz + 3.6, 0, 4);
+		c.prop("campfire_off", bx - 2.6, Land.ground(c, bx - 2.6, bz + 4.4), bz + 4.4, 0, 3);
+		c.prop("sign_scratch", bx - 1.2, Land.ground(c, bx - 1.2, bz + 5.2) + 0.1, bz + 5.2, 0, 0);
+		c.prop("shells", bx - 4.0, Land.ground(c, bx - 4.0, bz - 1.6), bz - 1.6, 0, 5);
+		c.mark("find.highlands.8", bx - 3.8, Land.ground(c, bx - 3.8, bz + 3.0), bz + 3.0, -140);
 	}
 
 	/** The road between the graves and the farms, a sign at the fork, a shrine, walls on its windward side. */
@@ -336,8 +361,7 @@ final class Wild {
 		Bits.glow(c, "grave_lamp", x - 0.9, Land.ground(c, x - 0.9, z - 0.4), z - 0.4, 180, 0, 12);
 		c.prop("candles", x + 0.8, Land.ground(c, x + 0.8, z - 0.5), z - 0.5, 0, 0);
 		c.prop("bench_stone", x - 2.8, Land.ground(c, x - 2.8, z), z, 180, 0);
-		c.prop("ribbons", x + 2.4, Land.ground(c, x + 2.4, z + 0.4) + 2.6, z + 0.4, 0, 6);
-		c.set(163, (int) Math.floor(Land.ground(c, 163.4, 143.0)), 143, OsmaraBlocks.DRIFTWOOD.fence);
+		Turf.pole(c, 163, 143, 6);
 		c.mark("highlands.shrine", x, Land.ground(c, x, z - 1.8), z - 1.8, 0);
 		// A milk stand at the farms' end of the road, a cart that waits for somebody.
 		c.prop("crate_stack", 157.0, Land.ground(c, 157.0, 141.6), 141.6, 0, 2);
@@ -361,7 +385,7 @@ final class Wild {
 				double z = gz + 4 * Noise.hash(gx, gz, 2, 407);
 				double thick = Noise.hash(gx / 12, gz / 12, 3, 407);
 
-				if (Noise.hash(gx, gz, 4, 407) > 0.1 + 0.42 * thick || Math.hypot((x - 206.5) / 23, (z - 158.5) / 21) < 1 || x > 88 && x < 156 && z > 104 && z < 176 || x > 70 && x < 102 && z > 146 && z < 168) {
+				if (Noise.hash(gx, gz, 4, 407) > 0.08 + 0.36 * thick || Math.hypot((x - 206.5) / 23, (z - 158.5) / 21) < 1 || x > 88 && x < 156 && z > 104 && z < 176 || x > 70 && x < 102 && z > 146 && z < 168) {
 					continue;
 				}
 

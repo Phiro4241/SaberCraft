@@ -610,6 +610,9 @@ final class HouseOfNames {
 		this.c.prop("bone_rib", 189.0, y, 283.0, -20, 1);
 		this.c.prop("boat_row_broken", 193.8, y, 286.0, 80, 1);
 		this.c.prop("chest", 192.0, y, 283.0, 0, 2);
+		this.c.prop("sign_scratch", 196.0, y + 1.1, 282.5, 0, 0);
+		Building.lamp(this.c, "candles", 197.0, y, 282.7, 0, 1);
+		this.c.mark("find.upper.2", 196.0, y, 283.4, 180);
 		this.c.prop("rubble", 199.6, y, 302.4, 0, 3);
 		this.c.prop("ladder_leaning", 196.4, y, 303.5, 180, 0);
 		Building.lamp(this.c, "lantern_hung", 194.0, y + 4, 300.5, 0, 0);

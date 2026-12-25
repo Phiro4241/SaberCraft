@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Phase 34: the homesteads in the wind: a long house of stone with a ship's end, an old people's house, a great barn under a
@@ -407,8 +408,12 @@ final class Farms {
 		double top = y + high + 1;
 		c.prop("mill_mast", cx, top, cz, (float) yaw, n);
 		double a0 = Math.toRadians(yaw);
-		c.mark("spin.wind." + n, cx - Math.sin(a0) * 0.75, top + 5.75, cz + Math.cos(a0) * 0.75, (float) yaw);
-		c.mark("farms.mill" + n, cx, y, cz + 5.4, 180);
+		double hx = cx - Math.sin(a0) * 0.75;
+		double hz = cz + Math.cos(a0) * 0.75;
+		// The bearing under the hub, solid.
+		c.solid(new AABB(hx - 0.15, top + 4.8, hz - 0.15, hx + 0.15, top + 5.1, hz + 0.15));
+		c.mark("spin.wind." + n, hx, top + 5.75, hz, (float) yaw);
+		c.mark("farms.mill" + n, cx, Land.ground(c, cx, cz + 5.4), cz + 5.4, 180);
 		c.zone("in.farms.mill" + n, cx - 2.6, y - 0.5, cz - 2.6, cx + 2.6, y + high, cz + 2.6, true);
 		c.prop("sacks", cx + 2.8, Land.ground(c, cx + 2.8, cz + 4.6), cz + 4.6, 20, n);
 		c.prop("tuft", cx - 3.8, Land.ground(c, cx - 3.8, cz + 2.6), cz + 2.6, 0, n);
@@ -429,6 +434,8 @@ final class Farms {
 		Building.lamp(c, "lamp_crook", 118.6, y, 122.4, 0, 1);
 		Building.lamp(c, "lamp_street", 104.6, y, 133.6, 0, 5);
 		Building.lamp(c, "lamp_crook", 128.4, y, 134.6, 90, 2);
+		Building.lights(c, 114.5, y + 3.3, 119.6, 111.2, y + 2.9, 130.3, 2, 12);
+		Building.lights(c, 111.4, y + 2.9, 130.5, 129.4, y + 4.3, 124.4, 2, 12);
 		c.prop("handcart", 121.4, y, 131.6, 60, 1);
 		c.prop("cart_hay", 104.0, y, 122.8, -60, 2);
 		c.prop("hay_stack", 101.6, y, 139.6, 0, 0);
@@ -578,7 +585,8 @@ final class Farms {
 		Turf.channel(c, 107, new double[] {71.5, 98.5}, new double[] {71.5, 122.5}, new double[] {78.5, 122.5});
 		// The basin.
 		c.fill(78, 105, 118, 85, 108, 126, STONE);
-		c.clear(79, 108, 119, 84, 110, 125);
+		c.clear(78, 109, 118, 85, 113, 126);
+		c.clear(79, 108, 119, 84, 108, 125);
 		c.fill(79, 106, 119, 84, 107, 125, (x, y, z) -> Blocks.WATER.defaultBlockState());
 		c.fill(78, 108, 122, 78, 108, 122, Blocks.AIR);
 		c.prop("bucket", 86.6, Land.ground(c, 86.6, 121.0), 121.0, 0, 0);

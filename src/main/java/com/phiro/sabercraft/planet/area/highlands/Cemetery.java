@@ -260,7 +260,7 @@ final class Cemetery {
 		c.prop("bench_wood", 202.6, by, 160.6, -90, 3);
 		c.mark("cemetery.bench.seat", 202.6, by, 160.6, -90);
 		c.mark("cemetery.tree", 203.6, Land.ground(c, 203.6, 157.4), 157.4, 70);
-		c.mark("cemetery.oda", 205.6, Land.ground(c, 205.6, 160.6), 160.6, -90);
+		c.mark("cemetery.oda", 204.2, Land.ground(c, 204.2, 160.4), 160.4, -90);
 		c.prop("candles", 201.2, Land.ground(c, 201.2, 157.0), 157.0, 0, 2);
 		c.prop("tuft_flower", 199.0, Land.ground(c, 199.0, 160.0), 160.0, 0, 5);
 		c.prop("tuft", 198.6, Land.ground(c, 198.6, 157.2), 157.2, 0, 6);

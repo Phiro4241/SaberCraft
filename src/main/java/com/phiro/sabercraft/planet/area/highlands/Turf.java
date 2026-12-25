@@ -111,6 +111,15 @@ final class Turf {
 		}
 	}
 
+	/** A pole with an arm, ribbons tied to it that show the wind. */
+	static void pole(Canvas c, int x, int z, int variant) {
+		int y = (int) Math.ceil(Land.ground(c, x + 0.5, z + 0.5) - 0.2);
+		c.down(x, y - 1, z, (a, b, e) -> OsmaraBlocks.SHELFSTONE.state());
+		c.fill(x, y, z, x, y + 3, z, OsmaraBlocks.DRIFTWOOD.fence);
+		c.set(x + 1, y + 3, z, OsmaraBlocks.DRIFTWOOD.fence);
+		c.prop("ribbons", x + 1.5, y + 2.36, z + 0.5, 0, variant);
+	}
+
 	/** Water in a channel of stone along points {x, z} at a level; {@code y} the cell of the water. */
 	static void channel(Canvas c, int y, double[]... line) {
 		for (int i = 0; i + 1 < line.length; i++) {
@@ -126,7 +135,7 @@ final class Turf {
 					if (pass == 1) {
 						c.set(x, y, z, Blocks.WATER);
 						c.set(x, y - 1, z, OsmaraBlocks.SHELFSTONE_DARK);
-						c.clear(x, y + 1, z, x, y + 2, z);
+						c.clear(x, y + 1, z, x, y + 5, z);
 						continue;
 					}
 
@@ -137,7 +146,7 @@ final class Turf {
 						if (!c.get(px, y, pz).is(Blocks.WATER)) {
 							c.set(px, y, pz, OsmaraBlocks.QUAY_BLOCK);
 							c.down(px, y - 1, pz, (a, b, e) -> OsmaraBlocks.SHELFSTONE.state());
-							c.clear(px, y + 1, pz, px, y + 1, pz);
+							c.clear(px, y + 1, pz, px, y + 5, pz);
 						}
 					}
 				}
