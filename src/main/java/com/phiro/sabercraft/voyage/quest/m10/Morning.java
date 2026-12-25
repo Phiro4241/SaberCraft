@@ -189,7 +189,7 @@ public final class Morning {
 	private static void town(VoyageSession s) {
 		docked(s);
 
-		for (String overlay : List.of("town.water", "town.festive", "town.cups", "oldquay.open", "town.checkpoint.gone")) {
+		for (String overlay : List.of("town.water", "town.festive", "town.cups", "oldquay.open", "town.checkpoint.gone", "house.lit")) {
 			s.show(overlay, true);
 		}
 
@@ -299,8 +299,8 @@ public final class Morning {
 			put(s, "wenna", 347.5, 86.0, 267.2, -100.0F, "listen").pose(Actor.Pose.GROUND);
 		} else {
 			put(s, "wenna", 341.75, 86.5, 265.5, 90.0F, "listen").pose(Actor.Pose.SIT);
-			Endings.helmet(s, Where.map(342.25, 86.5, 265.55, 70.0F));
-			s.spot("m10.helmet", new Vec3(342.2, 86.8, 265.55)).text("m10.helmet").radius(0.4F);
+			Endings.helmet(s, Where.map(342.0, 86.5, 264.65, 80.0F));
+			s.spot("m10.helmet", new Vec3(342.0, 86.8, 264.65)).text("m10.helmet").radius(0.4F);
 		}
 	}
 

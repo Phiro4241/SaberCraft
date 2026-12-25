@@ -843,8 +843,16 @@ public final class VoyageSession {
 			actor.act("");
 		}
 
+		this.called(actor);
 		actor.quest = this.current;
 		return actor;
+	}
+
+	/** Somebody who has come back is called by his name, wherever he is met from then on. */
+	private void called(Actor actor) {
+		if (actor.key.equals("jorin") && this.has("c2.jorin.home")) {
+			actor.name = "who.jorin.named";
+		}
 	}
 
 	public Actor cast(String key, String where) {
@@ -855,6 +863,7 @@ public final class VoyageSession {
 	public Actor cast(String key, String look, Where where) {
 		Actor actor = new Actor(key, look, where);
 		People.fit(actor);
+		this.called(actor);
 		actor.quest = this.current;
 		this.actors.put(key, actor);
 		return actor;
@@ -1748,7 +1757,7 @@ public final class VoyageSession {
 		tag.putString("tracked", this.progress.tracked);
 		tag.put("journal", strings(this.progress.journal));
 		tag.put("places", strings(this.progress.places));
-		tag.put("people", strings(this.progress.people));
+		tag.put("people", strings(this.progress.people.stream().map(key -> key.equals("jorin") && (this.has("c2.names") || this.has("c2.jorin.home")) ? "jorin.named" : key).toList()));
 		Vec3 marker = this.marker();
 		this.markerTold = marker;
 
