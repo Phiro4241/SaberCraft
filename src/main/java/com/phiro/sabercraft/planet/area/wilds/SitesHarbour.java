@@ -434,7 +434,7 @@ final class SitesHarbour {
 			return damp > 12 && r < 0.5 ? OsmaraBlocks.BARNACLE_STONE.state() : r < 0.16 ? OsmaraBlocks.SHELFSTONE_BAND.state() : OsmaraBlocks.MASONRY.full();
 		};
 		// Which of the spans still stand (0: down, 1: whole, 2: stumps reach out from its piers).
-		int[] stands = {1, 0, 2, 1, 1, 0, 2, 1, 2, 2, 1, 1, 0, 1};
+		int[] stands = {1, 2, 2, 1, 1, 0, 2, 1, 2, 2, 1, 1, 0, 1};
 		int spans = stands.length;
 		double span = length / spans;
 
@@ -533,14 +533,29 @@ final class SitesHarbour {
 
 		c.prop("salt_wagon", ax + ux * 5.0, 77.0, az + uz * 5.0, (float) yaw, 1);
 		c.prop("chair_wood", ax - 0.8, 77.0, az + 0.6, 100, 4);
-		c.mark("leap.w1", ax + ux * span * 1.98, 74.0, az + uz * span * 1.98, 90);
-		c.mark("leap.w2", ax + ux * span * 3.02, 72.0, az + uz * span * 3.02, 90);
+		// Over the two gaps one can leap, from stump to stump, there and back again.
+		double[] ledges = {span * 2 - 4.2, span * 3 - 4.2, span + 4.2, span * 2 + 4.2};
+		int[] names = {1, 2, 5, 6};
+
+		for (int i = 0; i < ledges.length; i++) {
+			c.mark("leap.w" + names[i], ax + ux * ledges[i], Math.round(ay + (by - ay) * ledges[i] / length), az + uz * ledges[i], i < 2 ? -82 : 98);
+		}
+
 		Make.lookAt(g, "viaduct", ax + 0.6, 77.0, az - 1.2, 90);
-		Make.findAt(g, 1, ax + 1.0, 77.0, az + 1.4, 60);
+		Make.findAt(g, 43, ax + 1.0, 77.0, az + 1.4, 60);
+		// Where the rails stop for the third time somebody has sat and waited. What waits there now does not mind.
+		double end = span * 5 - 2.6;
+		double top = Math.round(ay + (by - ay) * end / length);
+		double ex = ax + ux * end;
+		double ez = az + uz * end;
+		c.prop("cushions", ex - 1.2, top, ez + 1.3, -60, 1);
+		c.prop("lantern_off", ex + 0.4, top, ez + 1.7, 0, 1);
+		c.prop("shells", ex - 1.4, top, ez - 1.5, 0, 2);
+		Make.findAt(g, 1, ex, top, ez, 98);
 
 		// A way up at the shelf's end: rungs on the first pier behind the wagon do not reach the ground any more.
-		for (int y = 58; y <= 76; y++) {
-			if (y < 66 || y > 69) {
+		for (int y = 57; y <= 76; y++) {
+			if (y < 66 || y > 68) {
 				c.set(368, y, 436, Canvas.facing(Blocks.LADDER, Direction.WEST));
 			}
 		}

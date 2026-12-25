@@ -120,6 +120,7 @@ final class SitesShelf {
 		c.prop("singer_broken", 255.4, low, 51.4, -140, 1);
 		Building.light(c, x, low + 2, z - 1.0, 9);
 		Make.findAt(g, 41, 260.0, low, 51.0, 140);
+		Make.lookAt(g, "seven", 257.8, low, 48.6, 0);
 		c.zone("in.wilds.below", 253, low, 44, 263, low + 4, 54, true);
 		// Somebody still comes here in the evening.
 		double top = g.feet(253.2, 42.3);
@@ -287,7 +288,7 @@ final class SitesShelf {
 		c.set(25, y + 2, 249, OsmaraBlocks.DRIFTWOOD.slab());
 		Building.hullRoof(c, 20, y + 2, 246, 25, 251, Direction.Axis.Z, 3, 2, Canvas.worn(772, 0.2F, OsmaraBlocks.BOATWOOD.full(), OsmaraBlocks.DRIFTWOOD.full()), OsmaraBlocks.BOATWOOD, Building.axis(Blocks.CRIMSON_STEM.defaultBlockState(), Direction.Axis.Y));
 		c.clear(21, y, 247, 24, y + 1, 250);
-		c.clear(25, y, 249, 25, y + 1, 249);
+		c.clear(25, y, 249, 26, y + 1, 249);
 		c.prop("settle", 21.6, y, 248.6, -90, 2);
 		c.prop("harbour_book", 23.4, y, 247.6, 0, 3);
 		c.prop("candles", 23.4, y + 1.05, 247.5, 0, 1);

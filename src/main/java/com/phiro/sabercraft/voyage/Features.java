@@ -11,6 +11,7 @@ public final class Features {
 			new Wildlife(),
 			new Skies(),
 			new Finds(),
+			new Secrets(),
 			new Fights(),
 			new Force(),
 			new Companions(),

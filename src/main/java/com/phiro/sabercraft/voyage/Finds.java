@@ -1,7 +1,6 @@
 package com.phiro.sabercraft.voyage;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,9 +18,9 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 
 /**
  * Phase 34: what lies about to be found: shells that keep a voice, datapads, parts of a saber,
- * crystals, pouches and crates, and small things worth a look. {@link #TABLE} says what belongs to
- * which part of the coast; it is laid out on the marks {@code find.<part>.1..n} there, the most
- * important first, what is left over on {@code find.w1..n} of the wilds.
+ * crystals, pouches and crates, and small things worth a look. {@link #TABLE} says what lies on
+ * the marks {@code find.<part>.1..n} of each part of the coast and on {@code find.w1..n} of the wilds.
+ * What a pouch or a crate has to say for itself is {@code found.<part>.<n>}, if there is such a text.
  *
  * <p>What was found is kept as {@code got.<id>} ({@code got.shell.3}, {@code got.crystal.blue}).
  * A thing to look at is any text {@code look.<mark>} in the script whose mark exists.
@@ -29,28 +28,34 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  */
 public final class Finds implements Feature {
 	/** Something laid out. {@code worth}: credits in it. {@code when}: it is there only then. {@code need}: it can be taken only then. */
-	public record Find(String id, String kind, String part, Where where, int worth, @Nullable Cond when, @Nullable Cond need) {
+	public record Find(String id, String kind, String part, String mark, Where where, int worth, @Nullable Cond when, @Nullable Cond need) {
 		public String flag() {
 			return "got." + this.id;
 		}
 	}
 
-	/** The parts of the coast by their marks, the place of the chart each belongs to, what lies there: {@code id[:credits][?when][!need]}. */
+	/** The parts of the coast by their marks, the place of the chart each belongs to, what lies there: {@code id[:credits][?when][!need]}, {@code -} for nothing. */
 	private static final String[][] TABLE = {
-			{"town", "keelhaven", "shell.1", "pad.1", "part.guardian", "shell.2", "credits.1:12", "crate.1:26", "credits.2:15", "credits.3:10"},
-			{"upper", "uppertown", "shell.5", "credits.4:14", "crate.2:24", "credits.17:12"},
-			{"highlands", "farms", "shell.4", "part.tano", "pad.10", "crate.3:30", "credits.5:16"},
-			{"oldquay", "oldquay", "shell.12?done:m6", "part.anakin", "shell.10", "credits.6:20", "crate.4:26"},
-			{"lighthouse", "lighthouse", "shell.11", "crystal.blue", "credits.7:16", "crate.5:28"},
-			{"trench", "trench", "crystal.purple", "shell.8", "part.dooku", "pad.9", "crate.6:38"},
-			{"fort", "fort", "part.skywalker", "shell.7", "pad.2", "pad.3", "credits.8:25", "crate.7:38"},
-			{"dusk", "dusk", "crystal.red", "pad.4", "pad.5", "credits.9:25", "crate.8:42"},
-			{"flats", "saltflats", "shell.6", "part.standard", "pad.8", "credits.10:18", "crate.9:32"},
-			{"ribs", "ribvalley", "shell.9", "part.kenobi", "credits.11:20", "crate.10:34"},
-			{"gauge", "gauge9", "pad.6", "credits.12:18", "crate.11:30"},
-			{"mist", "mistwharf", "shell.3", "part.ezra", "credits.13:16", "crate.12:26"},
-			{"cove", "cove", "crystal.mute", "pad.7", "crate.13:40", "credits.14:22"},
-			{"w", "", "crystal.white!skill.echo,skill.push,skill.pull,skill.leap,skill.lamplight", "crate.14:34", "credits.15:15", "credits.16:12"}};
+			{"town", "keelhaven", "shell.5", "pad.1", "part.guardian", "shell.1", "shell.2", "crate.1:20", "credits.2:10", "credits.3:8", "credits.1:9"},
+			{"upper", "uppertown", "crate.2:20", "credits.4:10", "credits.18:7", "credits.17:9", "credits.19:5", "crate.15:18", "credits.20:7", "crate.16:20"},
+			{"highlands", "farms", "shell.4", "part.tano", "pad.10", "crate.3:22", "credits.5:11", "credits.21:8", "credits.22:7", "credits.23:6"},
+			{"oldquay", "oldquay", "shell.12?done:m6", "part.anakin", "shell.10", "credits.6:12", "crate.4:20", "credits.24:8", "credits.25:7"},
+			{"lighthouse", "lighthouse", "shell.11", "crystal.blue", "credits.7:10", "crate.5:20", "credits.26:11"},
+			{"trench", "trench", "crystal.purple", "shell.8", "part.dooku", "pad.9", "crate.6:28", "credits.27:12", "crate.17:24", "credits.28:14", "credits.29:9", "credits.30:9"},
+			{"fort", "fort", "part.skywalker", "shell.7", "pad.2", "pad.3", "credits.8:15", "crate.7:28"},
+			{"dusk", "dusk", "crystal.red", "pad.4", "pad.5", "credits.9:15", "crate.8:30", "credits.31:12"},
+			{"flats", "saltflats", "shell.6", "part.standard", "pad.8", "credits.10:10", "crate.9:22", "credits.32:6", "credits.33:5"},
+			{"ribs", "ribvalley", "shell.9", "part.kenobi", "credits.11:12", "crate.10:24", "credits.34:8"},
+			{"gauge", "gauge9", "pad.6", "credits.12:10", "crate.11:20", "credits.35:6"},
+			{"mist", "mistwharf", "shell.3", "part.ezra", "credits.13:9", "crate.12:18", "credits.36:6"},
+			{"cove", "cove", "credits.14:12", "pad.7", "crate.13:28", "crystal.mute", "credits.37:14"},
+			// The wilds: 1 the end of the old railway, 5 pipes in the wind, 10 a clock of stones, 15 a hermit's, 20 a ferry,
+			// 25 a cave to listen in, 30 a town as small as a table, 35 behind the salt that falls, 40 over a maze.
+			{"w", "", "crystal.white!skill.echo,skill.push,skill.pull,skill.leap,skill.lamplight", "crate.14:26", "credits.15:9", "credits.16:7",
+					"credits.38:5", "credits.39:8", "credits.40:12", "credits.41:6", "crate.18:18", "credits.42:7", "credits.43:8", "credits.44:5", "crate.19:22", "credits.45:6",
+					"credits.46:4", "credits.47:10", "credits.48:5", "credits.49:9", "credits.50:6", "crate.20:18", "credits.51:7", "credits.52:3", "crate.21:18", "credits.53:12",
+					"credits.54:7", "credits.55:9", "credits.56:8", "credits.57:5", "credits.58:11", "credits.59:4", "credits.60:6", "credits.61:7", "credits.62:5", "credits.63:6",
+					"credits.64:8", "crate.22:20", "credits.65:10", "credits.66:7", "credits.67:5", "crate.23:22", "crate.24:26", "crate.25:20", "credits.68:9"}};
 	/** How many of each there are in all (some come from quests). */
 	public static final Map<String, Integer> ALL = new LinkedHashMap<>();
 	/** Within so many blocks a thing is there, and can be used. */
@@ -76,64 +81,30 @@ public final class Finds implements Feature {
 		}
 
 		List<Find> list = new ArrayList<>();
-		List<String[]> over = new ArrayList<>();
-		int missing = 0;
 
 		for (String[] part : TABLE) {
-			boolean wild = part[0].equals("w");
-			List<Where> marks = marks(wild ? "find.w" : "find." + part[0] + ".");
+			String prefix = part[0].equals("w") ? "find.w" : "find." + part[0] + ".";
 
 			for (int i = 2; i < part.length; i++) {
-				if (i - 2 < marks.size()) {
-					list.add(find(part[i], part[1], marks.get(i - 2)));
+				String mark = prefix + (i - 1);
+
+				if (part[i].equals("-")) {
+					continue;
+				}
+
+				if (Where.known(mark)) {
+					list.add(find(part[i], part[1], mark));
 				} else {
-					over.add(new String[] {part[i], part[1]});
+					SaberCraft.LOGGER.warn("Voyage: no place on the map for {}: {}", part[i], mark);
 				}
 			}
-
-			if (wild) {
-				int next = part.length - 2;
-
-				for (String[] one : over) {
-					if (next < marks.size()) {
-						// (Those left over lie all over the wilds, not next to each other.)
-						int at = part.length - 2 + (next - part.length + 2) * 7 % Math.max(1, marks.size() - part.length + 2);
-						list.add(find(one[0], "", marks.get(taken(list, marks, at))));
-						next++;
-					} else {
-						missing++;
-					}
-				}
-			}
-		}
-
-		if (missing > 0) {
-			SaberCraft.LOGGER.warn("Voyage: no place on the map for {} of the things to be found", missing);
 		}
 
 		laid = List.copyOf(list);
 		return laid;
 	}
 
-	private static int taken(List<Find> list, List<Where> marks, int from) {
-		for (int i = 0; i < marks.size(); i++) {
-			Where where = marks.get((from + i) % marks.size());
-
-			if (list.stream().noneMatch(find -> find.where.at().equals(where.at()))) {
-				return (from + i) % marks.size();
-			}
-		}
-
-		return from % marks.size();
-	}
-
-	/** The marks with that beginning and a number after it, in order. */
-	private static List<Where> marks(String prefix) {
-		return OsmaraMap.get().marks(prefix).stream().filter(mark -> mark.name().substring(prefix.length()).matches("\\d+"))
-				.sorted(Comparator.comparingInt(mark -> Integer.parseInt(mark.name().substring(prefix.length())))).map(mark -> Where.of(mark.name())).toList();
-	}
-
-	private static Find find(String text, String part, Where where) {
+	private static Find find(String text, String part, String mark) {
 		Cond need = null;
 		Cond when = null;
 		int at = text.indexOf('!');
@@ -153,7 +124,7 @@ public final class Finds implements Feature {
 		at = text.indexOf(':');
 		int worth = at > 0 ? Integer.parseInt(text.substring(at + 1)) : 0;
 		String id = at > 0 ? text.substring(0, at) : text;
-		return new Find(id, id.substring(0, id.indexOf('.')), part, where, worth, when, need);
+		return new Find(id, id.substring(0, id.indexOf('.')), part, mark, Where.of(mark), worth, when, need);
 	}
 
 	/** The marks with something to look at. */
@@ -240,7 +211,7 @@ public final class Finds implements Feature {
 			double off = Where.of(mark).at().distanceToSqr(at);
 
 			if (off < HAND * HAND && s.spot(key) == null && !s.has(key) && free(s, Where.of(mark).at())) {
-				s.asQuest("", () -> s.spot(key, Where.of(mark).at().add(0.0, 1.0, 0.0)).text("look").radius(0.8F).reach(3.2F).secret().then(x -> look(x, key)));
+				s.asQuest("", () -> s.spot(key, ahead(s, Where.of(mark))).text("look").radius(0.9F).reach(3.6F).secret().then(x -> look(x, key)));
 			} else if (off > (HAND + 4.0) * (HAND + 4.0)) {
 				s.unspot(key);
 			}
@@ -258,6 +229,16 @@ public final class Finds implements Feature {
 		}
 
 		return true;
+	}
+
+	/** What one looks at from a mark: a little before it, as far as nothing is in the way. */
+	private static Vec3 ahead(VoyageSession s, Where where) {
+		Vec3 from = s.world(where.at().add(0.0, 1.35, 0.0));
+		double rad = Math.toRadians(where.yaw());
+		Vec3 way = new Vec3(-Math.sin(rad), -0.22, Math.cos(rad));
+		var hit = s.level(where.place()).clip(new ClipContext(from, from.add(way.scale(1.9)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+		double far = hit.getType() == HitResult.Type.BLOCK ? Math.max(0.3, hit.getLocation().distanceTo(from) - 0.2) : 1.7;
+		return where.at().add(0.0, 1.35, 0.0).add(way.scale(far));
 	}
 
 	/** The place itself, on whatever really lies there (sand, a table): a mark may be a little off. */
@@ -326,14 +307,15 @@ public final class Finds implements Feature {
 			s.sound("voyage.door_wood", find.where.at(), 0.6F, 1.5F);
 			s.sound("voyage.ui_coin", null, 0.6F, 1.0F);
 			s.give(find.worth);
+			int told = story(s, find);
 
 			// (What one needs just now is in it, too.)
 			if (s.count("bacta") < com.phiro.sabercraft.voyage.fight.Healing.most(s)) {
 				s.add("bacta", 1);
-				say(s, "find.crate.bacta");
+				s.after(told, () -> say(s, "find.crate.bacta"));
 			} else if (s.has("has.lamp") && Lamps.ember(s) < 0.7F) {
 				Lamps.fill(s, 0.5F);
-				say(s, "find.crate.oil");
+				s.after(told, () -> say(s, "find.crate.oil"));
 			}
 
 			return;
@@ -350,6 +332,7 @@ public final class Finds implements Feature {
 				s.set(find.flag());
 				s.sound("voyage.ui_coin", null, 0.6F, 1.1F);
 				s.give(find.worth);
+				story(s, find);
 			}
 			case "shell" -> {
 				s.item(find.id);
@@ -375,6 +358,18 @@ public final class Finds implements Feature {
 				}
 			}
 		}
+	}
+
+	/** What a pouch or a crate has to say for itself. Returns how long that takes. */
+	private static int story(VoyageSession s, Find find) {
+		String key = "found." + find.mark.substring(5);
+
+		if (!Script.has(key)) {
+			return 1;
+		}
+
+		s.after(6, () -> say(s, key));
+		return Film.reading(key) + 50;
 	}
 
 	/** What was found, lit, seen and met while a finished mission was played once more belongs to the story, too. */

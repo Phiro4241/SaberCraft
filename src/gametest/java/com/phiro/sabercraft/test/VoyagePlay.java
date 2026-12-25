@@ -57,6 +57,7 @@ import com.phiro.sabercraft.voyage.Where;
  * talking [seconds]                    waits until a conversation begins
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
+ * aims look.town.well                  fails unless the player points at that thing now (or the end of its name: aims .well)
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
@@ -257,6 +258,16 @@ public final class VoyagePlay {
 			case "shots" -> this.shots(first, (int) number(words, 2, 2));
 			case "skip" -> this.skip();
 			case "sees" -> this.sees(words);
+			case "aims" -> {
+				String at = this.context.computeOnClient(client -> {
+					var target = com.phiro.sabercraft.client.voyage.VoyageInput.target(client, 1.0F);
+					return target == null ? "nothing" : target.thing() != null ? target.thing().id() : target.actor() == null ? "?" : "somebody";
+				});
+
+				if (!at.endsWith(first)) {
+					throw new AssertionError("points at " + at);
+				}
+			}
 			case "reel" -> this.reel(first, (int) number(words, 2, 40));
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
 					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));

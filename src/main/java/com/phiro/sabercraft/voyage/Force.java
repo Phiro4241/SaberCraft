@@ -95,7 +95,7 @@ public final class Force implements Feature {
 		return ForceData.of(s).scene != null;
 	}
 
-	/** Ledges the leap finds: they glow when one looks at them. (Marks of the map named {@code ...leap...} always do.) */
+	/** Ledges the leap finds: they glow when one looks at them. (Marks of the map with {@code leap} in their name always do.) */
 	public static void ledge(VoyageSession s, String... marks) {
 		for (String mark : marks) {
 			ForceData.of(s).ledges.add(Where.of(mark).at());
@@ -548,7 +548,7 @@ public final class Force implements Feature {
 
 	/** The marks of the map that are ledges (read once). */
 	private static final class Marks {
-		static final List<OsmaraMap.Mark> LEAPS = OsmaraMap.get().marks().stream().filter(mark -> mark.name().substring(mark.name().lastIndexOf('.') + 1).startsWith("leap")).toList();
+		static final List<OsmaraMap.Mark> LEAPS = OsmaraMap.get().marks().stream().filter(mark -> mark.name().contains("leap")).toList();
 	}
 
 	/** What the screen shows of it: levers, ledges, echoes near by; what a pull would take. */
