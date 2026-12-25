@@ -1,0 +1,145 @@
+# What droids forget, one: the eye, the pumps and the line, the swing and the children.
+lang de
+soft
+loose on
+enter - skills
+done m1 m2
+hour 11
+run start s3
+wait 40
+by seventeen 2.4
+wait 10
+talk seventeen
+through 1 2 1
+until at:s3.pumps 10
+wait 40
+shot s3a_goal
+at 279.0 76 291.2 -20 12
+wait 70
+shot s3a_core1
+at 279.9 76 292.6 0 20
+wait 20
+shot s3a_core1b
+use s3.core
+wait 60
+shot s3a_find1
+until spot:s3.look 12
+use s3.look
+until at:s3.work 10
+wait 70
+shot s3a_work1
+wait 110
+shot s3a_work2
+# (Once too early, once much too late, and once nobody puts it down.)
+use s3.take
+wait 10
+until tmp.s3.offered 12
+shot s3a_offered
+until !tmp.s3.offered 8
+wait 8
+shot s3a_broken
+until tmp.s3.offered 8
+use s3.take
+wait 12
+shot s3a_carries
+wait 90
+shot s3a_stare
+look 339.4 84.6 364.2
+wait 6
+shot s3a_pallet
+use s3.put
+wait 8
+shot s3a_put
+look 340.8 85.2 362
+times 8 | until tmp.s3.offered 8 ; wait 4 ; use s3.take ; wait 14 ; use s3.put ; wait 6
+shot s3a_nine
+until tmp.s3.offered 8
+use s3.take
+wait 14
+look 339.4 84.6 364.2
+use s3.put
+wait 12
+shot s3a_ten
+look 340.8 85.2 362
+wait 70
+shot s3a_over
+until tmp.s3.offered 30
+wait 6
+shot s3a_nothing1
+times 3 | until tmp.s3.offered 8 ; wait 4 ; use s3.take ; wait 14 ; use s3.put ; wait 4
+shot s3a_nothing2
+times 3 | until tmp.s3.offered 8 ; wait 4 ; use s3.take ; wait 14 ; use s3.put ; wait 4
+shot s3a_nothing3
+until tmp.s3.offered 8
+use s3.take
+wait 14
+use s3.put
+wait 70
+shots s3a_see 3
+until at:s3.swing 10
+wait 40
+where
+shot s3a_back
+at 527.6 59 150.0 -48 -34
+wait 80
+shot s3a_core2
+by s3.core 1.2
+look @s3.core
+wait 10
+shot s3a_core2b
+use s3.core
+until spot:s3.look 12
+use s3.look
+until at:s3.tag 10
+wait 60
+shot s3a_tag1
+wait 60
+shot s3a_tag2
+look @s3.kid.0
+wait 6
+shot s3a_tag3
+hold w
+wait 60
+shot s3a_run
+release w
+wait 160
+shot s3a_still
+until spot:s3.catch 20
+shot s3a_near
+use s3.catch
+wait 14
+look @s3.kid.0
+shot s3a_caught
+wait 120
+until spot:s3.catch 30
+shot s3a_near2
+use s3.catch
+wait 120
+until spot:s3.catch 30
+use s3.catch
+wait 110
+look @s3.boy
+wait 20
+shot s3a_boy
+until spot:s3.lift 10
+use s3.lift
+wait 30
+shot s3a_lifted
+hold w
+wait 70
+shot s3a_carry
+release w
+look 337 85 362
+hold w
+wait 90
+release w
+shot s3a_carry2
+until spot:s3.am 40
+wait 4
+shot s3a_am
+use s3.am
+wait 20
+shot s3a_iam
+until at:s3.anchor 30
+wait 40
+shot s3a_back2

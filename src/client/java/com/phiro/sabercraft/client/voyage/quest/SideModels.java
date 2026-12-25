@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
@@ -23,6 +24,11 @@ import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
  * <p>{@code line:<from>><to>}: a rope between two actors ({@code ride}: the bow of the player's
  * boat); progress 0 hangs slack, 1 is as taut as it gets. {@code fogglow:<colour>[:<lights>[:<apart>]]}:
  * lights that swim in the fog, in a row from its place backwards; progress: how bright.
+ * {@code hatch}: the lit door of a ship in the fog, its ramp down (progress 1) or shut (0).
+ * {@code carried:<prop>[:<variant>]}: a prop in the player's own arms, wherever its actor is.
+ * {@code droidarms:<0|1>}: the arms of a loading droid before the player's eyes (1: the left one from
+ * another droid); its state: 0 idle, 1 carrying, 2 on a rope, 3 on a rope with one arm, 4 held out;
+ * its progress: how far the rope is pulled in.
  * {@code thing:<what>[:ghost]}: small things without a prop of their own (tin, slip, notebook, prints,
  * shroud, spade). {@code carve:<name>:<strokes>}: cuts on the free board of the names, the last one as far as progress says.
  */
@@ -35,9 +41,148 @@ final class SideModels {
 	static void init() {
 		ActorModels.add("line", 128.0F, 40.0F, (b, a, detail) -> line(b, a));
 		ActorModels.add("fogglow", 160.0F, 30.0F, (b, a, detail) -> glow(a));
+		ActorModels.add("hatch", 96.0F, 8.0F, (b, a, detail) -> hatch(b, a));
+		ActorModels.add("carried", 64.0F, 8.0F, (b, a, detail) -> carried(b, a));
+		ActorModels.add("droidarms", 64.0F, 8.0F, (b, a, detail) -> arms(b, a));
 		ActorModels.add("thing", 64.0F, 2.2F, (b, a, detail) -> thing(b, a));
 		ActorModels.add("carve", 48.0F, 1.2F, (b, a, detail) -> carve(b, a));
 		ActorModels.add("harpoon", 64.0F, 2.6F, (b, a, detail) -> harpoon(b));
+	}
+
+	/** Looking south: the ramp comes down towards the south, 3.6 long. */
+	private static void hatch(MeshBuilder b, ActorView a) {
+		float down = Mth.clamp(a.progress(), 0.0F, 1.0F);
+		b.push().layer(MeshBuilder.Layer.SOLID).worldLight().fit(InteriorAtlas.WHITE);
+		// The hull: a dark belly that leans back above, a sill below.
+		b.colour(0xFF59615F);
+		b.box(-5.6, 0.3, -1.1, -1.35, 3.1, -0.1).box(1.35, 0.3, -1.1, 5.6, 3.1, -0.1).box(-5.6, 2.75, -1.1, 5.6, 4.6, -0.25);
+		b.colour(0xFF4A5150).box(-5.2, 4.6, -1.8, 5.2, 5.6, -0.8).box(-7.2, 0.9, -1.6, -5.6, 4.0, -0.6).box(5.6, 0.9, -1.6, 7.2, 4.0, -0.6);
+		b.colour(0xFF6E7774).box(-1.62, 0.3, -0.12, -1.35, 2.9, 0.06).box(1.35, 0.3, -0.12, 1.62, 2.9, 0.06).box(-1.62, 2.75, -0.12, 1.62, 3.0, 0.06);
+		b.colour(0xFFA9583C).box(-5.6, 1.4, -0.099, -1.7, 1.62, -0.06).box(1.7, 1.4, -0.099, 5.6, 1.62, -0.06);
+
+		// (Two legs.)
+		for (double x : new double[] {-4.2, 4.2}) {
+			b.colour(0xFF3B4140).box(x - 0.16, 0.0, -0.9, x + 0.16, 0.5, -0.5).box(x - 0.4, 0.0, -1.1, x + 0.4, 0.08, -0.3);
+		}
+
+		// Inside: a warm room with two benches, as far as one can see into it.
+		if (down > 0.02F) {
+			b.fullBright();
+			b.colour(0xFFB98B52).box(-1.35, 0.35, -5.0, 1.35, 0.42, -0.1);
+			b.colour(0xFFD9A868).box(-1.38, 0.35, -5.0, -1.33, 2.75, -0.1).box(1.33, 0.35, -5.0, 1.38, 2.75, -0.1);
+			b.colour(0xFFFFE2AE).box(-1.35, 0.35, -5.05, 1.35, 2.75, -5.0).box(-1.35, 2.7, -5.0, 1.35, 2.75, -0.1);
+			b.colour(0xFF7A5030).box(-1.33, 0.42, -4.8, -0.85, 0.84, -0.5).box(0.85, 0.42, -4.8, 1.33, 0.84, -0.5);
+			b.worldLight();
+		}
+
+		// The ramp: hinged at the sill.
+		b.push().translate(0.0F, 0.36F, 0.0F).rotateX(-90.0F + down * 96.0F);
+		b.colour(0xFF7C8683).box(-1.3, -0.07, 0.0, 1.3, 0.0, 3.4);
+		b.colour(0xFF565E5C);
+
+		for (int i = 0; i < 7; i++) {
+			b.box(-1.1, 0.0, 0.28 + i * 0.46, 1.1, 0.035, 0.34 + i * 0.46);
+		}
+
+		b.colour(0xFFC79A3C).box(-1.3, 0.0, 0.0, -1.2, 0.02, 3.4).box(1.2, 0.0, 0.0, 1.3, 0.02, 3.4);
+		b.pop();
+		b.white();
+		b.pop();
+	}
+
+	private static void carried(MeshBuilder b, ActorView a) {
+		var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera();
+		Vec3 eye = camera.position().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+		double yaw = Math.toRadians(camera.yRot());
+		// (It sways a little, as whoever carries it does.)
+		double sway = Math.sin(a.time * 2.1) * 0.012;
+		Vec3 at = eye.add(-Math.sin(yaw) * 0.98, -1.32 + sway + Math.sin(Math.toRadians(-camera.xRot())) * 0.35, Math.cos(yaw) * 0.98);
+		b.push().rotateY(a.yaw).translate((float) (at.x - a.x), (float) (at.y - a.y), (float) (at.z - a.z)).rotateY(-camera.yRot());
+		String[] parts = a.variant.split(":");
+		var model = com.phiro.sabercraft.client.planet.PropModels.of(parts[0]);
+
+		if (model != null) {
+			model.draw(b, parts.length > 1 ? Integer.parseInt(parts[1]) : 0);
+		}
+
+		b.pop();
+	}
+
+	/** A point of the player's view (to the left, up, ahead), in the space of the actors. */
+	private static Vec3 fromEye(float left, float up, float ahead) {
+		var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera();
+		double yaw = Math.toRadians(camera.yRot());
+		double pitch = Math.toRadians(camera.xRot() * PITCH);
+		double y = up * Math.cos(pitch) - ahead * Math.sin(pitch);
+		double z = up * Math.sin(pitch) + ahead * Math.cos(pitch);
+		return camera.position().subtract(Vec3.atLowerCornerOf(ActorScene.origin())).add(Math.cos(yaw) * left - Math.sin(yaw) * z, y, Math.sin(yaw) * left + Math.cos(yaw) * z);
+	}
+
+	/** How far the arms go with the look up and down. */
+	private static final float PITCH = 0.7F;
+	/** Elbow and hand of the left arm (the right one mirrored) for each state. */
+	private static final float[][] REACH = {{0.52F, -0.86F, 0.18F, 0.43F, -0.5F, 0.74F}, {0.6F, -0.8F, 0.25F, 0.5F, -0.62F, 0.92F}, {0.42F, -0.72F, 0.2F, 0.05F, -0.42F, 0.86F}, {0.42F, -0.72F, 0.2F, 0.05F, -0.42F, 0.86F}, {0.5F, -0.7F, 0.3F, 0.32F, -0.36F, 1.02F}};
+	private static final float[] ARMS = new float[12];
+	private static float armsAt;
+
+	private static void arms(MeshBuilder b, ActorView a) {
+		if (!net.minecraft.client.Minecraft.getInstance().options.getCameraType().isFirstPerson() || com.phiro.sabercraft.client.voyage.FilmPlayer.running()) {
+			return;
+		}
+
+		int state = Mth.clamp(a.state(), 0, REACH.length - 1);
+		float ease = 1.0F - (float) Math.exp(-Mth.clamp(a.time - armsAt, 0.0F, 0.3F) * 9.0F);
+		armsAt = a.time;
+		var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera();
+		Vec3 eye = camera.position().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+		b.push().rotateY(a.yaw).translate((float) (eye.x - a.x), (float) (eye.y - a.y), (float) (eye.z - a.z)).rotateY(-camera.yRot()).rotateX(camera.xRot() * PITCH);
+		b.layer(MeshBuilder.Layer.SOLID).worldLight();
+
+		for (int side = 0; side < 2; side++) {
+			// (0: the left one.)
+			float way = side == 0 ? 1.0F : -1.0F;
+			float[] want = REACH[state].clone();
+
+			if (state >= 2 && state <= 3) {
+				// Hand over hand.
+				float pull = Mth.sin(a.progress() * Mth.PI) * 0.26F;
+				want[5] += side == 0 ? 0.12F - pull : pull - 0.1F;
+				want[4] -= side == 0 ? 0.05F : 0.0F;
+
+				if (state == 3 && side == 0) {
+					want = new float[] {0.62F, -0.95F, 0.12F, 0.56F, -0.98F, 0.5F};
+				}
+			}
+
+			for (int i = 0; i < 6; i++) {
+				int at = side * 6 + i;
+				ARMS[at] += (want[i] * (i % 3 == 0 ? way : 1.0F) - ARMS[at]) * ease;
+			}
+
+			int at = side * 6;
+			arm(b, new Vector3f(ARMS[at], ARMS[at + 1], ARMS[at + 2]), new Vector3f(ARMS[at + 3], ARMS[at + 4], ARMS[at + 5]), side == 0 && a.variant.equals("1") ? 0xFFD9A032 : 0xFF4A8C84);
+		}
+
+		b.white();
+		b.pop();
+	}
+
+	/** A forearm in its sleeve of sheet metal, a wrist, and a claw of three. */
+	private static void arm(MeshBuilder b, Vector3f elbow, Vector3f hand, int paint) {
+		Vector3f along = new Vector3f(hand).sub(elbow);
+		float length = along.length();
+		float yaw = (float) Math.toDegrees(Math.atan2(along.x, along.z));
+		float pitch = (float) Math.toDegrees(Math.asin(Mth.clamp(-along.y / length, -1.0F, 1.0F)));
+		b.push().translate(elbow.x, elbow.y, elbow.z).rotateY(yaw).rotateX(pitch);
+		b.fit(InteriorAtlas.WHITE);
+		b.colour(0xFF7E8286).box(-0.05, -0.05, 0.0, 0.05, 0.05, length - 0.02);
+		b.colour(paint).box(-0.095, -0.09, 0.05, 0.095, 0.085, length - 0.2);
+		b.colour(0xFFE9E1C9).box(-0.0965, -0.02, 0.1, 0.0965, 0.012, length - 0.26);
+		b.colour(0xFF2C3034).box(-0.1, -0.095, length - 0.21, 0.1, 0.09, length - 0.185).box(-0.018, 0.085, 0.08, 0.018, 0.105, length - 0.24);
+		b.colour(0xFF5D6266).box(-0.07, -0.06, length - 0.13, 0.07, 0.06, length - 0.05);
+		b.colour(0xFF44494D).box(-0.075, 0.0, length - 0.05, -0.03, 0.035, length + 0.1).box(0.03, 0.0, length - 0.05, 0.075, 0.035, length + 0.1).box(-0.028, -0.06, length - 0.05, 0.028, -0.025, length + 0.08);
+		b.colour(0xFF25282B).box(-0.07, -0.005, length + 0.085, -0.034, 0.0, length + 0.1).box(0.034, -0.005, length + 0.085, 0.07, 0.0, length + 0.1);
+		b.pop();
 	}
 
 	private static void thing(MeshBuilder b, ActorView a) {
@@ -136,6 +281,11 @@ final class SideModels {
 		if (name.equals("ride")) {
 			Vec3 bow = RideClient.bow(partial());
 			return bow == null ? null : bow.subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+		}
+
+		if (name.equals("hands")) {
+			// (In a droid's fists: see arms.)
+			return fromEye(-0.02F, -0.42F, 0.95F);
 		}
 
 		ActorView a = ActorScene.actor(name);

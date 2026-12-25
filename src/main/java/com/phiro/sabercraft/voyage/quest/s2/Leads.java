@@ -117,7 +117,7 @@ public final class Leads {
 			s.spot("s2.letter", LETTER.add(0.0, 0.05, 0.0)).text("s2.letter").radius(0.4F).reach(3.0F).then(x -> {
 				x.unspot("s2.letter");
 				x.note("s2.letter");
-				x.sound("voyage.cloth", LETTER, 0.5F, 1.5F);
+				x.sound("voyage.cloth_flap", LETTER, 0.5F, 1.5F);
 				x.after(100, () -> {
 					Side.think(x, "s2.light.letter");
 					x.set("s2.lamp");
@@ -134,7 +134,7 @@ public final class Leads {
 				s.spot("s2.book", BOOK.add(0.0, 0.05, 0.0)).text("s2.book").radius(0.4F).reach(3.0F).then(x -> {
 					x.unspot("s2.book");
 					x.note("s2.book");
-					x.sound("voyage.cloth", BOOK, 0.5F, 1.4F);
+					x.sound("voyage.cloth_flap", BOOK, 0.5F, 1.4F);
 					x.set("s2.length");
 					x.after(100, () -> all(x));
 				});
@@ -152,7 +152,7 @@ public final class Leads {
 		s.spot("s2." + what, at).text(what.equals("tin") ? "s2.wicks" : "s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
 			x.unspot("s2." + what);
 			x.set("s2.saw." + what);
-			x.sound("voyage.cloth", at, 0.4F, 1.3F);
+			x.sound("voyage.cloth_flap", at, 0.4F, 1.3F);
 			Side.think(x, thoughts);
 		});
 	}
@@ -213,7 +213,7 @@ public final class Leads {
 				Side.think(s, "s2.whale.comes");
 				s.walk(comes, Side.ground(s, 534.6, 53.4, 318.2, 150.0F), 1.5, () -> {
 					comes.act("pour");
-					s.sound("voyage.bubble", comes.pos(), 0.7F, 0.8F);
+					s.sound("voyage.water_drip", comes.pos(), 0.7F, 0.8F);
 					s.after(70, () -> s.set("tmp.s2.poured"));
 				});
 			}

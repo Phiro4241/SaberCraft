@@ -114,7 +114,7 @@ public final class Shore {
 	private static void cover(VoyageSession s) {
 		s.spot("s1.lamp", LAMP).text("s1.lamp").hold(24).radius(1.0F).reach(4.6F).then(x -> {
 			x.set("s1.lamp");
-			x.sound("voyage.cloth", LAMP, 1.0F, 0.8F);
+			x.sound("voyage.cloth_flap", LAMP, 1.0F, 0.8F);
 			x.sound("voyage.lamp_low", LAMP, 0.7F, 0.8F);
 		});
 	}
@@ -291,7 +291,7 @@ public final class Shore {
 
 		if (round == 66 || round == 118) {
 			s.effect("fogpuff", new Vec3(calf.x, Sea.FOG, calf.z), 2.6);
-			s.sound("voyage.bubble", calf.pos(), 0.8F, 1.2F);
+			s.sound("voyage.water_drip", calf.pos(), 0.8F, 1.2F);
 		}
 
 		if (round == 88) {

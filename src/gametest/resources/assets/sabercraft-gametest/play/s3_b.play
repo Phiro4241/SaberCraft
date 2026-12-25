@@ -1,0 +1,142 @@
+# What droids forget, two: the anchor and the gale, the stones and the count.
+lang en
+soft
+loose on
+enter - skills
+done m1 m2
+run start s3
+run set got.s3.eye; set got.core.1
+wait 10
+run go s3 anchor
+wait 20
+at 397.4 67 361.4 130 14
+wait 60
+shot s3b_core3
+at 395.0 67 360.8 175 32
+wait 10
+shot s3b_core3b
+use s3.core
+wait 40
+shot s3b_find3
+until spot:s3.look 12
+use s3.look
+until at:s3.storm 10
+wait 70
+shot s3b_storm1
+wait 90
+shot s3b_storm2
+until spot:s3.rope 12
+look 356.3 84.3 362.6
+wait 6
+shot s3b_coil
+use s3.rope
+look @s3.boat
+wait 20
+shot s3b_rope
+times 3 | use s3.pull ; wait 26
+shot s3b_pull
+until spot:s3.hold 1
+wait 10
+use s3.pull
+wait 10
+shot s3b_gust
+wait 60
+times 7 | use s3.pull ; wait 24
+until spot:s3.hold 20
+wait 10
+shot s3b_last
+use s3.let
+wait 24
+shot s3b_let
+until spot:s3.hold 12
+wait 16
+shot s3b_again
+use s3.hold
+wait 8
+shot s3b_breaks
+until spot:s3.pull 10
+shot s3b_onearm
+use s3.pull
+wait 60
+look @s3.young
+wait 4
+shot s3b_ashore
+wait 60
+look @s3.young
+shot s3b_young1
+wait 120
+look @s3.young
+shot s3b_young2
+wait 110
+look @s3.young
+shot s3b_young3
+wait 60
+shot s3b_young4
+until at:s3.clock 60
+wait 40
+shot s3b_back3
+at 399.0 62 175.4 90 20
+wait 60
+shot s3b_core4
+at 397.9 62 175.4 90 45
+wait 10
+shot s3b_core4b
+use s3.core
+until spot:s3.look 12
+use s3.look
+until at:s3.count 10
+wait 70
+shot s3b_count1
+wait 120
+shot s3b_count2
+# (West along the line, east again, and west once more.)
+at 346.4 84 363.2 130 8
+wait 2
+look 335 85 361.6
+hold w
+wait 60
+shot s3b_walk1
+wait 50
+shot s3b_walk1b
+wait 80
+release w
+wait 20
+shot s3b_29
+wait 130
+look 347 85 361.6
+hold w
+wait 90
+shot s3b_walk2
+wait 110
+release w
+wait 40
+shot s3b_29b
+wait 80
+shot s3b_hides
+look 335 85 361.6
+hold w
+wait 200
+release w
+wait 30
+shot s3b_28
+at 338.2 84 364.4 -60 20
+wait 20
+shot s3b_behind
+at 336.9 84 366.9 -90 14
+wait 10
+shot s3b_behind2
+until !tmp.nothing 1
+wait 40
+by s3.woman 2.2
+wait 6
+shot s3b_woman
+talk s3.woman
+wait 20
+shot s3b_report
+through 2
+wait 40
+shot s3b_corrected
+wait 90
+shot s3b_thanks
+until at:s3.ask 40
+where

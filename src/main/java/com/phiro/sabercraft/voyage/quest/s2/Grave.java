@@ -48,7 +48,7 @@ public final class Grave {
 		s.spot("s2." + what, at).text("s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
 			x.unspot("s2." + what);
 			x.set("s2.saw." + what);
-			x.sound(what.equals("lamp") ? "voyage.salt_crunch" : "voyage.cloth", at, 0.4F, 1.3F);
+			x.sound(what.equals("lamp") ? "voyage.salt_crunch" : "voyage.cloth_flap", at, 0.4F, 1.3F);
 			int read = Side.think(x, thoughts);
 			x.after(Math.max(1, read - 20), () -> whole(x));
 		});
@@ -100,7 +100,7 @@ public final class Grave {
 			e.sound(14, "voyage.hammer", kneels).sound(32, "voyage.hammer", kneels).sound(50, "voyage.hammer", kneels);
 			e.act(66, "she", "").say(72, "she", "s2.echo.1");
 			e.pose(128, "she", Actor.Pose.STAND).act(140, "she", "touch").say(144, "she", "s2.echo.2");
-			e.walk(300, "she", lamp, 1.0).act(330, "she", "pour").sound(338, "voyage.bubble", lamp).act(400, "she", "");
+			e.walk(300, "she", lamp, 1.0).act(330, "she", "pour").sound(338, "voyage.water_drip", lamp).act(400, "she", "");
 			e.walk(410, "she", foot, 1.0).leave(450, "she");
 
 			// And another year somebody comes at night.

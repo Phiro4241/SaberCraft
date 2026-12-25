@@ -42,7 +42,7 @@ public abstract class ItemInHandRendererMixin {
 	@Inject(method = "submitHandsWithItems", at = @At("HEAD"), cancellable = true)
 	private void sabercraft$noHandsInCockpit(float frameInterp, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, LocalPlayer player,
 			int lightCoords, CallbackInfo ci) {
-		if (ShipClient.hidesPilot(player) || com.phiro.sabercraft.client.voyage.vehicle.Seat.bare()) {
+		if (ShipClient.hidesPilot(player) || com.phiro.sabercraft.client.voyage.vehicle.Seat.bare() || com.phiro.sabercraft.client.voyage.quest.DroidEye.on()) {
 			ci.cancel();
 		}
 	}

@@ -28,6 +28,8 @@ final class Berth {
 		wreck(c);
 		basin(c);
 		dolphin(c);
+		// (Last: it takes away what all of them have laid there.)
+		c.overlay("oldquay.then", () -> then(c));
 	}
 
 	private static void on(Canvas c, String id, double x, double z, double yaw, int variant) {
@@ -35,6 +37,42 @@ final class Berth {
 	}
 
 	// --- The pier --------------------------------------------------------------------------------------
+
+	/** Twenty-two years ago: a berth like any other, swept, its lights on, crates along its sides. (The lamp at the edge: {@code oldquay.lamp.lit}.) */
+	private static void then(Canvas c) {
+		Changes.hide(c, 332, F, 357, 354, F + 3, 368, 0);
+		Changes.hide(c, 355, F, 361, 357, F + 3, 368, 0);
+		Changes.hide(c, 355, F, 357, 356, F + 1, 357, 0);
+		Changes.hide(c, 355, F, 360, 357, F + 1, 360, 0);
+		c.prop("pad_ring", 350.5, F, 362.5, 0, 2);
+		c.prop("pad_number", 345.0, F, 362.5, -90, 1);
+
+		for (int i = 0; i < 3; i++) {
+			Building.lamp(c, "landing_light", 347.5 + i * 3.0, F, 358.6, 0, i % 2);
+			Building.lamp(c, "landing_light", 347.5 + i * 3.0, F, 366.4, 0, i % 2);
+		}
+
+		Building.lamp(c, "lamp_street", 339.6, F, 357.6, 0, 1);
+		Building.lamp(c, "lamp_street", 348.5, F, 367.5, 180, 2);
+
+		for (double x : new double[] {342.0, 346.0, 350.0, 354.0}) {
+			c.prop("railing_4", x, F, 357.3, 0, 1);
+		}
+
+		for (double x : new double[] {341.0, 346.6, 351.6, 356.6}) {
+			c.prop("bollard", x, F, 367.6, 0, (int) x % 3);
+		}
+
+		c.prop("bollard_pair", 356.9, F, 365.0, 90, 0);
+		c.prop("crate_stack", 343.4, F, 366.9, 12, 1);
+		c.prop("crate_long", 340.6, F, 366.9, 4, 2);
+		c.prop("barrel", 338.6, F, 366.6, 0, 1);
+		c.prop("barrel", 337.8, F, 367.2, 40, 0);
+		c.prop("crate_wood", 336.4, F, 357.9, -8, 3);
+		c.prop("crate_wood", 334.9, F, 358.1, 14, 1);
+		c.prop("rope_coil", 353.6, F, 366.4, 0, 1);
+		c.prop("tide_bell_small", 338.0, F, 365.4, -90, 1);
+	}
 
 	private static void pier(Canvas c) {
 		// The lamp at the edge. Nobody has lit it since.

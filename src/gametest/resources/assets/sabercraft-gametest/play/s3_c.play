@@ -1,0 +1,116 @@
+# What droids forget, three: the crate, the ramp, what he is told; and the work that is left.
+lang de
+soft
+loose on
+enter - skills
+done m1 m2
+run start s3
+run set got.s3.eye; set got.core.1; set got.core.2; set got.core.3
+hour 15
+wait 10
+run go s3 ask
+wait 20
+at 312.3 80 220 165 8
+wait 60
+shot s3c_dock
+by seventeen 2.4
+wait 60
+look @seventeen
+shot s3c_seventeen
+talk seventeen
+through 1 1 1
+until at:s3.crate 10
+wait 40
+at 312.3 80 218 180 24
+wait 10
+shot s3c_crate
+use s3.lid
+wait 30
+shot s3c_open
+until spot:s3.look 20
+use s3.look
+until at:s3.ramp 10
+wait 80
+shot s3c_ramp1
+wait 90
+shot s3c_ramp2
+until spot:s3.small 10
+use s3.small
+wait 20
+shot s3c_carry
+hold w
+wait 60
+shot s3c_carry2
+wait 40
+release w
+at 350.0 84 362.4 -90 4
+wait 20
+shot s3c_door
+use s3.up
+wait 60
+shot s3c_belt
+wait 80
+shot s3c_belt2
+until spot:s3.ramp 15
+look 350.9 84.9 359.9
+wait 6
+shot s3c_lever
+use s3.ramp
+wait 20
+shot s3c_shut1
+until spot:s3.ramp 8
+use s3.ramp
+wait 40
+shot s3c_stops
+wait 80
+look @s3.boy
+shot s3c_los
+until spot:s3.ramp 20
+shot s3c_together
+times 3 | until spot:s3.ramp 8 ; use s3.ramp ; wait 6
+wait 20
+shot s3c_shut
+wait 110
+look 352 88 362
+shot s3c_leaves
+wait 60
+shot s3c_leaves2
+wait 120
+look @s3.boy
+shot s3c_home
+wait 60
+look 336 85.6 362
+hold w
+wait 130
+shot s3c_walk
+release w
+shots s3c_out 6
+until at:s3.tell 40
+wait 40
+shot s3c_after
+by seventeen 2.2
+wait 6
+talk seventeen
+through 1 1 1 1 1
+until s3.told 6
+wait 10
+shot s3c_told
+talking 10
+through 2 1
+until at:s3.beat 8
+wait 100
+shot s3c_beat
+until spot:s3.nothing 10
+shot s3c_beat2
+times 3 | until spot:s3.nothing 8 ; use s3.nothing ; wait 14 ; use s3.give ; wait 20
+shot s3c_beat3
+until spot:s3.nothing 8
+use s3.nothing
+wait 14
+shot s3c_give
+use s3.give
+shots s3c_last 6
+until done:s3 30
+wait 60
+shot s3c_done
+where

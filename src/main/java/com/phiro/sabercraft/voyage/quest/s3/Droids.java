@@ -1,0 +1,30 @@
+package com.phiro.sabercraft.voyage.quest.s3;
+
+import com.phiro.sabercraft.voyage.Hooks;
+import com.phiro.sabercraft.voyage.Quest;
+
+/** Phase 34: the whole of it: a core, a memory, a core, a memory; the last one lay before everybody's eyes. */
+public final class Droids {
+	private Droids() {
+	}
+
+	public static void stages(Quest quest) {
+		Droid.watch();
+		Hooks.on("s3.reported", Count::reported);
+		Hooks.on("s3.puts", Dock::puts);
+		Hooks.on("s3.load", Dock::load);
+		Dock.first(quest);
+		Cores.stage(quest, 1);
+		Shift.stage(quest);
+		Cores.stage(quest, 2);
+		Tag.stage(quest);
+		Cores.stage(quest, 3);
+		Storm.stage(quest);
+		Cores.stage(quest, 4);
+		Count.stage(quest);
+		Dock.crate(quest);
+		Ramp.stage(quest);
+		Dock.tell(quest);
+		Dock.beat(quest);
+	}
+}

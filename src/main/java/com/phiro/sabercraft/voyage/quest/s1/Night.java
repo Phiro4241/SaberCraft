@@ -104,7 +104,7 @@ final class Night {
 			Sea.looks(s, null, "touch");
 			s.after(16, () -> {
 				s.set("tmp.boat.dark");
-				s.sound("voyage.cloth", s.pos(), 0.9F, 0.8F);
+				s.sound("voyage.cloth_flap", s.pos(), 0.9F, 0.8F);
 				s.sound("voyage.lamp_out", s.pos(), 0.6F, 0.7F);
 				Sea.looks(s, null, "lookout");
 			});
@@ -309,7 +309,7 @@ final class Night {
 
 		if (haul.up >= 1.0) {
 			haul.done = true;
-			s.sound("voyage.bubble", haul.at, 1.0F, 0.7F);
+			s.sound("voyage.water_drip", haul.at, 1.0F, 0.7F);
 			s.effect("fogpuff", haul.at.add(0.0, 0.4, 0.0), 1.8);
 			s.dismiss("s1.line");
 			Sea.looks(s, null, "hold");
@@ -549,7 +549,7 @@ final class Night {
 				bell.beat = 2;
 				bell.since = 0;
 				s.music("none");
-				s.sound("voyage.bubble", at, 1.4F, 0.6F);
+				s.sound("voyage.water_drip", at, 1.4F, 0.6F);
 				s.sound("voyage.singer_call", at.add(0.0, -6.0, 0.0), 0.9F, 1.7F);
 				s.bark("bo", "s1.bell.4");
 				Sea.looks(s, at, "hawser");

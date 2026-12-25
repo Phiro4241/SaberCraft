@@ -71,6 +71,7 @@ import com.phiro.sabercraft.voyage.Where;
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along|hold ...   see there
+ * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
@@ -122,7 +123,16 @@ public final class VoyagePlay {
 				continue;
 			}
 
-			for (String part : text.startsWith("run ") ? new String[] {text} : text.split(";")) {
+			String[] parts = text.startsWith("run ") ? new String[] {text} : text.split(";");
+
+			if (text.startsWith("times ")) {
+				// (times 10 | until spot:s3.take 8 ; use s3.take: the same so many times.)
+				int bar = text.indexOf('|');
+				String all = (text.substring(bar + 1) + ";").repeat((int) number(text.substring(0, bar).split("\\s+"), 1, 1.0));
+				parts = all.split(";");
+			}
+
+			for (String part : parts) {
 				String command = part.strip();
 
 				if (command.isEmpty()) {
@@ -1198,6 +1208,10 @@ public final class VoyagePlay {
 	}
 
 	private boolean test(String cond) {
+		if (cond.startsWith("spot:")) {
+			return this.compute(s -> s.spot(cond.substring(5)) != null);
+		}
+
 		return this.compute(s -> Cond.of(cond).test(s));
 	}
 

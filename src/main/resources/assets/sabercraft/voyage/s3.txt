@@ -1,0 +1,335 @@
+# Side quest 3: five cores and a hole. (Phase 34)
+
+$quest.s3 = Was Droiden vergessen | What Droids Forget
+$quest.s3.about = Siebzehn fehlen fünf Speicherkerne. Jemand hat sie ihm sauber entfernt und über die halbe Küste verstreut. Er möchte wissen, wie viele es sind. Nicht, was darauf ist. Das hat er zweimal gesagt. | Seventeen is missing five memory cores. Somebody took them out very tidily and scattered them over half the coast. He would like to know how many there are. Not what is on them. He said that twice.
+
+$goal.s3.eye = Siebzehn will dir noch etwas mitgeben. | Seventeen has something for you to take along.
+$goal.s3.pumps = Kern eins: Unter der Stadt klopft etwas im Takt. Es ist keine Pumpe. | Core one: Something is knocking in time under the town. It isn't a pump.
+$goal.s3.swing = Kern zwei: Eine Schaukel, weit weg von jedem Haus. | Core two: A swing, a long way from any house.
+$goal.s3.anchor = Kern drei: Ein Anker, so groß wie ein Haus. Das Schiff dazu fehlt. | Core three: An anchor the size of a house. The ship is missing.
+$goal.s3.clock = Kern vier: Steine im Kreis. Sie messen ein Meer, das nicht mehr kommt. | Core four: Stones in a ring. They measure a sea that has stopped coming.
+$goal.s3.ask = Vier hast du. Vom fünften war kein Bild dabei. Frag Siebzehn. | You have four. There was no picture of the fifth. Ask Seventeen.
+$goal.s3.crate = Die Kiste, die er jeden Tag umstellt. | The crate he moves every day.
+$goal.s3.tell = Er hat gefragt, wie viele es sind. Nicht, was darauf ist. | He asked how many there are. Not what is on them.
+$goal.s3.beat = Ein bisschen Arbeit ist noch übrig. | There's a little work left over.
+
+$use.s3.core = Den Kern nehmen | Take the core
+$use.s3.look = Das Auge daranhalten | Hold the eye to it
+$use.s3.lid = Den Deckel anheben | Lift the lid
+$use.s3.take = Annehmen | Accept
+$use.s3.put = Abstellen | Put down
+$use.s3.catch = Festhalten | Hold on
+$use.s3.lift = Kiste anheben | Lift the crate
+$use.s3.am = Ich bin. | I am.
+$use.s3.rope = Tau aufnehmen | Pick up the rope
+$use.s3.pull = Ziehen | Pull
+$use.s3.up = Hineintragen | Carry inside
+$use.s3.ramp = Rampe schließen | Close the ramp
+$use.s3.nothing = Nichts annehmen | Accept nothing
+$use.s3.give = Weitergeben | Pass it on
+$use.s3.hold = Festhalten | Hold on
+$use.s3.let = Loslassen | Let go
+$use.s3.small = Auf den Arm nehmen | Pick the child up
+
+$hint.s3.gust = Ziehen, solange der Wind Luft holt. In der Böe nur stehen. | Pull while the wind draws breath. In a gust, just stand.
+$hint.s3.count = An der Reihe entlanggehen. Wen man passiert, der ist gezählt. | Walk along the line. Whoever you pass has been counted.
+$hint.s3.home = Nach Hause gehen. Den Kai entlang, vom Wasser weg. | Go home. Along the quay, away from the edge.
+
+$item.s3.eye = Siebzehns Ersatzauge | Seventeen's spare eye
+$core.1.title = Speicherkern 1 | Memory core 1
+$core.2.title = Speicherkern 2 | Memory core 2
+$core.3.title = Speicherkern 3 | Memory core 3
+$core.4.title = Speicherkern 4 | Memory core 4
+$core.5.title = Speicherkern 5 | Memory core 5
+$item.core.1 = Speicherkern 1: Kisten | Memory core 1: crates
+$item.core.2 = Speicherkern 2: Kinder | Memory core 2: children
+$item.core.3 = Speicherkern 3: Wind | Memory core 3: wind
+$item.core.4 = Speicherkern 4: achtundzwanzig | Memory core 4: twenty-eight
+$item.core.5 = Speicherkern 5 | Memory core 5
+
+# --- He gives an eye ----------------------------------------------------------------------------------------------------------------------
+
+== s3.eye
+seventeen: Warten Sie. | Wait.
+~: Er greift sich ins Gesicht, dreht zweimal, und hält dir ein Auge hin. Er hat noch eines. | He reaches into his face, turns twice, and holds out an eye to you. He has one left.
+seventeen: Halten Sie einen Kern daran. Dann sehen Sie, was ich gesehen habe. | Hold a core to it. Then you will see what I saw.
+* Willst du es nicht selbst sehen? | Don't you want to see it yourself?
+* Brauchst du das nicht? | Don't you need that? -> need
+seventeen: Ich habe gefragt, wie viele es sind. Nicht, was darauf ist. | I asked how many there are. Not what is on them.
+-> one
+@need
+seventeen: Links sehe ich ohnehin nur Kisten. | On the left I only ever see crates.
+@one
+seventeen: Kern eins klopft. Ich höre ihn nachts durch den Boden. Mehr weiß ich nicht. Das ist ja der Fehler. <<item s3.eye>> | Core one is knocking. I hear it at night, through the floor. That is all I know. That is the fault, you see.
+
+== s3.where.pumps
+seventeen: Er klopft. Unter mir, und dann ein Stück unter dem Markt. Es führen zwei Treppen hinunter. Beide riechen. Ich habe es gemessen. | It is knocking. Below me, and then some way below the market. There are two stairways down. Both smell. I have measured it.
+
+== s3.where.swing
+seventeen: Eine Schaukel. Nordöstlich vom Leuchtturm hängt eine an einem Felsen. Ich weiß nicht, warum ich das weiß. | A swing. There is one hanging from a rock, north-east of the lighthouse. I do not know why I know that.
+* Hast du sie aufgehängt? | Did you put it up?
+seventeen: Traglast: zwei Kinder. Der Knoten ist von mir. Ich habe ihn nie gesehen. | Load capacity: two children. The knot is mine. I have never seen it.
+
+== s3.where.anchor
+seventeen: Vom alten Kai aus geradeaus nach Osten. Man kann ihn nicht übersehen. Ich habe ihn übersehen. | From the old quay, straight on to the east. It cannot be missed. I missed it.
+
+== s3.where.clock
+seventeen: Östlich vom Dock, unten im trockenen Grund. Zwölf Steine. Bei Flut war es immer elf. | East of the dock, down on the dry bed. Twelve stones. At high tide it was always eleven.
+
+# --- Where they lay -----------------------------------------------------------------------------------------------------------------------
+
+$s3.find.1 = Zwischen zwei Rohren. Er klopft gegen das linke. Immer vier. | Between two pipes. It's knocking against the left one. Always four.
+$s3.find.2 = Unter dem Brett festgebunden. Doppelt, damit er beim Schaukeln nicht herausfällt. | Tied on under the seat. Twice over, so it wouldn't fall out when somebody swings.
+$s3.find.3 = Im Schatten vom Anker, in ein Halstuch gewickelt. Das Halstuch war mal grün. | In the shadow of the anchor, wrapped in a neckerchief. The neckerchief used to be green.
+$s3.find.4 = Beim achten Stein. Wer ihn hier abgelegt hat, hat vorher nachgezählt. | By the eighth stone. Whoever put it here counted first.
+$s3.find.5 = Kern fünf liegt obenauf. Sonst ist nichts drin. | Core five is lying on top. There's nothing else in it.
+$s3.find.5b = Diese Kiste trägt er jeden Tag. Sie wiegt fast nichts. | He carries this crate every day. It weighs next to nothing.
+
+# --- What a droid sees --------------------------------------------------------------------------------------------------------------------
+
+$s3.unit = Einheit 17 - Kern %s | Unit 17 - Core %s
+$s3.tag.droid = Einheit %s | Unit %s
+$s3.tag.crate = Kiste, %s kg | Crate, %s kg
+$s3.tag.child = Kind, %s kg | Child, %s kg
+$s3.tag.boy = Junge, %s kg | Boy, %s kg
+$s3.tag.boat = Boot, %s m | Boat, %s m
+$s3.tag.young = Junger Mann, %s kg | Young man, %s kg
+$s3.tag.counted = %s | %s
+$s3.tag.woman = Verantwortlich | In charge
+$s3.tag.light = Lampe, brennt | Lamp, lit
+$s3.tag.core = Speicherkern %s | Memory core %s
+
+# Core one.
+$s3.line.101 = Liegeplatz. Schicht: spät. | Berth. Shift: late.
+$s3.line.102 = Auftrag: annehmen, abstellen, annehmen. | Order: accept, put down, accept.
+$s3.line.103 = Takt: vier. | Beat: four.
+$s3.line.104 = Kisten: %s. | Crates: %s.
+$s3.line.105 = Bruch: %s. Alle sehen her. | Breakages: %s. Everybody is looking.
+$s3.line.106 = Zu früh. Das war Luft. | Too early. That was air.
+$s3.line.107 = Einheit Eins: "Schneller." | Unit One: "Faster."
+$s3.line.108 = Letzte Kiste. | Last crate.
+$s3.line.109 = Schicht: beendet. Niemand geht. | Shift: over. Nobody leaves.
+$s3.line.110 = Einheit Sechzehn reicht etwas herüber. Gewicht: null. | Unit Sixteen is passing something along. Weight: zero.
+$s3.line.111 = Nichts: angenommen. Nichts: abgestellt. | Nothing: accepted. Nothing: put down.
+$s3.line.112 = Dauer: bis zum Morgen. | Duration: until morning.
+$s3.line.113 = Bezeichnung für das hier: kein Eintrag. | Name for this: no entry.
+$s3.line.114 = Fünfzehn Einheiten warten. Auf mich. | Fifteen units are waiting. For me.
+$s3.shift = Feierabend! Ihr auch! | That's it for today! You too!
+
+# Core two.
+$s3.line.201 = Auftrag: Liegeplatz fegen. | Order: sweep the berth.
+$s3.line.202 = Berührung am Knie. Schaden: keiner. | Contact at knee. Damage: none.
+$s3.line.203 = Sie laufen weg. Grund: unbekannt. | They are running away. Reason: unknown.
+$s3.line.204 = Meine Höchstgeschwindigkeit: vier. Ihre: elf. | My top speed: four. Theirs: eleven.
+$s3.line.205 = Verfolgung: aussichtslos. Stillstehen: zulässig. | Pursuit: hopeless. Standing still: permitted.
+$s3.line.206 = Sie kommen näher. Grund: unbekannt. | They are coming closer. Reason: unknown.
+$s3.line.207 = Ich habe eins. Was macht man damit? | I have one. What does one do with it?
+$s3.line.208 = Freigelassen. Es lacht. Protokoll folgt. | Released. It is laughing. Report to follow.
+$s3.line.209 = Gefangen: %s. | Caught: %s.
+$s3.line.210 = Kiste: vierzig Kilo. Junge: einunddreißig. | Crate: forty kilos. Boy: thirty-one.
+$s3.line.211 = Gewicht des Lachens: null. Ladung: vollständig. | Weight of the laughing: zero. Load: complete.
+$s3.line.212 = Daneben. | Missed.
+$s3.line.213 = Berührung am Kopf. Absender: oben. | Contact at head. Sender: above.
+$s3.tag2.1 = Du bist! | You're it!
+$s3.tag2.2 = Du musst uns fangen! | You have to catch us!
+$s3.tag2.3 = Er ist zu langsam! | He's too slow!
+$s3.tag2.4 = Ist er kaputt? | Is he broken?
+$s3.tag2.5 = Ich glaub, er schläft. | I think he's asleep.
+$s3.tag2.6 = Hallo? Jemand drin? | Hello? Anybody in?
+$s3.tag2.7 = Loslassen, Blechkopf! | Let go, tin head!
+$s3.tag2.8 = Er hat geschummelt! Er hat gar nicht geschlafen! | He cheated! He wasn't asleep at all!
+$s3.tag2.9 = Noch mal! | Again!
+$s3.tag2.10 = Hier oben gilt nicht! | It doesn't count up here!
+$s3.tag2.11 = He! He, he, he! | Hey! Hey, hey, hey!
+$s3.tag2.12 = Ich auch! Ich auch! | Me too! Me too!
+$s3.tag2.13 = Und jetzt bist du! | And now you're it!
+$s3.tag2.14 = Ich bin. | I am.
+
+# Core three.
+$s3.line.301 = Nacht. Sturm aus Nordost. Alle anderen: drinnen. | Night. Gale from the north-east. Everybody else: indoors.
+$s3.line.302 = Auftrag: keiner. | Order: none.
+$s3.line.303 = Ein Tau. Am anderen Ende: ein Boot. Im Boot: einer. | A rope. At the other end: a boat. In the boat: one.
+$s3.line.304 = Boot: noch %s Meter. | Boat: %s metres to go.
+$s3.line.305 = Böe. Nicht ziehen. Stehen. | Gust. Do not pull. Stand.
+$s3.line.306 = Linker Arm: 210 Kilo. Zulässig: 200. | Left arm: 210 kilos. Permitted: 200.
+$s3.line.307 = Linker Arm: 340 Kilo. Empfehlung: loslassen. | Left arm: 340 kilos. Recommendation: let go.
+$s3.line.308 = Berichtigung. Ich habe nicht losgelassen. | Correction. I did not let go.
+$s3.line.309 = Linker Arm: aus. | Left arm: off.
+$s3.line.310 = Rechter Arm: genügt. | Right arm: sufficient.
+$s3.line.311 = Eintrag gesperrt. Bis er es selbst erzählt. | Entry locked. Until he tells it himself.
+$s3.line.312 = Der Eintrag ist noch gesperrt. | The entry is still locked.
+$s3.line.313 = Das Tau läuft mit der Böe hinaus. | The rope runs out with the gust.
+$s3.storm.1 = Hier! Hierher! Fang! | Here! Over here! Catch!
+$s3.storm.2 = Zieh doch! | Pull, will you!
+$s3.storm.3 = Nicht loslassen! | Don't let go!
+$s3.storm.4 = Mann. Mann! Hast du das gesehen? | Man. Oh man! Did you see that?
+$s3.storm.5 = Ja. | Yes.
+$s3.storm.6 = Dein Arm! | Your arm!
+$s3.storm.7 = Ich habe zwei. | I have two.
+$s3.storm.8 = Halt still. Das ist mein gutes. | Hold still. This is my good one.
+$s3.storm.9 = Sag meinem Vater nicht, dass ich draußen war. | Don't tell my father I was out there.
+$s3.storm.10 = Bestätigt. | Confirmed.
+
+# Core four.
+$s3.line.401 = Nacht. Nebel. Auftrag: Passagiere zählen. | Night. Fog. Order: count the passengers.
+$s3.line.402 = Plätze: achtundzwanzig. | Seats: twenty-eight.
+$s3.line.403 = Passagiere: neunundzwanzig. Plätze: achtundzwanzig. Abweichung: eins. | Passengers: twenty-nine. Seats: twenty-eight. Discrepancy: one.
+$s3.line.404 = Neunundzwanzig. | Twenty-nine.
+$s3.line.405 = Achtundzwanzig. | Twenty-eight.
+$s3.line.406 = Hinter der Kiste steht einer. Er hat den Finger vor dem Mund. | There is one standing behind the crate. He has a finger to his lips.
+$s3.line.407 = Gemeldet: achtundzwanzig. Abweichung: keine. | Reported: twenty-eight. Discrepancy: none.
+$s3.line.408 = Berichtigung. Gemeldet: achtundzwanzig. | Correction. Reported: twenty-eight.
+$s3.line.409 = Ich habe mich noch nie verzählt. | I have never miscounted.
+$s3.line.410 = Auch diesmal nicht. | Nor did I this time.
+$s3.count.1 = Zähl du, Siebzehn. Ich trau meinen Fingern nicht mehr. | You count, Seventeen. I don't trust my fingers any more.
+$s3.count.2 = Noch mal. | Again.
+$s3.count.3 = Noch mal. Bitte. | Again. Please.
+$s3.count.4 = Danke, Siebzehn. | Thank you, Seventeen.
+$s3.kids.1 = Nicht drängeln. | No pushing.
+$s3.kids.2 = Ich muss mal. | I need to go.
+$s3.kids.3 = Fliegt der auch mit? | Is he coming too?
+$s3.kids.4 = Pst. | Shh.
+$s3.kids.5 = Ich hab nur einen Schuh. | I've only got one shoe.
+
+== s3.report
+s3.woman: Und? | Well?
+* Achtundzwanzig. | Twenty-eight. <<do s3.reported>>
+* Neunundzwanzig. | Twenty-nine. <<set tmp.s3.true; do s3.reported>>
+
+# Core five.
+$s3.line.501 = Kern beschädigt. Lesefehler. | Core damaged. Read error.
+$s3.line.502 = Trotzdem. | All the same.
+$s3.line.503 = Kind: neunzehn Kilo. Haltepunkt: mein Hals. | Child: nineteen kilos. Holding on to: my neck.
+$s3.line.504 = Platz achtundzwanzig. Gurt: zu lang. | Seat twenty-eight. Belt: too long.
+$s3.line.505 = Finger: zehn. Einzeln geöffnet. | Fingers: ten. Opened one by one.
+$s3.line.506 = Rampe: %s Prozent. | Ramp: %s per cent.
+$s3.line.507 = Zwei Hände am Hebel. Davon meine: eine. | Two hands on the lever. Of these mine: one.
+$s3.line.508 = Rampe: geschlossen. | Ramp: closed.
+$s3.line.509 = Anweisung von: Kind. Gültig: nein. Befolgt: ja. | Instruction from: child. Valid: no. Obeyed: yes.
+$s3.line.514 = Linker Arm: verweigert. Grund: kein Eintrag. | Left arm: refuses. Reason: no entry.
+$s3.line.510 = Licht hinter mir: eins. | Lights behind me: one.
+$s3.line.511 = Entnahme: Kern eins. Kern zwei. Kern drei. Kern vier. Kern fünf. | Removal: core one. Core two. Core three. Core four. Core five.
+$s3.line.512 = Werkzeug: Schraubenzieher. Ausgeführt von: | Tool: screwdriver. Carried out by:
+$s3.line.513 = Siebzehn. | Seventeen.
+$s3.ramp.1 = Es lässt nicht los. Nimm du es. Dich mag es. | Won't let go of me. You take the little one. You're the favourite.
+$s3.ramp.2 = Ich komme wieder! Bevor die Lampe ausgeht! | I'm coming back! Before the lamp goes out!
+$s3.ramp.3 = Los. | Go.
+$s3.ramp.4 = Los, Siebzehn. | Go on, Seventeen.
+$s3.ramp.5 = Dann zusammen. | Together, then.
+$s3.ramp.6 = Geh nach Hause. Du quietschst. Die hören dich. | Go home. You squeak. They'll hear you.
+
+# --- Four, and one ------------------------------------------------------------------------------------------------------------------------
+
+== s3.ask
+seventeen: Vier. | Four.
+~: Er sieht die vier Kerne in deiner Hand nicht an. Er zählt sie am Klang. | He doesn't look at the four cores in your hand. He counts them by their sound.
+* Wo ist der fünfte? | Where's the fifth?
+* Willst du wissen, was darauf ist? | Do you want to know what's on them? -> want
+seventeen: Das müsste ich vergessen haben. | I would have to have forgotten that.
+-> crate
+@want
+seventeen: Ich habe gefragt, wie viele es sind. | I asked how many there are.
+* Den fünften habe ich noch nicht gefunden. | I haven't found the fifth one yet.
+@crate
+~: Er stellt die Kiste ab, die er gerade trägt. Er rückt sie gerade. Dann geht er zwei Schritte von ihr weg. | He puts down the crate he is carrying. He straightens it. Then he takes two steps away from it.
+* Was ist in der Kiste, Siebzehn? | What's in the crate, Seventeen?
+seventeen: Das steht auf keiner Liste. Ich trage sie jeden Tag von hier nach dort. Sie ist fast leer. Ich habe nie nachgesehen. | It is not on any list. I carry it from here to there every day. It is almost empty. I have never looked.
+* Warum nicht? | Why not?
+seventeen: Das steht auch auf keiner Liste. <<next>> | That is not on any list either.
+
+== s3.tell
+seventeen: Sie haben gezählt. | You have counted.
+* Fünf. | Five.
+seventeen: Fünf. Das stimmt mit dem Loch überein. | Five. That agrees with the hole.
+~: Er könnte jetzt gehen. Er hebt sogar einen Fuß. | He could go now. He even lifts a foot.
+seventeen: Auf Nummer fünf ist etwas. Das schließe ich aus dem Loch. Es ist das ordentlichste. | There is something on number five. I infer that from the hole. It is the tidiest.
+seventeen: Muss ich es wissen? | Do I have to know it?
+* Du hast die Rampe zugemacht. | You closed the ramp. -> told
+* Heute nicht. | Not today. -> kept
+* Da ist nichts drauf. Er ist leer. | There's nothing on it. It's empty. -> lied
+
+@told
+seventeen: Welche Rampe. | What ramp.
+~: Es ist keine Frage. Sein linker Arm hebt sich, ein Stück, als läge etwas darin. | It isn't a question. His left arm rises a little, as if something were lying in it.
+* Achtundzwanzig waren an Bord. Einer nicht. Er hat gesagt: Los. | Twenty-eight were on board. One wasn't. He said: Go.
+seventeen: Und ich bin gegangen. | And I left.
+* Er hat dich nach Hause geschickt. | He sent you home.
+* Ihr wart zu zweit am Hebel. | There were two of you on that lever. -> two
+seventeen: Von einem Kind nehme ich keine Anweisungen an. Das steht im Handbuch. | I do not take instructions from a child. It is in the manual.
+-> weighs
+@two
+seventeen: Das steht so nicht im Handbuch. | That is not how the manual puts it.
+@weighs
+~: Lange sagt er nichts. Unter der Stadt klopft etwas, aber nicht mehr im Takt. | For a long time he says nothing. Something knocks under the town, but no longer in time.
+seventeen: Neunzehn Kilogramm. Ich trage es seit zweiundzwanzig Jahren. Ich hielt es für einen Fehler. | Nineteen kilograms. I have been carrying it for twenty-two years. I thought it was a fault.
+seventeen: Darf man das abstellen? | May one put it down?
+* Ja. | Yes. -> down
+* Nein. Aber zu zweit ist es leichter. | No. But it's lighter with two. -> half
+* [done:m6] Das Kind war ich, Siebzehn. | That child was me, Seventeen. -> me
+@down
+~: Er geht in die Knie, sehr langsam, und setzt etwas auf den Boden, das nicht da ist. Dann rückt er es gerade. <<set s3.told>> | He goes down on his knees, very slowly, and puts something on the floor that isn't there. Then he straightens it.
+-> END
+@half
+seventeen: Neun Komma fünf. <<set s3.told>> | Nine point five.
+~: Er denkt darüber nach. Dann nickt er. Das ist ein Gewicht, mit dem man arbeiten kann. | He thinks it over. Then he nods. That is a weight one can work with.
+-> END
+@me
+seventeen: Das weiß ich. <<set s3.told>> | I know.
+~: Er beugt sich vor, bis die beiden blanken Stellen an seinem Hals auf deiner Höhe sind. | He leans forward until the two bare patches on his neck are level with you.
+seventeen: Sie haben zugenommen. | You have put on weight.
+-> END
+
+@kept
+seventeen: Wann? | When?
+* Wenn du noch einmal fragst. | When you ask again.
+* Wenn wir beide sitzen. | When we're both sitting down. -> sit
+seventeen: Dann frage ich noch einmal. Ich trage es ein. <<set s3.kept>> | Then I shall ask again. I am making a note of it.
+~: Er trägt es ein. Man sieht ihm an, dass er kein Datum findet. | He makes a note of it. You can tell that he can't find a date.
+-> END
+@sit
+seventeen: Ich kann nicht sitzen. <<set s3.kept>> | I am unable to sit.
+~: Er sieht sich nach etwas um, worauf man es lernen könnte. | He looks round for something one could learn it on.
+-> END
+
+@lied
+~: Er sieht dich lange an, mit dem Auge, das er noch hat. | He looks at you for a long time, with the eye he has left.
+seventeen: Leer. | Empty.
+* Leer. | Empty.
+seventeen: Danke. Das war sehr freundlich gelogen. <<set s3.lied>> | Thank you. That was a very kind lie.
+~: Er hält die Hände auf, als hättest du ihm etwas gegeben, und stellt es vorsichtig neben die Kiste. | He holds out his hands as if you had given him something, and puts it down carefully next to the crate.
+seventeen: Gewicht: null. Zerbrechlich. | Weight: zero. Fragile.
+
+== s3.four
+seventeen: Die anderen vier. Sind sie schwer? | The other four. Are they heavy?
+* Nein. | No.
+* Einer ist laut. Und einer lacht. | One is loud. And one is laughing. -> loud
+seventeen: Dann setzen Sie sie bitte ein. Von links nach rechts. | Then please put them in. From left to right.
+-> in
+@loud
+seventeen: Das Loch hat Schrauben für beides. Von links nach rechts, bitte. | The hole has screws for both. From left to right, please.
+@in
+~: Es klickt viermal. Er steht ganz still. Dann fängt sein Fuß an zu klopfen. <<do s3.puts; next>> | It clicks four times. He stands quite still. Then his foot begins to tap.
+
+$s3.beat.1 = Takt: vier. | Beat: four.
+$s3.beat.2 = Sie stehen auf dem Platz von Sechzehn. | You are standing in Sixteen's place.
+$s3.beat.3 = Gewicht: null. | Weight: zero.
+$s3.beat.4 = Abgestellt. | Put down.
+$s3.beat.5 = Noch eine. | One more.
+$s3.beat.6 = Dauer: bis zum Morgen. | Duration: until morning.
+
+$who.s3.woman = Die Frau mit der Liste | The woman with the list
+$who.s3.boy = Der Junge | The boy
+$who.s3.young = Der im Boot | The one in the boat
+$who.s3.kid = Ein Kind | A child
+$who.s3.small = Das Kleine | The little one
+$who.s3.foreman = Der Vorarbeiter | The foreman
+
+# What a core shows last: where the next one is.
+$s3.next.2 = Nächster Eintrag: Schaukel. Gebaut: für zwei. | Next entry: a swing. Built: for two.
+$s3.next.3 = Nächster Eintrag: ein Anker. Darunter wohnt es sich trocken. | Next entry: an anchor. Living under it is dry.
+$s3.next.4 = Nächster Eintrag: Steine. Zählbar bis zwölf. | Next entry: stones. Countable up to twelve.
+$s3.next.5 = Nächster Eintrag: herausgeschraubt. Ordentlich. | Next entry: unscrewed. Tidily.
+
+== s3.load
+seventeen: Ihre Ladung. Täglich eine. | Your load. One a day.
+~: Er stellt dir etwas hin und rückt es gerade. <<do s3.load>> | He puts something down for you and straightens it.
