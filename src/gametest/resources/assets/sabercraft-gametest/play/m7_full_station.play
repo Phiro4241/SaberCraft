@@ -1,7 +1,8 @@
-# The same in English, without Hale and without arguments, at odds with Mira; Tilde stays on her bench.
+# The same in English and on hard, without Hale and without arguments, at odds with Mira; Tilde stays on her bench.
 quick window
 enter m7.wake 
 lang en
+hard
 wait 90; tp falcon:hold 0 0 0; wait 20
 talk mira; talking 20; through 1 1
 until at:m7.order 20
@@ -38,6 +39,7 @@ fly auto off; quick window
 wait 10; skip
 until at:m7.sortie 90
 quick on; fly auto on
+wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900
 fly auto off; quick window
 wait 10; skip

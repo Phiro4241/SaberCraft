@@ -38,6 +38,7 @@ fly auto off; quick window
 wait 10; skip
 until at:m7.sortie 90
 quick on; fly auto on
+wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900
 fly auto off; quick window
 wait 10; skip

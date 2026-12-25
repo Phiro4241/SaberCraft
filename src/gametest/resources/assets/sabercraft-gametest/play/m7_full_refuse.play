@@ -1,7 +1,8 @@
-# The same with nothing asked for; put back and left and come back to in five places.
+# The same on easy, with nothing asked for; put back and left and come back to in five places.
 quick window
 enter m7.wake c2.prisoners=3
 lang de
+easy
 wait 90; tp falcon:hold 0 0 0; wait 20
 talk mira; talking 20; through 1 1
 until at:m7.order 20
@@ -52,6 +53,7 @@ expect at:m7.sortie
 wait 40; fly auto on
 wait 200; die; wait 100
 fly auto on
+wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900
 fly auto off; quick window
 wait 10; skip
