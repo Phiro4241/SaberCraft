@@ -30,7 +30,7 @@ public final class ImperialTiles {
 	public static final int ARMS = 588;
 	/** a lighthouse lens: ribs of thick glass, greenish, with bright edges (translucent) */
 	public static final int FRESNEL = 589;
-	/** soot blown over a floor or a wall, fading outwards (alpha) */
+	/** soot blown over a floor or a wall, thinning out in grains and rays (alpha) */
 	public static final int SCORCH = 590;
 	/** a soldier's blanket, grey (tint it), two stripes, folded edge */
 	public static final int BLANKET = 591;

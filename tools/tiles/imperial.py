@@ -243,14 +243,15 @@ def _():
     return img
 
 
-@tile("scorch", "soot blown over a floor or a wall, fading outwards (alpha)")
+@tile("scorch", "soot blown over a floor or a wall, thinning out in grains and rays (alpha)")
 def _():
     d = np.hypot(XX - 31.5, YY - 31.5) / 32
-    ray = soft(8150, 7)
-    a = np.clip(1.25 - d * 1.35 - (ray - 0.4) * 0.8, 0, 1)
+    turn = np.arctan2(YY - 31.5, XX - 31.5)
+    ray = 0.12 * np.sin(turn * 7 + 1.3) + 0.08 * np.sin(turn * 13 + 0.4)
+    dense = np.clip(1.18 - d * 1.5 + ray - (soft(8150, 7) - 0.4) * 0.7, 0, 1)
     img = np.zeros((N, N, 4))
-    img[..., :3] = 0.07 + 0.05 * px(8151)[..., None]
-    img[..., 3] = np.where(d < 1.0, np.round(a * 8) / 8, 0)
+    img[..., :3] = (0.12 + 0.13 * (1 - dense) + 0.05 * px(8151))[..., None] * np.array((1.0, 0.95, 0.9))
+    img[..., 3] = (dense > px(8152) * 0.9 + 0.08) & (d < 1.0)
     return img
 
 

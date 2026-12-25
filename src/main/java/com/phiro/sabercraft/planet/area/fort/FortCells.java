@@ -147,8 +147,8 @@ final class FortCells {
 		c.clear(436, Y + 2, 112, 447, Y + 2, 112);
 		c.set(437, Y + 1, 112, OsmaraBlocks.QUAY.full());
 		Works.light(c, 437, Y + 2, 112, 9);
-		Works.light(c, 434, Y + 2, 112, 11);
-		Works.light(c, 431, Y + 2, 113, 9);
+		Works.light(c, 434, Y + 2, 113, 13);
+		Works.light(c, 430, Y + 2, 112, 12);
 	}
 
 	/** Where they ask questions: under the gate. */

@@ -100,7 +100,7 @@ final class FortChange {
 		for (int y = 105; y <= 122; y++) {
 			for (int x = 376; x <= 377; x++) {
 				if (OsmaraBlocks.anchor(c.get(x, y, 91))) {
-					c.air(x, y, 91);
+					Lamps.remove(c, x, y, 91, 0);
 				}
 			}
 		}

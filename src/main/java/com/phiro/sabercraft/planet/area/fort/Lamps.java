@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -84,7 +85,10 @@ public final class Lamps {
 				for (int py = cy; py <= cy + reach + (reach > 0 ? 1 : 0); py++) {
 					BlockState there = c.get(px, py, pz);
 
-					if (OsmaraBlocks.anchor(there) || there.is(Blocks.BARRIER)) {
+					if (OsmaraBlocks.anchor(there)) {
+						// (Not air: a new prop would hang on this cell again, and with its anchor the old one would be back.)
+						c.set(px, py, pz, Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0));
+					} else if (there.is(Blocks.BARRIER)) {
 						c.air(px, py, pz);
 					}
 				}

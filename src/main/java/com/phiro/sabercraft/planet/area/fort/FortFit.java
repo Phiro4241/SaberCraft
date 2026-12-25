@@ -191,7 +191,7 @@ final class FortFit {
 		Room office = new Room(c, 427, 118, 107, 438, 118);
 		office.in("fort_desk", 434.6, 0, 112.5, 90, 0).in("fort_chair", 435.9, 0, 112.5, 80, 0).in("fort_hammer", 432.5, 0, 117.2, 180, 0).in("fort_wheel", 432.4, 3.0, 118.6, 180, 0);
 		office.lamp("holo_table", 430.6, 0, 113.9, 40, 0).in("fort_console", 436.6, 0, 115.6, 128, 1).in("fort_banner", 429.6, 3.9, 117.2, 210, 0).in("fort_things", 434.8, 0.784, 113.3, 90, 0);
-		Works.glow(c, 428, 121, 109, 436, 117, 5, 14);
+		Works.glow(c, 428, 121, 109, 436, 117, 4, 15);
 	}
 
 	// --- Under the ground ----------------------------------------------------------------------------
@@ -219,7 +219,7 @@ final class FortFit {
 		cell[5].s("fort_cot", 417.6, 0, 2).s("fort_scratch", 419.6, 1.5, 4).w("fort_scratch", 118.6, 1.4, 1).e("fort_scratch", 118.2, 1.5, 1).in("sack_open", 420.2, 0, 119.9, 0, 0).in("tuft", 419.0, 0, 120.4, 0, 1).in("bucket", 416.6, 0, 116.6, 0, 1);
 
 		for (int i = 0; i < 6; i++) {
-			cell[i].light(cell[i].x0() + 2, 3, i < 3 ? 106 : 118, 10);
+			cell[i].light(cell[i].x0() + 2, 3, i < 3 ? 106 : 118, 13);
 		}
 
 		// The corridor.
