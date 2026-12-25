@@ -8,6 +8,7 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
@@ -176,8 +177,11 @@ public final class VoyageMusic {
 
 	/** The name of a piece without what stands before it (quests may leave that out). */
 	private static String name(String piece) {
-		String name = piece.startsWith("music.") ? piece.substring(6) : piece;
-		return name.startsWith("voyage_") ? name.substring(7) : name;
+		// (A script's empty quotes, or a slip of the pen in one, are no piece: as the place has it.)
+		String name = piece.replace("\"", "").strip();
+		name = name.startsWith("music.") ? name.substring(6) : name;
+		name = name.startsWith("voyage_") ? name.substring(7) : name;
+		return Identifier.isValidPath(name) ? name : "";
 	}
 
 	static void tick(Minecraft client) {

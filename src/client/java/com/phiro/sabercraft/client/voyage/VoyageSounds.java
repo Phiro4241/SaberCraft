@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
@@ -52,7 +53,7 @@ public final class VoyageSounds {
 	public static void play(String id, float volume, float pitch, @Nullable Vec3 at) {
 		Minecraft client = Minecraft.getInstance();
 
-		if (id.isEmpty() || client.level == null) {
+		if (id.isEmpty() || client.level == null || !Identifier.isValidPath(id)) {
 			return;
 		}
 
