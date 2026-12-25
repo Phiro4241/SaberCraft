@@ -32,12 +32,18 @@ use s1.knot.4
 talking 5
 through 1
 wait 30
+by s1.lamp 2.4
+wait 6
+shot s1a_cover
 use s1.lamp
 wait 60
 shot s1a_wait
 until tmp.s1.board 60
 wait 60
 shot s1a_board
+by s1.board 2.4
+wait 6
+shot s1a_getin
 use s1.board
 until at:s1.out 8
 wait 60

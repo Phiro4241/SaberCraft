@@ -77,6 +77,8 @@ public final class Shore {
 		Actor bo = s.cast("bo", BO);
 		bo.act("mend");
 		bo.talk = "";
+		// (What is to be picked up now is the net, not a conversation.)
+		bo.talks = false;
 		Kit.hands(s, false);
 
 		if (!s.night() && s.hour() < DARK) {
@@ -96,6 +98,7 @@ public final class Shore {
 
 	private static void knot(VoyageSession s, int step) {
 		s.spot("s1.knot." + step, NET.at().add(-0.3, 0.75, 0.1)).text("s1.knot." + step).hold(step == 4 ? 12 : 30).radius(0.8F).reach(3.0F).then(x -> {
+			x.unspot("s1.knot." + step);
 			x.sound(step == 4 ? "voyage.cloth_flap" : "voyage.rope_creak", NET.at(), 0.7F, 1.2F + step * 0.1F);
 
 			if (step < 4) {
@@ -114,6 +117,7 @@ public final class Shore {
 
 	private static void cover(VoyageSession s) {
 		s.spot("s1.lamp", LAMP).text("s1.lamp").hold(24).radius(1.0F).reach(4.6F).then(x -> {
+			x.unspot("s1.lamp");
 			x.set("s1.lamp");
 			x.sound("voyage.cloth_flap", LAMP, 1.0F, 0.8F);
 			x.sound("voyage.lamp_low", LAMP, 0.7F, 0.8F);

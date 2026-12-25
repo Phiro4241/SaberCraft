@@ -127,13 +127,14 @@ final class Bank {
 			}
 		}
 
-		if (!beast.sung) {
+		if (!beast.sung && !beast.fin) {
 			s.spot("s1.calm", on(BROW)).text("s1.calm").hold(26).radius(0.8F).reach(2.6F).then(Bank::calms);
 		}
 	}
 
 	private static void take(VoyageSession s) {
 		s.spot("s1.harpoon", HARPOON.add(0.0, 1.1, 0.0)).text("s1.harpoon").radius(0.7F).reach(3.0F).then(x -> {
+			x.unspot("s1.harpoon");
 			x.dismiss("s1.harpoon");
 			x.set("tmp.s1.armed");
 			x.sound("voyage.salt_crunch", HARPOON, 0.9F, 0.7F);
@@ -187,11 +188,14 @@ final class Bank {
 	private static void strikes(VoyageSession s) {
 		Beast beast = s.data(Beast.class, Beast::new);
 		beast.ended = true;
+		s.unspot("s1.strike");
+		s.unspot("s1.back");
 		s.set("s1.landed");
 		s.film("s1.black", x -> x.next());
 	}
 
 	private static void calms(VoyageSession s) {
+		s.unspot("s1.calm");
 		Beast beast = s.data(Beast.class, Beast::new);
 		beast.calm = 300;
 		beast.wild = 0;
@@ -214,6 +218,7 @@ final class Bank {
 	}
 
 	private static void undone(VoyageSession s, int which) {
+		s.unspot("s1.knot." + which);
 		Beast beast = s.data(Beast.class, Beast::new);
 		beast.knots |= 1 << which;
 		int n = Integer.bitCount(beast.knots);
@@ -259,6 +264,7 @@ final class Bank {
 		}
 
 		s.spot("s1.fin", on(FIN)).text("s1.fin").hold(20).radius(0.7F).reach(2.8F).then(x -> {
+			x.unspot("s1.fin");
 			beast.fin = true;
 			x.actor("s1.calf").act("sleep");
 			x.bark("me", "s1.bank.fin.2");
@@ -277,6 +283,7 @@ final class Bank {
 	/** What one is not to do. */
 	private static void sing(VoyageSession s) {
 		s.spot("s1.sing", on(BROW)).text("s1.sing").hold(60).radius(1.0F).reach(3.0F).then(x -> {
+			x.unspot("s1.sing");
 			Beast beast = x.data(Beast.class, Beast::new);
 			beast.sung = true;
 			beast.calm = 100000;
@@ -298,6 +305,7 @@ final class Bank {
 	private static void frees(VoyageSession s) {
 		s.data(Beast.class, Beast::new).ended = true;
 		s.unspot("s1.harpoon");
+		s.unspot("s1.last");
 		s.actor("s1.calf").state = 0;
 		s.sound("voyage.cloth_flap", on(FIN), 1.1F, 0.7F);
 		s.effect("glow", on(FIN), 2.0);
