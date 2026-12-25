@@ -1,0 +1,36 @@
+# Two people followed through a day with a quicker clock (an hour of it in 15 seconds).
+enter - falcon.landed
+done m1
+hud off
+hour 5.7
+wait 20
+by sefa 4 1.5
+wait 60
+shot day_sefa_1
+clock 8 700
+wait 230
+by sefa 4 1.5
+wait 15
+shot day_sefa_2
+wait 230
+by sefa 4 1.5
+wait 15
+shot day_sefa_3
+wait 230
+by pip 4 1.5
+wait 15
+shot day_pip_1
+folk
+clock 13 700
+wait 230
+by pip 4 1.5
+wait 15
+shot day_pip_2
+wait 440
+by sefa 4 1.5
+wait 15
+shot day_sefa_4
+by pip 4 1.5
+wait 15
+shot day_pip_3
+folk

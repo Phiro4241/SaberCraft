@@ -106,6 +106,13 @@ public final class Happenings {
 
 		one.age++;
 		one.since++;
+		one.errands();
+
+		// (Shots in the streets: nobody minds a barrow then.)
+		if (s.threatened() && !life.sport) {
+			this.end(s, one);
+			return;
+		}
 
 		if (!s.failing()) {
 			one.tick();
@@ -125,7 +132,8 @@ public final class Happenings {
 	}
 
 	private boolean choose(VoyageSession s, Life life) {
-		if (!free(s, life) || s.talking() || s.threatened() || Vehicles.riding(s) || life.fresh < 200) {
+		// (The first steps in the town belong to the story.)
+		if (!s.done("m1") || !free(s, life) || s.talking() || s.threatened() || Vehicles.riding(s) || life.fresh < 200) {
 			return false;
 		}
 

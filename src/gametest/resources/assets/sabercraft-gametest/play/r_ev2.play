@@ -1,0 +1,74 @@
+# Small events in the streets: a cat, hide and seek, a letter, a bottle.
+enter - has.lamp,credits=200
+done m1 m3
+hour 10
+quick on
+at 280 88 285 -40
+wait 40
+event cat
+by evkid 3.5 1.2
+wait 50
+shot ev_cat_1
+talk evkid
+through 2
+by ev.cat.take 1.8
+wait 10
+shot ev_cat_2
+use ev.cat.take
+step follows 5
+by evkid 4 1.5
+wait 40
+step talks 40
+shot ev_cat_3
+through 2
+wait 40
+shot ev_cat_4
+step none 60
+expect ev.cat.good
+at 280 88 285 -40
+wait 40
+event hide
+by evkid2 4 1
+wait 60
+shot ev_hide_1
+talk evkid2
+through 1
+step seeks 12
+wait 40
+by evkid1 1.6 0
+wait 30
+shot ev_hide_2
+by evkid2 1.6 0
+wait 30
+by evkid3 1.6 0
+wait 30
+step won/talks 5
+wait 60
+by evkid2 3 0.6
+step talks 40
+shot ev_hide_3
+through 1
+step none 20
+expect ev.hide.good
+at 292 87 246 -90
+wait 30
+event letter
+by evgran -3 0.8
+wait 30
+shot ev_letter_1
+talk evgran
+through 1 1
+step knows 5
+shot ev_letter_2
+at 338 86 270 -90
+wait 30
+event bottle
+by ev.bottle.take 1.6
+wait 20
+shot ev_bottle_1
+use ev.bottle.take
+wait 20
+shot ev_bottle_2
+through 2
+step none 10
+folk

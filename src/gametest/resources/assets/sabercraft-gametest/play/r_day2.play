@@ -1,0 +1,32 @@
+# The second half of it: the evening of the same two.
+enter - falcon.landed
+done m1
+hud off
+hour 17
+wait 20
+by sefa 4 1.5
+wait 60
+shot day_sefa_5
+clock 23.5 1300
+wait 400
+by sefa 4 1.5
+wait 15
+shot day_sefa_6
+by pip 4 1.5
+wait 15
+shot day_pip_4
+wait 400
+by sefa 4 1.5
+wait 15
+shot day_sefa_7
+by pip 4 1.5
+wait 15
+shot day_pip_5
+wait 460
+by sefa 3 1
+wait 15
+shot day_sefa_8
+by pip 3 1
+wait 15
+shot day_pip_6
+folk

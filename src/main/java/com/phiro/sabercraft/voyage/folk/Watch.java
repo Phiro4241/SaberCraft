@@ -75,7 +75,7 @@ public final class Watch {
 		int now = s.time();
 
 		if (this.state == State.CALM) {
-			if (now % 5 == 2 && Kit.drawn(s) && s.on(Where.PLANET) && !s.talking() && !s.filming() && !s.threatened() && !this.life.indoors(s) && !this.life.quiet) {
+			if (now % 5 == 2 && Kit.drawn(s) && s.on(Where.PLANET) && !s.talking() && !s.filming() && !s.threatened() && !this.life.sport && !this.life.indoors(s) && !this.life.quiet) {
 				this.look(s, now);
 			}
 

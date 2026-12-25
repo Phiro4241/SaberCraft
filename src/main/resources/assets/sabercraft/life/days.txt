@@ -82,13 +82,13 @@
 
 = bo home:mist.bo.bed speed:1.2
 0 mist.bo.bed
-4.6 mist.jetty mend:net+lookout 40-70 | mist.boat repair:tool+lookout 40-60 | mist.nets mend:net+haul:net 40-60
+4.6 mist.jetty mend:net+lookout 40-70 | mist.jetty.end repair:tool+lookout 40-60 | mist.nets mend:net+haul:net 40-60
 7.2 town.market.fish+-1.6,0.3 ~carry:fish weigh:fish+mend:net+talk 50-90 | town.market.fish.front crossed+talk 20-35
 9 town.quay.gate+1,-1.5 mend:net+think 50-80 | town.slip.top mend:net+lookout 40-70
 12 town.cantina.table3.seat drink:mug+think+mend:net 80-130
 13.8 town.quay.south mend:net+lookout+hum 60-100 | town.quay.edge+1.8,0 lookout 30-50
 15.95 town.quay.south mend:net+lookout+hum 60-100 | town.quay.edge+1.8,0 lookout 30-50
-16 mist.jetty mend:net+lookout 50-80 | mist.boat haul:rope+lookout 40-60 | mist.square talk+nod 30-50
+16 mist.jetty mend:net+lookout 50-80 | mist.jetty.end haul:rope+lookout 40-60 | mist.square talk+nod 30-50
 18.75 town.cantina.table3.seat drink:mug+think+mend:net 80-130
 18.8 mist.bo.chair.seat smoke:pipe+mend:net 80-120 | mist.bo.seat smoke:pipe+lookout 60-90
 22 mist.bo.bed

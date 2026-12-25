@@ -176,10 +176,8 @@ final class Late {
 					}
 				}, soul);
 			} else if (this.is("goes")) {
-				if (soul.walker.busy()) {
-					Talks.halt(soul, this.s.time() + 20);
-				}
-
+				this.stop(soul);
+				soul.held = this.s.time() + 20;
 				this.waits = true;
 				super.talk(soul);
 			} else {
@@ -220,14 +218,11 @@ final class Late {
 
 					if (!this.waits && d > 10.0 && singer.walker.busy()) {
 						// Not alone.
-						singer.walker.elsewhere();
-						singer.a.stop();
+						this.stop(singer);
 						this.waits = true;
 						this.act(singer, "beckon", "mug");
 						this.say(singer, "wait");
 					} else if (this.waits && d < 5.0 && singer.held < this.s.time() && !this.s.talking()) {
-						this.walk(singer);
-					} else if (!this.waits && !singer.walker.busy() && this.since % 40 == 39 && this.is("goes")) {
 						this.walk(singer);
 					}
 

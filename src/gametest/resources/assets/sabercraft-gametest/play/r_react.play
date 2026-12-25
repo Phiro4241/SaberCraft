@@ -1,0 +1,31 @@
+# What people make of the player: a blade drawn in the market, a patrol, the speeder, a fight.
+enter - has.lamp,credits=200
+done m1
+hour 10
+at 300 86 263.5 90
+wait 120
+cam 303 89.5 263 88 18
+shot react_before
+draw
+wait 40
+shot react_blade
+wait 60
+shot react_blade2
+folk
+cam off
+draw off
+at 338 86 270 -90
+wait 60
+ride speeder
+wait 10
+foe storm 2 town.quay.plaza
+rouse
+wait 30
+cam 331.5 90.5 257.5 -20 18
+shot react_fight1
+wait 60
+shot react_fight2
+wait 100
+shot react_fight3
+folk
+cam off

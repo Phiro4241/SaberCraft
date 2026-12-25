@@ -153,7 +153,10 @@ public final class Walker {
 			arrives = false;
 		}
 
-		if (Where.PLANET.equals(this.a.place)) {
+		if (Where.PLANET.equals(this.a.place) && stilts(this.a.pos()) != stilts(to.at())) {
+			// (Nobody walks there: by boat, when nobody looks.)
+			this.asked = CompletableFuture.completedFuture(null);
+		} else if (Where.PLANET.equals(this.a.place)) {
 			this.asked = Streets.way(Streets.shown(s), this.a.where(), leaves, to, arrives, this.right);
 		} else if (this.a.place.equals(s.place())) {
 			this.asked = CompletableFuture.completedFuture(s.ways(this.a.place).beside(this.a.where(), leaves, to, arrives, 9000));
@@ -161,6 +164,12 @@ public final class Walker {
 			// (Nobody aboard sees it: there.)
 			this.asked = CompletableFuture.completedFuture(List.of(to.at()));
 		}
+	}
+
+	/** Whether that is in the village on stilts, which no path on foot leads to. */
+	private static boolean stilts(Vec3 at) {
+		com.phiro.sabercraft.planet.OsmaraMap.Zone zone = com.phiro.sabercraft.planet.OsmaraMap.get().zone(at.add(0.0, 0.6, 0.0), "area.");
+		return zone != null && zone.name().equals("area.mistwharf");
 	}
 
 	private boolean seen(VoyageSession s, Where where) {

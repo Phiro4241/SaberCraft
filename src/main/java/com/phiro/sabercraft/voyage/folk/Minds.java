@@ -185,6 +185,30 @@ final class Minds {
 		if (now % 40 == 1) {
 			this.weather(s);
 			this.cats(s, now);
+			this.wants(s, now);
+		}
+	}
+
+	/** Whoever has something new to say looks for the player's eye: a small light over them, a wave now and then. */
+	private void wants(VoyageSession s, int now) {
+		for (Soul soul : this.life.near(s, 14.0)) {
+			if (!soul.named || soul.lent || soul.kept) {
+				continue;
+			}
+
+			boolean wants = soul.a.pose != Actor.Pose.LIE && soul.mood == Soul.Mood.NONE && Talks.wants(s, this.life, soul.key);
+			soul.a.mark = wants ? 3 : 0;
+
+			if (wants && now - soul.beckoned > 2400 && soul.free(now) && !soul.walker.busy() && !soul.droid() && soul.a.pose == Actor.Pose.STAND && soul.a.distance(s.pos()) < 7.5
+					&& !this.life.chatter.on() && Sight.clear(s, soul.a.eye(), s.eye()) && s.every("life.beckon", 700)) {
+				soul.beckoned = now;
+				soul.held = now + 48;
+				soul.actUntil = now + 48;
+				soul.face(s.pos(), 180.0F);
+				soul.act(new Stop.Acted("wave", soul.a.held));
+				this.life.chatter.say(s, soul, "beckon");
+				return;
+			}
 		}
 	}
 

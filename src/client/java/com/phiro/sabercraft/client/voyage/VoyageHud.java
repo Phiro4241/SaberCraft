@@ -203,6 +203,7 @@ public final class VoyageHud implements HudElement {
 				goals(ink, partial, time);
 				marker(ink, client, width, height, partial, time);
 				things(ink, client, width, height, partial);
+				wants(ink, client, width, height, partial);
 				prompt(ink, client, partial);
 			}
 
@@ -325,6 +326,27 @@ public final class VoyageHud implements HudElement {
 				float strong = Mth.clamp((float) (9.0 - distance) / 3.0F, 0.0F, 1.0F);
 				ink.glow(on[0], on[1], 5.0F, Ink.tone(Sheet.LAMP, 0.35F * strong));
 				ink.diamond(on[0], on[1], 1.6F, Ink.tone(0xFFE6B8, 0.8F * strong));
+			}
+		}
+	}
+
+	/** A small light over whoever has something new to say, near by and in sight. */
+	private static void wants(GameInk ink, Minecraft client, int width, int height, float partial) {
+		Vec3 eye = client.player.getEyePosition(partial);
+
+		for (ActorView actor : ActorScene.actors()) {
+			if (actor.mark() != 3 || actor.distance > 11.0 || actor.distance < 1.2) {
+				continue;
+			}
+
+			Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(actor.x, actor.y + (actor.pose == com.phiro.sabercraft.voyage.Actor.Pose.STAND ? 2.15 : 1.6), actor.z);
+			float[] on = project(client, at, width, height);
+
+			if (on != null && client.level.clip(new net.minecraft.world.level.ClipContext(eye, at, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, client.player))
+					.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+				float strong = Mth.clamp((float) (11.0 - actor.distance) / 3.0F, 0.0F, 1.0F);
+				ink.glow(on[0], on[1], 6.0F, Ink.tone(Sheet.LAMP, 0.40F * strong));
+				ink.diamond(on[0], on[1], 2.0F, Ink.tone(0xFFE6B8, 0.9F * strong));
 			}
 		}
 	}

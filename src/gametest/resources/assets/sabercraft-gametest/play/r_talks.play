@@ -1,0 +1,8 @@
+# Every conversation of the residents, the crew and the small events, held to its end with all kinds of answers.
+enter - has.lamp,credits=9999
+quick on
+hour 12
+wait 40
+dialogs r.
+dialogs ev.
+dialogs watch.

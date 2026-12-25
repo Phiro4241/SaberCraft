@@ -137,7 +137,7 @@ final class Little {
 				case "follows" -> {
 					this.after(this.s.pos(), 2.2);
 
-					if (this.cat.distance(kid.a.pos()) < 7.0 && this.far(kid.a.pos()) < 9.0) {
+					if (this.cat.distance(kid.a.pos()) < 11.0 && this.far(kid.a.pos()) < 9.0) {
 						this.to("home");
 					} else if (this.since > 1600) {
 						this.to("itself");

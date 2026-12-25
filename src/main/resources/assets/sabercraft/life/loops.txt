@@ -239,7 +239,9 @@ mist.nets mend:net+haul:net 50-90 | mist.idle.1 mend:net+talk 40-70 | mist.jetty
 = mist.smokehouse old,woman 6-18.5 w2
 mist.smoke cook:fish+stretch 50-90 | mist.idle.2 ~carry:fish talk+stretch 24-44
 = mist.elder old:18 8-20 w2
-mist.elder think+talk+hum 60-110 | mist.square+0.8,0.6 talk+point 30-50
+mist.elder think+talk+hum 60-110 | mist.elder.seat read:book+drink:cup 60-110 | mist.square+0.8,0.6 talk+point 30-50 | mist.tree.1.seat hum+think 60-100
+= mist.elder.night old:18 20.4-24,0-7.6 w1.2
+mist.elder.bed sleep 300-400
 = mist.shop woman:14 7.5-18.5 w1.6
 mist.shop trade+count:coins+think 60-110
 = mist.talk fisher,woman,man 7-21 x3 w2
@@ -248,3 +250,17 @@ mist.idle.3 talk+laugh 30-60 | mist.idle.4 lookout+think 30-60 | mist.square tal
 mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing+-1,1 wave+lookout 8-14 *3.2
 = mist.night fisher 20-24,0-5 w2
 mist.landing lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
+= mist.keeper woman:31 10-23.6 w2.4
+mist.tavern.keeper pour:jug+scrub:mug+talk 70-130 | mist.tavern.galley cook:ladle+hum 40-70
+= mist.guests fisher,old,woman,man 11-14,17-23.6 x4 w2.4
+mist.tavern.bar.1.seat drink:mug+talk 60-120 | mist.tavern.bar.2.seat drink:mug+laugh 60-120 | mist.tavern.3.seat eat:bread+drink:mug 60-120 | mist.tavern.4.seat listen+drink:mug 60-120 | mist.tavern.5.seat think+drink:mug 60-120
+= mist.music man:40 18.4-23.5 w1.6
+mist.tavern.stage.seat play:lute+sing+drink:mug 80-140
+= mist.teacher woman:22 8-12.4 w1.6
+mist.school talk+point+read:book 60-110
+= mist.pupils child 8-12.4 x3 w2
+mist.school.1.seat listen+write:slate+talk 80-130 | mist.school.2.seat listen+write:slate+laugh 80-130 | mist.school.3.seat write:slate+think 80-130
+= mist.work docker,fisher,woman,repair 6.5-18.4 x4 w2
+mist.work.1 hammer+repair:wrench 50-90 | mist.work.2 mend:net+stretch 50-90 | mist.work.3 ~carry:crate count+talk 30-50 | mist.work.4 scrub+sweep 40-70 | mist.work.5 repair:wrench+think 50-80 | mist.work.6 haul:rope+lookout 40-70
+= mist.rest old,fisher,woman 7-21 x3 w1.6
+mist.tree.2.seat talk+eat:bread 60-100 | mist.tree.3.seat listen+smoke:pipe 60-100 | mist.north.seat lookout+hum 60-100 | mist.west.seat think+drink:cup 60-100 | mist.jetty.seat fish:rod 80-120

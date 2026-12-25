@@ -560,6 +560,39 @@ Das wischt wieder keiner weg. | And nobody's going to clean that up again.
 Mach auf. Ist vorbei. Glaub ich. | Open up. It's over. I think.
 [c2.kind>=4] Bist du verletzt? Setz dich doch. | Are you hurt? Do sit down.
 
+# --- Somebody has something to say ---------------------------------------------------------------------------------------------------------------------
+
+== ~beckon
+Hast du kurz? | Got a minute?
+Komm mal her. | Come here a second.
+He! Hier drüben! | Hey! Over here!
+== ~beckon.pip
+{player}! {player}! PSST! | {player}! {player}! PSST!
+Du musst sofort herkommen. Es ist geheim. HIER DRÜBEN! | You have to come at once. It's a secret. OVER HERE!
+== ~beckon.hesk
+Bleib stehen. Nur kurz. Kostet nichts. Noch nicht. | Stop a moment. Free of charge. For now.
+== ~beckon.sefa
+Mein Buch und ich hätten da was. | My book and I have something for you.
+== ~beckon.marl
+Setz dich. Ich beiß nicht. Die Hocker vielleicht. | Sit down. I don't bite. The stools might.
+== ~beckon.ansa
+Du. Eine Minute. Mehr hab ich auch nicht. | You. One minute. It's all I've got, too.
+== ~beckon.tarn
+Hätten Sie einen Augenblick? | Would you have a moment?
+[done:m10] Hast du einen Augenblick? | Have you got a moment?
+== ~beckon.oswin
+Psst. Leise. Es ist gleich voll. | Shh. Quietly. It's nearly the hour.
+== ~beckon.merrit
+Komm näher, ich erzähl's nur einmal. Oder zweimal. | Come closer, I'll only tell it once. Or twice.
+== ~beckon.elin
+Nummer elf! Komm mal! | Number eleven! Come here!
+== ~beckon.dax
+He! Ja, du! Nichts ist kaputt! Komm trotzdem mal! | Hey! Yes, you! Nothing's broken! Come here anyway!
+== ~beckon.rorrak
+Du. Hier. Kurz. | You. Here. Short.
+== ~beckon.oda
+Hier ist noch Platz auf der Bank. | There's still room on the bench.
+
 # --- The patrol ------------------------------------------------------------------------------------------------------------------------------------
 
 == ~watch.blade

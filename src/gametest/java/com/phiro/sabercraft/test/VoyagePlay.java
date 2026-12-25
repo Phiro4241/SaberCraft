@@ -72,6 +72,7 @@ import com.phiro.sabercraft.voyage.Where;
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
+ * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
  * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
  * easy / normal / hard                 the difficulty
@@ -272,7 +273,8 @@ public final class VoyagePlay {
 			});
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
-			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
+			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
+			case "clock" -> this.server(s -> s.hourTo(Double.parseDouble(first), (int) number(words, 2, 1200.0)));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
 			case "folk" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Residents::tell));
 			case "done" -> this.server(s -> {

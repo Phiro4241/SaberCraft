@@ -75,6 +75,8 @@ public final class Soul {
 	int bumps;
 	int stared;
 	int spoke = -9999;
+	/** When they last waved the player over. */
+	int beckoned = -9999;
 	int lastSeen;
 
 	Soul(Actor a, boolean named) {
@@ -108,7 +110,7 @@ public final class Soul {
 
 	/** Free to look up, answer, be spoken to: awake, not in a hurry, nothing else on. */
 	boolean free(int now) {
-		return !this.lent && this.mood == Mood.NONE && this.held < now && !this.leaves && this.a.pose != Actor.Pose.LIE && !this.a.down();
+		return !this.lent && !this.kept && this.mood == Mood.NONE && this.held < now && !this.leaves && this.a.pose != Actor.Pose.LIE && !this.a.down();
 	}
 
 	void act(Stop.Acted acted) {

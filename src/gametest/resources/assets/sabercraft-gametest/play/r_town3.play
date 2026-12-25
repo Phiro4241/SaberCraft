@@ -1,0 +1,31 @@
+# The town at different hours: who is about, where they stand, what it costs. (Phase 34, residents)
+enter - falcon.landed
+done m1
+hud off
+hour 2
+at 283 87 240 100 0
+wait 90
+cam 289.5 93 231.5 60 20
+shot h02_square
+folk
+cam off
+at 292 86 263 90 0
+wait 90
+cam 299.0 90.5 262.5 88 20
+shot h02_market
+folk
+cam off
+at 338 86 262 -90 0
+wait 90
+cam 331.5 90.5 257.5 -60 18
+shot h02_quay
+folk
+cam off
+tp town.cantina.in
+wait 90
+cam 289 86.6 280.6 -85 10
+shot h02_cantina
+cam 303 86.6 280.4 85 10
+shot h02_cantina2
+folk
+cam off

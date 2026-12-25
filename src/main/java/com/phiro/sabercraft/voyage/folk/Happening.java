@@ -42,6 +42,23 @@ abstract class Happening {
 	final List<Actor> things = new ArrayList<>();
 	private final List<String> spots = new ArrayList<>();
 	private int called = -9999;
+	/** Who is sent where: whatever comes between (a talk, a speeder), they go on afterwards. */
+	private final Map<Soul, Errand> errands = new LinkedHashMap<>();
+
+	private static final class Errand {
+		final Place to;
+		final double speed;
+		final Stop.Acted gait;
+		final @Nullable Runnable then;
+		int tries;
+
+		Errand(Place to, double speed, Stop.Acted gait, @Nullable Runnable then) {
+			this.to = to;
+			this.speed = speed;
+			this.gait = gait;
+			this.then = then;
+		}
+	}
 
 	Happening(String id) {
 		this.id = id;
@@ -125,7 +142,7 @@ abstract class Happening {
 		}
 
 		if (seen) {
-			soul.walker.go(this.s, to, speed, gait, then);
+			this.send(soul, new Errand(to, speed, gait, then));
 		} else if (then != null) {
 			then.run();
 		}
@@ -149,7 +166,53 @@ abstract class Happening {
 		}
 
 		soul.held = 0;
-		soul.walker.go(this.s, to, speed, new Stop.Acted(gait, held), then);
+		this.send(soul, new Errand(to, speed, new Stop.Acted(gait, held), then));
+	}
+
+	private void send(Soul soul, Errand errand) {
+		this.errands.put(soul, errand);
+		this.on(soul, errand);
+	}
+
+	private void on(Soul soul, Errand errand) {
+		errand.tries++;
+		soul.walker.go(this.s, errand.to, errand.speed, errand.gait, () -> this.there(soul, errand));
+	}
+
+	private void there(Soul soul, Errand errand) {
+		if (this.errands.remove(soul, errand) && errand.then != null && !this.over) {
+			errand.then.run();
+		}
+	}
+
+	/** Whoever was stopped on the way goes on; whoever finds no way after some tries is there, as far as it matters. */
+	void errands() {
+		for (Map.Entry<Soul, Errand> entry : List.copyOf(this.errands.entrySet())) {
+			Soul soul = entry.getKey();
+			Errand errand = entry.getValue();
+
+			if (this.life.soul(soul.key) != soul) {
+				this.errands.remove(soul);
+			} else if (!soul.walker.busy() && soul.mood == Soul.Mood.NONE && soul.held < this.s.time() && this.age % 10 == 0) {
+				if (errand.tries > 5) {
+					this.there(soul, errand);
+				} else {
+					this.on(soul, errand);
+				}
+			}
+		}
+	}
+
+	/** Whether somebody is still on an errand. */
+	boolean goes(Soul soul) {
+		return this.errands.containsKey(soul);
+	}
+
+	/** Stands still there, and does not go on. */
+	void stop(Soul soul) {
+		this.errands.remove(soul);
+		soul.walker.elsewhere();
+		soul.a.stop();
 	}
 
 	/** Goes home, and is gone there. */
@@ -160,8 +223,7 @@ abstract class Happening {
 			soul.leader = null;
 			soul.ends = 0;
 			soul.a.mark = 0;
-			soul.walker.elsewhere();
-			soul.a.stop();
+			this.stop(soul);
 			this.life.crowd.home(this.s, soul);
 		}
 	}

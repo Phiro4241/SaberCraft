@@ -2,7 +2,7 @@
 enter - has.lamp,credits=200
 done m1 m3
 hour 10
-hud on
+quick on
 at 284 87 255 -40
 wait 40
 event cart

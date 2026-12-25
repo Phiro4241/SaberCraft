@@ -21,8 +21,8 @@ import com.phiro.sabercraft.voyage.vehicle.Craft;
  * player's eyes. Whoever goes a certain round is always the same person.
  */
 public final class Crowd {
-	/** So many people near the player at most, with and without a name (animals have their own measure). */
-	static final int MOST = 40;
+	/** So many people near the player at most, with and without a name (animals have their own measure; whoever walks by with a name comes on top: 40 in all). */
+	static final int MOST = 37;
 	/** That near. */
 	private static final double NEAR = 52.0;
 	private static final String KEY = "folk.";

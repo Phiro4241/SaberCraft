@@ -48,7 +48,7 @@ final class Shady {
 		}
 
 		private boolean there() {
-			return this.people.values().stream().noneMatch(soul -> soul.walker.busy());
+			return this.people.values().stream().noneMatch(this::goes);
 		}
 
 		@Override
@@ -363,8 +363,7 @@ final class Shady {
 		}
 
 		private void caught(Soul thief) {
-			thief.walker.elsewhere();
-			thief.a.stop();
+			this.stop(thief);
 			this.to("talks");
 			this.open("caught", () -> {
 				if (this.chose("back")) {
@@ -393,7 +392,7 @@ final class Shady {
 
 			switch (this.step) {
 				case "comes" -> {
-					if (!trader.walker.busy() && !thief.walker.busy() && (this.far(this.middle) < 15.0 || this.since > 700)) {
+					if (!this.goes(trader) && !this.goes(thief) && (this.far(this.middle) < 15.0 || this.since > 700)) {
 						this.act(thief, "", "sack");
 						trader.a.react(2, thief.a.yaw, this.s.time());
 						this.say(trader, "call");
@@ -544,6 +543,7 @@ final class Shady {
 						return;
 					}
 
+					this.life.sport = true;
 					this.look(fencer, this.s.pos());
 
 					if (this.since % 220 == 20) {
