@@ -5,6 +5,7 @@ import com.phiro.sabercraft.planet.Building.Door;
 import com.phiro.sabercraft.planet.Building.Style;
 import com.phiro.sabercraft.planet.Building.Window;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
@@ -220,7 +221,11 @@ final class Homes {
 		int first = Building.shell(c, x0, y, z0, x1, z1, s, 4);
 		int top = Building.storey(c, x0, first, z0, x1, z1, up, 4);
 		// His last ship is the roof, its bow over the edge of the hill.
-		Building.hullRoof(c, x0, top, z0, x1, z1, Direction.Axis.X, 7, 3, Canvas.worn(8, 0.14F, OsmaraBlocks.HULL_WHITE, OsmaraBlocks.HULL_TEAL, OsmaraBlocks.HULL_RUST), OsmaraBlocks.STEEL, BEAM);
+		Building.hullRoof(c, x0, top, z0, x1, z1, Direction.Axis.X, 7, 3, (px, py, pz) -> {
+			// Her old colours: a teal band along the rail, white above; some plates were changed, whole plates.
+			float r = Noise.hash(Math.floorDiv(px, 3), py, pz, 288);
+			return Canvas.state(py < top + 1 ? OsmaraBlocks.HULL_TEAL : r < 0.09 ? OsmaraBlocks.HULL_GREY : r < 0.12 ? OsmaraBlocks.HULL_RUST : OsmaraBlocks.HULL_WHITE);
+		}, OsmaraBlocks.STEEL, BEAM);
 		Building.chimney(c, 221, top, z0 + 2, 9, s, 1);
 		// The front looks to the lane in the west: steps, two pillars, a great door.
 		Building.door(c, Door.DOUBLE, x0, y, 253, Direction.WEST, s, 1);
