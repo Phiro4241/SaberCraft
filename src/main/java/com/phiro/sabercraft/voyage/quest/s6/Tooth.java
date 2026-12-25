@@ -47,6 +47,7 @@ public final class Tooth {
 
 	private static void tears(VoyageSession s, Kept kept) {
 		kept.since = s.age();
+		s.set("tmp.s6.torn");
 		net(s, s.actor("oldtooth") instanceof Actor beast ? beast.pos() : DEN);
 		s.after(26, () -> Finds.say(s, "s6.b.net"));
 	}

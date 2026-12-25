@@ -1,0 +1,86 @@
+# Side quest 5 from the dial to the glass: the engine done wrong and right, the tape, out and back by the numbers; three endings, both languages, a login in between, after the last mission.
+enter - falcon.landed,has.speeder,seen.ride.speeder
+done m1 m2 m3
+loose on; lang de; wait 40; hour 12
+at 348.4 53 505.6 0 10
+wait 30
+by s5.radio.0; wait 5; shot s5_radio
+use s5.radio.0; wait 20; shot s5_radio_day
+hour 19.2; wait 60
+use s5.radio.0; wait 10; ui is game 5; shot s5_tuner
+ui solve 40; wait 10
+heard 10; shot s5_signal; through 2
+wait 10; expect at:s5.voice
+wait 30; shot s5_goal
+# near it: the comlink counts
+hour 19.6
+at 120 ~ 600 -110 5; wait 60; shot s5_far
+at 186 ~ 660 40 5; wait 60; shot s5_near
+wait 70; shot s5_near2
+mark w.hatch 175.6 ~ 632.8 0; at 183 ~ 631 90 10; go w.hatch 12; wait 20
+expect at:s5.hatch
+shot s5_hatch
+# down there in the dark
+at 164.5 44 634.5 90 5; wait 30; shot s5_dark1
+hold w; wait 20; release w; look 0 5; hold w; wait 30; release w; look 180 5; hold w; wait 50; release w; wait 10; shot s5_dark_steps
+look 90 5; hold w; wait 40; release w; wait 90; shot s5_dark_wait
+by s5.look.chess; shot s5_l_chess; use s5.look.chess; wait 30; shot s5_l_chess2; wait 80
+by s5.look.bed; shot s5_l_bed; use s5.look.bed; wait 80
+by s5.look.desk; shot s5_l_desk; use s5.look.desk; wait 80
+by s5.look.strokes; shot s5_l_strokes; use s5.look.strokes; wait 80
+expect s5.saw.chess,s5.saw.bed,s5.saw.desk,s5.saw.strokes
+# the engine: everything wrong first
+at 163.5 38 635.6 0 5; wait 30; shot s5_board
+by s5.note; use s5.note; wait 10; shot s5_note; wait 100
+by s5.wheel; shot s5_wheel; use s5.wheel; wait 40; shot s5_dry; wait 60
+expect !s5.runs
+by s5.tank; use s5.tank; wait 60
+by s5.can; shot s5_can; use s5.can; wait 60; expect s5.can
+by s5.tank; use s5.tank; wait 60; expect s5.oil
+by s5.wheel; use s5.wheel; wait 60; expect !s5.runs
+by s5.air; shot s5_air; use s5.air; wait 60; expect s5.air
+by s5.wheel; use s5.wheel; wait 60; expect !s5.runs
+by s5.switch.light; use s5.switch.light; wait 5; use s5.switch.horns; wait 5; shot s5_switches
+by s5.wheel; use s5.wheel; wait 30; expect s5.runs; shot s5_runs_dark; wait 60
+by s5.switch.nine; use s5.switch.nine; wait 6; shot s5_bang; wait 60; expect !s5.runs
+use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
+shot s5_light; wait 60; shot s5_wakes
+until at:s5.nine 20
+wait 60
+at 166 38 626 -90 5; wait 20; shot s5_core_door
+at 170.6 38 625.6 -120 -10; heard 12; shot s5_core1
+next; next; shot s5_core2
+through 1 1 1 1; wait 10; expect at:s5.tape
+wait 20; by s5.tape; wait 40; shot s5_tape
+quit; wait 30; again; wait 60; expect at:s5.tape; shot s5_again
+by s5.tape; use s5.tape; heard 10; next; next; shot s5_tape_talk
+through 2 1; wait 10; expect at:s5.horns; shot s5_horns_goal
+by s5.switch.light; use s5.switch.light; wait 10; use s5.switch.horns
+until at:s5.steps 20
+wait 30; shot s5_steps_dark; wait 60; shot s5_steps_dark2
+# out, walked
+at 175.9 ~ 635.5 170 5; wait 60; shot s5_out1
+mark o1 175.7 ~ 632.6 0; mark o2 173.6 ~ 630.4 0; mark o3 169.5 ~ 629.2 0; mark o4 163.5 ~ 627.6 0; mark o5 158.2 ~ 624.4 0; mark o6 152.8 ~ 620.4 0; mark o7 147.8 ~ 616.2 0; mark o8 143.6 ~ 612.6 0; mark o9 141.6 ~ 611.4 0
+go o1 8; go o2 8; shot s5_out2; go o3 8; go o4 8; shot s5_out3
+# a wrong way
+at 163 ~ 638 90 5; wait 80; shot s5_wrong; wait 60
+at 163.5 ~ 627.6 60 5; wait 30
+go o5 8; shot s5_out4; go o6 8; go o7 8; shot s5_out5; go o8 8; go o9 8
+until at:s5.last 40
+wait 20; shot s5_last; cam 146 56 616 125 25; wait 3; shot s5_last_from; cam off
+by s5.last.stones; shot s5_stones; use s5.last.stones; wait 100
+by s5.last.level; shot s5_level; use s5.last.level; wait 90; shot s5_level2
+by s5.last.cup; use s5.last.cup; wait 20; shot s5_cup; expect got.tidechart
+heard 20; shot s5_last_talk; through 1 1 1 1 1
+wait 10; expect at:s5.home,s5.truth,s5.counts
+go o8 8; go o7 8; go o6 8; go o5 8; shot s5_home1; go o4 8; go o3 8; go o2 8; go o1 8; shot s5_home2
+until at:s5.sea 40
+wait 60; shot s5_sea_goal
+at 165.5 32 634.6 90 0; wait 30; shot s5_sea_room; look 180 0; shot s5_sea_room2
+by s5.sit; shot s5_bench; use s5.sit; shots s5_film 2
+heard 20; shot s5_sea_talk; next; next; shot s5_sea_talk2; through 1 1 1
+wait 30; shot s5_stone; use s5.stone; wait 40; shot s5_done; expect done:s5
+ui book journal; wait 10; shot s5_journal; ui close; ui book chart; wait 10; shot s5_chart; ui close
+# afterwards: she counts for everybody
+at 150 ~ 640 60 5; hour 20.3; tide 0.6; wait 60; shot s5_after_count
+at 163.6 44 636.4 0 20; wait 20; use s5.chess; wait 20; shot s5_after_chess

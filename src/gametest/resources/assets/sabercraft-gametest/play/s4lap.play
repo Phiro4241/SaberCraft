@@ -1,5 +1,6 @@
 # How the rivals drive against the test driver: three courses, three difficulties, one lap each. (Read the log: PLAY drives, PLAY race over.)
-enter free done:m2,has.speeder,seen.ride.speeder
+enter - falcon.landed,has.speeder,seen.ride.speeder
+done m1 m2 m3
 loose on; quick window; wait 40
 hour 12
 easy; ride lap a 1 kesh twin; wait 10

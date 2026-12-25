@@ -1,5 +1,6 @@
 # Side quest 4 from the first flag to the last board: lost once, bet, a key pocketed, the light followed, somebody told.
-enter free done:m2,has.speeder,seen.ride.speeder,met.juna,credits=60
+enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,credits=60
+done m1 m2 m3
 loose on; wait 40; hour 11
 run start s4
 expect at:s4.a
