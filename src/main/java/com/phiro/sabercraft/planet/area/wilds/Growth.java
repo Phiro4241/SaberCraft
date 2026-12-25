@@ -130,7 +130,7 @@ final class Growth {
 
 				double way = this.toWay(x, z);
 
-				if (way > 26.0 && this.r(id, 3) > 26.0 / way + 0.12) {
+				if (way > 26.0 && (this.r(id, 3) > 26.0 / way + 0.36 || !this.known(x, z))) {
 					continue;
 				}
 
@@ -171,6 +171,21 @@ final class Growth {
 				Ground.Kind kind = this.g.kind(x, z);
 				int form = kind == Ground.Kind.HEATH ? 2 : thick > 0.26 ? 1 : this.r(id, 4) < 0.14 ? 3 : 0;
 				this.one(id, x, z, 1.6, "w_meadow", form);
+			}
+		}
+	}
+
+	/** Where still little stands: some clusters more. */
+	void fill() {
+		for (int i = 0; i < this.patches.length; i++) {
+			for (int k = 0; k < 9 && this.patches[i] < 17; k++) {
+				int id = 60000 + i * 16 + k;
+				double x = (i % 16 + this.r(id, 1)) * 48.0;
+				double z = (i / 16 + this.r(id, 2)) * 48.0;
+
+				if (!Places.near(x, z, 2.0) && this.known(x, z) && this.g.taken(x, z) < 2 && this.g.steep(x, z) < 3.0) {
+					this.cluster(id, x, z);
+				}
 			}
 		}
 	}

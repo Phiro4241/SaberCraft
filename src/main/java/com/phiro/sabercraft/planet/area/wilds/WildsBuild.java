@@ -62,6 +62,7 @@ public final class WildsBuild {
 		growth.meadows();
 		time("clusters");
 		growth.strewn();
+		growth.fill();
 		time("strewn");
 		Shapes.dunes(g);
 		time("dunes");
