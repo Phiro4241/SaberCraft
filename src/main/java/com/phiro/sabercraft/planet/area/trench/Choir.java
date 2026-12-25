@@ -489,7 +489,15 @@ public final class Choir {
 
 			int number = k;
 			pillar(c, "singer", k, px, Y + 1, pz, in(a));
-			c.overlay("choir.awake", () -> {
+			c.overlay("choir.singer", () -> {
+			// So that one sees who has come up behind the broken edge.
+			for (int y = 11; y <= 32; y += 7) {
+				Rock.glow(c, 683.0, y, 392.6, 15);
+				Rock.glow(c, 697.0, y, 392.6, 15);
+				Rock.glow(c, 690.0, y + 3, 389.6, 15);
+			}
+		});
+		c.overlay("choir.awake", () -> {
 				pillar(c, "singer_lit", number, px, Y + 1, pz, in(a));
 				Rock.glow(c, x(a, RING - 1.4), Y + 3, z(a, RING - 1.4), 11);
 
@@ -769,7 +777,10 @@ public final class Choir {
 		// A wall that gives way: from the lift's foot straight onto the gallery.
 		c.overlay("choir.wall.broken", () -> {
 			Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333);
-			Rock.glow(c, 659.0, 23, 323.6, 12);
+			// (What broke open there still glows, and shows the way.)
+			Rock.glows(c, 651, 20, 318, 669, 28, 335, 0.3F);
+			Rock.glow(c, 657.6, 23, 321.4, 12);
+			Rock.glow(c, 659.4, 23, 324.6, 13);
 			Rock.glow(c, 662.6, 23, 329.6, 13);
 		});
 	}

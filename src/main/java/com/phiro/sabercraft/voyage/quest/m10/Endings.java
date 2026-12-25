@@ -22,6 +22,8 @@ public final class Endings {
 	static final Where EDGE = Where.map(684.6, 16.0, 387.4, 20.0F);
 	/** How his lines are signed from here on. */
 	static final String NAMED = "jorin.named";
+	/** One pace aside: here the player stands when he has come up to the ring. */
+	private static final Where ASIDE = Where.map(686.5, 16.0, 387.5, 80.0F);
 	private static final Vec3 PLATE = new Vec3(683.4, 13.0, 391.4);
 	/** The gap in the ring. */
 	private static final Vec3 GAP = new Vec3(687.9, 17.0, 382.3);
@@ -109,7 +111,7 @@ public final class Endings {
 		s.show("choir.sunk.2", true);
 		s.showNow("choir.lamps", true);
 		s.showNow("choir.awake", true);
-		RingFilms.risen(s).act("look");
+		RingFilms.rests(s);
 		Ring.sleeps(s);
 		Actor jorin = s.cast("jorin", "jorin:bare", new Where(Where.PLANET, PLATE, 200.0F));
 		jorin.look = "jorin:bare";
@@ -158,10 +160,10 @@ public final class Endings {
 	}
 
 	private static void dives(VoyageSession s) {
-		Actor singer = RingFilms.risen(s);
+		Actor singer = RingFilms.rests(s);
 		singer.act("dive");
-		Vec3 up = RingFilms.UP;
-		singer.ride(Track.from(up.x, up.y, up.z).to(70, up.x, up.y - 14.0, up.z + 1.0).to(60, up.x, up.y - 44.0, up.z + 3.0).level(), () -> s.dismiss("singer"));
+		Vec3 at = RingFilms.REST;
+		singer.ride(Track.from(at.x, at.y, at.z).to(70, at.x, at.y - 9.0, at.z + 2.0).to(60, at.x, at.y - 40.0, at.z + 4.0).tilt(-8.0, -4.0), () -> s.dismiss("singer"));
 	}
 
 	// --- Home ------------------------------------------------------------------------------------------------------
@@ -170,6 +172,7 @@ public final class Endings {
 	private static Film home(boolean elin) {
 		String who = elin ? "elin" : "wenna";
 		return below("home", elin)
+				.stand(s -> ASIDE)
 				.music("music.voyage_truth")
 				.shot(74, Point.at(689.4, 14.8, 391.4), Point.at(684.2, 15.4, 389.2), Point.at(689.2, 15.6, 391.0), Point.at(684.4, 17.0, 387.2))
 				.fov(0.9)
@@ -177,7 +180,7 @@ public final class Endings {
 				.at(14, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.act("leap");
-					jorin.ride(Track.from(PLATE.x, PLATE.y, PLATE.z).to(9, 683.7, 16.8, 389.4).to(8, 683.6, 16.0, 387.0).level(), () -> {
+					jorin.ride(Track.from(PLATE.x, PLATE.y, PLATE.z).to(9, 684.1, 17.3, 389.4).to(8, 684.7, 16.0, 387.4).level(), () -> {
 						jorin.act("handhold");
 						jorin.yaw = -70.0F;
 					});
@@ -186,12 +189,12 @@ public final class Endings {
 				.show(20, s -> s.sound("voyage.pillar_sink", PLATE, 1.6F, 0.6F))
 				.show(21, s -> s.shake(1.0, 20))
 				.at(22, s -> s.effect("dust", PLATE, 4.0))
-				.shot(112, Point.at(686.0, 17.6, 390.2), Point.at(684.1, 17.5, 387.2), Point.at(685.4, 17.6, 389.6), Point.at(684.1, 17.5, 387.2))
-				.fov(0.8)
+				.shot(112, Point.at(686.4, 17.7, 391.2), Point.at(685.5, 17.35, 387.4), Point.at(686.0, 17.7, 390.8), Point.at(685.4, 17.35, 387.4))
+				.fov(0.8).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.endRide();
-					jorin.at(Where.map(683.7, 16.0, 387.2, -70.0F));
+					jorin.at(Where.map(684.7, 16.0, 387.4, -90.0F));
 					jorin.act("handhold");
 				})
 				.at(38, s -> s.actor("jorin").act("listen"))
@@ -294,12 +297,13 @@ public final class Endings {
 	private static Film stays(boolean elin) {
 		String who = elin ? "elin" : "wenna";
 		return below("quay", elin)
+				.stand(s -> ASIDE)
 				.music("none")
-				.shot(98, Point.at(686.4, 17.7, 389.6), Point.at(684.0, 17.4, 387.0), Point.at(686.0, 17.6, 389.2), Point.at(684.0, 17.4, 386.8))
-				.fov(0.86)
+				.shot(98, Point.at(686.6, 17.8, 391.0), Point.at(685.5, 17.35, 387.4), Point.at(686.1, 17.75, 390.7), Point.at(685.4, 17.35, 387.4))
+				.fov(0.82).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
-					jorin.at(Where.map(683.6, 16.0, 386.8, -90.0F));
+					jorin.at(Where.map(684.6, 16.0, 387.4, -90.0F));
 					jorin.act("");
 				})
 				.show(0, s -> s.sound("voyage.force_leap", PLATE, 0.8F, 0.8F))
@@ -392,23 +396,40 @@ public final class Endings {
 		String who = elin ? "elin" : "wenna";
 		return below("deep", elin)
 				.music("none")
-				.shot(84, Point.at(684.9, 17.9, 385.6), Point.at(683.6, 14.6, 391.4), Point.at(684.8, 17.8, 385.9), Point.at(683.6, 14.2, 391.6))
-				.fov(0.86)
+				.shot(84, Point.at(686.6, 18.5, 386.2), Point.at(683.9, 15.0, 391.4), Point.at(686.3, 18.4, 386.5), Point.at(683.9, 14.6, 391.8))
+				.fov(0.86).free()
 				.at(0, s -> s.actor("jorin").act("nod"))
-				.at(40, s -> s.walk(s.actor("jorin"), Where.map(683.4, 13.0, 393.8, 200.0F), 1.0, null))
+				.at(40, s -> s.walk(s.actor("jorin"), Where.map(683.6, 13.0, 393.8, 200.0F), 1.0, null))
 				.show(30, s -> s.sound("voyage.breath", PLATE, 1.0F, 0.8F))
-				.shot(120, Point.at(676.4, 19.0, 385.0), Point.at(684.0, 13.0, 397.0), Point.at(677.0, 21.0, 384.0), Point.at(687.0, 8.0, 400.0))
+				// Its head lies there like a step of the stairs. He walks up between the horns and turns round once more.
+				.shot(136, Point.at(677.0, 18.6, 387.0), Point.at(684.4, 14.6, 397.0), Point.at(677.6, 18.2, 388.0), Point.at(685.0, 16.0, 400.0))
 				.free()
 				.at(0, s -> {
+					RingFilms.rests(s);
 					Actor jorin = s.actor("jorin");
+					Vec3 brow = RingFilms.BROW;
 					jorin.stop();
-					jorin.act("");
-					jorin.ride(Track.from(683.4, 13.0, 395.0).to(14, 683.8, 12.4, 397.4).to(16, 684.6, 5.0, 399.4).to(20, 685.4, -4.0, 400.4).level(), () -> s.dismiss("jorin"));
+					jorin.pose(Actor.Pose.STAND).act("");
+					jorin.ride(Track.from(683.6, 13.0, 393.8).to(26, 684.2, 13.0, 396.4).to(24, 684.7, 13.9, 398.8).to(26, brow.x, brow.y, brow.z), () -> {
+						jorin.yaw = 180.0F;
+						jorin.headYaw = 180.0F;
+						jorin.pitch = 0.0F;
+						jorin.act("nod");
+					});
 				})
-				.at(6, Endings::dives)
-				.at(30, s -> s.effect("splash", new Vec3(684.6, 5.6, 399.0), 3.0))
-				.show(30, s -> s.sound("voyage.sea_memory", new Vec3(685.0, 6.0, 399.0), 1.6F, 0.7F))
-				.show(56, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 0.0, 400.0), 2.4F, 0.7F))
+				.show(84, s -> s.sound("voyage.breath", RingFilms.BROW, 1.4F, 0.8F))
+				// It takes him so gently that no wave runs.
+				.shot(176, Point.at(685.0, 17.3, 388.6), Point.at(685.0, 16.6, 401.0), Point.at(685.0, 18.0, 387.0), Point.at(685.0, 8.0, 402.0))
+				.free().without().fov(0.8)
+				.at(12, s -> {
+					Vec3 brow = RingFilms.BROW;
+					Vec3 at = RingFilms.REST;
+					s.actor("singer").ride(Track.from(at.x, at.y, at.z).to(130, at.x, at.y - 13.0, at.z + 1.0).to(34, at.x, at.y - 26.0, at.z + 2.0).tilt(-8.0, -8.0), () -> s.dismiss("singer"));
+					Actor jorin = s.actor("jorin");
+					jorin.ride(Track.from(brow.x, brow.y, brow.z).to(130, brow.x, brow.y - 13.0, brow.z + 1.0).to(34, brow.x, brow.y - 26.0, brow.z + 2.0).tilt(0.0, 0.0), () -> s.dismiss("jorin"));
+				})
+				.show(16, s -> s.sound("voyage.sea_memory", new Vec3(685.0, 6.0, 399.0), 1.6F, 0.7F))
+				.show(150, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 0.0, 400.0), 2.4F, 0.7F))
 				// Three seconds of nothing.
 				.shot(70, Point.at(690.0, 26.0, 398.0), Point.at(690.0, 5.0, 398.2), Point.at(690.0, 24.0, 398.0), Point.at(690.0, 5.0, 398.2))
 				.free().grey(0.3)

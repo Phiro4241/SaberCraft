@@ -97,7 +97,9 @@ public final class Morning {
 					if (s.has("tmp.m10.sat")) {
 						s.next();
 					}
-				}));
+				}, "rorrak"))
+				// (Whoever simply walks up the ramp has sat down as well.)
+				.until(s -> s.on(Where.FALCON));
 
 		quest.stage("supper")
 				.at("falcon.outside")
@@ -127,6 +129,15 @@ public final class Morning {
 	}
 
 	// --- The town ------------------------------------------------------------------------------------------------------
+
+	/** The ship on its pad, the ramp down (she lies there anyway; not so in a test). */
+	private static void docked(VoyageSession s) {
+		if (s.has("falcon.landed") && s.actor("falcon") == null) {
+			Actor ship = s.cast("falcon", "falcon", Where.of("town.dock.pad"));
+			ship.attentive = false;
+			ship.state = 1;
+		}
+	}
 
 	/** The foot of the ramp of the ship in the dock. */
 	private static final Vec3 RAMP = new Vec3(315.1, 80.0, 229.1);
@@ -174,6 +185,8 @@ public final class Morning {
 	}
 
 	private static void town(VoyageSession s) {
+		docked(s);
+
 		for (String overlay : List.of("town.water", "town.festive", "town.cups", "oldquay.open", "town.checkpoint.gone")) {
 			s.show(overlay, true);
 		}
@@ -461,8 +474,8 @@ public final class Morning {
 				.fov(0.74).without().free()
 				.at(0, s -> s.actor("elin").act("count"))
 				.say(18, "elin", "m10.hook.9")
-				.shot(180, Point.at(16.2, 8.4, 28.0), Point.at(14.73, 8.02, 29.6), Point.at(15.9, 8.3, 28.3), Point.at(14.73, 8.05, 29.6))
-				.fov(0.72).without().free()
+				.shot(180, Point.at(16.3, 8.85, 27.9), Point.at(14.73, 8.4, 29.6), Point.at(16.0, 8.75, 28.2), Point.at(14.73, 8.45, 29.6))
+				.fov(0.76).without().free()
 				.show(10, s -> far(s, 0))
 				.show(19, s -> far(s, 1))
 				.show(28, s -> far(s, 2))

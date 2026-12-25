@@ -107,6 +107,15 @@ final class Rock {
 		}
 	}
 
+	/** Rock that has just broken still glows: {@code share} of the open faces in a box becomes veins. */
+	static void glows(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, float share) {
+		c.fill(x0, y0, z0, x1, y1, z1, (x, y, z) -> {
+			BlockState s = c.get(x, y, z);
+			return (s == STONE || s == BAND) && Noise.hash(x, y, z, 77) < share
+					&& (c.isAir(x - 1, y, z) || c.isAir(x + 1, y, z) || c.isAir(x, y + 1, z) || c.isAir(x, y, z - 1) || c.isAir(x, y, z + 1)) ? VEIN : null;
+		});
+	}
+
 	/** A hollow that is closed on all sides whatever was there: a shell of rock, {@code thick} blocks, round it. */
 	static void cave(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, double thick, Shape in) {
 		for (int x = x0; x <= x1; x++) {

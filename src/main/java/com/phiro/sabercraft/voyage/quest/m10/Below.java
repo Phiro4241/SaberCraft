@@ -41,7 +41,7 @@ public final class Below {
 
 		quest.stage("way")
 				.at(s -> FOOT)
-				.goal(s -> s.has("w.choir.wall.broken") ? new Vec3(664.5, 22.6, 333.0) : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
+				.goal(s -> s.has("w.choir.wall.broken") ? s.pos().z < 320.0 ? new Vec3(657.6, 22.8, 321.0) : new Vec3(664.5, 22.6, 333.0) : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
 				.held()
 				.hour(5.95, true)
 				.tide(Quay.TIDE)

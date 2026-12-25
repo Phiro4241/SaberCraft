@@ -17,7 +17,10 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 /** Phase 34: the films from the lift down to the last stroke; how it ends is in {@link Endings}. */
 public final class RingFilms {
 	/** Where its body stands in the deep once it has risen, its head over the edge. */
-	static final Vec3 UP = new Vec3(690.0, 7.0, 407.0);
+	static final Vec3 UP = new Vec3(690.0, 22.0, 416.0);
+	/** Where its middle is while its head lies beside the plate behind the gap; one can stand between its horns ({@link #BROW}). */
+	static final Vec3 REST = new Vec3(685.0, 9.0, 421.0);
+	static final Vec3 BROW = new Vec3(685.0, 14.6, 401.0);
 	private static final double X = Ring.X;
 	private static final double Z = Ring.Z;
 
@@ -133,7 +136,7 @@ public final class RingFilms {
 	private static Film mother() {
 		return Film.of("m10.mother")
 				.stand(s -> Where.map(689.6, 21.0, 309.4, 90.0F))
-				.end(s -> Where.map(664.5, 19.0, 312.5, 25.0F))
+				.end(s -> Where.map(660.6, 21.0, 311.4, 18.0F))
 				.music("none")
 				.shot(92, Point.at(685.6, 23.0, 305.2), Point.at(690.6, 22.6, 312.8), Point.at(686.4, 22.7, 304.6), Point.at(690.6, 22.4, 311.0))
 				.radio(8, "kestrel", "m10.gate.shut")
@@ -178,25 +181,25 @@ public final class RingFilms {
 				.at(6, s -> s.actor("mother").act("sleep"))
 				.show(10, s -> s.sound("voyage.breath", null, 0.8F, 0.6F))
 				.radio(34, "kestrel", "m10.mother.3")
-				.shot(70, Point.at(659.8, 23.5, 308.0), Point.at(661.4, 22.4, 320.5), Point.at(660.0, 23.3, 309.4), Point.at(660.8, 22.4, 320.5))
+				.shot(70, Point.at(653.2, 23.9, 311.4), Point.at(658.6, 22.2, 317.5), Point.at(653.6, 23.7, 312.2), Point.at(658.0, 22.4, 319.2))
 				.free()
 				.at(0, s -> {
 					Actor mother = s.actor("mother");
 					mother.act("charge");
-					mother.ride(Track.from(674.0, 20.0, 306.0).to(12, 668.0, 19.6, 309.6).to(14, 661.4, 20.0, 316.4).level(), () -> mother.act("strike.slam"));
+					mother.ride(Track.from(672.0, 20.0, 307.0).to(12, 665.0, 20.4, 310.0).to(14, 658.6, 21.0, 314.6).level(), () -> mother.act("strike.slam"));
 				})
 				.show(2, s -> s.sound("voyage.mother_roar", new Vec3(672.0, 22.0, 306.0), 1.6F, 0.9F))
 				.at(27, s -> {
 					s.show("choir.wall.broken", true);
-					Vec3 at = new Vec3(658.6, 23.0, 321.0);
+					Vec3 at = new Vec3(657.6, 23.0, 319.6);
 					s.effect("blast", at, 3.4);
 					s.effect("debris", at, 4.0);
 					s.effect("dust", at.subtract(0.0, 1.6, 0.0), 5.0);
 				})
-				.show(27, s -> s.sound("voyage.crab_slam", new Vec3(659.0, 22.0, 320.0), 2.0F, 0.55F))
+				.show(27, s -> s.sound("voyage.crab_slam", new Vec3(658.0, 22.0, 319.0), 2.0F, 0.55F))
 				.show(28, s -> s.sound("voyage.quake", null, 0.8F, 1.0F))
 				.show(27, s -> s.shake(2.4, 34))
-				.shot(86, Point.at(660.2, 23.1, 311.4), Point.at(660.2, 22.4, 321.0), Point.at(660.6, 22.6, 316.2), Point.at(660.0, 22.3, 323.0))
+				.shot(86, Point.at(655.0, 23.3, 312.4), Point.at(657.6, 22.6, 321.0), Point.at(656.8, 22.7, 316.0), Point.at(658.2, 22.4, 323.0))
 				.free().without()
 				.at(0, s -> {
 					Actor mother = s.actor("mother");
@@ -205,7 +208,7 @@ public final class RingFilms {
 					mother.at(Where.map(669.0, 19.6, 308.6, -90.0F));
 					s.walk(mother, Where.map(678.0, 20.0, 304.6, 30.0F), 2.4, null);
 				})
-				.at(2, s -> s.effect("dust", new Vec3(659.6, 21.0, 319.4), 4.0))
+				.at(2, s -> s.effect("dust", new Vec3(657.6, 21.0, 319.4), 4.0))
 				.show(10, s -> s.sound("voyage.stone_1", new Vec3(690.0, 20.0, 350.0), 0.6F, 0.5F))
 				.at(85, s -> {
 					Actor mother = s.actor("mother");
@@ -222,8 +225,8 @@ public final class RingFilms {
 				.stand("choir.way")
 				.end("choir.way")
 				.music("music.voyage_choir")
-				.shot(130, Point.at(727.0, 30.4, 350.0), Point.at(X, 17.0, Z), Point.at(722.0, 28.4, 346.0), Point.at(X, 17.4, Z))
-				.fadeIn(24).free().fov(0.95, 0.88)
+				.shot(130, Point.at(690.5, 25.0, 339.0), Point.at(691.0, 17.6, Z), Point.at(690.6, 18.4, 344.6), Point.at(691.0, 17.8, Z))
+				.fadeIn(24).free().fov(0.9, 0.74)
 				.at(0, s -> {
 					for (int i = 1; i <= 5; i++) {
 						s.showNow("choir.tone." + i, true);
@@ -260,7 +263,7 @@ public final class RingFilms {
 				.fov(0.7)
 				.say(6, "thorne", "m10.awake.6")
 				.say(70, "jorin", "m10.awake.7")
-				.shot(132, Point.at(691.0, 17.5, 358.5), Point.at(691.1, 17.05, 360.5), Point.at(691.1, 17.4, 358.8), Point.at(691.0, 17.05, 360.5))
+				.shot(132, Point.at(691.0, 17.75, 358.1), Point.at(691.05, 17.42, 360.5), Point.at(691.1, 17.7, 358.4), Point.at(691.0, 17.44, 360.5))
 				.fov(0.62)
 				.at(30, s -> {
 					s.actor("thorne").hold("").act("beckon");
@@ -325,7 +328,7 @@ public final class RingFilms {
 				.fov(0.72, 0.66)
 				.say(6, "jorin", "m10.hush.1")
 				.show(10, s -> s.effect("sparks", new Vec3(X, 17.3, 360.6), 0.6))
-				.shot(104, Point.at(705.0, 29.5, 382.0), Point.at(X, 17.0, 360.5), Point.at(702.0, 27.0, 379.0), Point.at(X, 17.0, 360.5))
+				.shot(104, Point.at(690.5, 31.0, 338.6), Point.at(X, 16.4, 361.0), Point.at(690.5, 27.0, 337.6), Point.at(X, 16.8, 361.4))
 				.free().ease(Film.Ease.EVEN)
 				.at(12, s -> s.actor("jorin").act("cast"))
 				.at(30, s -> {
@@ -341,15 +344,15 @@ public final class RingFilms {
 				.at(0, s -> Ring.sits(s).act("listen"))
 				.say(10, "thorne", "m10.hush.2")
 				.at(70, s -> isa(s, 0.45F))
-				.shot(196, Point.by("thorne", 0.5, 1.05, 2.2), Point.by("thorne", -0.45, 0.8, 0.0), Point.by("thorne", 0.2, 1.0, 1.9), Point.by("thorne", -0.5, 0.78, 0.0))
-				.fov(0.76, 0.68).grey(0.35)
+				.shot(196, Point.by("thorne", 0.5, 1.15, 2.4), Point.by("thorne", -0.45, 0.98, 0.0), Point.by("thorne", 0.2, 1.15, 2.1), Point.by("thorne", -0.46, 1.0, 0.0))
+				.fov(0.78, 0.74).grey(0.35).free()
 				.at(0, s -> isa(s, 0.85F))
 				.at(0, s -> s.actor("thorne").lookAt(s.actor("m10.isa").eye(), 90.0F, false))
 				.say(8, "thorne", "m10.hush.3")
 				.say(62, "m10.isa", "m10.hush.4")
 				.say(134, "thorne", "m10.hush.5")
 				.at(140, s -> s.actor("thorne").act("handhold"))
-				.shot(130, Point.at(690.5, 23.4, 335.0), Point.at(X, 16.6, 362.0), Point.at(690.5, 21.6, 338.0), Point.at(X, 16.8, 362.0))
+				.shot(130, Point.at(690.5, 20.4, 341.0), Point.at(X, 17.0, 362.0), Point.at(690.5, 18.0, 345.0), Point.at(X, 17.6, 362.0))
 				.free().grey(0.25);
 
 		for (int i = 0; i < 9; i++) {
@@ -390,8 +393,8 @@ public final class RingFilms {
 				.end(s -> Where.map(X, 16.0, 355.6, 0.0F))
 				.music("none")
 				.unskippable()
-				.shot(128, Point.at(690.9, 16.5, 356.6), Point.at(690.5, 17.7, 361.6), Point.at(690.8, 16.6, 356.9), Point.at(690.5, 17.6, 361.6))
-				.fov(0.86).grey(0.3)
+				.shot(128, Point.at(692.3, 16.5, 356.9), Point.at(690.3, 17.4, 361.6), Point.at(692.1, 16.6, 357.2), Point.at(690.3, 17.4, 361.6))
+				.fov(0.86).grey(0.3).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.brain = null;
@@ -401,11 +404,11 @@ public final class RingFilms {
 				})
 				.say(10, "jorin", "m10.shell.1")
 				.show(4, s -> s.sound("voyage.breath", null, 1.2F, 0.8F))
-				.shot(124, Point.at(694.8, 16.45, 354.6), Point.at(693.4, 16.6, 357.4), Point.at(695.0, 16.7, 354.2), Point.at(693.4, 16.9, 357.4))
-				.fov(0.8).grey(0.25).without()
+				.shot(124, Point.at(695.3, 16.6, 354.9), Point.at(693.2, 16.6, 357.6), Point.at(695.5, 16.8, 354.5), Point.at(693.2, 16.95, 357.6))
+				.fov(0.8).grey(0.25).without().free()
 				.at(0, s -> {
 					// It has rolled out of the bag; the smallest of them kneels down to it.
-					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.6, 160.0F), 1.0F);
+					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.6, 205.0F), 1.0F);
 					kid.pose(Actor.Pose.KNEEL).hold("shell");
 				})
 				.show(2, s -> s.sound("voyage.salt_crunch", new Vec3(693.4, 16.0, 357.4), 0.8F, 1.5F))
@@ -414,7 +417,7 @@ public final class RingFilms {
 				.say(56, "pip", "m10.shell.2")
 				.show(88, s -> sing(s, 0))
 				.say(98, "sefa", "m10.shell.3")
-				.shot(132, Point.at(709.0, 25.0, 344.0), Point.at(X, 17.0, 360.0), Point.at(706.0, 23.0, 341.0), Point.at(X, 17.4, 360.0))
+				.shot(132, Point.at(690.5, 25.0, 339.6), Point.at(X, 17.0, 360.0), Point.at(691.6, 20.0, 343.0), Point.at(X, 18.0, 360.0))
 				.free().grey(0.12)
 				.show(0, s -> sing(s, 1))
 				.say(6, "bo", "m10.shell.4")
@@ -461,27 +464,41 @@ public final class RingFilms {
 
 	// --- What was down there ------------------------------------------------------------------------------------------------
 
-	/** It stands in the deep, its head over the edge, and sings. */
+	/** It has come up behind the broken edge, high over the stones, and looks down at them and sings. */
 	static Actor risen(VoyageSession s) {
+		s.showNow("choir.singer", true);
 		Actor singer = s.cast("singer", "singer", new Where(Where.PLANET, UP, 180.0F));
 		singer.attentive = false;
 		singer.safe = true;
-		singer.pitch = -58.0F;
+		singer.pitch = -14.0F;
+		singer.headPitch = 24.0F;
 		singer.act("sing");
+		return singer;
+	}
+
+	/** It has laid its head beside the last plate, and listens. */
+	static Actor rests(VoyageSession s) {
+		Actor singer = risen(s);
+		singer.at(new Where(Where.PLANET, REST, 180.0F));
+		singer.pitch = -8.0F;
+		singer.headPitch = 6.0F;
+		singer.act("look");
 		return singer;
 	}
 
 	private static Film rise() {
 		return Film.of("m10.rise")
-				.stand(s -> Where.map(X, 16.0, 367.0, 0.0F))
+				.stand(s -> Where.map(687.9, 16.0, 366.5, 0.0F))
 				.end(s -> Where.map(X, 16.0, 356.0, 0.0F))
 				.music("none")
 				.unskippable()
 				.shot(96, Point.at(690.5, 21.5, 352.0), Point.at(690.5, 15.0, 386.0), Point.at(690.5, 21.0, 356.0), Point.at(690.5, 13.0, 390.0))
+				.free()
 				.at(0, s -> {
+					s.showNow("choir.singer", true);
 					Actor jorin = s.actor("jorin");
 					jorin.brain = null;
-					jorin.at(Where.map(693.6, 16.0, 370.0, -5.0F));
+					jorin.at(Where.map(693.4, 16.0, 369.5, -5.0F));
 					jorin.look = "jorin:broken";
 					jorin.pose(Actor.Pose.KNEEL).hold("").act("");
 
@@ -497,37 +514,53 @@ public final class RingFilms {
 				.show(8, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 4.0, 397.0), 2.4F, 0.6F))
 				.show(20, s -> s.shake(0.7, 80))
 				.show(50, s -> s.sound("voyage.quake", null, 0.7F, 0.8F))
-				.shot(96, Point.at(676.0, 21.0, 376.0), Point.at(690.0, 5.0, 398.0), Point.at(677.0, 22.4, 375.0), Point.at(690.0, 9.0, 399.0))
-				.free()
+				// Down into the black water: first a few strings of light, then what they are strung on.
+				.shot(150, Point.at(690.4, 20.4, 385.0), Point.at(690.0, 3.0, 399.0), Point.at(690.4, 19.2, 385.8), Point.at(690.0, 9.0, 402.0))
+				.free().without().ease(Film.Ease.EVEN)
 				.at(0, s -> {
-					Actor singer = s.cast("singer", "singer", new Where(Where.PLANET, new Vec3(690.0, -34.0, 414.0), 180.0F));
+					Actor singer = s.cast("singer", "singer", new Where(Where.PLANET, new Vec3(690.0, -40.0, 412.0), 180.0F));
 					singer.attentive = false;
 					singer.safe = true;
-					singer.pitch = -70.0F;
-					singer.ride(Track.from(690.0, -34.0, 414.0).to(70, 690.0, -10.0, 411.0).to(60, 690.0, 8.0, 408.0).to(40, UP.x, UP.y, UP.z), null);
+					singer.pitch = -72.0F;
+					singer.headPitch = 0.0F;
+					singer.act("look");
+					singer.ride(Track.from(690.0, -40.0, 412.0).to(60, 690.0, -28.0, 411.5).to(50, 690.0, -13.0, 411.0).to(50, 690.0, 0.0, 411.0).tilt(-74.0, -68.0), null);
 				})
-				.at(40, s -> s.effect("splash", new Vec3(690.0, 5.4, 397.0), 6.0))
-				.at(56, s -> s.effect("spray", new Vec3(690.0, 6.0, 396.0), 8.0))
-				.show(38, s -> s.sound("voyage.geyser", new Vec3(690.0, 5.0, 397.0), 2.0F, 0.6F))
-				.shot(150, Point.at(690.5, 17.2, 362.4), Point.at(690.5, 20.0, 392.0), Point.at(690.5, 17.4, 361.0), Point.at(690.2, 32.0, 394.0))
-				.fov(1.0, 1.08)
-				.at(20, s -> s.effect("spray", new Vec3(690.0, 16.0, 392.0), 9.0))
-				.at(74, s -> risen(s).act("look"))
-				.show(20, s -> s.shake(1.6, 50))
-				.show(60, s -> s.sound("voyage.sea_memory", null, 1.2F, 0.8F))
-				.shot(134, Point.at(695.5, 17.0, 373.0), Point.at(693.5, 17.1, 369.8), Point.at(695.2, 17.0, 373.0), Point.at(693.5, 17.15, 369.8))
-				.fov(0.74)
+				.show(30, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 2.0, 398.0), 2.4F, 0.5F))
+				.at(72, s -> s.effect("splash", new Vec3(690.0, 5.4, 400.0), 7.0))
+				.at(84, s -> s.effect("spray", new Vec3(690.0, 7.0, 399.0), 8.0))
+				.at(110, s -> s.effect("spray", new Vec3(690.0, 10.0, 399.0), 9.0))
+				.show(70, s -> s.sound("voyage.geyser", new Vec3(690.0, 5.0, 397.0), 2.0F, 0.6F))
+				.show(72, s -> s.shake(1.8, 70))
+				// Two small ones on a stone floor, and between them it does not stop coming up.
+				.shot(196, Point.at(690.5, 16.8, 361.0), Point.at(690.3, 19.0, 392.0), Point.at(690.5, 16.7, 363.2), Point.at(690.1, 27.0, 393.0))
+				.free().fov(0.68, 0.76)
+				.at(0, s -> {
+					Actor singer = s.actor("singer");
+					singer.ride(Track.from(690.0, 0.0, 411.0).to(70, 690.0, 13.0, 412.0).to(60, 690.0, 21.0, 414.6).to(50, UP.x, UP.y, UP.z).tilt(-68.0, -14.0), null);
+				})
+				.at(6, s -> s.effect("spray", new Vec3(690.0, 14.0, 393.0), 9.0))
+				.at(34, s -> s.effect("spray", new Vec3(690.0, 18.0, 393.0), 9.0))
+				.at(96, s -> s.actor("singer").lookAt(new Vec3(690.5, 12.0, 372.0), 60.0F, false))
+				.show(4, s -> s.shake(1.4, 90))
+				.show(40, s -> s.sound("voyage.sea_memory", null, 1.2F, 0.8F))
+				.show(120, s -> s.sound("voyage.breath", new Vec3(690.0, 24.0, 392.0), 2.0F, 0.4F))
+				.shot(134, Point.at(695.5, 17.0, 373.0), Point.at(693.4, 17.1, 369.4), Point.at(695.2, 17.0, 372.8), Point.at(693.4, 17.15, 369.4))
+				.fov(0.74).free()
+				.at(0, s -> risen(s).act("look"))
 				.say(14, "jorin", "m10.rise.1")
 				.say(78, "jorin", "m10.rise.2")
-				.shot(168, Point.at(714.0, 28.0, 372.0), Point.at(690.0, 26.0, 393.0), Point.at(710.0, 22.0, 366.0), Point.at(690.0, 28.0, 392.0))
-				.free()
+				// It opens its mouth; everything that can sing sings.
+				.shot(190, Point.at(690.5, 22.6, 354.0), Point.at(690.0, 23.0, 392.0), Point.at(690.5, 31.0, 345.0), Point.at(690.0, 20.0, 390.0))
+				.free().fov(0.7, 0.86)
 				.at(10, s -> s.actor("singer").act("sing"))
-				.at(16, s -> s.showNow("choir.awake", true))
+				.at(24, s -> s.showNow("choir.awake", true))
 				.show(12, s -> s.sound("voyage.singer_call", new Vec3(690.0, 30.0, 392.0), 3.0F, 0.8F))
-				.show(16, s -> s.sound("voyage.choir_awake", new Vec3(X, 18.0, Z), 1.6F, 0.9F))
+				.show(24, s -> s.sound("voyage.choir_awake", new Vec3(X, 18.0, Z), 1.6F, 0.9F))
+				.show(24, s -> Fx.draw(s, "ring", new Vec3(690.0, 16.2, 386.0), new Vec3(690.0, 16.2, 386.0), 40.0, 44, 0xFFD88A))
 				.show(18, s -> s.shake(0.8, 90))
-				.shot(210, Point.by("thorne", 0.9, 1.1, 2.9), Point.by("thorne", -0.4, 0.82, 0.0), Point.by("thorne", 1.5, 1.7, 4.6), Point.by("thorne", -0.4, 0.8, 0.0))
-				.fov(0.8)
+				.shot(210, Point.by("thorne", 0.6, 1.2, 2.3), Point.by("thorne", -0.4, 0.94, 0.0), Point.by("thorne", 0.9, 1.35, 3.1), Point.by("thorne", -0.4, 0.92, 0.0))
+				.fov(0.8).free()
 				.at(0, s -> {
 					Ring.sits(s).act("listen");
 					isa(s, 0.9F);
@@ -538,17 +571,18 @@ public final class RingFilms {
 				.at(124, s -> isa(s, 0.15F))
 				.at(140, s -> s.dismiss("m10.isa"))
 				.show(140, s -> s.sound("voyage.lamp_out", Where.of("choir.thorne.seat").at(), 0.5F, 1.2F))
-				.shot(120, Point.at(691.6, 17.6, 367.2), Point.at(693.4, 17.2, 370.0), Point.at(691.2, 17.7, 367.6), Point.at(693.4, 17.7, 370.0))
-				.fov(0.8)
-				.at(0, s -> s.actor("jorin").yaw = 120.0F)
+				.shot(130, Point.at(691.7, 17.0, 367.5), Point.at(693.3, 17.1, 369.5), Point.at(691.3, 17.3, 367.0), Point.at(693.3, 17.4, 369.5))
+				.fov(0.8).free()
+				.at(0, s -> s.actor("jorin").yaw = 138.0F)
+				.at(0, s -> s.effect("glow", new Vec3(692.0, 17.4, 367.4), 0.6))
 				.say(12, "jorin", "m10.rise.3")
-				.at(70, s -> {
+				.at(74, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.look = "jorin:bare";
 					jorin.pose(Actor.Pose.STAND);
 					jorin.hold("ringsaber");
 				})
-				.show(70, s -> s.sound("saber.dark.ignite", new Vec3(693.6, 17.4, 370.0), 1.2F, 0.8F));
+				.show(74, s -> s.sound("saber.dark.ignite", new Vec3(693.4, 17.4, 369.5), 1.2F, 0.8F));
 	}
 
 	// --- The last stroke ------------------------------------------------------------------------------------------------------------
@@ -587,8 +621,13 @@ public final class RingFilms {
 				})
 				.show(26, s -> s.sound("voyage.pillar_sink", new Vec3(683.0, 14.0, 392.0), 2.0F, 0.7F))
 				.show(28, s -> s.shake(1.4, 40))
-				.shot(96, Point.at(685.2, 17.9, 385.8), Point.at(683.6, 13.8, 391.2), Point.at(685.0, 17.8, 386.0), Point.at(683.6, 14.2, 391.2))
-				.fov(0.86)
+				.shot(150, Point.at(684.9, 18.0, 386.2), Point.at(683.9, 14.2, 392.4), Point.at(684.8, 17.7, 387.0), Point.at(684.0, 14.8, 393.0))
+				.fov(0.94).free().without()
+				.at(0, s -> {
+					Actor singer = risen(s);
+					singer.act("look");
+					singer.ride(Track.from(687.0, 19.0, 419.0).to(70, REST.x, REST.y + 1.0, REST.z).to(24, REST.x, REST.y, REST.z).tilt(-14.0, -8.0), () -> rests(s));
+				})
 				.at(20, s -> s.actor("jorin").pose(Actor.Pose.STAND))
 				.show(10, s -> s.sound("voyage.rope_creak", new Vec3(683.0, 13.0, 392.0), 1.0F, 0.5F))
 				.say(40, "jorin", "m10.fall.1");

@@ -1,0 +1,18 @@
+# Other mornings: he stayed there; he went; who is dead, who is gone.
+enter m10.morning c2.taken.wenna,c2.jorin.quay,c2.hale.left,c2.hale.dead,c2.oswin.dead,c2.mira.gone,c2.mother.killed,c2.ilyra.blame,skills
+lang en
+wait 80; at 339.4 86 266.4 -80 10; wait 20; shot mAk_1
+look @wenna; talk wenna; wait 40; shot mAk_2; through 1 1 1
+at 343.6 86 265.6 90 30; wait 6; use m10.helmet; wait 40; shot mAk_3; through 1 1
+at 345 86 270 180 25; wait 20; shot mAk_4
+at 336.5 86 263.6 -90 5; wait 10; look @sefa; talk sefa; wait 60; shot mAk_5; through 1 1 1; expect m10.book
+at 311 86 264 -90 8; wait 20; shot mAk_6
+at 324 86 265 90 8; wait 20; shot mAk_7
+at 349 66 293 -80 5; wait 20; shot mAk_8
+tp house.frame 3 0 0; look house.frame; wait 60; shot mAk_9; use m10.frame; through 1 1 1; expect m10.frame
+enter m10.morning c2.taken.elin,c2.jorin.deep,c2.lamp.lit,c2.hale.left,c2.hale.found,c2.tamsin,c2.thorne.seal,c2.ilyra.forgive,skills
+wait 80; at 345 86 265 -100 8; wait 20; shot mAk_10
+look @wenna; talk wenna; wait 40; shot mAk_11; through 1 1 1
+at 343.6 86 270 90 14; wait 10; look @hale; wait 5; shot mAk_12; talk hale; wait 40; shot mAk_13; through 1
+at 311 86 264 -90 8; wait 20; look @oswin; shot mAk_14; talk oswin; through 1
+at 336.5 86 263.6 -90 5; wait 10; talk sefa; wait 60; shot mAk_15; through 1 1 1
