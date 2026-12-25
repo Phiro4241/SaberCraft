@@ -1,5 +1,477 @@
 package com.phiro.sabercraft.voyage;
 
-/** Phase 34: The speeder and the boat. */
+import java.util.List;
+import java.util.function.Consumer;
+
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.voyage.vehicle.Chase;
+import com.phiro.sabercraft.voyage.vehicle.Course;
+import com.phiro.sabercraft.voyage.vehicle.Race;
+import com.phiro.sabercraft.voyage.vehicle.RideBody;
+
+/**
+ * Phase 34: the player's speeder and boat, races and chases.
+ *
+ * <p>Who moves what: the player's own vehicle is reckoned by their client ({@code RideClient}, with
+ * {@link RideBody}), and the player's position goes to the server with the game's own move messages.
+ * So steering answers in the same frame and nothing is ever pulled back; the server only knows that
+ * the player rides (then it lets them float and pass) and where they are. Everyone else's vehicles
+ * are driven by the server and drawn between its words like all actors.
+ *
+ * <p>{@code has.speeder}: the player owns one; it stands where it was left ({@code c.speeder.*}), is
+ * mounted with the use key and comes when called ({@link #call}). {@code up.speeder.engine},
+ * {@code up.speeder.grip}, {@code up.speeder.shield} make it better, {@code speeder.paint} is its paint.
+ */
 public final class Vehicles implements Feature {
+	/** Its key among the actors, and of the thing to use it. */
+	public static final String SPEEDER = "own.speeder";
+	private static final String MOUNT = "ride.speeder";
+
+	/** What is going on with vehicles in a session. */
+	static final class Riding {
+		boolean on;
+		boolean boat;
+		boolean lock;
+		/** The speeder hangs over the fog too. */
+		boolean fog;
+		int age;
+		@Nullable Race race;
+		@Nullable Chase chase;
+		boolean parked;
+	}
+
+	private static Riding of(VoyageSession s) {
+		return s.data(Riding.class, Riding::new);
+	}
+
+	// --- For the story ---------------------------------------------------------------------------------
+
+	/** Whether the player rides something now. */
+	public static boolean riding(VoyageSession s) {
+		return of(s).on;
+	}
+
+	/** Whether that is the boat. */
+	public static boolean boating(VoyageSession s) {
+		return of(s).on && of(s).boat;
+	}
+
+	/** Parks the player's speeder at a place (and gives it to them, if they had none). */
+	public static void park(VoyageSession s, Where where) {
+		s.set("has.speeder");
+		keep(s, where.at(), where.yaw());
+		Riding r = of(s);
+
+		if (!r.on) {
+			r.parked = false;
+		}
+	}
+
+	/** The player sits on their speeder at once, where they stand (behind black or as a scene begins). */
+	public static void speeder(VoyageSession s) {
+		speeder(s, false);
+	}
+
+	/** lock: they cannot get off (a scene, a race). */
+	public static void speeder(VoyageSession s, boolean lock) {
+		s.set("has.speeder");
+		mount(s, false, lock, s.pos(), s.player().getYRot());
+	}
+
+	public static void speeder(VoyageSession s, Where where, boolean lock) {
+		s.set("has.speeder");
+		s.tp(where);
+		mount(s, false, lock, where.at(), where.yaw());
+	}
+
+	/** The player stands in the boat at a place on the fog; it floats at the height of the tide. */
+	public static void boat(VoyageSession s, Where where, boolean lock) {
+		s.tp(where);
+		mount(s, true, lock, where.at(), where.yaw());
+	}
+
+	/** The boat where the player is. */
+	public static void boat(VoyageSession s) {
+		mount(s, true, false, s.pos(), s.player().getYRot());
+	}
+
+	/** Whether the speeder hangs over the fog as over ground (else it dives into it). */
+	public static void overFog(VoyageSession s, boolean on) {
+		of(s).fog = on;
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "fog");
+		tag.putBoolean("fog", on);
+		s.cue("ride", tag);
+	}
+
+	/** Gets the player off, if they ride. The speeder stays there. */
+	public static void off(VoyageSession s) {
+		Riding r = of(s);
+
+		if (!r.on) {
+			return;
+		}
+
+		boolean boat = r.boat;
+		r.on = false;
+		r.lock = false;
+		s.player().noPhysics = false;
+
+		if (!boat) {
+			keep(s, s.pos(), s.player().getYRot());
+			r.parked = false;
+		}
+
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "off");
+		s.cue("ride", tag);
+		s.dirty();
+	}
+
+	/** Calls the speeder to the player. Returns whether it came (outside, with room, not in a fight). */
+	public static boolean call(VoyageSession s) {
+		Riding r = of(s);
+
+		if (!s.has("has.speeder") || r.on || !s.on(Where.PLANET) || s.filming() || s.talking() || s.failing()) {
+			return false;
+		}
+
+		OsmaraMap.Zone room = OsmaraMap.get().zone(s.pos(), "");
+		ServerLevel level = s.level();
+		Vec3 here = s.world(s.pos());
+
+		if (room != null && room.indoors() || !level.canSeeSky(net.minecraft.core.BlockPos.containing(here.add(0.0, 1.5, 0.0)))) {
+			s.hint("hint.speeder.inside");
+			return false;
+		}
+
+		Vec3 place = RideBody.room(level, here, s.player().getYRot(), 3.0, 9.0);
+
+		if (place == null) {
+			s.hint("hint.speeder.room");
+			return false;
+		}
+
+		// It comes from a little way off, over the ground, and stops there.
+		float yaw = Where.look(here, place) + 90.0F;
+		Vec3 to = s.local(place);
+		keep(s, to, yaw);
+		r.parked = false;
+		show(s, r);
+		Actor actor = s.actor(SPEEDER);
+
+		if (actor != null) {
+			double a = Math.toRadians(yaw);
+			Vec3 from = to.add(Math.sin(a) * 26.0, 3.0, -Math.cos(a) * 26.0);
+			actor.at(new Where(Where.PLANET, from, yaw));
+			actor.ride(Track.from(from.x, from.y, from.z).to(26, to.x + Math.sin(a) * 3.0, to.y + 0.7, to.z - Math.cos(a) * 3.0).to(16, to.x, to.y, to.z).level(), null);
+		}
+
+		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);
+		return true;
+	}
+
+	/**
+	 * A race along {@code race.<course>.0..n} against rivals (looks of people; none: against the clock and
+	 * the ghost of the best time). The player is put on the start; {@code then} hears how it ended.
+	 */
+	public static void race(VoyageSession s, String course, List<String> rivals, Consumer<Race.Result> then) {
+		Course c = Course.of(course);
+
+		if (c == null) {
+			com.phiro.sabercraft.SaberCraft.LOGGER.warn("Voyage: no course {}", course);
+			then.accept(new Race.Result(1, 0, false, false));
+			return;
+		}
+
+		race(s, c, rivals, then);
+	}
+
+	public static void race(VoyageSession s, Course course, List<String> rivals, Consumer<Race.Result> then) {
+		Riding r = of(s);
+		stopGames(s, r);
+		r.race = new Race(s, course, rivals, then);
+	}
+
+	/**
+	 * After someone on a speeder along a course ({@code chase.<course>.0..n} or its whole name): they keep
+	 * ahead, throw things, the ground bursts; who falls too far back loses them ({@code fail.lost}).
+	 * {@code then}: the end of the course is reached.
+	 */
+	public static Chase chase(VoyageSession s, Actor actor, String course, Runnable then) {
+		Course c = Course.of(course);
+
+		if (c == null) {
+			c = Course.of("chase." + course);
+		}
+
+		if (c == null) {
+			throw new IllegalArgumentException("No course " + course);
+		}
+
+		return chase(s, actor, c, then);
+	}
+
+	public static Chase chase(VoyageSession s, Actor actor, Course course, Runnable then) {
+		Riding r = of(s);
+		stopGames(s, r);
+		r.chase = new Chase(s, actor, course, then);
+		return r.chase;
+	}
+
+	/** Whether a race or a chase is on. */
+	public static boolean playing(VoyageSession s) {
+		return of(s).race != null || of(s).chase != null;
+	}
+
+	// --- Within -----------------------------------------------------------------------------------------
+
+	/** Puts the player on it and tells their client, which takes over from here. */
+	public static void mount(VoyageSession s, boolean boat, boolean lock, Vec3 at, float yaw) {
+		Riding r = of(s);
+		r.on = true;
+		r.boat = boat;
+		r.lock = lock;
+		r.age = 0;
+		r.parked = false;
+		s.unspot(MOUNT);
+
+		if (s.actor(SPEEDER) instanceof Actor actor && !boat) {
+			s.remove(actor);
+		}
+
+		s.player().noPhysics = true;
+		Vec3 world = s.world(at);
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "on");
+		VoyageSession.put(tag, world);
+		tag.putFloat("yaw", yaw);
+		tag.putBoolean("boat", boat);
+		tag.putBoolean("lock", lock);
+		tag.putBoolean("fog", r.fog);
+		tag.putInt("paint", s.count("speeder.paint"));
+		tag.putFloat("engine", s.has("up.speeder.engine") ? 0.12F : 0.0F);
+		tag.putFloat("grip", s.has("up.speeder.grip") ? 0.35F : 0.0F);
+		s.cue("ride", tag);
+
+		if (!s.has("seen.ride." + (boat ? "boat" : "speeder"))) {
+			s.set("seen.ride." + (boat ? "boat" : "speeder"));
+			tag = new CompoundTag();
+			tag.putString("what", "keys");
+			s.cue("ride", tag);
+		}
+	}
+
+	/** Whether the player may get off now. */
+	public static void lock(VoyageSession s, boolean lock) {
+		of(s).lock = lock;
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "lock");
+		tag.putBoolean("lock", lock);
+		s.cue("ride", tag);
+	}
+
+	/** Something pushes the player's vehicle (blocks a tick), and slows it: a hit, a geyser. */
+	public static void push(VoyageSession s, Vec3 way, double slow) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "push");
+		VoyageSession.put(tag, way);
+		tag.putDouble("slow", slow);
+		s.cue("ride", tag);
+	}
+
+	private static void keep(VoyageSession s, Vec3 at, float yaw) {
+		s.count("speeder.x", (int) Math.round(at.x * 10.0));
+		s.count("speeder.y", (int) Math.round(at.y * 10.0));
+		s.count("speeder.z", (int) Math.round(at.z * 10.0));
+		s.count("speeder.yaw", Math.floorMod(Math.round(yaw), 360));
+	}
+
+	/** Lets the speeder stand where it was left, with the thing to use it. */
+	private static void show(VoyageSession s, Riding r) {
+		if (r.parked || r.on || !s.has("has.speeder") || s.count("speeder.y") == 0) {
+			return;
+		}
+
+		r.parked = true;
+		Vec3 at = new Vec3(s.count("speeder.x") / 10.0, s.count("speeder.y") / 10.0, s.count("speeder.z") / 10.0);
+		Actor actor = new Actor(SPEEDER, "speeder:" + s.count("speeder.paint"), new Where(Where.PLANET, at, s.count("speeder.yaw")));
+		actor.radius = 0.8F;
+		actor.height = 1.3F;
+		actor.attentive = false;
+		s.add(actor);
+		s.spot(new Spot(MOUNT, Where.PLANET, at.add(0.0, 0.85, 0.0)).radius(1.35F).reach(4.2F)).quest = "";
+	}
+
+	private static void stopGames(VoyageSession s, Riding r) {
+		if (r.race != null) {
+			r.race.stop(s);
+			r.race = null;
+		}
+
+		if (r.chase != null) {
+			r.chase.stop(s);
+			r.chase = null;
+		}
+	}
+
+	/** Ends a race or a chase without a word. */
+	public static void stopGame(VoyageSession s) {
+		stopGames(s, of(s));
+	}
+
+	@Override
+	public void begin(VoyageSession s) {
+		// (After a failure or a new start of a stage everything a session kept is gone; the client is told.)
+		Riding r = of(s);
+		r.on = false;
+		s.player().noPhysics = false;
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "off");
+		tag.putBoolean("quiet", true);
+		s.cue("ride", tag);
+		tag = new CompoundTag();
+		tag.putString("what", "clear");
+		s.cue("ride.game", tag);
+		show(s, r);
+	}
+
+	@Override
+	public void end(VoyageSession s) {
+		Riding r = of(s);
+		stopGames(s, r);
+
+		if (r.on) {
+			if (!r.boat) {
+				keep(s, s.pos(), s.player().getYRot());
+			}
+
+			r.on = false;
+			s.player().noPhysics = false;
+			CompoundTag tag = new CompoundTag();
+			tag.putString("what", "off");
+			tag.putBoolean("quiet", true);
+			s.cue("ride", tag);
+		}
+	}
+
+	@Override
+	public void tick(VoyageSession s) {
+		Riding r = of(s);
+		show(s, r);
+
+		if (r.race != null && !s.failing() && !r.race.tick(s)) {
+			Race race = r.race;
+			r.race = null;
+			race.stop(s);
+			race.tell(s);
+		}
+
+		if (r.chase != null && !s.failing() && !r.chase.tick(s)) {
+			Chase chase = r.chase;
+			r.chase = null;
+			chase.stop(s);
+			chase.tell(s);
+		}
+
+		if (!r.on) {
+			if (com.phiro.sabercraft.voyage.vehicle.Craft.onLift(s)) {
+				// (A lift carries the player on their own side.)
+				s.player().noPhysics = true;
+				s.player().resetFallDistance();
+			}
+
+			return;
+		}
+
+		r.age++;
+		ServerPlayer player = s.player();
+
+		if (!s.on(Where.PLANET) && !s.on(Where.SPACE)) {
+			off(s);
+			return;
+		}
+
+		player.noPhysics = true;
+		player.resetFallDistance();
+		player.connection.resetFlyingTicks();
+
+		// Where it is found if the game ends now.
+		if (!r.boat && r.age % 40 == 0) {
+			keep(s, s.pos(), player.getYRot());
+		}
+	}
+
+	@Override
+	public boolean use(VoyageSession s, Spot spot) {
+		if (!spot.id.equals(MOUNT)) {
+			return false;
+		}
+
+		Actor actor = s.actor(SPEEDER);
+		Vec3 at = actor == null ? spot.at.add(0.0, -0.85, 0.0) : actor.pos();
+		mount(s, false, false, at, actor == null ? s.count("speeder.yaw") : actor.yaw);
+		return true;
+	}
+
+	@Override
+	public boolean action(VoyageSession s, String action, String text, CompoundTag data) {
+		Riding r = of(s);
+
+		switch (action) {
+			case "ride.off" -> {
+				if (r.on && !r.lock) {
+					boolean boat = r.boat;
+					r.on = false;
+					s.player().noPhysics = false;
+
+					if (!boat) {
+						// (Where it stands says the client, near where the player is.)
+						Vec3 at = new Vec3(data.getDoubleOr("x", 0.0), data.getDoubleOr("y", 0.0), data.getDoubleOr("z", 0.0));
+						Vec3 local = s.local(at);
+
+						if (local.distanceTo(s.pos()) > 8.0) {
+							local = s.pos();
+						}
+
+						keep(s, local, data.getFloatOr("yaw", s.player().getYRot()));
+						r.parked = false;
+					}
+
+					s.dirty();
+				} else if (r.on) {
+					// (It asked too late: it still rides.)
+					mount(s, r.boat, r.lock, s.pos(), s.player().getYRot());
+				}
+
+				return true;
+			}
+			case "ride.call" -> {
+				call(s);
+				return true;
+			}
+			case "ride.hit" -> {
+				if (r.on && !s.filming()) {
+					float hard = Mth.clamp(data.getFloatOr("speed", 0.0F), 0.0F, 2.0F) - 0.75F;
+
+					if (hard > 0.0F && !s.has("up.speeder.shield")) {
+						s.player().hurtServer(s.level(), s.level().damageSources().flyIntoWall(), hard * 5.0F);
+					}
+				}
+
+				return true;
+			}
+			default -> {
+				return r.race != null && r.race.action(s, action) || r.chase != null && r.chase.action(s, action);
+			}
+		}
+	}
 }

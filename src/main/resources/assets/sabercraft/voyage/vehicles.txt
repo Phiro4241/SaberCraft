@@ -1,0 +1,54 @@
+# Riding, races, chases, flying. (Phase 34)
+
+$use.ride.speeder = Aufsteigen | Get on
+$hint.speeder.inside = Hier drin hört dich kein Speeder. Geh nach draußen. | No speeder can hear you in here. Go outside.
+$hint.speeder.room = Hier ist zu wenig Platz für deinen Speeder. | There isn't enough room for your speeder here.
+$hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.
+$fail.lost = Du hast die Spur verloren. | You have lost the trail.
+
+# The keys.
+$ride.key.go = Gas geben | Speed up
+$ride.key.brake = Bremsen, zurück | Brake, back up
+$ride.key.steer = Lenken | Steer
+$ride.key.boost = Schub | Boost
+$ride.key.hop = Hüpfen | Hop
+$ride.key.off = Absteigen | Get off
+$ride.close = Haarscharf | That was close
+
+# Races.
+$race.go = Los | Go
+$race.place = Platz %s/%s | Place %s/%s
+$race.missed = Tor verpasst. Fahr zurück. | You missed a gate. Turn around.
+$race.giveup = Aufgeben | Give up
+$race.won = Gewonnen | You win
+$race.finished = Platz %s | Place %s
+$race.home = Im Ziel | Finished
+$race.best = Neue Bestzeit | New best time
+
+# At the guns and in the fighter.
+$flight.mouse = Maus | Mouse
+$flight.key.aim = Zielen | Aim
+$flight.key.steer = Lenken | Steer
+$flight.key.fire = Schießen | Fire
+$flight.key.speed = Schneller, langsamer | Faster, slower
+$flight.key.slide = Zur Seite gleiten | Slide sideways
+$flight.key.boost = Schub | Boost
+$flight.key.roll = Rolle, weicht Schüssen aus | Roll, dodges shots
+$flight.key.torpedo = Torpedo, wenn das Ziel erfasst ist | Torpedo, once the target is locked
+$flight.key.view = Ansicht wechseln | Change the view
+$flight.hull = Hülle | Hull
+$flight.shield = Schild | Shield
+$flight.wave = Angriff %s von %s | Attack %s of %s
+$flight.task.fight = Schieß die Jäger ab | Shoot down the fighters
+$flight.task.escort = Beschütze die Frachter | Protect the freighters
+$flight.task.canyon.go = Flieg in das Wrack | Fly into the wreck
+$flight.task.canyon = Durch das Wrack | Through the wreck
+$flight.task.core.go = Flieg in die Station | Fly into the station
+$flight.task.core.in = Zum Kern | To the core
+$flight.task.core.couplings = Zerstöre die Kupplungen | Destroy the couplings
+$flight.task.core.open = Der Kern liegt offen. Schieß | The core is open. Fire
+$flight.task.core.out = Raus hier | Get out
+$flight.mark.wreck = Wrack | Wreck
+$flight.mark.relay = Station | Station
+$flight.mark.core = Kern | Core
+$flight.mark.out = Ausgang | Way out

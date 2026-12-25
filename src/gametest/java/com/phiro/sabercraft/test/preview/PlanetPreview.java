@@ -45,6 +45,9 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
  * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
+ * --zoom f                               models f times as large
+ * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
+ * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
  * --check                                builds everything, reports, looks for faults
  * </pre>
  */
@@ -56,6 +59,8 @@ public final class PlanetPreview {
 	private static double tide = -1.0;
 	private static boolean fog = true;
 	private static double tilt = 0.55;
+	private static double zoom = 1.0;
+	private static double @Nullable [] air;
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
 
@@ -82,6 +87,20 @@ public final class PlanetPreview {
 				case "--no-fog" -> fog = false;
 				case "--backs" -> Raster.backs = true;
 				case "--tilt" -> tilt = Double.parseDouble(args[++i]);
+				case "--zoom" -> zoom = Double.parseDouble(args[++i]);
+				case "--air" -> air = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+				case "--fight" -> {
+					// --fight what,ticks[,ticks...] out.png: a fight in space played by itself for so long.
+					SpacePreview.fight(args[++i], width, height, atlas, args[++i]);
+					done(args[i], start);
+				}
+				case "--space" -> {
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					int[] done = AirPreview.space(width, height, new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 70.0, 40.0);
+					var image = new java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_RGB);
+					image.setRGB(0, 0, width, height, done, 0, width);
+					javax.imageio.ImageIO.write(image, "png", new java.io.File(args[++i]));
+				}
 				case "--size" -> {
 					String[] s = args[++i].split("x");
 					width = Integer.parseInt(s[0]);
@@ -313,9 +332,10 @@ public final class PlanetPreview {
 		z0 = Math.floorDiv(z0, 16) * 16;
 		int n = Math.floorDiv(r * 2 + 31, 16) * 16;
 		Cells cells = new Cells(map, x0, z0, n);
-		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog));
+		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog && air == null));
 		cells.draw(raster, eye);
-		save(raster.finish(), width, height, out);
+		int[] pixels = raster.finish();
+		save(air == null ? pixels : AirPreview.paint(pixels, raster.depth(), width, height, eye, yaw, pitch, fov, hour, tide, air), width, height, out);
 	}
 
 	/** A model on a neutral floor, seen from its front right and its back left. */
@@ -342,9 +362,9 @@ public final class PlanetPreview {
 		for (int side = 0; side < 2; side++) {
 			double yaw = side == 0 ? 145.0 : -35.0;
 			double angle = Math.toRadians(yaw);
-			double back = size * 1.3 + 0.35;
-			Vec3 eye = middle.add(Math.sin(angle) * back, size * tilt, -Math.cos(angle) * back);
-			double pitch = Math.toDegrees(Math.atan2(size * tilt, back));
+			double back = (size * 1.3 + 0.35) / zoom;
+			Vec3 eye = middle.add(Math.sin(angle) * back, size * tilt / zoom, -Math.cos(angle) * back);
+			double pitch = Math.toDegrees(Math.atan2(size * tilt / zoom, back));
 			Raster raster = new Raster(w, height, eye, yaw, pitch, 50.0, new Sky(13.0, -1.0, false));
 
 			for (int x = -8; x < 8; x++) {
@@ -404,6 +424,11 @@ public final class PlanetPreview {
 		float cos = (float) Math.cos(Math.toRadians(yaw));
 		float sin = (float) Math.sin(Math.toRadians(yaw));
 		return (layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			if (layer == MeshBuilder.Layer.LIGHT) {
+				// (Added light cannot be shown here.)
+				return;
+			}
+
 			BlockQuads.Quad quad = new BlockQuads.Quad();
 
 			for (int i = 0; i < 4; i++) {

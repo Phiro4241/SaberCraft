@@ -18,15 +18,30 @@ import net.minecraft.world.level.LightLayer;
  */
 public final class MeshPainter {
 	private final Map<MeshBuilder.Layer, Mesh> meshes = new EnumMap<>(MeshBuilder.Layer.class);
+	/** The corners of what was drawn: least x y z, most x y z. */
+	private final float[] box = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
 
 	/** A pen that draws into these meshes. */
 	public MeshBuilder pen() {
-		return new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> this.meshes.computeIfAbsent(layer, l -> new Mesh()).add(xyzuv, nx,
-				ny, nz, colours, lightMode, fixedLight, anim, samples));
+		return new MeshBuilder((layer, xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			for (int i = 0; i < 4; i++) {
+				for (int k = 0; k < 3; k++) {
+					this.box[k] = Math.min(this.box[k], xyzuv[i * 5 + k]);
+					this.box[k + 3] = Math.max(this.box[k + 3], xyzuv[i * 5 + k]);
+				}
+			}
+
+			this.meshes.computeIfAbsent(layer, l -> new Mesh()).add(xyzuv, nx, ny, nz, colours, lightMode, fixedLight, anim, samples);
+		});
 	}
 
 	public void clear() {
 		this.meshes.values().forEach(Mesh::clear);
+	}
+
+	/** What was drawn lies in this box (least x y z, most x y z) since the painter was made. */
+	public float[] box() {
+		return this.box;
 	}
 
 	public boolean isEmpty() {

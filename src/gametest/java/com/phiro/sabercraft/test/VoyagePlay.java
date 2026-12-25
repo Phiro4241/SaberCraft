@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.nbt.CompoundTag;
@@ -21,6 +22,8 @@ import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.TalkScreen;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageEffects;
+import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Cond;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Quests;
@@ -38,7 +41,7 @@ import com.phiro.sabercraft.voyage.Where;
  * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
- * at 300 86 250 [yaw pitch]            the player to a point of the map
+ * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -51,8 +54,15 @@ import com.phiro.sabercraft.voyage.Where;
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
- * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
+ * hold w ctrl / release w / release    keys (or mouse1, mouse2) held until they are let go; release alone: all of them
+ * mouse 200 -30 [ticks]                the mouse moved so far (pixels), spread over some ticks
+ * view first|back|front                the camera behind the player or not
+ * effect blast 2 [forward up]          an effect in front of the camera
+ * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
+ * mark name x y|~ z yaw                a mark the map does not have (yet), for this game
+ * ride speeder|boat|off|race|chase|along ...   see there
+ * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * </pre>
  */
 public final class VoyagePlay {
@@ -112,7 +122,10 @@ public final class VoyagePlay {
 				this.loaded();
 			}
 			case "at" -> {
-				this.server(s -> s.tp(Where.map(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0), (float) number(words, 4, 0))));
+				double x = number(words, 1, 0);
+				double z = number(words, 3, 0);
+				double y = words[2].equals("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05 : number(words, 2, 0);
+				this.server(s -> s.tp(Where.map(x, y, z, (float) number(words, 4, 0))));
 				this.context.runOnClient(client -> client.player.setXRot((float) number(words, 5, 0)));
 				this.loaded();
 			}
@@ -167,6 +180,38 @@ public final class VoyagePlay {
 				int key = key(first);
 				this.context.getInput().holdKeyFor(key, (int) number(words, 2, 2));
 			}
+			case "hold" -> {
+				for (int i = 1; i < words.length; i++) {
+					this.hold(words[i], true);
+				}
+			}
+			case "release" -> {
+				for (String word : words.length > 1 ? List.of(words).subList(1, words.length) : List.copyOf(this.held)) {
+					this.hold(word, false);
+				}
+			}
+			case "mouse" -> {
+				int ticks = Math.max(1, (int) number(words, 3, 1));
+
+				for (int i = 0; i < ticks; i++) {
+					this.context.getInput().moveCursor(number(words, 1, 0) / ticks, number(words, 2, 0) / ticks);
+					this.context.waitTick();
+				}
+			}
+			case "view" -> this.context.runOnClient(client -> client.options.setCameraType(switch (first) {
+				case "back" -> CameraType.THIRD_PERSON_BACK;
+				case "front" -> CameraType.THIRD_PERSON_FRONT;
+				default -> CameraType.FIRST_PERSON;
+			}));
+			case "effect" -> this.context.runOnClient(client -> {
+				Vec3 eye = client.gameRenderer.mainCamera().position();
+				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
+				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
+			});
+			case "ride" -> this.ride(words);
+			case "fly" -> this.fly(command, words);
+			case "craft" -> this.craft(words);
+			case "mark" -> this.mark(words);
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
@@ -178,6 +223,8 @@ public final class VoyagePlay {
 				int dot = first.indexOf('.');
 				s.go(first.substring(0, dot), first.substring(dot + 1));
 			});
+			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
+			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "die" -> {
 				this.server(s -> s.fail("fail.down"));
 				this.context.waitTicks(60);
@@ -207,6 +254,60 @@ public final class VoyagePlay {
 			case "threat" -> this.server(s -> s.threat((int) number(words, 1, 100.0)));
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
 			default -> throw new IllegalArgumentException("no such command");
+		}
+	}
+
+	/**
+	 * fly turret WAVE | WAVE ..., fly sortie STAGE | STAGE ...: begins one; fly from N: at which wave or stage the
+	 * next begins; fly auto on|off: flown by itself; fly skip: what is to be done is done; fly lose; fly where.
+	 */
+	private void fly(String command, String[] words) {
+		switch (words[1]) {
+			case "turret", "sortie" -> {
+				List<String> script = java.util.Arrays.stream(command.substring(command.indexOf(words[1]) + 6).split("\\|")).map(String::strip).toList();
+				Runnable then = () -> SaberCraft.LOGGER.info("PLAY flight over");
+				this.server(s -> {
+					if (words[1].equals("turret")) {
+						com.phiro.sabercraft.voyage.Flight.turret(s, script, then);
+					} else {
+						com.phiro.sabercraft.voyage.Flight.sortie(s, script, then);
+					}
+				});
+			}
+			case "from" -> this.server(s -> {
+				s.count("flight.turret", (int) number(words, 2, 0));
+				s.count("flight.sortie", (int) number(words, 2, 0));
+			});
+			case "auto" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.auto(words[2].equals("on")));
+			case "skip" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.skip());
+			case "lose" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.lose());
+			case "where" -> {
+				String text = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.flight.FlightClient.where());
+				SaberCraft.LOGGER.info("PLAY {}", text);
+			}
+			default -> throw new IllegalArgumentException("fly " + words[1]);
+		}
+	}
+
+	private final List<String> held = new ArrayList<>();
+
+	private void hold(String name, boolean down) {
+		if (down && !this.held.contains(name)) {
+			this.held.add(name);
+		} else if (!down) {
+			this.held.remove(name);
+		}
+
+		int button = name.equals("mouse1") ? GLFW.GLFW_MOUSE_BUTTON_LEFT : name.equals("mouse2") ? GLFW.GLFW_MOUSE_BUTTON_RIGHT : -1;
+
+		if (button >= 0 && down) {
+			this.context.getInput().holdMouse(button);
+		} else if (button >= 0) {
+			this.context.getInput().releaseMouse(button);
+		} else if (down) {
+			this.context.getInput().holdKey(key(name));
+		} else {
+			this.context.getInput().releaseKey(key(name));
 		}
 	}
 
@@ -296,6 +397,137 @@ public final class VoyagePlay {
 	}
 
 	// --- The player ------------------------------------------------------------------------------------------
+
+	/** ride speeder|boat|off|call|fog|where, ride race x z x z ... [with rivals], ride chase x z x z ... */
+	private void ride(String[] words) {
+		String what = words.length > 1 ? words[1] : "";
+
+		switch (what) {
+			case "speeder" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.speeder(s, false));
+			case "boat" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.boat(s));
+			case "off" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.off(s));
+			case "call" -> this.server(s -> SaberCraft.LOGGER.info("PLAY called: {}", com.phiro.sabercraft.voyage.Vehicles.call(s)));
+			case "stop" -> this.server(s -> com.phiro.sabercraft.voyage.Vehicles.stopGame(s));
+			case "where" -> {
+				String text = this.context.computeOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+				return b == null ? "none" : String.format("speed %.2f at %.1f %.1f %.1f over %.2f yaw %.0f pitch %.0f roll %.0f flying %s, player off by %.2f", b.speed(), b.x, b.y, b.z, b.y - b.ground, b.yaw,
+						b.pitch, b.roll, b.flying, client.player.position().distanceTo(b.pos()));
+				});
+				SaberCraft.LOGGER.info("PLAY ride " + text);
+			}
+			case "race", "chase" -> {
+				java.util.List<String> rivals = new java.util.ArrayList<>();
+				double[] xz = new double[words.length - 2];
+				int n = 0;
+
+				for (int i = 2; i < words.length; i++) {
+					if (Character.isLetter(words[i].charAt(0))) {
+						rivals.add(words[i]);
+					} else {
+						xz[n++] = Double.parseDouble(words[i]);
+					}
+				}
+
+				double[] way = java.util.Arrays.copyOf(xz, n);
+				this.server(s -> {
+					var course = com.phiro.sabercraft.voyage.vehicle.Course.through("test", way);
+
+					if (what.equals("race")) {
+						com.phiro.sabercraft.voyage.Vehicles.race(s, course, rivals, result -> SaberCraft.LOGGER.info("PLAY race over: {}", result));
+					} else {
+						var actor = s.cast("test.runner", rivals.isEmpty() ? "dax" : rivals.getFirst(), new com.phiro.sabercraft.voyage.Where(com.phiro.sabercraft.voyage.Where.PLANET, course.at(4.0), course.yaw(4.0)));
+						com.phiro.sabercraft.voyage.Vehicles.speeder(s, new com.phiro.sabercraft.voyage.Where(com.phiro.sabercraft.voyage.Where.PLANET, course.at(0.0).add(0.0, 0.6, 0.0), course.yaw(0.5)), false);
+						com.phiro.sabercraft.voyage.Vehicles.chase(s, actor, course, () -> SaberCraft.LOGGER.info("PLAY chase over")).throwing(70);
+					}
+				});
+			}
+			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
+			case "along" -> this.along(words);
+			default -> throw new IllegalArgumentException("no such ride");
+		}
+	}
+
+	private static double height(String word, double x, double z) {
+		return word.equals("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0 : Double.parseDouble(word);
+	}
+
+	private void craft(String[] words) {
+		switch (words[1]) {
+			case "land" -> this.server(s -> com.phiro.sabercraft.voyage.Skies.land(s, s.actor(words[2]), s.actor(words[2]).where(), () -> SaberCraft.LOGGER.info("PLAY landed")));
+			case "leave" -> this.server(s -> com.phiro.sabercraft.voyage.Skies.leave(s, s.actor(words[2]), Float.NaN, () -> SaberCraft.LOGGER.info("PLAY left")));
+			case "state" -> this.server(s -> s.actor(words[2]).state = Integer.parseInt(words[3]));
+			case "track" -> this.server(s -> {
+				var actor = s.actor(words[2]);
+				var track = com.phiro.sabercraft.voyage.Track.from(actor.x, actor.y, actor.z).level();
+
+				for (int i = 3; i + 3 < words.length; i += 4) {
+					track.to(Integer.parseInt(words[i]), Double.parseDouble(words[i + 1]), Double.parseDouble(words[i + 2]), Double.parseDouble(words[i + 3]));
+				}
+
+				actor.ride(track, () -> SaberCraft.LOGGER.info("PLAY track done"));
+			});
+			case "list" -> this.server(s -> {
+				for (var a : s.actors()) {
+					SaberCraft.LOGGER.info("PLAY actor {} {} at {} state {}", a.key, a.look, a.pos(), a.state);
+				}
+			});
+			default -> this.server(s -> {
+				double x = Double.parseDouble(words[3]);
+				double z = Double.parseDouble(words[5]);
+				s.cast(words[1], words[2], Where.map(x, height(words[4], x, z), z, Float.parseFloat(words[6]))).state = (int) number(words, 7, 0);
+			});
+		}
+	}
+
+	/** Adds a mark to the running game's map (areas that are not built yet). */
+	@SuppressWarnings("unchecked")
+	private void mark(String[] words) {
+		double x = Double.parseDouble(words[2]);
+		double z = Double.parseDouble(words[4]);
+
+		try {
+			var names = OsmaraMap.class.getDeclaredMethod("names");
+			names.setAccessible(true);
+			Object known = names.invoke(OsmaraMap.get());
+			var marks = known.getClass().getDeclaredField("marks");
+			marks.setAccessible(true);
+			((java.util.Map<String, OsmaraMap.Mark>) marks.get(known)).put(words[1], new OsmaraMap.Mark(words[1], x, height(words[3], x, z), z, Float.parseFloat(words[5])));
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
+	/** ride along seconds x z x z ...: steers from point to point with the keys. */
+	private void along(String[] words) {
+		int ticks = (int) (Double.parseDouble(words[2]) * 20.0);
+		int[] at = {3};
+
+		for (int i = 0; i < ticks && at[0] + 1 < words.length; i++) {
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null) {
+					return;
+				}
+
+				Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+				double dx = Double.parseDouble(words[at[0]]) - (b.x - corner.x);
+				double dz = Double.parseDouble(words[at[0] + 1]) - (b.z - corner.z);
+
+				if (dx * dx + dz * dz < 36.0) {
+					at[0] += 2;
+				}
+
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
+				boolean fast = Math.abs(off) < 35.0F || b.speed() < 0.5;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(fast, false, off < -4.0F, off > 4.0F, false, false, Math.abs(off) < 10.0F);
+			});
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
+	}
 
 	private void look(String[] words) {
 		String at = words[1];

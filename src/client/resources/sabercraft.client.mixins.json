@@ -27,6 +27,7 @@
     "LocalPlayerMixin",
     "MinecraftMixin",
     "MusicManagerMixin",
+    "PlayerRideMixin",
     "ScreenMixin",
     "SkyRendererMixin",
     "SoundBufferLibraryMixin",

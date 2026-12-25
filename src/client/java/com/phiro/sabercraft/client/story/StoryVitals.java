@@ -38,6 +38,11 @@ public final class StoryVitals {
 		HudElementRegistry.replaceElement(VanillaHudElements.INFO_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.ARMOR_BAR, StoryVitals::outsideOnly);
 		HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, vanilla -> (graphics, delta) -> {
+			if (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying()) {
+				// (Phase 34: what counts there is how the ship is, which has its own.)
+				return;
+			}
+
 			if (hidesVanilla()) {
 				condition(graphics, delta);
 			} else {

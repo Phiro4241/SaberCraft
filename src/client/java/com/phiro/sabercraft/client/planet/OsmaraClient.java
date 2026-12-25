@@ -30,6 +30,8 @@ public final class OsmaraClient {
 
 	public static void init() {
 		OsmaraModels.init();
+		OsmaraAir.init();
+		AirEffects.init();
 		ClientPlayNetworking.registerGlobalReceiver(PlanetStatePayload.TYPE, (payload, context) -> receive(payload));
 		ClientTickEvents.START_CLIENT_TICK.register(OsmaraClient::tick);
 		// (Before the first chunk of the new level comes, so all of them are drawn right.)
@@ -54,6 +56,11 @@ public final class OsmaraClient {
 			OsmaraWorld.prepare();
 		}
 
+		if (!now && active) {
+			FogSea.clear();
+			Puffs.clear();
+		}
+
 		active = now;
 		hourBefore = hour;
 		tideBefore = tide;
@@ -70,6 +77,11 @@ public final class OsmaraClient {
 		tide += Math.clamp(to.tide() - tide, -0.06F, 0.06F);
 		weather += Math.clamp(to.weather() - weather, -0.004F, 0.004F);
 		state = to.later();
+		OsmaraAir.tick();
+		Weather.tick(client);
+		FogSea.tick(client);
+		Motes.tick(client);
+		Puffs.tick(client);
 	}
 
 	private static double wrap(double hours) {
@@ -79,6 +91,12 @@ public final class OsmaraClient {
 	/** Whether the player is on the planet (or in the space over it). */
 	public static boolean active() {
 		return active;
+	}
+
+	/** Whether the player is in the space over the planet. */
+	public static boolean space() {
+		Minecraft client = Minecraft.getInstance();
+		return active && client.player != null && Osmara.mapX(client.player.getBlockX()) > Osmara.ORBIT_OFFSET / 2;
 	}
 
 	/** Whether an overlay is shown on this planet. */

@@ -3,9 +3,11 @@ package com.phiro.sabercraft.mixin.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.Minecraft;
@@ -14,6 +16,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 import com.phiro.sabercraft.client.combat.CombatConfig;
 import com.phiro.sabercraft.client.combat.SaberCombat;
+import com.phiro.sabercraft.client.planet.OsmaraAir;
 import com.phiro.sabercraft.client.story.StoryClient;
 
 /**
@@ -24,6 +27,15 @@ import com.phiro.sabercraft.client.story.StoryClient;
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
 	private static final float[] SABERCRAFT$CAMERA = new float[3];
+
+	/** Phase 34: the painter of the planet's air has to know with what exactly the world is drawn. */
+	@ModifyArg(method = "renderLevel", at = @At(value = "INVOKE", ordinal = 0,
+			target = "Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;"))
+	private Matrix4f sabercraft$projection(Matrix4f projection) {
+		OsmaraAir.projection(projection);
+		com.phiro.sabercraft.client.voyage.flight.SpaceSky.projection(projection);
+		return projection;
+	}
 
 	@Inject(method = "bobHurt", at = @At("RETURN"))
 	private void sabercraft$cameraMotion(CameraRenderState cameraState, PoseStack poseStack, CallbackInfo ci) {

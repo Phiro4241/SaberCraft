@@ -27,6 +27,12 @@ abstract class MinecraftMixin {
 			return;
 		}
 
+		// Phase 34: whoever rides or sits at a gun strikes nothing.
+		if (com.phiro.sabercraft.client.voyage.vehicle.Seat.taken()) {
+			info.setReturnValue(false);
+			return;
+		}
+
 		// Phase 19: a stroke in the story's fight (the swing itself goes on).
 		com.phiro.sabercraft.client.story.StoryInput.attack((Minecraft) (Object) this);
 		// Phase 34: and in the second chapter's.
@@ -46,6 +52,7 @@ abstract class MinecraftMixin {
 		if (com.phiro.sabercraft.client.interior.InteriorClient.heldAfterHatch(client)
 				|| com.phiro.sabercraft.client.story.StoryInput.use(client)
 				|| com.phiro.sabercraft.client.voyage.VoyageInput.use(client)
+				|| com.phiro.sabercraft.client.voyage.vehicle.Seat.taken()
 				|| com.phiro.sabercraft.client.interior.InteriorClient.hatchIntent(client)
 				|| com.phiro.sabercraft.client.interior.InteriorClient.hatch(client)
 				|| com.phiro.sabercraft.client.interior.InteriorClient.talk(client)) {
@@ -59,6 +66,11 @@ abstract class MinecraftMixin {
 	@Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
 	private void sabercraft$keepFiring(boolean down, CallbackInfo info) {
 		Minecraft client = (Minecraft) (Object) this;
+
+		if (com.phiro.sabercraft.client.voyage.vehicle.Seat.taken()) {
+			info.cancel();
+			return;
+		}
 
 		if (ShipClient.piloting(client) != null) {
 			if (down) {

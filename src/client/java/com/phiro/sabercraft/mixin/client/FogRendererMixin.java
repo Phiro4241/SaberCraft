@@ -41,6 +41,15 @@ abstract class FogRendererMixin {
 			CallbackInfoReturnable<FogData> info) {
 		FogData fog = info.getReturnValue();
 
+		if (com.phiro.sabercraft.client.planet.OsmaraClient.space()) {
+			// Phase 34: over the planet nothing veils the ships, however far off.
+			fog.renderDistanceStart = 60000.0F;
+			fog.renderDistanceEnd = 70000.0F;
+			fog.environmentalStart = 60000.0F;
+			fog.environmentalEnd = 70000.0F;
+			return;
+		}
+
 		if (InteriorScene.clearFog(level) && fog.environmentalEnd >= 512.0F) {
 			fog.renderDistanceStart = InteriorScene.FOG_START;
 			fog.renderDistanceEnd = InteriorScene.FOG_END;

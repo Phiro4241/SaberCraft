@@ -1521,7 +1521,7 @@ public final class VoyageSession {
 		boolean all = this.film != null || this.on(Where.SPACE);
 
 		for (Actor actor : this.actors.values()) {
-			if (actor.hidden || !actor.place.equals(this.place) || !all && actor.distance(feet) > SEEN * Math.max(1.0F, actor.scale)) {
+			if (actor.hidden || !actor.place.equals(this.place) || !all && actor.distance(feet) > SEEN * Math.max(com.phiro.sabercraft.voyage.vehicle.Craft.far(actor.look), actor.scale)) {
 				continue;
 			}
 
