@@ -207,6 +207,11 @@ public final class Rests {
 	 * soft drift. Runs last, over the finished rock.
 	 */
 	public static void soften(Canvas c, int x0, int z0, int x1, int z1) {
+		soften(c, x0, z0, x1, z1, true);
+	}
+
+	/** The same; {@code ledges}: also thin ledges with nothing under them (else these stay bare rock). */
+	public static void soften(Canvas c, int x0, int z0, int x1, int z1, boolean ledges) {
 		int far = 11;
 		int low = 50;
 		int high = 136;
@@ -242,7 +247,7 @@ public final class Rests {
 						free++;
 					}
 
-					if (free - feet >= far && above(stands, x - x0, z - z0, w, d, feet + far, free)) {
+					if (free - feet >= far && above(stands, x - x0, z - z0, w, d, feet + far, free) && (ledges || !c.isAir(x, feet - 2, z))) {
 						soft(c, x, feet, z);
 					}
 				}

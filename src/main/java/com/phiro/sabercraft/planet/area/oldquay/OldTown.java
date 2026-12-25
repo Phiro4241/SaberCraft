@@ -17,10 +17,10 @@ public final class OldTown {
 		Yard.build(c);
 
 		// Drifts at the foot of the walls: whoever falls off the quay falls soft.
-		Rests.soften(c, 331, 369, 366, 394);
-		Rests.soften(c, 358, 354, 363, 372);
-		Rests.soften(c, 311, 379, 330, 394);
-		Rests.soften(c, 344, 350, 357, 356);
-		Rests.soften(c, 351, 320, 358, 353);
+		Rests.soften(c, 331, 369, 366, 394, false);
+		Rests.soften(c, 358, 354, 363, 372, false);
+		Rests.soften(c, 311, 379, 330, 394, false);
+		Rests.soften(c, 344, 350, 357, 356, false);
+		Rests.soften(c, 351, 320, 358, 353, false);
 	}
 }
