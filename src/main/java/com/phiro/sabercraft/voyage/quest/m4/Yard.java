@@ -1,0 +1,246 @@
+package com.phiro.sabercraft.voyage.quest.m4;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Companions;
+import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Hooks;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.HammerCaptain;
+
+/** Phase 34: the yard of the fort: its captain, the gate that somebody holds open, and who gets out. */
+public final class Yard {
+	/** Where the player comes up from the cells. */
+	public static final Where STAIR = Where.map(415.6, 106.0, 108.0, 75.0F);
+	private static final Vec3 MIDDLE = Where.of("fort.yard.middle").at();
+	/** How long he can hold it (ticks): Elin counts to a hundred meanwhile. */
+	private static final int HOLDS = 1720;
+
+	private Yard() {
+	}
+
+	public static void init() {
+		Hooks.on("m4.child", s -> {
+			Companions.leave(s, "elin");
+			s.walk("elin", "fort.guardroom", 2.2, () -> s.dismiss("elin"));
+		});
+	}
+
+	/** As long as the alarm goes: lamps, the gate at half, the ways out of the yard shut. */
+	public static void alarm(VoyageSession s) {
+		s.showNow("fort.alarm", true);
+		s.showNow("fort.gate.half", true);
+		s.showNow("fort.dark", s.has("m4.power"));
+	}
+
+	public static void shut(VoyageSession s) {
+		for (String door : List.of("stair", "vaults", "garage")) {
+			s.showNow("fort.shut." + door, true);
+		}
+	}
+
+	/** He stands up there behind the glass. */
+	public static Actor behindGlass(VoyageSession s) {
+		return s.cast("hale", "fort.control.desk").act("steer");
+	}
+
+	/** The captain, ready to fight from that phase on. */
+	public static void fight(VoyageSession s, int phase) {
+		Actor actor = s.cast("stroud", phase == 1 ? Where.of("fort.yard").facing(-90.0F) : Where.map(402.0, 106.0, 112.0, -90.0F));
+		HammerCaptain captain = new HammerCaptain(s, actor);
+		s.data(Holder.class, Holder::new).captain = captain;
+
+		if (!s.has("m4.alone")) {
+			// (Those who are still busy with their supper come late.)
+			captain.helpers("storm", s.has("m4.stew") ? 1 : 2, "fort.yard.door.1", "fort.yard.door.2");
+		}
+
+		captain.arena(MIDDLE, 13.0);
+
+		if (!s.has("m4.power")) {
+			for (int i = 1; i <= 3; i++) {
+				int number = i;
+				captain.hazard(Where.of("fort.coupling." + i).at(), 2.6, 90, x -> !x.has("tmp.burst." + number));
+			}
+		}
+
+		if (phase == 1) {
+			captain.turn(2, x -> x.go("m4", "stroud2"));
+		} else {
+			captain.from(2).beaten(x -> {
+				x.set("m4.stroud.beaten");
+				x.after(50, () -> x.go("m4", "after"));
+			});
+		}
+
+		captain.begin(s, "who.stroud");
+	}
+
+	private static final class Holder {
+		HammerCaptain captain;
+	}
+
+	/** What the yard does while they fight: couplings burst, the magnet comes down when he stands under it. */
+	public static void fighting(VoyageSession s) {
+		HammerCaptain captain = s.data(Holder.class, Holder::new).captain;
+		Actor actor = s.actor("stroud");
+
+		if (captain == null || actor == null) {
+			return;
+		}
+
+		for (int i = 1; i <= 3; i++) {
+			if (!s.has("m4.power") && !s.has("tmp.burst." + i) && captain.isStunned() && actor.distance(Where.of("fort.coupling." + i).at()) < 3.2) {
+				s.set("tmp.burst." + i);
+				s.showNow("fort.coupling." + i + ".burst", true);
+				s.sound("voyage.coupling_burst", actor.pos(), 1.4F, 1.0F);
+				s.effect("sparks", Where.of("fort.coupling." + i).at().add(0.0, 1.4, 0.0), 2.0);
+				s.shake(0.8, 14);
+				s.after(30, () -> s.radio("hale", s.random.nextBoolean() ? "m4.fight.coupling.1" : "m4.fight.coupling.2"));
+			}
+		}
+
+		if (captain.phase() < 2 || s.has("m4.power") || s.has("tmp.magnet")) {
+			return;
+		}
+
+		if (s.age() > 160 && !s.has("tmp.told")) {
+			s.set("tmp.told");
+			s.radio("hale", "m4.fight.magnet.1");
+		}
+
+		if (s.age() > 160 && actor.distance(MIDDLE) < 2.4 && s.add("tmp.under", 1) > 6) {
+			s.set("tmp.magnet");
+			s.showNow("fort.magnet.low", true);
+			s.sound("voyage.magnet_loop", MIDDLE.add(0.0, 4.0, 0.0), 1.4F, 1.0F);
+			s.shake(1.0, 20);
+			s.effect("dust", MIDDLE.add(0.0, 0.3, 0.0), 2.0);
+			captain.tearShield(s);
+			s.after(24, () -> s.radio("hale", "m4.fight.magnet.2"));
+		}
+	}
+
+	/** Beaten, on one knee, the hammer beside him. */
+	public static void kneels(VoyageSession s) {
+		Actor actor = s.cast("stroud", Where.of("fort.yard.middle").facing(s.pos().x < 408.0 ? 90.0F : -90.0F));
+		actor.pose = Actor.Pose.KNEEL;
+		actor.act("kneelhurt");
+	}
+
+	// --- The gate ------------------------------------------------------------------------------------------------
+
+	/** What is to be heard while he holds it (at which tick of the stage, who, what). */
+	private record Word(int at, String who, String key, boolean radio) {
+	}
+
+	private static final List<Word> WORDS = List.of(new Word(10, "elin", "m4.gate.1", false), new Word(70, "hale", "m4.gate.2", true), new Word(190, "hale", "m4.gate.3", true),
+			new Word(260, "elin", "m4.gate.4", false), new Word(330, "men", "m4.gate.men", true), new Word(390, "hale", "m4.gate.5", true), new Word(500, "hale", "m4.gate.6", true),
+			new Word(560, "elin", "m4.gate.7", false));
+
+	public static void gate(VoyageSession s) {
+		alarm(s);
+		behindGlass(s);
+		s.cast("elin", Where.map(392.2, 106.0, 111.2, -90.0F));
+		Companions.follow(s, "elin");
+		Companions.fights(s, "elin", false);
+		kneels(s);
+		Cells.out(s);
+		// Three on the landing before his door.
+		for (int i = 0; i < 3; i++) {
+			Actor man = Garrison.man(s, "g.door." + i, i == 0 ? "officer" : "storm", "door", "fort.switch.gate");
+			man.at(Where.map(389.6 + (i - 1) * 1.1, 112.0, 107.2 + i * 0.9, 0.0F));
+			Fights.guard(man);
+		}
+
+		s.spot("m4.lever", Where.of("fort.switch.gate").at().add(0.0, 1.0, 0.6)).hold(36).radius(1.0F);
+	}
+
+	/** Upstairs, where he is, or on the stair there. */
+	private static boolean up(VoyageSession s) {
+		return s.pos().y > 107.6 && s.pos().x < 396.0;
+	}
+
+	public static void holding(VoyageSession s) {
+		int age = s.age();
+
+		for (Word word : WORDS) {
+			// (Who goes up at once has no time for all of it.)
+			if (age == word.at && (!s.has("tmp.up") || word.radio && word.at > 300)) {
+				if (word.radio) {
+					s.radio(word.who.equals("men") ? "storm" : word.who, word.key);
+				} else {
+					s.bark(word.who, word.key);
+				}
+			}
+		}
+
+		if (age % 60 == 20 && age > 300) {
+			s.sound("voyage.door_heavy", Where.of("fort.control").at(), 1.2F, 0.7F);
+		}
+
+		String zone = s.zone("in.fort.");
+
+		if (!s.has("tmp.up") && (zone.startsWith("in.fort.guardroom") || up(s))) {
+			s.set("tmp.up");
+			s.count("tmp.counted", 0);
+			Companions.stay(s, "elin", Where.map(389.9, 106.0, 111.0, 0.0F));
+			s.bark("elin", "m4.gate.wait.1");
+			s.after(70, () -> s.bark("elin", "m4.gate.wait.2"));
+		}
+
+		if (s.has("tmp.up")) {
+			counts(s);
+
+			if (up(s) && !s.has("tmp.seen") && s.pos().y > 111.0) {
+				s.set("tmp.seen");
+				Fights.raise(s, "door");
+				s.bark("hale", "m4.gate.hale.2");
+			}
+
+			if (Fights.cleared(s, "door") && !s.has("tmp.asked")) {
+				s.set("tmp.asked");
+				s.after(16, () -> s.bark("hale", "m4.gate.hale.3"));
+			}
+		}
+
+		// Through under it, she beside one: that was the decision.
+		if (s.pos().x < 385.0 && s.pos().y < 109.0 && !s.has("tmp.gone")) {
+			s.set("tmp.gone");
+			s.set("c2.hale.left");
+			s.go("m4", "left");
+			return;
+		}
+
+		if (age > HOLDS + (s.has("tmp.asked") ? 160 : 0)) {
+			s.fail("fail.m4.shut");
+		}
+	}
+
+	/** Her counting is the clock. */
+	private static void counts(VoyageSession s) {
+		int began = s.add("tmp.counted", 1);
+		int each = (HOLDS - 300) / 100;
+		int number = began / each;
+
+		if (began % each == 0 && (number % 10 == 0 && number > 0 && number < 100 || number == 95)) {
+			s.radio("elin", "m4.gate.c." + number);
+		}
+	}
+
+	/** The box is on the lever: it holds a little longer than a man does. */
+	public static void lever(VoyageSession s) {
+		if (!Fights.cleared(s, "door")) {
+			return;
+		}
+
+		s.unspot("m4.lever");
+		s.sound("voyage.door_heavy", s.pos(), 1.0F, 0.9F);
+		s.bark("hale", "m4.gate.hale.4");
+		s.set("c2.hale.saved");
+		s.after(44, () -> s.go("m4", "saved"));
+	}
+}

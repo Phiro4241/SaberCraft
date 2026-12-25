@@ -1,0 +1,138 @@
+# Mission 4: the yard and the gate. (Phase 34)
+
+# --- The alarm ---
+$m4.alarm.1 = Da oben ist Papa. | Daddy's up there.
+$m4.alarm.2 = Feste, hier Kontrollraum. Zelle E ist offen. Wiederhole: Zelle E ist offen! | All posts, control. Cell E is open. Repeat: cell E is open!
+$m4.alarm.3 = Tor zu. | Shut the gate.
+$m4.alarm.4 = Das Tor klemmt, Captain. | The gate's stuck, Captain.
+$m4.alarm.5 = Natürlich klemmt es. | Of course it is.
+
+== m4.stroud
+stroud: Das Kind geht in die Wachstube. Da ist geheizt. | The child goes to the guardroom. It's warm in there.
+elin: Ich bleibe bei Nummer elf. | I'm staying with number eleven.
+stroud: Es wird laut. | It's going to be loud.
+* Geh, Elin. Ich hol dich da ab. | Go on, Elin. I'll come and get you there.
+* Sie bleibt bei mir. | She stays with me. -> stay
+elin: Wie lange? | How long?
+* Zähl bis fünfhundert. | Count to five hundred.
+* Nicht lange. | Not long.
+elin: Fünfhundert. <<do m4.child>> | Five hundred.
+-> man
+@stay
+stroud: Dann muss ich vorsichtig sein. Das kann ich nicht besonders gut. | Then I'll have to be careful. I'm not very good at that.
+elin: Ich geh schon. Er sagt es nicht böse. <<do m4.child>> | I'll go. He doesn't mean it in a bad way.
+@man
+~: Er wartet, bis die Tür zu ist. Dann erst nimmt er den Hammer von der Schulter. | He waits until the door has closed. Only then does he take the hammer off his shoulder.
+[m4.stroud.met] stroud: Fünf Minuten, habe ich gesagt. | I said five minutes.
+stroud: Wie heißen Sie? | What's your name?
+* {player}. | {player}.
+* Spielt das eine Rolle? | Does it matter?
+stroud: Varrik Stroud. Man soll wissen, mit wem man es zu tun hatte. | Varrik Stroud. People should know who it was.
++ [m4.log] Neun Versetzungsgesuche, Captain. | Nine requests for transfer, Captain. -> nine
+* Sie müssen das nicht tun. | You don't have to do this.
+* Lassen Sie uns gehen. | Let us go.
+stroud: Wenn ich Sie gehen lasse, steht morgen ein anderer hier. Einer, der nicht heizt. | If I let you go, there'll be somebody else standing here tomorrow. Somebody who doesn't heat the guardroom.
+-> fight
+@nine
+~: Er sieht einen Moment lang aus, als hätte ihn jemand beim Namen gerufen. | For a moment he looks as if somebody had called him by his first name.
+stroud: Zehn. Das zehnte liegt noch auf dem Tisch. | Ten. The tenth is still on the desk.
+* Dann schicken Sie es ab. | Then send it.
+* Warum gehen Sie nicht einfach? | Why don't you just leave?
+stroud: Morgen. | Tomorrow.
+stroud: Truppler, Sie halten sich raus. Alle. Das hier mache ich selbst. <<set m4.alone>> | Troopers, you stay out of this. All of you. I'll do this one myself.
+@fight
+~: Er klappt das Visier nicht herunter. <<set m4.stroud.talked>> | He doesn't lower his visor.
+
+== m4.after
+stroud: Gut. Das war's. | All right. That's that.
+~: Der Hammer liegt, wo er hingefallen ist. Er sieht ihn an wie jemanden, mit dem er lange zusammengewohnt hat. | The hammer lies where it fell. He looks at it like somebody he's lived with for a long time.
+stroud: Der Transport kommt nicht morgen. Er kommt heute, mit zwei Kompanien. Ich habe ihn gerufen, als die Sirene ging. | The transport isn't coming tomorrow. It's coming tonight, with two companies. I called it when the siren went.
+stroud: Das war meine Arbeit. Jetzt ist es nicht mehr meine Arbeit. Deshalb sage ich es Ihnen. | That was my job. It isn't my job any more. That's why I'm telling you.
+* Kommen Sie mit. | Come with us. -> come
+* Danke. | Thank you. -> thanks
+* (Ihm die Hand hinhalten.) | (Hold out your hand.)
+~: Er nimmt sie nicht, um aufzustehen. Er drückt sie nur. | He doesn't take it to get up. He just shakes it.
+-> go
+@come
+stroud: Einer muss hier sitzen, wenn sie fragen. Sonst fragen sie die Jungs. | Somebody has to be sitting here when they ask. Otherwise they'll ask the boys.
+-> go
+@thanks
+stroud: Bedanken Sie sich nicht. Laufen Sie. | Don't thank me. Run.
+@go
+[m4.alone] stroud: Und das zehnte Gesuch: Es ist abgeschickt. So kann man es auch sehen. | And the tenth request: consider it sent. That's one way of looking at it.
+stroud: Die Kleine zählt nicht, weil sie Angst hat. Ich dachte das zuerst auch. Sie passt auf uns auf. | The little one doesn't count because she's scared. I thought so too, at first. She's keeping an eye on us.
+~: Er salutiert. Im Knien. Es sieht trotzdem richtig aus. <<set m4.after>> | He salutes. On his knees. It looks right all the same.
+
+# --- The gate ---
+$m4.gate.1 = Vierhundertzwölf. Du hast gesagt, fünfhundert. | Four hundred and twelve. You said five hundred.
+$m4.gate.2 = {player}. Das Tor steht auf halb. Der Motor hält es nicht, ich muss den Hebel drücken. | {player}. The gate's at half. The motor won't hold it. I have to keep the lever down.
+$m4.gate.3 = Solange ich drücke, ist es offen. | As long as I hold it, it's open.
+$m4.gate.4 = Zweiundzwanzig Schritte bis draußen. | Twenty-two steps to the outside.
+$m4.gate.5 = Sie sind an meiner Tür. Nimm Elin, und geh. | They're at my door. Take Elin and go.
+$m4.gate.6 = Bitte. | Please.
+$m4.gate.7 = Papa ist da oben. Da geht die Treppe rauf. | Daddy's up there. That's where the stairs go up.
+$m4.gate.wait.1 = Ich warte hier unten. Ich zähle bis hundert. | I'll wait down here. I'll count to a hundred.
+$m4.gate.wait.2 = Nicht über die Stufen springen. Die sind alle heil. | Don't jump the steps. None of these are broken.
+$m4.gate.c.10 = Zehn. | Ten.
+$m4.gate.c.20 = Zwanzig. | Twenty.
+$m4.gate.c.30 = Dreißig. | Thirty.
+$m4.gate.c.40 = Vierzig. | Forty.
+$m4.gate.c.50 = Fünfzig. Halb. | Fifty. Halfway.
+$m4.gate.c.60 = Sechzig. | Sixty.
+$m4.gate.c.70 = Siebzig. | Seventy.
+$m4.gate.c.80 = Achtzig. Papa? | Eighty. Daddy?
+$m4.gate.c.90 = Neunzig. | Ninety.
+$m4.gate.c.95 = Fünfundneunzig. Sechsundneunzig. | Ninety-five. Ninety-six.
+$m4.gate.hale.1 = Die Tür hält nicht mehr lange. | The door won't hold much longer.
+$m4.gate.hale.2 = Was machst du hier? Ich hab gesagt: geh! | What are you doing up here? I told you to go!
+$m4.gate.hale.3 = Der Kasten mit den Steuerakten. Vierzig Kilo. Schieb ihn drauf! | The box with the tax files. Forty kilos. Shove it on there!
+$m4.gate.hale.4 = Das sind vier Jahre Lampensteuer. | That's four years of lamp tax.
+$m4.gate.men = Aufmachen! Aufmachen, Lieutenant! | Open up! Open up, Lieutenant!
+$m4.gate.wim = Geradeaus. Alle geradeaus. | Straight ahead. Everybody straight ahead.
+
+# --- Without him ---
+$m4.left.1 = Zweiundzwanzig. | Twenty-two.
+$m4.left.2 = Elin. Wie viele Stufen? | Elin. How many steps?
+$m4.left.3 = Vierzehn. | Fourteen.
+$m4.left.4 = Und die neunte? | And the ninth?
+$m4.left.5 = Die ist kaputt. | It's broken.
+$m4.left.6 = Ich repariere sie. | I'll fix it.
+$m4.left.7 = Das sagst du immer. | You always say that.
+
+# --- With him ---
+$m4.saved.1 = Achtundneunzig. | Ninety-eight.
+$m4.saved.2 = Du bist zu spät. | You're late.
+$m4.saved.3 = Ja. | Yes.
+$m4.saved.4 = Drei Tage. | Three days.
+$m4.saved.5 = Ja. | Yes.
+$m4.saved.6 = Hast du die Neun noch? | Have you still got the nine?
+$m4.saved.7 = Immer. | Always.
+
+# --- Away ---
+$m4.run.1 = Runter von der Straße! | Get off the road!
+$m4.run.2 = Geht schon. Es ist nur die Seite, die ich nicht brauche. | I'm all right. It's only the side I don't use.
+$m4.run.3 = Papa läuft links schief. | Daddy's walking crooked on the left.
+$m4.run.4 = Hier lang! Ich hab zwei Sitze und keine Geduld. | This way! I've got two seats and no patience.
+$m4.run.tamsin = Ich hab das Tor im Visier. Lauft. | I've got the gate in my sights. Run.
+$m4.run.kestrel = Sechzig Meter noch. Lauft einfach. | Sixty metres to go. Just run.
+
+== m4.kestrel.takes
+~: Kestrel sitzt auf einem Speeder, der nicht ihr gehört. Sie sieht Hale an. Hale sieht den freien Platz an. | Kestrel is sitting on a speeder that isn't hers. She looks at Hale. Hale looks at the empty seat.
+kestrel: Ich hab mir das anders vorgestellt. | I'd pictured this differently.
+hale: Ich mir auch. | So had I.
+kestrel: In meiner Version hast du auch geblutet. Aber es war mir egal. | You were bleeding in my version, too. But I didn't mind.
+* Kestrel. | Kestrel.
+* Fahr einfach. | Just drive.
+kestrel: Steig auf. Halt dich fest. Nicht an mir. <<do m4.hale.sits>> | Get on. Hold tight. Not to me.
+elin: Er hält sich immer am Falschen fest. | He always holds on to the wrong thing.
+kestrel: … Kluges Kind. | ... Smart kid.
+hale: Elin fährt mit dir. Du fährst besser. | Elin rides with you. You're the better driver.
+* Woher willst du das wissen? | How would you know?
+* Bis gleich. | See you there.
+hale: Ich bin dir einen ganzen Tag lang hinterhergefahren. Bevor du es gemerkt hast. <<do m4.kestrel.goes>> | I spent a whole day riding after you. Before you noticed.
+
+# --- What Hale says over the loudspeakers while they fight ---
+$m4.fight.coupling.1 = Das war Eigentum der Zollbehörde. | That was customs property.
+$m4.fight.coupling.2 = Die Kupplungen stehen unter Strom. Nur zur Information. | Those couplings are live. Just so you know.
+$m4.fight.magnet.1 = Der Magnet läuft. Hol ihn in die Mitte, unter den Haken. | The magnet's running. Get him to the middle, under the hook.
+$m4.fight.magnet.2 = Den Schild bekommt er nicht zurück. | He won't be getting that shield back.

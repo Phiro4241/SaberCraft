@@ -50,6 +50,8 @@ import com.phiro.sabercraft.voyage.Where;
  * expect cond                          fails if it does not hold
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
+ * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
+ * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
@@ -189,6 +191,10 @@ public final class VoyagePlay {
 			}
 			case "watch" -> this.watch((int) (number(words, 1, 180.0) * 20.0));
 			case "skip" -> this.skip();
+			case "sees" -> this.sees(words);
+			case "reel" -> this.reel(first, (int) number(words, 2, 40));
+			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
+					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
 			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
 			case "hour" -> this.server(s -> s.hour(Double.parseDouble(first)));
 			case "tide" -> this.server(s -> {
@@ -773,6 +779,37 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("the film does not end");
+	}
+
+	/** Pictures of the running film, as many as a contact sheet needs; the ticks of the film in their names. */
+	private void reel(String name, int every) {
+		int next = 0;
+
+		for (int i = 0; i < 4000 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
+			int age = this.context.computeOnClient(client -> FilmPlayer.ageForTest());
+
+			if (age >= next) {
+				next = age - age % every + every;
+				this.context.takeScreenshot(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
+			}
+
+			this.context.waitTick();
+		}
+	}
+
+	/** Whether nothing stands between the player's eyes and marks of the map. */
+	private void sees(String[] words) {
+		for (int i = 1; i < words.length; i++) {
+			String[] part = words[i].split("/");
+			SaberCraft.LOGGER.info("PLAY sees {}: {}", words[i], this.<String>compute(s -> {
+				Vec3 at = Where.of(part[0]).at().add(part.length > 1 ? Double.parseDouble(part[1]) : 0.0, part.length > 2 ? Double.parseDouble(part[2]) : 1.0, part.length > 3 ? Double.parseDouble(part[3]) : 0.0);
+				Vec3 eye = s.eye();
+				var hit = s.level().clip(new net.minecraft.world.level.ClipContext(s.world(eye), s.world(at), net.minecraft.world.level.ClipContext.Block.VISUAL,
+						net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()));
+				return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? "free, " + Math.round(at.distanceTo(eye)) + " away"
+						: "hidden, " + Math.round(s.local(hit.getLocation()).distanceTo(at) * 10.0) / 10.0 + " short of it at " + s.local(hit.getLocation());
+			}));
+		}
 	}
 
 	private void skip() {
