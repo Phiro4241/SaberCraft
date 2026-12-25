@@ -24,6 +24,8 @@ public final class Station {
 
 	public static void build(Canvas c) {
 		rooms(c);
+		Rooms.furnish(c);
+		Outside.build(c);
 		marks(c);
 	}
 
@@ -81,16 +83,16 @@ public final class Station {
 		door(c, 172, B, 631, 172, 633);
 		door(c, 164, A, 630, 164, 630);
 		door(c, 168, C, 634, 170, 634);
-		c.fill(169, C, 634, 169, C + 1, 634, OsmaraBlocks.HULL_RED);
-		c.overlay("gauge.cellar.open", () -> c.clear(169, C, 634, 169, C + 1, 634));
+		c.solid(new net.minecraft.world.phys.AABB(169.0, C, 634.0, 169.2, C + 2, 635.0));
+		c.prop("gauge_bulkhead", 169.5, C, 634.5, -90, 0);
+		c.overlay("gauge.cellar.open", () -> {
+			c.clear(169, C, 634, 169, C + 1, 634);
+			// The door stands open against the shaft's wall.
+			c.prop("gauge_bulkhead", 171.5, C, 636.5, -90, 0);
+		});
 		// The hatch house.
 		door(c, 174, GROUND, 635, 174, 635);
 		c.fill(170, GROUND + 3, 633, 174, GROUND + 3, 637, HULL);
-		c.overlay("gauge.power", () -> {
-			Building.light(c, 164.5, A + 2, 634.5, 12);
-			Building.light(c, 163.5, B + 3, 634.5, 13);
-			Building.light(c, 172.5, B + 3, 626.5, 12);
-		});
 		c.zone("in.gauge", 157, C - 1, 621, 178, GROUND - 0.5, 640, true);
 	}
 
@@ -135,21 +137,25 @@ public final class Station {
 	}
 
 	private static void marks(Canvas c) {
-		c.mark("travel.gauge9", 186.5, c.ground(186.5, 624.5), 624.5, 50);
-		c.mark("gauge.mast", 166.5, c.ground(166.5, 641.5, 54), 641.5, -143);
+		c.mark("travel.gauge9", 190.5, c.ground(190.5, 624.5), 624.5, 62);
+		c.mark("gauge.mast", 165.5, Outside.feet(c, 165.5, 642.5), 642.5, -135);
 		c.mark("gauge.hatch", 177.5, c.ground(177.5, 635.5, 54), 635.5, 90);
 		c.mark("gauge.shaft", 172.5, A, 635.5, 90);
 		c.mark("gauge.office", 165.5, A, 634.5, 90);
-		c.mark("gauge.table.seat", 162.5, A, 636.5, 0);
-		c.mark("gauge.window", 161.5, A, 632.5, 90);
-		c.mark("gauge.bed", 162.5, A, 626.5, 0);
+		c.mark("gauge.table.seat", 162.5, A, 637.6, 0);
+		c.mark("gauge.window", 161.6, A, 632.5, 90);
+		c.mark("gauge.bed", 161.7, A + 0.55, 626.2, 0);
 		c.mark("gauge.engine", 164.5, B, 634.5, 90);
-		c.mark("gauge.core", 172.5, B, 628.5, 180);
+		c.mark("gauge.core", 172.5, B, 627.5, 180);
 		c.mark("gauge.cellar", 163.5, C, 634.5, 90);
 		c.mark("find.gauge.1", 199.5, c.ground(199.5, 660.5), 660.5, 0);
 		c.mark("find.gauge.2", 166.5, A, 625.5, 0);
 		c.mark("find.gauge.3", 158.5, B, 637.5, 0);
 		c.mark("find.gauge.4", 139.5, c.ground(139.5, 612.5), 612.5, 0);
+		c.mark("gauge.core.seat", 172.5, B, 625.1, 180);
+		c.mark("gauge.bench.seat", 164.6, C, 635.0, 90);
+		c.mark("gauge.board", 164.0, B, 637.0, 0);
+		c.mark("gauge.last", 141.0, c.ground(141.0, 611.0), 611.0, 60);
 		c.zone("area.gauge9", 126, 0, 590, 216, 120, 684, false);
 	}
 }

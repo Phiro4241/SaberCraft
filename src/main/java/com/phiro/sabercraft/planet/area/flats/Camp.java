@@ -180,7 +180,7 @@ final class Camp {
 		c.prop("accordion", 322.7, y, 501.4, 160, 2);
 		c.prop("rug_round", 327.6, y, 499.8, 0, 0);
 		c.mark("flats.cook", 324.5, y, 498.5, 180);
-		c.mark("flats.table.seat", 325.5, y + 0.45, 501.2, 180);
+		c.mark("flats.table.seat", 325.4, y, 501.2, 180);
 		c.zone("in.flats.cook", x0, y - 0.5, z0, x1 + 1, top + 4, z1 + 1, true);
 		Building.lamp(c, "lamp_wall", 330.5, y + 1.6, 498.5, -90, 0);
 		c.prop("barrel_open", 330.7, Y, 497.2, 0, 0);
@@ -319,7 +319,7 @@ final class Camp {
 		c.prop("bench_wood", 330.4, Y, 505.2, 90, 1);
 		c.prop("stool", 335.4, Y, 504.0, 0, 2);
 		c.prop("kettle", 333.9, Y, 504.4, 0, 2);
-		c.mark("flats.fire.seat", 330.5, Y + 0.45, 505.4, -90);
+		c.mark("flats.fire.seat", 330.4, Y, 505.2, -90);
 		c.mark("flats.fire", 335.5, Y, 506.5, 60);
 		c.prop("fish_rack", 340.4, Y, 509.4, 80, 1);
 		c.prop("boat_row_upturned", 339.4, Y, 515.0, 60, 1);

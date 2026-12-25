@@ -6,5 +6,6 @@ final class Gauge9Models {
 	}
 
 	static void init() {
+		GaugeThings.init();
 	}
 }

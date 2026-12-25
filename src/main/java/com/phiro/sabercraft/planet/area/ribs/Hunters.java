@@ -93,7 +93,7 @@ final class Hunters {
 		Bones.put(c, 632.0, y(c, 632.0, 611.4), 611.4, 88, 4, 0, 3, 3);
 		prop(c, "stool", 634.2, 615.6, 0, 1);
 		prop(c, "cushions", 634.0, 612.8, 40, 2);
-		c.mark("ribs.fire.seat", 628.7, y(c, 628.7, 614.4) + 0.5, 614.4, -96);
+		c.mark("ribs.fire.seat", 628.7, y(c, 628.7, 614.4), 614.4, -96);
 		// In the tent of the oldest.
 		prop(c, "bedroll", 640.2, 608.0, 38, 0);
 		prop(c, "bedroll", 638.6, 607.6, 44, 1);
@@ -204,7 +204,7 @@ final class Hunters {
 		prop(c, "bench_stone", 641.0, 665.4, 0, 0);
 		prop(c, "toy_boat", 637.0, 675.8, 30, 4);
 		prop(c, "doll", 636.6, 675.2, -60, 1);
-		c.mark("ribs.garden.seat", 641.0, y(c, 641.0, 665.4) + 0.45, 665.4, 0);
+		c.mark("ribs.garden.seat", 641.0, y(c, 641.0, 665.4), 665.4, 0);
 		c.mark("ribs.calf", 635.5, y(c, 635.5, 673.5), 673.5, -90);
 	}
 
@@ -348,7 +348,7 @@ final class Hunters {
 		c.prop("ribs_tally", cx - 2.2, floor, cz + 0.8, -70, 4);
 		c.prop("basket", cx + 0.2, floor, cz - 2.2, 10, 3);
 		c.mark("view.4", cx + 0.5, floor, cz + 0.5, -30);
-		c.mark("view.4.seat", cx + 1.4, floor + 0.45, cz - 1.7, 40);
+		c.mark("view.4.seat", cx + 1.4, floor, cz - 1.7, 40);
 		// Down at the tail: where the planks begin.
 		Vec3 low = Bones.walk(Bones.walkEnd() + 1.6, Bones.WALK_SIDE);
 		Building.lamp(c, "cairn_lamp", low.x + 2.2, c.ground(low.x + 2.2, low.z + 1.6, 48), low.z + 1.6, 0, 1);
