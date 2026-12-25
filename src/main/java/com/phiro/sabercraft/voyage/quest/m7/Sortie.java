@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.phiro.sabercraft.voyage.Flight;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
 
 /** Phase 34: the flight: out through the rock; the boats, the fence, the three dead ships, the station that listens. */
 public final class Sortie {
@@ -29,7 +30,7 @@ public final class Sortie {
 
 	/** Out through the tunnel. One flies it oneself. */
 	public static void cave(VoyageSession s) {
-		Flight.Fight fight = Flight.begin(s, "sortie", "m7.cave", List.of("cave"), s::next).back(com.phiro.sabercraft.voyage.Where.of("cove.pad.out")).music("music.voyage_space");
+		Flight.Fight fight = Flight.begin(s, "sortie", "m7.cave", List.of("cave"), s::next).back(Where.of("cove.pad.out")).music("music.voyage_space");
 		Radio radio = up(s).radio = new Radio(s, fight);
 		radio.must("stage.1", "juna", "m7.cave.1", "juna", "m7.cave.2");
 		radio.must("daylight", "kesh", "m7.cave.3");
@@ -40,7 +41,7 @@ public final class Sortie {
 	public static void sky(VoyageSession s) {
 		boolean codes = s.has("c2.codes");
 		String more = codes ? " codes" : "";
-		Flight.Fight fight = Flight.begin(s, "sortie", "m7.sky", List.of("convoy 3" + more, "gate 3" + more, "wreck", "relay"), s::next).music("music.voyage_space");
+		Flight.Fight fight = Flight.begin(s, "sortie", "m7.sky", List.of("convoy 3" + more, "gate 3" + more, "wreck", "relay"), s::next).back(Where.space(0.0, 120.0, 0.0, 0.0F)).music("music.voyage_space");
 		Radio radio = up(s).radio = new Radio(s, fight);
 
 		// The boats.
