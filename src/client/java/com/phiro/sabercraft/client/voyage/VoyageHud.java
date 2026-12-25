@@ -223,6 +223,7 @@ public final class VoyageHud implements HudElement {
 		CompoundTag quest = tracked();
 
 		if (quest == null || quest.getStringOr("goal", "").isEmpty()) {
+			HudArt.noGoals();
 			return;
 		}
 

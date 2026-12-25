@@ -162,7 +162,7 @@ public final class Mission6 {
 				.at(s -> Where.map(292.9, 85.0, 359.9, 160.0F))
 				.held()
 				.hour(16.2, true)
-				.music("none")
+				.music("music.voyage_house")
 				.enter(Seek::enter)
 				.tick(Seek::tick)
 				.leave(Seek::leave);
@@ -258,7 +258,7 @@ public final class Mission6 {
 				.goal("falcon:bunk")
 				.hour(23.5)
 				.tide(0.85F)
-				.music("music.voyage_night")
+				.music("music.voyage_lullaby")
 				.enter(Mission6::home)
 				.talk("wenna", "m6.wenna.late")
 				.talk("sefa", s -> s.has("m6.line") ? "m6.sefa.wait" : "m6.sefa.late")

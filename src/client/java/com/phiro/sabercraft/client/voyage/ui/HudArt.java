@@ -29,6 +29,15 @@ public final class HudArt {
 		}
 	}
 
+	/** The left edge and the foot of what is to be done as last drawn (words said near by keep clear of it). */
+	private static float goalsLeft = Float.MAX_VALUE;
+	private static float goalsFoot;
+
+	/** Nothing stands at the top right now. */
+	public static void noGoals() {
+		goalsLeft = Float.MAX_VALUE;
+	}
+
 	/**
 	 * What is to be done, at the top right: the task on a plumb line, its parts as beads on it.
 	 * {@code fresh}: 1 when it has just changed, then down to 0.
@@ -58,6 +67,8 @@ public final class HudArt {
 		float line = x - 8.5F;
 		float y = 9.0F;
 		breath(ink, line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F, 0.62F, true);
+		goalsLeft = line - 8.0F;
+		goalsFoot = y + h + 3.0F;
 
 		if (fresh > 0.0F) {
 			// A light goes through it once, when something is new.
@@ -284,6 +295,11 @@ public final class HudArt {
 		float h = rows.size() * 10.0F;
 		float cx = Math.clamp(x, w / 2.0F + 9.0F, Math.max(w / 2.0F + 9.0F, ink.width - w / 2.0F - 9.0F));
 		float top = Math.max(7.0F, y - h - 7.0F);
+
+		if (top - 4.0F < goalsFoot && cx + w / 2.0F + 6.0F > goalsLeft) {
+			cx = Math.max(w / 2.0F + 9.0F, goalsLeft - w / 2.0F - 6.0F);
+		}
+
 		ink.push().pale(strong);
 		int glass = Ink.tone(0x04141A, 0.62F);
 		ink.glass(cx - w / 2.0F - 6.0F, top - 4.0F, cx + w / 2.0F + 6.0F, top + h + 2.0F, 3.0F, glass, glass);

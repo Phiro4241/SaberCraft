@@ -11,6 +11,7 @@ import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Sit;
 
 /** Phase 34: the films of the sixth mission. */
 public final class Films6 {
@@ -49,7 +50,7 @@ public final class Films6 {
 
 	/** One afternoon, two on a bench whose feet do not reach the floor. The small one is only ever seen from behind. */
 	private static Film whistle() {
-		return Film.of("m6.whistle").stand(s -> Where.map(292.9, 85.0, 359.9, 160.0F)).music("none")
+		return Film.of("m6.whistle").stand(s -> Where.map(292.9, 85.0, 359.9, 160.0F)).music("music.voyage_house")
 				.at(0, s -> {
 					s.showNow("house.night22", true);
 					figure(s, "m6.boy", "child:2", BOY).pose(Actor.Pose.SIT);
@@ -70,7 +71,7 @@ public final class Films6 {
 				.shot(112, Point.at(293.3, 85.62, 358.6), Point.at(293.25, 85.62, 361.4), Point.at(293.3, 85.64, 358.9), Point.at(293.25, 85.64, 361.4)).fov(0.7).without()
 				.say(6, "me", "m6.whistle.4")
 				.say(58, "m6.boy", "m6.whistle.5")
-				.shot(108, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without()
+				.shot(108, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without().free()
 				.show(4, s -> s.sound("voyage.whistle", CHILD.at(), 0.8F, 1.12F))
 				.at(20, s -> with(s, "m6.boy", a -> a.act("laugh")))
 				.at(56, s -> with(s, "m6.boy", a -> a.act("")))
@@ -105,11 +106,14 @@ public final class Films6 {
 				.at(6, s -> with(s, "m6.ilyra", a -> s.walk(a, Where.map(292.9, 85.0, 354.3, 0.0F), 0.62, () -> a.act("point"))))
 				.say(26, "m6.ilyra", "m6.night.1")
 				// A hand on every head.
-				.shot(116, Point.at(294.2, 86.25, 356.4), Point.near("m6.ilyra", 0.0, 1.35, 0.0), Point.at(294.5, 86.2, 356.2), Point.near("m6.ilyra", 0.0, 1.4, 0.0)).fov(0.74).without()
+				.shot(116, Point.at(293.35, 86.45, 354.0), Point.at(295.1, 86.1, 354.95), Point.at(293.5, 86.4, 354.05), Point.at(295.5, 86.1, 354.95)).fov(0.78).without()
 				.at(0, s -> with(s, "m6.ilyra", a -> {
-					a.at(Where.map(294.0, 85.0, 354.35, -30.0F));
+					a.at(Where.map(294.75, 85.0, 354.4, -10.0F));
 					a.act("touch");
-					s.walk(a, Where.map(295.5, 85.0, 354.35, 0.0F), 0.4, () -> a.act("touch"));
+					s.after(44, () -> {
+						a.act("");
+						s.walk(a, Where.map(295.7, 85.0, 354.5, 0.0F), 0.8, () -> a.act("touch"));
+					});
 				}))
 				.say(6, "m6.ilyra", "m6.night.2")
 				// The comlink on the wall.
@@ -152,7 +156,7 @@ public final class Films6 {
 				}))
 				.show(34, s -> s.sound("voyage.lamp_on", Where.map(296.7, 86.0, 360.3, 0.0F).at(), 0.7F, 1.3F))
 				.say(40, "m6.boy", "m6.night.8")
-				.shot(112, Point.at(294.5, 85.95, 360.0), Point.at(296.05, 85.85, 360.8), Point.at(294.7, 85.95, 360.1), Point.at(296.05, 85.85, 360.8)).fov(0.62).without()
+				.shot(112, Point.at(295.1, 86.15, 358.8), Point.at(296.1, 85.72, 360.9), Point.at(295.25, 86.1, 359.05), Point.at(296.1, 85.72, 360.9)).fov(0.62).without()
 				.at(0, s -> {
 					with(s, "m6.boy", a -> {
 						a.at(Where.map(296.5, 85.0, 360.6, 60.0F));
@@ -165,7 +169,7 @@ public final class Films6 {
 				})
 				.say(8, "m6.boy", "m6.night.9")
 				// The others are gone already. Out into the fog.
-				.shot(170, Point.at(292.5, 85.6, 359.2), Point.at(293.7, 85.9, 351.0), Point.at(292.9, 85.6, 357.4), Point.at(293.8, 85.75, 348.0)).fov(0.8).fadeOut(30).without()
+				.shot(170, Point.at(292.6, 85.7, 359.2), Point.at(293.9, 85.9, 354.0), Point.at(293.1, 85.7, 357.8), Point.at(294.2, 85.8, 353.8)).fov(0.8).fadeOut(30).without()
 				.at(0, s -> {
 					for (int i = 0; i < ROWS.length; i++) {
 						s.dismiss("m6.kid." + i);
@@ -173,18 +177,19 @@ public final class Films6 {
 
 					s.dismiss("m6.ilyra");
 					with(s, "m6.boy", a -> {
-						a.at(Where.map(293.5, 85.0, 355.8, 180.0F));
+						a.at(Where.map(294.4, 85.0, 354.7, 180.0F));
 						a.pose(Actor.Pose.STAND);
-						s.walk(a, Where.map(293.7, 84.0, 344.6, 180.0F), 1.05, null);
+						s.walk(a, Where.map(294.4, 84.0, 343.6, 180.0F), 1.05, null);
 					});
 					with(s, "m6.small", a -> {
-						a.at(Where.map(294.3, 85.0, 356.1, 180.0F));
-						s.walk(a, Where.map(294.4, 84.0, 344.9, 180.0F), 1.05, null);
+						a.at(Where.map(294.5, 85.0, 355.9, 180.0F));
+						s.walk(a, Where.map(294.5, 84.0, 344.7, 180.0F), 1.05, null);
 					});
 				})
 				.show(4, s -> s.sound("voyage.door_wood", Where.of("house.door").at(), 0.8F, 0.8F))
 				.say(26, "me", "m6.night.10")
 				.say(82, "m6.boy", "m6.night.11")
+				.show(96, s -> s.sound("voyage.lullaby_hum", null, 0.35F, 0.9F))
 				.at(169, Films6::morning);
 	}
 
@@ -203,12 +208,12 @@ public final class Films6 {
 	/** From the highest name to the lowest one. */
 	private static Film frame() {
 		return Film.of("m6.frame").stand(s -> Where.map(295.9, 90.0, 358.0, -100.0F)).end(s -> Where.map(295.7, 90.0, 358.1, -100.0F)).music("none")
-				.shot(96, on(-0.2, 1.72, 1.25), on(-0.45, 1.62, 0.0), on(-0.55, 1.5, 0.95), on(-0.78, 1.42, 0.0)).fov(0.72).fadeIn(14).without()
+				.shot(96, on(-0.2, 1.72, 1.25), on(-0.45, 1.62, 0.0), on(-0.55, 1.5, 0.95), on(-0.78, 1.42, 0.0)).fov(0.72).fadeIn(14).without().free()
 				.show(8, s -> s.sound("voyage.house_creak", null, 0.5F, 0.9F))
 				.say(10, "me", "m6.frame.1")
-				.shot(104, on(0.62, 1.62, 0.62), on(0.84, 1.56, 0.0), on(0.66, 1.46, 0.5), on(0.86, 1.47, 0.0)).fov(0.6).without()
+				.shot(104, on(0.62, 1.62, 0.62), on(0.84, 1.56, 0.0), on(0.66, 1.46, 0.5), on(0.86, 1.47, 0.0)).fov(0.6).without().free()
 				.say(12, "me", "m6.frame.2")
-				.shot(150, on(-0.52, 1.12, 0.72), on(-0.84, 0.98, 0.0), on(-0.74, 0.93, 0.4), on(-0.84, 0.872, 0.0)).fov(0.56).without()
+				.shot(150, on(-0.52, 1.12, 0.72), on(-0.84, 0.98, 0.0), on(-0.74, 0.93, 0.4), on(-0.84, 0.872, 0.0)).fov(0.56).without().free()
 				.say(74, "me", "m6.frame.3")
 				.show(60, s -> s.sound("voyage.lullaby_hum", null, 0.25F, 0.9F));
 	}
@@ -220,13 +225,16 @@ public final class Films6 {
 					Kit.hands(s, false);
 					Lamp.wenna(s);
 				})
-				.shot(66, Point.at(355.0, 85.9, 358.6), Point.at(356.4, 85.9, 359.5), Point.at(355.1, 85.9, 358.8), Point.at(356.4, 85.95, 359.5)).fov(0.72)
-				.show(8, s -> s.sound("voyage.steam", Lamp.LAMP.at(), 0.3F, 1.6F))
-				.show(40, s -> s.sound("voyage.lamp_low", Lamp.LAMP.at(), 0.7F, 1.2F))
-				.shot(96, Point.at(353.2, 85.3, 363.6), Point.at(356.3, 85.6, 360.4), Point.at(352.8, 85.4, 363.8), Point.at(356.3, 85.6, 360.4)).fov(0.84)
+				.shot(76, Point.at(357.9, 88.1, 361.3), Point.at(355.95, 86.1, 359.6), Point.at(357.75, 88.0, 361.1), Point.at(355.95, 86.15, 359.6)).fov(0.8)
+				.at(6, s -> Sit.gesture(s, 2))
+				.show(14, s -> s.sound("voyage.steam", Lamp.LAMP.at(), 0.3F, 1.6F))
+				.show(48, s -> s.sound("voyage.lamp_low", Lamp.LAMP.at(), 0.7F, 1.2F))
+				// The old lamp, the old woman, a small suitcase.
+				.shot(104, Point.at(353.2, 85.3, 363.6), Point.at(356.3, 85.6, 360.4), Point.at(352.8, 85.4, 363.8), Point.at(356.3, 85.6, 360.4)).fov(0.84)
+				.at(16, s -> Sit.gesture(s, 0))
 				.at(4, Lamp::burns)
 				.show(5, s -> s.sound("voyage.fire_loop", Lamp.LAMP.at(), 0.5F, 1.2F))
-				.shot(92, Point.by("wenna", 0.9, 1.62, 1.25), Point.by("wenna", 0.0, 1.58, 0.0), Point.by("wenna", 0.8, 1.6, 1.12), Point.by("wenna", 0.0, 1.58, 0.0)).fov(0.6)
+				.shot(92, Point.by("wenna", 0.9, 1.62, 1.25), Point.by("wenna", 0.0, 1.58, 0.0), Point.by("wenna", 0.8, 1.6, 1.12), Point.by("wenna", 0.0, 1.58, 0.0)).fov(0.6).free()
 				.at(10, s -> with(s, "wenna", a -> a.act("warm")))
 				.at(88, s -> with(s, "wenna", a -> a.act("")));
 	}

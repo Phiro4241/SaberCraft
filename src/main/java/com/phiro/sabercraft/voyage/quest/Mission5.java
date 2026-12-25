@@ -278,7 +278,7 @@ public final class Mission5 {
 				.goal(s -> s.pos().z > 322.0 && s.pos().x > 680.0 ? Where.of("choir.gate.in").at() : Where.of("trench.lift.foot").at())
 				.held()
 				.hour(18.0, true)
-				.music("music.voyage_danger")
+				.music("music.voyage_tide")
 				.enter(s -> {
 					s.cast("rusk", Where.map(657.6, 21.0, 302.4, -60.0F)).act("wave");
 					Cages.run(s);
@@ -291,7 +291,7 @@ public final class Mission5 {
 				.goal(s -> s.has("tmp.up") ? s.has("tmp.third") ? Where.map(652.0, 35.5, 311.0, 0.0F).at() : Where.map(652.0, 33.0, 311.0, 0.0F).at() : Where.map(652.0, 21.6, 302.0, 0.0F).at())
 				.held()
 				.hour(18.2, true)
-				.music("music.voyage_danger")
+				.music("music.voyage_tide")
 				.enter(Cages::enter)
 				.tick(Cages::tick)
 				.until(Cages::half);
@@ -301,7 +301,7 @@ public final class Mission5 {
 				.goal(s -> s.has("tmp.higher") ? Where.map(652.0, 43.6, 311.0, 0.0F).at() : Where.map(652.0, 39.6, 305.0, 0.0F).at())
 				.held()
 				.hour(18.5, true)
-				.music("music.voyage_danger")
+				.music("music.voyage_tide")
 				.enter(Cages::upper)
 				.tick(Cages::uppers);
 
@@ -312,7 +312,7 @@ public final class Mission5 {
 				.silent()
 				.held()
 				.hour(20.0, true)
-				.music("music.voyage_night")
+				.music("music.voyage_basin_night")
 				.enter(Mission5::above)
 				.talk("rusk", s -> s.has("m5.above") ? "m5.above.rusk" : null);
 

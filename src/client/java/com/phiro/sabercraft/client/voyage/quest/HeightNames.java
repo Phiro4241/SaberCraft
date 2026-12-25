@@ -70,7 +70,7 @@ public final class HeightNames {
 		PoseStack pose = context.poseStack();
 		pose.pushPose();
 		pose.translate(at.x, at.y, at.z);
-		pose.mulPose(Axis.YP.rotationDegrees(180.0F - HeightMarks.YAW));
+		pose.mulPose(Axis.YP.rotationDegrees(-HeightMarks.YAW));
 		pose.mulPose(Axis.ZP.rotationDegrees((float) (Noise.hash(number, 2, 0, 3407) - 0.5) * 5.0F));
 		pose.scale(size, -size, size);
 		context.submitNodeCollector().submitText(pose, 0.0F, -4.0F, text.getVisualOrderText(), false, Font.DisplayMode.POLYGON_OFFSET, light, KNIFE, 0, 0);

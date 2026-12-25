@@ -9,7 +9,7 @@ public final class Lamp {
 	/** The lamp; where she stands beside the small suitcase; where one stands who lights it. */
 	static final Where LAMP = Where.map(356.5, 84.0, 359.5, -90.0F);
 	static final Where EDGE = Where.map(356.3, 84.0, 362.3, -95.0F);
-	static final Where HAND = Where.map(355.3, 84.0, 359.7, -92.0F);
+	static final Where HAND = Where.map(355.75, 84.0, 359.65, -100.0F);
 
 	private Lamp() {
 	}
@@ -89,7 +89,7 @@ public final class Lamp {
 	static void burns(VoyageSession s) {
 		s.show("oldquay.lamp.lit", true);
 		s.sound("voyage.lamp_on", LAMP.at(), 1.2F, 0.9F);
-		s.effect("lampflare", LAMP.plus(0.0, 2.0, 0.0).at(), 0.8);
+		s.effect("lampflare", LAMP.plus(0.0, 3.2, 0.0).at(), 0.8);
 	}
 
 	/** The great one in the town comes on by itself; and somebody far out in the fog still knows how. */

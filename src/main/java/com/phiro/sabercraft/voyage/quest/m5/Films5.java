@@ -33,12 +33,12 @@ public final class Films5 {
 
 	/** The morning: a hand, a green pen, twenty-eight strokes. */
 	private static Film page() {
-		return Film.of("m5.page").stand("falcon:bunk").music("none")
+		return Film.of("m5.page").stand("falcon:bunk").music("music.voyage_elin")
 				.black(24)
 				.show(4, s -> s.sound("voyage.cloth_flap", null, 0.25F, 1.7F))
-				.shot(70, Point.by("elin", 0.60, 1.14, 0.36), Point.by("elin", 0.03, 0.74, 0.22), Point.by("elin", 0.50, 1.12, 0.36), Point.by("elin", 0.03, 0.74, 0.22)).fov(0.54).fadeIn(16)
-				.shot(64, Point.by("elin", 0.04, 1.44, 0.86), Point.by("elin", 0.02, 0.84, 0.16), Point.by("elin", 0.04, 1.38, 0.84), Point.by("elin", 0.02, 0.88, 0.14)).fov(0.6)
-				.shot(74, Point.by("elin", -1.05, 0.72, 2.05), Point.by("elin", 0.0, 0.86, 0.0), Point.by("elin", -0.95, 0.74, 1.95), Point.by("elin", 0.0, 0.88, 0.0)).fov(0.66)
+				.shot(70, Point.by("elin", 0.60, 1.14, 0.36), Point.by("elin", 0.03, 0.74, 0.22), Point.by("elin", 0.50, 1.12, 0.36), Point.by("elin", 0.03, 0.74, 0.22)).fov(0.54).free().fadeIn(16)
+				.shot(64, Point.by("elin", 0.04, 1.44, 0.86), Point.by("elin", 0.02, 0.84, 0.16), Point.by("elin", 0.04, 1.38, 0.84), Point.by("elin", 0.02, 0.88, 0.14)).fov(0.6).free()
+				.shot(74, Point.by("elin", -1.05, 0.72, 2.05), Point.by("elin", 0.0, 0.86, 0.0), Point.by("elin", -0.95, 0.74, 1.95), Point.by("elin", 0.0, 0.88, 0.0)).fov(0.66).free()
 				.shot(80, Point.at(13.6, 8.7, 27.2), Point.at(21.0, 8.0, 33.0), Point.at(14.0, 8.6, 27.4), Point.at(23.0, 8.0, 32.6)).fov(0.92);
 	}
 
@@ -186,7 +186,7 @@ public final class Films5 {
 
 	/** He takes it off. Nobody says anything while he does. */
 	private static Film face() {
-		return Film.of("m5.face").stand(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).end(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).music("none")
+		return Film.of("m5.face").stand(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).end(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).music("music.voyage_choir")
 				.shot(44, Point.at(692.6, 17.9, 379.8), Point.near("jorin", 0.0, 0.95, 0.0), Point.at(692.5, 17.8, 379.7), Point.near("jorin", 0.0, 0.95, 0.0)).fov(0.72)
 				.at(6, s -> with(s, "jorin", a -> a.act("handsup")))
 				.show(26, s -> s.sound("voyage.grate", Ring.SEAT.at(), 0.3F, 1.9F))

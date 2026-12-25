@@ -43,6 +43,10 @@ public final class Ring {
 		boolean bare = s.count("m5.ring") >= 4;
 		jorin(s, bare);
 
+		if (bare) {
+			s.music("music.voyage_choir");
+		}
+
 		if (s.has("c2.jorin.fought")) {
 			s.set("tmp.unarmed");
 			Kit.fit(s);
@@ -119,7 +123,7 @@ public final class Ring {
 
 		if (part == 3) {
 			// He takes off what hides him.
-			s.after(30, () -> s.film("m5.face", null));
+			s.after(30, () -> s.film("m5.face", x -> x.music("music.voyage_choir")));
 		} else if (part == 1 && jorin != null) {
 			// A pebble over the edge; one hears nothing.
 			s.after(16, () -> jorin.act("throw"));

@@ -63,6 +63,11 @@ public final class Truth {
 
 	private static void says(VoyageSession s, int part, int quiet) {
 		s.set("tmp.says");
+
+		if (part > 1) {
+			s.music("music.voyage_truth");
+		}
+
 		s.after(quiet, () -> s.talk(PARTS[part], () -> over(s, part), "wenna"));
 	}
 

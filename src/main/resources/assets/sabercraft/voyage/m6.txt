@@ -17,6 +17,7 @@ $goal.m6.leap = Hinauf aufs Dach. | Up onto the roof.
 $goal.m6.roofs = Zum Kai. Über die Dächer. | To the quay. Over the roofs.
 $goal.m6.lamp = Die Lampe am Liegeplatz. | The lamp at the berth.
 $goal.m6.home = Bleib, solange du willst. Dann geh schlafen. | Stay as long as you like. Then get some sleep.
+$goal.m6.home.line = Sefas offene Zeile | Sefa's open line
 
 $who.m6.boy = Der Junge | The boy
 $who.m6.ilyra = Ilyra Voss | Ilyra Voss
