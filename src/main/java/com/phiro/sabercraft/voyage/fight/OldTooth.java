@@ -22,11 +22,11 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * </pre>
  */
 public class OldTooth extends Boss {
-	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 150.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
+	public static final FoeKind KIND = new FoeKind("oldtooth", "oldtooth", "", 190.0F, 1.0F, 2.3F, 2.6, 7.2, 60.0, null, 0.0, 12.0, List.of(), 20, 30.0F);
 	/** Bit of {@link Actor#state}: the net it has worn for years is gone. */
 	public static final int FREE = 2;
 
-	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.6, 4.5, 20.0, 90, 36, 7);
+	private static final Move POUNCE = new Move(new Blow("pounce", 26, 1.5, 180.0, 5.5F, 0.0F, 0.9, 0, Blow.BREAKS), 1.6, 5.5, 20.0, 90, 36, 7);
 	private static final Move AGAIN = new Move(new Blow("pounce", 17, 1.5, 180.0, 5.0F, 0.0F, 0.9, 0, Blow.BREAKS), 0.0, 0.0, 24.0, 0, 38, 6);
 	private static final Move SNAP = new Move(new Blow("snap", 14, 2.0, 50.0, 3.5F, 0.16F, 0.5, 0), 1.0, 0.0, 4.4, 20, 20);
 	private static final Move SWEEP = new Move(new Blow("sweep", 17, 2.4, 110.0, 4.0F, 0.2F, 0.9, 0), 0.8, 0.0, 4.6, 60, 24);
@@ -250,7 +250,7 @@ public class OldTooth extends Boss {
 			a.z = Mth.lerp(t, this.from.z, this.to.z);
 			a.y = Mth.lerp(t, this.from.y, this.to.y) + 4.0 * 1.5 * t * (1.0 - t);
 
-			if (!this.met && Math.hypot(a.x - s.pos().x, a.z - s.pos().z) < 1.9 && Math.abs(a.y - s.pos().y) < 2.0 && age > 4) {
+			if (!this.met && Math.hypot(a.x - s.pos().x, a.z - s.pos().z) < 1.7 && Math.abs(a.y - s.pos().y) < 2.0 && age > 4) {
 				this.met = true;
 
 				if (Force.shines(s, a.pos()) && this.clock - this.shied > 200) {

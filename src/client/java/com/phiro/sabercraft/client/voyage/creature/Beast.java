@@ -2,10 +2,13 @@ package com.phiro.sabercraft.client.voyage.creature;
 
 import java.util.function.Function;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.planet.FogSea;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.figure.Figures;
 import com.phiro.sabercraft.voyage.Actor;
@@ -263,6 +266,8 @@ abstract class Beast {
 		}
 
 		beast.look.light = Figures.light(a, beast.lightAt() * beast.size, beast.at);
+		// (Membranes are painted after the fog: what of them lies deep in it has to go by itself.)
+		beast.look.glass = a.distance > 7.0 && Minecraft.getInstance() != null && FogSea.depth(Vec3.atCenterOf(beast.at), 1.0F) > 0.8 ? 1.0F - ramp((float) a.distance, 7.0F, 21.0F) : 1.0F;
 		beast.hide().draw(b, beast.bones, beast.look, detail);
 		beast.more(b, a, detail);
 	}

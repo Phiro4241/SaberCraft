@@ -170,7 +170,10 @@ public final class VoyagePlay {
 				this.context.waitTicks(4);
 			}
 			case "use" -> {
-				this.context.runOnClient(client -> VoyageClient.send("use", first));
+				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
+				String spot = !first.endsWith("*") ? first : this.<String>compute(s -> s.actors().stream().map(x -> x.key)
+						.filter(x -> x.startsWith(first.substring(0, first.length() - 1))).findFirst().orElse(first));
+				this.context.runOnClient(client -> VoyageClient.send("use", spot));
 				this.context.waitTicks(4);
 			}
 			case "answer" -> {

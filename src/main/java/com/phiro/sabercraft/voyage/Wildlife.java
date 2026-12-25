@@ -564,7 +564,7 @@ public final class Wildlife implements Feature {
 		}
 
 		g.turned = s.random.nextDouble() * Math.PI * 2.0;
-		g.until = s.time() + 400 + s.random.nextInt(400);
+		g.until = s.time() + (kind == Kind.JAWS ? 60 : 400 + s.random.nextInt(400));
 		w.groups.add(g);
 		return true;
 	}

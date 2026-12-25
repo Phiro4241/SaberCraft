@@ -217,7 +217,7 @@ final class Fogjaw extends Beast {
 
 			if (!elder || side > 0) {
 				s.when(OPEN).tile(PeopleTiles.GLOW_SOFT).glow(SHINE, elder ? 0xFFD070 : 0xE8F08C).both(true).wave(0.0F, 0.0F);
-				s.picture(HEAD, side * 0.15F, 0.06F, 0.15F, side, 0.1F, 0.8F, 0.115F, 0.115F).when(0).both(false);
+				s.picture(HEAD, side * 0.15F, 0.06F, 0.15F, side, 0.1F, 0.8F, 0.095F, 0.095F).when(0).both(false);
 			}
 
 			if (s.mid()) {

@@ -58,6 +58,8 @@ final class Hide {
 		final float[] rate = new float[CHANNELS];
 		/** Everything a little darker or lighter (1: as it is). */
 		float shade = 1.0F;
+		/** How much is seen of what one sees through (thick fog swallows it first). */
+		float glass = 1.0F;
 	}
 
 	private static float[] at = new float[3 * 4096];
@@ -172,6 +174,7 @@ final class Hide {
 			n = (turned ? -1.0F : 1.0F) / Mth.sqrt(n);
 			int channel = l.channels[q];
 			float light = 1.0F;
+			float glass = 1.0F;
 
 			if (channel >= 0) {
 				float deep = look.deep[channel];
@@ -186,6 +189,12 @@ final class Hide {
 				if (light < 0.02F) {
 					continue;
 				}
+			} else if (look.glass < 1.0F && LAYERS[l.layers[q]] == MeshBuilder.Layer.GLASS) {
+				if (look.glass < 0.03F) {
+					continue;
+				}
+
+				glass = look.glass;
 			}
 
 			for (int j = 0; j < 4; j++) {
@@ -200,6 +209,10 @@ final class Hide {
 				c[o + 4] = l.uvs[f * 2 + 1];
 				int colour = l.colours[f];
 				tints[j] = channel >= 0 ? Math.min(255, (int) ((colour >>> 24) * light)) << 24 | colour & 0xFFFFFF : look.shade == 1.0F ? colour : Sculptor.shade(colour, look.shade);
+
+				if (glass < 1.0F) {
+					tints[j] = (int) ((tints[j] >>> 24) * glass) << 24 | tints[j] & 0xFFFFFF;
+				}
 			}
 
 			b.raw(LAYERS[l.layers[q]], c, nx * n, ny * n, nz * n, tints, channel >= 0 ? -1 : look.light, 0);
