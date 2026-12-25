@@ -247,9 +247,9 @@ mist.shop trade+count:coins+think 60-110
 = mist.talk fisher,woman,man 7-21 x3 w2
 mist.idle.3 talk+laugh 30-60 | mist.idle.4 lookout+think 30-60 | mist.square talk+nod 24-44 | mist.idle.5 smoke:pipe+lookout 40-60
 = mist.kids child+child 9-18.5 w1.8
-mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing+-1,1 wave+lookout 8-14 *3.2
+mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing.top wave+lookout 8-14 *3.2
 = mist.night fisher 20-24,0-5 w2
-mist.landing lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
+mist.landing.top lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
 = mist.keeper woman:31 10-23.6 w2.4
 mist.tavern.keeper pour:jug+scrub:mug+talk 70-130 | mist.tavern.galley cook:ladle+hum 40-70
 = mist.guests fisher,old,woman,man 11-14,17-23.6 x4 w2.4

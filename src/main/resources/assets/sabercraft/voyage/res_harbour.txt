@@ -103,6 +103,7 @@ sefa: Das steht nicht im Buch. Im Buch steht nur, wer da war. | That isn't in th
 [!c2.oswin.dead] sefa: Alle. Hörst du? Ich habe dreimal gezählt, weil ich es nicht geglaubt habe. | All of them. Do you hear? I counted three times because I didn't believe it.
 [c2.taken.elin] sefa: Und das Mädchen. Ich habe es mit Bleistift geschrieben. Ich habe den Stift zerbrochen und dann doch geschrieben. | And the girl. I put her down in pencil. I broke the pencil and then I wrote it anyway.
 [c2.taken.wenna] sefa: Und Wenna. Mit Bleistift. Ich weiß, was sie dazu sagen würde. | And Wenna. In pencil. I know what she'd say about that.
+~: Der Metallarm klickt weiter, obwohl sie längst fertig gezählt hat. | The metal arm keeps clicking, although she finished counting long ago.
 * Du kannst es bald ausradieren. | You'll be able to rub it out soon.
 * Er hat die Lampe angelassen. | He left the lamp burning. -> lamp
 sefa: Ich habe den Radiergummi in der Tasche. Seit heute Nacht. | I've had the eraser in my pocket. Since last night.
@@ -116,6 +117,7 @@ sefa: Setz dich. Du sollst dabei sein. | Sit down. You should be here for this.
 ~: Sie nimmt keine Tinte. Sie nimmt den Bleistift, sieht ihn an und legt ihn weg. Dann nimmt sie doch die Tinte. | She doesn't take the ink. She takes the pencil, looks at it and puts it down. Then she takes the ink after all.
 [c2.jorin.home] sefa: Rein, steht da. Seit zweiundzwanzig Jahren. Ich schreibe nichts dazu. Er ist ja da. | In, it says. For twenty-two years. I'm not adding anything. He is here, after all.
 [c2.jorin.quay / c2.jorin.deep] sefa: Raus. Und die Uhrzeit. Mehr steht bei keinem. Aber ich schreibe den Namen heute größer. | Out. And the time. Nobody gets more than that. But I'm writing the name larger today.
+~: Sie bläst über die Zeile, bis sie trocken ist. Das dauert länger als nötig. | She blows on the line until it is dry. It takes longer than it needs to.
 * Und meine Zeile? | And my line?
 * Trockene Füße, Sefa. | Dry feet, Sefa. -> feet
 sefa: Deine lasse ich offen. Das ist ein Kompliment. | I'm leaving yours open. That is a compliment.
@@ -430,9 +432,10 @@ marl: Ich denke, dass ich Wirt bin. Wirte denken nicht. Wirte haben einen Klippe
 
 == r.marl.after4
 [done:m4, !done:m6] <<about marl 6>>
-marl: Die Kleine isst die Suppe von innen nach außen. Pip hat ihr das heute nachgemacht. Er hat sie noch nie jemandem etwas nachmachen sehen, hat er gesagt. | The little one eats soup from the middle outwards. Today Pip copied her. He never copies anybody, he told me.
+marl: Die Kleine isst die Suppe von innen nach außen. Pip hat ihr das heute nachgemacht. Er macht sonst nie jemandem was nach, hat er gesagt. | The little one eats soup from the middle outwards. Today Pip copied her. He never copies anybody, he told me.
 [c2.hale.saved] marl: Und ihr Vater liegt drüben bei Ansa, mit einem Loch drin, und bedankt sich bei der Wand. | And her father's lying over at Ansa's with a hole in him, saying thank you to the wall.
 [c2.hale.left] marl: Sie hat mich gefragt, ob ich einen Platz freihalte. Für ihren Vater. Ich hab ein Schild gemacht. | She asked me if I'd keep a seat free. For her father. I've made a sign.
+~: Er poliert ein Glas, das schon seit gestern sauber ist. | He polishes a glass that has been clean since yesterday.
 * Du bist ein guter Mensch, Marl. | You're a good man, Marl.
 * Hat Dax sich inzwischen gerührt? | Any sign of life from Dax? -> dax
 marl: Sag das nie wieder in diesem Raum. Hier verkehren Leute. | Never say that in this room again. People come here.
@@ -592,6 +595,7 @@ pip: Weiß nicht. Ich hab nicht gezählt. | Don't know. I didn't count.
 @give
 [c2.taken.elin] pip: Ich hab ihre Hand gehabt. Dann hab ich sie nicht mehr gehabt. Kannst du das anders erzählen? Du hast gesagt, du kannst das. | I had her hand. Then I didn't have it any more. Can you tell it differently? You're good at that.
 [!c2.taken.elin] pip: Ich hab ihre Hand nicht losgelassen. Die ganze Zeit nicht. Das ist wahr. Das ist mal wirklich wahr. | I never let go of her hand. Not the whole time. That's true. That one's really true.
+~: Er sieht dich an, als hättest du das letzte Blatt in der Hand. | He looks at you as if you were holding the last page.
 * Ich hole sie zurück. Das ist keine Geschichte. | I'll bring them back. That's not a story.
 * Ich erzähl's dir, wenn es fertig ist. | I'll tell you when it's finished. <<set res.pip.promise>>
 pip: Gut. Dann warte ich mit dem Ende. | Good. Then I'll wait with the ending.
@@ -685,6 +689,7 @@ bo: Näher. | Closer.
 bo: Da brannte Licht am Alten Kai. | There was a light at the Old Quay.
 [c2.lamp.lit] bo: DIE Lampe. Ich war draußen. Zweiundzwanzig Jahre peil ich da vorbei an einem Loch in der Nacht. Und dann ist da was. | THE lamp. I was out. For twenty-two years I've steered past a hole in the night. And then there's something there.
 [!c2.lamp.lit] bo: Kein großes. Eine Handlampe. Tief gehalten. Da hab ich gewusst, wer das ist. | Not a big one. A hand lamp. Held low. So I knew who it was.
+~: Er hält die Hand auf Höhe der Hüfte, als stünde da ein Kind. | He holds his hand at hip height, as if a child were standing there.
 * Kanntest du Ilyra? | Did you know Ilyra?
 bo: Sie hat meinen Fisch gekauft und immer zu viel bezahlt. Ich hab gesagt, das ist zu viel. Sie hat gesagt, das ist für die, die mal keinen bringen. | She used to buy my fish and always paid too much. I said, that's too much. She said, that's for the days when there isn't any.
 
@@ -692,6 +697,7 @@ bo: Sie hat meinen Fisch gekauft und immer zu viel bezahlt. Ich hab gesagt, das 
 [done:m8, !done:m10] <<about bo 6>>
 [c2.nets] bo: Die Netze haben gehalten. Nebel, Hunde, alles. Ich hab dreißig Jahre dran geknotet und nie gewusst, wofür. | The nets held. Fog, fogjaws, everything. I've been knotting them for thirty years and never knew what for.
 [!c2.nets] bo: Die Netze lagen noch im Schuppen. Ich hab die ganze Nacht an die Netze gedacht. | The nets were still in the shed. All night long I kept thinking about the nets.
+~: Er knotet, während er redet. Es ist kein Netz in seinen Händen. | He ties knots while he talks. There is no net in his hands.
 * Wo warst du? | Where were you?
 * Ist dein Boot heil? | Is your boat all right? -> boat
 bo: Zwischen denen und der Rampe. Da war gerade Platz. | Between them and the ramp. There happened to be room.
@@ -912,6 +918,7 @@ denn: Danke. Alle anderen wissen es immer sofort. | Thanks. Everyone else always
 [!c2.denn.free] denn: Ich steh noch hier. Ich weiß auch nicht, wovor. Es ist keiner mehr da, der guckt. | I'm still standing here. I don't know what I'm guarding. There's nobody left to watch me.
 [c2.denn.free] ~: Ohne Helm sieht er aus wie neunzehn. Er hat einen Abdruck auf der Stirn. | Without the helmet he looks nineteen. There's a dent across his forehead.
 [c2.denn.free] denn: Der geht nicht weg. Tante Hedda sagt, das dauert. | It won't go away. Aunt Hedda says it takes time.
+~: Er merkt, dass er strammsteht, und lässt es. | He notices that he is standing to attention, and stops.
 * Du hast das Tor aufgemacht. | You opened the gate.
 * Was machst du jetzt? | What will you do now? -> now
 denn: Ich hab den Schlüssel umgedreht. Aufgemacht haben es alle. | I turned the key. It took everybody to open it.

@@ -62,3 +62,4 @@ by evsinger 4 0.5
 wait 60
 shot ev_singer_2
 events
+quick off

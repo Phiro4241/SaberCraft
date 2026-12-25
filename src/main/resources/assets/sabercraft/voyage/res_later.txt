@@ -53,6 +53,7 @@ hale: Siebenundzwanzig Akten. Ein Strich bedeutet, dass jemand nicht nachgefragt
 [c2.taken.elin] hale: Er hat ihre Hand genommen. Nicht den Arm. Die Hand. Ich habe es gesehen und nichts tun können, und ich sage mir seitdem: die Hand. | He took her hand. Not her arm. Her hand. I saw it and couldn't do a thing, and I've been telling myself ever since: her hand.
 [c2.taken.wenna] ~: Elin schläft quer über seinen Knien. Er hat ihr einen Schuh ausgezogen und sich an den zweiten nicht herangetraut. | Elin is asleep across his knees. He has taken off one of her shoes and hasn't dared to touch the other.
 [c2.taken.wenna] hale: Die alte Dame ist mitgegangen, damit sie es nicht muss. Ich habe mich nicht bedankt. Es ging zu schnell. | The old lady went so that she wouldn't have to. I didn't thank her. It was all too quick.
+~: Er spricht leise. Er spricht immer leise, aber heute mit Absicht. | He speaks quietly. He always does, but today on purpose.
 * Das holen wir nach. | We'll see to that.
 * Ich brauche dich da oben. | I need you up there. -> need
 hale: Ja. Ich habe eine Liste gemacht, was ich dort noch zu sagen habe. Es ist eine sehr höfliche Liste. | Yes. I've made a list of what I still have to say there. It's a very polite list.
@@ -207,6 +208,7 @@ wenna: Elin. Gut. Sag es ihr oft. Kinder brauchen jemanden, der den Namen richti
 [done:m6, !done:m7] <<about wenna 6>>
 [c2.ilyra.silent] ~: Sie hört dich kommen und schiebt den zweiten Stuhl vom Tisch weg, damit du nicht fragen musst. Mehr nicht. | She hears you coming and pushes the second chair back from the table so that you don't have to ask. Nothing more.
 [!c2.ilyra.silent] wenna: Ich habe Pfannkuchen versucht. Sag nichts. Riechen reicht. | I tried to make pancakes. Don't say anything. Smelling is enough.
+~: Auf dem Tisch stehen zwei Teller. Sie hat den zweiten nicht erwähnt. | There are two plates on the table. She hasn't mentioned the second.
 * (Dich setzen.) | (Sit down.)
 * Es brennt etwas an. | Something's burning. -> burnt
 ~: In dieser Küche passen neunundzwanzig Leute an den Tisch. Ihr sitzt an der Ecke. | In this kitchen the table seats twenty-nine. You sit at one corner of it.

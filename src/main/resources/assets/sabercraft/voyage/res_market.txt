@@ -188,6 +188,7 @@ bexa: Ich habe damals zwei gestrickt. Einen habe ich noch. | I knitted two of th
 * Danke. | Thank you.
 [res.pasks.scarf] bexa: Er hat dir also erzählt, wo der andere hin ist. | So he told you where the other one went.
 [!res.pasks.scarf] bexa: Den anderen habe ich vom Balkon geworfen. Er hat ihn gefangen. Er hat hochgeschaut und gewinkt. | The other I threw from the balcony. He caught it. He looked up and waved.
+~: Sie zieht den einen Handschuh glatt, obwohl er schon glatt ist. | She smooths the one glove, though it is smooth already.
 * Es war mehr, als alle anderen getan haben. | It was more than anyone else did.
 bexa: Das ist das Schlimmste, was mir je einer Nettes gesagt hat. | That's the worst nice thing anyone has ever said to me.
 
@@ -548,6 +549,7 @@ caro: Wie jemand, der neben einem Kleineren hergeht. | Like someone walking besi
 @whole
 [res.caro.song1] caro: Dann sag mir eins: Endet es zu Hause? | Then tell me one thing: does it end at home?
 [!res.caro.song1] caro: Du musst es mir nicht vorsingen. Nur eins: Endet es zu Hause? | You don't have to sing it to me. Just one thing: does it end at home?
+~: Sie hat die Hand flach auf den Saiten, damit nichts klingt. | She keeps her hand flat on the strings so that nothing sounds.
 * Es endet mit einer Lampe. | It ends with a lamp.
 caro: Ja. Das ist dasselbe. | Yes. That's the same thing.
 
@@ -555,6 +557,7 @@ caro: Ja. Das ist dasselbe. | Yes. That's the same thing.
 [done:m8, !done:m10] <<about caro 6>>
 [res.caro.song1] caro: Ich hab es gespielt. Im Keller, als das Licht ausging. Ich hatte ja die Zeilen von dir. | I played it. In the cellar, when the lights went out. I had the lines from you, after all.
 [!res.caro.song1] caro: Im Keller hat jemand angefangen zu singen, als das Licht ausging. Ich hab einfach die Akkorde darunter gesucht. | In the cellar somebody began to sing when the lights went out. I just searched for the chords underneath.
+~: Sie zupft einen Ton und wartet, bis er ganz weg ist. | She plucks one note and waits until it is quite gone.
 * Was ist passiert? | What happened?
 caro: Sie konnten es alle. Ich hab elf Jahre in einer Stadt gespielt, die ein Lied auswendig kann, und keiner hat es mir gesagt. | They all knew it. I've played eleven years in a town that knows a song by heart, and nobody told me.
 ~: Sie wischt die Laute ab. Sie ist gar nicht nass. | She wipes down her lute. It isn't even wet.

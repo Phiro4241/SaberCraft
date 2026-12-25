@@ -1,5 +1,6 @@
 # Two people followed through a day with a quicker clock (an hour of it in 15 seconds).
 enter - falcon.landed
+quick window
 done m1
 hud off
 hour 5.7
@@ -34,3 +35,4 @@ by pip 4 1.5
 wait 15
 shot day_pip_3
 folk
+quick off

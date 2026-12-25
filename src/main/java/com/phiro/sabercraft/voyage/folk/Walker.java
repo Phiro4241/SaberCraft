@@ -167,7 +167,7 @@ public final class Walker {
 	}
 
 	/** Whether that is in the village on stilts, which no path on foot leads to. */
-	private static boolean stilts(Vec3 at) {
+	static boolean stilts(Vec3 at) {
 		com.phiro.sabercraft.planet.OsmaraMap.Zone zone = com.phiro.sabercraft.planet.OsmaraMap.get().zone(at.add(0.0, 0.6, 0.0), "area.");
 		return zone != null && zone.name().equals("area.mistwharf");
 	}

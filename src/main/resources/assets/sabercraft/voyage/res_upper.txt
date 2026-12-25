@@ -108,6 +108,7 @@ ansa: Dann bleib hier sitzen. Ich passe sowieso auf. | Then sit here. I'm keepin
 [c2.infirmary] ansa: Siebenundvierzig. Alle in Betten. Weil du die Betten hingestellt hast. Weißt du, wie viel Zeit ein Bett spart? | Forty-seven. All of them in beds. Because you put the beds there. Do you know how much time a bed saves?
 [!c2.infirmary] ansa: Siebenundvierzig. Die meisten auf Türen. Man kann erstaunlich gut auf Türen liegen. | Forty-seven. Most of them on doors. You can lie on a door surprisingly well.
 [c2.oswin.dead] ansa: Und einer, bei dem ich nur noch die Uhr ansehen konnte. Er hat gelächelt, das war das Schlimmste. | And one where all I could do was look at the clock. He was smiling, that was the worst of it.
+~: Sie sagt das im Sitzen. Du hast sie noch nie sitzen sehen. | She says this sitting down. You have never seen her sit.
 * Hast du geschlafen? | Have you slept?
 * Was brauchst du? | What do you need? -> need
 ansa: Ich sitze. Das ist die Vorstufe. | I'm sitting. That's the preliminary stage.
@@ -225,6 +226,7 @@ tarn: Es geht vorbei. | It will pass.
 ~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes.
 [c2.gate] tarn: Sechshundert Menschen in meinem Sitzungssaal. Jemand hat in das Goldene Buch gekotzt. Es war der beste Abend, den der Saal je gesehen hat. | Six hundred people in my council chamber. Somebody was sick in the Golden Book. It was the finest evening that chamber has ever seen.
 [!c2.gate] tarn: Ich habe das Tor aufgemacht. Zu spät, aber ich habe es aufgemacht. Schreiben Sie bitte beides auf, falls jemand fragt. | I opened the gate. Too late, but I opened it. If anybody asks, please write down both.
+~: Er steht in Strümpfen da und hat es nicht bemerkt. | He is standing there in his socks and hasn't noticed.
 * Diesmal sind Sie hinausgegangen. | This time you went out.
 * Ihre Schuhe. | Your shoes. -> shoes
 tarn: Ja. Es ist gar nicht so weit bis zur Lampe. Einundneunzig Schritte. Ich hatte es immer für weiter gehalten. | Yes. It isn't far to the lamp at all. Ninety-one steps. I had always believed it was further.
@@ -240,6 +242,7 @@ tarn: Ich habe heute früh meinen Rücktritt geschrieben. Dann ist Sefa gekommen
 tarn: Sie hat zwei Rechtschreibfehler angestrichen und ihn aus dem Fenster geworfen. | She underlined two spelling mistakes and threw it out of the window.
 [c2.jorin.home] tarn: Er ist hier, nicht wahr? Ich muss zu ihm. Ich habe elf Tonlagen, und keine davon passt. | He's here, isn't he? I have to go to him. I have eleven tones of voice, and not one of them fits.
 [c2.jorin.quay / c2.jorin.deep] tarn: Ich wollte ihm etwas sagen. Zweiundzwanzig Jahre lang habe ich daran gefeilt. Jetzt habe ich einen sehr guten Satz und niemanden, der ihn braucht. | I had something to say to him. I've been polishing it for twenty-two years. Now I have a very good sentence and nobody who needs it.
+~: Er zupft an seinen Manschetten und hört damit auf, als er es merkt. | He tugs at his cuffs, and stops when he catches himself.
 * Fang mit der Tür an. | Start with the door.
 * Sag es der Stadt. | Say it to the town. -> town
 tarn: Mit der Tür. Ja. Das ist kürzer als alles, was ich habe. | With the door. Yes. That's shorter than anything I've got.
@@ -327,6 +330,7 @@ oda: Einmal. Mit Hammer und Meißel, für die Namen am Rumpf. Dann stand ich vor
 oda: Heute standen Leute vor meiner Wand und haben sich selbst gelesen. Mit dem Finger, von links nach rechts. | Today there were people standing at my wall, reading themselves. With one finger, left to right.
 [c2.prisoners>=1] oda: Einer hat gesagt: Das R ist schön geworden. | One of them said: the R came out nicely.
 [!c2.prisoners>=1] oda: Aus der Feste ist jemand heimgekommen, von allein, durch das offene Tor. Er hat mich gefragt, wer das sein soll. | Somebody came home from the fort, on foot, through the open gate. He asked me who that was supposed to be.
+~: Sie fährt mit dem Daumen über einen Buchstaben, den es nicht mehr braucht. | She runs her thumb over a letter nobody needs any more.
 * Was machst du jetzt mit den Namen? | What will you do with the names now?
 * Was ist das für ein Gefühl? | What does that feel like? -> feel
 oda: Ich habe ein Tuch darübergehängt. Ich weiß, wie man sie ins Holz bekommt. Heraus hat noch nie jemand verlangt. | I've hung a cloth over them. I know how to get them into the wood. Nobody has ever asked for one out again.
@@ -354,6 +358,7 @@ oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | 
 [c2.oswin.dead] oda: Er hat mir den Text vor zwanzig Jahren bezahlt. Ich habe gesagt, das sind zu viele Buchstaben. Er hat gesagt, er hat Zeit. | He paid me for the wording twenty years ago. I told him it was too many letters. He said he had time.
 [!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another.
 [!c2.oswin.dead] oda: Sieben habe ich gestern Abend hingelegt. Vorsichtshalber. Ich brauche keins. Kannst du die nehmen, bitte, ich sehe gerade schlecht. | I laid out seven last night. To be on the safe side. I don't need a single one. Could you take these, please, I can't see very well just now.
+~: Am Boden liegen Späne von einer ganzen Nacht. | The floor is covered in a whole night's shavings.
 * (Ihr helfen.) | (Help her.)
 * Das war eine lange Nacht. | It was a long night. -> long
 ~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1>> | You carry the wood inside together. It smells of resin and a little of smoke.
@@ -367,6 +372,7 @@ oda: Sie sind alle lang. Diese hatte nur mehr Leute drin. | They are all long. T
 [c2.jorin.home] oda: Er hat ruhige Hände. Das sagt man so. Seine sind wirklich ruhig, zum ersten Mal, glaube ich. | He has steady hands. People say that. His really are steady, for the first time, I think.
 [c2.jorin.quay] oda: Ich habe das leere Brett aufgehängt. Das mit dem Namen liegt unter meinem Bett. Falls er es einmal selbst abholen will. | I hung up the blank board. The one with the name is under my bed. In case he ever wants to collect it himself.
 [c2.jorin.deep] oda: Ich war heute früh unten und habe nachgesehen. Sein Name schwimmt noch. Er ist schon ein Stück weiter draußen. | I went down early this morning to look. His name is still afloat. It's a little further out already.
+~: Sie wischt mit dem Ärmel über die Bank, auf der nichts mehr liegt. | She wipes her sleeve across the bench, which has nothing left on it.
 * Und die übrigen? | And the rest?
 * Was machst du mit der Stelle? | What will you do with the patch? -> patch
 oda: Laufen herum. Auf fünfundzwanzig Planeten. Ich hebe mir den Hobel auf. | Walking around. On twenty-five planets. I'm keeping my plane handy.

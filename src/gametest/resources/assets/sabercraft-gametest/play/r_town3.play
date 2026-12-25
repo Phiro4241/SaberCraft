@@ -1,5 +1,6 @@
 # The town at different hours: who is about, where they stand, what it costs. (Phase 34, residents)
 enter - falcon.landed
+quick window
 done m1
 hud off
 hour 2
@@ -29,3 +30,4 @@ cam 303 86.6 280.4 85 10
 shot h02_cantina2
 folk
 cam off
+quick off

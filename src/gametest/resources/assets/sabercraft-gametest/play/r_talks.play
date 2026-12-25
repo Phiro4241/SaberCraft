@@ -6,3 +6,4 @@ wait 40
 dialogs r.
 dialogs ev.
 dialogs watch.
+quick off

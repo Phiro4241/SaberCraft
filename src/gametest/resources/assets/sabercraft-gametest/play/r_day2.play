@@ -1,5 +1,6 @@
 # The second half of it: the evening of the same two.
 enter - falcon.landed
+quick window
 done m1
 hud off
 hour 17
@@ -30,3 +31,4 @@ by pip 3 1
 wait 15
 shot day_pip_6
 folk
+quick off

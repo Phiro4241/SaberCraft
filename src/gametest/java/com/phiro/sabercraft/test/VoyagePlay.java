@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -75,6 +76,7 @@ import com.phiro.sabercraft.voyage.Where;
  * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
  * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
+ * quick window                         only the tiny window: walks and waits go faster, pictures keep their size
  * easy / normal / hard                 the difficulty
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
@@ -156,7 +158,7 @@ public final class VoyagePlay {
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
-				this.context.takeScreenshot(first);
+				this.context.takeScreenshot(TestScreenshotOptions.of(first).withSize(854, 480));
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
 			case "until" -> {
@@ -267,9 +269,8 @@ public final class VoyagePlay {
 			case "tell" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(s -> VoyageProps.tell(s, first)));
 			case "let" -> this.context.getInput().releaseKey(key(first));
 			case "quick" -> this.context.runOnClient(client -> {
-				boolean on = first.equals("on");
-				client.options.renderDistance().set(on ? 2 : 10);
-				client.getWindow().setWindowed(on ? 256 : 854, on ? 144 : 480);
+				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
+				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);

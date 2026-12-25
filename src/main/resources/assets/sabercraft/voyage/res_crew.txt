@@ -277,6 +277,7 @@ mira: Nein. Heute nicht. Schlaf. | No. Not today. Sleep.
 [c2.mira.left] ~: An ihrem Kragen sind zwei kleine Löcher, wo die Abzeichen waren. | There are two small holes in her collar where her insignia used to be.
 [c2.mira.left] mira: Es ist leichter, als ich dachte. Vier Gramm. | It's lighter than I expected. Four grams.
 [!c2.mira.left] mira: Ich hatte es seit dem ersten Tag in der Tasche. Den Satz werde ich noch oft sagen, und er wird nicht besser. | I had it in my pocket from day one. I'm going to say that sentence a lot, and it won't improve.
+~: Sie dreht einen Stift zwischen den Fingern, einmal herum und wieder zurück. | She turns a pencil between her fingers, once round and back again.
 * Warum hast du nichts gesagt? | Why didn't you say anything?
 * Jetzt wissen es alle. | Now everybody knows. -> known
 mira: Weil ich gehofft habe, dass ich vorher einen besseren Satz finde. Man findet keinen. | Because I hoped I'd find a better sentence first. There isn't one.
@@ -302,6 +303,7 @@ mira: Genau das. Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that. I 
 ~: Das Glas steht richtig herum. Es ist sogar etwas drin. | The glass is the right way up. There is even something in it.
 [c2.mira.left] mira: Sefa hat mir einen Schreibtisch angeboten. Mit Blick. Ich soll Schiffe eintragen, die ankommen. Nur solche, die ankommen. | Sefa has offered me a desk. With a view. I'm to write down the ships that arrive. Only the ones that arrive.
 [!c2.mira.left] mira: Die Flotte will einen Bericht. Ich bin bei Seite vierzig und erst beim Tee. | The fleet wants a report. I'm on page forty and I've only got as far as the tea.
+~: Vor ihr stehen zwei Tassen. Sie hebt die eine und dreht die andere nicht um. | There are two cups in front of her. She lifts one and doesn't turn the other one over.
 * Auf wen trinkst du? | Who are you drinking to?
 * Fünfundzwanzig sind noch da draußen. | There are still twenty-five out there. -> list
 mira: Sonst drehe ich es für jeden um, der fehlt. Heute fällt mir keiner ein, der fehlt und nicht schon einmal umgedreht wurde. Also: Prost. | I turn it over for everyone who's missing. Today I can't think of anyone missing who hasn't had a turn. So: cheers.
@@ -388,6 +390,7 @@ kestrel: Verdammt. | Damn.
 [c2.taken.elin] kestrel: Ich habe die Tür nicht verriegelt. Das ist mein Beruf. Türen. | I didn't bolt the door. That's what I do. Doors.
 [c2.taken.wenna] ~: Elin schläft unter ihrem Tisch, mit dem Kopf auf ihrem Fuß. Kestrel sitzt seit vier Stunden so. | Elin is asleep under her desk with her head on Kestrel's foot. Kestrel has been sitting like that for four hours.
 [c2.taken.wenna] kestrel: Leise. Ich habe den Fuß vor Stunden verloren, aber sie braucht ihn noch. | Quietly. I lost that foot hours ago, but she's still using it.
+~: Sie redet, ohne den Blick von der Schiffstür zu nehmen. | She talks without taking her eyes off the ship's door.
 * Wir holen sie zurück. | We'll get them back.
 * Hast du etwas? | Have you got something? -> found
 kestrel: Ja. Und diesmal gehe ich durch die Vordertür. | Yes. And this time I'm going in by the front door.

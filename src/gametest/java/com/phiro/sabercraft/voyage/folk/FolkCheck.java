@@ -146,7 +146,8 @@ public final class FolkCheck {
 	}
 
 	private static void way(String who, Place from, Place to) {
-		if (from.equals(to) || !Where.PLANET.equals(from.where().place()) || !Where.PLANET.equals(to.where().place())) {
+		if (from.equals(to) || !Where.PLANET.equals(from.where().place()) || !Where.PLANET.equals(to.where().place())
+				|| Walker.stilts(from.where().at()) != Walker.stilts(to.where().at())) {
 			return;
 		}
 
@@ -241,6 +242,16 @@ public final class FolkCheck {
 
 			if (talk.id().startsWith("x.") || talk.id().startsWith("r.") || talk.id().startsWith("ev.")) {
 				lines += talk.steps().size();
+				boolean first = true;
+
+				for (com.phiro.sabercraft.voyage.Script.Step step : talk.steps()) {
+					// (Not said, its answers are gone too, and what follows them hangs in the air.)
+					if (step instanceof com.phiro.sabercraft.voyage.Script.Say say && !first && !say.answers().isEmpty() && say.when() != com.phiro.sabercraft.voyage.Cond.ALWAYS) {
+						System.out.println("answers under a line that may be left out: " + talk.id() + " " + say.number());
+					}
+
+					first = false;
+				}
 			}
 		}
 
