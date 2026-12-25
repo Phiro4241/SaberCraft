@@ -1,0 +1,36 @@
+# The sixth mission for somebody who does everything wrong.
+soft
+# The lamp lit, and left before it was over: decided anew.
+enter m6.lamp skill.echo,skill.pull,skill.push,skill.leap,m6.flask,c2.lamp.lit
+wait 30; expect !c2.lamp.lit
+at 354 84 361.5 -90 0; wait 30; use m6.leave; wait 60; watch 20; heard; through 2
+until at:m6.home 20; expect !c2.lamp.lit
+# The stairs for somebody who walks away in the silences, answers nothing and changes sides.
+enter m6.stairs skill.echo,skill.pull,skill.push,c2.jorin.fought
+wait 30; heard; through 3
+at 290.4 90 361.2 115 -5; wait 20; at 299 90 358 90 0; wait 70; at 290.4 90 361.2 115 -5
+heard; through 3 3; die; wait 40; at 290.4 90 361.2 115 -5
+heard; through 3 3; heard; through 3; quit; wait 20; again; wait 40
+at 290.4 90 361.2 115 -5
+heard; through 3 3; heard; through 3 3 3
+heard; through 3 3 3
+until at:m6.leap 20; expect c2.ilyra.silent
+# Every stage for somebody who listens to nobody.
+enter m6.supper c2.hale.dead,skill.echo,skill.pull,skill.push,met.sefa
+monkey 12 1; die; wait 40; where
+stage m6.air; monkey 12 2; die; wait 40; where
+stage m6.quay; monkey 14 3; die; wait 40; where
+stage m6.house; monkey 14 4; die; wait 40; where
+stage m6.box; monkey 12 5; die; wait 40
+tp house.musicbox; wait 20; use m6.box; wait 40; use m6.box; wait 30; monkey 3 6; wait 10; use m6.box; wait 30; ui solve
+until at:m6.seek 30
+monkey 14 7; die; wait 40; expect at:m6.seek
+at 291 85 354.6 90 20; wait 5; use m6.hide.stairs; monkey 3 8
+until tmp.seek>=3 60
+wait 20; use m6.whistle
+until at:m6.night 60; watch 90
+stage m6.stairs; monkey 12 9; stage m6.leap; monkey 12 10; die; wait 40; where
+stage m6.roofs; monkey 14 11; die; wait 40; where
+stage m6.lamp; monkey 14 12; die; wait 40; where
+stage m6.home; monkey 14 13; die; wait 40; where
+log

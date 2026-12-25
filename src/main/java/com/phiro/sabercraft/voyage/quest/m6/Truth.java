@@ -68,7 +68,17 @@ public final class Truth {
 			s.music("music.voyage_truth");
 		}
 
-		s.after(quiet, () -> s.talk(PARTS[part], () -> over(s, part), "wenna"));
+		s.after(quiet, () -> {
+			Actor wenna = s.actor("wenna");
+
+			if (part > 0 && wenna != null && s.pos().distanceTo(wenna.pos()) > 7.0) {
+				// (Gone off in the silence: she waits.)
+				s.unset("tmp.says");
+				return;
+			}
+
+			s.talk(PARTS[part], () -> over(s, part), "wenna");
+		});
 	}
 
 	private static void over(VoyageSession s, int part) {

@@ -1,0 +1,33 @@
+# The ninth mission for somebody who does everything wrong.
+soft
+enter m9.plan ch1.opt.prisoner,c2.hale.dead,c2.taken.wenna,c2.fleet.refuse,skills
+monkey 12 1; die; wait 40; where
+stage m9.go; monkey 10 2; quit; wait 20; again; wait 40; where
+enter m9.gate c2.mate.kestrel,c2.hale.left,c2.taken.wenna,skills
+monkey 14 3; die; wait 40; where
+enter m9.wall c2.mate.rorrak,c2.hale.left,c2.taken.elin,skills
+monkey 14 4; die; wait 40; where
+enter m9.rope c2.mate.tamsin,c2.tamsin,c2.hale.left,c2.taken.elin,skills
+monkey 14 5; die; wait 40; where
+enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
+monkey 14 6; die; wait 40; where
+stage m9.ward; monkey 14 7; die; wait 40; where
+stage m9.archive; monkey 14 8; quit; wait 20; again; wait 40; where
+stage m9.down; monkey 14 9; die; wait 40; where
+stage m9.reactor; monkey 14 10; die; wait 40; where
+stage m9.cell; monkey 14 11; die; wait 40; where
+stage m9.hall; monkey 10 12; where
+stage m9.warden; monkey 14 13; die; wait 40; expect at:m9.warden
+stage m9.cage; monkey 14 14; die; wait 40; where
+stage m9.rise; monkey 14 15; die; wait 40; where
+stage m9.chairs; monkey 10 16; die; wait 40; where
+# The tea: not a word.
+stage m9.chairs; wait 40; at 670.6 158 74 100 5; until tmp.m9.tea 20; heard; through 3 3 3 3 3 3 3 3 3
+until at:m9.light 20; heard 40; through 3 3 3 3 3; until at:m9.choice 60
+monkey 10 17; quit; wait 20; again; wait 40; where
+stage m9.choice; wait 40; tp dusk.observation.console 0.8 0 1; look dusk.observation.console; use m9.console; wait 20; through 3 3 3
+until at:m9.run 20
+monkey 14 18; die; wait 40; expect at:m9.run
+at 702.4 140 104 -90 0
+until at:m9.out 20; until done:m9 60
+log

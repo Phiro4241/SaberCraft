@@ -18,6 +18,11 @@ public final class Sparse {
 		every = full ? 1 : USUAL;
 	}
 
+	/** Whether anything is left out at all. */
+	public static boolean used() {
+		return USUAL > 1;
+	}
+
 	/** Whether this frame's world is left out. */
 	public static boolean skips() {
 		return every > 1 && ++frame % every != 0;

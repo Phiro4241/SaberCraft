@@ -1,0 +1,54 @@
+# The fifth mission for somebody who does everything wrong: left at awkward moments, falls down, strikes, runs about.
+soft
+# Left between the last tone and the door.
+enter m5.stones skill.echo,m5.stones.first,m5.stones.open
+until at:m5.lintel 20
+# Left with all the bridges there.
+enter m5.light skill.echo,skill.pull,m5.mirrors=3
+wait 40; at 752.5 24 344 0 5; wait 5; hold w; until at:m5.mother 20; release
+# Falls after it is decided: decided anew.
+enter m5.mercy c2.mother.killed,skill.pull
+wait 70; expect !c2.mother.killed
+monkey 6 3; die; wait 60; expect !c2.mother.killed
+at 755.6 20 374.4 -135 0; wait 6; use m5.lower; until at:m5.climb 30; expect c2.mother.spared
+# The ring, left when everything is said.
+enter m5.ring skill.pull,m5.ring=7,m5.ring.seen,c2.jorin.spoke
+until at:m5.quake 40
+# The ring for somebody who strikes twice, sits and says nothing.
+enter m5.ring skill.pull,m5.ring.seen
+at 690.4 16 372.6 0 0; draw; wait 5; attack; wait 60; heard; through 3; expect c2.jorin.fought
+heard; through 3
+die; wait 40
+at 690.4 16 372.6 0 0
+heard; through 2 3
+heard; through 2
+heard; through 1
+expect m5.ring=4
+at 690.4 16 360 0 0; wait 60; at 690.4 16 372.6 0 0
+heard 60; expect m5.ring=4; through 3 3 1
+heard; expect m5.ring=5; through 2 2
+quit; wait 20; again; wait 40
+heard; through 3 2 2
+until at:m5.quake 60
+# Every stage for somebody who listens to nobody; then, down once, as if nothing had been.
+enter m5.morning c2.hale.saved,falcon.landed,has.lamp,skill.echo
+monkey 12 1; die; wait 40; stage m5.legend; monkey 10 2; stage m5.road; monkey 8 3
+stage m5.winch; monkey 8 4; quit; wait 20; again; wait 40; where
+stage m5.lift; monkey 14 5; die; wait 40; where
+stage m5.forest; monkey 12 6; die; wait 40; expect at:m5.forest
+stage m5.stones; monkey 14 7; die; wait 40; expect at:m5.stones
+tp ruin.stone.4; wait 6; use m5.stone.4; wait 8
+tp ruin.stone.1; wait 6; use m5.stone.1; wait 8
+tp ruin.stone.5; wait 6; use m5.stone.5; wait 8
+tp ruin.stone.4; wait 6; use m5.stone.4; wait 8
+tp ruin.stone.3; wait 6; use m5.stone.3; wait 20; monkey 4 8; quit; wait 20; again; wait 160
+tp ruin.stone.4; wait 6; use m5.stone.4; until at:m5.lintel 20
+monkey 12 9; stage m5.hold; monkey 12 10; die; wait 40; where
+stage m5.piers; monkey 12 11; die; wait 40; expect at:m5.piers
+stage m5.light; monkey 12 12; die; wait 40; expect at:m5.light
+stage m5.mother; monkey 14 13; die; wait 40; expect at:m5.mother
+stage m5.quake; monkey 14 14; die; wait 40; where
+stage m5.cages; monkey 14 15; die; wait 40; where
+stage m5.rise; monkey 12 16; die; wait 40; where
+stage m5.above; monkey 8 17; heard 30; through 1 1 1; until done:m5 60
+log

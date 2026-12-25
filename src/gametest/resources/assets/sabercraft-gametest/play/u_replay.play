@@ -1,0 +1,47 @@
+# When everything is over: the world goes on, and any mission can be told once more without losing the story.
+soft
+enter m4.home c2.hale.saved,c2.tamsin,c2.corin,c2.stroud.free,c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.town=6,skills,has.lamp
+wait 40; ui finish m4; wait 60; expect at:m5.morning; skip; wait 20
+ui finish m5; wait 60; expect at:m6.supper
+run add m5.ring 7; run add m5.mirrors 3; run add m5.mother.phase 3; run set c2.jorin.spoke
+ui finish m6; wait 60; skip
+run add m6.truth.at 7; run add m6.things 4; run add m6.looks 3
+ui finish m7; wait 60; skip; ui finish m8; wait 60; skip; ui finish m9; wait 60; skip
+expect at:m10.farewell
+stage m10.pages; skip; wait 40
+until chapter2.done 60
+expect done:m10
+wait 60
+# --- Free
+tp town.square; wait 100; look 0 0; shot uR_square; log free; folk
+tp town.quay; wait 60; look town.quay.lamp; shot uR_quay
+tp town.market.mid; wait 60; shot uR_market
+tp house.hall; wait 60; shot uR_house
+hour 13; tp town.square; wait 80; shot uR_noon
+key m 2; wait 20; ui is book; shot uR_chart; key m 2; wait 10
+key j 2; wait 20; shot uR_book; key j 2; wait 10
+ui is none
+quit; wait 40; again; wait 60; expect chapter2.done
+# --- Once more
+ui chapters; wait 5; shot uR_ch0; ui press chapters; ui press missions.2; wait 5; shot uR_ch1; ui press mission.m6; wait 5; shot uR_ch2; ui press play
+wait 60; skip; wait 40
+ui replay m6
+expect at:m6.supper, m6.truth.at=0, m6.things=0, !chapter2.done
+stage m6.stairs; wait 40; heard; through 1
+expect m6.truth.at=1
+ui finish m6; wait 100
+ui replay -
+expect chapter2.done, done:m10, m6.truth.at=7
+ui chapters; ui press chapters; ui press missions.2; ui press mission.m5; wait 5; ui press play
+wait 60; skip; wait 40; ui replay m5
+expect at:m5.morning, m5.ring=0, m5.mirrors=0
+stage m5.light; wait 40; expect at:m5.light, m5.mirrors=0
+# (Out of the chapter in the middle of it, and on again.)
+quit; wait 40; ui chapters; ui press chapters; ui press missions.2; ui press mission.m5; wait 5; shot uR_ch3; ui press play; wait 80
+ui replay m5; expect at:m5.light
+ui finish m5; wait 100; ui replay -; expect chapter2.done
+ui chapters; ui press chapters; ui press missions.2; ui press mission.m10; wait 5; ui press play
+wait 60; skip; wait 40; ui replay m10; expect at:m10.farewell
+run set c2.jorin.deep; stage m10.pages; skip; wait 160
+ui replay -; expect chapter2.done, c2.jorin.home, !c2.jorin.deep
+tp town.square; wait 60; shot uR_after; log

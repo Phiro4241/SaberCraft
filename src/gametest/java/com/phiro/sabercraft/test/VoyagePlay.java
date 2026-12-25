@@ -182,7 +182,16 @@ public final class VoyagePlay {
 	}
 
 	private void picture(TestScreenshotOptions options) {
-		Sparse.full(true);
+		if (Sparse.used()) {
+			// (What was left out has to be built up first.)
+			Sparse.full(true);
+			this.context.waitTicks(3);
+
+			for (int i = 0; i < 12 && !this.context.computeOnClient(client -> client.levelRenderer.hasRenderedAllSections()); i++) {
+				this.context.waitTick();
+			}
+		}
+
 		this.context.takeScreenshot(options);
 		Sparse.full(false);
 	}
