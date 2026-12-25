@@ -63,7 +63,7 @@ final class SouthQuarter {
 		Style s = Style.stone(OsmaraBlocks.ROOF_SEA, 321).floor(Canvas.mix(322, OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.BOATWOOD)).wood(OsmaraBlocks.BOATWOOD);
 		TownKit.open(c, 257, Y, 294, 266, 302);
 		int top = Building.shell(c, 258, Y, 295, 265, 301, s, 3);
-		Building.hullRoof(c, 258, top, 295, 265, 301, Direction.Axis.X, 4, 3, Canvas.worn(323, 0.2F, OsmaraBlocks.BOATWOOD, OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.HULL_YELLOW), OsmaraBlocks.DRIFTWOOD, TownKit.BEAM);
+overturned(c, top);
 		Building.door(c, Door.PLAIN, 263, Y, 295, N, s, 1);
 		Building.window(c, Window.SHUTTERED, 260, Y + 1, 295, N, s, 2);
 		Building.window(c, Window.SMALL, 265, Y + 1, 298, E, s, 3);
@@ -81,6 +81,45 @@ final class SouthQuarter {
 		c.zone("in.town.cabin", 259, Y, 296, 265, top + 2, 301, true);
 		c.prop("fish_rack", 260.2, Y, 292.8, 4, 0);
 		c.prop("boat_row_broken", 256.4, c.top(256, 293) + 1, 293.4, 15, 1);
+	}
+
+	/** The boat itself, keel up: round flanks of half blocks, the bow out over the fish rack, a yellow line where the water once was. */
+	private static void overturned(Canvas c, int top) {
+		for (int x = 257; x <= 269; x++) {
+			double t = (x + 0.5 - 257.0) / 12.4;
+			double wide = 4.6 * Math.pow(Math.max(0.0, 1.0 - Math.pow(Math.max(0.0, t - 0.35) / 0.65, 2.4)), 0.7);
+			// (The keel rises towards the bow; lying on its back, it falls.)
+			double high = 4.1 - 0.5 * Math.pow(Math.max(0.0, t - 0.5) / 0.5, 2.0) - (x == 257 ? 0.4 : 0.0);
+
+			for (int z = 293; z <= 302; z++) {
+				double dz = Math.abs(z + 0.5 - 298.0);
+
+				if (dz > wide) {
+					continue;
+				}
+
+				double skin = high * Math.pow(1.0 - Math.pow(dz / (wide + 0.35), 2.3), 0.62);
+				double inner = Math.abs(dz) + 1.0 > wide || x == 257 || x >= 267 ? -1.0 : high * Math.pow(Math.max(0.0, 1.0 - Math.pow((dz + 1.0) / (wide + 0.35), 2.3)), 0.62) - 0.9;
+				int halves = Math.max(1, (int) Math.round(skin * 2.0));
+
+				for (int k = 0; k * 2 < halves; k++) {
+					if (k + 1 <= inner) {
+						continue;
+					}
+
+					boolean half = k * 2 + 1 == halves;
+					boolean line = k == 0 && dz > wide - 1.2;
+					boolean mended = Noise.hash(x / 2, k, z, 323) < 0.1F;
+					OsmaraBlocks.Family wood = mended ? OsmaraBlocks.DRIFTWOOD : OsmaraBlocks.BOATWOOD;
+					c.set(x, top + k, z, half ? wood.slab() : line ? OsmaraBlocks.HULL_YELLOW.state() : wood.full());
+				}
+			}
+
+			// The keel, worn bright.
+			int ridge = top + (int) Math.round(high * 2.0) / 2;
+			c.set(x, ridge, 297, OsmaraBlocks.DRIFTWOOD.slab());
+			c.set(x, ridge, 298, OsmaraBlocks.DRIFTWOOD.slab());
+		}
 	}
 
 	/** The common ground between the houses: a bow stuck in the stones that sails every afternoon, washing, a pole with too many cables. */

@@ -254,7 +254,7 @@ final class TownGround {
 		for (int x = 256; x <= 260; x++) {
 			for (int z = 227; z <= 240; z++) {
 				if (c.isAir(x, G + 5, z) && z >= 238 || z <= 230 && c.isAir(x, G + 9, z)) {
-					c.set(x, (z >= 238 ? G + 5 : G + 9) - 1, z, Noise.hash(x, 4, z, 47) < 0.6F ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.QUAY_BLOCK);
+					c.set(x, (z >= 238 ? G + 5 : G + 9) - 1, z, x > 256 && x < 260 && Noise.hash(x, 4, z, 47) < 0.85F ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.QUAY_BLOCK);
 				}
 			}
 		}
@@ -313,7 +313,8 @@ final class TownGround {
 
 		for (int x = 250; x <= 255; x++) {
 			for (int z = 231; z <= 240; z++) {
-				c.set(x, UPPER - 1, z, (x + z) % 2 == 0 && Noise.hash(x, 5, z, 49) < 0.8F ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.QUAY_BLOCK);
+				boolean rim = x >= 254 || x == 250 || z == 231 || z == 240;
+				c.set(x, UPPER - 1, z, rim || Noise.hash(x, 5, z, 49) < 0.15F ? OsmaraBlocks.QUAY_BLOCK : OsmaraBlocks.TILES_FLOOR);
 			}
 		}
 
