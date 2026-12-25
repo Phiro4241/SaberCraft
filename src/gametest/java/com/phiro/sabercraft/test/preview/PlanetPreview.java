@@ -203,6 +203,7 @@ public final class PlanetPreview {
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
 				case "--check" -> code = PlanetCheck.run();
+				case "--films" -> code = PlanetCheck.films();
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
 			}

@@ -52,6 +52,40 @@ final class PlanetCheck {
 		return faults == 0 ? 0 : 1;
 	}
 
+	/** Whether the words of every film can be read: prints those that are over (the next one, the film's end) too soon. */
+	static int films() throws ReflectiveOperationException, java.io.IOException {
+		int faults = 0;
+		// (Without the game's loader the words have to be read by hand.)
+		Class<?> script = com.phiro.sabercraft.voyage.Script.class;
+		java.lang.reflect.Field read = script.getDeclaredField("read");
+		read.setAccessible(true);
+		read.setBoolean(null, true);
+		java.lang.reflect.Method lines = script.getDeclaredMethod("read", String.class, java.util.List.class);
+		lines.setAccessible(true);
+
+		try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.list(java.nio.file.Path.of(System.getProperty("preview.root", "."), "src/main/resources/assets/sabercraft/voyage"))) {
+			for (java.nio.file.Path file : files.filter(path -> path.toString().endsWith(".txt")).sorted().toList()) {
+				lines.invoke(null, file.getFileName().toString(), java.nio.file.Files.readAllLines(file));
+			}
+		}
+
+		for (com.phiro.sabercraft.voyage.Film film : com.phiro.sabercraft.voyage.Films.all()) {
+			for (com.phiro.sabercraft.voyage.Film.Line line : film.lines()) {
+				int needs = com.phiro.sabercraft.voyage.Film.reading(line.key());
+				int has = Math.min(line.to(), film.length()) - line.from();
+
+				if (has < needs * 0.85) {
+					int shot = film.shotAt(line.from());
+					System.out.printf("FAULT %s shot %d (+%d): %s has %d of %d ticks%n", film.id, shot, line.from() - film.shots().get(shot).from, line.key(), has, needs);
+					faults++;
+				}
+			}
+		}
+
+		System.out.println(faults + " faults");
+		return faults == 0 ? 0 : 1;
+	}
+
 	/** Whether one can stand at places (lines of {@code x y z what}): prints those in a block or without a floor, with the height that would be right. */
 	static int feet(java.nio.file.Path file) {
 		OsmaraMap map = OsmaraMap.get();

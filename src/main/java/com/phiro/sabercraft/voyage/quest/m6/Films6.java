@@ -56,7 +56,7 @@ public final class Films6 {
 					figure(s, "m6.boy", "child:2", BOY).pose(Actor.Pose.SIT);
 					figure(s, "m6.small", "child:7", CHILD).pose(Actor.Pose.SIT).scale = 0.72F;
 				})
-				.shot(74, Point.at(291.6, 86.5, 355.2), Point.at(293.2, 85.9, 361.0), Point.at(291.9, 86.4, 356.2), Point.at(293.2, 85.9, 361.0)).fov(0.86).fadeIn(18).white().without()
+				.shot(100, Point.at(291.6, 86.5, 355.2), Point.at(293.2, 85.9, 361.0), Point.at(291.9, 86.4, 356.2), Point.at(293.2, 85.9, 361.0)).fov(0.86).fadeIn(18).white().without()
 				.show(2, s -> s.sound("voyage.children_far", new Vec3(294.0, 87.0, 374.0), 0.8F, 1.0F))
 				.show(20, s -> s.sound("voyage.whistle_try", CHILD.at(), 1.0F, 1.25F))
 				.say(42, "m6.boy", "m6.whistle.1")
@@ -71,7 +71,7 @@ public final class Films6 {
 				.shot(112, Point.at(293.3, 85.62, 358.6), Point.at(293.25, 85.62, 361.4), Point.at(293.3, 85.64, 358.9), Point.at(293.25, 85.64, 361.4)).fov(0.7).without()
 				.say(6, "me", "m6.whistle.4")
 				.say(58, "m6.boy", "m6.whistle.5")
-				.shot(108, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without().free()
+				.shot(126, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without().free()
 				.show(4, s -> s.sound("voyage.whistle_song", CHILD.at(), 0.8F, 1.12F))
 				.at(20, s -> with(s, "m6.boy", a -> a.act("laugh")))
 				.at(56, s -> with(s, "m6.boy", a -> a.act("")))
@@ -117,7 +117,7 @@ public final class Films6 {
 				}))
 				.say(6, "m6.ilyra", "m6.night.2")
 				// The comlink on the wall.
-				.shot(158, Point.at(293.3, 86.7, 359.4), Point.at(291.9, 86.5, 361.0), Point.at(293.0, 86.7, 359.6), Point.at(291.9, 86.55, 361.0)).fov(0.66).without()
+				.shot(234, Point.at(293.3, 86.7, 359.4), Point.at(291.9, 86.5, 361.0), Point.at(292.65, 86.65, 359.85), Point.at(291.85, 86.55, 361.0)).fov(0.66).without()
 				.at(0, s -> with(s, "m6.ilyra", a -> {
 					a.stop();
 					a.at(Where.map(291.7, 85.0, 360.9, -28.0F));
@@ -125,8 +125,8 @@ public final class Films6 {
 				}))
 				.show(0, s -> s.sound("voyage.comm_in", null, 0.8F, 0.9F))
 				.radio(8, "m6.berth", "m6.night.3")
-				.say(70, "m6.ilyra", "m6.night.4")
-				.radio(104, "m6.berth", "m6.night.5")
+				.say(112, "m6.ilyra", "m6.night.4")
+				.radio(152, "m6.berth", "m6.night.5")
 				// The two on the stairs have heard it.
 				.shot(120, Point.at(290.2, 86.55, 361.3), Point.at(288.15, 86.75, 360.1), Point.at(289.95, 86.6, 361.2), Point.at(288.1, 86.8, 360.1)).fov(0.7).without()
 				.say(4, "m6.ilyra", "m6.night.6")
@@ -138,7 +138,7 @@ public final class Films6 {
 				.say(52, "m6.ilyra", "m6.night.7")
 				.at(100, s -> with(s, "m6.boy", a -> a.headYaw = -20.0F))
 				// He has done the sum.
-				.shot(82, Point.at(295.1, 86.15, 359.0), Point.at(296.9, 86.0, 360.2), Point.at(295.3, 86.15, 359.2), Point.at(296.9, 86.0, 360.2)).fov(0.7).without()
+				.shot(98, Point.at(295.1, 86.15, 359.0), Point.at(296.9, 86.0, 360.2), Point.at(295.3, 86.15, 359.2), Point.at(296.9, 86.0, 360.2)).fov(0.7).without()
 				.at(0, s -> {
 					with(s, "m6.boy", a -> {
 						a.at(Where.map(296.7, 85.0, 360.3, -90.0F));
@@ -208,7 +208,7 @@ public final class Films6 {
 	/** From the highest name to the lowest one. */
 	private static Film frame() {
 		return Film.of("m6.frame").stand(s -> Where.map(295.9, 90.0, 358.0, -100.0F)).end(s -> Where.map(295.7, 90.0, 358.1, -100.0F)).music("none")
-				.shot(96, on(-0.2, 1.72, 1.25), on(-0.45, 1.62, 0.0), on(-0.55, 1.5, 0.95), on(-0.78, 1.42, 0.0)).fov(0.72).fadeIn(14).without().free()
+				.shot(120, on(-0.2, 1.72, 1.25), on(-0.45, 1.62, 0.0), on(-0.55, 1.5, 0.95), on(-0.78, 1.42, 0.0)).fov(0.72).fadeIn(14).without().free()
 				.show(8, s -> s.sound("voyage.house_creak", null, 0.5F, 0.9F))
 				.say(10, "", "m6.frame.1")
 				.shot(104, on(0.62, 1.62, 0.62), on(0.84, 1.56, 0.0), on(0.66, 1.46, 0.5), on(0.86, 1.47, 0.0)).fov(0.6).without().free()

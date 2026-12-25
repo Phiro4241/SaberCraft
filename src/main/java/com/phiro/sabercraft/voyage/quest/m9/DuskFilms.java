@@ -57,7 +57,7 @@ public final class DuskFilms {
 			}
 		}
 
-		film.shot(120, Point.at(700, 157, 142), Point.at(668, 150, 92), Point.at(690, 153, 136), Point.at(668, 147, 96))
+		film.shot(142, Point.at(700, 157, 142), Point.at(668, 150, 92), Point.at(690, 153, 136), Point.at(668, 147, 96))
 				.free().without().ease(Film.Ease.EVEN)
 				.radio(12, "thorne", "m9.flight.2")
 				.shot(96, Point.by("", 1.4, 1.1, 3.4), Point.by("", -0.2, 1.45, 0.0), Point.by("", 1.0, 1.5, 3.0), Point.by("", -0.3, 1.5, 0.0))
@@ -178,9 +178,9 @@ public final class DuskFilms {
 				.stand(s -> Where.map(Out.RAMP_X - 0.6, 140.0, Out.RAMP_Z, -90.0F))
 				.end("falcon.outside")
 				.music("none")
-				.shot(56, Point.at(694.6, 141.4, 108.4), Point.at(702.8, 141.5, 103.6), Point.at(695.4, 141.6, 109.4), Point.at(703.4, 142.0, 103.4))
+				.shot(64, Point.at(694.6, 141.4, 108.4), Point.at(702.8, 141.5, 103.6), Point.at(695.4, 141.6, 109.4), Point.at(703.4, 142.0, 103.4))
 				.radio(8, "dax", "m9.out.1")
-				.radio(34, "me", "m9.out.2")
+				.radio(48, "me", "m9.out.2")
 				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.at(708, 160, 104))
 				.free().without().fov(0.95, 1.0)
 				.at(0, s -> {

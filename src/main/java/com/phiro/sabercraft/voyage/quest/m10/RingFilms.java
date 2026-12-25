@@ -404,7 +404,7 @@ public final class RingFilms {
 				})
 				.say(10, "jorin", "m10.shell.1")
 				.show(4, s -> s.sound("voyage.breath", null, 1.2F, 0.8F))
-				.shot(124, Point.at(695.3, 16.6, 354.9), Point.at(693.2, 16.6, 357.6), Point.at(695.5, 16.8, 354.5), Point.at(693.2, 16.95, 357.6))
+				.shot(134, Point.at(695.3, 16.6, 354.9), Point.at(693.2, 16.6, 357.6), Point.at(695.5, 16.8, 354.5), Point.at(693.2, 16.95, 357.6))
 				.fov(0.8).grey(0.25).without().free()
 				.at(0, s -> {
 					// It has rolled out of the bag; the smallest of them kneels down to it.

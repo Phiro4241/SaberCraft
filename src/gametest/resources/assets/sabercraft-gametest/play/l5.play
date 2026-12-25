@@ -5,10 +5,10 @@ enter m5.morning ch1.opt.prisoner,c2.hale.saved,falcon.landed,has.lamp,skill.ech
 wait 6; shots l5_page 2
 tp falcon:couch.1 0.9 0 -1.7; wait 10; talk elin; wait 24; shot l5_t_elin; through
 enter m5.legend ch1.opt.prisoner,c2.hale.saved,falcon.landed,has.lamp,skill.echo
-tp town.market.mid; wait 80; talk merrit; wait 24; shot l5_t_merrit; next; next; wait 20; shot l5_t_merrit2; through
+tp town.market.mid; wait 80; talk merrit; wait 24; shot l5_t_merrit; next; wait 24; shot l5_t_merrit2; through
 enter m5.winch ch1.opt.prisoner,c2.hale.saved,has.lamp,skill.echo
 wait 20; look @tamsin; shot l5_winch; talk tamsin; wait 24; shot l5_t_tamsin; through; wait 60; shot l5_winch2
-stage m5.lift; wait 120; shot l5_ride1; look 120 20; wait 100; shot l5_ride2; look -60 10; wait 100; shot l5_ride3
+stage m5.lift; at 652.0 47.05 302 -90 5; wait 120; shot l5_ride1; look 120 20; wait 100; shot l5_ride2; look -60 10; wait 100; shot l5_ride3
 enter m5.forest skill.echo,has.lamp
 wait 6; shots l5_forest 2; wait 20; shot l5_forest_go
 tp ruin.gate; wait 40; shot l5_gate

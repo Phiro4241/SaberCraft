@@ -100,7 +100,7 @@ public final class Mission5 {
 		// --- Down --------------------------------------------------------------------------------------------------------------------
 
 		quest.stage("winch")
-				.at("travel.trench")
+				.at(s -> Where.map(646.4, 47.0, 306.6, 125.0F))
 				.goal(s -> s.has("m5.winch") ? Where.map(641.5, 48.0, 302.0, 0.0F).at() : null)
 				.enter(s -> {
 					s.dismiss("merrit");

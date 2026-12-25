@@ -12,7 +12,7 @@ wait 60; look ruin.climb; wait 10; shot l5_climb; tp choir.balcony; wait 6; shot
 wait 40; shot l5_balcony; at 690.4 16 365 0 0; wait 20; shot l5_near
 at 690.4 16 371 0 0; heard; wait 24; shot l5_r0; through 3; wait 20; shot l5_rq
 heard; wait 24; shot l5_r1; through 2
-heard; next; wait 20; shot l5_r2a; answer 2; wait 40; shot l5_r2b; next; next; wait 24; shot l5_r2c; through 1
+heard; wait 24; shot l5_r2a; answer 2; wait 40; shot l5_r2b; next; wait 24; shot l5_r2c; through 1 1 1
 heard; wait 24; shot l5_r3; through 3; wait 10
 wait 20; shots l5_face 3
 heard; wait 24; shot l5_r4; next; wait 20; shot l5_r4b; through 1 1 1

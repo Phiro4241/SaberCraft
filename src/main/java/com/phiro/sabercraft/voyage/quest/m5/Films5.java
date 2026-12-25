@@ -61,7 +61,7 @@ public final class Films5 {
 	/** Somebody lies where one wanted to go through. Then the stone comes down, and does not arrive. */
 	private static Film trapped() {
 		return Film.of("m5.trapped").stand(s -> Where.map(734.3, 24.0, 254.4, 2.0F)).end(s -> Where.map(734.4, 24.0, 255.4, 0.0F)).music("none")
-				.shot(70, Point.at(729.8, 28.4, 248.8), Point.at(734.3, 25.2, 260.2), Point.at(730.6, 27.4, 250.4), Point.at(734.0, 25.0, 260.4)).fov(0.92)
+				.shot(112, Point.at(729.8, 28.4, 248.8), Point.at(734.3, 25.2, 260.2), Point.at(730.6, 27.4, 250.4), Point.at(734.0, 25.0, 260.4)).fov(0.92)
 				.say(12, "rusk", "m5.trap.1")
 				.shot(88, Point.at(735.5, 24.95, 257.7), Point.near("rusk", 0.0, 0.95, 0.0), Point.at(735.3, 24.9, 257.9), Point.near("rusk", 0.0, 0.95, 0.0)).fov(0.62)
 				.say(6, "rusk", "m5.trap.2")
@@ -87,9 +87,9 @@ public final class Films5 {
 				.show(28, s -> s.sound("voyage.heartbeat", null, 1.2F, 0.9F))
 				.shot(66, Point.at(735.7, 24.7, 257.4), Point.near("rusk", 0.0, 1.0, 0.0), Point.at(735.5, 24.6, 257.7), Point.near("rusk", 0.0, 1.05, 0.0)).fov(0.6).grey(0.3)
 				.say(4, "rusk", "m5.trap.5")
-				.shot(60, Point.by("", 1.5, 2.0, -2.3), Point.at(734.2, 25.4, 260.6), Point.by("", 1.3, 1.95, -2.0), Point.at(734.2, 25.4, 260.6)).fov(0.84).grey(0.15)
+				.shot(80, Point.by("", 1.5, 2.0, -2.3), Point.at(734.2, 25.4, 260.6), Point.by("", 1.3, 1.95, -2.0), Point.at(734.2, 25.4, 260.6)).fov(0.84).grey(0.15)
 				.say(4, "rusk", "m5.trap.6")
-				.at(58, s -> {
+				.at(78, s -> {
 					Sit.gesture(s, 0);
 					s.dismiss("m5.slab");
 				});
@@ -119,7 +119,7 @@ public final class Films5 {
 				.at(2, s -> Kit.hands(s, true))
 				.at(24, s -> Kit.hands(s, false))
 				.show(24, s -> s.sound("voyage.cloth_flap", null, 0.6F, 1.0F))
-				.shot(104, Point.by("mother", -1.6, 1.3, 5.2), Point.by("mother", 0.0, 2.0, 1.6), Point.by("mother", -1.3, 1.4, 4.8), Point.by("mother", 0.0, 2.2, 1.6)).fov(0.7)
+				.shot(128, Point.by("mother", -1.6, 1.3, 5.2), Point.by("mother", 0.0, 2.0, 1.6), Point.by("mother", -1.3, 1.4, 4.8), Point.by("mother", 0.0, 2.2, 1.6)).fov(0.7)
 				.at(10, s -> with(s, "mother", a -> a.act("")))
 				.show(26, s -> s.sound("voyage.breath", Mother.LAST.at(), 1.6F, 0.4F))
 				.say(16, "", "m5.mother.spared");

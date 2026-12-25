@@ -230,7 +230,20 @@ public final class Film {
 
 	private Film say(int at, String speaker, String key, Script.Voice voice) {
 		int from = this.start() + at;
-		this.lines.add(new Line(from, from + reading(key), speaker, key, voice));
+		int to = from + reading(key);
+
+		// (One at a time: whoever speaks next takes the word.)
+		for (int i = 0; i < this.lines.size(); i++) {
+			Line other = this.lines.get(i);
+
+			if (other.from < from && other.to > from) {
+				this.lines.set(i, new Line(other.from, from, other.speaker, other.key, other.voice));
+			} else if (other.from > from) {
+				to = Math.min(to, other.from);
+			}
+		}
+
+		this.lines.add(new Line(from, to, speaker, key, voice));
 		return this;
 	}
 
