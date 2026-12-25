@@ -69,6 +69,8 @@ import com.phiro.sabercraft.voyage.Where;
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
+ * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
+ * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
  * easy / normal / hard                 the difficulty
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
@@ -270,6 +272,26 @@ public final class VoyagePlay {
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
+			case "folk" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Residents::tell));
+			case "done" -> this.server(s -> {
+				s.progress().quests.clear();
+
+				for (int i = 1; i < words.length; i++) {
+					s.progress().quests.put(words[i], "done");
+				}
+			});
+			case "by" -> this.server(s -> {
+				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
+
+				if (actor == null) {
+					throw new IllegalStateException("nobody by that name: " + first);
+				}
+
+				Where at = actor.where().step(number(words, 3, 1.5), 0.0, -number(words, 2, 3.5));
+				double floor = s.ways(at.place()).floor(at.at().x, at.at().y, at.at().z, 2.5);
+				Vec3 on = Double.isNaN(floor) ? at.at() : new Vec3(at.at().x, floor, at.at().z);
+				s.tp(new Where(at.place(), on, Where.look(on, actor.pos())));
+			});
 			case "bring" -> this.server(s -> SaberCraft.LOGGER.info("PLAY bring {}: {}", first, com.phiro.sabercraft.voyage.Wildlife.bring(s, first)));
 			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));
 			case "guard" -> {

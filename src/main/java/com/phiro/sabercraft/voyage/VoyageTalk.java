@@ -29,6 +29,10 @@ final class VoyageTalk {
 		this.then = then;
 	}
 
+	boolean with(String key) {
+		return this.people.contains(key);
+	}
+
 	void begin() {
 		Vec3 feet = this.session.pos();
 

@@ -1,0 +1,24 @@
+# The town at different hours: who is about, where they stand, what it costs. (Phase 34, residents)
+enter - falcon.landed
+done m1
+hud off
+hour 8
+tp town.square
+wait 60
+folk
+shot r08_square
+at 282 87 250 0 10
+wait 100
+shot r08_market
+tp town.quay
+wait 60
+shot r08_quay
+folk
+hour 12
+tp town.market.mid
+wait 80
+shot r12_market
+at 300 94 268 90 20
+wait 20
+shot r12_market_up
+folk

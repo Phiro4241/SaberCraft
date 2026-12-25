@@ -1,0 +1,580 @@
+package com.phiro.sabercraft.voyage.folk;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.People;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/** Phase 34: the life of the coast in one session: who is where, and what goes on among them. */
+public final class Life {
+	/** Everyone, by the name of their actor. */
+	final Map<String, Soul> souls = new LinkedHashMap<>();
+	/** Which places are taken, by whom. */
+	private final Map<String, Soul> taken = new HashMap<>();
+	final Crowd crowd = new Crowd(this);
+	final Minds minds = new Minds(this);
+	final Chatter chatter = new Chatter(this);
+	final Watch watch = new Watch(this);
+	private final Doors doors = new Doors();
+
+	/** Places somebody found no way to, and when to try again. */
+	private final Map<String, Integer> barred = new HashMap<>();
+
+	/** Told by quests: nobody without a name; everyone in their houses. */
+	public boolean quiet;
+	public boolean alarm;
+	/** How many without a name there may be (-1: as the hour and the place have it). */
+	public int most = -1;
+
+	/** Ticks since the player came to where they are all at once (what is set up then is not seen coming). */
+	int fresh;
+	private @Nullable Vec3 before;
+	private String placeBefore = "";
+	private double hourBefore = Double.NaN;
+	private boolean stage = true;
+	private long nanos;
+	private long worst;
+	private int counted;
+
+	/** Reads and places everything ahead of time (not on the server's thread: it takes a moment). */
+	public static void prepare() {
+		Day.all();
+		Loop.all();
+	}
+
+	public static Life of(VoyageSession s) {
+		return s.data(Life.class, Life::new);
+	}
+
+	public Collection<Soul> souls() {
+		return this.souls.values();
+	}
+
+	public @Nullable Soul soul(String key) {
+		return this.souls.get(key);
+	}
+
+	// --- The day --------------------------------------------------------------------------------------------------
+
+	/** Everyone with a name is where they should be now. */
+	public void begin(VoyageSession s) {
+		this.fresh = 0;
+		this.hourBefore = s.hour();
+
+		for (String who : Day.all().keySet()) {
+			this.cast(s, who, true);
+		}
+	}
+
+	/** Makes sure someone with a name is about if they should be, and only then. */
+	private void cast(VoyageSession s, String who, boolean now) {
+		Day day = Day.of(s, who);
+		Soul soul = this.souls.get(who);
+		Actor actor = s.actor(who);
+
+		if (soul != null && actor != soul.a) {
+			// (A quest made another of them, or gave them back for good.)
+			this.forget(soul);
+			soul = null;
+		}
+
+		if (day == null) {
+			if (soul != null && !soul.lent && (now || this.unseen(s, soul.a.where()))) {
+				this.forget(soul);
+				s.remove(soul.a);
+			}
+
+			return;
+		}
+
+		if (soul == null) {
+			if (actor != null) {
+				// Somebody else's for now: taken over as soon as they are done with them.
+				if (!actor.quest.isEmpty() || actor.brain != null) {
+					return;
+				}
+			}
+
+			Place home = day.home();
+			Day.Entry entry = day.entry(s);
+			Stop first = entry == null ? null : this.first(s, entry, who);
+			Place place = first != null ? first.place() : home;
+
+			if (place == null) {
+				return;
+			}
+
+			if (actor == null) {
+				if (!now && !this.unseen(s, place.where())) {
+					if (home == null || !this.unseen(s, home.where())) {
+						return;
+					}
+
+					place = home;
+					first = null;
+				}
+
+				actor = People.make(who, place.where());
+				s.add(actor);
+				actor.quest = "";
+			}
+
+			soul = new Soul(actor, true);
+			this.souls.put(who, soul);
+			actor.talks = true;
+			soul.day = day;
+			soul.speed = day.speed();
+
+			if (actor.pos().distanceToSqr(place.at()) < 0.01) {
+				soul.walker.put(place);
+
+				if (first != null && entry != null) {
+					soul.entry = entry;
+					soul.stops = entry.stops();
+					this.arrived(s, soul, first);
+				}
+			}
+
+			return;
+		}
+
+		if (soul.day != day) {
+			soul.day = day;
+			soul.speed = day.speed();
+			soul.entry = null;
+		}
+	}
+
+	private @Nullable Stop first(VoyageSession s, Day.Entry entry, String who) {
+		int from = Math.floorMod(who.hashCode() + (int) (s.hour() * 3.0), entry.stops().size());
+
+		for (int i = 0; i < entry.stops().size(); i++) {
+			Stop stop = entry.stops().get((from + i) % entry.stops().size());
+
+			if (stop.fits(s) && !this.taken.containsKey(stop.place().name())) {
+				return stop;
+			}
+		}
+
+		return entry.stops().getFirst();
+	}
+
+	boolean unseen(VoyageSession s, Where where) {
+		return !where.place().equals(s.place()) || this.fresh > 0 && this.fresh < 9 || !Sight.seen(s, where.at());
+	}
+
+	void forget(Soul soul) {
+		this.leave(soul);
+		this.souls.remove(soul.key, soul);
+	}
+
+	/** Gives up the place it had. */
+	void leave(Soul soul) {
+		this.taken.values().removeIf(other -> other == soul);
+	}
+
+	boolean take(Soul soul, Place place) {
+		Soul other = this.taken.get(place.name());
+
+		if (other != null && other != soul) {
+			return false;
+		}
+
+		this.leave(soul);
+		this.taken.put(place.name(), soul);
+		return true;
+	}
+
+	boolean isTaken(Place place) {
+		return this.taken.containsKey(place.name());
+	}
+
+	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
+	public void settle(VoyageSession s) {
+		for (Soul soul : List.copyOf(this.souls.values())) {
+			if (!soul.named || soul.lent) {
+				continue;
+			}
+
+			soul.mood = Soul.Mood.NONE;
+			soul.held = 0;
+			soul.entry = null;
+			this.plan(s, soul);
+			Stop stop = soul.entry == null ? null : this.first(s, soul.entry, soul.key);
+
+			if (this.indoors(s)) {
+				Place home = soul.day == null ? null : soul.day.home();
+
+				if (home != null) {
+					soul.walker.put(home);
+					soul.now = null;
+				}
+			} else if (stop != null) {
+				soul.walker.put(stop.place());
+				this.take(soul, stop.place());
+				soul.next = soul.stops.indexOf(stop);
+				this.arrived(s, soul, stop);
+			}
+		}
+
+		this.crowd.clear(s);
+		this.fresh = 0;
+	}
+
+	/** Whether everyone has to be in their houses. */
+	boolean indoors(VoyageSession s) {
+		return this.alarm || !s.life();
+	}
+
+	private void plan(VoyageSession s, Soul soul) {
+		if (soul.day == null) {
+			return;
+		}
+
+		Day.Entry entry = soul.day.entry(s);
+
+		if (entry != soul.entry) {
+			soul.entry = entry;
+			soul.stops = entry == null ? List.of() : entry.stops();
+			soul.next = 0;
+			soul.now = null;
+			soul.until = 0;
+		}
+	}
+
+	// --- Every tick --------------------------------------------------------------------------------------------------
+
+	public void tick(VoyageSession s) {
+		long start = System.nanoTime();
+		int now = s.time();
+		Vec3 me = s.pos();
+
+		if (this.before == null || !this.placeBefore.equals(s.place()) || me.distanceToSqr(this.before) > 400.0) {
+			this.fresh = 0;
+		}
+
+		this.fresh++;
+		this.before = me;
+		this.placeBefore = s.place();
+		double hour = s.hour();
+		double jump = Double.isNaN(this.hourBefore) ? 0.0 : Math.abs(Mth.wrapDegrees((hour - this.hourBefore) * 15.0) / 15.0);
+		this.hourBefore = hour;
+
+		if (jump > 0.3) {
+			this.settle(s);
+		}
+
+		if (now % 20 == 3 || this.fresh == 1) {
+			for (String who : Day.all().keySet()) {
+				this.cast(s, who, false);
+			}
+
+			boolean life = !this.indoors(s);
+
+			if (life != this.stage) {
+				this.stage = life;
+				this.changed(s, life);
+			}
+		}
+
+		this.minds.tick(s);
+
+		for (Soul soul : List.copyOf(this.souls.values())) {
+			this.soul(s, soul, now);
+		}
+
+		this.crowd.tick(s);
+		this.watch.tick(s);
+		this.chatter.tick(s);
+		this.doors.tick(s);
+
+		long took = System.nanoTime() - start;
+		this.nanos += took;
+		this.worst = Math.max(this.worst, took);
+		this.counted++;
+	}
+
+	/** The streets are given to a quest, or back to the people. */
+	private void changed(VoyageSession s, boolean life) {
+		for (Soul soul : this.souls.values()) {
+			if (soul.lent) {
+				continue;
+			}
+
+			soul.now = null;
+			soul.until = 0;
+
+			if (!life && soul.named && soul.day != null) {
+				Place home = soul.day.home();
+
+				if (home != null && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
+					soul.walker.put(home);
+				}
+			}
+		}
+	}
+
+	private void soul(VoyageSession s, Soul soul, int now) {
+		Actor a = soul.a;
+
+		if (s.actor(soul.key) != a) {
+			this.forget(soul);
+			return;
+		}
+
+		if (!a.quest.isEmpty() || a.brain != null || a.down()) {
+			if (!soul.lent) {
+				soul.lent = true;
+				soul.walker.elsewhere();
+				soul.mood = Soul.Mood.NONE;
+				soul.now = null;
+				this.leave(soul);
+			}
+
+			return;
+		}
+
+		if (soul.lent) {
+			soul.lent = false;
+			soul.walker.elsewhere();
+			soul.entry = null;
+			soul.until = 0;
+			soul.held = 0;
+			a.talks = true;
+			a.attentive = true;
+			a.mark = 0;
+			a.side = Actor.Side.NEUTRAL;
+			a.hold(soul.holds);
+		}
+
+		if (s.talking() && s.talking(soul.key)) {
+			soul.held = Math.max(soul.held, now + 20);
+		}
+
+		if (soul.leader != null) {
+			this.crowd.follow(s, soul);
+			return;
+		}
+
+		soul.walker.tick(s);
+
+		if (soul.mood != Soul.Mood.NONE) {
+			this.minds.go(s, soul, now);
+			return;
+		}
+
+		if (soul.held >= now) {
+			return;
+		}
+
+		if (soul.kept) {
+			return;
+		}
+
+		if (soul.named) {
+			if ((now + a.id) % 20 == 0 || soul.entry == null) {
+				this.plan(s, soul);
+			}
+
+			if (this.indoors(s)) {
+				this.home(s, soul);
+				return;
+			}
+		}
+
+		if (soul.walker.busy() || soul.leaves) {
+			return;
+		}
+
+		if (soul.now != null && !soul.now.place().equals(soul.walker.at())) {
+			if (soul.walker.lost() > 1) {
+				this.barred.put(soul.now.place().name(), now + 6000);
+			}
+
+			// (No way there, or something took them off it: the next one, in a moment.)
+			soul.now = null;
+			soul.held = now + 30;
+			return;
+		}
+
+		if (soul.now == null) {
+			this.next(s, soul);
+		} else if (now >= soul.until && soul.stops.size() > 1) {
+			soul.now = null;
+			this.next(s, soul);
+		} else if (now >= soul.actUntil && soul.stops.size() > 0) {
+			this.act(s, soul, soul.now);
+		}
+	}
+
+	private void home(VoyageSession s, Soul soul) {
+		Place home = soul.day == null ? null : soul.day.home();
+
+		if (home == null || soul.walker.busy() || home.equals(soul.walker.at())) {
+			return;
+		}
+
+		this.leave(soul);
+		soul.now = null;
+
+		if (soul.walker.lost() > 3) {
+			return;
+		}
+
+		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, null);
+	}
+
+	/** On to the next stop of the round. */
+	void next(VoyageSession s, Soul soul) {
+		int n = soul.stops.size();
+
+		for (int i = 0; i < n; i++) {
+			int at = (soul.next + i) % n;
+			Stop stop = soul.stops.get(at);
+
+			if (!stop.fits(s) || this.wet(s, stop) || this.barred.getOrDefault(stop.place().name(), 0) > s.time() || !this.take(soul, stop.place())) {
+				continue;
+			}
+
+			if (soul.loop != null && soul.loop.once() && at < soul.next) {
+				break;
+			}
+
+			soul.next = at + 1;
+			soul.now = stop;
+			soul.until = Integer.MAX_VALUE;
+			soul.actUntil = Integer.MAX_VALUE;
+			soul.walker.go(s, stop.place(), stop.speed() > 0.0F ? stop.speed() : soul.speed, stop.gait(), () -> this.arrived(s, soul, stop));
+			return;
+		}
+
+		// Nowhere to go: here is as good as anywhere.
+		if (soul.loop != null) {
+			this.crowd.home(s, soul);
+		} else {
+			soul.held = s.time() + 100;
+		}
+	}
+
+	/** Whether the weather keeps one from it. */
+	private boolean wet(VoyageSession s, Stop stop) {
+		return s.weather() > 0.7F && Where.PLANET.equals(stop.place().where().place()) && !inside(stop.place());
+	}
+
+	private static final Map<String, Boolean> INSIDE = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** Whether a place is under a roof of its own. */
+	static boolean inside(Place place) {
+		return INSIDE.computeIfAbsent(place.name(), unused -> {
+			if (!Where.PLANET.equals(place.where().place())) {
+				return true;
+			}
+
+			OsmaraMap.Zone zone = OsmaraMap.get().zone(place.at().add(0.0, 0.6, 0.0), "in.");
+			return zone != null && zone.indoors();
+		});
+	}
+
+	private void arrived(VoyageSession s, Soul soul, Stop stop) {
+		int now = s.time();
+		soul.now = stop;
+		soul.until = now + stop.stay(s.random);
+
+		if (stop.pose() != null) {
+			soul.a.pose = stop.pose();
+		}
+
+		this.act(s, soul, stop);
+	}
+
+	private void act(VoyageSession s, Soul soul, Stop stop) {
+		if (soul.a.pose == Actor.Pose.LIE) {
+			soul.act(new Stop.Acted("sleep", "_"));
+			soul.a.held = "";
+			soul.actUntil = Integer.MAX_VALUE;
+			return;
+		}
+
+		soul.act(stop.act(s.random));
+		soul.actUntil = s.time() + 110 + s.random.nextInt(170);
+	}
+
+	/** Puts a soul without a name down at a stop, as if it had been there a while. */
+	void there(VoyageSession s, Soul soul, Stop stop) {
+		soul.walker.put(stop.place());
+		this.take(soul, stop.place());
+		this.arrived(s, soul, stop);
+		soul.until = s.time() + s.random.nextInt(Math.max(1, soul.until - s.time()));
+	}
+
+	/** Whether someone who does not belong to the coast has a day here now. */
+	public static boolean has(VoyageSession s, String who) {
+		return Day.of(s, who) != null;
+	}
+
+	public void scare(VoyageSession s, Vec3 at, double radius, int ticks) {
+		this.minds.scare(s, at, radius, ticks);
+	}
+
+	public boolean talk(VoyageSession s, Actor actor) {
+		return Talks.talk(s, this, actor);
+	}
+
+	// --- For quests and tests --------------------------------------------------------------------------------------------
+
+	/** Where someone with a name would be now by themselves, or null. */
+	public @Nullable Where wouldBe(VoyageSession s, String who) {
+		Day day = Day.of(s, who);
+		Day.Entry entry = day == null ? null : day.entry(s);
+		return entry == null ? null : entry.stops().getFirst().place().where();
+	}
+
+	public List<Soul> near(VoyageSession s, double radius) {
+		List<Soul> list = new ArrayList<>();
+		Vec3 me = s.pos();
+
+		for (Soul soul : this.souls.values()) {
+			if (soul.a.place.equals(s.place()) && !soul.a.hidden && soul.a.distance(me) < radius) {
+				list.add(soul);
+			}
+		}
+
+		return list;
+	}
+
+	/** What it costs and who is about (for tests). */
+	public String tell(VoyageSession s) {
+		StringBuilder text = new StringBuilder(String.format(java.util.Locale.ROOT, "life at %.1f: %.3f ms a tick, worst %.2f, %d souls, %d without a name, %d people and %d animals near", s.hour(),
+				this.nanos / 1.0E6 / Math.max(1, this.counted), this.worst / 1.0E6, this.souls.size(), this.crowd.size(), Crowd.actors(s, false), Crowd.actors(s, true)));
+		this.nanos = 0L;
+		this.worst = 0L;
+		this.counted = 0;
+
+		for (Soul soul : this.souls.values()) {
+			Actor a = soul.a;
+			text.append(String.format(java.util.Locale.ROOT, "%n  %-12s %-14s %s %.1f %.1f %.1f d%.0f %s %s%s%s", soul.key, a.look, a.place.equals(Where.PLANET) ? "" : a.place, a.x, a.y, a.z,
+					a.place.equals(s.place()) ? a.distance(s.pos()) : -1.0, a.pose, a.act, soul.walker.busy() ? " -> " + (soul.walker.goal() == null ? "?" : soul.walker.goal().name())
+							: soul.walker.at() == null ? "" : " @" + soul.walker.at().name(), (soul.lent ? " LENT " + a.quest : "") + (soul.mood == Soul.Mood.NONE ? "" : " " + soul.mood)
+									+ (soul.walker.lost() > 0 ? " LOST " + soul.walker.lost() : "") + (soul.loop == null ? "" : " [" + soul.loop.id() + (soul.leaves ? ", leaves]" : "]"))));
+		}
+
+		return text.toString();
+	}
+
+	static void warn(String text) {
+		SaberCraft.LOGGER.warn("Voyage life: {}", text);
+	}
+}

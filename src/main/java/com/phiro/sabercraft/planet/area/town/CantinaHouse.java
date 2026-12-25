@@ -289,6 +289,8 @@ final class CantinaHouse {
 		TownKit.wall(c, "photos", 288, y + 1.3, 287, S, 0);
 		c.prop("ship_wheel", 288.0, y, 287.8, 180, 1);
 		c.prop("chair_arm", 290.7, y, 290.2, 150, 2);
+		c.prop("bedroll", 288.05, y, 289.05, -90, 0);
+		TownKit.mark(c, "cantina.pip.bed", 288.0, y + 0.1, 289.05, -90);
 		Building.lamp(c, "lantern_hung", 289.5, y + 3, 288.5, 0, 1);
 
 		// The room to let: a bed under a bay window, names scratched in the sill.
