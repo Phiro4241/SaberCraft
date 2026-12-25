@@ -85,6 +85,8 @@ abstract class Battle {
 		boolean show;
 		@Nullable Ship target;
 		@Nullable Ship from;
+		/** In a tunnel: about how far along. */
+		double along;
 
 		Vec3 pos() {
 			return new Vec3(this.x, this.y, this.z);
@@ -121,6 +123,9 @@ abstract class Battle {
 	int scored = 999;
 	boolean scoredKill;
 	private boolean lowTold;
+	/** Where the player looks in this frame (the picture must not wait for the next tick); not known: as in the last tick. */
+	private float liveYaw = Float.NaN;
+	private float livePitch;
 
 	Battle(Out out, float hard, long seed) {
 		this.out = out;
@@ -130,6 +135,19 @@ abstract class Battle {
 	}
 
 	abstract void step(Input in);
+
+	final void look(float yaw, float pitch) {
+		this.liveYaw = yaw;
+		this.livePitch = pitch;
+	}
+
+	final float liveYaw(float known) {
+		return Float.isNaN(this.liveYaw) ? known : this.liveYaw;
+	}
+
+	final float livePitch(float known) {
+		return Float.isNaN(this.liveYaw) ? known : this.livePitch;
+	}
 
 	abstract Eye eye(float partial);
 
@@ -217,28 +235,33 @@ abstract class Battle {
 			Vec3 a = new Vec3(bolt.x0, bolt.y0, bolt.z0);
 			Vec3 b = bolt.pos();
 
-			if (this.blocked(bolt, a, b)) {
-				this.bolts.remove(bolt);
-				continue;
-			}
-
+			// (First whom it meets, then the wall: things stand close before walls.)
 			if (bolt.foe && this.hitsPlayer(bolt, a, b)) {
 				this.bolts.remove(bolt);
 				continue;
 			}
 
-			for (Ship ship : List.copyOf(this.ships)) {
+			Ship met = null;
+
+			for (Ship ship : this.ships) {
 				if (ship.foe == bolt.foe || ship.dead || ship == bolt.from) {
 					continue;
 				}
 
 				double r = ship.kind.radius * 0.8 + (bolt.foe ? 0.0 : 1.1) + (bolt.torpedo ? 2.0 : 0.0);
 
-				if (near(a, b, ship.pos()) < r) {
-					this.bolts.remove(bolt);
-					this.strike(ship, bolt.damage, bolt.pos().lerp(ship.pos(), 0.5), bolt.from == null, bolt.torpedo);
-					break;
+				if (near(a, b, ship.pos()) < r && (met == null || ship.pos().distanceToSqr(a) < met.pos().distanceToSqr(a))) {
+					met = ship;
 				}
+			}
+
+			if (met != null) {
+				this.bolts.remove(bolt);
+				Vec3 way = b.subtract(a).normalize();
+				Vec3 at = a.add(way.scale(Math.max(0.0, met.pos().subtract(a).dot(way) - met.kind.radius * 0.7)));
+				this.strike(met, bolt.damage, at, bolt.from == null, bolt.torpedo);
+			} else if (this.blocked(bolt, a, b)) {
+				this.bolts.remove(bolt);
 			}
 		}
 	}
@@ -454,12 +477,9 @@ abstract class Battle {
 		}
 	}
 
-	/** Moves something large and far off nearer and makes it as much smaller: it looks the same and is not cut off. */
-	static Matrix4f pose(Vec3 at, Eye eye) {
-		Vec3 to = at.subtract(eye.at());
-		double far = to.length();
-		double k = far > 330.0 ? (330.0 + (far - 330.0) * 0.06) / far : 1.0;
-		return new Matrix4f().translate((float) (eye.at().x + to.x * k), (float) (eye.at().y + to.y * k), (float) (eye.at().z + to.z * k)).scale((float) k);
+	/** Where something large is put. (In space the picture reaches far enough for all of it, see the camera's mixin.) */
+	static Matrix4f pose(Vec3 at) {
+		return new Matrix4f().translate((float) at.x, (float) at.y, (float) at.z);
 	}
 
 	/** Stones and scrap that drift by: the same field wherever one is; box: the size of the piece that repeats. */
@@ -493,6 +513,29 @@ abstract class Battle {
 
 	private static double wrap(double v, double box) {
 		return v - Math.floor(v / box + 0.5) * box;
+	}
+
+	/** Shots between two large ships, far off. */
+	void exchange(MeshBuilder b, Eye eye, Vec3 a, Vec3 c, int seed, float wide, float partial) {
+		b.layer(Layer.LIGHT).fullBright();
+		Vec3 way = c.subtract(a);
+		double length = Math.max(1.0, way.length());
+
+		for (int i = 0; i < 7; i++) {
+			double t = (this.time + partial + i * 23) % 90.0 / Math.max(34.0, length / 18.0);
+
+			if (t > 1.0) {
+				continue;
+			}
+
+			Random r = new Random(seed + i * 31L + (this.time + i * 23) / 90);
+			Vec3 from = a.add((r.nextDouble() - 0.5) * 60.0, r.nextDouble() * 14.0, (r.nextDouble() - 0.5) * 60.0);
+			Vec3 to = c.add((r.nextDouble() - 0.5) * 60.0, (r.nextDouble() - 0.5) * 60.0, (r.nextDouble() - 0.5) * 60.0);
+			boolean back = r.nextBoolean();
+			streak(b, back ? to.lerp(from, t) : from.lerp(to, t), back ? way.scale(-1.0) : way, 26.0F, wide, back ? RED_BOLT : GREEN_BOLT, eye);
+		}
+
+		b.layer(Layer.SOLID).worldLight().white();
 	}
 
 	/** Dust that shows how fast one goes. */

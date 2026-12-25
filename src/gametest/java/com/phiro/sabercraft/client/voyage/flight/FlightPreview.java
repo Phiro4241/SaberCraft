@@ -47,6 +47,10 @@ public final class FlightPreview {
 		this.battle = switch (what) {
 			case "turret" -> new TurretBattle(out, 1.0F, 5L, List.of("tie:3 left", "tie:4 wait:6 ram:1 front", "tie:3 behind ram:2"), 0);
 			case "turret2" -> new TurretBattle(out, 1.0F, 6L, List.of("tie:3 left", "tie:4 wait:3 ram:1 front", "tie:3 behind ram:2"), 1);
+			case "fight" -> new SortieBattle(out, 1.0F, 5L, List.of("fight tie:3 front / tie:3 left ram:1 wait:3 tie:2", "canyon tie:3"), 0);
+			case "escort" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 0);
+			case "canyon" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 1);
+			case "core" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 2);
 			default -> throw new IllegalArgumentException(what);
 		};
 	}
@@ -55,8 +59,15 @@ public final class FlightPreview {
 		return this.battle.time;
 	}
 
+	/** Does what is to be done next by itself. */
+	public void skip() {
+		if (this.battle instanceof SortieBattle sortie) {
+			sortie.skip();
+		}
+	}
+
 	public String describe() {
-		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + " " + this.battle.outcome + " " + this.events;
+		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + (this.battle instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " stage " + s.stage + " " + s.task() + " at " + s.me.pos() + " along " + Math.round(s.along) + " in " + s.within() + " core " + s.whole() + " torps " + s.torpedoes : "") + " " + this.battle.outcome + " " + this.events;
 		this.events.clear();
 		return text;
 	}
@@ -67,7 +78,7 @@ public final class FlightPreview {
 			Eye2 aim = this.aim();
 			this.yaw = Mth.wrapDegrees(this.yaw + Mth.clamp(Mth.wrapDegrees(aim.yaw - this.yaw), -7.0F, 7.0F));
 			this.pitch += Mth.clamp(aim.pitch - this.pitch, -6.0F, 6.0F);
-			this.battle.tick(new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, false, inside));
+			this.battle.tick(new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, this.battle.time % 8 == 0 && this.battle.time > 420, inside));
 		}
 	}
 
@@ -76,6 +87,21 @@ public final class FlightPreview {
 
 	private Eye2 aim() {
 		Vec3 eye = this.battle.eye(1.0F).at();
+
+		if (this.battle instanceof SortieBattle sortie) {
+			// (The camera is over the ship: aims from there.)
+			Vec3 goal = sortie.pilot();
+			boolean wide = sortie.within() && !sortie.hall();
+			Vec3 to = goal.subtract(wide ? sortie.me.pos() : eye);
+			boolean foe = false;
+
+			for (Ship ship : this.battle.ships) {
+				foe |= ship.foe && ship.dying == 0 && ship.distance(sortie.me) < 210.0;
+			}
+
+			return new Eye2((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), foe);
+		}
+
 		Ship best = null;
 
 		for (Ship ship : this.battle.ships) {

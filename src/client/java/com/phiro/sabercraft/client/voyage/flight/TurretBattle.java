@@ -114,7 +114,7 @@ final class TurretBattle extends Battle {
 
 	@Override
 	Eye eye(float partial) {
-		Vec3[] w = this.way(Mth.rotLerp(partial, this.aimYaw0, this.aimYaw), Mth.lerp(partial, this.aimPitch0, this.aimPitch), Mth.lerp(partial, this.roll0, this.roll),
+		Vec3[] w = this.way(this.liveYaw(Mth.rotLerp(partial, this.aimYaw0, this.aimYaw)), Mth.clamp(this.livePitch(Mth.lerp(partial, this.aimPitch0, this.aimPitch)), UP, DOWN), Mth.lerp(partial, this.roll0, this.roll),
 				Mth.lerp(partial, this.pitch0, this.pitch));
 		return look(Vec3.ZERO, w[0], w[1]);
 	}
@@ -466,30 +466,8 @@ final class TurretBattle extends Battle {
 		this.drawBolts(b, eye, partial);
 		Vector3f[] s = eye.sides();
 		this.sparks.draw(b, partial, s[0], s[1]);
-		this.far(b, eye, partial);
+		this.exchange(b, eye, new Vec3(-220.0, 70.0, 330.0), new Vec3(290.0, 120.0, 380.0), 1, 0.9F, partial);
 		this.frame(b, eye, partial);
-	}
-
-	/** Shots between the large ships, far off. */
-	private void far(MeshBuilder b, Eye eye, float partial) {
-		b.layer(Layer.LIGHT).fullBright();
-
-		for (int i = 0; i < 7; i++) {
-			double t = (this.time + partial + i * 23) % 90.0 / 34.0;
-
-			if (t > 1.0) {
-				continue;
-			}
-
-			java.util.Random r = new java.util.Random(i * 31L + (this.time + i * 23) / 90);
-			Vec3 from = new Vec3(-250.0 + r.nextDouble() * 60.0, 64.0 + r.nextDouble() * 14.0, 300.0 + r.nextDouble() * 60.0);
-			Vec3 to = new Vec3(260.0 + r.nextDouble() * 60.0, 90.0 + r.nextDouble() * 60.0, 380.0);
-			boolean back = r.nextBoolean();
-			Vec3 at = back ? to.lerp(from, t) : from.lerp(to, t);
-			streak(b, at, back ? from.subtract(to) : to.subtract(from), 26.0F, 0.9F, back ? RED_BOLT : GREEN_BOLT, eye);
-		}
-
-		b.layer(Layer.SOLID).worldLight().white();
 	}
 
 	@Override
@@ -501,19 +479,19 @@ final class TurretBattle extends Battle {
 		kept.draw("cruiser.a", b -> {
 			b.rotateY(-62.0F).rotateZ(-4.0F);
 			Capital.cruiser(b, 0.0F, false);
-		}, pose(new Vec3(-330.0, 74.0, 420.0), eye));
+		}, pose(new Vec3(-330.0, 74.0, 420.0)));
 		kept.draw("cruiser.b", b -> {
 			b.rotateY(96.0F);
 			Capital.cruiser(b, 3.0F, false);
-		}, pose(new Vec3(520.0, 150.0, 560.0), eye));
+		}, pose(new Vec3(520.0, 150.0, 560.0)));
 		kept.draw("wedge.a", b -> {
 			b.rotateY(38.0F).rotateX(-3.0F);
 			Capital.wedge(b);
-		}, pose(new Vec3(240.0, 230.0, 1350.0), eye));
+		}, pose(new Vec3(240.0, 230.0, 1350.0)));
 		kept.draw("wedge.b", b -> {
 			b.rotateY(-24.0F);
 			Capital.wedge(b);
-		}, pose(new Vec3(-1250.0, 160.0, -500.0), eye));
+		}, pose(new Vec3(-1250.0, 160.0, -500.0)));
 	}
 
 	/** What one sits behind: a ring of iron and its bars, the barrels, small lamps. Goes with the eye. */

@@ -83,9 +83,13 @@ public final class Fighters {
 
 		float[][] glass = {Loft.half(-0.95F, 0.0F, 0.86F, 0.30F, 0.82F, 0.46F, 0.60F), Loft.half(-0.70F, 0.0F, 1.22F, 0.24F, 1.15F, 0.47F, 0.62F), Loft.half(0.15F, 0.0F, 1.16F, 0.22F, 1.08F, 0.44F, 0.55F),
 				Loft.half(1.15F, 0.0F, 0.58F, 0.12F, 0.56F, 0.26F, 0.46F)};
-		b.layer(Layer.GLASS).colourAlpha(0x70283848).twoSided(true);
-		Loft.skin(b, 1.0F, new int[] {WHITE}, 3, 0, 4, false, glass);
-		b.twoSided(false).layer(Layer.SOLID).worldLight().white();
+
+		// (Detail 3: seen by the one who sits in it, who sees no glass.)
+		if (detail < 3) {
+			b.layer(Layer.GLASS).colourAlpha(0x70283848).twoSided(true);
+			Loft.skin(b, 1.0F, new int[] {WHITE}, 3, 0, 4, false, glass);
+			b.twoSided(false).layer(Layer.SOLID).worldLight().white();
+		}
 
 		if (detail > 0) {
 			b.fit(ShipsTiles.FIGHTER_DARK);

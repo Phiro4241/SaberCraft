@@ -25,6 +25,13 @@ final class SpacePreview {
 
 		for (int i = 1; i < parts.length; i++) {
 			long start = System.nanoTime();
+
+			if (parts[i].endsWith("s")) {
+				// (What is to be done is done by itself first.)
+				play.skip();
+				parts[i] = parts[i].substring(0, parts[i].length() - 1);
+			}
+
 			play.on(Integer.parseInt(parts[i].replace("i", "").replace("b", "")), parts[i].endsWith("i"), parts[i].endsWith("b"));
 			FlightPreview.Picture p = play.picture();
 			Vec3 eye = p.at();

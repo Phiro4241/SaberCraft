@@ -300,11 +300,11 @@ final class Route {
 		}
 
 		int h = new Random(this.seed * 97L + ring).nextInt(100);
-		return ring % 5 == 2 && h < 62 ? h < 14 ? 0xFF5038 : 0xFFB060 : 0;
+		return ring % 5 == 2 && h < 78 ? h < 18 ? 0xFF5038 : 0xFFB060 : 0;
 	}
 
 	private float light(int ring) {
-		float sum = this.style == Style.STATION ? 0.40F : 0.26F;
+		float sum = this.style == Style.STATION ? 0.42F : 0.38F;
 
 		for (int i = Math.max(0, ring - 5); i <= Math.min(this.rings - 1, ring + 5); i++) {
 			if (this.lamp(i) != 0) {

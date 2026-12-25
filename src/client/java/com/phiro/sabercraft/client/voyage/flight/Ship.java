@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 /** Phase 34: a ship (or something else that can be hit) in a fight in space; places are those of the arena, speeds blocks a tick. */
 final class Ship {
 	enum Kind {
-		TIE(24.0F, 3.4F), RAM(58.0F, 3.6F), XWING(60.0F, 4.0F), FREIGHTER(260.0F, 9.0F), GUN(26.0F, 3.0F), COUPLING(56.0F, 3.4F), CORE(300.0F, 8.0F);
+		TIE(24.0F, 3.4F), RAM(58.0F, 3.6F), XWING(60.0F, 4.0F), FREIGHTER(260.0F, 9.0F), GUN(26.0F, 3.0F), COUPLING(56.0F, 3.4F), CORE(170.0F, 8.0F);
 
 		final float health;
 		final float radius;
@@ -61,6 +61,10 @@ final class Ship {
 	/** Which paint, which side, whatever its kind needs. */
 	int number;
 	float spin;
+	/** In a tunnel: how far along, and how it keeps off the middle (left, up). */
+	double along;
+	double left;
+	double up;
 
 	Ship(Kind kind, boolean foe, Vec3 at, float yaw, float pitch) {
 		this.kind = kind;

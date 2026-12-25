@@ -89,26 +89,37 @@ public final class Capital {
 		int hull = wreck ? 0x7E8288 : HULL;
 		int dark = wreck ? 0x4E5258 : DARK;
 		boolean lit = !wreck;
+		// (One flies through the wreck, close to its plates: they are drawn finer.)
+		float fine = wreck ? 0.42F : 1.0F;
 		Random random = new Random(77);
 
 		// The engine block.
-		skin(b, hull, 9.0F, lit, 1, slab(-84.0F, 11.0F, -8.0F, 9.0F, 3.0F), slab(-76.0F, 16.0F, -11.0F, 12.0F, 4.0F), slab(-52.0F, 16.0F, -11.0F, 12.0F, 4.0F), slab(-42.0F, 8.0F, -7.5F, 8.0F, 2.5F));
+		skin(b, hull, 9.0F * fine, lit, 1, slab(-84.0F, 11.0F, -8.0F, 9.0F, 3.0F), slab(-76.0F, 16.0F, -11.0F, 12.0F, 4.0F), slab(-52.0F, 16.0F, -11.0F, 12.0F, 4.0F), slab(-42.0F, 8.0F, -7.5F, 8.0F, 2.5F));
 		hull(b).colour(dark);
-		Loft.cap(b, ShipsTiles.CAPITAL_TRENCH, slab(-84.0F, 11.0F, -8.0F, 9.0F, 3.0F), false);
+
+		if (!wreck) {
+			Loft.cap(b, ShipsTiles.CAPITAL_TRENCH, slab(-84.0F, 11.0F, -8.0F, 9.0F, 3.0F), false);
+		}
 
 		// The waist: a long box with an open seam on each side.
 		if (wreck) {
 			// (One flies through it: nothing may cross its inside.)
-			skin(b, hull, 8.0F, false, 2, slab(-44.0F, 7.0F, -7.0F, 7.5F, 2.0F), slab(38.0F, 6.0F, -5.5F, 6.0F, 1.6F));
+			skin(b, hull, 8.0F * fine, false, 2, slab(-44.0F, 7.0F, -7.0F, 7.5F, 2.0F), slab(38.0F, 6.0F, -5.5F, 6.0F, 1.6F));
 		} else {
-			skin(b, hull, 8.0F, true, 2, slab(-44.0F, 7.0F, 1.5F, 7.5F, 2.0F), slab(38.0F, 6.0F, 1.5F, 6.0F, 1.8F));
-			skin(b, hull, 8.0F, true, 3, slab(-44.0F, 7.0F, -7.0F, -1.5F, 2.0F), slab(38.0F, 6.0F, -5.5F, -1.5F, 1.6F));
+			skin(b, hull, 8.0F * fine, true, 2, slab(-44.0F, 7.0F, 1.5F, 7.5F, 2.0F), slab(38.0F, 6.0F, 1.5F, 6.0F, 1.8F));
+			skin(b, hull, 8.0F * fine, true, 3, slab(-44.0F, 7.0F, -7.0F, -1.5F, 2.0F), slab(38.0F, 6.0F, -5.5F, -1.5F, 1.6F));
 			box(b, dark, ShipsTiles.CAPITAL_TRENCH, ShipsTiles.CAPITAL_TRENCH_GLOW, 6.0F, -5.2, -1.8, -44.0, 5.2, 1.8, 38.0);
 		}
 
 		for (int i = 0; i < 9; i++) {
 			double z = -38.0 + i * 8.6;
-			box(b, hull, ShipsTiles.CAPITAL, -1, 6.0F, -7.2, -2.0, z, 7.2, 2.0, z + 1.6);
+
+			if (wreck) {
+				box(b, hull, ShipsTiles.CAPITAL, -1, 2.4F, -7.4, -2.0, z, -6.4, 2.0, z + 1.6);
+				box(b, hull, ShipsTiles.CAPITAL, -1, 2.4F, 6.4, -2.0, z, 7.4, 2.0, z + 1.6);
+			} else {
+				box(b, hull, ShipsTiles.CAPITAL, -1, 6.0F, -7.2, -2.0, z, 7.2, 2.0, z + 1.6);
+			}
 		}
 
 		// The hammer: narrow where it joins, wide before, cut off slanting.
@@ -121,7 +132,7 @@ public final class Capital {
 			b.twoSided(true);
 		}
 
-		skin(b, hull, 9.0F, lit, 5, hammer);
+		skin(b, hull, 9.0F * fine, lit, 5, hammer);
 		b.twoSided(false);
 		hull(b).colour(dark);
 
@@ -156,20 +167,20 @@ public final class Capital {
 		// The keel: a blade under the waist.
 		float[][] keel = {Loft.half(-34.0F, 2.6F, -6.0F, 1.6F, -14.0F, 0.0F, -17.0F), Loft.half(-14.0F, 3.0F, -6.0F, 2.0F, -24.0F, 0.0F, -33.0F), Loft.half(14.0F, 2.4F, -6.0F, 1.2F, -20.0F, 0.0F, -29.0F),
 				Loft.half(32.0F, 0.8F, -6.0F, 0.5F, -8.0F, 0.0F, -9.0F)};
-		skin(b, hull, 9.0F, lit, 7, keel);
+		skin(b, hull, 9.0F * fine, lit, 7, keel);
 		box(b, dark, ShipsTiles.CAPITAL_TRENCH, lit ? ShipsTiles.CAPITAL_TRENCH_GLOW : -1, 5.0F, -3.3, -13.0, -10.0, 3.3, -10.0, 10.0);
 
 		// The tower: steps, a neck, the bridge across.
-		skin(b, hull, 7.0F, lit, 9, slab(-80.0F, 9.0F, 11.0F, 16.0F, 1.5F), slab(-50.0F, 7.0F, 11.0F, 15.0F, 1.5F));
+		skin(b, hull, 7.0F * fine, lit, 9, slab(-80.0F, 9.0F, 11.0F, 16.0F, 1.5F), slab(-50.0F, 7.0F, 11.0F, 15.0F, 1.5F));
 		hull(b).colour(hull);
 		Loft.cap(b, ShipsTiles.CAPITAL, slab(-50.0F, 7.0F, 11.0F, 15.0F, 1.5F), true);
 		Loft.cap(b, ShipsTiles.CAPITAL, slab(-80.0F, 9.0F, 11.0F, 16.0F, 1.5F), false);
-		skin(b, hull, 6.0F, lit, 10, slab(-76.0F, 5.5F, 15.0F, 21.0F, 1.2F), slab(-60.0F, 4.2F, 15.0F, 20.0F, 1.2F));
+		skin(b, hull, 6.0F * fine, lit, 10, slab(-76.0F, 5.5F, 15.0F, 21.0F, 1.2F), slab(-60.0F, 4.2F, 15.0F, 20.0F, 1.2F));
 		hull(b).colour(hull);
 		Loft.cap(b, ShipsTiles.CAPITAL, slab(-60.0F, 4.2F, 15.0F, 20.0F, 1.2F), true);
 		box(b, hull, ShipsTiles.CAPITAL, -1, 5.0F, -2.2, 20.0, -73.0, 2.2, 27.0, -67.0);
 		float[][] bridge = {slab(-75.0F, 11.0F, 26.0F, 30.5F, 1.0F), slab(-66.0F, 12.0F, 26.0F, 30.0F, 1.0F), slab(-63.0F, 10.0F, 27.0F, 29.0F, 0.6F)};
-		skin(b, hull, 6.0F, lit, 11, bridge);
+		skin(b, hull, 6.0F * fine, lit, 11, bridge);
 		hull(b).colour(dark);
 		Loft.cap(b, ShipsTiles.CAPITAL_TRENCH, bridge[2], true);
 		Loft.cap(b, ShipsTiles.CAPITAL_TRENCH, bridge[0], false);
@@ -210,6 +221,11 @@ public final class Capital {
 		float[][] jets = {{-7.0F, 1.0F, 4.6F}, {7.0F, 1.0F, 4.6F}, {0.0F, -4.4F, 2.8F}, {0.0F, 6.0F, 2.4F}};
 
 		for (float[] j : jets) {
+			if (wreck && j[0] == 0.0F) {
+				// (The way out.)
+				continue;
+			}
+
 			hull(b).colour(dark).fit(ShipsTiles.CAPITAL_TRENCH);
 			b.can(new Vector3f(j[0], j[1], -84.0F), new Vector3f(0.0F, 0.0F, -5.0F), j[2], j[2] * 1.12F, 16, 6.0F, false, false);
 
@@ -236,7 +252,7 @@ public final class Capital {
 				float r = 6.0F + random.nextFloat() * 2.0F;
 				float x = (float) Math.cos(a) * r;
 				float y = (float) Math.sin(a) * r * 0.9F;
-				hull(b).colour(0x5A5654).fit(ShipsTiles.PLATE).pipe(0.18F + random.nextFloat() * 0.2F, 4, x * 0.6F, y * 0.6F, z, x * 1.1F, y * 1.1F, z + 1.0F, x * (1.3F + random.nextFloat() * 0.5F),
+				hull(b).colour(0x5A5654).fit(ShipsTiles.PLATE).pipe(0.18F + random.nextFloat() * 0.2F, 4, x * 0.92F, y * 0.92F, z, x * 1.1F, y * 1.1F, z + 1.0F, x * (1.3F + random.nextFloat() * 0.5F),
 						y * (1.3F + random.nextFloat() * 0.5F), z + random.nextFloat() * 5.0F);
 				b.fit(ShipsTiles.BURNT).colour(0xB0A8A0).twoSided(true);
 				float s = 1.2F + random.nextFloat() * 2.4F;
@@ -311,11 +327,17 @@ public final class Capital {
 		float[][] drum = {Loft.circle(-96.0F, 0.0F, 0.0F, 34.0F, 34.0F, 16), Loft.circle(-84.0F, 0.0F, 0.0F, 58.0F, 58.0F, 16), Loft.circle(60.0F, 0.0F, 0.0F, 58.0F, 58.0F, 16), Loft.circle(84.0F, 0.0F, 0.0F, 40.0F, 40.0F, 16),
 				Loft.circle(STATION_MOUTH - 2.0F, 0.0F, 0.0F, 20.0F, 20.0F, 16)};
 		hull(b).colour(0xC2C8D0);
-		Loft.skin(b, 14.0F, new int[] {ShipsTiles.CAPITAL, ShipsTiles.CAPITAL, ShipsTiles.STATION}, 21, drum);
+		Loft.skin(b, 5.0F, new int[] {ShipsTiles.CAPITAL, ShipsTiles.CAPITAL, ShipsTiles.STATION}, 21, drum);
 		b.layer(Layer.GLOW).fullBright().colour(0xFFE6B8);
-		Loft.skin(b, 14.0F, new int[] {ShipsTiles.CAPITAL_GLOW}, 21, 0, 1000, true, drum[1], drum[2]);
+		Loft.skin(b, 5.0F, new int[] {ShipsTiles.CAPITAL_GLOW}, 21, 0, 1000, true, drum[1], drum[2]);
 		hull(b).colour(DARK);
-		Loft.cap(b, ShipsTiles.CAPITAL_TRENCH, drum[0], false);
+
+		// Its back is open in the middle: the shaft goes on to there.
+		for (int i = 0; i < 16; i++) {
+			double a = Math.PI * 2.0 * i / 16.0;
+			double c = Math.PI * 2.0 * (i + 1) / 16.0;
+			b.fit(ShipsTiles.CAPITAL_TRENCH).quad(point(a, 34.0, -96.0), point(c, 34.0, -96.0), point(c, 8.0, -96.0), point(a, 8.0, -96.0), 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, -1.0F));
+		}
 
 		// The lip round the mouth.
 		b.colour(0x9CA2AA).fit(ShipsTiles.CAPITAL_TRENCH).can(new Vector3f(0.0F, 0.0F, STATION_MOUTH - 6.0F), new Vector3f(0.0F, 0.0F, 8.0F), 22.0F, 22.0F, 20, 10.0F, false, false);
