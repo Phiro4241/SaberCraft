@@ -99,11 +99,14 @@ final class Cliff {
 		float g = Noise.hash(x, y, z, 8503);
 		double p = A.at(x * 0.15, y * 0.2, z * 0.15);
 
-		if (h < 76.0) {
-			return p > 0.25 ? OsmaraBlocks.ALGAE_CRUST.state() : p < -0.2 || g < 0.2F ? OsmaraBlocks.SHELFSTONE_DARK.state() : OsmaraBlocks.BARNACLE_STONE.state();
+		// The mark the old sea left: beds of barnacles, closed low down, in patches up to where the spray came.
+		double beds = B.at(x * 0.13, y * 0.17, z * 0.13) + (g - 0.5) * 0.22 + (74.5 - h) * 0.085;
+
+		if (h < 76.0 && p + (g - 0.5) * 0.12 > 0.27) {
+			return OsmaraBlocks.ALGAE_CRUST.state();
 		}
 
-		if (h < 79.5 && g < 0.4F) {
+		if (beds > 0.0) {
 			return OsmaraBlocks.BARNACLE_STONE.state();
 		}
 
@@ -120,7 +123,9 @@ final class Cliff {
 			return p > 0.2 ? OsmaraBlocks.SHELL_GRIT.state() : p < -0.25 ? OsmaraBlocks.ALGAE_CRUST.state() : OsmaraBlocks.RIPPLE_SAND.state();
 		}
 
-		return p > 0.28 ? OsmaraBlocks.SHELL_GRIT.state() : g < 0.1F ? OsmaraBlocks.COBBLES_WET.state() : g < 0.3F ? OsmaraBlocks.SHELFSTONE_DARK.state() : OsmaraBlocks.SHELFSTONE.state();
+		// Wet hollows with round stones, darker stone round them.
+		double wet = B.at(x * 0.17, 3.0, z * 0.17) + (g - 0.5) * 0.1;
+		return p > 0.28 ? OsmaraBlocks.SHELL_GRIT.state() : wet > 0.42 ? OsmaraBlocks.COBBLES_WET.state() : wet > 0.27 ? OsmaraBlocks.SHELFSTONE_DARK.state() : OsmaraBlocks.SHELFSTONE.state();
 	}
 
 	/** Everything that is hollow. */
@@ -235,7 +240,10 @@ final class Cliff {
 
 						BlockState below = c.get(x, y - 1, z);
 
-						if (open <= 1 && !below.is(Blocks.SNOW) && c.land(x, z) > y + 2) {
+						// (Under a roof, or on the gorge's own stone.)
+						boolean own = y <= 72 && x > 95 && (below == OsmaraBlocks.BARNACLE_STONE.state() || below == OsmaraBlocks.ALGAE_CRUST.state() || below == OsmaraBlocks.SHELFSTONE_DARK.state());
+
+						if (open <= 1 && !below.is(Blocks.SNOW) && (own || c.land(x, z) > y + 2)) {
 							c.set(x, y - 1, z, floor(x, y - 1, z));
 						}
 					}

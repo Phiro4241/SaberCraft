@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.mist;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.core.Direction;
@@ -239,6 +240,31 @@ public final class Village {
 		c.prop("mist_board", 545.5, 81.3, 393.5, 90, 8);
 	}
 
+	/** A lantern with a place of its own: let down to the fog at a side of the deck, or on a pole (side null). */
+	private record Lamp(double x, int y, double z, Direction side, float yaw, int colour) {
+	}
+
+	/** The jetty, the shrine, the walks between the nets, the square and the stairs. */
+	private static final Lamp[] LAMPS = {
+			new Lamp(536.5, 76, 448.6, Direction.SOUTH, 0, MistKit.AMBER),
+			new Lamp(536.5, 79, 351.0, Direction.NORTH, 0, MistKit.WHITE),
+			new Lamp(575.0, 76, 385.4, Direction.NORTH, 0, MistKit.AMBER),
+			new Lamp(583.0, 76, 385.4, Direction.NORTH, 0, MistKit.ROSE),
+			new Lamp(580.0, 76, 411.6, Direction.SOUTH, 0, MistKit.WHITE),
+			new Lamp(548.6, 78, 398.6, null, 0, MistKit.AMBER),
+			new Lamp(526.6, 78, 398.6, null, 0, MistKit.AMBER),
+			new Lamp(527.0, 78, 410.4, null, 180, MistKit.ROSE),
+			new Lamp(548.4, 78, 410.4, null, 180, MistKit.GREEN),
+			new Lamp(541.0, 79, 387.6, null, 0, MistKit.AMBER),
+			new Lamp(525.4, 79, 393.6, null, 180, MistKit.AMBER),
+			new Lamp(587.6, 76, 386.6, null, 0, MistKit.WHITE),
+			new Lamp(587.6, 76, 402.6, null, 90, MistKit.WHITE),
+			new Lamp(575.6, 76, 394.4, null, 0, MistKit.WHITE),
+			new Lamp(540.4, 79, 356.4, null, 90, MistKit.WHITE),
+			new Lamp(533.4, 78, 372.6, null, 0, MistKit.ROSE),
+			new Lamp(508.4, 76, 421.0, null, 0, MistKit.AMBER)
+	};
+
 	/** Lanterns: every house has its own colour; strings of light run from the lantern tree and the mast to the houses. */
 	private static void lamps(Canvas c, List<int[]> poles) {
 		Building.lights(c, 537.5, 92, 391.5, 537.5, 83.6, 406.5, 2, 12);
@@ -249,6 +275,19 @@ public final class Village {
 		Building.lights(c, 537.5, 95, 391.5, 526.5, 84, 380.5, 1, 12);
 		c.prop("mist_stake", 534.5, 80.6, 423.5, 0, 8 * 18);
 
+		List<double[]> at = new ArrayList<>();
+
+		for (Lamp l : LAMPS) {
+			at.add(new double[] {l.x, l.z});
+
+			if (l.side != null) {
+				MistKit.deep(c, l.x, l.y, l.z, l.side, l.colour);
+			} else {
+				MistKit.lamp(c, "pole", l.x, l.y, l.z, l.yaw, l.colour);
+			}
+		}
+
+		// All the others, where poles stand by the rails.
 		for (int[] p : poles) {
 			float h = Noise.hash(p[0], p[1], p[2], 420);
 
@@ -259,32 +298,22 @@ public final class Village {
 				continue;
 			}
 
+			// One light for each place: no two of them side by side.
+			double lx = p[0] + 0.5 + p[3] * 0.98;
+			double lz = p[2] + 0.5 + p[4] * 0.98;
+
+			if (at.stream().anyMatch(o -> Math.hypot(o[0] - lx, o[1] - lz) < 3.7)) {
+				continue;
+			}
+
+			at.add(new double[] {lx, lz});
+
 			if (h < 0.42F && p[1] > 0) {
 				MistKit.lamp(c, "post", p[0] + 0.5, p[1], p[2] + 0.5, h * 720.0F, colour);
 			} else {
-				MistKit.deep(c, p[0] + 0.5 + p[3] * 0.98, p[5], p[2] + 0.5 + p[4] * 0.98, Direction.getNearest(p[3], 0, p[4], Direction.SOUTH), colour);
+				MistKit.deep(c, lx, p[5], lz, Direction.getNearest(p[3], 0, p[4], Direction.SOUTH), colour);
 			}
 		}
-
-		// Lanterns let down from the jetty, the shrine and the walks between the nets.
-		MistKit.deep(c, 536.5, 76, 448.6, Direction.SOUTH, MistKit.AMBER);
-		MistKit.deep(c, 536.5, 79, 351.0, Direction.NORTH, MistKit.WHITE);
-		MistKit.deep(c, 575.0, 76, 385.4, Direction.NORTH, MistKit.AMBER);
-		MistKit.deep(c, 583.0, 76, 385.4, Direction.NORTH, MistKit.ROSE);
-		MistKit.deep(c, 580.0, 76, 411.6, Direction.SOUTH, MistKit.WHITE);
-
-		MistKit.lamp(c, "pole", 548.6, 78, 398.6, 0, MistKit.AMBER);
-		MistKit.lamp(c, "pole", 526.6, 78, 398.6, 0, MistKit.AMBER);
-		MistKit.lamp(c, "pole", 527.0, 78, 410.4, 180, MistKit.ROSE);
-		MistKit.lamp(c, "pole", 548.4, 78, 410.4, 180, MistKit.GREEN);
-		MistKit.lamp(c, "pole", 541.0, 79, 387.6, 0, MistKit.AMBER);
-		MistKit.lamp(c, "pole", 525.4, 79, 393.6, 180, MistKit.AMBER);
-		MistKit.lamp(c, "pole", 587.6, 76, 386.6, 0, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 587.6, 76, 402.6, 90, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 575.6, 76, 394.4, 0, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 540.4, 79, 356.4, 90, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 533.4, 78, 372.6, 0, MistKit.ROSE);
-		MistKit.lamp(c, "pole", 508.4, 76, 421.0, 0, MistKit.AMBER);
 	}
 
 	/** Whose lantern hangs here: mostly the next house's colour, now and then a guest's; -1 round the empty house. */

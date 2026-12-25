@@ -106,6 +106,10 @@ public final class AreaWalk {
 					i += 4;
 					count(n);
 				}
+				case "near" -> {
+					near(args[i + 1], numbers(args, i + 2, 4), Double.parseDouble(args[i + 6]));
+					i += 6;
+				}
 				case "reach" -> {
 					String from = args[i + 1];
 					int[] box = numbers(args, i + 2, 4);
@@ -156,6 +160,24 @@ public final class AreaWalk {
 			}
 		}));
 		System.out.println(all[0] + " props " + kinds);
+	}
+
+	/** Props of one kind (a prefix) in a box that stand closer together than so many blocks. */
+	private static void near(String kind, int[] box, double least) {
+		java.util.List<com.phiro.sabercraft.planet.OsmaraMap.Prop> found = new java.util.ArrayList<>();
+		map.allProps().forEach(list -> list.forEach(p -> {
+			if (p.type().id.startsWith(kind) && p.x() >= box[0] && p.x() < box[2] && p.z() >= box[1] && p.z() < box[3]) {
+				for (var o : found) {
+					double d = Math.sqrt((o.x() - p.x()) * (o.x() - p.x()) + (o.y() - p.y()) * (o.y() - p.y()) + (o.z() - p.z()) * (o.z() - p.z()));
+
+					if (d < least) {
+						System.out.printf("%.1f  %s %.1f %.1f %.1f  -  %s %.1f %.1f %.1f%n", d, o.type().id, o.x(), o.y(), o.z(), p.type().id, p.x(), p.y(), p.z());
+					}
+				}
+
+				found.add(p);
+			}
+		}));
 	}
 
 	private static void around(int mx, int my, int mz) {

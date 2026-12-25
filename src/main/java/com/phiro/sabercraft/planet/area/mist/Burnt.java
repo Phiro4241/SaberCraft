@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.planet.area.mist;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -15,6 +16,7 @@ import com.phiro.sabercraft.planet.Noise;
 /** Phase 34: the overlay {@code mist.burnt}: the jetty and the outer houses after a fire: charred poles, boards that end in the air, black ribs of roofs. */
 final class Burnt {
 	private static final Noise PATCH = new Noise(4310);
+	private static final BlockState CHAR = Blocks.DYED_TERRACOTTA.pick(DyeColor.BLACK).defaultBlockState();
 
 	private Burnt() {
 	}
@@ -42,24 +44,31 @@ final class Burnt {
 		return (float) Math.clamp(0.5 + PATCH.fbm(x + 0.5, z + 0.5, 5.0, 2) * 0.95 + (Noise.hash(x, 0, z, 432) - 0.5) * 0.22, 0.0, 1.0);
 	}
 
-	/** What a block is after a fire: its form, black. */
-	private static BlockState black(BlockState state, int x, int y, int z) {
+	/**
+	 * What a block is after a fire: its form, charred. {@code far}: 0 where it burnt longest (coal) to 1 where the fire only passed (brown boards);
+	 * boards of one length keep one colour.
+	 */
+	private static BlockState black(BlockState state, int x, int y, int z, float far) {
+		float f = far + (Noise.hash(Math.floorDiv(x, 3), y, z, 433) - 0.5F) * 0.22F;
+
 		if (state.getBlock() instanceof StairBlock) {
-			return Blocks.BLACKSTONE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, state.getValue(StairBlock.FACING)).setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
-					.setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE));
+			return (f < 0.6F ? Blocks.DEEPSLATE_TILE_STAIRS : Blocks.DARK_OAK_STAIRS).defaultBlockState().setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+					.setValue(StairBlock.HALF, state.getValue(StairBlock.HALF)).setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE));
 		}
 
 		if (state.getBlock() instanceof SlabBlock) {
-			return Blocks.BLACKSTONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE));
+			return slab(f, state.getValue(SlabBlock.TYPE));
 		}
-
-		float h = Noise.hash(x, y, z, 433);
 
 		if (state.getBlock() instanceof RotatedPillarBlock) {
-			return h < 0.45F ? Blocks.COAL_BLOCK.defaultBlockState() : Building.axis(Blocks.DARK_OAK_LOG.defaultBlockState(), state.getValue(RotatedPillarBlock.AXIS));
+			return f < 0.3F ? Blocks.COAL_BLOCK.defaultBlockState() : f < 0.7F ? CHAR : Building.axis(Blocks.DARK_OAK_LOG.defaultBlockState(), state.getValue(RotatedPillarBlock.AXIS));
 		}
 
-		return (h < 0.4F ? Blocks.COAL_BLOCK : h < 0.75F ? Blocks.POLISHED_BLACKSTONE : Blocks.DARK_OAK_PLANKS).defaultBlockState();
+		return f < 0.2F ? Blocks.COAL_BLOCK.defaultBlockState() : f < 0.68F ? CHAR : Blocks.DARK_OAK_PLANKS.defaultBlockState();
+	}
+
+	private static BlockState slab(float far, SlabType type) {
+		return (far < 0.6F ? Blocks.DEEPSLATE_TILE_SLAB : Blocks.DARK_OAK_SLAB).defaultBlockState().setValue(SlabBlock.TYPE, type);
 	}
 
 	/**
@@ -98,8 +107,9 @@ final class Burnt {
 						stays = y <= stump;
 					}
 
-					c.set(x, y, z, stays ? y == deck - 1 && patch < gone + 0.07F && !up ? Blocks.BLACKSTONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP) : black(state, x, y, z)
-							: MistKit.AIR);
+					// (The edge of a hole burnt longest; what stands high and what hangs low had less of it.)
+					float far = Math.clamp((patch - gone) * 2.2F + Math.max(0, deck - 2 - y) * 0.3F, 0.0F, 1.0F);
+					c.set(x, y, z, stays ? y == deck - 1 && patch < gone + 0.07F && !up ? slab(0.0F, SlabType.TOP) : black(state, x, y, z, far) : MistKit.AIR);
 				}
 			}
 		}
@@ -110,7 +120,7 @@ final class Burnt {
 		for (int x = x0; x <= x1; x++) {
 			for (int z = z0; z <= z1; z++) {
 				if (patch(x, z) < share && !c.open(x, y, z)) {
-					c.set(x, y, z, black(c.get(x, y, z), x, y, z));
+					c.set(x, y, z, black(c.get(x, y, z), x, y, z, 1.0F - (share - patch(x, z)) * 2.4F));
 				}
 			}
 		}

@@ -409,6 +409,16 @@ final class Homes {
 		c.prop("crate_small", 519.4, top, 427.4, 10, 1);
 		c.prop("nest", 518.6, top, 429.5, 0, 1);
 		c.prop("lantern_hung_off", 512.6, y + 2.2, 427.4, 0, 0);
+		// Outside things rot where they were put down; but somebody still brings a light to the door.
+		Building.window(c, Window.BOARDED, 514, y + 1, 429, Direction.WEST, s, 5);
+		c.prop("boat_row_broken", 511.4, y, 422.4, 78, 1);
+		c.prop("kelp_pot", 513.4, y, 425.4, 0, 3);
+		c.prop("bench_wood", 513.3, y, 429.6, 90, 3);
+		c.prop("net_heap", 509.6, y, 430.4, 40, 2);
+		c.prop("crab_pots", 512.6, y, 431.2, 200, 1);
+		c.prop("vines_wall", 519.6, y + 1, 432.5, 0, 2);
+		Building.lamp(c, "candles", 513.6, y, 426.4, 0, 1);
+		c.prop("shells", 513.2, y, 426.0, 60, 2);
 		c.mark("mist.house5.door", 512.6, y, 427.5, 90);
 		c.mark("mist.house5.in", 516.6, y, 427.5, -90);
 		c.zone("in.mist.house5", 514, y - 1, 424, 522, top + 4, 432, true);

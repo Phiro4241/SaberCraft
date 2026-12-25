@@ -612,8 +612,8 @@ void main() {
 		colour += lamps(way, 0.0, min(far, 90.0), dusty, rough) * dusty * 2.4 * (1.0 - 0.8 * Sun.w * (1.0 - Storm.x));
 	}
 
-	// Tongues of fog that creep over the ground at the shore.
-	if (Sea.x > 0.0 && !open && end >= far) {
+	// Tongues of fog that creep over the ground at the shore (not over the walls of the room the eye is in).
+	if (Sea.x > 0.0 && !open && end >= far && begin < far - 0.6) {
 		vec3 p = Eye.xyz + way * far;
 		float rise = p.y - Sea.x - swell(p.xz) * 0.6;
 

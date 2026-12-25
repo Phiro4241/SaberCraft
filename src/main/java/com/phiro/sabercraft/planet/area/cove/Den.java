@@ -1,5 +1,8 @@
 package com.phiro.sabercraft.planet.area.cove;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -197,6 +200,11 @@ public final class Den {
 		for (double[] p : new double[][] {{80.0, 448.0}, {93.0, 448.0}, {80.0, 460.0}, {93.0, 460.0}}) {
 			ceiling(c, "lantern_hung", p[0], Y + 5, p[1], (int) p[0]);
 			Building.light(c, p[0], Y + 5, p[1], 14);
+		}
+
+		// The galleries: lanterns far apart, one always sees the next.
+		for (double[] p : new double[][] {{59.4, 452.6}, {61.2, 461.4}, {68.2, 468.6}, {70.4, 476.6}}) {
+			Building.lamp(c, "lantern", p[0], U, p[1], (float) (p[0] * 40 % 360), (int) p[1]);
 		}
 
 		// The old dock under the deck: green water light.
@@ -473,8 +481,19 @@ public final class Den {
 	// --- Behind the wall ---------------------------------------------------------------------------------------
 
 	private static void secret(Canvas c) {
-		// The wall that is none.
-		c.prop("cove_false_wall", 88.5, Y, 436.4, 180, 0);
+		// The wall that is none: one layer of real stone, propped up from behind.
+		List<int[]> wall = new ArrayList<>();
+
+		for (int x = 85; x <= 92; x++) {
+			for (int y = Y; y <= Y + 5; y++) {
+				if (c.isAir(x, y, 437)) {
+					c.set(x, y, 437, Cliff.stone(x, y, 437));
+					wall.add(new int[] {x, y});
+				}
+			}
+		}
+
+		c.prop("cove_false_wall", 88.5, Y, 436.4, 0, 0);
 		c.overlay("open.cove.1", () -> {
 			for (int x = 86; x <= 91; x++) {
 				for (int y = Y; y <= Y + 4; y++) {
@@ -487,6 +506,10 @@ public final class Den {
 						}
 					}
 				}
+			}
+
+			for (int[] p : wall) {
+				c.air(p[0], p[1], 437);
 			}
 
 			c.prop("rubble", 87.6, Y, 434.6, 30, 2);
@@ -513,7 +536,8 @@ public final class Den {
 		c.prop("figurehead", 84.6, Y + 0.6, 426.4, 0, 1);
 		Building.lamp(c, "lantern", 89.2, Y, 427.0, 0, 0);
 		Building.lamp(c, "lantern", 85.6, Y, 427.4, 0, 2);
-		wall(c, "cove_tally", 85.4, Y + 1.0, 431.5, Direction.SOUTH, 7);
+		Building.light(c, 88.5, Y + 2, 434.4, 9);
+		wall(c, "map_wall", 85.4, Y + 1.3, 431.5, Direction.SOUTH, 6);
 		c.mark("cove.secret", 87.8, Y, 431.2, 180);
 		c.mark("cove.secret.crack", 73.6, U, 431.5, -90);
 	}

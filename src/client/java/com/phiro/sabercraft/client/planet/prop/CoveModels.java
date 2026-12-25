@@ -62,10 +62,29 @@ final class CoveModels {
 	/** Algae that shine on a wall, about 2.6 across (origin: the middle, the wall at z -0.5). */
 	private static void algae(Kit k) {
 		int c = ALGAE[k.pick(1, 0, 1, 2, 3)];
-		double s = k.r(2, 0.8, 1.5);
-		k.at(k.r(3, -0.3, 0.3), 0.5 + k.r(4, -0.3, 0.3), 0, 0, 0, k.r(5, 0, 360));
-		k.holo(Outposts2Tiles.ALGAE_GLOW, c, 230).both(true).surface(3, 3, (a, b) -> Kit.p(-s + 2 * s * a, s - 2 * s * b, -0.45 + 0.03 * Math.sin(a * 7 + b * 5))).both(false);
-		k.holo(CommonTiles.GLOW_SPOT, Kit.shade(0xFF000000 | c, 0.8) & 0xFFFFFF, 70).onSouth(-s * 1.5, -s * 1.5, s * 1.5, s * 1.5, -0.4, 0, 0, 1, 1).lit().end();
+		k.at(k.r(3, -0.3, 0.3), 0.5 + k.r(4, -0.3, 0.3), 0, 0, 0, 0);
+		// A chain of patches that runs down the wet part of the wall, thinner towards its end.
+		double x = 0.0;
+		double y = 0.7;
+		double way = k.r(5, -1.0, 1.0);
+
+		for (int i = 0; i < 6; i++) {
+			double s = k.r(20 + i, 0.42, 0.95) * (1.0 - i * 0.09);
+			double turn = k.r(30 + i, 0, 6.283);
+			double px = x;
+			double py = y;
+			double z = -0.46 + i * 0.012;
+			k.holo(Outposts2Tiles.ALGAE_GLOW, Kit.shade(0xFF000000 | c, 0.75 + 0.25 * k.r(40 + i, 0, 1)) & 0xFFFFFF, 215 - i * 12).scale(0).both(true).surface(1, 1, (a, b) -> {
+				double u = (a * 2 - 1) * s;
+				double v = (1 - b * 2) * s;
+				return Kit.p(px + u * Math.cos(turn) - v * Math.sin(turn), py + u * Math.sin(turn) + v * Math.cos(turn), z);
+			}).both(false);
+			way += k.r(50 + i, -0.9, 0.9);
+			x += Math.sin(way) * s * 0.8;
+			y -= 0.18 + Math.abs(Math.cos(way)) * s * 0.55;
+		}
+
+		k.holo(CommonTiles.GLOW_SPOT, Kit.shade(0xFF000000 | c, 0.8) & 0xFFFFFF, 60).onSouth(-1.5, -1.9, 1.5, 1.5, -0.38, 0, 0, 1, 1).lit().end();
 	}
 
 	private static void algaeFloor(Kit k) {
@@ -326,6 +345,7 @@ final class CoveModels {
 
 	/** A wall that is none: boulders of painted sailcloth and plaster on a frame, 3.8 wide, 3.2 high, with a gap at its foot where the air comes through. */
 	private static void falseWall(Kit k) {
+		// (Its front is hidden by real stone; from behind one sees the props and the boards.)
 		k.mat(CommonTiles.ROCK);
 		k.surface(12, 10, (a, b) -> {
 			double x = -1.95 + 3.9 * a;
