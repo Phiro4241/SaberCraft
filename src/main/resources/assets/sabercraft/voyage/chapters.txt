@@ -1,0 +1,77 @@
+# Phase 34: the choice of the chapter, missions once more, and what is asked before the second chapter if nobody
+# has finished the first
+
+$chap.title = Kapitel | Chapters
+$chap.number = Kapitel {0} | Chapter {0}
+$chap.1 = Nachtschatten | Nightshade
+$chap.1.about = Ein Spion, ein Sternzerstörer und ein Wort, das niemand erklären kann. | A spy, a Star Destroyer and a word nobody can explain.
+$chap.2 = Das stille Meer | The Silent Sea
+$chap.2.about = Ein Meer, das über Nacht verschwand. Eine Stadt, die nicht darüber spricht. | A sea that was gone overnight. A town that does not talk about it.
+
+$chap.state.unknown = Einen Moment | One moment
+$chap.state.none = Diese Welt kennt die Geschichte nicht | This world does not know the story
+$chap.state.new = Noch nicht begonnen | Not begun yet
+$chap.state.at = Mission {0} von {1}: {2} | Mission {0} of {1}: {2}
+$chap.state.done = Zu Ende erzählt | Told to its end
+$chap.state.day = Tag {0} | Day {0}
+$chap.state.again = Noch einmal: {0} | Once more: {0}
+$chap.begin = Beginnen | Begin
+$chap.go = Weiterspielen | Continue
+$chap.walk = Zurück an die Küste | Back to the coast
+$chap.back.story = Zurück zu meinem Stand | Back to my own story
+$chap.missions = Missionen | Missions
+$chap.anew = Von vorn | Start anew
+$chap.level = Schwierigkeit | Difficulty
+$chap.level.easy = Leicht | Easy
+$chap.level.normal = Normal | Normal
+$chap.level.hard = Schwer | Hard
+$chap.level.easy.about = Mehr Zeit, mehr Hilfe, wenig Strafe. Für alle, die vor allem die Geschichte wollen. | More time, more help, little punishment. For those who come for the story.
+$chap.level.normal.about = So, wie es gedacht ist. Wer hinschaut, kommt durch. | As it is meant to be. Those who watch get through.
+$chap.level.hard.about = Die Klingen sind schneller, der Nebel ist dichter, Fehler kosten. | The blades are faster, the fog is thicker, mistakes cost.
+$chap.level.later = Lässt sich jederzeit ändern. | Can be changed at any time.
+$chap.settings = Einstellungen | Settings
+$chap.first.page = Tagebuch und Anzeige | Journal and display
+$chap.book = Karte und Journal | Chart and journal
+$chap.on = Weiter | Go on
+$chap.leave = Kapitel verlassen | Leave the chapter
+$chap.leave.sure = Du bekommst deine Sachen zurück und stehst wieder, wo du warst. Dein Stand bleibt. | You get your things back and stand where you were before. Your progress stays.
+$chap.leave.no = Bleiben | Stay
+$chap.anew.sure.1 = Kapitel 1 von vorn beginnen? Dein Stand darin wird überschrieben. | Start chapter 1 anew? Your progress in it will be overwritten.
+$chap.anew.sure.2 = Kapitel 2 von vorn beginnen? Alles, was du an der Küste gefunden, gelernt und entschieden hast, ist dann wieder offen. | Start chapter 2 anew? Everything you found, learnt and decided on the coast will be open again.
+$chap.anew.yes = Von vorn | Start anew
+$chap.anew.no = Lieber nicht | Better not
+
+$chap.mission.new = Noch vor dir | Still ahead
+$chap.mission.now = Hier bist du | You are here
+$chap.mission.done = Geschafft | Done
+$chap.mission.play = Noch einmal spielen | Play once more
+$chap.mission.back = Mission neu beginnen | Begin this mission anew
+$chap.mission.on = Weiter: noch einmal | Go on: once more
+$chap.mission.kept = Dein eigener Stand wartet solange. Was du unterwegs findest, behältst du. | Your own story waits meanwhile. What you find on the way is yours to keep.
+$chap.mission.rewind = Zurück an den Anfang dieser Mission. Alles davor bleibt. | Back to the beginning of this mission. Everything before it stays.
+$chap.mission.first = Spielt diese Mission von ihrem Anfang an. Was du schon erreicht hast, bleibt offen. | Plays this mission from its beginning. What you have reached stays open.
+$chap.mission.hidden = . . . | . . .
+
+$chap.before.ask = Kapitel 1 ist noch nicht zu Ende. Du kannst trotzdem losfahren. Dann erzähl kurz, was gewesen ist. | Chapter 1 has not ended yet. You can set out all the same. Then tell in short what has been.
+$chap.before.first = Erst Kapitel 1 | Chapter 1 first
+$chap.before.go = Trotzdem beginnen | Begin all the same
+$chap.before.of = Was gewesen ist, {0} von 3 | What has been, {0} of 3
+$chap.before.1 = Commander Hale, ein Offizier des Imperiums, bot dir auf der Tenebris seine Hilfe an. | Commander Hale, an Imperial officer, offered you his help aboard the Tenebris.
+$chap.before.1.a = Ich habe ihm geglaubt. | I believed him.
+$chap.before.1.b = Ich habe abgelehnt. | I refused.
+$chap.before.2 = In Zelle 3 saß eine Gefangene. Die Zeit war knapp. | There was a prisoner in cell 3. Time was short.
+$chap.before.2.a = Ich habe die Tür geöffnet. | I opened the door.
+$chap.before.2.b = Ich bin weitergegangen. | I walked on.
+$chap.before.3 = Und sonst? Woran erinnern sich die anderen? | And else? What do the others remember?
+$chap.before.3.a = Dass ich zwei Piloten belauscht habe. | That I listened in on two pilots.
+$chap.before.3.b = Dass ich eine Rüstung für Kestrel mitgenommen habe. | That I brought a suit of armour for Kestrel.
+$chap.before.3.c = Dass ich am Reaktor ein Ventil gedreht habe. | That I turned a valve at the reactor.
+
+$chap.back = Zurück | Back
+$chap.replayed = Zurück in deiner Geschichte | Back in your own story
+$chap.world = Welt: {0} | World: {0}
+$chap.world.none = Die Geschichte braucht eine Welt. Such dir eine aus oder leg eine an; dort steht sie im Menü unter „Geschichte“. | The story needs a world. Pick one or make one; there you find it in the menu under "Story".
+$chap.world.pick = Welt wählen | Pick a world
+$chap.world.other = Andere Welt | Other world
+$chap.entry = Kapitel | Chapters
+$chap.entry.about = Die Geschichte: weiterspielen, neu beginnen, Missionen | The story: continue, start anew, missions

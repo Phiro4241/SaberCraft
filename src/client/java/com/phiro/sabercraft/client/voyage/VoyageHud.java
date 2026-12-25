@@ -14,7 +14,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -22,6 +21,11 @@ import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.voyage.ui.GameInk;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
+import com.phiro.sabercraft.client.voyage.ui.Ink;
+import com.phiro.sabercraft.client.voyage.ui.Sheet;
+import com.phiro.sabercraft.client.voyage.ui.SheetHud;
 import com.phiro.sabercraft.voyage.Script;
 
 /**
@@ -162,7 +166,8 @@ public final class VoyageHud implements HudElement {
 				title = null;
 			}
 
-			if (!toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
+			// (One thing after the other: large words first.)
+			if (title == null && !toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
 				toasts.removeFirst();
 			}
 
@@ -171,7 +176,7 @@ public final class VoyageHud implements HudElement {
 
 		lines.removeIf(line -> ++line.age > line.length);
 		speakers.keySet().retainAll(lines);
-		goalAge++;
+		goalAge = title != null || FilmPlayer.running() ? 0 : goalAge + 1;
 	}
 
 	// --- Drawing --------------------------------------------------------------------------------------------------
@@ -191,15 +196,19 @@ public final class VoyageHud implements HudElement {
 		boolean plain = !FilmPlayer.running() && !client.gui.hud.isHidden() && (client.gui.screen() == null || client.gui.screen().isInGameUi() && !TalkScreen.is(client.gui.screen()));
 
 		if (plain && client.gui.screen() == null) {
+			GameInk ink = new GameInk(graphics);
+			float time = (VoyageClient.age() + partial) / 20.0F;
+
 			if (!com.phiro.sabercraft.client.voyage.flight.FlightClient.flying()) {
-				goals(graphics, font, width);
-				marker(graphics, client, font, width, height, partial);
-				things(graphics, client, width, height, partial);
-				prompt(graphics, client, font, width, height, partial);
+				goals(ink, partial, time);
+				marker(ink, client, width, height, partial, time);
+				things(ink, client, width, height, partial);
+				prompt(ink, client, partial);
 			}
 
-			hints(graphics, font, width, height, partial);
-			passing(graphics, client, font, width, height, partial);
+			hints(ink, partial);
+			passing(ink, client, width, height, partial, time);
+			ink.layer();
 		}
 
 		cover(graphics, font, width, height, partial);
@@ -210,7 +219,7 @@ public final class VoyageHud implements HudElement {
 	}
 
 	/** What is to be done, at the top right. */
-	private static void goals(GuiGraphicsExtractor graphics, Font font, int width) {
+	private static void goals(GameInk ink, float partial, float time) {
 		CompoundTag quest = tracked();
 
 		if (quest == null || quest.getStringOr("goal", "").isEmpty()) {
@@ -224,48 +233,22 @@ public final class VoyageHud implements HudElement {
 			goalAge = 0;
 		}
 
-		int wide = Math.min(170, width / 3);
-		int x = width - wide - 8;
-		int y = 8;
-		List<FormattedCharSequence> rows = font.split(VoyageClient.text(goal), wide - 10);
 		ListTag parts = quest.getListOrEmpty("parts");
-		int high = 14 + rows.size() * 10;
+		List<String> words = new ArrayList<>();
+		boolean[] done = new boolean[parts.size()];
 
-		for (int i = 0; i < parts.size(); i++) {
-			high += font.split(VoyageClient.text(parts.getCompoundOrEmpty(i).getStringOr("key", "")), wide - 20).size() * 10 + 1;
-		}
-
-		float fresh = Mth.clamp(1.0F - goalAge / 50.0F, 0.0F, 1.0F);
-		graphics.fillGradient(x - 4, y - 3, width, y + high, 0x500A1018, 0x780A1018);
-		graphics.fill(x - 4, y - 3, x - 3, y + high, 0xFF000000 | LAMP);
-
-		if (fresh > 0.0F) {
-			graphics.fill(x - 3, y - 3, width, y + high, Math.round(fresh * 60.0F) << 24 | LAMP);
-		}
-
-		graphics.text(font, VoyageClient.text("quest." + quest.getStringOr("id", "")), x + 2, y, 0xFF000000 | LAMP);
-		y += 12;
-
-		for (FormattedCharSequence row : rows) {
-			graphics.text(font, row, x + 2, y, 0xFF000000 | TEXT);
-			y += 10;
-		}
-
-		for (int i = 0; i < parts.size(); i++) {
+		for (int i = 0; i < done.length; i++) {
 			CompoundTag part = parts.getCompoundOrEmpty(i);
-			boolean done = part.getBooleanOr("done", false);
-			y += 1;
-			graphics.outline(x + 3, y + 1, 5, 5, 0xFF000000 | (done ? 0x7CC48A : DIM));
-
-			if (done) {
-				graphics.fill(x + 4, y + 2, x + 7, y + 5, 0xFF7CC48A);
-			}
-
-			for (FormattedCharSequence row : font.split(VoyageClient.text(part.getStringOr("key", "")), wide - 20)) {
-				graphics.text(font, row, x + 12, y, 0xFF000000 | (done ? 0x6E7A88 : 0xC4CEDA));
-				y += 10;
-			}
+			words.add(VoyageClient.text(part.getStringOr("key", "")).getString());
+			done[i] = part.getBooleanOr("done", false);
 		}
+
+		// (Large words have the picture for themselves.)
+		float strong = title == null ? 1.0F : 1.0F - in(title, partial, 16.0F);
+		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
+		ink.push().pale(strong);
+		HudArt.goals(ink, VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
+		ink.pop();
 	}
 
 	/** The quest shown, or null. */
@@ -293,7 +276,7 @@ public final class VoyageHud implements HudElement {
 	}
 
 	/** A small lamp in the direction of what is to be done, and how far it is. */
-	private static void marker(GuiGraphicsExtractor graphics, Minecraft client, Font font, int width, int height, float partial) {
+	private static void marker(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
 		Vec3 at = marker();
 
 		if (at == null) {
@@ -322,24 +305,11 @@ public final class VoyageHud implements HudElement {
 			y = height / 2.0F - 6.0F;
 		}
 
-		int alpha = Math.round(Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 210.0F : 150.0F));
-		diamond(graphics, x, y, 4, Math.max(5, alpha) << 24 | LAMP);
-		String far = Math.round(distance) + " m";
-		graphics.text(font, far, Math.round(x) - font.width(far) / 2, Math.round(y) + 7, Math.max(5, alpha) << 24 | TEXT);
-	}
-
-	static void diamond(GuiGraphicsExtractor graphics, float x, float y, int r, int argb) {
-		int cx = Math.round(x);
-		int cy = Math.round(y);
-
-		for (int dy = -r; dy <= r; dy++) {
-			int w = r - Math.abs(dy);
-			graphics.fill(cx - w, cy + dy, cx + w + 1, cy + dy + 1, argb);
-		}
+		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F), time);
 	}
 
 	/** Small lights on what can be used near by. */
-	private static void things(GuiGraphicsExtractor graphics, Minecraft client, int width, int height, float partial) {
+	private static void things(GameInk ink, Minecraft client, int width, int height, float partial) {
 		Vec3 eye = client.player.getEyePosition(partial);
 
 		for (VoyageInput.Thing thing : VoyageInput.things()) {
@@ -352,74 +322,42 @@ public final class VoyageHud implements HudElement {
 			float[] on = project(client, thing.at(), width, height);
 
 			if (on != null) {
-				int alpha = Math.round(Mth.clamp((float) (9.0 - distance) / 3.0F, 0.0F, 1.0F) * 170.0F);
-				diamond(graphics, on[0], on[1], 1, Math.max(5, alpha) << 24 | 0xFFE6B8);
+				float strong = Mth.clamp((float) (9.0 - distance) / 3.0F, 0.0F, 1.0F);
+				ink.glow(on[0], on[1], 5.0F, Ink.tone(Sheet.LAMP, 0.35F * strong));
+				ink.diamond(on[0], on[1], 1.6F, Ink.tone(0xFFE6B8, 0.8F * strong));
 			}
 		}
 	}
 
 	/** What the use key does now, under the crosshair. */
-	private static void prompt(GuiGraphicsExtractor graphics, Minecraft client, Font font, int width, int height, float partial) {
+	private static void prompt(GameInk ink, Minecraft client, float partial) {
 		VoyageInput.Target target = VoyageInput.target(client, partial);
 
 		if (target == null) {
 			return;
 		}
 
-		Component words = target.actor() != null ? Component.empty().append(name(target.actor())) : VoyageClient.text("use." + target.thing().text());
-		Component key = client.options.keyUse.getTranslatedKeyMessage();
-		int keyWide = font.width(key) + 8;
-		int wide = keyWide + 6 + font.width(words);
-		int x = (width - wide) / 2;
-		int y = height / 2 + 16;
-		graphics.fill(x - 4, y - 3, x + wide + 4, y + 11, 0x8C0A1018);
-		graphics.outline(x, y - 1, keyWide, 11, 0xFF000000 | LAMP);
-		graphics.text(font, key, x + 4, y + 1, 0xFF000000 | LAMP);
-		graphics.text(font, words, x + keyWide + 6, y + 1, 0xFF000000 | TEXT);
-		float held = VoyageInput.held(target, partial);
-
-		if (held > 0.0F) {
-			graphics.fill(x - 4, y + 12, x + wide + 4, y + 14, 0x8C0A1018);
-			graphics.fill(x - 4, y + 12, x - 4 + Math.round((wide + 8) * held), y + 14, 0xFF000000 | LAMP);
-		}
+		Component words = target.actor() != null ? name(target.actor()) : VoyageClient.text("use." + target.thing().text());
+		HudArt.prompt(ink, client.options.keyUse.getTranslatedKeyMessage().getString(), words.getString(), target.thing() != null && target.thing().hold() > 0, VoyageInput.held(target, partial));
 	}
 
 	static Component name(ActorView actor) {
 		return actor.def.name().isEmpty() ? VoyageClient.text("use.talk") : VoyageClient.text(actor.def.name());
 	}
 
-	private static void hints(GuiGraphicsExtractor graphics, Font font, int width, int height, float partial) {
-		if (hint == null) {
-			return;
-		}
-
-		int alpha = Math.round(in(hint, partial, 8.0F) * 255.0F);
-
-		if (alpha < 5) {
-			return;
-		}
-
-		List<FormattedCharSequence> rows = font.split(com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)), Math.min(300, width - 40));
-		int y = height - 62 - rows.size() * 10;
-
-		for (FormattedCharSequence row : rows) {
-			graphics.centeredText(font, row, width / 2, y, alpha << 24 | TEXT);
-			y += 10;
+	private static void hints(GameInk ink, float partial) {
+		if (hint != null) {
+			HudArt.low(ink, com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)).getString(), in(hint, partial, 8.0F), SheetHud.thoughtHigh(ink));
 		}
 	}
 
-	private static void passing(GuiGraphicsExtractor graphics, Minecraft client, Font font, int width, int height, float partial) {
+	private static void passing(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
 		if (title != null) {
-			float in = in(title, partial, 16.0F);
-
-			if (title.kind.equals("quest")) {
-				title(graphics, font, width, height, title.key, title.key + ".about", in);
-			} else {
-				title(graphics, font, width, height, title.key, title.under, in);
-			}
+			String under = title.kind.equals("quest") ? title.key + ".about" : title.under;
+			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", in(title, partial, 16.0F), time);
 		}
 
-		int y = 8;
+		float y = 9.0F;
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
@@ -428,53 +366,49 @@ public final class VoyageHud implements HudElement {
 				continue;
 			}
 
-			int alpha = Math.round(in(line, partial, 6.0F) * 255.0F);
-
-			if (alpha < 5) {
-				continue;
-			}
+			float in = in(line, partial, 6.0F);
 
 			if (line.kind.equals("radio")) {
-				List<FormattedCharSequence> rows = font.split(VoyageClient.text(line.key), Math.min(220, width / 2 - 30));
-				graphics.fill(8, y, 9, y + 13 + rows.size() * 10, alpha << 24 | 0x8CC0FF);
-				graphics.fillGradient(9, y, 9 + Math.min(230, width / 2 - 20), y + 13 + rows.size() * 10, alpha / 2 << 24 | 0x0A1220, alpha / 3 << 24 | 0x0A1220);
-				graphics.text(font, name(line.under), 14, y + 2, alpha << 24 | colour(line.under, true));
-				int ry = y + 12;
-
-				for (FormattedCharSequence row : rows) {
-					graphics.text(font, row, 14, ry, alpha << 24 | 0xD6E6FA);
-					ry += 10;
-				}
-
-				y = ry + 6;
+				y = HudArt.radio(ink, name(line.under).getString(), VoyageClient.text(line.key).getString(), colour(line.under, true), y, in, time);
 			} else {
-				bark(graphics, client, font, width, height, line, tag, alpha);
+				bark(ink, client, width, height, line, tag, in);
 			}
 		}
 
-		if (!toasts.isEmpty()) {
-			toast(graphics, font, height, toasts.getFirst(), in(toasts.getFirst(), partial, 8.0F));
+		if (title == null && !toasts.isEmpty()) {
+			Passing toast = toasts.getFirst();
+			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
 		}
 
-		int gy = height - 70;
+		float gy = height - 70.0F;
 
 		for (Object[] gain : gains) {
 			String what = (String) gain[0];
 			int amount = (int) gain[1];
 			float t = (int) gain[2] + partial;
-			int alpha = Math.round(Mth.clamp(Math.min(t / 5.0F, (70.0F - t) / 12.0F), 0.0F, 1.0F) * 255.0F);
-
-			if (alpha >= 5) {
-				Component words = what.equals("credits") || what.equals("resonance")
-						? Component.literal((amount >= 0 ? "+" : "") + amount + " ").append(VoyageClient.text("gain." + what)) : VoyageClient.text("item." + what);
-				graphics.text(font, words, width - 12 - font.width(words), gy, alpha << 24 | (what.equals("resonance") ? 0x9CD8E8 : LAMP));
-				gy -= 11;
-			}
+			float in = Mth.clamp(Math.min(t / 5.0F, (70.0F - t) / 12.0F), 0.0F, 1.0F);
+			boolean number = what.equals("credits") || what.equals("resonance");
+			String words = number ? (amount >= 0 ? "+" : "") + amount + " " + VoyageClient.text("gain." + what).getString() : VoyageClient.text("item." + what).getString();
+			HudArt.gain(ink, number ? what : "finds", words, what.equals("resonance") ? Sheet.TEAL : Sheet.LAMP, gy, in, time);
+			gy -= 15.0F;
 		}
 	}
 
+	/** The little picture beside what was found, met or done. */
+	private static String icon(Passing toast) {
+		return switch (toast.kind) {
+			case "place" -> "chart";
+			case "person" -> "person";
+			case "side" -> "side";
+			case "side.done", "main.done" -> "done";
+			case "note" -> "journal";
+			case "shell" -> "shell";
+			default -> "finds";
+		};
+	}
+
 	/** What someone near says, over their head. */
-	private static void bark(GuiGraphicsExtractor graphics, Minecraft client, Font font, int width, int height, Passing line, CompoundTag tag, int alpha) {
+	private static void bark(GameInk ink, Minecraft client, int width, int height, Passing line, CompoundTag tag, float in) {
 		ActorView actor = ActorScene.actor(tag.getIntOr("actor", 0));
 
 		if (actor == null || actor.distance > 22.0) {
@@ -488,77 +422,15 @@ public final class VoyageHud implements HudElement {
 			return;
 		}
 
-		List<FormattedCharSequence> rows = font.split(VoyageClient.text(line.key), 160);
-		int wide = 0;
-
-		for (FormattedCharSequence row : rows) {
-			wide = Math.max(wide, font.width(row));
-		}
-
-		int far = Math.round(Mth.clamp((float) (22.0 - actor.distance) / 8.0F, 0.0F, 1.0F) * alpha);
-
-		if (far < 5) {
-			return;
-		}
-
-		int x = Mth.clamp(Math.round(on[0]), wide / 2 + 6, width - wide / 2 - 6);
-		int y = Math.max(6, Math.round(on[1]) - rows.size() * 10);
-		graphics.fill(x - wide / 2 - 4, y - 3, x + wide / 2 + 4, y + rows.size() * 10, far * 5 / 9 << 24 | 0x080C14);
-
-		for (FormattedCharSequence row : rows) {
-			graphics.centeredText(font, row, x, y, far << 24 | 0xEEF0F4);
-			y += 10;
-		}
+		HudArt.bark(ink, on[0], on[1], ink.split(VoyageClient.text(line.key).getString(), 160.0F, Ink.TEXT), Mth.clamp((float) (22.0 - actor.distance) / 8.0F, 0.0F, 1.0F) * in);
 	}
 
-	private static void toast(GuiGraphicsExtractor graphics, Font font, int height, Passing toast, float in) {
-		int alpha = Math.round(in * 255.0F);
-
-		if (alpha < 5) {
-			return;
-		}
-
-		Component kind = VoyageClient.text("toast." + toast.kind);
-		Component words = VoyageClient.text(toast.key);
-		int wide = Math.max(font.width(kind), Math.min(190, font.width(words))) + 16;
-		List<FormattedCharSequence> rows = font.split(words, 190);
-		int x = Math.round((in - 1.0F) * 16.0F) + 8;
-		int y = height / 3;
-		graphics.fill(x, y, x + wide, y + 17 + rows.size() * 10, alpha * 5 / 8 << 24 | 0x0A1018);
-		graphics.fill(x, y, x + 2, y + 17 + rows.size() * 10, alpha << 24 | LAMP);
-		graphics.text(font, kind, x + 8, y + 4, alpha << 24 | LAMP);
-
-		for (int i = 0; i < rows.size(); i++) {
-			graphics.text(font, rows.get(i), x + 8, y + 15 + i * 10, alpha << 24 | TEXT);
-		}
-	}
-
-	/** Large words in the upper third, with smaller ones under them. */
+	/** Large words in the upper third, with smaller ones under them (films show them too). */
 	static void title(GuiGraphicsExtractor graphics, Font font, int width, int height, String key, String under, float in) {
-		int alpha = Math.round(in * 255.0F);
-
-		if (alpha < 5) {
-			return;
-		}
-
-		Component words = VoyageClient.text(key);
-		float scale = Math.min(2.6F, (width - 40.0F) / Math.max(1, font.width(words)));
-		int y = height / 4;
-		var pose = graphics.pose();
-		pose.pushMatrix();
-		pose.translate(width / 2.0F, y);
-		pose.scale(scale, scale);
-		graphics.centeredText(font, words, 0, 0, alpha << 24 | 0xF4EFE4);
-		pose.popMatrix();
-		int half = Math.round(font.width(words) * scale / 2.0F * (0.4F + 0.6F * in));
-		int ly = y + Math.round(scale * 9.0F) + 3;
-		graphics.fill(width / 2 - half, ly, width / 2 + half, ly + 1, alpha * 2 / 3 << 24 | LAMP);
-
-		if (!under.isEmpty() && Script.has(under)) {
-			for (FormattedCharSequence row : font.split(VoyageClient.text(under), Math.min(320, width - 40))) {
-				graphics.centeredText(font, row, width / 2, ly + 6, alpha << 24 | 0xB6C0CC);
-				ly += 10;
-			}
+		if (in > 0.02F) {
+			GameInk ink = new GameInk(graphics);
+			HudArt.title(ink, VoyageClient.text(key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", in, VoyageClient.age() / 20.0F);
+			ink.layer();
 		}
 	}
 

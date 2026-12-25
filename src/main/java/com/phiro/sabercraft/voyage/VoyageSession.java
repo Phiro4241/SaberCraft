@@ -491,8 +491,26 @@ public final class VoyageSession {
 		}
 	}
 
+	/** Set when a finished main quest that was played once more is over (see {@link Voyage#over}). */
+	boolean replayed;
+
 	/** The next main mission begins, if none goes on. */
 	void nextMain() {
+		if (!this.progress.replay.isEmpty()) {
+			// (A finished one, once more: only this one.)
+			if (!this.progress.quests.containsKey(this.progress.replay)) {
+				this.start(this.progress.replay);
+			} else if (VoyageProgress.DONE.equals(this.progress.quests.get(this.progress.replay))) {
+				if (this.filming() || this.talking() || this.failing()) {
+					this.after(20, this::nextMain);
+				} else {
+					this.replayed = true;
+				}
+			}
+
+			return;
+		}
+
 		if (this.progress.finished || this.stages().stream().anyMatch(stage -> stage.quest.main())) {
 			return;
 		}
@@ -711,6 +729,16 @@ public final class VoyageSession {
 	/** Whether the residents live their day (no quest has the town to itself). */
 	public boolean life() {
 		return this.ruling(stage -> !stage.life) == null;
+	}
+
+	/** Whether the clock stands still (a stage says so). */
+	public boolean still() {
+		return this.ruling(stage -> stage.still) != null;
+	}
+
+	/** Something changed that is saved but not shown. */
+	void keep() {
+		this.unsaved = true;
 	}
 
 	/** Whether one may travel by the map now; else why not (a text key). */

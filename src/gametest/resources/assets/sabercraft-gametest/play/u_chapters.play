@@ -1,0 +1,52 @@
+# The choice of the chapter: from the beginning with three questions, a mission once more in a file of its own (what is found stays), out and in again.
+enter - has.lamp,falcon.landed,skill.echo,credits=300,resonance=20
+ui lang de
+ui chapters
+ui press chapters
+ui press anew.2
+ui press ask.yes
+ui press ask.yes
+wait 3
+ui press say.a
+ui press say.b
+ui press say.a
+ui press level.hard
+wait 40
+skip
+wait 40
+expect ch1.trust.hale, !ch1.opt.prisoner, ch1.opt.eavesdrop
+ui replay -
+ui finish m1
+wait 60
+skip
+expect done:m1
+run give 55
+ui chapters
+ui press chapters
+ui press missions.2
+ui press mission.m1
+wait 5
+ui press play
+wait 40
+skip
+wait 40
+ui replay m1
+run give 500
+run set got.lamp.2
+ui chapters
+wait 5
+ui close
+ui finish m1
+wait 80
+skip
+ui replay -
+expect got.lamp.2, done:m1, credits<200
+ui chapters
+ui press leave
+ui press ask.yes
+wait 40
+ui chapters
+wait 10
+ui press go.2
+wait 60
+expect done:m1

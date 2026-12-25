@@ -218,6 +218,9 @@ public class StoryMenuScreen extends SaberMenuScreen {
 		}
 
 		this.closeButton();
+		// Phase 34: both chapters side by side.
+		this.addRenderableWidget(Button.builder(Component.translatable("sabercraft.v.chap.title"), b -> this.minecraft.gui.setScreen(com.phiro.sabercraft.client.voyage.ui.Chapters.screen(this)))
+				.bounds(this.column(0), this.top + PANEL_HEIGHT - 28, 96, 20).build()).setTooltip(Tooltip.create(Component.translatable("sabercraft.v.chap.entry.about")));
 	}
 
 	/** Phase 27: the difficulties, as the server's StoryDifficulty (0 easy, 1 normal, 2 hard). */

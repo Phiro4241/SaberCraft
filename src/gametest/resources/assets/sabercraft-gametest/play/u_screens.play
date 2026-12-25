@@ -1,0 +1,49 @@
+# The chapter's screens: a trader, learning, clothes, and every small game played to its end.
+enter - has.lamp,falcon.landed,skill.echo,credits=300,resonance=20,own.outfit.scout,own.outfit.twilight,got.crystal.2,got.part.1
+ui lang de
+at 284 ~ 262 0 10
+wait 20
+ui shop bexa
+ui is shop
+wait 20
+ui press buy
+wait 50
+expect credits<300
+key esc 2
+wait 5
+ui is none
+ui book abilities
+ui press up.wide
+ui press learn
+wait 50
+expect up.wide, resonance<20
+ui book looks
+ui press outfit.twilight
+wait 20
+key esc 2
+wait 5
+ui is none
+ui game router test.r 2
+wait 10
+ui solve 40
+expect game.test.r
+ui game gears test.g 2
+wait 5
+ui solve 40
+expect game.test.g
+ui game tuner test.t 2
+wait 5
+ui solve 40
+expect game.test.t
+ui game lens test.l 2
+wait 5
+ui solve 40
+expect game.test.l
+ui game slice test.s 2
+wait 10
+ui solve 40
+expect game.test.s
+ui game hook test.h 2
+wait 10
+ui solve 40
+expect game.test.h

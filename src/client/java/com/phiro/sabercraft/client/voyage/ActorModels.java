@@ -77,6 +77,7 @@ public final class ActorModels {
 		com.phiro.sabercraft.client.voyage.figure.Figures.init();
 		com.phiro.sabercraft.client.voyage.craft.CraftActors.init();
 		com.phiro.sabercraft.client.voyage.creature.Beasts.init();
+		com.phiro.sabercraft.client.voyage.ui.FindModels.init();
 	}
 
 	/** Someone whose model is missing: a grey figure, so that it is noticed. */

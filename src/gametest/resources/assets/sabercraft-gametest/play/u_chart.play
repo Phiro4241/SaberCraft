@@ -1,0 +1,21 @@
+# The chart: places found, the way to one of them and back to the ship; walking stops while it is open and goes on after.
+enter - has.lamp,falcon.landed,skill.echo,credits=300
+mark? travel.keelhaven 262 ~ 246 90
+mark? travel.lighthouse 540 ~ 300 0
+at 284 ~ 262 0 10
+wait 20
+ui found keelhaven lighthouse
+wait 20
+key m 2
+wait 5
+ui is book
+ui press place.lighthouse
+wait 10
+ui press travel
+ui is none
+wait 60
+key m 2
+wait 10
+ui press ship.go
+wait 70
+ui is none

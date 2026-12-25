@@ -1502,7 +1502,7 @@ public final class Building {
 	}
 
 	/** Where a lamp prop shines: its height, how far before its foot, how bright. */
-	private static double[] shine(String id) {
+	public static double[] shine(String id) {
 		return switch (id) {
 			case "lamp_street" -> new double[] {3.4, 0.0, 14};
 			case "lamp_double" -> new double[] {3.0, 0.0, 15};

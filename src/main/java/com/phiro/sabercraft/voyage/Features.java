@@ -19,7 +19,9 @@ public final class Features {
 			new Shops(),
 			new Games(),
 			new Travel(),
-			new Lamps());
+			new Lamps(),
+			new Call(),
+			new Wardrobe());
 
 	private Features() {
 	}

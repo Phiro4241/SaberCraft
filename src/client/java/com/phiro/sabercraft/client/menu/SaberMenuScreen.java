@@ -132,6 +132,11 @@ public abstract class SaberMenuScreen extends Screen {
 
 	/** The area to start with: the saber when one is held, the character otherwise. */
 	public static Screen create(Minecraft client, Tab tab) {
+		// Phase 34: in the second chapter its own menu.
+		if (com.phiro.sabercraft.client.voyage.VoyageClient.active() && (lockedInStory(tab) || tab == Tab.STORY)) {
+			return com.phiro.sabercraft.client.voyage.ui.Chapters.screen(null);
+		}
+
 		// Phase 22: in a story the menu opens on the story.
 		if (lockedInStory(tab)) {
 			return new StoryMenuScreen();
