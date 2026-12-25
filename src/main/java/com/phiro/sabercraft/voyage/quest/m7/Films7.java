@@ -131,7 +131,7 @@ public final class Films7 {
 				.shot(84, Point.by("juna", 0.5, 1.55, 1.45), Point.by("juna", 0.0, 1.42, 0.0), Point.by("juna", 0.36, 1.52, 1.3), Point.by("juna", 0.0, 1.42, 0.0)).fov(0.66).free()
 				.at(0, s -> with(s, "juna", a -> a.at(Where.map(83.5, 77.0, 458.6, -110.0F)).act("")))
 				.say(10, "juna", "m7.cloth.4")
-				.shot(96, Point.at(pad.x - 6.6, pad.y + 2.0, pad.z + 2.6), Point.at(pad.x - 4.4, pad.y + 3.0, pad.z - 0.6), Point.at(pad.x - 6.0, pad.y + 2.0, pad.z + 2.0), Point.at(pad.x - 4.2, pad.y + 3.0, pad.z - 0.8)).fov(0.7).free()
+				.shot(96, Point.at(pad.x - 5.9, pad.y + 4.7, pad.z + 2.9), Point.at(pad.x - 4.4, pad.y + 2.9, pad.z - 0.4), Point.at(pad.x - 5.4, pad.y + 4.4, pad.z + 2.3), Point.at(pad.x - 4.3, pad.y + 2.9, pad.z - 0.6)).fov(0.66).free()
 				.say(8, "juna", "m7.cloth.5")
 				.fadeOut(8);
 	}

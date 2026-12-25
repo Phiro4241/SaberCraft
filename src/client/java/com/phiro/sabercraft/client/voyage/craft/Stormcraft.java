@@ -20,6 +20,8 @@ import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
  */
 public final class Stormcraft {
 	private static final int WHITE = InteriorAtlas.WHITE;
+	/** The wing with the crooked seam. */
+	private static final int SEAM = -1;
 	/** The petrel: her middle over the ground when she stands on her skids. */
 	public static final float PETREL_HIGH = 2.3F;
 	/** Where her two guns end (x to both sides). */
@@ -249,6 +251,10 @@ public final class Stormcraft {
 				Loft.piece(b, 1.4F, new int[] {ShipsTiles.PLATE_PAINT}, 11 + i * 3 + face, af, cf, cm, am, new Vector3f(n).add(0.0F, 0.0F, 0.25F));
 				b.colour(i == 1 && face > 0 ? p[1] : i == 0 ? 0xC8C2B4 : p[0]);
 				Loft.piece(b, 1.4F, new int[] {ShipsTiles.PLATE_PAINT, ShipsTiles.PLATE_PAINT, ShipsTiles.PLATE}, 23 + i * 3 + face, am, cm, cb, ab, new Vector3f(n).add(0.0F, 0.0F, -0.1F));
+
+				if (i == 1 && side == SEAM && p == PAINTS[0] && detail > 1) {
+					seam(b, new Vector3f[] {af, am, ab}, new Vector3f[] {cf, cm, cb}, n);
+				}
 			}
 
 			// The front edge, rubbed bright; the back edge.
@@ -297,6 +303,36 @@ public final class Stormcraft {
 		b.fit(ShipsTiles.FIGHTER_DARK).box(x - 0.16, GUN_Y - 0.14, -0.6, x + 0.16, GUN_Y + 0.16, 0.9);
 		b.fit(ShipsTiles.PLATE).pipe(0.10F, detail > 1 ? 7 : 4, x, GUN_Y, 0.8F, x, GUN_Y, 2.5F).pipe(0.065F, detail > 1 ? 6 : 3, x, GUN_Y, 2.4F, x, GUN_Y, GUN_Z);
 		b.fit(ShipsTiles.BRASS).can(new Vector3f(x, GUN_Y, 2.42F), new Vector3f(0.0F, 0.0F, 0.16F), 0.14F, 0.14F, 7, 1.0F, true, true);
+	}
+
+	/** One seam across her wing that somebody drew who had never done it before. (She was ready a day earlier for it.) */
+	private static void seam(MeshBuilder b, Vector3f[] in, Vector3f[] out, Vector3f n) {
+		float[] line = new float[3 * 19];
+
+		for (int i = 0; i < 19; i++) {
+			float v = i / 18.0F;
+			float u = 0.42F + 0.035F * (float) Math.sin(i * 1.9) + 0.03F * (float) Math.sin(i * 0.7 + 1.0) + 0.05F * v;
+			int half = v < 0.5F ? 0 : 1;
+			Vector3f at = new Vector3f(in[half]).lerp(in[half + 1], v * 2.0F - half).lerp(new Vector3f(out[half]).lerp(out[half + 1], v * 2.0F - half), u);
+			line[i * 3] = at.x;
+			line[i * 3 + 1] = at.y;
+			line[i * 3 + 2] = at.z;
+			// (Drops where it went too slowly.)
+			float drop = i % 4 == 1 ? 0.042F : i % 3 == 0 ? 0.034F : 0.0F;
+
+			if (drop > 0.0F) {
+				b.fit(ShipsTiles.PLATE_PAINT).colour(0xF4F0E8).box(at.x - drop, at.y - drop, at.z - drop, at.x + drop, at.y + drop, at.z + drop);
+			}
+		}
+
+		float[] burnt = line.clone();
+
+		for (int i = 0; i < 19; i++) {
+			burnt[i * 3] -= n.x * 0.06F;
+			burnt[i * 3 + 1] -= n.y * 0.06F;
+		}
+
+		b.fit(ShipsTiles.PLATE_PAINT).colour(0x5C4A40).pipe(0.075F, 6, burnt).colour(0xE8E2D6).pipe(0.03F, 5, line).white();
 	}
 
 	private static Vector3f point(int side, float[] s, int end, Vector3f n, float thin) {
