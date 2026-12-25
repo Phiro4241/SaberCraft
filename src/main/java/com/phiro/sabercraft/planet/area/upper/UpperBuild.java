@@ -11,6 +11,9 @@ public final class UpperBuild {
 	public static void build(Canvas c) {
 		Town.ground(c);
 		HouseOfNames.build(c);
+		TownHall.build(c);
+		School.build(c);
+		Homes.build(c);
 		Town.outside(c);
 		Building.join(c, 140, 88, 200, 236, 134, 336);
 	}

@@ -198,7 +198,7 @@ final class Town {
 		Building.street(this.c, Street.UPPER, 5, 21, new double[] {222, LOW, 238.5}, new double[] {236, LOW, 238.5});
 		Building.street(this.c, Street.UPPER, 4, 22, new double[] {206, LOW, 238.5}, new double[] {194, LOW, 238.0}, new double[] {184, LOW, 235.5}, new double[] {177, 100.5, 236});
 		// North to the highlands, south to the Old Quay.
-		Building.street(this.c, Street.UPPER, 4, 23, new double[] {209.5, LOW, 227}, new double[] {208.5, LOW, 214}, new double[] {208.5, LOW, 206}, new double[] {207.5, 101, 199});
+		Building.street(this.c, Street.UPPER, 4, 23, new double[] {208.0, LOW, 227}, new double[] {207.9, LOW, 214}, new double[] {208.4, LOW, 206}, new double[] {207.5, 101, 199});
 		Building.street(this.c, Street.UPPER, 4, 24, new double[] {214, LOW, 242}, new double[] {214.5, LOW, 262}, new double[] {214, 99, 268}, new double[] {213.5, 98, 274});
 		Building.street(this.c, Street.TRACK, 5, 25, new double[] {213.5, 274}, new double[] {212, 290}, new double[] {210.5, 306}, new double[] {210, 318});
 		Building.street(this.c, Street.TRACK, 4, 26, new double[] {210, 320}, new double[] {190, 320}, new double[] {170, 320}, new double[] {150, 321}, new double[] {138, 322});
