@@ -89,7 +89,7 @@ public final class Morning {
 		s.cast("mira", MIRA).pose(Actor.Pose.STAND).act("").hold("");
 		s.cast("kestrel", "falcon:hold.station").pose(Actor.Pose.STAND).act("").hold("").yaw = 130.0F;
 		s.cast("dax", Where.falcon(18.2, DECK, 30.6, 175.0F)).pose(Actor.Pose.STAND).act("").hold("");
-		s.cast("rorrak", Where.falcon(21.4, DECK, 33.6, 165.0F)).pose(Actor.Pose.STAND).act("").hold("");
+		s.cast("rorrak", Where.falcon(18.9, DECK, 33.7, -165.0F)).pose(Actor.Pose.STAND).act("").hold("");
 		s.cast("m31", Where.falcon(23.6, DECK, 25.6, 60.0F));
 		s.dismiss("elin");
 

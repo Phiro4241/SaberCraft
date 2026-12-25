@@ -21,7 +21,7 @@ public final class Films7 {
 	}
 
 	public static List<Film> all() {
-		return List.of(order(), cloth(), off(), rise(), tall(), voice(), quiet(), missed(), fog());
+		return List.of(order(), cloth(), off(), boats(), rise(), tall(), voice(), quiet(), missed(), fog());
 	}
 
 	/** What comes at twelve, as it was agreed. */
@@ -60,7 +60,7 @@ public final class Films7 {
 		return Film.of("m7.order").stand(s -> Morning.among()).end(s -> Morning.among()).music("none")
 				.at(0, Morning::asleep)
 				// She is asleep over her dials, and everything on them moves.
-				.shot(104, Point.by("kestrel", 0.95, 1.35, 1.05), Point.by("kestrel", 0.0, 1.02, 0.1), Point.by("kestrel", 0.75, 1.3, 1.15), Point.by("kestrel", 0.0, 1.02, 0.1)).fov(0.72).fadeIn(8)
+				.shot(104, Point.by("kestrel", 1.45, 1.5, 1.1), Point.by("kestrel", 0.0, 1.08, 0.4), Point.by("kestrel", 1.25, 1.4, 1.05), Point.by("kestrel", 0.0, 1.12, 0.35)).fov(0.72).free().fadeIn(8)
 				.show(2, s -> s.sound("voyage.comm_in", null, 1.0F, 0.7F))
 				.radio(12, "m7.fleet", "m7.order.1")
 				.at(40, s -> with(s, "kestrel", a -> {
@@ -68,24 +68,20 @@ public final class Films7 {
 					a.react(8, a.yaw, s.time());
 				}))
 				.at(66, s -> with(s, "kestrel", a -> a.act("type")))
-				.shot(132, Point.at(14.6, 9.25, 24.2), Point.at(20.2, 7.9, 30.6), Point.at(14.9, 9.1, 24.6), Point.at(20.2, 7.9, 30.6)).fov(0.86)
+				.shot(132, Point.at(18.5, 8.75, 27.9), Point.at(15.9, 7.95, 30.3), Point.at(18.2, 8.65, 28.2), Point.at(15.9, 8.05, 30.3)).fov(0.8).free()
 				.at(0, s -> with(s, "dax", a -> {
 					a.act("");
 					a.react(8, a.yaw, s.time());
 				}))
 				.radio(4, "m7.fleet", "m7.order.2")
-				.at(70, s -> with(s, "dax", a -> {
-					a.at(Where.falcon(17.2, 7.0, 31.2, 175.0F));
-					a.pose(Actor.Pose.STAND);
-				}))
-				.shot(124, Point.by("dax", -0.5, 1.6, 1.35), Point.by("dax", 0.0, 1.5, 0.0), Point.by("dax", -0.35, 1.58, 1.25), Point.by("dax", 0.0, 1.5, 0.0)).fov(0.7)
+				.shot(124, Point.by("dax", -0.5, 1.6, 1.35), Point.by("dax", 0.0, 1.5, 0.0), Point.by("dax", -0.35, 1.58, 1.25), Point.by("dax", 0.0, 1.5, 0.0)).fov(0.7).free()
 				.radio(0, "m7.fleet", "m7.order.3")
 				.at(0, s -> with(s, "dax", a -> {
 					a.at(Where.falcon(18.2, 7.0, 30.6, 175.0F));
 					a.pose(Actor.Pose.STAND).act("");
 				}))
 				// Everybody hears it, and everybody looks the same way.
-				.shot(92, Point.at(21.0, 8.9, 25.0), Point.at(20.6, 8.2, 33.0), Point.at(20.4, 8.8, 25.6), Point.at(20.4, 8.2, 33.0)).fov(0.9)
+				.shot(92, Point.at(21.0, 8.9, 25.0), Point.at(20.6, 8.2, 33.0), Point.at(20.4, 8.8, 25.6), Point.at(20.4, 8.2, 33.0)).fov(0.9).free()
 				.at(0, Morning::awake)
 				.radio(2, "m7.fleet", "m7.order.4")
 				.shot(122, Point.by("mira", 0.35, 1.62, 1.55), Point.by("mira", 0.0, 1.52, 0.0), Point.by("mira", 0.2, 1.58, 0.95), Point.by("mira", 0.0, 1.52, 0.0)).fov(0.66).free()
@@ -153,8 +149,14 @@ public final class Films7 {
 				.show(28, s -> s.sound("voyage.engine_pass", null, 0.9F, 1.25F))
 				.radio(36, "kesh", "m7.off.2")
 				.show(80, s -> s.sound("voyage.gull", null, 0.7F, 1.1F))
+				.fadeOut(10);
+	}
+
+	/** The same minute in town. (A film of its own: only the land round where the player stands is there to be seen.) */
+	private static Film boats() {
+		return Film.of("m7.boats").stand(s -> Where.map(342.4, 86.0, 268.4, -90.0F)).music("music.voyage_dawn")
 				// Past the town: three old boats let go of the quay.
-				.shot(136, Point.at(342.4, 88.2, 269.4), Point.at(358.0, 89.4, 264.0), Point.at(342.7, 88.3, 269.2), Point.at(362.0, 101.0, 254.0)).fov(1.0).without()
+				.shot(136, Point.at(342.4, 88.2, 269.4), Point.at(358.0, 89.4, 264.0), Point.at(342.7, 88.3, 269.2), Point.at(362.0, 101.0, 254.0)).fov(1.0).fadeIn(8).without()
 				.at(0, s -> {
 					quayside(s);
 

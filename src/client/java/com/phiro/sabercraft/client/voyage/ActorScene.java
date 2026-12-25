@@ -213,7 +213,7 @@ public final class ActorScene {
 			double dz = actor.z - eye.z;
 			actor.distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-			if (actor.distance > ActorModels.range(actor.model)) {
+			if (actor.distance > ActorModels.range(actor.model) * Math.max(1.0F, actor.def.scale())) {
 				continue;
 			}
 

@@ -145,7 +145,7 @@ public final class Mission7 {
 				.enter(Sortie::cave)
 				.tick(Sortie::tick);
 
-		quest.stage("off").empty().silent().held().hour(6.6, true).tide(0.35F).enter(s -> s.film("m7.off", x -> x.film("m7.rise", VoyageSession::next)));
+		quest.stage("off").empty().silent().held().hour(6.6, true).tide(0.35F).enter(s -> s.film("m7.off", x -> x.film("m7.boats", y -> y.film("m7.rise", VoyageSession::next))));
 
 		quest.stage("sortie")
 				.at("cove.pad")

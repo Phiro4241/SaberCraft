@@ -3,21 +3,21 @@ quick on
 enter m7.off c2.hale.saved
 lang en
 wait 5; hard; skip
-until at:m7.sortie 30
+until at:m7.sortie 90
 fly auto on
 wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900
 fly where
 enter m7.off c2.codes
 wait 5; easy; skip
-until at:m7.sortie 30
+until at:m7.sortie 90
 fly auto on
 wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900
 fly where
 enter m7.off
 wait 5; normal; skip
-until at:m7.sortie 30
+until at:m7.sortie 90
 fly auto on
 wait 1500; fly where; wait 1500; fly where; wait 1500; fly where
 until at:m7.tall 900

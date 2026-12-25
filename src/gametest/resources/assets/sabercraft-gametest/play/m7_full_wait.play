@@ -36,7 +36,7 @@ quick on; fly auto on
 until at:m7.off 120
 fly auto off; quick window
 wait 10; skip
-until at:m7.sortie 30
+until at:m7.sortie 90
 quick on; fly auto on
 until at:m7.tall 900
 fly auto off; quick window

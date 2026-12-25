@@ -107,7 +107,8 @@ public final class FalconVisuals implements InteriorVisuals {
 			// Phase 18: the Falcon's people. Phase 19: in a story's Falcon the story's people.
 			if (StoryModels.drawsCrew(plot)) {
 				StoryModels.draw(b, plot, partial);
-			} else {
+			} else if (!com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
+				// (Phase 34: in the second chapter her people are that chapter's own, see ActorScene.)
 				CrewModels.draw(b, com.phiro.sabercraft.interior.FalconInterior.CREW, plot.level().getGameTime() + partial);
 			}
 			b.inside(false);
