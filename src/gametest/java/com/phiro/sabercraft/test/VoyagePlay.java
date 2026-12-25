@@ -236,7 +236,7 @@ public final class VoyagePlay {
 				this.feet();
 				this.picture(TestScreenshotOptions.of(first).withSize(854, 480));
 			}
-			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
+			case "wait" -> this.pause((int) number(words, 1, 20));
 			case "until" -> {
 				int most = (int) (number(words, words.length - 1, Double.NaN) * 20.0);
 				String cond = command.substring(6, command.length() - words[words.length - 1].length()).strip();
@@ -262,14 +262,14 @@ public final class VoyagePlay {
 			}
 			case "talk" -> {
 				this.context.runOnClient(client -> VoyageClient.send("talk", first));
-				this.context.waitTicks(4);
+				this.pause(4);
 			}
 			case "use" -> {
 				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
 				String spot = !first.endsWith("*") ? first : this.<String>compute(s -> s.actors().stream().map(x -> x.key)
 						.filter(x -> x.startsWith(first.substring(0, first.length() - 1))).findFirst().orElse(first));
 				this.context.runOnClient(client -> VoyageClient.send("use", spot));
-				this.context.waitTicks(4);
+				this.pause(4);
 			}
 			case "answer" -> {
 				int answer = (int) number(words, 1, 1) - 1;
@@ -1264,10 +1264,16 @@ public final class VoyagePlay {
 	/** Fights until it is won, as somebody would: whoever falls begins again, and after the third time on the easy way. */
 	private void win(int seconds, String until) {
 		int falls = 0;
+		int quiet = this.clock();
 
-		// (Without falling twice more: a film may lie between.)
-		for (int idle = 0; idle < 3 && falls < 8; idle++) {
-			new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
+		// (Without falling twice more: a film may lie between. And for a while there may be nobody to fight.)
+		for (int idle = 0; idle < 3 && falls < 8 && this.clock() - quiet < seconds * 20; idle++) {
+			if (this.state()) {
+				new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
+				quiet = this.clock();
+			} else {
+				idle--;
+			}
 
 			if (this.test(until)) {
 				SaberCraft.LOGGER.info("PLAY won, fallen {} times", falls);
@@ -1280,9 +1286,15 @@ public final class VoyagePlay {
 				if (++falls == 3) {
 					this.command("easy");
 				}
+
+				for (int i = 0; i < 300 && this.<Boolean>compute(VoyageSession::failing); i++) {
+					this.context.waitTick();
+				}
+
+				quiet = this.clock();
 			}
 
-			this.context.waitTicks(60);
+			this.context.waitTicks(this.state() ? 60 : 20);
 		}
 
 		// (What the script asks next tells whether that was wrong.)
@@ -1367,6 +1379,16 @@ public final class VoyagePlay {
 				}
 			}
 		});
+	}
+
+	/** So long by both clocks: on a busy machine the server's is behind, and what one waits for happens there. */
+	private void pause(int ticks) {
+		int begun = this.clock();
+		this.context.waitTicks(ticks);
+
+		for (int i = 0; i < ticks * 2 + 20 && this.clock() - begun < ticks; i++) {
+			this.context.waitTick();
+		}
 	}
 
 	private int clock() {

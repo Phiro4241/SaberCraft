@@ -146,12 +146,18 @@ public final class SingStones {
 			return;
 		}
 
-		s.timer("m5.stones.busy", 150);
+		// (Whoever knows how it goes on may do so as soon as the voice has stopped.)
+		s.timer("m5.stones.busy", 78);
+		s.timer("m5.stones.again", 610);
 		s.overMusic("none");
 		s.sound("voyage.lullaby_hum", Where.of("ruin.door1").plus(4.0, -6.0, 0.0).at(), 1.0F, 0.8F);
 		s.after(26, () -> ring(s, SECOND[0], 34));
 		s.after(62, () -> ring(s, SECOND[1], 60));
 		s.after(110, () -> {
+			if (s.has("m5.stones.open")) {
+				return;
+			}
+
 			s.bark("me", s.count("help.m5.last") == 0 ? "m5.stones.voice" : "m5.stones.last");
 			s.add("help.m5.last", 1);
 			s.timer("m5.stones.busy", 1);
