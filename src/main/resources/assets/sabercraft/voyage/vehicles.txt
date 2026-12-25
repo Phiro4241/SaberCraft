@@ -1,6 +1,7 @@
 # Riding, races, chases, flying. (Phase 34)
 
 $use.ride.speeder = Aufsteigen | Get on
+$hint.speeder.call = {speeder}: deinen Speeder rufen | {speeder}: call your speeder
 $hint.speeder.inside = Hier drin hört dich kein Speeder. Geh nach draußen. | No speeder can hear you in here. Go outside.
 $hint.speeder.room = Hier ist zu wenig Platz für deinen Speeder. | There isn't enough room for your speeder here.
 $hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.

@@ -45,10 +45,13 @@ $map.nowhere = Irgendwo im Nebel der Karte | Somewhere in the fog of the chart
 $map.aboard = An Bord des Falken | Aboard the Falcon
 $ui.mark.ship = Der Falke | The Falcon
 $ui.mark.ship.about = Er steht, wo du ihn gelassen hast. Meistens. | She is where you left her. Mostly.
-$ui.mark.speeder = Dein Gleiter | Your speeder
-$ui.mark.speeder.about = Er kommt, wenn du ihn rufst. | It comes when you call it.
+$ui.mark.speeder = Dein Speeder | Your speeder
+$ui.mark.speeder.about = Er kommt, wenn du ihn rufst: {speeder} | It comes when you call it: {speeder}
 $ui.mark.hint = Eine Notiz auf der Karte | A note on the chart
 $ui.mark.hint.about = Jemand hat hier ein Kreuz gemacht. Mehr nicht. | Somebody has made a cross here. Nothing more.
+
+$hint.chart = {chart}: Karte und Journal | {chart}: chart and journal
+$hint.chart.travel = {chart}: Auf der Karte kannst du zu Orten reisen, die du kennst. | {chart}: on the chart you can travel to places you know.
 
 # The journal.
 $ui.journal.empty = Noch steht hier nichts. | Nothing is written here yet.
@@ -136,7 +139,7 @@ $ui.gear.shield = Schild | Shield
 $ui.looks.blade = Klinge | Blade
 $ui.looks.hilt = Griff | Hilt
 $ui.looks.outfit = Kleidung | Clothes
-$ui.looks.paint = Gleiter | Speeder
+$ui.looks.paint = Speeder | Speeder
 $ui.looks.own = Wie immer | As always
 $ui.looks.more.hilt = {0} weitere liegen irgendwo an der Küste. | {0} more lie somewhere along the coast.
 $ui.looks.more.outfit = {0} weitere hängen bei Bexa am Stand. | {0} more hang at Bexa's stall.

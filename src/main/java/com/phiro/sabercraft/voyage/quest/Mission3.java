@@ -41,6 +41,7 @@ public final class Mission3 {
 						s.set("m3.ready.told");
 						s.after(120, () -> s.radio("dax", "m3.ready.dax"));
 						s.after(270, () -> s.radio("dax", "m3.ready.dax.2"));
+						s.after(640, () -> s.hint("hint.chart.travel"));
 
 						if (Traces.aboard(s)) {
 							s.after(400, () -> s.radio("tamsin", "m3.ready.tamsin"));

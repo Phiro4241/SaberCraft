@@ -26,7 +26,9 @@ by ansa 2.6 0; talk ansa; through 1 1 1
 until at:m2.tower 60
 by oswin 2.6 0; heard 20; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.out 15
-ride along 12 345 294 362 280
+# (The speeder comes when it is called.)
+tp town.quay.plaza; wait 60; key x 3; wait 60; shot m2_called; use ride.speeder; wait 10
+ride along 12 326 290 345 294 362 280; ride off; wait 5
 tp travel.lighthouse
 until at:m2.foot 15
 wait 20; skip

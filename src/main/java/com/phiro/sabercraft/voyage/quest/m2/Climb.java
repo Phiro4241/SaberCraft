@@ -54,6 +54,11 @@ public final class Climb {
 					cart(s);
 					basket(s, LOW);
 					s.after(200, () -> s.radio("dax", "m2.out.dax"));
+					s.after(60, () -> {
+						if (!Vehicles.riding(s)) {
+							s.hint("hint.speeder.call");
+						}
+					});
 				})
 				.tick(Climb::over)
 				.talk("hanne", s -> s.has("m2.cart.done") ? null : "m2.cart")

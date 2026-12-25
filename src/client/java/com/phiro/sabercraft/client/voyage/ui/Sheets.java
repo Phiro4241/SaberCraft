@@ -19,12 +19,16 @@ public final class Sheets {
 	/** The hand lamp on and off. */
 	public static final KeyMapping LAMP = new KeyMapping("key.sabercraft.hand_lamp", InputConstants.Type.KEYSYM, InputConstants.KEY_C, SaberCraftClient.KEY_CATEGORY);
 
+	/** Calls one's own speeder. */
+	public static final KeyMapping SPEEDER = new KeyMapping("key.sabercraft.speeder", InputConstants.Type.KEYSYM, InputConstants.KEY_X, SaberCraftClient.KEY_CATEGORY);
+
 	private Sheets() {
 	}
 
 	public static void init() {
 		KeyMappingHelper.registerKeyMapping(CHART);
 		KeyMappingHelper.registerKeyMapping(LAMP);
+		KeyMappingHelper.registerKeyMapping(SPEEDER);
 		ClientTickEvents.END_CLIENT_TICK.register(Sheets::tick);
 		SheetHud.init();
 		LampLight.init();
@@ -64,6 +68,12 @@ public final class Sheets {
 			if (free) {
 				book("chart");
 				free = false;
+			}
+		}
+
+		while (SPEEDER.consumeClick()) {
+			if (free && VoyageClient.has("has.speeder")) {
+				VoyageClient.send("ride.call", "");
 			}
 		}
 

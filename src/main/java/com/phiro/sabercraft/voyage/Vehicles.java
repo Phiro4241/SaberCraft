@@ -153,11 +153,18 @@ public final class Vehicles implements Feature {
 		s.dirty();
 	}
 
-	/** Calls the speeder to the player. Returns whether it came (outside, with room, not in a fight). */
+	/** Calls the speeder to the player. Returns whether it came (outside, with room, not in a fight nor where a mission holds one). */
 	public static boolean call(VoyageSession s) {
 		Riding r = of(s);
 
 		if (!s.has("has.speeder") || r.on || !s.on(Where.PLANET) || s.filming() || s.talking() || s.failing()) {
+			return false;
+		}
+
+		String refused = s.travelRefused();
+
+		if (refused != null) {
+			s.hint(refused);
 			return false;
 		}
 
