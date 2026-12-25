@@ -146,7 +146,7 @@ public final class Quay {
 			Actor pip = s.actor("pip");
 
 			if (pip == null) {
-				pip = s.cast("pip", Where.map(343.4, 66.0, 291.0, -80.0F));
+				pip = s.cast("pip", Where.map(343.5, 66.0, 289.5, -80.0F));
 			}
 
 			if (!s.talking()) {

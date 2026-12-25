@@ -210,19 +210,19 @@ public final class Morning {
 		}
 
 		Vec3 wet = wet(s, new Vec3(346.5, 66.0, 294.0), 7);
-		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(346.5, 66.0, 292.6) : wet, -60.0F);
+		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(347.5, 66.0, 289.5) : wet, -60.0F);
 		s.cast("rorrak", stands).act("think");
-		s.cast("m31", new Where(Where.PLANET, new Vec3(345.2, 66.0, 291.9), -40.0F));
+		s.cast("m31", new Where(Where.PLANET, new Vec3(342.5, 66.0, 291.5), -60.0F));
 		hatched(s);
 
 		// The quay.
 		put(s, "dax", 343.4, 88.0, 263.4, 90.0F, "lookout");
 		put(s, "sefa", 338.4, 86.0, 262.6, 100.0F, "write").hold("book");
-		put(s, "kestrel", 332.9, 86.0, 261.7, 160.0F, "write").hold("datapad");
-		s.cast("m10.crate", "find:crate", Where.map(332.7, 86.0, 260.6, 12.0F)).attentive = false;
+		put(s, "kestrel", 333.2, 86.0, 263.3, 172.0F, "write").hold("datapad");
+		s.cast("m10.crate", "find:crate", Where.map(333.0, 86.0, 262.3, 12.0F)).attentive = false;
 
 		if (Dusk.here(s, "tamsin")) {
-			put(s, "tamsin", 347.8, 86.0, 260.4, -100.0F, "lookout").hold("rope");
+			put(s, "tamsin", 348.5, 86.0, 262.5, -100.0F, "lookout").hold("rope");
 		}
 
 		family(s);
@@ -231,28 +231,28 @@ public final class Morning {
 		put(s, "mira", 326.6, 86.0, 261.9, -110.0F, "think").hold("mug");
 
 		if (!s.has("c2.oswin.dead")) {
-			put(s, "oswin", 322.4, 86.0, 267.4, -60.0F, "listen");
+			put(s, "oswin", 323.6, 86.0, 267.4, -60.0F, "listen");
 			put(s, "denn", 313.4, 86.0, 266.2, -100.0F, "drink").hold("mug");
 		} else {
-			put(s, "denn", 322.4, 86.0, 267.4, 60.0F, "lookout").hold("rope");
+			put(s, "denn", 323.6, 86.0, 267.4, 60.0F, "lookout").hold("rope");
 		}
 
-		put(s, "tarn", 312.6, 86.0, 269.4, -140.0F, "crossed");
+		put(s, "tarn", 310.5, 86.0, 265.3, -96.0F, "crossed");
 		put(s, "marl", 319.0, 86.0, 265.2, 200.0F, "serve");
 		put(s, "merrit", 316.4, 86.0, 265.0, -30.0F, "drink").hold("mug");
 		put(s, "caro", 313.6, 86.0, 262.4, -80.0F, "sing").hold("lute");
 		put(s, "oda", 329.4, 86.0, 266.4, -100.0F, "count");
 		put(s, "pip", 326.8, 86.0, 270.2, 150.0F, "point");
-		put(s, "m10.kid.1", "child:3", 326.0, 86.0, 268.4, -30.0F).pose(Actor.Pose.GROUND);
-		put(s, "m10.kid.2", "child:8", 327.4, 86.0, 268.2, 20.0F).pose(Actor.Pose.GROUND);
-		put(s, "juna", 317.4, 86.0, 258.4, 200.0F, "weld").hold("wrench");
+		put(s, "m10.kid.1", "child:3", 326.4, 86.0, 268.7, -30.0F).pose(Actor.Pose.GROUND);
+		put(s, "m10.kid.2", "child:8", 326.5, 86.0, 267.5, -50.0F).pose(Actor.Pose.GROUND);
+		put(s, "juna", 321.6, 86.0, 258.5, 90.0F, "weld").hold("wrench");
 		put(s, "ansa", 323.6, 86.0, 263.0, 80.0F, "drink").hold("mug");
-		put(s, "bexa", 330.6, 86.0, 270.6, -130.0F, "lookout");
-		put(s, "nilo", 331.7, 86.0, 270.6, -130.0F, "lookout");
+		put(s, "bexa", 335.2, 86.0, 266.7, -8.0F, "lookout");
+		put(s, "nilo", 336.3, 86.0, 266.7, 14.0F, "lookout");
 		put(s, "seventeen", 311.6, 86.0, 274.8, -120.0F, "");
 
 		if (s.has("c2.thorne.open")) {
-			put(s, "nurse", 334.4, 86.0, 267.3, -20.0F, "think").pose(Actor.Pose.GROUND);
+			s.cast("nurse", "scientist:21", Where.map(338.6, 86.0, 266.9, -20.0F)).named("who.nurse").pose(Actor.Pose.GROUND).act("think");
 		}
 
 		if (s.has("c2.corin")) {

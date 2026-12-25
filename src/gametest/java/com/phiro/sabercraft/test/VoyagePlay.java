@@ -100,6 +100,7 @@ public final class VoyagePlay {
 	private final ClientGameTestContext context;
 	private final TestSingleplayerContext world;
 	private final List<String> problems = new ArrayList<>();
+	private final java.util.Set<String> noted = new java.util.HashSet<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
 	private boolean loose;
 	/** The difficulty this script asked for, for every beginning from there on. */
@@ -232,6 +233,7 @@ public final class VoyagePlay {
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);
+				this.feet();
 				this.picture(TestScreenshotOptions.of(first).withSize(854, 480));
 			}
 			case "wait" -> this.context.waitTicks((int) number(words, 1, 20));
@@ -1293,6 +1295,28 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("not within " + most + " ticks: " + cond);
+	}
+
+	/** Notes whoever near the player stands in a wall or over nothing (once each; no failure: some of it is meant). */
+	private void feet() {
+		this.server(s -> {
+			for (com.phiro.sabercraft.voyage.Actor actor : s.actors()) {
+				if (!actor.place.equals(s.place()) || actor.pose != com.phiro.sabercraft.voyage.Actor.Pose.STAND || actor.walking() || actor.health <= 0.0F || actor.look.contains("prop:")
+						|| actor.look.startsWith("find:") || actor.height < 0.9F || actor.height > 2.45F || actor.radius > 0.55F || actor.distance(s.pos()) > 40.0) {
+					continue;
+				}
+
+				Vec3 at = s.world(actor.pos());
+				boolean inside = s.level().getBlockCollisions(null, new net.minecraft.world.phys.AABB(at.x - 0.15, at.y + 0.6, at.z - 0.15, at.x + 0.15, at.y + 1.0, at.z + 0.15)).iterator().hasNext();
+				boolean over = !s.level().getBlockCollisions(null, new net.minecraft.world.phys.AABB(at.x - 0.3, at.y - 0.55, at.z - 0.3, at.x + 0.3, at.y + 0.05, at.z + 0.3)).iterator().hasNext();
+				String note = String.format(Locale.ROOT, "%s (%s) at %.1f %.1f %.1f %s, hour %.1f, %s", actor.key, actor.look, actor.x, actor.y, actor.z, inside ? "in a wall" : "over nothing", s.hour(),
+						s.progress().quests);
+
+				if ((inside || over) && this.noted.add(actor.key + Math.round(actor.x) + "," + Math.round(actor.z))) {
+					SaberCraft.LOGGER.info("PLAY feet: {}", note);
+				}
+			}
+		});
 	}
 
 	private int clock() {
