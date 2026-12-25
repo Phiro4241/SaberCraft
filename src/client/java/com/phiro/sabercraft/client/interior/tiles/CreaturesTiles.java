@@ -86,6 +86,10 @@ public final class CreaturesTiles {
 	public static final int WARD_FIELD = 520;
 	/** the warden: the glass of its eye: rings in the dark */
 	public static final int WARD_LENS = 521;
+	/** an old fishing net: knotted meshes with holes */
+	public static final int NET = 522;
+	/** the warden: slits of light in a row (alpha = brightness; tinted) */
+	public static final int WARD_GLOW = 523;
 
 	private CreaturesTiles() {
 	}

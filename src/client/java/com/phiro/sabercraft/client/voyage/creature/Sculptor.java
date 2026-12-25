@@ -329,6 +329,7 @@ final class Sculptor {
 		private float turned;
 		private float slant;
 		private boolean flipped;
+		private float over = 1.0F;
 		private int[][] mesh;
 
 		private Tube(int around, float repeat) {
@@ -345,6 +346,12 @@ final class Sculptor {
 		/** Its rings are laid against its bones' z (a tail from its root to its tip). */
 		Tube flip() {
 			this.flipped = true;
+			return this;
+		}
+
+		/** The tile lies so many times between its back and its belly (for the very large). */
+		Tube over(float times) {
+			this.over = times;
 			return this;
 		}
 
@@ -472,8 +479,18 @@ final class Sculptor {
 
 				for (int i = 0; i < n; i++) {
 					int i2 = (i + 1) % columns;
-					float va = this.side(this.angle(i));
-					float vb = this.side(this.angle(i + 1));
+					float va = this.side(this.angle(i)) * this.over;
+					float vb = this.side(this.angle(i + 1)) * this.over;
+
+					if (this.over > 1.0F) {
+						float low = Mth.floor(Math.min(va, vb) + 1.0E-3F);
+						boolean back = ((int) low & 1) != 0;
+						va = Mth.clamp(va - low, 0.0F, 1.0F);
+						vb = Mth.clamp(vb - low, 0.0F, 1.0F);
+						va = back ? 1.0F - va : va;
+						vb = back ? 1.0F - vb : vb;
+					}
+
 					float wave = s.waveFrom + (this.lengths.get(j) + this.lengths.get(j + 1)) * 0.5F * s.waveStep;
 
 					if (this.flipped) {

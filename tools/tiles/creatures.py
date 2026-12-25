@@ -500,11 +500,11 @@ def _():
 @tile("glow_heart", "a small spark in the shape of a heart (alpha = brightness; tinted)")
 def _():
     img = np.ones((N, N, 4))
-    x, y = (XX - 31.5) / 22.0, (31.5 - YY) / 22.0 + 0.12
+    x, y = (XX - 31.5) / 19.0, (31.5 - YY) / 19.0 + 0.1
     f = (x * x + y * y - 1) ** 3 - x * x * y ** 3
-    img[..., 3] = np.clip(0.5 - f * 2.4, 0, 1) * 0.95
+    img[..., 3] = np.clip(0.5 - f * 14.0, 0, 1)
     d = np.hypot(XX - 31.5, YY - 31.5) / 31.5
-    img[..., 3] = np.maximum(img[..., 3], np.clip(1 - d, 0, 1) ** 2 * 0.5)
+    img[..., 3] = np.maximum(img[..., 3], np.clip(1 - d, 0, 1) ** 2 * 0.28)
     return img
 
 
@@ -583,4 +583,29 @@ def _():
     img[..., :3] = v[..., None] * np.array([0.9, 1.0, 1.15])
     img[..., 3] = d < 31.5
     img[np.hypot(XX - 21, YY - 19) < 6, :3] = [0.66, 0.74, 0.82]
+    return img
+
+
+@tile("net", "an old fishing net: knotted meshes with holes")
+def _():
+    img = np.zeros((N, N, 4))
+    a, b = (XX + YY) % 16, (XX - YY) % 16
+    rope = (a < 2) | (b < 2)
+    knot = ((a < 3) | (a > 14)) & ((b < 3) | (b > 14))
+    v = 0.62 + 0.3 * soft(361, 12) - 0.18 * ((XX + YY // 2) % 3 == 0)
+    img[..., :3] = v[..., None] * np.array([0.86, 0.80, 0.62])
+    img[knot, :3] *= 0.74
+    img[..., 3] = rope | knot
+    return img
+
+
+@tile("ward_glow", "the warden: slits of light in a row (alpha = brightness; tinted)")
+def _():
+    img = np.ones((N, N, 4))
+    a = np.zeros((N, N))
+    for k in range(4):
+        d = np.abs(XX - 8 - 16 * k)
+        e = np.clip((np.abs(YY - 31.5) - 18) / 6.0, 0, 1)
+        a = np.maximum(a, np.clip(1 - (d - 1.5) / 5.0, 0, 1) ** 1.5 * (1 - e))
+    img[..., 3] = a
     return img
