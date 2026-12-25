@@ -87,7 +87,7 @@ final class Parlour {
 		c.prop("hammock", 549.8, y + 0.3, 392.9, 0, 0);
 		Building.lamp(c, "lantern_hung", 549.5, y + 3, 391.5, 0, 0);
 		c.mark("mist.tavern.galley", 549.6, y, 390.4, 180);
-		c.zone("in.mist.tavern", 523, y - 0.6, 387, 555, Ship.DECK - 1, 396, true);
+		c.zone("in.mist.tavern", 521, y - 0.6, 385.3, 555.6, Ship.DECK - 1, 397.7, true);
 	}
 
 	/** The elder's cabin (feet 79): the fog of sixty years on paper. */

@@ -2,11 +2,15 @@ package com.phiro.sabercraft.planet.area.mist;
 
 import java.util.List;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Building.Style;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.prop.MistwharfProps;
 
 /**
  * Phase 34: the stilt village of the fog fishers. An old ship stands in its middle, its walks lie a little over the sea of fog
@@ -108,7 +112,33 @@ public final class Village {
 		int y = 78;
 		c.prop("stall_fish", 530.0, y, 409.4, 180, 2);
 		c.mark("mist.stall", 530.0, y, 410.6, 180);
-		c.prop("campfire_off", 541.4, y, 405.4, 0, 1);
+		c.prop("mist_lantern_tree", 537.5, y, 406.5, 0, 0);
+		Building.light(c, 537.5, y + 3, 406.5, 15);
+		Building.light(c, 539.5, y + 3, 406.5, 14);
+		Building.light(c, 535.5, y + 3, 406.5, 14);
+		c.mark("mist.tree.1.seat", 537.5, y, 405.55, 180);
+		c.mark("mist.tree.2.seat", 536.55, y, 406.5, 90);
+		c.mark("mist.tree.3.seat", 537.5, y, 407.45, 0);
+		// The hearth on its plates, stools round it.
+		c.fill(541, y - 1, 404, 543, y - 1, 406, OsmaraBlocks.DECK_PLATE);
+		Building.lamp(c, "campfire", 542.5, y, 405.5, 0, 1);
+		c.prop("stool", 541.2, y, 406.6, 140, 1);
+		c.prop("stool", 543.9, y, 406.4, -130, 0);
+		c.prop("sack_open", 540.6, y, 404.2, 0, 1);
+		// The small ones' corner: a rug, a board to write on, what they build.
+		c.prop("rug_big", 530.0, y, 400.6, 0, 3);
+		c.prop("cushions", 531.4, y, 401.4, 30, 1);
+		c.prop("cushions", 529.0, y, 399.6, -60, 2);
+		c.prop("toy_blocks", 530.6, y, 400.2, 0, 1);
+		c.prop("toy_boat", 529.4, y, 401.6, 40, 2);
+		c.prop("slate_board", 531.8, y, 398.3, 0, 1);
+		c.prop("chalk_ground", 533.4, y, 403.4, 20, 1);
+		c.prop("scale_tripod", 527.2, y, 409.6, 0, 0);
+		c.prop("fish_table", 533.2, y, 410.2, 180, 1);
+		c.prop("kelp_rack", 546.8, y, 410.3, 0, 1);
+		c.prop("sacks", 527.2, y, 404.6, 90, 1);
+		c.prop("planter", 549.0, y, 406.6, 90, 2);
+		c.prop("planter", 549.0, y, 401.6 + 6.8, 90, 0);
 		c.prop("table_plank", 545.0, y, 399.4, 0, 2);
 		c.prop("bench_wood", 545.0, y, 400.3, 180, 2);
 		c.mark("mist.square.1.seat", 544.6, y, 400.3, 180);
@@ -120,7 +150,7 @@ public final class Village {
 		c.prop("cups", 545.2, y + 0.76, 399.4, 0, 1);
 		c.prop("fish_plate", 544.6, y + 0.76, 399.4, 0, 1);
 		c.prop("fish_rack", 546.4, y, 408.6, 90, 0);
-		c.prop("fish_rack", 543.6, y, 409.8, 0, 1);
+		c.prop("fish_rack", 543.0, y, 409.8, 0, 1);
 		c.prop("bench_wood", 528.2, y, 402.4, -90, 1);
 		c.mark("mist.square.4.seat", 528.2, y, 402.4, -90);
 		c.prop("barrel_open", 527.4, y, 399.4, 0, 0);
@@ -132,9 +162,22 @@ public final class Village {
 
 	private static void walks(Canvas c) {
 		// Sails over the deck and the square, washing between the houses, flags from the mast.
-		c.prop("mist_sail_6", 532.0, 83.4, 391.5, 0, 0);
-		c.prop("mist_sail_6", 543.0, 81.8, 401.0, 0, 1);
-		c.prop("mist_sail_4", 561.0, 81.0, 391.0, 0, 2);
+		MistKit.sail(c, 6, 530.8, 82.4, 391.5, 79, 0, 4);
+		MistKit.sail(c, 6, 543.2, 81.5, 400.8, 78, 0, 1);
+		MistKit.sail(c, 6, 529.9, 81.7, 400.9, 78, 0, 5);
+		MistKit.sail(c, 4, 559.6, 80.2, 391.2, 77, 0, 3);
+		MistKit.sail(c, 4, 511.0, 79.0, 394.0, 76, 0, 6);
+		MistKit.sail(c, 4, 527.2, 81.2, 382.4, 78, 0, 0);
+		// The old ship's yards with their furled sails, her shrouds, the gate of bells before the shrine's bridge.
+		c.prop("mist_yard", 537.1, 90.4, 391.5, 90, 0);
+		c.prop("mist_yard", 550.6, 90.8, 391.5, 90, 5);
+		c.prop("mist_shroud", 537.5, 80.0, 396.6, 0, 0);
+		c.prop("mist_shroud", 537.5, 80.0, 386.4, 180, 1);
+		c.prop("flag_pole", 537.5, 103, 391.5, 0, 3);
+		c.prop("wind_sock", 551.5, 96, 391.5, 0, 0);
+		c.prop("wind_bells", 536.5, 79, 360.4, 0, 1);
+		slide(c);
+		boards(c);
 		Building.span(c, "span_laundry", 515, 81.5, 394.5, 509, 80.5, 397.5, 3);
 		Building.span(c, "span_laundry", 554, 82.5, 373.5, 558, 82.5, 377.5, 7);
 		Building.span(c, "span_flags", 537.5, 97, 391.5, 551.5, 94, 391.5, 2);
@@ -143,7 +186,10 @@ public final class Village {
 		c.prop("fish_crate", 559.4, 77, 381.4, 0, 0);
 		c.prop("barrel_open", 561.4, 77, 384.0, 0, 1);
 		c.prop("workbench", 560.0, 77, 397.4, 90, 0);
-		c.prop("net_poles", 552.0, 78, 384.4, 0, 1);
+		c.prop("net_poles", 553.4, 78, 384.4, 0, 1);
+		c.prop("kelp_rack", 548.0, 78, 384.3, 0, 0);
+		c.prop("boat_row_upturned", 542.6, 78, 383.8, 84, 2);
+		c.prop("bucket", 540.6, 78, 383.2, 0, 1);
 		c.prop("bench_wood", 527.6, 78, 384.2, 180, 1);
 		c.mark("mist.north.seat", 527.6, 78, 384.2, 180);
 		c.prop("crab_pots", 539.4, 78, 381.0, 0, 1);
@@ -169,20 +215,63 @@ public final class Village {
 		}
 	}
 
-	/** Lanterns: every house has its own colour; strings of light hang from the mast. */
+	/** The children's slide from the quarterdeck to the deck; boxes under it like steps. */
+	private static void slide(Canvas c) {
+		c.prop("mist_slide", 543.3, Ship.DECK, 388.5, 90, 0);
+
+		for (int i = 0; i < 14; i++) {
+			double t = (i + 0.5) / 14.0;
+			double x = 546.0 - 5.4 * t;
+			double y = Ship.DECK + MistwharfProps.slide(t);
+			c.solid(new AABB(x - 5.4 / 28, y - 0.12, 388.06, x + 5.4 / 28, y, 388.94));
+		}
+	}
+
+	/** Small boards over the doors: a sign, a name in the script, a colour. */
+	private static void boards(Canvas c) {
+		c.prop("mist_board", 551.5, 79.3, 428.5, 90, 1 + 16);
+		c.prop("mist_board", 509.5, 78.3, 390.5, 0, 2 + 16 * 2);
+		c.prop("mist_board", 543.5, 80.3, 380.5, 0, 3 + 16 * 3);
+		c.prop("mist_board", 556.5, 80.3, 371.5, 0, 4 + 16 * 4);
+		c.prop("mist_board", 513.5, 78.3, 406.5, 180, 5 + 16 * 5);
+		c.prop("mist_board", 561.5, 79.3, 402.5, 180, 6 + 16 * 6);
+		c.prop("mist_board", 565.5, 79.3, 380.5, 90, 7 + 16 * 7);
+		c.prop("mist_board", 545.5, 81.3, 393.5, 90, 8);
+	}
+
+	/** Lanterns: every house has its own colour; strings of light run from the lantern tree and the mast to the houses. */
 	private static void lamps(Canvas c, List<int[]> poles) {
-		Building.lights(c, 537.5, 95, 391.5, 541.5, 84, 410.5, 2, 12);
-		Building.lights(c, 537.5, 95, 391.5, 528.5, 83, 409.5, 1, 12);
+		Building.lights(c, 537.5, 92, 391.5, 537.5, 83.6, 406.5, 2, 12);
+		Building.lights(c, 537.5, 83.6, 406.5, 521.5, 82.0, 409.5, 1, 12);
+		Building.lights(c, 537.5, 83.6, 406.5, 557.5, 83.0, 407.5, 2, 12);
+		Building.lights(c, 537.5, 83.6, 406.5, 534.5, 80.6, 423.5, 1, 12);
 		Building.lights(c, 537.5, 95, 391.5, 547.5, 86, 376.5, 2, 12);
 		Building.lights(c, 537.5, 95, 391.5, 526.5, 84, 380.5, 1, 12);
+		c.prop("mist_stake", 534.5, 80.6, 423.5, 0, 8 * 18);
 
 		for (int[] p : poles) {
 			float h = Noise.hash(p[0], p[1], p[2], 420);
 
-			if (h < 0.5F) {
-				MistKit.lamp(c, "post", p[0] + 0.5, p[1], p[2] + 0.5, h * 720.0F, (int) (h * 997) % 8);
+			int colour = colour(p[0], p[2], h);
+
+			// (Nobody lights a lamp where nobody lives.)
+			if (colour < 0) {
+				continue;
+			}
+
+			if (h < 0.42F && p[1] > 0) {
+				MistKit.lamp(c, "post", p[0] + 0.5, p[1], p[2] + 0.5, h * 720.0F, colour);
+			} else {
+				MistKit.deep(c, p[0] + 0.5 + p[3] * 0.98, p[5], p[2] + 0.5 + p[4] * 0.98, Direction.getNearest(p[3], 0, p[4], Direction.SOUTH), colour);
 			}
 		}
+
+		// Lanterns let down from the jetty, the shrine and the walks between the nets.
+		MistKit.deep(c, 536.5, 76, 448.6, Direction.SOUTH, MistKit.AMBER);
+		MistKit.deep(c, 536.5, 79, 351.0, Direction.NORTH, MistKit.WHITE);
+		MistKit.deep(c, 575.0, 76, 385.4, Direction.NORTH, MistKit.AMBER);
+		MistKit.deep(c, 583.0, 76, 385.4, Direction.NORTH, MistKit.ROSE);
+		MistKit.deep(c, 580.0, 76, 411.6, Direction.SOUTH, MistKit.WHITE);
 
 		MistKit.lamp(c, "pole", 548.6, 78, 398.6, 0, MistKit.AMBER);
 		MistKit.lamp(c, "pole", 526.6, 78, 398.6, 0, MistKit.AMBER);
@@ -196,6 +285,25 @@ public final class Village {
 		MistKit.lamp(c, "pole", 540.4, 79, 356.4, 90, MistKit.WHITE);
 		MistKit.lamp(c, "pole", 533.4, 78, 372.6, 0, MistKit.ROSE);
 		MistKit.lamp(c, "pole", 508.4, 76, 421.0, 0, MistKit.AMBER);
+	}
+
+	/** Whose lantern hangs here: mostly the next house's colour, now and then a guest's; -1 round the empty house. */
+	private static int colour(int x, int z, float h) {
+		int[][] homes = {{510, 385, MistKit.RED}, {546, 374, MistKit.BLUE}, {558, 364, MistKit.GREEN}, {515, 411, MistKit.TEAL}, {577, 427, MistKit.VIOLET}, {569, 380, MistKit.AMBER},
+				{562, 407, MistKit.WHITE}, {556, 428, MistKit.AMBER}, {517, 427, -1}, {502, 404, MistKit.ROSE}, {536, 356, MistKit.WHITE}, {536, 440, MistKit.AMBER}, {537, 404, MistKit.ROSE}};
+		int best = -1;
+		double least = 1.0E9;
+
+		for (int[] home : homes) {
+			double d = Math.hypot(x - home[0], z - home[1]);
+
+			if (d < least) {
+				least = d;
+				best = home[2];
+			}
+		}
+
+		return best >= 0 && h * 31 % 1 < 0.22F ? (int) (h * 997) % 8 : best;
 	}
 
 	private static void names(Canvas c) {

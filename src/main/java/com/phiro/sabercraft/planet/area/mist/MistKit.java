@@ -4,8 +4,12 @@ import java.util.Map;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 
 import com.phiro.sabercraft.planet.Building;
@@ -137,11 +141,24 @@ final class MistKit {
 		double high = switch (kind) {
 			case "pole" -> 2.2;
 			case "wall" -> 0.4;
+			case "post" -> 0.9;
 			default -> 0.2;
 		};
 		// (Cold colours below nine: the fog would shine white round them.)
 		Building.light(c, x, y + high, z, colour == TEAL || colour == BLUE || colour == VIOLET ? 12 : 13);
 		c.prop("mist_lamp_" + kind, x, y, z, yaw, colour + 8 * (int) (Noise.hash((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z), 77) * 16));
+	}
+
+	/** A lantern let down from a deck's edge ({@code y}: the deck's feet) to where the fog stands at night; {@code x, z}: the cell outside the rail. */
+	static void deep(Canvas c, double x, double y, double z, Direction out, int colour) {
+		double drop = Math.max(0.75, y - 75.2);
+
+		if (!c.open((int) Math.floor(x), (int) Math.floor(y - drop - 0.6), (int) Math.floor(z))) {
+			return;
+		}
+
+		Building.light(c, x, y - drop - 0.6, z, 13);
+		c.prop("mist_lamp_deep", x, y, z, Building.yaw(out), colour + 8 * (int) Math.round(drop * 4.0));
 	}
 
 	/**
@@ -178,6 +195,45 @@ final class MistKit {
 		bridge(c, ax, ay, az, bx, by, bz, 1.0, sag(Math.hypot(bx - ax, bz - az)), style);
 	}
 
+	/** An old sail as a roof, n x n (6 or 4), y: the height of its corners; it stands on five poles on the floor {@code deck}. */
+	static void sail(Canvas c, int n, double x, double y, double z, double deck, float yaw, int colour) {
+		c.prop("mist_sail_" + n, x, y, z, yaw, colour + 8 * (int) Math.round(Math.max(0.0, y - deck) * 4.0));
+	}
+
+	/** Mends a finished roof with what was at hand: patches of other coverings, two rows high, a few cells long; every block keeps its shape. */
+	static void motley(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, Family from, float share, int seed, Family... others) {
+		for (int x = x0; x <= x1; x++) {
+			for (int y = y0; y <= y1; y++) {
+				for (int z = z0; z <= z1; z++) {
+					BlockState state = c.get(x, y, z);
+
+					if (OsmaraBlocks.familyOf(state.getBlock()) != from) {
+						continue;
+					}
+
+					int row = Math.floorDiv(y, 2);
+					int a = Math.floorDiv(x + (int) (Noise.hash(row, 1, z / 4, seed) * 4), 4);
+					int b = Math.floorDiv(z + (int) (Noise.hash(row, 2, x / 4, seed) * 4), 4);
+					float h = Noise.hash(a, row, b, seed + 3);
+
+					if (h >= share) {
+						continue;
+					}
+
+					Family other = others[(int) (h / share * others.length)];
+
+					if (state.getBlock() instanceof StairBlock && other.stairs != null) {
+						c.set(x, y, z, other.stairs(state.getValue(StairBlock.FACING), state.getValue(StairBlock.HALF) == Half.TOP).setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE)));
+					} else if (state.getBlock() instanceof SlabBlock && other.slab != null) {
+						c.set(x, y, z, state.getValue(SlabBlock.TYPE) == SlabType.TOP ? other.topSlab() : state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM ? other.slab() : other.full());
+					} else if (state.getBlock() == from.block) {
+						c.set(x, y, z, other.full());
+					}
+				}
+			}
+		}
+	}
+
 	/** In an overlay: takes away the props, their collision and their light in a box. */
 	static void gone(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1) {
 		for (int x = x0; x <= x1; x++) {
@@ -202,7 +258,7 @@ final class MistKit {
 			int run = alongX ? x : z;
 			int board = Math.floorDiv(run + (int) (Noise.hash(row, y, 3, seed) * 7), 5);
 			float h = Noise.hash(row, board, y, seed + 1);
-			return h < tarred ? OsmaraBlocks.BOATWOOD.full() : h > 0.955F ? Building.axis(BEAM, alongX ? Direction.Axis.X : Direction.Axis.Z) : OsmaraBlocks.DRIFTWOOD.full();
+			return h < tarred * 0.45F ? OsmaraBlocks.BOATWOOD.full() : h > 0.955F ? Building.axis(BEAM, alongX ? Direction.Axis.X : Direction.Axis.Z) : OsmaraBlocks.DRIFTWOOD.full();
 		};
 	}
 

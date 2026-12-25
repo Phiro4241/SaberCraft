@@ -164,12 +164,15 @@ final class Decks {
 
 			int row = Math.floorDiv(z + (int) (Noise.hash(x, 0, 3, this.seed) * 9), 4);
 			OsmaraBlocks.Family wood = Noise.hash(x, row, h, this.seed + 1) < tarred ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD;
-			c.set(x, y, z, half ? wood.slab() : this.edge(x, z) ? wood.topSlab() : wood.full());
+			boolean spar = !half && !this.edge(x, z) && Noise.hash(x, row, h, this.seed + 2) < 0.045F;
+			c.set(x, y, z, spar ? Building.axis(MistKit.BEAM, Direction.Axis.Z) : half ? wood.slab() : this.edge(x, z) ? wood.topSlab() : wood.full());
 		}
 	}
 
 	/** Joists under the boards and poles down to the ground, wet and dark where the fog stands at night. */
 	void legs(Canvas c, int everyX, int everyZ) {
+		Map<Long, Integer> posts = new java.util.TreeMap<>();
+
 		for (Map.Entry<Long, Integer> e : this.cells.entrySet()) {
 			int x = x(e.getKey());
 			int z = z(e.getKey());
@@ -184,8 +187,20 @@ final class Decks {
 
 			if (post) {
 				pole(c, x, y, z, this.seed);
+				posts.put(key(x, z), y);
 			} else if (this.has(x, z - 1) && this.has(x, z + 1)) {
 				c.set(x, y, z, Building.axis(MistKit.BEAM, Direction.Axis.Z));
+			}
+		}
+
+		// Crossed poles between some neighbours, tied in the middle.
+		for (Map.Entry<Long, Integer> e : posts.entrySet()) {
+			int x = x(e.getKey());
+			int z = z(e.getKey());
+			int y = e.getValue();
+
+			if (posts.containsKey(key(x, z + everyZ)) && Noise.hash(x, y, z, this.seed + 31) < 0.42F && c.open(x, y - 3, z + 2)) {
+				c.prop("mist_brace", x + 0.5, y - 1.0, z + 0.5 + everyZ / 2.0, 90, (everyZ - 4) + 4 * (int) (Noise.hash(x, y, z, 32) * 64));
 			}
 		}
 	}
@@ -220,24 +235,27 @@ final class Decks {
 
 	/** The wood of a pole at a height. */
 	static BlockState timber(int x, int y, int z, int seed) {
-		float h = Noise.hash(x, y, z, seed + 9);
+		// (One pole, one wood: leaning ones change their cell now and then, so the choice is made for a few cells together.)
+		float own = Noise.hash(Math.floorDiv(x + 1, 3), 5, Math.floorDiv(z + 1, 3), seed + 9);
+		int tide = 73 + (int) (own * 2.99F);
 
-		if (y >= 76) {
-			return h < 0.8F ? MistKit.BEAM : MistKit.LOG;
+		if (y > tide) {
+			return own * 7 % 1 < 0.6F ? MistKit.BEAM : MistKit.LOG;
 		}
 
-		if (y >= 72) {
-			return h < 0.5F ? MistKit.LOG : MistKit.WET;
+		// A crust where the fog's surface stands night after night, and shells at the foot from older water.
+		if (y == tide && own * 13 % 1 < 0.45F || y < 54 + (int) (own * 31 % 1 * 5)) {
+			return OsmaraBlocks.BARNACLE_STONE.state();
 		}
 
-		return h < 0.12F ? OsmaraBlocks.BARNACLE_STONE.state() : h < 0.25F ? MistKit.LOG : MistKit.WET;
+		return MistKit.WET;
 	}
 
 	/** One edge cell: the free cell outside, its side, the height of the feet in half blocks. */
 	private record Edge(int x, int z, int h) {
 	}
 
-	/** Rails round everything; now and then a pole that comes up from the ground and stands higher. Returns the tops of those poles (the free cell). */
+	/** Rails round everything; now and then a pole that comes up from the ground and stands higher. Returns those poles: the free cell on top (y -1: only a piece of rail to hang something over), the way out, the height of the feet. */
 	List<int[]> rails(Canvas c, float lost) {
 		List<int[]> poles = new ArrayList<>();
 
@@ -298,7 +316,7 @@ final class Decks {
 				}
 
 				pole(c, e.x, Math.floorDiv(e.h, 2) - 2, e.z, this.seed);
-				poles.add(new int[] {e.x, top + 1, e.z});
+				poles.add(new int[] {e.x, top + 1, e.z, out.getStepX(), out.getStepZ(), Math.floorDiv(e.h, 2)});
 				i++;
 				continue;
 			}
@@ -309,6 +327,11 @@ final class Decks {
 			if (h > 1.0F - lost && length < 4) {
 				i += length;
 				continue;
+			}
+
+			// (No pole: a lantern may hang over the rail all the same.)
+			if (length == 4 && Noise.hash(e.x, 9, e.z, this.seed + 22) < 0.3F) {
+				poles.add(new int[] {e.x + (along ? 1 : 0), -1, e.z + (along ? 0 : 1), out.getStepX(), out.getStepZ(), Math.floorDiv(e.h, 2)});
 			}
 
 			double mid = (length - 1) / 2.0;

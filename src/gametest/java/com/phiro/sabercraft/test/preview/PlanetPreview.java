@@ -350,6 +350,7 @@ public final class PlanetPreview {
 		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog && air == null));
 		cells.draw(raster, eye);
 		int[] pixels = raster.finish();
+		AirPreview.map = map;
 		save(air == null ? pixels : AirPreview.paint(pixels, raster.depth(), width, height, eye, yaw, pitch, fov, hour, tide, air), width, height, out);
 	}
 

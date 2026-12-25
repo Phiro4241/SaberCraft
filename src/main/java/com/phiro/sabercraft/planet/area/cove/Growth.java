@@ -38,7 +38,7 @@ final class Growth {
 							continue;
 						}
 
-						float share = y < 77 ? 0.17F : y < 82 ? 0.05F : 0.03F;
+						float share = y < 77 ? 0.24F : y < 82 ? 0.10F : 0.07F;
 						float yaw = Building.yaw(side.getOpposite());
 
 						if (h < share) {

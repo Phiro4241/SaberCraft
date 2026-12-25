@@ -23,6 +23,10 @@ final class Cliff {
 	static final int DOCK = 66;
 	static final int UPPER = 84;
 
+	/** Where the hole in the roof is. */
+	static final double SKY_X = 82.5;
+	static final double SKY_Z = 449.5;
+
 	private Cliff() {
 	}
 
@@ -62,6 +66,19 @@ final class Cliff {
 			}
 
 			return best;
+		};
+	}
+
+	/** The way out for ships: a tunnel to the south, rounder than a door and wider than it is honest; it winds a little and opens outwards. */
+	static Shape mouth(double cx, double cy, double z0, double z1) {
+		return (x, y, z) -> {
+			double t = Math.clamp((z - z0) / (z1 - z0), 0.0, 1.0);
+			double rx = 8.7 + 2.4 * t + (y > cy ? 0.0 : 0.6);
+			double ry = 9.6 + 1.5 * t;
+			double dx = Math.abs(x - cx - Math.sin(z * 0.19) * 0.9 - (y - cy) * 0.07) / rx;
+			double dy = Math.abs(y - cy) / ry;
+			double d = (Math.pow(Math.pow(dx, 2.5) + Math.pow(dy, 2.5), 0.4) - 1.0) * rx;
+			return Math.max(d, Math.max(z0 - z, z - z1));
 		};
 	}
 
@@ -114,7 +131,9 @@ final class Cliff {
 		list.add(new Hollow(egg(76, 78.5, 440.5, 9.5, 5.6, 6.5), HALL));
 		list.add(new Hollow(egg(99.5, 78.5, 442.5, 8.5, 5.8, 6.5), HALL));
 		list.add(new Hollow(egg(66.5, 78.5, 454.0, 7.5, 5.4, 6.5), HALL));
-		list.add(new Hollow(box(77.5, 72, 460, 96.0, 90.5, 500, 5.5), Double.NaN));
+		list.add(new Hollow(mouth(86.8, 81.6, 460, 500), 60));
+		// A hole in the roof, straight up: daylight falls on whoever stands on the deck.
+		list.add(new Hollow(way(1.0, new double[] {SKY_X, 92, SKY_Z, 2.7}, new double[] {SKY_X, 126, SKY_Z, 2.2}), Double.NaN));
 		// The old dock below.
 		list.add(new Hollow(box(74.0, 60, 447.0, 99.0, 82, 469.0, 2.5), DOCK));
 		// The gorge that winds in from the basin, open to the sky.
@@ -138,7 +157,7 @@ final class Cliff {
 	/** Rock put before the cliff: the brow over the mouth, the shoulders beside it, the gorge's outer wall. */
 	private static List<Shape> masses() {
 		return List.of(egg(86, 98, 471, 21, 9.5, 11), egg(70, 82, 476, 10, 24, 12), egg(103, 84, 470, 9, 24, 13), egg(117, 72, 473, 6.5, 16, 12), egg(96, 68, 480, 7, 9, 7),
-				egg(80, 68, 474, 16, 7.4, 7));
+				egg(80, 66, 474, 16, 6.2, 7));
 	}
 
 	/** Rock that stays whatever is hollowed round it: between the western cave and the rooms behind the wall. */

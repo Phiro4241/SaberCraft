@@ -26,6 +26,7 @@ final class Works {
 				.floor(MistKit.planks(302, true, 0.3F));
 		int top = Building.storey(c, 511, y, 407, 520, 416, s, 4);
 		Building.gable(c, 511, top, 407, 520, 416, Direction.Axis.X, s.gable().over(1).holes(0.04));
+		MistKit.motley(c, 509, top, 405, 522, top + 9, 418, OsmaraBlocks.ROOF_SEA, 0.22F, 302, OsmaraBlocks.STEEL, OsmaraBlocks.ROOF_CLAY, OsmaraBlocks.STEEL);
 		c.clear(512, top - 1, 408, 519, top - 1, 415);
 
 		for (int x = 514; x <= 518; x += 4) {
@@ -56,8 +57,15 @@ final class Works {
 		c.prop("crate_open", 519.2, y, 410.4, -10, 1);
 		c.prop("barrel_open", 512.5, y, 412.6, 0, 4);
 		c.prop("hammock", 517.6, y + 0.4, 412.7, 0, 1);
+		c.prop("pot_shelf", 519.5, y + 1.4, 413.9, 90, 1);
+		c.prop("shelf_jars", 512.5, y + 1.6, 409.0, -90, 2);
+		c.prop("notices", 514.9, y + 1.4, 408.5, 0, 1);
+		c.prop("sack_open", 512.7, y, 409.0, 0, 2);
+		c.prop("bucket", 514.9, y, 415.2, 0, 1);
+		c.prop("tool_rack", 515.4, y + 1.5, 415.5, 180, 2);
+		c.prop("rug_long", 514.6, y, 410.4, 0, 1);
 		Building.lamp(c, "lantern_hung", 516.5, y + 2.6, 411.6, 0, 2);
-		MistKit.lamp(c, "wall", 511.9, y + 1.7, 406.5, 180, MistKit.GREEN);
+		MistKit.lamp(c, "wall", 511.9, y + 1.7, 406.5, 180, MistKit.TEAL);
 		c.prop("sign_hanging", 515.0, y + 2.6, 406.5, 180, 11);
 		c.mark("mist.shop", 516.4, y, 411.6, 180);
 		c.mark("mist.shop.door", 513.5, y, 405.6, 180);
@@ -72,7 +80,8 @@ final class Works {
 		Style s = Style.boards(OsmaraBlocks.BOATWOOD, OsmaraBlocks.ROOF_SEA, 311).wall(MistKit.patched(311, OsmaraBlocks.BOATWOOD, OsmaraBlocks.HULL_GREY, 0.1F))
 				.floor(MistKit.planks(312, false, 0.1F));
 		int top = Building.storey(c, 558, y, 403, 567, 412, s, 4);
-		Building.gable(c, 558, top, 403, 567, 412, Direction.Axis.Z, s.gable().over(1).pitch(2).holes(0.05));
+		Building.gable(c, 558, top, 403, 567, 412, Direction.Axis.Z, s.gable().over(1).pitch(2).tiles(OsmaraBlocks.DRIFTWOOD).holes(0.05));
+		MistKit.motley(c, 556, top + 1, 401, 569, top + 14, 414, OsmaraBlocks.DRIFTWOOD, 0.26F, 312, OsmaraBlocks.ROOF_SEA, OsmaraBlocks.BOATWOOD);
 		c.clear(559, top - 1, 404, 566, top - 1, 411);
 
 		for (int z = 405; z <= 411; z += 3) {
@@ -96,6 +105,11 @@ final class Works {
 		MistKit.seat(c, "stool", 564.6, y, 410.1, 0, 0, "nets.seat");
 		c.prop("net_heap", 559.9, y, 410.6, 30, 0);
 		c.prop("net_heap", 559.8, y, 408.0, 90, 2);
+		c.prop("boat_on_ropes", 562.5, y + 6.2, 407.5, 0, 1);
+		c.prop("cat_corner", 559.8, y, 411.4, 0, 1);
+		c.prop("basket", 563.4, y, 411.3, 0, 1);
+		c.prop("ladder_leaning", 565.7, y, 411.2, 180, 1);
+		c.prop("oars", 558.9 + 0.6, y, 404.4, -90, 0);
 		c.prop("rope_coil", 566.2, y, 405.0, 0, 2);
 		c.prop("rope_coil", 565.6, y, 404.4, 60, 1);
 		c.prop("buoys_hung", 566.5, y + 1.6, 406.4, 90, 0);
@@ -219,7 +233,7 @@ final class Works {
 		c.fill(496, y + 7, 401, 499, y + 7, 401, Building.axis(MistKit.BEAM, Direction.Axis.X));
 		c.fill(496, y + 7, 406, 499, y + 7, 406, Building.axis(MistKit.BEAM, Direction.Axis.X));
 		c.fill(497, y + 7, 402, 497, y + 7, 405, Building.axis(MistKit.TAR, Direction.Axis.Z));
-		Building.hip(c, 495, y + 8, 401, 500, 406, new Building.Roof(OsmaraBlocks.ROOF_SEA, (a, b, d) -> null, OsmaraBlocks.DRIFTWOOD, 1, 1, 0.08, 331));
+		Building.hip(c, 495, y + 8, 401, 500, 406, new Building.Roof(OsmaraBlocks.DRIFTWOOD, (a, b, d) -> null, OsmaraBlocks.BOATWOOD, 1, 1, 0.08, 331));
 
 		// Cross ties down the frame.
 		for (int h = y - 7; h > c.land(497, 403) + 3; h -= 6) {
@@ -289,8 +303,8 @@ final class Works {
 	}
 
 	/** How high a hung boat's keel lies over the ground by day, and afloat. */
-	static final double HUNG = 75.05;
-	static final double AFLOAT = 73.55;
+	static final double HUNG = 75.2;
+	static final double AFLOAT = 74.4;
 
 	/** A fog boat in its davits at a jetty's edge ({@code edge}: the x of the cell the davits stand in). */
 	private static void boat(Canvas c, double x, double z, float yaw, int edge, int look, String name) {

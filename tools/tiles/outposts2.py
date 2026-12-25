@@ -25,13 +25,13 @@ def _mesh(cell, thick, seed, sag=1.6):
 
 @tile("fog_comb", "a fine net that combs the fog: thin threads, drops of water in it (alpha)")
 def _():
-    m = _mesh(8, 0.75, 9300)
-    img = _white(np.where(m, 0.95, 0.0), (186, 204, 200))
+    m = _mesh(16, 1.15, 9300, 2.2)
+    img = _white(np.where(m, 0.95, 0.0), (162, 176, 166))
     mul(img, 0.86 + 0.28 * soft(9302, 5))
     r = rng(9303)
     for _ in range(46):
         x, y = int(r.integers(0, 16)) * 4, int(r.integers(0, 16)) * 4
-        if (x + y) % 8 == 0:
+        if (x + y) % 16 == 0:
             img[y % N, x % N] = (0.97, 1.0, 1.0, 1.0)
             img[(y + 1) % N, x % N] = (0.62, 0.84, 0.86, 1.0)
     return img
@@ -39,10 +39,10 @@ def _():
 
 @tile("fog_comb_low", "the same lower down: dark with wet, crusts of salt on the threads (alpha)")
 def _():
-    m = _mesh(8, 0.8, 9304, 2.2)
-    img = _white(np.where(m, 0.95, 0.0), (104, 122, 118))
+    m = _mesh(16, 1.25, 9304, 2.6)
+    img = _white(np.where(m, 0.95, 0.0), (88, 104, 100))
     crust = (soft(9306, 5) > 0.66) & (px(9307) < 0.75)
-    img[crust & (_mesh(8, 1.9, 9304, 2.2))] = (0.92, 0.91, 0.86, 1.0)
+    img[crust & (_mesh(16, 2.0, 9304, 2.6))] = (0.92, 0.91, 0.86, 1.0)
     img[(soft(9308, 4) > 0.8) & (px(9309, 2) < 0.6), 3] = 0
     return img
 
@@ -83,12 +83,12 @@ def _():
     img = solid((250, 240, 222))
     d = np.hypot((XX - 31.5) / 34, (YY - 38) / 36)
     blend(img, (255, 255, 250), np.clip(1.0 - d * 1.4, 0, 1))
-    mul(img, 1.0 - np.clip(d - 0.35, 0, 1) * 0.62)
+    mul(img, 1.0 - np.clip(d - 0.4, 0, 1) * 0.3)
     for y in range(3, N, 10):
-        line_h(img, y, 0.66)
-        line_h(img, (y + 1) % N, 0.88)
+        line_h(img, y, 0.76)
+        line_h(img, (y + 1) % N, 0.93)
     for x in (0, 16, 32, 48):
-        line_v(img, x, 0.8)
+        line_v(img, x, 0.88)
     return mul(img, 0.95 + 0.1 * soft(9316, 6))
 
 

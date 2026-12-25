@@ -106,6 +106,7 @@ final class Homes {
 		int top = Building.storey(c, 503, first, 379, 513, 387, up, 3);
 		Building.brackets(c, 504, first - 1, 380, 504, 386, Direction.WEST, OsmaraBlocks.DRIFTWOOD);
 		Building.gable(c, 503, top, 379, 513, 387, Direction.Axis.X, up.gable().over(1).holes(0.05));
+		MistKit.motley(c, 501, top, 377, 515, top + 8, 389, OsmaraBlocks.ROOF_CLAY, 0.16F, 215, OsmaraBlocks.BOATWOOD, OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.STEEL);
 		Building.pent(c, 505, first, 388, 514, 390, Direction.NORTH, s.gable().over(1).pitch(0.5));
 		Building.door(c, Door.PLAIN, 509, y, 389, Direction.SOUTH, s, 1);
 		Building.window(c, Window.WIDE, 512, y + 1, 389, Direction.SOUTH, s, 2);
@@ -142,6 +143,16 @@ final class Homes {
 		c.prop("oq_boots", 511.2, y, 388.4, 180, 5);
 		c.prop("drawings", 513.5, y + 1.3, 386.6, 90, 4);
 		Building.lamp(c, "lamp_oil_hung", 509.0, y + 2.0, 385.5, 0, 0);
+		c.prop("shelf_jars", 513.5, y + 1.5, 383.0, 90, 5);
+		c.prop("pots_hung", 511.6, y + 2.0, 381.5, 0, 4);
+		c.prop("basket", 513.0, y, 385.0, 0, 3);
+		c.prop("rug_long", 508.2, y, 383.4, 90, 2);
+		c.prop("net_hung", 506.5, y + 1.7, 383.4, -90, 2);
+		c.prop("wash_tub", 506.8, y, 382.6, 0, 1);
+		c.prop("clock_wall", 508.6, y + 2.1, 388.5, 180, 2);
+		c.prop("mist_floats", 511.5, y + 2.0, 387.2, 0, 4);
+		c.prop("shelf_books", 506.5, y + 1.5, 386.6, -90, 3);
+		c.prop("toy_boat", 507.6, y, 384.2, 60, 1);
 
 		MistKit.bed(c, "bed_wood", 504, first, 385, Direction.WEST, 11, "house1.bed");
 		c.prop("bed_bunk", 511.6, first, 381.1, 0, 3);
@@ -153,12 +164,19 @@ final class Homes {
 		c.prop("doll", 509.2, first, 384.3, 200, 6);
 		c.prop("hammock", 509.6, first, 385.4, 0, 2);
 		c.prop("curtain", 504.5, first + 1.0, 383.0, -90, 3);
+		c.prop("kite", 510.6, first + 1.7, 386.5, 180, 1);
+		c.prop("drawings", 504.5, first + 1.1, 381.4, -90, 6);
+		c.prop("photos", 507.2, first + 1.5, 380.5, 0, 3);
+		c.prop("chest", 512.0, first, 384.0, 90, 0);
+		c.prop("basket", 512.2, first, 385.8, 0, 2);
+		c.prop("shelf_books", 512.5, first + 1.5, 381.9, 90, 4);
+		c.prop("oq_boots", 507.4, first, 386.3, 180, 3);
 		Building.lamp(c, "lantern_hung", 508.5, first + 2.0, 382.5, 0, 2);
 		MistKit.lamp(c, "wall", 508.0, y + 1.6, 390.5, 0, MistKit.RED);
 		c.mark("mist.house1.door", 509.5, y, 391.0, 0);
 		c.mark("mist.house1.in", 509.5, y, 387.7, 180);
-		c.zone("in.mist.house1", 505, y - 1, 380, 515, first - 1, 390, true);
-		c.zone("in.mist.house1", 503, first - 1, 379, 514, top + 4, 388, true);
+		c.zone("in.mist.house1", 505, y - 1, 380, 515, first, 390, true);
+		c.zone("in.mist.house1", 503, first - 1, 379, 515, top + 4, 390, true);
 	}
 
 	/** Two brothers, two doors, two stoves, one line of paint down the middle. Feet 78. */
@@ -196,6 +214,19 @@ final class Homes {
 		MistKit.bed(c, "bed_iron", 551, y, 371, Direction.NORTH, 8, "house2.bed.2");
 		MistKit.against(c, "wardrobe", 542, y, 376, Direction.EAST, 0);
 		MistKit.against(c, "wardrobe", 551, y, 375, Direction.WEST, 1);
+		// One heaps, one sorts.
+		c.prop("net_heap", 543.0, y, 374.4, 20, 1);
+		c.prop("sacks", 544.6, y, 377.9, 180, 2);
+		c.prop("crab_pots", 545.4, y, 378.0, 170, 1);
+		c.prop("oq_boots", 543.4, y, 372.4, 60, 2);
+		c.prop("shelf_jars", 542.5, y + 1.6, 375.0, -90, 1);
+		c.prop("buoys_hung", 542.5, y + 1.6, 372.2, -90, 2);
+		c.prop("bookcase", 548.6, y, 378.3, 180, 2);
+		c.prop("oq_boots", 550.0, y, 372.6, 0, 0);
+		c.prop("planter", 551.4, y, 373.2, 90, 1);
+		c.prop("shelf_books", 551.5, y + 1.6, 374.0, 90, 2);
+		c.prop("mirror", 549.0, y + 1.3, 370.5, 0, 0);
+		c.prop("mist_floats", 546.5, y + 2.0, 371.6, 0, 6);
 		c.prop("picture", 542.5, y + 1.3, 378.0, -90, 2);
 		c.prop("picture", 551.5, y + 1.3, 377.8, 90, 2);
 		c.prop("lute", 542.4, y, 377.6, -60, 0);
@@ -221,7 +252,8 @@ final class Homes {
 		Style s = Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 231).wall(MistKit.patched(231, OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.HULL_YELLOW, 0.08F))
 				.floor(MistKit.planks(232, false, 0.15F));
 		int top = Building.storey(c, 553, y, 358, 564, 370, s, 5);
-		Building.gable(c, 553, top, 358, 564, 370, Direction.Axis.Z, s.gable().over(1).holes(0.10));
+		Building.gable(c, 553, top, 358, 564, 370, Direction.Axis.Z, s.gable().over(1).tiles(OsmaraBlocks.DRIFTWOOD).holes(0.10));
+		MistKit.motley(c, 551, top + 1, 356, 566, top + 10, 372, OsmaraBlocks.DRIFTWOOD, 0.34F, 232, OsmaraBlocks.BOATWOOD, OsmaraBlocks.STEEL, OsmaraBlocks.ROOF_SEA);
 		// Open under the roof, beams across.
 		c.clear(554, top - 1, 359, 563, top - 1, 369);
 
@@ -247,6 +279,16 @@ final class Homes {
 		c.prop("bucket", 557.0, y, 365.4, 0, 2);
 		c.prop("figurehead", 554.5, y + 1.0, 360.4, -90, 0);
 		c.prop("oq_papers", 555.0, y + 0.92, 363.0, -80, 1);
+		c.prop("chalk_ground", 557.3, y, 362.6, 90, 2);
+		c.prop("map_wall", 554.5, y + 1.3, 365.0, -90, 3);
+		c.prop("crate_stack", 562.8, y, 360.2, -90, 2);
+		c.prop("rope_coil", 556.0, y, 361.4, 0, 0);
+		c.prop("rope_coil", 561.9, y, 367.6, 0, 1);
+		c.prop("oars", 563.4, y, 364.4, 90, 2);
+		c.prop("banner", 554.5, y + 4.6, 367.6, -90, 3);
+		c.prop("chain_hung", 558.5, top - 2, 361.5, 0, 0);
+		c.prop("mist_pulley", 560.5, top - 2, 365.5, 90, 1);
+		c.prop("tarp_heap", 559.2, y, 368.6, 30, 1);
 		// He sleeps beside it.
 		MistKit.bed(c, "bed_wood", 554, y, 368, Direction.WEST, 5, "house3.bed");
 		c.prop("table_round", 557.6, y, 368.6, 0, 0);
@@ -293,7 +335,8 @@ final class Homes {
 			}
 		}
 
-		Building.cone(c, cx, y + 8, cz, 5.4, 6, s.gable().holes(0.04));
+		Building.cone(c, cx, y + 8, cz, 5.4, 6, s.gable().tiles(OsmaraBlocks.STEEL).holes(0.04));
+		MistKit.motley(c, 570, y + 8, 420, 585, y + 15, 435, OsmaraBlocks.STEEL, 0.3F, 242, OsmaraBlocks.BOATWOOD, OsmaraBlocks.ROOF_CLAY);
 		Building.door(c, Door.PLAIN, 573, y, 427, Direction.WEST, s, 1);
 		Building.window(c, Window.SMALL, 577, y + 1, 431, Direction.SOUTH, s, 2);
 		Building.window(c, Window.SMALL, 577, y + 1, 423, Direction.NORTH, s, 3);
@@ -314,6 +357,9 @@ final class Homes {
 		c.prop("books_stack", 575.6, y, 425.4, 0, 1);
 		c.prop("shelf_books", 575.4, y + 1.4, 429.5, -135, 2);
 		c.prop("rug_round", 577.5, y, 427.5, 0, 0);
+		c.prop("mist_nights", 576.3, y, 424.3, -25, 4);
+		c.prop("cupboard", 576.4, y, 430.6, 205, 1);
+		c.prop("map_wall", 574.6, y + 1.3, 425.6, -45, 4);
 
 		MistKit.climb(c, "ladder_wood_2", 575, y, 429, Direction.EAST, y + 4);
 		c.clear(575, y + 3, 429, 575, y + 3, 429);
@@ -346,6 +392,7 @@ final class Homes {
 		}
 
 		Building.hip(c, 514, top + 1, 424, 521, 431, s.gable().over(1).holes(0.16));
+		MistKit.motley(c, 512, top + 1, 422, 523, top + 8, 433, OsmaraBlocks.ROOF_SEA, 0.24F, 252, OsmaraBlocks.BOATWOOD, OsmaraBlocks.DRIFTWOOD);
 		c.clear(515, top - 1, 425, 516, top - 1, 425);
 		Building.door(c, Door.PLAIN, 514, y, 427, Direction.WEST, s, 1);
 		Building.window(c, Window.BOARDED, 517, y + 1, 431, Direction.SOUTH, s, 2);

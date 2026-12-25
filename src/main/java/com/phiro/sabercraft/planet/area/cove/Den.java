@@ -8,6 +8,7 @@ import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.prop.TrenchProps;
 
 /**
  * Phase 34: the smugglers' landing cave: a steel deck over the old dry dock, a way out for ships to the south behind nets of rags,
@@ -35,7 +36,9 @@ public final class Den {
 		chimney(c);
 		galleries(c);
 		secret(c);
+		sky(c);
 		Growth.build(c);
+		light(c);
 		names(c);
 		Building.join(c, 56, 62, 424, 120, 112, 492);
 	}
@@ -139,6 +142,70 @@ public final class Den {
 		Building.lights(c, 86.5, Y + 12.4, 450.5, 104.5, Y + 9, 458.5, 0, 13);
 	}
 
+	/** The hole in the roof: free in its middle, bars and a net of rags near the top, a shaft of light down to the deck. */
+	private static void sky(Canvas c) {
+		int x = (int) Math.floor(Cliff.SKY_X);
+		int z = (int) Math.floor(Cliff.SKY_Z);
+		int top = c.land(x, z);
+
+		for (int y = 90; y <= top + 2; y++) {
+			c.clear(x - 1, y, z - 1, x + 1, y, z + 1);
+		}
+
+		for (int px = x - 6; px <= x + 6; px++) {
+			for (int pz = z - 6; pz <= z + 6; pz++) {
+				if (c.isAir(px, top - 3, pz) && c.land(px, pz) >= top - 3) {
+					c.set(px, top - 3, pz, Blocks.IRON_BARS);
+				}
+			}
+		}
+
+		c.prop("cove_rags_short", x - 0.6, top - 1.0, z - 0.4, 80, 9);
+
+		for (int part = 0; part * TrenchProps.SINGER_PART < top - Y - 4; part++) {
+			c.prop("light_shaft", x + 0.5, Y + part * TrenchProps.SINGER_PART, z + 0.5, 20, part + 8 * 3);
+		}
+
+		c.prop("motes", x + 0.5, Y + 3, z + 0.5, 0, 1);
+		c.prop("motes", x + 0.2, Y + 9, z + 0.8, 0, 2);
+	}
+
+	/** Lamps over the deck and the corners where people work, and the faint light that lets one see how large the cave is. */
+	private static void light(Canvas c) {
+		for (int x = 58; x <= 114; x += 5) {
+			for (int z = 428; z <= 468; z += 5) {
+				boolean hall = Math.hypot((x - 87) / 21.0, (z - 453) / 16.0) < 1.0;
+
+				if (c.land(x, z) < 90) {
+					continue;
+				}
+
+				if (z > 434 || x < 72) {
+					Building.light(c, x, Y + 2, z, hall ? 9 : 8);
+				}
+
+				if (hall) {
+					Building.light(c, x + 2, Y + 11, z + 2, 9);
+				}
+
+				if (x < 72 || x > 100) {
+					Building.light(c, x, U + 1, z, 8);
+				}
+			}
+		}
+
+		for (double[] p : new double[][] {{80.0, 448.0}, {93.0, 448.0}, {80.0, 460.0}, {93.0, 460.0}}) {
+			ceiling(c, "lantern_hung", p[0], Y + 5, p[1], (int) p[0]);
+			Building.light(c, p[0], Y + 5, p[1], 14);
+		}
+
+		// The old dock under the deck: green water light.
+		for (int x = 80; x <= 96; x += 5) {
+			Building.light(c, x, 69, 453, 8);
+			Building.light(c, x, 69, 462, 8);
+		}
+	}
+
 	// --- The old dock under it, the gorge ------------------------------------------------------------------
 
 	private static void dock(Canvas c) {
@@ -191,8 +258,8 @@ public final class Den {
 			}
 		}
 
-		c.prop("cove_rags", 76.2, 90.4, 480.5, 14, 1);
-		c.prop("cove_rags", 96.8, 90.2, 480.5, -12, 2);
+		c.prop("cove_rags", 78.4, 89.6, 481.5, 14, 1);
+		c.prop("cove_rags", 95.6, 89.4, 481.5, -12, 2);
 		c.prop("cove_rags_short", 82.5, 91.0, 481.5, 0, 3);
 		c.prop("cove_rags_short", 90.5, 91.0, 481.5, 0, 4);
 		c.prop("cove_rags_short", 86.5, 91.4, 484.0, 0, 6);
