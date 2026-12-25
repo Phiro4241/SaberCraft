@@ -66,7 +66,7 @@ public class Warden extends Boss {
 
 	private static final Move STAB = new Move(new Blow("stab", 16, 2.7, 32.0, 4.0F, 0.2F, 0.5, 0), 1.3, 0.0, 4.6, 10, 26, 4);
 	private static final Move JAB = new Move(new Blow("stab", 12, 2.7, 32.0, 3.5F, 0.18F, 0.4, 0), 0.0, 0.0, 6.0, 0, 28, 4);
-	private static final Move SPIN = new Move(new Blow("spin", 20, 2.5, 180.0, 3.5F, 0.19F, 0.9, 0), 0.9, 0.0, 6.0, 130, 40, 0);
+	private static final Move SPIN = new Move(new Blow("spin", 24, 2.4, 180.0, 3.0F, 0.17F, 0.9, 0), 0.8, 0.0, 6.0, 170, 46, 0);
 	private static final Move LEAP = new Move(new Blow("slam", 24, 2.8, 180.0, 6.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.2, 3.0, 16.0, 110, 42, 8);
 	private static final Move SCYTHE = new Move(new Blow("low", 26, BEAM, 180.0, 3.5F, 0.0F, 0.5, 0, Blow.BREAKS), 0.9, 0.0, 16.0, 170, 40, 5);
 
@@ -836,14 +836,15 @@ public class Warden extends Boss {
 		double distance = this.actor.distance(s.pos());
 
 		if (distance > 2.2) {
-			this.go(s, s.pos(), 3.2, 1.6);
+			// (Slower than one runs: its cage is small.)
+			this.go(s, s.pos(), 2.2, 1.6);
 		}
 
 		if (age % 8 == 1) {
 			s.sound("voyage.warden_rail", this.actor.eye(), 1.0F, 1.5F);
 		}
 
-		if (distance <= move.blow().reach() + 0.85 && age - this.hitAt >= 13) {
+		if (distance <= move.blow().reach() + 0.85 && age - this.hitAt >= 17) {
 			this.hitAt = age;
 
 			if (move.blow().land(s, this.actor, s.difficulty().bossDamage * this.power, s.difficulty().bossStrain) == Blow.Outcome.PERFECT) {

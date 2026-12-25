@@ -312,6 +312,13 @@ final class VoyageBot {
 		}
 
 		this.beamBefore = Double.NaN;
+
+		if (act.equals("strike.spin") && sight.distance < 5.5 && !this.blind) {
+			// Round and round: away, the guard up.
+			this.only(GLFW.GLFW_KEY_S, GLFW.GLFW_KEY_R);
+			return true;
+		}
+
 		Vec3 go = null;
 		boolean run = false;
 
