@@ -54,9 +54,12 @@ public final class Yard {
 		HammerCaptain captain = new HammerCaptain(s, actor);
 		s.data(Holder.class, Holder::new).captain = captain;
 
-		if (!s.has("m4.alone")) {
-			// (Those who are still busy with their supper come late.)
-			captain.helpers("storm", s.has("m4.stew") ? 1 : 2, "fort.yard.door.1", "fort.yard.door.2");
+		int lost = s.restored() ? s.add("help.m4.stroud", 1) : s.count("help.m4.stroud");
+		// (Those who are still busy with their supper come late.)
+		int helpers = (s.has("m4.stew") ? 1 : 2) - (lost > 1 ? 1 : 0);
+
+		if (!s.has("m4.alone") && helpers > 0) {
+			captain.helpers("storm", helpers, "fort.yard.door.1", "fort.yard.door.2");
 		}
 
 		captain.arena(MIDDLE, 13.0);
@@ -75,6 +78,15 @@ public final class Yard {
 				x.set("m4.stroud.beaten");
 				x.after(50, () -> x.go("m4", "after"));
 			});
+		}
+
+		// Whoever has lost to him is told what they may not have seen, and he is tired in the end as well.
+		if (lost > 1) {
+			actor.health *= phase == 1 ? lost > 3 ? 0.72F : 0.84F : lost > 3 ? 0.55F : 0.75F;
+		}
+
+		if (s.restored() && !s.has("m4.power")) {
+			s.after(90, () -> s.radio("hale", lost % 2 == 1 ? "m4.fight.tip.1" : "m4.fight.tip.2"));
 		}
 
 		captain.begin(s, "who.stroud");

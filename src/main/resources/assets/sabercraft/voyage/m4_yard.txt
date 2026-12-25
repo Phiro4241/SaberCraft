@@ -134,5 +134,7 @@ hale: Ich bin dir einen ganzen Tag lang hinterhergefahren. Bevor du es gemerkt h
 # --- What Hale says over the loudspeakers while they fight ---
 $m4.fight.coupling.1 = Das war Eigentum der Zollbehörde. | That was customs property.
 $m4.fight.coupling.2 = Die Kupplungen stehen unter Strom. Nur zur Information. | Those couplings are live. Just so you know.
+$m4.fight.tip.1 = Wenn er anläuft, geh zur Seite. Bremsen kann er nicht. Nicht auf diesem Boden. | When he charges, step aside. He can't stop. Not on this floor.
+$m4.fight.tip.2 = Die Kupplungen stehen unter Strom, und er trägt sehr viel Metall. Den Rest überlasse ich dir. | Those couplings are live, and he's wearing a great deal of metal. I'll leave the rest to you.
 $m4.fight.magnet.1 = Der Magnet läuft. Hol ihn in die Mitte, unter den Haken. | The magnet's running. Get him to the middle, under the hook.
 $m4.fight.magnet.2 = Den Schild bekommt er nicht zurück. | He won't be getting that shield back.
