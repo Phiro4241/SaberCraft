@@ -35,6 +35,7 @@ final class GaugeThings {
 		PropModels.add("gauge_glass", Kit.of(GaugeThings::glass));
 		PropModels.add("gauge_kelp", Kit.of(GaugeThings::kelp));
 		PropModels.add("gauge_coral", Kit.of(GaugeThings::coral));
+		PropModels.add("gauge_life", Kit.of(GaugeThings::life));
 		PropModels.add("gauge_paper", Kit.of(GaugeThings::paper));
 		PropModels.add("gauge_lamp", Kit.of(k -> lamp(k, true)));
 		PropModels.add("gauge_lamp_off", Kit.of(k -> lamp(k, false)));
@@ -674,7 +675,7 @@ final class GaugeThings {
 				p[j * 3 + 2] = z + Math.sin(turn) * sway * Math.sin(t * 3.4);
 			}
 
-			k.mat(CommonTiles.CANVAS, 0xFF6A8038).tube(0.035, 5, false, p);
+			k.mat(CommonTiles.CANVAS, 0xFF44562A).bright().tube(0.035, 5, false, p).lit();
 
 			for (int j = 1; j <= n; j++) {
 				double a = j * 2.4 + i;
@@ -682,11 +683,11 @@ final class GaugeThings {
 				double by = p[j * 3 + 1];
 				double bz = p[j * 3 + 2];
 				double l = 1.05 - 0.05 * j;
-				k.mat(CommonTiles.CANVAS, k.r(j + i * 9 + 60) < 0.35 ? 0xFFB8A848 : k.r(j + i * 9 + 90) < 0.5 ? 0xFF7FA058 : 0xFF5E8A50).both(true);
+				k.mat(CommonTiles.CANVAS, Kit.shade(k.r(j + i * 9 + 60) < 0.35 ? 0xFFB8A848 : k.r(j + i * 9 + 90) < 0.5 ? 0xFF7FA058 : 0xFF4E9070, 0.45 + 0.35 * j / n)).bright().both(true);
 				k.surface(4, 1, (s, t) -> {
 					double w = (0.10 + 0.05 * Math.sin(s * 9)) * Math.sin(Math.PI * (0.12 + 0.88 * s));
 					return Kit.p(bx + Math.cos(a) * s * l - Math.sin(a) * (t - 0.5) * 2 * w, by + 0.34 * Math.sin(s * 2.6) - 0.2 * s, bz + Math.sin(a) * s * l + Math.cos(a) * (t - 0.5) * 2 * w);
-				}).both(false);
+				}).both(false).lit();
 
 				if (j % 3 == 1) {
 					k.mat(CommonTiles.PAINT, 0xFFB8F0C0).bright().ball(bx + Math.cos(a) * 0.1, by, bz + Math.sin(a) * 0.1, 0.06, 7, 4).lit();
@@ -705,7 +706,7 @@ final class GaugeThings {
 			double x = Math.cos(a) * 0.45;
 			double z = Math.sin(a) * 0.4;
 			int c = tones[(i + k.kind(4)) % 4];
-			k.mat(CommonTiles.SHELL, c);
+			k.mat(CommonTiles.SHELL, Kit.shade(c, 0.85)).bright();
 
 			if (i % 3 == 0) {
 				k.ball(x, 0.35, z, 0.24, 0.2, 0.24, 9, 5, -30, 90);
@@ -718,7 +719,72 @@ final class GaugeThings {
 				k.both(true).surface(5, 4, (s, t) -> Kit.p(x + (s - 0.5) * 0.8 * (1.2 - t), 0.95 - 0.8 * t, z + 0.06 * Math.sin(s * 9)));
 				k.both(false);
 			}
+
+			k.lit();
 		}
+	}
+
+	/** What lives in the old water: v % 4: 0 three jellies, 1 a shoal of small fish, 2 light on the far wall (10 x 6, faces +z), 3 one old big fish. */
+	private static void life(Kit k) {
+		switch (k.kind(4)) {
+			case 0 -> {
+				for (int i = 0; i < 3; i++) {
+					double x = (i - 1) * 1.3 + k.r(i, -0.3, 0.3);
+					double y = k.r(i + 5, 0.6, 2.2);
+					double z = k.r(i + 9, -0.7, 0.7);
+					double r = k.r(i + 13, 0.16, 0.3);
+					int c = i == 1 ? 0xFFC8D8 : 0xA8F4E8;
+					k.mat(CommonTiles.PAINT, Kit.shade(0xFF000000 | c, 0.8)).bright().both(true).latheAt(x, y, z, 12, r, 0, r * 0.95, r * 0.35, r * 0.6, r * 0.75, 0, r * 0.9).both(false).lit();
+
+					for (int j = 0; j < 6; j++) {
+						double a = j * Math.PI / 3;
+						k.mat(CommonTiles.PAINT, Kit.shade(0xFF000000 | c, 0.6)).bright().tube(0.012, 3, false, x + Math.cos(a) * r * 0.7, y, z + Math.sin(a) * r * 0.7, x + Math.cos(a) * r * 0.5 + 0.05, y - r * 1.6, z + Math.sin(a) * r * 0.5, x + Math.cos(a) * r * 0.7 - 0.04,
+								y - r * 3.2, z + Math.sin(a) * r * 0.6).lit();
+					}
+
+					k.holo(CommonTiles.GLOW_SPOT, c, 60).both(true).quad(Kit.p(x - r * 3, y + r * 3, z), Kit.p(x - r * 3, y - r * 3, z), Kit.p(x + r * 3, y - r * 3, z), Kit.p(x + r * 3, y + r * 3, z), 0, 0, 1, 1).both(false).lit();
+				}
+			}
+			case 1 -> {
+				for (int i = 0; i < 13; i++) {
+					double x = k.r(i, -1.5, 1.5);
+					double y = 1.2 + k.r(i + 20, -0.6, 0.6);
+					double z = k.r(i + 40, -0.6, 0.6);
+					k.at(x, y, z, k.r(i + 60, -14, 14), k.r(i + 80, -8, 8), 0);
+					fish(k, 0.13 + 0.05 * k.r(i + 90), i % 4 == 0 ? 0xFFF0B060 : 0xFFB8D8E0);
+					k.end();
+				}
+			}
+			case 2 -> {
+				k.holo(OutpostsTiles.CAUSTIC, 0x7FE8DC, 80);
+
+				for (int i = 0; i < 5; i++) {
+					for (int j = 0; j < 3; j++) {
+						double x = -5 + i * 2;
+						double y = j * 2;
+						int f = (i + j) & 1;
+						k.quad(Kit.p(x, y + 2, 0), Kit.p(x, y, 0), Kit.p(x + 2, y, 0), Kit.p(x + 2, y + 2, 0), f, j & 1, 1 - f, 1 - (j & 1));
+					}
+				}
+
+				k.lit();
+				k.holo(CommonTiles.GLOW_SPOT, 0x58D8D0, 110).quad(Kit.p(-6, 7.5, 0.05), Kit.p(-6, -1, 0.05), Kit.p(6, -1, 0.05), Kit.p(6, 7.5, 0.05), 0, 0, 1, 1).lit();
+			}
+			default -> {
+				k.at(0, 1.4, 0, 6, -4, 0);
+				fish(k, 0.75, 0xFFC8B8A0);
+				k.end();
+			}
+		}
+	}
+
+	/** A fish as long as {@code l}, its head to +x, seen against the light. */
+	private static void fish(Kit k, double l, int tone) {
+		k.mat(CommonTiles.LEATHER, Kit.shade(tone, 0.75)).bright().ball(0, 0, 0, l * 0.5, l * 0.2, l * 0.11, 10, 6, -90, 90);
+		k.mat(CommonTiles.LEATHER, Kit.shade(tone, 0.6)).both(true);
+		k.quad(Kit.p(-l * 0.72, l * 0.2, 0), Kit.p(-l * 0.66, -l * 0.18, 0), Kit.p(-l * 0.42, -l * 0.03, 0), Kit.p(-l * 0.42, l * 0.03, 0), 0, 0, 1, 1);
+		k.quad(Kit.p(-l * 0.16, l * 0.3, 0), Kit.p(-l * 0.2, l * 0.16, 0), Kit.p(l * 0.16, l * 0.17, 0), Kit.p(l * 0.04, l * 0.24, 0), 0, 0, 1, 1).both(false);
+		k.mat(CommonTiles.PAINT, 0xFFF8F0D0).ball(l * 0.33, l * 0.05, 0, l * 0.035, l * 0.035, l * 0.115, 6, 4, -90, 90).mat(CommonTiles.PAINT, 0xFF101418).ball(l * 0.335, l * 0.05, 0, l * 0.02, l * 0.02, l * 0.12, 6, 4, -90, 90).lit();
 	}
 
 	/** The door to the cellar: rusted shut round its wheel; faces +z, 1 wide, 2 high (back at z -0.5). */

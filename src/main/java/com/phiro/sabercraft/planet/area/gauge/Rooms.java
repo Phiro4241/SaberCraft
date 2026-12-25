@@ -102,7 +102,7 @@ final class Rooms {
 		// His desk, looking at the window.
 		c.prop("desk_papers", 160.5, A, 635.7, -90, 1);
 		c.prop("chair_wood", 161.5, A, 635.6, 78, 1);
-		wakes(c, "lamp_table_off", "lamp_table", 160.4, A + 0.78, 635.2, 20, 1, 12);
+		wakes(c, "lamp_table_off", "lamp_table", 160.4, A + 0.78, 634.96, 20, 1, 12);
 		c.prop("map_wall", 160.5, A + 1.0, 635.8, -90, 1);
 		c.prop("shelf_books", 166.4, A + 1.1, 631.5, 0, 3);
 		c.prop("gauge_paper", 165.7, A, 631.8, 0, 2);
@@ -254,8 +254,20 @@ final class Rooms {
 			c.prop("gauge_coral", p[0], c.ground(p[0], p[1], 33), p[1], (float) (p[2] * 80), (int) p[2]);
 		}
 
-		for (int[] p : new int[][] {{158, 32, 634}, {157, 31, 637}, {155, 32, 632}, {153, 32, 635}, {158, 33, 631}}) {
-			c.set(p[0], p[1], p[2], Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8).setValue(BlockStateProperties.WATERLOGGED, true));
+		c.prop("gauge_life", 156.2, 31.6, 633.4, -90, 0);
+		c.prop("gauge_life", 157.2, 31.4, 636.2, -90, 1);
+		c.prop("gauge_life", 153.4, 31.2, 634.2, -76, 3);
+		c.prop("gauge_life", 150.4, 28.8, 635.0, -90, 2);
+
+		// (Many small lights: never brighter than 8, but everywhere.)
+		for (int x = 151; x <= 159; x += 2) {
+			for (int z = 630; z <= 640; z += 2) {
+				for (int y = 30; y <= 34; y += 2) {
+					if (c.get(x, y, z) == Blocks.WATER.defaultBlockState()) {
+						c.set(x, y, z, Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8).setValue(BlockStateProperties.WATERLOGGED, true));
+					}
+				}
+			}
 		}
 	}
 }

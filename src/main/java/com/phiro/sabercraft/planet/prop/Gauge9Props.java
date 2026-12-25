@@ -44,5 +44,6 @@ public final class Gauge9Props {
 		PropType.declare("gauge_glass");
 		PropType.declare("gauge_kelp");
 		PropType.declare("gauge_coral");
+		PropType.declare("gauge_life");
 	}
 }
