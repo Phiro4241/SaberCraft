@@ -43,7 +43,8 @@ final class Warden extends Beast {
 	private static final int PARTS = 4;
 	private static final int BEAM = LIMB + ARMS * PARTS;
 	private static final int FLAP = BEAM + 2;
-	private static final int COUNT = FLAP + 3;
+	private static final int SWIRL = FLAP + 3;
+	private static final int COUNT = SWIRL + 1;
 
 	private static final float UPPER = 1.55F;
 	private static final float LOWER = 1.75F;
@@ -190,13 +191,14 @@ final class Warden extends Beast {
 
 			// The field it draws with: a wall of light under it.
 			s.tile(CreaturesTiles.WARD_FIELD).glow(FIELD, 0x8CC4FF, 0.5F).both(true).wave(0.0F, 0.6F);
-			s.surface(s.fine(20, 14, 10), 4, 8.0F, 2.0F, (u, v, out) -> {
-				float a = u * Mth.TWO_PI;
-				float r = 0.6F + v * v * 2.6F;
+			s.surface(s.fine(24, 16, 10), 6, 8.0F, 3.0F, (u, v, out) -> {
+				// A funnel that runs out along the floor.
+				float a = u * Mth.TWO_PI + v * 1.6F;
+				float r = 0.5F + v * v * 5.6F;
 				out[0] = Mth.sin(a) * r;
-				out[1] = -0.5F - v * 3.2F;
+				out[1] = -Mth.sin(Math.min(1.0F, v * 1.5F) * Mth.HALF_PI);
 				out[2] = Mth.cos(a) * r;
-				out[3] = HUB;
+				out[3] = SWIRL;
 			});
 			s.solid();
 		});
@@ -435,6 +437,10 @@ final class Warden extends Beast {
 		this.eye(a, mood, w);
 		this.hangs(hang);
 		this.ribs(t);
+		b.one(SWIRL, 0.0F, high - 0.45F, 0.0F);
+		b.yaw(SWIRL, t * 70.0F % 360.0F);
+		float under = Math.max(0.3F, high - 0.55F - Math.max(this.ground, -4.0F));
+		b.scale(SWIRL, 1.0F, floor > 0.5F ? high - 0.55F : under, 1.0F);
 		this.arms(a, w, winds, strikes, hang);
 
 		// Its light.

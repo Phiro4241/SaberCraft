@@ -120,6 +120,17 @@ final class Ray extends Beast {
 				}
 			}
 
+			for (int side = 0; side < 2; side++) {
+				// A little lamp at each wing's tip: what one sees of them from afar.
+				int d = side == 0 ? 1 : -1;
+				float[] tip = new float[4];
+				wing(d, 0.97F, 0.3F, 0.0F, tip);
+				s.tile(PeopleTiles.GLOW_SOFT).glow(DOTS, light).both(true).wave(0.0F, 0.0F);
+				s.picture((int) tip[3], tip[0], tip[1], tip[2], 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.17F, 0.17F);
+				s.picture((int) tip[3], tip[0], tip[1], tip[2], 0.0F, 0.0F, 1.0F, 0.17F, 0.17F);
+				s.picture((int) tip[3], tip[0], tip[1], tip[2], 1.0F, 0.0F, 0.0F, 0.17F, 0.17F).solid();
+			}
+
 			body(s, back, belly, light);
 			tail(s, back, belly, light);
 		});
@@ -182,7 +193,7 @@ final class Ray extends Beast {
 		// The veils: long soft bands from the after edge of the wings.
 		for (int side = 0; side < 2; side++) {
 			int from = VEIL + side * VEILS;
-			float d = side == 0 ? 1.0F : -1.0F;
+			int d = side == 0 ? 1 : -1;
 			s.tile(CreaturesTiles.RAY_VEIL).tint(Sculptor.mix(back, light, 0.3F), Sculptor.mix(back, light, 0.85F)).glass(0.6F);
 			s.surface(2, VEILS * 2 - 1, 1.0F, 1.0F, (u, v, out) -> {
 				float z = v * VEILS;
@@ -205,11 +216,11 @@ final class Ray extends Beast {
 			}
 		}
 
-		if (s.near()) {
+		{
 			// A light at the end of the whip.
 			s.tile(PeopleTiles.GLOW_SOFT).glow(DOTS, light).both(true);
-			s.picture(TAIL + TAILS - 1, 0.0F, 0.0F, -0.3F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.07F, 0.07F);
-			s.picture(TAIL + TAILS - 1, 0.0F, 0.0F, -0.3F, 1.0F, 0.0F, 0.0F, 0.07F, 0.07F);
+			s.picture(TAIL + TAILS - 1, 0.0F, 0.0F, -0.3F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.13F, 0.13F);
+			s.picture(TAIL + TAILS - 1, 0.0F, 0.0F, -0.3F, 1.0F, 0.0F, 0.0F, 0.13F, 0.13F);
 		}
 
 		s.solid();
@@ -287,11 +298,11 @@ final class Ray extends Beast {
 
 		Hide.Look look = this.look;
 		float dim = 1.0F - this.down * 0.9F;
-		look.bright[VEINS] = Math.min(1.0F, 0.72F + this.calls * 0.5F) * dim;
-		look.deep[VEINS] = 0.8F - this.calls * 0.5F;
+		look.bright[VEINS] = Math.min(1.0F, 0.95F + this.calls * 0.05F) * dim;
+		look.deep[VEINS] = 0.6F - this.calls * 0.4F;
 		look.rate[VEINS] = 0.32F + this.calls * 0.4F;
-		look.bright[DOTS] = Math.min(1.0F, 0.7F + this.calls * 0.4F) * dim;
-		look.deep[DOTS] = 0.6F;
+		look.bright[DOTS] = Math.min(1.0F, 0.9F + this.calls * 0.1F) * dim;
+		look.deep[DOTS] = 0.45F;
 		look.rate[DOTS] = 0.32F;
 	}
 }

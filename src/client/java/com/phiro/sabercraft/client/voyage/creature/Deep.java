@@ -121,10 +121,22 @@ final class Deep extends Beast {
 
 			// Three lines of light along each flank, the song in the middle one.
 			s.tile(CreaturesTiles.GLOW_DOTS).glow(LINES, light, 0.95F);
-			body.stripes(40.0F, 54.0F, 0.012F, 1.1F, 1, body.rings() - 2);
-			body.stripes(100.0F, 113.0F, 0.012F, 0.9F, 1, body.rings() - 2);
+			body.stripes(38.0F, 54.0F, 0.03F, 1.1F, 1, body.rings() - 2);
+			body.stripes(100.0F, 115.0F, 0.03F, 0.9F, 1, body.rings() - 2);
 			s.tile(CreaturesTiles.GLOW_LINE).glow(SONG, song);
-			body.stripes(66.0F, 86.0F, 0.014F, 1.5F, 1, body.rings() - 2);
+			body.stripes(66.0F, 86.0F, 0.035F, 1.5F, 1, body.rings() - 2);
+			// Lamps on the song's line: what is left of it in thick fog.
+			s.tile(PeopleTiles.GLOW_SOFT).glow(SONG, song, 0.8F).both(true);
+
+			for (int i = 2; i < trunk.length - 1; i++) {
+				float[] r = trunk[i];
+				float size = (calf ? 0.13F : 0.3F) * (0.4F + r[2] * 0.6F);
+				s.wave(i * 0.09F, 0.0F);
+				s.picture(SPINE + (int) r[0], r[2] * 1.03F, r[3] * 0.24F, r[1], 1.0F, 0.2F, 0.0F, size, size);
+				s.picture(SPINE + (int) r[0], -r[2] * 1.03F, r[3] * 0.24F, r[1], -1.0F, 0.2F, 0.0F, size, size);
+			}
+
+			s.solid().wave(0.0F, 0.1F);
 
 			for (int i = 0; i < PAIRS; i++) {
 				if (!calf || i < 3) {
@@ -195,7 +207,7 @@ final class Deep extends Beast {
 		for (int i = 0; i < strings; i++) {
 			int bone = 1 + i * (HORNS - 1) / Math.max(1, strings);
 			float z = (i * (float) (HORNS - 1) / strings - (bone - 1)) * l;
-			float h = calf ? 0.03F : 0.075F;
+			float h = calf ? 0.035F : 0.12F;
 			s.wave(-0.12F * (strings - i), 0.0F);
 			s.fin(1).ray(HORN + bone, 0.0F, h, z, 0.0F, -h, z).ray(HORN + HORNS + bone, 0.0F, h, z, 0.0F, -h, z).done();
 			s.fin(1).ray(HORN + bone, 0.0F, 0.0F, z + h, 0.0F, 0.0F, z - h).ray(HORN + HORNS + bone, 0.0F, 0.0F, z + h, 0.0F, 0.0F, z - h).done();
@@ -429,10 +441,10 @@ final class Deep extends Beast {
 		Hide.Look l = this.look;
 		l.groups = 1 | (net > 0.0F ? 1 << NET_FORE | ((state & HALF) == 0 ? 1 << NET_AFT : 0) : 0) | 1 << (shut ? SHUT : OPEN);
 		float dim = 1.0F - this.down * 0.9F;
-		l.bright[SONG] = (0.42F + this.sings * 0.58F) * dim;
-		l.deep[SONG] = 0.75F;
+		l.bright[SONG] = (0.62F + this.sings * 0.38F) * dim;
+		l.deep[SONG] = 0.6F;
 		l.rate[SONG] = 0.16F + this.sings * 0.22F;
-		l.bright[LINES] = Math.min(1.0F, 0.62F + this.sings * 0.3F + this.thrash * 0.3F) * (1.0F - this.sleeps * 0.4F) * dim;
+		l.bright[LINES] = Math.min(1.0F, 0.82F + this.sings * 0.18F + this.thrash * 0.18F) * (1.0F - this.sleeps * 0.4F) * dim;
 		l.deep[LINES] = 0.6F;
 		l.rate[LINES] = (this.calf ? 0.4F : 0.13F) + this.thrash * 0.9F;
 		l.bright[EYES] = shut ? 0.0F : dim;

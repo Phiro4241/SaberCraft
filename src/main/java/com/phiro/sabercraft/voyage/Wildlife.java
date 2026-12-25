@@ -551,6 +551,9 @@ public final class Wildlife implements Feature {
 
 				if (kind == Kind.HERD) {
 					a.scale = i == 2 || i == 4 ? 0.62F : 0.92F + s.random.nextFloat() * 0.18F;
+				} else if (kind == Kind.RAYS) {
+					// An old one leads them.
+					a.scale = i == 0 ? 1.75F : 1.05F + s.random.nextFloat() * 0.35F;
 				}
 
 				Life l = new Life(a, i);
