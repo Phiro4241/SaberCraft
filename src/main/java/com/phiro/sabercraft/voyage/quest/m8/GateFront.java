@@ -24,6 +24,8 @@ final class GateFront {
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
 	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
+	/** From here one sees the two of them through the field. */
+	private static final Vec3 TALK = new Vec3(290.4, 86.0, 238.6);
 	/** What feeds the field: a box on the wall of the passage, on this side of it. */
 	private static final Where FUSE = Where.map(293.5, 87.6, 236.5, 0.0F);
 	/** Those who want in, and where they run then. */
@@ -42,7 +44,7 @@ final class GateFront {
 				.goal(s -> new Vec3(293.5, 88.6, 239.0))
 				.enter(GateFront::shut)
 				.tick(s -> {
-					if (s.near(GATE.add(-6.0, 0.0, 0.0), 10.5) && !s.has("tmp.m8.seen") && !s.talking()) {
+					if (s.near(TALK, 5.4) && !s.has("tmp.m8.seen") && !s.talking()) {
 						s.set("tmp.m8.seen");
 						s.talk("m8.gatehouse", "denn", "m8.officer");
 					}

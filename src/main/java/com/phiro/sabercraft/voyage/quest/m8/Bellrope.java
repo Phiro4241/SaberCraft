@@ -110,6 +110,11 @@ final class Bellrope {
 			s.hint("hint.m8.pull");
 		}
 
+		// (With the rope in one's hands it is about the rope.)
+		if (s.actor("oswin") instanceof Actor oswin) {
+			oswin.talks = !s.near(ROPE, 3.0);
+		}
+
 		// The rope creaks when the bell stands at its highest: that is the moment.
 		int swing = s.add("tmp.m8.swing", 1) % SWING;
 

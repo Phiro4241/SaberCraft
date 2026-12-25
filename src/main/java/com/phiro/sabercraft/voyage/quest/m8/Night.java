@@ -24,13 +24,15 @@ final class Night {
 	static final float KNEE = 1.40F;
 	static final float CHEST = 1.44F;
 	private static final Vec3 BELL = Where.of("town.tower.bell").at();
+	/** Where one is pulled out again who fell off the edge of the quay. */
+	private static final List<Where> OUT = List.of(Where.map(316.0, 86.0, 273.4, 90.0F), Where.map(308.0, 86.0, 262.8, 90.0F), Where.map(301.6, 86.0, 238.6, 90.0F));
 
 	private Night() {
 	}
 
 	/** A stage of the night: nobody else about, no journeys, the clock stands. */
 	static Quest.Stage at(Quest quest, String id, double hour, float tide) {
-		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide)).tick(Moorings::swim);
+		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.3F).enter(s -> set(s, tide)).tick(Moorings::swim).tick(Night::fell);
 	}
 
 	private static void set(VoyageSession s, float tide) {
@@ -63,6 +65,28 @@ final class Night {
 			if (s.has("c2.boats") && s.actor("m8.boat.0") == null) {
 				Moorings.lie(s);
 			}
+		});
+	}
+
+	/** Down in the basin, under the fog: hands get hold of one. */
+	private static void fell(VoyageSession s) {
+		Vec3 at = s.pos();
+
+		if (at.y > 74.9 || at.x < 300.0 || s.has("tmp.m8.fell")) {
+			return;
+		}
+
+		s.set("tmp.m8.fell");
+		s.fade(6, 8, 12, "m8.fell");
+		s.after(9, () -> {
+			Where near = OUT.get(0);
+
+			for (Where out : OUT) {
+				near = out.at().distanceToSqr(at) < near.at().distanceToSqr(at) ? out : near;
+			}
+
+			s.tp(near);
+			s.unset("tmp.m8.fell");
 		});
 	}
 

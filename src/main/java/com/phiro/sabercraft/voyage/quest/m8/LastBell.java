@@ -82,6 +82,7 @@ final class LastBell {
 		Actor oswin = s.cast("oswin", Where.of("town.tower.rope").plus(1.4, 0.0, -0.6).facing(70.0F));
 		oswin.act("haul");
 		oswin.hold("");
+		oswin.talks = false;
 	}
 
 	private static @Nullable Vec3 way(VoyageSession s) {

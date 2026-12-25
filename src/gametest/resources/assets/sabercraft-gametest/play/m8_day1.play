@@ -24,7 +24,7 @@ until at:m8.afternoon 25; expect c2.lamps; expect m8.light=2
 enter m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.lamps,c2.town=1,m8.light=2
 at 300.2 86 264.6; look @marl; wait 60; shot d1_bar0; talk marl; through 1 1 1; until at:m8.barricades 5
 at 287 86 262.2 -90 5; wait 50; shot d1_bar1
-at 297.4 86.0 260.8 17.1; look @m8.load.1; wait 10; hold j; wait 14; at 298.6 86 261.2 -105.7 15.8; wait 4; until m8.b.1 6; release
+at 297.4 86.0 260.8 17.1; look @m8.load.1; wait 10; hold j; wait 14; at 298.0 86 263.2 -109.4 15.1; until m8.b.1 8; release
 at 296.6 86 268.6; wait 6; talk m8.owner; through 3; until m8.b.coat 3
 at 293.4 86.0 265.4 65.0 8.9; wait 10; hold j; wait 14; at 297.6 86.0 264.9 -108.9 7.4; until m8.b.2 8; release
 at 295.6 86.0 260.6 113.2 18.5; wait 10; hold j; wait 14; at 299.0 86.0 262.2 -38.7 14.9; until m8.b.3 8; release

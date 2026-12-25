@@ -281,11 +281,11 @@ final class Darkness {
 				one.act(i % 2 == 0 ? "beckon" : "knock");
 			}
 
-			s.cast("tarn", Where.map(225.4, 100.0, 238.2, -90.0F)).act("think");
+			s.cast("tarn", Where.map(225.4, 100.0, 238.2, -90.0F)).act("think").talks = false;
 		} else {
 			Actor tarn = s.cast("tarn", Where.map(256.4, 91.0, 238.8, -60.0F));
 			tarn.hold("lantern");
-			tarn.act("beckon");
+			tarn.act("beckon").talks = false;
 		}
 
 		Fights.pack(s, "m8.p1", "fogjaw", Night.many(s, 2), Where.map(283.4, 86.0, 266.8, 0.0F));
@@ -300,8 +300,8 @@ final class Darkness {
 		}
 
 		Actor nilo = s.cast("nilo", Where.map(lamp.x + 1.6, 86.0, lamp.z - 2.8, 150.0F));
-		nilo.act("haul");
-		s.cast("bexa", Where.map(lamp.x + 3.6, 86.0, lamp.z - 0.6, 90.0F)).act("handsup");
+		nilo.act("haul").talks = false;
+		s.cast("bexa", Where.map(lamp.x + 3.6, 86.0, lamp.z - 0.6, 90.0F)).act("handsup").talks = false;
 		Movable beam = Force.movable(s, "m8.roof", "prop:stall_burnt", Where.map(lamp.x + 0.4, 86.0, lamp.z + 1.4, 30.0F), 1.4).size(1.0, 1.6);
 		beam.actor.attentive = false;
 	}

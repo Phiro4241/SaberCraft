@@ -110,6 +110,11 @@ public final class SheetHud implements HudElement {
 		return ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
+	/** Where such a line begins, at the top. */
+	public static float top(Ink ink, String words) {
+		return ink.height - 53.0F - high(ink, words) - raise;
+	}
+
 	/** A line low in the picture, on a breath of dark glass. */
 	static void thought(Ink ink, String words, float in) {
 		float wide = Math.min(320.0F, ink.width * 0.74F);

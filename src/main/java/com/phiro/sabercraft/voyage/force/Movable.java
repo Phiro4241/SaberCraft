@@ -289,6 +289,13 @@ public final class Movable {
 			}
 		}
 
+		Vec3 round = this.round(s, goal);
+
+		if (round != null) {
+			goal = round;
+			this.still = 0;
+		}
+
 		Vec3 off = goal.subtract(this.actor.pos());
 		double most = 0.5 / Math.sqrt(this.weight);
 		Vec3 speed = off.scale(0.28);
@@ -299,11 +306,45 @@ public final class Movable {
 		this.move(s);
 		this.actor.yaw = Mth.approachDegrees(this.actor.yaw, near != null ? near.where.yaw() : this.actor.yaw, 6.0F);
 
-		if (near != null && off.length() < 0.35 && ++this.still > 4) {
+		if (near != null && round == null && off.length() < 0.35 && ++this.still > 4) {
 			this.settle(s, near);
 		} else if (near == null) {
 			this.still = 0;
 		}
+	}
+
+	/** Whoever turns round with it stands in its way: past them then, on the side it is on. Null: the way there is straight. */
+	private @Nullable Vec3 round(VoyageSession s, Vec3 goal) {
+		if (!s.on(this.actor.place)) {
+			return null;
+		}
+
+		Vec3 me = s.pos();
+		Vec3 at = this.actor.pos();
+
+		if (at.y > me.y + 1.9 || at.y + this.actor.height < me.y) {
+			return null;
+		}
+
+		Vec3 way = goal.subtract(at).multiply(1.0, 0.0, 1.0);
+		double length = way.length();
+		Vec3 to = me.subtract(at).multiply(1.0, 0.0, 1.0);
+		double along = length < 0.5 ? 0.0 : to.dot(way) / length;
+
+		if (along <= 0.0 || along >= length) {
+			return null;
+		}
+
+		Vec3 ahead = way.scale(1.0 / length);
+		Vec3 beside = ahead.scale(along).subtract(to);
+		double room = this.actor.radius * 1.3 + 0.5;
+
+		if (beside.length() >= room) {
+			return null;
+		}
+
+		Vec3 side = beside.length() < 0.05 ? new Vec3(-ahead.z, 0.0, ahead.x) : beside.normalize();
+		return new Vec3(me.x, goal.y, me.z).add(side.scale(room + 0.5)).add(ahead.scale(0.4));
 	}
 
 	private void settle(VoyageSession s, Slot slot) {

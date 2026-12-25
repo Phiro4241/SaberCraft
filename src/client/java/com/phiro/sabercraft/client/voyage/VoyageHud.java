@@ -60,6 +60,8 @@ public final class VoyageHud implements HudElement {
 	private static @Nullable Passing hint;
 	/** How high the lines low in the picture stand by now. */
 	private static float lift;
+	/** Whether what the use key does now stands under the crosshair. */
+	private static boolean asked;
 	private static @Nullable Passing title;
 	private static final List<Passing> toasts = new ArrayList<>();
 	private static final List<Passing> lines = new ArrayList<>();
@@ -206,6 +208,8 @@ public final class VoyageHud implements HudElement {
 		if (plain && client.gui.screen() == null) {
 			GameInk ink = new GameInk(graphics);
 			float time = (VoyageClient.age() + partial) / 20.0F;
+
+			asked = false;
 
 			if (!com.phiro.sabercraft.client.voyage.flight.FlightClient.flying()) {
 				goals(ink, partial, time);
@@ -372,6 +376,7 @@ public final class VoyageHud implements HudElement {
 			return;
 		}
 
+		asked = true;
 		Component words = target.actor() != null ? name(target.actor()) : VoyageClient.text("use." + target.thing().text());
 		HudArt.prompt(ink, client.options.keyUse.getTranslatedKeyMessage().getString(), words.getString(), target.thing() != null && target.thing().hold() > 0, VoyageInput.held(target, partial));
 	}
@@ -388,6 +393,11 @@ public final class VoyageHud implements HudElement {
 
 	/** A line low in the picture, over those that are there already. */
 	private static void low(GameInk ink, String words, float in) {
+		// (Not across what the use key does now, nor across the crosshair: over both then.)
+		if (asked && SheetHud.top(ink, words) - lift < ink.height / 2.0F + 34.0F) {
+			lift = Math.max(lift, SheetHud.top(ink, words) + SheetHud.high(ink, words) - 6.0F - (ink.height / 2.0F - 14.0F));
+		}
+
 		HudArt.low(ink, words, in, lift);
 		lift += SheetHud.high(ink, words);
 	}

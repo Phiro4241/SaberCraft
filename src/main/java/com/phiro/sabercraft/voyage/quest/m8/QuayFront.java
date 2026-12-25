@@ -183,7 +183,7 @@ final class QuayFront {
 		s.shake(0.35, 24);
 		Actor crab = Fights.foe(s, "m8.crab", "limecrab", Where.of("town.slip.middle").facing(90.0F));
 		Fights.group(crab, "m8.slip");
-		Fights.tough(crab, Night.help(s) ? 0.6F : s.has("c2.nets") ? 0.7F : 1.0F, 1.0F);
+		Fights.tough(crab, Night.help(s) ? 0.7F : s.has("c2.nets") ? 1.3F : 1.0F, 1.0F);
 		Fights.attack(crab);
 
 		if (s.has("c2.nets")) {
@@ -214,7 +214,7 @@ final class QuayFront {
 				s.sound("voyage.rope_creak", crab.pos(), 1.6F, 0.8F);
 
 				if (crab.brain instanceof Foe foe) {
-					foe.stun(s, 130);
+					foe.stun(s, 110);
 				}
 
 				s.hint("hint.m8.net");
