@@ -54,7 +54,7 @@ public final class Lamp {
 
 	/** Far out, over the fog: a red light, and somebody who holds it. */
 	static void red(VoyageSession s) {
-		Actor he = s.cast("m6.red", "jorin", Where.map(389.0, 82.6, 371.0, 74.0F));
+		Actor he = s.cast("m6.red", "jorin", Where.map(405.0, 81.9, 375.8, 74.0F));
 		he.attentive = false;
 		he.name = "";
 		he.hold("ringsaber");

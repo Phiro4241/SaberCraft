@@ -1,6 +1,5 @@
 # Mission 5: the ring of stones. (Phase 34)
 
-$m5.ring.blade = Er hat sie zwischen euch hingelegt. In die Mitte, sehr genau. | He has laid it down between you. In the middle, very precisely.
 
 == m5.ring
 ~: Er hört auf zu summen. Er dreht sich nicht um. | He stops humming. He doesn't turn round.

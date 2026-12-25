@@ -963,6 +963,11 @@ public final class VoyageSession {
 		return this.spot(new Spot(id, at.place(), at.at().add(0.0, 1.1, 0.0)));
 	}
 
+	/** The same exactly there, in whatever place that is (aboard, while the quest goes on outside). */
+	public Spot spot(String id, Where at) {
+		return this.spot(new Spot(id, at.place(), at.at()));
+	}
+
 	public Spot spot(Spot spot) {
 		spot.quest = this.current;
 		this.spots.put(spot.id, spot);

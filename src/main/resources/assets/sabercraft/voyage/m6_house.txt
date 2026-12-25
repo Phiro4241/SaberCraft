@@ -13,7 +13,6 @@ $m6.thing.theatre = Eintrittskarten, von Hand gemalt. „Heute: Das Ungeheuer vo
 $m6.thing.scope = Das Fernrohr ist festgeschraubt. Es zeigt nach Westen, dem letzten Schiff nach. Ins Messing geritzt: NICHT ANFASSEN. J. | The telescope is screwed tight. It points west, after the last ship. Scratched into the brass: HANDS OFF. J.
 $m6.thing.cradle = Eine Wiege neben einem Bett für Erwachsene. Am Rand Kerben, wie man Nächte zählt. Bei vierzig war es wohl geschafft. | A cradle beside a grown-up's bed. Notches on the rim, the way you'd count nights. At forty, it seems, the worst was over.
 $m6.thing.hideout = Eine Decke vor einem Loch unter der Treppe. Drinnen Kekskrümel, hart wie Kies. An der Wand steht: BESETZT. | A blanket across a hole under the stairs. Inside, biscuit crumbs as hard as gravel. On the wall it says: OCCUPIED.
-$m6.thing.four = Oben fängt etwas an zu spielen. Drei Töne. Dann hakt es. | Upstairs something starts to play. Three notes. Then it sticks.
 $m6.creak = Über dir geht jemand. Zwei Schritte. Dann nicht mehr. | Someone is walking about above you. Two steps. Then no more.
 $m6.box.look = Die Walze ist heil. Es fehlen nur die Räder, und die liegen alle in der Schublade. Als hätte sie jemand für später aufgehoben. | The drum is sound. Only the wheels are missing, and they're all in the drawer. As if someone had been keeping them for later.
 $m6.box.done = Sie spielt. Bis zum Schluss. | It plays. All the way to the end.

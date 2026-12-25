@@ -85,7 +85,7 @@ public final class House {
 
 		if (seen == 2) {
 			// Over one's head.
-			s.after(110, () -> steps(s));
+			s.after(170, () -> steps(s));
 		}
 	}
 

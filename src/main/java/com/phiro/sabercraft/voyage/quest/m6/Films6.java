@@ -234,7 +234,7 @@ public final class Films6 {
 				.at(16, s -> Sit.gesture(s, 0))
 				.at(4, Lamp::burns)
 				.show(5, s -> s.sound("voyage.fire_loop", Lamp.LAMP.at(), 0.5F, 1.2F))
-				.shot(92, Point.by("wenna", 0.9, 1.62, 1.25), Point.by("wenna", 0.0, 1.58, 0.0), Point.by("wenna", 0.8, 1.6, 1.12), Point.by("wenna", 0.0, 1.58, 0.0)).fov(0.6).free()
+				.shot(92, Point.by("wenna", 0.9, 1.5, 1.35), Point.by("wenna", 0.0, 1.4, 0.0), Point.by("wenna", 0.8, 1.48, 1.22), Point.by("wenna", 0.0, 1.41, 0.0)).fov(0.6).free()
 				.at(10, s -> with(s, "wenna", a -> a.act("warm")))
 				.at(88, s -> with(s, "wenna", a -> a.act("")));
 	}

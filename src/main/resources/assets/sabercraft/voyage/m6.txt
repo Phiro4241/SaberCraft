@@ -29,6 +29,7 @@ $use.m6.sit = Dich dazusetzen | Take a seat
 $use.m6.look = Ansehen | Look
 $use.m6.gate = Klopfen | Knock
 $use.m6.box = Aufmachen | Open
+$use.m6.wheels = Die Räder einsetzen | Fit the wheels
 $use.m6.hide = Hier verstecken | Hide here
 $use.m6.whistle = Zurückpfeifen | Whistle back
 $use.m6.frame = Mit der Hand darüberfahren | Run your hand over it

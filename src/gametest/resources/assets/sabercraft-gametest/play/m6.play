@@ -20,7 +20,7 @@ at 303.4 85 357.9 180 12; wait 5; use m6.thing.table; wait 40
 at 303.6 85 361.4 -40 12; wait 5; use m6.thing.cup; wait 40
 tp house.dorm.window; wait 5; use m6.thing.beds; wait 80
 expect at:m6.box
-tp house.musicbox; wait 20; use m6.box; wait 30; ui solve
+tp house.musicbox; wait 20; use m6.box; wait 40; use m6.box; wait 30; ui solve
 until at:m6.seek 30
 wait 20; watch 40; wait 40
 at 291 85 354.6 90 20; wait 5

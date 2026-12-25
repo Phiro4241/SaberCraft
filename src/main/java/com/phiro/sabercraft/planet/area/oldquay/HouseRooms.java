@@ -104,7 +104,7 @@ final class HouseRooms {
 		light(this.c, 306.8, GROUND + 0.5, 363.9, 13);
 	}
 
-	/** Inside {@code house.candle}: somebody has been here and has lit three lamps: by the stove, on the landing, beside the music box. */
+	/** Inside {@code house.candle}: somebody has been here and has lit the lamps: by the stove, on the landing, beside the music box, on the stairs. */
 	void candle() {
 		for (Lamp l : this.lamps) {
 			boolean stove = l.id.equals("lamp_table") && l.y < FIRST;
@@ -117,8 +117,9 @@ final class HouseRooms {
 			}
 		}
 
-		// (What of it falls on the lowest steps of the upper flight.)
-		light(this.c, 289.5, FIRST + 2, 361.5, 11);
+		// And one that somebody has set down on the lowest step of the upper flight.
+		Building.lamp(this.c, "lantern", 289.45, FIRST + 1, 360.3, 25);
+		light(this.c, 289.5, FIRST + 2, 361.5, 13);
 	}
 
 	/** A light in the cell, or in the nearest free one round it. */

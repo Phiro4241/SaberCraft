@@ -112,3 +112,8 @@ heard; shot m5_above
 through 1 1 1
 until done:m5 60
 expect skill.push
+# and straight on into the next one: supper
+until at:m6.supper 40
+wait 80; shot m6_begins
+use m6.sit
+heard; shot m6_table

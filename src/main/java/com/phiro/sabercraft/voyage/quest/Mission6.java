@@ -55,12 +55,12 @@ public final class Mission6 {
 
 		quest.stage("supper")
 				.at("falcon:bunk")
-				.goal(s -> Supper.seat().at())
+				.goal("falcon:couch.1")
 				.hour(20.6)
 				.enter(s -> {
 					Supper.table(s);
 					Supper.people(s);
-					s.spot("m6.sit", Supper.seat().at().add(0.0, 0.3, 0.0)).text("m6.sit").radius(0.9F).then(Mission6::eats);
+					s.spot("m6.sit", Supper.seat().plus(0.0, 0.3, 0.0)).text("m6.sit").radius(0.9F).then(Mission6::eats);
 
 					if (!s.has("m6.began")) {
 						s.set("m6.began");
@@ -334,12 +334,18 @@ public final class Mission6 {
 
 	/** The wheels lie in the drawer; whoever puts them back hears it to the end. */
 	private static void box(VoyageSession s) {
-		s.spot("m6.box", MUSICBOX.at()).text("m6.box").radius(0.8F).reach(3.2F).then(x -> {
-			if (!x.has("m6.box.looked")) {
+		if (!s.has("m6.box.looked")) {
+			s.spot("m6.box", MUSICBOX.at()).text("m6.box").radius(0.8F).reach(3.2F).then(x -> {
 				x.set("m6.box.looked");
+				x.unspot("m6.box");
+				x.sound("voyage.cloth_flap", MUSICBOX.at(), 0.4F, 1.7F);
 				x.bark("me", "m6.box.look");
-			}
+				x.after(12, () -> box(x));
+			});
+			return;
+		}
 
+		s.spot("m6.box", MUSICBOX.at()).text("m6.wheels").radius(0.8F).reach(3.2F).then(x -> {
 			Games.open(x, "gears", "m6.box", 2, y -> {
 				y.set("tmp.plays");
 				y.unspot("m6.box");
@@ -358,11 +364,11 @@ public final class Mission6 {
 		s.cast("dax", Where.map(314.6, 80.6, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
 		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
 		Supper.late(s);
-		s.spot("m6.plate", Supper.seat().at().add(0.0, 0.5, -1.2)).text("m6.look").radius(0.7F).then(x -> {
+		s.spot("m6.plate", Supper.seat().plus(0.0, 0.5, -1.2)).text("m6.look").radius(0.7F).then(x -> {
 			x.unspot("m6.plate");
 			x.bark("me", "m6.late.plate");
 		});
-		s.spot("m6.bed", Where.of("falcon:bunk").plus(0.0, 0.7, 0.0).at()).text("m6.bed").radius(1.0F).hold(10).then(x -> {
+		s.spot("m6.bed", Where.of("falcon:bunk").plus(-1.6, 0.9, 0.0)).text("m6.bed").radius(1.0F).hold(10).then(x -> {
 			x.unspot("m6.bed");
 			x.fade(24, 50, 10, "");
 			x.after(40, () -> x.next("m6", "home"));

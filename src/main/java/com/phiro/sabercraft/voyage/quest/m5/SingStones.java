@@ -177,6 +177,11 @@ public final class SingStones {
 			return;
 		}
 
+		if (!s.has("m5.stones.looked") && !s.has("m5.stones.first") && s.near("ruin.stone.3", 11.0)) {
+			s.set("m5.stones.looked");
+			s.bark("me", "m5.stones.look");
+		}
+
 		if (s.has("m5.stones.first")) {
 			if (!s.timer("m5.stones.again") && !s.timer("m5.stones.busy") && s.near("ruin.stone.5", 14.0)) {
 				answer(s);
