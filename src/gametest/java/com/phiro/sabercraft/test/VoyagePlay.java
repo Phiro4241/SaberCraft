@@ -246,7 +246,12 @@ public final class VoyagePlay {
 				int answer = (int) number(words, 1, 1) - 1;
 				this.say(answer);
 			}
-			case "next" -> this.say(-1);
+			case "next" -> {
+				// (Where answers are offered one of them has to be taken.)
+				if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk && talk.answersForTest() == 0)) {
+					this.say(-1);
+				}
+			}
 			case "through" -> this.through(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
 			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));

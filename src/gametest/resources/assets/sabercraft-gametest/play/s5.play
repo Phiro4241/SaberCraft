@@ -14,8 +14,8 @@ wait 10; expect at:s5.voice
 wait 30; shot s5_goal
 # near it: the comlink counts
 hour 19.6
-at 120 ~ 600 -110 5; wait 60; shot s5_far
-at 186 ~ 660 40 5; wait 60; shot s5_near
+at 120 ~ 600 -47 5; wait 60; shot s5_far
+at 186 ~ 660 130 5; wait 60; shot s5_near
 wait 70; shot s5_near2
 mark w.hatch 175.6 ~ 632.8 0; at 183 ~ 631 90 10; go w.hatch 12; wait 20
 expect at:s5.hatch
@@ -24,7 +24,7 @@ shot s5_hatch
 at 164.5 44 634.5 90 5; wait 30; shot s5_dark1
 hold w; wait 20; release w; look 0 5; hold w; wait 30; release w; look 180 5; hold w; wait 50; release w; wait 10; shot s5_dark_steps
 look 90 5; hold w; wait 40; release w; wait 90; shot s5_dark_wait
-by s5.look.chess; shot s5_l_chess; use s5.look.chess; wait 30; shot s5_l_chess2; wait 80
+at 164.2 44 636.6 47 14; shot s5_l_chess; use s5.look.chess; wait 30; shot s5_l_chess2; wait 80
 by s5.look.bed; shot s5_l_bed; use s5.look.bed; wait 80
 by s5.look.desk; shot s5_l_desk; use s5.look.desk; wait 80
 by s5.look.strokes; shot s5_l_strokes; use s5.look.strokes; wait 80
@@ -40,22 +40,22 @@ by s5.tank; use s5.tank; wait 60; expect s5.oil
 by s5.wheel; use s5.wheel; wait 60; expect !s5.runs
 by s5.air; shot s5_air; use s5.air; wait 60; expect s5.air
 by s5.wheel; use s5.wheel; wait 60; expect !s5.runs
-by s5.switch.light; use s5.switch.light; wait 5; use s5.switch.horns; wait 5; shot s5_switches
+at 163.7 38 636 -5 5; use s5.switch.light; wait 5; use s5.switch.horns; wait 5; shot s5_switches
 by s5.wheel; use s5.wheel; wait 30; expect s5.runs; shot s5_runs_dark; wait 60
-by s5.switch.nine; use s5.switch.nine; wait 6; shot s5_bang; wait 60; expect !s5.runs
-by s5.switch.nine; use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
+at 163.7 38 636 -5 5; use s5.switch.nine; wait 6; shot s5_bang; wait 60; expect !s5.runs
+at 163.7 38 636 -5 5; use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
 shot s5_light; wait 60; shot s5_wakes
 until at:s5.nine 20
 wait 60
-at 166 38 626 -90 5; wait 20; shot s5_core_door
+at 167.3 38 626 -90 5; wait 20; shot s5_core_door
 at 170.6 38 625.6 -120 -10; heard 12; shot s5_core1
-next; next; shot s5_core2
-through 1 1 1 1; wait 10; expect at:s5.tape
+answer 1; wait 10; shot s5_core2
+through 1 1 1; wait 10; expect at:s5.tape
 wait 20; by s5.tape; wait 40; shot s5_tape
 quit; wait 30; again; wait 60; expect at:s5.tape; shot s5_again
 by s5.tape; use s5.tape; heard 10; next; next; shot s5_tape_talk
 through 2 1; wait 10; expect at:s5.horns; shot s5_horns_goal
-by s5.switch.light; use s5.switch.light; wait 10; use s5.switch.horns
+at 163.7 38 636 -5 5; use s5.switch.light; wait 10; use s5.switch.horns
 until at:s5.steps 20
 wait 30; shot s5_steps_dark; wait 60; shot s5_steps_dark2
 # out, walked
