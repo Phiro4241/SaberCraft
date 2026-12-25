@@ -14,6 +14,8 @@ public final class Crab extends Foe {
 	/** Bit of {@link Actor#state}: still a rock; lying on its back. */
 	public static final int ROCK = 1;
 	public static final int OVER = 2;
+	/** It runs home sideways. */
+	public static final int SIDLES = 4;
 	private static final double WAKES = 5.0;
 
 	private boolean rock = true;
@@ -64,11 +66,13 @@ public final class Crab extends Foe {
 
 		if (distance > 16.0 && !this.relentless || at.distanceTo(this.home) > 22.0 && !this.relentless) {
 			// Back to its place, and a rock again.
+			a.state |= SIDLES;
+
 			if (this.go(s, this.home, this.kind.run(), 0.7)) {
 				this.rock = true;
 				this.squad.alarm = Squad.Alarm.CALM;
 				this.calm();
-				a.state |= ROCK;
+				a.state = a.state & ~SIDLES | ROCK;
 				a.act("sleep");
 				a.health = a.maxHealth;
 			}
@@ -76,6 +80,7 @@ public final class Crab extends Foe {
 			return;
 		}
 
+		a.state &= ~SIDLES;
 		s.threat(50);
 		// It turns slowly: go round it.
 		this.face(s.eye(), 3.2F);

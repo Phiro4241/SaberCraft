@@ -37,7 +37,8 @@ import com.phiro.sabercraft.voyage.Actor;
  * right as the act begins), {@code spin=120} (degrees a second), {@code head=40}, {@code look=-20},
  * {@code detail=1}, {@code view=30:10:1:0.9} (camera round it, down, how near,
  * at which share of its height), {@code progress=},
- * {@code state=}, {@code enemy=1}, {@code label=...}.
+ * {@code state=}, {@code enemy=1}, {@code label=...}, {@code wind=14} (a wind-up of so many ticks:
+ * its progress runs), {@code hour=23} (the sky behind it), {@code dim=0.3} (how much of the light is left).
  */
 final class ActorSheet {
 	/** One picture. */
@@ -52,6 +53,8 @@ final class ActorSheet {
 		float near;
 		float middle;
 		float size;
+		double hour = 13.0;
+		float dim = 1.0F;
 	}
 
 	private ActorSheet() {
@@ -126,6 +129,9 @@ final class ActorSheet {
 		int react = 0;
 		float reactYaw = 0.0F;
 		float spin = 0.0F;
+		float wind = 0.0F;
+		double hour = 13.0;
+		float dim = 1.0F;
 
 		for (int i = 1; i < words.length; i++) {
 			int eq = words[i].indexOf('=');
@@ -153,6 +159,9 @@ final class ActorSheet {
 				case "progress" -> actor.progress = Float.parseFloat(value);
 				case "state" -> actor.state = Integer.parseInt(value);
 				case "enemy" -> actor.flags = 2;
+				case "wind" -> wind = Float.parseFloat(value);
+				case "hour" -> hour = Double.parseDouble(value);
+				case "dim" -> dim = Float.parseFloat(value);
 				case "label" -> label = value.replace('_', ' ');
 				default -> throw new IllegalArgumentException(words[i]);
 			}
@@ -190,6 +199,11 @@ final class ActorSheet {
 		for (float goalAge : ages) {
 			while (at < goalAge - 1.0E-4F) {
 				float step = Math.min(1.0F / 40.0F, goalAge - at);
+
+				if (wind > 0.0F) {
+					actor.progress = Math.min(1.0F, (at + step) * 20.0F / wind);
+				}
+
 				actor.frame(step);
 				at += step;
 				actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
@@ -198,6 +212,8 @@ final class ActorSheet {
 
 			Cell cell = new Cell();
 			cell.yaw = yaw;
+			cell.hour = hour;
+			cell.dim = dim;
 			cell.down = down;
 			cell.near = near;
 			cell.size = Math.max(1.0F, actor.height());
@@ -268,15 +284,16 @@ final class ActorSheet {
 	private static int[] render(Cell cell, int w, int h, BlockQuads.Texture floor, BlockQuads.Texture atlas) {
 		double[] e = eye(cell);
 		// (The figure looks to +z; the camera looks back at it.)
-		Raster raster = new Raster(w, h, new Vec3(e[0], e[1], e[2]), 180.0 + cell.yaw, cell.down, FOV, new Sky(13.0, -1.0, false));
-		float shift = cell.ground - Mth.floor(cell.ground / 2.0F) * 2.0F;
+		Raster raster = new Raster(w, h, new Vec3(e[0], e[1], e[2]), 180.0 + cell.yaw, cell.down, FOV, new Sky(cell.hour, -1.0, false));
+		// (Tiles of half a block, for what is large of blocks, for the largest of four.)
+		float s = cell.size < 4.0F ? 0.5F : cell.size < 12.0F ? 1.0F : 4.0F;
+		float shift = cell.ground - Mth.floor(cell.ground / (4.0F * s)) * 4.0F * s;
 
 		for (int x = -5; x < 5; x++) {
 			for (int z = -6; z < 6; z++) {
-				float s = 0.5F;
 				float fx = x * s;
-				float fz = z * s - shift + 1.0F;
-				float shade = (x + z & 1) == 0 ? 0.46F : 0.56F;
+				float fz = z * s - shift + 2.0F * s;
+				float shade = ((x + z & 1) == 0 ? 0.46F : 0.56F) * cell.dim;
 				raster.quad(new float[] {fx, 0, fz, fx, 0, fz + s, fx + s, 0, fz + s, fx + s, 0, fz}, new float[] {0, 0, 0, 1, 1, 1, 1, 0}, floor, 0xFFFFFF,
 						new float[] {shade, shade, shade, shade}, false);
 			}
@@ -285,7 +302,12 @@ final class ActorSheet {
 		for (int i = 0; i < cell.xyz.size(); i++) {
 			int[] look = cell.look.get(i);
 			MeshBuilder.Layer layer = MeshBuilder.Layer.values()[look[0]];
-			float light = look[2] == 1 || layer != MeshBuilder.Layer.SOLID ? 1.0F : Float.intBitsToFloat(look[3]);
+			float light = look[2] == 1 || layer != MeshBuilder.Layer.SOLID ? 1.0F : Float.intBitsToFloat(look[3]) * cell.dim;
+
+			if (layer == MeshBuilder.Layer.GLASS) {
+				light = cell.dim;
+			}
+
 			float[] lights = {light, light, light, light};
 
 			if (layer == MeshBuilder.Layer.SOLID) {

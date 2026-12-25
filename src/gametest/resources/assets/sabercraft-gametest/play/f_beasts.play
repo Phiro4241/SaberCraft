@@ -1,0 +1,29 @@
+# Phase 34: the great beasts and the machine on open ground, begun, beaten and begun anew.
+enter -
+hour 14
+at 400.5 52 511 0 0
+wait 40
+normal; skill 5 0.15; skills skill
+draw; bacta 3; fresh
+quick on
+duel crab
+bot 170 tmp.won
+tally
+expect tmp.won
+mother leaves
+until tmp.left 25
+die
+wait 20
+draw; bacta 3; fresh
+duel warden
+bot 170 tmp.won
+tally
+tallied anchor 2
+die
+wait 20
+draw; bacta 3; fresh
+duel oldtooth
+bot 140 tmp.won
+tally
+tallied move.pounce 3
+quick off

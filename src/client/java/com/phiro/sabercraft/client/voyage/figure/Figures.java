@@ -182,8 +182,39 @@ public final class Figures {
 		return groups;
 	}
 
+	/**
+	 * How high the ground is under a point of the place (its own coordinates), between {@code up} above
+	 * and {@code down} below it; NaN where there is none.
+	 */
+	public static double floor(double x, double y, double z, double up, double down, BlockPos.MutableBlockPos at) {
+		BlockAndLightGetter in = level;
+
+		if (in == null) {
+			return y;
+		}
+
+		int bx = Mth.floor(corner.getX() + x);
+		int bz = Mth.floor(corner.getZ() + z);
+		double top = corner.getY() + y + up;
+
+		for (int by = Mth.floor(top); by >= Mth.floor(top - up - down) - 1; by--) {
+			at.set(bx, by, bz);
+			var shape = in.getBlockState(at).getCollisionShape(in, at);
+
+			if (!shape.isEmpty()) {
+				double h = by + shape.max(net.minecraft.core.Direction.Axis.Y);
+
+				if (h <= top + 1.0E-3) {
+					return h - corner.getY() < y - down ? Double.NaN : h - corner.getY();
+				}
+			}
+		}
+
+		return Double.NaN;
+	}
+
 	/** One light for the whole figure, soft from block to block. */
-	static int light(ActorView a, float height, BlockPos.MutableBlockPos at) {
+	public static int light(ActorView a, float height, BlockPos.MutableBlockPos at) {
 		BlockAndLightGetter in = level;
 
 		if (in == null) {

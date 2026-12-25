@@ -66,7 +66,9 @@ import com.phiro.sabercraft.voyage.Where;
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
- * duel ring|hammer [phase]              a great opponent there, the fight begins (flag tmp.won when beaten)
+ * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
+ * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
+ * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
  * easy / normal / hard                 the difficulty
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
@@ -168,7 +170,10 @@ public final class VoyagePlay {
 				this.context.waitTicks(4);
 			}
 			case "use" -> {
-				this.context.runOnClient(client -> VoyageClient.send("use", first));
+				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
+				String spot = !first.endsWith("*") ? first : this.<String>compute(s -> s.actors().stream().map(x -> x.key)
+						.filter(x -> x.startsWith(first.substring(0, first.length() - 1))).findFirst().orElse(first));
+				this.context.runOnClient(client -> VoyageClient.send("use", spot));
 				this.context.waitTicks(4);
 			}
 			case "answer" -> {
@@ -250,9 +255,16 @@ public final class VoyagePlay {
 			}
 			case "tell" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(s -> VoyageProps.tell(s, first)));
 			case "let" -> this.context.getInput().releaseKey(key(first));
+			case "quick" -> this.context.runOnClient(client -> {
+				boolean on = first.equals("on");
+				client.options.renderDistance().set(on ? 2 : 10);
+				client.getWindow().setWindowed(on ? 256 : 854, on ? 144 : 480);
+			});
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));
+			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
+			case "bring" -> this.server(s -> SaberCraft.LOGGER.info("PLAY bring {}: {}", first, com.phiro.sabercraft.voyage.Wildlife.bring(s, first)));
 			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));
 			case "guard" -> {
 				if (first.equals("on")) {
@@ -297,6 +309,14 @@ public final class VoyagePlay {
 				}
 			}
 			case "fresh" -> this.server(VoyageBot::fresh);
+			case "mother" -> this.server(s -> {
+				// What becomes of the great crab after the fight.
+				if (first.equals("leaves")) {
+					TestArenas.mother.leaves(s, s.actor("boss").where().step(0.0, 0.0, 12.0).at(), x -> x.set("tmp.left"));
+				} else {
+					TestArenas.mother.dies(s);
+				}
+			});
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
 			case "cast" -> this.server(s -> {
@@ -792,6 +812,11 @@ public final class VoyagePlay {
 	}
 
 	private void duel(String kind, int phase) {
+		if (List.of("crab", "warden", "oldtooth").contains(kind)) {
+			this.server(s -> TestArenas.duel(s, kind, phase));
+			return;
+		}
+
 		this.server(s -> {
 			com.phiro.sabercraft.voyage.Kit.hands(s, true);
 			Vec3 look = Vec3.directionFromRotation(0.0F, s.player().getYRot());

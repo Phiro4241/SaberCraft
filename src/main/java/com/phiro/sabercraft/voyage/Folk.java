@@ -82,6 +82,19 @@ public final class Folk {
 		kind("dockdroid", 0.46F, 1.85F, "");
 		kind("repair", 0.26F, 0.95F, "");
 		kind("probe", 0.45F, 2.1F, "");
+		// The beasts.
+		kind("strider", 0.7F, 3.2F, "");
+		kind("fogjaw", 0.42F, 0.95F, "");
+		kind("gull", 0.2F, 0.42F, "");
+		kind("cat", 0.2F, 0.42F, "");
+		kind("crab", 0.75F, 1.15F, "");
+		kind("crabmother", 2.6F, 3.8F, "");
+		kind("ray", 1.5F, 0.6F, "");
+		kind("singer", 7.0F, 6.0F, "");
+		kind("calf", 0.9F, 1.6F, "");
+		kind("warden", 1.2F, 2.6F, "");
+		kind("anchor", 0.7F, 1.3F, "");
+		kind("oldtooth", 1.0F, 2.3F, "");
 		kind("interrogator", 0.32F, 1.75F, "");
 	}
 

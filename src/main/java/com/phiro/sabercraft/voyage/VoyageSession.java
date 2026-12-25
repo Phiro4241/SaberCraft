@@ -684,6 +684,12 @@ public final class VoyageSession {
 		this.data.remove(TideHold.class);
 	}
 
+	/** How bad the weather is meant to be now (0..1). */
+	public float weather() {
+		Quest.Stage by = this.ruling(stage -> !Float.isNaN(stage.weather));
+		return by != null ? by.weather : this.weather;
+	}
+
 	/** How bad the weather gets (0..1), gradually. */
 	public void weather(float weather) {
 		this.weather = weather;

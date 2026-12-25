@@ -1,0 +1,7 @@
+# The creatures of the dry sea: words on the screen.
+
+$use.pet = Streicheln | Stroke
+$who.crabmother = Die Alte im Kalk | The Old One in the Lime
+$who.warden = Der Wärter | The Warden
+$who.oldtooth = Altzahn | Old Tooth
+$who.oldtooth.sub = Er kennt den Nebel länger als jede Lampe | He has known the fog longer than any lamp

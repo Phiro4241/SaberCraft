@@ -15,6 +15,9 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * and a blade just lit makes them start back for a moment. Alone at last, they run.
  */
 public final class Jaw extends Foe {
+	/** Bit of {@link Actor#state}: the fog stands over it, it swims. */
+	public static final int SWIMS = 1;
+
 	private double ring = 9.0;
 	private boolean left;
 	private int scared;
@@ -35,6 +38,11 @@ public final class Jaw extends Foe {
 	@Override
 	protected void think(VoyageSession s) {
 		Actor a = this.actor;
+
+		if ((this.now + a.id) % 10 == 0) {
+			double deep = VoyageSession.tideHeight(s.tide()) - a.y;
+			a.state = deep > ((a.state & SWIMS) != 0 ? 1.4 : 2.0) ? a.state | SWIMS : a.state & ~SWIMS;
+		}
 
 		if (this.flees) {
 			double dx = a.x - s.pos().x;
