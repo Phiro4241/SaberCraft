@@ -176,7 +176,8 @@ final class DuskCore {
 		Soft.ring(c, X, Z, Plans.RING_IN, Plans.RING_OUT, 0.0, 360.0, y, top, Soft.AIR);
 		Soft.ring(c, X, Z, Plans.RING_IN, Plans.RING_OUT, 0.0, 360.0, y - 1, y - 1, (x, yy, z) -> {
 			double r = Math.hypot(x + 0.5 - X, z + 0.5 - Z);
-			return r < Plans.RING_IN + 0.9 || r >= Plans.RING_OUT - 0.9 ? OsmaraBlocks.WARD_TILE.state() : Blocks.CONCRETE.white().defaultBlockState();
+			return r < Plans.RING_IN + 0.9 || r >= Plans.RING_OUT - 0.9 ? OsmaraBlocks.WARD_TILE.state() : (int) (Soft.angle(X, Z, x + 0.5, z + 0.5) / 7.5) % 2 == 0 ? Blocks.CONCRETE.white().defaultBlockState()
+					: Blocks.SMOOTH_QUARTZ.defaultBlockState();
 		});
 
 		// The inner wall is the hall's: dark plates, covered with white; here and there a cover is missing.
@@ -218,7 +219,8 @@ final class DuskCore {
 		Soft.fill(c, room, TOP, 163, Blocks.AIR);
 		Soft.fill(c, room, TOP - 1, TOP - 1, (x, y, z) -> {
 			double r = Math.hypot(x + 0.5 - X, z + 0.5 - Z);
-			return r < 3.0 ? Blocks.GLASS.defaultBlockState() : r < 4.2 ? OsmaraBlocks.IMP_PANEL.state() : Blocks.CONCRETE.white().defaultBlockState();
+			return r < 3.0 ? Blocks.GLASS.defaultBlockState() : r < 4.2 ? OsmaraBlocks.IMP_PANEL.state() : r > 7.4 && r < 8.4 || r > 10.7 ? OsmaraBlocks.WARD_TILE.state()
+					: (r < 7.5 ? Blocks.SMOOTH_QUARTZ : Blocks.CONCRETE.white()).defaultBlockState();
 		});
 		Soft.ring(c, X, Z, 12.0, 13.5, 0.0, 360.0, TOP + 1, TOP + 4, (x, y, z) -> {
 			double r = Math.hypot(x + 0.5 - X, z + 0.5 - Z);

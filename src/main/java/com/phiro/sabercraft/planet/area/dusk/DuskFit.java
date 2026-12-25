@@ -436,6 +436,12 @@ final class DuskFit {
 		c.prop("dusk_tea_chair", 627.4, y, 93.6, -100.0F);
 		c.prop("dusk_low_table", 627.4, y, 91.6, 0.0F, 2);
 		c.prop("dusk_slippers", 629.6, y, 95.6, 0.0F, 0);
+		c.prop("dusk_rug", 629.4, y, 92.2, 0.0F, 1);
+		c.prop("dusk_plant", 632.8, y, 95.4, 0.0F, 1);
+		c.prop("dusk_plant", 626.0, y, 90.2, 0.0F, 2);
+		c.prop("dusk_lamp", 633.4, y, 94.9, 0.0F);
+		wall(c, "drawings", 632.4, y + 1.0, 90.4, Direction.EAST, 2);
+		c.prop("dusk_basket", 631.4, y, 89.4, 0.0F);
 		wall(c, "dusk_chart", 629.0, y + 1.0, 91.2, Direction.WEST, 0);
 		wall(c, "fort_scratch", 629.0, y + 0.9, 93.4, Direction.WEST, 3);
 		wall(c, "dusk_speaker", 629.5, y + 3.0, 92.0, Direction.EAST, 0);
@@ -580,6 +586,20 @@ final class DuskFit {
 		}
 
 		wall(c, "notices", 690.0, y + 1.0, 38.0, Direction.NORTH, 1);
+		// They try to make it nice: rugs, a wall of pictures, a long shelf with what they brought from home.
+		c.prop("dusk_rug", 692.6, y, 44.6, 0.0F, 1);
+		c.prop("dusk_low_table", 692.4, y, 43.8, 0.0F, 1);
+		c.prop("dusk_seat", 689.2, y, 44.8, -110.0F, 1);
+		c.prop("dusk_lamp", 688.0, y, 46.0, 0.0F);
+		Building.light(c, 688.6, y + 2, 45.6, 11);
+		wall(c, "clock_wall", 693.0, y + 2.0, 39.0, Direction.NORTH, 0);
+		wall(c, "dusk_picto", 697.6, y + 2.2, 43.0, Direction.EAST, 2);
+		wall(c, "bookcase", 688.0, y, 38.6, Direction.WEST, 1);
+		wall(c, "awning_2", 697.4, y + 2.6, 44.6, Direction.EAST, 0);
+		c.prop("dusk_plant", 698.6, y, 41.8, 0.0F, 1);
+		c.prop("dusk_plant", 698.8, y, 37.8, 0.0F, 2);
+		c.prop("meal", 690.4, y + 0.76, 39.4, 20.0F, 1);
+		c.prop("plates", 696.2, y + 0.76, 42.6, 0.0F, 0);
 		wall(c, "dusk_speaker", 697.6, y + 3.0, 39.0, Direction.NORTH, 0);
 		wall(c, "picture", 696.4, y + 1.6, 39.0, Direction.NORTH, 2);
 		c.prop("dusk_plant", 687.8, y, 41.0, 0.0F, 3);
@@ -603,6 +623,16 @@ final class DuskFit {
 		c.prop("dusk_pouf", 692.4, y, 31.2, 0.0F, 0);
 		c.prop("cups", 693.6, y + 0.48, 30.8, 0.0F, 0);
 		c.prop("photos", 699.3, y + 1.4, 30.0, 90.0F, 1);
+		c.prop("dusk_rug", 693.2, y, 31.6, 0.0F, 2);
+		c.prop("dusk_pouf", 695.0, y, 31.4, 0.0F, 1);
+		c.prop("dusk_slippers", 690.8, y, 32.6, 100.0F, 0);
+		c.prop("dusk_slippers", 697.0, y, 30.2, 10.0F, 1);
+		c.prop("accordion", 698.4, y, 32.4, -100.0F, 0);
+		c.prop("dusk_lamp", 687.6, y, 32.0, 0.0F);
+		c.prop("dusk_plant", 693.6, y, 28.6, 0.0F, 3);
+		c.prop("dusk_basket", 699.0, y, 28.8, 0.0F);
+		wall(c, "drawings", 693.6, y + 1.0, 30.0, Direction.NORTH, 0);
+		c.prop("airer", 692.0, y, 33.8, 80.0F, 0);
 		c.prop("radio", 687.6, y, 30.2, -60.0F, 0);
 
 		// Washroom and changing room.
@@ -610,6 +640,12 @@ final class DuskFit {
 		c.prop("sink", 702.4, y, 28.8, 0.0F, 0);
 		c.prop("sink", 704.4, y, 28.4, 0.0F, 0);
 		c.prop("mirror", 704.4, y + 1.2, 28.4, 0.0F, 0);
+		c.prop("mirror", 702.4, y + 1.2, 28.8, 0.0F, 0);
+		c.prop("dusk_curtain", 706.4, y, 30.4, 90.0F, 0);
+		c.prop("dusk_curtain", 706.4, y, 32.6, 90.0F, 3);
+		c.prop("bench_iron", 702.0, y, 31.4, -90.0F, 0);
+		c.prop("dusk_slippers", 703.2, y, 31.8, -80.0F, 1);
+		c.prop("dusk_plant", 701.9, y, 34.6, 0.0F, 3);
 		c.prop("dusk_basket", 707.0, y, 34.4, 0.0F);
 		c.prop("screen", 703.0, y, 34.4, 180.0F, 0);
 		lamps.hang("dusk_ceiling", 2, 704.6, y + 4.5, 39.0, 0, 0, 1.0, 13);
@@ -723,6 +759,13 @@ final class DuskFit {
 		wall(c, "picture", 694.0, y + 1.3, 37.4, Direction.WEST, 0);
 		c.prop("dusk_lamp", 698.6, y, 42.6, 0.0F);
 		Building.light(c, 698.6, y + 2, 42.6, 11);
+		wall(c, "bookcase", 694.0, y, 42.6, Direction.WEST, 1);
+		wall(c, "shelf_books", 691.0, y + 1.4, 44.0, Direction.SOUTH, 0);
+		wall(c, "clock_wall", 697.4, y + 2.0, 44.0, Direction.SOUTH, 0);
+		c.prop("dusk_model", 690.4, y, 39.6, 30.0F, 0);
+		c.prop("dusk_plant", 697.6, y, 32.6, 0.0F, 1);
+		c.prop("dusk_drawers", 699.6, y, 37.4, 90.0F, 0);
+		c.prop("dusk_plant", 691.4, y, 43.8, 0.0F, 2);
 		c.prop("dusk_rug", 694.2, y, 38.4, 0.0F, 3);
 		// A curtain on the wall behind her desk. Why there?
 		c.prop("dusk_curtain", 700.4, y, 33.8, 56.0F, 6);

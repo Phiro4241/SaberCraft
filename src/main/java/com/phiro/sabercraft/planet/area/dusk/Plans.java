@@ -7,6 +7,7 @@ import com.phiro.sabercraft.planet.Canvas.Paint;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.dusk.Soft.Plan;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Phase 34: where everything in the station lies: its middle, its storeys (the feet's heights) and the ground plans of its rooms. */
 final class Plans {
@@ -82,6 +83,13 @@ final class Plans {
 
 	/** A pale floor. */
 	static final Paint PALE = Canvas.mix(9001, Blocks.CONCRETE.white());
+	/** The same in plates of three by three, cool and warm white in turn, so that a wide floor has a measure. */
+	static final Paint PLATES = (x, y, z) -> plate(x, z);
+
+	static BlockState plate(int x, int z) {
+		return (Math.floorDiv(x, 3) + Math.floorDiv(z, 3) & 1) == 0 ? Blocks.CONCRETE.white().defaultBlockState() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
+	}
+
 	static final Paint DARK_FLOOR = Canvas.mix(9002, OsmaraBlocks.IMP_FLOOR);
 	static final Paint TILE = Canvas.mix(9003, OsmaraBlocks.WARD_TILE);
 

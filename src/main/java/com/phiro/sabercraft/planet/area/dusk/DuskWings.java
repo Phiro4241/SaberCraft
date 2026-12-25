@@ -140,7 +140,7 @@ final class DuskWings {
 			}
 
 			c.clear(x, y, z, x, 152, z);
-			c.set(x, y - 1, z, d > -1.2 || Math.abs(x + 0.5 - 668.0) < 3.0 ? OsmaraBlocks.WARD_TILE.state() : Blocks.CONCRETE.white().defaultBlockState());
+			c.set(x, y - 1, z, d > -1.2 || Math.abs(x + 0.5 - 668.0) < 3.0 ? OsmaraBlocks.WARD_TILE.state() : Plans.plate(x, z));
 
 			// The gallery: along the drum and down the west side.
 			if (r < 27.2 || x <= 659 && z <= 100) {
@@ -187,7 +187,7 @@ final class DuskWings {
 		Soft.room(c, plan, y, 146, (px, py, pz) -> (px <= 621 ? pz % 7 < 2 ? OsmaraBlocks.SHELF_MOSS : OsmaraBlocks.HEATH : px == 622 ? OsmaraBlocks.IMP_PANEL
 				: OsmaraBlocks.WARD_TILE).state());
 		Soft.fill(c, plan, y - 1, y - 1, (px, py, pz) -> px >= 623 && px <= 635 && (px == 623 || px == 635) ? OsmaraBlocks.WARD_TILE.state()
-				: px >= 623 ? Blocks.CONCRETE.white().defaultBlockState() : null);
+				: px >= 623 ? Plans.plate(px, pz) : null);
 		Soft.lining(c, plan, y, 146, Plans.tiled(y));
 		Soft.cove(c, plan, 147, 3.0, 5.0);
 		// The garden behind glass on the west side: outside glass, inside glass.
@@ -223,7 +223,7 @@ final class DuskWings {
 		band(c, Plans.PLAY, y + 1, y + 3, 170.0, 280.0, 36.0, 12.0, GLASS);
 		door(c, 628, 45, 630, 49, y, 3);
 
-		Soft.room(c, Plans.QUIET, y, 144, Canvas.mix(1, Blocks.CONCRETE.white()));
+		Soft.room(c, Plans.QUIET, y, 144, Plans.PLATES);
 		Soft.lining(c, Plans.QUIET, y, 144, Plans.soft(y, null));
 		Soft.cove(c, Plans.QUIET, 145, 2.6, 4.6);
 		band(c, Plans.QUIET, y + 1, y + 2, 60.0, 130.0, 70.0, 0.0, GLASS);
@@ -272,7 +272,7 @@ final class DuskWings {
 	private static void staff(Canvas c) {
 		Plan plan = Plans.STAFF;
 		int y = GROUND;
-		Soft.room(c, plan, y, 144, Canvas.mix(5, Blocks.CONCRETE.white()));
+		Soft.room(c, plan, y, 144, Plans.PLATES);
 		Soft.lining(c, plan, y, 144, Plans.soft(y, OsmaraBlocks.PLASTER_BLUE));
 		// The staff's rooms: canteen, bunks, washroom, changing room with the staff entrance.
 		wall(c, 686, 36, 708, 36, y, 144, null);
@@ -361,7 +361,7 @@ final class DuskWings {
 		band(c, Plans.LOUNGE, y + 1, y + 2, 120.0, 240.0, 30.0, 6.0, GLASS);
 
 		// The director's room and the little room behind it.
-		Soft.room(c, Plans.OFFICE, y, 151, (px, py, pz) -> Blocks.CONCRETE.white().defaultBlockState());
+		Soft.room(c, Plans.OFFICE, y, 151, Plans.PLATES);
 		Soft.lining(c, Plans.OFFICE, y, 151, Plans.soft(y, null));
 		Soft.cove(c, Plans.OFFICE, 152, 3.0, 6.0);
 		band(c, Plans.OFFICE, y + 1, y + 3, 20.0, 110.0, 30.0, 5.0, GLASS);
