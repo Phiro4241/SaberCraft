@@ -44,10 +44,10 @@ final class QuayFront {
 				.until(s -> s.has("tmp.m8.held") && !s.talking());
 
 		Night.at(quest, "slip", 21.0, Night.EDGE + 0.02F)
-				.at(s -> Where.map(316.7, 86.0, 274.3, 64.0F))
+				.at(s -> Where.map(316.7, 86.0, 274.3, -38.0F))
 				.armed()
 				.music("music.voyage_tide")
-				.goal(s -> s.has("tmp.m8.crab") ? null : SLIP.at().add(0.0, 1.6, 0.0))
+				.goal(QuayFront::slipway)
 				.enter(QuayFront::slip)
 				.tick(QuayFront::climbs)
 				.until(s -> s.has("tmp.m8.up") && !s.talking());
@@ -137,6 +137,15 @@ final class QuayFront {
 	}
 
 	// --- The slipway ---------------------------------------------------------------------------------------------------
+
+	private static @Nullable Vec3 slipway(VoyageSession s) {
+		if (!s.has("tmp.m8.crab")) {
+			return SLIP.at().add(0.0, 1.6, 0.0);
+		}
+
+		Actor crab = s.actor("m8.crab");
+		return crab == null || crab.down() || s.near(crab.pos(), 8.0) ? null : crab.pos().add(0.0, 2.8, 0.0);
+	}
 
 	private static void slip(VoyageSession s) {
 		Night.lamps(s, true);

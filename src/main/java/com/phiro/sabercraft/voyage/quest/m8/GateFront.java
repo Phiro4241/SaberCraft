@@ -22,7 +22,7 @@ final class GateFront {
 	private static final Where START = Where.map(281.8, 87.0, 241.4, -100.0F);
 	/** The way through the gatehouse, and the field that shuts it. */
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
-	private static final Where DENN = Where.map(297.2, 86.0, 237.2, 60.0F);
+	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
 	/** What feeds the field: a box on the wall of the passage, on this side of it. */
 	private static final Where FUSE = Where.map(293.5, 87.6, 236.5, 0.0F);
