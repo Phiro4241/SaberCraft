@@ -247,7 +247,7 @@ caro: Leise ist gut. Leise zwingt sie zum Zuhören. <<set m1.hummed; set met.car
 caro: Das sagen die, die eins haben. | That's what people say who've got one.
 ~: Hinter dir surrt etwas. R2-V7 rollt an dir vorbei zur Bühne, sehr aufrecht, wie jemand, der gleich etwas Dummes tut. | Something whirrs behind you. R2-V7 rolls past you to the stage, very upright, like somebody about to do something stupid.
 * R2. Nein. | R2. No.
-* (Ihn lassen.) | (Let it.)
+* (Ihn lassen.) | (Let him.)
 r2v7: Bwiip. <<set met.caro; set m1.song>> | Bweep.
 
 $m1.tone.1 = Das singt hier niemand. | Nobody sings that here.
