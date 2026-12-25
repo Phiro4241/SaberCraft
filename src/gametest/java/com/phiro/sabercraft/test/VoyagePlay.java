@@ -46,6 +46,7 @@ import com.phiro.sabercraft.voyage.Where;
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * heard [seconds]                      waits until somebody speaks to the player
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
@@ -231,6 +232,7 @@ public final class VoyagePlay {
 				this.loaded();
 			}
 			case "look" -> this.look(words);
+			case "stone" -> this.stone(words);
 			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
@@ -854,6 +856,25 @@ public final class VoyagePlay {
 		}
 
 		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
+	}
+
+	private void stone(String[] words) {
+		for (int i = 0; i < 6 && !this.test(words[7]); i++) {
+			this.command("at " + words[1] + " " + words[2] + " " + words[3]);
+			this.command("look " + words[4] + " " + words[5] + " " + words[6]);
+			this.pause(8);
+			this.command("key b 3");
+
+			for (int j = 0; j < 10 && !this.test(words[7]); j++) {
+				this.pause(4);
+			}
+		}
+
+		if (!this.test(words[7])) {
+			throw new AssertionError("nothing rings: " + words[7]);
+		}
+
+		this.pause(70);
 	}
 
 	private void look(String[] words) {

@@ -123,7 +123,7 @@ public final class Below {
 		List<Where> posts = List.of(Where.map(688.7, 21.0, 308.4, 90.0F), Where.map(690.5, 21.0, 311.5, 90.0F), Where.map(692.2, 21.0, 306.8, 90.0F));
 
 		for (int i = 0; i < posts.size(); i++) {
-			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 1 ? "heavy" : "elite", posts.get(i))), "m10.guard");
+			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 0 ? "storm" : i == 1 ? "heavy" : "elite", posts.get(i))), "m10.guard");
 		}
 
 		Healing.place(s, "m10.gate", Where.map(690.5, 21.0, 319.0, 0.0F));
@@ -132,13 +132,13 @@ public final class Below {
 		s.after(45 * 20, () -> s.set("tmp.m10.long"));
 		if (s.has("c2.fleet.wait")) {
 			// Somebody kept their word up there.
-			s.after(170, () -> {
+			s.after(110, () -> {
 				s.radio("rebel", "m10.gate.rebels");
 				Fights.ally(s, "m10.r1", "friend", Where.map(662.0, 21.0, 303.0, -90.0F));
 				Fights.ally(s, "m10.r2", "friend", Where.map(662.6, 21.0, 306.6, -90.0F));
 			});
 		} else {
-			s.after(150, () -> Fights.ally(s, "rusk", "friend", Where.map(661.6, 21.0, 304.0, -90.0F)));
+			s.after(90, () -> Fights.ally(s, "rusk", "friend", Where.map(661.6, 21.0, 304.0, -90.0F)));
 		}
 
 		s.after(60, () -> s.radio("kestrel", "m10.gate.open"));
@@ -148,7 +148,7 @@ public final class Below {
 	private static void second(VoyageSession s) {
 		if (s.has("tmp.m10.long") || Fights.alive(s, "m10.guard") <= 1) {
 			s.set("tmp.m10.second");
-			Fights.wave(s, "m10.guard", "elite", 3, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
+			Fights.wave(s, "m10.guard", "elite", 2, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
 			s.after(20, () -> s.bark("m10.guard.w1", "m10.gate.order2"));
 		}
 	}
