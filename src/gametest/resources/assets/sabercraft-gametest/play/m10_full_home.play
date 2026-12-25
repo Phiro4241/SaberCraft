@@ -13,12 +13,12 @@ expect at:m10.farewell
 at 345.6 66 292 -90 10; wait 10; use m10.boat; through 1 1 1
 until at:m10.over 20
 wait 40; hold w; wait 500; shot mFh_1; until at:m10.down 90; release
-wait 10; reel mFh_down 1
+wait 10; shots mFh_down 1
 until at:m10.way 20
 wait 20; tp choir.gate 0 0 -5; wait 20; tp choir.gate 0 0 -2; wait 4
 shots mFh_mother 1
 until at:m10.ring 60
-wait 6; reel mFh_awake 1
+wait 6; shots mFh_awake 1
 at 690.5 16 357 0 0; speaks 30
 wait 20; through 1 1 1 1 1 1
 until at:m10.hunter 20
@@ -51,8 +51,8 @@ expect m10.frame
 until at:m10.late 20
 tp falcon.outside; until at:m10.night 20
 wait 20; tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 10; through 1
-wait 6; reel mFh_hook 1
-wait 6; reel mFh_pages 2
+wait 6; shots mFh_hook 1
+wait 6; shots mFh_pages 2
 wait 60
 shot mFh_3
 expect chapter2.done

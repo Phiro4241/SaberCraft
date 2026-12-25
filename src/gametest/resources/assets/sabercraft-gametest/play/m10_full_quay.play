@@ -11,7 +11,7 @@ expect m10.shell
 at 345.6 66 292 -90 10; wait 10; use m10.boat; through 1 1 1
 until at:m10.over 20
 wait 40; hold w; wait 500; shot mFq_1; until at:m10.down 90; release
-wait 10; reel mFq_down 1
+wait 10; shots mFq_down 1
 until at:m10.way 20
 die; wait 60
 expect at:m10.way
@@ -19,7 +19,7 @@ wait 20; tp choir.gate 0 0 -5; wait 20; until at:m10.guard 30
 wait 40; draw; tp choir.gate -14 0 -4; wait 20; bot 120 tmp.m10.cleared
 wait 40; tp choir.gate.in; wait 20; tp choir.gate.in 0 0 8
 until at:m10.ring 60
-wait 6; reel mFq_awake 1
+wait 6; shots mFq_awake 1
 at 690.5 16 357 0 0; speaks 30
 wait 20; through 1 1 1 1 1 1
 until at:m10.hunter 20
@@ -52,8 +52,8 @@ expect m10.frame
 until at:m10.late 20
 tp falcon.outside; until at:m10.night 20
 wait 20; tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 10; through 1
-wait 6; reel mFq_hook 1
-wait 6; reel mFq_pages 2
+wait 6; shots mFq_hook 1
+wait 6; shots mFq_pages 2
 wait 60
 shot mFq_3
 expect chapter2.done
