@@ -47,19 +47,20 @@ public final class FilmPlayer {
 	private static int afterglow;
 	private static boolean hudHidden;
 	private static boolean skipped;
+	private static boolean skips;
 	private static int lastShot = -1;
 
 	private FilmPlayer() {
 	}
 
 	static void init() {
-		VoyageClient.on("film", tag -> begin(tag.getStringOr("id", ""), tag.getIntOr("dip", 9)));
+		VoyageClient.on("film", tag -> begin(tag.getStringOr("id", ""), tag.getIntOr("dip", 9), tag.getBooleanOr("skips", true)));
 		VoyageClient.on("film.placed", tag -> placed = true);
 		VoyageClient.on("film.go", tag -> go());
 		VoyageClient.on("film.end", tag -> end());
 	}
 
-	private static void begin(String id, int dipTicks) {
+	private static void begin(String id, int dipTicks, boolean may) {
 		Minecraft client = Minecraft.getInstance();
 		Film next = Films.get(id);
 
@@ -81,6 +82,7 @@ public final class FilmPlayer {
 		ready = false;
 		running = false;
 		skipped = false;
+		skips = may;
 		age = 0;
 		waited = 0;
 		lastShot = -1;
@@ -365,7 +367,7 @@ public final class FilmPlayer {
 		@Override
 		public boolean keyPressed(KeyEvent event) {
 			// Only Space and Escape skip; nothing else does anything here.
-			if (film != null && running && age >= SKIP_AFTER && film.skips && !skipped && StoryKeys.skipsFilm(event)) {
+			if (film != null && running && age >= SKIP_AFTER && skips && !skipped && StoryKeys.skipsFilm(event)) {
 				skipped = true;
 				VoyageClient.send("film.skip", film.id);
 			}
@@ -472,7 +474,7 @@ public final class FilmPlayer {
 				}
 			}
 
-			if (film.skips && t >= SKIP_AFTER && t < 130.0F) {
+			if (skips && t >= SKIP_AFTER && t < 130.0F) {
 				int alpha = Math.round(Mth.clamp(Math.min(t - SKIP_AFTER, 130.0F - t) / 10.0F, 0.0F, 1.0F) * 150.0F);
 				Component skip = Component.translatable("sabercraft.story.film.skip");
 				graphics.text(this.font, skip, this.width - this.font.width(skip) - 8, bar / 2 - 4, Math.max(4, alpha) << 24 | 0xB8C0CC);
@@ -510,6 +512,10 @@ public final class FilmPlayer {
 
 	public static @Nullable Film filmForTest() {
 		return running ? film : null;
+	}
+
+	public static boolean skipsForTest() {
+		return skips;
 	}
 
 	public static int ageForTest() {

@@ -306,7 +306,7 @@ public final class Voyage {
 		progress.snapshots.putAll(now.snapshots);
 		progress.places.addAll(now.places);
 		progress.people.addAll(now.people);
-		now.flags.stream().filter(flag -> flag.startsWith("got.") || flag.startsWith("up.") || flag.startsWith("skill.")).forEach(progress.flags::add);
+		now.flags.stream().filter(flag -> flag.startsWith("got.") || flag.startsWith("up.") || flag.startsWith("skill.") || flag.startsWith("film.")).forEach(progress.flags::add);
 		now.counts.forEach((name, value) -> {
 			// (How far one got within a mission belongs to that telling of it, not to this one.)
 			if (!name.startsWith("c2.") && !name.matches("(help\\.)?m\\d+\\..*")) {

@@ -329,6 +329,7 @@ public final class VoyagePlay {
 				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
+			case "tough" -> this.server(s -> s.player().addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 20 * 1200, 4, true, false)));
 			case "ui" -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.run(this.context, act -> this.server(act::accept), words);
 			case "ride" -> this.ride(words);
 			case "fly" -> this.fly(command, words);
@@ -623,7 +624,7 @@ public final class VoyagePlay {
 	// --- Into the chapter ----------------------------------------------------------------------------------
 
 	private void enter(String stage, String extra) {
-		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
+		if (this.context.computeOnClient(client -> FilmPlayer.running() && FilmPlayer.skipsForTest())) {
 			this.skip();
 		}
 
@@ -1127,7 +1128,10 @@ public final class VoyagePlay {
 	}
 
 	private void skip() {
-		for (int i = 0; i < 400 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
+		// (A few cannot be skipped the first time.)
+		int most = this.context.computeOnClient(client -> FilmPlayer.running() && !FilmPlayer.skipsForTest() ? FilmPlayer.filmForTest().length() * 2 : 0) + 400;
+
+		for (int i = 0; i < most && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
 			if (this.context.computeOnClient(client -> FilmPlayer.ageForTest()) > 22) {
 				this.context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
 			}
@@ -1246,23 +1250,25 @@ public final class VoyagePlay {
 
 	/** Fights until it is won, as somebody would: whoever falls begins again, and after the third time on the easy way. */
 	private void win(int seconds, String until) {
-		for (int turn = 1; turn <= 6; turn++) {
-			if (turn == 4) {
-				this.command("easy");
-			}
+		int falls = 0;
 
+		for (int turn = 0; turn < 12; turn++) {
 			new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
 
 			if (this.test(until)) {
-				SaberCraft.LOGGER.info("PLAY won at the {}. time", turn);
+				SaberCraft.LOGGER.info("PLAY won, fallen {} times", falls);
 				return;
+			}
+
+			if (this.<Boolean>compute(VoyageSession::failing) && ++falls == 3) {
+				this.command("easy");
 			}
 
 			this.context.waitTicks(60);
 		}
 
 		// (What the script asks next tells whether that was wrong.)
-		SaberCraft.LOGGER.warn("PLAY never won: {}", until);
+		SaberCraft.LOGGER.warn("PLAY not won: {}", until);
 	}
 
 	/** What the bot may know besides what it sees: whether it goes on. */

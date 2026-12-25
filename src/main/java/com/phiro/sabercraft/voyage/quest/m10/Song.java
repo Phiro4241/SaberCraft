@@ -29,6 +29,7 @@ final class Song extends RingDuelist {
 	/** How long he stands open after a note. */
 	private static final int LOST = 46;
 	private static final double PLATE = 2.7;
+	private static final String PLAYED = "m10.notes";
 
 	private static final class Tune {
 		@Nullable Song him;
@@ -67,6 +68,14 @@ final class Song extends RingDuelist {
 		for (int i = 1; i <= 5; i++) {
 			int stone = i;
 			Force.lever(s, "m10.stone." + i, new Where(Where.PLANET, Ring.at(Ring.angle(i), 17.1, 3.3), 0.0F), x -> rings(x, stone)).push().again().range(9.0);
+		}
+
+		// Whoever fell takes the song up again one note before where it broke off.
+		Tune tune = of(s);
+		tune.at = Math.clamp(s.count(PLAYED) - 1, 0, NOTES.length - 1);
+
+		if (tune.at > 0) {
+			this.actor.health = Math.min(this.actor.health, this.actor.maxHealth * keeps(tune.at - 1));
 		}
 
 		next(s);
@@ -153,6 +162,7 @@ final class Song extends RingDuelist {
 		}
 
 		int number = tune.at++;
+		s.count(PLAYED, Math.max(s.count(PLAYED), tune.at));
 		Actor jorin = him.actor;
 		jorin.health = Math.max(jorin.maxHealth * LEAST, Math.min(jorin.health, jorin.maxHealth * keeps(number)));
 		s.showNow("choir.tone." + stone, true);

@@ -42,8 +42,14 @@ final class FilmRun {
 		CompoundTag tag = new CompoundTag();
 		tag.putString("id", this.film.id);
 		tag.putInt("dip", DIP);
+		tag.putBoolean("skips", this.skips());
 		this.session.cue("film", tag);
 		this.session.dirty = true;
+	}
+
+	/** Whether it may be skipped: a few only once they have been seen. */
+	boolean skips() {
+		return this.film.skips || this.session.has("film." + this.film.id);
 	}
 
 	private void place() {
@@ -148,6 +154,11 @@ final class FilmRun {
 
 	private void finish() {
 		this.over = true;
+
+		if (!this.film.skips) {
+			this.session.set("film." + this.film.id);
+		}
+
 		Where end = this.film.end(this.session);
 
 		if (end != null) {

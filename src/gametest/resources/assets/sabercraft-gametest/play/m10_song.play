@@ -1,11 +1,14 @@
 # The song on the stones, note by note; a wrong one; the one who waves.
 enter m10.tide c2.taken.elin,m10.awake,skills
 lang de
-wait 50; shot mAi_1
+wait 50; tough; shot mAi_1
 at 680.31 18.05 367.91; look 676.67 19.3 370.55; wait 8; shot mAi_n1; key b 3; wait 14; shot mAi_m1; wait 26; look @jorin; wait 4; shot mAi_o1; wait 66
 at 694.39 18.05 348.52; look 695.78 19.3 344.24; wait 8; shot mAi_n2; key b 3; wait 14; shot mAi_m2; wait 26; look @jorin; wait 4; shot mAi_o2; wait 66
 at 680.31 18.05 353.09; look 676.67 19.3 350.45; wait 8; shot mAi_n3; key b 3; wait 14; shot mAi_m3; wait 26; look @jorin; wait 4; shot mAi_o3; wait 66
 at 680.31 18.05 367.91; look 676.67 19.3 370.55; wait 8; shot mAi_n4; key b 3; wait 14; shot mAi_m4; wait 26; look @jorin; wait 4; shot mAi_o4; wait 66
+# Somebody falls: one note back, not eight.
+die; wait 90; tough
+at 680.31 18.05 367.91; look 676.67 19.3 370.55; wait 8; key b 3; wait 110
 at 694.39 18.05 372.48; look 695.78 19.3 376.76; wait 8; shot mAi_n5; key b 3; wait 14; shot mAi_m5; wait 26; look @jorin; wait 4; shot mAi_o5; wait 66
 wait 130; view back; wait 4; shot mAi_child; view first; look @m10.kid; wait 3; shot mAi_child2
 at 694.39 18.05 348.52; look 695.78 19.3 344.24; wait 8; key b 3; wait 14; shot mAi_wrong; wait 100

@@ -85,7 +85,7 @@ public final class Film {
 	private @Nullable Function<VoyageSession, Where> end;
 	/** The music during the film (null: what plays goes on; {@code none}: silence). */
 	public @Nullable String music;
-	/** Whether it may be skipped. */
+	/** Whether it may be skipped (if not: only by somebody who has seen it before). */
 	public boolean skips = true;
 
 	private Film(String id) {
