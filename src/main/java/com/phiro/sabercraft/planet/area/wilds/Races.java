@@ -14,8 +14,14 @@ final class Races {
 		course(g, "c", Lines.RACE_C);
 	}
 
-	private static void course(Ground g, String name, double[][] gates) {
+	/** A course's line; the second one crosses the old salt track by the lifts at its own height. */
+	static Track track(Ground g, double[][] gates) {
 		Track track = Track.over(g, 5, 0.34, gates);
+		return gates == Lines.RACE_B ? track.level(606.4, 304.5, 57.0, 0.3) : track;
+	}
+
+	private static void course(Ground g, String name, double[][] gates) {
+		Track track = track(g, gates);
 		track.lay(g, 4.0, 4.0, 0.9, (x, z, along, side, kind) -> worn(g, x, z, side, kind));
 
 		for (int i = 0; i < gates.length; i++) {

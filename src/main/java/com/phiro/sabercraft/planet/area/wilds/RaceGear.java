@@ -19,7 +19,7 @@ final class RaceGear {
 	}
 
 	private static void course(Ground g, int n, double[][] gates) {
-		Track track = Track.over(g, 5, 0.34, gates);
+		Track track = Races.track(g, gates);
 
 		for (int i = 0; i < gates.length; i++) {
 			double along = track.nearest(gates[i][0], gates[i][1]);
@@ -105,7 +105,7 @@ final class RaceGear {
 				double f = (x + 0.5 - cx) * ux + (z + 0.5 - cz) * uz;
 				double s = -(x + 0.5 - cx) * uz + (z + 0.5 - cz) * ux;
 
-				if (f < -5.0 || f > 1.6 || s < 0.2 || s > 4.2) {
+				if (f < -5.0 || f > 1.6 || s < 1.8 || s > 5.2) {
 					continue;
 				}
 
@@ -129,9 +129,10 @@ final class RaceGear {
 			}
 		}
 
-		for (double s : new double[] {-0.4, 4.9}) {
-			double px = cx + ux * 1.4 - uz * s;
-			double pz = cz + uz * 1.4 + ux * s;
+		// (Its poles stand on the outer side only: who does not want to jump passes in the middle.)
+		for (double f : new double[] {-5.2, 1.4}) {
+			double px = cx + ux * f - uz * 5.8;
+			double pz = cz + uz * f + ux * 5.8;
 			g.put("w_race_pole", px, pz, track.yaw(along), n + 3 * seed);
 		}
 
@@ -140,7 +141,7 @@ final class RaceGear {
 
 	/** Where a course starts: flags over it, a box with the times, benches, a barrel or two. */
 	private static void start(Ground g, int n, double[][] gates, int side) {
-		Track track = Track.over(g, 5, 0.34, gates);
+		Track track = Races.track(g, gates);
 		double[] a = track.beside(0, 5.2);
 		double[] b = track.beside(0, -5.2);
 		Building.span(g.c, "span_flags", a[0], g.feet(a[0], a[1]) + 3.4, a[1], b[0], g.feet(b[0], b[1]) + 3.4, b[1], n + 1);

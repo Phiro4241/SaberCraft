@@ -85,6 +85,19 @@ final class Track {
 		return new Track(x, z, y);
 	}
 
+	/** The same way, but it comes to {@code feet} at the point nearest to a place (say, to cross rails there), and rises or falls to that evenly. */
+	Track level(double px, double pz, double feet, double steep) {
+		int at = (int) this.nearest(px, pz);
+		double[] to = this.y.clone();
+
+		for (int i = 0; i < to.length; i++) {
+			double free = Math.max(0, Math.abs(i - at) - 4) * steep;
+			to[i] = Math.clamp(to[i], feet - free, feet + free);
+		}
+
+		return new Track(this.x, this.z, to);
+	}
+
 	/** Cuts what is too steep: high places are taken down and low ones filled, both half. */
 	private static void limit(double[] y, double steep) {
 		double[] low = y.clone();
