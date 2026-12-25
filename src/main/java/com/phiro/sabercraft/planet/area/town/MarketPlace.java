@@ -120,7 +120,7 @@ final class MarketPlace {
 				double[] now = {x + 0.5, y + 0.9, z + 0.5};
 
 				// (Open where one steps over to the roofs.)
-				if (last != null && !(side < 0 && rib == 3) && !(side > 0 && (rib == 2 || rib == 6))) {
+				if (last != null && rib % 2 == 0 && !(side < 0 && rib == 3) && !(side > 0 && (rib == 2 || rib == 6))) {
 					Building.span(c, "span_rope", last[0], last[1], last[2], now[0], now[1], now[2], rib);
 				}
 
@@ -146,7 +146,6 @@ final class MarketPlace {
 		Building.fence(c, OsmaraBlocks.DRIFTWOOD, 1.0, 1);
 		c.prop("barrel_open", 304.3, y, 265.2, 0, 0);
 		Building.lamp(c, "lantern", 303.6, y, 265.4, 0, 1);
-		TownKit.mark(c, "roofs.tail", 302.5, y, 264.5, -90);
 	}
 
 	/** The height of the planks' upper side over the back. */
@@ -175,18 +174,16 @@ final class MarketPlace {
 		Building.lamp(c, "lantern", 272.3, DEN + 0.42, 245.7, 20, 2);
 		c.prop("toy_boat", 271.9, DEN + 0.42, 245.8, 30, 3);
 		c.prop("chest", 269.6, DEN, 248.6, -80, 1);
-		c.prop("shells", 273.6, DEN, 248.4, 0, 2);
 		c.prop("music_drum", 274.4, DEN, 247.7, 30, 1);
-		c.prop("books_stack", 270.9, DEN, 245.6, 10, 1);
 		Building.light(c, 270.5, 99, 245.5, 13);
 		Building.light(c, 273.5, 99, 245.5, 13);
-		TownKit.mark(c, "roofs.4", 271.9, DEN, 248.5, 180);
-		c.mark("find.town.2", 270.6, DEN, 248.6, 80);
+		TownKit.mark(c, "roofs.4", 271.9, DEN + 0.5, 248.5, 180);
+		c.mark("find.town.2", 270.6, DEN + 0.5, 248.6, 80);
 		c.zone("in.town.den", 268, 96, 244, 276, 102, 251, true);
 	}
 
 	/** A point beside the market's middle line: {@code d} blocks to a side, and the yaw of one who looks to the middle. */
-	private static double[] beside(double along, int side, double d) {
+	static double[] beside(double along, int side, double d) {
 		MarketWhale.Spot s = MarketWhale.at(along);
 		return new double[] {s.x() - s.tz() * side * d, s.z() + s.tx() * side * d, Math.toDegrees(Math.atan2(s.tz() * -side, s.tx() * -side))};
 	}
@@ -199,9 +196,12 @@ final class MarketPlace {
 
 		if (name != null) {
 			double[] keeper = beside(along, side, 5.95);
-			double[] front = beside(along, side, 3.0);
-			TownKit.mark(c, "market." + name, keeper[0], G, keeper[1], (float) p[2]);
-			TownKit.mark(c, "market." + name + ".front", front[0], G, front[1], (float) p[2] + 180.0F);
+			double[] front = beside(along, side, 2.5);
+			TownKit.spot(c, "market." + name, keeper[0], G, keeper[1], (float) p[2]);
+
+			if (side > 0) {
+				TownKit.spot(c, "market." + name + ".front", front[0], G, front[1], (float) p[2] + 180.0F);
+			}
 		}
 	}
 
@@ -227,14 +227,12 @@ final class MarketPlace {
 		// What Nilo has not sold yet.
 		thing(c, "scrap_heap", 1, 1, 1.6, 6.6, 0, 40, 7);
 		thing(c, "engine_nacelle", 1, 1, -2.4, 6.4, 0, 90, 1);
-		thing(c, "poster", 1, 1, 0.9, 3.9, 0.05, 0, 4);
 		// Bexa's bales and carpets.
 		thing(c, "airer", 2, 1, 1.9, 5.6, 0, 20, 3);
 		thing(c, "rug_long", 2, 1, 0.0, 3.4, 0, 3, 1);
 		// Fish: tubs, a scale, ice that runs over the stones.
 		thing(c, "scale_tripod", 7, 1, 1.9, 4.6, 0, 0, 2);
 		thing(c, "fish_crate", 7, 1, -2.1, 4.1, 0, 14, 0);
-		thing(c, "fish_crate", 7, 1, -2.0, 4.2, 0.3, 4, 1);
 		thing(c, "barrel_open", 7, 1, -2.2, 5.3, 0, 0, 2);
 
 		// Lamps and candles on an empty stall's table.
@@ -249,7 +247,7 @@ final class MarketPlace {
 		}
 
 		p = beside(along, 1, 6.0);
-		TownKit.mark(c, "market.lamps", p[0], G, p[1], (float) p[2]);
+		TownKit.spot(c, "market.lamps", p[0], G, p[1], (float) p[2]);
 
 		// Pots, beside the alley to the main street.
 		along = MarketWhale.along(4) + 2.0;
@@ -262,9 +260,8 @@ final class MarketPlace {
 		}
 
 		thing(c, "pots", 4, -1, -1.0, 3.7, 0, 0, 1);
-		thing(c, "pots", 4, -1, 1.5, 3.8, 0, 10, 3);
 		p = beside(along, -1, 6.1);
-		TownKit.mark(c, "market.pots", p[0], G, p[1], (float) p[2]);
+		TownKit.spot(c, "market.pots", p[0], G, p[1], (float) p[2]);
 		hesk(c);
 		kitchen(c);
 	}
@@ -278,16 +275,16 @@ final class MarketPlace {
 		c.fill(x0 + 3, G, z0 + 1, x0 + 3, G + 2, z0 + 1, TownKit.TAR_BEAM);
 		c.fill(x0, G + 3, z0, x0 + 3, G + 3, z0 + 1, TownKit.TAR_BEAM);
 		c.fill(x0, G + 3, z0 + 2, x0 + 3, G + 3, z0 + 2, OsmaraBlocks.QUAY.topSlab());
-		c.prop("desk_papers", 300.0, G, 260.1, 180, 1);
-		c.prop("holo_table_off", 299.0, G, 259.9, 0, 2);
-		TownKit.seat(c, "chair_wood", 300.0, G, 259.45, 0, 2, null);
+		c.prop("desk_papers", 299.7, G, 260.55, 180, 1);
+				c.prop("stool", 299.45, G, 259.4, 0, 2);
+		// He comes and goes by the side nobody sees.
+		c.clear(x0 + 3, G, z0 + 1, x0 + 3, G + 1, z0 + 1);
 		Building.lamp(c, "lantern_hung", 300.5, G + 2, 259.5, 0, 2);
-		c.prop("notices", 302.5, G + 0.9, 260.5 - 1.0, -90, 5);
+		c.prop("notices", 299.4, G + 0.9, 257.5, 180, 5);
 		c.prop("poster", 299.6, G + 1.0, 259.5, 0, 0);
-		c.prop("poster", 300.9, G + 1.1, 259.5, 0, 0);
 		c.prop("poster", 297.5, G + 1.0, 259.5, 90, 0);
-		c.prop("crate_long", 302.6, G, 260.9, 80, 0);
-		TownKit.mark(c, "market.hesk", 300.5, G, 259.35, 0);
+		c.prop("crate_long", 303.5, G, 259.9, 90, 0);
+		TownKit.mark(c, "market.hesk", 300.5, G, 259.45, 0);
 		TownKit.mark(c, "market.hesk.front", 300.2, G, 261.9, 180);
 	}
 
@@ -296,11 +293,9 @@ final class MarketPlace {
 		thing(c, "stove_small", 4, 1, -1.2, 5.6, 0, 0, 1);
 		thing(c, "table_long", 4, 1, 0.5, 4.9, 0, 0, 1);
 		thing(c, "soup_pot", 4, 1, 0.2, 4.9, 0.77, 0, 0);
-		thing(c, "plates", 4, 1, 1.1, 4.8, 0.77, 0, 2);
 		thing(c, "bread", 4, 1, 1.4, 5.0, 0.77, 30, 1);
 		thing(c, "table_long", 4, 1, 0.1, 2.9, 0, 4, 2);
 		thing(c, "meal", 4, 1, -0.6, 2.75, 0.77, 180, 3);
-		thing(c, "meal", 4, 1, 0.7, 3.05, 0.77, 0, 3);
 		thing(c, "cups", 4, 1, 0.2, 2.9, 0.77, 60, 1);
 		double along = MarketWhale.along(4) + 2.25;
 
@@ -308,12 +303,11 @@ final class MarketPlace {
 			double[] p = beside(along, 1, i == 0 ? 3.7 : 2.1);
 			float yaw = (float) p[2] + (i == 0 ? 4 : 184);
 			c.prop("bench_wood", p[0], G, p[1], yaw, i);
-			TownKit.mark(c, "market.seat" + (i + 1), p[0], G, p[1], yaw);
+			TownKit.mark(c, "market.table" + (i + 1) + ".seat", p[0], G, p[1], yaw);
 		}
 
 		double[] p = beside(along + 0.3, 1, 5.9);
-		TownKit.mark(c, "market.soup", p[0], G, p[1], (float) p[2]);
-		thing(c, "canisters", 4, 1, -2.0, 5.2, 0, 0, 1);
+		TownKit.spot(c, "market.soup", p[0], G, p[1], (float) p[2]);
 	}
 
 	/** The middle: the old capstan everybody leans on, and the ship's wheel with lamps over it. */

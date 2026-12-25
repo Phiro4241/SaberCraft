@@ -73,7 +73,6 @@ final class TownTunnels {
 		c.fill(257, top, 278, 257, top, 282, OsmaraBlocks.QUAY.wall);
 		c.fill(254, top, 282, 257, top, 282, OsmaraBlocks.QUAY.full());
 		c.fill(255, top + 1, 282, 256, top + 1, 282, OsmaraBlocks.QUAY.slab());
-		TownKit.wall(c, "tide_mark", 256, top, 283, S, 1);
 		Building.lamp(c, "lamp_crook", 257.6, top, 277.4, 90, 2);
 		TownKit.mark(c, "tunnel.in2", 256.0, top, 276.4, 0);
 		TownKit.wall(c, "lamp_cage", 256, DEEP + 6, 285, W, 2);
@@ -152,8 +151,6 @@ final class TownTunnels {
 		TownKit.wall(c, "lamp_cage", 262, y + 2, 297, N, 2);
 		Building.lamp(c, "lantern", 270.6, y, 296.6, 0, 1);
 		c.prop("bench_wood", 270.4, y, 293.0, 90, 0);
-		c.prop("crate_small", 270.7, y, 294.6, 20, 1);
-		c.prop("bucket", 258.6, y, 293.4, 0, 0);
 		c.prop("bones", 266.5, y - 2.2, 294.2, 40, 1);
 		Building.light(c, 263, y + 3, 294, 12);
 		Building.light(c, 267, y + 3, 289, 12);
@@ -175,13 +172,11 @@ final class TownTunnels {
 		c.prop("machine_block", 277.5, y, 293.6, 180, 1);
 		c.prop("console", 279.0, y, 290.4, 180, 1);
 		TownKit.wall(c, "pipe_valve", 276, y + 2, 287, S, 3);
-		TownKit.wall(c, "pipe_valve", 279, y + 2.4, 287, S, 9);
 		Building.run(c, "pipe", 1, S, new int[] {274, y + 3, 287}, new int[] {283, y + 3, 287});
 		Building.run(c, "pipe", 6, N, new int[] {274, y + 3, 294}, new int[] {280, y + 3, 294}, new int[] {280, y + 1, 294});
 		TownKit.wall(c, "fan_wall", 283, y + 2.4, 291, W, 1);
 		TownKit.wall(c, "shelf_tools", 274, y + 1.2, 290, E, 2);
 		c.prop("gas_bottles", 274.5, y, 288.6, -90, 0);
-		c.prop("canisters", 283.4, y, 292.0, 0, 2);
 		c.prop("rubble", 274.9, y, 291.0, 0, 3);
 		TownKit.wall(c, "lamp_cage", 280, y + 2.6, 287, S, 2);
 		Building.lamp(c, "lantern_hung", 278.5, y + 4, 291.5, 0, 0);
@@ -207,9 +202,7 @@ final class TownTunnels {
 		c.prop("crate_metal", 278.9, y, 275.8, 85, 2);
 		c.prop("crate_metal", 278.8, y, 277.0, 95, 0);
 		c.prop("crate_long", 274.0, y, 275.6, 80, 0);
-		c.prop("crate_long", 274.1, y + 0.5, 275.7, 95, 1);
 		c.prop("crate_open", 278.7, y, 280.0, 60, 2);
-		c.prop("canisters", 275.0, y, 274.6, 10, 0);
 		c.prop("table_plank", 276.9, y, 278.2, 90, 0);
 		c.prop("radio", 276.8, y + 0.77, 277.7, 70, 1);
 		c.prop("books_stack", 277.0, y + 0.77, 278.7, 0, 2);
@@ -255,13 +248,10 @@ final class TownTunnels {
 
 		c.prop("crate_stack", 292.0, y, 290.1, 180, 0);
 		c.prop("barrel", 294.0, y, 289.9, 0, 0);
-		c.prop("barrel", 295.1, y, 290.2, 0, 1);
-		c.prop("sacks", 288.0, y, 280.0, 90, 0);
 		c.prop("salt_heap", 288.6, y, 282.6, 90, 1);
 		c.prop("bedroll", 297.0, y, 289.0, 10, 1);
 		TownKit.wall(c, "notices", 287, y + 1.2, 286, E, 8);
 		Building.lamp(c, "lantern_hung", 292.5, y + 3, 285.5, 0, 0);
-		Building.lamp(c, "lantern", 293.8, y + 1.0, 289.9, 0, 0);
 		Building.lamp(c, "lantern_hung", 289.5, y + 3, 281.5, 0, 1);
 		Building.lamp(c, "lantern_hung", 296.5, y + 3, 285.5, 0, 0);
 		TownKit.mark(c, "cantina.cellar", 292.6, y, 284.6, 0);
@@ -310,15 +300,11 @@ final class TownTunnels {
 		c.clear(275, y, 310, 276, y + 1, 310);
 		c.prop("bench_wood", 273.6, y, 314.6, 180, 0);
 		c.prop("bench_wood", 277.6, y, 314.6, 180, 1);
-		TownKit.wall(c, "coat_rack", 279, y, 312, W, 4);
 		TownKit.wall(c, "drawings", 275, y + 1.0, 315, N, 0);
 		TownKit.against(c, "stove_iron_off", 272, y, 312, E, 0, 1);
 		c.prop("doll", 274.0, y + 0.45, 314.6, 170, 3);
-		c.prop("basket", 278.6, y, 313.4, 0, 3);
-		c.prop("lantern_off", 276.2, y, 313.2, 0, 0);
 		Building.light(c, 276, y + 1, 312, 9);
 		c.mark("find.town.5", 273.4, y, 311.4, -30);
-		TownKit.wall(c, "tide_mark", 282, y + 1.2, 308, S, 1);
 		c.prop("toy_boat", 285.4, y, 308.6, 40, 0);
 		Building.light(c, 270, y + 1, 309, 8);
 		Building.light(c, 283, y + 1, 309, 8);

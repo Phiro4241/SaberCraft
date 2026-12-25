@@ -64,17 +64,12 @@ final class TownRoofs {
 		TownKit.wall(c, "nest_boxes", 280, y + 0.1, 278, Direction.WEST, 0);
 		TownKit.wall(c, "nest_boxes", 278, y + 0.1, 280, Direction.NORTH, 1);
 		c.prop("sack_open", 278.5, y, 277.6, 0, 0);
-		c.prop("bucket", 279.4, y, 277.4, 0, 0);
-		c.prop("nest_boxes", 276.5, y, 276.6, 90, 2);
 		TownKit.seat(c, "chair_wood", 274.6, y, 279.6, 90, 1, "roofs.gulls.seat");
 		c.prop("table_side", 274.6, y, 280.4, 0, 1);
 		Building.lamp(c, "lantern", 274.6, y + 0.6, 280.4, 0, 0);
-		c.prop("shells", 275.6, y, 274.6, 0, 0);
 		c.prop("water_tank", 279.6, y, 273.6, 0, 0);
 		c.prop("antenna", 273.4, y, 273.4, 0, 1);
-		c.prop("vent_roof", 276.6, y, 280.8, 0, 2);
 		TownKit.mark(c, "roofs.5", 275.6, y, 278.5, -90);
-		c.mark("gulls.town", 278.5, y + 3.6, 278.5, 60);
 	}
 
 	/** A basket on a mast over the cantina's keel, and a ledge on the clock mender's gable: for somebody who can leap. */

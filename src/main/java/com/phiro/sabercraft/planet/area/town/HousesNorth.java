@@ -60,7 +60,6 @@ final class HousesNorth {
 		Building.window(c, Window.ROUND, 290, y + 1, 220, E, s, 5);
 		Building.window(c, Window.SMALL, 277, y + 1, 225, W, s, 6);
 		c.prop("bench_iron", 279.6, y, 229.7, 0, 2);
-		TownKit.mark(c, "medic.wait.seat", 279.6, y, 229.8, 0);
 		c.prop("planter", 288.4, y, 229.4, 0, 0);
 		TownKit.wall(c, "air_unit", 291, y + 2.1, 225, E, 1);
 		Building.run(c, "pipe", 5, E, new int[] {291, y, 223}, new int[] {291, y + 4, 223});
@@ -79,12 +78,9 @@ final class HousesNorth {
 		TownKit.wall(c, "medicine_cabinet", 289, y + 1.1, 226, W, 0);
 		TownKit.wall(c, "shelf_jars", 289, y + 1.1, 224, W, 3);
 		TownKit.wall(c, "clock_wall", 285, y + 2.2, 223, S, 1);
-		TownKit.wall(c, "notices", 282, y + 0.9, 223, S, 4);
 		c.prop("bench_wood", 279.0, y, 225.0, -90, 2);
-		TownKit.mark(c, "medic.bench.seat", 279.0, y, 224.8, -90);
 		TownKit.wall(c, "drawings", 278, y + 1.2, 226, E, 7);
 		c.prop("toy_blocks", 280.2, y, 226.3, 25, 1);
-		c.prop("basket", 278.9, y, 227.0, 0, 0);
 		Building.lamp(c, "lantern_hung", 283.5, y + 3, 225.5, 0, 1);
 		Building.light(c, 287, y + 3, 225, 14);
 		Building.light(c, 280, y + 3, 225, 14);
@@ -106,12 +102,9 @@ final class HousesNorth {
 		}
 
 		c.prop("drip_stand", 278.5, y, 218.6, 0, 0);
-		c.prop("drip_stand", 286.4, y, 218.5, 0, 1);
 		TownKit.against(c, "table_side", 280, y, 218, S, 0.3, 1);
-		c.prop("cups", 280.8, y + 0.6, 218.4, 0, 0);
 		TownKit.against(c, "machine_tall", 289, y, 219, W, 0, 1);
 		TownKit.wall(c, "picture", 285, y + 1.4, 218, S, 6);
-		c.prop("stool", 280.9, y, 220.6, 0, 1);
 		c.prop("sink", 278.5, y, 221.5, 180, 1);
 		c.prop("counter_1", 279.5, y, 221.5, 180, 3);
 		c.prop("doll", 288.4, y, 220.8, -140, 2);
@@ -161,12 +154,9 @@ final class HousesNorth {
 		// The shop.
 		TownKit.against(c, "clock_stand", 266, y, 226, E, 0, 1);
 		TownKit.against(c, "clock_stand", 266, y, 221, E, 0, 6);
-		TownKit.against(c, "clock_stand", 266, y, 220, E, 0.1, 3);
 		TownKit.wall(c, "gears_wall", 266, y + 1.2, 224, E, 0);
 		TownKit.wall(c, "clock_wall", 268, y + 1.7, 220, S, 0);
-		TownKit.wall(c, "clock_wall", 267, y + 1.4, 220, S, 1);
 		TownKit.wall(c, "clock_wall", 271, y + 1.8, 224, W, 1);
-		TownKit.wall(c, "clock_wall", 271, y + 1.1, 225, W, 0);
 		TownKit.against(c, "workbench", 267, y, 225, N, 0, 2);
 		c.prop("counter_2", 269.0, y, 223.6, 180, 1);
 		TownKit.mark(c, "house4.shop", 268.4, y, 222.4, 0);
@@ -184,8 +174,7 @@ final class HousesNorth {
 		TownKit.seat(c, "chair_wood", 267.8, k, 226.2, -90, 0, "house4.table.seat");
 		c.prop("chair_wood", 270.0, k, 226.4, 80, 0);
 		c.prop("books_stack", 270.0, k + 0.46, 226.4, 40, 0);
-		TownKit.against(c, "cupboard", 271, k, 223, W, 0.6, 2);
-		TownKit.wall(c, "photos", 269, k + 1.2, 227, N, 3);
+		TownKit.against(c, "cupboard", 271, k, 225, W, 0, 2);
 		c.prop("rug_round", 268.8, k, 224.0, 0, 0);
 		Building.lamp(c, "lamp_oil_hung", 268.5, k + 2, 225.5, 0, 0);
 
@@ -196,7 +185,7 @@ final class HousesNorth {
 		TownKit.against(c, "wardrobe", 265, b, 221, E, 0, 1);
 		TownKit.against(c, "chest_drawers", 268, b, 220, S, 0, 4);
 		TownKit.against(c, "desk_papers", 270, b, 227, N, 0, 1);
-		TownKit.seat(c, "chair_wood", 270.4, b, 226.1, 0, 1, "house4.desk.seat");
+		TownKit.seat(c, "chair_wood", 270.4, b, 226.1, 0, 1, null);
 		TownKit.wall(c, "mirror", 266, b + 1.1, 220, S, 1);
 		TownKit.wall(c, "shelf_books", 271, b + 1.2, 224, W, 2);
 		c.prop("rug_long", 267.7, b, 224.4, 90, 2);
@@ -204,12 +193,10 @@ final class HousesNorth {
 
 		// Under the roof: the great clock's works, and drawings of a tower that was never built.
 		TownKit.wall(c, "gears_wall", 268, loft + 0.9, 227, N, 2);
-		TownKit.wall(c, "gears_wall", 267, loft + 2.2, 227, N, 1);
 		c.prop("chest", 266.4, loft, 224.4, -90, 0);
 		c.prop("ladder_leaning", 268.5, loft, 226.6, 180, 1);
 		c.prop("crate_open", 270.4, loft, 226.4, 200, 5);
 		c.prop("table_low", 267.6, loft, 221.6, 0, 1);
-		c.prop("music_drum", 268.8, loft, 222.0, 0, 2);
 		Building.lamp(c, "lantern", 267.6, loft + 0.42, 221.6, 0, 0);
 		Building.light(c, 268, loft + 2, 224, 9);
 		TownKit.mark(c, "house4.loft", 268.4, loft, 224.4, 0);
@@ -255,12 +242,10 @@ final class HousesNorth {
 		c.prop("meal", 254.4, y + 0.77, 221.3, 180, 2);
 		c.prop("soup_pot", 253.9, y + 0.77, 221.6, 30, 1);
 		TownKit.seat(c, "bench_wood", 253.9, y, 222.75, 180, 0, "house3.table.seat");
-		TownKit.seat(c, "chair_wood", 253.5, y, 220.5, 0, 1, "house3.table.seat2");
-		TownKit.seat(c, "chair_wood", 252.4, y, 221.6, -90, 1, "house3.table.seat3");
+		TownKit.seat(c, "chair_wood", 253.5, y, 220.5, 0, 1, "house3.table2.seat");
+		TownKit.seat(c, "chair_wood", 252.4, y, 221.6, -90, 1, null);
 		c.prop("stool", 254.6, y, 220.4, 0, 1);
-		c.prop("basket", 256.3, y, 223.4, 0, 0);
 		c.prop("toy_boat", 251.6, y, 223.0, 60, 1);
-		c.prop("toy_blocks", 250.5, y, 222.0, 10, 0);
 		TownKit.wall(c, "drawings", 254, y + 1.0, 225, N, 2);
 		TownKit.wall(c, "coat_rack", 250, y, 225, N, 5);
 		c.prop("wash_tub", 249.6, y, 218.4, 0, 0);
@@ -280,17 +265,14 @@ final class HousesNorth {
 		c.clear(251, y - 1, 225, 254, y - 1, 225);
 		c.fill(251, y, 224, 254, y, 224, OsmaraBlocks.DRIFTWOOD.fence);
 		c.set(255, y - 1, 225, OsmaraBlocks.DRIFTWOOD.full());
-		TownKit.bed(c, "bed_child", 250, y - 4, 217, N, 0, "house3.bed2");
-		TownKit.bed(c, "bed_child", 252, y - 4, 217, N, 1, "house3.bed3");
-		TownKit.bed(c, "bed_bunk", 255, y - 4, 217, N, 2, "house3.bed4");
+		TownKit.bed(c, "bed_child", 250, y - 4, 217, N, 0, "house3.kid1.bed");
+		TownKit.bed(c, "bed_child", 252, y - 4, 217, N, 1, "house3.kid2.bed");
+		TownKit.bed(c, "bed_bunk", 255, y - 4, 217, N, 2, "house3.kid3.bed");
 		c.prop("table_low", 253.6, y - 4, 221.4, 10, 2);
 		c.prop("cushions", 253.4, y - 4, 222.9, 0, 1);
 		c.prop("doll", 253.4, y - 3.58, 221.4, -30, 0);
 		c.prop("ship_model", 255.9, y - 4, 224.6, 160, 1);
-		TownKit.wall(c, "drawings", 250, y - 2.9, 221, E, 1);
 		TownKit.wall(c, "drawings", 250, y - 2.9, 223, E, 4);
-		TownKit.wall(c, "map_wall", 256, y - 2.8, 224, W, 1);
-		c.prop("shells", 251.6, y - 4, 220.2, 0, 1);
 		c.prop("rug_round", 253.4, y - 4, 221.6, 0, 1);
 		Building.lamp(c, "lantern_hung", 253.5, y - 2, 221.5, 0, 2);
 		Building.light(c, 251, y - 2, 219, 12);

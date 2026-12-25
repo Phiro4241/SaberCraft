@@ -107,6 +107,38 @@ public final class TownWalk {
 		System.out.println("overlay " + name + ": " + count[0] + " cells, " + count[1] + " props");
 	}
 
+	/** Prints the upper surfaces (feet) of a box, from TOWN_BOX=x0,z0,x1,z1,y. */
+	public static void tops(Canvas c) {
+		int[] b = java.util.Arrays.stream(System.getenv("TOWN_BOX").split(",")).mapToInt(Integer::parseInt).toArray();
+		StringBuilder out = new StringBuilder("tops\n      ");
+
+		for (int x = b[0]; x <= b[2]; x++) {
+			out.append(String.format("%4d", x));
+		}
+
+		for (int z = b[1]; z <= b[3]; z++) {
+			out.append(String.format("%n%4d: ", z));
+
+			for (int x = b[0]; x <= b[2]; x++) {
+				out.append(String.format("%4d", c.top(x, z, b[4]) + 1));
+			}
+		}
+
+		System.out.println(out);
+	}
+
+	/** Prints how many props of each kind stand in the town, and every one of them (kind, place). */
+	public static void count(Canvas c) {
+		Map<String, Integer> kinds = new java.util.TreeMap<>();
+
+		for (OsmaraMap.Prop p : c.props()) {
+			kinds.merge(p.type().id, 1, Integer::sum);
+			System.out.println(String.format(java.util.Locale.ROOT, "prop %s %.1f %.1f %.1f", p.type().id, p.x(), p.y(), p.z()));
+		}
+
+		System.out.println("kinds " + kinds);
+	}
+
 	private record Node(int x, int z, int eighths) {
 	}
 
@@ -141,6 +173,34 @@ public final class TownWalk {
 
 		System.out.println("reach: " + ok + " by everybody, " + doors.size() + " only by the player " + doors);
 		System.out.println("unreached: " + none);
+		String look = System.getenv("TOWN_LOOK");
+
+		if (look != null) {
+			// What lies round a mark: the cells at the feet and the head, and the floors.
+			for (String one : look.split(",")) {
+				String[] at = one.split(":");
+				OsmaraMap.Mark m = at.length == 3 ? new OsmaraMap.Mark(one, Double.parseDouble(at[0]), Double.parseDouble(at[1]), Double.parseDouble(at[2]), 0) : named.get(one);
+				System.out.println(m);
+
+				for (int z = (int) m.z() - 3; z <= m.z() + 3; z++) {
+					StringBuilder line = new StringBuilder("z " + z + ":");
+
+					for (int x = (int) m.x() - 3; x <= m.x() + 3; x++) {
+						line.append(" [").append(x).append(' ');
+
+						for (double f : floors(c, shapes, x, z, true)) {
+							if (Math.abs(f - m.y()) < 3) {
+								line.append(String.format("%.1f%s ", f, players.contains(new Node(x, z, (int) Math.round(f * 8))) ? "+" : ""));
+							}
+						}
+
+						line.append(c.get(x, (int) m.y(), z).getBlock().getDescriptionId().replace("block.minecraft.", "")).append(']');
+					}
+
+					System.out.println(line);
+				}
+			}
+		}
 	}
 
 	private static boolean near(Set<Node> nodes, OsmaraMap.Mark mark) {
@@ -148,8 +208,8 @@ public final class TownWalk {
 		int z = (int) Math.floor(mark.z());
 		boolean lies = mark.name().endsWith("bed") || mark.name().contains("seat");
 
-		for (int i = -1; i <= 1; i++) {
-			for (int j = -1; j <= 1; j++) {
+		for (int i = -2; i <= 2; i++) {
+			for (int j = -2; j <= 2; j++) {
 				if ((i != 0 || j != 0) && !lies) {
 					continue;
 				}

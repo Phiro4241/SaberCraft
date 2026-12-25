@@ -51,14 +51,10 @@ final class SouthQuarter {
 		c.walls(260, Y, 278, 266, Y, 283, (x, y, z) -> x == 263 || z == 280 && x == 266 ? null : OsmaraBlocks.QUAY.slab());
 		c.prop("sink", 263.5, Y - 1, 282.5, 180, 0);
 		c.prop("wash_tub", 264.6, Y - 1, 280.0, 30, 0);
-		c.prop("wash_tub", 261.6, Y - 1, 280.6, 80, 0);
 		c.prop("basket", 267.4, Y, 280.4, 0, 0);
-		c.prop("lichen", 262.4, Y - 1, 279.8, 0, 0);
 		c.prop("bench_stone", 263.5, Y, 285.6, 0, 1);
-		TownKit.mark(c, "wash.seat", 263.5, Y, 285.7, 0);
 		Building.span(c, "span_laundry", 259.6, Y + 2.9, 277.6, 267.4, Y + 2.9, 283.4, 3);
 		Building.lamp(c, "lantern_hung", 263.5, Y + 3, 280.5, 0, 0);
-		TownKit.wall(c, "tide_mark", 259, Y + 0.8, 285, S, 0);
 		TownKit.mark(c, "wash", 263.5, Y, 276.2, 0);
 	}
 
@@ -77,8 +73,6 @@ final class SouthQuarter {
 		c.prop("fish_plate", 262.5, Y + 0.77, 298.6, 30, 1);
 		TownKit.seat(c, "stool", 263.4, Y, 298.8, 80, 2, "cabin.table.seat");
 		TownKit.wall(c, "oars", 264, Y, 300, W, 1);
-		TownKit.wall(c, "net_hung", 262, Y + 0.6, 300, N, 1);
-		TownKit.wall(c, "picture", 261, Y + 1.3, 296, S, 7);
 		c.prop("accordion", 263.9, Y, 296.7, 30, 2);
 		c.prop("buoy_small", 264.2, Y, 299.2, 0, 1);
 		Building.lamp(c, "lantern_hung", 261.5, Y + 2, 298.5, 0, 0);
@@ -95,8 +89,7 @@ final class SouthQuarter {
 		c.prop("crate_wood", 271.6, Y, 291.4, 20, 1);
 		c.prop("toy_boat", 271.6, Y + 0.9, 291.4, 60, 2);
 		c.prop("flag_pole", 274.6, Y, 293.6, 0, 1);
-		c.prop("shells", 270.6, Y, 293.2, 0, 3);
-		TownKit.mark(c, "commons.play", 271.0, Y, 292.6, -120);
+		TownKit.mark(c, "commons.play", 269.4, Y, 291.6, -90);
 		c.prop("power_pole", 278.5, Y, 284.8, 0, 2);
 		Building.span(c, "span_cable", 277.7, Y + 5.5, 284.8, 271.6, G + 10.4, 281.2, 3);
 		Building.span(c, "span_cable", 279.3, Y + 5.5, 284.8, 286.4, G + 9.2, 288.4, 5);
@@ -106,11 +99,8 @@ final class SouthQuarter {
 		Building.span(c, "span_laundry", 266.6, Y + 3.4, 289.4, 264.4, Y + 3.2, 294.6, 9);
 		c.prop("container", 276.6, Y, 299.6, 64, 2);
 		c.prop("planter", 273.0, Y, 298.6, -20, 0);
-		c.prop("planter", 272.0, Y, 299.6, -40, 1);
 		c.prop("barrel_open", 270.6, Y, 300.6, 0, 0);
-		c.prop("shrub_dry", 268.6, Y, 302.4, 0, 1);
 		c.prop("bench_wood", 269.6, Y, 285.4, 90, 1);
-		TownKit.mark(c, "commons.seat", 269.6, Y, 285.4, 90);
 		c.prop("air_unit", 273.4, Y, 282.6, 0, 1);
 		c.prop("table_round", 278.6, Y, 289.6, 0, 0);
 		c.prop("chair_wood", 277.7, Y, 289.9, -100, 1);
@@ -156,11 +146,9 @@ final class SouthQuarter {
 		c.prop("workbench", 291.6, G, 311.1, 180, 1);
 		TownKit.mark(c, "shed.bench", 291.6, G, 309.9, 0);
 		c.prop("tool_rack", 293.6, G + 1.4, 311.5, 180, 3);
-		c.prop("bucket", 300.4, G, 304.2, 0, 1);
 		c.prop("drum", 302.0, G, 304.6, 0, 1);
 		c.prop("canisters", 301.6, G, 310.6, 30, 0);
 		c.prop("driftwood_big", 291.6, G, 304.4, 70, 0);
-		c.prop("sacks", 302.0, G, 308.8, 90, 1);
 		Building.lamp(c, "lantern_hung", 292.5, top - 2, 306.5, 0, 0);
 		Building.lamp(c, "lantern_hung", 301.5, top - 2, 306.5, 0, 0);
 		Building.run(c, "cable", 0, N, new int[] {290, top - 1, 301}, new int[] {302, top - 1, 301});
@@ -204,7 +192,6 @@ final class SouthQuarter {
 		TownKit.wall(c, "lamp_cage", 289, G + 1.6, 318, S, 1);
 		TownKit.wall(c, "banner", 283, G + 3, 318, S, 2);
 		TownKit.wall(c, "banner", 290, G + 3, 318, S, 2);
-		TownKit.wall(c, "tide_mark", 290, G + 1.8, 314, N, 1);
 		c.prop("sign_post", 289.6, c.top(289, 312) + 1, 312.6, 200, 0);
 		TownKit.mark(c, "gate.south", 286.4, c.ground(286.4, 313.5), 313.5, 180);
 	}

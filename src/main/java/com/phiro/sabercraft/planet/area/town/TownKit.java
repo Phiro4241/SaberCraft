@@ -23,7 +23,7 @@ final class TownKit {
 	static final BlockState BEAM = Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState();
 	static final BlockState TAR_BEAM = Blocks.STRIPPED_WARPED_STEM.defaultBlockState();
 	/** An empty cell no prop hangs on: where a base prop is taken away in an overlay. */
-	private static final BlockState NOTHING = Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0);
+	static final BlockState NOTHING = Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0);
 	/** How far the backs of things that stand against a wall lie behind their middle. */
 	private static final Map<String, Double> BACKS = Map.ofEntries(Map.entry("wardrobe", 0.28), Map.entry("chest_drawers", 0.25), Map.entry("cupboard", 0.25),
 			Map.entry("bookcase", 0.18), Map.entry("settle", 0.33), Map.entry("stove_iron", 0.4), Map.entry("stove_iron_off", 0.4), Map.entry("stove_tiled", 0.48),
@@ -102,7 +102,8 @@ final class TownKit {
 
 	/** Ground at one height with a paving; filled up below, cleared above. */
 	static void ground(Canvas c, int x, int feet, int z, BlockState top) {
-		int high = Math.max(feet + 4, c.top(x, z, feet + 24));
+		// (Two more: thin layers and tufts on the old ground.)
+		int high = Math.max(feet + 4, c.top(x, z, feet + 24) + 2);
 
 		for (int y = feet; y <= high; y++) {
 			c.air(x, y, z);
@@ -144,7 +145,7 @@ final class TownKit {
 
 	/** Burnt wood and soot. */
 	static Paint burnt(int seed) {
-		return Canvas.mix(seed, Blocks.CRIMSON_HYPHAE, Blocks.COAL_BLOCK, Blocks.BLACKSTONE, Blocks.CRACKED_NETHER_BRICKS);
+		return Canvas.mix(seed, Blocks.COAL_BLOCK, Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.CRACKED_NETHER_BRICKS, OsmaraBlocks.SHELFSTONE_DARK);
 	}
 
 	/** Shelves of a family as a flat board against a wall (a trapdoor lying in the upper half). */
@@ -271,6 +272,36 @@ final class TownKit {
 	static void house(Canvas c, int number, double doorX, double doorY, double doorZ, float doorYaw, double inX, double inY, double inZ, float inYaw) {
 		mark(c, "house" + number + ".door", doorX, doorY, doorZ, doorYaw);
 		mark(c, "house" + number + ".in", inX, inY, inZ, inYaw);
+	}
+
+	/** A mark near a point where nothing stands: the nearest cell with room for somebody (things that reach into a cell make it impassable for walkers). */
+	static void spot(Canvas c, String name, double x, double y, double z, float yaw) {
+		int py = (int) Math.floor(y + 0.01);
+		double bx = x;
+		double bz = z;
+		double best = Double.MAX_VALUE;
+
+		for (int i = -4; i <= 4; i++) {
+			for (int j = -4; j <= 4; j++) {
+				double px = x + i * 0.4;
+				double pz = z + j * 0.4;
+				int cx = (int) Math.floor(px);
+				int cz = (int) Math.floor(pz);
+				double far = Math.hypot(i, j);
+
+				if (far < best && free(c, cx, py, cz) && free(c, cx, py + 1, cz) && !c.open(cx, py - 1, cz)) {
+					best = far;
+					bx = px;
+					bz = pz;
+				}
+			}
+		}
+
+		mark(c, name, bx, y, bz, yaw);
+	}
+
+	private static boolean free(Canvas c, int x, int y, int z) {
+		return c.isAir(x, y, z) || c.get(x, y, z).is(Blocks.LIGHT);
 	}
 
 	/** A mark of the town. */

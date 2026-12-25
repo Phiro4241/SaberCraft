@@ -331,18 +331,17 @@ final class TownGround {
 		c.fill(253, G + 4, 235, 255, G + 4, 239, OsmaraBlocks.QUAY_BLOCK);
 		c.fill(254, G + 5, 236, 254, G + 7, 238, TownKit.AIR);
 		c.prop("bench_stone", 254.3, G + 5, 237.5, -90, 2);
-		TownKit.mark(c, "landing.seat", 254.4, G + 5, 237.5, -90);
 		TownKit.wall(c, "lamp_wall", 256, G + 7.6, 234, Direction.EAST, 1);
 		TownKit.wall(c, "figurehead", 256, G + 9.2, 237, Direction.EAST, 1);
 		TownKit.wall(c, "vines_wall", 256, G + 10, 239, Direction.EAST, 4);
 		TownKit.wall(c, "vines_wall", 256, G + 9, 233, Direction.EAST, 7);
 		Building.lamp(c, "lamp_double", 251.5, UPPER, 232.6, 0, 3);
 		TownKit.seat(c, "bench_iron", 253.6, UPPER, 235.2, -90, 1, "terrace.seat");
-		TownKit.seat(c, "bench_iron", 253.6, UPPER, 238.0, -90, 2, "terrace.seat2");
+		TownKit.seat(c, "bench_iron", 253.6, UPPER, 238.0, -90, 2, null);
 		c.prop("telescope", 255.2, UPPER, 236.6, -100, 0);
 		c.prop("planter", 251.0, UPPER, 239.4, 180, 1);
 		c.prop("kelp_pot", 254.4, UPPER, 232.6, 0, 1);
-		TownKit.mark(c, "terrace", 254.4, UPPER, 236.6, -95);
+		TownKit.mark(c, "terrace", 252.4, UPPER, 236.6, -95);
 	}
 
 	/** The short way for cats and children: steep, two wide, between the terrace and the captain's garden wall. */

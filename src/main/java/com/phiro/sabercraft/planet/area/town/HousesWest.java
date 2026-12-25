@@ -66,13 +66,9 @@ final class HousesWest {
 		TownKit.seat(c, "chair_wood", 246.3, y, 248.8, -90, 2, "house2.table.seat");
 		c.prop("chair_wood", 248.5, y, 248.9, 90, 2);
 		c.prop("chair_arm", 245.4, y, 246.8, -60, 0);
-		TownKit.mark(c, "house2.chair.seat", 245.4, y, 246.8, -60);
 		TownKit.wall(c, "lifebuoy", 244, y + 1.4, 247, E, 0);
-		TownKit.wall(c, "clock_wall", 244, y + 1.8, 248, E, 1);
 		TownKit.wall(c, "photos", 247, y + 1.2, 245, S, 2);
 		c.prop("rug_big", 248.0, y, 248.8, 90, 0);
-		TownKit.wall(c, "coat_rack", 244, y, 245, E, 6);
-		TownKit.against(c, "chest", 246, y, 252, N, 0, 2);
 		Building.lamp(c, "lamp_oil_hung", 247.5, y + 2, 249.5, 0, 1);
 		Building.lamp(c, "lantern_hung", 250.5, y + 2, 246.5, 0, 0);
 		Building.light(c, 245, y + 2, 251, 12);
@@ -81,7 +77,7 @@ final class HousesWest {
 		Building.ladder(c, 244, y, 252, E, top - 1);
 		c.set(244, top - 1, 252, Canvas.facing(net.minecraft.world.level.block.Blocks.LADDER, E));
 		c.prop("bedroll", 246.5, top, 251.6, 90, 1);
-		TownKit.mark(c, "house2.hammock.bed", 246.8, top + 0.75, 247.6, -90);
+		TownKit.mark(c, "house2.hammock.bed", 247.05, top + 0.75, 247.6, -90);
 		c.prop("hammock", 246.8, top, 247.6, 0, 1);
 		c.set(245, top, 247, OsmaraBlocks.DRIFTWOOD.fence);
 		c.set(245, top + 1, 247, OsmaraBlocks.DRIFTWOOD.fence);
@@ -89,7 +85,6 @@ final class HousesWest {
 		c.set(248, top + 1, 247, OsmaraBlocks.DRIFTWOOD.fence);
 		c.prop("chest", 250.4, top, 248.8, 90, 1);
 		c.prop("figurehead", 251.4, top + 0.6, 249.6, 90, 0);
-		c.prop("oars", 249.4, top, 250.8, 180, 0);
 		Building.lamp(c, "lantern", 250.4, top, 250.4, 0, 0);
 		Building.light(c, 249, top + 2, 248, 13);
 		Building.light(c, 245, top + 2, 250, 12);
@@ -97,7 +92,7 @@ final class HousesWest {
 		c.fill(247, top, 249, 247, w - 1, 249, TownKit.BEAM);
 		c.set(246, w - 1, 249, Canvas.facing(net.minecraft.world.level.block.Blocks.LADDER, W));
 		c.prop("console", 247.3, w, 248.6, -90, 2);
-		TownKit.seat(c, "chair_wood", 246.2, w, 247.6, -90, 2, "house2.bridge.seat");
+		TownKit.seat(c, "chair_wood", 246.2, w, 247.6, -90, 2, null);
 		Building.lamp(c, "lantern_hung", 245.5, w + 2, 247.5, 0, 0);
 		TownKit.mark(c, "house2.bridge", 246.0, w, 250.4, -90);
 		TownKit.house(c, 2, 245.5, y, 242.6, 180, 246.4, y, 246.0, -40);
@@ -128,16 +123,13 @@ final class HousesWest {
 
 		// The workshop and what is sold.
 		TownKit.wall(c, "pot_shelf", 254, y + 0.6, 266, W, 0);
-		TownKit.wall(c, "pot_shelf", 247, y + 0.6, 264, E, 1);
 		TownKit.wall(c, "pot_shelf", 247, y + 1.9, 264, E, 2);
 		c.prop("potter_wheel", 250.6, y, 264.4, 20, 0);
 		TownKit.seat(c, "stool", 250.6, y, 265.5, 180, 0, "house8.wheel.seat");
 		c.prop("bucket", 251.8, y, 264.8, 0, 0);
-		c.prop("sacks", 248.0, y, 266.6, 80, 1);
 		c.prop("pots", 252.6, y, 263.6, 10, 2);
 		c.prop("table_plank", 250.0, y, 268.9, 0, 0);
 		c.prop("meal", 249.6, y + 0.77, 269.2, 0, 1);
-		c.prop("cups", 250.4, y + 0.77, 268.8, 0, 0);
 		TownKit.seat(c, "bench_wood", 250.0, y, 270.1, 180, 1, "house8.table.seat");
 		TownKit.against(c, "stove_tiled", 247, y, 269, E, 0, 0);
 		c.prop("counter_1", 253.5, y, 270.5, 180, 1);
@@ -151,16 +143,11 @@ final class HousesWest {
 		TownKit.bed(c, "bed_wood", 251, top, 270, E, 0, "house8.bed");
 		TownKit.wall(c, "pot_shelf", 248, top + 0.7, 267 + 0, S, 3);
 		TownKit.against(c, "chest_drawers", 247, top, 268, E, 0, 3);
-		TownKit.wall(c, "mirror", 250, top + 1.1, 270, N, 0);
-		c.prop("rug_long", 249.6, top, 268.6, 0, 0);
 		c.prop("lute", 250.6, top, 267.5, 20, 0);
 		Building.lamp(c, "lantern_hung", 249.5, top + 2, 268.5, 0, 2);
 		// The terrace: rows of pots in the wind.
 		c.prop("pots", 253.4, top, 264.4, 30, 0);
-		c.prop("pots", 254.2, top, 267.4, 90, 4);
-		c.prop("pots", 247.6, top, 263.8, 0, 3);
 		c.prop("airer", 251.6, top, 264.4, 20, 5);
-		TownKit.mark(c, "house8.terrace", 250.2, top, 264.6, -120);
 
 		// The yard with the kiln, a step lower.
 		int q = y - 1;
@@ -183,12 +170,8 @@ final class HousesWest {
 
 		c.fill(258, q, 264, 258, q + 1, 264, OsmaraBlocks.DRIFTWOOD.fence);
 		c.fill(258, q, 266, 258, q + 1, 266, OsmaraBlocks.DRIFTWOOD.fence);
-		c.prop("driftwood", 259.6, q, 265.4, 0, 1);
 		c.prop("crate_open", 257.0, q, 271.2, 10, 3);
 		c.prop("pots", 257.2, q, 263.6, -20, 1);
-		c.prop("pots", 260.1, q, 271.2, 90, 2);
-		c.prop("barrel_open", 256.6, q, 265.4, 0, 0);
-		TownKit.mark(c, "house8.kiln", 256.9, q, 267.4, -40);
 		TownKit.house(c, 8, 254.5, y, 260.5, 180, 253.0, y, 265.0, 90);
 		c.zone("in.house8", 247, y, 263, 255, top - 1, 271, true);
 		c.zone("in.house8", 247, top, 267, 252, upper, 271, true);

@@ -17,7 +17,7 @@ final class TownLife {
 	private static final Direction W = Direction.WEST;
 	/** The six lamps the town looks after: x, y, z, yaw of the prop, where one stands to light it (x, z, yaw). */
 	static final double[][] LAMPS = {{282.5, G + 1, 233.4, 0, 282.5, 234.8, 180}, {277.6, G + 1, 248.8, 90, 276.2, 248.6, -90}, {293.0, G, 262.6, 0, 293.0, 263.9, 180}, {271.6, G, 268.6, 90, 270.2, 268.6, -90},
-			{279.6, G + 2, 296.0, 0, 279.2, 294.6, 0}, {262.4, G + 5, 240.6, 180, 262.2, 239.4, 0}};
+			{279.6, G + 2, 296.0, 0, 279.2, 294.6, 0}, {260.5, G + 5, 241.7, 180, 259.5, 240.4, -40}};
 
 	private TownLife() {
 	}
@@ -66,8 +66,7 @@ final class TownLife {
 		TownKit.mark(c, "notice", 266.6, y, 233.4, 110);
 		c.prop("anchor_big", 270.4, y, 231.4, 35, 1);
 		c.prop("chain_big", 271.8, y, 232.8, 60, 0);
-		c.prop("shells", 269.4, y, 232.6, 0, 1);
-		c.prop("handcart", 287.4, y, 242.6, 100, 1);
+		c.prop("handcart", 280.6, y, 242.6, 95, 1);
 		c.prop("barrel_open", 290.4, y, 230.2, 0, 0);
 		c.prop("cargo_pallet", 289.6, y, 231.8, 20, 1);
 		c.prop("sign_post", 289.0, y, 241.4, -40, 1);
@@ -116,9 +115,7 @@ final class TownLife {
 		TownKit.wall(c, "poster", 290, G + 1.2, 247, E, 1);
 		// Along the smuggler's wall down to the wash house.
 		c.prop("barrel", 271.4, G, 271.4, 0, 0);
-		c.prop("drum", 271.3, G, 272.6, 0, 2);
 		TownKit.wall(c, "poster", 271, G + 1.2, 276 - 1, W, 3);
-		c.prop("kelp_pot", 268.4, G, 271.6, 0, 1);
 		c.prop("broom", 268.5, G, 266.6, -90, 1);
 		TownKit.wall(c, "vent_wall", 271, G + 3.4, 278, W, 0);
 		c.prop("crate_stack", 262.8, G, 273.6, 10, 2);
@@ -126,15 +123,11 @@ final class TownLife {
 		c.prop("fish_rack", 264.6, G, 260.6, 4, 1);
 		// Between the smuggler and the cantina: pipes, a leaking tap, somebody's bench.
 		TownKit.wall(c, "pipe_valve", 285, G + 1.0, 283, W, 2);
-		c.prop("barrel_open", 284.4, G, 281.8, 0, 0);
 		c.prop("gas_bottles", 285.4, G, 278.6, 90, 1);
-		c.prop("sacks", 285.2, G, 290.6, 90, 1);
-		c.prop("crate_open", 285.3, G, 292.6, 80, 0);
 		TownKit.seat(c, "bench_wood", 281.6, G, 275.4, -90, 1, "alley.seat");
 		TownKit.wall(c, "poster", 281, G + 1.3, 277, E, 5);
 		// Behind the cantina.
 		c.prop("crate_wood", 288.6, G, 292.6, 10, 1);
-		c.prop("crate_wood", 289.6, G, 292.7, -5, 3);
 		c.prop("barrel", 291.0, G, 292.5, 0, 2);
 		c.prop("fish_crate", 288.6, G + 0.9, 292.6, 20, 3);
 		c.prop("cat_corner", 297.6, G, 292.6, 0, 2);
@@ -147,14 +140,11 @@ final class TownLife {
 		c.prop("lifebuoy", 303.5, G + 1.2, 301.5, 180, 1);
 		// The clay lane: pots that lost an ear mark its steps.
 		c.prop("pots", 258.4, c.top(258, 258) + 1, 258.4, 10, 4);
-		c.prop("kelp_pot", 249.4, c.top(249, 258) + 1, 258.4, 0, 2);
 		c.prop("planter", 243.4, c.top(243, 258) + 1, 257.6, 40, 1);
 		// The foot of the great stair, the landings.
 		c.prop("kelp_pot", 262.6, G + 1, 236.4, 0, 0);
 		c.prop("sacks", 259.6, G + 9, 228.0, 10, 2);
-		c.prop("basket", 257.0, G + 9, 227.6, 0, 1);
-		TownKit.seat(c, "bench_wood", 248.6, G + 14, 240.3, 180, 0, "gate.west.seat");
-		c.prop("crate_small", 246.6, G + 13, 227.6, 20, 0);
+		TownKit.seat(c, "bench_wood", 248.6, G + 14, 240.3, 180, 0, null);
 		c.prop("flag_pole", 238.5, G + 14, 235.0, 0, 0);
 	}
 
@@ -179,13 +169,13 @@ final class TownLife {
 	private static void lines(Canvas c) {
 		int q = G + 1;
 		// Over the square.
-		Building.lights(c, 272.6, q + 7.2, 228.6, 281.5, q + 4.8, 232.6, 0, 11);
-		Building.lights(c, 281.5, q + 4.8, 232.6, 284.6, q + 6.8, 242.6, 1, 11);
-		Building.lights(c, 266.2, q + 7.6, 249.0, 272.6, q + 7.4, 229.0, 0, 10);
+		Building.lights(c, 272.6, q + 7.2, 228.6, 281.5, q + 4.8, 232.6, 0, 14);
+		Building.lights(c, 281.5, q + 4.8, 232.6, 284.6, q + 6.8, 242.6, 1, 14);
+		Building.lights(c, 266.2, q + 7.6, 249.0, 272.6, q + 7.4, 229.0, 0, 14);
 		Building.span(c, "span_flags", 266.0, q + 9.4, 247.0, 281.0, q + 7.6, 242.6, 2);
 		// Over the lanes.
-		Building.lights(c, 268.6, G + 5.4, 267.0, 272.0, G + 5.0, 273.6, 0, 10);
-		Building.lights(c, 281.2, G + 5.6, 274.0, 285.8, G + 5.8, 282.0, 0, 10);
+		Building.lights(c, 268.6, G + 5.4, 267.0, 272.0, G + 5.0, 273.6, 0, 13);
+		Building.lights(c, 281.2, G + 5.6, 274.0, 285.8, G + 5.8, 282.0, 0, 13);
 		Building.span(c, "span_laundry", 281.2, G + 6.8, 279.2, 285.8, G + 6.4, 278.2, 1);
 		Building.span(c, "span_laundry", 281.6, G + 9.4, 273.2, 285.8, G + 8.8, 275.6, 12);
 		Building.span(c, "span_laundry", 268.0, G + 6.4, 268.6, 271.8, G + 6.8, 273.0, 7);
@@ -238,8 +228,6 @@ final class TownLife {
 		TownKit.mark(c, "idle.8", 269.4, G, 264.8, -30);
 		TownKit.mark(c, "idle.9", 282.8, G, 279.6, 100);
 		TownKit.mark(c, "idle.10", 270.2, TownGround.SOUTH, 288.2, -140);
-		TownKit.mark(c, "idle.11", 258.4, G + 5, 239.4, -90);
-		TownKit.mark(c, "idle.12", 293.6, G, 297.6, 30);
 		// Where one can hold a street: the people of the town stand on this side of it.
 		TownKit.mark(c, "barricade.1", 286.2, q, 238.5, -90);
 		TownKit.mark(c, "barricade.2", 299.6, G, 264.4, -90);

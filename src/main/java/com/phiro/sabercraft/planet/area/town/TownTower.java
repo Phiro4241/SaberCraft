@@ -96,6 +96,9 @@ final class TownTower {
 		ring(c, 5.1, 6.1, FOOT + 1, FOOT + 1, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.QUAY.stairs(towards(x, z)) : null);
 		stair(c);
 		Building.door(c, Building.Door.ARCH, 265, FOOT, 250, Direction.EAST, stone, 1);
+		// (No door: the ringer has never locked anything.)
+		c.clear(265, FOOT, 250, 265, FOOT + 1, 250);
+		c.prop("door_cords", 265.5, FOOT, 250.5, -90, 5);
 		c.clear(266, FOOT, 249, 267, FOOT + 2, 251);
 		windows(c, stone);
 		home(c);
@@ -156,7 +159,7 @@ final class TownTower {
 		Building.span(c, "span_rope", CX + 0.12, FOOT + 8, CZ, CX, HOME - 1.2, CZ, 1);
 		// A rope to hold on to, from hook to hook along the open side.
 		double turns = (HOME - FOOT) / (double) rise;
-		int hooks = 15;
+		int hooks = 8;
 
 		for (int i = 0; i < hooks; i++) {
 			double a = i * turns / hooks;
@@ -177,8 +180,6 @@ final class TownTower {
 		// Old mooring rings high up: once the water stood there.
 		TownKit.wall(c, "tide_mark", 266, FOOT + 6, 252, Direction.EAST, 1);
 		TownKit.wall(c, "mooring_ring", 266, FOOT + 4, 248, Direction.EAST, 0);
-		TownKit.wall(c, "rungs_2", 266, FOOT + 6, 248, Direction.EAST, 0);
-		TownKit.wall(c, "rungs_2", 266, FOOT + 8, 248, Direction.EAST, 1);
 		Building.run(c, "cable", 0, Direction.EAST, new int[] {266, FOOT + 3, 253}, new int[] {266, FOOT + 14, 253});
 		Building.run(c, "pipe", 3, Direction.NORTH, new int[] {258, FOOT, 244}, new int[] {258, FOOT + 14, 244});
 	}
@@ -206,7 +207,7 @@ final class TownTower {
 					if (y == HOME - 1) {
 						c.set(x, y, z, half % 2 == 1 ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.MASONRY.topSlab());
 					}
-				} else if (d <= 4.1 && d >= 1.4 && turn > 0.5 && turn <= 0.68 && oct(x, z) > 1.9) {
+				} else if (d <= 4.1 && d >= 1.4 && turn > 0.6 && turn <= 0.68 && oct(x, z) > 1.9 && (x != 260 || z > 246)) {
 					c.set(x, HOME, z, OsmaraBlocks.BOATWOOD.fence);
 				} else if (d < 1.9 && d > 1.2 && x >= 261 && z <= 251) {
 					c.set(x, HOME, z, OsmaraBlocks.BOATWOOD.fence);
@@ -228,17 +229,14 @@ final class TownTower {
 		Building.lamp(c, "lamp_table", 255.35, HOME + 0.6, 250.4, 0, 1);
 		TownKit.wall(c, "picture", 255, HOME + 1.2, 249, Direction.EAST, 4);
 		c.prop("toy_boat", 257.0, HOME, 253.6, 40, 2);
-		TownKit.wall(c, "drawings", 255, HOME + 1.0, 252, Direction.EAST, 3);
 		TownKit.against(c, "stove_small", 258, HOME, 255, Direction.NORTH, 0, 1);
 		TownKit.wall(c, "shelf_crockery", 260, HOME + 0.2, 255, Direction.NORTH, 2);
 		c.prop("table_round", 259.7, HOME, 253.6, 0, 1);
 		c.prop("cups", 259.7, HOME + 0.77, 253.6, 60, 1);
-		c.prop("bread", 259.4, HOME + 0.77, 253.8, 10, 0);
-		TownKit.seat(c, "chair_wood", 258.8, HOME, 253.3, -70, 1, "tower.table.seat");
+		TownKit.seat(c, "chair_wood", 258.8, HOME, 253.3, -70, 1, null);
 		c.prop("chair_wood", 260.7, HOME, 253.8, 100, 1);
 		c.prop("rug_round", 259.3, HOME, 250.2, 0, 1);
 		TownKit.against(c, "chest", 257, HOME, 246, Direction.SOUTH, 0.2, 0);
-		TownKit.wall(c, "coat_rack", 262, HOME, 245, Direction.SOUTH, 2);
 		TownKit.wall(c, "clock_wall", 264, HOME + 1.4, 254, Direction.WEST, 1);
 		c.prop("fog_horn", 264.6, HOME, 253.2, -90, 2);
 		Building.lamp(c, "lantern_hung", 259.5, HOME + 2, 248.8, 0, 1);
@@ -286,10 +284,7 @@ final class TownTower {
 		c.set(259, BELL, 245, OsmaraBlocks.BOATWOOD.fence);
 		c.set(261, BELL, 245, OsmaraBlocks.BOATWOOD.fence);
 		c.prop("bench_wood", 256.6, BELL, 251.5, -90, 1);
-		TownKit.mark(c, "tower.bench.seat", 256.6, BELL, 251.5, -90);
 		c.prop("broom", 257.3, BELL, 254.0, 200, 0);
-		c.prop("bucket", 264.0, BELL, 247.4, 0, 2);
-		c.prop("rope_coil", 263.6, BELL, 253.8, 0, 1);
 		TownKit.wall(c, "nest_boxes", 264, BELL + 0.0, 246, Direction.WEST, 2);
 		Building.lamp(c, "lantern_hung", 257.5, BELL + 5, 247.5, 0, 0);
 		Building.lamp(c, "lantern_hung", 264.5, BELL + 5, 253.0, 0, 0);
@@ -392,8 +387,7 @@ final class TownTower {
 		TownKit.wall(c, "sign_hanging", 266, FOOT + 3.4, 247, Direction.EAST, 10);
 		c.prop("bench_stone", 263.6, FOOT, 244.0, 180, 1);
 		TownKit.mark(c, "idle.4", 263.6, FOOT, 243.4, 180);
-		TownKit.mark(c, "tower.foot", 267.6, FOOT, 250.5, 90);
-		c.prop("tuft_flower", 266.5, FOOT, 245.4, 0, 0);
+		TownKit.mark(c, "tower.foot", 267.4, FOOT, 248.2, 60);
 		c.prop("anchor_big", 257.5, FOOT, 243.4, 80, 0);
 	}
 }

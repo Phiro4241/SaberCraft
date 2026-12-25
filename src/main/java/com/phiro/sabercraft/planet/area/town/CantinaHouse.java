@@ -135,7 +135,7 @@ final class CantinaHouse {
 		c.prop("rug_long", 291.5, G, 276.4, 90, 0);
 		TownKit.wall(c, "coat_rack", 289, G, 275, S, 7);
 		TownKit.mark(c, "cantina.door", 291.5, G, 272.5, 180);
-		TownKit.mark(c, "cantina.in", 291.5, G, 276.4, 0);
+		TownKit.mark(c, "cantina.in", 292.5, G, 276.4, 0);
 
 		// The stair to the gallery along the front wall, barrels under it.
 		TownKit.flight(c, OsmaraBlocks.BOATWOOD, 296, HALL, 275, E, 6, 2);
@@ -143,9 +143,6 @@ final class CantinaHouse {
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {298, HALL + 3, 277}, new int[] {300, HALL + 5, 277});
 		c.fill(301, HALL, 277, 301, HALL + 4, 277, post);
 		c.prop("barrel_lying", 302.6, HALL, 275.7, 90, 0);
-		c.prop("barrel_lying", 302.6, HALL, 276.8, 90, 1);
-		c.prop("barrel", 300.7, HALL, 275.6, 0, 2);
-		c.prop("crate_open", 300.4, HALL, 276.7, 0, 0);
 
 		// The boat.
 		c.prop("boat_bar", BAR_X, HALL, BAR_Z, 90, 0);
@@ -157,7 +154,10 @@ final class CantinaHouse {
 
 		for (int i = 0; i < stools.length; i++) {
 			c.prop("stool_bar", stools[i][0], HALL, stools[i][1], (float) stools[i][2], i);
-			TownKit.mark(c, "cantina.stool" + (i + 1) + ".seat", stools[i][0], HALL + 0.32, stools[i][1], (float) stools[i][2]);
+
+			if (i < 4) {
+				TownKit.mark(c, "cantina.stool" + (i + 1) + ".seat", stools[i][0], HALL + 0.32, stools[i][1], (float) stools[i][2]);
+			}
 		}
 
 		// Two wheels with lamps over it all, lanterns from post to post.
@@ -176,23 +176,18 @@ final class CantinaHouse {
 		TownKit.seat(c, "chair_wood", 288.1, HALL, 277.35, 180, 2, "cantina.table1.seat");
 		TownKit.against(c, "stove_small", 287, HALL, 275, S, 0, 1);
 		Building.lamp(c, "lamp_oil_hung", 287.9, GALLERY - 2, 276.6, 0, 0);
-		c.prop("table_round", 294.9, HALL, 276.2, 0, 0);
-		c.prop("meal", 294.7, HALL + 0.77, 276.4, 20, 0);
-		c.prop("candles", 295.1, HALL + 0.77, 275.9, 20, 1);
-		TownKit.seat(c, "chair_wood", 294.4, HALL, 277.15, 200, 1, "cantina.table2.seat");
-		c.prop("table_plank", 302.9, HALL, 279.6, 90, 0);
-		c.prop("cups", 302.8, HALL + 0.77, 279.2, 0, 2);
-		c.prop("plates", 303.0, HALL + 0.77, 280.0, 0, 1);
-		TownKit.seat(c, "chair_wood", 302.8, HALL, 278.2, 0, 2, "cantina.table3.seat");
-		c.prop("chair_wood", 302.9, HALL, 281.0, 175, 2);
-		Building.lamp(c, "lamp_oil_hung", 302.7, GALLERY - 2, 279.6, 0, 1);
-		TownKit.wall(c, "photos", 303, HALL + 1.3, 278, W, 6);
+		c.prop("table_round", 303.5, HALL, 283.5, 0, 0);
+		c.prop("meal", 303.5, HALL + 0.77, 283.3, 180, 0);
+		TownKit.seat(c, "chair_wood", 303.5, HALL, 282.4, 0, 1, "cantina.table2.seat");
+		c.prop("anchor", 294.6, HALL, 275.6, 0, 0);
+		c.prop("table_plank", 303.5, HALL, 279.1, 90, 0);
+		c.prop("cups", 303.4, HALL + 0.77, 278.8, 0, 2);
+		TownKit.seat(c, "chair_wood", 303.5, HALL, 277.8, 0, 2, "cantina.table3.seat");
+		c.prop("chair_wood", 303.5, HALL, 280.5, 180, 2);
+		Building.lamp(c, "lamp_oil_hung", 303.3, GALLERY - 2, 279.1, 0, 1);
 		TownKit.wall(c, "lifebuoy", 303, HALL + 1.7, 283, W, 1);
-		TownKit.wall(c, "oars", 303, HALL, 284, W, 0);
 		c.prop("table_round", 291.2, HALL, 281.9, 0, 0);
-		c.prop("cups", 291.2, HALL + 0.77, 281.9, 0, 0);
 		TownKit.seat(c, "stool", 292.0, HALL, 282.6, 135, 0, "cantina.table4.seat");
-		c.prop("stool", 290.9, HALL, 280.9, 10, 1);
 	}
 
 	/** Three planks, a carpet, a stove-pipe for a lamp: everybody who came through played here once. */
@@ -201,34 +196,30 @@ final class CantinaHouse {
 		TownKit.mark(c, "cantina.stage", 288.0, HALL + 0.28, 281.4, -90);
 		c.prop("lute", 287.6, HALL + 0.28, 282.5, -60, 0);
 		c.prop("music_drum", 287.7, HALL + 0.28, 280.5, -90, 1);
-		c.prop("stool", 288.5, HALL + 0.28, 282.2, -70, 0);
 		TownKit.wall(c, "banner", 287, HALL + 3.0, 282, E, 5);
-		TownKit.wall(c, "photos", 287, HALL + 1.6, 281, E, 1);
 		Building.light(c, 289.9, HALL + 3, 281.5, 12);
 	}
 
 	/** Booths along the back wall, each with its own past: a captain's, a pair's, the one that stays free. */
 	private static void booths(Canvas c) {
 		for (int i = 0; i < 3; i++) {
-			double x = 292.0 + i * 3.6;
-			c.prop("settle", x - 1.25, HALL, 285.05, -90, 3 + i * 4);
-			c.prop("settle", x + 1.25, HALL, 285.05, 90, 5 + i * 4);
+			double x = 291.4 + i * 3.4;
+			c.prop("settle", x - 1.15, HALL, 285.05, -90, 3 + i * 4);
+			c.prop("settle", x + 1.15, HALL, 285.05, 90, 5 + i * 4);
 			c.prop("table_plank", x, HALL, 285.1, 90, i);
-			c.prop("booth_back", x - 1.4, HALL, 285.05, -90, i);
-			c.prop("booth_back", x + 1.4, HALL, 285.05, 90, i + 1);
+			c.prop("booth_back", x - 1.28, HALL, 285.05, -90, i);
+			c.prop("booth_back", x + 1.28, HALL, 285.05, 90, i + 1);
 			Building.lamp(c, "lantern_hung", x, GALLERY - 2, 285.0, 0, i);
 			String name = i == 0 ? "cantina.booth" : "cantina.booth" + (i + 1);
-			TownKit.mark(c, name + ".seat", x - 1.2, HALL, 285.1, -90);
-			TownKit.mark(c, name + ".seat2", x + 1.2, HALL, 285.1, 90);
+			TownKit.mark(c, name + ".seat", x - 1.1, HALL, 285.1, -90);
+			TownKit.mark(c, (i == 0 ? "cantina.booth1b" : name + "b") + ".seat", x + 1.1, HALL, 285.1, 90);
 		}
 
 		TownKit.wall(c, "picture", 291, HALL + 1.6, 285, N, 0);
-		TownKit.wall(c, "photos", 295, HALL + 1.6, 285, N, 9);
-		TownKit.wall(c, "tide_mark", 299, HALL + 1.8, 285, N, 1);
-		c.prop("candles", 292.0, HALL + 0.77, 285.3, 0, 1);
-		c.prop("meal", 295.3, HALL + 0.77, 284.9, -90, 2);
-		c.prop("cups", 295.8, HALL + 0.77, 285.3, 40, 1);
-		c.prop("ship_model", 299.2, HALL + 0.77, 285.4, 90, 1);
+		c.prop("candles", 291.4, HALL + 0.77, 285.3, 0, 1);
+		c.prop("meal", 294.5, HALL + 0.77, 284.9, -90, 2);
+		c.prop("cups", 295.0, HALL + 0.77, 285.3, 40, 1);
+		c.prop("ship_model", 298.2, HALL + 0.77, 285.4, 90, 1);
 	}
 
 	/** Kitchen and back room. */
@@ -254,24 +245,19 @@ final class CantinaHouse {
 		TownKit.wall(c, "shelf_jars", 301, HALL + 1.5, 290, N, 5);
 		TownKit.wall(c, "shelf_crockery", 296, HALL + 1.3, 289, E, 2);
 		TownKit.against(c, "smoke_rack", 303, HALL, 289, W, 0, 1);
-		c.prop("sacks", 303.2, HALL, 287.4, 90, 2);
 		c.prop("barrel_open", 296.6, HALL, 290.3, 0, 2);
 		c.prop("soup_pot", 299.4, HALL + 0.9, 290.4, 20, 2);
-		c.prop("fish_crate", 300.8, HALL + 0.9, 290.4, 0, 0);
 		Building.lamp(c, "lantern_hung", 300.5, HALL + 4, 288.8, 0, 0);
 		TownKit.mark(c, "cantina.kitchen", 299.0, HALL, 289.0, 180);
 
 		// The back room: one table, no window one can look into; a ladder nobody mentions.
 		c.prop("table_round", 291.0, HALL, 288.9, 0, 0);
 		c.prop("cups", 291.1, HALL + 0.77, 288.8, 0, 2);
-		c.prop("candles", 290.7, HALL + 0.77, 289.1, 0, 0);
 		TownKit.seat(c, "chair_wood", 292.1, HALL, 288.9, 90, 2, "cantina.back.seat");
-		TownKit.seat(c, "chair_wood", 289.9, HALL, 288.7, -90, 2, "cantina.back.seat2");
+		TownKit.seat(c, "chair_wood", 289.9, HALL, 288.7, -90, 2, null);
 		c.prop("stool", 291.1, HALL, 287.8, 0, 2);
 		TownKit.wall(c, "map_wall", 294, HALL + 1.2, 289, W, 0);
 		c.prop("crate_stack", 293.7, HALL, 290.2, 0, 2);
-		c.prop("barrel", 294.3, HALL, 287.6, 0, 0);
-		TownKit.wall(c, "poster", 293, HALL + 1.2, 287, S, 0);
 		c.prop("chest", 290.6, HALL, 290.4, 170, 0);
 		Building.lamp(c, "lamp_oil_hung", 291.0, HALL + 4, 288.9, 0, 0);
 		TownKit.mark(c, "cantina.back", 289.3, HALL, 287.6, -60);
@@ -287,15 +273,12 @@ final class CantinaHouse {
 		TownKit.mark(c, "cantina.gallery.seat", 287.5, y, 281.0, -90);
 		c.prop("table_low", 288.4, y, 281.0, 90, 0);
 		c.prop("table_round", 287.9, y, 276.5, 0, 1);
-		TownKit.seat(c, "chair_wood", 287.9, y, 277.6, 180, 0, "cantina.gallery.seat2");
+		TownKit.seat(c, "chair_wood", 287.9, y, 277.6, 180, 0, null);
 		c.prop("fruit_bowl", 287.9, y + 0.77, 276.5, 0, 2);
 		TownKit.wall(c, "photos", 287, y + 1.4, 279, E, 4);
 		TownKit.wall(c, "lamp_cage", 294, y + 1.6, 285, N, 0);
-		TownKit.wall(c, "lamp_cage", 288, y + 1.6, 285, N, 1);
 		c.prop("rug_long", 294.0, y, 284.6, 0, 2);
-		TownKit.wall(c, "mirror", 302, y + 1.0, 285, N, 0);
-		c.prop("kelp_pot", 303.4, y, 285.3, 0, 0);
-		c.prop("harmonium", 303.1, y, 282.6, 90, 0);
+		c.prop("harmonium", 303.4, y, 282.6, 90, 0);
 		TownKit.mark(c, "cantina.gallery", 295.4, y, 284.5, 180);
 		Building.light(c, 302, y + 2, 278, 11);
 
@@ -315,14 +298,11 @@ final class CantinaHouse {
 		c.prop("table_low", 295.5, y, 289.8, 0, 0);
 		TownKit.seat(c, "chair_arm", 296.9, y, 289.4, 75, 1, "cantina.room.seat");
 		TownKit.against(c, "chest_drawers", 297, y, 288, W, -0.3, 2);
-		TownKit.wall(c, "mirror", 294, y + 1.1, 287, S, 2);
 		c.prop("wash_tub", 294.2, y, 287.4 + 0.2, 0, 0);
 		c.prop("rug_round", 295.3, y, 288.6, 0, 1);
-		TownKit.wall(c, "picture", 293, y + 1.4, 290, N, 3);
 		Building.lamp(c, "lamp_oil_hung", 295.0, y + 3, 288.5, 0, 0);
 		TownKit.mark(c, "cantina.room.bed", 293.5, y + 0.55, 290.0 - 0.02, 0);
-		TownKit.mark(c, "cantina.room", 295.6, y, 288.0, 20);
-		TownKit.mark(c, "cantina.room.door", 295.5, y, 284.6, 0);
+		TownKit.spot(c, "cantina.room", 296.4, y, 287.8, 20);
 
 		// The office: books that do not add up.
 		c.clear(300, y, 286, 300, y + 1, 286);
@@ -332,7 +312,6 @@ final class CantinaHouse {
 		TownKit.wall(c, "shelf_books", 299, y + 1.1, 289, E, 1);
 		TownKit.against(c, "bookcase", 303, y, 288, W, 0, 5);
 		c.prop("chest", 299.6, y, 290.3, 180, 2);
-		TownKit.wall(c, "notices", 299, y + 1.0, 287, E, 2);
 		c.prop("rug_big", 301.0, y, 288.6, 0, 1);
 		Building.lamp(c, "lantern_hung", 301.5, y + 3, 288.5, 0, 0);
 		TownKit.mark(c, "cantina.office", 300.6, y, 288.0, -20);
@@ -346,10 +325,7 @@ final class CantinaHouse {
 		TownKit.wall(c, "lamp_wall", 293, G + 1.9, 273, N, 0);
 		TownKit.wall(c, "lamp_wall", 289, G + 1.9, 273, N, 1);
 		c.prop("barrel", 294.6, G, 273.4, 0, 0);
-		c.prop("barrel", 295.5, G, 273.3, 40, 2);
-		c.prop("cups", 294.6, G + 1.0, 273.4, 0, 1);
 		c.prop("bench_wood", 298.4, G, 273.4, 180, 2);
-		TownKit.mark(c, "cantina.outside.seat", 298.4, G, 273.4, 180);
 		c.prop("planter", 287.4, G, 273.4, 180, 1);
 		TownKit.wall(c, "awning_3", 298, G + 3.4, 273, N, 4);
 		TownKit.wall(c, "fan_wall", 285, G + 4, 280, W, 0);

@@ -23,6 +23,7 @@ public final class TownSide {
 		TownRoofs.build(c);
 		TownTunnels.build(c);
 		TownLife.build(c);
+		TownChanges.build(c);
 		Building.join(c, 236, 70, 196, 305, 135, 321);
 	}
 }

@@ -56,11 +56,9 @@ final class HousesMarket {
 		c.prop("net_table", 282.2, y, 246.0, 180, 0);
 		TownKit.seat(c, "stool", 282.2, y, 247.1, 180, 2, "house1.work.seat");
 		c.prop("net_heap", 284.6, y, 249.3, 20, 1);
-		c.prop("net_heap", 281.0, y, 249.6, 100, 2);
 		Building.span(c, "span_nets", 280.6, y + 2.9, 248.4, 284.6, y + 2.9, 247.4, 1);
 		TownKit.wall(c, "shelf_tools", 280, y + 1.2, 247, E, 1);
 		TownKit.wall(c, "buoys_hung", 280, y + 1.2, 249, E, 0);
-		c.prop("rope_coil", 280.6, y, 245.6, 0, 2);
 		c.prop("sack_open", 283.9, y, 245.6, 0, 4);
 		c.prop("counter_2", 286.6, y, 250.5, 180, 0);
 		TownKit.against(c, "stove_small", 288, y, 249, W, 0, 0);
@@ -69,7 +67,6 @@ final class HousesMarket {
 		c.prop("fish_plate", 286.9, y + 0.77, 247.7, 40, 0);
 		TownKit.seat(c, "chair_wood", 288.1, y, 247.2, 90, 1, "house1.table.seat");
 		c.prop("chair_wood", 286.4, y, 248.2, -130, 1);
-		TownKit.wall(c, "coat_rack", 288, y, 245, W, 1);
 		Building.lamp(c, "lantern_hung", 286.5, y + 2, 247.5, 0, 0);
 		Building.lamp(c, "lantern_hung", 281.5, y + 2, 246.5, 0, 1);
 		Building.light(c, 283, y + 2, 249, 12);
@@ -84,14 +81,10 @@ final class HousesMarket {
 		c.prop("bed_box", 286.8, b, 244.72, 0, 2);
 		TownKit.mark(c, "house1.bed", 287.2, b + 0.65, 244.6, 90);
 		TownKit.wall(c, "shelf_shells", 281, b + 1.0, 244, S, 1);
-		TownKit.wall(c, "shelf_shells", 284, b + 1.4, 244, S, 4);
 		TownKit.against(c, "chest_drawers", 288, b, 248, W, 0, 1);
 		TownKit.wall(c, "photos", 288, b + 1.2, 249, W, 5);
 		c.prop("chair_arm", 281.4, b, 245.6, -40, 1);
-		TownKit.mark(c, "house1.window.seat", 281.4, b, 245.6, -40);
-		c.prop("basket", 282.6, b, 245.0, 0, 2);
 		c.prop("rug_big", 284.4, b, 246.6, 0, 1);
-		c.prop("kelp_pot", 280.5, b, 246.4, 0, 1);
 		Building.lamp(c, "lantern_hung", 284.5, b + 2, 246.5, 0, 2);
 		Building.light(c, 287, b + 2, 249, 12);
 		// A ladder through a hatch to the roof.
@@ -105,7 +98,6 @@ final class HousesMarket {
 		TownKit.seat(c, "chair_wood", 286.7, top, 245.2, -60, 0, "house1.roof.seat");
 		Building.lamp(c, "lantern", 287.6, top + 0.6, 245.4, 0, 1);
 		c.prop("crab_pots", 280.8, top, 250.2, 90, 2);
-		c.prop("kelp_pot", 288.3, top, 244.4, 0, 2);
 		c.air(285, top, 251);
 		TownKit.mark(c, "roofs.1", 286.5, top, 249.0, 0);
 		// From the alley one gets up as well, over crates and a drainpipe with rungs.
@@ -156,30 +148,28 @@ final class HousesMarket {
 		c.set(298, y + 1, 253, OsmaraBlocks.BOATWOOD.slab());
 		c.prop("cups", 298.5, y + 1.5, 253.5, 0, 1);
 		c.prop("planter", 294.4, y, 257.4, 0, 0);
-		c.prop("bench_wood", 298.4, y, 257.5, 0, 2);
-		TownKit.mark(c, "house5.bench.seat", 298.4, y, 257.5, 0);
+		c.prop("bench_wood", 304.6, y, 251.6, -90, 2);
+		TownKit.mark(c, "house5.bench.seat", 304.6, y, 251.6, -90);
 
 		// She: everything straight, blue, dusted twice a day.
 		TownKit.bed(c, "bed_iron", 294, y, 251, N, 1, "house5.bed");
-		TownKit.against(c, "chest_drawers", 296, y, 251, S, 0, 0);
-		TownKit.wall(c, "picture", 297, y + 1.3, 252, W, 0);
-		c.prop("table_round", 296.6, y, 253.6, 0, 1);
-		c.prop("candles", 296.7, y + 0.77, 253.5, 0, 1);
-		TownKit.seat(c, "chair_wood", 295.6, y, 253.6, -90, 0, "house5.table.seat");
-		TownKit.against(c, "stove_small", 297, y, 255, W, -0.4, 1);
-		TownKit.against(c, "cupboard", 294, y, 254, E, 0, 0);
-		TownKit.wall(c, "clock_wall", 295, y + 1.8, 255, N, 0);
+		TownKit.against(c, "cupboard", 296, y, 251, S, 0, 0);
+		TownKit.wall(c, "picture", 294, y + 1.3, 254, E, 0);
+		c.prop("table_round", 296.4, y, 253.4, 0, 1);
+		c.prop("candles", 296.5, y + 0.77, 253.3, 0, 1);
+		TownKit.seat(c, "chair_wood", 295.4, y, 253.4, -90, 0, "house5.table.seat");
+		TownKit.against(c, "stove_small", 294, y, 255, N, 0, 1);
+		TownKit.wall(c, "clock_wall", 297, y + 1.8, 254, W, 0);
 		Building.lamp(c, "lamp_oil_hung", 295.5, y + 2, 253.5, 0, 0);
 
 		// The other: shells, wool, songs, crumbs.
-		TownKit.bed(c, "bed_wood", 302, y, 251, N, 2, "house5.bed2");
+		TownKit.bed(c, "bed_wood", 302, y, 251, N, 2, null);
 		c.prop("table_round", 299.8, y, 253.7, 0, 2);
 		c.prop("fruit_bowl", 299.9, y + 0.77, 253.6, 0, 1);
 		c.prop("accordion", 299.5, y + 0.77, 254.0, 50, 1);
-		TownKit.seat(c, "chair_wood", 300.8, y, 253.7, 90, 1, "house5.table.seat2");
+		TownKit.seat(c, "chair_wood", 300.8, y, 253.7, 90, 1, "house5.table2.seat");
 		TownKit.wall(c, "shelf_shells", 300, y + 1.2, 251, S, 3);
 		TownKit.against(c, "stove_small", 299, y, 255, E, 0.3, 0);
-		c.prop("basket", 299.4, y, 251.7, 30, 2);
 		c.prop("basket", 300.2, y, 251.6, 0, 3);
 		c.prop("cushions", 301.8, y, 254.9, 0, 0);
 		TownKit.wall(c, "drawings", 302, y + 1.2, 255, W, 5);
@@ -187,9 +177,7 @@ final class HousesMarket {
 		c.prop("rug_round", 300.8, y, 253.8, 0, 0);
 		Building.lamp(c, "lamp_oil_hung", 300.5, y + 2, 252.5, 0, 1);
 		// A bench on the seam of the two roofs belongs to nobody: there the cat sleeps.
-		TownKit.house(c, 5, 296.5, y, 257.9, 180, 296.5, y, 254.7, 40);
-		TownKit.mark(c, "house5.door2", 300.5, y, 257.7, 180);
-		TownKit.mark(c, "house5.in2", 300.6, y, 254.9, 120);
+		TownKit.house(c, 5, 296.5, y, 257.6, 180, 296.5, y, 255.4, 40);
 		c.zone("in.house5", 294, y, 251, 303, top + 1, 256, true);
 	}
 
@@ -217,12 +205,10 @@ final class HousesMarket {
 		TownKit.wall(c, "vines_wall", 268, y + 3.5, 267, E, 6);
 		TownKit.wall(c, "poster", 268, y + 1.1, 266, E, 6);
 		c.prop("tuft", 268.4, y, 269.4, 0, 0);
-		c.prop("tuft", 268.5, y, 262.8, 0, 2);
 
 		// Inside: the table is still laid.
 		c.prop("table_plank", 264.0, y, 265.4, 90, 1);
 		c.prop("plates", 264.2, y + 0.77, 264.8, 0, 1);
-		c.prop("plates", 263.7, y + 0.77, 266.0, 70, 1);
 		c.prop("cups", 264.0, y + 0.77, 265.4, 0, 0);
 		TownKit.seat(c, "chair_wood", 262.9, y, 265.2, -90, 0, "house6.table.seat");
 		c.prop("chair_wood", 265.4, y, 266.4, 140, 0);
@@ -232,7 +218,6 @@ final class HousesMarket {
 		c.prop("tarp_heap", 265.6, y, 263.9, 10, 0);
 		c.prop("chest", 266.3, y, 265.5, 90, 2);
 		c.prop("rubble", 265.6, y, 268.7, 40, 2);
-		TownKit.wall(c, "picture", 264, y + 1.3, 269, N, 5);
 		Building.light(c, 264, y + 2, 266, 6);
 		// Steps with one missing.
 		TownKit.flight(c, OsmaraBlocks.DRIFTWOOD, 262, y, 269, E, 4, 1);
@@ -247,20 +232,18 @@ final class HousesMarket {
 		c.prop("doll", 266.4, b + 0.45, 263.6, 20, 1);
 		TownKit.wall(c, "drawings", 266, b + 1.0, 264, W, 3);
 		TownKit.against(c, "wardrobe", 262, b, 265, E, 0, 2);
-		c.prop("tarp_heap", 264.4, b, 266.6, 80, 1);
 		Building.light(c, 264, b + 2, 265, 6);
 		// The attic: a bedroll, a candle burnt last week, a list of names.
 		Building.ladder(c, 266, b, 267, W, top - 1);
 		c.set(266, top - 1, 267, Canvas.facing(Blocks.LADDER, W));
 		c.prop("bedroll", 262.9, top, 265.0, 180, 0);
-		c.prop("candles", 263.9, top, 264.4, 0, 1);
+		c.prop("candles", 263.6, top, 263.7, 0, 1);
 		Building.light(c, 264, top + 1, 265, 8);
 		c.prop("poster", 264.5, top + 0.6, 263.5, 0, 5);
-		c.prop("crate_small", 265.2, top, 264.0, 30, 1);
 		TownKit.mark(c, "roofs.6", 264.4, top, 268.6, 0);
 		TownKit.mark(c, "house6.attic", 263.9, top, 266.4, 180);
-		c.mark("find.town.4", 262.7, top, 263.8, 200);
-		TownKit.house(c, 6, 269.4, y, 265.5, 90, 264.6, y, 267.6, 160);
+		c.mark("find.town.4", 264.5, top, 264.5, 200);
+		TownKit.house(c, 6, 270.2, y, 265.5, 90, 264.6, y, 267.6, 160);
 		c.zone("in.house6", 262, y, 263, 267, top + 3, 270, true);
 	}
 
@@ -293,10 +276,8 @@ final class HousesMarket {
 		TownKit.mark(c, "house7.shop", 277.6, y, 276.0, 180);
 		TownKit.wall(c, "shelf_jars", 279, y + 1.1, 274, W, 1);
 		TownKit.wall(c, "shelf_tools", 279, y + 1.1, 276, W, 4);
-		c.prop("rope_coil", 273.7, y, 274.6, 0, 1);
 		c.prop("rope_coil", 273.6, y, 275.7, 60, 2);
 		TownKit.wall(c, "map_wall", 273, y + 0.9, 277, E, 0);
-		c.prop("barrel", 279.4, y, 277.6, 0, 1);
 		Building.lamp(c, "lantern_hung", 275.5, y + 2, 274.5, 0, 1);
 
 		// The hatch: the carpet turned back, a chest moved aside. Rungs down.
@@ -316,10 +297,9 @@ final class HousesMarket {
 		TownKit.against(c, "stove_iron", 279, k, 274, W, 0, 2);
 		c.prop("table_long", 276.4, k, 275.6, 0, 1);
 		c.prop("bread", 276.0, k + 0.77, 275.6, 20, 0);
-		c.prop("cups", 277.0, k + 0.77, 275.7, 70, 2);
 		c.prop("lantern_off", 275.5, k + 0.77, 275.5, 20, 0);
 		TownKit.seat(c, "bench_wood", 276.4, k, 276.7, 180, 1, "house7.table.seat");
-		TownKit.seat(c, "chair_wood", 276.4, k, 274.6, 0, 2, "house7.table.seat2");
+		TownKit.seat(c, "chair_wood", 276.4, k, 274.6, 0, 2, null);
 		TownKit.against(c, "cupboard", 273, k, 274, E, 0, 3);
 		c.prop("crate_stack", 273.9, k, 278.6, 90, 1);
 		c.prop("harmonium", 273.4, k, 276.4, -90, 1);
@@ -330,17 +310,15 @@ final class HousesMarket {
 		int b = y + 8;
 		Building.ladder(c, 273, k, 280, N, b - 1);
 		c.set(273, b - 1, 280, Canvas.facing(Blocks.LADDER, N));
-		TownKit.bed(c, "bed_bunk", 280, b, 272, N, 0, "house7.bed2");
-		TownKit.bed(c, "bed_bunk", 278, b, 272, N, 1, "house7.bed3");
+		TownKit.bed(c, "bed_bunk", 280, b, 272, N, 0, "house7.guest1.bed");
+		TownKit.bed(c, "bed_bunk", 278, b, 272, N, 1, null);
 		TownKit.bed(c, "bed_wood", 273, b, 272, N, 1, "house7.bed");
 		c.prop("screen", 275.9, b, 273.4, 90, 2);
 		TownKit.against(c, "desk_papers", 280, b, 277, W, 0, 0);
 		TownKit.wall(c, "map_wall", 280, b + 1.1, 279, W, 2);
 		c.prop("radio", 279.9, b + 0.8, 276.7, 90, 0);
 		TownKit.seat(c, "stool", 279.0, b, 277.0, -90, 0, "house7.radio.seat");
-		c.prop("crate_long", 277.0, b, 279.9, 0, 1);
 		c.prop("bedroll", 274.0, b, 277.6, 90, 2);
-		TownKit.wall(c, "coat_rack", 273, b, 276, E, 3);
 		Building.lamp(c, "lantern_hung", 277.5, b + 2, 275.5, 0, 0);
 		Building.light(c, 275, b + 2, 279, 10);
 		// Out to the roof.
