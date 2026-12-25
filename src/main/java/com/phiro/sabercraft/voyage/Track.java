@@ -15,6 +15,8 @@ public final class Track {
 	private final List<Float> times = new ArrayList<>();
 	private float bank = 1.0F;
 	private boolean level;
+	private float tiltFrom = Float.NaN;
+	private float tiltTo;
 
 	private Track() {
 	}
@@ -49,6 +51,13 @@ public final class Track {
 	/** It keeps its nose level and its yaw (a lift, a hovering ship). */
 	public Track level() {
 		this.level = true;
+		return this;
+	}
+
+	/** It keeps its yaw, and its nose goes from one pitch to another on the way (something huge that rises and then looks down). */
+	public Track tilt(double from, double to) {
+		this.tiltFrom = (float) from;
+		this.tiltTo = (float) to;
 		return this;
 	}
 
@@ -107,6 +116,10 @@ public final class Track {
 
 	/** Yaw, pitch and roll (degrees) at that time. {@code yaw}: the one before, kept while it stands. */
 	public float[] way(float time, float yaw) {
+		if (!Float.isNaN(this.tiltFrom)) {
+			return new float[] {yaw, Mth.lerp((float) Mth.smoothstep(Mth.clamp(time / Math.max(1.0F, this.times.getLast()), 0.0F, 1.0F)), this.tiltFrom, this.tiltTo), 0.0F};
+		}
+
 		Vec3 move = this.at(time + 1.0F).subtract(this.at(time - 1.0F));
 
 		if (this.level || move.horizontalDistanceSqr() < 1.0E-4) {

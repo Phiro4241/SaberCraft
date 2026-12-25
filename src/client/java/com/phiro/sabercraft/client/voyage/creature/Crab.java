@@ -98,7 +98,7 @@ final class Crab extends Beast {
 	Crab(ActorView a) {
 		super(a, COUNT);
 		this.mother = a.model.equals("crabmother");
-		this.size = this.mother ? 3.7F : 1.0F;
+		this.size = this.mother ? 3.7F : a.variant.equals("small") ? 0.42F : 1.0F;
 
 		if (this.mother) {
 			if (giant == null) {

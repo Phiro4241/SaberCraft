@@ -109,6 +109,7 @@ public final class FilmPlayer {
 		film = null;
 		running = false;
 		afterglow = AFTERGLOW;
+		VoyageCredits.clear();
 		OsmaraSky.grey(0.0F);
 		FilmCamera.reset();
 
@@ -451,6 +452,8 @@ public final class FilmPlayer {
 				}
 			}
 
+			VoyageCredits.draw(graphics, this.font, this.width, this.height, a);
+
 			for (Film.Line line : film.lines()) {
 				if (t >= line.from() && t < line.to()) {
 					float in = Mth.clamp(Math.min(t - line.from(), line.to() - t) / 5.0F, 0.0F, 1.0F);
@@ -492,6 +495,10 @@ public final class FilmPlayer {
 	/** A camera of its own for a picture (null: none). */
 	public static void cameraForTest(ArrivalFilm.@Nullable Shot shot) {
 		testCamera = shot;
+	}
+
+	public static @Nullable Film filmForTest() {
+		return running ? film : null;
 	}
 
 	public static int ageForTest() {

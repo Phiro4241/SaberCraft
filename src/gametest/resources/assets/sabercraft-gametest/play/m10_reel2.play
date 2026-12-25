@@ -1,0 +1,15 @@
+# The edge, and how it can end.
+enter m10.edge c2.taken.elin,c2.lamp.lit,skills
+lang de
+wait 60; shot mAd_1
+speaks 5
+wait 20; shot mAd_2; next; shot mAd_3
+enter m10.end c2.taken.elin,c2.lamp.lit,c2.jorin.home,skills
+wait 4; reel m10_home 3
+wait 4; reel m10_dawnhome 3
+enter m10.end c2.taken.wenna,c2.jorin.quay,skills
+wait 4; reel m10_stay 3
+wait 4; reel m10_dawnstay 3
+enter m10.end c2.taken.elin,c2.jorin.deep,skills
+wait 4; reel m10_deep 3
+wait 4; reel m10_dawndeep 3

@@ -238,6 +238,11 @@ abstract class Beast {
 	/** How high over its feet the light is taken. */
 	abstract float lightAt();
 
+	/** The one light for all of it. */
+	int light(ActorView a) {
+		return Figures.light(a, this.lightAt() * this.size, this.at);
+	}
+
 	/** What is drawn besides its skin (sparks, breath). */
 	void more(MeshBuilder b, ActorView a, int detail) {
 	}
@@ -265,7 +270,7 @@ abstract class Beast {
 			}
 		}
 
-		beast.look.light = Figures.light(a, beast.lightAt() * beast.size, beast.at);
+		beast.look.light = beast.light(a);
 		// (Membranes are painted after the fog: what of them lies deep in it has to go by itself.)
 		beast.look.glass = a.distance > 7.0 && Minecraft.getInstance() != null && FogSea.depth(Vec3.atCenterOf(beast.at), 1.0F) > 0.8 ? 1.0F - ramp((float) a.distance, 7.0F, 21.0F) : 1.0F;
 		beast.hide().draw(b, beast.bones, beast.look, detail);

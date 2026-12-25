@@ -1,0 +1,8 @@
+# Over the fog.
+enter m10.over c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.taken.elin,skills,c2.town=6
+lang de
+wait 60; shot mAb_1
+hold w; wait 200; shot mAb_2; wait 160; shot mAb_3; look 100 5; wait 3; shot mAb_3b; look -84 8; wait 160; shot mAb_4; wait 160; shot mAb_5; wait 160; shot mAb_6
+wait 160; shot mAb_7; wait 100; release; where; wait 60; shot mAb_8; wait 60; shot mAb_9; wait 60; shot mAb_10; wait 60; shot mAb_11; wait 60; shot mAb_12; wait 80; shot mAb_13; where
+hold w; until at:m10.down 60
+release

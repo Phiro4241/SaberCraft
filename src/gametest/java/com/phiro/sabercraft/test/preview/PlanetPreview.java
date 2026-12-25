@@ -42,6 +42,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --backs                                shows faces seen from behind in magenta (what is inside out or one-sided)
  * --sample area class#method             first builds a static method(Canvas) into an area (to try something out)
  * --actor "look,act,held,pose,age,speed[,yaw] [key=value..]" out.png   an actor (a strip: age 0-2/8), see {@link ActorSheet}
+ * --stand "look,act,held,pose,age,x,y,z,yaw[,pitch,head,headpitch,progress]"   an actor in the views after it ("-": none any more)
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
  * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
@@ -65,6 +66,7 @@ public final class PlanetPreview {
 	private static double @Nullable [] air;
 	/** The overlays shown (without --show: none, but all their props where an anchor stands). */
 	private static @Nullable List<String> shown;
+	private static final List<String> STANDS = new ArrayList<>();
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
 
@@ -172,6 +174,13 @@ public final class PlanetPreview {
 					ActorSheet.draw(List.of(args[++i]), args[++i], width / 8, height / 2, 0, quads, atlas);
 					done(args[i], start);
 				}
+				case "--stand" -> {
+					if (args[++i].equals("-")) {
+						STANDS.clear();
+					} else {
+						STANDS.add(args[i]);
+					}
+				}
 				case "--actors" -> {
 					int columns = 0;
 
@@ -194,6 +203,7 @@ public final class PlanetPreview {
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
 				case "--check" -> code = PlanetCheck.run();
+				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
 			}
 		}
@@ -349,6 +359,11 @@ public final class PlanetPreview {
 		Cells cells = new Cells(map, x0, z0, n);
 		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(hour, tide, fog && air == null));
 		cells.draw(raster, eye);
+
+		for (String stand : STANDS) {
+			ActorSheet.stand(stand, raster, atlas, eye, at -> cells.at(raster, at));
+		}
+
 		int[] pixels = raster.finish();
 		AirPreview.map = map;
 		save(air == null ? pixels : AirPreview.paint(pixels, raster.depth(), width, height, eye, yaw, pitch, fov, hour, tide, air), width, height, out);
@@ -499,6 +514,14 @@ public final class PlanetPreview {
 
 		private int at(int i, int y, int k) {
 			return (i + k * this.n) * H + y;
+		}
+
+		/** How light it is at a point. */
+		float at(Raster raster, Vec3 p) {
+			int i = (int) Math.floor(p.x) - this.x0;
+			int y = (int) Math.floor(p.y);
+			int k = (int) Math.floor(p.z) - this.z0;
+			return this.in(i, y, k) ? raster.sky.light(this.sky[this.at(i, y, k)], this.block[this.at(i, y, k)]) : 0.1F;
 		}
 
 		private boolean in(int i, int y, int k) {

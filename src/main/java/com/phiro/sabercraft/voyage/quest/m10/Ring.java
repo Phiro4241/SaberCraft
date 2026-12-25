@@ -1,0 +1,334 @@
+package com.phiro.sabercraft.voyage.quest.m10;
+
+import java.util.List;
+
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Vehicles;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Fx;
+import com.phiro.sabercraft.voyage.fight.RingDuelist;
+
+/**
+ * Phase 34: the ring of stones: what is said there, and a duel of three parts. In the first he
+ * fights with everything he has; in the second nothing is left, no light and no song, and 27 who
+ * stand about and count; in the third the song itself is played on the stones between his strokes
+ * ({@link Song}); after that a last short one, and an edge.
+ */
+public final class Ring {
+	static final double X = 690.5;
+	static final double Z = 360.5;
+	static final int Y = 16;
+	/** Where his strength ends in each part (shares). */
+	private static final float[] ENDS = {0.68F, 0.36F, 0.1F};
+	static final int KIDS = 27;
+	/** How far they reach from the middle. */
+	static final double WIDE = 14.6;
+
+	private Ring() {
+	}
+
+	static Vec3 at(double angle, double r, double up) {
+		return new Vec3(X + Math.sin(Math.toRadians(angle)) * r, Y + up, Z + Math.cos(Math.toRadians(angle)) * r);
+	}
+
+	/** The angle of the five great stones. */
+	static double angle(int stone) {
+		return 162.0 - (stone - 1) * 72.0;
+	}
+
+	public static void stages(Quest quest) {
+		quest.stage("ring")
+				.at("choir.way")
+				.goal("@jorin")
+				.held()
+				.hour(5.7, true)
+				.tide(Quay.TIDE)
+				.music("music.voyage_choir")
+				.enter(s -> {
+					Vehicles.off(s);
+					place(s, s.has("tmp.awake"), 0);
+					Actor jorin = s.cast("jorin", "jorin:bare", Where.map(X, Y, Z, 180.0F));
+					jorin.hold("").act("listen");
+					taken(s);
+
+					if (s.has("m10.awake")) {
+						s.showNow("choir.awake", true);
+						sits(s);
+					} else {
+						s.film(Quay.elinTaken(s) ? "m10.awake.elin" : "m10.awake.wenna", x -> x.set("m10.awake"));
+					}
+				})
+				.tick(s -> {
+					Actor jorin = s.actor("jorin");
+
+					if (jorin != null && s.has("m10.awake") && !s.filming() && !s.talking() && !s.has("tmp.m10.said") && jorin.distance(s.pos()) < 4.4) {
+						s.set("tmp.m10.said");
+						s.talk("m10.jorin", () -> {
+							s.actor("jorin").look = "jorin";
+							s.next();
+						}, "jorin");
+					}
+				});
+
+		quest.stage("hunter")
+				.at(s -> Where.map(X, Y, 355.6, 0.0F))
+				.held()
+				.armed()
+				.hour(5.7, true)
+				.tide(Quay.TIDE)
+				.enter(s -> {
+					place(s, true, 0);
+					taken(s);
+					sits(s);
+					RingDuelist him = duel(s, new RingDuelist(s, jorin(s, "jorin", 365.4)), 1);
+					him.film(2, "m10.hush").turn(2, VoyageSession::next);
+					him.begin(s, "who.jorin");
+				})
+				.tick(Ring::hunts);
+
+		quest.stage("hush")
+				.at(s -> Where.map(X, Y, 357.4, 0.0F))
+				.held()
+				.hour(5.7, true)
+				.tide(Quay.TIDE)
+				.music("none")
+				.enter(s -> {
+					s.set("tmp.silence");
+					s.set("tmp.fists");
+					place(s, false, 0);
+					taken(s);
+					sits(s);
+
+					for (int i = 1; i <= KIDS; i++) {
+						kid(s, i, 0.42F);
+					}
+
+					Actor jorin = jorin(s, "jorin", 363.6);
+					jorin.hold("ringstaff");
+					RingDuelist him = duel(s, new RingDuelist(s, jorin), 2);
+					helps(s, him, "help.m10.hush");
+					him.film(3, "m10.shell").turn(3, VoyageSession::next);
+					him.begin(s, "who.jorin");
+					s.after(20, () -> s.hint("hint.m10.fists"));
+					s.after(110, () -> s.bark("jorin", "m10.s.1"));
+				})
+				.tick(Ring::counts);
+
+		quest.stage("tide")
+				.at(s -> Where.map(X, Y, 355.6, 0.0F))
+				.goal(Song::goal)
+				.held()
+				.armed()
+				.hour(5.7, true)
+				.tide(Quay.TIDE)
+				.enter(s -> {
+					place(s, false, 0);
+					taken(s);
+					sits(s);
+					Actor jorin = jorin(s, "jorin:broken", 364.0);
+					Song him = new Song(s, jorin);
+					duel(s, him, 3);
+					helps(s, him, "help.m10.tide");
+					him.begin(s, "who.jorin");
+					him.starts(s);
+				})
+				.tick(Song::tick);
+
+		quest.stage("last")
+				.at(s -> Where.map(X, Y, 356.0, 0.0F))
+				.held()
+				.armed()
+				.hour(5.7, true)
+				.tide(Quay.TIDE)
+				.enter(s -> {
+					place(s, true, 0);
+					taken(s);
+					RingFilms.risen(s);
+					sleeps(s);
+					Actor jorin = jorin(s, "jorin:bare", 364.4);
+					Last him = new Last(s, jorin);
+					duel(s, him, 4);
+					him.beaten(x -> x.film("m10.fall", VoyageSession::next));
+					him.begin(s, "who.jorin");
+					s.after(30, () -> s.bark("jorin", "m10.last.1"));
+					s.after(200, () -> s.bark("jorin", "m10.last.2"));
+					s.after(420, () -> s.bark("jorin", "m10.last.3"));
+				});
+	}
+
+	// --- What stands there -----------------------------------------------------------------------------
+
+	/** The stones as they are in this part: all of them awake, or dark but for some of the great ones (bits). */
+	static void place(VoyageSession s, boolean awake, int lit) {
+		s.showNow("choir.awake", awake);
+		s.showNow("choir.lamps", true);
+
+		for (int i = 1; i <= 5; i++) {
+			s.showNow("choir.tone." + i, !awake && (lit >> i & 1) != 0);
+			s.showNow("choir.rise." + i, false);
+		}
+	}
+
+	static Actor jorin(VoyageSession s, String look, double z) {
+		Actor jorin = s.cast("jorin", look, Where.map(X, Y, z, 180.0F));
+		jorin.look = look;
+		return jorin;
+	}
+
+	private static RingDuelist duel(VoyageSession s, RingDuelist him, int from) {
+		him.styles(ENDS, RingDuelist.Style.HUNTER, RingDuelist.Style.SILENCE, RingDuelist.Style.TIDE, RingDuelist.Style.TIDE);
+		him.from(from);
+		him.arena(new Vec3(X, Y, Z), WIDE);
+		return him;
+	}
+
+	/** Whoever had to begin here again and again is hit less hard. */
+	private static void helps(VoyageSession s, RingDuelist him, String count) {
+		if (s.restored()) {
+			s.add(count, 1);
+		}
+
+		him.power = s.count(count) > 3 ? 0.6F : s.count(count) > 1 ? 0.8F : 1.0F;
+	}
+
+	/** Who was brought here sits on the lowest step, wrapped in his cloak. */
+	static Actor taken(VoyageSession s) {
+		boolean elin = Quay.elinTaken(s);
+		Actor who = s.cast(elin ? "elin" : "wenna", "choir.wenna");
+		who.pose(Actor.Pose.SIT).act(elin ? "count" : "listen");
+		return who;
+	}
+
+	/** She sits apart and looks on. */
+	static Actor sits(VoyageSession s) {
+		Actor thorne = s.cast("thorne", "choir.thorne.seat");
+		thorne.pose(Actor.Pose.SIT).hold("");
+		thorne.attentive = false;
+		return thorne;
+	}
+
+	static void sleeps(VoyageSession s) {
+		sits(s).act("sleep");
+	}
+
+	/** One of those who were on the ship, as the stones remember them; the broken stone remembers nobody. */
+	static Actor kid(VoyageSession s, int number, float strong) {
+		return echo(s, "kid." + number, "echo:child:" + (number * 3 + 1), Where.of("choir.echo." + number), strong);
+	}
+
+	/** Someone the stones remember, there from now on (or moved, or fainter). */
+	static Actor echo(VoyageSession s, String key, String look, Where where, float strong) {
+		Actor kid = s.actor(key);
+
+		if (kid == null) {
+			kid = s.cast(key, look, where);
+			kid.name = "";
+			kid.attentive = false;
+			kid.safe = true;
+		} else if (kid.distance(where.at()) > 0.1) {
+			kid.at(where);
+		}
+
+		kid.progress = strong;
+		return kid;
+	}
+
+	// --- The first two parts ----------------------------------------------------------------------------
+
+	private static void hunts(VoyageSession s) {
+		Actor jorin = s.actor("jorin");
+
+		if (jorin == null || s.filming()) {
+			return;
+		}
+
+		int said = s.count("tmp.m10.h");
+		float share = jorin.health / jorin.maxHealth;
+
+		if (s.player().getHealth() < 6.0F && !s.has("tmp.m10.low")) {
+			s.set("tmp.m10.low");
+			s.bark("jorin", "m10.h.low");
+		} else if (said < 6 && s.age() > 60 && share < 1.0F - said * 0.055F && s.every("m10.speaks", 170)) {
+			s.bark("jorin", "m10.h." + (said + 1));
+			s.count("tmp.m10.h", said + 1);
+		}
+	}
+
+	/** Nobody helps, nothing sounds. They count, one for each step he goes down; the tenth is not there. */
+	private static void counts(VoyageSession s) {
+		Actor jorin = s.actor("jorin");
+
+		if (jorin == null || s.filming()) {
+			return;
+		}
+
+		float share = Mth.clamp((ENDS[0] - jorin.health / jorin.maxHealth) / (ENDS[0] - ENDS[1]), 0.0F, 1.0F);
+		int done = s.count("tmp.m10.k");
+
+		if (done < 9 && share * 10.0F > done + 0.6F && s.every("m10.counts", 34)) {
+			int number = done + 1;
+			s.count("tmp.m10.k", number);
+			// Round the ring, each a third further on, so that one has to look for them.
+			int who = 1 + (number * 10) % KIDS;
+			Actor kid = s.actor("kid." + who);
+
+			if (kid != null) {
+				kid.progress = 1.0F;
+				kid.act("nod");
+				s.bark(kid.key, "m10.k." + number);
+				Fx.draw(s, "pulse", kid.pos().add(0.0, 0.8, 0.0), kid.pos().add(0.0, 0.8, 0.0), 0.9, 20, 0x9CD8FF);
+			}
+		} else if (done == 9 && s.every("m10.counts", 60)) {
+			s.count("tmp.m10.k", 10);
+			Actor kid = s.actor("kid.27");
+
+			if (kid != null) {
+				kid.progress = 1.0F;
+				s.bark(kid.key, "m10.k.who");
+			}
+		}
+
+		if (s.age() > 260 && s.count("tmp.m10.s") < 3 && s.every("m10.hushes", 250)) {
+			s.bark("jorin", "m10.s." + (s.add("tmp.m10.s", 1) + 1));
+		}
+
+		for (int i = 1; i <= KIDS; i++) {
+			Actor kid = s.actor("kid." + i);
+
+			if (kid != null) {
+				kid.lookAt(s.eye(), 3.0F, false);
+			}
+		}
+	}
+
+	/** The last of it: he guards nothing any more. */
+	private static final class Last extends RingDuelist {
+		Last(VoyageSession s, Actor actor) {
+			super(s, actor);
+		}
+
+		@Override
+		protected void enters(VoyageSession s, int phase) {
+			super.enters(s, phase);
+			this.piece = "music.voyage_truth";
+			this.tempo = 0.96F;
+			this.rest = 24;
+			this.power = 0.8F;
+		}
+
+		@Override
+		protected List<Move> follows(VoyageSession s, Move move) {
+			return List.of();
+		}
+
+		@Override
+		protected float share(VoyageSession s, Hit hit, float from, boolean behind) {
+			return Math.max(0.55F, super.share(s, hit, from, behind));
+		}
+	}
+}

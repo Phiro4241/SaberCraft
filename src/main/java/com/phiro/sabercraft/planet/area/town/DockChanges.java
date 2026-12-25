@@ -29,6 +29,7 @@ public final class DockChanges {
 		c.overlay("town.damaged", () -> damaged(c));
 		c.overlay("town.water", () -> water(c));
 		c.overlay("town.festive", () -> festive(c));
+		c.overlay("town.cups", () -> c.prop("cup_row", QuayEdge.LAMP_X, QuayEdge.LAMP_Y - 1.5, QuayEdge.LAMP_Z + 2.25, 0.0F, 0));
 		c.overlay("town.dock.shut", () -> shut(c));
 	}
 

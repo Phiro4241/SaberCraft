@@ -87,6 +87,31 @@ final class Deep extends Beast {
 		return 0.4F;
 	}
 
+	/** The grown one is so long that its middle can lie in the dark, or in the rock, while its head is in the light: the brighter of the two. */
+	@Override
+	int light(ActorView a) {
+		int middle = super.light(a);
+
+		if (this.calf || middle == -2) {
+			return middle;
+		}
+
+		double x = a.x;
+		double y = a.y;
+		double z = a.z;
+		double yaw = Math.toRadians(a.yaw);
+		double pitch = Math.toRadians(a.pitch);
+		double far = 21.0 * a.def.scale();
+		a.x = x - Math.sin(yaw) * Math.cos(pitch) * far;
+		a.y = y - Math.sin(pitch) * far;
+		a.z = z + Math.cos(yaw) * Math.cos(pitch) * far;
+		int head = super.light(a);
+		a.x = x;
+		a.y = y;
+		a.z = z;
+		return Math.max(middle & 0xFFFF, head & 0xFFFF) | Math.max(middle >> 16, head >> 16) << 16;
+	}
+
 	private static Hide make(float[][] trunk, boolean calf) {
 		int back = calf ? 0x7FA2B6 : 0x5C7A92;
 		int belly = calf ? 0xF2F4EE : 0xD6DEDC;

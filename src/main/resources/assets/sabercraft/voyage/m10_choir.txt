@@ -1,0 +1,217 @@
+# Mission 10: the ring of stones. (Phase 34)
+
+# --- The ring awake.
+$m10.awake.1 = Sie sollten sich setzen, Jorin. Es wird ein kurzer Tag. Und dann kommt keiner mehr. | You should sit down, Jorin. It will be a short day. And then no more of them.
+$m10.awake.2 = Sie schlafen ein, haben Sie gesagt. Alle zur selben Zeit. Zwischen zwei Löffeln Zucker. | They fall asleep, you said. All at the same moment. Between two spoons of sugar.
+$m10.awake.3 = Ich hätte es Ihnen sagen sollen. | I should have told you.
+$m10.awake.4 = Ja. | Yes.
+$m10.awake.5 = Geben Sie es mir. Ich kenn alle Stimmen. Ich hab sie jeden Abend durchgezählt. Es braucht nur einen, der sie auswendig kann. | Give it to me. I know every voice. I've counted them through every night. It only takes one who knows them by heart.
+$m10.awake.6 = Das überleben Sie nicht. | You won't survive that.
+$m10.awake.7 = Das stand nie im Plan. | That was never in the plan.
+$m10.awake.8 = Es tut nicht weh. Das kann ich Ihnen versprechen. | It doesn't hurt. That much I can promise you.
+$m10.awake.9 = Versprechen Sie nichts. | Don't promise anything.
+$m10.awake.elin = Nummer elf ist da. | Number eleven's here.
+$m10.awake.wenna = Da kommt jemand. Linker Fuß zuerst. | Someone's coming. Left foot first.
+
+# --- The talk before it.
+
+== m10.jorin
+~: Diesmal sitzt er nicht. | This time he isn't sitting.
+[c2.jorin.nine] jorin: Zehn. Jetzt sind wir da. | Ten. Now we're there.
+[!c2.jorin.nine] jorin: Du bist spät dran. Das liegt in der Familie. | You're late. It runs in the family.
+~: Unter seinen Füßen atmet der Stein. | Under his feet the stone is breathing.
+* Wo ist sie? | Where is she?
+* Hast du geschlafen? | Have you slept? -> slept
+* ... | ... -> plan
+[c2.taken.elin] jorin: Da drüben. Ich hab ihr meinen Mantel gegeben. Sie wollte wissen, ob ich auch mal Pause mache. | Over there. I gave her my cloak. She wanted to know if I ever take a break.
+[c2.taken.wenna] jorin: Da drüben. Zwei Jahre lang hab ich mir überlegt, was sie sagt, wenn ich sie hole. Sie hat gefragt, ob ich gegessen habe. | Over there. For two years I've wondered what she'd say when I came for her. She asked whether I'd eaten.
+-> plan
+@slept
+jorin: Seit zweiundzwanzig Jahren nicht. Aber gleich. | Not for twenty-two years. Any moment now, though.
+@plan
+jorin: Ich hab sie alle im Kopf. Fünfundzwanzig, die nicht wissen, wer sie sind. Eine, die zählt. Und dich. Wenn ich es allein singe, muss keiner von euch mit. | I've got them all in my head. Twenty-five who don't know who they are. One who counts. And you. If I sing it alone, none of you has to come along.
+* Und danach hört niemand mehr etwas. | And afterwards nobody hears anything.
+* Es bringt dich um. | It'll kill you. -> die
+* Genau das will sie. | That's exactly what she wants. -> she
+jorin: Danach ruft keiner mehr. Weißt du, wie laut das ist, wenn einer ruft und es kommt niemand? | Afterwards nobody calls out any more. Do you know how loud it is when somebody calls and no one comes?
+-> say
+@die
+jorin: Ja. Das ist der Teil, über den ich am wenigsten nachgedacht habe. | Yes. That's the part I've given the least thought.
+-> say
+@she
+jorin: Sie will schlafen. Ich will, dass es stimmt. | She wants to sleep. I want it to add up.
+@say
+~: Er wartet. Er hat es nicht eilig. Er hat es zum ersten Mal seit langer Zeit nicht eilig. | He waits. He's in no hurry. For the first time in a long while he's in no hurry.
++ [c2.lamp.lit] Die Lampe am Kai brennt. | The lamp on the quay is burning. -> lit
++ [!c2.lamp.lit] Ich habe die Lampe nicht angezündet. | I didn't light the lamp. -> dark
++ [m10.glove] (Ihm den Handschuh geben.) | (Give him the glove.) -> glove
++ [m9.corin.tap] Corin sagt, du spielst es falsch. | Corin says you play it wrong. -> corin
++ Sie ist wiedergekommen. | She did come back. -> back
+* (Die Klinge ziehen.) | (Draw your blade.) -> blade
+@lit
+~: Er sieht an dir vorbei nach oben, als könnte man sie von hier aus sehen. | He looks past you, upwards, as if you could see it from here.
+jorin: Ich weiß. Ich bin daran vorbeigegangen. Ich dachte, wenn ich nicht hinsehe, geht sie aus. <<set tmp.said.lamp>> | I know. I walked past it. I thought if I didn't look, it would go out.
+-> say2
+@dark
+jorin: Ich weiß. | I know.
+~: Es ist kein Vorwurf. Er hat nur schon lange nicht mehr damit gerechnet. <<set c2.jorin.told>> | It isn't a reproach. He just stopped expecting it a long time ago.
+-> say2
+@glove
+~: Er zieht den anderen aus der Brusttasche und legt die beiden aufeinander, Daumen auf Daumen. | He takes the other one from his breast pocket and lays them together, thumb on thumb.
+jorin: Jetzt sind es wieder zwei. Sag ihr, ich hab sie nur geliehen. <<set c2.jorin.gloves>> | Now there are two again. Tell her I only borrowed them.
+-> say2
+@corin
+jorin: Corin hat immer schon gepetzt. | Corin always was a telltale.
+~: Dann erst kommt es bei ihm an. | Only then does it reach him.
+jorin: ... Corin spricht? | ... Corin's talking?
+~: Etwas in seinem Gesicht geht auf und gleich wieder zu. <<set c2.jorin.corin>> | Something in his face opens, and closes again at once.
+-> say2
+@back
+jorin: Nach neunzehn Stunden. Da war ich seit zwei Stunden fort. Ich hab es ausgerechnet, sobald ich rechnen konnte. <<set tmp.said.back>> | After nineteen hours. By then I'd been gone for two. I worked it out as soon as I could do sums.
+@say2
+jorin: Noch etwas? | Anything else?
++ [c2.lamp.lit, !tmp.said.lamp] Die Lampe am Kai brennt. | The lamp on the quay is burning. -> lit
++ [m10.glove, !c2.jorin.gloves] (Ihm den Handschuh geben.) | (Give him the glove.) -> glove
++ [m9.corin.tap, !c2.jorin.corin] Corin sagt, du spielst es falsch. | Corin says you play it wrong. -> corin
++ [!tmp.said.back] Sie ist wiedergekommen. | She did come back. -> back
+* Komm mit nach Hause. | Come home with me.
+* (Die Klinge ziehen.) | (Draw your blade.) -> blade
+~: Er setzt den Helm auf. Er tut es langsam, damit du vorher noch einmal hinsehen kannst. | He puts on the helmet. He does it slowly, so that you can take one more look first.
+jorin: Das mach ich doch gerade. | That's what I'm doing.
+-> last
+@blade
+~: Er setzt den Helm auf. | He puts on the helmet.
+@last
+[c2.jorin.fought] jorin: Rechte Schulter, hab ich gesagt. Mal sehen, ob du zugehört hast. | Right shoulder, I said. Let's see whether you were listening.
+[!c2.jorin.fought] jorin: Ich hab dir einmal Platz gemacht, kleines Licht. Heute nicht. | I made room for you once, little light. Not today.
+
+# --- What he says while they fight.
+$m10.h.1 = Linker Fuß. Immer noch. | Left foot. Still.
+$m10.h.2 = Gut. Noch mal. | Good. Again.
+$m10.h.3 = Das hast du von ihr. | You got that from her.
+$m10.h.4 = Nicht auf die Klinge sehen. Auf mich. | Don't watch the blade. Watch me.
+$m10.h.5 = Du bist groß geworden. | You've grown.
+$m10.h.6 = Hör auf, mich zu schonen. | Stop going easy on me.
+$m10.h.low = Aufstehen. Atmen. Dann weiter. | Up. Breathe. Then go on.
+
+$m10.hush.1 = Du hörst es doch auch. Die ganze Zeit. Wird es dir nie zu laut? | You hear it too. All the time. Doesn't it ever get too loud for you?
+$m10.hush.2 = So klingt es, wenn keiner fehlt. | That's what it sounds like when nobody's missing.
+$m10.hush.3 = Ach. Da bist du ja. | Oh. There you are.
+$m10.hush.4 = Mama? Du kannst jetzt loslassen. | Mum? You can let go now.
+$m10.hush.5 = Nein, Schatz. | No, darling.
+
+$m10.s.1 = Kein Licht. Kein Lied. Nur noch wir zwei. | No light. No song. Just the two of us.
+$m10.s.2 = Das konnte ich schon, bevor ich etwas gehört habe. | I could do this before I ever heard a thing.
+$m10.s.3 = Bleib liegen. Bitte. | Stay down. Please.
+$m10.s.4 = Warum hörst du nicht auf? | Why won't you stop?
+$m10.k.1 = Eins. | One.
+$m10.k.2 = Zwei. | Two.
+$m10.k.3 = Drei. | Three.
+$m10.k.4 = Vier. | Four.
+$m10.k.5 = Fünf. | Five.
+$m10.k.6 = Sechs. | Six.
+$m10.k.7 = Sieben. | Seven.
+$m10.k.8 = Acht. | Eight.
+$m10.k.9 = Neun. | Nine.
+$m10.k.who = Und wer fehlt? | And who's missing?
+
+$m10.shell.1 = Wehr dich nicht. Gleich ist es still. Dann tut auch das nicht mehr weh. | Don't fight it. It'll be quiet in a moment. Then that won't hurt any more either.
+$m10.shell.2 = Ist das schon an? | Is it on yet?
+$m10.shell.3 = Sing, Kind. | Sing, child.
+$m10.shell.4 = Welche Strophe? | Which verse?
+$m10.shell.5 = Es gibt nur eine. | There's only the one.
+$m10.shell.6 = Das ist ... Die singen ja den Schluss. | That's ... They're singing the ending.
+$m10.shell.7 = Mach das aus. | Turn it off.
+$m10.shell.8 = MACH DAS AUS! | TURN IT OFF!
+
+$m10.t.1 = Nicht! | Don't!
+$m10.t.2 = Du weckst sie auf! | You'll wake them!
+$m10.t.3 = Hör auf damit! | Stop it!
+$m10.t.4 = Das ist mein Lied! | That's my song!
+$m10.t.5 = Weiter weiß ich nicht ... Ich weiß nicht, wie es weitergeht! | I don't know the rest ... I don't know how it goes on!
+$m10.t.6 = Zwei. | Two.
+$m10.t.7 = Drei. | Three.
+$m10.t.8 = Vier. | Four.
+$m10.t.wrong = Falsch. Siehst du? Man vergisst es. | Wrong. You see? One forgets.
+$m10.t.here = Hier! Der hier! | Here! This one!
+$m10.t.elin = Der, wo der Junge winkt! | The one where the boy's waving!
+$m10.t.wenna = Hör auf die Kinder! | Listen to the children!
+
+$m10.rise.1 = Sie war die ganze Zeit da unten. | It was down there the whole time.
+$m10.rise.2 = Alle. Sie sind alle noch da. | All of them. They're all still there.
+$m10.rise.3 = Zweiundzwanzig Jahre lang ... | For twenty-two years ...
+$m10.last.1 = Ich hab gewartet! | I waited!
+$m10.last.2 = Keiner kommt! Es kommt keiner! | No one's coming! No one ever comes!
+$m10.last.3 = Hör auf ... mich anzusehen ... | Stop ... looking at me ...
+
+$m10.fall.1 = Zähl noch mal durch. | Count them once more.
+
+== m10.edge
+~: Die Platte, auf der er steht, sinkt. Nicht schnell. Er sieht hinunter, wie man auf eine Uhr sieht. | The plate he's standing on is sinking. Not fast. He looks down the way you'd look at a clock.
+jorin: Zähl noch mal durch. Stimmt es? | Count them once more. Does it add up?
+* Achtundzwanzig. | Twenty-eight.
+* Neunundzwanzig. | Twenty-nine. -> nine
+* ... | ... -> now
+jorin: Dann stimmt es ja. | Then it adds up.
+~: Er hat sich nicht mitgezählt. Er merkt es nicht einmal. | He hasn't counted himself. He doesn't even notice.
+-> now
+@nine
+~: Er zählt nach. Man sieht es an seinen Lippen. <<set c2.jorin.counted>> | He checks. You can see it on his lips.
+jorin: Mich hat noch nie jemand mitgezählt. | No one's ever counted me in.
+@now
+jorin: Und jetzt? | And now?
+* (Ihm die Hand hinstrecken.) | (Hold out your hand.) -> hand
+* Das entscheidest du. | That's for you to decide. -> his
+* (Die Klinge heben.) | (Raise your blade.) -> blade
+@hand
+~: Es sind keine zwei Meter. | It's less than two metres.
+[tmp.m10.open] -> takes
+~: Er sieht die Hand an. So lange, wie man etwas ansieht, das man sich merken will. | He looks at the hand. For as long as one looks at something one means to remember.
+jorin: Behalt sie. Du brauchst sie noch. | Keep it. You'll be needing it.
+-> hole
+@takes
+jorin: Die war mal so klein, dass ich Angst hatte, sie zu verlieren. | It used to be so small that I was afraid of losing it.
+* Komm. | Come on.
+* Keiner bleibt am Kai. | Nobody stays on the quay. -> quay
+-> jump
+@quay
+~: Er macht den Mund auf und wieder zu. | He opens his mouth and shuts it again.
+@jump
+~: Dann springt er. Linker Fuß zuerst. <<set c2.jorin.home>> | Then he jumps. Left foot first.
+-> END
+@his
+~: Damit hat er nicht gerechnet. | He wasn't expecting that.
+jorin: Das hat mich noch nie jemand gelassen. | No one's ever let me do that.
+@hole
+~: Hinter dir, im Kreis, knirscht der Stumpf des zerbrochenen Steins. Das Licht flackert dort, wo er fehlt. | Behind you in the ring the stump of the broken stone grinds. The light flickers where it's missing.
+jorin: Mit einem Loch hält das nicht, bis ihr oben seid. | With a hole in it, it won't hold until you're up there.
+jorin: Ich weiß ja jetzt, wie es geht. <<set c2.jorin.quay>> | And now I know how it goes.
+-> END
+@blade
+~: Er sieht die Klinge an. Er nickt. Er sieht beinahe erleichtert aus. | He looks at the blade. He nods. He looks almost relieved.
+jorin: Dann schuldet hier keiner mehr etwas. | Then nobody here owes anything any more.
+~: Du hast noch nicht zugeschlagen. Er macht einen Schritt zurück. <<set c2.jorin.deep>> | You haven't struck yet. He takes a step back.
+
+# --- Three ways it ends.
+$m10.home.1 = Und wer hält das Loch zu? | And who's going to plug the hole?
+$m10.home.elin = Die singen ja immer noch. | They're still singing.
+$m10.home.wenna = Stell sie da hin. Eine ganze Stadt, die falsch singt. Das reicht für einen Stein. | Put it there. A whole town singing out of tune. That'll do for one stone.
+$m10.home.2 = Acht. | Eight.
+$m10.home.3 = Neun. | Nine.
+$m10.home.4 = ... Zehn. | ... Ten.
+$m10.home.5 = Ist die Lampe noch ... | Is the lamp still ...
+$m10.home.6 = Moment. | One moment.
+$m10.home.7 = Ja. | Yes.
+
+$m10.quay.1 = Kleine zuerst. Das ist die Regel. | Little ones first. That's the rule.
+$m10.quay.2 = Geh. Lauf. | Go. Run.
+$m10.quay.elin = Er hört nicht auf vor dem Schluss. | He's not stopping before the end.
+$m10.quay.wenna = Hörst du? Er kann den Schluss. | Can you hear? He knows the ending.
+$m10.quay.3 = Den hat keiner hergebracht. | Nobody brought that here.
+$m10.quay.4 = Doch. | Somebody did.
+
+$m10.deep.elin = Vorhin waren es siebenundzwanzig Stimmen. Jetzt sind es achtundzwanzig. | There were twenty-seven voices before. Now there are twenty-eight.
+$m10.deep.wenna = Da ist eine dazugekommen. | There's one more of them.
+$m10.deep.1 = Hörst du das? Da draußen. | Do you hear that? Out there.
+$m10.deep.2 = Sie singen es so wie er. | They're singing it the way he did.
+$m10.deep.3 = Mit Schluss. | With the ending.

@@ -251,6 +251,67 @@ final class ActorSheet {
 		return cells;
 	}
 
+	/** An actor where it stands in a view of the planet, in the light that is there. */
+	static void stand(String spec, Raster raster, BlockQuads.Texture atlas, Vec3 eye, java.util.function.ToDoubleFunction<Vec3> light) {
+		String[] f = spec.split(",", -1);
+		float[] n = new float[8];
+
+		for (int i = 5; i < f.length; i++) {
+			n[i - 5] = Float.parseFloat(f[i]);
+		}
+
+		OfflineActor actor = new OfflineActor(f[0], 7, 100.0F);
+		actor.held = f[2].equals("-") ? "" : f[2].isEmpty() ? actor.held : f[2];
+		actor.pose = f[3].isEmpty() ? actor.pose : Actor.Pose.valueOf(f[3]);
+		actor.progress = f.length > 12 ? n[7] : 0.0F;
+		actor.yaw = n[3];
+		actor.head = n[3] + n[5];
+		actor.headPitch = n[6];
+		MeshBuilder none = new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+		});
+
+		for (int i = 0; i < 60; i++) {
+			actor.frame(1.0F / 40.0F);
+			actor.draw(none, 0, Vec3.ZERO);
+		}
+
+		actor.act = f[1];
+		actor.actAge = 0.0F;
+
+		for (float at = 0.0F; at < Float.parseFloat(f[4].isEmpty() ? "2" : f[4]); at += 1.0F / 40.0F) {
+			actor.frame(1.0F / 40.0F);
+			actor.draw(none, 0, Vec3.ZERO);
+		}
+
+		actor.view.x = n[0];
+		actor.view.y = n[1];
+		actor.view.z = n[2];
+		actor.view.pitch = n[4];
+		actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+			float[] xyz = new float[12];
+			float[] uv = new float[8];
+
+			for (int i = 0; i < 4; i++) {
+				xyz[i * 3] = p[i * 5];
+				xyz[i * 3 + 1] = p[i * 5 + 1];
+				xyz[i * 3 + 2] = p[i * 5 + 2];
+				uv[i * 2] = p[i * 5 + 3];
+				uv[i * 2 + 1] = p[i * 5 + 4];
+			}
+
+			boolean solid = layer == MeshBuilder.Layer.SOLID;
+			float dim = (float) Math.min(1.0, light.applyAsDouble(new Vec3(p[0] + nx * 0.5, p[1] + ny * 0.5, p[2] + nz * 0.5)) + 0.02);
+			float lit = mode == 1 || !solid && layer != MeshBuilder.Layer.GLASS ? 1.0F : solid ? (nx * nx * 0.6F + ny * ny * (ny > 0 ? 1.0F : 0.5F) + nz * nz * 0.8F) * dim : dim;
+			float[] lights = {lit, lit, lit, lit};
+
+			if (solid) {
+				raster.quad(xyz, uv, atlas, colours[0], lights, lit == 1.0F);
+			} else {
+				raster.see(xyz, uv, atlas, colours[0], lights, (colours[0] >>> 24) / 255.0F, layer == MeshBuilder.Layer.LIGHT);
+			}
+		}), 2, eye);
+	}
+
 	private static float[] ages(String age) {
 		int dash = age.indexOf('-');
 

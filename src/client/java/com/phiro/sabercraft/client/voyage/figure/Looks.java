@@ -596,14 +596,38 @@ final class Looks {
 		return w.done();
 	}
 
+	/** His helmet; {@code slit}: how red it still glows. */
+	private static void helmet(Tailor t, Build b, int slit) {
+		float g = 0.014F;
+		float hw = b.headW + g;
+		float d = b.headD + g;
+		float h = b.headH + g;
+		t.all().on(Rig.HEAD).white().tile(Folk2Tiles.SHADOW_MASK).box(-hw, -0.014F, -d, hw, h, d, Tailor.FRONT);
+		t.tile(Folk2Tiles.SHADOW_PLATE).box(-hw, -0.014F, -d, hw, h, d, Tailor.ALL & ~Tailor.FRONT);
+		// The jaw comes forward; the brow lies over the slit.
+		t.near().part(Folk2Tiles.SHADOW_MASK, 0.4F, 0.56F, 0.6F, 0.95F).block(-0.05F, -0.03F, d - 0.004F, 0.05F, h * 0.4F, d + 0.035F, 0.012F, 0.016F, 0.0F, 0.006F, Tailor.ALL & ~Tailor.BACK);
+		t.part(Folk2Tiles.SHADOW_MASK, 0.1F, 0.12F, 0.9F, 0.32F).block(-hw * 0.88F, h * 0.655F, d - 0.004F, hw * 0.88F, h * 0.86F, d + 0.022F, 0.02F, 0.014F, 0.02F, 0.0F, Tailor.ALL & ~Tailor.BACK);
+		t.glow(1).tint(slit).plain().sheet(-hw * 0.6F, h * 0.545F, hw * 0.6F, h * 0.6F, d + 0.003F, true, false).solid();
+	}
+
 	/**
 	 * The one in black, as before and more so: crossed layers, plates on one shoulder, a torn cape, the
 	 * mask with its red slit. {@code bare}: without mask and hood. {@code broken}: half the mask gone.
+	 * {@code helmet}: nothing but the mask, for where he has left it.
 	 */
 	private static FigureModel jorin(String v) {
 		boolean bare = v.equals("bare");
 		boolean broken = v.equals("broken");
 		Build b = new Build().size(1.05F).broad(1.05F);
+
+		if (v.equals("helmet")) {
+			b.life = 0.0F;
+			Wardrobe alone = new Wardrobe(b);
+			helmet(alone.t, b, 0x2A1414);
+			alone.t.all().white();
+			return alone.done();
+		}
+
 		b.rest = 0;
 		b.life = 0.55F;
 		b.tempo = 0.85F;
@@ -659,16 +683,7 @@ final class Looks {
 			t.near().glow(3).tint(0xC03028).plain().sheet(-hw * 0.6F, h * 0.545F, -hw * 0.05F, h * 0.6F, d + 0.003F, true, false).solid();
 		} else if (!bare) {
 			w.head(PeopleTiles.FACE_SCAR, -1, -1, -1, 0.0F);
-			float g = 0.014F;
-			float hw = b.headW + g;
-			float d = b.headD + g;
-			float h = b.headH + g;
-			t.all().on(Rig.HEAD).white().tile(Folk2Tiles.SHADOW_MASK).box(-hw, -0.014F, -d, hw, h, d, Tailor.FRONT);
-			t.tile(Folk2Tiles.SHADOW_PLATE).box(-hw, -0.014F, -d, hw, h, d, Tailor.ALL & ~Tailor.FRONT);
-			// The jaw comes forward; the brow lies over the slit.
-			t.near().part(Folk2Tiles.SHADOW_MASK, 0.4F, 0.56F, 0.6F, 0.95F).block(-0.05F, -0.03F, d - 0.004F, 0.05F, h * 0.4F, d + 0.035F, 0.012F, 0.016F, 0.0F, 0.006F, Tailor.ALL & ~Tailor.BACK);
-			t.part(Folk2Tiles.SHADOW_MASK, 0.1F, 0.12F, 0.9F, 0.32F).block(-hw * 0.88F, h * 0.655F, d - 0.004F, hw * 0.88F, h * 0.86F, d + 0.022F, 0.02F, 0.014F, 0.02F, 0.0F, Tailor.ALL & ~Tailor.BACK);
-			t.glow(1).tint(0xB02820).plain().sheet(-hw * 0.6F, h * 0.545F, hw * 0.6F, h * 0.6F, d + 0.003F, true, false).solid();
+			helmet(t, b, 0xB02820);
 			w.hood(Folk2Tiles.SHADOW_CLOTH, black, 0x16141A, 0.045F);
 		}
 

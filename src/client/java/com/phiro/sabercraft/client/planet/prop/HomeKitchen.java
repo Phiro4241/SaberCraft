@@ -22,6 +22,7 @@ final class HomeKitchen {
 		PropModels.add("kettle", Kit.of(HomeKitchen::kettles));
 		PropModels.add("pots_hung", Kit.of(HomeKitchen::potsHung));
 		PropModels.add("cups", Kit.of(HomeKitchen::cups));
+		PropModels.add("cup_row", Kit.of(HomeKitchen::cupRow));
 		PropModels.add("plates", Kit.of(HomeKitchen::plates));
 		PropModels.add("meal", Kit.of(HomeKitchen::meal));
 		PropModels.add("bread", Kit.of(HomeKitchen::bread));
@@ -403,6 +404,21 @@ final class HomeKitchen {
 			} else {
 				full(k, Math.cos(a) * 0.19, 0, Math.sin(a) * 0.17, k.v + i * 3);
 			}
+		}
+	}
+
+	/** Twenty-nine cups in a row, no two alike, one of them small; a gap a little right of the middle (0.4). */
+	private static void cupRow(Kit k) {
+		for (int i = 0; i < 29; i++) {
+			double x = -2.28 + i * 0.15;
+			k.at(x > 0.27 ? x + 0.26 : x, 0, k.r(i, -0.02, 0.02), k.r(i + 40, 0, 360));
+
+			if (i == 9) {
+				k.size(0.7);
+			}
+
+			full(k, 0, 0, 0, i * 7 + i / 3);
+			k.end();
 		}
 	}
 

@@ -1,0 +1,56 @@
+# Mission 9: what whoever came along says on the way. (Phase 34)
+
+$m9.kestrel.ring = Kein Alarm. Kein Geschrei. Es riecht nach Seife. Ich will wieder raus. | No alarm. No shouting. It smells of soap. I want to leave.
+$m9.kestrel.ward = Die decken sie zu. Hast du das gesehen? Die decken sie richtig zu. | They tuck them in. Did you see that? They really tuck them in.
+$m9.kestrel.corin = Steht auf unserer Liste. Zeile elf. Ich hab immer gedacht, wir kommen vor denen an. | He's on our list. Line eleven. I always thought we'd get to them first.
+$m9.kestrel.archive = Achtzehnhundert Bänder. Mein Netz hat elf Monate gebraucht für nicht mal zwanzig. | Eighteen hundred tapes. My network took eleven months to get not quite twenty.
+$m9.kestrel.isa = Ich hätte sie lieber einfach gehasst. | I'd have preferred just hating her.
+$m9.kestrel.plan = Oben ist zu, solange der Ring läuft. Fünf Knoten im Reaktor. Dann geht ihr das Licht aus und die Tür auf. | Upstairs is locked as long as the ring's running. Five nodes in the reactor. Then her light goes out and the door opens.
+$m9.kestrel.reactor = Immer den, der leuchtet! Die anderen beißen! | Always the one that glows! The others bite!
+$m9.kestrel.hall = Die Tür ist zwischen uns zu. Ich krieg sie auf. Halt so lange durch! | The door's shut between us. I'll get it open. Hold on until I do!
+$m9.kestrel.door = Der Löffel steckt im Schließer. Die Tür bleibt offen, bis du wiederkommst. Geh. | The spoon's in the door closer. It stays open until you're back. Go.
+$m9.kestrel.after = Der Kanal war ich. Ich hab ihn aufgemacht, als du dich gesetzt hast. War das falsch? | The channel was me. I opened it when you sat down. Was that wrong?
+$m9.kestrel.run = Lauf! Zahlen kann ich im Laufen! | Run! I can count while running!
+
+$m9.rorrak.ring = Hrrf. | Hrrf.
+$m9.rorrak.ward = Rrruh. ... Rruh. | Rrruh. ... Rruh.
+$m9.rorrak.corin = Wuh. | Wuh.
+$m9.rorrak.archive = Hrrr. | Hrrr.
+$m9.rorrak.isa = ... | ...
+$m9.rorrak.plan = Hrroar. Hrr. Hrr. Hrr. Hrr. Hrr. | Hrroar. Hrr. Hrr. Hrr. Hrr. Hrr.
+$m9.rorrak.reactor = GRRAH! | GRRAH!
+$m9.rorrak.hall = RRROOOAR! | RRROOOAR!
+$m9.rorrak.door = Hrr. | Hrr.
+$m9.rorrak.after = Wuh. Rrruh wuh? | Wuh. Rrruh wuh?
+$m9.rorrak.run = RRRAAAH! | RRRAAAH!
+$m9.m31.ring = Hier M-31, vom Schiff aus. Er sagt, es riecht nach Seife, und er traut Seife nicht. | M-31 here, from the ship. He says it smells of soap, and he does not trust soap.
+$m9.m31.ward = Er hat jemandem die Decke wieder über die Füße gezogen. Er möchte nicht, dass ich das übersetze. | He has pulled someone's blanket back over their feet. He doesn't wish me to translate that.
+$m9.m31.archive = Er möchte wissen, wie alt das Mädchen war. Ich habe es ihm gesagt. | He would like to know how old the girl was. I have told him.
+$m9.m31.plan = Er sagt: fünf Knoten im Reaktor, dann ist oben offen. Den Rest hat er gebrummt. | He says: five nodes in the reactor, then it's open upstairs. The rest was grumbling.
+$m9.m31.hall = Er sagt, die Tür ist zu. Er sagt auch, was er von der Tür hält. | He says the door is shut. He also says what he thinks of the door.
+$m9.m31.door = Er hält die Tür. Ganz wörtlich. Er bittet um Eile. | He is holding the door. Quite literally. He would appreciate some haste.
+$m9.m31.after = Der Kanal war offen, weil jemand auf dem Funkgerät sitzt. Er fragt, ob das schlimm ist. | The channel was open because somebody is sitting on the comlink. He asks whether that is bad.
+
+$m9.tamsin.ring = Keiner rennt. Keiner ruft. Mir gefällt das nicht, ich weiß nur nicht, worauf ich zielen soll. | Nobody's running. Nobody's shouting. I don't like it, I just don't know what to aim at.
+$m9.tamsin.ward = Ich lag auch mal in so einem Bett. Ich hab gewusst, dass ich gefangen bin. Das hier ist schlimmer. | I've lain in a bed like that. I knew I was a prisoner. This is worse.
+$m9.tamsin.corin = Er lächelt. Mach, dass er aufhört. | He's smiling. Make him stop.
+$m9.tamsin.archive = Wer nummeriert denn Nächte? | Who puts numbers on nights?
+$m9.tamsin.isa = Neun Jahre. Meine Schwester war neun. | Nine years old. My sister was nine.
+$m9.tamsin.plan = Von außen hab ich Kabel gesehen, fünf Stück, alle nach unten. Schneid unten ab, dann ist oben offen. | I saw cables from the outside, five of them, all going down. Cut them at the bottom and the top comes open.
+$m9.tamsin.reactor = Der leuchtende! Ich halt dir die Treppe frei! | The one that glows! I'll keep the stairs clear!
+$m9.tamsin.hall = Tür zu! Ich such mir ein Fenster! | Door's shut! I'll find myself a window!
+$m9.tamsin.door = Ich seh von hier das ganze Treppenhaus. Es kommt keiner rauf. Geh. | I can see the whole stairwell from here. Nobody's coming up. Go.
+$m9.tamsin.after = Das war mein Funkgerät. Ich hatte die Taste gedrückt. Die ganze Zeit. | That was my comlink. I had the button pressed. All along.
+$m9.tamsin.run = Links! Die Treppe hält noch! | Left! The stairs are still holding!
+
+$m9.hale.ring = Merk dir, wie höflich sie sind. So sieht es aus, wenn sich alle einig sind. | Note how polite they are. This is what it looks like when everyone agrees.
+$m9.hale.ward = Elins Name stand auf der Liste für Bett sieben. Es ist frisch bezogen. | Elin's name was down for bed seven. It has clean sheets.
+$m9.hale.corin = Den Bericht über seine Festnahme habe ich gegengelesen. Zwei Kommafehler. | I proofread the report on his arrest. Two misplaced commas.
+$m9.hale.archive = Ich war einmal in ihrem Büro. Sie hat mir einen Stuhl angeboten. Ich dachte: endlich ein vernünftiger Mensch. | I was in her office once. She offered me a chair. I thought: a reasonable person at last.
+$m9.hale.isa = Ich hätte dasselbe gebaut. Sag es niemandem. | I'd have built the same thing. Don't tell anyone.
+$m9.hale.plan = Die Beobachtung ist verriegelt, solange der Ring läuft. Fünf Knoten. Vorschrift siebzehn. Ich habe sie mitgeschrieben. | Observation is locked while the ring's running. Five nodes. Regulation seventeen. I helped to write it.
+$m9.hale.reactor = Der hell leuchtende Knoten. Die anderen sind ... unhöflich. | The brightly lit node. The others are ... impolite.
+$m9.hale.hall = Die Tür ist zu. Ich diskutiere mit ihr. | The door's shut. I am in discussions with it.
+$m9.hale.door = Von hier an wäre ich nur im Weg. Sie würde mir einen Stuhl anbieten, und ich würde mich setzen. | From here on I'd only be in the way. She would offer me a chair, and I'd sit down.
+$m9.hale.after = Der offene Kanal, das war ich. Man verrät eben, was man kann. | The open channel was me. One betrays what one can.
+$m9.hale.run = Ich darf auf den Fluren nicht rennen. Ich mache eine Ausnahme! | Running in the corridors is forbidden. I'm making an exception!

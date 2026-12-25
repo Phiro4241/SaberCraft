@@ -15,6 +15,8 @@ public final class Weather {
 	private static double windBefore;
 	private static float out = 1.0F;
 	private static float outBefore = 1.0F;
+	/** Where the eye was a tick ago. */
+	private static Vec3 last = Vec3.ZERO;
 
 	private Weather() {
 	}
@@ -33,6 +35,14 @@ public final class Weather {
 		boolean room = origin != null && OsmaraAir.indoors(eye.x - origin.getX(), eye.y, eye.z - origin.getZ());
 		outBefore = out;
 		out += Mth.clamp((room ? 0.0F : 1.0F) - out, -0.12F, 0.12F);
+
+		if (eye.distanceToSqr(last) > 36.0) {
+			// (A cut of a film, a way travelled.)
+			out = room ? 0.0F : 1.0F;
+			outBefore = out;
+		}
+
+		last = eye;
 	}
 
 	/** Blocks the wind goes in a tick now, with its gusts. */

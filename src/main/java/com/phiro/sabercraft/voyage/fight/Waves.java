@@ -12,6 +12,8 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 public final class Waves {
 	/** So near the middle it is still rising: whoever got out of the blow itself is safe there. */
 	private static final double RISES = 1.6;
+	/** Whoever stands so much higher is out of its way. */
+	private static final double HIGH = 1.4;
 	/** Ticks between the blow on the ground and the wave: time to see it. */
 	private static final int WAITS = 3;
 
@@ -65,7 +67,7 @@ public final class Waves {
 			wave.radius += slow ? 0.0 : wave.speed;
 			double off = Math.hypot(me.x - wave.at.x, me.z - wave.at.z);
 
-			if (!wave.met && off >= RISES && off <= wave.radius + 0.25 && off >= before - 0.45 && Math.abs(me.y - wave.at.y) < 2.5) {
+			if (!wave.met && off >= RISES && off <= wave.radius + 0.25 && off >= before - 0.45 && me.y - wave.at.y < HIGH && wave.at.y - me.y < 2.5) {
 				wave.met = true;
 				double floor = s.ways(s.place()).floor(me.x, me.y - 0.5, me.z, 1.4);
 				boolean over = !s.player().onGround() && (Double.isNaN(floor) || me.y - floor > 0.22);

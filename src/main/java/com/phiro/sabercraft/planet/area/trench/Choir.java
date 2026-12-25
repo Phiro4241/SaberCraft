@@ -29,6 +29,8 @@ public final class Choir {
 	private static final double GALLERY = 37.2;
 	private static final int HIGH = 21;
 	private static final double WALL = 41.6;
+	/** How far from the middle the plates before the great pillars rise. */
+	public static final double RISE = 12.4;
 	/** The pillar that is broken. */
 	static final int BROKEN = 27;
 	private static final double[] AISLES = {180, 128.6, 231.4, 77.1, 282.9};
@@ -563,6 +565,24 @@ public final class Choir {
 		c.disc(px, y - 1, pz, 2.9, MASONRY);
 	}
 
+	/** Before each great pillar the floor can rise: a round step and a plate on it, two blocks high, out of a wave's way. */
+	private static void rises(Canvas c) {
+		for (int i = 0; i < 5; i++) {
+			double a = 162.0 - i * 72.0;
+			double px = x(a, RISE);
+			double pz = z(a, RISE);
+			int seed = 20 + i;
+			c.overlay("choir.rise." + (i + 1), () -> {
+				c.disc(px, Y, pz, 3.7, (x, y, z) -> Math.hypot(x + 0.5 - px, z + 0.5 - pz) > 2.7 ? OsmaraBlocks.CHOIR_RELIEF.state() : STONE);
+				c.disc(px, Y + 1, pz, 2.7, (x, y, z) -> {
+					double r = Math.hypot(x + 0.5 - px, z + 0.5 - pz);
+					return r < 0.8 ? OsmaraBlocks.CHOIR_PILLAR_LIT.state() : r > 1.9 && Noise.hash(x, seed, z, 96) < 0.4F ? OsmaraBlocks.CHOIR_SCRIPT.state() : FLOOR.at(x, y, z);
+				});
+				Rock.glow(c, px, Y + 3, pz, 11);
+			});
+		}
+	}
+
 	private static void depth(Canvas c) {
 		// Black water at the bottom, and a way up along the western cliff for who falls.
 		for (int x = 655; x <= 724; x++) {
@@ -576,6 +596,23 @@ public final class Choir {
 		}
 
 		Rock.ledge(c, 1.6, 4, 9.0, (x, y, z) -> null, OsmaraBlocks.QUAY.slab(), 680, 6, 393, 672, 6.5, 396, 664, 9.5, 393, 660.5, 13, 386, 660, 17, 379.5, 665.5, 17, 377.0);
+		c.overlay("choir.singer", () -> {
+			// So that one sees who has come up behind the broken edge, and who stands in front of it.
+			for (int y = 11; y <= 32; y += 7) {
+				Rock.glow(c, 683.0, y, 392.6, 15);
+				Rock.glow(c, 697.0, y, 392.6, 15);
+				Rock.glow(c, 690.0, y + 3, 389.6, 15);
+			}
+
+			for (int y = 8; y <= 32; y += 8) {
+				Rock.glow(c, 690.0, y, 402.4, 15);
+			}
+
+			Rock.glow(c, 693.0, 20, 371.6, 12);
+			Rock.glow(c, 687.0, 20, 379.6, 12);
+			Rock.glow(c, 685.6, 20, 389.6, 12);
+			Rock.glow(c, 685.0, 17, 398.4, 15);
+		});
 		c.mark("choir.depth", 679.5, c.ground(679.5, 393.3, 10), 393.3, 180);
 	}
 
@@ -672,6 +709,28 @@ public final class Choir {
 	}
 
 	private static void later(Canvas c) {
+		c.overlay("choir.gate.lamps", () -> {
+			// Lanterns before the gate and by the wall, left by whoever was there last.
+			Building.lamp(c, "lantern", 679.4, 20.0, 307.6, 20.0F, 1);
+			Building.lamp(c, "lantern", 686.8, 20.0, 303.4, 80.0F, 0);
+			Rock.glow(c, 680.0, 22, 306.0, 13);
+			Rock.glow(c, 688.0, 23, 306.4, 12);
+			Rock.glow(c, 675.0, 23, 304.0, 13);
+			Rock.glow(c, 668.0, 23, 306.0, 11);
+			Rock.glow(c, 663.4, 23, 317.4, 13);
+		});
+		c.overlay("choir.lamps", () -> {
+			// Somebody has put a lantern beside whoever sits there; and what light there is at the broken edge.
+			Building.lamp(c, "lantern", 675.7, 17.0, 335.3, 20.0F, 1);
+			Rock.glow(c, 675.6, 18, 336.2, 11);
+			Rock.glow(c, 705.0, 18, 336.0, 8);
+			Building.lamp(c, "lantern", 690.9, 16.0, 384.6, 70.0F, 0);
+			Rock.glow(c, 690.0, 18, 385.4, 11);
+			Rock.glow(c, 685.4, 18, 386.4, 11);
+			Rock.glow(c, 683.4, 15, 391.4, 10);
+			Rock.glow(c, 683.4, 18, 391.0, 9);
+			Rock.glow(c, 688.0, 20, 382.0, 9);
+		});
 		c.overlay("choir.awake", () -> {
 			inlay(c, "choir_inlay_lit", 0.03);
 			c.fill(646, HIGH, 316, 736, HIGH + 8, 392, (x, y, z) -> c.get(x, y, z) == OsmaraBlocks.CHOIR_PILLAR.state() && Noise.hash(x, 0, z, 97) < 0.7F ? OsmaraBlocks.CHOIR_PILLAR_LIT.state()
@@ -730,7 +789,14 @@ public final class Choir {
 			}
 		});
 		// A wall that gives way: from the lift's foot straight onto the gallery.
-		c.overlay("choir.wall.broken", () -> Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333));
+		c.overlay("choir.wall.broken", () -> {
+			Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333);
+			// (What broke open there still glows, and shows the way.)
+			Rock.glows(c, 651, 20, 318, 669, 28, 335, 0.3F);
+			Rock.glow(c, 657.6, 23, 321.4, 12);
+			Rock.glow(c, 659.4, 23, 324.6, 13);
+			Rock.glow(c, 662.6, 23, 329.6, 13);
+		});
 	}
 
 	static void build(Canvas c) {
@@ -741,6 +807,7 @@ public final class Choir {
 		platforms(c);
 		depth(c);
 		pillars(c);
+		rises(c);
 
 		// (Nothing may hang on the cells where people stand.)
 		for (double[] at : new double[][] {{CX, CZ}, {690.5, 374.0}, {x(4.5 * 360.0 / TrenchProps.SINGERS, 21.0), z(4.5 * 360.0 / TrenchProps.SINGERS, 21.0)},

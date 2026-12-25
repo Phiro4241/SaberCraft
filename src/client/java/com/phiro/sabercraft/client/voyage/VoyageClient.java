@@ -48,6 +48,8 @@ public final class VoyageClient {
 		TalkScreen.register();
 		FilmPlayer.init();
 		VoyageSounds.init();
+		VoyageSilence.init();
+		VoyageCredits.init();
 		VoyageEffects.init();
 		VoyageScreens.init();
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
@@ -58,6 +60,7 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.ui.Sheets.init();
 		com.phiro.sabercraft.client.voyage.quest.HeightNames.init();
 		com.phiro.sabercraft.client.voyage.quest.Sitting.init();
+		com.phiro.sabercraft.client.voyage.quest.NewNotch.init();
 	}
 
 	/** Takes everything the server says of that kind. */
@@ -108,6 +111,7 @@ public final class VoyageClient {
 		FilmPlayer.tick(client);
 		VoyageInput.tick(client);
 		VoyageSounds.tick(client);
+		VoyageSilence.tick(client);
 		VoyageEffects.tick(client);
 		ActorScene.tick(client);
 	}
@@ -117,6 +121,8 @@ public final class VoyageClient {
 		VoyageHud.clear();
 		FilmPlayer.clear();
 		TalkScreen.close();
+		VoyageSilence.clear();
+		VoyageCredits.clear();
 		VoyageSounds.clear();
 		VoyageEffects.clear();
 		VoyageInput.clear();

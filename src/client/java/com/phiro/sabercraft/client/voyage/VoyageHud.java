@@ -87,11 +87,17 @@ public final class VoyageHud implements HudElement {
 	}
 
 	static int colour(String who, boolean radio) {
-		return COLOURS.getOrDefault(who, radio ? 0x8CC0FF : LAMP);
+		return COLOURS.getOrDefault(base(who), radio ? 0x8CC0FF : LAMP);
 	}
 
 	static float pitch(String who) {
-		return PITCHES.getOrDefault(who, 1.0F);
+		return PITCHES.getOrDefault(base(who), 1.0F);
+	}
+
+	/** Phase 34: whoever has a second name ({@code jorin.named}) still has the same voice. */
+	private static String base(String who) {
+		int dot = who.indexOf('.');
+		return dot < 0 ? who : who.substring(0, dot);
 	}
 
 	/** Someone's name by the word the script has for them. */

@@ -1,0 +1,29 @@
+# The morning: the lamp lit, he is home, everybody there.
+enter m10.morning c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.hale.saved,c2.tamsin,c2.corin,c2.stroud.free,c2.thorne.open,skills
+lang de
+wait 80; shot mAf_1
+look @rorrak; wait 10; shot mAf_2
+talk rorrak; wait 40; shot mAf_3; through 1
+at 341 67 293 -80 5; wait 20; shot mAf_4
+at 349 66 293 -80 5; wait 20; shot mAf_5
+tp town.slip.top; look town.quay.lamp; wait 40; shot mAf_6
+at 336.5 86 263.6 -90 5; wait 20; look @sefa; shot mAf_7
+talk sefa; wait 30; through 1 1 1; expect m10.book
+at 339.4 86 266.4 -80 10; wait 20; shot mAf_8
+look @jorin; talk jorin; wait 40; shot mAf_9; through 1 2 1
+at 341.4 86 270.4 -160 14; wait 20; shot mAf_10
+at 345 86 270 180 25; wait 20; shot mAf_11
+at 343.6 86 270 90 14; wait 10; look @hale; wait 5; shot mAf_12; talk hale; through 1
+look @elin; wait 5; shot mAf_13
+at 324 86 265 90 8; wait 20; shot mAf_14
+at 311 86 264 -90 8; wait 20; shot mAf_15
+look @oswin; shot mAf_16
+at 330.6 86 264 -30 10; wait 20; shot mAf_17
+tp house.door; wait 40; tp house.frame 3 0 0; look house.frame; wait 40; shot mAf_18
+use m10.frame; wait 40; shot mAf_19; through 1 1 1
+expect m10.frame
+until at:m10.late 10
+wait 20; shot mAf_20
+tp town.quay; wait 60; look @elin; wait 5; shot mAf_21
+tp falcon.outside; until at:m10.night 12
+wait 40; shot mAf_22

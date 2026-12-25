@@ -1,0 +1,31 @@
+# The rope and the doorbell.
+enter m9.rope c2.mate.tamsin,c2.tamsin,c2.hale.left,c2.taken.elin,skills
+lang de
+wait 60; look @rope.1; shot m9r_1
+until tmp.m9.rope 30
+wait 40; look 653 143; look dusk.way.tamsin; shot m9r_2
+at 655 148 97.6 -90 0; wait 30; look @rope.2; shot m9r_3
+wait 60; shot m9r_4
+at 664.8 148 97.6 -20 0; wait 4; attack; wait 6; attack; wait 10; shot m9r_5
+bot 40 at:m9.ward
+until at:m9.ward 20
+enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
+wait 60; look @hale; shot m9c_1
+until tmp.m9.rung 30
+at 715 140 39.4 90 0; wait 20; shot m9c_2
+until tmp.m9.asked 10
+wait 40; shot m9c_3
+through 2 1 2
+expect m9.coat.in
+wait 40; shot m9c_4
+go dusk.staff 6
+until at:m9.ward 20
+enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
+until tmp.m9.rung 30
+at 715 140 39.4 90 0
+until tmp.m9.asked 10
+through 3 2 1
+expect m9.coat.fight
+wait 20; shot m9c_5
+bot 60 at:m9.ward
+until at:m9.ward 20

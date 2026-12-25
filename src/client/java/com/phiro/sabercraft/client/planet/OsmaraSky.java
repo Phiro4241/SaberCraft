@@ -113,7 +113,7 @@ public final class OsmaraSky {
 		return (float) ((hour - 12.7) * 15.0 * (hour > 5.0 && hour < 20.4 ? 0.93 : 0.95));
 	}
 
-	/** 0..1: how far the eye is below the top of the fog. */
+	/** 0..1: how far the eye is below the top of the fog (0 in a room: the fog stays out of it). */
 	static float inFog(float partial) {
 		float tide = OsmaraClient.tide(partial);
 
@@ -122,7 +122,7 @@ public final class OsmaraSky {
 		}
 
 		double eye = Minecraft.getInstance().gameRenderer.mainCamera().position().y;
-		return (float) Math.clamp((tide - eye) / 5.0 + 0.2, 0.0, 1.0);
+		return (float) Math.clamp((tide - eye) / 5.0 + 0.2, 0.0, 1.0) * Weather.outside(partial);
 	}
 
 	private static float closed(float partial) {

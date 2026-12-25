@@ -1,0 +1,35 @@
+# Down, the ring, the cells.
+enter m9.down c2.mate.rorrak,c2.hale.saved,c2.taken.elin,skills
+lang de
+draw; wait 40; shot m9l_1
+tp dusk.low.3 0 0 -12; wait 10; tp dusk.low.3 -1 0 -3; wait 20; shot m9l_2
+tp dusk.low.3 0 0 -12; bot 120 tmp.cleared.low; tally
+expect tmp.cleared.low
+wait 20; tp dusk.reactor.door
+until at:m9.reactor 20
+wait 30; shot m9l_3
+wait 50; tp dusk.reactor.safe3; look dusk.reactor.arc4; wait 60; shot m9l_4
+key e 1; tp dusk.reactor.node3 0 0 0; look 654.5 131.2 70.4; use m9.node; wait 20; shot m9l_5
+tp dusk.reactor.node1; use m9.node; wait 20; shot m9l_6
+bot 30 tmp.cleared.stairs
+tp dusk.reactor.node4; use m9.node; wait 10
+tp dusk.reactor.node2; use m9.node; wait 10
+bot 30 tmp.cleared.stairs2
+tp dusk.reactor.node5; use m9.node; wait 20; shot m9l_7
+until at:m9.cell 20
+wait 20; shot m9l_8
+tp dusk.cells.desk 1.2 0 0; use m9.notes; wait 30; shot m9l_9; through
+tp dusk.hale.door -0.4 0 0; look @stroud; wait 20; shot m9l_10
+talk stroud; wait 40; shot m9l_11; through 1 1
+expect c2.stroud.free
+until at:m9.hall 10
+enter m9.cell c2.mate.kestrel,c2.hale.left,c2.taken.elin,m9.drawing,skills
+wait 20; tp dusk.cells.desk 1.2 0 0; use m9.notes; through
+tp dusk.hale.door -0.4 0 0; look @hale; wait 20; shot m9l_12
+use m9.cell; wait 20; tp dusk.hale 0.9 0 0; look @hale; talk hale; wait 50; shot m9l_13
+through 1 1 1 1
+expect c2.hale.found
+enter m9.cell c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 20; tp dusk.hale.door -0.4 0 0; use m9.cell; wait 20; tp dusk.hale 0.9 0 0; look @hale; talk hale; wait 50; shot m9l_14
+through 1 1 1
+expect c2.hale.dead

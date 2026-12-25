@@ -52,6 +52,8 @@ import com.phiro.sabercraft.voyage.Where;
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
  * expect cond                          fails if it does not hold
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
+ * speaks [seconds]                     waits until somebody begins to speak by themselves
+ * shots name [2]                       watches the film that runs (or begins) and takes so many pictures of every shot
  * talking [seconds]                    waits until a conversation begins
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
@@ -210,6 +212,17 @@ public final class VoyagePlay {
 				String cond = command.substring(6, command.length() - words[words.length - 1].length()).strip();
 				this.until(cond, most);
 			}
+			case "speaks" -> {
+				int most = (int) (number(words, 1, 10.0) * 20.0);
+
+				for (int i = 0; !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen); i++) {
+					if (i > most) {
+						throw new AssertionError("nobody speaks");
+					}
+
+					this.context.waitTick();
+				}
+			}
 			case "expect" -> {
 				String cond = command.substring(7);
 
@@ -241,6 +254,7 @@ public final class VoyagePlay {
 				this.context.waitTicks(3);
 			}
 			case "watch" -> this.watch((int) (number(words, 1, 180.0) * 20.0));
+			case "shots" -> this.shots(first, (int) number(words, 2, 2));
 			case "skip" -> this.skip();
 			case "sees" -> this.sees(words);
 			case "reel" -> this.reel(first, (int) number(words, 2, 40));
@@ -562,6 +576,16 @@ public final class VoyagePlay {
 	// --- Into the chapter ----------------------------------------------------------------------------------
 
 	private void enter(String stage, String extra) {
+		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
+			this.skip();
+		}
+
+		// (Whatever the last script left open.)
+		this.context.runOnClient(client -> {
+			if (client.gui.screen() != null) {
+				client.gui.setScreen(null);
+			}
+		});
 		this.world.getServer().runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			VoyageProgress progress = new VoyageProgress();
@@ -570,7 +594,13 @@ public final class VoyagePlay {
 			for (String flag : extra.split(",")) {
 				int is = flag.indexOf('=');
 
-				if (is > 0) {
+				if (flag.equals("skills")) {
+					// (Everything learnt so far, its hints read long ago.)
+					for (String skill : List.of("skill.echo", "skill.push", "skill.pull", "skill.leap", "skill.lamplight")) {
+						progress.flags.add(skill);
+						progress.flags.add("hinted." + skill);
+					}
+				} else if (is > 0) {
 					progress.counts.put(flag.substring(0, is), Integer.parseInt(flag.substring(is + 1)));
 				} else if (!flag.isBlank()) {
 					progress.flags.add(flag);
@@ -579,6 +609,10 @@ public final class VoyagePlay {
 
 			int dot = stage.indexOf('.');
 			Quest quest = dot < 0 ? null : Quests.get(stage.substring(0, dot));
+
+			if (quest != null && quest.main() && quest.number > 1) {
+				progress.flags.add("falcon.landed");
+			}
 
 			for (Quest before : Quests.main()) {
 				if (quest == null || quest.main() && before.number < quest.number) {
@@ -942,6 +976,42 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("nobody says anything");
+	}
+
+	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
+	private void shots(String name, int each) {
+		for (int i = 0; i < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
+			this.context.waitTick();
+		}
+
+		com.phiro.sabercraft.voyage.Film film = this.context.computeOnClient(client -> FilmPlayer.filmForTest());
+
+		if (film == null) {
+			throw new AssertionError("no film begins");
+		}
+
+		for (int i = 0; i < film.shots().size(); i++) {
+			com.phiro.sabercraft.voyage.Film.Shot shot = film.shots().get(i);
+
+			for (int k = 0; k < each; k++) {
+				int when = Math.round(shot.from + (shot.to - shot.from) * (k + 0.6F) / (each + 0.2F));
+
+				for (int w = 0; w < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest() == film && FilmPlayer.ageForTest() < when); w++) {
+					this.context.waitTick();
+				}
+
+				if (this.context.computeOnClient(client -> FilmPlayer.filmForTest()) != film) {
+					return;
+				}
+
+				this.context.takeScreenshot("%s_%02d_%d".formatted(name, i, k));
+			}
+		}
+
+		// (The next film may begin right behind it.)
+		for (int i = 0; i < 400 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == film; i++) {
+			this.context.waitTick();
+		}
 	}
 
 	private void watch(int most) {
