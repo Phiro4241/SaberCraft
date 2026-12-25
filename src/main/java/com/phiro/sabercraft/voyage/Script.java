@@ -44,7 +44,8 @@ import com.phiro.sabercraft.SaberCraft;
  * [done:m4] Hast du die Feste gesehen? | Seen the fort?
  * </pre>
  *
- * A line that begins with {@code |} is the English of the line before it. Every text becomes the
+ * Answers stand under the last of several ways to say a line ({@code [a] ..}, {@code [!a] ..}) and are offered
+ * whichever of them is said. A line that begins with {@code |} is the English of the line before it. Every text becomes the
  * translation key {@code sabercraft.v.<key>}, the lines of a conversation
  * {@code sabercraft.v.<conversation>.<line>} and their answers {@code ....<line>.<answer>}.
  */

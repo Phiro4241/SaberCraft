@@ -6,7 +6,7 @@ at 336.4 86 264.2 -90 3; wait 110; talk sefa; through 2 1 1 1; until at:m8.after
 wait 60; shot d2_board; cam 312 90 262 -50 18; wait 5; shot d2_drill; cam off; fps; folk
 at 302 86 237.6 90 3; wait 60; shot d2_denn0; talk denn; through 1 1 1; until at:m8.denn 5
 at 280.6 88 289.0; look @m8.hedda; wait 50; talk m8.hedda; wait 8; shot d2_denn1; through 1 1 1; until m8.d.jacket 3
-tp town.checkpoint.desk 1.4 0 0; wait 20; use m8.table; talking 8; wait 12; shot d2_denn2; through 1
+at 294.9 86.0 232.9 104.5 30.5; wait 20; use m8.table; talking 8; wait 12; shot d2_denn2; through 1
 until at:m8.afternoon 25; expect m8.denn; expect m8.light=1
 
 # the bell

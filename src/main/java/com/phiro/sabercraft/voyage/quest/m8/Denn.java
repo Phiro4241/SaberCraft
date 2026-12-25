@@ -12,7 +12,8 @@ import com.phiro.sabercraft.voyage.Where;
 final class Denn {
 	private static final String ID = "denn";
 	private static final Where HEDDA = Where.map(280.9, 88.0, 291.6, 160.0F);
-	private static final Vec3 TABLE = Where.of("town.checkpoint.desk").at().add(0.0, 1.0, 0.0);
+	/** The desk in the checkpoint's little room, between the cups and the paper boat. */
+	private static final Vec3 TABLE = Where.map(293.55, 86.79, 232.55, 0.0F).at();
 
 	private Denn() {
 	}
@@ -66,10 +67,10 @@ final class Denn {
 	}
 
 	private static void laid(VoyageSession s) {
-		Town.thing(s, "m8.jacket", "prop:oq_blanket", new Where(Where.PLANET, TABLE.add(0.0, -0.02, 0.0), 20.0F)).scale = 0.45F;
+		Town.thing(s, "m8.jacket", "prop:jacket_folded", new Where(Where.PLANET, TABLE, -78.0F));
 	}
 
 	private static @Nullable Vec3 way(VoyageSession s) {
-		return s.has("m8.d.told") ? null : s.has("m8.d.jacket") ? TABLE.add(0.0, 0.8, 0.0) : HEDDA.at().add(0.0, 2.2, 0.0);
+		return s.has("m8.d.told") ? null : s.has("m8.d.jacket") ? TABLE.add(0.0, 0.7, 0.0) : HEDDA.at().add(0.0, 2.2, 0.0);
 	}
 }

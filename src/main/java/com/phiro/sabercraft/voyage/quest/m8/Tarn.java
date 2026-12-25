@@ -16,6 +16,8 @@ final class Tarn {
 	private static final String ID = "gate";
 	private static final Where BALCONY = Where.map(233.6, 109.0, 213.6, -60.0F);
 	private static final Where GATE = Where.map(228.4, 100.0, 239.2, -90.0F);
+	/** Out of the way of those who come in. */
+	private static final Where ASIDE = Where.map(226.8, 100.0, 241.2, -130.0F);
 	/** Before the gate, on her own chair (one sees her through the bars). */
 	private static final Where CHAIR = Where.map(232.3, 100.0, 239.2, 90.0F);
 
@@ -72,6 +74,7 @@ final class Tarn {
 			tarn.act("open");
 			s.sound("voyage.door_heavy", GATE.at(), 1.4F, 0.8F);
 			s.showNow("upper.gate.shut", false);
+			s.after(12, () -> s.walk(tarn, ASIDE, 1.6, () -> tarn.act("think")));
 			s.after(30, () -> {
 				Actor mother = s.actor("m8.mother");
 
