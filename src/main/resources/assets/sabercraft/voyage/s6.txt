@@ -58,6 +58,7 @@ $s6.dusk = Als das Licht aus dem Tal geht | As the light leaves the valley
 * [!s6.b.done] „Bestie, groß.“ | "Beast, large." -> b
 * [!s6.c.done] „Ungeheuer im Brunnen.“ | "Monster in the well." -> c
 * [!s6.d.done] „Spitzel gesucht.“ | "Wanted: informer." -> d
+* Was weißt du sonst noch? | What else do you know? <<do shop.hesk>> -> END
 * Später. | Later. -> END
 @a
 ~: „Raumjägerpilot, DS-61-4. Fahnenflüchtig, bewaffnet, zu allem bereit. Abgestürzt nördlich der Dünen. Lebend: 90.“ | "Starfighter pilot, DS-61-4. Deserter, armed, ready for anything. Crashed north of the dunes. Alive: 90."
@@ -99,6 +100,7 @@ hesk: Ich nenne keine Auftraggeber. Ich zeige dir nur sehr deutlich die Marken. 
 == s6.other
 hesk: Der Zettel ist noch in deiner Tasche. | The sheet is still in your pocket.
 * Ich nehme erst einen anderen. | I'll do another one first. <<go s6.board>>
+* Was weißt du sonst noch? | What else do you know? <<do shop.hesk>> -> END
 * Ich weiß. | I know.
 hesk: Er wird nicht besser vom Tragen. | It doesn't improve with carrying.
 

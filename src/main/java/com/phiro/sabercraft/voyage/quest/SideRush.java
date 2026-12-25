@@ -49,7 +49,7 @@ public final class SideRush {
 				.goal("wilds.race.c")
 				.enter(Grid::begin)
 				.tick(s -> Grid.tick(s, "c", false))
-				.talk("juna", "s4.c.early")
+				.talk("juna", s -> Grid.says(s, "juna", "s4.c.early"))
 				.use("s4.board.c", s -> Finds.say(s, "s4.board.c"));
 
 		quest.stage("cdusk")
@@ -96,7 +96,7 @@ public final class SideRush {
 				.goal("wilds.race.c")
 				.enter(Grid::begin)
 				.tick(s -> Grid.tick(s, "c", false))
-				.talk("juna", "s4.c.again")
+				.talk("juna", s -> Grid.says(s, "juna", "s4.c.again"))
 				.use("s4.board.c", s -> Finds.say(s, "s4.board.c"));
 
 		quest.stage("light")
@@ -250,9 +250,9 @@ public final class SideRush {
 						other(s);
 					}
 				})
-				.talk("juna", s -> id.equals("a") && s.has("s4.met") ? "s4.a.again" : "s4." + id + ".juna")
-				.talk("nilo", "s4.nilo")
-				.talk("kesh", s -> s.has("s4.kesh." + id) ? "s4." + id + ".kesh2" : "s4." + id + ".kesh")
+				.talk("juna", s -> Grid.says(s, "juna", id.equals("a") && s.has("s4.met") ? "s4.a.again" : "s4." + id + ".juna"))
+				.talk("nilo", s -> Grid.says(s, "nilo", "s4.nilo"))
+				.talk("kesh", s -> Grid.says(s, "kesh", s.has("s4.kesh." + id) ? "s4." + id + ".kesh2" : "s4." + id + ".kesh"))
 				.talk("twin", s -> !id.equals("a") ? "s4.b.twin" : s.has("s4.ono") ? "s4.a.twin2" : "s4.a.twin")
 				.talk("twin2", s -> s.has("s4.twin.seen") ? "s4.twin2.again" : "s4.twin2")
 				.use("s4.board." + id, s -> Finds.say(s, "s4.board." + id));
@@ -354,8 +354,8 @@ public final class SideRush {
 					}
 				})
 				.tick(s -> Grid.tick(s, id, true))
-				.talk("juna", talk)
-				.talk("nilo", "s4.nilo")
+				.talk("juna", s -> Grid.says(s, "juna", talk.apply(s)))
+				.talk("nilo", s -> Grid.says(s, "nilo", "s4.nilo"))
 				.use("s4.board." + id, s -> Finds.say(s, "s4.board." + id));
 	}
 

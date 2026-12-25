@@ -5,6 +5,8 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
+import org.jspecify.annotations.Nullable;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Ground;
@@ -69,6 +71,11 @@ public final class Grid {
 		return new Where(Where.PLANET, at, Where.look(at, juna.at()));
 	}
 
+	/** What somebody says at the start, and only there: at work in the town they have other things to say. */
+	public static @Nullable String says(VoyageSession s, String who, String talk) {
+		return s.actor(who) instanceof Actor actor && actor.quest.equals("s4") ? talk : null;
+	}
+
 	/** A stage begins in which people wait at a start: whoever was there is put up anew. */
 	public static void begin(VoyageSession s) {
 		s.data(Kept.class, Kept::new).up = false;
@@ -93,13 +100,16 @@ public final class Grid {
 			return;
 		}
 
-		if (!kept.up && off < 95.0 && !s.filming()) {
+		// (The first start is close to the town: who is at work there stays there until one sets out.)
+		double from = id.equals("a") ? 58.0 : 95.0;
+
+		if (!kept.up && off < from && !s.filming()) {
 			kept.up = true;
 			kept.settled = false;
 			set(s, id, riders);
 			Vec3 board = Where.of("wilds.race." + id).at();
 			s.spot("s4.board." + id, board.add(0.0, 1.0, 0.0)).text("s4.board").radius(0.9F).reach(3.6F);
-		} else if (kept.up && off > 125.0) {
+		} else if (kept.up && off > from * 1.25) {
 			kept.up = false;
 			clear(s);
 		} else if (kept.up && !kept.settled && off < 60.0) {
