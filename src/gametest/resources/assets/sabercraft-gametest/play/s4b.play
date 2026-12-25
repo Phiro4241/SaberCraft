@@ -13,17 +13,17 @@ quit; wait 30; again; wait 80; expect at:s4.light; shot s4b_light
 # she was told by you
 stage s4.boats; wait 60; at 709 ~ 692 -85 12; wait 20
 by s4.look.place 2; use s4.look.place; wait 70; by s4.look.lamp 2; use s4.look.lamp; wait 70; by s4.look.can 2; use s4.look.can; wait 70
-talking 60; through 1 1 1 1 1 2; wait 10; reach s4.tell 20; wait 40; shot s4b_tell; by juna; talk juna; through 2 1 2 1; wait 10
+talking 60; through 1 1 1 1 2; wait 10; reach s4.tell 20; wait 40; shot s4b_tell; by juna; talk juna; through 2 1 2 1; wait 10
 reach s4.board 30; skip; talking 40; through 2 1; wait 40; expect done:s4
 # nobody was to tell her
 enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,s4.met.c
 lang en; run start s4
 stage s4.boats; wait 60; at 709 ~ 692 -85 12; wait 20
 by s4.look.place 2; use s4.look.place; wait 70; by s4.look.lamp 2; use s4.look.lamp; wait 70; by s4.look.can 2; use s4.look.can; wait 70
-talking 60; through 1 1 1 1 1 3; wait 20; talking 20; shot s4b_heard; through 1; wait 40; shot s4b_walk
+talking 60; through 1 1 1 1 3; wait 20; talking 20; shot s4b_heard; through 1; wait 40; shot s4b_walk
 reach s4.board 60; skip; talking 40; shot s4b_board; through 1 1; wait 40; expect done:s4
 # once more, for the time: against the others, then against oneself as well
 hour 12; at 371 ~ 298 130 8; wait 60; shot s4b_rerun; by s4.again.a 2; use s4.again.a; wait 50; shot s4b_free
 ride drive a 3 0.85 260; wait 60; shot s4b_free_home
-by s4.again.a 2; use s4.again.a; wait 40; ride drive a 3 1.0 60; shot s4b_ghost; ride drive a 3 1.0 260; wait 60; shot s4b_faster
+at 371 ~ 298 130 8; wait 60; by s4.again.a 2; use s4.again.a; wait 50; ride drive a 3 1.0 40; shot s4b_ghost; ride drive a 3 1.0 260; wait 60; shot s4b_faster
 at 604 ~ 441 -50 8; wait 60; shot s4b_rerun_b

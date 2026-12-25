@@ -239,8 +239,13 @@ public final class VoyagePlay {
 				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
 				String spot = !first.endsWith("*") ? first : this.<String>compute(s -> s.actors().stream().map(x -> x.key)
 						.filter(x -> x.startsWith(first.substring(0, first.length() - 1))).findFirst().orElse(first));
+				boolean far = this.<Boolean>compute(s -> s.spot(spot) != null && !s.near(s.spot(spot).at, s.spot(spot).reach + s.spot(spot).radius + 1.5));
 				this.context.runOnClient(client -> VoyageClient.send("use", spot));
 				this.context.waitTicks(4);
+
+				if (far) {
+					throw new AssertionError("too far away");
+				}
 			}
 			case "answer" -> {
 				int answer = (int) number(words, 1, 1) - 1;
@@ -812,7 +817,7 @@ public final class VoyagePlay {
 		for (int i = 0; i < seconds * 20.0; i++) {
 			String state = this.compute(s -> !com.phiro.sabercraft.voyage.Vehicles.playing(s) ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
 
-			if (state.equals("over") && rode[0]) {
+			if (state.equals("over") && (rode[0] || i > 160)) {
 				break;
 			}
 

@@ -7,7 +7,7 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: at the board of the night course, early in the morning. */
 public final class Board {
 	static final Where JUNA = Where.map(424.1, 53.0, 456.72, 184.0F);
-	static final Where STAND = Where.map(425.6, 53.0, 460.0, 145.0F);
+	static final Where STAND = Where.map(426.2, 53.0, 457.9, 119.0F);
 	private static final Where KESH = Where.map(428.2, 53.0, 462.2, 130.0F);
 
 	private Board() {
