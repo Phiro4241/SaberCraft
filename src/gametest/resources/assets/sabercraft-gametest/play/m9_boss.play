@@ -5,12 +5,12 @@ shots m9_keeper 2
 until at:m9.warden 10
 wait 60; shot m9b_1
 snap windup.low strike.low windup.pull windup.throw strike.slam
-bot 240 at:m9.cage
+win 240 at:m9.cage
 shot m9b_2
 tally
 until at:m9.cage 10
 wait 60; shot m9b_3
-bot 200 at:m9.rise
+win 200 at:m9.rise
 shot m9b_4
 tally
 until at:m9.rise 10

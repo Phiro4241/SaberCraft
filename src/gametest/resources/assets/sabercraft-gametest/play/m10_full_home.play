@@ -25,8 +25,8 @@ wait 20; through 1 1 1 1 1 1
 until at:m10.hunter 20
 wait 60; die; wait 60
 expect at:m10.hunter
-bot 300 at:m10.hush; tally
-bot 300 at:m10.tide; tally
+win 300 at:m10.hush; tally
+win 300 at:m10.tide; tally
 at 680.31 18.05 367.91; look 676.67 19.3 370.55; wait 8; key b 3; wait 110
 at 694.39 18.05 348.52; look 695.78 19.3 344.24; wait 8; key b 3; wait 110
 at 680.31 18.05 353.09; look 676.67 19.3 350.45; wait 8; key b 3; wait 110
@@ -37,7 +37,7 @@ at 703.1 18.05 360.5; look 707.6 19.3 360.5; wait 8; key b 3; wait 110
 at 694.39 18.05 372.48; look 695.78 19.3 376.76; wait 8; key b 3; wait 110
 at 680.31 18.05 367.91; look 676.67 19.3 370.55; wait 8; key b 3; wait 110
 until at:m10.last 90
-bot 300 at:m10.edge; tally
+win 300 at:m10.edge; tally
 until at:m10.edge 90
 wait 60; quit; wait 40; again; wait 40
 expect at:m10.edge

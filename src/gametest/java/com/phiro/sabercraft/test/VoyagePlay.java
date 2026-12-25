@@ -496,6 +496,7 @@ public final class VoyagePlay {
 				}
 			});
 			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "win" -> this.win((int) number(words, 1, 90.0), command.split("\\s+", 3)[2]);
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();
@@ -1241,6 +1242,27 @@ public final class VoyagePlay {
 					: new com.phiro.sabercraft.voyage.fight.HammerCaptain(s, actor).helpers("storm", 1, List.of(at.step(8.0, 0.0, -4.0)));
 			boss.arena(at.at(), 14.0).from(phase).beaten(x -> x.set("tmp.won")).begin(s, "who.kestrel");
 		});
+	}
+
+	/** Fights until it is won, as somebody would: whoever falls begins again, and after the third time on the easy way. */
+	private void win(int seconds, String until) {
+		for (int turn = 1; turn <= 6; turn++) {
+			if (turn == 4) {
+				this.command("easy");
+			}
+
+			new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
+
+			if (this.test(until)) {
+				SaberCraft.LOGGER.info("PLAY won at the {}. time", turn);
+				return;
+			}
+
+			this.context.waitTicks(60);
+		}
+
+		// (What the script asks next tells whether that was wrong.)
+		SaberCraft.LOGGER.warn("PLAY never won: {}", until);
 	}
 
 	/** What the bot may know besides what it sees: whether it goes on. */

@@ -71,20 +71,22 @@ public final class Below {
 
 		quest.stage("guard")
 				.at(s -> FOOT)
-				.goal(s -> Fights.cleared(s, "m10.guard") ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : null)
+				.goal(s -> s.has("tmp.m10.cleared") ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : null)
 				.held()
 				.armed()
 				.hour(5.95, true)
 				.tide(Quay.TIDE)
 				.enter(Below::guard)
 				.tick(s -> {
-					if (Fights.cleared(s, "m10.guard") && !s.has("tmp.m10.cleared")) {
+					if (!s.has("tmp.m10.second")) {
+						second(s);
+					} else if (Fights.cleared(s, "m10.guard") && !s.has("tmp.m10.cleared")) {
 						s.set("tmp.m10.cleared");
 						s.music("music.voyage_trench");
 						s.after(30, () -> cleared(s));
 					}
 				})
-				.until(s -> Fights.cleared(s, "m10.guard") && within(s));
+				.until(s -> s.has("tmp.m10.cleared") && within(s));
 	}
 
 	/** Inside the cave, wherever one came in. */
@@ -125,8 +127,7 @@ public final class Below {
 		Healing.place(s, "m10.gate", Where.map(690.5, 21.0, 319.0, 0.0F));
 		s.music("music.voyage_fight_2");
 		s.after(16, () -> s.bark("m10.g1", "m10.gate.order"));
-		Fights.wave(s, "m10.guard", "elite", 3, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
-
+		s.after(45 * 20, () -> s.set("tmp.m10.long"));
 		if (s.has("c2.fleet.wait")) {
 			// Somebody kept their word up there.
 			s.after(170, () -> {
@@ -139,6 +140,15 @@ public final class Below {
 		}
 
 		s.after(60, () -> s.radio("kestrel", "m10.gate.open"));
+	}
+
+	/** The rest of the guard comes out of the gate when only one of the first is left, or when it drags on. */
+	private static void second(VoyageSession s) {
+		if (s.has("tmp.m10.long") || Fights.alive(s, "m10.guard") <= 1) {
+			s.set("tmp.m10.second");
+			Fights.wave(s, "m10.guard", "elite", 3, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
+			s.after(20, () -> s.bark("m10.guard.w1", "m10.gate.order2"));
+		}
 	}
 
 	/** What the last of those who came along say when it is over there. */

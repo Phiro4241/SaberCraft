@@ -305,6 +305,7 @@ $m10.mother.3 = Sie weiß noch, wer den Schritt zurück gemacht hat. | She remem
 $m10.mother.4 = ... Das ist jetzt auch ein Tor. | ... Well, that's a gate too, now.
 $m10.gate.open = Das Tor steht offen. Das gefällt mir nicht. | The gate's open. I don't like that.
 $m10.gate.order = Hier ist Schluss. Anweisung der Direktorin. | This is as far as you go. Director's orders.
+$m10.gate.order2 = Die Direktorin hat uns hier hingestellt. Sie hat nicht gesagt, wogegen. | The director put us here. She never said against what.
 $m10.gate.rebels = Hier Flotte, Landetrupp. Man sagte uns, es gäbe hier einen Lift. | Fleet here, landing party. We were told there was a lift.
 $m10.gate.done = Geh. Wir räumen hier auf. | Go. We'll tidy up here.
 $m10.gate.alone = Rusk. Ich bin Rusk. Gut. Geh, solange ich das noch weiß. | Rusk. I'm Rusk. Good. Go, while I still know that.

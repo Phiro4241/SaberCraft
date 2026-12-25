@@ -2,10 +2,10 @@
 enter m9.gate c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
 lang de
 wait 50; shot m9g_1
-draw; bot 60 tmp.m9.quiet
+draw; win 60 tmp.m9.quiet
 expect tmp.m9.quiet
 at 680 140 108.5 90 0; wait 100; look @kestrel; shot m9g_2
-bot 60 tmp.m9.gate
+win 60 tmp.m9.gate
 until tmp.m9.gate 30
 wait 10; look dusk.gate; shot m9g_3
 until at:m9.ward 20
@@ -15,5 +15,5 @@ until tmp.m9.roar 12; key b 3; wait 20; shot m9w_2; wait 20
 until tmp.m9.roar 12; key b 3; wait 10; shot m9w_3; wait 20
 until tmp.m9.roar 12; key b 3; wait 14; shot m9w_4
 until tmp.m9.wall 5
-draw; at 613 130 49 -90 0; bot 60 at:m9.ward; tally
+draw; at 613 130 49 -90 0; win 60 at:m9.ward; tally
 until at:m9.ward 30

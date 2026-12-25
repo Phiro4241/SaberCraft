@@ -7,7 +7,7 @@ wait 40; look 653 143; look dusk.way.tamsin; shot m9r_2
 at 655 148 97.6 -90 0; wait 30; look @rope.2; shot m9r_3
 wait 60; shot m9r_4
 at 664.8 148 97.6 -20 0; wait 4; attack; wait 6; attack; wait 10; shot m9r_5
-bot 40 at:m9.ward
+win 40 at:m9.ward
 until at:m9.ward 20
 enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills
 wait 60; look @hale; shot m9c_1
@@ -27,5 +27,5 @@ until tmp.m9.asked 10
 through 3 2 1
 expect m9.coat.fight
 wait 20; shot m9c_5
-bot 60 at:m9.ward
+win 60 at:m9.ward
 until at:m9.ward 20

@@ -12,8 +12,8 @@ expect at:m9.go
 tp falcon.outside; wait 40; look @dax; talk dax; through 1
 shots mFa_flight 1
 until at:m9.gate 20
-wait 50; draw; bot 60 tmp.m9.quiet
-at 680 140 108.5 90 0; wait 40; bot 60 tmp.m9.gate
+wait 50; draw; win 60 tmp.m9.quiet
+at 680 140 108.5 90 0; wait 40; win 60 tmp.m9.gate
 until at:m9.ward 60
 wait 40; tp dusk.ward 1 0 6; look 0 5; wait 40; shot mFa_3
 tp dusk.ward.nurse 1.4 0 1; look @nurse; talk nurse; wait 40; shot mFa_4; through 1 1 1 1 1
@@ -27,17 +27,17 @@ tp dusk.archive 1 0 -1; wait 30; use m9.file; through; use m9.table; through
 at 647 140 27.6 140 5; wait 5; use echo.m9.isa
 until m9.isa 40
 until at:m9.down 30
-wait 20; tp dusk.low.3 0 0 -12; wait 10; draw; bot 120 tmp.cleared.low; tally
+wait 20; tp dusk.low.3 0 0 -12; wait 10; draw; win 120 tmp.cleared.low; tally
 expect tmp.cleared.low
 tp dusk.reactor.door; until at:m9.reactor 20
 quit; wait 40; again; wait 60; shot mFa_6
 expect at:m9.reactor
 tp dusk.reactor.node3; use m9.node; wait 20
 tp dusk.reactor.node1; use m9.node; wait 20
-draw; bot 30 tmp.cleared.stairs
+draw; win 30 tmp.cleared.stairs
 tp dusk.reactor.node4; use m9.node; wait 10
 tp dusk.reactor.node2; use m9.node; wait 10
-bot 30 tmp.cleared.stairs2
+win 30 tmp.cleared.stairs2
 tp dusk.reactor.node5; use m9.node; wait 20
 until at:m9.cell 20
 wait 20; tp dusk.cells.desk 1.2 0 0; use m9.notes; wait 20; through
@@ -50,7 +50,7 @@ shots mFa_keeper 1
 until at:m9.warden 20
 die; wait 60
 expect at:m9.warden
-bot 300 at:m9.cage; tally; bot 240 at:m9.rise; tally
+win 300 at:m9.cage; tally; win 240 at:m9.rise; tally
 until at:m9.rise 20
 wait 60; tp dusk.deck.door 2 0 1; wait 20; tp dusk.observation; until at:m9.chairs 10
 at 664.4 158 75.2 20 10; wait 10; use m9.photo; wait 10; through

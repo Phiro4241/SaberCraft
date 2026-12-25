@@ -68,7 +68,7 @@ expect at:m5.mother
 at 752.5 20 365.4 0 0; wait 20
 watch 40; wait 20
 quick on; easy; skill 5 0.05; bacta 6
-bot 240 at:m5.mercy
+win 240 at:m5.mercy
 quick off; wait 60
 at 755.6 20 374.4 -135 0; wait 6; look @mother; wait 40; shot m5_mercy
 use m5.lower
