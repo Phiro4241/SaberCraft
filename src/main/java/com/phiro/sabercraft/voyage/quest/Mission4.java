@@ -351,6 +351,8 @@ public final class Mission4 {
 
 					if (s.pos().y > 102.5 && s.every("m4.steps", 100000)) {
 						s.bark("elin", "m4.up.1");
+					} else if (s.pos().y < 100.0 && s.age() > 110 && Garrison.heard(s, 12.0) == null && s.every("m4.still", 100000)) {
+						s.bark("elin", "m4.up.2");
 					}
 				})
 				.until(s -> s.pos().y > 105.6 && s.near("fort.cells.stair", 9.0) && s.pos().x < 421.6 || s.pos().y > 105.6 && !s.near("fort.cells.stair", 9.0));
@@ -511,6 +513,8 @@ public final class Mission4 {
 	private static void chatter(VoyageSession s) {
 		if (s.near("fort.mess", 7.0) && s.every("m4.mess", 100000)) {
 			Ways.chat(s, "m4.mess.", new int[] {1, 2, 1}, "f.mess.1", "f.mess.2");
+		} else if (s.pos().y > 105.0 && s.near("fort.post.15", 21.0) && !Fights.alarm(s, "yard") && s.every("m4.court", 100000)) {
+			Ways.chat(s, "m4.guard.", new int[] {1, 2, 1, 2, 1}, "g.yard.1", "g.yard.2");
 		}
 	}
 

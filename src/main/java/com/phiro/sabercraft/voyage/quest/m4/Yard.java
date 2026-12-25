@@ -139,7 +139,7 @@ public final class Yard {
 
 	private static final List<Word> WORDS = List.of(new Word(10, "elin", "m4.gate.1", false), new Word(70, "hale", "m4.gate.2", true), new Word(190, "hale", "m4.gate.3", true),
 			new Word(260, "elin", "m4.gate.4", false), new Word(330, "men", "m4.gate.men", true), new Word(390, "hale", "m4.gate.5", true), new Word(500, "hale", "m4.gate.6", true),
-			new Word(560, "elin", "m4.gate.7", false));
+			new Word(560, "elin", "m4.gate.7", false), new Word(860, "hale", "m4.gate.hale.1", true));
 
 	public static void gate(VoyageSession s) {
 		alarm(s);
