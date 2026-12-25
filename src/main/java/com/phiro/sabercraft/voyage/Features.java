@@ -23,7 +23,8 @@ public final class Features {
 			new Call(),
 			new Wardrobe(),
 			new com.phiro.sabercraft.voyage.quest.s4.Rerun(),
-			new com.phiro.sabercraft.voyage.quest.s5.Signal());
+			new com.phiro.sabercraft.voyage.quest.s5.Signal(),
+			new com.phiro.sabercraft.voyage.quest.s6.After());
 
 	private Features() {
 	}

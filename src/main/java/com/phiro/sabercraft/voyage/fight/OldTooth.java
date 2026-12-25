@@ -52,6 +52,18 @@ public class OldTooth extends Boss {
 		this.piece = "music.voyage_creatures";
 	}
 
+	/** It has had enough of it and is left in peace: nobody's foe any more, and no thought left of its own ({@code VoyageSession.walk} leads it). */
+	public void leaves(VoyageSession s) {
+		Actor a = this.actor;
+		this.halt();
+		this.body.held = false;
+		this.squad.clear(s);
+		a.side = Actor.Side.NEUTRAL;
+		a.safe = true;
+		a.act("");
+		a.brain = null;
+	}
+
 	@Override
 	protected List<Move> moves(int phase) {
 		return FIRST;
