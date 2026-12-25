@@ -64,7 +64,7 @@ stroud: Die Kleine zählt nicht, weil sie Angst hat. Ich dachte das zuerst auch.
 ~: Er salutiert. Im Knien. Es sieht trotzdem richtig aus. <<set m4.after>> | He salutes. On his knees. It looks right all the same.
 
 # --- The gate ---
-$m4.gate.1 = Vierhundertzwölf. Du hast gesagt, fünfhundert. | Four hundred and twelve. You said five hundred.
+$m4.gate.1 = Vierhundertzwölf. Ich war noch nicht fertig. | Four hundred and twelve. I wasn't finished yet.
 $m4.gate.2 = {player}. Das Tor steht auf halb. Der Motor hält es nicht, ich muss den Hebel drücken. | {player}. The gate's at half. The motor won't hold it. I have to keep the lever down.
 $m4.gate.3 = Solange ich drücke, ist es offen. | As long as I hold it, it's open.
 $m4.gate.4 = Zweiundzwanzig Schritte bis draußen. | Twenty-two steps to the outside.
