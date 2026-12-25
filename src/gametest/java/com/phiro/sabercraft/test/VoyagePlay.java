@@ -293,6 +293,12 @@ public final class VoyagePlay {
 				for (String word : words.length > 1 ? List.of(words).subList(1, words.length) : List.copyOf(this.held)) {
 					this.hold(word, false);
 				}
+
+				if (this.held.isEmpty()) {
+					// (A window that changes its size may lose a key's going up.)
+					this.context.waitTick();
+					this.context.runOnClient(client -> net.minecraft.client.KeyMapping.releaseAll());
+				}
 			}
 			case "mouse" -> {
 				int ticks = Math.max(1, (int) number(words, 3, 1));

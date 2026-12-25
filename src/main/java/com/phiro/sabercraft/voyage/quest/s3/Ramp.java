@@ -17,11 +17,14 @@ final class Ramp {
 	private static final Where AT = Where.map(341.4, Memory.F, 362.6, -90.0F);
 	private static final Vec3 DOOR = new Vec3(352.4, Memory.F, 362.4);
 	private static final Vec3 LEVER = new Vec3(350.9, Memory.F, 359.9);
-	private static final Vec3 WOMAN = new Vec3(343.6, Memory.F, 361.7);
+	/** To the right of the way, so that what she says does not lie over what he writes. */
+	private static final Vec3 WOMAN = new Vec3(344.4, Memory.F, 363.8);
+	private static final Vec3 SMALL = new Vec3(343.96, Memory.F, 363.62);
 	private static final Vec3 BOY = new Vec3(349.7, Memory.F, 359.3);
 	private static final double FOG = 84.7;
 	/** How often the lever goes down: at the second he stops. */
 	private static final int STROKES = 5;
+	private static final int WALLS = 8;
 
 	private static final class Night {
 		boolean carries;
@@ -49,12 +52,25 @@ final class Ramp {
 					Actor lever = s.cast("s3.lever", "prop:fort_lever", new Where(Where.PLANET, LEVER, 90.0F));
 					lever.attentive = false;
 					lever.name = "";
-					Actor woman = Memory.figure(s, "s3.woman", "ilyra", WOMAN.x, WOMAN.z, 70.0F, "woman", 0);
+					// (Its belly is only drawn; one does not walk through it, and out behind it over the edge.)
+					for (int i = 0; i < WALLS; i++) {
+						Actor wall = s.cast("s3.wall." + i, "thing:wall", new Where(Where.PLANET, new Vec3(DOOR.x + 1.15, Memory.F, DOOR.z + (i - (WALLS - 1) / 2.0) * 1.9), 0.0F));
+						wall.attentive = false;
+						wall.talks = false;
+						wall.name = "";
+						wall.solid = true;
+						wall.radius = 1.0F;
+						wall.height = 4.0F;
+					}
+
+					Actor woman = Memory.figure(s, "s3.woman", "ilyra", WOMAN.x, WOMAN.z, Where.look(WOMAN, SMALL), "woman", 0);
 					woman.act("hug");
-					Actor small = Memory.figure(s, "s3.small", "child:7", WOMAN.x - 0.42, WOMAN.z + 0.2, -110.0F, "", 19);
+					Actor small = Memory.figure(s, "s3.small", "child:7", SMALL.x, SMALL.z, Where.look(SMALL, WOMAN), "", 19);
+					small.name = "who.s3.small";
 					small.scale = 0.72F;
 					small.act("hug");
 					Actor boy = Memory.figure(s, "s3.boy", "child:2", BOY.x, BOY.z, 40.0F, "", 0);
+					boy.name = "who.s3.boy";
 					boy.hold("lantern");
 
 					// Those who are aboard already, on the two benches.
@@ -228,6 +244,11 @@ final class Ramp {
 		s.after(190, () -> s.sound("voyage.freighter_pass", new Vec3(372.0, 98.0, 362.0), 1.2F, 0.9F));
 		s.after(290, () -> {
 			night.gone = true;
+
+			for (int i = 0; i < WALLS; i++) {
+				s.dismiss("s3.wall." + i);
+			}
+
 			Actor boy = s.actor("s3.boy");
 
 			if (boy != null) {

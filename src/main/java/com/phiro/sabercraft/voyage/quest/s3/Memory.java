@@ -67,6 +67,8 @@ final class Memory {
 		actor.attentive = false;
 		actor.name = label.isEmpty() ? "" : "s3.tag." + label;
 		actor.state = number;
+		// (What is to be done with them says so itself; whoever is to be spoken to has a talk of the stage's.)
+		actor.talks = false;
 		return actor;
 	}
 
