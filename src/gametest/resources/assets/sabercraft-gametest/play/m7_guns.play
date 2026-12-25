@@ -1,0 +1,8 @@
+# The first mission's fight at the guns, whose machinery the seventh rebuilt: still to be won, and still a picture.
+quick window
+enter m1.turret ch1.opt.prisoner
+fly auto on
+wait 200; shot m7g_1; wait 300; shot m7g_2; fly where
+until at:m1.dive 240
+fly auto off
+quick off
