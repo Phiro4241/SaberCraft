@@ -152,6 +152,9 @@ public final class Mission4 {
 						s.go(ID, "walk");
 					} else if (s.near("fort.cliff", 6.0) || s.zone("in.fort.").startsWith("in.fort.drain")) {
 						s.go(ID, "cliff");
+					} else if (Ways.within(s)) {
+						s.set("m4.way.cliff");
+						s.go(ID, "inside");
 					}
 				})
 				.until(s -> false);

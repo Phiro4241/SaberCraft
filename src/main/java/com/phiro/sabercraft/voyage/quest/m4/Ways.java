@@ -126,6 +126,14 @@ public final class Ways {
 		s.go("m4", "inside");
 	}
 
+	/** Whether one has got in by a way of one's own (over the wall, through the yard): that counts as well. */
+	public static boolean within(VoyageSession s) {
+		String zone = s.zone("in.fort.");
+		Vec3 pos = s.pos();
+		boolean inside = !zone.isEmpty() && !zone.equals("in.fort.drain") && !zone.equals("in.fort.wreck") && !zone.equals("in.fort.gate");
+		return inside || pos.x > 394.5 && pos.x < 421.5 && pos.z > 98.0 && pos.z < 125.0 && pos.y > 105.0 && pos.y < 112.5 && s.player().onGround();
+	}
+
 	// --- The path ------------------------------------------------------------------------------------------------
 
 	/** The narrow place where the gulls sit. */
@@ -174,7 +182,7 @@ public final class Ways {
 
 		String zone = s.zone("in.fort.");
 
-		if (zone.startsWith("in.fort.drain") && pos.x < 409.5 || zone.startsWith("in.fort.vaults") || s.near("fort.roofs.1", 3.5) || pos.y > 109.0 && pos.x > 422.0) {
+		if (zone.startsWith("in.fort.drain") && pos.x < 409.5 || within(s) || s.near("fort.roofs.1", 3.5) || pos.y > 109.0 && pos.x > 422.0) {
 			s.set("m4.way.cliff");
 			s.set("m4.way.roof", pos.y > 105.0);
 			s.go("m4", "inside");

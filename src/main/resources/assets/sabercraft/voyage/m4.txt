@@ -34,7 +34,7 @@ $goal.m4.halt = Elin will kurz anhalten. | Elin wants to stop for a moment.
 $goal.m4.home = Elin ist an Bord. | Elin is aboard.
 $goal.m4.night = Kestrel ist noch wach. | Kestrel is still up.
 
-$hint.m4.glass = [Benutzen] nimmt das Fernglas wieder herunter. | [Use] puts the binoculars down again.
+$hint.m4.glass = {use}: das Fernglas herunternehmen | {use}: lower the binoculars
 $hint.m4.sneak = Geduckt sieht und hört dich kaum jemand. | Crouched, you're hard to see and hard to hear.
 $hint.m4.call = Such dir einen Weg. Hale geht in jedem Fall durch das Tor. | Pick your way. Hale goes through the gate either way.
 
