@@ -217,7 +217,7 @@ final class Kelp {
 					continue;
 				}
 
-				if (Math.hypot(px - 668.5, pz - 291.5) < 6.5 || Math.abs(px - 690.5) < 4 && pz > 296 || px < 667 && pz > 294 && pz < 320 && px > 646) {
+				if (Math.hypot(px - 668.5, pz - 291.5) < 6.5 || px > 664 && px < 684 && Math.abs(pz - 268.5) < 5 || Math.abs(px - 690.5) < 4 && pz > 296 || px < 667 && pz > 294 && pz < 320 && px > 646) {
 					continue;
 				}
 

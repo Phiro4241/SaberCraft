@@ -147,13 +147,14 @@ final class Arena {
 
 		for (int i = 0; i < 8; i++) {
 			double a = Math.toRadians(i * 45);
-			Rock.glow(c, X + Math.sin(a) * 11.5, Y + 4 + i % 2 * 3, Z + Math.cos(a) * 11.5, 12);
+			Rock.glow(c, X + Math.sin(a) * 11.5, Y + 3 + i % 2 * 3, Z + Math.cos(a) * 11.5, 13);
 		}
 
 		for (int i = 0; i < 4; i++) {
 			double a = Math.toRadians(i * 90 + 20);
 			Rock.glow(c, X + Math.sin(a) * 5, Y + 11, Z + Math.cos(a) * 5, 12);
-			Rock.glow(c, X + Math.sin(a) * 4, Y + 3, Z + Math.cos(a) * 4, 10);
+			Rock.glow(c, X + Math.sin(a) * 4, Y + 3, Z + Math.cos(a) * 4, 13);
+			Rock.glow(c, X + Math.sin(a) * 9.5, Y + 6, Z + Math.cos(a) * 9.5, 13);
 		}
 
 		for (int i = 0; i < 10; i++) {

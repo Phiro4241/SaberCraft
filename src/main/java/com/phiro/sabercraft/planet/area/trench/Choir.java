@@ -575,7 +575,7 @@ public final class Choir {
 			}
 		}
 
-		Rock.ledge(c, 1.6, 4, 9.0, (x, y, z) -> null, OsmaraBlocks.QUAY.slab(), 680, 6, 393, 672, 6.5, 396, 664, 9.5, 393, 660.5, 13, 386, 660, 17, 379.5);
+		Rock.ledge(c, 1.6, 4, 9.0, (x, y, z) -> null, OsmaraBlocks.QUAY.slab(), 680, 6, 393, 672, 6.5, 396, 664, 9.5, 393, 660.5, 13, 386, 660, 17, 379.5, 665.5, 17, 377.0);
 		c.mark("choir.depth", 679.5, c.ground(679.5, 393.3, 10), 393.3, 180);
 	}
 
