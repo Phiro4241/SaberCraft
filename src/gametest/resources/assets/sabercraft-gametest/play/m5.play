@@ -14,7 +14,7 @@ expect at:m5.road
 tp town.harbour.desk 1.2 0 1.5; wait 30
 talk sefa; through 1 1 1 1
 expect c2.book.signed
-tp trench.rim; wait 40
+tp travel.trench; wait 40
 until at:m5.winch 20
 # back after a break, before the lift
 quit; wait 20; again; wait 40

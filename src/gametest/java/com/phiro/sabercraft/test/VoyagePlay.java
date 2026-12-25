@@ -87,7 +87,7 @@ import com.phiro.sabercraft.voyage.Where;
  * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
  * quick window                         only the tiny window: walks and waits go faster, pictures keep their size
- * easy / normal / hard                 the difficulty
+ * easy / normal / hard                 the difficulty; said before an enter it holds for that one and all that follow in this script
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
@@ -101,6 +101,8 @@ public final class VoyagePlay {
 	private final List<String> problems = new ArrayList<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
 	private boolean loose;
+	/** The difficulty this script asked for, for every beginning from there on. */
+	private String difficulty = "normal";
 	private static ArrivalFilm.@Nullable Shot camera;
 
 	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -111,6 +113,8 @@ public final class VoyagePlay {
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
 	public void play(String name, String script) {
 		int number = 0;
+		this.difficulty = "normal";
+		this.loose = false;
 		boolean soft = false;
 		boolean lost = false;
 
@@ -343,7 +347,16 @@ public final class VoyagePlay {
 				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
-			case "easy", "normal", "hard" -> this.server(s -> s.progress().difficulty = words[0]);
+			case "easy", "normal", "hard" -> {
+				this.difficulty = words[0];
+				this.world.getServer().runOnServer(server -> {
+					VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+					if (session != null) {
+						session.progress().difficulty = words[0];
+					}
+				});
+			}
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
 			case "clock" -> this.server(s -> s.hourTo(Double.parseDouble(first), (int) number(words, 2, 1200.0)));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
@@ -590,6 +603,7 @@ public final class VoyagePlay {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			VoyageProgress progress = new VoyageProgress();
 			progress.started = true;
+			progress.difficulty = this.difficulty;
 
 			for (String flag : extra.split(",")) {
 				int is = flag.indexOf('=');
