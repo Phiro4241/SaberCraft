@@ -63,6 +63,7 @@ import com.phiro.sabercraft.voyage.Where;
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along ...   see there
+ * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
@@ -83,6 +84,8 @@ public final class VoyagePlay {
 	private final ClientGameTestContext context;
 	private final TestSingleplayerContext world;
 	private final List<String> problems = new ArrayList<>();
+	/** Goes on after what fails (for a long look at many things in one run). */
+	private boolean loose;
 	private static ArrivalFilm.@Nullable Shot camera;
 
 	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -115,6 +118,12 @@ public final class VoyagePlay {
 					this.command(command);
 				} catch (RuntimeException | AssertionError error) {
 					this.context.takeScreenshot("failed_" + name + "_" + number);
+
+					if (this.loose) {
+						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
+						continue;
+					}
+
 					throw new AssertionError(name + ", line " + number + " (" + command + "): " + error.getMessage() + "\n" + this.describe(), error);
 				}
 			}
@@ -253,6 +262,7 @@ public final class VoyagePlay {
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? "de_de" : "en_us"));
+			case "loose" -> this.loose = first.equals("on");
 			case "again" -> {
 				this.world.getServer().runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
 				this.context.waitTicks(10);

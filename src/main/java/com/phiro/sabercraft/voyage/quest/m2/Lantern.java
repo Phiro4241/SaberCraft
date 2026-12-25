@@ -201,10 +201,11 @@ public final class Lantern {
 		s.film("m2.top", x -> x.talk("m2.wenna", () -> {
 			Actor wenna = x.actor("wenna");
 			wenna.act("").hold("broom");
-			x.walk(wenna, Where.of("light.room"), 1.5, () -> {
+			// (A door is a wall for whoever looks for a way: she knows hers.)
+			x.walk(wenna, Where.map(462.2, 112.0, 226.5, -90.0F), 1.5, () -> x.walk(wenna, Where.map(467.6, 113.0, 226.5, -90.0F), 1.5, () -> {
 				wenna.hold("");
 				x.walk(wenna, STOVE, 1.4, () -> wenna.act("cook"));
-			});
+			}));
 		}, "wenna"));
 	}
 
@@ -228,7 +229,7 @@ public final class Lantern {
 
 		s.fade(8, 6, 14, "");
 		s.after(9, () -> {
-			s.tp(Where.of("light.table.seat").facing(35.0F));
+			s.tp(Where.map(469.1, 113.0, 229.0, 33.0F));
 			s.cast("wenna", "light.table.seat2").pose(Actor.Pose.SIT).act("pour").hold("mug");
 			s.sound("voyage.cup_down", Where.of("light.table").at(), 0.9F, 1.0F);
 		});

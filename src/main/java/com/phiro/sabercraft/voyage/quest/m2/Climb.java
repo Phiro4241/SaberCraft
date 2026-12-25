@@ -305,8 +305,8 @@ public final class Climb {
 				.show(58, s -> s.sound("voyage.salt_crunch", SWEEPS.at(), 0.8F, 0.92F))
 				// The broom stops.
 				.at(84, s -> s.actor("wenna").act(""))
-				.shot(100, Point.at(460.5, 113.3, 232.3), Point.at(461.7, 113.05, 230.9), Point.at(460.7, 113.25, 232.2), Point.at(461.7, 113.05, 230.9))
-				.fov(0.75).without()
+				.shot(100, Point.at(463.2, 113.5, 231.9), Point.at(461.2, 113.35, 230.9), Point.at(463.0, 113.5, 231.8), Point.at(461.2, 113.35, 230.9))
+				.fov(0.75)
 				.say(22, "wenna", "m2.top.1");
 		return List.of(arrive, top);
 	}
