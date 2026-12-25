@@ -434,7 +434,7 @@ final class Darkness {
 		film.at(0, s -> {
 			s.tideHold(1.25F);
 			s.tideNow();
-			s.hour(18.2);
+			s.hour(18.0);
 			s.sound("voyage.fog_wind", null, 0.7F, 0.8F);
 
 			for (int i = 0; i < LAMPS.length; i++) {
@@ -445,11 +445,11 @@ final class Darkness {
 			boy.named("who.m6.boy");
 			boy.hold("lantern");
 			boy.act("handhold");
-			Actor small = Town.thing(s, "m8.then.small", "child:7", new Where(Where.PLANET, ROAD.add(-0.2, 0.0, 0.7), -75.0F));
+			Actor small = Town.thing(s, "m8.then.small", "child:7", new Where(Where.PLANET, ROAD.add(0.5, 0.0, 0.8), -75.0F));
 			small.scale = 0.72F;
 			small.act("handhold");
 			boy.ride(Town.line(ROAD.add(-3.4, 0.0, -0.7), ROAD.add(0.4, 0.0, 0.0), 96), null);
-			small.ride(Town.line(ROAD.add(-3.6, 0.0, 0.0), ROAD.add(0.2, 0.0, 0.7), 96), null);
+			small.ride(Town.line(ROAD.add(-3.5, 0.0, 0.05), ROAD.add(0.3, 0.0, 0.75), 96), null);
 		});
 		film.shot(96, Point.at(301.4, 84.8, 347.0), Point.at(310.0, 85.4, 346.2), Point.at(303.4, 84.8, 347.5), Point.at(311.0, 85.4, 346.6)).fov(0.8).grey(0.45).fadeIn(20).white().without()
 				.show(62, s -> {
@@ -461,30 +461,30 @@ final class Darkness {
 						s.sound("voyage.lamp_out", lamp.pos().add(0.0, 3.0, 0.0), 1.2F, 0.9F);
 					}
 				});
-		film.shot(66, Point.at(306.1, 84.75, 348.4), Point.at(306.55, 85.2, 346.2), Point.at(306.1, 84.75, 348.3), Point.at(306.55, 85.2, 346.2)).fov(0.66).grey(0.45).without()
+		film.shot(66, Point.at(306.3, 84.95, 348.5), Point.at(306.6, 85.1, 346.2), Point.at(306.3, 84.95, 348.4), Point.at(306.6, 85.1, 346.2)).fov(0.66).grey(0.45).without()
 				.at(0, s -> {
-					stop(s, "m8.then.boy", ROAD, 5.0F);
-					stop(s, "m8.then.small", ROAD.add(-0.3, 0.0, 0.8), -165.0F);
+					stop(s, "m8.then.boy", ROAD.add(-0.1, 0.0, 0.0), 0.0F);
+					stop(s, "m8.then.small", ROAD.add(0.5, 0.0, 0.8), 150.0F);
 				})
 				.say(4, "me", "m8.memory.1");
 		// He goes down on one knee, so that it is not so far.
-		film.shot(100, Point.at(305.75, 84.95, 347.75), Point.at(306.6, 84.95, 346.2), Point.at(305.8, 84.95, 347.65), Point.at(306.6, 84.95, 346.2)).fov(0.6).grey(0.4).without()
+		film.shot(100, Point.at(306.35, 84.85, 348.1), Point.at(306.65, 84.85, 346.2), Point.at(306.4, 84.85, 348.0), Point.at(306.65, 84.85, 346.2)).fov(0.62).grey(0.4).without()
 				.at(0, s -> {
 					Actor boy = s.actor("m8.then.boy");
 
 					if (boy != null) {
 						boy.pose(Actor.Pose.KNEEL).act("");
-						boy.yaw = 18.0F;
-						boy.headYaw = 18.0F;
+						boy.yaw = -14.0F;
+						boy.headYaw = -18.0F;
 					}
 				})
 				.say(8, "m8.then.boy", "m8.memory.2");
-		film.shot(120, Point.at(306.9, 84.7, 348.1), Point.at(306.5, 85.4, 346.2), Point.at(306.8, 84.7, 347.9), Point.at(306.3, 85.9, 346.2)).fov(0.7).grey(0.3).without()
+		film.shot(120, Point.at(306.2, 84.7, 348.3), Point.at(306.6, 85.3, 346.2), Point.at(306.2, 84.7, 348.2), Point.at(306.6, 85.55, 346.2)).fov(0.7).grey(0.3).without()
 				.at(6, s -> {
 					Actor boy = s.actor("m8.then.boy");
 
 					if (boy != null) {
-						boy.pose(Actor.Pose.STAND).act("light");
+						boy.pose(Actor.Pose.STAND).act("handsup");
 					}
 				})
 				.show(26, s -> s.sound("voyage.lamp_on", ROAD.add(0.0, 1.4, 0.0), 0.8F, 1.2F))

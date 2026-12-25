@@ -49,7 +49,7 @@ final class GateFront {
 				.until(s -> (s.has("m8.gate.turned") || s.has("m8.gate.forced")) && !s.talking());
 
 		Night.at(quest, "landing", 21.4, Night.EDGE + 0.03F)
-				.at(s -> Where.map(287.0, 87.0, 239.0, -90.0F))
+				.at(s -> Where.map(283.0, 87.0, 239.8, -90.0F))
 				.armed()
 				.music("music.voyage_fight_1")
 				.goal(s -> s.has("m8.gate.open") ? null : GATE.add(0.0, 2.2, 0.0))
@@ -147,7 +147,7 @@ final class GateFront {
 			denn.look = "denn:bare";
 			s.set("c2.denn.free");
 			s.show("town.checkpoint.gone", true);
-			Night.defender(s, "denn", "", "gunman", "rifle", Where.map(288.6, 87.0, 240.6, -90.0F));
+			Night.defender(s, "denn", "", "gunman", "rifle", Where.map(284.0, 87.0, 238.6, -90.0F));
 
 			if (!s.has("m8.gate.open")) {
 				open(s);
