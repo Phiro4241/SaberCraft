@@ -67,6 +67,7 @@ public final class HomeProps {
 		PropType.declare("kettle");
 		PropType.declare("pots_hung");
 		PropType.declare("cups");
+		PropType.declare("cup_row");
 		PropType.declare("plates");
 		PropType.declare("meal");
 		PropType.declare("bread");

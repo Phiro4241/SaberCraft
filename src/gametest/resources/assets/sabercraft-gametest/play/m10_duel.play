@@ -1,0 +1,20 @@
+# The duel, part by part, fought by the bot.
+enter m10.hunter c2.taken.elin,m10.awake,skills
+lang de
+wait 60; shot mAg_1
+wait 60; shot mAg_2
+snap windup.throw strike.sweep cast
+bot 240 at:m10.hush
+tally
+shot mAg_3
+enter m10.hush c2.taken.elin,m10.awake,skills
+wait 50; shot mAh_1; wait 80; shot mAh_2
+bot 240 at:m10.tide
+tally
+shot mAh_3
+enter m10.last c2.taken.elin,m10.awake,skills
+wait 50; shot mAh_4; wait 80; shot mAh_5
+bot 240 at:m10.edge
+tally
+until at:m10.edge 60
+wait 30; shot mAh_6

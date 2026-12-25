@@ -49,6 +49,7 @@ import com.phiro.sabercraft.voyage.Where;
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
  * expect cond                          fails if it does not hold
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
+ * speaks [seconds]                     waits until somebody begins to speak by themselves
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [2]                        watches the film that runs (or begins) and takes so many pictures of every shot;  lang de|en
  * run set x; give 20                   commands of the script
@@ -159,6 +160,17 @@ public final class VoyagePlay {
 				int most = (int) (number(words, words.length - 1, Double.NaN) * 20.0);
 				String cond = command.substring(6, command.length() - words[words.length - 1].length()).strip();
 				this.until(cond, most);
+			}
+			case "speaks" -> {
+				int most = (int) (number(words, 1, 10.0) * 20.0);
+
+				for (int i = 0; !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen); i++) {
+					if (i > most) {
+						throw new AssertionError("nobody speaks");
+					}
+
+					this.context.waitTick();
+				}
 			}
 			case "expect" -> {
 				String cond = command.substring(7);

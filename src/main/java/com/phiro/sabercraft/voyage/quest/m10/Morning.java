@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.area.oldquay.HeightMarks;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Point;
@@ -111,7 +112,7 @@ public final class Morning {
 				.silent()
 				.held()
 				.empty()
-				.hour(5.2, true)
+				.hour(5.95, true)
 				.tide(0.5F)
 				.weather(0.0F)
 				.enter(s -> {
@@ -568,13 +569,18 @@ public final class Morning {
 		return rows;
 	}
 
+	/** A point before the door frame's boards. */
+	private static Point frame(double x, double y, double out) {
+		return Point.at(HeightMarks.at(x, y, out));
+	}
+
 	private static Film pages() {
 		return Film.of("m10.pages")
 				.stand("town.quay")
 				.end("falcon.outside")
 				.music("music.voyage_credits")
 				// Out on the water that is hardly there yet; the great lamp.
-				.shot(210, Point.at(420.0, 70.0, 322.0), Point.at(345.0, 88.0, 264.0), Point.at(404.0, 71.0, 312.0), Point.at(345.0, 88.0, 264.0))
+				.shot(210, Point.at(404.0, 74.0, 312.0), Point.at(345.0, 88.0, 264.0), Point.at(384.0, 77.0, 302.0), Point.at(345.0, 89.0, 264.0))
 				.free().without().fadeIn(50)
 				.show(40, s -> page(s, "title", "credits.chapter", 160, List.of("credits.title|")))
 				.fadeOut(12)
@@ -584,17 +590,17 @@ public final class Morning {
 				.show(12, s -> page(s, "book", "credits.book", 226, crew(s)))
 				.fadeOut(12)
 				// The Old Quay.
-				.shot(250, Point.at(322.0, 96.0, 368.0), Point.at(298.0, 88.0, 344.0), Point.at(318.0, 92.0, 360.0), Point.at(296.0, 88.0, 346.0))
+				.shot(250, Point.at(302.4, 88.0, 340.0), Point.at(293.0, 89.0, 352.0), Point.at(306.4, 89.6, 338.0), Point.at(294.0, 90.0, 352.0))
 				.free().without().fadeIn(12)
 				.show(12, s -> page(s, "book", "credits.book", 226, ashore(s)))
 				.fadeOut(12)
 				// The frame.
-				.shot(230, Point.from("house.frame", 0.5, 1.7, 2.6), Point.from("house.frame", 0.0, 1.35, -0.4), Point.from("house.frame", 0.2, 1.25, 1.7), Point.from("house.frame", 0.0, 1.1, -0.4))
-				.without().fadeIn(12)
+				.shot(230, frame(-0.5, 1.0, 0.95), frame(-0.86, 0.93, 0.0), frame(0.55, 1.72, 0.9), frame(0.86, 1.82, 0.0))
+				.fov(0.86).without().fadeIn(12)
 				.show(12, s -> page(s, "book", "credits.book", 206, List.of("credits.others|credits.others.to", row("credits.jorin", "jorin." + Endings.ended(s)), "me|credits.back")))
 				.fadeOut(12)
 				// Up, past the lamp, to where somebody answered.
-				.shot(360, Point.at(360.0, 90.0, 282.0), Point.at(344.5, 95.0, 264.0), Point.at(366.0, 104.0, 290.0), Point.at(344.0, 132.0, 262.0))
+				.shot(360, Point.at(360.0, 90.0, 282.0), Point.at(344.5, 95.0, 264.0), Point.at(366.0, 104.0, 290.0), Point.at(344.0, 126.0, 262.0))
 				.free().without().fadeIn(16)
 				.show(20, s -> page(s, "line", "credits.for", 130, List.of()))
 				.show(176, s -> page(s, "credit", "", 160, List.of()))

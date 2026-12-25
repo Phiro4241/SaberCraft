@@ -57,6 +57,7 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.flight.FlightClient.init();
 		com.phiro.sabercraft.client.voyage.fight.FightClient.init();
 		com.phiro.sabercraft.client.voyage.ui.Sheets.init();
+		com.phiro.sabercraft.client.voyage.quest.NewNotch.init();
 	}
 
 	/** Takes everything the server says of that kind. */

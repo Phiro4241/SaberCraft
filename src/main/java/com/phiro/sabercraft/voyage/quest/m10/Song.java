@@ -169,6 +169,16 @@ final class Song extends RingDuelist {
 			s.after(14, () -> s.bark("jorin", "m10.t.5"));
 		}
 
+		if (number >= KNOWN) {
+			// Something far below has heard it, and is nearer each time.
+			int near = number - KNOWN;
+			s.after(30, () -> {
+				s.sound("voyage.singer_deep", new Vec3(690.0, -30.0 + near * 14.0, 402.0), 2.2F, 0.7F + near * 0.08F);
+				s.shake(0.5 + near * 0.3, 40);
+				s.effect("dust", new Vec3(684.0 + near * 6.0, Ring.Y + 1.0, 386.0), 3.0);
+			});
+		}
+
 		if (tune.at >= NOTES.length) {
 			tune.over = true;
 			him.halt();

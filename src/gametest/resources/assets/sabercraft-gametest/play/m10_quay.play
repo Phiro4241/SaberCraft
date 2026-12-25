@@ -1,0 +1,18 @@
+# The quay before it, down to the boat, over the fog.
+enter m10.farewell c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.taken.elin,c2.corin,c2.stroud.free,skills,c2.town=6
+lang de
+wait 60; shot mAa_1
+look @wenna; wait 10; shot mAa_2
+look @sefa; tp town.quay.lamp -5 0 -1; look @sefa; talk sefa; wait 50; shot mAa_3
+through 1 1 1 1
+expect m10.out
+look @dax; talk dax; wait 40; shot mAa_4; through 1 1 1
+tp town.slip.top; look 60 20; wait 20; shot mAa_5
+at 340 66 289 -100 5; wait 20; shot mAa_6
+look town.slip.middle; speaks 14
+wait 20; shot mAa_7; through 1 1 1
+expect m10.shell
+look @kestrel; talk kestrel; wait 40; shot mAa_8; through 1 1
+at 345.6 66 292 -90 10; wait 10; shot mAa_9
+use m10.boat; through 1 1 1
+until at:m10.over 10

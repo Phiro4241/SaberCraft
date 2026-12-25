@@ -1,0 +1,9 @@
+# Supper and the last pages.
+enter m10.night c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.hale.saved,c2.tamsin,c2.corin,m10.book,m10.frame,skills
+lang de
+wait 60; shot mAe_1
+tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 40; shot mAe_2; through 1
+wait 6; reel m10_hook 2
+wait 6; reel m10_pages 4
+wait 60; shot mAe_3
+expect chapter2.done
