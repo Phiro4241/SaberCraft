@@ -46,7 +46,7 @@ import com.phiro.sabercraft.voyage.Where;
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * heard [seconds]                      waits until somebody speaks to the player
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
- * step cageB 652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
+ * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
@@ -198,7 +198,7 @@ public final class VoyagePlay {
 			}
 			case "look" -> this.look(words);
 			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
-			case "step" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
+			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
 				this.context.waitTicks(1);

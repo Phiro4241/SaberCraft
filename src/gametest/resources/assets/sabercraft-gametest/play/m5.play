@@ -95,18 +95,18 @@ expect c2.jorin.spoke
 at 662 21 303 90 0; wait 20
 expect at:m5.cages
 at 652 21.3 302 0 0; wait 20
-step cageA 652 304.8 27.95 28.2
-step cageB 652 308 27.6 28.3
-step cageB 652 310.9 31.7 32.4
-step cageC 652 314 31.6 32.3
-step cageC 652 311 34.7 35.4
+hop cageA 652 304.8 27.95 28.2
+hop cageB 652 308 27.6 28.3
+hop cageB 652 310.9 31.7 32.4
+hop cageC 652 314 31.6 32.3
+hop cageC 652 311 34.7 35.4
 until at:m5.rise 10
 at 652 35 305 0 0
-step cageB 652 308 34.4 35.3
-step cageB 652 304.9 38.7 39.4
-step cageB 652 308 38.6 39.4
-step cageB 652 310.9 42.7 43.4
-step cageC 652 314 42.2 42.7
+hop cageB 652 308 34.4 35.3
+hop cageB 652 304.9 38.7 39.4
+hop cageB 652 308 38.6 39.4
+hop cageB 652 310.9 42.7 43.4
+hop cageC 652 314 42.2 42.7
 until at:m5.above 40
 heard; shot m5_above
 through 1 1 1

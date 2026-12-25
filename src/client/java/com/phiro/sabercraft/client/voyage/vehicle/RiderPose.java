@@ -22,7 +22,7 @@ public final class RiderPose {
 		state.bodyRot = p[2];
 		// The head turns with the view, as far as a neck does.
 		state.yRot = Mth.clamp(look, -70.0F, 70.0F);
-		state.isPassenger = p[3] > 0.5F && p[3] < 2.5F;
+		state.isPassenger = p[3] > 0.5F && p[3] < 2.5F || p[3] > 4.5F;
 		state.isCrouching = false;
 		state.walkAnimationSpeed = 0.0F;
 		state.walkAnimationPos = 0.0F;
