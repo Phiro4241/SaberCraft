@@ -518,6 +518,11 @@ public abstract class Foe implements Brain {
 		return false;
 	}
 
+	/** Whether it knows of no way to where it wants to go. */
+	protected final boolean noWay() {
+		return !this.direct && this.way == null;
+	}
+
 	/** A step straight to a point, keeping apart from the others and from the player. */
 	protected void step(VoyageSession s, Vec3 point, double speed) {
 		Actor a = this.actor;

@@ -303,6 +303,12 @@ public class Soldier extends Foe {
 
 		if (distance > reach - 0.35 || !level) {
 			this.go(s, at, this.kind.run() * (distance > 7.0 ? 1.0 : 0.85), 0.9);
+
+			// (No way there: whoever stands in water is not safe from those who can shoot.)
+			if (this.noWay() && this.kind.gun() != null && this.clear) {
+				this.gun(s, distance);
+			}
+
 			return;
 		}
 
