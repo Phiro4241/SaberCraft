@@ -405,6 +405,8 @@ final class SitesSouth {
 		Canvas c = g.c;
 		int y = 54;
 		Canvas.Paint boards = Make.patchy(1041, 4.0, 0.3, OsmaraBlocks.DRIFTWOOD.full(), OsmaraBlocks.BOATWOOD.full());
+		// (First the way beside it, so that it does not lie on the boards.)
+		Routes.piece(g, new double[] {561.6, 54.0, 741.6}, new double[] {563.5, 54.4, 741.5}, new double[] {573, 58.7, 741.0});
 		c.fill(558, y - 1, 741, 561, y - 1, 757, boards);
 		c.fill(555, y - 1, 756, 564, y - 1, 764, boards);
 		c.clear(558, y, 739, 561, y + 3, 757);
@@ -433,7 +435,6 @@ final class SitesSouth {
 		c.mark("find.w38", 563.0, y, 763.0, 300);
 		g.takeBox(553, 741, 567, 766, 2);
 
-		Routes.piece(g, new double[] {561.6, 54.0, 741.6}, new double[] {563.5, 54.4, 741.5}, new double[] {573, 58.7, 741.0});
 		// A lamp for whoever comes back out of the fog.
 		Routes.lampPole(g, 557.0, 744.8, 200, 3);
 		Routes.lampPole(g, 562.4, 744.8, 150, 7);
