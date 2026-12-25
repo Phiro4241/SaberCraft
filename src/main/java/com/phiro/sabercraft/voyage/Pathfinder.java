@@ -76,10 +76,6 @@ public final class Pathfinder implements Feature {
 		session.title("place." + name, "place." + name + ".about");
 		session.sound("voyage.ui_note", null, 0.8F, 0.75F);
 		session.dirty = true;
-
-		if (Places.of(name) instanceof Places.Place place && place.way()) {
-			session.toast("place", "place." + name);
-		}
 	}
 
 	/** The chart is clear round a point from now on. */

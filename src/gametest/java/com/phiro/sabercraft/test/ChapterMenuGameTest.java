@@ -17,6 +17,8 @@ import net.minecraft.world.level.storage.LevelResource;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
+import com.phiro.sabercraft.client.menu.SaberMenuScreen;
+import com.phiro.sabercraft.client.menu.StoryMenuScreen;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
@@ -69,6 +71,12 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 		context.getInput().pressKey(org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE);
 		context.waitTicks(5);
 		context.waitForScreen(TitleScreen.class);
+		// The buttons that were there before still lead where they did.
+		context.clickScreenButton("menu.singleplayer");
+		context.waitTicks(10);
+		this.check(!context.<Boolean, RuntimeException>computeOnClient(client -> client.gui.screen() == null || client.gui.screen() instanceof TitleScreen), "the title screen's first button leads nowhere");
+		context.setScreen(TitleScreen::new);
+		context.waitTicks(5);
 		OsmaraMap.get().buildAll();
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
@@ -114,6 +122,10 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 			Files.writeString(file, OLD, StandardCharsets.UTF_8);
 		} catch (IOException error) {
 			throw new AssertionError(error);
+		}
+
+		for (SaberMenuScreen.Tab tab : SaberMenuScreen.Tab.values()) {
+			this.check(this.context.computeOnClient(client -> tab == SaberMenuScreen.Tab.STORY || SaberMenuScreen.create(client, tab) instanceof SaberMenuScreen), "the menu's page " + tab + " is gone");
 		}
 
 		this.ui("chapters");
@@ -166,6 +178,12 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 		this.ui("press", "play");
 		this.until("the first chapter does not begin from the choice of the chapter", client -> StoryClient.active(), 400);
 		this.context.waitTicks(40);
+		this.check(this.context.computeOnClient(client -> SaberMenuScreen.create(client, SaberMenuScreen.Tab.SABER) instanceof StoryMenuScreen), "the menu in the first chapter is not its own any more");
+		this.context.setScreen(StoryMenuScreen::new);
+		this.context.waitTicks(5);
+		this.context.takeScreenshot("chapters_first_menu");
+		this.context.setScreen(() -> null);
+		this.context.waitTicks(5);
 		int mission = server.computeOnServer(s -> Story.session(me).progress.mission);
 
 		if (mission != 1) {
@@ -192,6 +210,12 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 			}
 
 			this.context.waitTick();
+		}
+	}
+
+	private void check(boolean is, String problem) {
+		if (!is) {
+			throw new AssertionError(problem);
 		}
 	}
 

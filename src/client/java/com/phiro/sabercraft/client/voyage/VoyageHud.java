@@ -166,7 +166,8 @@ public final class VoyageHud implements HudElement {
 				title = null;
 			}
 
-			if (!toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
+			// (One thing after the other: large words first.)
+			if (title == null && !toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
 				toasts.removeFirst();
 			}
 
@@ -374,7 +375,7 @@ public final class VoyageHud implements HudElement {
 			}
 		}
 
-		if (!toasts.isEmpty()) {
+		if (title == null && !toasts.isEmpty()) {
 			Passing toast = toasts.getFirst();
 			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
 		}

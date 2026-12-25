@@ -223,7 +223,7 @@ final class LooksSheet extends Book {
 		int glow = BLADES[Math.max(0, Wardrobe.BLADES.indexOf(this.shownBlade))];
 		ink.glow((x0 + x1) / 2.0F, (this.by0 + split) / 2.0F, (split - this.by0) * 0.8F, Ink.tone(glow, 0.20F));
 
-		if (!this.host.saber(ink, this.shownHilt, this.shownBlade, this.time * 40.0F, x0 + 3.0F, this.by0 + 2.0F, x1 - 3.0F, split - 4.0F - ink.row(SMALL))) {
+		if (!this.host.saber(ink, this.shownHilt, this.shownBlade, this.time * 40.0F, x0 + 3.0F, this.by0 + 2.0F, x1 - 3.0F, split - 11.0F - ink.row(SMALL))) {
 			Icons.draw(ink, "part", (x0 + x1) / 2.0F - 10.0F, (this.by0 + split) / 2.0F - 11.0F, 20.0F, Ink.tone(glow, 1.0F), this.time);
 		}
 
