@@ -75,7 +75,7 @@ final class CantinaHouse {
 	}
 
 	private static void hall(Canvas c, Style s) {
-		BlockState post = TownKit.TAR_BEAM;
+		BlockState post = TownKit.BEAM;
 		// The middle is open up to the beams; a gallery runs round three sides.
 		c.clear(290, GALLERY - 1, 275, 300, GALLERY - 1, 282);
 		int[][] posts = {{289, 279}, {289, 283}, {293, 283}, {297, 283}, {301, 283}, {301, 279}};
@@ -233,8 +233,7 @@ final class CantinaHouse {
 
 	/** Kitchen and back room. */
 	private static void behind(Canvas c, Style s) {
-		BlockState post = TownKit.TAR_BEAM;
-		c.fill(287, HALL, 286, 303, HALL + 4, 286, (x, y, z) -> x % 4 == 0 ? post : Noise.hash(x, y, z, 305) < 0.2F ? OsmaraBlocks.BOATWOOD.full() : OsmaraBlocks.DRIFTWOOD.full());
+		c.fill(287, HALL, 286, 303, HALL + 4, 286, (x, y, z) -> x % 4 == 0 ? TownKit.BEAM : y == HALL ? OsmaraBlocks.BOATWOOD.full() : Noise.hash(x, y, z, 305) < 0.08F ? OsmaraBlocks.MASONRY.full() : OsmaraBlocks.PLASTER_SAND.state());
 		c.fill(295, HALL, 287, 295, HALL + 4, 290, OsmaraBlocks.MASONRY);
 		c.clear(288, HALL, 286, 288, HALL + 1, 286);
 		c.clear(302, HALL, 286, 302, HALL + 1, 286);
@@ -273,14 +272,14 @@ final class CantinaHouse {
 		c.prop("crate_stack", 293.7, HALL, 290.2, 0, 2);
 		c.prop("barrel", 294.3, HALL, 287.6, 0, 0);
 		TownKit.wall(c, "poster", 293, HALL + 1.2, 287, S, 0);
-		c.prop("chest", 289.2, HALL, 290.4, 180, 0);
+		c.prop("chest", 290.6, HALL, 290.4, 170, 0);
 		Building.lamp(c, "lamp_oil_hung", 291.0, HALL + 4, 288.9, 0, 0);
 		TownKit.mark(c, "cantina.back", 289.3, HALL, 287.6, -60);
 	}
 
 	private static void upstairs(Canvas c, Style s) {
 		int y = GALLERY;
-		c.fill(287, y, 286, 303, y + 3, 286, (x, h, z) -> x % 4 == 0 ? TownKit.TAR_BEAM : OsmaraBlocks.PLASTER_ROSE.state());
+		c.fill(287, y, 286, 303, y + 3, 286, (x, h, z) -> x % 4 == 0 ? TownKit.BEAM : OsmaraBlocks.PLASTER_ROSE.state());
 		c.fill(292, y, 287, 292, y + 3, 290, OsmaraBlocks.PLASTER_ROSE);
 		c.fill(298, y, 287, 298, y + 3, 290, OsmaraBlocks.PLASTER_BLUE);
 		// The gallery: a sofa over the stage, a table for two at the round window.

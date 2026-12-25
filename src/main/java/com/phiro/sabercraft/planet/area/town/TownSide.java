@@ -19,6 +19,10 @@ public final class TownSide {
 		HousesMarket.build(c);
 		HousesWest.build(c);
 		CantinaHouse.build(c);
+		SouthQuarter.build(c);
+		TownRoofs.build(c);
+		TownTunnels.build(c);
+		TownLife.build(c);
 		Building.join(c, 236, 70, 196, 305, 135, 321);
 	}
 }

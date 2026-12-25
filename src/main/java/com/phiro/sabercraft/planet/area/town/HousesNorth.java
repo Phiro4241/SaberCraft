@@ -136,7 +136,7 @@ final class HousesNorth {
 		Building.brackets(c, 265, y + 4, 228, 272, 228, S, s.wood());
 		top = Building.storey(c, 264, top, 219, 272, 228, s.wall(Canvas.worn(212, 0.05F, OsmaraBlocks.PLASTER_SAND, OsmaraBlocks.MASONRY)), 3);
 		Building.brackets(c, 264, y + 8, 219, 264, 228, W, s.wood());
-		TownKit.steep(c, OsmaraBlocks.ROOF_SEA, 264, top, 218, 272, 229, Building.gable(c, 264, top, 219, 272, 228, Direction.Axis.Z, s.gable().over(1).pitch(2).holes(0.03)));
+		TownKit.gable(c, 264, top, 219, 272, 228, Direction.Axis.Z, s.gable().over(1).pitch(2).holes(0.03));
 		// (Up in the loft: a floor stays, the works of the great clock behind its face.)
 		int loft = top;
 

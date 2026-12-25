@@ -116,7 +116,7 @@ final class HousesWest {
 		// Half a second storey: a room under a pent roof, the other half a terrace with pots drying.
 		Building.terrace(c, 246, top, 262, 255, 271, Canvas.worn(283, 0.3F, OsmaraBlocks.TILES_FLOOR, OsmaraBlocks.QUAY_BLOCK), OsmaraBlocks.MASONRY, 1);
 		int upper = Building.storey(c, 246, top, 266, 252, 271, s.floor(Canvas.mix(284, OsmaraBlocks.DRIFTWOOD)), 3);
-		Building.pent(c, 246, upper, 266, 252, 271, W, s.gable().over(1).pitch(0.5));
+		TownKit.pent(c, 246, upper, 266, 252, 271, W, s.gable().over(1).pitch(0.5));
 		Building.door(c, Door.ARCH, 254, y, 262, N, s, 1);
 		Building.window(c, Window.BAY_SMALL, 250, y + 1, 262, N, s, 2);
 		Building.window(c, Window.SHUTTERED, 255, y + 1, 265, E, s, 3);

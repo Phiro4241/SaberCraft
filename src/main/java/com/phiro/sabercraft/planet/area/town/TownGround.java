@@ -54,9 +54,9 @@ final class TownGround {
 				// Where people walk most: the square, through the market, the lanes.
 				MarketWhale.Spot near = MarketWhale.at((x - 270) * 1.15);
 				double busy = Math.max(0.0, 1.0 - Math.hypot(x + 0.5 - near.x(), z + 0.5 - near.z()) / 5.5);
-				busy = Math.max(busy, z >= 235 && z <= 242 ? 0.7 : 0.0);
-				double n = NOISE.fbm(x * 1.1, z * 1.1, 10.0, 3) + (Noise.hash(x, 4, z, 42) - 0.5) * 0.12 + busy * 0.45;
-				c.set(x, y, z, n > 0.12 ? OsmaraBlocks.COBBLES_WET : n < -0.42 ? OsmaraBlocks.SHELFSTONE_DARK : OsmaraBlocks.COBBLES);
+				busy = Math.max(busy, z >= 235 && z <= 242 ? 0.8 : 0.0);
+				double n = NOISE.fbm(x * 1.1, z * 1.1, 13.0, 2) + (Noise.hash(x, 4, z, 42) - 0.5) * 0.3 + busy * 0.8;
+				c.set(x, y, z, n > 0.1 ? OsmaraBlocks.COBBLES_WET : n < -0.42 ? OsmaraBlocks.SHELFSTONE_DARK : OsmaraBlocks.COBBLES);
 			}
 		}
 	}
@@ -133,7 +133,14 @@ final class TownGround {
 
 	/** The height of a garden, or 0 where the hill stays as it is. */
 	private static int terrace(Canvas c, int x, int z) {
-		// (The hill's shape without its little steps.)
+		// (The hill's shape without its little steps, and in fields: walls run straight for a while.)
+		boolean west = z >= 252 && z <= 316 && x <= 262 + Math.max(0, (z - 300)) * 1.6;
+		boolean north = z >= 206 && z <= 219 && x >= 256 && x <= 290;
+		int across = west ? 3 : 7;
+		int down = west ? 7 : 3;
+		int shift = Math.floorMod(Math.floorDiv(west ? x : z, 3) * 3, 7);
+		x = Math.floorDiv(x + (west ? 0 : shift), across) * across + across / 2 - (west ? 0 : shift);
+		z = Math.floorDiv(z + (west ? shift : 0), down) * down + down / 2 - (west ? shift : 0);
 		double land = 0.0;
 
 		for (int i = -2; i <= 2; i++) {
@@ -141,9 +148,6 @@ final class TownGround {
 				land += (c.land(x + i * 2, z + j * 2) + 1) / 25.0;
 			}
 		}
-
-		boolean west = z >= 252 && z <= 316 && x <= 262 + Math.max(0, (z - 300)) * 1.6;
-		boolean north = z >= 206 && z <= 219 && x >= 256 && x <= 290;
 
 		if (!west && !north || land < G + 2 || land > G + 14) {
 			return 0;
@@ -419,6 +423,6 @@ final class TownGround {
 		Building.span(c, "span_flags", 277.4, G + 18.6, 200.6, 282.8, G + 18.4, 200.4, 3);
 		Building.lamp(c, "lamp_crook", 277.4, G + 15, 202.6, -60, 5);
 		c.prop("sign_post", 282.8, G + 15, 202.8, 200, 1);
-		TownKit.mark(c, "gate.north", 280, G + 15, 202, 180);
+		TownKit.mark(c, "gate.north", 280, G + 15, 202, 0);
 	}
 }

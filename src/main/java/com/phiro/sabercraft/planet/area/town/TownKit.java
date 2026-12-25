@@ -3,6 +3,7 @@ package com.phiro.sabercraft.planet.area.town;
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Canvas.Paint;
+import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraBlocks.Family;
 import java.util.Map;
@@ -178,13 +179,70 @@ final class TownKit {
 		}
 	}
 
-	/** Closes what a steep gable (pitch 2) leaves open between its courses: whole tiles under every stair. */
-	static void steep(Canvas c, Family tiles, int x0, int y, int z0, int x1, int z1, int top) {
-		for (int x = x0; x <= x1; x++) {
-			for (int z = z0; z <= z1; z++) {
-				for (int h = y + 1; h <= top; h++) {
-					if (c.get(x, h, z).is(tiles.stairs) && c.isAir(x, h - 1, z)) {
-						c.set(x, h - 1, z, tiles.full());
+	/**
+	 * A way of planks in the air from a to b (y: the feet), {@code half} cells to each side of the line, in half steps; it hangs through by {@code sag}
+	 * in the middle. Some planks are of another wood, few are gone where it is two wide or more.
+	 */
+	static void planks(Canvas c, double ax, double ay, double az, double bx, double by, double bz, double half, double sag) {
+		double dx = bx - ax;
+		double dz = bz - az;
+		double length = Math.hypot(dx, dz);
+
+		for (int x = (int) Math.floor(Math.min(ax, bx) - half - 1); x <= Math.max(ax, bx) + half + 1; x++) {
+			for (int z = (int) Math.floor(Math.min(az, bz) - half - 1); z <= Math.max(az, bz) + half + 1; z++) {
+				double t = ((x + 0.5 - ax) * dx + (z + 0.5 - az) * dz) / (length * length);
+				double off = Math.abs((x + 0.5 - ax) * dz - (z + 0.5 - az) * dx) / length;
+
+				if (t < -0.02 || t > 1.02 || off > half) {
+					continue;
+				}
+
+				int halves = (int) Math.round((ay + (by - ay) * t - 4.0 * sag * t * (1.0 - t)) * 2.0);
+				int y = Math.floorDiv(halves - 1, 2);
+
+				if (!c.open(x, y, z)) {
+					continue;
+				}
+
+				Family wood = Noise.hash(x, 8, z, 93) < 0.3F ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD;
+				c.set(x, y, z, Math.floorMod(halves, 2) == 1 ? wood.slab() : wood.topSlab());
+			}
+		}
+	}
+
+	/** {@link Building#gable} for steep (2) and flat (0.5) pitches: emptying its loft, that one takes a part of the tiles with it; here they are laid again. */
+	static int gable(Canvas c, int x0, int y, int z0, int x1, int z1, Direction.Axis ridge, Building.Roof roof) {
+		int top = Building.gable(c, x0, y, z0, x1, z1, ridge, roof);
+		boolean along = ridge == Direction.Axis.X;
+		int o = roof.over();
+		Building.roof(c, along ? x0 + 1 : x0, along ? z0 : z0 + 1, along ? x1 - 1 : x1, along ? z1 : z1 - 1, (x, z) -> along ? Math.min(z - z0, z1 - z) + o + 1 : Math.min(x - x0, x1 - x) + o + 1, y, roof);
+		return top;
+	}
+
+	/** The same for {@link Building#pent}. */
+	static int pent(Canvas c, int x0, int y, int z0, int x1, int z1, Direction high, Building.Roof roof) {
+		int top = Building.pent(c, x0, y, z0, x1, z1, high, roof);
+		int o = roof.over();
+		Building.roof(c, x0 + 1, z0 + 1, x1 - 1, z1 - 1, (x, z) -> o + 1 + switch (high) {
+			case EAST -> x - x0;
+			case WEST -> x1 - x;
+			case SOUTH -> z - z0;
+			default -> z1 - z;
+		}, y, roof);
+		return top;
+	}
+
+	/** A room under the ground: empties its inside (both corners included), lines walls, floor and ceiling where there is earth. */
+	static void vault(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, Paint wall, Paint floor, Paint ceiling) {
+		for (int x = x0 - 1; x <= x1 + 1; x++) {
+			for (int z = z0 - 1; z <= z1 + 1; z++) {
+				for (int y = y0 - 1; y <= y1 + 1; y++) {
+					boolean inside = x >= x0 && x <= x1 && z >= z0 && z <= z1 && y >= y0 && y <= y1;
+
+					if (inside) {
+						c.set(x, y, z, AIR);
+					} else if (!c.open(x, y, z)) {
+						c.set(x, y, z, (y < y0 ? floor : y > y1 ? ceiling : wall).at(x, y, z));
 					}
 				}
 			}
