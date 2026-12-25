@@ -47,7 +47,7 @@ public final class Mission5Crew {
 			s.cast("tamsin", Where.map(644.2, 47.0, 304.6, 90.0F)).act("repair");
 		} else {
 			s.cast("dax", Where.map(644.6, 47.0, 304.4, -80.0F)).act("think");
-			s.cast("rorrak", Where.map(642.9, 47.0, 302.0, 180.0F)).act("haul");
+			s.cast("rorrak", Where.map(643.4, 47.0, 302.0, 90.0F)).act("haul");
 		}
 	}
 

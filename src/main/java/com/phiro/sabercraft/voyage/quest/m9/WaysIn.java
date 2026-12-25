@@ -77,7 +77,7 @@ public final class WaysIn {
 				.armed()
 				.hour(3.7, true)
 				.enter(s -> {
-					Companions.stay(s, "kestrel", Where.map(688.4, 140.0, 111.5, 100.0F));
+					Companions.stay(s, "kestrel", Where.map(689.7, 140.0, 111.4, 100.0F));
 					Fights.group(Fights.patrol(Fights.foe(s, "gate.1", "storm", Where.of("dusk.patrol.a.1")), "dusk.patrol.a.1", "dusk.patrol.a.2"), "yard");
 					Fights.group(Fights.patrol(Fights.foe(s, "gate.2", "storm", Where.of("dusk.patrol.a.4")), "dusk.patrol.a.4", "dusk.patrol.a.2"), "yard");
 

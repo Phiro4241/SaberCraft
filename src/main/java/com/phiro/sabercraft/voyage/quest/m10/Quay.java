@@ -52,7 +52,7 @@ public final class Quay {
 				.talk("oswin", "m10.oswin")
 				.talk("oda", "m10.oda")
 				.talk("pip", "m10.pip")
-				.use("m10.boat", s -> s.talk("m10.boat"))
+				.use("m10.boat", s -> s.talk(s.has("m10.out") ? "m10.boat" : "m10.boat.first"))
 				.part("sefa", "m10.out")
 				.part("boat", "tmp.m10.off")
 				.until(s -> s.has("m10.out") && s.has("tmp.m10.off") && !s.talking());
@@ -104,7 +104,7 @@ public final class Quay {
 		}
 
 		if (haleRides(s)) {
-			s.cast("hale", Where.map(343.4, 66.0, 294.0, -100.0F));
+			s.cast("hale", Where.map(346.5, 66.0, 293.8, -130.0F));
 		}
 
 		boat(s, "m10.own", BOAT, -90.0F);

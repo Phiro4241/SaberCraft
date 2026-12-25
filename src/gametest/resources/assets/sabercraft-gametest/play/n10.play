@@ -2,7 +2,9 @@
 soft
 enter m10.farewell c2.hale.dead,c2.oswin.dead,c2.taken.wenna,c2.fleet.refuse,skills
 monkey 14 1; die; wait 40; where
-at 345.6 66 292 -90 10; wait 10; use m10.boat; through 3 3 3
+at 345.6 66 292 -90 10; wait 10; use m10.boat; through 3 3 3; wait 10; expect at:m10.farewell
+tp town.quay.lamp -5 0 -1; talk sefa; through 3 2 3; expect m10.out
+at 345.6 66 292 -90 10; wait 10; use m10.boat; through 1
 until at:m10.over 20
 # Never once lets go of the key.
 wait 20; hold w; wait 700; where; expect at:m10.over; until at:m10.down 120; release

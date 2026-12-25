@@ -257,6 +257,10 @@ pip: Falls es da unten zu still ist. <<set m10.shell; sound voyage.sea_memory>> 
 * Danke, Pip. | Thanks, Pip.
 pip: Ist ja nur geliehen. | It's only borrowed.
 
+# Straight to the boat, past the book.
+== m10.boat.first
+~: Am Bug steht mit Kreide: „Erst austragen. S.“ Sie hat gewusst, wer hier vorbeikommt, ohne oben anzuhalten. | Chalked on the bow: "Sign out first. S." She knew who'd come by here without stopping up there.
+
 == m10.boat
 ~: Das Boot liegt auf dem Nebel wie auf Wasser. Weit draußen steht ein Licht in der Luft, wo keins sein sollte. | The boat lies on the fog as if on water. Far out there's a light in the air where there shouldn't be one.
 * (Ablegen.) | (Cast off.) <<set tmp.m10.off>>

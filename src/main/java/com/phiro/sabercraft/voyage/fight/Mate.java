@@ -43,6 +43,7 @@ public final class Mate extends Soldier {
 	private int taskLength;
 	private int taskDone;
 	private boolean taskThere;
+	private int taskAway;
 	private @Nullable Runnable taskThen;
 
 	public Mate(Actor actor, FoeKind kind) {
@@ -57,6 +58,7 @@ public final class Mate extends Soldier {
 		this.taskLength = ticks;
 		this.taskDone = 0;
 		this.taskThere = false;
+		this.taskAway = 0;
 		this.taskThen = then;
 		this.sitUp();
 	}
@@ -304,6 +306,10 @@ public final class Mate extends Soldier {
 
 			if (this.go(s, at.at(), off > 6.0 ? this.kind.run() : 3.0, 0.45)) {
 				this.taskThere = true;
+			} else if (++this.taskAway > 360 && (this.taskAway > 700 || !Battle.watched(s, at.at()) && !Battle.watched(s, a.pos()))) {
+				// (No way there, or none that is found: nobody has to wait for that.)
+				a.at(at);
+				this.taskAway = 0;
 			} else if (off > 26.0 && ++this.far > 60 && !Battle.watched(s, at.at()) && !Battle.watched(s, a.pos())) {
 				a.at(at);
 				this.far = 0;

@@ -371,7 +371,7 @@ public final class Endings {
 					boat(s, elin, false);
 					quay(s, elin);
 					helmet(s, Where.map(347.5, 86.0, 263.2, -60.0F));
-					s.actor("sefa").at(Where.map(350.4, 86.0, 256.4, -20.0F));
+					s.actor("sefa").at(Where.map(346.5, 86.0, 267.6, -110.0F));
 				})
 				.show(30, s -> s.sound("voyage.gull", new Vec3(360.0, 90.0, 280.0), 1.0F, 1.0F))
 				.shot(120, Point.at(349.9, 86.9, 264.8), Point.at(347.5, 86.4, 263.2), Point.at(349.0, 86.55, 264.1), Point.at(347.5, 86.28, 263.2))
@@ -548,7 +548,7 @@ public final class Endings {
 	/** Who has stood there all night. */
 	private static void quay(VoyageSession s, boolean elin) {
 		s.cast("dax", Where.map(343.4, 88.0, 264.5, -90.0F)).act("lookout");
-		s.cast("sefa", Where.map(348.6, 86.0, 261.6, -90.0F)).hold("book");
+		s.cast("sefa", Where.map(347.5, 86.0, 261.7, -90.0F)).hold("book");
 
 		if (elin) {
 			s.cast("wenna", Where.map(347.8, 86.0, 266.0, -90.0F)).act("listen");
