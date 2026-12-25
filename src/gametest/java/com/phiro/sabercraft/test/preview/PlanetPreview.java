@@ -652,7 +652,8 @@ public final class PlanetPreview {
 			int x = this.x0 + i;
 			int z = this.z0 + k;
 
-			if (OsmaraBlocks.anchor(s)) {
+			// (Props hang on thin layers too.)
+			if (OsmaraBlocks.anchor(s) || s.is(Blocks.SNOW) && !this.map.props(x, y, z).isEmpty()) {
 				int c = this.at(i, y, k);
 				float l = raster.sky.light(this.sky[c], this.block[c]);
 
@@ -673,7 +674,9 @@ public final class PlanetPreview {
 					}
 				}
 
-				return;
+				if (!s.is(Blocks.SNOW)) {
+					return;
+				}
 			}
 
 			boolean hidden = this.opaque(i + 1, y, k) && this.opaque(i - 1, y, k) && this.opaque(i, y + 1, k) && this.opaque(i, y - 1, k)
