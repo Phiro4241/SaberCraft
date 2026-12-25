@@ -9,7 +9,7 @@ import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 
 /** Phase 34: small lights and smoke that go with what someone does: welding sparks, a lamp's beam, a pipe's smoke, notes, a memory's drifting dust. */
-final class Sparks {
+public final class Sparks {
 	private Sparks() {
 	}
 
@@ -18,7 +18,7 @@ final class Sparks {
 	private static final int[] TINTS = new int[4];
 
 	/** A small square facing the eye, round a point of the base space. */
-	static void puff(MeshBuilder b, MeshBuilder.Layer layer, int tile, float x, float y, float z, float half, float turn, int argb) {
+	public static void puff(MeshBuilder b, MeshBuilder.Layer layer, int tile, float x, float y, float z, float half, float turn, int argb) {
 		Vec3 eye = ActorScene.eye();
 		float ex = (float) eye.x - x;
 		float ey = (float) eye.y - y;

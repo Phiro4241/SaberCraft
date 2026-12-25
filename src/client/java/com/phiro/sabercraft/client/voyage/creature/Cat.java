@@ -2,8 +2,10 @@ package com.phiro.sabercraft.client.voyage.creature;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.tiles.CreaturesTiles;
 import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.figure.Sparks;
 
 /**
  * Phase 34: a quaycat: a cat like any other, but for the fins on its ears and the one at the tip of
@@ -283,6 +285,28 @@ final class Cat extends Beast {
 			b.point(bone + 1, 0.0F, 0.0F, LOWER, p);
 			float air = f.air[i] * (1.0F - this.sits);
 			b.aim(bone + 2, p[0], p[1], p[2], p[0], p[1] - air * 0.03F - (1.0F - flat) * -0.02F, p[2] + 0.04F, 0.0F, 1.0F, 0.0F);
+		}
+	}
+
+	/** Three small hearts of light that rise from its head while it is stroked. */
+	@Override
+	void more(MeshBuilder b, ActorView a, int detail) {
+		if (this.pets < 0.05F || detail < 1) {
+			return;
+		}
+
+		float[] m = this.bones.m;
+		int o = HEAD * Bones.N;
+
+		for (int i = 0; i < 3; i++) {
+			float age = Mth.frac(this.t / 34.0F + i / 3.0F);
+			float shows = this.pets * Mth.sin(Math.min(1.0F, age * 1.15F) * Mth.PI);
+			float sway = Mth.sin(age * 7.0F + i * 2.1F) * 0.045F;
+			int alpha = (int) (shows * 210.0F);
+
+			if (alpha > 8) {
+				Sparks.puff(b, MeshBuilder.Layer.GLOW, CreaturesTiles.GLOW_HEART, m[o + 9] + sway + (i - 1) * 0.07F, m[o + 10] + 0.14F + age * 0.42F, m[o + 11] + sway * 0.6F, 0.035F + 0.035F * shows, 0.0F, alpha << 24 | 0xFF9CB0);
+			}
 		}
 	}
 }

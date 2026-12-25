@@ -51,9 +51,9 @@ public final class Craft {
 	/** How much further than people it is told to the client (ships are seen from afar). */
 	public static float far(String look) {
 		return switch (kind(look)) {
-			case "falcon", "freighter", "shuttle", "xwing", "tie", "windwheel" -> 4.0F;
+			case "falcon", "freighter", "shuttle", "xwing", "tie", "windwheel", "singer" -> 4.0F;
 			case "skiff", "fogboat" -> 2.0F;
-			case "speeder", "lift", "gulls" -> 1.6F;
+			case "speeder", "lift", "gulls", "strider", "ray", "calf", "crabmother", "oldtooth", "warden" -> 1.6F;
 			default -> 1.0F;
 		};
 	}
