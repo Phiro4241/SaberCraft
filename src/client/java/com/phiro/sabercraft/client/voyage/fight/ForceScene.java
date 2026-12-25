@@ -351,13 +351,9 @@ final class ForceScene {
 		}
 
 		boolean held = told.getBooleanOr("held", false);
-		boolean lever = false;
+		boolean lever = lever();
 
-		for (Mark mark : MARKS) {
-			lever |= mark.kind.equals("lever") && mark.value > 0;
-		}
-
-		if (!held && told.getIntOr("aim", 0) == 0 && !lever) {
+		if (!labels()) {
 			return;
 		}
 
@@ -371,6 +367,21 @@ final class ForceScene {
 		if (VoyageClient.has("skill.push") && !(lever && !held)) {
 			row(graphics, font, width, y, SaberAbilityClient.PUSH_KEY.getTranslatedKeyMessage(), VoyageClient.text(held ? "use.force_throw" : "use.force_push"));
 		}
+	}
+
+	private static boolean lever() {
+		boolean lever = false;
+
+		for (Mark mark : MARKS) {
+			lever |= mark.kind.equals("lever") && mark.value > 0;
+		}
+
+		return lever;
+	}
+
+	/** Whether it stands beside the crosshair what the Force can do there now. */
+	public static boolean labels() {
+		return told.getBooleanOr("held", false) || told.getIntOr("aim", 0) != 0 || lever();
 	}
 
 	private static void row(GuiGraphicsExtractor graphics, Font font, int width, int y, Component key, Component words) {

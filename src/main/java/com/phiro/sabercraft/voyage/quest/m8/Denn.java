@@ -14,6 +14,7 @@ final class Denn {
 	private static final Where HEDDA = Where.map(280.9, 88.0, 291.6, 160.0F);
 	/** The desk in the checkpoint's little room, between the cups and the paper boat. */
 	private static final Vec3 TABLE = Where.map(293.55, 86.79, 232.55, 0.0F).at();
+	private static final Where BESIDE = Where.map(294.0, 86.0, 234.2, 160.0F);
 
 	private Denn() {
 	}
@@ -32,7 +33,7 @@ final class Denn {
 			s.set("m8.d.laid");
 			s.sound("voyage.cloth_flap", TABLE, 0.8F, 1.0F);
 			laid(s);
-			s.after(16, () -> s.talk("m8.denn.sleeve", "denn"));
+			s.after(16, () -> comes(s));
 		});
 		stage.tick(s -> {
 			if (s.has("m8.d.jacket") && !s.has("m8.d.laid") && s.spot("m8.table") == null) {
@@ -55,6 +56,7 @@ final class Denn {
 
 		if (s.has("m8.d.laid")) {
 			laid(s);
+			s.cast("denn", BESIDE).hold("rifle");
 		}
 	}
 
@@ -64,6 +66,21 @@ final class Denn {
 		officer.hold("datapad");
 		officer.act("read");
 		officer.attentive = false;
+	}
+
+	/** He makes his round, and today it leads past the desk. */
+	private static void comes(VoyageSession s) {
+		Actor denn = s.actor("denn");
+
+		if (denn != null) {
+			s.walk(denn, BESIDE, 2.3, () -> {
+				denn.lookAt(TABLE, 60.0F, true);
+
+				if (s.near(TABLE, 5.0) && !s.talking()) {
+					s.talk("m8.denn.sleeve", "denn");
+				}
+			});
+		}
 	}
 
 	private static void laid(VoyageSession s) {

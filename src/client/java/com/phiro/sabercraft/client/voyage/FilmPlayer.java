@@ -455,8 +455,15 @@ public final class FilmPlayer {
 			VoyageCredits.draw(graphics, this.font, this.width, this.height, a);
 
 			for (Film.Line line : film.lines()) {
-				if (t >= line.from() && t < line.to()) {
-					float in = Mth.clamp(Math.min(t - line.from(), line.to() - t) / 5.0F, 0.0F, 1.0F);
+				float to = line.to();
+
+				// (Gone when the next one begins: they stand in the same place.)
+				for (Film.Line other : film.lines()) {
+					to = other.from() > line.from() ? Math.min(to, other.from()) : to;
+				}
+
+				if (t >= line.from() && t < to) {
+					float in = Mth.clamp(Math.min(t - line.from(), to - t) / 5.0F, 0.0F, 1.0F);
 					this.words(graphics, bar, line, in);
 				}
 			}

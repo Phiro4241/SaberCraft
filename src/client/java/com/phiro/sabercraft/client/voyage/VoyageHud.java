@@ -394,7 +394,9 @@ public final class VoyageHud implements HudElement {
 	/** A line low in the picture, over those that are there already. */
 	private static void low(GameInk ink, String words, float in) {
 		// (Not across what the use key does now, nor across the crosshair: over both then.)
-		if (asked && SheetHud.top(ink, words) - lift < ink.height / 2.0F + 34.0F) {
+		float under = asked ? 34.0F : com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 24.0F : -100.0F;
+
+		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
 			lift = Math.max(lift, SheetHud.top(ink, words) + SheetHud.high(ink, words) - 6.0F - (ink.height / 2.0F - 14.0F));
 		}
 

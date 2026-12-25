@@ -402,4 +402,9 @@ public final class FightClient {
 	static String keyName(KeyMapping key) {
 		return key.getTranslatedKeyMessage().getString();
 	}
+
+	/** Whether it stands beside the crosshair what the Force can do there now. */
+	public static boolean labels() {
+		return ForceScene.labels();
+	}
 }
