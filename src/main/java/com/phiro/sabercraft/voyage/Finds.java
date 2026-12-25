@@ -241,20 +241,61 @@ public final class Finds implements Feature {
 		return where.at().add(0.0, 1.35, 0.0).add(way.scale(far));
 	}
 
-	/** The place itself, on whatever really lies there (sand, a table): a mark may be a little off. */
+	/**
+	 * The place itself, on whatever really lies there (sand, a table): a mark may be a little off.
+	 * Where steps of the ground meet, it goes a hand's breadth aside to the evenest spot, so that nothing sinks into an edge.
+	 */
 	private static Where settled(VoyageSession s, Where where) {
-		Vec3 at = s.world(where.at());
+		Vec3 best = null;
+		double least = 1.0E9;
 
-		for (double up = 0.45; up < 1.4; up += 0.45) {
-			Vec3 from = at.add(0.0, up, 0.0);
-			var hit = s.level(where.place()).clip(new ClipContext(from, at.add(0.0, -1.2, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+		for (int i = 0; i < 9; i++) {
+			// The middle first, then the sides, then the corners.
+			int cell = new int[] {4, 1, 3, 5, 7, 0, 2, 6, 8}[i];
+			double dx = (cell % 3 - 1) * 0.28;
+			double dz = (cell / 3 - 1) * 0.28;
+			double low = 1.0E9;
+			double high = -1.0E9;
 
-			if (hit.getType() == HitResult.Type.BLOCK && !hit.isInside() && hit.getLocation().y < from.y - 0.01) {
-				return where.plus(0.0, hit.getLocation().y - at.y, 0.0);
+			for (int k = 0; k < 5; k++) {
+				double y = ground(s, where, dx + (k == 0 ? 0.0 : (k & 1) == 0 ? 0.17 : -0.17), dz + (k == 0 ? 0.0 : k > 2 ? 0.17 : -0.17));
+				low = Math.min(low, y);
+				high = Math.max(high, y);
+			}
+
+			if (high < -90.0) {
+				continue;
+			}
+
+			double cost = high - low + Math.abs(high) * 0.3 + i * 0.004;
+
+			if (cost < least - 1.0E-6) {
+				least = cost;
+				best = new Vec3(dx, high, dz);
 			}
 		}
 
-		return where;
+		return best == null ? where : where.plus(best.x, best.y, best.z);
+	}
+
+	/** How much higher than the mark the ground really is there, as one sees it (thin layers count whole); -99 if there is none. */
+	private static double ground(VoyageSession s, Where where, double dx, double dz) {
+		Vec3 at = s.world(where.at()).add(dx, 0.0, dz);
+		double y = -99.0;
+
+		for (ClipContext.Block shape : new ClipContext.Block[] {ClipContext.Block.COLLIDER, ClipContext.Block.VISUAL}) {
+			for (double up = 0.45; up < 1.4; up += 0.45) {
+				Vec3 from = at.add(0.0, up, 0.0);
+				var hit = s.level(where.place()).clip(new ClipContext(from, at.add(0.0, -1.2, 0.0), shape, ClipContext.Fluid.NONE, CollisionContext.empty()));
+
+				if (hit.getType() == HitResult.Type.BLOCK && !hit.isInside() && hit.getLocation().y < from.y - 0.01) {
+					y = Math.max(y, hit.getLocation().y - at.y);
+					break;
+				}
+			}
+		}
+
+		return y;
 	}
 
 	private static Actor lay(VoyageSession s, Find find, String key) {
