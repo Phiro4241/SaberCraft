@@ -44,7 +44,7 @@ final class HarbourBoats {
 	 * @param stern  how much of the width is left at the stern (0: pointed there too)
 	 * @param sheer  how much higher the bow's gunwale is
 	 */
-	private record Lines(double length, double wide, double high, double stern, double sheer) {
+	record Lines(double length, double wide, double high, double stern, double sheer) {
 		double half(double t) {
 			double aft = this.stern + (1 - this.stern) * Math.sin(Math.min(1.0, t / 0.5) * Math.PI / 2);
 			double fore = t < 0.5 ? 1.0 : Math.pow(Math.max(0.0, 1 - Math.pow((t - 0.5) / 0.5, 2.4)), 0.8);
@@ -77,7 +77,7 @@ final class HarbourBoats {
 	}
 
 	/** Skin of a boat between two heights (s), outside or inside; pieces for which {@code hole} says so are missing. */
-	private static void skin(Kit k, Lines l, double s0, double s1, int na, int nb, double inset, boolean inside, @Nullable BoatHole hole) {
+	static void skin(Kit k, Lines l, double s0, double s1, int na, int nb, double inset, boolean inside, @Nullable BoatHole hole) {
 		for (int side = -1; side <= 1; side += 2) {
 			int g = side;
 			boolean flip = side > 0 != inside;
@@ -88,7 +88,7 @@ final class HarbourBoats {
 
 	/** Where a boat's skin is gone. */
 	@FunctionalInterface
-	private interface BoatHole {
+	interface BoatHole {
 		boolean at(double t, double s, int side);
 	}
 
@@ -102,7 +102,7 @@ final class HarbourBoats {
 	}
 
 	/** The gunwale: a strip along the upper edge, standing out a little. */
-	private static void gunwale(Kit k, Lines l, double wide, double thick, @Nullable BoatHole hole) {
+	static void gunwale(Kit k, Lines l, double wide, double thick, @Nullable BoatHole hole) {
 		for (int side = -1; side <= 1; side += 2) {
 			int n = 10;
 
@@ -119,7 +119,7 @@ final class HarbourBoats {
 	}
 
 	/** Ribs following the inside of the skin. */
-	private static void ribs(Kit k, Lines l, double from, double to, int count, double size, double top) {
+	static void ribs(Kit k, Lines l, double from, double to, int count, double size, double top) {
 		for (int i = 0; i < count; i++) {
 			double t = count == 1 ? from : from + (to - from) * i / (count - 1);
 
@@ -137,7 +137,7 @@ final class HarbourBoats {
 	}
 
 	/** The keel and the stem before it. */
-	private static void keel(Kit k, Lines l, double size) {
+	static void keel(Kit k, Lines l, double size) {
 		Vector3f before = null;
 
 		for (int i = 0; i <= 7; i++) {
@@ -156,7 +156,7 @@ final class HarbourBoats {
 	}
 
 	/** Boards across the boat. */
-	private static void thwart(Kit k, Lines l, double t, double s, double wide) {
+	static void thwart(Kit k, Lines l, double t, double s, double wide) {
 		Vector3f p = l.at(t, s, 1, 0.05);
 		k.board(-p.x, p.y - 0.035, p.z - wide / 2, p.x, p.y, p.z + wide / 2);
 	}
@@ -184,7 +184,7 @@ final class HarbourBoats {
 	}
 
 	/** Eyes, a star or a name painted on both bows. */
-	private static void bowMark(Kit k, Lines l, int picture, int colour, double t0, double t1, double s0, double s1) {
+	static void bowMark(Kit k, Lines l, int picture, int colour, double t0, double t1, double s0, double s1) {
 		for (int side = -1; side <= 1; side += 2) {
 			int g = side;
 			k.mat(HarbourTiles.BOW_MARKS, colour);
