@@ -3,6 +3,7 @@ package com.phiro.sabercraft.planet.area;
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.area.town.DockSide;
+import com.phiro.sabercraft.planet.area.town.TownSide;
 
 /** Phase 34: The harbour town: the dry dock, the quay, the market under the ribs, the cantina, the bell tower, the alleys and what lies under them. */
 public final class Keelhaven implements Area {
@@ -34,5 +35,6 @@ public final class Keelhaven implements Area {
 	@Override
 	public void build(Canvas c) {
 		DockSide.build(c);
+		TownSide.build(c);
 	}
 }

@@ -21,6 +21,7 @@ public final class Props {
 		UpperTownProps.declare();
 		KeelhavenProps.declare();
 		DockProps.declare();
+		TownProps.declare();
 		OldQuayProps.declare();
 		LighthouseProps.declare();
 		MistwharfProps.declare();
