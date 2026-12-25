@@ -81,6 +81,9 @@ public abstract class Foe implements Brain {
 	private int wayAt = -1000;
 	private boolean direct;
 	private int stuck;
+	/** Where it was stuck the last time, and how often in a row. */
+	private @Nullable Vec3 caughtAt;
+	private int caught;
 	private int aside;
 	private @Nullable Vec3 heard;
 	private int heardAt = -1000;
@@ -510,12 +513,41 @@ public abstract class Foe implements Brain {
 				this.wayAt = -1000;
 				this.direct = false;
 				this.aside = this.now + 14;
+				this.caught(ways, goal);
 			}
 		} else {
 			this.stuck = Math.max(0, this.stuck - 2);
 		}
 
 		return false;
+	}
+
+	/** Stuck again at the same spot (on a cart, between crates): the other side next time, and at last a hop out of it. */
+	private void caught(Ways ways, Vec3 goal) {
+		Actor a = this.actor;
+
+		if (this.caughtAt == null || a.distance(this.caughtAt) > 1.2) {
+			this.caughtAt = a.pos();
+			this.caught = 0;
+			return;
+		}
+
+		if (++this.caught >= 3) {
+			List<Vec3> out = ways.find(a.pos(), goal, this.effort());
+
+			if (out != null) {
+				for (Vec3 at : out) {
+					if (at.distanceTo(a.pos()) > 1.3 && at.y < a.y + 0.6) {
+						a.x = at.x;
+						a.y = at.y;
+						a.z = at.z;
+						break;
+					}
+				}
+			}
+
+			this.caughtAt = null;
+		}
 	}
 
 	/** A step straight to a point, keeping apart from the others and from the player. */
@@ -531,7 +563,7 @@ public abstract class Foe implements Brain {
 
 		if (this.aside > this.now) {
 			// Stuck: past it, to a side of its own.
-			double turn = a.id % 2 == 0 ? 1.0 : -1.0;
+			double turn = (a.id + this.caught) % 2 == 0 ? 1.0 : -1.0;
 			double x = dx;
 			dx = dx * 0.3 - dz * turn;
 			dz = dz * 0.3 + x * turn;

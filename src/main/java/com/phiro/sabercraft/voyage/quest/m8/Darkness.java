@@ -23,7 +23,7 @@ import com.phiro.sabercraft.voyage.force.Movable;
  * the dark from lamp to lamp, each with somebody beside it.
  */
 final class Darkness {
-	static final Vec3 MIDDLE = new Vec3(281.2, 87.0, 240.4);
+	static final Vec3 MIDDLE = new Vec3(283.0, 87.0, 237.8);
 	/** Those who stand in the ring: look, what they hold. The helmets among them are no accident. */
 	private static final String[][] RING = {{"woman:5", "broom"}, {"storm:3", "rifle"}, {"docker:6", "hammer"}, {"old:4", "lantern"}, {"storm:8", "rifle"}, {"child:12", "doll"}, {"farmer:1", "hammer"}, {"storm:12", "rifle"}, {"woman:7", ""}};
 	private static final double WIDE = 2.7;
