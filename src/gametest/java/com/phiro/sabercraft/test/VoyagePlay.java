@@ -138,7 +138,7 @@ public final class VoyagePlay {
 				}
 
 				// (After a mistake: on with the next beginning.)
-				if (lost && !command.startsWith("enter ")) {
+				if (lost && !command.startsWith("enter ") && !List.of("easy", "normal", "hard").contains(command)) {
 					continue;
 				}
 
