@@ -223,7 +223,14 @@ public final class Traces {
 	public static boolean behind(VoyageSession s) {
 		Vec3 at = Ship.BOW.at(26.0, 0.6, Ship.MAIN);
 
-		if (s.pos().distanceTo(Seats.floor()) > 6.0 || !free(s, at.add(0.0, 1.5, 0.0)) || s.player().getViewVector(1.0F).dot(at.subtract(s.pos()).normalize()) > 0.4) {
+		if (s.pos().distanceTo(Seats.floor()) > 6.0) {
+			return false;
+		}
+
+		boolean seen = !free(s, at.add(0.0, 1.5, 0.0)) || s.player().getViewVector(1.0F).dot(at.subtract(s.pos()).normalize()) > 0.4;
+
+		// (She waits for their back. Whoever never turns it sees her step out of the light in the end.)
+		if (seen && s.add("tmp.behind", 1) < 16) {
 			return false;
 		}
 

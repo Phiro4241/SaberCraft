@@ -1,0 +1,70 @@
+# The fourth mission, whole: in by the crane, everybody let out, and the one at the gate goes along. With defeats and departures in between.
+normal
+enter m4.ready ch1.opt.prisoner,ch1.trust.hale,c2.hale.heard,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,met.juna
+wait 20; tp town.workshop.gate; wait 40; by juna 2.6 0; talk juna; through 1; expect m4.tip.juna
+tp fort.lookout; until at:m4.arrive 10
+wait 10; skip; until at:m4.watch 10
+at 371.0 135 85.0 -42 10; wait 10; shot m4_watch; use m4.glass; wait 10
+look at 391 122.6 91; wait 30; shot m4_glass; expect m4.saw.crane; wait 70
+look at 377.5 110 112.5; until m4.saw.gate 6; wait 80
+quit; wait 40; again; expect at:m4.watch
+at 371.0 135 85.0 -42 10; wait 5; use m4.glass; wait 10
+look at 368.8 107 136.5; until m4.saw.cliff 6; wait 80
+look at 388.9 106 79.6; until m4.saw.power 6; wait 80
+look at 413.5 126.4 92.5; until m4.saw.mess 6
+until at:m4.plan 10
+heard 10; shot m4_plan; through 1 1 1 2 1 1
+until at:m4.out 10
+wait 20; by m31 2.4 0; talk m31; through 1 1; expect m4.crane.ready
+wait 10; tp fort.crate -1.8 0 0; look fort.crate; shot m4_crate; use m4.crate
+until at:m4.lift 5
+hold shift; wait 160; shot m4_lift
+until at:m4.inside 60
+release; wait 20; shot m4_store
+die; wait 20; expect at:m4.inside
+tp fort.cells.stair; wait 10; tp fort.cell.1.door
+until at:m4.cells 10
+draw; bot 40 tmp.cleared.under; draw off
+by m4.code 1.2; use m4.code; wait 10; through 2; wait 40; use m4.code; wait 10; through 1; expect m4.code
+tp fort.cell.1.door; wait 10; use m4.cell.1; wait 20; shot m4_cell; through 2 1 1; expect m4.freed.wim
+tp fort.cell.2.door; wait 10; use m4.cell.2; wait 20; through 1 1 3 1; expect m4.freed.jesk
+tp fort.cell.3.door; wait 10; use m4.cell.3; wait 20; through 1 2; expect m4.freed.dockers
+tp fort.cell.4.door; wait 10; use m4.cell.4; wait 20; tp fort.cell.4; use m4.lamp; wait 5; through 1
+tp fort.cell.5.door; wait 10; use m4.cell.5; wait 20; through 1 2 1; expect m4.freed.pell
+expect c2.prisoners=5
+quit; wait 40; again; expect at:m4.cells
+tp fort.elin.door -1.2 0 0; look fort.elin.door; wait 5; use m4.elin.door; wait 10; shot m4_door; through 1 1 1
+wait 10; use m4.elin.door; wait 10; through 1 2 2 2
+expect m4.elin.trust
+use m4.elin.open; wait 10; skip; wait 10; shot m4_elin; through 1
+until at:m4.up 10
+wait 60; shot m4_up; tp fort.cells.stair; wait 20; at 418.4 106 104 90 0
+until at:m4.stroud 10
+wait 10; skip; wait 10; shot m4_stroud; through 1 1 1 1 1
+draw; bot 60 at:m4.stroud2; die; wait 20
+bot 240 at:m4.stroud2; tally
+until at:m4.stroud2 5
+bot 300 at:m4.after; tally
+until at:m4.after 20
+quit; wait 40; again; expect at:m4.after
+wait 20; by stroud 2.4 0; talk stroud; shot m4_after; through 3
+until at:m4.gate 10
+wait 80; shot m4_gate
+tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; bot 60 tmp.cleared.door; tally
+by m4.lever 1.3; look fort.switch.gate; shot m4_lever; use m4.lever
+until at:m4.saved 20
+wait 10; skip
+until at:m4.run 20
+wait 30; shot m4_run; at 372 ~105 119 60 0; wait 60; at 360 ~104 128 60 0; wait 60; at 348 ~103 136 60 0; wait 60; at 336 ~100 142 60 0
+heard 30; shot m4_takes; through 2 2
+until at:m4.ride 20
+wait 40; shot m4_ride
+ride along 90 304 118 262 96 238 128 258 176 294 190 320 186 339.6 181.5
+until at:m4.halt 30
+heard 20; shot m4_halt; through 1 2 1 1 1 1
+until at:m4.home 20
+heard 20; shot m4_dax; through 1
+wait 30; skip; wait 20; by kestrel 2 0; shot m4_home; talk kestrel; through 1 1 1
+until done:m4 20
+expect c2.hale.saved, !c2.hale.left, c2.prisoners=5
+until at:m5.morning 20

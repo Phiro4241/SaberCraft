@@ -1,28 +1,29 @@
 # The second mission from the first to the last stage, with a defeat and two departures in between.
+normal
 enter m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
-wait 100; shot m2_morning; skip; wait 40
-talk marl; through 1 1 1
-talk pip; through 1 1
-talk dax; through 1 1 1 1
+wait 60; skip; wait 40; shot m2_morning
+by marl 2.6 0; talk marl; through 1 1 1
+by pip 2.6 0; talk pip; through 1 1
+by dax 2.6 0; talk dax; through 1 1 1 1
 until at:m2.juna 15
 quit; wait 40; again
 expect at:m2.juna
-at 312.4 86 258.6 150 5; wait 20; talk juna; through 1 1 1 1 1
+by juna 2.6 0; talk juna; through 1 1 1 1 1
 until at:m2.wires 15
-at 311.2 86 255.2 180 25; wait 10; use m2.engine; wait 20; ui solve; wait 40; skip
+by m2.engine 1.6; use m2.engine; wait 20; shot m2_wires; ui solve; wait 40; skip
 until at:m2.slip 30
 ride along 22 326 290 345 294 364 296
 until at:m2.test 20
 wait 90
 ride along 100 386 314 408 312 405 290 412 266 416 246 407 233 406 214 398 198 380 197 372 224 359 247 356 268 364 296 386 314 408 312 405 290 412 266 416 246 407 233 406 214 398 198 380 197 372 224 359 247 356 268 364 296 386 314
 until at:m2.kept 60
-wait 20; through 1 1 1
+heard 20; through 1 1 1
 until at:m2.ask 15
-talk sefa; through 1 1 1 1
-talk tarn; through 1 1 1
-talk ansa; through 1 1 1
+by sefa 2.6 0; talk sefa; through 1 1 1 1
+by tarn 2.6 0; talk tarn; through 1 1 1
+by ansa 2.6 0; talk ansa; through 1 1 1
 until at:m2.tower 60
-at 263.4 109 251.0 60 5; talk oswin; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1 1
+by oswin 2.6 0; heard 20; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.out 15
 ride along 12 345 294 362 280
 tp travel.lighthouse
@@ -39,7 +40,7 @@ until at:m2.door 10
 wait 20; skip; wait 10; through 1 1 1 1 1 1
 tp light.room
 until at:m2.tea 10
-at 469.6 113 229.6 180 20; wait 10; use m2.sit; wait 60; through 1 1 1 1 1 1 1 1
+by m2.sit 1.4; use m2.sit; heard 10; through 1 1 1 1 1 1 1 1
 until at:m2.lens1 10
 tp light.mirror.1 0 0 1.4; wait 20; use m2.mirror; wait 20; ui solve
 until at:m2.lens2 20
@@ -51,14 +52,15 @@ wait 20; tp light.mirror.3 0 0 1.4; use m2.mirror; wait 20; ui solve
 until at:m2.seen 20
 wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.lesson 15
-at 466.6 132 226.4 90 0; until tmp.asked 15; wait 10; through 1 1 1 1
+at 466.6 132 226.4 90 0; heard 15; through 1 1 1 1
 until at:m2.echo 10
 wait 20; use echo.m2.gallery; wait 300; shot m2_echo
 until at:m2.after 60
-wait 10; talk wenna; through 1 1 1 1 1 1
+wait 10; by wenna 2.6 0; talk wenna; through 1 1 1 1 1 1
 until at:m2.leave 10
-tp light.room; until tmp.asked 10; wait 10; through 1 1 1 1
+tp light.room; heard 10; through 1 1 1 1
 at 453.9 112.1 231 90 10
 until at:m2.down 10
 wait 200; shot m2_down
 until done:m2 40
+until at:m3.ready 20

@@ -119,11 +119,11 @@ rorrak: Mrrf. | Mrrf.
 
 == m1.r2v7
 r2v7: Bwiip. Diiuu ... diiuu. | Bweep. Deeoo ... deeoo.
-~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | It plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
+~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | He plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
 * Woher hast du das? | Where did you get that?
 * Hör auf. Bitte. | Stop it. Please. -> stop
 r2v7: Bwuup. | Bwoop.
-~: Sein Auge dreht sich zu dir. Von dir, heißt das. | Its eye turns to you. From you, that means.
+~: Sein Auge dreht sich zu dir. Von dir, soll das heißen. | His eye turns to you. The note comes from you, that means.
 -> END
 @stop
-~: Er hört auf. In deinem Kopf geht es weiter. | It stops. In your head it goes on.
+~: Er hört auf. In deinem Kopf geht es weiter. | He stops. In your head it goes on.

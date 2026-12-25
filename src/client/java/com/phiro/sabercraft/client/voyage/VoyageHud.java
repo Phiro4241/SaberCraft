@@ -70,6 +70,10 @@ public final class VoyageHud implements HudElement {
 	private static int fadeStay;
 	private static int fadeOut;
 	private static String fadeWords = "";
+	/** Ticks since it was shut because the planet is not there yet; -1: open. */
+	private static int curtain = -1;
+	private static int opens;
+	private static final int OPENS = 16;
 	private static String goalShown = "";
 	private static int goalAge;
 
@@ -128,6 +132,10 @@ public final class VoyageHud implements HudElement {
 			fadeWords = tag.getStringOr("key", "");
 			fadeAge = 0;
 		});
+		VoyageClient.on("curtain", tag -> {
+			curtain = tag.getBooleanOr("shut", false) ? 0 : -1;
+			opens = 0;
+		});
 		VoyageClient.on("gain", tag -> gains.add(new Object[] {tag.getStringOr("what", ""), tag.getIntOr("amount", 0), 0}));
 		VoyageClient.on("quest", tag -> {
 			boolean main = tag.getIntOr("number", 0) > 0;
@@ -151,6 +159,7 @@ public final class VoyageHud implements HudElement {
 		speakers.clear();
 		gains.clear();
 		fadeAge = -1;
+		curtain = -1;
 		goalShown = "";
 	}
 
@@ -159,6 +168,14 @@ public final class VoyageHud implements HudElement {
 
 		if (client.isPaused()) {
 			return;
+		}
+
+		if (curtain >= 0) {
+			curtain++;
+
+			if (VoyageClient.active() && ++opens > OPENS) {
+				curtain = -1;
+			}
 		}
 
 		if (fadeAge >= 0 && ++fadeAge > fadeIn + fadeStay + fadeOut) {
@@ -192,6 +209,11 @@ public final class VoyageHud implements HudElement {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
+
+		if (client.player != null && curtain >= 0 && !VoyageClient.active()) {
+			curtain(graphics, graphics.guiWidth(), graphics.guiHeight(), delta.getGameTimeDeltaPartialTick(false));
+			return;
+		}
 
 		if (client.player == null || !VoyageClient.active()) {
 			return;
@@ -482,9 +504,36 @@ public final class VoyageHud implements HudElement {
 		}
 	}
 
+	/** What one sees until the planet is there: its name, and a sea that runs out. */
+	private static void curtain(GuiGraphicsExtractor graphics, int width, int height, float partial) {
+		float t = curtain + partial;
+		float in = Mth.clamp(t / 16.0F, 0.0F, 1.0F);
+		graphics.fill(0, 0, width, height, Math.round(in * 255.0F) << 24);
+		title(graphics, Minecraft.getInstance().font, width, height, "chap.2", "chap.loading", Mth.clamp((t - 10.0F) / 24.0F, 0.0F, 1.0F));
+
+		for (int row = 0; row < 5; row++) {
+			float base = height * 0.62F + row * row * 3.0F + row * 5.0F;
+
+			for (int x = 0; x < width; x += 3) {
+				float edge = 1.0F - Math.abs(x * 2.0F / width - 1.0F);
+				float swell = Mth.sin(x * (0.030F - row * 0.004F) + t * (0.050F + row * 0.008F) + row * 1.7F) + 0.5F * Mth.sin(x * 0.011F - t * 0.021F + row);
+				int alpha = Math.round(255.0F * in * Math.min(1.0F, edge * 1.6F) * (0.16F + 0.11F * row) * (0.65F + 0.35F * swell));
+
+				if (alpha > 4) {
+					int y = Math.round(base + swell * (1.2F + row * 0.7F));
+					graphics.fill(x, y, x + 2, y + 1, Math.min(255, alpha) << 24 | 0x8FB9BE);
+				}
+			}
+		}
+	}
+
 	/** Black over everything: a fade, and the way back out of a film. */
 	private static void cover(GuiGraphicsExtractor graphics, Font font, int width, int height, float partial) {
 		float black = FilmPlayer.afterglow(partial);
+
+		if (curtain >= 0) {
+			black = Math.max(black, 1.0F - Mth.clamp((opens + partial) / OPENS, 0.0F, 1.0F));
+		}
 
 		if (fadeAge >= 0) {
 			float t = fadeAge + partial;

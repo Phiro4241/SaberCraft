@@ -1,0 +1,38 @@
+# The third mission once more: nobody came along from the ship. She is there all the same.
+hard
+enter m3.search falcon.landed,has.lamp,skill.echo,wreck.crust,wreck.ramp
+wait 20; tp wreck.seats; wait 5; at 380.4 56.1 568.1 -80 20; look at 382.9 57.1 570.6; wait 30; expect wreck.belts
+at 380.8 56.2 570 -40 30; look at 382.3 57.3 573.5; wait 5; use m3.boat; wait 20; expect wreck.boat
+expect at:m3.search
+at 420 ~52 578 -120 -10; wait 80
+until at:m3.tamsin 20
+heard 10; shot m3b_tamsin
+# leaves in the middle of what she says
+next; quit; wait 40; again; expect at:m3.tamsin
+heard 20; through 1 3 1 1 1 1 1 2 1
+until at:m3.search 10
+at 443 ~52 586 0 0; look at 443.1 56.4 579.6; wait 40; expect wreck.scorch
+tp wreck.luggage; wait 5; look at 368.3 60 565.7; use m3.log; wait 10; expect wreck.log
+until at:m3.board 20
+at 372.1 55.5 566.9 -80 20; wait 5; use m3.board; wait 20; ui solve
+until at:m3.echo 20
+wait 20; use echo.m3.seats
+until at:m3.log 60
+heard 20; through 1 2 2 2
+until at:m3.glint 10
+# never looks there, walks up to it
+at 352 ~52 590 60 -10; until tmp.gone 20
+wait 10; skip
+until at:m3.chase 20
+wait 100; die; wait 20; expect at:m3.chase
+ride follow 150
+until at:m3.bridge 60
+wait 10; skip
+until at:m3.hale 20
+by hale 3 1; talk hale; through 3 1 1 3 2 1 1 1 1 1 1 2 2 1 1
+until at:m3.legs 10
+heard 20; through 1 1 1
+quit; wait 40; again; expect at:m3.legs
+heard 20; shot m3b_end; through 1 1 1
+until done:m3 40
+expect c2.hale.cold, c2.tamsin

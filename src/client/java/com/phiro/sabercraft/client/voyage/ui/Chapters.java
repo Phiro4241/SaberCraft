@@ -40,6 +40,7 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.network.StoryActionPayload;
 import com.phiro.sabercraft.network.StoryStatePayload;
 import com.phiro.sabercraft.network.VoyageActionPayload;
+import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Quests;
 import com.phiro.sabercraft.voyage.Script;
@@ -84,6 +85,8 @@ public final class Chapters {
 
 		Button button = Button.builder(wide < client.font.width(words) + 6 ? Component.literal("II") : words, b -> {
 			LATER.clear();
+			// (Whoever looks at the chapters may soon go into the second one.)
+			OsmaraWorld.prepare();
 			SheetScreen.open(new ChaptersSheet(new Title(), "choose"), screen);
 		}).bounds(x, height / 4 + 48, wide < client.font.width(words) + 6 ? 20 : wide, 20).build();
 		button.setTooltip(Tooltip.create(Component.translatable(Script.PREFIX + "chap.entry.about")));

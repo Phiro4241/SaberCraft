@@ -24,6 +24,21 @@ public final class Ways {
 	private Ways() {
 	}
 
+	/** The marker while none is chosen: whichever way begins nearest. */
+	public static Vec3 nearest(VoyageSession s) {
+		Vec3 best = null;
+
+		for (String way : new String[] {"fort.crane", "fort.cliff", "fort.road"}) {
+			Vec3 at = Where.of(way).at().add(0.0, 2.2, 0.0);
+
+			if (best == null || at.distanceTo(s.pos()) < best.distanceTo(s.pos())) {
+				best = at;
+			}
+		}
+
+		return best;
+	}
+
 	// --- The crane -----------------------------------------------------------------------------------------------
 
 	/** The two at the lever box. */
@@ -78,7 +93,7 @@ public final class Ways {
 
 		// Out of it after all: over the wall one is where one is.
 		if (s.age() > 40 && (Math.abs(pos.x - tray.x) > 2.4 || Math.abs(pos.z - tray.z) > 2.4)) {
-			if (pos.x > 388.0) {
+			if (pos.x > 388.0 || pos.x > 384.0 && pos.y > 110.5 && s.player().onGround()) {
 				landed(s);
 			} else if (pos.y < tray.y - 3.0) {
 				s.fail("fail.fall");

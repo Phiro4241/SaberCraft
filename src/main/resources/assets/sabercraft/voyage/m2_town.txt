@@ -162,7 +162,7 @@ merrit: Eine kurze. Es war einmal eine Stadt, die hat etwas vergessen. Sie hat s
 merrit: Dann kam jemand und hat gefragt. Weiter bin ich noch nicht. <<set m2.merrit>> | Then somebody came along and asked. That's as far as I've got.
 -> END
 @song
-merrit: In jeder guten. Aber das Lied steht nie drin. Da steht nur: "Und sie sangen." Das ist feige, ich weiß. <<set m2.merrit>> | There is in every good one. But the song itself is never written down. It just says "and they sang". Cowardly, I know.
+merrit: In jeder guten. Aber das Lied steht nie drin. Da steht nur: „Und sie sangen.“ Das ist feige, ich weiß. <<set m2.merrit>> | There is in every good one. But the song itself is never written down. It just says "and they sang". Cowardly, I know.
 -> END
 @again
 merrit: Frag ruhig weiter. Es steht dir. | You keep asking. It suits you.
@@ -222,7 +222,7 @@ oswin: Weil alle etwas gehört haben in der Nacht. Und keiner die Tür aufgemach
 * Der achte Schlag. Für wen ist der? | The eighth stroke. Who is it for?
 * (Nicht nach dem achten Schlag fragen.) | (Don't ask about the eighth stroke.) -> tower
 oswin: Mein Tam war an dem Abend draußen beim Fischen. Er kommt immer zu spät. <<set m2.tam>> | My Tam was out fishing that evening. He's always late.
-~: Er sagt "kommt". Nicht "kam". | He says "he's". Not "he was".
+~: Er sagt „kommt“. Nicht „kam“. | He says "he's". Not "he was".
 @tower
 ~: Er zeigt mit dem Messer nach Osten. Aus dem trockenen Meer ragt ein Fels, und auf dem Fels steht ein Turm. | He points east with his knife. There's a rock standing out of the dry sea, and on the rock stands a tower.
 oswin: Frag die Frau am blinden Licht. Sie redet mit niemandem. | Ask the woman at the blind light. She talks to nobody.

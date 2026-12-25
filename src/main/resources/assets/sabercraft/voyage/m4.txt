@@ -31,7 +31,8 @@ $goal.m4.gate = Das Tor ist offen. Noch. | The gate is open. For now.
 $goal.m4.run = Zum Speeder, an die Straße | To the speeder, down by the road
 $goal.m4.ride = Nach Hause, am Rand des Nebels entlang | Home, along the edge of the fog
 $goal.m4.halt = Elin will kurz anhalten. | Elin wants to stop for a moment.
-$goal.m4.home = Bring sie auf den Falken. | Take her aboard the Falcon.
+$goal.m4.home = Elin ist an Bord. | Elin is aboard.
+$goal.m4.night = Kestrel ist noch wach. | Kestrel is still up.
 
 $hint.m4.glass = [Benutzen] nimmt das Fernglas wieder herunter. | [Use] puts the binoculars down again.
 $hint.m4.sneak = Geduckt sieht und hört dich kaum jemand. | Crouched, you're hard to see and hard to hear.

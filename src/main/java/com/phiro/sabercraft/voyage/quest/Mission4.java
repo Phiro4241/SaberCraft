@@ -125,6 +125,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.0, true).weather(0.3F)
 				.music("music.voyage_fort")
+				.goal(Ways::nearest)
 				.enter(s -> {
 					Garrison.outside(s);
 					Ways.droids(s);
@@ -482,20 +483,27 @@ public final class Mission4 {
 				.held()
 				.hour(23.2, true).weather(0.0F)
 				.music("music.voyage_elin")
-				.goal(s -> s.has("m4.dax") ? null : Where.of("falcon:hold.table").at())
+				.goal("@dax")
 				.enter(s -> {
 					ruined(s);
+					s.cast("elin", Where.of("falcon:hold").step(-0.8, 0.0, 0.2));
+					s.cast("dax", "falcon:hold.table");
+					s.after(30, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", VoyageSession::next)), "dax", "elin"));
+				});
 
-					if (s.has("m4.dax")) {
-						asleep(s);
-					} else {
-						s.cast("elin", Where.of("falcon:hold").step(-0.8, 0.0, 0.2));
-						s.cast("dax", "falcon:hold.table");
-						s.after(30, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", Mission4::asleep)), "dax", "elin"));
-					}
+		quest.stage("night")
+				.at("falcon:quarters")
+				.held()
+				.hour(23.4, true).weather(0.0F)
+				.music("music.voyage_elin")
+				.goal("@kestrel")
+				.enter(s -> {
+					ruined(s);
+					s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
+					s.cast("kestrel", "falcon:quarters.table").act("crossed");
+					s.dismiss("dax");
 				})
-				.talk("kestrel", s -> s.has("m4.dax") ? "m4.home" : null)
-				.talk("dax", s -> s.has("m4.dax") ? null : "m4.dax")
+				.talk("kestrel", "m4.home")
 				.until("m4.home");
 
 		return quest;
@@ -516,12 +524,6 @@ public final class Mission4 {
 		} else if (s.pos().y > 105.0 && s.near("fort.post.15", 21.0) && !Fights.alarm(s, "yard") && s.every("m4.court", 100000)) {
 			Ways.chat(s, "m4.guard.", new int[] {1, 2, 1, 2, 1}, "g.yard.1", "g.yard.2");
 		}
-	}
-
-	private static void asleep(VoyageSession s) {
-		s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
-		s.cast("kestrel", "falcon:quarters.table").act("crossed");
-		s.dismiss("dax");
 	}
 
 	/** What the night leaves behind. */

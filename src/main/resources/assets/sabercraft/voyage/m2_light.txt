@@ -39,7 +39,7 @@ wenna: Solche Schritte, meine ich. Ganz allgemein. Leute, die etwas wollen. | St
 wenna: Dann ist er also immer noch nicht taub genug. | So he still isn't deaf enough.
 -> tea
 @ask
-wenna: "Nur." Mit "nur" fängt hier jede Überschwemmung an. | "Only." Every flood around here starts with "only".
+wenna: „Nur.“ Mit „nur“ fängt hier jede Überschwemmung an. | "Only." Every flood around here starts with "only".
 @tea
 wenna: Füße abtreten. Es gibt Tee. Er ist nicht gut. <<set met.wenna>> | Wipe your feet. There's tea. It isn't good.
 
@@ -174,7 +174,7 @@ wenna: Weiter. | Go on.
 * Unten auf dem Boden ist eine Stelle ganz blank. Da hat oft jemand gestanden. | There's a spot on the floor down there that's worn smooth. Somebody used to stand there a lot.
 * Auf der Treppe liegt ein Strich aus Licht, auf jeder Stufe einer. | There's a line of light on the stairs, one on every step.
 ~: Sie nickt, sehr langsam, wie jemand, der eine Rechnung nachprüft. <<set m2.told>> | She nods, very slowly, like somebody checking a sum.
-wenna: Danke. Die meisten sagen "hell". | Thank you. Most people say "bright".
+wenna: Danke. Die meisten sagen „hell“. | Thank you. Most people say "bright".
 -> end
 @lamp
 wenna: Nein. | No.
@@ -234,14 +234,14 @@ wenna: Nein. | No.
 wenna: Jemand, der zu viel versprochen hat. | Somebody who promised too much.
 ~: Du wartest. Es kommt nichts mehr. | You wait. Nothing more comes.
 * Das Schiff ist nach Süden geflogen. Ins Salz. | The ship went south. Into the salt.
-wenna: Da liegt es noch. Es heißt "Zweites Versprechen". Frag mich nicht, wer sich solche Namen ausdenkt. | It's still there. It's called the "Second Promise". Don't ask me who comes up with names like that.
+wenna: Da liegt es noch. Es heißt „Zweites Versprechen“. Frag mich nicht, wer sich solche Namen ausdenkt. | It's still there. It's called the "Second Promise". Don't ask me who comes up with names like that.
 wenna: Fahr hin. Und sieh es dir an. Richtig. Nicht so, wie sie es sich hier ansehen. | Go there. And look at it. Properly. Not the way they look at it here.
 * Kommen Sie mit? | Will you come?
 * Warum helfen Sie mir? | Why are you helping me? -> why
 wenna: Und wer fegt dann hier? | And who'd do the sweeping?
 -> name
 @why
-[m2.told] wenna: Weil du "Staub" gesagt hast und nicht "hell". | Because you said "dust" and not "bright".
+[m2.told] wenna: Weil du „Staub“ gesagt hast und nicht „hell“. | Because you said "dust" and not "bright".
 [!m2.told] wenna: Weil du gefragt hast. Die anderen stellen Öl hin und laufen. | Because you asked. The others put down their oil and run.
 @name
 ~: Sie hält dir die Tür auf. Du gehst noch nicht. | She holds the door for you. You don't go yet.
@@ -277,5 +277,5 @@ $m2.listen = Trockene Füße, kleines Licht. | Dry feet, little light.
 
 # Down.
 $m2.down.kestrel = Ich habe die Linie. Kielhafen, Turm, genau nach Süden. Sie endet in der Salzebene. | I've got the line. Keelhaven, tower, due south. It ends on the Salt Flats.
-$m2.down.kestrel2 = Laut Karte liegt da nichts. Das steht extra da. "Hier liegt nichts." | According to the chart there's nothing there. It actually says so. "Nothing here."
+$m2.down.kestrel2 = Laut Karte liegt da nichts. Das steht extra da. „Hier liegt nichts.“ | According to the chart there's nothing there. It actually says so. "Nothing here."
 $m2.down.dax = Du hast da oben Tee getrunken? Drei Stunden? Wir haben Wetten abgeschlossen, ob du tot bist! | You've been drinking tea up there? For three hours? We've been taking bets on whether you were dead!

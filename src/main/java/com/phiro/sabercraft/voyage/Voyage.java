@@ -50,6 +50,11 @@ public final class Voyage {
 	private static final Map<UUID, VoyageSession> SESSIONS = new HashMap<>();
 	/** A difficulty chosen before the first start, until then. */
 	private static final Map<UUID, String> PENDING = new HashMap<>();
+	/** Those who want in while the planet is still being built, and how. */
+	private static final Map<UUID, Waiting> WAITING = new HashMap<>();
+
+	private record Waiting(String how, List<String> before) {
+	}
 
 	/** Who has just come into the world (they are on the server's list only a moment later). */
 	private static final Set<UUID> JOINED = new HashSet<>();
@@ -80,6 +85,7 @@ public final class Voyage {
 			SESSIONS.clear();
 			PENDING.clear();
 			JOINED.clear();
+			WAITING.clear();
 		});
 		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
 			if (entity instanceof ServerPlayer player && SESSIONS.get(player.getUUID()) instanceof VoyageSession session) {
@@ -423,15 +429,53 @@ public final class Voyage {
 		SaberCraft.LOGGER.info("{} left the second chapter", player.getPlainTextName());
 	}
 
+	/** Into the chapter as soon as the planet is there. Until then there is a picture to look at, and the server goes on. */
+	private static void soon(ServerPlayer player, String how, List<String> before) {
+		OsmaraWorld.prepare();
+		WAITING.put(player.getUUID(), new Waiting(how, before));
+
+		if (OsmaraMap.get().ready()) {
+			now(player);
+		} else {
+			curtain(player, true);
+		}
+	}
+
+	private static void now(ServerPlayer player) {
+		Waiting waiting = WAITING.remove(player.getUUID());
+
+		if (waiting == null) {
+			return;
+		}
+
+		Component refused = enter(player, waiting.how, waiting.before);
+
+		if (refused != null) {
+			curtain(player, false);
+			player.sendSystemMessage(refused, true);
+
+			// (Somebody who has just logged in and belongs into it, but cannot: out of it, with their things.)
+			if (!SESSIONS.containsKey(player.getUUID()) && VoyageStore.load(player.level().getServer(), player.getUUID()).active) {
+				leave(player);
+			}
+		}
+	}
+
+	private static void curtain(ServerPlayer player, boolean shut) {
+		if (ServerPlayNetworking.canSend(player, VoyagePayload.TYPE)) {
+			CompoundTag tag = new CompoundTag();
+			tag.putBoolean("shut", shut);
+			ServerPlayNetworking.send(player, new VoyagePayload("curtain", tag));
+		}
+	}
+
 	private static void joined(ServerPlayer player) {
 		VoyageProgress progress = VoyageStore.load(player.level().getServer(), player.getUUID());
 
 		if (progress.active && !Story.playing(player)) {
 			VoyageProgress other = VoyageStore.loadReplay(player.level().getServer(), player.getUUID(), progress);
 
-			if (enter(player, other != null && other.active ? "again" : "continue") != null) {
-				leave(player);
-			}
+			soon(player, other != null && other.active ? "again" : "continue", List.of());
 		} else {
 			tell(player, progress);
 		}
@@ -446,6 +490,18 @@ public final class Voyage {
 			if (player != null && !player.hasDisconnected()) {
 				JOINED.remove(id);
 				joined(player);
+			}
+		}
+
+		if (!WAITING.isEmpty() && OsmaraMap.get().ready()) {
+			for (UUID id : List.copyOf(WAITING.keySet())) {
+				ServerPlayer player = server.getPlayerList().getPlayer(id);
+
+				if (player == null) {
+					WAITING.remove(id);
+				} else {
+					now(player);
+				}
 			}
 		}
 
@@ -480,19 +536,15 @@ public final class Voyage {
 		VoyageSession session = SESSIONS.get(player.getUUID());
 
 		switch (payload.action()) {
-			case "enter" -> {
-				Component refused = enter(player, payload.text(), payload.data().getStringOr("before", "").lines().toList());
-
-				if (refused != null) {
-					player.sendSystemMessage(refused, true);
-				}
-			}
+			case "enter" -> soon(player, payload.text(), payload.data().getStringOr("before", "").lines().toList());
 			case "leave" -> leave(player);
 			case "difficulty" -> difficulty(player, session, payload.text());
 			case "state" -> {
 				if (session != null) {
 					session.action("state", "", payload.data());
 				} else {
+					// (Somebody looks at the chapters: what the second one needs is made ready meanwhile.)
+					OsmaraWorld.prepare();
 					tell(player, VoyageStore.load(player.level().getServer(), player.getUUID()));
 				}
 			}

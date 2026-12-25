@@ -67,7 +67,7 @@ public final class Town {
 					}
 				})
 				.tick(Town::climbed)
-				.talk("oswin", s -> s.has("m2.oswin") ? "m2.oswin.after" : null);
+				.talk("oswin", s -> s.has("m2.oswin") && s.has("tmp.asked") ? "m2.oswin.after" : null);
 	}
 
 	// --- Asking ----------------------------------------------------------------------------------------------------------
@@ -153,10 +153,21 @@ public final class Town {
 			s.after(80, () -> s.bark("oswin", "m2.oswin.up2"));
 		}
 
-		if (!s.has("tmp.asked") && !s.has("m2.oswin") && s.near(RINGER.at(), 3.6) && s.pos().y > 107.5 && !s.talking()) {
+		if (!s.has("tmp.asked") && s.near(RINGER.at(), 3.6) && s.pos().y > 107.5 && !s.talking()) {
 			s.set("tmp.asked");
-			s.talk("m2.oswin", () -> s.film("m2.tower", x -> x.talk("m2.oswin2", x::next, "oswin")), "oswin");
+
+			// (Whoever left after his first words goes on from there.)
+			if (s.has("m2.oswin")) {
+				shown(s);
+			} else {
+				s.talk("m2.oswin", () -> shown(s), "oswin");
+			}
 		}
+	}
+
+	/** What he points at, and what he says about it. */
+	private static void shown(VoyageSession s) {
+		s.film("m2.tower", x -> x.talk("m2.oswin2", x::next, "oswin"));
 	}
 
 	public static List<Film> films() {

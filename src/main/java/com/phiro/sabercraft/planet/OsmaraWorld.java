@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.jspecify.annotations.Nullable;
+
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 import net.minecraft.core.BlockPos;
@@ -30,6 +32,8 @@ public final class OsmaraWorld {
 	/** Changing cells by hand: no neighbour hears of it, no light source is dropped, clients see it. */
 	public static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
 
+	private static @Nullable Thread builder;
+
 	private OsmaraWorld() {
 	}
 
@@ -38,9 +42,9 @@ public final class OsmaraWorld {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> SHOWN.clear());
 	}
 
-	/** Builds the map in the background (when a story on it may soon begin). */
-	public static void prepare() {
-		if (!OsmaraMap.get().ready()) {
+	/** Builds the map in the background (when a story on it may soon begin). Asked for twice, it is still built once. */
+	public static synchronized void prepare() {
+		if (!OsmaraMap.get().ready() && (builder == null || !builder.isAlive())) {
 			Thread thread = new Thread(() -> {
 				try {
 					OsmaraMap.get().buildAll();
@@ -51,6 +55,7 @@ public final class OsmaraWorld {
 			}, "SaberCraft planet");
 			thread.setDaemon(true);
 			thread.setPriority(Thread.NORM_PRIORITY - 1);
+			builder = thread;
 			thread.start();
 		}
 	}

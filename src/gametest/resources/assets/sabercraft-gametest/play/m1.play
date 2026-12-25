@@ -1,22 +1,28 @@
-# The first mission from the first to the last stage, with a defeat and a departure in between.
+# The first mission from the first to the last stage, with defeats and departures in between.
+normal
 enter m1.wake ch1.opt.prisoner
 wait 80; shot m1_dream
 skip
 until at:m1.crew 15
 wait 20; shot m1_quarters
-tp falcon:hold; look @kestrel; wait 5; shot m1_hold
+tp falcon:hold; by kestrel 2.2 0.6; wait 5; shot m1_hold
 talk kestrel; wait 30; shot m1_kestrel
-answer 2
-through
+through 2
 expect m1.kestrel
-talk mira; through
-talk dax; through 2 2
-until at:m1.front 15
+by mira 2.4 0; talk mira; through
+by tamsin 2.4 0; talk tamsin; through
+by rorrak 2.4 0; talk rorrak; through
+# leaves in the middle of it
 quit; wait 40; again
+expect at:m1.crew
+tp falcon:cockpit.door 0 0 -1.4; look @dax; talk dax; through 2 2
+# (Whoever stands in the cockpit already sees it from there.)
+until at:m1.front 15
+wait 30; skip; wait 10; quit; wait 40; again
 expect at:m1.front
-tp falcon:cockpit; wait 20; skip; wait 10; through 2 1
+tp falcon:cockpit; wait 30; skip; wait 10; through 2 1
 until at:m1.guns 15
-wait 30; use m1.ladder; wait 5
+wait 60; tp falcon:hold.ladder 0 0 1.2; wait 5; shot m1_guns; use m1.ladder; wait 5
 until at:m1.turret 15
 fly auto on
 wait 200; shot m1_turret
@@ -25,18 +31,22 @@ until at:m1.dive 60
 fly auto off
 wait 10; skip; wait 30; skip
 until at:m1.landed 60
-until tmp.asked 40; wait 10; through 1 4 1 1
+heard 40; through 1 4 1 1
 until at:m1.town 15
 wait 60; shot m1_town
 die
 expect at:m1.town
-tp town.dock.gate; until met.denn 20; wait 10; through 2 2 1 2
+tp town.dock.gate; heard 20; through 2 2 1 2
 tp town.market.mid; wait 60; shot m1_market
-until at:m1.bell 60
-wait 10; skip; wait 10; through
+tp town.quay.plaza; heard 20; through 1 1 1
+until met.pip 5
+tp town.quay.lamp 1.5 0 0; wait 20
+until at:m1.bell 30
+wait 10; skip; wait 10
 until at:m1.marl 40
-tp town.quay; go town.quay.lamp 6; at 324.4 86 270.6 -90 0
-until tmp.asked 20; wait 10; through 1 1 1 1
+quit; wait 40; again
+expect at:m1.marl
+at 324.4 86 270.6 -90 0; heard 20; through 1 1 1 1
 until at:m1.slip 15
 key c 3; wait 20; shot m1_lamp
 at 334 ~72 279.5 -90 10; wait 30
@@ -47,7 +57,7 @@ until at:m1.wreck 10
 die; wait 20
 expect at:m1.wreck
 at 351 ~61 259 90 -5; wait 20
-tp town.basin.ship 2.4 0 0; look @pip; until tmp.asked 10; wait 10; shot m1_pip; through 1 1 1 1
+tp town.basin.ship 2.4 0 0; look @pip; heard 10; shot m1_pip; through 1 1 1 1
 until at:m1.back 15
 at 351 ~61 259 0 0; wait 40
 at 353 ~62 266 0 0; wait 40; shot m1_back
@@ -57,25 +67,32 @@ at 353 ~62 266 0 0; wait 40
 at 346.5 ~65.6 291 90 0; wait 40
 at 340.5 ~68 287.8 90 0
 until at:m1.lift 30
-bot 90 tmp.there
+wait 60; die; wait 20
+expect at:m1.lift
+bot 90 tmp.there; tally
 at 335 67.4 288 -90 0
 until at:m1.up 30
 until at:m1.home 40
-wait 10; skip; wait 10; through
+wait 10; skip; wait 10
 until at:m1.cantina 30
 wait 40; shot m1_cantina
-talk marl; through 1 2 1 1 1
-talk mira; through 1 1 1
-talk kestrel; through 1 1 1
+by marl 2.6 0; talk marl; through 1 2 1 1 1
+by mira 2.6 0; talk mira; through 1 1 1
+by kestrel 2.6 0; talk kestrel; through 1 1 1
 quit; wait 40; again
 expect at:m1.cantina
-talk caro; through 1
+by caro 2.6 0; talk caro; through 1
 until at:m1.tone 15
-wait 10; skip; wait 10; through
+wait 10; skip; wait 10
 until at:m1.after 30
-talk marl; through 1 1 1
-until m1.key 5
+by marl 2.6 0; talk marl; through 1 1 1
+expect m1.key
 at 296.4 90 287.8 180 0
 until at:m1.room 10
-use m1.pillow; wait 30; skip
+quit; wait 40; again
+expect at:m1.room
+by m1.pillow 1.2; use m1.pillow; wait 30; shot m1_room
+by m1.bed 1.2; use m1.bed; wait 30; skip
 until done:m1 40
+# and what is next is there
+until at:m2.morning 20

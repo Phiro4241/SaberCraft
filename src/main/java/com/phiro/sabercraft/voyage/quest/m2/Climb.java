@@ -83,7 +83,7 @@ public final class Climb {
 						s.radio("dax", "m2.climb.dax");
 					}
 				})
-				.until(s -> s.count("tmp.way") >= FIRST.size());
+				.until(s -> s.count("tmp.way") >= FIRST.size() || s.pos().y > 88.0);
 
 		quest.stage("ledge")
 				.at("light.climb.3")
@@ -105,7 +105,7 @@ public final class Climb {
 						birds(s);
 					}
 				})
-				.until(s -> s.count("tmp.way") >= SECOND.size());
+				.until(s -> s.count("tmp.way") >= SECOND.size() || s.pos().y > 101.0);
 
 		quest.stage("last")
 				.at("light.climb.5")
@@ -127,7 +127,7 @@ public final class Climb {
 						s.radio("kestrel", "m2.climb.kestrel");
 					}
 				})
-				.until(s -> s.pos().y > 111.0 && s.near("light.top", 5.0));
+				.until(s -> s.pos().y > 111.0 && (s.near("light.top", 5.0) || s.near("light.door", 9.0)));
 	}
 
 	// --- Across ---------------------------------------------------------------------------------------------------------------
@@ -222,8 +222,12 @@ public final class Climb {
 	private static Vec3 way(VoyageSession s, List<String> way) {
 		int n = s.count("tmp.way");
 
-		if (n < way.size() && s.near(way.get(n), 2.6)) {
-			s.count("tmp.way", ++n);
+		// (Whoever finds a way of their own past one of them is as far as they are.)
+		for (int i = way.size() - 1; i >= n; i--) {
+			if (s.near(way.get(i), 2.6)) {
+				n = i + 1;
+				s.count("tmp.way", n);
+			}
 		}
 
 		return Where.of(way.get(Math.min(n, way.size() - 1))).at();
