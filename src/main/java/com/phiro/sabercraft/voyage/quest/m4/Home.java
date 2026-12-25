@@ -20,9 +20,9 @@ public final class Home {
 	/** Where the speeders stand, on the road. */
 	private static final double[] ROAD = {335.0, 142.5, 62.0};
 	/** Round the outside, off the road: x, z. */
-	private static final double[][] WAY = {{304.0, 118.0}, {262.0, 96.0}, {238.0, 128.0}, {258.0, 172.0}, {300.0, 176.0}, {334.0, 164.0}};
-	/** The edge over the basin, looking out. */
-	private static final double[] EDGE = {345.0, 160.0, -90.0};
+	private static final double[][] WAY = {{304.0, 118.0}, {262.0, 96.0}, {238.0, 128.0}, {258.0, 176.0}, {294.0, 190.0}, {320.0, 186.0}};
+	/** The edge over the basin, looking out: the fort on its cliff to the left, the fog below. */
+	private static final double[] EDGE = {339.6, 181.5, -108.0};
 	/** What Elin says on the way (after so many legs). */
 	private static final List<String> SAYS = List.of("m4.ride.fort", "m4.ride.1", "m4.ride.2", "m4.ride.3", "m4.ride.4");
 
@@ -153,8 +153,9 @@ public final class Home {
 		shuttle.ride(Track.from(180.0, 172.0, 40.0).to(150, 290.0, 158.0, 84.0).to(130, 400.0, 146.0, 128.0).to(90, 432.5, 128.0, 136.6), null);
 
 		for (int i = 0; i < 2; i++) {
-			Actor tie = s.cast("m4.tie." + i, "tie", Where.map(150.0, 176.0, 30.0 + i * 26.0, -80.0F));
-			tie.ride(Track.from(150.0, 178.0, 30.0 + i * 26.0).to(110, 290.0, 166.0, 70.0 + i * 26.0).to(110, 440.0, 160.0, 116.0 + i * 30.0).to(140, 620.0, 190.0, 160.0 + i * 40.0), () -> s.dismiss("m4.tie.0"));
+			String key = "m4.tie." + i;
+			Actor tie = s.cast(key, "tie", Where.map(150.0, 176.0, 30.0 + i * 26.0, -80.0F));
+			tie.ride(Track.from(150.0, 178.0, 30.0 + i * 26.0).to(110, 290.0, 166.0, 70.0 + i * 26.0).to(110, 440.0, 160.0, 116.0 + i * 30.0).to(140, 620.0, 190.0, 160.0 + i * 40.0), () -> s.dismiss(key));
 		}
 
 		s.after(60, () -> s.sound("voyage.tie_pass", s.pos().add(0.0, 30.0, -20.0), 2.0F, 1.0F));
@@ -178,8 +179,10 @@ public final class Home {
 					s.bark("elin", SAYS.get(leg));
 				}
 			}
-		} else if (off < 14.0) {
-			s.go("m4", "halt");
+		} else if (off < 18.0 && !s.has("tmp.there")) {
+			s.set("tmp.there");
+			s.fade(9, 8, 16, "");
+			s.after(10, () -> s.go("m4", "halt"));
 		}
 	}
 
@@ -195,8 +198,8 @@ public final class Home {
 		s.cast("elin", edge.step(-0.85, 0.0, 0.05)).pose(Actor.Pose.SIT);
 
 		for (int i = 0; i < 6; i++) {
-			double x = 384.0 + i * 11.0;
-			double z = 150.0 + (i * 37) % 60;
+			double x = 372.0 + i * 11.0;
+			double z = 158.0 + (i * 37) % 60;
 			Actor ray = s.cast("m4.ray." + i, "ray", Where.map(x, 66.0 + (i * 7) % 9, z, i * 50.0F));
 			ray.scale = 1.0F + (i % 3) * 0.35F;
 			Track track = Track.from(ray.x, ray.y, ray.z);
