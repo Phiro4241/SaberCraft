@@ -6,5 +6,6 @@ final class TrenchModels {
 	}
 
 	static void init() {
+		TrenchChoir.init();
 	}
 }

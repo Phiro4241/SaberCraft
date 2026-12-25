@@ -552,11 +552,13 @@ final class BlockQuads {
 	}
 
 	private static Quad face(Direction d, Texture texture, boolean bright) {
-		float[] a = {0, 0, 0};
-		float[] b = {1, 1, 1};
+		// (What glows lies a hair before the picture below it, or it would never be seen.)
+		float out = bright ? 0.004F : 0.0F;
+		float[] a = {-out, -out, -out};
+		float[] b = {1 + out, 1 + out, 1 + out};
 		Quad quad = new Quad();
 		System.arraycopy(corners(d, a, b), 0, quad.xyz, 0, 12);
-		float[] uv = defaultUv(d, a, b);
+		float[] uv = defaultUv(d, new float[] {0, 0, 0}, new float[] {1, 1, 1});
 		System.arraycopy(new float[] {uv[0], uv[1], uv[0], uv[3], uv[2], uv[3], uv[2], uv[1]}, 0, quad.uv, 0, 8);
 		quad.texture = texture;
 		quad.cull = d;

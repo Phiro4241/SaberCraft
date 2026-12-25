@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.trench.Deep;
 
 /** Phase 34: The Trench with its stone kelp forest, the salt lifts, the old railway bridge, and the Choir at its bottom. */
 public final class Trench implements Area {
@@ -32,5 +33,6 @@ public final class Trench implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		Deep.build(c);
 	}
 }
