@@ -62,8 +62,8 @@ public final class Grid {
 	/** Where the player stands when a race has been talked about or is over. */
 	public static Where front(String id) {
 		Course course = course(id);
-		Where juna = beside(course, 1.0, -7.4);
-		Vec3 line = course.at(0.5);
+		Where juna = asks(course, id);
+		Vec3 line = course.at(id.equals("a") ? 2.0 : 0.5);
 		Vec3 at = juna.at().add(line.subtract(juna.at()).multiply(1.0, 0.0, 1.0).normalize().scale(2.6));
 		at = new Vec3(at.x, ground(at.x, at.z), at.z);
 		return new Where(Where.PLANET, at, Where.look(at, juna.at()));
@@ -108,9 +108,14 @@ public final class Grid {
 		}
 	}
 
+	/** Where she waits who puts the races on: at the first start further along, the ground beside the line falls away there. */
+	private static Where asks(Course course, String id) {
+		return id.equals("a") ? beside(course, 7.4, -4.6) : beside(course, 1.0, -7.4);
+	}
+
 	public static void set(VoyageSession s, String id, boolean riders) {
 		Course course = course(id);
-		s.cast("juna", beside(course, 1.0, -7.4)).act("count").hold("datapad");
+		s.cast("juna", asks(course, id)).act("count").hold("datapad");
 
 		if (id.equals("c")) {
 			craft(s, "s4.craft.juna", 5, course, 0.6, -3.2);
@@ -123,7 +128,8 @@ public final class Grid {
 		if (riders) {
 			craft(s, "s4.craft.kesh", 1, course, 0.6, -3.2);
 			craft(s, "s4.craft.twin", 2, course, 1.8, 3.2);
-			s.cast("kesh", beside(course, -0.6, -5.2)).act("tinker");
+			Where kesh = beside(course, 4.4, -5.0);
+			s.cast("kesh", kesh.facing(Where.look(kesh.at(), beside(course, 0.6, -3.2).at()))).act("tinker");
 			s.cast("twin", beside(course, 2.6, 5.0)).act("stretch");
 		}
 	}

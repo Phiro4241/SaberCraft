@@ -4,19 +4,23 @@ done m1 m2 m3 m4 m5
 loose on; quick window; lang en; wait 40; hour 11
 run start s6
 at 300.2 86 262.4 180 5; heard 10; shot s6b_board; through 1 1; wait 10; expect at:s6.crash
-at 548 ~ 58 20 0; wait 40; use s6.crash.hatch; use s6.crash.tank; use s6.crash.helmet; until at:s6.trail 20
+at 548 ~ 58 20 0; wait 40; by s6.crash.hatch; use s6.crash.hatch; wait 10; by s6.crash.tank; use s6.crash.tank; wait 10; by s6.crash.helmet; use s6.crash.helmet; until at:s6.trail 20
 stage s6.pilot; wait 60; shot s6b_vesko; talk vesko; shot s6b_vesko2; through 2 1 1 1 3 2; wait 60; expect s6.a.caught
 until at:s6.board 30
-stage s6.search; run unset s6.a.caught; run unset s6.scouts.gone; run set s6.a.dock; wait 5
+stage s6.search
+run unset s6.a.caught; unset s6.scouts.gone; set s6.a.dock
+wait 5
 # the other two endings with the trackers
 enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
 done m1 m2 m3 m4 m5
 lang en; hour 11; wait 20
-run start s6; stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; next; shot s6b_scouts; through 3; until at:s6.board 30
+run start s6
+stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; next; shot s6b_scouts; through 3; until at:s6.board 30
 enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
 done m1 m2 m3 m4 m5
 lang en; hour 11; wait 20; bacta 3
-run start s6; stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; through 4; draw; wait 20; shot s6b_scouts_fight; bot 60 at:s6.board; until at:s6.board 20
+run start s6
+stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; through 4; draw; wait 20; shot s6b_scouts_fight; bot 60 at:s6.board; until at:s6.board 20
 at 300.2 86 262.4 180 5; heard 10; shot s6b_pay_a; through 1 2; wait 10; expect s6.a.paid
 # b: lost once, then let go
 heard 20; through 1 2; wait 20; expect at:s6.den
@@ -25,7 +29,7 @@ draw; easy; skill 4 0.1; bot 240 tmp.s6.torn/at:s6.net
 wait 20; shot s6b_torn; draw off; ui lamp; wait 40; shot s6b_calm1; wait 60; shot s6b_calm2; wait 60; shot s6b_calm3; wait 60; shot s6b_calm4; wait 40; shot s6b_calm5
 until at:s6.net 30; expect s6.b.free; wait 40; shot s6b_net; by s6.nest 2.5; shot s6b_nest; by s6.net; use s6.net; until at:s6.board 20
 hour 10; at 300.2 86 262.4 180 5; heard 20; through 1 1 1; wait 10; expect s6.b.paid; heard 20; through 1 2; wait 20; expect at:s6.well
-use s6.wait; until at:s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; until at:s6.shell 20
+by s6.wait; use s6.wait; until at:s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; until at:s6.shell 20
 quit; wait 30; again; wait 60; expect at:s6.shell; heard 20; shot s6b_shell; through 1 1; wait 5; shot s6b_shell_helmet; until at:s6.board 20
 at 300.2 86 262.4 180 5; heard 20; through 1; wait 5; heard 20; through 1 2; wait 20; expect at:s6.listen
 stage s6.corner; wait 60; draw; look @s6.probe; attack; wait 10; attack; wait 10; by s6.pull 2; look @s6.probe; attack; wait 10; attack; wait 10; attack; wait 200; shot s6b_smashed

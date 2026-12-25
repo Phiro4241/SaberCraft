@@ -43,7 +43,7 @@ by s5.wheel; use s5.wheel; wait 60; expect !s5.runs
 by s5.switch.light; use s5.switch.light; wait 5; use s5.switch.horns; wait 5; shot s5_switches
 by s5.wheel; use s5.wheel; wait 30; expect s5.runs; shot s5_runs_dark; wait 60
 by s5.switch.nine; use s5.switch.nine; wait 6; shot s5_bang; wait 60; expect !s5.runs
-use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
+by s5.switch.nine; use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
 shot s5_light; wait 60; shot s5_wakes
 until at:s5.nine 20
 wait 60
@@ -83,4 +83,4 @@ wait 30; shot s5_stone; use s5.stone; wait 40; shot s5_done; expect done:s5
 ui book journal; wait 10; shot s5_journal; ui close; ui book chart; wait 10; shot s5_chart; ui close
 # afterwards: she counts for everybody
 at 150 ~ 640 60 5; hour 20.3; tide 0.6; wait 60; shot s5_after_count
-at 163.6 44 636.4 0 20; wait 20; use s5.chess; wait 20; shot s5_after_chess
+at 163.6 44 636.4 0 20; wait 20; by s5.chess; use s5.chess; wait 20; shot s5_after_chess

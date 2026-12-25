@@ -34,7 +34,7 @@ heard 20; through 2 2; wait 20; expect at:s6.well
 # c: the well
 at 279 87 241 140 10; wait 40; shot s6_well
 by s6.well; use s6.well; wait 40; shot s6_well2; wait 60
-at 275 87 236.6 100 10; wait 20; use s6.wait; wait 50; until at:s6.bucket 20; wait 90
+at 275 87 236.6 100 10; wait 20; by s6.wait; use s6.wait; wait 50; until at:s6.bucket 20; wait 90
 shot s6_buckets; cam 282 92 239 60 35; shot s6_buckets_from; cam off
 at 280 87 236 40 15; wait 30; shot s6_buckets2; look 180 0; wait 160; look 40 15; wait 10; shot s6_buckets3
 by s6.bucket.0; use s6.bucket.0; wait 20; shot s6_b_wrong; wait 60

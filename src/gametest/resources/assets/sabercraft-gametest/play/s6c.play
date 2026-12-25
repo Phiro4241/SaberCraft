@@ -6,9 +6,11 @@ at 300.2 86 262.4 180 5; heard 10; through 1 1; wait 10; expect at:s6.crash
 stage s6.pilot; wait 60; talk vesko; through 2 1 1 1 2 1; wait 60; expect s6.a.dock
 until at:s6.board 30
 at 300.2 86 262.4 180 5; heard 20; through 1 1; heard 20; through 2 2; wait 20; expect at:s6.well
-use s6.wait; until at:s6.bucket 20; wait 100; use s6.bucket.2; until at:s6.shell 20; heard 20; shot s6c_shell; through 2 2; wait 5; shot s6c_pot; until at:s6.board 20
+by s6.wait; use s6.wait; until at:s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; until at:s6.shell 20; heard 20; shot s6c_shell; through 2 2; wait 5; shot s6c_pot; until at:s6.board 20
 at 300.2 86 262.4 180 5; heard 20; through 1; wait 5; heard 20; through 2 2; wait 20; expect at:s6.listen
-hour 13; run add s6.d.at 1; at 268 87 236 150 0; wait 60; look @s6.probe; wait 40; shot s6c_board; wait 200
+hour 13
+run add s6.d.at 1
+at 268 87 236 150 0; wait 60; look @s6.probe; wait 40; shot s6c_board; wait 200
 stage s6.corner; wait 940; shot s6c_nobody; by s6.pull 2; wait 40; by s6.pull 2; wait 40; by s6.pull 2; wait 40; use s6.pull; heard 20; through 2 1 2 3; wait 10; expect s6.d.rest
 wait 60; shot s6c_client; by denn; talk denn; shot s6c_denn; through 1 1 1 1 1; wait 20; expect s6.d.done
 hour 14; at 312.6 86 292.4 100 5; wait 60; shot s6c_yard

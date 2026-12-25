@@ -7,7 +7,7 @@ mark w.hatch 176 ~ 634.6 0; go w.hatch 10; wait 20
 expect at:s5.hatch; shot s5b_hatch
 run set s5.oil; set s5.air
 stage s5.hatch; wait 20
-at 163.5 38 635.6 0 5; wait 20; use s5.switch.nine; use s5.switch.horns; by s5.wheel; use s5.wheel; wait 60; shot s5b_dark_nine
+at 163.5 38 635.6 0 5; wait 20; by s5.switch.nine; use s5.switch.nine; use s5.switch.horns; by s5.wheel; use s5.wheel; wait 60; shot s5b_dark_nine
 until at:s5.nine 20; wait 60
 at 170.6 38 625.6 -120 -10; heard 12; next; shot s5b_core; through 2 1 1 1
 wait 10; expect at:s5.tape
@@ -23,17 +23,17 @@ at 175.9 ~ 635.0 0 5; until at:s5.sea 40; wait 40
 by s5.sit; use s5.sit; wait 30; skip; heard 20; next; next; shot s5b_sea; through 1 1 1
 wait 30; use s5.stone; wait 40; expect done:s5
 hour 18.2; at 178 ~ 640 120 0; wait 60; shot s5b_duty
-at 344.6 88 197.5 90 5; wait 40; hour 18.4; use s5.radio.3; wait 40; shot s5b_radio
+at 344.6 88 197.5 90 5; wait 40; hour 18.4; by s5.radio.3; use s5.radio.3; wait 40; shot s5b_radio
 
 # after everything: water at the gauge, and somebody may sleep
 enter - falcon.landed,has.speeder,seen.ride.speeder,s5.oil,s5.air
 lang en; wait 40; hour 19
 at 176 ~ 634.6 90 10; wait 30; expect at:s5.hatch
-at 163.5 38 635.6 0 5; wait 20; use s5.switch.nine; use s5.switch.light; by s5.wheel; use s5.wheel
+at 163.5 38 635.6 0 5; wait 20; by s5.switch.nine; use s5.switch.nine; use s5.switch.light; by s5.wheel; use s5.wheel
 until at:s5.nine 20; wait 60
 at 170.6 38 625.6 -120 -10; heard 12; through 3 1 1 1; wait 10
 by s5.tape; use s5.tape; heard 10; through 2 1; wait 10; expect at:s5.horns
-use s5.switch.light; wait 10; use s5.switch.horns; until at:s5.steps 20
+by s5.switch.light; use s5.switch.light; wait 10; use s5.switch.horns; until at:s5.steps 20
 at 141.9 ~ 611.6 120 10; until at:s5.last 30; wait 10; shot s5b_water
 by s5.last.stones; use s5.last.stones; wait 100; by s5.last.level; use s5.last.level; wait 20; shot s5b_water_level; wait 80; by s5.last.cup; use s5.last.cup
 heard 20; through 2 1 2 1 1 2 1; wait 10; expect s5.sleeps
