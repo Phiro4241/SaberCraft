@@ -133,7 +133,7 @@ final class Wild {
 		c.mark("farms.table2", tx - 2.0, feet, tz, -75);
 		c.mark("farms.table2.a.seat", tx - 0.35, feet, tz - 1.05, 20);
 		c.mark("farms.table2.b.seat", tx - 0.35, feet, tz + 1.05, 160);
-		c.mark("view.highlands", 179.0, Land.ground(c, 179.0, 114.6), 114.6, -80);
+		c.mark("view.highlands", 181.4, feet, 114.6, -80);
 
 		// Under the overhang somebody has a place too.
 		double hx = 183.0;
