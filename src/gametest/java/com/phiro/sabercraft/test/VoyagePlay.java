@@ -60,7 +60,7 @@ import com.phiro.sabercraft.voyage.Where;
  * view first|back|front                the camera behind the player or not
  * effect blast 2 [forward up]          an effect in front of the camera
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
- * mark name x y|~ z yaw                a mark the map does not have (yet), for this game
+ * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along ...   see there
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
@@ -227,7 +227,11 @@ public final class VoyagePlay {
 			case "ride" -> this.ride(words);
 			case "fly" -> this.fly(command, words);
 			case "craft" -> this.craft(words);
-			case "mark" -> this.mark(words);
+			case "mark", "mark?" -> {
+				if (words[0].equals("mark") || !OsmaraMap.get().hasMark(words[1])) {
+					this.mark(words);
+				}
+			}
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
