@@ -13,6 +13,7 @@ public final class PropGroups {
 		HighlandsModels.init();
 		UpperTownModels.init();
 		KeelhavenModels.init();
+		DockModels.init();
 		OldQuayModels.init();
 		LighthouseModels.init();
 		MistwharfModels.init();

@@ -1,0 +1,78 @@
+package com.phiro.sabercraft.planet.area.town;
+
+import com.phiro.sabercraft.planet.Building;
+import com.phiro.sabercraft.planet.Canvas;
+
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Phase 34: every lamp outdoors in this half of the town in one table: what lights them at night and what {@code town.lamps.out} puts out. */
+final class DockLamps {
+	/** A lamp: its prop, where its foot stands (y -1: on the ground), its mark {@code town.lamp.<number>} beside it (0: none). */
+	private record Lamp(String id, double x, double y, double z, float yaw, int variant, int number) {
+	}
+
+	private static final Lamp[] ALL = {
+			// The dock.
+			new Lamp("floodlight", 302.7, 83, 211.0, -60, 1, 0), new Lamp("floodlight", 332.5, 86, 244.6, 165, 0, 0), new Lamp("landing_post", 305.6, 83, 214.5, 0, 0, 0),
+			new Lamp("landing_post", 305.6, 83, 221.5, 0, 0, 0), new Lamp("lamp_cage", 329.5, 81.4, 239.5, 180, 2, 0), new Lamp("lamp_wall", 337.5, 83.0, 210.5, 90, 0, 0),
+			new Lamp("landing_post", 305.8, 104, 200.4, 0, 2, 0), new Lamp("landing_post", 305.8, 104, 207.4, 0, 2, 0), new Lamp("lamp_crook", 335.4, 95, 205.4, 180, 1, 0),
+			new Lamp("lantern", 293.5, 89, 222.5, 0, 1, 0), new Lamp("lamp_street", 303.4, 104, 205.3, 0, 3, 0),
+			// The gate and the street behind the dock.
+			new Lamp("lamp_wall", 291.5, 88.2, 234.5, 90, 1, 0), new Lamp("lamp_wall", 291.5, 88.2, 242.5, 90, 0, 0), new Lamp("lantern_hung", 295.5, 89, 238.5, 0, 0, 0),
+			new Lamp("lamp_double", 300.4, 86, 232.4, 90, 2, 0), new Lamp("lamp_wall", 308.5, 88.6, 249.5, 180, 1, 0), new Lamp("lamp_wall", 316.5, 88.4, 257.6, -90, 0, 0),
+			// The quay.
+			new Lamp("lamp_street", 325.0, 86, 260.6, 0, 0, 7), new Lamp("lamp_street", 325.0, 86, 269.0, 90, 1, 8), new Lamp("lamp_street", 313.8, 86, 274.4, 180, 2, 9),
+			new Lamp("lamp_street", 330.0, 86, 284.6, 270, 3, 10), new Lamp("lamp_street", 329.9, 86, 298.0, 0, 4, 11), new Lamp("lamp_street", 319.0, 86, 248.4, 90, 5, 12),
+			new Lamp("lamp_wall", 321.1, 87.9, 259.5, 0, 0, 0), new Lamp("lamp_cage", 327.5, 82.0, 268.5, -90, 3, 0),
+			new Lamp("lamp_cage", 322.5, 83.0, 276.5, 0, 1, 0), new Lamp("lamp_cage", 330.5, 80.0, 282.5, 180, 2, 0), new Lamp("lamp_street", 344.6, -1, 274.4, 0, 4, 0),
+			new Lamp("lamp_cage", 331.5, 88.4, 285.5, 90, 1, 0), new Lamp("lamp_cage", 338.5, 69.2, 285.5, -90, 0, 0),
+			new Lamp("lamp_crook", 313.4, 86, 302.4, 90, 2, 0), new Lamp("lamp_crook", 328.4, 97, 314.6, 180, 1, 0)};
+
+	private DockLamps() {
+	}
+
+	static void build(Canvas c) {
+		for (Lamp lamp : ALL) {
+			double y = lamp.y < 0 ? c.ground(lamp.x, lamp.z) : lamp.y;
+			Building.lamp(c, lamp.id, lamp.x, y, lamp.z, lamp.yaw, lamp.variant);
+
+			if (lamp.number > 0) {
+				c.mark("town.lamp." + lamp.number, lamp.x - 1.0, y, lamp.z, -90);
+			}
+		}
+	}
+
+	/** In an overlay: all dark, their glass dead. */
+	static void out(Canvas c) {
+		for (Lamp lamp : ALL) {
+			int x = (int) Math.floor(lamp.x);
+			int z = (int) Math.floor(lamp.z);
+			double y = lamp.y < 0 ? c.ground(lamp.x, lamp.z) : lamp.y;
+			int foot = (int) Math.floor(y + 0.001);
+
+			// Their light.
+			for (int i = -1; i <= 1; i++) {
+				for (int j = -1; j <= 1; j++) {
+					for (int k = 0; k <= 7; k++) {
+						BlockState state = c.get(x + i, foot + k, z + j);
+
+						if (state.is(Blocks.LIGHT)) {
+							c.set(x + i, foot + k, z + j, DockKit.NOTHING);
+						}
+					}
+				}
+			}
+
+			// The cell it hangs on, then its dead twin on the next one.
+			boolean small = lamp.id.equals("lamp_wall") || lamp.id.equals("lamp_cage") || lamp.id.startsWith("lantern");
+			c.set(x, foot, z, DockKit.NOTHING);
+
+			if (small) {
+				c.set(x, foot + 1, z, DockKit.NOTHING);
+			}
+
+			c.prop(lamp.id + "_off", lamp.x, y, lamp.z, lamp.yaw, lamp.variant);
+		}
+	}
+}
