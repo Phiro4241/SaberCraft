@@ -151,6 +151,7 @@ public record Blow(String name, int windup, double reach, double arc, float dama
 		// Everyone's blows keep their own pace: no half second in which nothing hurts.
 		player.invulnerableTime = 0;
 		d.hurtFrom = from;
+		d.hurtAt = s.time();
 
 		if (player.hurtServer(s.level(), s.level().damageSources().generic(), damage)) {
 			shove(s, from, push, 0.22);

@@ -58,6 +58,7 @@ import com.phiro.sabercraft.voyage.Where;
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
  * hold j / let j                       a key held from now on, let go
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
+ * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
  */
@@ -234,6 +235,13 @@ public final class VoyagePlay {
 				VoyageBot.errs = number(words, 2, 0.2);
 			}
 			case "tally" -> SaberCraft.LOGGER.info("PLAY tally {}", this.<String>compute(VoyageBot::tally));
+			case "tallied" -> {
+				int is = this.<Integer>compute(s -> com.phiro.sabercraft.voyage.fight.FightData.of(s).tally.getOrDefault(first, 0));
+
+				if (is < number(words, 2, 1)) {
+					throw new AssertionError(first + " counted " + is + " times: " + this.<String>compute(VoyageBot::tally));
+				}
+			}
 			case "fresh" -> this.server(VoyageBot::fresh);
 			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());

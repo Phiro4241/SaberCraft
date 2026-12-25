@@ -24,7 +24,7 @@ $fight.no_rest = Nicht jetzt. | Not now.
 $fail.fall = Zu tief. | Too far down.
 
 == ~foe.spot
-Da! Das Schwert! | There! The saber!
+Da ist wer! | Someone is there!
 Halt! Stehen bleiben! | Halt! Stop right there!
 Kontakt! | Contact!
 Da drüben! | Over there!

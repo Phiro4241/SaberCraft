@@ -12,6 +12,8 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 public final class Waves {
 	/** So near the middle it is still rising: whoever got out of the blow itself is safe there. */
 	private static final double RISES = 1.6;
+	/** Ticks between the blow on the ground and the wave: time to see it. */
+	private static final int WAITS = 3;
 
 	private static final class Wave {
 		final Vec3 at;
@@ -19,6 +21,7 @@ public final class Waves {
 		final double most;
 		final float damage;
 		double radius;
+		int wait = WAITS;
 		boolean met;
 
 		Wave(Vec3 at, double from, double speed, double most, float damage) {
@@ -38,7 +41,7 @@ public final class Waves {
 	/** One starts there: how fast it runs (blocks a tick), how far, what it takes. Drawn just as it hits. */
 	public static void start(VoyageSession s, Vec3 at, double speed, double most, float damage, int colour) {
 		s.data(Waves.class, Waves::new).all.add(new Wave(at, 0.0, speed, most, damage));
-		Fx.draw(s, "wave", at, at, most, (int) Math.ceil(most / speed), colour);
+		s.after(WAITS, () -> Fx.draw(s, "wave", at, at, most, (int) Math.ceil(most / speed), colour));
 	}
 
 	static void tick(VoyageSession s) {
@@ -53,6 +56,11 @@ public final class Waves {
 
 		for (Iterator<Wave> it = waves.all.iterator(); it.hasNext();) {
 			Wave wave = it.next();
+
+			if (!slow && wave.wait-- > 0 || slow && wave.wait > 0) {
+				continue;
+			}
+
 			double before = wave.radius;
 			wave.radius += slow ? 0.0 : wave.speed;
 			double off = Math.hypot(me.x - wave.at.x, me.z - wave.at.z);
@@ -64,7 +72,8 @@ public final class Waves {
 
 				if (over || Blow.evading(s)) {
 					FightData.of(s).count("wave.over");
-				} else {
+				} else if (s.time() - FightData.of(s).hurtAt > 10) {
+					// (Whom the blow itself has just hit it spares.)
 					FightData.of(s).count("wave.hurt");
 					Blow.hurt(s, wave.at, wave.damage * s.difficulty().bossDamage, 0.55);
 				}

@@ -79,6 +79,8 @@ public abstract class Boss extends Foe {
 	private static final int HITS_PER_OPENING = 3;
 	private static final int OPENING_LEAST = 12;
 	private static final int WINDUP_LEAST = 8;
+	/** What comes back to the player between two phases (not on the hard way). */
+	private static final float BREATH = 4.0F;
 
 	private static final SaberAbilities.StrictGuard[] STRICT = {
 			new SaberAbilities.StrictGuard(0.3F, 30, 0.2F, 1.6F, 18, 20, 0.75F, 0.6F, 0.4F, 1.3F, 24),
@@ -1049,6 +1051,12 @@ public abstract class Boss extends Foe {
 		this.toGuard(s, 22);
 		FightData.of(s).truceUntil = s.time() + 16;
 		FightData.of(s).count("phase." + phase);
+
+		if (s.difficulty() != StoryDifficulty.HARD) {
+			// A breath between two phases.
+			s.player().heal(BREATH);
+		}
+
 		this.enters(s, phase);
 		Consumer<VoyageSession> then = this.turns.get(phase);
 

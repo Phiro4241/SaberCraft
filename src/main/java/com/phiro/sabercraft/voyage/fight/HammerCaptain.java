@@ -27,16 +27,16 @@ public class HammerCaptain extends Boss {
 	public static final FoeKind KIND = new FoeKind("captain", "stroud", "hammer", 230.0F, 0.42F, 2.05F, 1.5, 4.4, 40.0, null, 0.0, 4.0, List.of(), 20, 30.0F);
 
 	private static final Move SLAM = new Move(new Blow("slam", 25, 3.7, 38.0, 6.0F, 0.0F, 0.9, 0, Blow.BREAKS), 1.0, 0.0, 6.0, 120, 40, 14);
-	private static final Move SWING = new Move(new Blow("swing", 18, 3.4, 85.0, 4.0F, 0.36F, 0.7, 0, Blow.CLASH), 1.2, 0.0, 4.4, 20, 28);
-	private static final Move BACK = new Move(new Blow("swing", 14, 3.4, 85.0, 4.0F, 0.34F, 0.7, 0, Blow.CLASH), 0.0, 0.0, 4.4, 0, 30);
-	private static final Move BASH = new Move(new Blow("bash", 13, 2.6, 52.0, 2.5F, 0.4F, 1.1, 0), 1.0, 0.0, 3.0, 60, 18);
+	private static final Move SWING = new Move(new Blow("swing", 18, 3.4, 85.0, 4.0F, 0.21F, 0.7, 0, Blow.CLASH), 1.2, 0.0, 4.4, 20, 28);
+	private static final Move BACK = new Move(new Blow("swing", 14, 3.4, 85.0, 4.0F, 0.2F, 0.7, 0, Blow.CLASH), 0.0, 0.0, 4.4, 0, 30);
+	private static final Move BASH = new Move(new Blow("bash", 13, 2.6, 52.0, 2.5F, 0.23F, 1.1, 0), 1.0, 0.0, 3.0, 60, 18);
 	private static final Move CHARGE = new Move(new Blow("charge", 21, 1.7, 180.0, 5.0F, 0.0F, 1.3, 0, Blow.BREAKS), 1.4, 5.0, 16.0, 150, 26, 7);
-	private static final Move FLING = new Move(new Blow("throw", 20, 1.0, 180.0, 4.0F, 0.4F, 0.9, 0), 0.0, 0.0, 30.0, 100000, 20, 5);
+	private static final Move FLING = new Move(new Blow("throw", 20, 1.0, 180.0, 4.0F, 0.23F, 0.9, 0), 0.0, 0.0, 30.0, 100000, 20, 5);
 
-	private static final Move WIDE = new Move(new Blow("swing", 16, 3.8, 100.0, 4.5F, 0.4F, 0.8, 0, Blow.CLASH), 1.2, 0.0, 5.0, 20, 28);
-	private static final Move CROSS = new Move(new Blow("swing", 12, 3.8, 100.0, 4.0F, 0.36F, 0.7, 0, Blow.CLASH), 0.0, 0.0, 5.0, 0, 30);
-	private static final Move OVER = new Move(new Blow("overhead", 19, 3.6, 40.0, 6.0F, 0.55F, 0.8, 0, Blow.CLASH), 0.9, 0.0, 4.6, 50, 34);
-	private static final Move WHIRL = new Move(new Blow("spin", 17, 3.4, 180.0, 3.0F, 0.3F, 0.8, 0), 0.7, 0.0, 5.0, 200, 40, 0);
+	private static final Move WIDE = new Move(new Blow("swing", 16, 3.8, 100.0, 4.5F, 0.23F, 0.8, 0, Blow.CLASH), 1.2, 0.0, 5.0, 20, 28);
+	private static final Move CROSS = new Move(new Blow("swing", 12, 3.8, 100.0, 4.0F, 0.21F, 0.7, 0, Blow.CLASH), 0.0, 0.0, 5.0, 0, 30);
+	private static final Move OVER = new Move(new Blow("overhead", 19, 3.6, 40.0, 6.0F, 0.32F, 0.8, 0, Blow.CLASH), 0.9, 0.0, 4.6, 50, 34);
+	private static final Move WHIRL = new Move(new Blow("spin", 17, 3.4, 180.0, 3.0F, 0.17F, 0.8, 0), 0.7, 0.0, 5.0, 200, 40, 0);
 	private static final Move QUAKE = new Move(new Blow("slam", 26, 3.7, 38.0, 6.0F, 0.0F, 0.9, 0, Blow.BREAKS), 1.2, 0.0, 9.0, 110, 44, 14);
 	private static final Move STORM = new Move(new Blow("charge", 20, 1.7, 180.0, 5.0F, 0.0F, 1.3, 0, Blow.BREAKS), 1.2, 5.0, 16.0, 140, 28, 7);
 
@@ -218,13 +218,13 @@ public class HammerCaptain extends Boss {
 			s.shake(1.2, 14);
 			this.land(s, move.blow());
 			Waves.start(s, at.add(0.0, 0.05, 0.0), this.phase == 1 ? 0.42 : 0.48, this.phase == 1 ? 9.0 : 12.0, 3.0F, 0x9CD8FF);
-		} else if (age == 12 && this.phase == 2) {
+		} else if (age == 16 && this.phase == 2) {
 			// A second one after it.
 			Waves.start(s, at.add(0.0, 0.05, 0.0), 0.48, 12.0, 3.0F, 0x9CD8FF);
 			s.sound("voyage.arc_hammer", at, 0.8F, 1.3F);
 		}
 
-		return this.state == State.ACTIVE && age >= (this.phase == 2 ? 16 : 6);
+		return this.state == State.ACTIVE && age >= (this.phase == 2 ? 19 : 6);
 	}
 
 	/** Head down, straight on: into the player, a wall, or something he should have looked at. */

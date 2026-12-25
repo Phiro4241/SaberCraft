@@ -39,27 +39,27 @@ public class RingDuelist extends Boss {
 	public static final FoeKind KIND = new FoeKind("duelist", "jorin", "ringsaber", 400.0F, 0.36F, 1.92F, 1.9, 5.4, 40.0, null, 0.0, 4.0, List.of(), 20, 20.0F);
 
 	// name, wind-up, reach, arc, damage, strain, push, rest, flags | weight, from, to, pause, opening, lock
-	private static final Move SWEEP = new Move(new Blow("sweep", 16, 3.3, 80.0, 3.5F, 0.3F, 0.45, 0, Blow.CLASH), 1.0, 0.0, 4.4, 20, 26);
-	private static final Move THRUST = new Move(new Blow("thrust", 14, 3.9, 30.0, 3.5F, 0.28F, 0.4, 0, Blow.CLASH), 1.0, 1.6, 5.2, 24, 26);
-	private static final Move OVERHEAD = new Move(new Blow("overhead", 18, 3.3, 42.0, 4.5F, 0.42F, 0.5, 0, Blow.CLASH), 0.8, 0.0, 4.2, 40, 30);
-	private static final Move QUICK = new Move(new Blow("sweep", 11, 3.3, 80.0, 3.0F, 0.26F, 0.4, 0, Blow.CLASH), 0.0, 0.0, 4.0, 0, 24);
-	private static final Move STAB = new Move(new Blow("thrust", 10, 3.8, 30.0, 3.0F, 0.24F, 0.4, 0), 0.0, 0.0, 4.6, 0, 26);
-	private static final Move FELL = new Move(new Blow("overhead", 13, 3.3, 42.0, 4.0F, 0.4F, 0.5, 0, Blow.CLASH), 0.0, 0.0, 4.0, 0, 30);
-	private static final Move SPIN = new Move(new Blow("spin", 13, 3.0, 180.0, 2.4F, 0.22F, 0.5, 0), 0.7, 0.0, 4.5, 210, 30, 0);
-	private static final Move THROW = new Move(new Blow("throw", 21, 1.2, 180.0, 3.5F, 0.32F, 0.5, 0), 1.4, 5.0, 16.0, 150, 14, 6);
-	private static final Move RUSH = new Move(new Blow("rush", 17, 1.5, 180.0, 4.0F, 0.36F, 0.8, 0), 1.3, 5.0, 12.0, 130, 26, 5);
+	private static final Move SWEEP = new Move(new Blow("sweep", 16, 3.3, 80.0, 3.5F, 0.17F, 0.45, 0, Blow.CLASH), 1.0, 0.0, 4.4, 20, 26);
+	private static final Move THRUST = new Move(new Blow("thrust", 14, 3.9, 30.0, 3.5F, 0.16F, 0.4, 0, Blow.CLASH), 1.0, 1.6, 5.2, 24, 26);
+	private static final Move OVERHEAD = new Move(new Blow("overhead", 18, 3.3, 42.0, 4.5F, 0.24F, 0.5, 0, Blow.CLASH), 0.8, 0.0, 4.2, 40, 30);
+	private static final Move QUICK = new Move(new Blow("sweep", 11, 3.3, 80.0, 3.0F, 0.15F, 0.4, 0, Blow.CLASH), 0.0, 0.0, 4.0, 0, 24);
+	private static final Move STAB = new Move(new Blow("thrust", 10, 3.8, 30.0, 3.0F, 0.14F, 0.4, 0), 0.0, 0.0, 4.6, 0, 26);
+	private static final Move FELL = new Move(new Blow("overhead", 13, 3.3, 42.0, 4.0F, 0.23F, 0.5, 0, Blow.CLASH), 0.0, 0.0, 4.0, 0, 30);
+	private static final Move SPIN = new Move(new Blow("spin", 13, 3.0, 180.0, 2.4F, 0.13F, 0.5, 0), 0.7, 0.0, 4.5, 210, 30, 0);
+	private static final Move THROW = new Move(new Blow("throw", 21, 1.2, 180.0, 3.5F, 0.19F, 0.5, 0), 1.4, 5.0, 16.0, 150, 14, 6);
+	private static final Move RUSH = new Move(new Blow("rush", 17, 1.5, 180.0, 4.0F, 0.21F, 0.8, 0), 1.3, 5.0, 12.0, 130, 26, 5);
 	private static final Move PALM = new Move(new Blow("palm", 17, 6.0, 38.0, 2.0F, 0.0F, 1.25, 0, Blow.BREAKS), 0.6, 0.0, 6.0, 190, 14, 5);
 	private static final Move SLAM = new Move(new Blow("slam", 18, 3.4, 180.0, 4.5F, 0.0F, 0.7, 0, Blow.BREAKS | Blow.LOW), 0.8, 3.0, 11.0, 220, 36, 0);
 	/** Out of the fog: not a blow of its own, one follows. */
 	private static final Move STEP = new Move(new Blow("mist", 9, 0.0, 0.0, 0.0F, 0.0F, 0.0, 0), 0.8, 3.0, 14.0, 230, 0, 0);
 
-	private static final Move PUNCH = new Move(new Blow("punch", 15, 2.3, 45.0, 2.5F, 0.16F, 0.35, 0), 1.2, 0.0, 3.2, 20, 26);
-	private static final Move JAB = new Move(new Blow("punch", 11, 2.3, 45.0, 2.0F, 0.14F, 0.3, 0), 0.0, 0.0, 3.2, 0, 26);
-	private static final Move KICK = new Move(new Blow("kick", 17, 2.6, 40.0, 3.0F, 0.24F, 0.9, 0), 0.9, 0.0, 3.6, 40, 30);
+	private static final Move PUNCH = new Move(new Blow("punch", 15, 2.3, 45.0, 2.5F, 0.09F, 0.35, 0), 1.2, 0.0, 3.2, 20, 26);
+	private static final Move JAB = new Move(new Blow("punch", 11, 2.3, 45.0, 2.0F, 0.08F, 0.3, 0), 0.0, 0.0, 3.2, 0, 26);
+	private static final Move KICK = new Move(new Blow("kick", 17, 2.6, 40.0, 3.0F, 0.14F, 0.9, 0), 0.9, 0.0, 3.6, 40, 30);
 	private static final Move FOOT = new Move(new Blow("lowsweep", 19, 2.8, 100.0, 2.5F, 0.0F, 0.3, 0, Blow.LOW | Blow.BREAKS), 0.8, 0.0, 3.4, 90, 32);
 	private static final Move GRAB = new Move(new Blow("grab", 21, 2.1, 50.0, 4.0F, 0.0F, 1.0, 0, Blow.BREAKS), 0.5, 0.0, 3.2, 150, 36, 6);
-	private static final Move STAFF = new Move(new Blow("swing", 18, 3.1, 60.0, 3.5F, 0.3F, 0.5, 0), 0.9, 1.4, 4.2, 50, 32);
-	private static final Move DIVE = new Move(new Blow("rush", 19, 1.4, 180.0, 3.0F, 0.26F, 0.8, 0), 1.0, 4.5, 11.0, 90, 34, 6);
+	private static final Move STAFF = new Move(new Blow("swing", 18, 3.1, 60.0, 3.5F, 0.17F, 0.5, 0), 0.9, 1.4, 4.2, 50, 32);
+	private static final Move DIVE = new Move(new Blow("rush", 19, 1.4, 180.0, 3.0F, 0.15F, 0.8, 0), 1.0, 4.5, 11.0, 90, 34, 6);
 
 	private static final Move TIDAL = new Move(new Blow("slam", 24, 3.2, 180.0, 5.0F, 0.0F, 0.8, 0, Blow.BREAKS | Blow.LOW), 1.0, 0.0, 12.0, 170, 40, 0);
 

@@ -27,7 +27,9 @@ import com.phiro.sabercraft.voyage.force.Movable;
  * prop thing e 0 0 4                   something to strike to pieces (flag tmp.broken.e)
  * prop mate kestrel / stay kestrel 2 0 5 / task kestrel 2 0 5 / down kestrel
  * prop friend f 3 0 2                  a townsman who fights beside the player
- * prop mark 0 0 8                      a lamp-lit point for {@code cover}
+ * prop foe a storm 0 0 8 [180]         an enemy of its own group, turned away from the player (180: towards)
+ * prop patrol a -4 0 9 4 0 9           it goes from one to the other
+ * prop wave w storm 2 0 0 12           so many come in there (flag tmp.cleared.w once they are down)
  * </pre>
  */
 final class VoyageProps {
@@ -76,6 +78,15 @@ final class VoyageProps {
 				Fights.hit(s, mate.actor, new com.phiro.sabercraft.voyage.Brain.Hit(com.phiro.sabercraft.voyage.Brain.Kind.BLAST, 500.0F, s.pos(), true));
 			}
 			case "friend" -> Fights.ally(s, "friend." + id, "gunman", at(s, words, 3));
+			case "foe" -> {
+				Where there = at(s, words, 4);
+				Fights.foe(s, id, words[3], there.facing(there.yaw() + 180.0F + (float) number(words, 7, 0.0)));
+			}
+			case "patrol" -> Fights.patrol(s.actor(id), java.util.List.of(at(s, words, 3), at(s, words, 6)));
+			case "wave" -> {
+				Fights.wave(s, id, words[3], (int) number(words, 4, 2), java.util.List.of(at(s, words, 5)));
+				s.set("tmp.wave." + id);
+			}
 			default -> throw new IllegalArgumentException("no such thing to set up: " + what);
 		}
 	}

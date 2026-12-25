@@ -32,6 +32,8 @@ public final class FightData {
 	boolean drawn = true;
 	/** Where the blow that hurts just now comes from. */
 	@Nullable Vec3 hurtFrom;
+	/** When something last hurt the player. */
+	int hurtAt = -1000;
 	String music = "";
 	int musicUntil;
 	int volleyAt = -100;

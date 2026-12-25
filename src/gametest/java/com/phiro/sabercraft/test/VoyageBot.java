@@ -51,6 +51,7 @@ final class VoyageBot {
 		int most = (int) (seconds * 20.0);
 		int since = -1;
 		boolean wrong = false;
+		double raises = 0.0;
 		int strokes = 0;
 		int swing = 0;
 		int guard = 0;
@@ -81,6 +82,8 @@ final class VoyageBot {
 				} else if (since < 0) {
 					since = 0;
 					wrong = this.random.nextDouble() < errs;
+					// (The guard goes up somewhere on the way: late enough and it parries perfectly.)
+					raises = 0.3 + this.random.nextDouble() * (0.6 - errs);
 				} else {
 					since++;
 				}
@@ -97,11 +100,10 @@ final class VoyageBot {
 
 				// A wave runs out from a blow on the ground: over it.
 				if (sight.act != null && sight.act.equals("strike.slam") && slammed < 0 && tick - jumped > 8) {
-					slammed = tick + (int) Math.round(Math.max(1.0, (sight.distance - 2.2) / 0.45)) - 1 + (this.random.nextDouble() < errs ? 5 : 0);
+					slammed = tick + (int) Math.round(Math.max(0.0, (sight.distance - 4.5) / 0.45)) + (this.random.nextDouble() < errs ? 5 : 0);
 				}
 
 				if (slammed >= 0 && tick >= slammed) {
-					this.context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
 					slammed = -1;
 					jumped = tick;
 				}
@@ -116,12 +118,18 @@ final class VoyageBot {
 						// Out of its way: to the side.
 						this.only(GLFW.GLFW_KEY_S, side);
 
-						if (sight.progress > 0.72F) {
-							this.context.getInput().pressKey(sight.act.contains("slam") ? GLFW.GLFW_KEY_SPACE : GLFW.GLFW_KEY_LEFT_ALT);
+						if (sight.act.contains("slam")) {
+							if (sight.progress > 0.88F && tick - jumped > 10) {
+								jumped = tick;
+							}
+						} else if (sight.progress > 0.72F && sight.dash) {
+							this.context.getInput().pressKey(GLFW.GLFW_KEY_LEFT_ALT);
 						}
-					} else {
+					} else if (sight.progress >= raises) {
 						this.only(GLFW.GLFW_KEY_R);
 						guard = 5;
+					} else {
+						this.only(GLFW.GLFW_KEY_S);
 					}
 				} else if (guard > 0) {
 					guard--;
@@ -138,9 +146,17 @@ final class VoyageBot {
 					}
 				}
 
+				// (The jump key has to be down for a tick to be seen.)
+				if (jumped == tick) {
+					this.context.getInput().holdKey(GLFW.GLFW_KEY_SPACE);
+				} else if (jumped == tick - 2) {
+					this.context.getInput().releaseKey(GLFW.GLFW_KEY_SPACE);
+				}
+
 				this.context.waitTick();
 			}
 		} finally {
+			this.context.getInput().releaseKey(GLFW.GLFW_KEY_SPACE);
 			this.release();
 		}
 
