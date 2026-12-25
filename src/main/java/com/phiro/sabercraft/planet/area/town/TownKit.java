@@ -156,6 +156,65 @@ final class TownKit {
 		c.set(x, y, z, stone.stairs(high));
 	}
 
+	/**
+	 * A flight of stairs in a house: the first step at x, y, z (y: the feet below), going {@code rise} cells to {@code way}; {@code wide} cells to
+	 * {@code way.getClockWise()}. Opens the ceiling over it; its underside slopes too.
+	 */
+	static void flight(Canvas c, Family stone, int x, int y, int z, Direction way, int rise, int wide) {
+		Direction side = way.getClockWise();
+
+		for (int w = 0; w < wide; w++) {
+			for (int i = 0; i < rise; i++) {
+				int px = x + way.getStepX() * i + side.getStepX() * w;
+				int pz = z + way.getStepZ() * i + side.getStepZ() * w;
+				c.set(px, y + i, pz, stone.stairs(way));
+
+				if (i > 0) {
+					c.set(px, y + i - 1, pz, stone.stairs(way.getOpposite(), true));
+				}
+
+				c.clear(px, y + i + 1, pz, px, y + i + 3, pz);
+			}
+		}
+	}
+
+	/** Closes what a steep gable (pitch 2) leaves open between its courses: whole tiles under every stair. */
+	static void steep(Canvas c, Family tiles, int x0, int y, int z0, int x1, int z1, int top) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				for (int h = y + 1; h <= top; h++) {
+					if (c.get(x, h, z).is(tiles.stairs) && c.isAir(x, h - 1, z)) {
+						c.set(x, h - 1, z, tiles.full());
+					}
+				}
+			}
+		}
+	}
+
+	/** A wall inside a house with a doorway ({@code gap}: how far along, -1 none), without a door, and a curtain of cords in it. */
+	static void partition(Canvas c, int x0, int y, int z0, int x1, int z1, int high, int gap, Paint paint, BlockState post) {
+		c.fill(x0, y, z0, x1, y + high - 1, z1, paint);
+
+		if (gap < 0) {
+			return;
+		}
+
+		boolean alongX = z0 == z1;
+		int gx = alongX ? x0 + gap : x0;
+		int gz = alongX ? z0 : z0 + gap;
+		c.clear(gx, y, gz, gx, y + 1, gz);
+
+		if (post != null) {
+			c.set(gx, y + 2, gz, Building.axis(post, alongX ? Direction.Axis.X : Direction.Axis.Z));
+		}
+	}
+
+	/** The marks every house has: before its door, inside, and a zone of its rooms. */
+	static void house(Canvas c, int number, double doorX, double doorY, double doorZ, float doorYaw, double inX, double inY, double inZ, float inYaw) {
+		mark(c, "house" + number + ".door", doorX, doorY, doorZ, doorYaw);
+		mark(c, "house" + number + ".in", inX, inY, inZ, inYaw);
+	}
+
 	/** A mark of the town. */
 	static void mark(Canvas c, String name, double x, double y, double z, float yaw) {
 		c.mark("town." + name, x, y, z, yaw);

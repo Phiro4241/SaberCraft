@@ -14,6 +14,11 @@ public final class TownSide {
 	public static void build(Canvas c) {
 		TownGround.build(c);
 		TownTower.build(c);
+		MarketPlace.build(c);
+		HousesNorth.build(c);
+		HousesMarket.build(c);
+		HousesWest.build(c);
+		CantinaHouse.build(c);
 		Building.join(c, 236, 70, 196, 305, 135, 321);
 	}
 }

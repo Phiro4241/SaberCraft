@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.planet;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -368,6 +370,22 @@ public final class Canvas {
 
 	public boolean prop(String id, double x, double y, double z, float yaw, int variant) {
 		return this.prop(PropType.of(id), x, y, z, yaw, variant);
+	}
+
+	/** The props this area has placed so far (those of the overlays are not among them): for changes that touch many, like lamps that go out. */
+	public List<OsmaraMap.Prop> props() {
+		return List.copyOf(this.base.props);
+	}
+
+	/** Whether a point lies in one of the rooms named so far ({@link #zone} with {@code indoors}). */
+	public boolean indoors(double x, double y, double z) {
+		for (OsmaraMap.Zone zone : this.base.zones) {
+			if (zone.indoors() && zone.box().contains(x, y, z)) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private int[] anchorCell(int x, int y, int z) {
