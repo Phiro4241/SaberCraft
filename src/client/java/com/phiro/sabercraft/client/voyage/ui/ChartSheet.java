@@ -239,7 +239,7 @@ final class ChartSheet extends Book {
 			if (x > this.mx0 && x < this.mx1) {
 				ink.down(x, Math.max(this.my0, this.sy(0)), Math.min(this.my1, this.sy(768)), Ink.tone(SALT, 0.055F));
 
-				if (v % 128 == 0 && v > 0) {
+				if (v % 128 == 0 && v > 0 && x < this.mx1 - (this.tight() ? 30.0F : 40.0F)) {
 					ink.middle(String.valueOf((char) ('A' + v / 128 - 1)), x, this.my0 + 4.0F, Ink.tone(SALT, 0.42F), SMALL);
 				}
 			}
@@ -263,7 +263,11 @@ final class ChartSheet extends Book {
 			float t = i / (float) (words.length() - 1);
 			float x = this.sx(404.0 + t * 232.0);
 			float y = this.sy(486.0 - Math.sin(t * Math.PI) * 26.0 - t * 14.0);
-			this.ink.middle(words.substring(i, i + 1), x, y, Ink.tone(TEAL, 0.27F), size);
+
+			// (Not under the scale and the compass.)
+			if (x < this.mx1 - 100.0F * this.zoom - 16.0F || y < this.my1 - 20.0F - size * 9.0F) {
+				this.ink.middle(words.substring(i, i + 1), x, y, Ink.tone(TEAL, 0.27F), size);
+			}
 		}
 	}
 
@@ -533,6 +537,7 @@ final class ChartSheet extends Book {
 		float off = this.area("about", x0, y0, x1, y1);
 		float y = y0 - off;
 		y = this.heading(Words.of("ui.now"), x0, x1 - 4.0F, y + 1.0F) + 1.0F;
+		float under = y;
 
 		for (int pass = 0; pass < 2; pass++) {
 			for (int i = 0; i < quests.size(); i++) {
@@ -574,6 +579,11 @@ final class ChartSheet extends Book {
 
 				y += high + 5.0F;
 			}
+		}
+
+		if (y == under) {
+			// Nothing to be done: one is free.
+			y = ink.block(Words.of("map.free"), x0, y, x1 - x0 - 5.0F, Ink.tone(DIM, 1.0F), SMALL) + 4.0F;
 		}
 
 		int found = this.set("places").size();

@@ -28,6 +28,7 @@ $map.drawing = Die Karte wird gezeichnet ... | Drawing the chart ...
 $map.scale = 100 Schritt | 100 paces
 $map.found = {0} von {1} Orten gefunden | {0} of {1} places found
 $map.choose = Wähl einen Ort, um mehr zu erfahren oder hinzureisen. | Choose a place to learn more or to travel there.
+$map.free = Nichts Dringendes. Die Küste gehört dir. | Nothing urgent. The coast is yours.
 $map.travel = Dorthin reisen | Travel there
 $map.here = Du bist hier | You are here
 $map.ship.back = Zurück zum Schiff | Back to the ship

@@ -70,7 +70,7 @@ public final class Pathfinder implements Feature {
 	}
 
 	/** A place is found (nothing if it was known). */
-	static void found(VoyageSession session, String name) {
+	public static void found(VoyageSession session, String name) {
 		if (!session.progress().places.add(name)) {
 			return;
 		}

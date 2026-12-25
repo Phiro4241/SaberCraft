@@ -10,6 +10,7 @@ import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Games;
+import com.phiro.sabercraft.voyage.Pathfinder;
 import com.phiro.sabercraft.voyage.Shops;
 import com.phiro.sabercraft.voyage.VoyageSession;
 
@@ -22,9 +23,10 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * ui press id                 presses something on the screen;  ui point id: only points at it;  ui ids: what is there (log)
  * ui solve [seconds]          plays the open game to its end
  * ui is book|shop|game|read|chapters|none [seconds]        waits until such a screen (or none) is open, fails otherwise
- * ui chapters                 the choice of the chapter (in the chapter: its menu);  ui title: that of the title screen
+ * ui chapters                 the choice of the chapter (in the chapter: its menu)
+ * ui found place ...          these places are on the chart
  * ui finish m1                a quest is over;  ui replay m1|-: fails unless that mission is played once more (or none)
- * ui lang de|en / ui scale 3 / ui close
+ * ui lang de|en / ui scale 3 / ui size 1280 720 / ui close
  * </pre>
  */
 public final class SheetPlay {
@@ -71,6 +73,15 @@ public final class SheetPlay {
 			case "lamp" -> {
 				context.runOnClient(client -> VoyageClient.send("lamp", ""));
 				context.waitTicks(4);
+			}
+			case "found" -> server.run(s -> {
+				for (int i = 2; i < words.length; i++) {
+					Pathfinder.found(s, words[i]);
+				}
+			});
+			case "size" -> {
+				context.getInput().resizeWindow(Integer.parseInt(first), Integer.parseInt(words[3]));
+				context.waitTicks(5);
 			}
 			case "finds" -> server.run(s -> Finds.forget());
 			case "press" -> {
