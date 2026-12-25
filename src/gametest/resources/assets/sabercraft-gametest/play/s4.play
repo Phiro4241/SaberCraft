@@ -40,10 +40,10 @@ ride drive c 2 1.0 100; shot s4_c_ride
 ride drive c 2 1.0 200
 until at:s4.cfin 30; wait 40; shot s4_c_home; heard 10; through 1 1 1
 until at:s4.light 10; wait 70; shot s4_light1
-ride along 12 508 737 524 729; shot s4_light2
-ride along 12 564 724 604 732; shot s4_light3
-ride along 14 644 724 676 708; shot s4_light4
-ride along 14 688 700 697 696
+ride along 14 520 738 536 740 552 740 564 741; shot s4_light2
+ride along 14 576 743 585 740.5 593 736 606 734.5; shot s4_light3
+ride along 16 624 735 640 736 656 736 668 734.5; shot s4_light4
+ride along 16 678 731 687 726 693 719 696 710 697.5 702 698 696
 until at:s4.boats 30; wait 50; shot s4_boats
 by juna; talk juna; through 1; wait 5
 at 709 ~ 692 -85 12; wait 30; shot s4_ring

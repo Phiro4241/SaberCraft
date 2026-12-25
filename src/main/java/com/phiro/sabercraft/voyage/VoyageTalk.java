@@ -19,6 +19,8 @@ final class VoyageTalk {
 	private final @Nullable Runnable then;
 	private int at;
 	private Script.@Nullable Say line;
+	/** The line whose answers are offered: the one that is said, or another way of saying it. */
+	private Script.Say asks;
 	private List<Script.Answer> shown = List.of();
 	private boolean over;
 
@@ -131,20 +133,77 @@ final class VoyageTalk {
 		return this.talk.id() + "." + say.number() + "." + answer.number();
 	}
 
-	private void say(Script.Say say) {
-		this.line = say;
-		this.shown = new ArrayList<>();
-
-		for (Script.Answer answer : say.answers()) {
-			if (answer.when().test(this.session) && !(answer.once() && this.session.progress.said.contains(this.said(say, answer)))) {
+	private void answers() {
+		for (Script.Answer answer : this.asks.answers()) {
+			if (answer.when().test(this.session) && !(answer.once() && this.session.progress.said.contains(this.said(this.asks, answer)))) {
 				this.shown.add(answer);
 			}
 		}
+	}
 
+	/** A line said in one of several ways ({@code [a] ..} and {@code [!a] ..}) has its answers under the last of them: they belong to whichever is said. */
+	private void lend() {
+		for (int i = this.at; i < this.talk.steps().size() && this.talk.steps().get(i) instanceof Script.Say next && !next.when().test(this.session); i++) {
+			if (!next.answers().isEmpty()) {
+				this.asks = next;
+				this.at = i + 1;
+				this.answers();
+				return;
+			}
+		}
+	}
+
+	/** What was asked before is asked again right after this line ({@code -> ask}): its answers stand under what was said last. */
+	private void again() {
+		int at = this.at;
+
+		for (int i = 0; i < CIRCLES && at < this.talk.steps().size(); i++) {
+			Script.Step step = this.talk.steps().get(at++);
+
+			if (step instanceof Script.Jump jump && jump.when().test(this.session)) {
+				if (!this.talk.labels().containsKey(jump.target())) {
+					return;
+				}
+
+				at = this.talk.labels().get(jump.target());
+
+				if (this.talk.asks(jump.target())) {
+					while (at < this.talk.steps().size() && this.talk.steps().get(at) instanceof Script.Say say) {
+						if (!say.answers().isEmpty()) {
+							this.asks = say;
+							this.at = at + 1;
+							this.answers();
+							return;
+						}
+
+						at++;
+					}
+
+					return;
+				}
+			} else if (step instanceof Script.Say say && say.when().test(this.session) || step instanceof Script.Do now && now.when().test(this.session)) {
+				return;
+			}
+		}
+	}
+
+	private void say(Script.Say say) {
+		this.line = say;
+		this.shown = new ArrayList<>();
+		this.asks = say;
+		this.answers();
 		this.session.run(say.commands());
 
 		if (this.session.talk != this) {
 			return;
+		}
+
+		if (say.answers().isEmpty()) {
+			this.lend();
+
+			if (this.asks == say) {
+				this.again();
+			}
 		}
 
 		Actor speaker = this.session.actor(say.speaker());
@@ -166,9 +225,9 @@ final class VoyageTalk {
 		for (Script.Answer answer : this.shown) {
 			CompoundTag one = new CompoundTag();
 			one.putInt("number", answer.number());
-			one.putString("key", this.talk.id() + "." + say.number() + "." + answer.number());
+			one.putString("key", this.talk.id() + "." + this.asks.number() + "." + answer.number());
 			// (Asked before: shown paler.)
-			one.putBoolean("said", this.session.progress.said.contains(this.said(say, answer)));
+			one.putBoolean("said", this.session.progress.said.contains(this.said(this.asks, answer)));
 			answers.add(one);
 		}
 
@@ -202,7 +261,7 @@ final class VoyageTalk {
 
 		for (Script.Answer one : this.shown) {
 			if (one.number() == answer) {
-				this.session.progress.said.add(this.said(this.line, one));
+				this.session.progress.said.add(this.said(this.asks, one));
 				this.line = null;
 				this.session.run(one.commands());
 

@@ -23,7 +23,7 @@ public final class Light {
 	private static final Vec3 LAMP = new Vec3(724.6, 53.0, 692.1);
 	private static final Vec3 CANS = new Vec3(723.3, 53.0, 687.6);
 	private static final double[] BROW = {700.3, 694.2};
-	private static final double[] WAY = {504, 738, 524, 729, 564, 724, 604, 732, 644, 724, 676, 708, 688, 700, 698, 695.5};
+	private static final double[] WAY = {504, 738, 520, 738, 536, 740, 552, 740, 564, 741, 576, 743, 585, 740.5, 593, 736, 606, 734.5, 624, 735, 640, 736, 656, 736, 668, 734.5, 678, 731, 687, 726, 693, 719, 696, 710, 697.5, 702, 698, 695.5};
 	private static final double[] COMES = {741, 733, 736, 719, 729, 705, 721.5, 698.5};
 	private static final String[] LINES = {"s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
 	/** When (share of the way) she says them. */
