@@ -48,6 +48,8 @@ public final class VoyageProgress {
 	public List<String> journal = new ArrayList<>();
 	public Set<String> places = new LinkedHashSet<>();
 	public Set<String> people = new LinkedHashSet<>();
+	/** The ground one has walked, as the chart keeps it (see {@link Places}). */
+	public String walked = "";
 	/** The last safe place (where one is put back outside a quest's own places, and after a login). */
 	public String safePlace = "";
 	public double safeX;
@@ -86,6 +88,7 @@ public final class VoyageProgress {
 		this.people = new LinkedHashSet<>(this.people == null ? fresh.people : this.people);
 		this.snapshots = new LinkedHashMap<>(this.snapshots == null ? fresh.snapshots : this.snapshots);
 		this.ownDroids = new ArrayList<>(this.ownDroids == null ? fresh.ownDroids : this.ownDroids);
+		this.walked = this.walked == null ? "" : this.walked;
 		this.tracked = this.tracked == null ? "" : this.tracked;
 		this.latest = this.latest == null ? "" : this.latest;
 		this.safePlace = this.safePlace == null ? "" : this.safePlace;

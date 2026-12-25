@@ -1,0 +1,222 @@
+package com.phiro.sabercraft.client.voyage.ui;
+
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
+
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageSounds;
+
+/**
+ * Phase 34: puts a {@link Sheet} on the screen of the game. The world goes on behind it; the bar,
+ * the hand and the crosshair are away meanwhile, and no key used here does anything in the world
+ * after it is closed (see {@code StoryKeys}).
+ */
+public final class SheetScreen extends Screen implements Sheet.Host {
+	private static boolean hid;
+	private final @Nullable Screen before;
+	private Sheet sheet;
+	private long last = Util.getMillis();
+	private int hurt;
+
+	private SheetScreen(Sheet sheet, @Nullable Screen before) {
+		super(Component.empty());
+		this.sheet = sheet;
+		this.before = before;
+		sheet.begin(this);
+	}
+
+	/** Shows it; the way back leads into the world, or to the screen it was opened from. */
+	public static void open(Sheet sheet, @Nullable Screen before) {
+		Minecraft client = Minecraft.getInstance();
+		client.gui.setScreen(new SheetScreen(sheet, before));
+	}
+
+	public static void open(Sheet sheet) {
+		VoyageSounds.play("voyage.ui_open", 0.5F, 1.0F, null);
+		open(sheet, null);
+	}
+
+	public static Screen of(Sheet sheet) {
+		return new SheetScreen(sheet, null);
+	}
+
+	/** The sheet shown now, or null. */
+	public static @Nullable Sheet shown() {
+		return Minecraft.getInstance().gui.screen() instanceof SheetScreen screen ? screen.sheet : null;
+	}
+
+	public static boolean is(@Nullable Screen screen) {
+		return screen instanceof SheetScreen;
+	}
+
+	@Override
+	protected void init() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.level != null && !client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+			hid = true;
+		}
+	}
+
+	@Override
+	public void removed() {
+		Minecraft client = Minecraft.getInstance();
+		this.sheet.ended();
+
+		if (hid && client.gui.hud.isHidden()) {
+			client.gui.hud.toggle();
+		}
+
+		hid = false;
+	}
+
+	@Override
+	public void tick() {
+		this.sheet.ticked();
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.player != null) {
+			// Someone hurts the player: back into the world at once.
+			if (client.player.hurtTime > this.hurt && this.sheet.careful()) {
+				this.onClose();
+				return;
+			}
+
+			this.hurt = client.player.hurtTime;
+		}
+	}
+
+	@Override
+	public void onClose() {
+		Minecraft.getInstance().gui.setScreen(this.before);
+	}
+
+	@Override
+	public boolean isPauseScreen() {
+		return false;
+	}
+
+	@Override
+	public boolean isInGameUi() {
+		return true;
+	}
+
+	@Override
+	public boolean shouldCloseOnEsc() {
+		return false;
+	}
+
+	// --- What the player does -----------------------------------------------------------------------------------
+
+	@Override
+	public boolean keyPressed(KeyEvent event) {
+		this.sheet.keyDown(event.key(), event.hasShiftDown());
+		return true;
+	}
+
+	@Override
+	public boolean keyReleased(KeyEvent event) {
+		this.sheet.keyReleased(event.key());
+		return true;
+	}
+
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+		this.sheet.mouseDown((float) event.x(), (float) event.y(), event.button());
+		return true;
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		this.sheet.mouseUp((float) event.x(), (float) event.y());
+		return true;
+	}
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		this.sheet.mouseDrag((float) event.x(), (float) event.y(), (float) dx, (float) dy);
+		return true;
+	}
+
+	@Override
+	public boolean mouseScrolled(double x, double y, double sideways, double turns) {
+		return this.sheet.mouseWheel((float) x, (float) y, (float) turns);
+	}
+
+	// --- The picture ------------------------------------------------------------------------------------------------
+
+	@Override
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		if (this.minecraft.level == null) {
+			this.extractPanorama(graphics, a);
+		}
+
+		this.extractBlurredBackground(graphics);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		long now = Util.getMillis();
+		float passed = (now - this.last) / 1000.0F;
+		this.last = now;
+		Minecraft client = Minecraft.getInstance();
+		float mx = (float) client.mouseHandler.getScaledXPos(client.getWindow());
+		float my = (float) client.mouseHandler.getScaledYPos(client.getWindow());
+		this.sheet.render(new GameInk(graphics), mx, my, passed);
+	}
+
+	// --- For the sheet ----------------------------------------------------------------------------------------------------
+
+	@Override
+	public void sound(String id, float volume, float pitch) {
+		VoyageSounds.play(id, volume, pitch, null);
+	}
+
+	@Override
+	public void send(String action, String text, CompoundTag data) {
+		VoyageClient.send(action, text, data);
+	}
+
+	@Override
+	public void close() {
+		this.onClose();
+	}
+
+	@Override
+	public void show(Sheet next) {
+		this.sheet.ended();
+		this.sheet = next;
+		next.begin(this);
+	}
+
+	@Override
+	public CompoundTag state() {
+		return VoyageClient.state();
+	}
+
+	@Override
+	public boolean saber(Ink ink, String hilt, String colour, float yaw, float x0, float y0, float x1, float y1) {
+		ink.layer();
+		return ink instanceof GameInk game && SheetFigures.saber(game.graphics(), hilt, colour, yaw, x0, y0, x1, y1);
+	}
+
+	@Override
+	public boolean figure(Ink ink, String outfit, float x0, float y0, float x1, float y1, float mouseX, float mouseY) {
+		ink.layer();
+		return ink instanceof GameInk game && SheetFigures.player(game.graphics(), outfit, x0, y0, x1, y1, mouseX, mouseY);
+	}
+
+	@Override
+	public String key(String name) {
+		return com.phiro.sabercraft.client.voyage.fight.KeyWords.name(name);
+	}
+}

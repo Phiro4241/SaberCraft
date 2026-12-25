@@ -707,6 +707,16 @@ public final class VoyageSession {
 		return this.ruling(stage -> !stage.life) == null;
 	}
 
+	/** Whether the clock stands still (a stage says so). */
+	public boolean still() {
+		return this.ruling(stage -> stage.still) != null;
+	}
+
+	/** Something changed that is saved but not shown. */
+	void keep() {
+		this.unsaved = true;
+	}
+
 	/** Whether one may travel by the map now; else why not (a text key). */
 	public @Nullable String travelRefused() {
 		if (this.film != null || this.talk != null || this.failing > 0) {

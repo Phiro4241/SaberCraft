@@ -1,0 +1,14 @@
+# The hand lamp and the lamps of the coast. (Phase 34)
+
+$use.lamp = Lampe anzünden | Light the lamp
+$lamp.low = Die Glut wird schwach. | The ember is growing weak.
+$lamp.gone = Die Lampe ist aus. | The lamp is out.
+$lamp.empty = Nur noch Asche. An einer brennenden Lampe glüht sie wieder auf. | Only ashes. Near a burning lamp it will glow again.
+$lamp.none = Du hast keine Lampe bei dir. | You have no lamp with you.
+$lamp.lit.1 = Eine von sieben, sagt die Kerbe im Stein. Von irgendwo bellt etwas und läuft davon. | One of seven, says the notch in the stone. Somewhere something barks and runs away.
+$lamp.lit.2 = Zwei. In Kielhafen macht jemand ein Fenster auf, um besser zu sehen. | Two. In Keelhaven somebody opens a window to see better.
+$lamp.lit.3 = Drei. Man könnte jetzt fast eine Linie zwischen ihnen ziehen. | Three. You could almost draw a line between them now.
+$lamp.lit.4 = Vier. Aus der Ferne sehen sie aus wie Boote auf dem Heimweg. | Four. From afar they look like boats on their way home.
+$lamp.lit.5 = Fünf. Jemand hat hier Öl hingestellt. Für die nächste Person, die vorbeikommt. | Five. Somebody has left oil here. For whoever comes by next.
+$lamp.lit.6 = Sechs. Unten im Nebel dreht etwas Großes langsam bei. | Six. Down in the fog something large is slowly turning towards the light.
+$lamp.lit.7 = Sieben. Die alte Küstenlinie steht wieder da. Nur das Wasser fehlt noch. | Seven. The old coastline stands there again. Only the water is missing.

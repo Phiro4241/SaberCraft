@@ -27,6 +27,23 @@ public final class KeyWords {
 			return words;
 		}
 
+		known();
+
+		for (Map.Entry<String, KeyMapping> key : KEYS.entrySet()) {
+			text = text.replace("{" + key.getKey() + "}", "[" + key.getValue().getTranslatedKeyMessage().getString() + "]");
+		}
+
+		return Component.literal(text);
+	}
+
+	/** The name of the key the player has set for something ({@code use}, {@code chart}), or empty. */
+	public static String name(String key) {
+		known();
+		KeyMapping mapping = KEYS.get(key);
+		return mapping == null ? "" : mapping.getTranslatedKeyMessage().getString();
+	}
+
+	private static void known() {
 		if (KEYS.isEmpty()) {
 			var options = Minecraft.getInstance().options;
 			KEYS.put("push", SaberAbilityClient.PUSH_KEY);
@@ -43,12 +60,8 @@ public final class KeyWords {
 			KEYS.put("attack", options.keyAttack);
 			KEYS.put("sneak", options.keyShift);
 			KEYS.put("sprint", options.keySprint);
+			KEYS.put("chart", com.phiro.sabercraft.client.voyage.ui.Sheets.CHART);
+			KEYS.put("handlamp", com.phiro.sabercraft.client.voyage.ui.Sheets.LAMP);
 		}
-
-		for (Map.Entry<String, KeyMapping> key : KEYS.entrySet()) {
-			text = text.replace("{" + key.getKey() + "}", "[" + key.getValue().getTranslatedKeyMessage().getString() + "]");
-		}
-
-		return Component.literal(text);
 	}
 }
