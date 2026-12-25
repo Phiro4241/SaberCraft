@@ -13,11 +13,11 @@ enter m5.forest skill.echo,has.lamp
 wait 6; shots l5_forest 2; wait 20; shot l5_forest_go
 tp ruin.gate; wait 40; shot l5_gate
 enter m5.stones skill.echo,has.lamp
-wait 60; shot l5_stones; use echo.m5.walk; wait 150; shot l5_echo1; wait 120; shot l5_echo2; wait 60; shot l5_echo3
+wait 60; shot l5_stones; tp ruin.echo.2 2.4 0 1.4; look ruin.echo.2; wait 10; use echo.m5.house; wait 60; shot l5_echo1; wait 80; shot l5_echo2; wait 80; shot l5_echo3
 stage m5.lintel; wait 60; shot l5_lintel
 enter m5.trapped skill.echo
 wait 6; shots l5_trapped 2
-wait 60; look 0 -18; shot l5_hold; hold j; wait 40; look 0 -30; wait 30; look 0 -40; shot l5_hold2; until m5.rusk.out 20; let j; wait 30; heard; wait 20; shot l5_t_rusk; through 1 1 1 2 1 1 2
+wait 60; look 0 -18; shot l5_hold; hold j; wait 40; look 0 -30; wait 30; look 0 -40; shot l5_hold2; until m5.rusk.out 20; let j; wait 30; look 0 -35; shot l5_tips; wait 40; key b 3; wait 100; heard; wait 20; shot l5_t_rusk; through 1 1 1 2 1 1 2
 until at:m5.piers 20; wait 80; shot l5_piers
 enter m5.light skill.echo,skill.pull,skill.push,has.lamp
 wait 60; shot l5_light1; tp ruin.mirror.1; wait 10; use m5.mirror.1; wait 60; shot l5_light2; tp ruin.mirror.2; wait 10; use m5.mirror.2; wait 60; shot l5_light3

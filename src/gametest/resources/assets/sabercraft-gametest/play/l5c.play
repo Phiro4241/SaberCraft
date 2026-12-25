@@ -1,0 +1,14 @@
+# To look at once more: the fifth mission, what was changed.
+soft
+lang de
+enter m5.stones skill.echo,has.lamp
+tp ruin.echo.2 2.4 0 1.4; look ruin.echo.2; wait 40; shot l5c_echo0; use echo.m5.house; wait 60; shot l5c_echo1; wait 80; shot l5c_echo2; wait 80; shot l5c_echo3
+tp ruin.echo.3 -2.6 0 2.0; look ruin.echo.3; wait 20; use echo.m5.back; wait 80; shot l5c_echo4; wait 190; shot l5c_echo5
+enter m5.trapped skill.echo
+wait 4; skip; wait 60; look 0 -18; hold j; wait 40; look 0 -30; wait 30; look 0 -40; until m5.rusk.out 20; let j; wait 30; look 0 -35; shot l5c_tips; wait 40; key b 3; wait 60; shot l5c_pushed; heard; wait 20; shot l5c_t_rusk; through 1 1 1 2 1 1 2
+enter m5.mercy skill.pull,skill.push
+wait 60; at 753.2 20 376.2 -128 4; wait 50; shot l5c_mercy1; wait 60; shot l5c_mercy2; use m5.lower; wait 4; shots l5c_spared 3
+enter m5.ring skill.pull,m5.ring.seen
+at 690.4 16 371 0 0; heard; next; wait 20; answer 4; wait 4; shots l5c_disarm 3; heard; wait 24; shot l5c_disarmed
+enter m5.above c2.hale.saved,skill.pull; heard; wait 60; shot l5c_above; through; wait 40; shot l5c_above2
+enter m5.above ch1.opt.prisoner,c2.hale.saved,skill.pull; heard; wait 60; shot l5c_above3; through; wait 40; shot l5c_above4; look @rusk; wait 10; shot l5c_above5

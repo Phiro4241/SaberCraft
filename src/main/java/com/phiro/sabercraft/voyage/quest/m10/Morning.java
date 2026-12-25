@@ -226,9 +226,7 @@ public final class Morning {
 		family(s);
 
 		// Between the harbour office and the long tables.
-		if (!s.has("c2.mira.gone")) {
-			put(s, "mira", 326.6, 86.0, 261.9, -110.0F, "think").hold("mug");
-		}
+		put(s, "mira", 326.6, 86.0, 261.9, -110.0F, "think").hold("mug");
 
 		if (!s.has("c2.oswin.dead")) {
 			put(s, "oswin", 322.4, 86.0, 267.4, -60.0F, "listen");
@@ -513,9 +511,7 @@ public final class Morning {
 		s.cast("rorrak", "falcon:hold.east").pose(Actor.Pose.STAND).act("eat");
 		s.cast("m31", "falcon:hold.ladder");
 
-		if (!s.has("c2.mira.gone")) {
-			s.cast("mira", "falcon:station.seat").pose(Actor.Pose.SIT).act("sleep");
-		}
+		s.cast("mira", "falcon:station.seat").pose(Actor.Pose.SIT).act("sleep");
 
 		if (hale(s)) {
 			Actor hale = s.cast("hale", "falcon:hold.south");
@@ -560,9 +556,7 @@ public final class Morning {
 			rows.add(row("who.tamsin", "tamsin"));
 		}
 
-		if (!s.has("c2.mira.gone")) {
-			rows.add(row("who.mira", "mira"));
-		}
+		rows.add(row("who.mira", "mira"));
 
 		rows.add(row("who.hale", s.has("c2.hale.dead") ? "hale.dead" : "hale"));
 		return rows;
