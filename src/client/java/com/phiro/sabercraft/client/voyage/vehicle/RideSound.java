@@ -106,7 +106,7 @@ public final class RideSound extends AbstractTickableSoundInstance {
 		for (ActorView a : ActorScene.actors()) {
 			boolean boat = a.model.equals("fogboat");
 
-			if (!boat && !a.model.equals("speeder") || a.distance > 48.0 || a.speed < 0.08F || OTHERS.containsKey(a.def.id())) {
+			if (!boat && !a.model.equals("speeder") || a.variant.equals("light") || a.distance > 48.0 || a.speed < 0.08F || OTHERS.containsKey(a.def.id())) {
 				continue;
 			}
 

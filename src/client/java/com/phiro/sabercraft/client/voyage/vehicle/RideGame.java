@@ -28,6 +28,8 @@ final class RideGame {
 	static int place;
 	static int of;
 	static int best;
+	/** Rounds, and which one it is. */
+	static int laps = 1;
 	/** Ticks since the start, -1: not yet. */
 	static int time = -1;
 	/** 3 2 1 0 as last counted, and how long ago. */
@@ -51,6 +53,12 @@ final class RideGame {
 
 	static void init() {
 		VoyageClient.on("ride.game", RideGame::word);
+	}
+
+	/** The round the next gate belongs to. */
+	static int lap() {
+		int each = Math.max(1, (GATES.size() - 1) / laps);
+		return Math.min(laps, (Math.max(1, gate) - 1) / each + 1);
 	}
 
 	static boolean racing() {
@@ -84,6 +92,7 @@ final class RideGame {
 				of = tag.getIntOr("of", 1);
 				place = of;
 				best = tag.getIntOr("best", 0);
+				laps = Math.max(1, tag.getIntOr("laps", 1));
 				ghost = tag.getIntArray("ghost").orElse(new int[0]);
 				gate = 1;
 				gateAge = 1000;

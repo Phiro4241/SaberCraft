@@ -270,6 +270,11 @@ public final class Quest {
 			return this;
 		}
 
+		/** Whether one may go where one likes meanwhile. */
+		public boolean travels() {
+			return this.travel;
+		}
+
 		/** The residents stay at home while it goes on (the quest has the town to itself). */
 		public Stage empty() {
 			this.life = false;

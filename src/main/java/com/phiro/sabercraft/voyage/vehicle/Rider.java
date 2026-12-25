@@ -30,6 +30,10 @@ public final class Rider {
 	public double along;
 	/** How fast it drives: 1 as fast as the speeder goes without a boost. */
 	public double pace = 1.0;
+	/** Drives a race: boosts wherever it is straight enough and brakes late; pace 1 is about as well as the course can be driven. */
+	public boolean racer;
+	/** Not faster than that, whatever its pace (0: it stops). */
+	public double limit = 10.0;
 	/** Drives beside the line, blocks to the right. */
 	public double lane;
 	public boolean finished;
@@ -83,7 +87,7 @@ public final class Rider {
 
 		if (!level.isLoaded(BlockPos.containing(this.body.pos()))) {
 			// Far from everybody: it goes along the line, nobody sees how.
-			this.along += this.pace * 0.5;
+			this.along += Math.min(this.pace, this.limit) * 0.5;
 			Vec3 to = this.course.at(this.along);
 			OsmaraMap map = OsmaraMap.get();
 			double y = Math.max(to.y, map.surface((int) to.x, (int) to.z) + 1.0);
@@ -127,9 +131,16 @@ public final class Rider {
 
 		double steer = Mth.clamp(off / 24.0, -1.0, 1.0);
 		double bend = this.course.bend(this.along);
-		double top = this.pace * Mth.clamp(1.28 - bend / 95.0, 0.42, 1.0) * (Math.abs(off) > 50.0 ? 0.5 : 1.0);
-		double throttle = this.finished ? -0.6 : speed > top * this.body.tune().speed() * 1.25 ? -1.0 : Math.min(1.0, top);
-		boolean boost = !this.finished && this.pace > 1.0 && bend < 28.0 && Math.abs(off) < 14.0;
+		double pace = Math.min(this.pace, this.limit);
+		double top = pace * Mth.clamp(1.28 - bend / 95.0, 0.42, 1.0) * (Math.abs(off) > 50.0 ? 0.5 : 1.0);
+		double throttle = this.finished || top <= 0.0 ? speed > 0.15 ? -0.6 : 0.0 : speed > top * this.body.tune().speed() * 1.25 ? -1.0 : Math.min(1.0, top);
+		boolean boost = !this.finished && pace > 1.0 && bend < 28.0 && Math.abs(off) < 14.0;
+
+		if (this.racer && !this.finished && pace > 0.0) {
+			double most = pace * Mth.clamp(1.80 - bend / 62.0, 0.60, 1.62) * (Math.abs(off) > 50.0 ? 0.5 : 1.0);
+			throttle = speed > most + 0.22 ? -1.0 : speed > most ? 0.0 : 1.0;
+			boost = speed < most && most > 0.95 && Math.abs(off) < 16.0;
+		}
 
 		if (this.jolt > 0) {
 			this.jolt--;
@@ -141,13 +152,13 @@ public final class Rider {
 		this.body.tick(level, RideBody.Surface.NONE, throttle, steer, boost, false);
 
 		// Pace over 1 is a better speeder, as far as its boost does not do it.
-		if (!this.finished && this.pace > 1.0 && !boost) {
-			this.body.vx *= 1.0 + (this.pace - 1.0) * 0.02;
-			this.body.vz *= 1.0 + (this.pace - 1.0) * 0.02;
+		if (!this.racer && !this.finished && pace > 1.0 && !boost) {
+			this.body.vx *= 1.0 + (pace - 1.0) * 0.02;
+			this.body.vz *= 1.0 + (pace - 1.0) * 0.02;
 		}
 
 		// Stuck: back onto the line a little further on.
-		this.stuck = speed < 0.12 && !this.finished && this.jolt == 0 ? this.stuck + 1 : 0;
+		this.stuck = speed < 0.12 && !this.finished && top > 0.2 && this.jolt == 0 ? this.stuck + 1 : 0;
 
 		if (this.stuck > 45 || this.body.y < s.origin().getY() + this.course.at(this.along).y - 14.0) {
 			this.stuck = 0;

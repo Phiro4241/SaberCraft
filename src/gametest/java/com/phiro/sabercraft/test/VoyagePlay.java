@@ -710,6 +710,15 @@ public final class VoyagePlay {
 					}
 				});
 			}
+			// ride lap a 2 kesh twin: one race on a course with so many rounds, driven by itself; tells everybody's times.
+			case "lap" -> {
+				java.util.List<String> rivals = java.util.List.of(words).subList(4, words.length);
+				this.server(s -> com.phiro.sabercraft.voyage.Vehicles.race(s, com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), rivals,
+						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
+				this.drive(words[2], Integer.parseInt(words[3]), 1.0, 200);
+			}
+			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end.
+			case "drive" -> this.drive(words[2], (int) number(words, 3, 1), number(words, 4, 1.0), number(words, 5, 200));
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			default -> throw new IllegalArgumentException("no such ride");
@@ -764,6 +773,48 @@ public final class VoyagePlay {
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException(e);
 		}
+	}
+
+	/** Drives along a course as somebody would who knows it: looks ahead, boosts where it is straight. skill 1: well, less: brakes more. */
+	private void drive(String name, int laps, double skill, double seconds) {
+		var course = com.phiro.sabercraft.voyage.vehicle.Course.of(name).laps(laps);
+		double[] along = {0.0};
+		boolean[] rode = {false};
+
+		for (int i = 0; i < seconds * 20.0; i++) {
+			String state = this.compute(s -> !com.phiro.sabercraft.voyage.Vehicles.playing(s) ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
+
+			if (state.equals("over") && rode[0]) {
+				break;
+			}
+
+			rode[0] |= !state.equals("over");
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null) {
+					return;
+				}
+
+				Vec3 here = b.pos().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+				along[0] = course.follow(here, along[0]);
+				Vec3 aim = course.at(Math.min(course.length(), along[0] + 2.5 + b.speed() * 5.0));
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(aim.x - here.x), aim.z - here.z)) - b.yaw);
+				double bend = course.bend(along[0]);
+				double top = net.minecraft.util.Mth.clamp(1.9 - bend / 60.0, 0.55, 2.0) * skill;
+				boolean go = b.speed() < top;
+				boolean boost = bend < 26.0 * skill && Math.abs(off) < 14.0 && b.speed() < top;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(go, b.speed() > top + 0.3, off < -3.0F, off > 3.0F, false, false, boost);
+			});
+
+			if (i % 200 == 0) {
+				SaberCraft.LOGGER.info("PLAY drives: {}", state);
+			}
+
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
 	}
 
 	/** ride along seconds x z x z ...: steers from point to point with the keys. */

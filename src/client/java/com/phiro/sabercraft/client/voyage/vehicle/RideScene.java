@@ -78,7 +78,7 @@ final class RideScene {
 			Vec3 at = ride.pos(partial).subtract(corner);
 			boolean mine = RideClient.body == ride;
 			float bob = ride.boat || !mine ? 0.0F : 0.018F * (float) Math.sin(seconds * 3.1) * (1.0F - Math.min(1.0F, (float) ride.speed()));
-			boolean lamp = mine && dark(ride.pos());
+			boolean lamp = mine && RideClient.lamp && dark(ride.pos());
 			float power = mine ? Mth.lerp(partial, RideClient.power0, RideClient.power) : 0.0F;
 			b.push().translate(at.x, at.y + bob, at.z).rotateY(-ride.yaw(partial)).rotateX(ride.pitch(partial)).rotateZ(ride.roll(partial));
 
@@ -337,7 +337,7 @@ final class RideScene {
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 
 		for (ActorView a : ActorScene.actors()) {
-			if (a.model.equals("speeder") && a.distance < 70.0 && a.speed > 0.15F) {
+			if (a.model.equals("speeder") && !a.variant.equals("light") && a.distance < 70.0 && a.speed > 0.15F) {
 				double yaw = Math.toRadians(a.yaw);
 				Vec3 way = new Vec3(-Math.sin(yaw) * a.speed, 0.0, Math.cos(yaw) * a.speed);
 				dust(client.level, corner.add(a.x, a.y, a.z), way, a.yaw, 0.0, a.speed > 1.15F, a.distance < 30.0 ? 1.0 : 0.5);

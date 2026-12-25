@@ -21,7 +21,8 @@ public final class Features {
 			new Travel(),
 			new Lamps(),
 			new Call(),
-			new Wardrobe());
+			new Wardrobe(),
+			new com.phiro.sabercraft.voyage.quest.s4.Rerun());
 
 	private Features() {
 	}

@@ -37,6 +37,8 @@ public final class RideClient implements Seat.Holder {
 	static boolean lock;
 	static boolean hold;
 	static boolean fog;
+	/** Whether its lamp burns in the dark. */
+	static boolean lamp = true;
 	static int paint;
 	/** 0..1: how hard the engine works (for its sound and fire). */
 	static float power;
@@ -91,6 +93,7 @@ public final class RideClient implements Seat.Holder {
 			case "keys" -> RideHud.keys(boating());
 			case "lock" -> lock = tag.getBooleanOr("lock", false);
 			case "hold" -> hold = tag.getBooleanOr("hold", false);
+			case "lamp" -> lamp = tag.getBooleanOr("lamp", true);
 			case "fog" -> fog = tag.getBooleanOr("fog", false);
 			case "push" -> {
 				Vec3 way = VoyageClient.at(tag);
