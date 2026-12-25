@@ -11,13 +11,13 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.ImmersionConfig;
+import com.phiro.sabercraft.client.voyage.ui.GameInk;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
 
 /**
  * Phase 34: a conversation of the second chapter: the world stays in sight, the view turns to who
@@ -26,7 +26,6 @@ import com.phiro.sabercraft.client.ImmersionConfig;
  */
 public final class TalkScreen extends Screen {
 	private static final float[] RATE = {0.9F, 1.6F, 3.2F};
-	private static final int WIDE = 400;
 
 	/** An answer offered. */
 	private record Answer(int number, String key, boolean said) {
@@ -49,6 +48,10 @@ public final class TalkScreen extends Screen {
 	private int selected;
 	private long looked = net.minecraft.util.Util.getMillis();
 	private final List<int[]> boxes = new ArrayList<>();
+	/** When the line stood there whole (ticks of this screen), and how much each answer glows. */
+	private int wholeAt;
+	private float[] lit = new float[0];
+	private long drawn;
 	private static int open;
 	private static int openBefore;
 	private static int lines;
@@ -148,6 +151,10 @@ public final class TalkScreen extends Screen {
 	@Override
 	public void tick() {
 		this.age++;
+
+		if (this.typing()) {
+			this.wholeAt = this.age;
+		}
 
 		if (this.sent >= 0) {
 			this.sent++;
@@ -342,91 +349,38 @@ public final class TalkScreen extends Screen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		this.view();
-		float in = Mth.clamp((this.age + a) / 8.0F, 0.0F, 1.0F);
-		int bar = Math.round(in * Math.min(22, this.height / 14));
-		graphics.fill(0, 0, this.width, bar, 0xF0000000);
-		graphics.fillGradient(0, this.height * 2 / 5, this.width, this.height, 0x00000000, Math.round(in * 0xC8) << 24 | 0x03060A);
 	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractRenderState(graphics, mouseX, mouseY, a);
-		int wide = Math.min(this.width - 40, WIDE);
-		int left = (this.width - wide) / 2;
-		List<FormattedText> rows = this.font.splitIgnoringLanguage(Component.literal(this.words), wide);
-		List<List<FormattedCharSequence>> offered = new ArrayList<>();
-		int answersHigh = 0;
-
-		for (Answer answer : this.answers) {
-			List<FormattedCharSequence> parts = this.font.split(VoyageClient.text(answer.key), wide - 26);
-			offered.add(parts);
-			answersHigh += parts.size() * 10 + 4;
-		}
-
-		int bottom = this.height - 26;
-		int top = bottom - answersHigh - (answersHigh > 0 ? 8 : 0) - rows.size() * 11 - 16;
-		int alpha = Math.round(Mth.clamp((this.age + a) / 6.0F, 0.0F, 1.0F) * 255.0F);
+		String who = "";
 
 		if (!this.scene()) {
-			Component who = this.name.isEmpty() ? VoyageHud.name(this.speaker) : VoyageClient.text(this.name);
-
-			if (this.radio()) {
-				who = Component.translatable("sabercraft.story.dialog.comlink", who);
-			}
-
-			int tint = VoyageHud.colour(this.speaker, this.radio());
-			graphics.text(this.font, who, left, top, alpha << 24 | tint);
-			graphics.fill(left, top + 11, left + Math.min(wide, this.font.width(who) + 18), top + 12, alpha / 2 << 24 | tint);
+			Component name = this.name.isEmpty() ? VoyageHud.name(this.speaker) : VoyageClient.text(this.name);
+			who = this.radio() ? Component.translatable("sabercraft.story.dialog.comlink", name).getString() : name.getString();
 		}
 
-		int y = top + 17;
-		int still = (int) this.shown;
+		boolean whole = !this.typing() && this.sent < 0;
+		List<HudArt.Offer> offers = this.answers.stream().map(answer -> new HudArt.Offer(VoyageClient.text(answer.key).getString(), answer.said)).toList();
+		long now = net.minecraft.util.Util.getMillis();
+		float passed = Math.min(4.0F, (now - this.drawn) / 50.0F);
+		this.drawn = now;
 
-		for (FormattedText row : rows) {
-			String text = row.getString();
-
-			if (still <= 0) {
-				break;
-			}
-
-			graphics.text(this.font, text.length() <= still ? text : text.substring(0, still), left, y, alpha << 24 | (this.scene() ? 0xAEB8C6 : this.radio() ? 0xD6E6FA : 0xF2F0EA));
-			still -= text.length() + 1;
-			y += 11;
+		if (this.lit.length != offers.size()) {
+			this.lit = new float[offers.size()];
 		}
 
+		for (int i = 0; i < this.lit.length; i++) {
+			this.lit[i] += ((i == this.selected ? 1.0F : 0.0F) - this.lit[i]) * Math.min(1.0F, passed * 0.45F);
+		}
+
+		GameInk ink = new GameInk(graphics);
+		List<float[]> at = HudArt.talk(ink, new HudArt.Talk(who, VoyageHud.colour(this.speaker, this.radio()), this.radio(), this.scene(), this.words, (int) this.shown, offers, this.lit,
+				whole ? this.age - this.wholeAt + a : -1.0F, Mth.clamp((this.age + a) / 6.0F, 0.0F, 1.0F)), (this.age + a) / 20.0F);
+		ink.layer();
 		this.boxes.clear();
-		y = top + 16 + rows.size() * 11 + 8;
-
-		if (!this.typing() && this.sent < 0) {
-			for (int i = 0; i < offered.size(); i++) {
-				List<FormattedCharSequence> parts = offered.get(i);
-				int high = parts.size() * 10 + 4;
-				boolean on = i == this.selected;
-				this.boxes.add(new int[] {left - 6, y - 2, left + wide, y + high - 2});
-
-				if (on) {
-					graphics.fillGradient(left - 6, y - 2, left + wide, y + high - 2, 0x40E8B060, 0x18E8B060);
-					graphics.fill(left - 6, y - 2, left - 4, y + high - 2, 0xFFE8B868);
-				}
-
-				graphics.text(this.font, Integer.toString(i + 1), left, y, on ? 0xFFE8B868 : 0xFF6C7686);
-
-				for (int r = 0; r < parts.size(); r++) {
-					graphics.text(this.font, parts.get(r), left + 14, y + r * 10, on ? 0xFFFFFFFF : this.answers.get(i).said ? 0xFF7C8696 : 0xFFB8C2D0);
-				}
-
-				y += high;
-			}
-
-			if (this.answers.isEmpty() && this.age / 8 % 2 == 0) {
-				int mx = left + wide - 8;
-				int my = this.height - 20;
-				graphics.fill(mx, my, mx + 7, my + 1, 0xFFE8B868);
-				graphics.fill(mx + 1, my + 1, mx + 6, my + 2, 0xFFE8B868);
-				graphics.fill(mx + 2, my + 2, mx + 5, my + 3, 0xFFE8B868);
-				graphics.fill(mx + 3, my + 3, mx + 4, my + 4, 0xFFE8B868);
-			}
-		}
+		at.forEach(box -> this.boxes.add(new int[] {Math.round(box[0]), Math.round(box[1]), Math.round(box[2]), Math.round(box[3])}));
 	}
 
 	// --- For the tests ----------------------------------------------------------------------------------------------

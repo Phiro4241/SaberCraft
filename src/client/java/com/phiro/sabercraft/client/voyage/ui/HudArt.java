@@ -303,4 +303,113 @@ public final class HudArt {
 		SheetHud.thought(ink, words, in);
 		ink.pop();
 	}
+
+	/** An answer one may give. */
+	public record Offer(String words, boolean said) {
+	}
+
+	/** What stands low in the picture in a conversation. {@code shown}: how many letters by now; {@code since}: ticks since the line was whole, below 0: not yet; {@code lit}: how much each answer glows. */
+	public record Talk(String name, int colour, boolean radio, boolean scene, String words, int shown, List<Offer> offers, float[] lit, float since, float in) {
+	}
+
+	/** A conversation: who speaks, the words, the answers. Returns where the answers are (x0, y0, x1, y1), none while they are not there. */
+	public static List<float[]> talk(Ink ink, Talk talk, float time) {
+		List<float[]> boxes = new ArrayList<>();
+		float wide = Math.min(ink.width - 44.0F, 400.0F);
+		float left = Math.round((ink.width - wide) / 2.0F);
+		List<String> rows = ink.split(talk.words, wide, Ink.TEXT);
+		List<List<String>> offered = new ArrayList<>();
+		float answersHigh = 0.0F;
+
+		for (Offer offer : talk.offers) {
+			List<String> parts = ink.split(offer.words, wide - 34.0F, Ink.TEXT);
+			offered.add(parts);
+			answersHigh += parts.size() * 10.0F + 8.0F;
+		}
+
+		float bottom = ink.height - 22.0F;
+		float top = Math.round(bottom - answersHigh - (answersHigh > 0.0F ? 9.0F : 0.0F) - rows.size() * 11.0F - 17.0F);
+		int words = talk.scene ? 0xA9BBBB : talk.radio ? 0xD2E6EE : 0xF0F1E9;
+		hush(ink, talk.in, top);
+		ink.push().pale(talk.in);
+
+		if (!talk.scene) {
+			float w = ink.engravedWidth(talk.name, Ink.TEXT, 1.0F);
+			ink.glow(left - 7.0F, top + 3.8F, 9.0F, Ink.tone(talk.colour, 0.30F));
+			ink.diamond(left - 7.0F, top + 3.8F, 2.6F, Ink.tone(talk.colour, 1.0F));
+			ink.engraved(talk.name, left, top, Ink.tone(talk.colour, 1.0F), Ink.TEXT, 1.0F);
+			ink.sweep(left - 7.0F, top + 11.0F, left + w + 70.0F, top + 11.0F + ink.dot, Ink.tone(talk.colour, 0.6F), Ink.tone(talk.colour, 0.0F));
+
+			if (talk.radio) {
+				boolean speaks = talk.since < 0.0F;
+
+				for (int i = 0; i < 7; i++) {
+					float tall = speaks ? 1.0F + 3.4F * (float) Math.abs(Math.sin(time * (5.0F + i * 1.3F) + i * 1.9F)) : 0.8F;
+					ink.line(left + w + 9.0F + i * 2.6F, top + 3.8F - tall, left + w + 9.0F + i * 2.6F, top + 3.8F + tall, 0.9F, Ink.tone(talk.colour, speaks ? 0.7F : 0.4F));
+				}
+			}
+		}
+
+		float y = top + 17.0F;
+		int still = talk.shown;
+
+		for (String row : rows) {
+			if (still <= 0) {
+				break;
+			}
+
+			ink.text(row.length() <= still ? row : row.substring(0, still), left, y, Ink.tone(words, 1.0F), Ink.TEXT);
+			still -= row.length() + 1;
+			y += 11.0F;
+		}
+
+		y = top + 17.0F + rows.size() * 11.0F + 7.0F;
+
+		if (talk.since >= 0.0F && offered.isEmpty()) {
+			// It goes on: a small lamp that sinks and rises.
+			float x = left + wide - 5.0F;
+			float down = ink.height - 17.0F + 1.6F * (float) Math.sin(time * 3.4F);
+			ink.glow(x, down, 8.0F, Ink.tone(Sheet.LAMP, 0.35F));
+			ink.path(new float[] {x - 4.0F, down - 1.8F, x, down + 2.2F, x + 4.0F, down - 1.8F}, false, 1.3F, Ink.tone(Sheet.LAMP, 1.0F));
+		}
+
+		for (int i = 0; i < offered.size() && talk.since >= 0.0F; i++) {
+			// (One after the other, but all of them at once to be chosen.)
+			float come = Math.clamp((talk.since - i * 1.6F) / 5.0F, 0.0F, 1.0F);
+			float on = i < talk.lit.length ? talk.lit[i] : 0.0F;
+			List<String> parts = offered.get(i);
+			float high = parts.size() * 10.0F + 8.0F;
+			boxes.add(new float[] {left - 9.0F, y, left + wide, y + high});
+			ink.push().move((1.0F - come) * -7.0F, 0.0F).pale(come);
+
+			if (on > 0.01F) {
+				ink.sweep(left - 9.0F, y + 0.5F, left + wide, y + high - 0.5F, Ink.tone(Sheet.LAMP, 0.24F * on), Ink.tone(Sheet.LAMP, 0.02F * on));
+				ink.fill(left - 9.0F, y + 0.5F, left - 7.5F, y + high - 0.5F, Ink.tone(Sheet.LAMP, on));
+			}
+
+			boolean said = talk.offers.get(i).said;
+			int tone = Ink.mix(said ? 0x6F8786 : 0xB4C6C2, 0xFFFFFF, on) & 0xFFFFFF;
+			ink.glass(left - 1.0F, y + 2.5F, left + 11.0F, y + 13.5F, 2.0F, Ink.tone(Sheet.LAMP, 0.08F + 0.20F * on), Ink.tone(0x04141A, 0.45F));
+			ink.edge(left - 1.0F, y + 2.5F, left + 11.0F, y + 13.5F, 2.0F, Ink.tone(on > 0.5F ? Sheet.LAMP : Sheet.SALT, said ? 0.22F : 0.35F + 0.5F * on));
+			ink.middle(Integer.toString(i + 1), left + 5.3F, y + 4.5F, Ink.tone(Ink.mix(said ? 0x6F8786 : 0xA9BBBB, Sheet.LAMP, on) & 0xFFFFFF, 1.0F), Ink.TEXT);
+
+			for (int r = 0; r < parts.size(); r++) {
+				ink.text(parts.get(r), left + 18.0F, y + 4.5F + r * 10.0F, Ink.tone(tone, 1.0F), Ink.TEXT);
+			}
+
+			ink.pop();
+			y += high;
+		}
+
+		ink.pop();
+		return boxes;
+	}
+
+	/** The dark that rises from below in a conversation (to a little above the words), and the bar on top. */
+	private static void hush(Ink ink, float in, float top) {
+		float low = Math.min(ink.height * 0.62F, top + 14.0F);
+		ink.fill(0.0F, 0.0F, ink.width, in * Math.min(22.0F, ink.height / 14.0F), 0xF0000000);
+		ink.fall(0.0F, low - ink.height * 0.28F, ink.width, low, Ink.tone(0x031014, 0.0F), Ink.tone(0x031014, 0.58F * in));
+		ink.fall(0.0F, low, ink.width, ink.height, Ink.tone(0x031014, 0.58F * in), Ink.tone(0x020A0D, 0.90F * in));
+	}
 }

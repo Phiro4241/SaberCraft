@@ -18,6 +18,7 @@ final class Samples {
 		return switch (name) {
 			case "icons" -> new IconSheet();
 			case "hud" -> new HudSheet(how);
+			case "talk" -> new TalkSheet(how);
 			case "chart", "journal", "finds", "abilities", "looks" -> {
 				host.state(state(how));
 				Book.told(chart(how));
@@ -294,6 +295,31 @@ final class Samples {
 	}
 
 	/** All signs, large and small. */
+	/** A conversation: {@code ask}, {@code say}, {@code radio}, {@code scene}. */
+	private static final class TalkSheet extends Sheet {
+		private final String how;
+
+		TalkSheet(String how) {
+			this.how = how;
+		}
+
+		@Override
+		protected void draw() {
+			String words = switch (this.how) {
+				case "say" -> "Ich habe das Licht nicht ausgemacht. Ich habe nur niemandem gesagt, dass es aus war. Das ist ein Unterschied, auf den ich zweiundzwanzig Jahre lang bestanden habe.";
+				case "radio" -> "Die Flut steigt in einer Stunde. Ich sage das nur, weil du dann nasse Füße hast und ich die Matten.";
+				case "scene" -> "Draußen zieht jemand ein Boot über Kies, das es seit Jahren nicht mehr gibt.";
+				default -> "Und was willst du hier? Der Hafen hat seit dem Frühjahr niemanden mehr gebraucht.";
+			};
+			List<HudArt.Offer> offers = this.how.equals("ask") ? List.of(new HudArt.Offer("Eine Werkstatt. Und jemanden, der keine Fragen stellt.", false),
+					new HudArt.Offer("Ich suche ein Boot.", true), new HudArt.Offer("Das Lied. Woher kennst du das Lied, das du eben gesummt hast, als du dachtest, es hört keiner zu?", false),
+					new HudArt.Offer("Nichts. Schon gut.", false)) : List.of();
+			boolean radio = this.how.equals("radio");
+			HudArt.talk(this.ink, new HudArt.Talk(radio ? "Kom: M31" : "Ilka Brenn", radio ? 0xE8C860 : 0xE8B868, radio, this.how.equals("scene"), words, radio ? 60 : 999, offers,
+					new float[] {0.0F, 0.0F, 1.0F, 0.0F}, radio ? -1.0F : 40.0F, 1.0F), this.time);
+		}
+	}
+
 	/** What stands over the world while one walks: {@code goals}, {@code title}, {@code voices}, {@code hold}. */
 	private static final class HudSheet extends Sheet {
 		private final String how;
