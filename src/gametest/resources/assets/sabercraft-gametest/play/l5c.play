@@ -1,7 +1,7 @@
 # To look at once more: the fifth mission, what was changed.
 soft
 lang de
-enter m5.stones skill.echo,has.lamp
+enter m5.light skill.echo,has.lamp
 tp ruin.echo.2 2.4 0 1.4; look ruin.echo.2; wait 40; shot l5c_echo0; use echo.m5.house; wait 60; shot l5c_echo1; wait 80; shot l5c_echo2; wait 80; shot l5c_echo3
 tp ruin.echo.3 -2.6 0 2.0; look ruin.echo.3; wait 20; use echo.m5.back; wait 80; shot l5c_echo4; wait 190; shot l5c_echo5
 enter m5.trapped skill.echo

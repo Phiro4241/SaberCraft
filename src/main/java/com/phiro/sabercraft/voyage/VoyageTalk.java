@@ -12,11 +12,15 @@ import org.jspecify.annotations.Nullable;
 final class VoyageTalk {
 	/** Lines worked through at once without one being said: the script goes round in circles. */
 	private static final int CIRCLES = 200;
+	/** Whoever is further away than that does not take part. */
+	private static final double REACH = 24.0;
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
 	private final List<String> people;
 	private final @Nullable Runnable then;
+	/** Those who stood by when it began (somebody may be named who is elsewhere in this story). */
+	private final List<String> here = new ArrayList<>();
 	private int at;
 	private Script.@Nullable Say line;
 	private List<Script.Answer> shown = List.of();
@@ -39,7 +43,13 @@ final class VoyageTalk {
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && !actor.down()) {
+			if (!this.near(actor)) {
+				continue;
+			}
+
+			this.here.add(key);
+
+			if (!actor.down()) {
 				if (actor.brain == null && actor.walking()) {
 					actor.stop();
 				}
@@ -62,20 +72,31 @@ final class VoyageTalk {
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && !actor.down() && actor.attentive) {
+			if (this.near(actor) && !actor.down() && actor.attentive) {
 				actor.lookAt(this.session.eye(), 10.0F, false);
 			}
 		}
 
-		// Taken away (put in another place by something else): it is over.
-		for (String key : this.people) {
+		// Taken away, the player or all of the others (put in another place by something else): it is over. Those who only left the scene are no reason.
+		boolean away = false;
+
+		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > 24.0) {
-				this.close(true);
+			if (this.near(actor)) {
 				return;
 			}
+
+			away |= actor != null && actor.place.equals(this.session.place());
 		}
+
+		if (away) {
+			this.close(true);
+		}
+	}
+
+	private boolean near(@Nullable Actor actor) {
+		return actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) <= REACH;
 	}
 
 	/** Works on through the script to the next line that is said. */
