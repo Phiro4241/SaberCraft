@@ -114,7 +114,7 @@ final class Berth {
 					{298.0, 372.4, 0, 4}, {306.0, 374.6, 40, 6}, {289.4, 334.4, 60, 8}};
 
 			for (double[] b : banks) {
-				c.prop("oq_mist", b[0], c.ground(b[0], b[1], F + 1), b[1], (float) b[2], (int) b[3]);
+				c.prop("oq_mist", b[0], b[1] > 369 && b[0] < 312 ? F + 0.6 : F, b[1], (float) b[2], (int) b[3]);
 			}
 		});
 	}

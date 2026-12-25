@@ -284,7 +284,7 @@ final class Houses {
 				for (int y = F; y <= ridge + 2; y++) {
 					double line = y >= top ? 331.4 : y >= up ? 333.2 : y == up - 1 ? 333.9 : wall ? 334.5 + Math.max(0, F + 3 - y) * 2.4 : 300;
 
-					if (z > line + ragged && !(y == F && wall) || !wall && y < up - 1 && z > 333 && y > F && c.get(x, y, z).isSolidRender()) {
+					if (z > line + ragged && !(y == F && wall) || y >= F + 2 && z > 333 || !wall && y < up - 1 && z > 333 && y > F && c.get(x, y, z).isSolidRender()) {
 						c.air(x, y, z);
 					}
 				}
@@ -309,7 +309,7 @@ final class Houses {
 
 
 		for (int z = 336; z <= 338; z++) {
-			c.set(304, F + 2, z, Building.axis(Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState(), Direction.Axis.Z));
+			c.set(304, F + 1, z, Building.axis(Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState(), Direction.Axis.Z));
 		}
 		Building.join(c, x0 - 2, F, z0 - 2, x1 + 3, ridge + 2, z1 + 2);
 		Changes.drift(c, 308.4, 338.4, 2.2, 2.0, 0.6, F + 2);

@@ -288,7 +288,7 @@ public final class QuayHouse {
 		vault(c, 288, CELLAR, 351, 289, CELLAR + 2, 351);
 
 		// Rounded shoulders; a side niche with a bench.
-		for (int z = 323; z <= 346; z++) {
+		for (int z = 323; z <= 343; z++) {
 			if (Noise.hash(1, y, z, 612) < 0.9F) {
 				c.set(288, y + 2, z, OsmaraBlocks.QUAY.stairs(W, true));
 				c.set(289, y + 2, z, OsmaraBlocks.QUAY.stairs(E, true));
@@ -296,7 +296,7 @@ public final class QuayHouse {
 		}
 
 		vault(c, 290, y, 333, 292, y + 2, 336);
-		c.clear(290, y, 333, 290, y + 1, 336);
+		c.clear(289, y, 333, 290, y + 1, 336);
 		c.prop("bench_wood", 292.3, y, 334.9, 90, 0);
 		c.prop("doll", 292.2, y + 0.45, 334.4, 80, 9);
 		c.prop("lantern_off", 291.6, y, 333.6, 20, 1);
@@ -319,7 +319,7 @@ public final class QuayHouse {
 		// The water: it came through the floor and stayed. Only the way along the wall is still dry.
 		for (int x = X0 + 1; x < X1; x++) {
 			for (int z = Z0 + 1; z < Z1; z++) {
-				boolean dry = z <= 353 && x <= 290 || x <= 290 && z <= 361 && x >= 289 || z >= 359 && z <= 361 && x <= 295 || z >= 361 && x <= 295 && x >= 292;
+				boolean dry = x <= 290 && z <= 361 || z >= 359 && z <= 361 && x <= 295 || z >= 361 && x <= 295 && x >= 292;
 				boolean post = (x == 298 || x == 304) && (z == 357 || z == 362);
 
 				if (post) {
@@ -382,18 +382,18 @@ public final class QuayHouse {
 		c.clear(290, ATTIC - 1, 363, 291, ATTIC - 1, 364);
 		c.set(292, ATTIC - 1, 364, OsmaraBlocks.DRIFTWOOD.topSlab());
 		// Salt blew in: through the door, the broken panes, the hole in the roof.
-		Changes.drift(c, 293.5, 353.4, 3.0, 2.6, 0.3, GROUND + 2);
-		Changes.drift(c, 288.0, 354.0, 1.6, 1.8, 0.3, GROUND + 2);
-		Changes.drift(c, 301.5, 353.2, 2.6, 1.8, 0.28, GROUND + 1);
-		Changes.drift(c, 296.5, 366.6, 1.8, 1.6, 0.25, GROUND + 1);
-		Changes.drift(c, 303.0, 366.4, 2.6, 1.6, 0.25, GROUND + 1);
-		Changes.drift(c, 289.0, 353.0, 2.0, 1.8, 0.25, FIRST + 2);
-		Changes.drift(c, 301.5, 353.4, 2.0, 1.6, 0.25, FIRST + 1);
-		Changes.drift(c, 289.5, 365.6, 2.6, 2.0, 0.3, FIRST + 1);
-		Changes.drift(c, 301.4, 353.6, 2.2, 2.0, 0.3, SECOND + 1);
-		Changes.drift(c, 290.4, 364.4, 2.6, 2.2, 0.35, SECOND + 2);
-		Changes.drift(c, 291.0, 363.4, 4.0, 2.6, 0.7, ATTIC + 2);
-		Changes.drift(c, 306.6, 359.6, 2.6, 2.2, 0.35, ATTIC + 2);
+		Changes.drift(c, 293.5, 353.4, 3.3, 2.9, 0.18, GROUND + 2);
+		Changes.drift(c, 288.0, 354.0, 1.8, 2.0, 0.18, GROUND + 2);
+		Changes.drift(c, 301.5, 353.2, 2.9, 2.0, 0.17, GROUND + 1);
+		Changes.drift(c, 296.5, 366.6, 2.0, 1.8, 0.15, GROUND + 1);
+		Changes.drift(c, 303.0, 366.4, 2.9, 1.8, 0.15, GROUND + 1);
+		Changes.drift(c, 289.0, 353.0, 2.2, 2.0, 0.15, FIRST + 2);
+		Changes.drift(c, 301.5, 353.4, 2.2, 1.8, 0.15, FIRST + 1);
+		Changes.drift(c, 289.5, 365.6, 2.9, 2.2, 0.18, FIRST + 1);
+		Changes.drift(c, 301.4, 353.6, 2.4, 2.2, 0.18, SECOND + 1);
+		Changes.drift(c, 290.4, 364.4, 2.9, 2.4, 0.21, SECOND + 2);
+		Changes.drift(c, 291.0, 363.4, 4.4, 2.9, 0.42, ATTIC + 2);
+		Changes.drift(c, 306.6, 359.6, 2.9, 2.4, 0.21, ATTIC + 2);
 	}
 
 	/** Where the storm took the tiles. */

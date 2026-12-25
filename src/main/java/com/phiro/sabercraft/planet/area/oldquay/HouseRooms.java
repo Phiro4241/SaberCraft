@@ -435,15 +435,28 @@ final class HouseRooms {
 		this.put("crate_wood", 299.6, y, 363.4, 15, 1);
 		this.put("crate_open", 301.0, y, 363.6, 0, 4);
 		this.put("cradle", 288.4, y, 357.6, 30, 0);
-		this.put("mast", 297.8, y - 6.4, 361.8, 0, 1);
+		
 		this.put("figurehead", 287.5, y + 0.9, 358.4, -90, 0);
 		this.put("bed_child", 289.2, y, 361.4, 70, 2);
 		this.put("books_stack", 306.0, y, 357.4, 0, 2);
-		this.put("net_heap", 296.4, y, 363.8, 0, 0);
+		this.put("net_heap", 299.0, y, 365.0, 0, 0);
 		this.put("rug_long", 304.4, y, 360.2, 0, 1);
 		this.put("oars", 299.6, y, 356.2, 0, 1);
 		this.put("toy_boat", 304.8, y + 0.42, 359.0, 30, 7);
 		this.lamp("lantern", 303.9, y + 0.42, 359.6, 0, 1);
+		// A theatre between the chimneys: a stage of crates, five cushions, tickets on the floor.
+		this.put("stage_set", 295.8, y, 361.4, 0, 1);
+		this.put("cushions", 295.0, y, 363.4, 180, 1);
+		this.put("stool", 296.4, y, 363.0, 0, 2);
+		this.put("chest", 293.6, y, 361.6, 60, 1);
+		this.put("oq_papers", 295.2, y, 362.4, 0, 3);
+		this.put("crate_stack", 298.6, y, 355.0, 0, 1);
+		this.put("bed_iron", 290.6, y, 355.6, 90, 4);
+		this.put("chair_arm", 292.6, y, 361.0, -60, 0);
+		this.put("doll", 292.6, y + 0.44, 361.0, -60, 3);
+		this.put("clock_stand", 300.6, y, 357.8, -120, 0);
+		this.put("wardrobe", 289.0, y, 359.6, -70, 1);
+		this.put("screen", 298.0, y, 361.2, 20, 0);
 		this.lamp("candles", 305.9, y, 361.8, 0, 2);
 		this.now("nest", 288.2, y, 363.6, 0, 1);
 		this.now("feathers", 290.0, y, 362.6, 0, 2);
@@ -452,9 +465,11 @@ final class HouseRooms {
 	private void cellar() {
 		double y = CELLAR;
 		this.put("shelf_jars", 294.0, y + 1.3, 359.5, 0, 1);
-		this.put("rope_coil", 289.6, y, 354.6, 0, 1);
-		this.put("crate_wood", 290.3, y, 356.4, 10, 0);
-		this.put("crate_small", 290.2, y + 0.9, 356.3, 40, 1);
+		this.put("rope_coil", 290.4, y, 354.6, 0, 1);
+		this.put("crate_wood", 287.6, y, 356.4, 10, 0);
+		this.put("shelf_jars", 287.5, y + 1.2, 358.6, -90, 3);
+		this.put("barrel", 287.6, y, 360.4, 0, 1);
+		this.put("crate_small", 287.6, y + 0.9, 356.3, 40, 1);
 		this.put("shelf_jars", 302.0, y + 1.0, 353.5, 0, 2);
 		this.put("shelf_jars", 305.5, y + 1.0, 353.5, 0, 4);
 		this.put("shelf_tools", 308.5, y + 1.0, 358.5, 90, 0);
@@ -464,7 +479,7 @@ final class HouseRooms {
 		this.put("toy_boat", 299.0, y - 0.12, 358.4, 100, 3);
 		this.put("toy_boat", 295.4, y - 0.12, 356.0, 190, 6);
 		this.put("tide_mark", 293.5, y + 0.6, 353.5, 0, 0);
-		this.put("anchor", 288.0, y, 353.6, 90, 1);
+		this.put("anchor", 287.4, y, 353.7, -90, 1);
 		this.put("vines_hung", 300.5, GROUND - 3, 362.5, 0, 5);
 		this.lamp("lantern", 294.6, y, 361.4, 0, 2);
 

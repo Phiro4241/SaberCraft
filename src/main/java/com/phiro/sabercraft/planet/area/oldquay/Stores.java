@@ -3,6 +3,7 @@ package com.phiro.sabercraft.planet.area.oldquay;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Building.Door;
@@ -93,10 +94,18 @@ final class Stores {
 		c.fill(321, F + 4, z1, 327, F + 4, z1, Building.axis(beam, Direction.Axis.X));
 		c.set(322, F + 3, z1, OsmaraBlocks.DRIFTWOOD.stairs(W, true));
 		c.set(326, F + 3, z1, OsmaraBlocks.DRIFTWOOD.stairs(E, true));
-		c.fill(322, F, z1 + 1, 322, F + 2, z1 + 2, OsmaraBlocks.BOATWOOD.fence);
-		c.fill(322, F, z1 + 1, 322, F + 2, z1 + 1, OsmaraBlocks.BOATWOOD.full());
-		c.fill(322, F, z1 + 2, 322, F + 1, z1 + 2, OsmaraBlocks.BOATWOOD.full());
-		c.clear(322, F + 2, z1 + 2, 322, F + 2, z1 + 2);
+
+		for (int y = F; y <= F + 2; y++) {
+			leaf(c, 321, y, z1 + 1, W);
+			leaf(c, 327, y, z1 + 1, E);
+			leaf(c, 321, y, z1 + 2, W);
+
+			// (The upper corner of the other leaf is gone.)
+			if (y < F + 2) {
+				leaf(c, 327, y, z1 + 2, E);
+			}
+		}
+
 		Building.door(c, Door.PLAIN, x0, F, 331, W, s, 1);
 		ajar(c, s);
 		Building.window(c, Window.WIDE, 318, up + 1, z1, S, s, 2);
@@ -173,6 +182,11 @@ final class Stores {
 		c.mark("oldquay.warehouse.nest", 331.4, up, 335.4, 160);
 		c.mark("find.oldquay.3", 331.2, up, 334.2, 90);
 		c.zone("in.oldquay.warehouse", x0, F - 1, z0, x1 + 1, ridge + 1, z1 + 1, true);
+	}
+
+	/** A piece of a gate that stands open, as a thin panel on the side away from {@code facing}. */
+	private static void leaf(Canvas c, int x, int y, int z, Direction facing) {
+		c.set(x, y, z, OsmaraBlocks.BOATWOOD.trapdoor.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing).setValue(BlockStateProperties.OPEN, true));
 	}
 
 	/** What people had packed: rows of it, some on top of others, each with a number nobody called. */
@@ -296,7 +310,7 @@ final class Stores {
 		Building.window(c, Window.PORTHOLE, x0, F + 1, 363, W, s, 3);
 		Building.window(c, Window.SHUTTERED, 328, F + 1, z1, S, s, 4);
 		c.air(326, top, z1);
-		Building.ladder(c, 326, F, z1 + 1, S, top);
+		Building.ladder(c, 326, F, z1 + 1, S, top - 1);
 		Building.weather(c, x0, F, z0, x1, top, z1, 0.6, 3482);
 		Building.join(c, x0 - 1, F, z0 - 2, x1 + 1, top + 2, z1 + 1);
 		c.prop("table_plank", 328.9, F, 363.6, 90, 0);
