@@ -243,6 +243,7 @@ final class HousesNorth {
 		c.prop("meal", 253.4, y + 0.77, 221.9, 0, 3);
 		c.prop("meal", 254.4, y + 0.77, 221.3, 180, 2);
 		c.prop("soup_pot", 253.9, y + 0.77, 221.6, 30, 1);
+		c.prop("rug_big", 251.4, y, 223.4, 0, 2);
 		TownKit.seat(c, "bench_wood", 253.9, y, 222.75, 180, 0, "house3.table.seat");
 		TownKit.seat(c, "chair_wood", 253.5, y, 220.5, 0, 1, "house3.table2.seat");
 		TownKit.seat(c, "chair_wood", 252.4, y, 221.6, -90, 1, null);

@@ -139,7 +139,7 @@ final class TownChanges {
 
 	/** Soot on the ground round a point: black in the middle, only dirty at the rim. */
 	private static void scorch(Canvas c, double cx, double cz, double radius, int seed) {
-		Paint black = Canvas.mix(seed, Blocks.COAL_BLOCK, Blocks.BLACKSTONE);
+		Paint black = Canvas.mix(seed, Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.CRACKED_NETHER_BRICKS);
 		Paint dirty = Canvas.mix(seed + 1, Blocks.BLACKSTONE, OsmaraBlocks.SHELFSTONE_DARK, Blocks.CRACKED_NETHER_BRICKS, OsmaraBlocks.COBBLES_WET);
 
 		for (int x = (int) Math.floor(cx - radius); x <= cx + radius; x++) {
