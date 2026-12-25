@@ -103,7 +103,8 @@ public final class Voyage {
 				return !session.filming() && !session.talking() && !session.failing();
 			}
 
-			return true;
+			// Nor while one waits to be let in and cannot see a thing.
+			return !WAITING.containsKey(entity.getUUID());
 		});
 	}
 
@@ -493,14 +494,19 @@ public final class Voyage {
 			}
 		}
 
-		if (!WAITING.isEmpty() && OsmaraMap.get().ready()) {
+		if (!WAITING.isEmpty() && (OsmaraMap.get().ready() || !OsmaraWorld.building())) {
 			for (UUID id : List.copyOf(WAITING.keySet())) {
 				ServerPlayer player = server.getPlayerList().getPlayer(id);
 
 				if (player == null) {
 					WAITING.remove(id);
-				} else {
+				} else if (OsmaraMap.get().ready()) {
 					now(player);
+				} else {
+					// (It could not be built: nobody is left standing before a shut curtain.)
+					WAITING.remove(id);
+					curtain(player, false);
+					player.sendSystemMessage(Component.translatable(Script.PREFIX + "chap.failed"), true);
 				}
 			}
 		}

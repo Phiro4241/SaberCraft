@@ -60,6 +60,11 @@ public final class OsmaraWorld {
 		}
 	}
 
+	/** Whether it is being built right now. */
+	public static synchronized boolean building() {
+		return builder != null && builder.isAlive();
+	}
+
 	/** Fills a new chunk of the planet's dimension. (On the world's own workers.) */
 	public static void fill(ChunkAccess chunk) {
 		ChunkPos pos = chunk.getPos();
