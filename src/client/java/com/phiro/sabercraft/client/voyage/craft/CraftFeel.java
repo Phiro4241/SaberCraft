@@ -1,0 +1,165 @@
+package com.phiro.sabercraft.client.voyage.craft;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.jspecify.annotations.Nullable;
+
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.vehicle.RideSound;
+import com.phiro.sabercraft.client.voyage.vehicle.Seat;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
+
+/** Phase 34: what the player feels of ships and lifts: they are solid, a lift takes one along, engines and winches are heard. */
+public final class CraftFeel {
+	/** The lift the player stands on (its number, 0: none) and how high it was a tick ago. */
+	private static int lift;
+	private static double high;
+	/** Where every ship and lift was a tick ago. */
+	private static final Map<Integer, Vec3> BEFORE = new HashMap<>();
+	private static final Map<Integer, RideSound> VOICES = new HashMap<>();
+	private static final Map<Integer, Double> SPEED = new HashMap<>();
+
+	private CraftFeel() {
+	}
+
+	public static void init() {
+		Craft.client = to -> {
+			if (!VoyageClient.active()) {
+				return;
+			}
+
+			Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+
+			for (ActorView a : ActorScene.actors()) {
+				to.accept(new Craft.Standing(a.def.look(), a.state(), corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.speed > 0.05F));
+			}
+		};
+		ClientTickEvents.END_CLIENT_TICK.register(CraftFeel::tick);
+	}
+
+	private static void tick(Minecraft client) {
+		LocalPlayer player = client.player;
+
+		if (player == null || client.isPaused() || !VoyageClient.active()) {
+			lift = 0;
+
+			if (!VoyageClient.active()) {
+				BEFORE.clear();
+				VOICES.clear();
+				SPEED.clear();
+			}
+
+			return;
+		}
+
+		BEFORE.keySet().removeIf(id -> ActorScene.actor(id) == null);
+		VOICES.keySet().removeIf(id -> ActorScene.actor(id) == null);
+		SPEED.keySet().removeIf(id -> ActorScene.actor(id) == null);
+		boolean carried = false;
+
+		for (ActorView a : ActorScene.actors()) {
+			boolean ship = a.model.equals("falcon") || a.model.equals("freighter") || a.model.equals("shuttle") || a.model.equals("skiff") || a.model.equals("xwing");
+
+			if (!ship && !a.model.equals("lift")) {
+				continue;
+			}
+
+			int id = a.def.id();
+			Vec3 now = new Vec3(a.x, a.y, a.z);
+			Vec3 before = BEFORE.put(id, now);
+			double moved = before == null ? 0.0 : now.distanceTo(before);
+			SPEED.merge(id, moved, (old, m) -> old + (m - old) * 0.3);
+
+			if (ship) {
+				voice(client, a, "voyage.ship_loop", 1.0);
+				continue;
+			}
+
+			voice(client, a, "voyage.lift_loop", 0.0);
+
+			if (before != null && !Seat.taken() && moved < 2.0 && carry(player, a, now, before)) {
+				carried = true;
+			}
+		}
+
+		if (!carried) {
+			lift = 0;
+		}
+	}
+
+	/** The floor of a lift takes the player along (a tick ahead, as what is drawn goes from tick to tick). */
+	private static boolean carry(LocalPlayer player, ActorView a, Vec3 now, Vec3 before) {
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+		double angle = Math.toRadians(-a.yaw);
+		double dx = player.getX() - corner.x - now.x;
+		double dz = player.getZ() - corner.z - now.z;
+		double x = dx * Math.cos(angle) - dz * Math.sin(angle);
+		double z = dx * Math.sin(angle) + dz * Math.cos(angle);
+		double feet = player.getY() - corner.y - now.y;
+
+		if (Math.abs(x) > 2.25 || Math.abs(z) > 2.25 || feet < -1.2 || feet > 1.0) {
+			return false;
+		}
+
+		boolean known = lift == a.def.id();
+
+		if (!player.onGround() && !(known && player.getDeltaMovement().y < 0.05 && feet < 0.5) || feet > 0.6 && !known) {
+			return known;
+		}
+
+		lift = a.def.id();
+		Vec3 step = now.subtract(before);
+
+		if (step.lengthSqr() < 1.0E-8 && Math.abs(feet) < 0.02) {
+			return true;
+		}
+
+		player.setPos(player.getX() + step.x, corner.y + now.y + step.y, player.getZ() + step.z);
+		player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.0, 1.0));
+		player.setOnGround(true);
+		player.resetFallDistance();
+		return true;
+	}
+
+	/** An engine's or a winch's voice while it works; idle: how much of it is heard of a ship that only hangs there. */
+	private static void voice(Minecraft client, ActorView a, String sound, double idle) {
+		int id = a.def.id();
+		boolean ship = idle > 0.0;
+
+		if (VOICES.containsKey(id) || VOICES.size() >= 6 || a.distance > (ship ? 120.0 : 40.0) || !works(a, ship)) {
+			return;
+		}
+
+		RideSound voice = new RideSound(sound, false, () -> {
+			ActorView now = ActorScene.actor(id);
+			return now != null && VoyageClient.active();
+		}, s -> {
+			ActorView now = ActorScene.actor(id);
+
+			if (now == null) {
+				return;
+			}
+
+			double speed = SPEED.getOrDefault(id, 0.0);
+			// (Large ships are heard further than a sound usually is: it comes from nearer by.)
+			Vec3 eye = client.gameRenderer.mainCamera().position();
+			Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(now.x, now.y + (ship ? 3.0 : 1.0), now.z);
+			s.at(ship ? eye.add(at.subtract(eye).scale(0.14)) : at);
+			s.set(!works(now, ship) ? 0.0 : ship ? 0.35 + 0.55 * now.memory[1] : Math.min(1.0, speed * 14.0), ship ? 0.80 + 0.25 * Math.min(1.0, speed) + 0.02 * Math.floorMod(id, 7) : 0.9 + speed);
+		});
+		VOICES.put(id, voice);
+		client.getSoundManager().play(voice);
+	}
+
+	private static boolean works(@Nullable ActorView a, boolean ship) {
+		return a != null && (ship ? (a.state() & 2) != 0 || a.speed > 0.05F || a.progress() > 0.05F : SPEED.getOrDefault(a.def.id(), 0.0) > 0.004);
+	}
+}

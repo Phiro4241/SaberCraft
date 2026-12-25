@@ -271,7 +271,8 @@ public final class RideBody {
 		boolean was = this.flying;
 
 		if (gap < t.hover + (this.boat ? 0.35 : 0.75) && !(this.vy > 0.12 && this.sinceJump < 8)) {
-			double push = (t.hover - gap) * t.spring * (gap < t.hover ? 1.6 : 0.75);
+			// (Far below the fog's surface a boat comes up calmly, however deep it was.)
+			double push = Math.min(t.hover - gap, 2.5) * t.spring * (gap < t.hover ? 1.6 : 0.75);
 			this.vy += (push - this.vy * t.damp) * dt;
 			this.flying = false;
 
@@ -376,6 +377,7 @@ public final class RideBody {
 	private static List<VoxelShape> shapes(Level level, AABB around) {
 		List<VoxelShape> list = new java.util.ArrayList<>();
 		level.getBlockCollisions(null, around).forEach(list::add);
+		Craft.forRide(level, around, list);
 		return list;
 	}
 

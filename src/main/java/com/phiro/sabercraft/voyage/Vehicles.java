@@ -383,6 +383,12 @@ public final class Vehicles implements Feature {
 		}
 
 		if (!r.on) {
+			if (com.phiro.sabercraft.voyage.vehicle.Craft.onLift(s)) {
+				// (A lift carries the player on their own side.)
+				s.player().noPhysics = true;
+				s.player().resetFallDistance();
+			}
+
 			return;
 		}
 

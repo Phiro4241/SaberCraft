@@ -147,8 +147,8 @@ public final class Falcon {
 
 		// The round lids in the middle.
 		b.white().fit(FAL_METAL);
-		b.cylinder(new Vector3f(0.0F, 5.70F, 0.0F), new Vector3f(0.0F, 0.16F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
-		b.cylinder(new Vector3f(0.0F, 2.62F, 0.0F), new Vector3f(0.0F, -0.10F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
+		b.can(new Vector3f(0.0F, 5.70F, 0.0F), new Vector3f(0.0F, 0.16F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
+		b.can(new Vector3f(0.0F, 2.62F, 0.0F), new Vector3f(0.0F, -0.10F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
 	}
 
 	private static void lip(MeshBuilder b, float s0, float c0, float s1, float c1, float y, boolean top) {
@@ -258,11 +258,11 @@ public final class Falcon {
 		// The passage out to it, then the tube and its nose of glass.
 		int sides = detail > 0 ? 14 : 8;
 		b.white().fit(FAL_HULL_A);
-		b.cylinder(new Vector3f(-7.4F, 4.0F, 3.4F), new Vector3f(-4.0F, 0.15F, 1.9F), 1.05F, 1.15F, sides, 5.0F, false, false);
+		b.can(new Vector3f(-7.4F, 4.0F, 3.4F), new Vector3f(-4.0F, 0.15F, 1.9F), 1.05F, 1.15F, sides, 5.0F, false, false);
 		b.fit(FAL_HULL_B);
-		b.cylinder(new Vector3f(-11.6F, 4.18F, 4.4F), new Vector3f(0.0F, 0.0F, 3.0F), 1.30F, 1.36F, sides, 6.0F, true, false);
-		b.fit(FAL_METAL).cylinder(new Vector3f(-11.6F, 4.18F, 7.4F), new Vector3f(0.0F, 0.0F, 0.22F), 1.44F, 1.44F, sides, 6.0F, true, true);
-		b.fit(FAL_COCKPIT_GLASS).cylinder(new Vector3f(-11.6F, 4.18F, 7.6F), new Vector3f(0.0F, 0.0F, 2.1F), 1.36F, 0.62F, sides, 2.0F, false, true);
+		b.can(new Vector3f(-11.6F, 4.18F, 4.4F), new Vector3f(0.0F, 0.0F, 3.0F), 1.30F, 1.36F, sides, 6.0F, true, false);
+		b.fit(FAL_METAL).can(new Vector3f(-11.6F, 4.18F, 7.4F), new Vector3f(0.0F, 0.0F, 0.22F), 1.44F, 1.44F, sides, 6.0F, true, true);
+		b.fit(FAL_COCKPIT_GLASS).can(new Vector3f(-11.6F, 4.18F, 7.6F), new Vector3f(0.0F, 0.0F, 2.1F), 1.36F, 0.62F, sides, 2.0F, false, true);
 
 		if (detail > 0) {
 			b.fit(FAL_METAL).colour(0xC2BCB0);
@@ -273,13 +273,13 @@ public final class Falcon {
 				b.pipe(0.055F, 4, -11.6F + s * 1.38F, 4.18F + c * 1.38F, 7.6F, -11.6F + s * 0.63F, 4.18F + c * 0.63F, 9.72F);
 			}
 
-			b.cylinder(new Vector3f(-11.6F, 4.18F, 8.72F), new Vector3f(0.0F, 0.0F, 0.09F), 1.02F, 0.98F, sides, 6.0F, false, false);
+			b.can(new Vector3f(-11.6F, 4.18F, 8.72F), new Vector3f(0.0F, 0.0F, 0.09F), 1.02F, 0.98F, sides, 6.0F, false, false);
 			b.white();
 		}
 
 		if (lamps) {
 			b.layer(Layer.GLOW).fullBright().fit(FAL_COCKPIT_GLASS).colour(Speeder.shade(0xFFE2B0, 0.30F));
-			b.cylinder(new Vector3f(-11.6F, 4.18F, 7.6F), new Vector3f(0.0F, 0.0F, 2.1F), 1.37F, 0.63F, sides, 2.0F, false, true);
+			b.can(new Vector3f(-11.6F, 4.18F, 7.6F), new Vector3f(0.0F, 0.0F, 2.1F), 1.37F, 0.63F, sides, 2.0F, false, true);
 			b.layer(Layer.SOLID).worldLight().white();
 		}
 	}
@@ -287,9 +287,9 @@ public final class Falcon {
 	/** The round locks on both sides. */
 	private static void collars(MeshBuilder b, int detail) {
 		for (int side = -1; side <= 1; side += 2) {
-			b.white().fit(FAL_HULL_GREEBLE).cylinder(new Vector3f(side * 9.8F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 1.9F, 0.0F, 0.0F), 1.25F, 1.20F, detail > 0 ? 14 : 8, 5.0F, false, false);
-			b.fit(FAL_METAL).cylinder(new Vector3f(side * 11.6F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 0.3F, 0.0F, 0.0F), 1.34F, 1.34F, detail > 0 ? 14 : 8, 5.0F, true, true);
-			b.fit(FAL_WALL_PAD).cylinder(new Vector3f(side * 11.88F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 0.06F, 0.0F, 0.0F), 0.95F, 0.95F, detail > 0 ? 14 : 8, 5.0F, false, true);
+			b.white().fit(FAL_HULL_GREEBLE).can(new Vector3f(side * 9.8F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 1.9F, 0.0F, 0.0F), 1.25F, 1.20F, detail > 0 ? 14 : 8, 5.0F, false, false);
+			b.fit(FAL_METAL).can(new Vector3f(side * 11.6F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 0.3F, 0.0F, 0.0F), 1.34F, 1.34F, detail > 0 ? 14 : 8, 5.0F, true, true);
+			b.fit(FAL_WALL_PAD).can(new Vector3f(side * 11.88F, 3.95F, side < 0 ? -0.6F : 0.0F), new Vector3f(side * 0.06F, 0.0F, 0.0F), 0.95F, 0.95F, detail > 0 ? 14 : 8, 5.0F, false, true);
 		}
 	}
 
@@ -344,7 +344,7 @@ public final class Falcon {
 			for (float[] v : vents) {
 				float r = (float) Math.hypot(v[0], v[1]);
 				float y = top(r) - 0.06F;
-				b.white().fit(FAL_METAL).cylinder(new Vector3f(v[0], y, v[1]), new Vector3f(0.0F, 0.22F, 0.0F), 0.98F, 0.92F, 14, 4.0F, false, false);
+				b.white().fit(FAL_METAL).can(new Vector3f(v[0], y, v[1]), new Vector3f(0.0F, 0.22F, 0.0F), 0.98F, 0.92F, 14, 4.0F, false, false);
 				b.ring(v[0], y + 0.22F, v[1], 0.72F, 0.92F, 14, true);
 				b.fit(FAL_HULL_VENTS).colour(0x6A665E).ring(v[0], y + 0.12F, v[1], 0.0F, 0.74F, 14, true);
 			}
@@ -377,7 +377,7 @@ public final class Falcon {
 	}
 
 	private static void dish(MeshBuilder b, float seconds, int detail) {
-		b.fit(FAL_METAL).colour(0xC2BCB0).cylinder(new Vector3f(4.6F, 5.0F, 5.0F), new Vector3f(0.0F, 0.75F, 0.0F), 0.75F, 0.55F, 10, 3.0F, false, true);
+		b.fit(FAL_METAL).colour(0xC2BCB0).can(new Vector3f(4.6F, 5.0F, 5.0F), new Vector3f(0.0F, 0.75F, 0.0F), 0.75F, 0.55F, 10, 3.0F, false, true);
 		b.box(4.35, 5.7, 4.85, 4.85, 6.5, 5.25);
 		b.white().push().translate(4.6, 6.75, 5.1).rotateY(8.0F * (float) Math.sin(seconds * 0.21)).rotateX(58.0F);
 		b.fit(FAL_DISH).twoSided(true);
@@ -408,9 +408,9 @@ public final class Falcon {
 	/** A gunner's place: a ring, a dome of glass, four barrels. */
 	private static void guns(MeshBuilder b, float y, float up, float seconds, int detail) {
 		b.push().translate(0.0, y, 0.0);
-		b.fit(FAL_HULL_VENTS).white().cylinder(new Vector3f(0.0F, 0.0F, 0.0F), new Vector3f(0.0F, up * 0.42F, 0.0F), 1.45F, 1.25F, 16, 5.0F, false, false);
+		b.fit(FAL_HULL_VENTS).white().can(new Vector3f(0.0F, 0.0F, 0.0F), new Vector3f(0.0F, up * 0.42F, 0.0F), 1.45F, 1.25F, 16, 5.0F, false, false);
 		b.rotateY(30.0F * (float) Math.sin(seconds * 0.17) + (up < 0.0F ? 12.0F : 0.0F));
-		b.fit(FAL_COCKPIT_GLASS).cylinder(new Vector3f(0.0F, up * 0.40F, 0.0F), new Vector3f(0.0F, up * 0.42F, 0.0F), 1.22F, 0.72F, 12, 3.0F, false, true);
+		b.fit(FAL_COCKPIT_GLASS).can(new Vector3f(0.0F, up * 0.40F, 0.0F), new Vector3f(0.0F, up * 0.42F, 0.0F), 1.22F, 0.72F, 12, 3.0F, false, true);
 		b.fit(FAL_METAL).colour(0xB8B2A6);
 
 		for (int side = -1; side <= 1; side += 2) {

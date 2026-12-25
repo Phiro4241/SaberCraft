@@ -98,7 +98,7 @@ public final class Fighters {
 
 			if (crew) {
 				b.fit(ShipsTiles.FIGHTER).dome(new Vector3f(0.0F, 0.80F, -1.55F), 0.27F, 10, 4, 0.0F, 90.0F * net.minecraft.util.Mth.DEG_TO_RAD);
-				b.colour(stripes).cylinder(new Vector3f(0.0F, 0.72F, -1.55F), new Vector3f(0.0F, 0.10F, 0.0F), 0.275F, 0.275F, 10, 2.0F, false, false).white();
+				b.colour(stripes).can(new Vector3f(0.0F, 0.72F, -1.55F), new Vector3f(0.0F, 0.10F, 0.0F), 0.275F, 0.275F, 10, 2.0F, false, false).white();
 				b.layer(Layer.GLOW).fullBright().fit(WHITE).colour(0x68C0FF).box(-0.05, 0.90, -1.315, 0.05, 0.97, -1.29);
 				b.layer(Layer.SOLID).worldLight().white();
 			}
@@ -167,9 +167,9 @@ public final class Fighters {
 		// Engine on the wing's root.
 		float ey = up * 0.42F;
 		int sides = detail > 1 ? 12 : 7;
-		b.fit(ShipsTiles.FIGHTER).cylinder(new Vector3f(s * 1.02F, ey, -2.6F), new Vector3f(0.0F, 0.0F, 1.7F), 0.40F, 0.44F, sides, 3.0F, false, false);
-		b.fit(ShipsTiles.INTAKE).cylinder(new Vector3f(s * 1.02F, ey, -0.92F), new Vector3f(0.0F, 0.0F, 0.06F), 0.46F, 0.46F, sides, 1.0F, false, true);
-		b.fit(ShipsTiles.FIGHTER_DARK).cylinder(new Vector3f(s * 1.02F, ey, -4.3F), new Vector3f(0.0F, 0.0F, 1.7F), 0.25F, 0.36F, sides, 3.0F, false, false);
+		b.fit(ShipsTiles.FIGHTER).can(new Vector3f(s * 1.02F, ey, -2.6F), new Vector3f(0.0F, 0.0F, 1.7F), 0.40F, 0.44F, sides, 3.0F, false, false);
+		b.fit(ShipsTiles.INTAKE).can(new Vector3f(s * 1.02F, ey, -0.92F), new Vector3f(0.0F, 0.0F, 0.06F), 0.46F, 0.46F, sides, 1.0F, false, true);
+		b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(s * 1.02F, ey, -4.3F), new Vector3f(0.0F, 0.0F, 1.7F), 0.25F, 0.36F, sides, 3.0F, false, false);
 		float flicker = 0.92F + 0.08F * (float) Math.sin(seconds * 37.0 + side * 2.0 + up);
 		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Speeder.shade(0xFFB0A0, 0.12F + 0.88F * power * flicker));
 		Loft.disc(b, s * 1.02F, ey, -4.28F, 0.235F, false);
@@ -215,11 +215,11 @@ public final class Fighters {
 		}
 
 		// Window with its spokes.
-		b.fit(ShipsTiles.FIGHTER_DARK).cylinder(new Vector3f(0.0F, 0.0F, 0.72F), new Vector3f(0.0F, 0.0F, 0.32F), 0.80F, 0.66F, 8, 3.0F, false, false);
-		b.white().fit(ShipsTiles.CANOPY).cylinder(new Vector3f(0.0F, 0.0F, 0.9F), new Vector3f(0.0F, 0.0F, 0.14F), 0.68F, 0.50F, 8, 3.0F, false, true);
+		b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(0.0F, 0.0F, 0.72F), new Vector3f(0.0F, 0.0F, 0.32F), 0.80F, 0.66F, 8, 3.0F, false, false);
+		b.white().fit(ShipsTiles.CANOPY).can(new Vector3f(0.0F, 0.0F, 0.9F), new Vector3f(0.0F, 0.0F, 0.14F), 0.68F, 0.50F, 8, 3.0F, false, true);
 
 		if (kind == 1) {
-			b.fit(ShipsTiles.RUST).cylinder(new Vector3f(0.0F, -0.1F, 0.8F), new Vector3f(0.0F, -0.1F, 1.9F), 0.62F, 0.05F, 6, 2.0F, false, false);
+			b.fit(ShipsTiles.RUST).can(new Vector3f(0.0F, -0.1F, 0.8F), new Vector3f(0.0F, -0.1F, 1.9F), 0.62F, 0.05F, 6, 2.0F, false, false);
 			b.fit(ShipsTiles.PLATE_PAINT).colour(0xC83A26);
 
 			for (int i = 0; i < 6; i++) {
@@ -231,7 +231,7 @@ public final class Fighters {
 		b.colour(metal);
 
 		for (int side = -1; side <= 1; side += 2) {
-			b.fit(ShipsTiles.FIGHTER_DARK).cylinder(new Vector3f(side * 0.9F, 0.0F, 0.0F), new Vector3f(side * 1.55F, 0.0F, 0.0F), 0.46F, 0.24F, detail > 1 ? 10 : 6, 2.0F, false, false);
+			b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(side * 0.9F, 0.0F, 0.0F), new Vector3f(side * 1.55F, 0.0F, 0.0F), 0.46F, 0.24F, detail > 1 ? 10 : 6, 2.0F, false, false);
 			b.push().translate(side * 2.5, 0.0, 0.0);
 
 			if (kind == 1) {
@@ -283,7 +283,7 @@ public final class Fighters {
 			}
 		}
 
-		b.cylinder(new Vector3f(-0.12F, 0.0F, 0.0F), new Vector3f(0.24F, 0.0F, 0.0F), 0.52F, 0.52F, 6, 2.0F, true, true);
+		b.can(new Vector3f(-0.12F, 0.0F, 0.0F), new Vector3f(0.24F, 0.0F, 0.0F), 0.52F, 0.52F, 6, 2.0F, true, true);
 	}
 
 	/** A shuttle of the Empire: three wings, the lower two fold up to land. fly 0..1: wings down; legs, power 0..1. */
@@ -317,7 +317,7 @@ public final class Fighters {
 			b.push().translate(side * 1.75, 0.35, 0.0).rotateZ(-side * (18.0F + (angle - 48.0F) * fly));
 			fin(b, 0.0F, 0.0F, 0.0F, 7.6F, 0.11F);
 			b.pop();
-			b.fit(ShipsTiles.FIGHTER_DARK).white().cylinder(new Vector3f(side * 1.75F, 0.35F, -3.7F), new Vector3f(0.0F, 0.0F, 4.6F), 0.34F, 0.34F, 8, 4.0F, true, true);
+			b.fit(ShipsTiles.FIGHTER_DARK).white().can(new Vector3f(side * 1.75F, 0.35F, -3.7F), new Vector3f(0.0F, 0.0F, 4.6F), 0.34F, 0.34F, 8, 4.0F, true, true);
 			b.fit(ShipsTiles.PLATE).pipe(0.06F, 5, side * 1.75F, 0.05F, 0.9F, side * 1.75F, 0.05F, 2.8F).pipe(0.06F, 5, side * 1.9F, 0.30F, 0.9F, side * 1.9F, 0.30F, 2.8F);
 			b.colour(0xF2F4F6);
 		}

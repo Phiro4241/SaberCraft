@@ -202,8 +202,9 @@ public final class ActorScene {
 				continue;
 			}
 
-			double r = Math.max(actor.def.radius(), actor.def.height()) * actor.def.scale() * 1.4 + 0.6;
-			AABB box = new AABB(corner.x + actor.x - r, corner.y + actor.y - r * 0.4, corner.z + actor.z - r, corner.x + actor.x + r,
+			float size = ActorModels.size(actor.model);
+			double r = Math.max(Math.max(actor.def.radius(), actor.def.height()) * 1.4, size) * actor.def.scale() + 0.6;
+			AABB box = new AABB(corner.x + actor.x - r, corner.y + actor.y - (size > 0.0F ? r : r * 0.4), corner.z + actor.z - r, corner.x + actor.x + r,
 					corner.y + actor.y + r * 1.6, corner.z + actor.z + r);
 
 			if (!shadow && !frustum.isVisible(box)) {
@@ -211,7 +212,8 @@ public final class ActorScene {
 			}
 
 			drawn++;
-			draw(b, actor, actor.distance < 22.0 * actor.def.scale() ? 2 : actor.distance < 52.0 * actor.def.scale() ? 1 : 0);
+			double near = actor.def.scale() * Math.max(1.0F, size * 0.22F);
+			draw(b, actor, actor.distance < 22.0 * near ? 2 : actor.distance < 52.0 * near ? 1 : 0);
 		}
 
 		if (!shadow) {

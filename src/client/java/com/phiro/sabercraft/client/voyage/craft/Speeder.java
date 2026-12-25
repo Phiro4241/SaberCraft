@@ -124,7 +124,7 @@ public final class Speeder {
 		b.box(-0.10, 0.58, 0.24, 0.10, 0.66, 0.42);
 
 		if (detail > 1) {
-			b.fit(ShipsTiles.CANVAS).colour(second).cylinder(new Vector3f(-0.27F, 1.06F, -1.02F), new Vector3f(0.54F, 0.0F, 0.0F), 0.085F, 0.085F, 8, 1.0F, true, true);
+			b.fit(ShipsTiles.CANVAS).colour(second).can(new Vector3f(-0.27F, 1.06F, -1.02F), new Vector3f(0.54F, 0.0F, 0.0F), 0.085F, 0.085F, 8, 1.0F, true, true);
 			b.white().fit(ShipsTiles.ROPE);
 			b.box(-0.17, 0.965, -1.115, -0.13, 1.155, -0.925).box(0.13, 0.965, -1.115, 0.17, 1.155, -0.925);
 		}
@@ -152,7 +152,7 @@ public final class Speeder {
 		b.fit(ShipsTiles.BRASS);
 		b.pipe(0.018F, 4, 0.0F, 0.74F, 1.28F, 0.0F, 0.88F, 1.34F);
 		b.box(-0.085, 0.86, 1.25, 0.085, 0.885, 1.43).box(-0.085, 1.045, 1.25, 0.085, 1.07, 1.43);
-		b.cylinder(new Vector3f(0.0F, 1.07F, 1.34F), new Vector3f(0.0F, 0.06F, 0.0F), 0.07F, 0.02F, 6, 1.0F, false, true);
+		b.can(new Vector3f(0.0F, 1.07F, 1.34F), new Vector3f(0.0F, 0.06F, 0.0F), 0.07F, 0.02F, 6, 1.0F, false, true);
 
 		if (lamp) {
 			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).box(-0.068, 0.885, 1.268, 0.068, 1.045, 1.412, MeshBuilder.EAST | MeshBuilder.WEST | MeshBuilder.NORTH | MeshBuilder.SOUTH);

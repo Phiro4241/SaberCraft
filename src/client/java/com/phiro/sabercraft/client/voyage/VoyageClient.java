@@ -51,6 +51,7 @@ public final class VoyageClient {
 		VoyageEffects.init();
 		VoyageScreens.init();
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
+		com.phiro.sabercraft.client.voyage.craft.CraftFeel.init();
 	}
 
 	/** Takes everything the server says of that kind. */

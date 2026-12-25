@@ -23,6 +23,8 @@ public final class ActorModels {
 	private static final Map<String, Model> ALL = new LinkedHashMap<>();
 	/** How far off a model is drawn (blocks), where it is not the usual distance. */
 	private static final Map<String, Float> RANGE = new LinkedHashMap<>();
+	/** How far from its place something of a large model is drawn (blocks): so it is not left out while part of it is seen. */
+	private static final Map<String, Float> SIZE = new LinkedHashMap<>();
 	private static boolean ready;
 
 	private ActorModels() {
@@ -38,6 +40,17 @@ public final class ActorModels {
 	public static void add(String look, float range, Model model) {
 		add(look, model);
 		RANGE.put(look, range);
+	}
+
+	/** A large model (ships): seen from that far, and that large round its place. */
+	public static void add(String look, float range, float size, Model model) {
+		add(look, range, model);
+		SIZE.put(look, size);
+	}
+
+	/** Its size if it is a large one, 0: as large as its actor's body says. */
+	public static float size(String look) {
+		return SIZE.getOrDefault(look, 0.0F);
 	}
 
 	public static @Nullable Model of(String look) {

@@ -58,6 +58,26 @@ public final class ShipsTiles {
 	public static final int PONTOON = 554;
 	/** a wind wheel's vane: slats with cloth between */
 	public static final int SAIL = 555;
+	/** a large ship's hull: many panels (white, to be tinted) */
+	public static final int CAPITAL = 556;
+	/** glow: rows of windows in a large hull */
+	public static final int CAPITAL_GLOW = 557;
+	/** the open seam of a large hull: machines, pipes, boxes (white, to be tinted) */
+	public static final int CAPITAL_TRENCH = 558;
+	/** glow: small lights in the seam */
+	public static final int CAPITAL_TRENCH_GLOW = 559;
+	/** inside a large ship: wall of frames, cables, plates */
+	public static final int INNER = 560;
+	/** a hull's plate that burnt: soot, holes at its edges */
+	public static final int BURNT = 561;
+	/** a wall of a station: large pale plates, a dark groove (white, to be tinted) */
+	public static final int STATION = 562;
+	/** glow: the strip of light in a station's wall (white, to be tinted) */
+	public static final int STATION_GLOW = 563;
+	/** a rock that drifts in space */
+	public static final int ROCK = 564;
+	/** glow: a coupling's or a shield's cells (white, to be tinted) */
+	public static final int SHIELD = 565;
 
 	private ShipsTiles() {
 	}

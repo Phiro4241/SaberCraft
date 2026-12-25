@@ -220,7 +220,7 @@ vec3 dome(vec3 way) {
 	vec3 c = mix(Horizon.rgb, Zenith.rgb, 1.0 - exp(-max(high, 0.0) * 4.2));
 	// Dawn and dusk: a broad glow on the sun's side, a faint rosy belt on the other.
 	float band = exp(-abs(high - 0.02) * 5.5);
-	c = mix(c, Dawn.rgb, Dawn.w * band * pow(0.5 + 0.5 * toSun, 2.6));
+	c = mix(c, Dawn.rgb, Dawn.w * band * pow(clamp(0.5 + 0.5 * toSun, 0.0, 1.0), 2.6));
 	c += Dawn.rgb * Dawn.w * 0.13 * exp(-pow((high - 0.17) * 9.0, 2.0)) * (0.5 - 0.5 * toSun);
 	return c;
 }

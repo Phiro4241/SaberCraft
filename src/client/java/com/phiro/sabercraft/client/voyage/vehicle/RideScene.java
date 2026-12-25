@@ -235,8 +235,8 @@ final class RideScene {
 			b.layer(Layer.SOLID).worldLight().white();
 
 			if (detail > 1) {
-				b.fit(ShipsTiles.PONTOON).colour(0xC8553A).cylinder(new Vector3f(0.0F, -0.4F, 0.0F), new Vector3f(0.0F, 0.8F, 0.0F), 0.62F, 0.46F, 10, 2.0F, false, true);
-				b.fit(ShipsTiles.STRIPES).white().cylinder(new Vector3f(0.0F, 0.4F, 0.0F), new Vector3f(0.0F, 0.26F, 0.0F), 0.47F, 0.40F, 10, 3.0F, false, true);
+				b.fit(ShipsTiles.PONTOON).colour(0xC8553A).can(new Vector3f(0.0F, -0.4F, 0.0F), new Vector3f(0.0F, 0.8F, 0.0F), 0.62F, 0.46F, 10, 2.0F, false, true);
+				b.fit(ShipsTiles.STRIPES).white().can(new Vector3f(0.0F, 0.4F, 0.0F), new Vector3f(0.0F, 0.26F, 0.0F), 0.47F, 0.40F, 10, 3.0F, false, true);
 				b.fit(ShipsTiles.PLATE).box(-0.05, 0.6, -0.05, 0.05, 4.2, 0.05).box(-0.2, 4.1, -0.2, 0.2, 4.16, 0.2);
 				b.pipe(0.025F, 4, -0.32F, 0.62F, 0.0F, -0.04F, 2.4F, 0.0F).pipe(0.025F, 4, 0.32F, 0.62F, 0.0F, 0.04F, 2.4F, 0.0F);
 			}

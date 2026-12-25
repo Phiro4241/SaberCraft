@@ -45,4 +45,13 @@ abstract class EntityMixin {
 			com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.level.block.SoundType> original) {
 		return com.phiro.sabercraft.planet.Osmara.is(((Entity) (Object) this).level()) ? com.phiro.sabercraft.planet.OsmaraBlocks.sound(state) : original.call(state);
 	}
+
+	/** Phase 34: ships, lifts and crates of the second chapter are solid for the player though they are no blocks. */
+	@com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "collide", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/world/level/Level;getEntityCollisions(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"))
+	private java.util.List<net.minecraft.world.phys.shapes.VoxelShape> sabercraft$craftSolid(java.util.List<net.minecraft.world.phys.shapes.VoxelShape> shapes,
+			net.minecraft.world.phys.Vec3 movement) {
+		Entity self = (Entity) (Object) this;
+		return com.phiro.sabercraft.voyage.vehicle.Craft.solids(self, self.getBoundingBox().expandTowards(movement), shapes);
+	}
 }

@@ -132,6 +132,59 @@ final class Loft {
 		return m.div(points);
 	}
 
+	/** How wide a hull made of halves is (from its middle) at a height and a place along it. */
+	static float width(float[][] hull, float z, float y) {
+		for (int f = 0; f + 1 < hull.length; f++) {
+			if (z >= hull[f][0] && z <= hull[f + 1][0]) {
+				float t = (z - hull[f][0]) / Math.max(1.0E-4F, hull[f + 1][0] - hull[f][0]);
+				return width(hull[f], y) + (width(hull[f + 1], y) - width(hull[f], y)) * t;
+			}
+		}
+
+		return 0.0F;
+	}
+
+	private static float width(float[] frame, float y) {
+		for (int i = 1; i + 3 < frame.length / 2 + 2; i += 2) {
+			float y0 = frame[i + 1];
+			float y1 = frame[i + 3];
+
+			if (y <= y0 && y >= y1) {
+				return frame[i] + (frame[i + 2] - frame[i]) * (y0 - y) / Math.max(1.0E-4F, y0 - y1);
+			}
+		}
+
+		return y > frame[2] ? frame[1] : 0.0F;
+	}
+
+	/** A deck in a hull at a height, from z0 to z1, as wide as the hull is there (a little less: gap). */
+	static void deck(MeshBuilder b, int tile, float scale, float[][] hull, float y, float z0, float z1, float gap) {
+		int parts = Math.max(1, Math.round((z1 - z0) / 1.6F));
+
+		for (int i = 0; i < parts; i++) {
+			float a = z0 + (z1 - z0) * i / parts;
+			float c = z0 + (z1 - z0) * (i + 1) / parts;
+			float wa = Math.max(0.02F, width(hull, a, y) - gap);
+			float wc = Math.max(0.02F, width(hull, c, y) - gap);
+			b.tile(tile, scale).polyFacing(java.util.List.of(new Vector3f(-wa, y, a), new Vector3f(wa, y, a), new Vector3f(wc, y, c), new Vector3f(-wc, y, c)), new Vector3f(0.0F, 1.0F, 0.0F));
+		}
+	}
+
+	/** The rail of a hull as it is seen from its deck: the inner side of its topmost edges, from the deck's height up. */
+	static void rail(MeshBuilder b, int tile, float scale, float[][] hull, float y) {
+		for (int f = 0; f + 1 < hull.length; f++) {
+			for (int side = -1; side <= 1; side += 2) {
+				float[] p = hull[f];
+				float[] q = hull[f + 1];
+				Vector3f a = new Vector3f(side * p[1], p[2], p[0]);
+				Vector3f c = new Vector3f(side * q[1], q[2], q[0]);
+				Vector3f d = new Vector3f(side * width(p, Math.min(y, p[2])), Math.min(y, p[2]), p[0]);
+				Vector3f e = new Vector3f(side * width(q, Math.min(y, q[2])), Math.min(y, q[2]), q[0]);
+				piece(b, scale, new int[] {tile}, f, a, c, e, d, new Vector3f(-side, 0.4F, 0.0F));
+			}
+		}
+	}
+
 	/** Every frame made smaller or larger and moved. */
 	static float[][] moved(float[][] frames, float scale, float dx, float dy, float dz) {
 		float[][] out = new float[frames.length][];
@@ -162,7 +215,7 @@ final class Loft {
 
 	/** A drum lying along z. */
 	static void drum(MeshBuilder b, float x, float y, float z0, float z1, float r0, float r1, int sides, boolean cap0, boolean cap1) {
-		b.cylinder(new Vector3f(x, y, z0), new Vector3f(0.0F, 0.0F, z1 - z0), r0, r1, sides, Math.max(1.0F, Math.round(r0 * 5.0F)), cap0, cap1);
+		b.can(new Vector3f(x, y, z0), new Vector3f(0.0F, 0.0F, z1 - z0), r0, r1, sides, Math.max(1.0F, Math.round(r0 * 5.0F)), cap0, cap1);
 	}
 
 	/** A shine without a shape of its own (added light) at a place, seen from every side: three crossed discs. */

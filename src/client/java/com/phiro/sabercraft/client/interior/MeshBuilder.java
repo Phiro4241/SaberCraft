@@ -202,8 +202,21 @@ public final class MeshBuilder {
 	}
 
 	/** Lit by the blocks around (the default). */
+	private boolean space;
+
+	/**
+	 * Phase 34: everything that follows floats in open space: what would be lit by the world is lit by the sun
+	 * from that way (its shadow side as bright as {@code ambient}); what glows is left as it is. Null: ends it.
+	 */
+	public MeshBuilder space(@Nullable Vector3f sun, float ambient) {
+		this.space = sun != null;
+		this.sun = sun == null ? null : new Vector3f(sun).normalize();
+		this.sunAmbient = sun == null ? 0.6F : ambient;
+		return this;
+	}
+
 	public MeshBuilder worldLight() {
-		this.lightMode = Mesh.LIGHT_WORLD;
+		this.lightMode = this.space ? Mesh.LIGHT_FULL : Mesh.LIGHT_WORLD;
 		return this;
 	}
 
@@ -274,6 +287,12 @@ public final class MeshBuilder {
 	/** Turns around y by degrees (90 turns +z onto +x... as Minecraft's yaw would: south to west is +90). */
 	public MeshBuilder rotateY(float degrees) {
 		this.matrix.rotateY(degrees * Mth.DEG_TO_RAD);
+		return this;
+	}
+
+	/** Phase 34: any other change of space (moved, turned). */
+	public MeshBuilder multiply(Matrix4f by) {
+		this.matrix.mul(by);
 		return this;
 	}
 
@@ -667,6 +686,44 @@ public final class MeshBuilder {
 		return this;
 	}
 
+	/** Phase 34: a cylinder whose caps are seen from outside (those of the other one are only seen from within). */
+	public MeshBuilder can(Vector3f base, Vector3f axis, float r0, float r1, int segments, float uRepeat, boolean capBase, boolean capTop) {
+		this.cylinder(base, axis, r0, r1, segments, uRepeat, false, false);
+		Vector3f dir = new Vector3f(axis).normalize();
+		Vector3f side = Math.abs(dir.y) < 0.9F ? new Vector3f(0, 1, 0).cross(dir).normalize() : new Vector3f(1, 0, 0).cross(dir).normalize();
+		Vector3f up = new Vector3f(dir).cross(side).normalize();
+
+		for (int end = 0; end < 2; end++) {
+			float r = end == 0 ? r0 : r1;
+
+			if (!(end == 0 ? capBase : capTop) || r <= 0.0F) {
+				continue;
+			}
+
+			Vector3f middle = end == 0 ? new Vector3f(base) : new Vector3f(base).add(axis);
+
+			for (int i = 0; i < segments; i++) {
+				float a0 = Mth.TWO_PI * i / segments;
+				float a1 = Mth.TWO_PI * (i + 1) / segments;
+				Vector3f p = new Vector3f(side).mul(Mth.cos(a0) * r).add(new Vector3f(up).mul(Mth.sin(a0) * r)).add(middle);
+				Vector3f q = new Vector3f(side).mul(Mth.cos(a1) * r).add(new Vector3f(up).mul(Mth.sin(a1) * r)).add(middle);
+				Vector3f n = end == 0 ? new Vector3f(dir).negate() : new Vector3f(dir);
+				float u0 = 0.5F + 0.5F * Mth.cos(a0);
+				float v0 = 0.5F + 0.5F * Mth.sin(a0);
+				float u1 = 0.5F + 0.5F * Mth.cos(a1);
+				float v1 = 0.5F + 0.5F * Mth.sin(a1);
+
+				if (end == 0) {
+					this.emitTile(new Vector3f[] {middle, q, p, p}, new float[] {0.5F, u1, u0, u0}, new float[] {0.5F, v1, v0, v0}, n);
+				} else {
+					this.emitTile(new Vector3f[] {middle, p, q, q}, new float[] {0.5F, u0, u1, u1}, new float[] {0.5F, v0, v1, v1}, n);
+				}
+			}
+		}
+
+		return this;
+	}
+
 	/** Texture coordinates beyond one tile wrap: split into tile-sized pieces along u. */
 	private void emitWrapped(Vector3f[] p, float[] u, float[] v, Vector3f n) {
 		float min = Math.min(u[2], u[0]);
@@ -843,7 +900,7 @@ public final class MeshBuilder {
 		Vector3f centre = new Vector3f();
 		int colour = this.colour;
 
-		if (this.sun != null) {
+		if (this.sun != null && !(this.space && this.layer != Layer.SOLID && this.layer != Layer.GLASS)) {
 			float light = this.sunAmbient + (1.0F - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
 			colour = Mesh.scale(colour, light, false);
 		}

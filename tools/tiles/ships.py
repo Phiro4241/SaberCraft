@@ -384,3 +384,178 @@ def _():
     rect(img, 0, 0, 5, TILE, rgb=(104, 84, 64))
     stain(img, 4463, 0.35, 4, (0.74, 0.68, 0.58))
     return img
+
+
+# --- Large ships in space ---------------------------------------------------------------------------
+
+
+def _panels(seed, base, cells=6, spread=0.16, line=0.72):
+    """Many flat panels of different sizes with fine gaps, as large hulls have."""
+    img = grain(solid(base), seed, 0.05)
+    r = rng(seed + 1)
+
+    def cut(x0, y0, x1, y1, deep):
+        w = x1 - x0
+        h = y1 - y0
+        if deep == 0 or w < 10 and h < 10 or deep < cells - 2 and r.random() < 0.16:
+            rect(img, x0, y0, x1, y1, factor=1 - spread / 2 + spread * r.random())
+            line_h(img, y0, line, x0, x1)
+            line_v(img, x0, line, y0, y1)
+            if w > 7 and h > 7 and r.random() < 0.35:
+                rect(img, x0 + 3, y0 + 3, x0 + 3 + max(2, w // 3), y0 + 5, factor=0.66)
+            return
+        if w >= h:
+            m = x0 + int(w * (0.3 + 0.4 * r.random()))
+            cut(x0, y0, m, y1, deep - 1)
+            cut(m, y0, x1, y1, deep - 1)
+        else:
+            m = y0 + int(h * (0.3 + 0.4 * r.random()))
+            cut(x0, y0, x1, m, deep - 1)
+            cut(x0, m, x1, y1, deep - 1)
+
+    cut(0, 0, TILE, TILE, cells)
+    return img
+
+
+def _rows(seed, rows, share):
+    """Rows of tiny lit windows: where they are (0..1)."""
+    out = np.zeros((TILE, TILE))
+    r = rng(seed)
+    for y in rows:
+        x = 3 + int(r.random() * 4)
+        while x < TILE - 3:
+            if r.random() < share:
+                out[y:y + 1, x:x + 2] = 0.55 + 0.45 * r.random()
+            x += 3 + int(r.random() * 3)
+    return out
+
+
+CAPITAL_ROWS = (11, 12, 30, 47, 48)
+
+
+@tile("capital", "a large ship's hull: many panels (white, to be tinted)")
+def _():
+    img = _panels(4501, (212, 214, 216), 7)
+    for y in (10, 29, 46):
+        rect(img, 0, y, TILE, y + 4, factor=0.80)
+    stain(img, 4503, 0.22, 4, (0.72, 0.72, 0.72))
+    return img
+
+
+@tile("capital_glow", "glow: rows of windows in a large hull")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    img[..., 1] = 0.90
+    img[..., 2] = 0.70
+    img[..., 3] = _rows(4511, CAPITAL_ROWS, 0.42)
+    return img
+
+
+@tile("capital_trench", "the open seam of a large hull: machines, pipes, boxes (white, to be tinted)")
+def _():
+    img = grain(solid((126, 128, 132)), 4521, 0.10)
+    r = rng(4523)
+    for _i in range(46):
+        x0 = int(r.random() * 58)
+        y0 = int(r.random() * 58)
+        w = int(3 + r.random() * 12)
+        h = int(2 + r.random() * 9)
+        x1, y1 = min(TILE, x0 + w), min(TILE, y0 + h)
+        rect(img, x0, y0, x1, y1, factor=0.70 + 0.62 * r.random())
+        bevel(img, x0, y0, x1, y1)
+    for y in (20, 43):
+        line_h(img, y, 0.45)
+        line_h(img, y + 1, 1.3)
+    return img
+
+
+@tile("capital_trench_glow", "glow: small lights in the seam")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    img[..., 1] = 0.88
+    img[..., 2] = 0.66
+    r = rng(4531)
+    a = np.zeros((TILE, TILE))
+    for _i in range(26):
+        x = int(r.random() * 62)
+        y = int(r.random() * 62)
+        a[y:y + 1, x:x + 2] = 0.4 + 0.6 * r.random()
+    img[..., 3] = a
+    return img
+
+
+@tile("inner", "inside a large ship: wall of frames, cables, plates")
+def _():
+    img = _panels(4541, (112, 116, 120), 5, 0.24, 0.5)
+    rect(img, 0, 0, 6, TILE, rgb=(84, 86, 90))
+    line_v(img, 6, 0.4)
+    line_v(img, 0, 1.5)
+    for y, f in ((18, 0.6), (21, 1.25), (24, 0.72), (50, 0.65)):
+        rect(img, 0, y, TILE, y + 2, factor=f)
+    stain(img, 4543, 0.5, 4, (0.5, 0.46, 0.42))
+    scratches(img, 4545, 16, 0.7, 14)
+    return img
+
+
+@tile("burnt", "a hull's plate that burnt: soot, holes at its edges")
+def _():
+    img = _panels(4551, (104, 104, 106), 5, 0.26, 0.5)
+    n = fbm(4553, 4, 4)
+    shade(img, np.clip(1.5 - 1.6 * n, 0.16, 1.1))
+    edge = np.minimum(np.minimum(np.arange(TILE)[None, :], np.arange(TILE)[None, ::-1]), np.minimum(np.arange(TILE)[:, None], np.arange(TILE)[::-1, None])) / 14.0
+    hole = fbm(4557, 5, 6) - 0.52 + 0.34 * np.clip(edge, 0, 1)
+    img[..., 3] = np.where(hole > 0, 1.0, 0.0)
+    return img
+
+
+@tile("station", "a wall of a station: large pale plates, a dark groove (white, to be tinted)")
+def _():
+    img = grain(solid((196, 200, 206)), 4561, 0.05)
+    for (x0, y0, x1, y1, f) in ((0, 0, 30, 38, 1.0), (30, 0, 64, 22, 0.94), (30, 22, 64, 38, 1.04), (0, 46, 44, 64, 0.92), (44, 46, 64, 64, 1.02)):
+        rect(img, x0, y0, x1, y1, factor=f)
+        line_h(img, y0, 0.62, x0, x1)
+        line_v(img, x0, 0.62, y0, y1)
+    rect(img, 0, 38, TILE, 46, rgb=(52, 54, 60))
+    for x in range(4, TILE, 10):
+        rect(img, x, 40, x + 5, 44, factor=1.7)
+    stain(img, 4563, 0.16, 4, (0.76, 0.78, 0.80))
+    return img
+
+
+@tile("station_glow", "glow: the strip of light in a station's wall (white, to be tinted)")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    a = np.zeros((TILE, TILE))
+    a[41:43, :] = 1.0
+    a[40, :] = a[43, :] = 0.35
+    img[..., 3] = a
+    return img
+
+
+@tile("rock", "a rock that drifts in space")
+def _():
+    img = grain(solid((122, 114, 106)), 4571, 0.16)
+    n = fbm(4573, 4, 4)
+    m = fbm(4575, 3, 10)
+    shade(img, 0.55 + 0.9 * n)
+    shade(img, 0.80 + 0.4 * m)
+    yy, xx = np.mgrid[0:TILE, 0:TILE]
+    r = rng(4577)
+    for _i in range(7):
+        cx, cy, q = r.random() * TILE, r.random() * TILE, 3 + r.random() * 6
+        d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / q
+        shade(img, np.where(d < 1, 0.62 + 0.3 * d, np.where(d < 1.25, 1.22, 1.0)))
+    return img
+
+
+@tile("shield", "glow: a coupling's or a shield's cells (white, to be tinted)")
+def _():
+    yy, xx = np.mgrid[0:TILE, 0:TILE]
+    img = np.ones((TILE, TILE, 4))
+    a = np.zeros((TILE, TILE))
+    for k in range(3):
+        t = k * np.pi / 3
+        u = (xx * np.cos(t) + yy * np.sin(t)) / 10.67
+        a = np.maximum(a, np.clip(1 - np.abs(((u % 1) - 0.5)) * 9, 0, 1))
+    img[..., 3] = 0.16 + 0.7 * a
+    return img

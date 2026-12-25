@@ -1,24 +1,103 @@
 package com.phiro.sabercraft.client.voyage.craft;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+
+import com.phiro.sabercraft.client.planet.Weather;
 import com.phiro.sabercraft.client.voyage.ActorModels;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
 import com.phiro.sabercraft.voyage.Vehicles;
 
-/** Phase 34: ships, boats and speeders among the actors. */
+/**
+ * Phase 34: ships, boats and speeders among the actors. The bits of {@code state} are the same for all
+ * ships: 1 the ramp is down (the Falcon), 2 it flies, 4 its legs are out though it flies. A ship that moves
+ * flies by itself. {@code progress}: how hard its engines work besides (0..1).
+ */
 public final class CraftActors {
+	private static final int[] STRIPES = {0xB8402E, 0x3E6EA8, 0xC8983A, 0x4E8A5A, 0x7A5AA0};
+
 	private CraftActors() {
 	}
 
 	public static void init() {
-		ActorModels.add("speeder", 128.0F, (b, a, detail) -> {
+		ActorModels.add("speeder", 128.0F, 2.6F, (b, a, detail) -> {
 			// (The player sits on it: then it is drawn where the player is.)
 			if (!a.key().equals(Vehicles.SPEEDER) || !RideClient.riding()) {
 				Speeder.draw(b, number(a), a.speed < 0.03F ? 0.0F : 0.25F + 0.75F * a.progress(), a.speed > 0.03F && Lamps.on(), detail, a.time);
 			}
 		});
-		ActorModels.add("fogboat", 160.0F, (b, a, detail) -> Boats.fogboat(b, Math.min(1.0F, a.speed * 2.0F), Lamps.on(), detail, a.time, 0.0F));
-		ActorModels.add("skiff", 200.0F, (b, a, detail) -> Boats.skiff(b, number(a), Math.min(1.0F, a.speed * 1.5F), Lamps.on(), detail, a.time));
+		ActorModels.add("fogboat", 160.0F, 3.4F, (b, a, detail) -> Boats.fogboat(b, Math.min(1.0F, a.speed * 2.0F), Lamps.on(), detail, a.time, 0.0F));
+		ActorModels.add("skiff", 200.0F, 6.0F, (b, a, detail) -> Boats.skiff(b, number(a), Math.min(1.0F, a.speed * 1.5F), Lamps.on(), detail, a.time));
+		ActorModels.add("falcon", 416.0F, 18.0F, (b, a, detail) -> {
+			fly(a, 0.35F);
+			Falcon.draw(b, soft(a, 3, (a.state() & 1) != 0 && a.memory[0] < 0.4F ? 1.0F : 0.0F, 0.6F), legs(a), a.memory[1], Lamps.on() || a.memory[0] > 0.1F, detail, a.time);
+		});
+		ActorModels.add("freighter", 416.0F, 18.0F, (b, a, detail) -> {
+			fly(a, 0.25F);
+			Haulers.draw(b, number(a), legs(a), a.memory[1], Lamps.on(), detail, a.time);
+		});
+		ActorModels.add("shuttle", 384.0F, 9.0F, (b, a, detail) -> {
+			fly(a, 0.4F);
+			Fighters.shuttle(b, a.memory[0], 1.0F - legs(a), a.memory[1], detail, a.time);
+		});
+		ActorModels.add("xwing", 320.0F, 8.0F, (b, a, detail) -> {
+			fly(a, 0.6F);
+			// (state 8: its wings open for a fight.)
+			Fighters.xwing(b, STRIPES[Math.floorMod(number(a), STRIPES.length)], soft(a, 3, (a.state() & 8) != 0 ? 1.0F : 0.0F, 0.9F), 1.0F - legs(a), a.memory[1], detail, a.time, a.memory[0] > 0.02F);
+		});
+		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> Fighters.tie(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time));
+		ActorModels.add("lift", 128.0F, 8.0F, (b, a, detail) -> Harbour.lift(b, a.time, detail, Lamps.on()));
+		ActorModels.add("crate", 72.0F, 1.6F, (b, a, detail) -> Harbour.crate(b, number(a), detail));
+		// state 1: it burns, 2: it does not, 0: as the hour says.
+		ActorModels.add("lamp", 128.0F, 4.0F, (b, a, detail) -> Harbour.lamp(b, number(a), a.state() == 1 || a.state() == 0 && Lamps.on(), detail, a.time));
+		ActorModels.add("gulls", 160.0F, 18.0F, (b, a, detail) -> Gulls.draw(b, Math.max(5, number(a)), detail, a.time, Math.floorMod(a.def.id(), 11)));
+		ActorModels.add("windwheel", 384.0F, 6.0F, (b, a, detail) -> {
+			float partial = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+			double turned = Weather.wind(partial) * (24.0 + Math.floorMod(a.def.id(), 5)) + a.def.id() * 47.0;
+			Harbour.windwheel(b, (float) (turned % 360.0), number(a), detail);
+		});
+	}
+
+	/** Keeps memory 0 (flies: 0..1) and 1 (its engines: 0..1), 2 (the clock); quick: how fast they change (a second). */
+	private static void fly(ActorView a, float quick) {
+		boolean flies = (a.state() & 2) != 0 || a.speed > 0.05F;
+		float passed = passed(a);
+		float power = flies ? Math.max(a.progress(), Math.min(1.0F, 0.30F + a.speed * 0.9F)) : a.progress();
+
+		if (passed < 0.0F) {
+			// Seen for the first time: as it is.
+			a.memory[0] = flies ? 1.0F : 0.0F;
+			a.memory[1] = power;
+			return;
+		}
+
+		a.memory[4] = passed;
+		a.memory[0] = Mth.approach(a.memory[0], flies ? 1.0F : 0.0F, passed * quick);
+		a.memory[1] += (power - a.memory[1]) * Math.min(1.0F, passed * 1.8F);
+	}
+
+	/** 1: its legs are in. */
+	private static float legs(ActorView a) {
+		return soft(a, 5, (a.state() & 4) != 0 ? 0.0F : a.memory[0], 0.5F);
+	}
+
+	/** A value that follows another one, so many units a second. */
+	private static float soft(ActorView a, int slot, float want, float quick) {
+		if (a.memory[slot + 8] == 0.0F) {
+			a.memory[slot + 8] = 1.0F;
+			a.memory[slot] = want;
+		}
+
+		a.memory[slot] = Mth.approach(a.memory[slot], want, a.memory[4] * quick);
+		float t = a.memory[slot];
+		return t * t * (3.0F - 2.0F * t);
+	}
+
+	private static float passed(ActorView a) {
+		float before = a.memory[2];
+		a.memory[2] = a.time + 1.0F;
+		return before == 0.0F ? -1.0F : Mth.clamp(a.time + 1.0F - before, 0.0F, 0.2F);
 	}
 
 	/** The number after the colon of its look. */

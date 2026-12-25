@@ -79,7 +79,7 @@ public final class Boats {
 		// The lifters along the keel: coils that hold it on the fog.
 		for (int i = 0; i < 4; i++) {
 			float z = -1.9F + i * 1.1F;
-			b.fit(ShipsTiles.COPPER).cylinder(new Vector3f(-0.42F, -0.24F, z), new Vector3f(0.84F, 0.0F, 0.0F), 0.13F, 0.13F, 8, 2.0F, true, true);
+			b.fit(ShipsTiles.COPPER).can(new Vector3f(-0.42F, -0.24F, z), new Vector3f(0.84F, 0.0F, 0.0F), 0.13F, 0.13F, 8, 2.0F, true, true);
 			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Speeder.shade(0x7CF0E0, 0.6F + 0.2F * throttle + 0.1F * (float) Math.sin(seconds * 6.0 + i)));
 			b.box(-0.30, -0.40, z - 0.08, 0.30, -0.36, z + 0.08);
 			b.layer(Layer.SOLID).worldLight().white();
@@ -100,7 +100,7 @@ public final class Boats {
 		b.white().fit(ShipsTiles.GRATING).box(-0.34, 0.862, -2.78, 0.34, 0.868, -2.20, MeshBuilder.UP);
 		b.fit(ShipsTiles.BRASS).box(-0.45, 0.80, -2.89, 0.45, 0.86, -2.09, MeshBuilder.NORTH | MeshBuilder.SOUTH | MeshBuilder.EAST | MeshBuilder.WEST);
 		b.fit(ShipsTiles.COPPER).pipe(0.06F, 7, -0.28F, 0.6F, -2.2F, -0.60F, 0.75F, -2.3F, -0.66F, 1.55F, -2.42F, -0.72F, 1.75F, -2.62F);
-		b.fit(ShipsTiles.RUST).cylinder(new Vector3f(-0.74F, 1.72F, -2.60F), new Vector3f(-0.07F, 0.13F, -0.16F), 0.085F, 0.10F, 7, 1.0F, false, false);
+		b.fit(ShipsTiles.RUST).can(new Vector3f(-0.74F, 1.72F, -2.60F), new Vector3f(-0.07F, 0.13F, -0.16F), 0.085F, 0.10F, 7, 1.0F, false, false);
 		b.fit(ShipsTiles.BRASS);
 		Loft.drum(b, 0.0F, 0.30F, -3.42F, -2.90F, 0.28F, 0.22F, 10, false, false);
 		b.fit(ShipsTiles.PLATE).box(-0.03, -0.25, -3.62, 0.03, 0.75, -3.30);
@@ -146,8 +146,8 @@ public final class Boats {
 		float z = (float) LAMP.z;
 		b.push().translate(0.0, 2.36, 2.60).rotateX((float) Math.sin(seconds * 1.3) * 3.0F).rotateZ((float) Math.sin(seconds * 0.9 + 1.0) * 3.0F).translate(0.0, -2.36, -2.60);
 		b.fit(ShipsTiles.BRASS).pipe(0.02F, 4, x, 2.36F, z, x, 2.20F, z);
-		b.cylinder(new Vector3f(x, y + 0.20F, z), new Vector3f(0.0F, 0.10F, 0.0F), 0.24F, 0.08F, 8, 2.0F, true, true);
-		b.cylinder(new Vector3f(x, y - 0.26F, z), new Vector3f(0.0F, 0.06F, 0.0F), 0.14F, 0.19F, 8, 2.0F, true, true);
+		b.can(new Vector3f(x, y + 0.20F, z), new Vector3f(0.0F, 0.10F, 0.0F), 0.24F, 0.08F, 8, 2.0F, true, true);
+		b.can(new Vector3f(x, y - 0.26F, z), new Vector3f(0.0F, 0.06F, 0.0F), 0.14F, 0.19F, 8, 2.0F, true, true);
 
 		for (int i = 0; i < 4; i++) {
 			double a = Math.PI / 4.0 + i * Math.PI / 2.0;
@@ -158,11 +158,11 @@ public final class Boats {
 
 		if (lamp) {
 			float f = 0.94F + 0.06F * (float) Math.sin(seconds * 13.0) * (float) Math.sin(seconds * 7.0);
-			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Speeder.shade(0xFFFFFF, f)).cylinder(new Vector3f(x, y - 0.20F, z), new Vector3f(0.0F, 0.40F, 0.0F), 0.15F, 0.15F, 8, 2.0F, false, false);
+			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Speeder.shade(0xFFFFFF, f)).can(new Vector3f(x, y - 0.20F, z), new Vector3f(0.0F, 0.40F, 0.0F), 0.15F, 0.15F, 8, 2.0F, false, false);
 			b.pop();
 			Loft.halo(b, x, y, z, 0.95F, Speeder.shade(0xFFB860, 0.6F * f));
 		} else {
-			b.fit(ShipsTiles.CANOPY).cylinder(new Vector3f(x, y - 0.20F, z), new Vector3f(0.0F, 0.40F, 0.0F), 0.15F, 0.15F, 8, 2.0F, false, false);
+			b.fit(ShipsTiles.CANOPY).can(new Vector3f(x, y - 0.20F, z), new Vector3f(0.0F, 0.40F, 0.0F), 0.15F, 0.15F, 8, 2.0F, false, false);
 			b.pop();
 		}
 
@@ -174,7 +174,7 @@ public final class Boats {
 		b.fit(ShipsTiles.CRATE).box(0.36, 0.335, 1.05, 0.86, 0.72, 1.50);
 		b.fit(ShipsTiles.NET).box(0.33, 0.70, 1.02, 0.89, 0.79, 1.53);
 		b.fit(ShipsTiles.CANVAS).colour(0xB9A27E);
-		b.cylinder(new Vector3f(-0.72F, 0.44F, -0.2F), new Vector3f(0.0F, 0.0F, 0.95F), 0.11F, 0.11F, 8, 2.0F, true, true);
+		b.can(new Vector3f(-0.72F, 0.44F, -0.2F), new Vector3f(0.0F, 0.0F, 0.95F), 0.11F, 0.11F, 8, 2.0F, true, true);
 		b.white().fit(ShipsTiles.ROPE);
 
 		for (int i = 0; i < 3; i++) {
@@ -184,7 +184,7 @@ public final class Boats {
 		// A boathook in its rests, a bell.
 		b.fit(ShipsTiles.PLANK).pipe(0.022F, 5, 0.92F, 0.82F, -1.9F, 0.98F, 0.80F, 0.9F);
 		b.fit(ShipsTiles.BRASS).pipe(0.018F, 4, 0.98F, 0.80F, 0.9F, 0.98F, 0.80F, 1.08F, 0.98F, 0.92F, 1.12F);
-		b.cylinder(new Vector3f(0.18F, 1.56F, 1.72F), new Vector3f(0.0F, -0.15F, 0.0F), 0.03F, 0.09F, 8, 1.0F, true, false);
+		b.can(new Vector3f(0.18F, 1.56F, 1.72F), new Vector3f(0.0F, -0.15F, 0.0F), 0.03F, 0.09F, 8, 1.0F, true, false);
 	}
 
 	/** A harbour skiff: a flat loading boat with a mast, a sail of old canvas as a sunshade and a load. */
@@ -257,8 +257,8 @@ public final class Boats {
 		if (kind % 2 == 0) {
 			b.fit(ShipsTiles.CARGO).box(-0.9, 1.0, -1.9, 0.1, 1.9, -0.9).fit(ShipsTiles.CRATE).box(0.2, 1.0, -1.8, 1.0, 1.7, -1.0).box(-0.6, 1.9, -1.8, 0.0, 2.4, -1.2);
 		} else {
-			b.fit(ShipsTiles.PONTOON).colour(0xC8A04A).cylinder(new Vector3f(-0.5F, 1.0F, -1.3F), new Vector3f(0.0F, 0.95F, 0.0F), 0.36F, 0.36F, 10, 2.0F, false, true);
-			b.colour(0x7A9A9A).cylinder(new Vector3f(0.45F, 1.0F, -1.5F), new Vector3f(0.0F, 0.95F, 0.0F), 0.36F, 0.36F, 10, 2.0F, false, true).white();
+			b.fit(ShipsTiles.PONTOON).colour(0xC8A04A).can(new Vector3f(-0.5F, 1.0F, -1.3F), new Vector3f(0.0F, 0.95F, 0.0F), 0.36F, 0.36F, 10, 2.0F, false, true);
+			b.colour(0x7A9A9A).can(new Vector3f(0.45F, 1.0F, -1.5F), new Vector3f(0.0F, 0.95F, 0.0F), 0.36F, 0.36F, 10, 2.0F, false, true).white();
 			b.fit(ShipsTiles.NET).box(-0.9, 1.0, -0.6, 0.9, 1.4, 0.3);
 		}
 
