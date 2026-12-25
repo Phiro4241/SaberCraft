@@ -159,7 +159,7 @@ final class LampLight {
 		boolean first = client.options.getCameraType().isFirstPerson();
 		Vec3 at = place(player, camera.pos, player.getViewYRot(partial), player.getViewXRot(partial), first, partial).add(0.0, 0.1, 0.0);
 		float much = bright * flicker(seconds);
-		FogSea.lamp(at, TONE, 0.24 * much);
+		FogSea.lamp(at, TONE, 0.17 * much);
 
 		if (ShaderCompat.shaderPackInUse()) {
 			return;

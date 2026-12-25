@@ -2,6 +2,7 @@
 
 $goal.m1.front = Geh nach vorn ins Cockpit. | Go up front to the cockpit.
 $goal.m1.guns = Klettere ans Geschütz. | Climb up to the guns.
+$goal.m1.turret = Halt die Jäger vom Schiff fern. | Keep the fighters off the ship.
 $who.control = Verkehrskontrolle | Traffic control
 
 # Small things aboard.

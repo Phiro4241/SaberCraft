@@ -2,10 +2,9 @@
 
 $goal.m2.door = Folge ihr hinein. | Follow her inside.
 $goal.m2.tea = Setz dich zu ihr. | Sit down with her.
-$goal.m2.lens = Dreh die drei Spiegel, bis das Licht hinunterläuft. | Turn the three mirrors until the light runs down.
-$goal.m2.lens.one = Der Spiegel, der das Licht fängt | The mirror that catches the light
-$goal.m2.lens.two = Der Spiegel, der es weitergibt | The mirror that passes it on
-$goal.m2.lens.three = Der Spiegel, der es fallen lässt | The mirror that lets it drop
+$goal.m2.lens1 = Der erste Spiegel fängt das Licht. Dreh ihn. | The first mirror catches the light. Turn it.
+$goal.m2.lens2 = Der zweite Spiegel gibt es weiter. | The second mirror passes it on.
+$goal.m2.lens3 = Der dritte Spiegel lässt es fallen. | The third mirror lets it drop.
 $goal.m2.lesson = Geh zu ihr auf die Galerie. | Join her on the gallery.
 $goal.m2.echo = Leg die Hand auf das Geländer und hör zu. | Put your hand on the railing and listen.
 $goal.m2.after = Sprich mit Wenna. | Talk to Wenna.

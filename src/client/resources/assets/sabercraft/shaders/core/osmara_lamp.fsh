@@ -62,7 +62,7 @@ void main() {
 	// (A wall right beside the lamp keeps its face: over the middle the light only creeps up.)
 	vec3 lit = scene + add;
 	float sum = dot(lit, vec3(0.30, 0.59, 0.11));
-	lit *= sum > 0.42 ? (0.42 + 0.34 * (1.0 - exp((0.42 - sum) / 0.34))) / sum : 1.0;
+	lit *= sum > 0.34 ? (0.34 + 0.32 * (1.0 - exp((0.34 - sum) / 0.75))) / sum : 1.0;
 	add = max(lit - scene, vec3(0.0));
 	float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
 	fragColor = vec4(min(add, vec3(0.85)) + (grain - 0.5) / 255.0, 0.0);
