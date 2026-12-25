@@ -21,6 +21,10 @@ public abstract class Sheet {
 	public interface Host {
 		void sound(String id, float volume, float pitch);
 
+		/** A note of its own: {@code box} (a music box), {@code tone} (a pure tone), {@code pin} (a small tap). */
+		default void note(String kind, float pitch, float volume) {
+		}
+
 		/** Tells the server what the player does. */
 		void send(String action, String text, CompoundTag data);
 

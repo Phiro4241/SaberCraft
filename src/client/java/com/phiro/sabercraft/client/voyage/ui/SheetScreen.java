@@ -184,6 +184,17 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	}
 
 	@Override
+	public void note(String kind, float pitch, float volume) {
+		if (kind.equals("tone")) {
+			VoyageSounds.play("voyage.tone_near", volume, pitch, null);
+			return;
+		}
+
+		var event = kind.equals("box") ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value() : net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.value();
+		Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(event, Math.clamp(pitch, 0.5F, 2.0F), volume));
+	}
+
+	@Override
 	public void send(String action, String text, CompoundTag data) {
 		VoyageClient.send(action, text, data);
 	}

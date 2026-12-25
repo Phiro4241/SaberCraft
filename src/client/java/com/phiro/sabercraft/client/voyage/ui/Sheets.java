@@ -28,6 +28,7 @@ public final class Sheets {
 		ClientTickEvents.END_CLIENT_TICK.register(Sheets::tick);
 		SheetHud.init();
 		VoyageScreens.add("read", tag -> SheetScreen.of(new ReadSheet(tag.getStringOr("id", ""))));
+		VoyageScreens.add("game", tag -> SheetScreen.of(GameSheet.of(tag)));
 		VoyageScreens.add("shop", tag -> SheetScreen.of(new ShopSheet(tag)));
 		VoyageScreens.add("book", tag -> SheetScreen.of(Book.page(tag.getStringOr("page", ""))));
 		VoyageClient.on("chart", Book::told);

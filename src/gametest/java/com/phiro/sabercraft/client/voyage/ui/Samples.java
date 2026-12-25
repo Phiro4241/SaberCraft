@@ -31,9 +31,24 @@ final class Samples {
 				host.state(state("some"));
 				yield new ShopSheet(shop(how.isEmpty() ? "nilo" : how));
 			}
+			case "game" -> GameSheet.of(game(how));
 			case "read" -> new ReadSheet("pad." + (how.isEmpty() ? "1" : how));
 			default -> throw new IllegalArgumentException("no sheet " + name);
 		};
+	}
+
+	/** {@code router1}: the game and its level; {@code wreck}: the board. */
+	private static CompoundTag game(String how) {
+		CompoundTag tag = new CompoundTag();
+		char last = how.charAt(how.length() - 1);
+		boolean level = Character.isDigit(last);
+		String game = level ? how.substring(0, how.length() - 1) : how;
+		boolean board = game.equals("board");
+		tag.putString("game", game);
+		tag.putString("id", board ? "wreck" : "sample." + game);
+		tag.putInt("level", level ? last - '0' : 1);
+		tag.put("known", list("belts", "cups", "log", "scorch", "boat", "ramp", "crust"));
+		return tag;
 	}
 
 	private static ListTag list(String... words) {

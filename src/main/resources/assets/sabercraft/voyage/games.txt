@@ -1,0 +1,57 @@
+# Phase 34: the small games. A place may have its own words: game.<id>.title and game.<id>.goal
+
+$game.router.title = Leitungen | Conduits
+$game.router.goal = Bring den Strom vom Kern zu jeder Lampe. | Bring the current from the core to every lamp.
+$game.gears.title = Spieluhr | Music box
+$game.gears.goal = Jedes Rad kennt ein Stück der Melodie. Der Streifen zeigt, wie sie geht. | Every wheel knows a piece of the tune. The strip shows how it goes.
+$game.tuner.title = Empfänger | Receiver
+$game.tuner.goal = Dreh, bis sich deine Welle mit der anderen deckt. | Turn until your wave lies on the other one.
+$game.lens.title = Spiegel | Mirrors
+$game.lens.goal = Lenk das Licht in jedes Glas. | Lead the light into every glass.
+$game.board.title = Was wir wissen | What we know
+$game.board.goal = Welche zwei Dinge geben zusammen die Antwort? | Which two things give the answer together?
+$game.slice.title = Schloss | Lock
+$game.slice.goal = Halt jeden Ring an, wenn seine Lücke im Licht steht. | Stop each ring when its gap stands in the light.
+$game.hook.title = Seil | Rope
+$game.hook.goal = Hol es ein. Zieht es, gib nach. Ruht es, hol nach. | Wind it in. When it pulls, give. When it rests, take.
+
+$game.leave = Lassen | Leave it
+$game.turn = Drehen | Turn
+$game.space = LEERTASTE | SPACE
+$game.slice.go = Anhalten | Stop
+$game.tuner.pitch = Höhe | Pitch
+$game.tuner.loud = Weite | Width
+$game.gears.play = Anhören | Listen
+$game.hook.wind = Halten: einholen | Hold: wind in
+$game.board.look = Zwei Dinge, die zusammengehören. | Two things that belong together.
+$game.board.no.1 = Das eine ist wahr. Das andere auch. Zusammen sagen sie nichts. | One is true. So is the other. Together they say nothing.
+$game.board.no.2 = Nein. Das beantwortet eine andere Frage. | No. That answers another question.
+$game.board.no.3 = Das passt nicht zusammen. | These two do not meet.
+$game.board.end = So war es | That is how it was
+
+# The liner in the salt. The things on the table are those whose flag is set: wreck.belts, wreck.cups, wreck.log,
+# wreck.scorch, wreck.boat, wreck.ramp, wreck.crust
+$board.wreck.card.belts = Achtundzwanzig Gurte | Twenty-eight belts
+$board.wreck.card.belts.about = Alle geöffnet, keiner gerissen. Einer ist abgeschnitten, damit er einem sehr kleinen Kind passt. | All opened, none torn. One is cut short, to hold a very small child.
+$board.wreck.card.cups = Neunundzwanzig Becher | Twenty-nine cups
+$board.wreck.card.cups.about = Gespült, eingeräumt, keiner zerbrochen. In jeden war ein Name geritzt. Jemand hat jeden ausgekratzt. | Washed, put away, not one broken. Each had a name scratched into it. Somebody has scraped off every one.
+$board.wreck.card.log = Der Logbuchkern | The log core
+$board.wreck.card.log.about = Der letzte Eintrag: sanft aufgesetzt, Wind aus West, alle wohlauf. | The last entry: set down gently, wind from the west, all well.
+$board.wreck.card.scorch = Brandspuren | Scorch marks
+$board.wreck.card.scorch.about = Von außen, in einer Reihe, aus geringer Höhe. So schießt man auf etwas, das steht. | From outside, in a row, from low above. That is how one shoots at something standing still.
+$board.wreck.card.boat = Ein Boot aus Holz | A wooden boat
+$board.wreck.card.boat.about = So lang wie eine Hand. In den Bug sind eine Lampe und ein J geschnitzt. | As long as a hand. A lamp and a J are carved into the bow.
+$board.wreck.card.ramp = Die Rampe | The ramp
+$board.wreck.card.ramp.about = Ausgefahren, von innen, von Hand. Unter ihr ist der Lack unversehrt. | Let down, from inside, by hand. Beneath it the paint is whole.
+$board.wreck.card.crust = Glas im Salz | Glass in the salt
+$board.wreck.card.crust.about = Rund um den Rumpf ist das Salz geschmolzen. Darunter liegen die Abdrücke der Kufen, tagealt. | All round the hull the salt has melted. Beneath it are the prints of the skids, days older.
+$board.wreck.q.fall = Ist sie abgestürzt? | Did she crash?
+$board.wreck.q.fall.help = Was wäre bei einem Absturz zerrissen, zerbrochen, verschlossen geblieben? | What would a crash have torn, broken, left shut?
+$board.wreck.a.fall = Nein. Sie ist gelandet. Jemand hat sogar noch abgewaschen. | No. She landed. Somebody even did the washing-up.
+$board.wreck.q.shot = Woher kommen dann die Löcher? | Then where do the holes come from?
+$board.wreck.q.shot.help = Die Brandspuren. Und etwas, das älter ist als sie. | The scorch marks. And something older than they are.
+$board.wreck.a.shot = Sie stand schon hier. Leer. Erst dann hat jemand geschossen. | She already stood here. Empty. Only then did somebody shoot.
+$board.wreck.q.who = Wer saß auf diesen Plätzen? | Who sat in these seats?
+$board.wreck.q.who.help = Wem gehört, was klein ist? | Who owns the small things?
+$board.wreck.a.who = Kinder. Achtundzwanzig. Und jemand, der auf sie aufgepasst hat. | Children. Twenty-eight. And someone who looked after them.
+$board.wreck.end = Ein Wrack, damit keiner mehr sucht. | A wreck, so that nobody would go on looking.
