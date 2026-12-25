@@ -421,8 +421,8 @@ final class Hunters {
 			}
 		}
 
-		for (int y = 38; y < 43; y++) {
-			if (!c.isAir((int) px, y + 1, (int) pz) && c.isAir((int) px, y, (int) pz)) {
+		for (int y = 37; y < 58; y++) {
+			if (!c.open((int) px, y + 1, (int) pz) && c.open((int) px, y, (int) pz)) {
 				c.prop("ribs_caustic", px, y, pz, 0, 0);
 				break;
 			}

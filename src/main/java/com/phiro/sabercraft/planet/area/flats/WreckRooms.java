@@ -21,6 +21,7 @@ final class WreckRooms {
 		cabin(c);
 		bridge(c);
 		upper(c);
+		crystals(c);
 		galley(c);
 		hold(c);
 		engines(c);
@@ -51,6 +52,26 @@ final class WreckRooms {
 	private static void thing(Canvas c, Part p, String id, double u, double s, double v, double look, int variant) {
 		if (!Leaning.aboard(c, p, id, u, s, v, look, variant)) {
 			com.phiro.sabercraft.SaberCraft.LOGGER.warn("Wreck: no room for {} at {} {} {}", id, u, s, v);
+		}
+	}
+
+	/** Salt crystals grew where the salt came in; they keep a little light, so that nobody is quite in the dark here. */
+	private static void crystals(Canvas c) {
+		double[][] bow = {{12.8, -5.1, 1}, {16.2, -5.6, 0}, {20.6, -5.4, 2}, {23.6, -4.6, 1}, {21.6, 5.5, 0}, {17.4, 0.6, 2}, {10.6, -5.2, 1}, {8.9, -4.6, 0}};
+		double[][] stern = {{58.0, 5.2, 1}, {59.4, 5.5, 2}, {61.8, 5.2, 0}, {58.4, 1.8, 1}, {64.6, 5.0, 2}, {68.6, 4.6, 0}};
+		double[][] upper = {{14.8, -3.2, 1}, {19.6, -3.1, 0}, {24.0, -2.9, 2}};
+		grow(c, BOW, MAIN, bow);
+		grow(c, STERN, MAIN, stern);
+		grow(c, BOW, UPPER, upper);
+	}
+
+	private static void grow(Canvas c, Part p, double floor, double[][] at) {
+		for (int i = 0; i < at.length; i++) {
+			Vec3 foot = p.at(at[i][0], at[i][1], floor + Decks.salt(p, floor, at[i][0], at[i][1]) - 0.05);
+
+			if (c.prop("flats_crystals", foot.x, foot.y, foot.z, i * 70, (int) at[i][2] + i * 16 + 1024)) {
+				com.phiro.sabercraft.planet.Building.light(c, foot.x, foot.y + 1.0, foot.z, 8);
+			}
 		}
 	}
 

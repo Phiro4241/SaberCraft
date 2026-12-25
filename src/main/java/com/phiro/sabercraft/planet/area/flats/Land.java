@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.flats;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -64,6 +65,8 @@ final class Land {
 			int feet = Plain.terraces(c, g[0], g[1], g[2], (int) g[3], (int) g[4], i + 1);
 			// Whoever looks at it stands on the rim, not in the hole.
 			double x = g[0] + 1.6;
+			Building.light(c, g[0], feet, g[1], 8);
+			Building.light(c, g[0] - 2.5, feet + 1, g[1] + 1.5, 7);
 			c.mark("flats.geyser." + (i + 1), x, c.ground(x, g[1], feet + 2), g[1], 90);
 		}
 	}

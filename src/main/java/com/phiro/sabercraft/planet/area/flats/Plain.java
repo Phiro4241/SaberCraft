@@ -3,6 +3,7 @@ package com.phiro.sabercraft.planet.area.flats;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -84,6 +85,11 @@ final class Plain {
 
 					c.set(x, TOP - d, z, chance < 0.10F && d == 1 ? CRYSTAL : bed);
 					c.set(x, TOP + 1, z, AIR);
+
+					// At night the brine glows a little.
+					if (out < -1.2 && Math.floorMod(x + seed, 5) == 0 && Math.floorMod(z, 5) == 0) {
+						Building.light(c, x + 0.5, TOP + 1, z + 0.5, kind == 0 ? 5 : 7);
+					}
 				} else if (out < 0.95) {
 					top(c, x, z, kind == 0 ? chance < 0.35F ? ROSE : SALT : kind == 1 ? ROSE : OCHRE, kind == 0 ? 1 + (int) (chance * 2) : 2 + (int) (chance * 3));
 				} else if (out < 1.9 + chance * 0.8) {
