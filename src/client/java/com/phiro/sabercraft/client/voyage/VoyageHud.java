@@ -426,7 +426,8 @@ public final class VoyageHud implements HudElement {
 			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
 		}
 
-		float gy = height - 70.0F;
+		// (Over what stands low in the picture already.)
+		float gy = height - 70.0F - lift;
 
 		for (Object[] gain : gains) {
 			String what = (String) gain[0];
