@@ -53,15 +53,7 @@ final class Storm {
 				.enter(s -> {
 					s.fogAt(FOG);
 					s.tideNow();
-					Night night = s.data(Night.class, Night::new);
-					night.part = Part.BEFORE;
-					night.far = FIRST;
-					night.wind = 0;
-					night.gusts = 0;
-					night.idle = 0;
-					night.bad = 0;
-					night.tight = 0.2F;
-					night.pull = 0;
+					s.fresh(Night.class, Night::new);
 					Actor boat = Memory.figure(s, "s3.boat", "fogboat", EDGE + FIRST, Z, 90.0F, "boat", (int) FIRST);
 					boat.y = FOG;
 					Actor young = Memory.figure(s, "s3.young", "docker:9", EDGE + FIRST, Z, 90.0F, "", 0);

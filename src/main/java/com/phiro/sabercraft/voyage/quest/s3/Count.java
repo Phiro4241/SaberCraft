@@ -52,13 +52,7 @@ final class Count {
 				.enter(s -> {
 					s.fogAt(FOG);
 					s.tideNow();
-					Row row = s.data(Row.class, Row::new);
-					row.counted.clear();
-					row.round = 0;
-					row.counting = false;
-					row.hidden = false;
-					row.found = false;
-					row.asked = false;
+					Row row = s.fresh(Row.class, Row::new);
 
 					for (int i = 0; i < 28; i++) {
 						Actor kid = Memory.figure(s, "s3.kid." + i, "child:" + (i == LITTLE * 2 ? 7 : look(i)), x(i) + (i * 37 % 10 - 5) * 0.012, i % 2 == 0 ? NEAR_ROW : FAR_ROW, 0.0F, "child", kilos(i));

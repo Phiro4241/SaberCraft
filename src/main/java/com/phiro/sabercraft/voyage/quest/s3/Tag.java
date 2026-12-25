@@ -50,18 +50,7 @@ final class Tag {
 	static void stage(Quest quest) {
 		Memory.stage(quest, "tag", 2, 15.2, AT).weather(0.0F).music("none")
 				.enter(s -> {
-					Game fresh = s.data(Game.class, Game::new);
-					fresh.last = AT.at();
-					fresh.still = 0;
-					fresh.caught = 0;
-					fresh.held = -1;
-					fresh.lifted = 0;
-					fresh.carried = 0.0;
-					fresh.boy = false;
-					fresh.up = false;
-					fresh.am = false;
-					fresh.called = 0;
-					fresh.near = -1;
+					s.fresh(Game.class, Game::new);
 
 					for (int i = 0; i < KIDS; i++) {
 						double angle = i * 0.9 + 0.3;

@@ -64,9 +64,8 @@ final class Tow {
 	private static void enter(VoyageSession s) {
 		Sea.aboard(s, Sea.on(583.0, 531.0, -60.0F), true);
 		s.dismiss("s1.buoy.3");
-		Line line = s.data(Line.class, Line::new);
 		// (The bow it makes begins where the boat is.)
-		line.along = 0.0;
+		Line line = s.fresh(Line.class, Line::new);
 		Vec3 at = s.pos().add(Sea.trim(s).way.scale(9.0));
 		Actor calf = s.cast("s1.calf", "calf", new Where(Where.PLANET, new Vec3(at.x, Sea.FOG - 2.6, at.z), -80.0F));
 		calf.attentive = false;

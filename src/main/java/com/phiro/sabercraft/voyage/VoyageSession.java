@@ -995,6 +995,12 @@ public final class VoyageSession {
 		return (T) this.data.computeIfAbsent(type, t -> fresh.get());
 	}
 
+	/** The same begun anew, whatever was kept (a stage that starts over). */
+	public <T> T fresh(Class<T> type, Supplier<T> fresh) {
+		this.data.remove(type);
+		return this.data(type, fresh);
+	}
+
 	// --- Words --------------------------------------------------------------------------------------------------
 
 	/** Opens a conversation; {@code then} when it is over. The people named turn to the player. */

@@ -1,6 +1,7 @@
 # The night on the fog, first part: the jetty, the knot, the boat, the two nets.
 lang de
 soft
+loose on
 enter - skills
 done m1 m2
 hour 17.5

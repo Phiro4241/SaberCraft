@@ -84,6 +84,7 @@ final class Bank {
 	}
 
 	private static void enter(VoyageSession s) {
+		s.fresh(Beast.class, Beast::new);
 		set(s);
 		s.fogAt(HIGH);
 		Kit.hands(s, false);

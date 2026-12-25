@@ -41,14 +41,7 @@ final class Ramp {
 				.enter(s -> {
 					s.fogAt(FOG);
 					s.tideNow();
-					Night night = s.data(Night.class, Night::new);
-					night.carries = false;
-					night.strokes = 0;
-					night.shut = 0.0F;
-					night.waits = false;
-					night.gone = false;
-					night.home = false;
-					night.alone = 0;
+					s.fresh(Night.class, Night::new);
 					Actor door = s.cast("s3.door", "hatch", new Where(Where.PLANET, DOOR, 90.0F));
 					door.attentive = false;
 					door.name = "";

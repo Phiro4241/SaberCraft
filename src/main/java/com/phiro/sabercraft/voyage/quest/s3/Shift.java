@@ -52,18 +52,7 @@ final class Shift {
 	static void stage(Quest quest) {
 		Memory.stage(quest, "work", 1, 17.4, AT).weather(0.0F).music("none")
 				.enter(s -> {
-					Line line = s.data(Line.class, Line::new);
-					line.part = Part.BEFORE;
-					line.beat = 0;
-					line.left = 170;
-					line.offered = false;
-					line.mine = false;
-					line.put = 0;
-					line.broken = 0;
-					line.early = 0;
-					line.note = 0;
-					line.stare = 0;
-					line.waited = 0;
+					s.fresh(Line.class, Line::new).left = 170;
 
 					for (int i = 0; i < UNITS; i++) {
 						// (The nearest is the sixteenth.)

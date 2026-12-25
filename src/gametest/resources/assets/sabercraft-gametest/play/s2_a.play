@@ -1,6 +1,7 @@
 # The nameless grave, early in the story: all four looks, the three leads, the echo, the board.
 lang de
 soft
+loose on
 enter - skills
 done m1 m2
 hour 13.5

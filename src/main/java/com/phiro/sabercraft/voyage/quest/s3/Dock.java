@@ -181,12 +181,7 @@ final class Dock {
 		quest.stage("beat").at(s -> SIXTEENTH).held()
 				.goal(s -> null)
 				.enter(s -> {
-					Round round = s.data(Round.class, Round::new);
-					round.done = 0;
-					round.mine = false;
-					round.beat = 0;
-					round.note = 0;
-					round.his = 0;
+					s.fresh(Round.class, Round::new);
 					box(s, true);
 					s.dismiss("s3.core");
 					Actor his = s.cast("seventeen", s.actor("seventeen") == null || s.restored() ? SEVENTEENTH : s.actor("seventeen").where());

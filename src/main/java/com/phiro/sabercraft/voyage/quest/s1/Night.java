@@ -57,7 +57,10 @@ final class Night {
 				})
 				.tick(Night::second);
 		night(quest.stage("bell").at(s -> Sea.on(630.0, 500.0, 30.0F)))
-				.enter(s -> Sea.aboard(s, Sea.on(630.0, 500.0, 30.0F), true))
+				.enter(s -> {
+					s.fresh(Bell.class, Bell::new);
+					Sea.aboard(s, Sea.on(630.0, 500.0, 30.0F), true);
+				})
 				.tick(Night::bell);
 	}
 
@@ -141,7 +144,7 @@ final class Night {
 			}
 		}
 
-		s.data(Veils.class, Veils::new);
+		s.fresh(Veils.class, Veils::new);
 		s.after(60, () -> s.sound("voyage.ray_song", s.pos().add(4.0, 0.0, -6.0), 1.0F, 1.1F));
 		s.after(80, () -> s.bark("bo", "s1.out.3"));
 	}
@@ -239,11 +242,10 @@ final class Night {
 	}
 
 	private static void begins(VoyageSession s, Haul haul) {
-		Work work = s.data(Work.class, Work::new);
+		boolean heard = s.data(Work.class, Work::new).heard;
+		Work work = s.fresh(Work.class, Work::new);
 		work.haul = haul;
-		work.pass = 0;
-		work.passes = 0;
-		work.since = 0;
+		work.heard = heard;
 	}
 
 	/** Returns whether the net is up. */

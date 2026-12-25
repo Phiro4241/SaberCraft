@@ -160,6 +160,7 @@ public final class Shore {
 		Night.night(quest.stage("home").at(s -> Sea.on(571.0, 508.0, -70.0F)).goal(s -> s.has("s1.free") ? null : BACK.getLast()))
 				.music("none")
 				.enter(s -> {
+					s.fresh(Way.class, Way::new);
 					s.fogAt(Double.NaN);
 					s.dismiss("s1.boat");
 					s.dismiss("s1.singer");
