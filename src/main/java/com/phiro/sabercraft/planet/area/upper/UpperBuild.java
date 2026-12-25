@@ -15,6 +15,7 @@ public final class UpperBuild {
 		School.build(c);
 		Homes.build(c);
 		Town.outside(c);
+		Outskirts.build(c);
 		Building.join(c, 140, 88, 200, 236, 134, 336);
 	}
 }

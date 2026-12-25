@@ -116,6 +116,6 @@ final class School {
 		c.prop("planter", 206.9, y, 249.0, 0, 0);
 		Building.span(c, "span_flags", 200.0, y + 4.0, 249.6, 210.0, y + 3.2, 243.5, 5);
 		c.mark("upper.school.yard", 204.8, y, 245.8, 180);
-		c.mark("upper.school.swing.seat", 201.2, y, 245.7, 0);
+		c.mark("upper.school.swing", 201.7, y, 247.0, 180);
 	}
 }

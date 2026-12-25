@@ -176,7 +176,7 @@ final class Town {
 		Building.lamp(this.c, "candles", 199.5, LOW - 2, 211.6, 0, 1);
 		Building.lamp(this.c, "lamp_cage", 200.5, LOW - 0.6, 220.5, 90, 1);
 		Building.lamp(this.c, "lamp_cage", 190.5, LOW - 0.6, 226.4, 180, 2);
-		this.c.mark("find.upper.1", 199.6, LOW - 2, 213.4, 180);
+		this.c.mark("find.upper.1", 199.7, LOW - 2, 215.2, 180);
 		this.c.zone("in.upper.cistern", x0, LOW - 5, z0, x1 + 1, HIGH - 2, z1 + 1, true);
 	}
 

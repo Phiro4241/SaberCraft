@@ -28,7 +28,11 @@ final class TownHall {
 	}
 
 	static void build(Canvas c) {
-		Style s = Style.stone(OsmaraBlocks.ROOF_SEA, 81).wall(Canvas.worn(81, 0.14F, OsmaraBlocks.MASONRY, OsmaraBlocks.SHELFSTONE, Blocks.END_STONE)).wood(OsmaraBlocks.BOATWOOD);
+		Canvas.Paint stone = Canvas.worn(81, 0.14F, OsmaraBlocks.MASONRY, OsmaraBlocks.SHELFSTONE, Blocks.END_STONE);
+		Canvas.Paint plaster = Canvas.worn(82, 0.04F, OsmaraBlocks.PLASTER_SAND, OsmaraBlocks.MASONRY);
+		// (Tiles below, boards on the upper floors, which are the ceilings too.)
+		Style s = Style.stone(OsmaraBlocks.ROOF_SEA, 81).wall((x, y, z) -> (y < B ? stone : plaster).at(x, y, z)).wood(OsmaraBlocks.BOATWOOD)
+				.floor((x, y, z) -> Canvas.state(y < A ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.DRIFTWOOD));
 		int top = Building.shell(c, X0, A, Z0, X1, Z1, s, 4, 3, 4);
 
 		// A band of smooth stone at every floor, corners of dressed stone.
@@ -51,6 +55,9 @@ final class TownHall {
 		tower(c, s);
 		openings(c, s);
 		stairs(c, s);
+		BlockState beam = Blocks.STRIPPED_WARPED_STEM.defaultBlockState();
+		Building.beams(c, X0 + 1, A + 3, Z0 + 3, X1 - 1, Z1 - 1, Direction.Axis.Z, beam);
+		Building.beams(c, X0 + 1, C + 3, Z0 + 1, X1 - 1, Z1 - 1, Direction.Axis.Z, beam);
 		council(new At(c, X0 + 1, A, Z0 + 1));
 		registry(new At(c, X0 + 1, B, Z0 + 1));
 		speaker(new At(c, X0 + 1, C, Z0 + 1));
@@ -245,7 +252,7 @@ final class TownHall {
 		a.p("globe_sea", 8.6, 0, 4.4, 0, 0).p("photos", 15.5, 1.4, 8.4, 90, 5).p("drawings", 15.5, 1.3, 10.3, 90, 4).p("holo_table_off", 4.4, 0, 6.4, 0, 1);
 		a.p("medicine_cabinet", 4.6, 1.3, 9.5, 180, 1).p("toy_boat", 14.9, 0, 11.2, 40, 0).p("cupboard", 10.6, 0, 11.4, 180, 2).p("crest_banner", 6.6, 3.4, 9.5 + 0.0, 180, 1);
 		a.p("crate_small", 13.4, 0, 11.0, 0, 1).p("books_stack", 13.4, 0.55, 11.0, 0, 2).p("kelp_pot", 15.1, 0, 0.9, 0, 1);
-		a.l("lamp_oil_hung", 12.0, 3, 6.0, 0, 0).l("lantern_hung", 3.4, 3, 6.6, 0, 0).l("lamp_floor", 1.0, 0, 6.4, -90, 2);
+		a.l("lamp_oil_hung", 12.4, 3, 6.0, 0, 0).l("lantern_hung", 3.4, 3, 6.6, 0, 0).l("lantern_hung", 7.4, 3, 7.4, 0, 1).l("lamp_floor", 1.0, 0, 6.4, -90, 2);
 		a.mark("upper.tarn.desk", 11.3, 0, 7.3, -90).mark("upper.tarn.desk.seat", 11.3, 0, 6.2, -90).mark("upper.tarn.guest", 14.2, 0, 7.6, 70).mark("upper.tarn.in", 8.8, 0, 7.6, -90).mark("upper.tarn.sofa.seat", 0.8, 0, 8.3, -90);
 	}
 }
