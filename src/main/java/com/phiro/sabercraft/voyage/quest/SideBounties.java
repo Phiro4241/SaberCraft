@@ -50,8 +50,9 @@ public final class SideBounties {
 				.tick(s -> {
 					// Whoever comes with something new is spoken to.
 					if (!s.has("tmp.s6.spoken") && s.actor("hesk") instanceof Actor hesk && s.near(hesk.pos(), 4.2) && !s.talking() && !s.filming() && s.age() > 12) {
+						String said = broker(s);
 						s.set("tmp.s6.spoken");
-						s.talk(broker(s), () -> goesOn(s), "hesk");
+						s.talk(said, () -> goesOn(s, said), "hesk");
 					}
 				})
 				.talk("hesk", SideBounties::broker)
@@ -78,8 +79,8 @@ public final class SideBounties {
 	}
 
 	/** After he has paid he shows what else he has. */
-	private static void goesOn(VoyageSession s) {
-		if (s.at("s6.board") && !broker(s).equals("s6.hesk")) {
+	private static void goesOn(VoyageSession s, String said) {
+		if (s.at("s6.board") && !broker(s).equals(said)) {
 			s.after(30, () -> s.unset("tmp.s6.spoken"));
 		}
 	}

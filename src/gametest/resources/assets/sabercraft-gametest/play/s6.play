@@ -49,11 +49,11 @@ at 300.2 86 262.4 180 5; heard 20; shot s6_pay_c; through 1; wait 5; heard 20; t
 # d: by ear
 hour 13; at 290 86 262 -30 0; wait 100; shot s6_listen
 at 296.4 86 266.4 30 0; wait 60; look 294.55 0; look @s6.probe; wait 40; shot s6_probe1; cam @s6.probe 0.8 0.4 2.2; shot s6_probe1_near; cam off; wait 60; shot s6_probe1_flies
-wait 60; at 293 86 243 -150 0; wait 60; look @s6.probe; wait 40; shot s6_probe2; cam @s6.probe 0.8 0.4 2.4; shot s6_probe2_near; cam off; wait 140
+wait 60; at 289 86 238.5 -90 -5; wait 60; look @s6.probe; wait 40; shot s6_probe2; cam @s6.probe 0.8 0.4 2.4; shot s6_probe2_near; cam off; wait 140
 at 312.6 86 292.4 100 5; wait 60; shot s6_yard; look @s6.probe; wait 60; shot s6_probe3
 reach s6.corner 20; wait 60; shot s6_corner1
-by s6.pull 2.4; wait 40; shot s6_corner2; by s6.pull 2.4; wait 40; shot s6_corner3; by s6.pull 2.4; wait 40; shot s6_corner4
-wait 10; use s6.pull; wait 20; shot s6_pulled; heard 20; next; shot s6_probe_talk; through 1 1 1 2; wait 20; expect at:s6.client,s6.d.loop
+by s6.pull 2.4; wait 45; look @s6.probe; wait 5; shot s6_corner2; by s6.pull 2.4; wait 45; look @s6.probe; wait 5; shot s6_corner3; by s6.pull 2.4; wait 45; look @s6.probe; wait 5; shot s6_corner4
+by s6.pull 2.4; wait 10; use s6.pull; wait 20; shot s6_pulled; heard 20; next; shot s6_probe_talk; through 1 1 1 2; wait 20; expect at:s6.client,s6.d.loop
 by denn; wait 20; shot s6_denn; talk denn; shot s6_denn_talk; through 1 1 1 1; wait 20; expect s6.d.done
 at 300.2 86 262.4 180 5; heard 20; through 1 1; wait 10; expect s6.d.paid
 # b: the hollow
