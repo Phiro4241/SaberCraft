@@ -20,7 +20,7 @@ wait 60; shot m7a_goes
 expect m7.tilde.aboard; expect m7.hat
 at 347.4 86 261.4 -90 5; talk dax; talking 20; wait 20; shot m7a_dax; through 1 1
 expect m7.dax
-tp town.bastion.seat 1.8 0 -0.6; look @mira; talk mira; talking 20; wait 20; shot m7a_paper; through 1 1 1
+tp town.bastion.seat -1.7 0 -0.7; look @mira; talk mira; talking 20; wait 20; shot m7a_paper; through 1 1 1
 expect m7.mira.ok
 tp town.workshop.bench 0 0 -0.6; wait 20; shot m7a_bench; use m7.note; talking 20; shot m7a_note; through; wait 20; use m7.pretty; wait 20; shot m7a_pretty; use m7.coil
 until at:m7.way 20

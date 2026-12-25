@@ -7,7 +7,7 @@ lang en
 wait 60; shot m7e_town
 at 347.0 86 267.9 -110 5; talk sefa; talking 20; wait 40; shot m7e_sefa
 through 1 1 1
-tp town.bastion.seat 1.8 0 -0.6; look @mira; talk mira; talking 20; wait 40; shot m7e_mira; next; answer 1; next; wait 40; shot m7e_mira2; through 1 1; expect m7.mira.ok
+tp town.bastion.seat -1.7 0 -0.7; look @mira; talk mira; talking 20; wait 40; shot m7e_mira; next; answer 1; next; wait 40; shot m7e_mira2; through 1 1; expect m7.mira.ok
 enter m7.sortie m7.tilde.stayed,flight.m7.sky=0
 lang en
 fly auto on

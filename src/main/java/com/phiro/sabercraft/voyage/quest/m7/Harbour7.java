@@ -51,6 +51,7 @@ public final class Harbour7 {
 		s.cast("sefa", SEFA).pose(Actor.Pose.STAND).act("write").hold("book");
 		s.cast("dax", Where.map(349.3, 86.0, 261.9, -96.0F)).pose(Actor.Pose.STAND).act("mend").hold("rope");
 		s.cast("mira", "town.bastion.seat").pose(Actor.Pose.SIT).act("write").hold("letter");
+		thing(s, "m7.crumpled", "crumpled", Where.map(333.34, 86.47, 249.14, 0.0F));
 
 		if (!s.has("m7.tilde.aboard")) {
 			tilde(s);
