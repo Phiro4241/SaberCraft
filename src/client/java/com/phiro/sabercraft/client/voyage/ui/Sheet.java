@@ -620,4 +620,22 @@ public abstract class Sheet {
 	/** Plays by itself towards the end (the small games). */
 	public void solveForTest() {
 	}
+
+	/** The player's own keys in the words ({@code {push}}...). */
+	protected String withKeys(String text) {
+		StringBuilder out = new StringBuilder();
+		int at = 0;
+
+		while (true) {
+			int open = text.indexOf('{', at);
+			int close = open < 0 ? -1 : text.indexOf('}', open);
+
+			if (close < 0) {
+				return out.append(text.substring(at)).toString();
+			}
+
+			out.append(text, at, open).append('[').append(this.host.key(text.substring(open + 1, close))).append(']');
+			at = close + 1;
+		}
+	}
 }

@@ -171,6 +171,7 @@ final class AbilitiesSheet extends Book {
 		all.add(new Piece("engine", "engine", flags.contains("up.speeder.engine") ? 1 : 0, 1));
 		all.add(new Piece("grip", "grip", flags.contains("up.speeder.grip") ? 1 : 0, 1));
 		all.add(new Piece("shield", "shield", flags.contains("up.speeder.shield") ? 1 : 0, 1));
+		all.add(new Piece("comlink", "call", flags.contains("up.call") ? 1 : 0, 1));
 		ink.thread(x0, x1, y - 3.0F, Ink.tone(SALT, 0.25F));
 		float w = (x1 - x0) / all.size();
 
@@ -254,26 +255,8 @@ final class AbilitiesSheet extends Book {
 
 		y += ink.row(SMALL) + 2.0F;
 		y = ink.block(shown ? Words.of(skill.id()) : Words.of("ui.skill.hidden"), x0, y, this.bx1 - x0 - 6.0F, Ink.tone(0xFFF0D6, 1.0F), BODY) + 3.0F;
-		y = ink.block(shown ? keys(Words.of(skill.id() + ".about")) : Words.of("ui.skill.hidden.about"), x0, y, this.bx1 - x0 - 6.0F, Ink.tone(WORDS, 0.95F), this.tight() ? SMALL : BODY);
+		y = ink.block(shown ? this.withKeys(Words.of(skill.id() + ".about")) : Words.of("ui.skill.hidden.about"), x0, y, this.bx1 - x0 - 6.0F, Ink.tone(WORDS, 0.95F), this.tight() ? SMALL : BODY);
 		this.endArea("text", y);
 		ink.pop();
-	}
-
-	/** The player's own keys in the words ({@code {push}}...). */
-	private String keys(String text) {
-		StringBuilder out = new StringBuilder();
-		int at = 0;
-
-		while (true) {
-			int open = text.indexOf('{', at);
-			int close = open < 0 ? -1 : text.indexOf('}', open);
-
-			if (close < 0) {
-				return out.append(text.substring(at)).toString();
-			}
-
-			out.append(text, at, open).append('[').append(this.host.key(text.substring(open + 1, close))).append(']');
-			at = close + 1;
-		}
 	}
 }

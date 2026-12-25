@@ -214,7 +214,7 @@ final class ShopSheet extends Glass {
 		float off = this.area("about", x0, y0 + high + 4.0F, x1, foot - 3.0F);
 		float y = y0 + high + 6.0F - off;
 		y = ink.block(Words.of("ware." + id), x0, y, x1 - x0 - 4.0F, Ink.tone(0xFFF0D6, 1.0F), BODY) + 2.0F;
-		y = ink.block(Words.of("ware." + id + ".about"), x0, y, x1 - x0 - 4.0F, Ink.tone(WORDS, 0.95F), tight ? SMALL : BODY);
+		y = ink.block(this.withKeys(Words.of("ware." + id + ".about")), x0, y, x1 - x0 - 4.0F, Ink.tone(WORDS, 0.95F), tight ? SMALL : BODY);
 		this.endArea("about", y);
 		ink.pop();
 	}

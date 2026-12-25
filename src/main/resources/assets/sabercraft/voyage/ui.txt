@@ -129,6 +129,7 @@ $ui.gear.lamp = Handlampe | Hand lamp
 $ui.gear.bacta = Bacta | Bacta
 $ui.gear.engine = Antrieb | Engine
 $ui.gear.grip = Steuerung | Steering
+$ui.gear.call = Rufgerät | Caller
 $ui.gear.shield = Schild | Shield
 
 # Looks.

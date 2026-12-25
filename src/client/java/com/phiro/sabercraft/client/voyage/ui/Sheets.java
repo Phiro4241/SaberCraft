@@ -69,7 +69,9 @@ public final class Sheets {
 
 		while (LAMP.consumeClick()) {
 			if (free) {
-				VoyageClient.send("lamp", "");
+				// (Crouching: the call over the comlink, if one has bought it.)
+				boolean call = client.player != null && client.player.isShiftKeyDown() && VoyageClient.has("up.call");
+				VoyageClient.send(call ? "call" : "lamp", "");
 			}
 		}
 	}

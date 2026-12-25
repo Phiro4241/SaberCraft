@@ -48,6 +48,7 @@ public final class Shops implements Feature {
 	static {
 		trader("nilo",
 				again("oil", 8, "oil", null),
+				once("up.call", 120, "up.call", "comlink", "done:m2"),
 				hilt("rey", 95, null),
 				hilt("crossguard", 150, "done:m4"),
 				hilt("dark_lord", 160, "done:m7"),

@@ -20,6 +20,7 @@ public final class Features {
 			new Games(),
 			new Travel(),
 			new Lamps(),
+			new Call(),
 			new Wardrobe());
 
 	private Features() {
