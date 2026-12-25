@@ -87,7 +87,7 @@ final class Dock {
 					his.attentive = false;
 					his.hold("");
 					his.act("");
-					s.spot("s3.lid", LID).text("s3.lid").radius(0.8F).reach(3.4F).hold(18).then(Dock::opens);
+					Side.spot(s, "s3.lid", LID).text("s3.lid").radius(0.8F).reach(3.4F).hold(18).then(Dock::opens);
 				});
 	}
 
@@ -205,12 +205,12 @@ final class Dock {
 	}
 
 	private static void nothing(VoyageSession s) {
-		s.spot("s3.nothing", floor()).text("s3.nothing").radius(0.9F).reach(4.2F).then(x -> {
+		Side.spot(s, "s3.nothing", floor()).text("s3.nothing").radius(0.9F).reach(4.2F).then(x -> {
 			Round round = x.data(Round.class, Round::new);
 			x.unspot("s3.nothing");
 			round.mine = true;
 			tone(x, round);
-			x.spot("s3.give", SEVENTEENTH.at().add(0.0, 1.15, 0.0)).text("s3.give").radius(1.0F).reach(4.2F).then(Dock::gives);
+			Side.spot(x, "s3.give", SEVENTEENTH.at().add(0.0, 1.15, 0.0)).text("s3.give").radius(1.0F).reach(4.2F).then(Dock::gives);
 		});
 	}
 

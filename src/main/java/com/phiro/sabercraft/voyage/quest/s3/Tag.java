@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
  * Phase 34: the second memory: children, and a droid who is "it". He is far too slow to catch one.
@@ -247,7 +248,7 @@ final class Tag {
 		if (kid == null) {
 			s.unspot("s3.catch");
 		} else if (s.time() % 3 == 0) {
-			s.spot("s3.catch", kid.pos().add(0.0, 0.9, 0.0)).text("s3.catch").radius(0.8F).reach(3.0F).then(x -> caught(x, game.near));
+			Side.spot(s, "s3.catch", kid.pos().add(0.0, 0.9, 0.0)).text("s3.catch").radius(0.8F).reach(3.0F).then(x -> caught(x, game.near));
 		}
 	}
 
@@ -308,7 +309,7 @@ final class Tag {
 			s.bark("s3.boy", "s3.tag2.10");
 		});
 		s.after(130, () -> Droid.line(s, 210));
-		s.after(70, () -> s.spot("s3.lift", CRATE.add(0.0, 0.7, 0.0)).text("s3.lift").radius(1.0F).reach(3.2F).hold(16).then(Tag::lifts));
+		s.after(70, () -> Side.spot(s, "s3.lift", CRATE.add(0.0, 0.7, 0.0)).text("s3.lift").radius(1.0F).reach(3.2F).hold(16).then(Tag::lifts));
 	}
 
 	private static void lifts(VoyageSession s) {
@@ -357,9 +358,9 @@ final class Tag {
 			boy.act("touch");
 			s.sound("droid.step", me, 0.6F, 1.8F);
 			s.bark("s3.boy", "s3.tag2.13");
-			s.after(46, () -> s.spot("s3.am", boy.eye()).text("s3.am").radius(3.0F).reach(5.0F).then(Tag::am));
+			s.after(46, () -> Side.spot(s, "s3.am", boy.eye()).text("s3.am").radius(3.0F).reach(5.0F).then(Tag::am));
 		} else if (game.am && s.spot("s3.am") != null && s.time() % 3 == 0) {
-			s.spot("s3.am", boy.eye()).text("s3.am").radius(3.0F).reach(5.0F).then(Tag::am);
+			Side.spot(s, "s3.am", boy.eye()).text("s3.am").radius(3.0F).reach(5.0F).then(Tag::am);
 		}
 	}
 

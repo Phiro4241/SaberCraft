@@ -8,6 +8,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
  * Phase 34: the fifth memory, damaged and all there: the last one is carried aboard, and the ramp has
@@ -91,7 +92,7 @@ final class Ramp {
 					s.after(130, () -> {
 						Memory.turns(woman, Where.look(woman.pos(), s.pos()), 180.0F);
 						s.overhear("s3.woman", "s3.ramp.1");
-						s.spot("s3.small", small.pos().add(0.0, 0.7, 0.0)).text("s3.small").radius(0.9F).reach(3.6F).hold(14).then(Ramp::lifts);
+						Side.spot(s, "s3.small", small.pos().add(0.0, 0.7, 0.0)).text("s3.small").radius(0.9F).reach(3.6F).hold(14).then(Ramp::lifts);
 					});
 				})
 				.leave(s -> s.fogAt(Double.NaN))
@@ -120,7 +121,7 @@ final class Ramp {
 				s.walk(woman, Where.map(DOOR.x + 0.6, Memory.F + 0.42, DOOR.z, -90.0F), 1.5, () -> s.dismiss("s3.woman"));
 			}
 		});
-		s.spot("s3.up", new Vec3(DOOR.x - 1.4, Memory.F + 1.5, DOOR.z)).text("s3.up").radius(1.6F).reach(3.6F).hold(24).then(Ramp::up);
+		Side.spot(s, "s3.up", new Vec3(DOOR.x - 1.4, Memory.F + 1.5, DOOR.z)).text("s3.up").radius(1.6F).reach(3.6F).hold(24).then(Ramp::up);
 	}
 
 	private static void up(VoyageSession s) {
@@ -153,7 +154,7 @@ final class Ramp {
 	}
 
 	private static void lever(VoyageSession s) {
-		s.spot("s3.ramp", LEVER.add(0.0, 0.95, 0.0)).text("s3.ramp").radius(1.0F).reach(3.4F).hold(22).then(Ramp::pulls);
+		Side.spot(s, "s3.ramp", LEVER.add(0.0, 0.95, 0.0)).text("s3.ramp").radius(1.0F).reach(3.4F).hold(22).then(Ramp::pulls);
 	}
 
 	private static void pulls(VoyageSession s) {

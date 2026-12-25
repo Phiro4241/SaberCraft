@@ -80,7 +80,7 @@ public final class Carving {
 	}
 
 	private static void first(VoyageSession s, int half) {
-		s.spot("s2.stroke", STEM).text("s2.stroke").hold(half == 1 ? 34 : 44).radius(0.4F).reach(3.0F).then(x -> {
+		Side.spot(s, "s2.stroke", STEM).text("s2.stroke").hold(half == 1 ? 34 : 44).radius(0.4F).reach(3.0F).then(x -> {
 			x.unspot("s2.stroke");
 			cut(x, "tam", 1, half == 1 ? 0.0 : 0.55, half == 1 ? 0.55 : 1.0, 26);
 
@@ -98,14 +98,14 @@ public final class Carving {
 
 	/** What it becomes. */
 	private static void second(VoyageSession s) {
-		s.spot("s2.cross", STEM.add(0.0, 0.2, 0.0)).text("s2.cross").hold(40).radius(0.15F).reach(3.0F).then(x -> becomes(x, "tam"));
+		Side.spot(s, "s2.cross", STEM.add(0.0, 0.2, 0.0)).text("s2.cross").hold(40).radius(0.15F).reach(3.0F).then(x -> becomes(x, "tam"));
 
 		// (The other name nobody can know before.)
 		if (s.done("m6")) {
-			s.spot("s2.hook", STEM.add(0.0, -0.2, -0.08)).text("s2.hook").hold(40).radius(0.15F).reach(3.0F).then(x -> becomes(x, "jorin"));
+			Side.spot(s, "s2.hook", STEM.add(0.0, -0.2, -0.08)).text("s2.hook").hold(40).radius(0.15F).reach(3.0F).then(x -> becomes(x, "jorin"));
 		}
 
-		s.spot("s2.lay", new Vec3(201.7, 105.0, 300.35)).text("s2.lay").hold(30).radius(0.2F).reach(3.0F).then(x -> {
+		Side.spot(s, "s2.lay", new Vec3(201.7, 105.0, 300.35)).text("s2.lay").hold(30).radius(0.2F).reach(3.0F).then(x -> {
 			choice(x);
 			x.set("s2.none");
 			x.sound("voyage.salt_crunch", STEM, 0.4F, 0.9F);

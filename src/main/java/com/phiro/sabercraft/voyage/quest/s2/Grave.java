@@ -45,7 +45,7 @@ public final class Grave {
 			return;
 		}
 
-		s.spot("s2." + what, at).text("s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
+		Side.spot(s, "s2." + what, at).text("s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
 			x.unspot("s2." + what);
 			x.set("s2.saw." + what);
 			x.sound(what.equals("lamp") ? "voyage.salt_crunch" : "voyage.cloth_flap", at, 0.4F, 1.3F);

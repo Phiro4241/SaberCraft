@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Side;
 import com.phiro.sabercraft.voyage.Wildlife;
 
 /**
@@ -123,17 +124,17 @@ final class Bank {
 		for (int i = 0; i < KNOTS.length; i++) {
 			if ((beast.knots >> i & 1) == 0) {
 				int n = i;
-				s.spot("s1.knot." + i, on(KNOTS[i])).text("s1.untie").hold(34).radius(0.55F).reach(2.6F).then(x -> undone(x, n));
+				Side.spot(s, "s1.knot." + i, on(KNOTS[i])).text("s1.untie").hold(34).radius(0.55F).reach(2.6F).then(x -> undone(x, n));
 			}
 		}
 
 		if (!beast.sung && !beast.fin) {
-			s.spot("s1.calm", on(BROW)).text("s1.calm").hold(26).radius(0.8F).reach(2.6F).then(Bank::calms);
+			Side.spot(s, "s1.calm", on(BROW)).text("s1.calm").hold(26).radius(0.8F).reach(2.6F).then(Bank::calms);
 		}
 	}
 
 	private static void take(VoyageSession s) {
-		s.spot("s1.harpoon", HARPOON.add(0.0, 1.1, 0.0)).text("s1.harpoon").radius(0.7F).reach(3.0F).then(x -> {
+		Side.spot(s, "s1.harpoon", HARPOON.add(0.0, 1.1, 0.0)).text("s1.harpoon").radius(0.7F).reach(3.0F).then(x -> {
 			x.unspot("s1.harpoon");
 			x.dismiss("s1.harpoon");
 			x.set("tmp.s1.armed");
@@ -158,8 +159,8 @@ final class Bank {
 			}
 
 			x.after(20, () -> x.bark("bo", "s1.bank.harpoon"));
-			x.spot("s1.back", HARPOON.add(0.0, 0.5, 0.0)).text("s1.back").radius(0.8F).reach(3.0F).then(Bank::puts);
-			x.spot("s1.strike", on(new double[] {0.7, 1.0, 2.7})).text("s1.strike").hold(86).radius(0.6F).reach(2.7F).then(Bank::strikes);
+			Side.spot(x, "s1.back", HARPOON.add(0.0, 0.5, 0.0)).text("s1.back").radius(0.8F).reach(3.0F).then(Bank::puts);
+			Side.spot(x, "s1.strike", on(new double[] {0.7, 1.0, 2.7})).text("s1.strike").hold(86).radius(0.6F).reach(2.7F).then(Bank::strikes);
 		});
 	}
 
@@ -254,7 +255,7 @@ final class Bank {
 		s.unspot("s1.calm");
 
 		if (beast.sung) {
-			s.spot("s1.last", on(FIN)).text("s1.untie").hold(44).radius(0.7F).reach(2.8F).then(Bank::frees);
+			Side.spot(s, "s1.last", on(FIN)).text("s1.untie").hold(44).radius(0.7F).reach(2.8F).then(Bank::frees);
 			return;
 		}
 
@@ -263,7 +264,7 @@ final class Bank {
 			return;
 		}
 
-		s.spot("s1.fin", on(FIN)).text("s1.fin").hold(20).radius(0.7F).reach(2.8F).then(x -> {
+		Side.spot(s, "s1.fin", on(FIN)).text("s1.fin").hold(20).radius(0.7F).reach(2.8F).then(x -> {
 			x.unspot("s1.fin");
 			beast.fin = true;
 			x.actor("s1.calf").act("sleep");
@@ -282,7 +283,7 @@ final class Bank {
 
 	/** What one is not to do. */
 	private static void sing(VoyageSession s) {
-		s.spot("s1.sing", on(BROW)).text("s1.sing").hold(60).radius(1.0F).reach(3.0F).then(x -> {
+		Side.spot(s, "s1.sing", on(BROW)).text("s1.sing").hold(60).radius(1.0F).reach(3.0F).then(x -> {
 			x.unspot("s1.sing");
 			Beast beast = x.data(Beast.class, Beast::new);
 			beast.sung = true;

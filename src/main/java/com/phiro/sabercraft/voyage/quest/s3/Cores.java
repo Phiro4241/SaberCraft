@@ -74,7 +74,7 @@ final class Cores {
 			cloth.name = "";
 		}
 
-		s.spot("s3.core", place.at.add(0.0, 0.12, 0.0)).text("s3.core").radius(0.55F).reach(place.core == 2 ? 4.6F : 3.4F).hold(10).secret().then(x -> takes(x, place));
+		Side.spot(s, "s3.core", place.at.add(0.0, 0.12, 0.0)).text("s3.core").radius(0.55F).reach(place.core == 2 ? 4.6F : 3.4F).hold(10).secret().then(x -> takes(x, place));
 	}
 
 	static Actor core(VoyageSession s, Vec3 at, float yaw) {
@@ -97,7 +97,7 @@ final class Cores {
 
 	/** The core before the eye: the use that begins the memory. */
 	static void eye(VoyageSession s, int core, Vec3 at) {
-		s.spot("s3.look", at.add(0.0, 0.12, 0.0)).text("s3.look").radius(0.8F).reach(4.6F).hold(26).then(x -> {
+		Side.spot(s, "s3.look", at.add(0.0, 0.12, 0.0)).text("s3.look").radius(0.8F).reach(4.6F).hold(26).then(x -> {
 			if (!Side.free(x)) {
 				return;
 			}

@@ -6,6 +6,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
  * Phase 34: the first memory: a line of sixteen that hands on crates, and the seventeenth at its end
@@ -196,7 +197,7 @@ final class Shift {
 
 	private static void take(VoyageSession s) {
 		s.unspot("s3.put");
-		s.spot("s3.take", GIVES).text(s.data(Line.class, Line::new).part == Part.NOTHING ? "s3.nothing" : "s3.take").radius(0.9F).reach(3.4F).then(Shift::takes);
+		Side.spot(s, "s3.take", GIVES).text(s.data(Line.class, Line::new).part == Part.NOTHING ? "s3.nothing" : "s3.take").radius(0.9F).reach(3.4F).then(Shift::takes);
 	}
 
 	private static void takes(VoyageSession s) {
@@ -232,7 +233,7 @@ final class Shift {
 		}
 
 		s.unspot("s3.take");
-		s.spot("s3.put", PALLET).text("s3.put").radius(1.0F).reach(3.6F).then(Shift::puts);
+		Side.spot(s, "s3.put", PALLET).text("s3.put").radius(1.0F).reach(3.6F).then(Shift::puts);
 	}
 
 	private static void puts(VoyageSession s) {

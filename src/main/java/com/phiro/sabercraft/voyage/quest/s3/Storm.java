@@ -8,6 +8,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
  * Phase 34: the third memory: a night in a gale, a rope, and a boat at its other end. One pulls while
@@ -68,7 +69,7 @@ final class Storm {
 						s.sound("voyage.rope_creak", COIL, 1.0F, 1.2F);
 						s.sound("droid.step", COIL, 1.0F, 1.2F);
 						Droid.line(s, 303);
-						s.spot("s3.rope", COIL.add(0.0, 0.25, 0.0)).text("s3.rope").radius(0.9F).reach(3.6F).then(Storm::takes);
+						Side.spot(s, "s3.rope", COIL.add(0.0, 0.25, 0.0)).text("s3.rope").radius(0.9F).reach(3.6F).then(Storm::takes);
 					});
 				})
 				.leave(s -> s.fogAt(Double.NaN))
@@ -92,7 +93,7 @@ final class Storm {
 	}
 
 	private static void pull(VoyageSession s) {
-		s.spot("s3.pull", ROPE).text("s3.pull").radius(2.2F).reach(4.6F).hold(15).then(Storm::pulls);
+		Side.spot(s, "s3.pull", ROPE).text("s3.pull").radius(2.2F).reach(4.6F).hold(15).then(Storm::pulls);
 	}
 
 	private static void pulls(VoyageSession s) {
@@ -248,8 +249,8 @@ final class Storm {
 		s.after(16, () -> Droid.line(s, 307));
 		s.after(20, () -> s.overhear("s3.young", "s3.storm.3"));
 		s.after(30, () -> {
-			s.spot("s3.hold", ROPE.add(0.0, 0.35, 0.0)).text("s3.hold").radius(0.75F).reach(4.6F).hold(46).then(Storm::breaks);
-			s.spot("s3.let", ROPE.add(-0.1, -0.75, 1.0)).text("s3.let").radius(0.45F).reach(4.6F).then(Storm::lets);
+			Side.spot(s, "s3.hold", ROPE.add(0.0, 0.35, 0.0)).text("s3.hold").radius(0.75F).reach(4.6F).hold(46).then(Storm::breaks);
+			Side.spot(s, "s3.let", ROPE.add(-0.1, -0.75, 1.0)).text("s3.let").radius(0.45F).reach(4.6F).then(Storm::lets);
 		});
 	}
 
@@ -284,7 +285,7 @@ final class Storm {
 		s.after(72, () -> {
 			Droid.line(s, 308);
 			s.shake(1.0, 60);
-			s.spot("s3.hold", ROPE.add(0.0, 0.35, 0.0)).text("s3.hold").radius(2.0F).reach(4.6F).hold(46).then(Storm::breaks);
+			Side.spot(s, "s3.hold", ROPE.add(0.0, 0.35, 0.0)).text("s3.hold").radius(2.0F).reach(4.6F).hold(46).then(Storm::breaks);
 		});
 	}
 
@@ -304,7 +305,7 @@ final class Storm {
 		s.after(56, () -> {
 			night.part = Part.ONE;
 			Droid.line(s, 310);
-			s.spot("s3.pull", ROPE).text("s3.pull").radius(2.4F).reach(4.6F).hold(34).then(Storm::pulls);
+			Side.spot(s, "s3.pull", ROPE).text("s3.pull").radius(2.4F).reach(4.6F).hold(34).then(Storm::pulls);
 		});
 	}
 

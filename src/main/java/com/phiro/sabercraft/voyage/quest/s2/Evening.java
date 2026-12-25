@@ -153,7 +153,7 @@ public final class Evening {
 
 	private static void light(VoyageSession s) {
 		s.set("tmp.s2.light");
-		s.spot("s2.light", Grave.LAMP).text("s2.light").hold(26).radius(0.5F).reach(3.6F).then(x -> {
+		Side.spot(s, "s2.light", Grave.LAMP).text("s2.light").hold(26).radius(0.5F).reach(3.6F).then(x -> {
 			x.unspot("s2.light");
 			x.set("grave.lit");
 			x.show("grave.lamp", true);

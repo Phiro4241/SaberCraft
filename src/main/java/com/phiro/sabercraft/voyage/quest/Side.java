@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -103,6 +104,11 @@ public final class Side {
 		double off = beside > 0.0 ? beside - 1.7 : beside + 1.7;
 		Where round = ground(s, from.x + way.x / far * along + way.z / far * off, from.y, from.z + way.z / far * along - way.x / far * off, to.yaw());
 		s.walk(actor, round, speed, () -> s.walk(actor, to, speed, then));
+	}
+
+	/** A thing to use on the planet, wherever the player is while it is laid out (aboard, after a login there). */
+	public static Spot spot(VoyageSession s, String id, Vec3 at) {
+		return s.spot(id, new Where(Where.PLANET, at, 0.0F));
 	}
 
 	/** One's own thoughts about something, one after the other, never over those before; how many ticks until the last is read. */

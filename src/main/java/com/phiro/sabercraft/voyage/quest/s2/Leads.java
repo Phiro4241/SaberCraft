@@ -115,7 +115,7 @@ public final class Leads {
 			}
 		} else if (!wenna(s) && !s.has("s2.lamp")) {
 			thing(s, "s2.slip", "thing:slip", LETTER, -14.0F);
-			s.spot("s2.letter", LETTER.add(0.0, 0.05, 0.0)).text("s2.letter").radius(0.4F).reach(3.0F).then(x -> {
+			Side.spot(s, "s2.letter", LETTER.add(0.0, 0.05, 0.0)).text("s2.letter").radius(0.4F).reach(3.0F).then(x -> {
 				x.unspot("s2.letter");
 				x.note("s2.letter");
 				x.sound("voyage.cloth_flap", LETTER, 0.5F, 1.5F);
@@ -132,7 +132,7 @@ public final class Leads {
 
 			if (dead(s)) {
 				thing(s, "s2.book", "thing:notebook", BOOK, 30.0F);
-				s.spot("s2.book", BOOK.add(0.0, 0.05, 0.0)).text("s2.book").radius(0.4F).reach(3.0F).then(x -> {
+				Side.spot(s, "s2.book", BOOK.add(0.0, 0.05, 0.0)).text("s2.book").radius(0.4F).reach(3.0F).then(x -> {
 					x.unspot("s2.book");
 					x.note("s2.book");
 					x.sound("voyage.cloth_flap", BOOK, 0.5F, 1.4F);
@@ -150,7 +150,7 @@ public final class Leads {
 			return;
 		}
 
-		s.spot("s2." + what, at).text(what.equals("tin") ? "s2.wicks" : "s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
+		Side.spot(s, "s2." + what, at).text(what.equals("tin") ? "s2.wicks" : "s2." + what).radius(radius).reach(3.4F).hold(8).then(x -> {
 			x.unspot("s2." + what);
 			x.set("s2.saw." + what);
 			x.sound("voyage.cloth_flap", at, 0.4F, 1.3F);

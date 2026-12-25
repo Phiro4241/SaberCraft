@@ -97,7 +97,7 @@ public final class Shore {
 	}
 
 	private static void knot(VoyageSession s, int step) {
-		s.spot("s1.knot." + step, NET.at().add(-0.3, 0.75, 0.1)).text("s1.knot." + step).hold(step == 4 ? 12 : 30).radius(0.8F).reach(3.0F).then(x -> {
+		Side.spot(s, "s1.knot." + step, NET.at().add(-0.3, 0.75, 0.1)).text("s1.knot." + step).hold(step == 4 ? 12 : 30).radius(0.8F).reach(3.0F).then(x -> {
 			x.unspot("s1.knot." + step);
 			x.sound(step == 4 ? "voyage.cloth_flap" : "voyage.rope_creak", NET.at(), 0.7F, 1.2F + step * 0.1F);
 
@@ -116,7 +116,7 @@ public final class Shore {
 	}
 
 	private static void cover(VoyageSession s) {
-		s.spot("s1.lamp", LAMP).text("s1.lamp").hold(24).radius(1.0F).reach(4.6F).then(x -> {
+		Side.spot(s, "s1.lamp", LAMP).text("s1.lamp").hold(24).radius(1.0F).reach(4.6F).then(x -> {
 			x.unspot("s1.lamp");
 			x.set("s1.lamp");
 			x.sound("voyage.cloth_flap", LAMP, 1.0F, 0.8F);
@@ -146,7 +146,7 @@ public final class Shore {
 		bo.act("");
 		s.bark("bo", "s1.mend.now");
 		s.walk(bo, Where.map(538.9, 76.0, 435.4, -90.0F), 1.3, () -> bo.act("hawser"));
-		s.spot("s1.board", BOARD).text("s1.board").radius(1.6F).reach(4.6F).then(x -> {
+		Side.spot(s, "s1.board", BOARD).text("s1.board").radius(1.6F).reach(4.6F).then(x -> {
 			x.unspot("s1.board");
 			x.sound("voyage.house_creak", BOARD, 0.8F, 1.2F);
 			x.fade(12, 14, 6, "");
@@ -363,7 +363,7 @@ public final class Shore {
 			bo.talk = "";
 			bo.talks = false;
 			s.music("music.voyage_mistwharf");
-			s.spot("s1.sit", SEAT.at().add(0.0, 0.5, 0.0)).text("s1.sit").radius(1.0F).reach(3.6F).then(x -> {
+			Side.spot(s, "s1.sit", SEAT.at().add(0.0, 0.5, 0.0)).text("s1.sit").radius(1.0F).reach(3.6F).then(x -> {
 				x.unspot("s1.sit");
 				Sit.down(x, SEAT);
 				x.after(20, () -> x.actor("bo").act("eat"));
