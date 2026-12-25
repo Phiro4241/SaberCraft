@@ -20,6 +20,10 @@ final class Beds {
 	private static final String ID = "infirmary";
 	private static final Where STORE = Where.of("town.checkpoint.store");
 	private static final Where DOOR = Where.of("town.medic");
+	/** Between the beds, where she gives her lesson. */
+	private static final Where WARD = Where.map(284.6, 87.0, 221.4, 20.0F);
+	/** Where the new beds are put for the time being. */
+	private static final double[] PLACES = {279.6, 281.3, 286.0};
 
 	private Beds() {
 	}
@@ -47,10 +51,10 @@ final class Beds {
 
 		if (!s.has("m8.i.open")) {
 			s.spot("m8.store", STORE.at().add(0.0, 1.2, 0.0)).text("m8.store").radius(0.9F);
-			s.cast("wenna", Where.map(286.6, 87.0, 222.8, 0.0F)).act("listen");
+			s.cast("wenna", Crew.WENNA).act("listen");
 
 			if (s.has("c2.hale.saved")) {
-				s.cast("hale", Where.map(281.6, 87.0, 222.2, -120.0F)).act("mend");
+				s.cast("hale", Crew.HALE).act("mend");
 			}
 		} else {
 			if (s.restored()) {
@@ -63,14 +67,15 @@ final class Beds {
 
 	/** Those who offered themselves to be practised on. */
 	private static void patients(VoyageSession s) {
-		s.cast("pip", "town.medic.bed1").pose(Actor.Pose.LIE);
-		s.cast("merrit", Where.of("town.medic.bed2")).pose(Actor.Pose.SIT);
-		s.cast("wenna", Where.map(286.6, 87.0, 222.4, 0.0F)).act("listen");
+		s.cast("ansa", WARD).act("write");
+		s.cast("pip", "town.medic.bed1.bed").pose(Actor.Pose.LIE);
+		s.cast("merrit", Where.map(284.2, 87.2, 219.6, -90.0F)).pose(Actor.Pose.SIT);
+		s.cast("wenna", Where.map(286.4, 87.0, 221.0, 80.0F)).act("listen");
 
 		if (s.has("c2.hale.saved")) {
-			s.cast("hale", Where.map(281.8, 87.0, 222.4, -100.0F)).act("crossed");
+			s.cast("hale", Where.map(281.6, 87.0, 221.0, -80.0F)).act("crossed");
 		} else {
-			s.cast("m8.docker", "docker:5", Where.map(281.8, 87.0, 222.4, -100.0F)).named("who.m8.docker").act("crossed");
+			s.cast("m8.docker", "docker:5", Where.map(281.6, 87.0, 221.0, -80.0F)).named("who.m8.docker").act("crossed");
 		}
 	}
 
@@ -87,7 +92,7 @@ final class Beds {
 				Town.thing(s, "m8.bed." + bed, "prop:fort_cot", STORE);
 				front.act("push");
 				back.act("push");
-				Where goal = Where.map(283.9 + bed * 1.2, 87.0, 229.2, 180.0F);
+				Where goal = Where.map(PLACES[bed], 87.0, 225.2, 180.0F);
 				s.walk(front, goal, 1.9, null);
 				s.after(16, () -> s.walk(back, goal.plus(0.0, 0.0, 1.8), 1.9, null));
 			});
@@ -127,6 +132,6 @@ final class Beds {
 	}
 
 	private static @Nullable Vec3 way(VoyageSession s) {
-		return s.has("m8.i.open") ? Where.of("town.medic.desk").at().add(0.0, 2.2, 0.0) : STORE.at().add(0.0, 1.8, 0.0);
+		return s.has("m8.i.open") ? WARD.at().add(0.0, 2.2, 0.0) : STORE.at().add(0.0, 1.8, 0.0);
 	}
 }

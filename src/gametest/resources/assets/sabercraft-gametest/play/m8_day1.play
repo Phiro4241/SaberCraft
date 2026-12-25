@@ -38,13 +38,13 @@ at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
 at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until m8.tied=5 5; wait 90; shot d1_boats4; where
 until at:m8.afternoon 20; expect c2.boats; where
 # infirmary
-at 283.9 87 233.4 180 5; wait 60; shot d1_inf0; at 283.9 87 231.6; talk ansa; through 1 1 1; until at:m8.infirmary 5
+at 283.9 87 233.4 180 5; wait 60; shot d1_inf0; at 286.0 87 224.6 -90 10; wait 10; talk ansa; through 1 1 1; until at:m8.infirmary 5
 tp town.checkpoint.store 0 0 1.4; wait 30; shot d1_inf1; use m8.store; wait 20; ui solve; until m8.i.open 6; wait 90; shot d1_inf2
-at 288 87 240 -90 5; wait 60; shot d1_inf3; at 284 87 231.8 180 8; wait 50; shot d1_inf4; talk ansa; through 1 2 1 1 1; until at:m8.afternoon 10; expect c2.infirmary
-wait 60; at 284 87 231.8 180 8; wait 10; shot d1_inf5
+at 288 87 240 -90 5; wait 60; shot d1_inf3; at 284.4 87 223.6 180 8; wait 50; shot d1_inf4; talk ansa; through 1 2 1 1 1; until at:m8.afternoon 10; expect c2.infirmary
+wait 60; at 284 87 227.6 180 8; wait 10; shot d1_inf5
 # the gate above
 tp town.upper.tarn.desk 1.6 0 1.6; look @tarn; wait 50; shot d1_gate0; talk tarn; through 1 1 1; until at:m8.gate 5; wait 100; shot d1_gate1
-at 231.4 109 214.6; look @tarn; wait 60; shot d1_gate2; talk tarn; through 1 1 1; until m8.g.seen 3
+at 233.6 109 211.6; look @tarn; wait 60; shot d1_gate2; talk tarn; through 1 1 1; until m8.g.seen 3
 at 229.0 100 239.0 90 3; wait 200; shot d1_gate3; talk m8.mother; through 1; talk tarn; wait 6; shot d1_gate4; through 3 1 1; until m8.g.key 3; wait 60; shot d1_gate5
 until at:m8.afternoon 12; expect c2.gate; expect c2.town=5; expect m8.light=10
 wait 90; at 300 86 262 -90 0; wait 20; shot d1_over; 

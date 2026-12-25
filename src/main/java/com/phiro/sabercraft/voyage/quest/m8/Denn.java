@@ -11,7 +11,7 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: what a guard may not say aloud, his aunt, and a jacket. */
 final class Denn {
 	private static final String ID = "denn";
-	private static final Where HEDDA = Where.map(281.8, 88.0, 291.0, 150.0F);
+	private static final Where HEDDA = Where.map(280.9, 88.0, 291.6, 160.0F);
 	private static final Vec3 TABLE = Where.of("town.checkpoint.desk").at().add(0.0, 1.0, 0.0);
 
 	private Denn() {

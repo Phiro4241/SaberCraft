@@ -13,6 +13,10 @@ final class Crew {
 	/** Those Mira teaches: their look and what they hold. */
 	private static final String[][] DRILL = {{"docker:4", "harpoon"}, {"woman:5", "broom"}, {"man:3", "hammer"}, {"fisher:4", "rod"}, {"child:6", "broom"}, {"farmer:5", "shield"}, {"woman:1", "broom"}};
 
+	/** In the front room of the infirmary. */
+	static final Where WENNA = Where.map(285.8, 87.0, 226.2, 30.0F);
+	static final Where HALE = Where.map(281.2, 87.0, 225.2, -110.0F);
+
 	private Crew() {
 	}
 
@@ -28,11 +32,11 @@ final class Crew {
 		s.cast("kestrel", Where.map(314.6, 86.0, 261.6, 180.0F)).act("tinker");
 		Town.thing(s, "m8.speaker", "prop:dusk_speaker", Where.map(314.6, 86.0, 260.6, 0.0F));
 		s.cast("m31", Where.map(306.2, 86.0, 260.2, 90.0F));
-		s.cast("wenna", Where.map(286.6, 87.0, 222.8, 0.0F)).act("mend");
+		s.cast("wenna", WENNA).act("mend");
 		elin(s);
 
 		if (s.has("c2.hale.saved")) {
-			s.cast("hale", Where.map(281.8, 87.0, 222.4, -120.0F)).act("mend");
+			s.cast("hale", HALE).act("mend");
 		}
 
 		if (Afternoon.tamsin(s)) {

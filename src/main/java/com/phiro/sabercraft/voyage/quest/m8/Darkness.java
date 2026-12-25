@@ -225,7 +225,7 @@ final class Darkness {
 
 	// --- From lamp to lamp -----------------------------------------------------------------------------------------------
 
-	private static final Plea.Case HEDDA = new Plea.Case("hedda", "old:9", "broom", Where.map(281.8, 88.0, 291.4, 0.0F), Where.map(280.4, 88.0, 286.2, 0.0F), 2);
+	private static final Plea.Case HEDDA = new Plea.Case("hedda", "old:9", "broom", Where.map(280.9, 88.0, 291.6, 0.0F), Where.map(280.4, 88.0, 285.4, 0.0F), 2);
 	private static final Plea.Case NURSE = new Plea.Case("carrier", "man:8", "", Where.map(272.6, 87.0, 246.0, 0.0F), Where.of("town.medic"), 2);
 
 	private static int wanted(VoyageSession s) {
@@ -332,8 +332,8 @@ final class Darkness {
 
 		if (s.has("m8.saved.hedda") && s.has("c2.denn.free") && !s.has("m8.button")) {
 			s.set("m8.button");
-			Actor denn = s.cast("denn", "denn:bare", Where.map(284.2, 88.0, 287.6, 30.0F));
-			s.walk(denn, Where.map(281.0, 88.0, 288.0, 160.0F), 4.2, () -> s.bark("denn", "m8.relight.denn"));
+			Actor denn = s.cast("denn", "denn:bare", Where.map(280.4, 88.0, 283.6, 0.0F));
+			s.walk(denn, Where.map(280.6, 88.0, 288.6, 0.0F), 4.2, () -> s.bark("denn", "m8.relight.denn"));
 			s.after(110, () -> s.overhear("m8.plea.hedda", "m8.relight.button"));
 		}
 

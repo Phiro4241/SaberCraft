@@ -171,7 +171,7 @@ final class Seat {
 				.say(4, "dax", "m8.film.dax1");
 		film.shot(84, Point.at(315.4, 82.15, 229.5), Point.at(317.0, 82.5, 228.6), Point.at(315.6, 82.2, 229.4), Point.at(317.0, 82.5, 228.6)).fov(0.56).without()
 				.say(18, "dax", "m8.film.dax2");
-		film.shot(104, Point.at(307.4, 81.6, 233.2), Point.at(316.0, 81.3, 229.0), Point.at(308.0, 81.4, 232.8), Point.at(316.0, 81.4, 229.0)).without()
+		film.shot(104, Point.at(309.3, 82.5, 231.6), Point.at(316.0, 81.5, 229.0), Point.at(309.0, 82.3, 231.4), Point.at(316.0, 81.5, 229.0)).without()
 				.at(0, s -> {
 					s.cast("rorrak", ramp(318.0, 229.7, 90.0F)).act("push");
 					with(s, "m8.boy", boy -> {
@@ -209,7 +209,7 @@ final class Seat {
 		film.shot(80, Point.at(312.9, 81.35, 230.3), Point.at(317.6, 81.7, 229.3), Point.at(313.4, 81.45, 230.1), Point.at(318.0, 81.9, 229.2)).fov(0.85).without()
 				.at(0, s -> {
 					s.cast("dax", Where.map(315.2, 80.0, 227.6, 20.0F));
-					s.cast("rorrak", Where.map(313.4, 80.0, 226.7, 20.0F));
+					s.cast("rorrak", Where.map(313.4, 80.0, 226.7, 52.0F));
 					with(s, "m8.boy", boy -> {
 						Where from = ramp(315.6, 229.2, -90.0F);
 						Where to = ramp(319.6, 229.2, -90.0F);

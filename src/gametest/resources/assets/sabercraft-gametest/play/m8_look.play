@@ -2,7 +2,11 @@
 loose on
 enter m8.quay c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone
 lang de
-wait 30; shot k_quay1; wait 120; shot k_quay2; cam 334 88 268 60 10; wait 4; shot k_quay3; cam 320 93 254 -40 30; wait 4; shot k_quay4; cam off
+tide 1.33; at 322 86 264.6 -90 5; wait 30; shot f_133_quay; at 287 86 262 90 5; wait 24; shot f_133_market; at 281 87 240 60 5; wait 24; shot f_133_square
+tide 1.37; at 322 86 264.6 -90 5; wait 30; shot f_137_quay; at 287 86 262 90 5; wait 24; shot f_137_market; at 281 87 240 60 5; wait 24; shot f_137_square
+tide 1.40; at 322 86 264.6 -90 5; wait 30; shot f_140_quay; at 287 86 262 90 5; wait 24; shot f_140_market; at 281 87 240 60 5; wait 24; shot f_140_square
+tide 1.44; at 322 86 264.6 -90 5; wait 30; shot f_144_quay; at 287 86 262 90 5; wait 24; shot f_144_market; at 281 87 240 60 5; wait 24; shot f_144_square
+tide 1.33; at 322.6 86 264.8 -90 3; wait 30; shot k_quay1; wait 120; shot k_quay2; cam 334 88 268 60 10; wait 4; shot k_quay3; cam 320 93 254 -40 30; wait 4; shot k_quay4; cam off
 wait 110; shot k_quay5; wait 60; shot k_quay6; fps; folk
 bot 90 at:m8.slip; shot k_quay7; tally
 enter m8.slip c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,m8.denn,c2.town=7,c2.hale.saved,c2.tamsin,c2.prisoners=3,skill.push,skill.pull,skill.echo,skill.leap,has.lamp,m8.elin.stone

@@ -6,7 +6,7 @@ at 334 86 264.6 -90 3; wait 80; talk sefa; through 2 1 1 1; until at:m8.afternoo
 wait 60; shot d2_board; cam 312 90 262 -50 18; wait 5; shot d2_drill; cam off
 # Denn
 at 302 86 237.6 90 3; wait 60; shot d2_denn0; talk denn; through 1 1 1; until at:m8.denn 5
-at 283 88 289.6; look @m8.hedda; wait 50; talk m8.hedda; wait 8; shot d2_denn1; through 1 1 1; until m8.d.jacket 3
+at 280.6 88 289.0; look @m8.hedda; wait 50; talk m8.hedda; wait 8; shot d2_denn1; through 1 1 1; until m8.d.jacket 3
 tp town.checkpoint.desk 1.4 0 0; wait 20; use m8.table; talking 8; wait 12; shot d2_denn2; through 1; until at:m8.afternoon 8; expect m8.denn; expect m8.light=1
 # the bell
 at 269.4 87 247.6 80 3; wait 60; talk oswin; wait 6; shot d2_bell0; through 1 1; until at:m8.bell 5
@@ -40,8 +40,8 @@ run set m8.on.boats; until at:m8.boats 3; at 341.6 75.4 284.4 -100 15; wait 50; 
 at 351.8 75.4 282.6 -45 10; wait 10; use m8.tie.2; until m8.tied=3 5
 at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
 at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until at:m8.afternoon 25; expect c2.boats
-run set m8.on.infirmary; until at:m8.infirmary 3; run set m8.i.open; at 284 87 231.8 180 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1; until at:m8.afternoon 10
-run set m8.on.gate; until at:m8.gate 3; at 231.4 109 214.6; look @tarn; wait 160; talk tarn; through 2 1 1; until m8.g.seen 3
+run set m8.on.infirmary; until at:m8.infirmary 3; run set m8.i.open; at 284.4 87 223.6 180 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1; until at:m8.afternoon 10
+run set m8.on.gate; until at:m8.gate 3; at 233.6 109 211.6; look @tarn; wait 160; talk tarn; through 2 1 1; until m8.g.seen 3
 at 229.0 100 239.0 90 3; wait 200; talk tarn; through 1 2; until at:m8.afternoon 14
 expect c2.town=8; expect m8.light=8; wait 60; at 300 86 262 -90 0; wait 20; shot d2_all
 at 333.6 86 264.6 -90 3; until at:m8.dusk 5

@@ -23,7 +23,7 @@ at 277.4 87 248.8; wait 16; use light.town.lamp.2; until m8.relit.2 8; bot 8 at:
 at 278.6 86 262.4; look 262 86 268; wait 60; shot night1_roof
 at 267.4 86 270.0 -90 5; look @m8.roof; wait 8; key b 3; until m8.beam 5; wait 20
 at 271.4 86 266.8; wait 16; use light.town.lamp.4; until m8.relit.4 8; bot 8 at:m8.tower
-at 280.4 88 285.6 0 5; wait 20; bot 20 m8.saved.hedda; wait 30
+at 280.4 88 286.6 0 5; wait 20; bot 20 m8.saved.hedda; wait 30
 at 280.6 88 293.4; wait 16; use light.town.lamp.5; until m8.relit.5 8; bot 8 at:m8.tower
 at 260.6 91 241.4; wait 16; use light.town.lamp.6; until m8.relit.6 8; bot 4 at:m8.tower
 until at:m8.tower 40
