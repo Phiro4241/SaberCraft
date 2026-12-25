@@ -16,6 +16,7 @@ final class DuskRooms {
 	/** Soft dyes: sage, rose, sand, sky. */
 	private static final int[] SOFT = {0xFFA8C2AE, 0xFFDDB4AA, 0xFFE4D2AC, 0xFFAFC8D6};
 	private static final int WARM = 0xFFFFE9C8;
+	private static final int RED = 0xFFFF4632;
 
 	private DuskRooms() {
 	}
@@ -36,6 +37,8 @@ final class DuskRooms {
 		PropModels.add("dusk_bush", Kit.of(DuskRooms::bush));
 		PropModels.add("dusk_lamp", Kit.of(DuskRooms::lamp));
 		PropModels.add("dusk_ceiling", Kit.of(k -> ceiling(k, true)));
+		PropModels.add("dusk_ceiling_red", Kit.of(k -> ceiling(k, true, RED)));
+		PropModels.add("dusk_sconce_red", Kit.of(k -> sconce(k, true, RED)));
 		PropModels.add("dusk_ceiling_off", Kit.of(k -> ceiling(k, false)));
 		PropModels.add("dusk_sconce", Kit.of(k -> sconce(k, true)));
 		PropModels.add("dusk_sconce_off", Kit.of(k -> sconce(k, false)));
@@ -464,9 +467,13 @@ final class DuskRooms {
 
 	/** A soft ring on the ceiling (it hangs at the foot's height, up to 0.5 above): 0 small, 1 great, 2 a plain round lamp. */
 	private static void ceiling(Kit k, boolean on) {
+		ceiling(k, on, WARM);
+	}
+
+	private static void ceiling(Kit k, boolean on, int glow) {
 		int kind = k.kind(3);
 		double r = kind == 0 ? 0.75 : 1.5;
-		int light = on ? WARM : 0xFF8A8C8C;
+		int light = on ? glow : 0xFF8A8C8C;
 
 		if (kind == 2) {
 			k.mat(ImperialTiles.SHELL, WHITE).lathe(16, 0.46, 0.34, 0.5, 0.42, 0.5, 0.5);
@@ -498,8 +505,12 @@ final class DuskRooms {
 	}
 
 	private static void sconce(Kit k, boolean on) {
+		sconce(k, on, WARM);
+	}
+
+	private static void sconce(Kit k, boolean on, int glow) {
 		k.mat(ImperialTiles.SHELL, WHITE).at(0, 0, -0.5, 0, 90, 0).lathe(14, 0.2, 0, 0.2, 0.05, 0.12, 0.08).end();
-		k.mat(ImperialTiles.SOFT_LAMP, on ? WARM : 0xFF8A8C8C);
+		k.mat(ImperialTiles.SOFT_LAMP, on ? glow : 0xFF8A8C8C);
 
 		if (on) {
 			k.bright();

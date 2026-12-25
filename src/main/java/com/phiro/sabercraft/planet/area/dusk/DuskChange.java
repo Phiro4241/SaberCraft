@@ -73,7 +73,7 @@ final class DuskChange {
 			boolean two = n == 14;
 			door(c, n, into(c, (x, y, z) -> {
 				int up = y >= UPPER && two ? y - UPPER : y - foot;
-				return dark ? (up % 3 == 1 ? OsmaraBlocks.IMP_STRIP : up == 0 ? OsmaraBlocks.IMP_HAZARD : OsmaraBlocks.IMP_PANEL_DARK).state() : glass ? Blocks.GLASS.defaultBlockState()
+				return dark ? (up % 3 == 1 ? OsmaraBlocks.IMP_STRIP : up == 0 ? OsmaraBlocks.IMP_HAZARD : OsmaraBlocks.IMP_PANEL_DARK).state() : glass ? Blocks.STAINED_GLASS.lightBlue().defaultBlockState()
 						: up == 1 ? OsmaraBlocks.WARD_TILE_STRIPE.state() : up == 0 ? OsmaraBlocks.IMP_PANEL.state() : Blocks.SMOOTH_QUARTZ.defaultBlockState();
 			}));
 		}
@@ -85,7 +85,10 @@ final class DuskChange {
 			c.overlay("dusk.door." + n, () -> door(c, door, Soft.AIR));
 		}
 
-		c.overlay("dusk.alarm", lamps::ring);
+		c.overlay("dusk.alarm", () -> {
+			lamps.ring();
+			lamps.redden("dusk_ceiling", "dusk_sconce");
+		});
 		c.overlay("dusk.dark", () -> lamps.out(0.86, 2));
 		ways(c);
 		hall(c);

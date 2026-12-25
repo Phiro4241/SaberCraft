@@ -72,7 +72,7 @@ final class DuskMarks {
 		c.mark("dusk.lobby", 668.0, y, 99.0, 180);
 		c.mark("dusk.lobby.desk", 659.7, y, 96.6, -90);
 		c.mark("dusk.lobby.seat", 674.3, y + 0.46, 96.4, 90);
-		c.mark("dusk.lobby.stair", 677.4, y, 103.0, 180);
+		c.mark("dusk.lobby.stair", 676.2, y, 104.4, 180);
 		double[] hall = {116.0, 160.0, 214.0, 250.0, 334.0, 28.0};
 
 		for (int i = 0; i < 6; i++) {
@@ -212,7 +212,7 @@ final class DuskMarks {
 		}
 
 		// Where one can stand behind something: lobby, ward, hall, reactor, hangar.
-		double[][] cover = {{660.0, GROUND, 94.2}, {663.4, GROUND, 100.2}, {672.8, GROUND, 100.2}, {674.8, GROUND, 98.8}, {626.6, GROUND, 58.4}, {632.0, GROUND, 72.0}, {707.4, GROUND, 65.0}, {718.0, GROUND, 61.4},
+		double[][] cover = {{660.0, GROUND, 94.2}, {663.4, GROUND, 100.2}, {672.8, GROUND, 100.2}, {674.8, GROUND, 98.8}, {626.6, GROUND, 58.4}, {632.0, GROUND, 72.0}, {707.4, GROUND, 65.0}, {716.4, GROUND, 65.4},
 				{706.4, GROUND, 78.6}, {721.0, GROUND, 78.0}};
 		int n = 0;
 
@@ -234,7 +234,7 @@ final class DuskMarks {
 		c.mark("dusk.turret.1", 668.0, UPPER, 90.2, 0);
 		ring(c, "dusk.turret.2", 292.0, 19.0, GROUND, 90);
 		c.mark("dusk.turret.3", 701.4, UPPER, 61.4, -90);
-		double[][] hide = {{620.4, LOW, 50.4}, {643.0, GROUND, 21.2}, {619.6, GROUND, 60.0}, {701.8, GROUND, 57.2}, {704.8, LOW, 95.0}, {657.0, UPPER, 98.6}};
+		double[][] hide = {{620.4, LOW, 50.4}, {643.0, GROUND, 21.2}, {619.5, GROUND, 65.5}, {701.8, GROUND, 57.2}, {704.8, LOW, 95.0}, {657.0, UPPER, 98.6}};
 
 		for (int i = 0; i < hide.length; i++) {
 			c.mark("dusk.hide." + (i + 1), hide[i][0], hide[i][1], hide[i][2], 0);

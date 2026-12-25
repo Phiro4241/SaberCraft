@@ -39,7 +39,7 @@ final class DuskLow {
 		Soft.ring(c, X, Z, Plans.LOW_IN, Plans.LOW_OUT, 40.0, 235.0, y, y + 3, Soft.AIR);
 		Soft.ring(c, X, Z, Plans.LOW_IN, Plans.LOW_OUT, 40.0, 235.0, y - 1, y - 1, (px, py, pz) -> {
 			double r = Math.hypot(px + 0.5 - X, pz + 0.5 - Z);
-			return (r > 23.0 ? OsmaraBlocks.GRATING : OsmaraBlocks.IMP_FLOOR).state();
+			return (r > 23.0 ? OsmaraBlocks.GRATING : OsmaraBlocks.FORT_CONCRETE).state();
 		});
 		Soft.ring(c, X, Z, Plans.LOW_IN - 1.0, Plans.LOW_IN, 40.0, 235.0, y, y + 3, (px, py, pz) -> (py == y + 2 ? OsmaraBlocks.IMP_STRIP : py == y ? OsmaraBlocks.IMP_PANEL_DARK
 				: OsmaraBlocks.IMP_PANEL).state());
@@ -75,16 +75,16 @@ final class DuskLow {
 
 	private static void cells(Canvas c) {
 		int y = LOW;
-		Soft.room(c, Plans.CELLS, y, y + 4, (px, py, pz) -> (px < 636 ? OsmaraBlocks.WARD_TILE : OsmaraBlocks.IMP_FLOOR).state());
+		Soft.room(c, Plans.CELLS, y, y + 4, (px, py, pz) -> (px < 636 ? OsmaraBlocks.WARD_TILE : OsmaraBlocks.FORT_CONCRETE).state());
 		Soft.lining(c, Plans.CELLS, y, y + 4, (px, py, pz) -> (px < 636 ? OsmaraBlocks.WARD_TILE : py == y + 3 ? OsmaraBlocks.IMP_STRIP : OsmaraBlocks.IMP_PANEL).state());
-		c.fill(636, y, 59, 636, y + 4, 74, (px, py, pz) -> (py == y + 4 || py == y ? OsmaraBlocks.IMP_PANEL_DARK.state() : Blocks.GLASS.defaultBlockState()));
+		c.fill(636, y, 59, 636, y + 4, 74, (px, py, pz) -> (py == y + 4 || py == y ? OsmaraBlocks.IMP_PANEL.state() : Blocks.GLASS.defaultBlockState()));
 		c.fill(629, y, 64, 636, y + 4, 64, OsmaraBlocks.WARD_TILE);
 		c.fill(629, y, 69, 636, y + 4, 69, OsmaraBlocks.WARD_TILE);
 
-		// Frames round the three doors in the glass.
+		// Three doors in the glass, light over them.
 		for (int i = 0; i < 3; i++) {
 			int z = 61 + i * 5;
-			c.fill(636, y, z - 1, 636, y + 3, z + 2, OsmaraBlocks.IMP_PANEL_DARK);
+			c.fill(636, y + 3, z, 636, y + 3, z + 1, OsmaraBlocks.IMP_STRIP);
 			c.clear(636, y, z, 636, y + 2, z + 1);
 		}
 		Soft.way(c, X, Z, 180.0, 23.5, 27.5, 1.6, y, y + 2, Soft.AIR);
@@ -104,6 +104,23 @@ final class DuskLow {
 				if (Math.abs(z + 0.5 - 50.5) < wide) {
 					c.clear(x, y, z, x, 142, z);
 					c.set(x, y - 1, z, OsmaraBlocks.SHELFSTONE_DARK);
+				}
+			}
+		}
+
+		// The wall at its end is rotten: water has eaten the concrete, old brick shows.
+		c.fill(609, y - 1, 47, 609, y + 5, 53, Works.concrete(91));
+
+		for (int z = 47; z <= 53; z++) {
+			for (int py = y; py <= y + 3; py++) {
+				double off = Math.hypot((z - 50) / 2.6, (py - y - 1.0) / 2.4) + c.random(z, py, 3, 5) * 0.5;
+
+				if (off < 0.75) {
+					c.air(609, py, z);
+				}
+
+				if (off < 1.3) {
+					c.set(610, py, z, c.random(z, py, 4, 5) < 0.4F ? OsmaraBlocks.SHELFSTONE_DARK : OsmaraBlocks.FORT_CONCRETE_STAINED);
 				}
 			}
 		}

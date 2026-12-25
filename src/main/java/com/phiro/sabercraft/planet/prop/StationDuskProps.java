@@ -64,7 +64,7 @@ public final class StationDuskProps {
 		PropType.declare("dusk_rocker", -0.2, 0, -0.4, 0.2, 0.7, 0.4);
 		PropType.declare("dusk_cot", -0.5, 0, -1, 0.5, 0.46, 1);
 
-		for (String id : new String[] {"dusk_halo", "dusk_curtain", "dusk_bush", "dusk_ceiling", "dusk_ceiling_off", "dusk_sconce", "dusk_sconce_off", "dusk_mural", "dusk_hands", "dusk_chart",
+		for (String id : new String[] {"dusk_halo", "dusk_curtain", "dusk_bush", "dusk_ceiling", "dusk_ceiling_off", "dusk_ceiling_red", "dusk_sconce_red", "dusk_sconce", "dusk_sconce_off", "dusk_mural", "dusk_hands", "dusk_chart",
 				"dusk_picto", "dusk_line", "dusk_line_arc", "dusk_slippers", "dusk_gowns", "dusk_sheets", "dusk_waves", "dusk_rug"}) {
 			PropType.declare(id);
 		}

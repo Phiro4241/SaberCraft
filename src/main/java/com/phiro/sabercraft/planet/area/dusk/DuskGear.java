@@ -144,7 +144,7 @@ final class DuskGear {
 			Building.lamp(c, "landing_light", Soft.px(712.0, a, 10.4), GROUND, Soft.pz(99.0, a, 10.4), Soft.yaw(a + 180.0));
 		}
 
-		c.prop("pad_number", 712.0, GROUND, 99.0, 180.0F, 2);
+		c.prop("pad_number", 712.0, GROUND, 103.6, 180.0F, 2);
 	}
 
 	// --- The rope way --------------------------------------------------------------------------------

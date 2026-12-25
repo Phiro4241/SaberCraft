@@ -72,6 +72,16 @@ public final class Lamps {
 		}
 	}
 
+	/** (In an overlay.) Lamps that have a red twin ({@code id_red}) turn red; their light stays. */
+	public void redden(String... ids) {
+		for (Lamp lamp : this.cold) {
+			if (List.of(ids).contains(lamp.id)) {
+				remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+				this.c.prop(lamp.id + "_red", lamp.x, lamp.y, lamp.z, lamp.yaw, lamp.variant);
+			}
+		}
+	}
+
 	/** (In an overlay.) The lamps are dead: all, or those whose place hashes under {@code share}. */
 	public void out(double share, int seed) {
 		for (Lamp lamp : this.cold) {
