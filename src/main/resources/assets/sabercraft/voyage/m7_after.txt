@@ -126,7 +126,7 @@ kestrel: Ich hätte es wissen sollen. Das ist mein ganzer Beruf. | I should have
 kestrel: Ja. Mir haben auch die Knie gezittert. | Yes. My knees were shaking too.
 
 == m7.elin.after
-~: Sie sitzt auf einem Poller und lässt die Beine hängen. | She's sitting on a bollard with her legs dangling.
+~: Sie sitzt auf der Bank und lässt die Beine hängen. Der Boden ist weit weg. | She's sitting on the bench with her legs dangling. The ground is a long way off.
 elin: Hast du da oben jemanden gehört? Auf einmal war das Summen weg. | Did you hear anyone up there? All of a sudden the humming was gone.
 * Jemand hat unser Lied gesungen. | Somebody was singing our song.
 * Welches Summen? | What humming? -> hum

@@ -188,6 +188,9 @@ vec3 planet(vec3 way, vec3 sky) {
 	// The shine outside of the rim.
 	float out1 = max(0.0, rim - 1.0);
 	float ring = exp(-out1 * 70.0) * step(1.0, rim) + 0.25 * exp(-out1 * 16.0) * step(1.0, rim);
+	// (Close to the ball it would still shine where one looks away from it, and end there in a line.)
+	float toward = along / sqrt(max(dot(to, to) - r2, 1.0));
+	ring *= smoothstep(0.0, 1.0, toward);
 	vec3 shine = mix(vec3(0.42, 0.82, 0.92), vec3(1.0, 0.52, 0.26), smoothstep(0.25, -0.12, day));
 	colour += shine * ring * smoothstep(-0.32, 0.30, day) * Sun.w * 0.9;
 	return colour;

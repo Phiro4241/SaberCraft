@@ -1,0 +1,17 @@
+# The sortie by the test pilot on the other two difficulties, in English, without codes; how long, how much damage.
+hard
+enter m7.sortie c2.hale.saved
+lang en
+fly auto on
+wait 700; shot m7h_1; fly where
+wait 700; shot m7h_2; fly where
+until at:m7.tall 900
+fly where
+easy
+enter m7.sortie c2.codes
+wait 60
+wait 2600; fly where; wait 500; shot m7e_1; fly where; wait 500; shot m7e_2; wait 500; shot m7e_3; wait 500; shot m7e_4; wait 400; shot m7e_5
+until at:m7.tall 900
+fly where
+normal
+fly auto off

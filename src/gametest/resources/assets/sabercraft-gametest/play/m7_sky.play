@@ -1,6 +1,5 @@
 # The sortie, flown by the test pilot.
 enter m7.sortie c2.hale.saved,c2.codes,m7.tilde.aboard
-loose on
 normal
 lang de
 fly auto on

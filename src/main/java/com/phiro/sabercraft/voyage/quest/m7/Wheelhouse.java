@@ -49,6 +49,7 @@ public final class Wheelhouse {
 		Actor vane = s.cast("vane", "echo:vane", Where.space(AT.x + 0.21, AT.y + HIGH + 0.745, AT.z + 1.52, 168.0F));
 		vane.attentive = false;
 		vane.scale = 0.19F;
+		vane.state = 64;
 		vane.act("");
 		s.after(s.restored() ? 40 : 26, () -> s.talk("m7.vane", s::next, "vane", "mira"));
 	}
