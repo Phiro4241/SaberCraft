@@ -100,6 +100,46 @@ final class TurretBattle extends Battle {
 		return this.waves.size();
 	}
 
+	@Override
+	int at() {
+		return this.wave;
+	}
+
+	@Override
+	void skip() {
+		if (this.rest > 0) {
+			this.rest = 1;
+			return;
+		}
+
+		this.left = 0;
+		this.since = 99999;
+
+		for (Ship ship : this.ships) {
+			ship.dying = Math.max(1, ship.dying);
+		}
+	}
+
+	@Override
+	Vec3 pilot() {
+		Ship best = null;
+
+		for (Ship ship : this.ships) {
+			if (ship.dying == 0 && (best == null || ship.distance(Vec3.ZERO) < best.distance(Vec3.ZERO))) {
+				best = ship;
+			}
+		}
+
+		if (best == null) {
+			return new Vec3(0.0, 20.0, 100.0);
+		}
+
+		// (The guns go with the ship, which leans: the look is reckoned in its frame.)
+		Vec3 to = lead(Vec3.ZERO, best.pos(), best.moved(), BOLT);
+		Quaternionf lie = new Quaternionf().rotateZ((float) Math.toRadians(this.roll)).rotateX((float) Math.toRadians(this.pitch)).invert();
+		return new Vec3(lie.transform(to.toVector3f()));
+	}
+
 	/** The way the guns point, and up, in the arena. */
 	private Vec3[] way(float yaw, float pitch, float roll, float nod) {
 		Quaternionf lie = new Quaternionf().rotateZ((float) Math.toRadians(roll)).rotateX((float) Math.toRadians(nod));
@@ -429,6 +469,11 @@ final class TurretBattle extends Battle {
 		this.sparks.hit(at, Vec3.ZERO, bolt.colour, true);
 		this.wound(bolt.damage, bolt.from == null ? at : bolt.from.pos());
 		return true;
+	}
+
+	@Override
+	void lose() {
+		this.wound(200.0F, new Vec3(20.0, 10.0, 20.0));
 	}
 
 	private void wound(float much, Vec3 from) {

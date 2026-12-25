@@ -818,6 +818,13 @@ final class SortieBattle extends Battle {
 		}
 	}
 
+	@Override
+	void lose() {
+		if (this.failed == 0) {
+			this.fall();
+		}
+	}
+
 	private void fall() {
 		this.hull = 0.0F;
 		this.failed = 1;
@@ -1926,7 +1933,12 @@ final class SortieBattle extends Battle {
 		}
 	}
 
-	/** For tests: does what is to be done next by itself. */
+	@Override
+	int at() {
+		return this.stage;
+	}
+
+	@Override
 	void skip() {
 		if (this.failed > 0 || this.won > 0) {
 			return;
@@ -1976,7 +1988,7 @@ final class SortieBattle extends Battle {
 
 	private @Nullable Vec3 pilotTurn;
 
-	/** Where a pilot who knows the way would look now; for tests and the pictures. */
+	@Override
 	Vec3 pilot() {
 		Mark mark = this.mark();
 

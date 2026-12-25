@@ -60,6 +60,12 @@ public abstract class CameraMixin {
 	@Shadow
 	protected abstract void setPosition(Vec3 position);
 
+	/** Phase 34: in space one sees ships that are thousands of blocks long, or off. */
+	@com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "update", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(FF)F"))
+	private float sabercraft$farInSpace(float far) {
+		return com.phiro.sabercraft.client.planet.OsmaraClient.space() ? Math.max(far, 7000.0F) : far;
+	}
+
 	@Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
 	private void sabercraft$storyZoom(float partialTicks, CallbackInfoReturnable<Float> cir) {
 		// Phase 34: a film of the second chapter closes in or opens as it was written, whatever the setting.

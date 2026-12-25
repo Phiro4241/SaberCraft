@@ -90,7 +90,7 @@ public final class SpaceSky {
 		flashColour = colour;
 	}
 
-	static void tick() {
+	public static void tick() {
 		flash *= 0.80F;
 	}
 

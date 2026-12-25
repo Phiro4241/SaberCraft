@@ -161,6 +161,19 @@ abstract class Battle {
 
 	abstract void kept(Kept kept, Eye eye, float partial);
 
+	/** Where someone who knows what to do would aim now (for tests and pictures), in the arena. */
+	abstract Vec3 pilot();
+
+	/** For tests: does what is to be done next by itself. */
+	void skip() {
+	}
+
+	/** The player's ship is lost now. */
+	abstract void lose();
+
+	/** Which stage or wave it is at (0..): a new try begins there. */
+	abstract int at();
+
 	final void tick(Input in) {
 		this.time++;
 		this.hurt++;

@@ -21,7 +21,7 @@ import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
 /** Phase 34: what stands on the screen while riding: how fast, the keys for a while, a race, a chase. */
 public final class RideHud implements HudElement {
-	static final int INK = 0x0A1018;
+	public static final int INK = 0x0A1018;
 	private static final int GOOD = 0x8CF0A8;
 	private static final int BAD = 0xF07850;
 	/** How long the keys are still shown, and whether the boat's. */
@@ -55,7 +55,7 @@ public final class RideHud implements HudElement {
 	}
 
 	/** A text of the script with something put in for each {@code %s}. */
-	static Component words(String key, Object... with) {
+	public static Component words(String key, Object... with) {
 		return Component.translatable(com.phiro.sabercraft.voyage.Script.PREFIX + key, with);
 	}
 
@@ -92,11 +92,11 @@ public final class RideHud implements HudElement {
 		}
 	}
 
-	static int alpha(float a) {
+	public static int alpha(float a) {
 		return Math.max(4, Math.min(255, Math.round(a * 255.0F))) << 24;
 	}
 
-	static void big(GuiGraphicsExtractor graphics, Font font, Component words, int x, int y, float scale, int argb) {
+	public static void big(GuiGraphicsExtractor graphics, Font font, Component words, int x, int y, float scale, int argb) {
 		var pose = graphics.pose();
 		pose.pushMatrix();
 		pose.translate(x, y);
@@ -156,7 +156,7 @@ public final class RideHud implements HudElement {
 	}
 
 	/** Rows of keys and what they do, its lower right corner at (right, bottom). */
-	static void card(GuiGraphicsExtractor graphics, Font font, int right, int bottom, float in, Object[]... rows) {
+	public static void card(GuiGraphicsExtractor graphics, Font font, int right, int bottom, float in, Object[]... rows) {
 		if (in <= 0.03F) {
 			return;
 		}
@@ -361,7 +361,7 @@ public final class RideHud implements HudElement {
 		graphics.text(font, far, Mth.clamp(at - font.width(far) / 2, middle - half, middle + half - font.width(far)), y + 7, 0xFF000000 | VoyageHud.TEXT);
 	}
 
-	static void disc(GuiGraphicsExtractor graphics, int x, int y, int r, int argb) {
+	public static void disc(GuiGraphicsExtractor graphics, int x, int y, int r, int argb) {
 		for (int dy = -r; dy <= r; dy++) {
 			int w = (int) Math.round(Math.sqrt((r + 0.3) * (r + 0.3) - dy * dy));
 			graphics.fill(x - w, y + dy, x + w + 1, y + dy + 1, argb);
