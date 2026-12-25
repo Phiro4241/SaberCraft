@@ -1,0 +1,30 @@
+# The ward, the quiet room, the archive.
+enter m9.ward c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+lang de
+wait 60; shot m9i_1
+tp dusk.ward.door; wait 30; look dusk.ward.nurse; shot m9i_2
+tp dusk.ward 1 0 6; look 0 5; wait 40; shot m9i_3
+look @nurse; talk nurse; wait 40; shot m9i_4
+tp dusk.ward.nurse 1.4 0 1; look @nurse; talk nurse; wait 60; shot m9i_4b
+through 1 1 1 1 1
+expect m9.nurse
+tp dusk.ward.bed1; use m9.bed.1; wait 20; through
+tp dusk.ward.bed4 0.8 0 0; look @oldpatient; talk oldpatient; wait 40; shot m9i_5; through 2
+tp dusk.corin 0 0 1; look @corin; wait 40; shot m9i_6
+talk corin; wait 60; shot m9i_7
+next; answer 1; next; answer 1; wait 30; shot m9i_8
+through 1 1 1
+expect m9.corin.tap
+until at:m9.archive 10
+tp dusk.hall.3 0 0 -8; wait 20; tp dusk.archive 14 0 -3; look 90 5; wait 20; shot m9i_9
+until tmp.m9.archive 20
+tp dusk.archive 1 0 -1; wait 50; look dusk.archive.desk; shot m9i_10
+use m9.file; wait 40; shot m9i_11; through
+use m9.table; through
+look 644 141 25
+at 647 140 27.6 140 5; wait 5; shot m9i_12
+use echo.m9.isa; wait 60; look @echo.m9.isa.isa; shot m9i_13
+wait 60; shot m9i_14
+wait 120; shot m9i_15
+until m9.isa 30
+until at:m9.down 30

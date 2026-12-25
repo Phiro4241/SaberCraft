@@ -78,7 +78,7 @@ public class SaberCraftClient implements ClientModInitializer {
 		ItemModels.ID_MAPPER.put(SaberCraft.id("saber_blade"), SaberBladeItemModel.Unbaked.MAP_CODEC);
 		SpecialModelRenderers.ID_MAPPER.put(SaberCraft.id("saber_blade"), SaberBladeSpecialRenderer.Unbaked.MAP_CODEC);
 
-		SaberTracker.INSTANCE.setHolsterCheck(HolsterController.INSTANCE::isHolstering);
+		SaberTracker.INSTANCE.setHolsterCheck((entity, hand) -> HolsterController.INSTANCE.isHolstering(entity, hand) || com.phiro.sabercraft.client.voyage.VoyageSilence.quenches(entity, hand));
 		// Before Minecraft sends the selected hotbar slot to the server.
 		ClientTickEvents.START_CLIENT_TICK.register(HolsterController.INSTANCE::tick);
 		// After all entities ticked, so held items and swings are up to date.

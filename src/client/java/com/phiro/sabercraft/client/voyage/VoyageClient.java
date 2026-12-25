@@ -48,6 +48,7 @@ public final class VoyageClient {
 		TalkScreen.register();
 		FilmPlayer.init();
 		VoyageSounds.init();
+		VoyageSilence.init();
 		VoyageEffects.init();
 		VoyageScreens.init();
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
@@ -105,6 +106,7 @@ public final class VoyageClient {
 		FilmPlayer.tick(client);
 		VoyageInput.tick(client);
 		VoyageSounds.tick(client);
+		VoyageSilence.tick(client);
 		VoyageEffects.tick(client);
 		ActorScene.tick(client);
 	}
@@ -114,6 +116,7 @@ public final class VoyageClient {
 		VoyageHud.clear();
 		FilmPlayer.clear();
 		TalkScreen.close();
+		VoyageSilence.clear();
 		VoyageSounds.clear();
 		VoyageEffects.clear();
 		VoyageInput.clear();

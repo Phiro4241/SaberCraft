@@ -494,6 +494,10 @@ public final class FilmPlayer {
 		testCamera = shot;
 	}
 
+	public static @Nullable Film filmForTest() {
+		return running ? film : null;
+	}
+
 	public static int ageForTest() {
 		return running ? age : -1;
 	}

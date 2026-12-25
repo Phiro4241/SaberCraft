@@ -1,0 +1,219 @@
+package com.phiro.sabercraft.voyage.quest.m9;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Point;
+import com.phiro.sabercraft.voyage.Track;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/** Phase 34: the films of the ninth mission. */
+public final class DuskFilms {
+	private DuskFilms() {
+	}
+
+	public static List<Film> all() {
+		return List.of(flight(false), flight(true), keeper(), core(), out(true), out(false));
+	}
+
+	/** Low over the fog, up along the cliff, the house in its lamps; then two on foot. */
+	private static Film flight(boolean strike) {
+		Film film = Film.of(strike ? "m9.flight.strike" : "m9.flight")
+				.stand(WaysIn::start)
+				.end(WaysIn::start)
+				.music("music.voyage_dusk")
+				.shot(130, Point.at(714, 122, 214), Point.at(690, 134, 150), Point.at(708, 128, 204), Point.at(668, 150, 80))
+				.free().without().fadeIn(24).fov(0.92, 0.84)
+				.at(0, s -> {
+					Actor falcon = s.cast("m9.falcon", "falcon", Where.map(790.0, 112.0, 300.0, 140.0F));
+					falcon.state = 2;
+					falcon.ride(Track.from(790.0, 110.0, 300.0).to(50, 724.0, 118.0, 226.0).bank(12.0).to(50, 664.0, 126.0, 176.0).bank(18.0).to(50, 610.0, 142.0, 118.0).to(60, 560.0, 152.0, 60.0), null);
+				})
+				.show(20, s -> s.sound("voyage.falcon_land", new Vec3(700.0, 124.0, 200.0), 2.0F, 1.1F))
+				.radio(34, "dax", "m9.flight.1");
+
+		if (strike) {
+			film.shot(130, Point.at(742, 170, 150), Point.at(700, 141, 100), Point.at(736, 166, 144), Point.at(690, 141, 100))
+					.free().without()
+					.radio(4, "mira", "m9.flight.strike");
+
+			double[][] hits = {{698, 104}, {682, 109}, {712, 99}, {660, 109}, {722, 104}};
+
+			for (int i = 0; i < hits.length; i++) {
+				Vec3 at = new Vec3(hits[i][0], 140.5, hits[i][1]);
+				film.show(66 + i * 9, s -> {
+					com.phiro.sabercraft.voyage.fight.Fx.draw(s, "bolt", at.add(30.0, 90.0, 20.0), at, 0.5, 7, 0x80FF9A);
+					s.after(5, () -> {
+						s.effect("blast", at, 2.4);
+						s.effect("debris", at, 1.6);
+						s.sound("ship.explode", at, 2.0F, 0.9F);
+						s.shake(1.0, 16);
+					});
+				});
+			}
+		}
+
+		film.shot(120, Point.at(700, 157, 142), Point.at(668, 150, 92), Point.at(690, 153, 136), Point.at(668, 147, 96))
+				.free().without().ease(Film.Ease.EVEN)
+				.radio(12, "thorne", "m9.flight.2")
+				.shot(96, Point.by("", 1.4, 1.1, 3.4), Point.by("", -0.2, 1.45, 0.0), Point.by("", 1.0, 1.5, 3.0), Point.by("", -0.3, 1.5, 0.0))
+				.fov(0.86)
+				.at(0, s -> {
+					Where me = WaysIn.start(s);
+					Actor mate = s.cast(Dusk.mate(s), me.step(-1.2, 0.0, -0.5));
+					mate.act("lookout");
+					Actor falcon = s.actor("m9.falcon");
+
+					if (falcon != null) {
+						s.remove(falcon);
+					}
+				})
+				.radio(8, "dax", "m9.flight.3")
+				.title(34, 60, "quest.m9", "")
+				.fadeOut(10);
+		return film;
+	}
+
+	/** What hangs under the roof of the hall. */
+	private static Film keeper() {
+		return Film.of("m9.keeper")
+				.stand(s -> Where.map(668.0, 140.0, 55.0, 0.0F))
+				.end("dusk.warden.out")
+				.music("none")
+				.shot(74, Point.at(668.0, 141.0, 61.5), Point.at(668.0, 141.7, 53.0), Point.at(668.0, 140.9, 63.5), Point.at(668.0, 141.8, 53.0))
+				.fadeIn(10)
+				.at(0, s -> {
+					Actor warden = s.cast("warden", "warden", Where.map(668.0, 145.6, 76.5, 180.0F));
+					warden.hold("rail:151.50");
+					warden.attentive = false;
+				})
+				.at(30, s -> {
+					s.show("dusk.door.4", false);
+					s.sound("voyage.door_heavy", new Vec3(668.0, 141.0, 50.0), 1.6F, 0.7F);
+					s.shake(0.5, 10);
+				})
+				.shot(86, Point.at(664.6, 140.6, 58.4), Point.at(668.0, 147.2, 70.0), Point.at(665.2, 140.6, 59.4), Point.at(666.4, 149.0, 74.0))
+				.fov(1.05, 0.9)
+				.show(6, s -> s.sound("voyage.warden_rail", new Vec3(668.0, 149.0, 74.0), 1.6F, 0.8F))
+				.at(6, s -> {
+					Track track = Track.from(668.0, 145.6, 76.5);
+
+					for (int i = 1; i <= 7; i++) {
+						double a = Math.PI / 2.0 + i * 0.36;
+						track.to(11, 668.0 + Math.cos(a) * 10.5, 145.6, 66.0 + Math.sin(a) * 10.5);
+					}
+
+					s.actor("warden").ride(track.level(), null);
+				})
+				.shot(64, Point.near("warden", 4.2, -1.2, -2.6), Point.near("warden", 0.0, 1.0, 0.0), Point.near("warden", 3.4, -0.6, -2.2), Point.near("warden", 0.0, 1.2, 0.0))
+				.fov(0.8)
+				.at(0, s -> s.actor("warden").endRide())
+				.show(8, s -> s.sound("voyage.probe_alert", new Vec3(660.0, 146.0, 60.0), 1.4F, 0.5F))
+				.show(30, s -> s.sound("voyage.warden_beam", new Vec3(660.0, 146.0, 60.0), 1.0F, 0.8F))
+				.shot(60, Point.by("", 1.7, 2.3, -3.4), Point.near("warden", 0.0, 0.8, 0.0), Point.by("", 1.4, 2.1, -2.9), Point.near("warden", 0.0, 0.8, 0.0))
+				.show(20, s -> s.sound("story.siren"))
+				.fadeOut(6);
+	}
+
+	/** She takes it out of its place, and the light goes with it. */
+	private static Film core() {
+		return Film.of("m9.core")
+				.stand(s -> Where.map(669.4, 158.0, 71.4, 175.0F))
+				.end(s -> Where.map(669.2, 158.0, 70.4, 150.0F))
+				.music("music.voyage_thorne")
+				.unskippable()
+				.shot(84, Point.at(661.4, 159.5, 69.6), Point.at(667.6, 159.2, 72.4), Point.at(661.8, 159.6, 68.4), Point.at(668.0, 159.4, 68.6))
+				.fadeIn(8)
+				.at(0, s -> {
+					Tea.host(s).hold("cup");
+				})
+				.at(14, s -> {
+					Actor thorne = s.actor("thorne");
+					thorne.at(Where.map(666.4, 158.0, 71.8, 180.0F));
+					thorne.pose(Actor.Pose.STAND).hold("").act("");
+				})
+				.at(30, s -> s.walk(s.actor("thorne"), Where.map(668.0, 158.0, 60.2, 180.0F), 1.5, null))
+				.shot(112, Point.at(664.9, 159.3, 56.6), Point.at(668.0, 159.5, 60.0), Point.at(665.5, 159.4, 57.2), Point.at(668.0, 159.6, 60.2))
+				.fov(0.82, 0.74)
+				.at(0, s -> s.actor("thorne").act("warm"))
+				.say(12, "thorne", "m9.core.1")
+				.show(92, s -> s.sound("voyage.arc_charge", new Vec3(668.0, 159.0, 58.6), 1.0F, 0.7F))
+				.shot(120, Point.at(671.6, 159.9, 74.2), Point.at(668.2, 159.3, 62.0), Point.at(671.2, 159.7, 73.6), Point.at(668.1, 159.4, 62.0))
+				.fov(0.86)
+				.at(0, s -> {
+					s.show("dusk.core.gone", true);
+					Actor thorne = s.actor("thorne");
+					thorne.at(Where.map(668.0, 158.0, 61.0, 0.0F));
+					thorne.act("").hold("orb");
+					s.sound("ship.power_down");
+				})
+				.say(16, "thorne", "m9.core.2")
+				.black(46)
+				.at(0, s -> {
+					s.showNow("dusk.dark", true);
+					s.dismiss("thorne");
+					s.sound("voyage.coupling_burst", new Vec3(668.0, 159.0, 60.0), 0.8F, 0.6F);
+				})
+				.show(18, s -> s.sound("voyage.door_imp"))
+				.shot(150, Point.at(668.4, 159.7, 62.4), Point.at(668.0, 159.8, 80.0), Point.at(668.2, 159.6, 65.8), Point.at(668.0, 160.6, 84.0))
+				.fadeIn(16).without()
+				.at(0, s -> {
+					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(676.0, 150.0, 104.0, 20.0F));
+					shuttle.state = 2;
+					shuttle.ride(Track.from(676.0, 146.0, 104.0).to(60, 670.0, 160.0, 106.0).to(60, 664.0, 166.0, 118.0).bank(14.0).to(60, 640.0, 160.0, 160.0), null);
+				})
+				.show(4, s -> s.sound("ship.flyby_heavy", new Vec3(670.0, 160.0, 100.0), 1.4F, 0.8F))
+				.radio(40, "thorne", "m9.core.3")
+				.fadeOut(10);
+	}
+
+	/** Up and away, and what the sky does then. */
+	private static Film out(boolean open) {
+		Film film = Film.of(open ? "m9.out.open" : "m9.out.seal")
+				.stand(s -> Where.map(Out.RAMP_X - 0.6, 140.0, Out.RAMP_Z, -90.0F))
+				.end("falcon.outside")
+				.music("none")
+				.shot(56, Point.at(694.6, 141.4, 108.4), Point.at(702.8, 141.5, 103.6), Point.at(695.4, 141.6, 109.4), Point.at(703.4, 142.0, 103.4))
+				.radio(8, "dax", "m9.out.1")
+				.radio(34, "me", "m9.out.2")
+				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.at(708, 160, 104))
+				.free().without().fov(0.95, 1.0)
+				.at(0, s -> {
+					Actor falcon = s.actor("m9.falcon");
+					falcon.state = 2;
+					falcon.ride(Track.from(712.0, 140.0, 99.0).to(40, 712.0, 150.0, 99.0).to(44, 724.0, 164.0, 122.0).bank(16.0).to(50, 700.0, 172.0, 176.0).bank(10.0).to(60, 640.0, 178.0, 250.0), null);
+					s.dismiss("corin");
+					s.dismiss(Dusk.mate(s));
+				})
+				.show(4, s -> s.sound("voyage.falcon_start", new Vec3(712.0, 142.0, 99.0), 2.0F, 1.0F));
+
+		if (open) {
+			film.at(6, s -> {
+				// They stand on the pad's edge and look after it; the lamps go out wing by wing.
+				for (int i = 0; i < 7; i++) {
+					Actor one = s.cast("left." + i, i % 2 == 0 ? "patient:" + (3 + i * 5) : "scientist:" + (2 + i), Where.map(686.0 + i * 1.5, 140.0, 106.4 + i % 3 * 0.8, 150.0F + i * 9.0F));
+					one.act(i % 3 == 0 ? "warm" : "lookout");
+				}
+			});
+		}
+
+		return film.shot(130, Point.at(604, 190, 214), Point.at(668, 150, 100), Point.at(596, 194, 224), Point.at(680, 120, 220))
+				.free().without().ease(Film.Ease.SMOOTH)
+				.at(20, s -> s.showNow("dusk.alarm", false))
+				.at(24, s -> s.showNow("dusk.dark", true))
+				.show(24, s -> s.sound("ship.power_down"))
+				.radio(40, "dax", "m9.out.3")
+				.shot(150, Point.at(640, 178, 300), Point.at(690, 60, 356), Point.at(650, 168, 312), Point.at(690, 40, 360))
+				.free().without().fov(1.0, 0.86)
+				.at(0, s -> s.showNow("choir.light", true))
+				.at(1, s -> s.showNow("choir.awake", true))
+				.show(10, s -> s.sound("voyage.choir_awake"))
+				.radio(26, "kestrel", "m9.out.4")
+				.show(90, s -> s.sound("voyage.singer_deep"))
+				.fadeOut(20);
+	}
+}

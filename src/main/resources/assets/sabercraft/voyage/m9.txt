@@ -1,0 +1,377 @@
+# Mission 9: before it, the ways in, the end. (Phase 34)
+
+$quest.m9 = Station Dämmerung | Station Dusk
+$quest.m9.about = Ein Haus, in dem alle gut schlafen. | A house where everybody sleeps well.
+
+$goal.m9.plan = Im Hafenkontor brennt noch Licht. | There's still a light in the harbour office.
+$goal.m9.plan.kestrel = Kestrel: das Haupttor | Kestrel: the main gate
+$goal.m9.plan.rorrak = Rorrak: eine schlechte Wand | Rorrak: a bad wall
+$goal.m9.plan.tamsin = Tamsin: ein Seil | Tamsin: a rope
+$goal.m9.plan.hale = Hale: die Klingel | Hale: the doorbell
+$goal.m9.go = Dax wartet am Schiff. Wenn du so weit bist. | Dax is waiting by the ship. Whenever you're ready.
+$goal.m9.gate = Kestrel braucht das Tor. Und niemanden, der zuschaut. | Kestrel needs the gate. And nobody watching.
+$goal.m9.gate.quiet = Die Streife im Vorhof | The patrol in the forecourt
+$goal.m9.gate.lock = Halt ihr den Rücken frei. | Keep them off her back.
+$goal.m9.wall = Rorrak zählt. Du stößt. | Rorrak counts. You push.
+$goal.m9.wall.room = Die Wäscherei | The laundry
+$goal.m9.rope = Aufs Seil warten, dann hoch. | Wait for the rope, then up.
+$goal.m9.rope.two = Zwei Posten. Einer für jeden. | Two guards. One each.
+$goal.m9.coat = Geh neben Hale. Nicht davor. | Walk beside Hale. Not ahead of him.
+$goal.m9.ward = Finde heraus, wer hier liegt. | Find out who is lying here.
+$goal.m9.ward.nurse = Die Pflegerin | The nurse
+$goal.m9.ward.corin = Das stille Zimmer | The quiet room
+$goal.m9.archive = Das Archiv. Es muss einen Grund geben. | The archive. There has to be a reason.
+$goal.m9.archive.file = Die Akten | The files
+$goal.m9.down = Hinunter zum Reaktor. | Down to the reactor.
+$goal.m9.reactor = Schalte die fünf Knoten ab. | Shut down the five nodes.
+$goal.m9.cell = In den Zellen ist noch jemand. | There's still somebody in the cells.
+$goal.m9.cell.notes = Das Pult der Wache | The guard's desk
+$goal.m9.hall = Die große Halle. Darüber sitzt sie. | The great hall. She sits above it.
+$goal.m9.warden = Der Wärter hängt an vier Ankern. | The Warden hangs from four anchors.
+$goal.m9.cage = Kein Ausgang. Für ihn auch nicht. | No way out. Not for him either.
+$goal.m9.rise = Die Tür ist offen. | The door is open.
+$goal.m9.light = Zünde die Klinge an. | Light the blade.
+$goal.m9.choice = Das Pult. | The console.
+$goal.m9.run.open = Zum Landefeld! | To the landing pad!
+$goal.m9.run.seal = Zum Landefeld, bevor die Schotten unten sind! | To the landing pad, before the shutters are down!
+
+$place.m9.board = Lagebesprechung | Briefing
+
+$hint.m9.draw = Zieh deine Klinge | Draw your blade
+$hint.m9.push = {push}, wenn Rorrak brüllt | {push} when Rorrak roars
+$hint.m9.node = Knoten halten: {use}. Lauf, bevor es blitzt. | Hold {use} at a node. Run before it flashes.
+$hint.m9.wait = Warte, bis sie sich abwenden | Wait until they turn away
+$hint.m9.together = Wenn Tamsin zielt: jetzt | When Tamsin takes aim: now
+
+$use.m9.drawing = Die Zeichnung ansehen | Look at the drawing
+$use.m9.wall = Gegenstemmen | Brace against it
+$use.m9.bed = Krankenblatt lesen | Read the chart
+$use.m9.file = Akte lesen | Read the file
+$use.m9.tapes = Bänder ansehen | Look at the tapes
+$use.m9.notes = Die Notizen lesen | Read the notes
+$use.m9.node = Abschalten | Shut down
+$use.m9.cell = Zelle öffnen | Open the cell
+$use.m9.console = Gegensprechanlage | Intercom
+$use.m9.photo = Das Bild umdrehen | Turn the picture round
+$use.m9.rope = Klettern | Climb
+
+$fail.m9.late = Zu spät. | Too late.
+$fail.m9.seen = Das war laut. | That was loud.
+
+$who.nurse = Pflegerin Ilka Maur | Nurse Ilka Maur
+$who.deskofficer = Offizier vom Dienst | Duty officer
+$who.isa = Ein Mädchen | A girl
+$who.oldpatient = Bett vier | Bed four
+$who.launderer = Jemand unter einem Laken | Someone under a sheet
+
+$look.m9.drawing = Ein Haus, ein Turm, vier Leute. Der vierte hat ein rotes Licht. Daneben steht, wie viele Finger alle zusammen haben. | A house, a tower, four people. The fourth has a red light. Beside it she has written how many fingers they have between them.
+
+# --- The office at three in the morning.
+
+== m9.plan
+[m9.plan] -> again
+~: Auf dem Tisch liegt die Seekarte. Auf der Seekarte liegt ein Teller. Auf dem Teller steht eine Zuckerdose, und das ist die Station.
+| On the table lies the sea chart. On the chart lies a plate. On the plate stands a sugar bowl, and that is the station.
+kestrel: Sag nichts. Der Projektor ist abgesoffen. | Don't say it. The projector drowned.
+* Was ist der Löffel? | What's the spoon?
+* Weiter. | Go on. -> on
+kestrel: Der Löffel sind wir. | We're the spoon.
+@on
+kestrel: Station Dämmerung, oben an der Klippe. Genau darunter der Chor. Thorne hat da oben ein Herz stehen, und ohne das Herz ist der Chor ein Haufen Steine.
+| Station Dusk, up on the cliff. Right below it, the Choir. Thorne keeps a heart up there, and without the heart the Choir's a heap of stones.
+[c2.taken.elin] sefa: Und die Kleine? | And the little one?
+[c2.taken.wenna] sefa: Und die Alte vom Licht? | And the old woman from the light?
+~: Eine Weile sehen alle auf den Teller. | For a while they all look at the plate.
+* Er tut ihr nichts. | He won't hurt her.
+* Erst das Herz. Dann er. | The heart first. Then him. -> after
+* (Nichts sagen.) | (Say nothing.) -> after
+sefa: Das hab ich vor zweiundzwanzig Jahren auch gesagt. | I said that too, twenty-two years ago.
+@after
+kestrel: Er sitzt da unten und wartet auf einen Ton. Kein Herz, kein Ton. Dann ist er nur noch jemand, dem kalt ist.
+| He's sitting down there, waiting for a note. No heart, no note. Then he's just somebody who's cold.
+[c2.fleet.station] mira: Die Flotte schenkt uns einen Schlag. Einen. Danach sind die Geschütze an der Zufahrt Schrott und wir wieder allein. | The fleet is giving us one strike. One. After that the guns on the approach are scrap and we're on our own again.
+[c2.fleet.wait] mira: Die Flotte wartet bis Mittag. Ich habe es schriftlich. Das heißt nicht viel, aber es heißt Mittag. | The fleet waits until noon. I have it in writing. That doesn't mean much, but it does mean noon.
+[c2.mira.left] mira: Fragt mich nicht nach der Flotte. Ich hab meine Abzeichen in den Hafen geworfen. Es war kein Wasser drin. | Don't ask me about the fleet. I threw my badges in the harbour. There was no water in it.
+kestrel: Vierzig Mann, ein Wärter. Rein kommen zwei. Drei sind ein Ausflug. | Forty men, one warden. Two can get in. Three's an outing.
+kestrel: Es gibt mehr als eine Tür. Für jede brauchst du jemand anderen. Red mit ihnen. | There's more than one door. You need somebody else for each of them. Talk to them.
+kestrel: Und nimm nicht mich, nur weil ich gerade hier stehe. <<set m9.plan>> | And don't take me just because I happen to be standing here.
+-> END
+@again
+-> END
+
+== m9.sefa
+sefa: Ich zähle euch raus. | I'll be counting you out.
+* Und wieder rein. | And back in.
+* Wie viele sind es heute? | How many is it today?
+sefa: Rede du. Ich schreib. | You do the talking. I do the writing.
+~: Vor ihr liegt das Buch. Eine Zeile ist seit zweiundzwanzig Jahren offen. | The book is in front of her. One line has been open for twenty-two years.
+
+== m9.mira
+[c2.mira.left] -> civil
+mira: Wenn du da reingehst, rechne nicht mit Monstern. Rechne mit Leuten, die nett sind. Das ist schwerer. | If you go in there, don't expect monsters. Expect people who are kind. That's harder.
+* Hast du sie mal getroffen? | Have you ever met her?
+* Danke. | Thanks. -> END
+mira: Thorne? Einmal. Sie hat mir einen Stuhl angeboten. Ich habe zwei Tage gebraucht, um wütend zu werden. | Thorne? Once. She offered me a chair. It took me two days to get angry.
+-> END
+@civil
+mira: Es ist drei Uhr früh, ich habe keinen Rang mehr, und ich mache mir trotzdem Sorgen um die Uniformen. | It's three in the morning, I haven't got a rank any more, and I'm still worrying about the uniforms.
+* Um welche? | Which ones?
+* Schlaf ein bisschen. | Get some sleep. -> sleep
+mira: Alle. Das ist ja das Dumme. | All of them. That's the stupid part.
+-> END
+@sleep
+mira: Wenn du zurück bist. | When you're back.
+
+== m9.elin
+~: Elin sitzt auf dem Sockel der Lampe, die Füße reichen nicht bis zum Boden. Sie hat Dr. Reiks Jacke an. | Elin is sitting on the lamp's plinth, her feet don't reach the ground. She's wearing Dr. Reik's jacket.
+elin: Die Frau mit den kaputten Augen hat gesagt, ich soll loslassen. | The woman with the broken eyes said I should let go.
+elin: Ich hab nicht losgelassen. Sie hat. | I didn't let go. She did.
+* Wir holen sie. | We'll get her back.
+* Das war klug von ihr. | That was clever of her.
+elin: Das sagen immer alle, bevor sie weggehen. | That's what everyone says before they leave.
+elin: Es sind einundsechzig Bretter bis zum Schiff. Falls du zurückfindest. | It's sixty-one planks to the ship. In case you find your way back.
+
+== m9.wenna
+~: Sie steht dort, wo man die Lampe am besten sähe, wenn man sähe. | She stands where you'd have the best view of the lamp, if you could see.
+wenna: Er ist an mir vorbeigegangen. So nah wie du jetzt. | He walked right past me. As close as you are now.
+* Hat er etwas gesagt? | Did he say anything?
+* Du hast ihn erkannt. | You recognised him. -> knew
+wenna: Nein. Er ist stehen geblieben. Drei Atemzüge. | No. He stopped. For three breaths.
+-> END
+@knew
+wenna: Er setzt den linken Fuß schwerer auf. Schon mit sechs. | He comes down harder on his left foot. Did when he was six.
+
+== m9.kestrel
+[!m9.plan] -> m9plan
+[c2.mate.kestrel] -> chosen
+[c2.mate.rorrak / c2.mate.tamsin / c2.mate.hale] -> other
+kestrel: Das Haupttor. Zwei Geschütze, eine Streife und ein Schloss, das sich für klug hält. | The main gate. Two guns, one patrol and a lock that thinks it's clever.
+* Warum ausgerechnet vorn rein? | Why go in at the front, of all places?
+* Und du bist klüger. | And you're cleverer. -> lock
+kestrel: Weil niemand mit Verstand vorn reingeht. Die schauen alle nach hinten. | Because nobody with any sense goes in at the front. They're all watching the back.
+-> ask
+@lock
+kestrel: Ich bin beharrlicher. Schlösser geben irgendwann auf. Wie Menschen, nur früher. | I'm more stubborn. Locks give up eventually. Like people, only sooner.
+@ask
+* Hast du Angst? | Are you scared?
+* Komm mit. | Come with me. -> take <<set c2.mate.kestrel>>
+* Ich rede noch mit den anderen. | I'll talk to the others first. -> later
+kestrel: Ich hab elf Monate lang jemanden gespielt, der keine hat. Seitdem erkenne ich sie sofort. | I spent eleven months playing someone who wasn't. Since then I recognise it at once.
+* Dann komm mit. | Then come with me. -> take <<set c2.mate.kestrel>>
+* Ich rede noch mit den anderen. | I'll talk to the others first.
+@later
+kestrel: Mach das. Ich lauf nicht weg. Das ist ja mein Problem. | Do that. I won't run off. That's always been my trouble.
+-> END
+@take
+kestrel: Gut. Dann nehm ich den Löffel mit. | Good. Then I'm bringing the spoon.
+-> END
+@chosen
+kestrel: Dax hat die Motoren schon zweimal angelassen. Das ist seine Art zu sagen, dass er nervös ist. | Dax has started the engines twice already. It's his way of saying he's nervous.
+-> END
+@other
+kestrel: Gute Wahl. Ich mein das so. Fast. | Good choice. I mean that. Almost.
+-> END
+@m9plan
+kestrel: Erst die Zuckerdose. | The sugar bowl first.
+
+== m9.rorrak
+[c2.mate.rorrak] -> chosen
+[c2.mate.kestrel / c2.mate.tamsin / c2.mate.hale] -> other
+~: Rorrak sitzt auf einer Kiste, die für etwas anderes gebaut ist. Er hat eine Faust voll Mörtel und zerbröselt ihn sehr langsam. | Rorrak is sitting on a crate that was built for something else. He has a fistful of mortar and is crumbling it, very slowly.
+rorrak: Hrrroarr. Wuh. | Hrrroarr. Wuh.
+m31: Er sagt, die Wäscherei habe eine schlechte Wand. Das Wort für die Wand habe ich gemildert. | He says the laundry has a bad wall. I have softened the word for the wall.
+* Geht das auch leise? | Can it be done quietly?
+* Komm mit, Großer. | Come along, big fellow. -> take <<set c2.mate.rorrak>>
+* Ich überlege noch. | I'm still thinking. -> later
+~: Rorrak sieht den Droiden an. Der Droide sieht dich an. | Rorrak looks at the droid. The droid looks at you.
+m31: Nein. | No.
+* Dann laut. Komm mit. | Loud, then. Come along. -> take <<set c2.mate.rorrak>>
+* Ich überlege noch. | I'm still thinking.
+@later
+rorrak: Rrruh. | Rrruh.
+m31: Er überlegt nie, lässt er ausrichten. Das spare Zeit. | He never thinks, he wishes you to know. It saves time.
+-> END
+@take
+~: Er steht auf. Die Kiste auch, ein Stück weit. | He gets up. So does the crate, for a bit.
+m31: Er freut sich auf die Wand. | He is looking forward to the wall.
+-> END
+@chosen
+m31: Er fragt, ob die Wand schon weiß, dass wir kommen. | He asks whether the wall knows yet that we are coming.
+-> END
+@other
+rorrak: Hrrn. | Hrrn.
+m31: Er wünscht Glück. Und der Wand auch. | He wishes you luck. The wall too.
+
+== m9.tamsin
+[c2.mate.tamsin] -> chosen
+[c2.mate.kestrel / c2.mate.rorrak / c2.mate.hale] -> other
+~: Tamsin legt Karabiner in eine Reihe. Es ist nicht die erste Reihe heute Nacht. | Tamsin is laying carabiners in a row. It's not the first row tonight.
+tamsin: Die Galerie über der Eingangshalle. Acht Meter Glas und Beton, oben zwei Posten, die sich langweilen. | The gallery over the entrance hall. Eight metres of glass and concrete, two bored guards at the top.
+* Und wie kommen wir da rauf? | And how do we get up there?
+* Bist du fit? | Are you fit? -> fit
+tamsin: Seil. Ich schieße, du kletterst, keiner niest. | Rope. I shoot, you climb, nobody sneezes.
+-> ask
+@fit
+[c2.tamsin] tamsin: Das fragst du mich. Du. | You're asking me that. You.
+[c2.tamsin] tamsin: ... Ja. Bin ich. | ... Yes. I am.
+[!c2.tamsin] tamsin: Du hast mich aus einer Zelle getragen, da war ich nicht fit. Das hier ist ein guter Tag. | You carried me out of a cell, I wasn't fit then. This is a good day.
+@ask
+* Komm mit. | Come with me. -> take <<set c2.mate.tamsin>>
+* Gib mir noch einen Moment. | Give me a moment.
+tamsin: Ich zähl solange. | I'll keep counting.
+-> END
+@take
+[c2.tamsin] tamsin: Gut. Diesmal hörst du meine Schritte. | Good. This time you'll be hearing my steps.
+[!c2.tamsin] tamsin: Gut. Diesmal hole ich jemanden raus. | Good. This time I'm the one getting somebody out.
+-> END
+@chosen
+tamsin: Vierzehn Karabiner. Ich brauch vier. Der Rest ist für die Nerven. | Fourteen carabiners. I need four. The rest are for my nerves.
+-> END
+@other
+tamsin: In Ordnung. Dann sitz ich im Heck und schieß auf alles, was euch nachläuft. | All right. Then I'll sit in the tail and shoot at whatever comes after you.
+
+== m9.hale
+[c2.mate.hale] -> chosen
+[c2.mate.kestrel / c2.mate.rorrak / c2.mate.tamsin] -> other
+~: Er trägt wieder die Uniform. Jemand hat das Blut herausgewaschen, aber nicht alles. | He's wearing the uniform again. Somebody has washed the blood out, but not all of it.
+hale: Der Personaleingang. Man klingelt. Ich finde, das wird unterschätzt. | The staff entrance. One rings the bell. I find that's underrated.
+* Und sie lassen dich rein? | And they'll let you in?
+* Und ich? | And me? -> me
+hale: Mich nicht. Aber Lieutenant Hale, der einen wertvollen Fang abliefert. Mit etwas Glück hat sich mein Ruf noch nicht bis in die Personalabteilung herumgesprochen.
+| Not me. But Lieutenant Hale, delivering a valuable catch. With luck my reputation hasn't reached the personnel office yet.
+@me
+hale: Du müsstest nur aussehen, als hättest du verloren. | You'd only have to look as if you'd lost.
+[c2.taken.elin] hale: Meine Tochter sitzt da unten bei einem Mann, der niemanden mehr loslassen kann. Ich zähle Minuten. Das habe ich von ihr. | My daughter is down there with a man who can't let go of anyone any more. I'm counting minutes. I got that from her.
+[c2.taken.wenna] hale: Elin schläft bei Dr. Reik. Sie hat mir aufgetragen, die Stufen zu zählen. | Elin's asleep at Dr. Reik's. She has instructed me to count the steps.
+~: Er prüft, ob alle Knöpfe zu sind. Sie sind alle zu. | He checks that all his buttons are done up. They all are.
+* Komm mit. | Come with me. -> take <<set c2.mate.hale>>
+* Noch nicht. | Not yet.
+hale: Natürlich. Ich sitze hier sehr gut. Das ist gelogen, aber höflich. | Of course. I'm very comfortable here. That's a lie, but a polite one.
+-> END
+@take
+hale: Dann hätte ich gern dein Schwert. Nur bis hinter die Tür. | Then I'd like your saber. Only until we're through the door.
+hale: Ich weiß, wie das klingt. | I know how that sounds.
+-> END
+@chosen
+hale: Ich übe gerade mein Gesicht. | I'm practising my face.
+-> END
+@other
+hale: Eine vernünftige Entscheidung. Ich hätte mich auch nicht genommen. | A sensible decision. I wouldn't have picked me either.
+
+== m9.dax
+~: Dax klopft auf die Landestütze, als wäre sie ein Pferd. | Dax is patting the landing strut as if it were a horse.
+dax: Ich setz euch ab, flieg eine Runde und tu so, als wär ich Wetter. | I drop you off, fly a circle and pretend to be weather.
+[c2.mate.hale] dax: Und wenn der da komisch guckt, schmeiß ihn aus dem Fenster. Ich zahl das Fenster. | And if that one looks at you funny, throw him out of a window. I'll pay for the window.
+[c2.mate.rorrak] dax: Und bring mir den Teppich heil zurück. Er tut nur so, als wär ihm alles egal. | And bring me my rug back in one piece. He only pretends not to care.
+[c2.mate.kestrel] dax: Pass auf sie auf. Sie passt schon auf alles andere auf. | Look after her. She's already looking after everything else.
+[c2.mate.tamsin] dax: Und falls sie wieder Karabiner zählt: Lass sie. | And if she starts counting carabiners again: let her.
+~: Er klopft noch einmal auf die Stütze. | He pats the strut once more.
+* Los. | Let's go. -> go
+* Kommst du auch wieder? | You will come back?
+* Noch nicht. | Not yet. -> END
+~: Er macht den Mund auf. Es kommt kein Witz. | He opens his mouth. No joke comes out.
+dax: Ja. | Yes.
+@go
+dax: Dann rein da, bevor ich nachdenke. <<set m9.go>> | Then get in, before I start thinking.
+
+# --- The flight.
+$m9.flight.1 = Kein Funk, kein Licht, kein Dax. Ich bin eine Wolke. | No radio, no lights, no Dax. I'm a cloud.
+$m9.flight.2 = Guten Morgen. Es ist drei Uhr einundvierzig. Bitte gehen Sie leise, es schlafen noch alle. | Good morning. It is three forty-one. Please walk softly, everyone is still asleep.
+$m9.flight.3 = ... Hat die gerade Guten Morgen gesagt? | ... Did she just say good morning?
+$m9.flight.4 = Zwei Minuten. Dann bin ich wieder Wetter. | Two minutes. Then I'm weather again.
+$m9.flight.strike = Hier Flotte. Ein Schlag, wie versprochen. Köpfe runter. | Fleet here. One strike, as promised. Heads down.
+
+# --- Four ways in.
+
+$m9.kestrel.gate.1 = Der Vorhof. Such dir einen aus und mach ihn müde. Leise. | The forecourt. Pick one and make him sleepy. Quietly.
+$m9.kestrel.gate.2 = Weg frei. Ich brauch zwanzig Sekunden. Vielleicht vierzig. | All clear. I need twenty seconds. Maybe forty.
+$m9.kestrel.gate.3 = Es fragt nach dem Mädchennamen der Mutter. Ich hasse Schlösser mit Gefühlen. | It wants the mother's maiden name. I hate locks with feelings.
+$m9.kestrel.gate.4 = Da kommen welche. Sag ihnen, wir haben geschlossen! | Company. Tell them we're closed!
+$m9.kestrel.gate.5 = Das ist nicht die Tür. Das ist ... oh. Das ist besser. | That's not the door. That's ... oh. That's better.
+$m9.kestrel.gate.6 = Offen. Und die Geschütze mögen uns jetzt. | Open. And the guns like us now.
+
+$m9.rorrak.wall.1 = Hrrr. | Hrrr.
+$m9.rorrak.wall.2 = Er zählt auf drei. Er zählt allerdings nicht gern. | He's counting to three. He doesn't care for counting, though.
+$m9.rorrak.wall.roar = RRRAAARGH! | RRRAAARGH!
+$m9.rorrak.wall.miss = Hrrn? | Hrrn?
+$m9.rorrak.wall.half = Wuh. Wuh! | Wuh. Wuh!
+$m9.rorrak.wall.done = Rrrooh. | Rrrooh.
+$m9.rorrak.wall.m31 = Er sagt, das war eine sehr schlechte Wand. Er hat Tränen in den Augen. | He says that was a very bad wall. There are tears in his eyes.
+$m9.launderer.1 = Ich bin nur die Wäsche! | I'm only the laundry!
+
+$m9.tamsin.rope.1 = Warte, bis der Scheinwerfer drüber ist. | Wait for the light to pass.
+$m9.tamsin.rope.2 = Hält. Du zuerst. Nicht nach unten sehen, da ist nichts. Das ist ja das Problem. | It'll hold. You first. Don't look down, there's nothing there. That's rather the point.
+$m9.tamsin.rope.3 = Zwei. Links meiner, rechts deiner. Schleich dich ran. | Two. Left's mine, right's yours. Creep up on him.
+$m9.tamsin.rope.4 = Synchron. Fast tanzen wir. | In step. We're almost dancing.
+$m9.tamsin.rope.5 = Na schön. Dann eben mit Krach. | Fine. With noise, then.
+$m9.guard.1 = Früher hab ich Weltraumhäfen bewacht. Jetzt bewach ich Leute, die schlafen. | I used to guard spaceports. Now I guard people who are asleep.
+$m9.guard.2 = Beschwer dich nicht. Hier gibt's Kuchen. | Don't complain. There's cake here.
+$m9.guard.3 = Der Kuchen macht mir ja Sorgen. | It's the cake that worries me.
+
+$m9.hale.coat.1 = Schultern runter. Du hast verloren, nicht Rückenschmerzen. | Shoulders down. You've lost, you haven't got backache.
+$m9.hale.coat.2 = Und sieh keinen direkt an. Nur mich. Mit Verachtung, bitte. ... Das kannst du gut. | And don't look anyone in the eye. Only me. With contempt, please. ... You're good at that.
+$m9.hale.coat.3 = Ich läute jetzt. | I'm going to ring now.
+$m9.hale.coat.4 = Bitte sehr. Dein Schwert. Ich habe mich daran gewöhnt, wie leicht es ist. Nimm es schnell. | There you are. Your saber. I'd got used to how light it is. Take it quickly.
+$m9.hale.coat.5 = Schade. Ich mochte die Klingel. | Pity. I liked the bell.
+
+== m9.coat
+~: Der Offizier hat eine Tasse in der Hand, auf der „Bitte leise“ steht. | The officer is holding a mug that says "Quiet please".
+hale: Lieutenant Hale, Sicherheitsbüro. Ich liefere ab. | Lieutenant Hale, Security Bureau. Making a delivery.
+deskofficer: Um diese Zeit? | At this hour?
+hale: Fragen Sie die Ware. Sie hat sich den Zeitpunkt ausgesucht. | Ask the goods. They chose the time.
+deskofficer: Das ist ... von dem Plakat. Aus dem Personalraum. | That's ... from the poster. In the staff room.
+* Auf dem Plakat sehe ich besser aus. | I look better on the poster. -> joke
+* (Auf den Boden sehen.) | (Look at the floor.)
+* Ich kenne kein Plakat. | I don't know about any poster. -> lie <<add tmp.m9.doubt>>
+~: Er sieht dich lange an. Du siehst seine Schuhe an. Sie sind sehr sauber. | He looks at you for a long time. You look at his shoes. They are very clean.
+-> two
+@joke
+deskofficer: Das sagen alle. | Everybody says that.
+~: Er lacht. Hale lacht nicht, und das hilft. | He laughs. Hale doesn't, and that helps.
+-> two
+@lie
+deskofficer: Ach nein? | Oh no?
+hale: Wir üben noch, wie man lügt. | We're still practising the lying.
+@two
+deskofficer: Transportschein? | Transport order?
+hale: Haben Sie das Protokoll nicht bekommen? | Didn't you get the memo?
+deskofficer: Hier kommt nachts nie was an. Außer Patienten. Bist du Patient? | Nothing ever arrives here at night. Except patients. Are you a patient?
+* Ich höre Musik, die keiner spielt. | I hear music nobody's playing. -> music
+* Nein. | No. <<add tmp.m9.doubt>>
+* Er hat mir einen Tee versprochen. | He promised me tea. -> tea
+~: Der Offizier setzt die Tasse ab. Hale räuspert sich. | The officer puts down his mug. Hale clears his throat.
+hale: Das sagen sie am Anfang alle. | They all say that in the beginning.
+-> three
+@music
+~: Er setzt die Tasse ab. Auf einmal ist er sehr freundlich. | He puts down his mug. All at once he is very kind.
+deskofficer: Das hört auf. Versprochen. Meine Schwester hat das auch gehabt. | It'll stop. I promise. My sister had it too.
+-> three
+@tea
+deskofficer: Tee haben wir. | Tea we have.
+@three
+deskofficer: Lieutenant. Eine Frage noch. Der Hale, der vor drei Monaten auf der Tenebris war. Verwandt? | Lieutenant. One more question. The Hale who was on the Tenebris three months ago. Any relation?
+~: Zum ersten Mal hörst du Hale atmen. | For the first time you hear Hale breathe.
+* Sein Bruder. Der Hübschere. | His brother. The better-looking one. -> brother
+* (Ihm auf den Fuß treten.) | (Tread on Hale's foot.) -> foot
+* Den hab ich umgebracht. | I killed that one. -> killed
+@brother
+hale: Der Hübschere ist tot. | The better-looking one is dead.
+-> end
+@foot
+hale: Au. Entschuldigung. Ja. Verwandt. Wir reden nicht darüber. | Ow. I beg your pardon. Yes. Related. We don't talk about it.
+-> end
+@killed
+~: Der Offizier sieht von dir zu Hale. Hale nickt, sehr müde. | The officer looks from you to Hale. Hale nods, very tired.
+deskofficer: Dann ... gut, dass wir dich haben. | Then ... it's good that we've got you.
+@end
+[tmp.m9.doubt>=2] -> trouble
+deskofficer: Den Gang runter, dann links. Und bitte leise. Station eins schläft. <<set m9.coat.in>> | Down the corridor, then left. And quietly, please. Ward one's asleep.
+-> END
+@trouble
+deskofficer: Einen Moment. Ich rufe kurz oben an. <<set m9.coat.fight>> | One moment. I'll just give them a call upstairs.
+hale: Schade. | Pity.
+
+== m9.sketch
+~: An der Tafel hängt zwischen Gezeitentabellen eine Kinderzeichnung. Ein Haus, ein Turm, vier Leute. Der vierte hat ein rotes Licht. | Between the tide tables on the board hangs a child's drawing. A house, a tower, four people. The fourth has a red light.
+~: Ein Stück daneben, klein und sehr genau: ein Mann mit einer Aktentasche. | A little way off, small and very precise: a man with a briefcase.
+sefa: Nimm sie mit. Ich hab hier nur Leute, die wissen, wann Flut ist. | Take it along. Everybody in here already knows when high tide is.

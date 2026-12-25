@@ -1,0 +1,30 @@
+# Up, the talk, three seconds, what comes after.
+enter m9.rise c2.mate.kestrel,c2.hale.left,c2.hale.found,c2.taken.elin,m9.isa,m9.files,m9.corin.tap,m9.corin,skills
+lang de
+wait 90; shot m9t_1
+tp dusk.deck.2; wait 30; look dusk.deck; shot m9t_2
+tp dusk.deck.door 2 0 1; look dusk.observation; wait 40; shot m9t_3
+tp dusk.observation; until at:m9.chairs 10
+wait 30; look @thorne; shot m9t_4
+at 664.4 158 75.2 20 10; wait 10; use m9.photo; wait 20; shot m9t_5; through
+at 670.6 158 74 100 5; until tmp.m9.tea 10
+wait 80; shot m9t_6
+next; answer 1; wait 30; shot m9t_7
+through 2 2 1 1 1 1 1 1
+until at:m9.light 10
+wait 20; shot m9t_8
+wait 40; draw; wait 30; shot m9t_9
+wait 20; sound; wait 26; shot m9t_10
+wait 10; shot m9t_11; sound
+wait 20; shot m9t_12
+wait 40; sound; shot m9t_13
+wait 60; shot m9t_14
+through 2 2 1 2 1
+until at:m9.core 20
+reel m9_core 2
+until at:m9.choice 10
+wait 40; shot m9t_15
+tp dusk.observation.console 0.8 0 1; look dusk.observation.console; use m9.console; wait 60; shot m9t_16
+through 1 1 2
+expect c2.thorne.open
+until at:m9.run 10

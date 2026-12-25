@@ -1,0 +1,24 @@
+# The ninth mission: the office, the choice, the flight.
+enter m9.plan ch1.opt.prisoner,c2.hale.saved,c2.taken.elin,c2.fleet.wait
+lang de
+wait 60; look @kestrel; talk kestrel; wait 60; shot m9_plan1
+through 1 1 3
+expect m9.plan
+talk sefa; through
+tp town.harbour.board 0 0 -1; use m9.drawing; wait 30; shot m9_drawing; through
+expect m9.drawing
+tp town.harbour.door; look 0 0; wait 10; shot m9_quay
+tp town.quay.bench.seat 2 0 0; look @hale; wait 10; shot m9_hale
+talk hale; wait 40; shot m9_hale2; through 2 2
+tp town.harbour.door 0 0 2; look @rorrak; wait 10; shot m9_rorrak
+talk rorrak; wait 30; through 3
+tp town.quay.lamp -1.5 0 1.5; look @wenna; wait 10; shot m9_wenna
+tp town.harbour.guest; talk kestrel; wait 10; through 1 2
+wait 10
+expect c2.mate.kestrel
+expect at:m9.go
+tp falcon.outside; wait 40; look @dax; wait 5; shot m9_dax
+talk dax; through 1
+reel m9_flight 2
+until at:m9.gate 10
+wait 40; shot m9_gate

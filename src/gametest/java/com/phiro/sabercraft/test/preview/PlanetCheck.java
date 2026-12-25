@@ -46,4 +46,36 @@ final class PlanetCheck {
 		System.out.println(faults + " faults");
 		return faults == 0 ? 0 : 1;
 	}
+
+	/** Whether one can stand at places (lines of {@code x y z what}): prints those in a block or without a floor, with the height that would be right. */
+	static int feet(java.nio.file.Path file) {
+		OsmaraMap map = OsmaraMap.get();
+		int faults = 0;
+
+		try {
+			for (String line : java.nio.file.Files.readAllLines(file)) {
+				String[] words = line.strip().split("\\s+", 4);
+				double y = Double.parseDouble(words[1]);
+				int x = (int) Math.floor(Double.parseDouble(words[0]));
+				int z = (int) Math.floor(Double.parseDouble(words[2]));
+				int from = (int) Math.floor(y + 0.01);
+				int floor = Integer.MIN_VALUE;
+
+				for (int by = from + 2; by > from - 40 && floor == Integer.MIN_VALUE; by--) {
+					if (map.at(x, by - 1, z).blocksMotion() && !map.at(x, by, z).blocksMotion() && !map.at(x, by + 1, z).blocksMotion()) {
+						floor = by;
+					}
+				}
+
+				boolean good = floor == from || floor == from + 1 && y > from + 0.3 || floor == from + 1 && !map.at(x, from, z).isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO);
+				System.out.println((good ? "ok    " : "FAULT ") + line + "   floor " + (floor == Integer.MIN_VALUE ? "-" : floor) + " " + map.at(x, from - 1, z).getBlock());
+				faults += good ? 0 : 1;
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+
+		System.out.println(faults + " faults");
+		return faults == 0 ? 0 : 1;
+	}
 }
