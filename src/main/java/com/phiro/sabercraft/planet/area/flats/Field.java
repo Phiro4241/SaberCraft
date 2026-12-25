@@ -407,8 +407,9 @@ final class Field {
 			double pz = cz;
 			int seed = i;
 			Plain.mass(c, (int) cx - 4, Y, (int) cz - 4, (int) cx + 4, Y + 10, (int) cz + 4, (x, y, z) -> {
-				float h = Noise.hash(x, y, z, 398);
-				return y > Y + high - 2 && h < 0.6F ? Plain.OCHRE : h < 0.25F ? Plain.ROSE : h < 0.45F ? Plain.CRACKED : Plain.SALT;
+				// Every flood left its layer.
+				double band = Math.sin((y - Y) * 1.25 + Plain.rough(x * 0.7, seed * 5.0, z * 0.7) * 1.4 + seed);
+				return y > Y + high - 2 && band > -0.5 ? Plain.OCHRE : band > 0.7 ? Plain.ROSE : band < -0.7 ? Plain.CRACKED : Plain.SALT;
 			}, (x, y, z) -> {
 				double t = (y - Y) / high;
 				double lean = Math.sin(seed * 2.1) * 0.7 * t * t;

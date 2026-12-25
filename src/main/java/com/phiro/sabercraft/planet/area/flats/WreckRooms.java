@@ -22,6 +22,7 @@ final class WreckRooms {
 		bridge(c);
 		upper(c);
 		crystals(c);
+		nave(c);
 		galley(c);
 		hold(c);
 		engines(c);
@@ -52,6 +53,30 @@ final class WreckRooms {
 	private static void thing(Canvas c, Part p, String id, double u, double s, double v, double look, int variant) {
 		if (!Leaning.aboard(c, p, id, u, s, v, look, variant)) {
 			com.phiro.sabercraft.SaberCraft.LOGGER.warn("Wreck: no room for {} at {} {} {}", id, u, s, v);
+		}
+	}
+
+	/** What fell out of her middle, at the sides, half under the salt. */
+	private static void nave(Canvas c) {
+		Object[][] things = {{"crate_stack", 32.4, -4.6, 0.5, 1}, {"sacks", 34.4, -4.9, 0.1, 2}, {"scrap_heap", 37.0, 5.0, 0.2, 5}, {"bedroll", 38.8, -4.4, 0.0, 1}, {"machine_block", 41.2, -5.2, 0.4, 2}, {"drum", 44.6, 4.9, 0.4, 1},
+				{"crate_metal", 45.6, 4.2, 0.2, 3}, {"wash_tub", 47.4, -4.8, 0.2, 0}, {"crate_open", 50.2, 4.6, 0.2, 4}, {"poster", 52.0, -4.2, 0.0, 6}, {"machine_tall", 48.8, -5.4, 0.9, 0}, {"rope_coil", 36.0, -4.0, 0.0, 1}};
+
+		for (int i = 0; i < things.length; i++) {
+			Vec3 at = NAVE.at((Double) things[i][1], (Double) things[i][2], -4.0);
+			Leaning.ground(c, (String) things[i][0], at.x, c.ground(at.x, at.z, 55), at.z, i * 73, (i * 37) % 21 - 10, (i * 53) % 25 - 12, (Double) things[i][3], (Integer) things[i][4]);
+		}
+
+		for (double[] at : new double[][] {{35.6, 4.6, 1}, {43.0, -4.7, 2}, {53.0, 4.8, 3}}) {
+			Vec3 foot = NAVE.at(at[0], at[1], -4.0);
+			c.prop("wreck_seats", foot.x, c.ground(foot.x, foot.z, 55) - 0.25, foot.z, 0, (int) at[2] * 4 + NAVE.index + (int) at[2] * 4096);
+		}
+
+		// The hold: what nobody carried away.
+		Object[][] cargo = {{"crate_stack", 70.0, 3.6, 0.0, 0}, {"sacks", 63.0, 4.2, 0.0, 0}};
+
+		for (int i = 0; i < cargo.length; i++) {
+			Vec3 at = STERN.at((Double) cargo[i][1], (Double) cargo[i][2], -4.0);
+			Leaning.ground(c, (String) cargo[i][0], at.x, c.ground(at.x, at.z, 53), at.z, 20 + i * 40, 0, 0, (Double) cargo[i][3], (Integer) cargo[i][4]);
 		}
 	}
 
