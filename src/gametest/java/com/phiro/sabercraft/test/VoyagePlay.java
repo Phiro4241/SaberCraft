@@ -1327,7 +1327,7 @@ public final class VoyagePlay {
 
 	/** Notes whoever near the player stands in a wall or over nothing (once each; no failure: some of it is meant). */
 	private void feet() {
-		if (!this.world.getServer().<Boolean>computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst()) != null)) {
+		if (!(boolean) this.world.getServer().computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst()) != null)) {
 			return;
 		}
 
