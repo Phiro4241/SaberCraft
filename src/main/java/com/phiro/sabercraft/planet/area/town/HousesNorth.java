@@ -232,6 +232,8 @@ final class HousesNorth {
 		Building.window(c, Window.PORTHOLE, 257, y - 3, 224, E, low, 4);
 
 		// Kitchen and table for five.
+		TownKit.floor(c, 250, y, 217, 256, 219, Canvas.mix(224, OsmaraBlocks.TILES_FLOOR));
+		TownKit.floor(c, 247, y, 217, 256, 225, (px, py, pz) -> (pz == 225 || px == 247 || px == 256 ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD).full());
 		TownKit.against(c, "stove_tiled", 255, y, 217, S, 0.4, 1);
 		c.prop("counter_2", 253.0, y, 217.5, 0, 1);
 		c.prop("sink", 251.5, y, 217.5, 0, 0);

@@ -143,6 +143,19 @@ final class TownKit {
 		}
 	}
 
+	/** Lays another floor (its cells one below {@code feet}) wherever boards lie now: stairs, hatches and hearths stay. */
+	static void floor(Canvas c, int x0, int feet, int z0, int x1, int z1, Paint paint) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				BlockState state = c.get(x, feet - 1, z);
+
+				if (state.is(OsmaraBlocks.DRIFTWOOD.block) || state.is(OsmaraBlocks.BOATWOOD.block)) {
+					c.set(x, feet - 1, z, paint.at(x, feet - 1, z));
+				}
+			}
+		}
+	}
+
 	/** Burnt wood and soot. */
 	static Paint burnt(int seed) {
 		return Canvas.mix(seed, Blocks.COAL_BLOCK, Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.CRACKED_NETHER_BRICKS, OsmaraBlocks.SHELFSTONE_DARK);

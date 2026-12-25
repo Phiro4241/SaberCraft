@@ -51,6 +51,7 @@ final class HousesWest {
 		c.prop("flag_pole", 252.5, y + 5, 254.4 - 0.9, 0, 1);
 
 		// One room, everything in its place as aboard.
+		TownKit.floor(c, 244, y, 245, 251, 252, (px, py, pz) -> (px == 244 || px == 251 || pz == 245 || pz == 252 ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD).full());
 		c.prop("bed_box", 249.8, y, 252.28, 180, 0);
 		TownKit.mark(c, "house2.bed", 249.6, y + 0.65, 252.4, -90);
 		c.prop("ship_wheel", 251.1, y, 249.5, -90, 0);

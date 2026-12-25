@@ -53,6 +53,7 @@ final class HousesMarket {
 		Building.run(c, "pipe", 2, S, new int[] {280, y - 1, 252}, new int[] {280, y + 8, 252});
 
 		// The workshop: a machine by the window, nets over everything.
+		TownKit.floor(c, 280, y, 245, 288, 250, Canvas.worn(243, 0.25F, OsmaraBlocks.DECK_PLATE, OsmaraBlocks.QUAY_BLOCK, OsmaraBlocks.HULL_GREY));
 		c.prop("net_table", 282.2, y, 246.0, 180, 0);
 		TownKit.seat(c, "stool", 282.2, y, 247.1, 180, 2, "house1.work.seat");
 		c.prop("net_heap", 284.6, y, 249.3, 20, 1);
@@ -78,6 +79,7 @@ final class HousesMarket {
 		c.set(279 + 1, y + 3, 250, OsmaraBlocks.BOATWOOD.stairs(W));
 		c.air(280, y + 4, 249);
 		int b = y + 4;
+		TownKit.floor(c, 280, b, 244, 288, 250, (px, py, pz) -> (pz % 3 == 0 ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD).full());
 		c.prop("bed_box", 286.8, b, 244.72, 0, 2);
 		TownKit.mark(c, "house1.bed", 287.2, b + 0.65, 244.6, 90);
 		TownKit.wall(c, "shelf_shells", 281, b + 1.0, 244, S, 1);
@@ -150,6 +152,8 @@ final class HousesMarket {
 		c.prop("planter", 294.4, y, 257.4, 0, 0);
 		c.prop("bench_wood", 304.6, y, 251.6, -90, 2);
 		TownKit.mark(c, "house5.bench.seat", 304.6, y, 251.6, -90);
+
+		TownKit.floor(c, 294, y, 251, 297, 255, (px, py, pz) -> (pz == 251 || pz == 255 || px == 294 || px == 297 ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD).full());
 
 		// She: everything straight, blue, dusted twice a day.
 		TownKit.bed(c, "bed_iron", 294, y, 251, N, 1, "house5.bed");
@@ -294,6 +298,7 @@ final class HousesMarket {
 		c.air(276, y + 4, 279);
 
 		int k = y + 4;
+		TownKit.floor(c, 273, k, 273, 279, 280, (px, py, pz) -> ((px + pz) % 2 == 0 ? OsmaraBlocks.BOATWOOD : OsmaraBlocks.DRIFTWOOD).full());
 		TownKit.against(c, "stove_iron", 279, k, 274, W, 0, 2);
 		c.prop("table_long", 276.4, k, 275.6, 0, 1);
 		c.prop("bread", 276.0, k + 0.77, 275.6, 20, 0);
@@ -308,6 +313,7 @@ final class HousesMarket {
 
 		// Bunks for guests without names.
 		int b = y + 8;
+		TownKit.floor(c, 273, b, 272, 280, 280, Canvas.worn(265, 0.3F, OsmaraBlocks.DECK_PLATE, OsmaraBlocks.GRATING, OsmaraBlocks.HULL_RUST));
 		Building.ladder(c, 273, k, 280, N, b - 1);
 		c.set(273, b - 1, 280, Canvas.facing(Blocks.LADDER, N));
 		TownKit.bed(c, "bed_bunk", 280, b, 272, N, 0, "house7.guest1.bed");
@@ -320,6 +326,7 @@ final class HousesMarket {
 		TownKit.seat(c, "stool", 279.0, b, 277.0, -90, 0, "house7.radio.seat");
 		c.prop("bedroll", 274.0, b, 277.6, 90, 2);
 		Building.lamp(c, "lantern_hung", 277.5, b + 2, 275.5, 0, 0);
+		Building.light(c, 275, b + 2, 278, 11);
 		Building.light(c, 275, b + 2, 279, 10);
 		// Out to the roof.
 		Building.ladder(c, 280, b, 280, N, top - 1);

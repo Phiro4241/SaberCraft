@@ -127,6 +127,23 @@ public final class TownWalk {
 		System.out.println(out);
 	}
 
+	/** Prints every named place with its spot, sorted. */
+	@SuppressWarnings("unchecked")
+	public static void marks(Canvas c) throws ReflectiveOperationException {
+		Field base = Canvas.class.getDeclaredField("base");
+		base.setAccessible(true);
+		Object built = base.get(c);
+
+		for (String field : new String[] {"marks", "overlays"}) {
+			Field named = built.getClass().getDeclaredField(field);
+			named.setAccessible(true);
+
+			for (Map.Entry<String, Object> one : new java.util.TreeMap<>((Map<String, Object>) named.get(built)).entrySet()) {
+				System.out.println(field + " " + one.getKey() + (one.getValue() instanceof OsmaraMap.Mark m ? String.format(java.util.Locale.ROOT, " %.1f %.1f %.1f %.0f", m.x(), m.y(), m.z(), m.yaw()) : ""));
+			}
+		}
+	}
+
 	/** Prints how many props of each kind stand in the town, and every one of them (kind, place). */
 	public static void count(Canvas c) {
 		Map<String, Integer> kinds = new java.util.TreeMap<>();
