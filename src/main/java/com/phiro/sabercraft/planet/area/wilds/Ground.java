@@ -1,0 +1,351 @@
+package com.phiro.sabercraft.planet.area.wilds;
+
+import java.util.Arrays;
+
+import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Noise;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.Terrain;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/**
+ * Phase 34: what the open land is like at a place: how high one stands, what it is made of, what is there already. Reckoned from
+ * the land's own numbers where it is plain (that costs next to nothing), read from the finished land where rock was cut. Remembers
+ * what the wilds changed and where nothing may grow any more.
+ */
+final class Ground {
+	/** What a spot is made of. */
+	enum Kind {
+		TURF, HEATH, MOSS, EARTH, ROCK, SAND, MUD, SHELLS, ALGAE, SEAFLOOR, SALT, SALT_DIRTY, REEF, BONE, DEEP, SILT;
+
+		boolean shelf() {
+			return this == TURF || this == HEATH || this == MOSS || this == EARTH;
+		}
+	}
+
+	private static final int N = Osmara.SIZE;
+	private static final Kind[] KINDS = Kind.values();
+	final Canvas c;
+	private final Terrain terrain = new Terrain();
+	private final Terrain.Column column = new Terrain.Column();
+	private final Noise detail = new Noise(7102);
+	private final Noise paint = new Noise(7104);
+	/** Height of the feet (NaN: not asked for yet), kind, how much is taken (0: free; 1: nothing big; 2: nothing at all). */
+	private final float[] feet = new float[N * N];
+	private final byte[] kind = new byte[N * N];
+	private final byte[] taken = new byte[N * N];
+
+	Ground(Canvas c) {
+		this.c = c;
+		Arrays.fill(this.feet, Float.NaN);
+	}
+
+	static boolean on(int x, int z) {
+		return x >= 0 && z >= 0 && x < N && z < N;
+	}
+
+	/** The feet's height on a cell. */
+	double feet(int x, int z) {
+		if (!on(x, z)) {
+			this.terrain.column(x, z, this.column);
+			return Math.max(this.column.floor, this.column.shelf > 0.0 || this.column.ridge > 0.0 ? this.column.top : 0.0) + 1.0;
+		}
+
+		int i = z * N + x;
+
+		if (Float.isNaN(this.feet[i])) {
+			this.look(x, z, i);
+		}
+
+		return this.feet[i];
+	}
+
+	double feet(double x, double z) {
+		return this.feet((int) Math.floor(x), (int) Math.floor(z));
+	}
+
+	/** The highest solid cell under the feet. */
+	int top(int x, int z) {
+		return (int) Math.floor(this.feet(x, z) + 1.0E-4) - 1;
+	}
+
+	Kind kind(int x, int z) {
+		if (!on(x, z)) {
+			return Kind.DEEP;
+		}
+
+		this.feet(x, z);
+		return KINDS[this.kind[z * N + x]];
+	}
+
+	Kind kind(double x, double z) {
+		return this.kind((int) Math.floor(x), (int) Math.floor(z));
+	}
+
+	/** How steep it is: blocks up or down over two blocks to each side, the greater one. */
+	double steep(double x, double z) {
+		int xx = (int) Math.floor(x);
+		int zz = (int) Math.floor(z);
+		return Math.max(Math.abs(this.feet(xx + 2, zz) - this.feet(xx - 2, zz)), Math.abs(this.feet(xx, zz + 2) - this.feet(xx, zz - 2)));
+	}
+
+	private void look(int x, int z, int i) {
+		Terrain.Column k = this.column;
+		this.terrain.column(x, z, k);
+		boolean cut = Math.abs(k.shelf) < 26.5 || Math.abs(k.ridge) < 26.5 || k.trench < 2.7 || k.stack > -13.5 || k.top > 118.0 && (k.shelf > 0.0 || k.ridge > 0.0);
+
+		if (cut) {
+			int y = this.c.land(x, z);
+			BlockState over = this.c.get(x, y + 1, z);
+			this.feet[i] = (float) (y + 1 + (over.is(Blocks.SNOW) ? (over.getValue(BlockStateProperties.LAYERS)) / 8.0 : 0.0));
+			this.kind[i] = (byte) of(OsmaraBlocks.cubeOf(this.c.get(x, y, z)), k).ordinal();
+			return;
+		}
+
+		boolean land = k.shelf > 0.0 || k.ridge > 0.0;
+		double height = land ? Math.max(k.top, k.floor) : k.floor;
+		int s = (int) Math.floor(height);
+		Kind what = this.what(x, z, k, land);
+		double layer = 0.0;
+
+		if (what != Kind.EARTH && k.salt <= 0.62) {
+			int eighths = (int) Math.round((height - s) * 8.0);
+			layer = Math.min(eighths, 7) / 8.0;
+		}
+
+		this.feet[i] = (float) (s + 1 + layer);
+		this.kind[i] = (byte) what.ordinal();
+	}
+
+	/** (The same fields as the land is painted with.) */
+	private Kind what(int x, int z, Terrain.Column k, boolean land) {
+		double patch = this.paint.fbm(x, z, 26.0, 3);
+		double fray = this.detail.fbm(x, z, 5.0, 2) * 0.10;
+		double field = this.paint.fbm(x + 900.0, z, 120.0, 3) + fray;
+		double other = this.paint.fbm(x, z + 900.0, 80.0, 3) - fray;
+
+		if (land) {
+			return k.bare + patch * 0.5 >= 0.42 ? Kind.ROCK : patch > 0.46 ? Kind.EARTH : field > 0.16 ? Kind.HEATH : other > 0.18 ? Kind.MOSS : Kind.TURF;
+		}
+
+		if (k.deep > 0.45) {
+			return Kind.DEEP;
+		}
+
+		if (k.salt > 0.55) {
+			return Kind.SALT;
+		}
+
+		if (k.reef > 0.45 + fray * 2.0) {
+			return Kind.REEF;
+		}
+
+		if (k.bone > 0.5) {
+			return Kind.BONE;
+		}
+
+		if (k.salt > 0.12 + patch * 0.4) {
+			return patch > 0.1 ? Kind.SALT : Kind.SALT_DIRTY;
+		}
+
+		return patch > 0.42 ? Kind.SHELLS : field > 0.13 ? Kind.SAND : field < -0.15 ? Kind.MUD : other > 0.16 ? Kind.ALGAE : other < -0.26 ? Kind.SALT_DIRTY : Kind.SEAFLOOR;
+	}
+
+	private static Kind of(OsmaraBlocks.Cube cube, Terrain.Column k) {
+		if (cube == null) {
+			return Kind.EARTH;
+		}
+
+		if (cube == OsmaraBlocks.SALT_TURF) {
+			return Kind.TURF;
+		}
+
+		if (cube == OsmaraBlocks.HEATH) {
+			return Kind.HEATH;
+		}
+
+		if (cube == OsmaraBlocks.SHELF_MOSS) {
+			return Kind.MOSS;
+		}
+
+		if (cube == OsmaraBlocks.DEEP_SILT) {
+			return Kind.SILT;
+		}
+
+		if (k.reef > 0.45) {
+			return Kind.REEF;
+		}
+
+		if (cube == OsmaraBlocks.RIPPLE_SAND) {
+			return Kind.SAND;
+		}
+
+		if (cube == OsmaraBlocks.DRIED_MUD) {
+			return Kind.MUD;
+		}
+
+		if (cube == OsmaraBlocks.SHELL_GRIT) {
+			return Kind.SHELLS;
+		}
+
+		if (cube == OsmaraBlocks.ALGAE_CRUST) {
+			return Kind.ALGAE;
+		}
+
+		if (cube == OsmaraBlocks.SALT || cube == OsmaraBlocks.SALT_CRACKED) {
+			return Kind.SALT;
+		}
+
+		return cube == OsmaraBlocks.SALT_DIRTY ? Kind.SALT_DIRTY : cube == OsmaraBlocks.SEAFLOOR ? Kind.SEAFLOOR : Kind.ROCK;
+	}
+
+	// --- Changing it --------------------------------------------------------------------------------------
+
+	/** What the land there would show on top: its cube. */
+	static OsmaraBlocks.Cube cube(Kind kind) {
+		return switch (kind) {
+			case TURF -> OsmaraBlocks.SALT_TURF;
+			case HEATH -> OsmaraBlocks.HEATH;
+			case MOSS -> OsmaraBlocks.SHELF_MOSS;
+			case EARTH, SEAFLOOR -> OsmaraBlocks.SEAFLOOR;
+			case SAND -> OsmaraBlocks.RIPPLE_SAND;
+			case MUD -> OsmaraBlocks.DRIED_MUD;
+			case SHELLS, BONE -> OsmaraBlocks.SHELL_GRIT;
+			case ALGAE -> OsmaraBlocks.ALGAE_CRUST;
+			case SALT -> OsmaraBlocks.SALT;
+			case SALT_DIRTY -> OsmaraBlocks.SALT_DIRTY;
+			case DEEP, SILT -> OsmaraBlocks.DEEP_SILT;
+			case REEF, ROCK -> OsmaraBlocks.SHELFSTONE;
+		};
+	}
+
+	/**
+	 * Gives a column a new height and a new top: fills up with {@code body} or cuts away what is over it (as far up as the old
+	 * ground went and four cells more), a thin layer makes the rest of the height where the top is one of the planet's cubes.
+	 */
+	void lay(int x, int z, double height, BlockState top, BlockState body) {
+		if (!on(x, z)) {
+			return;
+		}
+
+		int old = this.top(x, z);
+		boolean cube = OsmaraBlocks.cubeOf(top) != null;
+		int eighths = (int) Math.round(height * 8.0);
+
+		if (!cube) {
+			eighths = Math.floorDiv(eighths + 4, 8) * 8;
+		}
+
+		int base = Math.floorDiv(eighths, 8);
+		int rest = Math.floorMod(eighths, 8);
+
+		for (int y = old + 1; y < base - 1; y++) {
+			this.c.set(x, y, z, body);
+		}
+
+		this.c.set(x, base - 1, z, top);
+
+		if (base - 1 > old + 1 || base - 1 < old - 1) {
+			// (Below a cut the rock shows; below a bank its body.)
+			this.c.set(x, base - 2, z, body);
+		}
+
+		for (int y = base; y <= old + 1; y++) {
+			this.c.air(x, y, z);
+		}
+
+		if (rest > 0) {
+			this.c.set(x, base, z, OsmaraBlocks.layer(rest));
+		} else {
+			this.c.air(x, base, z);
+		}
+
+		this.feet[z * N + x] = (float) (base + rest / 8.0);
+	}
+
+	/** Only another surface; the height stays. */
+	void cover(int x, int z, BlockState top) {
+		if (on(x, z)) {
+			this.c.set(x, this.top(x, z), z, top);
+		}
+	}
+
+	/** After something was built there by other means: looks again. */
+	void again(int x0, int z0, int x1, int z1) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				if (on(x, z)) {
+					int y = this.c.top(x, z);
+					BlockState over = this.c.get(x, y + 1, z);
+					this.feet[z * N + x] = (float) (y + 1 + (over.is(Blocks.SNOW) ? over.getValue(BlockStateProperties.LAYERS) / 8.0 : 0.0));
+				}
+			}
+		}
+	}
+
+	// --- Whose it is --------------------------------------------------------------------------------------
+
+	int taken(double x, double z) {
+		int xx = (int) Math.floor(x);
+		int zz = (int) Math.floor(z);
+		return on(xx, zz) ? this.taken[zz * N + xx] : 2;
+	}
+
+	void take(int x, int z, int how) {
+		if (on(x, z)) {
+			int i = z * N + x;
+			this.taken[i] = (byte) Math.max(this.taken[i], how);
+		}
+	}
+
+	/** Keeps a round place free: {@code how} 1: only small things may grow there, 2: nothing. */
+	void take(double x, double z, double radius, int how) {
+		for (int xx = (int) Math.floor(x - radius); xx <= x + radius; xx++) {
+			for (int zz = (int) Math.floor(z - radius); zz <= z + radius; zz++) {
+				if (Math.hypot(xx + 0.5 - x, zz + 0.5 - z) <= radius) {
+					this.take(xx, zz, how);
+				}
+			}
+		}
+	}
+
+	void takeBox(int x0, int z0, int x1, int z1, int how) {
+		for (int x = x0; x < x1; x++) {
+			for (int z = z0; z < z1; z++) {
+				this.take(x, z, how);
+			}
+		}
+	}
+
+	// --- Putting things on it --------------------------------------------------------------------------------
+
+	/**
+	 * Sets a prop on the ground. The cell is made ready first, so that the land does not have to be made for it.
+	 */
+	void put(String id, double x, double z, double yaw, int variant) {
+		this.put(id, x, z, 0.0, yaw, variant);
+	}
+
+	void put(String id, double x, double z, double lift, double yaw, int variant) {
+		int xx = (int) Math.floor(x);
+		int zz = (int) Math.floor(z);
+
+		if (!on(xx, zz)) {
+			return;
+		}
+
+		double y = this.feet(xx, zz);
+		int cell = (int) Math.floor(y + 1.0E-4);
+		int layer = (int) Math.round((y - cell) * 8.0);
+		this.c.set(xx, cell, zz, layer > 0 ? OsmaraBlocks.layer(layer) : OsmaraBlocks.ANCHOR);
+		// (The layer's top is an eighth higher than what one stands on.)
+		this.c.prop(id, x, y + lift, z, (float) yaw, variant);
+	}
+
+	float random(int x, int z, int salt) {
+		return Noise.hash(x, 17, z, salt);
+	}
+}
