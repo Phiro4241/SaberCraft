@@ -36,6 +36,7 @@ import com.phiro.sabercraft.SaberCraft;
  * sefa^: Sehr witzig. | Very funny.           (^ over the comlink)
  * ~: Sie schreibt lange. | She writes for a long time.   (a stage direction)
  * [credits&gt;=40] sefa: ...                    (said only if that holds)
+ * [!credits&gt;=40] sefa: ...                   (one or the other: the answers after it belong to both)
  * &lt;&lt;give 20; do m1.open&gt;&gt;
  * [night / fog] -&gt; late
  *
@@ -175,6 +176,9 @@ public final class Script {
 		private List<Step> steps = new ArrayList<>();
 		private Map<String, Integer> labels = new HashMap<>();
 		private int says;
+		/** The conditions of the last two steps as written. */
+		private String now = "";
+		private String before = "";
 
 		Reader(String file) {
 			this.file = file;
@@ -263,6 +267,8 @@ public final class Script {
 			}
 
 			Cond when = Cond.ALWAYS;
+			this.before = this.now;
+			this.now = "";
 
 			if (line.startsWith("[")) {
 				int close = line.indexOf(']');
@@ -271,7 +277,8 @@ public final class Script {
 					throw new IllegalArgumentException("a condition without its end");
 				}
 
-				when = Cond.of(line.substring(1, close));
+				this.now = line.substring(1, close).strip();
+				when = Cond.of(this.now);
 				line = line.substring(close + 1).strip();
 			}
 
@@ -355,6 +362,18 @@ public final class Script {
 			int number = say.answers.size();
 			this.text(this.id + "." + say.number + "." + number, line);
 			say.answers.add(new Answer(number, once, when, target, commands));
+
+			// Two lines of which one or the other is said: what answers the second answers the first, too.
+			if (this.opposite() && this.steps.get(this.steps.size() - 2) instanceof Say other && other.answers.size() == number) {
+				this.text(this.id + "." + other.number + "." + number, line);
+				other.answers.add(new Answer(number, once, when, target, commands));
+			}
+		}
+
+		/** Whether of the last two steps always one or the other happens. */
+		private boolean opposite() {
+			return this.steps.size() > 1 && !this.now.isEmpty() && !this.now.contains(",") && !this.now.contains("/")
+					&& (this.now.equals("!" + this.before) || this.before.equals("!" + this.now));
 		}
 
 		private void text(String key, String both) {

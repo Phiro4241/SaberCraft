@@ -61,8 +61,8 @@ $s6.dusk = Als das Licht aus dem Tal geht | As the light leaves the valley
 * Später. | Later. -> END
 @a
 ~: „Raumjägerpilot, DS-61-4. Fahnenflüchtig, bewaffnet, zu allem bereit. Abgestürzt nördlich der Dünen. Lebend: 90.“ | "Starfighter pilot, DS-61-4. Deserter, armed, ready for anything. Crashed north of the dunes. Alive: 90."
-~: Und ganz unten, mit der Lupe: „Es wurde nicht auf ihn geschossen.“ | And at the very bottom, with a magnifying glass: "Nobody shot at him."
 [done:m10] hesk: Der Auftraggeber ist abgereist. Sein Geld nicht. So herum ist es mir am liebsten. | The client has left the planet. His money hasn't. That's the way round I like it.
+~: Und ganz unten, mit der Lupe: „Es wurde nicht auf ihn geschossen.“ | And at the very bottom, with a magnifying glass: "Nobody shot at him."
 * Den nehme ich. | I'll take it. <<go s6.crash>>
 * Zeig mir die anderen. | Show me the others. -> menu
 -> END
