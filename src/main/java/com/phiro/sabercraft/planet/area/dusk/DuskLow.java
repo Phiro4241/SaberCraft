@@ -64,7 +64,7 @@ final class DuskLow {
 		Soft.fill(c, head.grow(0.4), 144, 144, (px, py, pz) -> Soft.slab());
 		c.fill(644, LOW - 1, 93, 647, 139, 102, CONCRETE);
 		c.clear(645, y, 99, 646, 143, 100);
-		c.clear(645, y, 94, 646, y + 1, 98);
+		c.clear(645, y, 92, 646, y + 1, 98);
 		c.fill(645, y - 1, 94, 646, y - 1, 100, OsmaraBlocks.GRATING);
 		c.fill(645, 144, 99, 646, 144, 100, Blocks.IRON_BARS);
 		Building.ladder(c, 646, y, 100, Direction.NORTH, 142);
@@ -107,6 +107,16 @@ final class DuskLow {
 				}
 			}
 		}
+
+		// Steps down into it, from the north.
+		for (int i = 0; i < 4; i++) {
+			c.clear(601, y + i, 47 - i, 603, y + i + 5, 47 - i);
+			c.fill(601, y + i - 1, 47 - i, 603, y + i - 1, 47 - i, OsmaraBlocks.SHELFSTONE_DARK);
+
+			if (i > 0) {
+				c.fill(601, y + i - 1, 47 - i, 603, y + i - 1, 47 - i, OsmaraBlocks.FORT.stairs(Direction.NORTH));
+			}
+		}
 	}
 
 	private static void service(Canvas c) {
@@ -117,6 +127,18 @@ final class DuskLow {
 		// A back door into the slope.
 		c.fill(714, y - 1, 92, 729, y + 3, 96, (px, py, pz) -> c.isAir(px, py, pz) ? null : CONCRETE.at(px, py, pz));
 		c.clear(714, y, 93, 730, y + 2, 95);
+		// Outside: a step cut into the rock, up to the plateau.
+		c.fill(727, y - 1, 93, 730, y - 1, 95, CONCRETE);
+		c.clear(727, y, 93, 731, y + 9, 96);
+
+		for (int i = 1; i <= 12 && c.ground(728.5, 93.5 - i) > y + i - 0.5; i++) {
+			c.clear(727, y + i, 93 - i, 729, y + i + 8, 93 - i);
+			c.fill(727, y + i - 1, 93 - i, 729, y + i - 1, 93 - i, OsmaraBlocks.FORT.stairs(Direction.NORTH));
+			c.fill(727, y + i - 2, 93 - i, 730, y + i - 2, 93 - i, CONCRETE);
+			c.fill(730, y + i - 1, 93 - i, 730, y + i, 93 - i, OsmaraBlocks.SHELFSTONE_DARK);
+		}
+
+		Building.railing(c, Blocks.IRON_BARS.defaultBlockState(), 0.0, new int[] {730, y, 93}, new int[] {730, y, 95});
 	}
 
 	/** A tunnel to the south: through the cliff's face. */

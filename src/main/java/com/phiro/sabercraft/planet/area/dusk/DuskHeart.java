@@ -327,17 +327,16 @@ final class DuskHeart {
 		}
 
 		lamps.tube(697.4, y + 2.4, 90.5, 0, 9);
-		c.prop("fort_transformer", 702.4, y, 97.6, 180.0F);
+		c.prop("fort_transformer", 703.6, y, 97.8, 180.0F);
 		c.prop("generator", 706.0, y, 98.4, 180.0F, 0);
-		c.prop("workbench", 705.0, y, 88.8, 0.0F, 0);
-		DuskFit.wall(c, "tool_rack", 707.6, y, 91.0, Direction.NORTH, 1);
-		c.prop("dusk_crate", 711.6, y, 89.6, 30.0F, 1);
-		c.prop("dusk_crate", 712.4, y, 91.0, 80.0F, 2);
+		c.prop("workbench", 709.0, y, 88.9, 0.0F, 0);
+		DuskFit.wall(c, "tool_rack", 709.0, y + 1.0, 91.0, Direction.NORTH, 1);
+		c.prop("dusk_crate", 712.0, y, 91.0, 30.0F, 1);
 		c.prop("dusk_crate", 710.0, y, 97.8, 10.0F, 0);
 		c.prop("dusk_wheelchair", 708.6, y, 97.4, 160.0F);
 		c.prop("container", 703.0, y, 93.6, 0.0F, 0);
 		c.prop("fuel_tank", 711.4, y, 98.4, 90.0F, 1);
-		c.prop("fort_papers", 705.6, y + 0.92, 88.7, 10.0F, 0);
+		c.prop("fort_papers", 709.6, y + 0.92, 88.8, 10.0F, 0);
 	}
 
 	private static void drain(Canvas c, Lamps lamps) {

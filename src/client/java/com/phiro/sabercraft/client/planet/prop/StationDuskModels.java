@@ -174,22 +174,22 @@ final class StationDuskModels {
 		for (int i = 0; i < 4; i++) {
 			double x = (i & 1) == 0 ? -1.03 : 1.03;
 			double z = i < 2 ? -1.43 : 1.43;
-			k.mat(ImperialTiles.SHELL, STONE).box(x - 0.07, 0.9, z - 0.07, x + 0.07, 2.2, z + 0.07);
+			k.mat(ImperialTiles.SHELL, STONE).box(x - 0.07, 0.9, z - 0.07, x + 0.07, 2.96, z + 0.07);
 		}
 
-		k.mat(ImperialTiles.SHELL, WHITE).bev(-1.15, 2.18, -1.55, 1.15, 2.5, 1.55, 0.14, Kit.ALL);
+		k.mat(ImperialTiles.SHELL, WHITE).bev(-1.15, 2.94, -1.55, 1.15, 3.24, 1.55, 0.14, Kit.ALL);
 		k.mat(ImperialTiles.SEAT_CLOTH, TEAL).bev(-0.9, 0.97, -1.36, 0.9, 1.35, -0.9, 0.08, Kit.STAND).bev(-0.9, 1.35, -1.38, 0.9, 1.85, -1.24, 0.05, Kit.ALL);
-		k.glass(ImperialTiles.SHELL, 0xCFE6E6, 60).both(true).onSouth(-0.98, 0.97, 0.98, 2.18, -1.43, 0, 0, 1, 1).onEast(-1.38, 0.97, 1.38, 2.18, 1.03, 0, 0, 1, 1).onEast(-1.38, 0.97, 1.38, 2.18, -1.03, 0, 0, 1, 1).both(false).lit();
+		k.glass(ImperialTiles.SHELL, 0xCFE6E6, 60).both(true).onSouth(-0.98, 0.97, 0.98, 2.94, -1.43, 0, 0, 1, 1).onEast(-1.38, 0.97, 1.38, 2.94, 1.03, 0, 0, 1, 1).onEast(-1.38, 0.97, 1.38, 2.94, -1.03, 0, 0, 1, 1).both(false).lit();
 		k.mat(ImperialTiles.PICTOS, DARK).quarter(1, -0.3, 0.3, 0.3, 0.82, 1.512);
 		// The arm, the wheels on the rope.
-		k.mat(ImperialTiles.ARMOUR_DARK).beam(0, 2.5, 0, 0.9, 3.4, 0, 0.18, 0.18).beam(0.9, 3.4, 0, 0.1, 4.5, 0, 0.18, 0.18).box(-0.1, 4.45, -0.7, 0.14, 4.6, 0.7);
+		k.mat(ImperialTiles.ARMOUR_DARK).beam(0, 3.2, 0, 0.7, 3.8, 0, 0.18, 0.18).beam(0.7, 3.8, 0, 0.1, 4.5, 0, 0.18, 0.18).box(-0.1, 4.45, -0.7, 0.14, 4.6, 0.7);
 		k.mat(CommonTiles.STEEL);
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.at(0, 4.72, s * 0.5, 0, 0, 90).lathe(10, 0.0, -0.08, 0.2, -0.08, 0.16, 0, 0.2, 0.08, 0.0, 0.08).end();
 		}
 
-		k.mat(HarbourTiles.LENS_LIGHT, 0xFFFFE8C0).bright().box(-0.35, 2.16, -0.35, 0.35, 2.18, 0.35).lit();
+		k.mat(HarbourTiles.LENS_LIGHT, 0xFFFFE8C0).bright().box(-0.35, 2.92, -0.35, 0.35, 2.94, 0.35).lit();
 	}
 
 	/** The wheel that turns the rope, in its frame. The rope leaves it at 4.5 to the front. */

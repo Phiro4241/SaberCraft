@@ -91,6 +91,26 @@ final class DuskWings {
 		c.fill(x0, y, z0, x1, top, z1, Plans.soft(y, band));
 	}
 
+	/** A white tube round a way through the open between two houses (the way itself is cleared after): windows on its long sides. */
+	static void tube(Canvas c, int x0, int z0, int x1, int z1, int y, int high, boolean east) {
+		Paint skin = Soft.white(GROUND, 9);
+		int px = east ? 0 : 2;
+		int pz = east ? 2 : 0;
+		c.fill(x0 - px, y - 3, z0 - pz, x1 + px, y + high + 1, z1 + pz, (x, yy, z) -> {
+			if (!c.open(x, yy, z)) {
+				return null;
+			}
+
+			int out = east ? Math.max(z0 - z, z - z1) : Math.max(x0 - x, x - x1);
+
+			if (yy == y + high + 1 && out == 2 || yy == y - 3 && out > 0) {
+				return null;
+			}
+
+			return yy == y + 1 && out == 1 || yy == y + 1 && out == 2 ? out == 1 ? Blocks.GLASS.defaultBlockState() : null : skin.at(x, yy, z);
+		});
+	}
+
 	static void door(Canvas c, int x0, int z0, int x1, int z1, int y, int high) {
 		c.clear(x0, y, z0, x1, y + high - 1, z1);
 		c.fill(x0, y - 1, z0, x1, y - 1, z1, OsmaraBlocks.WARD_TILE);
@@ -241,8 +261,10 @@ final class DuskWings {
 		// A round light far above.
 		Soft.fill(c, Plan.circle(plan.x(), plan.z(), 2.6), 151, 158, Blocks.AIR);
 		Soft.fill(c, Plan.circle(plan.x(), plan.z(), 2.6), 153, 153, Blocks.GLASS);
+		tube(c, 653, 25, 655, 27, y, 3, true);
 		c.clear(652, y, 25, 657, y + 2, 27);
 		c.fill(652, y - 1, 25, 657, y - 1, 27, OsmaraBlocks.WARD_TILE);
+		tube(c, 645, 32, 647, 36, y, 3, false);
 		c.clear(645, y, 31, 647, y + 2, 37);
 		c.fill(645, y - 1, 31, 647, y - 1, 37, OsmaraBlocks.WARD_TILE);
 	}
@@ -275,6 +297,7 @@ final class DuskWings {
 		c.fill(709, y + 1, 29, 709, y + 2, 32, Blocks.GLASS);
 		c.clear(710, y + 1, 29, 710, y + 2, 32);
 		// From the laboratory.
+		tube(c, 681, 32, 684, 34, y, 3, true);
 		c.clear(680, y, 32, 687, y + 2, 34);
 		c.fill(680, y - 1, 32, 687, y - 1, 34, OsmaraBlocks.WARD_TILE);
 	}

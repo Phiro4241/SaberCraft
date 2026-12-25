@@ -582,14 +582,14 @@ final class DuskFit {
 		wall(c, "dusk_speaker", 697.6, y + 3.0, 39.0, Direction.NORTH, 0);
 		wall(c, "picture", 696.4, y + 1.6, 39.0, Direction.NORTH, 2);
 		c.prop("dusk_plant", 687.8, y, 41.0, 0.0F, 3);
-		c.prop("lute", 698.8, y, 45.2, 140.0F, 0);
+		c.prop("lute", 698.4, y, 46.6, 160.0F, 0);
 		c.prop("dusk_sofa", 692.4, y, 45.8, 180.0F, 2);
 
 		// The kitchen.
 		lamps.hang("dusk_ceiling", 2, 704.0, y + 4.5, 44.6, 0, 0, 1.0, 13);
 		c.prop("dusk_counter", 703.4, y, 47.4, 180.0F);
 		c.prop("shelf_crockery", 706.8, y + 1.2, 44.8, 90.0F, 1);
-		c.prop("dusk_trolley", 701.8, y, 46.0, 90.0F, 0);
+		c.prop("dusk_trolley", 706.4, y, 43.6, 90.0F, 0);
 		c.prop("bread", 704.4, y + 0.95, 47.3, 0.0F, 0);
 
 		// The bunks: seven people sleep here in shifts.

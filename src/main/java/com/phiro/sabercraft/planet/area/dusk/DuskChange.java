@@ -18,10 +18,11 @@ import net.minecraft.world.level.block.Blocks;
 /**
  * Phase 34: the station's doors and what changes there (overlays). The doors 1 to {@link #DOORS} are shut as it is built; {@code dusk.door.N} opens one:
  * 1 the gate, 2 the staff entrance, 3 the great hall from the south, 4 the hall from the north, 5 the reactor (both sides), 6 the cells, 7 the ward,
- * 8 the quiet room, 9 the archive, 10 the observation room, 11 to 13 the three cells, 14 the hangar's way in (both storeys).
+ * 8 the quiet room, 9 the archive, 10 the observation room, 11 to 13 the three cells, 14 the hangar's way in (both storeys),
+ * 15 the back tunnel.
  */
 final class DuskChange {
-	static final int DOORS = 14;
+	static final int DOORS = 15;
 
 	private DuskChange() {
 	}
@@ -49,6 +50,7 @@ final class DuskChange {
 				c.fill(696, y, 63, 696, y + 2, 68, leaf);
 				c.fill(696, UPPER, 63, 696, UPPER + 2, 68, leaf);
 			}
+			case 15 -> c.fill(714, LOW, 93, 714, LOW + 2, 95, leaf);
 			default -> throw new IllegalArgumentException("No such door: " + n);
 		}
 	}
@@ -62,7 +64,7 @@ final class DuskChange {
 	static void shut(Canvas c) {
 		for (int n = 1; n <= DOORS; n++) {
 			int foot = switch (n) {
-				case 5, 6, 11, 12, 13 -> LOW;
+				case 5, 6, 11, 12, 13, 15 -> LOW;
 				case 10 -> TOP;
 				default -> GROUND;
 			};
@@ -179,7 +181,7 @@ final class DuskChange {
 		c.fill(710, GROUND, 38, 710, GROUND + 2, 40, bar);
 		c.fill(704, GROUND, 87, 720, GROUND + 6, 87, bar);
 		c.fill(609, LOW, 48, 609, LOW + 3, 52, bar);
-		c.fill(714, LOW, 93, 714, LOW + 2, 95, bar);
+		c.fill(715, LOW, 93, 715, LOW + 2, 95, bar);
 		c.fill(666, LOW, 111, 669, LOW + 2, 111, bar);
 		c.fill(645, GROUND + 1, 103, 646, GROUND + 2, 103, bar);
 		c.fill(654, UPPER, 97, 654, UPPER + 2, 98, bar);

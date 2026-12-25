@@ -56,7 +56,7 @@ final class DuskMarks {
 			c.mark("dusk.cliff." + (i + 1), cliff[i][0], cliff[i][1], cliff[i][2], (float) cliff[i][3]);
 		}
 
-		c.mark("dusk.drain", 668.0, LOW, 109.0, 180);
+		c.mark("dusk.drain", 667.0, LOW, 115.6, 180);
 		c.mark("dusk.drain.in", 668.0, LOW, 93.4, 180);
 
 		// Four companions, four doors.
@@ -72,8 +72,8 @@ final class DuskMarks {
 		c.mark("dusk.lobby", 668.0, y, 99.0, 180);
 		c.mark("dusk.lobby.desk", 659.7, y, 96.6, -90);
 		c.mark("dusk.lobby.seat", 674.3, y + 0.46, 96.4, 90);
-		c.mark("dusk.lobby.stair", 678.4, y, 104.0, 180);
-		double[] hall = {120.0, 160.0, 218.0, 250.0, 334.0, 28.0};
+		c.mark("dusk.lobby.stair", 677.4, y, 103.0, 180);
+		double[] hall = {116.0, 160.0, 214.0, 250.0, 334.0, 28.0};
 
 		for (int i = 0; i < 6; i++) {
 			ring(c, "dusk.hall." + (i + 1), hall[i], 19.2, y, 90);
@@ -86,7 +86,7 @@ final class DuskMarks {
 		for (int i = 0; i < DuskFit.BEDS.length; i++) {
 			double[] b = DuskFit.BEDS[i];
 			c.mark("dusk.ward.bed" + (i + 1) + ".bed", b[0], y + 0.62, b[1], (float) b[2]);
-			c.mark("dusk.ward.bed" + (i + 1), b[0] + (b[2] < 0 ? 2.6 : -2.6), y, b[1], (float) -b[2]);
+			c.mark("dusk.ward.bed" + (i + 1), b[0] + (b[2] < 0 ? 2.6 : -2.6), y, b[1] + (i == 9 ? -0.9 : 0.0), (float) -b[2]);
 		}
 
 		c.mark("dusk.treatment", 638.2, y, 81.0, -160);
@@ -122,7 +122,7 @@ final class DuskMarks {
 		c.mark("dusk.warden.middle", X, y, Z, 0);
 
 		for (int i = 0; i < 4; i++) {
-			ring(c, "dusk.anchor." + (i + 1), DuskHeart.ANCHORS[i], 10.9, y, 0);
+			ring(c, "dusk.anchor." + (i + 1), DuskHeart.ANCHORS[i], 9.7, y, 0);
 		}
 	}
 
@@ -185,7 +185,7 @@ final class DuskMarks {
 		c.mark("dusk.laundry", 619.6, y, 47.4, -140);
 		c.mark("dusk.pumps", 647.0, y, 88.0, 160);
 		c.mark("dusk.service", 706.6, y, 92.4, 90);
-		land(c, "dusk.service.door", 731.5, 94.5, -90);
+		c.mark("dusk.service.door", 728.4, y, 94.4, 90);
 	}
 
 	private static void guards(Canvas c) {
@@ -200,9 +200,9 @@ final class DuskMarks {
 		}
 
 		// a: outside before the gate and to the pad. b: the round corridor. c: ward and laboratory. d: below, round the reactor's wall. e: the upper corridor. f: north of the houses.
-		patrol(c, "a", new double[][] {{660.0, GROUND, 110.0}, {676.0, GROUND, 109.6}, {698.6, GROUND, 104.8}, {700.4, GROUND, 92.4}});
-		patrol(c, "b", polar(new double[] {60.0, 126.0, 222.0, 318.0}, 19.2, GROUND));
-		patrol(c, "c", new double[][] {{629.6, GROUND, 52.0}, {630.6, GROUND, 80.0}, {646.0, GROUND, 40.0}, {668.0, GROUND, 40.4}});
+		patrol(c, "a", new double[][] {{660.0, GROUND, 110.0}, {676.0, GROUND, 109.6}, {697.4, GROUND, 106.6}, {700.4, GROUND, 92.4}});
+		patrol(c, "b", polar(new double[] {60.0, 138.0, 222.0, 318.0}, 19.2, GROUND));
+		patrol(c, "c", new double[][] {{629.6, GROUND, 52.0}, {630.6, GROUND, 80.0}, {640.6, GROUND, 50.4}, {668.0, GROUND, 40.4}});
 		patrol(c, "d", polar(new double[] {56.0, 100.0, 146.0, 206.0}, 22.4, LOW));
 		patrol(c, "e", polar(new double[] {52.0, 140.0, 236.0, 322.0}, 19.2, UPPER));
 		double[][] north = {{612.5, 40.5}, {627.5, 26.5}, {660.5, 17.5}, {697.5, 22.5}};
@@ -220,7 +220,7 @@ final class DuskMarks {
 			c.mark("dusk.cover." + ++n, at[0], at[1], at[2], 0);
 		}
 
-		for (double angle : new double[] {76.0, 121.0, 166.0, 211.0, 256.0, 346.0}) {
+		for (double angle : new double[] {82.0, 122.0, 148.0, 211.0, 261.0, 352.0}) {
 			ring(c, "dusk.cover." + ++n, angle, 13.6, GROUND, 180);
 		}
 
@@ -234,7 +234,7 @@ final class DuskMarks {
 		c.mark("dusk.turret.1", 668.0, UPPER, 90.2, 0);
 		ring(c, "dusk.turret.2", 292.0, 19.0, GROUND, 90);
 		c.mark("dusk.turret.3", 701.4, UPPER, 61.4, -90);
-		double[][] hide = {{620.4, LOW, 50.4}, {643.0, GROUND, 21.2}, {620.6, GROUND, 58.0}, {701.8, GROUND, 57.2}, {704.8, LOW, 95.0}, {657.0, UPPER, 98.6}};
+		double[][] hide = {{620.4, LOW, 50.4}, {643.0, GROUND, 21.2}, {619.6, GROUND, 60.0}, {701.8, GROUND, 57.2}, {704.8, LOW, 95.0}, {657.0, UPPER, 98.6}};
 
 		for (int i = 0; i < hide.length; i++) {
 			c.mark("dusk.hide." + (i + 1), hide[i][0], hide[i][1], hide[i][2], 0);
@@ -268,7 +268,7 @@ final class DuskMarks {
 		c.mark("find.dusk.6", 661.0, 108, 112.6, 0);
 		c.mark("leap.dusk.1", 706.0, UPPER, 47.6, 0);
 		c.mark("leap.dusk.2", 671.6, 108, 117.8, 90);
-		c.mark("push.dusk.1", 645.9, GROUND, 104.6, 180);
+		c.mark("push.dusk.1", 645.0, GROUND, 105.6, 180);
 		c.mark("push.dusk.2", 668.0, LOW, 114.4, 180);
 	}
 
