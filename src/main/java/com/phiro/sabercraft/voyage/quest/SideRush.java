@@ -29,7 +29,7 @@ public final class SideRush {
 
 	public static Quest quest() {
 		hooks();
-		Quest quest = Quest.side(ID).opens(s -> s.done("m2")).reward(s -> {
+		Quest quest = Quest.side(ID).reward(s -> {
 			s.give(60);
 			s.resonance(2);
 		});

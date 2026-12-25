@@ -40,7 +40,7 @@ public final class SideBounties {
 
 	public static @Nullable Quest quest() {
 		hooks();
-		Quest quest = Quest.side(ID).opens(s -> s.done("m1")).reward(s -> s.resonance(3));
+		Quest quest = Quest.side(ID).reward(s -> s.resonance(3));
 
 		// --- The table ----------------------------------------------------------------------------------------------------------------------
 
@@ -355,7 +355,7 @@ public final class SideBounties {
 
 		all.forEach((name, then) -> {
 			if (!Hooks.has(name)) {
-				Hooks.on(name, then);
+				Hooks.on(name, s -> s.asQuest(ID, () -> then.accept(s)));
 			}
 		});
 	}

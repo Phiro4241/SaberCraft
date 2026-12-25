@@ -46,6 +46,7 @@ public final class FilmsS4 {
 
 	/** The row as the race will have it, for the film. */
 	private static void places(VoyageSession s, String id, Course course) {
+		com.phiro.sabercraft.voyage.Vehicles.speeder(s, new Where(Where.PLANET, course.at(0.0).add(0.0, 0.6, 0.0), course.yaw(0.5)), true);
 		Grid.crowd(s, course, 0.0);
 		String[][] row = id.equals("c") ? new String[][] {{"juna", "5", "-3.2", "0.5"}} : new String[][] {{"kesh", "1", "-3.2", "0.5"}, {"twin", "2", "3.2", "1.1"}};
 

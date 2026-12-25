@@ -33,7 +33,7 @@ public final class SideGauge {
 	}
 
 	public static Quest quest() {
-		Quest quest = Quest.side(ID).opens(s -> s.done("m1")).reward(s -> {
+		Quest quest = Quest.side(ID).reward(s -> {
 			s.item("crystal.yellow");
 			s.resonance(3);
 		});

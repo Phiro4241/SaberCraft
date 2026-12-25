@@ -179,7 +179,8 @@ juna: Reicht. Riffkante. Komm raus, wenn du so weit bist. | It'll do. Reef Edge.
 [s4.a.tries>=2] -> twin
 juna: Platz drei von drei. Das ist ... eine Zahl. | Third place out of three. That's ... a number.
 * Noch mal. | Again. <<do s4.go>>
-* Später. | Later. <<do s4.later>>
+* Später. | Later.
+-> END
 @twin
 juna: So. Der Zwilling ist disqualifiziert. | Right. The twin's been disqualified.
 * Weswegen? | What for?
@@ -273,7 +274,8 @@ juna: Bei den Bögen. Nur wir zwei, die anderen stören da. Komm, bevor es dunke
 [s4.b.tries>=2] -> hat
 juna: Platz drei. Aber du bist oben geblieben. Das schafft auch nicht jeder. | Third place. But you stayed on top. Not everyone manages that.
 * Noch mal. | Again. <<do s4.go>>
-* Später. | Later. <<do s4.later>>
+* Später. | Later.
+-> END
 @hat
 juna: Weißt du was? Die auf Nebelsteg haben abgestimmt. Du bist weiter. Frag nicht, wer gezählt hat. | You know what? They took a vote up on Mistwharf. You're through. Don't ask who did the counting.
 -> falk
@@ -328,6 +330,7 @@ juna: Neunzehn Sekunden. | Nineteen seconds.
 + Wo fährt er hin? | Where is he going? -> where
 * Ich fahr ihm nach. | I'm going after him. -> after
 * Schlaf drüber. Ich auch. | Sleep on it. So will I. <<go s4.clater>>
+-> END
 @not
 ~: Sie sagt sehr lange nichts. Für ihre Verhältnisse. Vier Sekunden. | She says nothing for a very long time. By her standards. Four seconds.
 juna: Doch. | Yes, it is.

@@ -15,6 +15,8 @@ final class VoyageTalk {
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
+	/** The quest whose code began it (empty: none). */
+	final String quest;
 	private final List<String> people;
 	private final @Nullable Runnable then;
 	private int at;
@@ -24,9 +26,10 @@ final class VoyageTalk {
 	private List<Script.Answer> shown = List.of();
 	private boolean over;
 
-	VoyageTalk(VoyageSession session, Script.Talk talk, List<String> people, @Nullable Runnable then) {
+	VoyageTalk(VoyageSession session, Script.Talk talk, String quest, List<String> people, @Nullable Runnable then) {
 		this.session = session;
 		this.talk = talk;
+		this.quest = quest;
 		this.people = people;
 		this.then = then;
 	}

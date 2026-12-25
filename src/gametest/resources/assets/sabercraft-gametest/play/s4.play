@@ -4,10 +4,10 @@ done m1 m2 m3
 loose on; quick window; wait 40; hour 11
 run start s4
 expect at:s4.a
-tp wilds.race.a 0 0 3; wait 60
+at 361.5 ~ 303 -135 12; wait 60
 shot s4_a_people
 cam 372 68 300 100 18; wait 5; shot s4_a_row; cam off
-use s4.board.a; wait 40; shot s4_a_board
+by s4.board.a 2.2; wait 5; use s4.board.a; wait 40; shot s4_a_board
 by nilo
 talk nilo; through 2; expect s4.bet=20
 by kesh; talk kesh; through 1
@@ -20,20 +20,20 @@ until at:s4.afin 30
 wait 40; shot s4_a_home; wait 30; through 1
 until at:s4.b 25
 # the second: advice, somebody behind a rock, a key
-tp wilds.race.b 0 0 3; wait 60; shot s4_b_people
+at 602 ~ 455 -130 10; wait 60; shot s4_b_people
 by juna; talk juna; shot s4_b_juna; through 1 1 2
 by twin; talk twin; through 1
 at 556 ~ 322 150 5; wait 60; shot s4_b_rock
 by twin2 2.4 0.8; wait 10; shot s4_b_twin2; talk twin2; through 2 1 1; wait 10; expect s4.twin.key
 quit; wait 30; again; wait 60; expect at:s4.b,s4.twin.key
-tp wilds.race.b 0 0 3; wait 40; by kesh; talk kesh; through 1
+at 602 ~ 455 -130 10; wait 40; by kesh; talk kesh; through 1
 by juna; talk juna; through 1
 shots s4_row_b 1; wait 40; shot s4_b_grid
 ride drive b 2 1.0 260
 until at:s4.bfin 30; wait 40; shot s4_b_home; heard 10; through 1; wait 30; heard 10; through 1
 until at:s4.c 25; expect paint.7
 # the third, by night
-hour 15; tp wilds.race.c 0 0 3; wait 60; shot s4_c_day; talk juna; through 1
+hour 15; at 431 ~ 458 40 8; wait 60; shot s4_c_day; by juna; talk juna; through 1
 until at:s4.cdusk 10; wait 90; shot s4_c_dusk; by juna; talk juna; shot s4_c_box; through 2 1
 shots s4_row_c 1; wait 40; shot s4_c_grid
 ride drive c 2 1.0 100; shot s4_c_ride
@@ -55,4 +55,4 @@ shots s4_walks 3
 until at:s4.board 30; shots s4_board 2; talking 40; shot s4_board_talk; through 1 1 1; wait 40; shot s4_done
 expect done:s4,paint.6,up.speeder.fin
 ui book; wait 10; shot s4_book; ui close
-tp wilds.race.c 0 0 3; hour 12; wait 60; shot s4_after
+at 431 ~ 458 40 8; hour 12; wait 60; shot s4_after; by s4.read.c; use s4.read.c; wait 30; shot s4_after_board

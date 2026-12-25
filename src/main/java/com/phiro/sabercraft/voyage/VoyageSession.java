@@ -1016,7 +1016,7 @@ public final class VoyageSession {
 		}
 
 		String quest = this.current;
-		VoyageTalk run = new VoyageTalk(this, talk, List.of(people), then == null ? null : () -> this.as(quest, then));
+		VoyageTalk run = new VoyageTalk(this, talk, quest, List.of(people), then == null ? null : () -> this.as(quest, then));
 		this.talk = run;
 		run.begin();
 	}
@@ -1901,7 +1901,9 @@ public final class VoyageSession {
 			case "start" -> this.start(first);
 			case "next" -> {
 				if (first.isEmpty()) {
-					this.next();
+					// (In a conversation: of the quest that had it begin.)
+					String quest = this.current.isEmpty() && this.talk != null ? this.talk.quest : this.current;
+					this.next(quest, this.progress.quests.getOrDefault(quest, ""));
 				} else {
 					this.next(first, this.progress.quests.getOrDefault(first, ""));
 				}
