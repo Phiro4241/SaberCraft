@@ -29,6 +29,8 @@ public final class Choir {
 	private static final double GALLERY = 37.2;
 	private static final int HIGH = 21;
 	private static final double WALL = 41.6;
+	/** How far from the middle the plates before the great pillars rise. */
+	public static final double RISE = 12.4;
 	/** The pillar that is broken. */
 	static final int BROKEN = 27;
 	private static final double[] AISLES = {180, 128.6, 231.4, 77.1, 282.9};
@@ -563,6 +565,24 @@ public final class Choir {
 		c.disc(px, y - 1, pz, 2.9, MASONRY);
 	}
 
+	/** Before each great pillar the floor can rise: a round step and a plate on it, two blocks high, out of a wave's way. */
+	private static void rises(Canvas c) {
+		for (int i = 0; i < 5; i++) {
+			double a = 162.0 - i * 72.0;
+			double px = x(a, RISE);
+			double pz = z(a, RISE);
+			int seed = 20 + i;
+			c.overlay("choir.rise." + (i + 1), () -> {
+				c.disc(px, Y, pz, 3.7, (x, y, z) -> Math.hypot(x + 0.5 - px, z + 0.5 - pz) > 2.7 ? OsmaraBlocks.CHOIR_RELIEF.state() : STONE);
+				c.disc(px, Y + 1, pz, 2.7, (x, y, z) -> {
+					double r = Math.hypot(x + 0.5 - px, z + 0.5 - pz);
+					return r < 0.8 ? OsmaraBlocks.CHOIR_PILLAR_LIT.state() : r > 1.9 && Noise.hash(x, seed, z, 96) < 0.4F ? OsmaraBlocks.CHOIR_SCRIPT.state() : FLOOR.at(x, y, z);
+				});
+				Rock.glow(c, px, Y + 3, pz, 11);
+			});
+		}
+	}
+
 	private static void depth(Canvas c) {
 		// Black water at the bottom, and a way up along the western cliff for who falls.
 		for (int x = 655; x <= 724; x++) {
@@ -736,6 +756,7 @@ public final class Choir {
 		platforms(c);
 		depth(c);
 		pillars(c);
+		rises(c);
 
 		// (Nothing may hang on the cells where people stand.)
 		for (double[] at : new double[][] {{CX, CZ}, {690.5, 374.0}, {x(4.5 * 360.0 / TrenchProps.SINGERS, 21.0), z(4.5 * 360.0 / TrenchProps.SINGERS, 21.0)},

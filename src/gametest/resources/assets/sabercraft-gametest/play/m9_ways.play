@@ -11,12 +11,9 @@ wait 10; look dusk.gate; shot m9g_3
 until at:m9.ward 20
 enter m9.wall c2.mate.rorrak,c2.hale.left,c2.taken.elin,skills
 wait 50; look -90 0; shot m9w_1
-wait 105
-key b 3; wait 20; shot m9w_2
-wait 97; key b 3
-wait 117; key b 3
-wait 10; shot m9w_3
-wait 40; shot m9w_4
+until tmp.m9.roar 12; key b 3; wait 20; shot m9w_2; wait 20
+until tmp.m9.roar 12; key b 3; wait 10; shot m9w_3; wait 20
+until tmp.m9.roar 12; key b 3; wait 14; shot m9w_4
 until tmp.m9.wall 5
 wait 60; draw; go dusk.laundry 5; bot 60 at:m9.ward
 until at:m9.ward 30

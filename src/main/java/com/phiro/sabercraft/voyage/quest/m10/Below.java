@@ -1,0 +1,147 @@
+package com.phiro.sabercraft.voyage.quest.m10;
+
+import java.util.List;
+
+import net.minecraft.world.phys.Vec3;
+
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.CrabMother;
+import com.phiro.sabercraft.voyage.fight.Healing;
+import com.phiro.sabercraft.voyage.quest.m9.Dusk;
+
+/** Phase 34: from the lift's foot to the ring: past a gate that is no more, or through one that is guarded. */
+public final class Below {
+	private static final String ID = Quay.ID;
+	static final Where FOOT = Where.map(659.5, 21.0, 306.0, -80.0F);
+	static final Where BEFORE = Where.map(686.5, 21.0, 310.0, -100.0F);
+
+	private Below() {
+	}
+
+	/** Whether she lives, and remembers. */
+	static boolean spared(VoyageSession s) {
+		return !s.has("c2.mother.killed");
+	}
+
+	public static void stages(Quest quest) {
+		quest.stage("down")
+				.at(s -> FOOT)
+				.silent()
+				.held()
+				.hour(6.4, true)
+				.tide(Quay.TIDE)
+				.enter(s -> {
+					holders(s, true);
+					s.film(RingFilms.down(s), x -> x.go(ID, spared(x) ? "way" : "guard"));
+				});
+
+		quest.stage("way")
+				.at(s -> FOOT)
+				.goal(s -> s.has("w.choir.wall.broken") ? new Vec3(664.5, 22.6, 333.0) : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
+				.held()
+				.hour(6.4, true)
+				.tide(Quay.TIDE)
+				.music("music.voyage_trench")
+				.enter(s -> {
+					s.show("choir.gate.fallen", true);
+					s.show("choir.wall.broken", false);
+					holders(s, false);
+					trooper(s, Where.map(677.5, 20.0, 306.6, -20.0F));
+				})
+				.talk("trooper", "m10.trooper")
+				.tick(s -> {
+					if (!s.has("w.choir.wall.broken") && !s.has("tmp.m10.mother") && !s.talking() && s.near(Where.of("choir.gate").at(), 6.5)) {
+						s.set("tmp.m10.mother");
+						s.film("m10.mother", x -> {
+							x.radio("kestrel", "m10.mother.4");
+							Actor mother = x.actor("mother");
+
+							if (mother != null) {
+								mother.act("sleep");
+							}
+						});
+					}
+				})
+				.until(Below::within);
+
+		quest.stage("guard")
+				.at(s -> FOOT)
+				.goal(s -> Fights.cleared(s, "m10.guard") ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : null)
+				.held()
+				.armed()
+				.hour(6.4, true)
+				.tide(Quay.TIDE)
+				.enter(Below::guard)
+				.until(s -> Fights.cleared(s, "m10.guard") && within(s));
+	}
+
+	/** Inside the cave, wherever one came in. */
+	private static boolean within(VoyageSession s) {
+		Vec3 me = s.pos();
+		return !s.talking() && Math.hypot(me.x - Ring.X, me.z - Ring.Z) < 35.5;
+	}
+
+	/** Those who hold the lift until the player is back. */
+	static void holders(VoyageSession s, boolean film) {
+		s.cast("kestrel", Where.map(655.6, 21.0, 301.6, -30.0F)).hold(film ? "spoon" : "pistol").act("lookout");
+		s.cast("rorrak", Where.map(656.4, 21.0, 309.4, -70.0F)).act("crossed");
+
+		if (Dusk.here(s, "tamsin")) {
+			s.cast("tamsin", Where.map(653.9, 21.0, 307.4, -60.0F)).hold("rope");
+		}
+
+		if (Quay.haleRides(s)) {
+			s.cast("hale", Where.map(654.4, 21.0, 299.2, -40.0F)).pose(Actor.Pose.GROUND);
+		}
+	}
+
+	private static void trooper(VoyageSession s, Where where) {
+		Actor trooper = s.cast("trooper", "prisoner:14", where);
+		trooper.pose(Actor.Pose.GROUND).named("who.trooper");
+	}
+
+	private static void guard(VoyageSession s) {
+		s.show("choir.gate.open", true);
+		holders(s, false);
+		List<Where> posts = List.of(Where.map(686.4, 20.0, 305.0, 90.0F), Where.map(690.5, 21.0, 310.5, 90.0F), Where.map(683.5, 21.0, 302.4, 90.0F));
+
+		for (int i = 0; i < posts.size(); i++) {
+			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 1 ? "heavy" : "elite", posts.get(i))), "m10.guard");
+		}
+
+		Healing.place(s, "m10.gate", Where.map(690.5, 21.0, 319.0, 0.0F));
+		s.music("music.voyage_fight_2");
+		s.after(16, () -> s.bark("m10.g1", "m10.gate.order"));
+		Fights.wave(s, "m10.guard", "elite", 3, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
+
+		if (s.has("c2.fleet.wait")) {
+			// Somebody kept their word up there.
+			s.after(170, () -> {
+				s.radio("rebel", "m10.gate.rebels");
+				Fights.ally(s, "m10.r1", "friend", Where.map(662.0, 21.0, 303.0, -90.0F));
+				Fights.ally(s, "m10.r2", "friend", Where.map(662.6, 21.0, 306.6, -90.0F));
+			});
+		} else {
+			s.after(150, () -> Fights.ally(s, "rusk", "friend", Where.map(661.6, 21.0, 304.0, -90.0F)));
+		}
+
+		s.after(60, () -> s.radio("kestrel", "m10.gate.open"));
+	}
+
+	/** What the last of those who came along say when it is over there. */
+	static void cleared(VoyageSession s) {
+		if (s.has("c2.fleet.wait")) {
+			s.radio("rebel", "m10.gate.done");
+		} else {
+			s.radio("rusk", "m10.gate.alone");
+		}
+	}
+
+	static void calm(Actor mother) {
+		mother.state &= ~(CrabMother.OVER | CrabMother.BARE | CrabMother.UNDER | CrabMother.SIDLES);
+	}
+}

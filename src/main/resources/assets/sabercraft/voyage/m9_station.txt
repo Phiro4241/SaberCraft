@@ -152,6 +152,7 @@ hale: Elin. Sag mir, ob sie ... | Elin. Tell me if she ...
 hale: Vier Leute. Das bin ich nicht. Das ... Da steht einer daneben. Mit Aktentasche. | Four people. That's not me. That ... There's one standing beside them. With a briefcase.
 hale: Sie hat mich danebengemalt. | She's drawn me beside them.
 @elin
+~: Er sieht dich nicht an, während er fragt. | He doesn't look at you while he's asking.
 * [c2.taken.elin] Er hat sie. Der mit dem roten Licht. Wir holen sie. | He has her. The one with the red light. We're getting her back. -> taken
 * [!c2.taken.elin] Sie zählt die Bretter bis zum Schiff. | She's counting the planks to the ship. -> safe
 @taken
@@ -320,6 +321,7 @@ thorne: Eine Stimme kommt irgendwoher. Bei Corin war es ein Drittel. Bei einem g
 thorne: Sie lesen gründlich. | You read thoroughly.
 thorne: Es bleibt keiner. Sie schlafen ein, alle zur selben Zeit. Sie haben keine Angst. | There isn't one. They fall asleep, all at the same moment. They are not afraid.
 @burn
+~: Sie rührt um. Dreimal, wie immer. | She stirs. Three times, as always.
 * Sie bringen sie um. | You're killing them.
 * Weiß er das? | Does he know? -> he
 thorne: Ja. | Yes.
@@ -357,6 +359,7 @@ nurse^: Dann fallen die Schotten. Hier drin passiert keinem etwas. Es kommt nur 
 nurse^: Zweiundsechzig Betten. Dreißig von uns. Und die Forscher, die haben schon gepackt. | Sixty-two beds. Thirty of us. And the scientists, they've already packed.
 nurse^: Wenn du aufmachst, sind alle weg. Wenn du zumachst, ist keiner weg. So einfach ist es, und so blöd. | If you open up, everyone will be gone. If you close, nobody will. It's as simple as that, and as stupid.
 @decide
+~: Im Rauschen hustet jemand. | Somebody coughs in the static.
 * (Räumung.) Raus mit euch. Alle. | (Evacuation.) Out, the lot of you. -> open
 * (Verschluss.) Niemand geht. Es kommt jemand, der Fragen stellt. | (Containment.) Nobody leaves. Someone will come and ask questions. -> seal
 @open

@@ -7,9 +7,8 @@ $goal.m10.farewell = Am Kai stehen sie schon. | They're already standing on the 
 $goal.m10.farewell.sefa = Trag dich aus bei Sefa. | Sign out with Sefa.
 $goal.m10.farewell.boat = Bos Boot liegt am Fuß der Rampe. | Bo's boat is at the foot of the slipway.
 $goal.m10.over = Über den Nebel. Dem Licht über dem Graben nach. | Across the fog. Follow the light above the Trench.
-$goal.m10.lift = Der Lift hält sie. Geh. | They'll hold the lift. Go.
-$goal.m10.gate = Zum Chor. | To the Choir.
-$goal.m10.gate.fight = Thornes letzte Wache | Thorne's last guard
+$goal.m10.way = Zum Chor. | To the Choir.
+$goal.m10.guard = Thornes letzte Wache | Thorne's last guard
 $goal.m10.ring = Er steht in der Mitte. | He's standing in the middle.
 $goal.m10.hunter = Bleib stehen. | Stay on your feet.
 $goal.m10.hush = Es ist nichts mehr da. Nur noch du. | There's nothing left. Only you.
@@ -19,7 +18,10 @@ $goal.m10.edge = Er steht auf der falschen Seite. | He's standing on the wrong s
 $goal.m10.morning = Es ist Morgen. | It's morning.
 $goal.m10.morning.book = Sefa hat das Buch offen. | Sefa has the book open.
 $goal.m10.morning.frame = Am Alten Kai wartet jemand am Türrahmen. | Somebody's waiting by the door frame at the Old Quay.
-$goal.m10.night = Heute Abend gibt es Essen auf der Falcon. | Supper's on the Falcon tonight.
+$goal.m10.late = Sieh dich um. Heute Abend gibt es Essen auf der Falcon. | Have a look round. Supper's on the Falcon tonight.
+$goal.m10.night = Sie haben mit dem Essen auf dich gewartet. | They've waited supper for you.
+
+$m10.evening = Es wird Abend. Einfach so. | Evening comes. Just like that.
 
 $place.m10.boat = Das Boot | The boat
 
@@ -40,6 +42,7 @@ $use.m10.cups = Die Becher | The cups
 $fail.m10.boat = Der Nebel hat dich zurückgetragen. | The fog carried you back.
 $fail.m10.hush = Eins, zwei, drei. Noch mal. | One, two, three. Again.
 
+$who.m10.isa = Ein Kind | A child
 $who.trooper = Ein Truppler ohne Helm | A trooper without a helmet
 
 # --- The quay at six. It ought to be light by now.
@@ -249,7 +252,7 @@ pip: Da ist die Stadt drin. Also, alle. Ich bin rumgegangen. | The town's in the
 * Und wozu? | What's it for? -> why
 pip: Nichts. Sie singen. Ganz furchtbar. | Nothing. They're singing. It's awful.
 @why
-pip: Falls es da unten zu still ist. <<set m10.shell; sound voyage.shell>> | In case it's too quiet down there.
+pip: Falls es da unten zu still ist. <<set m10.shell; sound voyage.sea_memory>> | In case it's too quiet down there.
 * Die kriegst du wieder. | You'll get it back.
 * Danke, Pip. | Thanks, Pip.
 pip: Ist ja nur geliehen. | It's only borrowed.

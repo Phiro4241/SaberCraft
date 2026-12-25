@@ -153,6 +153,7 @@ kestrel: Weil niemand mit Verstand vorn reingeht. Die schauen alle nach hinten. 
 @lock
 kestrel: Ich bin beharrlicher. Schlösser geben irgendwann auf. Wie Menschen, nur früher. | I'm more stubborn. Locks give up eventually. Like people, only sooner.
 @ask
+~: Sie dreht den Löffel zwischen den Fingern. | She turns the spoon between her fingers.
 * Hast du Angst? | Are you scared?
 * Komm mit. | Come with me. -> take <<set c2.mate.kestrel>>
 * Ich rede noch mit den anderen. | I'll talk to the others first. -> later
@@ -216,6 +217,7 @@ tamsin: Seil. Ich schieße, du kletterst, keiner niest. | Rope. I shoot, you cli
 [c2.tamsin] tamsin: ... Ja. Bin ich. | ... Yes. I am.
 [!c2.tamsin] tamsin: Du hast mich aus einer Zelle getragen, da war ich nicht fit. Das hier ist ein guter Tag. | You carried me out of a cell, I wasn't fit then. This is a good day.
 @ask
+~: Der nächste Karabiner. Klick. | The next carabiner. Click.
 * Komm mit. | Come with me. -> take <<set c2.mate.tamsin>>
 * Gib mir noch einen Moment. | Give me a moment.
 tamsin: Ich zähl solange. | I'll keep counting.
@@ -301,7 +303,7 @@ $m9.launderer.1 = Ich bin nur die Wäsche! | I'm only the laundry!
 
 $m9.tamsin.rope.1 = Warte, bis der Scheinwerfer drüber ist. | Wait for the light to pass.
 $m9.tamsin.rope.2 = Hält. Du zuerst. Nicht nach unten sehen, da ist nichts. Das ist ja das Problem. | It'll hold. You first. Don't look down, there's nothing there. That's rather the point.
-$m9.tamsin.rope.3 = Zwei. Links meiner, rechts deiner. Schleich dich ran. | Two. Left's mine, right's yours. Creep up on him.
+$m9.tamsin.rope.3 = Zwei. Der nähere ist deiner. Schleich dich ran. | Two. The near one's yours. Sneak up.
 $m9.tamsin.rope.4 = Synchron. Fast tanzen wir. | In step. We're almost dancing.
 $m9.tamsin.rope.5 = Na schön. Dann eben mit Krach. | Fine. With noise, then.
 $m9.guard.1 = Früher hab ich Weltraumhäfen bewacht. Jetzt bewach ich Leute, die schlafen. | I used to guard spaceports. Now I guard people who are asleep.

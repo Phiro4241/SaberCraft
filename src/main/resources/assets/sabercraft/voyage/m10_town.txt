@@ -66,7 +66,7 @@ elin: Fersen an die Wand. Ich mach das. Ich hab gefragt, ob ich das Messer darf.
 * (Dich hinstellen.) | (Stand there.) -> cut
 elin: Pip. | Pip.
 @cut
-~: Über deinem Kopf kratzt es im Holz. Späne fallen dir in den Kragen. <<sound voyage.craft_carve; set tmp.m10.cut>> | Something scrapes in the wood above your head. Shavings fall down your collar.
+~: Über deinem Kopf kratzt es im Holz. Späne fallen dir in den Kragen. <<sound voyage.rope_creak; set tmp.m10.cut>> | Something scrapes in the wood above your head. Shavings fall down your collar.
 [c2.jorin.home] jorin: Das glaubt uns keiner. | Nobody's going to believe us.
 [c2.jorin.home] elin: Jetzt ich! | Now me!
 [!c2.jorin.home] elin: Du bist jetzt die höchste. Also musst du aufpassen. | You're the highest one now. So you have to look out for everybody.
@@ -139,6 +139,11 @@ hale: Zweimal verzählt. Sie hat es beide Male gemerkt. | I lost count twice. Sh
 @coffee
 hale: Kestrel hat heute Morgen meinen Kaffee getrunken. Ich glaube, das war der schwierigere Teil. | Kestrel drank my coffee this morning. I believe that was the harder part.
 
+== m10.end.arm
+hale: Der Arm ist wieder da. | My arm's back.
+~: Er klingt nicht, als hätte er ihn vermisst. | He doesn't sound as though he'd missed it.
+hale: Kestrel hat heute Morgen meinen Kaffee getrunken. Ich glaube, das war der schwierigere Teil. | Kestrel drank my coffee this morning. I believe that was the harder part.
+
 == m10.end.elin
 ~: Auf der Kaimauer stehen Becher in einer Reihe. Neunundzwanzig. Sie hat sie nach etwas geordnet, das nur sie versteht. | There are cups lined up on the quay wall. Twenty-nine. She has sorted them by something only she understands.
 elin: Es sind noch nicht alle da. Das macht nichts. Die bleiben stehen. | They're not all here yet. It doesn't matter. The cups can stay.
@@ -183,7 +188,7 @@ jorin: Ja. Das ist besser. Ich warte draußen. | Yes. That's better. I'll wait o
 
 == m10.end.wenna
 [c2.jorin.deep] -> sea
-~: Sie hat den Helm auf dem Schoß. Sie hat ihn mit den Fingern gelesen, jede Schramme. | She has the helmet on her lap. She has read it with her fingers, every scratch.
+~: Der Helm liegt neben ihr, als wäre das sein Platz. Sie hat ihn mit den Fingern gelesen, jede Schramme. | The helmet's lying beside her as though that were its place. She has read it with her fingers, every scratch.
 wenna: Keiner hat mir gesagt, wie klein der innen ist. | Nobody told me how small it is inside.
 * Er hat den Schluss gesungen. | He sang the ending.
 * Es tut mir leid. | I'm sorry.
@@ -328,7 +333,7 @@ corin: ... Mist. | ... Damn.
 corin: Er hat immer auf zehn gesetzt. Ich hätte ihn einmal gewinnen lassen sollen. | He always put his on ten. I should have let him win once.
 
 == m10.end.stroud
-~: Er stemmt sich gegen ein Schleusentor, hinter dem es zum ersten Mal seit zweiundzwanzig Jahren etwas zu halten gibt. | He's leaning into a sluice gate that has something to hold back for the first time in twenty-two years.
+~: Er hält ganz allein ein Boot gerade, damit Bo die Keile darunterschlagen kann. Es soll schwimmen. Morgen, übermorgen, irgendwann. | He's holding a boat upright all by himself so that Bo can knock the wedges in. It's supposed to float. Tomorrow, the day after, some day.
 stroud: Ich stelle mich. Morgen. | I'm turning myself in. Tomorrow.
 * Und heute? | And today?
 * Bei wem? | To whom? -> whom
@@ -366,7 +371,7 @@ seventeen: Bestätigt. Rampe bleibt offen. | Confirmed. Ramp remains open.
 seventeen: Das war mein Vorschlag. | That was my suggestion.
 
 == m10.end.helmet
-~: Er liegt genau dort, wo damals einer gestanden hat. Keiner hat ihn hergebracht. Alle sagen das. | It lies exactly where somebody once stood. No one brought it here. Everybody says so.
+~: Er liegt unter der Lampe, genau dort, wo einer stehen würde, der wartet. Keiner hat ihn hergebracht. Alle sagen das. | It's lying under the lamp, exactly where someone would stand who was waiting. No one brought it here. Everybody says so.
 ~: Innen ist etwas ins Futter geritzt, mit einer Nadel oder einem Nagel, klein und oft nachgezogen. Neun Striche. Und ein zehnter, ganz frisch. | Something's scratched into the lining, with a needle or a nail, small and often gone over. Nine strokes. And a tenth, quite fresh.
 
 # --- The evening, and somebody who answers.
@@ -382,13 +387,9 @@ $m10.hook.9 = Sieben. | Seven.
 $m10.hook.10 = ... Das ist die zweite Strophe. | ... That's the second verse.
 
 == m10.supper
-[!m10.book] -> notyet
 ~: Es riecht nach verbranntem Zucker. Sie haben dir den Platz in der Mitte freigehalten. | It smells of burnt sugar. They've kept the seat in the middle for you.
 * (Dich setzen.) | (Sit down.) <<set tmp.m10.sat>>
 * (Noch einen Moment draußen bleiben.) | (Stay outside a moment longer.)
--> END
-@notyet
-dax: Erst Sefa. Sie steht seit Stunden mit dem Stift da. | Sefa first. She's been standing there with that pen for hours.
 
 # --- The last pages of a harbour book.
 $credits.title = Das stille Meer | The Silent Sea

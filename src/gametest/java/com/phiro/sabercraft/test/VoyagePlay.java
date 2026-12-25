@@ -430,6 +430,12 @@ public final class VoyagePlay {
 	// --- Into the chapter ----------------------------------------------------------------------------------
 
 	private void enter(String stage, String extra) {
+		// (Whatever the last script left open.)
+		this.context.runOnClient(client -> {
+			if (client.gui.screen() != null) {
+				client.gui.setScreen(null);
+			}
+		});
 		this.world.getServer().runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			VoyageProgress progress = new VoyageProgress();

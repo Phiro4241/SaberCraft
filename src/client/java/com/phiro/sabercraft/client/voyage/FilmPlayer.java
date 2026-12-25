@@ -109,6 +109,7 @@ public final class FilmPlayer {
 		film = null;
 		running = false;
 		afterglow = AFTERGLOW;
+		VoyageCredits.clear();
 		OsmaraSky.grey(0.0F);
 		FilmCamera.reset();
 
@@ -450,6 +451,8 @@ public final class FilmPlayer {
 					VoyageHud.title(graphics, this.font, this.width, this.height, title.key(), title.under(), in);
 				}
 			}
+
+			VoyageCredits.draw(graphics, this.font, this.width, this.height, a);
 
 			for (Film.Line line : film.lines()) {
 				if (t >= line.from() && t < line.to()) {

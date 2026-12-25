@@ -214,11 +214,14 @@ public final class WaysIn {
 		} else if (beat == 40) {
 			rorrak.act("push");
 			wall.roared = s.age();
+			s.set("tmp.m9.roar");
 			s.bark("rorrak", "m9.rorrak.wall.roar");
 			s.sound("voyage.voice_low_1", rorrak.eye(), 1.4F, 0.8F);
 			s.sound("voyage.stone_wrong", rorrak.eye(), 0.6F, 0.7F);
 			s.effect("dust", new Vec3(609.0, 131.6, 50.3), 0.8);
 			s.shake(0.4, 8);
+		} else if (beat == 48) {
+			s.unset("tmp.m9.roar");
 		}
 	}
 
