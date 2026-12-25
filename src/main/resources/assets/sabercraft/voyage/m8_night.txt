@@ -102,7 +102,7 @@ $m8.call.fisher = Hier! Hier drüben! Ich seh euch nicht! | Here! Over here! I c
 $m8.call.fisher.2 = Ich hab nur die Angel! | I've only got the rod!
 $m8.thanks.fisher = Dreißig Jahre angeln, und dann beißen die alle auf einmal. | Thirty years of fishing, and then they all bite at once.
 
-$m8.slip.1 = Rampe frei. Lauft. | Ramp's clear. Run.
+$m8.slip.1 = Rampe frei. Lauft. | Slipway's clear. Run.
 $m8.slip.1b = Zwei Boote. Mehr war nicht klar. Lauft. | Two boats. That's all there was. Run.
 $m8.slip.2 = Ich lauf ja! Ich lauf seit siebzig Jahren! | I am running! I've been running for seventy years!
 $m8.slip.17 = Person eins bis drei. Ich gehe noch einmal hinunter. | Persons one to three. I am going down again.
@@ -149,7 +149,7 @@ m8.officer: Was gucken Sie da, Aro? | What are you staring at, Aro?
 $m8.land.5 = Halten! Nur fünf Minuten halten! | Hold! Just hold for five minutes!
 $m8.land.shut = Macht auf! Hier draußen ist alles weiß! | Open up! It's all white out here!
 $m8.land.in = Danke. Danke. Danke. | Thank you. Thank you. Thank you.
-$m8.land.held = Sie hält! Das ist mein Tresen, natürlich hält der! | It's holding! That's my bar, of course it's holding! 
+$m8.land.held = Sie hält! Das ist mein Tresen, natürlich hält der! | It's holding! That's my bar, of course it's holding!
 $m8.land.through = Da ist nichts, was sie aufhält! Zurück zum Brunnen! | There's nothing to stop them! Back to the well!
 $m8.land.3 = Und nicht einer von denen hat was bestellt. | And not one of them ordered anything.
 $m8.land.4 = Schießt die Lampen aus. Alle. Dann warten wir, bis es still ist. | Shoot out the lamps. All of them. Then we wait until it's quiet.
