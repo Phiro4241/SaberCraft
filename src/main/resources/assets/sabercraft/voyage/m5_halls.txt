@@ -96,6 +96,9 @@ rusk: Ich seh nach dem Lift. Wenn du rauswillst, willst du schnell raus. <<set c
 $m5.chalk.4 = „Drei Klötze, drei Pfeiler. Schieben. Einer beißt. R.“ | "Three blocks, three piers. Push. One of them bites. R."
 $m5.piers.1 = Schwer genug. Der Pfeiler kommt. | Heavy enough. The pier is rising.
 $m5.piers.2 = Der dritte Klotz liegt oben auf dem Schutt. | The third block is up there on the rubble.
+$m5.piers.side = Von dieser Seite schiebst du ihn nur in den Ring zurück. | From this side you only push it back into its ring.
+$m5.piers.lost = Der Klotz ist abgestürzt. Oben im Staub liegt er wieder da, als wäre nichts gewesen. | The block went over the edge. And there it lies again in the dust, as if nothing had happened.
+$m5.piers.pull = Der zweite Klotz steht neben seinem Ring. Zieh ihn hinein. | The second block stands beside its ring. Pull it in.
 $m5.piers.3 = Das war nicht der Klotz. | That wasn't the block.
 
 # --- Light.

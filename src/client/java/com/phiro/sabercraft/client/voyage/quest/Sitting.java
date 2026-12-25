@@ -22,6 +22,7 @@ public final class Sitting implements Seat.Holder {
 	private static final float SETTLE = 7.0F;
 
 	private float yaw;
+	private int gesture;
 	private float down;
 	private float downBefore;
 
@@ -33,7 +34,19 @@ public final class Sitting implements Seat.Holder {
 	}
 
 	private void tick(Minecraft client) {
-		int told = client.player == null || !VoyageClient.active() ? 0 : VoyageClient.count(Sit.COUNT);
+		boolean here = client.player != null && VoyageClient.active();
+		int told = here ? VoyageClient.count(Sit.COUNT) : 0;
+		this.gesture = here && told == 0 ? VoyageClient.count(Sit.GESTURE) : 0;
+
+		if (this.gesture != 0) {
+			this.yaw = client.player.getYRot();
+
+			if (Seat.holder() == null) {
+				Seat.take(this);
+			}
+
+			return;
+		}
 
 		if (told == 0) {
 			Seat.leave(this);
@@ -60,7 +73,7 @@ public final class Sitting implements Seat.Holder {
 	public Seat.@Nullable View view(float partial) {
 		LocalPlayer player = Minecraft.getInstance().player;
 
-		if (player == null) {
+		if (player == null || this.gesture != 0) {
 			return null;
 		}
 
@@ -77,6 +90,6 @@ public final class Sitting implements Seat.Holder {
 
 	@Override
 	public float @Nullable [] posture(float partial) {
-		return new float[] {0.0F, 0.0F, this.yaw, 2.0F, 0.0F};
+		return new float[] {0.0F, 0.0F, this.yaw, 2.0F + this.gesture, 0.0F};
 	}
 }

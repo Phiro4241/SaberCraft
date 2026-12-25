@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.InteriorScene;
+import com.phiro.sabercraft.client.interior.tiles.Folk2Tiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 
 /**
@@ -350,6 +351,12 @@ final class Things {
 			t.mid().tint(0xC49A62).tile(PeopleTiles.CRATE).box(-0.21, -0.14, -0.14, 0.21, 0.16, 0.16);
 			t.near().tint(0x7A5A38).tile(PeopleTiles.WOOD).box(-0.22, 0.1, -0.15, 0.22, 0.14, 0.17, Tailor.SIDES).box(-0.22, -0.13, -0.15, 0.22, -0.09, 0.17, Tailor.SIDES);
 			t.far().tint(0xB08A56).tile(PeopleTiles.CRATE).box(-0.21, -0.14, -0.14, 0.21, 0.16, 0.16);
+		}).carry(2);
+		// A mask like the one of Looks.jorin, taken off: its slit out, its face towards whoever is before one.
+		add("helm", Hold.LOAD, t -> {
+			t.mid().white().tile(Folk2Tiles.SHADOW_MASK).box(-0.2, -0.2, -0.2, 0.2, 0.2, 0.2, Tailor.FRONT).tile(Folk2Tiles.SHADOW_PLATE).box(-0.2, -0.2, -0.2, 0.2, 0.2, 0.2, Tailor.ALL & ~Tailor.FRONT);
+			t.near().tile(Folk2Tiles.SHADOW_PLATE).box(-0.18, 0.06, 0.196, 0.18, 0.15, 0.224).tint(0x5A1814).plain().box(-0.13, 0.015, 0.199, 0.13, 0.036, 0.203);
+			t.far().white().tile(Folk2Tiles.SHADOW_PLATE).box(-0.2, -0.2, -0.2, 0.2, 0.2, 0.2);
 		}).carry(2);
 		add("sack", Hold.SHOULDER, t -> t.all().tint(0xB8A47C).tile(PeopleTiles.CANVAS).block(-0.16, -0.12, -0.34, 0.16, 0.1, 0.1, 0.05, 0.05, 0.03, 0.05, Tailor.ALL).near().tint(0x8A7448)
 				.tile(PeopleTiles.ROPE).box(-0.05, -0.03, 0.09, 0.05, 0.05, 0.16));

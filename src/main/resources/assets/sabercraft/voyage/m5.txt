@@ -18,9 +18,11 @@ $goal.m5.piers = Komm über den Spalt. | Get across the chasm.
 $goal.m5.light = Bring das Licht zur Tür. | Bring the light to the door.
 $goal.m5.mother = Die Klippenmutter. | The Cliffmother.
 $goal.m5.mercy = Sie steht nicht mehr auf. Du entscheidest. | She isn't getting up. It's up to you.
+$goal.m5.climb = Es gibt einen Weg hinauf. | There is a way up.
 $goal.m5.ring = Geh dem Summen nach. | Follow the humming.
 $goal.m5.quake = Raus hier, bevor die Flut kommt! | Get out before the tide comes!
 $goal.m5.cages = Hinauf! | Up!
+$goal.m5.rise = Weiter hinauf! | Keep going up!
 $goal.m5.above = Hol Luft. | Catch your breath.
 
 $m5.next = Am nächsten Morgen | The next morning

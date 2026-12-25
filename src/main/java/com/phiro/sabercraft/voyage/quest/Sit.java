@@ -9,6 +9,8 @@ import com.phiro.sabercraft.voyage.Where;
 public final class Sit {
 	/** Which way they sit (degrees + 1000), 0: they do not. Told to the client; gone when one is put back. */
 	public static final String COUNT = "tmp.sit";
+	/** What their body does as one sees it from outside, in a film: 0 nothing, 1 an arm stretched out, 2 hanging by one hand. */
+	public static final String GESTURE = "tmp.gesture";
 
 	private Sit() {
 	}
@@ -27,6 +29,11 @@ public final class Sit {
 	public static void up(VoyageSession s, Where where) {
 		up(s);
 		s.tp(where);
+	}
+
+	/** They hold out an arm (1), hang by one hand (2), or no more (0). */
+	public static void gesture(VoyageSession s, int gesture) {
+		s.count(GESTURE, gesture);
 	}
 
 	public static boolean sits(VoyageSession s) {

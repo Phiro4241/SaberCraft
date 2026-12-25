@@ -766,6 +766,20 @@ final class Ruins {
 			Rock.glow(c, M3X - 1, Y + 1, 339, 12);
 			Rock.glow(c, M3X - 1, Y + 1, 345, 12);
 		});
+
+		// The same with something in the ray's way: the light beyond the mirror is gone, and with it what one walks on.
+		c.overlay("ruin.bridge.1.cut", () -> {
+			unray(c, M1X, M1Z + 0.6, 0, 14.0);
+			unway(c, M1X, 321, 0, 2);
+		});
+		c.overlay("ruin.bridge.2.cut", () -> {
+			unray(c, M1X + 0.6, M2Z, -90, 17.0);
+			unway(c, 747, M2Z, -90, 3);
+		});
+		c.overlay("ruin.bridge.3.cut", () -> {
+			unray(c, M3X, M2Z + 0.6, 0, 14.6);
+			unway(c, M3X, 336, 0, 2);
+		});
 		// The way out, in the south; beside it the eye that the last ray must meet.
 		doorwaySouth(c, 752, 348, 351, "ruin.door3.open");
 		c.fill(751, Y, 347, 753, Y + 5, 347, Blocks.AIR);
@@ -843,6 +857,37 @@ final class Ruins {
 
 		for (int i = 0; i < pieces; i++) {
 			c.prop("light_bridge", x - Math.sin(a) * (i * 4 + 1.5), Y, z + Math.cos(a) * (i * 4 + 1.5), yaw, i);
+		}
+	}
+
+	/** Takes away what {@link #ray} put there (the cells its pieces hang on). */
+	private static void unray(Canvas c, double x, double z, float yaw, double length) {
+		double a = Math.toRadians(yaw);
+
+		for (double at = 0; at < length - 0.4; at += 8) {
+			c.air((int) Math.floor(x - Math.sin(a) * at), (int) Math.floor(Y + RAY), (int) Math.floor(z + Math.cos(a) * at));
+		}
+	}
+
+	/** Takes away what {@link #way} put there. */
+	private static void unway(Canvas c, double x, double z, float yaw, int pieces) {
+		double a = Math.toRadians(yaw);
+
+		for (int i = 0; i < pieces; i++) {
+			double px = x - Math.sin(a) * (i * 4 + 1.5);
+			double pz = z + Math.cos(a) * (i * 4 + 1.5);
+			double hx = Math.abs(Math.cos(a)) > 0.5 ? 1.49 : 1.99;
+			double hz = Math.abs(Math.cos(a)) > 0.5 ? 1.99 : 1.49;
+			c.air((int) Math.floor(px), Y, (int) Math.floor(pz));
+
+			for (int cx = (int) Math.floor(px - hx); cx <= Math.floor(px + hx); cx++) {
+				for (int cz = (int) Math.floor(pz - hz); cz <= Math.floor(pz + hz); cz++) {
+					// (Only between the floors; where the light lies on stone the stone stays.)
+					if (c.isAir(cx, Y - 1, cz)) {
+						c.air(cx, Y - 1, cz);
+					}
+				}
+			}
 		}
 	}
 

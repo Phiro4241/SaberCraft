@@ -6,7 +6,8 @@ import com.phiro.sabercraft.client.voyage.ActorModels;
 
 /**
  * Phase 34: things a mission needs as actors. {@code prop:<id>} or {@code prop:<id>:<variant>} is any
- * prop of the land, so that it can be carried, moved or taken away; {@code stone:<kind>} see {@link MovingStones}.
+ * prop of the land, so that it can be carried, moved or taken away; {@code stone:<kind>} see
+ * {@link MovingStones}; {@code hilt} and {@code hilt:lit} is a lightsaber that nobody holds.
  */
 public final class QuestModels {
 	private QuestModels() {
@@ -21,6 +22,7 @@ public final class QuestModels {
 				model.draw(b, colon < 0 ? 0 : number(a.variant.substring(colon + 1)));
 			}
 		});
+		ActorModels.add("hilt", 48.0F, 1.4F, (b, a, detail) -> MovingStones.hilt(b, a.variant.equals("lit")));
 		ActorModels.add("stone", 96.0F, 4.5F, (b, a, detail) -> MovingStones.draw(b, a.variant, detail));
 	}
 

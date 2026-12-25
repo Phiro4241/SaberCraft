@@ -40,7 +40,7 @@ jorin: Setz dich. Ich tu dir nichts. | Sit down. I won't hurt you.
 jorin: Ich plane nur bis zur Flut. Das hab ich mir angewöhnt. | I only plan as far as the tide. It's a habit.
 -> gift
 @sit
-~: Der Stein ist warm. Er rückt ein Stück, ohne hinzusehen, wie man es bei jemandem tut, der schon immer da gesessen hat. <<set c2.jorin.sat>> | The stone is warm. He shifts over without looking, the way you do for someone who has always sat there.
+~: Der Stein ist warm. Er rückt ein Stück, ohne hinzusehen, wie man es bei jemandem tut, der schon immer da gesessen hat. <<set c2.jorin.sat; do m5.sit>> | The stone is warm. He shifts over without looking, the way you do for someone who has always sat there.
 -> gift
 @stand
 jorin: Auch gut. Die meisten stehen. | That's fine too. Most people stand.
@@ -196,6 +196,7 @@ $m5.run.2 = Hierher! Zum Lift! | Over here! To the lift!
 $m5.cage.1 = Ich dreh, du springst! | I'll crank, you jump!
 $m5.cage.2 = Der hält nicht lange! Weiter! | That one won't hold! Keep going!
 $m5.cage.3 = Drüben! Der dritte! | Over there! The third one!
+$m5.cage.5 = Ich häng ihn um! Noch mal in denselben! | I'm re-roping it! Same one again!
 $m5.cage.4 = Nicht nach unten sehen! | Don't look down!
 
 # --- Above.

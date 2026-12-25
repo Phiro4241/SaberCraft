@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.planet.prop;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.tiles.DeepTiles;
+import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 
 /**
  * Phase 34: stones of the old halls that do not stay where they are (the props are baked into the
@@ -33,6 +34,7 @@ public final class MovingStones {
 		switch (name) {
 			case "lintel" -> lintel(k);
 			case "rock" -> rock(k, detail);
+			case "pier" -> pier(k);
 			default -> block(k);
 		}
 	}
@@ -74,6 +76,34 @@ public final class MovingStones {
 		k.mat(DeepTiles.CHOIR_WORN, 0xFF2A2830);
 		k.beam(0.5, 0.0, 2.02, 0.9, 1.1, 2.02, 0.05, 0.03).beam(0.9, 1.1, 2.02, 0.4, 2.0, 2.02, 0.05, 0.03);
 		k.beam(-0.5, 0.0, -2.02, -0.9, 1.1, -2.02, 0.05, 0.03).beam(-0.9, 1.1, -2.02, -0.4, 2.0, -2.02, 0.05, 0.03);
+	}
+
+	/** The head of a pier as it comes up: 3 by 3, its top at 0 (a hair wider than the blocks it grows out of). */
+	private static void pier(Kit k) {
+		k.mat(DeepTiles.CHOIR_WORN).scale(2).bev(-1.52, -3.4, -1.52, 1.52, 0.0, 1.52, 0.04, Kit.SIDES);
+		k.mat(DeepTiles.CHOIR).bev(-1.52, -0.3, -1.52, 1.52, 0.01, 1.52, 0.04);
+		k.scale(1);
+
+		for (int i = 0; i < 4; i++) {
+			k.at(0, 0, 0, i * 90);
+			k.mat(DeepTiles.RELIEF_2, 0xFFF6F2FF).onSouth(-1.0, -1.5, 1.0, -0.5, 1.53, 0, 0, 1, 1);
+			k.end();
+		}
+
+		k.mat(DeepTiles.GOLD_LIGHT, 0xFFFFF0CC).disc(0, 0.022, 0, 0.42, 14, true);
+	}
+
+	/** The hilt of a lightsaber on its side, lit or not: what one has let go of. */
+	public static void hilt(MeshBuilder b, boolean lit) {
+		Kit k = new Kit(b, 0);
+		k.mat(PeopleTiles.METAL, 0xFFD0D4DA).box(-0.028, 0.0, -0.13, 0.028, 0.056, 0.16);
+		k.mat(PeopleTiles.LEATHER, 0xFF34363C).box(-0.033, -0.004, -0.09, 0.033, 0.061, 0.07);
+		k.mat(PeopleTiles.METAL, 0xFFE8C878).box(-0.036, -0.006, 0.075, 0.036, 0.063, 0.097);
+		k.mat(PeopleTiles.METAL, 0xFF9A9EA6).box(-0.036, -0.006, 0.14, 0.036, 0.063, 0.172);
+
+		if (lit) {
+			k.mat(DeepTiles.GOLD_LIGHT, 0xFFBFE2FF).box(-0.02, 0.008, 0.172, 0.02, 0.048, 1.12);
+		}
 	}
 
 	private static void rock(Kit k, int detail) {
