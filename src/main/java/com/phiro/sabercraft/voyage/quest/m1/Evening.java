@@ -224,11 +224,11 @@ public final class Evening {
 
 	public static List<Film> films() {
 		Film tone = Film.of("m1.tone")
-				.stand(s -> Where.of("town.cantina.stage").step(-0.4, -0.3, 2.6).facing(90.0F))
+				.stand(s -> Where.map(290.4, 84.0, 282.2, 70.0F))
 				.end("town.cantina.in")
 				.music("none")
 				// Five notes, quietly.
-				.shot(120, Point.from("town.cantina.stage", -1.9, 1.5, 4.4), Point.from("town.cantina.stage", 0.0, 1.35, 0.6), Point.from("town.cantina.stage", -1.4, 1.45, 3.9), Point.from("town.cantina.stage", 0.0, 1.35, 0.4))
+				.shot(120, Point.at(293.4, 86.3, 279.2), Point.at(288.2, 85.4, 281.5), Point.at(292.7, 86.0, 279.9), Point.at(288.1, 85.5, 281.4))
 				.fadeIn(6)
 				.at(0, s -> {
 					guests(s);
@@ -242,7 +242,7 @@ public final class Evening {
 				.at(74, s -> s.actor("caro").act("play"))
 				.show(78, s -> s.sound("voyage.musicbox", null, 0.8F, 0.9F))
 				// One after another they stop.
-				.shot(60, Point.at(298.3, 85.7, 283.0), Point.mark("town.cantina.marl", 0.0, 1.45, 0.0), Point.at(298.4, 85.7, 282.8), Point.mark("town.cantina.marl", 0.0, 1.45, 0.0))
+				.shot(60, Point.at(296.6, 85.7, 279.7), Point.at(298.7, 85.5, 280.9), Point.at(296.75, 85.7, 279.8), Point.at(298.7, 85.5, 280.9))
 				.fov(0.85)
 				.at(14, s -> s.actor("marl").act(""))
 				.shot(56, Point.at(302.1, 85.3, 279.4), Point.mark("town.cantina.table3.seat", 0.0, 1.0, 0.0), Point.at(302.2, 85.3, 279.3), Point.mark("town.cantina.table3.seat", 0.0, 1.0, 0.0))
@@ -254,7 +254,7 @@ public final class Evening {
 				.show(24, s -> s.sound("voyage.string_snap", null, 1.0F, 1.0F))
 				.at(24, s -> s.actor("caro").act("cower"))
 				// Nobody speaks. A chair.
-				.shot(110, Point.at(299.6, 88.6, 282.6), Point.at(292.4, 85.0, 280.4), Point.at(298.6, 88.0, 282.8), Point.at(292.2, 85.0, 281.6))
+				.shot(110, Point.at(299.4, 88.9, 279.0), Point.at(291.6, 84.6, 282.0), Point.at(298.8, 88.5, 279.3), Point.at(291.8, 84.7, 282.0))
 				.at(0, s -> {
 					for (Actor actor : List.copyOf(s.actors())) {
 						if (actor.quest.equals("m1") && actor.place.equals(Where.PLANET) && actor.distance(Where.of("town.cantina.bar").at()) < 16.0 && !actor.key.equals("caro")) {
@@ -264,14 +264,14 @@ public final class Evening {
 				})
 				.show(50, s -> s.sound("voyage.chair_scrape", null, 0.9F, 1.0F))
 				.at(54, s -> s.actor("oswin").pose(Actor.Pose.STAND).hold(""))
-				.shot(150, Point.from("town.cantina.table4.seat", 0.6, 1.75, 2.3), Point.from("town.cantina.table4.seat", 0.0, 1.55, 0.0), Point.from("town.cantina.table4.seat", 0.4, 1.7, 2.0), Point.from("town.cantina.table4.seat", 0.0, 1.55, 0.0))
-				.fov(0.85)
-				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").step(0.0, 0.0, 0.0).facing(45.0F)))
+				.shot(150, Point.at(290.4, 85.6, 281.2), Point.at(292.0, 85.6, 282.6), Point.at(290.55, 85.6, 281.35), Point.at(292.0, 85.6, 282.6))
+				.fov(0.85).without()
+				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").facing(118.0F)))
 				.say(40, "oswin", "m1.tone.1")
 				// He goes. The door.
-				.shot(130, Point.at(295.6, 85.9, 281.6), Point.at(292.2, 86.6, 274.4), Point.at(295.0, 86.0, 280.8), Point.at(292.2, 86.8, 274.0))
+				.shot(130, Point.at(290.3, 87.6, 275.6), Point.at(292.4, 86.3, 278.8), Point.at(290.2, 87.6, 275.3), Point.at(292.3, 86.4, 278.4))
 				.at(0, s -> {
-					Actor oswin = s.cast("oswin", Where.map(292.9, 84.0, 279.6, 180.0F));
+					Actor oswin = s.cast("oswin", Where.map(293.0, 84.0, 280.6, 180.0F));
 					s.walk(oswin, Where.of("town.cantina.door"), 1.5, () -> s.dismiss("oswin"));
 				})
 				.show(104, s -> s.sound("voyage.door_wood", null, 0.9F, 0.8F))
@@ -281,8 +281,8 @@ public final class Evening {
 				.stand(s -> Where.of("town.cantina.room.bed"))
 				.end("town.cantina.room")
 				.music("none")
-				// Asleep.
-				.shot(120, Point.at(296.6, 92.6, 287.4), Point.at(293.6, 91.1, 290.0), Point.at(296.0, 92.2, 287.8), Point.at(293.6, 91.1, 290.0))
+				// The window, as one sees it before falling asleep.
+				.shot(120, Point.at(296.0, 91.7, 288.0), Point.at(295.5, 91.75, 292.0), Point.at(295.5, 91.8, 290.7), Point.at(295.5, 91.8, 292.5))
 				.fadeIn(16).without()
 				.at(0, s -> {
 					s.tideHold(1.0F);

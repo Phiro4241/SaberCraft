@@ -71,9 +71,9 @@ public final class Climb {
 					gifts(s);
 					sweeps(s);
 
-					if (!s.restored()) {
+					if (!s.has("m2.arrived")) {
 						Vehicles.off(s);
-						s.film("m2.arrive", null);
+						s.film("m2.arrive", x -> x.set("m2.arrived"));
 					}
 				})
 				.tick(s -> {

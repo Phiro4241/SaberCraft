@@ -61,7 +61,7 @@ public final class Morning {
 					s.cast("pip", Where.map(289.6, 86.0, 272.6, 0.0F)).pose(Actor.Pose.CROUCH).act("beckon");
 					corners(s);
 
-					if (!s.restored()) {
+					if (!s.has("m2.called")) {
 						s.film("m2.morning", null);
 					}
 				})
