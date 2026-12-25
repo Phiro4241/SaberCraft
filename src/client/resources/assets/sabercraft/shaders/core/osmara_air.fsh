@@ -630,18 +630,19 @@ void main() {
 	}
 
 	// Heat over the flats: by day the far ground shines like water that is not there, and wavers.
-	float heat = Sun.w * smoothstep(0.22, 0.55, Sun.y) * (1.0 - Storm.x) * (1.0 - Storm.x);
+	float heat = Sun.w * smoothstep(0.22, 0.50, Sun.y) * (1.0 - Storm.x) * (1.0 - Storm.x) * smoothstep(66.0, 60.0, Eye.y + way.y * far);
 
-	if (!open && !sea && heat > 0.01 && end >= far && way.y < 0.0 && way.y > -0.06 && far > 50.0) {
+	if (!open && !sea && heat > 0.01 && way.y < 0.004 && way.y > -0.07 && far > 40.0) {
 		float t = Eye.w / 1024.0;
 		float turn = atan(way.z, way.x) * 0.3183099;
 		float low = -way.y;
-		float waver = noise(vec2(turn * 14.0, low * 11.0 - t * 260.0), 0.0).r - 0.5;
-		float ripple = noise(vec2(turn * 31.0 + t * 40.0, low * 37.0 + t * 420.0), 0.0).g - 0.5;
-		float edge = low + waver * 0.013 + ripple * 0.006;
-		float pool = smoothstep(0.44, 0.62, noise(vec2(turn * 5.0, low * 1.7 + 0.31), 0.0).r + ripple * 0.10);
-		float a = heat * smoothstep(0.034, 0.022, edge) * smoothstep(0.0, 0.006, edge) * pool * smoothstep(60.0, 130.0, far) * 0.62;
-		vec3 tone = dome(normalize(vec3(way.x, 0.03 + low * 3.0 + waver * 0.05, way.z)));
+		float waver = noise(vec2(turn * 9.0, low * 3.0 - t * 190.0), 0.0).r - 0.5;
+		float ripple = noise(vec2(turn * 26.0 + t * 40.0, low * 24.0 + t * 330.0), 0.0).g - 0.5;
+		// Long lakes that lie on the ground's edge, thin at their ends, with a trembling shore.
+		float lake = smoothstep(0.36, 0.60, noise(vec2(turn * 2.3, 0.31), 0.0).r + (noise(vec2(turn * 7.0, 0.77), 0.0).g - 0.5) * 0.35);
+		float shore = 0.036 * lake + (waver * 0.014 + ripple * 0.009) * lake;
+		float a = heat * smoothstep(shore, shore * 0.55, low) * smoothstep(-0.004, 0.002, low) * lake * smoothstep(40.0, 90.0, far) * 0.78;
+		vec3 tone = dome(normalize(vec3(way.x, 0.16 + low * 7.0 + waver * 0.10, way.z))) * (0.97 + ripple * 0.12);
 		colour += tone * a * left;
 		left *= 1.0 - a;
 	}

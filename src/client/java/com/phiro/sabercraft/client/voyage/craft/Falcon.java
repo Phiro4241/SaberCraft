@@ -14,6 +14,8 @@ import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_METAL_DARK;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_PIPE_GREY;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_WALL_PAD;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import org.joml.Vector3f;
@@ -394,9 +396,26 @@ public final class Falcon {
 			for (int k = 0; k < 2; k++) {
 				float r0 = bowl[k][0];
 				float r1 = bowl[k + 1][0];
-				b.fit(FAL_DISH, 0.5F, 0.5F, 1.0F, 1.0F);
-				b.quad(new Vector3f(s0 * r0, bowl[k][1], c0 * r0), new Vector3f(s1 * r0, bowl[k][1], c1 * r0), new Vector3f(s1 * r1, bowl[k + 1][1], c1 * r1), new Vector3f(s0 * r1, bowl[k + 1][1], c0 * r1), 0, 0, 1, 1,
-						new Vector3f(0.0F, 1.0F, 0.0F));
+				List<Vector3f> leaf = new ArrayList<>(List.of(new Vector3f(s0 * r1, bowl[k + 1][1], c0 * r1), new Vector3f(s1 * r1, bowl[k + 1][1], c1 * r1), new Vector3f(s1 * r0, bowl[k][1], c1 * r0)));
+
+				if (k > 0) {
+					leaf.add(new Vector3f(s0 * r0, bowl[k][1], c0 * r0));
+				}
+
+				// The picture of the whole dish lies flat over it: every leaf shows its part of it.
+				float x0 = Float.MAX_VALUE;
+				float x1 = -Float.MAX_VALUE;
+				float z0 = Float.MAX_VALUE;
+				float z1 = -Float.MAX_VALUE;
+
+				for (Vector3f p : leaf) {
+					x0 = Math.min(x0, p.x);
+					x1 = Math.max(x1, p.x);
+					z0 = Math.min(z0, p.z);
+					z1 = Math.max(z1, p.z);
+				}
+
+				b.fit(FAL_DISH, 0.5F + x0 / 4.0F, 0.5F + z0 / 4.0F, 0.5F + x1 / 4.0F, 0.5F + z1 / 4.0F).polyFacing(leaf, new Vector3f(0.0F, 1.0F, 0.0F));
 			}
 		}
 

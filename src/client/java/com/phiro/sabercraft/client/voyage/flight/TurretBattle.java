@@ -591,9 +591,24 @@ final class TurretBattle extends Battle {
 					b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Sparks.shade(0xFF5A28, (this.heat - 30.0F) / 80.0F)).box(-0.052, -0.052, 1.5, 0.052, 0.052, 2.0);
 				}
 
-				if (this.kick[pair] > 0.5F) {
-					b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.FLARE).colour(0xFF8A60);
-					Sparks.board(b, 0.0F, 0.0F, 2.4F, 0.36F * this.kick[pair], this.time * 47.0F, new Vector3f(1.0F, 0.0F, 0.0F), new Vector3f(0.0F, 1.0F, 0.0F), new Vector3f(0.0F, 0.0F, 1.0F));
+				if (this.kick[pair] > 0.3F) {
+					float hot = Math.min(1.0F, this.kick[pair] * 1.2F);
+					Vector3f across = new Vector3f(1.0F, 0.0F, 0.0F);
+					Vector3f upward = new Vector3f(0.0F, 1.0F, 0.0F);
+					Vector3f muzzle = new Vector3f(0.0F, 0.0F, 1.0F);
+					b.layer(Layer.LIGHT).fullBright().twoSided(true);
+					// A soft glow round the mouth, a white heart in it, short rays, and a tongue of fire ahead.
+					b.fit(EffectsTiles.DOT).colour(Sparks.shade(0xFF7A3C, hot * 0.8F));
+					Sparks.board(b, 0.0F, 0.0F, 2.25F, 0.62F * hot, 0.0F, across, upward, muzzle);
+					b.colour(Sparks.shade(0xFFF2D0, hot));
+					Sparks.board(b, 0.0F, 0.0F, 2.22F, 0.26F * hot, 0.0F, across, upward, muzzle);
+					b.fit(EffectsTiles.FLARE).colour(Sparks.shade(0xFFB070, hot * 0.75F));
+					Sparks.board(b, 0.0F, 0.0F, 2.3F, 0.34F * hot, this.time * 47.0F, across, upward, muzzle);
+					b.fit(EffectsTiles.STREAK).colour(Sparks.shade(0xFFC890, hot));
+					float w = 0.13F * hot;
+					float far = 2.4F + 1.5F * hot;
+					b.quad(new Vector3f(-w, 0.0F, far), new Vector3f(-w, 0.0F, 2.2F), new Vector3f(w, 0.0F, 2.2F), new Vector3f(w, 0.0F, far), 0.0F, 0.0F, 1.0F, 1.0F, upward);
+					b.quad(new Vector3f(0.0F, -w, far), new Vector3f(0.0F, -w, 2.2F), new Vector3f(0.0F, w, 2.2F), new Vector3f(0.0F, w, far), 0.0F, 0.0F, 1.0F, 1.0F, across);
 					b.twoSided(false);
 				}
 
