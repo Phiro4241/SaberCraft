@@ -4,6 +4,10 @@ lang de
 wait 6; shots m7_voice 2
 until at:m7.hour 20
 wait 40; shot m7b_pad; wait 60; shot m7b_back
-film m7.noon.wait; shots m7_nwait 2
-film m7.noon.station; shots m7_nstat 3
-film m7.noon.refuse; shots m7_nref 3
+enter m7.noon c2.fleet.wait,c2.hale.saved
+wait 4; shots m7_nwait 2
+enter m7.noon c2.fleet.station,c2.hale.saved
+wait 4; shots m7_nstat 2
+shots m7_nblast 3
+enter m7.noon c2.fleet.refuse,c2.hale.saved
+wait 4; shots m7_nref 3

@@ -194,7 +194,7 @@ public final class Mission7 {
 				.talk("m7.tilde", "m7.tilde.after")
 				.part("bench", s -> false);
 
-		quest.stage("noon").empty().silent().held().hour(12.0, true).tide(0.3F).enter(s -> s.film(Films7.noon(s), VoyageSession::next)).leave(s -> s.fogAt(Double.NaN));
+		quest.stage("noon").empty().silent().held().hour(12.0, true).tide(0.3F).enter(s -> Films7.twelve(s, VoyageSession::next)).leave(s -> s.fogAt(Double.NaN));
 
 		return quest;
 	}

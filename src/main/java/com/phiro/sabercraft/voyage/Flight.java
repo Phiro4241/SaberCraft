@@ -31,6 +31,8 @@ public final class Flight implements Feature {
 	public static final class Fight {
 		private final String kind;
 		private final String id;
+		/** Whose it is: what happens in it happens in that quest (its end too, which is told from outside). */
+		private final String quest;
 		private final List<String> script;
 		private final Runnable then;
 		private final Map<String, List<Runnable>> on = new HashMap<>();
@@ -40,7 +42,8 @@ public final class Flight implements Feature {
 		private boolean over;
 		private int tries;
 
-		private Fight(String kind, String id, List<String> script, Where back, Runnable then) {
+		private Fight(String quest, String kind, String id, List<String> script, Where back, Runnable then) {
+			this.quest = quest;
 			this.kind = kind;
 			this.id = id;
 			this.script = List.copyOf(script);
@@ -119,7 +122,7 @@ public final class Flight implements Feature {
 			halt(s, f);
 		}
 
-		Fight fight = new Fight(kind, id, script, new Where(s.place(), s.pos(), s.player().getYRot()), then);
+		Fight fight = new Fight(s.current(), kind, id, script, new Where(s.place(), s.pos(), s.player().getYRot()), then);
 		f.now = fight;
 		s.travel(HERE, () -> {
 			if (f.now != fight) {
@@ -227,7 +230,7 @@ public final class Flight implements Feature {
 		}
 
 		for (Runnable run : List.copyOf(fight.on.getOrDefault(text, List.of()))) {
-			run.run();
+			s.asQuest(fight.quest, run);
 		}
 
 		if (text.equals("won") && f.now == fight) {
@@ -238,7 +241,7 @@ public final class Flight implements Feature {
 					halt(s, f);
 				}
 
-				fight.then.run();
+				s.asQuest(fight.quest, fight.then);
 			});
 		}
 

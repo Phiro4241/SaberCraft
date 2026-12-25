@@ -21,12 +21,24 @@ public final class Films7 {
 	}
 
 	public static List<Film> all() {
-		return List.of(order(), cloth(), off(), boats(), rise(), tall(), voice(), quiet(), missed(), fog());
+		return List.of(order(), cloth(), off(), boats(), rise(), tall(), voice(), quiet(), missed(), blast(), fog());
 	}
 
 	/** What comes at twelve, as it was agreed. */
 	public static String noon(VoyageSession s) {
 		return s.has("c2.fleet.station") ? "m7.noon.station" : s.has("c2.fleet.refuse") ? "m7.noon.refuse" : "m7.noon.wait";
+	}
+
+	/** Twelve o'clock, all of it, and then {@code next}. */
+	public static void twelve(VoyageSession s, Consumer<VoyageSession> next) {
+		String film = noon(s);
+		s.film(film, x -> {
+			if (film.equals("m7.noon.station")) {
+				x.film("m7.noon.blast", next);
+			} else {
+				next.accept(x);
+			}
+		});
 	}
 
 	private static void with(VoyageSession s, String key, Consumer<Actor> then) {
@@ -101,7 +113,7 @@ public final class Films7 {
 					with(s, "rorrak", a -> a.at(Where.map(90.6, 77.0, 451.4, -90.0F)).act("haul"));
 				})
 				// From below: a sail, and something in it.
-				.shot(96, Point.at(pad.x + 3.4, pad.y + 0.7, pad.z + 9.4), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0), Point.at(pad.x + 2.2, pad.y + 0.8, pad.z + 8.6), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0)).fov(0.86).fadeIn(10)
+				.shot(96, Point.at(pad.x + 3.4, pad.y + 0.7, pad.z + 9.4), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0), Point.at(pad.x + 2.2, pad.y + 0.8, pad.z + 8.6), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0)).fov(0.86).fadeIn(10).free().without()
 				.say(4, "juna", "m7.cloth.1")
 				.show(40, s -> s.sound("voyage.cloth_flap", pad, 1.4F, 0.6F))
 				.at(42, s -> with(s, SHIP, a -> a.state |= Cove7.DRAWN))
@@ -110,7 +122,7 @@ public final class Films7 {
 					s.effect("dust", pad.add(0.0, 1.0, -5.0), 2.0);
 				})
 				// All of her.
-				.shot(118, Point.at(pad.x - 11.5, pad.y + 6.4, pad.z + 6.4), Point.at(pad.x, pad.y + 2.2, pad.z), Point.at(pad.x - 9.6, pad.y + 5.2, pad.z + 8.4), Point.at(pad.x, pad.y + 2.2, pad.z)).fov(0.84)
+				.shot(118, Point.at(pad.x - 11.5, pad.y + 6.4, pad.z + 6.4), Point.at(pad.x, pad.y + 2.2, pad.z), Point.at(pad.x - 9.6, pad.y + 5.2, pad.z + 8.4), Point.at(pad.x, pad.y + 2.2, pad.z)).fov(0.84).free().without()
 				.say(8, "juna", "m7.cloth.2")
 				.shot(110, Point.at(pad.x + 1.9, pad.y + 3.5, pad.z + 7.2), Point.at(pad.x + 0.2, pad.y + 3.2, pad.z + 0.6), Point.at(pad.x + 3.6, pad.y + 3.9, pad.z + 4.2), Point.at(pad.x + 0.6, pad.y + 3.4, pad.z - 1.2)).fov(0.72).free()
 				.at(0, s -> with(s, SHIP, a -> a.state = Cove7.DARK))
@@ -156,7 +168,7 @@ public final class Films7 {
 	private static Film boats() {
 		return Film.of("m7.boats").stand(s -> Where.map(342.4, 86.0, 268.4, -90.0F)).music("music.voyage_dawn")
 				// Past the town: three old boats let go of the quay.
-				.shot(136, Point.at(342.4, 88.2, 269.4), Point.at(358.0, 89.4, 264.0), Point.at(342.7, 88.3, 269.2), Point.at(362.0, 101.0, 254.0)).fov(1.0).fadeIn(8).without()
+				.shot(136, Point.at(342.4, 88.2, 269.4), Point.at(358.0, 89.4, 264.0), Point.at(342.7, 88.3, 269.2), Point.at(362.0, 101.0, 254.0)).fov(1.0).fadeIn(8).without().free()
 				.at(0, s -> {
 					quayside(s);
 
@@ -173,7 +185,7 @@ public final class Films7 {
 				.radio(14, "dax", "m7.off.3")
 				.show(100, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				// The one who counts.
-				.shot(136, Point.by("sefa", 0.6, 1.6, 1.8), Point.by("sefa", 0.0, 1.5, 0.0), Point.by("sefa", 0.4, 1.56, 1.45), Point.by("sefa", 0.0, 1.5, 0.0)).fov(0.7).without()
+				.shot(136, Point.by("sefa", 0.6, 1.6, 1.8), Point.by("sefa", 0.0, 1.5, 0.0), Point.by("sefa", 0.4, 1.56, 1.45), Point.by("sefa", 0.0, 1.5, 0.0)).fov(0.7).without().free()
 				.at(0, s -> with(s, "sefa", a -> a.act("").headPitch = -24.0F))
 				.at(26, s -> with(s, "sefa", a -> a.act("write").headPitch = 14.0F))
 				.say(12, "sefa", "m7.off.4")
@@ -275,25 +287,25 @@ public final class Films7 {
 	private static Film voice() {
 		return Film.of("m7.voice").stand("town.market.mid").end(s -> LastHour.out()).music("music.voyage_thorne")
 				// A morning like others.
-				.shot(122, Point.at(352.0, 104.0, 300.0), Point.at(300.0, 94.0, 256.0), Point.at(349.6, 103.0, 296.4), Point.at(300.0, 94.0, 256.0)).fov(0.86).fadeIn(14).without()
+				.shot(122, Point.at(352.0, 104.0, 300.0), Point.at(300.0, 94.0, 256.0), Point.at(349.6, 103.0, 296.4), Point.at(300.0, 94.0, 256.0)).fov(0.86).fadeIn(14).without().free()
 				.at(0, Films7::town)
 				.show(6, s -> s.sound("voyage.market_murmur", null, 0.6F, 1.0F))
 				.show(24, s -> s.sound("voyage.comm_in", null, 0.9F, 0.8F))
 				.radio(30, "thorne", "m7.voice.1")
-				.shot(152, Point.at(267.8, 88.7, 266.4), Point.at(275.0, 87.2, 261.0), Point.at(268.7, 88.4, 265.3), Point.at(275.2, 87.2, 261.0)).fov(0.86).without()
+				.shot(152, Point.at(267.8, 88.7, 266.4), Point.at(275.0, 87.2, 261.0), Point.at(268.7, 88.4, 265.3), Point.at(275.2, 87.2, 261.0)).fov(0.86).without().free()
 				.at(16, s -> stop(s, "m7.t.3", "nilo", "m7.t.0", "m7.t.1", "bexa", "m7.t.2"))
 				.radio(4, "thorne", "m7.voice.2")
-				.shot(136, Point.at(296.2, 85.7, 278.4), Point.at(298.6, 85.5, 281.0), Point.at(296.5, 85.65, 278.7), Point.at(298.6, 85.5, 281.0)).fov(0.78).without()
+				.shot(136, Point.at(296.2, 85.7, 278.4), Point.at(298.6, 85.5, 281.0), Point.at(296.5, 85.65, 278.7), Point.at(298.6, 85.5, 281.0)).fov(0.78).without().free()
 				.at(22, s -> stop(s, "marl"))
 				.radio(2, "thorne", "m7.voice.3")
-				.shot(158, Point.at(349.9, 87.7, 269.2), Point.at(345.8, 86.9, 263.2), Point.at(349.3, 87.5, 268.2), Point.at(345.8, 86.9, 262.8)).fov(0.84).without()
+				.shot(158, Point.at(349.9, 87.7, 269.2), Point.at(345.8, 86.9, 263.2), Point.at(349.3, 87.5, 268.2), Point.at(345.8, 86.9, 262.8)).fov(0.84).without().free()
 				.at(26, s -> stop(s, "sefa", "m7.k.0", "m7.k.1", "m7.k.2", "m7.q.0", "m7.q.1"))
 				.radio(4, "thorne", "m7.voice.4")
-				.shot(104, Point.at(283.9, 89.0, 218.8), Point.at(284.1, 88.35, 222.4), Point.at(284.0, 88.9, 219.3), Point.at(284.15, 88.4, 222.4)).fov(0.84).without()
+				.shot(104, Point.at(283.9, 89.0, 218.8), Point.at(284.1, 88.35, 222.4), Point.at(284.0, 88.9, 219.3), Point.at(284.15, 88.4, 222.4)).fov(0.84).without().free()
 				.at(14, s -> stop(s, "ansa"))
 				.radio(6, "thorne", "m7.voice.5")
 				// A hand that holds another one tighter.
-				.shot(120, Point.at(285.2, 87.9, 243.9), Point.at(282.7, 87.8, 241.5), Point.at(284.9, 87.8, 243.6), Point.at(282.7, 87.75, 241.5)).fov(0.7).without()
+				.shot(120, Point.at(285.2, 87.9, 243.9), Point.at(282.7, 87.8, 241.5), Point.at(284.9, 87.8, 243.6), Point.at(282.7, 87.75, 241.5)).fov(0.7).without().free()
 				.at(0, s -> {
 					figure(s, "m7.mother", "woman:4", Where.map(282.6, 87.0, 241.5, -40.0F)).act("");
 					figure(s, "m7.kid", "child:3", Where.map(282.2, 87.0, 241.84, -40.0F)).act("handhold");
@@ -301,7 +313,7 @@ public final class Films7 {
 				.radio(6, "thorne", "m7.voice.6")
 				.at(80, s -> with(s, "m7.mother", a -> a.lookAt(new Vec3(282.2, 87.8, 241.84), 60.0F, false)))
 				// Nobody on the quay says a word.
-				.shot(168, Point.at(343.0, 88.7, 267.2), Point.at(362.0, 84.0, 258.0), Point.at(343.6, 88.4, 267.0), Point.at(362.0, 86.0, 258.0)).fov(0.92).without()
+				.shot(168, Point.at(343.0, 88.7, 267.2), Point.at(362.0, 84.0, 258.0), Point.at(343.6, 88.4, 267.0), Point.at(362.0, 86.0, 258.0)).fov(0.92).without().free()
 				.at(0, s -> {
 					String[] looks = {"docker:4", "woman:2", "old:4", "child:8", "fisher:2"};
 					double[][] at = {{348.4, 262.0}, {349.3, 263.9}, {348.9, 265.6}, {348.2, 266.1}, {346.9, 268.0}};
@@ -358,11 +370,11 @@ public final class Films7 {
 					LastHour.people(s);
 					crowd(s);
 				})
-				.shot(96, Point.at(257.4, 107.1, 250.0), Point.at(260.6, 106.3, 251.5), Point.at(257.8, 107.0, 250.1), Point.at(260.8, 106.3, 251.5)).fov(0.84).fadeIn(12).without()
+				.shot(96, Point.at(257.4, 107.1, 250.0), Point.at(260.6, 106.3, 251.5), Point.at(257.8, 107.0, 250.1), Point.at(260.8, 106.3, 251.5)).fov(0.84).fadeIn(12).without().free()
 				.at(0, s -> s.cast("oswin", "town.tower.rope").act("ring").hold("rope"))
 				.show(18, s -> s.sound("voyage.bell", new Vec3(263.6, 109.0, 250.2), 3.0F, 1.0F))
 				.show(62, s -> s.sound("voyage.bell", new Vec3(263.6, 109.0, 250.2), 3.0F, 1.0F))
-				.shot(112, Point.at(351.4, 87.3, 274.6), Point.at(341.0, 87.4, 260.6), Point.at(351.0, 87.5, 273.4), Point.at(341.0, 87.6, 260.0)).fov(0.9)
+				.shot(112, Point.at(351.4, 87.3, 274.6), Point.at(341.0, 87.4, 260.6), Point.at(351.0, 87.5, 273.4), Point.at(341.0, 87.6, 260.0)).fov(0.9).free().without()
 				.show(12, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				.show(56, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				.show(100, s -> s.sound("voyage.bell", null, 0.5F, 1.0F));
@@ -392,13 +404,13 @@ public final class Films7 {
 
 	private static Film quiet() {
 		return begins("m7.noon.wait")
-				.shot(96, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68)
+				.shot(96, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68).free().without()
 				.show(4, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				.say(30, "mira", "m7.noon.wait.1")
 				// Nothing. All of it.
-				.shot(124, Point.at(341.6, 87.4, 266.9), Point.at(392.0, 98.0, 262.0), Point.at(342.2, 87.4, 266.9), Point.at(392.0, 116.0, 262.0)).fov(0.94)
+				.shot(124, Point.at(341.6, 87.4, 266.9), Point.at(392.0, 98.0, 262.0), Point.at(342.2, 87.4, 266.9), Point.at(392.0, 116.0, 262.0)).fov(0.94).free().without()
 				.show(70, s -> s.sound("voyage.gull", null, 0.7F, 1.0F))
-				.shot(188, Point.at(343.0, 87.5, 259.4), Point.at(340.4, 87.5, 261.9), Point.at(342.8, 87.5, 259.7), Point.at(340.4, 87.5, 261.9)).fov(0.74)
+				.shot(188, Point.at(343.0, 87.5, 259.4), Point.at(340.4, 87.5, 261.9), Point.at(342.8, 87.5, 259.7), Point.at(340.4, 87.5, 261.9)).fov(0.74).free().without()
 				.say(6, "dax", "m7.noon.wait.2")
 				.say(48, "mira", "m7.noon.wait.3")
 				.say(96, "dax", "m7.noon.wait.4")
@@ -406,30 +418,36 @@ public final class Films7 {
 	}
 
 	private static Film missed() {
-		Vec3 jetty = Where.of("mist.jetty").at();
 		return begins("m7.noon.station")
-				.shot(84, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68)
+				.shot(92, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68).free().without()
 				.show(4, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				.say(26, "mira", "m7.noon.station.1")
+				.fadeOut(6);
+	}
+
+	/** What the bell did not stop. (A film of its own: only the land round where the player stands is there to be seen.) */
+	private static Film blast() {
+		Vec3 jetty = Where.of("mist.jetty").at();
+		return Film.of("m7.noon.blast").stand(s -> Where.map(538.0, 78.0, 406.0, 0.0F)).end(s -> Harbour7.bench().step(0.8, 0.0, 1.2).facing(-90.0F)).music("none")
 				// It comes without a sound; the sound comes after it.
-				.shot(110, Point.at(577.0, 96.0, 470.0), jetty(0.0, 6.0, 0.0), Point.at(574.0, 95.0, 467.0), jetty(0.0, 4.0, 0.0)).fov(0.9).without()
-				.at(20, s -> {
+				.shot(124, Point.at(577.0, 96.0, 470.0), jetty(0.0, 6.0, 0.0), Point.at(574.0, 95.0, 467.0), jetty(0.0, 4.0, 0.0)).fov(0.9).fadeIn(8).free().without()
+				.at(34, s -> {
 					s.show("mist.burnt", true);
 					s.effect("blast", jetty.add(0.0, 2.0, 0.0), 6.0);
 					s.effect("debris", jetty.add(0.0, 2.0, 0.0), 4.0);
 				})
-				.show(20, s -> s.fade(0, 2, 12, ""))
-				.show(26, s -> {
+				.show(34, s -> s.fade(0, 2, 12, ""))
+				.show(40, s -> {
 					s.sound("voyage.flight_blast", null, 1.2F, 0.5F);
 					s.shake(1.2, 26);
 				})
-				.radio(54, "kestrel", "m7.noon.station.2")
-				.shot(150, Point.at(531.0, 80.4, 415.0), jetty(0.0, 1.4, 0.0), Point.at(532.4, 80.2, 417.0), jetty(0.0, 1.4, 0.0)).fov(0.86).without()
+				.radio(68, "kestrel", "m7.noon.station.2")
+				.shot(150, Point.at(537.3, 80.7, 405.4), Point.at(531.6, 79.5, 424.0), Point.at(536.8, 80.3, 406.6), Point.at(531.6, 79.5, 424.0)).fov(0.8).free().without()
 				.at(0, s -> {
 					String[] looks = {"fisher:3", "woman:8", "child:2", "old:7", "fisher:6"};
 
 					for (int i = 0; i < looks.length; i++) {
-						figure(s, "m7.m." + i, looks[i], Where.map(533.6 + i * 1.7, 78.0, 418.4 + i % 2 * 0.9, 0.0F)).act(i == 1 ? "hug" : i == 4 ? "hips" : "");
+						figure(s, "m7.m." + i, looks[i], Where.map(533.4 + i * 1.6, 78.0, 408.6 + i % 2 * 0.7, i * 23 % 30 - 14.0F)).act(i == 1 ? "hug" : i == 4 ? "hips" : "");
 					}
 				})
 				.show(4, s -> s.sound("voyage.fire_loop", jetty, 1.6F, 0.9F))
@@ -445,23 +463,26 @@ public final class Films7 {
 
 	private static Film fog() {
 		Film film = begins("m7.noon.refuse")
-				.shot(84, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68)
+				.shot(84, Point.by("mira", 0.6, 1.6, 1.6), Point.by("mira", 0.0, 1.5, 0.0), Point.by("mira", 0.5, 1.58, 1.4), Point.by("mira", 0.0, 1.5, 0.0)).fov(0.68).free().without()
 				.show(4, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
 				.say(26, "mira", "m7.noon.refuse.1")
 				// In the middle of the day.
-				.shot(170, Point.at(346.4, 88.0, 262.0), Point.at(392.0, 80.0, 250.0), Point.at(345.8, 88.6, 262.4), Point.at(392.0, 86.0, 250.0)).fov(0.96)
+				.shot(170, Point.at(346.4, 88.0, 262.0), Point.at(392.0, 80.0, 250.0), Point.at(345.8, 88.6, 262.4), Point.at(392.0, 86.0, 250.0)).fov(0.96).free().without()
 				.show(4, s -> s.sound("voyage.fog_rise", null, 0.9F, 0.9F))
 				.say(70, "sefa", "m7.noon.refuse.2")
-				.shot(264, Point.at(343.0, 87.5, 262.8), Point.at(340.0, 87.5, 263.6), Point.at(342.6, 87.5, 262.9), Point.at(340.0, 87.5, 263.6)).fov(0.8)
+				.shot(264, Point.at(343.0, 87.5, 262.8), Point.at(340.0, 87.5, 263.6), Point.at(342.6, 87.5, 262.9), Point.at(340.0, 87.5, 263.6)).fov(0.8).free().without()
 				.say(6, "kestrel", "m7.noon.refuse.3")
 				.radio(84, "vane", "m7.noon.refuse.4")
 				.say(168, "kestrel", "m7.noon.refuse.5")
 				.fadeOut(22);
 
-		// (Counted from the last shot.)
-		for (int i = 0; i <= 40; i++) {
-			double high = 66.0 + 22.5 * Math.min(1.0, i / 34.0);
-			film.at(-166 + i * 5, s -> s.fogAt(high));
+		// (Counted from the last shot. Up to the edge of the quay, then to their chests: at once each time, by itself it would climb too slowly.)
+		for (int i = -166; i <= 230; i++) {
+			double high = i < 0 ? 66.0 + 21.1 * Math.pow((i + 166) / 166.0, 0.8) : 87.1 + 1.1 * i / 230.0;
+			film.at(i, s -> {
+				s.fogAt(high);
+				s.tideNow();
+			});
 		}
 
 		return film;
