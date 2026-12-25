@@ -141,7 +141,7 @@ public final class DuskFilms {
 				.show(26, s -> s.sound("voyage.probe_alert", new Vec3(668.0, 141.0, 66.0), 1.4F, 0.5F))
 				.show(30, s -> s.sound("voyage.winch", new Vec3(668.0, 148.0, 66.0), 1.4F, 0.6F))
 				.shot(74, Point.at(676.4, 147.2, 56.6), Point.at(667.6, 141.4, 65.0), Point.at(675.4, 146.6, 55.6), Point.at(667.6, 141.4, 64.8))
-				.fov(0.9, 0.84)
+				.free().fov(0.9, 0.84)
 				.at(0, s -> {
 					s.showNow("dusk.warden.cage", true);
 					s.actor("warden").act("scan");

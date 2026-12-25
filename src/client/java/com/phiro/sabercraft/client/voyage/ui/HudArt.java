@@ -43,6 +43,11 @@ public final class HudArt {
 	 * {@code fresh}: 1 when it has just changed, then down to 0.
 	 */
 	public static void goals(Ink ink, String title, String goal, List<String> parts, boolean[] done, float fresh, float time) {
+		goals(ink, 9.0F, title, goal, parts, done, fresh, time);
+	}
+
+	/** The same from another height on (a boss's strength stands over it). */
+	public static void goals(Ink ink, float y, String title, String goal, List<String> parts, boolean[] done, float fresh, float time) {
 		float wide = Math.min(176.0F, ink.width * 0.34F);
 		List<String> rows = ink.split(goal, wide, Ink.TEXT);
 		List<List<String>> lists = new ArrayList<>();
@@ -65,7 +70,6 @@ public final class HudArt {
 
 		float x = ink.width - w - 9.0F;
 		float line = x - 8.5F;
-		float y = 9.0F;
 		breath(ink, line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F, 0.62F, true);
 		goalsLeft = line - 8.0F;
 		goalsFoot = y + h + 3.0F;

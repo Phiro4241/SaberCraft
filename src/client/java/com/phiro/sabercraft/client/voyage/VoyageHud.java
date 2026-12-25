@@ -264,7 +264,7 @@ public final class VoyageHud implements HudElement {
 		float strong = title == null ? 1.0F : 1.0F - in(title, partial, 16.0F);
 		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
 		ink.push().pale(strong);
-		HudArt.goals(ink, VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
+		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
 		ink.pop();
 	}
 
@@ -409,7 +409,7 @@ public final class VoyageHud implements HudElement {
 			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", in(title, partial, 16.0F), time);
 		}
 
-		float y = 9.0F;
+		float y = 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
@@ -478,7 +478,9 @@ public final class VoyageHud implements HudElement {
 			// Close by, but not in the picture (behind one on the saddle, beside one's field glass, under a title): one hears it all the same.
 			if (far || actor.distance < 8.0) {
 				String name = tag.getStringOr("name", "");
-				low(ink, (Script.has(name) ? VoyageClient.text(name) : name(actor)).getString() + ": " + VoyageClient.text(line.key).getString(), in);
+				// (Somebody without a name only says it.)
+				String who = Script.has(name) ? VoyageClient.text(name).getString() : actor.def.name().isEmpty() ? "" : name(actor).getString();
+				low(ink, (who.isEmpty() ? "" : who + ": ") + VoyageClient.text(line.key).getString(), in);
 			}
 
 			return;

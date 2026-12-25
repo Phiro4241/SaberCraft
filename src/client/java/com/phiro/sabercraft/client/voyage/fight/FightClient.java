@@ -265,6 +265,11 @@ public final class FightClient {
 		FightScene.leapt(player.position());
 	}
 
+	/** How much lower everything else at the top begins while a boss's strength stands there. */
+	public static float foot() {
+		return FightHud.foot();
+	}
+
 	// --- What one bumps into -----------------------------------------------------------------------------------------
 
 	private static AABB box(ActorView actor) {

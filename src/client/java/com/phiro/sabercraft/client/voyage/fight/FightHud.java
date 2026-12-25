@@ -364,6 +364,10 @@ final class FightHud implements HudElement {
 
 	// --- The boss ----------------------------------------------------------------------------------------------------------
 
+	static float foot() {
+		return boss.isEmpty() ? 0.0F : 24.0F * bossIn * bossIn * (3.0F - 2.0F * bossIn);
+	}
+
 	/** Name and strength: a thin line of light that narrows to its ends, cut where a phase ends. */
 	private static void boss(GuiGraphicsExtractor graphics, Font font, int width, float partial) {
 		if (bossIn <= 0.01F || boss.isEmpty()) {
