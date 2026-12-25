@@ -67,13 +67,6 @@ final class TowerFront {
 		vosk.named("who.m8.officer");
 		Fights.group(vosk, "m8.t");
 		Fights.tough(vosk, 1.6F, 1.0F);
-		Fights.then(vosk, x -> {
-			Actor beaten = x.actor("m8.vosk");
-
-			if (beaten != null) {
-				beaten.look = "officer:2";
-			}
-		});
 		Fights.attack(vosk);
 		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 86.0, 251.6, -90.0F)));
 		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
