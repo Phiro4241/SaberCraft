@@ -150,6 +150,21 @@ final class Hide {
 					&& nx * (ex - p[i2]) + ny * (ey - p[i2 + 1]) + nz * (ez - p[i2 + 2]) < 0.0F;
 
 			if (away && !l.both[q] && !all) {
+				// (A bent one may still show one of its halves.)
+				float cx = p[i1] - p[i0];
+				float cy = p[i1 + 1] - p[i0 + 1];
+				float cz = p[i1 + 2] - p[i0 + 2];
+				float dx = p[i3] - p[i0];
+				float dy = p[i3 + 1] - p[i0 + 1];
+				float dz = p[i3 + 2] - p[i0 + 2];
+				float vx = ex - p[i0];
+				float vy = ey - p[i0 + 1];
+				float vz = ez - p[i0 + 2];
+				away = vx * (cy * az - cz * ay) + vy * (cz * ax - cx * az) + vz * (cx * ay - cy * ax) <= 0.0F
+						&& vx * (ay * dz - az * dy) + vy * (az * dx - ax * dz) + vz * (ax * dy - ay * dx) <= 0.0F;
+			}
+
+			if (away && !l.both[q] && !all) {
 				continue;
 			}
 

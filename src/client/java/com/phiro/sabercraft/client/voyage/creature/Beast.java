@@ -29,6 +29,8 @@ abstract class Beast {
 	double z;
 	float yaw;
 	float scale = 1.0F;
+	/** How much larger its kind is than it is built (an old one of a small kind). */
+	float size = 1.0F;
 	/** Blocks a second in the world, and ahead, aside (+ to its left) and up, measured in its own size. */
 	float vx;
 	float vz;
@@ -120,7 +122,7 @@ abstract class Beast {
 		this.dt = this.begun ? Mth.clamp(now - this.clock, 0.0F, 0.1F) : 0.0F;
 		this.clock = now;
 		this.t = now + (this.seed % 977) * 0.13F;
-		this.scale = a.def.scale();
+		this.scale = a.def.scale() * this.size;
 		double dx = a.x - this.lastX;
 		double dy = a.y - this.lastY;
 		double dz = a.z - this.lastZ;
@@ -250,9 +252,17 @@ abstract class Beast {
 			beast.look.time = beast.t;
 			beast.pose(a);
 			beast.begun = true;
+
+			if (beast.size != 1.0F) {
+				float[] m = beast.bones.m;
+
+				for (int i = 0; i < m.length; i++) {
+					m[i] *= beast.size;
+				}
+			}
 		}
 
-		beast.look.light = Figures.light(a, beast.lightAt(), beast.at);
+		beast.look.light = Figures.light(a, beast.lightAt() * beast.size, beast.at);
 		beast.hide().draw(b, beast.bones, beast.look, detail);
 		beast.more(b, a, detail);
 	}

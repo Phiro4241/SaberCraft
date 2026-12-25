@@ -41,8 +41,9 @@ final class Strider extends Beast {
 	private static final float[] TURN = {0.25F, 0.75F, 0.0F, 0.5F};
 
 	private static final int DOTS = 0;
-	private static final int THROAT = 1;
-	private static final int EYES = 2;
+
+	private static final int OPEN = 2;
+	private static final int SHUT = 3;
 
 	private static Hide[] hides;
 
@@ -146,7 +147,8 @@ final class Strider extends Beast {
 			if (s.mid()) {
 				// An eye with a lid of horn over it.
 				s.plain().tint(0x15191C).ball(HEAD, side * 0.082F, 0.035F, 0.075F, 0.03F, 0.036F, 0.038F, s.fine(7, 5, 4), s.fine(5, 3, 3));
-				s.tile(CreaturesTiles.EYE_STRIDER).tint(0xFFFFFF).picture(HEAD, side * 0.1135F, 0.037F, 0.082F, side, 0.1F, 0.25F, 0.026F, 0.03F);
+				s.when(SHUT).tile(CreaturesTiles.STRIDER_HIDE).tint(dark).ball(HEAD, side * 0.083F, 0.035F, 0.075F, 0.032F, 0.038F, 0.04F, s.fine(7, 5, 4), s.fine(5, 3, 3));
+				s.when(OPEN).tile(CreaturesTiles.EYE_STRIDER).tint(0xFFFFFF).picture(HEAD, side * 0.1135F, 0.037F, 0.082F, side, 0.1F, 0.25F, 0.026F, 0.03F).when(0);
 				s.tile(CreaturesTiles.STRIDER_PLATE).tint(dark).tube(5, 0.3F).arc(62.0F).ring(HEAD, side * 0.082F, 0.04F, 0.03F, 0.038F, 0.044F, 0.044F).ring(HEAD, side * 0.086F, 0.043F, 0.075F, 0.042F, 0.047F, 0.047F)
 						.ring(HEAD, side * 0.082F, 0.04F, 0.118F, 0.036F, 0.04F, 0.04F).done();
 			}
@@ -351,7 +353,7 @@ final class Strider extends Beast {
 		look.bright[DOTS] = (0.75F + this.calls * 0.4F + this.uneasy * 0.25F - this.sleeps * 0.3F) * dim;
 		look.deep[DOTS] = 0.6F;
 		look.rate[DOTS] = 0.22F;
-		look.bright[EYES] = dim;
+		look.groups = 1 | 1 << (this.sleeps > 0.6F || this.down > 0.7F || this.now(3, 5.1F, 0.2F) > 0.3F ? SHUT : OPEN);
 	}
 
 	private void neck(ActorView a, float gait, float walks, float shiver) {

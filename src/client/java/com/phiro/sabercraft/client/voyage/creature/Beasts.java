@@ -9,5 +9,10 @@ public final class Beasts {
 
 	public static void init() {
 		ActorModels.add("strider", 160.0F, (b, a, detail) -> Beast.draw(b, a, detail, Strider::new));
+		ActorModels.add("fogjaw", 128.0F, (b, a, detail) -> Beast.draw(b, a, detail, Fogjaw::new));
+		ActorModels.add("crab", (b, a, detail) -> Beast.draw(b, a, detail, Crab::new));
+		ActorModels.add("crabmother", 200.0F, 5.0F, (b, a, detail) -> Beast.draw(b, a, detail, Crab::new));
+		ActorModels.add("ray", 160.0F, 2.6F, (b, a, detail) -> Beast.draw(b, a, detail, Ray::new));
+		ActorModels.add("oldtooth", 160.0F, 3.0F, (b, a, detail) -> Beast.draw(b, a, detail, Fogjaw::new));
 	}
 }

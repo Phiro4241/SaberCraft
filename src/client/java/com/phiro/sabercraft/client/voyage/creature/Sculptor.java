@@ -154,6 +154,13 @@ final class Sculptor {
 		return this;
 	}
 
+	/** The same, from thick at its root to thin at its edge. */
+	Sculptor glass(float root, float edge) {
+		this.glass(root);
+		this.belly = this.belly & 0xFFFFFF | Math.round(edge * 255.0F) << 24;
+		return this;
+	}
+
 	/** Thin but not see-through (ears, torn fins): holes where the tile has them, seen from both sides. */
 	Sculptor leaf() {
 		this.solid();

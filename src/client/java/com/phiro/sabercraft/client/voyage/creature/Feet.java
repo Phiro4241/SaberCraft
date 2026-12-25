@@ -11,7 +11,8 @@ final class Feet {
 	final int count;
 	private final float[] homeX;
 	private final float[] homeZ;
-	private final float[] offset;
+	/** (May be changed while it goes: from a walk to a gallop.) */
+	final float[] offset;
 	private final double[] x;
 	private final double[] y;
 	private final double[] z;
