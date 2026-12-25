@@ -7,7 +7,16 @@ import org.jspecify.annotations.Nullable;
 /** Phase 34: a ship (or something else that can be hit) in a fight in space; places are those of the arena, speeds blocks a tick. */
 final class Ship {
 	enum Kind {
-		TIE(24.0F, 3.4F), RAM(58.0F, 3.6F), XWING(60.0F, 4.0F), FREIGHTER(260.0F, 9.0F), GUN(26.0F, 3.0F), COUPLING(56.0F, 3.4F), CORE(170.0F, 8.0F);
+		/** Before the Falcon's guns. */
+		TIE(24.0F, 3.4F), RAM(58.0F, 3.6F),
+		/** The player's side in the sortie: the boats, the one who flies along. */
+		BOAT(300.0F, 9.0F), MATE(60.0F, 4.0F),
+		/** What the blockade has: small ones in schools, layers of mines, pairs with a net, mines, ... */
+		SPRAT(9.0F, 2.6F), ANGLER(84.0F, 5.0F), NETTER(30.0F, 3.4F), MINE(5.0F, 2.4F),
+		/** ... the locks of its gate and the winch of its harpoon; in the relay the cleaners and the reeds. */
+		LOCK(110.0F, 5.0F), WINCH(120.0F, 5.0F), CLEANER(8.0F, 2.2F), REED(76.0F, 5.4F),
+		/** One that nobody can hit. */
+		BLADE(9999.0F, 5.0F);
 
 		final float health;
 		final float radius;
@@ -65,6 +74,9 @@ final class Ship {
 	double along;
 	double left;
 	double up;
+	/** 0..1: shutters, claws, whatever it opens. */
+	float open;
+	float open0;
 
 	Ship(Kind kind, boolean foe, Vec3 at, float yaw, float pitch) {
 		this.kind = kind;
@@ -102,6 +114,7 @@ final class Ship {
 		this.yaw0 = this.yaw;
 		this.pitch0 = this.pitch;
 		this.roll0 = this.roll;
+		this.open0 = this.open;
 		this.age++;
 		this.hit++;
 	}

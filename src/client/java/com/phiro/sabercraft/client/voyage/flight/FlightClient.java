@@ -184,7 +184,8 @@ public final class FlightClient implements Seat.Holder {
 
 		age++;
 		since++;
-		b.tick(free ? input(client, player) : new Battle.Input(player.getYRot(), player.getXRot(), 0.0F, 0.0F, false, false, false, false, inside(client)));
+		Battle.Input in = free ? input(client, player) : new Battle.Input(player.getYRot(), player.getXRot(), 0.0F, 0.0F, false, false, false, false, inside(client));
+		b.tick(auto ? b.helped(in) : in);
 
 		if (b.outcome == Battle.Outcome.LOST) {
 			if (++dark >= DARK) {
@@ -294,8 +295,8 @@ public final class FlightClient implements Seat.Holder {
 		boolean gun = turret;
 		client.getSoundManager().play(new RideSound(gun ? "voyage.flight_falcon_loop" : "voyage.flight_xwing_loop", true, () -> battle != null && turret == gun, s -> {
 			if (battle instanceof SortieBattle sortie) {
-				double fast = sortie.pace() / 3.7;
-				s.set(sortie.gone() ? 0.0 : 0.26 + 0.34 * fast, 0.72 + 0.55 * fast);
+				double fast = sortie.pace() / 3.9;
+				s.set(sortie.gone() || sortie.dead ? 0.0 : 0.26 + 0.34 * fast, 0.62 + 0.62 * fast);
 			} else {
 				s.set(0.40, 1.0);
 			}

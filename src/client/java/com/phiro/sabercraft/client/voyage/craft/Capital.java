@@ -83,6 +83,11 @@ public final class Capital {
 		Loft.piece(b, 6.0F, new int[] {ShipsTiles.CAPITAL, ShipsTiles.CAPITAL_TRENCH}, 3, p, q, r, s, out);
 	}
 
+	/** The same with tiles of that size. */
+	public static void sheet(MeshBuilder b, float scale, Vector3f p, Vector3f q, Vector3f r, Vector3f s, Vector3f out) {
+		Loft.piece(b, scale, new int[] {ShipsTiles.CAPITAL, ShipsTiles.CAPITAL, ShipsTiles.CAPITAL_TRENCH}, 5, p, q, r, s, out);
+	}
+
 	/** The cruiser, about 170 long; list: how far it leans; wreck: burnt out, broken open, without a light. */
 	public static void cruiser(MeshBuilder b, float list, boolean wreck) {
 		b.push().rotateZ(list);

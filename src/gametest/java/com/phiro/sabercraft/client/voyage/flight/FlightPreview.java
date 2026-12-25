@@ -25,7 +25,13 @@ public final class FlightPreview {
 	private float pitch;
 	private int number;
 
-	public FlightPreview(String what) {
+	private static final List<String> SORTIE = List.of("convoy 3", "gate 3", "wreck", "relay");
+
+	public FlightPreview(String name) {
+		// (gate@1.25: harder.)
+		String[] words = name.split("@");
+		String what = words[0];
+		float hard = words.length > 1 ? Float.parseFloat(words[1]) : 1.0F;
 		Battle.Out out = new Battle.Out() {
 			@Override
 			public void sound(String id, @Nullable Vec3 at, double volume, double pitch) {
@@ -47,10 +53,12 @@ public final class FlightPreview {
 		this.battle = switch (what) {
 			case "turret" -> new TurretBattle(out, 1.0F, 5L, List.of("tie:3 left", "tie:4 wait:6 ram:1 front", "tie:3 behind ram:2"), 0);
 			case "turret2" -> new TurretBattle(out, 1.0F, 6L, List.of("tie:3 left", "tie:4 wait:3 ram:1 front", "tie:3 behind ram:2"), 1);
-			case "fight" -> new SortieBattle(out, 1.0F, 5L, List.of("fight tie:3 front / tie:3 left ram:1 wait:3 tie:2", "canyon tie:3"), 0);
-			case "escort" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 0);
-			case "canyon" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 1);
-			case "core" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 2);
+			case "cave" -> new SortieBattle(out, hard, 5L, List.of("cave"), 0);
+			case "convoy" -> new SortieBattle(out, hard, 5L, SORTIE, 0);
+			case "gate" -> new SortieBattle(out, hard, 5L, SORTIE, 1);
+			case "codes" -> new SortieBattle(out, hard, 5L, List.of("convoy 3 codes", "gate 3 codes", "wreck", "relay"), 1);
+			case "wreck" -> new SortieBattle(out, hard, 5L, SORTIE, 2);
+			case "relay" -> new SortieBattle(out, hard, 5L, SORTIE, 3);
 			default -> throw new IllegalArgumentException(what);
 		};
 	}
@@ -67,7 +75,7 @@ public final class FlightPreview {
 	}
 
 	public String describe() {
-		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + (this.battle instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " stage " + s.stage + " " + s.task() + " at " + s.me.pos() + " along " + Math.round(s.along) + " in " + s.within() + " core " + s.whole() + " torps " + s.torpedoes : "") + " " + this.battle.outcome + " " + this.events;
+		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + (this.battle instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " stage " + s.stage + "." + s.phase + " " + s.task() + " at " + s.me.pos() + " along " + Math.round(s.along) + " in " + s.within() + " boats " + s.boats + " rockets " + s.rockets : "") + " " + this.battle.outcome + " " + this.events;
 		this.events.clear();
 		return text;
 	}
@@ -78,7 +86,8 @@ public final class FlightPreview {
 			Eye2 aim = this.aim();
 			this.yaw = Mth.wrapDegrees(this.yaw + Mth.clamp(Mth.wrapDegrees(aim.yaw - this.yaw), -7.0F, 7.0F));
 			this.pitch += Mth.clamp(aim.pitch - this.pitch, -6.0F, 6.0F);
-			this.battle.tick(new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, this.battle.time % 8 == 0 && this.battle.time > 420, inside));
+			Battle.Input in = new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, this.battle.time % 8 == 0 && this.battle.time > 420, inside);
+			this.battle.tick(this.battle.helped(in));
 		}
 	}
 

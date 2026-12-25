@@ -15,7 +15,6 @@ import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.voyage.craft.Fighters;
-import com.phiro.sabercraft.client.voyage.craft.Haulers;
 
 /**
  * Phase 34: a fight in space, reckoned by the player's own client twenty times a second and drawn in
@@ -166,6 +165,11 @@ abstract class Battle {
 
 	/** For tests: does what is to be done next by itself. */
 	void skip() {
+	}
+
+	/** For tests: what someone who knows how it is done would do with the keys beyond steering and shooting. */
+	Input helped(Input in) {
+		return in;
 	}
 
 	/** The player's ship is lost now. */
@@ -334,11 +338,11 @@ abstract class Battle {
 		}
 
 		if (ship.health <= 0.0F) {
-			boolean small = ship.kind == Ship.Kind.TIE || ship.kind == Ship.Kind.XWING;
+			boolean small = ship.kind == Ship.Kind.TIE || ship.kind == Ship.Kind.SPRAT || ship.kind == Ship.Kind.NETTER;
 			ship.dying = small && this.random.nextInt(3) == 0 && !torpedo ? 16 + this.random.nextInt(22) : 1;
 			ship.spin = (this.random.nextBoolean() ? 1 : -1) * (12.0F + this.random.nextFloat() * 14.0F);
 
-			if (ship.foe && (ship.kind == Ship.Kind.TIE || ship.kind == Ship.Kind.RAM)) {
+			if (ship.foe && ship.kind != Ship.Kind.MINE && ship.kind != Ship.Kind.LOCK) {
 				if (++this.kills == 1) {
 					this.out.event("kill.first");
 				}
@@ -362,9 +366,22 @@ abstract class Battle {
 		this.ships.removeIf(ship -> ship.dead);
 	}
 
+	/** How large the fire is it ends in. */
+	double size(Ship ship) {
+		return switch (ship.kind) {
+			case RAM -> 5.0;
+			case ANGLER -> 9.0;
+			case MINE, WINCH, REED -> 6.5;
+			case LOCK -> 5.0;
+			case SPRAT -> 2.8;
+			case CLEANER -> 1.6;
+			default -> 3.6;
+		};
+	}
+
 	void burst(Ship ship) {
 		ship.dead = true;
-		double size = ship.kind == Ship.Kind.FREIGHTER ? 11.0 : ship.kind == Ship.Kind.RAM ? 5.0 : ship.kind == Ship.Kind.CORE ? 16.0 : 3.6;
+		double size = this.size(ship);
 		this.sparks.blast(ship.pos(), ship.moved(), size);
 		this.out.sound("voyage.flight_blast", ship.pos(), size > 8.0 ? 1.6 : 1.0, size > 8.0 ? 0.7 : 0.9 + this.random.nextDouble() * 0.25);
 
@@ -427,14 +444,6 @@ abstract class Battle {
 		switch (ship.kind) {
 			case TIE -> Fighters.tie(b, 0, 1.0F, detail, seconds);
 			case RAM -> Fighters.tie(b, 1, 1.0F, detail, seconds);
-			case XWING -> {
-				b.translate(0.0, -Fighters.XWING_HIGH, 0.0);
-				Fighters.xwing(b, ship.number == 0 ? 0xB8402E : ship.number == 1 ? 0x3E6EA8 : 0xC8983A, 1.0F, 0.0F, 0.9F, detail, seconds, true);
-			}
-			case FREIGHTER -> {
-				b.translate(0.0, -4.0, 0.0);
-				Haulers.draw(b, ship.number, 1.0F, 0.9F, true, detail, seconds);
-			}
 			default -> {
 			}
 		}
