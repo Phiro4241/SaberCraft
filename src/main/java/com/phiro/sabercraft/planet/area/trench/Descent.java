@@ -143,12 +143,20 @@ public final class Descent {
 		c.prop("rope_coil", 638.0, TOP, 299.0, 0);
 		c.prop("notices", 640.8, TOP + 1.2, 318.6, 180);
 
-		// The track that brought the salt up here and out of the western door.
-		for (int i = 0; i < 6; i++) {
-			c.prop("track_4", 623.0 - i * 4, c.ground(623.0 - i * 4, 304.5), 304.5, 0, i == 3 ? 2 : 0);
+		// The track that took the salt away, on a level bed over the house.
+		for (int x = 603; x <= 623; x++) {
+			for (int z = 302; z <= 306; z++) {
+				c.clear(x, 57, z, x, 60, z);
+				c.down(x, 56, z, (px, py, pz) -> OsmaraBlocks.SEAFLOOR.state());
+				c.set(x, 56, z, Noise.hash(x, 2, z, 613) < 0.55F ? OsmaraBlocks.COBBLES : OsmaraBlocks.SEAFLOOR);
+			}
 		}
 
-		c.prop("salt_wagon", 621.0, c.ground(621.0, 304.5) + 0.2, 304.5, 0, 0);
+		for (int i = 0; i < 5; i++) {
+			c.prop("track_4", 621.5 - i * 4, 56.96, 304.5, 0, i == 3 ? 2 : 0);
+		}
+
+		c.prop("salt_wagon", 619.0, 57.1, 304.5, 0, 0);
 		c.prop("salt_wagon", 611.5, c.ground(611.5, 307.5), 307.5, 24, 2);
 		c.prop("salt_heap", 625.5, c.ground(625.5, 300.5), 300.5, 0);
 		c.prop("salt_heap", 627.0, c.ground(627.0, 313.5), 313.5, 70, 1);

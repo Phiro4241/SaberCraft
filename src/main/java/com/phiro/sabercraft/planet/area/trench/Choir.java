@@ -489,10 +489,10 @@ public final class Choir {
 			pillar(c, "singer", k, px, Y + 1, pz, in(a));
 			c.overlay("choir.awake", () -> {
 				pillar(c, "singer_lit", number, px, Y + 1, pz, in(a));
-				Rock.glow(c, x(a, RING - 1.4), Y + 3, z(a, RING - 1.4), 8);
+				Rock.glow(c, x(a, RING - 1.4), Y + 3, z(a, RING - 1.4), 11);
 
 				if (number % 2 == 0) {
-					Rock.glow(c, x(a, RING - 1.4), Y + 11, z(a, RING - 1.4), 8);
+					Rock.glow(c, x(a, RING - 1.4), Y + 11, z(a, RING - 1.4), 11);
 				}
 			});
 			c.mark("choir.echo." + (k + 1), x(a, 21.0), Y, z(a, 21.0), in(a));
@@ -512,8 +512,8 @@ public final class Choir {
 			for (String overlay : new String[] {"choir.awake", "choir.tone." + number}) {
 				c.overlay(overlay, () -> {
 					pillar(c, "singer_lit", k, px, Y + 0.5, pz, in(a));
-					Rock.glow(c, x(a, GREAT - 2.6), Y + 2, z(a, GREAT - 2.6), 9);
-					Rock.glow(c, x(a, GREAT - 2.6), Y + 9, z(a, GREAT - 2.6), 9);
+					Rock.glow(c, x(a, GREAT - 2.6), Y + 2, z(a, GREAT - 2.6), 12);
+					Rock.glow(c, x(a, GREAT - 2.6), Y + 9, z(a, GREAT - 2.6), 12);
 				});
 			}
 
@@ -679,7 +679,7 @@ public final class Choir {
 
 			for (int i = 0; i < 7; i++) {
 				c.prop("motes_gold", x(i * 51.4, 12), Y + 3 + i % 3 * 4, z(i * 51.4, 12), i * 30, i);
-				Rock.glow(c, x(i * 51.4, 9), Y + 1, z(i * 51.4, 9), 9);
+				Rock.glow(c, x(i * 51.4, 8), Y + 2, z(i * 51.4, 8), 13);
 				Rock.glow(c, x(i * 51.4, 36), HIGH + 3, z(i * 51.4, 36), 8);
 			}
 		});
@@ -709,8 +709,18 @@ public final class Choir {
 				Rock.glow(c, px, Y + 24, pz, 13);
 			}
 
+			// (Daylight on the floor and up the steps.)
+			for (int i = 0; i < 14; i++) {
+				Rock.glow(c, x(i * 25.7 + 5, 17.5), Y + 3, z(i * 25.7 + 5, 17.5), 14);
+
+				if (i % 2 == 0) {
+					Rock.glow(c, x(i * 25.7 + 9, 10.5), Y + 4, z(i * 25.7 + 9, 10.5), 14);
+					Rock.glow(c, x(i * 25.7 + 9, 31), Y + 7, z(i * 25.7 + 9, 31), 14);
+				}
+			}
+
 			for (int i = 0; i < 6; i++) {
-				Rock.glow(c, x(i * 60, 26), Y + 8, z(i * 60, 26), 11);
+				Rock.glow(c, x(i * 60, 26), Y + 8, z(i * 60, 26), 14);
 				c.prop("motes_gold", x(i * 60, 8), Y + 2 + i, z(i * 60, 8), i * 30, i + 8);
 			}
 		});

@@ -353,7 +353,7 @@ final class Wrecks {
 		}
 
 		c.mark("trench.gorge", 608.5, c.ground(608.5, 162.5, 50), 162.5, -25);
-		c.mark("trench.gorge.arch", 631.5, c.ground(631.5, 212.0, 42), 212.0, 160);
+		c.mark("trench.gorge.arch", 631.5, c.ground(631.5, 214.0, 36), 214.0, 160);
 	}
 
 	/** The southern floor: pools, a few lights, moults. */
