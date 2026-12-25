@@ -38,6 +38,9 @@ public final class Rider {
 	public double lane;
 	public boolean finished;
 	private int stuck;
+	/** The furthest it has come, and how long it has not got any further. */
+	private double furthest;
+	private int still;
 	private int dodge;
 	private double dodgeSide;
 	private int jolt;
@@ -63,7 +66,9 @@ public final class Rider {
 	private Vec3 beside(double along) {
 		float yaw = this.course.yaw(along);
 		double a = Math.toRadians(yaw);
-		return this.course.at(along).add(-Math.cos(a) * this.lane, 0.0, -Math.sin(a) * this.lane);
+		// (Through a bend with its poles everybody takes the middle.)
+		double lane = this.racer && this.along > 12.0 ? this.lane * Mth.clamp(1.1 - Math.max(this.course.bend(this.along), this.course.bend(this.along - 9.0)) / 40.0, 0.0, 1.0) : this.lane;
+		return this.course.at(along).add(-Math.cos(a) * lane, 0.0, -Math.sin(a) * lane);
 	}
 
 	/** Something hit it: it staggers for a moment. */
@@ -98,7 +103,7 @@ public final class Rider {
 		}
 
 		double speed = this.body.speed();
-		Vec3 aim = this.beside(Math.min(this.course.length(), this.along + 3.0 + speed * 6.5));
+		Vec3 aim = this.beside(Math.min(this.course.length(), this.along + (this.racer ? 2.5 + speed * 5.0 : 3.0 + speed * 6.5)));
 		float want = Where.look(here, aim);
 		double off = Mth.wrapDegrees(want - this.body.yaw);
 
@@ -160,8 +165,17 @@ public final class Rider {
 		// Stuck: back onto the line a little further on.
 		this.stuck = speed < 0.12 && !this.finished && top > 0.2 && this.jolt == 0 ? this.stuck + 1 : 0;
 
-		if (this.stuck > 45 || this.body.y < s.origin().getY() + this.course.at(this.along).y - 14.0) {
+		if (this.along > this.furthest + 0.4 || this.along < this.furthest - 12.0) {
+			this.furthest = this.along;
+			this.still = 0;
+		} else if (!this.finished && top > 0.2 && this.jolt == 0) {
+			// (Trembling against a rock is standing still, too.)
+			this.still++;
+		}
+
+		if (this.stuck > 45 || this.still > 60 || this.body.y < s.origin().getY() + this.course.at(this.along).y - 14.0) {
 			this.stuck = 0;
+			this.still = 0;
 			this.along = Math.min(this.course.length(), this.along + 4.0);
 			this.place(s);
 			Vec3 f = this.body.ahead();
@@ -191,7 +205,41 @@ public final class Rider {
 		Vec3 from = this.body.pos().add(0.0, 1.25, 0.0);
 		Vec3 to = from.add(-Math.sin(a) * far, Math.tan(Math.toRadians(-this.body.pitch * 0.7)) * far, Math.cos(a) * far);
 		HitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
-		return hit.getType() == HitResult.Type.MISS ? far : hit.getLocation().distanceTo(from);
+
+		if (hit.getType() == HitResult.Type.MISS || this.racer && this.climbs(level, hit.getLocation(), a)) {
+			return far;
+		}
+
+		return hit.getLocation().distanceTo(from);
+	}
+
+	/** Whether what a look ahead met is only the ground that rises there: nothing one has to go round. */
+	private boolean climbs(ServerLevel level, Vec3 at, double a) {
+		double before = this.top(level, at.x + Math.sin(a) * 0.7, at.y, at.z - Math.cos(a) * 0.7);
+		double there = this.top(level, at.x - Math.sin(a) * 0.3, at.y, at.z + Math.cos(a) * 0.3);
+		return there - before < 1.3;
+	}
+
+	/** The top of what is solid at a place, looked for from a height upwards or down. */
+	private double top(ServerLevel level, double x, double y, double z) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(Mth.floor(x), Mth.floor(y), Mth.floor(z));
+		int from = pos.getY();
+
+		while (pos.getY() < from + 4 && !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) {
+			pos.move(0, 1, 0);
+		}
+
+		for (int i = 0; i < 8; i++) {
+			var shape = level.getBlockState(pos).getCollisionShape(level, pos);
+
+			if (!shape.isEmpty()) {
+				return pos.getY() + shape.max(net.minecraft.core.Direction.Axis.Y);
+			}
+
+			pos.move(0, -1, 0);
+		}
+
+		return pos.getY();
 	}
 
 	private void show(VoyageSession s) {

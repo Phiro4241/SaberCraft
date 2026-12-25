@@ -160,9 +160,18 @@ public final class Race {
 	/** How much better or worse rivals drive than they are, by the difficulty. */
 	private static double skill(VoyageSession s) {
 		return switch (s.difficulty()) {
-			case EASY -> 0.80;
-			case NORMAL -> 0.91;
-			case HARD -> 0.99;
+			case EASY -> 0.72;
+			case NORMAL -> 0.85;
+			case HARD -> 0.97;
+		};
+	}
+
+	/** How much slower somebody drives who is far ahead of the player (looks round, enjoys it), by the difficulty. */
+	private static double ease(VoyageSession s) {
+		return switch (s.difficulty()) {
+			case EASY -> 0.14;
+			case NORMAL -> 0.10;
+			case HARD -> 0.05;
 		};
 	}
 
@@ -208,7 +217,7 @@ public final class Race {
 			Rider rider = this.riders.get(i);
 			// (Who is far behind tries a little harder, who is far ahead a little less.)
 			double lead = this.course.metres(rider.along - this.along);
-			rider.pace = this.rivals.get(i).pace * skill(s) - Math.clamp(lead / 90.0, -1.0, 1.0) * 0.06;
+			rider.pace = this.rivals.get(i).pace * skill(s) - Math.clamp(lead / 100.0, -1.0, 1.0) * (lead > 0.0 ? ease(s) : 0.05);
 			rider.lane += (this.rivals.get(i).lane - rider.lane) * (rider.along > 12.0 ? 0.03 : 0.0);
 			rider.tick(s, this.riders, player);
 

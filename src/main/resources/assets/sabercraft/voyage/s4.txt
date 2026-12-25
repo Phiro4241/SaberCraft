@@ -261,7 +261,7 @@ twin: Hier. Für dich. Ist noch was übrig von unserem Lack. <<do s4.paint>> | H
 juna: Bleibt die Nachtfahrt. Da steht nur eine Zeit. Neunundvierzig Sekunden. Die ist von meinem Vater. | That leaves the Night Run. There's only one time up there. Forty-nine seconds. It's my father's.
 * Und dagegen fährst du. | And that's what you race against.
 * Neunundvierzig? Das geht doch gar nicht. | Forty-nine? That can't be done. -> cant
-juna: Seit ich zwölf bin. Am Anfang haben mir vierzig Sekunden gefehlt. Jetzt sind's zwölf. | Since I was twelve. At first I was forty seconds short. Now it's twelve.
+juna: Seit ich zwölf bin. Am Anfang haben mir vierzig Sekunden gefehlt. Jetzt sind's noch neunzehn. | Since I was twelve. At first I was forty seconds short. Now it's nineteen.
 -> end
 @cant
 juna: Sagt Dax auch. Dax hat aber auch gesagt, Zimt ist ein Metall. | That's what Dax says. But Dax also said cinnamon was a metal.
@@ -322,7 +322,7 @@ $s4.c.lost = Tut mir leid! Stimmt nicht! | Sorry! That's a lie!
 [s4.place<=1] juna: Okay. Gut. Das war meine Schraube in deinem Motor, nur dass du's weißt. | Okay. Good. That was my bolt in your engine, just so you know.
 [s4.place>=2] juna: Ha! Ich hab zweimal fast gebremst. Fast! | Ha! I nearly braked twice. Nearly!
 ~: Sie sieht auf ihre Uhr. Dann auf die Tafel. | She looks at her watch. Then at the board.
-juna: Zwölf Sekunden. | Twelve seconds.
+juna: Neunzehn Sekunden. | Nineteen seconds.
 @ask
 + Der Schreiber ist nicht kaputt. | The recorder isn't broken. -> not
 + Wo fährt er hin? | Where is he going? -> where
