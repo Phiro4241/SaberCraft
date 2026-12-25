@@ -66,6 +66,7 @@ import com.phiro.sabercraft.voyage.Where;
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along ...   see there
+ * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
@@ -95,6 +96,8 @@ public final class VoyagePlay {
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
 	public void play(String name, String script) {
 		int number = 0;
+		boolean soft = false;
+		boolean lost = false;
 
 		for (String line : script.replace(';' + "\n", "\n").split("\n")) {
 			number++;
@@ -111,15 +114,40 @@ public final class VoyagePlay {
 					continue;
 				}
 
+				if (command.equals("soft")) {
+					soft = true;
+					continue;
+				}
+
+				// (After a mistake: on with the next beginning.)
+				if (lost && !command.startsWith("enter ")) {
+					continue;
+				}
+
+				lost = false;
 				SaberCraft.LOGGER.info("PLAY {}:{} {}", name, number, command);
 
 				try {
 					this.command(command);
 				} catch (RuntimeException | AssertionError error) {
 					this.context.takeScreenshot("failed_" + name + "_" + number);
+
+					if (soft) {
+						SaberCraft.LOGGER.info("PLAY FAILED {}, line {} ({}): {} {}", name, number, command, error.getMessage(), this.describe());
+						this.problems.add(name + ", line " + number + " (" + command + "): " + error.getMessage());
+						this.context.runOnClient(client -> client.gui.setScreen(null));
+						this.command("release");
+						lost = true;
+						break;
+					}
+
 					throw new AssertionError(name + ", line " + number + " (" + command + "): " + error.getMessage() + "\n" + this.describe(), error);
 				}
 			}
+		}
+
+		if (!this.problems.isEmpty()) {
+			throw new AssertionError(String.join("\n", this.problems));
 		}
 	}
 

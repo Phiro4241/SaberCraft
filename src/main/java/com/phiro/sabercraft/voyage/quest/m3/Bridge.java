@@ -10,18 +10,14 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: the end of the old railway bridge, and who sits there. */
 public final class Bridge {
 	/** Where the player's speeder stands, and where they get off. */
-	static final Where PARK = Where.map(672.6, 51.0, 474.6, -84.0F);
-	static final Where COMES = Where.map(677.4, 51.0, 474.0, -90.0F);
+	static final Where PARK = Where.map(671.6, 51.0, 477.9, -90.0F);
+	public static final Where COMES = Where.map(679.4, 51.0, 477.9, -90.0F);
+	/** The end of the planks on the south side: where he sits, and a place beside him. */
+	static final Where HIS = Where.map(688.62, 51.0, 477.5, -90.0F);
+	static final Where BESIDE = Where.map(687.62, 51.0, 478.5, -90.0F);
 
 	private Bridge() {
 	}
-
-	/** The very edge; to the side of the middle. */
-	static Where edge(double side) {
-		return Where.map(EDGE, 51.0, 473.5 + side, -90.0F);
-	}
-
-	static final double EDGE = 686.2;
 
 	public static void init() {
 		Hooks.on("m3.music", s -> s.music("music.voyage_hale"));
@@ -30,7 +26,7 @@ public final class Bridge {
 
 	/** He sits there, with his back to whoever comes. */
 	public static Actor sits(VoyageSession s) {
-		Actor hale = s.cast("hale", edge(-0.6));
+		Actor hale = s.cast("hale", HIS);
 		hale.pose = Actor.Pose.SIT;
 		hale.act("").hold("");
 		hale.attentive = false;
@@ -39,12 +35,12 @@ public final class Bridge {
 
 	/** The speeder that did not stop. */
 	static void falls(VoyageSession s) {
-		Actor craft = s.cast("m3.speeder", "speeder:7", Where.map(648.0, 51.6, 473.6, -90.0F));
+		Actor craft = s.cast("m3.speeder", "speeder:7", Where.map(646.0, 51.6, 477.9, -90.0F));
 		craft.attentive = false;
-		craft.ride(Track.from(648.0, 51.6, 473.6).to(32, 676.0, 51.6, 473.8).to(16, 687.6, 51.7, 474.6).to(12, 693.0, 49.6, 475.4).to(12, 697.0, 42.0, 476.0).to(14, 700.0, 27.0, 476.6).to(6, 701.0, 19.6, 476.8), null);
-		Actor hale = s.cast("hale", Where.map(648.0, 51.6, 473.6, -90.0F));
+		craft.ride(Track.from(646.0, 51.6, 477.9).to(32, 676.0, 51.6, 477.9).to(14, 688.4, 51.7, 478.2).to(9, 693.0, 49.6, 478.6).to(11, 696.6, 41.0, 479.0).to(12, 698.8, 27.0, 479.2).to(4, 699.4, 21.4, 479.2), null);
+		Actor hale = s.cast("hale", Where.map(646.0, 51.6, 477.9, -90.0F));
 		hale.pose = Actor.Pose.RIDE;
-		hale.ride(Track.from(648.0, 51.6, 473.6).to(32, 676.0, 51.6, 473.8).to(8, 681.6, 51.5, 473.9).to(12, 684.9, 51.0, 473.4).level(), null);
+		hale.ride(Track.from(646.0, 51.6, 477.9).to(32, 676.0, 51.6, 477.9).to(7, 681.4, 51.5, 477.8).to(12, 686.6, 51.0, 477.6).level(), null);
 	}
 
 	/** Off it, on his side, to where there is no more bridge. */
@@ -76,7 +72,7 @@ public final class Bridge {
 	public static void legs(VoyageSession s) {
 		Vehicles.off(s);
 		Vehicles.park(s, PARK);
-		s.tp(edge(0.7));
+		s.tp(BESIDE);
 		s.set("tmp.sits");
 
 		if (s.has("c2.hale.heard")) {
@@ -86,7 +82,7 @@ public final class Bridge {
 
 	/** Tamsin has come after them, in her own time. */
 	public static void tamsin(VoyageSession s) {
-		Where stop = Where.map(676.0, 51.45, 472.4, -96.0F);
+		Where stop = Where.map(675.6, 51.45, 477.9, -90.0F);
 		Actor speeder = s.cast("m3.speeder.tamsin", "speeder:4", stop);
 		speeder.attentive = false;
 		Actor tamsin = s.cast("tamsin", stop);
@@ -94,9 +90,9 @@ public final class Bridge {
 		tamsin.hold("");
 
 		if (!s.restored()) {
-			Track track = Track.from(640.0, 52.0, 474.0).to(34, 664.0, 51.6, 473.2).to(26, 676.0, 51.45, 472.4);
+			Track track = Track.from(640.0, 52.0, 477.9).to(34, 664.0, 51.6, 477.9).to(26, 675.6, 51.45, 477.9);
 			speeder.ride(track, null);
-			tamsin.ride(Track.from(640.0, 52.0, 474.0).to(34, 664.0, 51.6, 473.2).to(26, 676.0, 51.45, 472.4), null);
+			tamsin.ride(Track.from(640.0, 52.0, 477.9).to(34, 664.0, 51.6, 477.9).to(26, 675.6, 51.45, 477.9), null);
 			s.sound("voyage.speeder_loop", stop.at(), 1.2F, 0.9F);
 		}
 	}

@@ -87,6 +87,7 @@ kestrel^: Fünfundzwanzig sind dieselben. Zwei sind tot, schon länger. Es ist k
 kestrel^: Doch. Einer muss. | I have to. Somebody does.
 -> number
 @last
+~: Du rechnest mit, ob du willst oder nicht. | You do the sums whether you want to or not.
 * Das Haus am Kai. | The Quay House.
 * Das macht siebenundzwanzig. Es sind achtundzwanzig Plätze. | That makes twenty-seven. There are twenty-eight seats.
 kestrel^: Platz achtundzwanzig hat keinen Namen. Da steht nur: „Fünf Jahre. Gurt gekürzt.“ | Seat twenty-eight has no name. It just says: "Five years old. Belt shortened."

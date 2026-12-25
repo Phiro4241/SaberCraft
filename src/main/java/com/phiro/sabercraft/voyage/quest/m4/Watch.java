@@ -14,7 +14,7 @@ public final class Watch {
 	private static final List<String> WAYS = List.of("crane", "gate", "cliff");
 	private static final double FAR = 130.0;
 	private static final Sight SIGHT = new Sight("m4.saw.")
-			.add("crane", "fort.crane", -1.0, 17.0, 0.0, FAR, 3.6, 16, s -> says(s, "crane"))
+			.add("crane", s -> new net.minecraft.world.phys.Vec3(388.0, 122.6, 91.0), FAR, 3.6, 16, s -> says(s, "crane"))
 			.add("gate", "fort.gate", 1.0, 2.0, 0.0, FAR, 3.0, 16, s -> says(s, "gate"))
 			.add("cliff", "fort.cliff", 4.0, 0.0, 0.0, FAR, 4.0, 16, s -> says(s, "cliff"))
 			.add("wall", Watch::wall, FAR, 1.8, 14, s -> says(s, "wall"))

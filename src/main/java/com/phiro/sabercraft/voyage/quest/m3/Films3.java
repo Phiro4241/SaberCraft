@@ -101,25 +101,25 @@ public final class Films3 {
 					Vehicles.park(s, Bridge.PARK);
 					Bridge.falls(s);
 				})
-				.shot(52, Point.at(696.0, 56.0, 488.0), Point.at(668.0, 52.0, 473.6), Point.at(697.0, 55.0, 487.0), Point.at(684.0, 51.4, 473.8))
+				.shot(52, Point.at(697.0, 56.0, 491.0), Point.at(668.0, 52.0, 477.9), Point.at(698.0, 55.0, 490.0), Point.at(687.0, 51.4, 478.0))
 				.at(0, s -> s.sound("voyage.speeder_loop", Where.of("trench.bridge.mid").at(), 2.0F, 1.1F))
-				.at(40, Bridge::slides)
-				.shot(40, Point.at(706.0, 24.0, 484.0), Point.at(697.0, 40.0, 476.0), Point.at(706.4, 24.0, 484.6), Point.at(700.6, 22.0, 476.6))
+				.at(39, Bridge::slides)
+				.shot(34, Point.at(693.0, 20.6, 491.0), Point.at(693.0, 46.0, 478.6), Point.at(693.4, 20.6, 491.4), Point.at(698.6, 25.0, 479.2))
 				.fov(1.1)
-				.at(38, Bridge::hits)
-				.shot(96, Point.at(682.4, 51.7, 471.0), Point.near("hale", 0.0, 0.5, 0.0), Point.at(682.0, 51.9, 471.4), Point.near("hale", 0.0, 0.7, 0.0))
+				.at(30, Bridge::hits)
+				.shot(96, Point.at(683.8, 51.8, 476.7), Point.near("hale", 0.0, 0.4, 0.0), Point.at(683.5, 52.0, 476.9), Point.near("hale", 0.0, 0.7, 0.0))
 				.shake(0.15)
-				.at(18, s -> {
+				.at(20, s -> {
 					Actor hale = s.actor("hale");
 
 					if (hale != null) {
 						hale.stop();
-						hale.at(Bridge.edge(-0.6).step(0.0, 0.0, -0.9));
+						hale.at(Bridge.HIS.step(0.0, 0.0, -1.3));
 						hale.pose = Actor.Pose.KNEEL;
 						hale.act("kneelhurt");
 					}
 				})
-				.shot(150, Point.at(675.2, 52.7, 475.4), Point.at(690.0, 51.0, 473.0), Point.at(676.6, 52.6, 475.0), Point.at(690.0, 51.0, 473.0))
+				.shot(150, Point.at(678.6, 52.8, 477.0), Point.at(692.0, 51.0, 478.2), Point.at(680.2, 52.7, 477.2), Point.at(692.0, 51.0, 478.0))
 				.at(0, Bridge::sits)
 				.say(56, "hale", "m3.bridge.1")
 				.fadeOut(10);

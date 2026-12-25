@@ -58,6 +58,8 @@ public final class VoyageHud implements HudElement {
 	}
 
 	private static @Nullable Passing hint;
+	/** How high the lines low in the picture stand by now. */
+	private static float lift;
 	private static @Nullable Passing title;
 	private static final List<Passing> toasts = new ArrayList<>();
 	private static final List<Passing> lines = new ArrayList<>();
@@ -203,9 +205,13 @@ public final class VoyageHud implements HudElement {
 				goals(ink, partial, time);
 				marker(ink, client, width, height, partial, time);
 				things(ink, client, width, height, partial);
-				prompt(ink, client, partial);
+
+				if (!com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
+					prompt(ink, client, partial);
+				}
 			}
 
+			lift = SheetHud.thoughtHigh(ink);
 			hints(ink, partial);
 			passing(ink, client, width, height, partial, time);
 			ink.layer();
@@ -347,8 +353,14 @@ public final class VoyageHud implements HudElement {
 
 	private static void hints(GameInk ink, float partial) {
 		if (hint != null) {
-			HudArt.low(ink, com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)).getString(), in(hint, partial, 8.0F), SheetHud.thoughtHigh(ink));
+			low(ink, com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)).getString(), in(hint, partial, 8.0F));
 		}
+	}
+
+	/** A line low in the picture, over those that are there already. */
+	private static void low(GameInk ink, String words, float in) {
+		HudArt.low(ink, words, in, lift);
+		lift += SheetHud.high(ink, words);
 	}
 
 	private static void passing(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
@@ -421,7 +433,7 @@ public final class VoyageHud implements HudElement {
 		if (on == null || on[0] < 0.0F || on[0] > width || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
 			// Close by, but not in the picture (behind one on the saddle, beside one's field glass): one hears it all the same.
 			if (actor.distance < 8.0) {
-				HudArt.low(ink, name(actor).getString() + ": " + VoyageClient.text(line.key).getString(), in, SheetHud.thoughtHigh(ink));
+				low(ink, name(actor).getString() + ": " + VoyageClient.text(line.key).getString(), in);
 			}
 
 			return;

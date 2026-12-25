@@ -84,14 +84,14 @@ kestrel: Er liegt bei der Ärztin. Rippe, Schulter, Stolz. Zwei davon heilen. | 
 kestrel: Er hat sich den ganzen Weg bei mir bedankt. Es war furchtbar. | He thanked me the whole way. It was awful.
 -> people
 @left
-kestrel: Sie bringen ihn weg. Der Transport ist vor zehn Minuten gestartet. Station Dämmerung. | They're taking him away. The transport left ten minutes ago. Dusk Station.
+kestrel: Sie bringen ihn weg. Der Transport ist vor zehn Minuten gestartet. Station Dämmerung. | They're taking him away. The transport left ten minutes ago. Station Dusk.
 ~: Sie hat die Frequenz aufgeschrieben. Und den Kurs. Und die Uhrzeit. | She's written down the frequency. And the course. And the time.
 * Du wolltest ihn erschießen. | You wanted to shoot him.
 * Wir holen ihn. | We'll get him back.
 kestrel: Ich weiß, was ich wollte. | I know what I wanted.
 @people
-[c2.prisoners>=4] kestrel: Fünf Leute schlafen heute wieder zu Hause. Sefa hat ihr Buch aufgeschlagen und nur genickt. | Five people are sleeping at home again tonight. Sefa opened her book and just nodded.
-[c2.prisoners>=1, c2.prisoners<4] kestrel: Heute schläft in der Stadt jemand wieder zu Hause. Sefa hat es in ihr Buch geschrieben. Mit Uhrzeit. | Somebody in town is sleeping at home again tonight. Sefa wrote it in her book. With the time.
+[c2.prisoners>=5] kestrel: Fünf Leute schlafen heute wieder zu Hause. Sefa hat ihr Buch aufgeschlagen und nur genickt. | Five people are sleeping at home again tonight. Sefa opened her book and just nodded.
+[c2.prisoners>=1, c2.prisoners<5] kestrel: Heute schläft in der Stadt jemand wieder zu Hause. Sefa hat es in ihr Buch geschrieben. Mit Uhrzeit. | Somebody in town is sleeping at home again tonight. Sefa wrote it in her book. With the time.
 kestrel: Die Kleine zählt im Schlaf. Bis vierzehn. Dann von vorn. | The little one counts in her sleep. Up to fourteen. Then she starts again.
 * Lässt sie die Neun aus? | Does she skip the nine?
 * Alle zählen auf diesem Planeten. | Everybody on this planet counts.

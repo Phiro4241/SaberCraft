@@ -102,7 +102,12 @@ public final class SheetHud implements HudElement {
 
 	/** How much room a thought takes just now: hints stand above it. */
 	public static float thoughtHigh(Ink ink) {
-		return thought.isEmpty() ? 0.0F : ink.split(Words.of(thought), Math.min(320.0F, ink.width * 0.62F), Ink.TEXT).size() * 10.0F + 16.0F;
+		return thought.isEmpty() ? 0.0F : high(ink, Words.of(thought));
+	}
+
+	/** How much room such a line takes. */
+	public static float high(Ink ink, String words) {
+		return ink.split(words, Math.min(320.0F, ink.width * 0.62F), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
 	/** A line low in the picture, on a breath of dark glass. */

@@ -197,7 +197,7 @@ public final class Mission3 {
 				.until(s -> false);
 
 		quest.stage("bridge")
-				.at(s -> Where.of("trench.bridge.mid"))
+				.at(s -> Bridge.COMES)
 				.silent().held()
 				.hour(17.4, true).weather(0.0F)
 				.enter(s -> {
@@ -206,7 +206,7 @@ public final class Mission3 {
 				});
 
 		quest.stage("hale")
-				.at(s -> Where.map(677.4, 51.0, 474.0, -90.0F))
+				.at(s -> Bridge.COMES)
 				.held()
 				.hour(17.6, true).weather(0.0F)
 				.music("none")
@@ -219,7 +219,7 @@ public final class Mission3 {
 				.until("m3.hale.done");
 
 		quest.stage("legs")
-				.at(s -> Where.map(677.4, 51.0, 474.0, -90.0F))
+				.at(s -> Bridge.COMES)
 				.held()
 				.hour(18.7, true).weather(0.0F)
 				.music("music.voyage_hale")
