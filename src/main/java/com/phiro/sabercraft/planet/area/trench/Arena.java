@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.planet.area.trench;
 
+import net.minecraft.world.level.block.Blocks;
+
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -185,7 +187,7 @@ final class Arena {
 		c.prop("polyps", 739.8, Y, 372.6, 0, 9);
 		c.mark("ruin.climb", 741.4, 29, 354.6, 90);
 		// South: the crab's tunnel, seven wide, to the open canyon.
-		Rock.passage(c, 3.3, 5.4, 0.9, 752.0, Y, 390.0, 749.0, Y, 401.0, 738.0, Y, 415.0, 724.0, 19.5, 429.0, 712.0, 19, 437.0, 700.0, 19, 441.0);
+		Rock.passage(c, 3.3, 5.4, 0.9, 752.0, Y, 390.0, 749.0, Y, 401.0, 738.0, Y, 415.0, 724.0, 19.5, 429.0, 712.0, 19, 437.0, 702.0, 19, 441.0, 694.0, 20, 442.0);
 
 		for (double[] g : new double[][] {{750, 400}, {743, 409}, {733, 420}, {722, 430}, {711, 438}}) {
 			Rock.glow(c, g[0], Y + 2, g[1], 8);
@@ -196,13 +198,56 @@ final class Arena {
 		c.prop("crab_moult", 737.4, Y, 418.4, 20, 2);
 		c.prop("bones", 727.6, Y, 427.6, 20);
 		c.mark("ruin.tunnel", 749.6, Y, 399.0, 0);
-		c.mark("ruin.tunnel.out", 706.0, 19, 439.4, 90);
+		c.mark("ruin.tunnel.out", 692.5, c.ground(692.5, 442.5, 28), 442.5, 90);
+		// Its end lies under fallen rock until something opens it from within.
+		boulders(c, 703, 707, 434, 446, 18, 8);
+		c.overlay("ruin.tunnel.open", () -> c.fill(700, 19, 432, 710, 26, 448, (x, y, z) -> {
+			double t = Math.clamp((x + 0.5 - 712.0) / -10.0, 0.0, 1.0);
+			double off = Math.abs(z + 0.5 - (437.0 + 4.0 * t));
+			return off < 3.0 - Math.max(0, y - 21) * 0.5 && Rock.solid(c, x, y, z) ? Blocks.AIR.defaultBlockState() : null;
+		}));
 		// While they fight nobody leaves: rocks before every way.
 		c.overlay("ruin.arena.shut", () -> {
 			heap(c, 750, 754, 362, 364, Y, 6);
 			heap(c, 739, 742, 370, 373, Y, 6);
 			heap(c, 747, 756, 395, 398, Y, 7);
 		});
+	}
+
+	/** The way from the crab's cave to the Choir's balcony ends in a doorway in its wall (after the Choir is built). */
+	static void door(Canvas c) {
+		for (int x = 728; x <= 741; x++) {
+			for (int z = 349; z <= 356; z++) {
+				int m = Math.abs(z * 2 - 705) / 2;
+
+				for (int y = 27; y <= 34; y++) {
+					if (m <= 1 && y >= 29 && y < 33 - m / 2 || m == 1 && y == 29) {
+						if (!c.isAir(x, y, z)) {
+							c.air(x, y, z);
+						}
+					} else if (y == 28 && m <= 1) {
+						c.set(x, y, z, OsmaraBlocks.CHOIR_FLOOR);
+					} else if (x >= 731 && x <= 734 && m == 2 && y >= 29 && y < 33) {
+						c.set(x, y, z, OsmaraBlocks.CHOIR_PILLAR);
+					}
+				}
+			}
+		}
+
+		Rock.glow(c, 736, 31, 352, 11);
+	}
+
+	/** Fallen rock that closes a way. */
+	private static void boulders(Canvas c, int x0, int x1, int z0, int z1, int y, int high) {
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				for (int yy = y; yy < y + high; yy++) {
+					if (c.open(x, yy, z)) {
+						c.set(x, yy, z, Rock.stone(x, yy, z));
+					}
+				}
+			}
+		}
 	}
 
 	private static void heap(Canvas c, int x0, int x1, int z0, int z1, int y, int high) {

@@ -113,9 +113,9 @@ final class Ruins {
 	private static void gate(Canvas c) {
 		int z0 = 268;
 		// The rock before it is cut back to a court; its front stands at x 679.
-		Rock.carve(c, 664, Y - 1, 252, 679, 42, 285, (x, y, z) -> {
+		Rock.carve(c, 664, Y - 1, 252, 680, 42, 285, (x, y, z) -> {
 			double half = 10.0 - Math.max(0.0, 674.0 - x) * 0.5 + Rock.rough(x, y, z);
-			return Math.max(Math.max(Math.abs(z - 268.5) - half, x - 679.0), Math.max(Y - y, y - 39.5 - Rock.rough(x, 7, z) * 1.5));
+			return Math.max(Math.max(Math.abs(z - 268.5) - half, x - 680.0), Math.max(Y - y, y - 39.5 - Rock.rough(x, 7, z) * 1.5));
 		});
 
 		for (int dz = -11; dz <= 11; dz++) {
@@ -313,7 +313,7 @@ final class Ruins {
 		c.prop("motes", HX, Y + 4, HZ, 0, 3);
 		c.prop("motes", HX + 3, Y + 9, HZ - 3, 40, 5);
 		// Doors: the way in, and out of it to the east.
-		c.fill(690, Y, 266, 692, Y + 7, 270, (x, y, z) -> y - Y < 8 - Math.abs(z - 268) ? Blocks.AIR.defaultBlockState() : null);
+		c.fill(687, Y, 266, 692, Y + 7, 270, (x, y, z) -> y - Y < 8 - Math.abs(z - 268) ? Blocks.AIR.defaultBlockState() : null);
 		doorway(c, 713, 716, 268, "ruin.door1.open");
 		c.mark("ruin.hall1", HX - 6.6, Y, HZ, -90);
 		c.mark("ruin.door1", 711.5, Y, 268.5, -90);
@@ -423,8 +423,9 @@ final class Ruins {
 		bowl(c, 717.6, Y, 247.6, true);
 		c.prop("rubble", 720.0, Y, 262.4, 100);
 		c.prop("kelp_frond", 717.7, Y, 258.4, 100, 3);
-		Rock.glow(c, 719, Y + 3, 256, 9);
-		Rock.glow(c, 719, Y + 3, 267, 9);
+		Rock.glow(c, 719, Y + 3, 250, 11);
+		Rock.glow(c, 719, Y + 3, 258, 11);
+		Rock.glow(c, 719, Y + 3, 267, 11);
 		dust(c, 717, 246, 720, 270, Y, 0.18, 9);
 		// Into the long hall.
 		c.fill(721, Y, 246, 726, Y + 5, 251, (x, y, z) -> z >= 247 && z <= 250 && y < Y + 5 - (z == 247 || z == 250 ? 1 : 0) ? Blocks.AIR.defaultBlockState() : STONE);
@@ -511,6 +512,13 @@ final class Ruins {
 			Rock.glow(c, NX, Y + 11, z + 3, 10);
 		}
 
+		for (int z : new int[] {247, 253, 258, 264}) {
+			Rock.glow(c, NX, Y + 3, z, 12);
+			Rock.glow(c, 728 + z % 2 * 12, Y + 4, z, 11);
+		}
+
+		Rock.glow(c, NX, Y + 3, 281, 11);
+		Rock.glow(c, NX, Y + 3, 300, 12);
 		dust(c, x0, 245, x1, 283, Y, 0.2, 14);
 		c.prop("motes", 735, Y + 4, 275, 0, 9);
 		c.prop("motes", 733, Y + 5, 290, 0, 12);
@@ -632,7 +640,16 @@ final class Ruins {
 		c.prop("crystal_big", 754.4, bottom, 289.2, 60, 1);
 		c.prop("polyps", 749.0, bottom, 285.8, 0, 1);
 		Rock.glow(c, 751, bottom + 2, 288, 11);
-		c.mark("ruin.chasm", 730.5, bottom, 285.5, 0);
+
+		for (int x = 727; x <= 736; x++) {
+			for (int z = 283; z <= 286; z++) {
+				if (c.isAir(x, bottom, z) && z - 283 < 1.6 + Noise.hash(x, 6, z, 836) * 1.8) {
+					c.set(x, bottom - 1, z, Rock.stone(x, bottom - 1, z));
+				}
+			}
+		}
+
+		c.mark("ruin.chasm", 733.5, bottom, 284.5, 0);
 		c.mark("ruin.chasm.cave", 750.0, bottom, 288.5, -90);
 		c.prop("mist", 734, bottom + 0.6, 290, 0, 17);
 		Rock.glow(c, 731, bottom + 3, 292, 10);
@@ -722,23 +739,23 @@ final class Ruins {
 		c.mark("ruin.mirror.3", M3X + 0.4, Y, M2Z - 2.0, 0);
 
 		c.overlay("ruin.bridge.1", () -> {
-			mirror(c, "mirror_disc_lit", M1X, M1Z, -45);
+			turned(c, M1X, M1Z, -45, 1);
 			ray(c, M1X, M1Z + 0.6, 0, 14.0);
-			mirror(c, "mirror_disc_lit", M1X, M2Z, 178);
+			turned(c, M1X, M2Z, 178, 1);
 			way(c, M1X, 321, 0, 2);
 			Rock.glow(c, M1X + 1, Y + 1, 324, 12);
 			Rock.glow(c, M1X + 1, Y + 1, 330, 11);
 		});
 		c.overlay("ruin.bridge.2", () -> {
-			mirror(c, "mirror_disc_lit", M1X, M2Z, -135);
+			turned(c, M1X, M2Z, -135, 2);
 			ray(c, M1X + 0.6, M2Z, -90, 17.0);
-			mirror(c, "mirror_disc_lit", M3X, M2Z, 92);
+			turned(c, M3X, M2Z, 92, 1);
 			way(c, 747, M2Z, -90, 3);
 			Rock.glow(c, 750, Y + 1, M2Z + 1, 12);
 			Rock.glow(c, 757, Y + 1, M2Z + 1, 12);
 		});
 		c.overlay("ruin.bridge.3", () -> {
-			mirror(c, "mirror_disc_lit", M3X, M2Z, 45);
+			turned(c, M3X, M2Z, 45, 2);
 			ray(c, M3X, M2Z + 0.6, 0, 14.6);
 			way(c, M3X, 336, 0, 2);
 			Rock.glow(c, M3X - 1, Y + 1, 339, 12);
@@ -788,6 +805,21 @@ final class Ruins {
 
 	private static void mirror(Canvas c, String id, double x, double z, float yaw) {
 		c.prop(id, x, Y, z, yaw, 0);
+	}
+
+	/**
+	 * The same mirror in another position, for an overlay. A prop is seen while its anchor cell holds an anchor: every position of a
+	 * mirror hangs on a cell of its own (at the foot, one higher, one to the east) and takes away those of the positions before it.
+	 */
+	private static void turned(Canvas c, double x, double z, float yaw, int position) {
+		int ix = (int) x;
+		int iz = (int) z;
+
+		for (int i = 0; i < position; i++) {
+			c.set(ix, Y + i, iz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 9));
+		}
+
+		mirror(c, "mirror_disc_lit", x, z, yaw);
 	}
 
 	/** A ray at the height of the mirrors: from a point, the way it goes (yaw), its length. */

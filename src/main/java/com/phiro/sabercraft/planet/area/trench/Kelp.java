@@ -142,7 +142,7 @@ final class Kelp {
 		pool(c, 666.5, 283.5, 4.2);
 		pool(c, 641.5, 236.5, 4.0);
 		pool(c, 686.5, 303.5, 3.6);
-		pool(c, 657.0, 297.0, 3.2);
+		pool(c, 654.0, 290.0, 2.8);
 	}
 
 	/** Black still water, level with the lowest place of its rim. */

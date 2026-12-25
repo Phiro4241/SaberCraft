@@ -576,7 +576,7 @@ public final class Choir {
 		}
 
 		Rock.ledge(c, 1.6, 4, 9.0, (x, y, z) -> null, OsmaraBlocks.QUAY.slab(), 680, 6, 393, 672, 6.5, 396, 664, 9.5, 393, 660.5, 13, 386, 660, 17, 379.5);
-		c.mark("choir.depth", 674, 6.5, 395.5, 180);
+		c.mark("choir.depth", 679.5, c.ground(679.5, 393.3, 10), 393.3, 180);
 	}
 
 	// --- Light and air ---------------------------------------------------------------------------------
@@ -644,7 +644,7 @@ public final class Choir {
 	private static void things(Canvas c) {
 		// The stone he sits on: a drum of the broken pillar.
 		c.disc(690.5, Y, 376.5, 1.4, (x, y, z) -> OsmaraBlocks.CHOIR.slab());
-		c.mark("choir.stone", 690.5, Y + 0.5, 376.5, 0);
+		c.mark("choir.stone", 690.5, Y, 378.3, 180);
 		c.mark("choir.jorin", 690.5, Y, 374.0, 0);
 		c.mark("choir.thorne", 694.5, Y, 357.5, 40);
 		c.mark("choir.thorne.seat", x(150, 29.8), Y + 1, z(150, 29.8), in(150));
@@ -726,11 +726,18 @@ public final class Choir {
 		platforms(c);
 		depth(c);
 		pillars(c);
+
+		// (Nothing may hang on the cells where people stand.)
+		for (double[] at : new double[][] {{CX, CZ}, {690.5, 374.0}, {x(4.5 * 360.0 / TrenchProps.SINGERS, 21.0), z(4.5 * 360.0 / TrenchProps.SINGERS, 21.0)},
+				{x(16.5 * 360.0 / TrenchProps.SINGERS, 21.0), z(16.5 * 360.0 / TrenchProps.SINGERS, 21.0)}}) {
+			c.fill((int) at[0], Y, (int) at[1], (int) at[0], Y + 1, (int) at[1], Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 0));
+		}
+
 		inlay(c, "choir_inlay", 0.015);
 		things(c);
 		air(c);
 		later(c);
-		c.zone("area.choir", 640, 0, 306, 742, 70, 430, false);
+		c.zone("area.choir", 640, 0, 314, 742, 46, 430, false);
 		c.zone("in.choir", 648, 2, 317, 735, 50, 424, true);
 	}
 }

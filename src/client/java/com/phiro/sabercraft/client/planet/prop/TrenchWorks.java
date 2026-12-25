@@ -32,6 +32,8 @@ final class TrenchWorks {
 		PropModels.add("track_4", Kit.of(TrenchWorks::track));
 		PropModels.add("trestle_8", Kit.of(TrenchWorks::trestle));
 		PropModels.add("salt_wagon", Kit.of(TrenchWorks::wagon));
+		PropModels.add("salt_wagon_hung", Kit.of(TrenchWorks::hung));
+		PropModels.add("truss_fallen", Kit.of(TrenchWorks::fallen));
 		PropModels.add("dive_bell", Kit.of(TrenchWorks::bell));
 		PropModels.add("dive_helmet", Kit.of(TrenchWorks::helmet));
 		PropModels.add("dive_suit", Kit.of(TrenchWorks::suit));
@@ -338,6 +340,31 @@ final class TrenchWorks {
 
 				k.beam(xx, j * 4 + 0.3, zz, x, j * 4 + 4.1, z, 0.10, 0.08);
 			}
+		}
+	}
+
+	/** A side of the bridge that lies below: 0 leans with its western end up, 1 flat on the ground. */
+	private static void fallen(Kit k) {
+		if (k.v % 2 == 0) {
+			k.at(0, 2.4, 0, 0, 8, -34);
+		} else {
+			k.at(0, 0.3, -1.4, 0, 84, 3);
+		}
+
+		truss(k);
+		k.end();
+	}
+
+	/** A wagon half over an edge (that lies in the west), its eastern end down, held by a chain. */
+	private static void hung(Kit k) {
+		k.at(0.5, -0.5, 0, 0, 0, -38);
+		wagon(k);
+		k.end();
+		k.mat(CommonTiles.RUST, 0xFFB0A8A0);
+
+		for (int i = 0; i < 12; i++) {
+			double t = i / 12.0;
+			k.at(-3.6 + t * 2.4, 0.16 + t * t * 1.3, 0.2, 0, 90 * (i % 2), 0).box(-0.12, -0.03, -0.03, 0.12, 0.03, 0.03).end();
 		}
 	}
 

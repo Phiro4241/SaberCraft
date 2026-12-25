@@ -50,6 +50,33 @@ public final class Deep {
 		Ruins.build(c);
 		Choir.cave(c);
 		Choir.build(c);
+		Arena.door(c);
 		Kelp.build(c);
+		Bridge.build(c);
+		Wrecks.build(c);
+		names(c);
+	}
+
+	/** The zones along the canyon and the places of what can be found. */
+	private static void names(Canvas c) {
+		int[][] boxes = {{590, 20, 136, 642, 60, 200}, {606, 14, 200, 664, 54, 240}, {622, 4, 240, 712, 62, 326}, {700, 4, 234, 772, 44, 366}, {696, 4, 366, 774, 44, 446},
+				{614, 17, 316, 650, 36, 434}, {652, 6, 424, 750, 62, 560}, {696, 4, 556, 800, 46, 640}};
+
+		for (int[] b : boxes) {
+			c.zone("area.trench", b[0], b[1], b[2], b[3], b[4], b[5], false);
+		}
+
+		// The nest, the high ledge in the gorge, what is walled up, the gallery, the cave in the chasm, the island with the eye.
+		c.mark("find.trench.1", 663.0, c.ground(663.0, 269.5, 40), 269.5, 0);
+		c.mark("find.trench.2", 644.5, c.ground(644.5, 215.5, 48), 215.5, 90);
+		c.mark("find.trench.3", 720.4, Ruins.Y, 237.8, 0);
+		c.mark("find.trench.4", Ruins.HX + 9.6, Ruins.Y + 9, Ruins.HZ + 0.5, 90);
+		c.mark("find.trench.5", 753.6, 9, 288.0, 90);
+		c.mark("find.trench.6", 756.0, Ruins.Y, 314.6, 0);
+		// The freighter's engine room, the bottom of the abyss, the wagon at the end of the line, the hall of salt.
+		c.mark("find.trench.7", Wrecks.x(0.84, 2.7), 27, Wrecks.z(0.84, 2.7), 168);
+		c.mark("find.trench.8", 676.0, c.ground(676.0, 394.5, 12), 394.5, 180);
+		c.mark("find.trench.9", 743.0, c.ground(743.0, 477.6, 60), 477.6, 90);
+		c.mark("find.trench.10", 623.4, Descent.FOOT, 365.0, -90);
 	}
 }

@@ -87,6 +87,8 @@ public final class TrenchProps {
 		PropType.declare("truss_8", -4.0, 0, -0.15, 4.0, 3.0, 0.15);
 		PropType.declare("track_4", -2.0, 0, -1.25, 2.0, 0.12, 1.25);
 		PropType.declare("trestle_8");
+		PropType.declare("salt_wagon_hung", -1.2, -0.6, -1.0, 1.6, 1.4, 1.0);
+		PropType.declare("truss_fallen");
 		PropType.declare("salt_wagon", -1.8, 0, -1.1, 1.8, 2.1, 1.1);
 		PropType.declare("dive_bell", -1.2, 0, -1.2, 1.2, 2.9, 1.2);
 		PropType.declare("dive_helmet");
