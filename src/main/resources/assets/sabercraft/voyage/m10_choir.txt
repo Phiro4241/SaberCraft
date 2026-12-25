@@ -115,7 +115,7 @@ $m10.k.8 = Acht. | Eight.
 $m10.k.9 = Neun. | Nine.
 $m10.k.who = Und wer fehlt? | And who's missing?
 
-$m10.shell.1 = Bleib liegen. Gleich ist es still. Dann tut auch das nicht mehr weh. | Stay down. It'll be quiet in a moment. Then that won't hurt any more either.
+$m10.shell.1 = Wehr dich nicht. Gleich ist es still. Dann tut auch das nicht mehr weh. | Don't fight it. It'll be quiet in a moment. Then that won't hurt any more either.
 $m10.shell.2 = Ist das schon an? | Is it on yet?
 $m10.shell.3 = Sing, Kind. | Sing, child.
 $m10.shell.4 = Welche Strophe? | Which verse?

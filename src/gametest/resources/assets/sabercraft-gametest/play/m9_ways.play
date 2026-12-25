@@ -15,5 +15,5 @@ until tmp.m9.roar 12; key b 3; wait 20; shot m9w_2; wait 20
 until tmp.m9.roar 12; key b 3; wait 10; shot m9w_3; wait 20
 until tmp.m9.roar 12; key b 3; wait 14; shot m9w_4
 until tmp.m9.wall 5
-wait 60; draw; go dusk.laundry 5; bot 60 at:m9.ward
+draw; at 613 130 49 -90 0; bot 60 at:m9.ward; tally
 until at:m9.ward 30

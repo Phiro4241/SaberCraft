@@ -604,9 +604,14 @@ public final class Choir {
 				Rock.glow(c, 690.0, y + 3, 389.6, 15);
 			}
 
+			for (int y = 8; y <= 32; y += 8) {
+				Rock.glow(c, 690.0, y, 402.4, 15);
+			}
+
+			Rock.glow(c, 693.0, 20, 371.6, 12);
 			Rock.glow(c, 687.0, 20, 379.6, 12);
 			Rock.glow(c, 685.6, 20, 389.6, 12);
-			Rock.glow(c, 685.0, 18, 399.4, 13);
+			Rock.glow(c, 685.0, 17, 398.4, 15);
 		});
 		c.mark("choir.depth", 679.5, c.ground(679.5, 393.3, 10), 393.3, 180);
 	}
