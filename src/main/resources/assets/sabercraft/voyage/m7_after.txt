@@ -95,6 +95,7 @@ mira: Ich hatte es nicht geübt. Vielleicht lag es daran. | I hadn't practised i
 mira: Noch keine Stunde. Es kommt mir länger vor, seit ich nichts mehr verschweige. | Not even an hour. It feels longer now that I'm not keeping anything quiet.
 
 == m7.sefa.after
+[m7.boats<3] -> less
 ~: Das Hafenbuch liegt offen. Hundertsechsundzwanzig neue Zeilen, alle in der linken Spalte. | The harbour book is open. A hundred and twenty-six new lines, all in the left-hand column.
 sefa: Raus. Alle raus, keiner rein. Zum ersten Mal hoff ich, dass es so bleibt. | Out. All of them out, none in. For the first time I hope it stays that way.
 * Und die anderen? | And the others?
@@ -103,6 +104,16 @@ sefa: Siebenhundertachtundsiebzig. Einer davon spielt Mundharmonika. Es wird ein
 -> END
 @go
 sefa: Und wer schreibt dann auf, dass ich weg bin? | And who'd write down that I'd left?
+-> END
+@less
+~: Das Hafenbuch liegt offen. Links stehen die neuen Zeilen. Einige sind wieder durchgestrichen, sehr sauber, mit Lineal. | The harbour book is open. The new lines are on the left. Some of them have been crossed out again, very neatly, with a ruler.
+sefa: Nicht alle sind durchgekommen. Wer umgekehrt ist, ist heil runter. Nass, wütend und heil. | Not all of them got through. The ones who turned back got down in one piece. Wet, furious and in one piece.
+* Das war meine Schuld. | That was my fault.
+* Und jetzt? | And now? -> now
+sefa: Ich hab eine Spalte für raus und eine für rein. Für Schuld hab ich keine. | I've a column for out and a column for in. I haven't got one for fault.
+-> END
+@now
+sefa: Jetzt sitzen sie bei Bexa und erzählen, wie knapp es war. Es wird mit jeder Suppe knapper. | Now they're sitting at Bexa's telling everyone how close it was. It gets closer with every bowl.
 
 == m7.kestrel.after
 ~: Sie hat einen Lautsprecher abmontiert und ihm den Rücken zugedreht. | She's taken down a loudspeaker and turned her back on it.

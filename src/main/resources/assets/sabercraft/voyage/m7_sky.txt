@@ -108,7 +108,9 @@ mira^: Dann müssen Sie ihr noch einmal schreiben, Sir. | Then you'll have to wr
 vane: Ja. | Yes.
 ~: Es dauert einen Moment, bis er weiterredet. | It takes him a moment to go on.
 vane: Sehr gern. | With great pleasure.
-vane: Ihre Boote liegen bei mir längsseits. Es gibt Suppe, offenbar bringen sie eigene mit. Mit diesem Gespräch hat das nichts zu tun. | Your boats are alongside. They're being given soup, although it seems they've brought their own. That has nothing to do with this conversation.
+[m7.boats>=3] vane: Ihre Boote liegen bei mir längsseits. Es gibt Suppe, offenbar bringen sie eigene mit. Mit diesem Gespräch hat das nichts zu tun. | Your boats are alongside. They're being given soup, although it seems they've brought their own. That has nothing to do with this conversation.
+[m7.boats<3] vane: Was von Ihren Booten durchgekommen ist, liegt bei mir längsseits. Es gibt Suppe. Auf das, was umgekehrt ist, wird nicht geschossen. Mit diesem Gespräch hat das nichts zu tun. | Such of your boats as got through are alongside. They're being given soup. Whatever turned back will not be fired on. That has nothing to do with this conversation.
+[m7.taken] vane: Eines hatte die Zollfeste am Haken. Ich habe darum gebeten. Nicht sehr höflich. | The Customs Fort had one on a hook. I asked for it. Not very politely.
 vane: Um zwölf Uhr brenne ich den Graben aus. Sagen Sie mir, warum nicht. | At twelve o'clock I burn out the Trench. Tell me why I shouldn't.
 @case
 + Weil da unten neunhundertvier Leute wohnen. | Because nine hundred and four people live down there. -> people

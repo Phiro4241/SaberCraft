@@ -75,11 +75,22 @@ public final class Sortie {
 		radio.must("harpoon", "dax", "m7.s2.harpoon", "kesh", "m7.s2.harpoon2");
 		radio.must("harpoon.cut", "dax", "m7.s2.cut");
 		radio.must("boat.taken", "dax", "m7.s2.taken");
+		fight.on("boat.taken", () -> s.set("tmp.taken"));
+		fight.on("again", () -> {
+			s.unset("tmp.taken");
+			s.unset("tmp.out");
+		});
 		fight.on("boat.through", () -> radio.say("sefa", "m7.s2.out" + Math.min(3, s.add("tmp.out", 1))));
 
 		for (int i = 0; i <= 3; i++) {
 			int n = i;
-			fight.on("boats." + i, () -> s.count("m7.boats", n));
+			fight.on("boats." + i, () -> {
+				s.count("m7.boats", n);
+
+				if (s.has("tmp.taken")) {
+					s.set("m7.taken");
+				}
+			});
 		}
 
 		// Three ships that waited.
