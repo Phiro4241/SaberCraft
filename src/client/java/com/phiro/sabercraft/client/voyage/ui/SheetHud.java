@@ -17,7 +17,7 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
  * Phase 34: what the screens' own things leave on the picture while one walks: a thought written low
  * in it (what is read or looked at), and the ember of the hand lamp while it burns.
  */
-final class SheetHud implements HudElement {
+public final class SheetHud implements HudElement {
 	private static String thought = "";
 	private static int thoughtAge;
 	private static int thoughtLong;
@@ -95,6 +95,11 @@ final class SheetHud implements HudElement {
 		}
 
 		ink.layer();
+	}
+
+	/** How much room a thought takes just now: hints stand above it. */
+	public static float thoughtHigh(Ink ink) {
+		return thought.isEmpty() ? 0.0F : ink.split(Words.of(thought), Math.min(320.0F, ink.width * 0.62F), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
 	/** A line low in the picture, on a breath of dark glass. */

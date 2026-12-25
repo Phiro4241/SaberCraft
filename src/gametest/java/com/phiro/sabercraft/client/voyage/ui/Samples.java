@@ -17,6 +17,7 @@ final class Samples {
 	static Sheet sheet(String name, String how, SheetPreview host) {
 		return switch (name) {
 			case "icons" -> new IconSheet();
+			case "hud" -> new HudSheet(how);
 			case "chart", "journal", "finds", "abilities", "looks" -> {
 				host.state(state(how));
 				Book.told(chart(how));
@@ -293,6 +294,46 @@ final class Samples {
 	}
 
 	/** All signs, large and small. */
+	/** What stands over the world while one walks: {@code goals}, {@code title}, {@code voices}, {@code hold}. */
+	private static final class HudSheet extends Sheet {
+		private final String how;
+
+		HudSheet(String how) {
+			this.how = how;
+		}
+
+		@Override
+		protected void draw() {
+			HudArt.goals(this.ink, "Aschenflut", "Sprich mit den Leuten am Kai und finde heraus, wer das Boot zuletzt gesehen hat.",
+					List.of("Die Hafenmeisterin", "Der Fischer am Ende der langen Mole", "Jemand im Lampenkeller"), new boolean[] {true, false, false},
+					Math.clamp(1.0F - (this.time - 0.6F) * 0.5F, 0.0F, 1.0F), this.time);
+			float in = Math.clamp(this.time, 0.0F, 1.0F);
+
+			switch (this.how) {
+				case "title" -> {
+					HudArt.title(this.ink, "Der Leuchtturm", "Ein Licht, das niemand mehr anzündet.", in, this.time);
+					HudArt.toast(this.ink, "chart", "Entdeckt", "Der alte Kai", in, this.time);
+				}
+				case "long" -> HudArt.title(this.ink, "Zwischen den Lampen der Nacht und dem Meer", "Mission 3. Zwei Leute am Ende der Mole, und keiner von beiden will zuerst reden.", in, this.time);
+				case "voices" -> {
+					float y = HudArt.radio(this.ink, "M31", "Ich will nicht drängen. Aber die Flut ist schneller als du, und sie hat bessere Laune.", 0xE8C860, 9.0F, in, this.time);
+					HudArt.radio(this.ink, "Kom", "Verstanden.", 0x8CC0FF, y, in, this.time);
+					HudArt.bark(this.ink, this.ink.width * 0.42F, this.ink.height * 0.4F, List.of("Heute Nacht kommt Nebel.", "Merk es dir."), 1.0F);
+					HudArt.bark(this.ink, 20.0F, this.ink.height * 0.75F, List.of("Frischer als dein Mantel!"), 0.6F);
+					HudArt.gain(this.ink, "credits", "+120 Credits", Sheet.LAMP, this.ink.height - 70.0F, in, this.time);
+					HudArt.gain(this.ink, "resonance", "+1 Resonanz", Sheet.TEAL, this.ink.height - 85.0F, in, this.time);
+				}
+				default -> {
+					HudArt.prompt(this.ink, "Rechte Maustaste", "Lampe entzünden", true, 0.63F);
+					HudArt.marker(this.ink, this.ink.width * 0.3F, this.ink.height * 0.4F, true, "84 m", 0.85F, this.time);
+					HudArt.marker(this.ink, this.ink.width - 16.0F, this.ink.height * 0.5F, false, "212 m", 0.7F, this.time);
+					HudArt.low(this.ink, "Halte [H], um die Handlampe zu heben. Im Nebel hält sie manches fern.", in, 0.0F);
+					HudArt.toast(this.ink, "done", "Aufgabe erledigt", "Vierzig Fässer, ein Loch und die Frage, wer es gebohrt hat", in, this.time);
+				}
+			}
+		}
+	}
+
 	private static final class IconSheet extends Glass {
 		@Override
 		protected void draw() {

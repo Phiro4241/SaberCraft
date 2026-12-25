@@ -1,0 +1,306 @@
+package com.phiro.sabercraft.client.voyage.ui;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Phase 34: how the words over the walked world look (drawn by {@code VoyageHud}): breaths of dark
+ * glass without frames, thin salt lines, small lamps. The same pen as the screens, so that both are
+ * of one hand; and it can be looked at without the game.
+ */
+public final class HudArt {
+	private HudArt() {
+	}
+
+	/** A breath of dark glass from the right edge, or from the left one. */
+	private static void breath(Ink ink, float x0, float y0, float x1, float y1, float strong, boolean right) {
+		int mid = Ink.tone(0x04141A, strong);
+		int none = Ink.tone(0x04141A, 0.0F);
+		float soft = Math.min(40.0F, (x1 - x0) * 0.4F);
+
+		if (right) {
+			ink.sweep(x0, y0, x0 + soft, y1, none, mid);
+			ink.fill(x0 + soft, y0, x1, y1, mid);
+		} else {
+			ink.fill(x0, y0, x1 - soft, y1, mid);
+			ink.sweep(x1 - soft, y0, x1, y1, mid, none);
+		}
+	}
+
+	/**
+	 * What is to be done, at the top right: the task on a plumb line, its parts as beads on it.
+	 * {@code fresh}: 1 when it has just changed, then down to 0.
+	 */
+	public static void goals(Ink ink, String title, String goal, List<String> parts, boolean[] done, float fresh, float time) {
+		float wide = Math.min(176.0F, ink.width * 0.34F);
+		List<String> rows = ink.split(goal, wide, Ink.TEXT);
+		List<List<String>> lists = new ArrayList<>();
+		float w = ink.width(title, Ink.TEXT);
+		float h = 12.0F + rows.size() * 10.0F;
+
+		for (String row : rows) {
+			w = Math.max(w, ink.width(row, Ink.TEXT));
+		}
+
+		for (String part : parts) {
+			List<String> some = ink.split(part, wide - 4.0F, Ink.TEXT);
+			lists.add(some);
+			h += some.size() * 10.0F + 2.0F;
+
+			for (String row : some) {
+				w = Math.max(w, ink.width(row, Ink.TEXT) + 4.0F);
+			}
+		}
+
+		float x = ink.width - w - 9.0F;
+		float line = x - 8.5F;
+		float y = 9.0F;
+		breath(ink, line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F, 0.62F, true);
+
+		if (fresh > 0.0F) {
+			// A light goes through it once, when something is new.
+			float at = line - 30.0F + (1.0F - fresh) * (w + 90.0F);
+			ink.clip(line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F);
+			int light = Ink.tone(Sheet.LAMP, 0.34F * Math.min(1.0F, fresh * 2.5F));
+			ink.sweep(at - 46.0F, y - 6.0F, at, y + h + 3.0F, Ink.tone(Sheet.LAMP, 0.0F), light);
+			ink.sweep(at, y - 6.0F, at + 14.0F, y + h + 3.0F, light, Ink.tone(Sheet.LAMP, 0.0F));
+			ink.unclip();
+		}
+
+		float breathing = 0.75F + 0.25F * (float) Math.sin(time * 1.7F);
+		ink.glow(line, y + 3.5F, 8.0F, Ink.tone(Sheet.LAMP, 0.22F * breathing + 0.3F * fresh));
+		ink.down(line - ink.dot / 2.0F, y + 7.0F, y + h - 3.0F, Ink.tone(Sheet.SALT, 0.34F));
+		ink.diamond(line, y + 3.5F, 3.0F, Ink.tone(Sheet.LAMP, 0.95F));
+		ink.text(title, x, y, Ink.tone(Sheet.LAMP, 1.0F), Ink.TEXT);
+		float at = y + 12.0F;
+
+		for (String row : rows) {
+			ink.text(row, x, at, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
+			at += 10.0F;
+		}
+
+		for (int i = 0; i < lists.size(); i++) {
+			at += 2.0F;
+
+			if (done[i]) {
+				ink.diamond(line, at + 3.5F, 2.6F, Ink.tone(Sheet.GOOD, 0.9F));
+			} else {
+				ink.diamond(line, at + 3.5F, 2.9F, Ink.tone(Sheet.SALT, 0.85F));
+				ink.diamond(line, at + 3.5F, 1.8F, Ink.tone(0x04141A, 1.0F));
+			}
+
+			for (String row : lists.get(i)) {
+				ink.text(row, x + 4.0F, at, done[i] ? Ink.tone(Sheet.DIM, 0.85F) : Ink.tone(0xBDCFCB, 1.0F), Ink.TEXT);
+				at += 10.0F;
+			}
+		}
+	}
+
+	/** What the use key does now, under the crosshair; what must be held fills a ring round it. */
+	public static void prompt(Ink ink, String key, String words, boolean hold, float held) {
+		float cx = ink.width / 2.0F;
+		float cy = ink.height / 2.0F;
+		float keyWide = Math.max(13.0F, ink.width(key, Ink.TEXT) + 8.0F);
+		float wide = keyWide + 6.0F + ink.width(words, Ink.TEXT);
+		float x = Math.round(cx - wide / 2.0F);
+		float y = cy + 18.0F;
+		int mid = Ink.tone(0x04141A, 0.66F);
+		int none = Ink.tone(0x04141A, 0.0F);
+		ink.sweep(x - 22.0F, y - 4.0F, x - 2.0F, y + 11.0F, none, mid);
+		ink.fill(x - 2.0F, y - 4.0F, x + wide + 2.0F, y + 11.0F, mid);
+		ink.sweep(x + wide + 2.0F, y - 4.0F, x + wide + 22.0F, y + 11.0F, mid, none);
+		ink.glass(x, y - 2.0F, x + keyWide, y + 9.0F, 2.0F, Ink.tone(Sheet.LAMP, 0.26F + 0.3F * held), Ink.tone(Sheet.EMBER, 0.16F + 0.3F * held));
+		ink.edge(x, y - 2.0F, x + keyWide, y + 9.0F, 2.0F, Ink.tone(Sheet.LAMP, 0.85F));
+		ink.middle(key, x + keyWide / 2.0F, y, Ink.tone(0xFFE2B0, 1.0F), Ink.TEXT);
+		ink.text(words, x + keyWide + 6.0F, y, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
+
+		if (hold) {
+			ink.arc(cx, cy, 10.0F, 0.0F, 360.0F, 1.0F, Ink.tone(Sheet.SALT, 0.30F));
+
+			for (int i = 0; i < 4; i++) {
+				double turn = Math.PI / 2.0 * i;
+				float dx = (float) Math.cos(turn);
+				float dy = (float) Math.sin(turn);
+				ink.line(cx + dx * 10.0F, cy + dy * 10.0F, cx + dx * 12.5F, cy + dy * 12.5F, 0.8F, Ink.tone(Sheet.SALT, 0.45F));
+			}
+		}
+
+		if (held > 0.0F) {
+			float end = 270.0F + 360.0F * held;
+			ink.arc(cx, cy, 10.0F, 270.0F, end, 2.0F, Ink.tone(Sheet.LAMP, 0.95F));
+			double turn = Math.toRadians(end);
+			ink.glow(cx + 10.0F * (float) Math.cos(turn), cy + 10.0F * (float) Math.sin(turn), 6.0F, Ink.tone(Sheet.LAMP, 0.7F));
+		}
+	}
+
+	/** Something found, met, done: a small plate from the left edge. */
+	public static void toast(Ink ink, String icon, String kind, String words, float in, float time) {
+		List<String> rows = ink.split(words, Math.min(190.0F, ink.width * 0.42F), Ink.TEXT);
+		float w = ink.width(kind, Ink.TEXT);
+
+		for (String row : rows) {
+			w = Math.max(w, ink.width(row, Ink.TEXT));
+		}
+
+		float h = 20.0F + rows.size() * 10.0F;
+		float y = Math.round(ink.height / 3.0F);
+		float slow = 1.0F - (1.0F - in) * (1.0F - in);
+		ink.push().move((slow - 1.0F) * 34.0F, 0.0F).pale(in);
+		breath(ink, 0.0F, y, 30.0F + w + 34.0F, y + h, 0.68F, false);
+		ink.sweep(0.0F, y, 30.0F + w, y + ink.dot, Ink.tone(Sheet.LAMP, 0.7F), Ink.tone(Sheet.LAMP, 0.0F));
+		ink.sweep(0.0F, y + h - ink.dot, 30.0F + w, y + h, Ink.tone(Sheet.SALT, 0.35F), Ink.tone(Sheet.SALT, 0.0F));
+		float my = y + h / 2.0F;
+		ink.glow(15.0F, my, 15.0F, Ink.tone(Sheet.LAMP, 0.20F + 0.05F * (float) Math.sin(time * 2.0F)));
+		Icons.draw(ink, icon, 7.5F, my - 7.5F, 15.0F, Ink.tone(Sheet.LAMP, 1.0F), time);
+		ink.text(kind, 29.0F, y + 5.0F, Ink.tone(Sheet.LAMP, 0.95F), Ink.TEXT);
+
+		for (int i = 0; i < rows.size(); i++) {
+			ink.text(rows.get(i), 29.0F, y + 16.0F + i * 10.0F, Ink.tone(Sheet.WORDS, 1.0F), Ink.TEXT);
+		}
+
+		ink.pop();
+	}
+
+	/** Large engraved words in the upper third, a plumb line under them, and smaller ones below. */
+	public static void title(Ink ink, String words, @Nullable String under, float in, float time) {
+		float slow = in * in * (3.0F - 2.0F * in);
+		float size = 2.0F;
+		float air = 3.0F;
+
+		while (size > 1.0F && ink.engravedWidth(words, size, air) > ink.width - 60.0F) {
+			size -= 0.25F;
+			air = Math.max(1.0F, air - 0.5F);
+		}
+
+		boolean tall = ink.engravedWidth(words, size, air) > ink.width - 24.0F;
+		float w = tall ? Math.min(ink.width - 24.0F, ink.width(words, 1.5F)) : ink.engravedWidth(words, size, air);
+		float cx = ink.width / 2.0F;
+		float y = Math.round(ink.height * 0.24F);
+		List<String> rows = under == null || under.isEmpty() ? List.of() : ink.split(under, Math.min(320.0F, ink.width - 60.0F), Ink.TEXT);
+		float high = size * 9.0F;
+		float low = y + high + 12.0F + rows.size() * 11.0F;
+		int none = Ink.tone(0x04141A, 0.0F);
+		int mid = Ink.tone(0x04141A, 0.50F * slow);
+		ink.fall(0.0F, y - 26.0F, ink.width, y - 4.0F, none, mid);
+		ink.fill(0.0F, y - 4.0F, ink.width, low, mid);
+		ink.fall(0.0F, low, ink.width, low + 26.0F, mid, none);
+		int argb = Ink.tone(0xF4EFE4, slow);
+
+		if (tall) {
+			List<String> parts = ink.split(words, ink.width - 24.0F, 1.0F);
+
+			for (int i = 0; i < parts.size(); i++) {
+				ink.middle(parts.get(i), cx, y + high - 9.0F - (parts.size() - 1 - i) * 10.0F, argb, 1.0F);
+			}
+		} else {
+			ink.engraved(words, cx - w / 2.0F, y, argb, size, air);
+		}
+
+		float half = (w / 2.0F + 26.0F) * (0.3F + 0.7F * slow);
+		float line = y + high + 4.0F;
+		ink.thread(cx - half, cx + half, line, Ink.tone(Sheet.LAMP, 0.8F * slow));
+		ink.glow(cx, line, 11.0F, Ink.tone(Sheet.LAMP, 0.4F * slow));
+		ink.diamond(cx, line + ink.dot / 2.0F, 2.6F, Ink.tone(Sheet.LAMP, slow));
+		float at = line + 9.0F;
+
+		for (String row : rows) {
+			ink.middle(row, cx, at, Ink.tone(0xC2D0CE, slow), Ink.TEXT);
+			at += 11.0F;
+		}
+	}
+
+	/** A voice in the ear, at the top left. Returns where the next one may begin. */
+	public static float radio(Ink ink, String name, String words, int colour, float y, float in, float time) {
+		float wide = Math.min(220.0F, ink.width * 0.40F);
+		List<String> rows = ink.split(words, wide, Ink.TEXT);
+		float w = ink.width(name, Ink.TEXT) + 22.0F;
+
+		for (String row : rows) {
+			w = Math.max(w, ink.width(row, Ink.TEXT));
+		}
+
+		float h = 15.0F + rows.size() * 10.0F;
+		ink.push().pale(in);
+		breath(ink, 0.0F, y - 2.0F, 14.0F + w + 34.0F, y + h, 0.64F, false);
+		int tint = Ink.tone(colour, 0.95F);
+		ink.fill(0.0F, y - 2.0F, 1.5F, y + h, tint);
+		ink.text(name, 9.0F, y + 2.0F, tint, Ink.TEXT);
+		float at = 9.0F + ink.width(name, Ink.TEXT) + 7.0F;
+
+		for (int i = 0; i < 6; i++) {
+			// The voice as a few strokes that move.
+			float tall = 1.0F + 3.2F * (float) Math.abs(Math.sin(time * (5.0F + i * 1.3F) + i * 1.9F));
+			ink.line(at + i * 2.6F, y + 5.6F - tall, at + i * 2.6F, y + 5.6F + tall, 0.9F, Ink.tone(colour, 0.62F));
+		}
+
+		for (int i = 0; i < rows.size(); i++) {
+			ink.text(rows.get(i), 9.0F, y + 13.0F + i * 10.0F, Ink.tone(0xD6E6EC, 1.0F), Ink.TEXT);
+		}
+
+		ink.pop();
+		return y + h + 6.0F;
+	}
+
+	/** Something added, at the lower right. */
+	public static void gain(Ink ink, String icon, String words, int colour, float y, float in, float time) {
+		float w = ink.width(words, Ink.TEXT);
+		float x = ink.width - 11.0F - w + (1.0F - in) * 14.0F;
+		ink.push().pale(in);
+		breath(ink, x - 44.0F, y - 3.0F, ink.width, y + 10.0F, 0.5F, true);
+		Icons.draw(ink, icon, x - 14.5F, y - 1.9F, 11.0F, Ink.tone(colour, 1.0F), time);
+		ink.text(words, x, y, Ink.tone(colour, 1.0F), Ink.TEXT);
+		ink.pop();
+	}
+
+	/** The way: a small lamp where it is, or at the edge with a pointer to the side one has to turn to. */
+	public static void marker(Ink ink, float x, float y, boolean seen, String far, float strong, float time) {
+		float beat = 0.5F + 0.5F * (float) Math.sin(time * 2.4F);
+		ink.push().pale(strong);
+		ink.glow(x, y, 9.0F + 2.0F * beat, Ink.tone(Sheet.LAMP, 0.38F));
+		ink.diamond(x, y, 5.0F, Ink.tone(0x04141A, 0.7F));
+		ink.path(new float[] {x, y - 5.0F, x + 5.0F, y, x, y + 5.0F, x - 5.0F, y}, true, 1.0F, Ink.tone(Sheet.LAMP, 1.0F));
+		ink.diamond(x, y, 2.0F, Ink.tone(Sheet.LAMP, 1.0F));
+
+		if (!seen) {
+			float side = x < ink.width / 2.0F ? -1.0F : 1.0F;
+			float tip = x + side * (10.0F + beat);
+			ink.path(new float[] {tip - side * 3.0F, y - 3.5F, tip, y, tip - side * 3.0F, y + 3.5F}, false, 1.2F, Ink.tone(Sheet.LAMP, 0.9F));
+		}
+
+		ink.middle(far, x, y + 8.0F, Ink.tone(Sheet.WORDS, 0.95F), Ink.TEXT);
+		ink.pop();
+	}
+
+	/** What someone near says, over their head ({@code y}: the lower edge). */
+	public static void bark(Ink ink, float x, float y, List<String> rows, float strong) {
+		float w = 0.0F;
+
+		for (String row : rows) {
+			w = Math.max(w, ink.width(row, Ink.TEXT));
+		}
+
+		float h = rows.size() * 10.0F;
+		float cx = Math.clamp(x, w / 2.0F + 9.0F, Math.max(w / 2.0F + 9.0F, ink.width - w / 2.0F - 9.0F));
+		float top = Math.max(7.0F, y - h - 7.0F);
+		ink.push().pale(strong);
+		int glass = Ink.tone(0x04141A, 0.62F);
+		ink.glass(cx - w / 2.0F - 6.0F, top - 4.0F, cx + w / 2.0F + 6.0F, top + h + 2.0F, 3.0F, glass, glass);
+		float tip = Math.clamp(x, cx - w / 2.0F, cx + w / 2.0F);
+		ink.quad(tip - 3.5F, top + h + 2.0F, glass, tip + 3.5F, top + h + 2.0F, glass, tip, top + h + 6.0F, glass, tip, top + h + 6.0F, glass);
+
+		for (int i = 0; i < rows.size(); i++) {
+			ink.middle(rows.get(i), cx, top + i * 10.0F, Ink.tone(0xE8F0EC, 1.0F), Ink.TEXT);
+		}
+
+		ink.pop();
+	}
+
+	/** A line low in the picture: a hint, or a thought. {@code lift}: how much higher than usual. */
+	public static void low(Ink ink, String words, float in, float lift) {
+		ink.push().move(0.0F, -lift);
+		SheetHud.thought(ink, words, in);
+		ink.pop();
+	}
+}
