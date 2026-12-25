@@ -229,7 +229,7 @@ public final class Lantern {
 
 		s.fade(8, 6, 14, "");
 		s.after(9, () -> {
-			s.tp(Where.map(469.1, 113.0, 229.0, 33.0F));
+			s.tp(Where.map(470.65, 113.0, 228.35, 49.0F));
 			s.cast("wenna", "light.table.seat2").pose(Actor.Pose.SIT).act("pour").hold("mug");
 			s.sound("voyage.cup_down", Where.of("light.table").at(), 0.9F, 1.0F);
 		});
