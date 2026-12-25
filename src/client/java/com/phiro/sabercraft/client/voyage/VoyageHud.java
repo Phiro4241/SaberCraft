@@ -472,10 +472,13 @@ public final class VoyageHud implements HudElement {
 		Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(actor.x, actor.y + actor.def.height() * actor.def.scale() + 0.35, actor.z);
 		float[] on = project(client, at, width, height);
 
-		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
-			// Close by, but not in the picture (behind one on the saddle, beside one's field glass): one hears it all the same.
+		boolean under = on != null && title != null && on[1] < height * 0.5F;
+
+		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || under || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
+			// Close by, but not in the picture (behind one on the saddle, beside one's field glass, under a title): one hears it all the same.
 			if (far || actor.distance < 8.0) {
-				low(ink, name(actor).getString() + ": " + VoyageClient.text(line.key).getString(), in);
+				String name = tag.getStringOr("name", "");
+				low(ink, (Script.has(name) ? VoyageClient.text(name) : name(actor)).getString() + ": " + VoyageClient.text(line.key).getString(), in);
 			}
 
 			return;

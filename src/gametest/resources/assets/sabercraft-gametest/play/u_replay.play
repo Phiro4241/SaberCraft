@@ -42,6 +42,7 @@ ui replay m5; expect at:m5.light
 ui finish m5; wait 100; ui replay -; expect chapter2.done
 ui chapters; ui press chapters; ui press missions.2; ui press mission.m10; wait 5; ui press play
 wait 60; skip; wait 40; ui replay m10; expect at:m10.farewell
-run set c2.jorin.deep; stage m10.pages; skip; wait 160
+run set c2.jorin.deep
+stage m10.pages; skip; wait 160
 ui replay -; expect chapter2.done, c2.jorin.home, !c2.jorin.deep
 tp town.square; wait 60; shot uR_after; log

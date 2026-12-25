@@ -119,7 +119,7 @@ public final class Films5 {
 				.at(2, s -> Kit.hands(s, true))
 				.at(24, s -> Kit.hands(s, false))
 				.show(24, s -> s.sound("voyage.cloth_flap", null, 0.6F, 1.0F))
-				.shot(128, Point.by("mother", -1.6, 1.3, 5.2), Point.by("mother", 0.0, 2.0, 1.6), Point.by("mother", -1.3, 1.4, 4.8), Point.by("mother", 0.0, 2.2, 1.6)).fov(0.7)
+				.shot(128, Point.by("mother", 0.5, 3.0, 6.2), Point.by("mother", 0.0, 2.3, 1.6), Point.by("mother", 0.2, 3.1, 5.4), Point.by("mother", 0.0, 2.4, 1.6)).fov(0.7)
 				.at(10, s -> with(s, "mother", a -> a.act("")))
 				.show(26, s -> s.sound("voyage.breath", Mother.LAST.at(), 1.6F, 0.4F))
 				.say(16, "", "m5.mother.spared");

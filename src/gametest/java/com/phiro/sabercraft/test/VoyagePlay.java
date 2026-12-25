@@ -979,7 +979,9 @@ public final class VoyagePlay {
 			talk.goForTest(answer);
 		});
 
-		for (int i = 0; i < 40; i++) {
+		int begun = this.clock();
+
+		for (int i = 0; i < 400 && this.clock() - begun < 40; i++) {
 			this.context.waitTick();
 
 			if (TalkScreen.linesForTest() != before || !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
@@ -992,7 +994,9 @@ public final class VoyagePlay {
 
 	/** Waits until somebody speaks to the player. */
 	private void heard(int most) {
-		for (int i = 0; i < most; i++) {
+		int begun = this.clock();
+
+		for (int i = 0; i < most * 6 && this.clock() - begun < most; i++) {
 			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
 				return;
 			}
@@ -1027,7 +1031,9 @@ public final class VoyagePlay {
 
 	/** Waits until somebody speaks to the player. */
 	private void talking(int most) {
-		for (int i = 0; i < most; i++) {
+		int begun = this.clock();
+
+		for (int i = 0; i < most * 6 && this.clock() - begun < most; i++) {
 			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
 				return;
 			}

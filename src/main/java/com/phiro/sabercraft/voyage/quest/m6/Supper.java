@@ -1,5 +1,11 @@
 package com.phiro.sabercraft.voyage.quest.m6;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -11,6 +17,8 @@ public final class Supper {
 	private static final double Z = 27.5;
 	private static final double DECK = 7.0;
 	private static final double TOP = 7.77;
+	/** Over the middle of the table; nothing of the ship is there. */
+	private static final BlockPos LAMP = new BlockPos(16, 9, 27);
 	/** Where each of them sits, as an angle round the table (0: towards +x, 90: towards +z). */
 	private static final double MIRA = 80.0;
 	private static final double PLAYER = 104.0;
@@ -75,6 +83,19 @@ public final class Supper {
 		thing(s, "m6.pot", "soup_pot:1", Where.falcon(X + 0.1, TOP, Z - 0.1, 30.0F));
 		thing(s, "m6.bread", "bread:0", Where.falcon(X - 0.55, TOP, Z + 0.35, 60.0F));
 		thing(s, "m6.cups", "cups:1", Where.falcon(X + 0.35, TOP, Z + 0.62, 0.0F));
+		thing(s, "m6.candles", "candles:0", Where.falcon(X + 0.62, TOP, Z - 0.05, 20.0F));
+		glow(s, true);
+	}
+
+	/** Candle light round the table: people's faces are to be seen while they eat. */
+	public static void glow(VoyageSession s, boolean on) {
+		ServerLevel level = s.level(Where.FALCON);
+		BlockPos pos = s.origin(Where.FALCON).offset(LAMP);
+		BlockState state = level.getBlockState(pos);
+
+		if (on ? state.isAir() : state.is(Blocks.LIGHT)) {
+			level.setBlock(pos, on ? Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 15) : Blocks.AIR.defaultBlockState(), 2);
+		}
 	}
 
 	/** Before the food is on the table for all of them, and while they eat. */
@@ -110,6 +131,8 @@ public final class Supper {
 			s.dismiss("m6.plate." + i);
 		}
 
+		s.dismiss("m6.candles");
+		glow(s, false);
 		thing(s, "m6.plate.late", "plates:1", round(PLAYER, 1.32, TOP));
 		thing(s, "m6.cups", "cups:1", Where.falcon(X + 0.35, TOP, Z + 0.62, 0.0F));
 		s.dismiss("mira");

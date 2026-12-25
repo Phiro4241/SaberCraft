@@ -22,6 +22,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Skies;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.m6.Supper;
 import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 
 /**
@@ -118,6 +119,7 @@ public final class Morning {
 				.tide(0.5F)
 				.weather(0.0F)
 				.enter(s -> {
+					Supper.glow(s, false);
 					s.show("town.quay.lamp.lit", true);
 					s.film("m10.pages", x -> {
 						x.set("chapter2.done");
@@ -493,6 +495,7 @@ public final class Morning {
 	}
 
 	private static void table(VoyageSession s, boolean home) {
+		Supper.glow(s, true);
 		s.cast("dax", Where.falcon(20.0, 7.0, 27.2, 60.0F)).pose(Actor.Pose.STAND).hold("");
 		s.cast("kestrel", Where.falcon(18.7, 7.0, 26.4, 30.0F)).pose(Actor.Pose.STAND).hold("datapad");
 		Actor elin = s.cast("elin", "falcon:couch.0");
