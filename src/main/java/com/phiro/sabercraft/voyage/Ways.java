@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -201,7 +202,8 @@ public final class Ways {
 				continue;
 			}
 
-			if (!state.getFluidState().isEmpty()) {
+			// (A hand of water over something firm: one wades. What is deeper is no ground.)
+			if (!state.getFluidState().isEmpty() && (!state.getValueOrElse(BlockStateProperties.WATERLOGGED, false) || shapes.of(state, y).isEmpty())) {
 				ceiling = y;
 				continue;
 			}

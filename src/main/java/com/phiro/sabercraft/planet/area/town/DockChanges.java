@@ -194,11 +194,36 @@ public final class DockChanges {
 		}
 	}
 
+	/** {@code town.water}, beyond the town: wide shallow sheets of it on the level places before the quays. */
+	public static void sea(Canvas c) {
+		for (int x = 353; x <= 428; x++) {
+			for (int z = 204; z <= 420; z++) {
+				if (x < 373 && z > 321) {
+					continue;
+				}
+
+				int y = c.top(x, z, 72);
+
+				if (y < 72 && y > 50 && DockKit.NOISE.fbm(x * 1.0, z * 1.0, 11.0, 2) > -0.06) {
+					shallow(c, x, y, z);
+				}
+			}
+		}
+	}
+
 	/** Water a hand deep instead of the ground's topmost block, where all round it is solid (the water never runs). */
 	private static void shallow(Canvas c, int x, int y, int z) {
 		BlockState wet = OsmaraBlocks.QUAY.slab().setValue(BlockStateProperties.WATERLOGGED, true);
 
 		if (OsmaraBlocks.cubeOf(c.get(x, y, z)) == null && c.get(x, y, z) != OsmaraBlocks.QUAY.full() || c.open(x, y - 1, z) || !c.open(x, y + 1, z)) {
+			return;
+		}
+
+		// What evens the ground out up to the next step looks like what is under it: it would be snow on water.
+		BlockState over = c.get(x, y + 1, z);
+		boolean film = over.is(Blocks.SNOW);
+
+		if (film && over.getValue(BlockStateProperties.LAYERS) > 5) {
 			return;
 		}
 
@@ -211,6 +236,10 @@ public final class DockChanges {
 		}
 
 		c.set(x, y, z, wet);
+
+		if (film) {
+			c.set(x, y + 1, z, NOTHING);
+		}
 	}
 
 	/** {@code town.festive}: strings of lamps from the masts to the mole, cloth, a long table by the edge. */

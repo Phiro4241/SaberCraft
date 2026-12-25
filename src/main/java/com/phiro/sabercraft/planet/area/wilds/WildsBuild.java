@@ -66,6 +66,8 @@ public final class WildsBuild {
 		time("strewn");
 		Shapes.dunes(g);
 		time("dunes");
+		// (What comes back to the town in the end does not stop at its edge.)
+		c.overlay("town.water", () -> com.phiro.sabercraft.planet.area.town.DockChanges.sea(c));
 
 		if (TIMES) {
 			System.out.println("wilds: " + c.props().size() + " props, " + growth.count + " of them growth");

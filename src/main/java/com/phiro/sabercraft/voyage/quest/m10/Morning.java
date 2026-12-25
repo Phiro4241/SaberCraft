@@ -30,7 +30,7 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
  * door frame; in the evening supper aboard, something that was recorded, and the pages at the end.
  */
 public final class Morning {
-	private static final Where FOOT = Where.map(343.6, 66.0, 291.4, -10.0F);
+	private static final Where FOOT = Where.map(341.4, 66.0, 291.4, -82.0F);
 	private static final String STILL = "tmp.m10.evening";
 
 	private Morning() {
@@ -212,7 +212,7 @@ public final class Morning {
 		Vec3 wet = wet(s, new Vec3(346.5, 66.0, 294.0), 7);
 		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(347.5, 66.0, 289.5) : wet, -60.0F);
 		s.cast("rorrak", stands).act("think");
-		s.cast("m31", new Where(Where.PLANET, new Vec3(342.5, 66.0, 291.5), -60.0F));
+		s.cast("m31", new Where(Where.PLANET, new Vec3(341.2, 66.0, 288.5), -60.0F));
 		hatched(s);
 
 		// The quay.
