@@ -238,7 +238,8 @@ public final class VoyageAmbience {
 		if (time % 4 == 0) {
 			boolean room = VoyagePlaces.indoors(a.at);
 			boolean cave = room && (VoyagePlaces.in(a.at, "in.ruin") || VoyagePlaces.in(a.at, "in.skullcave") || VoyagePlaces.in(a.at, "in.gauge") || VoyagePlaces.in(a.at, "in.dusk")
-					|| VoyagePlaces.in(a.at, "in.fort") || VoyagePlaces.in(a.at, "in.cove") || VoyagePlaces.in(a.at, "quarter.tunnels"));
+					|| VoyagePlaces.in(a.at, "in.fort") || VoyagePlaces.in(a.at, "in.cove") || VoyagePlaces.in(a.at, "quarter.tunnels")
+					|| VoyagePlaces.in(a.at, "in.choir") || VoyagePlaces.in(a.at, "in.mine"));
 			// Under a roof that is no room one still hears most of it.
 			float sky = room ? 0.0F : client.level.canSeeSky(BlockPos.containing(eye)) ? 1.0F : 0.6F;
 			boolean deep = a.y < 54.0 && VoyagePlaces.in(a.at, "area.trench") || VoyagePlaces.in(a.at, "area.choir");

@@ -395,6 +395,12 @@ final class Raster {
 						bl += (was & 255) / 255.0F;
 					} else if (blend) {
 						float k = alpha / 255.0F * (tint >>> 24 == 0 ? 1.0F : (tint >>> 24) / 255.0F) * this.glassAlpha * this.alpha;
+
+						// (As the game does it: thinner than a tenth is not drawn at all.)
+						if (k < 0.1F && !this.glassAdd && this.glassAlpha * this.alpha >= 1.0F) {
+							continue;
+						}
+
 						float keep = this.glassAdd ? 1.0F : 1.0F - k;
 						int old = this.colour[o];
 						r = r * k + (old >> 16 & 255) / 255.0F * keep;
