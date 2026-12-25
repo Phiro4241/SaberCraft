@@ -44,13 +44,13 @@ final class DockCrane {
 
 		DockKit.girder(c, 299.5, 90.5, 213.5, 299.5, 90.5, 220.5, 0, 0, false, false);
 		DockKit.girder(c, 306.5, 88.5, 213.5, 306.5, 88.5, 220.5, 0, 0, false, false);
-		// The deck.
-		c.fill(298, 95, 212, 307, 95, 221, (x, y, z) -> x == 298 || x == 307 || z == 212 || z == 221 ? YELLOW.at(x, y, z)
+		// The deck: its edge just out of reach of a nose that turns over the pad.
+		c.fill(298, 95, 212, 306, 95, 221, (x, y, z) -> x == 298 || x == 306 || z == 212 || z == 221 ? YELLOW.at(x, y, z)
 				: (z + x) % 5 == 0 ? OsmaraBlocks.DECK_PLATE.state() : OsmaraBlocks.GRATING.state());
 		DockKit.rail(c, "railing", 298, 221.9, 303, 221.9, 96, 1, 61);
-		DockKit.rail(c, "railing", 304, 221.9, 308, 221.9, 96, 1, 66);
-		DockKit.rail(c, "railing", 307.9, 212, 307.9, 222, 96, 1, 62);
-		DockKit.rail(c, "railing", 298, 212.1, 308, 212.1, 96, 1, 63);
+		DockKit.rail(c, "railing", 304, 221.9, 307, 221.9, 96, 1, 66);
+		DockKit.rail(c, "railing", 306.9, 212, 306.9, 222, 96, 1, 62);
+		DockKit.rail(c, "railing", 298, 212.1, 307, 212.1, 96, 1, 63);
 		DockKit.rail(c, "railing", 298.1, 212, 298.1, 222, 96, 1, 64);
 		// Rungs from 86 on, over the ledge at 83; the crates below are no accident.
 		c.fill(303, 86, 222, 303, 95, 222, Canvas.facing(Blocks.LADDER, Direction.SOUTH));

@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.Blocks;
  */
 final class DockYard {
 	/** The middle of the great pad and of the small one. */
-	static final double PAD_X = 323.5;
-	static final double PAD_Z = 224.0;
+	static final double PAD_X = 324.5;
+	static final double PAD_Z = 224.5;
 	static final double HILL_X = 314.5;
 	static final double HILL_Z = 202.0;
 	static final int HILL = 104;
@@ -66,8 +66,8 @@ final class DockYard {
 			c.prop("pad_line_4", x + 1.0, y, 232.5, 0.0F, 6);
 		}
 
-		c.prop("pad_arrow", 340.0, y, 224.0, 90.0F, 2);
-		c.prop("pad_number", 309.6, y, 224.0, 90.0F, 2 | 6 << 2);
+		c.prop("pad_arrow", 340.6, y, PAD_Z, 90.0F, 2);
+		c.prop("pad_number", 310.4, y, PAD_Z, 90.0F, 2 | 6 << 2);
 		c.prop("pad_corner", 309.4, y, 211.4, 0.0F, 2);
 		c.prop("pad_corner", 309.4, y, 236.4, -90.0F, 2);
 
@@ -90,7 +90,7 @@ final class DockYard {
 		c.prop("fenders", 306.5, y + 1.8, 219.5, -90.0F, 1);
 		c.prop("fenders", 328.5, y + 1.8, 239.5, 180.0F, 0);
 		c.mark("town.dock.pad", PAD_X, y, PAD_Z, -90);
-		c.mark("falcon.outside", 312.0, y, 228.6, 90);
+		c.mark("falcon.outside", PAD_X - 11.5, y, PAD_Z + 4.6, 90);
 		c.mark("town.dock.cargo", 309.6, y, 219.8, 100);
 		c.mark("town.idle.11", 308.8, y, 217.2, 90);
 	}
@@ -147,7 +147,7 @@ final class DockYard {
 
 	private static void fuel(Canvas c) {
 		int y = DockBasin.FLOOR;
-		c.prop("fuel_tank", 326.4, DockBasin.LEDGE, 241.6, 0.0F, 0);
+		c.prop("fuel_tank", 326.4, DockBasin.LEDGE, 241.8, 0.0F, 0);
 		c.prop("fuel_tank", 333.6, DockBasin.LEDGE, 241.7, 3.0F, 2);
 		c.prop("fuel_pump", 325.4, y, 238.9, 180.0F, 0);
 		c.prop("fuel_pump", 327.4, y, 238.9, 180.0F, 1);
@@ -188,7 +188,7 @@ final class DockYard {
 		c.prop("fuel_tank", 308.4, y, 196.9, 0.0F, 3);
 		c.prop("fuel_pump", 311.2, y, 196.8, 0.0F, 2);
 		c.prop("fuel_hose", 312.4, y, 197.0, 40.0F, 1);
-		c.prop("container", 320.9, y, 197.3, 90.0F, 2);
+		c.prop("container", 320.9, y, 197.0, 90.0F, 2);
 		c.prop("crate_stack", 316.6, y, 196.8, 4.0F, 0);
 		c.prop("cargo_pallet", 324.4, y, 207.0, 12.0F, 2);
 		c.prop("bench_wood", 319.0, y, 208.2, 0.0F, 2);
@@ -208,44 +208,85 @@ final class DockYard {
 
 	}
 
-	/** The bank between the hall's arches and the small pad: ribs of stone hold it, watchmen live behind it, everything green in the dock grows on it. */
+	/**
+	 * The bank between the hall's arches and the small pad: a gallery runs over the arches, as deep as a ship's nose needs that turns over the
+	 * pad (17.5 round {@link #PAD_X}, {@link #PAD_Z}); the rest hangs over it on corbels. Watchmen live there.
+	 */
 	private static void bank(Canvas c) {
-		DockKit.face(c, 303, 96, 208, 327, 102, 208, (x, y, z) -> {
-			int rib = Math.floorMod(x - 305, 5);
-			boolean front = c.open(x, y, z + 1);
+		int y = 94;
+		c.clear(304, y, 206, 335, y + 2, 209);
+		c.fill(304, y - 1, 206, 335, y - 1, 207, (x, yy, z) -> DockKit.floor(x, z));
+		c.fill(304, y - 1, 208, 335, y - 1, 208, (x, yy, z) -> x < 314 || x > 333 || c.open(x, yy, z + 1) ? OsmaraBlocks.QUAY.full() : x % 2 == 0 ? OsmaraBlocks.HULL_YELLOW.state() : OsmaraBlocks.QUAY.full());
+		// Their huts' fronts, out of whatever ships left behind.
+		c.fill(304, y, 205, 335, y + 2, 205, (x, yy, z) -> {
+			int hut = (x - 304) / 5;
+			float r = Noise.hash(x, yy, z, 54);
 
-			if (!front) {
-				return null;
+			if (Math.floorMod(x - 304, 5) == 0) {
+				return OsmaraBlocks.QUAY.full();
 			}
 
-			return rib == 0 ? OsmaraBlocks.QUAY.full() : y == 99 ? DockKit.COPING.at(x, y, z) : y < 99 ? DockKit.WALL.at(x, y, z) : DockKit.ROCK.at(x, y, z);
+			return switch (hut % 3) {
+				case 0 -> r < 0.2F ? OsmaraBlocks.HULL_RUST.state() : OsmaraBlocks.HULL_TEAL.state();
+				case 1 -> r < 0.15F ? OsmaraBlocks.QUAY_BLOCK.state() : OsmaraBlocks.PLASTER_SAND.state();
+				default -> OsmaraBlocks.DRIFTWOOD.full();
+			};
 		});
 
-		for (int x = 305; x <= 325; x += 5) {
-			// The ribs step out over the cornice.
-			c.fill(x, 96, 209, x, 98, 209, OsmaraBlocks.QUAY);
-			c.set(x, 99, 209, OsmaraBlocks.QUAY.stairs(Direction.NORTH));
+		// What hangs over it.
+		for (int x = 303; x <= 335; x++) {
+			if (c.open(x, y + 3, 206)) {
+				continue;
+			}
+
+			boolean rib = Math.floorMod(x - 305, 5) == 0;
+			c.clear(x, y + 3, 207, x, y + 3, 209);
+			c.fill(x, y + 3, 206, x, y + 3, rib ? 207 : 206, OsmaraBlocks.QUAY);
+			corbel(c, x, y + 3, rib ? 208 : 207);
+
+			if (!c.open(x, y + 5, 207)) {
+				c.fill(x, y + 4, 207, x, y + 4, rib ? 208 : 207, OsmaraBlocks.QUAY);
+				corbel(c, x, y + 4, rib ? 209 : 208);
+			}
+
+			if (rib && !c.open(x, y + 5, 208)) {
+				c.set(x, y + 5, 209, OsmaraBlocks.QUAY.stairs(Direction.NORTH));
+			}
 		}
 
-		for (int x : new int[] {307, 312, 322}) {
-			DockKit.wall(c, "porthole_lit", x, 97.1, 209, Direction.SOUTH, x);
+		DockKit.face(c, 303, y + 5, 208, 327, y + 8, 208, (x, yy, z) -> !c.open(x, yy, z + 1) ? null : yy == y + 5 ? DockKit.COPING.at(x, yy, z) : DockKit.ROCK.at(x, yy, z));
+
+		for (int x : new int[] {306, 312, 322, 327}) {
+			DockKit.wall(c, "porthole_lit", x, y + 1.1, 206, Direction.SOUTH, x);
 		}
 
+		// A rail, but none where the noses swing.
+		DockKit.rail(c, "railing", 304, 208.9, 313, 208.9, y, 5, 85);
+		c.prop("chair_wood", 308.4, y, 206.6, 20.0F, 3);
+		c.prop("barrel", 309.4, y, 206.5, 0.0F, 3);
+		c.prop("cups", 309.4, y + 0.92, 206.5, 0.0F, 1);
+		c.prop("planter", 307.0, y, 208.4, 0.0F, 3);
+		c.prop("kelp_pot", 311.5, y, 208.4, 0.0F, 1);
+		c.prop("bench_wood", 318.0, y, 206.4, 0.0F, 1);
+		c.prop("oars", 324.5, y, 206.5, 0.0F, 0);
+		c.prop("shrub_dry", 334.4, y, 208.5, 0.0F, 2);
+		c.prop("vent_roof", 330.4, y, 206.4, 0.0F, 1);
+		Building.span(c, "span_laundry", 314.6, y + 2.7, 206.9, 321.4, y + 2.7, 206.9, 2);
+		c.mark("town.dock.gallery", 310.6, y, 207.5, 0);
 		DockKit.put(c, "dock_letters", 318.0, 100.4, 209.5, 0.0F, 1);
 		DockKit.wall(c, "vines_wall", 308, 100.0, 209, Direction.SOUTH, 2);
 		DockKit.wall(c, "vines_wall", 313, 100.0, 209, Direction.SOUTH, 4);
 		DockKit.wall(c, "vines_wall", 323, 100.0, 209, Direction.SOUTH, 1);
-		c.prop("shrub_dry", 308.7, 96, 209.4, 0.0F, 2);
-		c.prop("planter", 314.0, 96, 209.4, 0.0F, 3);
-		c.prop("tuft", 318.4, 96, 209.4, 0.0F, 1);
-		c.prop("vent_roof", 324.0, 96, 209.4, 0.0F, 1);
-		Building.span(c, "span_laundry", 315.3, 99.2, 209.9, 320.7, 99.2, 209.9, 2);
 		// The dock's southern wall, under the street.
 		DockKit.wall(c, "vines_wall", 309, 85.0, 239, Direction.NORTH, 5);
 		DockKit.wall(c, "vines_wall", 314, 84.2, 239, Direction.NORTH, 0);
 		DockKit.wall(c, "tide_mark", 311, 82.4, 239, Direction.NORTH, 1);
 		DockKit.wall(c, "mooring_ring", 313, 81.6, 239, Direction.NORTH, 0);
 		DockKit.wall(c, "poster", 308, 81.0, 239, Direction.NORTH, 4);
+	}
+
+	private static void corbel(Canvas c, int x, int y, int z) {
+		c.set(x, y, z, OsmaraBlocks.QUAY.stairs(Direction.NORTH, true));
 	}
 
 	/** From the small pad westwards, then down along the back of the gate's wall to the street. */

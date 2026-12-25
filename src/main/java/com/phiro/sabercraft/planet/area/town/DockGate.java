@@ -85,7 +85,7 @@ final class DockGate {
 		c.set(295, y + 1, 235, AIR);
 		c.set(294, y + 1, 235, Blocks.GLASS_PANE);
 		c.set(295, y + 2, 235, OsmaraBlocks.IMP_PANEL_DARK);
-		Building.light(c, 294, y + 3, 232, 13);
+		Building.light(c, 294, y + 2, 232, 14);
 		against(c, "desk_papers", 293, y, 232, Direction.EAST, 0.4, 1);
 		against(c, "console", 294, y, 231, Direction.SOUTH, 0.0, 1);
 		against(c, "machine_tall", 296, y, 231, Direction.SOUTH, 0.0, 2);

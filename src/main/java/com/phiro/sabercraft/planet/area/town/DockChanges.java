@@ -43,6 +43,11 @@ public final class DockChanges {
 				c.set(at[0], at[1], at[2], Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 15));
 			}
 		}
+
+		// Its light goes along the whole mole to the promenade.
+		Building.light(c, 335, 88, 264, 14);
+		Building.light(c, 330, 88, 264, 12);
+		Building.light(c, 325, 89, 264, 11);
 	}
 
 	/** {@code town.lamps.out}: every lamp outdoors is dead. */

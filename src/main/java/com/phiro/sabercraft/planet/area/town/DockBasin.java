@@ -159,7 +159,7 @@ final class DockBasin {
 				}
 
 				if (z >= 207) {
-					c.fill(x, Math.max(FLOOR, ceiling + 1), z, x, 94, z, pier && Noise.hash(x, 0, z, 9) < 2.0F ? STONE : STONE);
+					c.fill(x, Math.max(FLOOR, ceiling + 1), z, x, 93, z, STONE);
 				} else if (pier) {
 					// A rib of iron across.
 					c.set(x, 91, z, OsmaraBlocks.HULL_RUST);
@@ -188,8 +188,8 @@ final class DockBasin {
 		}
 
 		// A cornice over the arches, a gutter in it that broke.
-		c.fill(302, 95, 209, 337, 95, 209, (x, y, z) -> Noise.hash(x, y, z, 3) < 0.1F ? null : OsmaraBlocks.QUAY.stairs(Direction.NORTH, true));
-		c.fill(302, 95, 208, 337, 95, 208, OsmaraBlocks.QUAY);
+		c.fill(302, 93, 209, 337, 93, 209, (x, y, z) -> Noise.hash(x, y, z, 3) < 0.1F ? null : OsmaraBlocks.QUAY.stairs(Direction.NORTH, true));
+		c.fill(302, 93, 208, 337, 93, 208, OsmaraBlocks.QUAY);
 	}
 
 	private static void stairs(Canvas c) {

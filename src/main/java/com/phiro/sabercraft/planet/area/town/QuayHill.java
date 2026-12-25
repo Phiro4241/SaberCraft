@@ -88,6 +88,11 @@ final class QuayHill {
 		c.prop("tuft", 341.6, y, 307.4, 0.0F, 2);
 		c.prop("rock_cluster", 326.6, y, 314.8, 50.0F, 8);
 		c.prop("bench_stone", 341.4, y, 303.0, -90.0F, 1);
+		c.prop("rock_big", 336.4, y, 300.9, 20.0F, 2);
+		c.prop("rock_cluster", 329.2, y, 300.8, 0.0F, 5);
+		c.prop("shrub_dry", 337.6, y, 301.7, 0.0F, 2);
+		c.prop("tuft_flower", 333.4, y, 301.4, 0.0F, 0);
+		c.prop("tuft", 330.6, y, 302.2, 0.0F, 1);
 		c.mark("town.training", 333.5, y, 309.0, 180);
 		c.mark("town.training.edge", 338.6, y, 309.0, 90);
 		c.mark("town.training.seat", 334.6, y, 314.2, 180);
@@ -119,6 +124,9 @@ final class QuayHill {
 		c.prop("books_stack", 347.2, y, 311.6, 10.0F, 0);
 		c.prop("chair_wood", 346.4, y, 311.4, -90.0F, 1);
 		c.prop("kettle", 343.8, y, 312.8, 0.0F, 2);
+		c.prop("telescope", 346.9, y, 312.5, -90.0F, 0);
+		DockKit.wall(c, "photos", 347, y + 1.35, 312, Direction.WEST, 5);
+		DockKit.wall(c, "clock_wall", 344, y + 1.5, 309, Direction.SOUTH, 2);
 		c.mark("town.signal", 345.0, y, 311.4, -90);
 		c.mark("town.signal.top", 345.5, y + 6, 311.6, -90);
 		c.zone("in.signal", 343, y - 1, 309, 348, y + 5, 314, true);

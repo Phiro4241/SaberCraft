@@ -172,6 +172,23 @@ final class QuayEdge {
 
 		DockKit.face(c, 327, 58, 260, 351, 84, 268, QUAY_WALL);
 		DockKit.face(c, 337, 58, 257, 351, 84, 272, QUAY_WALL);
+		// The tide staff on its head: one block red, one white, a long mark every five. Nobody has read it for years.
+		for (int y = 62; y <= 84; y++) {
+			int half = y % 5 == 0 ? 1 : 0;
+
+			for (int z = 264 - half; z <= 264 + half; z++) {
+				int x = 353;
+
+				while (x > 345 && c.open(x, y, z)) {
+					x--;
+				}
+
+				if (Noise.hash(x, y, z, 53) > 0.08F) {
+					c.set(x, y, z, half == 1 || y % 2 == 0 ? OsmaraBlocks.HULL_WHITE : OsmaraBlocks.HULL_RED);
+				}
+			}
+		}
+
 		// The ledge goes through under its root, a boat's cellar beside it.
 		c.clear(327, LOW, 261, 330, LOW + 3, 267);
 		c.fill(327, LOW - 1, 261, 330, LOW - 1, 267, (x, y, z) -> DockKit.floor(x, z + 3));
