@@ -835,7 +835,7 @@ public final class VoyagePlay {
 				double want = left <= 0.0 ? 0.0 : Math.min(fastest, 0.04 + left * 0.035);
 				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
 				boolean ahead = Math.abs(off) < 70.0F;
-				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(ahead && b.speed() < want, b.speed() > want + 0.09, off < -5.0F, off > 5.0F, false, false, false);
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(ahead && b.speed() < want, b.forward() > want + (left <= 0.0 ? 0.03 : 0.09), off < -5.0F, off > 5.0F, false, false, false);
 			});
 			this.context.waitTick();
 		}

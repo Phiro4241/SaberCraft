@@ -27,6 +27,8 @@ final class Night {
 	/** How near one has to be for the net to come up, and from where on it slips back. */
 	private static final double NEAR = 6.2;
 	private static final double FAR = 8.5;
+	/** How fast the boat drifts away at most (blocks a tick). */
+	private static final double DRIFT = 0.035;
 
 	private Night() {
 	}
@@ -249,6 +251,19 @@ final class Night {
 		work.heard = heard;
 	}
 
+	/**
+	 * The fog draws at the boat, slower than one walks; the net it hangs on takes the way off it (by
+	 * itself a boat glides for a long time) and never lets it go far.
+	 */
+	private static void drifts(VoyageSession s, Haul haul, Vec3 me, double off) {
+		Sea.Trim trim = Sea.trim(s);
+		boolean ends = off > FAR + 2.5;
+		Vec3 way = ends ? new Vec3(haul.at.x - me.x, 0.0, haul.at.z - me.z).normalize() : haul.drift.normalize();
+		double most = ends ? DRIFT * 2.0 : DRIFT;
+		double along = trim.way.dot(way) * trim.speed;
+		Vehicles.drag(s, along < most ? way.scale(Math.min(haul.drift.length() * (ends ? 2.0 : 1.0), (most - along) * 0.12)) : Vec3.ZERO, 0.03);
+	}
+
 	/** Returns whether the net is up. */
 	private static boolean haul(VoyageSession s, Haul haul, boolean held) {
 		Vec3 me = s.pos();
@@ -278,7 +293,7 @@ final class Night {
 			line.progress = (float) Mth.clamp(0.35 + (off - 3.0) * 0.09 + Math.sin(s.time() * 0.2) * 0.05, 0.0, 1.0);
 		}
 
-		Vehicles.drag(s, haul.drift, 0.0);
+		drifts(s, haul, me, off);
 
 		if (off < NEAR && !held) {
 			haul.up += 1.0 / haul.ticks;
