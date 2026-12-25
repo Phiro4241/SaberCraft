@@ -308,6 +308,11 @@ public final class Film {
 		return this.events;
 	}
 
+	/** Whether the player has a place of their own in it. */
+	public boolean stands() {
+		return this.stand != null;
+	}
+
 	@Nullable Where stand(VoyageSession session) {
 		return this.stand == null ? null : this.stand.apply(session);
 	}

@@ -619,7 +619,7 @@ final class ChartSheet extends Book {
 		float off = this.area("about", x0, y0, x1, foot - 3.0F);
 		float y = y0 - off;
 		y = this.title(thing.icon, thing.name, x0, x1 - 4.0F, y, SALT);
-		y = ink.block(Words.of("place." + id + ".about"), x0, y, x1 - x0 - 5.0F, Ink.tone(WORDS, 0.95F), SMALL) + 5.0F;
+		y = ink.block(Words.of(Places.about(id, chart.getBooleanOr("sea", false))), x0, y, x1 - x0 - 5.0F, Ink.tone(WORDS, 0.95F), SMALL) + 5.0F;
 
 		if (place != null && !here) {
 			float[] me = this.me();

@@ -2,6 +2,7 @@
 
 $place.keelhaven = Kielhafen | Keelhaven
 $place.keelhaven.about = Eine Hafenstadt ohne Meer. Die Schiffe kommen jetzt von oben. | A harbour town without a sea. The ships come from above now.
+$place.keelhaven.about.sea = Eine Hafenstadt. Das Meer ist zwei Handbreit tief, und keiner redet von etwas anderem. | A harbour town. The sea is two hands deep, and nobody talks of anything else.
 $place.uppertown = Oberstadt | Upper Town
 $place.uppertown.about = Terrassen, Gärten in Kisten, Türen mit Namen. | Terraces, gardens in crates, doors with names on them.
 $place.names = Haus der Namen | House of Names
@@ -12,6 +13,7 @@ $place.cemetery = Schiffsfriedhof | Ships' Cemetery
 $place.cemetery.about = Jeder Stein war einmal ein Bug. | Every stone was once a bow.
 $place.oldquay = Alter Kai | Old Quay
 $place.oldquay.about = Die andere Hälfte des Hafens. Niemand sagt, warum er nicht hingeht. | The other half of the harbour. Nobody says why they stay away.
+$place.oldquay.about.sea = Die andere Hälfte des Hafens. Das Tor steht offen. | The other half of the harbour. The gate is open.
 $place.lighthouse = Blinder Leuchtturm | Blind Lighthouse
 $place.lighthouse.about = Seit zweiundzwanzig Jahren dunkel. Geputzt wird er trotzdem. | Dark for twenty-two years. Somebody still polishes it.
 $place.mistwharf = Nebelsteg | Mistwharf
@@ -24,6 +26,7 @@ $place.ribvalley = Rippental | Rib Valley
 $place.ribvalley.about = Man geht durch die Rippen wie durch ein Tor. | You walk through the ribs as through a gate.
 $place.trench = Der Graben | The Trench
 $place.trench.about = Hier ist das Meer hingegangen. Sagt man. | This is where the sea went. So they say.
+$place.trench.about.sea = Hier ist das Meer hingegangen. Von hier kommt es wieder. | This is where the sea went. This is where it is coming back from.
 $place.choir = Der Chor | The Choir
 $place.choir.about = Steine, die älter sind als jeder Name dafür. | Stones older than any name for them.
 $place.fort = Zollfeste | Customs Fort
@@ -32,6 +35,7 @@ $place.dusk = Station Dämmerung | Station Dusk
 $place.dusk.about = Oben am Grat brennt immer Licht. Es wärmt nicht. | There is always light up on the ridge. It gives no warmth.
 $place.gauge9 = Pegel 9 | Gauge 9
 $place.gauge9.about = Eine Messstation. Es gibt nichts mehr zu messen. | A gauging station. There is nothing left to gauge.
+$place.gauge9.about.sea = Eine Messstation. Der Zeiger hat sich bewegt. | A gauging station. The needle has moved.
 $place.cove = Schmugglerbucht | Smugglers' Cove
 $place.cove.about = Von oben ein Schatten in der Klippe. Mehr soll es auch nicht sein. | From above, a shadow in the cliff. It is meant to be no more.
 

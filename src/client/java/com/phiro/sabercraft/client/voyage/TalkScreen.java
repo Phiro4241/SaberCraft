@@ -54,6 +54,8 @@ public final class TalkScreen extends Screen {
 	private long drawn;
 	private static int open;
 	private static int openBefore;
+	/** At least so much light falls on people while one talks to them. */
+	private static final int LIGHT = 8;
 	/** How far the picture has moved up to somebody who is not quite near, and how far it should (0 to 1). */
 	private static float closer;
 	private static float closerBefore;
@@ -255,7 +257,7 @@ public final class TalkScreen extends Screen {
 
 	/** A little light on whoever one talks to, however dark it is. */
 	static int light(float partial) {
-		return Math.round(com.phiro.sabercraft.voyage.Film.LIGHT * Mth.lerp(partial, openBefore, open) / 10.0F);
+		return Math.round(LIGHT * Mth.lerp(partial, openBefore, open) / 10.0F);
 	}
 
 	/** The picture closes in a little while one talks. */

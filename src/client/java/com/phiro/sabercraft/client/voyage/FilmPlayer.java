@@ -140,6 +140,11 @@ public final class FilmPlayer {
 			client.gui.setScreen(new FilmScreen());
 		}
 
+		if (placed && film.stands() && client.player != null && !client.player.isPassenger()) {
+			// (Held where the picture wants them, also in a boat that is only drawn: nobody sinks out of it.)
+			client.player.setDeltaMovement(Vec3.ZERO);
+		}
+
 		if (dip > 0) {
 			dip--;
 		}

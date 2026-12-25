@@ -73,7 +73,7 @@ public final class Pathfinder implements Feature {
 			return;
 		}
 
-		session.title("place." + name, "place." + name + ".about");
+		session.title("place." + name, Places.about(name, Places.sea(session)));
 		session.sound("voyage.ui_note", null, 0.8F, 0.75F);
 		session.dirty = true;
 	}

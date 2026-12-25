@@ -39,6 +39,17 @@ public final class Places {
 		}
 	}
 
+	/** Whether the sea has come back: some of the lines about the places are others then ({@code place.<id>.about.sea}). */
+	public static boolean sea(VoyageSession session) {
+		return session.has("w.town.water");
+	}
+
+	/** The text with the line about a place. */
+	public static String about(String id, boolean sea) {
+		String about = "place." + id + ".about";
+		return sea && Script.has(about + ".sea") ? about + ".sea" : about;
+	}
+
 	private static final List<Place> ALL = List.of(
 			new Place("keelhaven", 288, 260, 78),
 			new Place("uppertown", 186, 246, 46),

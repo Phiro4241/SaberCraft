@@ -142,6 +142,7 @@ public final class Travel implements Feature {
 		tag.putDouble("hour", s.hour());
 		tag.putFloat("tide", s.tide());
 		tag.putBoolean("still", s.still());
+		tag.putBoolean("sea", Places.sea(s));
 		String refused = refused(s);
 
 		if (refused != null) {

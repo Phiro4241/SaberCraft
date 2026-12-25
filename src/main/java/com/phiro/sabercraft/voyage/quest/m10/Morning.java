@@ -590,7 +590,7 @@ public final class Morning {
 				.end("falcon.outside")
 				.music("music.voyage_credits")
 				// Out on the water that is hardly there yet; the great lamp.
-				.shot(210, Point.at(404.0, 74.0, 312.0), Point.at(345.0, 88.0, 264.0), Point.at(384.0, 77.0, 302.0), Point.at(345.0, 89.0, 264.0))
+				.shot(210, Point.at(406.0, 83.0, 314.0), Point.at(345.0, 90.0, 264.0), Point.at(386.0, 86.0, 304.0), Point.at(345.0, 91.0, 264.0))
 				.free().without().fadeIn(50)
 				.show(40, s -> page(s, "title", "credits.chapter", 160, List.of("credits.title|")))
 				.fadeOut(12)
@@ -600,7 +600,7 @@ public final class Morning {
 				.show(12, s -> page(s, "book", "credits.book", 226, crew(s)))
 				.fadeOut(12)
 				// The Old Quay.
-				.shot(250, Point.at(302.4, 88.0, 340.0), Point.at(293.0, 89.0, 352.0), Point.at(306.4, 89.6, 338.0), Point.at(294.0, 90.0, 352.0))
+				.shot(250, Point.at(300.6, 89.4, 338.6), Point.at(294.0, 90.0, 352.0), Point.at(305.4, 90.6, 337.6), Point.at(295.0, 90.6, 352.0))
 				.free().without().fadeIn(12)
 				.show(12, s -> page(s, "book", "credits.book", 226, ashore(s)))
 				.fadeOut(12)
