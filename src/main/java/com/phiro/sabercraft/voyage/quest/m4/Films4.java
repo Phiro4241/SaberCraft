@@ -54,7 +54,7 @@ public final class Films4 {
 				.end(s -> Where.map(428.2, 99.0, 112.6, -90.0F))
 				.music("music.voyage_elin")
 				// (On the edge of the bed: a seat lies at the height of the floor.)
-				.at(0, s -> s.cast("elin", Where.map(431.9, 99.0, 109.98, 0.0F)).pose(Actor.Pose.SIT).act(""))
+				.at(0, s -> s.cast("elin", Where.map(432.25, 99.0, 109.98, 0.0F)).pose(Actor.Pose.SIT).act(""))
 				.shot(80, Point.at(434.4, 100.7, 109.5), Point.at(426.0, 100.5, 112.4), Point.at(434.1, 100.6, 109.7), Point.at(426.0, 100.4, 112.4))
 				.free()
 				.fadeIn(12)

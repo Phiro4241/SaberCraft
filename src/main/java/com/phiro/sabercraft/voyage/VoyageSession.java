@@ -871,6 +871,9 @@ public final class VoyageSession {
 			actor.hidden = false;
 			actor.pose = Actor.Pose.STAND;
 			actor.act("");
+			// (As somebody newly made is: not as an earlier scene left them.)
+			actor.attentive = true;
+			actor.talks = true;
 		}
 
 		actor.quest = this.current;
