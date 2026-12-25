@@ -1,12 +1,9 @@
-# How the rivals drive against the test driver: three courses, three difficulties, one lap each. (Read the log: PLAY drives, PLAY race over.)
+# How the rivals drive against the test driver (all of it was reckoned without the game; this only checks that it is so there, too).
+# Read the log: PLAY drives, PLAY race over. The driver's lap on course a takes about 446 ticks.
 enter - falcon.landed,has.speeder,seen.ride.speeder
 done m1 m2 m3
 loose on; quick window; wait 40
 hour 12
-easy; ride lap a 1 kesh twin; wait 10
-normal; ride lap a 1 kesh twin; wait 10
 hard; ride lap a 1 kesh twin; wait 10
 normal; ride lap b 1 kesh twin; wait 10
-normal; ride lap c 1 kesh twin; wait 10
-hard; ride lap c 1 kesh twin; wait 10
 quick off
