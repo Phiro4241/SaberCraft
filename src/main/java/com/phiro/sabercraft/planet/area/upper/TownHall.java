@@ -234,10 +234,10 @@ final class TownHall {
 
 		a.p("bookcase", 0.5, 0, 6.0, -90, 21).p("bookcase", 0.5, 0, 7.3, -90, 22).p("shelf_books", 2.2, 1.2, 9.5, 180, 8).p("crate_open", 3.2, 0, 8.8, 180, 3).p("ladder_leaning", 1.2, 0, 9.6, 180, 1);
 		a.p("desk_papers", 10.0, 0, 7.6, 90, 0).p("chair_wood", 8.9, 0, 7.6, -90, 2).p("desk_papers", 13.0, 0, 7.6, -90, 1).p("chair_wood", 14.2, 0, 7.6, 90, 1);
-		a.p("cupboard", 15.5, 0, 9.9, 90, 4).p("photos", 15.5, 1.3, 5.6, 90, 2).p("kelp_pot", 15.2, 0, 11.4, 0, 0).p("map_wall", 8.2, 1.0, 2.7, 0, 2).p("notices", 11.5, 1.2, 11.5, 180, 9);
+		a.p("cupboard", 15.5, 0, 9.9, 90, 4).p("photos", 15.5, 1.3, 5.6, 90, 2).p("kelp_pot", 15.2, 0, 11.4, 0, 0).p("map_wall", 8.2, 1.0, 2.7, 0, 2).p("notices", 9.0, 1.2, 11.5, 180, 9);
 		a.p("basket", 9.8, 0, 9.4, 0, 3).p("books_stack", 7.3, 0, 5.0, 40, 1).p("books_stack", 7.2, 0, 8.4, 10, 2).p("radio", 13.1, 0.79, 7.1, -90, 0);
 		a.l("lamp_oil_hung", 11.5, 2, 7.4, 0, 0).l("lantern_hung", 3.2, 2, 5.4, 0, 1).l("lamp_table", 9.9, 0.79, 8.2, 0, 0);
-		a.mark("upper.registry", 11.5, 0, 9.2, 0);
+		a.mark("upper.registry", 11.5, 0, 9.6, 180);
 	}
 
 	/** On top: the speaker's room. He works, eats and sleeps here; everything looks to the window. */
