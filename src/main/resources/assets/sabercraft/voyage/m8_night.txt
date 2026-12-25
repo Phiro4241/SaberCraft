@@ -268,6 +268,7 @@ m8.boy: Ist schon gut. Ich bin groß. | It's all right. I'm big.
 ~: Er macht einen Schritt zurück. | He takes a step back.
 
 == m8.hand
+~: Er sieht auf seine Schuhe. Es soll so aussehen, als wäre da was. | He's looking at his shoes. It's meant to look as if there were something there.
 * Keiner bleibt am Kai. | Nobody stays on the quay.
 * (Die Hand hinhalten.) | (Hold out your hand.)
 m8.boy: Aber es ist voll. | But it's full.

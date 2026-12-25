@@ -5,32 +5,37 @@ lang de
 enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
 hard
 until at:m8.dusk 5
-talking 25; wait 10; wait 1
+talking 60; wait 10; shot night3_dusk
 through 1 1 1 1 1; until at:m8.quay 90
-until tmp.m8.on 25; wait 1
+until tmp.m8.on 25; shot night3_quay1
 bot 80 tmp.m8.dim; until tmp.m8.dim 60
 at 325.2 86 270.4; wait 10; use light.town.lamp.8; wait 50
-until tmp.m8.plea.fisher 30; at 327.4 86 284.4 -32 6; wait 4; wait 1
-bot 60 m8.saved.fisher; wait 10; bot 60 at:m8.slip; until at:m8.slip 40
+until tmp.m8.plea.fisher 30; at 327.4 86 284.4 -32 6; wait 4; shot night3_fisher
+bot 60 m8.saved.fisher; tally; wait 10; bot 60 at:m8.slip; until at:m8.slip 40
 enter m8.slip c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
-until tmp.m8.crab 25; wait 50; wait 1
+hard
+until tmp.m8.crab 25; wait 50; shot night3_crab
 bot 150 tmp.m8.calm; tally; until at:m8.gatehouse 40
 enter m8.gatehouse c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
-at 289 87 239 -90 3; talking 10; wait 6; wait 1
+hard
+at 289 87 239 -90 3; talking 10; wait 6; shot night3_gate
 through 1 1 1; until at:m8.landing 8
 enter m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,m8.denn.x,m8.gate.forced
-wait 10; at 295.6 86.0 236.6 -116.6 -10.5; wait 6; key j 3; until m8.gate.open 6
-wait 40; wait 1
+hard
+wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
+wait 40; shot night3_land
 bot 200 tmp.m8.beaten; tally; until at:m8.dark 40
 enter m8.dark c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell
+hard
 until m8.memory 40; watch; wait 30
-hold h; until tmp.m8.shone 10; wait 10; wait 1; release
+hold h; until tmp.m8.shone 10; wait 10; shot night3_light; release
 talking 12; wait 6; through 1 1 1; until at:m8.relight 10
 enter m8.relight c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
+hard
 at 281.4 87 235.4; wait 16; use light.town.lamp.1; until m8.relit.1 8; bot 8 at:m8.tower
 at 292.0 86 262.6; wait 16; use light.town.lamp.3; until m8.relit.3 8; bot 8 at:m8.tower
 at 277.4 87 248.8; wait 16; use light.town.lamp.2; until m8.relit.2 8; bot 8 at:m8.tower
-at 278.6 86 262.4; look 262 86 268; wait 60; wait 1
+at 278.6 86 262.4; look 262 86 268; wait 60; shot night3_roof
 at 267.4 86 270.0 -90 5; look @m8.roof; wait 8; key b 3; until m8.beam 5; wait 20
 at 271.4 86 266.8; wait 16; use light.town.lamp.4; until m8.relit.4 8; bot 8 at:m8.tower
 at 280.4 88 286.6 0 5; wait 20; bot 20 m8.saved.hedda; wait 30
@@ -38,20 +43,22 @@ at 280.6 88 293.4; wait 16; use light.town.lamp.5; until m8.relit.5 8; bot 8 at:
 at 260.6 91 241.4; wait 16; use light.town.lamp.6; until m8.relit.6 8; bot 4 at:m8.tower
 until at:m8.tower 40
 enter m8.tower c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
-wait 20; wait 1
+hard
+wait 20; shot night3_tower1
 at 272.6 87.0 243.0 42.7 17.6; look @m8.charge.a; wait 6; hold j; wait 14; at 275.2 87.0 241.2 -157.9 16.5; until tmp.m8.gone.a 6; release
 at 269.4 87.0 241.0 75.1 19.8; look @m8.charge.c; wait 6; hold j; wait 14; at 273.4 87.0 239.6 -117.3 16.3; until tmp.m8.gone.c 6; release
-bot 120 tmp.m8.word; tally; until tmp.m8.word 60; talking 12; wait 6; wait 1
-through 1 1 1; wait 60; wait 1; until at:m8.rope 30
+bot 120 tmp.m8.word; tally; until tmp.m8.word 60; talking 12; wait 6; shot night3_vosk
+through 1 1 1; wait 60; shot night3_tower2; until at:m8.rope 30
 enter m8.rope c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
-at 291.4 86 267.2 0 5; talking 10; wait 6; wait 1
+hard
+at 291.4 86 267.2 0 5; talking 10; wait 6; shot night3_rope1
 through 1 1 1; until tmp.m8.go 5
 at 289.6 86 264.6; wait 20; bot 9 at:m8.seat
 at 284.6 86 260.6; wait 20; bot 9 at:m8.seat
 at 278.4 86 258.4; wait 20; bot 9 at:m8.seat
 at 274.4 86 253.6; wait 20; bot 9 at:m8.seat
 at 275.6 87 246.4; wait 20; bot 9 at:m8.seat
-at 280.4 87 242.0; wait 20; bot 9 at:m8.seat; wait 1
+at 280.4 87 242.0; wait 20; bot 9 at:m8.seat; shot night3_rope2
 at 286.0 87 241.6; wait 20; bot 9 at:m8.seat
 at 290.6 86 241.0; wait 20; bot 9 at:m8.seat
 at 296 86 238.8; wait 20; bot 9 at:m8.seat
@@ -61,16 +68,20 @@ at 308.6 81 230.6; wait 20; bot 9 at:m8.seat
 at 310.6 80 230.4; wait 20; bot 9 at:m8.seat
 until at:m8.seat 60
 enter m8.seat c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
+hard
 talking 20; wait 6; through 1 1 1 1
-until tmp.m8.full 6; at 311.2 80 229.8 -95 10; wait 10; wait 1
+until tmp.m8.full 6; at 311.2 80 229.8 -95 10; wait 10; shot night3_seat
 use m8.hand; talking 5; through 1 1 1; watch; until at:m8.hands 10
 enter m8.hands c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
-talking 20; wait 6; wait 1
+hard
+talking 20; wait 6; shot night3_hands
 through 2; until at:m8.four 40
 enter m8.four c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
+hard
 wait 20; bot 12 at:m8.eight; at 262 105 248.6; until at:m8.eight 8
 enter m8.eight c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory
-talking 12; wait 6; wait 1
+hard
+talking 12; wait 6; shot night3_top
 through 1 1 1; until tmp.m8.ring 5
 until tmp.m8.swing>=45 8; use m8.pull
 until tmp.m8.swing>=91 8; use m8.pull
@@ -81,17 +92,20 @@ until tmp.m8.swing>=275 8; use m8.pull
 until tmp.m8.swing>=321 8; use m8.pull
 until tmp.m8.end 5; talking 10; through 1 1 1; until at:m8.falls 10; watch; until at:m8.silence 10; expect c2.oswin.dead
 enter m8.silence c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory,c2.oswin.dead
-wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; wait 1
+hard
+wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; shot night3_silence
 at 331 86 264.6 -90 3; until at:m8.comes 6
 enter m8.comes c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory,c2.oswin.dead
+hard
 watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken.elin
 enter m8.heads c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,c2.bell,skill.lamplight,m8.memory,c2.oswin.dead,c2.taken.elin
-wait 80; wait 1
+hard
+wait 80; shot night3_heads1
 at 316.4 86 266.8; wait 50
-at 326.6 86 262.4; wait 50; wait 1
+at 326.6 86 262.4; wait 50; shot night3_heads2
 at 311 86 273.6; wait 50
-at 308.6 86 263.4; wait 50; wait 1
+at 308.6 86 263.4; wait 50; shot night3_heads3
 at 331.4 86 265.4; wait 50
-expect m8.found=5; at 335.4 86 263.6; wait 10; talk mira; through 1; talk dax; through 1; talk sefa; wait 6; wait 1
-through 1 1; until done:m8 30; expect at:m9.plan; wait 40; wait 1
+expect m8.found=5; at 335.4 86 263.6; wait 10; talk mira; through 1; talk dax; through 1; talk sefa; wait 6; shot night3_heads4
+through 1 1; until done:m8 30; expect at:m9.plan; wait 40; shot night3_next
 log

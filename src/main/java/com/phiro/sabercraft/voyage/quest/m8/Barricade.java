@@ -42,7 +42,7 @@ final class Barricade {
 				.goal(Barricade::way)
 				.enter(Barricade::begin)
 				.talk("marl", "m8.barricades.marl")
-				.talk("m8.owner", s -> s.has("m8.b.coat") ? "m8.barricades.owner.2" : "m8.barricades.owner")
+				.talk("m8.owner", s -> s.has("m8.b.coat") ? "m8.barricades.owner.again" : "m8.barricades.owner")
 				.talk("rorrak", "m8.barricades.rorrak")
 				.part("placed", s -> placed(s) == LOADS.size())
 				.tick(Barricade::tick);

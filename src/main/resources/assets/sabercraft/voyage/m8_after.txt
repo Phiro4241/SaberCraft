@@ -137,6 +137,7 @@ dax: Einundvierzig. | Forty-one.
 ~: Ihr seht beide auf den Nebel. Er geht zurück, eine Handbreit in der Minute. Keiner von euch sagt: endlich. | You both look at the fog. It's going down, a hand's breadth a minute. Neither of you says: at last.
 
 == m8.heads.sum
+sefa: Der Reihe nach. | One at a time.
 * Neun. Zwei. Zwei. Vier. Eine. | Nine. Two. Two. Four. One.
 ~: Der Metallarm klickt mit. Sie rechnet. Sie rechnet noch einmal. Und noch einmal. | The metal arm clicks along. She adds it up. She adds it up again. And again.
 [!c2.oswin.dead] sefa: Zweitausendeinhundertdrei. | Two thousand one hundred and three.

@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.story.StoryDifficulty;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Quest;
@@ -124,6 +125,18 @@ final class Night {
 		actor.health(help(s) ? 90.0F : 60.0F);
 		Fights.then(actor, x -> hurt(x, key));
 		return actor;
+	}
+
+	/** One of the crew at their post: there at once if they were somewhere out of sight, else they walk. */
+	static void posted(VoyageSession s, String key, Where where) {
+		Actor actor = s.actor(key);
+
+		if (actor != null && actor.distance(where.at()) > 9.0 && !s.near(actor.pos(), 15.0)) {
+			actor.stop();
+			actor.at(where);
+		}
+
+		Companions.stay(s, key, where);
 	}
 
 	/** Somebody was hurt: a number for the infirmary, a word, and hands that carry them off. */

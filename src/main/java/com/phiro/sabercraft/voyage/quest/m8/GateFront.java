@@ -6,7 +6,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
-import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Quest;
@@ -25,6 +24,8 @@ final class GateFront {
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
 	private static final Where DENN = Where.map(297.2, 86.0, 237.2, 60.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
+	/** What feeds the field: a box on the wall of the passage, on this side of it. */
+	private static final Where FUSE = Where.map(293.5, 87.6, 236.5, 0.0F);
 	/** Those who want in, and where they run then. */
 	private static final List<String> LOOKS = List.of("woman:4", "child:12", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
 	private static final List<Where> IN = List.of(Where.map(301.4, 86.0, 238.6, 90.0F), Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
@@ -52,7 +53,7 @@ final class GateFront {
 				.at(s -> Where.map(283.0, 87.0, 239.8, -90.0F))
 				.armed()
 				.music("music.voyage_fight_1")
-				.goal(s -> s.has("m8.gate.open") ? null : GATE.add(0.0, 2.2, 0.0))
+				.goal(s -> s.has("m8.gate.open") ? null : FUSE.at().add(0.0, 1.5, 0.0))
 				.enter(GateFront::landing)
 				.part("gate", "m8.gate.open")
 				.tick(GateFront::fights)
@@ -88,6 +89,8 @@ final class GateFront {
 	}
 
 	private static void field(VoyageSession s) {
+		Town.thing(s, "m8.fusebox", "prop:junction_box", FUSE);
+
 		for (int i = 0; i < 3; i++) {
 			Actor field = Town.thing(s, "m8.field." + i, "prop:gate_field", Where.map(GATE.x, GATE.y, 236.6 + i * 1.9, 90.0F));
 			field.solid = true;
@@ -116,7 +119,7 @@ final class GateFront {
 				waiting(s);
 			}
 
-			Force.lever(s, "m8.fuse", Where.map(298.4, 88.2, 235.2, 0.0F), GateFront::open);
+			Force.lever(s, "m8.fuse", FUSE.plus(0.0, 0.5, -0.1), GateFront::open);
 		}
 
 		Actor denn = s.actor("denn");
@@ -132,11 +135,11 @@ final class GateFront {
 		vosk.act("point");
 		s.after(10, () -> s.bark("m8.officer", "m8.land.5"));
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
-		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.2, 86.0, 236.8, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
-		Companions.stay(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
+		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.8, 86.0, 238.4, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
+		Night.posted(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 
 		if (Afternoon.tamsin(s)) {
-			Companions.stay(s, "tamsin", Where.map(281.8, 87.0, 236.4, -90.0F));
+			Night.posted(s, "tamsin", Where.map(281.8, 87.0, 236.4, -90.0F));
 		}
 
 		Night.defender(s, "marl", "", "thug", "hammer", Where.map(285.0, 87.0, 236.4, -90.0F));
@@ -165,6 +168,7 @@ final class GateFront {
 		s.set("m8.gate.open");
 		Force.unlever(s, "m8.fuse");
 		s.sound("voyage.coupling_burst", GATE, 1.4F, 1.1F);
+		s.effect("electric", FUSE.at().add(0.0, 0.5, 0.0), 1.0);
 		s.effect("electric", GATE.add(0.0, 1.4, 0.0), 1.6);
 
 		for (int i = 0; i < 3; i++) {

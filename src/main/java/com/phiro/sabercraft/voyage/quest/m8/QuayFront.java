@@ -6,7 +6,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
-import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Quest;
@@ -60,7 +59,7 @@ final class QuayFront {
 		Lamps.put(s, Town.lamp(7), true);
 		Lamps.put(s, Town.lamp(8), true);
 		s.unset("tmp.m8.dim");
-		Companions.stay(s, "mira", Where.map(321.0, 86.0, 266.8, -90.0F));
+		Night.posted(s, "mira", Where.map(321.0, 86.0, 266.8, -90.0F));
 		s.actor("mira").hold("pistol");
 		Night.defender(s, "m8.d1", "docker:4", "thug", "harpoon", Where.map(326.6, 86.0, 262.6, -90.0F));
 		Night.defender(s, "m8.d2", "woman:5", "thug", "broom", Where.map(326.2, 86.0, 267.6, -90.0F));
@@ -143,7 +142,7 @@ final class QuayFront {
 		Night.lamps(s, true);
 		Lamps.put(s, Town.lamp(9), true);
 		s.dismiss("m8.first");
-		Companions.stay(s, "mira", Where.map(317.4, 86.0, 272.6, 60.0F));
+		Night.posted(s, "mira", Where.map(317.4, 86.0, 272.6, 60.0F));
 
 		// Bo's boat lies below in the fog, between them and what is out there.
 		Actor boat = Town.thing(s, "m8.bo.boat", "fogboat", Where.map(336.4, VoyageSession.tideHeight(Night.EDGE) - 2.0, 281.4, 80.0F));

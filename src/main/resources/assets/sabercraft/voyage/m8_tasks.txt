@@ -86,7 +86,7 @@ nilo: Darum geht es ja. | That's the idea.
 @end
 ~: Er gibt dir die Dochte einzeln. Jeden sieht er vorher kurz an. <<set m8.l.wicks>> | He hands you the wicks one at a time. Each one gets a brief look first.
 
-== m8.lamps.nilo.2
+== m8.lamps.nilo.again
 nilo: Was hat sie gesagt? Nein, sag's nicht. Doch. | What did she say? No, don't tell me. Do.
 * Geh selber fragen. | Go and ask her yourself.
 nilo: Bist du verrückt? | Are you mad?
@@ -105,7 +105,7 @@ bexa: Sag Tarn, ich stehe, wo ich will. Und er soll seinen Schal mitbringen. | T
 bexa: Sechs Lampen halten die Straßen zusammen. Zwei am Platz, zwei am Markt, eine in der Gasse, eine an der großen Treppe. Voll machen, anzünden, weiter. <<set m8.l.oil>>
 | Six lamps hold the streets together. Two on the square, two at the market, one in the lane, one by the big stairs. Fill, light, next.
 
-== m8.lamps.bexa.2
+== m8.lamps.bexa.again
 bexa: Wenn du an seinem Stand vorbeikommst: Er steht krumm. Der Stand. Nicht er. Er auch. | If you pass his stall: it's crooked. The stall. Not him. Him too.
 
 == m8.lamps.guard
@@ -179,7 +179,7 @@ m8.owner: Sie hat damals zwei Kinder darin versteckt. Zwei Tage lang. Der weiß,
 ~: Sie macht ihn auf, nimmt den letzten Mantel heraus und zieht ihn an. Er ist ihr zu groß. | She opens it, takes out the last coat and puts it on. It's too big for her.
 m8.owner: So. Jetzt kann er wieder arbeiten. <<set m8.b.coat>> | There. Now it can go back to work.
 
-== m8.barricades.owner.2
+== m8.barricades.owner.again
 m8.owner: Mit den Türen nach innen, bitte. Falls doch noch jemand reinmuss. | Doors facing in, please. In case somebody needs to get inside after all.
 
 $m8.load.1 = Links! Das andere Links! ... Ja. Da. | Left! The other left! ... Yes. There.
@@ -479,7 +479,7 @@ m8.hedda: Gar nichts. Leg sie hin, wo er sie sieht. Wo die Knöpfe sind, weiß e
 @up
 m8.hedda: Wenn er die anhat. <<set m8.d.jacket>> | When he's wearing that.
 
-== m8.denn.hedda.2
+== m8.denn.hedda.again
 m8.hedda: Am linken Ärmel fehlt ein Knopf. Den hab ich hier. Den kann er sich abholen. | There's a button missing on the left sleeve. I've got it here. He can come and get it.
 
 == m8.denn.sleeve

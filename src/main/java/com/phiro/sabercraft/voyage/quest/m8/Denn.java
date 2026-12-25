@@ -22,7 +22,7 @@ final class Denn {
 		Quest.Stage stage = Afternoon.at(quest, ID, Afternoon.task(ID))
 				.goal(Denn::way)
 				.enter(Denn::begin)
-				.talk("m8.hedda", s -> s.has("m8.d.jacket") ? "m8.denn.hedda.2" : "m8.denn.hedda")
+				.talk("m8.hedda", s -> s.has("m8.d.jacket") ? "m8.denn.hedda.again" : "m8.denn.hedda")
 				.talk("denn", s -> s.has("m8.d.laid") ? "m8.denn.sleeve" : "m8.denn.wait")
 				.talk("m8.officer", "m8.denn.officer")
 				.part("hedda", "m8.d.jacket")

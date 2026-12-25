@@ -70,11 +70,11 @@ final class TowerFront {
 		Fights.attack(vosk);
 		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 86.0, 251.6, -90.0F)));
 		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
-		Companions.stay(s, "mira", Where.map(281.4, 87.0, 241.6, 60.0F));
+		Night.posted(s, "mira", Where.map(281.4, 87.0, 241.6, 60.0F));
 		s.overhear("mira", "m8.tower.1");
 		s.after(90, () -> {
 			// Out of a roof hatch, with her tools between her teeth.
-			Companions.stay(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));
+			Night.posted(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));
 			s.bark("kestrel", "m8.tower.2");
 			s.hint("hint.m8.well");
 		});
