@@ -44,8 +44,7 @@ final class School {
 		Building.window(c, Window.WIDE, 200, y + 1, z0, Direction.NORTH, s, 2);
 		Building.window(c, Window.BAY, 202, y + 1, z1, Direction.SOUTH, s, 3);
 		Building.window(c, Window.SHUTTERED, 206, y + 1, z1, Direction.SOUTH, s, 3);
-		Building.window(c, Window.WIDE, x0, y + 1, 253, Direction.WEST, s, 4);
-		Building.window(c, Window.WIDE, x0, y + 1, 257, Direction.WEST, s, 4);
+		// (None to the west: there the great steps go up, and there hangs the board.)
 		Building.window(c, Window.SHUTTERED, x1, y + 1, 253, Direction.EAST, s, 5);
 		Building.window(c, Window.ROUND, x1, top, 254, Direction.EAST, s, 5);
 		Building.window(c, Window.ROUND, x0, top, 254, Direction.WEST, s, 5);

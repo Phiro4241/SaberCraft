@@ -438,8 +438,10 @@ final class Town {
 		for (int i = 0; i < 8; i++) {
 			int z = 254 + i;
 			double feet = LOW + (i + 1) * 0.5;
+			// (Beside the school they leave its wall alone.)
+			int east = z <= 259 ? 197 : 199;
 
-			for (int x = 188; x <= 199; x++) {
+			for (int x = 188; x <= east; x++) {
 				this.c.clear(x, LOW, z, x, HIGH + 4, z);
 				int full = (int) Math.floor(feet);
 				this.c.fill(x, LOW - 1, z, x, full - 1, z, STONE);
@@ -449,7 +451,7 @@ final class Town {
 				}
 			}
 
-			for (int x : new int[] {187, 200}) {
+			for (int x : new int[] {187, east + 1}) {
 				this.c.fill(x, LOW - 1, z, x, HIGH - (i < 3 ? 2 : i < 6 ? 1 : 0), z, STONE);
 				this.c.set(x, HIGH - (i < 3 ? 1 : i < 6 ? 0 : -1), z, OsmaraBlocks.MASONRY.slab());
 			}
