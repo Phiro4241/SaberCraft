@@ -1,0 +1,22 @@
+# In English: the longest texts of every kind on the screen, nobody aboard who was not saved.
+enter m7.hold c2.codes
+lang en
+talking 20; wait 40; shot m7e_hold; next; wait 40; shot m7e_hold2
+enter m7.town ch1.opt.prisoner
+lang en
+wait 60; shot m7e_town
+at 347.0 86 267.9 -110 5; talk sefa; talking 20; wait 40; shot m7e_sefa
+enter m7.sortie m7.tilde.stayed,flight.m7.sky=0
+lang en
+fly auto on
+wait 200; shot m7e_s1; wait 300; shot m7e_s2; wait 400; shot m7e_s3; fly where
+enter m7.sortie m7.tilde.stayed,flight.m7.sky=1
+fly auto on
+wait 200; shot m7e_g1; wait 250; shot m7e_g2; wait 250; shot m7e_g3; fly where
+fly auto off
+enter m7.vane c2.codes,c2.wreck.log,c2.prisoners,m7.boats=2,m7.taken
+lang en
+talking 30; wait 40; shot m7e_v1; next; wait 40; shot m7e_v2; next; wait 40; shot m7e_v3
+enter m7.voice c2.fleet.refuse
+lang en
+wait 4; shots m7e_voice 1
