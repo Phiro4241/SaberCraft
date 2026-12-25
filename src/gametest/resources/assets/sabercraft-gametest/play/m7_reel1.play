@@ -1,0 +1,10 @@
+# The films of the morning, two pictures a shot.
+enter m7.order ch1.opt.prisoner,c2.hale.saved
+lang de
+wait 6; shots m7_order 2
+until at:m7.hold 20
+wait 60; shot m7a_hold1
+film m7.cloth; shots m7_cloth 3
+film m7.off; shots m7_off 3
+film m7.rise; shots m7_rise 3
+film m7.tall; shots m7_tall 3

@@ -1,0 +1,226 @@
+# Mission 7: what is said up there. (Phase 34)
+
+# --- The boats.
+$m7.s1.go = Drei Boote, hundertsechsundzwanzig Leute, ein Topf Suppe. Wir fliegen geradeaus und sehen harmlos aus. | Three boats, a hundred and twenty-six people, one pot of soup. We fly straight ahead and look harmless.
+$m7.s1.go2 = Ich seh nie harmlos aus. | I never look harmless.
+$m7.s1.sprats = Sprotten! Klein, schlecht gelaunt und viele. Wie meine Vettern. | Sprats! Small, bad-tempered and lots of them. Like my cousins.
+$m7.s1.first = War das ein Treffer? Das klang wie ein Treffer! Triffst du? | Was that a hit? That sounded like a hit! Are you hitting things?
+$m7.s1.first2 = Juna. Leg das Funkgerät hin. | Juna. Put the radio down.
+$m7.s1.nets = Die zwei da schleppen was zwischen sich. Ist das ein Netz? Das ist ein Netz. Im Weltraum. | Those two are dragging something between them. Is that a net? That's a net. In space.
+$m7.s1.caught = Trotzdem hängt drin! Schieß ihnen das Netz weg, schieß auf einen von beiden, egal! | Nevertheless is caught in it! Get that net off them, shoot either one, I don't care!
+$m7.s1.cut = Trotzdem fliegt wieder. Trotzdem! | Nevertheless is flying again. Nevertheless!
+$m7.s1.me = Wer hat MICH eingewickelt? Ach so. Dich. Rolle! | Somebody's caught ME in a net! Oh. You. Roll!
+$m7.s1.bait = Da blinkt ein Rettungsboot. Jemand ruft um Hilfe. | There's a lifeboat flashing over there. Somebody's calling for help.
+$m7.s1.bait2 = Auf diesem Kanal ruft niemand um Hilfe. Den kenne nur ich. | Nobody calls for help on that channel. I'm the only one who knows it.
+$m7.s1.awake = Das ist KEIN Rettungsboot. | That is NOT a lifeboat.
+$m7.s1.mines = Das Runde nicht anfassen. Das ist kein Obst. | Don't touch the round things. They're not fruit.
+$m7.s1.angler = Großer Fisch, mit Laterne. Immer auf die Laterne, hat meine Mutter gesagt. | Big fish, with a lantern. Always go for the lantern, my mother used to say.
+$m7.s1.second = Noch mehr. Sehen wir aus wie ein Buffet? | More of them. Do we look like a buffet?
+$m7.s1.hit = Wir haben ein Loch. Frau Harms hat einen Mantel reingestopft. | We've got a hole. Mrs Harms has stuffed a coat in it.
+$m7.s1.hit2 = Uns geht's gut! Alles gut! Wer hat die Suppe? | We're fine! All fine! Who's got the soup?
+$m7.s1.lost = Ein Boot dreht ab. Es kommt heil runter, hörst du? Nicht umdrehen. Weiter. | One boat's turning back. It'll get down in one piece, you hear me? Don't turn round. Keep going.
+$m7.s1.gate = Da ist der Zaun. | There's the fence.
+$m7.s1.gate2 = Ich hatte ihn mir kleiner vorgestellt. | I'd pictured it smaller.
+$m7.s1.fence = Nicht an die Ketten! Da klebt noch einer vom letzten Mal. | Keep off the chains! There's still somebody stuck to them from last time.
+$m7.s1.brush = Das war knapp. Mach das noch mal, ich hab nicht hingesehen. | That was close. Do it again, I wasn't looking.
+
+# --- The gate.
+$m7.s2.codes = Ich sende Strouds Kennung. Bitte atmet jetzt niemand. | I'm sending Stroud's code. Nobody breathe, please.
+$m7.s2.codes2 = Kennung bestätigt, Zollfeste. Sie sind spät dran. Tor öffnet. | Code confirmed, Customs Fort. You're running late. Gate opening.
+$m7.s2.codes3 = Er sagt, wir sind spät dran. | He says we're running late.
+$m7.s2.locks = Zwei Schlösser, eins links, eins rechts. Höflich fragen geht nicht mehr. | Two locks, one left, one right. We're past asking nicely.
+$m7.s2.lock = Eins ist ab! Das andere auch! Also, gleich! | One's off! So's the other! I mean, nearly!
+$m7.s2.open = Es ist offen! Einzeln, nicht drängeln, nicht winken! | It's open! One at a time, no pushing, no waving!
+$m7.s2.harpoon = Das ist eine Harpune. Wer HAT denn so was? | That's a harpoon. Who even HAS one of those?
+$m7.s2.harpoon2 = Schieß auf die Winde! Oder auf das Seil! Schieß! | Shoot the winch! Or the line! Shoot!
+$m7.s2.cut = Los. Los, los, los, bevor sie die zweite holen. | Go. Go, go, go, before they fetch the second one.
+$m7.s2.taken = Sie ziehen eins rein. Sie schießen nicht drauf, siehst du? Merk dir das Schiff. | They're reeling one in. They're not shooting at it, see? Remember that ship.
+$m7.s2.out1 = Eins raus. | One out.
+$m7.s2.out2 = Zwei. | Two.
+$m7.s2.out3 = Drei. ... Drei raus. Ich hab noch nie so gern in dieses Buch geschrieben. | Three. ... Three out. I've never enjoyed writing in this book so much.
+
+# --- The wreck.
+$m7.s3.go = Das Ohr liegt hinter den drei Wracks. Außen herum sehen sie euch. Innen durch sieht euch keiner, weil keiner so dumm ist. | The Ear's behind the three wrecks. Go round and they'll see you. Go through and they won't, because nobody's that stupid.
+$m7.s3.go2 = Ich nehm das als Kompliment. | I'll take that as a compliment.
+$m7.s3.in = Das ist die „Zuversicht“. Dahinter die „Langer Atem“. Er redet nie darüber. Ich dachte immer, die liegen woanders. | That's the "Confidence". Behind her the "Long Breath". He never talks about it. I always thought they were somewhere else.
+$m7.s3.gap = Hier fehlt ein Stück Schiff. Augen zu und ... nein, Augen auf! | There's a bit of ship missing here. Shut your eyes and ... no, keep them open!
+$m7.s3.trench = Oben offen. Schön. Oben offen heißt, die sehen uns auch. | Open at the top. Nice. Open at the top means they can see us too.
+$m7.s3.turbines = Da dreht sich noch was. Seit einem Winter. Zieh den Kopf ein. | Something's still turning in there. Since last winter. Mind your head.
+$m7.s3.collapse = Hinter uns kommt was. Es ist hell und es ist schnell. Fliegen! Fliegen! | There's something coming up behind us. It's bright and it's fast. Fly! Fly!
+$m7.s3.flak = Die Geschütze sind automatisch. Denen hat keiner gesagt, dass es vorbei ist. | Those guns are automatic. Nobody's told them it's over.
+$m7.s3.hunter = Einer hinter dir. Hält sich für schlau. | One behind you. Thinks he's clever.
+$m7.s3.crash = War er nicht. | He wasn't.
+$m7.s3.hit = Ich bin getroffen. Nur ein bisschen. Nur der Teil, der fliegt. | I'm hit. Just a little. Just the part that flies.
+$m7.s3.out = Ich treib ab. Ist nicht schlimm. Schöne Aussicht. Flieg weiter. | I'm drifting. It's not so bad. Lovely view. Keep going.
+$m7.s3.near = Ich hab gesagt: weiterfliegen. ... Danke. | I said keep going. ... Thank you.
+$m7.s3.line = Hier „Geduld“. Wirf mir seine Leine rüber. | "Patience" here. Throw me his line.
+$m7.s3.line2 = Du warst doch schon draußen! | You were already out!
+$m7.s3.line3 = Ich hab den Herd angelassen. | I left the stove on.
+$m7.s3.sprats = Ihr könnt gleich weiterreden. Besuch. | You can go on chatting in a minute. Company.
+$m7.s3.safe = Hab ihn. Er hat meine Bordküche vollgeblutet und lobt die Aussicht. Flieg. | Got him. He's bleeding all over my galley and praising the view. Go.
+$m7.s3.safe2 = Links ist jetzt keiner mehr. Schau selber hin, ja? | There's nobody on your left now. Look for yourself, will you?
+
+# --- The Ear.
+$m7.s4.go = Ab hier redet keiner mehr mit dir, der nicht muss. Das Ohr hört ab hier jedes ... | From here on nobody talks to you who doesn't have to. From here the Ear hears every ...
+$m7.s4.quiet = ... noch da? Du musst ... die Zungen ... wenn sie ... | ... still there? You have to ... the reeds ... when they ...
+$m7.s4.in = Es ist warm hier drin. Warum ist es warm? | It's warm in here. Why is it warm?
+$m7.s4.shut = Da geht was zu. | Something's closing.
+$m7.s4.cling = Da klebt was am Rumpf. Und es kaut. | There's something stuck to the hull. And it's chewing.
+$m7.s4.off = Weg. | Gone.
+$m7.s4.hall = Vier Zungen. Hier geht alles durch, was je einer nach oben gerufen hat. | Four reeds. Everything anyone ever called up to the sky goes through here.
+$m7.s4.silence = Alles aus. Auch ich. | Everything's off. So am I.
+$m7.s4.song = Das ist unser Lied. Wer hat dir das beigebracht? | That's our song. Who taught you that?
+$m7.s4.song2 = Es hat zugehört. Die ganze Zeit. Es singt nur nach. | It's been listening. All this time. It's only singing it back.
+$m7.s4.trapped = ... DA bist du! Du hast ... hinter dir! Alles, was die haben, ist hinter dir! | ... THERE you are! You did ... behind you! Everything they've got is behind you!
+$m7.s4.blade = Heute nicht. | Not today.
+$m7.s4.blade2 = Geh nach Hause, kleines Licht. | Go home, little light.
+$m7.s4.way = Wer war das? Wer war DAS? Egal. Raus da! | Who was that? Who WAS that? Never mind. Get out of there!
+$m7.s4.out = Ich höre Schiffe. Ich höre dreißig Schiffe. Mira, ich höre deine Flotte. | I can hear ships. I can hear thirty ships. Mira, I can hear your fleet.
+
+# --- Whenever.
+$m7.s.low = Was ist das für ein Geräusch? Das Geräusch kenn ich. Das ist kein gutes. | What's that noise? I know that noise. That's not a good one.
+$m7.s.shield = Dein Schild ist weg. Mach mal kurz was anderes. | Your shield's gone. Do something else for a bit.
+$m7.s.again = Das eben zählt nicht. Noch mal. | That one doesn't count. Again.
+$m7.s.again2 = Mein Vater hat gesagt: Dreimal ist normal. Er hat bei hundert angefangen zu zählen. | My father used to say three times is normal. He started counting at a hundred.
+$m7.s.again3 = Neuer Plan. Derselbe, aber besser. | New plan. Same one, but better.
+
+# --- Somebody very large.
+$m7.tall.1 = Unbekanntes Schiff. Sie haben soeben das Ohr zum Schweigen gebracht. | Unidentified vessel. You have just silenced the Ear.
+$m7.tall.2 = Hier spricht Kommodore Ister Vane. Nennen Sie Ihren Namen und ... | This is Commodore Ister Vane. State your name and ...
+$m7.tall.3 = ... Verzeihung. Das ist die Einstellung für Häfen. | ... I beg your pardon. That's the setting for harbours.
+
+== m7.vane
+~: Jetzt steht er auf dem Armaturenbrett, neben der Pfeife, nicht größer als eine Tasse. Es steht ihm besser. | Now he's standing on the dashboard, next to the whistle, no bigger than a mug. It suits him better.
+vane: Wir versuchen seit elf Tagen, dieses Relais auszuschalten. Womit fliegen Sie da? | We've been trying to take out that relay for eleven days. What is that you're flying?
+* Mit einem Boot. | A boat.
+* Ich habe jemanden für Sie in der Leitung. | I've got someone on the line for you. -> line
+* Mit der Zeit. Ihnen läuft sie auch davon. | Against the clock. So are you. -> clock
+vane: Einem Boot. | A boat.
+~: Er schreibt das auf. Er glaubt es sogar. | He writes it down. He actually believes it.
+-> line
+@clock
+vane: Siebzehn Minuten, bevor ich den Stab zusammenrufe. Reden Sie. | Seventeen minutes before I call my staff together. Talk.
+@line
+mira^: Kommodore. Hier ist Sen. | Commodore. This is Sen.
+~: Er knöpft die Jacke zu. Sie war schon zu. | He buttons his jacket. It was already buttoned.
+vane: Lieutenant. Ich habe Sie als vermisst gemeldet. Ich habe Ihrer Mutter geschrieben. | Lieutenant. I listed you as missing. I wrote to your mother.
+mira^: Dann müssen Sie ihr noch einmal schreiben, Sir. | Then you'll have to write to her again, sir.
+vane: Ja. | Yes.
+~: Es dauert einen Moment, bis er weiterredet. | It takes him a moment to go on.
+vane: Sehr gern. | With great pleasure.
+vane: Ihre Boote liegen bei mir längsseits. Es gibt Suppe, offenbar bringen sie eigene mit. Mit diesem Gespräch hat das nichts zu tun. | Your boats are alongside. They're being given soup, although it seems they've brought their own. That has nothing to do with this conversation.
+vane: Um zwölf Uhr brenne ich den Graben aus. Sagen Sie mir, warum nicht. | At twelve o'clock I burn out the Trench. Tell me why I shouldn't.
+@case
++ Weil da unten neunhundertvier Leute wohnen. | Because nine hundred and four people live down there. -> people
++ [c2.codes] Weil Sie es nicht mehr müssen. Ich habe Strouds Codes. | Because you don't have to any more. I've got Stroud's codes. -> codes
++ [c2.wreck.log] Weil sie noch gar nicht fertig ist. Ihr fehlt noch jemand. | Because she isn't finished yet. She's still missing somebody. -> log
++ [c2.prisoners>=1] Weil Sie Leute zu früh abschreiben. | Because you write people off too soon. -> back
++ (Nichts sagen.) | (Say nothing.) -> view
+* Und Sie? Haben Sie noch nie gewartet? | What about you? Have you never waited? -> once
+@people
+[m7.side.mira] -> page
+[m7.mira.ok] -> page
+vane: Vierhundert, sagt meine Karte. | Four hundred, according to my chart.
+~: Im Kanal atmet jemand ein. Mira sagt nichts. Du hast ihr heute Morgen auch nichts gesagt. | On the channel somebody draws a breath. Mira says nothing. This morning you had nothing to say to her either.
+-> case
+@page
+mira^: Neunhundertvier. Seite eins, erste Zeile, in jedem Bericht. Heute Morgen lässt Oswin Teel seine Eier anbrennen. Das steht nicht drin. Das hätte drinstehen sollen. | Nine hundred and four. Page one, line one, in every report. This morning Oswin Teel is burning his eggs. That isn't in there. It should have been.
+vane: Ich habe keinen Bericht bekommen, Lieutenant. | I didn't receive any reports, Lieutenant.
+mira^: Ich weiß, Sir. Deshalb lese ich ihn vor. <<add m7.case 1; set m7.said.mira>> | I know, sir. That's why I'm reading it out.
+~: Er lässt sie ausreden. Es ist ein langer Bericht. | He lets her finish. It's a long report.
+-> case
+@codes
+vane: Stroud wechselt sie täglich. | Stroud changes them daily.
+* Stroud wechselt gar nichts mehr. | Stroud isn't changing anything any more.
+* Sein Tor hat heute Morgen „Sie sind spät dran“ gesagt. | His gate told us this morning we were running late.
+~: Du liest ihm die ersten sechs Zeichen vor. Hinter ihm steht jemand auf und läuft. | You read him the first six characters. Behind him somebody gets up and starts running.
+vane: Man muss keine Tür verbrennen, die man aufschließen kann. <<add m7.case 1; set m7.said.codes>> | One needn't burn down a door one can unlock.
+-> case
+@log
+~: Du erzählst ihm von einem Sitzplan. Achtundzwanzig Plätze. Bei Platz achtundzwanzig wirst du kürzer. | You tell him about a seating plan. Twenty-eight seats. When you get to seat twenty-eight you keep it brief.
+vane: Sie braucht alle. | She needs all of them.
+* Und sie hat nicht alle. | And she hasn't got all of them.
+* Einer sitzt vor Ihnen. | One of them's sitting in front of you. -> one
+vane: Dann läuft meine Uhr falsch. Nicht viel. Aber falsch. <<add m7.case 1; set m7.said.log>> | Then my clock is wrong. Not by much. But wrong.
+-> case
+@one
+~: Er sieht dich an, zum ersten Mal, nicht das Schiff. | For the first time he looks at you, not at the ship.
+vane: Dann läuft meine Uhr falsch. Ich bitte um Entschuldigung. <<add m7.case 1; set m7.said.log>> | Then my clock is wrong. I apologise.
+-> case
+@back
+[c2.prisoners>=3] ~: Du nennst ihm Namen. Leute aus der Zollfeste, die wieder zu Hause schlafen. Beim dritten legt er den Stift hin. | You give him names. People from the Customs Fort who are sleeping at home again. At the third he puts down his pen.
+[c2.prisoners<3] ~: Du nennst ihm einen Namen. Jemand aus der Zollfeste, der wieder zu Hause schläft. Er legt den Stift hin. | You give him a name. Somebody from the Customs Fort who's sleeping at home again. He puts down his pen.
+vane: Den habe ich beerdigt. Ohne Sarg. Ich habe eine Rede gehalten. | I buried that one. Without a coffin. I gave a speech.
+* War sie gut? | Was it any good?
+* Er lässt grüßen. | He sends his regards. -> regards
+vane: Nein. Zum Glück. <<add m7.case 1; set m7.said.back>> | No. Mercifully.
+-> case
+@regards
+vane: ... Das tut er nicht. Aber danke. <<add m7.case 1; set m7.said.back>> | ... No, he doesn't. But thank you.
+-> case
+@view
+~: Unter dir dreht sich Osmara weiter. Von hier oben sieht man Wolken und Salz. Einen Hafen sieht man nicht. | Below you Osmara goes on turning. From up here you can see cloud and salt. You can't see a harbour.
+vane: Ja. Das ist genau der Blick, den ich habe. | Yes. That is precisely the view I have.
+-> case
+@once
+~: Er nimmt etwas vom Tisch, sieht es an und legt es wieder hin. Man sieht nicht, was. | He picks something up off the table, looks at it and puts it back. You can't see what it is.
+vane: Doch. Letzten Winter. Hier. Jemand bat mich um eine Nacht. Mit guten Gründen, mit besseren als Ihren. | I have. Last winter. Here. Somebody asked me for one night. With good reasons, better ones than yours.
+vane: Die „Zuversicht“. Die „Langer Atem“. Die „Grete Holm“. Sie sind heute Morgen durch sie hindurchgeflogen. | The "Confidence". The "Long Breath". The "Grete Holm". You flew through them this morning.
+* Es tut mir leid. | I'm sorry.
+* Wer hat Sie gebeten? | Who asked you? -> who
+* ... | ... -> ask
+vane: Es ist immer jemand, dem es leidtut. | There's always somebody who's sorry.
+-> ask
+@who
+vane: Mein Sohn. Er war auf der dritten. | My son. He was on the third.
+@ask
+~: Kestrel hat einmal gesagt, die Flotte sei eine Rechenmaschine. Er sieht nicht so aus. Er sieht aus wie jemand, der schlecht schläft. | Kestrel once said the fleet was an adding machine. He doesn't look like one. He looks like somebody who sleeps badly.
+vane: Also. Was wollen Sie von mir? | So. What do you want from me?
+@want
+* Zeit. Bis morgen Mittag. | Time. Until noon tomorrow. -> wait
+* Schießen Sie auf ihre Station. Nicht auf den Graben. | Fire on her station. Not on the Trench. -> station
+* Nichts. Ich handle nicht um neunhundert Leute. | Nothing. I don't haggle over nine hundred people. -> refuse
+@wait
+[m7.case>=2] -> yes
+vane: Nein. | No.
+~: Er sagt es, wie man eine Tür zumacht, hinter der jemand schläft. | He says it the way you close a door behind which somebody is sleeping.
+vane: Es war gut. Es war nicht genug. Was noch? | It was good. It wasn't enough. What else?
+* Dann schießen Sie auf ihre Station. Nicht auf den Graben. | Then fire on her station. Not on the Trench. -> station
+* Dann nichts. Ich handle nicht um neunhundert Leute. | Then nothing. I don't haggle over nine hundred people. -> refuse
+@yes
+~: Er sieht zur Seite. Irgendwo dort hängt eine Uhr. | He looks to one side. Somewhere over there is a clock.
+vane: Morgen. Zwölf Uhr. Nicht dreizehn Uhr, nicht „gleich“. | Tomorrow. Twelve o'clock. Not thirteen hundred, not "in a minute".
+mira^: Hätte ich das bitte schriftlich, Sir? | Might I have that in writing, sir?
+vane: ... Ich habe Sie zu gut ausgebildet. <<set c2.fleet.wait>> | ... I trained you too well.
+~: Er schreibt. Man hört die Feder. Dann hält er das Blatt hoch, damit du es sehen kannst. Seine Schrift ist sehr klein. | He writes. You can hear the pen. Then he holds up the sheet for you to see. His handwriting is very small.
+vane: Bringen Sie mir einen Grund, das hier nicht zu bereuen. | Bring me a reason not to regret this.
+-> flicker
+@station
+vane: Die Station steht über Nebelsteg. Ich muss mich einschießen. Der erste Schuss geht daneben. Das tut er immer. | The station stands above Mistwharf. I'd have to find the range. The first shot misses. It always does.
+* Wohin daneben? | Misses where?
+* Wie lange haben die Leute? | How long would people have? -> long
+vane: Auf die Stege. Holz. | On to the jetties. Timber.
+@long
+vane: Vierzig Minuten, wenn Sie jetzt jemanden losschicken. | Forty minutes, if you send somebody this instant.
+~: Mira hat schon jemanden losgeschickt. Man hört sie rufen, vom Mikrofon weg. | Mira already has. You can hear her shouting, away from the microphone.
+* Dann vierzig Minuten. | Forty minutes, then.
+* (Nicken.) | (Nod.)
+vane: Heute einer zum Einschießen. Morgen einer, wenn Sie vor der Tür stehen und ihn brauchen. Einer. Danach kennen sie meine Position. <<set c2.fleet.station>> | One today, to find the range. One tomorrow, when you're standing at the door and need it. One. After that they'll know my position.
+vane: Es sind Fischer, nicht wahr? In Nebelsteg. | They're fishermen, aren't they? In Mistwharf.
+* Ja. | Yes.
+* Fragen Sie sie selbst. | Ask them yourself. -> flicker
+vane: Ich schreibe es auf. | I'll write that down.
+-> flicker
+@refuse
+vane: Dann um zwölf. | Twelve o'clock, then.
+~: Er ist nicht wütend. Das wäre leichter. | He isn't angry. That would be easier.
+mira^: Sir. Ich lege mein Patent nieder. | Sir. I resign my commission.
+vane: Lieutenant. | Lieutenant.
+mira^: Nein, Sir. Das ist es ja gerade. <<set c2.fleet.refuse; set c2.mira.left>> | No, sir. That's rather the point.
+~: Etwas Kleines fällt sehr weit herunter. Man hört, dass es nicht ins Wasser fällt. | Something small falls a very long way. You can hear that it doesn't land in water.
+vane: ... Mittag bleibt Mittag. | ... Noon is still noon.
+@flicker
+~: Er sagt noch etwas. Du siehst, wie sein Mund sich bewegt. | He says something else. You can see his mouth moving.
+~: Der Kanal ist frei, seit heute Morgen. Für alle. | The channel's been clear since this morning. For everybody.
+
+$m7.vane.wait1 = Ich höre. | I'm listening.

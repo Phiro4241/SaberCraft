@@ -1,0 +1,171 @@
+# Mission 7: a day that begins too early. Aboard. (Phase 34)
+
+$quest.m7 = Sperrfeuer | Barrage
+$quest.m7.about = Mittag ist um zwölf. Für alle. | Noon is at twelve. For everybody.
+
+$goal.m7.wake = Am Tisch brennt noch Licht. | There's still a light on at the table.
+$goal.m7.hold = Hör zu. | Listen.
+$goal.m7.town = Sefa steht am Kai. Sie zählt. | Sefa's on the quay. Counting.
+$goal.m7.town.sefa = Mit Sefa reden | Talk to Sefa
+$goal.m7.town.coil = Junas Zettel, in der Werkstatt | Juna's note, in the workshop
+$goal.m7.town.tilde = Die Frau auf der Bank | The woman on the bench
+$goal.m7.town.mira = Mira, an der Bastion | Mira, by the bastion
+$goal.m7.way = Mit der Spule in die Bucht. Unterhalb der Klippe, im Westen. | Take the coil to the cove. Below the cliff, to the west.
+$goal.m7.cove = Juna steckt unter einer Plane. | Juna's under a tarpaulin.
+$goal.m7.coil = Die Spule gehört in den linken Motor. | The coil goes into the left engine.
+$goal.m7.tune = Zwei Motoren, ein Ton. | Two engines, one note.
+$goal.m7.board = Wenn du so weit bist: Sie auch. | Whenever you're ready: so is she.
+$goal.m7.start = Raus. | Out.
+$goal.m7.sortie = Erst die Boote. Dann das Wrack. Dann das Ohr. | First the boats. Then the wreck. Then the Ear.
+$goal.m7.vane = Sprich mit ihm. | Talk to him.
+$goal.m7.voice = Hör zu. | Listen.
+$goal.m7.hour = Setz dich irgendwohin. Es ist fast Mittag. | Sit down somewhere. It's nearly noon.
+$goal.m7.hour.bench = Die Bank am Kai | The bench on the quay
+$goal.m7.noon = Zwölf. | Twelve.
+
+$m7.next = Vor Sonnenaufgang | Before sunrise
+$use.m7.look = Ansehen | Look
+$use.m7.letter = Lesen | Read
+$who.m7.fleet = Flottenkommando | Fleet Command
+$who.m7.gate = Wache am Zaun | Fence watch
+$who.m7.tilde = Tilde Harms | Tilde Harms
+$who.m7.ilse = Tante Ilse | Auntie Ilse
+$who.m7.trotz = Trotzdem | Nevertheless
+
+# --- Everybody is asleep, but for one.
+
+$m7.see.dax = Er schläft mit offenem Mund und nur einem Stiefel. Den anderen hält er im Arm. | He's asleep with his mouth open and only one boot on. He's cuddling the other.
+$m7.see.kestrel = Sie schläft im Sitzen. Eine Hand liegt auf dem Regler, als könnte er weglaufen. | She's asleep sitting up. One hand is on the dial, as if it might run away.
+$m7.see.elin = Neben der Koje sind Kreidestriche an der Wand. Zwei Nächte, zwei Striche. Hinter dem zweiten ist ein Fragezeichen. | There are chalk marks on the wall by the bunk. Two nights, two marks. After the second there's a question mark.
+$m7.see.rorrak = Er schnarcht. Zwei Schüsseln im Regal klirren im Takt. | He's snoring. Two bowls on the shelf rattle along in time.
+$m7.see.tamsin = Sie hat sich so hingelegt, dass sie die Tür sieht. Sie schläft trotzdem. Das ist neu. | She's lying where she can see the door. She's asleep all the same. That's new.
+$m7.see.cups = Drei Becher. Alle drei von Mira, alle drei voll, alle drei kalt. | Three mugs. All three Mira's, all three full, all three cold.
+
+== m7.mira
+~: Sie ist angezogen. Kragen zu, Stiefel geputzt. Vor ihr steht ein Kaffee, der längst eine Haut hat.
+| She's dressed. Collar done up, boots polished. In front of her is a coffee that grew a skin some time ago.
+mira: Setz dich nicht. Wenn du dich setzt, wird es ein Gespräch. | Don't sit down. If you sit down, it turns into a conversation.
+* (Dich setzen.) | (Sit down.) -> sit
+* Dann im Stehen. | Standing it is, then.
+mira: Gut. Danke. | Good. Thank you.
+-> say
+@sit
+~: Sie sieht dir dabei zu und hat danach keinen Plan mehr. | She watches you do it, and after that she's run out of plan.
+@say
+mira: Ich habe es geübt. Viermal. Der Anfang ist jedes Mal gut. | I've practised this. Four times. The beginning's always good.
+~: Ihre Hand liegt auf der Brusttasche. Wie gestern Abend. Wie am ersten Tag, wenn man es recht bedenkt.
+| Her hand is on her breast pocket. Like last night. Like the first day, come to think of it.
+* Was ist in der Tasche? | What's in the pocket?
+* Ist jemand gestorben? | Has somebody died? -> dead
+* (Warten.) | (Wait.) -> wait
+mira: Ein Blatt. Vier Zeilen. Man bekommt es in jede Tasche, das ist das Schlimme. | One sheet. Four lines. It fits any pocket, that's the awful part.
+-> now
+@dead
+mira: Noch nicht. | Not yet.
+-> now
+@wait
+~: Du wartest. Das hat sie nicht geübt. | You wait. She hasn't practised that.
+@now
+mira: Es geht um heute. Um zwölf. Ich hätte dir das schon ... | It's about today. About twelve o'clock. I should have told you ...
+~: Es knackt. Überall gleichzeitig. <<set m7.almost>> | There's a crackle. Everywhere at once.
+
+# --- The film: it comes out by itself.
+
+$m7.order.1 = Flottenkommando an Verbindungsoffizier Sen. | Fleet Command to Liaison Officer Sen.
+$m7.order.2 = Ihre Berichte stehen seit der Landung aus. Der Befehl gilt unverändert. | Your reports have been outstanding since landing. The order stands unchanged.
+$m7.order.3 = Beschuss des Grabens heute, zwölf Uhr. Dauer neunzig Minuten. | Bombardment of the Trench today, twelve hundred hours. Duration ninety minutes.
+$m7.order.4 = Die Ortschaft Keelhaven liegt im Wirkungskreis. | The settlement of Keelhaven is inside the radius of effect.
+$m7.order.5 = Ziehen Sie Ihre Leute bis elf Uhr ab. Wiederhole. | Withdraw your people by eleven hundred. I say again.
+
+# --- Everybody is awake.
+
+== m7.hold
+~: Der Lautsprecher fängt wieder von vorn an. Kestrel reißt das Kabel aus der Wand. | The loudspeaker starts again from the top. Kestrel rips the cable out of the wall.
+kestrel: Ich hatte alles auf laut gestellt. Falls sich der mit dem roten Licht noch mal meldet. | I'd put everything on speaker. In case the one with the red light called again.
+~: Dax steht da, einen Stiefel am Fuß, den anderen in der Hand. | Dax is standing there with one boot on his foot and the other in his hand.
+dax: Seit wann? | Since when?
+mira: Zwölf Uhr. Heute. Das sind noch sechs Stunden und ... | Twelve o'clock. Today. That's six hours and ...
+dax: Nicht bis wann. Seit wann. | I didn't ask until when. Since when.
+~: Mira knöpft die Tasche auf. Das Papier ist weich vom vielen Falten. <<hold mira letter>> | Mira unbuttons the pocket. The paper has gone soft from being folded.
+mira: Seit dem ersten Tag. | Since day one.
+dax: Du hattest das seit dem ersten Tag in der Tasche. | You've had that in your pocket since day one.
+~: Er setzt sich und zieht den Stiefel an. Ganz langsam. Dax ist nie langsam, wenn er wütend ist. <<do m7.sits>> | He sits down and puts the boot on. Very slowly. Dax is never slow when he's angry.
+mira: Wenn wir Thorne rechtzeitig gefunden hätten, hätte es nie jemand lesen müssen. | If we'd found Thorne in time, nobody would ever have had to read it.
+* Und wenn nicht? | And if we didn't?
+* Hast du deshalb nie geschlafen? | Is that why you never slept? -> slept
+mira: Dann hätte ich es gestern sagen müssen. Und vorgestern. Und jeden Tag davor. | Then I should have said so yesterday. And the day before. And every day before that.
+-> sums
+@slept
+mira: Ich habe geschlafen. Kurz. Es war jedes Mal zwölf Uhr. | I slept. Briefly. It was twelve o'clock every time.
+@sums
+[ch1.opt.prisoner] tamsin: Sechs Stunden. Schreit euch an, während ihr was tragt. | Six hours. Do your shouting while you're carrying something.
+[!ch1.opt.prisoner, c2.tamsin] tamsin: Sechs Stunden. Schreit euch an, während ihr was tragt. | Six hours. Do your shouting while you're carrying something.
+kestrel: Sagen wir, wie es ist. Da unten steht etwas, das einer ganzen Galaxis den Ton abdrehen soll. Und hier oben steht ein Ort mit einer Glocke und einer Kneipe. <<act kestrel crossed>>
+| Let's say it the way it is. Down there is something built to turn off the sound for an entire galaxy. And up here is a town with a bell and a pub.
+kestrel: Es gibt Leute, die rechnen das in einer Minute aus. Ich hab's gerade getan. Es hat keine Minute gedauert. | There are people who can work that out in a minute. I just did. It didn't take a minute.
+dax: Ich schulde Marl vierhundert Credits. Soll ich hingehen und sagen, es hat sich erledigt? | I owe Marl four hundred credits. Shall I go over and tell him it's taken care of?
+~: Elin steht im Gang, die Decke um die Schultern. Niemand weiß, wie lange schon. <<do m7.elin>> | Elin is standing in the corridor with the blanket round her shoulders. Nobody knows how long she's been there.
+elin: Wie viele wohnen hier? | How many people live here?
+* Viele. | A lot.
+* Ich weiß es nicht. | I don't know. -> unknown
+* (Mira ansehen.) | (Look at Mira.) -> look
+elin: Das ist keine Zahl. | That's not a number.
+-> count
+@unknown
+elin: Das muss doch jemand gezählt haben. | Somebody must have counted.
+-> count
+@look
+~: Mira hat die Frage verstanden. Sie hat auch verstanden, wer sie stellt. | Mira has understood the question. She's also understood who's asking it.
+@count
+mira: Neunhundertvier. Es steht in jedem meiner Berichte. Seite eins, erste Zeile. | Nine hundred and four. It's in every one of my reports. Page one, line one.
+kestrel: In welchen Berichten? | What reports?
+~: Kurz ist es sehr still. | For a moment it is very quiet.
+mira: Ich habe jeden Tag einen geschickt. | I sent one every day.
+[!c2.hale.saved] -> gone
+~: In der Luke steht Hale, im Krankenhemd, eine Hand an der Wand. Draußen war es offenbar auch zu hören. <<do m7.hale>> | Hale is standing in the hatchway in a hospital gown, one hand on the wall. Evidently you could hear it outside as well.
+hale: Auf den Formularen gibt es unten ein Feld. „Bevölkerung unterrichtet“. Wir haben immer „entfällt“ eingetragen. | There's a box at the bottom of those forms. "Population informed." We always put "not applicable".
+kestrel: Wir. | We.
+hale: Ich hatte eine sehr schöne Handschrift. | I had beautiful handwriting.
+~: Elin geht zu ihm und nimmt seine andere Hand. Damit ist das Thema für beide beendet. <<do m7.takes>> | Elin goes over and takes his other hand. As far as the two of them are concerned, that settles it.
+-> you
+@gone
+kestrel: Hale hätte gewusst, was die auf ihre Formulare schreiben. | Hale would have known what they put on their forms.
+dax: Hale ist nicht hier. | Hale isn't here.
+kestrel: Nein. Ich hätte nicht gedacht, dass ich den Satz mal nicht mag. | No. I never thought I'd dislike that sentence.
+@you
+dax: Und du? Sag du was. Auf dich hören hier alle, frag mich nicht, wieso. | What about you? You say something. Everyone in here listens to you, don't ask me why.
+* Sie hätte es sagen müssen. | She should have told us. -> dax
+* Sie hat es allein getragen. Das reicht. | She carried it on her own. That's enough. -> mira
+* Streiten können wir uns ab Mittag. | We can argue after noon. -> none
+@dax
+mira: Ja. | Yes.
+~: Mehr sagt sie nicht. Es wäre leichter, wenn sie sich verteidigen würde. <<set m7.side.dax>> | That's all she says. It would be easier if she defended herself.
+-> plan
+@mira
+~: Mira sieht dich an, als hättest du ihr einen Stuhl hingestellt. <<set m7.side.mira>> | Mira looks at you as if you'd pulled out a chair for her.
+dax: Schön. Dann tragen wir es jetzt alle. Leichter wird es davon nicht. | Fine. So now we're all carrying it. Doesn't make it any lighter.
+-> plan
+@none
+~: Rorrak brummt. Es klingt nach Zustimmung oder nach Frühstück. <<set m7.side.none>> | Rorrak growls. It sounds like agreement, or breakfast.
+@plan
+mira: Ich kann mit ihm reden. Mit Vane. Er hört mir zu. Wenn er mich hört. | I can talk to him. To Vane. He listens to me. If he hears me.
+kestrel: Tut er nicht. Alles, was von hier nach oben geht, läuft durch das Ohr. Imperiales Relais, hinter dem Zaun. Die fischen raus, was sie wollen, und lassen den Rest durch. <<act kestrel type>>
+| He doesn't. Everything that goes up from here runs through the Ear. Imperial relay, out past the fence. They fish out what they like and let the rest through.
+mira: Und was ist der Rest? | And what's the rest?
+kestrel: Das Wetter. Er hat jeden Tag das Wetter gekriegt. | The weather. Every day he got the weather.
+~: Mira setzt sich. Sie hat nicht nachgesehen, ob da ein Stuhl ist. Rorrak hat ihn hingeschoben. <<do m7.chair>> | Mira sits down. She didn't check whether there was a chair. Rorrak had pushed one over.
+dax: Dann muss das Ohr weg. | Then the Ear has to go.
+kestrel: Hinter einem Zaun. Hinter einem Schiffsfriedhof. Und den Falken erkennen die da oben am Husten. | Behind a fence. Behind a ships' graveyard. And that lot up there know the Falcon by her cough.
+~: Rorrak sagt etwas. Es dauert lange und braucht beide Hände. <<act rorrak talk>> | Rorrak says something. It takes a long time and both hands.
+dax: Er sagt, Juna hat was in der Schmugglerbucht stehen. Unter einer Plane. Er hilft ihr nachts dabei. | He says Juna's got something in the smugglers' cove. Under a tarpaulin. He's been helping her with it at night.
+dax: ... Du hilfst ihr nachts? | ... You help her at night?
+~: Rorrak betrachtet die Decke. <<act rorrak think>> | Rorrak studies the ceiling.
+kestrel: Noch jemand mit einem Geheimnis? Heute wäre der Tag dafür. | Anyone else with a secret? Today would be the day for it.
+dax: Sefa hat drei Boote in der Werft versteckt. Ich wollte mal eins stehlen. | Sefa's got three boats hidden in the yard. I meant to steal one once.
+mira: Du fliegst zum Relais. Dax holt so viele raus, wie in die Boote passen. Ich schreibe auf, was ich ihm sage. | You go for the relay. Dax gets out as many as the boats will hold. I write down what I'm going to tell him.
+~: An der Luke dreht Dax sich noch einmal um. Er sieht Mira an, sagt nichts und geht. Er kommt noch einmal zurück und nimmt ihren kalten Kaffee mit. <<do m7.goes>>
+| At the hatch Dax turns round again. He looks at Mira, says nothing and goes. Then he comes back and takes her cold coffee with him.
+
+$m7.after.mira = „Sehr geehrter Kommodore.“ Nein. | "Dear Commodore." No.
+$m7.after.kestrel = Ich such dir einen Weg da durch. Er wird dir nicht gefallen. | I'll find you a way through. You're not going to like it.
+$m7.after.elin = Neunhundertvier. Und wir. | Nine hundred and four. And us.

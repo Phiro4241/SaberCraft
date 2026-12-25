@@ -60,7 +60,8 @@ public final class Flight implements Feature {
 		 * {@code mate.sprats}, {@code mate.line}, {@code mate.safe}; relay: {@code relay.go}, {@code quiet},
 		 * {@code relay.in}, {@code shutters}, {@code cleaners}, {@code cleaners.off}, {@code hall}, {@code reed.N} (N
 		 * are left), {@code silence}, {@code song}, {@code trapped}, {@code blade}, {@code blade.done},
-		 * {@code way.out}, {@code out}. In both: {@code kill.first}, {@code hull.low}, {@code shield.gone},
+		 * {@code way.out}, {@code out}. Anywhere: {@code near} (something was missed
+		 * by a hair). In both: {@code kill.first}, {@code hull.low}, {@code shield.gone},
 		 * {@code lost}, {@code again}, {@code won}.
 		 */
 		public Fight on(String event, Runnable what) {

@@ -47,6 +47,27 @@ public final class CraftActors {
 			Fighters.xwing(b, STRIPES[Math.floorMod(number(a), STRIPES.length)], soft(a, 3, (a.state() & 8) != 0 ? 1.0F : 0.0F, 0.9F), 1.0F - legs(a), a.memory[1], detail, a.time, a.memory[0] > 0.02F);
 		});
 		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> Fighters.tie(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time));
+		// petrel:0 the player's, :1 the racer's. State 16: a cloth lies over her, 32: it is being drawn off, 64: her lamp is dark, 128: one sits in her.
+		ActorModels.add("petrel", 416.0F, 8.0F, (b, a, detail) -> {
+			fly(a, 0.7F);
+			b.translate(0.0, Stormcraft.PETREL_HIGH, 0.0);
+			Stormcraft.petrel(b, number(a), 1.0F - legs(a), a.memory[1], (a.state() & 128) != 0 ? 3 : Math.min(2, detail), a.time, 0.0F, (a.state() & 64) == 0);
+
+			if ((a.state() & 128) != 0) {
+				Stormcraft.wheelhouse(b, new float[] {0.86F, 0.62F, 0.1F}, false, false, 6.0F * Mth.sin(a.time * 0.4F), 2.0F * Mth.sin(a.time * 0.7F), a.time);
+			}
+
+			if ((a.state() & 48) != 0) {
+				Stormcraft.drape(b, soft(a, 3, (a.state() & 32) != 0 ? 1.0F : 0.0F, 0.42F), a.time);
+			}
+		});
+		ActorModels.add("needle", 416.0F, 12.0F, (b, a, detail) -> {
+			b.translate(0.0, 0.0, 0.0).scale(2.1F, 2.1F, 2.1F);
+			Stormcraft.blade(b, 1.0F, detail, a.time);
+		});
+		// hulk:0 a cruiser of the blockade, :1 a wreck of one; fence: a post of what hangs round the planet.
+		ActorModels.add("hulk", 1024.0F, 120.0F, (b, a, detail) -> Capital.cruiser(b, 0.0F, number(a) == 1));
+		ActorModels.add("fence", 1024.0F, 80.0F, (b, a, detail) -> Blockade.post(b, true));
 		// (lift:1: the tray on the crane of the customs fort; state: how many blocks of cable are over its hook.)
 		ActorModels.add("lift", 160.0F, 16.0F, (b, a, detail) -> {
 			if (number(a) == 1) {

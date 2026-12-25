@@ -1,0 +1,149 @@
+# Mission 7: three boats and a bench. (Phase 34)
+
+$use.m7.note = Junas Zettel | Juna's note
+$use.m7.coil = Die große nehmen | Take the big one
+$use.m7.pretty = Die schöne | The pretty one
+$item.m7.coil = Eine große, hässliche Spule | A big, ugly coil
+$item.m7.hat = Ein Hut, Größe achtundfünfzig | A hat, size fifty-eight
+$m7.pretty = Die schöne ist wirklich schön. Sie glänzt. Sie ist auch die falsche. | The pretty one really is pretty. It shines. It's also the wrong one.
+$m7.way.1 = Noch fünf Stunden. Nur damit du's hast. | Five hours left. Just so you have it.
+$m7.way.2 = Sefas Boote sind halb voll. Die Leute nehmen ihre Töpfe mit. | Sefa's boats are half full. People are bringing their saucepans.
+
+$m7.crowd.1 = Einer nach dem anderen. Wir sind doch nicht auf dem Markt. | One at a time. This isn't the market.
+$m7.crowd.2 = Hast du abgeschlossen? | Did you lock up?
+$m7.crowd.3 = Mama, fliegt das wirklich? | Mum, does it really fly?
+$m7.crowd.4 = Den Topf auch? Den Topf auch. | The pot as well? The pot as well.
+$m7.crowd.5 = Wir sind zum Abendbrot zurück. | We'll be back for supper.
+
+== m7.sefa
+~: Sie trägt zwei Mäntel übereinander und hat das Hafenbuch unter dem Arm. Hinter ihr hängen drei Schiffe am Kai, die gestern noch nicht da waren.
+| She's wearing two coats, one over the other, with the harbour book under her arm. Behind her three ships are moored at the quay that weren't there yesterday.
+sefa: Dein Pilot hat mir Guten Morgen gesagt. Da wusste ich, dass es schlimm ist. | Your pilot said good morning to me. That's how I knew it was bad.
+* Woher kommen die Boote? | Where did the boats come from?
+* Wie viele passen da rein? | How many can they take? -> many
+sefa: Aus dem Schuppen hinter der Werft. Zweiundzwanzig Jahre. Ich hab sie jeden Winter gefettet. | From the shed behind the yard. Twenty-two years. I've greased them every winter.
+* Wofür? | What for?
+* (Nichts sagen.) | (Say nothing.) -> next
+@next
+sefa: Fürs nächste Mal. | For next time.
+@many
+sefa: Vierzig pro Boot. Wenn sich alle dünn machen, sechsundvierzig. | Forty to a boat. If everybody breathes in, forty-six.
+~: Sie rechnet nicht laut weiter. Es steht ihr im Gesicht. | She doesn't do the rest of the sum aloud. It's written on her face.
+sefa: Wer nicht laufen kann, zuerst. Dann die Kleinsten. Der Rest steht am Kai und winkt, als wär's ein Ausflug. | Those who can't walk go first. Then the smallest. The rest stand on the quay and wave as if it were an outing.
+* Haben die Boote Namen? | Do the boats have names?
+* Und wenn der Zaun nicht aufgeht? | And if the fence doesn't open? -> fence
+sefa: Geduld. Trotzdem. Die ersten zwei hat mein Mann getauft. Die dritte ich. | Patience. Nevertheless. My husband named the first two. I named the third.
+~: Auf der dritten steht „Tante Ilse“. | The third one says "Auntie Ilse".
+-> bench
+@fence
+sefa: Dann machst du ihn auf. Dafür hab ich dich eingetragen. | Then you'll open it. That's what I've put you down for.
+@bench
+sefa: Eine fehlt mir. Tilde Harms, da drüben auf der Bank. Koffer gepackt, will nicht. | I'm one short. Tilde Harms, over there on the bench. Suitcase packed, won't budge.
+sefa: Ich kann befehlen. Bitten hab ich verlernt. Geh du mal. <<set m7.sefa>> | I can give orders. I've forgotten how to ask. You go.
+
+== m7.sefa.wait
+[!m7.tilde] sefa: Die Bank steht da drüben. Sie beißt nicht. Tilde vielleicht. | The bench is over there. It doesn't bite. Tilde might.
+[m7.tilde.aboard] sefa: Harms, Tilde. Eingetragen. Wie hast du das gemacht? | Harms, Tilde. Written in. How did you do that?
+[m7.tilde.aboard] ~: Sie wartet die Antwort nicht ab. Sie hat Angst, dass es Zauberei war. | She doesn't wait for the answer. She's afraid it was magic.
+[m7.tilde.stayed] sefa: Sie bleibt also. | So she's staying.
+[m7.tilde.stayed] ~: Sefa macht einen Strich und radiert ihn wieder weg. Dann macht sie ihn noch einmal, dünner. | Sefa draws a line and rubs it out again. Then she draws it once more, thinner.
+[!m7.coil] sefa: Juna ist nicht in der Werkstatt. Sie hat einen Zettel hingelegt und glaubt, das merkt keiner. | Juna isn't in the workshop. She's left a note and thinks nobody's noticed.
+
+== m7.tilde
+~: Ein Koffer, ein Mantel, ein Hut. Neben ihr auf der Bank liegt noch ein Hut. | A suitcase, a coat, a hat. On the bench beside her lies another hat.
+tilde: Sie kommen wegen des Bootes. | You've come about the boat.
+* Es wartet nur noch auf Sie. | It's only waiting for you.
+* Darf ich mich setzen? | May I sit down? -> sit
+* Wem gehört der zweite Hut? | Whose is the other hat? -> hat
+tilde: Dann sagen Sie ihm bitte, es soll fahren. | Then kindly tell it to go.
+-> hat
+@sit
+tilde: Da sitzt mein Mann. | That's my husband's seat.
+~: Da sitzt niemand. | There's nobody in it.
+@hat
+tilde: Er ist nur kurz zur Rampe runter. Er wollte nachsehen, ob das Boot fest ist. | He just popped down to the slipway. He wanted to see if the boat was tied up.
+* Wann war das? | When was that?
+* War es fest? | Was it? -> tied
+tilde: An einem Dienstag. Vor zweiundzwanzig Jahren. | On a Tuesday. Twenty-two years ago.
+-> sugar
+@tied
+tilde: Das Boot ja. | The boat was.
+@sugar
+tilde: Wenn er heute kommt, und ich bin nicht da, was macht er dann? Der Mann findet nicht mal die Zuckerdose. | If he comes back today and I'm not here, what will he do? The man can't even find the sugar bowl.
+* Ich warte hier auf ihn. Ich schicke ihn nach. | I'll wait for him. I'll send him on. -> wait
+* Er kommt nicht mehr. | He isn't coming back. -> truth
+* Dann bleiben Sie. | Then stay. -> stay
+@wait
+~: Sie sieht dich lange an. Dann gibt sie dir den Hut. | She looks at you for a long time. Then she gives you the hat.
+tilde: Größe achtundfünfzig. Sie erkennen ihn daran, dass er zu spät kommt. <<set m7.tilde.aboard; set m7.hat; item m7.hat>> | Size fifty-eight. You'll know him by his being late.
+-> go
+@truth
+~: Ein paar Möwen streiten sich um nichts. | A few gulls are squabbling over nothing.
+tilde: Das weiß ich doch. Ich bin alt, nicht dumm. | I know that. I'm old, not daft.
+tilde: Es hat nur noch nie jemand laut gesagt. Alle reden immer so leise mit mir. | It's just that nobody's ever said it out loud. They all speak so softly to me.
+~: Sie rückt den zweiten Hut auf der Bank gerade und steht auf. <<set m7.tilde.aboard; set m7.tilde.truth>> | She straightens the other hat on the bench and gets up.
+@go
+tilde: Tragen Sie den Koffer nicht. Den trage ich seit Jahren jeden Morgen her. <<do m7.tilde.goes>> | Don't carry the suitcase. I've carried it here every morning for years.
+-> END
+@stay
+tilde: Sehen Sie. War doch gar nicht schwer. | There, you see. That wasn't so hard.
+~: Sie rückt ein Stück zur Seite. Nicht weit. Etwa so weit wie ein Hut. <<set m7.tilde.stayed>> | She moves over a little. Not far. About the width of a hat.
+
+== m7.tilde.after
+tilde: Es wird ein schöner Tag. Man sieht es am Nebel. Der hat es eilig. | It's going to be a nice day. You can tell by the fog. It's in a hurry.
+
+== m7.note
+~: Der Zettel steckt unter einem Schraubenschlüssel. „Bin in der Bucht. Sag's keinem. Bring die Spule mit, die GROSSE, nicht die schöne. J.“
+| The note is tucked under a spanner. "At the cove. Tell nobody. Bring the coil, the BIG one, not the pretty one. J."
+~: Darunter, kleiner: „Bitte.“ | Underneath, smaller: "Please."
+
+== m7.dax.town
+~: Er hängt mit dem Oberkörper in einer Klappe der „Geduld“. | The top half of him is inside a hatch of the "Patience".
+dax: Ich flieg die hier. Sefa sagt, der Name passt zu mir, und dann hat sie gelacht. Ich hab die Frau noch nie lachen hören. | I'm flying this one. Sefa says the name suits me, and then she laughed. I've never heard that woman laugh.
+* Pass auf dich auf. | Look after yourself.
+* Du fliegst also weg. | So you're flying off. -> away
+dax: Mach ich immer. Das ist ja das Problem. | Always do. That's the trouble.
+@away
+~: Er sieht auf das Seil in seiner Hand. | He looks at the rope in his hand.
+dax: Ich flieg raus, ich lad ab, ich komm wieder. In der Reihenfolge. Sag's mir noch mal, dann glaub ich's auch. | I fly out, I unload, I come back. In that order. Say it back to me and I'll believe it too.
+* Raus, abladen, wiederkommen. | Out, unload, come back.
+* (Nicken.) | (Nod.)
+dax: Danke. Und Mira ... nein. Später. <<set m7.dax>> | Thanks. And Mira ... no. Later.
+
+== m7.dax.wait
+dax: Raus, abladen, wiederkommen. Ich üb noch. | Out, unload, come back. Still practising.
+
+== m7.mira.town
+~: Neben ihr liegen drei zerknüllte Blätter. Auf dem vierten steht: „Sehr geehrter Kommodore“. Dahinter kommt nichts.
+| Three crumpled sheets lie beside her. The fourth says: "Dear Commodore". Nothing comes after it.
+mira: Er hat mir das Schießen beigebracht. Und danach, wann man es lässt. | He taught me to shoot. And after that, when not to.
+* Dann erinnere ihn an das Zweite. | Then remind him of the second part. -> remind
+* Und wenn er Nein sagt? | And if he says no? -> no
+* Brauchst du was? | Do you need anything? -> need
+@remind
+mira: Ich habe es dreimal versucht. Es klingt jedes Mal wie eine Geburtstagskarte. | I've tried three times. Every time it comes out like a birthday card.
+-> height
+@need
+mira: Einen Satz. Am besten einen, der seit einer Woche fertig ist. | One sentence. Ideally one that's been ready for a week.
+-> height
+@no
+mira: Dann hat er recht. Das ist das Schreckliche. Von da oben gesehen hat er recht. | Then he'll be right. That's the terrible thing. Seen from up there, he's right.
+@height
+* Und von hier unten? | And from down here?
+* [m7.side.dax] Ich war vorhin hart zu dir. | I was hard on you earlier. -> hard
+* Lass das „Sehr geehrter“ weg. | Leave out the "Dear". -> leave
+mira: Von hier höre ich, wie Oswin seine Eier anbrennen lässt. Wie jeden Morgen. | From down here I can hear Oswin burning his eggs. Same as every morning.
+* Sag ihm das. | Tell him that.
+* Schreib das auf. | Write that down.
+-> write
+@hard
+mira: Du warst genau. Das ist nicht dasselbe. | You were accurate. That isn't the same thing.
+~: Sie schiebt ihre Papiere zusammen, damit neben ihr Platz ist. Du setzt dich nicht. Es reicht, dass Platz ist. | She gathers up her papers so that there's room beside her. You don't sit down. It's enough that there's room.
+-> write
+@leave
+~: Sie streicht es durch. Darunter bleibt ein leeres Blatt. Es sieht viel ehrlicher aus. | She crosses it out. What's left is an empty page. It looks a lot more honest.
+@write
+mira: Flieg los. Ich weiß jetzt den Anfang. <<set m7.mira.ok>> | Go and fly. I know how it starts now.
+
+== m7.mira.wait
+mira: Seite eins. Neunhundertvier. Diesmal lese ich es ihm vor. | Page one. Nine hundred and four. This time I'll read it to him.

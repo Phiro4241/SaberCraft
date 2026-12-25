@@ -3,7 +3,9 @@ package com.phiro.sabercraft.client.voyage.craft;
 import java.util.List;
 import java.util.Random;
 
+import net.minecraft.util.Mth;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
@@ -338,6 +340,150 @@ public final class Stormcraft {
 		}
 	}
 
+	/** What holds the cloth up that lies over her: x, y, z (her middle is zero). */
+	private static final float[][] TENT = {{0.0F, 1.80F, 1.1F}, {0.0F, 1.80F, -0.9F}, {0.0F, 3.42F, -4.0F}, {0.0F, 1.14F, 5.5F}, {3.35F, 1.95F, 1.3F}, {3.35F, 1.95F, -1.2F}, {3.35F, 1.45F, -2.9F}, {3.35F, 0.75F, 3.6F}, {5.2F, 1.15F, -0.6F}, {7.0F, 0.34F, -2.2F},
+			{0.7F, 0.95F, 3.0F}, {1.8F, 0.55F, -4.4F}, {0.0F, 3.10F, -3.1F}, {1.9F, 0.95F, 0.3F}, {1.9F, 0.95F, -1.6F}, {6.0F, 0.80F, -1.4F}};
+
+	private static float tent(float x, float z) {
+		float high = -PETREL_HIGH + 0.03F;
+
+		for (float[] t : TENT) {
+			float dx = Math.abs(x) - t[0];
+			float dz = z - t[2];
+			float far = (float) Math.sqrt(dx * dx + dz * dz);
+			far = Math.max(0.0F, far - (t[1] > 3.0F ? 0.35F : 0.95F));
+			high = Math.max(high, t[1] + 0.12F - far * 0.50F - far * far * 0.16F);
+		}
+
+		return high;
+	}
+
+	/** An old sail over her. pulled 0..1: it is drawn off over her stern. */
+	public static void drape(MeshBuilder b, float pulled, float seconds) {
+		if (pulled >= 1.0F) {
+			return;
+		}
+
+		int nx = 26;
+		int nz = 22;
+		Vector3f[][] at = new Vector3f[nx + 1][nz + 1];
+		float way = pulled * pulled * 15.0F;
+
+		for (int i = 0; i <= nx; i++) {
+			for (int k = 0; k <= nz; k++) {
+				float x = (-9.1F + 18.2F * i / nx) * (1.0F - 0.45F * pulled);
+				float z = Math.max(-9.5F - (k % 3) * 0.35F, -7.6F + 15.4F * k / nz - way);
+				float fold = 0.07F * (float) (Math.sin(x * 2.9F + k * 0.7F) + Math.sin(z * 2.3F - i * 0.9F)) * (1.0F + 3.0F * pulled);
+				float high = tent(x, z);
+				float ground = -PETREL_HIGH + 0.03F;
+				high = Math.max(ground, high + 0.12F + Math.abs(fold));
+
+				if (z < -7.5F) {
+					high += Math.abs((float) Math.sin(i * 1.7F + k * 2.1F)) * 0.9F * pulled;
+				}
+
+				at[i][k] = new Vector3f(x + fold * 0.6F, high + (high > ground + 0.2F ? 0.10F * pulled * (float) Math.sin(seconds * 9.0F + k) : 0.0F), z);
+			}
+		}
+
+		b.layer(Layer.SOLID).worldLight().twoSided(true).fit(ShipsTiles.CANVAS);
+
+		for (int i = 0; i < nx; i++) {
+			for (int k = 0; k < nz; k++) {
+				Vector3f p = at[i][k];
+				Vector3f q = at[i + 1][k];
+				Vector3f r = at[i + 1][k + 1];
+				Vector3f t = at[i][k + 1];
+
+				if (Math.max(Math.max(p.y, q.y), Math.max(r.y, t.y)) < -PETREL_HIGH + 0.06F && pulled < 0.4F && (i * 7 + k * 3) % 4 != 0) {
+					continue;
+				}
+
+				Vector3f n = new Vector3f(r).sub(p).cross(new Vector3f(q).sub(t)).normalize();
+
+				if (n.y < 0.0F) {
+					n.negate();
+				}
+
+				boolean patch = (i / 4 * 5 + k / 5 * 3) % 7 == 0;
+				b.colour(patch ? 0xA88F6A : 0xC4B596).quad(p, q, r, t, 0.0F, 0.0F, 1.0F, 1.0F, n);
+			}
+		}
+
+		b.twoSided(false).white();
+	}
+
+	static void previewDrape(MeshBuilder b) {
+		b.translate(0.0, PETREL_HIGH, 0.0);
+		petrel(b, 0, 1.0F, 0.0F, 2, 1.0F, 0.0F, false);
+		drape(b, 0.0F, 1.0F);
+		b.translate(20.0, 0.0, 0.0);
+		petrel(b, 0, 1.0F, 0.0F, 2, 1.0F, 0.0F, false);
+		drape(b, 0.55F, 1.0F);
+	}
+
+	/**
+	 * The wheelhouse as seen by the one who stands at the wheel. dials: shield, hull, heat (0..1), or null: no power;
+	 * turn: the wheel, in degrees; hang: how the whistle's string hangs, in degrees.
+	 */
+	public static void wheelhouse(MeshBuilder b, float @Nullable [] dials, boolean low, boolean hot, float turn, float hang, float seconds) {
+		b.layer(Layer.SOLID).worldLight();
+		// The posts of the front window, the beam over it, the sill.
+		b.fit(ShipsTiles.PLATE_PAINT).colour(0xE9E1CE);
+
+		for (int side = -1; side <= 1; side += 2) {
+			b.pipe(0.045F, 6, side * 0.74F, 0.50F, 1.72F, side * 0.54F, 1.76F, 1.22F).pipe(0.05F, 6, side * 0.80F, 0.50F, -0.1F, side * 0.66F, 1.80F, -0.1F);
+		}
+
+		b.pipe(0.028F, 5, 0.0F, 0.74F, 1.70F, 0.0F, 1.76F, 1.28F);
+		b.colour(0xD9622B).box(-0.72, 1.74, 0.92, 0.72, 1.83, 1.34);
+		b.fit(ShipsTiles.PLANK).colour(0xB08A62).box(-0.74, 0.44, 1.28, 0.74, 0.74, 1.76);
+		b.fit(ShipsTiles.PLANK).colour(0x8E6C4C).box(-0.74, 0.40, 1.20, 0.74, 0.47, 1.30);
+		// Three dials with a needle each: shield, hull, heat; they shine a little.
+		boolean dead = dials == null;
+		int[] colour = {0x8CD0F0, low ? 0xFF5A40 : 0xA8E08C, hot ? 0xFF4A38 : 0xF0B860};
+
+		for (int i = 0; i < 3; i++) {
+			// (x to the left.)
+			float x = 0.46F - i * 0.46F + (i == 1 ? 0.0F : 0.0F);
+			float y = i == 1 ? 0.845F : 0.80F;
+			b.layer(Layer.SOLID).worldLight().fit(ShipsTiles.BRASS).white().can(new Vector3f(x, y, 1.34F), new Vector3f(0.0F, -0.02F, -0.06F), 0.115F, 0.115F, 12, 1.0F, true, true);
+			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Speeder.shade(dead ? 0x000000 : 0xF2E6C8, dead ? 0.0F : 0.62F)).can(new Vector3f(x, y - 0.02F, 1.278F), new Vector3f(0.0F, -0.002F, -0.006F), 0.094F, 0.094F, 12, 1.0F, false, true);
+
+			if (dials != null) {
+				double a = Math.toRadians(-120.0 + 240.0 * Mth.clamp(dials[i], 0.0F, 1.0F));
+				float nx = -(float) Math.sin(a) * 0.08F;
+				float ny = (float) Math.cos(a) * 0.08F;
+				b.colour(0x40201A).pipe(0.008F, 4, x, y - 0.022F, 1.266F, x + nx, y - 0.022F + ny, 1.264F);
+				b.colour(colour[i]).box(x - 0.03, y - 0.165, 1.262, x + 0.03, y - 0.135, 1.274);
+			}
+		}
+
+		// The wheel follows one's hands.
+		b.layer(Layer.SOLID).worldLight().push().translate(0.0, 0.60, 1.08).rotateX(-24.0F).rotateZ(turn);
+		int parts = 14;
+		b.fit(ShipsTiles.PLANK).colour(0x9C6E46);
+
+		for (int i = 0; i < parts; i++) {
+			double a = Math.PI * 2.0 * i / parts;
+			double c = Math.PI * 2.0 * (i + 1) / parts;
+			b.pipe(0.018F, 5, (float) Math.cos(a) * 0.20F, (float) Math.sin(a) * 0.20F, 0.0F, (float) Math.cos(c) * 0.20F, (float) Math.sin(c) * 0.20F, 0.0F);
+		}
+
+		for (int i = 0; i < 6; i++) {
+			double a = Math.PI * i / 3.0;
+			b.pipe(0.013F, 4, 0.0F, 0.0F, 0.0F, (float) Math.cos(a) * 0.265F, (float) Math.sin(a) * 0.265F, 0.0F);
+		}
+
+		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(0.0F, 0.0F, -0.03F), new Vector3f(0.0F, 0.0F, 0.06F), 0.045F, 0.045F, 9, 1.0F, true, true);
+		b.pop();
+		// A whistle on a string: it hangs the way the ship leans.
+		float swing = (float) Math.toRadians(hang + 3.0F * Mth.sin(seconds * 2.7F));
+		float wx = 0.33F + (float) Math.sin(swing) * 0.26F;
+		float wy = 1.74F - (float) Math.cos(swing) * 0.26F;
+		b.fit(ShipsTiles.ROPE).colour(0xC8B48C).pipe(0.006F, 3, 0.33F, 1.74F, 1.16F, wx, wy, 1.16F);
+		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(wx, wy, 1.16F), new Vector3f((float) Math.sin(swing) * 0.10F, -(float) Math.cos(swing) * 0.10F, 0.0F), 0.018F, 0.022F, 7, 1.0F, true, true);
+	}
 	/** The spots of the petrel's wing tips, for the threads of vapour behind her. */
 	public static Vector3f tip(int side) {
 		return new Vector3f(side * 7.0F, 0.12F, -2.2F);

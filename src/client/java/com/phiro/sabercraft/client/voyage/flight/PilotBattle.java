@@ -281,6 +281,10 @@ abstract class PilotBattle extends Battle {
 			return;
 		}
 
+		if (this.brushed > 300 && loud > 0.6) {
+			this.out.event("near");
+		}
+
 		this.brushed = 0;
 		this.rush = 1.0F;
 		this.energy = Math.min(100.0F, this.energy + 11.0F);
@@ -848,62 +852,9 @@ abstract class PilotBattle extends Battle {
 	/** What the one at the wheel has round them: the frame of the windows, the dials, the wheel, something on a string. (In the ship's own measure.) */
 	private void wheelhouse(MeshBuilder b, float seconds, float partial) {
 		this.shade(b, 1.4F);
-		b.layer(Layer.SOLID).worldLight();
-		// The posts of the front window, the beam over it, the sill.
-		b.fit(ShipsTiles.PLATE_PAINT).colour(0xE9E1CE);
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.pipe(0.045F, 6, side * 0.74F, 0.50F, 1.72F, side * 0.54F, 1.76F, 1.22F).pipe(0.05F, 6, side * 0.80F, 0.50F, -0.1F, side * 0.66F, 1.80F, -0.1F);
-		}
-
-		b.pipe(0.028F, 5, 0.0F, 0.74F, 1.70F, 0.0F, 1.76F, 1.28F);
-		b.colour(0xD9622B).box(-0.72, 1.74, 0.92, 0.72, 1.83, 1.34);
-		b.fit(ShipsTiles.PLANK).colour(0xB08A62).box(-0.74, 0.44, 1.28, 0.74, 0.74, 1.76);
-		b.fit(ShipsTiles.PLANK).colour(0x8E6C4C).box(-0.74, 0.40, 1.20, 0.74, 0.47, 1.30);
-		// Three dials with a needle each: shield, hull, heat; they shine a little.
-		float[] value = {this.shield / 100.0F, this.hull / 100.0F, this.heat / 100.0F};
-		int[] colour = {0x8CD0F0, this.hull < 35.0F ? 0xFF5A40 : 0xA8E08C, this.hot ? 0xFF4A38 : 0xF0B860};
-
-		for (int i = 0; i < 3; i++) {
-			// (x to the left.)
-			float x = 0.46F - i * 0.46F + (i == 1 ? 0.0F : 0.0F);
-			float y = i == 1 ? 0.845F : 0.80F;
-			b.layer(Layer.SOLID).worldLight().fit(ShipsTiles.BRASS).white().can(new Vector3f(x, y, 1.34F), new Vector3f(0.0F, -0.02F, -0.06F), 0.115F, 0.115F, 12, 1.0F, true, true);
-			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Sparks.shade(this.dead ? 0x000000 : 0xF2E6C8, this.dead ? 0.0F : 0.62F)).can(new Vector3f(x, y - 0.02F, 1.278F), new Vector3f(0.0F, -0.002F, -0.006F), 0.094F, 0.094F, 12, 1.0F, false, true);
-
-			if (!this.dead) {
-				double a = Math.toRadians(-120.0 + 240.0 * Mth.clamp(value[i], 0.0F, 1.0F));
-				float nx = -(float) Math.sin(a) * 0.08F;
-				float ny = (float) Math.cos(a) * 0.08F;
-				b.colour(0x40201A).pipe(0.008F, 4, x, y - 0.022F, 1.266F, x + nx, y - 0.022F + ny, 1.264F);
-				b.colour(colour[i]).box(x - 0.03, y - 0.165, 1.262, x + 0.03, y - 0.135, 1.274);
-			}
-		}
-
-		// The wheel follows one's hands.
-		b.layer(Layer.SOLID).worldLight().push().translate(0.0, 0.60, 1.08).rotateX(-24.0F).rotateZ(this.turnYaw * 17.0F);
-		int parts = 14;
-		b.fit(ShipsTiles.PLANK).colour(0x9C6E46);
-
-		for (int i = 0; i < parts; i++) {
-			double a = Math.PI * 2.0 * i / parts;
-			double c = Math.PI * 2.0 * (i + 1) / parts;
-			b.pipe(0.018F, 5, (float) Math.cos(a) * 0.20F, (float) Math.sin(a) * 0.20F, 0.0F, (float) Math.cos(c) * 0.20F, (float) Math.sin(c) * 0.20F, 0.0F);
-		}
-
-		for (int i = 0; i < 6; i++) {
-			double a = Math.PI * i / 3.0;
-			b.pipe(0.013F, 4, 0.0F, 0.0F, 0.0F, (float) Math.cos(a) * 0.265F, (float) Math.sin(a) * 0.265F, 0.0F);
-		}
-
-		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(0.0F, 0.0F, -0.03F), new Vector3f(0.0F, 0.0F, 0.06F), 0.045F, 0.045F, 9, 1.0F, true, true);
-		b.pop();
-		// A whistle on a string: it hangs the way the ship leans.
-		float hang = (float) Math.toRadians(Mth.clamp(-Mth.lerp(partial, this.sway0, this.sway) * 15.0F, -60.0F, 60.0F) + 3.0F * Mth.sin(seconds * 2.7F));
-		float wx = 0.33F + (float) Math.sin(hang) * 0.26F;
-		float wy = 1.74F - (float) Math.cos(hang) * 0.26F;
-		b.fit(ShipsTiles.ROPE).colour(0xC8B48C).pipe(0.006F, 3, 0.33F, 1.74F, 1.16F, wx, wy, 1.16F);
-		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(wx, wy, 1.16F), new Vector3f((float) Math.sin(hang) * 0.10F, -(float) Math.cos(hang) * 0.10F, 0.0F), 0.018F, 0.022F, 7, 1.0F, true, true);
+		float hang = Mth.clamp(-Mth.lerp(partial, this.sway0, this.sway) * 15.0F, -60.0F, 60.0F);
+		com.phiro.sabercraft.client.voyage.craft.Stormcraft.wheelhouse(b, this.dead ? null : new float[] {this.shield / 100.0F, this.hull / 100.0F, this.heat / 100.0F}, this.hull < 35.0F, this.hot, this.turnYaw * 17.0F, hang, seconds);
 		sun(b);
 	}
+
 }
