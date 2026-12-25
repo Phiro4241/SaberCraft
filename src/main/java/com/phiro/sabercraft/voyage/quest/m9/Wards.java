@@ -247,7 +247,20 @@ public final class Wards {
 					Fights.group(Fights.post(Fights.foe(s, "low.4", "shock", Where.map(648.6, 130.0, 54.0, 140.0F)), Where.map(648.6, 130.0, 54.0, 140.0F)), "low");
 					Healing.place(s, "m9.low", Where.of("dusk.low.2"));
 				})
-				.until(s -> Fights.cleared(s, "low") && !s.threatened() && s.near("dusk.reactor.door", 5.0));
+				.until(s -> {
+					// (Whoever got there past them unseen need not go back for them.)
+					boolean there = !s.threatened() && s.near("dusk.reactor.door", 5.0);
+					return Fights.cleared(s, "low") ? there : there && !Fights.alarm(s, "low") && s.add("tmp.m9.past", 1) > 40;
+				})
+				.leave(s -> {
+					for (int i = 1; i <= 4; i++) {
+						Actor left = s.actor("low." + i);
+
+						if (left != null && !left.down()) {
+							s.dismiss(left.key);
+						}
+					}
+				});
 	}
 
 	// --- The cells -----------------------------------------------------------------------------------

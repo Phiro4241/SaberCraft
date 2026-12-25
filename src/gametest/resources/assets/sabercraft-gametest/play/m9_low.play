@@ -3,8 +3,9 @@ enter m9.down c2.mate.rorrak,c2.hale.saved,c2.taken.elin,skills
 lang de
 draw; wait 40; shot m9l_1
 tp dusk.low.3 0 0 -12; wait 10; tp dusk.low.3 -1 0 -3; wait 20; shot m9l_2
-tp dusk.low.3 0 0 -12; win 120 tmp.cleared.low; tally
-expect tmp.cleared.low
+tp dusk.low.3 -1 0 -2; bot 30 tmp.cleared.low; tp dusk.patrol.d.4; bot 30 tmp.cleared.low
+tp dusk.cells.desk 1.2 0 0; bot 30 tmp.cleared.low; at 648 130 56 -150 0; bot 30 tmp.cleared.low
+tp dusk.patrol.d.3; bot 30 tmp.cleared.low; tp dusk.patrol.d.4; bot 30 tmp.cleared.low; tally
 wait 20; tp dusk.reactor.door
 until at:m9.reactor 20
 wait 30; shot m9l_3

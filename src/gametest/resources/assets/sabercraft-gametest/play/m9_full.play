@@ -27,8 +27,9 @@ tp dusk.archive 1 0 -1; wait 30; use m9.file; through; use m9.table; through
 at 647 140 27.6 140 5; wait 5; use echo.m9.isa
 until m9.isa 40
 until at:m9.down 30
-wait 20; tp dusk.low.3 0 0 -12; wait 10; draw; win 120 tmp.cleared.low; tally
-expect tmp.cleared.low
+wait 20; tp dusk.low.3 -1 0 -2; draw; bot 30 tmp.cleared.low; tp dusk.patrol.d.4; bot 30 tmp.cleared.low
+tp dusk.cells.desk 1.2 0 0; bot 30 tmp.cleared.low; at 648 130 56 -150 0; bot 30 tmp.cleared.low
+tp dusk.patrol.d.3; bot 30 tmp.cleared.low; tp dusk.patrol.d.4; bot 30 tmp.cleared.low; tally
 tp dusk.reactor.door; until at:m9.reactor 20
 quit; wait 40; again; wait 60; shot mFa_6
 expect at:m9.reactor

@@ -1260,7 +1260,8 @@ public final class VoyagePlay {
 	private void win(int seconds, String until) {
 		int falls = 0;
 
-		for (int turn = 0; turn < 12; turn++) {
+		// (Without falling twice more: a film may lie between.)
+		for (int idle = 0; idle < 3 && falls < 8; idle++) {
 			new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
 
 			if (this.test(until)) {
@@ -1268,8 +1269,12 @@ public final class VoyagePlay {
 				return;
 			}
 
-			if (this.<Boolean>compute(VoyageSession::failing) && ++falls == 3) {
-				this.command("easy");
+			if (this.<Boolean>compute(VoyageSession::failing)) {
+				idle = -1;
+
+				if (++falls == 3) {
+					this.command("easy");
+				}
 			}
 
 			this.context.waitTicks(60);
