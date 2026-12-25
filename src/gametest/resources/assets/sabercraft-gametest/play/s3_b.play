@@ -8,7 +8,7 @@ done m1 m2
 run start s3
 run set got.s3.eye; set got.core.1
 wait 10
-run go s3 anchor
+stage s3.anchor
 wait 20
 at 397.4 67 361.4 130 14
 wait 60

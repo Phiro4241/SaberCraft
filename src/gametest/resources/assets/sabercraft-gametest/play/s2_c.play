@@ -22,7 +22,7 @@ use s2.flowers
 wait 60
 use s2.ground
 until at:s2.oda 40
-run go s2 three
+stage s2.three
 wait 10
 run set s2.flowers; set s2.length
 quit

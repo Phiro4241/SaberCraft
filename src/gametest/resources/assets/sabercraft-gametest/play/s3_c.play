@@ -9,7 +9,7 @@ run start s3
 run set got.s3.eye; set got.core.1; set got.core.2; set got.core.3
 hour 15
 wait 10
-run go s3 ask
+stage s3.ask
 wait 20
 at 312.3 80 220 165 8
 wait 60
