@@ -21,7 +21,7 @@ wait 40
 shot s3b_find3
 until spot:s3.look 12
 use s3.look
-until at:s3.storm 10
+reach s3.storm 10
 wait 70
 shot s3b_storm1
 wait 90
@@ -73,7 +73,7 @@ look @s3.young
 shot s3b_young3
 wait 60
 shot s3b_young4
-until at:s3.clock 60
+reach s3.clock 60
 wait 40
 shot s3b_back3
 at 399.0 62 175.4 90 20
@@ -85,7 +85,7 @@ shot s3b_core4b
 use s3.core
 until spot:s3.look 12
 use s3.look
-until at:s3.count 10
+reach s3.count 10
 wait 70
 shot s3b_count1
 wait 120
@@ -141,5 +141,5 @@ wait 40
 shot s3b_corrected
 wait 90
 shot s3b_thanks
-until at:s3.ask 40
+reach s3.ask 40
 where

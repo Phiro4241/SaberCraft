@@ -15,7 +15,7 @@ wait 6
 talk seventeen
 wait 10
 through 1 2 1
-until at:s3.pumps 10
+reach s3.pumps 10
 wait 40
 shot s3a_goal
 at 279.0 76 291.2 -20 12
@@ -29,7 +29,7 @@ wait 60
 shot s3a_find1
 until spot:s3.look 12
 use s3.look
-until at:s3.work 10
+reach s3.work 10
 wait 70
 shot s3a_work1
 wait 110
@@ -80,7 +80,7 @@ wait 14
 use s3.put
 wait 70
 shots s3a_see 3
-until at:s3.swing 10
+reach s3.swing 10
 wait 40
 where
 shot s3a_back
@@ -94,7 +94,7 @@ shot s3a_core2b
 use s3.core
 until spot:s3.look 12
 use s3.look
-until at:s3.tag 10
+reach s3.tag 10
 wait 60
 shot s3a_tag1
 wait 60
@@ -144,6 +144,6 @@ shot s3a_am
 use s3.am
 wait 20
 shot s3a_iam
-until at:s3.anchor 30
+reach s3.anchor 30
 wait 40
 shot s3a_back2

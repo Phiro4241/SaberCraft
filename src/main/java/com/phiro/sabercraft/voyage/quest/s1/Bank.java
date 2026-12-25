@@ -19,13 +19,13 @@ import com.phiro.sabercraft.voyage.Wildlife;
  */
 final class Bank {
 	static final Where CALF = Where.map(560.6, 70.0, 500.6, 62.0F);
-	static final Where BO = Where.map(564.4, 70.0, 505.2, 30.0F);
+	static final Where BO = Where.map(563.2, 70.0, 503.4, -60.0F);
 	static final Where BOAT = new Where(Where.PLANET, new Vec3(571.2, 70.5, 502.0), 184.0F);
-	static final Where HERE = Where.map(566.2, 70.0, 501.8, 70.0F);
+	static final Where HERE = Where.map(565.5, 70.0, 504.7, 118.0F);
 	private static final Vec3 HARPOON = new Vec3(565.4, 70.0, 499.2);
-	/** Where the fog stands as they step ashore, and when it is all over. */
-	static final double HIGH = 70.75;
-	private static final double LOW = 68.6;
+	/** Where the fog stands on the mean as they step ashore (its waves come up to the knees), and when it is all over. */
+	static final double HIGH = 70.0;
+	private static final double LOW = 68.3;
 	private static final int HOUR = 20 * 60 * 5;
 	/** Four knots along it (to its left, up, forward); the last sits under the fin. */
 	private static final double[][] KNOTS = {{-1.35, 0.85, -2.3}, {1.3, 0.95, -1.5}, {-1.35, 1.0, 0.1}, {1.15, 0.95, 1.9}};

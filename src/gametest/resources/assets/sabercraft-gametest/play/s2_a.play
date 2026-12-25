@@ -8,7 +8,7 @@ done m1 m2
 hour 13.5
 tp cemetery.grave
 run start s2
-until at:s2.grave 5
+reach s2.grave 5
 wait 40
 at 197.2 104 149.4 120 14
 wait 20
@@ -23,7 +23,7 @@ shot s2a_lamp
 use s2.flowers
 wait 40
 use s2.ground
-until at:s2.oda 40
+reach s2.oda 40
 wait 20
 shot s2a_goal
 tp names.in
@@ -36,7 +36,7 @@ wait 6
 talk oda
 wait 10
 through 1 1
-until at:s2.three 6
+reach s2.three 6
 wait 10
 shot s2a_three
 tp wilds.whale
@@ -89,7 +89,7 @@ talk oswin
 wait 10
 through 1 1 2 1
 until s2.length 5
-until at:s2.echo 25
+reach s2.echo 25
 at 198.4 104.2 149.9 125 12
 wait 60
 use echo.s2.grave
@@ -109,5 +109,5 @@ wait 240
 shot s2a_echo7
 wait 130
 shot s2a_echo8
-until at:s2.bo 20
+reach s2.bo 20
 where

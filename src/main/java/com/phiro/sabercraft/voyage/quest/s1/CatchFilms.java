@@ -136,7 +136,7 @@ public final class CatchFilms {
 				}))
 				.show(40, s -> s.sound("voyage.singer_call", new Vec3(562.0, 72.0, 496.0), 1.4F, 1.75F))
 				.at(70, s -> with(s, "s1.singer", singer -> singer.ride(Track.from(singer.x, singer.y, singer.z).to(80, 572.0, 50.0, 430.0).to(60, 580.0, 34.0, 418.0), () -> s.dismiss("s1.singer"))))
-				.at(84, s -> fog(s, 72.7, 70.2, 90))
+				.at(84, s -> fog(s, 72.7, 69.4, 90))
 				// What is left: a net.
 				.shot(140, Point.at(557.6, 71.3, 505.0), Point.at(561.4, 71.05, 502.2), Point.at(558.0, 71.25, 504.8), Point.at(561.4, 71.05, 502.2)).fov(0.74)
 				.at(0, s -> {

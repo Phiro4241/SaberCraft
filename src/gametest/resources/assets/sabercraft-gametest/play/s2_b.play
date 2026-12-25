@@ -20,7 +20,7 @@ wait 6
 talk wenna
 wait 10
 through 1 1
-until at:s2.echo 20
+reach s2.echo 20
 stage s2.carve
 wait 60
 use s2.stroke
@@ -31,7 +31,7 @@ shot s2b_carve1
 use s2.hook
 wait 30
 shot s2b_carve2
-until at:s2.after 20
+reach s2.after 20
 wait 90
 shot s2b_jw0
 at 198.9 104.0 298.4 -50 0
@@ -66,7 +66,7 @@ wait 60
 by s2.book 1.4
 shot s2b_book
 use s2.book
-until at:s2.echo 30
+reach s2.echo 30
 stage s2.carve
 wait 60
 use s2.stroke
@@ -78,7 +78,7 @@ wait 30
 shot s2b_lay
 talking 15
 through 1
-until at:s2.after 20
+reach s2.after 20
 wait 90
 shot s2b_none0
 at 196.9 104.1 148.8 110 5

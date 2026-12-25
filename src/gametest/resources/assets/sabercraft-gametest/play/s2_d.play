@@ -17,7 +17,7 @@ talking 40
 wait 24
 shot s2a_bo2
 through 1 1 1
-until at:s2.tell 5
+reach s2.tell 5
 wait 60
 shot s2a_bo3
 tp names.in
@@ -29,7 +29,7 @@ wait 6
 talk oda
 wait 10
 through 1 1
-until at:s2.carve 5
+reach s2.carve 5
 wait 40
 shot s2a_carve0
 use s2.stroke
@@ -42,7 +42,7 @@ expect !tmp.s2.hook
 use s2.cross
 wait 30
 shot s2a_carve2
-until at:s2.after 20
+reach s2.after 20
 wait 90
 shot s2a_after0
 at 199.0 104.0 298.6 -60 0

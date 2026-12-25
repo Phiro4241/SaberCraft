@@ -8,7 +8,7 @@ done m1 m2
 hour 17.5
 tp mist.jetty
 run start s1
-until at:s1.jetty 5
+reach s1.jetty 5
 wait 60
 shot s1a_jetty
 by bo
@@ -19,7 +19,7 @@ talk bo
 wait 10
 shot s1a_talk
 through 1 1
-until at:s1.mend 6
+reach s1.mend 6
 wait 20
 shot s1a_mend
 use s1.knot.1
@@ -46,7 +46,7 @@ by s1.board 2.4
 wait 6
 shot s1a_getin
 use s1.board
-until at:s1.out 8
+reach s1.out 8
 wait 60
 shot s1a_out
 ride hold 575/454 12 2 0.3
@@ -56,14 +56,14 @@ ride hold 592/455 20 2 0.26
 shot s1a_veils
 tell s1.veil.0
 ride hold 606/456 20 5.5 0.24 at:s1.first
-until at:s1.first 5
+reach s1.first 5
 ride hold @s1.buoy 14 3.5 0.12 tmp.s1.up
 shot s1a_haul
 ride hold @s1.buoy 50 3.5 0.12 tmp.s1.up
 expect tmp.s1.up
 wait 50
 shot s1a_fish
-until at:s1.second 20
+reach s1.second 20
 ride hold 625/483 20 2 0.3
 shot s1a_point
 ride hold @s1.buoy.2 30 3.5 0.14 s1.never
@@ -71,14 +71,14 @@ shot s1a_pass
 ride hold @s1.buoy.2 60 3.5 0.14 tmp.s1.up
 expect tmp.s1.up
 shot s1a_plank
-until at:s1.bell 25
+reach s1.bell 25
 wait 60
 shot s1a_bell0
 ride hold 610/528 16 3 0.28
 wait 40
 shot s1a_bell1
 ride hold @s1.buoy.3 60 7 0.3 at:s1.tow
-expect at:s1.tow
+reach s1.tow 2
 wait 40
 shot s1a_tow0
 ride hold @s1.calf 14 8 0.45 at:s1.strand

@@ -194,7 +194,7 @@ $s1.home.5 = Du singst. | You're singing.
 $s1.home.6 = Ich brumme. | I'm humming.
 $s1.home.7 = Licht im Fenster. Die denken, wir sind ertrunken. | Light in the windows. They think we've drowned.
 
-$s1.dark.1 = Fahr. | Drive.
+$s1.dark.1 = Fahr. | Take us in.
 $s1.dark.2 = Fünf Winter. | Five winters.
 $s1.dark.waited = Wir haben nichts gemacht. So sagt man dann. | We didn't do anything. That's what you say, after.
 $s1.dark.3 = Die ruft morgen auch noch. | She'll still be calling tomorrow.

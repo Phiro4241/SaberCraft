@@ -60,7 +60,7 @@ until s3.kept 6
 shot s3d_kept
 talking 10
 through 1
-until at:s3.beat 8
+reach s3.beat 8
 wait 40
 shot s3d_beat
 times 4 | until spot:s3.nothing 8 ; use s3.nothing ; wait 14 ; use s3.give ; wait 20
@@ -97,7 +97,7 @@ until s3.lied 6
 shot s3d_lied
 talking 10
 through 2 1
-until at:s3.beat 8
+reach s3.beat 8
 wait 40
 times 4 | until spot:s3.nothing 8 ; use s3.nothing ; wait 14 ; use s3.give ; wait 20
 until done:s3 60
