@@ -1,0 +1,41 @@
+# The three duels on all three grades.
+easy
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.hush
+tally
+enter m10.hush c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.tide
+tally
+enter m10.last c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.edge
+tally
+normal
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.hush
+tally
+enter m10.hush c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.tide
+tally
+enter m10.last c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.edge
+tally
+hard
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.hush
+tally
+enter m10.hush c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.tide
+tally
+enter m10.last c2.taken.elin,m10.awake,skills
+wait 40
+bot 300 at:m10.edge
+tally
+normal

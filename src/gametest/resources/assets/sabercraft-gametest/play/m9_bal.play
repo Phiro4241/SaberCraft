@@ -1,0 +1,23 @@
+# The keeper on all three grades: how long the bot needs, how often it falls.
+easy
+enter m9.warden c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40
+bot 300 at:m9.cage
+tally
+bot 240 at:m9.rise
+tally
+normal
+enter m9.warden c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40
+bot 300 at:m9.cage
+tally
+bot 240 at:m9.rise
+tally
+hard
+enter m9.warden c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40
+bot 300 at:m9.cage
+tally
+bot 240 at:m9.rise
+tally
+normal

@@ -16,7 +16,9 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 
 /** Phase 34: over the fog to the Trench: the player's boat ahead, the others behind it, and something very large under all of them. */
 public final class Crossing {
-	private static final Vec3 FROM = new Vec3(362.0, 0.0, 293.0);
+	private static final Vec3 FROM = new Vec3(369.0, 0.0, 279.0);
+	/** From there straight to the mast nothing is in the way. */
+	private static final float COURSE = -84.2F;
 	/** Where the mast of the lift stands out of the fog. */
 	static final Vec3 MAST = new Vec3(633.0, 0.0, 306.0);
 	private static final double WIDE = 46.0;
@@ -44,7 +46,7 @@ public final class Crossing {
 	private static final class Sail {
 		final List<Boat> boats = new ArrayList<>();
 		Vec3 last = Vec3.ZERO;
-		Vec3 way = new Vec3(1.0, 0.0, 0.0);
+		Vec3 way = new Vec3(0.995, 0.0, 0.101);
 		double speed;
 		int still;
 		/** What has happened so far, and since when. */
@@ -62,7 +64,7 @@ public final class Crossing {
 
 	public static void stages(Quest quest) {
 		quest.stage("over")
-				.at(s -> new Where(Where.PLANET, new Vec3(FROM.x, fog(), FROM.z), -90.0F))
+				.at(s -> new Where(Where.PLANET, new Vec3(FROM.x, fog(), FROM.z), COURSE))
 				.goal(s -> s.data(Sail.class, Sail::new).beat == 3 ? null : new Vec3(646.0, 70.0, 306.0))
 				.held()
 				.hour(5.35, true)
@@ -78,7 +80,7 @@ public final class Crossing {
 	private static void begin(VoyageSession s) {
 		Sail sail = s.data(Sail.class, Sail::new);
 		sail.last = s.pos();
-		Vehicles.boat(s, new Where(Where.PLANET, new Vec3(FROM.x, fog(), FROM.z), -90.0F), true);
+		Vehicles.boat(s, new Where(Where.PLANET, new Vec3(FROM.x, fog(), FROM.z), COURSE), true);
 		s.fade(0, 14, 30, "");
 		s.after(24, () -> s.hint("hint.m10.boat"));
 
