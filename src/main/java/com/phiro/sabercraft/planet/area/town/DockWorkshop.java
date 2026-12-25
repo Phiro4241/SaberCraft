@@ -81,7 +81,6 @@ final class DockWorkshop {
 	private static void ground(Canvas c) {
 		// Up to the loft along the south wall.
 		DockKit.flight(c, 313, Y, 258, Direction.WEST, 5, 1, OsmaraBlocks.STEEL, null);
-		c.clear(309, UP - 1, 258, 312, UP - 1, 258);
 		// The bench in the west: the heart of it all.
 		against(c, "workbench", 308, Y, 255, Direction.EAST, 0.4, 0);
 		wall(c, "tool_rack", 308, Y + 1.4, 254, Direction.EAST, 3);
@@ -93,17 +92,16 @@ final class DockWorkshop {
 		c.prop("cups", 308.4, Y + 0.92, 254.2, 0.0F, 1);
 		against(c, "droid_bench", 308, Y, 252, Direction.EAST, 0.4, 4);
 		Building.light(c, 309, Y + 1, 252, 9);
-		c.prop("droid_husk", 308.9, Y, 251.0 + 0.4, -40.0F, 1);
+		c.prop("droid_husk", 308.9, Y, 251.4, -40.0F, 1);
 		// Everything that waits to be mended.
 		against(c, "machine_tall", 314, Y, 251, Direction.WEST, 0.0, 1);
 		c.prop("jack_stand", 312.9, Y, 252.2, 80.0F, 1);
-		c.prop("droid_parts", 314.4, Y, 254.6, 90.0F, 2);
-		c.prop("engine_nacelle", 312.2, Y, 257.2, 90.0F, 1);
-		c.prop("scrap_heap", 309.2, Y, 257.6, 30.0F, 7);
-		c.prop("crate_open", 310.6, Y, 257.4, 10.0F, 5);
+		c.prop("droid_parts", 309.4, Y, 257.2, 20.0F, 2);
+		c.prop("engine_nacelle", 313.6, Y, 255.4, 8.0F, 1);
+				c.prop("crate_open", 308.6, Y, 258.4, 10.0F, 5);
 		c.prop("canisters", 314.4, Y, 253.4, 85.0F, 1);
-		c.prop("gas_bottles", 310.4, Y, 251.3 + 0.3, 0.0F, 1);
-		c.prop("propeller", 314.3, Y, 257.6, -100.0F, 2);
+		c.prop("gas_bottles", 310.4, Y, 251.6, 0.0F, 1);
+		c.prop("propeller", 311.4, Y, 257.3, 180.0F, 2);
 		c.prop("oars", 314.5, Y, 252.5, 90.0F, 0);
 		c.prop("poster", 314.5, Y + 1.3, 254.3, 90.0F, 6);
 		c.prop("chain_hung", 311.5, Y + 3, 255.0, 0.0F, 7);
@@ -120,11 +118,11 @@ final class DockWorkshop {
 	private static void loft(Canvas c) {
 		int y = UP;
 		// The bed under the eastern window, the whole wall by it full of things from the sky.
-		c.prop("bed_wood", 314.3, y, 255.2, 0.0F, 1);
-		c.mark("town.workshop.bed", 314.3, y, 255.2, 0);
+		c.prop("bed_wood", 314.4, y, 256.2, 0.0F, 1);
+		c.mark("town.workshop.bed", 314.4, y, 256.2, 0);
 		wall(c, "poster", 314, y + 1.3, 254, Direction.SOUTH, 1);
 		wall(c, "poster", 312, y + 1.2, 254, Direction.SOUTH, 7);
-		c.prop("toy_boat", 314.6, y + 2.5, 257.0, 40.0F, 1);
+		c.prop("toy_boat", 314.6, y + 2.5, 254.8, 40.0F, 1);
 		c.prop("kite", 313.5, y + 2.0, 257.6, 150.0F, 2);
 		against(c, "desk_papers", 311, y, 254, Direction.SOUTH, 0.0, 1);
 		c.prop("chair_wood", 310.9, y, 255.5, 180.0F, 1);
@@ -136,7 +134,7 @@ final class DockWorkshop {
 		against(c, "chest_drawers", 314, y, 258, Direction.WEST, 0.0, 8);
 		c.prop("cushions", 309.1, y, 256.6, 0.0F, 1);
 		c.prop("rug_round", 311.4, y + 0.01, 256.2, 0.0F, 1);
-		c.prop("books_stack", 313.4, y, 254.5, 30.0F, 2);
+		c.prop("books_stack", 312.4, y, 254.3, 30.0F, 2);
 		c.prop("basket", 312.9, y, 257.4, 0.0F, 0);
 		c.prop("kelp_pot", 308.5, y, 255.5, 0.0F, 1);
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {309, y, 257}, new int[] {312, y, 257});

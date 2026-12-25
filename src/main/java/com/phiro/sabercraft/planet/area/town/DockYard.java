@@ -107,14 +107,14 @@ final class DockYard {
 		c.prop("bedroll", 303.4, y + 0.9, 224.2, 90.0F, 1);
 		Building.lamp(c, "lantern_hung", 303.4, y + 1, 226.8, 0.0F, 2);
 		// Before it: a table under a sail, a fire in a drum, somebody's washing.
-		c.prop("table_round", 303.6, y, 231.4, 20.0F, 0);
+		c.prop("table_round", 303.5, y, 231.5, 20.0F, 0);
 		c.prop("cups", 303.5, y + 0.76, 231.3, 60.0F, 1);
 		c.prop("plates", 303.9, y + 0.76, 231.6, 0.0F, 1);
-		c.prop("stool", 304.6, y, 231.0, 0.0F, 2);
+		c.prop("stool", 304.4, y, 231.7, 0.0F, 2);
 		c.prop("stool", 303.2, y, 232.4, 0.0F, 0);
-		c.prop("crate_small", 304.8, y, 232.7, 12.0F, 1);
-		c.prop("barrel_open", 304.9, y, 229.6, 0.0F, 0);
-		c.prop("kelp_pot", 305.4, y, 230.4, 0.0F, 2);
+		c.prop("crate_small", 302.6, y, 233.5, 12.0F, 1);
+		c.prop("barrel_open", 302.4, y, 230.6, 0.0F, 0);
+		c.prop("kelp_pot", 304.6, y, 233.7, 0.0F, 2);
 		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 302.1, 88.2, 233.0, 5);
 		// Its roof is level with the street: two chairs, the best seats when a ship comes in.
 		c.prop("chair_arm", 303.1, y + 2.5, 225.0, -75.0F, 2);
@@ -138,7 +138,7 @@ final class DockYard {
 		c.prop("drum", 302.6, y, 218.7, 0.0F, 2);
 		c.prop("tool_rack", 302.5, y + 1.3, 219.9, -90.0F, 12);
 		c.mark("town.dock.shrine", 303.7, y, 213.6, 90);
-		c.mark("town.dock.corner", 303.6, y, 230.2, -90);
+		c.mark("town.dock.corner", 305.0, y, 230.4, -90);
 		c.mark("town.dock.corner.seat", 303.2, y, 232.4, 200);
 		c.mark("town.dock.roof.seat", 303.1, y + 2.5, 225.0, -75);
 		c.mark("town.idle.12", 304.4, y, 233.6, 160);
@@ -147,7 +147,7 @@ final class DockYard {
 	private static void fuel(Canvas c) {
 		int y = DockBasin.FLOOR;
 		c.prop("fuel_tank", 326.4, DockBasin.LEDGE, 241.6, 0.0F, 0);
-		c.prop("fuel_tank", 330.0 + 3.6, DockBasin.LEDGE, 241.7, 3.0F, 2);
+		c.prop("fuel_tank", 333.6, DockBasin.LEDGE, 241.7, 3.0F, 2);
 		c.prop("fuel_pump", 325.4, y, 238.9, 180.0F, 0);
 		c.prop("fuel_pump", 327.4, y, 238.9, 180.0F, 1);
 		c.prop("fuel_hose", 326.4, y, 238.6, 0.0F, 0);

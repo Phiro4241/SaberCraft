@@ -33,7 +33,7 @@ final class QuayHouse {
 		Building.brackets(c, 320, Y + 4, 258, 326, 258, Direction.SOUTH, OsmaraBlocks.DRIFTWOOD);
 		Building.hip(c, 320, roof, 250, 327, 258, s.gable().over(1).pitch(1.0));
 		Building.door(c, Building.Door.HOOD, 322, Y, 257, Direction.SOUTH, s, 1);
-		Building.window(c, Building.Window.WIDE, 324, Y + 1, 257, Direction.SOUTH, s, 2);
+		Building.window(c, Building.Window.SHUTTERED, 325, Y + 1, 257, Direction.SOUTH, s, 2);
 		Building.window(c, Building.Window.WIDE, 326, Y + 1, 254, Direction.EAST, s, 3);
 		Building.window(c, Building.Window.SHUTTERED, 326, Y + 1, 251, Direction.EAST, s, 4);
 		Building.window(c, Building.Window.SHUTTERED, 320, Y + 1, 253, Direction.WEST, s, 5);
@@ -52,20 +52,18 @@ final class QuayHouse {
 		against(c, "desk_papers", 325, Y, 252, Direction.WEST, 0.3, 0);
 		c.prop("chair_arm", 324.2, Y, 252.2, -90.0F, 0);
 		wall(c, "map_wall", 324, Y + 1.0, 251, Direction.SOUTH, 1);
-		wall(c, "shelf_books", 322, Y + 1.3, 251, Direction.SOUTH, 9);
-		against(c, "chest_drawers", 322, Y, 251, Direction.SOUTH, 0.0, 3);
+		wall(c, "shelf_books", 321, Y + 1.4, 256, Direction.EAST, 9);
+		c.prop("chest", 321.6, Y, 252.4, -90.0F, 1);
 		against(c, "clock_stand", 325, Y, 256, Direction.WEST, 0.1, 2);
-		wall(c, "tide_mark", 321, Y + 1.4, 252, Direction.EAST, 1);
-		against(c, "bench_wood", 321, Y, 255, Direction.EAST, 0.0, 2);
-		wall(c, "notices", 321, Y + 1.3, 254 + 1, Direction.EAST, 14);
+		wall(c, "notices", 323, Y + 1.3, 256, Direction.NORTH, 14);
 		wall(c, "coat_rack", 324, Y, 256, Direction.NORTH, 2);
 		c.prop("radio", 325.6, Y + 0.78, 251.7, 80.0F, 0);
 		c.prop("cups", 325.4, Y + 0.78, 253.0, 0.0F, 0);
-		c.prop("lifebuoy", 320.5 + 1.0, Y + 1.9, 253.5, -90.0F, 0);
 		Building.lamp(c, "lamp_oil_hung", 323.5, Y + 2, 254.0, 0.0F, 1);
-		Building.lamp(c, "stove_small", 321.5, Y, 251.4 + 0.2, -45.0F, 1);
-		// Up to the rooms: a ship's stair behind the stove.
-		c.fill(321, Y, 256, 321, up - 1, 256, Canvas.facing(Blocks.LADDER, Direction.EAST));
+		Building.lamp(c, "stove_small", 322.4, Y, 251.4, 0.0F, 1);
+		// Up to the rooms along the wall to the street.
+		DockKit.flight(c, 321, Y, 255, Direction.NORTH, 4, 1, OsmaraBlocks.DRIFTWOOD, null);
+		Building.railing(c, OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState(), 0.0, new int[] {322, up, 252}, new int[] {322, up, 255});
 		c.mark("town.harbour.desk", 324.4, Y, 253.2, 0);
 		c.mark("town.harbour.desk.seat", 324.2, Y, 252.2, -90);
 		c.mark("town.harbour.guest", 323.6, Y, 255.6, 200);
@@ -73,27 +71,27 @@ final class QuayHouse {
 		c.zone("in.harbour", 321, Y - 1, 251, 327, up + 4, 258, true);
 
 		// Above: laid for two, one cup never used.
-		c.prop("bed_wood", 321.8, up, 252.4, 0.0F, 2);
-		c.mark("town.harbour.bed", 321.8, up, 252.4, 0);
-		against(c, "wardrobe", 323, up, 251, Direction.SOUTH, 0.2, 1);
+		c.prop("bed_wood", 322.2, up, 257.53, 90.0F, 2);
+		c.mark("town.harbour.bed", 322.2, up, 257.53, 90);
+		against(c, "wardrobe", 324, up, 251, Direction.SOUTH, -0.1, 1);
 		c.prop("table_round", 325.6, up, 254.8, 0.0F, 1);
 		c.prop("cups", 325.6, up + 0.76, 254.8, 90.0F, 1);
 		c.prop("chair_wood", 325.6, up, 255.8, 180.0F, 2);
 		c.prop("chair_wood", 325.6, up, 253.8, 0.0F, 2);
 		c.mark("town.harbour.table.seat", 325.6, up, 255.8, 180);
 		against(c, "bookcase", 326, up, 256, Direction.WEST, 0.4, 7);
-		against(c, "sink", 325, up, 251, Direction.SOUTH, 0.0, 1);
-		wall(c, "photos", 321, up + 1.4, 254 - 1, Direction.EAST, 12);
+		against(c, "sink", 326, up, 251, Direction.SOUTH, 0.0, 1);
+		wall(c, "photos", 321, up + 1.4, 253, Direction.EAST, 12);
 		wall(c, "picture", 324, up + 1.2, 257, Direction.NORTH, 5);
 		c.prop("telescope", 326.5, up, 252.4, -80.0F, 0);
 		c.prop("toy_boat", 326.4, up + 0.9, 253.6, 20.0F, 2);
 		c.prop("rug_big", 323.8, up + 0.01, 254.8, 90.0F, 1);
-		Building.lamp(c, "lamp_floor", 322.4, up, 257.2, 0.0F, 1);
+		Building.lamp(c, "lamp_floor", 323.7, up, 257.4, 0.0F, 1);
 		c.mark("town.harbour.room", 324.0, up, 256.0, -90);
 
 		// Outside.
 		c.prop("harbour_board", 319.2, Y, 259.2, 20.0F, 0);
-		c.prop("sign_board", 324.5, Y + 3.3 - 0.9, 258.5, 0.0F, 1);
+		c.prop("sign_board", 324.5, Y + 2.4, 258.5, 0.0F, 1);
 		c.prop("bench_iron", 325.3, Y, 258.7, 0.0F, 1);
 		c.prop("planter", 319.4, Y, 254.6, 90.0F, 0);
 		c.prop("tide_bell_small", 319.4, Y, 257.3, 0.0F, 2);
@@ -130,8 +128,8 @@ final class QuayHouse {
 		c.prop("broom", 313.5, Y, 271.6, -90.0F, 1);
 		c.prop("weather_vane", 308.5, Y + 6.5, 270.5, 0.0F, 1);
 		// Three stools at the edge, rods over nothing.
-		c.prop("stool", 325.6, Y, 270.6 - 0.4, 0.0F, 0);
-		c.prop("bucket", 325.3, Y, 269.5 + 0.1, 0.0F, 0);
+		c.prop("stool", 325.6, Y, 270.2, 0.0F, 0);
+		c.prop("bucket", 325.3, Y, 269.6, 0.0F, 0);
 	}
 
 	private static void droids(Canvas c) {

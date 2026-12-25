@@ -227,6 +227,7 @@ final class QuayEdge {
 		Building.lamp(c, "candles", 323.4, LOW + 0.42, 265.2, 0.0F, 2);
 		c.prop("toy_blocks", 324.6, LOW, 265.6, 20.0F, 0);
 		c.prop("doll", 322.2, LOW, 265.9, 140.0F, 1);
+		Building.light(c, 324, LOW + 2, 264, 10);
 		DockKit.wall(c, "drawings", 321, LOW + 1.0, 264, Direction.EAST, 2);
 		DockKit.wall(c, "drawings", 323, LOW + 1.1, 266, Direction.NORTH, 13);
 		DockKit.wall(c, "shelf_shells", 324, LOW + 1.2, 262, Direction.SOUTH, 3);
@@ -247,16 +248,16 @@ final class QuayEdge {
 
 		c.prop("capstan", 323.6, y, 270.4, 0.0F, 1);
 		c.prop("bench_iron", 323.4, y, 273.0, -90.0F, 1);
-		c.prop("bench_wood", 325.0, y, 262.4 - 1.7, -90.0F, 2);
+		c.prop("bench_wood", 324.6, y, 262.4, -90.0F, 2);
 		c.prop("tide_bell_small", 325.2, y, 267.6, 90.0F, 1);
 		c.prop("anchor_big", 319.6, y, 272.6, 60.0F, 0);
 		c.prop("net_poles", 316.8, y, 270.9, 90.0F, 1);
 		c.prop("fish_table", 315.0, y, 268.8, 100.0F, 1);
-		c.prop("buoy_big", 310.2, y, 262.4 - 0.6, 20.0F, 1);
-		c.prop("crab_pots", 324.8, y, 272.0 - 0.7, 90.0F, 1);
+		c.prop("buoy_big", 310.2, y, 261.8, 20.0F, 1);
+		c.prop("crab_pots", 324.8, y, 271.3, 90.0F, 1);
 		c.prop("planter", 317.0, y, 260.6, 0.0F, 1);
 		c.prop("cargo_pallet", 318.4, y, 274.0, 5.0F, 1);
-		c.prop("boat_row", 321.4, y, 270.0 - 1.6, 200.0F, 6);
+		c.prop("boat_row", 321.4, y, 268.4, 200.0F, 6);
 		c.prop("holo_billboard", 307.4, y, 267.4, -120.0F, 0);
 
 		// The southern quay: racks, a small crane, cargo for the lift.
@@ -267,24 +268,23 @@ final class QuayEdge {
 		c.prop("fish_rack", 322.4, y, 293.4, 0.0F, 0);
 		c.prop("fish_rack", 322.8, y, 295.4, 4.0F, 1);
 		c.prop("smoke_rack", 319.6, y, 294.6, -90.0F, 1);
-		c.prop("cargo_pallet", 327.0, y, 291.4, 10.0F, 0);
 		c.prop("cargo_pallet", 325.2, y, 290.6, -20.0F, 2);
 		c.prop("container", 323.4, y, 287.0, 84.0F, 4);
-		c.prop("crate_stack", 327.4, y, 294.8, 60.0F, 1);
+		c.prop("crate_stack", 326.4, y, 294.4, 80.0F, 1);
 		c.prop("net_heap", 325.6, y, 296.8, 30.0F, 0);
 		c.prop("barrel", 320.2, y, 297.2, 0.0F, 2);
 		c.prop("barrel_open", 321.2, y, 297.4, 0.0F, 2);
 		c.prop("anchor", 318.4, y, 290.2, 40.0F, 1);
 		c.prop("boat_row_broken", 316.4, y, 297.0, 80.0F, 0);
-		c.prop("sign_post", 312.6, y, 299.0 - 1.4, 20.0F, 0);
+		c.prop("sign_post", 312.6, y, 297.6, 20.0F, 0);
 		Building.span(c, "span_nets", 318.4, 89.8, 291.6, 325.8, 90.0, 298.2, 1);
 
 		// Boats' ropes lead over the edge, every one still tied (the boats: QuayFloor).
-		c.mark("town.quay.north", 324.4, y, 261.6 + 1.6, -90);
+		c.mark("town.quay.north", 324.4, y, 264.9, -90);
 		c.mark("town.quay.south", 329.8, y, 290.2, -90);
 		c.mark("town.quay.plaza", 318.5, y, 264.5, -90);
-		c.mark("town.idle.16", 323.4, y, 271.8 + 0.2, -80);
-		c.mark("town.idle.17", 329.0, y, 295.6, -100);
+		c.mark("town.idle.16", 323.4, y, 272.0, -80);
+		c.mark("town.idle.17", 328.8, y, 294.4, -100);
 		c.mark("town.idle.18", 315.2, y, 270.2, 170);
 	}
 }

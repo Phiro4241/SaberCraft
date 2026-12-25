@@ -27,6 +27,10 @@ final class DockLamps {
 			new Lamp("lamp_wall", 321.1, 87.9, 259.5, 0, 0, 0), new Lamp("lamp_cage", 327.5, 82.0, 268.5, -90, 3, 0),
 			new Lamp("lamp_cage", 322.5, 83.0, 276.5, 0, 1, 0), new Lamp("lamp_cage", 330.5, 80.0, 282.5, 180, 2, 0), new Lamp("lamp_street", 344.6, -1, 274.4, 0, 4, 0),
 			new Lamp("lamp_cage", 331.5, 88.4, 285.5, 90, 1, 0), new Lamp("lamp_cage", 338.5, 69.2, 285.5, -90, 0, 0),
+			// The two lights of the harbour's mouth, the crane's tip, the walls towards the sea.
+			new Lamp("landing_post", 345.0, 91, 214.4, 0, 2, 0), new Lamp("landing_post", 345.0, 91.5, 230.6, 0, 1, 0), new Lamp("lamp_cage", 350.5, 83.0, 208.5, -90, 1, 0),
+			new Lamp("lamp_cage", 349.5, 88.6, 239.5, -90, 2, 0), new Lamp("lamp_cage", 338.5, 83.0, 251.5, 0, 0, 0), new Lamp("lantern_hung", 334.8, 92, 288.0, 0, 0, 0),
+			new Lamp("lamp_crook", 334.6, 86, 249.0, 90, 0, 0), new Lamp("lantern", 340.5, 86.6, 267.5, 0, 2, 0), new Lamp("lamp_cage", 327.5, 88.6, 250.5, -90, 3, 0),
 			new Lamp("lamp_crook", 313.4, 86, 302.4, 90, 2, 0), new Lamp("lamp_crook", 328.4, 97, 314.6, 180, 1, 0)};
 
 	private DockLamps() {

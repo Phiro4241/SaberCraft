@@ -63,7 +63,7 @@ final class DockTower {
 		// The machine room beside it: winch and gears, a stair winds up to the bridge.
 		c.clear(339, 80, 203, 342, 84, 211);
 		c.fill(339, 79, 203, 342, 79, 211, DockKit.DECK);
-		c.clear(338, 80, 208, 338, 81, 208);
+		c.clear(338, 80, 209, 338, 81, 209);
 		c.clear(337, 80, 209, 337, 85, 212);
 		c.fill(343, 81, 204, 343, 83, 210, (x, y, z) -> z % 2 == 0 ? DockKit.BARS : null);
 		c.clear(339, 80, 198, 341, 95, 202);
@@ -84,6 +84,8 @@ final class DockTower {
 		c.prop("bucket", 339.5, 80, 209.6, 10.0F, 2);
 		c.prop("machine_tall", 342.4, 80, 203.6, 90.0F, 1);
 		Building.run(c, "cable", 0, Direction.WEST, new int[] {342, 83, 209}, new int[] {342, 83, 204});
+		Building.light(c, 341, 83, 209, 10);
+		Building.light(c, 340, 88, 199, 8);
 		c.mark("town.dock.gears", 340.5, 80, 208.5, 180);
 
 		// Outside: scale of the water, rings, a lamp over the way in, a sign.
@@ -186,7 +188,9 @@ final class DockTower {
 		c.prop("photos", 348.0, y + 1.2, 197.5, 0.0F, 2);
 		c.prop("rug_round", 345.0, y + 0.01, 201.4, 0.0F, 1);
 		Building.lamp(c, "lamp_oil_hung", 344.5, y + 3, 201.5, 0.0F, 0);
-		Building.light(c, 348, y + 2, 200, 9);
+		Building.light(c, 348, y + 2, 200, 12);
+		Building.light(c, 341, y + 2, 204, 12);
+		Building.light(c, 347, y + 2, 205, 12);
 		Building.railing(c, OsmaraBlocks.STEEL.slab(), 1.0, new int[] {339, y, 199}, new int[] {339, y, 200});
 		c.mark("town.dock.control", 344.5, y, 201.9, 0);
 		c.mark("town.dock.control.chair.seat", 343.2, y, 201.4, 15);
@@ -227,7 +231,8 @@ final class DockTower {
 		c.prop("poster", 346.6, 87.1, 245.5, 180.0F, 4);
 		c.prop("gate_gear", 340.5, 89.6, 240.2, 90.0F, 0);
 		c.prop("gate_gear", 349.5, 80.0, 243.0, -90.0F, 1);
-		c.mark("town.dock.gearhouse", 343.5, 86, 243.5, 0);
+		c.mark("town.dock.gearhouse", 343.6, 86, 243.5, 170);
+		Building.light(c, 345, 89, 240, 10);
 		Building.weather(c, 341, 80, 237, 348, 93, 246, 0.3, 12);
 	}
 

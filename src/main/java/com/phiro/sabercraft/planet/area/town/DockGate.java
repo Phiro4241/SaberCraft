@@ -85,12 +85,13 @@ final class DockGate {
 		c.set(295, y + 1, 235, AIR);
 		c.set(294, y + 1, 235, Blocks.GLASS_PANE);
 		c.set(295, y + 2, 235, OsmaraBlocks.IMP_PANEL_DARK);
+		Building.light(c, 294, y + 3, 232, 13);
 		against(c, "desk_papers", 293, y, 232, Direction.EAST, 0.4, 1);
 		against(c, "console", 294, y, 231, Direction.SOUTH, 0.0, 1);
 		against(c, "machine_tall", 296, y, 231, Direction.SOUTH, 0.0, 2);
 		wall(c, "poster", 293, y + 1.1, 234, Direction.EAST, 0);
 		wall(c, "map_wall", 293, y + 1.3, 232, Direction.EAST, 0);
-		c.prop("crate_imperial", 296.4, y, 234.3, 90.0F, 1);
+		c.prop("crate_imperial", 296.4, y, 233.0, 90.0F, 1);
 		c.prop("cups", 293.5, y + 0.78, 231.9, 0.0F, 2);
 		c.prop("toy_boat", 293.4, y + 0.78, 233.2, 100.0F, 5);
 		c.mark("town.checkpoint.desk", 294.7, y, 232.9, 90);
@@ -173,13 +174,13 @@ final class DockGate {
 
 	private static void checkpoint(Canvas c) {
 		int y = 86;
-		c.prop("checkpoint_scanner", 297.0 - 1.5, y, 238.5, 90.0F, 0);
+		c.prop("checkpoint_scanner", 295.5, y, 238.5, 90.0F, 0);
 		c.prop("checkpoint_barrier_up", 299.6, y, 238.5, -90.0F, 0);
 		c.prop("checkpoint_sign", 298.5, y + 1.3, 242.5, -90.0F, 0);
 		c.prop("checkpoint_sign", 291.5, y + 1.3, 233.5, 90.0F, 1);
 		c.prop("crate_imperial", 299.2, y, 242.4, 12.0F, 0);
 		c.prop("crate_imperial", 299.0, y + 0.9, 242.5, -8.0F, 2);
-		c.prop("banner", 298.5, y + 7.6, 239.9 + 1.6, -90.0F, 14);
+		c.prop("banner", 298.5, y + 7.6, 241.5, -90.0F, 14);
 		c.mark("town.checkpoint", 300.6, y, 237.6, 90);
 		c.mark("town.checkpoint.guard1", 299.4, y, 235.2, -90);
 		c.mark("town.checkpoint.guard2", 300.8, y, 241.6, -120);

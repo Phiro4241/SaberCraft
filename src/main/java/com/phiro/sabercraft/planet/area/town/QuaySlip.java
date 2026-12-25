@@ -88,21 +88,19 @@ final class QuaySlip {
 		DockKit.face(c, 311, 58, 283, 331, 84, 283, QUAY_WALL);
 		// A bridge over it carries the way along the edge.
 		for (int z = 275; z <= 283; z++) {
-			double t = (z - 279) / 4.0;
-			boolean high = Math.abs(z - 279) <= 2;
-			c.fill(318, 85, z, 320, 85, z, high ? OsmaraBlocks.DRIFTWOOD.full() : OsmaraBlocks.DRIFTWOOD.full());
+			c.fill(322, 85, z, 324, 85, z, OsmaraBlocks.DRIFTWOOD.full());
 
-			if (high) {
-				c.fill(318, 86, z, 320, 86, z, OsmaraBlocks.DRIFTWOOD.slab());
+			if (Math.abs(z - 279) <= 2) {
+				c.fill(322, 86, z, 324, 86, z, OsmaraBlocks.DRIFTWOOD.slab());
 			}
 		}
 
-		c.fill(317, 84, 275, 317, 84, 283, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.Z));
 		c.fill(321, 84, 275, 321, 84, 283, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.Z));
-		DockKit.rail(c, "railing_rope", 317.9, 275, 317.9, 283, 86.0, 0, 101);
-		DockKit.rail(c, "railing_rope", 321.1, 275, 321.1, 283, 86.0, 0, 102);
-		DockKit.rail(c, "railing", 311, 275.2, 317, 275.2, 86, 0, 103);
-		DockKit.rail(c, "railing", 311, 283.8, 317, 283.8, 86, 0, 104);
+		c.fill(325, 84, 275, 325, 84, 283, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.Z));
+		DockKit.rail(c, "railing_rope", 321.9, 275, 321.9, 283, 86.0, 0, 101);
+		DockKit.rail(c, "railing_rope", 325.1, 275, 325.1, 283, 86.0, 0, 102);
+		DockKit.rail(c, "railing", 311, 275.2, 321, 275.2, 86, 0, 103);
+		DockKit.rail(c, "railing", 311, 283.8, 321, 283.8, 86, 0, 104);
 		DockKit.rail(c, "railing", 322, 283.8, 330, 283.8, 86, 0, 105);
 	}
 
@@ -157,7 +155,7 @@ final class QuaySlip {
 	private static void things(Canvas c) {
 		c.prop("rope_coil", 307.4, 86, 277.6, 0.0F, 2);
 		c.prop("barrel_open", 309.6, 86, 276.4, 0.0F, 4);
-		c.prop("ladder_leaning", 311.6, 86 - 0.5, 276.5, 0.0F, 2);
+		c.prop("ladder_leaning", 311.6, 85.5, 276.5, 0.0F, 2);
 		c.prop("workbench", 307.6, 86, 282.0, 90.0F, 2);
 		c.prop("shore_prop", 312.4, surface(312.4), 281.6, 0.0F, 0);
 		c.prop("shore_prop", 315.4, surface(315.4), 281.8, 0.0F, 1);
@@ -255,7 +253,7 @@ final class QuaySlip {
 		c.fill(330, 85, 285, 330, 85, 290, OsmaraBlocks.DECK_PLATE);
 		DockKit.rail(c, "railing", 331.9, 284, 331.9, 286, 86, 1, 106);
 		DockKit.rail(c, "railing", 331.9, 290, 331.9, 292, 86, 1, 107);
-		c.prop("console", 329.6, 86, 284.0 + 7.0, 60.0F, 2);
+		c.prop("console", 329.5, 86, 291.5, 90.0F, 2);
 		c.prop("sign_hanging", 332.5, 89.4, 284.5, 180.0F, 13);
 		c.prop("winch", 339.6, LIFT_FOOT, 286.4, 90.0F, 2);
 		c.prop("cargo_pallet", 339.6, c.ground(339.6, 289.2), 289.2, 12.0F, 0);

@@ -37,8 +37,8 @@ final class QuayFloor {
 
 	/** A small freighter in the bay north of the mole, bows to the sea, leaning on the wall; one can climb over its side where the plates are gone. */
 	private static void coaster(Canvas c) {
-		int x0 = 333;
-		int x1 = 349;
+		int x0 = 331;
+		int x1 = 345;
 		double cz = 255.0;
 		int y0 = 64;
 
@@ -61,12 +61,12 @@ final class QuayFloor {
 					int y = y0 + level;
 
 					if (!skin) {
-						c.set(x, y, z, level == 3 && !(x >= 340 && x <= 342 && z >= 254 && z <= 255) ? (r < 0.12F ? OsmaraBlocks.GRATING.state() : OsmaraBlocks.DECK_PLATE.state()) : AIR);
+						c.set(x, y, z, level == 3 && !(x >= 338 && x <= 339 && z >= 254 && z <= 255) ? (r < 0.12F ? OsmaraBlocks.GRATING.state() : OsmaraBlocks.DECK_PLATE.state()) : AIR);
 						continue;
 					}
 
 					// The hole where the sea floor's stones went through.
-					if (z == b && x >= 338 && x <= 340 && level >= 1 && level <= 2) {
+					if (z == b && x >= 336 && x <= 338 && level >= 1 && level <= 2) {
 						c.set(x, y, z, AIR);
 						continue;
 					}
@@ -93,24 +93,23 @@ final class QuayFloor {
 
 		// The wheelhouse aft, the hatch, a mast that broke.
 		int y = y0 + 4;
-		c.fill(334, y, 253, 337, y + 2, 256, (x, yy, z) -> x > 334 && x < 337 && z > 253 && z < 256 ? AIR : yy == y + 1 && (x + z) % 2 == 0 ? Blocks.GLASS_PANE.defaultBlockState() : Noise.hash(x, yy, z, 32) < 0.2F
+		c.fill(332, y, 253, 335, y + 2, 256, (x, yy, z) -> x > 332 && x < 335 && z > 253 && z < 256 ? AIR : yy == y + 1 && (x + z) % 2 == 0 ? Blocks.GLASS_PANE.defaultBlockState() : Noise.hash(x, yy, z, 32) < 0.2F
 				? OsmaraBlocks.HULL_RUST.state() : OsmaraBlocks.HULL_WHITE.state());
-		c.fill(334, y + 3, 253, 338, y + 3, 256, OsmaraBlocks.STEEL.slab());
-		c.clear(337, y, 254, 337, y + 1, 254);
-		c.cylinder(335.0, y + 3, 257.0, 0.6, y + 3, (x, yy, z) -> null);
-		c.prop("ship_wheel", 335.6, y, 255.0, -90.0F, 1);
-		c.prop("mast", 344.0, y, 255.0, 90.0F, 2);
-		c.prop("anchor", 347.2, y, 254.6, -90.0F, 0);
-		c.prop("cargo_pallet", 339.4, y, 253.9, 4.0F, 1);
-		c.prop("winch", 345.8, y, 255.6, 90.0F, 0);
-		c.prop("rope_coil", 338.4, y, 256.6, 0.0F, 2);
-		c.prop("crate_open", 339.4, y0 + 1, 255.2, 40.0F, 1);
-		c.prop("bones", 342.0, y0 + 1, 255.6, 10.0F, 1);
-		c.prop("boat_row_upturned", 341.4, y, 257.0 - 0.4, 90.0F, 0);
-		DockKit.line(c, "span_hawser", 333.8, y + 0.4, 252.6, 330.2, 80.5, 254.5);
-		DockKit.line(c, "span_hawser", 346.6, y + 0.4, 256.6, 342.4, 86.5, 261.7);
-		c.mark("town.basin.ship", 338.5, y, 255.2, -90);
-		c.mark("town.basin.hold", 341.2, y0 + 1, 254.8, 90);
+		c.fill(332, y + 3, 253, 336, y + 3, 256, OsmaraBlocks.STEEL.slab());
+		c.clear(335, y, 254, 335, y + 1, 254);
+		c.prop("ship_wheel", 333.6, y, 255.0, -90.0F, 1);
+		c.prop("mast", 341.0, y, 255.0, 90.0F, 2);
+		c.prop("anchor", 343.4, y, 254.6, -90.0F, 0);
+		c.prop("cargo_pallet", 337.2, y, 253.7, 4.0F, 1);
+		c.prop("winch", 342.2, y, 255.8, 90.0F, 0);
+		c.prop("rope_coil", 336.4, y, 256.6, 0.0F, 2);
+		c.prop("crate_open", 336.4, 65, 254.2, 40.0F, 1);
+		c.prop("bones", 339.6, 65, 255.6, 10.0F, 1);
+		c.prop("boat_row_upturned", 338.4, y, 256.7, 90.0F, 0);
+		DockKit.line(c, "span_hawser", 331.8, y + 0.4, 252.6, 330.2, 80.5, 254.5);
+		DockKit.line(c, "span_hawser", 342.6, y + 0.4, 256.9, 342.4, 86.5, 261.7);
+		c.mark("town.basin.ship", 336.5, y, 255.2, -90);
+		c.mark("town.basin.hold", 338.2, 65, 254.6, 90);
 	}
 
 	private static void boats(Canvas c) {
@@ -128,7 +127,7 @@ final class QuayFloor {
 		c.prop("crab_pots", 332.4, c.ground(332.4, 251.5), 251.5, 0.0F, 2);
 		c.prop("bones", 336.4, c.ground(336.4, 266.6, 72), 266.6, 60.0F, 0);
 		c.prop("shells", 334.0, c.ground(334.0, 261.4, 72), 261.4, 0.0F, 3);
-		c.prop("buoy_small", 350.6, c.ground(350.6, 254.2), 254.2, 0.0F, 1);
+		c.prop("buoy_small", 350.6, c.ground(350.6, 257.6), 257.6, 0.0F, 1);
 
 		// Tide pools that stayed: under the arch it never dries.
 		for (int x = 333; x <= 338; x++) {
@@ -159,13 +158,13 @@ final class QuayFloor {
 
 	private static void camp(Canvas c) {
 		// In the lee of the bastion, where the wall keeps the day's warmth.
-		double y = c.ground(334.0, 252.0);
-		c.prop("tent", 341.4 + 5.0, c.ground(346.4, 252.4), 252.4 - 0.4, 200.0F, 1);
-		c.prop("campfire_off", 343.4, c.ground(343.4, 251.7), 251.7, 0.0F, 0);
-		c.prop("bench_wood", 341.8, c.ground(341.8, 251.6), 251.6, -90.0F, 1);
-		c.prop("scrap_heap", 340.6, c.ground(340.6, 252.0), 252.0, 0.0F, 6);
-		c.prop("scale_tripod", 344.6, c.ground(344.6, 251.4), 251.4, 0.0F, 1);
-		c.mark("town.basin.camp", 342.6, c.ground(342.6, 251.9), 251.9, -60);
+		c.prop("tent", 349.2, c.ground(349.2, 252.8), 252.8, 55.0F, 1);
+		c.prop("campfire_off", 347.0, c.ground(347.0, 254.8), 254.8, 0.0F, 0);
+		c.prop("bench_wood", 348.4, c.ground(348.4, 255.8), 255.8, 160.0F, 1);
+		c.prop("scrap_heap", 346.8, c.ground(346.8, 251.8), 251.8, 0.0F, 6);
+		c.prop("scale_tripod", 350.6, c.ground(350.6, 255.4), 255.4, 0.0F, 1);
+		c.prop("handcart", 350.4, c.ground(350.4, 249.6), 249.6, -20.0F, 1);
+		c.mark("town.basin.camp", 346.0, c.ground(346.0, 253.6), 253.6, -60);
 	}
 
 	/**
@@ -200,6 +199,7 @@ final class QuayFloor {
 		c.prop("lifebuoy", 333.5, y + 1.3, 247.5, -90.0F, 1);
 		c.prop("table_side", 337.6, y, 245.6, 0.0F, 1);
 		Building.lamp(c, "lantern", 337.6, y + 0.6, 245.6, 0.0F, 2);
+		Building.light(c, 335, y + 2, 247, 10);
 		c.prop("map_wall", 337.5, y + 1.2, 245.5, 0.0F, 0);
 		c.prop("barrel", 336.5, y, 249.3, 0.0F, 0);
 		c.prop("books_stack", 333.6, y + 0.72, 248.2, 0.0F, 2);
@@ -240,7 +240,7 @@ final class QuayFloor {
 		c.prop("hammock", 334.9, y, 295.4, 90.0F, 4);
 		c.prop("table_side", 335.5, y, 293.5, 0.0F, 4);
 		Building.lamp(c, "lantern", 335.5, y + 0.6, 293.5, 0.0F, 0);
-		c.prop("shelf_books", 334.5, y + 1.0, 293.5 - 0.0, 0.0F, 3);
+		c.prop("shelf_books", 334.5, y + 1.0, 293.5, 0.0F, 3);
 		c.prop("photos", 334.5, y + 1.0, 295.5, 180.0F, 17);
 		c.prop("ship_wheel", 335.4, y, 294.6, -90.0F, 2);
 		c.prop("kettle", 334.4, y, 293.6, 0.0F, 1);

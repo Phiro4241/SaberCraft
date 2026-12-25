@@ -69,7 +69,7 @@ public final class DockChanges {
 		c.prop("broom", 296.5, y, 233.5, 90.0F, 0);
 		c.prop("crate_open", 293.6, y, 234.3, 90.0F, 4);
 		Building.lamp(c, "lantern", 296.3, y, 231.6, 0.0F, 1);
-		c.prop("drawings", 297.5 + 1.0, y + 1.2, 231.4, -90.0F, 3);
+		c.prop("drawings", 298.5, y + 1.2, 231.4, -90.0F, 3);
 		Building.join(c, 291, y, 229, 300, y + 5, 243);
 	}
 
@@ -77,7 +77,7 @@ public final class DockChanges {
 	public static void barricades(Canvas c) {
 		int y = 86;
 		// 3: before the gate's passage.
-		c.prop("handcart", 301.2 - 1.4, y, 236.7, 80.0F, 1);
+		c.prop("handcart", 299.8, y, 236.7, 80.0F, 1);
 		c.prop("sacks", 299.7, y, 238.2, 90.0F, 0);
 		c.prop("sacks", 299.8, y + 0.45, 238.1, 84.0F, 1);
 		c.prop("crate_stack", 299.6, y, 234.6, 95.0F, 0);
@@ -91,7 +91,7 @@ public final class DockChanges {
 		c.prop("crab_pots", 309.2, y, 276.3, -90.0F, 2);
 		c.fill(311, y - 1, 278, 311, y, 281, (x, yy, z) -> c.isAir(x, yy, z) && z % 2 == 0 ? OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState() : null);
 		// Along the plaza, towards the mole.
-		c.prop("container", 322.0, y, 262.6 - 1.3, 95.0F, 1);
+		c.prop("container", 322.0, y, 261.3, 95.0F, 1);
 		c.prop("anchor_big", 323.8, y, 267.6, 10.0F, 1);
 		c.prop("table_plank", 324.8, y, 265.8, 88.0F, 0);
 		c.prop("sacks", 325.2, y, 263.4, 90.0F, 1);

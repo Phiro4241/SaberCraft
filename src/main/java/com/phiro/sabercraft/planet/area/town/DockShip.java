@@ -146,7 +146,10 @@ final class DockShip {
 
 	private static void around(Canvas c) {
 		// Steps to the cabins.
-		DockKit.flight(c, 320, 80, 206, Direction.WEST, 5, 1, OsmaraBlocks.STEEL, null);
+		DockKit.flight(c, 320, 80, 206, Direction.WEST, 5, 1, OsmaraBlocks.DRIFTWOOD, null);
+		c.fill(314, 84, 205, 315, 84, 206, OsmaraBlocks.DRIFTWOOD.full());
+		c.clear(314, 85, 204, 315, 87, 206);
+		c.prop("catwalk_leg", 314.6, 80.2, 206.6, 0.0F, 2);
 		// A scaffold at the bows.
 		c.prop("catwalk_4", 326.0, 83.8, 206.0, 0.0F, 1);
 		c.prop("catwalk_leg", 324.2, 80, 206.0, 0.0F, 0);
@@ -181,6 +184,13 @@ final class DockShip {
 		Building.lamp(c, "lamp_cage", 310.5, 88.0, 198.5, 0.0F, 2);
 		Building.lamp(c, "lantern_hung", 327.5, 89.0, 204.0, 0.0F, 0);
 		Building.run(c, "pipe", 4, Direction.SOUTH, new int[] {305, 87, 197}, new int[] {334, 87, 197});
+		// What light falls in from the bays.
+		for (int x = 307; x <= 333; x += 5) {
+			Building.light(c, x, 86, 207, 11);
+			Building.light(c, x, 82, 199, 9);
+			Building.light(c, x, 89, 200, 9);
+		}
+
 		c.mark("town.dock.weld.1", 321.5, 80, 206.5, 200);
 		c.mark("town.dock.weld.3", 326.5, 84, 206.0, 180);
 		c.mark("town.dock.weld.4", 330.5, 80, 203.8, 100);

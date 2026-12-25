@@ -110,7 +110,7 @@ final class DockCrane {
 		c.prop("rug_round", 302.9, y + 0.01, 215.0, 0.0F, 0);
 		c.prop("cushions", 302.8, y, 214.2, 0.0F, 0);
 		Building.lamp(c, "lantern_hung", 303.0, y + 2, 215.5, 0.0F, 2);
-		c.mark("town.dock.crane", 303.4, y, 214.3 + 1.9, -90);
+		c.mark("town.dock.crane", 303.4, y, 216.2, -90);
 		c.mark("town.dock.crane.foot", 303.5, 83, 221.2, 0);
 		c.mark("find.town.7", 303.6, y, 217.3, -90);
 		c.zone("in.dock.crane", 300, y - 1, 211, 306, y + 3, 223, true);
