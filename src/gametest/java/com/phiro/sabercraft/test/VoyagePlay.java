@@ -303,7 +303,6 @@ public final class VoyagePlay {
 			});
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
-			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? "de_de" : "en_us"));
 			case "loose" -> this.loose = first.equals("on");
 			case "again" -> {
 				this.world.getServer().runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
