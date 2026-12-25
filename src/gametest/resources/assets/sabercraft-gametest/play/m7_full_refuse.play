@@ -40,14 +40,18 @@ until at:m7.start 20
 quick on; fly auto on
 wait 200; die; wait 100
 expect at:m7.start
+fly auto on
 until at:m7.off 120
 fly auto off; quick window
 wait 10; skip
 until at:m7.sortie 90
 quick on; fly auto on
+# (The test pilot leaves whenever a flight begins anew.)
 wait 700; quit; again
 expect at:m7.sortie
+wait 40; fly auto on
 wait 200; die; wait 100
+fly auto on
 until at:m7.tall 900
 fly auto off; quick window
 wait 10; skip
