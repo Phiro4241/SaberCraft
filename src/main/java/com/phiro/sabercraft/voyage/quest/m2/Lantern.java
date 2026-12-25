@@ -273,7 +273,7 @@ public final class Lantern {
 				.enter(s -> {
 					mirrors(s, n - 1);
 					Climb.basket(s, Climb.EDGE);
-					Actor wenna = n > 1 ? wenna(s, BESIDE) : wenna(s, Where.of("light.stairs"));
+					Actor wenna = n > 1 ? wenna(s, BESIDE) : wenna(s, Where.map(470.6, 113.0, 224.5, 180.0F));
 
 					if (n == 1) {
 						s.bark("wenna", "m2.lens.up");
