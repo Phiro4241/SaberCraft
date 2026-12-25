@@ -129,6 +129,7 @@ mira: Einen Satz. Am besten einen, der seit einer Woche fertig ist. | One senten
 @no
 mira: Dann hat er recht. Das ist das Schreckliche. Von da oben gesehen hat er recht. | Then he'll be right. That's the terrible thing. Seen from up there, he's right.
 @height
+~: Von da oben sieht man Wolken. Von hier aus sieht man jeden Schornstein einzeln. Aus einem kommt schwarzer Rauch. | From up there you can see cloud. From here you can see every chimney, one by one. Black smoke is coming out of one of them.
 * Und von hier unten? | And from down here?
 * [m7.side.dax] Ich war vorhin hart zu dir. | I was hard on you earlier. -> hard
 * Lass das „Sehr geehrter“ weg. | Leave out the "Dear". -> leave

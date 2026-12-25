@@ -111,8 +111,9 @@ vane: Sehr gern. | With great pleasure.
 [m7.boats>=3] vane: Ihre Boote liegen bei mir längsseits. Es gibt Suppe, offenbar bringen sie eigene mit. Mit diesem Gespräch hat das nichts zu tun. | Your boats are alongside. They're being given soup, although it seems they've brought their own. That has nothing to do with this conversation.
 [m7.boats<3] vane: Was von Ihren Booten durchgekommen ist, liegt bei mir längsseits. Es gibt Suppe. Auf das, was umgekehrt ist, wird nicht geschossen. Mit diesem Gespräch hat das nichts zu tun. | Such of your boats as got through are alongside. They're being given soup. Whatever turned back will not be fired on. That has nothing to do with this conversation.
 [m7.taken] vane: Eines hatte die Zollfeste am Haken. Ich habe darum gebeten. Nicht sehr höflich. | The Customs Fort had one on a hook. I asked for it. Not very politely.
-vane: Um zwölf Uhr brenne ich den Graben aus. Sagen Sie mir, warum nicht. | At twelve o'clock I burn out the Trench. Tell me why I shouldn't.
+vane: Um zwölf Uhr brenne ich den Graben aus. Es sei denn, jemand sagt mir, warum nicht. | At twelve o'clock I burn out the Trench. Unless somebody tells me why I shouldn't.
 @case
+vane: Ich höre. | I'm listening.
 + Weil da unten neunhundertvier Leute wohnen. | Because nine hundred and four people live down there. -> people
 + [c2.codes] Weil Sie es nicht mehr müssen. Ich habe Strouds Codes. | Because you don't have to any more. I've got Stroud's codes. -> codes
 + [c2.wreck.log] Weil sie noch gar nicht fertig ist. Ihr fehlt noch jemand. | Because she isn't finished yet. She's still missing somebody. -> log
@@ -178,7 +179,6 @@ vane: Mein Sohn. Er war auf der dritten. | My son. He was on the third.
 @ask
 ~: Kestrel hat einmal gesagt, die Flotte sei eine Rechenmaschine. Er sieht nicht so aus. Er sieht aus wie jemand, der schlecht schläft. | Kestrel once said the fleet was an adding machine. He doesn't look like one. He looks like somebody who sleeps badly.
 vane: Also. Was wollen Sie von mir? | So. What do you want from me?
-@want
 * Zeit. Bis morgen Mittag. | Time. Until noon tomorrow. -> wait
 * Schießen Sie auf ihre Station. Nicht auf den Graben. | Fire on her station. Not on the Trench. -> station
 * Nichts. Ich handle nicht um neunhundert Leute. | Nothing. I don't haggle over nine hundred people. -> refuse
@@ -224,5 +224,3 @@ vane: ... Mittag bleibt Mittag. | ... Noon is still noon.
 @flicker
 ~: Er sagt noch etwas. Du siehst, wie sein Mund sich bewegt. | He says something else. You can see his mouth moving.
 ~: Der Kanal ist frei, seit heute Morgen. Für alle. | The channel's been clear since this morning. For everybody.
-
-$m7.vane.wait1 = Ich höre. | I'm listening.
