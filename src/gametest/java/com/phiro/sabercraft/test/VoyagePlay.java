@@ -1266,7 +1266,10 @@ public final class VoyagePlay {
 	}
 
 	private void until(String cond, int most) {
-		for (int i = 0; i < most; i += 2) {
+		// (By the server's clock: on a busy machine it runs slower than the picture. Not for ever, though.)
+		int begun = this.clock();
+
+		for (int i = 0; i < most * 6 && this.clock() - begun < most; i += 2) {
 			if (this.test(cond)) {
 				return;
 			}
@@ -1277,11 +1280,16 @@ public final class VoyagePlay {
 		throw new AssertionError("not within " + most + " ticks: " + cond);
 	}
 
+	private int clock() {
+		return this.world.getServer().computeOnServer(server -> server.getTickCount());
+	}
+
 	private String describe() {
 		return this.world.getServer().computeOnServer(server -> {
 			VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
 			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
-					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.key).toList());
+					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.brain != null
+							? String.format(Locale.ROOT, "%s(%.0f %.0f %.0f %s%s)", a.key, a.x, a.y, a.z, a.act, a.down() ? " down" : "") : a.key).toList());
 		});
 	}
 }

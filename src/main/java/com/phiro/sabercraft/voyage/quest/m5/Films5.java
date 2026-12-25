@@ -115,7 +115,7 @@ public final class Films5 {
 
 	private static Film spared() {
 		return Film.of("m5.spared").stand(s -> Where.map(752.9, 20.0, 376.4, -128.0F)).music("none")
-				.shot(70, Point.by("mother", 3.0, 4.6, -1.6), Point.near("", 0.0, 1.0, 0.0), Point.by("mother", 2.8, 4.2, -1.0), Point.near("", 0.0, 1.1, 0.0)).fov(0.8).free()
+				.shot(78, Point.by("mother", 8.0, 1.8, 3.0), Point.by("mother", 0.4, 1.3, 2.9), Point.by("mother", 7.0, 1.5, 3.2), Point.by("mother", 0.4, 1.3, 3.1)).fov(0.86).free()
 				.at(2, s -> Kit.hands(s, true))
 				.at(24, s -> Kit.hands(s, false))
 				.show(24, s -> s.sound("voyage.cloth_flap", null, 0.6F, 1.0F))

@@ -2,9 +2,9 @@
 soft
 lang de
 enter m6.supper c2.hale.saved,ch1.opt.prisoner,skill.echo,skill.pull,skill.push,met.sefa,c2.glove.back
-wait 80; shot l6_table1; look 60 5; shot l6_table2; use m6.sit; wait 60; shot l6_t1; through 2; wait 2
+wait 80; shot l6_table1; tp falcon:couch.0 1.6 0 0.4; wait 5; shot l6_table2; use m6.sit; wait 60; shot l6_t1; through 2; wait 2
 enter m6.supper c2.hale.dead,skill.echo,skill.pull,skill.push,met.sefa
-wait 60; use m6.sit; wait 50; shot l6_e1; next; wait 24; shot l6_e2; next; wait 24; shot l6_e3; through 1 1 1 1 1 1; wait 30; shot l6_e4
+tp falcon:couch.0 1.6 0 0.4; wait 60; use m6.sit; wait 60; shot l6_e1; next; wait 24; shot l6_e2; next; wait 24; shot l6_e3; through 1 1 1 1 1 1; wait 30; shot l6_e4
 at 286.4 84 321 0 5; wait 60; look @sefa; shot l6_sefa; talk sefa; wait 24; shot l6_t_sefa; through
 until at:m6.quay 20; at 282.6 84 334 90 10; wait 60; shot l6_quay1; at 290 84 345 0 0; wait 40; shot l6_quay2; at 293.8 85 355 0 5; wait 60; shot l6_hall
 at 303.4 85 357.9 180 12; wait 10; shot l6_thing; use m6.thing.table; wait 30; shot l6_thing2

@@ -30,7 +30,9 @@ monkey 14 10; die; wait 40; where
 at 336.5 86 263.6 -90 5; wait 20; talk sefa; through 3 3 3
 stage m10.late; monkey 14 11; die; wait 40; where
 stage m10.night; monkey 14 12; die; wait 40; where
-tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 10; through 3
+# Stays outside a moment, then goes in after all.
+tp falcon.outside 1 0 0; look @m31; use m10.supper; wait 10; through 3; wait 20; expect at:m10.night
+use m10.supper; wait 10; through 1
 wait 20; skip; wait 40; skip; wait 60
 until chapter2.done 60
 monkey 20 13; wait 40; die; wait 60; where

@@ -43,6 +43,8 @@ public final class Companions implements Feature {
 	}
 
 	private static final int STEPS = 48;
+	/** Nobody walks as far as this to get to the player. */
+	private static final double FAR = 60.0;
 	/** How each of them fights ({@link FoeKind}); anyone else with a pistol. */
 	private static final Map<String, String> KINDS = new HashMap<>(Map.of("rorrak", "friend.strong", "tamsin", "friend.long", "elin", "friend", "kestrel", "friend", "hale", "friend"));
 
@@ -65,16 +67,25 @@ public final class Companions implements Feature {
 		return new ArrayList<>(of(s).mates.values());
 	}
 
+	/** Whether somebody still stands where the player came from: in another place, or a whole journey away from here. */
+	private static boolean left(VoyageSession s, Actor actor, Where where) {
+		return !actor.place.equals(s.place()) || where.place().equals(actor.place) && actor.distance(where.at()) > FAR && actor.distance(s.pos()) > FAR;
+	}
+
 	private static Mate make(VoyageSession s, String key, Where where) {
 		Mate known = mate(s, key);
 
 		if (known != null) {
+			if (left(s, known.actor, where)) {
+				known.actor.at(where);
+			}
+
 			return known;
 		}
 
 		Actor actor = s.actor(key);
 
-		if (actor == null || !actor.place.equals(s.place())) {
+		if (actor == null || left(s, actor, where)) {
 			actor = s.cast(key, where);
 			actor.at(where);
 		}
