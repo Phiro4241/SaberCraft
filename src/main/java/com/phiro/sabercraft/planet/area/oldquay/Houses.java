@@ -129,8 +129,8 @@ final class Houses {
 		Building.window(c, Window.ROUND, 280, top + 1, z1, S, s, 8);
 		Building.chimney(c, 278, top + 1, 335, ridge - top + 1, s, 9);
 		age(c, x0, F, z0, x1, ridge + 1, z1, top, 0.4, 0.2, 3421);
-		Changes.drift(c, 283.8, 333.5, 1.6, 1.2, 0.2, F + 1);
-		Changes.drift(c, 283.2, 334.0, 1.8, 1.4, 0.2, up + 1);
+		Changes.drift(c, 283.8, 333.5, 1.6, 1.2, 0.13, F + 1);
+		Changes.drift(c, 283.2, 334.0, 1.8, 1.4, 0.13, up + 1);
 		Building.join(c, x0 - 2, F, z0 - 2, x1 + 3, ridge + 2, z1 + 2);
 
 		double t = F + 0.76;
@@ -210,7 +210,7 @@ final class Houses {
 		age(c, x0, F, z0, x1 + 2, ridge + 2, z1, top + 1, 0.45, 0.0, 3432);
 		// Three plates of the hull have let go.
 		c.clear(296, top + 2, 333, 298, top + 5, 334);
-		Changes.drift(c, 297.4, 334.6, 1.8, 1.4, 0.25, F + 1);
+		Changes.drift(c, 297.4, 334.6, 1.8, 1.4, 0.14, F + 1);
 		Building.join(c, x0 - 2, F, z0 - 2, x1 + 4, ridge + 2, z1 + 3);
 
 		c.prop("stove_tiled_off", 296.5, F, 329.5, 0, 1);
@@ -379,7 +379,7 @@ final class Houses {
 		c.clear(281, F + 4, 348, 281, F + 4, 348);
 		Building.ladder(c, 281, F, 348, N, up);
 		age(c, x0, F, z0, x1, ridge + 1, z1, top, 0.4, 0.14, 3452);
-		Changes.drift(c, 282.8, 343.4, 1.4, 1.4, 0.2, F + 1);
+		Changes.drift(c, 282.8, 343.4, 1.4, 1.4, 0.13, F + 1);
 		Building.join(c, x0 - 1, F, z0 - 1, x1 + 3, ridge + 2, z1 + 1);
 
 		c.prop("campfire_off", 277.5, F + 1, 345.5, 0, 0);

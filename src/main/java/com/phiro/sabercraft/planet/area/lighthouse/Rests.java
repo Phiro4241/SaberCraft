@@ -297,6 +297,11 @@ public final class Rests {
 	private static void soft(Canvas c, int x, int feet, int z) {
 		BlockState top = c.get(x, feet - 1, z);
 
+		// (What a thing on the ground collides with is no ground.)
+		if (top.is(Blocks.BARRIER)) {
+			return;
+		}
+
 		if (feet < 80 && OsmaraBlocks.MASONRY.stairs != null && top.is(OsmaraBlocks.MASONRY.stairs) || top.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) && !top.is(Blocks.CRIMSON_STEM) && !top.is(Blocks.STRIPPED_CRIMSON_STEM)) {
 			c.set(x, feet - 1, z, OsmaraBlocks.SOFT_SALT.full());
 		}

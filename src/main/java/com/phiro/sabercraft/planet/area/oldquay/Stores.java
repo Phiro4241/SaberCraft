@@ -261,7 +261,7 @@ final class Stores {
 		c.set(323, F, 363, OsmaraBlocks.ROOF_SEA.full());
 		c.set(323, F + 1, 363, OsmaraBlocks.ROOF_SEA.slab());
 		c.set(322, F, 363, OsmaraBlocks.ROOF_SEA.stairs(W));
-		Changes.drift(c, 322.4, 362.0, 2.4, 1.6, 0.3, F + 1);
+		Changes.drift(c, 322.4, 362.0, 2.6, 1.8, 0.16, F + 1);
 		Building.join(c, x0 - 1, F, z0 - 2, x1 + 1, ridge + 2, z1 + 1);
 
 		for (int i = 0; i < 9; i++) {
@@ -282,6 +282,16 @@ final class Stores {
 		c.prop("lantern_off", 318.9, F + 0.9, 358.8, 0, 0);
 		c.prop("lantern_off", 319.7, F + 0.9, 358.7, 60, 1);
 		c.prop("lamp_street_off", 320.6, F, 363.3, 0, 0);
+
+		// On the wall and on the floor, wherever one still fitted: finished ones, waiting to be fetched.
+		for (int i = 0; i < 5; i++) {
+			c.prop("lantern_off", 317.6 + (i % 2) * 0.5, F, 359.6 + i * 0.45, i * 50, i);
+			c.prop("lamp_wall_off", 317.8 + i * 1.3, F + 2.2 - (i % 2) * 0.7, 363.5, 180, i);
+		}
+
+		c.prop("lantern_hung_off", 317.6, F + 3, 358.6, 0, 1);
+		c.prop("lantern_hung_off", 319.4, F + 3, 358.6, 40, 2);
+		c.prop("lamp_cage_off", 323.5, F + 2.2, 358.5, 90, 0);
 		c.prop("crate_open", 317.7, F, 363.3, 180, 5);
 		c.prop("notices", 323.5, F + 1.3, 359.4, 90, 2);
 		c.prop("sign_hanging", 317.6, F + 3, 355.6, 180, 3);
