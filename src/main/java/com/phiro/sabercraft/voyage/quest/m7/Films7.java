@@ -442,7 +442,7 @@ public final class Films7 {
 					s.shake(1.2, 26);
 				})
 				.radio(68, "kestrel", "m7.noon.station.2")
-				.shot(150, Point.at(537.3, 80.7, 405.4), Point.at(531.6, 79.5, 424.0), Point.at(536.8, 80.3, 406.6), Point.at(531.6, 79.5, 424.0)).fov(0.8).free().without()
+				.shot(150, Point.at(536.8, 79.95, 406.6), Point.at(531.2, 79.6, 424.0), Point.at(536.5, 79.9, 407.0), Point.at(531.0, 79.6, 424.0)).fov(0.8).free().without()
 				.at(0, s -> {
 					String[] looks = {"fisher:3", "woman:8", "child:2", "old:7", "fisher:6"};
 
@@ -478,7 +478,7 @@ public final class Films7 {
 
 		// (Counted from the last shot. Up to the edge of the quay, then to their chests: at once each time, by itself it would climb too slowly.)
 		for (int i = -166; i <= 230; i++) {
-			double high = i < 0 ? 66.0 + 21.1 * Math.pow((i + 166) / 166.0, 0.8) : 87.1 + 1.1 * i / 230.0;
+			double high = i < 0 ? 66.0 + 21.1 * Math.pow((i + 166) / 166.0, 0.8) : 87.1 + 0.4 * i / 230.0;
 			film.at(i, s -> {
 				s.fogAt(high);
 				s.tideNow();
