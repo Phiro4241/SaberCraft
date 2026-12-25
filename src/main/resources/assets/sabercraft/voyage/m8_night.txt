@@ -37,6 +37,7 @@ $use.m8.hand = Die Hand hinhalten | Hold out your hand
 
 $who.m8.vosk = Leutnant Vosk | Lieutenant Vosk
 $who.m8.boy = Ein Junge | A boy
+$who.m8.then.boy = Der Junge | The boy
 $who.m8.ring.0 = Frau mit Besen | Woman with a broom
 $who.m8.ring.1 = Sturmtruppler | Stormtrooper
 $who.m8.ring.4 = Sturmtruppler | Stormtrooper
