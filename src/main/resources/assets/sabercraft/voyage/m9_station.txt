@@ -291,7 +291,7 @@ thorne: Nein. | No.
 thorne: Sie hat mich jeden Abend gefragt, ob ich loslasse. An dem einen Abend hat sie nicht gefragt. | Every evening she asked me whether I'd let go. On that one evening she didn't ask.
 @light
 thorne: Zünden Sie es an. Bitte. | Light it. Please.
-* Mein Schwert? | My saber?
+* Mein Schwert? | My blade?
 * Warum sollte ich? | Why should I?
 thorne: Sie sollen wissen, worüber wir reden. Drei Sekunden. Länger traue ich mir selbst nicht. | You ought to know what it is we're talking about. Three seconds. I don't trust myself with more.
 

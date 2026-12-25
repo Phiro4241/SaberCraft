@@ -171,7 +171,7 @@ jorin: Sie auch nicht. | Neither is she.
 wenna: Bleib. Du hast früher auch immer dazwischengesessen. | Stay. You always used to sit in the middle.
 -> sit
 @tea
-~: Es ist das Erste, was du seit drei Tagen zu ihr sagst. | It's the first thing you've said to her in three days.
+~: Auf der Treppe hat sie gesagt: Jetzt du. Das hier ist die Antwort. | On the stairs she said: now you. This is the answer.
 wenna: Ich weiß. | I know.
 ~: Sie muss sich ein bisschen wegdrehen dafür. | She has to turn away a little to say it.
 @sit
@@ -204,10 +204,10 @@ wenna: Vielleicht. Ich hab zweiundzwanzig Jahre von Vielleicht gelebt. Es ist be
 [c2.ilyra.forgive] wenna: Setz dich. Ich hab Tee gemacht. Ich entschuldige mich vorher. | Sit down. I've made tea. I apologise in advance.
 [c2.ilyra.blame] wenna: Du bist noch böse auf mich. Das darfst du. Komm trotzdem zum Tee. | You're still angry with me. You're allowed to be. Come for tea all the same.
 [!c2.ilyra.silent] -> END
-~: Sie wartet nicht darauf, dass du etwas sagst. Sie hat es aufgegeben, und sie nimmt es nicht übel. | She isn't waiting for you to say anything. She's given that up, and doesn't hold it against you.
+~: Sie rückt ein Stück. Mehr Platz ist da nicht, aber sie rückt. | She moves over. There isn't any more room there, but she moves over.
 * Dein Tee ist furchtbar. | Your tea's terrible.
 * ... | ... -> END
-~: Es ist das Erste, was du seit drei Tagen zu ihr sagst. | It's the first thing you've said to her in three days.
+~: Auf der Treppe hat sie gesagt: Jetzt du. Das hier ist die Antwort. | On the stairs she said: now you. This is the answer.
 wenna: Ich weiß. | I know.
 
 == m10.end.mira
@@ -344,6 +344,7 @@ stroud: Bei der Kleinen. Sie führt Buch. | To the little one. She keeps a recor
 
 == m10.end.rusk
 rusk: Zwei Jahre lang tauche ich in Staub. Jetzt muss ich schwimmen lernen. | Two years I've been diving in dust. Now I'll have to learn to swim.
+[c2.kettle] rusk: Das warst du mit dem Kessel, oder? Unten am Feuer. Den hab ich länger als den Lift. | That was you with the kettle, wasn't it? Down by the fire. I've had it longer than the lift.
 [c2.mother.spared] rusk: Sie ist runter ans Wasser, die Mutter. Mit den Kleinen. Hat sich reingesetzt wie in eine Badewanne. | The Mother's gone down to the water. With her little ones. Sat down in it like a bathtub.
 [c2.mother.killed] rusk: Die Eier sind aufgegangen. Neunzehn. Sie laufen mir nach. | The eggs have hatched. Nineteen. They're following me about.
 

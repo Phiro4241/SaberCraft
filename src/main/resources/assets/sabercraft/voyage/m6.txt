@@ -189,7 +189,7 @@ $m6.m31.5 = Du warst zwei Stunden drin. Ich habe die Fenster gezählt. Viermal. 
 
 == m6.sefa
 ~: Sefa steht am Gitter zum Alten Kai. Im Schlafrock, den Schlüsselbund am Metallarm. | Sefa is standing at the gate to the Old Quay. In her dressing gown, the ring of keys on her metal arm.
-sefa: Da drüben brennt Licht. Im Kinderhaus. | There's a light on over there. In the children's house.
+sefa: Da drüben brennt Licht. Im Kinderhaus. | There's a light on over there. In the Quay House.
 * Wer wohnt da? | Who lives there?
 * Und deshalb stehen Sie im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown
 sefa: Niemand. Seit zweiundzwanzig Jahren. Darum steh ich ja hier. | Nobody. Not for twenty-two years. That's why I'm standing here.

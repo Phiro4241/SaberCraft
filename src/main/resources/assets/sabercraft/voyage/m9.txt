@@ -30,6 +30,7 @@ $goal.m9.hall = Die große Halle. Darüber sitzt sie. | The great hall. She sits
 $goal.m9.warden = Der Wärter hängt an vier Ankern. | The Warden hangs from four anchors.
 $goal.m9.cage = Kein Ausgang. Für ihn auch nicht. | No way out. Not for him either.
 $goal.m9.rise = Die Tür ist offen. | The door is open.
+$goal.m9.chairs = Sie hat zwei Stühle hingestellt. | She has put out two chairs.
 $goal.m9.light = Zünde die Klinge an. | Light the blade.
 $goal.m9.choice = Das Pult. | The console.
 $goal.m9.run.open = Zum Landefeld! | To the landing pad!
@@ -58,7 +59,7 @@ $use.m9.rope = Klettern | Climb
 $fail.m9.late = Zu spät. | Too late.
 $fail.m9.seen = Das war laut. | That was loud.
 
-$who.nurse = Pflegerin Ilka Maur | Nurse Ilka Maur
+$who.nurse = Pflegerin Runa Maur | Nurse Runa Maur
 $who.deskofficer = Offizier vom Dienst | Duty officer
 $who.isa = Ein Mädchen | A girl
 $who.oldpatient = Bett vier | Bed four
@@ -251,7 +252,7 @@ hale: Du müsstest nur aussehen, als hättest du verloren. | You'd only have to 
 hale: Natürlich. Ich sitze hier sehr gut. Das ist gelogen, aber höflich. | Of course. I'm very comfortable here. That's a lie, but a polite one.
 -> END
 @take
-hale: Dann hätte ich gern dein Schwert. Nur bis hinter die Tür. | Then I'd like your saber. Only until we're through the door.
+hale: Dann hätte ich gern dein Schwert. Nur bis hinter die Tür. | Then I'd like your blade. Only until we're through the door.
 hale: Ich weiß, wie das klingt. | I know how that sounds.
 -> END
 @chosen
@@ -313,7 +314,7 @@ $m9.guard.3 = Der Kuchen macht mir ja Sorgen. | It's the cake that worries me.
 $m9.hale.coat.1 = Schultern runter. Du hast verloren, nicht Rückenschmerzen. | Shoulders down. You've lost, you haven't got backache.
 $m9.hale.coat.2 = Und sieh keinen direkt an. Nur mich. Mit Verachtung, bitte. ... Das kannst du gut. | And don't look anyone in the eye. Only me. With contempt, please. ... You're good at that.
 $m9.hale.coat.3 = Ich läute jetzt. | I'm going to ring now.
-$m9.hale.coat.4 = Bitte sehr. Dein Schwert. Ich habe mich daran gewöhnt, wie leicht es ist. Nimm es schnell. | There you are. Your saber. I'd got used to how light it is. Take it quickly.
+$m9.hale.coat.4 = Bitte sehr. Dein Schwert. Ich habe mich daran gewöhnt, wie leicht es ist. Nimm es schnell. | There you are. Your blade. I'd got used to how light it is. Take it quickly.
 $m9.hale.coat.5 = Schade. Ich mochte die Klingel. | Pity. I liked the bell.
 
 == m9.coat
@@ -351,7 +352,7 @@ deskofficer: Das hört auf. Versprochen. Meine Schwester hat das auch gehabt. | 
 @tea
 deskofficer: Tee haben wir. | Tea we have.
 @three
-deskofficer: Lieutenant. Eine Frage noch. Der Hale, der vor drei Monaten auf der Tenebris war. Verwandt? | Lieutenant. One more question. The Hale who was on the Tenebris three months ago. Any relation?
+deskofficer: Lieutenant. Eine Frage noch. Der Hale, der auf der Tenebris war. Verwandt? | Lieutenant. One more question. The Hale who was on the Tenebris. Any relation?
 ~: Zum ersten Mal hörst du Hale atmen. | For the first time you hear Hale breathe.
 * Sein Bruder. Der Hübschere. | His brother. The better-looking one. -> brother
 * (Ihm auf den Fuß treten.) | (Tread on Hale's foot.) -> foot

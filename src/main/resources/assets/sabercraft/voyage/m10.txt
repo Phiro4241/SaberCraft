@@ -183,7 +183,7 @@ elin: Ich hab Taschen. | I've got pockets.
 ~: Sie steht neben der Lampe, genau dort, wo einer stehen würde, der wartet. | She's standing by the lamp, exactly where someone would stand who was waiting.
 [c2.ilyra.forgive] wenna: Hier hat er gestanden. Ich will wissen, wie lang das ist. | This is where he stood. I want to know how long it is.
 [c2.ilyra.blame] wenna: Du musst nichts sagen. Ich steh hier nicht, um dir leidzutun. Ich steh hier, weil hier einer gestanden hat. | You needn't say anything. I'm not standing here to make you sorry for me. I'm standing here because somebody did.
-[c2.ilyra.silent] wenna: Du redest immer noch nicht mit mir. Gut. Dann muss ich nicht antworten. | You're still not talking to me. Good. Then I needn't answer.
+[c2.ilyra.silent] wenna: Auf der Treppe hast du nichts gesagt. Lass dir Zeit. Ich geh heute nirgends hin. | On the stairs you didn't say a word. Take your time. I'm not going anywhere today.
 ~: Sie hat keinen Mantel an. | She isn't wearing a coat.
 * Soll ich ihm etwas ausrichten? | Shall I tell him anything?
 * Dir wird kalt. | You'll get cold. -> cold

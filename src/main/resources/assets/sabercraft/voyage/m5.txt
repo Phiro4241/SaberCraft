@@ -150,9 +150,9 @@ tamsin: Ich weiß. Deshalb komm ich ja. | I know. That's why I'm coming.
 
 == m5.hale
 ~: Hale liegt so gerade, als wäre auch das Liegen eine Vorschrift. | Hale lies so straight you'd think there were regulations for it.
-hale: Sie gehen hinunter. Elin hat es mir erzählt. In Zahlen. | You're going down there. Elin told me. In numbers.
-* Was wissen Sie über den Mann mit dem roten Licht? | What do you know about the man with the red light?
-* Ruhen Sie sich aus. | Get some rest. -> rest
+hale: Du gehst hinunter. Elin hat es mir erzählt. In Zahlen. | You're going down there. Elin told me. In numbers.
+* Was weißt du über den Mann mit dem roten Licht? | What do you know about the man with the red light?
+* Ruh dich aus. | Get some rest. -> rest
 hale: Dass man in seiner Nähe sehr genau überlegt, was man über Kindheit sagt. | That people near him choose their words with great care when the subject is childhood.
 hale: Ein Major hat einmal einen Witz über Waisenhäuser gemacht. Es gab danach einen neuen Major. | A major once made a joke about orphanages. Afterwards there was a new major.
 -> END
