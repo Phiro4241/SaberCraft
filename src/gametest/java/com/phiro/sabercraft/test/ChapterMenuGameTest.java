@@ -101,7 +101,7 @@ public class ChapterMenuGameTest implements FabricClientGameTest {
 	private boolean inside() {
 		return this.context.computeOnClient(client -> {
 			var server = client.getSingleplayerServer();
-			return server != null && client.player != null && server.submit(() -> Voyage.session(server.getPlayerList().getPlayer(client.player.getUUID())) != null).join();
+			return server != null && client.player != null && server.getPlayerList().getPlayer(client.player.getUUID()) instanceof net.minecraft.server.level.ServerPlayer player && Voyage.session(player) != null;
 		});
 	}
 
