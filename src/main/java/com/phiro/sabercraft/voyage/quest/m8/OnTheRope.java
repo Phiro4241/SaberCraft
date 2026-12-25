@@ -301,8 +301,7 @@ final class OnTheRope {
 				Fights.prey(other, null);
 				Fights.calm(other);
 				other.safe = true;
-				Vec3 way = other.pos().subtract(s.pos()).normalize();
-				s.walk(other, new Where(Where.PLANET, other.pos().add(way.x * 14.0, 0.0, way.z * 14.0), Float.NaN), 6.0, () -> s.dismiss(other.key));
+				s.walk(other, Town.away(s, other.pos(), s.pos(), 14.0), 6.0, () -> s.dismiss(other.key));
 			}
 		}
 

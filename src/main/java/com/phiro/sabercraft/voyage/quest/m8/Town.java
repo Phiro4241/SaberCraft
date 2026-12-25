@@ -56,6 +56,38 @@ final class Town {
 		return null;
 	}
 
+	/** A place on the ground as far as that away from a point (or a little less, a little to the side), with a way there; else where they stand. */
+	static Where away(VoyageSession s, Vec3 at, Vec3 from, double far) {
+		Ways ways = s.ways(Where.PLANET);
+		double out = Math.atan2(at.z - from.z, at.x - from.x);
+
+		for (double share : new double[] {1.0, 0.7, 0.45}) {
+			for (int more : new int[] {0, 25, -25, 50, -50, 80, -80}) {
+				double angle = out + Math.toRadians(more);
+				double x = at.x + Math.cos(angle) * far * share;
+				double z = at.z + Math.sin(angle) * far * share;
+
+				if (!ways.loaded(x, z)) {
+					continue;
+				}
+
+				double floor = ways.floor(x, at.y + 0.5, z, 2.5);
+
+				if (!Double.isNaN(floor) && ways.find(at, new Vec3(x, floor, z), 900) != null) {
+					return Where.map(x, floor, z, Float.NaN);
+				}
+			}
+		}
+
+		return new Where(Where.PLANET, at, Float.NaN);
+	}
+
+	/** On the ground there, whatever height was asked for. */
+	static Where ground(VoyageSession s, double x, double y, double z, float yaw) {
+		double floor = s.ways(Where.PLANET).floor(x, y + 0.3, z, 2.8);
+		return Where.map(x, Double.isNaN(floor) ? y : floor, z, yaw);
+	}
+
 	/** What the afternoon has changed so far. */
 	static void built(VoyageSession s) {
 		s.show("town.barricades", s.has("c2.barricades"));

@@ -25,7 +25,7 @@ import com.phiro.sabercraft.voyage.force.Movable;
 final class Darkness {
 	static final Vec3 MIDDLE = new Vec3(281.2, 87.0, 240.4);
 	/** Those who stand in the ring: look, what they hold. The helmets among them are no accident. */
-	private static final String[][] RING = {{"woman:5", "broom"}, {"storm:3", "rifle"}, {"docker:6", "hammer"}, {"old:4", "lantern"}, {"storm:8", "rifle"}, {"child:2", "doll"}, {"farmer:1", "hammer"}, {"storm:12", "rifle"}, {"woman:7", ""}};
+	private static final String[][] RING = {{"woman:5", "broom"}, {"storm:3", "rifle"}, {"docker:6", "hammer"}, {"old:4", "lantern"}, {"storm:8", "rifle"}, {"child:12", "doll"}, {"farmer:1", "hammer"}, {"storm:12", "rifle"}, {"woman:7", ""}};
 	private static final double WIDE = 2.7;
 	private static final int JAWS = 7;
 
@@ -86,8 +86,8 @@ final class Darkness {
 
 		for (int i = 0; i < jaws.size(); i++) {
 			double angle = Math.PI * 2.0 * i / jaws.size() + 0.5;
-			Where at = ground(s, MIDDLE.add(Math.cos(angle) * 9.5, 0.0, Math.sin(angle) * 9.5));
-			jaws.get(i).at(at);
+			Vec3 at = round(s, null, angle, 9.5);
+			jaws.get(i).at(new Where(Where.PLANET, at == null ? MIDDLE.add(Math.cos(angle) * 5.4, 0.0, Math.sin(angle) * 5.4) : at, 0.0F));
 			Fights.calm(jaws.get(i));
 			jaws.get(i).safe = true;
 		}
@@ -118,9 +118,21 @@ final class Darkness {
 		});
 	}
 
-	private static Where ground(VoyageSession s, Vec3 at) {
-		double floor = s.ways(Where.PLANET).floor(at.x, at.y + 0.5, at.z, 2.5);
-		return Where.map(at.x, Double.isNaN(floor) ? at.y : floor, at.z, 0.0F);
+	/** A place on the ring round them, as far out as there is room (and a straight way there from {@code from}), or null. */
+	private static @Nullable Vec3 round(VoyageSession s, @Nullable Vec3 from, double angle, double far) {
+		var ways = s.ways(Where.PLANET);
+
+		for (double out = far; out > 4.6; out -= 0.7) {
+			double x = MIDDLE.x + Math.cos(angle) * out;
+			double z = MIDDLE.z + Math.sin(angle) * out;
+			double floor = ways.floor(x, MIDDLE.y + 0.3, z, 1.4);
+
+			if (!Double.isNaN(floor) && ways.straight(from == null ? MIDDLE : from, new Vec3(x, floor, z))) {
+				return new Vec3(x, floor, z);
+			}
+		}
+
+		return null;
 	}
 
 	/** One of the helmets is pulled out of the ring by the leg; the woman with the broom does not let go of him. */
@@ -181,8 +193,16 @@ final class Darkness {
 
 			if (jaw != null && !jaw.walking()) {
 				double angle = Math.atan2(jaw.z - MIDDLE.z, jaw.x - MIDDLE.x) + 0.7;
-				double far = ring + i % 3 * 0.9;
-				s.walk(jaw, ground(s, MIDDLE.add(Math.cos(angle) * far, 0.0, Math.sin(angle) * far)), 1.5, null);
+				Vec3 next = round(s, jaw.pos(), angle, ring + i % 3 * 0.9);
+
+				// (No room on that side: back the other way.)
+				if (next == null) {
+					next = round(s, jaw.pos(), angle - 1.4, ring + i % 3 * 0.9);
+				}
+
+				if (next != null) {
+					s.walk(jaw, new Where(Where.PLANET, next, Float.NaN), 1.5, null);
+				}
 			}
 		}
 
@@ -203,10 +223,9 @@ final class Darkness {
 			Actor jaw = s.actor("m8.dark." + i);
 
 			if (jaw != null) {
-				Vec3 way = jaw.pos().subtract(MIDDLE).normalize();
 				Fights.calm(jaw);
 				s.sound("voyage.jaw_yelp", jaw.eye(), 1.0F, 0.8F + i * 0.06F);
-				s.walk(jaw, ground(s, jaw.pos().add(way.x * 16.0, 0.0, way.z * 16.0)), 6.0, () -> s.dismiss(jaw.key));
+				s.walk(jaw, Town.away(s, jaw.pos(), MIDDLE, 15.0), 6.0, () -> s.dismiss(jaw.key));
 			}
 		}
 
@@ -258,7 +277,7 @@ final class Darkness {
 		if (!s.has("c2.gate")) {
 			// Those who stand before a shut gate, on the stairs.
 			for (int i = 0; i < 6; i++) {
-				Actor one = Town.thing(s, "m8.stairs." + i, List.of("woman:3", "old:5", "man:4", "child:5", "farmer:2", "woman:8").get(i), Where.map(243.2 - i * 0.7, 98.0, 237.4 + i % 3 * 0.9, 90.0F));
+				Actor one = Town.thing(s, "m8.stairs." + i, List.of("woman:3", "old:5", "man:4", "child:5", "farmer:2", "woman:8").get(i), Town.ground(s, 243.2 - i * 0.7, 98.0, 237.4 + i % 3 * 0.9, 90.0F));
 				one.act(i % 2 == 0 ? "beckon" : "knock");
 			}
 
