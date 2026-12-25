@@ -323,6 +323,97 @@ def lullaby_hum(rng, i):
     return hall(sing("child", LULLABY, 60 / 67, 7, .58, breathe=True), "hall", .3, 1.4)
 
 
+@sound("whistle", .3, 3, range_=48)
+def whistle(rng, i):
+    """A child that whistles through a gap in its teeth, to be brave: a little tune that goes nowhere."""
+    text = ("E5:.5 G5 A5:1 G5:.5 E5 G5:1.5", "A5:.5 G5 E5:1 D5:.5 E5:1.5", "E5:.5 E5 G5:1 E5:.5 A5:2")[i]
+    notes, length = tune(text)
+    unit = (.34, .37, .33)[i]
+    t = axis(length * unit + .35)
+    points = [(0, 0)]
+    level = np.zeros(len(t))
+
+    for start, long, pitches, _ in notes:
+        f = float(hz(pitches[0] + 12)) * (1 + rng.normal(0, .012))
+        points += [(start * unit + .04, f * .97), (start * unit + .09, f), ((start + long) * unit - .02, f * 1.004)]
+        put(level, start * unit + .02, edges(int((long * unit - .03) * RATE), .03, .05))
+
+    points[0] = (0, points[1][1])
+    f = curve(t, points) * (1 + .012 * slow_noise(len(t), 9, rng))
+    level *= 1 + .3 * slow_noise(len(t), 12, rng)
+    air_ = hiss(len(t) / RATE, 1800, 7000, rng, -2)
+    x = level * (sine(f) + .06 * sine(2 * f)) + (level > .02) * .05 * air_ + level * .07 * air_
+    return hall(x, "deep", .5, 1.6)
+
+
+@sound("string_snap", .6, range_=24)
+def string_snap(rng, i):
+    """A lute's string goes: the crack, the coil that whips, the others that hum on."""
+    x = np.zeros(int(3.2 * RATE))
+    t = axis(.5)
+    put(x, .01, hiss(.03, 1500, 12000, rng) * np.exp(-axis(.03) / .004), .9)
+    put(x, .012, sine(curve(t, [(0, 620), (.05, 330), (.18, 190), (.5, 120)])) * np.exp(-t / .07) * (1 + .6 * np.sign(np.sin(2 * np.pi * 47 * t))), .5)
+    put(x, .03, take("tick", 58, .9, None, i), .5)
+
+    for k, midi in enumerate((45, 50, 57, 62)):
+        put(x, .02 + .006 * k, take("oud", midi, .45, None, k), .34 - .05 * k)
+
+    # The loose end taps the wood.
+    for k, at in enumerate((.16, .25, .31, .35)):
+        put(x, at, take("tick", 66 + k, .4, None, k), .16 - .03 * k)
+
+    return hall(x, "room", .3, .8)
+
+
+@sound("chair_scrape", .5, 2, range_=24)
+def chair_scrape(rng, i):
+    """A wooden chair pushed back over planks, in a room that has gone quiet."""
+    s = (.8, .62)[i]
+    x = np.zeros(int((s + .5) * RATE))
+    t = axis(s)
+    grain = np.clip(1 + .8 * slow_noise(len(t), 38, rng), 0, 2.4) * arch(t, s, .4, .5)
+    put(x, 0, creak(rng, s, (210, 260)[i], 3200) * arch(t, s, .4, .4), .7)
+    put(x, 0, hiss(s, 180, 2600, rng, -4) * grain, .32)
+    put(x, s + .03, thump(.3, 120, rng, .2, .05, .5, (150, 1800)), .55)
+    put(x, s + .11, take("block", 45, .35, None, i), .22)
+    return hall(x, "room", .35, .5)
+
+
+@sound("hum_wrong", .32, range_=32)
+def hum_wrong(rng, i):
+    """The same song from a grown man, low, slow and wrong in one place."""
+    return hall(sing("man", WRONG, 60 / 54, 11, .42, oct=-2, breathe=True), "deep", .5, 2.6)
+
+
+@sound("tea_pour", .4, range_=12)
+def tea_pour(rng, i):
+    """Something hot is poured into a cup until it is full."""
+    s = 2.6
+    t = axis(s)
+    fill = curve(t, [(0, 520), (.4, 620), (s * .8, 1250), (s, 1300)])
+    level = edges(len(t), .12, .35)
+    stream = hiss(s, 900, 7000, rng, -3) * .12 * level
+    x = stream.copy()
+
+    for at in np.sort(rng.uniform(.1, s - .4, 90)):
+        # Every bubble rings at the height the cup has by then.
+        f = float(np.interp(at, t, fill)) * rng.uniform(.7, 1.6)
+        d = axis(.06)
+        put(x, at, sine(f * (1 + .25 * d / .06)) * np.exp(-d / .012), rng.uniform(.08, .3))
+
+    return hall(x, "room", .2, .3)
+
+
+@sound("cup_down", .4, 3, range_=12)
+def cup_down(rng, i):
+    """A cup set down on a wooden table."""
+    x = np.zeros(int(.7 * RATE))
+    put(x, .005, take("cup", (74, 72, 77)[i], .5, None, i), .5)
+    put(x, .0, thump(.2, 170, rng, .15, .03, .4, (200, 2500)), .5)
+    put(x, (.06, .05, .08)[i], take("cup", (75, 73, 78)[i], .3, None, i), .2)
+    return hall(x, "room", .2, .2)
+
+
 @sound("musicbox", .5, range_=20, subtitle=True)
 def musicbox(rng, i):
     return hall(sing("musicbox", LULLABY, 60 / 74, 3, .7, oct=1, tail=2.5) + .01 * hiss(60 / 74 * 16 + 3.1, 2000, 8000, rng), "room", .35, .5)

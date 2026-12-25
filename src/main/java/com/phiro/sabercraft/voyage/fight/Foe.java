@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -204,6 +205,11 @@ public abstract class Foe implements Brain {
 	}
 
 	private void fallen(VoyageSession s, boolean gone) {
+		if (gone && this instanceof Mate mate && mate.follows) {
+			Companions.catchUp(s, mate, true);
+			return;
+		}
+
 		if (gone) {
 			Fights.hit(s, this.actor, new Hit(Kind.FALL, 999.0F, this.actor.pos(), true));
 

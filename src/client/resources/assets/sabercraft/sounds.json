@@ -2246,6 +2246,74 @@
       }
     ]
   },
+  "voyage.whistle": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/whistle1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/whistle2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/whistle3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.string_snap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/string_snap",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.chair_scrape": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/chair_scrape1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/chair_scrape2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.hum_wrong": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/hum_wrong",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.tea_pour": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tea_pour",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.cup_down": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cup_down1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cup_down2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cup_down3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
   "voyage.musicbox": {
     "subtitle": "subtitles.sabercraft.voyage.musicbox",
     "sounds": [

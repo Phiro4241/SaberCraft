@@ -268,7 +268,9 @@ public final class Companions implements Feature {
 			double off = step.distanceTo(s.pos());
 
 			if (off > 4.0 && off < 15.0 && !Battle.watched(s, step)) {
-				found = step;
+				// (Where the player jumped or climbed there is nothing to stand on.)
+				double floor = s.ways(s.place()).floor(step.x, step.y, step.z, 0.6);
+				found = Double.isNaN(floor) ? found : new Vec3(step.x, floor, step.z);
 			}
 		}
 
