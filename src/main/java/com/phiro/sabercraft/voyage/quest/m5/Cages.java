@@ -143,7 +143,6 @@ public final class Cages {
 		Actor cage = s.cast(key, "lift", Where.map(X, y, z, 0.0F));
 		cage.attentive = false;
 		cage.safe = true;
-		cage.solid = true;
 		return cage;
 	}
 
