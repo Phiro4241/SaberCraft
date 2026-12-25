@@ -38,7 +38,7 @@ public final class Mission5Crew {
 
 	/** Hale sleeps in the sick bay up in the town. */
 	public static void hale(VoyageSession s) {
-		s.cast("hale", "town.medic.bed1").pose(Actor.Pose.LIE);
+		s.cast("hale", "town.medic.bed1.bed").pose(Actor.Pose.LIE);
 	}
 
 	/** Those who hold the rope, at the head of the shaft. */

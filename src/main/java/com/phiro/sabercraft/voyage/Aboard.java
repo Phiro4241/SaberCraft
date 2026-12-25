@@ -14,6 +14,9 @@ final class Aboard {
 		// The quarters: beside one's bunk (the door to the ring corridor is to the east).
 		spot("bunk", 7.3, 25.4, -90.0F);
 		spot("quarters", 7.5, 24.0, -90.0F);
+		// On the mattress of the lower bunks beside one's own (lying: Actor.Pose.LIE, the head to the wall).
+		Where.aboard("bunk.north", 5.35, 7.62, 22.5, -90.0F);
+		Where.aboard("bunk.south", 5.35, 7.62, 28.5, -90.0F);
 		spot("quarters.table", 7.4, 26.7, -60.0F);
 		// The main hold: before the couch, at the game table, at the engineering station.
 		spot("hold", 21.5, 28.5, 150.0F);

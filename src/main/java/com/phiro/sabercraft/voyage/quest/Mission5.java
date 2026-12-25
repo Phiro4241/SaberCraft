@@ -394,6 +394,12 @@ public final class Mission5 {
 			return;
 		}
 
+		// (Nobody falls down the shaft here, whatever the line or the machine does.)
+		if (!aboard && s.pos().y < cage.y - 0.8 && Math.abs(s.pos().x - cage.x) < 5.0 && Math.abs(s.pos().z - cage.z) < 5.0) {
+			s.tp(Where.map(cage.x, cage.y + 0.1, cage.z, s.player().getYRot()));
+			return;
+		}
+
 		// (Whoever got off half way is fetched.)
 		if (!aboard && s.pos().y > cage.y + 3.0 && s.add("tmp.off", 1) > 60) {
 			s.count("tmp.off", 0);

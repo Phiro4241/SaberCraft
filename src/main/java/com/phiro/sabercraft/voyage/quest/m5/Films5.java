@@ -35,7 +35,8 @@ public final class Films5 {
 		return Film.of("m5.page").stand("falcon:bunk").music("none")
 				.black(24)
 				.show(4, s -> s.sound("voyage.cloth_flap", null, 0.25F, 1.7F))
-				.shot(84, Point.by("elin", 0.42, 1.22, 0.16), Point.by("elin", -0.02, 0.56, 0.40), Point.by("elin", 0.34, 1.14, 0.12), Point.by("elin", -0.02, 0.58, 0.40)).fov(0.56).fadeIn(16)
+				.shot(70, Point.by("elin", 0.60, 1.14, 0.36), Point.by("elin", 0.03, 0.74, 0.22), Point.by("elin", 0.50, 1.12, 0.36), Point.by("elin", 0.03, 0.74, 0.22)).fov(0.54).fadeIn(16)
+				.shot(64, Point.by("elin", 0.04, 1.44, 0.86), Point.by("elin", 0.02, 0.84, 0.16), Point.by("elin", 0.04, 1.38, 0.84), Point.by("elin", 0.02, 0.88, 0.14)).fov(0.6)
 				.shot(74, Point.by("elin", -1.05, 0.72, 2.05), Point.by("elin", 0.0, 0.86, 0.0), Point.by("elin", -0.95, 0.74, 1.95), Point.by("elin", 0.0, 0.88, 0.0)).fov(0.66)
 				.shot(80, Point.at(13.6, 8.7, 27.2), Point.at(21.0, 8.0, 33.0), Point.at(14.0, 8.6, 27.4), Point.at(23.0, 8.0, 32.6)).fov(0.92);
 	}

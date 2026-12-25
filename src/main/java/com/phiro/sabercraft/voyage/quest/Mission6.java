@@ -356,7 +356,7 @@ public final class Mission6 {
 		Lamp.late(s);
 		s.cast("sefa", Where.of("oldquay.gate.out").plus(2.0, 0.0, 1.8).facing(160.0F)).pose(Actor.Pose.SIT).act("").hold("book");
 		s.cast("dax", Where.map(314.6, 80.6, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
-		s.cast("elin", "falcon:quarters.bunk").pose(Actor.Pose.LIE).act("sleep");
+		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
 		Supper.late(s);
 		s.spot("m6.plate", Supper.seat().at().add(0.0, 0.5, -1.2)).text("m6.look").radius(0.7F).then(x -> {
 			x.unspot("m6.plate");
