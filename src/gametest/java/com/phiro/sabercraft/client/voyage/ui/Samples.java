@@ -32,8 +32,81 @@ final class Samples {
 				yield new ShopSheet(shop(how.isEmpty() ? "nilo" : how));
 			}
 			case "game" -> GameSheet.of(game(how));
+			case "chapters" -> new ChaptersSheet(chapters(how), how.startsWith("in") ? "inside" : "choose");
 			case "read" -> new ReadSheet("pad." + (how.isEmpty() ? "1" : how));
 			default -> throw new IllegalArgumentException("no sheet " + name);
+		};
+	}
+
+	/** {@code new}: nothing begun; {@code first}: in the middle of the first; {@code mid}: in the middle of the second; {@code in}: within it; {@code title}: on the title screen. */
+	private static ChaptersSheet.Link chapters(String how) {
+		String[] names = {"Im Schatten der Tenebris", "Turmfalke", "Kleider machen Sturmtruppen", "Herz aus Feuer", "Die Entdeckung", "Nachtschatten"};
+		CompoundTag first = new CompoundTag();
+		boolean fresh = how.equals("new");
+		first.putBoolean("known", true);
+		first.putBoolean("saved", !fresh);
+		first.putInt("mission", how.equals("first") ? 2 : 5);
+		first.putInt("missions", 6);
+		first.putIntArray("completed", fresh ? new int[0] : how.equals("first") ? new int[] {0, 1} : new int[] {0, 1, 2, 3, 4, 5});
+		first.putBoolean("finished", !fresh && !how.equals("first"));
+		CompoundTag second = new CompoundTag();
+		boolean begun = !fresh && !how.equals("first") && !how.equals("done1");
+		second.putBoolean("started", begun);
+		second.putBoolean("in", how.startsWith("in"));
+		second.putInt("day", 3);
+		second.putLong("ticks", 131_000L);
+		second.putString("replay", how.equals("inagain") ? "m1" : "");
+		ListTag main = new ListTag();
+
+		for (int i = 1; i <= 10; i++) {
+			CompoundTag one = new CompoundTag();
+			one.putString("id", "m" + i);
+			one.putInt("number", i);
+			one.putBoolean("open", begun && i <= 4);
+			one.putBoolean("done", begun && i < 4);
+			main.add(one);
+		}
+
+		second.put("main", main);
+		return new ChaptersSheet.Link() {
+			@Override
+			public CompoundTag first() {
+				return first;
+			}
+
+			@Override
+			public CompoundTag second() {
+				return second;
+			}
+
+			@Override
+			public void act(int chapter, String what, String text, List<String> before) {
+				System.out.println("chapter " + chapter + ": " + what + " " + text + " " + before);
+
+				if (what.equals("difficulty")) {
+					(chapter == 1 ? first : second).putString("difficulty", text);
+				}
+			}
+
+			@Override
+			public String mission(int number) {
+				return names[number];
+			}
+
+			@Override
+			public void page(String which) {
+				System.out.println("page " + which);
+			}
+
+			@Override
+			public String world() {
+				return how.startsWith("title") || how.equals("empty") ? "Neue Welt" : null;
+			}
+
+			@Override
+			public boolean known() {
+				return !how.equals("empty");
+			}
 		};
 	}
 

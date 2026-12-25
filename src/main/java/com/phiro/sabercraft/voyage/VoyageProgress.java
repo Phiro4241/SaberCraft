@@ -61,6 +61,12 @@ public final class VoyageProgress {
 	public double hour = 17.5;
 	/** The whole file as it was when each main quest began (for playing it again). */
 	public Map<String, String> snapshots = new LinkedHashMap<>();
+	/**
+	 * The finished main quest that is played once more in this file, empty: the story itself. The
+	 * story's own file lies untouched meanwhile; {@link #story} is what stands in it.
+	 */
+	public String replay = "";
+	public transient VoyageProgress story;
 	/** How often one was put back, how long one played (ticks). */
 	public int failures;
 	public long ticks;
@@ -89,6 +95,7 @@ public final class VoyageProgress {
 		this.snapshots = new LinkedHashMap<>(this.snapshots == null ? fresh.snapshots : this.snapshots);
 		this.ownDroids = new ArrayList<>(this.ownDroids == null ? fresh.ownDroids : this.ownDroids);
 		this.walked = this.walked == null ? "" : this.walked;
+		this.replay = this.replay == null ? "" : this.replay;
 		this.tracked = this.tracked == null ? "" : this.tracked;
 		this.latest = this.latest == null ? "" : this.latest;
 		this.safePlace = this.safePlace == null ? "" : this.safePlace;

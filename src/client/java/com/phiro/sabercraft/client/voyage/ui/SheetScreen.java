@@ -45,7 +45,12 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	}
 
 	public static Screen of(Sheet sheet) {
-		return new SheetScreen(sheet, null);
+		return of(sheet, null);
+	}
+
+	/** {@code before}: where the way back leads to, null: into the world. */
+	public static Screen of(Sheet sheet, @Nullable Screen before) {
+		return new SheetScreen(sheet, before);
 	}
 
 	/** The sheet shown now, or null. */

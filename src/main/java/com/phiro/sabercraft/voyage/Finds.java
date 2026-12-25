@@ -9,7 +9,10 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
@@ -256,8 +259,24 @@ public final class Finds implements Feature {
 		return true;
 	}
 
+	/** The place itself, on whatever really lies there (sand, a table): a mark may be a little off. */
+	private static Where settled(VoyageSession s, Where where) {
+		Vec3 at = s.world(where.at());
+
+		for (double up = 0.45; up < 1.4; up += 0.45) {
+			Vec3 from = at.add(0.0, up, 0.0);
+			var hit = s.level(where.place()).clip(new ClipContext(from, at.add(0.0, -1.2, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+
+			if (hit.getType() == HitResult.Type.BLOCK && !hit.isInside() && hit.getLocation().y < from.y - 0.01) {
+				return where.plus(0.0, hit.getLocation().y - at.y, 0.0);
+			}
+		}
+
+		return where;
+	}
+
 	private static Actor lay(VoyageSession s, Find find, String key) {
-		Actor actor = new Actor(key, "find:" + find.kind, find.where);
+		Actor actor = new Actor(key, "find:" + find.kind, settled(s, find.where));
 		actor.radius = find.kind.equals("crate") ? 0.42F : 0.2F;
 		actor.height = find.kind.equals("crate") ? 0.6F : 0.3F;
 		actor.solid = find.kind.equals("crate");
@@ -355,6 +374,39 @@ public final class Finds implements Feature {
 				}
 			}
 		}
+	}
+
+	/** What was found, lit, seen and met while a finished mission was played once more belongs to the story, too. */
+	static void bring(VoyageProgress from, VoyageProgress to) {
+		for (String flag : from.flags) {
+			if (!flag.startsWith("got.") && !flag.startsWith("look.") && !flag.startsWith("lit.lamp.") || !to.flags.add(flag)) {
+				continue;
+			}
+
+			int resonance = 0;
+
+			if (flag.startsWith("got.shell.")) {
+				to.counts.merge("shells", 1, Integer::sum);
+				resonance = 1;
+			} else if (flag.startsWith("got.lamp.")) {
+				resonance = 3;
+			} else if (flag.startsWith("got.crystal.")) {
+				resonance = flag.endsWith("mute") ? 5 : 2;
+			} else if (flag.startsWith("look.")) {
+				to.counts.merge("looks", 1, Integer::sum);
+			}
+
+			if (resonance > 0) {
+				to.counts.merge("resonance", resonance, Integer::sum);
+			}
+
+			if (OsmaraMap.get().ready()) {
+				all().stream().filter(find -> find.flag().equals(flag) && find.worth > 0).forEach(find -> to.counts.merge("credits", find.worth, Integer::sum));
+			}
+		}
+
+		to.places.addAll(from.places);
+		to.people.addAll(from.people);
 	}
 
 	/** The voice in a shell, line after line. */

@@ -53,7 +53,7 @@ import com.phiro.sabercraft.client.voyage.craft.Harbour;
  */
 final class LampLight {
 	private static final int BYTES = 64 + 16 * 3;
-	private static final int TONE = 0xFFB45E;
+	private static final int TONE = 0xFFAE68;
 	private static RenderPipeline pipeline;
 	private static @Nullable MappableRingBuffer numbers;
 	private static @Nullable GpuTexture copy;
@@ -113,7 +113,7 @@ final class LampLight {
 
 		if (first) {
 			// (It comes along when one looks up, and stays low when one looks down.)
-			double down = -0.36 - Mth.clamp(pitch, -30.0F, 50.0F) * 0.0052;
+			double down = -0.38 - Mth.clamp(pitch, -30.0F, 50.0F) * 0.0052;
 			return eye.add(right.scale(-0.44)).add(ahead.scale(0.62 - Math.max(0.0F, pitch) * 0.003)).add(0.0, down, 0.0);
 		}
 
@@ -136,7 +136,7 @@ final class LampLight {
 		Vec3 at = place(player, client.gameRenderer.mainCamera().position(), yaw, player.getViewXRot(partial), first, partial);
 		Vec3 corner = client.gameRenderer.mainCamera().position().subtract(eye);
 		Vec3 p = at.subtract(corner);
-		float size = first ? 0.44F : 0.56F;
+		float size = first ? 0.36F : 0.50F;
 		float seconds = (client.level.getGameTime() % 24000L + partial) / 20.0F;
 		b.push().translate(p.x, p.y, p.z).rotateY(-yaw);
 		// (It swings from its handle, which the hand holds.)
@@ -197,7 +197,7 @@ final class LampLight {
 			back.get(0, out);
 			out.position(64);
 			put(out, from.x, from.y, from.z, 1.25F * much);
-			put(out, (TONE >> 16 & 255) / 255.0F, (TONE >> 8 & 255) / 255.0F, (TONE & 255) / 255.0F, 13.0F);
+			put(out, (TONE >> 16 & 255) / 255.0F, (TONE >> 8 & 255) / 255.0F, (TONE & 255) / 255.0F, 14.5F);
 			put(out, zero ? 1.0F : 2.0F, zero ? 0.0F : -1.0F, 1.0F / target.width, 1.0F / target.height);
 		}
 

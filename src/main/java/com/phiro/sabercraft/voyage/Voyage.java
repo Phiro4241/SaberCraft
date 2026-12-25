@@ -129,8 +129,17 @@ public final class Voyage {
 		return Where.known("falcon:bunk") ? Where.of("falcon:bunk") : Where.map(300.5, OsmaraMap.get().surface(300, 256) + 1, 256.5, 90.0F);
 	}
 
-	/** Puts a player into the chapter: {@code "continue"}, {@code "restart"} or the name of a main quest to play again. */
 	public static @Nullable Component enter(ServerPlayer player, String how) {
+		return enter(player, how, List.of());
+	}
+
+	/**
+	 * Puts a player into the chapter: {@code "continue"} (the story), {@code "restart"}, the name of a
+	 * main quest (one that is finished is played in a file of its own, the story stays as it is; the
+	 * one that goes on begins anew), or {@code "again"} (goes on with the finished one). {@code before}:
+	 * what the first chapter would have decided ({@code ch1.*}), where nobody has finished it.
+	 */
+	public static @Nullable Component enter(ServerPlayer player, String how, List<String> before) {
 		MinecraftServer server = player.level().getServer();
 
 		if (server.getLevel(Osmara.DIMENSION) == null || server.getLevel(ShipInteriors.DIMENSION) == null) {
@@ -151,7 +160,13 @@ public final class Voyage {
 			Story.leave(player);
 		}
 
-		VoyageProgress progress = running != null ? running.progress : VoyageStore.load(server, player.getUUID());
+		VoyageProgress story = running == null ? VoyageStore.load(server, player.getUUID()) : running.progress.story != null ? running.progress.story : running.progress;
+
+		if (running != null && running.progress.story != null && !"restart".equals(how)) {
+			Finds.bring(running.progress, story);
+		}
+
+		VoyageProgress progress = story;
 		String pending = PENDING.remove(player.getUUID());
 
 		if (pending != null && !progress.started) {
@@ -159,8 +174,18 @@ public final class Voyage {
 		}
 
 		if ("restart".equals(how)) {
+			VoyageStore.keep(server, player.getUUID());
+			VoyageStore.dropReplay(server, player.getUUID());
 			progress = anew(progress, new VoyageProgress());
 			progress.finished = false;
+			pending = progress.difficulty;
+			story = progress;
+		} else if ("again".equals(how)) {
+			progress = VoyageStore.loadReplay(server, player.getUUID(), story);
+
+			if (progress == null) {
+				return enter(player, "continue");
+			}
 		} else if (!"continue".equals(how)) {
 			String snapshot = progress.snapshots.get(how);
 
@@ -168,24 +193,43 @@ public final class Voyage {
 				return Component.translatable("sabercraft.story.locked", Component.keybind("key.sabercraft.menu"));
 			}
 
+			boolean done = VoyageProgress.DONE.equals(progress.quests.get(how));
 			progress = replay(progress, VoyageStore.read(snapshot), how);
+
+			if (done) {
+				progress.replay = how;
+				progress.story = story;
+				progress.finished = false;
+			} else {
+				story = progress;
+			}
 		}
 
-		if (!progress.active) {
+
+		if (!story.active) {
 			if (!StoryStore.hasStash(server, player.getUUID()) && !StoryStore.stash(player)) {
 				return Component.translatable("sabercraft.story.stash_failed");
 			}
 
-			progress.stashed = true;
-			progress.returnDimension = player.level().dimension().identifier().toString();
-			progress.returnX = player.getX();
-			progress.returnY = player.getY();
-			progress.returnZ = player.getZ();
-			progress.returnYaw = player.getYRot();
-			progress.returnPitch = player.getXRot();
-			progress.returnMode = player.gameMode.getGameModeForPlayer().getName();
-			progress.ownDroids = Droids.crew(player).stream().map(DroidType::id).toList();
+			story.stashed = true;
+			story.returnDimension = player.level().dimension().identifier().toString();
+			story.returnX = player.getX();
+			story.returnY = player.getY();
+			story.returnZ = player.getZ();
+			story.returnYaw = player.getYRot();
+			story.returnPitch = player.getXRot();
+			story.returnMode = player.gameMode.getGameModeForPlayer().getName();
+			story.ownDroids = Droids.crew(player).stream().map(DroidType::id).toList();
+			story.active = true;
+		}
+
+		if (progress != story) {
+			// (The way back out is kept with the story.)
 			progress.active = true;
+			VoyageStore.save(server, player.getUUID(), story);
+		} else if (VoyageStore.loadReplay(server, player.getUUID(), story) instanceof VoyageProgress other && other.active) {
+			other.active = false;
+			VoyageStore.save(server, player.getUUID(), other);
 		}
 
 		if (running != null) {
@@ -203,7 +247,11 @@ public final class Voyage {
 
 		if (fresh) {
 			progress.started = true;
-			takeOver(server, player.getUUID(), progress);
+			takeOver(server, player.getUUID(), progress, before);
+
+			if (pending != null) {
+				progress.difficulty = pending;
+			}
 		}
 
 		session.putBack();
@@ -270,31 +318,55 @@ public final class Voyage {
 	}
 
 	/** What the first chapter decided, as {@code ch1.*}. */
-	private static void takeOver(MinecraftServer server, UUID player, VoyageProgress progress) {
-		if (!StoryStore.exists(server, player)) {
-			return;
+	private static void takeOver(MinecraftServer server, UUID player, VoyageProgress progress, List<String> told) {
+		StoryProgress before = StoryStore.exists(server, player) ? StoryStore.load(server, player) : null;
+
+		if (before != null) {
+			progress.difficulty = before.difficulty;
 		}
 
-		StoryProgress before = StoryStore.load(server, player);
+		if (before != null && (before.finished || told.isEmpty())) {
+			for (String flag : before.flags) {
+				if (!flag.startsWith("tmp.")) {
+					progress.flags.add("ch1." + flag);
+				}
+			}
 
-		for (String flag : before.flags) {
-			if (!flag.startsWith("tmp.")) {
-				progress.flags.add("ch1." + flag);
+			if (before.finished) {
+				progress.flags.add("ch1.finished");
+			}
+		} else {
+			// (Told in a few answers before the start.)
+			told.stream().filter(BEFORE::contains).forEach(progress.flags::add);
+		}
+	}
+
+	/** What one may say about the first chapter. */
+	private static final Set<String> BEFORE = Set.of("ch1.trust.hale", "ch1.choice.refuse_hale", "ch1.opt.prisoner", "ch1.opt.eavesdrop", "ch1.opt.armour2", "ch1.opt.coolant", "ch1.opt.pad");
+
+	/** A finished main quest that was played once more is over: back into the story as it stands. */
+	static void over(VoyageSession session) {
+		ServerPlayer player = session.player();
+
+		if (player != null) {
+			String quest = session.progress.replay;
+			enter(player, "continue");
+			VoyageStore.dropReplay(session.server, player.getUUID());
+
+			if (SESSIONS.get(player.getUUID()) instanceof VoyageSession story) {
+				CompoundTag tag = new CompoundTag();
+				tag.putString("quest", quest);
+				story.cue("replayed", tag);
+				story.tellState();
 			}
 		}
-
-		if (before.finished) {
-			progress.flags.add("ch1.finished");
-		}
-
-		progress.difficulty = before.difficulty;
 	}
 
 	/** Takes a player out of the chapter: their things, droids, game mode and place back. */
 	public static void leave(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		VoyageSession session = SESSIONS.remove(player.getUUID());
-		VoyageProgress progress = session != null ? session.progress : VoyageStore.load(server, player.getUUID());
+		VoyageProgress progress = session == null ? VoyageStore.load(server, player.getUUID()) : session.progress.story != null ? session.progress.story : session.progress;
 
 		if (session != null) {
 			if (session.film != null) {
@@ -302,6 +374,14 @@ public final class Voyage {
 			}
 
 			session.end();
+
+			if (session.progress != progress) {
+				// (What was found stays found; the mission itself waits in its own file.)
+				Finds.bring(session.progress, progress);
+				session.progress.active = false;
+				session.progress.flags.removeIf(flag -> flag.startsWith("tmp."));
+				VoyageStore.save(server, player.getUUID(), session.progress);
+			}
 		}
 
 		if (!progress.active) {
@@ -342,7 +422,9 @@ public final class Voyage {
 		VoyageProgress progress = VoyageStore.load(player.level().getServer(), player.getUUID());
 
 		if (progress.active && !Story.playing(player)) {
-			if (enter(player, "continue") != null) {
+			VoyageProgress other = VoyageStore.loadReplay(player.level().getServer(), player.getUUID(), progress);
+
+			if (enter(player, other != null && other.active ? "again" : "continue") != null) {
 				leave(player);
 			}
 		} else {
@@ -369,6 +451,11 @@ public final class Voyage {
 				continue;
 			}
 
+			if (session.replayed) {
+				over(session);
+				continue;
+			}
+
 			session.tick();
 		}
 	}
@@ -380,7 +467,7 @@ public final class Voyage {
 
 		switch (payload.action()) {
 			case "enter" -> {
-				Component refused = enter(player, payload.text());
+				Component refused = enter(player, payload.text(), payload.data().getStringOr("before", "").lines().toList());
 
 				if (refused != null) {
 					player.sendSystemMessage(refused, true);
@@ -427,11 +514,13 @@ public final class Voyage {
 	}
 
 	/** What the menu shows of a saved chapter. */
-	static CompoundTag summary(VoyageProgress progress) {
+	static CompoundTag summary(VoyageProgress shown) {
+		VoyageProgress progress = shown.story != null ? shown.story : shown;
 		CompoundTag tag = new CompoundTag();
+		tag.putString("replay", shown.replay);
 		tag.putBoolean("started", progress.started);
 		tag.putBoolean("finished", progress.finished);
-		tag.putString("difficulty", progress.difficulty);
+		tag.putString("difficulty", shown.difficulty);
 		tag.putInt("day", progress.day);
 		tag.putLong("ticks", progress.ticks);
 		ListTag main = new ListTag();
@@ -452,6 +541,8 @@ public final class Voyage {
 	private static void tell(ServerPlayer player, VoyageProgress progress) {
 		if (ServerPlayNetworking.canSend(player, VoyagePayload.TYPE)) {
 			CompoundTag tag = summary(progress);
+			VoyageProgress other = VoyageStore.loadReplay(player.level().getServer(), player.getUUID(), progress);
+			tag.putString("replay", other == null ? "" : other.replay);
 			tag.putBoolean("in", false);
 			ServerPlayNetworking.send(player, new VoyagePayload("state", tag));
 		}

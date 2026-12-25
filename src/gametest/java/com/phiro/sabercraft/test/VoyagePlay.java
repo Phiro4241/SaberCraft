@@ -61,6 +61,7 @@ import com.phiro.sabercraft.voyage.Where;
  * effect blast 2 [forward up]          an effect in front of the camera
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game
+ * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
  * ride speeder|boat|off|race|chase|along ...   see there
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
@@ -222,6 +223,7 @@ public final class VoyagePlay {
 				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
+			case "ui" -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.run(this.context, act -> this.server(act::accept), words);
 			case "ride" -> this.ride(words);
 			case "fly" -> this.fly(command, words);
 			case "craft" -> this.craft(words);

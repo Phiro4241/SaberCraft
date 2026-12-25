@@ -1,0 +1,141 @@
+package com.phiro.sabercraft.client.voyage.ui;
+
+import java.util.Map;
+
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Games;
+import com.phiro.sabercraft.voyage.Shops;
+import com.phiro.sabercraft.voyage.VoyageSession;
+
+/**
+ * Phase 34: the commands of {@code VoyagePlay} for the chapter's own screens:
+ *
+ * <pre>
+ * ui book [chart|journal|finds|abilities|looks]   opens the book
+ * ui shop nilo / ui game router id [step] / ui lamp / ui finds      the server opens a trader or a game; the hand lamp; looks for the marks anew
+ * ui press id                 presses something on the screen;  ui point id: only points at it;  ui ids: what is there (log)
+ * ui solve [seconds]          plays the open game to its end
+ * ui is book|shop|game|read|none [seconds]        waits until such a screen (or none) is open, fails otherwise
+ * ui lang de|en / ui scale 3 / ui close
+ * </pre>
+ */
+public final class SheetPlay {
+	/** Does something in the session of the player. */
+	public interface Server {
+		void run(java.util.function.Consumer<VoyageSession> act);
+	}
+
+	private static final Map<String, Class<? extends Sheet>> KINDS = Map.of("book", Book.class, "shop", ShopSheet.class, "game", GameSheet.class, "read", ReadSheet.class);
+
+	private SheetPlay() {
+	}
+
+	public static void run(ClientGameTestContext context, Server server, String[] words) {
+		String what = words[1];
+		String first = words.length > 2 ? words[2] : "";
+
+		switch (what) {
+			case "book" -> {
+				context.runOnClient(client -> Sheets.book(first));
+				context.waitTicks(3);
+			}
+			case "shop" -> {
+				server.run(s -> Shops.open(s, first));
+				context.waitTicks(4);
+			}
+			case "game" -> {
+				server.run(s -> Games.open(s, first, words[3], words.length > 4 ? Integer.parseInt(words[4]) : 2, x -> SaberCraft.LOGGER.info("PLAY game {} solved", words[3])));
+				context.waitTicks(4);
+			}
+			case "lamp" -> {
+				context.runOnClient(client -> VoyageClient.send("lamp", ""));
+				context.waitTicks(4);
+			}
+			case "finds" -> server.run(s -> Finds.forget());
+			case "press" -> {
+				String error = context.computeOnClient(client -> {
+					Sheet sheet = SheetScreen.shown();
+					return sheet == null ? "no screen" : sheet.pressForTest(first) ? "" : "nothing to press: " + first + " in " + sheet.boxesForTest();
+				});
+
+				if (!error.isEmpty()) {
+					throw new AssertionError(error);
+				}
+
+				context.waitTicks(3);
+			}
+			case "point" -> {
+				context.runOnClient(client -> SheetScreen.shown().pointForTest(first));
+				context.waitTicks(2);
+			}
+			case "ids" -> SaberCraft.LOGGER.info("PLAY screen {}", context.<String, RuntimeException>computeOnClient(client -> SheetScreen.shown() == null ? "" : String.join(" ", SheetScreen.shown().boxesForTest())));
+			case "solve" -> {
+				int most = first.isEmpty() ? 400 : Integer.parseInt(first) * 20;
+
+				for (int i = 0; i < most; i++) {
+					boolean open = context.computeOnClient(client -> {
+						if (SheetScreen.shown() instanceof GameSheet game) {
+							if (!game.over()) {
+								game.solveForTest();
+							}
+
+							return true;
+						}
+
+						return false;
+					});
+
+					if (!open) {
+						return;
+					}
+
+					context.waitTicks(2);
+				}
+
+				throw new AssertionError("not solved in time");
+			}
+			case "is" -> {
+				int most = words.length > 3 ? Integer.parseInt(words[3]) * 20 : 20;
+
+				for (int i = 0; ; i++) {
+					@Nullable String is = context.computeOnClient(client -> {
+						Sheet sheet = SheetScreen.shown();
+						return client.gui.screen() == null ? "none" : sheet == null ? client.gui.screen().getClass().getSimpleName() : KINDS.entrySet().stream().filter(k -> k.getValue().isInstance(sheet)).map(Map.Entry::getKey).findFirst().orElse(sheet.getClass().getSimpleName());
+					});
+
+					if (first.equals(is)) {
+						return;
+					}
+
+					if (i >= most) {
+						throw new AssertionError("the screen is " + is);
+					}
+
+					context.waitTick();
+				}
+			}
+			case "lang" -> {
+				context.runOnClient(client -> SaberLanguage.set(first.equals("de") ? SaberLanguage.GERMAN : SaberLanguage.ENGLISH));
+				context.waitTicks(4);
+			}
+			case "scale" -> {
+				context.runOnClient(client -> {
+					client.options.guiScale().set(Integer.parseInt(first));
+					client.resizeGui();
+				});
+				context.waitTicks(3);
+			}
+			case "close" -> {
+				context.runOnClient(client -> client.gui.setScreen(null));
+				context.waitTicks(3);
+			}
+			default -> throw new IllegalArgumentException("no such ui command");
+		}
+	}
+}
