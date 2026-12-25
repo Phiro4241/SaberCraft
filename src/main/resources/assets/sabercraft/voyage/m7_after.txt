@@ -51,8 +51,7 @@ dax: Sag's ihr nicht. Sonst will sie mehr Geld. | Don't tell it. It'll want a ra
 dax: War aus. | It was off.
 -> END
 @again
-[m7.dax] dax: Setz dich. Ist noch Kaffee da. Nein, nimm ihn nicht. | Sit down. There's coffee left. No, don't drink it.
-[!m7.dax] dax: Setz dich. Ist noch Kaffee da. Nein, nimm ihn nicht. | Sit down. There's coffee left. No, don't drink it.
+dax: Setz dich. Ist noch Kaffee da. Nein, nimm ihn nicht. | Sit down. There's coffee left. No, don't drink it.
 
 == m7.kesh.after
 ~: Sein Arm liegt in einem Schal. Es ist der gute. | His arm is in a scarf. The good one.
