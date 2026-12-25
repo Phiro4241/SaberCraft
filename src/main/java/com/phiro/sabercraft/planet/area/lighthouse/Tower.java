@@ -366,6 +366,10 @@ final class Tower {
 
 		c.set(x, ROOM, CZ, OsmaraBlocks.DRIFTWOOD.door(Direction.EAST, false, true));
 		c.set(x, ROOM + 1, CZ, OsmaraBlocks.DRIFTWOOD.door(Direction.EAST, true, true));
+		c.overlay("light.door.shut", () -> {
+			c.set(x, ROOM, CZ, OsmaraBlocks.DRIFTWOOD.door(Direction.EAST, false, false));
+			c.set(x, ROOM + 1, CZ, OsmaraBlocks.DRIFTWOOD.door(Direction.EAST, true, false));
+		});
 
 		for (int s = -1; s <= 1; s += 2) {
 			c.fill(x - 1, ROOM, CZ + s, x - 1, ROOM + 2, CZ + s, OsmaraBlocks.QUAY.full());

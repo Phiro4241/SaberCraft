@@ -301,6 +301,14 @@ public final class Body {
 			}
 		}
 
+		// On something nobody could stand on (under a hull, in a gap): it stays there, not through it.
+		if (y < before && !s.level(a.place).noCollision(new AABB(a.x - 0.1, y, a.z - 0.1, a.x + 0.1, before, a.z + 0.1).move(Vec3.atLowerCornerOf(s.origin(a.place))))) {
+			this.vy = 0.0;
+			this.falling = 0;
+			this.highest = Double.NaN;
+			return false;
+		}
+
 		a.y = y;
 		return this.falling > 120 || a.y < -8.0;
 	}

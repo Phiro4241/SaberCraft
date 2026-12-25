@@ -2246,6 +2246,74 @@
       }
     ]
   },
+  "voyage.whistle": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/whistle1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/whistle2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/whistle3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.string_snap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/string_snap",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.chair_scrape": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/chair_scrape1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/chair_scrape2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.hum_wrong": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/hum_wrong",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.tea_pour": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tea_pour",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.cup_down": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cup_down1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cup_down2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/cup_down3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
   "voyage.musicbox": {
     "subtitle": "subtitles.sabercraft.voyage.musicbox",
     "sounds": [
@@ -3590,6 +3658,233 @@
       {
         "name": "sabercraft:voyage/voice_high_4",
         "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.flight_turret": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_turret1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/flight_turret2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/flight_turret3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.flight_xwing_gun": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_xwing_gun1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/flight_xwing_gun2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/flight_xwing_gun3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.flight_tie_gun": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_tie_gun1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "sabercraft:voyage/flight_tie_gun2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "sabercraft:voyage/flight_tie_gun3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.flight_hit": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_hit1"
+      },
+      {
+        "name": "sabercraft:voyage/flight_hit2"
+      }
+    ]
+  },
+  "voyage.flight_kill": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_kill"
+      }
+    ]
+  },
+  "voyage.flight_hot": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_hot"
+      }
+    ]
+  },
+  "voyage.flight_blast": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_blast1",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "sabercraft:voyage/flight_blast2",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "sabercraft:voyage/flight_blast3",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "voyage.flight_hull": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_hull1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/flight_hull2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/flight_hull3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.flight_shield": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_shield1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/flight_shield2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.flight_alarm": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_alarm",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.flight_boost": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_boost",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.flight_roll": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_roll1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/flight_roll2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.flight_crash": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_crash",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.flight_scrape": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_scrape1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "sabercraft:voyage/flight_scrape2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.flight_lock": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_lock"
+      }
+    ]
+  },
+  "voyage.flight_torpedo": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_torpedo",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.flight_jump": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_jump",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "voyage.flight_falcon_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_falcon_loop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.flight_xwing_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/flight_xwing_loop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.ship_start": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ship_start",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.ship_land": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ship_land",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.ship_loop": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ship_loop",
+        "attenuation_distance": 96
       }
     ]
   },

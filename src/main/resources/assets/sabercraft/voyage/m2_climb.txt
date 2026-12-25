@@ -1,0 +1,61 @@
+# Mission 2, third part: across the dry sea and up the rock. (Phase 34)
+
+$who.hanne = Hanne Rook | Hanne Rook
+
+$goal.m2.out = Fahr zum blinden Leuchtturm. | Ride to the blind lighthouse.
+$goal.m2.foot = Der Damm ist eingestürzt. Such einen Weg hinauf. | The causeway has collapsed. Find a way up.
+$goal.m2.ledge = Durch den Spalt, auf die Möwenkante. | Through the crack to the gulls' ledge.
+$goal.m2.last = Das letzte Stück. | The last stretch.
+$goal.m2.top = Da oben fegt jemand. | Somebody's sweeping up there.
+
+$use.m2.wheel = Rad aus dem Schlick heben | Lift the wheel out of the mud
+$use.m2.gifts = Die Sachen ansehen | Look at the things
+$use.m2.basket = Den Korb ansehen | Look at the basket
+
+$m2.out.dax = Stabilisator sitzt. Er passt nicht, aber er sitzt. Wie ist das Wetter bei dir? | The stabiliser's in. It doesn't fit, but it's in. How's the weather out there?
+$m2.out.kestrel = Komisch. Je näher du an dieses Ding kommst, desto leiser wird mein Rauschen. Als würde da jemand die Luft anhalten. | Odd. The closer you get to that thing, the quieter my static gets. As if somebody over there were holding their breath.
+
+# The woman with the salt cart.
+$m2.cart.hey = He! Du mit dem lauten Ding! | Hey! You with the loud thing!
+$m2.cart.done = Na bitte. Sitzt. | There you go. Solid ground.
+
+== m2.cart
+hanne: Der Schlick hier war gestern noch Weg. Pack mal mit an, ja? | This mud was a road yesterday. Give me a hand, will you?
+* Klar. | Sure. -> help
+* Ich habe es eilig. | I'm in a hurry.
+hanne: Zum Turm? Da hat es keiner eilig. Da ist es immer gleich spät. | To the tower? Nobody's in a hurry to get there. It's always the same time over there.
+* Na gut. | All right, then.
+* Tut mir leid. | Sorry. -> no
+@help
+hanne: Du hinten. Ich schimpfe. | You take the back. I'll do the swearing.
+<<set tmp.cart>>
+-> END
+@no
+hanne: Der Nächste kommt um vier. Vielleicht. <<set m2.cart.no>> | Next one's along at four. Maybe.
+
+== m2.cart.after
+hanne: Danke. Fährst du wirklich da hinauf? | Thanks. Are you really going up there?
+* Ich will jemanden etwas fragen. | I want to ask somebody something.
+* Kennst du die Frau? | Do you know the woman? -> know
+hanne: Dann nimm das mit. Für das Licht. | Then take this along. For the light.
+-> tea
+@know
+hanne: Keiner kennt sie. Aber jede Woche stellt jemand etwas an den Felsen. Öl. Äpfel. Nie derselbe, und keiner war es. | Nobody knows her. But every week somebody leaves something at the rock. Oil. Apples. Never the same person, and nobody ever did it.
+@tea
+~: Sie gibt dir ein Päckchen in altem Papier. Es riecht nach Tee, und zwar nach gutem. | She gives you a packet wrapped in old paper. It smells of tea, and of good tea at that.
+hanne: Sag nicht, von wem. <<set m2.tea; set met.hanne>> | Don't say who it's from.
+* Warum bringt ihr ihr Sachen, wenn ihr nicht über sie redet? | Why bring her things if you won't talk about her?
+* Versprochen. | Promise.
+hanne: Man lässt eine Lampe nicht ohne Öl. Auch keine, die nicht brennt. | You don't leave a lamp without oil. Not even one that isn't burning.
+
+$m2.thought.gifts = Eine Kanne Lampenöl. Sechs Äpfel. Ein Paar gestrickte Handschuhe. Ein Zettel ohne Unterschrift: "Für das Licht." | A can of lamp oil. Six apples. A pair of knitted gloves. A note, unsigned: "For the light."
+$m2.thought.basket = Ein Korb an einem Seil, das weit oben hinter der Kante verschwindet. Für Äpfel reicht er. Du klopfst gegen den Boden. Er würde auch für dich reichen. Nur zieht niemand. | A basket on a rope that vanishes over the edge far above. Big enough for apples. You knock on the bottom. Big enough for you, too. It's just that nobody's pulling.
+
+# On the rock.
+$m2.hint.wind = Wenn der Wind pfeift: {sneak} halten und festhalten. | When the wind whistles: hold {sneak} and hang on.
+$m2.climb.dax = Ich sehe dich durch das Fernglas. Du bist der kleine Punkt, der flucht. | I can see you through the binoculars. You're the small dot that's swearing.
+$m2.climb.dax2 = Nicht runtersehen. ... Du hast runtergesehen, oder? | Don't look down. ... You looked down, didn't you?
+$m2.climb.dax3 = Ich habe Rorrak zwanzig gesetzt, dass du es schaffst. Er hat zwanzig gesetzt, dass du die Treppe übersiehst. | I bet Rorrak twenty that you'll make it. He bet twenty that you'll miss the stairs.
+$m2.climb.kestrel = Da oben bewegt sich etwas. Jemand fegt. Bei dem Wind. | Something's moving up there. Somebody's sweeping. In this wind.
+$m2.climb.calm = Der Wind lässt nach. Rorrak sagt, er hat ihn darum gebeten. | The wind's dropping. Rorrak says he had a word with it.
+$m2.climb.stairs = Welche Treppe? | What stairs?
