@@ -32,6 +32,8 @@ final class VoyageBot {
 	/** Ticks until it acts on what it sees, and how often it does the wrong thing. */
 	static int delay = 6;
 	static double errs = 0.2;
+	/** What it takes a picture of once, the next time it sees it ({@code snap strike.slam ...}). */
+	static final Set<String> SNAPS = new HashSet<>();
 
 	private final ClientGameTestContext context;
 	private final BooleanSupplier goes;
@@ -44,7 +46,7 @@ final class VoyageBot {
 	}
 
 	/** What it sees of the nearest enemy in one tick. */
-	private record Sight(double distance, @Nullable String act, float progress, boolean breaks, boolean dash, double height, boolean other) {
+	private record Sight(double distance, @Nullable String act, float progress, boolean breaks, boolean dash, double height, boolean shot) {
 	}
 
 	void fight(double seconds, BooleanSupplier until) {
@@ -54,6 +56,7 @@ final class VoyageBot {
 		double raises = 0.0;
 		int strokes = 0;
 		int swing = 0;
+		int shots = 0;
 		int guard = 0;
 		int side = GLFW.GLFW_KEY_A;
 		int tick = 0;
@@ -73,6 +76,10 @@ final class VoyageBot {
 					this.release();
 					this.context.waitTick();
 					continue;
+				}
+
+				if (sight.act != null && !SNAPS.isEmpty() && (!sight.act.startsWith("windup") || sight.progress > 0.6F) && SNAPS.remove(sight.act)) {
+					this.context.takeScreenshot("bot_" + sight.act.replace('.', '_'));
 				}
 
 				boolean coming = sight.act != null && sight.act.startsWith("windup.") && sight.distance < 6.5;
@@ -135,7 +142,16 @@ final class VoyageBot {
 					guard--;
 					this.only(GLFW.GLFW_KEY_R);
 				} else if (sight.distance > 2.9) {
-					this.only(GLFW.GLFW_KEY_W);
+					// (Bolts on their way: most of the time the guard is up for them.)
+					if (sight.shot && this.random.nextDouble() > 0.02) {
+						shots = 14;
+					}
+
+					if (--shots > 0 && !wrong) {
+						this.only(GLFW.GLFW_KEY_W, GLFW.GLFW_KEY_R);
+					} else {
+						this.only(GLFW.GLFW_KEY_W);
+					}
 				} else {
 					this.only(sight.distance < 1.2 ? GLFW.GLFW_KEY_S : side);
 
@@ -195,11 +211,14 @@ final class VoyageBot {
 		ActorView best = null;
 		double nearest = 60.0;
 
+		boolean shot = false;
+
 		for (ActorView actor : ActorScene.actors()) {
 			if (actor.pose == Actor.Pose.DOWN || !actor.flag(VoyageActorsPayload.ENEMY) && !actor.flag(VoyageActorsPayload.WILD)) {
 				continue;
 			}
 
+			shot |= actor.act().equals("aim") && actor.progress() > 0.6F || actor.act().equals("fire");
 			double off = Math.sqrt(me.distanceToSqr(actor.x, actor.y, actor.z)) - (actor.act().startsWith("windup.") ? 2.0 : 0.0);
 
 			if (off < nearest) {
@@ -216,21 +235,17 @@ final class VoyageBot {
 		client.player.setYRot((float) Math.toDegrees(Math.atan2(-to.x, to.z)));
 		client.player.setXRot((float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
 		var dash = SaberAbilityClient.cooldown(com.phiro.sabercraft.ability.SaberAbility.DASH);
-		return new Sight(to.horizontalDistance(), best.act(), best.progress(), (best.state() & Foe.BREAKS) != 0, dash == null || dash.left() <= 0, best.y - me.y, false);
+		return new Sight(to.horizontalDistance(), best.act(), best.progress(), (best.state() & Foe.BREAKS) != 0, dash == null || dash.left() <= 0, best.y - me.y, shot);
 	}
 
 	static String tally(VoyageSession s) {
 		FightData d = FightData.of(s);
-		return String.format(Locale.ROOT, "difficulty %s, health %.1f, taken %.1f, %s, cost %.3f ms a tick, seen %.2f, flags %s, enemies %s", s.difficulty().id, s.player().getHealth(), d.damage, d.tally,
-				d.nanos / 1.0E6 / Math.max(1, s.time() - d.countedFrom), com.phiro.sabercraft.voyage.Fights.seen(s), s.progress().flags.stream().filter(f -> f.startsWith("tmp.")).toList(),
+		return String.format(Locale.ROOT, "difficulty %s, health %.1f, taken %.1f, %s, cost %.3f ms a tick (most %.1f, %d slow), seen %.2f, flags %s, enemies %s", s.difficulty().id, s.player().getHealth(), d.damage, d.tally,
+				d.nanos / 1.0E6 / Math.max(1, s.time() - d.countedFrom), d.worst / 1.0E6, d.slow, com.phiro.sabercraft.voyage.Fights.seen(s), s.progress().flags.stream().filter(f -> f.startsWith("tmp.")).toList(),
 				s.actors().stream().filter(a -> a.brain != null).map(a -> a.key + ":" + (a.brain instanceof com.phiro.sabercraft.voyage.fight.Boss b ? b.describe() : a.act) + " " + Math.round(a.health) + String.format(Locale.ROOT, " (%.1f %.1f %.1f)", a.x, a.y, a.z)).toList());
 	}
 
 	static void fresh(VoyageSession s) {
-		FightData d = FightData.of(s);
-		d.tally.clear();
-		d.damage = 0.0F;
-		d.nanos = 0L;
-		d.countedFrom = s.time();
+		FightData.of(s).countAnew(s.time());
 	}
 }

@@ -28,6 +28,7 @@ public final class Battle {
 
 	public static void tick(VoyageSession s) {
 		FightData d = FightData.of(s);
+		d.measure();
 		d.follow(s);
 		d.friends = false;
 

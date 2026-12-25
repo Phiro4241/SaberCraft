@@ -75,6 +75,10 @@ public final class FightData {
 	public float damage;
 	public final Map<String, Integer> tally = new LinkedHashMap<>();
 	public long nanos;
+	/** The most any one tick took, and how many took more than two thousandths of a second. */
+	public long worst;
+	public int slow;
+	private long nanosBefore;
 	public int countedFrom;
 	private int pathsAt = -1;
 	private int paths;
@@ -143,5 +147,23 @@ public final class FightData {
 
 	public Squad squad(String name) {
 		return this.squads.computeIfAbsent(name, id -> new Squad(id, this));
+	}
+
+	/** (For the tests: what the last tick cost.) */
+	void measure() {
+		long took = this.nanos - this.nanosBefore;
+		this.nanosBefore = this.nanos;
+		this.worst = Math.max(this.worst, took);
+		this.slow += took > 2_000_000L ? 1 : 0;
+	}
+
+	public void countAnew(int now) {
+		this.tally.clear();
+		this.damage = 0.0F;
+		this.nanos = 0L;
+		this.nanosBefore = 0L;
+		this.worst = 0L;
+		this.slow = 0;
+		this.countedFrom = now;
 	}
 }
