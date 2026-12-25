@@ -86,7 +86,7 @@ public final class Cages {
 	public static void run(VoyageSession s) {
 		s.show("choir.gate.open", true);
 		fogFrom(s, s.restored() ? 11.0 : 8.0);
-		s.after(30, () -> s.radio("me", "m5.run.1"));
+		s.after(30, () -> s.bark("me", "m5.run.1"));
 	}
 
 	public static void runs(VoyageSession s) {
@@ -192,6 +192,7 @@ public final class Cages {
 
 	/** At the foot: the first cage waits. */
 	public static void enter(VoyageSession s) {
+		s.show("choir.lamp", false);
 		s.show("choir.gate.open", true);
 		cage(s, "cageA", A, FOOT);
 		cage(s, "cageB", B, 27.0);

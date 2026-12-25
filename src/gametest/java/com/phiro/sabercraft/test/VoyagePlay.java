@@ -43,6 +43,7 @@ import com.phiro.sabercraft.voyage.Where;
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa, look town.quay: at someone, at a mark
+ * heard [seconds]                      waits until somebody speaks to the player
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * step cageB 652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -186,6 +187,7 @@ public final class VoyagePlay {
 			}
 			case "next" -> this.say(-1);
 			case "through" -> this.through(words);
+			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
@@ -764,6 +766,19 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("the conversation stands still");
+	}
+
+	/** Waits until somebody speaks to the player. */
+	private void heard(int most) {
+		for (int i = 0; i < most; i++) {
+			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+				return;
+			}
+
+			this.context.waitTick();
+		}
+
+		throw new AssertionError("nobody says anything");
 	}
 
 	private void through(String[] words) {

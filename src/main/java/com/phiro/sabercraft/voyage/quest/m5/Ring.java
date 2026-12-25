@@ -17,8 +17,8 @@ import com.phiro.sabercraft.voyage.quest.Sit;
  * <p>{@code m5.ring}: how many parts are over (a stage begun again goes on there).
  */
 public final class Ring {
-	public static final Where SEAT = Where.map(690.5, 16.5, 377.3, 0.0F);
-	public static final Where BESIDE = Where.map(689.1, 16.5, 377.1, 0.0F);
+	public static final Where SEAT = Where.map(690.5, 16.0, 377.8, 0.0F);
+	public static final Where BESIDE = Where.map(689.2, 16.5, 377.4, 0.0F);
 	public static final Where BEFORE = Where.map(688.8, 16.0, 373.4, -30.0F);
 	/** Where the blade lies then. */
 	static final Vec3 LIES = new Vec3(689.75, 16.5, 376.5);
@@ -40,6 +40,7 @@ public final class Ring {
 
 	public static void enter(VoyageSession s) {
 		s.show("choir.awake", false);
+		s.show("choir.lamp", true);
 		boolean bare = s.count("m5.ring") >= 4;
 		jorin(s, bare);
 

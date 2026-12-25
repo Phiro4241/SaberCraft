@@ -77,20 +77,20 @@ expect c2.mother.spared
 tp choir.balcony; wait 20
 until at:m5.ring 10
 watch 40; wait 10
-at 690.4 16 371 0 0; wait 30; shot m5_ring
-through 2; wait 90
+at 690.4 16 371 0 0; heard; shot m5_ring
+through 2; wait 20
 # quits in the middle of the talk: it goes on where it was
 quit; wait 20; again; wait 60
 expect at:m5.ring
-through 2; wait 80
-through 2 1 2; wait 70
-through 3; wait 220
-watch 20; wait 80
-through 2 1 2; wait 90
-through 2 1; wait 80; shot m5_tea
-through 2 1 2 1; wait 90
-watch 40; wait 20
-expect at:m5.quake
+at 690.4 16 371 0 0
+heard; through 2
+heard; through 2 1 2
+heard; through 3
+heard; through 2 1 2
+heard; through 2 1
+heard; shot m5_tea
+through 2 1 2 1
+until at:m5.quake 60
 expect c2.jorin.spoke
 at 662 21 303 90 0; wait 20
 expect at:m5.cages
@@ -107,8 +107,8 @@ step cageB 652 304.9 38.7 39.4
 step cageB 652 308 38.6 39.4
 step cageB 652 310.9 42.7 43.4
 step cageC 652 314 42.2 42.7
-wait 60; watch 40; wait 60
-expect at:m5.above; shot m5_above
+until at:m5.above 40
+heard; shot m5_above
 through 1 1 1
 until done:m5 60
 expect skill.push

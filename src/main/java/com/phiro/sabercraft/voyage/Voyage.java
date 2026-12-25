@@ -570,8 +570,9 @@ public final class Voyage {
 		VoyageSession before = SESSIONS.remove(player.getUUID());
 
 		if (before != null) {
-			// (A film or a memory of the test before must not go on.)
+			// (A film, a talk or a memory of the test before must not go on.)
 			before.cue("film.end", new CompoundTag());
+			before.cue("talk.end", new CompoundTag());
 			before.cue("echo", new CompoundTag());
 		}
 

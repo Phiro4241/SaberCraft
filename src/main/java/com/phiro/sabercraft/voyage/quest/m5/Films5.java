@@ -115,14 +115,14 @@ public final class Films5 {
 
 	private static Film spared() {
 		return Film.of("m5.spared").stand(s -> Where.map(752.9, 20.0, 376.4, -128.0F)).music("none")
-				.shot(70, Point.at(761.6, 23.6, 370.2), Point.near("", 0.0, 1.2, 0.0), Point.at(761.4, 23.2, 370.6), Point.near("", 0.0, 1.25, 0.0)).fov(0.8)
+				.shot(70, Point.by("mother", 3.0, 4.6, -1.6), Point.near("", 0.0, 1.0, 0.0), Point.by("mother", 2.8, 4.2, -1.0), Point.near("", 0.0, 1.1, 0.0)).fov(0.8).free()
 				.at(2, s -> Kit.hands(s, true))
 				.at(24, s -> Kit.hands(s, false))
 				.show(24, s -> s.sound("voyage.cloth_flap", null, 0.6F, 1.0F))
 				.shot(104, Point.by("mother", -1.6, 1.3, 5.2), Point.by("mother", 0.0, 2.0, 1.6), Point.by("mother", -1.3, 1.4, 4.8), Point.by("mother", 0.0, 2.2, 1.6)).fov(0.7)
 				.at(10, s -> with(s, "mother", a -> a.act("")))
 				.show(26, s -> s.sound("voyage.breath", Mother.LAST.at(), 1.6F, 0.4F))
-				.say(16, "me", "m5.mother.spared");
+				.say(16, "", "m5.mother.spared");
 	}
 
 	private static Film killed() {
@@ -131,13 +131,13 @@ public final class Films5 {
 				.at(1, s -> Kit.hands(s, true))
 				.at(2, s -> s.player().swing(InteractionHand.MAIN_HAND, true))
 				.show(7, s -> s.sound("story.clash_big", null, 1.0F, 0.7F))
-				.shot(12, Point.at(761.6, 23.6, 370.2), Point.near("", 0.0, 1.2, 0.0)).white()
+				.shot(12, Point.by("mother", 3.0, 4.6, -1.6), Point.near("", 0.0, 1.2, 0.0)).free().white()
 				.at(1, Mother::dead)
 				.shot(150, Point.at(755.2, 27.4, 377.4), Point.at(760.6, 20.6, 370.0), Point.at(754.4, 30.2, 379.0), Point.at(761.0, 20.4, 369.6)).fov(0.84).grey(0.5)
 				.show(4, s -> s.sound("voyage.mother_roar", Mother.LAST.at(), 0.9F, 0.5F))
 				.show(18, s -> s.sound("voyage.crab_slam", Mother.LAST.at(), 1.2F, 0.5F))
 				.show(20, s -> s.effect("dust", Mother.LAST.at(), 2.6))
-				.say(48, "me", "m5.mother.killed")
+				.say(48, "", "m5.mother.killed")
 				.at(120, s -> Kit.hands(s, false))
 				.fadeOut(16);
 	}
@@ -165,7 +165,7 @@ public final class Films5 {
 				})
 				.show(2, s -> s.sound("voyage.cloth_flap", null, 1.2F, 1.5F))
 				.at(5, s -> with(s, "jorin", a -> {
-					a.at(Where.map(690.6, 16.0, 375.6, 172.0F));
+					a.at(Where.map(690.6, 16.5, 375.8, 172.0F));
 					a.pose(Actor.Pose.STAND).act("grab");
 					a.look = "jorin" + (s.count("m5.ring") >= 4 ? ":bare" : "");
 					a.hold("");
@@ -187,7 +187,7 @@ public final class Films5 {
 	/** He takes it off. Nobody says anything while he does. */
 	private static Film face() {
 		return Film.of("m5.face").stand(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).end(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).music("music.voyage_choir")
-				.shot(44, Point.at(692.6, 17.9, 379.8), Point.near("jorin", 0.0, 0.95, 0.0), Point.at(692.5, 17.8, 379.7), Point.near("jorin", 0.0, 0.95, 0.0)).fov(0.72)
+				.shot(44, Point.at(692.5, 17.8, 380.3), Point.near("jorin", 0.0, 1.2, 0.0), Point.at(692.4, 17.7, 380.1), Point.near("jorin", 0.0, 1.25, 0.0)).fov(0.72)
 				.at(6, s -> with(s, "jorin", a -> a.act("handsup")))
 				.show(26, s -> s.sound("voyage.grate", Ring.SEAT.at(), 0.3F, 1.9F))
 				.show(34, s -> s.sound("voyage.breath", Ring.SEAT.at(), 0.9F, 0.8F))
@@ -196,7 +196,7 @@ public final class Films5 {
 					a.look = "jorin:bare";
 					a.act("").hold("helm");
 				}))
-				.shot(150, Point.by("jorin", -0.95, 1.12, 1.75), Point.by("jorin", 0.0, 1.06, 0.0), Point.by("jorin", -0.75, 1.1, 1.6), Point.by("jorin", 0.0, 1.06, 0.0)).fov(0.56).fadeIn(8)
+				.shot(150, Point.by("jorin", -0.95, 1.36, 1.9), Point.by("jorin", 0.0, 1.28, 0.0), Point.by("jorin", -0.75, 1.34, 1.72), Point.by("jorin", 0.0, 1.3, 0.0)).fov(0.58).fadeIn(8)
 				.show(40, s -> s.sound("voyage.lullaby_hum", Ring.SEAT.at(), 0.5F, 0.8F));
 	}
 
@@ -206,7 +206,7 @@ public final class Films5 {
 				.at(0, s -> {
 					Sit.up(s);
 					Actor jorin = Ring.jorin(s, true);
-					jorin.at(Where.map(691.0, 16.0, 376.0, 150.0F));
+					jorin.at(Where.map(691.0, 16.5, 376.2, 150.0F));
 					jorin.pose(Actor.Pose.STAND).hold("helm");
 				})
 				// The whole ring from above, and two very small people in it. Then it runs through all of it.

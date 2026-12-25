@@ -18,21 +18,18 @@ expect c2.mother.killed
 tp choir.balcony; wait 20
 until at:m5.ring 10
 watch 40; wait 10
-at 690.4 16 372.6 0 0; draw; wait 14
-answer 4; wait 100; watch 10; wait 24
-through 1; wait 70
-through 3; wait 60; shot m5b_after
+at 690.4 16 372.6 0 0; draw; heard; next; wait 6
+answer 4; wait 60
+heard; shot m5b_after; through 1
 expect c2.jorin.fought
-through 3; wait 70
-through 3 1; wait 70
-through 3; wait 220
-watch 20; wait 80
-through 1 1 1; wait 90
-through 1 2; wait 80
-through 1 1 1 1; wait 90
-watch 40; wait 20
-expect at:m5.quake
-stage m5.hand; wait 20; watch 30; wait 60
-shot m5b_above
+heard; through 3
+heard; through 3 1
+heard; through 3
+heard; through 1 1 1
+heard; through 1 2
+heard; through 1 1 1 1
+until at:m5.quake 60
+stage m5.hand; wait 20; watch 30
+heard; shot m5b_above
 through 2 2 2
 until done:m5 60

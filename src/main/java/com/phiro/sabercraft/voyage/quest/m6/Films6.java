@@ -210,11 +210,11 @@ public final class Films6 {
 		return Film.of("m6.frame").stand(s -> Where.map(295.9, 90.0, 358.0, -100.0F)).end(s -> Where.map(295.7, 90.0, 358.1, -100.0F)).music("none")
 				.shot(96, on(-0.2, 1.72, 1.25), on(-0.45, 1.62, 0.0), on(-0.55, 1.5, 0.95), on(-0.78, 1.42, 0.0)).fov(0.72).fadeIn(14).without().free()
 				.show(8, s -> s.sound("voyage.house_creak", null, 0.5F, 0.9F))
-				.say(10, "me", "m6.frame.1")
+				.say(10, "", "m6.frame.1")
 				.shot(104, on(0.62, 1.62, 0.62), on(0.84, 1.56, 0.0), on(0.66, 1.46, 0.5), on(0.86, 1.47, 0.0)).fov(0.6).without().free()
-				.say(12, "me", "m6.frame.2")
+				.say(12, "", "m6.frame.2")
 				.shot(150, on(-0.52, 1.12, 0.72), on(-0.84, 0.98, 0.0), on(-0.74, 0.93, 0.4), on(-0.84, 0.872, 0.0)).fov(0.56).without().free()
-				.say(74, "me", "m6.frame.3")
+				.say(74, "", "m6.frame.3")
 				.show(60, s -> s.sound("voyage.lullaby_hum", null, 0.25F, 0.9F));
 	}
 

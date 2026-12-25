@@ -116,6 +116,9 @@ final class HouseRooms {
 				light(this.c, l.x, l.y + 0.4, l.z, landing ? 13 : 11);
 			}
 		}
+
+		// (What of it falls on the lowest steps of the upper flight.)
+		light(this.c, 289.5, FIRST + 2, 361.5, 11);
 	}
 
 	/** A light in the cell, or in the nearest free one round it. */

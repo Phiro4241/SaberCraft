@@ -12,8 +12,8 @@ import com.phiro.sabercraft.voyage.quest.Sit;
  */
 public final class Truth {
 	/** The second step of the upper flight: she looks at the wall opposite. */
-	private static final Where STEP = Where.map(287.5, 91.04, 359.8, 0.0F);
-	private static final Where BESIDE = Where.map(288.5, 91.5, 359.8, 0.0F);
+	private static final Where STEP = Where.map(288.45, 91.04, 359.8, 0.0F);
+	private static final Where BESIDE = Where.map(287.5, 91.5, 359.8, 0.0F);
 	/** Where one stands who listens. */
 	public static final Where BEFORE = Where.map(290.4, 90.0, 361.2, 115.0F);
 	private static final Where FRAME = Where.map(296.7, 90.0, 358.0, -115.0F);
@@ -84,7 +84,7 @@ public final class Truth {
 
 		if (part == 0) {
 			// Back to her step.
-			s.walk(wenna, Where.map(287.6, 90.0, 361.4, 90.0F), 1.5, () -> wenna(s));
+			s.walk(wenna, Where.map(288.3, 90.0, 361.4, 90.0F), 1.5, () -> wenna(s));
 		} else if (part == 5 && s.has("c2.ilyra.forgive")) {
 			wenna.act("serve");
 		} else if (part == PARTS.length - 1) {
@@ -98,7 +98,7 @@ public final class Truth {
 		Actor wenna = s.actor("wenna");
 
 		if (wenna != null) {
-			wenna.at(Where.map(287.6, 90.0, 361.3, -90.0F));
+			wenna.at(Where.map(288.4, 90.0, 361.3, -90.0F));
 			wenna.pose(Actor.Pose.STAND).hold("");
 			s.walk(wenna, FRAME, 1.9, () -> wenna.act("touch"));
 		}
@@ -117,7 +117,7 @@ public final class Truth {
 		Actor wenna = s.actor("wenna");
 
 		if (wenna != null) {
-			wenna.at(Where.map(287.7, 90.0, 361.4, -60.0F));
+			wenna.at(Where.map(288.4, 90.0, 361.4, -60.0F));
 			wenna.pose(Actor.Pose.STAND).hold("").act("");
 		}
 

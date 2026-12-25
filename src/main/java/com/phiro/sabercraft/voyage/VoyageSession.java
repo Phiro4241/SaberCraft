@@ -1044,6 +1044,12 @@ public final class VoyageSession {
 	}
 
 	public void bark(String speaker, String key) {
+		if (speaker.equals("me")) {
+			// (Nobody stands there to hang it over: what one thinks or sees oneself goes low in the picture.)
+			Finds.say(this, key);
+			return;
+		}
+
 		this.line(speaker, key, false);
 	}
 

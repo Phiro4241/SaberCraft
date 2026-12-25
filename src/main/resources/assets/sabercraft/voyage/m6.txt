@@ -13,6 +13,7 @@ $goal.m6.box = Oben spielt etwas. Drei Töne, dann hakt es. | Something is playi
 $goal.m6.seek = Versteck dich! | Hide!
 $goal.m6.night = Hör zu. | Listen.
 $goal.m6.frame = Oben, am Türrahmen. | Upstairs, by the door frame.
+$goal.m6.stairs = Bleib noch ein bisschen. | Stay a while.
 $goal.m6.leap = Hinauf aufs Dach. | Up onto the roof.
 $goal.m6.roofs = Zum Kai. Über die Dächer. | To the quay. Over the roofs.
 $goal.m6.lamp = Die Lampe am Liegeplatz. | The lamp at the berth.

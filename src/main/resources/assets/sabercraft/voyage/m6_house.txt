@@ -39,10 +39,10 @@ $m6.seek.7 = Hab dich! | Got you!
 $m6.seek.8 = Pfeifen gilt! Du hast dich verpfiffen! | You whistled! You gave yourself away!
 $m6.seek.9 = Ich geb auf! Du bist zu gut! | I give up! You're too good!
 $m6.seek.10 = Wenn du dich mal richtig verstecken musst: nicht pfeifen. Erst, wenn ich pfeife. | If you ever have to hide for real: don't whistle. Not until I do.
-$m6.seek.11 = Und wenn du nicht pfeifst? | And if you don't whistle?
+$m6.seek.11 = „Und wenn du nicht pfeifst?“ | "And if you don't whistle?"
 $m6.seek.12 = Ich pfeif immer. | I always whistle.
 $m6.seek.hint = Der Tisch ist auf einmal sehr hoch. | The table is suddenly very tall.
-$m6.seek.hurry = Schnell, irgendwohin! | Quick, anywhere!
+$m6.seek.hurry = Schnell, irgendwohin. | Quick, anywhere.
 
 # --- The same hall, one evening later.
 $m6.night.1 = Mio. Ilka. Pell. Nessa. | Mio. Ilka. Pell. Nessa.
