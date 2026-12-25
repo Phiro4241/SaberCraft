@@ -7,6 +7,7 @@ import static com.phiro.sabercraft.planet.area.town.DockKit.STONE;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
 import net.minecraft.core.Direction;
@@ -61,12 +62,52 @@ final class QuayEdge {
 		DockKit.face(c, 330, 58, 283, 332, 84, 298, QUAY_WALL);
 		c.fill(326, 85, 251, 326, 85, 274, COPING);
 		c.fill(331, 85, 284, 331, 85, 298, COPING);
+		inlays(c);
 
 		// Where a stone went over the edge.
 		c.set(326, 85, 271, OsmaraBlocks.QUAY.slab());
 		c.set(326, 85, 272, AIR);
 		c.set(326, 84, 272, OsmaraBlocks.QUAY.stairs(Direction.WEST));
 		c.set(331, 85, 293, OsmaraBlocks.QUAY.slab());
+	}
+
+	/** What the masons laid into the paving: two lines of smooth stones for the carts, a gutter along the edge, a wind rose on the plaza. */
+	private static void inlays(Canvas c) {
+		for (int z = 249; z <= 298; z++) {
+			boolean south = z >= 284;
+
+			if (z > 274 && !south) {
+				continue;
+			}
+
+			for (int x : new int[] {322, 324}) {
+				if (z >= 261 && Noise.hash(x, 0, z, 51) > 0.1F) {
+					c.set(x, 85, z, OsmaraBlocks.QUAY_BLOCK);
+				}
+			}
+
+			if (z % 5 == 1) {
+				c.set(south ? 330 : 325, 85, z, OsmaraBlocks.GRATING);
+			}
+		}
+
+		for (int x = 313; x <= 321; x++) {
+			for (int z = 260; z <= 268; z++) {
+				int a = Math.abs(x - 317);
+				int b = Math.abs(z - 264);
+				double r = Math.hypot(a, b);
+
+				if (r > 4.5 || Noise.hash(x, 0, z, 52) < 0.06F) {
+					continue;
+				}
+
+				boolean point = Math.min(a, b) == 0 || a == 1 && b == 1;
+				c.set(x, 85, z, r > 3.6 ? point ? OsmaraBlocks.HULL_RUST.state() : OsmaraBlocks.COBBLES_WET.state() : point ? OsmaraBlocks.MASONRY.full()
+						: a == b ? OsmaraBlocks.QUAY.full() : OsmaraBlocks.QUAY_BLOCK.state());
+			}
+		}
+
+		c.set(317, 85, 264, OsmaraBlocks.GRATING);
 	}
 
 	private static void ledge(Canvas c) {
@@ -227,7 +268,8 @@ final class QuayEdge {
 		Building.lamp(c, "candles", 323.4, LOW + 0.42, 265.2, 0.0F, 2);
 		c.prop("toy_blocks", 324.6, LOW, 265.6, 20.0F, 0);
 		c.prop("doll", 322.2, LOW, 265.9, 140.0F, 1);
-		Building.light(c, 324, LOW + 2, 264, 10);
+		Building.lamp(c, "lantern_hung", 322.3, LOW + 2.0, 265.3, 30.0F, 1);
+		Building.light(c, 322, LOW + 2, 263, 12);
 		DockKit.wall(c, "drawings", 321, LOW + 1.0, 264, Direction.EAST, 2);
 		DockKit.wall(c, "drawings", 323, LOW + 1.1, 266, Direction.NORTH, 13);
 		DockKit.wall(c, "shelf_shells", 324, LOW + 1.2, 262, Direction.SOUTH, 3);

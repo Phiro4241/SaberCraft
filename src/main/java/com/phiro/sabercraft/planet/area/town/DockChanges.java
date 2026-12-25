@@ -118,6 +118,7 @@ public final class DockChanges {
 		crater(c, 315.4, 88.0, 252.4, 1.7);
 		crater(c, 326.6, 91.5, 257.0, 2.2);
 		crater(c, 312.5, 88.6, 268.6, 1.8);
+		crater(c, 313.6, 91.4, 259.2, 1.9);
 		c.prop("rubble_big", 294.8, 86, 226.4, 0.0F, 1);
 		c.prop("rubble", 317.2, 86, 252.4, 0.0F, 9);
 		c.prop("rubble_big", 324.0, 86, 260.0, 60.0F, 7);

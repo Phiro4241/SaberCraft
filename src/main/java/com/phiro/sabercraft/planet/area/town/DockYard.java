@@ -31,6 +31,7 @@ final class DockYard {
 		corner(c);
 		fuel(c);
 		hill(c);
+		bank(c);
 		road(c);
 	}
 
@@ -205,6 +206,46 @@ final class DockYard {
 			c.prop("railing_1", x + 0.5, 95 + (334 - x) + 0.5, 204.1, 0.0F, x / 2 % 4 | 5 << 2);
 		}
 
+	}
+
+	/** The bank between the hall's arches and the small pad: ribs of stone hold it, watchmen live behind it, everything green in the dock grows on it. */
+	private static void bank(Canvas c) {
+		DockKit.face(c, 303, 96, 208, 327, 102, 208, (x, y, z) -> {
+			int rib = Math.floorMod(x - 305, 5);
+			boolean front = c.open(x, y, z + 1);
+
+			if (!front) {
+				return null;
+			}
+
+			return rib == 0 ? OsmaraBlocks.QUAY.full() : y == 99 ? DockKit.COPING.at(x, y, z) : y < 99 ? DockKit.WALL.at(x, y, z) : DockKit.ROCK.at(x, y, z);
+		});
+
+		for (int x = 305; x <= 325; x += 5) {
+			// The ribs step out over the cornice.
+			c.fill(x, 96, 209, x, 98, 209, OsmaraBlocks.QUAY);
+			c.set(x, 99, 209, OsmaraBlocks.QUAY.stairs(Direction.NORTH));
+		}
+
+		for (int x : new int[] {307, 312, 322}) {
+			DockKit.wall(c, "porthole_lit", x, 97.1, 209, Direction.SOUTH, x);
+		}
+
+		DockKit.put(c, "dock_letters", 318.0, 100.4, 209.5, 0.0F, 1);
+		DockKit.wall(c, "vines_wall", 308, 100.0, 209, Direction.SOUTH, 2);
+		DockKit.wall(c, "vines_wall", 313, 100.0, 209, Direction.SOUTH, 4);
+		DockKit.wall(c, "vines_wall", 323, 100.0, 209, Direction.SOUTH, 1);
+		c.prop("shrub_dry", 308.7, 96, 209.4, 0.0F, 2);
+		c.prop("planter", 314.0, 96, 209.4, 0.0F, 3);
+		c.prop("tuft", 318.4, 96, 209.4, 0.0F, 1);
+		c.prop("vent_roof", 324.0, 96, 209.4, 0.0F, 1);
+		Building.span(c, "span_laundry", 315.3, 99.2, 209.9, 320.7, 99.2, 209.9, 2);
+		// The dock's southern wall, under the street.
+		DockKit.wall(c, "vines_wall", 309, 85.0, 239, Direction.NORTH, 5);
+		DockKit.wall(c, "vines_wall", 314, 84.2, 239, Direction.NORTH, 0);
+		DockKit.wall(c, "tide_mark", 311, 82.4, 239, Direction.NORTH, 1);
+		DockKit.wall(c, "mooring_ring", 313, 81.6, 239, Direction.NORTH, 0);
+		DockKit.wall(c, "poster", 308, 81.0, 239, Direction.NORTH, 4);
 	}
 
 	/** From the small pad westwards, then down along the back of the gate's wall to the street. */
