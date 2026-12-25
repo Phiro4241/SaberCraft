@@ -130,6 +130,46 @@ final class Raster {
 		});
 	}
 
+	/** Phase 34: whether what is drawn now is only added to what is there (light). */
+	private boolean adding;
+
+	/** Leans the camera (degrees, + to the right). */
+	void roll(double degrees) {
+		double c = Math.cos(Math.toRadians(degrees));
+		double s = Math.sin(Math.toRadians(degrees));
+
+		for (int i = 0; i < 3; i++) {
+			double r = this.right[i];
+			double u = this.up[i];
+			this.right[i] = r * c - u * s;
+			this.up[i] = u * c + r * s;
+		}
+	}
+
+	/** What is behind everything. */
+	void behind(int[] picture) {
+		System.arraycopy(picture, 0, this.colour, 0, picture.length);
+	}
+
+	/** Light added; or see-through with the colour's own share. */
+	void light(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, boolean add, float alpha) {
+		this.adding = add;
+		this.alpha = alpha;
+		this.draw(xyz, uv, texture, tint, new float[] {1.0F, 1.0F, 1.0F, 1.0F}, true, true);
+		this.adding = false;
+		this.alpha = 1.0F;
+	}
+
+	/** What shines on a surface that is drawn already (at the same depth). */
+	void glow(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint) {
+		this.even = true;
+		this.draw(xyz, uv, texture, tint, new float[] {1.0F, 1.0F, 1.0F, 1.0F}, true, true);
+		this.even = false;
+	}
+
+	private boolean even;
+	private float alpha = 1.0F;
+
 	/** Draws a quad (world space); see-through ones wait until all others are drawn. */
 	void quad(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright) {
 		if (texture.translucent() && !texture.name().endsWith("atlas")) {
@@ -185,7 +225,7 @@ final class Raster {
 		double ny = uz * vx - ux * vz;
 		double nz = ux * vy - uy * vx;
 
-		if (!blend && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
+		if ((!blend || this.even) && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
 			return;
 		}
 
@@ -270,7 +310,7 @@ final class Raster {
 					double inv = w0 * iz[0] + w1 * iz[1] + w2 * iz[2];
 					int o = x + y * this.w;
 
-					if (inv <= this.depth[o] * 1.00002) {
+					if (inv <= this.depth[o] * (this.even ? 0.999 : 1.00002)) {
 						continue;
 					}
 
@@ -285,7 +325,7 @@ final class Raster {
 					int texel = t.argb()[tx + ty * t.w()];
 					int alpha = texel >>> 24;
 
-					if (alpha < (blend ? 4 : 26)) {
+					if (!this.adding && alpha < (blend ? 4 : 26)) {
 						continue;
 					}
 
@@ -309,8 +349,13 @@ final class Raster {
 						bl += (far[2] - bl) * f;
 					}
 
-					if (blend) {
-						float k = alpha / 255.0F;
+					if (this.adding) {
+						int was = this.colour[o];
+						r += (was >> 16 & 255) / 255.0F;
+						g += (was >> 8 & 255) / 255.0F;
+						bl += (was & 255) / 255.0F;
+					} else if (blend) {
+						float k = alpha / 255.0F * this.alpha;
 						int old = this.colour[o];
 						r = r * k + (old >> 16 & 255) / 255.0F * (1 - k);
 						g = g * k + (old >> 8 & 255) / 255.0F * (1 - k);

@@ -41,6 +41,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --zoom f                               models f times as large
  * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
+ * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
  * --check                                builds everything, reports, looks for faults
  * </pre>
  */
@@ -79,6 +80,18 @@ public final class PlanetPreview {
 				case "--no-fog" -> fog = false;
 				case "--zoom" -> zoom = Double.parseDouble(args[++i]);
 				case "--air" -> air = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+				case "--fight" -> {
+					// --fight what,ticks[,ticks...] out.png: a fight in space played by itself for so long.
+					SpacePreview.fight(args[++i], width, height, atlas, args[++i]);
+					done(args[i], start);
+				}
+				case "--space" -> {
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					int[] done = AirPreview.space(width, height, new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 70.0, 40.0);
+					var image = new java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_RGB);
+					image.setRGB(0, 0, width, height, done, 0, width);
+					javax.imageio.ImageIO.write(image, "png", new java.io.File(args[++i]));
+				}
 				case "--size" -> {
 					String[] s = args[++i].split("x");
 					width = Integer.parseInt(s[0]);

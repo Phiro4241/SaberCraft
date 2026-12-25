@@ -40,19 +40,47 @@ final class AirPreview {
 		frame.wind = frame.seconds * 9.0;
 		frame.pixel = (float) (2.0 * Math.tan(Math.toRadians(fov) / 2.0) / h);
 		test(frame, air);
+		Matrix4f view = view(yaw, pitch);
+		Matrix4f projection = projection(fov, w, h);
+		frame.camera(new Matrix4f(projection).mul(view), (float) w / h);
+		return paint(picture, depth, w, h, shader, projection, AirFrame.BYTES, frame::write);
+	}
+
+	/** Only the space over the planet, from a place in the arena. */
+	static int[] space(int w, int h, Vec3 eye, double yaw, double pitch, double fov, double seconds) throws Exception {
+		return space(w, h, eye, yaw, pitch, 0.0, fov, seconds);
+	}
+
+	static int[] space(int w, int h, Vec3 eye, double yaw, double pitch, double roll, double fov, double seconds) throws Exception {
+		Path root = Path.of(System.getProperty("preview.root", ".")).resolve("src/client/resources/assets/sabercraft");
+		var frame = new com.phiro.sabercraft.client.voyage.flight.SpaceSky.Frame();
+		frame.x = eye.x;
+		frame.y = eye.y;
+		frame.z = eye.z;
+		frame.seconds = seconds;
+		frame.pixel = (float) (2.0 * Math.tan(Math.toRadians(fov) / 2.0) / h);
+		Matrix4f projection = projection(fov, w, h);
+		frame.camera(new Matrix4f(projection).rotateZ((float) Math.toRadians(roll)).mul(view(yaw, pitch)));
+		return paint(new int[w * h], new float[w * h], w, h, Files.readString(root.resolve("shaders/core/osmara_space.fsh")), projection, com.phiro.sabercraft.client.voyage.flight.SpaceSky.Frame.BYTES, frame::write);
+	}
+
+	private static Matrix4f view(double yaw, double pitch) {
 		double a = Math.toRadians(yaw);
 		double p = Math.toRadians(pitch);
 		Vec3 ahead = new Vec3(-Math.sin(a) * Math.cos(p), -Math.sin(p), Math.cos(a) * Math.cos(p));
 		Vec3 right = new Vec3(-Math.cos(a), 0.0, -Math.sin(a));
 		Vec3 up = right.cross(ahead);
-		Matrix4f view = new Matrix4f((float) right.x, (float) up.x, (float) -ahead.x, 0.0F, (float) right.y, (float) up.y, (float) -ahead.y, 0.0F,
+		return new Matrix4f((float) right.x, (float) up.x, (float) -ahead.x, 0.0F, (float) right.y, (float) up.y, (float) -ahead.y, 0.0F,
 				(float) right.z, (float) up.z, (float) -ahead.z, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F);
-		// (Depth as the game has it: 1 near, 0 far.)
-		float near = 0.05F;
-		float far = 1024.0F;
-		Matrix4f projection = new Matrix4f().setPerspective((float) Math.toRadians(fov), (float) w / h, far, near, true);
-		frame.camera(new Matrix4f(projection).mul(view), (float) w / h);
+	}
 
+	/** (Depth as the game has it: 1 near, 0 far.) */
+	private static Matrix4f projection(double fov, int w, int h) {
+		return new Matrix4f().setPerspective((float) Math.toRadians(fov), (float) w / h, 1024.0F, 0.05F, true);
+	}
+
+	private static int[] paint(int[] picture, float[] depth, int w, int h, String shader, Matrix4f projection, int bytes, java.util.function.Consumer<ByteBuffer> write) throws Exception {
+		Path root = Path.of(System.getProperty("preview.root", ".")).resolve("src/client/resources/assets/sabercraft");
 		if (!GLFW.glfwInit()) {
 			throw new IllegalStateException("no screen: xvfb-run -a ...");
 		}
@@ -112,12 +140,12 @@ final class AirPreview {
 		GL33.glUseProgram(program);
 		GL33.glUniform1i(GL33.glGetUniformLocation(program, "DepthSampler"), 0);
 		GL33.glUniform1i(GL33.glGetUniformLocation(program, "NoiseSampler"), 1);
-		ByteBuffer block = BufferUtils.createByteBuffer(AirFrame.BYTES);
-		frame.write(block);
+		ByteBuffer block = BufferUtils.createByteBuffer(bytes);
+		write.accept(block);
 		int size = GL33.glGetActiveUniformBlocki(program, GL33.glGetUniformBlockIndex(program, "Air"), GL33.GL_UNIFORM_BLOCK_DATA_SIZE);
 
-		if (size != AirFrame.BYTES || block.position() != size) {
-			throw new IllegalStateException("the block is " + size + " bytes in the shader, " + AirFrame.BYTES + " / " + block.position() + " in AirFrame");
+		if (size != bytes || block.position() != size) {
+			throw new IllegalStateException("the block is " + size + " bytes in the shader, " + bytes + " / " + block.position() + " in AirFrame");
 		}
 
 		int buffer = GL33.glGenBuffers();

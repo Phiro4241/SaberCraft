@@ -57,6 +57,9 @@ import com.phiro.sabercraft.voyage.Where;
  * mouse 200 -30 [ticks]                the mouse moved so far (pixels), spread over some ticks
  * view first|back|front                the camera behind the player or not
  * effect blast 2 [forward up]          an effect in front of the camera
+ * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
+ * mark name x y|~ z yaw                a mark the map does not have (yet), for this game
+ * ride speeder|boat|off|race|chase|along ...   see there
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
  */
@@ -204,6 +207,8 @@ public final class VoyagePlay {
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
 			case "ride" -> this.ride(words);
+			case "craft" -> this.craft(words);
+			case "mark" -> this.mark(words);
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
@@ -383,6 +388,56 @@ public final class VoyagePlay {
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			default -> throw new IllegalArgumentException("no such ride");
+		}
+	}
+
+	private static double height(String word, double x, double z) {
+		return word.equals("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0 : Double.parseDouble(word);
+	}
+
+	private void craft(String[] words) {
+		switch (words[1]) {
+			case "land" -> this.server(s -> com.phiro.sabercraft.voyage.Skies.land(s, s.actor(words[2]), s.actor(words[2]).where(), () -> SaberCraft.LOGGER.info("PLAY landed")));
+			case "leave" -> this.server(s -> com.phiro.sabercraft.voyage.Skies.leave(s, s.actor(words[2]), Float.NaN, () -> SaberCraft.LOGGER.info("PLAY left")));
+			case "state" -> this.server(s -> s.actor(words[2]).state = Integer.parseInt(words[3]));
+			case "track" -> this.server(s -> {
+				var actor = s.actor(words[2]);
+				var track = com.phiro.sabercraft.voyage.Track.from(actor.x, actor.y, actor.z).level();
+
+				for (int i = 3; i + 3 < words.length; i += 4) {
+					track.to(Integer.parseInt(words[i]), Double.parseDouble(words[i + 1]), Double.parseDouble(words[i + 2]), Double.parseDouble(words[i + 3]));
+				}
+
+				actor.ride(track, () -> SaberCraft.LOGGER.info("PLAY track done"));
+			});
+			case "list" -> this.server(s -> {
+				for (var a : s.actors()) {
+					SaberCraft.LOGGER.info("PLAY actor {} {} at {} state {}", a.key, a.look, a.pos(), a.state);
+				}
+			});
+			default -> this.server(s -> {
+				double x = Double.parseDouble(words[3]);
+				double z = Double.parseDouble(words[5]);
+				s.cast(words[1], words[2], Where.map(x, height(words[4], x, z), z, Float.parseFloat(words[6]))).state = (int) number(words, 7, 0);
+			});
+		}
+	}
+
+	/** Adds a mark to the running game's map (areas that are not built yet). */
+	@SuppressWarnings("unchecked")
+	private void mark(String[] words) {
+		double x = Double.parseDouble(words[2]);
+		double z = Double.parseDouble(words[4]);
+
+		try {
+			var names = OsmaraMap.class.getDeclaredMethod("names");
+			names.setAccessible(true);
+			Object known = names.invoke(OsmaraMap.get());
+			var marks = known.getClass().getDeclaredField("marks");
+			marks.setAccessible(true);
+			((java.util.Map<String, OsmaraMap.Mark>) marks.get(known)).put(words[1], new OsmaraMap.Mark(words[1], x, height(words[3], x, z), z, Float.parseFloat(words[5])));
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
 		}
 	}
 
