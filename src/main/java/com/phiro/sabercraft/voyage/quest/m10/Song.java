@@ -224,7 +224,8 @@ final class Song extends RingDuelist {
 
 		// The part he never heard: one of them has run to the right stone.
 		int stone = NOTES[tune.at];
-		Vec3 where = Ring.at(Ring.angle(stone) + 13.0, 14.6, 0.0);
+		// (On the plate before it, if that has risen: seen from everywhere.)
+		Vec3 where = Ring.at(Ring.angle(stone) + 7.0, 12.8, s.has("tmp.w.choir.rise." + stone) ? 2.0 : 0.0);
 		int again = s.count("help.m10.tide") > 1 ? 40 : 90;
 
 		if (tune.since == 34) {
