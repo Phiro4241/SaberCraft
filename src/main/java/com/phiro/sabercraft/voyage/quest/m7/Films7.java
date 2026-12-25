@@ -72,7 +72,7 @@ public final class Films7 {
 		return Film.of("m7.order").stand(s -> Morning.among()).end(s -> Morning.among()).music("none")
 				.at(0, Morning::asleep)
 				// She is asleep over her dials, and everything on them moves.
-				.shot(104, Point.by("kestrel", 1.45, 1.5, 1.1), Point.by("kestrel", 0.0, 1.08, 0.4), Point.by("kestrel", 1.25, 1.4, 1.05), Point.by("kestrel", 0.0, 1.12, 0.35)).fov(0.72).free().fadeIn(8)
+				.shot(104, Point.by("kestrel", 1.62, 1.56, 1.25), Point.by("kestrel", 0.0, 1.22, 0.36), Point.by("kestrel", 1.45, 1.5, 1.18), Point.by("kestrel", 0.0, 1.28, 0.3)).fov(0.76).free().fadeIn(8)
 				.show(2, s -> s.sound("voyage.comm_in", null, 1.0F, 0.7F))
 				.radio(12, "m7.fleet", "m7.order.1")
 				.at(40, s -> with(s, "kestrel", a -> {
