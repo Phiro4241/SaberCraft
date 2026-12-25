@@ -61,7 +61,7 @@ wait 20; use echo.m2.gallery; wait 300; shot m2_echo
 until at:m2.after 60
 wait 10; by wenna 2.6 0; talk wenna; through 1 1 1 1 1 1
 until at:m2.leave 10
-tp light.room; heard 10; through 1 1 1 1
+by wenna 2.4 0; heard 10; through 1 1 1 1
 at 453.9 112.1 231 90 10
 until at:m2.down 10
 wait 200; shot m2_down

@@ -70,7 +70,7 @@ at 340.5 ~68 287.8 90 0
 until at:m1.lift 30
 wait 60; die; wait 20
 expect at:m1.lift
-bot 90 tmp.there; tally
+bot 90 tmp.there; tally; wait 60; bot 90 tmp.there; wait 60; bot 90 tmp.there
 at 335 67.4 288 -90 0
 until at:m1.up 30
 until at:m1.home 40
