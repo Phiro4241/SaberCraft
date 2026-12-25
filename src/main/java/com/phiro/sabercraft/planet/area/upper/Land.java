@@ -39,9 +39,25 @@ public final class Land {
 
 		for (int x = 0; x < this.w; x++) {
 			for (int z = 0; z < this.d; z++) {
-				this.feet[z * this.w + x] = c.ground(x0 + x + 0.5, z0 + z + 0.5);
+				this.feet[z * this.w + x] = natural(c, x0 + x, z0 + z);
 			}
 		}
+	}
+
+	/** The height of the ground, not of what a prop closes with barriers. */
+	private static double natural(Canvas c, int x, int z) {
+		int y = c.top(x, z);
+
+		while (y > 1 && (c.get(x, y, z).is(Blocks.BARRIER) || c.open(x, y, z))) {
+			y--;
+		}
+
+		return Math.max(y, c.ground(x + 0.5, z + 0.5, y + 1));
+	}
+
+	/** The feet's height at a place, whatever stands there already (walls and props close cells with barriers). */
+	public static double ground(Canvas c, double x, double z) {
+		return natural(c, (int) Math.floor(x), (int) Math.floor(z));
 	}
 
 	public static Shape rect(double x0, double z0, double x1, double z1) {
@@ -123,7 +139,7 @@ public final class Land {
 
 			int x = this.x0 + i % this.w;
 			int z = this.z0 + i / this.w;
-			int old = this.c.top(x, z);
+			int old = (int) Math.floor(natural(this.c, x, z) + 0.001) - 1;
 			BlockState own = this.c.get(x, old, z);
 			int eighths = (int) Math.round(this.feet[i] * 8.0);
 			int base = Math.floorDiv(eighths, 8);
