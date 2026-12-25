@@ -59,7 +59,7 @@ public final class Films6 {
 				.show(2, s -> s.sound("voyage.children_far", new Vec3(294.0, 87.0, 374.0), 0.8F, 1.0F))
 				.show(20, s -> s.sound("voyage.whistle_try", CHILD.at(), 1.0F, 1.25F))
 				.say(42, "m6.boy", "m6.whistle.1")
-				.shot(128, Point.by("m6.small", -0.52, 0.98, -0.02), Point.by("m6.boy", 0.0, 1.0, 0.05), Point.by("m6.small", -0.46, 0.96, 0.03), Point.by("m6.boy", 0.0, 1.0, 0.05)).fov(0.66).without()
+				.shot(128, Point.at(291.7, 86.25, 359.95), Point.at(293.65, 86.05, 361.2), Point.at(291.85, 86.22, 360.05), Point.at(293.68, 86.05, 361.2)).fov(0.6).without()
 				.at(0, s -> with(s, "m6.boy", a -> {
 					a.yaw = 158.0F;
 					a.headYaw = 118.0F;
@@ -70,7 +70,7 @@ public final class Films6 {
 				.shot(112, Point.at(293.3, 85.62, 358.6), Point.at(293.25, 85.62, 361.4), Point.at(293.3, 85.64, 358.9), Point.at(293.25, 85.64, 361.4)).fov(0.7).without()
 				.say(6, "me", "m6.whistle.4")
 				.say(58, "m6.boy", "m6.whistle.5")
-				.shot(108, Point.by("m6.boy", 0.75, 1.02, 1.05), Point.by("m6.boy", 0.0, 0.98, 0.0), Point.by("m6.boy", 0.68, 1.02, 0.98), Point.by("m6.boy", 0.0, 0.99, 0.0)).fov(0.6).without()
+				.shot(108, Point.at(293.05, 86.12, 359.75), Point.at(293.74, 86.08, 361.2), Point.at(293.12, 86.12, 359.95), Point.at(293.74, 86.08, 361.2)).fov(0.62).without()
 				.show(4, s -> s.sound("voyage.whistle", CHILD.at(), 0.8F, 1.12F))
 				.at(20, s -> with(s, "m6.boy", a -> a.act("laugh")))
 				.at(56, s -> with(s, "m6.boy", a -> a.act("")))

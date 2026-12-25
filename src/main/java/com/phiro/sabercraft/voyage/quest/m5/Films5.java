@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.quest.m5;
 import java.util.List;
 
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
@@ -208,9 +209,13 @@ public final class Films5 {
 					jorin.at(Where.map(691.0, 16.0, 376.0, 150.0F));
 					jorin.pose(Actor.Pose.STAND).hold("helm");
 				})
-				.shot(64, Point.at(690.5, 18.4, 381.0), Point.at(690.5, 12.0, 392.0), Point.at(690.5, 18.2, 382.0), Point.at(690.5, 8.0, 392.0)).fov(0.9)
-				.show(10, s -> s.sound("voyage.singer_deep", null, 1.4F, 0.6F))
-				.show(14, s -> s.shake(0.5, 50))
+				// The whole ring from above, and two very small people in it. Then it runs through all of it.
+				.shot(84, Point.at(706.0, 28.4, 354.6), Point.at(690.6, 16.6, 375.4), Point.at(704.8, 27.6, 356.0), Point.at(690.6, 16.6, 375.4)).fov(0.8)
+				.show(14, s -> s.sound("voyage.singer_deep", null, 1.4F, 0.6F))
+				.show(22, s -> s.shake(0.5, 60))
+				.show(26, s -> s.effect("dust", new Vec3(697.0, 27.0, 364.0), 1.6))
+				.show(38, s -> s.effect("dust", new Vec3(688.0, 26.0, 370.0), 1.8))
+				.show(52, s -> s.effect("dust", new Vec3(694.0, 25.0, 378.0), 1.4))
 				.shot(70, Point.at(692.6, 17.4, 366.4), Point.from("choir.pillar.3", 0.0, 3.0, 3.0), Point.at(692.4, 17.6, 365.8), Point.from("choir.pillar.3", 0.0, 4.0, 3.0)).fov(0.84).shake(0.2)
 				.show(4, s -> {
 					s.showNow("choir.tone.2", true);

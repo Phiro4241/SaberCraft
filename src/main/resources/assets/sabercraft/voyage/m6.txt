@@ -63,7 +63,7 @@ tamsin: Dein Handgelenk. Zeig mal. | Your wrist. Let's see.
 
 == m6.supper
 ~: Rorrak hat für zwölf gekocht. Niemand weiß, wen er noch erwartet. | Rorrak has cooked for twelve. Nobody knows who else he's expecting.
-~: Gegessen wird auf dem Spieltisch. Die Figuren lassen sich nicht abschalten. Eine steht im Brot. | Supper is served on the games table. The pieces won't switch off. One of them is standing in the bread.
+~: Gegessen wird auf dem Spieltisch. Dax hat eine Stunde gebraucht, um ihn abzuschalten. Einer der Läufer blinkt noch, mitten in der Suppe. | Supper is served on the games table. It took Dax an hour to switch it off. One of the pieces still flickers, right in the soup.
 dax: Was ist das Graue? | What's the grey stuff?
 ~: Rorrak sagt es ihm. | Rorrak tells him.
 dax: Ich hätte nicht fragen sollen. <<act rorrak laugh>> | I shouldn't have asked.

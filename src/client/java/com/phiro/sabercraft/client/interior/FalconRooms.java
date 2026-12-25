@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.Skin.Kind;
 import com.phiro.sabercraft.client.interior.Skin.Surface;
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.interior.InteriorPlan;
 
 /**
@@ -856,9 +858,15 @@ final class FalconRooms {
 		// The game's hologram: four little original creatures standing on the board, bobbing.
 		float tx = (float) TABLE_X;
 		float tz = (float) TABLE_Z;
+		boolean laid = laid();
 		b.layer(Layer.HOLO).fullBright().colourAlpha(0x7060E0A0).fit(InteriorAtlas.FAL_HOLO_GLOW).twoSided(true).anim(0);
 
 		for (int i = 0; i < 4; i++) {
+			// (Switched off for supper. One of them does not quite believe it.)
+			if (laid && (i != 1 || Mth.sin(seconds * 41.0F) < 0.2F || seconds % 9.0F > 0.5F)) {
+				continue;
+			}
+
 			float a = i * 90.0F + 45.0F;
 			float px = tx + Mth.cos(a * Mth.DEG_TO_RAD) * 0.85F;
 			float pz = tz + Mth.sin(a * Mth.DEG_TO_RAD) * 0.85F;
@@ -888,8 +896,22 @@ final class FalconRooms {
 		}
 
 		// The beam up from the board.
-		b.colourAlpha(0x3060E0A0);
-		b.cylinder(new Vector3f(tx, Y0 + 0.78F, tz), new Vector3f(0, 0.5F, 0), 0.3F, 1.2F, 12, 1.0F, false, false);
+		if (!laid) {
+			b.colourAlpha(0x3060E0A0);
+			b.cylinder(new Vector3f(tx, Y0 + 0.78F, tz), new Vector3f(0, 0.5F, 0), 0.3F, 1.2F, 12, 1.0F, false, false);
+		}
+
 		b.twoSided(false).white().layer(Layer.SOLID).worldLight();
+	}
+
+	/** Phase 34: whether plates stand on the game table (in the second chapter): then nobody plays on it. */
+	private static boolean laid() {
+		for (ActorView actor : ActorScene.actors()) {
+			if (actor.model.equals("prop") && Math.abs(actor.x - TABLE_X) < 1.7 && Math.abs(actor.z - TABLE_Z) < 1.7 && Math.abs(actor.y - Y0 - 0.77) < 0.3) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

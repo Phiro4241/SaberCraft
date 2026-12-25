@@ -54,7 +54,7 @@ public final class Mission6 {
 		// --- Aboard ------------------------------------------------------------------------------------------------------------------
 
 		quest.stage("supper")
-				.at("falcon:quarters.table")
+				.at("falcon:bunk")
 				.goal(s -> Supper.seat().at())
 				.hour(20.6)
 				.enter(s -> {
@@ -64,7 +64,7 @@ public final class Mission6 {
 
 					if (!s.has("m6.began")) {
 						s.set("m6.began");
-						s.tp(Where.of("falcon:quarters.table"));
+						s.tp(Where.of("falcon:bunk"));
 						s.fade(0, 40, 24, "m6.next");
 					}
 				})
