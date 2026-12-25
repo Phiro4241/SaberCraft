@@ -335,6 +335,18 @@ public final class VoyagePlay {
 				int dot = first.indexOf('.');
 				s.go(first.substring(0, dot), first.substring(dot + 1));
 			});
+			case "reach" -> {
+				try {
+					this.until("at:" + first, (int) (number(words, 2, 10.0) * 20.0));
+				} catch (AssertionError e) {
+					// (Noted as a mistake, but what comes after it can still be looked at.)
+					this.server(s -> {
+						int dot = first.indexOf('.');
+						s.go(first.substring(0, dot), first.substring(dot + 1));
+					});
+					throw e;
+				}
+			}
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "loose" -> this.loose = first.equals("on");

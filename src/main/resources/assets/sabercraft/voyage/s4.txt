@@ -73,6 +73,7 @@ juna: Und? | Well?
 * Einen Moment noch. | Give me a minute.
 
 == s4.a.kesh
+<<set s4.kesh.a>>
 kesh: Du bist also das vom Becken. Man hört dich bis zum Leuchtturm. | So you're the one from the basin. We can hear you all the way out to the lighthouse.
 ~: Er zieht die Handschuhe an, einen Finger nach dem anderen. | He puts his gloves on, one finger at a time.
 kesh: Ein Rat. In der letzten Kurve vor dem Ziel nicht nach innen ziehen. Da ist ein Stein, der hat schon drei Leute gewonnen. | A word of advice. In the last bend before the line, don't cut in. There's a rock there that has won three people already.
@@ -87,6 +88,7 @@ kesh: Ich fahr gern gegen Leute, die ankommen. | I like to race people who arriv
 kesh: Trink was. Salz macht langsam. | Drink something. Salt slows you down.
 
 == s4.a.twin
+<<set s4.ono>>
 twin: Ich bin Ono. | I'm Ono.
 * Und dein Zwilling? | And your twin?
 * Viel Glück, Ono. | Good luck, Ono. -> END
@@ -206,6 +208,7 @@ juna: Gute Frage. Es gibt Leute, die fahren die Strecke vorher mal ab. Ganz lang
 -> ask
 
 == s4.b.kesh
+<<set s4.kesh.b>>
 kesh: Die Kante bröckelt. Bleib auf dem Dunklen, das hält. | The edge is crumbling. Stay on the dark stuff, that holds.
 * Du fährst das schon lange. | You've been riding this for a long time.
 * Danke. | Thanks. -> END
@@ -366,6 +369,7 @@ $s4.l.6 = Halt an. Bitte. | Stop. Please.
 $s4.l.far = Er wartet. Siehst du? Er wartet auf uns. | He's waiting. See? He's waiting for us.
 
 == s4.boats.juna
+<<set s4.met.edge>>
 juna: Geh du. Ich pass auf den Speeder auf. | You go. I'll keep an eye on the speeder.
 * Kommst du nicht mit? | Aren't you coming?
 * Ist gut. | All right. -> END

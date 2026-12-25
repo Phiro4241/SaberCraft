@@ -147,7 +147,7 @@ public final class SideRush {
 					Light.boats(s);
 				})
 				.tick(Light::tick)
-				.talk("juna", s -> s.has("s4.met.edge") ? "s4.boats.juna2" : met(s, "s4.met.edge", "s4.boats.juna"))
+				.talk("juna", s -> s.has("s4.met.edge") ? "s4.boats.juna2" : "s4.boats.juna")
 				.part("place", "s4.saw.place")
 				.part("lamp", "s4.saw.lamp")
 				.part("can", "s4.saw.can");
@@ -235,11 +235,6 @@ public final class SideRush {
 		s.count("s4.bet", credits);
 	}
 
-	private static String met(VoyageSession s, String flag, String talk) {
-		s.set(flag);
-		return talk;
-	}
-
 	private static String first(VoyageSession s) {
 		return s.count("s4.place") <= 1 ? "s4.a.first" : s.count("s4.place") == 2 ? "s4.a.second" : "s4.a.third";
 	}
@@ -257,8 +252,8 @@ public final class SideRush {
 				})
 				.talk("juna", s -> id.equals("a") && s.has("s4.met") ? "s4.a.again" : "s4." + id + ".juna")
 				.talk("nilo", "s4.nilo")
-				.talk("kesh", s -> s.has("s4.kesh." + id) ? "s4." + id + ".kesh2" : met(s, "s4.kesh." + id, "s4." + id + ".kesh"))
-				.talk("twin", s -> !id.equals("a") ? "s4.b.twin" : s.has("s4.ono") ? "s4.a.twin2" : met(s, "s4.ono", "s4.a.twin"))
+				.talk("kesh", s -> s.has("s4.kesh." + id) ? "s4." + id + ".kesh2" : "s4." + id + ".kesh")
+				.talk("twin", s -> !id.equals("a") ? "s4.b.twin" : s.has("s4.ono") ? "s4.a.twin2" : "s4.a.twin")
 				.talk("twin2", s -> s.has("s4.twin.seen") ? "s4.twin2.again" : "s4.twin2")
 				.use("s4.board." + id, s -> Finds.say(s, "s4.board." + id));
 

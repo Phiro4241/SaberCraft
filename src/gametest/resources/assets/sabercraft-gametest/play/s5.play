@@ -45,7 +45,7 @@ by s5.wheel; use s5.wheel; wait 30; expect s5.runs; shot s5_runs_dark; wait 60
 at 163.7 38 636 -5 5; use s5.switch.nine; wait 6; shot s5_bang; wait 60; expect !s5.runs
 at 163.7 38 636 -5 5; use s5.switch.nine; use s5.switch.light; wait 10; by s5.wheel; use s5.wheel; wait 30; expect s5.runs
 shot s5_light; wait 60; shot s5_wakes
-until at:s5.nine 20
+reach s5.nine 20
 wait 60
 at 167.3 38 626 -90 5; wait 20; shot s5_core_door
 at 170.6 38 625.6 -120 -10; heard 12; shot s5_core1
@@ -56,7 +56,7 @@ quit; wait 30; again; wait 60; expect at:s5.tape; shot s5_again
 by s5.tape; use s5.tape; heard 10; next; next; shot s5_tape_talk
 through 2 1; wait 10; expect at:s5.horns; shot s5_horns_goal
 at 163.7 38 636 -5 5; use s5.switch.light; wait 10; use s5.switch.horns
-until at:s5.steps 20
+reach s5.steps 20
 wait 30; shot s5_steps_dark; wait 60; shot s5_steps_dark2
 # out, walked
 at 175.9 ~ 635.5 170 5; wait 60; shot s5_out1
@@ -66,7 +66,7 @@ go o1 8; go o2 8; shot s5_out2; go o3 8; go o4 8; shot s5_out3
 at 163 ~ 638 90 5; wait 80; shot s5_wrong; wait 60
 at 163.5 ~ 627.6 60 5; wait 30
 go o5 8; shot s5_out4; go o6 8; go o7 8; shot s5_out5; go o8 8; go o9 8
-until at:s5.last 40
+reach s5.last 40
 wait 20; shot s5_last; cam 146 56 616 125 25; wait 3; shot s5_last_from; cam off
 by s5.last.stones; shot s5_stones; use s5.last.stones; wait 100
 by s5.last.level; shot s5_level; use s5.last.level; wait 90; shot s5_level2
@@ -74,7 +74,7 @@ by s5.last.cup; use s5.last.cup; wait 20; shot s5_cup; expect got.tidechart
 heard 20; shot s5_last_talk; through 1 1 1 1 1
 wait 10; expect at:s5.home,s5.truth,s5.counts
 go o8 8; go o7 8; go o6 8; go o5 8; shot s5_home1; go o4 8; go o3 8; go o2 8; go o1 8; shot s5_home2
-until at:s5.sea 40
+reach s5.sea 40
 wait 60; shot s5_sea_goal
 at 165.5 32 634.6 90 0; wait 30; shot s5_sea_room; look 180 0; shot s5_sea_room2
 by s5.sit; shot s5_bench; use s5.sit; shots s5_film 2

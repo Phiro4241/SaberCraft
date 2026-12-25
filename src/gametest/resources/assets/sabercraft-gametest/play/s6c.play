@@ -4,9 +4,9 @@ loose on; quick window; lang de; wait 40; hour 11
 run start s6
 at 300.2 86 262.4 180 5; heard 10; through 1 1; wait 10; expect at:s6.crash
 stage s6.pilot; wait 60; talk vesko; through 2 1 1 1 2 1; wait 60; expect s6.a.dock
-until at:s6.board 30
+reach s6.board 30
 at 300.2 86 262.4 180 5; heard 20; through 1 1; heard 20; through 2 2; wait 20; expect at:s6.well
-by s6.wait; use s6.wait; until at:s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; until at:s6.shell 20; heard 20; shot s6c_shell; through 2 2; wait 5; shot s6c_pot; until at:s6.board 20
+by s6.wait; use s6.wait; reach s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; reach s6.shell 20; heard 20; shot s6c_shell; through 2 2; wait 5; shot s6c_pot; reach s6.board 20
 at 300.2 86 262.4 180 5; heard 20; through 1; wait 5; heard 20; through 2 2; wait 20; expect at:s6.listen
 hour 13
 run add s6.d.at 1
