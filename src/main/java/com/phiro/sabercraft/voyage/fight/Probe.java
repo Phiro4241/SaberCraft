@@ -64,11 +64,13 @@ public final class Probe extends Foe {
 			}
 
 			double turn = this.left ? 0.5 : -0.5;
-			double want = 6.5;
+			// After every second shot it comes down for a closer look: within reach of a blade.
+			boolean low = this.now < this.lowUntil;
+			double want = low ? 2.2 : 6.5;
 			double angle = Math.atan2(dz, dx) + turn;
 			goal = new Vec3(at.x + Math.cos(angle) * want, at.y, at.z + Math.sin(angle) * want);
 			speed = this.kind.run();
-			this.height = 2.7 + Math.sin(this.age * 0.05) * 0.5;
+			this.height = low ? 1.3 : 2.7 + Math.sin(this.age * 0.05) * 0.5;
 			this.face(s.eye(), 12.0F);
 			boolean clear = (this.now + a.id) % 4 != 0 || Senses.clear(s, a.eye(), s.eye());
 
@@ -79,17 +81,25 @@ public final class Probe extends Foe {
 				if (this.aiming >= this.kind.gun().aim() && this.squad.volley(s)) {
 					this.aiming = -1;
 					a.progress = 0.0F;
-					this.next = this.now + s.difficulty().ticks(this.kind.gun().pause() + random(s).nextInt(14), s.difficulty().cooldown);
+					a.act("");
+
+					if (++this.shots % 2 == 0) {
+						this.lowUntil = this.now + 60;
+					}
+
+					this.next = (this.lowUntil > this.now ? 60 : 0) + this.now + s.difficulty().ticks(this.kind.gun().pause() + random(s).nextInt(14), s.difficulty().cooldown);
 					Vec3 from = a.pos().add(0.0, 0.2, 0.0).add(Body.look(a.yaw).scale(0.5));
 					Vec3 to = Bolts.aim(s, this, this.kind.gun(), from, Target.PLAYER, 0.9F);
 					Bolts.shoot(s, this, this.kind.gun(), from, to.subtract(from).normalize(), Target.PLAYER);
 				}
 			} else if (this.now >= this.next && clear && flat < 20.0 && this.now >= FightData.of(s).truceUntil) {
 				this.aiming = 0;
+				a.act("aim");
 			}
 		} else {
 			this.aiming = -1;
 			a.progress = 0.0F;
+			a.act("");
 			Vec3 last = this.squad.alarm == Squad.Alarm.SEARCH ? this.squad.last : null;
 			goal = last != null ? last : this.next(s);
 			this.height = 3.0 + Math.sin(this.age * 0.04) * 0.3;
@@ -104,6 +114,8 @@ public final class Probe extends Foe {
 	}
 
 	private int at;
+	private int shots;
+	private int lowUntil;
 
 	/** The next place of its round (it hovers from one to the next). */
 	private Vec3 next(VoyageSession s) {
@@ -155,6 +167,7 @@ public final class Probe extends Foe {
 		this.grounded = 50;
 		this.body.ground = false;
 		this.aiming = -1;
+		a.act("");
 		this.stun(s, 55);
 		return done;
 	}

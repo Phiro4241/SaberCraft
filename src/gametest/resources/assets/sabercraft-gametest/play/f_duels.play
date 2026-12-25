@@ -8,7 +8,7 @@ duel hammer
 snap strike.slam strike.spin windup.throw strike.charge
 bot 200 tmp.won
 tally
-expect tmp.won
+until tmp.won 10
 # failing puts everything back: a new fight begins from nothing
 die
 expect !tmp.won
