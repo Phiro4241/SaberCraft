@@ -13,13 +13,13 @@ import com.phiro.sabercraft.voyage.Where;
  * at air. And when the shift is over, the line goes on, with nothing in its hands.
  */
 final class Shift {
-	private static final Where AT = Where.map(338.6, Memory.F, 362.0, -90.0F);
+	private static final Where AT = Where.map(338.6, Memory.F, 361.2, -90.0F);
 	private static final int UNITS = 16;
 	private static final int CRATES = 10;
 	/** How often nothing is handed on before it is over. */
 	private static final int NOTHINGS = 7;
-	private static final Vec3 GIVES = new Vec3(339.62, Memory.F + 1.02, 361.96);
-	private static final Vec3 PALLET = new Vec3(339.2, Memory.F + 0.75, 364.1);
+	private static final Vec3 GIVES = new Vec3(339.62, Memory.F + 1.02, 361.16);
+	private static final Vec3 PALLET = new Vec3(339.2, Memory.F + 0.75, 363.7);
 	/** How long after the beat it still counts as on the beat. */
 	private static final int ON_IT = 9;
 	/** What the taking and the putting down sound like, one after the other. */
@@ -56,7 +56,7 @@ final class Shift {
 
 					for (int i = 0; i < UNITS; i++) {
 						// (The nearest is the sixteenth.)
-						Actor unit = Memory.figure(s, "s3.unit." + (UNITS - i), "dockdroid:" + (UNITS - i), x(i), 362.0 + (i % 2 == 0 ? -0.1 : 0.1), 0.0F, "droid", UNITS - i);
+						Actor unit = Memory.figure(s, "s3.unit." + (UNITS - i), "dockdroid:" + (UNITS - i), x(i), z(i), 0.0F, "droid", UNITS - i);
 						unit.solid = true;
 					}
 
@@ -68,8 +68,18 @@ final class Shift {
 				.tick(Shift::tick);
 	}
 
+	/** The line bends to the right, so that one sees more of it than one back. */
 	private static double x(int i) {
-		return 340.55 + i * 1.02;
+		return 340.55 + i;
+	}
+
+	private static double z(int i) {
+		return 361.2 + 4.7 * Math.pow(i / 15.0, 1.4) + (i % 2 == 0 ? -0.08 : 0.08);
+	}
+
+	/** Which way is across the line there. */
+	private static float across(int i) {
+		return (float) Math.toDegrees(Math.atan(0.44 * Math.pow(i / 15.0, 0.4)));
 	}
 
 	// --- The beat --------------------------------------------------------------------------------------------------------------
@@ -131,7 +141,7 @@ final class Shift {
 
 		// Sixteen pairs of feet.
 		for (int i = 0; i < 3; i++) {
-			s.sound("droid.step", new Vec3(342.0 + i * 5.0, Memory.F, 362.0), first ? 1.1F : 0.75F, first ? 0.55F : 0.66F);
+			s.sound("droid.step", new Vec3(342.0 + i * 5.0, Memory.F, 362.0 + i), first ? 1.1F : 0.75F, first ? 0.55F : 0.66F);
 		}
 
 		if (gives) {
@@ -164,7 +174,7 @@ final class Shift {
 			if (line.stare > 6 && line.part != Part.NOTHING) {
 				unit.headYaw += Math.clamp(net.minecraft.util.Mth.wrapDegrees(Where.look(unit.pos(), s.pos()) - unit.headYaw), -14.0F, 14.0F);
 			} else {
-				Memory.turns(unit, want, over ? 3.0F : 16.0F);
+				Memory.turns(unit, across(i) + want, over ? 3.0F : 16.0F);
 			}
 
 			String held = has && line.part != Part.NOTHING && !over ? "crate" : "";
@@ -233,7 +243,7 @@ final class Shift {
 
 		if (line.part == Part.WORK) {
 			int at = line.put;
-			Memory.crate(s, "s3.put." + at, at % 4, 339.7 - at % 3 * 1.05, Memory.F + at / 3 * 0.9, 364.65 + (at / 3 % 2) * 0.12, at * 37 % 14 - 7);
+			Memory.crate(s, "s3.put." + at, at % 4, 339.7 - at % 3 * 1.05, Memory.F + at / 3 * 0.9, 364.25 + (at / 3 % 2) * 0.12, at * 37 % 14 - 7);
 			s.sound("voyage.door_wood", PALLET, 0.7F, 0.62F);
 			s.effect("dust", new Vec3(PALLET.x, Memory.F + 0.1, PALLET.z), 0.35);
 			line.put++;
@@ -302,7 +312,7 @@ final class Shift {
 		s.after(250, () -> {
 			// Far down the line somebody taps four times.
 			for (int i = 0; i < 4; i++) {
-				s.after(1 + i * 15, () -> s.sound("droid.step", new Vec3(355.0, Memory.F, 362.0), 1.3F, 0.55F));
+				s.after(1 + i * 15, () -> s.sound("droid.step", new Vec3(355.0, Memory.F, 365.5), 1.3F, 0.55F));
 			}
 		});
 		s.after(312, () -> {

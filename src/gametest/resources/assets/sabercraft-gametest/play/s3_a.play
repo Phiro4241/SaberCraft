@@ -44,23 +44,23 @@ wait 12
 shot s3a_carries
 wait 90
 shot s3a_stare
-look 339.4 84.6 364.2
+look 338.8 84.5 364.0
 wait 6
 shot s3a_pallet
 use s3.put
 wait 8
 shot s3a_put
-look 340.8 85.2 362
+look 340.6 85.2 361.3
 times 8 | until tmp.s3.offered 8 ; wait 4 ; use s3.take ; wait 14 ; use s3.put ; wait 6
 shot s3a_nine
 until tmp.s3.offered 8
 use s3.take
 wait 14
-look 339.4 84.6 364.2
+look 338.8 84.5 364.0
 use s3.put
 wait 12
 shot s3a_ten
-look 340.8 85.2 362
+look 340.6 85.2 361.3
 wait 70
 shot s3a_over
 until tmp.s3.offered 30
@@ -129,7 +129,7 @@ hold w
 wait 70
 shot s3a_carry
 release w
-look 337 85 362
+look 337 85 362.5
 hold w
 wait 90
 release w

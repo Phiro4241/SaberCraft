@@ -853,7 +853,11 @@ public final class VoyagePlay {
 	private void look(String[] words) {
 		String at = words[1];
 
-		if (at.matches("-?[0-9.]+")) {
+		if (at.matches("-?[0-9.]+") && words.length > 3) {
+			// (Three numbers: that place, as it is.)
+			Vec3 point = this.compute(s -> s.world(new Vec3(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0))));
+			this.context.runOnClient(client -> face(client, point));
+		} else if (at.matches("-?[0-9.]+")) {
 			float yaw = (float) number(words, 1, 0);
 			float pitch = (float) number(words, 2, 0);
 			this.context.runOnClient(client -> {

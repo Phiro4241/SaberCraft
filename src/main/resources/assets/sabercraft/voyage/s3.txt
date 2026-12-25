@@ -100,6 +100,7 @@ $s3.tag.light = Lampe, brennt | Lamp, lit
 $s3.tag.core = Speicherkern %s | Memory core %s
 
 # Core one.
+$s3.line.90 = Kante. Dahinter: kein Eintrag. | Edge. Beyond it: no entry.
 $s3.line.101 = Liegeplatz. Schicht: spät. | Berth. Shift: late.
 $s3.line.102 = Auftrag: annehmen, abstellen, annehmen. | Order: accept, put down, accept.
 $s3.line.103 = Takt: vier. | Beat: four.
@@ -113,7 +114,7 @@ $s3.line.110 = Einheit Sechzehn reicht etwas herüber. Gewicht: null. | Unit Six
 $s3.line.111 = Nichts: angenommen. Nichts: abgestellt. | Nothing: accepted. Nothing: put down.
 $s3.line.112 = Dauer: bis zum Morgen. | Duration: until morning.
 $s3.line.113 = Bezeichnung für das hier: kein Eintrag. | Name for this: no entry.
-$s3.line.114 = Fünfzehn Einheiten warten. Auf mich. | Fifteen units are waiting. For me.
+$s3.line.114 = Sechzehn Einheiten warten. Auf mich. | Sixteen units are waiting. For me.
 $s3.shift = Feierabend! Ihr auch! | That's it for today! You too!
 
 # Core two.

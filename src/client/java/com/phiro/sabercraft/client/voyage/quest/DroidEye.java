@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.client.voyage.quest;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -104,14 +105,20 @@ public final class DroidEye implements HudElement {
 
 	private static void labels(GuiGraphicsExtractor graphics, Minecraft client, int width, int height) {
 		Vec3 eye = ActorScene.eye();
+		List<ActorView> named = new ArrayList<>();
+		List<int[]> taken = new ArrayList<>();
 
 		for (ActorView actor : ActorScene.actors()) {
-			String name = actor.def.name();
-
-			if (!name.startsWith("s3.tag.")) {
-				continue;
+			if (actor.def.name().startsWith("s3.tag.")) {
+				named.add(actor);
 			}
+		}
 
+		// (The nearest first; whoever would stand on another's label has none for now.)
+		named.sort(Comparator.comparingDouble(actor -> eye.distanceToSqr(actor.x, actor.y, actor.z)));
+
+		for (ActorView actor : named) {
+			String name = actor.def.name();
 			double off = new Vec3(actor.x, actor.y, actor.z).distanceTo(eye);
 
 			if (off > 17.0) {
@@ -130,6 +137,12 @@ public final class DroidEye implements HudElement {
 			int wide = client.font.width(text);
 			int x = (int) at[0] - wide / 2;
 			int y = (int) at[1] - 9;
+
+			if (taken.stream().anyMatch(one -> x < one[0] + one[2] + 8 && one[0] < x + wide + 8 && Math.abs(y - one[1]) < 13)) {
+				continue;
+			}
+
+			taken.add(new int[] {x, y, wide});
 			graphics.fill(x - 3, y - 2, x + wide + 3, y + 9, alpha / 2 << 24 | 0x1A1208);
 			graphics.fill(x - 3, y + 9, x + wide + 3, y + 10, alpha << 24 | AMBER);
 			graphics.text(client.font, text, x, y, Math.max(8, alpha) << 24 | AMBER, false);

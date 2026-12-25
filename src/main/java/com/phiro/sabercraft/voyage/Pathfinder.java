@@ -42,7 +42,8 @@ public final class Pathfinder implements Feature {
 
 	@Override
 	public void tick(VoyageSession session) {
-		if (session.time() % 10 != 0 || !session.on(Where.PLANET) || session.filming()) {
+		if (session.time() % 10 != 0 || !session.on(Where.PLANET) || session.filming() || session.has("tmp.elsewhere")) {
+			// (Elsewhere: in what somebody remembers. Nobody finds a place there.)
 			return;
 		}
 

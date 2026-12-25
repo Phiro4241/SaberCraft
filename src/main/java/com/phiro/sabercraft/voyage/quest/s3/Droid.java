@@ -46,6 +46,8 @@ final class Droid {
 	private static final class Feet {
 		@Nullable Vec3 last;
 		double way;
+		/** Where he stood last with the quay under him. */
+		@Nullable Vec3 safe;
 	}
 
 	private Droid() {
@@ -104,6 +106,7 @@ final class Droid {
 		s.count("tmp.s3.core", core);
 		s.count("tmp.s3.line", 0);
 		s.set(ON);
+		s.set("tmp.elsewhere");
 		body(s.player(), true);
 		Kit.hands(s, false);
 		Actor arms = s.cast("s3.arms", "droidarms:" + (core > 3 ? 1 : 0), new Where(Where.PLANET, s.pos(), 0.0F));
@@ -111,11 +114,12 @@ final class Droid {
 		arms.name = "";
 		arms.state = IDLE;
 		arms.progress = 0.0F;
-		s.data(Feet.class, Feet::new).last = null;
+		s.fresh(Feet.class, Feet::new);
 	}
 
 	static void out(VoyageSession s) {
 		s.unset(ON);
+		s.unset("tmp.elsewhere");
 		s.count("tmp.s3.line", 0);
 		body(s.player(), false);
 	}
@@ -147,6 +151,15 @@ final class Droid {
 		}
 
 		feet.last = me;
+
+		if (s.player().onGround() && me.y > Memory.F - 0.1) {
+			feet.safe = me;
+		} else if (me.y < Memory.F - 0.7 && feet.safe != null) {
+			// (It is a memory of the quay. Below its edge there is nothing of it.)
+			s.tp(new Where(Where.PLANET, new Vec3(feet.safe.x + (347.0 - feet.safe.x) * 0.12, feet.safe.y, feet.safe.z + (362.0 - feet.safe.z) * 0.2), s.player().getYRot()));
+			feet.last = null;
+			line(s, 90);
+		}
 	}
 
 	/** Whether he has gone a step within the last tick or two. */

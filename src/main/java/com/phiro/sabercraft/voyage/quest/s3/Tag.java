@@ -30,6 +30,8 @@ final class Tag {
 
 	private static final class Game {
 		Vec3 last = AT.at();
+		/** How fast he goes, evened out. */
+		Vec3 going = Vec3.ZERO;
 		/** How long he has stood still. */
 		int still;
 		/** The least he has to, before they dare: more each time. */
@@ -318,6 +320,7 @@ final class Tag {
 		s.sound("voyage.house_creak", s.pos(), 0.6F, 1.2F);
 		game.up = true;
 		game.lifted = 0;
+		game.going = Vec3.ZERO;
 		s.bark("s3.boy", "s3.tag2.11");
 		s.after(56, () -> Droid.line(s, 211));
 		s.after(90, () -> s.bark("s3.kid.4", "s3.tag2.12"));
@@ -335,8 +338,10 @@ final class Tag {
 
 		Vec3 ahead = Droid.ahead(s);
 		double rise = Math.min(1.0, game.lifted / 16.0);
-		boy.x = me.x + ahead.x * 1.12;
-		boy.z = me.z + ahead.z * 1.12;
+		// (Where he will be when the client shows it: on the way, that is a little further on.)
+		game.going = game.going.lerp(me.subtract(game.last), 0.25);
+		boy.x = me.x + ahead.x * 1.12 + game.going.x * 3.5;
+		boy.z = me.z + ahead.z * 1.12 + game.going.z * 3.5;
 		boy.y = me.y + 0.42 + rise * 0.55 + Math.sin(s.time() * 0.2) * 0.015;
 		boy.pose(Actor.Pose.SIT);
 		boy.yaw = s.player().getYRot() + (game.lifted > 200 ? 180.0F : 150.0F);

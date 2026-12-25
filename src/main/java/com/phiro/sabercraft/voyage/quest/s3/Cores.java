@@ -21,7 +21,7 @@ final class Cores {
 
 	static final List<Place> PLACES = List.of(
 			new Place(1, "pumps", Where.map(279.8, 76.0, 292.4, 0.0F), new Vec3(280.12, 77.5, 294.32), 160.0F, "voyage.hammer", 1.35F, 46),
-			new Place(2, "swing", Where.map(528.4, 59.0, 150.2, -40.0F), new Vec3(529.9, 63.72, 152.0), 20.0F, "voyage.rope_creak", 1.0F, 74),
+			new Place(2, "swing", Where.map(528.4, 59.0, 150.2, -40.0F), new Vec3(529.9, 63.6, 153.02), 20.0F, "voyage.rope_creak", 1.0F, 74),
 			new Place(3, "anchor", Where.map(399.8, 67.0, 359.6, 180.0F), new Vec3(394.7, 67.52, 359.2), 60.0F, "voyage.fog_wind", 1.5F, 90),
 			new Place(4, "clock", Where.map(403.8, 62.0, 175.5, 100.0F), new Vec3(396.6, 62.02, 175.3), 200.0F, "voyage.ui_tick", 0.7F, 30));
 
