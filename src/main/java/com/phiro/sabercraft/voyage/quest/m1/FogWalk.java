@@ -85,7 +85,7 @@ public final class FogWalk {
 				});
 
 		quest.stage("slip")
-				.at("town.slip.top")
+				.at(s -> Where.map(310.0, 86.0, 277.5, -90.0F))
 				.goal(s -> trail(s))
 				.held()
 				.empty()
@@ -233,8 +233,8 @@ public final class FogWalk {
 
 	/** Those who wait at the head of the slip. */
 	private static void above(VoyageSession s) {
-		s.cast("sefa", Where.map(310.2, 86.0, 276.8, -80.0F)).act("lookout").hold("lantern");
-		s.cast("marl", Where.map(310.2, 86.0, 281.8, -90.0F)).act("lookout").hold("lantern");
+		s.cast("sefa", Where.map(311.0, 86.0, 274.2, -60.0F)).act("lookout").hold("lantern");
+		s.cast("marl", Where.map(312.4, 86.0, 274.2, -60.0F)).act("lookout").hold("lantern");
 	}
 
 	/** How often one was put back at a place (after two times it gets easier). */
@@ -384,7 +384,7 @@ public final class FogWalk {
 		int tries = help(s, "lift");
 		s.cast("sefa", Where.map(330.4, 86.0, 290.6, -90.0F)).act("lookout").hold("lantern");
 		s.cast("marl", Where.map(330.6, 86.0, 286.6, -90.0F)).act("haul");
-		s.cast("pip", Where.map(338.8, 68.0, 286.6, -90.0F));
+		s.cast("pip", Where.map(338.8, 67.0, 286.6, -90.0F));
 		Companions.stay(s, "pip", ground(s, 338.7, 68.0, 285.9, -90.0F));
 		Companions.fights(s, "pip", false);
 
@@ -479,7 +479,7 @@ public final class FogWalk {
 					lift.attentive = false;
 					s.cast("marl", Where.map(328.6, 86.0, 287.4, -90.0F)).hold("lantern");
 					s.cast("pip", Where.map(331.2, 86.0, 287.6, 90.0F)).hold("shell");
-					s.cast("sefa", Where.map(327.6, 86.0, 293.2, -150.0F)).hold("book").act("count");
+					s.cast("sefa", Where.map(327.6, 86.0, 292.5, -150.0F)).hold("book").act("count");
 				})
 				.say(34, "marl", "m1.home.1")
 				.shot(110, Point.at(328.0, 87.3, 288.9), Point.at(331.0, 86.9, 287.7), Point.at(328.4, 87.2, 289.1), Point.at(330.9, 86.9, 287.7))

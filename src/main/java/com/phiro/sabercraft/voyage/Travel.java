@@ -68,7 +68,7 @@ public final class Travel implements Feature {
 		s.fade(12, 24, 20, "map.on_the_way");
 		s.after(13, () -> {
 			Vehicles.off(s);
-			s.tp(where);
+			s.put(where);
 			Vehicles.off(s);
 
 			if (ride) {

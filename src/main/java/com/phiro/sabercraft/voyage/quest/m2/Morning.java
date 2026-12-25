@@ -27,8 +27,8 @@ public final class Morning {
 	private static final double RIDE = 9.4;
 	/** The speeder in the workshop, before it is anybody's. */
 	private static final String OLD = "m2.speeder";
-	/** Where one sets off: the head of the old slip. */
-	private static final Where HEAD = Where.map(312.0, 86.0, 279.5, -90.0F);
+	/** Where one sets off: on the old slip, below the boat that lies there. */
+	private static final Where HEAD = Where.map(318.5, 82.0, 279.5, -90.0F);
 	/** The test lap below the town (map x, z), driven twice. */
 	private static final double[][] LAP = {{364, 296}, {386, 314}, {408, 312}, {405, 290}, {412, 266}, {416, 246}, {407, 233}, {406, 214}, {398, 198}, {380, 197}, {372, 224}, {359, 247}, {356, 268}};
 	/** So many ticks are Juna's own time. */
@@ -118,7 +118,7 @@ public final class Morning {
 				.enter(s -> {
 					about(s);
 					workshop(s);
-					s.cast("juna", Where.map(313.4, 86.0, 254.2, 100.0F)).act("hips");
+					s.cast("juna", Where.map(311.3, 86.0, 254.6, 166.0F)).act("hips");
 					s.spot("m2.engine", Where.of("town.workshop.speeder").at().add(-0.7, 0.8, 0.0)).text("m2.engine").radius(1.0F).hold(8)
 							.then(x -> Games.open(x, "router", "m2.power", 1, done -> done.film("m2.start", VoyageSession::next)));
 				})
@@ -195,10 +195,10 @@ public final class Morning {
 		old.solid = true;
 	}
 
-	/** Juna at the head of the slip, with her clock. */
+	/** Juna beside it, with her clock. */
 	private static void starter(VoyageSession s) {
 		s.dismiss(OLD);
-		s.cast("juna", Where.map(312.6, 86.0, 276.6, -60.0F)).act("count").hold("datapad");
+		s.cast("juna", Where.map(319.6, 81.5, 281.9, 155.0F)).act("count").hold("datapad");
 	}
 
 	// --- The ride ------------------------------------------------------------------------------------------------------------

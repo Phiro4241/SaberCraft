@@ -147,7 +147,7 @@ public final class Traces {
 		}
 
 		if (!s.has("m3.farmer")) {
-			s.cast("farmer", "farmer:3", Where.of("flats.camp")).named("who.farmer").act("sweep").talk("m3.farmer");
+			s.cast("farmer", "farmer:3", Where.map(334.5, 52.0, 508.5, 150.0F)).named("who.farmer").act("sweep").talk("m3.farmer");
 		}
 	}
 

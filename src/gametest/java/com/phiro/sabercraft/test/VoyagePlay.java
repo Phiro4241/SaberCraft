@@ -185,7 +185,7 @@ public final class VoyagePlay {
 		switch (words[0]) {
 			case "enter" -> this.enter(first, words.length > 2 ? words[2] : "");
 			case "tp" -> {
-				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
+				this.server(s -> s.put(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
 				this.loaded();
 			}
 			case "at" -> {

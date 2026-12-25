@@ -184,11 +184,21 @@ public final class VoyageSession {
 		this.dirty = true;
 	}
 
+	/** Puts the player down where one can stand: beside whatever fills that place by now. */
+	public void put(Where where) {
+		if (Where.PLANET.equals(where.place()) && com.phiro.sabercraft.planet.OsmaraMap.get().ready()) {
+			java.util.Set<String> shown = com.phiro.sabercraft.planet.OsmaraWorld.shown(com.phiro.sabercraft.planet.Osmara.index(this.origin(Where.PLANET).getX()));
+			this.tp(new Where(where.place(), Ways.over(shown).free(where.at()), where.yaw()));
+		} else {
+			this.tp(where);
+		}
+	}
+
 	/** Behind black: out of the picture, there, and back into it. {@code then} is called as the picture comes back. */
 	public void travel(Where where, @Nullable Runnable then) {
 		this.fade(12, 10, 14, "");
 		this.after(13, () -> {
-			this.tp(where);
+			this.put(where);
 
 			if (then != null) {
 				then.run();
@@ -1397,7 +1407,7 @@ public final class VoyageSession {
 		}
 
 		this.showWorld();
-		this.tp(back == null ? this.safe() : back);
+		this.put(back == null ? this.safe() : back);
 		Kit.fit(this);
 
 		for (Feature feature : Features.all()) {

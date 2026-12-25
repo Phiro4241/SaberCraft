@@ -50,7 +50,7 @@ public final class Climb {
 				.music("music.voyage_basin")
 				.enter(s -> {
 					Harbour.docked(s);
-					Vehicles.park(s, Where.map(316.0, 86.0, 276.0, 90.0F));
+					Vehicles.park(s, Where.map(314.9, 86.0, 273.5, 90.0F));
 					cart(s);
 					basket(s, LOW);
 					s.after(200, () -> s.radio("dax", "m2.out.dax"));

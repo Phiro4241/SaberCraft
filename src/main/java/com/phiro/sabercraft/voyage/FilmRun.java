@@ -155,7 +155,7 @@ final class FilmRun {
 		Where end = this.film.end(this.session);
 
 		if (end != null) {
-			this.session.tp(end);
+			this.session.put(end);
 		}
 
 		this.close();

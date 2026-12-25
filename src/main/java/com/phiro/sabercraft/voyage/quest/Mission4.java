@@ -415,7 +415,7 @@ public final class Mission4 {
 				.until("m4.after");
 
 		quest.stage("gate")
-				.at(s -> Where.map(397.6, 106.0, 112.4, 90.0F))
+				.at(s -> Where.map(399.4, 106.0, 112.4, 90.0F))
 				.held().armed()
 				.hour(DARK, true).weather(0.3F)
 				.music("music.voyage_fight_1")

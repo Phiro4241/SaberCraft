@@ -275,7 +275,7 @@ public final class Evening {
 				// He goes. The door.
 				.shot(130, Point.at(290.3, 87.6, 275.6), Point.at(292.4, 86.3, 278.8), Point.at(290.2, 87.6, 275.3), Point.at(292.3, 86.4, 278.4))
 				.at(0, s -> {
-					Actor oswin = s.cast("oswin", Where.map(293.0, 84.0, 280.6, 180.0F));
+					Actor oswin = s.cast("oswin", Where.map(293.0, 84.0, 281.7, 180.0F));
 					s.walk(oswin, Where.of("town.cantina.door"), 1.5, () -> s.dismiss("oswin"));
 				})
 				.show(104, s -> s.sound("voyage.door_wood", null, 0.9F, 0.8F))

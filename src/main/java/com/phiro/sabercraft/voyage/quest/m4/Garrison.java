@@ -39,7 +39,7 @@ public final class Garrison {
 		Fights.patrol(man(s, "g.under", "storm", "under", "fort.patrol.d.4"), "fort.patrol.d.4", "fort.patrol.d.3", "fort.patrol.d.2", "fort.patrol.d.3");
 
 		if (cells) {
-			Fights.patrol(man(s, "g.cells", "storm", "under", "fort.post.10"), "fort.post.10", "fort.cell.1.door", "fort.cells");
+			Fights.patrol(man(s, "g.cells", "storm", "under", "fort.cells"), "fort.cells", "fort.cell.1.door");
 		}
 	}
 

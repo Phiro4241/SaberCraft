@@ -13,7 +13,7 @@ by juna 2.6 0; talk juna; through 1 1 1 1 1
 until at:m2.wires 15
 by m2.engine 1.6; use m2.engine; wait 20; shot m2_wires; ui solve; wait 40; skip
 until at:m2.slip 30
-ride along 22 326 290 345 294 364 296
+ride along 22 336 279.5 352 280 360 288 364 296
 until at:m2.test 20
 wait 90
 ride along 100 386 314 408 312 405 290 412 266 416 246 407 233 406 214 398 198 380 197 372 224 359 247 356 268 364 296 386 314 408 312 405 290 412 266 416 246 407 233 406 214 398 198 380 197 372 224 359 247 356 268 364 296 386 314
@@ -28,7 +28,7 @@ by oswin 2.6 0; heard 20; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1
 until at:m2.out 15
 # (The speeder comes when it is called.)
 tp town.quay.plaza; wait 60; key x 3; wait 60; shot m2_called; use ride.speeder; wait 10
-ride along 12 326 290 345 294 362 280; ride off; wait 5
+ride along 12 330 270 345 262; ride off; wait 5
 tp travel.lighthouse
 until at:m2.foot 15
 wait 20; skip
@@ -55,7 +55,7 @@ wait 20; tp light.mirror.3 0 0 1.4; use m2.mirror; wait 20; ui solve
 until at:m2.seen 20
 wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.lesson 15
-at 466.6 132 226.4 90 0; heard 15; through 1 1 1 1
+at 467.4 132 226.4 90 0; heard 15; through 1 1 1 1
 until at:m2.echo 10
 wait 20; use echo.m2.gallery; wait 300; shot m2_echo
 until at:m2.after 60
