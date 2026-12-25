@@ -316,7 +316,6 @@ bexa: Meinen ... | My ...
 [done:m8] nilo: Der wird genauso schief. | It'll be just as crooked.
 @coins
 ~: Dann fährt eine kleine Schere unter dem Rand hervor und schiebt dir eine Münze hin. Und noch eine. <<do s6.coins>> | Then a small claw comes out from under the rim and pushes a coin towards you. And another one.
-<<next>>
 
 == s6.pay.c
 hesk: Zwei Auftraggeber, zwei Quittungen. Heute früh kam eine einzige, mit zwei Unterschriften. | Two clients, two receipts. This morning a single one arrived, with two signatures.
