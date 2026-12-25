@@ -58,7 +58,7 @@ public final class GraveFilms {
 					}
 				})
 				.show(10, s -> s.sound("voyage.house_creak", new Vec3(196.0, 108.0, 292.0), 0.7F, 0.8F))
-				.shot(300, Point.at(190.5, 104.9, 149.7), Point.at(195.4, 104.2, 148.0), Point.at(189.7, 106.2, 150.5), Point.at(198.6, 105.5, 149.8)).fov(0.95).without()
+				.shot(300, Point.at(190.5, 104.9, 149.7), Point.at(195.4, 104.2, 148.0), Point.at(189.7, 106.2, 150.5), Point.at(198.5, 104.7, 148.4)).fov(0.95).without()
 				.at(0, s -> {
 					s.music("music.voyage_farewell");
 					String end = Evening.end(s);
@@ -96,7 +96,7 @@ public final class GraveFilms {
 			film.say(40, "wenna", "s2.none.1");
 		}
 
-		film.shot(420, Point.at(190.5, 104.9, 149.7), Point.at(195.6, 104.2, 148.2), Point.at(189.2, 107.0, 151.0), Point.at(199.0, 105.4, 150.4)).fov(0.95);
+		film.shot(420, Point.at(190.5, 104.9, 149.7), Point.at(195.6, 104.2, 148.2), Point.at(189.4, 106.7, 150.8), Point.at(198.5, 104.8, 148.4)).fov(0.95);
 
 		for (int i = 0; i < 7; i++) {
 			film.show(6 + i * 24, s -> rings(s, false));
