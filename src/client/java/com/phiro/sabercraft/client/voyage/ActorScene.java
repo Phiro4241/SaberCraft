@@ -242,7 +242,7 @@ public final class ActorScene {
 			return;
 		}
 
-		painter.light(level, origin, 0);
+		painter.light(level, origin, Math.max(FilmPlayer.light(partial), TalkScreen.light(partial)));
 		PoseStack pose = context.poseStack();
 		pose.pushPose();
 		pose.translate(corner.x - camera.x, corner.y - camera.y, corner.z - camera.z);

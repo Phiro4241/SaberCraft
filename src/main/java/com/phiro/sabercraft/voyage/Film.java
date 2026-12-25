@@ -22,6 +22,9 @@ public final class Film {
 		SMOOTH, EVEN, OUT, IN
 	}
 
+	/** The light on faces, where there is none ({@link Shot#light}). */
+	public static final int LIGHT = 6;
+
 	/** A shot. */
 	public static final class Shot {
 		public final int from;
@@ -47,6 +50,8 @@ public final class Film {
 		public boolean white;
 		/** The player's body is not seen. */
 		public boolean without;
+		/** People are never darker than by a lamp of this strength (0 to 15), as on any film set. */
+		public int light = LIGHT;
 
 		Shot(int from, int to, Point camera, Point look, Point cameraEnd, Point lookEnd) {
 			this.from = from;
@@ -206,6 +211,12 @@ public final class Film {
 	/** The fades of the last shot are white. */
 	public Film white() {
 		this.shots.getLast().white = true;
+		return this;
+	}
+
+	/** How dark people may be in the last shot (a lamp of that strength is always on them). */
+	public Film lit(int light) {
+		this.shots.getLast().light = light;
 		return this;
 	}
 

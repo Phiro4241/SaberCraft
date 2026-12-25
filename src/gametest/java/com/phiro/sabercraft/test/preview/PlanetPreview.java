@@ -44,6 +44,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --actor "look,act,held,pose,age,speed[,yaw] [key=value..]" out.png   an actor (a strip: age 0-2/8), see {@link ActorSheet}
  * --stand "look,act,held,pose,age,x,y,z,yaw[,pitch,head,headpitch,progress]"   an actor in the views after it ("-": none any more)
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
+ * --who key look,act,held,...            somebody who stands there like --stand, and whom a film may follow (key -: the player)
+ * --film id[,shot,shot] out              the shots of a film, each at its beginning and its end: out_03_a.png, out_03_b.png
  * --bench look,look,...                  how long they take to draw
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --show overlay[,overlay]               shows these overlays in the pictures after it ("-": none)
@@ -181,6 +183,13 @@ public final class PlanetPreview {
 						STANDS.add(args[i]);
 					}
 				}
+				case "--who" -> {
+					String key = args[++i].equals("-") ? "" : args[i];
+					String[] parts = args[++i].split(",");
+					STANDS.add(args[i]);
+					WHO.put(key, java.util.stream.IntStream.range(5, 9).mapToDouble(n -> Double.parseDouble(parts[n])).toArray());
+				}
+				case "--film" -> film(args[++i].split(","), args[++i]);
 				case "--actors" -> {
 					int columns = 0;
 
@@ -344,6 +353,47 @@ public final class PlanetPreview {
 	}
 
 	// --- A view ------------------------------------------------------------------------------------
+
+	/** The lamp on people in the films. */
+	private static int lamp;
+	private static final java.util.Map<String, double[]> WHO = new java.util.HashMap<>();
+
+	/** The camera of a film, without the game: whoever it follows is where {@code --who} has put them. */
+	private static void film(String[] which, String out) throws Exception {
+		com.phiro.sabercraft.voyage.Film film = com.phiro.sabercraft.voyage.Films.all().stream().filter(one -> one.id.equals(which[0])).findFirst().orElseThrow();
+		List<String> only = Arrays.asList(which).subList(1, which.length);
+		com.phiro.sabercraft.voyage.Point.Stage stage = new com.phiro.sabercraft.voyage.Point.Stage() {
+			@Override
+			public Vec3 feet(String key) {
+				double[] at = WHO.getOrDefault(key, WHO.get(""));
+				return at == null ? Vec3.ZERO : new Vec3(at[0], at[1], at[2]);
+			}
+
+			@Override
+			public float yaw(String key) {
+				double[] at = WHO.getOrDefault(key, WHO.get(""));
+				return at == null ? 0.0F : (float) at[3];
+			}
+		};
+
+		for (int n = 0; n < film.shots().size(); n++) {
+			com.phiro.sabercraft.voyage.Film.Shot shot = film.shots().get(n);
+
+			if (shot.black || shot.eyes || !only.isEmpty() && !only.contains(String.valueOf(n))) {
+				continue;
+			}
+
+			for (int end = 0; end < 2; end++) {
+				long start = System.nanoTime();
+				Vec3 eye = (end == 0 ? shot.camera : shot.cameraEnd).in(stage);
+				Vec3 way = (end == 0 ? shot.look : shot.lookEnd).in(stage).subtract(eye);
+				String file = String.format(java.util.Locale.ROOT, "%s_%02d_%s.png", out, n, end == 0 ? "a" : "b");
+				lamp = shot.light;
+				view(eye, Math.toDegrees(Math.atan2(-way.x, way.z)), -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())), 70.0 * (end == 0 ? shot.fov : shot.fovEnd), file);
+				done(file, start);
+			}
+		}
+	}
 
 	private static void view(Vec3 eye, double yaw, double pitch, double fov, String out) throws Exception {
 		OsmaraMap map = OsmaraMap.get();
@@ -522,7 +572,7 @@ public final class PlanetPreview {
 			int i = (int) Math.floor(p.x) - this.x0;
 			int y = (int) Math.floor(p.y);
 			int k = (int) Math.floor(p.z) - this.z0;
-			return this.in(i, y, k) ? raster.sky.light(this.sky[this.at(i, y, k)], this.block[this.at(i, y, k)]) : 0.1F;
+			return this.in(i, y, k) ? raster.sky.light(this.sky[this.at(i, y, k)], (byte) Math.max(lamp, this.block[this.at(i, y, k)])) : 0.1F;
 		}
 
 		private boolean in(int i, int y, int k) {

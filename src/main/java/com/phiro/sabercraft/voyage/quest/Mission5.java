@@ -447,7 +447,7 @@ public final class Mission5 {
 		Where bend = Where.of("ruin.echo.2");
 		Force.echo(s, "m5.house", bend, e -> {
 			e.figure("boy", "child:2", bend.plus(-0.4, 0.0, -1.6).facing(0.0F));
-			e.figure("small", "child:7", bend.plus(-0.4, 0.62, -1.9).facing(0.0F));
+			e.figure("small", "child:9", bend.plus(-0.4, 0.62, -1.9).facing(0.0F));
 			e.at(1, x -> {
 				if (x.actor("echo.m5.house.small") != null) {
 					x.actor("echo.m5.house.small").scale = 0.72F;

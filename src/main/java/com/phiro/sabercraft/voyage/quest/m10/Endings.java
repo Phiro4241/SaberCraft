@@ -175,8 +175,10 @@ public final class Endings {
 		return below("home", elin)
 				.stand(s -> ASIDE)
 				.music("music.voyage_truth")
-				.shot(74, Point.at(689.4, 14.8, 391.4), Point.at(684.2, 15.4, 389.2), Point.at(689.2, 15.6, 391.0), Point.at(684.4, 17.0, 387.2))
-				.fov(0.9)
+				// (From behind him: the plate, the gap, and beyond it the light and somebody who has not gone.)
+				.shot(74, Point.at(681.2, 18.8, 396.0), Point.at(684.3, 16.5, 390.1), Point.at(681.7, 18.7, 395.2), Point.at(684.7, 17.2, 388.8))
+				.lit(10)
+				.fov(0.86).free()
 				.at(0, s -> s.actor("jorin").act("ready"))
 				.at(14, s -> {
 					Actor jorin = s.actor("jorin");
@@ -191,6 +193,7 @@ public final class Endings {
 				.show(21, s -> s.shake(1.0, 20))
 				.at(22, s -> s.effect("dust", PLATE, 4.0))
 				.shot(112, Point.at(686.4, 17.7, 391.2), Point.at(685.5, 17.35, 387.4), Point.at(686.0, 17.7, 390.8), Point.at(685.4, 17.35, 387.4))
+				.lit(10)
 				.fov(0.8).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
@@ -202,6 +205,7 @@ public final class Endings {
 				.show(34, s -> s.sound("voyage.stone_wrong", GAP, 1.0F, 0.8F))
 				.say(48, NAMED, "m10.home.1")
 				.shot(76, Point.at(683.4, 18.6, 379.4), Point.at(688.2, 18.0, 383.8), Point.at(684.2, 18.4, 379.0), Point.at(688.2, 18.0, 383.8))
+				.lit(9)
 				.at(6, s -> s.showNow("choir.awake", false))
 				.at(18, s -> s.showNow("choir.awake", true))
 				.at(44, s -> s.showNow("choir.awake", false))
@@ -210,6 +214,7 @@ public final class Endings {
 				.show(4, s -> s.shake(0.9, 60))
 				.at(20, s -> s.effect("debris", GAP.add(0.0, 5.0, 0.6), 2.0))
 				.shot(150, Point.at(686.2, 17.8, 378.4), Point.at(687.8, 17.7, 381.8), Point.at(686.5, 17.7, 379.0), Point.at(687.8, 17.65, 381.8))
+				.lit(10)
 				.free().without().fov(0.82)
 				.at(0, s -> {
 					Actor one = s.actor(who);
@@ -253,7 +258,7 @@ public final class Endings {
 			film.shot(120, seat(0.9, 2.0, 0.2), Point.at(344.5, 94.0, 264.5), seat(0.8, 2.0, 0.5), Point.at(344.5, 94.0, 264.5))
 					.fov(0.62, 0.5)
 					.at(20, s -> s.effect("glow", new Vec3(344.5, 95.0, 264.5), 4.0))
-					.shot(96, seat(1.5, 2.0, 2.1), seat(0.0, 1.76, 1.2), seat(1.4, 2.0, 1.95), seat(0.0, 1.78, 1.2))
+					.shot(96, seat(0.86, 1.98, 2.9), seat(0.06, 1.72, 1.0), seat(0.74, 1.96, 2.7), seat(0.06, 1.74, 1.0))
 					.free().fov(0.72)
 					.say(16, NAMED, "m10.home.4");
 		} else {
@@ -270,7 +275,7 @@ public final class Endings {
 						s.effect("glow", new Vec3(344.5, 95.0, 264.5), 4.0);
 					})
 					.radio(84, "dax", "m10.home.7")
-					.shot(110, seat(1.5, 2.0, 2.1), seat(0.0, 1.76, 1.2), seat(1.4, 2.0, 1.95), seat(0.0, 1.78, 1.2))
+					.shot(110, seat(0.86, 1.98, 2.9), seat(0.06, 1.72, 1.0), seat(0.74, 1.96, 2.7), seat(0.06, 1.74, 1.0))
 					.free().fov(0.72)
 					.say(24, NAMED, "m10.home.4");
 		}
@@ -302,6 +307,7 @@ public final class Endings {
 				.stand(s -> ASIDE)
 				.music("none")
 				.shot(98, Point.at(686.6, 17.8, 391.0), Point.at(685.5, 17.35, 387.4), Point.at(686.1, 17.75, 390.7), Point.at(685.4, 17.35, 387.4))
+				.lit(10)
 				.fov(0.82).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
@@ -312,6 +318,7 @@ public final class Endings {
 				.say(22, NAMED, "m10.quay.1")
 				.at(76, s -> s.walk(s.actor("jorin"), new Where(Where.PLANET, GAP, 0.0F), 3.2, null))
 				.shot(110, Point.at(685.0, 18.3, 379.8), Point.at(687.9, 18.4, 382.6), Point.at(685.6, 18.2, 379.7), Point.at(687.9, 18.5, 382.6))
+				.lit(10)
 				.fov(0.84)
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
@@ -339,6 +346,7 @@ public final class Endings {
 				.show(30, s -> s.sound("voyage.lullaby_hum", GAP, 1.6F, 0.76F))
 				.say(64, who, "m10.quay." + who)
 				.shot(110, Point.at(689.4, 17.6, 378.6), Point.at(687.9, 18.5, 382.4), Point.at(689.0, 18.0, 379.4), Point.at(687.9, 18.6, 382.4))
+				.lit(10)
 				.fov(0.74)
 				.at(0, s -> s.actor("jorin").act("sing"))
 				.at(0, s -> {
@@ -400,12 +408,14 @@ public final class Endings {
 		return below("deep", elin)
 				.music("none")
 				.shot(84, Point.at(686.6, 18.5, 386.2), Point.at(683.9, 15.0, 391.4), Point.at(686.3, 18.4, 386.5), Point.at(683.9, 14.6, 391.8))
+				.lit(10)
 				.fov(0.86).free()
 				.at(0, s -> s.actor("jorin").act("nod"))
 				.at(40, s -> s.walk(s.actor("jorin"), Where.map(683.6, 13.0, 393.8, 200.0F), 1.0, null))
 				.show(30, s -> s.sound("voyage.breath", PLATE, 1.0F, 0.8F))
 				// Its head lies there like a step of the stairs. He walks up between the horns and turns round once more.
 				.shot(136, Point.at(677.0, 18.6, 387.0), Point.at(684.4, 14.6, 397.0), Point.at(677.6, 18.2, 388.0), Point.at(685.0, 16.0, 400.0))
+				.lit(9)
 				.free()
 				.at(0, s -> {
 					RingFilms.rests(s);
@@ -423,6 +433,7 @@ public final class Endings {
 				.show(84, s -> s.sound("voyage.breath", RingFilms.BROW, 1.4F, 0.8F))
 				// It takes him so gently that no wave runs.
 				.shot(176, Point.at(685.0, 17.3, 388.6), Point.at(685.0, 16.6, 401.0), Point.at(685.0, 18.0, 387.0), Point.at(685.0, 8.0, 402.0))
+				.lit(9)
 				.free().without().fov(0.8)
 				.at(12, s -> {
 					Vec3 brow = RingFilms.BROW;
@@ -437,6 +448,7 @@ public final class Endings {
 				.shot(70, Point.at(690.0, 26.0, 398.0), Point.at(690.0, 5.0, 398.2), Point.at(690.0, 24.0, 398.0), Point.at(690.0, 5.0, 398.2))
 				.free().grey(0.3)
 				.shot(150, Point.at(685.6, 18.1, 379.2), Point.at(688.1, 17.7, 382.6), Point.at(685.9, 18.0, 379.6), Point.at(688.1, 17.8, 382.6))
+				.lit(9)
 				.fov(0.8).free()
 				.at(16, s -> {
 					// Where the stone is missing stands one more of them; eleven, with one lamp's glass at his belt.
@@ -450,6 +462,7 @@ public final class Endings {
 				.show(70, s -> s.sound("voyage.lullaby_hum", GAP, 1.0F, 1.2F))
 				.at(100, s -> s.actor("m10.last").act("sing"))
 				.shot(120, Point.by(who, 0.7, 1.4, 2.4), Point.by(who, 0.0, 1.25, 0.0), Point.by(who, 0.4, 1.4, 2.2), Point.by(who, 0.0, 1.28, 0.0))
+				.lit(10)
 				.fov(0.84)
 				.say(16, who, "m10.deep." + who)
 				.shot(180, Point.at(Ring.X, 22.0, 350.0), Point.at(Ring.X, 18.0, 378.0), Point.at(Ring.X, 38.0, 336.0), Point.at(Ring.X, 15.0, 376.0))

@@ -311,6 +311,12 @@ public final class FilmPlayer {
 		return Mth.lerp(u, shot.fov, shot.fovEnd);
 	}
 
+	/** The lamp on those who are in the picture (0 to 15), none outside of a film. */
+	static int light(float partial) {
+		Film.Shot shot = running ? shot(partial) : null;
+		return shot == null ? 0 : shot.light;
+	}
+
 	/** Whether the player is seen from outside now. */
 	public static boolean outside(float partial) {
 		Film.Shot shot = running ? shot(partial) : null;

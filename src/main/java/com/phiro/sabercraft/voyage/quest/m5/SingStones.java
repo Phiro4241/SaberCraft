@@ -38,7 +38,7 @@ public final class SingStones {
 
 		Force.echo(s, "m5.walk", Where.of("ruin.echo.1"), e -> {
 			e.figure("ilyra", "ilyra", Where.of("ruin.echo.1").plus(0.6, 0.0, 1.0).facing(150.0F));
-			e.figure("small", "child:7", Where.of("ruin.echo.1").plus(-0.5, 0.0, 0.8).facing(170.0F));
+			e.figure("small", "child:9", Where.of("ruin.echo.1").plus(-0.5, 0.0, 0.8).facing(170.0F));
 			e.figure("boy", "child:2", Where.of("ruin.echo.1").plus(-1.4, 0.0, -1.3).facing(180.0F));
 			e.figure("girl", "child:4", Where.of("ruin.echo.1").plus(2.2, 0.0, -0.6).facing(140.0F));
 			e.at(1, x -> small(x, "echo.m5.walk.small", 0.72F));

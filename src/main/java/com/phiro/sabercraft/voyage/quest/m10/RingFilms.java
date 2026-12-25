@@ -240,16 +240,19 @@ public final class RingFilms {
 				})
 				.show(6, s -> s.sound("voyage.tone_far", new Vec3(X, 20.0, Z), 1.4F, 0.8F))
 				.shot(150, Point.at(687.6, 17.35, 357.4), Point.at(691.3, 17.35, 360.6), Point.at(688.2, 17.4, 357.2), Point.at(691.3, 17.4, 360.6))
+				.lit(9)
 				.fov(0.86)
 				.at(4, s -> s.actor("thorne").act("talk"))
 				.say(6, "thorne", "m10.awake.1")
 				.at(120, s -> s.actor("thorne").act(""))
 				.shot(150, Point.at(692.6, 17.6, 362.3), Point.at(689.7, 17.55, 360.4), Point.at(692.2, 17.6, 362.2), Point.at(689.7, 17.6, 360.4))
+				.lit(9)
 				.fov(0.74)
 				.at(2, s -> s.actor("jorin").act("talk"))
 				.say(4, "jorin", "m10.awake.2")
 				.at(126, s -> s.actor("jorin").act("listen"))
 				.shot(116, Point.at(689.2, 17.55, 358.6), Point.at(692.1, 17.5, 360.6), Point.at(689.5, 17.55, 358.5), Point.at(692.1, 17.5, 360.6))
+				.lit(9)
 				.fov(0.72)
 				.say(10, "thorne", "m10.awake.3")
 				.say(78, "jorin", "m10.awake.4")
@@ -260,10 +263,12 @@ public final class RingFilms {
 				.at(60, s -> s.walk(s.actor("jorin"), Where.map(690.1, 16.0, Z, -90.0F), 0.8, null))
 				.at(150, s -> s.actor("jorin").act("beckon"))
 				.shot(130, Point.at(689.1, 17.55, 358.7), Point.at(692.1, 17.5, 360.6), Point.at(689.4, 17.55, 358.6), Point.at(692.1, 17.5, 360.6))
+				.lit(9)
 				.fov(0.7)
 				.say(6, "thorne", "m10.awake.6")
 				.say(70, "jorin", "m10.awake.7")
 				.shot(132, Point.at(691.0, 17.75, 358.1), Point.at(691.05, 17.42, 360.5), Point.at(691.1, 17.7, 358.4), Point.at(691.0, 17.44, 360.5))
+				.lit(9)
 				.fov(0.62)
 				.at(30, s -> {
 					s.actor("thorne").hold("").act("beckon");
@@ -546,6 +551,7 @@ public final class RingFilms {
 				.show(40, s -> s.sound("voyage.sea_memory", null, 1.2F, 0.8F))
 				.show(120, s -> s.sound("voyage.breath", new Vec3(690.0, 24.0, 392.0), 2.0F, 0.4F))
 				.shot(134, Point.at(695.5, 17.0, 373.0), Point.at(693.4, 17.1, 369.4), Point.at(695.2, 17.0, 372.8), Point.at(693.4, 17.15, 369.4))
+				.lit(9)
 				.fov(0.74).free()
 				.at(0, s -> risen(s).act("look"))
 				.say(14, "jorin", "m10.rise.1")
@@ -572,6 +578,7 @@ public final class RingFilms {
 				.at(140, s -> s.dismiss("m10.isa"))
 				.show(140, s -> s.sound("voyage.lamp_out", Where.of("choir.thorne.seat").at(), 0.5F, 1.2F))
 				.shot(130, Point.at(691.7, 17.0, 367.5), Point.at(693.3, 17.1, 369.5), Point.at(691.3, 17.3, 367.0), Point.at(693.3, 17.4, 369.5))
+				.lit(10)
 				.fov(0.8).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
@@ -626,6 +633,7 @@ public final class RingFilms {
 				.show(26, s -> s.sound("voyage.pillar_sink", new Vec3(683.0, 14.0, 392.0), 2.0F, 0.7F))
 				.show(28, s -> s.shake(1.4, 40))
 				.shot(150, Point.at(684.9, 18.0, 386.2), Point.at(683.9, 14.2, 392.4), Point.at(684.8, 17.7, 387.0), Point.at(684.0, 14.8, 393.0))
+				.lit(9)
 				.fov(0.94).free().without()
 				.at(0, s -> {
 					Actor singer = risen(s);

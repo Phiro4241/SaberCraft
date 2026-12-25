@@ -234,6 +234,11 @@ public final class TalkScreen extends Screen {
 		open = Mth.clamp(open + (client.gui.screen() instanceof TalkScreen ? 1 : -1), 0, 10);
 	}
 
+	/** A little light on whoever one talks to, however dark it is. */
+	static int light(float partial) {
+		return Math.round(com.phiro.sabercraft.voyage.Film.LIGHT * Mth.lerp(partial, openBefore, open) / 10.0F);
+	}
+
 	/** The picture closes in a little while one talks. */
 	public static float fov(float partial) {
 		float in = Mth.lerp(partial, openBefore, open) / 10.0F;
