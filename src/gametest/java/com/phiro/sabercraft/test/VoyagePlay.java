@@ -1327,6 +1327,10 @@ public final class VoyagePlay {
 
 	/** Notes whoever near the player stands in a wall or over nothing (once each; no failure: some of it is meant). */
 	private void feet() {
+		if (!this.world.getServer().<Boolean>computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst()) != null)) {
+			return;
+		}
+
 		this.server(s -> {
 			for (com.phiro.sabercraft.voyage.Actor actor : s.actors()) {
 				if (!actor.place.equals(s.place()) || actor.pose != com.phiro.sabercraft.voyage.Actor.Pose.STAND || actor.walking() || actor.health <= 0.0F || actor.look.contains("prop:")
