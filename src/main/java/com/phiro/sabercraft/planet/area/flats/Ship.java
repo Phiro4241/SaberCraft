@@ -26,7 +26,7 @@ public final class Ship {
 	public static final double FRAME_FIRST = 31.0;
 	public static final double FRAME_EVERY = 4.4;
 	/** Windows of the great cabin and of the upper walk: every {@code WINDOW_EVERY} blocks, one block wide. */
-	public static final int WINDOW_ROW = 13;
+	public static final int WINDOW_ROW = 14;
 	public static final int WINDOW_ROW_UP = 18;
 
 	/** A part of it: from where to where, where its first point's axis is, the way it runs (degrees, 0 east, 90 south), what it lost of its level. */
@@ -207,10 +207,66 @@ public final class Ship {
 		return v > -DEEP * td && v < HIGH * th && a < wide(u, v) ? best : -best;
 	}
 
+	/** So deep inside the skin lies the smooth lining of the rooms: between them is room for the cells that keep light and people out. */
+	public static final double IN = 2.45;
+
+	/** The same at a place: the bridge's walls are thin (nothing to hide there: it is all windows). */
+	public static double in(double u) {
+		return u < BRIDGE ? 0.95 : IN;
+	}
+
+	/** The bulkhead behind the bridge. */
+	public static final double BRIDGE = 7.6;
+
+	/** How much further the lining lies in towards the nose, where the skin runs aslant. */
+	private static double slant(double u) {
+		double slope = u < 11.0 ? W * (taper(u + 0.5, 0) - taper(u - 0.5, 0)) : 0.0;
+		return Math.sqrt(1.0 + slope * slope * 0.6);
+	}
+
+	/** A point of the lining (side, height). */
+	public static double[] lining(double u, double row, int side, double in) {
+		double[] q = skin(u, row, 1, -in * slant(u));
+		return new double[] {Math.max(0.0, q[0]) * side, q[1]};
+	}
+
+	/** Half the width of a room at a height: where a point lies so deep inside. */
+	public static double half(double u, double v, double deep) {
+		if (depth(u, 0.0, v) < deep) {
+			return 0.0;
+		}
+
+		double a = 0.0;
+		double b = W;
+
+		for (int i = 0; i < 18; i++) {
+			double m = (a + b) / 2.0;
+
+			if (depth(u, m, v) >= deep) {
+				a = m;
+			} else {
+				b = m;
+			}
+		}
+
+		return a;
+	}
+
 	/** Holes in the skin: part, along, side, height, radius. The first ones were shot into it from outside, the others are rust and salt. */
 	private static final double[][] HOLES = {
 			{2, 75.4, 7.4, 1.2, 2.1}, {2, 71.6, 3.2, 8.0, 1.5}, {2, 60.6, 7.2, 2.6, 1.0}, {0, 21.4, 6.0, 5.0, 1.4},
 			{0, 17.6, -4.4, 6.6, 1.5}, {0, 4.6, -4.4, 2.0, 1.2}, {2, 66.4, -1.6, 9.2, 2.4}, {2, 77.6, -6.0, 4.4, 1.3}, {0, 14.4, 7.9, -2.0, 1.0}, {2, 59.0, -5.4, 5.0, 1.1}};
+
+	/** What is laid on the skin outside: along, row, size, 1: the ship's sign, 0: scorched. */
+	public static final double[][] MARKS = {{16.0, 17.2, 4.4, 1}, {75.4, 13.2, 6.0, 0}, {72.0, 10.6, 2.4, 0}, {69.6, 12.4, 1.8, 0}, {77.2, 9.4, 2.0, 0}, {66.4, 17.6, 2.2, 0}, {59.6, 15.8, 2.6, 0},
+			{74.0, 17.0, 1.6, 0}};
+
+	/** Where such a picture's prop stands: outside before it. */
+	public static Vec3 markFoot(Part p, int index, int side) {
+		double[] at = MARKS[index];
+		double[] f = skin(at[0], at[1], side, 0.9);
+		return p.at(at[0], f[0], f[1]).subtract(0.0, at[2] * 0.7, 0.0);
+	}
 
 	private static double wild(double s, double v) {
 		return 1.6 * Math.sin(s * 0.9 + v * 0.7) + 1.1 * Math.sin(v * 1.7 - s * 0.6) + 0.5 * Math.sin(s * 2.9 + v * 2.3);

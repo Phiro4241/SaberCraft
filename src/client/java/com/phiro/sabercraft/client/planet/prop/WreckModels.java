@@ -25,6 +25,8 @@ final class WreckModels {
 	}
 
 	static void init() {
+		LiningModels.init();
+		WreckThings.init();
 		PropModels.add("wreck_skin", Kit.of(WreckModels::skin));
 		PropModels.add("wreck_frame", Kit.of(WreckModels::frame));
 		PropModels.add("wreck_bay", Kit.of(WreckModels::bay));
