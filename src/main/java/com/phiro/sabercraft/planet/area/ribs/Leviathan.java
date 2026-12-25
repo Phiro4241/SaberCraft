@@ -144,19 +144,24 @@ public final class Leviathan {
 		Vec3 mid = rib(rib, side, (piece + 0.5) / RIB_PIECES);
 		Vec3 end = rib(rib, side, (piece + 1.0) / RIB_PIECES);
 		Vec3 right = right(ribAt(rib)).scale(side * 1.8);
-		return new Vec3(Math.floor(mid.x + right.x) + 0.5, Math.floor(Math.min(end.y, mid.y) - 0.6), Math.floor(mid.z + right.z) + 0.5);
+		return new Vec3(Math.floor(mid.x + right.x) + 0.5, Math.max(FLOOR, Math.floor(Math.min(end.y, mid.y) - 0.6)), Math.floor(mid.z + right.z) + 0.5);
 	}
 
 	/** How high the blade on a vertebra stands. */
 	public static double blade(int vertebra) {
 		double t = vertebra / (double) vertebrae();
 		double chance = Noise.hash(vertebra, 9, 9, 375);
+		// (Where the lookout stands they were cut off.)
+		if (Math.abs(vertebra * STEP + 1.5 - 43.0) < 3.5) {
+			return 0.0;
+		}
+
 		return chance < 0.14 ? 0.0 : (1.0 + 1.5 * Math.sin(Math.PI * Math.min(1.0, t * 1.5))) * Noise.lerp(Noise.smooth(0.5, 0.95, t), 1.0, 0.25) * (0.8 + chance * 0.4);
 	}
 
 	public static Vec3 vertebraFoot(int vertebra) {
 		double a = vertebra * STEP + 1.5;
 		Vec3 at = spine(a);
-		return new Vec3(Math.floor(at.x) + 0.5, Math.floor(at.y - body(a) - 0.6), Math.floor(at.z) + 0.5);
+		return new Vec3(Math.floor(at.x) + 0.5, Math.max(FLOOR, Math.floor(at.y - body(a) - 0.6)), Math.floor(at.z) + 0.5);
 	}
 }

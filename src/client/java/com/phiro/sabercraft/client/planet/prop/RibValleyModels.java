@@ -7,5 +7,7 @@ final class RibValleyModels {
 
 	static void init() {
 		BoneModels.init();
+		SkullModels.init();
+		RibThings.init();
 	}
 }

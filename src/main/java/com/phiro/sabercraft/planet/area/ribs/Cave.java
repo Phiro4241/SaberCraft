@@ -31,7 +31,7 @@ final class Cave {
 
 	private static BlockState wall(int x, int y, int z) {
 		double n = Plain.at(x, y, z);
-		return n > 0.34 ? OsmaraBlocks.BONE.state() : n < -0.36 ? OsmaraBlocks.SHELFSTONE_BAND.state() : Noise.hash(x, y, z, 380) < 0.2F ? OsmaraBlocks.DEEP_SILT.state() : OsmaraBlocks.SHELFSTONE_DARK.state();
+		return n > 0.34 && y < 41 ? Noise.hash(x, y, z, 383) < 0.12F ? OsmaraBlocks.KELPSTONE_LIT.state() : OsmaraBlocks.KELPSTONE.state() : n < -0.3 ? OsmaraBlocks.SHELFSTONE_BAND.state() : Noise.hash(x, y, z, 380) < 0.62F ? OsmaraBlocks.SHELFSTONE.state() : OsmaraBlocks.SHELFSTONE_DARK.state();
 	}
 
 	private static BlockState floor(int x, int y, int z) {

@@ -4,7 +4,7 @@ import org.joml.Vector3f;
 
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.OutpostsTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.area.ribs.Leviathan;
@@ -57,7 +57,7 @@ final class BoneModels {
 			}
 
 			run = u0 + length;
-			k.mat(CommonTiles.BONE, colours[Math.min(j, colours.length - 1)]);
+			k.mat(OutpostsTiles.BONE_OLD, colours[Math.min(j, colours.length - 1)]);
 
 			for (int i = 0; i < count; i++) {
 				int t = (i + 1) % count;
@@ -98,7 +98,7 @@ final class BoneModels {
 			// The broken end: rough, spongy.
 			Vec3 mid = Leviathan.rib(rib, side, whole - 0.004);
 			Vec3[] last = rings[steps];
-			k.mat(CommonTiles.BONE, 0xFF8C7A5E);
+			k.mat(OutpostsTiles.BONE_BREAK, 0xFFE0D0B4);
 			k.b.twoSided(true);
 
 			for (int i = 0; i < count; i++) {
@@ -148,7 +148,7 @@ final class BoneModels {
 		for (int end = 0; end < 2; end++) {
 			Vec3[] ring = rings[end == 0 ? 0 : form.length - 1];
 			Vec3 cup = mid.add(way.scale((end == 0 ? -1 : 1) * (half - 0.22)));
-			k.mat(CommonTiles.BONE, DEEP);
+			k.mat(OutpostsTiles.BONE_BREAK, 0xFFE2DCD2);
 
 			for (int i = 0; i < count; i++) {
 				Vec3 p = ring[i];
@@ -204,7 +204,7 @@ final class BoneModels {
 		int[] colours = {OLD, Kit.mix(PALE, OLD, 0.4), PALE};
 		hull(k, rings, foot, colours, 1.6);
 		Vec3 tip = root.add(out.scale(long1 * 1.03));
-		k.mat(CommonTiles.BONE, PALE);
+		k.mat(OutpostsTiles.BONE_OLD, PALE);
 
 		for (int i = 0; i < 8; i++) {
 			k.quad(local(tip, foot), local(rings[3][i], foot), local(rings[3][(i + 1) % 8], foot), local(tip, foot), 0, 0, 0.4, 0.4);

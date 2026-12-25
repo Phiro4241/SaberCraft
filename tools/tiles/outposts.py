@@ -184,7 +184,7 @@ def _():
         for i in range(l):
             if r.random() < 0.16:
                 y += int(r.integers(-1, 2))
-            img[y % 64, (x + i) % 64, :3] *= 0.66
+            img[y % 64, (x + i) % 64, :3] *= 0.79
             img[(y + 1) % 64, (x + i) % 64, :3] *= 1.05
     for _ in range(26):
         x, y = r.integers(0, 64, 2)
@@ -194,11 +194,19 @@ def _():
 
 @tile("bone_break", "the inside of a broken bone: a rim, then sponge")
 def _():
-    best, second, _w = cells(9335, 90)
-    img = rough((186, 158, 116), 9336, 0.12, 0.08)
-    holes = np.clip((second - best) / 3.0, 0, 1)
-    mul(img, 0.45 + 0.65 * (1 - holes))
-    return img
+    img = solid((226, 210, 178))
+    n = soft(9336, 3)
+    m = soft(9337, 6)
+    mul(img, steps(0.9 + n * 0.2, 24))
+    r = rng(9338)
+    for _ in range(150):
+        x, y, s = int(r.integers(0, 64)), int(r.integers(0, 64)), int(r.integers(1, 4))
+        k = 0.62 + r.random() * 0.22
+        for a in range(s):
+            for c in range(s):
+                img[(y + a) % 64, (x + c) % 64, :3] *= k
+    blend(img, (170, 136, 92), np.clip(m - 0.55, 0, 1) * 1.2)
+    return np.clip(img, 0, 1)
 
 
 @tile("tooth", "a tooth: ivory at its tip (top), brown at its root")
