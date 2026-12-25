@@ -1,5 +1,5 @@
 # Other mornings: he stayed there; he went; who is dead, who is gone.
-enter m10.morning c2.taken.wenna,c2.jorin.quay,c2.hale.left,c2.hale.dead,c2.oswin.dead,c2.mira.gone,c2.mother.killed,c2.ilyra.blame,skills
+enter m10.morning c2.taken.wenna,c2.jorin.quay,c2.hale.left,c2.hale.dead,c2.oswin.dead,c2.mira.left,c2.mother.killed,c2.ilyra.blame,skills
 lang en
 wait 80; at 339.4 86 266.4 -80 10; wait 20; shot mAk_1
 look @wenna; talk wenna; wait 40; shot mAk_2; through 1 1 1

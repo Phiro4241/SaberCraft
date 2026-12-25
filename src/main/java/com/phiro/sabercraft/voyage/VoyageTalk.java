@@ -178,7 +178,7 @@ final class VoyageTalk {
 		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && say.voice() == Script.Voice.HERE ? speaker.id : 0);
 
 		if (!this.people.isEmpty()) {
-			Actor partner = this.session.actor(this.people.getFirst());
+			Actor partner = this.session.actor((this.here.isEmpty() ? this.people : this.here).getFirst());
 			tag.putInt("partner", partner == null || !partner.place.equals(this.session.place()) ? 0 : partner.id);
 		}
 

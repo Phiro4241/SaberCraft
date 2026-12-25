@@ -1,6 +1,6 @@
 # The tenth mission from the quay to the last page: quay (nothing opened, some lost)
 normal
-enter m10.farewell c2.hale.left,c2.hale.dead,c2.oswin.dead,c2.mira.gone,c2.taken.wenna,c2.mother.killed,c2.thorne.seal,c2.fleet.refuse,c2.ilyra.blame,skills
+enter m10.farewell c2.hale.left,c2.hale.dead,c2.oswin.dead,c2.mira.left,c2.taken.wenna,c2.mother.killed,c2.thorne.seal,c2.fleet.refuse,c2.ilyra.blame,skills
 lang en
 wait 60
 tp town.quay.lamp -5 0 -1; look @sefa; talk sefa; wait 20; through 1 1 1 1
