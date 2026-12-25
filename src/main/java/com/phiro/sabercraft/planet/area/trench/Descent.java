@@ -136,6 +136,8 @@ public final class Descent {
 		c.prop("table_plank", 633.0, TOP, 301.5, 90);
 		c.prop("stool", 634.3, TOP, 301.0, 40);
 		Building.lamp(c, "lantern", 633.0, TOP + 0.8, 302.2, 30);
+		// (Somebody always puts one down by the winch: whoever sits there at night has a face.)
+		Building.lamp(c, "lantern", 645.3, TOP, 312.3, -20);
 		c.prop("stove_iron", 632.0, TOP, 298.2, -45);
 		c.prop("bed_bunk", 632.2, TOP, 316.2, 0);
 		c.prop("sacks", 644.4, TOP, 298.0, 200, 2);

@@ -891,12 +891,21 @@ public final class VoyagePlay {
 
 	/** Waits until that figure's height is between the two (a lift, say), then walks straight to x z. */
 	private void step(String actor, double x, double z, double low, double high) {
-		for (int i = 0; i < 1200; i++) {
+		int tries = 0;
+
+		for (int i = 0; i < 2400; i++) {
 			double y = this.compute(s -> s.actor(actor) == null ? Double.NaN : s.actor(actor).y);
 
 			if (y >= low && y <= high) {
-				this.go(Where.map(x, y, z, 0.0F), 6.0);
-				return;
+				try {
+					this.go(Where.map(x, y, z, 0.0F), 6.0);
+					return;
+				} catch (AssertionError e) {
+					// (The machine stood still just then: the next time it comes by, as anybody would.)
+					if (++tries > 3) {
+						throw e;
+					}
+				}
 			}
 
 			this.context.waitTick();

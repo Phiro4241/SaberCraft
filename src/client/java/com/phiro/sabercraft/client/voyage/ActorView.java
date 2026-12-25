@@ -85,6 +85,25 @@ public final class ActorView {
 		return this.now.act();
 	}
 
+	/** How high the face is, as they stand, sit or kneel just now. */
+	public double face() {
+		Actor.Pose posture = this.pose != Actor.Pose.STAND ? this.pose : switch (this.act()) {
+			case "sit_floor" -> Actor.Pose.GROUND;
+			case "pray", "scrub", "kneelhurt" -> Actor.Pose.KNEEL;
+			case "cower" -> Actor.Pose.CROUCH;
+			default -> Actor.Pose.STAND;
+		};
+
+		return this.def.height() * this.def.scale() * switch (posture) {
+			case SIT -> 0.66;
+			case KNEEL, DOWN -> 0.62;
+			case CROUCH -> 0.7;
+			case GROUND -> 0.52;
+			case LIE -> 0.2;
+			default -> 0.86;
+		};
+	}
+
 	public String held() {
 		return this.now.held();
 	}

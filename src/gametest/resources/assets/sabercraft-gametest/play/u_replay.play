@@ -37,7 +37,7 @@ wait 60; skip; wait 40; ui replay m5
 expect at:m5.morning, m5.ring=0, m5.mirrors=0
 stage m5.light; wait 40; expect at:m5.light, m5.mirrors=0
 # (Out of the chapter in the middle of it, and on again.)
-quit; wait 40; ui chapters; ui press chapters; ui press missions.2; ui press mission.m5; wait 5; shot uR_ch3; ui press play; wait 80
+quit; wait 40; ui chapters; ui press missions.2; ui press mission.m5; wait 5; shot uR_ch3; ui press play; wait 80
 ui replay m5; expect at:m5.light
 ui finish m5; wait 100; ui replay -; expect chapter2.done
 ui chapters; ui press chapters; ui press missions.2; ui press mission.m10; wait 5; ui press play

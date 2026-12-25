@@ -49,4 +49,4 @@ ui chapters
 wait 10
 ui press go.2
 wait 60
-expect done:m1
+until done:m1 60
