@@ -39,6 +39,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
  * --tilt t                               how far from above the next props are seen (0.55; 1: steep)
+ * --sample area class#method             first builds a static method(Canvas) into an area (to try something out)
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --check                                builds everything, reports, looks for faults
  * </pre>
@@ -132,12 +133,41 @@ public final class PlanetPreview {
 					}, args[++i]);
 					done(args[i], start);
 				}
+				case "--sample" -> {
+					// Builds something into an area's work after the area is done: --sample town package.Class#method (static, takes a Canvas).
+					String id = args[++i];
+					String[] parts = args[++i].split("#");
+					sample(id, Class.forName(parts[0]).getMethod(parts[1], com.phiro.sabercraft.planet.Canvas.class));
+				}
 				case "--check" -> code = PlanetCheck.run();
 				default -> throw new IllegalArgumentException(args[i]);
 			}
 		}
 
 		System.exit(code);
+	}
+
+	private static void sample(String id, Method method) throws ReflectiveOperationException {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+
+		for (int i = 0; i < map.areas().size(); i++) {
+			if (map.areas().get(i).id().equals(id)) {
+				Method built = OsmaraMap.class.getDeclaredMethod("built", int.class);
+				built.setAccessible(true);
+				Object own = built.invoke(map, i);
+				var maker = com.phiro.sabercraft.planet.Canvas.class.getDeclaredConstructors()[0];
+				maker.setAccessible(true);
+				method.invoke(null, maker.newInstance(map, own, map.areas().get(i)));
+				// The names were gathered before: gather them again, now with the sample's props.
+				var names = OsmaraMap.class.getDeclaredField("names");
+				names.setAccessible(true);
+				names.set(map, null);
+				return;
+			}
+		}
+
+		throw new IllegalArgumentException("No area " + id);
 	}
 
 	private static void done(String out, long start) {
