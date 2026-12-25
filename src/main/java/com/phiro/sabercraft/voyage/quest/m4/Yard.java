@@ -127,6 +127,10 @@ public final class Yard {
 	/** Beaten, on one knee, the hammer beside him. */
 	public static void kneels(VoyageSession s) {
 		Actor actor = s.cast("stroud", Where.of("fort.yard.middle").facing(s.pos().x < 408.0 ? 90.0F : -90.0F));
+		// (No enemy any more: one can speak to him.)
+		actor.brain = null;
+		actor.side = Actor.Side.NEUTRAL;
+		actor.health = Math.max(1.0F, actor.health);
 		actor.pose = Actor.Pose.KNEEL;
 		actor.act("kneelhurt");
 	}

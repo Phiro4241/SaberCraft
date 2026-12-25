@@ -48,7 +48,7 @@ public final class Mission4 {
 			s.sound("voyage.ui_item");
 		});
 		Hooks.on("m4.parted", s -> s.walk("hale", "fort.cells.stair", 1.9, () -> s.dismiss("hale")));
-		Quest quest = Quest.main(4, ID).reward(s -> {
+		Quest quest = Quest.main(4, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});

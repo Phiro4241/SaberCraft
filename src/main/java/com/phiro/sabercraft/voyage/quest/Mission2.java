@@ -19,7 +19,7 @@ public final class Mission2 {
 	}
 
 	public static @Nullable Quest quest() {
-		Quest quest = Quest.main(2, ID).reward(s -> {
+		Quest quest = Quest.main(2, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});

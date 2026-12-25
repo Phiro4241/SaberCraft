@@ -29,7 +29,7 @@ public final class Mission3 {
 	public static Quest quest() {
 		Traces.init();
 		Bridge.init();
-		Quest quest = Quest.main(3, ID).reward(s -> {
+		Quest quest = Quest.main(3, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});
@@ -91,7 +91,7 @@ public final class Mission3 {
 
 		// (Only if nobody opened her door, back then.)
 		quest.stage("tamsin")
-				.at("wreck.nave")
+				.at(s -> Ridge.ground(420.0, 578.0, 57.0))
 				.held()
 				.hour(11.0, true).weather(0.0F)
 				.music("none")
@@ -109,6 +109,9 @@ public final class Mission3 {
 				.tick(s -> {
 					if (s.has("m3.tamsin.met") && !s.talking()) {
 						s.go(ID, "search");
+					} else if (!s.talking() && s.age() > 60 && s.every("tmp.asks", 60) && s.actor("tamsin").distance(s.pos()) < 20.0) {
+						// (Cut short by something: she is not done with whoever stands there.)
+						s.talk("m3.tamsin", "tamsin");
 					}
 				})
 				.until(s -> false);

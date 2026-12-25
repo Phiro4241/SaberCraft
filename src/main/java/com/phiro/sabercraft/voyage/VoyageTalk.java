@@ -12,6 +12,8 @@ import org.jspecify.annotations.Nullable;
 final class VoyageTalk {
 	/** Lines worked through at once without one being said: the script goes round in circles. */
 	private static final int CIRCLES = 200;
+	/** Who is farther away than this is not here (but may well be on the comlink). */
+	private static final double HERE = 24.0;
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
@@ -21,6 +23,8 @@ final class VoyageTalk {
 	private Script.@Nullable Say line;
 	private List<Script.Answer> shown = List.of();
 	private boolean over;
+	/** Those of the people who really stand here; the others are somewhere else and only heard. */
+	private final List<String> here = new ArrayList<>();
 
 	VoyageTalk(VoyageSession session, Script.Talk talk, List<String> people, @Nullable Runnable then) {
 		this.session = session;
@@ -33,10 +37,21 @@ final class VoyageTalk {
 		return this.people.contains(key);
 	}
 
+	/** Whether an actor is in the same place and near enough. */
+	private boolean about(@Nullable Actor actor, double most) {
+		return actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) <= most;
+	}
+
 	void begin() {
 		Vec3 feet = this.session.pos();
 
 		for (String key : this.people) {
+			if (this.about(this.session.actor(key), HERE + 8.0)) {
+				this.here.add(key);
+			}
+		}
+
+		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
 
 			if (actor != null && !actor.down()) {
@@ -59,7 +74,7 @@ final class VoyageTalk {
 	}
 
 	void tick() {
-		for (String key : this.people) {
+		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
 
 			if (actor != null && !actor.down() && actor.attentive) {
@@ -68,10 +83,10 @@ final class VoyageTalk {
 		}
 
 		// Taken away (put in another place by something else): it is over.
-		for (String key : this.people) {
+		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > 24.0) {
+			if (actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > HERE + 12.0) {
 				this.close(true);
 				return;
 			}
@@ -154,11 +169,11 @@ final class VoyageTalk {
 		tag.putString("name", speaker != null && !speaker.name.isEmpty() ? speaker.name : say.speaker().isEmpty() ? "" : "who." + say.speaker());
 		tag.putString("voice", say.voice().name());
 		tag.putInt("line", say.number());
-		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && say.voice() == Script.Voice.HERE ? speaker.id : 0);
+		tag.putInt("actor", speaker != null && this.about(speaker, HERE + 12.0) && say.voice() == Script.Voice.HERE ? speaker.id : 0);
 
 		if (!this.people.isEmpty()) {
 			Actor partner = this.session.actor(this.people.getFirst());
-			tag.putInt("partner", partner == null || !partner.place.equals(this.session.place()) ? 0 : partner.id);
+			tag.putInt("partner", partner != null && this.about(partner, HERE + 12.0) ? partner.id : 0);
 		}
 
 		ListTag answers = new ListTag();
@@ -174,7 +189,7 @@ final class VoyageTalk {
 
 		tag.put("answers", answers);
 
-		for (String key : this.people) {
+		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
 
 			if (actor != null && actor.pose == Actor.Pose.STAND && (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen"))) {

@@ -19,7 +19,7 @@ public final class Mission1 {
 	}
 
 	public static Quest quest() {
-		Quest quest = Quest.main(1, ID).reward(s -> {
+		Quest quest = Quest.main(1, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});
