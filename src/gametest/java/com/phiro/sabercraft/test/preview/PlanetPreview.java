@@ -49,6 +49,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --zoom f                               models f times as large
  * --air weather[,seconds]                the air as the game paints it (needs a screen: xvfb-run -a pv.sh ...)
  * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
+ * --marks file                           writes every mark: name x y z yaw
  * --check                                builds everything, reports, looks for faults
  * </pre>
  */
@@ -182,6 +183,16 @@ public final class PlanetPreview {
 					done(args[i], start);
 				}
 				case "--bench" -> ActorSheet.bench(args[++i].split(","), 400);
+				case "--marks" -> {
+					List<String> lines = new java.util.ArrayList<>();
+
+					for (OsmaraMap.Mark mark : OsmaraMap.get().marks()) {
+						lines.add(String.format(java.util.Locale.ROOT, "%s %.1f %.1f %.1f %.0f", mark.name(), mark.x(), mark.y(), mark.z(), mark.yaw()));
+					}
+
+					java.util.Collections.sort(lines);
+					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
+				}
 				case "--check" -> code = PlanetCheck.run();
 				default -> throw new IllegalArgumentException(args[i]);
 			}
