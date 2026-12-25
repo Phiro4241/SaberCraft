@@ -10,11 +10,15 @@ import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.quest.Sit;
 
 /** Phase 34: the way up, the room with two chairs, three seconds in which there is nothing, and what is decided after them. */
 public final class Tea {
 	/** How long it is quiet. */
 	public static final int SILENCE = 62;
+
+	/** The top of it. */
+	private static final Where SEAT = Where.map(669.9, 158.5, 72.9, 90.0F);
 
 	private Tea() {
 	}
@@ -25,7 +29,9 @@ public final class Tea {
 	}
 
 	static void sit(VoyageSession s) {
-		s.tp(chair());
+		s.set("m9.sat");
+		Sit.down(s, SEAT);
+		s.sound("voyage.cloth_flap", null, 0.35F, 1.2F);
 	}
 
 	/** She, on her chair, a cup in the hand. */
@@ -90,6 +96,7 @@ public final class Tea {
 				.enter(s -> {
 					room(s);
 					host(s);
+					s.unset("m9.sat");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));
 					s.spot("m9.photo", new Vec3(663.2, 159.3, 76.4)).text("m9.photo").secret();
 				})
@@ -121,9 +128,15 @@ public final class Tea {
 					thorne.hold("").act("listen");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));
 					Kit.fit(s);
+
+					if (s.has("m9.sat") && !Sit.sits(s)) {
+						Sit.down(s, SEAT);
+					}
+
 					s.after(10, () -> s.hint("hint.m9.draw"));
 				})
-				.tick(Tea::quiet);
+				.tick(Tea::quiet)
+				.leave(Sit::up);
 	}
 
 	private static final class Quiet {

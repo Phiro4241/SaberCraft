@@ -153,7 +153,7 @@ public final class Mission5 {
 				})
 				.tick(Mission5::woods)
 				.part("camp", "m5.camp")
-				.until(s -> s.near("ruin.gate.in", 4.0));
+				.until(s -> s.near("ruin.gate.in", 4.0) || s.near("ruin.hall1", 9.0));
 
 		// --- The halls ----------------------------------------------------------------------------------------------------------------
 

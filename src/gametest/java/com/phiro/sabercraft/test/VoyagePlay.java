@@ -187,7 +187,10 @@ public final class VoyagePlay {
 			Sparse.full(true);
 			this.context.waitTicks(3);
 
-			for (int i = 0; i < 12 && !this.context.computeOnClient(client -> client.levelRenderer.hasRenderedAllSections()); i++) {
+			boolean film = this.context.computeOnClient(client -> FilmPlayer.running());
+
+			for (int i = 0; i < (film ? 12 : 80) && !this.context.computeOnClient(client -> !(client.gui.screen() instanceof net.minecraft.client.gui.screens.LevelLoadingScreen)
+					&& client.levelRenderer.hasRenderedAllSections()); i++) {
 				this.context.waitTick();
 			}
 		}
