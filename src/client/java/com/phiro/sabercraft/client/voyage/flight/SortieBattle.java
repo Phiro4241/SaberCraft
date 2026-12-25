@@ -1987,9 +1987,10 @@ final class SortieBattle extends PilotBattle {
 			return;
 		}
 
-		// They breathe one after the other.
+		// They breathe one after the other; the last one, alone, is short of breath and hardly shuts any more.
 		double t = ((this.stageTime + ship.number * 41.0) % 164.0) / 164.0;
-		float open = (float) Mth.clamp(Math.min((t - 0.08) / 0.09, (0.60 - t) / 0.09), 0.0, 1.0);
+		double shut = this.count(x -> x.kind == Ship.Kind.REED && x.number < 9) == 1 ? 0.86 : 0.60;
+		float open = (float) Mth.clamp(Math.min((t - 0.08) / 0.09, (shut - t) / 0.09), 0.0, 1.0);
 
 		if (ship.open < 0.05F && open >= 0.05F && this.hall()) {
 			this.out.sound("voyage.stone_" + (ship.number + 1), ship.pos(), 1.8, 0.75);
