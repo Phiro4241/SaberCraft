@@ -58,7 +58,7 @@ public final class Buckets {
 
 	private static void put(VoyageSession s, Kept kept, int i) {
 		Where where = place(kept.at[i]);
-		thing(s, "s6.bucket." + i, "prop:bucket:" + (i == kept.crab ? 1 : i % 2 * 2), where);
+		thing(s, "s6.bucket." + i, "prop:bucket:3", where);
 		s.spot("s6.bucket." + i, where.at().add(0.0, 0.35, 0.0)).text("s6.bucket").radius(0.5F).reach(3.2F).hold(8).then(x -> lift(x, i));
 	}
 
@@ -163,7 +163,7 @@ public final class Buckets {
 		}
 
 		crab(s, new Where(Where.PLANET, at, Where.look(at, s.pos())));
-		thing(s, "s6.bucket.off", "prop:bucket:1", new Where(Where.PLANET, at.add(0.9, 0.0, 0.3), 70.0F)).roll = 90.0F;
+		thing(s, "s6.bucket.off", "prop:bucket:3", new Where(Where.PLANET, at.add(0.9, 0.17, 0.3), 70.0F)).roll = 90.0F;
 		s.sound("voyage.crab_wake", at, 0.9F, 1.8F);
 		s.effect("saltburst", at, 0.4);
 		Finds.say(s, "s6.c.found");
@@ -172,7 +172,7 @@ public final class Buckets {
 
 	/** Small, pink and without a house. */
 	static Actor crab(VoyageSession s, Where where) {
-		Actor crab = s.cast("s6.crab", "crab", where);
+		Actor crab = s.cast("s6.crab", "crab:bare", where);
 		crab.scale = 0.34F;
 		crab.radius = 0.3F;
 		crab.height = 0.4F;
@@ -183,7 +183,7 @@ public final class Buckets {
 
 	/** What it wears by now, on its back; follows it. */
 	static void wears(VoyageSession s, @Nullable Actor crab) {
-		String look = s.has("s6.c.helmet") ? "prop:dive_helmet" : s.has("s6.c.pot") ? "prop:soup_pot:1" : s.has("s6.c.bucket") ? "prop:bucket:1" : "";
+		String look = s.has("s6.c.helmet") ? "prop:dive_helmet" : s.has("s6.c.pot") ? "prop:soup_pot:34" : s.has("s6.c.bucket") ? "prop:bucket:3" : "";
 
 		if (crab == null || look.isEmpty()) {
 			return;
@@ -193,7 +193,7 @@ public final class Buckets {
 
 		if (shell == null) {
 			shell = thing(s, "s6.crab.shell", look, crab.where());
-			shell.scale = s.has("s6.c.helmet") ? 0.85F : 1.0F;
+			shell.scale = s.has("s6.c.helmet") ? 0.85F : s.has("s6.c.pot") ? 1.2F : 1.1F;
 		}
 
 		shell.at(new Where(crab.place, crab.pos().add(0.0, 0.1 + 0.02 * Math.sin(s.time() * 0.35), 0.0), crab.yaw + 180.0F));
@@ -203,7 +203,7 @@ public final class Buckets {
 
 	public static void scene(VoyageSession s) {
 		crab(s, new Where(Where.PLANET, SITS, 180.0F));
-		thing(s, "s6.bucket.off", "prop:bucket:1", new Where(Where.PLANET, SITS.add(0.8, 0.0, 0.2), 70.0F)).roll = 90.0F;
+		thing(s, "s6.bucket.off", "prop:bucket:3", new Where(Where.PLANET, SITS.add(0.8, 0.17, 0.2), 70.0F)).roll = 90.0F;
 		s.cast("bexa", Where.map(273.4, 87.0, 246.6, -140.0F)).act("crossed").hold("");
 		s.cast("nilo", Where.map(277.5, 87.0, 246.9, 140.0F)).act("think").hold("lantern");
 	}
@@ -211,7 +211,7 @@ public final class Buckets {
 	/** Three houses to choose from. */
 	public static void things(VoyageSession s) {
 		thing(s, "s6.shell.helmet", "prop:dive_helmet", new Where(Where.PLANET, SITS.add(-0.9, 0.0, -0.9), 180.0F));
-		thing(s, "s6.shell.pot", "prop:soup_pot:1", new Where(Where.PLANET, SITS.add(0.1, 0.0, -1.1), 20.0F));
+		thing(s, "s6.shell.pot", "prop:soup_pot:31", new Where(Where.PLANET, SITS.add(0.1, 0.0, -1.1), 20.0F));
 		s.sound("voyage.cup_down", SITS, 0.8F, 0.6F);
 	}
 

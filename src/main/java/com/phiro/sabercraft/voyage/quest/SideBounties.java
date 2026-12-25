@@ -48,6 +48,10 @@ public final class SideBounties {
 				.goal("@hesk")
 				.enter(s -> s.cast("hesk", "town.market.hesk").act("read").hold("datapad"))
 				.tick(s -> {
+					if (s.every("s6.tidy", 40)) {
+						tidy(s, 30.0);
+					}
+
 					// Whoever comes with something new is spoken to.
 					if (!s.has("tmp.s6.spoken") && s.actor("hesk") instanceof Actor hesk && s.near(hesk.pos(), 4.2) && !s.talking() && !s.filming() && s.age() > 12) {
 						String said = broker(s);
@@ -82,6 +86,15 @@ public final class SideBounties {
 	private static void goesOn(VoyageSession s, String said) {
 		if (s.at("s6.board") && !broker(s).equals(said)) {
 			s.after(30, () -> s.unset("tmp.s6.spoken"));
+		}
+	}
+
+	/** Everybody and everything of a hunt that is over goes home, as soon as one is far enough away. */
+	private static void tidy(VoyageSession s, double off) {
+		for (Actor actor : List.copyOf(s.actors())) {
+			if (actor.quest.equals(ID) && !actor.key.equals("hesk") && !actor.walking() && !s.near(actor.pos(), off)) {
+				s.dismiss(actor.key);
+			}
 		}
 	}
 
@@ -308,6 +321,7 @@ public final class SideBounties {
 					s.after(20, () -> s.fade(14, 44, 20, "s6.morning"));
 					s.after(36, () -> {
 						s.hour(8.6);
+						tidy(s, 0.0);
 						s.tp(MORNING);
 						over(s, "c");
 					});
@@ -339,7 +353,10 @@ public final class SideBounties {
 				.goal("@denn")
 				.enter(s -> s.cast("denn", s.done("m8") || s.has("c2.denn.free") ? Where.map(292.4, 86.0, 262.4, 60.0F) : Where.of("town.checkpoint.guard1")))
 				.talk("denn", "s6.client")
-				.leave(s -> s.set("s6.d.done"));
+				.leave(s -> {
+					s.set("s6.d.done");
+					s.dismiss("denn");
+				});
 	}
 
 	private static void hooks() {

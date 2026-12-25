@@ -596,7 +596,22 @@ final class HomeKitchen {
 	/** The pot in the middle of the table, soup in it, a ladle, bowls. */
 	private static void soupPot(Kit k) {
 		int kind = k.kind(3);
+
+		// (From 30 on: nothing in it; from 33 on it stands on its head as well.)
+		if (k.v >= 33) {
+			k.at(0, 0.2, 0, 0, 180, 0);
+		}
+
 		pot(k, 0.18, 0.2, kind == 1 ? HomeTiles.ENAMEL : kind == 0 ? HomeTiles.COPPER : CommonTiles.IRON, kind == 1 ? 0xFF7C9CB8 : 0xFFFFFFFF);
+
+		if (k.v >= 33) {
+			k.mat(kind == 1 ? HomeTiles.ENAMEL : kind == 0 ? HomeTiles.COPPER : CommonTiles.IRON, kind == 1 ? 0xFF6C8AA4 : 0xFFE0E0E0).disc(0, 0.0, 0, 0.16, 12, false).end();
+		}
+
+		if (k.v >= 30) {
+			return;
+		}
+
 		k.mat(HomeTiles.SOUP).disc(0, 0.165, 0, 0.17, 12, true);
 		k.mat(CommonTiles.STEEL).bar(0.05, 0.12, 0.03, 0.2, 0.33, 0.09, 0.008, 0.01, 4).hoop(0.215, 0.34, 0.096, 0.016, 0.006, 6, 3, 2);
 		k.mat(CommonTiles.BOARD_BROWN).lathe(12, 0.22, -0.001, 0.22, 0.012, 0, 0.012);

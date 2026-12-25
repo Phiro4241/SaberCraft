@@ -11,7 +11,7 @@ import com.phiro.sabercraft.client.voyage.ActorView;
  * awake it stands on eight legs, a crusher and a smaller claw before it, eyes on stalks, a soft
  * tail end that looks out behind. {@code crabmother} is the same beast grown for a hundred years:
  * plates over her front that break off one by one, a reef on her back, six eyes, joints that glow
- * when they lie bare.
+ * when they lie bare. {@code crab:bare} has lost its stone: soft, pink, and glad of any pot.
  *
  * <p>State bits: 1 a rock (folded), 2 on its back, 4 it runs sideways (when it is at peace); hers
  * besides: 8 the joints glow, 16 under the ground, 32 &lt;&lt; n (n from 0 to 5) plate n is broken off.
@@ -75,8 +75,10 @@ final class Crab extends Beast {
 
 	private static Hide[] hides;
 	private static Hide giant;
+	private static Hide naked;
 
 	private final boolean mother;
+	private final boolean soft;
 	private final Feet feet = new Feet(HOME_X, HOME_Z, TURN);
 	private float folds;
 	private float over;
@@ -98,20 +100,25 @@ final class Crab extends Beast {
 	Crab(ActorView a) {
 		super(a, COUNT);
 		this.mother = a.model.equals("crabmother");
+		this.soft = a.variant.equals("bare");
 		this.size = this.mother ? 3.7F : a.variant.equals("small") ? 0.42F : 1.0F;
 
 		if (this.mother) {
 			if (giant == null) {
-				giant = make(0xB4AB98, 0xCDBB9C, 0xB07A58, 11, true);
+				giant = make(0xB4AB98, 0xCDBB9C, 0xB07A58, 11, true, false);
+			}
+		} else if (this.soft) {
+			if (naked == null) {
+				naked = make(0xF0B6A4, 0xE8A892, 0xD98872, 4, false, true);
 			}
 		} else if (hides == null) {
-			hides = new Hide[] {make(0xE6E0CE, 0xD9C9A8, 0xC98A62, 3, false), make(0xCFD2C6, 0xC6C2A8, 0xB9785E, 5, false), make(0xE4D2B4, 0xDDBF96, 0xC07050, 8, false)};
+			hides = new Hide[] {make(0xE6E0CE, 0xD9C9A8, 0xC98A62, 3, false, false), make(0xCFD2C6, 0xC6C2A8, 0xB9785E, 5, false, false), make(0xE4D2B4, 0xDDBF96, 0xC07050, 8, false, false)};
 		}
 	}
 
 	@Override
 	Hide hide() {
-		return this.mother ? giant : hides[this.seed % hides.length];
+		return this.mother ? giant : this.soft ? naked : hides[this.seed % hides.length];
 	}
 
 	@Override
@@ -139,19 +146,28 @@ final class Crab extends Beast {
 		out[3] = SHELL;
 	}
 
-	private static Hide make(int stone, int leg, int soft, int seed, boolean mother) {
+	private static Hide make(int stone, int leg, int soft, int seed, boolean mother, boolean bare) {
 		return Sculptor.make(s -> {
 			int round = mother ? s.fine(26, 16, 9) : s.fine(16, 11, 7);
 			int down = mother ? s.fine(11, 7, 4) : s.fine(8, 5, 4);
-			int shell = mother ? CreaturesTiles.MOTHER_PLATE : CreaturesTiles.LIMESTONE;
-			s.tile(shell).tint(stone, Sculptor.shade(stone | 0xFF000000, 0.78F)).solid().both(true).rough(0.07F, seed);
-			s.surface(round, down, mother ? 6.0F : 4.0F, mother ? 3.0F : 2.0F, (u, v, out) -> dome(u * Mth.TWO_PI, v, seed, 0.0F, out));
+			int shell = mother ? CreaturesTiles.MOTHER_PLATE : bare ? CreaturesTiles.CRAB_SOFT : CreaturesTiles.LIMESTONE;
+			s.tile(shell).tint(stone, Sculptor.shade(stone | 0xFF000000, 0.78F)).solid().both(true).rough(bare ? 0.02F : 0.07F, seed);
+			s.surface(round, down, mother ? 6.0F : 4.0F, mother ? 3.0F : 2.0F, (u, v, out) -> {
+				dome(u * Mth.TWO_PI, v, seed, 0.0F, out);
+
+				if (bare) {
+					// (What was under the stone: narrow and flat, folded across.)
+					out[0] *= 0.7F + 0.02F * Mth.sin(out[2] * 26.0F);
+					out[1] = out[1] * 0.46F - 0.02F + 0.012F * Mth.sin(out[2] * 26.0F);
+					out[2] *= out[2] > 0.0F ? 0.84F : 0.74F;
+				}
+			});
 			s.rough(0.0F, 1);
 			// Underneath, seen when it lies on its back: rings of a pale belly.
 			s.tile(CreaturesTiles.CRAB_LEG).tint(0xEADCC4, 0xC9B498);
 			s.surface(round * 2 / 3, 3, 3.0F, 1.0F, (u, v, out) -> {
 				float a = -u * Mth.TWO_PI;
-				float r = 0.6F * (1.0F - v);
+				float r = (bare ? 0.44F : 0.6F) * (1.0F - v);
 				out[0] = Mth.sin(a) * r;
 				out[1] = -0.14F - 0.2F * Mth.sin(v * 1.5708F) + (v == 0.0F ? 0.13F : 0.0F);
 				out[2] = Mth.cos(a) * r * 0.98F;
@@ -185,14 +201,16 @@ final class Crab extends Beast {
 			face(s, stone, leg, soft, mother);
 
 			for (int side = 0; side < 2; side++) {
-				claw(s, CLAW + side * CLAWS, side == 0 ? 1.0F : -1.0F, side == 0 ? 1.0F : 0.78F, stone, leg, soft, mother);
+				claw(s, CLAW + side * CLAWS, side == 0 ? 1.0F : -1.0F, side == 0 ? 1.0F : 0.78F, stone, leg, soft, mother, bare);
 			}
 
 			for (int i = 0; i < LEGS; i++) {
 				leg(s, LEG + i * 3, stone, leg, soft, mother);
 			}
 
-			barnacles(s, seed, mother);
+			if (!bare) {
+				barnacles(s, seed, mother);
+			}
 
 			if (mother) {
 				reef(s, seed);
@@ -253,7 +271,7 @@ final class Crab extends Beast {
 		s.solid();
 	}
 
-	private static void claw(Sculptor s, int bone, float d, float k, int stone, int leg, int soft, boolean mother) {
+	private static void claw(Sculptor s, int bone, float d, float k, int stone, int leg, int soft, boolean mother, boolean bare) {
 		int n = s.fine(9, 6, 4);
 		s.tile(CreaturesTiles.CRAB_LEG).tint(leg, Sculptor.mix(leg, soft, 0.6F)).solid();
 		s.tube(n, 0.5F).ring(bone, 0.0F, 0.0F, -0.08F, 0.08F, 0.08F, 0.08F).ring(bone, 0.0F, 0.0F, 0.08F, 0.12F * k, 0.13F * k, 0.12F * k).ring(bone, 0.0F, 0.0F, UPPER - 0.1F, 0.1F * k, 0.105F * k, 0.1F * k)
@@ -261,7 +279,7 @@ final class Crab extends Beast {
 		s.tube(n, 0.5F).ring(bone + 1, 0.0F, 0.0F, -0.02F, 0.07F, 0.07F, 0.07F, 0.85F).ring(bone + 1, 0.0F, 0.0F, 0.1F, 0.12F * k, 0.13F * k, 0.12F * k).ring(bone + 1, 0.0F, 0.0F, FORE - 0.08F, 0.105F * k, 0.11F * k, 0.11F * k)
 				.ring(bone + 1, 0.0F, 0.0F, FORE, 0.075F, 0.075F, 0.075F, 0.85F).done();
 		// The hand under stone, its lower finger fast, the thumb above it moves.
-		s.tile(mother ? CreaturesTiles.MOTHER_PLATE : CreaturesTiles.LIMESTONE).tint(stone, leg);
+		s.tile(mother ? CreaturesTiles.MOTHER_PLATE : bare ? CreaturesTiles.CRAB_LEG : CreaturesTiles.LIMESTONE).tint(stone, leg);
 		s.tube(n, 0.6F).square(0.3F).ring(bone + 2, 0.0F, 0.0F, -0.03F, 0.08F * k, 0.08F * k, 0.08F * k, 0.85F).ring(bone + 2, 0.0F, 0.0F, 0.08F, 0.13F * k, 0.17F * k, 0.16F * k)
 				.ring(bone + 2, 0.0F, -0.01F, 0.26F, 0.14F * k, 0.2F * k, 0.21F * k).ring(bone + 2, 0.0F, -0.05F * k, 0.4F, 0.12F * k, 0.13F * k, 0.17F * k).ring(bone + 2, 0.0F, -0.11F * k, 0.54F, 0.085F * k, 0.075F * k, 0.1F * k, 0.95F)
 				.ring(bone + 2, 0.0F, -0.1F * k, 0.68F, 0.055F * k, 0.05F * k, 0.06F * k, 0.8F).tip(bone + 2, 0.0F, -0.05F * k, 0.82F).done();
@@ -278,7 +296,7 @@ final class Crab extends Beast {
 				s.spike(bone + 3, 0.0F, -0.035F * k + i * 0.006F, 0.12F + i * 0.085F, 0.0F, -0.1F * k + i * 0.004F, 0.13F + i * 0.085F, 0.032F * k, 4);
 			}
 
-			s.tile(mother ? CreaturesTiles.MOTHER_PLATE : CreaturesTiles.LIMESTONE).tint(stone, stone);
+			s.tile(mother ? CreaturesTiles.MOTHER_PLATE : bare ? CreaturesTiles.CRAB_LEG : CreaturesTiles.LIMESTONE).tint(stone, stone);
 
 			for (int i = 0; i < s.fine(5, 2, 0); i++) {
 				float x = (Sculptor.hash(i, 3) - 0.5F) * 0.16F * k;

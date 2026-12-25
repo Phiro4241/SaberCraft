@@ -256,7 +256,7 @@ final class ActorSheet {
 		String[] f = spec.split(",", -1);
 		float[] n = new float[8];
 
-		for (int i = 5; i < f.length; i++) {
+		for (int i = 5; i < Math.min(13, f.length); i++) {
 			n[i - 5] = Float.parseFloat(f[i]);
 		}
 
@@ -287,14 +287,16 @@ final class ActorSheet {
 		actor.view.y = n[1];
 		actor.view.z = n[2];
 		actor.view.pitch = n[4];
+		double size = f.length > 13 ? Double.parseDouble(f[13]) : 1.0;
 		actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
 			float[] xyz = new float[12];
 			float[] uv = new float[8];
 
 			for (int i = 0; i < 4; i++) {
-				xyz[i * 3] = p[i * 5];
-				xyz[i * 3 + 1] = p[i * 5 + 1];
-				xyz[i * 3 + 2] = p[i * 5 + 2];
+				// (Smaller or larger about where it stands.)
+				xyz[i * 3] = (float) (n[0] * (1.0 - size) + p[i * 5] * size);
+				xyz[i * 3 + 1] = (float) (n[1] * (1.0 - size) + p[i * 5 + 1] * size);
+				xyz[i * 3 + 2] = (float) (n[2] * (1.0 - size) + p[i * 5 + 2] * size);
 				uv[i * 2] = p[i * 5 + 3];
 				uv[i * 2 + 1] = p[i * 5 + 4];
 			}
