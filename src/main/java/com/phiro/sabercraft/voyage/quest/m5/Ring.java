@@ -80,7 +80,7 @@ public final class Ring {
 			return;
 		}
 
-		if (s.has("tmp.asks") || far > (part == 0 ? 6.4 : 9.0)) {
+		if (s.has("tmp.asks") || far > (part == 0 ? 7.2 : 9.0)) {
 			return;
 		}
 
