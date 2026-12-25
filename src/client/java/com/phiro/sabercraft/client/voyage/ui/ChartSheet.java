@@ -775,7 +775,7 @@ final class ChartSheet extends Book {
 	}
 
 	private void travel(String id) {
-		this.host.sound("voyage.map", 0.6F, 1.0F);
+		this.host.sound("voyage.ui_open", 0.6F, 1.0F);
 		this.host.send("travel", id, new CompoundTag());
 		this.close();
 	}
