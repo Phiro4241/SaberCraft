@@ -55,6 +55,12 @@ public final class Traces {
 			Vec3 from = tamsin.pos();
 			Vec3 way = from.subtract(s.pos()).multiply(1.0, 0.0, 1.0).normalize();
 			Vec3 to = s.pos().add(way.scale(2.6));
+
+			if (s.has("m3.tamsin.level")) {
+				s.walk(tamsin, new Where(Where.PLANET, to, Where.look(to, s.pos())), 1.7, null);
+				return;
+			}
+
 			tamsin.act("land");
 			tamsin.ride(Track.from(from.x, from.y, from.z).to(6, from.x - way.x * 0.8, from.y + 0.6, from.z - way.z * 0.8).to(10, to.x, s.pos().y, to.z), () -> {
 				s.sound("voyage.salt_crunch", to, 1.0F, 0.9F);
@@ -211,6 +217,19 @@ public final class Traces {
 		}
 
 		return false;
+	}
+
+	/** Whoever has found it all without ever standing below her: at the torn end of the room with the seats, at one's back. */
+	public static boolean behind(VoyageSession s) {
+		Vec3 at = Ship.BOW.at(26.0, 0.6, Ship.MAIN);
+
+		if (s.pos().distanceTo(Seats.floor()) > 6.0 || !free(s, at.add(0.0, 1.5, 0.0)) || s.player().getViewVector(1.0F).dot(at.subtract(s.pos()).normalize()) > 0.4) {
+			return false;
+		}
+
+		s.set("m3.tamsin.level");
+		perch(s, at);
+		return true;
 	}
 
 	static void perch(VoyageSession s, Vec3 at) {

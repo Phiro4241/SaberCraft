@@ -61,7 +61,7 @@ public final class Mission3 {
 				.held()
 				.hour(11.0, true).weather(0.0F)
 				.music("music.voyage_flats")
-				.goal(s -> null)
+				.goal(s -> Traces.enough(s) ? Seats.floor() : null)
 				.enter(s -> {
 					Traces.lies(s);
 
@@ -81,7 +81,7 @@ public final class Mission3 {
 					} else if (!Traces.aboard(s) && Traces.count(s) >= 3 && !s.talking() && !s.timer("m3.above") && s.age() > 60) {
 						s.timer("m3.above", 10);
 
-						if (Traces.above(s)) {
+						if (Traces.above(s) || Traces.enough(s) && Traces.behind(s)) {
 							s.go(ID, "tamsin");
 						}
 					}
@@ -97,6 +97,7 @@ public final class Mission3 {
 				.goal(s -> null)
 				.enter(s -> {
 					if (s.restored() || s.actor("tamsin") == null) {
+						s.unset("m3.tamsin.level");
 						Traces.waits(s);
 					}
 
