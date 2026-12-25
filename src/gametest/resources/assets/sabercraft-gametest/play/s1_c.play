@@ -7,10 +7,16 @@ enter - skills
 done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10
 run set w.mist.burnt; set w.town.water; set w.mist.boats.afloat
 hour 10
-tp mist.jetty
-wait 40
-shot s1c_late
 run start s1
+wait 10
+expect w.mist.mended
+tp mist.jetty
+wait 60
+shot s1c_late
+at 549 84 452 48 30
+wait 6
+shot s1c_boards
+at 537.4 76 438 -30 0
 wait 60
 by bo
 wait 16

@@ -63,6 +63,7 @@ public final class Village {
 		c.overlay("mist.boat.gone", () -> Works.take(c, 541.3, 434.0));
 		c.overlay("mist.lift.out", () -> MistKit.gone(c, 496, 75, 402, 499, 77, 405));
 		c.overlay("mist.burnt", () -> Burnt.build(c));
+		c.overlay("mist.mended", () -> Mended.build(c));
 	}
 
 	/** All walks in one drawing. */

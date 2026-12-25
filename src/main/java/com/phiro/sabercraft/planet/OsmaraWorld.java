@@ -2,10 +2,14 @@ package com.phiro.sabercraft.planet;
 
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -27,15 +31,45 @@ import com.phiro.sabercraft.SaberCraft;
 public final class OsmaraWorld {
 	/** The overlays shown on each planet, by its number. */
 	private static final Map<Integer, Set<String>> SHOWN = new ConcurrentHashMap<>();
+	/** With which overlays a chunk was filled that is not in the world yet: what is shown may change until it is. */
+	private static final Map<Long, Set<String>> FILLED = new ConcurrentHashMap<>();
+	private static final Queue<Late> LATE = new ConcurrentLinkedQueue<>();
 	/** Changing cells by hand: no neighbour hears of it, no light source is dropped, clients see it. */
 	public static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+
+	/** A chunk that came into the world with other overlays than are shown by then. */
+	private record Late(ServerLevel level, ChunkPos pos, Set<String> with) {
+	}
 
 	private OsmaraWorld() {
 	}
 
 	public static void init() {
-		ServerLifecycleEvents.SERVER_STARTED.register(server -> SHOWN.clear());
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> SHOWN.clear());
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> clear());
+		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, fresh) -> {
+			Set<String> with = Osmara.is(level) ? FILLED.remove(chunk.getPos().pack()) : null;
+
+			if (with != null && !with.equals(shown(Osmara.index(chunk.getPos().getMinBlockX())))) {
+				LATE.add(new Late(level, chunk.getPos(), with));
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (Late late = LATE.poll(); late != null; late = LATE.poll()) {
+				int index = Osmara.index(late.pos.getMinBlockX());
+				BlockPos origin = Osmara.origin(index);
+
+				if (late.level.getChunkSource().getChunkNow(late.pos.x(), late.pos.z()) != null) {
+					refresh(late.level, OsmaraMap.get(), origin, late.pos.x() - (origin.getX() >> 4), late.pos.z() - (origin.getZ() >> 4), late.with, shown(index));
+				}
+			}
+		});
+	}
+
+	private static void clear() {
+		SHOWN.clear();
+		FILLED.clear();
+		LATE.clear();
 	}
 
 	/** Builds the map in the background (when a story on it may soon begin). */
@@ -68,7 +102,9 @@ public final class OsmaraWorld {
 		}
 
 		LevelChunkSection[] sections = chunk.getSections();
-		OsmaraMap.get().chunk(mx >> 4, mz >> 4, shown(Osmara.index(wx)), (x, y, z, state) -> sections[y >> 4].setBlockState(x & 15, y & 15, z & 15, state, false));
+		Set<String> with = shown(Osmara.index(wx));
+		FILLED.put(pos.pack(), with);
+		OsmaraMap.get().chunk(mx >> 4, mz >> 4, with, (x, y, z, state) -> sections[y >> 4].setBlockState(x & 15, y & 15, z & 15, state, false));
 	}
 
 	/** The overlays shown on a planet. */

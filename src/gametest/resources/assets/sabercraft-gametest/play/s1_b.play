@@ -4,7 +4,8 @@ soft
 small on
 loose on
 enter - skills
-done m1 m2
+done m1 m2 m3
+run unset w.mist.burnt; unset w.mist.mended; unset w.town.water; unset w.mist.boats.afloat; set up.lamp
 run start s1
 wait 10
 stage s1.strand

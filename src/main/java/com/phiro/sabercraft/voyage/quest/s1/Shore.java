@@ -19,6 +19,8 @@ import com.phiro.sabercraft.voyage.quest.Sit;
 public final class Shore {
 	private static final Where NET = Where.map(543.0, 76.0, 442.4, 0.0F);
 	private static final Where BO = Where.map(541.7, 76.0, 443.1, -115.0F);
+	/** Where he stands while there is only a burnt jetty to stand before. */
+	private static final Where BEFORE = Where.map(536.6, 76.0, 427.6, 180.0F);
 	private static final Where HELP = Where.map(541.9, 76.0, 441.6, -60.0F);
 	private static final Vec3 LAMP = new Vec3(541.1, 77.0, 436.9);
 	private static final Vec3 BOARD = new Vec3(540.9, 75.8, 434.4);
@@ -36,15 +38,20 @@ public final class Shore {
 
 	static void before(Quest quest) {
 		quest.stage("jetty")
-				.goal(s -> NET.at())
+				.goal(s -> burnt(s) ? BEFORE.at() : NET.at())
 				.tick(s -> {
+					if (burnt(s) && !s.near(NET.at(), 90.0)) {
+						// (Whoever comes later finds the boards laid.)
+						boards(s);
+					}
+
 					// (He is only fetched from his day when somebody comes for him, and nothing else needs him.)
 					boolean here = s.near(NET.at(), 48.0) && Side.quiet(s);
 					Actor bo = s.actor("bo");
 
 					if (here && (bo == null || !bo.quest.equals("s1"))) {
-						bo = s.cast("bo", BO);
-						bo.act("mend");
+						bo = s.cast("bo", burnt(s) ? BEFORE : BO);
+						bo.act(burnt(s) ? "" : "mend");
 					} else if (!here && bo != null && bo.quest.equals("s1") && !s.talking() && !s.near(NET.at(), 52.0)) {
 						s.dismiss("bo");
 					}
@@ -64,22 +71,58 @@ public final class Shore {
 				.tick(Shore::mending);
 	}
 
+	/** Whether the jetty has burnt and nobody has laid new boards yet. */
+	private static boolean burnt(VoyageSession s) {
+		return s.has("w.mist.burnt") && !s.has("w.mist.mended");
+	}
+
+	/** New boards over the holes: for good. */
+	private static void boards(VoyageSession s) {
+		if (burnt(s)) {
+			s.show("mist.mended", true);
+		}
+	}
+
 	/** (From the talk.) */
 	public static void help(VoyageSession s) {
 		s.after(12, () -> {
-			if (Side.free(s)) {
-				s.next("s1", "jetty");
+			if (!Side.free(s)) {
+				return;
 			}
+
+			if (!burnt(s)) {
+				s.next("s1", "jetty");
+				return;
+			}
+
+			// First the boards, both of them.
+			s.fade(16, 50, 20, "s1.boards");
+			s.sound("voyage.hammer", null, 0.7F, 0.9F);
+			s.after(18, () -> boards(s));
+			s.after(24, () -> s.sound("voyage.hammer", null, 0.8F, 1.0F));
+			s.after(40, () -> s.sound("voyage.hammer", null, 0.7F, 0.95F));
+			s.after(58, () -> {
+				s.tp(HELP);
+				s.next("s1", "jetty");
+			});
 		});
 	}
 
 	private static void mends(VoyageSession s) {
+		boards(s);
 		Actor bo = s.cast("bo", BO);
 		bo.act("mend");
 		bo.talk = "";
 		// (What is to be picked up now is the net, not a conversation.)
 		bo.talks = false;
 		Kit.hands(s, false);
+
+		if (s.has("w.mist.burnt") && !s.has("w.mist.boats.afloat")) {
+			// (The davits are new; the boat was out that night.)
+			Actor boat = s.cast("s1.hung", "prop:mist_boat:0", new Where(Where.PLANET, new Vec3(541.3, 75.2, 434.0), 0.0F));
+			boat.attentive = false;
+			boat.name = "";
+		}
 
 		if (!s.night() && s.hour() < DARK) {
 			// While they work it gets dark.
@@ -349,6 +392,7 @@ public final class Shore {
 	// --- After -----------------------------------------------------------------------------------------------------------------
 
 	private static void ends(VoyageSession s) {
+		boards(s);
 		Sea.ashore(s);
 		Wildlife.quiet(s, false);
 		s.dismiss("s1.calf");

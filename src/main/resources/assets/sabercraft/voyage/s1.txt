@@ -19,6 +19,7 @@ $goal.s1.end = Setz dich. | Sit down.
 $goal.s1.end.landed = Bring das Boot an den Steg. | Bring the boat in.
 
 $s1.over = Kurz vor der Flut | Just before the tide
+$s1.boards = Vierzig Bretter später | Forty boards later
 $fail.s1.lost = Zu weit draußen. | Too far out.
 
 $use.s1.knot.1 = Links herum legen | Lay it over left
@@ -48,22 +49,33 @@ $item.s1.lamp = Bos Bootslampe | Bo's boat lamp
 
 == s1.jetty
 [night] -> dark
-~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are.
-bo: Zu hell. | Too light.
+[!w.mist.burnt] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are.
+[w.mist.burnt, w.mist.mended] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are.
+[w.mist.burnt, !w.mist.mended] ~: Bo sieht nicht auf. Unter seinem Arm klemmen Bretter. Sie riechen noch nach Baum. | Bo doesn't look up. He has boards under his arm. They still smell of tree.
+[w.mist.burnt, w.mist.mended] bo: Bleib auf den hellen Brettern. Den schwarzen trau ich noch nicht. | Keep to the pale boards. The black ones I don't trust yet.
+[w.mist.burnt, !w.mist.mended] bo: Kein Steg, kein Boot. Erst die Bretter. | No jetty, no boat. Boards first.
+[!w.mist.burnt] bo: Zu hell. | Too light.
 * Ich gehe dir zur Hand, bis es dunkel ist. | I'll give you a hand until it's dark. -> help
 * Ich komme wieder, wenn es Nacht ist. | I'll come back when it's night.
 bo: Hrm. | Hrm.
 -> END
 @dark
 bo: Doch gekommen. | You came after all.
+[w.mist.burnt, w.mist.mended] bo: Bleib auf den hellen Brettern. | Keep to the pale boards.
 * Du hast gesagt, was Warmes. | You said wear something warm.
 * Was ist noch zu tun? | What's left to do?
+[w.mist.burnt, !w.mist.mended] bo: Bretter. Lampe. Knoten. Dann raus. | Boards. Lamp. Knot. Then out.
+[w.mist.burnt, !w.mist.mended] -> nails
 bo: Zwei Sachen. Dann raus. | Two things. Then out.
 -> go
 @help
+[w.mist.burnt, !w.mist.mended] -> nails
 bo: Zwei Sachen. Die Lampe. Und der Knoten. | Two things. The lamp. And the knot.
 @go
 ~: Er rückt zur Seite und hält dir ein Stück Netz hin. | He shifts over and holds out a piece of net to you. <<do s1.help>>
+-> END
+@nails
+~: Er gibt dir den Hammer. Den guten. Er selbst nimmt den Stein. | He gives you the hammer. The good one. He takes the stone himself. <<do s1.help>>
 
 $s1.mend.lamp = Die Lampe deckst du zu. Draußen wollen wir sehen. Nicht gesehen werden. | Cover the lamp. Out there we want to see. Not be seen.
 $s1.mend.1 = Links rum. Rechts rum macht's jeder. | Over left. Anybody can do right.

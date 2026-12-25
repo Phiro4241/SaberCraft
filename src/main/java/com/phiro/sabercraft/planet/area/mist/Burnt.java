@@ -16,6 +16,8 @@ import com.phiro.sabercraft.planet.Noise;
 /** Phase 34: the overlay {@code mist.burnt}: the jetty and the outer houses after a fire: charred poles, boards that end in the air, black ribs of roofs. */
 final class Burnt {
 	private static final Noise PATCH = new Noise(4310);
+	/** The share of the jetty's boards that is gone. */
+	static final float JETTY = 0.60F;
 	private static final BlockState CHAR = Blocks.DYED_TERRACOTTA.pick(DyeColor.BLACK).defaultBlockState();
 
 	private Burnt() {
@@ -23,7 +25,7 @@ final class Burnt {
 
 	static void build(Canvas c) {
 		// The jetty: gone from its middle on; the empty house; the outer nets; the old man's veranda is singed.
-		burn(c, 523, 432, 551, 449, 76, 0.60F);
+		burn(c, 523, 432, 551, 449, 76, JETTY);
 		burn(c, 506, 419, 524, 433, 76, 0.42F);
 		burn(c, 572, 392, 592, 412, 76, 0.52F);
 		singe(c, 533, 424, 539, 431, 75, 0.5F);
@@ -40,7 +42,7 @@ final class Burnt {
 	}
 
 	/** 0 to 1, in patches of a few cells. */
-	private static float patch(int x, int z) {
+	static float patch(int x, int z) {
 		return (float) Math.clamp(0.5 + PATCH.fbm(x + 0.5, z + 0.5, 5.0, 2) * 0.95 + (Noise.hash(x, 0, z, 432) - 0.5) * 0.22, 0.0, 1.0);
 	}
 
