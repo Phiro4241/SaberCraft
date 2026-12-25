@@ -1,0 +1,76 @@
+# The night on the fog, first part: the jetty, the knot, the boat, the two nets.
+lang de
+soft
+enter - skills
+done m1 m2
+hour 17.5
+tp mist.jetty
+run start s1
+until at:s1.jetty 5
+wait 60
+shot s1a_jetty
+talk bo
+shot s1a_talk
+through 1
+until at:s1.mend 6
+wait 20
+shot s1a_mend
+use s1.knot.1
+wait 45
+use s1.knot.2
+wait 45
+shot s1a_knot
+use s1.knot.3
+wait 45
+use s1.knot.4
+talking 5
+through 1
+wait 30
+use s1.lamp
+wait 60
+shot s1a_wait
+until tmp.s1.board 60
+wait 60
+shot s1a_board
+use s1.board
+until at:s1.out 8
+wait 60
+shot s1a_out
+ride hold 575/454 12 2 0.3
+wait 40
+shot s1a_dark
+ride hold 592/455 20 2 0.26
+shot s1a_veils
+tell s1.veil.0
+ride hold 606/456 20 5.5 0.24 at:s1.first
+until at:s1.first 5
+ride hold @s1.buoy 14 3.5 0.12 tmp.s1.up
+shot s1a_haul
+ride hold @s1.buoy 50 3.5 0.12 tmp.s1.up
+expect tmp.s1.up
+wait 50
+shot s1a_fish
+until at:s1.second 20
+ride hold 625/483 20 2 0.3
+shot s1a_point
+ride hold @s1.buoy.2 30 3.5 0.14 s1.never
+shot s1a_pass
+ride hold @s1.buoy.2 60 3.5 0.14 tmp.s1.up
+expect tmp.s1.up
+shot s1a_plank
+until at:s1.bell 25
+wait 60
+shot s1a_bell0
+ride hold 610/528 16 3 0.28
+wait 40
+shot s1a_bell1
+ride hold @s1.buoy.3 60 7 0.3 at:s1.tow
+expect at:s1.tow
+wait 40
+shot s1a_tow0
+ride hold @s1.calf 14 8 0.45 at:s1.strand
+shot s1a_tow1
+ride hold @s1.calf 24 8 0.45 at:s1.strand
+shot s1a_tow2
+ride hold @s1.calf 100 8 0.45 at:s1.strand/at:s1.bank
+run add tmp.zero 0

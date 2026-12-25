@@ -70,7 +70,7 @@ import com.phiro.sabercraft.voyage.Where;
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
- * ride speeder|boat|off|race|chase|along ...   see there
+ * ride speeder|boat|off|race|chase|along|hold ...   see there
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
@@ -712,6 +712,7 @@ public final class VoyagePlay {
 			}
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
+			case "hold" -> this.holds(words);
 			default -> throw new IllegalArgumentException("no such ride");
 		}
 	}
@@ -764,6 +765,48 @@ public final class VoyagePlay {
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException(e);
 		}
+	}
+
+	/** ride hold @key|x/z seconds near fastest [cond]: steers after someone (or to a point) and stays that near, never faster than that, until the condition holds. */
+	private void holds(String[] words) {
+		int ticks = (int) (Double.parseDouble(words[3]) * 20.0);
+		double near = Double.parseDouble(words[4]);
+		double fastest = Double.parseDouble(words[5]);
+
+		for (int i = 0; i < ticks; i++) {
+			if (words.length > 6 && i % 5 == 0 && this.compute(s -> Cond.of(words[6]).test(s))) {
+				break;
+			}
+
+			Vec3 at = this.compute(s -> {
+				if (words[2].startsWith("@")) {
+					var actor = s.actor(words[2].substring(1));
+					return actor == null ? null : actor.pos();
+				}
+
+				String[] xz = words[2].split("/");
+				return new Vec3(Double.parseDouble(xz[0]), 0.0, Double.parseDouble(xz[1]));
+			});
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null || at == null) {
+					return;
+				}
+
+				Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+				double dx = at.x - (b.x - corner.x);
+				double dz = at.z - (b.z - corner.z);
+				double left = Math.hypot(dx, dz) - near;
+				double want = left <= 0.0 ? 0.0 : Math.min(fastest, 0.04 + left * 0.035);
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
+				boolean ahead = Math.abs(off) < 70.0F;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(ahead && b.speed() < want, b.speed() > want + 0.09, off < -5.0F, off > 5.0F, false, false, false);
+			});
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
 	}
 
 	/** ride along seconds x z x z ...: steers from point to point with the keys. */

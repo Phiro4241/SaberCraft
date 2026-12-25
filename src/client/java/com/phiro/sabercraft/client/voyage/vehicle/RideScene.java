@@ -47,7 +47,12 @@ final class RideScene {
 	public static void pillion(float partial) {
 		RideBody ride = RideClient.drawn();
 
-		if (ride == null || ride.boat) {
+		if (ride == null) {
+			return;
+		}
+
+		if (ride.boat) {
+			bow(ride, partial);
 			return;
 		}
 
@@ -68,6 +73,26 @@ final class RideScene {
 		}
 	}
 
+	/** In a boat they stand in the bow and turn wherever the server has them look. */
+	private static void bow(RideBody ride, float partial) {
+		for (com.phiro.sabercraft.client.voyage.ActorView a : ActorScene.actors()) {
+			if (com.phiro.sabercraft.client.voyage.VoyageClient.has("tmp.pillion." + a.key())) {
+				Vec3 at = ride.pos(partial).add(RideClient.turned(new Vec3(0.0, 0.34, 1.25), ride.yaw(partial), ride.pitch(partial), ride.roll(partial)))
+						.subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+				a.x = at.x;
+				a.y = at.y;
+				a.z = at.z;
+				a.roll = ride.roll(partial) * 0.5F;
+				a.speed = 0.0F;
+			}
+		}
+	}
+
+	/** Whether the lamp in the bow is covered. */
+	private static boolean dimmed() {
+		return com.phiro.sabercraft.client.voyage.VoyageClient.has("tmp.boat.dark");
+	}
+
 	private static void draw(MeshBuilder b, float partial, Vec3 eye, Frustum frustum) {
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 		RideBody ride = RideClient.drawn();
@@ -83,7 +108,7 @@ final class RideScene {
 			b.push().translate(at.x, at.y + bob, at.z).rotateY(-ride.yaw(partial)).rotateX(ride.pitch(partial)).rotateZ(ride.roll(partial));
 
 			if (ride.boat) {
-				Boats.fogboat(b, power, true, 2, seconds, RideClient.steering(partial));
+				Boats.fogboat(b, power, !dimmed(), 2, seconds, RideClient.steering(partial));
 			} else {
 				Speeder.steer = RideClient.steering(partial);
 				Speeder.draw(b, RideClient.paint, power, lamp, 2, seconds);
@@ -92,7 +117,7 @@ final class RideScene {
 
 			b.pop();
 
-			if (lamp || ride.boat) {
+			if (lamp || ride.boat && !dimmed()) {
 				light(b, client.level, corner, ride, partial);
 			}
 		}

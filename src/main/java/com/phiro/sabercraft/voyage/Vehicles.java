@@ -305,6 +305,16 @@ public final class Vehicles implements Feature {
 		s.cue("ride", tag);
 	}
 
+	/** As {@link #push}, but nobody feels a knock: a current, a line that draws the boat along. */
+	public static void drag(VoyageSession s, Vec3 way, double slow) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "push");
+		VoyageSession.put(tag, way);
+		tag.putDouble("slow", slow);
+		tag.putBoolean("soft", true);
+		s.cue("ride", tag);
+	}
+
 	private static void keep(VoyageSession s, Vec3 at, float yaw) {
 		s.count("speeder.x", (int) Math.round(at.x * 10.0));
 		s.count("speeder.y", (int) Math.round(at.y * 10.0));

@@ -1,0 +1,21 @@
+# The bank: undoing the knots, singing; home; the jetty in the morning.
+lang de
+soft
+enter s1.strand skills
+done m1 m2
+shots s1b_strand 3
+until at:s1.bank 20
+talking 8
+shot s1b_talk
+through 1 1 1
+wait 20
+at 560.0 72 508 170 20
+wait 10
+shot s1b_calf
+at 556.4 71 506.2 -160 10
+wait 4
+look @s1.calf
+shot s1b_calf2
+at 566.5 71 499.0 60 10
+look @s1.harpoon
+shot s1b_harpoon
