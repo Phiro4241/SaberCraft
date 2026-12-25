@@ -352,15 +352,33 @@ public final class VoyageSession {
 		return q == null || stage == null ? null : q.get(stage);
 	}
 
-	/** The stages that go on now, the tracked quest's first. */
+	/** The quest shown on the screen: the chosen one, or one in the middle of something that cannot be left. */
+	private String shown() {
+		Quest.Stage chosen = this.stage(this.progress.tracked);
+
+		if (chosen == null || chosen.travels()) {
+			for (String id : this.progress.quests.keySet()) {
+				Quest.Stage stage = this.stage(id);
+
+				if (stage != null && !stage.travels()) {
+					return id;
+				}
+			}
+		}
+
+		return this.progress.tracked;
+	}
+
+	/** The stages that go on now, the shown quest's first. */
 	public List<Quest.Stage> stages() {
 		List<Quest.Stage> list = new ArrayList<>();
+		String shown = this.shown();
 
 		for (String id : List.copyOf(this.progress.quests.keySet())) {
 			Quest.Stage stage = this.stage(id);
 
 			if (stage != null) {
-				list.add(id.equals(this.progress.tracked) ? 0 : list.size(), stage);
+				list.add(id.equals(shown) ? 0 : list.size(), stage);
 			}
 		}
 
@@ -1601,7 +1619,7 @@ public final class VoyageSession {
 	}
 
 	private @Nullable Vec3 marker() {
-		Quest.Stage stage = this.stage(this.progress.tracked);
+		Quest.Stage stage = this.stage(this.shown());
 
 		if (stage == null || stage.goal == null) {
 			return null;
@@ -1745,7 +1763,7 @@ public final class VoyageSession {
 		}
 
 		tag.put("quests", quests);
-		tag.putString("tracked", this.progress.tracked);
+		tag.putString("tracked", this.shown());
 		tag.put("journal", strings(this.progress.journal));
 		tag.put("places", strings(this.progress.places));
 		tag.put("people", strings(this.progress.people));
@@ -1753,7 +1771,7 @@ public final class VoyageSession {
 		this.markerTold = marker;
 
 		if (marker != null) {
-			Quest.Stage stage = this.stage(this.progress.tracked);
+			Quest.Stage stage = this.stage(this.shown());
 			CompoundTag at = new CompoundTag();
 			put(at, marker);
 			at.putString("place", stage == null ? this.place : stage.goalPlace);

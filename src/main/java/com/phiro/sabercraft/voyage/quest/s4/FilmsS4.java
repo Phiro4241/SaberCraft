@@ -69,10 +69,17 @@ public final class FilmsS4 {
 				.at(0, s -> {
 					Actor kesh = s.cast("kesh", Where.map(712.4, Grid.ground(712.4, 691.8), 691.8, 80.0F));
 					kesh.act("").hold("lantern");
-					s.walk(kesh, Light.brow(-0.2, 60.0F), 1.7, null);
+					// (The way up is a long one, round by the south.)
+					s.walk(kesh, Where.map(711.8, Grid.ground(711.8, 702.0), 702.0, 0.0F), 1.7, null);
 					s.cast("juna", Light.brow(-1.8, -100.0F)).act("").hold("");
 				})
-				.shot(110, Point.at(722.0, 55.0, 687.4), Point.at(708.0, 58.0, 692.4), Point.at(720.0, 55.4, 687.8), Point.at(704.0, 61.0, 693.4)).fadeIn(12).fov(0.8)
+				.shot(110, Point.at(718.6, 54.8, 690.4), Point.at(712.5, 54.1, 693.6), Point.at(717.4, 54.9, 690.3), Point.at(712.0, 54.0, 700.0)).fadeIn(12).fov(0.8).without()
+				.shot(116, Point.at(701.2, 66.9, 689.6), Point.at(699.8, 65.0, 699.0), Point.at(701.5, 66.7, 690.0), Point.at(699.9, 65.2, 698.0)).fov(0.72).without().free()
+				.at(0, s -> {
+					Actor kesh = s.cast("kesh", Where.map(699.5, Grid.ground(699.5, 706.0), 706.0, 180.0F));
+					kesh.act("").hold("lantern");
+					s.walk(kesh, Light.brow(0.2, -140.0F), 2.0, null);
+				})
 				.shot(120, Point.at(704.6, 66.8, 689.8), Point.at(700.3, 66.2, 693.4), Point.at(703.9, 66.9, 690.1), Point.at(700.3, 66.3, 693.4)).fov(0.7).without().free()
 				.at(0, s -> {
 					Actor kesh = s.cast("kesh", Light.brow(0.2, -95.0F));
@@ -82,7 +89,8 @@ public final class FilmsS4 {
 				.at(30, s -> act(s, "kesh", "talk"))
 				.at(84, s -> act(s, "kesh", ""))
 				.at(96, s -> act(s, "juna", "shakehead"))
-				.shot(130, Point.at(722.6, 54.8, 692.4), Point.at(700.0, 63.0, 694.0), Point.at(722.6, 54.8, 693.4), Point.at(700.3, 65.4, 693.5)).fov(0.6, 0.36).without().fadeOut(24)
+				// From behind them, over the ring of boats and the one lamp in it.
+				.shot(150, Point.at(696.6, 68.6, 693.4), Point.at(703.0, 65.0, 693.2), Point.at(694.8, 70.2, 692.6), Point.at(706.0, 63.0, 693.0)).fov(0.8).without().fadeOut(24)
 				.at(20, s -> act(s, "kesh", "sit_floor"))
 				.at(66, s -> act(s, "juna", "sit_floor"));
 	}
@@ -101,7 +109,7 @@ public final class FilmsS4 {
 				.at(0, s -> kneels(s, "scrub"))
 				.show(10, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.4F, 1.6F))
 				.say(26, "juna", "s4.film.1")
-				.shot(84, Point.at(425.9, 54.0, 461.9), Point.at(428.2, 53.4, 462.2), Point.at(425.6, 54.2, 461.5), Point.at(428.2, 53.4, 462.2)).fov(0.62).without()
+				.shot(104, Point.at(425.9, 54.0, 461.9), Point.at(428.2, 53.4, 462.2), Point.at(425.6, 54.2, 461.5), Point.at(428.2, 53.4, 462.2)).fov(0.62).without()
 				.say(10, "kesh", "s4.film.2")
 				.shot(58, Point.at(422.3, 54.4, 457.9), Point.at(424.1, 53.9, 456.6), Point.at(422.5, 54.6, 456.9), Point.at(424.1, 54.0, 456.7)).fov(0.62).without()
 				.at(0, s -> kneels(s, "write"))
@@ -109,7 +117,7 @@ public final class FilmsS4 {
 				.shot(96, Point.at(425.8, 54.2, 456.9), Point.at(424.0, 53.8, 456.5), Point.at(425.5, 54.3, 457.4), Point.at(424.0, 53.7, 456.3)).fov(0.6, 0.56).without()
 				.show(6, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.35F, 1.9F))
 				.show(30, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.35F, 1.8F))
-				.say(34, "~", "s4.film.4")
+				.say(34, "", "s4.film.4")
 				.shot(90, Point.at(432.0, 57.5, 452.6), Point.at(421.0, 53.0, 464.0), Point.at(433.4, 58.6, 451.2), Point.at(420.0, 53.0, 465.0)).fov(0.9).fadeOut(16)
 				.at(80, Board::people);
 	}

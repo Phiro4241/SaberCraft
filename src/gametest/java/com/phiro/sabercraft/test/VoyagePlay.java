@@ -748,10 +748,13 @@ public final class VoyagePlay {
 				java.util.List<String> rivals = java.util.List.of(words).subList(4, words.length);
 				this.server(s -> com.phiro.sabercraft.voyage.Vehicles.race(s, com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), rivals,
 						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
-				this.drive(words[2], Integer.parseInt(words[3]), 1.0, 200);
+				this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
 			}
 			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end.
-			case "drive" -> this.drive(words[2], (int) number(words, 3, 1), number(words, 4, 1.0), number(words, 5, 200));
+			case "drive" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps((int) number(words, 3, 1)), number(words, 4, 1.0), number(words, 5, 200));
+			// ride trail 0.7 60 x z x z ...: along these points at that share of the speed one can go, for so many seconds at most.
+			case "trail" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.through("trail", java.util.Arrays.stream(words, 4, words.length).mapToDouble(Double::parseDouble).toArray()), number(words, 2, 0.7),
+					number(words, 3, 60));
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			default -> throw new IllegalArgumentException("no such ride");
@@ -809,15 +812,14 @@ public final class VoyagePlay {
 	}
 
 	/** Drives along a course as somebody would who knows it: looks ahead, boosts where it is straight. skill 1: well, less: brakes more. */
-	private void drive(String name, int laps, double skill, double seconds) {
-		var course = com.phiro.sabercraft.voyage.vehicle.Course.of(name).laps(laps);
+	private void drive(com.phiro.sabercraft.voyage.vehicle.Course course, double skill, double seconds) {
 		double[] along = {0.0};
 		boolean[] rode = {false};
 
 		for (int i = 0; i < seconds * 20.0; i++) {
 			String state = this.compute(s -> !com.phiro.sabercraft.voyage.Vehicles.playing(s) ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
 
-			if (state.equals("over") && (rode[0] || i > 160)) {
+			if (state.equals("over") && (rode[0] || i > 160) || course.name.equals("trail") && along[0] > course.length() - 3.0) {
 				break;
 			}
 
