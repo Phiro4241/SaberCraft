@@ -34,7 +34,7 @@ public final class DroidFilms {
 
 	private static Film swing() {
 		return see("s3.see.swing", 1, 16.4, Where.map(528.4, 59.0, 150.2, -40.0F))
-				.shot(120, Point.at(521.5, 63.0, 146.4), Point.at(529.6, 65.4, 152.2), Point.at(523.2, 62.8, 147.2), Point.at(529.8, 64.6, 152.2)).grey(0.35).fadeIn(14).fadeOut(16).without()
+				.shot(120, Point.at(521.5, 63.0, 146.4), Point.at(529.6, 65.4, 152.2), Point.at(525.4, 63.2, 148.9), Point.at(529.8, 64.4, 152.6)).grey(0.35).fadeIn(14).fadeOut(16).without()
 				.at(0, s -> then(s, 16.4, 2))
 				.show(8, s -> s.sound("voyage.rope_creak", new Vec3(530.0, 66.0, 152.0), 1.0F, 1.0F))
 				.show(30, s -> s.sound("voyage.children_far", new Vec3(530.0, 64.0, 152.0), 0.8F, 1.0F))
@@ -43,9 +43,9 @@ public final class DroidFilms {
 	}
 
 	private static Film anchor() {
-		return see("s3.see.anchor", 2, 19.4, Where.map(399.8, 67.0, 359.6, 180.0F))
+		return see("s3.see.anchor", 2, 18.5, Where.map(399.8, 67.0, 359.6, 180.0F))
 				.shot(120, Point.at(412.0, 66.0, 374.0), Point.at(401.0, 69.0, 357.0), Point.at(410.0, 66.6, 372.0), Point.at(400.4, 68.8, 357.6)).grey(0.35).fadeIn(14).fadeOut(16).without()
-				.at(0, s -> then(s, 19.2, 3))
+				.at(0, s -> then(s, 18.5, 3))
 				.show(6, s -> s.sound("voyage.wind_high", new Vec3(402.0, 68.0, 362.0), 1.0F, 0.8F))
 				.say(16, "seventeen", "s3.next.3");
 	}
@@ -70,7 +70,7 @@ public final class DroidFilms {
 	/** Home, at a walk that does not squeak. And what he did there. */
 	private static Film out() {
 		Film film = Film.of("s3.out").stand(s -> Where.map(338.0, 84.0, 362.0, 90.0F)).end(s -> Dock.BEFORE).music("none")
-				.shot(150, Point.at(333.4, 85.2, 364.2), Point.at(343.0, 85.6, 361.6), Point.at(332.2, 85.4, 364.8), Point.at(343.0, 85.8, 361.4)).fov(0.85).grey(0.35).fadeIn(12).fadeOut(30).without()
+				.shot(150, Point.at(332.0, 85.4, 361.6), Point.at(343.0, 85.5, 361.9), Point.at(331.2, 85.6, 361.8), Point.at(343.0, 85.7, 361.8)).fov(0.85).grey(0.35).fadeIn(12).fadeOut(30).without()
 				.at(0, s -> {
 					Actor his = s.cast("s3.self", "seventeen", Where.map(347.0, 84.0, 361.8, 90.0F));
 					his.attentive = false;
