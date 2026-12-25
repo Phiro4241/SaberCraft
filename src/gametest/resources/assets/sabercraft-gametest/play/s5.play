@@ -74,7 +74,7 @@ by s5.last.cup; use s5.last.cup; wait 20; shot s5_cup; expect got.tidechart
 heard 20; shot s5_last_talk; through 1 1 1 1 1
 wait 10; expect at:s5.home,s5.truth,s5.counts
 go o8 8; go o7 8; go o6 8; go o5 8; shot s5_home1; go o4 8; go o3 8; go o2 8; go o1 8; shot s5_home2
-reach s5.sea 40
+at 175.9 ~ 635.0 0 5; reach s5.sea 40
 wait 60; shot s5_sea_goal
 at 165.5 32 634.6 90 0; wait 30; shot s5_sea_room; look 180 0; shot s5_sea_room2
 by s5.sit; shot s5_bench; use s5.sit; shots s5_film 2

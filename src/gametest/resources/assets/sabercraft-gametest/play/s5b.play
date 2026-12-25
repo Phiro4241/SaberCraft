@@ -23,7 +23,21 @@ at 175.9 ~ 635.0 0 5; reach s5.sea 40; wait 40
 by s5.sit; use s5.sit; wait 30; skip; heard 20; next; next; shot s5b_sea; through 1 1 1
 wait 30; use s5.stone; wait 40; expect done:s5
 hour 18.2; at 178 ~ 640 120 0; wait 60; shot s5b_duty
-at 344.6 88 197.5 90 5; wait 40; hour 18.4; by s5.radio.3; use s5.radio.3; wait 40; shot s5b_radio
+hour 18.4
+# every set in the houses can be reached and says something
+at 348.5 56 510.0 0 10; wait 16; look @s5.radio.0; use s5.radio.0; wait 24; shot s5b_radio0
+at 260.5 72 719.5 0 10; wait 16; look @s5.radio.1; use s5.radio.1; wait 24
+at 312.5 91 255.5 0 10; wait 16; look @s5.radio.2; use s5.radio.2; wait 24
+at 342.9 95 198.9 0 10; wait 16; look @s5.radio.3; use s5.radio.3; wait 24; shot s5b_radio3
+at 305.6 83 226.0 0 10; wait 16; look @s5.radio.4; use s5.radio.4; wait 24
+at 325.5 86 253.4 0 10; wait 16; look @s5.radio.5; use s5.radio.5; wait 24; shot s5b_radio5
+at 279.5 94 275.4 0 10; wait 16; look @s5.radio.6; use s5.radio.6; wait 24
+at 276.0 78 276.6 0 10; wait 16; look @s5.radio.7; use s5.radio.7; wait 24
+at 328.5 84 365.6 0 10; wait 16; look @s5.radio.8; use s5.radio.8; wait 24
+at 294.5 88 333.6 0 10; wait 16; look @s5.radio.9; use s5.radio.9; wait 24; shot s5b_radio9
+at 229.5 105 214.5 0 10; wait 16; look @s5.radio.10; use s5.radio.10; wait 24
+at 142.5 102 123.5 0 10; wait 16; look @s5.radio.11; use s5.radio.11; wait 24; shot s5b_radio11
+at 395.5 125 28.5 0 10; wait 16; look @s5.radio.12; use s5.radio.12; wait 24; shot s5b_radio12
 
 # after everything: water at the gauge, and somebody may sleep
 enter - falcon.landed,has.speeder,seen.ride.speeder,s5.oil,s5.air

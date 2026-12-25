@@ -226,8 +226,8 @@ public final class SideGauge {
 					Count.again(s);
 				})
 				.tick(s -> {
-					if (Count.outside(s, true) >= Count.ALL && !s.has("tmp.s5.there")) {
-						s.set("tmp.s5.there");
+					if (Count.outside(s, true) >= Count.ALL && !s.has("tmp.s5.home")) {
+						s.set("tmp.s5.home");
 						s.radio("nine", "s5.home.door");
 						s.after(70, s::next);
 					}
@@ -252,6 +252,7 @@ public final class SideGauge {
 						s.sound("voyage.door_heavy", new Vec3(170.0, 33.0, 634.5), 0.9F, 0.8F);
 					}
 
+					FilmsS5.small(s);
 					Actor stone = s.cast("s5.crystal", "find:crystal.yellow", new Where(Where.PLANET, CRYSTAL, 0.0F));
 					stone.attentive = false;
 					stone.name = "";

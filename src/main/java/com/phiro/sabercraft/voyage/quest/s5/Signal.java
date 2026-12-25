@@ -16,7 +16,8 @@ import com.phiro.sabercraft.voyage.Where;
  */
 public final class Signal implements Feature {
 	/** The sets one can turn, in houses and tents. */
-	private static final double[][] SETS = {{348.4, 53.1, 508.4}, {258.8, 73.0, 719.4}, {311.8, 87.4, 254.3}, {342.7, 92.2, 197.5}, {304.2, 85.2, 226.0}, {325.6, 92.2, 251.7}, {279.9, 88.2, 276.7}};
+	private static final double[][] SETS = {{348.4, 56.2, 508.4}, {259.6, 72.85, 720.4}, {311.8, 92.0, 254.3}, {342.7, 96.0, 197.5}, {304.2, 83.9, 226.0}, {325.6, 87.0, 251.7}, {279.9, 95.0, 276.7},
+			{276.8, 79.0, 277.7}, {328.95, 85.0, 364.2}, {295.0, 88.6, 332.4}, {228.1, 106.0, 215.1}, {141.6, 102.7, 122.7}, {396.2, 125.2, 28.0}};
 	private static final Vec3 MAST = new Vec3(165.5, 53.0, 642.5);
 	private static final Vec3 HATCH = new Vec3(175.0, 52.0, 635.5);
 	private static final Vec3 CHESS = new Vec3(162.5, 44.9, 638.1);
@@ -150,7 +151,12 @@ public final class Signal implements Feature {
 
 		if (off > 80.0) {
 			s.unspot("s5.chess");
+			s.dismiss("s5.small");
 			return;
+		}
+
+		if (off < 30.0) {
+			s.asQuest("", () -> FilmsS5.small(s));
 		}
 
 		if (s.has("s5.counts") && s.tide() > 0.3F && s.pos().y < s.fogHeight() + 1.0 && s.every("s5.count", 20)) {

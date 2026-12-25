@@ -726,6 +726,20 @@ final class GaugeThings {
 
 	/** What lives in the old water: v % 4: 0 three jellies, 1 a shoal of small fish, 2 light on the far wall (10 x 6, faces +z), 3 one old big fish. */
 	private static void life(Kit k) {
+		if (k.v == 40) {
+			// The youngest of them, smaller than a thumb; it moves about by itself.
+			k.mat(CommonTiles.PAINT, 0xFFD8FFF4).bright().both(true).latheAt(0, 0, 0, 10, 0.045, 0, 0.042, 0.02, 0.026, 0.036, 0, 0.044).both(false).lit();
+
+			for (int j = 0; j < 5; j++) {
+				double a = j * Math.PI * 0.4;
+				k.mat(CommonTiles.PAINT, 0xFFA8E8DC).bright().tube(0.004, 3, false, Math.cos(a) * 0.03, 0, Math.sin(a) * 0.03, Math.cos(a) * 0.024, -0.06, Math.sin(a) * 0.024, Math.cos(a) * 0.034, -0.12, Math.sin(a) * 0.03).lit();
+			}
+
+			k.holo(CommonTiles.GLOW_SPOT, 0xA8FFF0, 150).both(true).quad(Kit.p(-0.3, 0.3, 0), Kit.p(-0.3, -0.3, 0), Kit.p(0.3, -0.3, 0), Kit.p(0.3, 0.3, 0), 0, 0, 1, 1)
+					.quad(Kit.p(0, 0.3, -0.3), Kit.p(0, -0.3, -0.3), Kit.p(0, -0.3, 0.3), Kit.p(0, 0.3, 0.3), 0, 0, 1, 1).both(false).lit();
+			return;
+		}
+
 		switch (k.kind(4)) {
 			case 0 -> {
 				for (int i = 0; i < 3; i++) {
