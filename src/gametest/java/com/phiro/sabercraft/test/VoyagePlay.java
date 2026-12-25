@@ -41,6 +41,7 @@ import com.phiro.sabercraft.voyage.Where;
  * <pre>
  * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
  * enter m8.ready done:s1,done:s3       ... with these side quests done
+ * reach m1.crew [flags]                as enter, but only if the story has not come there by itself
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
@@ -151,7 +152,7 @@ public final class VoyagePlay {
 					this.picture("failed_" + name + "_" + number);
 
 					if (this.loose) {
-						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
+						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {} | {}", name, number, command, error.getMessage(), this.describe());
 						continue;
 					}
 
@@ -184,6 +185,11 @@ public final class VoyagePlay {
 
 		switch (words[0]) {
 			case "enter" -> this.enter(first, words.length > 2 ? words[2] : "");
+			case "reach" -> {
+				if (!this.test("at:" + first)) {
+					this.enter(first, words.length > 2 ? words[2] : "");
+				}
+			}
 			case "tp" -> {
 				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
 				this.loaded();
@@ -1203,7 +1209,7 @@ public final class VoyagePlay {
 		return this.world.getServer().computeOnServer(server -> {
 			VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
 			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
-					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.key).toList());
+					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> String.format(Locale.ROOT, "%s %.1f %.1f %.1f", a.key, a.x, a.y, a.z)).toList());
 		});
 	}
 }

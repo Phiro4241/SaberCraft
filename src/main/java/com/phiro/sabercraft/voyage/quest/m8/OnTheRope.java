@@ -238,6 +238,11 @@ final class OnTheRope {
 
 		place(s, line, false);
 
+		// (How far they are, in tenths of the way.)
+		if (s.count("tmp.m8.along") != (int) (line.head / line.length * 10.0)) {
+			s.count("tmp.m8.along", (int) (line.head / line.length * 10.0));
+		}
+
 		if (s.every("m8.rope.song", 260) && !threatened && line.head / line.length > 0.2) {
 			s.sound("voyage.lullaby_hum", line.point(line.head), 0.9F, 1.35F);
 		}
