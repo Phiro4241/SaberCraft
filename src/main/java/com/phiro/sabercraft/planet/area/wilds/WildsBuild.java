@@ -1,5 +1,8 @@
 package com.phiro.sabercraft.planet.area.wilds;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.phiro.sabercraft.planet.Canvas;
 
 /** Phase 34: the open land, in the order it is made: the ways first, then the small places, then what grows and lies between them. */
@@ -12,6 +15,11 @@ public final class WildsBuild {
 
 	public static void build(Canvas c) {
 		last = now();
+		List<double[][]> ways = new ArrayList<>(List.of(Routes.BASIN));
+		ways.addAll(Routes.shelfWays());
+		ways.addAll(List.of(Lines.RACE_A, Lines.RACE_B, Lines.RACE_C));
+		Ground.prepare(c, ways);
+		time("land");
 		Ground g = new Ground(c);
 		Routes.build(g);
 		Dressing.brooks(g);
@@ -43,15 +51,7 @@ public final class WildsBuild {
 		time("poles");
 		Growth growth = new Growth(g);
 
-		for (double[][] way : Routes.BASIN) {
-			growth.way(way);
-		}
-
-		for (double[][] way : Routes.shelfWays()) {
-			growth.way(way);
-		}
-
-		for (double[][] way : new double[][][] {Lines.RACE_A, Lines.RACE_B, Lines.RACE_C}) {
+		for (double[][] way : ways) {
 			growth.way(way);
 		}
 

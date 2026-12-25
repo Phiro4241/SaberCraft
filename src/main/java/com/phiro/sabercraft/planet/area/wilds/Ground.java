@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.planet.area.wilds;
 
 import java.util.Arrays;
+import java.util.List;
 
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
@@ -41,12 +42,35 @@ final class Ground {
 	Ground(Canvas c) {
 		this.c = c;
 		Arrays.fill(this.feet, Float.NaN);
-		prepare(c);
 	}
 
-	/** Has the land made where it has to be asked (at cliffs, stacks, the canyon), by all cores at once: that is most of the work here. */
-	private static void prepare(Canvas c) {
-		java.util.stream.IntStream.range(0, N / 16 * (N / 16)).parallel().forEach(i -> {
+	/**
+	 * Has the land made where it has to be asked (at cliffs, stacks, the canyon) and a way comes by, by all cores at once: that is most of the work here.
+	 */
+	static void prepare(Canvas c, List<double[][]> ways) {
+		boolean[] near = new boolean[N / 16 * (N / 16)];
+
+		for (double[][] way : ways) {
+			for (int i = 0; i + 1 < way.length; i++) {
+				double l = Math.max(1.0, Math.hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]));
+
+				for (double t = 0.0; t <= l; t += 8.0) {
+					int cx = (int) Math.floor((way[i][0] + (way[i + 1][0] - way[i][0]) * t / l) / 16.0);
+					int cz = (int) Math.floor((way[i][1] + (way[i + 1][1] - way[i][1]) * t / l) / 16.0);
+
+					for (int k = 0; k < 9; k++) {
+						int x = cx - 1 + k % 3;
+						int z = cz - 1 + k / 3;
+
+						if (x >= 0 && z >= 0 && x < N / 16 && z < N / 16) {
+							near[z * (N / 16) + x] = true;
+						}
+					}
+				}
+			}
+		}
+
+		java.util.stream.IntStream.range(0, near.length).parallel().filter(i -> near[i]).forEach(i -> {
 			Terrain terrain = new Terrain();
 			Terrain.Column k = new Terrain.Column();
 			int x0 = i % (N / 16) * 16;
@@ -55,8 +79,7 @@ final class Ground {
 			for (int j = 0; j < 25; j++) {
 				terrain.column(x0 + j % 5 * 4 - (j % 5) / 4, z0 + j / 5 * 4 - (j / 5) / 4, k);
 
-				// (High in the mountains only few cells are asked for.)
-				if (cut(k) && !(k.shelf > 26.5 && k.top > 118.0)) {
+				if (cut(k)) {
 					c.land(x0, z0);
 					return;
 				}
@@ -87,6 +110,23 @@ final class Ground {
 		}
 
 		return this.feet[i];
+	}
+
+	/** Whether it is known here without having the land made (false: at cliffs and stacks nobody has asked about yet). */
+	boolean easy(int x, int z) {
+		int i = z * N + x;
+
+		if (Float.isNaN(this.feet[i])) {
+			this.terrain.column(x, z, this.column);
+
+			if (cut(this.column)) {
+				return false;
+			}
+
+			this.look(x, z, i);
+		}
+
+		return true;
 	}
 
 	double feet(double x, double z) {

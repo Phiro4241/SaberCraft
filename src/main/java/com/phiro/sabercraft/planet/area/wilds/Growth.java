@@ -36,6 +36,11 @@ final class Growth {
 		return Math.sqrt(best);
 	}
 
+	/** (Below cliffs where no way leads nothing is strewn: the land would have to be made for it.) */
+	private boolean known(double x, double z) {
+		return Ground.on((int) x, (int) z) && this.g.easy((int) x, (int) z);
+	}
+
 	private float r(int i, int k) {
 		return Noise.hash(i, k, 23, 731);
 	}
@@ -50,7 +55,7 @@ final class Growth {
 				double x = (cx + 0.15 + 0.7 * this.r(id, 1)) * cell;
 				double z = (cz + 0.15 + 0.7 * this.r(id, 2)) * cell;
 
-				if (Places.near(x, z, 7.0) || !this.g.free(x, z, 6.0, 0) || !this.g.free(x, z, 3.0, 0) || this.g.steep(x, z) > 3.0) {
+				if (Places.near(x, z, 7.0) || !this.known(x, z) || !this.g.free(x, z, 6.0, 0) || !this.g.free(x, z, 3.0, 0) || this.g.steep(x, z) > 3.0) {
 					continue;
 				}
 
@@ -138,7 +143,7 @@ final class Growth {
 				double z = (cz + 0.1 + 0.8 * this.r(id, 2)) * cell;
 				double thick = patch.fbm(x, z, 34.0, 2);
 
-				if (thick < 0.02 || Places.near(x, z, 1.0) || !this.g.kind(x, z).shelf() || this.g.feet(x, z) > 122.0) {
+				if (thick < 0.02 || Places.near(x, z, 1.0) || !this.known(x, z) || !this.g.kind(x, z).shelf() || this.g.feet(x, z) > 122.0) {
 					continue;
 				}
 
@@ -325,6 +330,10 @@ final class Growth {
 				double x = (cx + this.r(id, 1)) * cell;
 				double z = (cz + this.r(id, 2)) * cell;
 				float what = this.r(id, 5);
+
+				if (!this.known(x, z)) {
+					continue;
+				}
 
 				switch (this.g.kind(x, z)) {
 					case TURF, MOSS -> this.one(id, x, z, what < 0.7 ? 1.3 : 1.0, what < 0.7 ? "w_meadow" : what < 0.85 ? "w_tuft" : "w_stones", what < 0.7 ? (int) (what * 10) % 2 : what < 0.85 ? 3 : 0);

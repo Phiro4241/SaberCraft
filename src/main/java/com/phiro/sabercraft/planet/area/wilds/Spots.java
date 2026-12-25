@@ -30,6 +30,9 @@ final class Spots {
 			mark(g, "rays." + (i + 1), rays[i][0] + 0.5, rays[i][1] + 0.5, rays[i][2]);
 		}
 
+		mark(g, "gulls.9", 566.5, 744.5, 0);
+		mark(g, "gulls.10", 392.5, 201.5, 0);
+
 		for (int i = 0; i < jaws.length; i++) {
 			mark(g, "jaws." + (i + 1), jaws[i][0] + 0.5, jaws[i][1] + 0.5, jaws[i][2]);
 			g.take(jaws[i][0], jaws[i][1], 5.0, 1);

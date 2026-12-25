@@ -299,7 +299,7 @@ final class SitesSouth {
 		int crown = c.top((int) Math.floor(x - Math.sin(w) * 12.8), (int) Math.floor(z + Math.cos(w) * 12.8), y + 12) + 1;
 		Make.findAt(g, 40, x - Math.sin(w) * 12.8, crown, z + Math.cos(w) * 12.8, 0);
 		Make.lookAt(g, "labyrinth", x, y, z + 18.6, 180);
-		Make.lookAt(g, "labyrinth.middle", x + 1.6, y, z + 2.6, 150);
+		Make.lookAt(g, "labyrinth.middle", x - 1.2, y, z + 2.5, 200);
 		c.prop("sign_board", x + 2.4, y, z + 19.0, 0, 6);
 		g.takeBox(510, 491, 557, 538, 2);
 	}

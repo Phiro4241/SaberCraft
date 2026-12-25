@@ -102,7 +102,7 @@ final class SitesNorth {
 		g.take(543, 60, 3.5, 2);
 		g.take(x + 6.4, z - 5.2, 2.0, 2);
 		g.take(540.6, 73.4, 2.0, 2);
-		Make.gulls(g, 5, x, 70, z);
+		Make.gulls(g, 5, 545.0, 70.0);
 	}
 
 	/** Below the cliff where they nest somebody has built the gulls a village, with a street and a town hall; stairs lead down to it. */
@@ -136,7 +136,7 @@ final class SitesNorth {
 		Building.span(c, "span_flags", 429.2, 69.2, 23.8, 429.7, 69.2, 30.0, 4);
 		Make.look(g, "birds", 425.6, 28.2, 180);
 		Make.find(g, 4, 415.0, 28.8, 90);
-		Make.gulls(g, 4, 408, 116, 14);
+		Make.gulls(g, 4, 422.4, 29.8);
 		Make.keep(g, 426, 27.5, 12.0);
 
 		// The stairs: five flights before the cliff, posts and braces, a landing at each turn.

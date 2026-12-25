@@ -201,7 +201,7 @@ final class SitesHarbour {
 		c.prop("nest_big", x - 1.9, top, z + 0.4, 0, 2);
 		c.prop("w_kite", x + 0.2, top + 7.4, z, 30, 2);
 		c.mark("view.w2", x - 0.2, top, z - 1.9, 170);
-		Make.gulls(g, 6, x, top + 6, z);
+		g.c.mark("gulls.6", x + 1.4, top, z + 1.9, 0.0F);
 		Make.findAt(g, 13, x + 1.6, top, z + 0.8, 90);
 		Building.join(c, 471, y, 320, 486, top + 5, 335);
 		g.again(471, 320, 486, 335);
@@ -291,7 +291,11 @@ final class SitesHarbour {
 		for (int i = 0; i < 9; i++) {
 			double x = 526.0 + i * 2.5;
 			double bend = 0.8 * Math.sin(i * 0.35);
-			g.put("whale_vertebra", x, z + bend, 90 + 5 * Math.cos(i * 0.35), i);
+
+			// (Where one is missing the lamp stands.)
+			if (i != 4) {
+				g.put("whale_vertebra", x, z + bend, 90 + 5 * Math.cos(i * 0.35), i);
+			}
 
 			if (i < 7 && i != 4) {
 				double out = 2.7 - 0.12 * i;
@@ -407,7 +411,7 @@ final class SitesHarbour {
 		c.prop("candles", 519.1, top + 0.76, 174.0, 0, 3);
 		c.mark("view.w3", 517.6, top, 175.6, 120);
 		Make.lookAt(g, "table", 518.4, top, 175.0, 210);
-		Make.lookAt(g, "chimney", 512.5, y, 179.4, 180);
+		Make.lookAt(g, "chimney", 512.5, y, 180.8, 180);
 		Make.findAt(g, 18, 509.0, g.feet(509, 171), 171.0, 40);
 		Make.keep(g, 512, 176, 14.0);
 	}
@@ -455,7 +459,21 @@ final class SitesHarbour {
 				int ground = g.top(x, z);
 				boolean way = g.taken(x + 0.5, z + 0.5) > 1;
 
-				if (pier && !way) {
+				// (Where the way to the salt goes through, a pier is gone, and what it carried.)
+				int which = in < span - in ? s : s + 1;
+
+				if (which == 6) {
+					g.take(x, z, way ? 2 : 1);
+
+					if (feet > ground + 3 && !way && Noise.hash(x, 6, z, 886) < 0.3) {
+						c.set(x, ground + 1, z, stone.at(x, ground + 1, z));
+						g.raise(x, z, ground + 1);
+					}
+
+					continue;
+				}
+
+				if (pier && (!way || which < spans && which > 0)) {
 					int top = kind == 0 && !before && Noise.hash(s, 1, 1, 884) < 0.4 ? feet - 5 - broken(x, z) : feet - 1;
 
 					for (int y = ground - 1; y <= top; y++) {

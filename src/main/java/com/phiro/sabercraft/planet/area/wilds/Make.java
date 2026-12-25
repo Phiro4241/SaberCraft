@@ -98,9 +98,9 @@ final class Make {
 		g.c.mark("find.w" + n, x, y, z, (float) Math.IEEEremainder(yaw, 360.0));
 	}
 
-	/** Gulls live here: a mark in the air over it. */
-	static void gulls(Ground g, int n, double x, double y, double z) {
-		g.c.mark("gulls." + n, x, y, z, 0.0F);
+	/** Gulls circle over this spot. */
+	static void gulls(Ground g, int n, double x, double z) {
+		Spots.mark(g, "gulls." + n, x, z, 0.0);
 	}
 
 	/** A burning lamp or fire on the ground, with its light. */

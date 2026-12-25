@@ -18,7 +18,7 @@ final class Shapes {
 			for (int x = 0; x < 768; x++) {
 				double deep = g.sand(x, z);
 
-				if (deep < 0.15 || Places.near(x, z, 6.0) || g.kind(x, z) != Ground.Kind.SAND || g.taken(x, z) > 0) {
+				if (deep < 0.15 || Places.near(x, z, 6.0) || !g.easy(x, z) || g.kind(x, z) != Ground.Kind.SAND || g.taken(x, z) > 0) {
 					continue;
 				}
 

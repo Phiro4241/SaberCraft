@@ -84,7 +84,7 @@ final class SitesWest {
 		Make.look(g, "boatcave.outside", 33.4, 503.4, 170);
 		g.put("cairn", 36.0, 504.0, 0, 2);
 		g.take(32, 502, 3.0, 2);
-		Make.gulls(g, 7, 26, 104, 502);
+		Make.gulls(g, 7, 30.0, 504.0);
 	}
 
 	/** A rescue capsule. Somebody was not rescued and stayed. */
@@ -240,6 +240,6 @@ final class SitesWest {
 
 		Make.lookAt(g, "nose", 56.6, deck, 654.6, 60);
 		Make.look(g, "nose.trail", 65.0, 653.6, 100);
-		Make.gulls(g, 8, 50, 74, 652);
+		Make.gulls(g, 8, 64.0, 662.0);
 	}
 }

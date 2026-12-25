@@ -55,6 +55,7 @@ final class SkyStair {
 		for (int i = 0; i <= n; i++) {
 			int z = za + dir * i;
 			int x = xa + Math.round((xb - xa) * i / (float) n);
+			int low = y;
 			int next = ya + Math.round((yb - ya) * (float) i / n);
 			boolean step = next > y;
 			c.clear(x - 1, y, z, x + 2, y + 4, z);
@@ -64,7 +65,7 @@ final class SkyStair {
 					c.set(xx, y, z, g.random(xx, z + y, 951) < 0.12 ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.MASONRY.stairs(dir > 0 ? Direction.SOUTH : Direction.NORTH));
 				}
 
-				c.down(xx, y - 1, z, WALL);
+				c.down(xx, y - 1, z, (px, py, pz) -> py > low - 3 - (px + pz) % 3 ? WALL.at(px, py, pz) : Make.SHELF.at(px, py, pz));
 			}
 
 			if (!step && i % 6 == 0) {

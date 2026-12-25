@@ -241,7 +241,7 @@ final class Dressing {
 				double x = (cx + 0.2 + 0.6 * Noise.hash(id, 1, 1, 1231)) * cell;
 				double z = (cz + 0.2 + 0.6 * Noise.hash(id, 2, 1, 1231)) * cell;
 
-				if (!Ground.on((int) x, (int) z) || Places.near(x, z, 4.0) || g.feet(x, z) > 72.0 || Noise.hash(id, 3, 1, 1231) < 0.35) {
+				if (!Ground.on((int) x, (int) z) || Places.near(x, z, 4.0) || !g.easy((int) x, (int) z) || g.feet(x, z) > 72.0 || Noise.hash(id, 3, 1, 1231) < 0.35) {
 					continue;
 				}
 
