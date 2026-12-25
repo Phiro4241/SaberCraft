@@ -212,7 +212,7 @@ oswin: Neunundzwanzig. Die haben mir jeden Abend gewinkt, wenn ich läutete. Aus
 ~: Er sieht deine Hand an. | He looks at your hand.
 -> END
 @walk
-oswin: Wie einer, der die Treppe kennt. | Like someone who knows the stairs.
+oswin: Wie jemand, der die Treppe kennt. | Like someone who knows the stairs.
 
 == r.oswin.after8
 [done:m8, !done:m10] <<about oswin 6>>
@@ -308,7 +308,7 @@ juna: Das hier ist ein Einschuss. | This is a blaster hole.
 juna: Zwei. Und du bist trotzdem nach Hause gefahren. | Two. And you still drove it home.
 -> dad
 @held
-juna: Klar hat er. Ist ja auch kein Auto, ist ja von mir. | Of course it did. I built it.
+juna: Klar hat er. Ist ja auch von mir. | Of course it did. I built it.
 @dad
 juna: Die Schwinge da hat mein Vater geschweißt. Die letzte, die er gemacht hat. Ich hab sie dir drangebaut, weil ... weil sie halt gepasst hat. | My father welded that fin. The last one he ever made. I put it on yours because ... well, because it fit.
 * Ich passe darauf auf. | I'll take care of it.
@@ -330,7 +330,7 @@ juna: Machst du Witze? Das ist eine halbe Tonne Durastahl! Damit bau ich ... ich
 
 == r.juna.after6
 [done:m6, !done:m8] <<about juna 6>>
-juna: Du siehst aus wie der Tag nach Papas Trauerfeier. Willst du was kaputt machen? Hilft. | You look like the day after Dad's funeral. Want to break something? It helps.
+juna: Du siehst aus wie der Tag nach Papas Trauerfeier. Willst du was kaputtmachen? Hilft. | You look like the day after Dad's funeral. Want to break something? It helps.
 * Gib mir den Hammer. | Give me the hammer.
 * Erzähl mir lieber von ihm. | Tell me about him instead. -> tell
 ~: Zehn Minuten später gibt es einen Kotflügel weniger auf der Welt. Sie hat recht. | Ten minutes later there's one mudguard less in the world. She's right.
@@ -464,7 +464,7 @@ marl: Vierhundert schuldest du mir trotzdem. | You still owe me four hundred.
 [done:m6, !done:m8] <<about marl 6>>
 ~: Er stellt dir etwas Warmes hin und bleibt stehen. Er bleibt sonst nie stehen. | He puts something warm in front of you and stays there. He never stays.
 * [m1.marl.lied] Pips Muschel war nicht leer. | Pip's shell wasn't empty. -> shell
-* Du hast das Lied gekannt. | You knew the song.
+* Du kanntest das Lied. | You knew the song.
 * Ich war dort. Im Haus. | I've been there. In the house.
 marl: Ja. | Yes.
 -> truth
@@ -840,7 +840,7 @@ denn: Papiere, bitte ... Ach, du. Die hatten wir schon. | Papers, please ... Oh,
 * Willst du sie trotzdem sehen? | Do you want to see them anyway?
 * Du bist von hier, oder? | You're from here, aren't you? -> here
 denn: Ja. Doch. Der Kollege guckt. | Yes. Actually. My colleague's watching.
-~: Er liest sie diesmal richtig herum. Er sieht aus, als hätte er lieber nicht. | This time he reads them the right way up. He looks as if he'd rather not have.
+~: Er liest sie diesmal richtig herum. Er sieht aus, als täte er es lieber nicht. | This time he reads them the right way up. He looks as if he'd rather not.
 -> END
 @here
 denn: Hört man das durch den Helm? | Can you tell through the helmet?

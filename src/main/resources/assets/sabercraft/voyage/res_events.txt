@@ -664,7 +664,7 @@ evfencer: Jederzeit. Ich erzähl es keinem. ... Ich erzähl es höchstens den S�
 -> END
 @to2
 ~: Damit hat sie nicht gerechnet. Sie dreht den Stab in den Händen, einmal, zweimal. <<resonance 1; add c2.kind 1>> | She wasn't expecting that. She turns the staff in her hands, once, twice.
-evfencer: ... Danke. Das hat noch nie einer gesagt, der danach blaue Flecken hatte. | ... Thank you. Nobody with bruises has ever said that to me before.
+evfencer: ... Danke. Das hat noch nie jemand mit so vielen blauen Flecken gesagt. | ... Thank you. Nobody with that many bruises has ever said that to me.
 
 # --- Locked out ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 == ~ev.locked.call

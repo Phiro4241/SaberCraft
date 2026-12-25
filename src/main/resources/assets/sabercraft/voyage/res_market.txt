@@ -200,7 +200,7 @@ bexa: Ich habe ihn am Kragen gepackt. Zwanzig Jahre verheiratet, und ich wusste 
 bexa: Das war der kürzeste Weg. | It was the shortest way.
 -> END
 @talk
-bexa: Wir haben die ganze Nacht geredet. Heute morgen haben wir beschlossen, wieder damit aufzuhören. Es ist so viel netter, wenn jemand dazwischensteht. | We talked all night. This morning we decided to stop again. It's so much nicer with somebody in between.
+bexa: Wir haben die ganze Nacht geredet. Heute Morgen haben wir beschlossen, wieder damit aufzuhören. Es ist so viel netter, wenn jemand dazwischensteht. | We talked all night. This morning we decided to stop again. It's so much nicer with somebody in between.
 
 == r.bexa.after10
 [done:m10] <<about bexa 6 with:nilo>>

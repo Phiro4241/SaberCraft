@@ -317,6 +317,10 @@ final class Minds {
 			double ahead = to.x * way.x + to.z * way.z;
 			double side = to.x * -way.z + to.z * way.x;
 
+			if (soul.soldier() && !soul.lent && s.every("life.speeder.troop", 500)) {
+				this.life.chatter.say(s, soul, "react.speeder.troop");
+			}
+
 			if (ahead < -1.0 || Math.abs(side) > 2.4 || soul.mood != Soul.Mood.NONE && soul.mood != Soul.Mood.LOOK || soul.lent || soul.a.pose != Actor.Pose.STAND || soul.soldier()) {
 				continue;
 			}
@@ -342,7 +346,7 @@ final class Minds {
 			this.reckless++;
 
 			if (s.every("life.speeder", 60)) {
-				this.life.chatter.say(s, soul, "react.speeder");
+				this.life.chatter.say(s, soul, soul.kind().equals("child") ? "react.speeder.child" : "react.speeder");
 			}
 
 			if (this.reckless == 6) {

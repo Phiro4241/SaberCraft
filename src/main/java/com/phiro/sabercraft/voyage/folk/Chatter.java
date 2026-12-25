@@ -106,7 +106,10 @@ final class Chatter {
 			return false;
 		}
 
-		for (String name : new String[] {pool + "." + soul.key, pool + "." + soul.kind(), pool}) {
+		// (Who has no words, or only their own, does not borrow those of the others.)
+		String any = soul.key.equals("rorrak") || soul.droid() && soul.named ? "r." + soul.key : soul.droid() && !pool.contains("droid") ? "call." + soul.kind() : pool;
+
+		for (String name : new String[] {pool + "." + soul.key, pool + "." + soul.kind(), any}) {
 			if (Script.talk("~" + name) != null) {
 				String key = s.pick(name);
 

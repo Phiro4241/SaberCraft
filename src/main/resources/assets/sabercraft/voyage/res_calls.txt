@@ -48,7 +48,7 @@
 [ev.inspection.good, !done:m8] Vier C. Mit Durchschlag. Wir haben Tränen gelacht. | Four C. In duplicate. We cried laughing.
 
 == ~greet.fisher
-[!c2.feared>=5] Petri. | Tight nets.
+[!c2.feared>=5] Volle Netze. | Tight nets.
 Netze voll, Kübel leer. Frag nicht, wie das geht. | Nets full, buckets empty. Don't ask me how.
 [!done:m10] Früher hat man hier geangelt. Jetzt warten wir nur noch höflich. | We used to fish here. Now we just wait politely.
 [done:s1] Bo hat von dir gesprochen. Drei Sätze. Drei! | Bo talked about you. Three sentences. Three!
@@ -541,6 +541,18 @@ Meine Eier! | My eggs!
 Links! LINKS fahren! | Left! Keep LEFT!
 Juna! JUNA! Dein Ding frisst Leute! | Juna! JUNA! That thing of yours is eating people!
 [c2.speeding>=3] Da kommt das Ding schon wieder! Alle an die Wand! | Here comes that thing again! Everyone to the wall!
+== ~react.speeder.child
+Schneller! SCHNELLER! | Faster! FASTER!
+Nimm mich mit! | Take me with you!
+Boah! Noch mal! | Whoa! Again!
+== ~react.speeder.troop
+Anhalten! ANHALTEN! ... Hat jemand die Nummer? | Stop! STOP! ... Did anyone get the number?
+Runter von der Straße mit dem Ding! | Get that thing off the street!
+Das war zu schnell. Das war VIEL zu schnell. | That was too fast. That was MUCH too fast.
+== ~react.speeder.juna
+Klingt gut! Zweiter Gang! ZWEITER GANG! | Sounds good! Second gear! SECOND GEAR!
+== ~react.speeder.pip
+Das ist {player}! Ich hab gesagt, das ist {player}! | That's {player}! I TOLD you that's {player}!
 
 == ~react.rain
 Mist. Die Wäsche. | Blast. The washing.
@@ -578,7 +590,7 @@ Setz dich. Ich beiß nicht. Die Hocker vielleicht. | Sit down. I don't bite. The
 == ~beckon.ansa
 Du. Eine Minute. Mehr hab ich auch nicht. | You. One minute. It's all I've got, too.
 == ~beckon.tarn
-Hätten Sie einen Augenblick? | Would you have a moment?
+[!done:m10] Hätten Sie einen Augenblick? | Would you have a moment?
 [done:m10] Hast du einen Augenblick? | Have you got a moment?
 == ~beckon.oswin
 Psst. Leise. Es ist gleich voll. | Shh. Quietly. It's nearly the hour.
@@ -589,9 +601,33 @@ Nummer elf! Komm mal! | Number eleven! Come here!
 == ~beckon.dax
 He! Ja, du! Nichts ist kaputt! Komm trotzdem mal! | Hey! Yes, you! Nothing's broken! Come here anyway!
 == ~beckon.rorrak
-Du. Hier. Kurz. | You. Here. Short.
+Wrruh! Hrrrm? | Wrruh! Hrrrm?
 == ~beckon.oda
 Hier ist noch Platz auf der Bank. | There's still room on the bench.
+== ~beckon.juna
+Du! Komm mal her! Ich brauch eine dritte Hand! | You! Come here! I need a third hand!
+== ~beckon.bo
+Hm. Du. | Hm. You.
+== ~beckon.denn
+Äh. Du. Kurz. Ganz unauffällig. | Er. You. Quick. Dead casual.
+== ~beckon.nilo
+Komm rüber. Nein, nicht zu ihr. HIER rüber. | Come over. No, not to her. Over HERE.
+== ~beckon.bexa
+Schatz! Halt mal still, da hängt ein Faden. | Darling! Hold still, there's a loose thread.
+== ~beckon.caro
+Psst. Komm mal, solange keiner zuhört. | Psst. Come here while nobody's listening.
+== ~beckon.mira
+Hast du eine Minute? Nichts Dienstliches. Fast nichts. | Got a minute? It's not official. Hardly.
+== ~beckon.kestrel
+Nicht umdrehen. ... Doch. Umdrehen. Hier. | Don't turn round. ... No, do. Turn round. Here.
+== ~beckon.tamsin
+He, Seil. | Hey, Rope.
+== ~beckon.hale
+Verzeihung. Hättest du einen Augenblick? | Excuse me. Would you have a moment?
+== ~beckon.wenna
+Du gehst vorbei. Ich höre das. | You're walking past. I can hear it.
+== ~beckon.jorin
+Wenn du Zeit hast. Ich habe jetzt welche. | If you have time. I've got some now.
 
 # --- The patrol ------------------------------------------------------------------------------------------------------------------------------------
 
@@ -616,7 +652,7 @@ Stehen bleiben! | Stop!
 Hiergeblieben! | Stay right there!
 == ~watch.fire
 Feuer! | Open fire!
-Verstärkung! Wir haben hier einen Jedi! | Backup! We've got a Jedi here!
+Verstärkung! JEDI! Das ist gar keine Lampe! | Backup! JEDI! That is no lamp!
 Schießt! SCHIESST! | Shoot! SHOOT!
 
 == watch.search

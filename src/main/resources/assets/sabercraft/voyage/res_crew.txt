@@ -126,7 +126,7 @@ rorrak: Hrrrm. | Hrrrm.
 ~: Er hält dir ein Rohr hin. Dann zeigt er auf die Stelle, wo es hingehört. Dann auf deine Hände. | He holds a pipe out to you. Then he points at the place where it goes. Then at your hands.
 * (Das Rohr halten.) | (Hold the pipe.)
 * Heißt das, du brauchst Hilfe? | Does that mean you need help? -> help
-~: Ihr arbeitet eine Weile. Er summt. Es klingt wie ein Lastwagen, der sich wohlfühlt. <<set res.rorrak.pipe>> | You work for a while. He hums. It sounds like a lorry that is feeling good about itself.
+~: Ihr arbeitet eine Weile. Er summt. Es klingt wie ein Frachter, der sich wohlfühlt. <<set res.rorrak.pipe>> | You work for a while. He hums. It sounds like a freighter that is feeling good about itself.
 rorrak: Wrruh. | Wrruh.
 -> END
 @help
@@ -638,7 +638,7 @@ m31: Eines. Man senkt dabei die Stimme. Das ist im Wörterbuch schwer darzustell
 
 == r.m31.after3
 [done:m3, !done:m4] <<about m31 6>>
-m31: Hale hat "danke" zu mir gesagt. Ich habe geprüft, ob es ein Kode ist. | Hale said "thank you" to me. I checked whether it was a code.
+m31: Hale hat "danke" zu mir gesagt. Ich habe geprüft, ob es ein Code ist. | Hale said "thank you" to me. I checked whether it was a code.
 * Und? | And?
 * Manche Leute sind höflich. | Some people are just polite. -> polite
 m31: Es war keiner. Kestrel sagt, ich soll noch einmal prüfen. | It wasn't. Kestrel says I should check again.

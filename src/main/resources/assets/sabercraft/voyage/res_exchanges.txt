@@ -312,7 +312,7 @@ b: Die Zahl ist das Schlimmste. | The number's the worst of it.
 a: Die Katze hat Flossen am Ohr. | That cat's got fins on its ears.
 b: Die sind zum Zuhören. | Those are for listening.
 a: Unter Wasser? | Under water?
-b: Früher. Jetzt hört sie nur noch Kühlschränke. | It used to be. Now it only listens to fridges.
+b: Früher. Jetzt hört sie damit nur noch Fischdosen. | They used to be. Now they're for hearing fish tins.
 
 == x.tag.rules
 <<chat child child quarter.houses,area.uppertown 9-19>>
@@ -550,8 +550,8 @@ a: Aus Langeweile. Mit der Schulter. | Out of boredom. With his shoulder.
 [done:m4, !done:m8] <<chat troop troop area.keelhaven ->>
 a: Wer hat jetzt das Kommando? | Who's in command now?
 b: Ich glaube, du. | I think you are.
-a: Ich bin seit März dabei. | I only joined in March.
-b: Ich seit April. | I joined in April.
+a: Ich bin seit drei Wochen dabei. | I've been here three weeks.
+b: Ich seit zwei. | I've been here two.
 
 == x.troop.denn
 [!done:m8] <<chat troop denn area.keelhaven - once>>
