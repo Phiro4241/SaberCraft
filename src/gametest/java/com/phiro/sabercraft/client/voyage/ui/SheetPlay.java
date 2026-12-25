@@ -118,6 +118,8 @@ public final class SheetPlay {
 					});
 
 					if (!open) {
+						// (The server hears of it a moment later.)
+						context.waitTicks(6);
 						return;
 					}
 
