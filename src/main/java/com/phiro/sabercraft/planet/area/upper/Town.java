@@ -339,11 +339,15 @@ final class Town {
 		}
 
 		this.c.overlay("upper.gate.shut", () -> {
+			// The leaves have left the walls.
+			this.c.clear(229, LOW, 236, 229, LOW + 2, 236);
+			this.c.clear(229, LOW, 240, 229, LOW + 2, 240);
+
 			for (int z = 236; z <= 240; z++) {
 				for (int y = LOW; y <= LOW + 5; y++) {
 					double r = Math.hypot(z - 238.0, Math.max(0, y - LOW - 3));
 
-					if (r < 2.7 && this.c.open(230, y, z)) {
+					if (r < 2.7 && (y <= LOW + 2 || this.c.open(230, y, z))) {
 						this.c.set(230, y, z, y == LOW + 1 || y == LOW + 4 ? Building.axis(Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState(), Direction.Axis.Z) : z == 238 ? OsmaraBlocks.DRIFTWOOD.full() : leaf);
 					}
 				}
