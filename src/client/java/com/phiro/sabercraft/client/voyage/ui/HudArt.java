@@ -284,6 +284,14 @@ public final class HudArt {
 		ink.pop();
 	}
 
+	/** Where words over heads stand already in this picture. */
+	private static final List<float[]> SAID = new ArrayList<>();
+
+	/** A new picture: nobody has said anything in it yet. */
+	public static void hush() {
+		SAID.clear();
+	}
+
 	/** What someone near says, over their head ({@code y}: the lower edge). */
 	public static void bark(Ink ink, float x, float y, List<String> rows, float strong) {
 		float w = 0.0F;
@@ -300,6 +308,17 @@ public final class HudArt {
 			cx = Math.max(w / 2.0F + 9.0F, goalsLeft - w / 2.0F - 6.0F);
 		}
 
+		// Two who stand together and both say something: the one over the other.
+		for (int i = 0; i < SAID.size(); i++) {
+			float[] other = SAID.get(i);
+
+			if (cx - w / 2.0F - 6.0F < other[2] && cx + w / 2.0F + 6.0F > other[0] && top - 4.0F < other[3] && top + h + 6.0F > other[1] && other[1] - h - 7.0F > 3.0F) {
+				top = other[1] - h - 7.0F;
+				i = -1;
+			}
+		}
+
+		SAID.add(new float[] {cx - w / 2.0F - 6.0F, top - 4.0F, cx + w / 2.0F + 6.0F, top + h + 6.0F});
 		ink.push().pale(strong);
 		int glass = Ink.tone(0x04141A, 0.62F);
 		ink.glass(cx - w / 2.0F - 6.0F, top - 4.0F, cx + w / 2.0F + 6.0F, top + h + 2.0F, 3.0F, glass, glass);

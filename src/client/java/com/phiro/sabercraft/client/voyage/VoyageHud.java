@@ -399,6 +399,7 @@ public final class VoyageHud implements HudElement {
 		}
 
 		float y = 9.0F;
+		HudArt.hush();
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
