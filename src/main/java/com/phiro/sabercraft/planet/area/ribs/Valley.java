@@ -15,7 +15,27 @@ public final class Valley {
 		Skeleton.build(c);
 		Head.build(c);
 		Hunters.build(c);
+		dry(c);
 		marks(c);
+	}
+
+	/** The land's own specks of algae look like tiles here: this bowl has been dry for long. */
+	private static void dry(Canvas c) {
+		for (int x = 521; x < 689; x++) {
+			for (int z = 567; z < 729; z++) {
+				int y = c.top(x, z);
+
+				while (y > 40 && (c.open(x, y, z) || c.get(x, y, z).is(net.minecraft.world.level.block.Blocks.BARRIER))) {
+					y--;
+				}
+
+				for (int k = y; k > y - 3; k--) {
+					if (c.get(x, k, z) == com.phiro.sabercraft.planet.OsmaraBlocks.ALGAE_CRUST.state()) {
+						c.set(x, k, z, com.phiro.sabercraft.planet.OsmaraBlocks.SHELL_GRIT);
+					}
+				}
+			}
+		}
 	}
 
 	static void mark(Canvas c, String name, double x, double z, int from, float yaw) {
