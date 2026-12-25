@@ -33,7 +33,7 @@ public final class Quay {
 		quest.stage("farewell")
 				.at(s -> Where.map(331.5, 86.0, 264.0, -90.0F))
 				.goal(Quay::way)
-				.hour(6.0, true)
+				.hour(5.3, true)
 				.tide(TIDE)
 				.weather(0.25F)
 				.music("music.voyage_farewell")

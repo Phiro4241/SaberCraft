@@ -442,6 +442,10 @@ public final class VoyagePlay {
 	// --- Into the chapter ----------------------------------------------------------------------------------
 
 	private void enter(String stage, String extra) {
+		if (this.context.computeOnClient(client -> FilmPlayer.running())) {
+			this.skip();
+		}
+
 		// (Whatever the last script left open.)
 		this.context.runOnClient(client -> {
 			if (client.gui.screen() != null) {
@@ -471,6 +475,10 @@ public final class VoyagePlay {
 
 			int dot = stage.indexOf('.');
 			Quest quest = dot < 0 ? null : Quests.get(stage.substring(0, dot));
+
+			if (quest != null && quest.main() && quest.number > 1) {
+				progress.flags.add("falcon.landed");
+			}
 
 			for (Quest before : Quests.main()) {
 				if (quest == null || quest.main() && before.number < quest.number) {
@@ -796,7 +804,7 @@ public final class VoyagePlay {
 
 	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
 	private void reel(String name, int each) {
-		for (int i = 0; i < 200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
+		for (int i = 0; i < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
 			this.context.waitTick();
 		}
 
@@ -824,7 +832,10 @@ public final class VoyagePlay {
 			}
 		}
 
-		this.watch(400);
+		// (The next film may begin right behind it.)
+		for (int i = 0; i < 400 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == film; i++) {
+			this.context.waitTick();
+		}
 	}
 
 	private void watch(int most) {

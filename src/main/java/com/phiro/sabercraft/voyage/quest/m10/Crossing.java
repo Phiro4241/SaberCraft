@@ -65,7 +65,7 @@ public final class Crossing {
 				.at(s -> new Where(Where.PLANET, new Vec3(FROM.x, fog(), FROM.z), -90.0F))
 				.goal(s -> s.data(Sail.class, Sail::new).beat == 3 ? null : new Vec3(646.0, 70.0, 306.0))
 				.held()
-				.hour(6.2, true)
+				.hour(5.35, true)
 				.tide(Quay.TIDE)
 				.weather(0.25F)
 				.music("music.voyage_basin_night")

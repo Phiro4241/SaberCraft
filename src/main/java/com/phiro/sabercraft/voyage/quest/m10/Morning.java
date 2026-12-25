@@ -421,22 +421,22 @@ public final class Morning {
 				.stand("falcon:couch.1")
 				.end("falcon.outside")
 				.music("music.voyage_aboard")
-				.shot(150, Point.at(20.8, 9.1, 25.0), Point.at(16.2, 8.1, 29.0), Point.at(20.2, 8.9, 25.2), Point.at(16.2, 8.1, 29.0))
-				.fadeIn(24).without()
+				.shot(150, Point.at(14.7, 9.4, 27.5), Point.at(19.0, 8.0, 28.4), Point.at(15.1, 9.2, 27.6), Point.at(19.0, 8.0, 28.4))
+				.fadeIn(24).without().free()
 				.at(0, s -> table(s, home))
 				.at(6, s -> s.actor("dax").act("serve"))
 				.say(40, "dax", "m10.hook.1")
 				.at(110, s -> s.actor("elin").act("laugh"))
-				.shot(170, Point.at(16.4, 8.4, 29.7), Point.at(18.7, 8.5, 26.6), Point.at(16.6, 8.4, 29.4), Point.at(18.7, 8.5, 26.6))
-				.fov(0.78).without()
+				.shot(170, Point.at(17.7, 8.6, 28.9), Point.at(18.7, 8.5, 26.5), Point.at(17.8, 8.6, 28.6), Point.at(18.7, 8.5, 26.5))
+				.fov(0.78).without().free()
 				.at(0, s -> s.actor("kestrel").act("tinker"))
 				.say(14, "kestrel", "m10.hook.2")
 				.say(96, "kestrel", "m10.hook.3")
 				.at(140, s -> s.music("none"))
 				.show(150, s -> s.sound("voyage.comm_in", null, 0.9F, 1.0F))
 				// Three seconds; then the ones that should not be there.
-				.shot(226, Point.at(17.4, 8.0, 28.6), Point.at(18.6, 8.25, 26.9), Point.at(17.9, 8.1, 27.9), Point.at(18.6, 8.25, 26.9))
-				.fov(0.66).without()
+				.shot(226, Point.at(17.9, 8.3, 28.5), Point.at(18.6, 8.3, 26.6), Point.at(18.1, 8.35, 28.0), Point.at(18.6, 8.42, 26.6))
+				.fov(0.7).without().free()
 				.say(48, "dax", "m10.hook.4")
 				.say(96, "kestrel", "m10.hook.5")
 				.show(140, s -> far(s, 0))
@@ -450,19 +450,19 @@ public final class Morning {
 				.fov(0.8).without()
 				.at(0, s -> s.actor("dax").act("listen"))
 				.say(12, "dax", "m10.hook.6")
-				.shot(190, Point.at(16.6, 8.5, 29.2), Point.at(18.7, 8.55, 26.6), Point.at(17.0, 8.5, 28.7), Point.at(18.7, 8.55, 26.6))
-				.fov(0.66).without()
+				.shot(190, Point.at(17.5, 8.65, 28.8), Point.at(18.7, 8.55, 26.5), Point.at(17.8, 8.6, 28.3), Point.at(18.7, 8.55, 26.5))
+				.fov(0.66).without().free()
 				.at(0, s -> s.actor("kestrel").act("listen"))
 				.say(12, "kestrel", "m10.hook.7")
 				.shot(70, Point.by("dax", 0.5, 1.55, 2.1), Point.by("dax", 0.0, 1.5, 0.0), Point.by("dax", 0.4, 1.55, 1.9), Point.by("dax", 0.0, 1.5, 0.0))
 				.fov(0.74).without()
 				.say(8, "dax", "m10.hook.8")
-				.shot(90, Point.at(17.8, 8.1, 28.0), Point.at(16.98, 7.95, 30.2), Point.at(17.6, 8.1, 28.4), Point.at(16.98, 7.95, 30.2))
-				.fov(0.72).without()
+				.shot(90, Point.at(17.4, 8.35, 28.4), Point.at(16.98, 8.0, 30.2), Point.at(17.3, 8.3, 28.6), Point.at(16.98, 8.0, 30.2))
+				.fov(0.74).without().free()
 				.at(0, s -> s.actor("elin").act("count"))
 				.say(18, "elin", "m10.hook.9")
-				.shot(180, Point.at(16.2, 8.2, 27.8), Point.at(14.73, 8.0, 29.6), Point.at(15.8, 8.15, 28.4), Point.at(14.73, 8.02, 29.6))
-				.fov(0.7).without()
+				.shot(180, Point.at(16.2, 8.4, 28.0), Point.at(14.73, 8.02, 29.6), Point.at(15.9, 8.3, 28.3), Point.at(14.73, 8.05, 29.6))
+				.fov(0.72).without().free()
 				.show(10, s -> far(s, 0))
 				.show(19, s -> far(s, 1))
 				.show(28, s -> far(s, 2))
@@ -470,7 +470,7 @@ public final class Morning {
 				.show(50, s -> far(s, 4))
 				.show(59, s -> far(s, 5))
 				.show(70, s -> far(s, 6))
-				.say(100, home ? "jorin" : "wenna", "m10.hook.10")
+				.say(100, home ? Endings.NAMED : "wenna", "m10.hook.10")
 				.fadeOut(24);
 	}
 
@@ -491,7 +491,7 @@ public final class Morning {
 		if (home) {
 			Actor jorin = s.cast("jorin", "jorin:bare", Where.of("falcon:couch.2"));
 			jorin.look = "jorin:bare";
-			jorin.pose(Actor.Pose.SIT).hold("mug");
+			jorin.named("who.jorin.named").pose(Actor.Pose.SIT).hold("mug");
 			s.cast("wenna", Where.of("falcon:hold.west")).pose(Actor.Pose.STAND).hold("mug");
 		} else {
 			s.cast("wenna", "falcon:couch.2").pose(Actor.Pose.SIT).hold("mug");

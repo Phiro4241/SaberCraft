@@ -46,7 +46,7 @@ public final class Ring {
 				.at("choir.way")
 				.goal("@jorin")
 				.held()
-				.hour(6.6, true)
+				.hour(5.7, true)
 				.tide(Quay.TIDE)
 				.music("music.voyage_choir")
 				.enter(s -> {
@@ -79,7 +79,7 @@ public final class Ring {
 				.at(s -> Where.map(X, Y, 355.6, 0.0F))
 				.held()
 				.armed()
-				.hour(6.6, true)
+				.hour(5.7, true)
 				.tide(Quay.TIDE)
 				.enter(s -> {
 					place(s, true, 0);
@@ -94,7 +94,7 @@ public final class Ring {
 		quest.stage("hush")
 				.at(s -> Where.map(X, Y, 357.4, 0.0F))
 				.held()
-				.hour(6.6, true)
+				.hour(5.7, true)
 				.tide(Quay.TIDE)
 				.music("none")
 				.enter(s -> {
@@ -124,7 +124,7 @@ public final class Ring {
 				.goal(Song::goal)
 				.held()
 				.armed()
-				.hour(6.7, true)
+				.hour(5.7, true)
 				.tide(Quay.TIDE)
 				.enter(s -> {
 					place(s, false, 0);
@@ -143,7 +143,7 @@ public final class Ring {
 				.at(s -> Where.map(X, Y, 356.0, 0.0F))
 				.held()
 				.armed()
-				.hour(6.8, true)
+				.hour(5.7, true)
 				.tide(Quay.TIDE)
 				.enter(s -> {
 					place(s, true, 0);
@@ -166,6 +166,7 @@ public final class Ring {
 	/** The stones as they are in this part: all of them awake, or dark but for some of the great ones (bits). */
 	static void place(VoyageSession s, boolean awake, int lit) {
 		s.showNow("choir.awake", awake);
+		s.showNow("choir.lamps", true);
 
 		for (int i = 1; i <= 5; i++) {
 			s.showNow("choir.tone." + i, !awake && (lit >> i & 1) != 0);

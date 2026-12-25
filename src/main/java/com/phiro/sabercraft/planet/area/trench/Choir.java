@@ -692,6 +692,28 @@ public final class Choir {
 	}
 
 	private static void later(Canvas c) {
+		c.overlay("choir.gate.lamps", () -> {
+			// Lanterns before the gate and by the wall, left by whoever was there last.
+			Building.lamp(c, "lantern", 679.4, 20.0, 307.6, 20.0F, 1);
+			Building.lamp(c, "lantern", 686.8, 20.0, 303.4, 80.0F, 0);
+			Rock.glow(c, 680.0, 22, 306.0, 13);
+			Rock.glow(c, 688.0, 23, 306.4, 12);
+			Rock.glow(c, 675.0, 23, 304.0, 13);
+			Rock.glow(c, 668.0, 23, 306.0, 11);
+			Rock.glow(c, 663.4, 23, 317.4, 13);
+		});
+		c.overlay("choir.lamps", () -> {
+			// Somebody has put a lantern beside whoever sits there; and what light there is at the broken edge.
+			Building.lamp(c, "lantern", 675.7, 17.0, 335.3, 20.0F, 1);
+			Rock.glow(c, 675.6, 18, 336.2, 11);
+			Rock.glow(c, 705.0, 18, 336.0, 8);
+			Building.lamp(c, "lantern", 690.9, 16.0, 384.6, 70.0F, 0);
+			Rock.glow(c, 690.0, 18, 385.4, 11);
+			Rock.glow(c, 685.4, 18, 386.4, 11);
+			Rock.glow(c, 683.4, 15, 391.4, 10);
+			Rock.glow(c, 683.4, 18, 391.0, 9);
+			Rock.glow(c, 688.0, 20, 382.0, 9);
+		});
 		c.overlay("choir.awake", () -> {
 			inlay(c, "choir_inlay_lit", 0.03);
 			c.fill(646, HIGH, 316, 736, HIGH + 8, 392, (x, y, z) -> c.get(x, y, z) == OsmaraBlocks.CHOIR_PILLAR.state() && Noise.hash(x, 0, z, 97) < 0.7F ? OsmaraBlocks.CHOIR_PILLAR_LIT.state()
@@ -745,7 +767,11 @@ public final class Choir {
 			}
 		});
 		// A wall that gives way: from the lift's foot straight onto the gallery.
-		c.overlay("choir.wall.broken", () -> Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333));
+		c.overlay("choir.wall.broken", () -> {
+			Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333);
+			Rock.glow(c, 659.0, 23, 323.6, 12);
+			Rock.glow(c, 662.6, 23, 329.6, 13);
+		});
 	}
 
 	static void build(Canvas c) {

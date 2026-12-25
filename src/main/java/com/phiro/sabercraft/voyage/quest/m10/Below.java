@@ -17,7 +17,6 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 public final class Below {
 	private static final String ID = Quay.ID;
 	static final Where FOOT = Where.map(659.5, 21.0, 306.0, -80.0F);
-	static final Where BEFORE = Where.map(686.5, 21.0, 310.0, -100.0F);
 
 	private Below() {
 	}
@@ -32,9 +31,10 @@ public final class Below {
 				.at(s -> FOOT)
 				.silent()
 				.held()
-				.hour(6.4, true)
+				.hour(5.95, true)
 				.tide(Quay.TIDE)
 				.enter(s -> {
+					s.showNow("choir.gate.lamps", true);
 					holders(s, true);
 					s.film(RingFilms.down(s), x -> x.go(ID, spared(x) ? "way" : "guard"));
 				});
@@ -43,14 +43,15 @@ public final class Below {
 				.at(s -> FOOT)
 				.goal(s -> s.has("w.choir.wall.broken") ? new Vec3(664.5, 22.6, 333.0) : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
 				.held()
-				.hour(6.4, true)
+				.hour(5.95, true)
 				.tide(Quay.TIDE)
 				.music("music.voyage_trench")
 				.enter(s -> {
 					s.show("choir.gate.fallen", true);
 					s.show("choir.wall.broken", false);
 					holders(s, false);
-					trooper(s, Where.map(677.5, 20.0, 306.6, -20.0F));
+					s.showNow("choir.gate.lamps", true);
+					trooper(s, Where.map(678.6, 20.0, 310.4, 150.0F));
 				})
 				.talk("trooper", "m10.trooper")
 				.tick(s -> {
@@ -73,9 +74,16 @@ public final class Below {
 				.goal(s -> Fights.cleared(s, "m10.guard") ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : null)
 				.held()
 				.armed()
-				.hour(6.4, true)
+				.hour(5.95, true)
 				.tide(Quay.TIDE)
 				.enter(Below::guard)
+				.tick(s -> {
+					if (Fights.cleared(s, "m10.guard") && !s.has("tmp.m10.cleared")) {
+						s.set("tmp.m10.cleared");
+						s.music("music.voyage_trench");
+						s.after(30, () -> cleared(s));
+					}
+				})
 				.until(s -> Fights.cleared(s, "m10.guard") && within(s));
 	}
 
@@ -106,6 +114,7 @@ public final class Below {
 
 	private static void guard(VoyageSession s) {
 		s.show("choir.gate.open", true);
+		s.showNow("choir.gate.lamps", true);
 		holders(s, false);
 		List<Where> posts = List.of(Where.map(686.4, 20.0, 305.0, 90.0F), Where.map(690.5, 21.0, 310.5, 90.0F), Where.map(683.5, 21.0, 302.4, 90.0F));
 

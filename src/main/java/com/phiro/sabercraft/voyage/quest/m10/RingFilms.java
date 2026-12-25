@@ -71,8 +71,8 @@ public final class RingFilms {
 				})
 				.show(4, s -> s.sound("voyage.fog_wind", null, 0.8F, 0.9F))
 				.show(20, s -> s.sound("voyage.bell_low", new Vec3(640.0, fog, 306.0), 0.7F, 0.7F))
-				.shot(118, Point.at(661.6, 22.4, 312.0), Point.at(652.6, 39.0, 308.4), Point.at(661.0, 22.6, 311.4), Point.at(652.8, 23.0, 308.2))
-				.without().ease(Film.Ease.OUT)
+				.shot(118, Point.at(662.4, 23.4, 303.0), Point.at(652.4, 34.0, 308.2), Point.at(661.4, 22.8, 303.6), Point.at(652.4, 22.8, 308.0))
+				.without().free().ease(Film.Ease.OUT)
 				.at(0, s -> cage(s, tamsin, hale))
 				.show(0, s -> s.sound("voyage.lift_loop", new Vec3(652.0, 30.0, 308.0), 1.0F, 0.9F))
 				.show(108, s -> s.sound("voyage.lift_stop", new Vec3(652.0, 21.0, 308.0), 1.0F, 1.0F))
@@ -82,7 +82,11 @@ public final class RingFilms {
 					s.dismiss("m10.lift");
 					Below.holders(s, true);
 				})
-				.at(0, s -> s.actor("kestrel").lookAt(s.eye(), 60.0F, false))
+				.at(0, s -> {
+					Actor kestrel = s.actor("kestrel");
+					kestrel.act("");
+					kestrel.lookAt(s.eye(), 60.0F, false);
+				})
 				.say(8, "kestrel", "m10.lift.kestrel");
 
 		if (tamsin) {
@@ -104,7 +108,8 @@ public final class RingFilms {
 				.fov(0.86)
 				.at(4, s -> s.actor("rorrak").act("wave"))
 				.say(4, "rorrak", "m10.lift.rorrak")
-				.shot(84, Point.at(650.8, 23.7, 303.9), Point.at(661.0, 22.4, 306.2), Point.at(652.2, 23.3, 304.4), Point.at(664.0, 22.6, 306.4));
+				.shot(84, Point.at(656.2, 23.4, 307.6), Point.at(661.0, 22.4, 306.0), Point.at(657.0, 23.1, 307.2), Point.at(668.0, 22.8, 305.4))
+				.free();
 	}
 
 	/** Those who came along, on their way down. */
@@ -132,43 +137,53 @@ public final class RingFilms {
 				.music("none")
 				.shot(92, Point.at(685.6, 23.0, 305.2), Point.at(690.6, 22.6, 312.8), Point.at(686.4, 22.7, 304.6), Point.at(690.6, 22.4, 311.0))
 				.radio(8, "kestrel", "m10.gate.shut")
-				.show(64, s -> s.sound("voyage.mother_step", new Vec3(668.0, 26.0, 302.0), 1.4F, 0.7F))
+				.show(64, s -> s.sound("voyage.mother_step", new Vec3(676.0, 28.0, 302.0), 1.4F, 0.7F))
 				.show(66, s -> s.shake(0.4, 10))
-				.show(84, s -> s.sound("voyage.mother_step", new Vec3(668.0, 26.0, 302.0), 1.6F, 0.7F))
+				.show(84, s -> s.sound("voyage.mother_step", new Vec3(678.0, 30.0, 304.0), 1.6F, 0.7F))
 				.show(86, s -> s.shake(0.6, 10))
-				.shot(112, Point.at(684.4, 21.6, 310.4), Point.at(669.0, 25.4, 303.0), Point.at(683.6, 21.8, 309.8), Point.at(668.6, 22.6, 303.4))
+				.at(66, s -> {
+					Actor trooper = s.actor("trooper");
+
+					if (trooper != null) {
+						trooper.lookAt(new Vec3(678.0, 34.0, 304.6), 60.0F, true);
+					}
+				})
+				.shot(112, Point.at(688.4, 21.9, 306.9), Point.at(678.0, 27.0, 304.6), Point.at(687.6, 21.7, 306.7), Point.at(678.0, 22.4, 304.6))
+				.without().free().ease(Film.Ease.OUT)
 				.at(0, s -> {
-					Actor mother = s.cast("mother", "crabmother", Where.map(667.5, 38.0, 303.0, -80.0F));
+					Actor mother = s.cast("mother", "crabmother", Where.map(678.0, 38.0, 304.6, -80.0F));
 					mother.attentive = false;
 					mother.safe = true;
 					mother.act("charge");
-					mother.ride(Track.from(667.5, 38.0, 303.0).rest(10).to(16, 667.5, 20.0, 303.0).level(), () -> mother.act("strike.slam"));
+					mother.ride(Track.from(678.0, 38.0, 304.6).rest(10).to(16, 678.0, 20.0, 304.6).level(), () -> mother.act("strike.slam"));
 				})
-				.show(6, s -> s.effect("debris", new Vec3(667.5, 33.0, 303.0), 2.0))
+				.show(6, s -> s.effect("debris", new Vec3(678.0, 33.0, 304.6), 2.0))
 				.at(27, s -> {
-					s.effect("dust", new Vec3(667.5, 20.4, 303.0), 5.0);
-					s.effect("shockwave", new Vec3(667.5, 20.3, 303.0), 5.0);
+					s.effect("dust", new Vec3(678.0, 20.4, 304.6), 5.0);
+					s.effect("shockwave", new Vec3(678.0, 20.3, 304.6), 5.0);
 				})
-				.show(27, s -> s.sound("voyage.crab_slam", new Vec3(667.5, 21.0, 303.0), 1.8F, 0.6F))
+				.show(27, s -> s.sound("voyage.crab_slam", new Vec3(678.0, 21.0, 304.6), 1.8F, 0.6F))
 				.show(27, s -> s.shake(1.8, 24))
 				.at(60, s -> s.actor("mother").act(""))
 				.radio(62, "kestrel", "m10.mother.1")
 				.shot(118, Point.at(692.0, 22.7, 311.4), Point.at(680.0, 22.6, 306.6), Point.at(691.5, 22.8, 311.0), Point.at(681.0, 22.6, 306.8))
-				.at(0, s -> s.walk(s.actor("mother"), Where.map(681.6, 20.0, 306.6, -75.0F), 3.0, null))
-				.show(16, s -> s.sound("voyage.mother_step", new Vec3(674.0, 21.0, 304.0), 1.2F, 0.8F))
-				.show(40, s -> s.sound("voyage.mother_step", new Vec3(678.0, 21.0, 305.0), 1.3F, 0.8F))
+				.free()
+				.at(0, s -> s.walk(s.actor("mother"), Where.map(682.4, 20.0, 306.6, -72.0F), 2.0, null))
+				.show(16, s -> s.sound("voyage.mother_step", new Vec3(679.0, 21.0, 304.0), 1.2F, 0.8F))
+				.show(40, s -> s.sound("voyage.mother_step", new Vec3(681.0, 21.0, 305.0), 1.3F, 0.8F))
 				.show(64, s -> s.sound("voyage.crab_click", new Vec3(681.0, 21.0, 306.0), 1.2F, 0.5F))
 				.radio(70, "kestrel", "m10.mother.2")
-				.shot(112, Point.at(686.0, 21.7, 312.0), Point.at(684.6, 22.3, 307.2), Point.at(685.0, 21.8, 311.6), Point.at(684.4, 22.3, 307.4))
-				.fov(0.9)
+				.shot(112, Point.at(688.7, 22.3, 301.6), Point.at(685.4, 21.9, 307.8), Point.at(688.3, 22.2, 302.4), Point.at(685.4, 22.0, 307.8))
+				.free().fov(0.94)
 				.at(6, s -> s.actor("mother").act("sleep"))
 				.show(10, s -> s.sound("voyage.breath", null, 0.8F, 0.6F))
 				.radio(34, "kestrel", "m10.mother.3")
-				.shot(66, Point.at(672.0, 21.4, 303.6), Point.at(661.0, 23.0, 320.0), Point.at(671.4, 21.6, 304.6), Point.at(660.0, 23.0, 321.0))
+				.shot(70, Point.at(659.8, 23.5, 308.0), Point.at(661.4, 22.4, 320.5), Point.at(660.0, 23.3, 309.4), Point.at(660.8, 22.4, 320.5))
+				.free()
 				.at(0, s -> {
 					Actor mother = s.actor("mother");
 					mother.act("charge");
-					mother.ride(Track.from(676.0, 20.0, 306.0).to(12, 669.0, 19.6, 309.0).to(14, 661.6, 20.0, 316.6).level(), () -> mother.act("strike.slam"));
+					mother.ride(Track.from(674.0, 20.0, 306.0).to(12, 668.0, 19.6, 309.6).to(14, 661.4, 20.0, 316.4).level(), () -> mother.act("strike.slam"));
 				})
 				.show(2, s -> s.sound("voyage.mother_roar", new Vec3(672.0, 22.0, 306.0), 1.6F, 0.9F))
 				.at(27, s -> {
@@ -181,20 +196,21 @@ public final class RingFilms {
 				.show(27, s -> s.sound("voyage.crab_slam", new Vec3(659.0, 22.0, 320.0), 2.0F, 0.55F))
 				.show(28, s -> s.sound("voyage.quake", null, 0.8F, 1.0F))
 				.show(27, s -> s.shake(2.4, 34))
-				.shot(86, Point.at(668.4, 21.4, 309.0), Point.at(660.0, 22.6, 320.4), Point.at(667.4, 21.6, 311.0), Point.at(659.4, 22.4, 321.4))
+				.shot(86, Point.at(660.2, 23.1, 311.4), Point.at(660.2, 22.4, 321.0), Point.at(660.6, 22.6, 316.2), Point.at(660.0, 22.3, 323.0))
+				.free().without()
 				.at(0, s -> {
 					Actor mother = s.actor("mother");
 					mother.endRide();
 					mother.act("");
-					mother.at(Where.map(663.4, 19.0, 315.0, 40.0F));
-					s.walk(mother, Where.map(671.0, 19.6, 300.6, 30.0F), 2.4, null);
+					mother.at(Where.map(669.0, 19.6, 308.6, -90.0F));
+					s.walk(mother, Where.map(678.0, 20.0, 304.6, 30.0F), 2.4, null);
 				})
 				.at(2, s -> s.effect("dust", new Vec3(659.6, 21.0, 319.4), 4.0))
 				.show(10, s -> s.sound("voyage.stone_1", new Vec3(690.0, 20.0, 350.0), 0.6F, 0.5F))
 				.at(85, s -> {
 					Actor mother = s.actor("mother");
 					mother.stop();
-					mother.at(Where.map(671.0, 19.6, 300.6, 30.0F));
+					mother.at(Where.map(678.0, 20.0, 304.6, 60.0F));
 				});
 	}
 
