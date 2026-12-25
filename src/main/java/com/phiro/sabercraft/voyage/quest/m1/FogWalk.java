@@ -486,7 +486,7 @@ public final class FogWalk {
 				.fov(0.8)
 				.at(20, s -> s.actor("pip").act("read"))
 				.say(28, "pip", "m1.home.2")
-				.shot(120, Point.at(332.6, 87.7, 290.2), Point.at(329.6, 86.8, 287.6), Point.at(332.2, 87.6, 290.6), Point.at(329.6, 86.8, 287.6))
+				.shot(120, Point.at(326.4, 87.5, 289.7), Point.at(329.0, 86.9, 287.4), Point.at(326.9, 87.3, 289.3), Point.at(329.0, 86.9, 287.4))
 				.at(6, s -> s.walk("pip", "town.quay.lift.top", 2.2))
 				.at(10, s -> s.actor("marl").pose(Actor.Pose.KNEEL).hold(""))
 				.at(26, s -> {

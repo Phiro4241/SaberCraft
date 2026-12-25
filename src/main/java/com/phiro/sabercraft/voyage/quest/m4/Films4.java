@@ -26,7 +26,7 @@ public final class Films4 {
 				.fadeIn(30)
 				.at(6, s -> s.sound("voyage.wind_high"))
 				.show(20, s -> s.sound("voyage.bell_low", Where.of("fort.gate").at(), 3.0F, 0.8F))
-				.shot(95, Point.at(373.6, 107.2, 105.0), Point.at(379.0, 108.6, 113.0), Point.at(373.2, 107.4, 107.6), Point.at(380.0, 109.0, 113.2))
+				.shot(95, Point.at(371.0, 108.0, 114.5), Point.at(380.8, 109.4, 112.8), Point.at(372.2, 107.9, 114.2), Point.at(380.8, 109.4, 112.8))
 				.shot(110, Point.by("hale", 1.5, 1.9, -3.2), Point.by("hale", -3.0, -2.2, 8.0), Point.by("hale", 1.1, 1.75, -2.6), Point.by("hale", -3.0, -2.4, 8.0))
 				.say(34, "hale", "m4.arrive.1")
 				.shot(170, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))

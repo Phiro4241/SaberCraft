@@ -407,7 +407,7 @@ public final class Arrival {
 				.shot(76, Point.at(309.6, 80.9, 237.4), Point.at(322.0, 84.0, 226.0), Point.at(309.0, 81.1, 236.6), Point.at(322.0, 82.4, 226.0))
 				.free().without()
 				// First steps.
-				.shot(96, Point.at(305.6, 82.4, 233.2), Point.at(316.0, 81.6, 229.4), Point.at(306.4, 82.0, 232.4), Point.at(315.0, 81.4, 229.6))
+				.shot(96, Point.at(307.4, 81.9, 232.0), Point.at(316.0, 81.6, 229.4), Point.at(308.2, 81.8, 231.4), Point.at(315.0, 81.4, 229.6))
 				.at(0, Harbour::landed)
 				.show(10, s -> s.sound("voyage.steam", null, 0.5F, 0.8F))
 				.fadeOut(8);
