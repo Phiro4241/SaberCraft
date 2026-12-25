@@ -210,14 +210,14 @@ final class Shady {
 			this.middle = at.at();
 
 			if (this.person("evofficer", "officer:4", this.beside(at, 0.7, 1.9, 180.0F)) == null || this.person("evdocker", "docker:29", at) == null
-					|| this.person("evtroop1", "storm:12", this.beside(at, -1.4, 2.1, 150.0F)) == null) {
+					|| this.person("evguard", "storm:12", this.beside(at, -1.4, 2.1, 150.0F)) == null) {
 				return false;
 			}
 
 			Vec3 floor = this.ground(at.where().step(-0.2, 0.0, 0.95).at(), 0.6);
 			this.crate = this.thing("ev.inspection.crate", "prop:crate_small:4", floor == null ? at.at() : floor, at.where().yaw() + 8.0F);
 			this.act(this.who("evofficer"), "write", "datapad");
-			this.act(this.who("evtroop1"), "guard", "");
+			this.act(this.who("evguard"), "guard", "");
 			this.to("looks");
 			return true;
 		}
@@ -275,7 +275,7 @@ final class Shady {
 					if (this.since == 70) {
 						this.drop(this.crate);
 						this.went(false);
-						this.act(this.who("evtroop1"), "", "");
+						this.act(this.who("evguard"), "", "");
 						this.act(docker, "handsup", "_");
 						this.say(docker, "caught");
 					} else if (this.since > 170) {
@@ -457,7 +457,7 @@ final class Shady {
 		boolean begin() {
 			Place at = Happenings.near(this.s, 5.0, 40.0, false, "town.idle.17", "town.quay.south", "town.idle.20", "town.quay.north", "town.quay.plaza", DECK);
 
-			if (at == null || this.comes("evfencer", "docker:61", at, 1.5, new Stop.Acted("", "staff"), null) == null) {
+			if (at == null || this.comes("evfencer", "docker:12", at, 1.5, new Stop.Acted("", "staff"), null) == null) {
 				return false;
 			}
 

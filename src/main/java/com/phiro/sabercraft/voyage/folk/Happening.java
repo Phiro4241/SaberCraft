@@ -117,8 +117,21 @@ abstract class Happening {
 
 	/** Somebody takes part; there at once (where nobody looks). */
 	@Nullable Soul person(String key, String look, @Nullable Place at) {
-		if (at == null || this.s.actor(key) != null) {
+		if (at == null) {
 			return null;
+		}
+
+		Actor before = this.s.actor(key);
+
+		if (before != null) {
+			// (Still on the way home from the last time.)
+			Soul old = this.life.soul(key);
+
+			if (old == null || old.kept || !this.life.unseen(this.s, before.where())) {
+				return null;
+			}
+
+			this.life.crowd.gone(this.s, old);
 		}
 
 		Soul soul = this.life.crowd.make(this.s, key, look, at);

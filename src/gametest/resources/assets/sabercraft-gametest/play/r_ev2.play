@@ -15,7 +15,7 @@ by ev.cat.take 1.8
 wait 10
 shot ev_cat_2
 use ev.cat.take
-step follows 5
+step follows/home/talks 5
 by evkid 4 1.5
 wait 40
 step talks 40

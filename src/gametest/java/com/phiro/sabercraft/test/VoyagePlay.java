@@ -335,10 +335,23 @@ public final class VoyagePlay {
 					throw new IllegalStateException("nobody by that name: " + first);
 				}
 
-				Where at = actor.where().step(number(words, 3, 1.5), 0.0, -number(words, 2, 3.5));
-				double floor = s.ways(at.place()).floor(at.at().x, at.at().y, at.at().z, 2.5);
-				Vec3 on = Double.isNaN(floor) ? at.at() : new Vec3(at.at().x, floor, at.at().z);
-				s.tp(new Where(at.place(), on, Where.look(on, actor.pos())));
+				com.phiro.sabercraft.voyage.Ways ways = s.ways(actor.place);
+				Vec3 on = null;
+
+				// (There, or as far off in another direction, where nothing is between.)
+				for (int turn : new int[] {0, 45, -45, 90, -90, 135, -135, 180}) {
+					Where at = new Where(actor.place, actor.pos(), actor.yaw + turn).step(number(words, 3, 1.5), 0.0, -number(words, 2, 3.5));
+					double floor = ways.floor(at.at().x, at.at().y, at.at().z, 1.4);
+					Vec3 one = Double.isNaN(floor) ? null : new Vec3(at.at().x, floor, at.at().z);
+
+					if (one != null && ways.straight(one, actor.pos())) {
+						on = one;
+						break;
+					}
+				}
+
+				on = on == null ? actor.where().step(0.0, 0.0, 1.5).at() : on;
+				s.tp(new Where(actor.place, on, Where.look(on, actor.pos())));
 			});
 			case "bring" -> this.server(s -> SaberCraft.LOGGER.info("PLAY bring {}: {}", first, com.phiro.sabercraft.voyage.Wildlife.bring(s, first)));
 			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));

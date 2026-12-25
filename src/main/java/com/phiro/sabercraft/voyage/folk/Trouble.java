@@ -40,7 +40,7 @@ final class Trouble {
 				return false;
 			}
 
-			Soul carter = this.person("evcarter", "farmer:31", from);
+			Soul carter = this.person("evcarter", "farmer:29", from);
 
 			if (carter == null) {
 				return false;
@@ -239,7 +239,7 @@ final class Trouble {
 			}
 
 			this.middle = at.at();
-			Soul one = this.person("evdock1", "docker:14", this.beside(at, 1.25, 0.0, 90.0F));
+			Soul one = this.person("evdock1", "docker:9", this.beside(at, 1.25, 0.0, 90.0F));
 			Soul two = one == null ? null : this.person("evdock2", "docker:53", this.beside(at, -1.25, 0.0, -90.0F));
 
 			if (two == null) {

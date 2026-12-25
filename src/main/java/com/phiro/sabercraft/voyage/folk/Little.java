@@ -191,7 +191,7 @@ final class Little {
 	/** Three children, and somebody tall who has to seek. */
 	static final class Hide extends Happening {
 		private static final String[] KIDS = {"evkid1", "evkid2", "evkid3"};
-		private static final String[] LOOKS = {"child:4", "child:17", "child:30"};
+		private static final String[] LOOKS = {"child:6", "child:17", "child:30"};
 		private final List<String> hidden = new ArrayList<>();
 		private Place base;
 
@@ -394,7 +394,7 @@ final class Little {
 				Place seat = Happenings.near(this.s, 6.0, 48.0, true, "town.square.seat", "town.quay.bench.seat", "town.quay.bench2.seat", "town.well.seat", "town.bastion.seat", "town.terrace.seat", "town.commons.table.seat");
 
 				if (seat != null && !this.life.isTaken(seat)) {
-					Soul gran = this.person("evgran", "old:22", seat);
+					Soul gran = this.person("evgran", "old:20", seat);
 
 					if (gran == null) {
 						return false;

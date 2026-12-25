@@ -19,6 +19,7 @@ $who.evsinger = Sänger | Singer
 $who.evporter = Träger | Porter
 $who.evtroop1 = Sturmtruppler | Stormtrooper
 $who.evtroop2 = Sturmtruppler | Stormtrooper
+$who.evguard = Sturmtruppler | Stormtrooper
 $who.evofficer = Offizier | Officer
 $who.evdocker = Dockarbeiter | Docker
 $who.evtrader = Kurzsichtiger Händler | Short-sighted trader
@@ -650,7 +651,7 @@ evfencer: Den dritten hab ich nicht mal kommen sehen. | I didn't even see the th
 * Du lässt die linke Schulter fallen. | You drop your left shoulder. -> to1
 * Du bist besser als die Säcke. | You're better than the sacks. -> to2
 @to1
-evfencer: Das sagt mein Großvater auch. Seit dreißig Jahren. Hier. Lehrgeld. <<give 15; resonance 1>> | My grandfather says that, too. For thirty years. Here. Tuition fee.
+evfencer: Das hat mein Großvater auch immer gesagt. Dreißig Jahre lang. Hier. Lehrgeld. <<give 15; resonance 1>> | My grandfather used to say that, too. For thirty years. Here. Tuition fee.
 -> END
 @to2
 evfencer: Das nehm ich. Das schreib ich mir an die Wand. Hier, Wette ist Wette. <<give 15; resonance 1>> | I'll take that. I'm putting that on my wall. Here, a bet's a bet.
