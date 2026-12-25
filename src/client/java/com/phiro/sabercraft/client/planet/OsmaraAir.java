@@ -35,6 +35,8 @@ public final class OsmaraAir {
 	private static ScreenPass pass;
 	private static List<AirFrame.Room> rooms = List.of();
 	private static boolean painted;
+	/** For the tests: as if a shader pack drew the world. */
+	public static boolean plain;
 
 	private OsmaraAir() {
 	}
@@ -46,7 +48,7 @@ public final class OsmaraAir {
 
 	/** Whether the air is painted by this class (so the game must not draw a sky of its own). */
 	public static boolean painting() {
-		return OsmaraClient.active() && !OsmaraClient.space() && !ShaderCompat.shaderPackInUse();
+		return OsmaraClient.active() && !OsmaraClient.space() && !plain && !ShaderCompat.shaderPackInUse();
 	}
 
 	/** What the world is drawn with in this frame (the camera's own and its swaying). */

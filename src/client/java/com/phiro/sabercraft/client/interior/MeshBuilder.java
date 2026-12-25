@@ -625,6 +625,29 @@ public final class MeshBuilder {
 		return this;
 	}
 
+	/** Phase 34: a flat polygon whose points say themselves where they lie in the pen's tile (0..1). */
+	public MeshBuilder patch(List<float[]> xyzuv, Vector3f outward) {
+		int k = xyzuv.size();
+
+		if (k < 3) {
+			return this;
+		}
+
+		Vector3f[] p = new Vector3f[k];
+		float[] u = new float[k];
+		float[] v = new float[k];
+
+		for (int i = 0; i < k; i++) {
+			float[] q = xyzuv.get(i);
+			p[i] = new Vector3f(q[0], q[1], q[2]);
+			u[i] = q[3];
+			v[i] = q[4];
+		}
+
+		this.fan(p, u, v, new Vector3f(outward).normalize());
+		return this;
+	}
+
 	/** A flat polygon facing {@code direction} (its points in either order). */
 	public MeshBuilder polyFacing(List<Vector3f> points, Vector3f direction) {
 		Vector3f n = new Vector3f();

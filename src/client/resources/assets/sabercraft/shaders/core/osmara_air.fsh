@@ -630,7 +630,7 @@ void main() {
 	}
 
 	// Heat over the flats: by day the far ground shines like water that is not there, and wavers.
-	float heat = Sun.w * smoothstep(0.22, 0.50, Sun.y) * (1.0 - Storm.x) * (1.0 - Storm.x) * smoothstep(66.0, 60.0, Eye.y + way.y * far);
+	float heat = Sun.w * smoothstep(0.22, 0.50, Sun.y) * (1.0 - Storm.x) * (1.0 - Storm.x) * smoothstep(59.0, 55.0, Eye.y + way.y * far);
 
 	if (!open && !sea && heat > 0.01 && way.y < 0.004 && way.y > -0.07 && far > 40.0) {
 		float t = Eye.w / 1024.0;

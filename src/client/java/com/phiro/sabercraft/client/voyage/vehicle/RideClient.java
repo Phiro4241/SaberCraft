@@ -251,7 +251,9 @@ public final class RideClient implements Seat.Holder {
 			b.vz *= 0.5;
 		}
 
-		RideBody.Surface surface = b.boat || fog ? (x, z) -> FogSea.top(x, z, 1.0F) : RideBody.Surface.NONE;
+		// (A boat lies a little above the fog's top, or its deck would be in it.)
+		double high = b.boat ? 0.3 : 0.0;
+		RideBody.Surface surface = b.boat || fog ? (x, z) -> FogSea.top(x, z, 1.0F) + high : RideBody.Surface.NONE;
 		b.tick(level, surface, throttle, steer, boost, free && keys.jump());
 		power0 = power;
 		boolean revs = hold && keys.forward() && VoyageInput.free(client);

@@ -60,7 +60,7 @@ import com.phiro.sabercraft.voyage.Where;
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game
  * ride speeder|boat|off|race|chase|along ...   see there
- * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
+ * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * </pre>
  */
 public final class VoyagePlay {
@@ -221,6 +221,8 @@ public final class VoyagePlay {
 				int dot = first.indexOf('.');
 				s.go(first.substring(0, dot), first.substring(dot + 1));
 			});
+			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
+			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "die" -> {
 				this.server(s -> s.fail("fail.down"));
 				this.context.waitTicks(60);

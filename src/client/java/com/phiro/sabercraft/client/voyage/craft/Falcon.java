@@ -1,10 +1,12 @@
 package com.phiro.sabercraft.client.voyage.craft;
 
-import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_COCKPIT_GLASS;
+import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_CEILING;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_CEILING_LIGHT_GLOW;
+import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_COCKPIT_GLASS;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_DISH;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_ENGINE_GLOW;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_FLOOR_PLATE;
+import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_HATCH;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_HULL_A;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_HULL_B;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_HULL_GREEBLE;
@@ -13,6 +15,8 @@ import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_METAL;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_METAL_DARK;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_PIPE_GREY;
 import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_WALL_PAD;
+import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_WALL_RIB;
+import static com.phiro.sabercraft.client.interior.InteriorAtlas.FAL_WALL_TECH;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +63,7 @@ public final class Falcon {
 	 */
 	public static void draw(MeshBuilder b, float ramp, float fly, float power, boolean lamps, int detail, float seconds) {
 		b.layer(Layer.SOLID).worldLight().white();
-		saucer(b, detail);
+		saucer(b, detail, ramp > 0.01F && detail > 0);
 		fork(b, detail);
 		cockpit(b, lamps, detail);
 		collars(b, detail);
@@ -96,7 +100,11 @@ public final class Falcon {
 	}
 
 
-	private static void saucer(MeshBuilder b, int detail) {
+	/** Where the shaft of the ramp is cut into the belly: from the door inside to near the rim. */
+	private static final float SHAFT_IN = RAMP_Z - 1.0F;
+	private static final float SHAFT_OUT = RAMP_Z - 6.1F;
+
+	private static void saucer(MeshBuilder b, int detail, boolean open) {
 		int sectors = detail == 0 ? 16 : SECTORS;
 		float step = 360.0F / sectors;
 
@@ -119,8 +127,20 @@ public final class Falcon {
 						new Vector3f(s0 + s1, 4.0F, c0 + c1));
 				h = hash(i + 77, r + 3);
 				b.fit(h % 11 < 7 ? FAL_HULL_A : FAL_HULL_GREEBLE).colour(tint(h));
-				b.quad(new Vector3f(s0 * n[0], n[2], c0 * n[0]), new Vector3f(s1 * n[0], n[2], c1 * n[0]), new Vector3f(s1 * o[0], o[2], c1 * o[0]), new Vector3f(s0 * o[0], o[2], c0 * o[0]), 0, 0, 1, 1,
-						new Vector3f(s0 + s1, -4.0F, c0 + c1));
+				Vector3f under = new Vector3f(s0 + s1, -4.0F, c0 + c1);
+				float x0 = RAMP_X - RAMP_WIDE;
+				float x1 = RAMP_X + RAMP_WIDE;
+
+				if (open && s0 < 0.1F && c0 < 0.1F && o[0] > 4.0F) {
+					// Round the shaft of the ramp.
+					List<float[]> plate = List.of(new float[] {s0 * n[0], n[2], c0 * n[0], 0, 0}, new float[] {s1 * n[0], n[2], c1 * n[0], 1, 0}, new float[] {s1 * o[0], o[2], c1 * o[0], 1, 1},
+							new float[] {s0 * o[0], o[2], c0 * o[0], 0, 1});
+					b.patch(cut(plate, 0, x0, -1), under).patch(cut(plate, 0, x1, 1), under);
+					List<float[]> between = cut(cut(plate, 0, x0, 1), 0, x1, -1);
+					b.patch(cut(between, 2, SHAFT_OUT, -1), under).patch(cut(between, 2, SHAFT_IN, 1), under);
+				} else {
+					b.quad(new Vector3f(s0 * n[0], n[2], c0 * n[0]), new Vector3f(s1 * n[0], n[2], c1 * n[0]), new Vector3f(s1 * o[0], o[2], c1 * o[0]), new Vector3f(s0 * o[0], o[2], c0 * o[0]), 0, 0, 1, 1, under);
+				}
 			}
 
 			// The rim: machinery between the two shells (the engine takes the back of it).
@@ -151,6 +171,35 @@ public final class Falcon {
 		b.white().fit(FAL_METAL);
 		b.can(new Vector3f(0.0F, 5.70F, 0.0F), new Vector3f(0.0F, 0.16F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
 		b.can(new Vector3f(0.0F, 2.62F, 0.0F), new Vector3f(0.0F, -0.10F, 0.0F), 2.05F, 1.9F, 20, 6.0F, false, true);
+	}
+
+	/** What of a polygon lies on one side (way +1: above) of {@code at} along an axis. */
+	private static List<float[]> cut(List<float[]> plate, int axis, float at, int way) {
+		List<float[]> out = new ArrayList<>();
+
+		for (int i = 0; i < plate.size(); i++) {
+			float[] p = plate.get(i);
+			float[] q = plate.get((i + 1) % plate.size());
+			float a = (p[axis] - at) * way;
+			float c = (q[axis] - at) * way;
+
+			if (a >= 0.0F) {
+				out.add(p);
+			}
+
+			if (a >= 0.0F != c >= 0.0F) {
+				float t = a / (a - c);
+				float[] m = new float[5];
+
+				for (int k = 0; k < 5; k++) {
+					m[k] = p[k] + (q[k] - p[k]) * t;
+				}
+
+				out.add(m);
+			}
+		}
+
+		return out;
 	}
 
 	private static void lip(MeshBuilder b, float s0, float c0, float s1, float c1, float y, boolean top) {
@@ -385,7 +434,7 @@ public final class Falcon {
 		b.fit(FAL_DISH).twoSided(true);
 		int n = detail > 1 ? 18 : 10;
 		// A shallow bowl: two rings.
-		float[][] bowl = {{0.0F, -0.34F}, {1.05F, -0.20F}, {1.95F, 0.18F}};
+		float[][] bowl = {{0.04F, -0.34F}, {1.05F, -0.20F}, {1.95F, 0.18F}};
 
 		for (int i = 0; i < n; i++) {
 			float s0 = sin(i * 360.0 / n);
@@ -396,12 +445,7 @@ public final class Falcon {
 			for (int k = 0; k < 2; k++) {
 				float r0 = bowl[k][0];
 				float r1 = bowl[k + 1][0];
-				List<Vector3f> leaf = new ArrayList<>(List.of(new Vector3f(s0 * r1, bowl[k + 1][1], c0 * r1), new Vector3f(s1 * r1, bowl[k + 1][1], c1 * r1), new Vector3f(s1 * r0, bowl[k][1], c1 * r0)));
-
-				if (k > 0) {
-					leaf.add(new Vector3f(s0 * r0, bowl[k][1], c0 * r0));
-				}
-
+				List<Vector3f> leaf = List.of(new Vector3f(s0 * r1, bowl[k + 1][1], c0 * r1), new Vector3f(s1 * r1, bowl[k + 1][1], c1 * r1), new Vector3f(s1 * r0, bowl[k][1], c1 * r0), new Vector3f(s0 * r0, bowl[k][1], c0 * r0));
 				// The picture of the whole dish lies flat over it: every leaf shows its part of it.
 				float x0 = Float.MAX_VALUE;
 				float x1 = -Float.MAX_VALUE;
@@ -514,6 +558,48 @@ public final class Falcon {
 		b.white();
 	}
 
+	/** The way in over the ramp, as one sees it from below and from the ramp itself: padded walls, a low ceiling with lights, the door. */
+	private static void shaft(MeshBuilder b, float x0, float x1, float seconds) {
+		float in = SHAFT_IN;
+		float out = SHAFT_OUT;
+		float high = 4.86F;
+		float low = 4.36F;
+		int parts = 4;
+		b.layer(Layer.GLOW).fullBright();
+
+		for (int i = 0; i < parts; i++) {
+			float z0 = in + (out - in) * i / parts;
+			float z1 = in + (out - in) * (i + 1) / parts;
+			float y0 = high + (low - high) * i / parts;
+			float y1 = high + (low - high) * (i + 1) / parts;
+			// Darker towards the ground.
+			int shade = Speeder.shade(0xB4A894, 0.86F - 0.11F * i);
+			b.fit(FAL_WALL_PAD).colour(shade);
+			b.quad(new Vector3f(x0, y0, z0), new Vector3f(x0, y1, z1), new Vector3f(x0, 3.29F, z1), new Vector3f(x0, 3.29F, z0), 0, 0, 1, 1, new Vector3f(1.0F, 0.0F, 0.0F));
+			b.quad(new Vector3f(x1, y0, z0), new Vector3f(x1, y1, z1), new Vector3f(x1, 3.29F, z1), new Vector3f(x1, 3.29F, z0), 0, 0, 1, 1, new Vector3f(-1.0F, 0.0F, 0.0F));
+			b.fit(FAL_CEILING).colour(Speeder.shade(shade, 0.8F));
+			b.quad(new Vector3f(x0, y0, z0), new Vector3f(x1, y0, z0), new Vector3f(x1, y1, z1), new Vector3f(x0, y1, z1), 0, 0, 1, 1, new Vector3f(0.0F, -1.0F, 0.0F));
+			// A rib at every joint, a lamp between two.
+			b.fit(FAL_WALL_RIB).colour(shade).box(x0, 2.9, z1, x0 + 0.09, y1, z1 + 0.16).box(x1 - 0.09, 2.9, z1, x1, y1, z1 + 0.16).box(x0, y1 - 0.09, z1, x1, y1, z1 + 0.16);
+			float middle = (z0 + z1) / 2.0F;
+			float top = (y0 + y1) / 2.0F;
+			b.fit(FAL_CEILING_LIGHT_GLOW).colour(0xFFE6BE).box(x0 + 0.01, top - 0.62, middle - 0.34, x0 + 0.06, top - 0.46, middle + 0.34).box(x1 - 0.06, top - 0.62, middle - 0.34, x1 - 0.01, top - 0.46, middle + 0.34);
+		}
+
+		// The wall towards the rim.
+		b.fit(FAL_METAL_DARK).colour(0x7A7266);
+		b.quad(new Vector3f(x0, low, out), new Vector3f(x1, low, out), new Vector3f(x1, 2.8F, out), new Vector3f(x0, 2.8F, out), 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, 1.0F));
+		// The door: a frame, two leaves, a lamp over it.
+		b.fit(FAL_WALL_TECH).colour(0x8E8474);
+		b.quad(new Vector3f(x0, high, in), new Vector3f(x1, high, in), new Vector3f(x1, 2.2F, in), new Vector3f(x0, 2.2F, in), 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, -1.0F));
+		float middle = (x0 + x1) / 2.0F;
+		b.fit(FAL_METAL).colour(0x9C9486).box(middle - 0.82, 2.2, in - 0.10, middle - 0.70, 4.62, in).box(middle + 0.70, 2.2, in - 0.10, middle + 0.82, 4.62, in).box(middle - 0.82, 4.50, in - 0.10, middle + 0.82, 4.62, in);
+		b.fit(FAL_HATCH).colour(0xAEA492);
+		b.quad(new Vector3f(middle - 0.70F, 4.50F, in - 0.04F), new Vector3f(middle + 0.70F, 4.50F, in - 0.04F), new Vector3f(middle + 0.70F, 2.2F, in - 0.04F), new Vector3f(middle - 0.70F, 2.2F, in - 0.04F), 0, 0, 1, 1,
+				new Vector3f(0.0F, 0.0F, -1.0F));
+		b.fit(FAL_CEILING_LIGHT_GLOW).colour(seconds % 2.4F < 1.9F ? 0x8CFFB4 : 0x3C8A58).box(middle - 0.22, 4.66, in - 0.06, middle + 0.22, 4.74, in);
+	}
+
 	private static void ramp(MeshBuilder b, float down, boolean lamps, float seconds, int detail) {
 		// The shaft it closes: dark, then the light of the passage.
 		double full = Math.toDegrees(Math.asin((RAMP_Y - 0.10) / RAMP_LENGTH));
@@ -522,15 +608,15 @@ public final class Falcon {
 		float x1 = RAMP_X + RAMP_WIDE;
 
 		if (down > 0.01F) {
-			b.fit(FAL_METAL_DARK).white().box(x0 - 0.12, 2.55, RAMP_Z - RAMP_LENGTH, x0, 3.2, RAMP_Z + 0.2).box(x1, 2.55, RAMP_Z - RAMP_LENGTH, x1 + 0.12, 3.2, RAMP_Z + 0.2);
-			b.box(x0, 2.55, RAMP_Z - RAMP_LENGTH - 0.12, x1, 3.2, RAMP_Z - RAMP_LENGTH);
-			b.layer(Layer.GLOW).fullBright().fit(FAL_WALL_PAD).colour(0x5A5048);
-			b.quad(new Vector3f(x0, 2.60F, RAMP_Z), new Vector3f(x1, 2.60F, RAMP_Z), new Vector3f(x1, 2.60F, RAMP_Z - RAMP_LENGTH), new Vector3f(x0, 2.60F, RAMP_Z - RAMP_LENGTH), 0, 0, 1, 1,
-					new Vector3f(0.0F, -1.0F, 0.0F));
-			b.fit(FAL_CEILING_LIGHT_GLOW).colour(0xFFE6BE);
+			b.fit(FAL_METAL_DARK).white().box(x0 - 0.12, 2.55, SHAFT_OUT, x0, 3.3, SHAFT_IN).box(x1, 2.55, SHAFT_OUT, x1 + 0.12, 3.3, SHAFT_IN);
+			b.box(x0 - 0.12, 2.85, SHAFT_OUT - 0.12, x1 + 0.12, 3.4, SHAFT_OUT).box(x0 - 0.12, 2.55, SHAFT_IN, x1 + 0.12, 2.75, SHAFT_IN + 0.12);
 
-			for (int i = 0; i < 3; i++) {
-				b.box(x0 + 0.02, 2.62, RAMP_Z - 1.0 - i * 2.0, x0 + 0.08, 2.92, RAMP_Z - 0.2 - i * 2.0).box(x1 - 0.08, 2.62, RAMP_Z - 1.0 - i * 2.0, x1 - 0.02, 2.92, RAMP_Z - 0.2 - i * 2.0);
+			if (detail > 0) {
+				shaft(b, x0, x1, seconds);
+			} else {
+				b.layer(Layer.GLOW).fullBright().fit(FAL_WALL_PAD).colour(0x5A5048);
+				b.quad(new Vector3f(x0, 2.60F, RAMP_Z), new Vector3f(x1, 2.60F, RAMP_Z), new Vector3f(x1, 2.60F, RAMP_Z - RAMP_LENGTH), new Vector3f(x0, 2.60F, RAMP_Z - RAMP_LENGTH), 0, 0, 1, 1,
+						new Vector3f(0.0F, -1.0F, 0.0F));
 			}
 
 			b.layer(Layer.SOLID).worldLight().white();
