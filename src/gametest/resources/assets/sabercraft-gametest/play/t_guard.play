@@ -1,0 +1,6 @@
+soft
+# Somebody pushed into the pool before the gate climbs out of it.
+enter m10.guard c2.mother.killed,c2.fleet.wait,c2.tamsin,c2.taken.wenna,skills
+wait 30; tough; at 688.6 21 310.2 160 0; wait 10; look @m10.g0; key b 3; wait 20; where; shot tg_wet; wait 40; where; shot tg_out
+tough off; draw; win 90 tmp.m10.cleared; where
+tp choir.gate.in; wait 20; tp choir.gate.in 0 0 8; until at:m10.ring 20

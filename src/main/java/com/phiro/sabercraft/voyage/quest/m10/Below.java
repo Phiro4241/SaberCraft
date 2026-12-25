@@ -118,7 +118,7 @@ public final class Below {
 		s.show("choir.gate.open", true);
 		s.showNow("choir.gate.lamps", true);
 		holders(s, false);
-		List<Where> posts = List.of(Where.map(686.4, 20.0, 305.0, 90.0F), Where.map(690.5, 21.0, 310.5, 90.0F), Where.map(683.5, 21.0, 302.4, 90.0F));
+		List<Where> posts = List.of(Where.map(688.7, 21.0, 308.4, 90.0F), Where.map(690.5, 21.0, 311.5, 90.0F), Where.map(692.2, 21.0, 306.8, 90.0F));
 
 		for (int i = 0; i < posts.size(); i++) {
 			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 1 ? "heavy" : "elite", posts.get(i))), "m10.guard");

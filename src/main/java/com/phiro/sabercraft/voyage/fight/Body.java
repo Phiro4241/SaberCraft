@@ -1,8 +1,12 @@
 package com.phiro.sabercraft.voyage.fight;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -22,6 +26,9 @@ public final class Body {
 	/** From this height on a fall hurts, and what each block more takes. */
 	private static final double SAFE_FALL = 3.2;
 	private static final float FALL_DAMAGE = 3.0F;
+	/** How long somebody splashes about in water before they climb out, and how far off they find a place for it. */
+	private static final int WET = 14;
+	private static final int SHORE = 7;
 
 	/** What throws it about (blocks a tick). */
 	public double vx;
@@ -37,6 +44,9 @@ public final class Body {
 	public boolean hops = true;
 	private double highest = Double.NaN;
 	private int falling;
+	private int wet;
+	/** Where it is climbing out of the water. */
+	private @Nullable Vec3 shore;
 	/** Ran into something in this tick (a wall): how fast it was. */
 	public double hitWall;
 	/** Could not go where it wanted in this tick. */
@@ -63,6 +73,8 @@ public final class Body {
 		this.vz = 0.0;
 		this.highest = Double.NaN;
 		this.falling = 0;
+		this.wet = 0;
+		this.shore = null;
 	}
 
 	public boolean thrown() {
@@ -89,6 +101,12 @@ public final class Body {
 		Ways ways = s.ways(a.place);
 
 		if (!ways.loaded(a.x, a.z)) {
+			return false;
+		}
+
+		if (this.shore != null) {
+			this.climb(a, this.shore);
+			a.driven = (float) Math.hypot(a.x - fromX, a.z - fromZ);
 			return false;
 		}
 
@@ -266,6 +284,31 @@ public final class Body {
 			this.vy = Math.min(this.vy, 0.0);
 		}
 
+		if (!a.down() && wet(s, a, 0.5)) {
+			// (There is no floor under water, so nobody would ever get out of it by themselves.)
+			if (this.wet++ == 0) {
+				s.effect("splash", a.pos().add(0.0, 0.8, 0.0), 1.2);
+				Vec3 there = a.pos().add(Vec3.atLowerCornerOf(s.origin(a.place)));
+				s.level(a.place).playSound(null, there.x, there.y, there.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 0.6F, 1.0F);
+			}
+
+			this.falling = 0;
+			this.highest = Double.NaN;
+			this.vx *= 0.7;
+			this.vz *= 0.7;
+			this.vy = 0.0;
+
+			if (this.wet >= WET) {
+				this.wet = 0;
+				this.shore = this.shore(s, ways, a);
+				return this.shore == null;
+			}
+
+			return false;
+		}
+
+		this.wet = 0;
+
 		if (Double.isNaN(this.highest)) {
 			this.highest = a.y;
 		}
@@ -311,6 +354,60 @@ public final class Body {
 
 		a.y = y;
 		return this.falling > 120 || a.y < -8.0;
+	}
+
+	/** Whether it is in water at that height over its feet. */
+	private static boolean wet(VoyageSession s, Actor a, double up) {
+		return !s.level(a.place).getFluidState(BlockPos.containing(a.pos().add(0.0, up, 0.0).add(Vec3.atLowerCornerOf(s.origin(a.place))))).isEmpty();
+	}
+
+	/** The nearest place beside the water where one can stand, or null (too far out: it is gone). */
+	private @Nullable Vec3 shore(VoyageSession s, Ways ways, Actor a) {
+		double top = Math.floor(a.y);
+
+		while (wet(s, a, top + 1.5 - a.y) && top < a.y + 24.0) {
+			top++;
+		}
+
+		Vec3 best = null;
+
+		for (int r = 1; r <= SHORE && best == null; r++) {
+			for (int i = 0; i < 16; i++) {
+				double x = a.x + Math.sin(i * Math.PI / 8.0) * r;
+				double z = a.z + Math.cos(i * Math.PI / 8.0) * r;
+				double floor = ways.floor(x, top + 1.6, z, 2.0);
+
+				if (!Double.isNaN(floor) && (best == null || floor < best.y)) {
+					best = new Vec3(x, floor, z);
+				}
+			}
+		}
+
+		return best;
+	}
+
+	/** Up first, then over the edge. */
+	private void climb(Actor a, Vec3 to) {
+		double dx = to.x - a.x;
+		double dz = to.z - a.z;
+		double off = Math.hypot(dx, dz);
+		boolean up = a.y < to.y - 0.01;
+		double pace = Math.min(off, up ? 0.05 : 0.17);
+
+		if (up) {
+			a.y = Math.min(to.y, a.y + 0.16);
+		}
+
+		if (off > 1.0E-4) {
+			a.x += dx / off * pace;
+			a.z += dz / off * pace;
+		}
+
+		if (!up && off < 0.2) {
+			a.y = to.y;
+			this.rest();
+			this.ground = true;
+		}
 	}
 
 	/** What a fall that far takes. */
