@@ -811,6 +811,11 @@ public final class VoyagePlay {
 		int[] at = {3};
 
 		for (int i = 0; i < ticks && at[0] + 1 < words.length; i++) {
+			// (A film has begun: that was it.)
+			if (i % 10 == 9 && this.<Boolean>compute(VoyageSession::filming)) {
+				break;
+			}
+
 			this.context.runOnClient(client -> {
 				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
 
