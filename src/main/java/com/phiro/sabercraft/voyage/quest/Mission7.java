@@ -2,7 +2,6 @@ package com.phiro.sabercraft.voyage.quest;
 
 import java.util.List;
 
-
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Quest;
