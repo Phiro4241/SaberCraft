@@ -63,7 +63,7 @@ public final class Craft {
 		return colon < 0 ? look : look.substring(0, colon);
 	}
 
-	private static int number(String look) {
+	public static int number(String look) {
 		int colon = look.indexOf(':');
 
 		try {

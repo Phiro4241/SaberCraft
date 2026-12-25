@@ -27,6 +27,7 @@ import com.phiro.sabercraft.client.voyage.VoyageInput;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.saber.SaberVariant;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /**
  * Phase 34: the fights and the Force of the second chapter on the client: what the server tells of
@@ -364,6 +365,11 @@ public final class FightClient {
 			}
 
 			if (actor.pose == Actor.Pose.DOWN || actor.pose == Actor.Pose.LIE || actor.def.radius() < 0.15F || actor.def.radius() * actor.def.scale() > 1.6F) {
+				continue;
+			}
+
+			if (Craft.list(Craft.kind(actor.def.look()), Craft.number(actor.def.look()), actor.state()).length > 0) {
+				// What has walls and a floor of its own (a lift, a boat) lets one stand in the middle of it.
 				continue;
 			}
 
