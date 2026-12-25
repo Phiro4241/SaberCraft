@@ -544,7 +544,7 @@ final class SitesHarbour {
 		Make.lookAt(g, "viaduct", ax + 0.6, 77.0, az - 1.2, 90);
 		Make.findAt(g, 43, ax + 1.0, 77.0, az + 1.4, 60);
 		// Where the rails stop for the third time somebody has sat and waited. What waits there now does not mind.
-		double end = span * 5 - 2.6;
+		double end = span * 5 - 1.4;
 		double top = Math.round(ay + (by - ay) * end / length);
 		double ex = ax + ux * end;
 		double ez = az + uz * end;

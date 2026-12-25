@@ -294,7 +294,7 @@ final class SitesSouth {
 		c.prop("w_lily", 535.6, y, 513.0, 0, 2);
 		Building.light(c, 533, y + 1, 514, 12);
 		Make.findAt(g, 33, 533.5, y, 517.2, 180);
-		c.mark("leap.w3", 531.4, y, 511.6, 140);
+		c.mark("leap.w3", 531.5, c.top(531, 508, y + 12) + 1, 508.5, 180);
 		double w = Math.toRadians(180.0);
 		int crown = c.top((int) Math.floor(x - Math.sin(w) * 12.8), (int) Math.floor(z + Math.cos(w) * 12.8), y + 12) + 1;
 		Make.findAt(g, 40, x - Math.sin(w) * 12.8, crown, z + Math.cos(w) * 12.8, 0);

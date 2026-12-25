@@ -73,7 +73,7 @@ final class SitesWest {
 		int window = y + 13;
 		c.fill(20, window - 1, 487, 24, window - 1, 497, Make.LOW);
 		Make.passage(g, 22.0, window, 488.0, 23.5, window, 499.5, 1.3, 3.0);
-		c.mark("leap.w4", 20.0, y + 5, 481.0, 0);
+		c.mark("leap.w4", 20.6, y + 9, 485.0, 0);
 		c.prop("cushions", 23.2, window, 494.0, 0, 1);
 		c.prop("telescope", 24.0, window, 495.4, 0, 1);
 		Make.findAt(g, 36, 22.4, window, 492.4, 0);
