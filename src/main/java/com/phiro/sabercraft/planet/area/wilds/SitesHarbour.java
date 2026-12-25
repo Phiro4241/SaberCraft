@@ -292,8 +292,8 @@ final class SitesHarbour {
 			double x = 526.0 + i * 2.5;
 			double bend = 0.8 * Math.sin(i * 0.35);
 
-			// (Where one is missing the lamp stands.)
-			if (i != 4) {
+			// (Where two are missing the lamp stands.)
+			if (i != 4 && i != 5) {
 				g.put("whale_vertebra", x, z + bend, 90 + 5 * Math.cos(i * 0.35), i);
 			}
 
@@ -365,7 +365,7 @@ final class SitesHarbour {
 
 		// Ledges round the wall, a jump apart.
 		for (int k = 0; k < 31; k++) {
-			double a = k * 0.62 + 1.2;
+			double a = k * 0.62 + 2.6;
 			double t = k / 32.0;
 			double r = 4.6 - 1.5 * t;
 			double cx = x + 0.7 * Math.sin((y + k) * 0.21) + Math.cos(a) * r;
