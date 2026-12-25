@@ -264,7 +264,7 @@ public abstract class Foe implements Brain {
 			if (noise.time() > this.now - 4 && Senses.hears(s, this.actor, noise)) {
 				this.heard = noise.at();
 				this.heardAt = this.now;
-				this.suspicion = Math.max(this.suspicion, Math.min(0.92F, this.suspicion + (noise.radius() > 15.0 ? 0.5F : 0.16F)));
+				this.suspicion = Math.max(this.suspicion, Math.min(0.92F, this.suspicion + (noise.radius() > 15.0 ? 0.5F : noise.radius() > 8.0 ? 0.28F : 0.14F)));
 
 				if (noise.radius() > 15.0) {
 					this.squad.search(s, noise.at());

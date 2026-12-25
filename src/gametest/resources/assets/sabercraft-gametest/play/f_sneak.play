@@ -1,0 +1,38 @@
+# Unseen from behind, the body found, steps heard.
+enter -
+at 282.5 86 262.5 0 5
+wait 40
+prop foe g storm 0 0 8
+wait 10
+hold shift; hold w; wait 104; let w
+expect !tmp.none
+shot f_sneak
+use fight.takedown
+let shift
+wait 5
+tallied takedown
+prop foe p storm -8 0 2
+prop patrol p -8 0 0 8 0 0
+at 312.5 86 262.5 0 5
+hold shift; wait 330
+tallied body
+let shift
+wait 100
+draw
+fresh
+bot 40
+tally
+wait 60
+at 282.5 86 262.5 0 5
+fresh
+prop foe h storm 0 0 12
+wait 5
+# walking is not heard so far off, running is
+hold w; wait 14; let w
+wait 30
+tell h
+hold ctrl; hold w; wait 16; let w; let ctrl
+wait 60
+shot f_heard
+tell h
+tallied alarm 1

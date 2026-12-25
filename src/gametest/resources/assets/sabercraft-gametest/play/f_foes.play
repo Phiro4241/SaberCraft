@@ -1,0 +1,30 @@
+# Every kind once, a squad, creatures, waves with townsmen beside one; what they cost and what a tick of them costs.
+enter -
+at 282.5 86 262.5 0 5
+draw
+wait 40
+normal; skill 5 0.15
+bacta 9
+foe shock 1; rouse; fresh; bot 60; tally
+hp 20; foe heavy 1; rouse; fresh; bot 60; tally
+hp 20; foe scout 1; rouse; fresh; bot 60; tally
+hp 20; foe elite 1; rouse; fresh; bot 60; tally
+hp 20; foe thug 3; rouse; fresh; bot 60; tally
+hp 20; foe probe 2; rouse; fresh; bot 60; tally
+hp 20; foe limecrab 2; rouse; fresh; bot 60; tally
+hp 20; foe fogjaw 4; rouse; fresh; bot 60; tally
+expect !tmp.none
+die
+draw; bacta 3
+prop friend a 3 0 2
+prop friend b -3 0 2
+prop wave w storm 3 0 0 16
+fresh; bot 60; tally
+until tmp.cleared.w 3
+die
+draw; bacta 3
+foe storm 3; foe shock 1; foe officer 1
+rouse; fresh; bot 90; tally
+die
+run set tmp.godly
+foe storm 12; rouse; hp 20; wait 60; fresh; hp 20; wait 60; hp 20; wait 60; hp 20; wait 60; tally

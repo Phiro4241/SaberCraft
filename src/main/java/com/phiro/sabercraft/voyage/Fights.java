@@ -471,11 +471,6 @@ public final class Fights implements Feature {
 		squad.clear(s);
 	}
 
-	/** A stroke of the player hit nobody. */
-	public static void struckNothing(VoyageSession s, double reach) {
-		Force.struck(s, reach);
-	}
-
 	public static Collection<Squad> squads(VoyageSession s) {
 		return FightData.of(s).squads.values();
 	}

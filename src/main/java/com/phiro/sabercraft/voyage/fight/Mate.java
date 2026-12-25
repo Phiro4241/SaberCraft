@@ -34,7 +34,6 @@ public final class Mate extends Soldier {
 	private int far;
 	private int stillFor;
 	private boolean fought;
-	private boolean lame;
 	/** If nobody helps in time the stage fails with that word (empty: they get up by themselves). */
 	public String mustLive = "";
 
@@ -229,7 +228,6 @@ public final class Mate extends Soldier {
 		if (off > 3.4 && left > 1.0 || moving && left > 2.4) {
 			// As fast as it takes: strolling beside, running after.
 			double pace = off > 9.0 ? 6.8 : off > 5.0 ? Math.max(4.4, speed * 21.0) : Math.max(1.8, Math.min(6.0, speed * 20.0 * (left > 2.0 ? 1.12 : 0.95)));
-			this.lame = false;
 			this.go(s, slot, pace, 0.7);
 			return;
 		}

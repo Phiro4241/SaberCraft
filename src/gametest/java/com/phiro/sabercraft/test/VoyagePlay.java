@@ -59,6 +59,7 @@ import com.phiro.sabercraft.voyage.Where;
  * hold j / let j                       a key held from now on, let go
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
+ * bacta 3                              so many charges
  * snap strike.slam windup.throw         the bot takes a picture of these the next time it sees them
  * hud on|off / stage quest.stage / die / cmd say hi / log text / fps / where
  * </pre>
@@ -231,6 +232,7 @@ public final class VoyagePlay {
 				}
 			});
 			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();
 				VoyageBot.SNAPS.addAll(List.of(words).subList(1, words.length));

@@ -330,10 +330,6 @@ public final class Force implements Feature {
 		}
 	}
 
-	/** A stroke hit nobody: nothing here answers to it. */
-	public static void struck(VoyageSession s, double reach) {
-	}
-
 	// --- The leap ----------------------------------------------------------------------------------------------------------
 
 	private static void leap(VoyageSession s) {

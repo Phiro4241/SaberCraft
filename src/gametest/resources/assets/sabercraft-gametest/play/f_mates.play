@@ -1,0 +1,30 @@
+# Two who come along: they follow, work, fight, are helped up, catch up.
+enter -
+at 312.5 86 262.5 0 5
+draw
+wait 40
+prop mate kestrel; prop mate tamsin
+wait 40
+look 180 10; shot f_mates
+look 0 5; hold w; wait 120; let w
+tell kestrel; tell tamsin
+prop task kestrel 4 0 6
+until tmp.task.kestrel 14
+foe storm 3; rouse
+fresh; bot 40
+tally
+tell kestrel
+prop down kestrel
+wait 10
+shot f_down
+look @kestrel; hold w; wait 22; let w
+tell kestrel
+use mate.kestrel
+wait 30
+tell kestrel
+# far off: they come after, and are there again once nobody looks
+at 282.5 86 262.5 90 5
+wait 80
+tell tamsin; tell kestrel
+wait 100
+tell tamsin; tell kestrel

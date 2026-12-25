@@ -78,14 +78,16 @@ public abstract class Boss extends Foe {
 
 	private static final int HITS_PER_OPENING = 3;
 	private static final int OPENING_LEAST = 12;
-	private static final int WINDUP_LEAST = 8;
+	private static final int WINDUP_LEAST = 9;
+	private static final double WINDUP_TEMPO = 0.6;
 	/** What comes back to the player between two phases (not on the hard way). */
 	private static final float BREATH = 4.0F;
 
+	/** As in the first chapter's duel, a little kinder: these fights are longer and their blows come in rows. */
 	private static final SaberAbilities.StrictGuard[] STRICT = {
-			new SaberAbilities.StrictGuard(0.3F, 30, 0.2F, 1.6F, 18, 20, 0.75F, 0.6F, 0.4F, 1.3F, 24),
-			new SaberAbilities.StrictGuard(0.5F, 36, 0.3F, 2.0F, 24, 32, 0.6F, 0.5F, 0.5F, 1.5F, 32),
-			new SaberAbilities.StrictGuard(0.75F, 42, 0.4F, 2.4F, 30, 44, 0.5F, 0.45F, 0.55F, 1.7F, 40)};
+			new SaberAbilities.StrictGuard(0.2F, 30, 0.15F, 1.5F, 14, 18, 0.9F, 0.7F, 0.35F, 1.2F, 20),
+			new SaberAbilities.StrictGuard(0.35F, 34, 0.2F, 1.7F, 18, 26, 0.8F, 0.6F, 0.4F, 1.35F, 26),
+			new SaberAbilities.StrictGuard(0.4F, 36, 0.25F, 1.8F, 16, 26, 0.85F, 0.6F, 0.45F, 1.4F, 28)};
 
 	// --- What a kind sets --------------------------------------------------------------------------------
 
@@ -162,7 +164,7 @@ public abstract class Boss extends Foe {
 		actor.brain = this;
 		actor.side = Actor.Side.ENEMY;
 		actor.attentive = false;
-		actor.health(kind.health() * s.difficulty().bossHealth);
+		actor.health(kind.health() * halfway(s.difficulty().bossHealth));
 		actor.hold(kind.held()).body(kind.radius(), kind.height());
 		this.squad = FightData.of(s).squad(actor.key);
 		this.squad.men.add(this);
@@ -665,7 +667,9 @@ public abstract class Boss extends Foe {
 		this.t = 0;
 		this.landed = false;
 		this.over = false;
-		this.blowLength = Math.max(WINDUP_LEAST, this.scaled(s, (int) Math.round(move.blow.windup() * share)));
+		// (What is seen coming grows shorter more slowly than the pauses do.)
+		double faster = 1.0 + (s.difficulty().bossTempo * this.tempo - 1.0) * WINDUP_TEMPO;
+		this.blowLength = Math.max(WINDUP_LEAST, (int) Math.round(move.blow.windup() * share / faster));
 		this.ready.put(move.name(), this.clock + move.pause);
 		this.last.addFirst(move.name());
 
@@ -770,13 +774,18 @@ public abstract class Boss extends Foe {
 		this.actor.state &= ~(WARNED | BREAKS);
 	}
 
+	/** These fights have more phases than the first chapter's: the difficulty counts a little more than half for how long they are. */
+	private static float halfway(float share) {
+		return 1.0F + (share - 1.0F) * 0.6F;
+	}
+
 	/** Stands open. */
 	protected void open(VoyageSession s, int ticks) {
 		this.cancelMove();
 		this.state = State.OPEN;
 		this.t = 0;
 		this.hits = 0;
-		this.left = Math.max(OPENING_LEAST, Math.round(ticks * s.difficulty().bossOpening));
+		this.left = Math.max(OPENING_LEAST, Math.round(ticks * halfway(s.difficulty().bossOpening)));
 		this.actor.act("stagger");
 	}
 

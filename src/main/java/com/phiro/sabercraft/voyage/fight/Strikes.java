@@ -67,16 +67,12 @@ public final class Strikes {
 			damage *= s.has("up.riposte") ? 1.7F : 1.2F;
 		}
 
-		boolean hit = false;
-
 		for (int i = 0; i < Math.min(most, near.size()); i++) {
-			hit |= one(s, near.get(i), i == 0 ? damage : damage * 0.7F, heavy, riposte);
+			one(s, near.get(i), i == 0 ? damage : damage * 0.7F, heavy, riposte);
 		}
 
 		if (blade && falls && s.has("up.air") && player.fallDistance > 0.8) {
 			air(s, near);
-		} else if (!hit) {
-			Fights.struckNothing(s, reach);
 		}
 	}
 
@@ -124,7 +120,7 @@ public final class Strikes {
 		return found.stream().map(Found::actor).toList();
 	}
 
-	private static boolean one(VoyageSession s, Actor actor, float damage, boolean heavy, boolean riposte) {
+	private static void one(VoyageSession s, Actor actor, float damage, boolean heavy, boolean riposte) {
 		Vec3 at = new Vec3(actor.x, Mth.clamp(s.eye().y - 0.35, actor.y + 0.3, actor.y + actor.height * actor.scale), actor.z).lerp(s.eye(), 0.25);
 		FightData d = FightData.of(s);
 
@@ -135,7 +131,7 @@ public final class Strikes {
 			Fx.send(s, "clash", at, 0);
 			d.count("clash");
 			d.focus = Math.min(Focus.most(s), d.focus + 0.25F);
-			return true;
+			return;
 		}
 
 		float took = Fights.hit(s, actor, new Brain.Hit(Brain.Kind.SABER, damage, s.pos(), heavy));
@@ -143,10 +139,7 @@ public final class Strikes {
 		if (took > 0.0F) {
 			d.count("hit");
 			Fx.send(s, riposte && s.has("up.riposte") ? "hit_riposte" : heavy ? "hit_heavy" : "hit", at, actor.id);
-			return true;
 		}
-
-		return false;
 	}
 
 	/** From above into the midst of them: everyone round about is thrown back. */

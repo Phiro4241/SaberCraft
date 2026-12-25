@@ -5,7 +5,6 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
-import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -216,9 +215,5 @@ public final class Jaw extends Foe {
 				jaw.scare(s, 24 + s.random.nextInt(12));
 			}
 		}
-	}
-
-	static boolean lit(VoyageSession s) {
-		return Kit.drawn(s);
 	}
 }

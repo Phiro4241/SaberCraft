@@ -72,7 +72,7 @@ public final class Waves {
 
 				if (over || Blow.evading(s)) {
 					FightData.of(s).count("wave.over");
-				} else if (s.time() - FightData.of(s).hurtAt > 10) {
+				} else if (s.time() - FightData.of(s).hurtAt > 20) {
 					// (Whom the blow itself has just hit it spares.)
 					FightData.of(s).count("wave.hurt");
 					Blow.hurt(s, wave.at, wave.damage * s.difficulty().bossDamage, 0.55);

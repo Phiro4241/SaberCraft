@@ -1,0 +1,24 @@
+# Great opponents: the test's fighter against both, on the way most will play; how long, what it costs; again after losing.
+enter -
+at 282.5 86 262.5 0 5
+wait 40
+normal; skill 5 0.15
+draw; bacta 3; fresh
+duel hammer
+snap strike.slam strike.spin windup.throw strike.charge
+bot 200 tmp.won
+tally
+expect tmp.won
+# failing puts everything back: a new fight begins from nothing
+die
+expect !tmp.won
+draw; bacta 4; fresh
+duel ring 1
+snap strike.spin strike.throw windup.palm windup.lowsweep strike.slam
+bot 90 tmp.won
+tally
+die
+draw; bacta 4; fresh
+duel ring 1
+bot 300 tmp.won
+tally

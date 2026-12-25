@@ -36,7 +36,7 @@ public class RingDuelist extends Boss {
 		HUNTER, SILENCE, TIDE
 	}
 
-	public static final FoeKind KIND = new FoeKind("duelist", "jorin", "ringsaber", 400.0F, 0.36F, 1.92F, 1.9, 5.4, 40.0, null, 0.0, 4.0, List.of(), 20, 20.0F);
+	public static final FoeKind KIND = new FoeKind("duelist", "jorin", "ringsaber", 370.0F, 0.36F, 1.92F, 1.9, 5.4, 40.0, null, 0.0, 4.0, List.of(), 20, 20.0F);
 
 	// name, wind-up, reach, arc, damage, strain, push, rest, flags | weight, from, to, pause, opening, lock
 	private static final Move SWEEP = new Move(new Blow("sweep", 16, 3.3, 80.0, 3.5F, 0.17F, 0.45, 0, Blow.CLASH), 1.0, 0.0, 4.4, 20, 26);
@@ -48,7 +48,7 @@ public class RingDuelist extends Boss {
 	private static final Move SPIN = new Move(new Blow("spin", 13, 3.0, 180.0, 2.4F, 0.13F, 0.5, 0), 0.7, 0.0, 4.5, 210, 30, 0);
 	private static final Move THROW = new Move(new Blow("throw", 21, 1.2, 180.0, 3.5F, 0.19F, 0.5, 0), 1.4, 5.0, 16.0, 150, 14, 6);
 	private static final Move RUSH = new Move(new Blow("rush", 17, 1.5, 180.0, 4.0F, 0.21F, 0.8, 0), 1.3, 5.0, 12.0, 130, 26, 5);
-	private static final Move PALM = new Move(new Blow("palm", 17, 6.0, 38.0, 2.0F, 0.0F, 1.25, 0, Blow.BREAKS), 0.6, 0.0, 6.0, 190, 14, 5);
+	private static final Move PALM = new Move(new Blow("palm", 17, 6.0, 32.0, 2.0F, 0.0F, 1.25, 0, Blow.BREAKS), 0.6, 0.0, 6.0, 190, 14, 8);
 	private static final Move SLAM = new Move(new Blow("slam", 18, 3.4, 180.0, 4.5F, 0.0F, 0.7, 0, Blow.BREAKS | Blow.LOW), 0.8, 3.0, 11.0, 220, 36, 0);
 	/** Out of the fog: not a blow of its own, one follows. */
 	private static final Move STEP = new Move(new Blow("mist", 9, 0.0, 0.0, 0.0F, 0.0F, 0.0, 0), 0.8, 3.0, 14.0, 230, 0, 0);
@@ -217,8 +217,8 @@ public class RingDuelist extends Boss {
 				}
 			}
 			case "palm" -> {
-				if (left == 12) {
-					Fx.draw(s, "zone", a.pos().add(0.0, 0.03, 0.0), a.pos().add(Body.look(a.yaw)), move.blow().reach(), 12, 0x8C5AE0);
+				if (left == move.lock()) {
+					Fx.draw(s, "zone", a.pos().add(0.0, 0.03, 0.0), a.pos().add(Body.look(a.yaw)), move.blow().reach(), left, 0x8C5AE0);
 				}
 			}
 			case "slam" -> {

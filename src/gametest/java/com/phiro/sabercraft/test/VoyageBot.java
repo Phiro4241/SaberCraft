@@ -57,12 +57,15 @@ final class VoyageBot {
 		int strokes = 0;
 		int swing = 0;
 		int shots = 0;
+		float before = 0.0F;
 		int guard = 0;
 		int side = GLFW.GLFW_KEY_A;
 		int tick = 0;
 		int healed = -100;
 		int slammed = -1;
 		int jumped = -100;
+		boolean slams = false;
+		boolean leapt = false;
 
 		try {
 			for (; tick < most; tick++) {
@@ -82,6 +85,10 @@ final class VoyageBot {
 					this.context.takeScreenshot("bot_" + sight.act.replace('.', '_'));
 				}
 
+				// How long until it falls, judged from how fast it goes up.
+				double rate = sight.progress > before && before > 0.0F ? sight.progress - before : 0.07;
+				double left = (1.0 - sight.progress) / Math.max(0.03, rate);
+				before = sight.progress;
 				boolean coming = sight.act != null && sight.act.startsWith("windup.") && sight.distance < 6.5;
 
 				if (!coming) {
@@ -89,8 +96,8 @@ final class VoyageBot {
 				} else if (since < 0) {
 					since = 0;
 					wrong = this.random.nextDouble() < errs;
-					// (The guard goes up somewhere on the way: late enough and it parries perfectly.)
-					raises = 0.3 + this.random.nextDouble() * (0.6 - errs);
+					// (The guard goes up so many ticks before it falls: late enough and it parries perfectly.)
+					raises = 5.5 + this.random.nextDouble() * (3.0 + 25.0 * errs);
 				} else {
 					since++;
 				}
@@ -106,33 +113,46 @@ final class VoyageBot {
 				}
 
 				// A wave runs out from a blow on the ground: over it.
-				if (sight.act != null && sight.act.equals("strike.slam") && slammed < 0 && tick - jumped > 8) {
-					slammed = tick + (int) Math.round(Math.max(0.0, (sight.distance - 4.5) / 0.45)) + (this.random.nextDouble() < errs ? 5 : 0);
+				boolean slam = sight.act != null && sight.act.equals("strike.slam");
+
+				if (slam && !slams) {
+					double comes = 3.0 + Math.max(0.0, sight.distance - (leapt ? 0.0 : 2.0)) / 0.47;
+					slammed = Math.max(jumped + 13, tick + (int) Math.round(comes) - 6) + (this.random.nextDouble() < errs ? 6 : 0);
+
+					if (jumped > tick - 6 && comes < 7.0) {
+						// (Still in the air when it comes.)
+						slammed = -1;
+					}
 				}
+
+				slams = slam;
 
 				if (slammed >= 0 && tick >= slammed) {
 					slammed = -1;
 					jumped = tick;
 				}
 
+				boolean tired = this.context.computeOnClient(client -> SaberAbilityClient.stamina()) < 25.0F;
 				boolean whirl = sight.act != null && sight.act.equals("strike.spin") && sight.distance < 5.0;
 
 				if (whirl && !wrong) {
 					// Out of a whirl, the guard up.
 					this.only(GLFW.GLFW_KEY_S, sight.distance < 3.4 ? GLFW.GLFW_KEY_R : side);
 				} else if (coming && since >= delay && !wrong) {
-					if (sight.breaks) {
+					if (sight.breaks || tired) {
 						// Out of its way: to the side.
 						this.only(GLFW.GLFW_KEY_S, side);
 
 						if (sight.act.contains("slam")) {
-							if (sight.progress > 0.88F && tick - jumped > 10) {
+							leapt = sight.height > 0.5;
+
+							if (leapt && left <= 6.0 && tick - jumped > 12) {
 								jumped = tick;
 							}
-						} else if (sight.progress > 0.72F && sight.dash) {
-							this.context.getInput().pressKey(GLFW.GLFW_KEY_LEFT_ALT);
+						} else if (left <= 6.0 && sight.dash) {
+								this.context.getInput().pressKey(GLFW.GLFW_KEY_LEFT_ALT);
 						}
-					} else if (sight.progress >= raises) {
+					} else if (left <= raises) {
 						this.only(GLFW.GLFW_KEY_R);
 						guard = 5;
 					} else {
