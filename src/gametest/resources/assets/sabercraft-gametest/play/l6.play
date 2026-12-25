@@ -13,7 +13,7 @@ wait 20; shot l6_seek1; at 291 85 354.6 90 20; wait 5; use m6.hide.stairs; wait 
 until at:m6.night 60; shots l6_night 3
 wait 60; shot l6_frame0; at 295.9 90 357.6 -90 5; wait 3; shots l6_names 3
 heard; wait 24; shot l6_s0; through 2
-at 290.4 90 361.2 115 -5; heard; wait 24; shot l6_s1; next; wait 20; shot l6_s1b; through 2 2
+at 290.4 90 361.2 115 -5; heard; wait 24; shot l6_s1; answer 1; wait 20; shot l6_s1b; through 2 2
 heard; wait 24; shot l6_s2; through 1 1
 heard; wait 24; shot l6_s3; through 1
 heard; wait 24; shot l6_s4; through 1 1

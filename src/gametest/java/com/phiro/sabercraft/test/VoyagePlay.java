@@ -209,7 +209,10 @@ public final class VoyagePlay {
 		String first = words.length > 1 ? words[1] : "";
 
 		switch (words[0]) {
-			case "enter" -> this.enter(first, words.length > 2 ? words[2] : "");
+			case "enter" -> {
+				this.enter(first, words.length > 2 ? words[2] : "");
+				this.tough(false);
+			}
 			case "tp" -> {
 				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
 				this.loaded();
@@ -329,7 +332,7 @@ public final class VoyagePlay {
 				Vec3 ahead = new Vec3(client.gameRenderer.mainCamera().forwardVector());
 				VoyageEffects.show(first, eye.add(ahead.scale(number(words, 3, 6.0))).add(0.0, number(words, 4, 0.0), 0.0), number(words, 2, 1.0));
 			});
-			case "tough" -> this.server(s -> s.player().addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 20 * 1200, 4, true, false)));
+			case "tough" -> this.tough(!first.equals("off"));
 			case "ui" -> com.phiro.sabercraft.client.voyage.ui.SheetPlay.run(this.context, act -> this.server(act::accept), words);
 			case "ride" -> this.ride(words);
 			case "fly" -> this.fly(command, words);
@@ -1258,6 +1261,17 @@ public final class VoyagePlay {
 					.turn(2, x -> x.set("tmp.fists")).turn(3, x -> x.unset("tmp.fists"))
 					: new com.phiro.sabercraft.voyage.fight.HammerCaptain(s, actor).helpers("storm", 1, List.of(at.step(8.0, 0.0, -4.0)));
 			boss.arena(at.at(), 14.0).from(phase).beaten(x -> x.set("tmp.won")).begin(s, "who.kestrel");
+		});
+	}
+
+	/** Whether blows do nothing: while something else is tried in the middle of a fight. */
+	private void tough(boolean on) {
+		this.server(s -> {
+			if (on) {
+				s.player().addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 20 * 1200, 4, true, false));
+			} else {
+				s.player().removeEffect(net.minecraft.world.effect.MobEffects.RESISTANCE);
+			}
 		});
 	}
 
