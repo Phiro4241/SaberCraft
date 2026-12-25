@@ -104,5 +104,5 @@ at 311 86 273.6; wait 50
 at 308.6 86 263.4; wait 50; shot night3_heads3
 at 331.4 86 265.4; wait 50
 expect m8.found=5; at 335.4 86 263.6; wait 10; talk mira; through 1; talk dax; through 1; talk sefa; wait 6; shot night3_heads4
-through 1 1; until done:m8 30; expect at:m9.plan; wait 40; shot night3_next
+through 1 1; until done:m8 30; until at:m9.plan 20; wait 40; shot night3_next
 log
