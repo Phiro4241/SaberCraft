@@ -329,8 +329,8 @@ final class HarbourModels {
 			k.at(0, 0, 0, 0, k.r(3, 2, 7), k.r(4, -7, 7));
 		}
 
-		k.mat(HarbourTiles.HULL_LOW).lathe(14, 0.3, 0, 0.82, 0.1, 0.92, 0.3, 0.94, 0.55);
-		k.mat(HarbourTiles.BUOY_PAINT, paint).lathe(14, 0.94, 0.55, 0.9, 0.9, 0.72, 1.02, 0.3, 1.08);
+		k.mat(HarbourTiles.HULL_LOW).lathe(14, 0, 0, 0.3, 0, 0.82, 0.1, 0.92, 0.3, 0.94, 0.55);
+		k.mat(HarbourTiles.BUOY_PAINT, paint).lathe(14, 0.94, 0.55, 0.9, 0.9, 0.72, 1.02, 0.3, 1.08, 0, 1.09);
 		k.mat(CommonTiles.IRON).lathe(14, 0.955, 0.52, 0.965, 0.55, 0.955, 0.58);
 
 		// The cage of four legs with rungs.
@@ -482,7 +482,7 @@ final class HarbourModels {
 		k.mat(CommonTiles.IRON).lathe(10, 0.36, 0, 0.36, 0.05, 0.12, 0.09, 0.08, 0.2, 0.07, 1.15, 0.12, 1.2, 0.12, 1.28, 0, 1.28);
 		k.at(0, 1.42, -0.2, 0, 86, 0).mat(CommonTiles.PAINT, paint).lathe(12, 0, -0.3, 0.12, -0.28, 0.13, -0.05, 0.08, 0.05, 0.09, 0.4, 0.16, 0.75, 0.34, 1.02, 0.44, 1.08, 0.45, 1.12);
 		k.mat(HarbourTiles.TAR).lathe(12, 0.44, 1.1, 0.33, 1.02, 0.14, 0.74, 0, 0.6);
-		k.mat(HarbourTiles.BRONZE).lathe(12, 0.445, 1.06, 0.47, 1.1, 0.445, 1.14);
+		k.mat(HarbourTiles.BRONZE).lathe(12, 0.445, 1.06, 0.47, 1.1, 0.445, 1.14, 0.42, 1.08);
 		k.end();
 		k.mat(CommonTiles.PIPE, Kit.GREY).at(-0.38, 0, -0.1).lathe(9, 0.14, 0, 0.15, 0.06, 0.15, 0.72, 0.09, 0.84, 0.04, 0.86, 0.04, 0.94, 0, 0.94).end();
 		k.mat(HarbourTiles.HOSE).soft(0.022, 5, -0.38, 0.92, -0.1, -0.36, 1.1, -0.15, -0.2, 1.25, -0.35, -0.02, 1.38, -0.46);

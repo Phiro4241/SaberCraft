@@ -71,25 +71,12 @@ final class HomeModels {
 		}
 	}
 
-	/** Where a cloth's thread at a (0..1) lies across something w wide: {@code edge} of the way hangs over on each side, so that the folds meet the edges exactly. */
-	static double overEdge(double a, double edge, double w, double hang) {
-		if (a < edge - 1.0E-4) {
-			return -w / 2 - hang * (1 - a / edge);
-		}
-
-		if (a > 1 - edge + 1.0E-4) {
-			return w / 2 + hang * (1 - (1 - a) / edge);
-		}
-
-		return w * ((a - edge) / (1 - edge * 2) - 0.5);
-	}
-
 	/** A cloth over a table: hangs down {@code hang} on all sides, in folds. */
 	static void tablecloth(Kit k, double w, double d, double y, double hang) {
 		k.both(true);
 		k.surface(10, 10, (a, b) -> {
-			double px = overEdge(a, 0.2, w, hang);
-			double pz = overEdge(b, 0.2, d, hang);
+			double px = Kit.overEdge(a, 0.2, w, hang);
+			double pz = Kit.overEdge(b, 0.2, d, hang);
 			double ox = Math.max(0, Math.abs(px) - w / 2);
 			double oz = Math.max(0, Math.abs(pz) - d / 2);
 			double wave = 0.02 + 0.018 * Math.sin(px * 17) + 0.018 * Math.sin(pz * 19);
@@ -143,9 +130,9 @@ final class HomeModels {
 				return Kit.p(x * f, -o, z * f);
 			}).end().both(false);
 		} else if (k.kind(3) == 2) {
-			k.mat(print(k, 4), cloth(k, 5)).both(true).disc(0, 0.768, 0, 0.56, 16, true).surface(24, 3, (a, b) -> {
+			k.mat(print(k, 4), cloth(k, 5)).both(true).disc(0, 0.768, 0, 0.575, 24, true).surface(24, 3, (a, b) -> {
 				double t = -Math.PI * 2 * a;
-				double r = 0.56 + b * (0.06 + 0.045 * Math.cos(a * 24 * Math.PI));
+				double r = 0.575 + b * (0.05 + 0.045 * Math.cos(a * 24 * Math.PI));
 				return Kit.p(Math.cos(t) * r, 0.768 - 0.6 * b, Math.sin(t) * r);
 			}).both(false);
 		}
@@ -388,7 +375,7 @@ final class HomeModels {
 			k.mat(paint == 0xFFFFFFFF ? HomeTiles.PANEL_WOOD : HomeTiles.PANEL, tone).onSouth(-0.855 + i * 0.57, 0.6, -0.285 + i * 0.57, 1.2, -0.26, 0, 0, 1, 1);
 		}
 
-		k.mat(tile, Kit.shade(tone, 0.9)).box(-0.86, 0.44, -0.3, 0.86, 1.2, -0.262, Kit.NORTH);
+		k.mat(tile, Kit.shade(tone, 0.9)).box(-0.86, 0.44, -0.3, 0.86, 1.2, -0.262, Kit.NORTH | Kit.SOUTH);
 		int seat = cloth(k, 5);
 		k.mat(HomeTiles.CUSHION, seat);
 
@@ -425,7 +412,7 @@ final class HomeModels {
 		double from = z0 + (made > 0.5 ? 0.52 : 0.85);
 		double drop = 0.2;
 		k.mat(cover, colour).both(true).surface(8, 7, (a, b) -> {
-			double px = overEdge(a, 0.125, w, drop);
+			double px = Kit.overEdge(a, 0.125, w, drop);
 			double ox = Math.max(0, Math.abs(px) - x);
 			double z = from + (z1 + 0.03 - from) * b;
 			double fold = 0.034 + 0.02 * Math.sin(b * 11 + a * 5 + k.v) + 0.014 * Math.sin(a * 17);
@@ -437,7 +424,7 @@ final class HomeModels {
 		if (made > 0.5) {
 			// The sheet turned over the cover's edge.
 			k.mat(HomeTiles.LINEN).both(true).surface(8, 1, (a, b) -> {
-				double px = overEdge(a, 0.125, w, drop * 0.7);
+				double px = Kit.overEdge(a, 0.125, w, drop * 0.7);
 				double ox = Math.max(0, Math.abs(px) - x);
 				return Kit.p(Math.clamp(px, -x - 0.024, x + 0.024), y + (ox > 0 ? 0.06 : 0.108) - ox, from - 0.04 + 0.16 * b);
 			}).both(false);
@@ -570,6 +557,7 @@ final class HomeModels {
 			int g = e;
 			k.surface(6, 1, (a, b) -> Kit.p(-0.34 + 0.68 * a, b < 0.5 ? h - 0.05 + 0.12 * Math.sin(Math.PI * a) : 0.2, 0.012 + z));
 			k.surface(6, 1, (a, b) -> Kit.p(0.34 - 0.68 * a, b < 0.5 ? h - 0.05 + 0.12 * Math.sin(Math.PI * a) : 0.2, -0.012 + z));
+			k.surface(6, 1, (a, b) -> Kit.p(-0.34 + 0.68 * a, h - 0.05 + 0.12 * Math.sin(Math.PI * a), -0.012 + 0.024 * b + z));
 
 			if (e > 0) {
 				k.mat(HomeTiles.BLOCKS).quarter(k.kind(4), -0.09, 0.3, 0.09, 0.48, z + 0.016).mat(CommonTiles.WOOD_PAINTED, paint);
@@ -682,6 +670,11 @@ final class HomeModels {
 		}
 
 		k.surface(3, 2, (a, b) -> Kit.p((a - 0.5) * 0.54 * (0.6 + 0.4 * Math.sqrt(1 - b)), 0.2 + (1 - b) * (0.32 + 0.16 * Math.sin(Math.PI * a)), -0.42)).both(false);
+		k.mat(CommonTiles.WOOD_PAINTED, paint).both(true).surface(5, 1, (a, b) -> {
+			double z = -0.42 + 0.84 * a;
+			double w = 0.155 * Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, (z - 0.05) / 0.4), 2.2)), 0.7);
+			return Kit.p((b - 0.5) * 2 * w, 0.2, z);
+		}).both(false);
 		k.mat(HomeTiles.LINEN).box(-0.2, 0.26, -0.4, 0.2, 0.32, 0.2, Kit.UP);
 		k.mat(HomeTiles.QUILT).scale(0.5).surface(4, 4, (a, b) -> Kit.p((a - 0.5) * 0.46 * (1 - 0.5 * b * b), 0.36 + 0.07 * Math.sin(Math.PI * a) + 0.01 * Math.sin(b * 9), -0.16 + 0.48 * b));
 		k.mat(HomeTiles.LINEN).ball(0, 0.35, -0.28, 0.15, 0.05, 0.09, 8, 4, -90, 90);

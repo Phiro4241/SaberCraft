@@ -358,6 +358,7 @@ final class HarbourBoats {
 			k.mat(HarbourTiles.HULL_INSIDE);
 			skin(k, FISHER, 0, 0.62, 15, 4, 0.05, true, hole);
 			skin(k, FISHER, 0.62, 1, 15, 2, 0.05, true, hole);
+			transom(k, FISHER, 0.1, 3, true);
 			k.mat(CommonTiles.BOARD_GREY);
 			ribs(k, FISHER, 0.14, 0.86, 9, 0.1, 0.98);
 		} else {
@@ -454,9 +455,7 @@ final class HarbourBoats {
 	}
 
 	private static void transomInside(Kit k) {
-		Vector3f p = FISHER.at(0, 1, 1, 0.04);
-		Vector3f q = FISHER.at(0, 0.72, 1, 0.04);
-		k.quad(Kit.p(p.x, p.y, p.z + 0.06), Kit.p(q.x, q.y, q.z + 0.06), Kit.p(-q.x, q.y, q.z + 0.06), Kit.p(-p.x, p.y, p.z + 0.06), 0, 0, 1, 0.4);
+		transom(k, FISHER, 0.72, 1, true);
 	}
 
 	/** The little house on deck: walls that lean in, windows, a roof with a rim, a chimney. */

@@ -212,12 +212,25 @@ final class CommonWild {
 		k.spot(CommonTiles.SALT_CRUST, 0xFFD8D0C4, r * 0.5, 0.012, r * 0.6, r * 1.6);
 	}
 
+	/** Salt as it lies when it was poured: a cone with a round top, its foot running out flat. */
+	private static void saltCone(Kit k, double x, double z, double r, double top, int seed) {
+		double[] rs = {0.0, 0.12, 0.34, 0.6, 0.84, 1.08};
+		double[] hs = {1.0, 0.95, 0.68, 0.34, 0.1, 0.0};
+		k.surface(16, 5, (a, b) -> {
+			int j = Math.round(b * 5);
+			double lon = -Math.PI * 2 * a;
+			double wave = 1.0 + 0.07 * Math.sin(lon * 2 + seed) + 0.05 * Math.sin(lon * 3 + seed * 2.3) + (j == 5 ? 0.07 * Math.sin(lon * 7 + seed) : 0.02 * Math.sin(lon * 6 + j));
+			return Kit.p(x + Math.cos(lon) * rs[j] * r * wave, hs[j] * top + (j == 5 ? 0.004 : 0), z + Math.sin(lon) * rs[j] * r * wave);
+		});
+	}
+
 	/** Raked salt, by variant with a shovel in it, boarded round, or half carted off. */
 	private static void saltHeap(Kit k) {
 		int kind = k.kind(3);
 		double r = kind == 2 ? 1.5 : 1.05;
-		k.mat(CommonTiles.CANVAS, 0xFFFBFAF7).heap(0, 0, 0, r, kind == 2 ? 1.1 : 0.85, r, k.v, 0.16);
-		k.mat(CommonTiles.CANVAS, 0xFFF0EEEA).heap(r * 0.7, 0, r * 0.4, r * 0.5, 0.24, r * 0.45, k.v + 3, 0.4);
+		double top = kind == 2 ? 1.1 : 0.85;
+		saltCone(k.mat(CommonTiles.GRAIN, 0xFFFFFFFF), 0, 0, r, top, k.v);
+		saltCone(k.mat(CommonTiles.GRAIN, 0xFFF6F6F4), r * 0.75, r * 0.45, r * 0.5, top * 0.33, k.v + 3);
 		k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, -r * 0.3, 0.012, r * 0.8, r * 1.6).spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, r * 0.8, 0.014, -r * 0.4, r * 1.6);
 
 		if (kind == 0) {
@@ -341,7 +354,7 @@ final class CommonWild {
 		int n = 9;
 		k.mat(CommonTiles.BONE).surface(7, n, (a, b) -> {
 			double t = 1.0 - b;
-			double lon = -Math.PI * 2 * a;
+			double lon = Math.PI * 2 * a;
 			double y = h * Math.sin(t * 1.75) / Math.sin(1.5707);
 			double z = w * (1 - Math.cos(t * 1.75)) - 0.2;
 			double r = 0.17 * (1 - 0.75 * t) + 0.02 + (t < 0.05 ? 0.05 : 0);
@@ -431,7 +444,7 @@ final class CommonWild {
 			double r = s * 0.42 * Math.pow(1 - t, 1.25);
 			double q = s * 0.42 * Math.pow(Math.max(0, 1 - (i + 1.0) / n), 1.25);
 			k.mat(CommonTiles.SHELL, Kit.shade(colour, 0.82 + 0.2 * (i % 2))).at(-s * 0.4 + t * s, 0, 0, 0, 0, -90);
-			k.lathe(9, r * 0.8, 0, r, s * 0.05, r * 0.96, s * 0.1, q * 0.9, s * 0.145).end();
+			k.lathe(9, r * 0.8, 0, r, s * 0.05, r * 0.96, s * 0.1, q * 0.78, s * 0.146).end();
 		}
 	}
 

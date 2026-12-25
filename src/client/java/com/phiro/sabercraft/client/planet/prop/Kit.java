@@ -44,6 +44,8 @@ final class Kit {
 	private int tile = CommonTiles.PAINT;
 	private int colour = 0xFFFFFFFF;
 	private float scale = 1.0F;
+	/** Two-sided pieces lie over things: bent ones are split so that they stand out. */
+	private boolean cloth;
 	/** Counts the parts, so that each gets its own piece of the texture. */
 	private int part;
 
@@ -165,6 +167,7 @@ final class Kit {
 
 	Kit both(boolean twoSided) {
 		this.b.twoSided(twoSided);
+		this.cloth = twoSided;
 		return this;
 	}
 
@@ -456,7 +459,14 @@ final class Kit {
 		Vector3f side = Math.abs(dir.y) > 0.99F ? p(1, 0, 0) : p(0, 1, 0).cross(dir).normalize();
 		Vector3f back = new Vector3f(side).cross(dir).normalize();
 		this.b.push().translate(ax, ay, az).basis(side, dir, back);
-		this.turned(segments, 0.0, 0, r0, 0, r0, length, r1, length, 0, length);
+
+		if (r0 >= 0.055 && !(dir.y > 0.9F && ay < 0.02)) {
+			// A thick one shows its near end too (not where it stands on the ground).
+			this.turned(segments, 0.0, 0, 0, 0, r0, 0, r0, length, r1, length, 0, length);
+		} else {
+			this.turned(segments, 0.0, 0, r0, 0, r0, length, r1, length, 0, length);
+		}
+
 		this.b.pop();
 		return this;
 	}
@@ -825,11 +835,28 @@ final class Kit {
 
 				float u0 = su * (i % pu) / pu;
 				float v0 = sv * (j % pv) / pv;
-				this.quad(at[i][j], at[i][j + 1], at[i + 1][j + 1], at[i + 1][j], u0, v0, u0 + su / pu, v0 + sv / pv);
+				float u1 = u0 + su / pu;
+				float v1 = v0 + sv / pv;
+				Vector3f p = at[i][j];
+				Vector3f q = at[i][j + 1];
+				Vector3f r = at[i + 1][j + 1];
+				Vector3f t = at[i + 1][j];
+
+				if (this.cloth && foldsIn(p, q, r, t)) {
+					this.b.quad(q, r, t, p, u0, v1, u1, v1, u1, v0, u0, v0);
+				} else {
+					this.quad(p, q, r, t, u0, v0, u1, v1);
+				}
 			}
 		}
 
 		return this;
+	}
+
+	/** If a bent four-cornered piece, split from its first to its third corner, sinks in where the other split would stand out: a cloth would cut off the corner that it lies on. */
+	private static boolean foldsIn(Vector3f a, Vector3f b, Vector3f c, Vector3f d) {
+		Vector3f n = new Vector3f(c).sub(a).cross(new Vector3f(d).sub(b));
+		return new Vector3f(a).add(c).sub(b).sub(d).dot(n) < 0.0F;
 	}
 
 	/** A part of a tile (u0, v0 to u1, v1) laid once over a surface: pictures on curved things. */
@@ -851,6 +878,20 @@ final class Kit {
 		return this;
 	}
 
+	/** Where a cloth's thread at a (0..1) lies across something w wide: {@code edge} of the way hangs over on each side, so that the folds meet the edges exactly. */
+	static double overEdge(double a, double edge, double w, double hang) {
+		if (a < edge - 1.0E-4) {
+			return -w / 2 - hang * (1 - a / edge);
+		}
+
+		if (a > 1 - edge + 1.0E-4) {
+			return w / 2 + hang * (1 - (1 - a) / edge);
+		}
+
+		// Exactly at the edge, or the last bit of a number would count as hanging over.
+		return a < edge + 1.0E-4 ? -w / 2 : a > 1 - edge - 1.0E-4 ? w / 2 : w * ((a - edge) / (1 - edge * 2) - 0.5);
+	}
+
 	/** A stone: a ball knocked out of shape; its foot flat on y = 0 when {@code flat}. */
 	Kit rock(double x, double y, double z, double rx, double ry, double rz, int seed, boolean flat) {
 		int na = rx + rz > 1.2 ? 9 : 7;
@@ -860,7 +901,7 @@ final class Kit {
 			int j = Math.round(b * nb);
 			double lon = -Math.PI * 2 * i / na + seed;
 			double lat = Math.PI * (0.5 - b * (flat ? 0.62 : 1.0));
-			double k = j == 0 || j == nb && !flat ? 0.92 : 0.78 + 0.4 * Noise.hash(i, j, seed, 57);
+			double k = j == 0 || j == nb && !flat ? 0.92 : 0.78 + 0.22 * Noise.hash(i, 9, seed, 57) + 0.2 * Noise.hash(i, j, seed, 57);
 			double up = Math.sin(lat) * ry * (j == 0 ? 0.9 : k);
 			double out = Math.cos(lat) * k;
 			return p(x + Math.cos(lon) * out * rx, flat ? y + Math.max(0.0, up + ry * 0.36) * (j == nb ? 0 : 1) : y + up, z + Math.sin(lon) * out * rz);
@@ -873,7 +914,8 @@ final class Kit {
 			int i = Math.round(a * 10) % 10;
 			int j = Math.round(b * 4);
 			double lon = -Math.PI * 2 * i / 10;
-			double k = j == 0 ? 1.0 : 1.0 + (Noise.hash(i, j, seed, 58) - 0.5) * wild;
+			// (Mostly the same on a whole slope, so that no ring reaches over the next one.)
+			double k = j == 0 ? 1.0 : 1.0 + ((Noise.hash(i, 9, seed, 58) - 0.5) * 0.8 + (Noise.hash(i, j, seed, 58) - 0.5) * 0.3) * wild;
 			double up = Math.cos(b * Math.PI / 2);
 			return p(x + Math.cos(lon) * rx * b * k, y + (j == 4 ? 0.0 : h * up * k), z + Math.sin(lon) * rz * b * k);
 		});

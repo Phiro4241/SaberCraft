@@ -56,78 +56,80 @@ public final class CommonTiles {
 	public static final int CANVAS_WORN = 185;
 	/** sackcloth, coarse */
 	public static final int BURLAP = 186;
+	/** heaped salt, grain, powder: pale, tinted by the prop */
+	public static final int GRAIN = 187;
 	/** fishing net, knots and meshes (alpha) */
-	public static final int NET = 187;
+	public static final int NET = 188;
 	/** the same with holes torn in it (alpha) */
-	public static final int NET_TORN = 188;
+	public static final int NET_TORN = 189;
 	/** a chain hanging down v (alpha) */
-	public static final int CHAIN = 189;
+	public static final int CHAIN = 190;
 	/** a lit lamp's pane: warm, brighter in the middle (draw it full bright) */
-	public static final int LAMP_WARM = 190;
+	public static final int LAMP_WARM = 191;
 	/** sooty glass of a lamp that is out */
-	public static final int LAMP_DEAD = 191;
+	public static final int LAMP_DEAD = 192;
 	/** a soft round light on nothing (alpha = brightness, tint it) */
-	public static final int GLOW_SPOT = 192;
+	public static final int GLOW_SPOT = 193;
 	/** flames (alpha; draw them full bright) */
-	public static final int FLAME = 193;
+	public static final int FLAME = 194;
 	/** glowing coals (draw them full bright) */
-	public static final int EMBER = 194;
+	public static final int EMBER = 195;
 	/** a small screen in the invented script */
-	public static final int SCREEN = 195;
+	public static final int SCREEN = 196;
 	/** grey-gold rock of the shelf */
-	public static final int ROCK = 196;
+	public static final int ROCK = 197;
 	/** rock from under the old waterline: barnacles and dried salt */
-	public static final int ROCK_SALT = 197;
+	public static final int ROCK_SALT = 198;
 	/** old bone: porous, cracked along u */
-	public static final int BONE = 198;
+	public static final int BONE = 199;
 	/** a shell's ribs, fanning out from the lower edge (tint it) */
-	public static final int SHELL = 199;
+	public static final int SHELL = 200;
 	/** broken stone and mortar, pebbles */
-	public static final int RUBBLE = 200;
+	public static final int RUBBLE = 201;
 	/** a tangle of old machine parts */
-	public static final int SCRAP = 201;
+	public static final int SCRAP = 202;
 	/** salt grass, grey-gold (alpha) */
-	public static final int TUFT = 202;
+	public static final int TUFT = 203;
 	/** sea lavender and green salt herbs (alpha) */
-	public static final int TUFT_GREEN = 203;
+	public static final int TUFT_GREEN = 204;
 	/** a dry shrub's twigs (alpha) */
-	public static final int SHRUB = 204;
+	public static final int SHRUB = 205;
 	/** hanging creepers with thick leaves (alpha), growing down v */
-	public static final int VINE = 205;
+	public static final int VINE = 206;
 	/** kelp blades, wavy (alpha), growing up */
-	public static final int KELP = 206;
+	public static final int KELP = 207;
 	/** lichen and moss in round spots (alpha) */
-	public static final int LICHEN = 207;
+	public static final int LICHEN = 208;
 	/** dried salt, spots and edges (alpha) */
-	public static final int SALT_CRUST = 208;
+	public static final int SALT_CRUST = 209;
 	/** grime and oil (alpha) */
-	public static final int DIRT = 209;
+	public static final int DIRT = 210;
 	/** painted pictures for signs, 2 x 2 (alpha, tint): fish, anchor, mug, gear */
-	public static final int SIGNS_A = 210;
+	public static final int SIGNS_A = 211;
 	/** 2 x 2: bread, drop with cross, needle, coin */
-	public static final int SIGNS_B = 211;
+	public static final int SIGNS_B = 212;
 	/** 2 x 2: bed, lantern, bell, shell */
-	public static final int SIGNS_C = 212;
+	public static final int SIGNS_C = 213;
 	/** 2 x 2: knife, boat, hand, lute */
-	public static final int SIGNS_D = 213;
+	public static final int SIGNS_D = 214;
 	/** lines of the harbour's script (alpha, tint): four rows, large to small */
-	public static final int SCRIPT = 214;
+	public static final int SCRIPT = 215;
 	/** stencilled marks, 2 x 2 (alpha, tint): up arrows, wave, eye of the harbour, numbers */
-	public static final int STENCIL = 215;
+	public static final int STENCIL = 216;
 	/** 2 x 2 posters: wanted, sea voyage, lamp up, music */
-	public static final int POSTERS_A = 216;
+	public static final int POSTERS_A = 217;
 	/** 2 x 2: the wheel of the Empire, a list, a child's picture, a chart */
-	public static final int POSTERS_B = 217;
+	public static final int POSTERS_B = 218;
 	/** a hologram sign: a ship and script (alpha, unlit) */
-	public static final int HOLO_A = 218;
+	public static final int HOLO_A = 219;
 	/** a hologram sign: a wheel of the harbour (alpha, unlit) */
-	public static final int HOLO_B = 219;
+	public static final int HOLO_B = 220;
 	/** still dark water with a film of oil */
-	public static final int WATER_DARK = 220;
+	public static final int WATER_DARK = 221;
 	/** worn leather (tint it) */
-	public static final int LEATHER = 221;
+	public static final int LEATHER = 222;
 	/** a bundle of cables, running along u */
-	public static final int CABLES = 222;
+	public static final int CABLES = 223;
 
 	private CommonTiles() {
 	}

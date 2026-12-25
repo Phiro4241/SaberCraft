@@ -33,7 +33,7 @@ final class HarbourGoods {
 		double[] h = {0.0, 0.085, 0.13, 0.12, 0.07, 0.03};
 		double[] z = {0.5, 0.42, 0.22, 0.0, -0.2, -0.36};
 		k.surface(6, 5, (a, b) -> {
-			double lon = -Math.PI * 2 * a;
+			double lon = Math.PI * 2 * a;
 			int j = Math.round(b * 5);
 			return Kit.p(Math.cos(lon) * w[j] * l, Math.sin(lon) * h[j] * l, z[j] * l);
 		});

@@ -68,7 +68,7 @@ final class HomeKitchen {
 
 	static void plateStack(Kit k, double x, double y, double z, int n) {
 		for (int i = 0; i < n; i++) {
-			k.mat(HomeTiles.ENAMEL, i % 2 == 0 ? 0xFFF0ECE0 : 0xFFC8D4D8).latheAt(x, y + i * 0.016, z, 10, 0.065, 0, 0.115, 0.016);
+			k.mat(HomeTiles.ENAMEL, i % 2 == 0 ? 0xFFF0ECE0 : 0xFFC8D4D8).latheAt(x, y + i * 0.016, z, 10, 0.07, 0, 0.113, 0.006, 0.115, 0.014, 0.1, 0.016);
 		}
 
 		plate(k, x, y + n * 0.016, z, 0.115, k.v);

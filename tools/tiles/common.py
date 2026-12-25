@@ -293,8 +293,16 @@ def _():
 @tile("burlap", "sackcloth, coarse")
 def _():
     img = solid((170, 142, 98))
-    f = 1.0 + ((XX // 2 + YY // 2) % 2 - 0.5) * 0.1 + (px(6062, 2) - 0.5) * 0.14 + (soft(6063, 4) - 0.5) * 0.3
+    f = 1.0 + ((XX + YY) % 2 - 0.5) * 0.07 + ((XX // 4 + YY // 4) % 2 - 0.5) * 0.03 + (px(6062, 1) - 0.5) * 0.1 + (soft(6063, 4) - 0.5) * 0.3
     return stain(mul(img, steps(f)), 6064, 0.3)
+
+
+@tile("grain", "heaped salt, grain, powder: pale, tinted by the prop")
+def _():
+    img = solid((240, 238, 232))
+    f = 1.0 + (soft(6066, 5) - 0.5) * 0.12 + (soft(6067, 11) - 0.5) * 0.1 + (px(6068, 1) - 0.5) * 0.07
+    f = f - (px(6069, 1) > 0.94) * 0.12 + (px(6070, 1) > 0.95) * 0.08
+    return mul(img, f)
 
 
 def net_tile(seed, holes, step=16, c=(150, 138, 106)):

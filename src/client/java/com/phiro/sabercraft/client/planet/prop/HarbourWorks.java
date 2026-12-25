@@ -749,7 +749,7 @@ final class HarbourWorks {
 		k.at(0, y, 0, 0, 90, 0);
 
 		// Front ring, casing, nozzle.
-		k.mat(CommonTiles.STEEL).lathe(16, 0.52, 1.32, 0.56, 1.42, 0.62, 1.42, 0.66, 1.3, 0.66, 1.22);
+		k.mat(CommonTiles.STEEL).lathe(16, 0.66, 1.22, 0.66, 1.3, 0.62, 1.42, 0.56, 1.42, 0.52, 1.32);
 
 		if (open) {
 			k.mat(HarbourTiles.NACELLE, paint).lathe(16, 0.6, 0.6, 0.64, 0.62, 0.66, 1.22);
@@ -772,7 +772,7 @@ final class HarbourWorks {
 		}
 
 		k.mat(HarbourTiles.HEAT_METAL).lathe(16, 0.3, -1.5, 0.36, -1.48, 0.44, -1.0, 0.46, -0.96);
-		k.mat(HarbourTiles.TAR).lathe(12, 0.35, -1.48, 0.3, -1.2, 0, -1.0);
+		k.mat(HarbourTiles.TAR).lathe(12, 0, -1.0, 0.3, -1.2, 0.355, -1.49);
 		k.mat(CommonTiles.IRON).lathe(10, 0, -1.72, 0.1, -1.5, 0.16, -1.2, 0.2, -1.0);
 		k.end();
 		k.mat(HarbourTiles.ENGINE_FAN).onSouth(-0.55, y - 0.55, 0.55, y + 0.55, 1.28, 0, 0, 1, 1);

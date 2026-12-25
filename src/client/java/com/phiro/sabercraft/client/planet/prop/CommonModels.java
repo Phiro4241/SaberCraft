@@ -89,11 +89,14 @@ final class CommonModels {
 		} else {
 			// Its inside, and the floor of it.
 			k.mat(tile, Kit.shade(colour, 0.55));
-			k.face(Kit.p(x - t, h - 0.02, z - 0.08), Kit.p(-(w - 2 * t), 0, 0), Kit.p(0, -h + 0.05, 0), false);
-			k.face(Kit.p(-x + t, h - 0.02, -z + 0.08), Kit.p(w - 2 * t, 0, 0), Kit.p(0, -h + 0.05, 0), false);
-			k.face(Kit.p(-x + 0.08, h - 0.02, z - t), Kit.p(0, 0, -(d - 2 * t)), Kit.p(0, -h + 0.05, 0), false);
-			k.face(Kit.p(x - 0.08, h - 0.02, -z + t), Kit.p(0, 0, d - 2 * t), Kit.p(0, -h + 0.05, 0), false);
+			k.face(Kit.p(x - t, h + 0.002, z - 0.08), Kit.p(-(w - 2 * t), 0, 0), Kit.p(0, -h + 0.04, 0), false);
+			k.face(Kit.p(-x + t, h + 0.002, -z + 0.08), Kit.p(w - 2 * t, 0, 0), Kit.p(0, -h + 0.04, 0), false);
+			k.face(Kit.p(-x + 0.08, h + 0.002, z - t), Kit.p(0, 0, -(d - 2 * t)), Kit.p(0, -h + 0.04, 0), false);
+			k.face(Kit.p(x - 0.08, h + 0.002, -z + t), Kit.p(0, 0, d - 2 * t), Kit.p(0, -h + 0.04, 0), false);
 			k.mat(tile, Kit.shade(colour, 0.45)).box(-x + t, 0, -z + t, x - t, 0.05, z - t, Kit.UP);
+			// The upper edge of the boards.
+			k.mat(tile, Kit.shade(colour, 0.95)).box(-x + t, h - 0.02, -z + t, x - t, h + 0.002, -z + 0.08, Kit.UP).box(-x + t, h - 0.02, z - 0.08, x - t, h + 0.002, z - t, Kit.UP);
+			k.box(-x + t, h - 0.02, -z + 0.08, -x + 0.08, h + 0.002, z - 0.08, Kit.UP).box(x - 0.08, h - 0.02, -z + 0.08, x - t, h + 0.002, z - 0.08, Kit.UP);
 		}
 	}
 
@@ -241,22 +244,26 @@ final class CommonModels {
 			crateSmall(k.other(k.v));
 			k.end();
 			k.mat(CommonTiles.CANVAS_WORN, k.pick(8, Kit.CLOTHS));
-			drape(k, -0.42, 1.66, 0, 1.06, 0.8, 0.45);
+			k.at(-0.42, 0.9, 0, k.r(3, -22, 22));
+			drape(k, 0, 0.752, 0, 1.02, 0.78, 0.4);
+			k.end();
 		}
 	}
 
-	/** A cloth thrown over a box: its top and the four hanging sides, a little wrinkled. */
+	/** A cloth thrown over a box: its top and the four hanging sides, a little wrinkled; the hem hangs unevenly. */
 	static void drape(Kit k, double x, double y, double z, double w, double d, double hang) {
 		k.both(true);
-		k.surface(8, 6, (a, b) -> {
-			double px = (a - 0.5) * (w + 2 * hang);
-			double pz = (b - 0.5) * (d + 2 * hang);
+		k.surface(10, 10, (a, b) -> {
+			double px = Kit.overEdge(a, 0.2, w, hang);
+			double pz = Kit.overEdge(b, 0.2, d, hang);
 			double ox = Math.max(0, Math.abs(px) - w / 2);
 			double oz = Math.max(0, Math.abs(pz) - d / 2);
-			double down = Math.max(ox, oz) + 0.35 * Math.min(ox, oz);
-			double wave = 0.03 * Math.sin(a * 23 + b * 9) + 0.02 * Math.sin(b * 31);
-			return Kit.p(x + Math.clamp(px, -w / 2 - 0.03 - wave * (ox > 0 ? 1 : 0), w / 2 + 0.03 + wave * (ox > 0 ? 1 : 0)), y - down + (down == 0 ? 0.01 + wave * 0.4 : 0),
-					z + Math.clamp(pz, -d / 2 - 0.03 - wave * (oz > 0 ? 1 : 0), d / 2 + 0.03 + wave * (oz > 0 ? 1 : 0)));
+			double wave = 0.02 * Math.sin(px * 13 + 1) + 0.02 * Math.sin(pz * 17);
+			double down = Math.max(ox, oz) * (1 + 0.25 * Math.sin(px * 5 + pz * 7)) + 0.3 * Math.min(ox, oz);
+			double lift = ox + oz == 0 ? 0.008 + 0.012 * Math.abs(Math.sin(a * 23 + b * 9)) : 0;
+			double sx = ox > 0 ? 0.025 + 0.08 * ox + wave : 0;
+			double sz = oz > 0 ? 0.025 + 0.08 * oz + wave : 0;
+			return Kit.p(x + Math.clamp(px, -w / 2 - sx, w / 2 + sx), y - down + lift, z + Math.clamp(pz, -d / 2 - sz, d / 2 + sz));
 		});
 		k.both(false);
 	}
@@ -429,7 +436,7 @@ final class CommonModels {
 				k.mat(CommonTiles.WATER_DARK).disc(0, h - 0.12, 0, 0.36, 14, true);
 				k.mat(CommonTiles.BOARD_GREY).at(0.05, h - 0.115, 0.02, 40).box(-0.12, 0, -0.03, 0.12, 0.012, 0.03).end();
 			}
-			case 1 -> k.mat(CommonTiles.SALT_CRUST, 0xFFFFFFFF).mat(CommonTiles.CANVAS, 0xFFFAF8F4).heap(0, h - 0.18, 0, 0.35, 0.22, 0.35, k.v, 0.3);
+			case 1 -> k.mat(CommonTiles.GRAIN).heap(0, h - 0.13, 0, 0.29, 0.18, 0.29, k.v, 0.08);
 			case 2 -> {
 				k.mat(CommonTiles.WATER_DARK, 0xFFB0C0C0).disc(0, h - 0.2, 0, 0.36, 14, true);
 
@@ -470,7 +477,7 @@ final class CommonModels {
 
 		if (k.kind(2) == 1) {
 			k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, 0.75, 0.012, 0.05, 0.8);
-			k.mat(CommonTiles.CANVAS, 0xFFFAF8F4).heap(0.55, 0.0, 0.02, 0.26, 0.16, 0.24, k.v, 0.4);
+			k.mat(CommonTiles.GRAIN).heap(0.55, 0.0, 0.02, 0.26, 0.16, 0.24, k.v, 0.4);
 		}
 	}
 
@@ -502,18 +509,24 @@ final class CommonModels {
 	/** One full sack, lying or leaning; about 0.6 long. */
 	static void sack(Kit k, double x, double y, double z, double yaw, double roll, int colour, int seed) {
 		k.mat(CommonTiles.BURLAP, colour).at(x, y, z, yaw, 0, roll);
+		// From the tied end (+x) to the flat seam (-x), its belly on the ground.
+		double[] xs = {0.35, 0.3, 0.2, 0.03, -0.15, -0.29, -0.37};
+		double[] ws = {0.05, 0.155, 0.225, 0.25, 0.25, 0.225, 0.19};
+		double[] hs = {0.05, 0.13, 0.18, 0.2, 0.185, 0.13, 0.012};
+		// The section: round above, standing on a flat foot.
+		double[] ps = {0, 0.6, 0.95, 1.0, 0.86, 0, -0.86, -1.0, -0.95, -0.6, 0};
+		double[] qs = {1.0, 0.82, 0.3, -0.4, -1.0, -1.0, -1.0, -0.4, 0.3, 0.82, 1.0};
 		k.surface(10, 6, (a, b) -> {
-			double lon = -Math.PI * 2 * a;
-			double t = b;
-			double wide = new double[] {0.35, 0.86, 1.0, 0.96, 1.02, 0.84, 0.4}[Math.round(b * 6)];
-			double bump = 1.0 + 0.07 * Math.sin(a * 6.283 * 3 + seed) + 0.05 * Math.sin(b * 17 + seed);
-			double zz = Math.sin(lon) * 0.24 * wide * bump;
-			double yy = Math.cos(lon) * 0.19 * wide * bump;
-			return Kit.p(0.36 - Math.clamp(0.5 + (t - 0.5) * (t == 0 || t == 1 ? 1.0 : 1.18), 0.0, 1.0) * 0.72, Math.max(0.0, yy + 0.16), zz);
+			int i = Math.round(a * 10);
+			int j = Math.round(b * 6);
+			double bump = 1.0 + 0.05 * Math.sin(i % 10 * 1.9 + seed + b * 4) + 0.05 * Math.sin(b * 13 + seed * 1.7);
+			double mid = j == 0 ? 0.15 : j == 6 ? 0.1 : 0.17;
+			double low = j == 0 ? 0.05 : j == 6 ? 0.012 : j == 1 ? 0.13 : mid;
+			return Kit.p(xs[j], mid + qs[i] * (qs[i] > 0 ? hs[j] * bump : low), ps[i] * ws[j] * bump);
 		});
 		// The tied ear.
 		k.mat(CommonTiles.ROPE).at(0.34, 0.15, 0, 0, 0, -90).lathe(6, 0.05, 0, 0.045, 0.05).end();
-		k.mat(CommonTiles.BURLAP, Kit.shade(colour, 1.1)).at(0.38, 0.15, 0, 0, 0, -90).lathe(6, 0.04, 0, 0.1, 0.09, 0.03, 0.07).end();
+		k.mat(CommonTiles.BURLAP, Kit.shade(colour, 1.1)).at(0.38, 0.15, 0, 0, 0, -90).lathe(6, 0.04, 0, 0.1, 0.09, 0, 0.06).end();
 		k.end();
 	}
 
@@ -530,7 +543,7 @@ final class CommonModels {
 
 		if (kind == 2) {
 			sack(k, -0.62, 0.1, -0.3, 90, 62, c, 5);
-			k.mat(CommonTiles.CANVAS, 0xFFFAF6EC).heap(0.62, 0, 0.4, 0.2, 0.08, 0.16, 3, 0.4);
+			k.mat(CommonTiles.GRAIN).heap(0.62, 0, 0.4, 0.2, 0.08, 0.16, 3, 0.4);
 		}
 	}
 
@@ -542,15 +555,15 @@ final class CommonModels {
 	static void sackOf(Kit k, int kind) {
 		int[] goods = {0xFFE0B860, 0xFFFAF8F2, 0xFFC05030, 0xFF88A860, 0xFFB08058};
 		k.mat(CommonTiles.BURLAP, k.pick(1, 0xFFFFFFFF, 0xFFE8D8B8, 0xFFC8C8B8));
-		k.surface(12, 6, (a, b) -> {
+		k.surface(12, 7, (a, b) -> {
 			double lon = -Math.PI * 2 * a;
-			double[] rs = {0.215, 0.27, 0.25, 0.27, 0.3, 0.29, 0.25};
-			double[] ys = {0.5, 0.47, 0.42, 0.3, 0.16, 0.05, 0.0};
-			int j = Math.round(b * 6);
+			double[] rs = {0.2, 0.215, 0.27, 0.25, 0.27, 0.3, 0.29, 0.25};
+			double[] ys = {0.42, 0.5, 0.47, 0.42, 0.3, 0.16, 0.05, 0.0};
+			int j = Math.round(b * 7);
 			double bump = 1.0 + 0.06 * Math.sin(lon * 4 + k.v) + 0.04 * Math.sin(lon * 7);
-			return Kit.p(Math.cos(lon) * rs[j] * bump, ys[j] + (j < 2 ? 0.012 * Math.sin(lon * 3) : 0), Math.sin(lon) * rs[j] * bump * 0.94);
+			return Kit.p(Math.cos(lon) * rs[j] * bump, ys[j] + (j == 1 || j == 2 ? 0.012 * Math.sin(lon * 3) : 0), Math.sin(lon) * rs[j] * bump * 0.94);
 		});
-		k.mat(kind == 0 || kind == 2 ? CommonTiles.BURLAP : kind == 4 ? CommonTiles.RUBBLE : CommonTiles.CANVAS, goods[kind]).heap(0, 0.42, 0, 0.23, 0.12, 0.22, k.v, 0.25);
+		k.mat(kind == 4 ? CommonTiles.RUBBLE : CommonTiles.GRAIN, goods[kind]).heap(0, 0.44, 0, 0.215, 0.11, 0.205, k.v, 0.12);
 
 		if (kind == 4) {
 			for (int i = 0; i < 6; i++) {
@@ -618,16 +631,16 @@ final class CommonModels {
 			double cz = Math.sin(lon);
 			// Square goods under a cloth: flat above, steep at the sides, the hem spread out.
 			double sq = Math.min(1.22, 1.0 / Math.max(Math.abs(cx), Math.abs(cz)));
-			double[] ys = {0.97, 1.0, 0.93, 0.52, 0.1, 0.0};
+			double[] ys = {1.06, 1.03, 0.93, 0.52, 0.1, 0.0};
 			double[] qs = {0.0, 0.5, 0.8, 0.9, 0.98, 1.14};
 			double wave = 1.0 + 0.035 * Math.sin(lon * 7 + k.v) * (j > 2 ? 1.6 : 0.2);
-			double up = ys[j] + (j < 3 ? 0.07 * Math.sin(lon * 2 + k.v) - (j == 0 ? 0.05 : 0) : 0);
+			double up = ys[j] + (j == 1 || j == 2 ? 0.05 * Math.sin(lon * 2 + k.v) : 0);
 			double out = qs[j] * (j == 5 ? 0.6 + 0.4 * sq : sq * 0.9) * wave;
 			return Kit.p(cx * out * sx, up * sy + (j == 5 ? 0.01 : 0), cz * out * sz);
 		});
 		k.mat(CommonTiles.ROPE);
-		k.soft(0.02, 4, -0.35 * sx, 0.02, sz * 1.16, -0.35 * sx, 0.53 * sy, sz * 0.88, -0.33 * sx, 0.96 * sy, sz * 0.72, -0.3 * sx, sy * 1.04, 0, -0.33 * sx, 0.96 * sy, -sz * 0.72, -0.35 * sx, 0.53 * sy, -sz * 0.88, -0.35 * sx, 0.02, -sz * 1.16);
-		k.soft(0.02, 4, 0.35 * sx, 0.02, sz * 1.16, 0.35 * sx, 0.53 * sy, sz * 0.88, 0.33 * sx, 0.98 * sy, sz * 0.72, 0.3 * sx, sy * 1.06, 0, 0.33 * sx, 0.98 * sy, -sz * 0.72, 0.35 * sx, 0.53 * sy, -sz * 0.88, 0.35 * sx, 0.02, -sz * 1.16);
+		k.soft(0.02, 4, -0.35 * sx, 0.02, sz * 1.16, -0.35 * sx, 0.53 * sy, sz * 0.88, -0.33 * sx, 0.96 * sy, sz * 0.72, -0.3 * sx, sy * 1.09, 0, -0.33 * sx, 0.96 * sy, -sz * 0.72, -0.35 * sx, 0.53 * sy, -sz * 0.88, -0.35 * sx, 0.02, -sz * 1.16);
+		k.soft(0.02, 4, 0.35 * sx, 0.02, sz * 1.16, 0.35 * sx, 0.53 * sy, sz * 0.88, 0.33 * sx, 0.98 * sy, sz * 0.72, 0.3 * sx, sy * 1.09, 0, 0.33 * sx, 0.98 * sy, -sz * 0.72, 0.35 * sx, 0.53 * sy, -sz * 0.88, 0.35 * sx, 0.02, -sz * 1.16);
 		// A corner of what lies under it, and two stones on the hem.
 		k.at(sx * 0.62, 0, sz * 0.62, 22);
 		k.mat(CommonTiles.WOOD_GREY).box(-0.3, 0.02, -0.25, 0.3, 0.3, 0.32).end();

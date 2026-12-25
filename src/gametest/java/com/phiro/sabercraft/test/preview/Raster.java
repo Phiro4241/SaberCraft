@@ -12,6 +12,8 @@ import net.minecraft.world.phys.Vec3;
 final class Raster {
 	private final int w;
 	private final int h;
+	/** Draws faces seen from behind too, in magenta: to find what is inside out. */
+	static boolean backs;
 	private final float[] depth;
 	private final int[] colour;
 	private final Object[] rows;
@@ -24,6 +26,8 @@ final class Raster {
 	private final double focal;
 	final Sky sky;
 	private final List<Glass> glass = new ArrayList<>();
+	/** Faces seen from behind, drawn last where nothing lies on them (one-sided or turned the wrong way round). */
+	private List<Glass> behind = backs ? new ArrayList<>() : null;
 	private static final Map<BlockQuads.Texture, BlockQuads.Texture[]> MIPS = new ConcurrentHashMap<>();
 
 	private record Glass(float[] xyz, float[] uv, BlockQuads.Texture texture, int tint, float[] light, boolean bright, double distance) {
@@ -186,12 +190,28 @@ final class Raster {
 			vz = in[2][2] - in[0][2];
 		}
 
+		if (ux * ux + uy * uy + uz * uz < 1.0E-12) {
+			ux = in[2][0] - in[0][0];
+			uy = in[2][1] - in[0][1];
+			uz = in[2][2] - in[0][2];
+		}
+
 		double nx = uy * vz - uz * vy;
 		double ny = uz * vx - ux * vz;
 		double nz = ux * vy - uy * vx;
 
 		if ((!blend || texture.name().endsWith("atlas")) && nx * in[0][0] + ny * in[0][1] + nz * in[0][2] <= 0.0) {
-			return;
+			if (!backs) {
+				return;
+			}
+
+			if (this.behind != null) {
+				synchronized (this.glass) {
+					this.behind.add(new Glass(xyz.clone(), uv, texture, 0xFFFF00FF, light.clone(), bright, 0.0));
+				}
+
+				return;
+			}
 		}
 
 		List<double[]> poly = new ArrayList<>(5);
@@ -255,6 +275,7 @@ final class Raster {
 		int x1 = (int) Math.min(this.w - 1, Math.ceil(Math.max(sx[0], Math.max(sx[1], sx[2]))));
 		int y0 = (int) Math.max(0, Math.floor(Math.min(sy[0], Math.min(sy[1], sy[2]))));
 		int y1 = (int) Math.min(this.h - 1, Math.ceil(Math.max(sy[0], Math.max(sy[1], sy[2]))));
+		double near = backs && this.behind == null ? 1.004 : 1.00002;
 		float tr = (tint >> 16 & 255) / 255.0F;
 		float tg = (tint >> 8 & 255) / 255.0F;
 		float tb = (tint & 255) / 255.0F;
@@ -275,7 +296,7 @@ final class Raster {
 					double inv = w0 * iz[0] + w1 * iz[1] + w2 * iz[2];
 					int o = x + y * this.w;
 
-					if (inv <= this.depth[o] * 1.00002) {
+					if (inv <= this.depth[o] * near) {
 						continue;
 					}
 
@@ -331,6 +352,15 @@ final class Raster {
 	}
 
 	int[] finish() {
+		if (this.behind != null) {
+			List<Glass> list = this.behind;
+			this.behind = null;
+
+			for (Glass g : list) {
+				this.draw(g.xyz, g.uv, g.texture, g.tint, g.light, g.bright, false);
+			}
+		}
+
 		this.glass.sort(Comparator.comparingDouble(Glass::distance).reversed());
 
 		for (Glass g : this.glass) {

@@ -39,6 +39,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --prop id[,variant] out.png            a prop, from two sides
  * --model class#method out.png           a static method(MeshBuilder), from two sides
  * --tilt t                               how far from above the next props are seen (0.55; 1: steep)
+ * --backs                                shows faces seen from behind in magenta (what is inside out or one-sided)
  * --sample area class#method             first builds a static method(Canvas) into an area (to try something out)
  * --hour h  --radius r  --size WxH  --tide y  --no-fog   for the pictures after them
  * --check                                builds everything, reports, looks for faults
@@ -76,6 +77,7 @@ public final class PlanetPreview {
 				case "--tide" -> tide = Double.parseDouble(args[++i]);
 				case "--radius" -> radius = Integer.parseInt(args[++i]);
 				case "--no-fog" -> fog = false;
+				case "--backs" -> Raster.backs = true;
 				case "--tilt" -> tilt = Double.parseDouble(args[++i]);
 				case "--size" -> {
 					String[] s = args[++i].split("x");
