@@ -2102,7 +2102,7 @@ def _():
 GROUPS = {  # name: (first tile, how many at most)
     "common": (160, 64), "harbour": (224, 48), "home": (272, 64), "people": (336, 144), "creatures": (480, 48),
     "ships": (528, 48), "imperial": (576, 64), "deep": (640, 48), "wilds": (688, 48), "upper": (736, 48),
-    "oldquay": (784, 48), "outposts": (832, 64), "effects": (896, 48), "folk2": (944, 80),
+    "oldquay": (784, 48), "outposts": (832, 32), "outposts2": (864, 32), "effects": (896, 48), "folk2": (944, 80),
 }
 
 
