@@ -32,5 +32,6 @@ public final class Lighthouse implements Area {
 
 	@Override
 	public void build(Canvas c) {
+		com.phiro.sabercraft.planet.area.lighthouse.SeaStack.build(c);
 	}
 }

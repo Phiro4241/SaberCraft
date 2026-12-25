@@ -338,6 +338,13 @@ public final class OsmaraBlocks {
 			Blocks.CUT_RED_SANDSTONE, Blocks.CHISELED_RED_SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE_STAIRS, Blocks.SMOOTH_RED_SANDSTONE_SLAB,
 			Blocks.CUT_RED_SANDSTONE_SLAB);
 
+	/** Something to climb that shows nothing itself: nets, rope ladders and rungs stand before it as props. */
+	public static final Family CLIMB = new Family("climb", Map.of("twisting_vines_plant", "clear", "twisting_vines", "clear"), Blocks.TWISTING_VINES_PLANT, null, null,
+			null, null, null, null, null, Blocks.TWISTING_VINES);
+	/** Salt drifted deep and loose: one falls softly into it. */
+	public static final Family SOFT_SALT = new Family("soft_salt", Map.of("hay_block_side", "salt_soft", "hay_block_top", "salt_soft"), Blocks.HAY_BLOCK, null, null,
+			null, null, null, null, null);
+
 	/**
 	 * A thin layer on top of a cube, 1 to 7 eighths high: ground that rises gently instead of in
 	 * steps. It is vanilla snow; the mod's client draws it with the texture of the cube below it
