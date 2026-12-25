@@ -1,4 +1,5 @@
 # The fourth mission, whole: in by the crane, everybody let out, and the one at the gate goes along. With defeats and departures in between.
+quick window
 normal
 enter m4.ready ch1.opt.prisoner,ch1.trust.hale,c2.hale.heard,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,met.juna
 wait 20; tp town.workshop.gate; wait 40; by juna 2.6 0; talk juna; through 1; expect m4.tip.juna
@@ -64,7 +65,7 @@ until at:m4.halt 30
 heard 20; shot m4_halt; through 1 2 1 1 1 1
 until at:m4.home 20
 heard 20; shot m4_dax; through 1
-wait 30; skip; wait 20; by kestrel 2 0; shot m4_home; talk kestrel; through 1 1 1
+wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; shot m4_home; talk kestrel; through 1 1 1
 until done:m4 20
 expect c2.hale.saved, !c2.hale.left, c2.prisoners=5
 until at:m5.morning 20

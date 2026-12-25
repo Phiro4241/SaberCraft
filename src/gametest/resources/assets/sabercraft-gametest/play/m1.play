@@ -1,4 +1,5 @@
 # The first mission from the first to the last stage, with defeats and departures in between.
+quick window
 normal
 enter m1.wake ch1.opt.prisoner
 wait 80; shot m1_dream

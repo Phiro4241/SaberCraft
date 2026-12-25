@@ -1,4 +1,5 @@
 # The second mission from the first to the last stage, with a defeat and two departures in between.
+quick window
 normal
 enter m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
 wait 60; skip; wait 40; shot m2_morning

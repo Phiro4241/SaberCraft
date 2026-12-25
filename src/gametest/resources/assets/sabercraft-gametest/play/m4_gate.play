@@ -1,4 +1,5 @@
 # The fourth mission on his arm through the gate; the lights go out, the captain is read his own letters, the count runs out once.
+quick window
 hard
 enter m4.out ch1.trust.hale,c2.hale.heard,c2.tamsin,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,m4.tip.denn,m4.planned
 wait 20; by hale 2.4 0; talk hale; through 2; expect !m4.bound
@@ -44,5 +45,5 @@ until at:m4.halt 30
 heard 20; through 2 1 2 1 1
 until at:m4.home 20
 heard 20; through 1
-wait 30; skip; wait 20; by kestrel 2 0; talk kestrel; through 1 1 1
+wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; talk kestrel; through 1 1 1
 until done:m4 20

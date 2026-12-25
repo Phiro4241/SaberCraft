@@ -1,4 +1,5 @@
 # The third mission from the first to the last stage, with the one who came along from the ship, with defeats and departures in between.
+quick window
 normal
 enter m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,skill.echo
 wait 40; tp travel.wreck

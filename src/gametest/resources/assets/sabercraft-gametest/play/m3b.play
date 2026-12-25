@@ -1,4 +1,5 @@
 # The third mission once more: nobody came along from the ship. She is there all the same.
+quick window
 hard
 enter m3.search falcon.landed,has.lamp,skill.echo,wreck.crust,wreck.ramp
 wait 20; tp wreck.seats; wait 5; at 380.4 56.1 568.1 -80 20; look at 382.9 57.1 570.6; wait 30; expect wreck.belts

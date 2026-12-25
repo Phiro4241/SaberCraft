@@ -110,7 +110,9 @@ public final class Flight implements Feature {
 			halt(s, f);
 		}
 
-		Fight fight = new Fight(kind, id, script, new Where(s.place(), s.pos(), s.player().getYRot()), then);
+		// (Its end is told outside of any quest: whose it is must be remembered.)
+		String quest = s.current();
+		Fight fight = new Fight(kind, id, script, new Where(s.place(), s.pos(), s.player().getYRot()), () -> s.asQuest(quest, then));
 		f.now = fight;
 		s.travel(HERE, () -> {
 			if (f.now != fight) {
