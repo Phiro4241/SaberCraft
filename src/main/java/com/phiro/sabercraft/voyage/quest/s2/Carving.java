@@ -30,6 +30,7 @@ public final class Carving {
 					Actor oda = s.actor("oda");
 					return oda == null ? Leads.ODA.at().add(0.0, 2.0, 0.0) : oda.eye().add(0.0, 0.5, 0.0);
 				})
+				.enter(s -> s.unset("tmp.s2.told"))
 				.tick(s -> {
 					Side.release(s, "bo", "oswin", "wenna");
 					Side.fetch(s, "oda", Leads.ODA, 16.0, "scrub");

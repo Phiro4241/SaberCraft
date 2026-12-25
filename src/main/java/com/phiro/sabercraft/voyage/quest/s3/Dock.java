@@ -57,6 +57,8 @@ final class Dock {
 				.goal(s -> mine(s) ? s.actor("seventeen").pos().add(0.0, 2.3, 0.0) : HIS.at().add(0.0, 2.3, 0.0))
 				.talk("seventeen", s -> mine(s) ? "s3.ask" : null)
 				.enter(s -> {
+					s.unset("tmp.s3.asked");
+
 					if (s.item("core.4")) {
 						Cores.back(s);
 					}
@@ -125,6 +127,9 @@ final class Dock {
 				.goal("@seventeen")
 				.talk("seventeen", s -> answered(s) ? "s3.four" : "s3.tell")
 				.enter(s -> {
+					s.unset("tmp.s3.in");
+					s.unset("tmp.s3.four");
+
 					if (s.item("core.5")) {
 						Cores.back(s);
 					}

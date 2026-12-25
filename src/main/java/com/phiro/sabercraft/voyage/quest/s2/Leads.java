@@ -56,6 +56,7 @@ public final class Leads {
 	public static void stages(Quest quest) {
 		quest.stage("oda")
 				.goal(s -> head(s, "oda", ODA.at().add(0.0, 2.0, 0.0)))
+				.enter(s -> s.unset("tmp.s2.sent"))
 				.tick(s -> Side.fetch(s, "oda", ODA, 16.0, "scrub"))
 				.talk("oda", "s2.oda")
 				.until(s -> s.has("tmp.s2.sent"));

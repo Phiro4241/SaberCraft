@@ -43,15 +43,15 @@ public final class CatchFilms {
 				.at(0, s -> {
 					Bank.set(s);
 					s.dismiss("s1.below");
-					s.fogAt(73.6);
+					s.fogAt(72.9);
 					with(s, "s1.calf", calf -> {
 						calf.act("thrash");
 						calf.ride(Track.from(576.0, 71.4, 507.0).to(34, 567.0, 71.2, 504.0).to(24, Bank.CALF.at().x, Bank.CALF.at().y, Bank.CALF.at().z), null);
 					});
 					with(s, "bo", bo -> bo.at(Where.map(568.2, 70.0, 501.0, 90.0F)).act("hawser"));
 				})
-				.shot(92, Point.at(553.6, 74.2, 495.4), Point.at(566.0, 71.6, 503.6), Point.at(554.0, 73.4, 496.0), Point.at(561.5, 71.0, 501.2)).fov(0.86).without()
-				.at(4, s -> fog(s, 73.6, 71.6, 150))
+				.shot(92, Point.at(553.2, 76.0, 494.8), Point.at(565.0, 71.0, 503.2), Point.at(553.8, 75.0, 495.6), Point.at(561.2, 70.4, 501.0)).fov(0.86).without()
+				.at(4, s -> fog(s, 72.9, 70.9, 110))
 				.show(20, s -> s.effect("fogpuff", new Vec3(570.0, 72.8, 505.0), 3.0))
 				.show(34, s -> {
 					s.sound("voyage.crab_slam", new Vec3(565.0, 70.0, 503.0), 1.2F, 0.8F);
@@ -64,7 +64,7 @@ public final class CatchFilms {
 				.shot(116, Point.at(583.0, 87.0, 520.0), Point.at(562.0, 70.0, 501.0), Point.at(585.0, 84.0, 512.0), Point.at(562.0, 70.0, 501.0)).fov(0.9).without()
 				.at(0, s -> with(s, "s1.calf", calf -> calf.at(Bank.CALF).act("sleep")))
 				.show(10, s -> s.sound("voyage.sea_memory", null, 0.7F, 0.8F))
-				.at(70, s -> fog(s, 71.6, Bank.HIGH, 90))
+				.at(70, s -> fog(s, 70.9, Bank.HIGH, 90))
 				.say(24, "bo", "s1.strand.1")
 				.shot(104, Point.at(556.0, 71.5, 505.4), Point.at(558.4, 70.9, 501.4), Point.at(555.4, 71.4, 504.6), Point.at(558.0, 70.9, 501.4)).fov(0.8).without()
 				.at(0, s -> {
@@ -83,6 +83,7 @@ public final class CatchFilms {
 	private static Film free() {
 		return Film.of("s1.free").stand(s -> Where.map(562.7, 70.0, 505.4, 130.0F)).music("none")
 				.at(0, s -> {
+					s.fogAt(69.3);
 					with(s, "bo", bo -> bo.at(Where.map(563.9, 70.0, 506.0, 115.0F)).act(""));
 					with(s, "s1.calf", calf -> {
 						calf.at(Bank.CALF).act("thrash");
@@ -119,7 +120,7 @@ public final class CatchFilms {
 				.say(92, "bo", "s1.free.2")
 				// And all that lay before her comes over the bank.
 				.shot(136, Point.at(549.6, 76.4, 510.4), Point.at(561.0, 70.8, 499.0), Point.at(550.4, 75.4, 511.4), Point.at(563.4, 71.2, 494.0)).fov(0.96)
-				.at(0, s -> fog(s, 69.8, 72.7, 34))
+				.at(0, s -> fog(s, 69.3, 72.7, 34))
 				.show(6, s -> {
 					s.sound("voyage.sea_memory", null, 1.4F, 0.7F);
 					s.sound("voyage.fog_rise", new Vec3(562.0, 70.0, 492.0), 1.8F, 1.0F);
