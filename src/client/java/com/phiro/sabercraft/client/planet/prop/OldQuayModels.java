@@ -757,7 +757,7 @@ final class OldQuayModels {
 
 		for (int i = 0; i < 4; i++) {
 			double x = xs[i];
-			k.holo(OldquayTiles.BEAM, tint, 26).both(true).quad(Kit.p(x, 2.75, -0.4), Kit.p(x, 0.3, 2.2), Kit.p(x, 0.02, 1.3), Kit.p(x, 1.35, -0.4), 0, 0, 1, 1);
+			k.holo(OldquayTiles.BEAM, tint, 66).both(true).quad(Kit.p(x, 2.75, -0.4), Kit.p(x, 0.3, 2.2), Kit.p(x, 0.02, 1.3), Kit.p(x, 1.35, -0.4), 0, 0, 1, 1);
 		}
 
 		k.quad(Kit.p(-w, 2.05, -0.4), Kit.p(-w, 0.03, 1.8), Kit.p(w, 0.03, 1.8), Kit.p(w, 2.05, -0.4), 0, 0, 1, 1);
@@ -765,7 +765,7 @@ final class OldQuayModels {
 		for (int i = 0; i < 4; i++) {
 			double x = (i % 2 == 0 ? -1 : 1) * w * 0.5;
 			double z = 1.4 + (i / 2) * 0.62;
-			k.holo(CommonTiles.PAINT, tint, 44).quad(Kit.p(x - w * 0.42, 0.025, z - 0.27), Kit.p(x - w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z - 0.27), 0, 0, 0.4, 0.4);
+			k.holo(CommonTiles.PAINT, tint, 80).quad(Kit.p(x - w * 0.42, 0.025, z - 0.27), Kit.p(x - w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z + 0.27), Kit.p(x + w * 0.42, 0.025, z - 0.27), 0, 0, 0.4, 0.4);
 		}
 
 		k.both(false).lit();
@@ -798,7 +798,7 @@ final class OldQuayModels {
 			double ux = Math.cos(a) * w;
 			double uz = Math.sin(a) * w * 0.7;
 			double lift = (k.r(i + 80) - 0.5) * 0.24;
-			k.holo(OldquayTiles.MIST, 0xC4D2DA, 34).both(true).quad(Kit.p(x - ux, y + lift, z - uz), Kit.p(x + uz, y, z - ux), Kit.p(x + ux, y - lift * 0.4, z + uz), Kit.p(x - uz, y, z + ux), 0, 0, 1, 1);
+			k.holo(OldquayTiles.MIST, 0xC4D2DA, 82).both(true).quad(Kit.p(x - ux, y + lift, z - uz), Kit.p(x + uz, y, z - ux), Kit.p(x + ux, y - lift * 0.4, z + uz), Kit.p(x - uz, y, z + ux), 0, 0, 1, 1);
 		}
 
 		for (int i = 0; falls && i < 6; i++) {
@@ -806,7 +806,7 @@ final class OldQuayModels {
 			double w = 1.1 + k.r(i + 30) * 0.8;
 			double low = -1.6 - k.r(i + 40) * 2.4;
 			double z = 0.62 + k.r(i + 50) * 0.3;
-			k.holo(OldquayTiles.MIST, 0xC4D2DA, 40).both(true).quad(Kit.p(x - w, 0.5, z - 1.1), Kit.p(x - w * 0.8, low, z + 0.4), Kit.p(x + w * 0.8, low, z + 0.4), Kit.p(x + w, 0.5, z - 1.1), 0, 0, 1, 1);
+			k.holo(OldquayTiles.MIST, 0xC4D2DA, 90).both(true).quad(Kit.p(x - w, 0.5, z - 1.1), Kit.p(x - w * 0.8, low, z + 0.4), Kit.p(x + w * 0.8, low, z + 0.4), Kit.p(x + w, 0.5, z - 1.1), 0, 0, 1, 1);
 		}
 
 		k.both(false).lit();

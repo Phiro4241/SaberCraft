@@ -34,20 +34,20 @@ public final class SeaStack {
 	private static void marks(Canvas c) {
 		c.mark("light.causeway", 443.5, 57, 219.5, -90);
 		c.mark("light.causeway.gap", 449.5, 78, 215.5, -60);
-		c.mark("travel.lighthouse", 439.5, c.ground(439.5, 221.5, 64), 221.5, -80);
+		c.mark("travel.lighthouse", 432.5, c.ground(432.5, 226.5, 64), 226.5, -84);
 		// Where the gusts come: the way they push.
 		c.mark("light.wind.1", 453.5, 78, 228.5, -30);
 		c.mark("light.wind.2", 454.5, 92, 230.5, 60);
 		c.mark("light.wind.3", 457.5, 108, 240.5, 80);
-		c.mark("light.foot", 447.5, c.ground(447.5, 230.5, 70), 230.5, -90);
+		c.mark("light.foot", 447.5, c.ground(447.5, 230.5, 70), 230.5, 80);
 		c.mark("light.climb.1", 450.5, 62, 230.5, 0);
-		c.mark("light.climb.2", 454.5, 70, 245.5, -90);
+		c.mark("light.climb.2", 454.5, 70, 245.5, 180);
 		c.mark("light.climb.3", 454.5, 78, 227.5, 90);
 		c.mark("light.climb.4", 462.5, 78, 246.5, -90);
 		c.mark("light.climb.5", 461.5, 91, 240.5, 90);
 		c.mark("light.climb.6", 455.5, 91, 240.5, 0);
 		c.mark("light.climb.7", 460.5, 104, 247.5, 180);
-		c.mark("light.climb.8", 457.5, 104, 244.5, 180);
+		c.mark("light.climb.8", 457.5, 104, 244.5, 135);
 		Keeper.build(c);
 	}
 }
