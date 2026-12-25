@@ -7,7 +7,7 @@ expect at:s4.a
 at 361.5 ~ 303 -135 12; wait 60
 shot s4_a_people
 cam 372 68 300 100 18; wait 5; shot s4_a_row; cam off
-by s4.board.a 2.2; use s4.board.a; wait 40; cam @s4.board.a 0.2 0.3 2.6; wait 3; shot s4_a_board; cam off
+by s4.board.a 2.2; use s4.board.a; wait 40; cam wilds.race.a 0.4 1.4 3; wait 3; shot s4_a_board; cam off
 by nilo
 talk nilo; through 2; expect s4.bet=20
 by kesh; talk kesh; through 1
