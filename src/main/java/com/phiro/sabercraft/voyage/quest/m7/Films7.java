@@ -295,17 +295,19 @@ public final class Films7 {
 				.shot(152, Point.at(267.8, 88.7, 266.4), Point.at(275.0, 87.2, 261.0), Point.at(268.7, 88.4, 265.3), Point.at(275.2, 87.2, 261.0)).fov(0.86).without().free()
 				.at(16, s -> stop(s, "m7.t.3", "nilo", "m7.t.0", "m7.t.1", "bexa", "m7.t.2"))
 				.radio(4, "thorne", "m7.voice.2")
+				.radio(50, "thorne", "m7.voice.2b")
 				.shot(136, Point.at(296.2, 85.7, 278.4), Point.at(298.6, 85.5, 281.0), Point.at(296.5, 85.65, 278.7), Point.at(298.6, 85.5, 281.0)).fov(0.78).without().free()
 				.at(22, s -> stop(s, "marl"))
 				.radio(2, "thorne", "m7.voice.3")
 				.shot(158, Point.at(349.9, 87.7, 269.2), Point.at(345.8, 86.9, 263.2), Point.at(349.3, 87.5, 268.2), Point.at(345.8, 86.9, 262.8)).fov(0.84).without().free()
 				.at(26, s -> stop(s, "sefa", "m7.k.0", "m7.k.1", "m7.k.2", "m7.q.0", "m7.q.1"))
 				.radio(4, "thorne", "m7.voice.4")
+				.radio(76, "thorne", "m7.voice.4b")
 				.shot(104, Point.at(283.9, 89.0, 218.8), Point.at(284.1, 88.35, 222.4), Point.at(284.0, 88.9, 219.3), Point.at(284.15, 88.4, 222.4)).fov(0.84).without().free()
 				.at(14, s -> stop(s, "ansa"))
 				.radio(6, "thorne", "m7.voice.5")
 				// A hand that holds another one tighter.
-				.shot(120, Point.at(285.2, 87.9, 243.9), Point.at(282.7, 87.8, 241.5), Point.at(284.9, 87.8, 243.6), Point.at(282.7, 87.75, 241.5)).fov(0.7).without().free()
+				.shot(120, Point.at(285.4, 88.1, 244.1), Point.at(282.7, 88.1, 241.5), Point.at(285.1, 88.05, 243.8), Point.at(282.7, 88.1, 241.5)).fov(0.78).without().free()
 				.at(0, s -> {
 					figure(s, "m7.mother", "woman:4", Where.map(282.6, 87.0, 241.5, -40.0F)).act("");
 					figure(s, "m7.kid", "child:3", Where.map(282.2, 87.0, 241.84, -40.0F)).act("handhold");

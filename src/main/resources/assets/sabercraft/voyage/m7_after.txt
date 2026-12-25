@@ -1,9 +1,11 @@
 # Mission 7: a voice, and an hour. (Phase 34)
 
 $m7.voice.1 = Guten Morgen. Bitte entschuldigen Sie die Störung. | Good morning. Please forgive the interruption.
-$m7.voice.2 = Mein Name ist Maelis Thorne. Einige von Ihnen schlafen in letzter Zeit schlecht. Das liegt an mir. Es tut mir leid. | My name is Maelis Thorne. Some of you have been sleeping badly of late. That is my doing. I am sorry.
+$m7.voice.2 = Mein Name ist Maelis Thorne. | My name is Maelis Thorne.
+$m7.voice.2b = Einige von Ihnen schlafen in letzter Zeit schlecht. Das liegt an mir. Es tut mir leid. | Some of you have been sleeping badly of late. That is my doing. I am sorry.
 $m7.voice.3 = Heute früh war jemand so freundlich, diesen Kanal freizuräumen. Dafür möchte ich mich bedanken. | Early this morning somebody was kind enough to clear this channel. I should like to say thank you.
-$m7.voice.4 = Heute Nacht wird die Flut höher steigen als je zuvor. Sie müssen nichts vorbereiten. Es ist an alles gedacht. | Tonight the tide will rise higher than ever before. There is nothing you need to prepare. Everything has been thought of.
+$m7.voice.4 = Heute Nacht wird die Flut höher steigen als je zuvor. | Tonight the tide will rise higher than ever before.
+$m7.voice.4b = Sie müssen nichts vorbereiten. Es ist an alles gedacht. | There is nothing you need to prepare. Everything has been thought of.
 $m7.voice.5 = Es wird nicht wehtun. Es wird nur sehr still. | It will not hurt. It will only be very quiet.
 $m7.voice.6 = Lassen Sie die Kinder heute ruhig einmal im großen Bett schlafen. | Do let the children sleep in the big bed tonight, just this once.
 $m7.voice.7 = Und gehen Sie bitte früh zu Bett. | And please go to bed early.
