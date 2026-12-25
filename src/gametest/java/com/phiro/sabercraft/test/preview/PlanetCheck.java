@@ -29,6 +29,11 @@ final class PlanetCheck {
 		}
 
 		for (OsmaraMap.Mark mark : map.marks()) {
+			if (mark.name().startsWith("lane.")) {
+				// (Ways of ships: in the air.)
+				continue;
+			}
+
 			int x = (int) Math.floor(mark.x());
 			int y = (int) Math.floor(mark.y() + 0.01);
 			int z = (int) Math.floor(mark.z());
