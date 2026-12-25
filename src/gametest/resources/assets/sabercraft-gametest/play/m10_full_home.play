@@ -17,7 +17,8 @@ wait 10; shots mFh_down 1
 until at:m10.way 20
 wait 20; tp choir.gate 0 0 -5; wait 20; tp choir.gate 0 0 -2; wait 4
 shots mFh_mother 1
-until at:m10.ring 60
+# through what broke open, on foot
+wait 30; shot mFh_hole; at 657.3 21 317.5 -10 5; hold w; wait 44; look -30 5; wait 40; look -38 5; until at:m10.ring 20; release
 wait 6; shots mFh_awake 1
 at 690.5 16 357 0 0; speaks 30
 wait 20; through 1 1 1 1 1 1
