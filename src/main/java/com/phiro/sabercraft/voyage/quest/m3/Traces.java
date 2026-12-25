@@ -140,7 +140,7 @@ public final class Traces {
 			s.spot("m3.well", Where.of("flats.well").at().add(0.0, 1.0, 0.0)).radius(1.2F).then(x -> {
 				x.set("m3.well");
 				x.unspot("m3.well");
-				x.sound("voyage.bubble");
+				x.sound("voyage.water_drip", x.pos(), 1.0F, 0.6F);
 				x.player().heal(20.0F);
 				Finds.say(x, "m3.see.well");
 			});

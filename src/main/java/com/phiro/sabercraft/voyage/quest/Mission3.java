@@ -102,7 +102,7 @@ public final class Mission3 {
 						Traces.waits(s);
 					}
 
-					s.sound("story.click", s.actor("tamsin").pos(), 1.4F, 1.4F);
+					s.sound("blaster.empty", s.actor("tamsin").pos(), 1.4F, 1.2F);
 					s.after(24, () -> s.talk("m3.tamsin", "tamsin"));
 				})
 				.talk("tamsin", "m3.tamsin")
