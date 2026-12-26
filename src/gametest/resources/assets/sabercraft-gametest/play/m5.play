@@ -9,8 +9,8 @@ expect got.m5.glove
 talk dax; through 2
 tp town.market.mid; wait 30
 look @merrit; wait 5; shot m5_market
-talk merrit; through 2 1 1 1 1
-expect at:m5.road
+expect there:m5.child.1; talk merrit; through 2 1 1 1 1
+expect at:m5.road; look @m5.child.2; wait 4; shot m5_off; until !there:m5.child.1 40; until !there:m5.cat 90
 tp town.harbour.desk 1.2 0 1.5; wait 30
 talk sefa; through 1 1 1 1
 expect c2.book.signed

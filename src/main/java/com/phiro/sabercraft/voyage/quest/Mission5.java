@@ -32,6 +32,7 @@ public final class Mission5 {
 		Hooks.on("m5.disarm", Ring::struck);
 		Hooks.on("m5.again", Ring::again);
 		Hooks.on("m5.sit", Ring::sits);
+		Hooks.on("m5.play", Mission5::play);
 	}
 
 	public static Quest quest() {
@@ -338,6 +339,17 @@ public final class Mission5 {
 		}
 
 		s.cast("sefa", "town.harbour.desk").act("write");
+	}
+
+	/** The children are sent off to play; the cat takes its time. */
+	private static void play(VoyageSession s) {
+		off(s, "m5.child.2", 0, 3.4);
+		off(s, "m5.child.1", 14, 3.6);
+		off(s, "m5.cat", 50, 1.3);
+	}
+
+	private static void off(VoyageSession s, String key, int wait, double speed) {
+		s.after(wait, () -> s.walk(key, "town.gate.west", speed, () -> s.dismiss(key)));
 	}
 
 	private static void winch(VoyageSession s) {

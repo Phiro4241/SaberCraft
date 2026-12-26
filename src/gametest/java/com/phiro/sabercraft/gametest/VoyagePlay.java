@@ -1188,7 +1188,8 @@ public final class VoyagePlay {
 	}
 
 	private void stone(String[] words) {
-		for (int i = 0; i < 6 && !this.test(words[7]); i++) {
+		// (He does not stand by meanwhile: who only stands there is thrown back now and then.)
+		for (int i = 0; i < 12 && !this.test(words[7]); i++) {
 			this.command("at " + words[1] + " " + words[2] + " " + words[3]);
 			this.command("look " + words[4] + " " + words[5] + " " + words[6]);
 			this.pause(8);
@@ -1196,6 +1197,10 @@ public final class VoyagePlay {
 
 			for (int j = 0; j < 10 && !this.test(words[7]); j++) {
 				this.pause(4);
+			}
+
+			if (!this.test(words[7])) {
+				SaberCraft.LOGGER.info("PLAY missed the stone from {}", this.<String>compute(s -> s.pos() + ", looking " + s.player().getLookAngle() + ": " + VoyageBot.tally(s)));
 			}
 		}
 
@@ -1802,6 +1807,12 @@ public final class VoyagePlay {
 		// A film runs (or not).
 		if (cond.equals("film") || cond.equals("!film")) {
 			return this.context.computeOnClient(client -> FilmPlayer.running()) == cond.equals("film");
+		}
+
+		// Somebody is to be seen (or not).
+		if (cond.startsWith("there:") || cond.startsWith("!there:")) {
+			String who = cond.substring(cond.indexOf(':') + 1);
+			return this.compute(s -> s.actor(who) != null && !s.actor(who).hidden) == cond.startsWith("there:");
 		}
 
 		if (cond.startsWith("up:")) {

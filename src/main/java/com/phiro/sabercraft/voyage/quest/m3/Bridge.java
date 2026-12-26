@@ -85,6 +85,10 @@ public final class Bridge {
 
 	/** The player beside him, legs over the edge (or alone there). */
 	public static void legs(VoyageSession s) {
+		if (!s.restored()) {
+			s.fade(0, 16, 26, "");
+		}
+
 		Vehicles.off(s);
 		Vehicles.park(s, PARK);
 		s.tp(BESIDE);
@@ -92,6 +96,8 @@ public final class Bridge {
 
 		if (s.has("c2.hale.heard")) {
 			sits(s);
+		} else {
+			s.dismiss("hale");
 		}
 	}
 

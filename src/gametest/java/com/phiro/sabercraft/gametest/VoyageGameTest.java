@@ -24,7 +24,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * {@code all}, names of them, a file, or the commands themselves.
  */
 public class VoyageGameTest implements FabricClientGameTest {
-	/** The menu's chapters, a mission from its first to its last stage with its boss, a side quest's end, and the ways of the town. */
+	/** The menu's chapters, a mission from its first to its last stage with its boss, a side quest's end, the ways of the town, and how a film is skipped. */
 	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay", "u_skip");
 
 	@Override

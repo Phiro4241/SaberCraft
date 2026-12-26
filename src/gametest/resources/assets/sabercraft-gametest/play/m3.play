@@ -34,9 +34,9 @@ until at:m3.bridge 60
 wait 10; skip
 until at:m3.hale 20
 quit; wait 40; again; expect at:m3.hale
-wait 20; by hale 3 1; shot m3_hale; talk hale; through 1 1 1 1 1 1 1 1 1 1 2 1 2
+wait 20; by hale 3 1; shot m3_hale; talk hale; through 1 1 1 1 1 1 1 1 1 1 1 2 1
 until at:m3.legs 10
-heard 20; shot m3_legs; through 1 1 1
+expect there:hale; heard 20; shot m3_legs; through 1 1 1
 until done:m3 40
 expect c2.hale.heard
 until at:m4.ready 20

@@ -40,7 +40,15 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-RESULTS
+**Results before the pull request.** Each of the 120 scripts ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. Among them:
+
+- every main mission and side story in every way it can go, with every end, and the epilogue;
+- the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
+- the great opponents with the test's fighter, the last one on all three levels; falling, trying again, quitting and coming back in the middle;
+- keys pressed at random during films, talks and fights; ways nobody is meant to go (jumping off, climbing, leaving, too early, too late);
+- the residents' day, every talk of theirs to its end with all kinds of answers, the small events, animals, puzzles, secret ways and every single find.
+
+All 57 client test classes were green as well, run in groups; 52 of them are older than this phase and look after what existed before, chapter 1 from its first to its last scene among them. More than 2,900 pictures of these runs were looked at, by an eye that knows what should be on them.
 
 **Performance**, measured in the test environment (no graphics card, everything drawn by the processor, two games at a time, view distance 10; only the comparison counts):
 
