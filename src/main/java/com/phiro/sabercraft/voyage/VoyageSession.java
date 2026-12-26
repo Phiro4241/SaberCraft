@@ -1612,7 +1612,7 @@ public final class VoyageSession {
 	}
 
 	private Set<String> overlays() {
-		Set<String> shown = new LinkedHashSet<>();
+		Set<String> shown = new java.util.TreeSet<>();
 
 		for (String flag : this.progress.flags) {
 			if (flag.startsWith("w.")) {

@@ -377,6 +377,7 @@ public final class Choir {
 		});
 		// For later: what blocks it again.
 		c.overlay("choir.gate.fallen", () -> {
+			c.fill(x - 2, HIGH, 314, x + 2, HIGH + 7, 315, (px, py, pz) -> py >= HIGH + 8 - Math.abs(px - x) || Math.abs(px - x) == 2 && py < HIGH + 6 ? null : Blocks.AIR.defaultBlockState());
 			c.fill(x - 2, HIGH, 312, x + 2, HIGH + 5, 316, (px, py, pz) -> py - HIGH > 4.6 - Math.abs(pz - 314) * 0.9 - Noise.hash(px, 0, pz, 94) * 1.5 ? Blocks.AIR.defaultBlockState()
 					: Rock.stone(px, py, pz));
 			c.prop("rubble_big", x - 0.5, HIGH, 310.6, 20);

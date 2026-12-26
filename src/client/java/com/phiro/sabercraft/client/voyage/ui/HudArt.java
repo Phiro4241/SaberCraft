@@ -256,6 +256,7 @@ public final class HudArt {
 		}
 
 		ink.pop();
+		taken(0.0F, y - 2.0F, 14.0F + w + 20.0F, y + h);
 		return y + h + 6.0F;
 	}
 
@@ -291,7 +292,7 @@ public final class HudArt {
 
 	/** Where words over heads stand already in this picture. */
 	private static final List<float[]> SAID = new ArrayList<>();
-	/** Where low lines and notices stand: words over heads keep off them (in the picture after). */
+	/** Where low lines, notices and calls stand: words over heads keep off them (in the picture after). */
 	private static final List<float[]> TAKEN = new ArrayList<>();
 
 	/** A new picture: nobody has said anything in it yet. */
@@ -326,12 +327,15 @@ public final class HudArt {
 			cx = Math.max(w / 2.0F + 9.0F, goalsLeft - w / 2.0F - 6.0F);
 		}
 
-		// Two who stand together and both say something: the one over the other.
+		// Two who stand together and both say something: the one over the other (or under it, where there is no room above).
+		boolean under = false;
+
 		for (int i = 0; i < SAID.size(); i++) {
 			float[] other = SAID.get(i);
 
-			if (cx - w / 2.0F - 6.0F < other[2] && cx + w / 2.0F + 6.0F > other[0] && top - 4.0F < other[3] && top + h + 6.0F > other[1] && other[1] - h - 7.0F > 3.0F) {
-				top = other[1] - h - 7.0F;
+			if (cx - w / 2.0F - 6.0F < other[2] && cx + w / 2.0F + 6.0F > other[0] && top - 4.0F < other[3] && top + h + 6.0F > other[1]) {
+				under |= other[1] - h - 7.0F <= 3.0F;
+				top = under ? other[3] + 5.0F : other[1] - h - 7.0F;
 				i = -1;
 
 				if (top - 4.0F < goalsFoot && cx + w / 2.0F + 6.0F > goalsLeft) {

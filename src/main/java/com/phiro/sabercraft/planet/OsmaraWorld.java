@@ -1,9 +1,11 @@
 package com.phiro.sabercraft.planet;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
@@ -31,7 +33,7 @@ import com.phiro.sabercraft.SaberCraft;
  * land and old worlds do not grow.
  */
 public final class OsmaraWorld {
-	/** The overlays shown on each planet, by its number. */
+	/** The overlays shown on each planet, by its number, each in the order of the names. */
 	private static final Map<Integer, Set<String>> SHOWN = new ConcurrentHashMap<>();
 	/** With which overlays a chunk was filled that is not in the world yet: what is shown may change until it is. */
 	private static final Map<Long, Set<String>> FILLED = new ConcurrentHashMap<>();
@@ -130,7 +132,9 @@ public final class OsmaraWorld {
 			return;
 		}
 
-		SHOWN.put(index, Set.copyOf(wanted));
+		// (In the order of their names, always: where two change the same cell, the later name is seen.)
+		wanted = Collections.unmodifiableSortedSet(new TreeSet<>(wanted));
+		SHOWN.put(index, wanted);
 		OsmaraMap map = OsmaraMap.get();
 		Set<Long> chunks = new HashSet<>();
 

@@ -47,6 +47,7 @@ public final class Below {
 				.tide(Quay.TIDE)
 				.music("music.voyage_trench")
 				.enter(s -> {
+					s.show("choir.gate.open", false);
 					s.show("choir.gate.fallen", true);
 					s.show("choir.wall.broken", false);
 					holders(s, false);
