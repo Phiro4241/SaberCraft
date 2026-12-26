@@ -53,7 +53,7 @@ RESULTS
 
 So the town costs about one and a half times an ordinary overworld to draw, everything else about as much or less, and the server far less.
 
-**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places and a film were photographed, without a fault in the picture.
+**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space and goes on afterwards.)
 
 ## 4. Not tested, and known limits
 
