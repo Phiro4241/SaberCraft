@@ -31,6 +31,9 @@ public final class WildsProps {
 		PropType.declare("w_boat_up", -0.9, 0, -0.95, 0.9, 3.4, -0.55, -0.95, 0, -0.55, -0.75, 2.6, 0.0, 0.75, 0, -0.55, 0.95, 2.6, 0.0);
 		PropType.declare("w_race_pole", -0.1, 0, -0.1, 0.1, 3.4, 0.1);
 		PropType.declare("w_race_turn", -1.3, 0, -0.06, 1.3, 1.6, 0.1);
+		PropType.declare("w_race_chevron", -0.95, 0, -0.06, 0.95, 2.0, 0.1);
+		PropType.declare("w_race_rope");
+		PropType.declare("w_race_stake");
 		PropType.declare("w_warning", -0.08, 0, -0.08, 0.08, 2.0, 0.1);
 		PropType.declare("w_timetable", -0.72, 0, -0.08, 0.72, 2.2, 0.08);
 		// Wreckage.

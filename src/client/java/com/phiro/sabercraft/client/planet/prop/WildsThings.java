@@ -29,6 +29,9 @@ final class WildsThings {
 		PropModels.add("w_boat_up", Kit.of(WildsThings::boatUp));
 		PropModels.add("w_race_pole", Kit.of(WildsThings::racePole));
 		PropModels.add("w_race_turn", Kit.of(WildsThings::raceTurn));
+		PropModels.add("w_race_chevron", Kit.of(WildsThings::raceChevron));
+		PropModels.add("w_race_rope", Kit.of(WildsThings::raceRope));
+		PropModels.add("w_race_stake", Kit.of(WildsThings::raceStake));
 		PropModels.add("w_warning", Kit.of(WildsThings::warning));
 		PropModels.add("w_timetable", Kit.of(WildsThings::timetable));
 		PropModels.add("w_tie_ball", Kit.of(WildsThings::tieBall));
@@ -356,6 +359,76 @@ final class WildsThings {
 		if (k.r(1) < 0.5) {
 			k.mat(CommonTiles.BOARD_GREY).at(0.4, 0.0, 0.7, 30).box(-0.5, 0, -0.08, 0.5, 0.04, 0.08).end();
 		}
+	}
+
+	/** One big arrow on a board outside a bend, in the course's colour. v & 1: to its left as one looks at it, else to its right; v / 2: which course (the night one shines). */
+	private static void raceChevron(Kit k) {
+		int course = (k.v >> 1) % 3;
+		int c = new int[] {0xFF2F5F88, 0xFFB23E2C, 0xFF20222E}[course];
+		k.mat(CommonTiles.BOARD_GREY).box(-0.72, -0.35, -0.06, -0.6, 2.05, 0.04, Kit.STAND).box(0.6, -0.35, -0.06, 0.72, 2.05, 0.04, Kit.STAND);
+		k.mat(CommonTiles.PAINT, 0xFFF2EAD6).box(-0.95, 0.72, 0.04, 0.95, 1.98, 0.09);
+		double s = (k.v & 1) == 0 ? 1 : -1;
+		double z = 0.095;
+
+		// (Two strokes that meet in a point.)
+		for (int i = 0; i < 2; i++) {
+			double b = -0.62 + i * 0.62;
+			double y0 = 0.82;
+			double y1 = 1.35;
+			double y2 = 1.88;
+
+			if (course == 2) {
+				k.mat(CommonTiles.PAINT, 0xFFFFB85A).bright();
+			} else {
+				k.mat(CommonTiles.PAINT, c);
+			}
+
+			double p0 = s * b;
+			double p1 = s * (b + 0.34);
+			double p2 = s * (b + 0.30);
+			double p3 = s * (b + 0.64);
+
+			if (s > 0) {
+				k.quad(Kit.p(p0, y2, z), Kit.p(p2, y1, z), Kit.p(p3, y1, z), Kit.p(p1, y2, z), 0, 0, 0.3, 0.4);
+				k.quad(Kit.p(p2, y1, z), Kit.p(p0, y0, z), Kit.p(p1, y0, z), Kit.p(p3, y1, z), 0, 0, 0.3, 0.4);
+			} else {
+				k.quad(Kit.p(p1, y2, z), Kit.p(p3, y1, z), Kit.p(p2, y1, z), Kit.p(p0, y2, z), 0, 0, 0.3, 0.4);
+				k.quad(Kit.p(p3, y1, z), Kit.p(p1, y0, z), Kit.p(p0, y0, z), Kit.p(p2, y1, z), 0, 0, 0.3, 0.4);
+			}
+
+			k.lit();
+		}
+	}
+
+	/** Three blocks of rope between two short poles, with rags on it: outside the bends. v % 3: which course. */
+	private static void raceRope(Kit k) {
+		int c = new int[] {0xFF4A7FA8, 0xFFB4503E, 0xFFE0A24A}[k.kind(3)];
+
+		for (int side = -1; side <= 1; side += 2) {
+			k.mat(WildsTiles.BLEACHED, 0xFFE8DCC8).post(side * 1.5, 0, -0.5, 0.98 + 0.06 * k.r(side + 3), 0.05, 0.04, 5);
+		}
+
+		k.mat(CommonTiles.ROPE).rope(-1.5, 0.92, 0, 1.5, 0.92, 0, 0.1, 0.022);
+		k.rope(-1.5, 0.5, 0, 1.5, 0.5, 0, 0.08, 0.018);
+
+		for (int i = 0; i < 5; i++) {
+			double x = -1.2 + i * 0.6;
+			double y = 0.92 - 0.1 * (1.0 - x * x / 2.25);
+			double w = 0.17;
+			double l = 0.34 + 0.08 * k.r(i + 7);
+			double sway = 0.1 * (k.r(i + 20) - 0.5);
+			k.mat(CommonTiles.PAINT, i % 2 == 0 ? c : 0xFFF0E8D4).both(true);
+			k.quad(Kit.p(x - w, y, 0.0), Kit.p(x - w * 0.2 + sway, y - l, 0.04), Kit.p(x + w * 0.2 + sway, y - l, 0.04), Kit.p(x + w, y, 0.0), 0, 0, 0.3, 0.3);
+			k.both(false);
+		}
+	}
+
+	/** A low stake at the edge of a course with a glass in it. v & 1: red (left) or green (right). */
+	private static void raceStake(Kit k) {
+		int c = (k.v & 1) == 0 ? 0xFFC84A36 : 0xFF3F9A72;
+		k.mat(CommonTiles.PAINT, 0xFFF0E8D4).post(0, 0, -0.4, 0.62, 0.075, 0.07, 6);
+		k.mat(CommonTiles.PAINT, c).post(0, 0, 0.62, 0.92, 0.078, 0.07, 6);
+		k.mat(CommonTiles.PAINT, k.v % 2 == 0 ? 0xFFFF6A4E : 0xFF66E0A4).bright().ball(0, 0.96, 0, 0.07, 6, 4).lit();
 	}
 
 	/** v % 4: a dead fish, a wave crossed out, a hand, somebody falling. */

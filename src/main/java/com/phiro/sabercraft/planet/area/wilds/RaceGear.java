@@ -1,10 +1,13 @@
 package com.phiro.sabercraft.planet.area.wilds;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Phase 34: what stands on the three courses: poles in pairs, arrows at sharp bends, ramps to jump from, the places where they start. */
+/** Phase 34: what stands on the three courses: poles in pairs, stakes along the edges, ropes and arrows outside the bends, ramps to jump from, the places where they start. */
 final class RaceGear {
 	private RaceGear() {
 	}
@@ -18,58 +21,135 @@ final class RaceGear {
 		start(g, 2, Lines.RACE_C, 1);
 	}
 
+	/** A bend: where it begins and ends, by how many degrees it turns (right is positive). */
+	private record Bend(int from, int to, double turn) {
+		/** The side one would leave it on. */
+		int outside() {
+			return this.turn > 0 ? -1 : 1;
+		}
+
+		boolean over(double along, double before, double after) {
+			return along >= this.from - before && along <= this.to + after;
+		}
+	}
+
+	private static List<Bend> bends(Track track) {
+		List<Bend> all = new ArrayList<>();
+		int from = -1;
+		int quiet = 0;
+		double sign = 0.0;
+		double turn = 0.0;
+
+		// (Over the end of the round once more: the last bend may go on behind the start.)
+		for (int i = 0; i <= track.length; i++) {
+			double bend = track.bend(i);
+			boolean on = Math.abs(bend) > Races.BEND && i < track.length;
+
+			if (from >= 0 && (!on && ++quiet > 7 || on && Math.signum(bend) != sign || i == track.length)) {
+				all.add(new Bend(from, i - quiet, turn));
+				from = -1;
+			}
+
+			if (on) {
+				if (from < 0) {
+					from = i;
+					turn = 0.0;
+					sign = Math.signum(bend);
+				}
+
+				quiet = 0;
+				turn += Math.toDegrees(bend);
+			}
+		}
+
+		return all;
+	}
+
+	/** Whether something may stand beside a course: not on a way or another course, not in a named place, about as high as the course is. */
+	private static boolean room(Ground g, Track track, double[] at, double along) {
+		return !g.lane(at[0], at[1]) && !Places.inside((int) at[0], (int) at[1]) && Math.abs(g.feet(at[0], at[1]) - track.beside(along, 0.0)[2]) < 2.2;
+	}
+
+	private static double towards(double[] from, double[] to) {
+		return Math.toDegrees(Math.atan2(-(to[0] - from[0]), to[1] - from[1]));
+	}
+
 	private static void course(Ground g, int n, double[][] gates) {
 		Track track = Races.track(g, gates);
+		List<Bend> bends = bends(track);
+		double[] at;
 
 		for (int i = 0; i < gates.length; i++) {
 			double along = track.nearest(gates[i][0], gates[i][1]);
 
 			for (int side = -1; side <= 1; side += 2) {
-				double wide = 5.2;
+				double wide = Races.HALF + 1.2;
 
 				// (Not on a way or another course that runs beside this one.)
-				while (wide < 9.0 && g.lane(track.beside(along, side * wide)[0], track.beside(along, side * wide)[1])) {
+				while (wide < 10.0 && !room(g, track, track.beside(along, side * wide), along)) {
 					wide += 0.6;
 				}
 
-				double[] at = track.beside(along, side * wide);
-
-				if (wide >= 9.0 || Places.inside((int) at[0], (int) at[1])) {
+				if (wide >= 10.0) {
 					continue;
 				}
 
-				double yaw = track.yaw(along) + (side > 0 ? 0 : 180);
+				at = track.beside(along, side * wide);
 
 				if (n == 2 && (side > 0) == (i % 2 == 0)) {
 					// The night course has a lamp at every gate.
-					Routes.lampPole(g, at[0], at[1], track.yaw(along) + (side > 0 ? -90 : 90), 2 + 4 * i);
+					double[] lamp = track.beside(along + 1.4, side * (wide + 0.4));
+
+					if (room(g, track, lamp, along)) {
+						Routes.lampPole(g, lamp[0], lamp[1], track.yaw(along) + (side > 0 ? -90 : 90) + 180.0, 2 + 4 * i);
+					}
 				}
 
-				double[] pole = n == 2 && (side > 0) == (i % 2 == 0) ? track.beside(along + 1.4, side * (wide + 0.2)) : at;
+				g.put("w_race_pole", at[0], at[1], track.yaw(along) + (side > 0 ? 0 : 180), n + 3 * i);
+				g.take(at[0], at[1], 1.0, 2);
+			}
+		}
 
-				if (g.lane(pole[0], pole[1])) {
-					pole = track.beside(along - 1.4, side * (wide + 0.2));
-				}
-
-				g.put("w_race_pole", pole[0], pole[1], yaw, n + 3 * i);
-				g.take(pole[0], pole[1], 1.0, 2);
+		for (Bend bend : bends) {
+			if (Math.abs(bend.turn) < 26.0) {
+				continue;
 			}
 
-			// Arrows on the outside of a bend, a little before it is too late.
-			double in = track.yaw(Math.max(1, along - 12));
-			double out = track.yaw(Math.min(track.length - 1, along + 12));
-			double bend = Math.IEEEremainder(out - in, 360.0);
+			// Arrows on its outside, turned to whoever comes: the first one is seen before the bend begins.
+			int side = bend.outside();
 
-			if (Math.abs(bend) > 42.0 && i > 0 && i < gates.length - 1) {
-				double outside = bend > 0 ? -7.6 : 7.6;
+			for (double along = bend.from + 5.0; along < bend.to + 3.0; along += 8.5) {
+				for (double wide = Races.HALF + 3.4; wide < 11.0; wide += 0.7) {
+					at = track.beside(along, side * wide);
 
-				for (int k = 0; k < 2; k++) {
-					double[] at = track.beside(along + 2 + k * 5, outside);
-
-					if (g.taken(at[0], at[1]) < 2 && !g.lane(at[0], at[1]) && !Places.inside((int) at[0], (int) at[1]) && Math.abs(g.feet(at[0], at[1]) - at[2]) < 3.0) {
-						g.put("w_race_turn", at[0], at[1], in + 180.0 + bend * 0.3, bend > 0 ? 0 : 1);
-						g.take(at[0], at[1], 1.4, 2);
+					if (room(g, track, at, along) && g.taken(at[0], at[1]) < 2) {
+						g.put("w_race_chevron", at[0], at[1], towards(at, track.beside(along - 20.0, 0.0)), (bend.turn > 0 ? 0 : 1) + 2 * n);
+						g.take(at[0], at[1], 1.2, 2);
+						break;
 					}
+				}
+			}
+
+			// A rope along it.
+			for (double along = bend.from - 6.0; along < bend.to + 4.0; along += 3.0) {
+				at = track.beside(along + 1.5, side * (Races.HALF + 2.0));
+
+				if (room(g, track, at, along) && room(g, track, track.beside(along, side * (Races.HALF + 2.0)), along) && room(g, track, track.beside(along + 3.0, side * (Races.HALF + 2.0)), along)) {
+					g.put("w_race_rope", at[0], at[1], track.yaw(along + 1.5) + 90.0, (int) along / 3 * 3 + n);
+				}
+			}
+		}
+
+		// Low stakes along both edges, red on the left and green on the right as at sea.
+		for (double along = 6.0; along < track.length - 4; along += 8.0) {
+			for (int side = -1; side <= 1; side += 2) {
+				double here = along;
+				int out = side;
+				boolean roped = bends.stream().anyMatch(b -> Math.abs(b.turn) >= 26.0 && b.outside() == out && b.over(here, 5.0, 3.0));
+				at = track.beside(along, side * (Races.HALF + 1.1));
+
+				if (!roped && room(g, track, at, along)) {
+					g.put("w_race_stake", at[0], at[1], track.yaw(along) + 180.0, side < 0 ? 0 : 1);
 				}
 			}
 		}
@@ -83,7 +163,10 @@ final class RaceGear {
 			double middle = (a + b) * 0.5;
 			double turn = Math.abs(Math.IEEEremainder(track.yaw(middle + 9) - track.yaw(middle - 9), 360.0));
 
-			if (b - a < 24.0 || turn > 12.0 || i % 5 != (n + 2) % 5 && jumps > 0) {
+			// (Whoever flies cannot steer: the course goes straight on long enough behind it, too.)
+			double after = Math.abs(Math.IEEEremainder(track.yaw(middle + 34) - track.yaw(middle), 360.0));
+
+			if (b - a < 20.0 || turn > 10.0 || after > 16.0 || i % 5 != (n + 2) % 5 && jumps > 0) {
 				continue;
 			}
 
@@ -156,15 +239,28 @@ final class RaceGear {
 	/** Where a course starts: flags over it, a box with the times, benches, a barrel or two. */
 	private static void start(Ground g, int n, double[][] gates, int side) {
 		Track track = Races.track(g, gates);
-		double[] a = track.beside(0, 5.2);
-		double[] b = track.beside(0, -5.2);
+		double[] a = track.beside(0, 6.6);
+		double[] b = track.beside(0, -6.6);
+
+		// A line of dark and pale squares across it, two rows.
+		for (int x = (int) gates[0][0] - 8; x <= gates[0][0] + 8; x++) {
+			for (int z = (int) gates[0][1] - 8; z <= gates[0][1] + 8; z++) {
+				double along = track.nearest(x + 0.5, z + 0.5);
+				double[] on = track.beside(along, 0.0);
+
+				if ((along <= 1.0 || along >= track.length) && Math.hypot(x + 0.5 - on[0], z + 0.5 - on[1]) < Races.HALF) {
+					g.cover(x, z, ((x + z & 1) == 0 ? OsmaraBlocks.HULL_WHITE : OsmaraBlocks.DEEP_SILT).state());
+				}
+			}
+		}
+
 		Building.span(g.c, "span_flags", a[0], g.feet(a[0], a[1]) + 3.4, a[1], b[0], g.feet(b[0], b[1]) + 3.4, b[1], n + 1);
 		String[] things = {"sign_board", "bench_wood", "bench_wood", "barrel", "crate_stack", "flag_pole"};
-		double[][] where = {{3, 7.4}, {6, 8.2}, {9, 8.2}, {12, 7.8}, {13.6, 8.6}, {0.5, 8.4}};
+		double[][] where = {{3, 8.4}, {6, 9.4}, {9, 9.4}, {12, 9.0}, {13.6, 9.8}, {0.5, 9.4}};
 
 		// (On level ground: where the shore goes up in steps a low board or a bench would be half in the next one. The board last, it is read.)
 		for (int i = things.length - 1; i >= 0; i--) {
-			double[] at = track.beside(where[i][0], side * (i == 0 ? 6.9 : where[i][1]));
+			double[] at = track.beside(where[i][0], side * (i == 0 ? 7.9 : where[i][1]));
 
 			if (!Places.inside((int) at[0], (int) at[1]) && g.taken(at[0], at[1]) < 2) {
 				// (Cut into the slope, not piled up before it: as high as the ground is towards the track.)
@@ -182,7 +278,7 @@ final class RaceGear {
 			}
 		}
 
-		double[] at = track.beside(3.0, side * 6.4);
+		double[] at = track.beside(3.0, side * 7.4);
 		Make.look(g, "race." + "abc".charAt(n), at[0], at[1], track.yaw(3.0) + side * 90.0);
 	}
 }

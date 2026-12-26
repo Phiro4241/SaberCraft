@@ -23,17 +23,29 @@ final class Track {
 	final double[] z;
 	final double[] y;
 	final int length;
+	/** Whether it ends where it begins. */
+	final boolean round;
 
 	private Track(double[] x, double[] z, double[] y) {
 		this.x = x;
 		this.z = z;
 		this.y = y;
 		this.length = x.length - 1;
+		this.round = this.length > 8 && x[0] == x[this.length] && z[0] == z[this.length];
 	}
 
 	/** Through points {@code {x, z}} on the land as it is, its heights evened over {@code even} blocks to both sides, never steeper than {@code steep}. */
 	static Track over(Ground g, int even, double steep, double[]... points) {
-		double[][] line = line(points, 2);
+		return over(g, even, steep, false, points);
+	}
+
+	/** The same as a round that ends where it begins (its last point is its first one again). */
+	static Track round(Ground g, int even, double steep, double[]... points) {
+		return over(g, even, steep, true, points);
+	}
+
+	private static Track over(Ground g, int even, double steep, boolean round, double[][] points) {
+		double[][] line = round ? ring(points) : line(points, 2);
 		int n = line.length;
 		double[] x = new double[n];
 		double[] z = new double[n];
@@ -54,9 +66,9 @@ final class Track {
 				double sum = 0.0;
 				double weight = 0.0;
 
-				for (int k = Math.max(0, i - even); k <= Math.min(n - 1, i + even); k++) {
+				for (int k = round ? i - even : Math.max(0, i - even); k <= (round ? i + even : Math.min(n - 1, i + even)); k++) {
 					double w = 1.0 - Math.abs(k - i) / (even + 1.0);
-					sum += from[k] * w;
+					sum += from[round ? Math.floorMod(k, n - 1) : k] * w;
 					weight += w;
 				}
 
@@ -146,15 +158,68 @@ final class Track {
 		return out.toArray(new double[0][]);
 	}
 
+	/** The line of a round: like {@link #line}, without a kink where it closes. */
+	private static double[][] ring(double[][] p) {
+		int n = p.length;
+		double[][] more = new double[n + 3][];
+
+		for (int i = 0; i < more.length; i++) {
+			more[i] = p[Math.floorMod(i - 1, n)];
+		}
+
+		double[][] all = line(more, 2);
+		int from = 0;
+		int to = all.length - 1;
+
+		// (One point more at each end only bends it; it is cut off again.)
+		while (all[from][0] != p[0][0] || all[from][1] != p[0][1]) {
+			from++;
+		}
+
+		while (all[to][0] != p[0][0] || all[to][1] != p[0][1]) {
+			to--;
+		}
+
+		return java.util.Arrays.copyOfRange(all, from, to + 1);
+	}
+
+	/** How it bends there: one over the radius in blocks, right is positive (a round goes on over its end). */
+	double bend(double along) {
+		int w = 6;
+		int i = (int) along;
+		int a = this.index(i - w);
+		int b = this.index(i);
+		int c = this.index(i + w);
+		double abx = this.x[b] - this.x[a];
+		double abz = this.z[b] - this.z[a];
+		double bcx = this.x[c] - this.x[b];
+		double bcz = this.z[c] - this.z[b];
+		double area = abx * bcz - abz * bcx;
+		double sides = Math.hypot(abx, abz) * Math.hypot(bcx, bcz) * Math.hypot(this.x[c] - this.x[a], this.z[c] - this.z[a]);
+		return sides < 1.0E-6 ? 0.0 : 2.0 * area / sides;
+	}
+
 	double yaw(double along) {
-		int i = Math.clamp((int) along, 1, this.length - 1);
-		return Math.toDegrees(Math.atan2(-(this.x[i + 1] - this.x[i - 1]), this.z[i + 1] - this.z[i - 1]));
+		int a = this.index((int) along - 1);
+		int c = this.index((int) along + 1);
+
+		if (!this.round) {
+			a = Math.clamp((int) along, 1, this.length - 1) - 1;
+			c = a + 2;
+		}
+
+		return Math.toDegrees(Math.atan2(-(this.x[c] - this.x[a]), this.z[c] - this.z[a]));
+	}
+
+	/** The point so far along: a round goes on over its end, others stop there. */
+	private int index(int along) {
+		return this.round ? Math.floorMod(along, this.length) : Math.clamp(along, 0, this.length);
 	}
 
 	/** A point beside it: {@code side} blocks to the right of whoever goes along it. */
 	double[] beside(double along, double side) {
-		int i = Math.clamp((int) along, 0, this.length);
-		double a = Math.toRadians(this.yaw(along));
+		int i = this.index((int) Math.floor(along));
+		double a = Math.toRadians(this.yaw(Math.floor(along)));
 		return new double[] {this.x[i] - Math.cos(a) * side, this.z[i] - Math.sin(a) * side, this.y[i]};
 	}
 
@@ -291,7 +356,8 @@ final class Track {
 
 			g.take(x, z, d <= half + 1.2 ? 2 : 1);
 
-			if (d < half * 0.4 + 1.5) {
+			// (Of a race course the whole band: nothing stands in the way there.)
+			if (d < (half > 4.5 ? half + 0.3 : half * 0.4 + 1.5)) {
 				g.setLane(x, z);
 			}
 		});
