@@ -1,0 +1,8 @@
+soft
+# Whoever goes to a lock gets there.
+enter m9.gate c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40; draw; win 60 tmp.m9.quiet; at 680 140 108.5 90 0
+wait 10; tell kestrel; wait 10; tell kestrel; wait 10; tell kestrel; wait 10; tell kestrel; wait 10; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel
+wait 100; tell kestrel; look @kestrel; shot tk_1; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel; wait 3; tell kestrel
+win 60 tmp.m9.gate
+until tmp.m9.gate 30

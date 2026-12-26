@@ -43,6 +43,7 @@ public final class Mate extends Soldier {
 	private int taskLength;
 	private int taskDone;
 	private boolean taskThere;
+	/** Since when it has been on its way there (0: not yet). */
 	private int taskAway;
 	private @Nullable Runnable taskThen;
 
@@ -306,7 +307,9 @@ public final class Mate extends Soldier {
 
 			if (this.go(s, at.at(), off > 6.0 ? this.kind.run() : 3.0, 0.45)) {
 				this.taskThere = true;
-			} else if (++this.taskAway > 360 && (this.taskAway > 700 || !Battle.watched(s, at.at()) && !Battle.watched(s, a.pos()))) {
+			} else if (this.taskAway == 0) {
+				this.taskAway = this.now;
+			} else if (this.now - this.taskAway > 360 && (this.now - this.taskAway > 700 || !Battle.watched(s, at.at()) && !Battle.watched(s, a.pos()))) {
 				// (No way there, or none that is found: nobody has to wait for that.)
 				a.at(at);
 				this.taskAway = 0;

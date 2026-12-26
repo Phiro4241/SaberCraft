@@ -281,6 +281,7 @@ public final class Body {
 				this.vy = 0.0;
 				this.highest = Double.NaN;
 				this.falling = 0;
+				this.hung = 0;
 				return false;
 			}
 
