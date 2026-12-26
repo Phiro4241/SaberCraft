@@ -11,7 +11,7 @@ expect at:m10.farewell
 stage m10.pages; skip; wait 40
 until chapter2.done 60
 expect done:m10
-wait 60
+wait 60; shot uR_quay; where
 # --- Free
 tp town.square; wait 100; look 0 0; shot uR_square; log free; folk
 tp town.quay; wait 60; look town.quay.lamp; shot uR_quay
