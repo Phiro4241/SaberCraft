@@ -340,7 +340,7 @@ final class Houses {
 		c.prop("curtain", 306.5, up + 0.7, 329.5, 0, 2);
 		pale(c, 8, 307.5, up + 1, 330.5);
 		c.mark("find.oldquay.1", 305.7, up, 330.0, 0);
-		c.mark("leap.oldquay.leap1", 307.5, F, 334.6, 180);
+		c.mark("leap.oldquay.leap1", 306.9, up, 331.8, 180);
 		c.mark("oldquay.house3", 312.4, F, 337.5, 90);
 		c.zone("in.oldquay.house3", x0, F - 1, z0, x1 + 1, top + 4, 334, true);
 	}

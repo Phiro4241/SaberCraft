@@ -507,7 +507,7 @@ public final class ArrivalFilm {
 			case GLASS -> RenderTypes.bannerPattern(InteriorScene.ATLAS);
 			case HOLO -> RenderTypes.entityTranslucentEmissive(InteriorScene.ATLAS);
 			// Phase 25: added light (see InteriorLight).
-			case LIGHT -> InteriorLight.TYPE;
+			case LIGHT -> InteriorLight.type();
 		};
 	}
 

@@ -28,6 +28,8 @@ public final class FogSea {
 	private static final int REACH = 3;
 	private static final Map<Long, List<AirFrame.Lamp>> FOUND = new HashMap<>();
 	private static final List<AirFrame.Lamp> NOW = new ArrayList<>();
+	/** The flames seen in this picture: the light of the map beside one shines from it. */
+	private static final List<Vec3> FLAMES = new ArrayList<>();
 	private static final List<AirFrame.Beast> VISITORS = new ArrayList<>();
 	private static int turn;
 
@@ -57,6 +59,13 @@ public final class FogSea {
 		beam(at, Vec3.ZERO, colour, strength, 0.0F);
 	}
 
+	/** A flame of a lamp is seen there (the planet's map); the cell with its light may lie over the lantern. */
+	public static void flame(Vec3 at) {
+		if (FLAMES.size() < 12) {
+			FLAMES.add(at);
+		}
+	}
+
 	/** A beam of light for this frame (world); opening: half its angle in degrees. */
 	public static void beam(Vec3 at, Vec3 way, int colour, double strength, float opening) {
 		BlockPos origin = OsmaraClient.origin();
@@ -75,6 +84,7 @@ public final class FogSea {
 	static void clear() {
 		FOUND.clear();
 		NOW.clear();
+		FLAMES.clear();
 		VISITORS.clear();
 	}
 
@@ -163,12 +173,22 @@ public final class FogSea {
 
 			// (They come and go softly at the edge of what is counted.)
 			float fade = (float) Mth.clamp((62.0 - Math.sqrt(away(l, frame))) / 14.0, 0.0, 1.0);
-			frame.lamps.add(new AirFrame.Lamp(l.x(), l.y(), l.z(), l.strength() * fade, l.colour(), 0.0F, 0.0F, 0.0F, 0.0F));
+			Vec3 at = new Vec3(l.x(), l.y(), l.z());
+
+			for (Vec3 there : FLAMES) {
+				if (Math.hypot(there.x - at.x, there.z - at.z) < 1.0 && Math.abs(there.y - at.y) < 2.6) {
+					at = there;
+					break;
+				}
+			}
+
+			frame.lamps.add(new AirFrame.Lamp(at.x, at.y, at.z, l.strength() * fade, l.colour(), 0.0F, 0.0F, 0.0F, 0.0F));
 		}
 
 		frame.beasts.addAll(VISITORS);
 		ambient(frame);
 		NOW.clear();
+		FLAMES.clear();
 		VISITORS.clear();
 	}
 

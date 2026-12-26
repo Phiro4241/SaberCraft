@@ -18,6 +18,7 @@ $ride.close = Haarscharf | That was close
 # Races.
 $race.go = Los | Go
 $race.place = Platz %s/%s | Place %s/%s
+$race.lap = Runde %s/%s | Lap %s/%s
 $race.missed = Tor verpasst. Fahr zurück. | You missed a gate. Turn around.
 $race.giveup = Aufgeben | Give up
 $race.won = Gewonnen | You win

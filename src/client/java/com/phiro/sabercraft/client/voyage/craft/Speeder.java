@@ -167,8 +167,12 @@ public final class Speeder {
 
 	/** Only a shape of light: the ghost of a ride. */
 	public static void ghost(MeshBuilder b, float seconds) {
+		ghost(b, 0x7CE8FF, seconds);
+	}
+
+	public static void ghost(MeshBuilder b, int light, float seconds) {
 		float pulse = 0.34F + 0.06F * (float) Math.sin(seconds * 4.0);
-		b.layer(Layer.LIGHT).fullBright().twoSided(true).colour(shade(0x7CE8FF, pulse * 0.45F));
+		b.layer(Layer.LIGHT).fullBright().twoSided(true).colour(shade(light, pulse * 0.45F));
 		int[] pale = {com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE};
 		Loft.skin(b, 4.0F, pale, 1, 0, 6, true, KEEL);
 		Loft.skin(b, 4.0F, pale, 1, 0, 6, true, Loft.moved(FLOAT, 1.0F, 0.62F, 0.0F, 0.0F));
@@ -176,9 +180,16 @@ public final class Speeder {
 		b.fit(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE);
 		Loft.drum(b, 0.0F, 0.70F, -1.56F, -0.70F, 0.27F, 0.31F, 8, true, true);
 		b.box(-0.20, 0.70, -0.42, 0.20, 1.24, -0.12).box(-0.13, 1.28, -0.38, 0.13, 1.54, -0.12);
-		b.colour(shade(0x7CE8FF, pulse));
+		b.colour(shade(light, pulse));
 		b.pipe(0.02F, 4, 0.0F, 0.67F, -1.3F, 0.0F, 0.62F, 0.4F, 0.0F, 0.90F, 1.86F, 0.0F, 0.34F, 1.1F, 0.0F, 0.16F, -0.3F, 0.0F, 0.34F, -1.36F);
 		b.twoSided(false).layer(Layer.SOLID).worldLight().white();
+	}
+
+	/** The lamp at the bow of such a light: seen from far away. */
+	public static void ghostLamp(MeshBuilder b, float seconds) {
+		float flicker = 0.9F + 0.1F * (float) Math.sin(seconds * 9.0) * (float) Math.sin(seconds * 5.3);
+		Loft.halo(b, 0.0F, 0.965F, 1.34F, 0.55F, shade(0xFFC070, 0.9F * flicker));
+		Loft.halo(b, 0.0F, 0.965F, 1.34F, 1.9F, shade(0xFFA048, 0.42F * flicker));
 	}
 
 	/** The fire of the drum and of the pipes. */

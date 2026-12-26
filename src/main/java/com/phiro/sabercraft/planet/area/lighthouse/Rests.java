@@ -177,14 +177,15 @@ public final class Rests {
 
 		c.prop("bollard", 441.6, 79, 226.3, 30, 2);
 		Building.lamp(c, "cairn_lamp", 442.8, 79, 225.0, 0, 3);
-		c.mark("leap.lighthouse.leap1", 451.5, 78, 226.5, 90);
+		c.mark("leap.lighthouse.leap1", 443.6, 79, 226.6, 90);
 		c.mark("find.lighthouse.4", 442.5, 79, 226.5, 90);
 		// A shelf in the cave's wall, four blocks up.
 		rock.cave(466.5, 95, 235.6, 2.6, 2.6, 2.0, 0.1);
+		rock.cave(466.3, 92, 238.0, 2.0, 5.6, 2.6, 0.1);
 		c.fill(465, 94, 234, 468, 94, 236, (x, y, z) -> c.open(x, y, z) && c.get(x, y + 1, z).isAir() ? rock.like(x, y, z) : null);
 		c.prop("nest_big", 466.6, 95, 235.2, 0, 1);
 		c.set(465, 98, 235, OsmaraBlocks.KELPSTONE_LIT);
-		c.mark("leap.lighthouse.leap2", 465.5, 91, 239.6, 180);
+		c.mark("leap.lighthouse.leap2", 467.5, 95, 236.5, 180);
 		c.mark("find.lighthouse.5", 466.5, 95, 236.5, 180);
 		// Beside the way.
 		c.prop("chest", 472.8, 102, 240.9, 180, 1);

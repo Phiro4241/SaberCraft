@@ -32,7 +32,7 @@ import com.phiro.sabercraft.SaberCraft;
  * + [ch1.trust.hale] Wegen Hale. | Because of Hale.      (+ is offered once only)
  * sefa: Trag dich ein. | Sign the book.       (goes on here after an answer without a target)
  * -&gt; END
- * &#64;joke
+ * &#64;joke                                      (right before answers: these are offered again, under whatever was said last)
  * sefa^: Sehr witzig. | Very funny.           (^ over the comlink)
  * ~: Sie schreibt lange. | She writes for a long time.   (a stage direction)
  * [credits&gt;=40] sefa: ...                    (said only if that holds)
@@ -44,7 +44,8 @@ import com.phiro.sabercraft.SaberCraft;
  * [done:m4] Hast du die Feste gesehen? | Seen the fort?
  * </pre>
  *
- * A line that begins with {@code |} is the English of the line before it. Every text becomes the
+ * Answers stand under the last of several ways to say a line ({@code [a] ..}, {@code [!a] ..}) and are offered
+ * whichever of them is said. A line that begins with {@code |} is the English of the line before it. Every text becomes the
  * translation key {@code sabercraft.v.<key>}, the lines of a conversation
  * {@code sabercraft.v.<conversation>.<line>} and their answers {@code ....<line>.<answer>}.
  */
@@ -88,9 +89,14 @@ public final class Script {
 	}
 
 	/** A conversation (or a pool of calls, its name beginning with {@code ~}). */
-	public record Talk(String id, List<Step> steps, Map<String, Integer> labels) {
+	public record Talk(String id, List<Step> steps, Map<String, Integer> labels, java.util.Set<String> asks) {
 		public String key(int line) {
 			return PREFIX + this.id + "." + line;
+		}
+
+		/** Whether a label stands between a line and its answers: going there means to ask the same again. */
+		public boolean asks(String label) {
+			return this.asks.contains(label);
 		}
 	}
 
@@ -174,6 +180,7 @@ public final class Script {
 		private @Nullable String id;
 		private List<Step> steps = new ArrayList<>();
 		private Map<String, Integer> labels = new HashMap<>();
+		private java.util.Set<String> asks = new java.util.HashSet<>();
 		private int says;
 
 		Reader(String file) {
@@ -234,6 +241,7 @@ public final class Script {
 				this.id = line.substring(2).strip();
 				this.steps = new ArrayList<>();
 				this.labels = new HashMap<>();
+				this.asks = new java.util.HashSet<>();
 				this.says = 0;
 
 				if (this.id.isEmpty() || this.id.contains(" ")) {
@@ -327,6 +335,7 @@ public final class Script {
 				throw new IllegalArgumentException("an answer without a line before it");
 			}
 
+			this.back();
 			Cond when = Cond.ALWAYS;
 
 			if (line.startsWith("[")) {
@@ -357,6 +366,23 @@ public final class Script {
 			say.answers.add(new Answer(number, once, when, target, commands));
 		}
 
+		/** A label between a line and its answers leads back to that line (to the first of several ways to say it). */
+		private void back() {
+			int line = this.steps.size() - 1;
+
+			while (line > 0 && this.steps.get(line) instanceof Say say && say.when != Cond.ALWAYS && this.steps.get(line - 1) instanceof Say before && before.when != Cond.ALWAYS
+					&& before.answers.isEmpty()) {
+				line--;
+			}
+
+			for (Map.Entry<String, Integer> label : this.labels.entrySet()) {
+				if (label.getValue() == this.steps.size()) {
+					label.setValue(line);
+					this.asks.add(label.getKey());
+				}
+			}
+		}
+
 		private void text(String key, String both) {
 			int bar = both.indexOf('|');
 
@@ -380,7 +406,7 @@ public final class Script {
 
 		private void close() {
 			if (this.id != null) {
-				if (TALKS.put(this.id, new Talk(this.id, List.copyOf(this.steps), Map.copyOf(this.labels))) != null) {
+				if (TALKS.put(this.id, new Talk(this.id, List.copyOf(this.steps), Map.copyOf(this.labels), java.util.Set.copyOf(this.asks))) != null) {
 					this.problem("conversation twice: " + this.id);
 				}
 			}

@@ -238,7 +238,7 @@ public final class VoyageHud implements HudElement {
 	private static void goals(GameInk ink, float partial, float time) {
 		CompoundTag quest = tracked();
 
-		if (quest == null || quest.getStringOr("goal", "").isEmpty()) {
+		if (quest == null || quest.getStringOr("goal", "").isEmpty() || com.phiro.sabercraft.client.voyage.vehicle.RideGame.busy()) {
 			HudArt.noGoals();
 			return;
 		}

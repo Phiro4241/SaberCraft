@@ -43,7 +43,7 @@ public final class Shops implements Feature {
 
 	private static final Map<String, List<Ware>> TRADERS = new LinkedHashMap<>();
 	/** What the landlord knows: the text {@code rumour.<n>}, and when it is no news any more. */
-	private static final String[] RUMOURS = {"!at.gauge9", "!at.cove", "!got.lamp.3", "!look.town.roof.garden", "!look.farms.table2", "!got.crystal.mute", "!got.crystal.white", "!got.shell.9"};
+	private static final String[] RUMOURS = {"!at.gauge9", "!at.cove", "!got.lamp.3", "!look.town.roofs.3", "!look.farms.table2", "!got.crystal.mute", "!got.crystal.white", "!got.shell.9"};
 
 	static {
 		trader("nilo",

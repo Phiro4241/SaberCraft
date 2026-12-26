@@ -109,6 +109,8 @@ public final class Quest {
 		/** Where the marker is (null: none; what is to be done is found out by oneself). */
 		@Nullable Function<VoyageSession, @Nullable Vec3> goal;
 		String goalPlace = Where.PLANET;
+		/** Whoever it leads to ({@code @who}), or none: they speak of it before anything else. */
+		String goalWho = "";
 		/** Its text on the screen ({@code goal.<quest>.<stage>}), or none. */
 		boolean silent;
 		@Nullable Consumer<VoyageSession> enter;
@@ -159,6 +161,7 @@ public final class Quest {
 		public Stage goal(String where) {
 			if (where.startsWith("@")) {
 				String key = where.substring(1);
+				this.goalWho = key;
 				this.goal = session -> {
 					Actor actor = session.actor(key);
 					return actor == null || !actor.place.equals(session.place()) ? null : actor.pos().add(0.0, actor.height * actor.scale + 0.4, 0.0);
@@ -273,6 +276,11 @@ public final class Quest {
 		public Stage held() {
 			this.travel = false;
 			return this;
+		}
+
+		/** Whether one may go where one likes meanwhile. */
+		public boolean travels() {
+			return this.travel;
 		}
 
 		/** The residents stay at home while it goes on (the quest has the town to itself). */

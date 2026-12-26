@@ -1,0 +1,102 @@
+# What people say once the side quests four to six are over. (Phase 34)
+
+== r.sefa.counts
+[done:s5, s5.counts] <<about sefa 4>>
+sefa: Im Büro steht ein Empfänger, den seit Jahren keiner anfasst. Er zählt. | There's a receiver in the office nobody has touched in years. It's counting.
+* Stört dich das? | Does that bother you?
+* Schalt ihn doch aus. | Then switch it off. -> off
+sefa: Zwei Boote waren im Nebel, ohne Gerät. Beide haben gesagt: Wir sind einfach der Zahl nach. | Two boats were out in the fog without instruments. Both of them said: we just followed the numbers.
+sefa: Ich habe eine Spalte dafür angelegt. Herkunft: unbekannt. Zweck: Anstand. | I've added a column for it. Origin: unknown. Purpose: decency.
+-> END
+@off
+sefa: Das tue ich. Jeden Abend. Und dann mache ich ihn wieder an und sage, es war jemand anderes. | I do. Every evening. And then I turn it back on and say it was somebody else.
+
+== r.hesk.sleeps
+[done:s5, s5.sleeps] <<about hesk 4>>
+hesk: Die Stimme im Salz ist verstummt. Vier Leute wollten von mir wissen, ob man sie wieder anmachen kann. | The voice in the salt has fallen silent. Four people wanted to know from me whether it could be turned back on.
+* Sie schläft. | She's asleep.
+* Und was hast du ihnen verkauft? | And what did you sell them?
+hesk: „Sie schläft.“ Zu zwei Credits. Es ist das erste Mal, dass jemand bei mir für eine gute Nachricht bezahlt. | "She's asleep." Two credits apiece. It's the first time anyone has paid me for good news.
+
+== r.hesk.relief
+[done:s5, s5.relief] <<about hesk 4>>
+hesk: Man sieht dich abends im Süden. Mit einem Brettspiel. | You've been seen down south in the evenings. With a board game.
+* Ich spiele Schach. | I play chess.
+* Vier Augen, ja? | Four eyes, eh?
+hesk: Gegen wen, frage ich nicht. Ich frage nur, wer gewinnt. | I'm not asking against whom. I'm only asking who's winning.
+
+== r.nilo.crab
+[s6.c.done] <<about nilo 4>>
+nilo: Es gibt jetzt Suppe für eins mehr. Acht Beine, keine Manieren, aber es zahlt. | There's soup for one more these days. Eight legs, no manners, but it pays.
+* Womit? | With what?
+* Und Bexa? | And Bexa? -> bexa
+nilo: Mit meinen eigenen Münzen. Die lagen neun Jahre im Brunnen. Ich nenne das Umsatz. | With my own coins. They'd been in the well for nine years. I call that turnover.
+-> END
+@bexa
+[!done:m8] nilo: Füttert es auch. Wir wissen es beide nicht voneinander. Es wird langsam rund. | She feeds it, too. Neither of us knows about the other. It's getting rather round.
+[done:m8] nilo: Sie sagt, ich gebe ihm zu viel. Ich sage, sie gibt ihm zu viel. Es sagt nichts. | She says I give it too much. I say she gives it too much. It says nothing.
+
+== r.bexa.bucket
+[s6.c.done, !s6.c.bucket] <<about bexa 4>>
+bexa: Der Eimer steht wieder bei mir. | The bucket's back with me.
+* Und? | And?
+* Was tust du hinein? | What do you put in it? -> in
+bexa: Nichts und. Er steht. Schief. | Nothing "and". It's standing there. Crooked.
+-> END
+@in
+bexa: Was ich nicht verkaufe. Bis jetzt ist er leer. | Whatever I'm not selling. So far it's empty.
+~: Es liegt ein Löffel darin. | There is a spoon in it.
+
+== r.denn.greets
+[s6.d.loop] <<about denn 4>>
+denn: Ich grüße es jetzt. Morgens und abends. | I say hello to it now. Mornings and evenings.
+* Grüßt es zurück? | Does it say hello back?
+* Nach Vorschrift? | By the book?
+denn: „Keine besonderen Vorkommnisse.“ So was Nettes hat mir im Dienst noch keiner gesagt. | "Nothing to report." It's the nicest thing anyone has ever said to me on duty.
+
+# --- Overheard -------------------------------------------------------------------------------------------------------
+
+== x.counts
+[done:s5, s5.counts] <<chat any any - 18-23>>
+a: Machst du das Radio aus? | Are you switching the radio off?
+b: Sie ist erst bei vierzig. | She's only up to forty.
+a: Und dann? | And then?
+b: Dann ist jemand zu Hause. | Then somebody's home.
+
+== x.sleeps
+[done:s5, s5.sleeps] <<chat any any - 18-23>>
+a: Es ist so still im Radio. | It's so quiet on the radio.
+b: Die mit den Zahlen ist weg. | The one with the numbers is gone.
+a: Hast du der etwa zugehört? | You didn't actually listen to that?
+b: Nein. Nie. ... Bis neunundzwanzig. | No. Never. ... Up to twenty-nine.
+
+== x.change
+[s6.c.done] <<chat any any quarter.market 7-20>>
+a: Hat der Brunnen dich gerade angefaucht? | Did the well just hiss at you?
+b: Er hat mir rausgegeben. | It gave me my change.
+
+== x.waves
+[done:s6, s6.a.dock] <<chat docker any quarter.quay,quarter.dock 7-20>>
+a: Der Neue am Dock winkt, als käme gleich ein Schiff. | The new one at the dock waves as if a ship were about to come in.
+b: Gestern kam eins. | One did, yesterday.
+a: Und? | And?
+b: Er hat geweint. Sehr ordentlich. Mit beiden Lampen. | He cried. Very neatly. With both lamps.
+
+== x.snores
+[s6.b.free] <<chat any any - ->>
+a: Hinten im Rippental heult nachts wieder etwas. | Something's howling out in Rib Valley again at night.
+b: Das ist kein Heulen. Das ist Schnarchen. | That's not howling. That's snoring.
+
+== x.stopped
+[done:s4] <<chat any any quarter.quay,quarter.dock 7-20>>
+a: Auf der Tafel an den Bögen steht jetzt, dass einer angehalten hat. | The board out by the arches now says that somebody stopped.
+b: Das ist doch keine Zeit. | That's not a time.
+a: Sag das mal Juna. | You go and tell Juna that.
+b: Nein. | No.
+
+== x.lantern
+[s6.d.loop] <<chat any any - 7-22>>
+a: Die Laterne da hat mit mir geredet. | That lantern just talked to me.
+b: Was hat sie gesagt? | What did it say?
+a: Dass nichts los ist. | That nothing's going on.
+b: Endlich mal Nachrichten, denen man trauen kann. | Finally, news you can trust.

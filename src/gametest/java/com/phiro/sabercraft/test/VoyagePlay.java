@@ -58,11 +58,13 @@ import com.phiro.sabercraft.voyage.Where;
  * talking [seconds]                    waits until a conversation begins
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
+ * aims look.town.well                  fails unless the player points at that thing now (or the end of its name: aims .well)
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * monkey 8 [seed]                      somebody plays who listens to nobody: walks, jumps, strikes, answers anything, skips, for so many seconds
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * smash s6.probe 12 cond               strikes at that thing, wherever it goes, at most so often, until the condition holds
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
  * hold w ctrl / release w / release    keys (or mouse1, mouse2) held until they are let go; release alone: all of them
@@ -221,7 +223,8 @@ public final class VoyagePlay {
 			case "at" -> {
 				double x = number(words, 1, 0);
 				double z = number(words, 3, 0);
-				double y = words[2].startsWith("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05 : number(words, 2, 0);
+				// (Layers lie up to one and a half blocks over the last whole block: whoever stood on that stood in the ground.)
+				double y = words[2].startsWith("~") ? Math.max(OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05, com.phiro.sabercraft.voyage.Ground.at(x, z) + 0.05) : number(words, 2, 0);
 				this.server(s -> {
 					double floor = words[2].length() > 1 && words[2].startsWith("~") ? s.ways(Where.PLANET).floor(x, Double.parseDouble(words[2].substring(1)), z, 6.0) : Double.NaN;
 					Where there = Where.map(x, Double.isNaN(floor) ? y : floor, z, (float) number(words, 4, 0));
@@ -273,14 +276,24 @@ public final class VoyagePlay {
 				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
 				String spot = !first.endsWith("*") ? first : this.<String>compute(s -> s.actors().stream().map(x -> x.key)
 						.filter(x -> x.startsWith(first.substring(0, first.length() - 1))).findFirst().orElse(first));
+				boolean far = this.<Boolean>compute(s -> s.spot(spot) != null && !s.near(s.spot(spot).at, s.spot(spot).reach + s.spot(spot).radius + 1.5));
 				this.context.runOnClient(client -> VoyageClient.send("use", spot));
 				this.pause(4);
+
+				if (far) {
+					throw new AssertionError("too far away");
+				}
 			}
 			case "answer" -> {
 				int answer = (int) number(words, 1, 1) - 1;
 				this.say(answer);
 			}
-			case "next" -> this.say(-1);
+			case "next" -> {
+				// (Where answers are offered one of them has to be taken.)
+				if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk && talk.answersForTest() == 0)) {
+					this.say(-1);
+				}
+			}
 			case "through" -> this.through(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
 			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));
@@ -292,6 +305,16 @@ public final class VoyagePlay {
 			case "shots" -> this.shots(first, (int) number(words, 2, 2));
 			case "skip" -> this.skip();
 			case "sees" -> this.sees(words);
+			case "aims" -> {
+				String at = this.context.computeOnClient(client -> {
+					var target = com.phiro.sabercraft.client.voyage.VoyageInput.target(client, 1.0F);
+					return target == null ? "nothing" : target.thing() != null ? target.thing().id() : target.actor() == null ? "?" : "somebody";
+				});
+
+				if (!at.endsWith(first)) {
+					throw new AssertionError("points at " + at);
+				}
+			}
 			case "reel" -> this.reel(first, (int) number(words, 2, 40));
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
 					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
@@ -345,6 +368,19 @@ public final class VoyagePlay {
 				}
 			}
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+			case "smash" -> {
+				for (int i = 0; i < Integer.parseInt(words[2]) && !this.test(words[3]); i++) {
+					this.command("by " + first + " 1.6");
+					this.context.waitTicks(3);
+					this.command("look @" + first);
+					this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+					this.context.waitTicks(14);
+				}
+
+				if (!this.test(words[3])) {
+					throw new AssertionError("it holds: " + first);
+				}
+			}
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			case "hud" -> this.context.runOnClient(client -> {
 				if (client.gui.hud.isHidden() == first.equals("on")) {
@@ -361,6 +397,18 @@ public final class VoyagePlay {
 					s.tp(at);
 				}
 			});
+			case "reach" -> {
+				try {
+					this.until("at:" + first, (int) (number(words, 2, 10.0) * 20.0));
+				} catch (AssertionError e) {
+					// (Noted as a mistake, but what comes after it can still be looked at.)
+					this.server(s -> {
+						int dot = first.indexOf('.');
+						s.go(first.substring(0, dot), first.substring(dot + 1));
+					});
+					throw e;
+				}
+			}
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "loose" -> this.loose = first.equals("on");
@@ -674,6 +722,11 @@ public final class VoyagePlay {
 				}
 			}
 
+			// (Also the ones that are not written yet.)
+			for (int i = 1; quest == null && i <= 10; i++) {
+				progress.quests.put("m" + i, "done");
+			}
+
 			if (quest != null) {
 				if (quest.get(stage.substring(dot + 1)) == null) {
 					throw new IllegalArgumentException("no stage " + stage);
@@ -771,6 +824,35 @@ public final class VoyagePlay {
 					}
 				});
 			}
+			// ride lap a 2 kesh twin: one race on a course with so many rounds, driven by itself; tells everybody's times.
+			case "lap" -> {
+				java.util.List<String> rivals = java.util.List.of(words).subList(4, words.length);
+				this.server(s -> com.phiro.sabercraft.voyage.Vehicles.race(s, com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), rivals,
+						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
+				this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
+			}
+			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end.
+			case "drive" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps((int) number(words, 3, 1)), number(words, 4, 1.0), number(words, 5, 200));
+			// ride trail 0.7 60 x z x z ...: along these points at that share of the speed one can go, for so many seconds at most.
+			case "trail" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.through("trail", java.util.Arrays.stream(words, 4, words.length).mapToDouble(Double::parseDouble).toArray()), number(words, 2, 0.7),
+					number(words, 3, 60));
+			// ride log 5: where it is and how fast, without a hand on it, for so many seconds.
+			case "log" -> {
+				for (int i = 0; i < number(words, 2, 5) * 20.0; i++) {
+					String here = this.context.computeOnClient(client -> {
+						var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+						Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+						return b == null ? "none" : String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f yaw %.0f speed %.3f hit %.2f land %b", b.x - corner.x, b.y - corner.y, b.z - corner.z, b.yaw, b.speed(), b.hit,
+								client.level.hasChunksAt((int) b.x - 6, (int) b.z - 6, (int) b.x + 6, (int) b.z + 6));
+					});
+
+					if (i % 4 == 0) {
+						SaberCraft.LOGGER.info("PLAY rides: {} at {}", here, this.compute(s -> s.pos().toString()));
+					}
+
+					this.context.waitTick();
+				}
+			}
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			default -> throw new IllegalArgumentException("no such ride");
@@ -825,6 +907,53 @@ public final class VoyagePlay {
 		} catch (ReflectiveOperationException e) {
 			throw new IllegalStateException(e);
 		}
+	}
+
+	/** Drives along a course as somebody would who knows it: looks ahead, boosts where it is straight. skill 1: well, less: brakes more. */
+	private void drive(com.phiro.sabercraft.voyage.vehicle.Course course, double skill, double seconds) {
+		double[] along = {0.0};
+		boolean[] rode = {false};
+
+		for (int i = 0; i < seconds * 20.0; i++) {
+			String state = this.compute(s -> !com.phiro.sabercraft.voyage.Vehicles.playing(s) ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
+
+			boolean trail = course.name.equals("trail");
+
+			if (!trail && state.equals("over") && (rode[0] || i > 160) || trail && along[0] > course.length() - 3.0) {
+				break;
+			}
+
+			rode[0] |= !state.equals("over");
+			double[] told = {trail ? -1.0 : this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? -1.0 : com.phiro.sabercraft.voyage.Vehicles.race(s).along())};
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null) {
+					return;
+				}
+
+				Vec3 here = b.pos().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+				// (The race knows it best: whoever missed a gate has been put back.)
+				along[0] = course.follow(here, told[0] < 0.0 ? along[0] : told[0]);
+				Vec3 aim = course.at(Math.min(course.length(), along[0] + 2.5 + b.speed() * 5.0));
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(aim.x - here.x), aim.z - here.z)) - b.yaw);
+				double bend = course.bend(along[0]);
+				double top = net.minecraft.util.Mth.clamp(1.9 - bend / 60.0, 0.55, 2.0) * skill;
+				boolean go = b.speed() < top;
+				boolean boost = bend < 26.0 * skill && Math.abs(off) < 14.0 && b.speed() < top;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(go, b.speed() > top + 0.3, off < -3.0F, off > 3.0F, false, false, boost);
+			});
+
+			if (trail && i % 40 == 0) {
+				SaberCraft.LOGGER.info("PLAY drives: {} at {}", this.context.computeOnClient(client -> String.format(java.util.Locale.ROOT, "%.0f of %d", along[0], course.length())), this.compute(s -> s.pos().toString()));
+			} else if (i % 200 == 0) {
+				SaberCraft.LOGGER.info("PLAY drives: {}", state);
+			}
+
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
 	}
 
 	/** ride along seconds x z x z ...: steers from point to point with the keys. */
@@ -904,6 +1033,10 @@ public final class VoyagePlay {
 		return this.compute(s -> {
 			if (at.startsWith("@")) {
 				var actor = s.actor(at.substring(1));
+
+				if (actor == null && s.spot(at.substring(1)) != null) {
+					return s.world(s.spot(at.substring(1)).at);
+				}
 
 				if (actor == null) {
 					throw new IllegalArgumentException("nobody named " + at);
@@ -1028,6 +1161,7 @@ public final class VoyagePlay {
 				throw new AssertionError("nobody speaks");
 			}
 
+			SaberCraft.LOGGER.info("PLAY says {}, {} answers{}", talk.keyForTest(), talk.answersForTest(), answer < 0 ? "" : ": number " + (answer + 1));
 			talk.goForTest(answer);
 		});
 
@@ -1074,6 +1208,12 @@ public final class VoyagePlay {
 			} else {
 				int pick = (int) number(words, turn, 1);
 				turn++;
+
+				if (pick == 0) {
+					// (Stops at this question.)
+					return;
+				}
+
 				this.say(Math.clamp(pick, 1, answers) - 1);
 			}
 		}

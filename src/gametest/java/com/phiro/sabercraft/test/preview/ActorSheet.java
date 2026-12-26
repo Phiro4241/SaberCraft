@@ -257,7 +257,7 @@ final class ActorSheet {
 		String[] f = (spec.contains("*") ? spec.substring(0, spec.indexOf('*')) : spec).split(",", -1);
 		float[] n = new float[8];
 
-		for (int i = 5; i < f.length; i++) {
+		for (int i = 5; i < Math.min(13, f.length); i++) {
 			n[i - 5] = Float.parseFloat(f[i]);
 		}
 
@@ -265,6 +265,7 @@ final class ActorSheet {
 		actor.held = f[2].equals("-") ? "" : f[2].isEmpty() ? actor.held : f[2];
 		actor.pose = f[3].isEmpty() ? actor.pose : Actor.Pose.valueOf(f[3]);
 		actor.progress = f.length > 12 ? n[7] : 0.0F;
+		actor.state = f.length > 14 ? Integer.parseInt(f[14]) : actor.state;
 		actor.yaw = n[3];
 		actor.head = n[3] + n[5];
 		actor.headPitch = n[6];
@@ -288,6 +289,7 @@ final class ActorSheet {
 		actor.view.y = n[1];
 		actor.view.z = n[2];
 		actor.view.pitch = n[4];
+		double size = f.length > 13 ? Double.parseDouble(f[13]) : 1.0;
 		actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
 			float[] xyz = new float[12];
 			float[] uv = new float[8];

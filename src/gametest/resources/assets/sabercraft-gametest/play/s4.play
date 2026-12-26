@@ -1,0 +1,59 @@
+# Side quest 4 from the first flag to the last board: lost once, bet, a key pocketed, the light followed, somebody told.
+enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,credits=60
+done m1 m2 m3
+loose on; quick window; wait 40; hour 11
+run start s4
+expect at:s4.a
+at 361.5 ~ 303 -135 12; wait 60
+shot s4_a_people
+cam 372 68 300 100 18; wait 5; shot s4_a_row; cam off
+by s4.board.a 2.2; use s4.board.a; wait 40; cam wilds.race.a 0.4 1.4 3; wait 3; shot s4_a_board; cam off
+by nilo
+talk nilo; through 2; expect s4.bet=20
+by kesh; talk kesh; through 1
+by twin; talk twin; through 1
+by juna; talk juna; through 1 2 3
+wait 10; shots s4_row_a 1
+wait 30; shot s4_a_grid
+ride drive a 3 1.0 260
+reach s4.afin 30
+wait 40; shot s4_a_home; wait 30; through 1
+reach s4.b 25
+# the second: advice, somebody behind a rock, a key
+at 602 ~ 455 -130 10; wait 60; shot s4_b_people
+by juna; talk juna; shot s4_b_juna; through 1 1 2
+by twin; talk twin; through 1
+at 556 ~ 322 150 5; wait 60; shot s4_b_rock
+by twin2; wait 10; shot s4_b_twin2; talk twin2; through 2 1 1; wait 10; expect s4.twin.key
+quit; wait 30; again; wait 60; expect at:s4.b,s4.twin.key
+at 602 ~ 455 -130 10; wait 40; by kesh; talk kesh; through 1
+# (she has something to say about the fort first)
+by juna; talk juna; through 1 1; wait 20; talk juna; through 1
+shots s4_row_b 1; wait 40; shot s4_b_grid
+ride drive b 2 1.0 260
+reach s4.bfin 30; wait 40; shot s4_b_home; heard 10; through 1
+reach s4.c 25; expect paint.7
+# the third, by night
+hour 15; at 431 ~ 458 40 8; wait 60; shot s4_c_day; by juna; talk juna; through 1
+reach s4.cdusk 10; wait 90; shot s4_c_dusk; by juna; talk juna; shot s4_c_box; through 2 1
+shots s4_row_c 1; wait 40; shot s4_c_grid
+ride drive c 2 1.0 100; shot s4_c_ride
+ride drive c 2 1.0 200
+reach s4.cfin 30; wait 40; shot s4_c_home; heard 10; through 1 1 1
+reach s4.light 10; wait 70; shot s4_light1
+ride trail 1 40 504 738 520 737 536 739 552 740.5 564 741.5; shot s4_light2
+ride trail 1 40 564 741.5 575 742.6 585 740.5 593 736 606 733; shot s4_light3
+ride trail 1 40 606 733 620 734 632 737 646 737.4 658 736.8 668 734.7; shot s4_light4
+ride trail 1 40 668 734.7 678 732.5 686.5 728.6 693.4 722.2 697 713.5 697.6 704 698 695.5; shot s4_light5
+reach s4.boats 30; wait 50; shot s4_boats
+by juna; talk juna; through 1; wait 5
+at 709 ~ 692 -85 12; wait 30; shot s4_ring
+by s4.look.place 2; look @s4.look.place; wait 5; shot s4_place; use s4.look.place; wait 60; shot s4_place2
+by s4.look.lamp 2; use s4.look.lamp; wait 60; shot s4_lamp
+by s4.look.can 2; use s4.look.can; wait 60; shot s4_can
+talking 60; shot s4_kesh; through 1 1 1 1 1 1; wait 5
+shots s4_walks 3
+reach s4.board 30; shots s4_board 2; talking 40; shot s4_board_talk; through 1 1 1; wait 40; shot s4_done
+expect done:s4,paint.6,up.speeder.fin
+ui book; wait 10; shot s4_book; ui close
+at 431 ~ 458 40 8; hour 12; wait 60; shot s4_after; by s4.read.c; use s4.read.c; wait 30; shot s4_after_board

@@ -27,6 +27,7 @@ final class WildsModels {
 		PropModels.add("w_coral_big", Kit.of(WildsModels::coralBig));
 		PropModels.add("w_lily", Kit.of(WildsModels::lily));
 		PropModels.add("w_lying", Kit.of(WildsModels::lying));
+		PropModels.add("w_boots", Kit.of(WildsModels::boots));
 		PropModels.add("w_drift", Kit.of(WildsModels::drift));
 		PropModels.add("w_stones", Kit.of(WildsModels::stones));
 		PropModels.add("w_boulder", Kit.of(WildsModels::boulder));
@@ -478,6 +479,36 @@ final class WildsModels {
 		} else if (kind == 5) {
 			brain(k, 0.3, -0.2, 0.17, CORAL[Math.floorMod(k.v / 8, 5)], 1);
 		}
+	}
+
+	/** Two prints of boots, one step long, walking along z. v % 2: 0 a pair, 1 two left ones. */
+	private static void boots(Kit k) {
+		for (int foot = 0; foot < 2; foot++) {
+			double side = foot == 0 ? 1 : -1;
+			double shape = k.kind(2) == 1 ? 1 : side;
+			k.at(0.15 * side, 0.02, -0.36 * side, 5 * side + 5 * (k.r(foot) - 0.5));
+			k.mat(CommonTiles.PAINT, 0xFF45362C);
+			sole(k, shape, 0.0, new double[][] {{-0.055, -0.03}, {0.055, -0.03}, {0.085, 0.07}, {0.08, 0.17}, {0.03, 0.24}, {-0.035, 0.225}, {-0.07, 0.14}, {-0.068, 0.05}});
+			sole(k, shape, 0.0, new double[][] {{-0.055, -0.19}, {0.055, -0.19}, {0.062, -0.07}, {-0.06, -0.07}, {-0.062, -0.14}});
+			k.mat(CommonTiles.PAINT, 0xFF6E5A4A);
+
+			for (int bar = 0; bar < 3; bar++) {
+				double z = 0.03 + bar * 0.065;
+				sole(k, shape, 0.003, new double[][] {{-0.045, z}, {0.055, z}, {0.055, z + 0.02}, {-0.045, z + 0.02}});
+			}
+
+			k.end();
+		}
+	}
+
+	private static void sole(Kit k, double side, double y, double[][] line) {
+		java.util.List<Vector3f> points = new java.util.ArrayList<>();
+
+		for (double[] p : line) {
+			points.add(Kit.p(p[0] * side * 1.25, y, p[1] * 1.25));
+		}
+
+		k.poly(points, new Vector3f(0.0F, 1.0F, 0.0F));
 	}
 
 	/** The line of the last high water, four blocks of it, along x. */

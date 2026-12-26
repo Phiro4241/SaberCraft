@@ -38,6 +38,7 @@ final class Town {
 		town.terrace();
 		town.cistern();
 		town.streets();
+		town.arcade();
 	}
 
 	/** After them. */
@@ -95,16 +96,6 @@ final class Town {
 			this.c.set(x, HIGH + 1, 232, OsmaraBlocks.MASONRY.slab());
 		}
 
-		this.c.prop("bench_stone", 190.0, LOW, 228.5, 0, 1);
-		this.c.prop("bench_stone", 198.6, LOW, 228.5, 0, 2);
-		this.c.prop("kelp_pot", 186.5, LOW, 231.4, 0, 1);
-		this.c.prop("planter", 201.4, LOW, 230.0, 90, 1);
-		this.c.prop("notices", 192.6, LOW + 1.2, 228.5, 0, 3);
-		this.c.prop("tide_mark", 199.8, LOW + 1.0, 228.5, 0, 1);
-		this.c.prop("barrel_open", 201.3, LOW, 228.7, 0, 0);
-		Building.lamp(this.c, "lantern_hung", 189.0, LOW + 2, 230.0, 0, 0);
-		Building.lamp(this.c, "lantern_hung", 197.0, LOW + 2, 230.0, 0, 1);
-
 		for (int i = 0; i < 4; i++) {
 			this.c.prop("vines_wall", 188.9 + i * 4 + 0.6 * i % 1, HIGH - 1.4, 233.5, 0, i * 3);
 		}
@@ -131,6 +122,21 @@ final class Town {
 
 		this.c.set(204, HIGH + 1, 226, OsmaraBlocks.MASONRY.slab());
 		this.c.set(204, HIGH + 1, 231, OsmaraBlocks.MASONRY.slab());
+	}
+
+	/** What stands in the arcade; cleared once more, because the lane on the terrace above rests on pillars down to the ground. */
+	private void arcade() {
+		this.c.clear(186, LOW, 228, 201, LOW + 2, 231);
+		this.c.fill(185, LOW - 1, 228, 202, LOW - 1, 231, PAVING);
+		this.c.prop("bench_stone", 190.0, LOW, 228.5, 0, 1);
+		this.c.prop("bench_stone", 198.6, LOW, 228.5, 0, 2);
+		this.c.prop("kelp_pot", 186.5, LOW, 231.4, 0, 1);
+		this.c.prop("planter", 201.4, LOW, 230.0, 90, 1);
+		this.c.prop("notices", 192.6, LOW + 1.2, 228.5, 0, 3);
+		this.c.prop("tide_mark", 199.8, LOW + 1.0, 228.5, 0, 1);
+		this.c.prop("barrel_open", 201.3, LOW, 228.7, 0, 0);
+		Building.lamp(this.c, "lantern_hung", 189.0, LOW + 2, 230.0, 0, 0);
+		Building.lamp(this.c, "lantern_hung", 197.0, LOW + 2, 230.0, 0, 1);
 	}
 
 	/** The old cistern under the terrace: pillars in black water, a walk along it, a boat nobody rows. */
@@ -438,8 +444,10 @@ final class Town {
 		for (int i = 0; i < 8; i++) {
 			int z = 254 + i;
 			double feet = LOW + (i + 1) * 0.5;
+			// (Beside the school they leave its wall alone.)
+			int east = z <= 259 ? 197 : 199;
 
-			for (int x = 188; x <= 199; x++) {
+			for (int x = 188; x <= east; x++) {
 				this.c.clear(x, LOW, z, x, HIGH + 4, z);
 				int full = (int) Math.floor(feet);
 				this.c.fill(x, LOW - 1, z, x, full - 1, z, STONE);
@@ -449,7 +457,7 @@ final class Town {
 				}
 			}
 
-			for (int x : new int[] {187, 200}) {
+			for (int x : new int[] {187, east + 1}) {
 				this.c.fill(x, LOW - 1, z, x, HIGH - (i < 3 ? 2 : i < 6 ? 1 : 0), z, STONE);
 				this.c.set(x, HIGH - (i < 3 ? 1 : i < 6 ? 0 : -1), z, OsmaraBlocks.MASONRY.slab());
 			}

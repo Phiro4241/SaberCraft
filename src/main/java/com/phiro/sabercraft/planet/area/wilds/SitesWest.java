@@ -73,7 +73,7 @@ final class SitesWest {
 		int window = y + 13;
 		c.fill(20, window - 1, 487, 24, window - 1, 497, Make.LOW);
 		Make.passage(g, 22.0, window, 488.0, 23.5, window, 499.5, 1.3, 3.0);
-		c.mark("leap.w4", 20.0, y + 5, 481.0, 0);
+		c.mark("leap.w4", 20.6, y + 9, 485.0, 0);
 		c.prop("cushions", 23.2, window, 494.0, 0, 1);
 		c.prop("telescope", 24.0, window, 495.4, 0, 1);
 		Make.findAt(g, 36, 22.4, window, 492.4, 0);
@@ -81,7 +81,7 @@ final class SitesWest {
 		c.zone("in.wilds.boatcave", 18, y, 467, 43, y + 15, 491, true);
 		Make.lookAt(g, "boatcave", 31.0, y, 483.4, 180);
 		Make.lookAt(g, "boatcave.door", 32.4, y, 488.6, 0);
-		Make.look(g, "boatcave.outside", 33.4, 503.4, 170);
+		Make.look(g, "boatcave.outside", 33.6, 503.6, -80);
 		g.put("cairn", 36.0, 504.0, 0, 2);
 		g.take(32, 502, 3.0, 2);
 		Make.gulls(g, 7, 30.0, 504.0);
@@ -197,7 +197,7 @@ final class SitesWest {
 		c.prop("console", 44.6, deck, 652.0, -90, 3);
 		c.prop("chair_arm", 46.0, deck, 650.8, 90, 1);
 		c.prop("chair_arm", 46.0, deck, 653.2, 90, 2);
-		c.prop("photos", 48.94, deck + 1.4, 654.6, 90, 1);
+		c.prop("photos", 48.5, deck + 1.4, 654.6, 90, 1);
 		c.prop("doll", 45.9, deck + 0.5, 653.2, 90, 2);
 		Building.light(c, 46, deck + 2, 652, 8);
 		c.mark("find.w2", 47.4, deck, 654.6, 200);

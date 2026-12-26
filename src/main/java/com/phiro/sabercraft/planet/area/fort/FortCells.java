@@ -197,5 +197,7 @@ final class FortCells {
 		FortWalls.hatch(c, 392, Y, 121, Direction.NORTH);
 		c.fill(410, 88, 123, 410, 89, 123, Blocks.IRON_BARS);
 		Works.light(c, 400, 89, 123, 3);
+		// (Behind the bars: one sees that there are some.)
+		Works.light(c, 407, 89, 123, 13);
 	}
 }

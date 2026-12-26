@@ -349,7 +349,20 @@ juna: Zehn, wenn eine davon Bexa ist und keiner fragt. | Ten, if one of them is 
 @off
 juna: Hätte ich. Die Luke war offen, der Tank war voll. | I could have. The hatch was open, the tank was full.
 ~: Sie sieht auf ihre Hände. | She looks at her hands.
-juna: Dann hat jemand geschrien, und ich bin halt umgedreht. Papa ist wahrscheinlich auch nur umgedreht. <<set res.juna.turned>> | Then somebody screamed, and I just turned round. I suppose Dad just turned round too.
+[!done:s4] juna: Dann hat jemand geschrien, und ich bin halt umgedreht. Papa ist wahrscheinlich auch nur umgedreht. <<set res.juna.turned>> | Then somebody screamed, and I just turned round. I suppose Dad just turned round too.
+[done:s4] juna: Dann hat jemand geschrien, und ich bin halt umgedreht. Liegt wohl in der Familie. <<set res.juna.turned>> | Then somebody screamed, and I just turned round. Must run in the family.
+
+== r.juna.monday
+[done:s4] <<about juna 7>>
+juna: Montag war ich draußen. Kesh auch. Er hat die Laterne gefüllt, und ich hab ihm gesagt, dass er's falsch macht. | I was out there on Monday. So was Kesh. He filled the lantern, and I told him he was doing it wrong.
+* Macht er es falsch? | Is he doing it wrong?
+* Was hat er gesagt? | What did he say? -> said
+juna: Nein. Er macht das ganz ordentlich. | No. He's really quite good at it.
+-> laughs
+@said
+juna: Nichts. Er sagt ja nie was. | Nothing. He never says anything.
+@laughs
+juna: Er hat gelacht. Weißt du, wie Kesh klingt, wenn er lacht? Wie ein Anlasser im Winter. | He laughed. Do you know what Kesh sounds like when he laughs? Like a starter motor in winter.
 
 == r.juna.after10
 [done:m10] <<about juna 6>>

@@ -11,6 +11,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * the viewpoints ({@code view.1} to {@code view.6}) one learns the land all round.
  */
 public final class Pathfinder implements Feature {
+	/** While this flag is set no place is announced: its name would fall into a scene. */
+	public static final String HUSH = "tmp.places.hush";
 	private static final double SEEN = 150.0;
 
 	/** The chart as this session knows it. */
@@ -56,7 +58,7 @@ public final class Pathfinder implements Feature {
 			clear(session, at, 30.0);
 		}
 
-		if (session.talking()) {
+		if (session.talking() || session.has(HUSH)) {
 			return;
 		}
 

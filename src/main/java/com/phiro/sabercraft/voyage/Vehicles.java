@@ -28,7 +28,7 @@ import com.phiro.sabercraft.voyage.vehicle.RideBody;
  *
  * <p>{@code has.speeder}: the player owns one; it stands where it was left ({@code c.speeder.*}), is
  * mounted with the use key and comes when called ({@link #call}). {@code up.speeder.engine},
- * {@code up.speeder.grip}, {@code up.speeder.shield} make it better, {@code speeder.paint} is its paint.
+ * {@code up.speeder.grip}, {@code up.speeder.shield}, {@code up.speeder.fin} make it better, {@code speeder.paint} is its paint.
  */
 public final class Vehicles implements Feature {
 	/** Its key among the actors, and of the thing to use it. */
@@ -213,9 +213,21 @@ public final class Vehicles implements Feature {
 	}
 
 	public static void race(VoyageSession s, Course course, List<String> rivals, Consumer<Race.Result> then) {
+		List<Race.Rival> all = new java.util.ArrayList<>();
+
+		for (int i = 0; i < rivals.size(); i++) {
+			all.add(new Race.Rival(rivals.get(i), i + 1, 0.97 + 0.03 * i));
+		}
+
+		race(s, course, all, new Race.Show() {
+		}, then);
+	}
+
+	/** A race with rivals who have their own speeders and habits, and somebody who makes something of it. */
+	public static void race(VoyageSession s, Course course, List<Race.Rival> rivals, Race.Show show, Consumer<Race.Result> then) {
 		Riding r = of(s);
 		stopGames(s, r);
-		r.race = new Race(s, course, rivals, then);
+		r.race = new Race(s, course, rivals, show, then);
 	}
 
 	/**
@@ -242,6 +254,11 @@ public final class Vehicles implements Feature {
 		stopGames(s, r);
 		r.chase = new Chase(s, actor, course, then);
 		return r.chase;
+	}
+
+	/** The race that is on, or null. */
+	public static @Nullable Race race(VoyageSession s) {
+		return of(s).race;
 	}
 
 	/** Whether a race or a chase is on. */
@@ -275,8 +292,8 @@ public final class Vehicles implements Feature {
 		tag.putBoolean("lock", lock);
 		tag.putBoolean("fog", r.fog);
 		tag.putInt("paint", s.count("speeder.paint"));
-		tag.putFloat("engine", s.has("up.speeder.engine") ? 0.12F : 0.0F);
-		tag.putFloat("grip", s.has("up.speeder.grip") ? 0.35F : 0.0F);
+		tag.putFloat("engine", (s.has("up.speeder.engine") ? 0.12F : 0.0F) + (s.has("up.speeder.fin") ? 0.04F : 0.0F));
+		tag.putFloat("grip", (s.has("up.speeder.grip") ? 0.35F : 0.0F) + (s.has("up.speeder.fin") ? 0.20F : 0.0F));
 		s.cue("ride", tag);
 
 		if (!s.has("seen.ride." + (boat ? "boat" : "speeder"))) {
@@ -293,6 +310,22 @@ public final class Vehicles implements Feature {
 		CompoundTag tag = new CompoundTag();
 		tag.putString("what", "lock");
 		tag.putBoolean("lock", lock);
+		s.cue("ride", tag);
+	}
+
+	/** Whether its lamp burns when it is dark (off: a ride without light; it burns again when one gets on anew). */
+	public static void lamp(VoyageSession s, boolean on) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "lamp");
+		tag.putBoolean("lamp", on);
+		s.cue("ride", tag);
+	}
+
+	/** Phase 34: how much of its power the player's speeder has until they get off it (1: all; below that no boost either). */
+	public static void calm(VoyageSession s, float share) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "calm");
+		tag.putFloat("share", share);
 		s.cue("ride", tag);
 	}
 

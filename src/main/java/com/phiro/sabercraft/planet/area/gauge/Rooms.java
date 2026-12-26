@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 
-/** Phase 34: Gauge 9: what stands in the rooms, and which of it wakes when there is power again (overlay {@code gauge.power}). */
+/** Phase 34: Gauge 9: what stands in the rooms, and which of it wakes when there is power again (lamps: overlay {@code gauge.light}; the machine: {@code gauge.power}). */
 final class Rooms {
 	private static final int A = Station.A;
 	private static final int B = Station.B;
@@ -45,7 +45,7 @@ final class Rooms {
 	/** A dead thing whose living twin takes its place with the power; {@code level} shines from its cell. */
 	private static void wakes(Canvas c, String off, String on, double x, double y, double z, float yaw, int variant, int level) {
 		c.prop(off, x, y, z, yaw, variant);
-		c.overlay("gauge.power", () -> {
+		c.overlay(on.startsWith("gauge_core") || on.startsWith("gauge_tape") ? "gauge.power" : "gauge.light", () -> {
 			c.set((int) Math.floor(x), (int) Math.floor(y + 0.001), (int) Math.floor(z), Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, level));
 			c.prop(on, x, y, z, yaw, variant);
 		});

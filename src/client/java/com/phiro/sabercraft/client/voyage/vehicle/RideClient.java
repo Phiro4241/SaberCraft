@@ -37,6 +37,10 @@ public final class RideClient implements Seat.Holder {
 	static boolean lock;
 	static boolean hold;
 	static boolean fog;
+	/** How much of its power the speeder has (with somebody on the back who does not want to race). */
+	private static float calm = 1.0F;
+	/** Whether its lamp burns in the dark. */
+	static boolean lamp = true;
 	static int paint;
 	/** 0..1: how hard the engine works (for its sound and fire). */
 	static float power;
@@ -91,7 +95,9 @@ public final class RideClient implements Seat.Holder {
 			case "keys" -> RideHud.keys(boating());
 			case "lock" -> lock = tag.getBooleanOr("lock", false);
 			case "hold" -> hold = tag.getBooleanOr("hold", false);
+			case "lamp" -> lamp = tag.getBooleanOr("lamp", true);
 			case "fog" -> fog = tag.getBooleanOr("fog", false);
+			case "calm" -> calm = tag.getFloatOr("share", 1.0F);
 			case "push" -> {
 				Vec3 way = VoyageClient.at(tag);
 
@@ -127,13 +133,15 @@ public final class RideClient implements Seat.Holder {
 		}
 
 		BlockPos origin = OsmaraClient.origin();
-		double edge = 40.0;
+		// (The outermost gates lie at 30 from the edge: nothing may push there.)
+		double edge = 14.0;
 		body.bounds = origin == null || OsmaraClient.space() ? null
 				: new AABB(origin.getX() + edge, -64.0, origin.getZ() + edge, origin.getX() + Osmara.SIZE - edge, 400.0, origin.getZ() + Osmara.SIZE - edge);
 		lock = tag.getBooleanOr("lock", false);
 		fog = tag.getBooleanOr("fog", false);
 		paint = tag.getIntOr("paint", 0);
 		hold = false;
+		calm = 1.0F;
 		placed = Vec3.ZERO;
 		shift = true;
 		shiftFor = 0;
@@ -243,13 +251,20 @@ public final class RideClient implements Seat.Holder {
 			RideCamera.snap();
 		}
 
+		// (After a long way the land under it comes a moment later: it waits, or it would fall through.)
+		if (!level.hasChunksAt(Mth.floor(b.x) - 6, Mth.floor(b.z) - 6, Mth.floor(b.x) + 6, Mth.floor(b.z) + 6)) {
+			b.keep();
+			place(player);
+			return;
+		}
+
 		ticks++;
 		since++;
 		keys = drive != null ? drive : player.input.keyPresses;
 		boolean free = VoyageInput.free(client) && !hold && !player.isDeadOrDying();
-		double throttle = free ? (keys.forward() ? 1.0 : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
+		double throttle = free ? (keys.forward() ? calm : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
 		double steer = free ? (keys.right() ? 1.0 : 0.0) - (keys.left() ? 1.0 : 0.0) : 0.0;
-		boolean boost = free && keys.sprint();
+		boolean boost = free && keys.sprint() && calm >= 1.0F;
 
 		if (hold) {
 			b.vx *= 0.5;

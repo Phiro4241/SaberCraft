@@ -274,11 +274,16 @@ public final class RideHud implements HudElement {
 			graphics.text(font, words("race.place", RideGame.place, RideGame.of), middle - half + 6, 7, 0xFF000000 | (RideGame.place == 1 ? GOOD : VoyageHud.LAMP));
 		}
 
-		String count = Math.min(gates, RideGame.gate - 1) + "/" + gates;
+		String count = RideGame.laps > 1 ? words("race.lap", RideGame.lap(), RideGame.laps).getString() : Math.min(gates, RideGame.gate - 1) + "/" + gates;
 		graphics.text(font, count, middle + half - 6 - font.width(count), 7, 0xFF000000 | VoyageHud.DIM);
 		int done = Math.round((half * 2 - 12) * (RideGame.gate - 1) / (float) gates);
 		graphics.fill(middle - half + 6, 21, middle + half - 6, 22, 0x60FFFFFF);
 		graphics.fill(middle - half + 6, 20, middle - half + 6 + done, 23, 0xFF000000 | VoyageHud.LAMP);
+
+		for (int i = 1; i < RideGame.laps; i++) {
+			int x = middle - half + 6 + Math.round((half * 2 - 12) * i / (float) RideGame.laps);
+			graphics.fill(x, 19, x + 1, 24, 0xC0000000 | VoyageHud.TEXT);
+		}
 
 		if (RideGame.splitKnown && RideGame.gateAge < 50 && !over) {
 			float a = Mth.clamp((50.0F - RideGame.gateAge - partial) / 14.0F, 0.0F, 1.0F);

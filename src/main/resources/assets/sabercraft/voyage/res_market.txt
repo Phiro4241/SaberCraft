@@ -273,7 +273,7 @@ hesk: Eine Stimme. Höflich. Bezahlt im Voraus und will nichts zurück. Solche K
 hesk: Dass ich vier Augen habe und keine Ohren. | That I have four eyes and no ears.
 
 == r.hesk.radio
-[done:m3] <<about hesk 3>>
+[done:m3, !active:s5, !done:s5] <<about hesk 3>>
 hesk: Für dich. Gratis. Merk dir das Datum. | For you. Free of charge. Remember the date.
 ~: Er schiebt dir einen Zettel hin. Darauf stehen Zahlen, immer dieselben, jeden Abend zur gleichen Zeit. | He slides you a slip of paper. Numbers on it, always the same, every evening at the same hour.
 * Was ist das? | What is it?
@@ -340,7 +340,7 @@ hesk: Ich suche nicht. Ich habe nur die Augen offen. Es sind ja genug. | I don't
 == r.hesk.menu
 hesk: Leise. Was? | Quietly. What?
 * Was weißt du? | What do you know? <<do shop.hesk>>
-+ [res.hesk.gauge] Die Stimme, die zählt. | The voice that counts. -> voice
++ [res.hesk.gauge, !done:s5] Die Stimme, die zählt. | The voice that counts. -> voice
 * Nichts. | Nothing.
 hesk: Nichts ist mein teuerster Artikel. | Nothing is my most expensive item.
 -> END

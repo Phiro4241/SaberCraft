@@ -22,10 +22,17 @@ public final class Course {
 	/** The line, in the planet's map; and how far along it each gate stands. */
 	public final Vec3[] line;
 	public final int[] gateAt;
+	/** How many rounds it is made of. */
+	public final int laps;
 	private static final double STEP = 2.0;
 
 	private Course(String name, List<Gate> gates) {
+		this(name, gates, 1);
+	}
+
+	private Course(String name, List<Gate> gates, int laps) {
 		this.name = name;
+		this.laps = laps;
 		this.gates = List.copyOf(gates);
 		List<Vec3> points = new ArrayList<>();
 		this.gateAt = new int[gates.size()];
@@ -78,6 +85,17 @@ public final class Course {
 	/** A course through gates that someone set up by hand (their feet, the way one drives through). */
 	public static Course through(String name, List<Gate> gates) {
 		return new Course(name, gates);
+	}
+
+	/** The same way so many times round (its last gate stands close behind its first). */
+	public Course laps(int times) {
+		List<Gate> all = new ArrayList<>(this.gates);
+
+		for (int i = 1; i < times; i++) {
+			all.addAll(this.gates.subList(1, this.gates.size()));
+		}
+
+		return new Course(this.name, all, times);
 	}
 
 	private static Vec3 spline(Vec3 a, Vec3 b, Vec3 c, Vec3 d, double t) {

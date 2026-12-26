@@ -23,8 +23,13 @@ public final class CraftActors {
 	public static void init() {
 		ActorModels.add("speeder", 128.0F, 2.6F, (b, a, detail) -> {
 			// (The player sits on it: then it is drawn where the player is.)
-			if (!a.key().equals(Vehicles.SPEEDER) || !RideClient.riding()) {
-				Speeder.draw(b, number(a), a.speed < 0.03F ? 0.0F : 0.25F + 0.75F * a.progress(), a.speed > 0.03F && Lamps.on(), detail, a.time);
+			if (a.variant.equals("light")) {
+				// (speeder:light: only the light of a ride that was, and its lamp.)
+				Speeder.ghost(b, 0xFFB45C, a.time);
+				Speeder.ghostLamp(b, a.time);
+			} else if (!a.key().equals(Vehicles.SPEEDER) || !RideClient.riding()) {
+				// (state 1: it drives without its lamp.)
+				Speeder.draw(b, number(a), a.speed < 0.03F ? 0.0F : 0.25F + 0.75F * a.progress(), a.speed > 0.03F && Lamps.on() && (a.state() & 1) == 0, detail, a.time);
 			}
 		});
 		ActorModels.add("fogboat", 160.0F, 3.4F, (b, a, detail) -> Boats.fogboat(b, Math.min(1.0F, a.speed * 2.0F), Lamps.on(), detail, a.time, 0.0F));

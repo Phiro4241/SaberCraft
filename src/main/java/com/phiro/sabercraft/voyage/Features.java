@@ -11,6 +11,7 @@ public final class Features {
 			new Wildlife(),
 			new Skies(),
 			new Finds(),
+			new Secrets(),
 			new Fights(),
 			new Force(),
 			new Companions(),
@@ -21,7 +22,10 @@ public final class Features {
 			new Travel(),
 			new Lamps(),
 			new Call(),
-			new Wardrobe());
+			new Wardrobe(),
+			new com.phiro.sabercraft.voyage.quest.s4.Rerun(),
+			new com.phiro.sabercraft.voyage.quest.s5.Signal(),
+			new com.phiro.sabercraft.voyage.quest.s6.After());
 
 	private Features() {
 	}
