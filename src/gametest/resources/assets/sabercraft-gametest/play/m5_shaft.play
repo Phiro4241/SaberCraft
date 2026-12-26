@@ -13,10 +13,10 @@ hop cageC 652 311 34.9 35.1
 until at:m5.rise 10
 at 652 35 305 0 0
 hop cageB 652 308 34.35 34.8
-hop cageB 652 304.9 39.3 39.5
+hop cageB 652 304.9 38.9 39.1
 shot m5s_3
 hop cageB 652 308 38.55 39.0
-hop cageB 652 310.9 43.5 43.7
+hop cageB 652 310.9 42.9 43.1
 hop cageC 652 314 42.2 42.7
 until at:m5.above 40
 heard; shot m5s_4

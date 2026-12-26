@@ -1,4 +1,6 @@
-# The first two cages alone.
+# The cages alone, there and up; and two lines at once under a title.
+enter m5.legend c2.hale.saved,falcon.landed,has.lamp,skills
+wait 40; tp town.market.mid; wait 30; look @merrit; wait 5; shot ts_0; wait 20; shot ts_00
 enter m5.cages c2.hale.saved,skills,m5.elin,m5.rusk,m5.rusk.out,m5.winch,c2.jorin.spoke,has.lamp
 at 652 21.3 302 0 0; wait 20
 hop cageA 652 304.8 27.95 28.2
@@ -10,3 +12,10 @@ hop cageC 652 314 31.35 31.9
 hop cageC 653.2 311 34.9 35.1
 shot ts_4
 until at:m5.rise 10
+at 652 35 305 0 0
+hop cageB 652 308 34.35 34.8
+hop cageB 652 304.9 38.9 39.1
+hop cageB 652 308 38.55 39.0
+hop cageB 652 310.9 42.9 43.1
+hop cageC 652 314 42.2 42.7
+until at:m5.above 40

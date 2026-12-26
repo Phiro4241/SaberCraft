@@ -103,9 +103,9 @@ hop cageC 652 311 34.9 35.1
 until at:m5.rise 10
 at 652 35 305 0 0
 hop cageB 652 308 34.35 34.8
-hop cageB 652 304.9 39.3 39.5
+hop cageB 652 304.9 38.9 39.1
 hop cageB 652 308 38.55 39.0
-hop cageB 652 310.9 43.5 43.7
+hop cageB 652 310.9 42.9 43.1
 hop cageC 652 314 42.2 42.7
 until at:m5.above 40
 heard; shot m5_above
@@ -115,5 +115,5 @@ expect skill.push
 # and straight on into the next one: supper
 until at:m6.supper 40
 wait 80; shot m6_begins
-use m6.sit
+tp falcon:couch.0 1.6 0 0.4; wait 5; use m6.sit
 heard; shot m6_table

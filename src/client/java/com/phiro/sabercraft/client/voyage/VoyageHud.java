@@ -396,7 +396,8 @@ public final class VoyageHud implements HudElement {
 
 		// (Never across what the use key does: over the crosshair then.)
 		if (prompted && ink.height - 48.0F - lift - high < ink.height / 2.0F + 36.0F) {
-			lift = Math.max(lift, ink.height / 2.0F - 44.0F);
+			// (Under a title a little lower: its second line ends just above.)
+			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F));
 		}
 
 		HudArt.low(ink, words, in, lift);

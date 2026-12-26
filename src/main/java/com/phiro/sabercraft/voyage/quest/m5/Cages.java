@@ -267,7 +267,7 @@ public final class Cages {
 			cage(s, "cageC", C, 42.4);
 		}
 
-		job(s, "cageB", 34.4, 39.4, 66, 18);
+		job(s, "cageB", 34.4, 39.0, 62, 22);
 		job(s, "cageC", 38.0, 42.6, 60, 14);
 		Actor rusk = s.cast("rusk", "rusk", Where.map(645.8, MID, 302.6, -90.0F));
 		rusk.act("haul");
@@ -287,13 +287,13 @@ public final class Cages {
 		if (!s.has("tmp.higher") && at.y > 38.6 && at.z < 306.2 && s.player().onGround() && !aboard(s, "cageB")) {
 			s.set("tmp.higher");
 			s.bark("rusk", "m5.cage.5");
-			job(s, "cageB", 38.6, 43.6, 66, 18);
+			job(s, "cageB", 38.6, 43.0, 60, 22);
 		}
 
 		if (s.has("tmp.higher") && at.y < 37.6 && s.player().onGround()) {
 			// (Fallen back: from the beginning.)
 			s.unset("tmp.higher");
-			job(s, "cageB", 34.4, 39.4, 66, 18);
+			job(s, "cageB", 34.4, 39.0, 62, 22);
 		}
 
 		if (!s.has("tmp.last") && aboard(s, "cageC") && at.y > 41.0) {
