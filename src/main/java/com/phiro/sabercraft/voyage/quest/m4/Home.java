@@ -150,12 +150,12 @@ public final class Home {
 		// They come to fetch somebody who is not there any more.
 		Actor shuttle = s.cast("m4.shuttle", "shuttle", Where.map(180.0, 170.0, 40.0, -80.0F));
 		shuttle.state = 2;
-		shuttle.ride(Track.from(180.0, 172.0, 40.0).to(150, 290.0, 158.0, 84.0).to(130, 400.0, 146.0, 128.0).to(90, 432.5, 128.0, 136.6), null);
+		shuttle.ride(Track.flight(180.0, 172.0, 40.0).to(140, 290.0, 158.0, 84.0).to(125, 390.0, 147.0, 122.0).to(90, 432.5, 142.0, 136.6).stops().lift(320, 410, -14.0), null);
 
 		for (int i = 0; i < 2; i++) {
 			String key = "m4.tie." + i;
 			Actor tie = s.cast(key, "tie", Where.map(150.0, 176.0, 30.0 + i * 26.0, -80.0F));
-			tie.ride(Track.from(150.0, 178.0, 30.0 + i * 26.0).to(110, 290.0, 166.0, 70.0 + i * 26.0).to(110, 440.0, 160.0, 116.0 + i * 30.0).to(140, 620.0, 190.0, 160.0 + i * 40.0), () -> s.dismiss(key));
+			tie.ride(Track.flight(150.0, 178.0, 30.0 + i * 26.0).to(110, 290.0, 166.0, 70.0 + i * 26.0).to(110, 440.0, 160.0, 116.0 + i * 30.0).to(140, 620.0, 190.0, 160.0 + i * 40.0), () -> s.dismiss(key));
 		}
 
 		s.after(60, () -> s.sound("voyage.tie_pass", s.pos().add(0.0, 30.0, -20.0), 2.0F, 1.0F));

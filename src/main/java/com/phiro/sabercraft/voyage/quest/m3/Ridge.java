@@ -148,6 +148,6 @@ public final class Ridge {
 	}
 
 	private static Track way(Vec3 from, Where one, Where two) {
-		return Track.from(from.x, from.y, from.z).to(24, one.at().x, one.at().y + 0.6, one.at().z).to(24, two.at().x, two.at().y + 0.6, two.at().z).to(26, two.at().x + 4.0, two.at().y + 0.6, two.at().z - 22.0);
+		return Track.flight(from.x, from.y, from.z).starts().to(30, one.at().x, one.at().y + 0.6, one.at().z).to(24, two.at().x, two.at().y + 0.6, two.at().z).to(26, two.at().x + 4.0, two.at().y + 0.6, two.at().z - 22.0);
 	}
 }

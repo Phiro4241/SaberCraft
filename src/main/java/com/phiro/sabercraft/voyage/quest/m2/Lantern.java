@@ -34,7 +34,7 @@ public final class Lantern {
 	private static final Where STOOD = Where.map(465.2, 132.0, 229.1, 82.0F);
 	private static final Where INSIDE = Where.map(466.0, 113.0, 225.4, 60.0F);
 	/** The ship's light on its way: across the basin and down into the salt. */
-	private static final Track SHIP = Track.from(356.0, 92.0, 296.0).to(60, 372.0, 118.0, 330.0).to(80, 392.0, 132.0, 420.0).to(90, 402.0, 104.0, 540.0).to(40, 402.0, 82.0, 580.0);
+	private static final Track SHIP = Track.flight(356.0, 92.0, 296.0).to(60, 372.0, 118.0, 330.0).to(80, 392.0, 132.0, 420.0).to(90, 402.0, 104.0, 540.0).to(40, 402.0, 82.0, 580.0);
 
 	private Lantern() {
 	}

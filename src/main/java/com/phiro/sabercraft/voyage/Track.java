@@ -123,7 +123,13 @@ public final class Track {
 	}
 
 	public int length() {
-		return Math.round(this.times.getLast());
+		int length = Math.round(this.times.getLast());
+
+		for (double[] lift : this.lifts) {
+			length = Math.max(length, (int) Math.ceil(lift[1]));
+		}
+
+		return length;
 	}
 
 	private Flying flying() {
@@ -402,6 +408,12 @@ public final class Track {
 			return this.far[i] * (2.0 * u3 - 3.0 * u2 + 1.0) + this.fast[i] * span * (u3 - 2.0 * u2 + u) + this.far[i + 1] * (-2.0 * u3 + 3.0 * u2) + this.fast[i + 1] * span * (u3 - u2);
 		}
 
+		/** The same, going on before its beginning and after its end as fast as it is there. */
+		private double beyond(double time) {
+			double end = this.times[this.times.length - 1];
+			return this.far(time) + Math.min(0.0, time) * this.fast[0] + Math.max(0.0, time - end) * this.fast[this.fast.length - 1];
+		}
+
 		/** Which leg of the path that is, and where on it (0 to 1). */
 		private double[] spot(double far) {
 			int low = 0;
@@ -523,14 +535,9 @@ public final class Track {
 			// The nose along the path where it flies, level where it floats; up a little when it brakes, down when it gains.
 			Vec3 way = this.going(this.far(t));
 			double nose = way == null ? 0.0 : -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance()));
-			double gain = 0.0;
-
-			if (t > 6.0 && t < end - 6.0) {
-				gain = (this.far(t + 6.0) - 2.0 * this.far(t) + this.far(t - 6.0)) / 36.0;
-			}
-
-			double k = Mth.clamp(speed / 0.45, 0.0, 1.0);
-			double pitch = Mth.clamp(nose, -50.0, 50.0) * k * k * (3.0 - 2.0 * k) + Mth.clamp(gain * 160.0, -7.0, 7.0);
+			double gain = (this.beyond(t + 6.0) - 2.0 * this.far(t) + this.beyond(t - 6.0)) / 36.0;
+			double k = Mth.clamp(speed / 0.9, 0.0, 1.0);
+			double pitch = Mth.clamp(nose, -50.0, 50.0) * k * k * (3.0 - 2.0 * k) + Mth.clamp(gain * 160.0, -7.0, 7.0) * Mth.smoothstep(Mth.clamp(speed / 0.5, 0.0, 1.0));
 			return new float[] {(float) heading, (float) pitch, (float) roll};
 		}
 	}

@@ -25,6 +25,8 @@ final class GateFront {
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
 	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
+	/** Where their shuttle comes down. */
+	private static final Where STANDS = Where.map(314.5, 104.6, 202.0, 142.0F);
 	/** From here one sees the two of them through the field. */
 	private static final Vec3 TALK = new Vec3(290.4, 86.0, 238.6);
 	/** What feeds the field: a box on the wall of the passage, on this side of it. */
@@ -79,13 +81,13 @@ final class GateFront {
 
 		// Over the roofs, with its lights on, so low that one ducks.
 		if (!s.restored()) {
-			Actor shuttle = Town.thing(s, "m8.shuttle", "shuttle", Where.map(410.0, 150.0, 262.0, 90.0F));
+			Actor shuttle = Town.thing(s, "m8.shuttle", "shuttle", Where.map(420.0, 158.0, 266.0, 90.0F));
 			s.sound("voyage.freighter_pass", Where.map(340.0, 110.0, 250.0, 0.0F).at(), 5.0F, 0.9F);
-			shuttle.ride(Track.from(410.0, 150.0, 262.0).to(90, 344.0, 122.0, 250.0).to(110, 312.0, 112.0, 214.0).to(70, 314.5, 104.6, 202.0), () -> s.sound("voyage.ship_land", Where.of("town.dock.pad2").at(), 4.0F, 0.8F));
+			shuttle.ride(Track.flight(420.0, 158.0, 266.0).to(75, 366.0, 134.0, 250.0).to(65, 332.0, 121.0, 226.0).to(70, STANDS.at().x, 116.0, STANDS.at().z).arrives(STANDS.yaw()).stops().lift(180, 280, STANDS.at().y - 116.0), () -> s.sound("voyage.ship_land", Where.of("town.dock.pad2").at(), 4.0F, 0.8F));
 			s.after(50, () -> s.radio("kestrel", "m8.land.1"));
 			s.after(s.has("c2.infirmary") ? 270 : 210, () -> s.radio("kestrel", "m8.land.2"));
 		} else {
-			Town.thing(s, "m8.shuttle", "shuttle", Where.of("town.dock.pad2").plus(0.0, 0.6, 0.0));
+			Town.thing(s, "m8.shuttle", "shuttle", STANDS);
 		}
 
 		// Out of a cellar on the way.
@@ -114,7 +116,7 @@ final class GateFront {
 		Night.lamps(s, true);
 
 		if (s.actor("m8.shuttle") == null) {
-			Town.thing(s, "m8.shuttle", "shuttle", Where.of("town.dock.pad2").plus(0.0, 0.6, 0.0));
+			Town.thing(s, "m8.shuttle", "shuttle", STANDS);
 		}
 
 		if (!s.has("m8.gate.open")) {

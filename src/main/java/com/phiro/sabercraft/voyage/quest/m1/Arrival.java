@@ -10,7 +10,6 @@ import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Flight;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
-import com.phiro.sabercraft.voyage.Skies;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -22,6 +21,10 @@ public final class Arrival {
 	/** The turret's groups. */
 	private static final List<String> WAVES = List.of("tie:3 left", "tie:2 right wait:6 / tie:2 above", "tie:3 front wait:7 ram:1", "tie:2 behind wait:5 ram:2");
 
+	/** Where it lands, and from which to which tick of that film it sinks onto the pad. */
+	private static final Vec3 PAD = new Vec3(324.5, 80.0, 224.5);
+	private static final int DOWN_FROM = 160;
+	private static final int DOWN_TO = 346;
 	/** Feet above this are in the upper dome, below the other in the lower one (aboard). */
 	private static final double UP = 11.7;
 	private static final double DOWN = 4.5;
@@ -336,12 +339,12 @@ public final class Arrival {
 				// Out of the jump, over the edge of the planet.
 				.shot(140, Point.at(13.0, 127.0, -34.0), Point.at(-26.0, 96.0, 300.0), Point.at(10.0, 125.0, -30.0), Point.at(-26.0, 98.0, 300.0))
 				.free().without().fadeIn(18).white()
-				.at(0, s -> ship(s, Track.from(3.0, 119.0, -420.0).to(16, 2.0, 118.0, 6.0).to(18, 0.0, 117.5, 48.0).to(110, -8.0, 116.0, 92.0)))
+				// (One flight through all shots: out of the jump, slower and slower, and on over the planet.)
+				.at(0, s -> ship(s, Track.flight(5.0, 121.0, -262.0).to(8, 4.6, 120.2, -74.0).to(8, 4.0, 119.6, -2.0).to(8, 3.2, 119.1, 30.0).to(16, 1.8, 118.4, 56.0).to(100, -8.0, 116.0, 128.0).to(210, -26.0, 110.5, 250.0).to(210, -48.0, 104.0, 372.0)))
 				.show(10, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.8F))
 				.title(40, 86, "m1.arrive.title", "m1.arrive.under")
 				.shot(118, Point.by(SHIP, 13.0, 5.5, -25.0), Point.by(SHIP, -9.0, -9.0, 50.0), Point.by(SHIP, 10.0, 4.5, -22.0), Point.by(SHIP, -12.0, -12.0, 50.0))
 				.free().without()
-				.at(1, s -> ship(s, Track.from(-10.0, 116.0, 128.0).to(400, -46.0, 104.0, 372.0)))
 				.say(10, "dax", "m1.arrive.1")
 				.say(72, "kestrel", "m1.arrive.2")
 				// The cockpit from outside, the light of the planet on it.
@@ -356,7 +359,7 @@ public final class Arrival {
 						double x = -34.0 + (i - 1) * 9.0;
 						double y = 118.0 + (i == 1 ? 0.0 : 2.4);
 						double z = 560.0 + (i == 1 ? 0.0 : 9.0);
-						fighter(s, "m1.tie" + i, Track.from(x, y, z).to(138, x - 2.0, y - 5.0, z - 189.0), null);
+						fighter(s, "m1.tie" + i, Track.flight(x, y, z).to(138, x - 2.0, y - 5.0, z - 189.0), null);
 					}
 				})
 				.show(4, s -> s.sound("voyage.tie_pass"))
@@ -377,8 +380,9 @@ public final class Arrival {
 				.shot(78, Point.at(13.0, 121.0, 46.0), Point.near(SHIP, 0.0, 1.0, 0.0), Point.at(12.0, 120.5, 44.0), Point.near(SHIP, 0.0, 1.0, 0.0))
 				.free().without().fadeIn(6)
 				.at(0, s -> {
-					ship(s, Track.from(0.0, 121.0, -34.0).to(76, 0.0, 119.6, 16.0));
-					fighter(s, "m1.tie0", Track.from(34.0, 146.0, -190.0).to(52, 4.0, 123.0, -5.0), null);
+					// (The same flight in the next shot: struck, it falls off to one side and gathers speed.)
+					ship(s, Track.flight(0.0, 121.0, -34.0).to(52, 0.4, 120.2, 0.0).to(30, -1.2, 118.6, 20.0).to(36, -8.0, 108.0, 52.0).to(40, -20.0, 86.0, 98.0).to(40, -36.0, 58.0, 156.0));
+					fighter(s, "m1.tie0", Track.flight(34.0, 146.0, -190.0).to(52, 4.0, 123.0, -5.0), null);
 				})
 				.radio(0, "dax", "m1.hit.1")
 				.at(52, s -> {
@@ -394,64 +398,93 @@ public final class Arrival {
 				// Down, whether one wants to or not.
 				.shot(110, Point.by(SHIP, -12.0, 9.0, -24.0), Point.by(SHIP, 2.0, -6.0, 20.0), Point.by(SHIP, -8.0, 11.0, -20.0), Point.by(SHIP, 2.0, -22.0, 40.0))
 				.free().without().shake(0.35).fadeOut(12).white()
-				.at(0, s -> ship(s, Track.from(0.0, 119.0, 24.0).to(120, -34.0, 64.0, 150.0)))
 				.radio(10, "dax", "m1.hit.2")
 				.at(108, s -> s.dismiss(SHIP));
 		trailing(hit, SHIP, -24, 106, 3, 1.6);
 
 		Film dive = Film.of("m1.dive")
-				.stand("travel.lighthouse")
+				.stand(s -> Where.map(342.4, 86.0, 268.4, -90.0F))
 				.end("falcon.outside")
 				.music("music.voyage_basin_night")
 				// Out of the clouds, straight down past the blind tower.
-				.shot(84, Point.at(424.0, 70.0, 250.0), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(421.0, 71.0, 244.0), Point.near("falcon", 0.0, -2.0, 0.0))
+				.shot(96, Point.at(424.0, 70.0, 250.0), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(421.0, 71.0, 246.0), Point.near("falcon", 0.0, -2.0, 0.0))
 				.free().without().fadeIn(12).white()
-				.at(0, s -> Skippers.fly(s, Track.from(610.0, 236.0, 262.0).to(80, 470.0, 126.0, 262.0).to(70, 404.0, 82.0, 226.0).to(80, 372.0, 84.0, 160.0).to(130, 360.0, 98.0, 226.0)))
+				// (One flight through all shots: down past the tower, low along the walls, up over the edge behind the town.)
+				.at(0, s -> Skippers.fly(s, Track.flight(640.0, 250.0, 60.0).to(58, 540.0, 172.0, 128.0).to(60, 440.0, 108.0, 202.0).to(24, 410.0, 98.0, 250.0).to(28, 390.0, 94.0, 304.0).to(30, 370.0, 95.0, 350.0)
+						.to(30, 344.0, 104.0, 391.0).to(33, 304.0, 119.0, 418.0).to(33, 262.0, 130.0, 406.0).to(34, 235.0, 134.0, 364.0).to(38, 224.0, 134.0, 310.0).to(36, 222.0, 133.0, 262.0)))
 				.show(4, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.7F))
-				.shot(110, Point.by("falcon", 5.0, 6.0, -26.0), Point.by("falcon", 0.0, -5.0, 30.0), Point.by("falcon", -5.0, 5.0, -24.0), Point.by("falcon", 0.0, -2.0, 30.0))
+				.shot(104, Point.by("falcon", 5.0, 6.0, -26.0), Point.by("falcon", 0.0, -5.0, 30.0), Point.by("falcon", -5.0, 5.0, -24.0), Point.by("falcon", 0.0, -2.0, 30.0))
 				.free().without().shake(0.2)
 				.radio(10, "dax", "m1.dive.1")
 				.show(84, s -> s.sound("voyage.bell_low", null, 0.7F, 1.0F))
 				// Low over the fog, under the walls.
-				.shot(136, Point.at(386.0, 70.0, 196.0), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(383.0, 70.0, 206.0), Point.near("falcon", 0.0, 2.0, 0.0))
+				.shot(136, Point.at(326.0, 78.0, 404.0), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(320.0, 80.0, 406.0), Point.near("falcon", 0.0, 2.0, 0.0))
 				.free().without()
 				.show(22, s -> s.sound("voyage.bell_low", null, 1.0F, 1.0F))
+				.show(40, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.85F))
 				.radio(34, "kestrel", "m1.dive.2")
 				.fadeOut(10);
-		trailing(dive, "falcon", -192, 126, 4, 2.2);
+		trailing(dive, "falcon", -200, 126, 4, 2.2);
 
 		Film dock = Film.of("m1.dock")
 				.stand("falcon.outside")
 				.music("music.voyage_keelhaven")
-				.shot(118, Point.at(374.0, 96.0, 246.0), Point.at(318.0, 92.0, 236.0), Point.at(362.0, 93.0, 238.0), Point.at(312.0, 92.0, 232.0))
+				.shot(118, Point.at(374.0, 96.0, 246.0), Point.at(318.0, 94.0, 236.0), Point.at(362.0, 95.0, 238.0), Point.at(312.0, 99.0, 230.0))
 				.free().without().fadeIn(12)
 				.title(16, 84, "m1.dock.title", "m1.dock.under")
-				.at(0, s -> {
-					Skippers.fly(s, Track.from(470.0, 112.0, 236.0).to(118, 372.0, 101.0, 222.0));
-				})
-				.shot(96, Point.at(300.0, 97.0, 236.0), Point.near("falcon", 0.0, -2.0, 0.0), Point.at(302.0, 94.0, 235.0), Point.near("falcon", 0.0, 0.0, 0.0))
+				// (Round over the roofs, over the gate, slower and slower, and down between the walls: its nose to the open side.)
+				.at(0, s -> Skippers.fly(s, Track.flight(224.0, 134.0, 312.0).to(34, 222.0, 132.0, 268.0).to(25, 230.0, 129.0, 240.0).to(22, 250.0, 126.0, 227.0).to(26, 276.0, 122.5, 224.5).to(30, 300.0, 119.5, 224.5).to(62, PAD.x, 116.0, PAD.z).arrives(-90.0).stops()
+						.lift(DOWN_FROM, DOWN_TO, PAD.y - 116.0)))
+				.shot(96, Point.at(300.0, 97.0, 236.0), Point.near("falcon", 0.0, -2.0, 0.0), Point.at(304.0, 94.0, 235.0), Point.near("falcon", 0.0, 0.0, 0.0))
 				.free().without()
-				.at(0, s -> {
+				.at(20, s -> legs(s, true))
+				// Down between the walls.
+				.shot(110, Point.at(311.4, 81.2, 214.6), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(309.6, 81.2, 217.6), Point.near("falcon", 0.0, 1.0, 0.0))
+				.free().without()
+				.show(20, s -> s.sound("voyage.falcon_land", PAD.add(0.0, 3.0, 0.0), 4.0F, 1.0F))
+				.shot(76, Point.at(309.6, 80.9, 237.4), Point.at(322.0, 84.0, 226.0), Point.at(309.0, 81.1, 236.6), Point.at(322.0, 82.4, 226.0))
+				.free().without()
+				.at(DOWN_TO - 324, s -> {
 					Actor ship = s.actor("falcon");
 
 					if (ship != null) {
 						ship.endRide();
-						Skies.land(s, ship, Where.of("town.dock.pad"), null);
+						ship.state = 0;
+						ship.progress = 0.0F;
 					}
 				})
-				// It turns over the pad and comes down.
-				.shot(104, Point.at(311.4, 81.2, 214.6), Point.near("falcon", 0.0, 0.0, 0.0), Point.at(309.6, 81.2, 217.6), Point.near("falcon", 0.0, 1.0, 0.0))
-				.free().without()
-				.shot(76, Point.at(309.6, 80.9, 237.4), Point.at(322.0, 84.0, 226.0), Point.at(309.0, 81.1, 236.6), Point.at(322.0, 82.4, 226.0))
-				.free().without()
+				.show(DOWN_TO - 323, s -> {
+					s.effect("steam", PAD.add(5.0, 0.6, -3.0), 1.4);
+					s.effect("steam", PAD.add(-5.0, 0.6, 2.0), 1.4);
+					s.shake(0.18, 12);
+				})
 				// First steps.
 				.shot(96, Point.at(307.4, 81.9, 232.0), Point.at(316.0, 81.6, 229.4), Point.at(308.2, 81.8, 231.4), Point.at(315.0, 81.4, 229.6))
 				.at(0, Harbour::landed)
 				.show(10, s -> s.sound("voyage.steam", null, 0.5F, 0.8F))
 				.fadeOut(8);
-		trailing(dock, "falcon", -276, -120, 4, 2.0);
+		trailing(dock, "falcon", -400, -240, 4, 2.0);
+
+		// What its jets blow up from the ground.
+		for (int t = DOWN_TO - 74; t < DOWN_TO; t += 5) {
+			double near = 1.0 - (DOWN_TO - t) / 74.0;
+			dock.show(t - 400, s -> {
+				double a = s.random.nextDouble() * Math.PI * 2.0;
+				s.effect("dust", PAD.add(Math.cos(a) * 9.0, 0.2, Math.sin(a) * 9.0), 0.8 + 2.4 * near);
+			});
+		}
 
 		return List.of(arrive, hit, dive, dock);
+	}
+
+	/** Its legs, out or in. */
+	private static void legs(VoyageSession s, boolean out) {
+		Actor ship = s.actor("falcon");
+
+		if (ship != null) {
+			ship.state = ship.state & ~4 | (out ? 4 : 0);
+			ship.progress = out ? 0.55F : 1.0F;
+		}
 	}
 
 	/** The docked ship's own actor, flown by hand in the films. */
