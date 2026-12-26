@@ -41,6 +41,17 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 
 RESULTS
 
+**Performance**, measured in the test environment (no graphics card, everything drawn by the processor, two games at a time, view distance 10; only the comparison counts):
+
+| Where | A frame | A server tick |
+| --- | --- | --- |
+| An ordinary overworld | 78 ms | 20 ms (still generating) |
+| The harbour town: square, market, by night | 116 to 118 ms | 2.7 to 2.9 ms |
+| Other places on the planet | 43 to 99 ms | 2.4 to 3.6 ms |
+| Aboard | 17 ms | 1.8 ms |
+
+So the town costs about one and a half times an ordinary overworld to draw, everything else about as much or less, and the server far less.
+
 ## 4. Not tested, and known limits
 
 LIMITS
