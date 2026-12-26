@@ -1,0 +1,384 @@
+# Mission 8: dusk and the night. (Phase 34)
+
+$goal.m8.quay = Haltet den Kai. Bleibt im Licht. | Hold the quay. Stay in the light.
+$goal.m8.quay.lamp = Die rechte Lampe wieder anzünden | Relight the right-hand lamp
+$goal.m8.quay.fisher = Am Südkai ruft jemand | Somebody's calling from the south quay
+$goal.m8.slip = Sie kommen die Rampe hoch. Halt sie frei. | They're coming up the slipway. Keep it clear.
+$goal.m8.gatehouse = Zwei Schläge: der Markt. Jemand hat das Tor am Kontrollpunkt geschlossen. | Two strokes: the market. Somebody's shut the gate at the checkpoint.
+$goal.m8.landing = Haltet den Platz. | Hold the square.
+$goal.m8.landing.gate = Das Tor muss auf | That gate has to open
+$goal.m8.dark.still = Es ist dunkel. | It's dark.
+$goal.m8.dark.light = Mach Licht. | Make a light.
+$goal.m8.relight = Von Lampe zu Lampe. | From lamp to lamp.
+$goal.m8.relight.lit = Sechs Lampen anzünden | Light six lamps
+$goal.m8.relight.wreck = Das Dach von der Lampe ziehen | Pull the roof off the lamp
+$goal.m8.tower = Drei Schläge: der Turm. | Three strokes: the tower.
+$goal.m8.tower.charges = Die Ladungen in den Brunnen | Get the charges down the well
+$goal.m8.tower.men = Die Leute, die sie gelegt haben | The men who laid them
+$goal.m8.rope.cellar = Zum Keller vom Letzten Anker. | To the cellar of the Last Anchor.
+$goal.m8.rope.go = Bring sie über den Platz zum Schiff. | Get them across the square to the ship.
+$goal.m8.seat = Auf der Rampe steht noch einer. | There's one still standing on the ramp.
+$goal.m8.four = Vier Schläge. | Four strokes.
+$goal.m8.eight = Läute sie herein. | Ring them in.
+$goal.m8.eight.strokes = Sieben Boote, sieben Schläge | Seven boats, seven strokes
+$goal.m8.silence = Zur Lampe am Kai. | To the lamp on the quay.
+
+$hint.m8.light = In den Lichtkreis kommen sie nicht gern | They don't like coming into the lamplight
+$hint.m8.net = Es hängt fest. Jetzt! | It's caught. Now!
+$hint.m8.fuse = {pull} am Sicherungskasten | {pull} at the fuse box
+$hint.m8.roof = {pull} halten: das Dach wegziehen | Hold {pull}: drag the roof away
+$hint.m8.well = {pull} halten: anheben und in den Brunnen damit | Hold {pull}: lift it, then drop it down the well
+$hint.m8.rope = Bleib bei ihnen. {lamp} hält alles fern, was Zähne hat. | Stay with them. {lamp} keeps off anything with teeth.
+
+$fail.m8.tower = Drei Schläge. Dann keiner mehr. | Three strokes. Then none.
+$fail.m8.rope = Jemand hat losgelassen. | Somebody let go.
+
+$use.m8.hand = Die Hand hinhalten | Hold out your hand
+
+$who.m8.vosk = Leutnant Vosk | Lieutenant Vosk
+$who.m8.boy = Ein Junge | A boy
+$who.m8.then.boy = Der Junge | The boy
+$who.m8.ring.0 = Frau mit Besen | Woman with a broom
+$who.m8.ring.1 = Sturmtruppler | Stormtrooper
+$who.m8.ring.4 = Sturmtruppler | Stormtrooper
+
+== ~m8.hurt
+Geht schon. Geht schon. ... Geht nicht. | I'm fine. I'm fine. ... I'm not fine.
+Ich lieg hier nur kurz. | Just lying down for a bit.
+Sagt das bloß nicht bei mir zu Hause. | Don't you dare tell them at home.
+Mein Bein! Nein. Das andere. | My leg! No. The other one.
+
+$m8.ribbon = Grün! Das wird wieder. | Green! That'll mend.
+$m8.vial.1 = Hier Ansa. Du bist grün: kannst warten und dabei helfen. In deiner Tasche ist eine Ampulle. Frag nicht, wie sie da reinkommt. | Ansa here. You're green: can wait, and help while waiting. There's a vial in your pocket. Don't ask how it got there.
+$m8.vial.2 = Gelb. Das hör ich dir an. Noch eine Ampulle, und zähl bis drei, bevor du aufstehst. Du zählst nie. | Yellow. I can hear it. Another vial, and count to three before you get up. You never count.
+$m8.vial.3 = Rot. Aber das sag ich dir erst morgen. Das war die letzte. | Red. But I'll tell you that tomorrow. That was the last one.
+
+# --- Dusk.
+
+$m8.evening = Dann kommen sie. Mit Besen, mit Haken, mit Stühlen. | Then they come. With brooms, with hooks, with chairs.
+
+== m8.dusk
+~: Alle stehen um die Kiste herum. Auf der Kiste steht keiner. | They're all standing round the crate. Nobody's standing on it.
+marl: Einer muss was sagen. Das macht man so. | Somebody has to say something. It's what you do.
+~: Alle sehen Dax an. | Everybody looks at Dax.
+dax: Ich kann nur Witze. | I only do jokes.
+juna: Dann einen guten. | A good one, then.
+~: Er macht den Mund auf. Er sieht die Kinder in der zweiten Reihe. Er macht den Mund wieder zu. | He opens his mouth. He sees the children in the second row. He shuts it again.
+[c2.gate] tarn: Bürger von Keelhaven ... | Citizens of Keelhaven ...
+[c2.gate] ~: Er dreht das Blatt um. Hinten steht auch nichts. Er faltet es zusammen und stellt sich zu den anderen. | He turns the sheet over. There's nothing on the back, either. He folds it up and goes to stand with the others.
+[!c2.gate] marl: Tarn wollte eine halten. Aber das Tor ist zu. | Tarn was going to give one. But the gate's shut.
+mira: Ich kann Lagebesprechungen. | I can do briefings.
+ansa: Bitte nicht. | Please don't.
+~: Jetzt sehen alle dich an. | Now they're all looking at you.
+* Vor zweiundzwanzig Jahren hat mir hier jemand seinen Platz gegeben. | Twenty-two years ago somebody here gave me his seat. -> seat
+* Sefa kann zählen. | Sefa can count. -> sefa
+* (Nichts sagen.) | (Say nothing.) -> quiet
+@seat
+~: Es wird sehr still. Man hört den Nebel, falls das geht. | It goes very quiet. You can hear the fog, if that's possible.
+sefa: Das ist ein Anfang. Weiter. | That's a beginning. Go on.
+* Weiter weiß ich nicht. | I don't know how it goes on.
+* Heute bleibt keiner am Kai. | Tonight nobody stays on the quay.
+-> up
+@sefa
+sefa: Danke. Das merk ich mir. | Thank you. I'll remember that.
+-> up
+@quiet
+~: Du sagst nichts. Neun Leute nicken, als wäre das genau richtig gewesen. | You say nothing. Nine people nod as if that had been exactly right.
+@up
+~: Sefa klappt das Buch zu. Sie sieht die Kiste an, wie man einen kaputten Kran ansieht. | Sefa shuts her book. She looks at the crate the way you'd look at a broken crane.
+sefa: Haltet das mal. | Hold this.
+
+$m8.speech.1 = Zweitausendeinhundertvier. Ich hab heute Morgen gezählt. | Two thousand one hundred and four. I counted this morning.
+$m8.speech.2 = Ich zähl morgen früh wieder. | I'm counting again tomorrow morning.
+$m8.speech.3 = Und ich will, dass dieselbe Zahl rauskommt. | And I want to get the same number.
+$m8.speech.4 = Das war die Rede. | That was the speech.
+
+# --- The quay.
+
+$m8.quay.1 = Da. Da ist einer. | There. There's one.
+$m8.quay.2 = Keiner läuft. Links ist da, wo der Kran steht. | Nobody runs. Left is where the crane is.
+$m8.quay.3 = Der guckt nur. ... Oder? | He's only looking. ... Isn't he?
+$m8.quay.oil = Sie flackert! Nein ... sie fängt sich. Randvoll, die gute. | She's guttering! No ... she's caught again. Full to the brim, bless her.
+$m8.quay.lamp = Die Lampe! Die rechte Lampe ist aus! | The lamp! The right-hand lamp's out!
+$m8.quay.4 = War's das? | Was that it?
+$m8.over = Der ist über die Kante. Der kommt nicht wieder hoch. | That one's gone over the edge. He's not coming back up.
+$m8.quay.5 = Dreiundzwanzig am Kai. Dreiundzwanzig. Gut. | Twenty-three on the quay. Twenty-three. Good.
+$m8.quay.5b = Den Angler tragen sie weg. Er flucht. Fluchen ist gut. | They're carrying the angler off. He's swearing. Swearing's good.
+$m8.quay.6 = Das ist Bo. Bo pfeift nie. Zur Rampe! | That's Bo. Bo never whistles. To the slipway!
+$m8.call.fisher = Hier! Hier drüben! Ich seh euch nicht! | Here! Over here! I can't see you!
+$m8.call.fisher.2 = Ich hab nur die Angel! | I've only got the rod!
+$m8.thanks.fisher = Dreißig Jahre angeln, und dann beißen die alle auf einmal. | Thirty years of fishing, and then they all bite at once.
+
+$m8.slip.1 = Rampe frei. Lauft. | Slipway's clear. Run.
+$m8.slip.1b = Zwei Boote. Mehr war nicht klar. Lauft. | Two boats. That's all there was. Run.
+$m8.slip.2 = Ich lauf ja! Ich lauf seit siebzig Jahren! | I am running! I've been running for seventy years!
+$m8.slip.17 = Person eins bis drei. Ich gehe noch einmal hinunter. | Persons one to three. I am going down again.
+$m8.slip.net = Hrm. Jetzt. | Hrm. Now.
+$m8.slip.crab = Das ist kein Hund. | That's no fogjaw.
+$m8.slip.3 = Hrm. So groß waren die früher nicht. | Hrm. They didn't use to come that big.
+$m8.slip.4 = Alle Boote, alle Leute. Siebenundsechzig. Weiter. | All the boats, all the people. Sixty-seven. Next.
+$m8.slip.4b = Zwei Boote, dreizehn Leute. Die anderen sind zu Fuß hoch. Ich zähl noch. | Two boats, thirteen people. The rest came up on foot. I'm still counting.
+$m8.slip.5 = Zwei Schläge. Der Markt. | Two strokes. The market.
+$m8.slip.5b = Zwei Schläge. Kann mir bitte jemand sagen, was zwei heißt? | Two strokes. Could somebody please tell me what two means?
+
+# --- The gate.
+
+$m8.land.1 = Shuttle, von Osten. Es fliegt, als wäre der Himmel gemietet. | Shuttle, from the east. Flying as if it had rented the sky.
+$m8.land.2 = Es ist auf dem oberen Feld. Und jemand macht gerade am Kontrollpunkt das Tor zu. Von innen. | It's on the upper pad. And somebody's shutting the gate at the checkpoint. From the inside.
+
+== m8.gatehouse
+~: Hinter dem Feld stehen sie in drei Reihen und klopfen. Davor steht Denn mit dem Schlüssel. Er hält ihn, als wäre er heiß.
+| Behind the field they're standing three deep, knocking. In front of it stands Denn with the key. He's holding it as if it were hot.
+m8.officer: Das Tor bleibt zu, Corporal. Bis das Shuttle ausgeladen ist. | The gate stays shut, Corporal. Until the shuttle's unloaded.
+denn: Da draußen steht meine Lehrerin, Sir. | My teacher's out there, sir.
+m8.officer: Dann wird sie wissen, was Warten heißt. | Then she'll know what waiting means.
+* Denn. | Denn.
+* Machen Sie das Tor auf, Leutnant. | Open that gate, Lieutenant. -> open
+~: Der Helm dreht sich zu dir. Dann zu den Leuten. Dann wieder zu dir. | The helmet turns to you. Then to the people. Then back to you.
+-> now
+@open
+m8.officer: Ich habe hier einen Auftrag. Sie haben hier eine Meinung. | I've got my orders. You've got an opinion.
+@now
+[!m8.denn] -> shut
+~: Denn nimmt den Helm ab. Es dauert, weil er den Verschluss nicht findet. | Denn takes off his helmet. It takes a while, because he can't find the catch.
+denn: Mir ist warm, Sir. | I'm hot, sir.
+m8.officer: Setzen Sie das wieder auf, Aro. | Put that back on, Aro.
+~: Unter dem Brustpanzer sieht ein Ärmel heraus. Geflickt. | A sleeve is showing under the breastplate. A mended one.
+denn: Nein, Sir. Ich hab schon was an. | No, sir. I'm dressed already.
+~: Er dreht den Schlüssel um. Es ist ein sehr kleines Geräusch für das, was es anrichtet. <<set m8.gate.turned>> | He turns the key. It's a very small sound for what it does.
+-> END
+@shut
+denn: ... Ja, Sir. | ... Yes, sir.
+~: Er sieht dich an. Durch den Helm sieht man nichts. Dann sieht er zum Sicherungskasten an der Wand. Ein bisschen zu lange. <<set m8.gate.forced>>
+| He looks at you. You can't see anything through the helmet. Then he looks at the fuse box on the wall. A little too long.
+m8.officer: Was gucken Sie da, Aro? | What are you staring at, Aro?
+
+$m8.land.5 = Halten! Nur fünf Minuten halten! | Hold! Just hold for five minutes!
+$m8.land.shut = Macht auf! Hier draußen ist alles weiß! | Open up! It's all white out here!
+$m8.land.in = Danke. Danke. Danke. | Thank you. Thank you. Thank you.
+$m8.land.held = Sie hält! Das ist mein Tresen, natürlich hält der! | It's holding! That's my bar, of course it's holding!
+$m8.land.through = Da ist nichts, was sie aufhält! Zurück zum Brunnen! | There's nothing to stop them! Back to the well!
+$m8.land.3 = Und nicht einer von denen hat was bestellt. | And not one of them ordered anything.
+$m8.land.4 = Schießt die Lampen aus. Alle. Dann warten wir, bis es still ist. | Shoot out the lamps. All of them. Then we wait until it's quiet.
+
+# --- The dark.
+
+$m8.dark.1 = Ich seh nichts. Der Helm sieht nichts! | I can't see. The helmet can't see!
+$m8.dark.2 = Dann stell dich hierher, du Trottel. Rücken an Rücken. | Then get over here, you fool. Back to back.
+$m8.dark.3 = Nicht schießen. Ihr trefft nur uns. | Don't shoot. You'll only hit us.
+$m8.dark.hold = Ich hab ihn! Ich lass nicht los! | I've got him! I'm not letting go!
+$m8.dark.4 = Licht. Irgendwer. Irgendein Licht. | Light. Somebody. Any light.
+
+$m8.memory.1 = Und wenn sie ausgeht? | What if it goes out?
+$m8.memory.2 = Dann nimmst du, was da ist, und hältst es hoch. | Then you take whatever there is and hold it up.
+$m8.memory.3 = Ganz hoch. Damit die anderen wissen, wo du bist. | Right up. So the others know where you are.
+
+== m8.square
+~: Es ist so hell, dass man sehen kann, wer neben wem steht. | It's bright enough to see who's standing next to whom.
+m8.ring.1: Ich leb noch. | I'm still alive.
+m8.ring.0: Das wollen wir mal sehen. Gib den Fuß her. | We'll see about that. Give me that foot.
+~: Einer der anderen Soldaten lässt das Gewehr sinken. Er macht es langsam, als gäbe es dafür einen Befehl, der ihm gleich einfällt.
+| One of the other soldiers lowers his rifle. He does it slowly, as if there were an order for it that he'll remember in a moment.
+m8.ring.4: Müssen wir noch auf euch schießen? | Do we still have to shoot at you?
+* Das musst du wissen. | You tell me.
+* Könnt ihr Lampen tragen? | Can you carry lamps? -> lamps
+m8.ring.4: ... Mir hat es jetzt keiner gesagt. | ... Well, nobody's told me to.
+-> go
+@lamps
+m8.ring.4: Das war nicht in der Ausbildung. | That wasn't in basic training.
+m8.ring.0: Ist wie ein Gewehr. Nur andersrum. | It's like a rifle. Only the other way round.
+@go
+~: Aus den Gassen kommt Rufen. Es kommt von überall, wo es noch dunkel ist. | There's shouting from the lanes. It's coming from everywhere it's still dark.
+m8.ring.0: Mach das noch mal. Da drüben. Und da. | Do that again. Over there. And there.
+
+$m8.relit.1 = Eins. | One.
+$m8.relit.2 = Zwei. Bei zehn sind wir da. | Two. At ten we're there.
+$m8.relit.3 = Drei. Nicht umdrehen. | Three. Don't look back.
+$m8.relit.4 = Vier. | Four.
+$m8.relit.5 = Fünf. Noch eine. | Five. One more.
+$m8.call.hedda = Weg da! Ich hab hier heute schon gefegt! | Shoo! I've swept here once today!
+$m8.call.hedda.2 = Einer von euch zweien kriegt gleich den Stiel! | One of you two is about to get the handle!
+$m8.thanks.hedda = Siehst du. Dafür fegt man. | There. That's what you sweep for.
+$m8.call.carrier = Hilfe! Ich find meine Tür nicht! | Help! I can't find my door!
+$m8.call.carrier.2 = Ich wohn hier! Ich wohn doch hier! | I live here! I actually live here!
+$m8.thanks.carrier = Die dritte. Es ist die dritte Tür. Danke. | The third. It's the third door. Thank you.
+$m8.relight.denn = Tante Hedda! Du solltest doch oben sein! | Aunt Hedda! You're supposed to be up the hill!
+$m8.relight.button = Halt still. Dein Knopf. | Hold still. Your button.
+$m8.relight.nilo = NILO! | NILO!
+$m8.relight.nilo2 = Du hast mit mir geredet. | You talked to me.
+$m8.relight.bexa = Sag meinem Mann, er soll die Leiter halten. | Tell my husband to hold the ladder.
+$m8.relight.tarn = Hier herauf! Alle! Vorsicht, die Stufe. Und die nächste auch! | Up here! Everyone! Mind the step. And the next one, too!
+$m8.relight.late = Es ist offen. Es ist ... kommen Sie. Bitte. Kommen Sie. | It's open. It's ... come in. Please. Come in.
+$m8.relight.end = Sechs von sechs. Man sieht wieder Gesichter. | Six out of six. You can see faces again.
+$m8.relight.bell = Drei. Der Turm. | Three. The tower.
+$m8.relight.bellb = Drei Schläge. Sefa sagt, drei ist der Turm. Los. | Three strokes. Sefa says three is the tower. Go.
+
+# --- The tower.
+
+$m8.tower.1 = Sie haben etwas an den Turm gestellt! Hört ihr das? Es tickt! | They've put something up against the tower! Hear that? It's ticking!
+$m8.tower.2 = Sprengladungen. Und da ist ein sehr tiefer Brunnen. Den Rest kannst du dir denken. | Charges. And over there's a very deep well. You can work out the rest.
+$m8.tower.3 = Und aus. Wer verdrahtet denn Rot mit Rot? | And off. Who on earth wires red to red?
+$m8.tower.ours = Nicht schießen! NICHT SCHIESSEN! Das ist UNSERE Bombe! | Don't shoot! DON'T SHOOT! That's OUR bomb!
+$m8.tower.now = Jetzt! JETZT! | Now! NOW!
+$m8.tower.4 = HEREIN! | COME IN!
+$m8.tower.5 = Den hat keiner gezählt. Er steht noch. Frag mich nicht, wie. | Nobody'd counted that one. It's still standing. Don't ask me how.
+$m8.tower.6 = Der Keller! Der Nebel kommt durch die Wand! | The cellar! The fog's coming through the wall!
+
+== m8.vosk
+~: Er sitzt an der Mauer und hält sein Funkgerät ans Ohr. Es rauscht. | He's sitting against the wall with his radio to his ear. It's hissing.
+m8.vosk: Vorposten an Shuttle. Vorposten an Shuttle. | Outpost to shuttle. Outpost to shuttle.
+kestrel: Das ist vor zehn Minuten gestartet. | It took off ten minutes ago.
+m8.vosk: Nein. Sie holen uns ab. Das steht im Plan. | No. They're picking us up. It's in the plan.
+* Es tut mir leid. | I'm sorry.
+* Sie haben nicht gewartet. | They didn't wait. -> wait
+~: Er sieht dich an, als hättest du etwas Unanständiges gesagt. | He looks at you as if you'd said something indecent.
+-> clock
+@wait
+m8.vosk: Nein. | No.
+~: Er legt das Funkgerät sehr ordentlich neben sich. | He puts the radio down beside him, very neatly.
+@clock
+m8.vosk: Ich würde hier weggehen. | I'd move away from here.
+mira: Warum? | Why?
+m8.vosk: Weil Sie eine zu wenig haben. | Because you're one short.
+
+# --- The rope.
+
+== m8.rope
+~: Unten steht das Weiß auf der dritten Stufe. Oben stehen sie, eins hinter dem anderen, jedes mit einer Hand an einem Seil.
+| Below, the white has reached the third step. At the top they're lined up one behind the other, each with a hand on one rope.
+merrit: Die Großen sind schon rüber, mit Juna. Das hier sind die letzten. | The bigger ones have gone across with Juna. These are the last.
+elin: Ich geh vorne. Ich kann zählen. | I'm going first. I can count.
+* Wohin? | Where to?
+* Habt ihr Angst? | Are you scared? -> scared
+merrit: Zum Schiff. Es ist das Einzige hier, was dicht ist. | To the ship. It's the only thing round here that doesn't leak.
+-> go
+@scared
+elin: Ja. Alle. Ich hab gefragt. | Yes. All of us. I asked.
+@go
+merrit: Sie gehen nur, wo Licht ist. Also geh nicht zu weit weg. | They'll only walk where there's light. So don't go too far.
+elin: Keiner lässt los. | Nobody lets go.
+
+$m8.rope.wait = Wir warten! Ohne Licht gehen wir nicht! | We're waiting! We're not going without the light!
+$m8.rope.cry.1 = Da ist was hinter mir! | There's something behind me!
+$m8.rope.cry.2 = Es guckt mich an! | It's looking at me!
+$m8.rope.cry.3 = Nicht loslassen! Nicht loslassen! | Don't let go! Don't let go!
+$m8.rope.cry.4 = Da hinten! Da hinten! | Back there! Back there!
+
+# --- The ship.
+
+== m8.seat
+~: Vierzig Kinder in einem Frachtraum sind sehr leise. Das ist das Schlimme daran. | Forty children in a cargo hold are very quiet. That's the bad part.
+dax: Achtunddreißig. Neununddreißig. Rück mal, du bist gar nicht so breit. Vierzig. | Thirty-eight. Thirty-nine. Budge up, you're not that wide. Forty.
+~: Er zählt noch einmal, nur mit den Lippen. Dann sieht er die Rampe hinunter. | He counts again, only with his lips. Then he looks down the ramp.
+elin: Einundvierzig. | Forty-one.
+dax: Ich krieg die Luke nicht zu. Da geht keine Katze mehr rein. | I can't shut the hatch. You couldn't fit a cat in there.
+~: Der auf der Rampe ist vielleicht elf. Er hat es schon ausgerechnet. | The one on the ramp is eleven, maybe. He's worked it out already.
+m8.boy: Ist schon gut. Ich bin groß. | It's all right. I'm big.
+~: Er macht einen Schritt zurück. | He takes a step back.
+
+== m8.hand
+~: Er sieht auf seine Schuhe. Es soll so aussehen, als wäre da was. | He's looking at his shoes. It's meant to look as if there were something there.
+* Keiner bleibt am Kai. | Nobody stays on the quay.
+* (Die Hand hinhalten.) | (Hold out your hand.)
+m8.boy: Aber es ist voll. | But it's full.
+* Dann ist es eben voll. | Then it's full.
+* Dax. | Dax. -> dax
+~: Er sieht deine Hand an. Dann nimmt er sie. Er drückt viel zu fest. | He looks at your hand. Then he takes it. He holds on far too tight.
+-> END
+@dax
+dax: Ja. Ja, ich seh ihn. Komm her, Großer. | Yes. Yes, I can see him. Come here, big fellow.
+
+$m8.film.dax1 = Vierzig. Es passen vierzig rein. Ich hab's zweimal ausgemessen. | Forty. It takes forty. I measured it twice.
+$m8.film.dax2 = ... Rorrak! Alles raus, was nicht atmet! | ... Rorrak! If it isn't breathing, it goes!
+$m8.film.rorrak = Hrraaaa! | Hrraaaa!
+$m8.film.dax3 = Elf Jahre. Du hast nie funktioniert. Kein einziges Mal. | Eleven years. You never worked. Not once.
+$m8.film.elin = Einundvierzig. | Forty-one.
+$m8.film.word = HRRUU-WAAH! | HRRUU-WAAH!
+
+== m8.hands
+~: Die Luke geht zu. Elin steht noch davor, den Finger in der Luft. | The hatch would shut now. Elin's still standing outside, one finger in the air.
+elin: Einundvierzig. Das stimmt. | Forty-one. That's right.
+dax: Und du? | What about you?
+elin: Ich hab gezählt. Wer zählt, zählt nicht. | I did the counting. Whoever's counting doesn't count.
+[m8.elin.stone] ~: Ihre andere Hand ist zu. Darin ist ein Kieselstein. | Her other hand is closed. There's a pebble in it.
+wenna: Ich geh zurück an die Lampe. Für mich ist überall gleich viel Nebel. | I'm going back to the lamp. It's all the same amount of fog to me.
+~: Sie hat Elin an der Hand. Beide warten auf dich. Nur eine gibt es zu. | She's holding Elin's hand. They're both waiting for you. Only one of them admits it.
+* Geh rein, Elin. Zweiundvierzig. | Get in, Elin. Forty-two. -> aboard
+* Bleib bei Wenna. Halt sie gut fest. | Stay with Wenna. Hold on to her. -> stay
+@aboard
+~: Es ist Wenna, die loslässt. <<set m8.elin.aboard>> | It's Wenna who lets go.
+wenna: Na los. Mich klaut schon keiner. | Go on. Nobody's going to steal me.
+elin: Zweiundvierzig. | Forty-two.
+-> END
+@stay
+elin: Welche Hand? | Which hand?
+wenna: Die linke. Mit der rechten mach ich Tee. | The left. I make tea with the right one.
+~: Pip rennt die Rampe wieder herunter und nimmt Elins andere. Es hat ihn keiner gefragt. | Pip runs back down the ramp and takes Elin's other one. Nobody asked him to.
+
+$m8.seat.light = Ich flieg nicht. Einer muss das Licht anlassen. | I'm not flying. Somebody's got to leave the light on.
+$m8.seat.four = Vier. Er hat gesagt, vier gibt es nicht. | Four. He said there isn't a four.
+$m8.seat.fourb = Vier Schläge. Was sind vier? | Four strokes. What's four?
+
+# --- The bell.
+
+== m8.top
+oswin: VIER! | FOUR!
+* Vier gibt es nicht! | There isn't a four!
+* Du musst hier runter! | You've got to get down from here! -> down
+oswin: Jetzt schon. Ich brauch dich. | There is now. I need you.
+-> boats
+@down
+oswin: Gleich. Erst brauch ich dich. | In a minute. First I need you.
+@boats
+~: Der Boden steht schief. Nicht viel. Eine Murmel würde es merken. | The floor's sloping. Not much. A marble would notice.
+oswin: Da draußen sind noch Boote. Sieben Stück. Die sehen nichts mehr. Die haben nur noch das hier. | There are still boats out there. Seven of them. They can't see a thing. This is all they've got.
+~: Er hebt den rechten Arm. Der geht nur noch bis zur Schulter. | He lifts his right arm. It only goes as far as his shoulder now.
+oswin: Einen Schlag für jedes Boot. Ich hör hin, du ziehst. | One stroke for every boat. I listen, you pull.
+* DU hörst hin? | YOU listen?
+* Sieben. | Seven. -> seven
+oswin: Was? | What?
+-> END
+@seven
+oswin: Wenn sie knarrt! | When she creaks!
+
+== m8.top.again
+oswin: Noch mal von vorn. Sieben. Wenn sie knarrt! | From the top. Seven. When she creaks!
+
+$m8.eight.2 = Da! Ein Licht. Das ist Lune, die hält den Kurs wie ein Betrunkener. | There! A light. That's Lune, steers like a drunk, that woman.
+$m8.eight.4 = Vier sind an der Rampe. Weiter! | Four at the slipway. Keep going!
+$m8.eight.6 = Einer noch. Der Kleine. Zieh, der hat Angst! | One more. The little one. Pull, he's frightened!
+
+== m8.eighth.both
+~: Sieben Lichter liegen an der Rampe. Tief unter euch bricht etwas, das nicht brechen soll. | Seven lights lie at the slipway. Far below you something breaks that isn't meant to.
+oswin: Alle drin. | All in.
+* Dann komm jetzt! | Then come on!
+* Und der achte? | And the eighth? -> eighth
+~: Er sieht das neue Seil an. Es geht durch die Luke, und dahinter hört es nicht auf. | He looks at the new rope. It goes down through the hatch, and doesn't stop there.
+oswin: Das ist lang. Das reicht ja bis unten. | That's a long one. That goes all the way down.
+-> ring
+@eighth
+oswin: Den läut ich sonst für Tam. | I usually ring that one for Tam.
+@ring
+~: Er hält dir das Ende hin. Mit der anderen Hand hält er sich an dir fest, ohne es zu bemerken. | He holds out the end to you. His other hand's holding on to you, and he hasn't noticed.
+oswin: Auf der Rampe stehen noch welche. Einen noch, für die. Und dann springst du nicht ohne mich. | There are still people on that ramp. One more, for them. And then you don't jump without me.
+
+== m8.eighth.alone
+~: Sieben Lichter liegen an der Rampe. Tief unter euch bricht etwas, das nicht brechen soll. | Seven lights lie at the slipway. Far below you something breaks that isn't meant to.
+oswin: Alle drin. Und jetzt du. | All in. And now you.
+* Nicht ohne dich. | Not without you.
+* Wir gehen zusammen. | We're going together.
+oswin: Die Leiter trägt noch einen. Ich hab ihr zugehört. | That ladder'll take one more. I've been listening to it.
+~: Er bindet dir das Seil um. Er macht es schnell und richtig. So etwas verlernt man nicht. | He ties the rope round you. He does it quickly and properly. It's not a thing you forget.
+oswin: Und einen läut ich noch. Den läut ich jeden Abend. | And there's one I've still to ring. I ring it every night.
+* Er kommt nicht mehr, Oswin. | He isn't coming any more, Oswin.
+* Dann zieh ihn richtig. | Then pull it properly. -> right
+oswin: Weiß ich doch. Aber falls, dann soll er wissen, wo. | I know that. But just in case, he ought to know where.
+-> END
+@right
+~: Er lacht. Er hat ein sehr junges Lachen, es passt überhaupt nicht zu ihm. | He laughs. He has a very young laugh, it doesn't suit him at all.
+oswin: Wenn sie knarrt. | When she creaks.
+
+$m8.film.oswin1 = Steht er noch? | Is it still standing?
+$m8.film.oswin2 = ... Dann eben nicht. | ... Oh well.
+$m8.film.tam = Tam! Komm rein! Es ist spät! | Tam! Come inside! It's late!
+$m8.film.eight = Acht. | Eight.

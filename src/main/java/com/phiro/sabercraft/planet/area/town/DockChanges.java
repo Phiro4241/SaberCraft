@@ -89,12 +89,11 @@ public final class DockChanges {
 		c.prop("crate_stack", 299.6, y, 234.6, 95.0F, 0);
 		c.prop("barrel", 299.4, y, 239.6, 0.0F, 1);
 		// 4: at the head of the slip, from wall to wall.
-		c.prop("boat_row_upturned", 310.4, y, 277.0, 0.0F, 2);
-		c.prop("boat_row_upturned", 310.7, y + 0.7, 277.6, 4.0F, 0);
-		c.prop("cargo_pallet", 310.4, y, 279.8, 8.0F, 1);
-		c.prop("sacks", 310.6, y, 281.2, 90.0F, 2);
-		c.prop("table_long", 310.1, y, 281.9, 90.0F, 0);
-		c.prop("crab_pots", 309.2, y, 276.3, -90.0F, 2);
+		c.prop("boat_row_upturned", 310.4, y, 281.3, 180.0F, 2);
+		c.prop("boat_row_upturned", 310.7, y + 0.7, 280.8, 184.0F, 0);
+		c.prop("cargo_pallet", 310.5, y, 279.0, 98.0F, 1);
+		c.prop("sacks", 309.2, y, 282.2, 90.0F, 2);
+		c.prop("crab_pots", 308.9, y, 280.9, -90.0F, 2);
 		c.fill(311, y - 1, 278, 311, y, 281, (x, yy, z) -> c.isAir(x, yy, z) && z % 2 == 0 ? OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState() : null);
 		// Along the plaza, towards the mole.
 		c.prop("container", 322.0, y, 261.3, 95.0F, 1);

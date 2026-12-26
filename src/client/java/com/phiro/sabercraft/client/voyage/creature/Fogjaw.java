@@ -5,6 +5,7 @@ import net.minecraft.util.Mth;
 import com.phiro.sabercraft.client.interior.tiles.CreaturesTiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.voyage.Actor;
 
 /**
  * Phase 34: a fogjaw: the shoulders of a wolf, the smooth body and the paddles of a seal, a mane of
@@ -61,6 +62,8 @@ final class Fogjaw extends Beast {
 	private float runs;
 	private float stalks;
 	private float sleeps;
+	/** On its haunches, waiting. */
+	private float sits;
 	private float howls;
 	private float eats;
 	private float shakes;
@@ -358,6 +361,7 @@ final class Fogjaw extends Beast {
 		this.runs = this.to(this.runs, this.speed > 2.4F, 5.0F, 4.0F);
 		this.stalks = this.to(this.stalks, lives && (this.does("stalk") || this.does("sniff")), 2.0F, 2.5F);
 		this.sleeps = this.to(this.sleeps, lives && this.does("sleep"), 1.0F, 2.6F);
+		this.sits = this.to(this.sits, lives && a.pose == Actor.Pose.SIT, 1.6F, 3.0F);
 		this.howls = this.to(this.howls, lives && (this.does("howl") || this.does("windup.roar") || this.does("strike.roar")), 4.0F, 3.0F);
 		this.eats = this.to(this.eats, lives && this.does("eat"), 3.0F, 3.0F);
 		this.shakes = this.to(this.shakes, lives && this.does("shake"), 7.0F, 5.0F);
@@ -387,7 +391,7 @@ final class Fogjaw extends Beast {
 
 		// The bones of its back.
 		Bones b = this.bones;
-		float low = this.stalks * 0.17F + this.crouch * 0.2F + this.sleeps * 0.4F + this.down * 0.4F + this.sag * 0.12F + this.eats * 0.1F;
+		float low = this.stalks * 0.17F + this.crouch * 0.2F + this.sleeps * 0.4F + this.down * 0.4F + this.sag * 0.12F + this.eats * 0.1F + this.sits * 0.03F;
 		float bob = Math.abs(sin(gait + 0.6F)) * 0.13F * run + sin(gait * 2.0F) * 0.012F * walks;
 		float breath = sin(t * (2.0F + this.angry * 2.0F)) * 0.008F;
 		float rise = this.swims * (0.34F + sin(t * 0.9F + this.own(3) * 6.0F) * 0.09F);
@@ -397,16 +401,16 @@ final class Fogjaw extends Beast {
 		float shiver = this.shakes * sin(this.age * 34.0F);
 		b.yaw(CHEST, this.bend * 0.3F + wave * sin(this.swim) * 7.0F + this.side * -14.0F + this.hitX * this.hit * -14.0F);
 		b.pitch(CHEST, sin(gait + 2.4F) * 13.0F * run + this.stalks * 4.0F + this.crouch * 9.0F - this.leap * 14.0F - this.rear * 24.0F - this.howls * 9.0F + this.hitZ * this.hit * 9.0F
-				+ this.swims * (-Mth.clamp(this.rise * 9.0F, -32.0F, 32.0F) + sin(t * 1.3F) * 4.0F) - this.sleeps * 2.0F + this.eats * 8.0F);
+				+ this.swims * (-Mth.clamp(this.rise * 9.0F, -32.0F, 32.0F) + sin(t * 1.3F) * 4.0F) - this.sleeps * 2.0F + this.eats * 8.0F - this.sits * 33.0F);
 		b.roll(CHEST, this.bend * -0.35F * (1.0F + this.swims) + shiver * 13.0F - this.hitX * this.hit * 14.0F + this.down * (this.seed % 2 == 0 ? 72.0F : -72.0F) + sin(gait) * 2.0F * walks * (1.0F - run)
 				+ this.sag * sin(t * 5.0F) * 5.0F);
 		b.child(CHEST, WAIST, 0.0F, 0.0F, -0.32F);
 		b.yaw(WAIST, this.bend * -0.5F + wave * sin(this.swim - 0.9F) * -11.0F);
-		b.pitch(WAIST, sin(gait + 0.7F) * -15.0F * run + this.crouch * -13.0F + this.leap * 6.0F + this.stalks * -4.0F + this.rear * 12.0F + this.howls * 6.0F);
+		b.pitch(WAIST, sin(gait + 0.7F) * -15.0F * run + this.crouch * -13.0F + this.leap * 6.0F + this.stalks * -4.0F + this.rear * 12.0F + this.howls * 6.0F - this.sits * 5.0F);
 		b.roll(WAIST, shiver * -9.0F);
 		b.child(WAIST, HIP, 0.0F, 0.0F, -0.3F);
 		b.yaw(HIP, this.bend * -0.6F + wave * sin(this.swim - 1.8F) * -13.0F);
-		b.pitch(HIP, sin(gait + 0.7F) * -17.0F * run + this.crouch * 6.0F + this.leap * 6.0F + this.stalks * 2.0F + this.rear * 14.0F);
+		b.pitch(HIP, sin(gait + 0.7F) * -17.0F * run + this.crouch * 6.0F + this.leap * 6.0F + this.stalks * 2.0F + this.rear * 14.0F + this.sits * 12.0F);
 		b.roll(HIP, shiver * -12.0F);
 
 		for (int i = 0; i < TAILS; i++) {
@@ -415,7 +419,7 @@ final class Fogjaw extends Beast {
 			float still = 1.0F - this.swims;
 			b.yaw(TAIL + i, this.lag[i] + this.swims * sin(this.swim - 2.6F - i * 0.75F) * -(12.0F + i * 2.5F)
 					+ still * sin(t * (1.6F + this.angry * 2.6F) - i * 0.8F + this.own(2) * 6.0F) * (5.0F + this.angry * 5.0F) * (1.0F - this.down) + this.sleeps * 24.0F);
-			b.pitch(TAIL + i, still * ((i == 0 ? -20.0F : 7.0F - i) + run * (i == 0 ? 14.0F : -4.0F) - this.crouch * 8.0F) * (1.0F - this.down) + sin(gait + 1.0F - i * 0.6F) * 7.0F * run);
+			b.pitch(TAIL + i, still * ((i == 0 ? -20.0F : 7.0F - i) + run * (i == 0 ? 14.0F : -4.0F) - this.crouch * 8.0F) * (1.0F - this.down) + sin(gait + 1.0F - i * 0.6F) * 7.0F * run + this.sits * (i == 0 ? 34.0F : i == 1 ? 8.0F : 0.0F));
 		}
 
 		this.head(a, gait, walks, run, shiver);
@@ -513,14 +517,14 @@ final class Fogjaw extends Beast {
 		b.child(CHEST, NECK, 0.0F, 0.03F, 0.3F);
 		b.yaw(NECK, turned * 0.35F + this.side * 24.0F - this.swims * sin(this.swim + 0.8F) * 5.0F);
 		b.pitch(NECK, still * (-36.0F + sin(gait + 1.0F) * -9.0F * run + sin(gait * 2.0F) * 2.0F * walks) + this.stalks * 24.0F + this.crouch * 6.0F + this.leap * 14.0F - this.howls * 26.0F + this.sleeps * 34.0F + this.eats * 38.0F
-				+ this.rear * 12.0F + this.sag * 22.0F + sin(t * 1.2F) * 1.5F);
+				+ this.rear * 12.0F + this.sag * 22.0F + sin(t * 1.2F) * 1.5F + this.sits * 20.0F);
 		b.roll(NECK, shiver * 8.0F);
 		b.child(NECK, NECK + 1, 0.0F, 0.0F, 0.2F);
 		b.yaw(NECK + 1, turned * 0.35F + this.side * 20.0F);
 		b.pitch(NECK + 1, still * 8.0F - this.howls * 24.0F + this.eats * 12.0F + this.sag * 10.0F);
 		b.child(NECK + 1, HEAD, 0.0F, 0.01F, 0.16F);
 		b.yaw(HEAD, turned * 0.3F + this.side * 12.0F + this.sag * sin(t * 6.0F) * 12.0F);
-		b.pitch(HEAD, still * 25.0F + this.headUp - this.stalks * 18.0F - this.gape * 15.0F - this.howls * 10.0F - this.sleeps * 22.0F + this.eats * (4.0F + 9.0F * sin(t * 4.5F)) - this.leap * 6.0F + sniff * 5.0F * sin(t * 14.0F));
+		b.pitch(HEAD, still * 25.0F + this.headUp - this.stalks * 18.0F - this.gape * 15.0F - this.howls * 10.0F - this.sleeps * 22.0F + this.eats * (4.0F + 9.0F * sin(t * 4.5F)) - this.leap * 6.0F + sniff * 5.0F * sin(t * 14.0F) + this.sits * 11.0F);
 		b.roll(HEAD, shiver * 22.0F + this.side * -16.0F + sin(t * 0.7F + this.own(7) * 6.0F) * 4.0F + this.sag * sin(t * 6.0F + 1.0F) * 10.0F);
 		b.scale(HEAD, 1.14F, 1.2F, 0.86F);
 		b.child(HEAD, JAW, 0.0F, -0.055F, 0.02F);

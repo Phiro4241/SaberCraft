@@ -40,6 +40,8 @@ import com.phiro.sabercraft.voyage.Where;
  *
  * <pre>
  * enter m1.crew [flag,flag,count=3]   into the chapter at that stage (all main quests before it done), with these flags
+ * enter m8.ready done:s1,done:s3       ... with these side quests done
+ * reach m1.crew [flags]                as enter, but only if the story has not come there by itself
  * enter - [flags]                      into the chapter without a quest (free play), at the last place
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
@@ -83,6 +85,7 @@ import com.phiro.sabercraft.voyage.Where;
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
+ * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
@@ -171,7 +174,7 @@ public final class VoyagePlay {
 					this.picture("failed_" + name + "_" + number);
 
 					if (this.loose) {
-						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {}", name, number, command, error.getMessage());
+						SaberCraft.LOGGER.warn("PLAY {}:{} {}: problem: {} | {}", name, number, command, error.getMessage(), this.describe());
 						continue;
 					}
 
@@ -238,6 +241,12 @@ public final class VoyagePlay {
 			case "enter" -> {
 				this.enter(first, words.length > 2 ? words[2] : "");
 				this.tough(false);
+			}
+			case "resume" -> {
+				// (Goes on where the script before it ended; alone it begins there.)
+				if (!this.test("at:" + first)) {
+					this.enter(first, words.length > 2 ? words[2] : "");
+				}
 			}
 			case "tp" -> {
 				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
@@ -585,8 +594,18 @@ public final class VoyagePlay {
 					}
 				}
 			});
-			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "bot" -> new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
 			case "win" -> this.win((int) number(words, 1, 90.0), command.split("\\s+", 3)[2]);
+			case "fight" -> {
+				// Goes on through the breaths between two waves, and after a defeat.
+				String until = command.split("\\s+", 3)[2];
+				int from = this.<Integer>compute(s -> s.time());
+
+				while (!this.test(until) && this.<Integer>compute(s -> s.time()) - from < number(words, 1, 60.0) * 20.0) {
+					new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(20.0, () -> this.test(until));
+					this.context.waitTicks(10);
+				}
+			}
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();
@@ -738,6 +757,9 @@ public final class VoyagePlay {
 						progress.flags.add(skill);
 						progress.flags.add("hinted." + skill);
 					}
+				} else if (flag.startsWith("done:")) {
+					// (A side quest that is over.)
+					progress.quests.put(flag.substring(5), "done");
 				} else if (is > 0) {
 					progress.counts.put(flag.substring(0, is), Integer.parseInt(flag.substring(is + 1)));
 				} else if (!flag.isBlank()) {
@@ -1555,7 +1577,7 @@ public final class VoyagePlay {
 		// (Without falling twice more: a film may lie between. And for a while there may be nobody to fight.)
 		for (int idle = 0; idle < 3 && falls < 8 && this.clock() - quiet < seconds * 20; idle++) {
 			if (this.state()) {
-				new VoyageBot(this.context, this::state).fight(seconds, () -> this.test(until));
+				new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(seconds, () -> this.test(until));
 				quiet = this.clock();
 			} else {
 				idle--;

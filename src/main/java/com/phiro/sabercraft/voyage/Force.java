@@ -321,7 +321,8 @@ public final class Force implements Feature {
 			}
 
 			Vec3 to = actor.pos().add(0.0, actor.height * actor.scale * 0.55, 0.0).subtract(eye);
-			double off = beside(to, look, actor.radius * actor.scale + 0.25) + (to.length() < 3.0 ? 0.1 : 0.0);
+			// (Of two in one line the nearer: whoever stands behind a load is not meant.)
+			double off = beside(to, look, actor.radius * actor.scale + 0.25) + (to.length() < 3.0 ? 0.1 : 0.0) + to.length() * 0.004;
 
 			if (off < nearest && Senses.clear(s, eye, actor.eye())) {
 				nearest = off;

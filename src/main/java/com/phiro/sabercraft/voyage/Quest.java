@@ -125,6 +125,8 @@ public final class Quest {
 		final Map<String, Predicate<VoyageSession>> parts = new LinkedHashMap<>();
 		/** When the line of a part is there at all (no entry: always). */
 		final Map<String, Predicate<VoyageSession>> shown = new HashMap<>();
+		/** What follows its key in the text on the screen (null: nothing), for a stage whose words change. */
+		@Nullable Function<VoyageSession, String> words;
 		/** The hour set when it begins (NaN: as it is) and whether the clock stands still. */
 		double hour = Double.NaN;
 		boolean still;
@@ -244,6 +246,12 @@ public final class Quest {
 
 		public Stage part(String id, String flag) {
 			return this.part(id, session -> session.has(flag));
+		}
+
+		/** Its text on the screen changes: {@code goal.<quest>.<stage>.<what this gives>}. */
+		public Stage words(Function<VoyageSession, String> words) {
+			this.words = words;
+			return this;
 		}
 
 		public Stage hour(double hour) {

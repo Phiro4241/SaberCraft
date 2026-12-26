@@ -244,6 +244,22 @@ public final class VoyageSession {
 		}
 	}
 
+	/**
+	 * Forgets every flag and count whose name begins so. (What is {@code tmp.} falls by itself only when
+	 * a stage begins <em>again</em>, not when the next one begins: a quest whose stages use the same
+	 * names clears them here.)
+	 */
+	public void forget(String names) {
+		boolean any = this.progress.flags.removeIf(flag -> flag.startsWith(names));
+		any |= this.progress.counts.keySet().removeIf(count -> count.startsWith(names));
+
+		if (any) {
+			this.dirty = true;
+			this.worldDirty = true;
+			this.unsaved |= !names.startsWith("tmp.");
+		}
+	}
+
 	public void set(String flag, boolean on) {
 		if (on) {
 			this.set(flag);
@@ -1792,7 +1808,7 @@ public final class VoyageSession {
 			Quest.Stage stage = quest.get(entry.getValue());
 
 			if (stage != null && !stage.silent) {
-				q.putString("goal", stage.text());
+				q.putString("goal", stage.words == null ? stage.text() : stage.text() + "." + stage.words.apply(this));
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
 					if (stage.shown.containsKey(id) && !stage.shown.get(id).test(this)) {

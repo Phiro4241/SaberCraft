@@ -1,0 +1,78 @@
+# The night on hard, with little done.
+small
+soft
+lang de
+enter m8.dusk c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell
+hard
+until at:m8.dusk 5
+talking 60; wait 10; shot night3_dusk; fps; tally
+through 1 1 1 1 1; until at:m8.quay 90
+until tmp.m8.on 25; shot night3_quay1
+bot 80 tmp.m8.dim; until tmp.m8.dim 60
+at 325.2 86 270.4; wait 10; use light.town.lamp.8; wait 50
+until tmp.m8.plea.fisher 30; at 327.4 86 284.4 -32 6; wait 4; shot night3_fisher
+bot 60 m8.saved.fisher; tally; wait 10; bot 60 at:m8.slip; until at:m8.slip 40
+until tmp.m8.crab 25; wait 50; shot night3_crab
+bot 150 tmp.m8.calm; tally; until at:m8.gatehouse 40
+at 289 87 239 -90 3; talking 10; wait 6; shot night3_gate
+through 1 1 1; until at:m8.landing 8
+wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
+wait 40; shot night3_land; fps; tally
+bot 60 tmp.m8.second; until tmp.m8.second 40; wait 58; bot 2 at:m8.dark; shot night3_land2; fight 240 at:m8.dark; tally; until at:m8.dark 5
+until m8.memory 40; watch; wait 30
+hold h; until tmp.m8.shone 10; wait 10; shot night3_light; fps; tally; release
+talking 12; wait 6; through 1 1 1; until at:m8.relight 10
+at 281.4 87 235.4; wait 16; use light.town.lamp.1; until m8.relit.1 8; bot 8 at:m8.tower
+at 292.0 86 262.6; wait 16; use light.town.lamp.3; until m8.relit.3 8; bot 8 at:m8.tower
+at 277.4 87 248.8; wait 16; use light.town.lamp.2; until m8.relit.2 8; bot 8 at:m8.tower
+at 278.6 86.0 262.4 61.5 2.3; wait 60; shot night3_roof
+at 267.4 86 270.0 -90 5; look @m8.roof; wait 8; key b 3; until m8.beam 5; wait 20
+at 271.4 86 266.8; wait 16; use light.town.lamp.4; until m8.relit.4 8; bot 8 at:m8.tower
+at 280.4 88 286.6 0 5; wait 20; bot 20 m8.saved.hedda; wait 30
+at 280.6 88 293.4; wait 16; use light.town.lamp.5; until m8.relit.5 8; bot 8 at:m8.tower
+at 260.6 91 241.4; wait 16; use light.town.lamp.6; until m8.relit.6 8; bot 4 at:m8.tower
+until at:m8.tower 40
+wait 20; shot night3_tower1
+at 272.6 87.0 243.0 42.7 17.6; look @m8.charge.a; wait 6; hold j; wait 14; at 275.2 87.0 241.2 -157.9 16.5; until tmp.m8.gone.a 6; release
+at 269.4 87.0 241.0 75.1 19.8; look @m8.charge.c; wait 6; hold j; wait 14; at 273.4 87.0 239.6 -117.3 16.3; until tmp.m8.gone.c 6; release
+fight 300 tmp.m8.word; tally; until tmp.m8.word 5; talking 12; wait 6; shot night3_vosk
+through 1 1 1; wait 60; shot night3_tower2; until at:m8.rope 30
+at 291.4 86 267.2 0 5; talking 10; wait 6; shot night3_rope1
+through 1 1 1; until tmp.m8.go 5
+at 289 86 267 180 5; wait 50; bot 12 tmp.m8.along>=1; at 289 86 267 180 5; wait 40; bot 12 tmp.m8.along>=1; at 289 86 267 180 5; until tmp.m8.along>=1 30
+at 287.6 86 262.6 60 5; wait 50; bot 12 tmp.m8.along>=2; at 287.6 86 262.6 60 5; wait 40; bot 12 tmp.m8.along>=2; at 287.6 86 262.6 60 5; until tmp.m8.along>=2 30; look @m8.kid.2; wait 5; shot night3_rope2
+at 280.6 86 259 60 5; wait 50; bot 12 tmp.m8.along>=3; at 280.6 86 259 60 5; wait 40; bot 12 tmp.m8.along>=3; at 280.6 86 259 60 5; until tmp.m8.along>=3 30
+at 274.8 86 254.6 150 5; wait 50; bot 12 tmp.m8.along>=4; at 274.8 86 254.6 150 5; wait 40; bot 12 tmp.m8.along>=4; at 274.8 86 254.6 150 5; until tmp.m8.along>=4 30; look @m8.kid.2; wait 5; shot night3_rope4
+at 276.8 87 247.4 180 5; wait 50; bot 12 tmp.m8.along>=5; at 276.8 87 247.4 180 5; wait 40; bot 12 tmp.m8.along>=5; at 276.8 87 247.4 180 5; until tmp.m8.along>=5 30; look @m8.kid.2; wait 5; shot night3_rope5
+at 281.6 87 242.6 -90 5; wait 50; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; wait 40; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; until tmp.m8.along>=6 30
+at 289.4 86 241.4 -100 5; wait 50; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; wait 40; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; until tmp.m8.along>=7 30; look @m8.kid.5; wait 5; shot night3_rope7
+at 296.4 86 239 -90 5; wait 50; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; wait 40; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; until tmp.m8.along>=8 30
+at 301.6 86 238.8 -160 10; wait 50; bot 12 at:m8.seat; at 301.6 86 238.8 -160 10; wait 40; bot 12 at:m8.seat; at 301.6 86 238.8 -160 10; until at:m8.seat 60
+talking 20; wait 6; through 1 1 1 1
+until tmp.m8.full 6; at 311.2 80 229.8 -95 10; wait 10; shot night3_seat
+use m8.hand; talking 5; through 1 1 1; watch; until at:m8.hands 10
+talking 20; wait 6; shot night3_hands
+through 2; until at:m8.four 40
+wait 20; bot 12 at:m8.eight; at 259.3 105 249.5 -53 5; until at:m8.eight 8
+talking 12; wait 6; shot night3_top
+through 1 1 1; until tmp.m8.ring 5
+until tmp.m8.swing>=45 8; use m8.pull
+until tmp.m8.swing>=91 8; use m8.pull
+until tmp.m8.swing>=137 8; use m8.pull
+until tmp.m8.swing>=183 8; use m8.pull
+until tmp.m8.swing>=229 8; use m8.pull
+until tmp.m8.swing>=275 8; use m8.pull
+until tmp.m8.swing>=321 8; use m8.pull
+until tmp.m8.end 5; talking 10; through 1 1 1; until at:m8.falls 10; watch; until at:m8.silence 10; expect c2.oswin.dead
+wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; shot night3_silence; fps; tally
+at 331 86 264.6 -90 3; until at:m8.comes 6
+watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken.elin
+wait 80; shot night3_heads1; fps; tally
+at 316.4 86 263.4; look @juna; wait 50; shot night3_heads5
+at 326.6 86 263.2; look @m8.broom; wait 50; shot night3_heads2
+at 311 86 273.2; look @hesk; wait 50; shot night3_heads6
+at 310.2 86 264.4; look @rorrak; wait 50; shot night3_heads3
+at 331.4 86 265.4; wait 50
+expect m8.found=5; at 335.4 86 263.6; wait 10; talk mira; through 1; talk dax; through 1; talk sefa; wait 6; shot night3_heads4
+through 1 1; until done:m8 30; until at:m9.plan 20; wait 40; shot night3_next
+log

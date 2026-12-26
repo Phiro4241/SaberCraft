@@ -55,6 +55,7 @@ final class HomeThings {
 		PropModels.add("radio", Kit.of(HomeThings::radio));
 		PropModels.add("holo_table", Kit.of(k -> holoTable(k, true)));
 		PropModels.add("holo_table_off", Kit.of(k -> holoTable(k, false)));
+		PropModels.add("jacket_folded", Kit.of(HomeThings::jacketFolded));
 	}
 
 	// --- Floor --------------------------------------------------------------------------------------------------
@@ -414,6 +415,36 @@ final class HomeThings {
 		// On the board: a hat, a box.
 		k.mat(CommonTiles.LEATHER, k.pick(20, 0xFF8A6A48, 0xFF50686C)).latheAt(-0.3, 1.85, -0.37, 12, 0.17, 0, 0.17, 0.012, 0.095, 0.02, 0.085, 0.12, 0.05, 0.13, 0, 0.115);
 		k.mat(HomeTiles.WICKER).bev(0.1, 1.85, -0.48, 0.45, 2.02, -0.27, 0.02);
+	}
+
+	/** A wool jacket folded for somebody else, collar up, 0.46 wide on a table: one sleeve across it, a row of buttons, the lowest sewn on with another thread. */
+	private static void jacketFolded(Kit k) {
+		int wool = 0xFF4C6A70;
+		k.mat(HomeTiles.KNIT, wool);
+
+		for (int i = 0; i < 3; i++) {
+			double in = i * 0.008;
+			k.mat(HomeTiles.KNIT, Kit.shade(wool, 0.82 + i * 0.09)).bev(-0.23 + in, i * 0.034, -0.17 + in, 0.23 - in * 1.6, 0.036 + i * 0.034, 0.17 - in * 0.6, 0.012);
+		}
+
+		// The lining where the collar is open, the collar round it.
+		k.mat(HomeTiles.LINEN, 0xFFD8C8A8).bev(-0.07, 0.1, -0.165, 0.07, 0.112, -0.05, 0.004);
+		k.mat(HomeTiles.KNIT, Kit.shade(wool, 0.74));
+
+		for (int s = -1; s <= 1; s += 2) {
+			k.beam(s * 0.085, 0.118, -0.165, s * 0.012, 0.114, -0.03, 0.05, 0.022);
+		}
+
+		k.beam(-0.095, 0.124, -0.16, 0.095, 0.124, -0.16, 0.035, 0.03);
+		k.mat(HomeTiles.KNIT, Kit.shade(wool, 0.92)).bar(-0.2, 0.118, 0.13, 0.13, 0.12, 0.07, 0.03, 0.026, 8);
+		k.mat(HomeTiles.KNIT, Kit.shade(wool, 0.68)).bar(0.125, 0.12, 0.071, 0.165, 0.12, 0.064, 0.03, 0.03, 8);
+
+		for (int i = 0; i < 4; i++) {
+			double z = -0.02 + i * 0.03;
+			k.mat(CommonTiles.PAINT, i == 3 ? 0xFFFFF0C0 : 0xFFC8B080).latheAt(0.012, 0.104, z, 8, 0.0095, 0, 0.0095, 0.005, 0.0, 0.007);
+		}
+
+		k.mat(CommonTiles.PAINT, Kit.RED).box(0.006, 0.1105, 0.068, 0.018, 0.1125, 0.072);
 	}
 
 	/** The basin on a wall, 1.6 x 1.6 with its lower edge at the origin, courses in thread, notes round it. */

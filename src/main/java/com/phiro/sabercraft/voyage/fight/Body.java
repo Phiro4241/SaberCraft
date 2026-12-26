@@ -52,6 +52,8 @@ public final class Body {
 	private int hung;
 	/** Where it is climbing out of the water. */
 	private @Nullable Vec3 shore;
+	/** On its way up a block, its feet not yet over the edge. */
+	private boolean hopping;
 	/** Ran into something in this tick (a wall): how fast it was. */
 	public double hitWall;
 	/** Could not go where it wanted in this tick. */
@@ -193,6 +195,7 @@ public final class Body {
 			// A hop up onto it.
 			this.vy = 0.42;
 			this.ground = false;
+			this.hopping = true;
 			this.vx = dx / length * 0.16;
 			this.vz = dz / length * 0.16;
 			return true;
@@ -230,6 +233,11 @@ public final class Body {
 			double z = a.z + this.vz / steps;
 
 			if (!this.free(s, ways, a, x, z)) {
+				if (this.hopping && this.vy > 0.0) {
+					// (Against the block it hops up on: on as soon as it is high enough.)
+					return;
+				}
+
 				if (this.free(s, ways, a, x, a.z)) {
 					z = a.z;
 					this.vz = 0.0;
@@ -268,6 +276,7 @@ public final class Body {
 	/** On the ground, or down to it. */
 	private boolean stand(VoyageSession s, Ways ways, Actor a) {
 		if (this.ground) {
+			this.hopping = false;
 			double floor = ways.floor(a.x, a.y, a.z, STEP);
 
 			if (Double.isNaN(floor)) {

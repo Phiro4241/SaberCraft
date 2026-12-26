@@ -1,0 +1,83 @@
+# The afternoon with everybody who has a reason to help: each of the eight costs half the light. In English.
+small
+soft
+enter m8.ready done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,skill.push,skill.pull,skill.leap,skill.echo
+lang en
+at 336.4 86 264.2 -90 3; wait 110; talk sefa; through 2 1 1 1; until at:m8.afternoon 5; expect m8.owed
+wait 60; shot d2_board; cam 312 90 262 -50 18; wait 5; shot d2_drill; cam off; fps; folk
+at 302 86 237.6 90 3; wait 60; shot d2_denn0; talk denn; through 1 1 1; until at:m8.denn 5
+at 280.6 88 289.0; look @m8.hedda; wait 50; talk m8.hedda; wait 8; shot d2_denn1; through 1 1 1; until m8.d.jacket 3
+at 294.9 86.0 232.9 104.5 30.5; wait 20; use m8.table; wait 60; shot d2_denn2; talking 14; wait 12; shot d2_denn3; through 1
+until at:m8.afternoon 25; expect m8.denn; expect m8.light=1
+
+# the bell
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=1,m8.light=1
+at 269.4 87 247.6 80 3; wait 60; talk oswin; wait 6; shot d2_bell0; through 1 1; until at:m8.bell 5
+at 262 105 249.4 160 0; wait 40; shot d2_bell1; use m8.yoke; until m8.r.tied 6; wait 40; talk oswin; through 2 2; until m8.r.signs 3; wait 6
+at 260.6 105 249.6 0 0; look @oswin; wait 2; shot d2_bell2
+until tmp.m8.swing>=45 8; use m8.pull
+until tmp.m8.swing>=91 8; use m8.pull
+until tmp.m8.swing>=137 8; use m8.pull
+until tmp.m8.swing>=183 8; use m8.pull
+until tmp.m8.swing>=229 8; use m8.pull
+until tmp.m8.swing>=275 8; use m8.pull
+until at:m8.afternoon 25; expect c2.bell; expect m8.light=2
+
+# the nets
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=2,m8.light=2
+at 292.6 86 299.6; look @bo; wait 60; talk bo; wait 6; shot d2_nets0; through 1 1 1; until at:m8.nets 5; expect m8.holes=2
+at 299.6 86.0 293.4 0 5; wait 10; shot d2_nets1; at 301.4 86.0 294.8 90.0 0.6; wait 10; use m8.hole.2; until m8.holes=3 5
+at 293.9 86.0 296.0 0 13.1; wait 10; use m8.hole.3; until m8.holes=4 5; wait 100
+at 306.8 86.0 277.2 -117.9 -8.6; wait 30; shot d2_nets2; key j 3; until m8.n.left 5; at 306.8 86.0 281.2 -62.1 -8.6; wait 10; key j 3; until m8.n.right 5; wait 60
+at 305.6 86.0 275.0 -47.6 -5.3; wait 5; shot d2_nets3
+until at:m8.afternoon 25; expect c2.nets; expect m8.light=3
+
+# the others: what is different with help
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=3,m8.light=3
+run set m8.on.lamps
+until at:m8.lamps 3; wait 20; shot d2_lamps
+run set m8.l.wicks
+run set m8.l.oil
+run set m8.l.round
+run set m8.lamp.1
+run set m8.lamp.2
+run set m8.lamp.3
+run set m8.lamp.4
+run set m8.lamp.5
+at 260.6 91 241.4; wait 60; use light.town.lamp.6
+until at:m8.afternoon 25; expect c2.lamps; expect m8.light=4
+
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=4,m8.light=4
+run set m8.b.coat
+run set m8.b.1
+run set m8.b.2
+run set m8.b.3
+run set m8.on.barricades
+until at:m8.barricades 3
+at 287 86 262.2 -90 5; wait 50; shot d2_bar1
+at 305.6 86.0 262.6 -46.0 14.7; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+until at:m8.afternoon 25; expect c2.barricades; expect m8.light=5
+
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=5,m8.light=5
+run set m8.on.boats
+until at:m8.boats 3; at 341.6 75.4 284.4 -100 15; wait 50; expect m8.tied=2; shot d2_boats; talk tamsin; through 1
+at 351.8 75.4 282.6 -45 10; wait 10; use m8.tie.2; until m8.tied=3 5
+at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
+at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until m8.tied=5 5
+until at:m8.afternoon 25; expect c2.boats; expect m8.light=6
+
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,c2.boats,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=6,m8.light=6
+run set m8.on.infirmary
+until at:m8.infirmary 3; run set m8.i.open
+at 284.4 87 223.6 180 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1
+until at:m8.afternoon 25; expect c2.infirmary; expect m8.light=7
+
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,c2.boats,c2.infirmary,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=7,m8.light=7
+run set m8.on.gate
+until at:m8.gate 3; at 233.6 109 211.6; look @tarn; wait 160; talk tarn; through 2 1 1; until m8.g.seen 3
+at 228.0 100 237.7 -60 5; wait 320; talk tarn; through 1 2
+until at:m8.afternoon 25; expect c2.gate; expect m8.light=8
+
+# all of it
+wait 60; at 300 86 262 -90 0; wait 20; shot d2_all; at 333.6 86 264.6 -90 3; until at:m8.dusk 5; expect c2.town=8
+log

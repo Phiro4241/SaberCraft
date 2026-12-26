@@ -105,7 +105,7 @@ sefa: Das steht nicht im Buch. Im Buch steht nur, wer da war. | That isn't in th
 [c2.taken.wenna] sefa: Und Wenna. Mit Bleistift. Ich weiß, was sie dazu sagen würde. | And Wenna. In pencil. I know what she'd say about that.
 ~: Der Metallarm klickt weiter, obwohl sie längst fertig gezählt hat. | The metal arm keeps clicking, although she finished counting long ago.
 * Du kannst es bald ausradieren. | You'll be able to rub it out soon.
-* Er hat die Lampe angelassen. | He left the lamp burning. -> lamp
+* [c2.lamp.lit] Er hat die Lampe angelassen. | He left the lamp burning. -> lamp
 sefa: Ich habe den Radiergummi in der Tasche. Seit heute Nacht. | I've had the eraser in my pocket. Since last night.
 -> END
 @lamp

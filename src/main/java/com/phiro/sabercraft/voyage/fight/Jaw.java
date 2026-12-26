@@ -2,6 +2,7 @@ package com.phiro.sabercraft.voyage.fight;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
@@ -23,11 +24,50 @@ public final class Jaw extends Foe {
 	private int scared;
 	private int leapt;
 	private boolean flees;
+	/** Somebody else it is after (null: the player). */
+	private @Nullable Actor prey;
 	private static final int BITE = 34;
 
 	public Jaw(Actor actor, FoeKind kind) {
 		super(actor, kind);
 		this.left = actor.id % 2 == 0;
+	}
+
+	/** It goes for that one instead of the player, until it is struck or they are down or gone (null: the player again). */
+	public void prey(@Nullable Actor prey) {
+		this.prey = prey;
+
+		if (prey != null) {
+			this.suspicion = 1.0F;
+		}
+	}
+
+	public @Nullable Actor prey() {
+		return this.prey;
+	}
+
+	@Override
+	protected Target target(VoyageSession s) {
+		if (this.prey != null) {
+			Target target = new Target(this.prey);
+
+			if (target.stands(s)) {
+				return target;
+			}
+
+			this.prey = null;
+		}
+
+		return super.target(s);
+	}
+
+	@Override
+	public float struck(VoyageSession s, Actor a, Hit hit) {
+		if (a.distance(s.pos()) < 7.0) {
+			this.prey = null;
+		}
+
+		return super.struck(s, a, hit);
 	}
 
 	@Override
@@ -58,7 +98,9 @@ public final class Jaw extends Foe {
 			return;
 		}
 
-		if (!this.awake()) {
+		Target target = this.target(s);
+
+		if (target.player() && !this.awake()) {
 			this.pressing = false;
 			this.routine(s);
 
@@ -70,7 +112,7 @@ public final class Jaw extends Foe {
 		}
 
 		a.mark = 0;
-		Vec3 at = s.pos();
+		Vec3 at = target.pos(s);
 		double dx = a.x - at.x;
 		double dz = a.z - at.z;
 		double distance = Math.max(0.2, Math.hypot(dx, dz));
@@ -107,15 +149,15 @@ public final class Jaw extends Foe {
 
 		this.pressing = true;
 
-		if (distance > 5.2 || !Senses.sees(s, a.eye())) {
+		if (distance > 5.2 || target.player() && !Senses.sees(s, a.eye())) {
 			this.go(s, at, this.kind.run() * 0.9, 1.0);
 			return;
 		}
 
-		this.face(s.eye(), 16.0F);
+		this.face(target.eye(s), 16.0F);
 		FightData d = FightData.of(s);
 
-		if (this.now >= this.next && this.now - d.blowAt >= 9) {
+		if (this.now >= this.next && (!target.player() || this.now - d.blowAt >= 9)) {
 			this.begin(s, this.kind.blows().get(distance > 2.2 ? 0 : 1));
 			s.sound("voyage.jaw_growl", a.eye(), 1.0F, 1.25F);
 		}
@@ -154,7 +196,7 @@ public final class Jaw extends Foe {
 		if (blow != null && blow.name().equals("lunge") && this.falling(5) && this.leapt == 0) {
 			this.leapt = 1;
 			Actor a = this.actor;
-			Vec3 to = s.pos().subtract(a.pos());
+			Vec3 to = this.target(s).pos(s).subtract(a.pos());
 			double flat = Math.max(0.1, Math.hypot(to.x, to.z));
 			double speed = Math.min(0.8, Math.max(0.0, flat - 0.9) / 5.0);
 			this.body.vx = to.x / flat * speed;

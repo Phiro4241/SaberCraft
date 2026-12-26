@@ -19,7 +19,7 @@ final class VoyageTalk {
 	private final Script.Talk talk;
 	/** The quest whose code began it (empty: none). */
 	final String quest;
-	private final List<String> people;
+	private List<String> people;
 	private final @Nullable Runnable then;
 	/** Those who stood by when it began (somebody may be named who is elsewhere in this story). */
 	private final List<String> here = new ArrayList<>();
@@ -44,6 +44,8 @@ final class VoyageTalk {
 
 	void begin() {
 		Vec3 feet = this.session.pos();
+		// (Whoever goes about their day at the other end of the town has no part in it: else it would be over at once.)
+		this.people = this.people.stream().filter(key -> !this.gone(key)).toList();
 
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
@@ -102,6 +104,11 @@ final class VoyageTalk {
 
 	private boolean near(@Nullable Actor actor) {
 		return actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) <= REACH;
+	}
+
+	private boolean gone(String key) {
+		Actor actor = this.session.actor(key);
+		return actor != null && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) > 24.0;
 	}
 
 	/** Works on through the script to the next line that is said. */

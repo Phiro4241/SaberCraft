@@ -400,10 +400,11 @@ public final class VoyageHud implements HudElement {
 
 	/** A line low in the picture, over those that are there already. */
 	private static void low(GameInk ink, String words, float in) {
+		// (Not across what the use key does now, nor across the words at the crosshair: over both then.)
 		float high = SheetHud.high(ink, words);
+		float under = prompted ? 36.0F : com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 24.0F : -100.0F;
 
-		// (Never across what the use key does: over the crosshair then.)
-		if (prompted && ink.height - 48.0F - lift - high < ink.height / 2.0F + 36.0F) {
+		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
 			// (Under a title a little lower: its second line ends just above.)
 			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F));
 		}
@@ -419,6 +420,7 @@ public final class VoyageHud implements HudElement {
 		}
 
 		float y = 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
+		HudArt.hush();
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
