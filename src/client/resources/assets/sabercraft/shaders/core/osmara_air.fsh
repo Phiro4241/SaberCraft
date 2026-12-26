@@ -438,11 +438,15 @@ void main() {
 		float low = -0.9 - Sea.w * 0.96;
 		vec3 start = Eye.xyz + way * begin;
 		float lift = start.y - Sea.x;
-		under = lift < high && lift < surface(start.xz, 0.0, 1.0);
+		float over0 = lift < high ? surface(start.xz, 0.0, 1.0) - lift : 0.0;
+		under = over0 > 0.0;
 
 		if (under) {
+			// (With the eyes just below the billows: out of them, or there would be an edge at the horizon.)
+			float mean0 = swell(start.xz) * 0.5 - lift;
+			float up = mean0 > over0 ? mean0 : mix(over0, mean0, clamp(mean0, 0.0, 1.0));
 			in0 = begin;
-			out0 = way.y > 0.001 ? min(end, begin + max(0.0, (swell(start.xz) * 0.5 - lift) / way.y)) : end;
+			out0 = way.y > 1.0e-4 ? min(end, begin + up / way.y) : end;
 		} else if (way.y < -0.0005 || lift < high) {
 			float t0 = lift > high ? (lift - high) / -way.y : 0.0;
 			float t1 = way.y < -0.0005 ? (lift - low) / -way.y : 70.0;
