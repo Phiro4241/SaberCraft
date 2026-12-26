@@ -116,7 +116,8 @@ final class Night {
 			}
 
 			boolean great = actor.key.equals("m8.crab");
-			boolean deep = actor.x > 300.0 && actor.y < (great ? 76.0 : 83.5);
+			// (North of the quay a jetty lies lower than the streets: there only the bottom counts.)
+			boolean deep = actor.x > 300.0 && actor.y < (great || actor.z < 244.0 ? 76.0 : 83.5);
 			actor.remember("over", deep ? actor.memory("over") + 1.0 : 0.0);
 
 			if (actor.memory("over") < 3.0) {

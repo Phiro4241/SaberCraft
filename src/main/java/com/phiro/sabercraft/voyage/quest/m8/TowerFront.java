@@ -215,9 +215,20 @@ final class TowerFront {
 			Fights.attack(vosk);
 		}
 
-		if (all && Fights.cleared(s, "m8.t") && !s.has("tmp.m8.word") && vosk != null) {
+		if (vosk != null && vosk.down()) {
+			// (He still has something to say: he stays where he lies, however long the rest takes.)
+			vosk.remember("fell", 0.0);
+		}
+
+		if (all && Fights.cleared(s, "m8.t") && !s.has("tmp.m8.word")) {
 			s.set("tmp.m8.word");
 			s.music("none");
+
+			if (vosk == null) {
+				s.after(60, () -> last(s));
+				return;
+			}
+
 			// He sits up; there is nothing left for him to do.
 			s.after(60, () -> {
 				vosk.brain = null;
