@@ -159,7 +159,8 @@ oswin: Tam ist bloß spät. Der hat meine gute Jacke an, die grüne. Schon wegen
 oswin: Eins achtundsiebzig. Er sagt eins achtzig. Er hat meine gute Jacke an, die grüne, und die ist ihm in den Ärmeln zu kurz. <<set s2.length>> | One seventy-eight. He says one eighty. He's got my good jacket on, the green one, and the sleeves are too short for him.
 @plank
 [!s1.plate] -> END
-* Bo hat ein Brett gefunden. T, E, E … | Bo found a plank. T, E, E ... -> found
+~: Er wischt mit dem Ärmel über den Tisch. Immer dieselbe Stelle. | He wipes the table with his sleeve. Always the same spot.
+* Bo hat ein Brett gefunden. T, E, E ... | Bo found a plank. T, E, E ... -> found
 * (Nichts weiter sagen.) | (Leave it there.)
 -> END
 @found

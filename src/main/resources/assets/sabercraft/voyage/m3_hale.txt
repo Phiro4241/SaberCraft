@@ -92,7 +92,7 @@ hale: Eine schlechte Treppe. Sie knarrt. Man hört jeden, der nach Hause kommt. 
 hale: Das ist mehr, als ich angeboten hätte. <<set c2.hale.cold>> | That's more than I would have offered.
 @end
 kestrel^: Ich komme mit. | I'm coming, too.
-* Kestrel … | Kestrel ...
+* Kestrel ... | Kestrel ...
 * Für Elin? | For Elin?
 kestrel^: Einer muss dabei sein, der ihm nicht zuhört. | Somebody has to be there who isn't listening to him.
 ~: Hale nimmt den Stein und steckt ihn wieder ein, auf die Seite, auf der das Herz ist. Man sieht, dass er das nicht für dich macht. <<set m3.hale.done>> | Hale takes the pebble and puts it away again, on the side where the heart is. You can see he isn't doing it for you.

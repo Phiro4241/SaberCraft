@@ -56,7 +56,7 @@ jesk: Dann hab ich hier nichts mehr zu bewachen. <<do m4.free.jesk>> | Then ther
 -> END
 @order
 ~: Er steht, bevor er es merkt. | He's standing before he notices.
-jesk: … Jawohl. | ... At once. <<do m4.free.jesk>>
+jesk: ... Jawohl. | ... At once. <<do m4.free.jesk>>
 -> END
 @sky
 ~: Er denkt nach. Es dauert ungefähr so lange. | He thinks about it. It takes about that long.

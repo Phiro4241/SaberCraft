@@ -122,7 +122,7 @@ $s1.second.quiet = Drei Nächte dreht die hier schon ihre Runden. | Three nights
 $s1.second.loud = Das hat sie gehört. | She heard that.
 $s1.second.again = Da kommt sie wieder. Hände weg. | Here she comes again. Hands off.
 $s1.second.3 = Holz. | Wood.
-$s1.second.4 = Auf dem Brett steht etwas. T … E … | There's something painted on that plank. T ... E ...
+$s1.second.4 = Auf dem Brett steht etwas. T ... E ... | There's something painted on that plank. T ... E ...
 $s1.second.5 = Holz, hab ich gesagt. | Wood, I said.
 $s1.second.6 = Er steckt es unter die Jacke. | He tucks it inside his jacket.
 
@@ -182,7 +182,7 @@ $s1.bank.fin = Der letzte sitzt unter der Flosse. | The last one's under the fin
 $s1.bank.fin.2 = Es hält die Flosse fest an sich. | It's holding its fin tight against itself.
 $s1.bank.fin.3 = Es hat keinen Grund, sie zu heben. | It's got no reason to lift it.
 $s1.bank.sing = Nicht mits— | Don't sing al—
-$s1.bank.sing.2 = … | ...
+$s1.bank.sing.2 = ... | ...
 $s1.bank.lifts = Es hebt sie. | It's lifting it.
 $s1.bank.harpoon = Hinterm Auge. Dann geht's schnell. | Behind the eye. Then it's quick.
 $s1.bank.back = Hrm. | Hrm.

@@ -125,7 +125,7 @@ kestrel: In meiner Version hast du auch geblutet. Aber es war mir egal. | You we
 * Fahr einfach. | Just drive.
 kestrel: Steig auf. Halt dich fest. Nicht an mir. <<do m4.hale.sits>> | Get on. Hold tight. Not to me.
 elin: Er hält sich immer am Falschen fest. | He always holds on to the wrong thing.
-kestrel: … Kluges Kind. | ... Smart kid.
+kestrel: ... Kluges Kind. | ... Smart kid.
 hale: Elin fährt mit dir. Du fährst besser. | Elin rides with you. You're the better driver.
 * Woher willst du das wissen? | How would you know?
 * Bis gleich. | See you there.

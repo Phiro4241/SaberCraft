@@ -23,7 +23,8 @@ until at:m4.up 10
 at 418.4 106 104 90 0
 until at:m4.stroud 10
 wait 10; skip; wait 10; through 1 1 1 1
-draw; # (Whoever loses meets him again, a little more tired each time.)
+# (Whoever loses meets him again, a little more tired each time.)
+draw
 bot 240 at:m4.stroud2; tally; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; tally
 until at:m4.stroud2 5
 bot 300 at:m4.after; tally; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; tally

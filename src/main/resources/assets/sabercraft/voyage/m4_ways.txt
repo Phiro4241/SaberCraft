@@ -59,7 +59,7 @@ hale: Das Tor also. | The gate, then.
 ~: Er hält Handschellen hoch. Dann streckt er die andere Hand aus. | He holds up a pair of binders. Then he holds out his other hand.
 hale: Dein Schwert. | Your blade.
 * (Es ihm geben.) | (Give it to him.) -> given
-* Wenn du mich verkaufst … | If you sell me out ...
+* Wenn du mich verkaufst ... | If you sell me out ...
 hale: Dann verkaufe ich das Einzige, was mich zu ihr bringt. | Then I'm selling the only thing that gets me to her.
 @given
 kestrel^: Ich zähle mit, Hale. Jeden Schritt. | I'm counting, Hale. Every step.

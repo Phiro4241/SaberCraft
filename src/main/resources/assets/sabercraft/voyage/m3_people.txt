@@ -19,7 +19,7 @@ tamsin: Die Tenebris. Zelle drei. Ich hab deine Schritte gehört. Sie sind vor m
 * Es tut mir leid. | I'm sorry. <<add m3.tamsin.true>> -> sorry
 @knew
 tamsin: Ich hab geklopft. | I knocked.
-* … | ...
+* ... | ...
 * Dann hab ich es gehört. | Then I heard it. <<add m3.tamsin.true>>
 ~: Der Lauf sinkt um eine Handbreit. Nicht aus Freundlichkeit. Das Gewehr ist schwer. | The barrel drops by a hand's width. Not out of kindness. The rifle's heavy.
 -> out
@@ -111,6 +111,6 @@ $m3.glint.3 = Er rennt! | He's running!
 $m3.chase.1 = Ohne Uniform. Ohne Kennung. Der Speeder ist gestohlen, und er fährt ihn wie ein Dienstfahrzeug. | No uniform. No ID. That speeder's stolen, and he's riding it like a staff car.
 $m3.chase.2 = Achtung, die Schlote! | Watch out for the vents!
 $m3.chase.3 = Herde voraus. Fahr nicht hinein. Bitte. Die haben Namen. | Herd ahead. Don't ride into them. Please. They have names.
-$m3.chase.4 = Moment. Dreh den Kopf noch mal, du … | Hang on. Turn your head again, you ...
+$m3.chase.4 = Moment. Dreh den Kopf noch mal, du ... | Hang on. Turn your head again, you ...
 $m3.chase.5 = Den Rücken kenne ich. | I know that back.
 $m3.chase.6 = Da vorn ist die alte Eisenbahnbrücke. Er weiß hoffentlich, dass die nicht fertig ist. | The old railway bridge is up ahead. I hope he knows it doesn't go all the way.
