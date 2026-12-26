@@ -163,7 +163,7 @@ hale: Neun Uhr. Ein Shuttle, zwanzig Mann. Sie werden am Kontrollpunkt landen un
 hale: Ich habe diesen Plan geschrieben. Für eine andere Stadt. | I wrote the plan. For a different town.
 -> END
 @bell
-hale: Weil eine Stadt ohne Glocke aus zweitausend Leuten besteht, die einzeln Angst haben. | Because a town without a bell is two thousand people being frightened one at a time.
+hale: Weil eine Stadt ohne Glocke aus neunhundert Leuten besteht, die einzeln Angst haben. | Because a town without a bell is nine hundred people being frightened one at a time.
 
 == m8.tamsin
 tamsin: Kellertür geht nach innen auf. Wer baut denn so was? | The cellar door opens inwards. Who builds a thing like that?

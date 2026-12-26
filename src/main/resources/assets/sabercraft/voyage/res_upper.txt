@@ -171,7 +171,7 @@ tarn: Seit heute. Vorher war es nicht nötig. In zweiundzwanzig Jahren hat es ni
 tarn: Zwei Handbreit. Weniger nehmen sie übel. Mehr merken sie sich. | Two hands deep. Any less and they take offence. Any more and they remember it.
 * Wie halten Sie das aus? | How do you bear it?
 * Tut das nicht weh? | Doesn't that hurt? -> hurt
-tarn: Ich zähle. Tausendvierhundertzwölf Menschen. So viele wohnen hier. Pro Verbeugung alle einmal durch. | I count. One thousand four hundred and twelve people. That is how many live here. One bow, and I go through them all.
+tarn: Ich zähle. Neunhundertvier Menschen. So viele wohnen hier. Pro Verbeugung alle einmal durch. | I count. Nine hundred and four people. That is how many live here. One bow, and I go through them all.
 tarn: Es dauert länger, als sie denken. Sie halten es für Ehrfurcht. <<set res.tarn.bow>> | It takes longer than they expect. They mistake it for reverence.
 -> END
 @hurt

@@ -431,7 +431,11 @@ public final class Mission4 {
 				.at("fort.gate")
 				.silent().held()
 				.hour(DARK, true).weather(0.3F)
-				.enter(s -> s.film("m4.left", after -> after.go(ID, "ride")));
+				.enter(s -> {
+					// (He is alone up there, the men are to be heard before his door.)
+					Garrison.gone(s);
+					s.film("m4.left", after -> after.go(ID, "ride"));
+				});
 
 		quest.stage("saved")
 				.at("fort.gate")

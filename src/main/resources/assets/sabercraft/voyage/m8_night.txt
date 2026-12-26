@@ -88,7 +88,7 @@ sefa: Danke. Das merk ich mir. | Thank you. I'll remember that.
 ~: Sefa klappt das Buch zu. Sie sieht die Kiste an, wie man einen kaputten Kran ansieht. | Sefa shuts her book. She looks at the crate the way you'd look at a broken crane.
 sefa: Haltet das mal. | Hold this.
 
-$m8.speech.1 = Zweitausendeinhundertvier. Ich hab heute Morgen gezählt. | Two thousand one hundred and four. I counted this morning.
+$m8.speech.1 = Neunhundertvierzehn. Ich hab heute Morgen gezählt. Euch auch. | Nine hundred and fourteen. I counted this morning. You lot as well.
 $m8.speech.2 = Ich zähl morgen früh wieder. | I'm counting again tomorrow morning.
 $m8.speech.3 = Und ich will, dass dieselbe Zahl rauskommt. | And I want to get the same number.
 $m8.speech.4 = Das war die Rede. | That was the speech.

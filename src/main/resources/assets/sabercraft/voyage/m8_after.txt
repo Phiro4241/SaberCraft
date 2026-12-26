@@ -44,7 +44,7 @@ jorin: Alle. | All of them.
 ~: Sie rechnet. Man kann sehen, was herauskommt. Sie rutscht vom Sockel. | She does the sum. You can see what it comes to. She slides down off the plinth.
 * Elin. Nein. | Elin. No.
 * Ich hol dich. Hörst du? | I'm coming to get you. Do you hear? -> fetch
-elin: Zweitausendeinhundert ist mehr als eins. | Two thousand one hundred is more than one.
+elin: Neunhundertdreizehn ist mehr als eins. | Nine hundred and thirteen is more than one.
 -> home
 @fetch
 elin: Ich weiß. Ich zähl so lange. | I know. I'll count till then.
@@ -142,8 +142,8 @@ dax: Einundvierzig. | Forty-one.
 sefa: Der Reihe nach. | One at a time.
 * Neun. Zwei. Zwei. Vier. Eine. | Nine. Two. Two. Four. One.
 ~: Der Metallarm klickt mit. Sie rechnet. Sie rechnet noch einmal. Und noch einmal. | The metal arm clicks along. She adds it up. She adds it up again. And again.
-[!c2.oswin.dead] sefa: Zweitausendeinhundertdrei. | Two thousand one hundred and three.
-[c2.oswin.dead] sefa: Zweitausendeinhundertzwei. | Two thousand one hundred and two.
+[!c2.oswin.dead] sefa: Neunhundertdreizehn. | Nine hundred and thirteen.
+[c2.oswin.dead] sefa: Neunhundertzwölf. | Nine hundred and twelve.
 [c2.oswin.dead] ~: Den einen schreibt sie mit Tinte. Die Uhrzeit weiß die ganze Stadt. | One of them she writes in ink. The whole town knows the time.
 ~: Dann nimmt sie den Bleistift. Sie bricht ihn durch, sieht die beiden Hälften an und schreibt mit der kürzeren. | Then she takes the pencil. She snaps it, looks at the two halves, and writes with the shorter one.
 [c2.taken.elin] sefa: Elin Hale. Ausgelaufen mit der Flut. | Elin Hale. Out with the tide.

@@ -317,7 +317,7 @@ ansa: Zwanzig Betten, alle gemacht. Ich hab noch nie so gehofft, dass etwas leer
 ~: Vor ihm liegt ein Blatt. Oben steht: „Bürger von Kielhafen.“ Darunter steht nichts. <<set m8.met.gate>> | There's a sheet of paper before him. At the top it says "Citizens of Keelhaven". Below that it says nothing.
 tarn: Das obere Tor bleibt heute Nacht geschlossen. Ich bedaure das. Ich bedaure es seit heute Mittag. | The upper gate stays shut tonight. I regret that. I've been regretting it since noon.
 * Warum? | Why?
-* Da unten sind zweitausend Leute. | There are two thousand people down there.
+* Da unten sind neunhundert Leute. | There are nine hundred people down there.
 tarn: Weil es im Vertrag steht. Bei Unruhen ist das Tor zu schließen. Dafür schießen sie nicht auf die Oberstadt. | Because it's in the treaty. In case of unrest the gate is to be shut. In return they don't fire on the upper town.
 * Und auf die untere? | And on the lower one?
 * Das ist keine Unruhe. Das ist Nebel. | It isn't unrest. It's fog.
