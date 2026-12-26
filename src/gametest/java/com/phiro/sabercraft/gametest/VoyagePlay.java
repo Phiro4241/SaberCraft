@@ -210,9 +210,16 @@ public final class VoyagePlay {
 		}
 	}
 
+	/** Pictures while a hand steers: their name, how many ticks apart, how many there are. */
+	private String album = "";
+	private int every = 60;
+	private int taken;
+	/** How large pictures are. */
+	private int[] frame = {854, 480};
+
 	/** A picture; this frame is drawn in any case, and a small window is large for as long as it takes. */
 	private void picture(String name) {
-		this.picture(TestScreenshotOptions.of(name).withSize(854, 480));
+		this.picture(TestScreenshotOptions.of(name).withSize(this.frame[0], this.frame[1]));
 	}
 
 	private void picture(TestScreenshotOptions options) {
@@ -294,6 +301,44 @@ public final class VoyagePlay {
 					this.picture(TestScreenshotOptions.of(first).withSize((int) number(words, 2, 854.0), (int) number(words, 3, 480.0)));
 				} else {
 					this.picture(first);
+				}
+			}
+			// frame 640 480 [2]: how large the window and its pictures are from now on (and how large the letters; alone: as always).
+			case "frame" -> {
+				this.frame = new int[] {(int) number(words, 1, 854), (int) number(words, 2, 480)};
+				this.window(this.small);
+				this.context.runOnClient(client -> {
+					client.options.guiScale().set((int) number(words, 3, 0));
+					client.resizeGui();
+				});
+				this.context.waitTicks(3);
+			}
+			// bind speeder j: another key for something (key.sabercraft.speeder, or key.jump...), none: no key, default: its own.
+			case "bind" -> this.context.runOnClient(client -> {
+				var mapping = java.util.Arrays.stream(client.options.keyMappings).filter(key -> key.getName().equals("key.sabercraft." + first) || key.getName().equals("key." + first)).findFirst().orElseThrow();
+				mapping.setKey(words[2].equals("none") ? com.mojang.blaze3d.platform.InputConstants.UNKNOWN : words[2].equals("default") ? mapping.getDefaultKey()
+						: com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(key(words[2])));
+				net.minecraft.client.KeyMapping.resetMapping();
+			});
+			// lesson speeder 10 [words]: waits until that hint stands on the screen (with these words in it: the keys as they are set);  lesson none 5: none does for so long;  lesson: tells which.
+			case "lesson" -> {
+				boolean none = first.equals("none");
+				String words2 = words.length > 3 ? command.split("\\s+", 4)[3] : "";
+
+				for (int i = 0; ; i++) {
+					String now = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageHud.lessonForTest());
+					boolean stands = none ? now.contains(" stands ") : now.startsWith(first + " stands ") && now.contains(words2);
+
+					if (first.isEmpty() || stands && !none || none && i > number(words, 2, 5) * 20.0) {
+						SaberCraft.LOGGER.info("PLAY lesson: {}", now);
+						break;
+					}
+
+					if (none ? stands : i > number(words, 2, 5) * 20.0) {
+						throw new AssertionError("the hint is: " + now);
+					}
+
+					this.context.waitTick();
 				}
 			}
 			case "far" -> this.context.runOnClient(client -> client.options.renderDistance().set((int) number(words, 1, 10.0)));
@@ -962,6 +1007,35 @@ public final class VoyagePlay {
 						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
 				this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
 			}
+			// ride state: what the client shows of a race;  ride state word...: fails unless all of these words are in it.
+			case "state" -> {
+				String now = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideGame.tellForTest());
+				SaberCraft.LOGGER.info("PLAY race: {} | {}", now, this.<String>compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "none" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell()));
+
+				for (int i = 2; i < words.length; i++) {
+					if (!List.of(now.split(" ")).contains(words[i])) {
+						throw new AssertionError("the race is: " + now);
+					}
+				}
+			}
+			// ride until on 20: waits until that word is in it (tour, intro, count, on, over, none...).
+			case "until" -> {
+				for (int i = 0; !List.of(this.context.<String, RuntimeException>computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideGame.tellForTest()).split(" ")).contains(words[2]); i++) {
+					if (i > number(words, 3, 10) * 20.0) {
+						throw new AssertionError("the race is: " + this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideGame.tellForTest()));
+					}
+
+					this.context.waitTick();
+				}
+			}
+			// ride pictures name 3: one every so many seconds while a hand steers (name off: none).
+			case "pictures" -> {
+				this.album = words[2].equals("off") ? "" : words[2];
+				this.every = (int) (number(words, 3, 3.0) * 20.0);
+				this.taken = 0;
+			}
+			// ride hand 60 [boost|calm [until]]: steers with the real keys and only by what a player sees and as late as a player does; tells how it went.
+			case "hand" -> this.hand((int) (number(words, 2, 60) * 20.0), words.length > 3 && words[3].equals("boost"), words.length > 4 ? words[4] : "");
 			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end;  ride drive on 1 ...: whichever race is on.
 			case "drive" -> this.drive(words[2].equals("on") ? this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s).course()) : com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps((int) number(words, 3, 1)), number(words, 4, 1.0), number(words, 5, 200));
 			// ride trail 0.7 60 x z x z ...: along these points at that share of the speed one can go, for so many seconds at most.
@@ -1072,6 +1146,13 @@ public final class VoyagePlay {
 			}
 
 			rode[0] |= !state.equals("over");
+
+			// (Before it is green nobody drives; whoever is shown the course says that they are ready.)
+			if (this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideGame.waitsForTest())) {
+				this.context.waitTick();
+				continue;
+			}
+
 			double[] told = {trail ? -1.0 : this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? -1.0 : com.phiro.sabercraft.voyage.Vehicles.race(s).along())};
 			this.context.runOnClient(client -> {
 				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
@@ -1105,6 +1186,91 @@ public final class VoyagePlay {
 	}
 
 	/** ride hold @key|x/z seconds near fastest [cond]: steers after someone (or to a point, until it is there) and stays that near, never faster than that, until the condition holds. */
+	private void hand(int ticks, boolean boosts, String until) {
+		var course = this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? null : com.phiro.sabercraft.voyage.Vehicles.race(s).course());
+
+		if (course == null) {
+			throw new AssertionError("no race");
+		}
+
+		// What the eyes saw a moment ago: how far off the nose is, how sharp it gets, how fast it goes.
+		java.util.ArrayDeque<double[]> seen = new java.util.ArrayDeque<>();
+		boolean[] down = new boolean[5];
+		String[] keys = {"w", "s", "a", "d", "ctrl"};
+		int off = 0;
+		int hits = 0;
+		int missed = 0;
+		int rode = 0;
+		double widest = 0.0;
+		double way = 0.0;
+
+		for (int i = 0; i < ticks; i++) {
+			if (i % 10 == 9 && (!until.isEmpty() && this.test(until) || !this.<Boolean>compute(com.phiro.sabercraft.voyage.Vehicles::playing))) {
+				break;
+			}
+
+			double[] now = this.context.computeOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+				double along = com.phiro.sabercraft.client.voyage.vehicle.RideGame.alongForTest();
+
+				if (b == null || along < 0.0) {
+					return new double[0];
+				}
+
+				Vec3 here = b.pos().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+				Vec3 aim = course.at(Math.min(course.length(), along + 4.0 + b.speed() * 5.0));
+				double turn = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(aim.x - here.x), aim.z - here.z)) - b.yaw);
+				Vec3 line = course.at(along);
+				double sharp = Math.max(Math.abs(course.turn(along + 3.0, along + 11.0)), Math.abs(course.turn(along + 9.0, along + 17.0)));
+				return new double[] {turn, sharp, b.speed(), Math.hypot(here.x - line.x, here.z - line.z), b.hit, com.phiro.sabercraft.client.voyage.vehicle.RideGame.missesForTest()};
+			});
+
+			if (now.length > 0 && now[2] > 0.05) {
+				rode++;
+				way += now[2];
+				widest = Math.max(widest, now[3]);
+				off += now[3] > 5.4 ? 1 : 0;
+				hits += now[4] > 0.22 ? 1 : 0;
+				missed = (int) now[5];
+			}
+
+			if (!this.album.isEmpty() && i % this.every == this.every / 2) {
+				this.context.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "%s_%02d", this.album, this.taken++)).withSize(this.frame[0], this.frame[1]));
+			}
+
+			seen.add(now);
+			double[] then = seen.size() > 5 ? seen.poll() : new double[0];
+			boolean[] want = new boolean[5];
+
+			if (then.length > 0) {
+				double top = then[1] > 40.0 ? 0.85 : then[1] > 28.0 ? 1.05 : 2.0;
+				want[0] = then[2] < top;
+				want[1] = then[2] > top + 0.25;
+				want[2] = then[0] < (down[2] ? -2.0 : -5.0);
+				want[3] = then[0] > (down[3] ? 2.0 : 5.0);
+				want[4] = boosts && then[1] < 20.0 && Math.abs(then[0]) < 12.0;
+			}
+
+			for (int k = 0; k < keys.length; k++) {
+				if (want[k] != down[k]) {
+					down[k] = want[k];
+					this.hold(keys[k], want[k]);
+				}
+			}
+
+			this.context.waitTick();
+		}
+
+		for (int k = 0; k < keys.length; k++) {
+			if (down[k]) {
+				this.hold(keys[k], false);
+			}
+		}
+
+		SaberCraft.LOGGER.info(String.format(Locale.ROOT, "PLAY hand: %s: %d ticks, %.0f blocks, %d of them off the road, at most %.1f from its middle, %d knocks, %d gates missed | %s", course.name, rode, way, off, widest, hits, missed,
+				this.<String>compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell())));
+	}
+
 	private void holds(String[] words) {
 		int ticks = (int) (Double.parseDouble(words[3]) * 20.0);
 		double near = Double.parseDouble(words[4]);
@@ -1575,7 +1741,7 @@ public final class VoyagePlay {
 	}
 
 	private void window(boolean small) {
-		this.context.runOnClient(client -> client.getWindow().setWindowed(small ? 256 : 854, small ? 144 : 480));
+		this.context.runOnClient(client -> client.getWindow().setWindowed(small ? 256 : this.frame[0], small ? 144 : this.frame[1]));
 	}
 
 	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
@@ -1879,6 +2045,11 @@ public final class VoyagePlay {
 		// A film runs (or not).
 		if (cond.equals("film") || cond.equals("!film")) {
 			return this.context.computeOnClient(client -> FilmPlayer.running()) == cond.equals("film");
+		}
+
+		// The player rides (or not).
+		if (cond.equals("riding") || cond.equals("!riding")) {
+			return this.<Boolean>compute(com.phiro.sabercraft.voyage.Vehicles::riding) == cond.equals("riding");
 		}
 
 		// Somebody is to be seen (or not).

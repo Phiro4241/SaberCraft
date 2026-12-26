@@ -43,13 +43,13 @@ public final class Rerun implements Feature {
 			if (!may || !s.near(board.at(), 24.0)) {
 				s.unspot(key);
 			} else if (s.spot(key) == null) {
-				s.asQuest("", () -> s.spot(key, Grid.beside(Grid.course(id), 0.0, -4.2).at().add(0.0, 1.0, 0.0)).text("s4.again").radius(0.9F).reach(4.0F).hold(8).then(x -> ride(x, id)));
+				s.asQuest("", () -> s.spot(key, Grid.beside(Grid.course(id), 0.0, -5.9).at().add(0.0, 1.0, 0.0)).text("s4.again").radius(0.9F).reach(4.0F).hold(8).then(x -> ride(x, id)));
 			}
 		}
 	}
 
 	private static void ride(VoyageSession s, String id) {
-		int before = s.count("race." + id + ".best");
+		int before = Race.best(s, Grid.course(id).laps(Heat.laps(id)));
 
 		for (String key : COURSES) {
 			s.unspot("s4.again." + key);

@@ -44,6 +44,11 @@ public final class Rider {
 	private int dodge;
 	private double dodgeSide;
 	private int jolt;
+	/** For the tests: hard knocks, ticks off the road, how close somebody else came at the least, how often it was stuck. */
+	private int knocks;
+	private int beside;
+	private double nearest = 99.0;
+	private int fetched;
 
 	/** The actors are cast by whoever makes it ({@code speeder:N} and the person). */
 	public Rider(Course course, Actor craft, @Nullable Actor person, double along, double lane) {
@@ -66,8 +71,8 @@ public final class Rider {
 	private Vec3 beside(double along) {
 		float yaw = this.course.yaw(along);
 		double a = Math.toRadians(yaw);
-		// (Through a bend with its poles everybody takes the middle.)
-		double lane = this.racer && this.along > 12.0 ? this.lane * Mth.clamp(1.1 - Math.max(this.course.bend(this.along), this.course.bend(this.along - 9.0)) / 40.0, 0.0, 1.0) : this.lane;
+		// (Through a bend everybody keeps a little nearer to the middle, but each on their own side.)
+		double lane = this.racer && this.along > 12.0 ? this.lane * Mth.clamp(1.1 - Math.max(this.course.bend(this.along), this.course.bend(this.along - 9.0)) / 110.0, 0.55, 1.0) : this.lane;
 		return this.course.at(along).add(-Math.cos(a) * lane, 0.0, -Math.sin(a) * lane);
 	}
 
@@ -156,6 +161,16 @@ public final class Rider {
 
 		this.body.tick(level, RideBody.Surface.NONE, throttle, steer, boost, false);
 
+		this.knocks += this.body.hit > 0.22 ? 1 : 0;
+		Vec3 line = this.course.at(this.along);
+		this.beside += Math.hypot(here.x - line.x, here.z - line.z) > 5.4 ? 1 : 0;
+
+		for (Rider other : others) {
+			if (other != this) {
+				this.nearest = Math.min(this.nearest, other.pos(s).distanceTo(here));
+			}
+		}
+
 		// Pace over 1 is a better speeder, as far as its boost does not do it.
 		if (!this.racer && !this.finished && pace > 1.0 && !boost) {
 			this.body.vx *= 1.0 + (pace - 1.0) * 0.02;
@@ -176,6 +191,7 @@ public final class Rider {
 		if (this.stuck > 45 || this.still > 60 || this.body.y < s.origin().getY() + this.course.at(this.along).y - 14.0) {
 			this.stuck = 0;
 			this.still = 0;
+			this.fetched++;
 			this.along = Math.min(this.course.length(), this.along + 4.0);
 			this.place(s);
 			Vec3 f = this.body.ahead();
@@ -184,6 +200,11 @@ public final class Rider {
 		}
 
 		this.show(s);
+	}
+
+	/** For the tests: how cleanly it drove. */
+	public String tell() {
+		return String.format(java.util.Locale.ROOT, "(%d knocks, %d off the road, %d stuck, nearest %.1f)", this.knocks, this.beside, this.fetched, this.nearest);
 	}
 
 	private double apart(Vec3 here, Vec3 other) {

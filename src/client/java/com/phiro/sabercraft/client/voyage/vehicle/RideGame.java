@@ -11,7 +11,10 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageSounds;
+import com.phiro.sabercraft.voyage.vehicle.Course;
 import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
 /** Phase 34: what this client knows of a race or a chase: the server counts, here it is only shown. */
@@ -21,6 +24,9 @@ public final class RideGame {
 	}
 
 	static final List<Gate> GATES = new ArrayList<>();
+	/** From how many degrees over sixteen blocks on a bend is told, and how far ahead (points of the line). */
+	static final float BEND = 24.0F;
+	private static final double LOOK = 34.0;
 	private static int[] ghost = {};
 	static boolean racing;
 	static boolean chasing;
@@ -47,6 +53,26 @@ public final class RideGame {
 	/** How many ticks the best time was ahead at the last gate (negative: behind). */
 	static int split;
 	static boolean splitKnown;
+	/** Whose course it is ({@code race.title.<name>}), its line, and how far along it the player is (points). */
+	static String name = "";
+	static @Nullable Course line;
+	static double along;
+	/** The player has never driven it: it is shown to them, and they say when they are ready. */
+	static boolean intro;
+	/** Ticks since the race was set up; until which of them the camera looks at the course (0: it does not). */
+	static int introAge;
+	static int tour;
+	/** Ticks since the player said so, -1: not yet. */
+	static int readyAge = -1;
+	/** Ticks since somebody stood on the throttle too soon, left the course, went the wrong way, was put back on it. */
+	static int earlyAge = 1000;
+	static int astrayAge = 1000;
+	static int wrongAge = 1000;
+	static int backAge = 1000;
+	private static int misses;
+	/** The next bend that has to be driven as one: where it begins (points of the line) and how far it turns, to the right positive; 0: none near. */
+	static double bendAt;
+	static float bend;
 
 	private RideGame() {
 	}
@@ -63,15 +89,116 @@ public final class RideGame {
 
 	/** Whether a race is under way: its own display says all there is to know then. */
 	public static boolean busy() {
-		return racing && finishAge < 0 && time > 0;
+		return racing;
 	}
 
-	static boolean racing() {
-		return racing && finishAge < 0 && time > 40;
+	/** Whether the lamps are counting: nobody goes yet. */
+	static boolean counting() {
+		return racing && !intro && time < 0;
+	}
+
+	/** For the tests: whether nobody can drive yet; an introduction is taken as read. */
+	public static boolean waitsForTest() {
+		if (intro && introAge > 20) {
+			ready();
+		}
+
+		return racing && time < 0;
+	}
+
+	/** For the tests: how far along the line the player is, -1: no race. */
+	public static double alongForTest() {
+		return racing && line != null ? along : -1.0;
+	}
+
+	/** For the tests: how many gates were missed. */
+	public static int missesForTest() {
+		return misses;
+	}
+
+	/** For the tests: what is shown. */
+	public static String tellForTest() {
+		if (!racing) {
+			return "none";
+		}
+
+		return name + (intro ? touring() ? " tour" : " intro" : time < 0 ? " count" : finishAge >= 0 ? " over" : " on") + " gate " + gate + " lap " + lap() + (earlyAge < 40 ? " early" : "") + (missedAge < 60 ? " missed" : "")
+				+ (astrayAge < 60 ? " astray" : "") + (wrongAge < 24 ? " wrong" : "") + (backAge < 40 ? " back" : "") + " time " + time + " misses " + misses + " bend " + Math.round(bend);
+	}
+
+	/** Whether it has begun: only then one can be put back or begin anew. */
+	public static boolean started() {
+		return time > 0;
+	}
+
+	/** Whose course it is. */
+	public static String name() {
+		return name;
+	}
+
+	/** Whether the camera is away along the course. */
+	static boolean touring() {
+		return racing && line != null && introAge < tour;
+	}
+
+	/** How black the picture is where the camera leaves and comes back (0..1). */
+	static float dip(float partial) {
+		if (!racing || tour <= 0) {
+			return 0.0F;
+		}
+
+		float t = introAge + partial;
+		return Math.max(1.0F - t / 10.0F, Mth.clamp(1.25F - Math.abs(t - tour) / 8.0F, 0.0F, 1.0F));
+	}
+
+	/** Whether the menu of the race can be opened: it can be left at any time until it is over. */
+	static boolean menu() {
+		return racing && finishAge < 0 && (intro ? readyAge < 0 && introAge > 14 : time < 0 || time > 10);
+	}
+
+	/** Whether everything belongs to the race now: no hints meanwhile. */
+	public static boolean on() {
+		return racing || chasing;
+	}
+
+	/** The player says that they have seen enough of the course. */
+	static void ready() {
+		if (intro && readyAge < 0) {
+			readyAge = 0;
+			tour = Math.min(tour, introAge + 9);
+			RideHud.read();
+			VoyageClient.send("ride.ready", "");
+			VoyageSounds.play("voyage.ui_open", 0.5F, 1.2F, null);
+		}
+	}
+
+	/** The throttle before it is green. */
+	static void early() {
+		if (counting() && count >= 0) {
+			if (earlyAge > 14) {
+				VoyageSounds.play("voyage.race_count", 0.8F, 0.55F, null);
+			}
+
+			earlyAge = 0;
+			VoyageClient.send("ride.early", "");
+		}
 	}
 
 	static void clear() {
 		GATES.clear();
+		name = "";
+		line = null;
+		along = 0.0;
+		intro = false;
+		introAge = 0;
+		tour = 0;
+		readyAge = -1;
+		earlyAge = 1000;
+		astrayAge = 1000;
+		wrongAge = 1000;
+		backAge = 1000;
+		bend = 0.0F;
+		misses = 0;
 		ghost = new int[0];
 		racing = false;
 		chasing = false;
@@ -102,10 +229,15 @@ public final class RideGame {
 				gate = 1;
 				gateAge = 1000;
 				missedAge = 1000;
+				name = tag.getStringOr("name", "");
+				intro = tag.getBooleanOr("intro", false);
+				tour = intro ? RideCamera.TOUR : 0;
+				line = GATES.size() < 2 ? null : Course.through(name, GATES.stream().map(one -> new Course.Gate(one.at, one.yaw)).toList());
 			}
 			case "count" -> {
 				count = tag.getIntOr("value", 0);
 				countAge = 0;
+				intro = false;
 
 				if (count == 0) {
 					time = 0;
@@ -127,7 +259,18 @@ public final class RideGame {
 					splits(before);
 				}
 			}
-			case "missed" -> missedAge = 0;
+			case "missed" -> {
+				missedAge = 0;
+				misses++;
+			}
+			case "astray" -> astrayAge = 0;
+			case "wrong" -> wrongAge = 0;
+			case "back" -> {
+				backAge = 0;
+				missedAge = 1000;
+				astrayAge = 1000;
+				wrongAge = 1000;
+			}
 			case "finish" -> {
 				place = tag.getIntOr("place", place);
 				time = tag.getIntOr("ticks", time);
@@ -201,6 +344,17 @@ public final class RideGame {
 		countAge++;
 		gateAge++;
 		missedAge++;
+		earlyAge++;
+		astrayAge++;
+		wrongAge++;
+		backAge++;
+
+		readyAge += readyAge < 0 ? 0 : 1;
+
+		if (++introAge == tour) {
+			RideCamera.snap();
+		}
+
 		closeAge++;
 		gapShown += (gap - gapShown) * 0.15F;
 
@@ -213,7 +367,60 @@ public final class RideGame {
 		}
 	}
 
+	/** Follows the player along the line, and looks ahead for the next bend. */
 	static void ridden(RideBody b) {
+		if (line == null || !racing) {
+			return;
+		}
+
+		Vec3 at = b.pos().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
+		along = line.follow(at, along);
+		int next = line.gateAt[Math.min(gate, line.gateAt.length - 1)];
+		int before = line.gateAt[Math.max(0, Math.min(gate, line.gateAt.length) - 1)];
+
+		if (line.at(along).subtract(at).horizontalDistance() > 24.0 || along < before - 8 || along > next + 12) {
+			// (Put somewhere else, or it lost the way: the nearest point between the two gates.)
+			double best = Double.MAX_VALUE;
+
+			for (int i = before; i <= next; i++) {
+				double d = line.at(i).subtract(at).horizontalDistanceSqr();
+
+				if (d < best) {
+					best = d;
+					along = i;
+				}
+			}
+		}
+
+		bend = 0.0F;
+
+		// (Over sixteen blocks each: the first one that turns enough, and then its strongest part.)
+		for (double p = along - 2.0; p < along + LOOK && p + 8.0 < line.length(); p += 1.0) {
+			float turn = (float) line.turn(p, p + 8.0);
+
+			if (Math.abs(turn) >= BEND) {
+				bendAt = p;
+
+				for (double q = p; q < p + 14.0 && q + 8.0 < line.length(); q += 1.0) {
+					float more = (float) line.turn(q, q + 8.0);
+
+					if (more * turn <= 0.0F) {
+						break;
+					}
+
+					bend = Math.abs(more) > Math.abs(bend) ? more : bend;
+				}
+
+				break;
+			}
+		}
+	}
+
+	/** How far it is to the next gate, along the course. */
+	static double toGate(Vec3 world) {
+		Vec3 gateAt = GATES.get(gate).at;
+		double straight = world.subtract(Vec3.atLowerCornerOf(ActorScene.origin())).subtract(gateAt).horizontalDistance();
+		return line == null ? straight : Math.max(straight, line.metres(line.gateAt[gate] - along));
 	}
 
 	/** Where the ghost of the best time is now (place's map; yaw as the fourth), or null. */

@@ -1,0 +1,9 @@
+# What stands on the screen in a race, on the smallest window there is room for and in both languages: the word before it, the count, the board, the menu.
+normal; ui lang de
+enter m2.test has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,met.juna
+frame 640 480 2
+ride until intro 20; wait 190; ride state intro; shot race2_intro_de; ui lang en; wait 5; shot race2_intro_en; ui lang de
+key space 3; ride until count 3; wait 30; shot race2_count
+ride until on 8; ride hand 9 boost; shot race2_on
+hold s; wait 40; release; hold a w; wait 30; release a; wait 60; release; ride until wrong 6; shot race2_wrong
+key shift 3; wait 8; ui is RaceSheet; shot race2_menu_de; ui lang en; wait 5; shot race2_menu_en; ui press quit; talking 10; shot race2_quit

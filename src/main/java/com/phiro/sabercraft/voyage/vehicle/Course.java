@@ -105,6 +105,11 @@ public final class Course {
 		return new Course(this.name, all, times);
 	}
 
+	/** The same way under another name: its best time and its ghost are kept apart. */
+	public Course named(String other) {
+		return new Course(other, this.gates, this.laps);
+	}
+
 	private static Vec3 spline(Vec3 a, Vec3 b, Vec3 c, Vec3 d, double t) {
 		double t2 = t * t;
 		double t3 = t2 * t;

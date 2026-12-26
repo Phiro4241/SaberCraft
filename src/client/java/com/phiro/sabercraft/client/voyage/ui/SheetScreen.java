@@ -107,7 +107,7 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 
 	@Override
 	public boolean isPauseScreen() {
-		return false;
+		return this.sheet.pauses();
 	}
 
 	@Override
@@ -248,5 +248,22 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	@Override
 	public String key(String name) {
 		return com.phiro.sabercraft.client.voyage.fight.KeyWords.name(name);
+	}
+
+	@Override
+	public boolean bound(String name) {
+		var mapping = com.phiro.sabercraft.client.voyage.fight.KeyWords.mapping(name);
+		return mapping != null && !mapping.isUnbound();
+	}
+
+	@Override
+	public boolean opens(int key) {
+		return Sheets.CHART.matches(new KeyEvent(key, 0, 0));
+	}
+
+	@Override
+	public void keybinds() {
+		Minecraft client = Minecraft.getInstance();
+		client.gui.setScreen(new net.minecraft.client.gui.screens.options.controls.KeyBindsScreen(this, client.options));
 	}
 }

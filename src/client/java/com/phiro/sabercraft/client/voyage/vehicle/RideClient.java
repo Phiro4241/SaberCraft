@@ -54,7 +54,9 @@ public final class RideClient implements Seat.Holder {
 	private static CameraType before = CameraType.FIRST_PERSON;
 	private static Vec3 placed = Vec3.ZERO;
 	private static boolean shift;
-	private static int shiftFor;
+	/** Whether the throttle and the keys that say one is ready were down a tick ago. */
+	private static boolean gas;
+	private static boolean said;
 	private static boolean leaving;
 	private static int hurt;
 	private static boolean boosting;
@@ -153,7 +155,8 @@ public final class RideClient implements Seat.Holder {
 		calm = 1.0F;
 		placed = Vec3.ZERO;
 		shift = true;
-		shiftFor = 0;
+		gas = true;
+		said = true;
 		since = 0;
 		left = null;
 		RideCamera.snap();
@@ -312,18 +315,32 @@ public final class RideClient implements Seat.Holder {
 			leave(player, level, b);
 		}
 
-		shiftFor = down && lock && RideGame.racing() ? shiftFor + 1 : 0;
-
-		if (shiftFor == 40) {
-			VoyageClient.send("ride.giveup", "");
+		// (Nobody gets off in a race: there the same key opens its menu.)
+		if (down && !shift && lock && RideGame.menu()) {
+			com.phiro.sabercraft.client.voyage.ui.SheetScreen.open(new com.phiro.sabercraft.client.voyage.ui.RaceSheet());
 		}
 
 		shift = down;
+		start(client);
 	}
 
-	/** 0..1: how long the key to give up has been held. */
-	static float givingUp() {
-		return Math.min(1.0F, shiftFor / 40.0F);
+	/** Before a race: the word that one is ready, and the throttle opened too soon. */
+	private static void start(Minecraft client) {
+		boolean free = VoyageInput.free(client);
+		boolean yes = free && (keys.jump() || client.options.keyUse.isDown());
+
+		if (yes && !said && RideGame.introAge > 14) {
+			RideGame.ready();
+		}
+
+		said = yes;
+		boolean opens = free && keys.forward();
+
+		if (opens && !gas) {
+			RideGame.early();
+		}
+
+		gas = opens;
 	}
 
 	private static void place(LocalPlayer player) {

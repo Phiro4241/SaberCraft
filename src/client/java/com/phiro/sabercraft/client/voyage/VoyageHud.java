@@ -60,6 +60,26 @@ public final class VoyageHud implements HudElement {
 	}
 
 	private static @Nullable Passing hint;
+
+	/** A hint that is told once ({@code Lessons}): it waits until there is quiet for it. */
+	private static final class Lesson {
+		final String id;
+		final String key;
+		final boolean fight;
+		final int length;
+		/** Ticks it has been on the screen, -1: it waits; and for how long there has been quiet by now. */
+		int age = -1;
+		int quiet;
+
+		Lesson(String id, String key, boolean fight) {
+			this.id = id;
+			this.key = key;
+			this.fight = fight;
+			this.length = Mth.clamp(com.phiro.sabercraft.voyage.Film.reading(key) + 60, 130, 230);
+		}
+	}
+
+	private static @Nullable Lesson lesson;
 	/** How high the lines low in the picture stand by now. */
 	private static float lift;
 	/** Whether it stands under the crosshair just now what the use key does. */
@@ -125,6 +145,14 @@ public final class VoyageHud implements HudElement {
 	static void init() {
 		HudElementRegistry.addLast(SaberCraft.id("voyage"), new VoyageHud());
 		VoyageClient.on("hint", tag -> hint = new Passing("hint", tag.getStringOr("key", ""), "", 90));
+		VoyageClient.on("lesson", tag -> {
+			String id = tag.getStringOr("id", "");
+
+			// (What stands there already is read to its end.)
+			if (lesson == null || lesson.age < 0 || !id.isEmpty()) {
+				lesson = id.isEmpty() ? null : new Lesson(id, tag.getStringOr("key", ""), tag.getBooleanOr("fight", false));
+			}
+		});
 		VoyageClient.on("toast", tag -> toasts.add(new Passing(tag.getStringOr("kind", ""), tag.getStringOr("key", ""), "", 100)));
 		VoyageClient.on("title", tag -> title = new Passing("title", tag.getStringOr("key", ""), tag.getStringOr("under", ""), 110));
 		VoyageClient.on("line", tag -> {
@@ -175,8 +203,57 @@ public final class VoyageHud implements HudElement {
 		return said;
 	}
 
+	/** For the tests: the hint that is told once, whether it stands there, and its words. */
+	public static String lessonForTest() {
+		return lesson == null ? "none" : lesson.id + (lesson.age < 0 ? " waits " : " stands ") + words(lesson);
+	}
+
+	/** Whether somebody speaks over the radio: that stands at the top on the left. */
+	public static boolean calling() {
+		return lines.stream().anyMatch(line -> line.kind.equals("radio"));
+	}
+
+	/** Its words with the keys as they are set now; where one is missing, where to set it. */
+	private static String words(Lesson lesson) {
+		Component text = VoyageClient.text(lesson.key);
+		String words = com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(text).getString();
+		return com.phiro.sabercraft.client.voyage.fight.KeyWords.missing(text) ? words + " " + VoyageClient.text("hint.unbound").getString() : words;
+	}
+
+	/** Lets a hint that is told once wait, stand there, and tells the server when it has been read. */
+	private static void learn(Minecraft client) {
+		if (lesson == null) {
+			return;
+		}
+
+		boolean free = VoyageInput.free(client) && !client.gui.hud.isHidden() && fadeAge < 0 && curtain < 0 && !com.phiro.sabercraft.client.voyage.vehicle.RideGame.on()
+				&& !com.phiro.sabercraft.client.voyage.flight.FlightClient.flying();
+
+		if (lesson.age < 0) {
+			boolean busy = title != null || hint != null || !lines.isEmpty() || SheetHud.thinking() || com.phiro.sabercraft.client.voyage.vehicle.RideHud.telling();
+			boolean fight = VoyageClient.state().getBooleanOr("fight", false);
+			lesson.quiet = free && !busy && (lesson.fight || !fight) ? lesson.quiet + 1 : 0;
+
+			if (lesson.quiet > (lesson.fight ? 4 : 20)) {
+				lesson.age = 0;
+			}
+
+			return;
+		}
+
+		if (!free && lesson.age < lesson.length * 0.6F) {
+			// (Hardly begun, and something else has the picture: all of it once more, later.)
+			lesson.age = -1;
+			lesson.quiet = 0;
+		} else if (!free || ++lesson.age > lesson.length) {
+			VoyageClient.send("lesson", lesson.id);
+			lesson = null;
+		}
+	}
+
 	static void clear() {
 		hint = null;
+		lesson = null;
 		title = null;
 		toasts.clear();
 		lines.clear();
@@ -215,6 +292,8 @@ public final class VoyageHud implements HudElement {
 		if (hint != null && ++hint.age > hint.length) {
 			hint = null;
 		}
+
+		learn(client);
 
 		if (!FilmPlayer.running()) {
 			if (title != null) {
@@ -277,7 +356,7 @@ public final class VoyageHud implements HudElement {
 				}
 			}
 
-			lift = SheetHud.thoughtHigh(ink);
+			lift = Math.max(SheetHud.thoughtHigh(ink), com.phiro.sabercraft.client.voyage.vehicle.RideHud.foot());
 			hints(ink, partial);
 			passing(ink, client, width, height, partial, time);
 			ink.layer();
@@ -494,6 +573,10 @@ public final class VoyageHud implements HudElement {
 		if (hint != null) {
 			low(ink, com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(hint.key)).getString(), in(hint, partial, 8.0F));
 		}
+
+		if (lesson != null && lesson.age >= 0) {
+			low(ink, words(lesson), Mth.clamp(Math.min(lesson.age + partial, lesson.length - lesson.age - partial) / 8.0F, 0.0F, 1.0F));
+		}
 	}
 
 	/** A line low in the picture, over those that are there already. */
@@ -526,7 +609,8 @@ public final class VoyageHud implements HudElement {
 		}
 
 		// (In a cockpit what is to be done stands at the top, in the middle.)
-		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
+		// (And in a race its board does.)
+		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : com.phiro.sabercraft.client.voyage.vehicle.RideGame.started() && com.phiro.sabercraft.client.voyage.vehicle.RideGame.on() ? 32.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
 		HudArt.hush();
 		LOW.clear();
 		spoken = false;

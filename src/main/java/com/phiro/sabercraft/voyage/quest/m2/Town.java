@@ -35,10 +35,7 @@ public final class Town {
 				.hour(LATE_MORNING, true)
 				.tide(0.0F)
 				.music("music.voyage_market")
-				.enter(s -> {
-					people(s);
-					s.after(90, () -> s.hint("hint.chart"));
-				})
+				.enter(Town::people)
 				.tick(Town::noon)
 				.part("one", s -> asked(s) >= 1)
 				.part("two", s -> asked(s) >= 2)

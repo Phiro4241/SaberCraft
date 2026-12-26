@@ -244,6 +244,23 @@ public final class CourseSurvey {
 		double sight = all.stream().limit(Math.max(1, all.size() - 60)).mapToDouble(Point::sight).min().orElse(0);
 		System.out.printf(Locale.ROOT, "COURSE %s: %d blocks, narrowest bend r %.0f, bends below 22: %.0f %% of the way, steepest %.2f, highest step %.2f, least room %.1f, shortest sight %.0f%n", name, all.size(), least,
 				100.0 * all.stream().filter(p -> p.radius < 22.0).count() / all.size(), steep, step, room, sight);
+		StringBuilder ramps = new StringBuilder();
+
+		for (int i = 6; i + 1 < all.size(); i++) {
+			Vec3 at = all.get(i).at;
+			Vec3 way = all.get(i + 1).at.subtract(at).normalize();
+			boolean ramp = false;
+
+			for (double side = -4.0; side <= 4.0; side += 1.0) {
+				ramp |= map.at(Mth.floor(at.x - way.z * side), Mth.floor(all.get(i).floor + 1.4), Mth.floor(at.z + way.x * side)).getBlock().getDescriptionId().contains("crimson_");
+			}
+
+			if (ramp && (ramps.isEmpty() || i - Integer.parseInt(ramps.substring(ramps.lastIndexOf(" ") + 1)) > 12)) {
+				ramps.append(' ').append(i);
+			}
+		}
+
+		System.out.println("  ramps at" + ramps);
 		int from = -1;
 		String was = "";
 

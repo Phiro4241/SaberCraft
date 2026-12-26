@@ -12,7 +12,8 @@ import com.phiro.sabercraft.client.story.StoryClient;
 
 /**
  * Phase 34: the player's own keys in a hint: {@code {push} {pull} {lamp} {leap} {jump} {throw}
- * {guard} {dash} {focus} {heal} {use} {attack} {sneak} {sprint}} in the text become their names.
+ * {guard} {dash} {focus} {heal} {use} {attack} {sneak} {sprint} {chart} {speeder} {handlamp}} and the
+ * like in the text become their names.
  */
 public final class KeyWords {
 	private static final Map<String, KeyMapping> KEYS = new LinkedHashMap<>();
@@ -30,10 +31,27 @@ public final class KeyWords {
 		known();
 
 		for (Map.Entry<String, KeyMapping> key : KEYS.entrySet()) {
-			text = text.replace("{" + key.getKey() + "}", "[" + key.getValue().getTranslatedKeyMessage().getString() + "]");
+			text = text.replace("{" + key.getKey() + "}", "[" + word(key.getValue()) + "]");
 		}
 
 		return Component.literal(text);
+	}
+
+	private static String word(KeyMapping key) {
+		return key.isUnbound() ? com.phiro.sabercraft.client.voyage.VoyageClient.text("keys.none").getString() : key.getTranslatedKeyMessage().getString();
+	}
+
+	/** Whether the words name something that has no key now. */
+	public static boolean missing(Component words) {
+		String text = words.getString();
+		known();
+		return text.indexOf('{') >= 0 && KEYS.entrySet().stream().anyMatch(key -> key.getValue().isUnbound() && text.contains("{" + key.getKey() + "}"));
+	}
+
+	/** The key for something ({@code use}, {@code chart}), or null. */
+	public static @org.jspecify.annotations.Nullable KeyMapping mapping(String key) {
+		known();
+		return KEYS.get(key);
 	}
 
 	/** The name of the key the player has set for something ({@code use}, {@code chart}), or empty. */
@@ -60,6 +78,11 @@ public final class KeyWords {
 			KEYS.put("attack", options.keyAttack);
 			KEYS.put("sneak", options.keyShift);
 			KEYS.put("sprint", options.keySprint);
+			KEYS.put("go", options.keyUp);
+			KEYS.put("back", options.keyDown);
+			KEYS.put("left", options.keyLeft);
+			KEYS.put("right", options.keyRight);
+			KEYS.put("view", options.keyTogglePerspective);
 			KEYS.put("chart", com.phiro.sabercraft.client.voyage.ui.Sheets.CHART);
 			KEYS.put("speeder", com.phiro.sabercraft.client.voyage.ui.Sheets.SPEEDER);
 			KEYS.put("handlamp", com.phiro.sabercraft.client.voyage.ui.Sheets.LAMP);

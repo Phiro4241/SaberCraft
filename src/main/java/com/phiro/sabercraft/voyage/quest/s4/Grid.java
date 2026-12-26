@@ -118,9 +118,9 @@ public final class Grid {
 		}
 	}
 
-	/** Where she waits who puts the races on: at the first start further along, the ground beside the line falls away there. */
+	/** Where she waits who puts the races on, beside the track: at the first start further along. */
 	private static Where asks(Course course, String id) {
-		return id.equals("a") ? beside(course, 7.4, -4.6) : beside(course, 1.0, -7.4);
+		return id.equals("a") ? beside(course, 7.4, -6.5) : beside(course, 1.0, -7.4);
 	}
 
 	public static void set(VoyageSession s, String id, boolean riders) {
@@ -138,9 +138,9 @@ public final class Grid {
 		if (riders) {
 			craft(s, "s4.craft.kesh", 1, course, 0.6, -3.2);
 			craft(s, "s4.craft.twin", 2, course, 1.8, 3.2);
-			Where kesh = beside(course, 4.4, -5.0);
+			Where kesh = beside(course, 4.4, -6.3);
 			s.cast("kesh", kesh.facing(Where.look(kesh.at(), beside(course, 0.6, -3.2).at()))).act("tinker");
-			s.cast("twin", beside(course, 2.6, 5.0)).act("stretch");
+			s.cast("twin", beside(course, 2.6, 6.3)).act("stretch");
 		}
 	}
 

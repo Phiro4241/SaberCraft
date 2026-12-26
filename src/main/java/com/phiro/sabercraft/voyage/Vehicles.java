@@ -301,10 +301,20 @@ public final class Vehicles implements Feature {
 
 		if (!s.has("seen.ride." + (boat ? "boat" : "speeder"))) {
 			s.set("seen.ride." + (boat ? "boat" : "speeder"));
-			tag = new CompoundTag();
-			tag.putString("what", "keys");
-			s.cue("ride", tag);
+			keys(s);
 		}
+
+		// (Once more on the first ride of their own: only there one can get off.)
+		if (!boat && !lock && !s.has("seen.ride.free")) {
+			s.set("seen.ride.free");
+			keys(s);
+		}
+	}
+
+	private static void keys(VoyageSession s) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "keys");
+		s.cue("ride", tag);
 	}
 
 	/** Whether the player may get off now. */
@@ -539,7 +549,8 @@ public final class Vehicles implements Feature {
 				if (r.on && !s.filming()) {
 					float hard = Mth.clamp(data.getFloatOr("speed", 0.0F), 0.0F, 2.0F) - 0.75F;
 
-					if (hard > 0.0F && !s.has("up.speeder.shield")) {
+					// (In a race a wall costs time enough.)
+					if (hard > 0.0F && r.race == null && !s.has("up.speeder.shield")) {
 						s.player().hurtServer(s.level(), s.level().damageSources().flyIntoWall(), hard * 5.0F);
 					}
 				}
@@ -547,7 +558,18 @@ public final class Vehicles implements Feature {
 				return true;
 			}
 			default -> {
-				return r.race != null && r.race.action(s, action) || r.chase != null && r.chase.action(s, action);
+				if (r.race != null && r.race.action(s, action)) {
+					if (r.race.restarts()) {
+						Race race = r.race;
+						s.fade(0, 8, 12, "");
+						race.stop(s);
+						r.race = race.again(s);
+					}
+
+					return true;
+				}
+
+				return r.chase != null && r.chase.action(s, action);
 			}
 		}
 	}

@@ -25,7 +25,7 @@ public final class Light {
 	private static final Vec3 CANS = new Vec3(723.3, 53.0, 687.6);
 	private static final double[] BROW = {700.3, 694.2};
 	/** Where there is room on both sides: in the dark nobody sees a rock in time. */
-	private static final double[] WAY = {504, 738, 520, 737, 536, 739, 552, 740.5, 564, 741.5, 575, 742.6, 585, 740.5, 593, 736, 606, 733, 620, 734, 632, 737, 646, 737.4, 658, 736.8, 668, 734.7, 678, 732.5, 686.5, 728.6, 693.4, 722.2, 697, 713.5, 697.6, 704, 698, 695.5};
+	private static final double[] WAY = {497.5, 735.5, 508, 736.5, 520, 737, 536, 739, 552, 740.5, 564, 741.5, 575, 742.6, 585, 740.5, 593, 736, 606, 733, 620, 734, 632, 737, 646, 737.4, 658, 736.8, 668, 734.7, 678, 732.5, 686.5, 728.6, 693.4, 722.2, 697, 713.5, 697.6, 704, 698, 695.5};
 	private static final double[] COMES = {741, 733, 736, 719, 729, 705, 721.5, 698.5};
 	private static final String[] LINES = {"s4.l.0", "s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
 	/** When (share of the way) she says them. */

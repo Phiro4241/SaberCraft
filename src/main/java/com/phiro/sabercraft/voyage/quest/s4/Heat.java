@@ -56,15 +56,20 @@ public final class Heat implements Race.Show {
 		this.free = free;
 	}
 
+	@Override
+	public Race.Show again() {
+		return new Heat(this.id, this.free);
+	}
+
 	public static int laps(String id) {
 		return id.equals("a") ? 3 : 2;
 	}
 
 	public static List<Race.Rival> rivals(String id) {
 		return switch (id) {
-			case "a" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -0.8), new Race.Rival("twin", "speeder:2", 0.97, 1.4));
-			case "b" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -0.8), new Race.Rival("twin", "speeder:2", 1.02, 1.2));
-			default -> List.of(new Race.Rival("juna", "speeder:5", 1.03, 1.2));
+			case "a" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -1.9), new Race.Rival("twin", "speeder:2", 0.97, 1.9));
+			case "b" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -1.9), new Race.Rival("twin", "speeder:2", 1.02, 1.7));
+			default -> List.of(new Race.Rival("juna", "speeder:5", 1.03, 1.8));
 		};
 	}
 
@@ -361,7 +366,9 @@ public final class Heat implements Race.Show {
 		}
 
 		Course course = race.course();
-		int stop = course.gateAt[course.gates.size() - 1 - 11];
+		// (The nineteenth gate of the last round.)
+		int each = (course.gates.size() - 1) / course.laps;
+		int stop = course.gateAt[course.gates.size() - 1 - each + 19];
 		double lead = course.metres(this.light.along - race.along());
 
 		if (this.lightStops < 0) {

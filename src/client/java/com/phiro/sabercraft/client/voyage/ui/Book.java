@@ -11,11 +11,11 @@ import net.minecraft.nbt.ListTag;
 import com.phiro.sabercraft.voyage.VoyageSession;
 
 /**
- * Phase 34: the instrument one carries along the coast: five pages in one frame (chart, journal,
- * finds, abilities, appearance), the hour and the tide always beside them.
+ * Phase 34: the instrument one carries along the coast: six pages in one frame (chart, journal,
+ * finds, abilities, appearance, keys), the hour and the tide always beside them.
  */
 public abstract class Book extends Glass {
-	protected static final List<String> PAGES = List.of("chart", "journal", "finds", "abilities", "looks");
+	protected static final List<String> PAGES = List.of("chart", "journal", "finds", "abilities", "looks", "keys");
 	/** What was open last. */
 	private static String last = "chart";
 	/** What the chart was told last (hour, tide, where everything is); the other pages use its clock. */
@@ -39,6 +39,7 @@ public abstract class Book extends Glass {
 			case "finds" -> new FindsSheet();
 			case "abilities" -> new AbilitiesSheet();
 			case "looks" -> new LooksSheet();
+			case "keys" -> new ControlsSheet();
 			default -> new ChartSheet();
 		};
 	}
@@ -88,7 +89,8 @@ public abstract class Book extends Glass {
 
 	@Override
 	protected boolean key(int key) {
-		if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_M || key == org.lwjgl.glfw.GLFW.GLFW_KEY_I) {
+		// (The key that opened it, whichever that is.)
+		if (this.host.opens(key) || key == org.lwjgl.glfw.GLFW.GLFW_KEY_I) {
 			if (this.id().equals("chart") || key == org.lwjgl.glfw.GLFW.GLFW_KEY_I) {
 				this.close();
 			} else {

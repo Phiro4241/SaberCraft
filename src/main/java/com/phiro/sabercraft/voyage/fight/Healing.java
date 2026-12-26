@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.fight;
 import net.minecraft.server.level.ServerPlayer;
 
 import com.phiro.sabercraft.story.StoryDifficulty;
+import com.phiro.sabercraft.voyage.Lessons;
 import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -75,8 +76,7 @@ public final class Healing {
 
 			// (Told once, at the moment it is good to know.)
 			if (s.count("bacta") > 0 && player.getHealth() < player.getMaxHealth() * 0.5F && !s.has("seen.heal")) {
-				s.set("seen.heal");
-				s.hint("hint.heal");
+				Lessons.teach(s, "heal");
 			}
 
 			// (In a fight nothing heals by itself, but for the easy way.)

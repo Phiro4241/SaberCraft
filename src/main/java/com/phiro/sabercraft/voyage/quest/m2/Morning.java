@@ -29,10 +29,11 @@ public final class Morning {
 	private static final String OLD = "m2.speeder";
 	/** Where one sets off: on the old slip, below the boat that lies there. */
 	private static final Where HEAD = Where.map(318.5, 82.0, 279.5, -90.0F);
-	/** The test lap below the town (map x, z), driven twice. */
-	private static final double[][] LAP = {{364, 296}, {386, 314}, {408, 312}, {405, 290}, {412, 266}, {416, 246}, {407, 233}, {406, 214}, {398, 198}, {380, 197}, {372, 224}, {359, 247}, {356, 268}};
-	/** So many ticks are Juna's own time. */
-	private static final int BEST = 800;
+	/** The flags at the foot of the slip: where the first race course begins, too. One round to get to know the speeder, one for the clock. */
+	private static final String START = "race.a.0";
+	private static final int LAPS = 2;
+	/** So many ticks are Juna's own time for a round. */
+	private static final int BEST = 640;
 
 	private Morning() {
 	}
@@ -126,7 +127,7 @@ public final class Morning {
 
 		quest.stage("slip")
 				.at(s -> HEAD)
-				.goal(s -> gate(0))
+				.goal(START)
 				.held()
 				.hour(RIDE, true)
 				.tide(0.0F)
@@ -143,11 +144,17 @@ public final class Morning {
 					if (!Vehicles.riding(s) && s.age() > 40) {
 						Vehicles.speeder(s, true);
 					}
-				})
-				.until(s -> s.near(gate(0), 11.0));
+
+					// (Down there it gets dark for a moment, then they stand on the line.)
+					if (s.near(Where.of(START).at(), 11.0) && !s.has("tmp.m2.there")) {
+						s.set("tmp.m2.there");
+						s.fade(10, 10, 16, "");
+						s.after(11, s::next);
+					}
+				});
 
 		quest.stage("test")
-				.at(s -> new Where(Where.PLANET, gate(0), -50.0F))
+				.at(START)
 				.held()
 				.hour(RIDE, true)
 				.tide(0.0F)
@@ -155,12 +162,11 @@ public final class Morning {
 				.enter(s -> {
 					about(s);
 					starter(s);
-					Vehicles.race(s, course(), List.of(), result -> ridden(s, result));
-				})
-				.tick(Morning::lines);
+					Vehicles.race(s, course(), List.of(), new Calls(), result -> ridden(s, result));
+				});
 
 		quest.stage("kept")
-				.at(s -> new Where(Where.PLANET, gate(0), 90.0F))
+				.at(s -> Where.of(START).facing(90.0F))
 				.silent()
 				.held()
 				.hour(RIDE, true)
@@ -203,60 +209,79 @@ public final class Morning {
 
 	// --- The ride ------------------------------------------------------------------------------------------------------------
 
-	private static Vec3 gate(int i) {
-		double x = LAP[i][0];
-		double z = LAP[i][1];
-		return new Vec3(x, OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0, z);
-	}
-
-	/** Two laps and back to the first flags. */
 	private static Course course() {
-		double[] xz = new double[(LAP.length * 2 + 1) * 2];
-
-		for (int i = 0; i < xz.length / 2; i++) {
-			xz[i * 2] = LAP[i % LAP.length][0];
-			xz[i * 2 + 1] = LAP[i % LAP.length][1];
-		}
-
-		return Course.through("m2.test", xz);
+		return Course.of("a").laps(LAPS).named("m2.test");
 	}
 
 	/** What Juna calls after one, gate by gate. */
-	private static void lines(VoyageSession s) {
-		int n = s.count("tmp.gate");
+	private static final class Calls implements Race.Show {
+		/** When the round for the clock began. */
+		private int from;
 
-		if (n > LAP.length * 2 || !s.near(gate(n % LAP.length), 13.0)) {
-			return;
+		@Override
+		public Race.Show again() {
+			return new Calls();
 		}
 
-		s.count("tmp.gate", n + 1);
+		@Override
+		public void early(VoyageSession s, Race race) {
+			s.radio("juna", "m2.test.early");
+		}
 
-		switch (n) {
-			case 1 -> s.radio("juna", "m2.test.1");
-			case 2 -> {
-				s.radio("juna", "m2.test.2");
-				s.hint("m2.hint.boost");
+		@Override
+		public void missed(VoyageSession s, Race race) {
+			if (!s.has("tmp.m2.missed")) {
+				s.set("tmp.m2.missed");
+				s.radio("juna", "m2.test.missed");
 			}
-			case 5 -> s.radio("juna", "m2.test.4");
-			case 9 -> {
-				s.radio("juna", "m2.test.3");
-				s.hint("m2.hint.hop");
+		}
+
+		@Override
+		public void gate(VoyageSession s, Race race, int gate) {
+			int each = (race.course().gates.size() - 1) / LAPS;
+
+			if (gate == each) {
+				this.from = race.ticks();
+				s.radio("juna", "m2.test.lap");
+				return;
 			}
-			case 16 -> herd(s);
-			case 18 -> s.radio("juna", "m2.test.5");
-			case 20 -> s.radio("juna", "m2.test.6");
-			case 25 -> s.radio("juna", "m2.test.7");
-			default -> {
+
+			switch (gate) {
+				case 1 -> s.radio("juna", "m2.test.1");
+				case 2 -> s.hint("m2.hint.boost");
+				case 3 -> s.radio("juna", "m2.test.2");
+				case 6 -> s.radio("juna", "m2.test.4");
+				case 15 -> {
+					s.radio("juna", "m2.test.3");
+					s.hint("m2.hint.hop");
+				}
+				default -> {
+					int left = race.course().gates.size() - 1 - gate;
+
+					if (gate == each + 4) {
+						herd(s);
+					} else if (gate == each + 5) {
+						s.radio("juna", "m2.test.5");
+					} else if (gate == each + 8) {
+						s.radio("juna", "m2.test.6");
+					} else if (left == 1) {
+						s.radio("juna", "m2.test.7");
+					}
+				}
 			}
+		}
+
+		@Override
+		public void end(VoyageSession s, Race race, Race.Result result) {
+			s.count("tmp.m2.lap", result.gaveUp() ? 0 : result.ticks() - this.from);
 		}
 	}
 
-	/** Five great animals come up from the low ground on the right and run along for a while. */
+	/** Five great animals come up from the low ground on the right and run along for a while, until the course bends away from them. */
 	private static void herd(VoyageSession s) {
-		double[][] way = {{419, 292}, {421, 268}, {424, 250}, {421, 234}, {413, 220}, {407, 206}, {390, 197}, {372, 212}, {362, 236}};
+		double[][] way = {{484, 331}, {505, 317}, {523, 302}, {537, 284}, {543, 262}, {549, 242}, {558, 222}, {563, 200}, {560, 180}};
 
 		for (int i = 0; i < 5; i++) {
-			double back = i * 4.4;
 			double side = (i % 2) * 3.4 + (i == 4 ? 1.6 : 0.0);
 			Track track = null;
 
@@ -264,7 +289,7 @@ public final class Morning {
 				// (Every few steps the ground is asked again: they run on it, not through it.)
 				for (int part = 0; part < 4; part++) {
 					double x = Mth.lerp(part / 4.0, way[k][0], way[k + 1][0]) + side;
-					double z = Mth.lerp(part / 4.0, way[k][1], way[k + 1][1]) + (k < 6 ? back : 0.0);
+					double z = Mth.lerp(part / 4.0, way[k][1], way[k + 1][1]) + side * 0.4;
 					double y = OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0;
 					double far = Math.hypot(way[k + 1][0] - way[k][0], way[k + 1][1] - way[k][1]) / 4.0;
 					track = track == null ? Track.from(x, y, z) : track.to(Math.max(2, (int) Math.round(far / 1.12)), x, y, z);
@@ -272,17 +297,23 @@ public final class Morning {
 			}
 
 			String key = "m2.herd." + i;
-			Actor one = s.cast(key, "strider:" + (i * 7 + 3), new Where(Where.PLANET, track.at(0.0F), 180.0F));
-			one.attentive = false;
-			one.scale = i == 2 ? 0.62F : 0.95F + 0.05F * i;
-			one.ride(track, () -> s.dismiss(key));
+			int n = i;
+			Track run = track;
+			// (One after the other, a length apart.)
+			s.after(1 + i * 4, () -> {
+				Actor one = s.cast(key, "strider:" + (n * 7 + 3), new Where(Where.PLANET, run.at(0.0F), -120.0F));
+				one.attentive = false;
+				one.scale = n == 2 ? 0.62F : 0.95F + 0.05F * n;
+				one.ride(run, () -> s.dismiss(key));
+			});
 		}
 
-		s.sound("voyage.strider_call", new Vec3(419.0, 60.0, 286.0), 2.0F, 1.0F);
+		s.sound("voyage.strider_call", new Vec3(492.0, 58.0, 328.0), 2.0F, 1.0F);
 	}
 
 	private static void ridden(VoyageSession s, Race.Result result) {
-		s.set("m2.fast", !result.gaveUp() && result.ticks() < BEST);
+		int lap = s.count("tmp.m2.lap");
+		s.set("m2.fast", lap > 0 && lap < BEST);
 		Vehicles.lock(s, false);
 		s.next();
 	}

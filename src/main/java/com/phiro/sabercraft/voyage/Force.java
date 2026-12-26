@@ -50,7 +50,6 @@ public final class Force implements Feature {
 	/** How long the blade is held up before it shines. */
 	private static final int LAMP_HOLD = 9;
 	private static final double LAMP_REACH = 9.0;
-	private static final List<String> HINTS = List.of("skill.echo", "skill.pull", "skill.push", "skill.leap", "skill.lamplight", "up.throw");
 
 	// --- What answers to it ------------------------------------------------------------------------------------------
 
@@ -498,30 +497,12 @@ public final class Force implements Feature {
 		lamplight(s, d);
 		echoes(s, d);
 
-		learn(s);
-
 		if (s.time() % 3 == 0) {
 			if (s.has("skill.pull") || s.has("skill.push")) {
 				aim(s, d);
 			}
 
 			tell(s, d);
-		}
-	}
-
-	/** Something new is told once with its key, as soon as there is quiet for it. */
-	private static void learn(VoyageSession s) {
-		if (s.time() % 20 != 0 || s.filming() || s.talking() || s.threatened() || s.left("force.hint") > 0) {
-			return;
-		}
-
-		for (String skill : HINTS) {
-			if (s.has(skill) && !s.has("hinted." + skill)) {
-				s.set("hinted." + skill);
-				s.hint("hint." + skill);
-				s.timer("force.hint", 160);
-				return;
-			}
 		}
 	}
 

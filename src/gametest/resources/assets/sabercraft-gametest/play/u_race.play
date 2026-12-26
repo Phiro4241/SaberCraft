@@ -1,0 +1,25 @@
+# The first race by hand, from the solved puzzle on and with real keys: the look at the course, the word that one is ready, too early on the throttle,
+# the wrong way, a gate left out, the menu, begun anew, driven to its end.
+normal
+enter m2.slip has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,met.juna
+wait 60; shot race_slip
+ride along 22 336 279.5 352 280 360 288 364 296
+until at:m2.test 20
+ride until tour 5; wait 20; shot race_tour1; wait 60; shot race_tour2; wait 90; ride state intro; shot race_intro
+# (nothing goes before one has said so)
+hold w; wait 20; release; ride state intro
+key space 3; ride until count 3; wait 6; key w 4; wait 4; ride state early; shot race_early
+ride until on 6; shot race_go
+ride hand 7 calm; ride state on; shot race_hand1
+# the wrong way: turned round, and back
+hold s; wait 40; release; hold a w; wait 30; release a; wait 60; release; ride until wrong 6; shot race_wrong
+ride until back 12; wait 30; shot race_back
+ride hand 6 calm; ride state on
+# past a gate: straight on where the course bends
+hold w; ride until missed 25; shot race_missed; ride until back 8; release; wait 20; shot race_missed_back
+key shift 3; wait 8; ui is RaceSheet; shot race_menu; ui press again; wait 20; ui is none; ride state count; shot race_again
+ride until on 8
+ride pictures race_ride 4
+ride hand 150 boost
+ride pictures off
+until at:m2.kept 30; wait 20; shot race_over

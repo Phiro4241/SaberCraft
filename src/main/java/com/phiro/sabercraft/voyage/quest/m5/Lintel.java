@@ -4,6 +4,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Force;
+import com.phiro.sabercraft.voyage.Lessons;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -65,6 +66,7 @@ public final class Lintel {
 		rusk(s);
 		Movable stone = Force.movable(s, "m5.lintel", "stone:lintel", low(), 1.15).size(1.4, 2.0).rail(high().at(), null).again().sinks(s.count("help.m5.lintel") > 1 ? 0.7 : 1.15);
 		stone.share(0.3);
+		Lessons.known(s, "skill.pull");
 		s.after(10, () -> s.hint("hint.skill.pull"));
 	}
 
@@ -151,6 +153,7 @@ public final class Lintel {
 		slab.attentive = false;
 		s.sound("voyage.door_stone", high().at(), 1.3F, 0.8F);
 		s.bark("rusk", "m5.hold.4");
+		Lessons.known(s, "skill.push");
 		s.after(12, () -> s.hint("hint.skill.push"));
 
 		for (int i = 0; i <= ticks; i++) {

@@ -209,7 +209,7 @@ juna: Gute Frage. Es gibt Leute, die fahren die Strecke vorher mal ab. Ganz lang
 
 == s4.b.kesh
 <<set s4.kesh.b>>
-kesh: Die Kante bröckelt. Bleib auf dem Dunklen, das hält. | The edge is crumbling. Stay on the dark stuff, that holds.
+kesh: Die Kante bröckelt. Bleib auf der hellen Spur, die hält. | The edge is crumbling. Stay on the pale track, that holds.
 * Du fährst das schon lange. | You've been riding this for a long time.
 * Danke. | Thanks. -> END
 kesh: Lang genug, um zu wissen, wo man anhalten kann. | Long enough to know where you can stop.
