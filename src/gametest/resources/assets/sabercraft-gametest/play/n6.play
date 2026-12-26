@@ -22,7 +22,7 @@ stage m6.air; monkey 12 2; die; wait 40; where
 stage m6.quay; monkey 14 3; die; wait 40; where
 stage m6.house; monkey 14 4; die; wait 40; where
 stage m6.box; monkey 12 5; die; wait 40
-tp house.musicbox; wait 20; use m6.box; wait 40; use m6.box; wait 30; monkey 3 6; wait 10; use m6.box; wait 30; ui solve
+tp house.musicbox; wait 20; use m6.box; wait 40; use m6.box; wait 30; monkey 3 6; wait 10; tp house.musicbox; wait 10; use m6.box; wait 30; ui solve
 until at:m6.seek 30
 monkey 14 7; die; wait 40; expect at:m6.seek
 at 291 85 354.6 90 20; wait 5; use m6.hide.stairs; monkey 3 8

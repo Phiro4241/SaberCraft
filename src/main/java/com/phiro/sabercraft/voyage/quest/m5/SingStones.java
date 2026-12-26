@@ -26,6 +26,10 @@ public final class SingStones {
 		if (s.has("m5.stones.open")) {
 			// (Left between the last tone and the door.)
 			open(s);
+		} else if (s.has("m5.stones.first")) {
+			// (Left while somebody below went on with it: once more.)
+			s.timer("m5.stones.busy", 0);
+			s.after(50, () -> answer(s));
 		}
 
 		for (int i = 1; i <= 5; i++) {

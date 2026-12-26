@@ -16,7 +16,7 @@ enter m5.ring skill.pull,m5.ring=7,m5.ring.seen,c2.jorin.spoke
 until at:m5.quake 40
 # The ring for somebody who strikes twice, sits and says nothing.
 enter m5.ring skill.pull,m5.ring.seen
-draw; at 690.4 16 372.6 0 0; heard; through 3; expect m5.ring=1; wait 6; attack; wait 60; expect c2.jorin.fought; heard; through 3
+draw; at 690.4 16 372.6 0 0; heard; through 3; expect m5.ring=1; heard; through 4; wait 60; expect c2.jorin.fought; heard; through 3
 die; wait 40
 at 690.4 16 372.6 0 0
 heard; through 2 3
