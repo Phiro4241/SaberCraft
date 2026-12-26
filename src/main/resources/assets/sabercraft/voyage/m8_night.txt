@@ -101,6 +101,7 @@ $m8.quay.3 = Der guckt nur. ... Oder? | He's only looking. ... Isn't he?
 $m8.quay.oil = Sie flackert! Nein ... sie fängt sich. Randvoll, die gute. | She's guttering! No ... she's caught again. Full to the brim, bless her.
 $m8.quay.lamp = Die Lampe! Die rechte Lampe ist aus! | The lamp! The right-hand lamp's out!
 $m8.quay.4 = War's das? | Was that it?
+$m8.over = Der ist über die Kante. Der kommt nicht wieder hoch. | That one's gone over the edge. He's not coming back up.
 $m8.quay.5 = Dreiundzwanzig am Kai. Dreiundzwanzig. Gut. | Twenty-three on the quay. Twenty-three. Good.
 $m8.quay.5b = Den Angler tragen sie weg. Er flucht. Fluchen ist gut. | They're carrying the angler off. He's swearing. Swearing's good.
 $m8.quay.6 = Das ist Bo. Bo pfeift nie. Zur Rampe! | That's Bo. Bo never whistles. To the slipway!

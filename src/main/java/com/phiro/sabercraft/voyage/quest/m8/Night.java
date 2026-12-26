@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.story.StoryDifficulty;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
@@ -36,7 +37,7 @@ final class Night {
 
 	/** A stage of the night: nobody else about, no journeys, the clock stands. (A clear sky: the dust of a storm is seen from above the fog only, and one goes through its top all the time.) */
 	static Quest.Stage at(Quest quest, String id, double hour, float tide) {
-		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.0F).enter(s -> set(s, tide)).tick(Moorings::swim).tick(Night::fell);
+		return quest.stage(id).held().empty().hour(hour, true).tide(tide).weather(0.0F).enter(s -> set(s, tide)).tick(Moorings::swim).tick(Night::fell).tick(Night::over);
 	}
 
 	private static void set(VoyageSession s, float tide) {
@@ -98,6 +99,44 @@ final class Night {
 			s.tp(near);
 			s.unset("tmp.m8.fell");
 		});
+	}
+
+	/**
+	 * Whoever of them goes over the edge of the quay does not come back up: they are out of it (else one
+	 * would wait up here for ever for something that swims about down there). Only the great one climbs up again.
+	 */
+	private static void over(VoyageSession s) {
+		if (!s.every("m8.over", 20)) {
+			return;
+		}
+
+		for (Actor actor : List.copyOf(s.actors())) {
+			if (actor.side != Actor.Side.ENEMY && actor.side != Actor.Side.WILD || !actor.key.startsWith("m8.") || actor.down() || actor.safe || actor.hidden) {
+				continue;
+			}
+
+			boolean great = actor.key.equals("m8.crab");
+			boolean deep = actor.x > 300.0 && actor.y < (great ? 76.0 : 83.5);
+			actor.remember("over", deep ? actor.memory("over") + 1.0 : 0.0);
+
+			if (actor.memory("over") < 3.0) {
+				continue;
+			}
+
+			if (great) {
+				actor.at(Where.of("town.slip.middle").facing(90.0F));
+				continue;
+			}
+
+			Fights.hit(s, actor, new Brain.Hit(Brain.Kind.FALL, 999.0F, actor.pos().add(0.0, 3.0, 0.0), true));
+
+			if (s.has("m8.over") || !s.near(actor.pos(), 40.0)) {
+				continue;
+			}
+
+			s.set("m8.over");
+			s.after(16, () -> s.bark(s.actor("m8.d1") == null ? "marl" : "m8.d1", "m8.over"));
+		}
 	}
 
 	static String stage(VoyageSession s) {
