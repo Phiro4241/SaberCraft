@@ -199,7 +199,7 @@ sefa: Name kenn ich. Wohin? | Name I know. Where to?
 sefa: Dafür hab ich keine Spalte. | I haven't got a column for that.
 ~: Sie zieht eine. Mit dem Lineal. | She draws one. With a ruler.
 sefa: Ich zähl die Leute raus, und ich zähl sie rein. Wenn eine Zeile offen bleibt, schlaf ich schlecht. | I count people out and I count people in. When a line stays open, I sleep badly.
-* Haben Sie offene Zeilen? | Do you have any open lines?
+* Hast du offene Zeilen? | Do you have any open lines?
 * Ich bin vor der Flut zurück. | I'll be back before the tide. -> back
 ~: Sie legt die Hand flach auf den Deckel des älteren Buchs. Nur kurz. | She lays her hand flat on the cover of the older book. Only briefly.
 sefa: Eine. | One.

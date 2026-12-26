@@ -253,8 +253,9 @@ wenna: Nein. <<set m2.name>> | No.
 @tea
 wenna: Lüg nicht. | Don't lie.
 @basket
+wenna: Und sag Wenna zu mir, nicht Sie. Es zieht hier oben schon genug. | And call me Wenna. It's draughty enough up here.
 wenna: Vorn an der Kante hängt ein Korb. Der trägt dich hinunter. | There's a basket out at the edge. It'll carry you down.
-* Warum haben Sie mich damit nicht hochgezogen? | Why didn't you pull me up in it?
+* Warum hast du mich damit nicht hochgezogen? | Why didn't you pull me up in it?
 * Es gibt einen Korb. | There's a basket. -> is
 wenna: Wer klettert, will wirklich. Vertreter rufen von unten. <<set m2.after>> | People who climb mean it. Salesmen shout from the bottom.
 -> END

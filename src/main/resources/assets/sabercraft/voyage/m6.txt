@@ -191,7 +191,7 @@ $m6.m31.5 = Du warst zwei Stunden drin. Ich habe die Fenster gezählt. Viermal. 
 ~: Sefa steht am Gitter zum Alten Kai. Im Schlafrock, den Schlüsselbund am Metallarm. | Sefa is standing at the gate to the Old Quay. In her dressing gown, the ring of keys on her metal arm.
 sefa: Da drüben brennt Licht. Im Kinderhaus. | There's a light on over there. In the Quay House.
 * Wer wohnt da? | Who lives there?
-* Und deshalb stehen Sie im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown
+* Und deshalb stehst du im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown
 sefa: Niemand. Seit zweiundzwanzig Jahren. Darum steh ich ja hier. | Nobody. Not for twenty-two years. That's why I'm standing here.
 -> line
 @gown
@@ -200,14 +200,14 @@ sefa: Ich steh jeden Abend hier. Sonst seh ich aber nichts. | I stand here every
 ~: Unter dem Arm hat sie das ältere Buch. Sie schlägt es auf, ohne zu suchen. | Under her arm is the older book. She opens it without having to search.
 sefa: „Voss, Ilyra, mit Kindern. Raus.“ Und dahinter ist die Spalte leer. | "Voss, Ilyra, with children. Out." And after that the column is empty.
 * Die offene Zeile. | The open line.
-* Haben Sie sie gekannt? | Did you know her? -> knew
+* Hast du sie gekannt? | Did you know her? -> knew
 sefa: Ich hab die Zahl geschrieben und gesagt: Beeilt euch. Seitdem beeil ich mich mit gar nichts mehr. | I wrote down the number and I said: hurry. I haven't hurried about anything since.
 -> go
 @knew
 sefa: Sie hat mir jeden Winter Tee geschenkt. Er steht noch da. Man kann ihn nicht trinken. | Every winter she gave me tea. I've still got it. You can't drink it.
 @go
 * Ich seh nach. | I'll go and look.
-* Kommen Sie mit? | Are you coming? -> with
+* Kommst du mit? | Are you coming? -> with
 -> key
 @with
 sefa: Nein. Ich halt das Tor. Das kann ich. | No. I'll mind the gate. That I can do.
@@ -222,14 +222,14 @@ sefa: Ich bin noch da. Ich bin immer noch da. | I'm still here. I'm always still
 ~: Sefa sitzt auf der Böschung neben dem Tor. Das Buch liegt offen auf ihren Knien. | Sefa is sitting on the bank by the gate. The book lies open on her knees.
 sefa: Und? | Well?
 * Sie war es. | It was her.
-* Sie können die Zeile zumachen. | You can close the line. -> close
+* Du kannst die Zeile zumachen. | You can close the line. -> close
 sefa: Ilyra. | Ilyra.
 ~: Sie probiert den Namen an wie einen alten Mantel. | She tries the name on like an old coat.
 @close
 ~: Sie nimmt den Stift. „Zurück“, schreibt sie, und dann hält sie an. | She takes the pen. "Returned," she writes, and then she stops.
 sefa: Mit wie vielen? | With how many?
 * Mit einem. | With one. -> one
-* Lassen Sie die Zahl noch offen. | Leave the number open for now. -> open
+* Lass die Zahl noch offen. | Leave the number open for now. -> open
 @one
 ~: Sie schreibt die Eins sehr klein, als könnte noch eine Stelle davor kommen. <<set c2.line.one; set m6.line>> | She writes the one very small, as if another digit might still go in front of it.
 sefa: Eins ist eine Zahl. Ich hatte schon mal keine. | One is a number. I've had none before.

@@ -174,7 +174,7 @@ public final class CatchFilms {
 				.shot(150, Point.at(548.0, 73.4, 519.0), Point.at(566.0, 71.0, 501.0), Point.at(547.0, 74.6, 521.0), Point.at(566.0, 71.6, 501.0)).fov(0.72).fadeIn(26)
 				.show(8, s -> s.sound("voyage.wind_plain", null, 0.6F, 0.7F))
 				.show(44, s -> s.sound("voyage.singer_call", new Vec3(600.0, 70.0, 470.0), 3.4F, 0.66F))
-				.say(96, "bo", "s1.black.1")
+				.say(78, "bo", "s1.black.1")
 				.fadeOut(20);
 	}
 }

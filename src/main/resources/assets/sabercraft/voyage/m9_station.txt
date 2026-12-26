@@ -186,8 +186,8 @@ hale: Das weiß man erst oben. | One only knows at the top.
 == m9.stroud
 ~: Kein Hammer, kein Schild. Er steht trotzdem, als hätte er beides. | No hammer, no shield. He stands as if he had both all the same.
 stroud: Captain Varrik Stroud. Ich würde salutieren, aber die Decke ist niedrig. | Captain Varrik Stroud. I'd salute, but the ceiling's low.
-* Was hast du angestellt? | What did you do?
-* Du hast ein Kind eingesperrt. | You locked up a child. -> child
+* Was haben Sie angestellt? | What did you do?
+* Sie haben ein Kind eingesperrt. | You locked up a child. -> child
 stroud: Man hat mir befohlen, Kinder zu verladen. Ich habe um eine schriftliche Fassung gebeten. | I was ordered to load children. I asked for it in writing.
 -> warden
 @child
@@ -197,12 +197,12 @@ stroud: Als ich das zweite verladen sollte, habe ich um eine schriftliche Fassun
 @warden
 stroud: Der Wärter hängt an vier Ankern. Wer die zerlegt, hat ihn am Boden. Ich habe das Ding abgenommen. Ich fand es übertrieben. | The Warden hangs from four anchors. Take those apart and you have it on the floor. I signed for that thing. I thought it excessive.
 * (Die Zelle öffnen.) | (Open the cell.) -> free <<set c2.stroud.free; do m9.cell>>
-* Bleib, wo du bist. | Stay where you are.
+* Bleiben Sie, wo Sie sind. | Stay where you are.
 stroud: Verständlich. | Understandable.
 ~: Er bleibt stehen. Das hätte er auch bei offener Tür getan. <<set m9.stroud>> | He goes on standing. He would have done so with the door open, too.
 -> END
 @free
-stroud: Ich schulde dir nichts. Merk dir das, sonst wird es peinlich. | I owe you nothing. Remember that, or it'll get embarrassing.
+stroud: Ich schulde Ihnen nichts. Merken Sie sich das, sonst wird es peinlich. | I owe you nothing. Remember that, or it'll get embarrassing.
 stroud: Unten gibt es einen Tunnel zum Landefeld. Ich halte ihn offen. Das ist keine Schuld. Das ist eine Tür. <<set m9.stroud>> | There's a tunnel down here to the landing pad. I'll keep it open. That's not a debt. It's a door.
 
 # --- The room with two chairs.
