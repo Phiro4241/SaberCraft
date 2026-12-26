@@ -1,7 +1,9 @@
 package com.phiro.sabercraft.voyage;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -27,6 +29,8 @@ final class VoyageTalk {
 	private final @Nullable Runnable then;
 	/** Those who stood by when it began (somebody may be named who is elsewhere in this story). */
 	private final List<String> here = new ArrayList<>();
+	/** What those were busy with who had to turn away from it. */
+	private final Map<String, String> work = new HashMap<>();
 	private int at;
 	private Script.@Nullable Say line;
 	/** The line whose answers are offered: the one that is said, or another way of saying it. */
@@ -80,6 +84,11 @@ final class VoyageTalk {
 					if (body != 0.0F) {
 						actor.remember("talk.yaw", actor.yaw);
 						actor.remember("talk.seat", actor.yaw + body);
+
+						if (!actor.act.isEmpty()) {
+							this.work.put(key, actor.act);
+							actor.act("");
+						}
 					}
 				}
 			}
@@ -284,7 +293,7 @@ final class VoyageTalk {
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && actor.pose == Actor.Pose.STAND && (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen"))) {
+			if (actor != null && (actor.pose == Actor.Pose.STAND || actor.pose == Actor.Pose.SIT && actor.attentive) && (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen"))) {
 				actor.act(key.equals(say.speaker()) ? "talk" : "listen");
 			}
 		}
@@ -346,8 +355,12 @@ final class VoyageTalk {
 					actor.act("");
 				}
 
+				if (this.work.containsKey(key) && actor.act.isEmpty()) {
+					actor.act(this.work.get(key));
+				}
+
 				if ((actor.brain == null || actor.memory.containsKey("talk.seat")) && !actor.walking() && actor.memory.containsKey("talk.yaw")) {
-					actor.yaw = (float) actor.memory("talk.yaw");
+					this.back(actor, (float) actor.memory("talk.yaw"));
 				}
 
 				actor.memory.remove("talk.yaw");
@@ -360,6 +373,21 @@ final class VoyageTalk {
 
 		if (ended && this.then != null) {
 			this.then.run();
+		}
+	}
+
+	/** Turns back to what it did before, unless something else has become of it meanwhile. */
+	private void back(Actor actor, float yaw) {
+		if (this.session.actor(actor.key) != actor || actor.walking() || actor.down() || this.session.talk != null && this.session.talk.with(actor.key)) {
+			return;
+		}
+
+		actor.yaw = Mth.approachDegrees(actor.yaw, yaw, 12.0F);
+
+		if (Math.abs(Mth.wrapDegrees(actor.yaw - yaw)) > 0.1F) {
+			this.session.after(1, () -> this.back(actor, yaw));
+		} else {
+			actor.yaw = yaw;
 		}
 	}
 }

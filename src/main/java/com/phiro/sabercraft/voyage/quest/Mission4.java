@@ -368,6 +368,7 @@ public final class Mission4 {
 				.goal("@stroud")
 				.enter(s -> {
 					Yard.shut(s);
+					Garrison.gone(s);
 
 					if (s.has("m4.stroud.talked")) {
 						Yard.alarm(s);

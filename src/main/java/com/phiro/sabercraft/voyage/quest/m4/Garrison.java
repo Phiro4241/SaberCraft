@@ -68,6 +68,15 @@ public final class Garrison {
 		}
 	}
 
+	/** All of them elsewhere: what comes now is only between a few. */
+	public static void gone(VoyageSession s) {
+		for (Actor actor : List.copyOf(s.actors())) {
+			if (actor.side == Actor.Side.ENEMY && !actor.key.equals("stroud")) {
+				s.dismiss(actor.key);
+			}
+		}
+	}
+
 	private static boolean called(VoyageSession s) {
 		return s.has("tmp.called.court") || s.has("tmp.called.yard");
 	}

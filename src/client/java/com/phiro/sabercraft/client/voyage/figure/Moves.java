@@ -55,6 +55,14 @@ final class Moves {
 			Acts.act(s, m);
 		}
 
+		if (m.addressed && s.v[Stance.LOOK] < 0.9F) {
+			// (Spoken to at work: the hands go on, the face comes up.)
+			s.v[Stance.LOOK] = 0.9F;
+			s.v[Stance.HEAD_PITCH] *= 0.25F;
+			s.v[Stance.HEAD_YAW] *= 0.25F;
+			s.v[Stance.GAZE_Y] *= 0.25F;
+		}
+
 		stoop(s, m, 1.0F);
 	}
 

@@ -97,7 +97,7 @@ public final class Bridge {
 
 	/** Tamsin has come after them, in her own time. */
 	public static void tamsin(VoyageSession s) {
-		Where stop = Where.map(675.6, 51.45, 477.9, -90.0F);
+		Where stop = Where.map(681.8, 51.45, 477.9, -90.0F);
 		Actor speeder = s.cast("m3.speeder.tamsin", "speeder:4", stop);
 		speeder.attentive = false;
 		Actor tamsin = s.cast("tamsin", stop);
@@ -105,9 +105,9 @@ public final class Bridge {
 		tamsin.hold("");
 
 		if (!s.restored()) {
-			Track track = Track.from(640.0, 52.0, 477.9).to(34, 664.0, 51.6, 477.9).to(26, 675.6, 51.45, 477.9);
+			Track track = Track.from(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9);
 			speeder.ride(track, null);
-			tamsin.ride(Track.from(640.0, 52.0, 477.9).to(34, 664.0, 51.6, 477.9).to(26, 675.6, 51.45, 477.9), null);
+			tamsin.ride(Track.from(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9), null);
 			s.sound("voyage.speeder_loop", stop.at(), 1.2F, 0.9F);
 		}
 	}

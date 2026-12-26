@@ -40,6 +40,8 @@ final class Motion {
 	float turn;
 	float look;
 	boolean led;
+	/** The player talks with it. */
+	boolean addressed;
 	boolean enemy;
 	/** What the right hand holds (or what goes with the act), and the left. */
 	Things.Thing right;
@@ -153,6 +155,12 @@ final class Motion {
 		this.t = t;
 		this.enemy = a.flag(VoyageActorsPayload.ENEMY);
 		this.led = a.flag(VoyageActorsPayload.LED);
+
+		if (this.addressed != a.flag(VoyageActorsPayload.ADDRESSED)) {
+			this.addressed = !this.addressed;
+			this.flow(0.4F);
+		}
+
 		String act = a.act();
 		String held = a.held();
 		boolean changed = false;

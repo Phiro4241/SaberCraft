@@ -153,7 +153,7 @@ public final class VoyagePlay {
 			for (String part : parts) {
 				String command = part.strip();
 
-				if (command.isEmpty()) {
+				if (command.isEmpty() || command.startsWith("#")) {
 					continue;
 				}
 

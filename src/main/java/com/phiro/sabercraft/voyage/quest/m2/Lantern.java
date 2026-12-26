@@ -417,7 +417,7 @@ public final class Lantern {
 	public static List<Film> films() {
 		Film light = Film.of("m2.light")
 				.stand(s -> Where.map(469.4, 132.0, 228.4, -160.0F))
-				.end(s -> Where.map(469.0, 132.0, 228.4, -150.0F))
+				.end(s -> Where.map(471.3, 132.0, 228.7, 149.0F))
 				.music("music.voyage_dawn")
 				// It wakes from mirror to mirror.
 				.shot(110, Point.at(467.0, 134.0, 224.0), Point.at(472.5, 133.6, 226.5), Point.at(467.4, 133.6, 224.2), Point.at(472.5, 133.2, 226.5))
@@ -430,7 +430,7 @@ public final class Lantern {
 				// It falls through the whole house.
 				.shot(120, Point.at(474.9, 126.6, 228.4), Point.at(472.5, 131.0, 226.5), Point.at(474.9, 126.6, 228.4), Point.at(472.5, 122.0, 226.5))
 				.without()
-				.shot(130, Point.at(467.4, 114.4, 229.4), Point.at(473.0, 114.0, 226.6), Point.at(468.6, 114.0, 228.8), Point.at(473.0, 113.2, 226.6))
+				.shot(130, Point.at(467.1, 114.5, 229.7), Point.at(473.0, 113.9, 226.6), Point.at(467.5, 114.4, 229.5), Point.at(473.0, 113.3, 226.6))
 				.without()
 				// Her hands find it before she does.
 				.shot(150, Point.at(471.5, 133.5, 228.2), Point.at(470.1, 133.3, 226.5), Point.at(471.2, 133.55, 227.9), Point.at(470.1, 133.45, 226.5))

@@ -446,6 +446,8 @@ public final class Actor {
 
 		float turn = Mth.clamp(Mth.wrapDegrees(goal - this.yaw), -70.0F, 70.0F);
 		this.headYaw = Mth.approachDegrees(this.headYaw, this.yaw + turn, degreesPerTick);
+		// (Looked for over the shoulder, further round than the neck goes: then up or down less as well.)
+		pitch *= Math.max(0.0F, Mth.cos((Mth.wrapDegrees(goal - this.yaw) - turn) * Mth.DEG_TO_RAD));
 		this.headPitch = Mth.approach(this.headPitch, Mth.clamp(pitch, -45.0F, 45.0F), degreesPerTick * 0.6F);
 	}
 

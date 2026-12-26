@@ -1750,7 +1750,7 @@ public final class VoyageSession {
 			int flags = (this.speaks(actor) ? VoyageActorsPayload.TALKS : 0) | (actor.side == Actor.Side.ENEMY ? VoyageActorsPayload.ENEMY : 0)
 					| (actor.side == Actor.Side.FRIEND ? VoyageActorsPayload.FRIEND : 0) | (actor.side == Actor.Side.WILD ? VoyageActorsPayload.WILD : 0)
 					| (!actor.safe && actor.health < actor.maxHealth ? VoyageActorsPayload.HURT : 0) | (actor.brain != null ? VoyageActorsPayload.LED : 0)
-					| (actor.solid ? VoyageActorsPayload.SOLID : 0);
+					| (actor.solid ? VoyageActorsPayload.SOLID : 0) | (actor.attentive && this.talk != null && this.talk.with(actor.key) ? VoyageActorsPayload.ADDRESSED : 0);
 			snaps.add(new VoyageActorsPayload.Snap(actor.id, (float) actor.x, (float) actor.y, (float) actor.z, actor.yaw, actor.headYaw, actor.headPitch, actor.pitch,
 					actor.roll, actor.moved, (byte) actor.pose.ordinal(), actor.act, (int) Math.max(0, this.ticks - actor.actSince), actor.held, (byte) actor.mark, flags,
 					actor.state, actor.progress, (byte) actor.react, (int) Math.min(2000, Math.max(0, this.ticks - actor.reactSince)), actor.reactYaw,

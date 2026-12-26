@@ -36,6 +36,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 			client.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
 		});
 		OsmaraMap.get().buildAll();
+		FilmWatch.init();
 
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()) {
