@@ -14,6 +14,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -576,6 +577,13 @@ public final class VoyageSession {
 
 		try {
 			run.run();
+		} catch (RuntimeException e) {
+			if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+				throw e;
+			}
+
+			// (One wrong step of a story must not end somebody's world: it goes on without that step.)
+			SaberCraft.LOGGER.error("Voyage: a step of {} went wrong", quest, e);
 		} finally {
 			this.current = before;
 		}

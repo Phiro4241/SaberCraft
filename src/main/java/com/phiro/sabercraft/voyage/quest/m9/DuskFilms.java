@@ -239,7 +239,7 @@ public final class DuskFilms {
 				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.at(708, 160, 104))
 				.free().without().fov(0.95, 1.0)
 				.at(0, s -> {
-					Actor falcon = s.actor("m9.falcon");
+					Actor falcon = s.actor("m9.falcon") != null ? s.actor("m9.falcon") : s.cast("m9.falcon", "falcon", Out.PAD);
 					falcon.state = 2;
 					falcon.ride(Track.from(712.0, 140.0, 99.0).to(40, 712.0, 150.0, 99.0).to(44, 724.0, 164.0, 122.0).bank(16.0).to(50, 700.0, 172.0, 176.0).bank(10.0).to(60, 640.0, 178.0, 250.0), null);
 					s.dismiss("corin");
