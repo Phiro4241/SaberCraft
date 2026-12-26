@@ -1,20 +1,27 @@
 package com.phiro.sabercraft.voyage.fight;
 
+import java.util.Comparator;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.voyage.Pits;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
-/** Phase 34: nobody has to stay in the water: whoever finds no way out of it stands where it was dry again. */
+/** Phase 34: nobody has to stay in the water, or at the bottom of a pit: whoever finds no way out stands where it was dry again. */
 final class Ashore {
 	/** Deeper than this it is no wading any more. */
 	private static final double DEEP = 0.6;
 	/** How long (ticks) one is left in the water where there is no edge to climb over, and where there is one. */
 	private static final int LOST = 130;
 	private static final int LAZY = 500;
+	/** How long (ticks) one lies at the bottom of a pit without a way up. */
+	private static final int PIT = 90;
 	/** How far off and how far above the water an edge may be. */
 	private static final int REACH = 9;
 	private static final double EDGE = 1.2;
@@ -34,6 +41,14 @@ final class Ashore {
 		double deep = player.getFluidHeight(FluidTags.WATER);
 
 		if (deep < DEEP) {
+			if (s.on(Where.PLANET) && Pits.holds(s.pos(), s.has("skill.leap"))) {
+				if (player.onGround() && ++d.wet % PIT == 0) {
+					back(s, player, d);
+				}
+
+				return;
+			}
+
 			if (player.onGround()) {
 				d.wet = 0;
 
@@ -51,9 +66,14 @@ final class Ashore {
 			return;
 		}
 
-		Where back = d.dry;
+		back(s, player, d);
+	}
 
-		if (back == null || !back.place().equals(s.place()) || !stands(s, player, back)) {
+	private static void back(VoyageSession s, ServerPlayer player, FightData d) {
+		Where dry = d.dry;
+		Where back = dry != null && dry.place().equals(s.place()) && stands(s, player, dry) ? dry : near(s, player);
+
+		if (back == null) {
 			return;
 		}
 
@@ -65,6 +85,16 @@ final class Ashore {
 				player.setAirSupply(player.getMaxAirSupply());
 			}
 		});
+	}
+
+	/** The nearest named place of the map (whoever came back into the game down there has stood nowhere else yet). */
+	private static @Nullable Where near(VoyageSession s, ServerPlayer player) {
+		if (!s.on(Where.PLANET)) {
+			return null;
+		}
+
+		return OsmaraMap.get().marks().stream().map(mark -> Where.of(mark.name())).filter(where -> !Pits.holds(where.at(), false) && s.near(where.at(), 64.0) && stands(s, player, where))
+				.min(Comparator.comparingDouble(where -> where.at().distanceToSqr(s.pos()))).orElse(null);
 	}
 
 	/** Whether one could stand there still. */

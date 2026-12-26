@@ -9,8 +9,10 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Pits;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
+import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Phase 34: how an actor that a {@link com.phiro.sabercraft.voyage.Brain} leads gets about: a step
@@ -345,7 +347,8 @@ public final class Body {
 				this.vz *= 0.4;
 				this.highest = Double.NaN;
 				this.falling = 0;
-				return false;
+				// (Down there is no way up again.)
+				return this.landed > 3.0 && a.place.equals(Where.PLANET) && Pits.holds(a.pos(), false);
 			}
 		}
 
