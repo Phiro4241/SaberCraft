@@ -253,7 +253,7 @@ public final class Films6 {
 				.at(0, Lamp::wenna)
 				.shot(110, Point.at(351.8, 86.0, 361.4), Point.at(358.6, 85.4, 361.0), Point.at(352.6, 85.9, 361.3), Point.at(358.8, 85.4, 361.0)).fov(0.86)
 				.show(10, s -> s.sound("voyage.fog_wind", null, 0.7F, 0.9F))
-				.shot(120, Point.at(357.6, 85.6, 358.2), Point.at(356.0, 85.2, 361.6), Point.at(357.9, 85.7, 358.0), Point.at(356.0, 85.25, 361.6)).fov(0.8)
+				.shot(120, Point.at(359.2, 85.5, 358.9), Point.at(356.1, 85.2, 361.5), Point.at(359.6, 85.6, 358.6), Point.at(356.1, 85.25, 361.5)).fov(0.8)
 				.at(20, Lamp::red);
 	}
 }
