@@ -648,6 +648,25 @@ public final class VoyagePlay {
 			});
 			case "walkto" -> this.server(s -> s.walk(s.actor(first), Where.map(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0), 0.0F), number(words, 5, 1.6), null));
 			case "fps" -> SaberCraft.LOGGER.info("PLAY fps {} actors drawn {}", this.context.computeOnClient(Minecraft::getFps), ActorScene.drawnForTest());
+			case "perf" -> {
+				// What a tick with its frame costs here (small window: what is counted is the work, not the painting without a graphics card).
+				this.window(true);
+				this.context.waitTicks(60);
+				long start = System.nanoTime();
+				long frames = 0L;
+
+				for (int i = 0; i < 100; i++) {
+					this.context.waitTick();
+					frames += this.context.computeOnClient(Minecraft::getFrameTimeNs);
+				}
+
+				double all = (System.nanoTime() - start) / 1.0E8;
+				double tick = this.world.getServer().computeOnServer(server -> server.getAverageTickTimeNanos() / 1.0E6);
+				SaberCraft.LOGGER.info("PLAY perf {}: tick with frame {} ms, server tick {} ms, frame {} ms, actors drawn {}, memory {} MB", first, String.format(Locale.ROOT, "%.1f", all),
+						String.format(Locale.ROOT, "%.2f", tick), String.format(Locale.ROOT, "%.1f", frames / 1.0E8), ActorScene.drawnForTest(),
+						(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
+				this.window(this.small);
+			}
 			case "sound" -> this.context.runOnClient(client -> SaberCraft.LOGGER.info("PLAY sound: music {}, engine {} ({} audible), around: {}", com.phiro.sabercraft.client.voyage.VoyageMusic.describe(),
 					com.phiro.sabercraft.client.music.StoryMusic.playing(), com.phiro.sabercraft.client.music.StoryMusic.audibleForTest(),
 					com.phiro.sabercraft.client.voyage.VoyageAmbience.describe()));

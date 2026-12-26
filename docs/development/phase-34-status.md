@@ -1,0 +1,46 @@
+# Phase 34: Chapter 2
+
+Built on `main` after Phase 33 (merge commit `a5953bd`). No release, no tag, nothing published, nothing merged. **This page keeps the story to itself**: no plot, no characters, no twists. Whoever wants to know more finds it in the game.
+
+## 1. What there is
+
+- **Chapter 2 is playable from its first to its last page**: ten main missions, six side stories, an epilogue, and a world that goes on after it. It continues chapter 1 and knows what was decided there. Who never played chapter 1 is asked three questions instead.
+- **An open planet** (a dimension of its own, `sabercraft:osmara`) with a harbour town, an upper town, a village, a lighthouse, a cove, ruins, wrecks, caves, farms and open land, with days, nights, tides and weather, residents with days of their own, animals, small events, traders, games, races, finds and places nobody mentions.
+- **Ways of playing**: saber and Force (new abilities and techniques, learnt in the story), companions, a speeder, a boat, a fighter, gun turrets, climbing, sneaking, puzzles, searches, talks with several ways, minigames, defence and rescue.
+- **Bosses** with phases, openings and arenas of their own.
+- **Main menu and chart**: both chapters are chosen from the title screen or the menu (**I**); a holographic chart with journal, travel and finds (**M**).
+- Everything in German and English; the player is called by their own Minecraft name.
+
+## 2. How it is built
+
+**No new blocks, items or entity types are registered**, as in every phase before.
+
+| Part | Where | How |
+| --- | --- | --- |
+| The planet | `planet/` | A code map (`OsmaraMap`: terrain, buildings, props, marks) is computed once in the background and fills the chunks of the dimension (`ChunkStatusTasksMixin`). Nothing is generated on the server thread; the first way in waits behind a film. |
+| Its materials | `planet/OsmaraBlocks`, `client/planet` | States of vanilla blocks that never occur otherwise (note blocks and a few families) get other models, only in this dimension. Worlds and resource packs outside stay as they were. |
+| Props | `planet/prop`, `client/planet/prop` | Furniture, machines and ships are meshes baked into the chunks; barriers and thin layers below them collide with what they look like (`BlockStateBaseMixin`). |
+| People, animals, ships | `voyage/Actor`, `client/voyage/ActorScene` | "Actors": the server decides, tells the client 10 times a second what is near, and the client draws. They are no entities. |
+| The story | `voyage/Quest`, `voyage/quest/` | Quests are lists of stages with a beginning, goals and an end; each stage is a checkpoint. |
+| Films | `voyage/Film`, `client/voyage/FilmPlayer` | Written as shots, cues and lines. Skipped only with Space and Escape. |
+| Words | `assets/sabercraft/voyage/*.txt` | Every line stands there in German and English, side by side. |
+| Combat and Force | `voyage/fight`, `voyage/force` | On top of the mod's own saber (its styles, guard and dash). |
+| Sound and music | `tools/synth_voyage*.py`, `tools/voyage_audio` | Written and synthesized for this chapter; nothing sampled, no film music. |
+
+**Hooks in what existed before** are small: the places that asked `Story` whether a story is running now ask `Stories` (either chapter). Chapter 1's own code is unchanged apart from a few members that became visible for reuse.
+
+**Saves.** Chapter 1 keeps its file; chapter 2 has its own beside it (`<uuid>.ch2.json`). Chapter 1's file is only read (what was decided), never changed. The player's own items wait in the same way as in chapter 1. Both chapters can be begun again, and every mission of chapter 2 that was finished can be played once more without touching the story's file.
+
+## 3. Tests
+
+Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `VoyagePlay`): they walk, talk, choose, fight, fly, solve, fall, quit in the middle, come back and check what is known afterwards. The scripts stand in `src/gametest/resources/assets/sabercraft-gametest/play/`.
+
+- `VOYAGE_PLAY=all` plays all of them (hours), `VOYAGE_PLAY=name,name` some; without it a short choice runs, as in CI.
+- `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
+- `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
+
+RESULTS
+
+## 4. Not tested, and known limits
+
+LIMITS

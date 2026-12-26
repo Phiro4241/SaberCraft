@@ -376,7 +376,7 @@ public final class Mission4 {
 					} else {
 						Yard.behindGlass(s);
 						s.cast("elin", Yard.STAIR.step(-0.9, 0.0, 0.1));
-						s.cast("stroud", Where.of("fort.yard").facing(-90.0F));
+						s.cast("stroud", Yard.CAPTAIN);
 						s.film("m4.alarm", after -> {
 							Yard.alarm(after);
 							after.talk("m4.stroud", () -> Yard.fight(after, 1), "stroud", "elin");

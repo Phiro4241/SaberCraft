@@ -113,10 +113,10 @@ public final class Films4 {
 					s.showNow("fort.gate.half", true);
 					s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.6F);
 				})
-				.shot(120, Point.at(401.4, 106.5, 109.9), Point.near("stroud", 0.0, 1.5, 0.0), Point.at(401.0, 106.6, 110.6), Point.near("stroud", 0.0, 1.7, 0.0))
+				.shot(126, Point.at(411.6, 106.5, 107.0), Point.near("stroud", 0.0, 1.5, 0.0), Point.at(411.0, 106.6, 107.8), Point.near("stroud", 0.0, 1.7, 0.0))
 				.at(0, s -> {
-					Actor captain = s.cast("stroud", Where.map(392.0, 106.0, 112.5, -90.0F));
-					s.walk(captain, Where.of("fort.yard").facing(-90.0F), 1.6, null);
+					Actor captain = s.cast("stroud", Where.map(393.6, 106.0, 112.5, -90.0F));
+					s.walk(captain, Yard.CAPTAIN, 2.5, null);
 				})
 				.say(34, "stroud", "m4.alarm.3")
 				.radio(74, "hale", "m4.alarm.4")

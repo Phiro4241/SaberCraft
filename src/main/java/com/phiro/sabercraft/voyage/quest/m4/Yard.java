@@ -16,6 +16,8 @@ import com.phiro.sabercraft.voyage.fight.HammerCaptain;
 public final class Yard {
 	/** Where the player comes up from the cells. */
 	public static final Where STAIR = Where.map(415.6, 106.0, 108.0, 75.0F);
+	/** Where he stops and talks: before the barriers, near enough to see his face. */
+	public static final Where CAPTAIN = Where.map(407.6, 106.0, 110.2, -105.0F);
 	private static final Vec3 MIDDLE = Where.of("fort.yard.middle").at();
 	/** How long he can hold it (ticks): Elin counts to a hundred meanwhile. */
 	private static final int HOLDS = 1720;
@@ -50,7 +52,7 @@ public final class Yard {
 
 	/** The captain, ready to fight from that phase on. */
 	public static void fight(VoyageSession s, int phase) {
-		Actor actor = s.cast("stroud", phase == 1 ? Where.of("fort.yard").facing(-90.0F) : Where.map(402.0, 106.0, 112.0, -90.0F));
+		Actor actor = s.cast("stroud", phase == 1 ? CAPTAIN : Where.map(402.0, 106.0, 112.0, -90.0F));
 		HammerCaptain captain = new HammerCaptain(s, actor);
 		s.data(Holder.class, Holder::new).captain = captain;
 

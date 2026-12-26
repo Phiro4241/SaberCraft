@@ -37,7 +37,8 @@ public class VoyageGameTest implements FabricClientGameTest {
 		});
 		OsmaraMap.get().buildAll();
 
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()) {
 			context.waitTicks(20);
 			VoyagePlay play = new VoyagePlay(context, world);
 			List<String> failures = new ArrayList<>();
