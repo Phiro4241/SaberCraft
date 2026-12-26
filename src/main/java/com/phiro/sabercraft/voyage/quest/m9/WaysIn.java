@@ -397,6 +397,11 @@ public final class WaysIn {
 			Companions.follow(s, "tamsin");
 		}
 
+		if (rope.fell && hall(s) && s.every("m9.hall", 60)) {
+			// (They hear where one is: nobody waits upstairs for somebody who is downstairs.)
+			Fights.raise(s, "gallery");
+		}
+
 		// The moment one of them falls, she sees to the other.
 		if (!rope.together && left.down() != right.down()) {
 			rope.together = true;
