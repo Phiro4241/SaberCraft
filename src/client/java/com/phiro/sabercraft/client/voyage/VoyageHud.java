@@ -306,7 +306,7 @@ public final class VoyageHud implements HudElement {
 		}
 
 		// (Large words have the picture for themselves.)
-		float strong = title == null ? 1.0F : 1.0F - in(title, partial, 16.0F);
+		float strong = title == null ? 1.0F : Math.max(1.0F - 2.0F * in(title, partial, 16.0F), 0.0F);
 		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
 		ink.push().pale(strong);
 		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
@@ -369,7 +369,7 @@ public final class VoyageHud implements HudElement {
 
 		// (Not across large words.)
 		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
-		float strong = across ? 1.0F - in(title, partial, 16.0F) : 1.0F;
+		float strong = across ? Math.max(1.0F - 2.0F * in(title, partial, 16.0F), 0.0F) : 1.0F;
 		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F) * strong, time);
 	}
 
