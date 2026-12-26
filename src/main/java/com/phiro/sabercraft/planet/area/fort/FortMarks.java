@@ -39,8 +39,8 @@ final class FortMarks {
 
 		c.mark("fort.barracks", 408.5, 112, 94.6, 180);
 		c.mark("fort.mess", 409.4, 106, 95.0, 180);
-		c.mark("fort.mess.seat", 405.6, 106.45, 89.35, 180);
-		c.mark("fort.mess.seat.2", 409.6, 106.45, 91.65, 0);
+		c.mark("fort.mess.seat", 405.6, 106.0, 89.35, 180);
+		c.mark("fort.mess.seat.2", 409.6, 106.0, 91.65, 0);
 		c.mark("fort.mess.fire.seat", 412.4, 106.44, 92.8, -40);
 		c.mark("fort.store", 395.5, 106, 95.2, 180);
 		c.mark("fort.armoury", 390.4, 106, 118.4, 90);
@@ -70,7 +70,7 @@ final class FortMarks {
 
 		c.mark("fort.elin", 433.0, 99, 113.4, 90);
 		c.mark("fort.elin.door", 425.5, 99, 112.5, -90);
-		c.mark("fort.elin.bed", 432.0, 99.42, 109.6, 90);
+		c.mark("fort.elin.bed", 432.0, 99.12, 109.6, 90);
 		c.mark("fort.elin.wall", 432.5, 99, 115.4, 0);
 		c.mark("fort.question", 388.0, 99, 112.6, 90);
 		c.mark("fort.evidence", 393.0, 99, 104.6, 90);
