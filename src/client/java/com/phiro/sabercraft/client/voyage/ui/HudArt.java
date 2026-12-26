@@ -368,6 +368,11 @@ public final class HudArt {
 		ink.pop();
 	}
 
+	/** How wide a line may be that has the foot of the goals beside it, from the left edge of the picture; 0: they are not in its way. */
+	public static float beside(Ink ink, float top, float wide) {
+		return top - 2.0F < goalsFoot && ink.width / 2.0F + wide / 2.0F + 6.0F > goalsLeft && wide + 14.0F > goalsLeft ? goalsLeft - 14.0F : 0.0F;
+	}
+
 	/** A line low in the picture: a hint, or a thought. {@code lift}: how much higher than usual. */
 	public static void low(Ink ink, String words, float in, float lift) {
 		float half = SheetHud.wide(ink, words) / 2.0F + 6.0F;

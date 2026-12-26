@@ -28,6 +28,7 @@ public final class SheetHud implements HudElement {
 	private static float shown;
 	/** How far the low lines make way for the one the game itself writes there (the name of a room, of a thing taken in hand). */
 	private static float raise;
+	private static float narrow;
 	/** Whether the thought has gone over the crosshair: it stays there then, instead of jumping back. */
 	private static boolean over;
 
@@ -122,16 +123,27 @@ public final class SheetHud implements HudElement {
 		return over ? ink.height / 2.0F - 44.0F : 0.0F;
 	}
 
+	/** Lets what stands low in the picture be no wider than this for now; 0: as wide as always. */
+	public static void narrow(float wide) {
+		narrow = wide;
+	}
+
+	/** How wide such a line may be. */
+	private static float most(Ink ink) {
+		float most = Math.min(320.0F, ink.width * 0.74F);
+		return narrow > 0.0F ? Math.min(most, Math.max(narrow, 150.0F)) : most;
+	}
+
 	/** How much room such a line takes. */
 	public static float high(Ink ink, String words) {
-		return ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT).size() * 10.0F + 16.0F;
+		return ink.split(words, most(ink), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
 	/** How wide such a line is, at its longest row. */
-	static float wide(Ink ink, String words) {
+	public static float wide(Ink ink, String words) {
 		float w = 0.0F;
 
-		for (String row : ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT)) {
+		for (String row : ink.split(words, most(ink), Ink.TEXT)) {
 			w = Math.max(w, ink.width(row, Ink.TEXT));
 		}
 
@@ -145,7 +157,7 @@ public final class SheetHud implements HudElement {
 
 	/** A line low in the picture, on a breath of dark glass. */
 	static void thought(Ink ink, String words, float in) {
-		float wide = Math.min(320.0F, ink.width * 0.74F);
+		float wide = most(ink);
 		List<String> rows = ink.split(words, wide, Ink.TEXT);
 		float w = wide(ink, words);
 		float h = rows.size() * 10.0F;

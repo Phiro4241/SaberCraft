@@ -451,7 +451,6 @@ public final class VoyageHud implements HudElement {
 	/** A line low in the picture, over those that are there already. */
 	private static void low(GameInk ink, String words, float in) {
 		// (Not across what the use key does now, nor across the words at the crosshair: over both then.)
-		float high = SheetHud.high(ink, words);
 		float under = prompted ? 36.0F : com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 24.0F : -100.0F;
 
 		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
@@ -459,13 +458,17 @@ public final class VoyageHud implements HudElement {
 			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F) + SheetHud.overHigh(ink));
 		}
 
+		// (In a small window a long list of what is to be done leaves less room.)
+		SheetHud.narrow(HudArt.beside(ink, SheetHud.top(ink, words) - lift, SheetHud.wide(ink, words)));
+
 		// (Three of them at once reach up to where a title stands: it makes way for what is said.)
 		if (title != null && SheetHud.top(ink, words) - lift < ink.height * 0.24F + 38.0F) {
 			title.age = Math.max(title.age, title.length - Math.min(16, title.age));
 		}
 
 		HudArt.low(ink, words, in, lift);
-		lift += high;
+		lift += SheetHud.high(ink, words);
+		SheetHud.narrow(0.0F);
 	}
 
 	private static void passing(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
