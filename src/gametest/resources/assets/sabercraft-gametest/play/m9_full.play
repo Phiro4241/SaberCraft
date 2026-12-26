@@ -58,7 +58,7 @@ at 664.4 158 75.2 20 10; wait 10; use m9.photo; wait 10; through
 at 670.6 158 74 100 5; until tmp.m9.tea 10
 wait 60; shot mFa_8; next; answer 1; through 2 2 1 1 1 1 1 1
 until at:m9.light 10
-wait 220; shot mFa_9; through 2 2 1 2 1
+wait 40; draw; heard 40; wait 20; shot mFa_9; through 2 2 1 2 1
 until at:m9.core 20
 shots mFa_core 1
 until at:m9.choice 20

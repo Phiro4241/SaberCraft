@@ -1318,6 +1318,8 @@ public final class VoyagePlay {
 			if (this.<Boolean>compute(VoyageSession::failing)) {
 				idle = -1;
 
+				SaberCraft.LOGGER.info("PLAY fell at {}: {}", this.<String>compute(s -> s.player().position().toString()), this.<String>compute(VoyageBot::tally));
+
 				if (++falls == 3) {
 					this.command("easy");
 				}

@@ -86,6 +86,7 @@ public final class Ring {
 					taken(s);
 					sits(s);
 					RingDuelist him = duel(s, new RingDuelist(s, jorin(s, "jorin", 365.4)), 1);
+					helps(s, him, "help.m10.hunter");
 					him.film(2, "m10.hush").turn(2, VoyageSession::next);
 					him.begin(s, "who.jorin");
 				})
