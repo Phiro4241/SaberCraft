@@ -76,6 +76,8 @@ public final class VoyageSession {
 	private int ticks;
 	boolean dirty = true;
 	private boolean unsaved;
+	/** Which quest made a change of the world that does not last. */
+	private final Map<String, String> shownBy = new HashMap<>();
 	private boolean worldDirty = true;
 
 	@Nullable VoyageTalk talk;
@@ -264,9 +266,10 @@ public final class VoyageSession {
 		this.set("w." + overlay, on);
 	}
 
-	/** A change to the world that a stage makes and that is gone when it begins again. */
+	/** A change to the world that a stage makes and that is gone when it begins again, and once its quest is over. */
 	public void showNow(String overlay, boolean on) {
 		this.set("tmp.w." + overlay, on);
+		this.shownBy.put(overlay, this.current);
 		this.worldDirty = true;
 	}
 
@@ -475,6 +478,11 @@ public final class VoyageSession {
 		}
 
 		this.release(quest);
+
+		// (The light of its last film does not shine into the next story.)
+		if (this.shownBy.entrySet().removeIf(shown -> shown.getValue().equals(quest) && this.progress.flags.remove("tmp.w." + shown.getKey()))) {
+			this.worldDirty = true;
+		}
 
 		if (!q.secret) {
 			CompoundTag tag = new CompoundTag();
