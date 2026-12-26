@@ -62,7 +62,7 @@ final class SkyStair {
 
 			for (int xx = x - 1; xx <= x + 1; xx++) {
 				if (step) {
-					c.set(xx, y, z, g.random(xx, z + y, 951) < 0.12 ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.MASONRY.stairs(dir > 0 ? Direction.SOUTH : Direction.NORTH));
+					c.set(xx, y, z, OsmaraBlocks.MASONRY.stairs(dir > 0 ? Direction.SOUTH : Direction.NORTH));
 				}
 
 				c.down(xx, y - 1, z, (px, py, pz) -> py > low - 3 - (px + pz) % 3 ? WALL.at(px, py, pz) : Make.SHELF.at(px, py, pz));

@@ -156,7 +156,7 @@ final class Homes {
 
 		MistKit.bed(c, "bed_wood", 504, first, 385, Direction.WEST, 11, "house1.bed");
 		c.prop("bed_bunk", 511.6, first, 381.1, 0, 3);
-		c.prop("bed_child", 509.8, first, 380.8, 0, 4);
+		c.prop("bed_child", 508.9, first, 386.2, 90, 4);
 		c.prop("cradle", 505.0, first, 383.4, 30, 2);
 		MistKit.against(c, "wardrobe", 506, first, 386, Direction.NORTH, 2);
 		c.prop("rug_round", 508.4, first, 383.8, 0, 1);

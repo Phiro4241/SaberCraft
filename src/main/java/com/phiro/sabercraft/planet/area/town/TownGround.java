@@ -242,7 +242,8 @@ final class TownGround {
 
 	/** The great stair to the upper town: up beside the wall over the square, round the view terrace, through the west gate. */
 	private static void upperStairs(Canvas c) {
-		int[][] way = {{265, SQUARE, 238}, {258, G + 5, 238}, {258, G + 9, 229}, {247, G + 13, 229}, {247, UPPER, 238}, {236, UPPER, 238}};
+		// (Each flight begins only past the landing: nobody who comes up the one before runs into its steps from the side.)
+		int[][] way = {{265, SQUARE, 238}, {258, G + 5, 238}, {258, G + 5, 236}, {258, G + 9, 229}, {256, G + 9, 229}, {247, G + 13, 229}, {247, G + 13, 231}, {247, UPPER, 238}, {236, UPPER, 238}};
 
 		for (int i = 0; i + 1 < way.length; i++) {
 			int low = Math.min(way[i][1], way[i + 1][1]);
@@ -250,16 +251,12 @@ final class TownGround {
 		}
 
 		Building.stairs(c, OsmaraBlocks.MASONRY, WALLS, null, 5, way);
-		// Trodden hollow in the middle.
-		hollow(c, 256, 87, 229, 265, 96, 238, OsmaraBlocks.MASONRY.stairs, 238, true);
-		hollow(c, 257, 91, 229, 259, 96, 237, OsmaraBlocks.MASONRY.stairs, 258, false);
-		hollow(c, 249, 95, 229, 257, 100, 229, OsmaraBlocks.MASONRY.stairs, 229, true);
 
 		// Landings paved with something from a ship's floor.
 		for (int x = 256; x <= 260; x++) {
 			for (int z = 227; z <= 240; z++) {
-				if (c.isAir(x, G + 5, z) && z >= 238 || z <= 230 && c.isAir(x, G + 9, z)) {
-					c.set(x, (z >= 238 ? G + 5 : G + 9) - 1, z, x > 256 && x < 260 && Noise.hash(x, 4, z, 47) < 0.85F ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.QUAY_BLOCK);
+				if (c.isAir(x, G + 5, z) && z >= 236 || z <= 231 && c.isAir(x, G + 9, z)) {
+					c.set(x, (z >= 236 ? G + 5 : G + 9) - 1, z, x > 256 && x < 260 && Noise.hash(x, 4, z, 47) < 0.85F ? OsmaraBlocks.TILES_FLOOR : OsmaraBlocks.QUAY_BLOCK);
 				}
 			}
 		}
@@ -292,23 +289,6 @@ final class TownGround {
 		viewTerrace(c);
 		catStairs(c);
 		westGate(c);
-	}
-
-	/** Slabs instead of stairs along the middle line, here and there. */
-	private static void hollow(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, net.minecraft.world.level.block.Block stair, int line, boolean alongX) {
-		for (int x = x0; x <= x1; x++) {
-			for (int z = z0; z <= z1; z++) {
-				if (Math.abs((alongX ? z : x) - line) > 1) {
-					continue;
-				}
-
-				for (int y = y0; y <= y1; y++) {
-					if (c.get(x, y, z).is(stair) && Noise.hash(x, y, z, 48) < ((alongX ? z : x) == line ? 0.85F : 0.3F)) {
-						c.set(x, y, z, OsmaraBlocks.MASONRY.slab());
-					}
-				}
-			}
-		}
 	}
 
 	/** A small place to look over the harbour, on vaults over the first landing. */
@@ -354,7 +334,6 @@ final class TownGround {
 	private static void catStairs(Canvas c) {
 		TownKit.open(c, 247, G + 8, 241, 256, 242);
 		Building.stairs(c, OsmaraBlocks.QUAY, OLD_WALLS, null, 2, new int[] {256, G + 5, 242}, new int[] {247, UPPER, 242});
-		hollow(c, 247, G + 5, 241, 256, UPPER, 242, OsmaraBlocks.QUAY.stairs, 300, true);
 		c.fill(256, G + 1, 243, 261, G + 4, 243, OLD_WALLS);
 		c.fill(249, G + 5, 243, 256, G + 7, 243, OLD_WALLS);
 		c.set(257, G + 5, 243, OsmaraBlocks.QUAY.wall);

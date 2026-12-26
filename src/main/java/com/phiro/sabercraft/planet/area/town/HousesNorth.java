@@ -221,6 +221,8 @@ final class HousesNorth {
 		Building.door(c, Door.HOOD, 248, y, 226, S, s, 1);
 		Building.window(c, Window.WIDE, 252, y + 1, 226, S, s, 2);
 		Building.window(c, Window.SMALL, 255, y + 1, 226, S, s, 3);
+		// (No sills there: the last steps of the great stair pass right under these windows.)
+		c.clear(251, y, 227, 255, y, 227);
 		Building.window(c, Window.BAY_SMALL, 257, y + 1, 220, E, s, 4);
 		Building.window(c, Window.SHUTTERED, 257, y + 1, 224, E, s, 5);
 		Building.window(c, Window.SHUTTERED, 246, y + 1, 221, W, s, 6);

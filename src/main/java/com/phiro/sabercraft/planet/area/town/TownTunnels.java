@@ -53,7 +53,7 @@ final class TownTunnels {
 					if (side) {
 						c.set(x, h, z, BRICK.at(x, h, z));
 					} else if (h == y) {
-						c.set(x, h, z, Noise.hash(x, h, z, 363) < 0.35F ? OsmaraBlocks.QUAY.slab() : OsmaraBlocks.QUAY.stairs(N));
+						c.set(x, h, z, OsmaraBlocks.QUAY.stairs(N));
 						c.set(x, h - 1, z, OsmaraBlocks.QUAY_BLOCK);
 					} else if (h <= y + 3 || i < 4) {
 						c.set(x, h, z, TownKit.AIR);
