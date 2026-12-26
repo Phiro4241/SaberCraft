@@ -321,8 +321,11 @@ public final class Puffs {
 			}
 
 			if (p.flat) {
-				du.set(size, 0.0F, 0.0F);
-				dv.set(0.0F, 0.0F, -size);
+				float turn = (p.roll + p.spin * partial) * Mth.DEG_TO_RAD;
+				float c = Mth.cos(turn) * size;
+				float s = Mth.sin(turn) * size;
+				du.set(c, 0.0F, s);
+				dv.set(s, 0.0F, -c);
 			} else if (p.stretch > 0.0F) {
 				dv.set((float) p.vx, (float) p.vy, (float) p.vz).mul(p.stretch * 0.5F);
 

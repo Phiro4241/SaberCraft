@@ -34,7 +34,7 @@ public final class AirEffects {
 		VoyageEffects.add("saltburst", AirEffects::saltburst);
 		VoyageEffects.add("glow", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.7, size * 1.1).life(34).in(9).colour(0xFFD9A0).alpha(0.9));
 		// (Light from far below that shines through the top of the fog.)
-		VoyageEffects.add("deeplight", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().flat().size(size * 0.8, size).life(90).in(40).colour(0x6FE6D8).alpha(0.75));
+		VoyageEffects.add("deeplight", AirEffects::deeplight);
 		VoyageEffects.add("ring", (level, at, size) -> Puffs.add(at, EffectsTiles.RING).light().size(size * 0.2, size * 1.8).life(24).in(2).colour(0xBFEFE6).alpha(0.8));
 		VoyageEffects.add("lampflare", AirEffects::lampflare);
 		VoyageEffects.add("glint", AirEffects::glint);
@@ -44,6 +44,16 @@ public final class AirEffects {
 		VoyageEffects.add("bubble", AirEffects::bubbles);
 		VoyageEffects.add("fogpuff", AirEffects::fogpuff);
 		VoyageEffects.add("shockwave", AirEffects::shockwave);
+	}
+
+	/** A great light far below: many soft shines on each other, each turned a little further, so that no corner is left. */
+	private static void deeplight(ClientLevel level, Vec3 at, double size) {
+		int n = 18;
+
+		for (int i = 0; i < n; i++) {
+			double wide = size * (0.35 + 0.65 * i / (n - 1.0));
+			Puffs.add(at.add(0.0, i * 0.02, 0.0), EffectsTiles.DOT).light().flat().size(wide * 0.8, wide).life(90).in(40).turn(i * 37.0, i % 2 == 0 ? 0.12 : -0.12).colour(0x6FE6D8).alpha(0.09);
+		}
 	}
 
 	private static double spread(RandomSource random) {
