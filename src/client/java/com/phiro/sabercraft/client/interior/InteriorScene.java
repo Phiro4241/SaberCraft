@@ -418,7 +418,7 @@ public final class InteriorScene {
 			case GLASS -> RenderTypes.bannerPattern(ATLAS);
 			case HOLO -> RenderTypes.entityTranslucentEmissive(ATLAS);
 			// Phase 25: added light (see InteriorLight).
-			case LIGHT -> InteriorLight.TYPE;
+			case LIGHT -> InteriorLight.type();
 		};
 	}
 
