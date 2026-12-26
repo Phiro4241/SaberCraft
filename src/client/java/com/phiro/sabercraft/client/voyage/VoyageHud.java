@@ -529,7 +529,7 @@ public final class VoyageHud implements HudElement {
 			if (far || actor.distance < 8.0) {
 				String name = tag.getStringOr("name", "");
 				// (Somebody without a name only says it.)
-				String who = Script.has(name) ? VoyageClient.text(name).getString() : actor.def.name().isEmpty() ? "" : name(actor).getString();
+				String who = Script.has(name) && !name.contains(".tag.") ? VoyageClient.text(name).getString() : actor.def.name().isEmpty() ? "" : name(actor).getString();
 				low(ink, (who.isEmpty() ? "" : who + ": ") + VoyageClient.text(line.key).getString(), in);
 			}
 

@@ -18,6 +18,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
+import com.phiro.sabercraft.voyage.folk.Sight;
 
 /** Phase 34: the first mission, third part: down the old slip into the fog with a lamp, and back up. */
 public final class FogWalk {
@@ -129,7 +130,8 @@ public final class FogWalk {
 				.tick(s -> {
 					Actor pip = s.actor("pip");
 
-					if (pip != null && !s.talking() && !s.has("tmp.asked") && pip.distance(s.pos()) < 4.4 && Math.abs(pip.y - s.pos().y) < 3.0) {
+					if (pip != null && !s.talking() && !s.has("tmp.asked") && pip.distance(s.pos()) < 4.4 && Math.abs(pip.y - s.pos().y) < 3.0
+							&& Sight.clear(s, s.eye(), pip.eye())) {
 						s.set("tmp.asked");
 						s.talk("m1.pip.wreck", s::next, "pip");
 					} else if (pip != null && s.every("tmp.call", 260) && s.age() > 200) {

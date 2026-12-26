@@ -1741,9 +1741,12 @@ public final class VoyageSession {
 				continue;
 			}
 
-			if (!this.told.contains(actor.id) || !actor.look.equals(this.toldLook.get(actor.id))) {
+			// (Told again as soon as they look different or are called something else.)
+			String seen = actor.look + '\n' + actor.name;
+
+			if (!this.told.contains(actor.id) || !seen.equals(this.toldLook.get(actor.id))) {
 				this.told.add(actor.id);
-				this.toldLook.put(actor.id, actor.look);
+				this.toldLook.put(actor.id, seen);
 				defs.add(new VoyageActorsPayload.Def(actor.id, actor.key, actor.look, actor.name, actor.scale, actor.radius, actor.height));
 			}
 

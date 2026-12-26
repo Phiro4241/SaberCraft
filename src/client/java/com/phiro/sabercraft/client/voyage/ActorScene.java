@@ -73,7 +73,10 @@ public final class ActorScene {
 			DEFS.put(def.id(), def);
 			ActorView known = ACTORS.get(def.id());
 
-			if (known != null && !known.def.equals(def)) {
+			if (known != null && known.def.named(def.name()).equals(def)) {
+				// (Only called something else now: they go on with what they do.)
+				known.def = def;
+			} else if (known != null) {
 				ACTORS.remove(def.id());
 			}
 		}

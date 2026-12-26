@@ -46,6 +46,11 @@ public record VoyageActorsPayload(BlockPos origin, long time, List<Def> defs, Li
 			buf.writeFloat(this.radius);
 			buf.writeFloat(this.height);
 		}
+
+		/** The same actor under another name. */
+		public Def named(String other) {
+			return new Def(this.id, this.key, this.look, other, this.scale, this.radius, this.height);
+		}
 	}
 
 	/**

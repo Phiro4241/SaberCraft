@@ -58,7 +58,7 @@ until at:m1.wreck 10
 die; wait 20
 expect at:m1.wreck
 at 351 ~61 259 90 -5; wait 20
-tp town.basin.ship 2.4 0 0; look @pip; heard 10; shot m1_pip; through 1 1 1 1
+at 336.6 68 257.9 180 15; look @pip; heard 10; shot m1_pip; through 1 1 1 1
 until at:m1.back 15
 at 351 ~61 259 0 0; wait 40
 at 353 ~62 266 0 0; wait 40; shot m1_back

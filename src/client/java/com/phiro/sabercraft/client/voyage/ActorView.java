@@ -13,7 +13,8 @@ public final class ActorView {
 	private static final Actor.Pose[] POSES = Actor.Pose.values();
 
 	public final int id;
-	public final VoyageActorsPayload.Def def;
+	/** Who it is (told again when it is called something else). */
+	public VoyageActorsPayload.Def def;
 	/** The model's name and what stands after its colon. */
 	public final String model;
 	public final String variant;
