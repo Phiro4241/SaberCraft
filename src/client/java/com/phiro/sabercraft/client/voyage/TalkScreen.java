@@ -222,7 +222,8 @@ public final class TalkScreen extends Screen {
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 		Vec3 at = corner.add(to.x, to.y + to.face(), to.z);
 		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(1.0F);
-		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : client.player.getEyePosition());
+		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : com.phiro.sabercraft.client.voyage.vehicle.Seat.sits()
+				? client.player.getEyePosition().subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0) : client.player.getEyePosition());
 		wanted = close(way.length());
 
 		if (way.horizontalDistanceSqr() < 0.04) {

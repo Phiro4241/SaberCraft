@@ -486,7 +486,14 @@ public final class Mission4 {
 					s.after(60, () -> s.talk("m4.halt", "elin"));
 				})
 				.talk("elin", "m4.halt")
-				.until("m4.halted");
+				.tick(s -> {
+					if (s.has("m4.halted") && !s.talking() && !s.has("tmp.home")) {
+						// (A moment longer; then somebody carries somebody home.)
+						s.set("tmp.home");
+						s.after(24, () -> s.fade(26, 34, 26, ""));
+						s.after(54, s::next);
+					}
+				});
 
 		quest.stage("home")
 				.at("falcon:hold")
@@ -496,9 +503,14 @@ public final class Mission4 {
 				.goal("@dax")
 				.enter(s -> {
 					ruined(s);
+
+					if (!s.restored()) {
+						s.tp(Where.of("falcon:hold"));
+					}
+
 					s.cast("elin", Where.of("falcon:hold").step(-0.8, 0.0, 0.2));
 					s.cast("dax", "falcon:hold.table");
-					s.after(30, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", VoyageSession::next)), "dax", "elin"));
+					s.after(44, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", VoyageSession::next)), "dax", "elin"));
 				});
 
 		quest.stage("night")
