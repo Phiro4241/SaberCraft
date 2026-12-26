@@ -364,15 +364,21 @@ public final class FindModels {
 	/** A flame as large as a hand behind the glass of a lamp. Zero: the middle of the lamp's head. */
 	private static void flame(MeshBuilder b, float time) {
 		float f = 0.92F + 0.08F * (float) Math.sin(time * 11.0F) * (float) Math.sin(time * 4.7F);
-		float lean = 0.012F * (float) Math.sin(time * 3.1F);
 		b.layer(Layer.GLOW).fullBright().fit(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE);
-		b.colour(shade(0xFF9A3C, 0.8F * f));
-		b.can(new Vector3f(0.0F, -0.10F, 0.0F), new Vector3f(lean, 0.06F, 0.0F), 0.018F, 0.040F, 7, 1.0F, true, false);
-		b.can(new Vector3f(lean, -0.04F, 0.0F), new Vector3f(lean, 0.15F * f, 0.0F), 0.040F, 0.002F, 7, 1.0F, false, false);
-		b.colour(shade(0xFFF0C0, f));
-		b.can(new Vector3f(0.0F, -0.105F, 0.0F), new Vector3f(lean, 0.15F * f, 0.0F), 0.046F, 0.004F, 6, 1.0F, true, false);
-		shine(b, EffectsTiles.DOT, 0.0F, 0.0F, 0.0F, 0.85F, shade(0xFFB860, 0.55F * f), 0.0F);
-		shine(b, EffectsTiles.DOT, 0.0F, 0.0F, 0.0F, 0.32F, shade(0xFFE0A0, 0.8F * f), 0.0F);
+		// The panes of the lantern it stands in are dark in the model, so the light lies on them: brightest below, where the flame is.
+		int[] bands = {0xFFE9B4, 0xFFF2CC, 0xFFDC98, 0xFFC26C, 0xEFA24C, 0xD48238};
+		float high = 0.332F / bands.length;
+
+		for (int i = 0; i < bands.length; i++) {
+			float r0 = 0.136F + 0.027F * i / bands.length;
+			float r1 = 0.136F + 0.027F * (i + 1) / bands.length;
+			float beat = i < 3 ? f : 0.9F + (f - 0.9F) * 2.0F;
+			b.colour(shade(bands[i], beat));
+			b.can(new Vector3f(0.0F, -0.17F + high * i, 0.0F), new Vector3f(0.0F, high, 0.0F), r0, r1, 12, 1.0F, false, false);
+		}
+
+		shine(b, EffectsTiles.DOT, 0.0F, 0.0F, 0.0F, 0.95F, shade(0xFFB860, 0.6F * f), 0.0F);
+		shine(b, EffectsTiles.DOT, 0.0F, 0.0F, 0.0F, 0.45F, shade(0xFFE0A0, 0.8F * f), 0.0F);
 		b.layer(Layer.SOLID).worldLight().white();
 	}
 

@@ -171,7 +171,7 @@ public final class Lamps implements Feature {
 		});
 	}
 
-	private record Built(Vec3 head) {
+	private record Built(String kind, Vec3 head) {
 	}
 
 	private static @Nullable Built built(Vec3 at) {
@@ -195,7 +195,7 @@ public final class Lamps implements Feature {
 						if (shine != null) {
 							double turn = Math.toRadians(prop.yaw());
 							nearest = off;
-							best = new Built(new Vec3(prop.x() - Math.sin(turn) * shine[1], prop.y() + shine[0], prop.z() + Math.cos(turn) * shine[1]));
+							best = new Built(kind, new Vec3(prop.x() - Math.sin(turn) * shine[1], prop.y() + shine[0], prop.z() + Math.cos(turn) * shine[1]));
 						}
 					}
 				}
@@ -205,7 +205,18 @@ public final class Lamps implements Feature {
 		return best;
 	}
 
+	/** How large the lantern is that the flame stands in, beside the one on a cairn. */
+	private static float scale(Vec3 at) {
+		Built built = built(at);
+		return built == null ? 1.0F : built.kind.startsWith("lamp_street") ? 1.18F : built.kind.startsWith("lamp_crook") ? 0.95F : 1.0F;
+	}
+
 	private static double @Nullable [] shine(String kind) {
+		if (kind.equals("cairn_lamp")) {
+			// (Its flame stands behind the glass; the light of the map may begin lower.)
+			return new double[] {1.72, 0.0, 12};
+		}
+
 		try {
 			return Building.shine(kind);
 		} catch (IllegalArgumentException none) {
@@ -259,6 +270,7 @@ public final class Lamps implements Feature {
 			fresh.attentive = false;
 			fresh.radius = 0.2F;
 			fresh.height = own ? 3.6F : 0.4F;
+			fresh.scale = own ? 1.0F : scale(mark.at());
 			fresh.state = burns ? 1 : 2;
 			s.asQuest("", () -> s.add(fresh));
 		} else {

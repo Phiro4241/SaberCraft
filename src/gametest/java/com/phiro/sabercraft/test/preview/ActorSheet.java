@@ -264,6 +264,7 @@ final class ActorSheet {
 		actor.held = f[2].equals("-") ? "" : f[2].isEmpty() ? actor.held : f[2];
 		actor.pose = f[3].isEmpty() ? actor.pose : Actor.Pose.valueOf(f[3]);
 		actor.progress = f.length > 12 ? n[7] : 0.0F;
+		actor.state = f.length > 14 ? Integer.parseInt(f[14]) : actor.state;
 		actor.yaw = n[3];
 		actor.head = n[3] + n[5];
 		actor.headPitch = n[6];
