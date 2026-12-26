@@ -231,6 +231,8 @@ final class Song extends RingDuelist {
 		if (tune.since == 34) {
 			Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", new Where(Where.PLANET, where, Where.look(where, new Vec3(Ring.X, Ring.Y, Ring.Z))), 1.0F);
 			kid.act("beckon");
+			// (A small light in a dark hall is seen from everywhere.)
+			kid.hold("lantern");
 			s.sound("voyage.children_far", where, 1.0F, 1.1F);
 			Fx.draw(s, "pulse", where.add(0.0, 0.8, 0.0), where.add(0.0, 0.8, 0.0), 1.2, 24, 0x9CD8FF);
 		} else if (tune.since == 34 + again / 2) {
@@ -248,6 +250,7 @@ final class Song extends RingDuelist {
 
 		if (tune.since > 34 && tune.since % 40 == 0) {
 			Fx.draw(s, "pulse", where.add(0.0, 0.9, 0.0), where.add(0.0, 0.9, 0.0), 1.0, 20, 0x9CD8FF);
+			s.effect("glow", where.add(0.0, 0.9, 0.0), 1.5);
 		}
 	}
 
