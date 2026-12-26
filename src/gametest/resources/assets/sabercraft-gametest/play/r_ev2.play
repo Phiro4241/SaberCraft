@@ -28,8 +28,10 @@ expect ev.cat.good
 at 280 88 285 -40
 wait 40
 event hide
-by evkid2 4 1
-wait 60
+# (They come running from round a corner, once from near, once from far.)
+wait 340
+by evkid2 3 1
+wait 30
 shot ev_hide_1
 talk evkid2
 through 1
@@ -38,8 +40,11 @@ wait 40
 by evkid1 1.6 0
 wait 30
 shot ev_hide_2
+# (All three have hidden: with one of them found it is not over, nor with two.)
+step seeks 1
 by evkid2 1.6 0
 wait 30
+step seeks 1
 by evkid3 1.6 0
 wait 30
 step won/talks 5

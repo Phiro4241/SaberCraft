@@ -271,7 +271,7 @@ public final class Happenings {
 			}
 		}
 
-		java.util.Collections.shuffle(all, new java.util.Random(s.time()));
+		java.util.Collections.shuffle(all, new java.util.Random(s.random.nextLong()));
 
 		for (int i = 0; i < Math.min(14, all.size()); i++) {
 			if (!Sight.seen(s, all.get(i).at())) {
@@ -280,6 +280,47 @@ public final class Happenings {
 		}
 
 		return life.crowd.door(s, near);
+	}
+
+	/** Places in the streets where somebody small can hide, first those that cannot be seen from that point. One can walk up to each. */
+	static List<Place> nooks(VoyageSession s, Life life, Vec3 from, double least, double most) {
+		List<Place> hidden = new ArrayList<>();
+		List<Place> open = new ArrayList<>();
+
+		for (Place place : corners()) {
+			double d = place.at().distanceTo(from);
+
+			if (d >= least && d <= most && Math.abs(place.at().y - from.y) < 9.0 && !Life.inside(place) && !life.isTaken(place) && reached(s, place)) {
+				(Sight.clear(s, from.add(0.0, 1.6, 0.0), place.at().add(0.0, 0.8, 0.0)) ? open : hidden).add(place);
+			}
+		}
+
+		java.util.Random random = new java.util.Random(s.random.nextLong());
+		java.util.Collections.shuffle(hidden, random);
+		java.util.Collections.shuffle(open, random);
+		hidden.addAll(open);
+		return hidden;
+	}
+
+	/** Whether somebody can stand a step from it with nothing between. */
+	private static boolean reached(VoyageSession s, Place place) {
+		Vec3 at = place.at();
+
+		for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4.0;
+			Vec3 one = at.add(Math.sin(a) * 1.6, 0.0, Math.cos(a) * 1.6);
+			double floor = s.ways(place.where().place()).floor(one.x, one.y, one.z, 1.0);
+
+			if (!Double.isNaN(floor)) {
+				Vec3 on = new Vec3(one.x, floor, one.z);
+
+				if (s.ways(place.where().place()).straight(on, at) && Sight.clear(s, on.add(0.0, 1.6, 0.0), at.add(0.0, 0.9, 0.0))) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/** Of those marks one at that distance from the player (unseen, if that is asked), or null. */

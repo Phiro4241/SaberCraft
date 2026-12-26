@@ -188,6 +188,7 @@ public final class RideHud implements HudElement {
 		int a = Math.round(in * 255.0F);
 		graphics.fill(x - 7, y - 5, x + wide + 6, bottom + 1, a / 2 << 24 | INK);
 		graphics.fill(x + wide + 6, y - 5, x + wide + 7, bottom + 1, a << 24 | VoyageHud.LAMP);
+		com.phiro.sabercraft.client.voyage.ui.HudArt.taken(x - 7, y - 5, x + wide + 7, bottom + 1);
 
 		for (Object[] row : rows) {
 			int kx = x + keysWide;

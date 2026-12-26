@@ -12,6 +12,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -60,6 +63,14 @@ public final class TalkScreen extends Screen {
 	private static float closer;
 	private static float closerBefore;
 	private static float wanted;
+	/** So far off a face should be: from somebody nearer the view draws back, as far as there is room behind (blocks). */
+	private static final double FACE = 2.0;
+	private static final double MOST_BACK = 1.4;
+	private static float back;
+	private static float backBefore;
+	private static float backWanted;
+	/** How much too near they still are then (0 to 1): the picture does not close in on them as well. */
+	private static float tight;
 	private static int lines;
 
 	private TalkScreen() {
@@ -225,6 +236,8 @@ public final class TalkScreen extends Screen {
 		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : com.phiro.sabercraft.client.voyage.vehicle.Seat.sits()
 				? client.player.getEyePosition().subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0) : client.player.getEyePosition());
 		wanted = close(way.length());
+		backWanted = seat != null || com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() ? 0.0F : (float) behind(client, to, corner, way);
+		tight += (Mth.clamp((float) (1.7 - way.length() - backWanted) / 0.6F, 0.0F, 1.0F) - tight) * Math.min(1.0F, 0.14F * passed);
 
 		if (way.horizontalDistanceSqr() < 0.04) {
 			return;
@@ -242,11 +255,50 @@ public final class TalkScreen extends Screen {
 		return Mth.clamp((float) (far - 2.6) / 3.6F, 0.0F, 1.0F);
 	}
 
+	/** How far the view can draw back from somebody who stands right before one's eyes: not into a wall, nor into whoever stands behind. */
+	private static double behind(Minecraft client, ActorView from, Vec3 corner, Vec3 way) {
+		double far = way.length();
+		double least = Math.min(MOST_BACK, FACE - far);
+
+		if (least <= 0.0 || far < 0.05 || client.level == null) {
+			return 0.0;
+		}
+
+		Vec3 eye = client.player.getEyePosition();
+		Vec3 off = way.scale(-1.0 / far);
+		Vec3 end = eye.add(off.scale(least + 0.3));
+		HitResult hit = client.level.clip(new ClipContext(eye, end, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, client.player));
+
+		if (hit.getType() != HitResult.Type.MISS) {
+			least = Math.min(least, hit.getLocation().distanceTo(eye) - 0.3);
+		}
+
+		for (ActorView other : ActorScene.actors()) {
+			if (other == from) {
+				continue;
+			}
+
+			AABB box = new AABB(other.x - 0.55, other.y, other.z - 0.55, other.x + 0.55, other.y + 2.1, other.z + 0.55).move(corner);
+
+			if (!box.contains(eye)) {
+				least = Math.min(least, box.clip(eye, end).map(at -> at.distanceTo(eye)).orElse(least));
+			}
+		}
+
+		return Math.max(0.0, least);
+	}
+
 	static void tickAll(Minecraft client) {
 		closerBefore = closer;
 		closer += (wanted - closer) * 0.14F;
+		backBefore = back;
+		back += (backWanted - back) * 0.14F;
 
 		if (open == 0) {
+			back = 0.0F;
+			backBefore = 0.0F;
+			backWanted = 0.0F;
+			tight = 0.0F;
 			wanted = 0.0F;
 			closer = 0.0F;
 			closerBefore = 0.0F;
@@ -263,8 +315,17 @@ public final class TalkScreen extends Screen {
 
 	/** The picture closes in a little while one talks. */
 	public static float fov(float partial) {
+		return 1.0F - (0.12F * (1.0F - tight) + 0.24F * Mth.lerp(partial, closerBefore, closer)) * in(partial);
+	}
+
+	/** How far the view has drawn back from somebody who stands right before one's eyes (blocks). */
+	public static float back(float partial) {
+		return back == 0.0F && backBefore == 0.0F ? 0.0F : Mth.lerp(partial, backBefore, back) * in(partial);
+	}
+
+	private static float in(float partial) {
 		float in = Mth.lerp(partial, openBefore, open) / 10.0F;
-		return 1.0F - (0.12F + 0.24F * Mth.lerp(partial, closerBefore, closer)) * in * in * (3.0F - 2.0F * in);
+		return in * in * (3.0F - 2.0F * in);
 	}
 
 	// --- Input ---------------------------------------------------------------------------------------------------

@@ -151,6 +151,13 @@ public abstract class CameraMixin {
 		CockpitView.Pose pose = CockpitView.pose(this.entity, partialTicks);
 
 		if (pose == null) {
+			// Phase 34: from somebody who stands right before one's eyes the view draws back a little while they talk.
+			float back = com.phiro.sabercraft.client.voyage.TalkScreen.back(partialTicks);
+
+			if (back > 0.01F && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
+				this.setPosition(((net.minecraft.client.Camera) (Object) this).position().subtract(new Vec3(this.forwards).scale(back)));
+			}
+
 			return;
 		}
 

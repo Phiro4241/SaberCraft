@@ -325,7 +325,8 @@ public final class HudArt {
 		TAKEN.clear();
 	}
 
-	private static void taken(float left, float top, float right, float foot) {
+	/** Something stands there in this picture: words over heads keep off it. */
+	public static void taken(float left, float top, float right, float foot) {
 		if (TAKEN.size() > 8) {
 			// (Nobody has asked for them: a picture without words over heads.)
 			TAKEN.clear();

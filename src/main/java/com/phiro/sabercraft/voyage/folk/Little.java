@@ -271,22 +271,14 @@ final class Little {
 				}
 				case "counts" -> {
 					if (this.since == 30) {
-						List<Place> used = new ArrayList<>();
+						List<Place> free = Happenings.nooks(this.s, this.life, this.middle, 7.0, 27.0);
 
 						for (String key : KIDS) {
 							Soul kid = this.who(key);
-							Place at = null;
 
-							for (int i = 0; i < 12 && at == null; i++) {
-								Place place = Happenings.round(this.s, this.life, this.middle, 7.0, 27.0);
-
-								if (place != null && !Life.inside(place) && used.stream().noneMatch(other -> other.at().distanceTo(place.at()) < 5.0)) {
-									at = place;
-								}
-							}
-
-							if (kid != null && at != null) {
-								used.add(at);
+							if (kid != null && !free.isEmpty()) {
+								Place at = free.removeFirst();
+								free.removeIf(other -> other.at().distanceTo(at.at()) < 5.0);
 								kid.walker.put(at);
 								kid.a.pose = Actor.Pose.CROUCH;
 								kid.a.act("");
