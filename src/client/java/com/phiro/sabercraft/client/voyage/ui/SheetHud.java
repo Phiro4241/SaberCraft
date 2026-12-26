@@ -12,6 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageHud;
 
 /**
  * Phase 34: what the screens' own things leave on the picture while one walks: a thought written low
@@ -27,6 +28,8 @@ public final class SheetHud implements HudElement {
 	private static float shown;
 	/** How far the low lines make way for the one the game itself writes there (the name of a room, of a thing taken in hand). */
 	private static float raise;
+	/** Whether the thought has gone over the crosshair: it stays there then, instead of jumping back. */
+	private static boolean over;
 
 	private SheetHud() {
 	}
@@ -43,6 +46,7 @@ public final class SheetHud implements HudElement {
 
 	private static void say(String key, int ticks) {
 		thought = key;
+		over = false;
 		thoughtLong = ticks;
 		thoughtAge = 0;
 	}
@@ -90,7 +94,9 @@ public final class SheetHud implements HudElement {
 
 		if (!thought.isEmpty()) {
 			float in = Math.clamp(Math.min(thoughtAge / 6.0F, (thoughtLong - thoughtAge) / 10.0F), 0.0F, 1.0F);
+			ink.push().move(0.0F, -over(ink));
 			thought(ink, Words.of(thought), in);
+			ink.pop();
 		}
 
 		if (shown > 0.02F) {
@@ -102,7 +108,18 @@ public final class SheetHud implements HudElement {
 
 	/** How much room a thought takes just now: hints stand above it. */
 	public static float thoughtHigh(Ink ink) {
-		return thought.isEmpty() ? 0.0F : high(ink, Words.of(thought));
+		return thought.isEmpty() || over(ink) > 0.0F ? 0.0F : high(ink, Words.of(thought));
+	}
+
+	/** How much room a thought takes over the crosshair just now. */
+	public static float overHigh(Ink ink) {
+		return over(ink) > 0.0F ? high(ink, Words.of(thought)) : 0.0F;
+	}
+
+	/** How far up a long thought goes in a small window: not across what the use key does now, but over the crosshair. */
+	private static float over(Ink ink) {
+		over = !thought.isEmpty() && (over || VoyageHud.prompts() && top(ink, Words.of(thought)) < ink.height / 2.0F + 34.0F);
+		return over ? ink.height / 2.0F - 44.0F : 0.0F;
 	}
 
 	/** How much room such a line takes. */

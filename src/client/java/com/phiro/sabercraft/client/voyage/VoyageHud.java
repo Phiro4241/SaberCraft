@@ -415,6 +415,11 @@ public final class VoyageHud implements HudElement {
 		}
 	}
 
+	/** Whether it stands under the crosshair what the use key does now. */
+	public static boolean prompts() {
+		return prompted;
+	}
+
 	/** What the use key does now, under the crosshair. */
 	private static void prompt(GameInk ink, Minecraft client, float partial) {
 		VoyageInput.Target target = VoyageInput.target(client, partial);
@@ -451,7 +456,7 @@ public final class VoyageHud implements HudElement {
 
 		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
 			// (Under a title a little lower: its second line ends just above.)
-			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F));
+			lift = Math.max(lift, ink.height / 2.0F - (title != null ? 65.0F : 44.0F) + SheetHud.overHigh(ink));
 		}
 
 		// (Three of them at once reach up to where a title stands: it makes way for what is said.)
