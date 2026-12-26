@@ -1332,11 +1332,11 @@ public final class VoyagePlay {
 		throw new AssertionError("nobody says anything");
 	}
 
-	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
 	private void window(boolean small) {
 		this.context.runOnClient(client -> client.getWindow().setWindowed(small ? 256 : 854, small ? 144 : 480));
 	}
 
+	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
 	private void shots(String name, int each) {
 		for (int i = 0; i < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
 			this.context.waitTick();
