@@ -121,7 +121,7 @@ public final class Tooth {
 		boss.leaves(s);
 		s.set("s6.b.free");
 		s.music("music.voyage_lullaby");
-		Vec3 to = s.pos().add(beast.pos().subtract(s.pos()).multiply(1.0, 0.0, 1.0).normalize().scale(3.0));
+		Vec3 to = s.pos().add(beast.pos().subtract(s.pos()).multiply(1.0, 0.0, 1.0).normalize().scale(4.4));
 		s.walk(beast, new Where(Where.PLANET, to, Where.look(to, s.pos())), 1.6, () -> {
 			beast.act("sniff");
 			s.sound("voyage.breath", beast.eye(), 0.9F, 0.6F);
