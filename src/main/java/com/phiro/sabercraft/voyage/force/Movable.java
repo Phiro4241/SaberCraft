@@ -132,6 +132,11 @@ public final class Movable {
 		return this.in == null ? -1 : this.slots.indexOf(this.in);
 	}
 
+	/** Whether it is still to be brought somewhere. */
+	public boolean wanted() {
+		return !this.slots.isEmpty() && this.in == null;
+	}
+
 	/** How far along its rail it is (0..1). */
 	public double share() {
 		return this.share;

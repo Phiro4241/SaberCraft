@@ -300,9 +300,11 @@ public final class Force implements Feature {
 
 			if (movable.free() && !movable.actor.hidden && movable.actor.place.equals(s.place()) && to.length() < grasp) {
 				double off = beside(to, look, movable.actor.radius) + to.length() * 0.004;
+				// (What has to be brought somewhere is rather meant than somebody who runs across in front of it.)
+				double meant = movable.wanted() && off < 0.5 ? off - 0.3 : off;
 
-				if (off < nearest && open(s, eye, movable)) {
-					nearest = off;
+				if (meant < nearest && open(s, eye, movable)) {
+					nearest = meant;
 					d.aimed = movable;
 				}
 			}
