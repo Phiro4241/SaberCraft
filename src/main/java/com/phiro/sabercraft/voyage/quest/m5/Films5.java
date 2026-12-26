@@ -70,7 +70,7 @@ public final class Films5 {
 				.show(10, s -> s.sound("voyage.grate", Lintel.high().at(), 0.8F, 0.6F))
 				.show(18, s -> s.effect("dust", Lintel.high().at().add(-1.4, 0.0, -1.4), 0.7))
 				.show(34, s -> s.effect("dust", Lintel.high().at().add(1.6, 0.0, -1.0), 1.0))
-				.shot(18, Point.at(729.2, 26.0, 255.0), Point.at(734.0, 26.8, 260.2)).fov(0.86).shake(0.5)
+				.shot(18, Point.at(732.7, 25.0, 256.0), Point.at(734.2, 26.2, 260.6)).fov(0.9).shake(0.5)
 				.at(1, s -> {
 					s.show("ruin.lintel.gone", true);
 					Actor slab = s.cast("m5.slab", "stone:lintel", Lintel.high());
