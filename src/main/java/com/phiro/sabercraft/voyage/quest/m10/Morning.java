@@ -32,6 +32,8 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
  */
 public final class Morning {
 	private static final Where FOOT = Where.map(341.4, 66.0, 291.4, -108.0F);
+	/** On the quay, the great lamp and the water before one: where everything stays open afterwards. */
+	private static final Where AFTER = Where.map(330.0, 86.0, 261.5, -82.0F);
 	private static final String STILL = "tmp.m10.evening";
 
 	private Morning() {
@@ -595,7 +597,7 @@ public final class Morning {
 	private static Film pages() {
 		return Film.of("m10.pages")
 				.stand("town.quay")
-				.end("falcon.outside")
+				.end(s -> AFTER)
 				.music("music.voyage_credits")
 				// Low over the first water; far away the great lamp.
 				.shot(210, Point.at(423.0, 58.4, 315.6), Point.at(345.0, 71.0, 264.0), Point.at(419.0, 60.6, 313.6), Point.at(345.0, 72.0, 264.0))
