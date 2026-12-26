@@ -101,6 +101,8 @@ $m8.film.wenna3 = Einunddreißig. Zweiunddreißig. | Thirty-one. Thirty-two.
 # --- The count.
 
 $m8.heads.1 = Keiner geht ins Bett. Erst wird gezählt. | Nobody's going to bed. First we count.
+$m8.heads.beds = Zwanzig Betten, alle voll, alle grün. Merrit schnarcht. Ich lass ihn. | Twenty beds, all full, all green. Merrit's snoring. I'm letting him.
+$m8.heads.doors = Fünf Betten. Die anderen liegen auf Türen. Sie leben alle. Ich setz mich jetzt kurz hin. | Five beds. The others are lying on doors. They're all alive. I'm just going to sit down for a second.
 
 == m8.heads.go
 ~: Sie schreibt, ohne aufs Papier zu sehen. | She's writing without looking at the page.

@@ -74,6 +74,7 @@ final class GateFront {
 		officer.hold("pistol");
 		officer.act("point");
 		waiting(s);
+		Night.vial(s, 1, 130);
 
 		// Over the roofs, with its lights on, so low that one ducks.
 		if (!s.restored()) {
@@ -81,7 +82,7 @@ final class GateFront {
 			s.sound("voyage.freighter_pass", Where.map(340.0, 110.0, 250.0, 0.0F).at(), 5.0F, 0.9F);
 			shuttle.ride(Track.from(410.0, 150.0, 262.0).to(90, 344.0, 122.0, 250.0).to(110, 312.0, 112.0, 214.0).to(70, 314.5, 104.6, 202.0), () -> s.sound("voyage.ship_land", Where.of("town.dock.pad2").at(), 4.0F, 0.8F));
 			s.after(50, () -> s.radio("kestrel", "m8.land.1"));
-			s.after(210, () -> s.radio("kestrel", "m8.land.2"));
+			s.after(s.has("c2.infirmary") ? 270 : 210, () -> s.radio("kestrel", "m8.land.2"));
 		} else {
 			Town.thing(s, "m8.shuttle", "shuttle", Where.of("town.dock.pad2").plus(0.0, 0.6, 0.0));
 		}
@@ -137,6 +138,8 @@ final class GateFront {
 		vosk.act("point");
 		s.after(10, () -> s.bark("m8.officer", "m8.land.5"));
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
+		// (They have only just come round the corner: a moment to see the box and those behind the field.)
+		Fights.truce(s, 80);
 		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.8, 86.0, 238.4, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
 		Night.posted(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 

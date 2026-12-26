@@ -48,6 +48,11 @@ Ich lieg hier nur kurz. | Just lying down for a bit.
 Sagt das bloß nicht bei mir zu Hause. | Don't you dare tell them at home.
 Mein Bein! Nein. Das andere. | My leg! No. The other one.
 
+$m8.ribbon = Grün! Das wird wieder. | Green! That'll mend.
+$m8.vial.1 = Hier Ansa. Du bist grün: kannst warten und dabei helfen. In deiner Tasche ist eine Ampulle. Frag nicht, wie sie da reinkommt. | Ansa here. You're green: can wait, and help while waiting. There's a vial in your pocket. Don't ask how it got there.
+$m8.vial.2 = Gelb. Das hör ich dir an. Noch eine Ampulle, und zähl bis drei, bevor du aufstehst. Du zählst nie. | Yellow. I can hear it. Another vial, and count to three before you get up. You never count.
+$m8.vial.3 = Rot. Aber das sag ich dir erst morgen. Das war die letzte. | Red. But I'll tell you that tomorrow. That was the last one.
+
 # --- Dusk.
 
 $m8.evening = Dann kommen sie. Mit Besen, mit Haken, mit Stühlen. | Then they come. With brooms, with hooks, with chairs.

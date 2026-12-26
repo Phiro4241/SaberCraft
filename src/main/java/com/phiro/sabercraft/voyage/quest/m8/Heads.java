@@ -170,6 +170,7 @@ final class Heads {
 		if (!s.restored()) {
 			s.fade(1, 10, 40, "");
 			s.after(60, () -> s.bark("sefa", "m8.heads.1"));
+			s.after(420, () -> s.radio("ansa", s.has("c2.infirmary") ? "m8.heads.beds" : "m8.heads.doors"));
 		}
 	}
 

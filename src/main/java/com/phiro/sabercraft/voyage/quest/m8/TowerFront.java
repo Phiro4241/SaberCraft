@@ -73,6 +73,7 @@ final class TowerFront {
 		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
 		Night.posted(s, "mira", Where.map(282.2, 87.0, 239.8, 60.0F));
 		s.overhear("mira", "m8.tower.1");
+		Night.vial(s, 2, 200);
 		s.after(90, () -> {
 			// Out of a roof hatch, with her tools between her teeth.
 			Night.posted(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));

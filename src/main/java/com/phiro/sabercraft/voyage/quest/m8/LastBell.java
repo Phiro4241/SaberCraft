@@ -45,6 +45,7 @@ final class LastBell {
 					Night.bell(s, 4);
 					oswin(s);
 					Kit.hands(s, true);
+					Night.vial(s, 3, 50);
 					Fights.pack(s, "m8.last", "fogjaw", Night.many(s, 2), Where.map(276.0, 87.0, 243.0, 0.0F));
 				})
 				.tick(s -> {

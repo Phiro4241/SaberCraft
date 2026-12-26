@@ -18,7 +18,7 @@ at 289 87 239 -90 3; talking 10; wait 6; shot night3_gate
 through 1 1 1; until at:m8.landing 8
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
 wait 40; shot night3_land; fps; tally
-bot 60 tmp.m8.second; until tmp.m8.second 40; wait 62; shot night3_land2; bot 200 tmp.m8.beaten; tally; until at:m8.dark 60
+bot 60 tmp.m8.second; until tmp.m8.second 40; wait 62; shot night3_land2; bot 100 at:m8.dark; wait 80; bot 100 at:m8.dark; wait 80; bot 100 at:m8.dark; wait 80; tally; until at:m8.dark 60
 until m8.memory 40; watch; wait 30
 hold h; until tmp.m8.shone 10; wait 10; shot night3_light; fps; tally; release
 talking 12; wait 6; through 1 1 1; until at:m8.relight 10
@@ -35,7 +35,7 @@ until at:m8.tower 40
 wait 20; shot night3_tower1
 at 272.6 87.0 243.0 42.7 17.6; look @m8.charge.a; wait 6; hold j; wait 14; at 275.2 87.0 241.2 -157.9 16.5; until tmp.m8.gone.a 6; release
 at 269.4 87.0 241.0 75.1 19.8; look @m8.charge.c; wait 6; hold j; wait 14; at 273.4 87.0 239.6 -117.3 16.3; until tmp.m8.gone.c 6; release
-bot 120 tmp.m8.word; tally; until tmp.m8.word 60; talking 12; wait 6; shot night3_vosk
+bot 120 tmp.m8.word; wait 40; bot 60 tmp.m8.word; tally; until tmp.m8.word 60; talking 12; wait 6; shot night3_vosk
 through 1 1 1; wait 60; shot night3_tower2; until at:m8.rope 30
 at 291.4 86 267.2 0 5; talking 10; wait 6; shot night3_rope1
 through 1 1 1; until tmp.m8.go 5

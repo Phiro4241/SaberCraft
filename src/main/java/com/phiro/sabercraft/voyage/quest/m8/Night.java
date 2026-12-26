@@ -16,6 +16,7 @@ import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
+import com.phiro.sabercraft.voyage.fight.Healing;
 
 /** Phase 34: what every stage of that night has in common: the hour, the fog, the lamps, the bell, those who run, help after failures. */
 final class Night {
@@ -58,6 +59,11 @@ final class Night {
 			}
 
 			Lamps.fill(s, 1.0F);
+
+			// (Whoever begins again does not begin with empty pockets.)
+			if (s.count("bacta") < 1) {
+				s.count("bacta", 1);
+			}
 		}
 
 		// (What the stage before took away, as it was in the afternoon.)
@@ -172,16 +178,43 @@ final class Night {
 		Companions.stay(s, key, where);
 	}
 
+	/**
+	 * A word from the doctor, and a vial with it: she has her hands free for that, if she has beds. (The
+	 * first word comes in any case, the others only when there is something to fill up.)
+	 */
+	static void vial(VoyageSession s, int word, int wait) {
+		if (!s.has("c2.infirmary") || s.restored()) {
+			return;
+		}
+
+		s.after(wait, () -> {
+			int most = Healing.most(s);
+
+			if (s.count("bacta") < most || word == 1) {
+				s.count("bacta", Math.max(most, s.count("bacta")));
+				s.sound("voyage.ui_item", null, 0.7F, 1.0F);
+				s.radio("ansa", "m8.vial." + word);
+			}
+		});
+	}
+
 	/** Somebody was hurt: a number for the infirmary, a word, and hands that carry them off. */
 	static void hurt(VoyageSession s, String key) {
+		// (With twenty beds and three colours it goes quickly.)
+		boolean beds = s.has("c2.infirmary");
 		s.add("m8.hurt", 1);
 		s.after(30, () -> s.call(key, "~m8.hurt"));
-		s.after(140, () -> {
+		s.after(beds ? 80 : 160, () -> {
 			Actor actor = s.actor(key);
 
 			if (actor != null && actor.down()) {
 				Actor bearer = Town.thing(s, "m8.bearer." + key, "docker:" + (s.count("m8.hurt") % 7 + 1), new Where(Where.PLANET, actor.pos().add(1.2, 0.0, 0.4), 0.0F));
 				bearer.act("hug");
+
+				if (beds) {
+					s.bark(bearer.key, "m8.ribbon");
+				}
+
 				s.after(50, () -> {
 					s.dismiss(key);
 					s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.dismiss(bearer.key));
