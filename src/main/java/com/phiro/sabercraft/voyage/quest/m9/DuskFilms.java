@@ -64,7 +64,7 @@ public final class DuskFilms {
 		film.shot(142, Point.at(700, 157, 142), Point.at(668, 150, 92), Point.at(690, 153, 136), Point.at(668, 147, 96))
 				.free().without().ease(Film.Ease.EVEN)
 				.radio(12, "thorne", "m9.flight.2")
-				.shot(96, Point.by("", 1.4, 1.1, 3.4), Point.by("", -0.2, 1.45, 0.0), Point.by("", 1.0, 1.5, 3.0), Point.by("", -0.3, 1.5, 0.0))
+				.shot(96, Point.by("", 1.2, 1.8, 3.2), Point.by("", -0.2, 1.4, 0.0), Point.by("", 0.8, 1.5, 2.9), Point.by("", -0.3, 1.5, 0.0))
 				.fov(0.86)
 				.at(0, s -> {
 					Where me = WaysIn.start(s);
