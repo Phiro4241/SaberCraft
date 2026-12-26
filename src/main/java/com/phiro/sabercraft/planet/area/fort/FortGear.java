@@ -216,7 +216,7 @@ final class FortGear {
 		// The Empire's sign between the pylons, a lamp under it, old arms on the masonry beside it.
 		c.prop("fort_wheel", 380.5, 113.1, 112.5, 90, 0);
 		Works.light(c, 380, 111, 112, 13);
-		Building.span(c, "span_cable", 385.0, 124.5, 119.6, 392.0, 126.0, 90.0, 3);
+		Building.span(c, "span_cable", 385.0, 124.5, 119.6, 392.0, 123.6, 90.0, 3);
 	}
 
 	/** Two rows of slanting roof lights over the hall in the south, tanks and vents between them. */

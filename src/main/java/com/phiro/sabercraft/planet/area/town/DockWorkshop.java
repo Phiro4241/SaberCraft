@@ -122,7 +122,7 @@ final class DockWorkshop {
 		c.mark("town.workshop.bed", 314.4, y, 256.2, 0);
 		wall(c, "poster", 314, y + 1.3, 254, Direction.SOUTH, 1);
 		wall(c, "poster", 312, y + 1.2, 254, Direction.SOUTH, 7);
-		c.prop("toy_boat", 314.6, y + 2.5, 254.8, 40.0F, 1);
+		c.prop("toy_boat", 308.4, y + 2.05, 254.5, 80.0F, 1);
 		c.prop("kite", 313.5, y + 2.0, 257.6, 150.0F, 2);
 		against(c, "desk_papers", 311, y, 254, Direction.SOUTH, 0.0, 1);
 		c.prop("chair_wood", 310.9, y, 255.5, 180.0F, 1);
@@ -138,7 +138,7 @@ final class DockWorkshop {
 		c.prop("basket", 312.9, y, 257.4, 0.0F, 0);
 		c.prop("kelp_pot", 308.5, y, 255.5, 0.0F, 1);
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {309, y, 257}, new int[] {312, y, 257});
-		Building.lamp(c, "lantern_hung", 312.5, y + 3, 256.5, 0.0F, 2);
+		Building.lamp(c, "lantern_hung", 312.5, y + 3, 255.5, 0.0F, 2);
 		c.mark("town.workshop.loft", 310.4, y, 256.4, 180);
 		// The terrace: a deck chair, a glass, washing, a grave of a droid turned into a flower pot.
 		c.prop("chair_arm", 309.2, y, 251.4, 160.0F, 2);

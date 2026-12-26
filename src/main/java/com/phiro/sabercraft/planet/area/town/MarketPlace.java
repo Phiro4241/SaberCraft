@@ -314,7 +314,7 @@ final class MarketPlace {
 	private static void middle(Canvas c) {
 		MarketWhale.Spot s = MarketWhale.at(17.0);
 		c.prop("capstan", s.x() + 0.2, G, s.z() - 0.2, 20, 1);
-		c.prop("notices", s.x() + 0.2, G + 0.1, s.z() + 1.6, 0, 9);
+		c.prop("notices", s.x() + 0.2, G + 0.1, s.z() + 0.76, 0, 9);
 		double y = G + 5.8;
 		c.prop("wheel_chandelier", s.x(), y, s.z(), 15, 1);
 		Building.light(c, s.x(), y - 2.6, s.z(), 15);

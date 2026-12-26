@@ -422,7 +422,7 @@ final class Kelp {
 		c.prop("map_wall", 633.4, y + 1.2, 268.2, -90);
 		Building.lamp(c, "lantern", 634.6, y + 0.8, 267.4, 90);
 		Building.lamp(c, "lamp_crook", 646.6, y, 266.2, -60);
-		Building.span(c, "span_laundry", 640.6, y + 3.4, 263.6, 645.4, y + 3.0, 272.6, 0);
+		Building.span(c, "span_laundry", 640.6, y + 5.0, 264.2, 645.4, y + 3.0, 272.6, 0);
 		c.solid(new AABB(633.6, y, 267.4, 635.4, y + 0.8, 268.6));
 		c.mark("trench.rusk", 639.2, y, 270.0, 90);
 		c.mark("trench.rusk.fire", 642.5, y, 268.6, 90);

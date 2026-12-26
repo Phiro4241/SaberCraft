@@ -378,7 +378,7 @@ final class SitesShelf {
 		g.again(134, 38, 158, 50);
 		c.prop("ladder_leaning", 143.4, y, 48.9, 180, 1);
 		c.prop("w_sledge", 151.0, y, 52.2, 80, 4);
-		c.prop("crate_open", 139.4, y, 50.4, 30, 2);
+		c.prop("crate_open", 139.4, c.ground(139.4, 50.4, (int) y + 1), 50.4, 30, 2);
 		c.prop("workbench", 135.2, y, 49.6, 60, 3);
 		c.prop("rubble_big", 157.0, y, 48.4, 20, 1);
 		c.prop("rubble", 148.6, y, 49.4, 70, 2);

@@ -84,7 +84,7 @@ final class Homes {
 		t.p("sign_scratch", -3.9, 0.3, 0.0, -90, 1).mark("find.upper.3", -2.6, 0, -0.4, 90).mark("upper.house1.maps", 0.2, 0, 1.4, 90);
 		c.mark("upper.house1.door", 192.6, y, 211.5, 90);
 		c.zone("in.upper.house1", 181, y - 0.5, 207, 190, y + 13, 216, true);
-		Building.street(c, Building.Street.UPPER, 1.6, 31, new double[] {191.6, y, 211.5}, new double[] {192.6, y, 212.5}, new double[] {192.6, y, 217});
+		Building.street(c, Building.Street.UPPER, 1.6, 31, new double[] {192.4, y, 211.5}, new double[] {192.6, y, 212.5}, new double[] {192.6, y, 217});
 		c.prop("planter", 191.6, y, 209.4, 90, 0);
 		c.prop("rock_cluster", 181.0, y, 206.0, 0, 3);
 		c.prop("salt_plant", 187.6, y, 217.2, 0, 5);

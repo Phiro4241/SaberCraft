@@ -378,8 +378,15 @@ final class HomeThings {
 	private static void coatRack(Kit k) {
 		k.mat(CommonTiles.BOARD_BROWN, HomeModels.wood(k, 1)).bev(-0.6, 1.58, -0.5, 0.6, 1.72, -0.465, 0.01, Kit.ALL).box(-0.62, 1.82, -0.5, 0.62, 1.85, -0.26);
 
+		// (Away from the walls it stands on two posts.)
+		boolean wall = k.reaches(0, 1.65, -0.45, 0, 0, -1, 0.3);
+
 		for (int s = -1; s <= 1; s += 2) {
 			k.beam(s * 0.5, 1.72, -0.48, s * 0.5, 1.82, -0.32, 0.02, 0.02);
+
+			if (!wall) {
+				k.beam(s * 0.56, -0.02, -0.48, s * 0.56, 1.84, -0.48, 0.05, 0.05).beam(s * 0.56, 0.03, -0.74, s * 0.56, 0.03, -0.2, 0.05, 0.05);
+			}
 		}
 
 		for (int i = 0; i < 4; i++) {

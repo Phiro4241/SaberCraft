@@ -429,7 +429,8 @@ final class SitesSouth {
 		c.prop("bollard_pair", 563.4, y, 759.2, 90, 1);
 		c.prop("tide_bell_small", 556.2, y, 757.6, 0, 2);
 		c.prop("boat_row", 566.2, y - 6.0, 759.6, 4, 2);
-		Building.span(c, "span_rope", 563.4, y + 0.5, 759.2, 565.4, y - 5.3, 758.2, 1);
+		Building.span(c, "span_rope", 563.4, y + 0.5, 759.2, 566.3, y - 5.15, 757.9, 1);
+		Building.span(c, "span_rope", 564.5, y + 0.9, 761.5, 566.1, y - 5.4, 761.3, 1);
 		g.again(553, 740, 566, 766);
 		c.mark("wilds.fishing", 558.0, y, 761.4, 0);
 		c.mark("find.w38", 563.0, y, 763.0, 300);

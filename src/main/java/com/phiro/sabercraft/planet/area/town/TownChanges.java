@@ -331,10 +331,10 @@ final class TownChanges {
 		}
 
 		// Cloth from house to house, paper lanterns lower than usual, a carpet before the board.
-		Building.span(c, "span_flags", 266.2, q + 6.4, 244.0, 281.0, q + 5.0, 243.6, 0);
+		Building.span(c, "span_flags", 263.98, q + 6.4, 246.3, 281.0, q + 5.0, 243.6, 0);
 		Building.span(c, "span_flags", 273.0, q + 6.6, 228.8, 282.4, q + 5.4, 243.0, 4);
 		Building.span(c, "span_flags", 283.0, q + 5.6, 228.6, 284.6, q + 5.0, 242.6, 9);
-		Building.span(c, "span_flags", 262.4, q + 9.0, 236.0, 272.4, q + 8.0, 229.0, 11);
+		Building.span(c, "span_flags", 261.8, q + 9.0, 233.7, 272.4, q + 8.0, 229.0, 11);
 		Building.lights(c, 266.4, q + 5.2, 248.6, 276.2, q + 4.6, 236.4, 1, 12);
 		Building.lights(c, 276.8, q + 4.6, 236.4, 286.8, q + 5.0, 243.4, 1, 12);
 		Building.span(c, "span_flags", 281.8, G + 7.0, 273.4, 285.8, G + 7.6, 277.0, 2);

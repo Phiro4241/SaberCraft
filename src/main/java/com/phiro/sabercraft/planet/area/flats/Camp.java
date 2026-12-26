@@ -310,7 +310,7 @@ final class Camp {
 		c.prop("crate_stack", 331.4, Y, 511.0, 90, 1);
 		c.prop("broom", 326.6, Y, 516.6, 180, 2);
 		c.prop("broom", 327.3, Y, 516.6, 180, 3);
-		Building.lamp(c, "lantern_hung", 327.5, Y + 3, 514.4, 0, 0);
+		Building.lamp(c, "lantern_hung", 327.5, Y + 3, 515.5, 0, 0);
 		c.mark("flats.shed", 328.5, Y, 513.5, 60);
 	}
 

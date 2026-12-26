@@ -41,7 +41,7 @@ final class DuskFit {
 			lamps.alarm(Plans.x(angle + 20.0, 19.0), UPPER + 4.2, Plans.z(angle + 20.0, 19.0), 0);
 		}
 
-		for (double[] at : new double[][] {{664.5, y + 5.2, 91.4, 0}, {671.5, y + 5.2, 91.4, 0}, {629.5, y + 6.2, 60.0, 0}, {629.5, y + 6.2, 75.0, 0}, {668.0, y + 5.2, 32.0, 0}, {643.0, y + 9.6, 22.0, 0}, {712.0, y + 10.4, 66.0, 0},
+		for (double[] at : new double[][] {{664.5, y + 5.2, 91.4, 0}, {671.5, y + 5.2, 91.4, 0}, {629.5, y + 6.2, 60.0, 0}, {629.5, y + 6.2, 75.0, 0}, {668.0, y + 5.2, 32.0, 0}, {643.5, y + 11.6, 22.5, 0}, {712.0, y + 10.4, 66.0, 0},
 				{693.0, y + 4.2, 40.0, 0}, {668.0, UPPER + 4.2, 34.0, 0}}) {
 			lamps.alarm(at[0], at[1], at[2], at[3]);
 		}
@@ -275,7 +275,7 @@ final class DuskFit {
 		}
 
 		wall(c, "dusk_picto", 664.4, y + 2.4, 92.0, Direction.NORTH, 1);
-		wall(c, "dusk_picto", 671.7, y + 2.4, 92.0, Direction.NORTH, 3);
+		wall(c, "dusk_picto", 672.4, y + 2.4, 92.0, Direction.NORTH, 3);
 		wall(c, "dusk_speaker", 658.0, y + 3.4, 95.5, Direction.WEST, 0);
 		wall(c, "dusk_mural", 658.0, y + 0.8, 97.0, Direction.WEST, 1);
 		wall(c, "dusk_camera", 664.0, y + 5.2, 92.0, Direction.NORTH, 0);

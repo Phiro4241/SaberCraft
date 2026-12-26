@@ -632,8 +632,19 @@ final class HomeModels {
 				k.bar(s * 1.0, 1.05, i * 0.045, s * 1.25, 1.32, 0, 0.008, 0.008, 3);
 			}
 
-			k.rope(s * 1.25, 1.32, 0, s * 1.46, 1.5, 0, 0.01, 0.018, 2).hoop(s * 1.25, 1.33, 0, 0.03, 0.012, 6, 4, 0);
-			k.mat(CommonTiles.IRON).bar(s * 1.42, 1.52, 0, s * 1.5, 1.52, 0, 0.025, 0.025, 5);
+			// Its rope goes to the wall there; where there is none, to a post of its own.
+			boolean wall = k.reaches(s * 1.3, 1.5, 0, s, 0, 0, 1.8);
+			double end = 1.3 + (wall ? k.reach(s * 1.3, 1.5, 0, s, 0, 0, 1.8) : 0.2);
+			k.rope(s * 1.25, 1.32, 0, s * (end - 0.03), 1.5, 0, 0.01, 0.018, 2).hoop(s * 1.25, 1.33, 0, 0.03, 0.012, 6, 4, 0);
+			k.mat(CommonTiles.IRON).bar(s * (end - 0.08), 1.52, 0, s * end, 1.52, 0, 0.025, 0.025, 5);
+
+			if (!wall) {
+				double foot = 1.4 - k.reach(s * 1.55, 1.4, 0, 0, -1, 0, 3.0);
+				foot = foot > 1.39 ? 0.0 : foot;
+				k.mat(CommonTiles.WOOD_GREY).bar(s * 1.55, foot - 0.04, 0, s * 1.55, 1.66, 0, 0.055, 0.045, 6);
+				k.bar(s * 1.55, foot + 0.02, -0.34, s * 1.55, foot + 0.5, 0, 0.03, 0.03, 5).bar(s * 1.55, foot + 0.02, 0.34, s * 1.55, foot + 0.5, 0, 0.03, 0.03, 5);
+				k.bar(s * 1.55, foot + 0.03, -0.38, s * 1.55, foot + 0.03, 0.38, 0.035, 0.035, 5);
+			}
 		}
 
 		k.mat(HomeTiles.KNIT, cloth(k, 4)).both(true).surface(4, 4, (a, b) -> {

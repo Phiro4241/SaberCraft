@@ -86,6 +86,7 @@ public final class CommonProps {
 		}
 
 		// Between two points.
+		PropType.declare("line_post", -0.08, 0, -0.08, 0.08, 1.6, 0.08);
 		PropType.declare("span_rope");
 		PropType.declare("span_cable");
 		PropType.declare("span_flags");

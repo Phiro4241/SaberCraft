@@ -30,7 +30,7 @@ final class Under {
 		plan.rails(c, 0.1F);
 
 		// (Hung on ropes: from the ship's belly, from the square.)
-		for (int[] r : new int[][] {{526, 400}, {533, 400}, {527, 405}, {533, 404}, {521, 402}, {524, 404}}) {
+		for (int[] r : new int[][] {{526, 400}, {533, 400}, {527, 405}, {533, 404}, {521, 403}, {524, 404}}) {
 			for (int y = KIDS + 1; y < 76; y += 4) {
 				c.prop("mist_rope_4", r[0] + 0.5, y - 0.6, r[1] + 0.5, r[0] * 31, r[1]);
 			}
@@ -66,7 +66,7 @@ final class Under {
 		c.prop("mist_float_candles", 523.4, y, 402.0, 0, 2);
 		Building.span(c, "span_flags", 526.4, y + 3.4, 399.4, 533.6, y + 3.0, 405.4, 3);
 		MistKit.lamp(c, "hung", 529.5, y + 3.0, 402.5, 0, MistKit.AMBER);
-		MistKit.lamp(c, "hung", 522.5, y + 2.6, 402.5, 0, MistKit.ROSE);
+		MistKit.lamp(c, "hung", 522.5, y + 2.6, 403.5, 0, MistKit.ROSE);
 		c.mark("find.mist.1", 523.6, y, 403.4, 0);
 	}
 

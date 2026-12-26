@@ -76,7 +76,7 @@ public final class Boats {
 					b.push().translate(x, 0.55, z).rotateZ(90.0F);
 					b.ring(0.0F, -side * 0.07F, 0.0F, 0.10F, 0.22F, 9, side < 0);
 					b.pop();
-					b.pipe(0.012F, 3, x, 0.75F, z, side * 1.12F, 0.95F, z);
+					b.pipe(0.012F, 3, x + side * 0.07F, 0.74F, z, side * 1.12F, 0.95F, z);
 				}
 			}
 		}

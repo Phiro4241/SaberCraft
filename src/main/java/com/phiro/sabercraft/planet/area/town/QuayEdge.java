@@ -336,6 +336,7 @@ final class QuayEdge {
 		c.prop("anchor", 318.4, y, 290.2, 40.0F, 1);
 		c.prop("boat_row_broken", 316.4, y, 297.0, 80.0F, 0);
 		c.prop("sign_post", 312.6, y, 297.6, 20.0F, 0);
+		Building.pole(c, 318.4, 89.8, 291.6);
 		Building.span(c, "span_nets", 318.4, 89.8, 291.6, 325.8, 90.0, 298.2, 1);
 
 		// Boats' ropes lead over the edge, every one still tied (the boats: QuayFloor).

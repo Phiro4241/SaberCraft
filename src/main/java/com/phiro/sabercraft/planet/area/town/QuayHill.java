@@ -60,6 +60,7 @@ final class QuayHill {
 
 		c.clear(313, 86, 300, 313, 90, 301);
 		c.fill(313, 85, 300, 313, 85, 301, OsmaraBlocks.QUAY_BLOCK);
+		Building.pole(c, 325.8, 100.2, 300.1);
 		c.prop("sign_hanging", 325.8, 99.2, 299.5, 180.0F, 8);
 	}
 

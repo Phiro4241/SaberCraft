@@ -335,7 +335,7 @@ public final class Descent {
 		}
 
 		Building.span(c, "span_rope", 649.0, 42.1, 281.0, 649.2, 36.4, 293.6, 0);
-		Building.span(c, "span_rope", 652.6, 36.2, 295.0, 652.8, 30.4, 283.8, 0);
+		Building.span(c, "span_rope", 652.4, 35.3, 296.0, 652.8, 30.4, 283.8, 0);
 		Building.lamp(c, "lantern", 645.6, 41, 280.4, 0);
 		c.prop("cairn", 648.6, 27, 277.0, 0);
 		c.mark("trench.stairs", 640.5, TOP, 294.5, 180);

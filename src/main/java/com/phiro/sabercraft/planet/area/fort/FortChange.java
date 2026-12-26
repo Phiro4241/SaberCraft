@@ -205,7 +205,7 @@ final class FortChange {
 		Lamps.remove(c, 420.5, 110.8, 107.5, 0);
 		c.prop("fort_banner", 415.0, 106.1, 107.4, 0, 1);
 		c.prop("fort_soot", 380.5, 113.2, 112.5, 90, 0);
-		c.prop("span_rope", 380.4, 114.0, 113.6, 0, 1);
+		c.prop("span_rope", 381.95, 114.0, 113.6, 0, 1);
 
 		for (int i = 0; i < 6; i++) {
 			int x = FortCells.CELL_X[i % 3];

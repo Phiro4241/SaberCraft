@@ -58,6 +58,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
  * --loose out.txt                        which parts of the models hang together with nothing, by model
  * --mark-loose                           paints such parts magenta in the pictures of props after it
+ * --cells x0 y0 z0 x1 y1 z1              prints what is in these cells, floor by floor from above (north up)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * </pre>
  */
@@ -222,6 +223,15 @@ public final class PlanetPreview {
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
 				case "--check" -> code = PlanetCheck.run();
+				case "--cells" -> {
+					int[] at = new int[6];
+
+					for (int k = 0; k < 6; k++) {
+						at[k] = Integer.parseInt(args[++i]);
+					}
+
+					PlanetFloats.cells(at);
+				}
 				case "--settle" -> code = PlanetFloats.settle(args[++i], args[++i]);
 				case "--loose" -> code = PlanetFloats.loose(args[++i]);
 				case "--mark-loose" -> markLoose = true;

@@ -268,8 +268,8 @@ final class Field {
 			c.prop("flats_figure", at[i][0], c.ground(at[i][0], at[i][1], Y + 3), at[i][1], (float) (-90 + 6 * (3 - i) + 5 * Math.sin(i * 7)), (int) at[i][2] + 12 * i);
 		}
 
-		c.prop("shells", 361.0, c.ground(361.0, 539.6), 539.6, 0, 1);
-		c.prop("candles_off", 360.6, c.ground(360.6, 544.6), 544.6, 0, 0);
+		c.prop("shells", 361.0, c.ground(361.0, 539.6, Y + 3), 539.6, 0, 1);
+		c.prop("candles_off", 360.6, c.ground(360.6, 544.6, Y + 3), 544.6, 0, 0);
 		Building.light(c, 359.0, Y + 1.0, 550.6, 9);
 		c.mark("flats.people", 364.5, c.ground(364.5, 540.5), 540.5, 90);
 	}

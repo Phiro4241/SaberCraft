@@ -176,9 +176,14 @@ final class PlanetFloats {
 			group.forEach(g -> own.addAll(this.byProp.get(g)));
 			String id = lead.type().id;
 
-			if (HANGS.matcher(id).matches() && !STICKS.matcher(id).matches()) {
+			boolean hangs = HANGS.matcher(id).matches() && !STICKS.matcher(id).matches();
+
+			if (hangs) {
 				double up = this.free(lead, own, 0, 1, 0, 1.6);
-				return up < 1.6 ? new double[] {0, up, 0} : null;
+
+				if (up < 1.6) {
+					return new double[] {0, up, 0};
+				}
 			}
 
 			if (STICKS.matcher(id).matches()) {
@@ -194,10 +199,13 @@ final class PlanetFloats {
 				}
 
 				wall = this.free(lead, own, -sin, 0, cos, 0.8) - 0.014;
-				return wall < 0.8 ? new double[] {-sin * wall, 0, cos * wall} : null;
+
+				if (wall < 0.8) {
+					return new double[] {-sin * wall, 0, cos * wall};
+				}
 			}
 
-			double down = this.free(lead, own, 0, -1, 0, 1.3);
+			double down = hangs ? 99 : this.free(lead, own, 0, -1, 0, 1.3);
 			boolean flat = own.stream().allMatch(p -> p.box[4] - p.box[1] < 0.06);
 
 			if (down < 1.3) {
@@ -206,7 +214,7 @@ final class PlanetFloats {
 
 			// (Beside an edge, only not quite: a railing, a lantern on its arm.)
 			double[] best = null;
-			double least = 0.3;
+			double least = 0.32;
 
 			for (int i = 0; i < 4; i++) {
 				double a = Math.toRadians(lead.yaw() + i * 90);
@@ -574,7 +582,7 @@ final class PlanetFloats {
 			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|bell_great$|crane_hook|fort_magnet|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
 	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
 			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
-					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
+					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
 	/** (Between two points: they belong to both ends.) */
 	private static final java.util.regex.Pattern SPANS = java.util.regex.Pattern.compile("(span_.*|guide_rope.*|hammock)");
 
@@ -1237,6 +1245,39 @@ final class PlanetFloats {
 		BlockState state = overlay == null ? null : map.overlaid(overlay, x, y, z);
 		state = state == null ? map.at(x, y, z) : state;
 		return SHAPES.computeIfAbsent(state, s -> !visible(s) ? NOTHING : s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs().toArray(AABB[]::new));
+	}
+
+	/** Prints cells floor by floor: # a whole block, = a lower and - an upper half, / stairs, + a thin thing, o a barrier, * light, ~ water, . nothing. */
+	static void cells(int[] at) {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		StringBuilder out = new StringBuilder();
+
+		for (int y = at[4]; y >= at[1]; y--) {
+			out.append(String.format("y %d, x %d to %d%n", y, at[0], at[3]));
+
+			for (int z = at[2]; z <= at[5]; z++) {
+				out.append(String.format("  z %3d  ", z));
+
+				for (int x = at[0]; x <= at[3]; x++) {
+					BlockState state = map.at(x, y, z);
+
+					if (!visible(state)) {
+						out.append(state.is(Blocks.BARRIER) ? 'o' : state.is(Blocks.LIGHT) ? '*' : OsmaraBlocks.anchor(state) ? ',' : state.getFluidState().isEmpty() ? '.' : '~');
+						continue;
+					}
+
+					List<AABB> boxes = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs();
+					AABB box = boxes.isEmpty() ? new AABB(0, 0, 0, 0, 0, 0) : boxes.getFirst();
+					boolean wide = box.maxX - box.minX > 0.9 && box.maxZ - box.minZ > 0.9;
+					out.append(boxes.size() > 1 ? '/' : !wide ? '+' : box.maxY - box.minY > 0.95 ? '#' : box.minY > 0.4 ? '-' : box.maxY < 0.3 ? '_' : '=');
+				}
+
+				out.append(String.format("%n"));
+			}
+		}
+
+		System.out.print(out);
 	}
 
 	private static boolean visible(BlockState state) {

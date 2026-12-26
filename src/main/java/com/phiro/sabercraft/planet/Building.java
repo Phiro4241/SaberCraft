@@ -1477,6 +1477,12 @@ public final class Building {
 		}
 	}
 
+	/** A post on the ground under a point in the open, as high as the point: a line is made fast to it. */
+	public static void pole(Canvas c, double x, double y, double z) {
+		double foot = c.ground(x, z, (int) Math.floor(y));
+		c.prop("line_post", x, foot, z, (float) (x * 40.0 + z * 70.0) % 360.0F, (int) Math.round(Math.max(1.0, y - foot) * 8.0));
+	}
+
 	/** A string of lamps between two points with the light they give (a light block every four blocks under it). {@code style} as in {@link #span}. */
 	public static void lights(Canvas c, double ax, double ay, double az, double bx, double by, double bz, int style, int level) {
 		span(c, "span_lights", ax, ay, az, bx, by, bz, style);
@@ -1735,7 +1741,14 @@ public final class Building {
 				if (graded) {
 					int halves = (int) Math.round(feet * 2.0);
 					int base = Math.floorDiv(halves, 2) - 1;
-					c.clear(x, base + 1, z, x, Math.max(base + 4, Math.min(y, base + 12)), z);
+					int cut = base + 4;
+
+					// (A bank is cut open to the sky; a roof or a balcony over the street is not.)
+					while (cut < Math.min(y, base + 12) && !c.open(x, cut + 1, z)) {
+						cut++;
+					}
+
+					c.clear(x, base + 1, z, x, cut, z);
 					c.down(x, base - 1, z, (a, b, d) -> OsmaraBlocks.SHELFSTONE.state());
 					y = base;
 

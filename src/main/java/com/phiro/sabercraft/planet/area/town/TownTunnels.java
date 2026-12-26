@@ -171,7 +171,7 @@ final class TownTunnels {
 		c.prop("machine_block", 276.5, y, 293.6, 180, 0);
 		c.prop("machine_block", 277.5, y, 293.6, 180, 1);
 		c.prop("console", 279.0, y, 290.4, 180, 1);
-		TownKit.wall(c, "pipe_valve", 276, y + 2, 287, S, 3);
+		TownKit.wall(c, "pipe_valve", 279, y + 2, 287, S, 3);
 		Building.run(c, "pipe", 1, S, new int[] {274, y + 3, 287}, new int[] {283, y + 3, 287});
 		Building.run(c, "pipe", 6, N, new int[] {274, y + 3, 294}, new int[] {280, y + 3, 294}, new int[] {280, y + 1, 294});
 		TownKit.wall(c, "fan_wall", 283, y + 2.4, 291, W, 1);

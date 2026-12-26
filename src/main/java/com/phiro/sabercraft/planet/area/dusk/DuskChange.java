@@ -123,8 +123,8 @@ final class DuskChange {
 		c.overlay("dusk.rope", () -> {
 			c.clear(654, UPPER, 97, 655, UPPER + 2, 98);
 			Building.ladder(c, 653, GROUND, 97, Direction.WEST, UPPER + 1);
-			c.prop("dusk_rope_ladder", 652.5, GROUND + 0.6, 97.5, 90.0F);
-			c.prop("dusk_rope_ladder", 652.5, GROUND + 4.6, 97.5, 90.0F);
+			c.prop("dusk_rope_ladder", 653.3, GROUND + 0.1, 97.5, 90.0F);
+			c.prop("dusk_rope_ladder", 653.3, GROUND + 4.1, 97.5, 90.0F);
 		});
 		c.overlay("open.dusk.vent", () -> c.clear(645, GROUND + 1, 102, 646, GROUND + 2, 102));
 		c.overlay("open.dusk.grate", () -> c.fill(666, LOW, 112, 669, LOW + 2, 112, Blocks.AIR));

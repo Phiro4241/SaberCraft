@@ -140,7 +140,7 @@ public final class Den {
 			c.prop("railing_4", 78.5, Y, z + 1.0, 90, z % 3 + 8);
 		}
 
-		c.prop("railing_4", 94.5, Y, 461.0, -90, 13);
+		c.prop("railing_4", 93.8, Y, 461.0, -90, 13);
 		Building.lights(c, 74.5, Y + 9, 444.5, 99.5, Y + 9.5, 446.5, 0, 13);
 		Building.lights(c, 72.5, Y + 8, 456.5, 86.5, Y + 12.4, 450.5, 0, 13);
 		Building.lights(c, 86.5, Y + 12.4, 450.5, 104.5, Y + 9, 458.5, 0, 13);
@@ -306,7 +306,7 @@ public final class Den {
 		c.prop("cove_rags", 95.6, 89.4, 481.5, -12, 2);
 		c.prop("cove_rags_short", 82.5, 91.0, 481.5, 0, 3);
 		c.prop("cove_rags_short", 90.5, 91.0, 481.5, 0, 4);
-		c.prop("cove_rags_short", 86.5, 91.4, 484.0, 0, 6);
+		c.prop("cove_rags_short", 86.5, 91.4, 483.05, 0, 6);
 		Building.lamp(c, "landing_post", 78.6, c.ground(78.6, 470.5, 79), 470.5, 0, 0);
 		Building.lamp(c, "landing_post", 95.4, c.ground(95.4, 472.5, 80), 472.5, 0, 1);
 		c.mark("cove.pad.out", 86.5, c.ground(86.5, 508.5), 508.5, 0);
@@ -432,7 +432,7 @@ public final class Den {
 		c.prop("crate_open", 110.8, U, 450.0, 70, 5);
 		c.prop("crate_metal", 109.6, U, 453.6, 160, 3);
 		c.prop("tarp_heap", 112.0, U, 454.4, 40, 1);
-		c.prop("sacks", 107.4, U, 454.6, 170, 2);
+		c.prop("sacks", 109.8, U, 455.4, 170, 2);
 		c.prop("canisters", 106.2, U, 448.4, 40, 1);
 		c.prop("medicine_cabinet", 107.6, U + 1.0, 445.0, 0, 1);
 		Building.lamp(c, "lantern", 108.8, U + 1.0, 449.4, 0, 0);
@@ -442,11 +442,11 @@ public final class Den {
 		c.mark("cove.cache", 107.2, U, 451.0, -90);
 		c.mark("cove.cache.stairs", 104.4, U, 451.4, 90);
 		c.fill(102, U - 1, 449, 105, U - 1, 452, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.DRIFTWOOD.topSlab() : null);
-		c.prop("railing_rope_2", 101.5, U, 451.0, 90, 5);
+		c.prop("railing_rope_2", 102.2, U, 451.0, 90, 5);
 
 		// The rope way: from the stores over the deck to the balcony in the west.
-		Building.span(c, "span_cable", 103.5, U + 4.4, 450.0, 73.0, U + 3.6, 457.4, 2);
-		c.prop("cove_basket", 97.0, U + 0.2, 451.6, 14, 0);
+		Building.span(c, "span_cable", 103.5, U + 4.4, 450.0, 73.0, U + 5.3, 458.0, 2);
+		c.prop("cove_basket", 97.0, U + 0.65, 451.7, 14, 0);
 	}
 
 	// --- Up to the cliff --------------------------------------------------------------------------------------

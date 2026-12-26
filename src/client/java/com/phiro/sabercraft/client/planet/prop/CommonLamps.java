@@ -38,6 +38,7 @@ final class CommonLamps {
 		PropModels.add("holo_billboard", Kit.of(CommonLamps::holoBillboard));
 		PropModels.add("banner", Kit.of(CommonLamps::banner));
 		PropModels.add("flag_pole", Kit.of(CommonLamps::flagPole));
+		PropModels.add("line_post", Kit.of(CommonLamps::linePost));
 		PropModels.add("wind_sock", Kit.of(CommonLamps::windSock));
 		PropModels.add("weather_vane", Kit.of(CommonLamps::weatherVane));
 		PropModels.add("awning_2", Kit.of(k -> awning(k, 2.0)));
@@ -486,6 +487,18 @@ final class CommonLamps {
 		int more = (k.v >> 4) + picture * 3;
 		int paint = new int[] {Kit.TEAL, Kit.SALT, Kit.RED, Kit.NAVY, Kit.OCHRE, Kit.SEA}[more % 6];
 		int ink = more % 6 == 1 || more % 6 == 4 ? 0xFF4A3C34 : 0xFFFFF2D8;
+
+		// (In the open it stands on two posts.)
+		if (!k.reaches(0, 0.5, -0.45, 0, 0, -1, 0.4)) {
+			for (int s = -1; s <= 1; s += 2) {
+				double down = k.reach(s * 0.62, 0.4, -0.52, 0, -1, 0, 1.6);
+
+				if (down > 0.0) {
+					k.mat(CommonTiles.WOOD_GREY).bar(s * 0.62, 0.36 - down, -0.53, s * 0.62, 0.9, -0.53, 0.05, 0.04, 6);
+				}
+			}
+		}
+
 		k.at(0, 0.5, -0.5, 0, 0, k.r(1, -1.5, 1.5));
 		k.mat(CommonTiles.WOOD_SIGN, paint).box(-0.88, -0.24, 0.01, 0.88, 0.24, 0.05);
 		k.mat(CommonTiles.BOARD_BROWN).board(-0.93, 0.24, 0, 0.93, 0.3, 0.08).board(-0.93, -0.3, 0, 0.93, -0.24, 0.08).board(-0.94, -0.26, 0, -0.88, 0.26, 0.08).board(0.88, -0.26, 0, 0.94, 0.26, 0.08);
@@ -619,6 +632,20 @@ final class CommonLamps {
 	}
 
 	/** A mast with a long pennant in the wind, 4.4 high. */
+	/** A post for the end of a line, which is made fast at its variant / 8 blocks: a grey pole, a turn of rope, stones about its foot. */
+	private static void linePost(Kit k) {
+		double h = k.v / 8.0;
+		double r = 0.05 + 0.004 * h;
+		k.mat(CommonTiles.WOOD_GREY).bar(0, -0.12, 0, 0, h + 0.14, 0, r + 0.02, r, 7);
+		k.mat(CommonTiles.ROPE).hoop(0, h, 0, r + 0.012, 0.018, 8, 4, 1).hoop(0, h - 0.04, 0, r + 0.012, 0.018, 8, 4, 1);
+		k.mat(CommonTiles.ROCK);
+
+		for (int i = 0; i < 4; i++) {
+			double a = i * 1.7 + k.v;
+			k.rock(Math.cos(a) * 0.15, 0.03, Math.sin(a) * 0.15, 0.1, 0.07, 0.09, i + k.v, false);
+		}
+	}
+
 	private static void flagPole(Kit k) {
 		int c = k.pick(1, 0xFF7FA39B, 0xFFB9654A, 0xFFD8B061, 0xFF6F8296, 0xFF8FA06C);
 		int c2 = k.pick(2, 0xFFF0E8D8, 0xFFE8DCC0, 0xFF3E5A62);

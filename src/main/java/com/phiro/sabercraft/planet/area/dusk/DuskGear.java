@@ -11,6 +11,9 @@ import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.dusk.Soft.Plan;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** Phase 34: outside: the crown of antennas that one sees from everywhere, the pad, the rope way up the cliff, rails, pipes and lamps on the roofs. */
 final class DuskGear {
@@ -222,7 +225,10 @@ final class DuskGear {
 	// --- Roofs and walls -----------------------------------------------------------------------------
 
 	private static void top(Canvas c, String id, double x, double z, double yaw, int variant) {
-		c.prop(id, x, c.ground(x, z), z, (float) yaw, variant);
+		double y = c.ground(x, z);
+		BlockState under = c.get((int) Math.floor(x), (int) y - 1, (int) Math.floor(z));
+		boolean half = under.hasProperty(BlockStateProperties.SLAB_TYPE) && under.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.BOTTOM;
+		c.prop(id, x, half ? y - 0.5 : y, z, (float) yaw, variant);
 	}
 
 	private static void roofs(Canvas c) {

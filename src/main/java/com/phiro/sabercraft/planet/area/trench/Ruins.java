@@ -495,7 +495,7 @@ final class Ruins {
 			}
 		}
 
-		c.prop("kelp_hang", 734.4, Y + 14.2, 272.5, 10, 14);
+		c.prop("kelp_hang", 734.4, Y + 15.94, 272.5, 10, 14);
 		c.prop("kelp_frond", 727.8, Y, 281.6, 0, 8);
 		chasm(c);
 		// The way out.

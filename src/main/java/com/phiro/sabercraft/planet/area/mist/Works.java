@@ -312,7 +312,7 @@ final class Works {
 		c.prop("mist_boat", x, HUNG, z, yaw, look);
 
 		for (int s = -1; s <= 1; s += 2) {
-			c.prop("mist_davit", edge + (east ? -0.35 : 1.35), 76, z + s * 2.3, east ? -90 : 90, s < 0 ? 0 : 1);
+			c.prop("mist_davit", x + (east ? -2.3 : 2.3), 76, z + s * 2.3, east ? -90 : 90, s < 0 ? 0 : 1);
 		}
 	}
 
@@ -351,9 +351,10 @@ final class Works {
 			c.fill(527, 85, z, 532, 85, z, Building.axis(MistKit.BEAM, Direction.Axis.X));
 		}
 
+		c.fill(529, 85, 368, 529, 85, 374, Building.axis(MistKit.BEAM, Direction.Axis.Z));
 		c.prop("mist_school", 529.6, 77.6, 371.4, 0, 0);
 		c.prop("slate_board", 529.6, 78.0, 368.9, 0, 1);
-		MistKit.lamp(c, "hung", 529.6, 82.4, 371.4, 0, MistKit.ROSE);
+		MistKit.lamp(c, "hung", 529.5, 84.0, 371.4, 0, MistKit.ROSE);
 		c.mark("mist.school", 529.6, 78.0, 369.6, 0);
 		c.mark("mist.school.1.seat", 529.1, 78.0, 372.0, 180);
 		c.mark("mist.school.2.seat", 530.1, 78.0, 372.0, 180);
@@ -374,8 +375,8 @@ final class Works {
 		Building.light(c, 536.5, y + 1.6, 356.9, 13);
 		c.prop("cushions", 536.5, y, 357.6, 0, 1);
 		c.mark("mist.shrine", 536.5, y, 358.4, 180);
-		c.prop("shell_chime", 534.5, y + 3.0, 359.4, 0, 1);
-		c.prop("shell_chime", 538.5, y + 3.0, 359.4, 0, 4);
+		c.prop("shell_chime", 534.5, y + 1.0, 359.4, 0, 1);
+		c.prop("shell_chime", 538.5, y + 1.0, 359.4, 0, 4);
 		c.prop("mist_float_candles", 533.4, y, 356.4, 0, 0);
 		c.prop("mist_float_candles", 539.4, y, 355.4, 60, 1);
 		Building.light(c, 533.5, y + 1, 356.4, 10);

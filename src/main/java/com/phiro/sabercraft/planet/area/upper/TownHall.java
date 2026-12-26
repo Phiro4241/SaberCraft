@@ -96,8 +96,8 @@ final class TownHall {
 		c.fill(x0, top + 5, z0, x1, top + 5, z1, Blocks.END_STONE);
 		Building.hip(c, x0, top + 6, z0, x1, z1, s.gable().over(1).pitch(2.0));
 		c.prop("bell_hung", 214.5, top + 4, 221.5, 0, 2);
-		Building.lamp(c, "lamp_cage", 212.5, top + 2, 220.4, -90, 0);
-		c.prop("weather_vane", 214.5, top + 14, 221.5, 20, 0);
+		Building.lamp(c, "lantern_hung", 212.5, top + 4, 220.4, -90, 0);
+		c.prop("weather_vane", 214.5, top + 12.5, 221.5, 20, 0);
 		int clock = top - 5;
 		c.prop("tide_clock", 214.5, clock, z1 + 1.5, 0, 0);
 		c.prop("tide_clock", x0 - 0.5, clock, 221.5, 90, 0);
@@ -234,7 +234,7 @@ final class TownHall {
 
 		a.p("bookcase", 0.5, 0, 6.0, -90, 21).p("bookcase", 0.5, 0, 7.3, -90, 22).p("shelf_books", 2.2, 1.2, 9.5, 180, 8).p("crate_open", 3.2, 0, 8.8, 180, 3).p("ladder_leaning", 1.2, 0, 9.6, 180, 1);
 		a.p("desk_papers", 10.0, 0, 7.6, 90, 0).p("chair_wood", 8.9, 0, 7.6, -90, 2).p("desk_papers", 13.0, 0, 7.6, -90, 1).p("chair_wood", 14.2, 0, 7.6, 90, 1);
-		a.p("cupboard", 15.5, 0, 9.9, 90, 4).p("photos", 15.5, 1.3, 5.6, 90, 2).p("kelp_pot", 15.2, 0, 11.4, 0, 0).p("map_wall", 8.2, 1.0, 2.7, 0, 2).p("notices", 9.0, 1.2, 11.5, 180, 9);
+		a.p("cupboard", 15.5, 0, 9.9, 90, 4).p("photos", 15.5, 1.3, 5.6, 90, 2).p("kelp_pot", 15.2, 0, 11.4, 0, 0).p("map_wall", 8.2, 1.0, 0.5, 0, 2).p("notices", 9.0, 1.2, 11.5, 180, 9);
 		a.p("basket", 9.8, 0, 9.4, 0, 3).p("books_stack", 7.3, 0, 5.0, 40, 1).p("books_stack", 7.2, 0, 8.4, 10, 2).p("radio", 13.1, 0.79, 7.1, -90, 0);
 		a.l("lamp_oil_hung", 11.5, 2, 7.4, 0, 0).l("lantern_hung", 3.2, 2, 5.4, 0, 1).l("lamp_table", 9.9, 0.79, 8.2, 0, 0);
 		a.mark("upper.registry", 11.5, 0, 9.6, 180);
@@ -248,9 +248,9 @@ final class TownHall {
 		// Along the west wall his sofa with a blanket, never made up; a chest half packed for years.
 		a.p("settle", 0.6, 0, 8.3, -90, 4).p("chest", 0.8, 0, 10.0, -90, 1).p("coat_rack", 0.5, 0, 3.4, -90, 3).p("table_low", 1.9, 0, 8.3, 90, 0).p("meal", 1.9, 0.43, 8.0, 90, 2).p("cups", 1.9, 0.43, 8.6, 0, 2);
 		a.l("stove_iron", 8.2, 0, 10.9, 180, 1);
-		a.p("map_wall", 4.2, 1.0, 2.6 + 0.1, 0, 0).p("bookcase", 5.8, 0, 2.7, 0, 31).p("shelf_shells", 7.2, 1.2, 2.7, 0, 2).p("clock_wall", 8.4, 1.8, 2.7, 0, 1);
+		a.p("map_wall", 4.2, 1.0, 0.5, 0, 0).p("bookcase", 5.8, 0, 0.5, 0, 31).p("shelf_shells", 7.2, 1.2, 0.5, 0, 2).p("clock_wall", 8.4, 1.8, 0.5, 0, 1);
 		a.p("globe_sea", 8.6, 0, 4.4, 0, 0).p("photos", 15.5, 1.4, 8.4, 90, 5).p("drawings", 15.5, 1.3, 10.3, 90, 4).p("holo_table_off", 4.4, 0, 6.4, 0, 1);
-		a.p("medicine_cabinet", 4.6, 1.3, 9.5, 180, 1).p("toy_boat", 14.9, 0, 11.2, 40, 0).p("cupboard", 10.6, 0, 11.4, 180, 2).p("crest_banner", 6.6, 3.4, 9.5 + 0.0, 180, 1);
+		a.p("medicine_cabinet", 4.6, 1.3, 11.5, 180, 1).p("toy_boat", 14.9, 0, 11.2, 40, 0).p("cupboard", 10.6, 0, 11.4, 180, 2).p("crest_banner", 6.6, 3.4, 9.5 + 0.0, 180, 1);
 		a.p("crate_small", 13.4, 0, 11.0, 0, 1).p("books_stack", 13.4, 0.55, 11.0, 0, 2).p("kelp_pot", 15.1, 0, 0.9, 0, 1);
 		a.l("lamp_oil_hung", 12.4, 3, 6.0, 0, 0).l("lantern_hung", 3.4, 3, 6.6, 0, 0).l("lantern_hung", 7.4, 3, 7.4, 0, 1).l("lamp_floor", 1.0, 0, 6.4, -90, 2);
 		a.mark("upper.tarn.desk", 11.3, 0, 7.3, -90).mark("upper.tarn.desk.seat", 11.3, 0, 6.2, -90).mark("upper.tarn.guest", 14.2, 0, 7.6, 70).mark("upper.tarn.in", 8.8, 0, 7.6, -90).mark("upper.tarn.sofa.seat", 0.8, 0, 8.3, -90);

@@ -264,8 +264,12 @@ final class MistwharfModels {
 		double back = k.reach(0, -0.25, -0.48, 0, 0, -1, 1.3);
 		k.mat(CommonTiles.WOOD_GREY);
 
+		double upper = back > 0.05 ? 0.0 : k.reach(0, 0.25, -0.48, 0, 0, -1, 1.6);
+
 		if (back > 0.05) {
 			k.bar(0, -0.3, -0.46 - back, 0, 0.62, 0.06, 0.05, 0.035, 6).box(-0.08, -0.45, -0.49 - back, 0.08, -0.12, -0.42 - back);
+		} else if (upper > 0.05) {
+			k.bar(0, 0.22, -0.46 - upper, 0, 0.62, 0.06, 0.05, 0.035, 6).box(-0.08, 0.06, -0.49 - upper, 0.08, 0.4, -0.42 - upper);
 		} else {
 			k.bar(0, 0.3, -0.75, 0, 0.62, 0.06, 0.05, 0.035, 6).bar(0, -0.25, -0.5 - back, 0, 0.44, -0.3, 0.03, 0.03, 5);
 		}
@@ -383,7 +387,7 @@ final class MistwharfModels {
 		Boats.fogboat(k.b, 0.0F, afloat, 2, k.v * 0.7F, k.v * 5.0F % 11.0F - 5.0F, BOATS[k.v & 7]);
 		k.lit();
 		// The slings and the two falls up to the davits.
-		double up = afloat ? 4.75 : 3.4;
+		double up = afloat ? 4.5 : 3.7;
 
 		for (int s = -1; s <= 1; s += 2) {
 			double z = s * 2.3;

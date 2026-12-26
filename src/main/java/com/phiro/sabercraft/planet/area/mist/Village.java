@@ -180,7 +180,8 @@ public final class Village {
 		c.prop("wind_bells", 536.5, 79, 360.4, 0, 1);
 		slide(c);
 		boards(c);
-		Building.span(c, "span_laundry", 515, 81.5, 394.5, 509, 80.5, 397.5, 3);
+		Building.span(c, "span_laundry", 515.8, 82.4, 392.2, 508.95, 79.75, 396.2, 3);
+		Building.pole(c, 558, 82.5, 377.5);
 		Building.span(c, "span_laundry", 554, 82.5, 373.5, 558, 82.5, 377.5, 7);
 		Building.span(c, "span_flags", 537.5, 97, 391.5, 551.5, 94, 391.5, 2);
 		Building.span(c, "span_flags", 537.5, 97, 391.5, 527.5, 86, 391.5, 5);
@@ -272,8 +273,8 @@ public final class Village {
 		Building.lights(c, 537.5, 83.6, 406.5, 521.5, 82.0, 409.5, 1, 12);
 		Building.lights(c, 537.5, 83.6, 406.5, 557.5, 83.0, 407.5, 2, 12);
 		Building.lights(c, 537.5, 83.6, 406.5, 534.5, 80.6, 423.5, 1, 12);
-		Building.lights(c, 537.5, 95, 391.5, 547.5, 86, 376.5, 2, 12);
-		Building.lights(c, 537.5, 95, 391.5, 526.5, 84, 380.5, 1, 12);
+		Building.lights(c, 537.5, 95, 391.5, 549.0, 84.5, 376.5, 2, 12);
+		Building.lights(c, 537.5, 95, 391.5, 527.2, 81.9, 382.3, 1, 12);
 		c.prop("mist_stake", 534.5, 80.6, 423.5, 0, 8 * 18);
 
 		List<double[]> at = new ArrayList<>();

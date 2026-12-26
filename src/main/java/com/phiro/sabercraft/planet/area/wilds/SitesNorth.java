@@ -188,7 +188,7 @@ final class SitesNorth {
 		Building.light(c, 387, y + 4, 27, 12);
 		Building.light(c, 391, y + 2, 24, 13);
 		Building.light(c, 384, y + 3, 28, 12);
-		c.prop("fort_tally", 392.0, y + 1.2, 32.5, 180, 2);
+		c.prop("fort_tally", 392.0, y + 1.2, 34.5, 180, 2);
 
 		for (int i = 0; i < 9; i++) {
 			double px = 383.0 + 13.0 * Noise.hash(i, 1, 1, 931);

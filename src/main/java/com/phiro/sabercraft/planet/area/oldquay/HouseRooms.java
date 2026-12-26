@@ -483,7 +483,7 @@ final class HouseRooms {
 
 	private void cellar() {
 		double y = CELLAR;
-		this.put("shelf_jars", 294.0, y + 1.3, 359.5, 0, 1);
+		this.put("shelf_jars", 296.5, y + 1.0, 353.5, 0, 1);
 		this.put("rope_coil", 290.4, y, 354.6, 0, 1);
 		this.put("crate_wood", 287.6, y, 356.4, 10, 0);
 		this.put("shelf_jars", 287.5, y + 1.2, 358.6, -90, 3);

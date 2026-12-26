@@ -722,7 +722,8 @@ final class NamesModels {
 		for (int i = 0; i < 4; i++) {
 			double x = (i & 1) == 0 ? -0.42 : 0.42;
 			double z = i < 2 ? 1.25 : -1.45;
-			k.bar(x, 1.0, z, x * 0.3, 7.0, z * 0.55, 0.012, 0.012, 3);
+			double up = k.reach(x * 0.3, 4.6, z * 0.55, 0, 1, 0, 8.0);
+			k.bar(x, 1.0, z, x * 0.3, up > 0.0 ? 4.6 + up : 7.0, z * 0.55, 0.012, 0.012, 3);
 		}
 	}
 

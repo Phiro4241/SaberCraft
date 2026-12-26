@@ -748,7 +748,7 @@ public final class Choir {
 		c.overlay("choir.gate.lamps", () -> {
 			// Lanterns before the gate and by the wall, left by whoever was there last.
 			Building.lamp(c, "lantern", 679.4, 20.0, 307.6, 20.0F, 1);
-			Building.lamp(c, "lantern", 686.8, 20.0, 303.4, 80.0F, 0);
+			Building.lamp(c, "lantern", 690.4, 21.0, 303.4, 80.0F, 0);
 			Rock.glow(c, 680.0, 22, 306.0, 13);
 			Rock.glow(c, 688.0, 23, 306.4, 12);
 			Rock.glow(c, 675.0, 23, 304.0, 13);

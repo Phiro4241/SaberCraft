@@ -408,7 +408,7 @@ final class Homes {
 		MistKit.climb(c, "ladder_wood_2", 515, y, 425, Direction.SOUTH, top - 1);
 		c.prop("crate_small", 519.4, top, 427.4, 10, 1);
 		c.prop("nest", 518.6, top, 429.5, 0, 1);
-		c.prop("lantern_hung_off", 512.6, y + 2.2, 427.4, 0, 0);
+		c.prop("lantern_off", 512.9, y, 427.4, 0, 0);
 		// Outside things rot where they were put down; but somebody still brings a light to the door.
 		Building.window(c, Window.BOARDED, 514, y + 1, 429, Direction.WEST, s, 5);
 		c.prop("boat_row_broken", 511.4, y, 422.4, 78, 1);
