@@ -581,9 +581,11 @@ final class HighlandsModels {
 				boolean gone = fallen && (x + x1) / 2 > 0.15 - course * 0.32 && (x + x1) / 2 < 0.98 - 0.02 * course;
 
 				if (!gone) {
+					// (The lowest ones reach down to the ground, where it falls away.)
+					double foot = course > 0 ? 0.0 : Math.max(-0.6, Math.min(0.0, Math.min(k.ground(x + 0.02, 0), k.ground(x1 - 0.02, 0))));
 					double in = 0.045 * Noise.hash(course * 31 + i, k.v, 2, 941);
 					k.mat(i % 3 == 0 ? CommonTiles.ROCK_SALT : CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.76 + 0.34 * Noise.hash(course * 31 + i, k.v, 3, 941)));
-					k.box(x + 0.008, y0, -thick + in, x1 - 0.008, y0 + h - 0.012 * r, thick - in * 0.8, Kit.ALL & ~Kit.DOWN);
+					k.box(x + 0.008, y0 + foot, -thick + in, x1 - 0.008, y0 + h - 0.012 * r, thick - in * 0.8, Kit.ALL & ~Kit.DOWN);
 				}
 
 				x = x1;
@@ -609,15 +611,17 @@ final class HighlandsModels {
 
 		if (fallen) {
 			for (int j = 0; j < 9; j++) {
-				k.mat(CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.8 + 0.3 * k.r(80 + j))).rock(k.r(60 + j, 0.0, 1.0), 0, k.r(70 + j, -0.1, 0.95), 0.16 + 0.08 * k.r(j), 0.14, 0.15, j, true);
+				k.mat(CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.8 + 0.3 * k.r(80 + j))).rock(k.r(60 + j, 0.0, 1.0), k.low(k.r(60 + j, 0.0, 1.0), k.r(70 + j, -0.1, 0.95), 0.12), k.r(70 + j, -0.1, 0.95), 0.16 + 0.08 * k.r(j), 0.14, 0.15, j, true);
 			}
 		}
 
-		if (k.r(90) < 0.5) {
+		if (k.r(90) < 0.5 && !fallen) {
 			k.spot(CommonTiles.LICHEN, 0xFFFFFFFF, k.r(91, -half + 0.4, half - 0.4), 0.84, 0, 0.5);
 		}
 
-		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, k.r(92, -half + 0.3, half - 0.3), 0, 0.36, 0.5, 0.4, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, k.r(93, -half + 0.3, half - 0.3), 0, -0.36, 0.45, 0.36, 2, 60);
+		double left = k.r(92, -half + 0.3, half - 0.3);
+		double right = k.r(93, -half + 0.3, half - 0.3);
+		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, left, k.low(left, 0.36, 0.2), 0.36, 0.5, 0.4, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, right, k.low(right, -0.36, 0.2), -0.36, 0.45, 0.36, 2, 60);
 	}
 
 	/** Steps over a wall that runs along x: two boards on each side, a post to hold on to. */

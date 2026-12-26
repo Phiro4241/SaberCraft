@@ -357,11 +357,9 @@ public final class OsmaraModels {
 		int mz = Osmara.mapZ(pos.getZ());
 
 		for (OsmaraMap.Prop prop : OsmaraMap.get().props(mx, pos.getY(), mz)) {
-			PropModels.Model model = prop.overlay() == null || OsmaraClient.shown(prop.overlay()) ? PropModels.of(prop.type().id) : null;
-
-			if (model != null) {
-				model.draw(new MeshBuilder(new PropSink(emitter, level, pos, atlas.sprite(), (float) (prop.x() - mx), (float) (prop.y() - pos.getY()),
-						(float) (prop.z() - mz), prop.yaw())), prop.variant());
+			if (prop.overlay() == null || OsmaraClient.shown(prop.overlay())) {
+				PropModels.draw(new MeshBuilder(new PropSink(emitter, level, pos, atlas.sprite(), (float) (prop.x() - mx), (float) (prop.y() - pos.getY()),
+						(float) (prop.z() - mz), prop.yaw())), prop);
 			}
 		}
 	}

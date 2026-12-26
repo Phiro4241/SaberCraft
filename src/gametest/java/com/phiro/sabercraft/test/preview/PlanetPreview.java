@@ -771,15 +771,12 @@ public final class PlanetPreview {
 						continue;
 					}
 
-					PropModels.Model model = PropModels.of(prop.type().id);
+					List<BlockQuads.Quad> list = new ArrayList<>();
 
-					if (model == null) {
+					if (!PropModels.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop)) {
 						System.err.println("No model for prop " + prop.type().id);
 						continue;
 					}
-
-					List<BlockQuads.Quad> list = new ArrayList<>();
-					model.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop.variant());
 
 					for (BlockQuads.Quad q : list) {
 						Arrays.fill(light, q.bright ? 1.0F : l * shade(q));

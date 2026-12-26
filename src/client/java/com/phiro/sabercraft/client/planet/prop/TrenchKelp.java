@@ -177,8 +177,9 @@ final class TrenchKelp {
 			double h = s * k.r(i + 60, 1.2, 3.0);
 			double x = Math.cos(a) * r;
 			double z = Math.sin(a) * r;
-			k.mat(DeepTiles.KELP_BARK, Kit.mix(0xFFFFFFFF, colour, 0.5)).latheAt(x, -0.01, z, 6, s * 0.8, 0, s * 0.6, h * 0.5, s, h * 0.86, s * 0.86, h);
-			k.mat(DeepTiles.GOLD_LIGHT, Kit.mix(colour == 0xFFFFFFFF ? 0xFF7CF4DC : colour, 0xFFFFFFFF, 0.25)).bright().disc(x, h - 0.004, z, s * 0.84, 6, true).lit();
+			double y = wall ? 0.0 : k.low(x, z, s * 0.6);
+			k.mat(DeepTiles.KELP_BARK, Kit.mix(0xFFFFFFFF, colour, 0.5)).latheAt(x, y - 0.01, z, 6, s * 0.8, 0, s * 0.6, h * 0.5, s, h * 0.86, s * 0.86, h);
+			k.mat(DeepTiles.GOLD_LIGHT, Kit.mix(colour == 0xFFFFFFFF ? 0xFF7CF4DC : colour, 0xFFFFFFFF, 0.25)).bright().disc(x, y + h - 0.004, z, s * 0.84, 6, true).lit();
 		}
 
 		k.holo(DeepTiles.HALO_SPOT, colour == 0xFFFFFFFF ? 0xFF58D8C4 : colour, 130).onTop(-1.3, -1.3, 1.3, 1.3, 0.04, 0, 0, 1, 1);

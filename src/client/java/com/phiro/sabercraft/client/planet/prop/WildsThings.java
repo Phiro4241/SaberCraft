@@ -835,7 +835,7 @@ final class WildsThings {
 			double d = i == 0 ? 0 : 0.65 + 0.2 * k.r(i + 3);
 			boolean lies = k.r(i + 9) < 0.45;
 			int c = Kit.shade(0xFFC08A68, 0.8 + 0.3 * k.r(i + 15));
-			k.at(Math.cos(a) * d, lies ? 0.2 : -0.06, Math.sin(a) * d, k.r(i + 21) * 360, lies ? 84 : 8 * (k.r(i + 25) - 0.5), 0);
+			k.at(Math.cos(a) * d, (lies ? 0.2 : -0.06) + k.low(Math.cos(a) * d, Math.sin(a) * d, 0.15), Math.sin(a) * d, k.r(i + 21) * 360, lies ? 84 : 8 * (k.r(i + 25) - 0.5), 0);
 			k.mat(CommonTiles.ROCK_SALT, c).lathe(8, 0.05, 0, 0.17, 0.18, 0.23, 0.45, 0.17, 0.68, 0.08, 0.78, 0.075, 0.92, 0.11, 0.95, 0.07, 0.95, 0.05, 0.8, 0, 0.78);
 			k.bow(0.08, 0.9, 0, 0.19, 0.62, 0, 0.12, 0.05, 0, 0.018, 4, 3).bow(-0.08, 0.9, 0, -0.19, 0.62, 0, -0.12, 0.05, 0, 0.018, 4, 3);
 			k.end();

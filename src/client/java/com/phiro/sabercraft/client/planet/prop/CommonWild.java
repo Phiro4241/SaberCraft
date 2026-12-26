@@ -192,6 +192,8 @@ final class CommonWild {
 			double x = Math.cos(a) * r * t;
 			double z = Math.sin(a) * r * 0.82 * t;
 			double y = Math.max(0, h * Math.cos(Math.min(1.0, t) * Math.PI / 2) * 0.9 - 0.03);
+			// (At the rim they lie on the ground, whatever it does.)
+			y = y < 0.2 ? Math.min(y, k.low(x, z, 0.15)) : y;
 			double s = k.r(i + 10, 0.1, 0.2) * (r > 1 ? 1.4 : 1.0);
 
 			if (i % 3 == 0) {

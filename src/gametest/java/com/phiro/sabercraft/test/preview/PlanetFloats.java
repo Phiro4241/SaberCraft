@@ -417,7 +417,7 @@ final class PlanetFloats {
 
 	/** The quads of a model that hang together with nothing that stands on the ground or is its greatest part (in the order they are drawn): for a picture. */
 	static List<float[]> loose(String id, int variant) {
-		List<Piece> pieces = MODELS.computeIfAbsent(id + ":" + variant, key -> split(quads(id, variant)));
+		List<Piece> pieces = split(quads(id, b -> PropModels.of(id).draw(b, variant)));
 		List<float[]> out = new ArrayList<>();
 		Piece greatest = pieces.stream().max(java.util.Comparator.comparingInt(p -> p.quads.length)).orElse(null);
 
@@ -576,33 +576,57 @@ final class PlanetFloats {
 
 	// --- Models ------------------------------------------------------------------------------------------------------
 
+	/** The models that ask for the ground: each of them looks different. */
+	private static final java.util.Set<String> GROUNDED = ConcurrentHashMap.newKeySet();
+	private static final Map<OsmaraMap.Prop, List<Piece>> SINGLE = new ConcurrentHashMap<>();
+
 	private static List<Piece> pieces(OsmaraMap.Prop prop) {
-		return MODELS.computeIfAbsent(prop.type().id + ":" + prop.variant(), key -> split(quads(prop.type().id, prop.variant())));
-	}
+		if (!GROUNDED.contains(prop.type().id)) {
+			String key = prop.type().id + ":" + prop.variant();
+			List<Piece> known = MODELS.get(key);
 
-	private static List<float[]> quads(String id, int variant) {
-		PropModels.Model model = PropModels.of(id);
-		List<float[]> quads = new ArrayList<>();
+			if (known != null) {
+				return known;
+			}
 
-		if (model != null) {
-			model.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
-				if (layer == MeshBuilder.Layer.LIGHT || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.GLOW) {
-					// (Light and pictures of light may be in the air.)
-					return;
-				}
+			PropModels.asked();
+			List<Piece> pieces = split(quads(prop.type().id, b -> PropModels.draw(b, prop)));
 
-				float[] q = new float[12];
+			if (!PropModels.asked()) {
+				MODELS.put(key, pieces);
+				return pieces;
+			}
 
-				for (int i = 0; i < 4; i++) {
-					q[i * 3] = p[i * 5];
-					q[i * 3 + 1] = p[i * 5 + 1];
-					q[i * 3 + 2] = p[i * 5 + 2];
-				}
-
-				quads.add(q);
-			}), variant);
+			GROUNDED.add(prop.type().id);
 		}
 
+		return SINGLE.computeIfAbsent(prop, p -> split(quads(p.type().id, b -> PropModels.draw(b, p))));
+	}
+
+	/** What is seen of a model, without its light. */
+	private static List<float[]> quads(String id, java.util.function.Consumer<MeshBuilder> model) {
+		List<float[]> quads = new ArrayList<>();
+		model.accept(new MeshBuilder((layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+			if (layer == MeshBuilder.Layer.LIGHT || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.GLOW) {
+				// (Light and pictures of light may be in the air.)
+				return;
+			}
+
+			float[] q = new float[12];
+
+			for (int i = 0; i < 4; i++) {
+				q[i * 3] = p[i * 5];
+				q[i * 3 + 1] = p[i * 5 + 1];
+				q[i * 3 + 2] = p[i * 5 + 2];
+			}
+
+			double[] box = box(q);
+
+			if (box[3] - box[0] + box[4] - box[1] + box[5] - box[2] > 0.004) {
+				// (What is drawn as a mere point is not there.)
+				quads.add(q);
+			}
+		}));
 		return quads;
 	}
 

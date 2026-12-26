@@ -38,10 +38,19 @@ final class WildsModels {
 
 	/** An upright strip of a growth, its foot through x, z along {@code yaw}; leans with the wind. */
 	private static void strip(Kit k, double x, double z, double yaw, double w, double h, double lean, boolean flip) {
+		if (!k.grounded(x, z)) {
+			// (Over an edge nothing grows.)
+			return;
+		}
+
 		double a = Math.toRadians(yaw);
 		double cx = Math.cos(a) * w / 2;
 		double cz = Math.sin(a) * w / 2;
-		k.quad(Kit.p(x - cx + lean, h, z - cz), Kit.p(x - cx, -0.14, z - cz), Kit.p(x + cx, -0.14, z + cz), Kit.p(x + cx + lean, h, z + cz), flip ? 1 : 0, 0, flip ? 0 : 1, 1);
+		// (Both its ends stand on the ground, and it grows out of it as high everywhere.)
+		double mid = k.ground(x, z);
+		double y0 = Math.clamp(k.ground(x - cx, z - cz), mid - 0.55, mid + 0.55);
+		double y1 = Math.clamp(k.ground(x + cx, z + cz), mid - 0.55, mid + 0.55);
+		k.quad(Kit.p(x - cx + lean, y0 + h, z - cz), Kit.p(x - cx, y0 - 0.1, z - cz), Kit.p(x + cx, y1 - 0.1, z + cz), Kit.p(x + cx + lean, y1 + h, z + cz), flip ? 1 : 0, 0, flip ? 0 : 1, 1);
 	}
 
 	/** A patch of the shelf's green. v % 4: 0 short grass, 1 long grass laid over by the wind, 2 heath, 3 flowers. */
@@ -78,14 +87,14 @@ final class WildsModels {
 	private static void reeds(Kit k) {
 		for (int i = 0; i < 3; i++) {
 			double a = i * 2.1 + k.r(1) * 6;
-			k.cross(WildsTiles.REEDS, Kit.shade(0xFFFFFFFF, 0.84 + 0.24 * k.r(i + 5)), Math.cos(a) * 0.55, -0.1, Math.sin(a) * 0.55, 1.3, 1.5 + 0.7 * k.r(i + 9), 2, k.r(i + 13) * 180);
+			k.cross(WildsTiles.REEDS, Kit.shade(0xFFFFFFFF, 0.84 + 0.24 * k.r(i + 5)), Math.cos(a) * 0.55, k.low(Math.cos(a) * 0.55, Math.sin(a) * 0.55, 0.4) - 0.1, Math.sin(a) * 0.55, 1.3, 1.5 + 0.7 * k.r(i + 9), 2, k.r(i + 13) * 180);
 		}
 	}
 
 	private static void thorn(Kit k) {
 		double s = 0.9 + 0.5 * k.r(1);
 		k.cross(WildsTiles.THORN, Kit.shade(0xFFFFFFFF, 0.86 + 0.2 * k.r(2)), 0, -0.08, 0, 1.7 * s, 1.15 * s, 3, k.r(3) * 180);
-		k.cross(WildsTiles.THORN, Kit.shade(0xFFFFFFFF, 0.8), 0.5 * s, -0.08, 0.35 - 0.7 * k.r(4), 1.1 * s, 0.75 * s, 2, k.r(5) * 180);
+		k.cross(WildsTiles.THORN, Kit.shade(0xFFFFFFFF, 0.8), 0.5 * s, k.low(0.5 * s, 0.35 - 0.7 * k.r(4), 0.4) - 0.08, 0.35 - 0.7 * k.r(4), 1.1 * s, 0.75 * s, 2, k.r(5) * 180);
 	}
 
 	// --- Trees ----------------------------------------------------------------------------------------------
@@ -277,7 +286,7 @@ final class WildsModels {
 		}
 
 		if (kind == 2) {
-			leaf(k, 0.5, 0.1, 0.4, 0.9, -0.02, 0.5, 1.3, 0.4, tint);
+			leaf(k, 0.2, 0.16, 0.16, 0.9, 0.12, 0.5, 1.3, 0.4, tint);
 		}
 	}
 
@@ -320,7 +329,7 @@ final class WildsModels {
 			double z = (k.r(i + 9) - 0.5) * 1.2;
 			double bow = 0.16 * s;
 			int c = Kit.shade(CORAL[Math.floorMod(k.v / 3 + i / 2, 5)], 0.92 + 0.14 * k.r(i + 13));
-			k.at(x, -0.06, z, 90 + 30 * (k.r(i + 17) - 0.5)).mat(WildsTiles.FAN, c).both(true).scale(0);
+			k.at(x, k.low(x, z, 0.2) - 0.06, z, 90 + 30 * (k.r(i + 17) - 0.5)).mat(WildsTiles.FAN, c).both(true).scale(0);
 			k.surface(4, 1, (a, b) -> Kit.p((a - 0.5) * s, s * 0.98 * (1 - b), bow * Math.sin(a * Math.PI) * (b < 0.5 ? 0.5 : 1.2)));
 			k.both(false).mat(WildsTiles.KNOBS, Kit.shade(c, 0.85)).scale(0.4).bar(0, -0.1, bow * 1.2, 0, 0.2 * s, bow * 1.15, 0.05 * s, 0.015, 4);
 			k.end();
@@ -353,11 +362,13 @@ final class WildsModels {
 
 	private static void brain(Kit k, double x, double z, double r, int c, int seed) {
 		k.mat(WildsTiles.MAZE, c).scale(0.9);
-		k.ball(x, r * 0.28, z, r, r * 0.82, r * 0.94, r > 1.4 ? 14 : 9, r > 1.4 ? 6 : 4, -28, 90);
+		k.ball(x, r * 0.28 + k.low(x, z, r * 0.7), z, r, r * 0.82, r * 0.94, r > 1.4 ? 14 : 9, r > 1.4 ? 6 : 4, -28, 90);
 		k.scale(1);
 	}
 
 	private static void stag(Kit k, double x, double z, double h, int c, int arms, int salt) {
+		k.at(0, k.low(x, z, 0.12), 0);
+
 		for (int i = 0; i < arms; i++) {
 			double a = i * 2.4 + chance(k, salt, 1) * 6;
 			double out = h * (0.25 + 0.4 * chance(k, salt, i + 10));
@@ -370,7 +381,7 @@ final class WildsModels {
 			k.bar(mx, up * 0.5, mz, mx + Math.cos(a + 1.3) * out * 0.5, up * 0.86, mz + Math.sin(a + 1.3) * out * 0.5, 0.055, 0.02, 4);
 		}
 
-		k.scale(1);
+		k.scale(1).end();
 	}
 
 	/** Round plates over each other on a foot. */
@@ -395,7 +406,7 @@ final class WildsModels {
 			double h = s * (0.6 + 1.0 * k.r(i + 87)) * (i == 0 ? 1.3 : 1);
 			double r = s * (0.17 + 0.08 * k.r(i + 92));
 			k.mat(WildsTiles.PORES, Kit.shade(c, 0.84 + 0.22 * k.r(i + 97)));
-			k.latheAt(x + Math.cos(a) * d, -0.08, z + Math.sin(a) * d, 8, r * 0.7, 0, r * 0.9, h * 0.5, r * 1.18, h, r * 0.82, h * 1.02, r * 0.6, h * 0.7, 0, h * 0.68);
+			k.latheAt(x + Math.cos(a) * d, k.low(x + Math.cos(a) * d, z + Math.sin(a) * d, r * 0.7) - 0.08, z + Math.sin(a) * d, 8, r * 0.7, 0, r * 0.9, h * 0.5, r * 1.18, h, r * 0.82, h * 1.02, r * 0.6, h * 0.7, 0, h * 0.68);
 		}
 	}
 
@@ -428,7 +439,7 @@ final class WildsModels {
 	}
 
 	private static void stagAt(Kit k, double x, double y, double z, double h, int c, int arms) {
-		k.at(x, y, z);
+		k.at(x, y - k.low(0, 0, 0.12), z);
 		stag(k, 0, 0, h, c, arms, 15);
 		k.end();
 	}
@@ -444,7 +455,7 @@ final class WildsModels {
 			double h = 1.1 + 1.0 * k.r(i + 3);
 			int c = Kit.mix(0xFFFFFFFF, CORAL[Math.floorMod(k.v + i, 5)], 0.55);
 			double tx = x + 0.3 * h * 0.6;
-			k.mat(WildsTiles.KNOBS, c).scale(0.3).bar(x, -0.1, z, x + 0.05 * h, h * 0.55, z, 0.055, 0.045, 5);
+			k.at(0, k.ground(x, z), 0).mat(WildsTiles.KNOBS, c).scale(0.3).bar(x, -0.1, z, x + 0.05 * h, h * 0.55, z, 0.055, 0.045, 5);
 			k.bar(x + 0.05 * h, h * 0.55, z, tx, h, z, 0.045, 0.06, 5).scale(1);
 			k.mat(WildsTiles.LILY, c).both(true);
 
@@ -459,7 +470,7 @@ final class WildsModels {
 						Kit.p(tx + cx * r + cz * w, h + l, z + cz * r - cx * w), 0, 0, 1, 1);
 			}
 
-			k.both(false);
+			k.both(false).end();
 		}
 	}
 
@@ -550,12 +561,18 @@ final class WildsModels {
 			double a = i * 2.4 + k.r(2) * 6;
 			double d = i == 0 ? 0 : 0.7 + 0.5 * k.r(i + 3);
 			double r = i == 0 ? 0.55 + 0.35 * k.r(4) : 0.2 + 0.28 * k.r(i + 9);
-			k.mat(tile, Kit.shade(kind == 2 ? 0xFFB4B6BC : 0xFFFFFFFF, 0.86 + 0.2 * k.r(i + 15)));
+
+			if (!k.grounded(Math.cos(a) * d, Math.sin(a) * d)) {
+				continue;
+			}
+
+			k.mat(tile, Kit.shade(kind == 2 ? 0xFFB4B6BC : 0xFFFFFFFF, 0.86 + 0.2 * k.r(i + 15))).at(0, k.low(Math.cos(a) * d, Math.sin(a) * d, r * 0.8), 0);
 			crag(k, Math.cos(a) * d, Math.sin(a) * d, r * 1.05, 0.1 + r * (0.85 + 0.6 * k.r(i + 21)), r * (0.8 + 0.4 * k.r(i + 27)), 10 + i);
+			k.end();
 		}
 
 		if (kind == 0 && k.r(33) < 0.6) {
-			k.cross(CommonTiles.TUFT, 0xFFFFFFFF, 0.6, -0.05, 0.45, 0.8, 0.65, 2, 40);
+			k.cross(CommonTiles.TUFT, 0xFFFFFFFF, 0.6, k.low(0.6, 0.45, 0.3) - 0.05, 0.45, 0.8, 0.65, 2, 40);
 		} else if (kind == 1 && k.r(33) < 0.5) {
 			brain(k, 0.55, 0.5, 0.2, CORAL[k.v & 3], 2);
 		}

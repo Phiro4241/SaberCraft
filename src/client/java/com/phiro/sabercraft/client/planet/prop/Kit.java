@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.Noise;
 
 /**
@@ -198,6 +199,33 @@ final class Kit {
 	Kit end() {
 		this.b.pop();
 		return this;
+	}
+
+	/** How far the ground lies over the prop's foot at a point beside it (0 where there is none within a step): what is strewn over uneven ground goes along with it. */
+	double ground(double x, double z) {
+		double up = PropModels.ground(x, z, 1.3);
+		return Double.isNaN(up) ? 0.0 : up;
+	}
+
+	/** Whether there is ground within a step at a point beside the prop's foot (else what would lie there is better left out). */
+	boolean grounded(double x, double z) {
+		return !Double.isNaN(PropModels.ground(x, z, 1.3));
+	}
+
+	/** The ground where something r wide lies: as low as its lowest side, if that is not over an edge. */
+	double low(double x, double z, double r) {
+		double mid = this.ground(x, z);
+		double low = mid;
+
+		for (int i = 0; i < 4; i++) {
+			double side = PropModels.ground(x + (i == 0 ? r : i == 1 ? -r : 0), z + (i == 2 ? r : i == 3 ? -r : 0), 1.3);
+
+			if (side < low && side > mid - 0.4) {
+				low = side;
+			}
+		}
+
+		return low;
 	}
 
 	static Vector3f p(double x, double y, double z) {

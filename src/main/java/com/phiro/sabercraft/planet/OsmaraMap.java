@@ -507,7 +507,7 @@ public final class OsmaraMap {
 	/** The block an overlay puts into a cell, or null: it leaves it alone. */
 	public @Nullable BlockState overlaid(String name, int x, int y, int z) {
 		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
-			BlockState state = built.get(x, y, z);
+			BlockState state = built.read(x, y, z);
 
 			if (state != null) {
 				return state;
