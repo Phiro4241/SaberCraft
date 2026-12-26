@@ -54,6 +54,9 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
  * --marks file                           writes every mark: name x y z yaw
  * --check                                builds everything, reports, looks for faults
+ * --settle out.txt left.txt              measures how far things have to move until they touch what they stand on or hang from (with -Dsabercraft.unsettled=true;
+ *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
+ * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * </pre>
  */
 public final class PlanetPreview {
@@ -212,6 +215,11 @@ public final class PlanetPreview {
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
 				case "--check" -> code = PlanetCheck.run();
+				case "--settle" -> code = PlanetFloats.settle(args[++i], args[++i]);
+				case "--floats" -> {
+					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
 				case "--films" -> code = PlanetCheck.films();
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);

@@ -67,6 +67,9 @@ public final class Actor {
 	public boolean hidden;
 	/** Whether the player can speak to it now (a conversation or a call of its own). */
 	public boolean talks;
+	/** Whether an answer would come now, and when that was asked last ({@link VoyageSession#speaks}). */
+	boolean answers;
+	int answersAt;
 	/** Whether it turns its head to a player who stands near. */
 	public boolean attentive = true;
 	/** Takes no damage. */

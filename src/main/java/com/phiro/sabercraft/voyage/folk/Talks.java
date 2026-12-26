@@ -122,6 +122,35 @@ final class Talks {
 		return about != null && about.weight >= 5;
 	}
 
+	/** Whether {@link #talk} would bring an answer (the same questions in the same order; nothing happens). */
+	static boolean speaks(VoyageSession s, Life life, Actor actor) {
+		Soul soul = life.soul(actor.key);
+
+		if (soul == null || soul.lent) {
+			return false;
+		}
+
+		if (soul.kept && soul.mood == Soul.Mood.NONE && Happenings.of(s).takes(soul)) {
+			return life.chatter.words(s, soul, "say");
+		}
+
+		if (actor.pose == Actor.Pose.LIE) {
+			return life.chatter.words(s, soul, "asleep");
+		}
+
+		if (soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER) {
+			return life.chatter.words(s, soul, soul.child() ? "react.flee.child" : "react.flee");
+		}
+
+		if (!soul.named) {
+			return life.chatter.words(s, soul, "say");
+		}
+
+		About about = next(s, life, soul.key);
+		return about != null && (about.weight >= 5 || s.time() - (int) actor.memory("talked") > PAUSE || actor.memory("talked") <= 0.0) || Script.talk("r." + soul.key + ".menu") != null
+				|| life.chatter.words(s, soul, "r");
+	}
+
 	/** Speaks to someone. False: they are not ours to speak for. */
 	static boolean talk(VoyageSession s, Life life, Actor actor) {
 		Soul soul = life.soul(actor.key);

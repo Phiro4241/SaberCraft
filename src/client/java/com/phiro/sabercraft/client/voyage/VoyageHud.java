@@ -94,6 +94,8 @@ public final class VoyageHud implements HudElement {
 		PITCHES.put(who, pitch);
 	}
 
+	private static int said;
+
 	static {
 		voice("me", 0x9CE0A0, 1.0F);
 		voice("m31", 0xE8C860, 1.8F);
@@ -131,6 +133,7 @@ public final class VoyageHud implements HudElement {
 			lines.removeIf(old -> old.under.equals(line.under) || line.kind.equals("radio") && old.kind.equals("radio"));
 			lines.add(line);
 			speakers.put(line, tag);
+			said++;
 
 			if (line.kind.equals("radio")) {
 				VoyageSounds.play("story.radio", 0.45F, 1.0F, null);
@@ -165,6 +168,11 @@ public final class VoyageHud implements HudElement {
 				toasts.add(new Passing("side", "quest." + quest, "", 130));
 			}
 		});
+	}
+
+	/** How many lines were said in passing so far. */
+	public static int saidForTest() {
+		return said;
 	}
 
 	static void clear() {

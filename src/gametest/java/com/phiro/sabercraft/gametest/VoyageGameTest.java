@@ -37,6 +37,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 		});
 		OsmaraMap.get().buildAll();
 		FilmWatch.init();
+		VoyageAudit.init();
 
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()) {

@@ -2,8 +2,10 @@ package com.phiro.sabercraft.voyage;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -20,6 +22,10 @@ final class VoyageTalk {
 	/** How far round a head comes on its neck, and somebody on their seat, in degrees. */
 	private static final float NECK = 70.0F;
 	private static final float SEAT = 75.0F;
+	/** What nobody lets go of to talk: how they are, not what they are busy with. */
+	private static final Set<String> STAYS = Set.of("cower", "handsup", "handhold", "kneelhurt", "sit_floor", "sleep", "cry", "hug", "pray", "crossed", "hips", "carry", "push", "haul");
+	/** What a script has somebody do along with a line: with the next line it is over. */
+	private static final Set<String> GESTURES = Set.of("laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "beckon", "salute", "stretch", "touch", "knock", "open");
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
@@ -31,6 +37,10 @@ final class VoyageTalk {
 	private final List<String> here = new ArrayList<>();
 	/** What those were busy with who had to turn away from it. */
 	private final Map<String, String> work = new HashMap<>();
+	/** Who makes a gesture along with the line said now. */
+	private final Set<String> gestures = new HashSet<>();
+	/** Who has turned to the player. */
+	private final Set<String> turned = new HashSet<>();
 	private int at;
 	private Script.@Nullable Say line;
 	/** The line whose answers are offered: the one that is said, or another way of saying it. */
@@ -74,8 +84,9 @@ final class VoyageTalk {
 				}
 
 				if (actor.pose == Actor.Pose.STAND && actor.attentive) {
+					// (Up from the work, round to who is there; what they did they take up again afterwards.)
 					actor.remember("talk.yaw", actor.yaw);
-					actor.lookAt(feet.add(0.0, 1.6, 0.0), 180.0F, true);
+					this.rests(actor);
 				} else if (actor.pose == Actor.Pose.SIT && actor.attentive) {
 					// (Spoken to from behind: round on the seat as far as the head alone does not come.)
 					float round = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(actor.pos().x - feet.x, feet.z - actor.pos().z)) - actor.yaw);
@@ -84,17 +95,22 @@ final class VoyageTalk {
 					if (body != 0.0F) {
 						actor.remember("talk.yaw", actor.yaw);
 						actor.remember("talk.seat", actor.yaw + body);
-
-						if (!actor.act.isEmpty()) {
-							this.work.put(key, actor.act);
-							actor.act("");
-						}
 					}
+
+					this.rests(actor);
 				}
 			}
 		}
 
 		this.go();
+	}
+
+	/** Lets go of what they are busy with, until the talk is over. */
+	private void rests(Actor actor) {
+		if (!actor.act.isEmpty() && !STAYS.contains(actor.act)) {
+			this.work.put(actor.key, actor.act);
+			actor.act("");
+		}
 	}
 
 	void tick() {
@@ -106,7 +122,7 @@ final class VoyageTalk {
 					actor.yaw = Mth.approachDegrees(actor.yaw, (float) actor.memory("talk.seat"), 7.0F);
 				}
 
-				actor.lookAt(this.session.eye(), 10.0F, false);
+				actor.lookAt(this.session.eye(), 14.0F, this.turns(actor));
 			}
 		}
 
@@ -126,6 +142,24 @@ final class VoyageTalk {
 		if (away) {
 			this.close(true);
 		}
+	}
+
+	/** Whether the body comes round as well: at the beginning, and when the player walks round further than the neck goes. */
+	private boolean turns(Actor actor) {
+		if (actor.pose != Actor.Pose.STAND || actor.walking() || STAYS.contains(actor.act)) {
+			return false;
+		}
+
+		Vec3 to = this.session.pos().subtract(actor.pos());
+		float off = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-to.x, to.z)) - actor.yaw));
+
+		if (off > (this.turned.contains(actor.key) ? 50.0F : 5.0F)) {
+			this.turned.remove(actor.key);
+			return true;
+		}
+
+		this.turned.add(actor.key);
+		return false;
 	}
 
 	private boolean near(@Nullable Actor actor) {
@@ -293,7 +327,16 @@ final class VoyageTalk {
 		for (String key : this.people) {
 			Actor actor = this.session.actor(key);
 
-			if (actor != null && (actor.pose == Actor.Pose.STAND || actor.pose == Actor.Pose.SIT && actor.attentive) && (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen"))) {
+			if (actor == null || actor.pose != Actor.Pose.STAND && (actor.pose != Actor.Pose.SIT || !actor.attentive)) {
+				continue;
+			}
+
+			boolean made = this.gestures.remove(key);
+
+			if (GESTURES.contains(actor.act) && !made) {
+				// (Told to by the script for this line.)
+				this.gestures.add(key);
+			} else if (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen") || GESTURES.contains(actor.act)) {
 				actor.act(key.equals(say.speaker()) ? "talk" : "listen");
 			}
 		}
@@ -351,7 +394,7 @@ final class VoyageTalk {
 			Actor actor = this.session.actor(key);
 
 			if (actor != null) {
-				if (actor.act.equals("talk") || actor.act.equals("listen")) {
+				if (actor.act.equals("talk") || actor.act.equals("listen") || this.gestures.contains(key)) {
 					actor.act("");
 				}
 

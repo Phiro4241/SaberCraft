@@ -100,16 +100,35 @@ final class Chatter {
 
 	// --- A word -------------------------------------------------------------------------------------------------------
 
+	/** Where somebody's words for that are looked for, one after the other. */
+	private static String[] pools(Soul soul, String pool) {
+		// (Who has no words, or only their own, does not borrow those of the others.)
+		String any = soul.key.equals("rorrak") || soul.droid() && soul.named ? "r." + soul.key : soul.droid() && !pool.contains("droid") ? "call." + soul.kind() : pool;
+		return new String[] {pool + "." + soul.key, pool + "." + soul.kind(), any};
+	}
+
+	/** Whether {@link #say} would find a line. */
+	boolean words(VoyageSession s, Soul soul, String pool) {
+		if (soul.a.hidden) {
+			return false;
+		}
+
+		for (String name : pools(soul, pool)) {
+			if (s.fits(name)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/** Somebody says a line of a pool that fits ({@code pool.<name>}, {@code pool.<kind>}, else {@code pool}). */
 	boolean say(VoyageSession s, Soul soul, String pool) {
 		if (soul.a.hidden || s.filming() || !soul.a.place.equals(s.place()) || soul.a.distance(s.pos()) > 21.0) {
 			return false;
 		}
 
-		// (Who has no words, or only their own, does not borrow those of the others.)
-		String any = soul.key.equals("rorrak") || soul.droid() && soul.named ? "r." + soul.key : soul.droid() && !pool.contains("droid") ? "call." + soul.kind() : pool;
-
-		for (String name : new String[] {pool + "." + soul.key, pool + "." + soul.kind(), any}) {
+		for (String name : pools(soul, pool)) {
 			if (Script.talk("~" + name) != null) {
 				String key = s.pick(name);
 

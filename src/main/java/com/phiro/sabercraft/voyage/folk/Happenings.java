@@ -216,6 +216,12 @@ public final class Happenings {
 		return false;
 	}
 
+	/** Whether someone takes part in one: then it answers for them. */
+	boolean takes(Soul soul) {
+		Happening one = this.now;
+		return one != null && one.people.containsKey(soul.key);
+	}
+
 	/** The player speaks to someone who takes part in one. */
 	boolean talk(Soul soul) {
 		Happening one = this.now;
@@ -290,7 +296,7 @@ public final class Happenings {
 		for (Place place : corners()) {
 			double d = place.at().distanceTo(from);
 
-			if (d >= least && d <= most && Math.abs(place.at().y - from.y) < 9.0 && !Life.inside(place) && !life.isTaken(place) && reached(s, place)) {
+			if (d >= least && d <= most && Math.abs(place.at().y - from.y) < 9.0 && !Life.inside(place) && !life.isTaken(s, place, "") && reached(s, place)) {
 				(Sight.clear(s, from.add(0.0, 1.6, 0.0), place.at().add(0.0, 0.8, 0.0)) ? open : hidden).add(place);
 			}
 		}

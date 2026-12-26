@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Phase 34: what an {@link Area} builds with (map space). Cells it does not touch keep the land (or
@@ -76,6 +77,16 @@ public final class Canvas {
 	public void set(int x, int y, int z, BlockState state) {
 		if (this.inside(x, y, z)) {
 			this.own.set(x, y, z, state);
+
+			// What stood there before is gone, and what it collided with too (a barrier said so is a whole one).
+			if (!OsmaraBlocks.anchor(state) && !state.is(Blocks.SNOW)) {
+				long key = BlockPos.asLong(x, y, z);
+				this.own.boxes.remove(key);
+
+				if (this.own == this.base && this.map.shapedBefore(this.base.order, x, y, z)) {
+					this.own.cut.add(key);
+				}
+			}
 		}
 	}
 
@@ -303,6 +314,12 @@ public final class Canvas {
 		}
 	}
 
+	/** Puts a trapdoor that opens by hand (all others are shutters and shelves and stay as they are). */
+	public void hatch(int x, int y, int z, BlockState trapdoor) {
+		this.set(x, y, z, trapdoor);
+		this.base.hatches.add(BlockPos.asLong(x, y, z));
+	}
+
 	/** Water in a cell. */
 	public void water(int x, int y, int z) {
 		this.set(x, y, z, Blocks.WATER.defaultBlockState());
@@ -327,6 +344,14 @@ public final class Canvas {
 	 * open: the prop hangs on it (an anchor is put there). Returns whether it could be placed.
 	 */
 	public boolean prop(PropType type, double x, double y, double z, float yaw, int variant) {
+		Vec3 move = Settle.move(type.id, x, y, z);
+
+		if (move != null) {
+			x += move.x;
+			y += move.y;
+			z += move.z;
+		}
+
 		int cx = (int) Math.floor(x);
 		int cy = (int) Math.floor(y + 0.001);
 		int cz = (int) Math.floor(z);
@@ -346,6 +371,11 @@ public final class Canvas {
 
 		// (A thin layer stays: props hang on it as well.)
 		if (!OsmaraBlocks.anchor(there) && !there.is(Blocks.SNOW)) {
+			if (there.is(Blocks.BARRIER) && !this.shaped(cell[0], cell[1], cell[2])) {
+				// (What was solid stays solid, though a prop hangs in it now.)
+				this.own.shape(cell[0], cell[1], cell[2], new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
+			}
+
 			this.own.set(cell[0], cell[1], cell[2], there.getFluidState().isEmpty() ? OsmaraBlocks.ANCHOR : OsmaraBlocks.ANCHOR_WET);
 		}
 
@@ -402,6 +432,12 @@ public final class Canvas {
 		return null;
 	}
 
+	/** Whether something was said about what a cell collides with. */
+	private boolean shaped(int x, int y, int z) {
+		long key = BlockPos.asLong(x, y, z);
+		return this.own.boxes.containsKey(key) || this.base.boxes.containsKey(key) || !this.base.cut.contains(key) && this.map.shapedBefore(this.base.order, x, y, z);
+	}
+
 	/** Makes a box (map space) solid without showing anything: its cells collide with exactly this shape. */
 	public void solid(AABB box) {
 		for (int x = (int) Math.floor(box.minX + 1.0E-4); x <= (int) Math.floor(box.maxX - 1.0E-4); x++) {
@@ -411,6 +447,9 @@ public final class Canvas {
 
 					if (state.isAir()) {
 						this.set(x, y, z, Blocks.BARRIER);
+					} else if (state.is(Blocks.BARRIER) && !this.shaped(x, y, z)) {
+						// (Wholly solid as it is: a shape would only take from it.)
+						continue;
 					} else if (!OsmaraBlocks.anchor(state) && !state.is(Blocks.SNOW) && !state.is(Blocks.BARRIER)) {
 						continue;
 					}

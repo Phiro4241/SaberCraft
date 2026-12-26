@@ -25,6 +25,7 @@ abstract class ChunkStatusTasksMixin {
 			CallbackInfoReturnable<CompletableFuture<ChunkAccess>> info) {
 		if (Osmara.is(context.level())) {
 			OsmaraWorld.fill(chunk);
+			OsmaraWorld.name(context.level(), chunk);
 			info.setReturnValue(CompletableFuture.completedFuture(chunk));
 		}
 	}

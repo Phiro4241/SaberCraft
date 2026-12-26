@@ -310,7 +310,7 @@ final class Farms {
 		int tz = z1;
 		c.clear(tx, y, tz, tx, yard - 1, tz);
 		Building.ladder(c, tx, y, tz, Direction.WEST, yard - 2);
-		c.set(tx, yard - 1, tz, OsmaraBlocks.DRIFTWOOD.trapdoor.defaultBlockState().setValue(BlockStateProperties.HALF,
+		c.hatch(tx, yard - 1, tz, OsmaraBlocks.DRIFTWOOD.trapdoor.defaultBlockState().setValue(BlockStateProperties.HALF,
 				Half.TOP));
 		At a = new At(c, x0 - 3, y, z0);
 		a.p("bed_bunk", 0.6, 0, 1.2, 0, 1).p("bed_bunk", 1.9, 0, 1.2, 0, 4).p("bed_bunk", 3.2, 0, 1.2, 0, 6).p("table_low", 4.2, 0, 4.2, 0, 2).p("doll", 4.0, 0.43, 4.1, 30, 1).p("toy_blocks", 2.8, 0, 4.4, 0, 1).p("crate_small", 5.6, 0, 0.7, 0, 0);

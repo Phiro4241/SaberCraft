@@ -57,14 +57,20 @@ public final class PropType {
 		return Collections.unmodifiableCollection(ALL.values());
 	}
 
-	/** Its solid parts at a place, turned (by quarters exactly; other angles take the box round the turned one). */
+	/** Its solid parts at a place, turned: by quarters as they are, at other angles in slices, so that nobody bumps into the air beside a crate that stands askew. */
 	List<AABB> solid(OsmaraMap.Prop prop) {
 		List<AABB> out = new ArrayList<>(this.boxes.length);
 		double angle = Math.toRadians(prop.yaw());
 		double cos = Math.cos(angle);
 		double sin = Math.sin(angle);
+		boolean askew = Math.abs(sin) > 0.035 && Math.abs(cos) > 0.035;
 
 		for (AABB b : this.boxes) {
+			if (askew && b.maxX - b.minX + b.maxZ - b.minZ > 0.5) {
+				slices(out, prop, b, cos, sin);
+				continue;
+			}
+
 			double x0 = Double.MAX_VALUE;
 			double z0 = Double.MAX_VALUE;
 			double x1 = -Double.MAX_VALUE;
@@ -85,5 +91,46 @@ public final class PropType {
 		}
 
 		return out;
+	}
+
+	/** A part that stands askew, cut across into slices an eighth to a quarter of a block thick. */
+	private static void slices(List<AABB> out, OsmaraMap.Prop prop, AABB b, double cos, double sin) {
+		double[] x = new double[4];
+		double[] z = new double[4];
+		double x0 = Double.MAX_VALUE;
+		double x1 = -Double.MAX_VALUE;
+
+		for (int i = 0; i < 4; i++) {
+			// (Round the edge, one corner after the other.)
+			double bx = i == 0 || i == 3 ? b.minX : b.maxX;
+			double bz = i < 2 ? b.minZ : b.maxZ;
+			x[i] = prop.x() + bx * cos - bz * sin;
+			z[i] = prop.z() + bx * sin + bz * cos;
+			x0 = Math.min(x0, x[i]);
+			x1 = Math.max(x1, x[i]);
+		}
+
+		int count = Math.max(2, (int) Math.ceil((x1 - x0) / (x1 - x0 > 3.0 ? 0.25 : 0.125)));
+		double step = (x1 - x0) / count;
+
+		for (int k = 0; k < count; k++) {
+			double at = x0 + (k + 0.5) * step;
+			double from = Double.MAX_VALUE;
+			double to = -Double.MAX_VALUE;
+
+			for (int i = 0; i < 4; i++) {
+				int j = (i + 1) % 4;
+
+				if ((x[i] < at) != (x[j] < at)) {
+					double there = z[i] + (z[j] - z[i]) * (at - x[i]) / (x[j] - x[i]);
+					from = Math.min(from, there);
+					to = Math.max(to, there);
+				}
+			}
+
+			if (to - from > 0.02) {
+				out.add(new AABB(at - step * 0.5, prop.y() + b.minY, from, at + step * 0.5, prop.y() + b.maxY, to));
+			}
+		}
 	}
 }

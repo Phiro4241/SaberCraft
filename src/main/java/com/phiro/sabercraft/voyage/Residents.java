@@ -95,6 +95,11 @@ public final class Residents implements Feature {
 		return Life.of(s).talk(s, actor);
 	}
 
+	@Override
+	public boolean speaks(VoyageSession s, Actor actor) {
+		return Life.of(s).speaks(s, actor);
+	}
+
 	/** The ship lies in the dock between the quests ({@code falcon.landed}). */
 	private void ship(VoyageSession s) {
 		Actor ship = s.actor(SHIP);

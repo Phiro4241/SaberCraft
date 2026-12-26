@@ -1,0 +1,997 @@
+package com.phiro.sabercraft.test.preview;
+
+import java.io.PrintStream;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.planet.PropModels;
+import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
+
+/**
+ * Development tool: does everything on the planet stand on, hang from or stick to something? ({@code PlanetPreview --floats out.txt [x0 z0 x1 z1]})
+ *
+ * <p>Every model is taken apart into pieces that touch each other. A piece is held if it touches a visible block, or another piece that is held.
+ * Told are, with their place on the map and in the world:
+ * <ul>
+ * <li>FLOATS: a piece that nothing holds,</li>
+ * <li>HOVERS: a thing that sticks to nothing but a wall (or other things) while the ground begins a little below its foot,</li>
+ * <li>JUTS: a thing that stands with less than half of its foot on anything,</li>
+ * <li>BLOCKS: a group of blocks that hangs together with nothing else.</li>
+ * </ul>
+ */
+final class PlanetFloats {
+	/** So far apart two things still touch (what a player does not see as a gap). */
+	private static final double TOUCH = 0.045;
+	private static final double HOVER = 0.7;
+	private static final int BELOW = 1;
+	private static final int ABOVE = 2;
+	private static final int SIDE = 4;
+	private static final int INSIDE = 8;
+	private static final AABB[] NOTHING = {};
+	private static final Map<BlockState, AABB[]> SHAPES = new ConcurrentHashMap<>();
+	private static final Map<String, List<Piece>> MODELS = new ConcurrentHashMap<>();
+
+	private PlanetFloats() {
+	}
+
+	/** A part of a model whose surfaces touch each other. */
+	private static final class Piece {
+		float[] quads;
+		float[] points;
+		double[] box;
+	}
+
+	/** One of them, where it is. */
+	private static final class Placed {
+		OsmaraMap.Prop prop;
+		int number;
+		int of;
+		float[] quads;
+		float[] points;
+		double[] box;
+		int contact;
+		boolean held;
+		final List<Placed> touches = new ArrayList<>();
+	}
+
+	/** All props in their places, what they touch and what is held. */
+	private static final class Scene {
+		final OsmaraMap map;
+		final Map<OsmaraMap.Prop, List<Placed>> byProp = new java.util.IdentityHashMap<>();
+		final List<Placed> all = new ArrayList<>();
+		final Map<Long, List<Placed>> grid = new HashMap<>();
+		final Map<Placed, List<Placed>> back = new java.util.IdentityHashMap<>();
+
+		Scene(OsmaraMap map, List<OsmaraMap.Prop> props) {
+			this.map = map;
+			List<List<Placed>> parts = props.parallelStream().map(p -> place(map, p)).toList();
+
+			for (int i = 0; i < props.size(); i++) {
+				this.byProp.put(props.get(i), parts.get(i));
+				this.all.addAll(parts.get(i));
+			}
+
+			for (Placed p : this.all) {
+				for (int x = cell(p.box[0] - TOUCH); x <= cell(p.box[3] + TOUCH); x++) {
+					for (int y = cell(p.box[1] - TOUCH); y <= cell(p.box[4] + TOUCH); y++) {
+						for (int z = cell(p.box[2] - TOUCH); z <= cell(p.box[5] + TOUCH); z++) {
+							this.grid.computeIfAbsent(BlockPos.asLong(x, y, z), k -> new ArrayList<>()).add(p);
+						}
+					}
+				}
+			}
+
+			// (What holds itself does not need the others, but may hold them.)
+			this.all.parallelStream().filter(p -> (p.contact & (INSIDE | BELOW)) == 0).forEach(p -> {
+				java.util.Set<Placed> near = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+				for (int x = cell(p.box[0] - TOUCH); x <= cell(p.box[3] + TOUCH); x++) {
+					for (int y = cell(p.box[1] - TOUCH); y <= cell(p.box[4] + TOUCH); y++) {
+						for (int z = cell(p.box[2] - TOUCH); z <= cell(p.box[5] + TOUCH); z++) {
+							near.addAll(this.grid.getOrDefault(BlockPos.asLong(x, y, z), List.of()));
+						}
+					}
+				}
+
+				for (Placed other : near) {
+					if (other != p && together(p.prop, other.prop) && meet(p.box, other.box, TOUCH) && (touch(p.points, other.quads, other.box) || touch(other.points, p.quads, p.box))) {
+						p.touches.add(other);
+					}
+				}
+			});
+
+			for (Placed p : this.all) {
+				for (Placed other : p.touches) {
+					this.back.computeIfAbsent(other, k -> new ArrayList<>()).add(p);
+				}
+			}
+
+			Deque<Placed> open = new ArrayDeque<>();
+
+			for (Placed p : this.all) {
+				if (p.contact != 0) {
+					p.held = true;
+					open.add(p);
+				}
+			}
+
+			while (!open.isEmpty()) {
+				for (Placed other : this.near(open.poll())) {
+					if (!other.held) {
+						other.held = true;
+						open.add(other);
+					}
+				}
+			}
+		}
+
+		List<Placed> near(Placed p) {
+			List<Placed> near = new ArrayList<>(p.touches);
+			near.addAll(this.back.getOrDefault(p, List.of()));
+			return near;
+		}
+
+		/** How far the foot of a thing is over what is below, if it only touches something at its side (else 0). */
+		double gap(OsmaraMap.Prop prop) {
+			List<Placed> own = this.byProp.get(prop);
+			double foot = own.stream().mapToDouble(p -> p.box[1]).min().orElse(0);
+			double least = 99;
+
+			for (Placed p : own) {
+				if ((p.contact & (ABOVE | INSIDE | BELOW)) != 0) {
+					return 0;
+				}
+
+				for (int i = 0; p.box[1] < foot + 0.02 && i < p.points.length; i += 3) {
+					if (p.points[i + 1] < foot + 0.02) {
+						least = Math.min(least, below(this.map, this.grid, prop, own, p.points[i], p.points[i + 1], p.points[i + 2]));
+					}
+				}
+			}
+
+			return least > 90 ? 0 : least;
+		}
+
+		/** Where a group that hangs in the air goes: down, up or back to the wall, by what its greatest part is. Null: nothing is near enough. */
+		double @org.jspecify.annotations.Nullable [] way(OsmaraMap.Prop lead, List<OsmaraMap.Prop> group) {
+			List<Placed> own = new ArrayList<>();
+			group.forEach(g -> own.addAll(this.byProp.get(g)));
+			String id = lead.type().id;
+
+			if (HANGS.matcher(id).matches()) {
+				double up = this.free(lead, own, 0, 1, 0, 1.6);
+				return up < 1.6 ? new double[] {0, up, 0} : null;
+			}
+
+			if (STICKS.matcher(id).matches()) {
+				// (Its back is to the wall: the front looks where it is turned.)
+				double sin = Math.sin(Math.toRadians(lead.yaw()));
+				double cos = Math.cos(Math.toRadians(lead.yaw()));
+				double wall = this.free(lead, own, sin, 0, -cos, 0.8);
+
+				if (wall < 0.8) {
+					// (Flat on it, not in it.)
+					wall -= 0.014;
+					return new double[] {sin * wall, 0, -cos * wall};
+				}
+
+				wall = this.free(lead, own, -sin, 0, cos, 0.8) - 0.014;
+				return wall < 0.8 ? new double[] {-sin * wall, 0, cos * wall} : null;
+			}
+
+			double down = this.free(lead, own, 0, -1, 0, 1.3);
+			boolean flat = own.stream().allMatch(p -> p.box[4] - p.box[1] < 0.06);
+			return down < 1.3 ? new double[] {0, flat ? 0.012 - down : -down, 0} : null;
+		}
+
+		/** How far they can go that way until something visible is there. */
+		private double free(OsmaraMap.Prop prop, List<Placed> own, double dx, double dy, double dz, double most) {
+			Map<Long, AABB[]> cells = new HashMap<>();
+
+			for (double by = 0.0; by < most; by += 0.01) {
+				for (Placed p : own) {
+					float[] q = p.points;
+
+					for (int i = 0; i < q.length; i += 3) {
+						if (solid(this.map, prop.overlay(), cells, q[i] + dx * by, q[i + 1] + dy * by, q[i + 2] + dz * by)) {
+							return by;
+						}
+					}
+
+					if (Math.round(by * 100) % 3 == 0) {
+						double[] box = {p.box[0] + dx * by, p.box[1] + dy * by, p.box[2] + dz * by, p.box[3] + dx * by, p.box[4] + dy * by, p.box[5] + dz * by};
+						float[] moved = null;
+
+						for (Placed other : this.around(box)) {
+							if (other.held && !own.contains(other) && together(prop, other.prop) && meet(box, other.box, 0.0)) {
+								if (moved == null) {
+									moved = new float[q.length];
+
+									for (int i = 0; i < q.length; i += 3) {
+										moved[i] = (float) (q[i] + dx * by);
+										moved[i + 1] = (float) (q[i + 1] + dy * by);
+										moved[i + 2] = (float) (q[i + 2] + dz * by);
+									}
+								}
+
+								if (touch(moved, other.quads, other.box)) {
+									return by;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			return 99;
+		}
+
+		private java.util.Set<Placed> around(double[] box) {
+			java.util.Set<Placed> near = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+			for (int x = cell(box[0]); x <= cell(box[3]); x++) {
+				for (int y = cell(box[1]); y <= cell(box[4]); y++) {
+					for (int z = cell(box[2]); z <= cell(box[5]); z++) {
+						near.addAll(this.grid.getOrDefault(BlockPos.asLong(x, y, z), List.of()));
+					}
+				}
+			}
+
+			return near;
+		}
+	}
+
+	static int run(String out, String[] area) throws java.io.IOException {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		double x0 = area.length > 3 ? Double.parseDouble(area[0]) : 0;
+		double z0 = area.length > 3 ? Double.parseDouble(area[1]) : 0;
+		double x1 = area.length > 3 ? Double.parseDouble(area[2]) : Osmara.SIZE;
+		double z1 = area.length > 3 ? Double.parseDouble(area[3]) : Osmara.SIZE;
+		List<OsmaraMap.Prop> props = map.allProps().stream().flatMap(List::stream).filter(p -> p.x() >= x0 && p.x() < x1 && p.z() >= z0 && p.z() < z1).toList();
+		Scene scene = new Scene(map, props);
+		Map<OsmaraMap.Prop, List<Placed>> byProp = scene.byProp;
+		List<Placed> all = scene.all;
+		Map<Long, List<Placed>> grid = scene.grid;
+		System.out.printf("%d props, %d pieces%n", props.size(), all.size());
+		Map<String, List<String>> told = new TreeMap<>();
+
+		for (Placed p : all) {
+			if (!p.held) {
+				double under = under(map, grid, p.prop, List.of(p), p.points, p.box);
+				tell(told, "FLOATS " + p.prop.type().id, p.prop, String.format(Locale.ROOT, "piece %d/%d, %.2fx%.2fx%.2f at %.2f %.2f %.2f, %s", p.number + 1, p.of, p.box[3] - p.box[0], p.box[4] - p.box[1],
+						p.box[5] - p.box[2], (p.box[0] + p.box[3]) / 2, p.box[1], (p.box[2] + p.box[5]) / 2, under > 8 ? "nothing below" : String.format(Locale.ROOT, "%.2f over what is below", under)));
+			}
+		}
+
+		record Stand(OsmaraMap.Prop prop, String kind, String words) {
+		}
+
+		List<Stand> stands = props.parallelStream().map(prop -> {
+			List<Placed> own = byProp.get(prop);
+
+			if (own.isEmpty() || own.stream().noneMatch(p -> p.held)) {
+				return null;
+			}
+
+			double foot = own.stream().mapToDouble(p -> p.box[1]).min().orElse(0);
+			int count = 0;
+			int on = 0;
+			double least = 99;
+			int contact = 0;
+
+			for (Placed p : own) {
+				contact |= p.contact;
+
+				if (p.box[1] > foot + 0.02) {
+					continue;
+				}
+
+				for (int i = 0; i < p.points.length; i += 3) {
+					if (p.points[i + 1] < foot + 0.02) {
+						double under = below(map, grid, prop, own, p.points[i], p.points[i + 1], p.points[i + 2]);
+						count++;
+						on += under < 0.07 ? 1 : 0;
+						least = Math.min(least, under);
+					}
+				}
+			}
+
+			if (count == 0) {
+				return null;
+			}
+
+			if (least > 0.035 && least < HOVER && (contact & (ABOVE | INSIDE)) == 0) {
+				return new Stand(prop, "HOVERS ", String.format(Locale.ROOT, "foot at %.3f, %.3f over what is below%s", foot, least, (contact & SIDE) != 0 ? ", beside a wall" : ""));
+			}
+
+			if (on > 0 && on < count * 0.45 && count > 8 && (contact & (ABOVE | INSIDE)) == 0) {
+				return new Stand(prop, "JUTS   ", String.format(Locale.ROOT, "foot at %.3f, %d %% of it on something", foot, on * 100 / count));
+			}
+
+			return null;
+		}).filter(java.util.Objects::nonNull).toList();
+
+		for (Stand stand : stands) {
+			tell(told, stand.kind + stand.prop.type().id, stand.prop, stand.words);
+		}
+
+		blocks(map, (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
+
+		try (PrintStream file = new PrintStream(out, java.nio.charset.StandardCharsets.UTF_8)) {
+			for (Map.Entry<String, List<String>> entry : told.entrySet()) {
+				file.println("== " + entry.getKey() + " (" + entry.getValue().size() + ")");
+				entry.getValue().stream().sorted().forEach(line -> file.println("   " + line));
+			}
+		}
+
+		for (String kind : List.of("FLOATS", "HOVERS", "JUTS", "BLOCKS")) {
+			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
+					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
+		}
+
+		return 0;
+	}
+
+	// --- Settling ----------------------------------------------------------------------------------------------------
+
+	private static final java.util.regex.Pattern HANGS = java.util.regex.Pattern.compile(
+			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|sign_hanging|buoys_hung|bell_great$|crane_hook|fort_magnet|cable_up|dusk_sheets|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
+	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
+			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
+					+ "fort_spot|pipe_1|pipe_2|pipe_4|cable_4|cable_2|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
+	/** (Between two points: they belong to both ends.) */
+	private static final java.util.regex.Pattern SPANS = java.util.regex.Pattern.compile("(span_.*|guide_rope.*|hammock)");
+
+	/** Measures the moves of {@code settle.txt}. */
+	static int settle(String out, String left) throws java.io.IOException {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		List<OsmaraMap.Prop> first = map.allProps().stream().flatMap(List::stream).toList();
+		OsmaraMap.Prop[] now = first.toArray(OsmaraMap.Prop[]::new);
+		Map<OsmaraMap.Prop, String> why = new java.util.IdentityHashMap<>();
+
+		for (int round = 0; round < 6; round++) {
+			OsmaraMap.Prop[] then = now.clone();
+			Scene scene = new Scene(map, List.of(then));
+			Map<OsmaraMap.Prop, Integer> index = new java.util.IdentityHashMap<>();
+
+			for (int i = 0; i < now.length; i++) {
+				index.put(now[i], i);
+			}
+
+			why.clear();
+			int moved = 0;
+			java.util.Set<OsmaraMap.Prop> done = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+			for (int i = 0; i < now.length; i++) {
+				OsmaraMap.Prop prop = then[i];
+				List<Placed> own = scene.byProp.get(prop);
+
+				if (own.isEmpty() || SPANS.matcher(prop.type().id).matches() || !done.add(prop)) {
+					continue;
+				}
+
+				boolean held = own.stream().anyMatch(p -> p.held);
+
+				if (held) {
+					double gap = stands(prop) ? scene.gap(prop) : 0.0;
+
+					if (gap > 0.035 && gap < HOVER) {
+						now[i] = by(prop, 0.0, -gap, 0.0);
+						moved++;
+					}
+
+					continue;
+				}
+
+				// Everything that hangs together with it goes along.
+				List<OsmaraMap.Prop> group = new ArrayList<>(List.of(prop));
+
+				for (int k = 0; k < group.size(); k++) {
+					for (Placed p : scene.byProp.get(group.get(k))) {
+						for (Placed other : scene.near(p)) {
+							if (done.add(other.prop)) {
+								group.add(other.prop);
+							}
+						}
+					}
+				}
+
+				OsmaraMap.Prop lead = group.stream().max(java.util.Comparator.comparingDouble(g -> size(scene.byProp.get(g)))).orElseThrow();
+				double[] by = scene.way(lead, group);
+
+				if (by == null) {
+					why.put(prop, "with " + group.size() + ", lead " + lead.type().id);
+					continue;
+				}
+
+				for (OsmaraMap.Prop g : group) {
+					int at = index.get(g);
+					now[at] = by(now[at], by[0], by[1], by[2]);
+				}
+
+				moved++;
+			}
+
+			System.out.println("round " + round + ": " + moved + " moved, " + why.size() + " left");
+
+			if (moved == 0) {
+				break;
+			}
+		}
+
+		List<String> lines = new ArrayList<>();
+
+		for (int i = 0; i < now.length; i++) {
+			OsmaraMap.Prop a = first.get(i);
+			OsmaraMap.Prop b = now[i];
+
+			if (a != b) {
+				lines.add(String.format(Locale.ROOT, "%s %.2f %.2f %.2f %.3f %.3f %.3f", a.type().id, a.x(), a.y(), a.z(), b.x() - a.x(), b.y() - a.y(), b.z() - a.z()));
+			}
+		}
+
+		java.util.Collections.sort(lines);
+		java.nio.file.Files.write(java.nio.file.Path.of(out), lines.stream().distinct().toList());
+		Map<String, List<String>> told = new TreeMap<>();
+		why.forEach((prop, words) -> tell(told, prop.type().id, prop, words));
+		List<String> rest = new ArrayList<>();
+		told.forEach((kind, list) -> {
+			rest.add("== " + kind + " (" + list.size() + ")");
+			list.stream().sorted().forEach(line -> rest.add("   " + line));
+		});
+		java.nio.file.Files.write(java.nio.file.Path.of(left), rest);
+		return 0;
+	}
+
+	private static boolean stands(OsmaraMap.Prop prop) {
+		return !HANGS.matcher(prop.type().id).matches() && !STICKS.matcher(prop.type().id).matches() && !SPANS.matcher(prop.type().id).matches();
+	}
+
+	private static double size(List<Placed> own) {
+		return own.stream().mapToDouble(p -> (p.box[3] - p.box[0]) * (p.box[4] - p.box[1] + 0.1) * (p.box[5] - p.box[2])).sum();
+	}
+
+	private static OsmaraMap.Prop by(OsmaraMap.Prop p, double x, double y, double z) {
+		return new OsmaraMap.Prop(p.type(), p.x() + x, p.y() + y, p.z() + z, p.yaw(), p.variant(), p.cell(), p.overlay());
+	}
+
+	private static void tell(Map<String, List<String>> told, String kind, OsmaraMap.Prop prop, String words) {
+		told.computeIfAbsent(kind, k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%.2f %.2f %.2f yaw %.0f v%d%s (world %d %d %d): %s", prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant(),
+				prop.overlay() == null ? "" : " [" + prop.overlay() + "]", (int) Math.floor(prop.x()) + 8192, (int) Math.floor(prop.y()), (int) Math.floor(prop.z()) + 8192, words));
+	}
+
+	/** (What is there only at times holds nothing that is always there.) */
+	private static boolean together(OsmaraMap.Prop one, OsmaraMap.Prop other) {
+		return other.overlay() == null || other.overlay().equals(one.overlay());
+	}
+
+	private static int cell(double v) {
+		return (int) Math.floor(v / 2.0);
+	}
+
+	private static boolean meet(double[] a, double[] b, double by) {
+		return a[0] - by <= b[3] && b[0] - by <= a[3] && a[1] - by <= b[4] && b[1] - by <= a[4] && a[2] - by <= b[5] && b[2] - by <= a[5];
+	}
+
+	// --- Models ------------------------------------------------------------------------------------------------------
+
+	private static List<Piece> pieces(OsmaraMap.Prop prop) {
+		return MODELS.computeIfAbsent(prop.type().id + ":" + prop.variant(), key -> {
+			PropModels.Model model = PropModels.of(prop.type().id);
+			List<float[]> quads = new ArrayList<>();
+
+			if (model != null) {
+				model.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+					if (layer == MeshBuilder.Layer.LIGHT || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.GLOW) {
+						// (Light and pictures of light may be in the air.)
+						return;
+					}
+
+					float[] q = new float[12];
+
+					for (int i = 0; i < 4; i++) {
+						q[i * 3] = p[i * 5];
+						q[i * 3 + 1] = p[i * 5 + 1];
+						q[i * 3 + 2] = p[i * 5 + 2];
+					}
+
+					quads.add(q);
+				}), prop.variant());
+			}
+
+			return split(quads);
+		});
+	}
+
+	private static List<Piece> split(List<float[]> quads) {
+		int n = quads.size();
+		int[] root = new int[n];
+		float[][] points = new float[n][];
+		double[][] boxes = new double[n][];
+
+		for (int i = 0; i < n; i++) {
+			root[i] = i;
+			points[i] = points(quads.get(i), 0.12, 14);
+			boxes[i] = box(quads.get(i));
+		}
+
+		Integer[] order = new Integer[n];
+		Arrays.setAll(order, i -> i);
+		Arrays.sort(order, java.util.Comparator.comparingDouble(i -> boxes[i][0]));
+
+		for (int a = 0; a < n; a++) {
+			int i = order[a];
+
+			for (int b = a + 1; b < n && boxes[order[b]][0] <= boxes[i][3] + TOUCH; b++) {
+				int j = order[b];
+
+				if (find(root, i) != find(root, j) && meet(boxes[i], boxes[j], TOUCH) && (touch(points[i], quads.get(j), boxes[j]) || touch(points[j], quads.get(i), boxes[i]))) {
+					root[find(root, i)] = find(root, j);
+				}
+			}
+		}
+
+		Map<Integer, List<Integer>> groups = new TreeMap<>();
+
+		for (int i = 0; i < n; i++) {
+			groups.computeIfAbsent(find(root, i), k -> new ArrayList<>()).add(i);
+		}
+
+		List<Piece> pieces = new ArrayList<>();
+
+		for (List<Integer> group : groups.values()) {
+			Piece piece = new Piece();
+			piece.quads = new float[group.size() * 12];
+			int count = 0;
+
+			for (int i : group) {
+				count += points[i].length;
+			}
+
+			piece.points = new float[count];
+			int at = 0;
+
+			for (int k = 0; k < group.size(); k++) {
+				int i = group.get(k);
+				System.arraycopy(quads.get(i), 0, piece.quads, k * 12, 12);
+				System.arraycopy(points[i], 0, piece.points, at, points[i].length);
+				at += points[i].length;
+			}
+
+			piece.box = box(piece.quads);
+			pieces.add(piece);
+		}
+
+		return pieces;
+	}
+
+	private static int find(int[] root, int i) {
+		while (root[i] != i) {
+			root[i] = root[root[i]];
+			i = root[i];
+		}
+
+		return i;
+	}
+
+	/** Points on a quad, its edges and corners among them. */
+	private static float[] points(float[] q, double step, int most) {
+		int u = Math.clamp((int) Math.ceil(Math.max(length(q, 0, 1), length(q, 3, 2)) / step), 1, most);
+		int v = Math.clamp((int) Math.ceil(Math.max(length(q, 0, 3), length(q, 1, 2)) / step), 1, most);
+		float[] out = new float[(u + 1) * (v + 1) * 3];
+		int at = 0;
+
+		for (int i = 0; i <= u; i++) {
+			for (int j = 0; j <= v; j++) {
+				float s = (float) i / u;
+				float t = (float) j / v;
+
+				for (int k = 0; k < 3; k++) {
+					out[at++] = (q[k] * (1 - s) + q[3 + k] * s) * (1 - t) + (q[9 + k] * (1 - s) + q[6 + k] * s) * t;
+				}
+			}
+		}
+
+		return out;
+	}
+
+	private static double length(float[] q, int a, int b) {
+		return Math.sqrt(Math.pow(q[a * 3] - q[b * 3], 2) + Math.pow(q[a * 3 + 1] - q[b * 3 + 1], 2) + Math.pow(q[a * 3 + 2] - q[b * 3 + 2], 2));
+	}
+
+	private static double[] box(float[] xyz) {
+		double[] box = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9};
+
+		for (int i = 0; i < xyz.length; i++) {
+			box[i % 3] = Math.min(box[i % 3], xyz[i]);
+			box[3 + i % 3] = Math.max(box[3 + i % 3], xyz[i]);
+		}
+
+		return box;
+	}
+
+	private static boolean touch(float[] points, float[] quads, double[] box) {
+		for (int i = 0; i < points.length; i += 3) {
+			float x = points[i];
+			float y = points[i + 1];
+			float z = points[i + 2];
+
+			if (x < box[0] - TOUCH || x > box[3] + TOUCH || y < box[1] - TOUCH || y > box[4] + TOUCH || z < box[2] - TOUCH || z > box[5] + TOUCH) {
+				continue;
+			}
+
+			for (int q = 0; q < quads.length; q += 12) {
+				if (triangle(x, y, z, quads, q, q + 3, q + 6) < TOUCH * TOUCH || triangle(x, y, z, quads, q, q + 6, q + 9) < TOUCH * TOUCH) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/** How far (squared) a point is from a triangle. */
+	private static double triangle(double px, double py, double pz, float[] v, int a, int b, int c) {
+		double abx = v[b] - v[a];
+		double aby = v[b + 1] - v[a + 1];
+		double abz = v[b + 2] - v[a + 2];
+		double acx = v[c] - v[a];
+		double acy = v[c + 1] - v[a + 1];
+		double acz = v[c + 2] - v[a + 2];
+		double apx = px - v[a];
+		double apy = py - v[a + 1];
+		double apz = pz - v[a + 2];
+		double d1 = abx * apx + aby * apy + abz * apz;
+		double d2 = acx * apx + acy * apy + acz * apz;
+
+		if (d1 <= 0 && d2 <= 0) {
+			return apx * apx + apy * apy + apz * apz;
+		}
+
+		double bpx = px - v[b];
+		double bpy = py - v[b + 1];
+		double bpz = pz - v[b + 2];
+		double d3 = abx * bpx + aby * bpy + abz * bpz;
+		double d4 = acx * bpx + acy * bpy + acz * bpz;
+
+		if (d3 >= 0 && d4 <= d3) {
+			return bpx * bpx + bpy * bpy + bpz * bpz;
+		}
+
+		double vc = d1 * d4 - d3 * d2;
+
+		if (vc <= 0 && d1 >= 0 && d3 <= 0) {
+			double t = d1 / (d1 - d3);
+			return square(apx - abx * t, apy - aby * t, apz - abz * t);
+		}
+
+		double cpx = px - v[c];
+		double cpy = py - v[c + 1];
+		double cpz = pz - v[c + 2];
+		double d5 = abx * cpx + aby * cpy + abz * cpz;
+		double d6 = acx * cpx + acy * cpy + acz * cpz;
+
+		if (d6 >= 0 && d5 <= d6) {
+			return cpx * cpx + cpy * cpy + cpz * cpz;
+		}
+
+		double vb = d5 * d2 - d1 * d6;
+
+		if (vb <= 0 && d2 >= 0 && d6 <= 0) {
+			double t = d2 / (d2 - d6);
+			return square(apx - acx * t, apy - acy * t, apz - acz * t);
+		}
+
+		double va = d3 * d6 - d5 * d4;
+
+		if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
+			double t = (d4 - d3) / (d4 - d3 + (d5 - d6));
+			return square(bpx - (acx - abx) * t, bpy - (acy - aby) * t, bpz - (acz - abz) * t);
+		}
+
+		double sum = 1.0 / (va + vb + vc);
+		double s = vb * sum;
+		double t = vc * sum;
+		return square(apx - abx * s - acx * t, apy - aby * s - acy * t, apz - abz * s - acz * t);
+	}
+
+	private static double square(double x, double y, double z) {
+		return x * x + y * y + z * z;
+	}
+
+	// --- On the map --------------------------------------------------------------------------------------------------
+
+	private static List<Placed> place(OsmaraMap map, OsmaraMap.Prop prop) {
+		List<Placed> out = new ArrayList<>();
+		List<Piece> pieces = pieces(prop);
+		double cos = Math.cos(Math.toRadians(prop.yaw()));
+		double sin = Math.sin(Math.toRadians(prop.yaw()));
+		Map<Long, AABB[]> cells = new HashMap<>();
+
+		for (int i = 0; i < pieces.size(); i++) {
+			Placed placed = new Placed();
+			placed.prop = prop;
+			placed.number = i;
+			placed.of = pieces.size();
+			placed.quads = turn(pieces.get(i).quads, prop, cos, sin);
+			placed.points = turn(pieces.get(i).points, prop, cos, sin);
+			placed.box = box(placed.quads);
+			placed.contact = contact(map, prop.overlay(), placed.points, cells);
+			out.add(placed);
+		}
+
+		return out;
+	}
+
+	private static float[] turn(float[] xyz, OsmaraMap.Prop prop, double cos, double sin) {
+		float[] out = new float[xyz.length];
+
+		for (int i = 0; i < xyz.length; i += 3) {
+			out[i] = (float) (prop.x() + xyz[i] * cos - xyz[i + 2] * sin);
+			out[i + 1] = (float) (prop.y() + xyz[i + 1]);
+			out[i + 2] = (float) (prop.z() + xyz[i] * sin + xyz[i + 2] * cos);
+		}
+
+		return out;
+	}
+
+	private static int contact(OsmaraMap map, String overlay, float[] points, Map<Long, AABB[]> cells) {
+		int contact = 0;
+
+		for (int i = 0; i < points.length; i += 3) {
+			double x = points[i];
+			double y = points[i + 1];
+			double z = points[i + 2];
+
+			if (solid(map, overlay, cells, x, y, z)) {
+				contact |= INSIDE;
+			}
+
+			if ((contact & BELOW) == 0 && solid(map, overlay, cells, x, y - TOUCH, z)) {
+				contact |= BELOW;
+			}
+
+			if ((contact & ABOVE) == 0 && solid(map, overlay, cells, x, y + TOUCH, z)) {
+				contact |= ABOVE;
+			}
+
+			if ((contact & SIDE) == 0 && (solid(map, overlay, cells, x + TOUCH, y, z) || solid(map, overlay, cells, x - TOUCH, y, z) || solid(map, overlay, cells, x, y, z + TOUCH) || solid(map, overlay, cells, x, y, z - TOUCH))) {
+				contact |= SIDE;
+			}
+		}
+
+		return contact;
+	}
+
+	private static boolean solid(OsmaraMap map, String overlay, Map<Long, AABB[]> cells, double x, double y, double z) {
+		int bx = (int) Math.floor(x);
+		int by = (int) Math.floor(y);
+		int bz = (int) Math.floor(z);
+		AABB[] boxes = cells.computeIfAbsent(BlockPos.asLong(bx, by, bz), k -> shape(map, overlay, bx, by, bz));
+
+		for (AABB box : boxes) {
+			if (x - bx >= box.minX - 1e-4 && x - bx <= box.maxX + 1e-4 && y - by >= box.minY - 1e-4 && y - by <= box.maxY + 1e-4 && z - bz >= box.minZ - 1e-4 && z - bz <= box.maxZ + 1e-4) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** What one sees of a block. */
+	private static AABB[] shape(OsmaraMap map, String overlay, int x, int y, int z) {
+		if (y < 0 || y >= Osmara.HEIGHT) {
+			return NOTHING;
+		}
+
+		BlockState state = overlay == null ? null : map.overlaid(overlay, x, y, z);
+		state = state == null ? map.at(x, y, z) : state;
+		return SHAPES.computeIfAbsent(state, s -> !visible(s) ? NOTHING : s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs().toArray(AABB[]::new));
+	}
+
+	private static boolean visible(BlockState state) {
+		return !state.isAir() && !state.is(Blocks.BARRIER) && !state.is(Blocks.LIGHT) && !OsmaraBlocks.anchor(state) && state.getFluidState().isEmpty();
+	}
+
+	private static double under(OsmaraMap map, Map<Long, List<Placed>> grid, OsmaraMap.Prop prop, List<Placed> own, float[] points, double[] box) {
+		double least = 99;
+
+		for (int i = 0; i < points.length; i += 3) {
+			if (points[i + 1] < box[1] + 0.05) {
+				least = Math.min(least, below(map, grid, prop, own, points[i], points[i + 1], points[i + 2]));
+			}
+		}
+
+		return least;
+	}
+
+	/** How far it is down from a point to the next thing one sees (0: it is in it; 99: nothing for a long way). */
+	private static double below(OsmaraMap map, Map<Long, List<Placed>> grid, OsmaraMap.Prop prop, List<Placed> own, double x, double y, double z) {
+		double best = 99;
+		int bx = (int) Math.floor(x);
+		int bz = (int) Math.floor(z);
+
+		for (int by = (int) Math.floor(y + 0.01); by > y - 9 && best > 90; by--) {
+			for (AABB box : shape(map, prop.overlay(), bx, by, bz)) {
+				if (x - bx >= box.minX - 0.01 && x - bx <= box.maxX + 0.01 && z - bz >= box.minZ - 0.01 && z - bz <= box.maxZ + 0.01 && by + box.minY <= y + 0.01) {
+					best = Math.min(best, Math.max(0.0, y - by - box.maxY));
+				}
+			}
+		}
+
+		for (int cy = cell(y); cy >= cell(y - Math.min(best, 3.0)); cy--) {
+			for (Placed other : grid.getOrDefault(BlockPos.asLong(cell(x), cy, cell(z)), List.of())) {
+				if (own.contains(other) || !together(prop, other.prop) || x < other.box[0] - 0.02 || x > other.box[3] + 0.02 || z < other.box[2] - 0.02 || z > other.box[5] + 0.02) {
+					continue;
+				}
+
+				for (int q = 0; q < other.quads.length; q += 12) {
+					double at = Math.max(height(x, z, other.quads, q, q + 3, q + 6, y), height(x, z, other.quads, q, q + 6, q + 9, y));
+
+					if (at > -1e8) {
+						best = Math.min(best, Math.max(0.0, y - at));
+					}
+				}
+			}
+		}
+
+		return best;
+	}
+
+	/** The height of a triangle over a point of the ground, or -1e9: not over it, or higher than {@code most}. */
+	private static double height(double x, double z, float[] v, int a, int b, int c, double most) {
+		double d = (v[b + 2] - v[c + 2]) * (v[a] - v[c]) + (v[c] - v[b]) * (v[a + 2] - v[c + 2]);
+
+		if (Math.abs(d) < 1e-7) {
+			return -1e9;
+		}
+
+		double s = ((v[b + 2] - v[c + 2]) * (x - v[c]) + (v[c] - v[b]) * (z - v[c + 2])) / d;
+		double t = ((v[c + 2] - v[a + 2]) * (x - v[c]) + (v[a] - v[c]) * (z - v[c + 2])) / d;
+
+		if (s < -0.01 || t < -0.01 || s + t > 1.01) {
+			return -1e9;
+		}
+
+		double y = s * v[a + 1] + t * v[b + 1] + (1 - s - t) * v[c + 1];
+		return y <= most + TOUCH ? y : -1e9;
+	}
+
+	// --- Blocks ------------------------------------------------------------------------------------------------------
+
+	/** Groups of blocks that hang together with nothing that reaches the ground. */
+	private static void blocks(OsmaraMap map, int x0, int z0, int x1, int z1, Map<Long, List<Placed>> grid, Map<String, List<String>> told) {
+		int w = x1 - x0;
+		int d = z1 - z0;
+		int h = Osmara.HEIGHT;
+		short[] ids = new short[w * d * h];
+		List<BlockState> states = new ArrayList<>();
+		Map<BlockState, Short> index = new HashMap<>();
+		states.add(null);
+
+		for (int cx = x0 >> 4; cx < x1 + 15 >> 4; cx++) {
+			for (int cz = z0 >> 4; cz < z1 + 15 >> 4; cz++) {
+				map.chunk(cx, cz, (x, y, z, state) -> {
+					if (x >= x0 && x < x1 && z >= z0 && z < z1 && visible(state) && !state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()) {
+						ids[((x - x0) * d + z - z0) * h + y] = index.computeIfAbsent(state, s -> {
+							states.add(s);
+							return (short) (states.size() - 1);
+						});
+					}
+				});
+			}
+		}
+
+		java.util.BitSet seen = new java.util.BitSet(ids.length);
+		int[] stack = new int[1 << 20];
+
+		for (int start = 0; start < ids.length; start++) {
+			// (First of all what is low down: nearly everything hangs together with that.)
+			if (ids[start] == 0 || seen.get(start)) {
+				continue;
+			}
+
+			int top = 0;
+			stack[top++] = start;
+			seen.set(start);
+			int size = 0;
+			boolean low = false;
+			List<Integer> some = new ArrayList<>();
+
+			while (top > 0) {
+				int at = stack[--top];
+				int y = at % h;
+				int z = at / h % d;
+				int x = at / h / d;
+				size++;
+				low |= y < 3 || x == 0 || z == 0 || x == w - 1 || z == d - 1;
+
+				if (some.size() < 4000) {
+					some.add(at);
+				}
+
+				for (int k = 0; k < 6; k++) {
+					int nx = x + (k == 0 ? 1 : k == 1 ? -1 : 0);
+					int ny = y + (k == 2 ? 1 : k == 3 ? -1 : 0);
+					int nz = z + (k == 4 ? 1 : k == 5 ? -1 : 0);
+
+					if (nx < 0 || ny < 0 || nz < 0 || nx >= w || ny >= h || nz >= d) {
+						continue;
+					}
+
+					int next = (nx * d + nz) * h + ny;
+
+					if (ids[next] != 0 && !seen.get(next)) {
+						seen.set(next);
+
+						if (top == stack.length) {
+							stack = Arrays.copyOf(stack, top * 2);
+						}
+
+						stack[top++] = next;
+					}
+				}
+			}
+
+			if (!low) {
+				int at = some.stream().min(java.util.Comparator.comparingInt(i -> i % h)).orElseThrow();
+				int x = at / h / d + x0;
+				int y = at % h;
+				int z = at / h % d + z0;
+				boolean held = false;
+
+				for (int i : some) {
+					held |= holds(grid, i / h / d + x0, i % h, i / h % d + z0);
+				}
+
+				told.computeIfAbsent("BLOCKS " + (held ? "by things " : "alone ") + states.get(ids[at]).getBlock().getDescriptionId(), k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%d %d %d (world %d %d %d): %d blocks, lowest %s", x, y, z, x + 8192, y,
+						z + 8192, size, states.get(ids[at])));
+			}
+		}
+	}
+
+	private static boolean holds(Map<Long, List<Placed>> grid, int x, int y, int z) {
+		for (int i = 0; i < 8; i++) {
+			double px = x + (i & 1);
+			double py = y + (i >> 1 & 1);
+			double pz = z + (i >> 2);
+
+			for (Placed p : grid.getOrDefault(BlockPos.asLong(cell(px), cell(py), cell(pz)), List.of())) {
+				if (p.held && p.prop.overlay() == null && meet(new double[] {x, y, z, x + 1, y + 1, z + 1}, p.box, 0.02) && inside(p.points, x, y, z)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private static boolean inside(float[] points, int x, int y, int z) {
+		for (int i = 0; i < points.length; i += 3) {
+			if (points[i] > x - 0.05 && points[i] < x + 1.05 && points[i + 1] > y - 0.05 && points[i + 1] < y + 1.05 && points[i + 2] > z - 0.05 && points[i + 2] < z + 1.05) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+}

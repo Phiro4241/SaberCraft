@@ -103,6 +103,9 @@ import com.phiro.sabercraft.voyage.Where;
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
+ * blocks                               every kind of block of the planet used and struck: nothing may change (but doors)
+ * answers 40 [30]                      goes to everybody within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
+ * audit                                fails if two people were in one place, somebody hung in the air or stood in a wall so far (see {@link VoyageAudit})
  * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
  * small on                             a small window (pictures stay as large): more ticks a second
  * back x y z yaw                       where the bot goes on in "win" after a defeat (up a climb it does not find itself)
@@ -135,6 +138,7 @@ public final class VoyagePlay {
 		int number = 0;
 		this.difficulty = "normal";
 		this.loose = false;
+		VoyageAudit.begin();
 		boolean soft = false;
 		boolean lost = false;
 
@@ -198,6 +202,8 @@ public final class VoyagePlay {
 				}
 			}
 		}
+
+		SaberCraft.LOGGER.info("AUDIT {}: {} things found", name, VoyageAudit.found().size());
 
 		if (!this.problems.isEmpty()) {
 			throw new AssertionError(String.join("\n", this.problems));
@@ -631,6 +637,15 @@ public final class VoyagePlay {
 				while (!this.test(until) && this.<Integer>compute(s -> s.time()) - from < number(words, 1, 60.0) * 20.0) {
 					new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(20.0, () -> this.test(until));
 					this.context.waitTicks(10);
+				}
+			}
+			case "blocks" -> SaberCraft.LOGGER.info("PLAY blocks: {}", this.<String>compute(VoyageAudit::blocks));
+			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0));
+			case "audit" -> {
+				List<String> found = VoyageAudit.found();
+
+				if (!found.isEmpty()) {
+					throw new AssertionError(found.size() + " things wrong: " + String.join(" ## ", found));
 				}
 			}
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
@@ -1457,6 +1472,63 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("nobody says anything");
+	}
+
+	/** Whom the hint offers to speak to has to answer, whoever is not offered has nothing to say. */
+	private void answers(double radius, int most) {
+		int offered = 0;
+		int silent = 0;
+		List<String> wrong = new ArrayList<>();
+		Where home = this.compute(s -> new Where(s.place(), s.pos(), 0.0F));
+
+		for (String key : this.<List<String>>compute(s -> VoyageAudit.speakers(s, radius))) {
+			if (offered + silent >= most) {
+				break;
+			}
+
+			this.server(s -> {
+				com.phiro.sabercraft.voyage.Actor actor = s.actor(key);
+
+				if (actor != null) {
+					s.tp(actor.where().step(0.4, 0.0, -1.5));
+				}
+			});
+			this.context.waitTicks(8);
+			boolean speaks = this.compute(s -> s.actor(key) != null && s.speaks(s.actor(key)));
+			int before = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest());
+			this.context.runOnClient(client -> VoyageClient.send("talk", key));
+			boolean answered = false;
+
+			for (int i = 0; i < 12 && !answered; i++) {
+				this.context.waitTick();
+				answered = this.context.computeOnClient(client -> client.gui.screen() != null || FilmPlayer.running() || com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest() > before);
+			}
+
+			if (speaks != answered) {
+				wrong.add(key + (speaks ? " is offered and does not answer" : " answers and is not offered"));
+			}
+
+			if (speaks) {
+				offered++;
+			} else {
+				silent++;
+			}
+
+			this.server(s -> s.hush());
+			this.context.runOnClient(client -> {
+				if (client.gui.screen() != null) {
+					client.gui.setScreen(null);
+				}
+			});
+			this.context.waitTicks(3);
+		}
+
+		this.server(s -> s.tp(home));
+		SaberCraft.LOGGER.info("PLAY answers: {} offered, {} not, wrong: {}", offered, silent, wrong);
+
+		if (!wrong.isEmpty()) {
+			throw new AssertionError(String.join("; ", wrong));
+		}
 	}
 
 	private void through(String[] words) {

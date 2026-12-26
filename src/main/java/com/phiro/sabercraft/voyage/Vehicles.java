@@ -483,6 +483,11 @@ public final class Vehicles implements Feature {
 	}
 
 	@Override
+	public boolean uses(VoyageSession s, Spot spot) {
+		return spot.id.equals(MOUNT);
+	}
+
+	@Override
 	public boolean use(VoyageSession s, Spot spot) {
 		if (!spot.id.equals(MOUNT)) {
 			return false;

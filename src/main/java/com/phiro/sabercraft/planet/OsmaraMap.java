@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 
 import net.minecraft.core.BlockPos;
@@ -78,6 +79,10 @@ public final class OsmaraMap {
 		final List<Zone> zones = new ArrayList<>();
 		/** Collision boxes of cells with a shape of their own (map space cell to boxes in the cell). */
 		final Long2ObjectOpenHashMap<List<AABB>> boxes = new Long2ObjectOpenHashMap<>();
+		/** Cells where the shapes of the areas before this one no longer count. */
+		final LongOpenHashSet cut = new LongOpenHashSet();
+		/** Trapdoors one opens by hand. */
+		final LongOpenHashSet hatches = new LongOpenHashSet();
 		/** What is different while something holds (a gate open, a tower fallen), by its name. */
 		final Map<String, Built> overlays = new LinkedHashMap<>();
 		private long lastKey = Long.MIN_VALUE;
@@ -384,6 +389,27 @@ public final class OsmaraMap {
 		return this.landAt(x, y, z);
 	}
 
+	/** Whether an area before that one gave a cell a shape. */
+	boolean shapedBefore(int order, int x, int y, int z) {
+		long key = BlockPos.asLong(x, y, z);
+
+		for (int i = order - 1; i >= 0; i--) {
+			if (covers(this.areas.get(i), x, z)) {
+				Built built = this.built(i);
+
+				if (built.boxes.containsKey(key)) {
+					return true;
+				}
+
+				if (built.cut.contains(key)) {
+					return false;
+				}
+			}
+		}
+
+		return false;
+	}
+
 	/** The block of a cell of the planet (map space). */
 	public BlockState at(int x, int y, int z) {
 		return this.before(this.built.length, x, y, z);
@@ -455,6 +481,42 @@ public final class OsmaraMap {
 		}
 	}
 
+	/** Every kind of block there is on the planet, overlays too. (For checks: builds everything.) */
+	public java.util.Set<BlockState> kinds() {
+		java.util.Set<BlockState> kinds = new java.util.LinkedHashSet<>();
+
+		for (int i = 0; i < this.built.length; i++) {
+			kinds.addAll(this.built(i).palette);
+		}
+
+		for (List<Built> overlays : this.names().overlays.values()) {
+			for (Built built : overlays) {
+				kinds.addAll(built.palette);
+			}
+		}
+
+		for (int c = 0; c < Osmara.SIZE >> 4; c++) {
+			this.land(c, c);
+		}
+
+		kinds.addAll(java.util.Arrays.asList(this.landStates));
+		kinds.remove(null);
+		return kinds;
+	}
+
+	/** The block an overlay puts into a cell, or null: it leaves it alone. */
+	public @Nullable BlockState overlaid(String name, int x, int y, int z) {
+		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
+			BlockState state = built.get(x, y, z);
+
+			if (state != null) {
+				return state;
+			}
+		}
+
+		return null;
+	}
+
 	/** What an overlay changes in a chunk. */
 	public void overlay(String name, int cx, int cz, Sink out) {
 		for (Built built : this.names().overlays.getOrDefault(name, List.of())) {
@@ -504,6 +566,7 @@ public final class OsmaraMap {
 		final List<Zone> zones = new ArrayList<>();
 		final Long2ObjectOpenHashMap<List<Prop>> props = new Long2ObjectOpenHashMap<>();
 		final Long2ObjectOpenHashMap<VoxelShape> shapes = new Long2ObjectOpenHashMap<>();
+		final LongOpenHashSet hatches = new LongOpenHashSet();
 		final Map<String, List<Built>> overlays = new java.util.TreeMap<>();
 	}
 
@@ -531,6 +594,7 @@ public final class OsmaraMap {
 				}
 
 				names.zones.addAll(built.zones);
+				names.hatches.addAll(built.hatches);
 
 				add(names, built);
 
@@ -546,6 +610,10 @@ public final class OsmaraMap {
 	}
 
 	private static void add(Names names, Built built) {
+		for (long key : built.cut) {
+			names.shapes.remove(key);
+		}
+
 		for (Prop prop : built.props) {
 			names.props.computeIfAbsent(prop.cell(), unused -> new ArrayList<>(1)).add(prop);
 		}
@@ -620,6 +688,11 @@ public final class OsmaraMap {
 	/** What the props in a cell collide with (map space), or null: nothing said (a barrier is a full block then, an anchor nothing). */
 	public @Nullable VoxelShape shape(int x, int y, int z) {
 		return this.names().shapes.get(BlockPos.asLong(x, y, z));
+	}
+
+	/** Whether the trapdoor in a cell is one to open ({@link Canvas#hatch}). */
+	public boolean hatch(int x, int y, int z) {
+		return this.names().hatches.contains(BlockPos.asLong(x, y, z));
 	}
 
 	/** For reports: how much an area built (cells kept, props, places). */

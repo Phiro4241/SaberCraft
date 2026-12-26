@@ -22,8 +22,10 @@ import com.phiro.sabercraft.voyage.Where;
 public final class Life {
 	/** Everyone, by the name of their actor. */
 	final Map<String, Soul> souls = new LinkedHashMap<>();
-	/** Which places are taken, by whom. */
-	private final Map<String, Soul> taken = new HashMap<>();
+	/** Who has which place. (Asked by where it is, not by its name: one bench has several names.) */
+	private final Map<Soul, Place> taken = new HashMap<>();
+	/** So near to each other two places (or a place and somebody who stands there) are the same one. */
+	private static final double ROOM = 0.6;
 	final Crowd crowd = new Crowd(this);
 	final Minds minds = new Minds(this);
 	final Chatter chatter = new Chatter(this);
@@ -172,6 +174,7 @@ public final class Life {
 
 			if (actor.pos().distanceToSqr(place.at()) < 0.01) {
 				soul.walker.put(place);
+				this.take(s, soul, place);
 
 				if (first != null && entry != null) {
 					soul.entry = entry;
@@ -196,12 +199,12 @@ public final class Life {
 		for (int i = 0; i < entry.stops().size(); i++) {
 			Stop stop = entry.stops().get((from + i) % entry.stops().size());
 
-			if (stop.fits(s) && !this.taken.containsKey(stop.place().name())) {
+			if (stop.fits(s) && !this.isTaken(s, stop.place(), who)) {
 				return stop;
 			}
 		}
 
-		return entry.stops().getFirst();
+		return null;
 	}
 
 	boolean unseen(VoyageSession s, Where where) {
@@ -215,23 +218,69 @@ public final class Life {
 
 	/** Gives up the place it had. */
 	void leave(Soul soul) {
-		this.taken.values().removeIf(other -> other == soul);
+		this.taken.remove(soul);
 	}
 
-	boolean take(Soul soul, Place place) {
-		Soul other = this.taken.get(place.name());
-
-		if (other != null && other != soul) {
+	/** Has a place kept for them, and gives up the one before. False: somebody else has it, or stands there. */
+	boolean take(VoyageSession s, Soul soul, Place place) {
+		if (this.isTaken(s, place, soul.key)) {
 			return false;
 		}
 
-		this.leave(soul);
-		this.taken.put(place.name(), soul);
+		this.taken.put(soul, place);
 		return true;
 	}
 
-	boolean isTaken(Place place) {
-		return this.taken.containsKey(place.name());
+	/** Whether somebody other than {@code who} has that place, or is there. */
+	boolean isTaken(VoyageSession s, Place place, String who) {
+		for (Map.Entry<Soul, Place> entry : this.taken.entrySet()) {
+			if (!entry.getKey().key.equals(who) && same(entry.getValue().where(), place.where().place(), place.at())) {
+				return true;
+			}
+		}
+
+		return this.somebody(s, place, who) != null;
+	}
+
+	private static boolean same(Where one, String place, Vec3 at) {
+		return one.place().equals(place) && Math.abs(one.at().y - at.y) < 1.3 && Math.hypot(one.at().x - at.x, one.at().z - at.z) < ROOM;
+	}
+
+	/** Whom a quest (or anything else but their own day) has put there, or null. */
+	private @Nullable Actor somebody(VoyageSession s, Place place, String who) {
+		for (Actor actor : s.actors()) {
+			if (actor.key.equals(who) || actor.hidden || actor.walking() || actor.down() || !same(actor.where(), place.where().place(), place.at())) {
+				continue;
+			}
+
+			Soul soul = this.souls.get(actor.key);
+
+			if (soul == null || soul.lent) {
+				return actor;
+			}
+		}
+
+		return null;
+	}
+
+	/** A quest has put somebody where they are: they get up and go on to the next place of their day (at once, where nobody sees it). */
+	private void makeRoom(VoyageSession s, Soul soul, int now) {
+		Place at = soul.walker.at();
+
+		if (at == null || soul.walker.busy() || soul.kept || s.talking(soul.key) || this.somebody(s, at, soul.key) == null) {
+			return;
+		}
+
+		this.leave(soul);
+		this.barred.put(at.name(), now + 2400);
+		soul.now = null;
+		soul.held = 0;
+		Place home = soul.day == null ? null : soul.day.home();
+
+		if (home != null && this.unseen(s, soul.a.where()) && this.unseen(s, home.where()) && !this.isTaken(s, home, soul.key)) {
+			soul.walker.put(home);
+			this.take(s, soul, home);
+		}
 	}
 
 	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
@@ -254,9 +303,15 @@ public final class Life {
 					soul.walker.put(home);
 					soul.now = null;
 				}
-			} else if (stop != null) {
+			} else if (stop == null) {
+				// (Every place of this hour is somebody else's.)
+				if (soul.day != null && soul.day.home() != null) {
+					soul.walker.put(soul.day.home());
+					soul.now = null;
+				}
+			} else {
 				soul.walker.put(stop.place());
-				this.take(soul, stop.place());
+				this.take(s, soul, stop.place());
 				soul.next = soul.stops.indexOf(stop);
 				this.arrived(s, soul, stop);
 			}
@@ -436,6 +491,10 @@ public final class Life {
 			return;
 		}
 
+		if ((now + a.id) % 10 == 0) {
+			this.makeRoom(s, soul, now);
+		}
+
 		if (soul.named) {
 			if ((now + a.id) % 20 == 0 || soul.entry == null) {
 				this.plan(s, soul);
@@ -497,7 +556,7 @@ public final class Life {
 			int at = (soul.next + i) % n;
 			Stop stop = soul.stops.get(at);
 
-			if (!stop.fits(s) || this.wet(s, stop) || this.barred.getOrDefault(stop.place().name(), 0) > s.time() || !this.take(soul, stop.place())) {
+			if (!stop.fits(s) || this.wet(s, stop) || this.barred.getOrDefault(stop.place().name(), 0) > s.time() || !this.take(s, soul, stop.place())) {
 				continue;
 			}
 
@@ -567,7 +626,7 @@ public final class Life {
 	/** Puts a soul without a name down at a stop, as if it had been there a while. */
 	void there(VoyageSession s, Soul soul, Stop stop) {
 		soul.walker.put(stop.place());
-		this.take(soul, stop.place());
+		this.take(s, soul, stop.place());
 		this.arrived(s, soul, stop);
 		soul.until = s.time() + s.random.nextInt(Math.max(1, soul.until - s.time()));
 	}
@@ -583,6 +642,11 @@ public final class Life {
 
 	public boolean talk(VoyageSession s, Actor actor) {
 		return Talks.talk(s, this, actor);
+	}
+
+	/** Whether speaking to them would bring an answer now ({@link #talk}). */
+	public boolean speaks(VoyageSession s, Actor actor) {
+		return Talks.speaks(s, this, actor);
 	}
 
 	// --- For quests and tests --------------------------------------------------------------------------------------------

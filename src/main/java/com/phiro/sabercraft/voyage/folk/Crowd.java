@@ -254,7 +254,7 @@ public final class Crowd {
 		List<Stop> stops = new ArrayList<>();
 
 		for (Stop stop : loop.stops()) {
-			if (stop.fits(s) && !this.life.isTaken(stop.place())) {
+			if (stop.fits(s) && !this.life.isTaken(s, stop.place(), "")) {
 				stops.add(stop);
 			}
 		}

@@ -1138,6 +1138,13 @@ public final class VoyageSession {
 		this.talk(conversation, null, people);
 	}
 
+	/** Breaks a conversation off; what waited for its end does not happen. (For checks.) */
+	public void hush() {
+		if (this.talk != null) {
+			this.talk.close(false);
+		}
+	}
+
 	public boolean talking() {
 		return this.talk != null;
 	}
@@ -1211,7 +1218,22 @@ public final class VoyageSession {
 		return key != null;
 	}
 
-	/** The key of a line of a pool that fits now (not the one picked last), or null. */
+	/** Whether a pool ({@code == ~pool}) has a line that fits now. */
+	public boolean fits(String pool) {
+		Script.Talk talk = Script.talk("~" + pool);
+
+		if (talk != null) {
+			for (Script.Step step : talk.steps()) {
+				if (step instanceof Script.Say say && say.when().test(this)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/** The key of a line of a pool that fits now (not the one picked last, unless it is the only one), or null. */
 	public @Nullable String pick(String pool) {
 		Script.Talk talk = Script.talk("~" + pool);
 
@@ -1222,9 +1244,15 @@ public final class VoyageSession {
 		List<Integer> fits = new ArrayList<>();
 		int last = this.count("tmp.pick." + pool) - 1;
 		int special = 0;
+		boolean again = false;
 
 		for (Script.Step step : talk.steps()) {
-			if (step instanceof Script.Say say && say.when().test(this) && say.number() != last) {
+			if (step instanceof Script.Say say && say.when().test(this)) {
+				if (say.number() == last) {
+					again = true;
+					continue;
+				}
+
 				// What fits just now comes before what always fits.
 				if (say.when() != Cond.ALWAYS) {
 					special++;
@@ -1235,7 +1263,7 @@ public final class VoyageSession {
 		}
 
 		if (fits.isEmpty()) {
-			return null;
+			return again ? "~" + pool + "." + last : null;
 		}
 
 		int number = special > 0 && this.random.nextFloat() < 0.7F ? fits.get(this.random.nextInt(special)) : fits.get(this.random.nextInt(fits.size()));
@@ -1807,9 +1835,45 @@ public final class VoyageSession {
 		ServerPlayNetworking.send(player, new VoyageActorsPayload(this.origin(), this.ticks, defs, snaps));
 	}
 
-	/** Whether speaking to them would open something now. */
-	boolean speaks(Actor actor) {
-		return this.film == null && this.talk == null && !actor.down() && actor.side != Actor.Side.ENEMY && (actor.talks || this.conversation(actor) != null);
+	/** How near someone has to be to be spoken to (feet to feet). */
+	private static final double SPEAK = 5.5;
+
+	/**
+	 * Whether speaking to them would bring an answer now: the hint on the screen and {@link #speak} go by the same questions, so nobody is offered who then
+	 * stays silent.
+	 */
+	public boolean speaks(Actor actor) {
+		if (this.film != null || this.talk != null || actor.down() || actor.side == Actor.Side.ENEMY || actor.hidden || actor.distance(this.pos()) > SPEAK) {
+			return false;
+		}
+
+		if (this.conversation(actor) != null) {
+			return true;
+		}
+
+		if (!actor.talks) {
+			return false;
+		}
+
+		// (Asked anew a few times a second: with many people about it is not for every tick.)
+		if (actor.answersAt != 0 && this.ticks - actor.answersAt < 5) {
+			return actor.answers;
+		}
+
+		actor.answersAt = this.ticks;
+		actor.answers = this.answers(actor);
+		return actor.answers;
+	}
+
+	private boolean answers(Actor actor) {
+		for (Feature feature : Features.all()) {
+			if (feature.speaks(this, actor)) {
+				return true;
+			}
+		}
+
+		String own = actor.talk.isEmpty() ? actor.key : actor.talk;
+		return Script.talk(own) != null || this.fits(own);
 	}
 
 	/** The conversation a quest has with them now, or null: first of all the one that sends the player to them. */
@@ -1833,6 +1897,27 @@ public final class VoyageSession {
 		return other;
 	}
 
+	/** Whether using a thing would do something now: only then it is shown ({@link #use} asks the same). */
+	private boolean uses(Spot spot) {
+		if (spot.then != null) {
+			return true;
+		}
+
+		for (Quest.Stage stage : this.stages()) {
+			if (stage.uses.containsKey(spot.id)) {
+				return true;
+			}
+		}
+
+		for (Feature feature : Features.all()) {
+			if (feature.uses(this, spot)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private void tellSpots() {
 		ListTag list = new ListTag();
 		StringBuilder known = new StringBuilder(this.place);
@@ -1841,7 +1926,7 @@ public final class VoyageSession {
 			Vec3 feet = this.pos();
 
 			for (Spot spot : this.spots.values()) {
-				if (spot.place.equals(this.place) && feet.distanceToSqr(spot.at) < SPOTS * SPOTS) {
+				if (spot.place.equals(this.place) && feet.distanceToSqr(spot.at) < SPOTS * SPOTS && this.uses(spot)) {
 					CompoundTag tag = new CompoundTag();
 					tag.putString("id", spot.id);
 					tag.putString("text", spot.text);
@@ -1990,7 +2075,7 @@ public final class VoyageSession {
 	private void speak(String key) {
 		Actor actor = this.actor(key);
 
-		if (actor == null || this.talk != null || this.film != null || !this.speaks(actor) || actor.pos().distanceTo(this.pos()) > 5.5) {
+		if (actor == null || this.talk != null || this.film != null || !this.speaks(actor) || actor.pos().distanceTo(this.pos()) > SPEAK) {
 			return;
 		}
 

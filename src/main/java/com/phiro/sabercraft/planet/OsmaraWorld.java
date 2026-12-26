@@ -16,13 +16,17 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
 
@@ -119,6 +123,29 @@ public final class OsmaraWorld {
 		OsmaraMap.get().chunk(mx >> 4, mz >> 4, with, (x, y, z, state) -> sections[y >> 4].setBlockState(x & 15, y & 15, z & 15, state, false));
 	}
 
+	/** Names the ground of a new chunk: displays that tell the biome tell the place then (nothing else hangs on it: all of them are the same but for the name). */
+	public static void name(ServerLevel level, ChunkAccess chunk) {
+		ChunkPos pos = chunk.getPos();
+		int mx = Osmara.mapX(pos.getMinBlockX());
+		int mz = Osmara.mapZ(pos.getMinBlockZ());
+
+		if (Osmara.index(pos.getMinBlockX()) < 0 || !Osmara.land(mx, mz)) {
+			return;
+		}
+
+		net.minecraft.core.HolderGetter<Biome> biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
+		Map<String, net.minecraft.core.Holder<Biome>> known = new java.util.HashMap<>();
+		LevelChunkSection[] sections = chunk.getSections();
+
+		for (int i = 0; i < sections.length; i++) {
+			sections[i].fillBiomesFromNoise((x, y, z, sampler) -> {
+				OsmaraMap.Zone zone = OsmaraMap.get().zone(new Vec3(x * 4 + 2.0, y * 4 + 2.0, z * 4 + 2.0), "area.");
+				String name = zone == null ? "osmara" : zone.name().substring("area.".length());
+				return known.computeIfAbsent(name, id -> biomes.get(ResourceKey.create(Registries.BIOME, SaberCraft.id(id))).orElseThrow());
+			}, null, mx >> 2, i * 4, mz >> 2);
+		}
+	}
+
 	/** The overlays shown on a planet. */
 	public static Set<String> shown(int index) {
 		return SHOWN.getOrDefault(index, Set.of());
@@ -183,6 +210,12 @@ public final class OsmaraWorld {
 				level.setBlock(at, cell.getValue(), QUIET);
 			}
 		}
+	}
+
+	/** Whether a click opens or shuts it: doors, gates and the hatches one goes down through ({@link Canvas#hatch}); shutters and shelves are only drawn with such blocks. */
+	public static boolean opens(BlockState state, BlockPos pos) {
+		return state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock || state.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock
+				|| state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock && OsmaraMap.get().hatch(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()));
 	}
 
 	/** Whether a block may change by itself or be worked on there: only doors move. */

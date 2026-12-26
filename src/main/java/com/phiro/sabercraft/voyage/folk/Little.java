@@ -410,14 +410,14 @@ final class Little {
 			for (int i = 0; i < 6; i++) {
 				Place seat = Happenings.near(this.s, 6.0, 48.0, true, "town.square.seat", "town.quay.bench.seat", "town.quay.bench2.seat", "town.well.seat", "town.bastion.seat", "town.terrace.seat", "town.commons.table.seat");
 
-				if (seat != null && !this.life.isTaken(seat)) {
+				if (seat != null && !this.life.isTaken(this.s, seat, "")) {
 					Soul gran = this.person("evgran", "old:20", seat);
 
 					if (gran == null) {
 						return false;
 					}
 
-					this.life.take(gran, seat);
+					this.life.take(this.s, gran, seat);
 					this.middle = seat.at();
 					this.act(gran, "read", "letter");
 					this.to("sits");

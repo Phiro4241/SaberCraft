@@ -1,0 +1,246 @@
+package com.phiro.sabercraft.gametest;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Voyage;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
+
+/**
+ * Looks on while a script plays, whatever it plays: whether two people share one place, whether somebody at rest hangs in the
+ * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}).
+ */
+final class VoyageAudit {
+	private static final double NEAR = 48.0;
+	private static final int EVERY = 20;
+	/** (So many looks in a row.) */
+	private static final int LASTS = 3;
+	private static final double SEAT = 0.5;
+	private static final Map<String, Integer> SEEN = new HashMap<>();
+	private static final Map<String, String> TOLD = new TreeMap<>();
+	private static boolean on;
+
+	private VoyageAudit() {
+	}
+
+	static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(VoyageAudit::tick);
+	}
+
+	static void begin() {
+		SEEN.clear();
+		TOLD.clear();
+		on = true;
+	}
+
+	/** What was found, one line each. */
+	static List<String> found() {
+		return new ArrayList<>(TOLD.values());
+	}
+
+	private static void tick(MinecraftServer server) {
+		if (!on || server.getTickCount() % EVERY != 0 || server.getPlayerList().getPlayers().isEmpty()) {
+			return;
+		}
+
+		VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+		if (s == null || s.filming()) {
+			SEEN.clear();
+			return;
+		}
+
+		Map<String, String> now = new HashMap<>();
+		List<Actor> people = new ArrayList<>();
+
+		for (Actor actor : s.actors()) {
+			if (!actor.hidden && !actor.down() && !actor.solid && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
+				people.add(actor);
+			}
+		}
+
+		for (int i = 0; i < people.size(); i++) {
+			Actor a = people.get(i);
+
+			for (int j = i + 1; j < people.size(); j++) {
+				Actor b = people.get(j);
+
+				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.5) {
+					now.put("two " + a.key + " " + b.key, "TWO IN ONE PLACE: " + tell(a) + " | " + tell(b));
+				}
+			}
+
+			String wrong = stands(s, a);
+
+			if (wrong != null) {
+				now.put(wrong.substring(0, 4) + a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), wrong + ": " + tell(a));
+			}
+		}
+
+		SEEN.keySet().retainAll(now.keySet());
+
+		for (Map.Entry<String, String> entry : now.entrySet()) {
+			if (SEEN.merge(entry.getKey(), 1, Integer::sum) == LASTS && TOLD.put(entry.getKey(), entry.getValue()) == null) {
+				SaberCraft.LOGGER.warn("AUDIT {} (stages {}, hour {})", entry.getValue(), s.stages().stream().map(Object::toString).toList(), String.format(Locale.ROOT, "%.1f", s.hour()));
+			}
+		}
+	}
+
+	/** (Beasts, ships, small animals and droids that hover have their own rules.) */
+	private static boolean person(Actor a) {
+		return a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
+	}
+
+	private static String tell(Actor a) {
+		return String.format(Locale.ROOT, "%s (%s) at %s %.2f %.2f %.2f yaw %.0f, %s%s%s", a.key, a.look, a.place, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "" : " " + a.act, a.quest.isEmpty() ? "" : ", of " + a.quest);
+	}
+
+	private static @org.jspecify.annotations.Nullable String stands(VoyageSession s, Actor a) {
+		ServerLevel level = s.level(a.place);
+		Vec3 at = s.world(a.pos());
+
+		if (!level.isLoaded(BlockPos.containing(at))) {
+			return null;
+		}
+
+		if (a.pose == Actor.Pose.STAND || a.pose == Actor.Pose.CROUCH || a.pose == Actor.Pose.KNEEL) {
+			double top = top(level, new AABB(at.x - 0.22, at.y - 1.5, at.z - 0.22, at.x + 0.22, at.y + 0.6, at.z + 0.22));
+
+			// (What moves carries them: a lift, a crate.)
+			if (Double.isNaN(top) || top < at.y - 0.13) {
+				for (Actor other : s.actors()) {
+					if (other.solid && other.place.equals(a.place) && other.box().inflate(0.1).intersects(a.box())) {
+						return null;
+					}
+				}
+
+				return Double.isNaN(top) ? "OVER NOTHING" : String.format(Locale.ROOT, "HANGS %.2f IN THE AIR", at.y - top);
+			}
+
+			if (top > at.y + 0.13) {
+				return String.format(Locale.ROOT, "SUNK %.2f INTO THE GROUND", top - at.y);
+			}
+
+			if (!Double.isNaN(top(level, new AABB(at.x - 0.12, at.y + 0.75, at.z - 0.12, at.x + 0.12, at.y + (a.pose == Actor.Pose.STAND ? 1.65 : 1.0), at.z + 0.12)))) {
+				return "IN A WALL";
+			}
+		} else if (a.pose == Actor.Pose.SIT) {
+			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2));
+
+			if (Double.isNaN(top) || top < at.y + SEAT - 0.2) {
+				return "SITS ON NOTHING";
+			}
+
+			if (top > at.y + SEAT + 0.2) {
+				return String.format(Locale.ROOT, "SITS %.2f IN THE SEAT", top - at.y - SEAT);
+			}
+		}
+
+		return null;
+	}
+
+	/** The highest solid thing in a box of the world (cut off at its lid), or NaN. */
+	private static double top(ServerLevel level, AABB box) {
+		double top = Double.NaN;
+
+		for (VoxelShape shape : level.getBlockCollisions(null, box)) {
+			for (AABB part : shape.toAabbs()) {
+				if (part.intersects(box)) {
+					double y = Math.min(part.maxY, box.maxY);
+					top = Double.isNaN(top) ? y : Math.max(top, y);
+				}
+			}
+		}
+
+		return top;
+	}
+
+	/** Every kind of block of the planet, used and struck by a player as a real one would: nothing may turn into something else. */
+	static String blocks(VoyageSession s) {
+		ServerPlayer player = s.player();
+		ServerLevel level = player.level();
+		BlockPos at = player.blockPosition().above(4);
+		Set<BlockState> kinds = OsmaraMap.get().kinds();
+		BlockState before = level.getBlockState(at);
+		List<String> changed = new ArrayList<>();
+		int opened = 0;
+		ItemStack held = player.getMainHandItem();
+
+		for (BlockState kind : kinds) {
+			if (kind.isAir()) {
+				continue;
+			}
+
+			for (int way = 0; way < 4; way++) {
+				level.setBlock(at, kind, Block.UPDATE_NONE | Block.UPDATE_KNOWN_SHAPE);
+				player.setItemInHand(InteractionHand.MAIN_HAND, way == 1 ? new ItemStack(Items.STICK) : ItemStack.EMPTY);
+				BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), way == 2 ? Direction.UP : Direction.NORTH, at, false);
+
+				if (way == 3) {
+					level.getBlockState(at).attack(level, at, player);
+				} else {
+					player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+				}
+
+				if (level.getBlockState(at) != kind) {
+					if (OsmaraWorld.opens(kind, at)) {
+						opened++;
+					} else {
+						changed.add(kind + " -> " + level.getBlockState(at));
+						break;
+					}
+				}
+			}
+		}
+
+		player.setItemInHand(InteractionHand.MAIN_HAND, held);
+		level.setBlock(at, before, Block.UPDATE_NONE | Block.UPDATE_KNOWN_SHAPE);
+		player.closeContainer();
+
+		if (!changed.isEmpty()) {
+			throw new AssertionError(changed.size() + " of " + kinds.size() + " kinds of block changed: " + changed.subList(0, Math.min(12, changed.size())));
+		}
+
+		return kinds.size() + " kinds of block used and struck, doors opened " + opened + " times, nothing else changed";
+	}
+
+	/** Goes to everybody near who can be spoken to (the hint says so), and speaks to them: somebody has to answer. */
+	static List<String> speakers(VoyageSession s, double radius) {
+		List<String> keys = new ArrayList<>();
+
+		for (Actor actor : s.actors()) {
+			if (!actor.hidden && s.on(actor.place) && Where.PLANET.equals(actor.place) == Where.PLANET.equals(s.place()) && actor.distance(s.pos()) < radius) {
+				keys.add(actor.key);
+			}
+		}
+
+		return keys;
+	}
+}

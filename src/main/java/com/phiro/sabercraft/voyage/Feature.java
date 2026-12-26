@@ -34,6 +34,16 @@ public interface Feature {
 		return false;
 	}
 
+	/** Whether {@link #talk} would do something for them now: only then the player is told that one can speak to them. */
+	default boolean speaks(VoyageSession session, Actor actor) {
+		return false;
+	}
+
+	/** Whether {@link #use} would take that thing. */
+	default boolean uses(VoyageSession session, Spot spot) {
+		return false;
+	}
+
 	/** What the client is told of it with the state (written into {@code state} under a name of its own). */
 	default void state(VoyageSession session, CompoundTag state) {
 	}
