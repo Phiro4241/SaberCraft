@@ -148,6 +148,7 @@ $s5.half = Hier ist er immer langsamer geworden. | This is where he always slowe
 
 $s5.last.level = Der Pfahl hat Striche bis zu deiner Schulter. Unten, am letzten, ist es trocken. Null. | The stake is marked up to your shoulder. At the bottom mark it is dry. Zero.
 $s5.last.level.new = Der Pfahl hat Striche bis zu deiner Schulter. Unten, um den letzten, steht Wasser. Eine Handbreit. | The stake is marked up to your shoulder. Around the bottom mark there is water. A hand's breadth.
+$item.tidechart = Gezeitenkarte | Tide chart
 $s5.last.cup = Die Tasse steht auf einem gefalteten Blatt. Eine Gezeitenkarte, von Hand gezeichnet, jahrelang. Auf dem Rand: „Für die Ablösung.“ | The cup stands on a folded sheet. A tide chart, drawn by hand, over years. In the margin: "For my relief."
 $s5.last.stones = Steine, einer auf dem anderen, so lang wie ein Mensch. Hier gibt es weit und breit keine Steine. Jemand hat sie hergetragen. | Stones, one on top of another, as long as a person. There are no stones for miles around here. Somebody carried them.
 

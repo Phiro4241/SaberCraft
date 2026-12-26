@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,6 +29,8 @@ import com.phiro.sabercraft.voyage.Script;
  */
 public final class VoyageClient {
 	private static final Map<String, Consumer<CompoundTag>> KINDS = new HashMap<>();
+	/** Texts that were asked for and are not there: each is told of once. */
+	private static final Set<String> UNWRITTEN = new HashSet<>();
 	private static CompoundTag state = new CompoundTag();
 	private static Set<String> flags = Set.of();
 	private static Map<String, Integer> counts = Map.of();
@@ -175,6 +178,11 @@ public final class VoyageClient {
 
 	/** A text of the chapter's script in the player's language. */
 	public static Component text(String key) {
+		// (While the mod is being made, a text that nobody has written stands in the log.)
+		if (FabricLoader.getInstance().isDevelopmentEnvironment() && !Script.has(key) && UNWRITTEN.add(key)) {
+			SaberCraft.LOGGER.warn("Voyage: no text for {}", key);
+		}
+
 		return Component.translatable(Script.PREFIX + key);
 	}
 
