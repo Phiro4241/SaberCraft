@@ -7,6 +7,14 @@ wait 40; look 653 143; look dusk.way.tamsin; shot m9r_2
 at 655 148 97.6 -90 0; wait 30; look @rope.2; shot m9r_3
 wait 60; shot m9r_4
 at 664.8 148 97.6 -20 0; wait 4; attack; wait 6; attack; wait 10; shot m9r_5
+wait 20; where; shot m9r_6
+win 60 at:m9.ward
+until at:m9.ward 20
+# From behind, one each.
+enter m9.rope c2.mate.tamsin,c2.tamsin,c2.hale.left,c2.taken.elin,skills
+until tmp.m9.rope 30
+at 657.5 148 97.6 -90 0; until tmp.m9.up 10; wait 60
+at 664.6 148 90.0 0 10; wait 6; shot m9r_7; attack; wait 14; shot m9r_8
 win 40 at:m9.ward
 until at:m9.ward 20
 enter m9.coat c2.mate.hale,c2.hale.saved,c2.taken.elin,skills

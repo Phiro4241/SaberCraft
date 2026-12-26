@@ -282,14 +282,16 @@ public final class WaysIn {
 	private static final class Rope {
 		int shot = -1;
 		boolean up;
+		boolean fell;
 		boolean together;
 		int talks;
+		int won = -1;
 	}
 
 	private static void rope(Quest quest) {
 		quest.stage("rope")
 				.at(s -> start(s))
-				.goal(s -> !s.has("tmp.m9.rope") ? null : s.pos().y < 147.0 ? new Vec3(653.0, 143.0, 97.5) : null)
+				.goal(s -> !s.has("tmp.m9.rope") ? null : s.pos().y > 147.0 ? null : hall(s) ? new Vec3(677.5, 149.4, 90.6) : new Vec3(653.0, 143.0, 97.5))
 				.held()
 				.armed()
 				.hour(3.7, true)
@@ -303,7 +305,24 @@ public final class WaysIn {
 				})
 				.tick(WaysIn::ropeTick)
 				.part("two", s -> s.has("tmp.m9.rope") && Fights.cleared(s, "gallery"))
-				.tick(s -> inside(s, s.has("tmp.m9.up") && Fights.cleared(s, "gallery") && !s.threatened()));
+				.tick(WaysIn::ropeWon);
+	}
+
+	/** In the entrance hall, under the gallery. */
+	private static boolean hall(VoyageSession s) {
+		Vec3 at = s.pos();
+		return at.x > 660.0 && at.x < 681.0 && at.z > 84.0 && at.z < 106.0 && at.y < 146.0;
+	}
+
+	/** Both are down: in. (The one who walks outside may shoot at the glass as long as he likes.) */
+	private static void ropeWon(VoyageSession s) {
+		Rope rope = s.data(Rope.class, Rope::new);
+
+		if (rope.won < 0 && s.has("tmp.m9.up") && Fights.cleared(s, "gallery")) {
+			rope.won = s.age();
+		}
+
+		inside(s, rope.won >= 0 && (!s.threatened() || s.age() - rope.won > 120));
 	}
 
 	private static void ropeTick(VoyageSession s) {
@@ -362,6 +381,20 @@ public final class WaysIn {
 		if (!Fights.alarm(s, "gallery") && !left.down() && !right.down() && s.near(right.pos(), 14.0) && s.every("m9.guards", 90) && rope.talks < 3) {
 			rope.talks++;
 			s.bark(rope.talks % 2 == 1 ? "rope.2" : "rope.3", "m9.guard." + rope.talks);
+		}
+
+		// Over the rail and down into the hall: then they come down the stairs.
+		if (!rope.fell && hall(s)) {
+			rope.fell = true;
+
+			for (Actor one : new Actor[] {left, right}) {
+				if (!one.down()) {
+					Fights.attack(Fights.patrol(one, List.of(Where.map(668.0, 140.0, 98.0, 0.0F))));
+				}
+			}
+
+			Fights.raise(s, "gallery");
+			Companions.follow(s, "tamsin");
 		}
 
 		// The moment one of them falls, she sees to the other.
