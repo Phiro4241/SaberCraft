@@ -347,6 +347,7 @@ public final class Skies implements Feature {
 
 		if (s.age() % 20 == 0) {
 			this.wheels(s, sky);
+			pennants(s);
 			this.flocks(s, sky);
 		}
 
@@ -491,6 +492,18 @@ public final class Skies implements Feature {
 			sky.docked = "";
 			sky.dock = 1000 + s.random.nextInt(1200);
 			leave(s, ship, Float.NaN, null);
+		}
+	}
+
+	/** The red pennants along the way up the lighthouse's rock: one actor for all of them, wherever one can see them from. */
+	private static void pennants(VoyageSession s) {
+		Actor there = s.actor("sky.pennants");
+		boolean near = s.near("light.foot", there == null ? 180.0 : 210.0);
+
+		if (near && there == null) {
+			s.cast("sky.pennants", "pennants:light", Where.of("light.foot").facing(0.0F)).attentive = false;
+		} else if (!near && there != null) {
+			s.dismiss("sky.pennants");
 		}
 	}
 

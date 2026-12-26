@@ -3,9 +3,9 @@
 $who.hanne = Hanne Rook | Hanne Rook
 
 $goal.m2.out = Fahr zum blinden Leuchtturm. | Ride to the blind lighthouse.
-$goal.m2.foot = Der Damm ist eingestürzt. Such einen Weg hinauf. | The causeway has collapsed. Find a way up.
-$goal.m2.ledge = Durch den Spalt, auf die Möwenkante. | Through the crack to the gulls' ledge.
-$goal.m2.last = Das letzte Stück. | The last stretch.
+$goal.m2.foot = Der Damm ist eingestürzt. Steig am Felsen hinauf, den roten Wimpeln nach. | The causeway has collapsed. Climb the rock and follow the red pennants.
+$goal.m2.ledge = Über das Boot zum Holzturm, die Leitern hinauf und an der Wand entlang zur Höhle. | Cross the boat to the timber tower, climb the ladders and follow the wall to the cave.
+$goal.m2.last = Hinter der Höhle das Netz hinauf, dann die letzte Treppe. | Climb the net beyond the cave, then take the last stairs.
 $goal.m2.top = Da oben fegt jemand. | Somebody's sweeping up there.
 
 $use.m2.wheel = Rad aus dem Schlick heben | Lift the wheel out of the mud
@@ -49,13 +49,28 @@ hanne: Sag nicht, von wem. <<set m2.tea; set met.hanne>> | Don't say who it's fr
 hanne: Man lässt eine Lampe nicht ohne Öl. Auch keine, die nicht brennt. | You don't leave a lamp without oil. Not even one that isn't burning.
 
 $m2.thought.gifts = Eine Kanne Lampenöl. Sechs Äpfel. Ein Paar gestrickte Handschuhe. Ein Zettel ohne Unterschrift: „Für das Licht.“ | A can of lamp oil. Six apples. A pair of knitted gloves. A note, unsigned: "For the light."
-$m2.thought.basket = Ein Korb an einem Seil, das weit oben hinter der Kante verschwindet. Für Äpfel reicht er. Du klopfst gegen den Boden. Er würde auch für dich reichen. Nur zieht niemand. | A basket on a rope that vanishes over the edge far above. Big enough for apples. You knock on the bottom. Big enough for you, too. It's just that nobody's pulling.
+$m2.thought.basket = Ein Lastkorb. Sein Seil läuft ganz oben über das Rad eines Krans. Der Korb würde auch dich tragen. Nur zieht ihn gerade niemand hoch. | A cargo basket. Its rope runs over the wheel of a crane, all the way up. It would carry you, too. It's just that nobody's pulling it up right now.
 
 # On the rock.
-$m2.hint.wind = Wenn der Wind pfeift: {sneak} halten und festhalten. | When the wind whistles: hold {sneak} and hang on.
+$m2.hint.wind = Es pfeift: Gleich kommt eine Böe. {sneak} halten oder hinter eine Mauer stellen, danach springen. | A whistle means a gust is coming. Hold {sneak} or stand behind a wall, then jump once it has passed.
+$m2.hint.gap = Hier fehlen Stufen. Renn mit {sprint} los und spring erst an der Kante mit {jump}. | Some steps are missing here. Run with {sprint} and press {jump} right at the edge.
+$m2.hint.net = Netze und Leitern: Lauf einfach dagegen, dann kletterst du. | Nets and ladders: just walk into them to climb.
 $m2.climb.dax = Ich sehe dich durch das Fernglas. Du bist der kleine Punkt, der flucht. | I can see you through the binoculars. You're the small dot that's swearing.
 $m2.climb.dax2 = Nicht runtersehen. ... Du hast runtergesehen, oder? | Don't look down. ... You looked down, didn't you?
 $m2.climb.dax3 = Ich habe Rorrak zwanzig gesetzt, dass du es schaffst. Er hat zwanzig gesetzt, dass du die Treppe übersiehst. | I bet Rorrak twenty that you'll make it. He bet twenty that you'll miss the stairs.
 $m2.climb.kestrel = Da oben bewegt sich etwas. Jemand fegt. Bei dem Wind. | Something's moving up there. Somebody's sweeping. In this wind.
 $m2.climb.calm = Der Wind lässt nach. Rorrak sagt, er hat ihn darum gebeten. | The wind's dropping. Rorrak says he had a word with it.
+
+# Dax, when one has been looking for the way for a while: what the next piece looks like (by the number of the place).
+$m2.climb.way.1 = Siehst du die Holztreppe am Vorplatz? Hoch, und oben rechts weiter. Zwei Stufen fehlen, da musst du springen. | See the wooden stairs on the forecourt? Up those, then right at the top. Two steps are missing, so you'll have to jump.
+$m2.climb.way.2 = Am Ende der Treppe hängt ein großes Netz an der Mauer. Da musst du hinauf. | There's a big net on the wall where the stairs end. That's your way up.
+$m2.climb.way.3 = Das Netz an der Mauer, neben dem roten Wimpel. Klettere bis ganz oben und steig über die Kante. | The net on the wall, next to the red pennant. Climb right to the top and step over the edge.
+$m2.climb.way.4 = Da hängt ein Ruderboot an zwei Seilen, mitten in der Lücke. Spring erst hinein und von dort auf den Kai. | There's a rowing boat hanging on two ropes, right in the gap. Jump into it first, then on to the quay.
+$m2.climb.way.5 = Auf dem Kai steht ein Holzturm. Drinnen sind Leitern. | There's a timber tower on the quay. The ladders are inside.
+$m2.climb.way.6 = Der Holzturm hat drei Leitern übereinander. Von der obersten geht es rechts an die Felswand. | The timber tower has three ladders, one above the other. From the top one, go right to the rock wall.
+$m2.climb.way.7 = Folge der Felswand. Sie hat drei Lücken. Warte, bis die Böe vorbei ist, und spring dann. | Follow the rock wall. It has three gaps. Wait for the gust to pass, then jump.
+$m2.climb.way.8 = Raus aus der Höhle und links die Felskante entlang. Da hängt noch ein Netz. | Out of the cave and left along the ledge. There's another net.
+$m2.climb.way.9 = Das Netz an der Felskante hinauf. Oben steht eine Bank, da kannst du verschnaufen. | Up the net at the end of the ledge. There's a bench at the top where you can catch your breath.
+$m2.climb.way.10 = Neben der Bank fängt die letzte Treppe an. | The last stairs start right by the bench.
+$m2.climb.way.top = Nur noch die Treppe. An zwei Stellen fehlen Stufen. Wenn du fällst, landest du auf dem Absatz darunter. | Just the stairs now. Steps are missing in two places. If you fall, you'll land on the shelf below.
 $m2.climb.stairs = Welche Treppe? | What stairs?

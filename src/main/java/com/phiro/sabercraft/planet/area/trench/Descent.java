@@ -25,6 +25,8 @@ public final class Descent {
 	public static final int TOP = 47;
 	public static final int MID = 35;
 	public static final int FOOT = 21;
+	/** How high the axles of the headframe's wheels are: over them the cages' ropes run. */
+	public static final double WHEEL = 55.6;
 	private static final BlockState LOG = Blocks.STRIPPED_WARPED_STEM.defaultBlockState();
 	private static final BlockState DARK = Blocks.WARPED_STEM.defaultBlockState();
 	private static final Canvas.Paint DECK = Canvas.mix(61, OsmaraBlocks.DRIFTWOOD);

@@ -32,7 +32,10 @@ public final class Lantern {
 	/** Where one lays a hand on the railing, and where she stood. */
 	private static final Where HAND = Where.map(466.3, 132.0, 231.5, 100.0F);
 	private static final Where STOOD = Where.map(465.2, 132.0, 229.1, 82.0F);
-	private static final Where INSIDE = Where.map(466.0, 113.0, 225.4, 60.0F);
+	/** Beside her door, inside, out of the way of whoever comes down the stairs and goes out. */
+	private static final Where INSIDE = Where.map(467.2, 113.0, 228.0, 125.0F);
+	/** At the rope of the crane, on the deck above the cliff. */
+	private static final Where CRANE = Where.map(456.9, 112.0, 230.5, 90.0F);
 	/** The ship's light on its way: across the basin and down into the salt. */
 	private static final Track SHIP = Track.from(356.0, 92.0, 296.0).to(60, 372.0, 118.0, 330.0).to(80, 392.0, 132.0, 420.0).to(90, 402.0, 104.0, 540.0).to(40, 402.0, 82.0, 580.0);
 
@@ -392,7 +395,7 @@ public final class Lantern {
 	private static void down(VoyageSession s) {
 		Climb.basket(s, Climb.EDGE);
 		Actor basket = s.actor(Climb.BASKET);
-		wenna(s, Where.map(461.6, 112.0, 230.8, 90.0F)).act("haul");
+		wenna(s, CRANE).act("hoist");
 
 		if (s.restored()) {
 			s.tp(new Where(Where.PLANET, Climb.EDGE.add(0.0, 0.1, 0.0), 90.0F));
@@ -404,7 +407,7 @@ public final class Lantern {
 		s.after(70, () -> s.radio("kestrel", "m2.down.kestrel"));
 		s.after(190, () -> s.radio("kestrel", "m2.down.kestrel2"));
 		s.after(300, () -> s.radio("dax", "m2.down.dax"));
-		s.after(14, () -> basket.ride(Track.from(Climb.EDGE.x, Climb.EDGE.y, Climb.EDGE.z).to(70, Climb.LOW.x, Climb.EDGE.y + 0.6, Climb.LOW.z).rest(16).to(360, Climb.LOW.x, Climb.LOW.y, Climb.LOW.z).level(), () -> {
+		s.after(14, () -> basket.ride(Track.from(Climb.EDGE.x, Climb.EDGE.y, Climb.EDGE.z).to(400, Climb.LOW.x, Climb.LOW.y, Climb.LOW.z).level(), () -> {
 			s.set("tmp.low");
 			s.show("light.door.shut", false);
 			s.sound("voyage.lift_stop", Climb.LOW, 1.0F, 1.1F);

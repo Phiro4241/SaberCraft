@@ -13,7 +13,7 @@ public final class Harbour {
 	}
 
 	static void preview(MeshBuilder b) {
-		lift(b, 1.0F, 2, true);
+		lift(b, 1.0F, 2, true, 12.0F);
 		b.translate(4.0, 0.0, 0.0);
 		crate(b, 0, 2);
 		b.translate(1.6, 0.0, 0.3);
@@ -32,7 +32,7 @@ public final class Harbour {
 	}
 
 	/** The tray of the crane at the customs fort (its prop, but it moves), under so many blocks of cable. */
-	public static void tray(MeshBuilder b, int cable) {
+	public static void tray(MeshBuilder b, float over) {
 		b.layer(Layer.SOLID).worldLight().white();
 		com.phiro.sabercraft.client.planet.PropModels.Model model = com.phiro.sabercraft.client.planet.PropModels.of("fort_lift");
 
@@ -42,13 +42,13 @@ public final class Harbour {
 
 		b.layer(Layer.SOLID).worldLight().white().fit(ShipsTiles.PLATE);
 
-		if (cable > 0) {
-			b.box(-0.045, 4.2, -0.045, 0.045, 4.2 + cable, 0.045);
+		for (float y = 4.2F; y < over - 0.01F; y += 4.0F) {
+			b.box(-0.045, y, -0.045, 0.045, Math.min(over, y + 4.0F), 0.045);
 		}
 	}
 
 	/** A goods lift: a floor of planks 4 x 4 in an iron frame, rails on two sides, chains to a yoke. Zero: the middle of its floor. */
-	public static void lift(MeshBuilder b, float seconds, int detail, boolean lamp) {
+	public static void lift(MeshBuilder b, float seconds, int detail, boolean lamp, float over) {
 		b.layer(Layer.SOLID).worldLight().white();
 		b.tile(ShipsTiles.PLANK, 1.0F).box(-1.92, -0.12, -1.92, 1.92, 0.0, 1.92);
 		b.fit(ShipsTiles.PLATE);
@@ -71,7 +71,14 @@ public final class Harbour {
 		}
 
 		b.fit(ShipsTiles.RUST).can(new Vector3f(0.0F, 4.3F, 0.0F), new Vector3f(0.0F, 0.35F, 0.0F), 0.16F, 0.16F, 8, 2.0F, true, true);
-		b.fit(ShipsTiles.ROPE).pipe(0.05F, 5, 0.0F, 4.6F, 0.0F, 0.0F, 7.5F, 0.0F);
+		
+		// The rope, up to the wheel it runs over: piece by piece from the hook, so that it goes along with the lift.
+		b.fit(ShipsTiles.ROPE);
+
+		for (float y = 4.6F; y < over - 0.01F; y += 4.0F) {
+			b.pipe(0.05F, 5, 0.0F, y, 0.0F, 0.0F, Math.min(over, y + 4.0F), 0.0F);
+		}
+
 
 		// The lever, a lamp under the frame.
 		if (detail > 0) {

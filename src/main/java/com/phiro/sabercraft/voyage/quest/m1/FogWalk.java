@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.area.town.QuaySlip;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
@@ -19,6 +20,7 @@ import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
 import com.phiro.sabercraft.voyage.folk.Sight;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /** Phase 34: the first mission, third part: down the old slip into the fog with a lamp, and back up. */
 public final class FogWalk {
@@ -28,7 +30,8 @@ public final class FogWalk {
 	private static final String WRECK = "town.basin.ship";
 	/** The goods lift: the middle of its floor, below and above. */
 	private static final Vec3 LIFT = new Vec3(335.0, 86.0, 288.0);
-	private static final double DEEP = 67.0;
+	/** Its lower stop: the platform's floor lies on the slab at the shaft's foot (67), its beams under it, so its boards are a little higher. */
+	private static final double DEEP = 67.36;
 	private static final int DOWN = 170;
 	private static final int UP = 230;
 	/** The shells on the way: map x, height, z. */
@@ -385,7 +388,7 @@ public final class FogWalk {
 		quiet(s);
 		int tries = help(s, "lift");
 		s.cast("sefa", Where.map(330.4, 86.0, 290.6, -90.0F)).act("lookout").hold("lantern");
-		s.cast("marl", Where.map(330.6, 86.0, 286.6, -90.0F)).act("haul");
+		s.cast("marl", Where.map(329.4, 86.0, 288.0, -90.0F)).act("hoist");
 		s.cast("pip", Where.map(338.8, 67.0, 286.6, -90.0F));
 		Companions.stay(s, "pip", ground(s, 338.7, 68.0, 285.9, -90.0F));
 		Companions.fights(s, "pip", false);
@@ -413,6 +416,7 @@ public final class FogWalk {
 		});
 		Actor lift = s.cast("m1.lift", "lift", Where.map(LIFT.x, LIFT.y, LIFT.z, 0.0F));
 		lift.attentive = false;
+		lift.state = Craft.wheel(QuaySlip.LIFT_WHEEL);
 	}
 
 	private static void held(VoyageSession s) {
@@ -452,9 +456,10 @@ public final class FogWalk {
 		quiet(s);
 		Fights.calmAll(s);
 		s.cast("sefa", Where.map(330.4, 86.0, 290.6, -90.0F)).act("lookout").hold("lantern");
-		s.cast("marl", Where.map(330.6, 86.0, 286.6, -90.0F)).act("haul");
+		s.cast("marl", Where.map(329.4, 86.0, 288.0, -90.0F)).act("hoist");
 		Actor lift = s.cast("m1.lift", "lift", Where.map(LIFT.x, DEEP, LIFT.z, 0.0F));
 		lift.attentive = false;
+		lift.state = Craft.wheel(QuaySlip.LIFT_WHEEL);
 		Companions.leave(s, "pip");
 		Actor pip = s.cast("pip", Where.map(LIFT.x + 1.1, DEEP + 0.1, LIFT.z - 0.9, -70.0F));
 		pip.act("lookout").hold("shell");
@@ -479,6 +484,7 @@ public final class FogWalk {
 				.at(0, s -> {
 					Actor lift = s.cast("m1.lift", "lift", Where.map(LIFT.x, LIFT.y, LIFT.z, 0.0F));
 					lift.attentive = false;
+					lift.state = Craft.wheel(QuaySlip.LIFT_WHEEL);
 					s.cast("marl", Where.map(328.6, 86.0, 287.4, -90.0F)).hold("lantern");
 					s.cast("pip", Where.map(331.2, 86.0, 287.6, 90.0F)).hold("shell");
 					s.cast("sefa", Where.map(327.6, 86.0, 292.5, -150.0F)).hold("book").act("count");

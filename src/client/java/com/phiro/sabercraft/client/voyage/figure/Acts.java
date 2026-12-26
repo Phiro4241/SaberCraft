@@ -445,6 +445,25 @@ final class Acts {
 					s.v[Stance.foot(side) + Stance.PITCH] += 20.0F * up * up * still;
 				}
 			}
+			case "hoist" -> {
+				// A rope that comes down from a wheel: hand over hand, one always holds.
+				float c = round(m, 1.9F);
+
+				for (int side = -1; side <= 1; side += 2) {
+					float q = (c + (side < 0 ? 0.0F : 0.5F)) % 1.0F;
+					boolean holds = q < 0.58F;
+					float up = holds ? 1.0F - Motion.smooth(q / 0.58F) : Motion.smooth((q - 0.58F) / 0.42F);
+					float off = holds ? 0.0F : Mth.sin((q - 0.58F) / 0.42F * Mth.PI) * 0.07F;
+					reach(s, side, 0.035F + off, Mth.lerp(up, 0.98F, 1.78F), 0.27F + off).elbow(side, 0.8F, -0.35F, -0.1F).wrist(side, -0.6F, 0.3F, 0.6F, 0.0F, 1.0F, 0.0F).open(side, holds ? 0.0F : 0.6F);
+				}
+
+				float dip = 0.5F - 0.5F * Mth.cos(c * Mth.TWO_PI * 2.0F);
+				s.add(Stance.BACK_PITCH, 5.0F + 6.0F * dip);
+				s.add(Stance.HEAD_PITCH, -16.0F);
+				s.add(Stance.HIP_Y, -0.03F * dip * still);
+				s.v[Stance.LOOK] = 0.2F;
+				s.v[Stance.BROW] = -0.5F;
+			}
 			case "play" -> play(s, m, t, still);
 			case "sing" -> {
 				float sway = Mth.sin(t * 1.5F);

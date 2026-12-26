@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /**
  * Phase 34: out of the depth before the fog. The way from the ring to the shaft with stones coming
@@ -143,6 +144,7 @@ public final class Cages {
 		Actor cage = s.cast(key, "lift", Where.map(X, y, z, 0.0F));
 		cage.attentive = false;
 		cage.safe = true;
+		cage.state = Craft.wheel(com.phiro.sabercraft.planet.area.trench.Descent.WHEEL);
 		return cage;
 	}
 

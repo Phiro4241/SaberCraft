@@ -34,6 +34,11 @@ public final class LighthouseProps {
 		PropType.declare("cargo_net_4");
 		PropType.declare("rope_ladder_2");
 		PropType.declare("ladder_wood_2");
+		// (Two cells wide; the variant is its height in blocks. The pole that carries a red pennant of the way: PennantModel flies them.)
+		PropType.declare("ladder_broad");
+		PropType.declare("pennant_pole");
+		// The sheaves and the rope over a lift ({@code LighthouseModels.hoistRig}); hangs from a beam.
+		PropType.declare("hoist_rig");
 		PropType.declare("nest", -0.35, 0, -0.35, 0.35, 0.2, 0.35);
 		PropType.declare("nest_big", -0.8, 0, -0.8, 0.8, 0.35, 0.8);
 		PropType.declare("feathers");

@@ -68,7 +68,8 @@ final class Keeper {
 					continue;
 				}
 
-				boolean way = z >= 224 && z <= 233 && x <= 465;
+				// (The last stairs come up at the edge: x below 460.)
+				boolean way = z >= 224 && z <= (x < 460 ? 230 : 233) && x <= 465;
 				boolean bed = x >= 461 && x <= 482 && z >= 234 && z <= 244 && Tower.r(x, z) > 8.4;
 				boolean shed = x >= 467 && x <= 475 && z >= 213;
 
@@ -101,7 +102,7 @@ final class Keeper {
 
 		for (int x = 457; x <= 462; x++) {
 			for (int z = 229; z <= 231; z++) {
-				if (!c.open(x, GROUND - 1, z) && c.open(x, GROUND, z) && Noise.hash(x, 2, z, 522) < 0.8) {
+				if ((x >= 460 || z <= 230) && !c.open(x, GROUND - 1, z) && c.open(x, GROUND, z) && Noise.hash(x, 2, z, 522) < 0.8) {
 					c.set(x, GROUND - 1, z, stones.at(x, GROUND - 1, z));
 				}
 			}
@@ -110,7 +111,7 @@ final class Keeper {
 		c.fill(460, GROUND - 1, 226, 462, GROUND - 1, 229, (x, y, z) -> Noise.hash(x, 3, z, 523) < 0.85 ? stones.at(x, y, z) : null);
 		c.fill(461, GROUND - 1, 230, 464, GROUND - 1, 236, (x, y, z) -> x + z > 692 && x + z < 698 && Noise.hash(x, 3, z, 524) < 0.8 ? stones.at(x, y, z) : null);
 		// The rope begins where the stairs end.
-		c.prop("railing_rope_4", 460.0, GROUND, 232.6, 0, 3);
+		c.prop("railing_rope_4", 462.3, GROUND, 232.6, 0, 3);
 		c.prop("railing_rope_2", 461.0, GROUND, 228.2, 90, 5);
 		c.prop("shell_chime", 463.5, ROOM + 1, 225.0, 0, 2);
 		c.set(463, ROOM + 2, 224, OsmaraBlocks.DRIFTWOOD.fence);
@@ -126,7 +127,7 @@ final class Keeper {
 		c.prop("barrel_open", 466.6, GROUND + 1, 219.6, 0, 0);
 		c.prop("barrel_open", 465.6, GROUND + 1, 220.5, 40, 5);
 		c.prop("bucket", 465.0, GROUND + 1, 221.6, 0, 0);
-		c.prop("exhaust", 465.8, ROOM + 0.4, 219.8, 135, 1);
+		c.prop("exhaust", 465.8, ROOM, 219.8, 135, 1);
 		c.prop("bench_stone", 470.0, GROUND + 1, 212.6, 180, 2);
 	}
 
@@ -173,7 +174,13 @@ final class Keeper {
 		c.set(462, GROUND, z0, OsmaraBlocks.QUAY.full());
 		c.set(465, GROUND, z0, OsmaraBlocks.QUAY.full());
 		c.fill(462, GROUND + 1, z0, 465, GROUND + 1, z0, Blocks.AIR);
-		c.prop("shell_chime", 465.5, GROUND + 1.0, 234.4, 0, 7);
+		// Over the gate a bar between two posts; the shells hang at its end, beside the way.
+		c.fill(462, GROUND + 1, z0, 462, GROUND + 2, z0, OsmaraBlocks.DRIFTWOOD.fence);
+		c.fill(465, GROUND + 1, z0, 465, GROUND + 2, z0, OsmaraBlocks.DRIFTWOOD.fence);
+		c.fill(463, GROUND + 2, z0, 464, GROUND + 2, z0, OsmaraBlocks.DRIFTWOOD.fence);
+		c.fill(466, GROUND + 1, z0, 466, GROUND + 1, z0, Blocks.AIR);
+		c.set(466, GROUND + 2, z0, OsmaraBlocks.DRIFTWOOD.fence);
+		c.prop("shell_chime", 466.5, GROUND + 1.0, z0 + 0.5, 0, 7);
 		// Rows, the way between them just as wide as two feet need.
 		c.prop("veg_row", 463.2, GROUND, 238.4, 90, 0);
 		c.prop("veg_row", 463.2, GROUND, 240.6, 90, 10);
@@ -211,6 +218,8 @@ final class Keeper {
 		c.fill(481, GROUND, 240, 481, GROUND + 1, 241, OsmaraBlocks.DRIFTWOOD);
 		c.fill(479, GROUND, 242, 480, GROUND + 1, 242, OsmaraBlocks.DRIFTWOOD);
 		Building.pent(c, 478, GROUND + 3, 239, 481, 242, Direction.EAST, Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 5302).gable().over(1).pitch(0.5).holes(0.12));
+		// (The roof ends at the fence behind it.)
+		c.clear(482, GROUND + 4, 238, 482, GROUND + 6, 243);
 		c.prop("light_trough", 475.6, GROUND, 241.8, 180, 0);
 		c.prop("tarp_heap", 479.9, GROUND, 240.9, 0, 1);
 		c.prop("bucket", 476.9, GROUND, 241.9, 0, 0);
@@ -273,7 +282,7 @@ final class Keeper {
 		c.prop("chair_wood", 469.8, y, 228.3, 45, 1);
 		c.prop("chair_wood", 468.2, y, 230.4, -135, 4);
 		c.prop("tea_board", 469.0, y + 0.76, 229.3, 40, 0);
-		c.prop("toy_boat", 468.6, y + 0.76, 228.9, 70, 3);
+		c.prop("toy_boat", 469.3, y + 0.76, 229.05, 70, 3);
 		Building.lamp(c, "lamp_wall", 466.5, y + 1.4, 228.4, -90, 1);
 		c.prop("coat_rack", 466.55, y, 224.3, -90, 6);
 		// Her bed under the stairs, a chest, the lute.
@@ -281,15 +290,15 @@ final class Keeper {
 		c.prop("chest", 475.4, y, 223.4, 0, 2);
 		c.prop("shelf_shells", 478.5, y + 1.6, 227.4, 90, 1);
 		c.prop("lute", 477.8, y, 227.3, 120, 0);
-		c.prop("guide_rope_2", 478.45, y + 1.1, 226.4, 90, 5);
-		c.prop("guide_rope_2", 472.0, y + 1.75, 232.45, 180, 2);
-		c.prop("guide_rope_2", 466.55, y + 1.0, 226.9, -90, 3);
+		c.prop("guide_rope_2", 478.5, y + 1.1, 226.4, 90, 5);
+		c.prop("guide_rope_2", 472.0, y + 1.75, 232.5, 180, 2);
+		c.prop("guide_rope_2", 466.5, y + 1.0, 228.0, -90, 3);
 		// A warm corner by the stove; a loom of nets; things that hang where a hand looks for them.
 		c.prop("rug_round", 475.6, y, 226.4, 0, 2);
 		c.prop("chair_arm", 473.6, y, 229.7, 200, 2);
 		c.prop("net_table", 469.0, y, 225.6, 90, 0);
 		c.prop("shelf_jars", 473.9, y + 1.75, 232.4, 180, 1);
-		c.prop("buoys_hung", 466.6, y + 1.6, 226.0, -90, 1);
+		c.prop("buoys_hung", 466.5, y + 1.6, 225.4, -90, 1);
 		c.prop("cushions", 472.4, y, 223.6, 0, 1);
 		// Under the first steps: wood, wool, a broom.
 		c.prop("basket", 469.6, y, 222.6, 0, 2);
@@ -315,7 +324,7 @@ final class Keeper {
 		ring(c, "crate_stack", 262, 4.9, y, 1);
 		ring(c, "shelf_jars", 226, 5.2, y + 1.3, 3);
 		c.prop("toy_boat", 475.9, y + 0.9, 229.9, 20, 1);
-		c.prop("guide_rope_2", 478.0, y + 1.1, 225.6, 90, 2);
+		c.prop("guide_rope_2", 478.5, y + 1.1, 225.6, 90, 2);
 		c.prop("vines_hung", 474.5, y + 3, 223.5, 0, 5);
 		c.prop("lantern_hung_off", 470.5, y + 3, 229.5, 0, 0);
 	}
@@ -352,7 +361,8 @@ final class Keeper {
 		c.prop("fog_horn", 464.4, LAMP, 224.0, 70, 1);
 		c.prop("bench_wood", 472.4, LAMP, 218.8, 180, 2);
 		c.prop("nest", 479.2, LAMP, 221.2, 0, 1);
-		c.prop("shell_chime", 465.4, LAMP + 3, 229.0, 0, 1);
+		c.set(465, LAMP + 4, 229, OsmaraBlocks.DRIFTWOOD.fence);
+		c.prop("shell_chime", 465.5, LAMP + 3, 229.5, 0, 1);
 		c.prop("guide_rope_2", 466.5, LAMP + 1.0, 228.6, 60, 6);
 	}
 

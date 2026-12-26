@@ -270,7 +270,7 @@ final class Tower {
 		c.fill(sx - 1, WATCH, CZ - 1, sx, LAMP - 1, CZ + 1, OsmaraBlocks.DRIFTWOOD);
 		c.fill(sx, BEHIND, CZ, sx, LAMP - 1, CZ, Blocks.AIR);
 		c.set(sx, BEHIND - 1, CZ, OsmaraBlocks.DRIFTWOOD.full());
-		Climb.climb(c, sx, BEHIND, CZ, LAMP - 1);
+		Climb.hold(c, sx, BEHIND, CZ, LAMP - 1);
 		c.clear(sx + 1, BEHIND, CZ, sx + 3, BEHIND + 1, CZ);
 		c.set(sx + 1, BEHIND + 2, CZ, Blocks.STRIPPED_CRIMSON_STEM);
 		c.set(sx + 2, BEHIND + 2, CZ, Blocks.STRIPPED_CRIMSON_STEM);
@@ -309,9 +309,12 @@ final class Tower {
 
 					if (r > 8.0) {
 						c.set(x, LAMP, z, OsmaraBlocks.QUAY.fence);
+
+						// Knobs under its rim.
+						if (c.isAir(x, LAMP - 2, z) && Noise.hash(x, 2, z, 513) < 0.4) {
+							c.set(x, LAMP - 2, z, OsmaraBlocks.MASONRY.wall);
+						}
 					}
-				} else if (r <= 9.0 + 0.4 && c.isAir(x, LAMP - 2, z) && Noise.hash(x, 2, z, 513) < 0.4) {
-					c.set(x, LAMP - 2, z, OsmaraBlocks.MASONRY.wall);
 				}
 			}
 		}
@@ -326,7 +329,7 @@ final class Tower {
 		c.fill(CX - 1, LAMP - 1, CZ - 1, CX + 1, LAMP - 1, CZ + 1, Blocks.GLASS);
 		// The hatch behind the mirrors.
 		c.air(CX + 5, LAMP - 1, CZ);
-		Climb.climb(c, CX + 5, LAMP - 1, CZ, LAMP - 1);
+		Climb.hold(c, CX + 5, LAMP - 1, CZ, LAMP - 1);
 		int top = Building.cone(c, MX, LAMP + 7, MZ, 6.4, 7, STYLE.gable().over(1));
 		c.prop("weather_vane", MX, top + 1, MZ, 40, 0);
 
@@ -431,7 +434,8 @@ final class Tower {
 			int ox = (int) Math.floor(MX + cos * (outer(y) + 0.7));
 			int oz = (int) Math.floor(MZ + sin * (outer(y) + 0.7));
 
-			if (c.isAir(ox, y - 1, oz)) {
+			// (Only where there is a wall it is made fast to.)
+			if (c.isAir(ox, y - 1, oz) && !c.open(ox - out.getStepX(), y - 1, oz - out.getStepZ())) {
 				c.set(ox, y - 1, oz, Building.shutter(OsmaraBlocks.DRIFTWOOD, out, false, true));
 			}
 		}

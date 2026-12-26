@@ -54,6 +54,8 @@ public final class Ways {
 		s.tp(Where.map(X0, 105.17, Z, -90.0F));
 		int hangs = s.has("m4.tip.juna") ? 60 : 130;
 		Actor tray = s.cast("m4.tray", "lift:1", Where.map(X0, 105.0, Z, 0.0F));
+		// (Its cable ends at the crane's arm.)
+		tray.state = com.phiro.sabercraft.voyage.vehicle.Craft.wheel(122.0);
 		s.after(26, () -> {
 			s.sound("voyage.crane_loop", tray.pos().add(0.0, 4.0, 0.0), 1.0F, 1.0F);
 			// (It rests at each corner: else the curve would swing over it.)
@@ -88,7 +90,6 @@ public final class Ways {
 			return;
 		}
 
-		tray.state = (int) Math.max(0.0, Math.round(122.0 - tray.y - 4.2));
 		Vec3 pos = s.pos();
 
 		// Out of it after all: over the wall one is where one is.

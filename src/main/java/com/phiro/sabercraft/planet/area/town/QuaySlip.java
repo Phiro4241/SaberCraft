@@ -18,11 +18,13 @@ import net.minecraft.world.phys.AABB;
  * Phase 34: the old slipway (z 276..282, from the quay at x 310 down eastwards, half a block with every block, to a bank of silt that leads on to the sea floor) and
  * the lift tower south of it (the platform is an actor: 4 x 4, its shaft's middle at {@link #LIFT_X}, {@link #LIFT_Z}, feet from {@link #LIFT_FOOT} to 86).
  */
-final class QuaySlip {
+public final class QuaySlip {
 	static final int END = 343;
 	static final double LIFT_X = 335.0;
 	static final double LIFT_Z = 288.0;
 	static final int LIFT_FOOT = 67;
+	/** How high the wheel hangs over which the platform's rope runs. */
+	public static final double LIFT_WHEEL = 96.0 - 0.55;
 
 	private QuaySlip() {
 	}
@@ -217,10 +219,12 @@ final class QuaySlip {
 
 		// The head: beams, two wheels, a tin roof against the salt.
 		c.walls(x0, 93, z0, x1, 93, z1, OsmaraBlocks.HULL_RUST);
-		c.fill(333, 93, 287, 336, 93, 288, OsmaraBlocks.STEEL);
-		c.fill(334, 93, 287, 335, 93, 288, AIR);
-		c.prop("gate_gear", 334.0, 95.0, 287.5, 90.0F, 1);
-		c.prop("gate_gear", 336.6, 95.0, 288.5, -90.0F, 2);
+		// Two joists between the posts, on them the beam the wheels hang from; the rope comes down to the quay, where one hauls.
+		c.fill(x0, 96, z0 + 1, x0, 96, z1 - 1, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.Z));
+		c.fill(x1, 96, z0 + 1, x1, 96, z1 - 1, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.Z));
+		c.fill(330, 96, 287, 336, 96, 288, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.X));
+		c.prop("hoist_rig", 335.0, 96.0 - 0.001, 288.0, 180.0F, 4 + 16 * 10);
+		c.mark("rope.town.lift", 331.0, LIFT_WHEEL, 288.0, 90);
 
 		// The roof: one half of it has gone with some winter.
 		for (int x : new int[] {x0, x1}) {

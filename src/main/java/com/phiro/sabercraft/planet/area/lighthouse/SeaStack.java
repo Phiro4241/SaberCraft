@@ -14,7 +14,14 @@ public final class SeaStack {
 		Climb.build(c, rock);
 		Tower.build(c);
 		Rests.build(c, rock);
+		java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> way = Climb.way(c);
 		Rests.soften(c, 430, 192, 508, 268);
+		way.forEach((at, state) -> {
+			if (c.get(at.getX(), at.getY(), at.getZ()) != state) {
+				c.set(at.getX(), at.getY(), at.getZ(), state);
+			}
+		});
+		Climb.flags(c);
 		marks(c);
 		zones(c);
 		Building.join(c, 430, 50, 190, 510, 150, 270);
@@ -29,25 +36,32 @@ public final class SeaStack {
 		c.zone("in.light.lens", 466, 132, 220, 479, 139, 233, true);
 		c.zone("in.light.behind", 477, 127, 223, 485, 130, 230, true);
 		c.zone("in.light.cave", 456, 90, 235, 471, 97, 247, true);
+		// Where the gusts push: along the gallery, on the last stairs.
+		c.zone("gale.light.1", 452, 89, 222, 461, 99, 243, false);
+		c.zone("gale.light.2", 452, 104, 232, 461, 114, 246, false);
 	}
 
 	private static void marks(Canvas c) {
-		c.mark("light.causeway", 443.5, 57, 219.5, -90);
+		c.mark("light.causeway", 443.5, c.ground(443.5, 219.5, 60), 219.5, -90);
 		c.mark("light.causeway.gap", 449.5, 78, 215.5, -60);
-		c.mark("travel.lighthouse", 432.5, c.ground(432.5, 226.5, 64), 226.5, -84);
-		// Where the gusts come: the way they push.
-		c.mark("light.wind.1", 453.5, 78, 228.5, -30);
-		c.mark("light.wind.2", 454.5, 92, 230.5, 60);
-		c.mark("light.wind.3", 457.5, 108, 240.5, 80);
-		c.mark("light.foot", 447.5, c.ground(447.5, 230.5, 70), 230.5, 80);
-		c.mark("light.climb.1", 450.5, 62, 230.5, 0);
-		c.mark("light.climb.2", 454.5, 70, 245.5, 180);
-		c.mark("light.climb.3", 454.5, 78, 227.5, 90);
-		c.mark("light.climb.4", 462.5, 78, 246.5, -90);
-		c.mark("light.climb.5", 461.5, 91, 240.5, 90);
-		c.mark("light.climb.6", 455.5, 91, 240.5, 0);
-		c.mark("light.climb.7", 460.5, 104, 247.5, 180);
-		c.mark("light.climb.8", 457.5, 104, 244.5, 135);
+		c.mark("travel.lighthouse", 431.5, c.ground(431.5, 235.5, 64), 235.5, -90);
+		// Along these the wind blows from behind and from ahead (the gusts themselves: Climb.LEGS).
+		c.mark("light.wind.1", 456.5, 92, 229.5, 20);
+		c.mark("light.wind.2", 458.5, 109, 238.5, 200);
+		c.mark("light.foot", 443.5, Climb.COURT, 235.5, -90);
+		c.mark("light.lift.foot", Climb.LIFT_X, Climb.COURT, Climb.LIFT_Z, 90);
+		c.mark("light.lift.top", Climb.LIFT_X + 4.0, Climb.TOP, Climb.LIFT_Z, 90);
+		// The way, piece by piece.
+		c.mark("light.climb.1", 454.5, 65, 240.5, 0);
+		c.mark("light.climb.2", 455.2, 67, 249.5, -90);
+		c.mark("light.climb.3", 461.5, Climb.LANDING, 249.0, 116);
+		c.mark("light.climb.4", 456.5, Climb.LANDING, 236.5, 160);
+		c.mark("light.climb.5", 453.5, Climb.LANDING, 226.5, 180);
+		c.mark("light.climb.6", 458.0, Climb.CAVE, 223.0, 0);
+		c.mark("light.climb.7", 459.5, Climb.CAVE, 240.5, 75);
+		c.mark("light.climb.8", 454.6, 92, 249.5, -90);
+		c.mark("light.climb.9", 460.5, Climb.TERRACE, 249.5, 135);
+		c.mark("light.climb.10", 458.5, Climb.TERRACE, 247.5, 180);
 		Keeper.build(c);
 	}
 }

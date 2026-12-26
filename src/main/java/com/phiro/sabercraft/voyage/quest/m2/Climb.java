@@ -2,9 +2,13 @@ package com.phiro.sabercraft.voyage.quest.m2;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.planet.Gale;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
@@ -16,19 +20,24 @@ import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.quest.m1.Harbour;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /** Phase 34: the second mission, third part: over the dry sea to the lighthouse, and up its rock. */
 public final class Climb {
 	private static final double OUT = 13.4;
 	private static final double UP = 14.2;
-	/** The basket: at the edge above, and where it comes down. */
-	static final Vec3 EDGE = new Vec3(453.9, 112.0, 231.0);
-	static final Vec3 LOW = new Vec3(447.0, 59.4, 231.6);
+	/** The basket: level with the crane's deck above, and on its pad on the forecourt (its beams lie on the stone, its boards a little higher). */
+	static final Vec3 EDGE = new Vec3(com.phiro.sabercraft.planet.area.lighthouse.Climb.LIFT_X, 112.0, com.phiro.sabercraft.planet.area.lighthouse.Climb.LIFT_Z);
+	static final Vec3 LOW = new Vec3(com.phiro.sabercraft.planet.area.lighthouse.Climb.LIFT_X, 56.36, com.phiro.sabercraft.planet.area.lighthouse.Climb.LIFT_Z);
 	static final String BASKET = "m2.basket";
 	/** The way up, piece by piece. */
 	private static final List<String> FIRST = List.of("light.climb.1", "light.climb.2", "light.climb.3");
-	private static final List<String> SECOND = List.of("light.climb.4", "light.climb.5");
-	private static final List<String> LAST = List.of("light.climb.6", "light.climb.7", "light.climb.8", "light.top");
+	private static final List<String> SECOND = List.of("light.climb.4", "light.climb.5", "light.climb.6", "light.climb.7");
+	private static final List<String> LAST = List.of("light.climb.8", "light.climb.9", "light.climb.10", "light.top");
+	/** After so many falls the gusts stop. */
+	private static final int MERCY = 3;
+	/** How long somebody may look for the next piece before one is told what it looks like (ticks). */
+	private static final int LOST = 900;
 	/** The cart in the mud, beside the way to the lighthouse. */
 	private static final double[] CART = {367.4, 238.6};
 	/** Where the old woman sweeps. */
@@ -65,7 +74,7 @@ public final class Climb {
 				.until(s -> s.near("travel.lighthouse", 13.0) || s.near("light.foot", 9.0));
 
 		quest.stage("foot")
-				.at(s -> Where.of("light.foot").facing(-60.0F))
+				.at(s -> Where.of("light.foot"))
 				.goal(s -> way(s, FIRST))
 				.held()
 				.hour(UP, true)
@@ -83,9 +92,20 @@ public final class Climb {
 				})
 				.tick(s -> {
 					wind(s);
+					lost(s, FIRST);
 
 					if (s.age() == 160) {
 						s.radio("dax", "m2.climb.dax");
+					}
+
+					if (!s.has("tmp.gap") && s.near("light.climb.1", 5.0)) {
+						s.set("tmp.gap");
+						s.hint("m2.hint.gap");
+					}
+
+					if (!s.has("tmp.net") && s.near("light.climb.2", 3.0)) {
+						s.set("tmp.net");
+						s.hint("m2.hint.net");
 					}
 				})
 				.until(s -> s.count("tmp.way") >= FIRST.size() || s.pos().y > 88.0);
@@ -104,6 +124,7 @@ public final class Climb {
 				})
 				.tick(s -> {
 					wind(s);
+					lost(s, SECOND);
 
 					if (!s.has("tmp.birds") && s.pos().y > 89.0) {
 						s.set("tmp.birds");
@@ -113,7 +134,7 @@ public final class Climb {
 				.until(s -> s.count("tmp.way") >= SECOND.size() || s.pos().y > 101.0);
 
 		quest.stage("last")
-				.at("light.climb.5")
+				.at("light.climb.7")
 				.goal(s -> way(s, LAST))
 				.held()
 				.hour(UP, true)
@@ -126,6 +147,7 @@ public final class Climb {
 				})
 				.tick(s -> {
 					wind(s);
+					lost(s, LAST);
 
 					if (!s.has("tmp.seen") && s.pos().y > 100.0) {
 						s.set("tmp.seen");
@@ -203,6 +225,7 @@ public final class Climb {
 	static void basket(VoyageSession s, Vec3 at) {
 		Actor basket = s.cast(BASKET, "lift", new Where(Where.PLANET, at, 90.0F));
 		basket.attentive = false;
+		basket.state = Craft.wheel(com.phiro.sabercraft.planet.area.lighthouse.Climb.WHEEL);
 	}
 
 	private static void gifts(VoyageSession s) {
@@ -232,62 +255,92 @@ public final class Climb {
 			if (s.near(way.get(i), 2.6)) {
 				n = i + 1;
 				s.count("tmp.way", n);
+				s.set("tmp.rest." + way.get(i));
 			}
 		}
 
 		return Where.of(way.get(Math.min(n, way.size() - 1))).at();
 	}
 
-	/** Gusts at the three bare corners: one hears them come, and whoever ducks stays where they are. */
-	private static void wind(VoyageSession s) {
-		if (s.restored() && !s.has("tmp.fell")) {
-			s.set("tmp.fell");
+	/** Whoever has stood about for a while is told what the next piece of the way looks like. */
+	private static void lost(VoyageSession s, List<String> way) {
+		int n = Math.min(s.count("tmp.way"), way.size() - 1);
 
-			if (s.add("help.m2.climb", 1) == 2) {
-				s.after(70, () -> s.radio("dax", "m2.climb.calm"));
-			}
-		}
-
-		// (After two falls it has blown itself out.)
-		if (s.count("help.m2.climb") >= 2) {
-			return;
-		}
-
-		for (int i = 1; i <= 3; i++) {
-			Where corner = Where.of("light.wind." + i);
-
-			if (!s.near(corner.at(), 7.5) || !s.every("tmp.wind", 170)) {
-				continue;
-			}
-
-			s.sound("voyage.wind_high", s.pos(), 1.4F, 1.1F);
-
-			if (s.add("tmp.gusts", 1) < 3) {
-				s.hint("m2.hint.wind");
-			}
-
-			double a = Math.toRadians(corner.yaw());
-			Vec3 way = new Vec3(-Math.sin(a), 0.0, Math.cos(a));
-
-			for (int k = 0; k < 6; k++) {
-				s.after(6 + k * 5, () -> s.effect("dust", s.pos().add(way.scale(-3.0)).add(s.random.nextDouble() * 3.0 - 1.5, 0.6 + s.random.nextDouble(), s.random.nextDouble() * 3.0 - 1.5), 0.7));
-			}
-
-			for (int k = 0; k < 9; k++) {
-				s.after(32 + k, () -> {
-					if (!s.player().isShiftKeyDown() && s.pos().y < 111.5) {
-						s.player().push(way.x * 0.075, 0.0, way.z * 0.075);
-						s.player().hurtMarked = true;
-					}
-				});
-			}
-
-			s.after(32, () -> s.shake(0.3, 12));
+		if (s.count("tmp.lost.at") != n + 1) {
+			s.count("tmp.lost.at", n + 1);
+			s.timer("tmp.lost", LOST);
+			s.unset("tmp.lost.told");
+		} else if (!s.has("tmp.lost.told") && !s.timer("tmp.lost")) {
+			s.set("tmp.lost.told");
+			s.radio("dax", "m2.climb.way." + way.get(n).substring(way.get(n).lastIndexOf('.') + 1));
 		}
 	}
 
+	/**
+	 * The gusts along the gallery and on the last stairs ({@link Gale}; the client blows them): what one has to know is told at the
+	 * first ones. And whoever has fallen far down is brought back to where the way was last a floor, so that nobody climbs all of it twice.
+	 */
+	private static void wind(VoyageSession s) {
+		boolean fell = s.restored() && !s.has("tmp.fell");
+		double drop = s.player().fallDistance;
+
+		if (fell) {
+			s.set("tmp.fell");
+		}
+
+		if (s.has("tmp.falls") && s.player().onGround()) {
+			s.unset("tmp.falls");
+			fell = true;
+			Where rest = rest(s);
+
+			if (rest != null) {
+				s.fade(4, 14, 12, "");
+				s.after(8, () -> s.tp(rest));
+			}
+		} else if (drop > 7.0) {
+			s.set("tmp.falls");
+		} else if (s.player().onClimbable()) {
+			s.unset("tmp.falls");
+		}
+
+		if (fell && s.add("help.m2.climb", 1) == MERCY) {
+			s.after(70, () -> s.radio("dax", "m2.climb.calm"));
+		}
+
+		// (After some falls it has blown itself out.)
+		if (s.count("help.m2.climb") >= MERCY) {
+			return;
+		}
+
+		if (s.every("tmp.gale", 20)) {
+			CompoundTag tag = new CompoundTag();
+			tag.putInt("ticks", 60);
+			s.cue("gale", tag);
+		}
+
+		if (Math.floorMod(s.level().getGameTime(), Gale.ROUND) == Gale.CALM + 2 && s.in("gale.") && s.add("tmp.gusts", 1) < 3) {
+			s.hint("m2.hint.wind");
+		}
+	}
+
+	/** Where whoever fell goes on: the last floor of the way they had reached, or null: they have landed on it, or are not much below. */
+	private static @Nullable Where rest(VoyageSession s) {
+		Where best = null;
+
+		for (String mark : List.of("light.climb.3", "light.climb.4", "light.climb.7", "light.climb.9")) {
+			Where rest = Where.of(mark);
+			boolean reached = s.at("m2.last") && !mark.equals("light.climb.9") || s.at("m2.ledge") && mark.equals("light.climb.3") || s.has("tmp.rest." + mark);
+
+			if (reached) {
+				best = rest;
+			}
+		}
+
+		return best != null && s.pos().y < best.at().y - 16.0 ? best : null;
+	}
+
 	private static void birds(VoyageSession s) {
-		Vec3 from = Where.of("light.climb.5").at();
+		Vec3 from = Where.of("light.climb.7").at();
 		s.sound("voyage.gull", from, 1.8F, 1.1F);
 		s.sound("voyage.gull", s.pos().add(0.0, 2.0, 0.0), 1.4F, 0.9F);
 
@@ -305,15 +358,18 @@ public final class Climb {
 	public static List<Film> films() {
 		Film arrive = Film.of("m2.arrive")
 				.stand("light.foot")
-				.end(s -> Where.of("light.foot").facing(-60.0F))
+				.end(s -> Where.of("light.foot"))
 				// A rock, and somebody has built a house on it.
 				.shot(130, Point.at(412.0, 60.0, 252.0), Point.at(462.0, 92.0, 228.0), Point.at(424.0, 61.5, 243.0), Point.at(464.0, 104.0, 228.0))
 				.free().fadeIn(10)
 				.show(20, s -> s.sound("voyage.wind_high", null, 0.7F, 0.9F))
 				// The way that is not there any more.
-				.shot(110, Point.at(437.0, 88.0, 199.0), Point.at(449.0, 78.0, 214.0), Point.at(441.0, 86.0, 201.0), Point.at(452.0, 79.0, 217.0))
+				.shot(96, Point.at(437.0, 88.0, 199.0), Point.at(449.0, 78.0, 214.0), Point.at(441.0, 86.0, 201.0), Point.at(452.0, 79.0, 217.0))
 				.free().without()
 				.show(30, s -> s.sound("voyage.gull", new Vec3(446.0, 84.0, 208.0), 1.6F, 0.95F))
+				// And the one that is: stairs, a net, a boat on ropes, a tower of timber, all along the red pennants.
+				.shot(150, Point.at(431.0, 62.0, 247.0), Point.at(453.0, 62.0, 240.0), Point.at(433.0, 86.0, 250.0), Point.at(456.0, 84.0, 234.0))
+				.free().without()
 				// Up there, very small, it sweeps.
 				.shot(130, Point.at(441.0, 101.0, 247.0), Point.at(461.0, 113.0, 230.8), Point.at(444.0, 106.0, 243.5), Point.at(461.4, 113.0, 230.8))
 				.free().without().fov(0.9, 0.6)
@@ -323,7 +379,7 @@ public final class Climb {
 				.stand(s -> Where.map(457.4, 112.0, 230.6, -90.0F))
 				.end(s -> Where.map(458.6, 112.0, 230.6, -90.0F))
 				.music("none")
-				.shot(110, Point.at(456.6, 113.0, 232.6), Point.at(461.4, 113.1, 230.8), Point.at(457.4, 113.1, 232.0), Point.at(461.4, 113.1, 230.8))
+				.shot(110, Point.at(457.6, 113.0, 232.3), Point.at(461.4, 113.1, 230.8), Point.at(458.0, 113.1, 231.8), Point.at(461.4, 113.1, 230.8))
 				.fadeIn(8).without()
 				.at(0, Climb::sweeps)
 				.show(10, s -> s.sound("voyage.salt_crunch", SWEEPS.at(), 0.8F, 0.9F))

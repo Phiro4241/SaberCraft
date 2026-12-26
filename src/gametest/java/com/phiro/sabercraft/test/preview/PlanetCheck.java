@@ -29,8 +29,8 @@ final class PlanetCheck {
 		}
 
 		for (OsmaraMap.Mark mark : map.marks()) {
-			if (mark.name().startsWith("lane.")) {
-				// (Ways of ships: in the air.)
+			if (mark.name().startsWith("lane.") || mark.name().startsWith("rope.") || mark.name().startsWith("flag.")) {
+				// (Ways of ships, wheels and rings that ropes run over, the tops of flag poles: in the air.)
 				continue;
 			}
 

@@ -5,9 +5,11 @@ import net.minecraft.util.Mth;
 
 import com.phiro.sabercraft.client.planet.Weather;
 import com.phiro.sabercraft.client.voyage.ActorModels;
+import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
 import com.phiro.sabercraft.voyage.Vehicles;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /**
  * Phase 34: ships, boats and speeders among the actors. The bits of {@code state} are the same for all
@@ -73,12 +75,14 @@ public final class CraftActors {
 		// hulk:0 a cruiser of the blockade, :1 a wreck of one; fence: a post of what hangs round the planet.
 		ActorModels.add("hulk", 1024.0F, 120.0F, (b, a, detail) -> Capital.cruiser(b, 0.0F, number(a) == 1));
 		ActorModels.add("fence", 1024.0F, 80.0F, (b, a, detail) -> Blockade.post(b, true));
-		// (lift:1: the tray on the crane of the customs fort; state: how many blocks of cable are over its hook.)
+		// (Its state: how high the wheel hangs over which its rope runs, Craft.wheel. lift:1: the tray on the crane of the customs fort.)
 		ActorModels.add("lift", 160.0F, 16.0F, (b, a, detail) -> {
+			float over = a.state() == 0 ? 12.1F : (float) (a.state() / Craft.WHEEL - ActorScene.origin().getY() - a.y);
+
 			if (number(a) == 1) {
-				Harbour.tray(b, a.state());
+				Harbour.tray(b, over);
 			} else {
-				Harbour.lift(b, a.time, detail, Lamps.on());
+				Harbour.lift(b, a.time, detail, Lamps.on(), over);
 			}
 		});
 		ActorModels.add("crate", 72.0F, 1.6F, (b, a, detail) -> Harbour.crate(b, number(a), detail));

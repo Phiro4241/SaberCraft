@@ -98,19 +98,30 @@ final class Causeway {
 			}
 		}
 
+		// (Single stones that nothing holds any more have fallen as well.)
+		for (int x = 436; x <= 475; x++) {
+			for (int z = 200; z <= 226; z++) {
+				for (int y = 50; y <= FLOOR + 1; y++) {
+					if (!c.open(x, y, z) && c.open(x - 1, y, z) && c.open(x + 1, y, z) && c.open(x, y - 1, z) && c.open(x, y + 1, z) && c.open(x, y, z - 1) && c.open(x, y, z + 1)) {
+						c.set(x, y, z, Blocks.AIR);
+					}
+				}
+			}
+		}
+
 		// A mast somebody laid over the widest gap.
 		double[] a = at(12.4, -0.6);
 		double[] b = at(18.6, 0.5);
 		c.line(a[0], FLOOR + 0.5, a[1], b[0], FLOOR + 0.5, b[1], 0.0, (x, y, z) -> c.open(x, y, z) ? Blocks.CRIMSON_HYPHAE.defaultBlockState() : null);
-		// The stairs up the small stack: two flights along its south side.
-		Building.stairs(c, OsmaraBlocks.QUAY, STONE, null, 2, new int[] {443, 57, 217}, new int[] {432, 67, 217}, new int[] {432, 67, 214}, new int[] {440, 75, 214}, new int[] {440, 78, 210});
+		// The stairs up the small stack: two flights along its south side; the lowest steps have fallen, so nobody takes them for the way up.
+		Building.stairs(c, OsmaraBlocks.QUAY, STONE, null, 2, new int[] {437, 63, 217}, new int[] {432, 67, 217}, new int[] {432, 67, 214}, new int[] {440, 75, 214}, new int[] {440, 78, 210});
 		c.fill(431, 56, 209, 439, 71, 213, (x, y, z) -> c.open(x, y, z) ? rock.like(x, y, z) : null);
 		c.fill(440, FLOOR, 209, 441, FLOOR, 211, DECK);
 		c.clear(438, FLOOR + 1, 208, 441, FLOOR + 3, 211);
 
 		// Stones of the fallen arches on the floor below, half drowned in salt.
 		for (double[] p : new double[][] {{440.5, 218.5}, {446.0, 208.0}, {452.5, 220.5}, {457.0, 211.5}}) {
-			c.prop("rubble_big", p[0], c.ground(p[0], p[1], 74), p[1], (float) (p[0] * 37 % 360));
+			c.prop("rubble_big", p[0], c.ground(p[0], p[1], 74) - 0.15, p[1], (float) (p[0] * 37 % 360));
 		}
 	}
 

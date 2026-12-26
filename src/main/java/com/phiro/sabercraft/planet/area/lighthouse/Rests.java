@@ -29,34 +29,25 @@ public final class Rests {
 		secrets(c, rock);
 		pits(c, rock);
 
-		// (The glowing stones in the crack and behind the cave.)
-		for (int[] g : new int[][] {{469, 81, 245}, {467, 85, 245}, {468, 88, 246}, {469, 90, 244}, {471, 105, 241}, {465, 94, 239}, {466, 97, 235}, {469, 97, 240}}) {
+		// (The glowing stones behind the cave.)
+		for (int[] g : new int[][] {{471, 105, 241}, {465, 94, 239}, {466, 97, 235}, {469, 97, 240}}) {
 			Building.light(c, g[0], g[1], g[2], 8);
 		}
 	}
 
 	/** The look of everything that can be climbed. */
 	private static void holds(Canvas c) {
-		// The cargo net at the landing, torn below; the one at the terrace.
-		c.prop("cargo_net_4", 450.5, 63.0, 226.5, 90, 1);
-		c.prop("cargo_net_4", 450.5, 66.9, 226.5, 90, 2);
-		c.prop("cargo_net_4", 450.5, 70.8, 226.5, 90, 4);
-		c.prop("cargo_net_4", 450.5, 74.5, 226.5, 90, 6);
-		c.prop("cargo_net_4", 456.5, 94.0, 248.5, 90, 1);
-		c.prop("cargo_net_4", 456.5, 97.4, 248.5, 90, 2);
-		c.prop("cargo_net_4", 456.5, 100.6, 248.5, 90, 4);
-		// Iron rungs in the rock.
-		c.prop("rungs_2", 457.5, 70, 248.5, 90, 0);
-		c.prop("rungs_2", 457.5, 72, 248.5, 90, 1);
-		c.prop("rungs_2", 457.5, 74, 243.5, 90, 1);
-		c.prop("rungs_2", 457.5, 76, 243.5, 90, 0);
-		// Ladders in the hoist tower.
-		c.prop("ladder_wood_2", 453.5, 78, 223.4, 0, 1);
-		c.prop("ladder_wood_2", 453.5, 80, 223.4, 0, 2);
-		c.prop("rope_ladder_2", 452.5, 82.2, 222.6, 0, 0);
-		c.prop("rope_ladder_2", 452.5, 84.2, 222.6, 0, 1);
-		c.prop("ladder_wood_2", 453.5, 86, 222.4, 0, 4);
-		c.prop("ladder_wood_2", 453.5, 88, 222.4, 0, 3);
+		// The net from the ledge to the landing, and the one from the cave's ledge to the terrace.
+		c.prop("cargo_net_4", 457.5, 67.0, 249.5, 90, 2);
+		c.prop("cargo_net_4", 457.5, 70.5, 249.5, 90, 4);
+		c.prop("cargo_net_4", 457.5, 74.0, 249.5, 90, 6);
+		c.prop("cargo_net_4", 456.5, 92.0, 249.5, 90, 4);
+		c.prop("cargo_net_4", 456.5, 96.0, 249.5, 90, 2);
+		c.prop("cargo_net_4", 456.5, 100.0, 249.5, 90, 6);
+		// The timber tower's ladders (the variant is the height).
+		c.prop("ladder_broad", 453.0, Climb.LANDING, 222.5, 0, 4);
+		c.prop("ladder_broad", 455.0, 82, 221.5, 180, 4);
+		c.prop("ladder_broad", 453.0, 86, 222.5, 0, 5);
 
 		// Roots down the hidden way behind the cave.
 		for (int i = 0; i < 6; i++) {
@@ -68,36 +59,31 @@ public final class Rests {
 		}
 	}
 
-	/** The boat that still hangs where the tide left it, over the broken half of the landing. */
+	/** The boat that still hangs where the tide left it, over the broken middle of the landing. */
 	private static void cove(Canvas c) {
-		c.clear(455, 75, 235, 458, 81, 240);
-		c.prop("boat_on_ropes", 456.5, 76.95, 237.5, 4, 3);
-		c.prop("mooring_ring", 459.5, 78.4, 236.5, 90, 0);
-		c.prop("tide_mark", 459.4, 75.6, 240.5, 90, 0);
+		c.prop("boat_on_ropes", 456.5, 77.31, 242.62, 0, 5);
+		c.prop("tide_mark", 459.4, 75.6, 241.5, 90, 0);
 	}
 
 	private static void landing(Canvas c) {
-		c.prop("bollard", 452.4, 78, 229.4, 90, 1);
-		c.prop("bollard", 453.4, 78, 220.4, 90, 0);
-		c.prop("hoist_basket", 449.0, 89.0, 222.5, 12, 0);
-		c.prop("winch", 453.2, 78, 221.2, 90, 1);
-		c.prop("crate_wood", 457.5, 78, 221.0, 10, 2);
-		c.prop("crate_small", 457.4, 78.9, 221.1, 30, 1);
-		c.prop("barrel", 458.7, 78, 222.1, 0, 1);
-		c.prop("net_heap", 458.4, 78, 230.6, 40, 1);
-		c.prop("anchor", 459.3, 78, 226.6, 90, 0);
-		c.prop("harbour_board", 459.3, 78, 224.4, 90, 1);
-		c.prop("rope_coil", 455.4, 78, 230.8, 20, 1);
-		c.prop("lichen", 456.2, 78, 225.4, 0, 1);
+		c.prop("bollard", 451.8, 78, 226.0, 90, 1);
+		c.prop("bollard", 452.6, 78, 237.4, 90, 0);
+		c.prop("crate_wood", 458.4, 78, 221.0, 10, 2);
+		c.prop("crate_small", 458.3, 78.85, 221.1, 30, 1);
+		c.prop("barrel", 458.7, 78, 222.4, 0, 1);
+		c.prop("net_heap", 459.2, 78, 232.6, 40, 1);
+		c.prop("anchor", 459.3, 78, 227.6, 90, 0);
+		c.prop("harbour_board", 459.3, 78, 225.0, 90, 1);
+		c.prop("rope_coil", 458.6, 78, 235.6, 20, 1);
+		Building.lamp(c, "lantern", 454.4, 78, 237.9, 200, 1);
+		Building.lamp(c, "lantern", 451.5, 78, 223.0, 90, 2);
 		// The southern half, dry and out of the wind: somebody rested here often.
-		c.prop("bench_wood", 463.3, 78, 248.6, -160, 1);
-		c.prop("campfire_off", 461.6, 78, 246.6, 0, 0);
-		c.prop("bucket", 464.4, 78, 247.2, 0, 1);
-		c.prop("oars", 465.3, 78, 247.9, -90, 0);
-		c.prop("shelf_shells", 466.2, 79.6, 244.5, -90, 2);
-		c.prop("guide_rope_2", 460.4, 79.0, 242.4, 0, 5);
-		c.prop("lantern_off", 462.4, 78, 248.9, 0, 0);
-		Building.lamp(c, "lantern", 465.6, 78, 243.3, 40, 2);
+		c.prop("bench_wood", 464.2, 78, 251.0, -160, 1);
+		c.prop("campfire_off", 463.4, 78, 248.6, 0, 0);
+		c.prop("bucket", 466.4, 78, 247.8, 0, 1);
+		c.prop("oars", 466.6, 78, 249.6, -90, 0);
+		c.prop("lantern_off", 462.4, 78, 251.4, 0, 0);
+		Building.lamp(c, "lantern", 461.6, 78, 247.0, 40, 2);
 	}
 
 	/** Glowing kelpstone where a line from a cell meets the rock. */
@@ -122,36 +108,40 @@ public final class Rests {
 		vein(c, 461, 92, 239, 0, 0, -1);
 		vein(c, 467, 91, 240, 0, 0, -1);
 		c.prop("nest_big", 465.2, 91, 238.4, 20, 0);
-		c.prop("nest", 460.4, 91, 237.4, 70, 1);
+		c.prop("nest", 461.4, 91, 238.4, 70, 1);
 		c.prop("nest", 466.3, 91, 244.4, 0, 2);
-		c.prop("nest", 459.0, 91, 243.4, 40, 0);
+		c.prop("nest", 461.0, 91, 243.4, 40, 0);
 		c.prop("feathers", 463.0, 91, 241.0, 0, 0);
 		c.prop("feathers", 460.6, 91, 239.2, 80, 1);
 		c.prop("feathers", 457.4, 91, 241.4, 30, 2);
 		c.prop("feathers", 467.6, 91, 241.6, 30, 3);
 		c.prop("bones", 463.6, 91, 243.6, 60, 0);
-		c.prop("driftwood", 461.2, 91, 243.6, 110, 1);
-		c.prop("guide_rope_2", 455.6, 92.0, 236.6, 0, 1);
+		c.prop("driftwood", 462.2, 91, 243.8, 110, 1);
 		c.prop("lichen", 464.4, 91, 236.6, 0, 2);
+		Building.lamp(c, "lantern", 459.6, 91, 242.6, 60, 1);
 	}
 
 	private static void terrace(Canvas c) {
-		c.prop("bench_stone", 462.6, 104, 246.4, 60, 1);
-		c.prop("cairn", 461.9, 104, 250.2, 0, 7);
-		c.prop("tuft_flower", 463.3, 104, 249.0, 0, 1);
-		c.prop("tuft", 459.6, 104, 251.2, 30, 0);
-		c.prop("guide_rope_2", 459.6, 105.0, 243.3, 0, 3);
-		c.prop("shell_chime", 460.6, 107.0, 244.6, 0, 3);
+		c.prop("bench_stone", 463.0, 104, 249.6, 90, 1);
+		c.prop("cairn", 462.6, 104, 252.2, 0, 7);
+		c.prop("tuft_flower", 463.2, 104, 247.8, 0, 1);
+		c.prop("tuft", 459.6, 104, 252.4, 30, 0);
+		Building.lamp(c, "lantern", 461.4, 104, 247.4, 20, 2);
+		// A rope along the ledge from the cave to the net, one on the upper stairs.
+		c.prop("railing_rope_4", 453.2, 92, 246.0, 90, 2);
 	}
 
 	private static void foot(Canvas c) {
-		c.prop("sign_post", 443.4, c.ground(443.4, 224.6, 64), 224.6, 60, 1);
-		c.prop("boat_row_broken", 442.0, c.ground(442.0, 232.4, 66), 232.4, 120, 0);
-		c.prop("anchor_big", 447.6, c.ground(447.6, 243.4, 68), 243.4, 40, 0);
-		c.prop("driftwood_big", 441.6, c.ground(441.6, 244.6, 66), 244.6, -30, 1);
-		c.prop("rubble", 445.4, c.ground(445.4, 229.0, 66), 229.0, 0, 3);
-		c.prop("shells", 440.0, c.ground(440.0, 236.4, 66), 236.4, 0, 1);
-		c.prop("crate_open", 446.2, c.ground(446.2, 227.6, 66), 227.6, 25, 1);
+		c.prop("sign_post", 441.6, c.ground(441.6, 224.8, 64), 224.8, 60, 1);
+		c.prop("boat_row_broken", 438.0, c.ground(438.0, 239.4, 66) - 0.06, 239.4, 120, 0);
+		c.prop("anchor_big", 442.6, c.ground(442.6, 243.6, 68), 243.6, 40, 0);
+		c.prop("driftwood_big", 438.6, c.ground(438.6, 246.6, 66), 246.6, -30, 1);
+		c.prop("shells", 436.4, c.ground(436.4, 238.6, 66), 238.6, 0, 1);
+		c.prop("crate_open", 445.0, 56, 226.2, 25, 1);
+		c.prop("rope_coil", 445.2, 56, 233.2, 10, 0);
+		Building.lamp(c, "lantern", 445.4, 56, 233.9, 120, 0);
+		Building.lamp(c, "lantern", 452.6, 61, 234.3, 30, 1);
+		Building.lamp(c, "lantern", 453.4, 67, 251.4, 200, 2);
 	}
 
 	/** Two ledges too far for ordinary legs, and small finds off the way. */
@@ -191,7 +181,7 @@ public final class Rests {
 		c.prop("chest", 472.8, 102, 240.9, 180, 1);
 		c.mark("find.lighthouse.1", 462.6, 91, 238.6, 160);
 		c.mark("find.lighthouse.2", 471.6, 102, 240.4, -120);
-		c.mark("find.lighthouse.3", 464.6, 78, 246.4, -90);
+		c.mark("find.lighthouse.3", 465.8, 78, 250.4, -90);
 	}
 
 	/** Holes out of which nobody would get again. */
@@ -199,7 +189,6 @@ public final class Rests {
 		c.fill(443, 50, 221, 446, 55, 226, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.SHELL_GRIT.state() : null);
 		c.fill(453, 74, 217, 456, 77, 219, (x, y, z) -> c.open(x, y, z) ? rock.like(x, y, z) : null);
 		c.fill(438, 60, 212, 441, 73, 213, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.QUAY_BLOCK.state() : null);
-		c.fill(456, 100, 234, 457, 102, 236, (x, y, z) -> c.open(x, y, z) ? rock.like(x, y, z) : null);
 		c.fill(467, 119, 223, 467, 120, 223, OsmaraBlocks.MASONRY.full());
 	}
 

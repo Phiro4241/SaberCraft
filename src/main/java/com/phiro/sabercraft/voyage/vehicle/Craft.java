@@ -262,6 +262,14 @@ public final class Craft {
 		return list.toArray(new double[0][]);
 	}
 
+	/** Parts of a block in which a lift is told how high its wheel hangs. */
+	public static final double WHEEL = 16.0;
+
+	/** The state of a lift whose rope runs over a wheel at that height (above the place's own zero): the rope is drawn up to there wherever the lift is. */
+	public static int wheel(double height) {
+		return (int) Math.round(height * WHEEL);
+	}
+
 	/** A lift near the player that moves now (its way is then the client's to follow: the server takes the player's word). */
 	public static boolean onLift(VoyageSession s) {
 		Vec3 pos = s.pos();

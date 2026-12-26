@@ -43,6 +43,11 @@ final class Motion {
 	/** The player talks with it. */
 	boolean addressed;
 	boolean enemy;
+	/** What it pulls at ({@link Ropes}): the rope's other end, for which act and from where that was looked up. */
+	net.minecraft.world.phys.Vec3 rope;
+	String roped = "";
+	double ropeX;
+	double ropeZ;
 	/** What the right hand holds (or what goes with the act), and the left. */
 	Things.Thing right;
 	Things.Thing left;

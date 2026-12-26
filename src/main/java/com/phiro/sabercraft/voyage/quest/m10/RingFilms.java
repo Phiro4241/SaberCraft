@@ -120,6 +120,7 @@ public final class RingFilms {
 		String[] keys = {"kestrel", "rorrak", tamsin ? "tamsin" : "", hale ? "hale" : ""};
 		double[][] at = {{0.8, -0.8}, {-0.8, 0.5}, {0.7, 0.9}, {-0.7, -0.9}};
 		Actor lift = s.cast("m10.lift", "lift", Where.map(652.0, 44.0, 308.0, 90.0F));
+		lift.state = com.phiro.sabercraft.voyage.vehicle.Craft.wheel(com.phiro.sabercraft.planet.area.trench.Descent.WHEEL);
 		lift.ride(Track.from(652.0, 44.0, 308.0).to(104, 652.0, 21.0, 308.0).level(), null);
 
 		for (int i = 0; i < 4; i++) {

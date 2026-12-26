@@ -10,6 +10,9 @@ import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: the shapes of {@link com.phiro.sabercraft.planet.prop.LighthouseProps}. */
 final class LighthouseModels {
+	/** The height at which the rope of a lift goes over its sheave, below the beam. */
+	private static final double SHEAVE = -0.55;
+
 	private static final int BRASS = 0xFFD8B070;
 	private static final int WARM = 0xFFE8B0;
 
@@ -37,6 +40,9 @@ final class LighthouseModels {
 		PropModels.add("cargo_net_4", Kit.of(LighthouseModels::cargoNet));
 		PropModels.add("rope_ladder_2", Kit.of(LighthouseModels::ropeLadder));
 		PropModels.add("ladder_wood_2", Kit.of(LighthouseModels::ladderWood));
+		PropModels.add("ladder_broad", Kit.of(LighthouseModels::ladderBroad));
+		PropModels.add("pennant_pole", Kit.of(LighthouseModels::pennantPole));
+		PropModels.add("hoist_rig", Kit.of(LighthouseModels::hoistRig));
 		PropModels.add("nest", Kit.of(k -> nest(k, 0.4, 0.2)));
 		PropModels.add("nest_big", Kit.of(k -> nest(k, 0.95, 0.36)));
 		PropModels.add("feathers", Kit.of(k -> k.mat(OldquayTiles.FEATHERS).both(true).at(0, 0, 0, k.r(1, 0, 360)).onTop(-0.6, -0.6, 0.6, 0.6, 0.02, 0, 0, 1, 1).end().both(false)));
@@ -57,7 +63,7 @@ final class LighthouseModels {
 			k.ball(Math.cos(a) * 0.84, 0.77, Math.sin(a) * 0.84, 0.055, 6, 4);
 		}
 
-		k.lathe(20, 1.0, 0.82, 1.03, 0.85, 1.03, 0.9, 0.8, 0.94);
+		k.lathe(20, 0.0, 0.82, 1.0, 0.82, 1.03, 0.85, 1.03, 0.9, 0.8, 0.94, 0.0, 0.94);
 		// Teeth of the ring that once turned it.
 		k.mat(CommonTiles.IRON);
 
@@ -598,6 +604,96 @@ final class LighthouseModels {
 
 			k.mat(CommonTiles.WOOD_GREY).bar(-0.29, y, -0.37, 0.29, y + 0.01, -0.37, 0.026, 0.024, 6);
 			k.mat(CommonTiles.ROPE).ball(-0.24, y - 0.03, -0.37, 0.034, 5, 3).ball(0.24, y - 0.03, -0.37, 0.034, 5, 3);
+		}
+	}
+
+	/** Three uprights with rungs over two cells, new wood among the grey; as high as the variant says. */
+	private static void ladderBroad(Kit k) {
+		int high = Math.clamp(k.v % 16, 2, 12);
+
+		for (int s = -1; s <= 1; s++) {
+			k.mat(s == 0 ? CommonTiles.BOARD_BROWN : CommonTiles.BOARD_GREY).box(s * 0.86 - 0.05, 0, -0.47, s * 0.86 + 0.05, high + (s == 0 ? -0.08 : 0.0), -0.37);
+		}
+
+		for (int i = 0; i < high * 5 / 2; i++) {
+			double y = 0.24 + i * 0.4;
+			boolean mended = i % 6 == 3;
+			k.mat(mended ? CommonTiles.BOARD_BROWN : CommonTiles.BOARD_GREY).board(-0.94, y - 0.035, -0.37, 0.94, y + 0.035, -0.31);
+
+			if (mended) {
+				k.mat(CommonTiles.ROPE, 0xFFF0E0C0);
+
+				for (int s = -1; s <= 1; s += 2) {
+					k.box(s * 0.86 - 0.07, y - 0.06, -0.38, s * 0.86 + 0.07, y + 0.06, -0.29);
+				}
+			}
+		}
+	}
+
+	/**
+	 * What a lift's rope runs over, hung under a beam (the origin is on the beam's underside, right over the lift): two sheaves in
+	 * their blocks, the rope from one to the other and down to a coil on the ground. Variant: the blocks between the two ends of
+	 * the rope (1..15) + 16 x how far below the beam the ground is. The rope of the lift itself ends {@link #SHEAVE} below the beam.
+	 */
+	private static void hoistRig(Kit k) {
+		int span = Math.max(1, k.v & 15);
+		int drop = k.v >> 4 & 63;
+		double r = 0.28;
+
+		for (int end = 0; end <= 1; end++) {
+			double x = end == 0 ? r : span - r;
+			k.mat(CommonTiles.IRON).box(x - 0.13, -0.06, -0.13, x + 0.13, 0.0, 0.13).hoop(x, -0.1, 0, 0.06, 0.02, 8, 4, 0);
+
+			for (int s = -1; s <= 1; s += 2) {
+				k.mat(CommonTiles.BOARD_BROWN).bev(x - 0.17, -0.92, s * 0.1 - 0.035, x + 0.17, -0.14, s * 0.1 + 0.035, 0.03);
+				k.mat(CommonTiles.IRON).box(x - 0.045, -0.95, s * 0.145 - 0.012, x + 0.045, -0.1, s * 0.145 + 0.012);
+			}
+
+			k.mat(CommonTiles.IRON).bar(x, SHEAVE, -0.19, x, SHEAVE, 0.19, 0.035, 0.035, 6);
+			k.mat(CommonTiles.RUST).hoop(x, SHEAVE, 0, r - 0.045, 0.03, 14, 5, 2);
+
+			for (int i = 0; i < 3; i++) {
+				double a = i * Math.PI / 3;
+				k.beam(x - Math.cos(a) * 0.22, SHEAVE - Math.sin(a) * 0.22, 0, x + Math.cos(a) * 0.22, SHEAVE + Math.sin(a) * 0.22, 0, 0.03, 0.03);
+			}
+		}
+
+		// The rope: up over the first, along, down over the second.
+		double[] way = new double[(7 + 7 + (drop > 0 ? 1 : 0)) * 3];
+
+		for (int i = 0; i < 14; i++) {
+			double a = Math.PI - Math.PI / 2 * (i % 7) / 6 - (i >= 7 ? Math.PI / 2 : 0);
+			way[i * 3] = (i < 7 ? r : span - r) + Math.cos(a) * r;
+			way[i * 3 + 1] = SHEAVE + Math.sin(a) * r;
+		}
+
+		if (drop > 0) {
+			way[42] = span + 0.04;
+			way[43] = -drop + 0.1;
+			way[44] = 0.05;
+		}
+
+		k.mat(CommonTiles.ROPE).tube(0.05, 5, false, way);
+
+		if (drop > 0) {
+			k.mat(CommonTiles.ROPE_COIL).disc(span + 0.1, -drop + 0.1, 0.12, 0.34, 12, true);
+			k.mat(CommonTiles.ROPE);
+
+			for (int i = 0; i < 3; i++) {
+				k.hoop(span + 0.1, -drop + 0.05 + i * 0.05, 0.12, 0.33 - i * 0.05, 0.045, 14, 5, 1);
+			}
+		}
+	}
+
+	/** A pole of driftwood, wedged into the ground with stones; its top is 1.9 blocks up. */
+	private static void pennantPole(Kit k) {
+		k.mat(CommonTiles.BOARD_GREY).bar(0, -0.05, 0, 0.02, 1.9, 0.0, 0.05, 0.035, 6);
+		k.mat(CommonTiles.ROPE, 0xFFF0E0C0).lathe(7, 0, 1.72, 0.055, 1.72, 0.055, 1.8, 0, 1.8);
+		k.mat(CommonTiles.ROCK);
+
+		for (int i = 0; i < 4; i++) {
+			double a = i * Math.PI / 2 + k.r(i, 0.0, 0.8);
+			k.rock(Math.cos(a) * 0.13, 0.06, Math.sin(a) * 0.13, 0.12, 0.1, 0.11, k.v + i, true);
 		}
 	}
 

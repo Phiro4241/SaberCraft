@@ -143,7 +143,9 @@ public final class Figures {
 		pen.groups = groups(m, a);
 		m.model.draw(b, pen, detail);
 
-		if (m.right != null) {
+		boolean roped = Ropes.pulls(m.act) && Ropes.draw(b, m, a);
+
+		if (m.right != null && !(roped && m.right.is("hawser"))) {
 			thing(b, m, m.right, -1, pen, detail);
 		}
 

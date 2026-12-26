@@ -25,6 +25,7 @@ import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.TalkScreen;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageEffects;
+import com.phiro.sabercraft.client.voyage.quest.GaleClient;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Cond;
 import com.phiro.sabercraft.voyage.Quest;
@@ -50,6 +51,10 @@ import com.phiro.sabercraft.voyage.Where;
  * look at 382.9 57.1 570.6             at a point of the map
  * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * walk 450.5 62 231.5 [12] [sneak]    on foot, with the keys, straight there (up steps as well);  see {@link VoyageSteps}
+ * jump 455 70 245 [0.3] [walk]         runs off and jumps at the edge (so much before it), comes down there or it is a mistake
+ * climb 454 78 226 [14]                up a net, a ladder, rungs, until the feet are up there;  calm [20]: waits for the lull after a gust, holding on
+ * gust [20]                            waits until a gust blows where the player stands (to walk or jump right into it);  vel: where, and how fast
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -283,6 +288,8 @@ public final class VoyagePlay {
 			case "look" -> this.look(words);
 			case "stone" -> this.stone(words);
 			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
+			case "vel" -> SaberCraft.LOGGER.info("PLAY vel {}", this.context.<String, RuntimeException>computeOnClient(client -> client.player.position() + " " + client.player.getDeltaMovement()));
+			case "walk", "jump", "climb", "calm", "gust" -> this.steps(words);
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
@@ -1908,6 +1915,25 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("not within " + most + " ticks: " + cond);
+	}
+
+	/** On foot, with the keys: walk x y z [seconds] [sneak], jump x y z [so much before the edge] [walk], climb x y z [seconds], calm [seconds], gust [seconds]. */
+	private void steps(String[] words) {
+		VoyageSteps steps = new VoyageSteps(this.context, () -> this.context.computeOnClient(GaleClient::threatens));
+		Vec3 origin = this.compute(s -> s.world(Vec3.ZERO));
+		Vec3 goal = words.length > 3 ? origin.add(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0)) : Vec3.ZERO;
+
+		switch (words[0]) {
+			case "walk" -> steps.walk(goal, origin, number(words, 4, 12.0), command(words, 5).equals("sneak"));
+			case "jump" -> steps.jump(goal, origin, number(words, 4, 0.0), !command(words, 5).equals("walk"));
+			case "climb" -> steps.climb(goal, origin, number(words, 4, 14.0));
+			case "gust" -> steps.gust(number(words, 1, 20.0));
+			default -> steps.calm(number(words, 1, 20.0));
+		}
+	}
+
+	private static String command(String[] words, int index) {
+		return index < words.length ? words[index] : "";
 	}
 
 	/** Notes whoever near the player stands in a wall or over nothing (once each; no failure: some of it is meant). */
