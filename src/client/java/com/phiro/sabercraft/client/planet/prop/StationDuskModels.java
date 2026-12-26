@@ -336,7 +336,7 @@ final class StationDuskModels {
 		k.mat(ImperialTiles.ARMOUR_DARK);
 
 		for (int i = 0; i < 8; i++) {
-			k.at(0, 0, 0, 22.5 + i * 45).box(-0.24, -0.46, 3.05, 0.24, 0.46, 3.95).beam(0, 0, 2.5, 0, 0, 3.1, 0.18, 0.18).end();
+			k.at(0, 0, 0, 22.5 + i * 45).box(-0.24, -0.46, 3.05, 0.24, 0.46, 3.95).beam(0, 0, 1.95, 0, 0, 3.1, 0.18, 0.18).end();
 		}
 
 		k.mat(HarbourTiles.LENS_LIGHT, 0xFF9FE8FF).bright();

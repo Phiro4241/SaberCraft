@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
@@ -110,12 +111,86 @@ public final class PropModels {
 		return Double.NaN;
 	}
 
-	/** How high what one sees of a block reaches at a point of it (0: there is nothing). */
-	private static double top(@Nullable String overlay, int x, int y, int z, double u, double w) {
+	/**
+	 * How far it is from a point of the prop being drawn (its own space) to the first block one sees in a direction (of length 1), not further than
+	 * {@code most}; NaN: there is nothing. 0 for what is not drawn in a place on the planet.
+	 */
+	public static double reach(double x, double y, double z, double dx, double dy, double dz, double most) {
+		ASKED.set(true);
+		OsmaraMap.Prop prop = PLACE.get();
+
+		if (prop == null) {
+			return 0.0;
+		}
+
+		double cos = Math.cos(Math.toRadians(prop.yaw()));
+		double sin = Math.sin(Math.toRadians(prop.yaw()));
+		double[] from = {prop.x() + x * cos - z * sin, prop.y() + y, prop.z() + x * sin + z * cos};
+		double[] way = {dx * cos - dz * sin, dy, dx * sin + dz * cos};
+		int[] last = {Integer.MIN_VALUE, 0, 0};
+
+		for (double t = 0.0; t <= most + 0.02; t += 0.02) {
+			int bx = (int) Math.floor(from[0] + way[0] * t);
+			int by = (int) Math.floor(from[1] + way[1] * t);
+			int bz = (int) Math.floor(from[2] + way[2] * t);
+
+			if (bx == last[0] && by == last[1] && bz == last[2]) {
+				continue;
+			}
+
+			last[0] = bx;
+			last[1] = by;
+			last[2] = bz;
+			BlockState state = by < 0 || by >= Osmara.HEIGHT ? null : seen(prop.overlay(), bx, by, bz);
+
+			if (state == null) {
+				continue;
+			}
+
+			double best = 99.0;
+
+			for (AABB box : OsmaraBlocks.cubeOf(state) != null ? CUBE : state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) {
+				double in = 0.0;
+				double out = 99.0;
+				double[] low = {bx + box.minX, by + box.minY, bz + box.minZ};
+				double[] high = {bx + box.maxX, by + box.maxY, bz + box.maxZ};
+
+				for (int k = 0; k < 3; k++) {
+					if (Math.abs(way[k]) < 1e-6) {
+						out = from[k] < low[k] || from[k] > high[k] ? -1.0 : out;
+					} else {
+						double one = (low[k] - from[k]) / way[k];
+						double two = (high[k] - from[k]) / way[k];
+						in = Math.max(in, Math.min(one, two));
+						out = Math.min(out, Math.max(one, two));
+					}
+				}
+
+				best = in <= out ? Math.min(best, in) : best;
+			}
+
+			if (best <= most) {
+				return best;
+			}
+		}
+
+		return Double.NaN;
+	}
+
+	private static final java.util.List<AABB> CUBE = java.util.List.of(new AABB(0, 0, 0, 1, 1, 1));
+
+	/** What one sees of a block at a place at the time the prop is there. */
+	private static @Nullable BlockState seen(@Nullable String overlay, int x, int y, int z) {
 		BlockState state = overlay == null ? null : OsmaraMap.get().overlaid(overlay, x, y, z);
 		state = state == null ? OsmaraMap.get().at(x, y, z) : state;
+		return state.isAir() || state.is(Blocks.BARRIER) || state.is(Blocks.LIGHT) || OsmaraBlocks.anchor(state) || !state.getFluidState().isEmpty() ? null : state;
+	}
 
-		if (state.isAir() || state.is(Blocks.BARRIER) || state.is(Blocks.LIGHT) || OsmaraBlocks.anchor(state) || !state.getFluidState().isEmpty()) {
+	/** How high what one sees of a block reaches at a point of it (0: there is nothing). */
+	private static double top(@Nullable String overlay, int x, int y, int z, double u, double w) {
+		BlockState state = seen(overlay, x, y, z);
+
+		if (state == null) {
 			return 0.0;
 		}
 

@@ -698,6 +698,12 @@ final class CommonModels {
 	/** Chains from the ceiling (origin: the cell under it), one with a hook. */
 	private static void chainHung(Kit k) {
 		k.mat(CommonTiles.IRON).box(-0.3, 0.94, -0.06, 0.3, 1.0, 0.06);
+		double up = k.over(0, 0);
+
+		if (up > 0.0) {
+			// (The bar hangs on two chains of its own from a high ceiling.)
+			k.chain(-0.26, 1.0 + up, 0, up + 0.04, 0.09).chain(0.26, 1.0 + up, 0, up + 0.04, 0.09);
+		}
 		k.chain(-0.2, 0.95, 0, k.r(1, 1.2, 1.9), 0.09);
 		k.chain(0.02, 0.95, 0.01, k.r(2, 0.6, 1.4), 0.09);
 		double l = k.r(3, 1.4, 1.9);

@@ -210,11 +210,13 @@ final class CommonLamps {
 	private static void lanternHung(Kit k, boolean lit) {
 		int kind = k.kind(3);
 		double y = kind == 2 ? 0.05 : -0.15;
-		k.mat(CommonTiles.IRON).lathe(7, 0.05, 0.97, 0.07, 0.985, 0.07, 1.0);
+		// (Where the ceiling is higher, the chain is longer.)
+		double top = 1.0 + k.over(0, 0);
+		k.mat(CommonTiles.IRON).lathe(7, 0.05, top - 0.03, 0.07, top - 0.015, 0.07, top);
 
 		if (kind == 1) {
 			// A fisher's glass ball in a net.
-			k.mat(CommonTiles.ROPE).bar(0, y + 0.36, 0, 0, 0.98, 0, 0.012, 0.012, 4);
+			k.mat(CommonTiles.ROPE).bar(0, y + 0.36, 0, 0, top - 0.02, 0, 0.012, 0.012, 4);
 			k.mat(lit ? CommonTiles.LAMP_WARM : CommonTiles.LAMP_DEAD, lit ? k.pick(3, 0xFFFFFFFF, 0xFFBFE8D8, 0xFFFFD0A0) : 0xFFFFFFFF);
 
 			if (lit) {
@@ -233,7 +235,7 @@ final class CommonLamps {
 			return;
 		}
 
-		k.chain(0, 0.98, 0, 0.98 - y - (kind == 0 ? 0.56 : 0.4), 0.045);
+		k.chain(0, top - 0.02, 0, top - 0.02 - y - (kind == 0 ? 0.56 : 0.4), 0.045);
 		k.at(0, y, 0, k.r(4, 0, 90));
 		lantern(k, kind == 0 ? 6 : 4, kind == 0 ? 0.16 : 0.13, kind == 0 ? 0.42 : 0.3, lit, kind == 0 ? 0xFFFFFFFF : 0xFFE0C8B0);
 		k.end();

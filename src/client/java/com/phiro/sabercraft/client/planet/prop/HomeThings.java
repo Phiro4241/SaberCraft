@@ -540,7 +540,14 @@ final class HomeThings {
 
 	/** A brass ship's lamp on three chains from the ceiling: the origin's block is the one under the ceiling; its light 0.05 over the origin. */
 	private static void lampOil(Kit k, boolean lit) {
-		k.mat(CommonTiles.IRON).lathe(8, 0, 0.94, 0.02, 0.94, 0.07, 0.97, 0.06, 1.0);
+		double up = k.over(0, 0);
+
+		if (up == 0.0) {
+			k.mat(CommonTiles.IRON).lathe(8, 0, 0.94, 0.02, 0.94, 0.07, 0.97, 0.06, 1.0);
+		} else {
+			// (On a chain from a high ceiling.)
+			k.mat(CommonTiles.IRON).lathe(8, 0, 0.94 + up, 0.02, 0.94 + up, 0.07, 0.97 + up, 0.06, 1.0 + up).chain(0, 0.97 + up, 0, up + 0.05, 0.045);
+		}
 
 		for (int i = 0; i < 3; i++) {
 			double a = Math.toRadians(i * 120 + 90);

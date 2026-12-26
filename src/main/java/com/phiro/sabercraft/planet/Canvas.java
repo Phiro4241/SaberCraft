@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Phase 34: what an {@link Area} builds with (map space). Cells it does not touch keep the land (or
@@ -344,12 +343,17 @@ public final class Canvas {
 	 * open: the prop hangs on it (an anchor is put there). Returns whether it could be placed.
 	 */
 	public boolean prop(PropType type, double x, double y, double z, float yaw, int variant) {
-		Vec3 move = Settle.move(type.id, x, y, z);
+		Settle.Move move = Settle.move(type.id, x, y, z);
 
 		if (move != null) {
-			x += move.x;
-			y += move.y;
-			z += move.z;
+			x += move.by().x;
+			y += move.by().y;
+			z += move.by().z;
+
+			if (move.yaw() != null) {
+				yaw = move.yaw();
+				variant = move.variant();
+			}
 		}
 
 		int cx = (int) Math.floor(x);

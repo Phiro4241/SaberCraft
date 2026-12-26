@@ -598,7 +598,7 @@ final class NamesModels {
 		double y = 1 - length;
 		int seed = k.v >> 4;
 		double s = 0.13 + 0.05 * Noise.hash(seed, 3, 1, 895);
-		k.mat(CommonTiles.ROPE).bar(0, y + s * 1.6, 0, 0, 1.05, 0, 0.011, 0.011, 3);
+		k.mat(CommonTiles.ROPE).bar(0, y + s * 1.6, 0, 0, 1.05 + k.over(0, 0), 0, 0.011, 0.011, 3);
 		k.mat(UpperTiles.FLOAT_LAMP, seed % 5 == 0 ? 0xFFD8F0D8 : seed % 3 == 0 ? 0xFFFFE0C0 : 0xFFFFFFFF).bright().ball(0, y, 0, s, 8, 5);
 		k.lit().mat(CommonTiles.IRON).latheAt(0, y + s * 0.86, 0, 6, 0.06, 0, 0.05, 0.08, 0, 0.1);
 		k.holo(CommonTiles.GLOW_SPOT, 0xFFC070, 46);

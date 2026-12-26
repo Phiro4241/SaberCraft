@@ -376,7 +376,13 @@ final class FortRooms {
 	/** A tray of cables under a ceiling, 2 long along x. */
 	private static void tray(Kit k) {
 		k.mat(CommonTiles.GRATE).both(true).onTop(-1, -0.25, 1, 0.25, 0, 0, 0, 1, 0.25).both(false);
-		k.mat(CommonTiles.STEEL).box(-1, 0, -0.27, 1, 0.08, -0.25).box(-1, 0, 0.25, 1, 0.08, 0.27).bar(0, 0, -0.26, 0, 0.6, -0.26, 0.01, 0.01, 4).bar(0, 0, 0.26, 0, 0.6, 0.26, 0.01, 0.01, 4);
+		k.mat(CommonTiles.STEEL).box(-1, 0, -0.27, 1, 0.08, -0.25).box(-1, 0, 0.25, 1, 0.08, 0.27);
+
+		for (int s = -1; s <= 1; s += 2) {
+			// (The rods go up to the ceiling.)
+			k.bar(0, 0, s * 0.26, 0, 0.6 + k.reach(0, 0.59, s * 0.26, 0, 1, 0, 6), s * 0.26, 0.01, 0.01, 4);
+		}
+
 		k.mat(CommonTiles.CABLES);
 
 		for (int i = 0; i < 4; i++) {

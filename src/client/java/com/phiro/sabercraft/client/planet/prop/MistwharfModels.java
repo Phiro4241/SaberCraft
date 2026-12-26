@@ -71,7 +71,8 @@ final class MistwharfModels {
 		k.mat(CommonTiles.BOARD_GREY);
 
 		for (int i = 0; i < posts; i++) {
-			k.bar(px[i], -0.5, z, px[i] + k.r(i + 12, -0.03, 0.03), top[i], z + k.r(i + 14, -0.03, 0.02), 0.062, 0.05, 6);
+			// (Its foot is at the edge of the deck.)
+			k.bar(px[i], -0.5, z - 0.04, px[i] + k.r(i + 12, -0.03, 0.03), top[i], z + k.r(i + 14, -0.03, 0.02), 0.066, 0.05, 6);
 			k.mat(CommonTiles.ROPE).hoop(px[i], top[i] - 0.1, z, 0.062, 0.016, 7, 4, 1).mat(CommonTiles.BOARD_GREY);
 		}
 
@@ -223,7 +224,7 @@ final class MistwharfModels {
 	}
 
 	private static void lampHung(Kit k) {
-		k.mat(CommonTiles.ROPE).bar(0, 0.95, 0, 0, 0.62, 0, 0.014, 0.014, 3);
+		k.mat(CommonTiles.ROPE).bar(0, 1.0 + k.over(0, 0), 0, 0, 0.62, 0, 0.014, 0.014, 3);
 		k.at(0, 0.66, 0);
 		skin(k, 1.0, k.v & 7, shape(k));
 		k.end();
@@ -259,7 +260,16 @@ final class MistwharfModels {
 	/** Over a deck's edge: an arm, a long rope, the lantern down where the fog stands at night (variant >> 3: the rope, in quarter blocks). */
 	private static void lampDeep(Kit k) {
 		double drop = (k.v >> 3) / 4.0;
-		k.mat(CommonTiles.WOOD_GREY).bar(0, 0.3, -0.75, 0.0, 0.62, 0.06, 0.05, 0.035, 6).bar(0, -0.25, -0.5, 0, 0.44, -0.3, 0.03, 0.03, 5);
+		// (Where no post stands behind it, the arm comes up from the edge of the deck.)
+		double back = k.reach(0, -0.25, -0.48, 0, 0, -1, 1.3);
+		k.mat(CommonTiles.WOOD_GREY);
+
+		if (back > 0.05) {
+			k.bar(0, -0.3, -0.46 - back, 0, 0.62, 0.06, 0.05, 0.035, 6).box(-0.08, -0.45, -0.49 - back, 0.08, -0.12, -0.42 - back);
+		} else {
+			k.bar(0, 0.3, -0.75, 0, 0.62, 0.06, 0.05, 0.035, 6).bar(0, -0.25, -0.5 - back, 0, 0.44, -0.3, 0.03, 0.03, 5);
+		}
+
 		k.mat(CommonTiles.ROPE).bar(0, 0.6, 0, 0, -drop, 0, 0.018, 0.018, 4).hoop(0, 0.58, 0.0, 0.05, 0.016, 7, 4, 0);
 		k.at(0, -drop + 0.04, 0);
 		skin(k, 1.25, k.v & 7, (int) (drop * 4) % 3);

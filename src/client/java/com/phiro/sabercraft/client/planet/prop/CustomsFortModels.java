@@ -343,7 +343,18 @@ final class CustomsFortModels {
 	}
 
 	private static void alarm(Kit k, boolean on) {
-		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.2, 0.05, -0.5, 0.2, 0.55, -0.4);
+		if (!k.reaches(0, 0.3, -0.45, 0, 0, -1, 0.2) && k.reaches(0, 0.3, 0, 0, 1, 0, 2.0)) {
+			// (Away from the walls it hangs from the ceiling, its back up.)
+			k.at(0, 0.3 + k.reach(0, 0.3, 0, 0, 1, 0, 2.0) - 0.5, -0.3, 0, 90, 0);
+			alarmBox(k, on);
+			k.end();
+		} else {
+			alarmBox(k, on);
+		}
+	}
+
+	private static void alarmBox(Kit k, boolean on) {
+		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.2, 0.05, -0.5, 0.2, 0.55, -0.4, Kit.ALL);
 		k.at(0, 0.3, -0.4, 0, 90, 0).mat(on ? HarbourTiles.LENS_LIGHT : CommonTiles.LAMP_DEAD, on ? RED : 0xFF7A3A36);
 
 		if (on) {

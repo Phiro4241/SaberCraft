@@ -23,6 +23,7 @@ import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.prop.CommonProps;
 
 /**
  * Development tool: does everything on the planet stand on, hang from or stick to something? ({@code PlanetPreview --floats out.txt [x0 z0 x1 z1]})
@@ -175,7 +176,7 @@ final class PlanetFloats {
 			group.forEach(g -> own.addAll(this.byProp.get(g)));
 			String id = lead.type().id;
 
-			if (HANGS.matcher(id).matches()) {
+			if (HANGS.matcher(id).matches() && !STICKS.matcher(id).matches()) {
 				double up = this.free(lead, own, 0, 1, 0, 1.6);
 				return up < 1.6 ? new double[] {0, up, 0} : null;
 			}
@@ -184,9 +185,9 @@ final class PlanetFloats {
 				// (Its back is to the wall: the front looks where it is turned.)
 				double sin = Math.sin(Math.toRadians(lead.yaw()));
 				double cos = Math.cos(Math.toRadians(lead.yaw()));
-				double wall = this.free(lead, own, sin, 0, -cos, 0.8);
+				double wall = this.free(lead, own, sin, 0, -cos, 1.3);
 
-				if (wall < 0.8) {
+				if (wall < 1.3) {
 					// (Flat on it, not in it.)
 					wall -= 0.014;
 					return new double[] {sin * wall, 0, -cos * wall};
@@ -198,14 +199,37 @@ final class PlanetFloats {
 
 			double down = this.free(lead, own, 0, -1, 0, 1.3);
 			boolean flat = own.stream().allMatch(p -> p.box[4] - p.box[1] < 0.06);
-			return down < 1.3 ? new double[] {0, flat ? 0.012 - down : -down, 0} : null;
+
+			if (down < 1.3) {
+				return new double[] {0, flat ? 0.012 - down : -down, 0};
+			}
+
+			// (Beside an edge, only not quite: a railing, a lantern on its arm.)
+			double[] best = null;
+			double least = 0.3;
+
+			for (int i = 0; i < 4; i++) {
+				double a = Math.toRadians(lead.yaw() + i * 90);
+				double side = this.free(lead, own, Math.sin(a), 0, -Math.cos(a), least);
+
+				if (side < least) {
+					least = side;
+					best = new double[] {Math.sin(a) * side, 0, -Math.cos(a) * side};
+				}
+			}
+
+			return best;
 		}
 
 		/** How far they can go that way until something visible is there. */
 		private double free(OsmaraMap.Prop prop, List<Placed> own, double dx, double dy, double dz, double most) {
+			return this.free(prop, own, dx, dy, dz, most, 0.01);
+		}
+
+		private double free(OsmaraMap.Prop prop, List<Placed> own, double dx, double dy, double dz, double most, double step) {
 			Map<Long, AABB[]> cells = new HashMap<>();
 
-			for (double by = 0.0; by < most; by += 0.01) {
+			for (double by = 0.0; by < most; by += step) {
 				for (Placed p : own) {
 					float[] q = p.points;
 
@@ -215,7 +239,7 @@ final class PlanetFloats {
 						}
 					}
 
-					if (Math.round(by * 100) % 3 == 0) {
+					if (step > 0.02 || Math.round(by * 100) % 3 == 0) {
 						double[] box = {p.box[0] + dx * by, p.box[1] + dy * by, p.box[2] + dz * by, p.box[3] + dx * by, p.box[4] + dy * by, p.box[5] + dz * by};
 						float[] moved = null;
 
@@ -241,6 +265,102 @@ final class PlanetFloats {
 			}
 
 			return 99;
+		}
+
+		/** What is around a thing that hangs in the air: how far it is to something each way (as the thing is turned). */
+		String around(OsmaraMap.Prop prop) {
+			List<Placed> own = this.byProp.get(prop);
+			double sin = Math.sin(Math.toRadians(prop.yaw()));
+			double cos = Math.cos(Math.toRadians(prop.yaw()));
+			double[][] ways = {{0, 1, 0}, {0, -1, 0}, {sin, 0, -cos}, {-sin, 0, cos}, {-cos, 0, -sin}, {cos, 0, sin}};
+			String[] names = {"up", "down", "back", "front", "left", "right"};
+			StringBuilder out = new StringBuilder();
+
+			for (int i = 0; i < 6; i++) {
+				double far = this.free(prop, own, ways[i][0], ways[i][1], ways[i][2], i < 2 ? 12.0 : 4.0, 0.03);
+				out.append(far > 90 ? "" : String.format(Locale.ROOT, " %s %.2f", names[i], far));
+			}
+
+			return (out.isEmpty() ? "nothing anywhere near" : "all of it; something" + out) + this.look(prop);
+		}
+
+		/** From where one sees a thing well, as {@code PlanetPreview --cam} takes it. */
+		String look(OsmaraMap.Prop prop) {
+			double[] box = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9};
+
+			for (Placed p : this.byProp.get(prop)) {
+				for (int k = 0; k < 3; k++) {
+					box[k] = Math.min(box[k], p.box[k]);
+					box[k + 3] = Math.max(box[k + 3], p.box[k + 3]);
+				}
+			}
+
+			return PlanetFloats.look(this.map, prop.overlay(), box, prop.yaw());
+		}
+
+		/** What an end of a line is made fast to: the point of it, how far it is from the end, and what it is. */
+		record Hold(double x, double y, double z, double far, String what) {
+		}
+
+		/** The next thing that could hold an end of a line (null: there is nothing so near); what lies under it only if nothing else is there. */
+		@org.jspecify.annotations.Nullable Hold hold(OsmaraMap.Prop line, double[] end, double most) {
+			Hold best = null;
+			double least = 99;
+			double x = end[0];
+			double y = end[1];
+			double z = end[2];
+
+			for (int bx = (int) Math.floor(x - most); bx <= Math.floor(x + most); bx++) {
+				for (int by = (int) Math.floor(y - most); by <= Math.floor(y + most); by++) {
+					for (int bz = (int) Math.floor(z - most); bz <= Math.floor(z + most); bz++) {
+						for (AABB box : shape(this.map, line.overlay(), bx, by, bz)) {
+							double px = Math.clamp(x, bx + box.minX, bx + box.maxX);
+							double py = Math.clamp(y, by + box.minY, by + box.maxY);
+							double pz = Math.clamp(z, bz + box.minZ, bz + box.maxZ);
+							double far = Math.sqrt(square(px - x, py - y, pz - z));
+							double score = far + Math.max(0.0, y - py) * 2.0;
+
+							if (far <= most && score < least) {
+								least = score;
+								best = new Hold(px, py, pz, far, "a block");
+							}
+						}
+					}
+				}
+			}
+
+			double[] box = {x - most, y - most, z - most, x + most, y + most, z + most};
+
+			for (Placed other : this.around(box)) {
+				boolean line2 = SPANS.matcher(other.prop.type().id).matches();
+
+				if (other.prop == line || !other.held && !line2 || !together(line, other.prop) || SOFT.matcher(other.prop.type().id).matches() || !meet(box, other.box, 0.0)) {
+					continue;
+				}
+
+				for (int q : PlanetFloats.near(other.quads, box)) {
+					double far = Math.sqrt(toQuad(x, y, z, other.quads, q));
+
+					// (A line is only made fast to another one where they were meant to meet.)
+					if (far > (line2 ? 0.15 : most) || far >= least) {
+						continue;
+					}
+
+					float[] points = points(Arrays.copyOfRange(other.quads, q, q + 12), 0.06, 30);
+
+					for (int i = 0; i < points.length; i += 3) {
+						double to = Math.sqrt(square(points[i] - x, points[i + 1] - y, points[i + 2] - z));
+						double score = to + Math.max(0.0, y - points[i + 1]) * 2.0;
+
+						if (score < least) {
+							least = score;
+							best = new Hold(points[i], points[i + 1], points[i + 2], line2 ? 0.0 : Math.min(to, far + 0.03), other.prop.type().id);
+						}
+					}
+				}
+			}
+
+			return best;
 		}
 
 		private java.util.Set<Placed> around(double[] box) {
@@ -276,8 +396,10 @@ final class PlanetFloats {
 		for (Placed p : all) {
 			if (!p.held) {
 				double under = under(map, grid, p.prop, List.of(p), p.points, p.box);
+				boolean whole = p.number == 0 && byProp.get(p.prop).stream().noneMatch(o -> o.held);
 				tell(told, "FLOATS " + p.prop.type().id, p.prop, String.format(Locale.ROOT, "piece %d/%d, %.2fx%.2fx%.2f at %.2f %.2f %.2f, %s", p.number + 1, p.of, p.box[3] - p.box[0], p.box[4] - p.box[1],
-						p.box[5] - p.box[2], (p.box[0] + p.box[3]) / 2, p.box[1], (p.box[2] + p.box[5]) / 2, under > 8 ? "nothing below" : String.format(Locale.ROOT, "%.2f over what is below", under)));
+						p.box[5] - p.box[2], (p.box[0] + p.box[3]) / 2, p.box[1], (p.box[2] + p.box[5]) / 2,
+						whole ? scene.around(p.prop) : under > 8 ? "nothing below" : String.format(Locale.ROOT, "%.2f over what is below", under)));
 			}
 		}
 
@@ -319,11 +441,11 @@ final class PlanetFloats {
 			}
 
 			if (least > 0.035 && least < HOVER && (contact & (ABOVE | INSIDE)) == 0) {
-				return new Stand(prop, "HOVERS ", String.format(Locale.ROOT, "foot at %.3f, %.3f over what is below%s", foot, least, (contact & SIDE) != 0 ? ", beside a wall" : ""));
+				return new Stand(prop, "HOVERS ", String.format(Locale.ROOT, "foot at %.3f, %.3f over what is below%s", foot, least, (contact & SIDE) != 0 ? ", beside a wall" : "") + scene.look(prop));
 			}
 
 			if (on > 0 && on < count * 0.45 && count > 8 && (contact & (ABOVE | INSIDE)) == 0) {
-				return new Stand(prop, "JUTS   ", String.format(Locale.ROOT, "foot at %.3f, %d %% of it on something", foot, on * 100 / count));
+				return new Stand(prop, "JUTS   ", String.format(Locale.ROOT, "foot at %.3f, %d %% of it on something", foot, on * 100 / count) + scene.look(prop));
 			}
 
 			return null;
@@ -331,6 +453,20 @@ final class PlanetFloats {
 
 		for (Stand stand : stands) {
 			tell(told, stand.kind + stand.prop.type().id, stand.prop, stand.words);
+		}
+
+		for (OsmaraMap.Prop prop : props) {
+			if (LINES.matcher(prop.type().id).matches()) {
+				for (double[] end : ends(prop)) {
+					Scene.Hold hold = scene.hold(prop, end, 3.0);
+
+					if (hold == null || hold.far > TOUCH + 0.045) {
+						tell(told, "ENDS   " + prop.type().id, prop, String.format(Locale.ROOT, "end at %.2f %.2f %.2f: %s", end[0], end[1], end[2],
+								hold == null ? "nothing near" : String.format(Locale.ROOT, "%.2f from %s (%.2f %.2f %.2f)", hold.far, hold.what, hold.x, hold.y, hold.z))
+								+ look(map, prop.overlay(), new double[] {end[0] - 0.8, end[1] - 0.8, end[2] - 0.8, end[0] + 0.8, end[1] + 0.8, end[2] + 0.8}, prop.yaw()));
+					}
+				}
+			}
 		}
 
 		blocks(map, (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
@@ -342,7 +478,7 @@ final class PlanetFloats {
 			}
 		}
 
-		for (String kind : List.of("FLOATS", "HOVERS", "JUTS", "BLOCKS")) {
+		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "BLOCKS")) {
 			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
 					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
 		}
@@ -435,12 +571,61 @@ final class PlanetFloats {
 	// --- Settling ----------------------------------------------------------------------------------------------------
 
 	private static final java.util.regex.Pattern HANGS = java.util.regex.Pattern.compile(
-			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|sign_hanging|buoys_hung|bell_great$|crane_hook|fort_magnet|cable_up|dusk_sheets|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
+			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|bell_great$|crane_hook|fort_magnet|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
 	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
 			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
-					+ "fort_spot|pipe_1|pipe_2|pipe_4|cable_4|cable_2|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
+					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
 	/** (Between two points: they belong to both ends.) */
 	private static final java.util.regex.Pattern SPANS = java.util.regex.Pattern.compile("(span_.*|guide_rope.*|hammock)");
+
+	/** (Lines that end at two points, which can be led somewhere else.) */
+	private static final java.util.regex.Pattern LINES = java.util.regex.Pattern.compile("span_.*");
+	/** (Nobody ties a rope to these.) */
+	private static final java.util.regex.Pattern SOFT = java.util.regex.Pattern.compile(
+			"(guide_rope.*|tuft.*|bush.*|flower.*|grass.*|kelp.*|vines.*|weed.*|lichen.*|.*curtain.*|.*cloth.*|.*papers.*|photos|notices|poster.*|ribbons|toy_.*|lantern.*|lamp_oil.*|lamp_table.*|sign_.*|gull.*|cove_birds|.*rags.*|sacks|salt.*|puddle.*|shell.*)");
+
+	/** Where a line ends. */
+	private static double[][] ends(OsmaraMap.Prop p) {
+		double l = CommonProps.spanLength(p.variant()) / 2;
+		double h = CommonProps.spanRise(p.variant()) / 2;
+		double cos = Math.cos(Math.toRadians(p.yaw()));
+		double sin = Math.sin(Math.toRadians(p.yaw()));
+		return new double[][] {{p.x() - cos * l, p.y() - h, p.z() - sin * l}, {p.x() + cos * l, p.y() + h, p.z() + sin * l}};
+	}
+
+	/** A line with its ends led to what is near them (itself: they are fast, or there is nothing to make them fast to). */
+	private static OsmaraMap.Prop fasten(Scene scene, OsmaraMap.Prop p, double most) {
+		double[][] ends = ends(p);
+		boolean moved = false;
+
+		for (double[] end : ends) {
+			Scene.Hold hold = scene.hold(p, end, most);
+
+			if (hold != null && hold.far > TOUCH * 0.7) {
+				// (A little into it.)
+				double in = 0.02 / hold.far;
+				double[] from = end.clone();
+				end[0] = hold.x + (hold.x - from[0]) * in;
+				end[1] = hold.y + (hold.y - from[1]) * in;
+				end[2] = hold.z + (hold.z - from[2]) * in;
+				moved = true;
+			}
+		}
+
+		double dx = ends[1][0] - ends[0][0];
+		double dy = ends[1][1] - ends[0][1];
+		double dz = ends[1][2] - ends[0][2];
+		double length = Math.hypot(dx, dz);
+
+		if (!moved || length > 15.9 || Math.abs(dy) > 7.9) {
+			return p;
+		}
+
+		// (To the hundredth and the thousandth, as it will be read.)
+		float yaw = length < 0.03 ? p.yaw() : Math.round(Math.toDegrees(Math.atan2(dz, dx)) * 100) / 100.0F;
+		return new OsmaraMap.Prop(p.type(), (ends[0][0] + ends[1][0]) / 2, (ends[0][1] + ends[1][1]) / 2, (ends[0][2] + ends[1][2]) / 2, yaw,
+				CommonProps.span(length, dy, CommonProps.spanStyle(p.variant())), p.cell(), p.overlay());
+	}
 
 	/** Measures the moves of {@code settle.txt}. */
 	static int settle(String out, String left) throws java.io.IOException {
@@ -466,6 +651,12 @@ final class PlanetFloats {
 			for (int i = 0; i < now.length; i++) {
 				OsmaraMap.Prop prop = then[i];
 				List<Placed> own = scene.byProp.get(prop);
+
+				if (LINES.matcher(prop.type().id).matches()) {
+					now[i] = fasten(scene, prop, 1.3);
+					moved += now[i] == prop ? 0 : 1;
+					continue;
+				}
 
 				if (own.isEmpty() || SPANS.matcher(prop.type().id).matches() || !done.add(prop)) {
 					continue;
@@ -506,6 +697,10 @@ final class PlanetFloats {
 				}
 
 				for (OsmaraMap.Prop g : group) {
+					if (SPANS.matcher(g.type().id).matches()) {
+						continue;
+					}
+
 					int at = index.get(g);
 					now[at] = by(now[at], by[0], by[1], by[2]);
 				}
@@ -527,7 +722,8 @@ final class PlanetFloats {
 			OsmaraMap.Prop b = now[i];
 
 			if (a != b) {
-				lines.add(String.format(Locale.ROOT, "%s %.2f %.2f %.2f %.3f %.3f %.3f", a.type().id, a.x(), a.y(), a.z(), b.x() - a.x(), b.y() - a.y(), b.z() - a.z()));
+				String turned = a.variant() == b.variant() && a.yaw() == b.yaw() ? "" : String.format(Locale.ROOT, " %.2f %d", b.yaw(), b.variant());
+				lines.add(String.format(Locale.ROOT, "%s %.2f %.2f %.2f %.3f %.3f %.3f%s", a.type().id, a.x(), a.y(), a.z(), b.x() - a.x(), b.y() - a.y(), b.z() - a.z(), turned));
 			}
 		}
 
@@ -1047,6 +1243,38 @@ final class PlanetFloats {
 		return !state.isAir() && !state.is(Blocks.BARRIER) && !state.is(Blocks.LIGHT) && !OsmaraBlocks.anchor(state) && state.getFluidState().isEmpty();
 	}
 
+	/** From where one sees a box well: in front of it, a little above, where nothing is between. */
+	private static String look(OsmaraMap map, String overlay, double[] box, double yaw) {
+		double x = (box[0] + box[3]) / 2;
+		double y = (box[1] + box[4]) / 2;
+		double z = (box[2] + box[5]) / 2;
+		double size = Math.max(box[3] - box[0], Math.max(box[4] - box[1], box[5] - box[2]));
+		Map<Long, AABB[]> cells = new HashMap<>();
+
+		for (double far : new double[] {1.8 + size * 1.1, 1.2 + size * 0.8, 0.8 + size * 0.6}) {
+			for (double pitch : new double[] {12, 30, -12, 50, -35}) {
+				for (int turn : new int[] {25, -25, 50, -50, 0, 75, -75, 100, -100, 130, -130, 160, -160, 180}) {
+					double a = Math.toRadians(yaw + turn);
+					double dy = Math.sin(Math.toRadians(pitch));
+					double flat = Math.cos(Math.toRadians(pitch));
+					double dx = -Math.sin(a) * flat;
+					double dz = Math.cos(a) * flat;
+					boolean open = true;
+
+					for (double t = Math.min(size * 0.3, far * 0.5); t < far + 0.3 && open; t += 0.1) {
+						open = !solid(map, overlay, cells, x + dx * t, y + dy * t, z + dz * t);
+					}
+
+					if (open) {
+						return String.format(Locale.ROOT, " @%.1f,%.1f,%.1f,%.0f,%.0f,70", x + dx * far, y + dy * far, z + dz * far, Math.toDegrees(Math.atan2(dx, -dz)), pitch);
+					}
+				}
+			}
+		}
+
+		return "";
+	}
+
 	private static double under(OsmaraMap map, Map<Long, List<Placed>> grid, OsmaraMap.Prop prop, List<Placed> own, float[] points, double[] box) {
 		double least = 99;
 
@@ -1136,6 +1364,7 @@ final class PlanetFloats {
 			}
 		}
 
+		Map<Long, Boolean> joined = new HashMap<>();
 		java.util.BitSet seen = new java.util.BitSet(ids.length);
 		int[] stack = new int[1 << 20];
 
@@ -1164,10 +1393,19 @@ final class PlanetFloats {
 					some.add(at);
 				}
 
-				for (int k = 0; k < 6; k++) {
-					int nx = x + (k == 0 ? 1 : k == 1 ? -1 : 0);
-					int ny = y + (k == 2 ? 1 : k == 3 ? -1 : 0);
-					int nz = z + (k == 4 ? 1 : k == 5 ? -1 : 0);
+				for (int k = 0; k < 27; k++) {
+					int dx = k % 3 - 1;
+					int dy = k / 3 % 3 - 1;
+					int dz = k / 9 - 1;
+
+					// (Over a corner nothing holds.)
+					if (k == 13 || Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2) {
+						continue;
+					}
+
+					int nx = x + dx;
+					int ny = y + dy;
+					int nz = z + dz;
 
 					if (nx < 0 || ny < 0 || nz < 0 || nx >= w || ny >= h || nz >= d) {
 						continue;
@@ -1175,7 +1413,7 @@ final class PlanetFloats {
 
 					int next = (nx * d + nz) * h + ny;
 
-					if (ids[next] != 0 && !seen.get(next)) {
+					if (ids[next] != 0 && !seen.get(next) && joined.computeIfAbsent((long) ids[at] << 32 | (long) ids[next] << 8 | k, key -> joined(states.get(ids[at]), states.get(ids[next]), dx, dy, dz))) {
 						seen.set(next);
 
 						if (top == stack.length) {
@@ -1199,9 +1437,26 @@ final class PlanetFloats {
 				}
 
 				told.computeIfAbsent("BLOCKS " + (held ? "by things " : "alone ") + states.get(ids[at]).getBlock().getDescriptionId(), k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%d %d %d (world %d %d %d): %d blocks, lowest %s", x, y, z, x + 8192, y,
-						z + 8192, size, states.get(ids[at])));
+						z + 8192, size, states.get(ids[at])) + look(map, null, new double[] {x - 0.5, y - 0.5, z - 0.5, x + 1.5, y + 1.5, z + 1.5}, 0));
 			}
 		}
+	}
+
+	/** Whether what one sees of two blocks beside each other touches, at a side or along an edge. */
+	private static boolean joined(BlockState one, BlockState other, int dx, int dy, int dz) {
+		for (AABB a : one.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) {
+			for (AABB b : other.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) {
+				double x = Math.min(a.maxX, b.maxX + dx) - Math.max(a.minX, b.minX + dx);
+				double y = Math.min(a.maxY, b.maxY + dy) - Math.max(a.minY, b.minY + dy);
+				double z = Math.min(a.maxZ, b.maxZ + dz) - Math.max(a.minZ, b.minZ + dz);
+
+				if (x > -TOUCH && y > -TOUCH && z > -TOUCH && Math.max(x, Math.max(y, z)) > 0.1) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	private static boolean holds(Map<Long, List<Placed>> grid, int x, int y, int z) {

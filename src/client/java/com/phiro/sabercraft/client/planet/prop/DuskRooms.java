@@ -160,7 +160,18 @@ final class DuskRooms {
 		boolean open = k.kind(2) == 1;
 		int cloth = soft(k, 2);
 		k.mat(CommonTiles.STEEL, 0xFFE4E8EA).tube(0.022, 5, false, -1.3, 2.32, -0.4, -1.2, 2.32, 0.0, -0.9, 2.32, 0.12, 0.9, 2.32, 0.12, 1.2, 2.32, 0.0, 1.3, 2.32, -0.4);
-		k.bar(-0.9, 2.32, 0.12, -0.9, 3.0, 0.12, 0.015, 0.015, 4).bar(0.9, 2.32, 0.12, 0.9, 3.0, 0.12, 0.015, 0.015, 4);
+
+		if (k.reaches(0, 2.9, 0.12, 0, 1, 0, 0.9)) {
+			for (int s = -1; s <= 1; s += 2) {
+				k.bar(s * 0.9, 2.32, 0.12, s * 0.9, 2.92 + k.reach(s * 0.9, 2.9, 0.12, 0, 1, 0, 0.9), 0.12, 0.015, 0.015, 4);
+			}
+		} else {
+			// (Under a high ceiling the rail stands on two feet of its own.)
+			for (int s = -1; s <= 1; s += 2) {
+				k.bar(s * 1.3, 0.05, -0.38, s * 1.3, 2.34, -0.38, 0.022, 0.02, 6).bar(s * 0.95, 0.05, 0.12, s * 0.95, 2.32, 0.12, 0.018, 0.016, 6);
+				k.box(s * 1.3 - 0.03, 0.0, -0.55, s * 1.3 + 0.03, 0.05, 0.0).beam(s * 1.3, 0.025, -0.02, s * 0.95, 0.025, 0.28, 0.06, 0.05);
+			}
+		}
 		double wide = open ? 0.55 : 2.3;
 		double from = open ? 0.65 : -1.15;
 		int folds = open ? 7 : 9;
@@ -501,7 +512,13 @@ final class DuskRooms {
 
 		for (int i = 0; i < 3; i++) {
 			double a = i * Math.PI * 2.0 / 3.0;
-			k.bar(Math.cos(a) * r, 0.2, Math.sin(a) * r, Math.cos(a) * r, 0.52, Math.sin(a) * r, 0.012, 0.012, 4);
+			// (As long as the ceiling is high.)
+			double top = 0.52 + k.reach(Math.cos(a) * r, 0.5, Math.sin(a) * r, 0, 1, 0, 12);
+			k.bar(Math.cos(a) * r, 0.2, Math.sin(a) * r, Math.cos(a) * r, top, Math.sin(a) * r, 0.012, 0.012, 4);
+
+			if (top > 0.7) {
+				k.latheAt(Math.cos(a) * r, top - 0.06, Math.sin(a) * r, 8, 0.02, 0, 0.06, 0.02, 0.06, 0.05);
+			}
 		}
 	}
 
@@ -854,6 +871,12 @@ final class DuskRooms {
 	/** White sheets on a line, 4 wide: one can hide behind them. */
 	private static void sheets(Kit k) {
 		k.mat(CommonTiles.ROPE, 0xFFF0ECE0).rope(-2.1, 2.3, 0, 2.1, 2.3, 0, 0.12, 0.014, 8);
+		k.mat(CommonTiles.STEEL, 0xFFE4E8EA);
+
+		for (int s = -1; s <= 1; s += 2) {
+			// (Between two stands on the floor.)
+			k.bar(s * 2.1, 0.03, 0, s * 2.1, 2.36, 0, 0.022, 0.018, 6).box(s * 2.1 - 0.03, 0, -0.32, s * 2.1 + 0.03, 0.05, 0.32);
+		}
 		int n = 2 + k.kind(2);
 
 		for (int i = 0; i < n; i++) {
