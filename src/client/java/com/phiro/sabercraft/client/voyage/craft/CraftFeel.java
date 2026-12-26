@@ -112,8 +112,10 @@ public final class CraftFeel {
 			return false;
 		}
 
-		if ((Math.abs(x) > FLOOR || Math.abs(z) > FLOOR) && ledge(player)) {
-			// (Stepped off already, onto a ledge beside it: it goes on alone.)
+		Vec3 step = now.subtract(before);
+
+		if ((Math.abs(x) > FLOOR || Math.abs(z) > FLOOR) && ledge(player, step.y > 0.0 ? 0.06 : 1.05)) {
+			// (Stepped off already, onto or down to a ledge beside it: it goes on alone.)
 			return false;
 		}
 
@@ -124,23 +126,40 @@ public final class CraftFeel {
 		}
 
 		lift = a.def.id();
-		Vec3 step = now.subtract(before);
 
 		if (step.lengthSqr() < 1.0E-8 && Math.abs(feet) < 0.02) {
 			return true;
 		}
 
-		player.setPos(player.getX() + step.x, corner.y + now.y + step.y, player.getZ() + step.z);
+		Vec3 to = new Vec3(player.getX() + step.x, corner.y + now.y + step.y, player.getZ() + step.z);
+
+		if (!fits(player, to)) {
+			// (A floor's edge or a beam in the way: a small step inwards, or one would be pulled into it.)
+			double in = FLOOR - 0.32;
+			double px = Math.clamp(x, -in, in);
+			double pz = Math.clamp(z, -in, in);
+			Vec3 inner = new Vec3(corner.x + now.x + step.x + px * Math.cos(angle) + pz * Math.sin(angle), to.y,
+					corner.z + now.z + step.z - px * Math.sin(angle) + pz * Math.cos(angle));
+			to = fits(player, inner) ? inner : to;
+		}
+
+		player.setPos(to.x, to.y, to.z);
 		player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.0, 1.0));
 		player.setOnGround(true);
 		player.resetFallDistance();
 		return true;
 	}
 
-	/** Whether there is firm ground (no craft's floor) right under the player's feet. */
-	private static boolean ledge(LocalPlayer player) {
+	/** Whether no block is in the player's way at this place. */
+	private static boolean fits(LocalPlayer player, Vec3 to) {
+		AABB box = player.getBoundingBox().move(to.subtract(player.position())).deflate(0.01);
+		return !player.level().getBlockCollisions(player, box).iterator().hasNext();
+	}
+
+	/** Whether there is firm ground (no craft's floor) under the player's feet, at most so deep. */
+	private static boolean ledge(LocalPlayer player, double deep) {
 		AABB box = player.getBoundingBox();
-		AABB under = new AABB(box.minX, box.minY - 0.06, box.minZ, box.maxX, box.minY - 0.001, box.maxZ);
+		AABB under = new AABB(box.minX, box.minY - deep, box.minZ, box.maxX, box.minY - 0.001, box.maxZ);
 		return player.level().getBlockCollisions(player, under).iterator().hasNext();
 	}
 
