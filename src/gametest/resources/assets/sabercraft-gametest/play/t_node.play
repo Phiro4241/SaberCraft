@@ -1,6 +1,6 @@
 # The ring alone: whoever falls finds dark what was dark.
 normal; enter m9.reactor c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
-draw; wait 60
+bacta 1; draw; wait 60
 tp dusk.reactor.node3; use m9.node; wait 20
 tp dusk.reactor.node1; use m9.node; wait 20
 win 40 tmp.cleared.stairs; tally; wait 260; tally

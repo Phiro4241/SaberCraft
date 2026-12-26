@@ -120,10 +120,17 @@ public final class Below {
 		s.show("choir.gate.open", true);
 		s.showNow("choir.gate.lamps", true);
 		holders(s, false);
+
+		if (s.restored()) {
+			s.add("help.m10.guard", 1);
+		}
+
+		// (Whoever had to begin here again and again meets fewer of the best of them.)
+		int fell = s.count("help.m10.guard");
 		List<Where> posts = List.of(Where.map(688.7, 21.0, 308.4, 90.0F), Where.map(690.5, 21.0, 311.5, 90.0F), Where.map(692.2, 21.0, 306.8, 90.0F));
 
 		for (int i = 0; i < posts.size(); i++) {
-			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 0 ? "storm" : i == 1 ? "heavy" : "elite", posts.get(i))), "m10.guard");
+			Fights.group(Fights.attack(Fights.foe(s, "m10.g" + i, i == 1 ? "heavy" : i == 0 || fell > 1 ? "storm" : "elite", posts.get(i))), "m10.guard");
 		}
 
 		Healing.place(s, "m10.gate", Where.map(690.5, 21.0, 319.0, 0.0F));
@@ -144,11 +151,13 @@ public final class Below {
 		s.after(60, () -> s.radio("kestrel", "m10.gate.open"));
 	}
 
-	/** The rest of the guard comes out of the gate when only one of the first is left, or when it drags on. */
+	/** The rest of the guard comes out of the gate once the first are down (the hard way: when one is left), or when it drags on. */
 	private static void second(VoyageSession s) {
-		if (s.has("tmp.m10.long") || Fights.alive(s, "m10.guard") <= 1) {
+		int left = s.difficulty() == com.phiro.sabercraft.story.StoryDifficulty.HARD ? 1 : 0;
+
+		if (s.has("tmp.m10.long") || Fights.alive(s, "m10.guard") <= left) {
 			s.set("tmp.m10.second");
-			Fights.wave(s, "m10.guard", "elite", 2, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
+			Fights.wave(s, "m10.guard", "elite", s.count("help.m10.guard") > 0 ? 1 : 2, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
 			s.after(20, () -> s.bark("m10.guard.w1", "m10.gate.order2"));
 		}
 	}

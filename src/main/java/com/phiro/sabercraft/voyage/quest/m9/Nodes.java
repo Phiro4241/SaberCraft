@@ -96,10 +96,14 @@ public final class Nodes {
 		s.shake(0.5, 12);
 
 		if (ring.off == 2) {
-			Fights.wave(s, "stairs", "storm", 3, "dusk.reactor.out", "dusk.low.1");
+			// (Fewer for whoever had to come back here before.)
+			Fights.wave(s, "stairs", "storm", s.count("help.m9.reactor") > 0 ? 2 : 3, "dusk.reactor.out", "dusk.low.1");
 		} else if (ring.off == 4) {
 			Fights.wave(s, "stairs2", "storm", 1, "dusk.reactor.door");
-			Fights.wave(s, "stairs2", "shock", 1, "dusk.reactor.out");
+
+			if (s.count("help.m9.reactor") < 2) {
+				Fights.wave(s, "stairs2", "shock", 1, "dusk.reactor.out");
+			}
 		}
 
 		if (ring.off < 5) {
