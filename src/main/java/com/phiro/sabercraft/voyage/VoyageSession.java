@@ -1669,17 +1669,25 @@ public final class VoyageSession {
 		return this.film == null && this.talk == null && !actor.down() && actor.side != Actor.Side.ENEMY && (actor.talks || this.conversation(actor) != null);
 	}
 
-	/** The conversation a quest has with them now, or null. */
+	/** The conversation a quest has with them now, or null: first of all the one that sends the player to them. */
 	private Quest.@Nullable Stage conversation(Actor actor) {
+		Quest.Stage other = null;
+
 		for (Quest.Stage stage : this.stages()) {
 			var talk = stage.talks.get(actor.key);
 
-			if (talk != null && talk.apply(this) != null) {
+			if (talk == null || talk.apply(this) == null) {
+				continue;
+			}
+
+			if (stage.goalWho.equals(actor.key)) {
 				return stage;
 			}
+
+			other = other == null ? stage : other;
 		}
 
-		return null;
+		return other;
 	}
 
 	private void tellSpots() {
