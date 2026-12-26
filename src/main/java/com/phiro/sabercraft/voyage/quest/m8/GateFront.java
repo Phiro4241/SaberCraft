@@ -192,8 +192,8 @@ final class GateFront {
 			s.set("tmp.m8.second");
 			boolean held = s.has("c2.barricades");
 			s.bark("marl", held ? "m8.land.held" : "m8.land.through");
-			s.after(30, () -> {
-				Fights.wave(s, "m8.g2", "storm", Night.many(s, held ? 2 : 3), COME);
+			s.after(56, () -> {
+				Fights.wave(s, "m8.g2", "storm", Night.wave(s, held ? 2 : 3), COME);
 				Fights.wave(s, "m8.g2", "shock", 1, COME);
 			});
 		}

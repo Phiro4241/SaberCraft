@@ -106,6 +106,11 @@ final class Night {
 		return Math.max(1, normal + (normal >= 3 ? more : 0) - (help(s) ? 1 : 0));
 	}
 
+	/** The same for {@link Fights#wave}, which counts the difficulty in by itself. */
+	static int wave(VoyageSession s, int normal) {
+		return Math.max(1, normal - (help(s) ? 1 : 0));
+	}
+
 	// --- The bell ------------------------------------------------------------------------------------------------------
 
 	/** So many strokes: one the quay, two the market, three the tower. */

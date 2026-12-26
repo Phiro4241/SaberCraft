@@ -83,7 +83,7 @@ final class QuayFront {
 			first.safe = false;
 			Fights.group(first, "m8.q1");
 			Fights.attack(first);
-			Fights.wave(s, "m8.q1", "fogjaw", Night.many(s, 3), OUT);
+			Fights.wave(s, "m8.q1", "fogjaw", Night.wave(s, 3), OUT);
 			s.set("tmp.m8.on");
 			s.music("music.voyage_tide");
 			s.hint("hint.m8.light");

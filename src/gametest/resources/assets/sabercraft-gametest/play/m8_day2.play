@@ -35,7 +35,15 @@ until at:m8.afternoon 25; expect c2.nets; expect m8.light=2
 # the others: what is different with help
 enter m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=2,m8.light=2
 run set m8.on.lamps
-until at:m8.lamps 3; wait 20; shot d2_lamps; run set m8.l.wicks; set m8.l.oil; set m8.l.round; set m8.lamp.1; set m8.lamp.2; set m8.lamp.3; set m8.lamp.4; set m8.lamp.5
+until at:m8.lamps 3; wait 20; shot d2_lamps
+run set m8.l.wicks
+run set m8.l.oil
+run set m8.l.round
+run set m8.lamp.1
+run set m8.lamp.2
+run set m8.lamp.3
+run set m8.lamp.4
+run set m8.lamp.5
 at 260.6 91 241.4; wait 60; use light.town.lamp.6
 until at:m8.afternoon 25; expect c2.lamps; expect m8.light=3
 
