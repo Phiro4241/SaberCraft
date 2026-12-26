@@ -607,7 +607,7 @@ final class HomeModels {
 
 		k.box(0.1, 0.1, 1.02, 0.14, 1.75, 1.06, Kit.ALL, 1);
 		// What the two have pinned up and put below.
-		k.mat(HomeTiles.DRAWINGS).at(-0.2, 0.85, -0.975, 0, 0, 4).quarter(k.kind(4), -0.13, -0.13, 0.13, 0.13, 0).end();
+		k.mat(HomeTiles.DRAWINGS).at(-0.2, 1.06, -0.974, 0, 0, 4).quarter(k.kind(4), -0.13, -0.13, 0.13, 0.13, 0).end();
 		k.mat(CommonTiles.WOOD_GREY).at(0.1, 0, 0.5, 5);
 		CommonModels.crate(k, 0.6, 0.17, 0.4, CommonTiles.WOOD_GREY, 0xFFFFFFFF, true);
 		k.end();
@@ -725,7 +725,7 @@ final class HomeModels {
 
 			for (int i = 0; i < 4; i++) {
 				double x = 0.08 + i * 0.11;
-				k.at(x, 1.82, 0, 80 + k.r(i, -14, 14)).mat(HomeTiles.FABRIC_WAVE, cloth(k, 20 + i)).both(true).surface(3, 3, (a, b) -> Kit.p((a - 0.5) * (0.24 + 0.14 * b), -0.04 - 0.8 * b * (0.8 + 0.2 * Math.sin(a * 9)) - 0.05 * Math.abs(a - 0.5), 0.02 * Math.sin(a * 12))).both(false).end();
+				k.at(x, 1.875, 0, 80 + k.r(i, -14, 14)).mat(HomeTiles.FABRIC_WAVE, cloth(k, 20 + i)).both(true).surface(3, 3, (a, b) -> Kit.p((a - 0.5) * (0.24 + 0.14 * b), -0.04 - 0.8 * b * (0.8 + 0.2 * Math.sin(a * 9)) - 0.05 * Math.abs(a - 0.5), 0.02 * Math.sin(a * 12))).both(false).end();
 			}
 
 			k.mat(CommonTiles.LEATHER, 0xFF6A4A38).bev(0.05, 0.45, -0.1, 0.17, 0.62, 0.15, 0.03).bev(0.21, 0.45, -0.12, 0.33, 0.6, 0.13, 0.03);
@@ -931,7 +931,7 @@ final class HomeModels {
 			k.mat(CommonTiles.IRON);
 
 			for (int s = -1; s <= 1; s += 2) {
-				k.box(s * 0.45 - 0.012, y - 0.2, -0.5, s * 0.45 + 0.012, y - 0.035, -0.485).beam(s * 0.45, y - 0.18, -0.49, s * 0.45, y - 0.045, -0.28, 0.018, 0.018);
+				k.box(s * 0.45 - 0.012, y - 0.2, -0.5, s * 0.45 + 0.012, level == 0 ? y + 0.29 : y - 0.035, -0.485).beam(s * 0.45, y - 0.18, -0.49, s * 0.45, y - 0.045, -0.28, 0.018, 0.018);
 			}
 
 			int i = 10 + level * 20;
@@ -998,6 +998,7 @@ final class HomeModels {
 
 					// Things on nails below.
 					if (level == 0) {
+						k.mat(CommonTiles.BOARD_GREY, c).box(-0.46, y - 0.11, -0.5, 0.46, y - 0.05, -0.48);
 						CommonModels.pliers(k.at(0.15, y - 0.3, -0.47), 0.24);
 						k.end();
 						CommonModels.hammer(k.at(-0.12, y - 0.4, -0.46, 0, 0, 8), 0.32);

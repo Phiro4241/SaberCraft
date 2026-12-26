@@ -100,7 +100,7 @@ final class StationDuskModels {
 				double t = (i + 0.5) / 12.0;
 				double z = -(r0 + (r1 - r0) * t) - 0.12;
 				double y = -half + t * PIECE;
-				k.bar(-0.22, y, z, 0.22, y, z, 0.025, 0.025, 4);
+				k.bar(-0.22, y, z, 0.22, y, z, 0.025, 0.025, 4).bar(-0.2, y, z, -0.16, y, z + 0.2, 0.02, 0.02, 4).bar(0.2, y, z, 0.16, y, z + 0.2, 0.02, 0.02, 4);
 			}
 		}
 
@@ -161,7 +161,7 @@ final class StationDuskModels {
 	private static void buttress(Kit k) {
 		k.mat(ImperialTiles.SHELL, STONE).bev(-1.1, 0, -1.2, 1.1, 0.9, 1.2, 0.2);
 		k.mat(ImperialTiles.WINDING).lathe(12, 0.85, 0.9, 0.85, 1.5);
-		k.mat(ImperialTiles.ARMOUR_DARK).lathe(12, 1.0, 1.5, 1.0, 1.62, 0.0, 1.62);
+		k.mat(ImperialTiles.ARMOUR_DARK).lathe(12, 0.8, 1.5, 1.0, 1.5, 1.0, 1.62, 0.0, 1.62);
 		k.mat(HarbourTiles.LENS_LIGHT, GLOW).bright().box(-0.7, 0.4, 1.2, 0.7, 0.48, 1.215).lit();
 	}
 
@@ -233,12 +233,12 @@ final class StationDuskModels {
 	private static void node(Kit k, boolean on) {
 		k.mat(ImperialTiles.ARMOUR_DARK).lathe(8, 0.72, 0, 0.72, 0.2, 0.52, 0.34, 0.44, 0.34);
 		k.mat(ImperialTiles.WINDING).lathe(12, 0.42, 0.34, 0.46, 0.4, 0.46, 1.15, 0.42, 1.2);
-		k.mat(ImperialTiles.SHELL, WHITE).lathe(12, 0.5, 1.2, 0.56, 1.26, 0.5, 1.4, 0.2, 1.46);
+		k.mat(ImperialTiles.SHELL, WHITE).lathe(12, 0.4, 1.19, 0.5, 1.2, 0.56, 1.26, 0.5, 1.4, 0.2, 1.46);
 
 		for (int i = 0; i < 3; i++) {
 			k.at(0, 0, 0, i * 120);
 			k.mat(ImperialTiles.ARMOUR_DARK).beam(0, 1.3, 0.44, 0, 1.9, 0.62, 0.12, 0.1).beam(0, 1.9, 0.62, 0, 2.5, 0.4, 0.12, 0.1);
-			k.mat(HomeTiles.COPPER).beam(0, 2.5, 0.42, 0, 2.62, 0.24, 0.08, 0.08);
+			k.mat(HomeTiles.COPPER).beam(0, 2.5, 0.42, 0, 2.62, 0.24, 0.08, 0.08).bar(0, 1.92, 0.6, 0, on ? 1.98 : 1.74, on ? 0.3 : 0.24, 0.03, 0.02, 5);
 			k.end();
 		}
 
@@ -258,7 +258,7 @@ final class StationDuskModels {
 	private static void rod(Kit k) {
 		k.mat(ImperialTiles.ARMOUR_DARK).lathe(8, 0.34, 0, 0.34, 0.24, 0.14, 0.34);
 		k.mat(ImperialTiles.CERAMIC, 0xFFE8E2D6).lathe(10, 0.12, 0.3, 0.24, 0.42, 0.12, 0.54, 0.24, 0.66, 0.12, 0.78, 0.24, 0.9, 0.12, 1.02, 0.22, 1.14, 0.1, 1.26);
-		k.mat(HomeTiles.COPPER).lathe(8, 0.05, 1.2, 0.05, 1.8).ball(0, 1.92, 0, 0.17, 8, 6);
+		k.mat(HomeTiles.COPPER).lathe(8, 0.09, 1.2, 0.05, 1.27, 0.05, 1.8).ball(0, 1.92, 0, 0.17, 8, 6);
 	}
 
 	/** A ring round the core, its clamps and struts. */
@@ -505,7 +505,7 @@ final class StationDuskModels {
 
 			if (kind == 3) {
 				k.mat(CommonTiles.BURLAP, 0xFF8A9094).box(-w + 0.08, 0.5, -0.42, w - 0.08, 0.52, 0.42, Kit.UP);
-				k.mat(ImperialTiles.SHELL, STONE).at(-0.1, 0.1, 0.62, 0, -72, 0).bev(-w, -0.04, 0, w, 0.04, 0.95, 0.03, Kit.ALL).end();
+				k.mat(ImperialTiles.SHELL, STONE).at(-0.1, 0.04, 0.86, 0, -72, 0).bev(-w, -0.04, 0, w, 0.04, 0.95, 0.03, Kit.ALL).end();
 			}
 
 			k.end();
@@ -515,7 +515,7 @@ final class StationDuskModels {
 	/** What everything here is for: a small light under a glass bell, on a stand with a handle. */
 	private static void core(Kit k) {
 		k.mat(ImperialTiles.SHELL, WHITE).lathe(16, 0.42, 0, 0.42, 0.08, 0.2, 0.2, 0.16, 0.74, 0.34, 0.86, 0.34, 0.94, 0.0, 0.94);
-		k.mat(HomeTiles.COPPER).lathe(12, 0.16, 0.94, 0.2, 1.0, 0.1, 1.05);
+		k.mat(HomeTiles.COPPER).lathe(12, 0.16, 0.94, 0.2, 1.0, 0.1, 1.05, 0.03, 1.13);
 		k.mat(ImperialTiles.CHARGE_GLOW, 0xFFE8FFFA).bright().ball(0, 1.25, 0, 0.13, 10, 8);
 		k.holo(ImperialTiles.NODE_GLOW, 0xC0FFF4, 110).both(true).onSouth(-0.4, 0.85, 0.4, 1.65, 0, 0, 0, 1, 1).onEast(-0.4, 0.85, 0.4, 1.65, 0, 0, 0, 1, 1).both(false).lit();
 

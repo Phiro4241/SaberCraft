@@ -24,7 +24,8 @@ final class FlatsLand {
 			double w = k.r(i + 20, 0.6, 1.1);
 			double h = k.r(i + 30, 0.9, 1.9);
 			double t = k.r(i + 40, 0.12, 0.22);
-			k.at(x, 0.1, k.r(i + 50, -0.25, 0.25), k.r(i + 60, -35, 35), lean, k.r(i + 70, -14, 14));
+			double z = k.r(i + 50, -0.25, 0.25);
+			k.at(x, 0.1 + k.low(x, z, 0.3), z, k.r(i + 60, -35, 35), lean, k.r(i + 70, -14, 14));
 			k.mat(CommonTiles.GRAIN, Kit.shade(WHITE, 0.92 + 0.08 * k.r(i + 80)));
 			double c = k.r(i + 90, 0.15, 0.4);
 			// A plate with a corner broken off.

@@ -277,18 +277,18 @@ final class MistwharfThings {
 		}
 
 		k.mat(HarbourTiles.BRONZE).at(0, 2.3, -0.25).lathe(14, 0.4, -0.82, 0.38, -0.76, 0.3, -0.6, 0.25, -0.35, 0.22, -0.12, 0.12, -0.02, 0, 0).mat(HarbourTiles.BRONZE_BAND).lathe(14, 0.395, -0.74, 0.325, -0.62).end();
-		k.mat(CommonTiles.IRON).bar(0, 2.3, -0.25, 0, 2.5, -0.25, 0.03, 0.03, 5).ball(0, 1.45, -0.25, 0.06, 6, 4);
+		k.mat(CommonTiles.IRON).bar(0, 2.3, -0.25, 0, 2.5, -0.25, 0.03, 0.03, 5).bar(0, 2.3, -0.25, 0, 1.45, -0.25, 0.014, 0.014, 4).ball(0, 1.45, -0.25, 0.06, 6, 4);
 
 		for (int i = 0; i < 7; i++) {
 			double a = Math.PI * (0.08 + 0.84 * i / 6);
-			ball(k, -Math.cos(a) * 0.76, 0.62 + (i % 2) * 0.03, -0.22 + Math.sin(a) * 0.5, 0.1, GLASS[i], i != 4);
+			ball(k, -Math.cos(a) * 0.76, 0.595 + (i % 2) * 0.03, -0.22 + Math.sin(a) * 0.5, 0.1, GLASS[i], i != 4);
 		}
 
 		k.mat(HomeTiles.CROCKERY).latheAt(0.0, 0.5, 0.0, 10, 0.05, 0, 0.15, 0.03, 0.18, 0.1, 0.16, 0.1, 0.1, 0.05).mat(CommonTiles.GRAIN).disc(0, 0.58, 0, 0.15, 9, true);
 		k.mat(UpperTiles.RIBBON);
 
 		for (int i = 0; i < 4; i++) {
-			k.mat(UpperTiles.RIBBON, Kit.CLOTHS[(i * 3 + 2) % 8]).both(true).at(-0.75 + i * 0.5, 1.9 + (i % 3 == 0 ? -0.25 : 0.3), -0.2, k.r(i, -25, 25)).onSouth(-0.14, -0.9, 0.14, 0, 0.1, 0, 0, 1, 1).end().both(false);
+			k.mat(UpperTiles.RIBBON, Kit.CLOTHS[(i * 3 + 2) % 8]).both(true).at(-0.75 + i * 0.5, 1.9 + (i % 3 == 0 ? -0.25 : 0.3), -0.2, k.r(i, -25, 25)).onSouth(-0.14, -0.9, 0.14, 0, 0.055, 0, 0, 1, 1).end().both(false);
 		}
 	}
 
@@ -335,8 +335,8 @@ final class MistwharfThings {
 		k.mat(CommonTiles.BOARD_GREY);
 		HarbourBoats.gunwale(k, l, 0.05, 0.05, null);
 		HarbourBoats.thwart(k, l, 0.4, 0.8, 0.18);
-		k.mat(CommonTiles.BOARD_GREY).bar(0, 0.1, 0.35, 0.02, 1.5, 0.35, 0.03, 0.02, 5);
-		k.mat(CommonTiles.CANVAS_WORN, 0xFFE8D8A8).scale(0).both(true).surface(3, 3, (a, b) -> Kit.p(0.1 * Math.sin(a * 3), 1.42 - 0.9 * b, 0.33 - 0.8 * a * (0.2 + 0.8 * b))).both(false).end();
+		k.mat(CommonTiles.BOARD_GREY).bar(0, 0.02, 0.35, 0.02, 1.5, 0.35, 0.03, 0.02, 5);
+		k.mat(CommonTiles.CANVAS_WORN, 0xFFE8D8A8).scale(0).both(true).surface(3, 3, (a, b) -> Kit.p(0.1 * Math.sin(a * 3), 1.42 - 0.9 * b, 0.345 - 0.8 * a * (0.2 + 0.8 * b))).both(false).end();
 		k.mat(CommonTiles.ROPE).tube(0.02, 4, false, 0, 0.5, 1.0, -0.4, 0.2, 1.1, -0.9, 0.3, 0.9);
 	}
 

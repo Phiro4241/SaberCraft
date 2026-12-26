@@ -785,7 +785,7 @@ final class HarbourWorks {
 				double lon = Math.PI * (0.15 + 0.7 * a);
 				return Kit.p(-Math.cos(lon) * 0.62, 0.02 + Math.sin(lon) * 0.45 - 0.2, -0.55 + 1.1 * b);
 			}).end().both(false);
-			CommonModels.wrench(k.at(-0.8, 0.03, 0.5, 30, 90, 0), 0.4);
+			CommonModels.wrench(k.at(-0.2, 0.335, 1.04, 90, 90, 0), 0.4);
 			k.end();
 		}
 

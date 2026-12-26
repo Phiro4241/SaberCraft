@@ -885,6 +885,11 @@ final class PlanetFloats {
 		double apx = px - v[a];
 		double apy = py - v[a + 1];
 		double apz = pz - v[a + 2];
+
+		if (square(aby * acz - abz * acy, abz * acx - abx * acz, abx * acy - aby * acx) < 1e-16) {
+			return Math.min(apx * apx + apy * apy + apz * apz, square(px - v[b], py - v[b + 1], pz - v[b + 2]));
+		}
+
 		double d1 = abx * apx + aby * apy + abz * apz;
 		double d2 = acx * apx + acy * apy + acz * apz;
 
@@ -931,6 +936,11 @@ final class PlanetFloats {
 		if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
 			double t = (d4 - d3) / (d4 - d3 + (d5 - d6));
 			return square(bpx - (acx - abx) * t, bpy - (acy - aby) * t, bpz - (acz - abz) * t);
+		}
+
+		if (va + vb + vc < 1e-18) {
+			// (No more than a line, as where a quad was drawn with two corners in one: its other half counts, and its edges.)
+			return 99;
 		}
 
 		double sum = 1.0 / (va + vb + vc);

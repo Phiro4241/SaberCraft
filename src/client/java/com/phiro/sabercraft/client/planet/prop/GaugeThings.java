@@ -116,7 +116,7 @@ final class GaugeThings {
 		}
 
 		k.mat(CommonTiles.PAINT, Kit.RED).lathe(12, 0.3, 0.06, 0.3, 0.5, 0.22, 0.56);
-		k.mat(HarbourTiles.LENS_LIGHT, 0xFF8FA8A0).lathe(12, 0.2, 0.56, 0.24, 0.8, 0.2, 1.04).mat(CommonTiles.PAINT, Kit.RED).lathe(12, 0.3, 1.04, 0.26, 1.16, 0.06, 1.3, 0, 1.3);
+		k.mat(HarbourTiles.LENS_LIGHT, 0xFF8FA8A0).lathe(12, 0.2, 0.56, 0.24, 0.8, 0.2, 1.04).mat(CommonTiles.PAINT, Kit.RED).lathe(12, 0.18, 1.03, 0.3, 1.04, 0.26, 1.16, 0.06, 1.3, 0, 1.3);
 		// The post that carries the vane.
 		k.mat(CommonTiles.STEEL).beam(-0.7, 0, 0, -0.7, 2.6, 0, 0.12, 0.12).bar(-0.7, 2.6, 0, -0.7, 2.75, 0.4, 0.05, 0.05, 6);
 	}
@@ -127,7 +127,7 @@ final class GaugeThings {
 		k.at(0, 1.35, 0.55, 8, -82, 0);
 		PropModels.of("boat_row").draw(k.b, 3);
 		k.end();
-		k.mat(CommonTiles.KELP, 0xFFB8A878).both(true).quad(Kit.p(-0.3, 0.1, 0.6), Kit.p(-0.35, -0.9, 0.62), Kit.p(0.1, -0.8, 0.62), Kit.p(0.12, 0.1, 0.6), 0, 0, 0.7, 1).both(false);
+		k.mat(CommonTiles.KELP, 0xFFB8A878).both(true).quad(Kit.p(-0.3, 0.1, 0.3), Kit.p(-0.35, -0.9, 0.42), Kit.p(0.1, -0.8, 0.42), Kit.p(0.12, 0.1, 0.3), 0, 0, 0.7, 1).both(false);
 	}
 
 	/** The round house over the hatch: its foot is its roof (y 0; the ground at -4); the door at the front (+z), 1 wide, 2 high. */
@@ -251,6 +251,7 @@ final class GaugeThings {
 		k.mat(CommonTiles.LOUVRE, 0xFFFFFFFF).box(-0.45, 1.05, -0.35, -0.41, 1.75, 0.35).box(0.41, 1.05, -0.35, 0.45, 1.75, 0.35).box(-0.45, 1.05, -0.35, 0.45, 1.75, -0.31);
 		k.mat(CommonTiles.PAINT, 0xFFF4F0E6).box(-0.45, 1.02, -0.35, 0.45, 1.07, 0.35).at(0, 1.78, 0, 0, 7, 0).bev(-0.56, 0, -0.46, 0.56, 0.06, 0.48, 0.02).end();
 		k.at(0.45, 1.05, 0.35, -112).mat(CommonTiles.LOUVRE, 0xFFFFFFFF).box(-0.88, 0, 0, 0, 0.68, 0.04).end();
+		k.mat(HarbourTiles.BRONZE).at(-0.18, 1.44, -0.32, 0, 90, 0).lathe(12, 0.15, 0, 0.15, 0.075, 0, 0.075).end();
 		k.mat(HarbourTiles.DIAL).onSouth(-0.32, 1.3, -0.04, 1.58, -0.24, 0, 0, 1, 1).mat(HarbourTiles.BRONZE).post(0.12, -0.2, 1.1, 1.6, 0.018, 0.018, 6).post(0.24, -0.2, 1.1, 1.56, 0.018, 0.018, 6);
 		k.mat(CommonTiles.PAINT, Kit.RED).post(0.12, -0.178, 1.14, 1.32, 0.006, 0.006, 4).mat(OutpostsTiles.TIDE_PAPER).at(-0.05, 1.085, 0.1, 20).box(-0.14, 0, -0.1, 0.14, 0.01, 0.1).end();
 	}
@@ -517,7 +518,7 @@ final class GaugeThings {
 		// The horn, the microphone.
 		k.at(1.16, 2.5, -0.2, -14, -8, 0).mat(HarbourTiles.BRONZE).both(true).b.rotateX(90.0F);
 		k.lathe(14, 0.05, -0.2, 0.06, 0.1, 0.13, 0.36, 0.32, 0.56, 0.35, 0.57).both(false).end();
-		k.mat(CommonTiles.IRON).tube(0.016, 5, false, -0.7, 0.78, 0.3, -0.72, 1.05, 0.34, -0.55, 1.2, 0.5, -0.4, 1.16, 0.6).mat(HarbourTiles.BRONZE).ball(-0.37, 1.15, 0.62, 0.05, 8, 5);
+		k.mat(CommonTiles.IRON).tube(0.016, 5, false, -0.7, 0.68, 0.3, -0.72, 1.05, 0.34, -0.55, 1.2, 0.5, -0.4, 1.16, 0.6).mat(HarbourTiles.BRONZE).ball(-0.37, 1.15, 0.62, 0.05, 8, 5);
 		// Cables up into the ceiling.
 		for (int i = 0; i < 5; i++) {
 			double x = -0.7 + i * 0.35;
@@ -592,6 +593,7 @@ final class GaugeThings {
 	private static void lamp(Kit k, boolean on) {
 		k.mat(CommonTiles.IRON).bar(0, 0.62, 0, 0, 1.0, 0, 0.02, 0.02, 5);
 		k.mat(HomeTiles.ENAMEL, GREEN).both(true).lathe(14, 0.34, 0.38, 0.3, 0.44, 0.12, 0.54, 0.06, 0.66, 0, 0.66).both(false);
+		k.mat(HarbourTiles.BRONZE).bar(0, 0.66, 0, 0, 0.45, 0, 0.035, 0.035, 6);
 
 		if (on) {
 			k.mat(CommonTiles.LAMP_WARM).bright().ball(0, 0.40, 0, 0.09, 9, 6).lit();

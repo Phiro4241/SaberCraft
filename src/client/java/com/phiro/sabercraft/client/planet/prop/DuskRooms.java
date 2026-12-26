@@ -263,11 +263,12 @@ final class DuskRooms {
 		for (int s = -1; s <= 1; s += 2) {
 			k.mat(ImperialTiles.SHELL, WHITE).bev(s * 0.42 - 0.07, 0.26, -0.2, s * 0.42 + 0.07, 0.34, 0.4, 0.03, Kit.ALL);
 			k.mat(CommonTiles.CANVAS, 0xFFE8E0D0).bev(s * 0.42 - 0.08, 0.25, 0.12, s * 0.42 + 0.08, 0.36, 0.24, 0.02, Kit.ALL);
+			k.mat(CommonTiles.STEEL).beam(s * 0.33, 0.06, 0.02, s * 0.42, 0.28, 0.02, 0.05, 0.05).beam(s * 0.33, 0.06, 0.26, s * 0.42, 0.28, 0.26, 0.05, 0.05);
 		}
 
 		k.end();
 		// The arch behind it with the ring.
-		k.mat(ImperialTiles.SHELL, STONE).tube(0.09, 8, false, 0, 0.1, -1.0, 0, 1.4, -1.25, 0, 2.1, -1.0, 0, 2.15, -0.55);
+		k.mat(ImperialTiles.SHELL, STONE).tube(0.09, 8, false, 0, 0.05, -0.5, 0, 0.1, -0.95, 0, 0.6, -1.2, 0, 1.4, -1.25, 0, 2.1, -1.0, 0, 2.15, -0.55);
 		k.at(0, 1.72, -0.62, 0, -30, 0);
 		k.mat(ImperialTiles.SHELL, WHITE).hoop(0, 0, 0, 0.4, 0.09, 22, 8, 1);
 		k.mat(ImperialTiles.WAVE_GLOW, 0xFFE0FFF8).bright().hoop(0, -0.07, 0, 0.4, 0.035, 22, 4, 1).lit();
@@ -618,6 +619,7 @@ final class DuskRooms {
 				}
 			}
 
+			k.mat(ImperialTiles.SHELL, STONE).at(1.32, 0, -0.2, -20).box(-0.14, 1.0, -0.03, 0.14, 1.24, -0.004).box(-0.02, 0.94, -0.03, 0.02, 1.0, -0.006).box(-0.1, 0.94, -0.07, 0.1, 0.955, 0.05).end();
 			k.mat(ImperialTiles.WAVE_GLOW).bright().at(1.32, 1.12, -0.2, -20).onSouth(-0.12, -0.1, 0.12, 0.1, 0, 0, 0, 1, 1).lit().end();
 		} else {
 			for (int i = 0; i < 4; i++) {
@@ -761,7 +763,7 @@ final class DuskRooms {
 
 	/** A kitchen counter, 3 long, a hob, a sink, cupboards over it. */
 	private static void counter(Kit k) {
-		k.mat(ImperialTiles.SHELL, WHITE).box(-1.5, 0.08, -0.5, 1.5, 0.88, 0.1).bev(-1.52, 0.88, -0.5, 1.52, 0.94, 0.14, 0.02, Kit.ALL).box(-1.5, 1.6, -0.5, 1.5, 2.3, -0.14);
+		k.mat(ImperialTiles.SHELL, WHITE).box(-1.5, 0.08, -0.5, 1.5, 0.88, 0.1).bev(-1.52, 0.88, -0.5, 1.52, 0.94, 0.14, 0.02, Kit.ALL).box(-1.5, 1.6, -0.5, 1.5, 2.3, -0.14, Kit.ALL).box(-1.5, 0.94, -0.5, 1.5, 1.6, -0.485);
 		k.mat(CommonTiles.PAINT, 0xFF9AA0A4);
 
 		for (int i = 0; i < 4; i++) {
@@ -817,6 +819,7 @@ final class DuskRooms {
 			k.mat(CommonTiles.PAINT, SOFT[(i + kind) % 4]).box(0.06, 1.72, 0.04, 0.42, 1.8, 0.045).mat(CommonTiles.STEEL).box(0.38, 1.0, 0.04, 0.42, 1.18, 0.06).end();
 
 			if (open) {
+				k.mat(CommonTiles.STEEL).bar(x - 0.25, 1.75, -0.28, x + 0.25, 1.75, -0.28, 0.012, 0.012, 5);
 				k.mat(ImperialTiles.SEAT_CLOTH, 0xFFF4F4F0).both(true).surface(5, 3, (a, b) -> Kit.p(x - 0.17 + a * 0.34, 1.75 - b * 1.1, -0.3 + 0.04 * Math.sin(a * 11))).both(false);
 				k.mat(ImperialTiles.LETTERS).quarter(3, x - 0.12, 1.8, x + 0.1, 2.02, -0.49);
 			}

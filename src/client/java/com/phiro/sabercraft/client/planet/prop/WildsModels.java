@@ -328,6 +328,11 @@ final class WildsModels {
 			double x = (i - (n - 1) / 2.0) * 0.55;
 			double z = (k.r(i + 9) - 0.5) * 1.2;
 			double bow = 0.16 * s;
+
+			if (n > 1 && !k.grounded(x, z)) {
+				continue;
+			}
+
 			int c = Kit.shade(CORAL[Math.floorMod(k.v / 3 + i / 2, 5)], 0.92 + 0.14 * k.r(i + 13));
 			k.at(x, k.low(x, z, 0.2) - 0.06, z, 90 + 30 * (k.r(i + 17) - 0.5)).mat(WildsTiles.FAN, c).both(true).scale(0);
 			k.surface(4, 1, (a, b) -> Kit.p((a - 0.5) * s, s * 0.98 * (1 - b), bow * Math.sin(a * Math.PI) * (b < 0.5 ? 0.5 : 1.2)));
@@ -361,12 +366,20 @@ final class WildsModels {
 	}
 
 	private static void brain(Kit k, double x, double z, double r, int c, int seed) {
+		if (!k.grounded(x, z)) {
+			return;
+		}
+
 		k.mat(WildsTiles.MAZE, c).scale(0.9);
 		k.ball(x, r * 0.28 + k.low(x, z, r * 0.7), z, r, r * 0.82, r * 0.94, r > 1.4 ? 14 : 9, r > 1.4 ? 6 : 4, -28, 90);
 		k.scale(1);
 	}
 
 	private static void stag(Kit k, double x, double z, double h, int c, int arms, int salt) {
+		if (!k.grounded(x, z)) {
+			return;
+		}
+
 		k.at(0, k.low(x, z, 0.12), 0);
 
 		for (int i = 0; i < arms; i++) {
@@ -405,6 +418,11 @@ final class WildsModels {
 			double d = i == 0 ? 0 : s * (0.36 + 0.16 * k.r(i + 82));
 			double h = s * (0.6 + 1.0 * k.r(i + 87)) * (i == 0 ? 1.3 : 1);
 			double r = s * (0.17 + 0.08 * k.r(i + 92));
+
+			if (!k.grounded(x + Math.cos(a) * d, z + Math.sin(a) * d)) {
+				continue;
+			}
+
 			k.mat(WildsTiles.PORES, Kit.shade(c, 0.84 + 0.22 * k.r(i + 97)));
 			k.latheAt(x + Math.cos(a) * d, k.low(x + Math.cos(a) * d, z + Math.sin(a) * d, r * 0.7) - 0.08, z + Math.sin(a) * d, 8, r * 0.7, 0, r * 0.9, h * 0.5, r * 1.18, h, r * 0.82, h * 1.02, r * 0.6, h * 0.7, 0, h * 0.68);
 		}

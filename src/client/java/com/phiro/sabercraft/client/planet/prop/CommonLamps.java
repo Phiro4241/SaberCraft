@@ -395,7 +395,16 @@ final class CommonLamps {
 			// The gap between the legs: a dark wedge.
 			k.mat(CommonTiles.CANVAS, Kit.shade(colour, 0.45));
 			double x = (p.x + q.x) / 2;
-			k.quad(Kit.p(x, p.y - h * 0.45, 0.03), Kit.p(x - 0.05, p.y - h, 0.03), Kit.p(x + 0.05, p.y - h, 0.03), Kit.p(x, p.y - h * 0.45, 0.03), 0, 0, 0.1, 0.4);
+			k.surface(1, 3, (a, b) -> {
+				double t = 0.45 + 0.55 * b;
+				double wind = (0.05 + 0.10 * t) * Math.sin(2.5 + seed * 1.3 + t * 2.4) * (0.3 + t);
+				return Kit.p(x + (a - 0.5) * 0.1 * b, p.y - h * t, wind + 0.012);
+			}, null, 0, 0, 0.1, 0.4);
+			k.surface(1, 3, (a, b) -> {
+				double t = 0.45 + 0.55 * b;
+				double wind = (0.05 + 0.10 * t) * Math.sin(2.5 + seed * 1.3 + t * 2.4) * (0.3 + t);
+				return Kit.p(x + (a - 0.5) * 0.1 * b, p.y - h * t, wind - 0.012);
+			}, null, 0, 0, 0.1, 0.4);
 		}
 
 		k.both(false);
@@ -698,7 +707,13 @@ final class CommonLamps {
 		if (patched) {
 			k.mat(CommonTiles.BURLAP, 0xFFE0C8A8);
 			double x = k.r(4, -w * 0.3, w * 0.3);
-			k.quad(Kit.p(x - 0.14, 0.56, 0.1), Kit.p(x - 0.12, 0.44, 0.36), Kit.p(x + 0.15, 0.45, 0.35), Kit.p(x + 0.12, 0.565, 0.09), 0, 0, 0.3, 0.3);
+			// Sewn onto the cloth, so it follows the way that hangs.
+			k.surface(2, 2, (a, b) -> {
+				double t = 0.43 + 0.2 * b;
+				double px = x - 0.14 + 0.27 * a + 0.03 * b;
+				double droop = sag * Math.sin(Math.PI * t) * (0.6 + 0.4 * Math.abs(Math.sin((px - x0) / w * Math.PI * 2)));
+				return Kit.p(px, 0.79 - t * 0.55 - droop, -0.485 + t * 1.35);
+			}, null, 0, 0, 0.3, 0.3);
 		}
 
 		k.both(false);
@@ -706,10 +721,6 @@ final class CommonLamps {
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.bar(s * (w / 2 - 0.03), 0.12, -0.5, s * (w / 2 - 0.03), 0.21, 0.84, 0.015, 0.015, 5).box(s * (w / 2 - 0.03) - 0.03, 0.06, -0.5, s * (w / 2 - 0.03) + 0.03, 0.18, -0.48);
-		}
-
-		if (k.r(5) < 0.5) {
-			k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, 0, 0, 0, 0.01);
 		}
 	}
 

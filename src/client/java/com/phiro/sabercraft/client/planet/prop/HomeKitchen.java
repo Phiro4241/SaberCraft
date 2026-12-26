@@ -351,7 +351,7 @@ final class HomeKitchen {
 				case 0, 3 -> {
 					double r = what == 0 ? 0.13 : 0.1;
 					// Hanging by its handle, the bottom to the room.
-					k.at(x, 0.72, -0.4, 0, 0, k.r(i, -5, 5)).at(0, -r * 2.2, 0, 0, -90, 0).at(0, 0, 0, 90);
+					k.at(x, 0.72, -0.39, 0, 0, k.r(i, -5, 5)).at(0, -r * 2.2, 0, 0, -90, 0).at(0, 0, 0, -90);
 					pan(k, r, what == 0 ? HomeTiles.COPPER : CommonTiles.IRON, 0xFFFFFFFF);
 					k.end().end().end();
 				}

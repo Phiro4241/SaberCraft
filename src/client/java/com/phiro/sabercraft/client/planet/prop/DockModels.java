@@ -244,8 +244,8 @@ final class DockModels {
 
 			if (kind == 2 && s > 0) {
 				// Only the chairs it lay in.
-				for (int i = 0; i < 4; i += 1) {
-					double z = -1.5 + i * 0.95;
+				for (int i = 0; i < 5; i++) {
+					double z = -1.6 + i * 0.8;
 					k.mat(CommonTiles.RUST).box(x - 0.1, lift - z * fall, z - 0.07, x + 0.1, lift - z * fall + 0.06, z + 0.07);
 				}
 
@@ -377,7 +377,7 @@ final class DockModels {
 
 	/** The harbour book on its stand: a line in it is still open. */
 	private static void book(Kit k) {
-		k.mat(CommonTiles.WOOD_BROWN).bev(-0.28, 0, -0.2, 0.28, 0.07, 0.2, 0.02).bev(-0.09, 0.07, -0.09, 0.09, 0.92, 0.07, 0.02);
+		k.mat(CommonTiles.WOOD_BROWN).bev(-0.28, 0, -0.2, 0.28, 0.07, 0.2, 0.02).bev(-0.09, 0.07, -0.09, 0.09, 0.98, 0.07, 0.02);
 		k.mat(HarbourTiles.CARVED, 0xFF9A6A44).box(-0.095, 0.3, 0.071, 0.095, 0.7, 0.075, Kit.SOUTH);
 		k.at(0, 0.98, 0, 0, 24, 0);
 		k.mat(CommonTiles.WOOD_BROWN).bev(-0.42, -0.03, -0.3, 0.42, 0.02, 0.3, 0.015).box(-0.42, 0.02, 0.26, 0.42, 0.07, 0.3);
@@ -439,8 +439,6 @@ final class DockModels {
 			double a = Math.PI * 2 * i / 6 + 0.3;
 			k.mat(CommonTiles.RUST, 0xFFE0C8C0).beam(Math.cos(a) * 0.25, Math.sin(a) * 0.25, -0.22, Math.cos(a) * (r - 0.2), Math.sin(a) * (r - 0.2), -0.22, 0.12, 0.14);
 		}
-
-		k.spot(HarbourTiles.TAR, 0xFFFFFFFF, 0, -1.4, 0, 0.01);
 	}
 
 	// --- The checkpoint ------------------------------------------------------------------------------
@@ -504,7 +502,7 @@ final class DockModels {
 	/** A post with a stuffed coat, a bucket or a helmet for a head, arms that turn: hit it. */
 	private static void dummy(Kit k) {
 		int kind = k.kind(3);
-		k.mat(CommonTiles.BOARD_GREY).box(-0.4, 0, -0.06, 0.4, 0.1, 0.06).box(-0.06, 0, -0.4, 0.06, 0.1, 0.4).bar(0, 0, 0, 0, 1.5, 0, 0.06, 0.05, 7);
+		k.mat(CommonTiles.BOARD_GREY).box(-0.4, 0, -0.06, 0.4, 0.1, 0.06).box(-0.06, 0, -0.4, 0.06, 0.1, 0.4).bar(0, 0, 0, 0, kind == 1 ? 1.79 : 1.5, 0, 0.06, 0.05, 7);
 		k.mat(kind == 1 ? CommonTiles.CANVAS_WORN : CommonTiles.BURLAP, k.pick(1, 0xFFE8DCC4, 0xFFB8C4BC, 0xFFD0A890));
 		k.lathe(8, 0.12, 0.72, 0.22, 0.8, 0.25, 1.05, 0.24, 1.3, 0.12, 1.42, 0, 1.44);
 		k.mat(CommonTiles.ROPE).hoop(0, 0.92, 0, 0.235, 0.022, 12, 4, 1).hoop(0, 1.2, 0, 0.25, 0.022, 12, 4, 1);
@@ -521,7 +519,7 @@ final class DockModels {
 			case 1 -> {
 				// A soldier's old helmet.
 				k.mat(CommonTiles.PAINT, WHITE).ball(0, 1.62, 0, 0.17, 0.19, 0.18, 9, 6, -40, 90);
-				k.mat(CommonTiles.PAINT, 0xFF2A2E32).box(-0.13, 1.6, 0.14, 0.13, 1.66, 0.178).box(-0.05, 1.49, 0.13, 0.05, 1.53, 0.165);
+				k.mat(CommonTiles.PAINT, 0xFF2A2E32).box(-0.13, 1.6, 0.14, 0.13, 1.66, 0.178).box(-0.05, 1.47, 0.13, 0.05, 1.53, 0.165);
 			}
 			default -> {
 				k.mat(CommonTiles.BURLAP).ball(0, 1.62, 0, 0.15, 0.18, 0.15, 8, 6, -90, 90);
@@ -573,9 +571,9 @@ final class DockModels {
 			k.mat(CommonTiles.PAINT, Kit.shade(paint, 0.8)).box(s * 0.36 - 0.05, hand, 0.2, s * 0.36 + 0.05, hand + 0.13, 0.3);
 		}
 
-		k.mat(CommonTiles.PAINT_PANEL, paint).bev(-0.2, hip - 0.06, -0.14, 0.2, hip + 0.12, 0.14, 0.03);
+		k.mat(CommonTiles.PAINT_PANEL, paint).bev(-0.2, hip - 0.06, -0.14, 0.2, hip + 0.12, 0.14, 0.03, Kit.ALL);
 		k.mat(CommonTiles.STEEL).bar(0, hip + 0.1, 0, 0, hip + 0.24, 0, 0.08, 0.08, 7);
-		k.mat(CommonTiles.PAINT_PANEL, paint).bev(-0.27, hip + 0.22, -0.18, 0.27, hip + 0.74, 0.18, 0.05);
+		k.mat(CommonTiles.PAINT_PANEL, paint).bev(-0.27, hip + 0.22, -0.18, 0.27, hip + 0.74, 0.18, 0.05, Kit.ALL);
 		k.mat(CommonTiles.HAZARD).box(-0.275, hip + 0.26, -0.185, 0.275, hip + 0.34, 0.185, Kit.SIDES);
 
 		if (kind == 2) {
@@ -590,7 +588,7 @@ final class DockModels {
 			k.mat(CommonTiles.CABLES).soft(0.012, 4, 0, hip + 0.8, 0, 0.05, hip + 0.9, 0.03, 0.12, hip + 0.86, 0.06).soft(0.012, 4, 0, hip + 0.8, 0, -0.06, hip + 0.93, -0.02, -0.1, hip + 0.84, 0.05);
 		} else {
 			k.at(0, hip + 0.82, 0, kind == 0 ? 18 : -8, kind == 0 ? 24 : 0, 0);
-			k.mat(CommonTiles.PAINT, paint).bev(-0.13, 0, -0.13, 0.13, 0.22, 0.13, 0.04);
+			k.mat(CommonTiles.PAINT, paint).bev(-0.13, 0, -0.13, 0.13, 0.22, 0.13, 0.04, Kit.ALL);
 			k.mat(CommonTiles.LAMP_DEAD).box(-0.09, 0.09, 0.125, 0.09, 0.15, 0.14);
 			k.mat(CommonTiles.IRON).bar(0.09, 0.2, -0.05, 0.11, 0.42, -0.08, 0.01, 0.006, 4);
 			k.end();

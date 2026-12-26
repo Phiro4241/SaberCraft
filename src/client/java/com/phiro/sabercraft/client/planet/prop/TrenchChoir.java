@@ -43,8 +43,8 @@ final class TrenchChoir {
 			k.at(0, 0.62, -2.1, 0, 90, 8);
 			figure(k.other(k.v * 3 + 1), false);
 			k.end();
-			k.mat(DeepTiles.CHOIR_WORN).at(0.9, 0.24, 1.9, 40, 20, 70).ball(0, 0, 0, 0.3, 0.36, 0.32, 8, 5, -90, 90).end();
-			k.rock(-0.9, 0, 0.8, 0.3, 0.22, 0.26, k.v, true).rock(0.8, 0, -1.2, 0.22, 0.18, 0.24, k.v + 1, true).rock(-0.7, 0, -1.6, 0.18, 0.14, 0.2, k.v + 2, true);
+			k.mat(DeepTiles.CHOIR_WORN).at(0.9, 0.24 + k.low(0.9, 1.9, 0.2), 1.9, 40, 20, 70).ball(0, 0, 0, 0.3, 0.36, 0.32, 8, 5, -90, 90).end();
+			k.rock(-0.9, k.low(-0.9, 0.8, 0.2), 0.8, 0.3, 0.22, 0.26, k.v, true).rock(0.8, k.low(0.8, -1.2, 0.2), -1.2, 0.22, 0.18, 0.24, k.v + 1, true).rock(-0.7, k.low(-0.7, -1.6, 0.2), -1.6, 0.18, 0.14, 0.2, k.v + 2, true);
 		}));
 		PropModels.add("bowl_flame", Kit.of(k -> bowl(k, true)));
 		PropModels.add("bowl_dead", Kit.of(k -> bowl(k, false)));
@@ -181,7 +181,7 @@ final class TrenchChoir {
 					k.mat(DeepTiles.GOLD, 0xFFE8D8B8);
 				}
 
-				k.at(0, y, z - 0.12, 0, 90, 0).lathe(10, 0, 0.13, 0.13, 0.14, 0.16, 0.10, 0.16, 0).end().lit();
+				k.at(0, y, z - 0.12, 0, 90, 0).lathe(10, 0.14, -0.4, 0.16, 0, 0.16, 0.10, 0.13, 0.14, 0, 0.13).end().lit();
 			}
 		}
 	}
@@ -661,7 +661,7 @@ final class TrenchChoir {
 			k.mat(DeepTiles.CHOIR_WORN).both(true).surface(10, 4, (a, b) -> {
 				double lon = Math.PI * (0.38 + a * 1.24);
 				double lat = Math.PI * (0.5 - b * 0.72);
-				return Kit.p(Math.sin(lon) * Math.cos(lat) * 0.34 * (1 + b * 0.25), Math.sin(lat) * 0.42 + 0.02, Math.cos(lon) * Math.cos(lat) * 0.36 * (1 + b * 0.1));
+				return Kit.p(Math.sin(lon) * Math.cos(lat) * 0.29 * (1 + b * 0.25), Math.sin(lat) * 0.36 + 0.005, Math.cos(lon) * Math.cos(lat) * 0.31 * (1 + b * 0.1));
 			}).both(false);
 			k.end();
 		}

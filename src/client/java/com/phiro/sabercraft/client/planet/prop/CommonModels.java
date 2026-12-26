@@ -453,7 +453,10 @@ final class CommonModels {
 							Math.sin(a) * (0.2 + l * 0.12), 0.02, 0.016, 5);
 				}
 
-				k.mat(CommonTiles.IRON).at(0.2, 1.4, 0.2, 20).bow(0, 0, 0, 0.08, 0.02, 0, 0, 0.1, 0, 0.012, 5, 4).end();
+				// (A gaff: the hook sits on the tip of the first of them.)
+				double tip = k.r(20);
+				double tall = k.r(30, 1.2, 2.0);
+				k.mat(CommonTiles.IRON).at(Math.cos(tip) * (0.2 + tall * 0.12), tall - 0.02, Math.sin(tip) * (0.2 + tall * 0.12), 20).bow(0, 0, 0, 0.08, 0.02, 0, 0, 0.1, 0, 0.012, 5, 4).end();
 				k.mat(CommonTiles.CANVAS, k.pick(9, Kit.CLOTHS)).at(-0.12, 0.35, 0.05, 0, 0, 6).lathe(7, 0.03, 0, 0.055, 0.5, 0.05, 1.0, 0.0, 1.2).end();
 			}
 			default -> {
@@ -675,7 +678,7 @@ final class CommonModels {
 		for (int i = 0; i < 16; i++) {
 			double a = i * 0.9;
 			double r = 0.12 + (i % 8) * 0.036;
-			k.at(Math.cos(a) * r, 0.05 + (i > 9 ? 0.07 : 0.0) + k.r(i) * 0.03, Math.sin(a) * r, k.r(i + 20, 0, 180), k.r(i + 40, 50, 130), 0);
+			k.at(Math.cos(a) * r, 0.05 + (i > 9 ? 0.04 : 0.0) + k.r(i) * 0.018, Math.sin(a) * r, k.r(i + 20, 0, 180), k.r(i + 40, 50, 130), 0);
 			k.b.scale(1.0F, 1.6F, 1.0F);
 			k.hoop(0, 0, 0, 0.06, 0.021, 6, 4, 2).end();
 		}
@@ -899,7 +902,7 @@ final class CommonModels {
 				k.end();
 				k.mat(CommonTiles.PAINT, Kit.SALT).at(0.25, 0.92, -0.2).lathe(9, 0.045, 0, 0.05, 0.11, 0.04, 0.11, 0.035, 0.03).end();
 				k.mat(CommonTiles.IRON).at(0.4, 0.92, 0.0).lathe(8, 0.09, 0, 0.09, 0.02, 0.02, 0.03, 0.015, 0.3).beam(0, 0.3, 0, -0.18, 0.44, 0.06, 0.02, 0.02).end();
-				k.mat(CommonTiles.PAINT, Kit.SEA).at(0.22, 1.36, 0.06, 0, 0, 40).lathe(8, 0.1, -0.05, 0.05, 0.04, 0.02, 0.06).end();
+				k.mat(CommonTiles.PAINT, Kit.SEA).at(0.22, 1.36, 0.06, 0, 0, 40).lathe(8, 0.1, -0.05, 0.05, 0.025, 0.02, 0.035, 0, 0.035).end();
 			}
 			default -> {
 				k.at(-0.25, 1.06, -0.05, 12, 90, 0);

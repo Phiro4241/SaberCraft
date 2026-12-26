@@ -150,6 +150,7 @@ final class HarbourModels {
 
 		if (big) {
 			k.mat(HarbourTiles.BARNACLES).onTop(-0.35, -0.2, 0.35, 0.5, 0.262, 0, 0, 1, 1);
+			k.mat(CommonTiles.RUST).hoop(0.02, 0.29, 1.12, 0.1, 0.032, 9, 5, 0).hoop(0.03, 0.14, 1.16, 0.08, 0.03, 9, 5, 2);
 			links(k, 0.05, 0.0, 1.2, 1.5, 0.09, 1.5, -0.3, 7);
 		} else if (k.r(3) < 0.6) {
 			k.mat(CommonTiles.ROPE).soft(0.022, 4, 0.02, 1.28, -0.12, 0.1, 1.0, -0.05, 0.05, 0.5, 0.06, 0.12, 0.03, 0.3, 0.35, 0.02, 0.4, 0.3, 0.02, 0.6);
@@ -403,14 +404,14 @@ final class HarbourModels {
 		k.mat(HarbourTiles.BRONZE).lathe(14, r * 0.67, -0.7 * r, r * 0.62, -0.4 * r, r * 0.52, -0.22 * r, r * 0.2, -0.12 * r, 0, -0.1 * r);
 		// The inside and the clapper.
 		k.mat(HarbourTiles.BRONZE, 0xFF6A5C48).lathe(14, r * 0.3, -0.3 * r, r * 0.6, -0.7 * r, r * 0.74, -1.2 * r, r * 0.92, -1.62 * r);
-		k.mat(CommonTiles.IRON).bar(0, -0.4 * r, 0, r * 0.12, -1.6 * r, 0, r * 0.06, r * 0.06, 5).ball(r * 0.13, -1.62 * r, 0, r * 0.15, 6, 4);
+		k.mat(CommonTiles.IRON).bar(0, -0.12 * r, 0, r * 0.12, -1.6 * r, 0, r * 0.06, r * 0.06, 5).ball(r * 0.13, -1.62 * r, 0, r * 0.15, 6, 4);
 		k.bow(-r * 0.2, -0.12 * r, 0, r * 0.2, -0.12 * r, 0, 0, r * 0.26, 0, r * 0.07, 5, 5);
 	}
 
 	/** On a post with a little roof, rung by a rope. */
 	private static void tideBellSmall(Kit k) {
 		int roof = k.pick(1, Kit.TEAL, Kit.ORANGE, Kit.SEA);
-		k.mat(CommonTiles.BOARD_GREY).box(-0.08, 0, -0.08, 0.08, 2.35, 0.08, Kit.ALL, 1).beam(0, 2.2, 0, 0, 2.2, 0.62, 0.1, 0.12).beam(0, 1.72, 0.04, 0, 2.16, 0.42, 0.07, 0.07);
+		k.mat(CommonTiles.BOARD_GREY).box(-0.08, 0, -0.08, 0.08, 2.6, 0.08, Kit.ALL, 1).beam(0, 2.2, 0, 0, 2.2, 0.62, 0.1, 0.12).beam(0, 1.72, 0.04, 0, 2.16, 0.42, 0.07, 0.07);
 		k.mat(CommonTiles.ROCK).bev(-0.24, 0, -0.24, 0.24, 0.2, 0.24, 0.04);
 		k.at(0, 2.12, 0.42);
 		bell(k, 0.2, true);
@@ -456,6 +457,7 @@ final class HarbourModels {
 			k.beam(0, 3.72, s * 0.03, 0, 3.32, s * 0.72, 2.9, 0.05);
 		}
 
+		k.mat(CommonTiles.WOOD_TAR, 0xFFF4E8DC).box(-1.12, 3.2, -0.07, -0.98, 3.72, 0.07).box(0.98, 3.2, -0.07, 1.12, 3.72, 0.07);
 		k.mat(CommonTiles.BOARD_GREY).box(-1.5, 3.7, -0.06, 1.5, 3.78, 0.06);
 		// Stone under it; shells, a cup and a dead light somebody put there.
 		k.mat(CommonTiles.ROCK).bev(-0.55, 0, -0.4, 0.55, 0.16, 0.4, 0.04);

@@ -242,10 +242,10 @@ final class NamesModels {
 		k.mat(CommonTiles.IRON).beam(0, 5.75, 0.0, 0, 5.75, 1.7, 0.16, 0.2).beam(0, 4.6, 0.3, 0, 5.7, 1.3, 0.1, 0.1);
 		k.mat(HarbourTiles.BRONZE).latheAt(0, 4.55, 1.35, 12, 0.5, 0, 0.44, 0.12, 0.36, 0.5, 0.26, 0.86, 0.1, 1.02, 0, 1.04);
 		k.mat(HarbourTiles.BRONZE_BAND).latheAt(0, 4.67, 1.35, 12, 0.455, 0, 0.43, 0.2);
-		k.mat(CommonTiles.IRON).bar(0, 5.0, 1.35, 0.06, 4.4, 1.38, 0.03, 0.07, 6);
+		k.mat(CommonTiles.IRON).bar(0, 5.7, 1.35, 0, 5.0, 1.35, 0.025, 0.025, 6).bar(0, 5.0, 1.35, 0.06, 4.4, 1.38, 0.03, 0.07, 6);
 		// A lantern for the ships that do not come.
 		k.mat(CommonTiles.IRON).box(-0.07, 5.6, -0.12, 0.07, 6.7, 0.02);
-		k.at(0, 6.7, -0.05).lathe(6, 0.3, 0, 0.32, 0.08, 0.24, 0.1).lathe(6, 0.26, 0.66, 0.36, 0.68, 0.08, 0.98, 0, 1.0);
+		k.at(0, 6.7, -0.05).lathe(6, 0, -0.005, 0.3, 0, 0.32, 0.08, 0.24, 0.1).lathe(6, 0.26, 0.66, 0.36, 0.68, 0.08, 0.98, 0, 1.0);
 		k.mat(CommonTiles.LAMP_WARM).bright().lathe(6, 0.22, 0.1, 0.25, 0.66).lit().end();
 	}
 
@@ -676,7 +676,7 @@ final class NamesModels {
 		k.box(-0.05, s.y + 0.36, s.z - 0.12, 0.05, s.y + 0.5, s.z - 0.02).lit();
 		k.mat(UpperTiles.RIB).box(-0.34, s.y + 0.2, s.z, 0.34, s.y + 0.26, s.z + 0.5).box(-0.02, s.y + 0.2, s.z - 0.1, 0.02, s.y + 0.36, s.z);
 		// Deck houses, hatch, boats.
-		k.mat(CommonTiles.WOOD_BROWN).bev(-0.18, 0.84, -0.95, 0.18, 1.06, -0.55, 0.02).bev(-0.14, 0.84, 0.35, 0.14, 0.96, 0.6, 0.02).bev(-0.12, 0.84, -0.25, 0.12, 0.92, 0.05, 0.02);
+		k.mat(CommonTiles.WOOD_BROWN).bev(-0.18, 0.84, -0.95, 0.18, 1.06, -0.55, 0.02).bev(-0.14, 0.74, 0.35, 0.14, 0.96, 0.6, 0.02).bev(-0.12, 0.76, -0.25, 0.12, 0.92, 0.05, 0.02);
 		double[] mz = {1.1, 0.12, -0.85};
 		double[] mh = {3.1, 3.5, 2.6};
 
@@ -757,7 +757,7 @@ final class NamesModels {
 			k.mat(UpperTiles.RIB).beam(side * 3.72, 1.0, -0.1, side * 3.72, 5.3, -0.1, 0.2, 0.5).beam(side * 3.72, 5.25, -0.1, side * 1.4, 3.1, -0.1, 0.2, 0.5);
 			k.mat(UpperTiles.GILT).beam(side * 3.72, 5.42, 0.0, side * 1.4, 3.27, 0.0, 0.36, 0.12);
 			// Great shells as horns at its ends.
-			k.mat(CommonTiles.SHELL).at(side * 3.2, 0.52, 0.4, side * 30, 60, 0).lathe(9, 0.02, 0, 0.08, 0.2, 0.2, 0.5, 0.36, 0.72, 0.4, 0.78, 0.33, 0.76, 0.12, 0.4).end();
+			k.mat(CommonTiles.SHELL).at(side * 3.2, 0.52, 0.24, side * 30, 60, 0).lathe(9, 0.05, -0.06, 0.05, 0, 0.08, 0.2, 0.2, 0.5, 0.36, 0.72, 0.4, 0.78, 0.33, 0.76, 0.12, 0.4).end();
 		}
 
 		// The desk: keys in two rows, stops, a book of tides, a lamp.
@@ -831,6 +831,15 @@ final class NamesModels {
 			k.beam(Math.cos(a) * 0.55, 4.05 + Math.sin(a) * 0.55, -0.15, Math.cos(a) * r1, 4.05 + Math.sin(a) * r1, -0.25, 0.05, 0.13);
 		}
 
+		// The half hoop that holds them, on two poles in the figure's back.
+		for (int i = 0; i < 8; i++) {
+			double a = Math.PI * i / 8.0;
+			double b = Math.PI * (i + 1) / 8.0;
+			k.beam(Math.cos(a) * 0.62, 4.05 + Math.sin(a) * 0.62, -0.2, Math.cos(b) * 0.62, 4.05 + Math.sin(b) * 0.62, -0.2, 0.06, 0.07);
+		}
+
+		k.beam(-0.62, 4.08, -0.2, -0.16, 2.2, -0.26, 0.06, 0.07).beam(0.62, 4.08, -0.2, 0.16, 2.2, -0.26, 0.06, 0.07);
+
 		k.end();
 	}
 
@@ -883,7 +892,7 @@ final class NamesModels {
 			k.box(x - 0.05, 0, z - 0.05, x + 0.05, 0.82, z + 0.05);
 		}
 
-		k.box(-0.86, 0.22, -0.05, 0.86, 0.28, 0.03);
+		k.box(-0.86, 0.22, -0.05, 0.86, 0.28, 0.03).box(-0.9, 0.22, -0.3, -0.82, 0.28, 0.28).box(0.82, 0.22, -0.3, 0.9, 0.28, 0.28);
 		k.at(0.1, 0.92, 0.0, 0, 24, 0);
 		k.mat(UpperTiles.PLAQUES).b.quad(Kit.p(-0.3, 0.05, -0.3), Kit.p(-0.3, 0.05, 0.3), Kit.p(0.3, 0.05, 0.3), Kit.p(0.3, 0.05, -0.3), 0, 0, 0, 0.5F, 0.5F, 0.5F, 0.5F, 0);
 		k.mat(CommonTiles.WOOD_GREY).box(-0.3, 0, -0.3, 0.3, 0.05, 0.3, Kit.SIDES).end();

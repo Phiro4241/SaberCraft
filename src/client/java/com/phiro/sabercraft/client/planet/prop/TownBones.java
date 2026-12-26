@@ -256,7 +256,7 @@ final class TownBones {
 		for (int i = 0; i < 7; i++) {
 			double y = 3.4 - i * 0.85;
 			double z = i < 2 ? 0.9 - i * 0.55 : -0.25 - 0.12 * i;
-			double x = e * (4.35 + 0.16 * Math.min(i, 3) - 4.4) - e * 0.22;
+			double x = e * (4.35 + 0.16 * Math.min(i, 3) - 4.4) - e * 0.12;
 			k.bar(x, y, z, x - e * 0.38, y - 0.05, z, 0.13, 0.05, 6);
 		}
 
@@ -270,10 +270,11 @@ final class TownBones {
 
 		// What people tie to a gate for luck.
 		k.mat(CommonTiles.ROPE).rope(e * 0.1, -0.6, -0.95, e * 0.1 - e * 0.5, -1.0, -0.9, 0.05, 0.018, 3);
-		CommonWild.shell(k, e * 0.1 - e * 0.5, -1.15, -0.9, 0.16);
+		CommonWild.shell(k, e * 0.1 - e * 0.5, -1.06, -0.9, 0.16);
 
 		for (int i = 0; i < 4; i++) {
 			int g = i;
+			k.mat(CommonTiles.ROPE).bar(e * (0.2 - 0.06 * g), -1.7 - 0.12 * g, -0.75 - 0.12 * g, e * (-0.24 - 0.06 * g) - 0.1 * e, -1.7 - 0.12 * g, -0.75 - 0.12 * g, 0.012, 0.012, 3);
 			k.mat(CommonTiles.CANVAS, Kit.CLOTHS[(i * 3 + (e > 0 ? 1 : 0)) % Kit.CLOTHS.length]).both(true).surface(1, 3, (a, b) -> Kit.p(e * (0.12 - 0.06 * g) - e * 0.36 - a * 0.1 * e,
 					-1.7 - 0.12 * g - b * (0.4 + 0.1 * g), -0.75 - 0.12 * g + 0.05 * Math.sin(b * 5 + g))).both(false);
 		}
