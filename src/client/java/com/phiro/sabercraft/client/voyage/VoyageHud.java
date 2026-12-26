@@ -322,7 +322,10 @@ public final class VoyageHud implements HudElement {
 			y = height / 2.0F - 6.0F;
 		}
 
-		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F), time);
+		// (Not across large words.)
+		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
+		float strong = across ? 1.0F - in(title, partial, 16.0F) : 1.0F;
+		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F) * strong, time);
 	}
 
 	/** Small lights on what can be used near by. */
