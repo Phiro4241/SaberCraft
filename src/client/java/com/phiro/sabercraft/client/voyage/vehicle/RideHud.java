@@ -74,8 +74,11 @@ public final class RideHud implements HudElement {
 		RideBody b = RideClient.body;
 
 		if (b != null) {
-			speed(graphics, font, width, height, b, partial);
-			keys(graphics, client.options, font, width, height, partial);
+			// (Nobody has to know the keys of an engine that is off, nor how fast it goes.)
+			if (!VoyageClient.has("tmp.boat.dead")) {
+				speed(graphics, font, width, height, b, partial);
+				keys(graphics, client.options, font, width, height, partial);
+			}
 		}
 
 		if (RideGame.racing) {
@@ -145,7 +148,11 @@ public final class RideHud implements HudElement {
 
 		float in = Mth.clamp(Math.min((200.0F - keysFor + partial) / 12.0F, (keysFor - partial) / 20.0F), 0.0F, 1.0F);
 
-		if (keysBoat) {
+		if (keysBoat && RideClient.lock) {
+			// (Out there nobody gets off.)
+			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
+					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"});
+		} else if (keysBoat) {
 			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
 					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"}, new Object[] {options.keyShift, "ride.key.off"});
 		} else {

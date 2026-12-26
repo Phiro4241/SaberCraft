@@ -1,0 +1,101 @@
+# The bank once more: by the harpoon, by doing nothing; left and come back; after the village has burnt.
+lang en
+soft
+small on
+loose on
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10
+run set w.mist.burnt; set w.town.water; set w.mist.boats.afloat
+hour 10
+run start s1
+wait 10
+expect w.mist.mended
+tp mist.jetty
+wait 60
+shot s1c_late
+at 549 84 452 48 30
+wait 6
+shot s1c_boards
+at 537.4 76 438 -30 0
+wait 60
+by bo
+wait 16
+by bo
+wait 6
+talk bo
+wait 10
+shot s1c_late_talk
+through 1 1
+reach s1.mend 6
+wait 20
+stage s1.bank
+wait 40
+talking 10
+wait 24
+shot s1c_talk
+through 2 1
+wait 30
+at 566.4 70 501.2 0 0
+look 565.4 71 499.2
+wait 6
+use s1.harpoon
+wait 30
+shot s1c_harpoon
+quit
+wait 30
+again
+wait 60
+shot s1c_again
+where
+talking 10
+through 1 1 1
+wait 10
+at 566.4 70 501.2 0 0
+look 565.4 71 499.2
+wait 6
+use s1.harpoon
+wait 30
+at 556.9 70 504.2 0 0
+look 558.5 71 502.5
+wait 6
+shot s1c_before
+use s1.strike
+wait 60
+shot s1c_struck
+reach s1.home 30
+wait 100
+shot s1c_dark1
+ride hold 598/502 25 5 0.45
+ride hold 608/480 25 5 0.45
+shot s1c_dark2
+ride hold 600/462 25 5 0.45
+ride hold 580/454 25 5 0.45
+shot s1c_dark3
+ride hold 552/452 40 3 0.45 at:s1.end
+reach s1.end 10
+wait 80
+shot s1c_end0
+talking 60
+wait 24
+shot s1c_end1
+through 1 1 1
+until done:s1 20
+expect s1.landed
+wait 60
+shot s1c_end2
+
+enter - skills
+done m1 m2
+run start s1
+wait 5
+stage s1.bank
+talking 10
+through 1 1 1
+wait 1200
+shot s1c_wait1
+wait 1200
+shot s1c_wait2
+until s1.waited 200
+wait 40
+shot s1c_wait3
+where

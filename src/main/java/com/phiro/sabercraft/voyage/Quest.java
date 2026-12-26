@@ -123,6 +123,8 @@ public final class Quest {
 		final Map<String, Consumer<VoyageSession>> uses = new HashMap<>();
 		/** Parts of it that may be left out, with their own text ({@code goal.<quest>.<stage>.<part>}): done as soon as that holds. */
 		final Map<String, Predicate<VoyageSession>> parts = new LinkedHashMap<>();
+		/** When the line of a part is there at all (no entry: always). */
+		final Map<String, Predicate<VoyageSession>> shown = new HashMap<>();
 		/** The hour set when it begins (NaN: as it is) and whether the clock stands still. */
 		double hour = Double.NaN;
 		boolean still;
@@ -232,6 +234,12 @@ public final class Quest {
 		public Stage part(String id, Predicate<VoyageSession> done) {
 			this.parts.put(id, done);
 			return this;
+		}
+
+		/** The same, but its line is only there while {@code shown} holds. */
+		public Stage part(String id, Predicate<VoyageSession> done, Predicate<VoyageSession> shown) {
+			this.shown.put(id, shown);
+			return this.part(id, done);
 		}
 
 		public Stage part(String id, String flag) {

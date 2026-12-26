@@ -244,7 +244,10 @@ final class Cemetery {
 		double y = Land.ground(c, x, z);
 		c.prop("grave_bow", x, y, z, -58, 5 + 8 * 3);
 		c.prop("grave_flowers", x + 0.95, Land.ground(c, x + 0.95, z + 0.8), z + 0.8, 20, 0);
-		Bits.glow(c, "grave_lamp", x + 0.1, Land.ground(c, x + 0.1, z + 1.2), z + 1.2, -40, 1, 11);
+		c.prop("grave_mound", x + 1.12, Land.ground(c, x + 1.12, z + 0.7), z + 0.7, -58, 0);
+		// (Full, and never lit; until somebody does.)
+		c.prop("grave_lamp", x + 0.1, Land.ground(c, x + 0.1, z + 1.2), z + 1.2, -40, 99);
+		c.overlay("grave.lamp", () -> Bits.glow(c, "grave_lamp", x + 0.1, Land.ground(c, x + 0.1, z + 1.2), z + 1.2, -40, 1, 11));
 		c.prop("tree_wind", x - 2.2, Land.ground(c, x - 2.2, z - 1.2), z - 1.2, 0, 40);
 		c.prop("tuft_flower", x - 0.8, Land.ground(c, x - 0.8, z + 0.9), z + 0.9, 0, 3);
 		c.prop("tuft_flower", x + 0.2, Land.ground(c, x + 0.2, z - 1.0), z - 1.0, 0, 9);

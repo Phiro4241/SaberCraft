@@ -14,6 +14,8 @@ public final class QuestModels {
 	}
 
 	public static void init() {
+		SideModels.init();
+		DroidEye.init();
 		ActorModels.add("prop", 72.0F, 3.0F, (b, a, detail) -> {
 			int colon = a.variant.indexOf(':');
 			PropModels.Model model = PropModels.of(colon < 0 ? a.variant : a.variant.substring(0, colon));

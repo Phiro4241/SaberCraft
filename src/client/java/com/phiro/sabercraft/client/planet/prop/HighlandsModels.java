@@ -17,6 +17,7 @@ final class HighlandsModels {
 		PropModels.add("grave_bow", Kit.of(HighlandsModels::graveBow));
 		PropModels.add("grave_flowers", Kit.of(HighlandsModels::graveFlowers));
 		PropModels.add("grave_lamp", Kit.of(HighlandsModels::graveLamp));
+		PropModels.add("grave_mound", Kit.of(HighlandsModels::graveMound));
 		PropModels.add("tree_old", Kit.of(HighlandsModels::treeOld));
 		PropModels.add("tree_wind", Kit.of(HighlandsModels::treeWind));
 		PropModels.add("crop", Kit.of(HighlandsModels::crop));
@@ -271,8 +272,33 @@ final class HighlandsModels {
 		k.cross(UpperTiles.FLOWERS, kind == 0 ? 0xFFFFFFFF : 0xFFC8AC80, 0, 0.05, 0, 0.42, 0.46, 3, 15);
 	}
 
-	/** A small lamp on a stone, burning. */
+	/** A low mound, nearly two long (z), a row of stones laid round it with care and a second one without. */
+	private static void graveMound(Kit k) {
+		k.mat(CommonTiles.DIRT, 0xFFB8AE98).heap(0, -0.05, 0, 0.42, 0.24, 1.0, 5, 0.12);
+		k.cross(CommonTiles.TUFT, 0xFFB6B88A, 0.1, 0.1, -0.5, 0.3, 0.26, 2, 20).cross(CommonTiles.TUFT, 0xFFA8AE84, -0.12, 0.12, 0.35, 0.34, 0.22, 2, 70);
+
+		for (int row = 0; row < 2; row++) {
+			int n = row == 0 ? 20 : 15;
+
+			for (int i = 0; i < n; i++) {
+				double turn = Math.PI * 2 * i / n;
+				double off = row == 0 ? 0.0 : k.r(i + 40, -0.09, 0.09);
+				double size = row == 0 ? 0.075 : k.r(i + 70, 0.06, 0.12);
+				k.mat(CommonTiles.ROCK_SALT, row == 0 ? 0xFFE8E2D4 : 0xFFAFA79A);
+				k.rock(Math.cos(turn) * (0.47 + row * 0.17 + off), -0.03, Math.sin(turn) * (1.04 + row * 0.16 + off), size * 1.2, size, size * 1.1, i + row * 31, false);
+			}
+		}
+	}
+
+	/** A small lamp on a stone, burning (variant 99: full, and dark). */
 	private static void graveLamp(Kit k) {
+		if (k.v == 99) {
+			k.mat(CommonTiles.ROCK_SALT).bev(-0.15, 0, -0.15, 0.15, 0.1, 0.15, 0.03);
+			k.mat(CommonTiles.IRON).box(-0.09, 0.1, -0.09, 0.09, 0.125, 0.09).box(-0.1, 0.36, -0.1, 0.1, 0.38, 0.1).at(0, 0.38, 0).lathe(4, 0.1, 0, 0.02, 0.08, 0, 0.08).end().bow(-0.06, 0.42, 0, 0.06, 0.42, 0, 0, 0.1, 0, 0.008, 5, 3);
+			k.mat(CommonTiles.LAMP_DEAD, 0xFFE4ECE4).box(-0.074, 0.125, -0.074, 0.074, 0.36, 0.074, Kit.SIDES);
+			return;
+		}
+
 		k.mat(CommonTiles.ROCK_SALT).bev(-0.15, 0, -0.15, 0.15, 0.1, 0.15, 0.03);
 		k.mat(CommonTiles.IRON).box(-0.09, 0.1, -0.09, 0.09, 0.125, 0.09).box(-0.1, 0.36, -0.1, 0.1, 0.38, 0.1).at(0, 0.38, 0).lathe(4, 0.1, 0, 0.02, 0.08, 0, 0.08).end().bow(-0.06, 0.42, 0, 0.06, 0.42, 0, 0, 0.1, 0, 0.008, 5, 3);
 		k.mat(CommonTiles.LAMP_WARM, k.pick(1, 0xFFFFE0B0, 0xFFFFC890, 0xFFFFF0D0)).bright().box(-0.075, 0.125, -0.075, 0.075, 0.36, 0.075, Kit.SIDES).lit();

@@ -245,6 +245,7 @@ Drei vor zwölf. Nein? Dann eben nicht. | Three minutes to twelve. No? Suit your
 [!done:m8] Red mit der Glocke. Die hört besser. | Talk to the bell. It hears better.
 [night] Tür zu. Du kommst doch noch heim? Dann geh heim. | Shut the door. You do have a home to get to? Then get there.
 [res.oswin.tam] Tam hat auch immer so dagestanden. Als ob er gleich was fragt. | Tam used to stand like that. As if he was about to ask something.
+[s2.tam] Acht Schläge, abends. Der letzte ist nicht für die Uhr. | Eight strokes, evenings. The last one isn't for the clock.
 Hundertelf. Runter geht's schneller. Aber lauter in den Knien. | A hundred and eleven. Going down is quicker. But louder in the knees.
 [c2.kind>=3] Du bist in Ordnung. Das sag ich nur, weil ich's selber nicht höre. | You're all right. I'm only saying it because I can't hear myself.
 
@@ -738,7 +739,10 @@ Hrm. | Hrm.
 [!done:m8] Die Lampe tief halten. | Hold the lamp low.
 [fog] Hörst du? Nein. Nicht da. Darunter. | Hear that? No. Not there. Underneath.
 Zwölf Liter. Gestern dreizehn. Man wird übermütig. | Twelve litres. Thirteen yesterday. One gets cocky.
-[done:s1] Der Kleine war gestern wieder da. Ist jetzt so groß wie die Kantine. | The little one came by again yesterday. It's as big as the cantina now.
+[s1.free] Der Kleine war gestern wieder da. Ist jetzt so groß wie die Kantine. | The little one came by again yesterday. It's as big as the cantina now.
+[s1.landed] Das Öl reicht. Vier Winter noch. Und der hier. | The oil will do. Four more winters. And this one.
+[s2.tam] Geh immer noch hoch. Weiß jetzt nur, wie ich ihn nenne. | Still go up there. Only now I know what to call him.
+[s1.landed, night] Mach die Lampe aus, wenn du bei mir vorbeigehst. Sei so gut. | Put your lamp out when you walk past my place. Be so kind.
 
 # --- Seventeen --------------------------------------------------------------------------------------------------------------------------
 
@@ -838,7 +842,16 @@ seventeen: Sie bewegt sich, und niemand trägt sie. | It moves, and nobody is ca
 @wet
 seventeen: Ja. Ich habe dafür kein Formular. Ich werde eines entwerfen. | Yes. I have no form for that. I shall design one.
 
+== r.seventeen.load
+[done:s3, !tmp.s3.load] <<about seventeen 3>>
+seventeen: Ihre Ladung. Täglich eine. | Your load. One a day.
+~: Er stellt dir etwas hin und rückt es gerade. <<do s3.load>> | He puts something down for you and straightens it.
+
 == ~r.seventeen
+[s3.told] Ich übe, etwas abzustellen. Es geht. Man muss danach nur die Arme bewegen. | I am practising putting something down. It can be done. One only has to move one's arms afterwards.
+[s3.kept] Fünf Kerne. Einer davon ist eine Frage. Ich transportiere sie. | Five cores. One of them is a question. I am transporting it.
+[s3.lied] Kern fünf ist leer. Ich habe ihn trotzdem gepolstert. | Core five is empty. I have padded it all the same.
+[done:s3, night] Takt: vier. Falls Sie mitmachen möchten. Es wiegt nichts. | Beat: four. Should you care to join in. It weighs nothing.
 Bitte nicht unter schwebende Lasten treten. Auch nicht unter meine. | Please do not step under suspended loads. Including mine.
 Kiste vier gehört nach neun. Kiste neun ist dagegen. | Crate four belongs in nine. Crate nine objects.
 [night] Nachtbetrieb. Ich gehe leise. Das ist leise. | Night operation. I am walking quietly. This is quietly.

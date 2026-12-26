@@ -51,7 +51,9 @@
 [!c2.feared>=5] Volle Netze. | Tight nets.
 Netze voll, Kübel leer. Frag nicht, wie das geht. | Nets full, buckets empty. Don't ask me how.
 [!done:m10] Früher hat man hier geangelt. Jetzt warten wir nur noch höflich. | We used to fish here. Now we just wait politely.
-[done:s1] Bo hat von dir gesprochen. Drei Sätze. Drei! | Bo talked about you. Three sentences. Three!
+[s1.free] Bo hat von dir gesprochen. Drei Sätze. Drei! | Bo talked about you. Three sentences. Three!
+[s1.free] Meine Netze waren heute früh voll. Von selbst. Als hätte sie jemand hineingeschoben. | My nets were full this morning. All by themselves. As if somebody had pushed them in there.
+[s1.landed] Helle Lampen haben wir dieses Jahr. Bo sagt nichts dazu. Na, wann sagt der schon was. | Bright lamps we've got this year. Bo won't say a word about it. Well, when does he ever.
 [done:m10] Ich hab heute einen gefangen. Er war so klein, ich hab mich entschuldigt. | I caught one today. It was so small I apologised.
 [ev.gull.good] Da oben, siehst du die? Die kreist seit Tagen über dir. Ich sag nur. | Up there, see that one? It's been circling over you for days. I'm just saying.
 [ev.gull.left] Seit neulich fliegt hier eine Möwe mit einem Messer. | There's been a gull flying around with a knife lately.

@@ -521,14 +521,22 @@ final class NamesModels {
 		extra(k, 2, 0.05, 0, h, -0.43);
 	}
 
-	/** The free place: a frame of dark wood, in it the board: 0 empty, 1 a lamp and a name, 2 a bell and a name, 3 a lamp alone. */
+	/** The free place: a frame of dark wood, in it the board: 0 empty, 1 a lamp and a name, 2 a bell and a name, 3 a lamp alone, 4 one stroke. */
 	private static void plaque(Kit k) {
-		int kind = k.kind(4);
+		int kind = k.kind(5);
 		double w = 0.47;
 		double h = 0.94;
-		k.mat(UpperTiles.PLAQUES).quarter(kind, -w, 0.06, w, h + 0.06, -0.5 + (kind == 0 ? 0.05 : 0.085));
+
+		if (kind == 1 || kind == 2 || kind == 4) {
+			carved(k, kind, w, h);
+			return;
+		}
+
+		k.mat(UpperTiles.PLAQUES).quarter(kind, -w, 0.06, w, h + 0.06, -0.392);
 
 		if (kind == 0) {
+			// (Before the boards of its neighbours, which reach into the frame.)
+			k.mat(CommonTiles.WOOD_BROWN).box(-w, 0.06, -0.48, w, h + 0.06, -0.393, Kit.SIDES | Kit.UP);
 			k.mat(UpperTiles.RIB);
 			k.box(-w - 0.08, 0, -0.5, w + 0.08, 0.07, -0.38).box(-w - 0.08, h + 0.05, -0.5, w + 0.08, h + 0.13, -0.38);
 			k.box(-w - 0.08, 0.05, -0.5, -w + 0.01, h + 0.07, -0.39).box(w - 0.01, 0.05, -0.5, w + 0.08, h + 0.07, -0.39);
@@ -538,6 +546,27 @@ final class NamesModels {
 			small(k, -0.24, 0.0, -0.35, 5);
 			k.mat(UpperTiles.FLOWERS).both(true).quad(Kit.p(0.02, 0.34, -0.33), Kit.p(0.02, 0.0, -0.35), Kit.p(0.36, 0.0, -0.33), Kit.p(0.36, 0.34, -0.31), 0, 0, 1, 1).both(false);
 		}
+	}
+
+	/** A board that has got its name; somebody has put a lamp and a few flowers under it. */
+	private static void carved(Kit k, int kind, double w, double h) {
+		double z = -0.415;
+		k.mat(UpperTiles.PLAQUES).quarter(0, -w, 0.06, w, h + 0.06, z);
+		k.mat(CommonTiles.WOOD_BROWN).box(-w, 0.06, -0.48, w, h + 0.06, z - 0.001, Kit.SIDES | Kit.UP);
+		CarvedNames.draw(k.b, kind == 1 ? "jorin" : "tam", kind == 4 ? 1 : 99, 1.0, z);
+		k.mat(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE, 0xFFDDB264);
+
+		if (kind == 1) {
+			// A lamp.
+			k.box(-0.05, 0.71, z, 0.05, 0.87, z + 0.004).mat(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE, 0xFF4A2E1E).box(-0.075, 0.87, z, 0.075, 0.885, z + 0.006).box(-0.075, 0.695, z, 0.075, 0.71, z + 0.006).box(-0.012, 0.885, z, 0.012, 0.915, z + 0.006);
+		} else if (kind == 2) {
+			// A bell.
+			k.quad(Kit.p(-0.05, 0.87, z + 0.004), Kit.p(-0.085, 0.72, z + 0.004), Kit.p(0.085, 0.72, z + 0.004), Kit.p(0.05, 0.87, z + 0.004), 0, 0, 1, 1).box(-0.014, 0.685, z, 0.014, 0.71, z + 0.005);
+			k.mat(com.phiro.sabercraft.client.interior.InteriorAtlas.WHITE, 0xFF4A2E1E).box(-0.1, 0.705, z, 0.1, 0.72, z + 0.006).box(-0.012, 0.87, z, 0.012, 0.9, z + 0.006);
+		}
+
+		small(k, -0.24, 0.0, -0.35, 5);
+		k.mat(UpperTiles.FLOWERS).both(true).quad(Kit.p(0.02, 0.34, -0.33), Kit.p(0.02, 0.0, -0.35), Kit.p(0.36, 0.0, -0.33), Kit.p(0.36, 0.34, -0.31), 0, 0, 1, 1).both(false);
 	}
 
 	// --- Light ------------------------------------------------------------------------------------------

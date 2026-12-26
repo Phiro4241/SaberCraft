@@ -80,6 +80,12 @@ public final class RideClient implements Seat.Holder {
 		return body != null && body.boat;
 	}
 
+	/** The bow of the boat the player rides (or has just left), in the world; null: none. */
+	public static @Nullable Vec3 bow(float partial) {
+		RideBody b = drawn();
+		return b == null || !b.boat ? null : b.pos(partial).add(turned(new Vec3(0.0, 1.3, 2.75), b.yaw(partial), b.pitch(partial), b.roll(partial)));
+	}
+
 	/** For the tests: where it is, how fast, which way. */
 	public static @Nullable RideBody body() {
 		return body;
@@ -106,7 +112,10 @@ public final class RideClient implements Seat.Holder {
 					body.vx = body.vx * keep + way.x;
 					body.vy = body.vy + way.y;
 					body.vz = body.vz * keep + way.z;
-					VoyageEffects.shake(0.8F, 10);
+
+					if (!tag.getBooleanOr("soft", false)) {
+						VoyageEffects.shake(0.8F, 10);
+					}
 				}
 			}
 			default -> {
@@ -262,7 +271,9 @@ public final class RideClient implements Seat.Holder {
 		since++;
 		keys = drive != null ? drive : player.input.keyPresses;
 		boolean free = VoyageInput.free(client) && !hold && !player.isDeadOrDying();
-		double throttle = free ? (keys.forward() ? calm : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
+		// (An engine that has given up: one can still lean on the tiller.)
+		boolean dead = b.boat && VoyageClient.has("tmp.boat.dead");
+		double throttle = free && !dead ? (keys.forward() ? calm : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
 		double steer = free ? (keys.right() ? 1.0 : 0.0) - (keys.left() ? 1.0 : 0.0) : 0.0;
 		boolean boost = free && keys.sprint() && calm >= 1.0F;
 
@@ -272,7 +283,8 @@ public final class RideClient implements Seat.Holder {
 		}
 
 		// (A boat lies a little above the fog's top, or its deck would be in it.)
-		double high = b.boat ? 0.3 : 0.0;
+		// (Without its lamp one sees nothing but the fog's own light: there it lies higher still.)
+		double high = b.boat ? VoyageClient.has("tmp.boat.dark") ? 0.75 : 0.3 : 0.0;
 		RideBody.Surface surface = b.boat || fog ? (x, z) -> FogSea.top(x, z, 1.0F) + high : RideBody.Surface.NONE;
 		b.tick(level, surface, throttle, steer, boost, free && keys.jump());
 		power0 = power;

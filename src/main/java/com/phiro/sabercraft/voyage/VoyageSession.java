@@ -1043,6 +1043,12 @@ public final class VoyageSession {
 		return (T) this.data.computeIfAbsent(type, t -> fresh.get());
 	}
 
+	/** The same begun anew, whatever was kept (a stage that starts over). */
+	public <T> T fresh(Class<T> type, Supplier<T> fresh) {
+		this.data.remove(type);
+		return this.data(type, fresh);
+	}
+
 	// --- Words --------------------------------------------------------------------------------------------------
 
 	/** Opens a conversation; {@code then} when it is over. The people named turn to the player. */
@@ -1789,6 +1795,10 @@ public final class VoyageSession {
 				q.putString("goal", stage.text());
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
+					if (stage.shown.containsKey(id) && !stage.shown.get(id).test(this)) {
+						return;
+					}
+
 					CompoundTag part = new CompoundTag();
 					part.putString("key", stage.text() + "." + id);
 					part.putBoolean("done", done.test(this));

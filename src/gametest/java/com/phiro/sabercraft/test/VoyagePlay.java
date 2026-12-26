@@ -74,7 +74,8 @@ import com.phiro.sabercraft.voyage.Where;
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
- * ride speeder|boat|off|race|chase|along ...   see there
+ * ride speeder|boat|off|race|chase|along|hold ...   see there
+ * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
@@ -96,6 +97,8 @@ import com.phiro.sabercraft.voyage.Where;
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
+ * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
+ * small on                             a small window (pictures stay as large): more ticks a second
  * snap strike.slam windup.throw         the bot takes a picture of these the next time it sees them
  * </pre>
  */
@@ -108,6 +111,8 @@ public final class VoyagePlay {
 	private boolean loose;
 	/** The difficulty this script asked for, for every beginning from there on. */
 	private String difficulty = "normal";
+	/** The window is small but for the pictures. */
+	private boolean small;
 	private static ArrivalFilm.@Nullable Shot camera;
 
 	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -131,7 +136,16 @@ public final class VoyagePlay {
 				continue;
 			}
 
-			for (String part : text.startsWith("run ") ? new String[] {text} : text.split(";")) {
+			String[] parts = text.startsWith("run ") ? new String[] {text} : text.split(";");
+
+			if (text.startsWith("times ")) {
+				// (times 10 | until spot:s3.take 8 ; use s3.take: the same so many times.)
+				int bar = text.indexOf('|');
+				String all = (text.substring(bar + 1) + ";").repeat((int) number(text.substring(0, bar).split("\\s+"), 1, 1.0));
+				parts = all.split(";");
+			}
+
+			for (String part : parts) {
 				String command = part.strip();
 
 				if (command.isEmpty()) {
@@ -180,12 +194,17 @@ public final class VoyagePlay {
 		}
 	}
 
-	/** A picture; this frame is drawn in any case. */
+	/** A picture; this frame is drawn in any case, and a small window is large for as long as it takes. */
 	private void picture(String name) {
-		this.picture(TestScreenshotOptions.of(name));
+		this.picture(TestScreenshotOptions.of(name).withSize(854, 480));
 	}
 
 	private void picture(TestScreenshotOptions options) {
+		if (this.small) {
+			this.window(false);
+			this.context.waitTicks(2);
+		}
+
 		if (Sparse.used()) {
 			// (What was left out has to be built up first.)
 			Sparse.full(true);
@@ -201,6 +220,10 @@ public final class VoyagePlay {
 
 		this.context.takeScreenshot(options);
 		Sparse.full(false);
+
+		if (this.small) {
+			this.window(true);
+		}
 	}
 
 	private static double number(String[] words, int index, double other) {
@@ -242,7 +265,7 @@ public final class VoyagePlay {
 			case "shot" -> {
 				this.context.waitTicks(1);
 				this.feet();
-				this.picture(TestScreenshotOptions.of(first).withSize(854, 480));
+				this.picture(first);
 			}
 			case "wait" -> this.pause((int) number(words, 1, 20));
 			case "until" -> {
@@ -337,6 +360,12 @@ public final class VoyagePlay {
 			case "release" -> {
 				for (String word : words.length > 1 ? List.of(words).subList(1, words.length) : List.copyOf(this.held)) {
 					this.hold(word, false);
+				}
+
+				if (this.held.isEmpty()) {
+					// (A window that changes its size may lose a key's going up.)
+					this.context.waitTick();
+					this.context.runOnClient(client -> net.minecraft.client.KeyMapping.releaseAll());
 				}
 			}
 			case "mouse" -> {
@@ -433,6 +462,11 @@ public final class VoyagePlay {
 				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
 				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
 			});
+			// (Only the window: as far to see as ever, the pictures as large as ever, and faster.)
+			case "small" -> {
+				this.small = !first.equals("off");
+				this.window(this.small);
+			}
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> {
 				this.difficulty = words[0];
@@ -488,13 +522,15 @@ public final class VoyagePlay {
 					// (A thing to use: a step from it, where one can stand.)
 					Vec3 thing = s.spot(first).at;
 
-					for (int i = 0; i < 16; i++) {
+					for (int i = 0; i < 32; i++) {
 						double a = i * Math.PI / 8.0;
 						Vec3 at = thing.add(Math.sin(a) * number(words, 2, 1.7), 0.0, Math.cos(a) * number(words, 2, 1.7));
 						double floor = s.ways(s.place()).floor(at.x, at.y, at.z, 2.0);
 
-						if (!Double.isNaN(floor)) {
-							Vec3 on = new Vec3(at.x, floor, at.z);
+						Vec3 on = new Vec3(at.x, floor, at.z);
+
+						// (Not in a wall, and not in another room.)
+						if (!Double.isNaN(floor) && (i > 15 || free(s, on, thing))) {
 							s.tp(new Where(s.place(), on, Where.look(on, thing)));
 							return;
 						}
@@ -855,6 +891,7 @@ public final class VoyagePlay {
 			}
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
+			case "hold" -> this.holds(words);
 			default -> throw new IllegalArgumentException("no such ride");
 		}
 	}
@@ -956,6 +993,56 @@ public final class VoyagePlay {
 		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
 	}
 
+	/** ride hold @key|x/z seconds near fastest [cond]: steers after someone (or to a point, until it is there) and stays that near, never faster than that, until the condition holds. */
+	private void holds(String[] words) {
+		int ticks = (int) (Double.parseDouble(words[3]) * 20.0);
+		double near = Double.parseDouble(words[4]);
+		double fastest = Double.parseDouble(words[5]);
+
+		for (int i = 0; i < ticks; i++) {
+			if (words.length > 6 && i % 5 == 0 && this.compute(s -> Cond.of(words[6]).test(s))) {
+				break;
+			}
+
+			if (i % 5 == 0 && !words[2].startsWith("@") && this.compute(s -> {
+				String[] xz = words[2].split("/");
+				return Math.hypot(s.pos().x - Double.parseDouble(xz[0]), s.pos().z - Double.parseDouble(xz[1])) < near;
+			})) {
+				// (There.)
+				break;
+			}
+
+			Vec3 at = this.compute(s -> {
+				if (words[2].startsWith("@")) {
+					var actor = s.actor(words[2].substring(1));
+					return actor == null ? null : actor.pos();
+				}
+
+				String[] xz = words[2].split("/");
+				return new Vec3(Double.parseDouble(xz[0]), 0.0, Double.parseDouble(xz[1]));
+			});
+			this.context.runOnClient(client -> {
+				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+
+				if (b == null || at == null) {
+					return;
+				}
+
+				Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+				double dx = at.x - (b.x - corner.x);
+				double dz = at.z - (b.z - corner.z);
+				double left = Math.hypot(dx, dz) - near;
+				double want = left <= 0.0 ? 0.0 : Math.min(fastest, 0.04 + left * 0.035);
+				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
+				boolean ahead = Math.abs(off) < 70.0F;
+				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(ahead && b.speed() < want, b.forward() > want + (left <= 0.0 ? 0.03 : 0.09), off < -5.0F, off > 5.0F, false, false, false);
+			});
+			this.context.waitTick();
+		}
+
+		this.context.runOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = null);
+	}
+
 	/** ride along seconds x z x z ...: steers from point to point with the keys. */
 	private void along(String[] words) {
 		int ticks = (int) (Double.parseDouble(words[2]) * 20.0);
@@ -1047,6 +1134,15 @@ public final class VoyagePlay {
 
 			return s.world(Where.of(at).at().add(0.0, 1.2, 0.0));
 		});
+	}
+
+	private static boolean free(VoyageSession s, Vec3 on, Vec3 thing) {
+		var player = s.player();
+		Vec3 feet = s.world(on);
+		var sight = s.level().clip(new net.minecraft.world.level.ClipContext(feet.add(0.0, 1.62, 0.0), s.world(thing).add(0.0, 0.1, 0.0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+				net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+		return s.level().noCollision(player, player.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(feet).deflate(0.02))
+				&& sight.getLocation().distanceTo(s.world(thing)) < 0.9;
 	}
 
 	private static void face(Minecraft client, Vec3 point) {
@@ -1237,6 +1333,10 @@ public final class VoyagePlay {
 	}
 
 	/** Pictures of every shot of the film that runs: {@code name_shot_picture}. */
+	private void window(boolean small) {
+		this.context.runOnClient(client -> client.getWindow().setWindowed(small ? 256 : 854, small ? 144 : 480));
+	}
+
 	private void shots(String name, int each) {
 		for (int i = 0; i < 1200 && this.context.computeOnClient(client -> FilmPlayer.filmForTest()) == null; i++) {
 			this.context.waitTick();
@@ -1525,6 +1625,10 @@ public final class VoyagePlay {
 	}
 
 	private boolean test(String cond) {
+		if (cond.startsWith("spot:")) {
+			return this.compute(s -> s.spot(cond.substring(5)) != null);
+		}
+
 		return this.compute(s -> Cond.of(cond).test(s));
 	}
 

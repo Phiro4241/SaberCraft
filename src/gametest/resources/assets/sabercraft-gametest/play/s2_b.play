@@ -1,0 +1,146 @@
+# The nameless grave, the other names and none, and its evenings: at every time of the story.
+lang en
+soft
+small on
+loose on
+enter - skills
+done m1 m2 m3 m4 m5 m6
+# (What plays before it may have left behind.)
+run unset w.mist.burnt; unset w.mist.mended; unset w.mist.boats.afloat; unset w.town.water; unset w.town.tower.fallen; unset w.town.damaged; unset c2.oswin.dead; unset c2.taken.wenna; unset c2.jorin.home; unset s1.free; unset s1.landed; unset s1.waited; unset s1.knot; unset s1.lamp; unset s1.plate; unset s2.tam; unset s2.jorin; unset s2.none; unset s3.told; unset s3.kept; unset s3.lied
+run start s2
+wait 5
+stage s2.three
+run set s2.flowers; set s2.length
+wait 5
+tp house.kitchen
+wait 60
+shot s2b_kitchen
+by wenna
+wait 16
+by wenna
+wait 6
+talk wenna
+wait 10
+through 1 1
+reach s2.echo 20
+stage s2.carve
+wait 60
+use s2.stroke
+wait 80
+use s2.stroke
+wait 90
+shot s2b_carve1
+use s2.hook
+wait 30
+shot s2b_carve2
+reach s2.after 20
+wait 90
+shot s2b_jw0
+at 198.9 104.0 298.4 -50 0
+talking 10
+wait 24
+shot s2b_jw1
+through 1
+talking 10
+through 1
+shots s2b_jw 2
+until done:s2 40
+wait 20
+at 199.8 104 299.9 -90 0
+wait 10
+shot s2b_board_j
+
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7 m8
+run set c2.oswin.dead; set c2.taken.wenna; set w.town.tower.fallen; set w.town.damaged
+run start s2
+wait 5
+stage s2.three
+run set s2.flowers
+tp house.kitchen
+wait 60
+by s2.letter 1.6
+shot s2b_slip
+use s2.letter
+wait 160
+at 284.6 87 236.8 100 20
+wait 60
+by s2.book 1.4
+shot s2b_book
+use s2.book
+reach s2.echo 30
+stage s2.carve
+wait 60
+use s2.stroke
+wait 80
+use s2.stroke
+wait 90
+use s2.lay
+wait 30
+shot s2b_lay
+talking 15
+through 1
+reach s2.after 20
+wait 90
+shot s2b_none0
+at 196.9 104.1 148.8 110 5
+talking 10
+wait 24
+shot s2b_none1
+through 1
+wait 20
+shot s2b_none2
+use s2.light
+shots s2b_alone 4
+until done:s2 60
+wait 30
+at 196.9 104.1 149.4 120 8
+wait 10
+shot s2b_lit
+
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7 m8
+run set c2.oswin.dead; set c2.taken.wenna; set s2.tam; start s2
+stage s2.after
+wait 90
+at 198.0 104.0 300.9 -60 0
+talking 10
+wait 24
+shot s2b_late
+through 2
+wait 60
+talking 20
+wait 24
+shot s2b_late2
+through 1
+skip
+until done:s2 40
+
+enter - skills
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 m10
+run set c2.jorin.home; set s2.jorin; start s2
+stage s2.after
+wait 90
+at 199.0 104.0 298.4 -60 0
+talking 10
+wait 24
+shot s2b_self
+through 1 1
+talking 20
+through 1
+skip
+until done:s2 40
+
+enter - skills
+done m1 m2 m3
+run set s2.none; start s2
+stage s2.after
+wait 90
+at 196.9 104.1 148.8 110 5
+talking 10
+wait 24
+shot s2b_two
+through 1
+use s2.light
+shots s2b_light 5
+until done:s2 60

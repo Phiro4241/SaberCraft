@@ -384,6 +384,11 @@ public final class VoyageHud implements HudElement {
 	}
 
 	static Component name(ActorView actor) {
+		if (actor.def.name().contains(".tag.")) {
+			// (What hangs over them is only what somebody takes them for.)
+			return VoyageClient.text("who." + actor.def.key().replaceAll("\\.\\d+$", ""));
+		}
+
 		return actor.def.name().isEmpty() ? VoyageClient.text("use.talk") : VoyageClient.text(actor.def.name());
 	}
 
@@ -436,7 +441,8 @@ public final class VoyageHud implements HudElement {
 			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
 		}
 
-		float gy = height - 70.0F;
+		// (Over what stands low in the picture already.)
+		float gy = height - 70.0F - lift;
 
 		for (Object[] gain : gains) {
 			String what = (String) gain[0];

@@ -15,6 +15,7 @@ public final class HighlandsProps {
 		PropType.declare("grave_bow", -0.55, 0, -0.7, 0.55, 1.1, 0.6);
 		PropType.declare("grave_flowers");
 		PropType.declare("grave_lamp", -0.16, 0, -0.16, 0.16, 0.5, 0.16);
+		PropType.declare("grave_mound");
 		// Trees bent by the wind (all lean to +x).
 		PropType.declare("tree_old", -0.6, 0, -0.55, 0.7, 2.0, 0.55, 0.2, 2.0, -0.45, 1.6, 3.2, 0.45, 1.2, 3.2, -0.4, 2.8, 4.4, 0.4);
 		PropType.declare("tree_wind", -0.25, 0, -0.25, 0.3, 2.0, 0.25);
