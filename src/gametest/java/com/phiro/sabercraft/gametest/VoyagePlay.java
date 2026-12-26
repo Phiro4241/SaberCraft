@@ -49,7 +49,7 @@ import com.phiro.sabercraft.voyage.Where;
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * look at 382.9 57.1 570.6             at a point of the map
  * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
- * go town.quay [seconds]               walks there (keys held, straight on), at most so long
+ * go town.quay [seconds]               walks there (keys held, straight on), at most so long;  go x z [seconds]: to that point
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -282,7 +282,14 @@ public final class VoyagePlay {
 			}
 			case "look" -> this.look(words);
 			case "stone" -> this.stone(words);
-			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
+			case "go" -> {
+				if (first.matches("-?[0-9.]+")) {
+					// (A point of the place the player is in, here on foot: its height does not matter.)
+					this.go(new Where(this.compute(VoyageSession::place), new Vec3(number(words, 1, 0), 0.0, number(words, 2, 0)), 0.0F), number(words, 3, 20.0), 0.35);
+				} else {
+					this.go(Where.of(first), number(words, 2, 20.0), 0.8);
+				}
+			}
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
@@ -1299,7 +1306,7 @@ public final class VoyagePlay {
 
 			if (y >= low && y <= high) {
 				try {
-					this.go(Where.map(x, y, z, 0.0F), 6.0);
+					this.go(Where.map(x, y, z, 0.0F), 6.0, 0.8);
 					SaberCraft.LOGGER.info("PLAY hop: to {} after{}", this.<String>compute(s -> s.pos().toString()), waited);
 					return;
 				} catch (AssertionError e) {
@@ -1318,7 +1325,7 @@ public final class VoyagePlay {
 		throw new AssertionError(actor + " never came to " + low + ".." + high);
 	}
 
-	private void go(Where to, double seconds) {
+	private void go(Where to, double seconds, double near) {
 		Vec3 goal = this.compute(s -> s.world(to.at()));
 		StringBuilder way = new StringBuilder();
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
@@ -1336,7 +1343,7 @@ public final class VoyagePlay {
 					return ahead.horizontalDistance();
 				});
 
-				if (left < 0.8) {
+				if (left < near) {
 					if (i > 40) {
 						SaberCraft.LOGGER.info("PLAY slow way:{}", way);
 					}

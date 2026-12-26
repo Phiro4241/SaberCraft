@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage.flight;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -15,8 +16,8 @@ import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
-import com.phiro.sabercraft.client.voyage.craft.Capital;
 import com.phiro.sabercraft.client.voyage.craft.Falcon;
+import com.phiro.sabercraft.client.voyage.craft.Fleet;
 
 /**
  * Phase 34: at the Falcon's upper guns. The arena's zero is the gunner's eye; the ship lies under it, its
@@ -511,7 +512,7 @@ final class TurretBattle extends Battle {
 		this.drawBolts(b, eye, partial);
 		Vector3f[] s = eye.sides();
 		this.sparks.draw(b, partial, s[0], s[1]);
-		this.exchange(b, eye, new Vec3(-220.0, 70.0, 330.0), new Vec3(290.0, 120.0, 380.0), 1, 0.9F, partial);
+		this.salvos(b, eye, partial);
 		this.frame(b, eye, partial);
 	}
 
@@ -521,22 +522,48 @@ final class TurretBattle extends Battle {
 		float nod = Mth.lerp(partial, this.pitch0, this.pitch);
 		Matrix4f lie = new Matrix4f().rotateZ((float) Math.toRadians(roll)).rotateX((float) Math.toRadians(nod)).translate((float) SHIP.x, (float) SHIP.y, (float) SHIP.z);
 		kept.draw("falcon", b -> Falcon.draw(b, 0.0F, 1.0F, 1.0F, true, 2, 1.0F), lie);
-		kept.draw("cruiser.a", b -> {
-			b.rotateY(-62.0F).rotateZ(-4.0F);
-			Capital.cruiser(b, 0.0F, false);
-		}, pose(new Vec3(-330.0, 74.0, 420.0)));
-		kept.draw("cruiser.b", b -> {
-			b.rotateY(96.0F);
-			Capital.cruiser(b, 3.0F, false);
-		}, pose(new Vec3(520.0, 150.0, 560.0)));
-		kept.draw("wedge.a", b -> {
-			b.rotateY(38.0F).rotateX(-3.0F);
-			Capital.wedge(b);
-		}, pose(new Vec3(240.0, 230.0, 1350.0)));
-		kept.draw("wedge.b", b -> {
-			b.rotateY(-24.0F);
-			Capital.wedge(b);
-		}, pose(new Vec3(-1250.0, 160.0, -500.0)));
+		Vec3[] at = this.fleet(partial);
+		kept.draw("fleet.carrier", b -> Fleet.carrier(b.scale(1.35F, 1.35F, 1.35F).rotateY(122.0F).rotateX(6.0F).rotateZ(-34.0F)), pose(at[0]));
+		kept.draw("fleet.escort.a", b -> Fleet.escort(b.scale(1.2F, 1.2F, 1.2F).rotateY(32.0F).rotateX(-2.0F).rotateZ(-27.0F)), pose(at[1]));
+		kept.draw("fleet.escort.b", b -> Fleet.escort(b.scale(1.2F, 1.2F, 1.2F).rotateY(-4.0F).rotateX(-2.0F).rotateZ(27.0F)), pose(at[2]));
+		kept.draw("fleet.flagship", b -> Fleet.flagship(b.scale(1.35F, 1.35F, 1.35F).rotateY(8.0F).rotateX(5.0F).rotateZ(-24.0F)), pose(at[3]));
+	}
+
+	/**
+	 * Where the great ships are: the carrier ahead to the right, an escort on either side, the flagship behind.
+	 * They stand where the sun lights the side that is seen, and close in on the Falcon ever more slowly.
+	 */
+	private Vec3[] fleet(float partial) {
+		double on = 1.0 - Math.exp(-(this.time + partial) / 2600.0);
+		return new Vec3[] {new Vec3(-262.0 + 60.0 * on, 58.0, 520.0 - 45.0 * on), new Vec3(-345.0 + 15.0 * on, 54.0, 20.0 + 100.0 * on), new Vec3(345.0 - 15.0 * on, 72.0, -230.0 + 110.0 * on),
+				new Vec3(-600.0 + 90.0 * on, 105.0, -640.0 + 50.0 * on)};
+	}
+
+	/** The escorts fire at the Falcon now and then, and miss: pairs of bolts that pass over it or under it. */
+	private void salvos(MeshBuilder b, Eye eye, float partial) {
+		Vec3[] at = this.fleet(partial);
+		b.layer(Layer.LIGHT).fullBright();
+
+		for (int ship = 1; ship <= 2; ship++) {
+			int clock = this.time + ship * 57;
+			int turn = clock / 128;
+			Random r = new Random(turn * 31L + ship);
+			Vec3 past = new Vec3((r.nextDouble() - 0.5) * 60.0, (r.nextBoolean() ? 1 : -1) * (34.0 + r.nextDouble() * 40.0), (r.nextDouble() - 0.5) * 150.0);
+
+			for (int i = 0; i < 6; i++) {
+				double t = (clock % 128 + partial - 8 - i / 2 * 9) * 11.0;
+
+				if (t < 0.0 || t > 900.0) {
+					continue;
+				}
+
+				Vec3 from = at[ship].add((i % 2 - 0.5) * 5.0, 9.0, 20.0 - i * 8.0);
+				Vec3 way = past.add(0.0, i / 2 * 7.0, i / 2 * 12.0).subtract(from).normalize();
+				streak(b, from.add(way.scale(t)), way, 20.0F, 0.75F, GREEN_BOLT, eye);
+			}
+		}
+
+		b.layer(Layer.SOLID).worldLight().white();
 	}
 
 	/** What one sits behind: a ring of iron and its bars, the barrels, small lamps. Goes with the eye. */
