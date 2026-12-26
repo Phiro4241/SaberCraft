@@ -67,6 +67,8 @@ Chapter 1 is a complete story of six missions, from a briefing on the Millennium
 
 Checkpoints, three difficulties (Easy, Normal, Hard), skippable cutscenes, its own music for every situation, and German and English texts. At the end of the chapter you keep a lightsaber.
 
+**Chapter 2** goes on where the first one ends, and it remembers what you decided there. This time you are not in corridors but on an open planet of its own: a harbour town whose people live their own days, open land under changing skies and tides, ruins, caves and wrecks, a speeder to cross it all. Ten main missions, six side stories, new Force abilities, traders, games, and many things nobody tells you about. What happens there you should find out for yourself. Choose the chapter on the title screen or in the menu; **M** opens your chart.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/media/screenshots/story-briefing.jpg" alt="The briefing aboard the Falcon: Mira speaks to the player by name"><br><sub>The briefing: everyone knows your name (here the test account's, "Player0").</sub></td>
@@ -207,6 +209,7 @@ All keys can be changed under **Options → Controls → Key Binds → SaberCraf
 | **Enter** / **Space** / click, **1**–**4**, arrow keys | Dialogs: go on, choose an answer, page back |
 | **Space** / **Esc** | Skip a cutscene |
 | **G** | The Focus: slows your enemies for a moment (once you have the lightsaber) |
+| **M** | Chapter 2: the chart with journal, travel and finds |
 | **W / S**, **A / D** | Ship: throttle and brake, turn |
 | **Jump / Sprint** | Ship: nose up and down |
 | **Attack** · **Sneak** | Ship: lasers · climb out |
@@ -239,7 +242,7 @@ Almost everything can be set in the menu (**I**), which saves JSON files in `con
 ## Good to know
 
 - SaberCraft runs on **Minecraft 26.2 with Fabric** only; there is no Forge, NeoForge or Quilt version.
-- The story's **Chapter 1** is complete; there are no further chapters yet. Texts are in English and German.
+- The story has **two complete chapters** so far. Texts are in English and German.
 - **Starships, droids and blasters** are the newest parts of the mod and have not been balanced with many players yet. Starships have a hull but no shields; hyperspace jumps happen only in the story.
 - A server full of real players at once has not been tried yet. If something goes wrong there, please tell us.
 - With shader packs the blades work; with some packs the planet skies look paler (with BSL, raise `SKYBOX_OPACITY` and turn off `SKY_DESATURATION`).

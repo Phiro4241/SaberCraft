@@ -420,6 +420,11 @@ public final class TalkScreen extends Screen {
 		return this.key;
 	}
 
+	/** Who speaks, or else is spoken to (0: nobody who is here). */
+	public int speakerForTest() {
+		return this.actor != 0 ? this.actor : this.partner;
+	}
+
 	public int answersForTest() {
 		return this.answers.size();
 	}

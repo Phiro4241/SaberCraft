@@ -67,6 +67,8 @@ Kapitel 1 ist eine vollständige Geschichte in sechs Missionen, von der Einsatzb
 
 Kontrollpunkte, drei Schwierigkeitsgrade (Leicht, Normal, Schwer), überspringbare Filmszenen, eigene Musik für jede Lage und Texte auf Deutsch und Englisch. Am Ende des Kapitels behältst du ein Lichtschwert.
 
+**Kapitel 2** geht dort weiter, wo das erste endet, und weiß noch, wie du dich dort entschieden hast. Diesmal bist du nicht in Gängen unterwegs, sondern auf einem eigenen, offenen Planeten: eine Hafenstadt, deren Bewohner ihren eigenen Tag leben, offenes Land unter wechselndem Himmel und wechselnden Gezeiten, Ruinen, Höhlen und Wracks und ein Speeder, um das alles zu durchqueren. Zehn Hauptmissionen, sechs Nebengeschichten, neue Machtfähigkeiten, Händler, Spiele und vieles, von dem dir niemand erzählt. Was dort geschieht, solltest du selbst herausfinden. Das Kapitel wählst du auf dem Titelbildschirm oder im Menü; **M** öffnet deine Karte.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/media/screenshots/story-briefing.jpg" alt="Die Besprechung an Bord des Falken: Mira spricht den Spieler mit Namen an"><br><sub>Die Besprechung: Alle kennen deinen Namen (hier den des Testkontos, „Player0“).</sub></td>
@@ -207,6 +209,7 @@ Alle Tasten lassen sich unter **Optionen → Steuerung → Tastenbelegung → Sa
 | **Eingabe** / **Leertaste** / Klick, **1**–**4**, Pfeiltasten | Dialoge: weiter, Antwort wählen, zurückblättern |
 | **Leertaste** / **Esc** | Filmszene überspringen |
 | **G** | Der Fokus: verlangsamt deine Gegner einen Moment (sobald du das Lichtschwert hast) |
+| **M** | Kapitel 2: die Karte mit Tagebuch, Reisen und Funden |
 | **W / S**, **A / D** | Schiff: Schub und Bremse, Kurve |
 | **Springen / Sprinten** | Schiff: Nase hoch und runter |
 | **Angriff** · **Schleichen** | Schiff: Laser · aussteigen |
@@ -239,7 +242,7 @@ Fast alles lässt sich im Menü (**I**) einstellen; es speichert JSON-Dateien in
 ## Gut zu wissen
 
 - SaberCraft läuft nur mit **Minecraft 26.2 und Fabric**; eine Version für Forge, NeoForge oder Quilt gibt es nicht.
-- **Kapitel 1** der Story ist vollständig; weitere Kapitel gibt es noch nicht. Die Texte sind auf Deutsch und Englisch.
+- Die Story hat bisher **zwei vollständige Kapitel**. Die Texte sind auf Deutsch und Englisch.
 - **Raumschiffe, Droiden und Blaster** sind die neuesten Teile der Mod und noch nicht mit vielen Spielern abgestimmt. Schiffe haben eine Hülle, aber keine Schilde; Hyperraumsprünge gibt es nur in der Story.
 - Ein Server mit vielen echten Spielern gleichzeitig wurde noch nicht ausprobiert. Wenn dort etwas schiefgeht, sag uns bitte Bescheid.
 - Mit Shaderpacks funktionieren die Klingen; mit manchen Packs wirken die Planetenhimmel blasser (bei BSL `SKYBOX_OPACITY` erhöhen und `SKY_DESATURATION` ausschalten).

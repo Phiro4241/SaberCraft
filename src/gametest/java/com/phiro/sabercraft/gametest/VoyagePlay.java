@@ -20,6 +20,7 @@ import org.lwjgl.glfw.GLFW;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.interior.ArrivalFilm;
 import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.TalkScreen;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
@@ -1334,6 +1335,47 @@ public final class VoyagePlay {
 
 	// --- Conversations and films -------------------------------------------------------------------------------
 
+	/** What is wrong with how one sees who speaks from where one stands: too far, behind something or somebody, turned away. */
+	private static String seen(Minecraft client, TalkScreen talk) {
+		ActorView who = ActorScene.actor(talk.speakerForTest());
+
+		if (who == null || FilmPlayer.running()) {
+			return "";
+		}
+
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+		Vec3 face = corner.add(who.x, who.y + who.face(), who.z);
+		Vec3 eye = client.player.getEyePosition();
+		Vec3 way = face.subtract(eye);
+		StringBuilder wrong = new StringBuilder();
+
+		if (way.length() > 9.0) {
+			wrong.append(String.format(Locale.ROOT, " %.1f m away", way.length()));
+		}
+
+		if (client.level.clip(new net.minecraft.world.level.ClipContext(eye, face.subtract(way.normalize().scale(0.4)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
+				client.player)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+			wrong.append(" behind something");
+		}
+
+		for (ActorView other : ActorScene.actors()) {
+			Vec3 at = corner.add(other.x, other.y + other.face(), other.z);
+			double along = at.subtract(eye).dot(way) / way.lengthSqr();
+
+			if (other != who && !other.model.equals("prop") && along > 0.1 && along < 0.95 && at.distanceTo(eye.add(way.scale(along))) < 0.4) {
+				wrong.append(" behind ").append(other.key());
+			}
+		}
+
+		float turned = Math.abs(net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(way.x, -way.z)) - who.head));
+
+		if (turned > 100.0F) {
+			wrong.append(" turned away by ").append(Math.round(turned));
+		}
+
+		return wrong.isEmpty() ? "" : " | SIGHT " + who.key() + wrong;
+	}
+
 	private void say(int answer) {
 		int before = TalkScreen.linesForTest();
 		this.context.runOnClient(client -> {
@@ -1341,7 +1383,7 @@ public final class VoyagePlay {
 				throw new AssertionError("nobody speaks");
 			}
 
-			SaberCraft.LOGGER.info("PLAY says {}, {} answers{}", talk.keyForTest(), talk.answersForTest(), answer < 0 ? "" : ": number " + (answer + 1));
+			SaberCraft.LOGGER.info("PLAY says {}, {} answers{}{}", talk.keyForTest(), talk.answersForTest(), answer < 0 ? "" : ": number " + (answer + 1), seen(client, talk));
 			talk.goForTest(answer);
 		});
 
