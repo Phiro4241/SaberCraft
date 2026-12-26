@@ -53,7 +53,7 @@ public final class SideBounties {
 					}
 
 					// Whoever comes with something new is spoken to.
-					if (!s.has("tmp.s6.spoken") && s.actor("hesk") instanceof Actor hesk && s.near(hesk.pos(), 4.2) && !s.talking() && !s.filming() && s.age() > 12) {
+					if (!s.has("tmp.s6.spoken") && s.actor("hesk") instanceof Actor hesk && s.near(hesk.pos(), 6.0) && !s.talking() && !s.filming() && s.age() > 12) {
 						String said = broker(s);
 						s.set("tmp.s6.spoken");
 						s.talk(said, () -> goesOn(s, said), "hesk");
