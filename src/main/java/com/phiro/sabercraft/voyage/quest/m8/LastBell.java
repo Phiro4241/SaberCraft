@@ -187,7 +187,7 @@ final class LastBell {
 				.say(34, "oswin", "m8.film.oswin1")
 				.say(98, "oswin", "m8.film.oswin2");
 		// And there it lies, with a crack in it.
-		film.shot(96, Point.at(281.4, 88.4, 232.6), Point.at(279.4, 88.2, 238.6), Point.at(282.2, 89.3, 231.6), Point.at(279.2, 88.3, 238.6)).fov(0.7).fadeOut(18).without();
+		film.shot(96, Point.at(281.3, 87.85, 232.8), Point.at(279.8, 88.2, 238.6), Point.at(280.7, 87.9, 233.2), Point.at(279.9, 88.25, 238.6)).fov(0.7).fadeOut(18).without();
 		return film;
 	}
 

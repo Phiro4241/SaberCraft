@@ -58,7 +58,7 @@ until tmp.m8.swing>=183 8; use m8.pull
 until tmp.m8.swing>=229 8; use m8.pull
 until tmp.m8.swing>=275 8; use m8.pull
 until tmp.m8.swing>=321 8; use m8.pull
-until tmp.m8.end 5; talking 10; through 1 1 1; until at:m8.falls 10; watch; until at:m8.silence 10; expect !c2.oswin.dead
+until tmp.m8.end 5; talking 10; through 1 1 1; until at:m8.falls 10; shots night1_fall 1; until at:m8.silence 10; expect !c2.oswin.dead
 wait 60; at 296 86 264.6 -90 5; wait 20; at 316 86 264.6 -90 5; wait 20; shot night1_silence; fps; tally
 at 331 86 264.6 -90 3; until at:m8.comes 6
 watch; talking 10; through 1 1 1 1; watch; until at:m8.heads 10; expect c2.taken.elin
