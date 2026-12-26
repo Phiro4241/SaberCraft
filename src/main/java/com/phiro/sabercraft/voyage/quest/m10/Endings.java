@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -63,6 +64,7 @@ public final class Endings {
 					}
 
 					scene(s);
+					Kit.hands(s, false);
 					s.after(30, () -> s.talk("m10.edge", () -> s.go(ID, "end"), "jorin"));
 				})
 				.tick(s -> {
@@ -89,6 +91,7 @@ public final class Endings {
 				.tide(Quay.TIDE)
 				.enter(s -> {
 					scene(s);
+					Kit.hands(s, false);
 					s.film("m10." + ended(s) + (Quay.elinTaken(s) ? ".elin" : ".wenna"), x -> x.go(ID, "dawn"));
 				});
 
@@ -102,6 +105,7 @@ public final class Endings {
 				.weather(0.0F)
 				.enter(s -> {
 					s.fade(0, 20, 0, "");
+					Kit.hands(s, false);
 					s.film(dawn(s), VoyageSession::next);
 				});
 	}

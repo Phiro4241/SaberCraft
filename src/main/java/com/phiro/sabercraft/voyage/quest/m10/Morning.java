@@ -17,6 +17,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.oldquay.HeightMarks;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Skies;
@@ -53,7 +54,10 @@ public final class Morning {
 				.weather(0.0F)
 				.tide(0.08F)
 				.music("music.voyage_epilogue")
-				.enter(Morning::town)
+				.enter(s -> {
+					Kit.hands(s, false);
+					town(s);
+				})
 				.tick(Morning::tick)
 				.part("book", "m10.book")
 				.part("frame", "m10.frame")
@@ -108,7 +112,10 @@ public final class Morning {
 				.held()
 				.empty()
 				.hour(20.9, true)
-				.enter(s -> s.film(home(s) ? "m10.hook.home" : "m10.hook", VoyageSession::next));
+				.enter(s -> {
+					Kit.hands(s, false);
+					s.film(home(s) ? "m10.hook.home" : "m10.hook", VoyageSession::next);
+				});
 
 		quest.stage("pages")
 				.at("falcon.outside")
@@ -121,6 +128,7 @@ public final class Morning {
 				.enter(s -> {
 					Supper.glow(s, false);
 					s.show("town.quay.lamp.lit", true);
+					Kit.hands(s, false);
 					s.film("m10.pages", x -> {
 						x.set("chapter2.done");
 						x.set(Skies.FREE);
