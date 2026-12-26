@@ -55,7 +55,7 @@ public final class TalkScreen extends Screen {
 	private static int open;
 	private static int openBefore;
 	/** At least so much light falls on people while one talks to them. */
-	private static final int LIGHT = 8;
+	private static final int LIGHT = 10;
 	/** How far the picture has moved up to somebody who is not quite near, and how far it should (0 to 1). */
 	private static float closer;
 	private static float closerBefore;

@@ -20,6 +20,8 @@ public final class Ring {
 	public static final Where SEAT = Where.map(690.5, 16.0, 377.8, 0.0F);
 	public static final Where BESIDE = Where.map(689.2, 16.5, 377.4, 0.0F);
 	public static final Where BEFORE = Where.map(688.8, 16.0, 373.4, -30.0F);
+	/** Whoever would rather stand has gone round him by the time he takes the helmet off. */
+	static final Where FACING = Where.map(688.9, 16.0, 380.0, -144.0F);
 	/** Where the blade lies then. */
 	static final Vec3 LIES = new Vec3(689.75, 16.5, 376.5);
 	private static final String[] PARTS = {"m5.ring", "m5.ring.lamps", "m5.ring.sit", "m5.ring.song", "m5.ring.face", "m5.ring.list", "m5.ring.tea"};

@@ -186,7 +186,7 @@ public final class Films5 {
 
 	/** He takes it off. Nobody says anything while he does. */
 	private static Film face() {
-		return Film.of("m5.face").stand(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).end(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).music("music.voyage_choir")
+		return Film.of("m5.face").stand(s -> Sit.sits(s) ? Ring.BESIDE : Ring.BEFORE).end(s -> Sit.sits(s) ? Ring.BESIDE : Ring.FACING).music("music.voyage_choir")
 				.shot(44, Point.at(692.5, 17.8, 380.3), Point.near("jorin", 0.0, 1.2, 0.0), Point.at(692.4, 17.7, 380.1), Point.near("jorin", 0.0, 1.25, 0.0)).fov(0.72)
 				.at(6, s -> with(s, "jorin", a -> a.act("handsup")))
 				.show(26, s -> s.sound("voyage.grate", Ring.SEAT.at(), 0.3F, 1.9F))
