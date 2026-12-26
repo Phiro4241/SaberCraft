@@ -99,7 +99,7 @@ public final class ActorView {
 
 		if (posture == Actor.Pose.SIT) {
 			// (Every seat is as high, for a child too.)
-			return com.phiro.sabercraft.client.voyage.figure.Moves.SEAT + height * 0.383;
+			return com.phiro.sabercraft.client.voyage.figure.Moves.SEAT + height * 0.44;
 		}
 
 		return height * switch (posture) {

@@ -135,7 +135,8 @@ final class FilmWatch {
 		HitResult under = client.level.clip(new ClipContext(at.add(0.0, 0.45, 0.0), at.add(0.0, -1.2, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, client.player));
 		double off = under.getType() == HitResult.Type.MISS ? 9.0 : at.y - under.getLocation().y;
 
-		if (Math.abs(off) > 0.22 && TOLD.add("settled " + actor.key() + Math.round(actor.x) + "/" + Math.round(actor.z))) {
+		// (A bench with a back is one box to the game: whoever sits on it is "in" it.)
+		if (Math.abs(off) > 0.22 && !(sits && off < -0.44) && actor.x != 0.0 && TOLD.add("settled " + actor.key() + Math.round(actor.x) + "/" + Math.round(actor.z))) {
 			SaberCraft.LOGGER.info("STANDS {} {} {}", actor.key(), off == 9.0 ? "over nothing" : String.format(Locale.ROOT, "%.2f off", off),
 					String.format(Locale.ROOT, "(%.2f %.2f %.2f, %s %s, %s, %.1f m)", actor.x, actor.y, actor.z, actor.pose, actor.act(), actor.model, actor.distance));
 		}
