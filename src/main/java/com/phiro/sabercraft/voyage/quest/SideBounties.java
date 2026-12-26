@@ -46,7 +46,10 @@ public final class SideBounties {
 
 		quest.stage("board")
 				.goal("@hesk")
-				.enter(s -> s.cast("hesk", "town.market.hesk").act("read").hold("datapad"))
+				.enter(s -> {
+					s.cast("hesk", "town.market.hesk").act("read").hold("datapad");
+					s.unset("tmp.s6.spoken");
+				})
 				.tick(s -> {
 					if (s.every("s6.tidy", 40)) {
 						tidy(s, 30.0);
