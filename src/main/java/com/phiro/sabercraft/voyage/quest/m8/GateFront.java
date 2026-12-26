@@ -196,12 +196,23 @@ final class GateFront {
 			boolean held = s.has("c2.barricades");
 			s.bark("marl", held ? "m8.land.held" : "m8.land.through");
 			s.after(56, () -> {
-				Fights.wave(s, "m8.g2", "storm", Night.wave(s, held ? 2 : 3), COME);
+				Fights.wave(s, "m8.g2", "storm", Night.wave(s, 2), COME);
 				Fights.wave(s, "m8.g2", "shock", 1, COME);
+				s.set("tmp.m8.through");
 			});
 		}
 
-		if (s.has("tmp.m8.second") && !s.has("tmp.m8.dying") && s.age() > 260 && Fights.cleared(s, "m8.g2") && Fights.alive(s, "m8.g1") == 0) {
+		// (Nothing in their way: a few more, but only when the first of them lie there.)
+		if (s.has("tmp.m8.through") && !s.has("tmp.m8.third") && Fights.alive(s, "m8.g2") <= 1) {
+			s.set("tmp.m8.third");
+			int more = s.has("c2.barricades") || Night.help(s) ? 0 : s.difficulty().ordinal();
+
+			if (more > 0) {
+				Fights.wave(s, "m8.g2", "storm", more, COME);
+			}
+		}
+
+		if (s.has("tmp.m8.third") && !s.has("tmp.m8.dying") && s.age() > 260 && Fights.cleared(s, "m8.g2") && Fights.alive(s, "m8.g1") == 0) {
 			s.set("tmp.m8.dying");
 			s.music("none");
 			s.after(46, () -> s.bark("marl", "m8.land.3"));
