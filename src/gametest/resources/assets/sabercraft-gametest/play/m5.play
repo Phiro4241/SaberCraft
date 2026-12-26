@@ -97,15 +97,15 @@ expect at:m5.cages
 at 652 21.3 302 0 0; wait 20
 hop cageA 652 304.8 27.95 28.2
 hop cageB 652 308 26.95 27.5
-hop cageB 652 310.9 31.7 32.4
+hop cageB 652 310.9 32.9 33.1
 hop cageC 652 314 30.95 31.5
-hop cageC 652 311 34.7 35.4
+hop cageC 652 311 35.3 35.5
 until at:m5.rise 10
 at 652 35 305 0 0
 hop cageB 652 308 34.35 34.8
-hop cageB 652 304.9 38.7 39.4
+hop cageB 652 304.9 39.3 39.5
 hop cageB 652 308 38.55 39.0
-hop cageB 652 310.9 42.7 43.4
+hop cageB 652 310.9 43.5 43.7
 hop cageC 652 314 42.2 42.7
 until at:m5.above 40
 heard; shot m5_above

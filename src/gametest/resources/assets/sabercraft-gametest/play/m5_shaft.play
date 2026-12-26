@@ -1,22 +1,22 @@
 # The way out of the depth by itself: down in time, up in three cages.
-# (Onto a cage while it rests at its lowest: whoever is late gets under it.)
+# (Onto a cage while it rests at its lowest, off it while it rests on top: whoever is late gets under something.)
 enter m5.cages c2.hale.saved,skills,m5.elin,m5.rusk,m5.rusk.out,m5.winch,c2.jorin.spoke,has.lamp
 lang de
 at 652 21.3 302 0 0; wait 20
 hop cageA 652 304.8 27.95 28.2
 hop cageB 652 308 26.95 27.5
 shot m5s_1
-hop cageB 652 310.9 31.7 32.4
+hop cageB 652 310.9 32.9 33.1
 hop cageC 652 314 30.95 31.5
 shot m5s_2
-hop cageC 652 311 34.7 35.4
+hop cageC 652 311 35.3 35.5
 until at:m5.rise 10
 at 652 35 305 0 0
 hop cageB 652 308 34.35 34.8
-hop cageB 652 304.9 38.7 39.4
+hop cageB 652 304.9 39.3 39.5
 shot m5s_3
 hop cageB 652 308 38.55 39.0
-hop cageB 652 310.9 42.7 43.4
+hop cageB 652 310.9 43.5 43.7
 hop cageC 652 314 42.2 42.7
 until at:m5.above 40
 heard; shot m5s_4
