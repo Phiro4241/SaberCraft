@@ -1,5 +1,5 @@
 # Side quest 6, English: one taken in after all, a beast let go, a helmet for a house, something smashed; logged out at bad moments; the fight lost once.
-enter - falcon.landed,has.speeder,seen.ride.speeder,skill.push,skill.pull,skill.leap,skill.lamplight,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.lamplight
+enter - falcon.landed,has.speeder,has.lamp,seen.ride.speeder,skill.push,skill.pull,skill.leap,skill.lamplight,hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.lamplight
 done m1 m2 m3
 loose on; quick window; lang en; wait 40; hour 11
 run start s6

@@ -17,7 +17,7 @@ public final class Boots {
 	private static final double[][] WAY = {{527.0, 51.5}, {520.1, 47.7}, {513.3, 44.0}, {507.5, 41.5}, {503.4, 37.9}, {499.4, 36.2}, {491.2, 34.5}, {480.5, 33.5}, {466.5, 33.5}, {452.5, 33.5}, {443.5, 33.0}, {439.4, 30.0}, {435.0, 27.2}};
 	/** Somebody else's, from the cold box to nowhere. */
 	private static final double[][] OTHER = {{503.6, 33.0}, {508.4, 29.6}, {514.4, 27.2}, {520.8, 26.4}};
-	private static final double STEP = 3.4;
+	private static final double STEP = 2.7;
 	private static final double SEEN = 30.0;
 	public static final Where PAINTS = Where.map(431.3, 66.0, 25.5, 178.0F);
 	static final Where DOCK = Where.map(328.4, 80.0, 230.0, 32.0F);
@@ -91,13 +91,44 @@ public final class Boots {
 			if (off < SEEN && s.actor(key) == null) {
 				// (Every few steps they stood still and turned round.)
 				float turned = i % 5 == 4 ? 150.0F : 0.0F;
-				Actor print = s.cast(key, "prop:w_lying:" + variant, new Where(Where.PLANET, ground(s, p[0], p[1]).add(0.0, 0.01, 0.0), (float) p[2] + turned));
+				double[] flat = flat(p[0], p[1]);
+				Actor print = s.cast(key, "prop:w_lying:" + variant, new Where(Where.PLANET, ground(s, flat[0], flat[1]).add(0.0, 0.01, 0.0), (float) p[2] + turned));
 				print.attentive = false;
 				print.name = "";
 			} else if (off > SEEN + 6.0 && s.actor(key) != null) {
 				s.dismiss(key);
 			}
 		}
+	}
+
+	/** A print is seen where the ground under all of it is level: the nearest such place. */
+	private static double[] flat(double x, double z) {
+		for (double far = 0.0; far < 1.5; far += 0.25) {
+			for (int k = 0; k < (far == 0.0 ? 1 : 12); k++) {
+				double px = x + Math.cos(k * Math.PI / 6.0) * far;
+				double pz = z + Math.sin(k * Math.PI / 6.0) * far;
+
+				if (level(px, pz)) {
+					return new double[] {px, pz};
+				}
+			}
+		}
+
+		return new double[] {x, z};
+	}
+
+	private static boolean level(double x, double z) {
+		double y = Ground.at(x, z);
+
+		for (int i = -1; i <= 1; i++) {
+			for (int j = -1; j <= 1; j++) {
+				if (Math.abs(Ground.at(x + i * 0.45, z + j * 0.45) - y) > 0.03) {
+					return false;
+				}
+			}
+		}
+
+		return true;
 	}
 
 	/** The nearest step of the trail before one, for whoever has lost it. */
