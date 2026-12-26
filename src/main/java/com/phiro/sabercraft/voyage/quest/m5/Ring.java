@@ -89,11 +89,27 @@ public final class Ring {
 		// or a quick listener would hear a part twice.)
 		if (s.talking() || s.filming() || s.has("tmp.hands")) {
 			s.timer("m5.quiet", part == 0 ? 1 : QUIET[part - 1]);
+			glances(s, jorin, part);
 			return;
 		}
 
 		if (far <= (part == 0 ? 7.2 : 9.0) && !s.timer("m5.quiet")) {
 			asks(s);
+		}
+	}
+
+	/** While they sit side by side he looks out into the ring; now and then, and more often without the helmet, at the player. */
+	private static void glances(VoyageSession s, Actor jorin, int part) {
+		if (part < 2 || !s.talking()) {
+			return;
+		}
+
+		long beat = s.time() / 56;
+
+		if (part >= 4 ? beat % 3 != 0 : beat % 4 == 0) {
+			jorin.lookAt(s.eye(), 5.0F, false);
+		} else {
+			jorin.lookAhead(4.0F);
 		}
 	}
 
