@@ -189,7 +189,8 @@ public final class VoyagePlay {
 			case "at" -> {
 				double x = number(words, 1, 0);
 				double z = number(words, 3, 0);
-				double y = words[2].startsWith("~") ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05 : number(words, 2, 0);
+				// (Layers lie up to one and a half blocks over the last whole block: whoever stood on that stood in the ground.)
+				double y = words[2].startsWith("~") ? Math.max(OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.05, com.phiro.sabercraft.voyage.Ground.at(x, z) + 0.05) : number(words, 2, 0);
 				this.server(s -> {
 					double floor = words[2].length() > 1 && words[2].startsWith("~") ? s.ways(Where.PLANET).floor(x, Double.parseDouble(words[2].substring(1)), z, 6.0) : Double.NaN;
 					Where there = Where.map(x, Double.isNaN(floor) ? y : floor, z, (float) number(words, 4, 0));
