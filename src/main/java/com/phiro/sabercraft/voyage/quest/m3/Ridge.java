@@ -117,7 +117,8 @@ public final class Ridge {
 	static void runs(VoyageSession s) {
 		Actor hale = s.actor("hale");
 		Where back = Where.of("wreck.ridge.back");
-		s.cast("m3.speeder", "speeder:7", back.plus(0.0, 0.45, 0.0)).attentive = false;
+		// (It stands as he will ride off.)
+		s.cast("m3.speeder", "speeder:7", back.plus(0.0, 0.45, 0.0).facing(Where.look(back.at(), Where.of("chase.m3.1").at()))).attentive = false;
 
 		if (hale != null) {
 			hale.hold("").act("");

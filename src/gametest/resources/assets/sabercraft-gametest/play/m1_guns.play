@@ -1,0 +1,44 @@
+# The opening from the menu's choice of the chapter, on foot and with the keys all the way: out of the bunk, to the cockpit,
+# up the ladder as one is told. Being up there is what starts the fight, once; also after leaving in between.
+enter - ch1.opt.prisoner,skill.echo
+lang de
+ui chapters
+ui press chapters
+ui press anew.2
+ui press ask.yes
+ui press ask.yes
+wait 3
+ui press say.a
+ui press say.b
+ui press say.a
+ui press level.hard
+wait 40; skip
+until at:m1.crew 20
+wait 20; shot o_bunk
+go 8.6 25.5; go 12.3 25.6; go 13.4 24.2; go 16.5 21.9; go 21 21.4; go 21 24.6
+look @mira; wait 3; click; wait 20; through 1 1 1
+expect m1.mira
+go 21 25.6; go 20.5 28.8; go 23.6 30.2
+look @kestrel; wait 3; click; wait 20; through 1 1 1
+expect m1.kestrel
+go 20.5 28.8; go 21 25.6; go 21 21.4; go 24.5 21.9; go 28 24.4; go 31.5 24; go 41 23.7; go 43.6 23.5
+look @dax; wait 3; click; wait 20; through 1 1 1
+until at:m1.front 10
+until film 20; wait 30; skip; wait 10; through 1 1 1
+until at:m1.guns 15
+wait 60; shot o_guns
+# The way to the ladder, and up.
+go 44 23.3; go 41 23.7; go 31.5 24; go 28 24.4; go 24.5 21.9; go 21 21.4; go 21 25.6; go 20.5 28.8
+look at 20.5 9.5 30.5; wait 3; shot o_ladder
+expect at:m1.guns, !tmp.manned
+hold w; wait 90; release w; where; shot o_top
+until at:m1.turret 4
+wait 40; shot o_turret
+expect at:m1.turret
+# Left in the middle of it: back in the fight. Lost: once more.
+quit; wait 40; again
+expect at:m1.turret
+wait 60; shot o_again
+fly auto on; wait 60; fly skip
+until at:m1.dive 60
+fly auto off

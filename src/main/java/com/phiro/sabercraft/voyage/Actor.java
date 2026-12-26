@@ -254,8 +254,9 @@ public final class Actor {
 		this.z = at.z;
 
 		if (track.smooth()) {
-			// (A ship in flight lies as it flies from the first moment on.)
+			// (A ship in flight lies as it flies from the first moment on, and flies on in the next.)
 			this.lie(track.way(0.0F, this.yaw));
+			this.trackAge = 1;
 		}
 
 		return this;
@@ -275,9 +276,16 @@ public final class Actor {
 
 	/** Where its track ends, at once (a film skipped). */
 	public void endRide() {
-		if (this.track != null) {
-			this.trackAge = this.track.length();
+		Track last = this.track;
+
+		if (last != null) {
+			this.trackAge = last.length();
 			this.rideOn();
+
+			if (this.track == last) {
+				this.track = null;
+				this.moved = 0.0F;
+			}
 		}
 	}
 
@@ -304,7 +312,8 @@ public final class Actor {
 			this.roll = Mth.approach(this.roll, way[2], 4.0F);
 		}
 
-		if (this.trackAge++ >= track.length()) {
+		// (A ship nobody waits for does not stop in the middle of the sky: it flies on, until it is gone.)
+		if (this.trackAge++ >= track.length() + (this.arrived == null ? track.beyond() : 0)) {
 			Runnable then = this.arrived;
 			this.track = null;
 			this.arrived = null;

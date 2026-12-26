@@ -14,8 +14,8 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>Two kinds: {@link #from} goes from point to point (a cage, a thrown thing, the traffic of the sky),
  * {@link #flight} is how a ship of the story flies: one smooth path through all points, its speed never
- * jumps, never turns back, and at both ends it flies on unless it is told to {@link #starts start} or to
- * {@link #stops stop}; the nose lies along the path, and it leans into its turns.
+ * jumps, never turns back, and at both ends it is in full flight unless it is told to {@link #starts start} or
+ * to {@link #stops stop}; the nose lies along the path, and it leans into its turns.
  */
 public final class Track {
 	private final List<Vec3> points = new ArrayList<>();
@@ -88,6 +88,11 @@ public final class Track {
 	/** Whether it is a ship's flight (the nose is where the path says from the first tick on). */
 	public boolean smooth() {
 		return this.flight;
+	}
+
+	/** How long it still flies on, straight ahead, when it has passed its last point and nothing else is to follow (ticks). */
+	public int beyond() {
+		return this.flight && !this.stops && this.points.size() > 1 ? 1200 : 0;
 	}
 
 	/** On to the next point in that many ticks. */
@@ -458,6 +463,11 @@ public final class Track {
 			} else {
 				double[] spot = this.spot(this.far(time));
 				at = this.place((int) spot[0], spot[1]);
+				double over = time - this.times[this.times.length - 1];
+
+				if (over > 0.0 && !this.track.stops) {
+					at = at.add(this.tangent((int) spot[0], spot[1]).normalize().scale(over * this.fast[this.fast.length - 1]));
+				}
 			}
 
 			double up = 0.0;

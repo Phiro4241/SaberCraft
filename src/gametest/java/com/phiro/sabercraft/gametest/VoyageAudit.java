@@ -29,13 +29,15 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.FlightRun;
 import com.phiro.sabercraft.voyage.Voyage;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Looks on while a script plays, whatever it plays: whether two people share one place, whether somebody at rest hangs in the
- * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}).
+ * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}), and at once
+ * what flies badly ({@link FlightRun}).
  */
 final class VoyageAudit {
 	private static final double NEAR = 48.0;
@@ -57,6 +59,7 @@ final class VoyageAudit {
 	static void begin() {
 		SEEN.clear();
 		TOLD.clear();
+		FlightRun.begin();
 		on = true;
 	}
 
@@ -66,11 +69,22 @@ final class VoyageAudit {
 	}
 
 	private static void tick(MinecraftServer server) {
-		if (!on || server.getTickCount() % EVERY != 0 || server.getPlayerList().getPlayers().isEmpty()) {
+		if (!on || server.getPlayerList().getPlayers().isEmpty()) {
 			return;
 		}
 
 		VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+		if (s != null) {
+			for (String fault : FlightRun.tick(s)) {
+				TOLD.put("flight " + fault, fault);
+				SaberCraft.LOGGER.warn("AUDIT {}", fault);
+			}
+		}
+
+		if (server.getTickCount() % EVERY != 0) {
+			return;
+		}
 
 		if (s == null || s.filming()) {
 			SEEN.clear();
