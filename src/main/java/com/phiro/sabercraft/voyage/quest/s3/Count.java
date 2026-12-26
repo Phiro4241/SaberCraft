@@ -37,6 +37,8 @@ final class Count {
 		boolean hidden;
 		boolean found;
 		boolean asked;
+		/** Where one was the tick before (NaN: nowhere yet). */
+		double before = Double.NaN;
 	}
 
 	private Count() {
@@ -105,11 +107,15 @@ final class Count {
 
 		Actor boy = s.actor("s3.kid." + BOY);
 
+		// (All one went past since the last tick: a slow server takes several steps at once.)
+		double came = Double.isNaN(row.before) || Math.abs(row.before - me.x) > 6.0 ? me.x : row.before;
+		row.before = me.x;
+
 		if (row.counting && !s.talking()) {
 			for (int i = 0; i <= BOY; i++) {
 				Actor kid = s.actor("s3.kid." + i);
 
-				if (kid == null || row.counted.contains(i) || i == BOY && row.hidden || Math.abs(kid.x - me.x) > 0.62 || Math.abs(kid.z - me.z) > 3.4) {
+				if (kid == null || row.counted.contains(i) || i == BOY && row.hidden || kid.x < Math.min(me.x, came) - 0.62 || kid.x > Math.max(me.x, came) + 0.62 || Math.abs(kid.z - me.z) > 3.4) {
 					continue;
 				}
 
