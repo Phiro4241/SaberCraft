@@ -292,7 +292,7 @@ final class Works {
 		c.prop("net_heap", 543.0, y, 442.4, 60, 0);
 		MistKit.lamp(c, "pole", 534.4, y, 428.6, -90, MistKit.AMBER);
 		MistKit.lamp(c, "pole", 538.6, y, 439.6, 90, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 529.6, y, 440.9, 0, MistKit.RED);
+		MistKit.lamp(c, "pole", 530.6, y, 441.4, 0, MistKit.RED);
 		MistKit.lamp(c, "pole", 544.4, y, 446.6, 180, MistKit.GREEN);
 		c.mark("mist.jetty", 537.4, y, 434.0, -90);
 		c.mark("mist.boat", 541.3, 74, 434.0, 0);
@@ -312,6 +312,13 @@ final class Works {
 		c.prop("mist_boat", x, HUNG, z, yaw, look);
 
 		for (int s = -1; s <= 1; s += 2) {
+			// (The deck reaches as far as they stand.)
+			int far = (int) Math.floor(x + (east ? -2.3 : 2.3));
+
+			for (int i = 0; i < 4 && c.open(far + (east ? -i : i), 75, (int) Math.floor(z + s * 2.3)); i++) {
+				c.set(far + (east ? -i : i), 75, (int) Math.floor(z + s * 2.3), OsmaraBlocks.BOATWOOD.topSlab());
+			}
+
 			c.prop("mist_davit", x + (east ? -2.3 : 2.3), 76, z + s * 2.3, east ? -90 : 90, s < 0 ? 0 : 1);
 		}
 	}

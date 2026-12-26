@@ -262,14 +262,14 @@ final class Field {
 
 	/** Each of them stands for somebody the sea kept: a family, looking out to where the water was. */
 	private static void people(Canvas c) {
+		c.prop("shells", 361.0, c.ground(361.0, 539.6, Y + 3), 539.6, 0, 1);
+		c.prop("candles_off", 360.6, c.ground(360.6, 544.6, Y + 3), 544.6, 0, 0);
 		double[][] at = {{356.4, 533.0, 0}, {357.6, 536.0, 1}, {358.6, 538.6, 5}, {359.4, 541.4, 2}, {359.8, 544.4, 4}, {359.4, 547.4, 6}, {358.4, 549.8, 3}, {361.6, 542.6, 11}};
 
 		for (int i = 0; i < at.length; i++) {
 			c.prop("flats_figure", at[i][0], c.ground(at[i][0], at[i][1], Y + 3), at[i][1], (float) (-90 + 6 * (3 - i) + 5 * Math.sin(i * 7)), (int) at[i][2] + 12 * i);
 		}
 
-		c.prop("shells", 361.0, c.ground(361.0, 539.6, Y + 3), 539.6, 0, 1);
-		c.prop("candles_off", 360.6, c.ground(360.6, 544.6, Y + 3), 544.6, 0, 0);
 		Building.light(c, 359.0, Y + 1.0, 550.6, 9);
 		c.mark("flats.people", 364.5, c.ground(364.5, 540.5), 540.5, 90);
 	}

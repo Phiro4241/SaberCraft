@@ -70,7 +70,7 @@ final class FortFit {
 		Works.light(c, 391, 109, 112, 11);
 		Building.lamp(c, "lamp_cage", 391.5, 108.4, 110.5, 0, 0);
 		Building.lamp(c, "lamp_cage", 386.5, 108.4, 114.5, 180, 1);
-		c.prop("fort_papers", 386.4, 107.4, 110.5, 0, 2);
+		c.prop("fort_papers", 385.9, 107.4, 110.5, 0, 2);
 		l.alarm(382.6, 109.4, 110.5, 0);
 	}
 

@@ -359,7 +359,14 @@ final class HomeThings {
 	}
 
 	/** Five small photographs in frames of all kinds, about 1.1 wide. */
+	/** Photos in frames on a wall; from variant 16 on a single one that stands on the floor and leans back. */
 	private static void photos(Kit k) {
+		if (k.v > 15) {
+			k.at(0, 0.17, 0.06, 0, -12, 0).mat(HomeTiles.PHOTOS).quarter(k.v & 3, -0.12, -0.138, 0.12, 0.138, 0.008);
+			k.mat(CommonTiles.BOARD_BROWN, HomeModels.wood(k, 20)).bev(-0.145, -0.163, -0.02, 0.145, 0.163, 0.007, 0.007, Kit.ALL).end();
+			return;
+		}
+
 		double[] x = {-0.42, -0.1, 0.24, 0.46, -0.3};
 		double[] y = {0.55, 0.62, 0.5, 0.82, 0.2};
 

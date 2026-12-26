@@ -425,21 +425,26 @@ final class CommonLamps {
 		int tone = new int[] {0xFFFFFFFF, 0xFFB8D8C8, 0xFFE0B090, 0xFFB0B8C8}[style % 4];
 
 		for (int layer = 0; layer < 2; layer++) {
-			double drop = layer == 0 ? 1.7 : 1.1;
-			double side = layer == 0 ? 0.12 : -0.14;
+			int which = layer;
 			k.mat(layer == 0 ? CommonTiles.NET_TORN : CommonTiles.NET, Kit.shade(tone, layer == 0 ? 1.0 : 0.85)).both(true);
-			k.surface(na, 4, (s, t) -> {
-				Vector3f top = hang(k, 0.05 + s * 0.9, slack);
-				double d = drop * (0.75 + 0.25 * Math.sin(s * 7 + style * 2 + side * 4));
-				return Kit.p(top.x + 0.1 * Math.sin(t * 3 + s * 5) * t, top.y - d * t, side * Math.min(1, t * 3) + 0.12 * Math.sin(s * 11 + t * 2) * t);
-			});
+			k.surface(na, 4, (s, t) -> net(k, which, s, t));
 			k.both(false);
 		}
 
+		// Floats, tied into its meshes.
 		for (int i = 0; i < l * 0.8; i++) {
-			Vector3f p = hang(k, 0.1 + 0.8 * k.r(i), slack);
-			k.mat(CommonTiles.PAINT, new int[] {Kit.ORANGE, Kit.SALT, Kit.OCHRE}[i % 3]).ball(p.x, p.y - 0.15 - k.r(i + 30) * 0.8, 0.14, 0.06, 6, 4);
+			Vector3f p = net(k, 0, 0.06 + 0.88 * k.r(i), 0.1 + 0.6 * k.r(i + 30));
+			k.mat(CommonTiles.PAINT, new int[] {Kit.ORANGE, Kit.SALT, Kit.OCHRE}[i % 3]).ball(p.x, p.y, p.z + 0.03, 0.06, 6, 4);
 		}
+	}
+
+	/** A point of the net on the line: {@code s} along it, {@code t} down. */
+	private static Vector3f net(Kit k, int layer, double s, double t) {
+		double drop = layer == 0 ? 1.7 : 1.1;
+		double side = layer == 0 ? 0.12 : -0.14;
+		Vector3f top = hang(k, 0.05 + s * 0.9, 0.05);
+		double d = drop * (0.75 + 0.25 * Math.sin(s * 7 + CommonProps.spanStyle(k.v) * 2 + side * 4));
+		return Kit.p(top.x + 0.1 * Math.sin(t * 3 + s * 5) * t, top.y - d * t, side * Math.min(1, t * 3) + 0.12 * Math.sin(s * 11 + t * 2) * t);
 	}
 
 	// --- Signs and pictures ----------------------------------------------------------------------------

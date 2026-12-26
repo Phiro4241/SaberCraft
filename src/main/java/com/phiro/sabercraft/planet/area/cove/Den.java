@@ -306,7 +306,7 @@ public final class Den {
 		c.prop("cove_rags", 95.6, 89.4, 481.5, -12, 2);
 		c.prop("cove_rags_short", 82.5, 91.0, 481.5, 0, 3);
 		c.prop("cove_rags_short", 90.5, 91.0, 481.5, 0, 4);
-		c.prop("cove_rags_short", 86.5, 91.4, 483.05, 0, 6);
+		c.prop("cove_rags_short", 86.5, 91.4, 482.0, 0, 6);
 		Building.lamp(c, "landing_post", 78.6, c.ground(78.6, 470.5, 79), 470.5, 0, 0);
 		Building.lamp(c, "landing_post", 95.4, c.ground(95.4, 472.5, 80), 472.5, 0, 1);
 		c.mark("cove.pad.out", 86.5, c.ground(86.5, 508.5), 508.5, 0);
@@ -355,7 +355,7 @@ public final class Den {
 
 		// Birds everywhere: whoever came here painted one.
 		wall(c, "cove_birds", 79.5, Y + 2.6, 438.5, Direction.NORTH, 2);
-		wall(c, "cove_birds", 71.5, Y + 2.0, 442.5, Direction.WEST, 4);
+		wall(c, "cove_birds", 71.5, Y + 2.0, 442.6, Direction.WEST, 3);
 		wall(c, "cove_tally", 86.6, Y + 1.3, 440.5, Direction.NORTH, 1);
 		wall(c, "lamp_cage", 80.5, Y + 2.2, 438.5, Direction.NORTH, 3);
 		wall(c, "drawings", 84.6, Y + 1.6, 440.5, Direction.EAST, 2);

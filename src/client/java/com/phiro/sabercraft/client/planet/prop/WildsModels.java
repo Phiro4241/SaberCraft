@@ -334,10 +334,11 @@ final class WildsModels {
 			}
 
 			int c = Kit.shade(CORAL[Math.floorMod(k.v / 3 + i / 2, 5)], 0.92 + 0.14 * k.r(i + 13));
-			k.at(x, k.low(x, z, 0.2) - 0.06, z, 90 + 30 * (k.r(i + 17) - 0.5)).mat(WildsTiles.FAN, c).both(true).scale(0);
+			// (Its stalk, which is behind the middle of the bow, stands on that spot.)
+			k.at(x, k.low(x, z, 0.2) - 0.06, z, 90 + 30 * (k.r(i + 17) - 0.5)).at(0, 0, -bow * 1.2).mat(WildsTiles.FAN, c).both(true).scale(0);
 			k.surface(4, 1, (a, b) -> Kit.p((a - 0.5) * s, s * 0.98 * (1 - b), bow * Math.sin(a * Math.PI) * (b < 0.5 ? 0.5 : 1.2)));
 			k.both(false).mat(WildsTiles.KNOBS, Kit.shade(c, 0.85)).scale(0.4).bar(0, -0.1, bow * 1.2, 0, 0.2 * s, bow * 1.15, 0.05 * s, 0.015, 4);
-			k.end();
+			k.end().end();
 		}
 	}
 

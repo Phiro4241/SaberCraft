@@ -214,8 +214,8 @@ final class DuskHeart {
 		at(c, "dusk_low_table", 345.0, 8.2, y, 0, 1);
 		at(c, "dusk_lamp", 116.0, 9.8, y, 0, 0);
 		Building.light(c, Plans.x(116.0, 9.8), y + 2, Plans.z(116.0, 9.8), 11);
-		// A small frame on the sill beside her chair, turned to the wall.
-		c.prop("photos", X - 4.8, y + 0.9, Z + 10.4, 200.0F, 3);
+		// A small frame on the floor by the window, turned to the wall.
+		c.prop("photos", X - 4.8, y, Z + 10.8, 8.0F, 19);
 		c.prop("dusk_waves", X + 5.8, y + 0.9, Z - 9.4, -30.0F);
 		// Steps from the deck to the door.
 		Soft.way(c, X, Z, 47.6, 10.6, 12.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.full());
@@ -350,7 +350,7 @@ final class DuskHeart {
 		c.prop("dusk_wheelchair", 708.6, y, 97.4, 160.0F);
 		c.prop("container", 703.0, y, 93.6, 0.0F, 0);
 		c.prop("fuel_tank", 711.4, y, 98.4, 90.0F, 1);
-		c.prop("fort_papers", 709.6, y + 0.92, 88.8, 10.0F, 0);
+		c.prop("fort_papers", 711.2, y + 1.5, 88.5, 0.0F, 0);
 	}
 
 	private static void drain(Canvas c, Lamps lamps) {

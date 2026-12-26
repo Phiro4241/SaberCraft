@@ -183,12 +183,13 @@ public final class Boats {
 		b.white().fit(ShipsTiles.ROPE);
 
 		for (int i = 0; i < 3; i++) {
-			b.ring(-0.55F, 0.36F + i * 0.045F, 1.32F, 0.10F, 0.26F - i * 0.03F, 10, true);
+			b.ring(-0.55F, 0.35F + i * 0.03F, 1.32F, 0.10F, 0.26F - i * 0.03F, 10, true);
 		}
 
 		// A boathook in its rests, a bell.
 		b.fit(ShipsTiles.PLANK).pipe(0.022F, 5, 0.92F, 0.82F, -1.9F, 0.98F, 0.80F, 0.9F);
 		b.fit(ShipsTiles.BRASS).pipe(0.018F, 4, 0.98F, 0.80F, 0.9F, 0.98F, 0.80F, 1.08F, 0.98F, 0.92F, 1.12F);
+		b.pipe(0.014F, 4, 0.0F, 1.62F, 1.71F, 0.18F, 1.6F, 1.72F, 0.18F, 1.55F, 1.72F);
 		b.can(new Vector3f(0.18F, 1.56F, 1.72F), new Vector3f(0.0F, -0.15F, 0.0F), 0.03F, 0.09F, 8, 1.0F, true, false);
 	}
 

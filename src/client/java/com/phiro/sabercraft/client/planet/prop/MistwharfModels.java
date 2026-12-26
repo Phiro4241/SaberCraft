@@ -107,7 +107,7 @@ final class MistwharfModels {
 			switch (k.pick(31, 0, 1, 2, 3, 4, 4, 4)) {
 				case 0 -> {
 					k.mat(HarbourTiles.GLASS_PORT, Kit.mix(LAMPS[k.pick(32, 0, 1, 2, 3, 4)], 0xFFFFFFFF, 0.45)).ball(x, 0.62, z + 0.12, 0.14, 9, 6);
-					k.mat(CommonTiles.ROPE).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 0).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 2).bar(x, 0.76, z + 0.1, x, 0.98, z, 0.012, 0.012, 3);
+					k.mat(CommonTiles.ROPE).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 0).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 2).bar(x, 0.66, z, x, 1.02, z, 0.012, 0.012, 3);
 				}
 				case 1 -> k.mat(CommonTiles.CANVAS, k.pick(33, Kit.CLOTHS)).both(true).surface(3, 4, (s, t) -> Kit.p(x - 0.3 + 0.6 * s, t < 0.4 ? 0.7 + 0.32 * t / 0.4 : 1.02 - 0.53 * (t - 0.4) / 0.6, z + (t < 0.4 ? 0.065 - 0.05 * t : -0.05) + 0.015 * Math.sin(s * 9 + t * 2)))
 						.both(false);

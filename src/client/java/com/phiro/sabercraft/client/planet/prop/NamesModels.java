@@ -713,7 +713,10 @@ final class NamesModels {
 		k.mat(CommonTiles.WOOD_BROWN).bar(0, bow.y - 0.05, bow.z - 0.3, 0, bow.y + 0.42, bow.z + 0.85, 0.03, 0.014, 5);
 		k.mat(CommonTiles.ROPE).bar(0, bow.y + 0.42, bow.z + 0.85, 0, 3.7, 1.06, 0.006, 0.006, 3).bar(0, 4.0, 0.08, 0, 2.6, 1.06, 0.006, 0.006, 3).bar(0, 3.2, -0.9, 0, 2.2, 0.1, 0.006, 0.006, 3);
 		k.mat(CommonTiles.CANVAS, 0xFFF0E6D0).both(true);
-		k.b.quad(Kit.p(0, 3.2, 1.35), Kit.p(0.12, 1.5, 1.4), Kit.p(0.06, bow.y + 0.4, bow.z + 0.6), Kit.p(0, 2.2, 1.95), 0, 0, 0, 1, 1, 1, 0.6F, 0.4F);
+		// (Its fore edge runs along the stay from the bowsprit to the mast.)
+		double sy = bow.y + 0.42;
+		double sz = bow.z + 0.85;
+		k.b.quad(Kit.p(0, sy + 0.9 * (3.7 - sy), sz + 0.9 * (1.06 - sz)), Kit.p(0.12, 1.5, 1.4), Kit.p(0, sy + 0.12 * (3.7 - sy), sz + 0.12 * (1.06 - sz)), Kit.p(0, sy + 0.5 * (3.7 - sy), sz + 0.5 * (1.06 - sz)), 0, 0, 0, 1, 1, 1, 0.6F, 0.4F);
 		k.both(false);
 		k.mat(HarbourTiles.BRONZE).ball(0, bow.y - 0.02, bow.z + 0.06, 0.07, 0.13, 0.07, 6, 4, -90, 90);
 		// The cords.
