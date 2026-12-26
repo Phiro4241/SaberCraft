@@ -1581,7 +1581,7 @@ public final class VoyagePlay {
 	}
 
 	private void skip() {
-		// (A few cannot be skipped the first time.)
+		// (A few ask once more the first time.)
 		int most = this.context.computeOnClient(client -> FilmPlayer.running() && !FilmPlayer.skipsForTest() ? FilmPlayer.filmForTest().length() * 2 : 0) + 400;
 
 		for (int i = 0; i < most && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
@@ -1797,6 +1797,11 @@ public final class VoyagePlay {
 	private boolean test(String cond) {
 		if (cond.startsWith("spot:")) {
 			return this.compute(s -> s.spot(cond.substring(5)) != null);
+		}
+
+		// A film runs (or not).
+		if (cond.equals("film") || cond.equals("!film")) {
+			return this.context.computeOnClient(client -> FilmPlayer.running()) == cond.equals("film");
 		}
 
 		if (cond.startsWith("up:")) {

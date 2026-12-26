@@ -155,7 +155,7 @@ public final class Endings {
 		return Film.of("m10." + how + (elin ? ".elin" : ".wenna"))
 				.stand(s -> EDGE)
 				.end(s -> EDGE)
-				.unskippable();
+				.great();
 	}
 
 	/** Water comes in, the crack in the vault is bright, and the great one goes back down. */

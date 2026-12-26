@@ -194,7 +194,7 @@ final class Taken {
 
 	/** Hand in hand, she on the side of the houses. What sat gets up and goes with them. */
 	static Film goesChild() {
-		Film film = Film.of("m8.goes.elin").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").unskippable();
+		Film film = Film.of("m8.goes.elin").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").great();
 		film.shot(104, Point.at(336.9, 87.0, 264.2), Point.at(339.3, 87.0, 263.8), Point.at(337.1, 87.0, 264.1), Point.at(339.3, 87.0, 263.8)).fov(0.7).without()
 				.at(0, s -> {
 					with(s, "elin", elin -> {
@@ -233,7 +233,7 @@ final class Taken {
 
 	/** She goes beside him, because she knows the way. */
 	static Film goesWoman() {
-		Film film = Film.of("m8.goes.wenna").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").unskippable();
+		Film film = Film.of("m8.goes.wenna").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell").great();
 		film.shot(110, Point.at(336.9, 87.5, 264.2), Point.at(339.3, 87.5, 263.8), Point.at(337.1, 87.5, 264.1), Point.at(339.3, 87.5, 263.8)).fov(0.76).without()
 				.at(0, s -> {
 					with(s, "wenna", wenna -> {

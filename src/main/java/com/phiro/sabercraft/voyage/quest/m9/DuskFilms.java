@@ -180,7 +180,7 @@ public final class DuskFilms {
 				.stand(s -> Where.map(669.4, 158.0, 71.4, 175.0F))
 				.end(s -> Where.map(669.2, 158.0, 70.4, 150.0F))
 				.music("music.voyage_thorne")
-				.unskippable()
+				.great()
 				.shot(84, Point.at(661.4, 159.5, 69.6), Point.at(667.6, 159.2, 72.4), Point.at(661.8, 159.6, 68.4), Point.at(668.0, 159.4, 68.6))
 				.fadeIn(8)
 				.at(0, s -> {

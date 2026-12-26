@@ -316,7 +316,7 @@ public final class RingFilms {
 				.stand(s -> Where.map(X, 16.0, 359.6, 0.0F))
 				.end(s -> Where.map(X, 16.0, 357.4, 0.0F))
 				.music("none")
-				.unskippable()
+				.great()
 				.shot(76, Point.at(687.7, 17.3, 361.0), Point.at(690.5, 17.4, 360.6), Point.at(688.1, 17.35, 360.8), Point.at(690.5, 17.45, 360.6))
 				.fov(0.8)
 				.at(0, s -> {
@@ -397,7 +397,7 @@ public final class RingFilms {
 				.stand(s -> Where.map(X, 16.0, 359.0, 0.0F))
 				.end(s -> Where.map(X, 16.0, 355.6, 0.0F))
 				.music("none")
-				.unskippable()
+				.great()
 				.shot(128, Point.at(692.3, 16.5, 356.9), Point.at(690.3, 17.4, 361.6), Point.at(692.1, 16.6, 357.2), Point.at(690.3, 17.4, 361.6))
 				.fov(0.86).grey(0.3).free()
 				.at(0, s -> {
@@ -496,7 +496,7 @@ public final class RingFilms {
 				.stand(s -> Where.map(687.9, 16.0, 366.5, 0.0F))
 				.end(s -> Where.map(X, 16.0, 356.0, 0.0F))
 				.music("none")
-				.unskippable()
+				.great()
 				.shot(96, Point.at(690.5, 21.5, 352.0), Point.at(690.5, 15.0, 386.0), Point.at(690.5, 21.0, 356.0), Point.at(690.5, 13.0, 390.0))
 				.free()
 				.at(0, s -> {
@@ -604,7 +604,7 @@ public final class RingFilms {
 				.stand(s -> Where.map(686.0, 16.0, 384.2, 20.0F))
 				.end(s -> Where.map(684.6, 16.0, 387.4, 25.0F))
 				.music("none")
-				.unskippable()
+				.great()
 				.shot(58, Point.at(692.4, 18.2, 386.4), Point.at(684.4, 16.6, 390.0), Point.at(692.0, 18.0, 387.0), Point.at(683.6, 16.6, 391.2))
 				.free()
 				.at(0, s -> {

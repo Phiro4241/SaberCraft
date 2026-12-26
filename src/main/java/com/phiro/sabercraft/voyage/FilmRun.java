@@ -47,7 +47,7 @@ final class FilmRun {
 		this.session.dirty = true;
 	}
 
-	/** Whether it may be skipped: a few only once they have been seen. */
+	/** Whether one press skips it: a few ask once more until they have been seen. */
 	boolean skips() {
 		return this.film.skips || this.session.has("film." + this.film.id);
 	}

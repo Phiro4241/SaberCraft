@@ -167,7 +167,7 @@ final class LastBell {
 
 	/** The eighth stroke, together; then the tower goes, and a new rope does not. */
 	static Film both() {
-		Film film = Film.of("m8.both").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").unskippable();
+		Film film = Film.of("m8.both").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").great();
 		film.shot(76, Point.at(272.0, 114.0, 272.0), Point.at(263.0, 109.6, 250.0), Point.at(271.2, 113.4, 269.4), Point.at(263.0, 110.2, 250.0)).fov(0.8).without()
 				.show(26, s -> rings(s, 1.0F));
 		film.shot(54, Point.at(254.2, 110.8, 255.2), Point.at(262.6, 112.0, 250.5), Point.at(254.6, 110.9, 254.8), Point.at(262.6, 112.1, 250.5)).fov(0.7).without().shake(0.35)
@@ -193,7 +193,7 @@ final class LastBell {
 
 	/** The player is down; he is not. Everybody in the town counts along. */
 	static Film alone() {
-		Film film = Film.of("m8.alone").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").unskippable();
+		Film film = Film.of("m8.alone").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").great();
 		film.shot(90, Point.at(278.2, 88.1, 237.6), Point.at(265.5, 99.0, 247.5), Point.at(277.8, 88.1, 237.9), Point.at(265.5, 101.0, 247.5)).fov(0.9).without()
 				.at(0, s -> people(s));
 		film.shot(96, Point.at(260.2, 107.0, 247.0), Point.at(261.8, 106.6, 251.0), Point.at(260.35, 106.95, 247.4), Point.at(261.7, 106.6, 251.0)).fov(0.8).without()

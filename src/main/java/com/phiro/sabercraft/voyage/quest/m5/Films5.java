@@ -157,7 +157,7 @@ public final class Films5 {
 
 	/** Two seconds. */
 	private static Film disarm() {
-		return Film.of("m5.disarm").stand(s -> Where.map(690.0, 16.0, 374.3, -10.0F)).end(s -> Ring.BEFORE).music("none").unskippable()
+		return Film.of("m5.disarm").stand(s -> Where.map(690.0, 16.0, 374.3, -10.0F)).end(s -> Ring.BEFORE).music("none").great()
 				.shot(13, Point.at(687.0, 18.2, 373.0), Point.at(690.4, 17.5, 376.2)).fov(0.86)
 				.at(0, s -> {
 					Kit.hands(s, true);

@@ -1964,7 +1964,7 @@ public final class VoyageSession {
 				}
 			}
 			case "film.skip" -> {
-				if (this.film != null && this.film.film.id.equals(text) && this.film.skips()) {
+				if (this.film != null && this.film.film.id.equals(text)) {
 					this.film.skip();
 				}
 			}

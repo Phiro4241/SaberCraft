@@ -85,7 +85,7 @@ public final class Film {
 	private @Nullable Function<VoyageSession, Where> end;
 	/** The music during the film (null: what plays goes on; {@code none}: silence). */
 	public @Nullable String music;
-	/** Whether it may be skipped (if not: only by somebody who has seen it before). */
+	/** Whether one press of the key skips it (if not, it asks once more until it has been seen). */
 	public boolean skips = true;
 	/** The player has the blade put away in it, however they came. */
 	public boolean sheathed;
@@ -125,7 +125,8 @@ public final class Film {
 		return this;
 	}
 
-	public Film unskippable() {
+	/** One of the great moments: the first time, one press of the key alone does not skip it. */
+	public Film great() {
 		this.skips = false;
 		return this;
 	}

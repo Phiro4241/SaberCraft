@@ -47,7 +47,12 @@ public final class FilmPlayer {
 	private static int afterglow;
 	private static boolean hudHidden;
 	private static boolean skipped;
+	/** Whether one press is enough to skip it (the great moments ask once more, or a jump too many ends them). */
 	private static boolean skips;
+	/** When the first press came that is not enough, and whether the key was let go since. */
+	private static int askedAt;
+	private static boolean letGo;
+	private static final int ASKS = 70;
 	private static int lastShot = -1;
 
 	private FilmPlayer() {
@@ -83,6 +88,8 @@ public final class FilmPlayer {
 		running = false;
 		skipped = false;
 		skips = may;
+		askedAt = -ASKS;
+		letGo = false;
 		age = 0;
 		waited = 0;
 		lastShot = -1;
@@ -367,9 +374,14 @@ public final class FilmPlayer {
 		@Override
 		public boolean keyPressed(KeyEvent event) {
 			// Only Space and Escape skip; nothing else does anything here.
-			if (film != null && running && age >= SKIP_AFTER && skips && !skipped && StoryKeys.skipsFilm(event)) {
-				skipped = true;
-				VoyageClient.send("film.skip", film.id);
+			if (film != null && running && age >= SKIP_AFTER && !skipped && StoryKeys.skipsFilm(event)) {
+				if (skips || letGo && age - askedAt < ASKS) {
+					skipped = true;
+					VoyageClient.send("film.skip", film.id);
+				} else if (age - askedAt >= ASKS) {
+					askedAt = age;
+					letGo = false;
+				}
 			}
 
 			return true;
@@ -377,6 +389,7 @@ public final class FilmPlayer {
 
 		@Override
 		public boolean keyReleased(KeyEvent event) {
+			letGo |= StoryKeys.skipsFilm(event);
 			return true;
 		}
 
@@ -481,9 +494,12 @@ public final class FilmPlayer {
 				}
 			}
 
-			if (skips && t >= SKIP_AFTER && t < 130.0F) {
-				int alpha = Math.round(Mth.clamp(Math.min(t - SKIP_AFTER, 130.0F - t) / 10.0F, 0.0F, 1.0F) * 150.0F);
-				Component skip = Component.translatable("sabercraft.story.film.skip");
+			float from = skips ? SKIP_AFTER : askedAt;
+			float until = skips ? 130.0F : askedAt + ASKS;
+
+			if (!skipped && t >= from && t < until) {
+				int alpha = Math.round(Mth.clamp(Math.min(t - from, until - t) / (skips ? 10.0F : 4.0F), 0.0F, 1.0F) * (skips ? 150.0F : 220.0F));
+				Component skip = Component.translatable(skips ? "sabercraft.story.film.skip" : "sabercraft.story.film.skip.again");
 				graphics.text(this.font, skip, this.width - this.font.width(skip) - 8, bar / 2 - 4, Math.max(4, alpha) << 24 | 0xB8C0CC);
 			}
 		}
