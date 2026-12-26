@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.story.StoryDifficulty;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
@@ -12,6 +13,7 @@ import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Mate;
 import com.phiro.sabercraft.voyage.force.Movable;
 
 /**
@@ -66,7 +68,7 @@ final class TowerFront {
 		Actor vosk = Fights.foe(s, "m8.vosk", "officer", "officer:2", Where.map(271.6, 87.0, 248.4, -90.0F));
 		vosk.named("who.m8.officer");
 		Fights.group(vosk, "m8.t");
-		Fights.tough(vosk, 1.6F, 1.0F);
+		Fights.tough(vosk, Night.help(s) ? 1.2F : 1.6F, 1.0F);
 		// (He sends the others first.)
 		Fights.calm(vosk);
 		// (They still have their backs turned.)
@@ -82,21 +84,49 @@ final class TowerFront {
 			s.bark("kestrel", "m8.tower.2");
 			s.hint("hint.m8.well");
 		});
-		s.after(240, () -> {
-			Movable last = Force.movable(s, "m8.charge.b");
+	}
 
-			if (last != null && !last.placed()) {
-				Vec3 at = last.actor.pos();
-				Companions.task(s, "kestrel", new Where(Where.PLANET, at.add(1.1, 0.0, 0.2), 90.0F), "repair", s.difficulty().ordinal() == 0 ? 160 : 260, () -> {
-					Movable charge = Force.movable(s, "m8.charge.b");
+	/**
+	 * Kestrel sees to the last of them by herself, and then to the others as well, one after the other,
+	 * once there is nobody left who shoots at her (or it has gone wrong here before).
+	 */
+	private static void works(VoyageSession s) {
+		Mate kestrel = Companions.mate(s, "kestrel");
 
-					if (charge != null && !s.has("tmp.m8.gone.b")) {
-						s.set("tmp.m8.gone.b");
-						charge.actor.look = "prop:canisters";
-						s.sound("voyage.game_ok", charge.actor.pos(), 1.4F, 1.0F);
-						s.bark("kestrel", "m8.tower.3");
-					}
-				});
+		if (s.age() < 240 || kestrel != null && kestrel.busy()) {
+			return;
+		}
+
+		Charge next = null;
+
+		for (Charge charge : charges(s)) {
+			Movable movable = Force.movable(s, "m8.charge." + charge.id);
+
+			if (movable != null && !movable.held() && !movable.placed() && !s.has("tmp.m8.gone." + charge.id)
+					&& (charge.id.equals("b") || next == null && (Night.help(s) || Fights.alive(s, "m8.t") == 0))) {
+				next = charge;
+			}
+		}
+
+		if (next == null) {
+			return;
+		}
+
+		Charge charge = next;
+		Vec3 at = Force.movable(s, "m8.charge." + charge.id).actor.pos();
+		Companions.task(s, "kestrel", new Where(Where.PLANET, at.add(1.1, 0.0, 0.2), 90.0F), "repair", s.difficulty() == StoryDifficulty.EASY ? 160 : 260, () -> {
+			Movable movable = Force.movable(s, "m8.charge." + charge.id);
+
+			// (Somebody has carried it off from under her hands: then it is in good hands.)
+			if (movable == null || movable.held() || movable.actor.pos().distanceTo(at) > 2.0 || s.has("tmp.m8.gone." + charge.id)) {
+				return;
+			}
+
+			s.set("tmp.m8.gone." + charge.id);
+			s.sound("voyage.game_ok", movable.actor.pos(), 1.4F, 1.0F);
+
+			if (s.add("tmp.m8.off", 1) == 1) {
+				s.bark("kestrel", "m8.tower.3");
 			}
 		});
 	}
@@ -150,6 +180,8 @@ final class TowerFront {
 			s.sound("voyage.flight_blast", WELL.at().add(0.0, -4.0, 0.0), 2.4F, 0.6F);
 			s.effect("dust", WELL.at().add(0.0, 1.6, 0.0), 3.0);
 			s.shake(0.5, 18);
+			// (Everybody has to look at that first.)
+			Fights.truce(s, 45);
 		});
 	}
 
@@ -207,6 +239,7 @@ final class TowerFront {
 		}
 
 		carried(s);
+		works(s);
 
 		Actor vosk = s.actor("m8.vosk");
 

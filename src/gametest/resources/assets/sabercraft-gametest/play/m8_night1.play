@@ -30,7 +30,7 @@ at 260.6 91 241.4; wait 16; use light.town.lamp.6; until m8.relit.6 8; bot 4 at:
 until at:m8.tower 40
 wait 20; shot night1_tower1
 at 272.6 87.0 243.0 42.7 17.6; look @m8.charge.a; wait 6; hold j; wait 14; at 275.2 87.0 241.2 -157.9 16.5; until tmp.m8.gone.a 6; release
-fight 180 tmp.m8.word; tally; until tmp.m8.word 5; talking 12; wait 6; shot night1_vosk
+fight 300 tmp.m8.word; tally; until tmp.m8.word 5; talking 12; wait 6; shot night1_vosk
 through 1 1 1; wait 60; shot night1_tower2; until at:m8.rope 30
 at 291.4 86 267.2 0 5; talking 10; wait 6; shot night1_rope1
 through 1 1 1; until tmp.m8.go 5

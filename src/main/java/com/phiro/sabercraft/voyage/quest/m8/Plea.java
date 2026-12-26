@@ -7,6 +7,7 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Jaw;
 
 /**
  * Phase 34: somebody in the fog with the creatures after them. They call; whoever drives the
@@ -72,6 +73,15 @@ final class Plea {
 
 		if (s.every(plea.key() + ".calls", 150) && s.count("tmp.called." + plea.id) < 3 && s.add("tmp.called." + plea.id, 1) > 1) {
 			s.overhear(who.key, "m8.call." + plea.id + ".2");
+		}
+
+		if (s.every(plea.key() + ".back", 30)) {
+			// (Whoever is chased off by a stroke comes back as soon as nobody stands in between.)
+			for (Actor jaw : s.around(who.pos(), 30.0)) {
+				if (jaw.key.startsWith(plea.key() + ".jaws") && !jaw.down() && jaw.brain instanceof Jaw brain && brain.prey() == null && !s.near(jaw.pos(), 11.0)) {
+					Fights.prey(jaw, who);
+				}
+			}
 		}
 
 		boolean near = false;
