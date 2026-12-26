@@ -20,7 +20,7 @@ public final class Nodes {
 	/** How long an arc glows before it strikes, how wide it is, what it costs. */
 	private static final int WARNS = 24;
 	private static final double WIDE = 2.9;
-	private static final float HURTS = 5.0F;
+	private static final float HURTS = 4.0F;
 	private static final int[] STEP = {26, 23, 20, 18, 16};
 
 	private static final class Ring {
@@ -163,6 +163,8 @@ public final class Nodes {
 
 		if (Math.hypot(me.x - at.x, me.z - at.z) < WIDE && Math.abs(me.y - at.y) < 3.0 && !Blow.evading(s)) {
 			Blow.hurt(s, at, HURTS * s.difficulty().bossDamage, 0.5);
+			// (One stroke is enough to learn from: the next comes later.)
+			s.data(Ring.class, Ring::new).next += 26;
 			s.shake(0.8, 10);
 		}
 
