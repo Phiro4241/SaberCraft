@@ -114,6 +114,7 @@ public final class VoyagePlay {
 	private final java.util.Set<String> noted = new java.util.HashSet<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
 	private boolean loose;
+	private boolean aside;
 	/** The difficulty this script asked for, for every beginning from there on. */
 	private String difficulty = "normal";
 	/** The window is small but for the pictures. */
@@ -454,11 +455,22 @@ public final class VoyagePlay {
 				}
 			}
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
-			case "quit" -> this.server(s -> Voyage.leave(s.player()));
+			case "quit" -> this.server(s -> {
+				// (A script that only plays something on the side: no main mission is to begin when it comes back.)
+				this.aside = !s.progress().finished && s.progress().quests.entrySet().stream().allMatch(quest -> quest.getValue().equals("done") || !quest.getKey().startsWith("m"));
+				s.progress().finished |= this.aside;
+				Voyage.leave(s.player());
+			});
 			case "loose" -> this.loose = first.equals("on");
 			case "again" -> {
 				this.host.runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
 				this.context.waitTicks(10);
+
+				if (this.aside) {
+					this.aside = false;
+					this.server(s -> s.progress().finished = false);
+				}
+
 				this.loaded();
 			}
 			case "monkey" -> this.monkey((int) (number(words, 1, 8.0) * 20.0), (long) number(words, 2, 1.0));
