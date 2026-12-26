@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.voyage.ActorScene;
@@ -22,6 +23,8 @@ public final class CraftFeel {
 	/** The lift the player stands on (its number, 0: none) and how high it was a tick ago. */
 	private static int lift;
 	private static double high;
+	/** Half as wide as the floor of a lift. */
+	private static final double FLOOR = 2.0;
 	/** Where every ship and lift was a tick ago. */
 	private static final Map<Integer, Vec3> BEFORE = new HashMap<>();
 	private static final Map<Integer, RideSound> VOICES = new HashMap<>();
@@ -109,6 +112,11 @@ public final class CraftFeel {
 			return false;
 		}
 
+		if ((Math.abs(x) > FLOOR || Math.abs(z) > FLOOR) && ledge(player)) {
+			// (Stepped off already, onto a ledge beside it: it goes on alone.)
+			return false;
+		}
+
 		boolean known = lift == a.def.id();
 
 		if (!player.onGround() && !(known && player.getDeltaMovement().y < 0.05 && feet < 0.5) || feet > 0.6 && !known) {
@@ -127,6 +135,13 @@ public final class CraftFeel {
 		player.setOnGround(true);
 		player.resetFallDistance();
 		return true;
+	}
+
+	/** Whether there is firm ground (no craft's floor) right under the player's feet. */
+	private static boolean ledge(LocalPlayer player) {
+		AABB box = player.getBoundingBox();
+		AABB under = new AABB(box.minX, box.minY - 0.06, box.minZ, box.maxX, box.minY - 0.001, box.maxZ);
+		return player.level().getBlockCollisions(player, under).iterator().hasNext();
 	}
 
 	/** An engine's or a winch's voice while it works; idle: how much of it is heard of a ship that only hangs there. */
