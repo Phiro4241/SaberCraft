@@ -78,7 +78,8 @@ final class Plea {
 		if (s.every(plea.key() + ".back", 30)) {
 			// (Whoever is chased off by a stroke comes back as soon as nobody stands in between.)
 			for (Actor jaw : s.around(who.pos(), 30.0)) {
-				if (jaw.key.startsWith(plea.key() + ".jaws") && !jaw.down() && jaw.brain instanceof Jaw brain && brain.prey() == null && !s.near(jaw.pos(), 11.0)) {
+				if (jaw.key.startsWith(plea.key() + ".jaws") && !jaw.down() && jaw.brain instanceof Jaw brain && brain.prey() == null
+						&& (!s.near(jaw.pos(), 11.0) || Math.abs(s.pos().y - jaw.y) > 3.0)) {
 					Fights.prey(jaw, who);
 				}
 			}

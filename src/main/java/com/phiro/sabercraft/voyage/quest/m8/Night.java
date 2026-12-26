@@ -79,12 +79,27 @@ final class Night {
 		});
 	}
 
-	/** Down in the basin, under the fog: hands get hold of one. */
+	/** Over the edge, down in the basin, under the fog: hands get hold of one. */
 	private static void fell(VoyageSession s) {
 		Vec3 at = s.pos();
 
-		if (at.y > 74.9 || at.x < 300.0 || s.has("tmp.m8.fell")) {
+		if (at.x < 300.0 || at.y > 83.5 || s.has("tmp.m8.fell")) {
+			if (s.count("tmp.m8.under") > 0) {
+				s.count("tmp.m8.under", 0);
+			}
+
 			return;
+		}
+
+		if (at.y > 74.9) {
+			// Caught in the timbers under the quay, or on some ledge with no way up: not for long either. (The slipway one can walk, and north of the quay lies the jetty.)
+			if (s.every("m8.under", 20) && at.z > 244.0 && Math.abs(at.z - 279.5) > 7.5) {
+				s.add("tmp.m8.under", 1);
+			}
+
+			if (s.count("tmp.m8.under") < 4) {
+				return;
+			}
 		}
 
 		s.set("tmp.m8.fell");
