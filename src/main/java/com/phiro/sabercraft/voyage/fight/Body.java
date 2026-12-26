@@ -28,6 +28,7 @@ public final class Body {
 	private static final float FALL_DAMAGE = 3.0F;
 	/** How long somebody splashes about in water before they climb out, and how far off they find a place for it. */
 	private static final int WET = 14;
+	private static final int HUNG = 16;
 	private static final int SHORE = 7;
 
 	/** What throws it about (blocks a tick). */
@@ -45,6 +46,8 @@ public final class Body {
 	private double highest = Double.NaN;
 	private int falling;
 	private int wet;
+	/** For how long (ticks) it has been in or on something nobody can stand on. */
+	private int hung;
 	/** Where it is climbing out of the water. */
 	private @Nullable Vec3 shore;
 	/** Ran into something in this tick (a wall): how fast it was. */
@@ -74,6 +77,7 @@ public final class Body {
 		this.highest = Double.NaN;
 		this.falling = 0;
 		this.wet = 0;
+		this.hung = 0;
 		this.shore = null;
 	}
 
@@ -349,9 +353,17 @@ public final class Body {
 			this.vy = 0.0;
 			this.falling = 0;
 			this.highest = Double.NaN;
+
+			if (!a.down() && ++this.hung >= HUNG) {
+				// (Inside a crate, on a railing: it would stand there for ever and do nothing.)
+				this.hung = 0;
+				this.shore = beside(ways, a);
+			}
+
 			return false;
 		}
 
+		this.hung = 0;
 		a.y = y;
 		return this.falling > 120 || a.y < -8.0;
 	}
@@ -378,6 +390,25 @@ public final class Body {
 				double floor = ways.floor(x, top + 1.6, z, 2.0);
 
 				if (!Double.isNaN(floor) && (best == null || floor < best.y)) {
+					best = new Vec3(x, floor, z);
+				}
+			}
+		}
+
+		return best;
+	}
+
+	/** The nearest place round about where one can stand, or null. */
+	private static @Nullable Vec3 beside(Ways ways, Actor a) {
+		Vec3 best = null;
+
+		for (double r = 0.5; r <= 5.0 && best == null; r += 0.5) {
+			for (int i = 0; i < 16; i++) {
+				double x = a.x + Math.sin(i * Math.PI / 8.0) * r;
+				double z = a.z + Math.cos(i * Math.PI / 8.0) * r;
+				double floor = ways.floor(x, a.y, z, 0.6 + r * 0.5);
+
+				if (!Double.isNaN(floor) && (best == null || Math.abs(floor - a.y) < Math.abs(best.y - a.y))) {
 					best = new Vec3(x, floor, z);
 				}
 			}

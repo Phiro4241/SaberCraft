@@ -68,7 +68,7 @@ public final class DuskFilms {
 				.fov(0.86)
 				.at(0, s -> {
 					Where me = WaysIn.start(s);
-					Actor mate = s.cast(Dusk.mate(s), me.step(-1.2, 0.0, -0.5));
+					Actor mate = s.cast(Dusk.mate(s), beside(s, me));
 					mate.act("lookout");
 					Actor falcon = s.actor("m9.falcon");
 
@@ -80,6 +80,20 @@ public final class DuskFilms {
 				.title(34, 60, "quest.m9", "")
 				.fadeOut(10);
 		return film;
+	}
+
+	/** Where there is ground beside the player: at the right, else at the left. */
+	private static Where beside(VoyageSession s, Where me) {
+		for (double side : new double[] {-1.2, 1.2, 0.5}) {
+			Where where = me.step(side, 0.0, -0.5);
+			double floor = s.ways(where.place()).floor(where.at().x, where.at().y, where.at().z, 0.3);
+
+			if (!Double.isNaN(floor)) {
+				return where;
+			}
+		}
+
+		return me.step(0.0, 0.0, -0.8);
 	}
 
 	/** What hangs under the roof of the hall. */
