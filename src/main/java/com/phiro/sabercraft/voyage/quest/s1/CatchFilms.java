@@ -48,7 +48,7 @@ public final class CatchFilms {
 						calf.act("thrash");
 						calf.ride(Track.from(576.0, 71.4, 507.0).to(34, 567.0, 71.2, 504.0).to(24, Bank.CALF.at().x, Bank.CALF.at().y, Bank.CALF.at().z), null);
 					});
-					with(s, "bo", bo -> bo.at(Where.map(568.2, 70.0, 501.0, 90.0F)).act("hawser"));
+					with(s, "bo", bo -> bo.at(Where.map(564.8, 70.0, 499.4, 80.0F)).act("hawser"));
 				})
 				.shot(92, Point.at(553.2, 76.0, 494.8), Point.at(565.0, 71.0, 503.2), Point.at(553.8, 75.0, 495.6), Point.at(561.2, 70.4, 501.0)).fov(0.86).without()
 				.at(4, s -> fog(s, 72.9, 70.9, 110))
