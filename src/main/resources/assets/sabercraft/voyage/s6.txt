@@ -177,7 +177,7 @@ s6.scout: Raumjägerpilot. Fahnenflüchtig. Bewaffnet. Gesehen? | Starfighter pi
 * Hier wohnen nur Möwen. | Only gulls live here. -> gulls
 * (Die Klinge zünden.) | (Ignite the blade.) -> fight
 @left
-s6.scout2: Die mit den zwei linken Füßen? Der waren wir schon nach. | The one with two left feet? We've been down that one.
+s6.scout2: Die mit den zwei linken Füßen? Der sind wir schon nachgelaufen. | The one with two left feet? We've been down that one.
 s6.scout: Zweimal. | Twice.
 * Dann hat er vielleicht die Stiefel gewechselt. | Then perhaps he changed boots.
 ~: Sie sehen sich an. Es ist die beste Idee, die heute jemand hatte. | They look at each other. It's the best idea anybody has had all day. <<set s6.scouts.gone>>
@@ -216,7 +216,7 @@ hesk: Leere Helme zahle ich zu zwei Dritteln. Die Flotte hat Hunderte davon. <<g
 ~: Hesk sieht hinaus. Er sieht lange hinaus, mit allen vieren. | Hesk looks out. He looks for a long time, with all four.
 hesk: Er hat Farbe an den Händen. | He's got paint on his hands.
 ~: Er zählt dir neunzig hin und legt jede Münze so hin, dass man den Preis sieht. <<give 90; set s6.a.paid>> | He counts out ninety and lays down each coin so that you can see what it's worth.
-hesk: Das war der leichteste von den vieren. Deshalb zahlen sie dafür am meisten. | That was the easiest of the four. That's why it pays best.
+hesk: Das war der leichteste von den vieren. So einer wird immer am pünktlichsten bezahlt. | That was the easiest of the four. That kind always gets paid most promptly.
 
 == s6.vesko.dock
 vesko: Links. Links! ... Halt! ... Perfekt. | Left. Left! ... Stop! ... Perfect.
@@ -269,7 +269,7 @@ hesk: Den Rest ziehe ich dem Verein ab. Als Miete für sieben Jahre Hals. | I'm 
 -> END
 @dead
 ~: Er schiebt den Zahn mit dem Stift von sich weg. | He pushes the tooth away with his pen.
-hesk: Hundert. Der Verein hängt ihn sich übers Vereinsheim. Darunter können sie dann über Mut reden. <<give 100; set s6.b.paid>> | A hundred. The club will hang it over the clubhouse. Then they can sit underneath and talk about courage.
+hesk: Hundert. Der Verein hängt ihn sich ins Vereinsheim. Darunter können sie dann über Mut reden. <<give 100; set s6.b.paid>> | A hundred. The club will hang it in the clubhouse. Then they can sit underneath and talk about courage.
 
 # --- c: the monster in the well -------------------------------------------------------------------------------------------------------------
 

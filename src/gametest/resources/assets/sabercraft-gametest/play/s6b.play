@@ -32,7 +32,7 @@ hour 10; at 300.2 86 262.4 180 5; heard 20; through 1 1 1; wait 10; expect s6.b.
 by s6.wait; use s6.wait; reach s6.bucket 20; wait 100; by s6.bucket.2; use s6.bucket.2; reach s6.shell 20
 quit; wait 30; again; wait 60; expect at:s6.shell; heard 20; shot s6b_shell; through 1 1; wait 5; shot s6b_shell_helmet; reach s6.board 20
 at 300.2 86 262.4 180 5; heard 20; through 1; wait 5; heard 20; through 1 2; wait 20; expect at:s6.listen
-stage s6.corner; wait 60; draw; by s6.pull 2; look @s6.probe; attack; wait 12; look @s6.probe; attack; wait 34; by s6.pull 2; look @s6.probe; attack; wait 12; look @s6.probe; attack; wait 34; by s6.pull 2; look @s6.probe; attack; wait 12; look @s6.probe; attack; wait 34; by s6.pull 2; look @s6.probe; attack; wait 12; look @s6.probe; attack; wait 12; attack; wait 12; attack; wait 200; shot s6b_smashed
+stage s6.corner; wait 60; draw; smash s6.probe 16; wait 200; shot s6b_smashed
 reach s6.client 30; by denn; talk denn; through 1 1 1 1 1; wait 20
 at 300.2 86 262.4 180 5; heard 20; through 1 1; heard 20; shot s6b_fifth; through 1 1 1; wait 20; expect done:s6
 hour 12; at 326 80 233 -40 5; wait 60; shot s6b_dock; by vesko; talk vesko; shot s6b_dock2; through 1; wait 10
