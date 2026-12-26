@@ -277,8 +277,15 @@ public final class VoyagePlay {
 			case "shot" -> {
 				this.context.waitTicks(1);
 				this.feet();
-				this.picture(first);
+
+				// (Large ones for the project's page.)
+				if (words.length > 3) {
+					this.picture(TestScreenshotOptions.of(first).withSize((int) number(words, 2, 854.0), (int) number(words, 3, 480.0)));
+				} else {
+					this.picture(first);
+				}
 			}
+			case "far" -> this.context.runOnClient(client -> client.options.renderDistance().set((int) number(words, 1, 10.0)));
 			case "wait" -> this.pause((int) number(words, 1, 20));
 			case "until" -> {
 				int most = (int) (number(words, words.length - 1, Double.NaN) * 20.0);
