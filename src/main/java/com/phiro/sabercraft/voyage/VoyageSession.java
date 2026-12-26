@@ -388,6 +388,11 @@ public final class VoyageSession {
 			this.progress.quests.put(quest, "");
 		}
 
+		if (q.main()) {
+			// (What the mission before beat and left open is not this one's.)
+			this.progress.flags.removeIf(flag -> flag.startsWith("tmp.cleared.") || flag.startsWith("tmp.beaten.") || flag.startsWith("tmp." + quest + "."));
+		}
+
 		if (q.main() || this.progress.tracked.isEmpty()) {
 			this.progress.tracked = quest;
 		}

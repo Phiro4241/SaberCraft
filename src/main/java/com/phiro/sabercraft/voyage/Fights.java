@@ -328,9 +328,9 @@ public final class Fights implements Feature {
 
 	// --- What one asks of them --------------------------------------------------------------------------------------
 
-	/** Whether everyone of the group is beaten (and there was someone). */
+	/** Whether everyone of the group is beaten (and there was someone, and nobody new of that name has come since). */
 	public static boolean cleared(VoyageSession s, String group) {
-		return s.has("tmp.cleared." + group);
+		return s.has("tmp.cleared." + group) && alive(s, group) == 0;
 	}
 
 	public static int alive(VoyageSession s, String group) {

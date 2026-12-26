@@ -117,7 +117,12 @@ public final class Ring {
 					s.after(20, () -> s.hint("hint.m10.fists"));
 					s.after(110, () -> s.bark("jorin", "m10.s.1"));
 				})
-				.tick(Ring::counts);
+				.tick(Ring::counts)
+				.leave(s -> {
+					// (The silence breaks: what comes next needs the Force and the blade.)
+					s.unset("tmp.silence");
+					s.unset("tmp.fists");
+				});
 
 		quest.stage("tide")
 				.at(s -> Where.map(X, Y, 355.6, 0.0F))
