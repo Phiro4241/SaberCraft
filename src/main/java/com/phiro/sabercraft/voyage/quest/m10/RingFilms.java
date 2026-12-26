@@ -233,7 +233,7 @@ public final class RingFilms {
 					}
 
 					Actor thorne = s.cast("thorne", Where.map(692.1, 16.0, Z, 90.0F));
-					thorne.pose(Actor.Pose.STAND).hold("orb");
+					thorne.pose(Actor.Pose.STAND).hold("core");
 					Actor jorin = s.cast("jorin", "jorin:bare", Where.map(689.6, 16.0, Z, -90.0F));
 					jorin.look = "jorin:bare";
 					jorin.hold("").act("listen");
@@ -272,7 +272,7 @@ public final class RingFilms {
 				.fov(0.62)
 				.at(30, s -> {
 					s.actor("thorne").hold("").act("beckon");
-					s.actor("jorin").hold("orb");
+					s.actor("jorin").hold("core");
 				})
 				.show(30, s -> s.sound("voyage.arc_charge", new Vec3(691.0, 17.0, 360.5), 0.7F, 1.4F))
 				.say(8, "thorne", "m10.awake.8")

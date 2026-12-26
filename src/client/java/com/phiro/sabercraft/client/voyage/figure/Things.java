@@ -478,6 +478,22 @@ final class Things {
 			t.mid().tint(0x4A5054).tile(PeopleTiles.METAL).round(0.02, -0.05, 0.03, 0.03, 0.0, 0.058, 6, false, true).round(0.02, 0.0, 0.03, 0.058, 0.05, 0.03, 6, true, false);
 			t.all().glow(InteriorScene.ANIM_BLINK).tint(0xFF5A3A).plain().box(0.01, 0.05, 0.02, 0.03, 0.062, 0.04);
 		});
+		// What shone on the pedestal of the station (its prop: dusk_core), in both arms: a copper cage, glass, and light in it.
+		add("core", Hold.LOAD, t -> {
+			t.all().tint(0xB26A3C).tile(PeopleTiles.METAL).round(0.0, -0.17, 0.04, 0.075, -0.135, 0.125, 8, false, true).round(0.0, -0.135, 0.04, 0.125, -0.11, 0.115, 8, true, false);
+			t.mid().round(0.0, 0.235, 0.04, 0.03, 0.27, 0.016, 6, true, true);
+
+			for (int i = 0; i < 4; i++) {
+				double x = Math.cos(Math.PI * (0.25 + i * 0.5));
+				double z = Math.sin(Math.PI * (0.25 + i * 0.5));
+				t.bar(x * 0.115, -0.12, 0.04 + z * 0.115, x * 0.145, 0.04, 0.04 + z * 0.145, 0.009).bar(x * 0.145, 0.04, 0.04 + z * 0.145, x * 0.105, 0.17, 0.04 + z * 0.105, 0.009)
+						.bar(x * 0.105, 0.17, 0.04 + z * 0.105, x * 0.02, 0.24, 0.04 + z * 0.02, 0.009);
+			}
+
+			t.all().glow(InteriorScene.ANIM_PULSE).tint(0xE8FFFA).plain().round(0.0, -0.04, 0.04, 0.03, 0.02, 0.062, 8, false, true).round(0.0, 0.02, 0.04, 0.062, 0.08, 0.03, 8, true, false);
+			t.holo(InteriorScene.ANIM_PULSE).tintAlpha(0x48A8F4EA).plain().round(0.0, -0.11, 0.04, 0.1, 0.04, 0.132, 8, false, false).round(0.0, 0.04, 0.04, 0.132, 0.17, 0.095, 8, false, false)
+					.round(0.0, 0.17, 0.04, 0.095, 0.24, 0.02, 8, true, false);
+		}).carry(2).colour = 0xA8F4EA;
 		add("staff", Hold.POLE, t -> t.mid().tint(0x8A6A48).tile(PeopleTiles.WOOD).bar(0.0, -1.0, 0.0, 0.0, 0.55, 0.0, 0.02, 0.017).tint(0x5A4636).tile(PeopleTiles.ROPE).box(-0.026, -0.1, -0.026,
 				0.026, 0.12, 0.026)).both(0.0, -0.4, 0.0);
 		add("harpoon", Hold.POLE, t -> t.mid().tint(0x9A7A52).tile(PeopleTiles.WOOD).bar(0.0, -1.0, 0.0, 0.0, 0.7, 0.0, 0.019, 0.016).tint(0x9AA2A6).tile(PeopleTiles.METAL).block(-0.012, 0.68, -0.035,

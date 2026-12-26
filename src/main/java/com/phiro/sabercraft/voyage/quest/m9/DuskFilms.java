@@ -203,7 +203,7 @@ public final class DuskFilms {
 					s.show("dusk.core.gone", true);
 					Actor thorne = s.actor("thorne");
 					thorne.at(Where.map(668.0, 158.0, 61.0, 0.0F));
-					thorne.act("").hold("orb");
+					thorne.act("").hold("core");
 					s.sound("ship.power_down");
 				})
 				.say(16, "thorne", "m9.core.2")
