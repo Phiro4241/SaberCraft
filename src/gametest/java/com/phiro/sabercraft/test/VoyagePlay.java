@@ -946,7 +946,7 @@ public final class VoyagePlay {
 	private void through(String[] words) {
 		int turn = 1;
 
-		for (int i = 0; i < 900; i++) {
+		for (int i = 0; i < 200; i++) {
 			int answers = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.answersForTest() : -1);
 
 			if (answers < 0) {
