@@ -397,6 +397,11 @@ public final class VoyageHud implements HudElement {
 		float under = asked ? 34.0F : com.phiro.sabercraft.client.voyage.fight.FightClient.labels() ? 24.0F : -100.0F;
 
 		if (SheetHud.top(ink, words) - lift < ink.height / 2.0F + under) {
+			if (title != null) {
+				// (There the name of the place stands.)
+				return;
+			}
+
 			lift = Math.max(lift, SheetHud.top(ink, words) + SheetHud.high(ink, words) - 6.0F - (ink.height / 2.0F - 14.0F));
 		}
 
