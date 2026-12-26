@@ -49,5 +49,5 @@ stage m5.mother; monkey 14 13; die; wait 40; expect at:m5.mother
 stage m5.quake; monkey 14 14; die; wait 40; where
 stage m5.cages; monkey 14 15; die; wait 40; where
 stage m5.rise; monkey 12 16; die; wait 40; where
-stage m5.above; monkey 8 17; heard 30; through 1 1 1; until done:m5 60
+stage m5.above; monkey 30 17; until done:m5 60
 log
