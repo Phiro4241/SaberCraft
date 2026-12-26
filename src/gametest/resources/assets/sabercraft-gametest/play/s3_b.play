@@ -106,6 +106,8 @@ release w
 wait 20
 shot s3b_29
 wait 180
+at 332.6 84 363.2 -90 8
+wait 2
 look 347 85 361.6
 hold w
 wait 90
@@ -116,6 +118,8 @@ wait 40
 shot s3b_29b
 wait 80
 shot s3b_hides
+at 348 84 363.2 90 8
+wait 2
 look 335 85 361.6
 hold w
 wait 200
