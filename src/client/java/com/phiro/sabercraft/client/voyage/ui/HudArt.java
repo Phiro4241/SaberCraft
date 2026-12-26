@@ -370,12 +370,19 @@ public final class HudArt {
 
 	/** A line low in the picture: a hint, or a thought. {@code lift}: how much higher than usual. */
 	public static void low(Ink ink, String words, float in, float lift) {
-		ink.push().move(0.0F, -lift);
-		SheetHud.thought(ink, words, in);
-		ink.pop();
 		float half = SheetHud.wide(ink, words) / 2.0F + 6.0F;
 		float top = SheetHud.top(ink, words) - lift;
-		taken(ink.width / 2.0F - half, top, ink.width / 2.0F + half, top + SheetHud.high(ink, words) - 7.0F);
+		float cx = ink.width / 2.0F;
+
+		// (Beside a long list of what is to be done, not across it.)
+		if (top - 2.0F < goalsFoot && cx + half > goalsLeft) {
+			cx = Math.min(cx, Math.max(half + 2.0F, goalsLeft - half));
+		}
+
+		ink.push().move(cx - ink.width / 2.0F, -lift);
+		SheetHud.thought(ink, words, in);
+		ink.pop();
+		taken(cx - half, top, cx + half, top + SheetHud.high(ink, words) - 7.0F);
 	}
 
 	/** An answer one may give. */

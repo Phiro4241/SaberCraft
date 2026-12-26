@@ -54,6 +54,10 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("first_choice");
 			SheetPlay.run(context, none, new String[] {"ui", "press", "go.2"});
+			// (The first chapter is not over in a new world: asked whether one goes all the same.)
+			context.waitTicks(10);
+			context.takeScreenshot("first_early");
+			SheetPlay.run(context, none, new String[] {"ui", "press", "ask.yes"});
 
 			for (int i = 1; i <= 3; i++) {
 				context.waitTicks(10);

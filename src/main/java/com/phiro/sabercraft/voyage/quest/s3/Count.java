@@ -165,7 +165,8 @@ final class Count {
 		if (row.round < 3) {
 			Droid.line(s, row.round == 1 ? 403 : 404);
 			s.after(row.round == 1 ? Film.reading("s3.line.403") : 50, () -> s.overhear("s3.woman", row.round == 1 ? "s3.count.2" : "s3.count.3"));
-			s.after(row.round == 1 ? Film.reading("s3.line.403") + 40 : 96, () -> {
+			// (She has hardly said it, and one may set off.)
+			s.after(row.round == 1 ? Film.reading("s3.line.403") + 6 : 56, () -> {
 				if (row.round == 2) {
 					hides(s, row);
 				}

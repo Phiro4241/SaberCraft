@@ -24,7 +24,7 @@ public final class Shore {
 	private static final Where HELP = Where.map(541.9, 76.0, 441.6, -60.0F);
 	private static final Vec3 LAMP = new Vec3(541.1, 77.0, 436.9);
 	private static final Vec3 BOARD = new Vec3(540.9, 75.8, 434.4);
-	private static final Where SEAT = Where.map(531.6, 76.0, 443.7, -90.0F);
+	private static final Where SEAT = Where.map(531.6, 76.5, 443.7, -90.0F);
 	private static final Where BO_SEAT = Where.map(531.6, 76.0, 444.75, -90.0F);
 	/** Late enough to go. */
 	private static final double DARK = 21.2;
