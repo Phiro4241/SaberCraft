@@ -194,10 +194,11 @@ public final class Cages {
 		s.show("choir.lamp", false);
 		s.show("choir.gate.open", true);
 		cage(s, "cageA", A, FOOT);
-		cage(s, "cageB", B, 27.0);
-		cage(s, "cageC", C, 31.0);
-		job(s, "cageB", 27.0, 33.0, 74, 16);
-		job(s, "cageC", 31.0, 35.4, 60, 22);
+		cage(s, "cageB", B, 27.4);
+		cage(s, "cageC", C, 31.4);
+		// (On top they rest level with a deck: higher, one would knock one's head at the next.)
+		job(s, "cageB", 27.4, 32.0, 62, 24);
+		job(s, "cageC", 31.4, 35.0, 52, 26);
 		Actor rusk = s.cast("rusk", "rusk", Where.map(657.6, FOOT, 302.4, 90.0F));
 		rusk.act("haul");
 		rusk.attentive = false;

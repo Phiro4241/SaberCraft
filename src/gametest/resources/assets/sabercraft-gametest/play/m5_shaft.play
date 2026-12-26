@@ -4,12 +4,12 @@ enter m5.cages c2.hale.saved,skills,m5.elin,m5.rusk,m5.rusk.out,m5.winch,c2.jori
 lang de
 at 652 21.3 302 0 0; wait 20
 hop cageA 652 304.8 27.95 28.2
-hop cageB 652 308 26.95 27.5
+hop cageB 652 308 27.35 27.9
 shot m5s_1
-hop cageB 652 310.9 32.9 33.1
-hop cageC 652 314 30.95 31.5
+hop cageB 652 310.9 31.9 32.1
+hop cageC 652 314 31.35 31.9
 shot m5s_2
-hop cageC 652 311 35.3 35.5
+hop cageC 652 311 34.9 35.1
 until at:m5.rise 10
 at 652 35 305 0 0
 hop cageB 652 308 34.35 34.8
