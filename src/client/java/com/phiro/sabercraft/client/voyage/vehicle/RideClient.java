@@ -133,7 +133,8 @@ public final class RideClient implements Seat.Holder {
 		}
 
 		BlockPos origin = OsmaraClient.origin();
-		double edge = 40.0;
+		// (The outermost gates lie at 30 from the edge: nothing may push there.)
+		double edge = 14.0;
 		body.bounds = origin == null || OsmaraClient.space() ? null
 				: new AABB(origin.getX() + edge, -64.0, origin.getZ() + edge, origin.getX() + Osmara.SIZE - edge, 400.0, origin.getZ() + Osmara.SIZE - edge);
 		lock = tag.getBooleanOr("lock", false);
