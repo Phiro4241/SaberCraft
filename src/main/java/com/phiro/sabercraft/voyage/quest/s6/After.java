@@ -137,12 +137,16 @@ public final class After implements Feature {
 		}
 	}
 
-	/** Without the net it lies before its hollow on some nights, and nothing else that hunts comes near. */
+	private static boolean lies(VoyageSession s) {
+		return s.tide() < 0.16F && (s.hour() > 15.5 || s.hour() < 9.5);
+	}
+
+	/** Without the net it lies before its hollow, early and late in the day, while there is no fog down there; and nothing else that hunts comes near. */
 	private static void beast(VoyageSession s, boolean may) {
-		boolean there = may && s.has("s6.b.free") && s.has("s6.b.done") && s.night() && s.near(HILL.at(), 64.0) && !s.near(HILL.at(), 12.0);
+		boolean there = may && s.has("s6.b.free") && s.has("s6.b.done") && lies(s) && s.near(HILL.at(), 64.0) && !s.near(HILL.at(), 12.0);
 
 		if (!there) {
-			if (!s.near(HILL.at(), 12.0) || !may || !s.night()) {
+			if (!s.near(HILL.at(), 12.0) || !may || !lies(s)) {
 				gone(s, "oldtooth");
 			}
 

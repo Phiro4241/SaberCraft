@@ -36,5 +36,5 @@ stage s6.corner; wait 60; draw; by s6.pull 2; look @s6.probe; attack; wait 12; l
 reach s6.client 30; by denn; talk denn; through 1 1 1 1 1; wait 20
 at 300.2 86 262.4 180 5; heard 20; through 1 1; heard 20; shot s6b_fifth; through 1 1 1; wait 20; expect done:s6
 hour 12; at 326 80 233 -40 5; wait 60; shot s6b_dock; by vesko; talk vesko; shot s6b_dock2; through 1; wait 10
-hour 23; at 600.5 ~ 655 0 5; wait 60; shot s6b_hill
+hour 17; draw off; at 600.5 ~ 655 0 5; wait 60; shot s6b_hill; hour 23
 at 275.5 87 248.5 180 14; wait 200; shot s6b_crab
