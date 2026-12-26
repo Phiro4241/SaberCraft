@@ -214,6 +214,7 @@ All keys can be changed under **Options → Controls → Key Binds → SaberCraf
 | **Space** / **Esc** | Skip a cutscene |
 | **G** | The Focus: slows your enemies for a moment (once you have the lightsaber) |
 | **M** | Chapter 2: the chart with journal, travel and finds |
+| **C** · **X** | Chapter 2: hand lamp · call the speeder (once you have them) |
 | **W / S**, **A / D** | Ship: throttle and brake, turn |
 | **Jump / Sprint** | Ship: nose up and down |
 | **Attack** · **Sneak** | Ship: lasers · climb out |

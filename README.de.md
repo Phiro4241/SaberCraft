@@ -214,6 +214,7 @@ Alle Tasten lassen sich unter **Optionen → Steuerung → Tastenbelegung → Sa
 | **Leertaste** / **Esc** | Filmszene überspringen |
 | **G** | Der Fokus: verlangsamt deine Gegner einen Moment (sobald du das Lichtschwert hast) |
 | **M** | Kapitel 2: die Karte mit Tagebuch, Reisen und Funden |
+| **C** · **X** | Kapitel 2: Handlampe · Speeder rufen (sobald du sie hast) |
 | **W / S**, **A / D** | Schiff: Schub und Bremse, Kurve |
 | **Springen / Sprinten** | Schiff: Nase hoch und runter |
 | **Angriff** · **Schleichen** | Schiff: Laser · aussteigen |
