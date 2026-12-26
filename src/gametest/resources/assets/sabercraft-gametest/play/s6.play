@@ -13,8 +13,8 @@ by s6.crash.hatch; shot s6_hatch; use s6.crash.hatch; wait 30; shot s6_hatch2; w
 by s6.crash.tank; shot s6_tank; use s6.crash.tank; wait 100
 by s6.crash.helmet; shot s6_helmet; use s6.crash.helmet; wait 30; shot s6_helmet2
 reach s6.trail 20
-at 527 ~ 52 60 20; wait 40; shot s6_trail1
-at 507 ~ 41.5 50 20; wait 40; shot s6_trail2
+at 527 ~ 52 118 20; wait 40; shot s6_trail1
+at 507 ~ 41.5 130 20; wait 40; shot s6_trail2
 at 502 55 36 160 15; wait 40; shot s6_trail_box
 at 518 ~ 28 70 20; wait 80; shot s6_trail_left
 at 480.5 ~ 33.5 90 15; wait 40; shot s6_trail3

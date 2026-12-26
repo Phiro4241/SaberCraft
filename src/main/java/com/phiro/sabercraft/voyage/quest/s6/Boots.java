@@ -1,6 +1,8 @@
 package com.phiro.sabercraft.voyage.quest.s6;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.world.phys.Vec3;
 
@@ -17,8 +19,10 @@ public final class Boots {
 	private static final double[][] WAY = {{527.0, 51.5}, {520.1, 47.7}, {513.3, 44.0}, {507.5, 41.5}, {503.4, 37.9}, {499.4, 36.2}, {491.2, 34.5}, {480.5, 33.5}, {466.5, 33.5}, {452.5, 33.5}, {443.5, 33.0}, {439.4, 30.0}, {435.0, 27.2}};
 	/** Somebody else's, from the cold box to nowhere. */
 	private static final double[][] OTHER = {{503.6, 33.0}, {508.4, 29.6}, {514.4, 27.2}, {520.8, 26.4}};
-	private static final double STEP = 2.7;
-	private static final double SEEN = 30.0;
+	private static final double STEP = 2.1;
+	private static final double SEEN = 22.0;
+	/** Where each print lies (the land is always the same). */
+	private static final Map<String, double[]> LIES = new ConcurrentHashMap<>();
 	public static final Where PAINTS = Where.map(431.3, 66.0, 25.5, 178.0F);
 	static final Where DOCK = Where.map(328.4, 80.0, 230.0, 32.0F);
 
@@ -65,8 +69,8 @@ public final class Boots {
 			return;
 		}
 
-		lay(s, "s6.boot.", WAY, 4);
-		lay(s, "s6.left.", OTHER, 12);
+		lay(s, "s6.boot.", WAY, 0);
+		lay(s, "s6.left.", OTHER, 1);
 		double[] end = at(OTHER, length(OTHER));
 
 		if (!s.has("s6.a.left") && s.near(new Vec3(end[0], s.pos().y, end[1]), 4.0)) {
@@ -90,9 +94,14 @@ public final class Boots {
 
 			if (off < SEEN && s.actor(key) == null) {
 				// (Every few steps they stood still and turned round.)
-				float turned = i % 5 == 4 ? 150.0F : 0.0F;
-				double[] flat = flat(p[0], p[1]);
-				Actor print = s.cast(key, "prop:w_lying:" + variant, new Where(Where.PLANET, ground(s, flat[0], flat[1]).add(0.0, 0.01, 0.0), (float) p[2] + turned));
+				float yaw = (float) p[2] + (i % 7 == 6 ? 150.0F : 0.0F);
+				double[] flat = LIES.computeIfAbsent(key, k -> flat(p[0], p[1], yaw));
+
+				if (flat.length == 0) {
+					continue;
+				}
+
+				Actor print = s.cast(key, "prop:w_boots:" + variant, new Where(Where.PLANET, new Vec3(flat[0], Ground.seen(flat[0], flat[1]), flat[1]), yaw));
 				print.attentive = false;
 				print.name = "";
 			} else if (off > SEEN + 6.0 && s.actor(key) != null) {
@@ -101,30 +110,32 @@ public final class Boots {
 		}
 	}
 
-	/** A print is seen where the ground under all of it is level: the nearest such place. */
-	private static double[] flat(double x, double z) {
+	/** Prints are seen where the ground is level under both feet: the nearest such place, or nothing (there the wind was). */
+	private static double[] flat(double x, double z, float yaw) {
 		for (double far = 0.0; far < 1.5; far += 0.25) {
 			for (int k = 0; k < (far == 0.0 ? 1 : 12); k++) {
 				double px = x + Math.cos(k * Math.PI / 6.0) * far;
 				double pz = z + Math.sin(k * Math.PI / 6.0) * far;
 
-				if (level(px, pz)) {
+				if (level(px, pz, yaw)) {
 					return new double[] {px, pz};
 				}
 			}
 		}
 
-		return new double[] {x, z};
+		return new double[0];
 	}
 
-	private static boolean level(double x, double z) {
-		double y = Ground.at(x, z);
+	private static boolean level(double x, double z, float yaw) {
+		double y = Ground.seen(x, z);
+		double a = Math.toRadians(yaw);
 
-		for (int i = -1; i <= 1; i++) {
-			for (int j = -1; j <= 1; j++) {
-				if (Math.abs(Ground.at(x + i * 0.45, z + j * 0.45) - y) > 0.03) {
-					return false;
-				}
+		for (int i = 0; i < 6; i++) {
+			double along = i < 3 ? -0.36 + (i - 1) * 0.24 : 0.36 + (i - 4) * 0.24;
+			double side = i < 3 ? 0.15 : -0.15;
+
+			if (Math.abs(Ground.seen(x + Math.cos(a) * side - Math.sin(a) * along, z + Math.sin(a) * side + Math.cos(a) * along) - y) > 0.03) {
+				return false;
 			}
 		}
 

@@ -11,12 +11,12 @@ stage s6.search
 run unset s6.a.caught; unset s6.scouts.gone; set s6.a.dock
 wait 5
 # the other two endings with the trackers
-enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
+enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder,has.lamp
 done m1 m2 m3
 lang en; hour 11; wait 20
 run start s6
 stage s6.search; wait 160; at 433.6 66 27 -70 5; heard 20; next; shot s6b_scouts; through 3; reach s6.board 30
-enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder
+enter - falcon.landed,s6.helmet,s6.a.dock,has.speeder,has.lamp
 done m1 m2 m3
 lang en; hour 11; wait 20; bacta 3
 run start s6

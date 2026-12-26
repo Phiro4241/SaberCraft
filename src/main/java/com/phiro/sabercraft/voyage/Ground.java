@@ -21,6 +21,15 @@ public final class Ground {
 
 	/** The height of the ground there, as feet feel it. */
 	public static double at(double x, double z) {
+		return at(x, z, false);
+	}
+
+	/** The height of the ground as one sees it: thin layers look an eighth higher than they feel. What lies flat on it goes there. */
+	public static double seen(double x, double z) {
+		return at(x, z, true);
+	}
+
+	private static double at(double x, double z, boolean seen) {
 		OsmaraMap map = OsmaraMap.get();
 		int cx = Mth.floor(x);
 		int cz = Mth.floor(z);
@@ -36,7 +45,7 @@ public final class Ground {
 			double top = top(map, cx, y, cz);
 
 			if (!Double.isNaN(top)) {
-				return y + top;
+				return y + (seen ? map.at(cx, y, cz).getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).max(Direction.Axis.Y) : top);
 			}
 		}
 
