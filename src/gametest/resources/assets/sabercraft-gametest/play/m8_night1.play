@@ -42,9 +42,7 @@ at 276.8 87 247.4 180 5; wait 50; bot 12 tmp.m8.along>=5; at 276.8 87 247.4 180 
 at 281.6 87 242.6 -90 5; wait 50; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; wait 40; bot 12 tmp.m8.along>=6; at 281.6 87 242.6 -90 5; until tmp.m8.along>=6 30
 at 289.4 86 241.4 -100 5; wait 50; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; wait 40; bot 12 tmp.m8.along>=7; at 289.4 86 241.4 -100 5; until tmp.m8.along>=7 30; look @m8.kid.5; wait 5; shot night1_rope7
 at 296.4 86 239 -90 5; wait 50; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; wait 40; bot 12 tmp.m8.along>=8; at 296.4 86 239 -90 5; until tmp.m8.along>=8 30
-at 301.6 86 238.8 -160 10; wait 50; bot 12 tmp.m8.along>=9; at 301.6 86 238.8 -160 10; wait 40; bot 12 tmp.m8.along>=9; at 301.6 86 238.8 -160 10; until tmp.m8.along>=9 30
-at 305 83 233; wait 60; at 309 80 230.4
-until at:m8.seat 60
+at 301.6 86 238.8 -160 10; wait 50; bot 12 at:m8.seat; at 301.6 86 238.8 -160 10; wait 40; bot 12 at:m8.seat; at 301.6 86 238.8 -160 10; until at:m8.seat 60
 talking 20; wait 6; through 1 1 1 1
 until tmp.m8.full 6; at 311.2 80 229.8 -95 10; wait 10; shot night1_seat
 use m8.hand; talking 5; through 1 1 1; watch; until at:m8.hands 10
