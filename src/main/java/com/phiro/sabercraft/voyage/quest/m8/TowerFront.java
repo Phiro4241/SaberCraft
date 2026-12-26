@@ -69,6 +69,8 @@ final class TowerFront {
 		Fights.tough(vosk, 1.6F, 1.0F);
 		// (He sends the others first.)
 		Fights.calm(vosk);
+		// (They still have their backs turned.)
+		Fights.truce(s, 50);
 		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 86.0, 251.6, -90.0F)));
 		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
 		Night.posted(s, "mira", Where.map(282.2, 87.0, 239.8, 60.0F));

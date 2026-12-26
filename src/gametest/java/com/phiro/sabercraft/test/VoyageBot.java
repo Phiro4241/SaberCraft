@@ -40,9 +40,12 @@ final class VoyageBot {
 	private final Random random = new Random(7);
 	private final Set<Integer> held = new HashSet<>();
 
-	VoyageBot(ClientGameTestContext context, BooleanSupplier goes) {
+	private final java.util.function.Supplier<String> fell;
+
+	VoyageBot(ClientGameTestContext context, BooleanSupplier goes, java.util.function.Supplier<String> fell) {
 		this.context = context;
 		this.goes = goes;
+		this.fell = fell;
 	}
 
 	/** What it sees of the nearest enemy in one tick. */
@@ -203,6 +206,11 @@ final class VoyageBot {
 		}
 
 		SaberCraft.LOGGER.info("PLAY bot {} s, {} strokes", String.format(Locale.ROOT, "%.1f", tick / 20.0), strokes);
+
+		if (this.context.computeOnClient(client -> client.player.getHealth() <= 1.01F)) {
+			// (Beaten: by what, before it is all forgotten.)
+			SaberCraft.LOGGER.info("PLAY bot fell: {}", (Object) this.fell.get());
+		}
 	}
 
 	private double beamBefore = Double.NaN;

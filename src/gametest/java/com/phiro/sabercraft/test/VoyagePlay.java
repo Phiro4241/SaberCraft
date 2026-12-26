@@ -463,7 +463,7 @@ public final class VoyagePlay {
 					}
 				}
 			});
-			case "bot" -> new VoyageBot(this.context, this::state).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "bot" -> new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();

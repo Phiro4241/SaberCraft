@@ -140,7 +140,7 @@ final class GateFront {
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
 		// (They have only just come round the corner: a moment to see the box and those behind the field.)
 		Fights.truce(s, 80);
-		Fights.wave(s, "m8.g1", "storm", 2, List.of(Where.map(293.8, 86.0, 238.4, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
+		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 2), List.of(Where.map(293.8, 86.0, 238.4, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
 		Night.posted(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 
 		if (Afternoon.tamsin(s)) {
@@ -191,7 +191,7 @@ final class GateFront {
 	}
 
 	private static void fights(VoyageSession s) {
-		if (!s.has("tmp.m8.second") && Fights.alive(s, "m8.g1") <= 1 && s.has("m8.gate.open") && s.age() > 160) {
+		if (!s.has("tmp.m8.second") && Fights.alive(s, "m8.g1") == 0 && s.has("m8.gate.open") && s.age() > 160) {
 			s.set("tmp.m8.second");
 			boolean held = s.has("c2.barricades");
 			s.bark("marl", held ? "m8.land.held" : "m8.land.through");
