@@ -105,7 +105,7 @@ public final class FilmsS4 {
 	private static Film board() {
 		return Film.of("s4.board").stand(s -> Board.STAND).music("music.voyage_basin")
 				.at(0, Board::people)
-				.shot(80, Point.at(426.5, 54.0, 457.95), Point.at(424.2, 53.6, 456.5), Point.at(425.9, 53.95, 457.75), Point.at(424.1, 53.65, 456.5)).fadeIn(24).fov(0.72).without()
+				.shot(80, Point.at(425.9, 54.7, 458.4), Point.at(424.2, 53.6, 456.5), Point.at(425.7, 54.4, 457.7), Point.at(424.1, 53.65, 456.5)).fadeIn(24).fov(0.72).without()
 				.at(0, s -> kneels(s, "scrub"))
 				.show(10, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.4F, 1.6F))
 				.say(26, "juna", "s4.film.1")

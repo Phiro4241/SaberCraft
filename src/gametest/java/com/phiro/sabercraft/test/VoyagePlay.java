@@ -1054,6 +1054,12 @@ public final class VoyagePlay {
 			} else {
 				int pick = (int) number(words, turn, 1);
 				turn++;
+
+				if (pick == 0) {
+					// (Stops at this question.)
+					return;
+				}
+
 				this.say(Math.clamp(pick, 1, answers) - 1);
 			}
 		}

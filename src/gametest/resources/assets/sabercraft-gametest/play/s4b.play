@@ -22,7 +22,7 @@ enter - falcon.landed,has.speeder,seen.ride.speeder,met.juna,s4.met.c
 lang en; run start s4
 stage s4.boats; wait 60; at 709 ~ 692 -85 12; wait 20
 by s4.look.place 2; use s4.look.place; wait 70; by s4.look.lamp 2; use s4.look.lamp; wait 70; by s4.look.can 2; use s4.look.can; wait 70
-talking 60; through 1 1 1 1; answer 3; wait 10; next; wait 30; talking 40; shot s4b_heard; through 1; wait 40; shot s4b_walk
+talking 60; through 1 1 1 1 0; answer 3; wait 30; next; wait 30; talking 40; shot s4b_heard; through 1; wait 40; shot s4b_walk
 reach s4.board 60; skip; talking 40; shot s4b_board; through 1 1; wait 40; expect done:s4
 # once more, for the time: against the others, then against oneself as well
 hour 12; at 371 ~ 298 130 8; wait 60; shot s4b_rerun; by s4.again.a 2; use s4.again.a; wait 50; shot s4b_free
