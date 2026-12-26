@@ -169,11 +169,11 @@ $use.m7.sit = Dich setzen | Sit down
 $m7.bench.hat = Ein Hut liegt da. Er ist ordentlich hingelegt worden. | There's a hat lying there. It's been set down neatly.
 
 == m7.bench
-[m7.tilde.stayed] tilde: Setzen Sie sich. Nicht da. Da. | Sit down. Not there. There.
+[m7.tilde.stayed] m7.tilde: Setzen Sie sich. Nicht da. Da. | Sit down. Not there. There.
 [m7.tilde.stayed] ~: Zwischen euch liegt der Hut. | The hat lies between the two of you.
 [!m7.tilde.stayed] ~: Die Bank ist noch warm von der Sonne. Nebenan liegt der Hut. | The bench is still warm from the sun. The hat is lying next to you.
 ~: Einer nach dem anderen sehen die Leute nach oben. Keiner hat es abgesprochen. | One after another, people look up. Nobody arranged it.
-[m7.tilde.stayed] tilde: So. Jetzt haben wir alles erledigt. | There. Now we've seen to everything.
+[m7.tilde.stayed] m7.tilde: So. Jetzt haben wir alles erledigt. | There. Now we've seen to everything.
 ~: Oswin zählt leise mit. Er zählt immer mit. | Oswin is counting under his breath. He always does.
 
 # --- Twelve.

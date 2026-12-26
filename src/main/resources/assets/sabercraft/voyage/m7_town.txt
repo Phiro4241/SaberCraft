@@ -51,46 +51,46 @@ sefa: Ich kann befehlen. Bitten hab ich verlernt. Geh du mal. <<set m7.sefa>> | 
 
 == m7.tilde
 ~: Ein Koffer, ein Mantel, ein Hut. Neben ihr auf der Bank liegt noch ein Hut. | A suitcase, a coat, a hat. On the bench beside her lies another hat.
-tilde: Sie kommen wegen des Bootes. | You've come about the boat.
+m7.tilde: Sie kommen wegen des Bootes. | You've come about the boat.
 * Es wartet nur noch auf Sie. | It's only waiting for you.
 * Darf ich mich setzen? | May I sit down? -> sit
 * Wem gehört der zweite Hut? | Whose is the other hat? -> hat
-tilde: Dann sagen Sie ihm bitte, es soll fahren. | Then kindly tell it to go.
+m7.tilde: Dann sagen Sie ihm bitte, es soll fahren. | Then kindly tell it to go.
 -> hat
 @sit
-tilde: Da sitzt mein Mann. | That's my husband's seat.
+m7.tilde: Da sitzt mein Mann. | That's my husband's seat.
 ~: Da sitzt niemand. | There's nobody in it.
 @hat
-tilde: Er ist nur kurz zur Rampe runter. Er wollte nachsehen, ob das Boot fest ist. | He just popped down to the slipway. He wanted to see if the boat was tied up.
+m7.tilde: Er ist nur kurz zur Rampe runter. Er wollte nachsehen, ob das Boot fest ist. | He just popped down to the slipway. He wanted to see if the boat was tied up.
 * Wann war das? | When was that?
 * War es fest? | Was it? -> tied
-tilde: An einem Dienstag. Vor zweiundzwanzig Jahren. | On a Tuesday. Twenty-two years ago.
+m7.tilde: An einem Dienstag. Vor zweiundzwanzig Jahren. | On a Tuesday. Twenty-two years ago.
 -> sugar
 @tied
-tilde: Das Boot ja. | The boat was.
+m7.tilde: Das Boot ja. | The boat was.
 @sugar
-tilde: Wenn er heute kommt, und ich bin nicht da, was macht er dann? Der Mann findet nicht mal die Zuckerdose. | If he comes back today and I'm not here, what will he do? The man can't even find the sugar bowl.
+m7.tilde: Wenn er heute kommt, und ich bin nicht da, was macht er dann? Der Mann findet nicht mal die Zuckerdose. | If he comes back today and I'm not here, what will he do? The man can't even find the sugar bowl.
 * Ich warte hier auf ihn. Ich schicke ihn nach. | I'll wait for him. I'll send him on. -> wait
 * Er kommt nicht mehr. | He isn't coming back. -> truth
 * Dann bleiben Sie. | Then stay. -> stay
 @wait
 ~: Sie sieht dich lange an. Dann gibt sie dir den Hut. | She looks at you for a long time. Then she gives you the hat.
-tilde: Größe achtundfünfzig. Sie erkennen ihn daran, dass er zu spät kommt. <<set m7.tilde.aboard; set m7.hat; item m7.hat>> | Size fifty-eight. You'll know him by his being late.
+m7.tilde: Größe achtundfünfzig. Sie erkennen ihn daran, dass er zu spät kommt. <<set m7.tilde.aboard; set m7.hat; item m7.hat>> | Size fifty-eight. You'll know him by his being late.
 -> go
 @truth
 ~: Ein paar Möwen streiten sich um nichts. | A few gulls are squabbling over nothing.
-tilde: Das weiß ich doch. Ich bin alt, nicht dumm. | I know that. I'm old, not daft.
-tilde: Es hat nur noch nie jemand laut gesagt. Alle reden immer so leise mit mir. | It's just that nobody's ever said it out loud. They all speak so softly to me.
+m7.tilde: Das weiß ich doch. Ich bin alt, nicht dumm. | I know that. I'm old, not daft.
+m7.tilde: Es hat nur noch nie jemand laut gesagt. Alle reden immer so leise mit mir. | It's just that nobody's ever said it out loud. They all speak so softly to me.
 ~: Sie rückt den zweiten Hut auf der Bank gerade und steht auf. <<set m7.tilde.aboard; set m7.tilde.truth>> | She straightens the other hat on the bench and gets up.
 @go
-tilde: Tragen Sie den Koffer nicht. Den trage ich seit Jahren jeden Morgen her. <<do m7.tilde.goes>> | Don't carry the suitcase. I've carried it here every morning for years.
+m7.tilde: Tragen Sie den Koffer nicht. Den trage ich seit Jahren jeden Morgen her. <<do m7.tilde.goes>> | Don't carry the suitcase. I've carried it here every morning for years.
 -> END
 @stay
-tilde: Sehen Sie. War doch gar nicht schwer. | There, you see. That wasn't so hard.
+m7.tilde: Sehen Sie. War doch gar nicht schwer. | There, you see. That wasn't so hard.
 ~: Sie rückt ein Stück zur Seite. Nicht weit. Etwa so weit wie ein Hut. <<set m7.tilde.stayed>> | She moves over a little. Not far. About the width of a hat.
 
 == m7.tilde.after
-tilde: Es wird ein schöner Tag. Man sieht es am Nebel. Der hat es eilig. | It's going to be a nice day. You can tell by the fog. It's in a hurry.
+m7.tilde: Es wird ein schöner Tag. Man sieht es am Nebel. Der hat es eilig. | It's going to be a nice day. You can tell by the fog. It's in a hurry.
 
 == m7.note
 ~: Der Zettel steckt unter einem Schraubenschlüssel. „Bin in der Bucht. Sag's keinem. Bring die Spule mit, die GROSSE, nicht die schöne. J.“

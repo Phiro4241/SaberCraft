@@ -15,7 +15,7 @@ wait 60; shot m7a_out
 at 343.2 86 268.0 -110 5; wait 60; shot m7a_quay
 at 347.0 86 267.9 -110 5; talk sefa; talking 20; wait 20; shot m7a_sefa; through 1 1 1
 expect m7.sefa
-tp town.quay.bench.seat 1.6 0 1.4; look @m7.tilde; talk m7.tilde; talking 20; wait 20; shot m7a_tilde; through 3 1 1
+tp town.quay.bench.seat 1.6 0 1.4; look @m7.tilde; talk m7.tilde; talking 20; wait 20; shot m7a_tilde; next; wait 40; shot m7a_tilde2; through 3 1 1
 wait 60; shot m7a_goes
 expect m7.tilde.aboard; expect m7.hat
 at 347.4 86 261.4 -90 5; talk dax; talking 20; wait 20; shot m7a_dax; through 1 1
