@@ -504,6 +504,8 @@ public final class VoyagePlay {
 			}
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
 			case "easy", "normal", "hard" -> this.difficulty(words[0]);
+			// (Nobody strikes for so long: these machines take many ticks for what a hand does at once.)
+			case "truce" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.truce(s, (int) number(words, 1, 100.0)));
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
 			case "clock" -> this.server(s -> s.hourTo(Double.parseDouble(first), (int) number(words, 2, 1200.0)));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
