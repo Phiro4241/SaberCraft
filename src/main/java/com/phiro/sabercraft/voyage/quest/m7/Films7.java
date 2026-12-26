@@ -97,7 +97,7 @@ public final class Films7 {
 				.at(0, Morning::awake)
 				.radio(2, "m7.fleet", "m7.order.4")
 				.shot(122, Point.by("mira", 0.35, 1.62, 1.55), Point.by("mira", 0.0, 1.52, 0.0), Point.by("mira", 0.2, 1.58, 0.95), Point.by("mira", 0.0, 1.52, 0.0)).fov(0.66).free()
-				.radio(6, "m7.fleet", "m7.order.5")
+				.radio(10, "m7.fleet", "m7.order.5")
 				.fadeOut(8);
 	}
 
@@ -159,7 +159,7 @@ public final class Films7 {
 				.at(0, s -> both(s, Where.PLANET, Track.from(196.0, 74.0, 560.0).to(130, 372.0, 90.0, 402.0), beside()))
 				.show(4, s -> s.sound("voyage.ship_loop", null, 0.7F, 1.0F))
 				.show(28, s -> s.sound("voyage.engine_pass", null, 0.9F, 1.25F))
-				.radio(36, "kesh", "m7.off.2")
+				.radio(46, "kesh", "m7.off.2")
 				.show(80, s -> s.sound("voyage.gull", null, 0.7F, 1.1F))
 				.fadeOut(10);
 	}
@@ -292,20 +292,20 @@ public final class Films7 {
 				.show(6, s -> s.sound("voyage.market_murmur", null, 0.6F, 1.0F))
 				.show(24, s -> s.sound("voyage.comm_in", null, 0.9F, 0.8F))
 				.radio(30, "thorne", "m7.voice.1")
-				.shot(152, Point.at(267.8, 88.7, 266.4), Point.at(275.0, 87.2, 261.0), Point.at(268.7, 88.4, 265.3), Point.at(275.2, 87.2, 261.0)).fov(0.86).without().free()
+				.shot(178, Point.at(267.8, 88.7, 266.4), Point.at(275.0, 87.2, 261.0), Point.at(268.7, 88.4, 265.3), Point.at(275.2, 87.2, 261.0)).fov(0.86).without().free()
 				.at(16, s -> stop(s, "m7.t.3", "nilo", "m7.t.0", "m7.t.1", "bexa", "m7.t.2"))
-				.radio(4, "thorne", "m7.voice.2")
-				.radio(50, "thorne", "m7.voice.2b")
-				.shot(136, Point.at(296.2, 85.7, 278.4), Point.at(298.6, 85.5, 281.0), Point.at(296.5, 85.65, 278.7), Point.at(298.6, 85.5, 281.0)).fov(0.78).without().free()
+				.radio(2, "thorne", "m7.voice.2")
+				.radio(63, "thorne", "m7.voice.2b")
+				.shot(148, Point.at(296.2, 85.7, 278.4), Point.at(298.6, 85.5, 281.0), Point.at(296.5, 85.65, 278.7), Point.at(298.6, 85.5, 281.0)).fov(0.78).without().free()
 				.at(22, s -> stop(s, "marl"))
-				.radio(2, "thorne", "m7.voice.3")
-				.shot(158, Point.at(349.9, 87.7, 269.2), Point.at(345.8, 86.9, 263.2), Point.at(349.3, 87.5, 268.2), Point.at(345.8, 86.9, 262.8)).fov(0.84).without().free()
+				.radio(18, "thorne", "m7.voice.3")
+				.shot(194, Point.at(349.9, 87.7, 269.2), Point.at(345.8, 86.9, 263.2), Point.at(349.3, 87.5, 268.2), Point.at(345.8, 86.9, 262.8)).fov(0.84).without().free()
 				.at(26, s -> stop(s, "sefa", "m7.k.0", "m7.k.1", "m7.k.2", "m7.q.0", "m7.q.1"))
-				.radio(4, "thorne", "m7.voice.4")
-				.radio(76, "thorne", "m7.voice.4b")
-				.shot(104, Point.at(283.9, 89.0, 218.8), Point.at(284.1, 88.35, 222.4), Point.at(284.0, 88.9, 219.3), Point.at(284.15, 88.4, 222.4)).fov(0.84).without().free()
+				.radio(18, "thorne", "m7.voice.4")
+				.radio(110, "thorne", "m7.voice.4b")
+				.shot(120, Point.at(283.9, 89.0, 218.8), Point.at(284.1, 88.35, 222.4), Point.at(284.0, 88.9, 219.3), Point.at(284.15, 88.4, 222.4)).fov(0.84).without().free()
 				.at(14, s -> stop(s, "ansa"))
-				.radio(6, "thorne", "m7.voice.5")
+				.radio(28, "thorne", "m7.voice.5")
 				// A hand that holds another one tighter.
 				.shot(120, Point.at(285.4, 88.1, 244.1), Point.at(282.7, 88.1, 241.5), Point.at(285.1, 88.05, 243.8), Point.at(282.7, 88.1, 241.5)).fov(0.78).without().free()
 				.at(0, s -> {
@@ -474,7 +474,7 @@ public final class Films7 {
 				.say(70, "sefa", "m7.noon.refuse.2")
 				.shot(264, Point.at(343.0, 87.5, 262.8), Point.at(340.0, 87.5, 263.6), Point.at(342.6, 87.5, 262.9), Point.at(340.0, 87.5, 263.6)).fov(0.8).free().without()
 				.say(6, "kestrel", "m7.noon.refuse.3")
-				.radio(84, "vane", "m7.noon.refuse.4")
+				.radio(88, "vane", "m7.noon.refuse.4")
 				.say(168, "kestrel", "m7.noon.refuse.5")
 				.fadeOut(22);
 
