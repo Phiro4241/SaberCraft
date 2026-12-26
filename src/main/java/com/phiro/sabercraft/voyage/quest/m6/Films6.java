@@ -125,10 +125,10 @@ public final class Films6 {
 				}))
 				.say(6, "m6.ilyra", "m6.night.2")
 				// The comlink on the wall.
-				.shot(234, Point.at(293.3, 86.7, 359.4), Point.at(291.9, 86.5, 361.0), Point.at(292.65, 86.65, 359.85), Point.at(291.85, 86.55, 361.0)).fov(0.66).without()
+				.shot(234, Point.at(293.3, 86.7, 359.4), Point.at(291.9, 86.5, 361.0), Point.at(292.65, 86.65, 359.85), Point.at(291.85, 86.55, 361.0)).fov(0.66).without().free()
 				.at(0, s -> with(s, "m6.ilyra", a -> {
 					a.stop();
-					a.at(Where.map(291.7, 85.0, 360.9, -28.0F));
+					a.at(Where.map(291.7, 85.0, 360.9, -66.0F));
 					a.act("listen");
 				}))
 				.show(0, s -> s.sound("voyage.comm_in", null, 0.8F, 0.9F))
