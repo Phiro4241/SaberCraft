@@ -92,6 +92,7 @@ public final class Race {
 	private int ticks;
 	private double along;
 	private int off;
+	private double far;
 	private int over = -1;
 	private int place = 1;
 	private Result result = new Result(0, 0, false, true);
@@ -211,7 +212,8 @@ public final class Race {
 			this.show.tick(s, this);
 		}
 
-		this.along = Math.max(this.along, this.course.follow(player, this.along));
+		// (Nobody is further than the gate they still have to go through.)
+		this.along = Math.min(Math.max(this.along, this.course.follow(player, this.along)), Math.max(this.along, this.course.gateAt[Math.min(this.gate, this.course.gates.size() - 1)]));
 
 		for (int i = 0; i < this.riders.size(); i++) {
 			Rider rider = this.riders.get(i);
@@ -286,6 +288,7 @@ public final class Race {
 
 		if (past > -0.5 && past < 7.0 && side < GATE && Math.abs(d.y) < 9.0) {
 			this.gate++;
+			this.off = 0;
 			s.sound("voyage.race_gate", null, 0.7F, 1.0F + 0.02F * this.gate);
 			this.word(s, "gate", this.gate);
 
@@ -299,8 +302,12 @@ public final class Race {
 		}
 
 		// Past it on the wrong side, or far away: a word, then back to the last gate.
-		boolean lost = past > 9.0 && past < 60.0 && side < 60.0 || d.horizontalDistance() > 170.0;
-		this.off = lost ? this.off + 1 : 0;
+		// (Once it has been missed only turning round counts: whoever races on is fetched back, however fast.)
+		double far = d.horizontalDistance();
+		boolean returns = far < this.far - 0.05 && far < 80.0;
+		boolean lost = past > 9.0 && past < 60.0 && side < 60.0 || far > 170.0 || this.off >= 20;
+		this.off = !lost ? 0 : returns && this.off >= 20 ? this.off : this.off + 1;
+		this.far = far;
 
 		if (this.off == 20) {
 			this.word(s, "missed", 0);
