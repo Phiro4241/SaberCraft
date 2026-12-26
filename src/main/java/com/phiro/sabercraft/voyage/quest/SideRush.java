@@ -6,6 +6,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Hooks;
+import com.phiro.sabercraft.voyage.Pathfinder;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -117,6 +118,7 @@ public final class SideRush {
 				.music("music.voyage_basin")
 				.enter(s -> {
 					Wildlife.quiet(s, true);
+					s.set(Pathfinder.HUSH);
 					Light.ride(s);
 				})
 				.tick(s -> {
@@ -147,6 +149,7 @@ public final class SideRush {
 				.music("none")
 				.enter(s -> {
 					Wildlife.quiet(s, true);
+					s.set(Pathfinder.HUSH);
 
 					if (!s.restored()) {
 						s.tp(Light.edge());
@@ -170,6 +173,7 @@ public final class SideRush {
 				.music("none")
 				.enter(s -> {
 					Wildlife.quiet(s, true);
+					s.set(Pathfinder.HUSH);
 					Light.waits(s);
 				})
 				.talk("juna", "s4.tell")
@@ -186,6 +190,7 @@ public final class SideRush {
 				.music("music.voyage_basin")
 				.enter(s -> {
 					Board.people(s);
+					s.unset(Pathfinder.HUSH);
 					Runnable talk = () -> s.talk("s4.board", s::next, "juna", "kesh");
 
 					if (s.has("s4.film.board")) {
