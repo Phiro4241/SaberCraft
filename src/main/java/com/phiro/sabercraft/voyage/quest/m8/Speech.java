@@ -30,6 +30,7 @@ final class Speech {
 				.hour(19.2, true).tide(1.0F).weather(0.03F)
 				.music("none")
 				.enter(s -> {
+					s.forget(Night.PASSING);
 					s.tideFree();
 
 					if (s.restored()) {

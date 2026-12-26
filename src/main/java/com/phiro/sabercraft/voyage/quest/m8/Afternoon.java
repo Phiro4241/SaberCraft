@@ -220,6 +220,7 @@ public final class Afternoon {
 		return quest.stage(id)
 				.hour(Double.NaN, true)
 				.enter(s -> {
+					s.forget(Night.PASSING);
 					clock(s);
 					creeps(s, task);
 					Town.built(s);
@@ -248,6 +249,7 @@ public final class Afternoon {
 	}
 
 	private static void begin(VoyageSession s) {
+		s.forget(Night.PASSING);
 		clock(s);
 		Town.clear(s);
 		Town.built(s);

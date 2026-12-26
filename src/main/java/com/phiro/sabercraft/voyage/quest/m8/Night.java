@@ -27,6 +27,9 @@ final class Night {
 	/** Where one is pulled out again who fell off the edge of the quay. */
 	private static final List<Where> OUT = List.of(Where.map(316.0, 86.0, 273.4, 90.0F), Where.map(308.0, 86.0, 262.8, 90.0F), Where.map(301.6, 86.0, 238.6, 90.0F));
 
+	/** What only one stage knows: the next one begins without it (they use the same names). */
+	static final String PASSING = "tmp.m8.";
+
 	private Night() {
 	}
 
@@ -36,6 +39,7 @@ final class Night {
 	}
 
 	private static void set(VoyageSession s, float tide) {
+		s.forget(PASSING);
 		s.set("has.lamp");
 		s.tideFree();
 		Vehicles.off(s);
