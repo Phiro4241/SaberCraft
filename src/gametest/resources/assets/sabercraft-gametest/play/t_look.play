@@ -1,11 +1,12 @@
 # To look at: a few places and films once more, as one sees them.
 soft
 lang de
-enter m6.home c2.hale.saved,falcon.landed,has.lamp,skill.echo,c2.lamp.lit
-at 287 84 323.4 -110 10; wait 60; shot tl_bank; talk sefa; wait 24; shot tl_t_sefa; through 1 1
-at 311.0 80 231.4 -125 5; wait 60; shot tl_ramp; talk dax; wait 24; shot tl_t_dax; through 1 1 1
-film m6.night; shots tl_night 1
+enter m9.ward c2.mate.tamsin,c2.tamsin,c2.hale.left,c2.taken.elin,skills
+at 628.6 140 67.6 60 10; wait 60; shot tl_old
+at 629.4 140 90.6 -35 8; wait 30; shot tl_corin
+enter m9.cell c2.mate.kestrel,c2.hale.left,c2.taken.elin,m9.drawing,skills
+at 640.8 130 64 70 4; wait 40; shot tl_cells
+tp dusk.hale.door -0.4 0 0; use m9.cell; wait 30; tp dusk.hale 0.9 0 0; look @hale; wait 10; shot tl_hale; talk hale; wait 50; shot tl_hale2; through 1 1 1 1
 enter m9.plan c2.hale.saved,c2.tamsin,c2.taken.elin,falcon.landed,has.lamp,skills
-at 327.6 86 259.8 50 5; wait 60; shot tl_office1; look 90 5; wait 5; shot tl_office2; look -60 5; wait 5; shot tl_office3
 film m9.out.open; shots tl_out 3
 film m9.out.seal; shots tl_seal 1

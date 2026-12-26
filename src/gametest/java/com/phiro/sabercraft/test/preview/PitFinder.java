@@ -21,6 +21,7 @@ import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.GrowingPlantBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.VineBlock;
@@ -63,7 +64,7 @@ public final class PitFinder {
 	}
 
 	private static byte height(BlockState state) {
-		if (state.getBlock() instanceof LadderBlock || state.getBlock() instanceof VineBlock) {
+		if (state.getBlock() instanceof LadderBlock || state.getBlock() instanceof VineBlock || state.getBlock() instanceof GrowingPlantBlock) {
 			return LADDER;
 		}
 
@@ -142,8 +143,9 @@ public final class PitFinder {
 			}
 
 			for (int far = 1; this.leaps && far <= 7; far++) {
-				for (double up = 1.7; up < 4.3; up += 0.8) {
-					this.over(x, y, z, side, far, feet, up, up - 0.2, to);
+				// (Up high or far, not both: see force.Leap.)
+				for (double up = 1.7; up < (far <= 2 ? 4.6 : far <= 4 ? 3.9 : 2.5); up += 0.7) {
+					this.over(x, y, z, side, far, feet, up, up - 0.1, to);
 				}
 			}
 		}
