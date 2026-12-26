@@ -898,8 +898,8 @@ public final class VoyagePlay {
 						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
 				this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
 			}
-			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end.
-			case "drive" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps((int) number(words, 3, 1)), number(words, 4, 1.0), number(words, 5, 200));
+			// ride drive a 2 [skill [seconds]]: drives a race that is on (or just along the course) to its end;  ride drive on 1 ...: whichever race is on.
+			case "drive" -> this.drive(words[2].equals("on") ? this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s).course()) : com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps((int) number(words, 3, 1)), number(words, 4, 1.0), number(words, 5, 200));
 			// ride trail 0.7 60 x z x z ...: along these points at that share of the speed one can go, for so many seconds at most.
 			case "trail" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.through("trail", java.util.Arrays.stream(words, 4, words.length).mapToDouble(Double::parseDouble).toArray()), number(words, 2, 0.7),
 					number(words, 3, 60));
