@@ -40,7 +40,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()) {
 			context.waitTicks(20);
-			VoyagePlay play = new VoyagePlay(context, world);
+			VoyagePlay play = new VoyagePlay(context, world.getServer());
 			List<String> failures = new ArrayList<>();
 
 			for (String[] script : scripts()) {
@@ -70,7 +70,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 		try {
 			if (wanted.equals("all")) {
 				try (Stream<Path> files = Files.list(folder)) {
-					for (Path file : files.sorted().toList()) {
+					for (Path file : files.filter(f -> !f.getFileName().toString().startsWith("net")).sorted().toList()) {
 						scripts.add(new String[] {file.getFileName().toString().replace(".play", ""), Files.readString(file, StandardCharsets.UTF_8)});
 					}
 				}

@@ -6,7 +6,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -109,7 +109,7 @@ import com.phiro.sabercraft.voyage.Where;
  */
 public final class VoyagePlay {
 	private final ClientGameTestContext context;
-	private final TestSingleplayerContext world;
+	private final TestServerContext host;
 	private final List<String> problems = new ArrayList<>();
 	private final java.util.Set<String> noted = new java.util.HashSet<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
@@ -120,9 +120,9 @@ public final class VoyagePlay {
 	private boolean small;
 	private static ArrivalFilm.@Nullable Shot camera;
 
-	public VoyagePlay(ClientGameTestContext context, TestSingleplayerContext world) {
+	public VoyagePlay(ClientGameTestContext context, TestServerContext host) {
 		this.context = context;
-		this.world = world;
+		this.host = host;
 	}
 
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
@@ -457,7 +457,7 @@ public final class VoyagePlay {
 			case "quit" -> this.server(s -> Voyage.leave(s.player()));
 			case "loose" -> this.loose = first.equals("on");
 			case "again" -> {
-				this.world.getServer().runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
+				this.host.runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
 				this.context.waitTicks(10);
 				this.loaded();
 			}
@@ -630,7 +630,7 @@ public final class VoyagePlay {
 					TestArenas.mother.dies(s);
 				}
 			});
-			case "cmd" -> this.world.getServer().runCommand(command.substring(4));
+			case "cmd" -> this.host.runCommand(command.substring(4));
 			case "log" -> SaberCraft.LOGGER.info("PLAY {}", command.substring(3).strip());
 			case "cast" -> this.server(s -> {
 				var actor = s.cast(first, words[2], Where.map(number(words, 3, 0), number(words, 4, 0), number(words, 5, 0), (float) number(words, 6, 0)));
@@ -662,7 +662,7 @@ public final class VoyagePlay {
 				}
 
 				double all = (System.nanoTime() - start) / 1.0E8;
-				double tick = this.world.getServer().computeOnServer(server -> server.getAverageTickTimeNanos() / 1.0E6);
+				double tick = this.host.computeOnServer(server -> server.getAverageTickTimeNanos() / 1.0E6);
 				SaberCraft.LOGGER.info("PLAY perf {}: tick with frame {} ms, server tick {} ms, frame {} ms, actors drawn {}, memory {} MB", first, String.format(Locale.ROOT, "%.1f", all),
 						String.format(Locale.ROOT, "%.2f", tick), String.format(Locale.ROOT, "%.1f", frames / 1.0E8), ActorScene.drawnForTest(),
 						(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
@@ -750,7 +750,7 @@ public final class VoyagePlay {
 
 	private void difficulty(String id) {
 		this.difficulty = id;
-		this.world.getServer().runOnServer(server -> {
+		this.host.runOnServer(server -> {
 			VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
 
 			if (session != null) {
@@ -771,7 +771,7 @@ public final class VoyagePlay {
 				client.gui.setScreen(null);
 			}
 		});
-		this.world.getServer().runOnServer(server -> {
+		this.host.runOnServer(server -> {
 			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 			VoyageProgress progress = new VoyageProgress();
 			progress.started = true;
@@ -1742,12 +1742,12 @@ public final class VoyagePlay {
 	}
 
 	private void server(Act act) {
-		this.world.getServer().runOnServer(server -> act.on(session(server)));
+		this.host.runOnServer(server -> act.on(session(server)));
 		this.context.waitTicks(1);
 	}
 
 	private <T> T compute(Ask<T> ask) {
-		return this.world.getServer().computeOnServer(server -> ask.of(session(server)));
+		return this.host.computeOnServer(server -> ask.of(session(server)));
 	}
 
 	private static VoyageSession session(net.minecraft.server.MinecraftServer server) {
@@ -1785,7 +1785,7 @@ public final class VoyagePlay {
 
 	/** Notes whoever near the player stands in a wall or over nothing (once each; no failure: some of it is meant). */
 	private void feet() {
-		if (!(boolean) this.world.getServer().computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst()) != null)) {
+		if (!(boolean) this.host.computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst()) != null)) {
 			return;
 		}
 
@@ -1820,11 +1820,11 @@ public final class VoyagePlay {
 	}
 
 	private int clock() {
-		return this.world.getServer().computeOnServer(server -> server.getTickCount());
+		return this.host.computeOnServer(server -> server.getTickCount());
 	}
 
 	private String describe() {
-		return this.world.getServer().computeOnServer(server -> {
+		return this.host.computeOnServer(server -> {
 			VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
 			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
 					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.brain != null

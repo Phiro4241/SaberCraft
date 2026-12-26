@@ -26,6 +26,8 @@ import com.phiro.sabercraft.client.voyage.ui.HudArt;
 import com.phiro.sabercraft.client.voyage.ui.Ink;
 import com.phiro.sabercraft.client.voyage.ui.Sheet;
 import com.phiro.sabercraft.client.voyage.ui.SheetHud;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.voyage.Script;
 
 /**
@@ -74,6 +76,8 @@ public final class VoyageHud implements HudElement {
 	private static String fadeWords = "";
 	/** Ticks since it was shut because the planet is not there yet; -1: open. */
 	private static int curtain = -1;
+	/** Whether the server waits to hear that the planet is there in this game, too. */
+	private static boolean lands;
 	private static int opens;
 	private static final int OPENS = 16;
 	private static String goalShown = "";
@@ -137,6 +141,11 @@ public final class VoyageHud implements HudElement {
 		VoyageClient.on("curtain", tag -> {
 			curtain = tag.getBooleanOr("shut", false) ? 0 : -1;
 			opens = 0;
+			lands = curtain == 0;
+
+			if (lands) {
+				OsmaraWorld.prepare();
+			}
 		});
 		VoyageClient.on("gain", tag -> gains.add(new Object[] {tag.getStringOr("what", ""), tag.getIntOr("amount", 0), 0}));
 		VoyageClient.on("quest", tag -> {
@@ -162,11 +171,17 @@ public final class VoyageHud implements HudElement {
 		gains.clear();
 		fadeAge = -1;
 		curtain = -1;
+		lands = false;
 		goalShown = "";
 	}
 
 	static void tick(Minecraft client) {
 		TalkScreen.tickAll(client);
+
+		if (lands && OsmaraMap.get().ready()) {
+			lands = false;
+			VoyageClient.send("land", "");
+		}
 
 		if (client.isPaused()) {
 			return;

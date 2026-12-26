@@ -98,6 +98,8 @@ public final class Chapters {
 		StoryClient.send(StoryActionPayload.STATE, "", 0);
 
 		if (!VoyageClient.active()) {
+			// (What it needs is made ready meanwhile, there and here.)
+			com.phiro.sabercraft.planet.OsmaraWorld.prepare();
 			VoyageClient.send("state", "");
 		}
 

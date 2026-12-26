@@ -53,7 +53,11 @@ public final class Voyage {
 	/** Those who want in while the planet is still being built, and how. */
 	private static final Map<UUID, Waiting> WAITING = new HashMap<>();
 
-	private record Waiting(String how, List<String> before) {
+	/** Ticks one waits for a player's own game to have the planet, too (over the net). */
+	private static final int PATIENCE = 1200;
+
+	/** ({@code there}: whether the player's own game has the planet.) */
+	private record Waiting(String how, List<String> before, int since, boolean[] there) {
 	}
 
 	/** Who has just come into the world (they are on the server's list only a moment later). */
@@ -433,10 +437,11 @@ public final class Voyage {
 
 	/** Into the chapter as soon as the planet is there. Until then there is a picture to look at, and the server goes on. */
 	private static void soon(ServerPlayer player, String how, List<String> before) {
+		MinecraftServer server = player.level().getServer();
 		OsmaraWorld.prepare();
-		WAITING.put(player.getUUID(), new Waiting(how, before));
+		WAITING.put(player.getUUID(), new Waiting(how, before, server.getTickCount(), new boolean[] {server.isSingleplayerOwner(player.nameAndId())}));
 
-		if (OsmaraMap.get().ready()) {
+		if (OsmaraMap.get().ready() && WAITING.get(player.getUUID()).there[0]) {
 			now(player);
 		} else {
 			curtain(player, true);
@@ -502,7 +507,10 @@ public final class Voyage {
 				if (player == null) {
 					WAITING.remove(id);
 				} else if (OsmaraMap.get().ready()) {
-					now(player);
+					// (Over the net the player's game builds it for itself and says when it has it: see "land".)
+					if (WAITING.get(id).there[0] || server.getTickCount() - WAITING.get(id).since > PATIENCE) {
+						now(player);
+					}
 				} else {
 					// (It could not be built: nobody is left standing before a shut curtain.)
 					WAITING.remove(id);
@@ -544,6 +552,12 @@ public final class Voyage {
 
 		switch (payload.action()) {
 			case "enter" -> soon(player, payload.text(), payload.data().getStringOr("before", "").lines().toList());
+			// (The player's game has the planet, too.)
+			case "land" -> {
+				if (WAITING.get(player.getUUID()) instanceof Waiting waiting) {
+					waiting.there[0] = true;
+				}
+			}
 			case "leave" -> leave(player);
 			case "difficulty" -> difficulty(player, session, payload.text());
 			case "state" -> {

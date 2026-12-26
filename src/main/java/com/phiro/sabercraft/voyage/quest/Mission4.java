@@ -376,9 +376,11 @@ public final class Mission4 {
 					} else {
 						Yard.behindGlass(s);
 						s.cast("elin", Yard.STAIR.step(-0.9, 0.0, 0.1));
-						s.cast("stroud", Yard.CAPTAIN);
+						// (Behind the gate still: he comes in the film.)
+						s.cast("stroud", Where.map(386.0, 106.0, 112.4, -90.0F));
 						s.film("m4.alarm", after -> {
 							Yard.alarm(after);
+							after.cast("stroud", Yard.CAPTAIN);
 							after.talk("m4.stroud", () -> Yard.fight(after, 1), "stroud", "elin");
 						});
 					}
