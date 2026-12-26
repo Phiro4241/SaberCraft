@@ -69,4 +69,4 @@ ui book finds; wait 10; shot s6_book; ui close
 # afterwards
 at 436 66 27 90 5; wait 60; shot s6_after_vesko; talk vesko; through 1; wait 10
 at 296 86 266 30 0; wait 160; shot s6_after_lamp
-hour 22; at 281 87 243 90 10; wait 200; shot s6_after_crab; cam @s6.crab 0.5 0.5 1.6; shot s6_after_crab2; cam off
+hour 22; at 275.5 87 248.5 180 14; wait 200; shot s6_after_crab; cam @s6.crab 0.5 0.5 1.6; shot s6_after_crab2; cam off

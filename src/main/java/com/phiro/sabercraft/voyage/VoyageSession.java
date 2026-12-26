@@ -1924,7 +1924,11 @@ public final class VoyageSession {
 			case "resonance" -> this.resonance(Integer.parseInt(first));
 			case "item" -> this.item(first);
 			case "note" -> this.note(first);
-			case "start" -> this.start(first);
+			case "start" -> {
+				// (Whoever takes something on wants to do it now: it is the one shown.)
+				this.start(first);
+				this.track(first);
+			}
 			case "next" -> {
 				if (first.isEmpty()) {
 					// (In a conversation: of the quest that had it begin.)

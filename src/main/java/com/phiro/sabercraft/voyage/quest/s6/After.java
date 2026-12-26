@@ -11,7 +11,7 @@ import com.phiro.sabercraft.voyage.Where;
 /** Phase 34: what became of the four: somebody at the dock or in the birds' street, something in the well, a lantern that is none, and one who lies on a hill at night. */
 public final class After implements Feature {
 	private static final Vec3 WELL = new Vec3(276.5, 87.0, 238.0);
-	private static final double[][] ROUND = {{274.6, 240.4}, {278.6, 240.9}, {279.4, 243.6}, {275.2, 244.6}, {273.4, 242.0}};
+	private static final double[][] ROUND = {{274.6, 240.4}, {277.5, 240.6}, {277.4, 243.3}, {275.2, 244.6}, {273.4, 242.0}};
 	private static final Where LAMP = Where.map(294.55, 87.05, 269.6, 180.0F);
 	private static final Where YARD = Where.map(309.7, 87.05, 289.6, -90.0F);
 	private static final Where HILL = Where.map(600.5, 44.3, 672.0, 0.0F);

@@ -82,6 +82,13 @@ public final class SideBounties {
 		return SHEETS.stream().allMatch(sheet -> s.has("s6." + sheet + ".paid")) ? "s6.fifth" : "s6.hesk";
 	}
 
+	/** Whoever takes a sheet goes for it now, whatever else there is to do. */
+	private static void taken(VoyageSession s) {
+		if (!s.restored()) {
+			s.track(ID);
+		}
+	}
+
 	/** After he has paid he shows what else he has. */
 	private static void goesOn(VoyageSession s, String said) {
 		if (s.at("s6.board") && !broker(s).equals(said)) {
@@ -109,6 +116,7 @@ public final class SideBounties {
 		quest.stage("crash")
 				.goal("wilds.crash")
 				.enter(s -> {
+					taken(s);
 					look(s, "hatch", HATCH, "s6.look", 1.0F, 4.6F);
 					look(s, "tank", TANK, "s6.feel", 0.9F, 3.8F);
 					look(s, "helmet", HELMET, "s6.helmet", 0.7F, 3.4F);
@@ -202,6 +210,7 @@ public final class SideBounties {
 	private static void beast(Quest quest) {
 		quest.stage("den")
 				.goal("ribs.den.edge")
+				.enter(SideBounties::taken)
 				.talk("hesk", "s6.other")
 				.until(s -> s.on(Where.PLANET) && s.near("ribs.den.edge", 7.0));
 
@@ -265,6 +274,7 @@ public final class SideBounties {
 		quest.stage("well")
 				.goal("town.well")
 				.enter(s -> {
+					taken(s);
 					s.spot("s6.well", Where.of("town.well").at().add(0.0, 0.9, 0.0)).text("s6.look").radius(1.0F).reach(3.8F);
 					s.spot("s6.wait", Where.of("town.well.seat").at().add(0.0, 0.5, 0.0)).text("s6.wait").radius(0.9F).reach(3.6F).hold(10);
 				})
@@ -334,6 +344,7 @@ public final class SideBounties {
 		quest.stage("listen")
 				.goal(Tones::mark)
 				.enter(s -> {
+					taken(s);
 					if (!s.restored()) {
 						s.after(60, () -> Finds.say(s, "s6.d.start"));
 					}
