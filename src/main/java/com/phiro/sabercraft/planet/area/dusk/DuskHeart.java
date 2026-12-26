@@ -255,7 +255,8 @@ final class DuskHeart {
 		lamps.hang("dusk_ceiling", 2, 639.6, y + 4.5, 72.4, 0, 0, 1.0, 11);
 
 		for (double z : new double[] {61.8, 67.0, 72.4}) {
-			lamps.hang("dusk_ceiling", 2, 632.4, y + 4.5, z, 0, 0, 1.0, z == 67.0 ? 8 : 12);
+			// (The one in the middle hangs on no switch: it goes on when all the others are dead.)
+			(z == 67.0 ? new Lamps(c) : lamps).hang("dusk_ceiling", 2, 632.4, y + 4.5, z, 0, 0, 1.0, z == 67.0 ? 13 : 12);
 		}
 
 		// Three white rooms with a wall of glass: a bed, a lamp that never goes out, a leaf on the wall.

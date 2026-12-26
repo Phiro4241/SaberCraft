@@ -104,9 +104,9 @@ public final class Wards {
 			Dusk.sleeper(s, "bed." + beds[i], 3 + i * 5, beds[i]);
 		}
 
-		Actor old = s.cast("oldpatient", "old:12", Where.of("dusk.ward.bed4.bed"));
+		// On the edge of the bed, the feet on the floor.
+		Actor old = s.cast("oldpatient", "old:12", Where.map(625.3, 140.05, 69.85, 180.0F));
 		old.pose(Actor.Pose.SIT).act("think").talk("m9.oldpatient").named("who.oldpatient");
-		old.yaw = -90.0F;
 		Actor corin = s.cast("corin", "dusk.corin.bed");
 		corin.pose(Actor.Pose.SIT).act("count").talk("m9.corin");
 		corin.attentive = false;
