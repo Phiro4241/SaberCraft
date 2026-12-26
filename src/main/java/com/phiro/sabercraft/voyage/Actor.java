@@ -252,7 +252,25 @@ public final class Actor {
 		this.x = at.x;
 		this.y = at.y;
 		this.z = at.z;
+
+		if (track.smooth()) {
+			// (A ship in flight lies as it flies from the first moment on.)
+			this.lie(track.way(0.0F, this.yaw));
+		}
+
 		return this;
+	}
+
+	private void lie(float[] way) {
+		this.yaw = way[0];
+		this.headYaw = way[0];
+		this.pitch = way[1];
+		this.roll = way[2];
+	}
+
+	/** The track it is on now, null: none. */
+	public @Nullable Track track() {
+		return this.track;
 	}
 
 	/** Where its track ends, at once (a film skipped). */
@@ -276,10 +294,15 @@ public final class Actor {
 		this.x = at.x;
 		this.y = at.y;
 		this.z = at.z;
-		this.yaw = way[0];
-		this.headYaw = way[0];
-		this.pitch = Mth.approach(this.pitch, way[1], 4.0F);
-		this.roll = Mth.approach(this.roll, way[2], 4.0F);
+
+		if (track.smooth()) {
+			this.lie(way);
+		} else {
+			this.yaw = way[0];
+			this.headYaw = way[0];
+			this.pitch = Mth.approach(this.pitch, way[1], 4.0F);
+			this.roll = Mth.approach(this.roll, way[2], 4.0F);
+		}
 
 		if (this.trackAge++ >= track.length()) {
 			Runnable then = this.arrived;

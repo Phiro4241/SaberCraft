@@ -22,6 +22,10 @@ public final class Arrival {
 	/** The turret's groups. */
 	private static final List<String> WAVES = List.of("tie:3 left", "tie:2 right wait:6 / tie:2 above", "tie:3 front wait:7 ram:1", "tie:2 behind wait:5 ram:2");
 
+	/** Feet above this are in the upper dome, below the other in the lower one (aboard). */
+	private static final double UP = 11.7;
+	private static final double DOWN = 4.5;
+
 	private Arrival() {
 	}
 
@@ -131,15 +135,19 @@ public final class Arrival {
 
 		quest.stage("guns")
 				.at("falcon:cockpit.door")
-				.goal("falcon:hold.ladder")
+				.goal("falcon:ladder.foot")
+				.goal(s -> s.pos().y < UP ? Where.of("falcon:ladder.foot").at().add(0.0, 1.6, 1.4) : Where.of("falcon:gunner.seat").at().add(0.0, 1.0, 0.0))
 				.held()
 				.hour(17.0, true)
 				.music("music.voyage_space")
 				.enter(Arrival::alarm)
-				.tick(Arrival::shaken);
+				.tick(s -> {
+					shaken(s);
+					climbed(s);
+				});
 
 		quest.stage("turret")
-				.at("falcon:hold.ladder")
+				.at("falcon:gunner.top")
 				.held()
 				.hour(17.0, true)
 				.music("music.voyage_space")
@@ -162,6 +170,7 @@ public final class Arrival {
 	// --- To the guns --------------------------------------------------------------------------------------------
 
 	private static void alarm(VoyageSession s) {
+		s.unset("tmp.manned");
 		s.cast("dax", "falcon:pilot").pose(Actor.Pose.SIT).act("steer");
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("type");
 		s.cast("rorrak", "falcon:engine.drive").act("repair").hold("wrench");
@@ -176,7 +185,9 @@ public final class Arrival {
 		s.after(6, () -> hit(s, 1.0));
 		s.after(20, () -> s.bark("dax", "m1.guns.1"));
 		s.after(110, () -> s.radio("kestrel", "m1.guns.2"));
-		s.spot("m1.ladder", "falcon:hold.ladder").text("m1.guns").radius(1.1F).hold(8).then(VoyageSession::next);
+		// (Up the rungs on foot, by a hand on them, or by the seat above: each way leads to the guns.)
+		s.spot("m1.ladder", Where.of("falcon:ladder.foot").at().add(0.0, 1.5, 1.6)).text("m1.guns").radius(0.9F).hold(8).then(Arrival::man);
+		s.spot("m1.gunseat", Where.of("falcon:gunner.seat").at().add(0.0, 0.7, 0.0)).text("m1.gunseat").radius(0.9F).then(Arrival::man);
 
 		if (!s.has("m1.pipe")) {
 			s.spot("m1.pipe", Where.of("falcon:hold.west").at().add(0.0, 1.5, 0.0)).text("m1.pipe").hold(34).then(x -> {
@@ -208,6 +219,33 @@ public final class Arrival {
 		}
 	}
 
+	/** Whoever has come up the ladder is at the guns: the fight begins by itself. Who goes down is called back. */
+	private static void climbed(VoyageSession s) {
+		if (!s.on(Where.FALCON)) {
+			return;
+		}
+
+		if (s.pos().y > UP) {
+			if (s.every("tmp.up", 14)) {
+				s.after(12, () -> {
+					if (s.pos().y > UP) {
+						man(s);
+					}
+				});
+			}
+		} else if (s.pos().y < DOWN && s.every("tmp.down", 260)) {
+			s.radio("dax", "m1.guns.down");
+		}
+	}
+
+	/** At the guns, whichever way one came; only the first of them counts. */
+	private static void man(VoyageSession s) {
+		if (!s.has("tmp.manned")) {
+			s.set("tmp.manned");
+			s.next();
+		}
+	}
+
 	private static void shaken(VoyageSession s) {
 		if (s.every("tmp.hit", 84)) {
 			hit(s, 0.5 + s.random.nextDouble() * 0.5);
@@ -228,7 +266,7 @@ public final class Arrival {
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("type");
 		s.cast("rorrak", "falcon:engine.drive").act("repair").hold("wrench");
 		s.cast("r2v7", "falcon:hold.north");
-		Flight.Fight fight = Flight.turret(s, WAVES, s::next).back(Where.of("falcon:hold.ladder"));
+		Flight.Fight fight = Flight.turret(s, WAVES, s::next).back(Where.of("falcon:gunner.top"));
 		fight.on("wave.1", () -> s.radio("dax", "m1.turret.wave1"));
 		fight.on("kill.first", () -> s.radio("mira", "m1.turret.first"));
 		fight.on("wave.2", () -> s.radio("mira", "m1.turret.wave2"));
