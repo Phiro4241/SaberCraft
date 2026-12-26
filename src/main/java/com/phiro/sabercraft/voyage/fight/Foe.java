@@ -81,6 +81,10 @@ public abstract class Foe implements Brain {
 	private int wayAt = -1000;
 	private boolean direct;
 	private int stuck;
+	/** Where it has been walking about since when, and when it last did. */
+	private @Nullable Vec3 pacesAt;
+	private int pacesSince;
+	private int pacedAt;
 	/** Where it was stuck the last time, and how often in a row. */
 	private @Nullable Vec3 caughtAt;
 	private int caught;
@@ -505,6 +509,7 @@ public abstract class Foe implements Brain {
 		}
 
 		this.step(s, point, speed);
+		this.pacing(ways, goal, flat);
 
 		if (this.body.blocked || a.moved < speed / 20.0 * 0.15) {
 			if (++this.stuck > 24) {
@@ -540,19 +545,41 @@ public abstract class Foe implements Brain {
 		if (++this.caught >= 3) {
 			List<Vec3> out = ways.find(a.pos(), goal, this.effort());
 
-			if (out != null) {
-				for (Vec3 at : out) {
-					if (at.distanceTo(a.pos()) > 1.3 && at.y < a.y + 0.6) {
-						a.x = at.x;
-						a.y = at.y;
-						a.z = at.z;
-						break;
-					}
-				}
-			}
-
+			this.out(out);
 			this.caughtAt = null;
 		}
+	}
+
+	/** Out of a gap it does not get through, to the next place on the way where there is room again. */
+	private void out(@Nullable List<Vec3> way) {
+		Actor a = this.actor;
+
+		if (way != null) {
+			for (Vec3 at : way) {
+				if (at.distanceTo(a.pos()) > 1.3 && at.y < a.y + 0.6) {
+					a.x = at.x;
+					a.y = at.y;
+					a.z = at.z;
+					break;
+				}
+			}
+		}
+	}
+
+	/** To and fro between things that stand close together and yet no farther: that counts as stuck too. */
+	private void pacing(Ways ways, Vec3 goal, double flat) {
+		Actor a = this.actor;
+
+		if (this.pacesAt == null || this.now - this.pacedAt > 10 || a.distance(this.pacesAt) > 1.6 || flat < 2.5) {
+			this.pacesAt = a.pos();
+			this.pacesSince = this.now;
+		} else if (this.now - this.pacesSince > 90) {
+			this.pacesSince = this.now;
+			this.way = null;
+			this.out(ways.find(a.pos(), goal, this.effort()));
+		}
+
+		this.pacedAt = this.now;
 	}
 
 	/** A step straight to a point, keeping apart from the others and from the player. */

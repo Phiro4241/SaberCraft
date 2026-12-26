@@ -55,7 +55,7 @@ import com.phiro.sabercraft.voyage.Where;
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
- * expect cond                          fails if it does not hold
+ * expect cond                          fails if it does not hold;  until up:foe1:85  waits until that figure stands so high
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
  * speaks [seconds]                     waits until somebody begins to speak by themselves
  * shots name [2]                       watches the film that runs (or begins) and takes so many pictures of every shot
@@ -86,6 +86,7 @@ import com.phiro.sabercraft.voyage.Where;
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
+ * hunts foe1 / carry foe1 x y z        it knows where the player is and comes;  it stands there at once
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
  * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
@@ -593,6 +594,8 @@ public final class VoyagePlay {
 			});
 			case "bring" -> this.server(s -> SaberCraft.LOGGER.info("PLAY bring {}: {}", first, com.phiro.sabercraft.voyage.Wildlife.bring(s, first)));
 			case "rouse" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.raise(s, first.isEmpty() ? "test" : first));
+			case "hunts" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.attack(s.actor(first)));
+			case "carry" -> this.server(s -> s.actor(first).at(Where.map(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0), 0.0F)));
 			case "guard" -> {
 				if (first.equals("on")) {
 					this.context.getInput().holdKey(GLFW.GLFW_KEY_R);
@@ -1794,6 +1797,11 @@ public final class VoyagePlay {
 	private boolean test(String cond) {
 		if (cond.startsWith("spot:")) {
 			return this.compute(s -> s.spot(cond.substring(5)) != null);
+		}
+
+		if (cond.startsWith("up:")) {
+			String[] parts = cond.split(":");
+			return this.compute(s -> s.actor(parts[1]) != null && s.actor(parts[1]).y >= Double.parseDouble(parts[2]));
 		}
 
 		return this.compute(s -> Cond.of(cond).test(s));

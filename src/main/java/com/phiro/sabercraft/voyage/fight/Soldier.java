@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Phase 34: everyone who fights on two legs, on whichever side: with a gun (they look for a place
@@ -32,6 +33,11 @@ public class Soldier extends Foe {
 	protected boolean clear;
 	private int clearAt = -1000;
 	private int blindSince;
+	/** The last tick of the fight, and since when it has not had a line to its target in it. */
+	private int foughtAt = -1000;
+	private int lostSince;
+	/** Whether one of the places it looked at just now has a line. */
+	private boolean stands;
 
 	// The gun.
 	protected int aiming = -1;
@@ -201,16 +207,25 @@ public class Soldier extends Foe {
 		Vec3 at = this.target.pos(s);
 		double distance = Math.hypot(at.x - a.x, at.z - a.z);
 
+		if (this.now - this.foughtAt > 40) {
+			this.lostSince = this.now;
+		}
+
+		this.foughtAt = this.now;
+
 		if ((this.now + a.id) % 4 == 0) {
 			boolean clear = distance < 70.0 && (Senses.clear(s, a.eye(), this.target.chest(s)) || Senses.clear(s, a.eye(), this.target.eye(s)));
 
 			if (clear) {
 				this.clearAt = this.now;
 				this.blindSince = this.now;
+				this.lostSince = this.now;
 			}
 
 			this.clear = clear;
 		}
+
+		this.anew(s);
 
 		if (this.actor.side == Actor.Side.ENEMY && this.target.player() && !this.relentless && this.now - this.clearAt > 40 && this.squad.last != null
 				&& this.now - this.squad.seenAt > 40) {
@@ -226,6 +241,21 @@ public class Soldier extends Foe {
 			this.closeIn(s, at, distance);
 		} else {
 			this.shootout(s, at, distance);
+		}
+	}
+
+	/**
+	 * One of those who come straight for the player, and for more than half a minute there was no way (fallen
+	 * off a quay, behind a crate): it comes once more from where it came, unless somebody looks.
+	 */
+	private void anew(VoyageSession s) {
+		if (this.relentless && !this.guard && this.actor.side == Actor.Side.ENEMY && this.target.player() && this.now - this.lostSince > 700) {
+			this.lostSince = this.now;
+
+			if (this.actor.pos().distanceTo(this.home) > 3.0 && !Battle.watched(s, this.actor.pos()) && !Battle.watched(s, this.home) && s.pos().distanceTo(this.home) > 5.0) {
+				this.actor.at(new Where(this.actor.place, this.home, this.homeYaw));
+				this.spot = null;
+			}
 		}
 	}
 
@@ -418,7 +448,7 @@ public class Soldier extends Foe {
 		if (!steady && this.spot != null) {
 			double off = Math.hypot(this.spot.x - a.x, this.spot.z - a.z);
 
-			if (off > 0.7) {
+			if (off > 0.7 || Math.abs(this.spot.y - a.y) > 2.2) {
 				// Backwards or sideways slowly, the eyes on the target; a long way running.
 				boolean runs = off > 6.0 && this.aiming < 0;
 
@@ -460,6 +490,7 @@ public class Soldier extends Foe {
 			this.looked = PLACES;
 			this.best = null;
 			this.bestScore = -1.0E9;
+			this.stands = false;
 		}
 
 		if (this.looked <= 0 || (this.now + a.id) % 2 != 0) {
@@ -477,6 +508,7 @@ public class Soldier extends Foe {
 			Vec3 chest = this.target.chest(s);
 			boolean stands = Senses.clear(s, to.add(0.0, 1.6, 0.0), chest);
 			score += stands ? 7.0 : 0.0;
+			this.stands |= stands;
 
 			if (stands && !Senses.clear(s, to.add(0.0, 0.7, 0.0), chest)) {
 				score += 3.5;
@@ -499,7 +531,9 @@ public class Soldier extends Foe {
 		}
 
 		if (this.looked == 0) {
-			this.spot = this.best != null ? this.best : at;
+			// (No line for long, and from nowhere round about: up to them.)
+			boolean near = !this.stands && !this.guard && anchor == null && this.now - this.lostSince > 100;
+			this.spot = this.best != null && !near ? this.best : at;
 			this.spotUntil = this.now + STAY + random(s).nextInt(60);
 			this.blindSince = this.now;
 		}
@@ -516,7 +550,7 @@ public class Soldier extends Foe {
 		}
 
 		// (On another floor than its target and blind there: down the stairs, or up.)
-		boolean other = Math.abs(at.y - a.y) > 3.5 && this.now - this.clearAt > 60;
+		boolean other = Math.abs(at.y - a.y) > 1.8 && this.now - this.clearAt > 60;
 		List<Vec3> marks = Fights.coverMarks(s, a.pos(), 18.0);
 
 		if (!marks.isEmpty() && this.looked % 2 == 0) {

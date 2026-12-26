@@ -120,6 +120,7 @@ final class DuskMarks {
 		c.mark("dusk.warden.door", 668.0, y, 85.4, 180);
 		c.mark("dusk.warden", 668.0, y, 79.0, 180);
 		c.mark("dusk.warden.out", 668.0, y, 53.4, 180);
+		c.mark("dusk.warden.in", 668.0, y, 53.4, 0);
 		c.mark("dusk.warden.middle", X, y, Z, 0);
 
 		for (int i = 0; i < 4; i++) {

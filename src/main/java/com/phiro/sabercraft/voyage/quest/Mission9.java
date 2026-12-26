@@ -179,7 +179,7 @@ public final class Mission9 {
 				.until(s -> s.near("dusk.hall.4", 3.6));
 
 		quest.stage("keeper")
-				.at("dusk.warden.out")
+				.at("dusk.warden.in")
 				.held()
 				.hour(4.4, true)
 				.enter(s -> {
@@ -193,7 +193,7 @@ public final class Mission9 {
 				.film("m9.keeper");
 
 		quest.stage("warden")
-				.at("dusk.warden.out")
+				.at("dusk.warden.in")
 				.held()
 				.armed()
 				.hour(4.4, true)

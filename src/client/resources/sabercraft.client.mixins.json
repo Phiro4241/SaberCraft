@@ -18,6 +18,7 @@
     "GameRendererMixin",
     "HudAccessor",
     "HumanoidModelMixin",
+    "IrisPipelineMixin",
     "ItemInHandLayerMixin",
     "ItemInHandRendererMixin",
     "KeyboardHandlerMixin",
