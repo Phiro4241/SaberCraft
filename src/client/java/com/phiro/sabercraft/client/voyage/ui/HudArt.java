@@ -260,6 +260,19 @@ public final class HudArt {
 		return y + h + 6.0F;
 	}
 
+	/** Whether what comes over the radio at that height reaches into large words (in a small window it may). */
+	public static boolean reaches(Ink ink, String name, String words, float y, String title) {
+		List<String> rows = ink.split(words, Math.min(220.0F, ink.width * 0.40F), Ink.TEXT);
+		float right = ink.width(name, Ink.TEXT) + 22.0F;
+
+		for (String row : rows) {
+			right = Math.max(right, ink.width(row, Ink.TEXT));
+		}
+
+		float wide = Math.min(ink.engravedWidth(title, 2.0F, 3.0F), ink.width - 24.0F);
+		return y + 15.0F + rows.size() * 10.0F > ink.height * 0.24F - 3.0F && right + 14.0F > (ink.width - wide) / 2.0F;
+	}
+
 	/** Something added, at the lower right. */
 	public static void gain(Ink ink, String icon, String words, int colour, float y, float in, float time) {
 		float w = ink.width(words, Ink.TEXT);

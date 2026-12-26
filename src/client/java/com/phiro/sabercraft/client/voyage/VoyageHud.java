@@ -65,6 +65,9 @@ public final class VoyageHud implements HudElement {
 	/** Whether it stands under the crosshair just now what the use key does. */
 	private static boolean prompted;
 	private static @Nullable Passing title;
+	/** Whether what comes over the radio reaches to where large words stand, and for how long those have waited by now. */
+	private static boolean spoken;
+	private static int waited;
 	private static final List<Passing> toasts = new ArrayList<>();
 	private static final List<Passing> lines = new ArrayList<>();
 	/** Those of them that stood low in the picture when it was last drawn, the oldest first. */
@@ -206,8 +209,8 @@ public final class VoyageHud implements HudElement {
 		}
 
 		if (!FilmPlayer.running()) {
-			if (title != null && ++title.age > title.length) {
-				title = null;
+			if (title != null) {
+				large(title);
 			}
 
 			// (One thing after the other: large words first.)
@@ -275,6 +278,36 @@ public final class VoyageHud implements HudElement {
 		cover(graphics, font, width, height, partial);
 	}
 
+	/** Large words get older; they wait for the end of a radio call they would stand in, and make way for one that comes later. */
+	private static void large(Passing words) {
+		if (spoken && words.age < 8) {
+			words.age = 0;
+
+			// (The name of a place that long after one came there says nothing any more.)
+			if (++waited > 300 && !words.kind.equals("quest")) {
+				title = null;
+				waited = 0;
+			}
+
+			return;
+		}
+
+		waited = 0;
+
+		if (spoken) {
+			words.age = Math.max(words.age, words.length - Math.min(16, words.age));
+		}
+
+		if (++words.age > words.length) {
+			title = null;
+		}
+	}
+
+	/** How much of the large words shows. */
+	private static float titled(float partial) {
+		return title == null || waited > 0 ? 0.0F : in(title, partial, 16.0F);
+	}
+
 	private static float in(Passing p, float partial, float edge) {
 		return Mth.clamp(Math.min(p.age + partial, p.length - p.age - partial) / edge, 0.0F, 1.0F);
 	}
@@ -306,7 +339,7 @@ public final class VoyageHud implements HudElement {
 		}
 
 		// (Large words have the picture for themselves.)
-		float strong = title == null ? 1.0F : Math.max(1.0F - 2.0F * in(title, partial, 16.0F), 0.0F);
+		float strong = title == null ? 1.0F : Math.max(1.0F - 2.0F * titled(partial), 0.0F);
 		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
 		ink.push().pale(strong);
 		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
@@ -369,7 +402,7 @@ public final class VoyageHud implements HudElement {
 
 		// (Not across large words.)
 		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
-		float strong = across ? Math.max(1.0F - 2.0F * in(title, partial, 16.0F), 0.0F) : 1.0F;
+		float strong = across ? Math.max(1.0F - 2.0F * titled(partial), 0.0F) : 1.0F;
 		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F) * strong, time);
 	}
 
@@ -472,15 +505,16 @@ public final class VoyageHud implements HudElement {
 	}
 
 	private static void passing(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
-		if (title != null) {
+		if (title != null && waited == 0) {
 			String under = title.kind.equals("quest") ? title.key + ".about" : title.under;
-			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", in(title, partial, 16.0F), time);
+			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", titled(partial), time);
 		}
 
 		// (In a cockpit what is to be done stands at the top, in the middle.)
 		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
 		HudArt.hush();
 		LOW.clear();
+		spoken = false;
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
@@ -492,7 +526,10 @@ public final class VoyageHud implements HudElement {
 			float in = in(line, partial, 6.0F);
 
 			if (line.kind.equals("radio")) {
-				y = HudArt.radio(ink, name(line.under).getString(), VoyageClient.text(line.key).getString(), colour(line.under, true), y, in, time);
+				String name = name(line.under).getString();
+				String words = VoyageClient.text(line.key).getString();
+				spoken |= title != null && HudArt.reaches(ink, name, words, y, VoyageClient.text(title.key).getString());
+				y = HudArt.radio(ink, name, words, colour(line.under, true), y, in, time);
 			} else {
 				bark(ink, client, width, height, line, tag, in);
 			}

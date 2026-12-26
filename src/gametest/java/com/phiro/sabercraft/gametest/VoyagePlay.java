@@ -104,6 +104,7 @@ import com.phiro.sabercraft.voyage.Where;
  * bacta 3                              so many charges
  * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
  * small on                             a small window (pictures stay as large): more ticks a second
+ * back x y z yaw                       where the bot goes on in "win" after a defeat (up a climb it does not find itself)
  * snap strike.slam windup.throw         the bot takes a picture of these the next time it sees them
  * </pre>
  */
@@ -115,6 +116,8 @@ public final class VoyagePlay {
 	/** Goes on after what fails (for a long look at many things in one run). */
 	private boolean loose;
 	private boolean aside;
+	/** Where the bot goes on after a defeat, if the way there is one it does not find itself (a climb). */
+	private String back = "";
 	/** The difficulty this script asked for, for every beginning from there on. */
 	private String difficulty = "normal";
 	/** The window is small but for the pictures. */
@@ -242,6 +245,7 @@ public final class VoyagePlay {
 
 		switch (words[0]) {
 			case "enter" -> {
+				this.back = "";
 				this.enter(first, words.length > 2 ? words[2] : "");
 				this.tough(false);
 			}
@@ -614,6 +618,7 @@ public final class VoyagePlay {
 				}
 			});
 			case "bot" -> new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "back" -> this.back = command.substring(4).strip();
 			case "win" -> this.win((int) number(words, 1, 90.0), command.split("\\s+", 3)[2]);
 			case "fight" -> {
 				// Goes on through the breaths between two waves, and after a defeat.
@@ -1734,6 +1739,11 @@ public final class VoyagePlay {
 
 				for (int i = 0; i < 300 && this.<Boolean>compute(VoyageSession::failing); i++) {
 					this.context.waitTick();
+				}
+
+				if (!this.back.isEmpty()) {
+					this.context.waitTicks(40);
+					this.command("at " + this.back);
 				}
 
 				quiet = this.clock();
