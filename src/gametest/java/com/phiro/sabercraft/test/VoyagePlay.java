@@ -62,7 +62,7 @@ import com.phiro.sabercraft.voyage.Where;
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
- * smash s6.probe [12]                  strikes at that thing, wherever it goes, at most so often, until it is gone
+ * smash s6.probe 12 cond               strikes at that thing, wherever it goes, at most so often, until the condition holds
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
  * hold w ctrl / release w / release    keys (or mouse1, mouse2) held until they are let go; release alone: all of them
@@ -333,7 +333,7 @@ public final class VoyagePlay {
 			}
 			case "attack" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 			case "smash" -> {
-				for (int i = 0; i < (int) number(words, 2, 12) && this.compute(s -> s.actor(first) != null); i++) {
+				for (int i = 0; i < Integer.parseInt(words[2]) && !this.test(words[3]); i++) {
 					this.command("by " + first + " 1.6");
 					this.context.waitTicks(3);
 					this.command("look @" + first);
@@ -341,8 +341,8 @@ public final class VoyagePlay {
 					this.context.waitTicks(14);
 				}
 
-				if (this.compute(s -> s.actor(first) != null)) {
-					throw new AssertionError("it is still there: " + first);
+				if (!this.test(words[3])) {
+					throw new AssertionError("it holds: " + first);
 				}
 			}
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);

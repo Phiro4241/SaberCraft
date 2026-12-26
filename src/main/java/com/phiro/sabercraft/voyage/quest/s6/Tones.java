@@ -234,6 +234,16 @@ public final class Tones {
 		kept.over = true;
 		s.unspot("s6.pull");
 		s.set("s6.d.smashed");
+
+		if (s.actor("s6.probe") instanceof Actor probe) {
+			// (Struck out of the air as it fled: it falls all the way.)
+			double floor = s.ways(Where.PLANET).floor(probe.x, probe.y + 0.2, probe.z, 5.0);
+
+			if (!Double.isNaN(floor)) {
+				probe.at(new Where(Where.PLANET, new Vec3(probe.x, floor, probe.z), probe.yaw));
+			}
+		}
+
 		s.after(20, () -> Finds.say(s, "s6.d.broken"));
 		s.after(100, () -> s.radio("s6.probe", "s6.d.last"));
 		s.after(190, s::next);
