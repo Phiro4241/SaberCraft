@@ -1,6 +1,10 @@
 package com.phiro.sabercraft.voyage.vehicle;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Voyage;
@@ -43,7 +48,12 @@ public final class Craft {
 	private static final Map<String, double[][]> BOXES = new HashMap<>();
 	/** The ramp of the Falcon: hinge (x, y, z), length, half its width; it comes down to -z. */
 	public static final double[] RAMP = {-4.6, 2.75, -3.0, 6.8, 1.15};
-	private static final float[][] FALCON_FEET = {{-2.9F, 8.4F}, {2.9F, 8.4F}, {-7.0F, -4.6F}, {7.0F, -4.6F}, {-1.9F, -8.2F}, {1.9F, -8.2F}};
+	/** So many kinds of skiff stand differently in the way (their loads). */
+	public static final int SKIFFS = 2;
+	private static final double[][] NONE = new double[0][];
+	/** The hulls, made from the models that are drawn (see the tool that writes the file). */
+	private static final String FILE = "/assets/" + SaberCraft.MOD_ID + "/voyage/hulls.txt";
+	private static @Nullable Map<String, double[][]> hulls;
 
 	private Craft() {
 	}
@@ -135,8 +145,16 @@ public final class Craft {
 				continue;
 			}
 
-			int nx = straight ? 1 : Math.max(1, (int) Math.ceil((b[3] - b[0]) / 0.8));
-			int nz = straight ? 1 : Math.max(1, (int) Math.ceil((b[5] - b[2]) / 0.8));
+			double cx = c.x + (b[0] + b[3]) * 0.5 * cos - (b[2] + b[5]) * 0.5 * sin;
+			double cz = c.z + (b[0] + b[3]) * 0.5 * sin + (b[2] + b[5]) * 0.5 * cos;
+			double wide = (b[3] - b[0] + b[5] - b[2]) * 0.5 + 0.7;
+
+			if (cx + wide < near.minX || cx - wide > near.maxX || cz + wide < near.minZ || cz - wide > near.maxZ) {
+				continue;
+			}
+
+			int nx = straight ? 1 : Math.max(1, (int) Math.ceil((b[3] - b[0]) / 0.45));
+			int nz = straight ? 1 : Math.max(1, (int) Math.ceil((b[5] - b[2]) / 0.45));
 
 			for (int i = 0; i < nx; i++) {
 				for (int k = 0; k < nz; k++) {
@@ -147,8 +165,8 @@ public final class Craft {
 					double wx = c.x + mx * cos - mz * sin;
 					double wz = c.z + mx * sin + mz * cos;
 					// (Askew: a little less than what holds it all.)
-					double ex = straight ? Math.abs(hx * cos) + Math.abs(hz * sin) : Math.max(hx, hz) * 1.1;
-					double ez = straight ? Math.abs(hx * sin) + Math.abs(hz * cos) : Math.max(hx, hz) * 1.1;
+					double ex = (Math.abs(hx * cos) + Math.abs(hz * sin)) * (straight ? 1.0 : 0.9);
+					double ez = (Math.abs(hx * sin) + Math.abs(hz * cos)) * (straight ? 1.0 : 0.9);
 
 					if (wx + ex < near.minX - 0.7 || wx - ex > near.maxX + 0.7 || wz + ez < near.minZ - 0.7 || wz - ez > near.maxZ + 0.7) {
 						continue;
@@ -163,7 +181,7 @@ public final class Craft {
 	/** The boxes of a kind (x0 y0 z0 x1 y1 z1); state as for its model. */
 	public static double[][] list(String kind, int number, int state) {
 		return switch (kind) {
-			case "falcon" -> (state & 2) != 0 ? new double[0][] : BOXES.computeIfAbsent((state & 1) != 0 ? "falcon.down" : "falcon.up", key -> falcon(key.endsWith("down")));
+			case "falcon" -> (state & 2) != 0 ? NONE : (state & 1) != 0 ? BOXES.computeIfAbsent("falcon.ramp", key -> ramp(hull("falcon.down"))) : hull("falcon.up");
 			// The tray of a crane: three high sides, open to the +z of it.
 			case "lift" -> number == 1 ? BOXES.computeIfAbsent("lift1", key -> new double[][] {{-1.2, -0.3, -1.2, 1.2, 0.16, 1.2}, {-1.2, 0.16, -1.2, 1.2, 1.3, -1.08}, {-1.2, 0.16, -1.2, -1.08, 1.3, 1.2},
 					{1.08, 0.16, -1.2, 1.2, 1.3, 1.2}}) : BOXES.computeIfAbsent(kind, key -> new double[][] {{-2.0, -0.34, -2.0, 2.0, 0.0, 2.0}, {1.87, 0.0, -2.0, 1.99, 1.10, 2.0}, {-1.99, 0.0, -2.0, -1.87, 1.10, 2.0},
@@ -175,90 +193,65 @@ public final class Craft {
 			});
 			case "lamp" -> Math.floorMod(number, 3) == 0 ? BOXES.computeIfAbsent("lamp", key -> new double[][] {{-0.16, 0.0, -0.16, 0.16, 3.2, 0.16}}) : new double[0][];
 			case "speeder" -> BOXES.computeIfAbsent(kind, key -> new double[][] {{-0.30, 0.15, -1.1, 0.30, 0.85, 1.3}});
-			case "fogboat" -> BOXES.computeIfAbsent(kind, key -> new double[][] {{-0.9, -0.3, -2.0, 0.9, 0.5, 2.0}});
-			case "freighter" -> (state & 2) != 0 ? new double[0][]
-					: BOXES.computeIfAbsent("freighter" + Math.floorMod(number, 3), key -> switch (Math.floorMod(number, 3)) {
-						case 0 -> new double[][] {{-2.9, 0.7, -15.6, 2.9, 2.6, 13.5}, {-3.9, 2.6, -16.0, 3.9, 4.6, 12.0}, {-1.6, 2.6, 12.0, 1.6, 6.0, 16.6}, {-5.7, 1.6, -15.2, -2.9, 4.4, -10.6},
-								{2.9, 1.6, -15.2, 5.7, 4.4, -10.6}, {-2.4, 0.0, 9.0, 2.4, 1.0, 11.0}, {-3.4, 0.0, -9.0, 3.4, 1.0, -7.0}};
-						case 1 -> new double[][] {{-2.2, 2.8, -12.0, 2.2, 5.0, 13.6}, {-2.7, 3.6, -14.4, 2.7, 9.8, -9.0}, {-1.9, 0.0, 9.0, -1.3, 2.8, 11.0}, {1.3, 0.0, 9.0, 1.9, 2.8, 11.0},
-								{-2.9, 0.0, -9.0, -2.3, 2.8, -7.0}, {2.3, 0.0, -9.0, 2.9, 2.8, -7.0}, {-5.4, 2.7, -15.0, -2.4, 5.7, -10.2}, {2.4, 2.7, -15.0, 5.4, 5.7, -10.2}};
-						default -> new double[][] {{-1.9, 1.2, -8.2, 1.9, 2.8, 7.6}, {-2.6, 2.8, -8.5, 2.6, 4.5, 6.8}, {-0.8, 2.8, 6.8, 0.8, 5.4, 9.8}};
-					});
-			case "petrel" -> (state & 2) != 0 ? new double[0][] : BOXES.computeIfAbsent(kind, key -> new double[][] {{-1.0, 1.4, -4.2, 1.0, 2.9, 4.6}, {-1.3, 0.0, -3.0, -1.0, 0.3, 2.6}, {1.0, 0.0, -3.0, 1.3, 0.3, 2.6}, {-0.7, 2.9, -0.9, 0.7, 3.8, 1.6},
-					{-4.1, 2.7, -2.9, -1.0, 4.1, 1.3}, {1.0, 2.7, -2.9, 4.1, 4.1, 1.3}, {-6.9, 2.5, -2.4, -4.1, 3.3, 0.2}, {4.1, 2.5, -2.4, 6.9, 3.3, 0.2}, {-2.0, 1.8, -4.7, 2.0, 2.2, -3.3}});
-			case "shuttle" -> (state & 2) != 0 ? new double[0][] : BOXES.computeIfAbsent(kind, key -> new double[][] {{-1.6, 1.2, -4.6, 1.6, 3.8, 3.6}, {-0.3, 0.0, 1.8, 0.3, 1.2, 2.6}, {-1.3, 0.0, -3.2, -0.7, 1.2, -2.2},
-					{0.7, 0.0, -3.2, 1.3, 1.2, -2.2}});
-			default -> new double[0][];
+			case "freighter" -> (state & 2) != 0 ? NONE : hull("freighter." + Math.floorMod(number, 3));
+			case "skiff" -> hull("skiff." + Math.floorMod(number, SKIFFS));
+			case "petrel", "shuttle", "xwing" -> (state & 2) != 0 ? NONE : hull(kind);
+			case "tie", "fogboat" -> hull(kind);
+			default -> NONE;
 		};
 	}
 
-	private static double[][] falcon(boolean down) {
-		List<double[]> list = new ArrayList<>();
+	/** The boxes of a hull. */
+	private static double[][] hull(String name) {
+		if (hulls == null) {
+			hulls = read();
+		}
 
-		// The saucer: strips of three discs; the shaft of the ramp stays open while it is down.
-		double[][] discs = {{7.6, 2.68, 5.6}, {10.2, 2.95, 5.0}, {11.0, 3.40, 4.5}};
+		return hulls.getOrDefault(name, NONE);
+	}
 
-		for (int d = 0; d < 3; d++) {
-			double r = discs[d][0];
+	private static synchronized Map<String, double[][]> read() {
+		Map<String, double[][]> all = new HashMap<>();
 
-			for (int i = 0; i < 22; i++) {
-				double z0 = -11.0 + i;
-				double z = Math.min(Math.abs(z0), Math.abs(z0 + 1.0));
+		try (InputStream in = Craft.class.getResourceAsStream(FILE)) {
+			if (in != null) {
+				String name = "";
+				List<double[]> boxes = new ArrayList<>();
 
-				if (z >= r) {
-					continue;
-				}
-
-				double half = Math.sqrt(r * r - z * z);
-
-				if (down && z0 >= RAMP[2] - RAMP[3] - 0.2 && z0 < RAMP[2] - 1.0) {
-					double x0 = RAMP[0] - RAMP[4];
-					double x1 = RAMP[0] + RAMP[4];
-
-					if (-half < x0) {
-						list.add(new double[] {-half, discs[d][1], z0, x0, discs[d][2], z0 + 1.0});
+				for (String line : (new String(in.readAllBytes(), StandardCharsets.UTF_8) + "\n==").lines().toList()) {
+					if (line.startsWith("==")) {
+						all.put(name, boxes.toArray(double[][]::new));
+						boxes.clear();
+						name = line.substring(2).trim();
+					} else if (!line.isBlank() && !line.startsWith("#")) {
+						double[] box = Arrays.stream(line.trim().split(" ")).mapToDouble(number -> Integer.parseInt(number) / 100.0).toArray();
+						boxes.add(box);
 					}
-
-					list.add(new double[] {x1, discs[d][1], z0, half, discs[d][2], z0 + 1.0});
-				} else {
-					list.add(new double[] {-half, discs[d][1], z0, half, discs[d][2], z0 + 1.0});
 				}
 			}
+		} catch (IOException error) {
+			SaberCraft.LOGGER.error("Voyage: the ships have no hull", error);
 		}
 
-		for (float[] f : FALCON_FEET) {
-			list.add(new double[] {f[0] - 0.62, 0.0, f[1] - 1.0, f[0] + 0.62, 0.16, f[1] + 1.0});
-			list.add(new double[] {f[0] - 0.42, 0.0, f[1] - 0.42, f[0] + 0.42, 2.9, f[1] + 0.42});
+		return all;
+	}
+
+	/** The Falcon's hull with its ramp. */
+	private static double[][] ramp(double[][] hull) {
+		List<double[]> list = new ArrayList<>(List.of(hull));
+		// Steps so small that one walks them like a slope; near the top one goes in (or stops).
+		double drop = RAMP[1] - 0.06;
+		double flat = Math.sqrt(RAMP[3] * RAMP[3] - drop * drop);
+		int steps = 28;
+
+		for (int i = 0; i < steps; i++) {
+			double z1 = RAMP[2] - flat * i / steps;
+			double z0 = RAMP[2] - flat * (i + 1) / steps;
+			double y = RAMP[1] - drop * (i + 0.5) / steps;
+			list.add(new double[] {RAMP[0] - RAMP[4], Math.max(0.0, y - 0.22), z0, RAMP[0] + RAMP[4], y, z1});
 		}
 
-		for (int side = -1; side <= 1; side += 2) {
-			for (int i = 0; i < 8; i++) {
-				double z = 9.2 + i;
-				double out = 5.9 - 2.55 * i / 7.0;
-				list.add(new double[] {Math.min(side * 1.55, side * out), 3.45, z, Math.max(side * 1.55, side * out), 4.5, z + 1.0});
-			}
-		}
-
-		// The cockpit and its passage.
-		list.add(new double[] {-12.9, 2.9, 4.4, -10.3, 5.5, 9.4});
-		list.add(new double[] {-10.6, 3.1, 1.0, -7.6, 5.0, 6.0});
-
-		if (down) {
-			// Steps so small that one walks them like a slope; near the top one goes in (or stops).
-			double drop = RAMP[1] - 0.06;
-			double flat = Math.sqrt(RAMP[3] * RAMP[3] - drop * drop);
-			int steps = 28;
-
-			for (int i = 0; i < steps; i++) {
-				double z1 = RAMP[2] - flat * i / steps;
-				double z0 = RAMP[2] - flat * (i + 1) / steps;
-				double y = RAMP[1] - drop * (i + 0.5) / steps;
-				list.add(new double[] {RAMP[0] - RAMP[4], Math.max(0.0, y - 0.22), z0, RAMP[0] + RAMP[4], y, z1});
-			}
-
-			list.add(new double[] {RAMP[0] - RAMP[4], 2.2, RAMP[2] - 1.1, RAMP[0] + RAMP[4], 5.0, RAMP[2] - 0.9});
-		}
-
+		list.add(new double[] {RAMP[0] - RAMP[4], 2.2, RAMP[2] - 1.1, RAMP[0] + RAMP[4], 5.0, RAMP[2] - 0.9});
 		return list.toArray(new double[0][]);
 	}
 

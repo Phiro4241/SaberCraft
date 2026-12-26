@@ -221,6 +221,18 @@ public final class PlanetPreview {
 					i = args.length;
 				}
 				case "--films" -> code = PlanetCheck.films();
+				case "--stairs" -> {
+					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
+					i = args.length;
+				}
+				case "--hulls" -> {
+					// (With a file: written anew from the models; "check": compared with them.)
+					if (args[++i].equals("check")) {
+						code = com.phiro.sabercraft.client.voyage.craft.Hulls.check().size();
+					} else {
+						com.phiro.sabercraft.client.voyage.craft.Hulls.write(java.nio.file.Path.of(args[i]));
+					}
+				}
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
 			}
