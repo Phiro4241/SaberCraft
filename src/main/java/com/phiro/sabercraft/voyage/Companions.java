@@ -262,17 +262,8 @@ public final class Companions implements Feature {
 		return new Where(s.place(), s.pos(), s.player().getYRot());
 	}
 
-	/**
-	 * Only for {@link Mate}: it cannot keep up. Unseen it is nearer all at once, where the player has
-	 * walked. {@code must}: also when the player happens to look (then as far behind as can be).
-	 */
-	public static boolean catchUp(VoyageSession s, Mate mate, boolean must) {
-		Actor a = mate.actor;
-
-		if (!must && Battle.watched(s, a.pos()) && a.distance(s.pos()) < 40.0) {
-			return false;
-		}
-
+	/** Where the player walked a moment ago and does not look now, or null: there somebody who fell behind can be all at once. */
+	public static @Nullable Vec3 step(VoyageSession s) {
 		Vec3 found = null;
 
 		for (Vec3 step : of(s).steps) {
@@ -284,6 +275,22 @@ public final class Companions implements Feature {
 				found = Double.isNaN(floor) ? found : new Vec3(step.x, floor, step.z);
 			}
 		}
+
+		return found;
+	}
+
+	/**
+	 * Only for {@link Mate}: it cannot keep up. Unseen it is nearer all at once, where the player has
+	 * walked. {@code must}: also when the player happens to look (then as far behind as can be).
+	 */
+	public static boolean catchUp(VoyageSession s, Mate mate, boolean must) {
+		Actor a = mate.actor;
+
+		if (!must && Battle.watched(s, a.pos()) && a.distance(s.pos()) < 40.0) {
+			return false;
+		}
+
+		Vec3 found = step(s);
 
 		if (found == null && must) {
 			Where behind = behind(s, mate.place);

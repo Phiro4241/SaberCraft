@@ -25,7 +25,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  */
 public class VoyageGameTest implements FabricClientGameTest {
 	/** The menu's chapters, a mission from its first to its last stage with its boss, a side quest's end, and the ways of the town. */
-	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay");
+	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay", "u_skip");
 
 	@Override
 	public void runTest(ClientGameTestContext context) {

@@ -1,6 +1,6 @@
 # Over an edge, things to strike to pieces, bacta, rest, what a place does to a great opponent, a crab turned over.
 enter - skill.push,skill.pull
-at 282.5 86 262.5 0 5
+at 280.5 86 262.5 0 5
 wait 20
 draw
 wait 30

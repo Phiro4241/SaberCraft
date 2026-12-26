@@ -1,6 +1,6 @@
 # Unseen from behind, the body found, steps heard.
 enter -
-at 282.5 86 262.5 0 5
+at 280.5 86 262.5 0 5
 wait 40
 prop foe g storm 0 0 8
 wait 10

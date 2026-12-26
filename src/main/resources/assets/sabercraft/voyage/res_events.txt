@@ -37,6 +37,7 @@ $use.ev.knock = Anklopfen | Knock
 $ev.cat.follows = Die Katze kommt mit. Aus freien Stücken, versteht sich. | The cat is coming along. Entirely of its own accord, of course.
 $ev.hide.count = Achtzehn ... neunzehn ... zwanzig. | Eighteen ... nineteen ... twenty.
 $ev.hide.seek = Irgendwo kichert jemand. | Somebody is giggling somewhere.
+$ev.hide.back = Alle drei rennen zurück, wo es angefangen hat. | All three run back to where it began.
 $ev.thief.purse = Bring dem Händler den Beutel zurück. | Take the purse back to the trader.
 $ev.duel.1.0 = Treffer. Eins zu null. | Touch. One to nil.
 $ev.duel.2.0 = Treffer. Zwei zu null. | Touch. Two to nil.
@@ -326,6 +327,9 @@ Ich war gar nicht versteckt! Ich hab nur ... gehockt! | I wasn't hiding at all! 
 Pssst! | Shhh!
 Hihihi ... | Hihihi ...
 Ich bin nicht hier. | I'm not here.
+== ~ev.hide.back
+Hierher! Wir haben was für dich! | Over here! We've got something for you!
+Kommst du? Oder bist du noch beim Zählen? | Are you coming? Or are you still counting?
 == ~ev.hide.lost
 Gewonnen! GEWONNEN! Du findest ja nicht mal deine Füße! | We win! WE WIN! You couldn't even find your own feet!
 == ~ev.hide.busy

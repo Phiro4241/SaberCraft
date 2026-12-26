@@ -4,10 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 
 /** Phase 34: small happenings: children, a cat, a letter, a bottle in the water. */
 final class Little {
@@ -18,6 +21,9 @@ final class Little {
 	static final class Cat extends Happening {
 		private Actor cat;
 		private boolean told;
+		private @Nullable Vec3 was;
+		/** How often in a row it has not got any further. */
+		private int stuck;
 
 		Cat() {
 			super("cat");
@@ -93,15 +99,25 @@ final class Little {
 				this.cat.act(this.age % 200 < 120 ? "sit" : "look");
 				this.cat.lookAt(at.add(0.0, 1.0, 0.0), 14.0F, true);
 			} else if (this.age % 14 == 0) {
-				Vec3 to = this.cat.pos().lerp(at, 1.0 - near * 0.7 / d);
-				Vec3 floor = this.ground(to, 1.6);
+				Vec3 now = this.cat.pos();
+				this.stuck = this.was != null && this.was.distanceToSqr(now) < 0.09 ? this.stuck + 1 : 0;
+				this.was = now;
+				// (Up to somebody; when no way leads there, as far as the nearest free ground.)
+				Vec3 floor = this.stuck % 4 < 2 ? this.ground(at, 1.6) : null;
+				floor = floor == null ? this.ground(now.lerp(at, 1.0 - near * 0.7 / d), 1.6) : floor;
 
-				if (floor == null) {
-					floor = this.ground(at, 1.6);
+				if (this.stuck > 6 || d > 16.0) {
+					Vec3 step = Battle.watched(this.s, now) ? null : Companions.step(this.s);
+
+					if (step != null && step.distanceTo(at) < d) {
+						this.cat.at(new Where(Where.PLANET, step, Where.look(step, at)));
+						this.stuck = 0;
+						return;
+					}
 				}
 
 				if (floor != null) {
-					this.s.walk(this.cat, new Where(Where.PLANET, floor, Where.look(this.cat.pos(), floor)), d > 6.0 ? 5.4 : 3.2, null);
+					this.s.walk(this.cat, new Where(Where.PLANET, floor, Where.look(now, floor)), d > 6.0 ? 5.4 : 3.2, null);
 				}
 			}
 		}
@@ -215,7 +231,7 @@ final class Little {
 			this.middle = this.base.at();
 
 			for (int i = 0; i < 3; i++) {
-				if (this.comes(KIDS[i], LOOKS[i], this.beside(this.base, (i - 1) * 0.9, i == 1 ? 0.5 : 0.0, (i - 1) * -20.0F), 2.4, new Stop.Acted("", ""), null) == null) {
+				if (this.comes(KIDS[i], LOOKS[i], this.beside(this.base, (i - 1) * 0.9, i == 1 ? 0.5 : 0.0, (i - 1) * -20.0F), 3.4, new Stop.Acted("", ""), null) == null) {
 					return false;
 				}
 			}
@@ -332,12 +348,21 @@ final class Little {
 				case "won" -> {
 					Soul kid = this.who("evkid2");
 
+					if (this.since == 60) {
+						this.s.hint("ev.hide.back");
+					}
+
+					if (kid != null && this.since % 170 == 169 && !kid.walker.busy() && this.far(kid.a.pos()) >= 8.0) {
+						this.say(kid, "back");
+						this.act(kid, "beckon", "");
+					}
+
 					if (kid != null && this.since > 40 && !kid.walker.busy() && this.far(kid.a.pos()) < 8.0 && !this.s.talking()) {
 						this.went(true);
 						this.s.add("c2.kind", 1);
 						this.to("talks");
 						this.open("won", () -> this.to("leaves"), kid);
-					} else if (this.since > 700) {
+					} else if (this.since > 1500) {
 						this.went(true);
 						this.to("leaves");
 					}
