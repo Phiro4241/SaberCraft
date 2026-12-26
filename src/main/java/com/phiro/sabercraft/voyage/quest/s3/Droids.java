@@ -10,9 +10,9 @@ public final class Droids {
 
 	public static void stages(Quest quest) {
 		Droid.watch();
-		Hooks.on("s3.reported", Count::reported);
-		Hooks.on("s3.puts", Dock::puts);
-		Hooks.on("s3.load", Dock::load);
+		Hooks.on("s3.reported", s -> s.asQuest("s3", () -> Count.reported(s)));
+		Hooks.on("s3.puts", s -> s.asQuest("s3", () -> Dock.puts(s)));
+		Hooks.on("s3.load", s -> s.asQuest("s3", () -> Dock.load(s)));
 		Dock.first(quest);
 		Cores.stage(quest, 1);
 		Shift.stage(quest);

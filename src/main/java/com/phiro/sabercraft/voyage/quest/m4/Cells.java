@@ -31,7 +31,7 @@ public final class Cells {
 			s.set("m4.code");
 			s.sound("voyage.game_ok", s.pos(), 0.7F, 0.8F);
 			s.unspot("m4.code");
-			doors(s);
+			s.asQuest("m4", () -> doors(s));
 		});
 		Hooks.on("m4.code.wrong", s -> {
 			s.sound("voyage.game_bad", s.pos(), 0.8F, 0.8F);

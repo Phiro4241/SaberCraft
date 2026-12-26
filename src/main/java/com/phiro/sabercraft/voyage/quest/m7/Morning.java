@@ -21,10 +21,10 @@ public final class Morning {
 	/** What the texts ask for by name. */
 	public static void hooks() {
 		Hooks.on("m7.sits", Morning::sits);
-		Hooks.on("m7.elin", Morning::elin);
-		Hooks.on("m7.hale", s -> hale(s, false));
+		Hooks.on("m7.elin", s -> s.asQuest("m7", () -> elin(s)));
+		Hooks.on("m7.hale", s -> s.asQuest("m7", () -> hale(s, false)));
 		Hooks.on("m7.takes", s -> hale(s, true));
-		Hooks.on("m7.chair", Morning::chair);
+		Hooks.on("m7.chair", s -> s.asQuest("m7", () -> chair(s)));
 		Hooks.on("m7.goes", Morning::goes);
 		Hooks.on("m7.tilde.goes", Harbour7::goes);
 		Hooks.on("m7.out", Cove7::out);
