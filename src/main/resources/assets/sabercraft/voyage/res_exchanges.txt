@@ -132,7 +132,7 @@ b: Dann stell sie zum Zoll. | Then put it with customs.
 
 == x.carida
 <<chat docker docker,man quarter.dock 6-19 w0.6>>
-a: Was steht da drauf? "Carida, Depot C-3". | What does it say here? "Carida, Depot C-3".
+a: Was steht da drauf? „Carida, Depot C-3“. | What does it say here? "Carida, Depot C-3".
 b: Falsch geliefert. Seit einem Jahr. | Wrong delivery. A year ago.
 a: Und wenn die das vermissen? | What if they miss it?
 b: Die haben gerade andere Sorgen. | They've got other worries just now.
@@ -340,7 +340,7 @@ a: Doch. Deshalb ja. | I am. That's why.
 
 == x.voice
 [done:m7, !done:m8] <<chat woman,man old,man,woman quarter.houses,quarter.market,in.cantina - once>>
-a: "Gehen Sie bitte früh zu Bett." Meine Mutter hat das so gesagt. | "Please go to bed early." My mother used to say it like that.
+a: „Gehen Sie bitte früh zu Bett.“ Meine Mutter hat das so gesagt. | "Please go to bed early." My mother used to say it like that.
 b: Und dann? | And then?
 a: Dann ist sie weggegangen. | Then she went away.
 
@@ -555,7 +555,7 @@ b: Ich seit zwei. | I've been here two.
 
 == x.troop.denn
 [!done:m8] <<chat troop denn area.keelhaven - once>>
-a: Aro. Du bist doch von hier. Was heißt "Trockene Füße"? | Aro. You're from round here. What does "dry feet" mean?
+a: Aro. Du bist doch von hier. Was heißt „Trockene Füße“? | Aro. You're from round here. What does "dry feet" mean?
 b: Viel Glück. | Good luck.
 a: Das hat die Alte zu mir gesagt. Mit so einem Blick. | That's what the old woman said to me. With a sort of look.
 b: Dann heißt es was anderes. | Then it means something else.

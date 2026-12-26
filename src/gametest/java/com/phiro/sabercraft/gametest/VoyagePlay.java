@@ -472,10 +472,11 @@ public final class VoyagePlay {
 			}
 			case "tell" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(s -> VoyageProps.tell(s, first)));
 			case "let" -> this.context.getInput().releaseKey(key(first));
-			case "quick" -> this.context.runOnClient(client -> {
-				client.options.renderDistance().set(first.equals("on") ? 2 : 10);
-				client.getWindow().setWindowed(first.equals("off") ? 854 : 256, first.equals("off") ? 480 : 144);
-			});
+			case "quick" -> {
+				this.small = first.equals("window");
+				this.context.runOnClient(client -> client.options.renderDistance().set(first.equals("on") ? 2 : 10));
+				this.window(!first.equals("off"));
+			}
 			// (Only the window: as far to see as ever, the pictures as large as ever, and faster.)
 			case "small" -> {
 				this.small = !first.equals("off");

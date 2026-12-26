@@ -64,7 +64,7 @@ marl: Einer muss was sagen. Das macht man so. | Somebody has to say something. I
 dax: Ich kann nur Witze. | I only do jokes.
 juna: Dann einen guten. | A good one, then.
 ~: Er macht den Mund auf. Er sieht die Kinder in der zweiten Reihe. Er macht den Mund wieder zu. | He opens his mouth. He sees the children in the second row. He shuts it again.
-[c2.gate] tarn: Bürger von Keelhaven ... | Citizens of Keelhaven ...
+[c2.gate] tarn: Bürger von Kielhafen ... | Citizens of Keelhaven ...
 [c2.gate] ~: Er dreht das Blatt um. Hinten steht auch nichts. Er faltet es zusammen und stellt sich zu den anderen. | He turns the sheet over. There's nothing on the back, either. He folds it up and goes to stand with the others.
 [!c2.gate] marl: Tarn wollte eine halten. Aber das Tor ist zu. | Tarn was going to give one. But the gate's shut.
 mira: Ich kann Lagebesprechungen. | I can do briefings.

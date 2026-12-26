@@ -126,10 +126,10 @@ wenna: Finde heraus, wie er heißt. Ich entschuldige mich ungern ins Blaue. <<se
 == s2.wenna.after
 wenna: Du bleibst in der Tür stehen. Das machst du, wenn du die Antwort schon weißt. | You've stopped in the doorway. You do that when you already know the answer.
 * Der Stein auf dem Hang ist seiner. | The stone on the slope is his.
-wenna: Der Bug von unserem kleinen Boot. "Nur für Kapitäne" hat er hineingeritzt. Ich habe ihn dafür den Abwasch machen lassen. | The bow of our little boat. "Captains only", he scratched into it. I made him do the washing-up for that.
+wenna: Der Bug von unserem kleinen Boot. „Nur für Kapitäne“ hat er hineingeritzt. Ich habe ihn dafür den Abwasch machen lassen. | The bow of our little boat. "Captains only", he scratched into it. I made him do the washing-up for that.
 [!done:m8] wenna: Es steht kein Name darauf. Solange keiner daraufsteht, hat er sich nur verspätet. | There's no name on it. As long as there's no name on it, late is all he is.
 [done:m8, !done:m10] wenna: Er lebt, ich weiß. Der Stein ist für den Jungen. Der hat sich verspätet. | He's alive, I know. The stone is for the boy. He's the one who's late.
-[done:m10, c2.jorin.home] wenna: Er hat ihn sich angesehen. "Zu klein", hat er gesagt. Und dann hat er nichts mehr gesagt, bis abends. | He's been to look at it. "Too small," he said. And then he didn't say another word till evening.
+[done:m10, c2.jorin.home] wenna: Er hat ihn sich angesehen. „Zu klein“, hat er gesagt. Und dann hat er nichts mehr gesagt, bis abends. | He's been to look at it. "Too small," he said. And then he didn't say another word till evening.
 [done:m10, !c2.jorin.home] wenna: Jetzt könnte man einen daraufsetzen. Ich gehe jeden Tag hin und tue es nicht. | Now one could put a name on it. I go there every day and don't.
 * Da ist ein Grab, Wenna. Zwei Meter lang. | There's a grave, Wenna. Two metres long.
 ~: Sie stellt die Tasse neben die Untertasse. Das ist ihr noch nie passiert, seit du sie kennst. | She puts the cup down next to the saucer. That has never happened, not since you've known her.
@@ -139,7 +139,7 @@ wenna: Finde heraus, wie er wirklich heißt. Ich entschuldige mich ungern ins Bl
 
 # --- In the tower -------------------------------------------------------------------------------------------------------------------------
 
-$s2.tower.notch = Eine Kerbe im Holz, gleich neben der Leiter. "Tam, 1,78. Er behauptet 1,80." | A notch in the wood, right by the ladder. "Tam, 1.78. He claims 1.80."
+$s2.tower.notch = Eine Kerbe im Holz, gleich neben der Leiter. „Tam, 1,78. Er behauptet 1,80.“ | A notch in the wood, right by the ladder. "Tam, 1.78. He claims 1.80."
 $note.s2.book.title = Oswins Heft | Oswin's notebook
 $note.s2.book = Abend 8036. Sieben und einer. Wind aus Süd.\n\nAbend 8037. Sieben und einer. Seil geölt.\n\nAbend 8038. Sieben und einer.\n\n(Vorn im Deckel, in einer jüngeren Schrift:)\n\nFalls ihn einer sieht: Tam Teel, 17. 1,78, er sagt 1,80. Hat meine gute Jacke an, die grüne. Er weiß, wo der Schlüssel liegt. | Evening 8036. Seven and one. Wind from the south.\n\nEvening 8037. Seven and one. Oiled the rope.\n\nEvening 8038. Seven and one.\n\n(Inside the cover, in a younger hand:)\n\nIf anybody sees him: Tam Teel, 17. 1.78, he says 1.80. Has my good jacket on, the green one. He knows where the key is.
 
@@ -251,7 +251,7 @@ oswin: Gut. Er friert leicht. | Good. He feels the cold.
 oswin: Ich läut weiter acht. Jetzt weiß ich wenigstens, wohin. | I'll go on ringing eight. At least now I know which way.
 
 == s2.end.tam.late
-~: Oda hat das Brett neben das lange gehängt. Auf dem langen steht: "Oswin Teel. Tam, komm rein." | Oda has hung the board next to the long one. The long one says: "Oswin Teel. Tam, come inside."
+~: Oda hat das Brett neben das lange gehängt. Auf dem langen steht: „Oswin Teel. Tam, komm rein.“ | Oda has hung the board next to the long one. The long one says: "Oswin Teel. Tam, come inside."
 oda: So. Jetzt ist er drin. | There. Now he's in.
 ~: Bo ist bis zu den Bänken gekommen. Weiter kommt er nicht. | Bo has got as far as the benches. He gets no further.
 bo: Zweiundzwanzig Jahre hätt ich Zeit gehabt. | I had twenty-two years.

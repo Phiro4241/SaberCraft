@@ -378,7 +378,7 @@ juna: Ich verschiebe. Das ist was völlig anderes. | I'm postponing. That's some
 
 == r.juna.menu
 ~: Sie redet weiter, während sie schraubt. | She keeps talking while she works.
-juna: Was brauchst du? Und sag nicht "Zeit", hab ich selber keine. | What do you need? And don't say "time", I haven't got any either.
+juna: Was brauchst du? Und sag nicht „Zeit“, hab ich selber keine. | What do you need? And don't say "time", I haven't got any either.
 * Zeig mir die Teile. | Show me the parts. <<do shop.juna>>
 + [res.juna.father] Vermisst du ihn? | Do you miss him? -> miss
 * Nur mal schauen. | Just looking.
@@ -577,7 +577,7 @@ pip: Bei mir hatten die Speeder Zähne. War das falsch? | In mine the speeders h
 pip: Ich hab jetzt eine Assistentin. | I've got an assistant now.
 * Elin? | Elin?
 * Was macht die? | What does she do? -> does
-pip: Sie zählt, wie viele Schritte es sind. Ich sag, was passiert ist. Sie sagt immer: "Das waren aber nur vier." Das ist sehr anstrengend. | She counts how many steps it is. I tell what happened. She always says: "But there were only four." It's very tiring.
+pip: Sie zählt, wie viele Schritte es sind. Ich sag, was passiert ist. Sie sagt immer: „Das waren aber nur vier.“ Das ist sehr anstrengend. | She counts how many steps it is. I tell what happened. She always says: "But there were only four." It's very tiring.
 -> hear
 @does
 pip: Sie passt auf, dass es stimmt. Ich hab ihr gesagt, das ist nicht der Sinn. | She makes sure it's true. I told her that's not the point.
@@ -616,7 +616,7 @@ pip: Gut. Dann warte ich mit dem Ende. | Good. Then I'll wait with the ending.
 
 == r.pip.after10
 [done:m10] <<about pip 6>>
-pip: Und DANN hast du gesagt: "Keiner bleibt am Kai!" Und das Meer hat es gehört und ist zurückgekommen, weil es sich geschämt hat. | And THEN you said: "Nobody stays on the quay!" And the sea heard it and came back, because it was ashamed.
+pip: Und DANN hast du gesagt: „Keiner bleibt am Kai!“ Und das Meer hat es gehört und ist zurückgekommen, weil es sich geschämt hat. | And THEN you said: "Nobody stays on the quay!" And the sea heard it and came back, because it was ashamed.
 * So war es nicht. | That's not how it was.
 * Genau so war es. | That's exactly how it was. -> yes
 pip: Aber so stimmt es. Frag Elin. Die hat zum ersten Mal nichts verbessert. | But that's how it's true. Ask Elin. For the first time she didn't correct anything.
@@ -856,7 +856,7 @@ Bitte nicht unter schwebende Lasten treten. Auch nicht unter meine. | Please do 
 Kiste vier gehört nach neun. Kiste neun ist dagegen. | Crate four belongs in nine. Crate nine objects.
 [night] Nachtbetrieb. Ich gehe leise. Das ist leise. | Night operation. I am walking quietly. This is quietly.
 [res.seventeen.ramp, !done:m8] Ich bleibe hier oben. Es ist kein Defekt. Ich habe nachgesehen. | I shall stay up here. It is not a defect. I have checked.
-[c2.kind>=3] Sie sind als "tragbar" eingestuft. Das ist hoch. | You are classified as "bearable". That is high.
+[c2.kind>=3] Sie sind als „tragbar“ eingestuft. Das ist hoch. | You are classified as "bearable". That is high.
 
 # --- Denn ------------------------------------------------------------------------------------------------------------------------------------
 
@@ -870,7 +870,7 @@ denn: Ja. Doch. Der Kollege guckt. | Yes. Actually. My colleague's watching.
 -> END
 @here
 denn: Hört man das durch den Helm? | Can you tell through the helmet?
-* Du sagst zu jedem "wenn du magst". | You say "if you like" to everybody.
+* Du sagst zu jedem „wenn du magst“. | You say "if you like" to everybody.
 denn: Das gewöhnen sie mir noch ab. Sagen sie. | They'll cure me of that yet. So they say.
 
 == r.denn.after1
@@ -878,7 +878,7 @@ denn: Das gewöhnen sie mir noch ab. Sagen sie. | They'll cure me of that yet. S
 denn: Ich hab den Bericht geschrieben. Über den Abend, als der Junge da unten war. | I wrote the report. About the evening the boy was down there.
 * Und was steht drin? | And what does it say?
 * Du standst oben an der Rampe. | You were standing at the top of the ramp. -> stood
-denn: "Keine besonderen Vorkommnisse." | "Nothing to report."
+denn: „Keine besonderen Vorkommnisse.“ | "Nothing to report."
 ~: Er sieht aus, als sollte er sich dafür entschuldigen oder einen Orden bekommen, und wüsste nicht, was. | He looks as if he should either apologise for that or get a medal, and doesn't know which.
 -> END
 @stood

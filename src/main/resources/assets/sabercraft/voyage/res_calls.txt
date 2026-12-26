@@ -17,7 +17,7 @@
 [fog] Geh heim. Heute riecht er süß, das ist nie gut. | Go home. It smells sweet tonight, that's never good.
 [done:m4, !done:m7] In der Zollfeste brennt noch was. Ich hab heute zum ersten Mal beim Frühstück gepfiffen. | Something's still burning at the Customs Fort. I whistled at breakfast today for the first time.
 [done:m6, !done:m8] Beim Alten Kai war Licht. Sag ich nur. Ich frag nicht. | There was a light at the Old Quay. I'm just saying. I'm not asking.
-[done:m7, !done:m8] Hast du die Stimme gehört? Die hat "bitte" gesagt. Das ist das Schlimme. | Did you hear that voice? It said "please". That's what's so awful.
+[done:m7, !done:m8] Hast du die Stimme gehört? Die hat „bitte“ gesagt. Das ist das Schlimme. | Did you hear that voice? It said "please". That's what's so awful.
 [done:m8] Lampe hoch! | Lamp up!
 [done:m8] Du. Danke. So, das war's schon. | You. Thanks. There, that's all.
 [done:m10] Hast du es gerochen? Das ist das Meer. Ich dachte, bei uns ist was verstopft. | Did you smell it? That's the sea. I thought our drain was blocked.
@@ -193,7 +193,7 @@ Frag Sefa. Wenn die es nicht weiß, war es nicht. | Ask Sefa. If she doesn't kno
 [!done:m6] Lieder? Nein. Ich bin unmusikalisch. Wir sind alle unmusikalisch. | Songs? No. I'm not musical. None of us is musical.
 [done:m1, !done:m8] Wenn es siebenmal schlägt, bist du drin. Wenn es achtmal schlägt, sag nichts. | When it strikes seven you're indoors. When it strikes eight, you don't mention it.
 [done:m4, !done:m8] Mein Schwager ist wieder da. Aus der Feste. Er schläft und schläft. | My brother-in-law's back. From the fort. He just sleeps and sleeps.
-[done:m7, !done:m8] "Gehen Sie bitte früh zu Bett." Ich hab die Kinder seitdem nicht mehr aus den Augen gelassen. | "Please go to bed early." I haven't let the children out of my sight since.
+[done:m7, !done:m8] „Gehen Sie bitte früh zu Bett.“ Ich hab die Kinder seitdem nicht mehr aus den Augen gelassen. | "Please go to bed early." I haven't let the children out of my sight since.
 [done:m8, !done:m10] Unser Dach ist beim Nachbarn. Er sagt, er gibt es zurück. | Our roof's at the neighbours'. They say they'll give it back.
 [done:m8] Weißt du, wer mir geholfen hat? Tarn. Mit den Händen. | Do you know who helped me? Tarn. With his hands.
 [done:m10] Ich hab ein Boot im Keller. Seit zweiundzwanzig Jahren stolper ich darüber. HA! | I've got a boat in the cellar. I've been tripping over it for twenty-two years. HA!

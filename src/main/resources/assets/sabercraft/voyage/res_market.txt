@@ -83,7 +83,7 @@ nilo: Bexa hat einen Schal vom Balkon geworfen. In der Nacht. Weiter haben wir u
 nilo: Sie hat meinen Namen gerufen. | She shouted my name.
 * Bexa? | Bexa?
 * Direkt? | Directly? -> direct
-nilo: Als das Dach kam. "Nilo". Nicht "Sag meinem Mann, das Dach kommt". | When the roof came down. "Nilo." Not "Tell my husband the roof is coming down".
+nilo: Als das Dach kam. „Nilo“. Nicht „Sag meinem Mann, das Dach kommt“. | When the roof came down. "Nilo." Not "Tell my husband the roof is coming down".
 -> END
 @direct
 nilo: Ganz ohne Umweg. Ich bin so erschrocken, dass ich stehen geblieben bin. Das Dach fiel genau dahin, wo ich hingewollt hätte. | No detour at all. I was so startled I stopped dead. The roof came down exactly where I'd been heading.
@@ -260,7 +260,7 @@ hesk: Weil die Letzten, denen ich es nicht gesagt habe, sich beschwert haben. So
 hesk: Das sagt jeder. Beim ersten Mal. | Everybody says that. The first time.
 -> END
 @yes
-hesk: Tot, lebendig oder "etwas dazwischen". Lies das Kleingedruckte. Ich schreibe es sehr gern. <<start s6>> | Dead, alive or "something in between". Read the small print. I so enjoy writing it.
+hesk: Tot, lebendig oder „etwas dazwischen“. Lies das Kleingedruckte. Ich schreibe es sehr gern. <<start s6>> | Dead, alive or "something in between". Read the small print. I so enjoy writing it.
 
 == r.hesk.after1
 [done:m1, !done:m3] <<about hesk 6>>
@@ -299,7 +299,7 @@ hesk: Ein schlechter Preis. So viel zahlt man nur für jemanden, der etwas weiß
 hesk: Die Liste. Siebenundzwanzig. Ich habe jetzt eine Zeile lesen können. Eine einzige. | The list. Twenty-seven. I've managed to read one line now. Just the one.
 * Elin Hale. | Elin Hale.
 * Und? | And? -> and
-hesk: Alter: sechs. Preis: keiner. Darunter handschriftlich: "Bitte warm halten." | Age: six. Price: none. Below it, handwritten: "Please keep her warm."
+hesk: Alter: sechs. Preis: keiner. Darunter handschriftlich: „Bitte warm halten.“ | Age: six. Price: none. Below it, handwritten: "Please keep her warm."
 -> chill
 @and
 hesk: Da stand ein Alter. Man schreibt kein Alter auf einen Kopfgeldzettel. Man schreibt eine Zahl darauf, aber nicht diese. | It gave an age. You don't put an age on a bounty sheet. You put a number on it, but not that one.

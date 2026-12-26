@@ -74,7 +74,7 @@ mira: Es geht um heute. Um zwölf. Ich hätte dir das schon ... | It's about tod
 $m7.order.1 = Flottenkommando an Verbindungsoffizier Sen. | Fleet Command to Liaison Officer Sen.
 $m7.order.2 = Ihre Berichte stehen seit der Landung aus. Der Befehl gilt unverändert. | Your reports have been outstanding since landing. The order stands unchanged.
 $m7.order.3 = Beschuss des Grabens heute, zwölf Uhr. Dauer neunzig Minuten. | Bombardment of the Trench today, twelve hundred hours. Duration ninety minutes.
-$m7.order.4 = Die Ortschaft Keelhaven liegt im Wirkungskreis. | The settlement of Keelhaven is inside the radius of effect.
+$m7.order.4 = Die Ortschaft Kielhafen liegt im Wirkungskreis. | The settlement of Keelhaven is inside the radius of effect.
 $m7.order.5 = Ziehen Sie Ihre Leute bis elf Uhr ab. Wiederhole. | Withdraw your people by eleven hundred. I say again.
 
 # --- Everybody is awake.

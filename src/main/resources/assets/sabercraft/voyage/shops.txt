@@ -49,7 +49,7 @@ $shop.juna.sold.1 = Gib mir fünf Minuten. Oder sagen wir: Dreh dich mal um. Fer
 $shop.juna.sold.2 = Wenn etwas übrig bleibt, war es nicht wichtig. | If there's something left over, it wasn't important.
 $shop.juna.sold.3 = Mein Vater hätte zwei Schrauben mehr genommen. Ich nehm bessere. | My father would have used two more bolts. I use better ones.
 
-$shop.marl = Zum letzten Anker | The Last Anchor
+$shop.marl = Zum Letzten Anker | The Last Anchor
 $shop.marl.first = Setz dich, wohin du willst. Nur nicht da. Da sitzt einer, der gleich wiederkommt. Seit elf Jahren. | Sit wherever you like. Just not there. That's taken by someone who'll be right back. For eleven years now.
 $shop.marl.again.1 = Was darf's sein? Es gibt drei Sachen, und zwei davon sind dieselbe. | What will it be? There are three things, and two of them are the same.
 $shop.marl.again.2 = Falls du Dax siehst: Vierhundert. Er weiß schon. | If you see Dax: four hundred. He'll know.

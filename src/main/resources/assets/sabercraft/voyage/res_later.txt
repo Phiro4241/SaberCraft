@@ -137,11 +137,11 @@ elin: Ich hab hundertneunzehn Leute gezählt, die heute schon geweint haben. Bei
 
 == r.elin.after10
 [done:m10] <<about elin 6>>
-~: Sie hat ein kleines Heft. Auf dem Umschlag steht "RAUS UND REIN", die Buchstaben sind verschieden groß. | She has a small notebook. The cover says "OUT AND IN", in letters of different sizes.
+~: Sie hat ein kleines Heft. Auf dem Umschlag steht „RAUS UND REIN“, die Buchstaben sind verschieden groß. | She has a small notebook. The cover says "OUT AND IN", in letters of different sizes.
 elin: Sefa sagt, ich darf die Möwen machen. | Sefa says I can do the gulls.
 * Wie viele sind es? | How many are there?
 * Und die Schiffe? | And the ships? -> ships
-elin: Sie halten nicht still. Das ist erlaubt, sagt sie. Man schreibt dann "viele". | They won't keep still. That's allowed, she says. You write "many".
+elin: Sie halten nicht still. Das ist erlaubt, sagt sie. Man schreibt dann „viele“. | They won't keep still. That's allowed, she says. You write "many".
 ~: Es ist wohl das erste Mal in ihrem Leben, dass ihr das reicht. | It is probably the first time in her life that this has been enough for her.
 -> END
 @ships

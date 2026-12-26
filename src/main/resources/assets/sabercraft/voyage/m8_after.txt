@@ -126,7 +126,7 @@ mira: Dreihundert Meter Hafen, zwei Dutzend Besen. Und sie haben ihn gehalten. |
 mira: Ich habe nur gesagt, wo links ist. | I only told them which way was left.
 -> END
 @hen
-mira: Jemand hat gesagt: "Halt mal." | Somebody said: "Hold this."
+mira: Jemand hat gesagt: „Halt mal.“ | Somebody said: "Hold this."
 
 == m8.heads.dax
 ~: Er hat eine leere Tasse in der Hand. Er sieht hinein, als könnte sich das noch ändern. | He's holding an empty mug. He's looking into it as if that might still change.

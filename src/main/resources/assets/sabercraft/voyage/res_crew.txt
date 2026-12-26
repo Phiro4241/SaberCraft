@@ -20,7 +20,7 @@ dax: Könnten wir jeden Tag. Ich hab das mal ausgerechnet, dann hab ich den Zett
 dax: Er hat es dir erzählt. | He told you.
 * Er stand auf der Rampe. | He was standing on the ramp.
 * Er vermisst nicht das Geld. | It's not the money he misses. -> money
-dax: Ich dachte, er ist drin. Es war laut, es wurde geschossen, ich hab "Festhalten!" gerufen, und keiner hat widersprochen. | I thought he was in. It was loud, there was shooting, I shouted "Hold on!" and nobody argued.
+dax: Ich dachte, er ist drin. Es war laut, es wurde geschossen, ich hab „Festhalten!“ gerufen, und keiner hat widersprochen. | I thought he was in. It was loud, there was shooting, I shouted "Hold on!" and nobody argued.
 -> look
 @money
 dax: Das wäre mir lieber. Geld kann man auftreiben. | I'd prefer it if it were. You can always dig up money.
@@ -28,7 +28,7 @@ dax: Das wäre mir lieber. Geld kann man auftreiben. | I'd prefer it if it were.
 dax: Eine Stunde später hab ich mich umgedreht und wollte ihm einen Witz erzählen. | An hour later I turned round to tell him a joke.
 * Geh zu ihm. | Go and see him.
 * Kennst du den Witz noch? | Do you still remember the joke? -> joke
-dax: Und sag was? "Hallo, ich bin's, der mit deinem Schiff"? | And say what? "Hello, it's me, the one with your ship"?
+dax: Und sag was? „Hallo, ich bin's, der mit deinem Schiff“? | And say what? "Hello, it's me, the one with your ship"?
 * Zum Beispiel. | For instance. <<set res.dax.told>>
 ~: Er sucht den Schraubenschlüssel, der direkt vor ihm liegt. | He looks for the spanner, which is right in front of him.
 -> END
@@ -153,7 +153,7 @@ dax: Und du stehst wirklich fast auf seinem Fuß. | And you really are nearly st
 rorrak: Wrrraaah. Hrm. Hrm! | Wrrraaah. Hrm. Hrm!
 * Es war eine Verfolgungsjagd. | It was a chase.
 * Tut mir leid. | I'm sorry. -> sorry
-~: Er hört auf zu kratzen. Er setzt sich hin. Er macht eine Handbewegung, die in jeder Sprache "Erzähl" heißt. | He stops scraping. He sits down. He makes a gesture that means "tell me" in every language.
+~: Er hört auf zu kratzen. Er setzt sich hin. Er macht eine Handbewegung, die in jeder Sprache „Erzähl“ heißt. | He stops scraping. He sits down. He makes a gesture that means "tell me" in every language.
 -> END
 @sorry
 ~: Er hält dir den Eimer mit dem Salz hin. Es ist ein sehr großer Eimer. Dann lacht er, und die Werkzeuge an der Wand klirren. | He holds out the bucket of salt. It is a very large bucket. Then he laughs, and the tools rattle on the wall.
@@ -186,7 +186,7 @@ rorrak: ... | ...
 [done:m8, !done:m10] <<about rorrak 6>>
 ~: Sein Fell ist an einer Seite versengt. Er trägt zwei Balken. Auf dem oberen sitzen drei Kinder. | His fur is singed on one side. He is carrying two beams. Three children are sitting on the upper one.
 rorrak: Wrruh! | Wrruh!
-~: "Das heißt: noch mal!", ruft eines der Kinder. "Er kann schon zwei Wörter!" | "That means: again!" one of the children shouts. "He knows two words already!"
+~: „Das heißt: noch mal!“, ruft eines der Kinder. „Er kann schon zwei Wörter!“ | "That means: again!" one of the children shouts. "He knows two words already!"
 * Wie heißt das zweite? | What's the second one?
 * Tut es weh? | Does it hurt? -> hurt
 ~: Alle drei Kinder brüllen gleichzeitig. Irgendwo fällt etwas um. Rorrak strahlt. | All three children roar at once. Somewhere something falls over. Rorrak beams.
@@ -220,7 +220,7 @@ Wrrruh! | Wrrruh!
 mira: Tag eins. Niemand tot, ein Kind gerettet, das Schiff kaputt. Ich habe schon schlechtere Berichte geschrieben. | Day one. Nobody dead, one child rescued, ship broken. I've written worse reports.
 * Was schreibst du über mich? | What do you write about me?
 * Warum das Glas? | Why the glass? -> glass
-mira: "Handelt, bevor der Befehl kommt." In meiner Akte war das ein Tadel. | "Acts before the order is given." In my file that was a reprimand.
+mira: „Handelt, bevor der Befehl kommt.“ In meiner Akte war das ein Tadel. | "Acts before the order is given." In my file that was a reprimand.
 -> END
 @glass
 mira: Damit keiner nachschenkt. <<set res.mira.glass>> | So that nobody fills it up.
@@ -244,7 +244,7 @@ mira: Ja. Bleib. <<set res.mira.letters>> | Yes. Stay.
 mira: Die Liste ist das Waisenhaus. Fünfundzwanzig Namen, alle erwachsen, alle ahnungslos. | The list is the orphanage. Twenty-five names, all grown up, none of them with any idea.
 * Wir müssen sie warnen. | We have to warn them.
 * Was sagt die Flotte dazu? | What does the fleet say to that? -> fleet
-mira: Ja. Wenn man wüsste, wovor. "Guten Tag, Sie haben als Kind gesungen" ist kein guter Anfang. | Yes. If one knew what about. "Good afternoon, you sang as a child" isn't much of an opening.
+mira: Ja. Wenn man wüsste, wovor. „Guten Tag, Sie haben als Kind gesungen“ ist kein guter Anfang. | Yes. If one knew what about. "Good afternoon, you sang as a child" isn't much of an opening.
 -> END
 @fleet
 ~: Ihre Hand geht zur Brusttasche und tut dann so, als hätte sie einen Knopf schließen wollen. | Her hand goes to her breast pocket, and then pretends it was going to do up a button.
@@ -257,7 +257,7 @@ mira: Elin hat mich gefragt, wie viele Leute ich habe. | Elin asked me how many 
 * Und? Wie viele? | Well? How many?
 mira: Neunundzwanzig, habe ich gesagt. Dann hat sie gefragt, wie viele ich am Anfang hatte. | Twenty-nine, I said. Then she asked how many I had at the start.
 ~: Vor ihr steht ein Glas, mit der Öffnung nach oben. Elin hat Buntstifte hineingestellt. | In front of her is a glass, the right way up. Elin has put crayons in it.
-mira: Sie hat gesagt: "Dann musst du besser zählen." Kein Vorgesetzter hat es je so genau getroffen. | She said: "Then you need to count better." No superior officer has ever hit it so exactly.
+mira: Sie hat gesagt: „Dann musst du besser zählen.“ Kein Vorgesetzter hat es je so genau getroffen. | She said: "Then you need to count better." No superior officer has ever hit it so exactly.
 
 == r.mira.after6
 [done:m6, !done:m7] <<about mira 6>>
@@ -290,9 +290,9 @@ mira: Ja. Und keiner ist gegangen. Ich verstehe es nicht. Ich habe nachgezählt.
 ~: Sie steht am Kai mit einer Liste, auf der kein einziger Name durchgestrichen ist, und weiß nicht, wohin damit. | She is standing on the quay with a list on which not a single name has been crossed out, and doesn't know what to do with it.
 [c2.oswin.dead] mira: Einer. Den Glöckner. Er hatte niemanden, dem man schreibt. Ich habe an den Turm geschrieben. | One. The bell-ringer. He had nobody to write to. I've written to the tower.
 mira: Ich habe in dieser Nacht dreiundzwanzig Befehle gegeben. Hast du gehört, was die Leute geantwortet haben? | I gave twenty-three orders last night. Did you hear what people answered?
-* "Jawohl"? | "Yes, sir"?
-* "Halt mal"? | "Hold this"? -> hold
-mira: "Ja, Mira." Einfach so. Mit Vornamen. Und dann haben sie es trotzdem getan. | "Yes, Mira." Just like that. First name. And then they did it anyway.
+* „Jawohl“? | "Yes, sir"?
+* „Halt mal“? | "Hold this"? -> hold
+mira: „Ja, Mira.“ Einfach so. Mit Vornamen. Und dann haben sie es trotzdem getan. | "Yes, Mira." Just like that. First name. And then they did it anyway.
 -> END
 @hold
 ~: Zum ersten Mal, seit du sie kennst, lacht sie laut. Sie erschrickt selbst darüber. | For the first time since you've known her she laughs out loud. It startles her.
@@ -309,7 +309,7 @@ mira: Genau das. Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that. I 
 mira: Sonst drehe ich es für jeden um, der fehlt. Heute fällt mir keiner ein, der fehlt und nicht schon einmal umgedreht wurde. Also: Prost. | I turn it over for everyone who's missing. Today I can't think of anyone missing who hasn't had a turn. So: cheers.
 -> END
 @list
-mira: Ich weiß. Ich habe die Briefe schon angefangen. Diesmal lautet der erste Satz: "Keine Sorge." | I know. I've already started the letters. This time the first sentence is: "Don't worry."
+mira: Ich weiß. Ich habe die Briefe schon angefangen. Diesmal lautet der erste Satz: „Keine Sorge.“ | I know. I've already started the letters. This time the first sentence is: "Don't worry."
 
 == ~r.mira
 Hast du geschlafen? Das ist eine dienstliche Frage. | Have you slept? That's an official question.
@@ -534,7 +534,7 @@ r2v7: Diiuu! | Deeoo!
 -> END
 @crowd
 r2v7: Bwup. | Bwup.
-~: Es klingt nach "zur Kenntnis genommen" und nicht nach "versprochen". | It sounds like "noted" rather than "promised".
+~: Es klingt nach „zur Kenntnis genommen“ und nicht nach „versprochen“. | It sounds like "noted" rather than "promised".
 
 == r.r2v7.friend
 [done:m1] <<about r2v7 3>>
@@ -582,7 +582,7 @@ r2v7: Bwup. | Bwup.
 
 == r.r2v7.after8
 [done:m8, !done:m10] <<about r2v7 6>>
-~: Seine linke Seite ist schwarz. Auf die schwarze Stelle hat jemand mit Kreide "DANKE" geschrieben, das E verkehrt herum. | His left side is black. On the black patch somebody has written "THANK YOU" in chalk, with the N back to front.
+~: Seine linke Seite ist schwarz. Auf die schwarze Stelle hat jemand mit Kreide „DANKE“ geschrieben, das E verkehrt herum. | His left side is black. On the black patch somebody has written "THANK YOU" in chalk, with the N back to front.
 r2v7: Bwiip-bwiip-bwiip! | Bweep-bweep-bweep!
 * Du warst sehr tapfer. | You were very brave.
 * Soll ich das abwischen? | Shall I wipe that off? -> wipe
@@ -628,17 +628,17 @@ m31: Danke. Ich habe auch Notizen. | Thank you. I also took notes.
 
 == r.m31.words
 [done:m1] <<about m31 3>>
-m31: Ich habe hier siebzehn Wörter für Nebel gesammelt. Keines davon klingt freundlich. Eines heißt "der, der zählt". | I've collected seventeen words for fog here. None of them sounds friendly. One means "the one who counts".
+m31: Ich habe hier siebzehn Wörter für Nebel gesammelt. Keines davon klingt freundlich. Eines heißt „der, der zählt“. | I've collected seventeen words for fog here. None of them sounds friendly. One means "the one who counts".
 * Und für Meer? | And for sea?
 * Lies sie mir vor. | Read them to me. -> read
 m31: Eines. Man senkt dabei die Stimme. Das ist im Wörterbuch schwer darzustellen. | One. You lower your voice when you say it. That's hard to show in a dictionary.
 -> END
 @read
-~: Er liest sie vor. Bei "Milch" muss er dreimal ansetzen, weil draußen einer der Fischer mitspricht. <<set res.m31.fog>> | He reads them out. At "milk" he has to start again three times, because one of the fishers outside is joining in.
+~: Er liest sie vor. Bei „Milch“ muss er dreimal ansetzen, weil draußen einer der Fischer mitspricht. <<set res.m31.fog>> | He reads them out. At "milk" he has to start again three times, because one of the fishers outside is joining in.
 
 == r.m31.after3
 [done:m3, !done:m4] <<about m31 6>>
-m31: Hale hat "danke" zu mir gesagt. Ich habe geprüft, ob es ein Code ist. | Hale said "thank you" to me. I checked whether it was a code.
+m31: Hale hat „danke“ zu mir gesagt. Ich habe geprüft, ob es ein Code ist. | Hale said "thank you" to me. I checked whether it was a code.
 * Und? | And?
 * Manche Leute sind höflich. | Some people are just polite. -> polite
 m31: Es war keiner. Kestrel sagt, ich soll noch einmal prüfen. | It wasn't. Kestrel says I should check again.
@@ -672,7 +672,7 @@ m31: Man sagt hier: Trockene Füße. Ich habe keine. Ich habe es trotzdem gemein
 m31: Heute Nacht hat Rorrak ein Wort gerufen, das ich nicht kannte. | Last night Rorrak shouted a word I didn't know.
 * Welches? | Which one?
 * Ein Schimpfwort? | A swear word? -> swear
-m31: Er hat es gerufen, als das letzte Kind an Bord war. Ich habe vierzig Vorschläge. Am besten passt: "vollzählig". | He shouted it when the last child was on board. I have forty suggestions. The best fit is: "all present".
+m31: Er hat es gerufen, als das letzte Kind an Bord war. Ich habe vierzig Vorschläge. Am besten passt: „vollzählig“. | He shouted it when the last child was on board. I have forty suggestions. The best fit is: "all present".
 -> END
 @swear
 m31: Nein. Die kenne ich alle, dank Dax. | No. I know all of those, thanks to Dax.
@@ -681,7 +681,7 @@ m31: Nein. Die kenne ich alle, dank Dax. | No. I know all of those, thanks to Da
 [done:m10] <<about m31 6>>
 m31: Ich habe ein achtzehntes Wort für Nebel. Pip hat es heute Morgen gesagt. | I've got an eighteenth word for fog. Pip said it this morning.
 * Wie heißt es? | What is it?
-m31: "Weg." | "Gone."
+m31: „Weg.“ | "Gone."
 * Schreib es auf. | Write it down.
 * Das ist kein Wort für Nebel. | That isn't a word for fog. -> no
 m31: Schon geschehen. Mit Uhrzeit. Sefa hat mir gezeigt, wie. | I have done. With the time. Sefa showed me how.
@@ -691,7 +691,7 @@ m31: Seit heute schon. So entstehen Sprachen. | It is as of today. That's how la
 
 == ~r.m31
 Ich bin nicht im Weg. Ich habe es ausgemessen. | I'm not in the way. I've measured it.
-Rorrak sagt: "Hrrrm." Das heißt: Hrrrm. | Rorrak says: "Hrrrm." That means: hrrrm.
+Rorrak sagt: „Hrrrm.“ Das heißt: Hrrrm. | Rorrak says: "Hrrrm." That means: hrrrm.
 [night] Alle schlafen. Ich übersetze das Schnarchen. Es ist nicht ergiebig. | Everyone's asleep. I'm translating the snoring. It isn't very productive.
-[!done:m8] Ich darf nicht allein von Bord. Ich darf nur "versehentlich mitkommen". | I'm not allowed ashore on my own. I'm only allowed to "come along by accident".
-[done:m8] Man hat mich heute "Kollege" genannt. Ich habe es mir zweimal sagen lassen. | Somebody called me "mate" today. I had them say it twice.
+[!done:m8] Ich darf nicht allein von Bord. Ich darf nur „versehentlich mitkommen“. | I'm not allowed ashore on my own. I'm only allowed to "come along by accident".
+[done:m8] Man hat mich heute „Kollege“ genannt. Ich habe es mir zweimal sagen lassen. | Somebody called me "mate" today. I had them say it twice.

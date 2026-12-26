@@ -115,7 +115,7 @@ mira: Dann ist es auch da. | Then it's still there.
 
 == m8.kestrel
 ~: Sie liegt halb in einem Lautsprecher. Nur die Stiefel sprechen. | She's halfway inside a loudspeaker. Only her boots do the talking.
-kestrel: Wenn Thorne heute Abend noch mal "bitte" sagt, sagt sie es durch ein nasses Kissen. | If Thorne says "please" once more tonight, she'll be saying it through a wet pillow.
+kestrel: Wenn Thorne heute Abend noch mal „bitte“ sagt, sagt sie es durch ein nasses Kissen. | If Thorne says "please" once more tonight, she'll be saying it through a wet pillow.
 * Kannst du sie ganz abstellen? | Can you switch her off altogether?
 * Schön hier oben? | Comfy in there? -> comfy
 kestrel: Könnte ich. Aber wenn sie redet, weiß ich, wo sie sitzt. | I could. But as long as she talks, I know where she's sitting.
@@ -183,7 +183,7 @@ merrit: Gleich fällt mir was ein. | It'll come to me in a minute.
 merrit: Hab ich ja. Bis heute Abend. | I've got some. Till tonight.
 -> END
 @lamps
-~: Elf Köpfe drehen sich zu dir um. Jemand flüstert: "Ist das die Lampe?" | Eleven heads turn to look at you. Somebody whispers: "Is that the lamp?"
+~: Elf Köpfe drehen sich zu dir um. Jemand flüstert: „Ist das die Lampe?“ | Eleven heads turn to look at you. Somebody whispers: "Is that the lamp?"
 merrit: Jetzt hast du es verraten. | Now you've given it away.
 
 == m8.m31

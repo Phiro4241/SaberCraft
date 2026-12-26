@@ -70,7 +70,7 @@ ansa: Das fragen sonst nur Kinder. Hier. Nicht in den Mund. | Usually only child
 == r.ansa.after4
 [done:m4, !done:m6] <<about ansa 6>>
 ~: Sie wäscht sich die Hände. Sie waren schon sauber. Sie wäscht sie noch einmal. | She is washing her hands. They were clean already. She washes them again.
-ansa: "Transportfähig." Das steht unter jedem Blatt aus der Feste. In meiner Schrift. | "Fit for transport." It's at the bottom of every form from the fort. In my handwriting.
+ansa: „Transportfähig.“ Das steht unter jedem Blatt aus der Feste. In meiner Schrift. | "Fit for transport." It's at the bottom of every form from the fort. In my handwriting.
 * Du wolltest sie da herausholen. | You were trying to get them out of there.
 * Wusstest du, wohin? | Did you know where to? -> where
 ansa: Ich wollte, dass sie nicht dort sterben. Ich habe nicht gefragt, wo dann. | I wanted them not to die there. I didn't ask where instead.
@@ -78,7 +78,7 @@ ansa: Ich wollte, dass sie nicht dort sterben. Ich habe nicht gefragt, wo dann. 
 @where
 ansa: Nein. Ich habe auch nicht gefragt. Das ist nicht dasselbe wie nicht wissen. | No. I didn't ask either. That's not the same as not knowing.
 @child
-[!c2.taken.elin] ansa: Auf einem der Blätter stand "sechs Jahre". Sie sitzt jetzt da drüben und zählt meine Tupfer. | One of the forms said "six years old". She's sitting over there now, counting my swabs.
+[!c2.taken.elin] ansa: Auf einem der Blätter stand „sechs Jahre“. Sie sitzt jetzt da drüben und zählt meine Tupfer. | One of the forms said "six years old". She's sitting over there now, counting my swabs.
 [c2.hale.saved] ansa: Und der auf Bett eins wacht jedes Mal auf, wenn sie bei zwanzig ist. | And the one in bed one wakes up every time she gets to twenty.
 ansa: Ich schreibe nie wieder etwas unter ein Blatt, das ich nicht laut vorlesen kann. <<set res.ansa.fort>> | I will never again sign anything I couldn't read out loud.
 
@@ -91,7 +91,7 @@ ansa: Ich habe es für eine Allergie gehalten. | I took it for an allergy.
 ansa: Ja. Das hat mir jetzt jemand gesagt. Nach vierzehn Jahren und vier Bechern. | Yes. Somebody has told me now. After fourteen years and four mugs.
 -> dose
 @told
-ansa: Oswin, einmal. Er hat gesagt: "Da hilft nichts, Doktor, da muss man durch, jeder in seinem Haus." Ich dachte, er meint Pollen. | Oswin, once. He said: "Nothing helps with that, Doctor, you have to get through it, each in his own house." I thought he meant pollen.
+ansa: Oswin, einmal. Er hat gesagt: „Da hilft nichts, Doktor, da muss man durch, jeder in seinem Haus.“ Ich dachte, er meint Pollen. | Oswin, once. He said: "Nothing helps with that, Doctor, you have to get through it, each in his own house." I thought he meant pollen.
 @dose
 ansa: Und du? Schläfst du? | And you? Are you sleeping?
 * Seit gestern besser. | Better, since yesterday.
@@ -118,7 +118,7 @@ ansa: Dass morgen niemand kommt. Nur einen Tag. Setz das bitte auf deine Liste. 
 
 == r.ansa.after10
 [done:m10] <<about ansa 6>>
-~: Auf der Tür klebt ein Zettel: "Bin da. Schlafe. Nur bei Blut." | There is a note on the door: "I'm in. Asleep. Blood only."
+~: Auf der Tür klebt ein Zettel: „Bin da. Schlafe. Nur bei Blut.“ | There is a note on the door: "I'm in. Asleep. Blood only."
 ansa: Neun Stunden. Am Stück. Ich bin aufgewacht und habe gedacht, ich bin tot. | Nine hours. In one go. I woke up and thought I was dead.
 * Und? | And?
 * Steht dir gut. | It suits you. -> suits
@@ -149,7 +149,7 @@ tarn: Tarn Velis. Ich spreche für die Stadt. Meistens leise. | Tarn Velis. I sp
 tarn: Mit denen, die lauter sind. Wer lauter spricht als sie, wird gehört. Einmal. | To those who are louder. Whoever speaks louder than they do is heard. Once.
 -> close
 @says
-tarn: Sie sagt: "Selbstverständlich." Sie sagt es in elf verschiedenen Tonlagen. Ich habe sie mir selbst beigebracht. | It says: "Of course." It says so in eleven different tones of voice. I taught myself all of them.
+tarn: Sie sagt: „Selbstverständlich.“ Sie sagt es in elf verschiedenen Tonlagen. Ich habe sie mir selbst beigebracht. | It says: "Of course." It says so in eleven different tones of voice. I taught myself all of them.
 @close
 tarn: Bleiben Sie, solange Sie wollen. Aber tun Sie mir den Gefallen und fallen Sie nicht auf. Es fällt sonst auf mich. | Stay as long as you like. But do me a favour and don't attract attention. It would attract to me.
 
@@ -197,7 +197,7 @@ tarn: Doch. Die Briefe sind der Grund, warum heute noch keine Patrouille Türen 
 -> last
 @free
 [c2.prisoners>=1] tarn: Welche Gefangenen? Ich sehe hier nur Cousins. Sehr viele Cousins. Die Registratur kommt kaum nach. | What prisoners? All I see are cousins. A great many cousins. The registry can hardly keep up.
-[!c2.prisoners>=1] tarn: Ich habe die Liste. Ich habe sie seit Monaten. Ich habe für jeden dieser Namen "Selbstverständlich" gesagt. | I have the list. I've had it for months. I said "of course" for every one of those names.
+[!c2.prisoners>=1] tarn: Ich habe die Liste. Ich habe sie seit Monaten. Ich habe für jeden dieser Namen „Selbstverständlich“ gesagt. | I have the list. I've had it for months. I said "of course" for every one of those names.
 @last
 tarn: Ich bin Ihnen nicht dankbar. Ich möchte nur, dass Sie wissen, dass ich heute Nacht gut geschlafen habe. Das ist mir unangenehm. | I'm not grateful to you. I merely want you to know that I slept well last night. I find it embarrassing.
 
@@ -210,7 +210,7 @@ tarn: Ich war dreißig. Ich war der Schreiber. Der Sprecher vor mir war krank, a
 tarn: Um zu sagen: Bleibt drinnen. | To say: stay inside.
 -> boy
 @said
-tarn: "Bleibt drinnen. Es geht vorbei." | "Stay inside. It will pass."
+tarn: „Bleibt drinnen. Es geht vorbei.“ | "Stay inside. It will pass."
 @boy
 tarn: Und unten an der Lampe stand ein Junge und hat jedes Mal hochgesehen, wenn eine Tür aufging. Er dachte, es kommt jemand. | And down by the lamp there was a boy, who looked up every time a door opened. He thought somebody was coming.
 * Warum sagen Sie mir das? | Why are you telling me?
@@ -258,7 +258,7 @@ tarn: In ganzen Sätzen. Du lieber Himmel. | In complete sentences. Good heavens
 [night] Um diese Zeit antworte ich ehrlich. Fragen Sie mich besser nichts. | At this hour I give honest answers. You'd better not ask me anything.
 [c2.feared>=4] Es gibt Beschwerden über Sie. Ich habe sie sehr sorgfältig verlegt. | There have been complaints about you. I have mislaid them very carefully.
 [c2.kind>=4] Es gibt drei Briefe über Sie. Alle freundlich. Ich wusste nicht, wo man so etwas abheftet. | There are three letters about you. All of them kind. I didn't know where one files that sort of thing.
-[done:m8] Das "Selbstverständlich" habe ich mir abgewöhnt. Es juckt noch. | I've given up "of course". It still itches.
+[done:m8] Das „Selbstverständlich“ habe ich mir abgewöhnt. Es juckt noch. | I've given up "of course". It still itches.
 
 # --- Oda -------------------------------------------------------------------------------------------------------------------
 
@@ -295,10 +295,10 @@ oda: Gut. Und wenn du es weißt, sag es erst mir. Nicht dem Stein. <<start s2>> 
 
 == r.oda.after1
 [done:m1, !done:m3] <<about oda 6>>
-oda: Ich hatte schon ein Brett herausgelegt. Für den Kleinen. Ein kurzes, "Pip" braucht nicht viel. | I had already laid out a board. For the little one. A short one, "Pip" doesn't take up much.
+oda: Ich hatte schon ein Brett herausgelegt. Für den Kleinen. Ein kurzes, „Pip“ braucht nicht viel. | I had already laid out a board. For the little one. A short one, "Pip" doesn't take up much.
 * Du kannst es wieder weglegen. | You can put it away again.
 * Du bist schnell. | You're quick. -> quick
-~: Sie dreht das Brett um. Auf der Rückseite steht, mit Bleistift: "Frühstück, Eier, Salz". | She turns the board over. On the back, in pencil, it says: "breakfast, eggs, salt".
+~: Sie dreht das Brett um. Auf der Rückseite steht, mit Bleistift: „Frühstück, Eier, Salz“. | She turns the board over. On the back, in pencil, it says: "breakfast, eggs, salt".
 oda: Schon passiert. | Already have.
 -> END
 @quick
@@ -354,7 +354,7 @@ oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | 
 
 == r.oda.after8
 [done:m8, !done:m10] <<about oda 6>>
-[c2.oswin.dead] ~: Das Brett ist lang. Darauf steht "Oswin Teel", und darunter, viel kleiner: "Tam, komm rein." | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside."
+[c2.oswin.dead] ~: Das Brett ist lang. Darauf steht „Oswin Teel“, und darunter, viel kleiner: „Tam, komm rein.“ | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside."
 [c2.oswin.dead] oda: Er hat mir den Text vor zwanzig Jahren bezahlt. Ich habe gesagt, das sind zu viele Buchstaben. Er hat gesagt, er hat Zeit. | He paid me for the wording twenty years ago. I told him it was too many letters. He said he had time.
 [!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another.
 [!c2.oswin.dead] oda: Sieben habe ich gestern Abend hingelegt. Vorsichtshalber. Ich brauche keins. Kannst du die nehmen, bitte, ich sehe gerade schlecht. | I laid out seven last night. To be on the safe side. I don't need a single one. Could you take these, please, I can't see very well just now.

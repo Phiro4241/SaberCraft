@@ -113,7 +113,7 @@ bexa: Wenn du an seinem Stand vorbeikommst: Er steht krumm. Der Stand. Nicht er.
 m8.guard: Die da bleibt aus. | That one stays dark.
 * Wer sagt das? | Says who?
 * Warum? | Why?
-m8.guard: Befehl von heute Mittag. Keine Lampen nach acht. "Die Bürger schlafen im Dunkeln besser." | Orders, as of noon. No lamps after eight. "Citizens sleep better in the dark."
+m8.guard: Befehl von heute Mittag. Keine Lampen nach acht. „Die Bürger schlafen im Dunkeln besser.“ | Orders, as of noon. No lamps after eight. "Citizens sleep better in the dark."
 ~: Er hat es auswendig gelernt. Es klingt nicht, als hätte es bei ihm geholfen. | He's learnt it by heart. It doesn't sound as if it's helped him.
 * Und wo schläfst du heute Nacht? | And where are you sleeping tonight?
 * Hast du mal da runtergesehen? | Have you looked down there? -> down
@@ -155,7 +155,7 @@ marl: Schon mal eine Barrikade gebaut? | Ever built a barricade?
 marl: Ich drei. Gegen die Steuer. Gehalten hat keine, aber die Steuer ist zu spät gekommen. | I've built three. Against the taxman. None of them held, but the taxman was late.
 marl: Unten das Schwere, oben das, woran die Leute hängen. Dann gibt sich jeder Mühe. | Heavy things at the bottom, and on top the things people are fond of. That way everybody makes an effort.
 @ask
-marl: Vier Stück kriegt keiner von der Stelle. Rorrak hat's am Rücken, sagt er. Also, er sagt "Hrraa". | There are four pieces nobody can shift. Rorrak's done his back in, he says. Well, he says "Hrraa".
+marl: Vier Stück kriegt keiner von der Stelle. Rorrak hat's am Rücken, sagt er. Also, er sagt „Hrraa“. | There are four pieces nobody can shift. Rorrak's done his back in, he says. Well, he says "Hrraa".
 * Ich mach das. | Leave it to me. -> yes
 * Später. | Later.
 marl: Später ist um neun. | Later is nine o'clock.
@@ -236,7 +236,7 @@ $m8.fell.2 = Doppelt springen! Du kannst das doch, ich hab's gesehen! | Jump twi
 $m8.ducks = Guck dir das an. Papa hätte gelacht. | Look at that. Dad would've laughed.
 
 == m8.done.boats
-juna: Bo guckt sich die Knoten an und sagt "Hrm". Das ist ein Heiratsantrag. | Bo looks at the knots and says "Hrm". That's a marriage proposal.
+juna: Bo guckt sich die Knoten an und sagt „Hrm“. Das ist ein Heiratsantrag. | Bo looks at the knots and says "Hrm". That's a marriage proposal.
 * Fährst du heute Nacht? | Are you going out tonight?
 * Hast du runtergesehen? | Did you look down? -> down
 juna: Bo fährt. Ich steh hier und schrei. Schreien kann ich. | Bo is. I'll stand here and shout. I'm good at shouting.
@@ -314,7 +314,7 @@ ansa: Zwanzig Betten, alle gemacht. Ich hab noch nie so gehofft, dass etwas leer
 
 == m8.gate
 [m8.met.gate] -> ask
-~: Vor ihm liegt ein Blatt. Oben steht: "Bürger von Keelhaven." Darunter steht nichts. <<set m8.met.gate>> | There's a sheet of paper before him. At the top it says "Citizens of Keelhaven". Below that it says nothing.
+~: Vor ihm liegt ein Blatt. Oben steht: „Bürger von Kielhafen.“ Darunter steht nichts. <<set m8.met.gate>> | There's a sheet of paper before him. At the top it says "Citizens of Keelhaven". Below that it says nothing.
 tarn: Das obere Tor bleibt heute Nacht geschlossen. Ich bedaure das. Ich bedaure es seit heute Mittag. | The upper gate stays shut tonight. I regret that. I've been regretting it since noon.
 * Warum? | Why?
 * Da unten sind zweitausend Leute. | There are two thousand people down there.
@@ -409,7 +409,7 @@ tarn: Mit Absicht. Ja. Das steht mir vermutlich gar nicht. <<set m8.g.key>> | On
 $m8.gate.draught = Danke, Junge. Den Stuhl lass ruhig stehen. Für den Nächsten. | Thank you, dear. Leave the chair. For the next one.
 
 == m8.done.gate
-tarn: Ich habe den Satz auf dem Blatt fertig geschrieben. "Bürger von Keelhaven: Bitte Schuhe abtreten." | I've finished the sentence on that sheet. "Citizens of Keelhaven: please wipe your feet."
+tarn: Ich habe den Satz auf dem Blatt fertig geschrieben. „Bürger von Kielhafen: Bitte Schuhe abtreten.“ | I've finished the sentence on that sheet. "Citizens of Keelhaven: please wipe your feet."
 * Das ist ein guter Satz. | It's a good sentence.
 * Und der Vertrag? | And the treaty? -> treaty
 tarn: Mein bester. | My best.
@@ -568,7 +568,7 @@ oswin: Hab ich doch gesagt. Gibt es nicht. | I told you. There's no such thing.
 bo: Hrm. | Hrm.
 * Hrm. | Hrm.
 * Was machst du da? | What are you doing?
-~: Er zeigt auf das Netz. Dann auf die Rampe. Dann macht er mit der Hand etwas, das "quer" heißt. | He points to the net. Then to the slipway. Then his hand does something that means "across".
+~: Er zeigt auf das Netz. Dann auf die Rampe. Dann macht er mit der Hand etwas, das „quer“ heißt. | He points to the net. Then to the slipway. Then his hand does something that means "across".
 @ask
 [done:s1] bo: Das große ist fertig. Von neulich. Zwei Löcher noch. | The big one's done. From the other night. Two holes left.
 [!done:s1] bo: Ein Netz ist ein Haufen Löcher, die sich einig sind. Vier sind es nicht. | A net's a heap of holes that have come to an agreement. Four of them haven't.
