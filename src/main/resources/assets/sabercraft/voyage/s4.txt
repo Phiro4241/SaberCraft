@@ -360,6 +360,7 @@ juna: ... Ich sitz nie hinten. | ... I never ride on the back.
 
 # --- After the light ------------------------------------------------------------------------------------------------------------
 
+$s4.l.0 = Und gib nicht so viel Gas. Das hat er auch nie. | And go easy on the throttle. So did he.
 $s4.l.1 = Nicht so dicht. Das mag er nicht. | Not so close. He doesn't like it.
 $s4.l.2 = Hier war ich noch nie. Ich hab immer bei neunzehn umgedreht. | I've never been here. I've always turned round at nineteen.
 $s4.l.3 = Das sind zwanzig Minuten von zu Hause. | This is twenty minutes from home.

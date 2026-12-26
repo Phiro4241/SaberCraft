@@ -820,7 +820,9 @@ public final class VoyagePlay {
 		for (int i = 0; i < seconds * 20.0; i++) {
 			String state = this.compute(s -> !com.phiro.sabercraft.voyage.Vehicles.playing(s) ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
 
-			if (state.equals("over") && (rode[0] || i > 160) || course.name.equals("trail") && along[0] > course.length() - 3.0) {
+			boolean trail = course.name.equals("trail");
+
+			if (!trail && state.equals("over") && (rode[0] || i > 160) || trail && along[0] > course.length() - 3.0) {
 				break;
 			}
 
@@ -843,7 +845,9 @@ public final class VoyagePlay {
 				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(go, b.speed() > top + 0.3, off < -3.0F, off > 3.0F, false, false, boost);
 			});
 
-			if (i % 200 == 0) {
+			if (trail && i % 40 == 0) {
+				SaberCraft.LOGGER.info("PLAY drives: {} at {}", this.context.computeOnClient(client -> String.format(java.util.Locale.ROOT, "%.0f of %d", along[0], course.length())), this.compute(s -> s.pos().toString()));
+			} else if (i % 200 == 0) {
 				SaberCraft.LOGGER.info("PLAY drives: {}", state);
 			}
 

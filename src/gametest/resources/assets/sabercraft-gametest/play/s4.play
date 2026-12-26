@@ -31,7 +31,7 @@ at 602 ~ 455 -130 10; wait 40; by kesh; talk kesh; through 1
 by juna; talk juna; through 1 1; wait 20; talk juna; through 1
 shots s4_row_b 1; wait 40; shot s4_b_grid
 ride drive b 2 1.0 260
-reach s4.bfin 30; wait 40; shot s4_b_home; heard 10; through 1; wait 30; heard 10; through 1
+reach s4.bfin 30; wait 40; shot s4_b_home; heard 10; through 1
 reach s4.c 25; expect paint.7
 # the third, by night
 hour 15; at 431 ~ 458 40 8; wait 60; shot s4_c_day; by juna; talk juna; through 1
@@ -41,10 +41,10 @@ ride drive c 2 1.0 100; shot s4_c_ride
 ride drive c 2 1.0 200
 reach s4.cfin 30; wait 40; shot s4_c_home; heard 10; through 1 1 1
 reach s4.light 10; wait 70; shot s4_light1
-ride trail 0.6 40 504 738 520 738 536 740 552 740 564 741; shot s4_light2
-ride trail 0.6 40 564 741 576 743 585 740.5 593 736 606 734.5; shot s4_light3
-ride trail 0.6 40 606 734.5 624 735 640 736 656 736 668 734.5; shot s4_light4
-ride trail 0.6 40 668 734.5 678 731 687 726 693 719 696 710 697.5 702 698 696; shot s4_light5
+ride trail 1 40 504 738 520 737 536 739 552 740.5 564 741.5; shot s4_light2
+ride trail 1 40 564 741.5 575 742.6 585 740.5 593 736 606 733; shot s4_light3
+ride trail 1 40 606 733 620 734 632 737 646 737.4 658 736.8 668 734.7; shot s4_light4
+ride trail 1 40 668 734.7 678 732.5 686.5 728.6 693.4 722.2 697 713.5 697.6 704 698 695.5; shot s4_light5
 reach s4.boats 30; wait 50; shot s4_boats
 by juna; talk juna; through 1; wait 5
 at 709 ~ 692 -85 12; wait 30; shot s4_ring

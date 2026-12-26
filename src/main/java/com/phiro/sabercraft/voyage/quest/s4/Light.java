@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -23,14 +24,18 @@ public final class Light {
 	private static final Vec3 LAMP = new Vec3(724.6, 53.0, 692.1);
 	private static final Vec3 CANS = new Vec3(723.3, 53.0, 687.6);
 	private static final double[] BROW = {700.3, 694.2};
-	private static final double[] WAY = {504, 738, 520, 738, 536, 740, 552, 740, 564, 741, 576, 743, 585, 740.5, 593, 736, 606, 734.5, 624, 735, 640, 736, 656, 736, 668, 734.5, 678, 731, 687, 726, 693, 719, 696, 710, 697.5, 702, 698, 695.5};
+	/** Where there is room on both sides: in the dark nobody sees a rock in time. */
+	private static final double[] WAY = {504, 738, 520, 737, 536, 739, 552, 740.5, 564, 741.5, 575, 742.6, 585, 740.5, 593, 736, 606, 733, 620, 734, 632, 737, 646, 737.4, 658, 736.8, 668, 734.7, 678, 732.5, 686.5, 728.6, 693.4, 722.2, 697, 713.5, 697.6, 704, 698, 695.5};
 	private static final double[] COMES = {741, 733, 736, 719, 729, 705, 721.5, 698.5};
-	private static final String[] LINES = {"s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
+	private static final String[] LINES = {"s4.l.0", "s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
 	/** When (share of the way) she says them. */
-	private static final double[] WHEN = {0.10, 0.27, 0.47, 0.80, 0.90};
+	private static final double[] WHEN = {0.03, 0.17, 0.33, 0.50, 0.66, 0.77};
 
 	private static final class Kept {
-		@Nullable Rider light;
+		/** The light, how far along the way it is, how fast it goes (blocks a tick). */
+		@Nullable Actor light;
+		double along;
+		double speed;
 		boolean goes;
 		boolean down;
 		@Nullable Rider kesh;
@@ -60,16 +65,46 @@ public final class Light {
 		Vehicles.speeder(s, Grid.beside(way, 1.0, 1.5).facing(way.yaw(0.5)).plus(0.0, 0.6, 0.0), true);
 		Vehicles.with(s, "juna");
 		Vehicles.lamp(s, false);
+		// (With somebody on the back nobody races: about half a minute to the edge.)
+		Vehicles.calm(s, 0.46F);
 		Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, way.at(8.0), way.yaw(8.0)));
 		craft.attentive = false;
 		craft.name = "";
 		Kept kept = s.data(Kept.class, Kept::new);
-		kept.light = new Rider(way, craft, null, 7.0, 0.0);
-		kept.light.place(s);
+		kept.light = craft;
+		kept.along = 7.0;
+		kept.speed = 0.0;
+		glide(kept, way);
 		kept.goes = false;
 		kept.down = false;
 		s.after(50, () -> kept.goes = true);
 		s.fade(0, 6, 20, "");
+	}
+
+	/** It is only a light that somebody's ride has left: it runs along the way as it is, over the ground as it is. */
+	private static void glide(Kept kept, Course way) {
+		Vec3 at = way.at(kept.along);
+		double y = 0.0;
+
+		for (int i = -2; i <= 2; i++) {
+			Vec3 near = way.at(kept.along + i);
+			y += Ground.at(near.x, near.z) / 5.0;
+		}
+
+		Vec3 ahead = way.at(kept.along + 2.0);
+		Vec3 behind = way.at(kept.along - 2.0);
+		double rise = Ground.at(ahead.x, ahead.z) - Ground.at(behind.x, behind.z);
+		Actor craft = kept.light;
+		float yaw = way.yaw(kept.along);
+		craft.x = at.x;
+		craft.y = Math.max(y, Ground.at(at.x, at.z) - 0.3) + 0.6;
+		craft.z = at.z;
+		craft.roll += (Math.clamp((yaw - craft.yaw) * 5.0F, -16.0F, 16.0F) - craft.roll) * 0.2F;
+		craft.yaw = yaw;
+		craft.headYaw = yaw;
+		craft.pitch += ((float) -Math.toDegrees(Math.atan2(rise, 8.0)) * 0.7F - craft.pitch) * 0.2F;
+		craft.progress = (float) Math.min(1.0, kept.speed / 1.2);
+		craft.moved = (float) kept.speed;
 	}
 
 	/** It rides ahead, never far, and waits if it has to. */
@@ -80,7 +115,7 @@ public final class Light {
 			return;
 		}
 
-		Course way = kept.light.course;
+		Course way = way();
 		Vec3 me = s.pos();
 		double mine = 0.0;
 		double best = Double.MAX_VALUE;
@@ -106,24 +141,23 @@ public final class Light {
 			return;
 		}
 
-		double lead = way.metres(kept.light.along - mine);
-		kept.light.limit = lead > 62.0 ? 0.0 : 10.0;
-		kept.light.pace = Math.clamp(0.9 + (26.0 - lead) / 60.0, 0.35, 1.3);
+		double lead = way.metres(kept.along - mine);
+		double want = lead > 62.0 ? 0.0 : Math.clamp(0.46 + (24.0 - lead) * 0.016, 0.1, 0.95);
+		kept.speed += (want - kept.speed) * 0.07;
+		kept.along += kept.speed / way.metres(1.0);
+		glide(kept, way);
 
 		if (lead > 62.0 && best < 3600.0 && s.every("s4.l.far", 500)) {
 			s.bark("juna", "s4.l.far");
 		}
 
-		if (kept.light.along >= way.length() - 2.0) {
+		if (kept.along >= way.length() - 2.0) {
 			// Down the slope and into the ring, to the one place that is free. There it stands.
 			kept.down = true;
-			Actor craft = kept.light.craft;
+			Actor craft = kept.light;
 			craft.progress = 0.2F;
 			craft.ride(Track.from(craft.x, craft.y, craft.z).to(34, 706.0, 58.4, 693.5).to(30, 712.5, 54.6, 692.0).to(34, 719.0, 53.6, 691.0).to(30, 723.2, 53.6, 691.6).level(), null);
-			return;
 		}
-
-		kept.light.tick(s, List.of(), null);
 	}
 
 	public static boolean arrived(VoyageSession s) {

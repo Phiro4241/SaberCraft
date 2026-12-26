@@ -321,6 +321,14 @@ public final class Vehicles implements Feature {
 		s.cue("ride", tag);
 	}
 
+	/** Phase 34: how much of its power the player's speeder has until they get off it (1: all; below that no boost either). */
+	public static void calm(VoyageSession s, float share) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("what", "calm");
+		tag.putFloat("share", share);
+		s.cue("ride", tag);
+	}
+
 	/** Something pushes the player's vehicle (blocks a tick), and slows it: a hit, a geyser. */
 	public static void push(VoyageSession s, Vec3 way, double slow) {
 		CompoundTag tag = new CompoundTag();

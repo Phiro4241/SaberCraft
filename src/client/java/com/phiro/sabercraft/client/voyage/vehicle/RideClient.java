@@ -37,6 +37,8 @@ public final class RideClient implements Seat.Holder {
 	static boolean lock;
 	static boolean hold;
 	static boolean fog;
+	/** How much of its power the speeder has (with somebody on the back who does not want to race). */
+	private static float calm = 1.0F;
 	/** Whether its lamp burns in the dark. */
 	static boolean lamp = true;
 	static int paint;
@@ -95,6 +97,7 @@ public final class RideClient implements Seat.Holder {
 			case "hold" -> hold = tag.getBooleanOr("hold", false);
 			case "lamp" -> lamp = tag.getBooleanOr("lamp", true);
 			case "fog" -> fog = tag.getBooleanOr("fog", false);
+			case "calm" -> calm = tag.getFloatOr("share", 1.0F);
 			case "push" -> {
 				Vec3 way = VoyageClient.at(tag);
 
@@ -137,6 +140,7 @@ public final class RideClient implements Seat.Holder {
 		fog = tag.getBooleanOr("fog", false);
 		paint = tag.getIntOr("paint", 0);
 		hold = false;
+		calm = 1.0F;
 		placed = Vec3.ZERO;
 		shift = true;
 		shiftFor = 0;
@@ -250,9 +254,9 @@ public final class RideClient implements Seat.Holder {
 		since++;
 		keys = drive != null ? drive : player.input.keyPresses;
 		boolean free = VoyageInput.free(client) && !hold && !player.isDeadOrDying();
-		double throttle = free ? (keys.forward() ? 1.0 : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
+		double throttle = free ? (keys.forward() ? calm : 0.0) - (keys.backward() ? 1.0 : 0.0) : 0.0;
 		double steer = free ? (keys.right() ? 1.0 : 0.0) - (keys.left() ? 1.0 : 0.0) : 0.0;
-		boolean boost = free && keys.sprint();
+		boolean boost = free && keys.sprint() && calm >= 1.0F;
 
 		if (hold) {
 			b.vx *= 0.5;

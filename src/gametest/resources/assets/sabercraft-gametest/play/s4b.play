@@ -10,6 +10,8 @@ run go s4.cfin
 wait 60; heard 10; through 1 1 2; reach s4.clater 10; quit; wait 30; again; wait 60; expect at:s4.clater
 hour 12; at 431 ~ 458 40 8; wait 60; by juna; talk juna; through 1; reach s4.light 10
 quit; wait 30; again; wait 80; expect at:s4.light; shot s4b_light
+ride trail 1 60 504 738 520 737 536 739 552 740.5 564 741.5 575 742.6 585 740.5 593 736; shot s4b_light2
+ride trail 1 60 593 736 606 733 620 734 632 737 646 737.4 658 736.8 668 734.7 678 732.5 686.5 728.6 693.4 722.2 697 713.5 697.6 704 698 695.5; shot s4b_light3; reach s4.boats 20; wait 40; shot s4b_boats
 # she was told by you
 stage s4.boats; wait 60; at 709 ~ 692 -85 12; wait 20
 by s4.look.place 2; use s4.look.place; wait 70; by s4.look.lamp 2; use s4.look.lamp; wait 70; by s4.look.can 2; use s4.look.can; wait 70
