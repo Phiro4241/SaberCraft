@@ -115,7 +115,7 @@ public final class Mission9 {
 		s.cast("sefa", "town.harbour.desk.seat").pose(Actor.Pose.SIT).act("write");
 		s.cast("mira", Where.map(322.3, 86.0, 255.3, -90.0F)).act("crossed");
 		s.cast("dax", Where.map(315.4, 80.0, 227.8, 60.0F)).act("repair");
-		s.cast("rorrak", Where.map(326.6, 86.0, 262.4, 160.0F)).pose(Actor.Pose.SIT).act("think");
+		s.cast("rorrak", Where.map(324.75, 86.0, 262.4, -90.0F)).pose(Actor.Pose.SIT).act("think");
 		s.cast("m31", Where.map(328.4, 86.0, 262.8, 170.0F));
 
 		if (Dusk.here(s, "tamsin")) {
