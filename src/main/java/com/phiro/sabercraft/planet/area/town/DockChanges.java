@@ -204,7 +204,7 @@ public final class DockChanges {
 
 				int y = c.top(x, z, 72);
 
-				if (y < 72 && y > 50 && DockKit.NOISE.fbm(x * 1.0, z * 1.0, 11.0, 2) > -0.06) {
+				if (y < 72 && y > 50 && DockKit.NOISE.fbm(x * 1.0, z * 1.0, 11.0, 2) > (z > 262 && z < 324 ? -0.34 : -0.06)) {
 					shallow(c, x, y, z);
 				}
 			}

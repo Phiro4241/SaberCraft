@@ -216,7 +216,7 @@ public final class Morning {
 		hatched(s);
 
 		// The quay.
-		put(s, "dax", 343.4, 88.0, 263.4, 90.0F, "lookout");
+		put(s, "dax", 345.6, 88.0, 263.6, -90.0F, "lookout");
 		put(s, "sefa", 338.4, 86.0, 262.6, 100.0F, "write").hold("book");
 		put(s, "kestrel", 333.2, 86.0, 263.3, 172.0F, "write").hold("datapad");
 		s.cast("m10.crate", "find:crate", Where.map(333.0, 86.0, 262.3, 12.0F)).attentive = false;

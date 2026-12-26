@@ -11,12 +11,18 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.ability.SaberAbilityClient;
 import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.ActorScene;
@@ -50,6 +56,7 @@ public final class FightClient {
 	private static int airTicks;
 	/** Where each solid actor was a tick ago, for who stands on it. */
 	private static final Map<Integer, Vec3> WAS = new HashMap<>();
+	private static final Identifier WADES = SaberCraft.id("voyage_wades");
 	private static int slipAge = 100;
 
 	private FightClient() {
@@ -100,6 +107,8 @@ public final class FightClient {
 		if (!VoyageClient.active() || client.player == null || client.level == null) {
 			if (!told.isEmpty()) {
 				clear();
+			} else if (client.player != null) {
+				wade(client.player, false);
 			}
 
 			return;
@@ -122,6 +131,10 @@ public final class FightClient {
 	}
 
 	private static void clear() {
+		if (Minecraft.getInstance().player != null) {
+			wade(Minecraft.getInstance().player, false);
+		}
+
 		told = new CompoundTag();
 		MINDS.clear();
 		WAS.clear();
@@ -235,9 +248,23 @@ public final class FightClient {
 		VoyageClient.send("force", what, tag);
 	}
 
+	/** A hand of water does not hold anybody back: one goes through it as over land. */
+	private static void wade(LocalPlayer player, boolean shallow) {
+		AttributeInstance pace = player.getAttribute(Attributes.WATER_MOVEMENT_EFFICIENCY);
+
+		if (pace != null && pace.hasModifier(WADES) != shallow) {
+			if (shallow) {
+				pace.addTransientModifier(new AttributeModifier(WADES, 1.0, AttributeModifier.Operation.ADD_VALUE));
+			} else {
+				pace.removeModifier(WADES);
+			}
+		}
+	}
+
 	/** Out of the water over an edge a block above it: it is enough to go on against it. */
 	private static void climb(Minecraft client) {
 		LocalPlayer player = client.player;
+		wade(player, player.isInWater() && player.getFluidHeight(FluidTags.WATER) < 0.6);
 
 		if (!player.isInWater() || !player.horizontalCollision || player.getVehicle() != null || !client.options.keyUp.isDown() || !VoyageInput.free(client)) {
 			return;
