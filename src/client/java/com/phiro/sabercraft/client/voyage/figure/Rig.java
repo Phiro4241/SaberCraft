@@ -199,8 +199,11 @@ final class Rig {
 		pitch(m, CHEST, v[Stance.BACK_PITCH] * 0.55F);
 		roll(m, CHEST, v[Stance.BACK_ROLL] * 0.5F);
 		child(m, CHEST, HEAD, 0.0F, b.torso * 0.58F + b.neck, b.poke);
+		// (Turned as on an upright neck, or a face over the shoulder of a bent back would hang to one side.)
+		float bent = Mth.clamp(v[Stance.HIP_PITCH] + v[Stance.BACK_PITCH], -40.0F, 40.0F);
+		pitch(m, HEAD, -bent);
 		yaw(m, HEAD, v[Stance.HEAD_YAW]);
-		pitch(m, HEAD, v[Stance.HEAD_PITCH]);
+		pitch(m, HEAD, bent + v[Stance.HEAD_PITCH]);
 		roll(m, HEAD, v[Stance.HEAD_ROLL]);
 		this.face(v, b);
 

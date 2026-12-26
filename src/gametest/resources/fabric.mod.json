@@ -64,6 +64,7 @@
 			"com.phiro.sabercraft.gametest.ChapterMenuGameTest",
 			"com.phiro.sabercraft.gametest.FirstEntryGameTest",
 			"com.phiro.sabercraft.gametest.VoyageGameTest",
+			"com.phiro.sabercraft.gametest.VoyageServerGameTest",
 			"com.phiro.sabercraft.gametest.MediaGameTest"
 		]
 	},

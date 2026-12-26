@@ -66,7 +66,7 @@ hale: In der Zollfeste. Unter dem Hof, hinter einer runden Tür, mit Fenster auf
 hale: Du bist auf einem Sternzerstörer in den Arrestblock gegangen, obwohl es eine Falle war. Und du bist wieder herausgekommen. Beides kann ich nicht. | You walked into the cell block of a Star Destroyer even though it was a trap. And you got out again. I can't do either.
 hale: Sie ist in der Zollfeste. Unter dem Hof, hinter einer runden Tür. | She's in the Customs Fort. Below the yard, behind a round door.
 @badge
-hale: Wenn der Transport kommt, bringen sie sie auf die Station. Von dort holt keiner jemanden zurück. | When the transport comes, they'll take her up to the station. Nobody gets anybody back from there.
+hale: Wenn der Transport kommt, bringen sie sie auf die Station. Von dort holt keiner jemanden zurück. <<do m3.turns>> | When the transport comes, they'll take her up to the station. Nobody gets anybody back from there.
 hale: Ich habe eine Dienstmarke, die noch ein paar Tage gilt. Ich habe den Grundriss. Was ich nicht habe, ist jemand, dem ich zutraue, wieder herauszukommen. | I've got a badge that's good for another few days. I've got the floor plan. What I don't have is somebody I'd trust to get back out.
 * Warum sollte ich dir glauben? | Why should I believe you?
 * Und wenn es wieder Zelle zwei ist? | And if it's cell two all over again? -> two

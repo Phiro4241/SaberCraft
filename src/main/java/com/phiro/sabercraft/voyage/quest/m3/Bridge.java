@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m3;
 
+import net.minecraft.util.Mth;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Track;
@@ -22,6 +24,7 @@ public final class Bridge {
 	public static void init() {
 		Hooks.on("m3.music", s -> s.music("music.voyage_hale"));
 		Hooks.on("m3.draw", s -> s.shake(0.2, 6));
+		Hooks.on("m3.turns", Bridge::turns);
 	}
 
 	/** He sits there, with his back to whoever comes. */
@@ -31,6 +34,18 @@ public final class Bridge {
 		hale.act("").hold("");
 		hale.attentive = false;
 		return hale;
+	}
+
+	/** Now he has something to ask: over his shoulder, as far round as one gets on an edge like this. */
+	static void turns(VoyageSession s) {
+		Actor hale = s.actor("hale");
+
+		if (hale != null) {
+			float round = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(hale.pos().x - s.pos().x, s.pos().z - hale.pos().z)) - hale.yaw);
+			hale.remember("talk.yaw", hale.yaw);
+			hale.remember("talk.seat", hale.yaw + Math.clamp(round, -38.0F, 38.0F));
+			hale.attentive = true;
+		}
 	}
 
 	/** The speeder that did not stop. */
