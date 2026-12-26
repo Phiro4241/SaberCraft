@@ -6,12 +6,13 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
 /**
  * Phase 34: the overlay {@code mist.mended}, shown over {@code mist.burnt} (its name comes after it):
  * new boards over the holes of the jetty, a rope round it, a bench. The black boards that held lie
- * between them, and the charred posts still stand.
+ * between them, and of the charred posts the stumps still stand.
  */
 final class Mended {
 	private Mended() {
@@ -41,7 +42,9 @@ final class Mended {
 						if (again(x, z) && (h == y || x > 532 || z == 440 || z == 448)) {
 							c.set(x, h, z, state);
 						}
-					} else if (!c.open(x, h, z) && !post(state)) {
+					} else if (post(state)) {
+						c.set(x, h, z, stump(x, h - y, z));
+					} else if (!c.open(x, h, z)) {
 						c.set(x, h, z, MistKit.AIR);
 					}
 				}
@@ -49,6 +52,12 @@ final class Mended {
 		}
 
 		c.prop("table_plank", 542.6, y, 446.9, 4, 0);
+	}
+
+	/** What is left of a post over the new boards: sawn off at the height of a seat, or of a hip. */
+	private static BlockState stump(int x, int up, int z) {
+		boolean tall = Noise.hash(x, 6, z, 435) < 0.4F;
+		return up == 0 && tall ? Blocks.DARK_OAK_LOG.defaultBlockState() : up == (tall ? 1 : 0) ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : MistKit.AIR;
 	}
 
 	private static boolean again(int x, int z) {

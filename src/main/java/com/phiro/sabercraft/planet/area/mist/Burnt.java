@@ -83,7 +83,7 @@ final class Burnt {
 		for (int x = x0; x <= x1; x++) {
 			for (int z = z0; z <= z1; z++) {
 				float patch = patch(x, z);
-				int cut = deck + (int) (Noise.hash(x, 5, z, 434) * 8.0F);
+				int cut = deck + (int) (Noise.hash(x, 5, z, 434) * 6.0F);
 				int stump = deck + (int) (patch * 5.2F) - 1;
 
 				for (int y = deck - 4; y <= deck + 15; y++) {
@@ -111,7 +111,9 @@ final class Burnt {
 
 					// (The edge of a hole burnt longest; what stands high and what hangs low had less of it.)
 					float far = Math.clamp((patch - gone) * 2.2F + Math.max(0, deck - 2 - y) * 0.3F, 0.0F, 1.0F);
-					c.set(x, y, z, stays ? y == deck - 1 && patch < gone + 0.07F && !up ? slab(0.0F, SlabType.TOP) : black(state, x, y, z, far) : MistKit.AIR);
+					// (And no post ends in a clean cut.)
+					boolean end = up && y >= deck && y == cut;
+					c.set(x, y, z, !stays ? MistKit.AIR : end ? slab(far, SlabType.BOTTOM) : y == deck - 1 && patch < gone + 0.07F && !up ? slab(0.0F, SlabType.TOP) : black(state, x, y, z, far));
 				}
 			}
 		}
