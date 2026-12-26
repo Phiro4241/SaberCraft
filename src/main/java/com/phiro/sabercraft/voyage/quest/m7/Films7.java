@@ -384,7 +384,7 @@ public final class Films7 {
 
 	private static void crowd(VoyageSession s) {
 		String[] looks = {"woman:4", "man:8", "docker:2", "old:4", "child:3", "fisher:1", "woman:9"};
-		double[][] at = {{343.6, 262.0}, {347.2, 265.2}, {346.4, 268.4}, {344.6, 269.0}, {342.8, 260.0}, {347.0, 261.0}, {343.0, 268.0}};
+		double[][] at = {{343.6, 262.0}, {347.2, 265.2}, {346.4, 268.4}, {344.6, 269.0}, {342.8, 260.0}, {347.0, 261.0}, {343.4, 270.6}};
 
 		for (int i = 0; i < looks.length; i++) {
 			figure(s, "m7.n." + i, looks[i], Where.map(at[i][0], 86.0, at[i][1], -90.0F + i * 37 % 50 - 25.0F)).act(i % 2 == 0 ? "lookout" : "").headPitch = -30.0F;
