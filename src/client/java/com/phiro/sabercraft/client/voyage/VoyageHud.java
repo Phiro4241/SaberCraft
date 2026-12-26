@@ -280,6 +280,13 @@ public final class VoyageHud implements HudElement {
 
 	/** Large words get older; they wait for the end of a radio call they would stand in, and make way for one that comes later. */
 	private static void large(Passing words) {
+		// (Nobody reads what a place is called while they fight for their life in it.)
+		if (words.key.startsWith("place.") && com.phiro.sabercraft.client.voyage.fight.FightClient.foot() > 0.0F) {
+			title = null;
+			waited = 0;
+			return;
+		}
+
 		if (spoken && words.age < 8) {
 			words.age = 0;
 
