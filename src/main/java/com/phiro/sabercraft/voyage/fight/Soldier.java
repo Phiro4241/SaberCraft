@@ -515,6 +515,8 @@ public class Soldier extends Foe {
 			return anchor.add(Math.cos(angle) * r, 0.0, Math.sin(angle) * r);
 		}
 
+		// (On another floor than its target and blind there: down the stairs, or up.)
+		boolean other = Math.abs(at.y - a.y) > 3.5 && this.now - this.clearAt > 60;
 		List<Vec3> marks = Fights.coverMarks(s, a.pos(), 18.0);
 
 		if (!marks.isEmpty() && this.looked % 2 == 0) {
@@ -528,9 +530,7 @@ public class Soldier extends Foe {
 		double angle = base + (this.looked == PLACES - 1 ? 0.0 : spread * random(s).nextDouble() + (random(s).nextDouble() - 0.5) * 0.9);
 		double want = this.kind.near() + (this.kind.far() - this.kind.near()) * (0.25 + 0.6 * random(s).nextDouble());
 		double r = this.now - this.clearAt > 60 ? Math.max(3.0, distance * 0.55) : Mth.lerp(0.65, distance, want);
-		// (On another floor than its target and blind there: down the stairs, or up.)
-		boolean other = Math.abs(at.y - a.y) > 3.5 && this.now - this.clearAt > 60 && this.looked % 2 == 0;
-		return new Vec3(at.x + Math.cos(angle) * r, other ? at.y : a.y, at.z + Math.sin(angle) * r);
+		return new Vec3(at.x + Math.cos(angle) * r, other && (this.looked % 2 == 0 || !marks.isEmpty()) ? at.y : a.y, at.z + Math.sin(angle) * r);
 	}
 
 	/** The gun: a pause, it comes up and aims (seen, heard), the shot; now and then a second at once. */

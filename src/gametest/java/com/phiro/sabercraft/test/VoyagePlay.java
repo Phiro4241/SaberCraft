@@ -1335,7 +1335,7 @@ public final class VoyagePlay {
 		}
 
 		// (What the script asks next tells whether that was wrong.)
-		SaberCraft.LOGGER.warn("PLAY not won: {}", until);
+		SaberCraft.LOGGER.warn("PLAY not won: {} at {}: {}", until, this.<String>compute(s -> s.pos().toString()), this.<String>compute(VoyageBot::tally));
 	}
 
 	/** What the bot may know besides what it sees: whether it goes on. */
