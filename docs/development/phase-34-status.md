@@ -36,6 +36,7 @@ Built on `main` after Phase 33 (merge commit `a5953bd`). No release, no tag, not
 Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `VoyagePlay`): they walk, talk, choose, fight, fly, solve, fall, quit in the middle, come back and check what is known afterwards. The scripts stand in `src/gametest/resources/assets/sabercraft-gametest/play/`.
 
 - `VOYAGE_PLAY=all` plays all of them (hours), `VOYAGE_PLAY=name,name` some; without it a short choice runs, as in CI.
+- `VoyageServerGameTest`: the chapter on a real dedicated server, over a real connection: in, a part of a mission, the line cut in the middle and back, and out again with one's own things. `FilmWatch` looks at every shot while a film runs in the game and writes down who stands in the air, in one place with somebody else, or outside the picture.
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
@@ -54,4 +55,8 @@ So the town costs about one and a half times an ordinary overworld to draw, ever
 
 ## 4. Not tested, and known limits
 
-LIMITS
+- **Two people at two computers on one server.** The server test has a real server and one real client. Each player has a story, people and enemies of their own by design; two at once were not tried.
+- **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
+- **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
+- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results.
+- **Shader packs and other mods** beside Fabric API, Mod Menu and YACL.
