@@ -43,7 +43,15 @@ final class FilmWatch {
 	private static void tick(Minecraft client) {
 		Film film = FilmPlayer.filmForTest();
 
-		if (film == null || client.level == null || client.player == null) {
+		if (client.level == null || client.player == null) {
+			return;
+		}
+
+		if (film == null) {
+			if (client.player.tickCount % 40 == 0) {
+				ActorScene.actors().forEach(actor -> settled(client, actor));
+			}
+
 			return;
 		}
 
@@ -112,6 +120,24 @@ final class FilmWatch {
 					}
 				}
 			}
+		}
+	}
+
+	/** Outside the films: whoever is near and stands or sits still has the ground or a seat under them. */
+	private static void settled(Minecraft client, ActorView actor) {
+		boolean sits = actor.pose == Actor.Pose.SIT;
+
+		if (!sits && actor.pose != Actor.Pose.STAND && actor.pose != Actor.Pose.GROUND || actor.model.equals("prop") || actor.distance > 24.0 || actor.def.height() > 2.6F || actor.speed > 0.02F) {
+			return;
+		}
+
+		Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(actor.x, actor.y + (sits ? 0.5 : 0.0), actor.z);
+		HitResult under = client.level.clip(new ClipContext(at.add(0.0, 0.45, 0.0), at.add(0.0, -1.2, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, client.player));
+		double off = under.getType() == HitResult.Type.MISS ? 9.0 : at.y - under.getLocation().y;
+
+		if (Math.abs(off) > 0.22 && TOLD.add("settled " + actor.key() + Math.round(actor.x) + "/" + Math.round(actor.z))) {
+			SaberCraft.LOGGER.info("STANDS {} {} {}", actor.key(), off == 9.0 ? "over nothing" : String.format(Locale.ROOT, "%.2f off", off),
+					String.format(Locale.ROOT, "(%.2f %.2f %.2f, %s %s, %s, %.1f m)", actor.x, actor.y, actor.z, actor.pose, actor.act(), actor.model, actor.distance));
 		}
 	}
 

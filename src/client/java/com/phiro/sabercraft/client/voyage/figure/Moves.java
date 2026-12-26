@@ -9,7 +9,7 @@ import com.phiro.sabercraft.voyage.Actor;
  * the small life in it (breath, weight, blinks, glances). What it does with its hands on top of that
  * is in {@link Acts} and {@link Fighting}.
  */
-final class Moves {
+public final class Moves {
 	private Moves() {
 	}
 
@@ -294,7 +294,7 @@ final class Moves {
 	// --- Off the feet ---------------------------------------------------------------------------------------
 
 	/** The seat of every chair of the chapter (blocks). */
-	static final float SEAT = 0.5F;
+	public static final float SEAT = 0.5F;
 
 	private static void sit(Stance s, Motion m) {
 		Build b = m.b;

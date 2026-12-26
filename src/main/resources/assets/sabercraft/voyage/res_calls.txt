@@ -44,7 +44,7 @@
 [ev.quarrel.left] Lang und Brocken reden wieder miteinander. Leider. | Stretch and Boulder are talking again. Sadly.
 [ev.duel.good, ev.duel.won] Du bist das vom Übungsdeck. Sie humpelt immer noch. Glücklich. | You're the one from the training deck. She's still limping. Happily.
 [ev.duel.good, !ev.duel.won] Drei Treffer hat sie, sagt sie. Gegen DICH, sagt sie. Jedem. | Three touches, she says. Against YOU, she says. To everyone.
-[ev.ship.good] Die »Zuversicht« fliegt wieder. Zischt woanders. | The Good Cheer's flying again. Hissing somewhere else.
+[ev.ship.good] Die „Gute Laune“ fliegt wieder. Zischt woanders. | The Good Cheer's flying again. Hissing somewhere else.
 [ev.inspection.good, !done:m8] Vier C. Mit Durchschlag. Wir haben Tränen gelacht. | Four C. In duplicate. We cried laughing.
 
 == ~greet.fisher

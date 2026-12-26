@@ -270,8 +270,8 @@ public final class Voyage {
 			}
 		}
 
-		session.putBack();
-
+		// (A mission played again from the list begins where it begins.)
+		session.putBack(how.equals("continue") || how.equals("again"));
 		session.nextMain();
 		session.save();
 		session.tellState();

@@ -1416,6 +1416,37 @@ public final class VoyageSession {
 		return new Where(this.progress.safePlace, new Vec3(this.progress.safeX, this.progress.safeY, this.progress.safeZ), this.progress.safeYaw);
 	}
 
+	/** Keeps where one stands, for whoever leaves now and comes back: only where one may go anywhere, over the fog and on firm ground (or on the speeder over it). */
+	private void remember(ServerPlayer player) {
+		if (this.travelRefused() != null) {
+			this.progress.leftPlace = "";
+			return;
+		}
+
+		Vec3 at = this.pos();
+		boolean planet = this.place.equals(Where.PLANET);
+		boolean rides = planet && Vehicles.riding(this) && !Vehicles.boating(this);
+		double floor = rides ? this.ways(Where.PLANET).floor(at.x, at.y, at.z, 3.0) : player.onGround() && !Vehicles.riding(this) && player.getVehicle() == null ? at.y : Double.NaN;
+
+		if (!Double.isNaN(floor) && !this.has("tmp.elsewhere") && (this.place.equals(Where.FALCON) || planet && floor > this.fogHeight() - 0.5)) {
+			this.progress.leftPlace = this.place;
+			this.progress.leftX = at.x;
+			this.progress.leftY = floor;
+			this.progress.leftZ = at.z;
+			this.progress.leftYaw = player.getYRot();
+		}
+	}
+
+	/** Back where one left, if there is room to stand there still. */
+	private boolean putLeft() {
+		if (this.progress.leftPlace.isEmpty()) {
+			return false;
+		}
+
+		this.put(new Where(this.progress.leftPlace, new Vec3(this.progress.leftX, this.progress.leftY, this.progress.leftZ), this.progress.leftYaw));
+		return this.player().level().noCollision(this.player(), this.player().getBoundingBox().deflate(0.05).move(0.0, 0.05, 0.0));
+	}
+
 	/** It went wrong: into black with a word why, then back to the beginning of the stage. */
 	public void fail(String words) {
 		if (this.failing > 0 || this.film != null) {
@@ -1435,6 +1466,11 @@ public final class VoyageSession {
 
 	/** Everything as it is at the beginning of each quest's stage, the player at the place to begin from. */
 	void putBack() {
+		this.putBack(false);
+	}
+
+	/** {@code left}: whoever left where they were free to go anywhere stands there again. */
+	void putBack(boolean left) {
 		ServerPlayer player = this.player();
 		this.failing = 0;
 
@@ -1477,7 +1513,11 @@ public final class VoyageSession {
 		}
 
 		this.showWorld();
-		this.put(back == null ? this.safe() : back);
+
+		if (!left || !this.putLeft()) {
+			this.put(back == null ? this.safe() : back);
+		}
+
 		Kit.fit(this);
 
 		for (Feature feature : Features.all()) {
@@ -1569,6 +1609,10 @@ public final class VoyageSession {
 		this.tellMusic();
 		this.showWorld();
 		this.tell(player);
+
+		if (this.ticks % 10 == 0) {
+			this.remember(player);
+		}
 
 		if (this.unsaved && this.ticks % 200 == 0) {
 			this.save();

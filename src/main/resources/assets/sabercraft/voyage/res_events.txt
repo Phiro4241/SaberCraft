@@ -7,7 +7,7 @@ $who.evdock1 = Lange Dockarbeiterin | Tall docker
 $who.evdock2 = Breiter Dockarbeiter | Broad docker
 $who.evlight = Lampenfrau | Lamp keeper
 $who.evfisher = Fischer | Fisherman
-$who.evpilot = Pilotin der »Zuversicht« | Pilot of the Good Cheer
+$who.evpilot = Pilotin der „Gute Laune“ | Pilot of the Good Cheer
 $who.evkid = Kleines Mädchen | Little girl
 $who.evkid1 = Junge mit Zahnlücke | Boy with a missing tooth
 $who.evkid2 = Anführerin | Ringleader
@@ -182,7 +182,7 @@ evlight: Bei Nebel zählen die Leute Lampen. Von Lampe zu Lampe, bis nach Hause.
 
 == ev.lamp.thanks
 evlight: Da ist sie ja wieder. Guten Abend, Schätzchen. ... Ich meine die Lampe. | There she is again. Good evening, darling. ... I mean the lamp.
-[!ev.lamp.known] evlight: Weißt du, was ich jedes Mal sage, wenn eine brennt? »Eine mehr.« Mehr nicht. Meine Mutter hat das gesagt, und die hatte es von ihrer. <<set ev.lamp.known; resonance 1>> | Do you know what I say every time one's burning? "One more." That's all. My mother used to say it, and she had it from hers.
+[!ev.lamp.known] evlight: Weißt du, was ich jedes Mal sage, wenn eine brennt? „Eine mehr.“ Mehr nicht. Meine Mutter hat das gesagt, und die hatte es von ihrer. <<set ev.lamp.known; resonance 1>> | Do you know what I say every time one's burning? "One more." That's all. My mother used to say it, and she had it from hers.
 ~: Sie sieht dich an, die Fackel in der Hand. Sie wartet. | She looks at you, torch in hand. She is waiting.
 * Eine mehr. | One more. -> to1
 * Gute Nacht. | Good night. -> to2
@@ -235,8 +235,8 @@ evfisher: ... Ich glaub, ich geh heute mal außen rum nach Hause. | ... I think 
 
 # --- A ship in trouble ----------------------------------------------------------------------------------------------------------------------------------------
 == ~ev.ship.radio
-Dock, hier »Zuversicht«! Kleines Problem! Es zischt! Es zischt da, wo es nicht zischen soll! | Dock, this is the Good Cheer! Minor problem! It's hissing! It's hissing where it isn't supposed to hiss!
-»Zuversicht« an Dock! Macht mal Platz! Und holt vielleicht einen Eimer! | Good Cheer to dock! Clear some room! And maybe fetch a bucket!
+Dock, hier „Gute Laune“! Kleines Problem! Es zischt! Es zischt da, wo es nicht zischen soll! | Dock, this is the Good Cheer! Minor problem! It's hissing! It's hissing where it isn't supposed to hiss!
+„Gute Laune“ an Dock! Macht mal Platz! Und holt vielleicht einen Eimer! | Good Cheer to dock! Clear some room! And maybe fetch a bucket!
 == ~ev.ship.call
 Das Ventil! An der Seite! Ich komm nicht dran, es ist heiß! | The valve! On the side! I can't get near it, it's hot!
 Kann mal jemand das Zischen ausmachen?! | Could somebody turn the hissing off?!
@@ -251,22 +251,22 @@ evpilot: Bitte sag, dass du was von Schiffen verstehst. | Please tell me you kno
 * Ein bisschen. Was ist passiert? | A little. What happened? -> to1
 * Nein. Keine Ahnung. | No. No idea. -> to2
 @to1
-evpilot: Ein Rohr. Über der Klippe macht es »pling«, dann macht es »pschhh«, und seitdem mache ich »aaah«. | A pipe. Over the cliff it goes "pling", then it goes "pshhh", and ever since then I've been going "aaah".
+evpilot: Ein Rohr. Über der Klippe macht es „pling“, dann macht es „pschhh“, und seitdem mache ich „aaah“. | A pipe. Over the cliff it goes "pling", then it goes "pshhh", and ever since then I've been going "aaah".
 evpilot: Links an der Seite ist ein Handrad. Zudrehen. Fest. Und das Gesicht wegdrehen. | There's a handwheel on the side. Turn it shut. Hard. And keep your face out of the way.
 -> END
 @to2
 evpilot: Hervorragend. Dann sind wir zu zweit. An der Seite ist ein Rad, und einer von uns sollte daran drehen. | Splendid. That makes two of us. There's a wheel on the side, and one of us ought to turn it.
 
 == ev.ship.alone
-evpilot: Ist gut. Es zischt nicht mehr. Ich hab's getreten. Das steht so nicht im Handbuch, aber da steht ja auch »nur zugelassene Ersatzteile«. | It's fine. It's stopped hissing. I kicked it. That's not in the manual, but then the manual also says "approved parts only".
+evpilot: Ist gut. Es zischt nicht mehr. Ich hab's getreten. Das steht so nicht im Handbuch, aber da steht ja auch „nur zugelassene Ersatzteile“. | It's fine. It's stopped hissing. I kicked it. That's not in the manual, but then the manual also says "approved parts only".
 
 == ev.ship.thanks
 evpilot: Stille. Hörst du das? Das ist der schönste Ton, den dieses Schiff je gemacht hat. | Silence. Hear that? That's the loveliest sound this ship has ever made.
 evpilot: Hier, für dich. Und wenn dich jemand fragt: Die Landung war Absicht. <<give 20>> | Here, for you. And if anybody asks: the landing was deliberate.
-* Warum heißt sie »Zuversicht«? | Why's she called the Good Cheer? -> to1
+* Warum heißt sie „Gute Laune“? | Why's she called the Good Cheer? -> to1
 * Lass das Rohr tauschen. | Get that pipe replaced. -> to2
 @to1
-evpilot: Weil »Rohrbruch« schon vergeben war. | Because "Burst Pipe" was taken.
+evpilot: Weil „Rohrbruch“ schon vergeben war. | Because "Burst Pipe" was taken.
 -> END
 @to2
 evpilot: Mach ich. In der nächsten Werft. Oder in der übernächsten. Sie hält ja, wenn man ihr gut zuredet. | I will. At the next yard. Or the one after. She holds together if you talk to her nicely.
@@ -289,7 +289,7 @@ evkid: Sie ist weg. Sie ist noch nie weg gewesen. Außer gestern. Und an dem Tag
 * Katzen kommen von allein zurück. | Cats come back by themselves. -> to3
 @to1
 evkid: Wie eine Katze, die gleich was anstellt. | Like a cat that's about to do something.
-evkid: Sie ist nicht weit. Sie geht nie weit. Sie macht »miau«, wenn sie beleidigt ist, und sie ist IMMER beleidigt. | She's not far. She never goes far. She miaows when she's offended, and she's ALWAYS offended.
+evkid: Sie ist nicht weit. Sie geht nie weit. Sie macht „miau“, wenn sie beleidigt ist, und sie ist IMMER beleidigt. | She's not far. She never goes far. She miaows when she's offended, and she's ALWAYS offended.
 -> END
 @to2
 evkid: Ehrlich? Du musst nur horchen. Und dann nicht rennen. Wenn man rennt, denkt sie, man will was. | Honest? You just have to listen. And then don't run. If you run, she thinks you want something.
@@ -317,7 +317,7 @@ evkid: Hier. Das ist mein bester Knopf. Und das ist Geld, das hab ich gefunden. 
 == ~ev.hide.call
 Duuu! Du hast doch gerade nichts zu tun! | Heyyy! You're not doing anything, are you!
 Wir brauchen jemanden, der sucht! Und der bis zwanzig zählen kann! | We need somebody to seek! Somebody who can count to twenty!
-Die Großen sagen immer »gleich«. Bist du auch so? | Grown-ups always say "in a minute". Are you like that, too?
+Die Großen sagen immer „gleich“. Bist du auch so? | Grown-ups always say "in a minute". Are you like that, too?
 == ~ev.hide.found
 Manno! Du hast geschummelt! Du hast GEGUCKT! | No fair! You cheated! You LOOKED!
 Hihi! Wie hast du mich gefunden? War's der Fuß? | Hihi! How did you find me? Was it my foot?
@@ -343,7 +343,7 @@ evkid3: Ich! | Me!
 evkid2: Augen zu! Richtig zu! <<set tmp.ev.yes>> | Close your eyes! Properly!
 -> END
 @to2
-evkid1: Siehst du. »Gleich.« | Told you. "In a minute."
+evkid1: Siehst du. „Gleich.“ | Told you. "In a minute."
 
 == ev.hide.won
 evkid2: Alle drei. Das schafft sonst nur Pip. Und Pip schummelt. | All three. Normally only Pip manages that. And Pip cheats.
@@ -362,7 +362,7 @@ evkid2: Du bist in Ordnung. | You're all right.
 # --- The letter ----------------------------------------------------------------------------------------------------------------------------------------------------------
 == ~ev.letter.call
 Junge Augen! Hast du einen Moment? | Young eyes! Have you got a moment?
-Ist das ein »lieb« oder ein »leid«? Das ist doch wichtig. | Does that say "sorrow" or "tomorrow"? It does rather matter.
+Ist das ein „lieb“ oder ein „leid“? Das ist doch wichtig. | Does that say "sorrow" or "tomorrow"? It does rather matter.
 Drei Wochen trag ich den jetzt mit mir herum. | Three weeks I've been carrying this about.
 == ~ev.letter.busy
 Lass mich noch ein bisschen damit sitzen. | Let me sit with it a while longer.
@@ -374,7 +374,7 @@ evgran: Er ist von meinem Sohn. Er ist auf einem Frachter, weit draußen. Würde
 * Ich kann gerade nicht. | I can't just now. -> to2
 @to1
 ~: Die Schrift ist eng und schief. Jemand hat mit der falschen Hand geschrieben. | The writing is cramped and crooked. Somebody has written this with the wrong hand.
-~: »Mutter, erschrick nicht über die Schrift. Es gab einen Unfall an der Winde. Die rechte Hand ist weg. Ich komme nicht nach Hause, bevor ich weiß, wer ich jetzt bin.« | "Mother, don't be frightened by the writing. There was an accident with the winch. My right hand is gone. I'm not coming home until I know who I am now."
+~: „Mutter, erschrick nicht über die Schrift. Es gab einen Unfall an der Winde. Die rechte Hand ist weg. Ich komme nicht nach Hause, bevor ich weiß, wer ich jetzt bin.“ | "Mother, don't be frightened by the writing. There was an accident with the winch. My right hand is gone. I'm not coming home until I know who I am now."
 -> read
 @to2
 evgran: Schon gut. Er wartet ja. Papier hat Zeit. | That's all right. It'll wait. Paper has time.
@@ -390,7 +390,7 @@ evgran: Wer er jetzt ist! Der Dummkopf. Er ist der, der mir schreibt. | Who he i
 evgran: Hol mir Papier. Ach was, ich hol es selbst. Danke, dass du nichts weggelassen hast. | Fetch me some paper. Oh, never mind, I'll fetch it myself. Thank you for not leaving anything out.
 -> END
 @kind
-~: »Es gab viel Arbeit«, liest du. »Ich komme etwas später nach Hause.« <<set tmp.ev.read; set ev.letter.kind>> | "There's been a lot of work," you read. "I'll be home a little later."
+~: „Es gab viel Arbeit“, liest du. „Ich komme etwas später nach Hause.“ <<set tmp.ev.read; set ev.letter.kind>> | "There's been a lot of work," you read. "I'll be home a little later."
 ~: Sie nickt. Sie nimmt den Brief zurück und streicht ihn glatt, sehr lange. | She nods. She takes the letter back and smooths it flat, for a long time.
 evgran: Das ist lieb von dir. Er schreibt sonst nicht so schief, weißt du. | That's kind of you. He doesn't usually write so crookedly, you know.
 evgran: Ich hab drei Wochen niemanden gefragt. Ich glaube, ich warte, bis ich meine Brille wiederhabe. | I haven't asked anybody for three weeks. I think I'll wait until I've got my glasses back.
@@ -398,39 +398,39 @@ evgran: Ich hab drei Wochen niemanden gefragt. Ich glaube, ich warte, bis ich me
 # --- The bottle -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 $note.bottle1.title = Flaschenpost, die erste | Message in a bottle, the first
-$note.bottle1 = »An wen auch immer. Ich heiße Wim, ich sitze auf einem Leuchtfeuer, und es ist langweilig. Bitte schreib zurück. Die Strömung geht nur in eine Richtung, das weiß ich selbst.« | "To whom it may concern. My name is Wim, I sit on a beacon, and it is boring. Please write back. The current only goes one way, I'm aware of that."
+$note.bottle1 = „An wen auch immer. Ich heiße Wim, ich sitze auf einem Leuchtfeuer, und es ist langweilig. Bitte schreib zurück. Die Strömung geht nur in eine Richtung, das weiß ich selbst.“ | "To whom it may concern. My name is Wim, I sit on a beacon, and it is boring. Please write back. The current only goes one way, I'm aware of that."
 $note.bottle2.title = Flaschenpost, die zweite | Message in a bottle, the second
-$note.bottle2 = »Wieder Wim. Keine Antwort bisher. Ich habe eine Möwe gezähmt. Sie heißt Antwort. Jetzt kann ich sagen, ich hätte eine bekommen.« | "Wim again. No reply so far. I've tamed a gull. I call it Reply. Now I can say I've had one."
+$note.bottle2 = „Wieder Wim. Keine Antwort bisher. Ich habe eine Möwe gezähmt. Sie heißt Antwort. Jetzt kann ich sagen, ich hätte eine bekommen.“ | "Wim again. No reply so far. I've tamed a gull. I call it Reply. Now I can say I've had one."
 $note.bottle3.title = Flaschenpost, die dritte | Message in a bottle, the third
-$note.bottle3 = »Hier Wim. Heute kam ein Boot mit Vorräten. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen Flaschen hin sind. Ich bin rot geworden.« | "Wim here. A supply boat came today. The skipper's name is Jette. She asked where all my bottles had got to. I went red."
+$note.bottle3 = „Hier Wim. Heute kam ein Boot mit Vorräten. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen Flaschen hin sind. Ich bin rot geworden.“ | "Wim here. A supply boat came today. The skipper's name is Jette. She asked where all my bottles had got to. I went red."
 $note.bottle4.title = Flaschenpost, die letzte | Message in a bottle, the last
-$note.bottle4 = »Liebe Leute an der Küste. Bitte nicht mehr zurückschreiben. Ich habe keine Zeit mehr. Jette sagt, ich soll Danke sagen. Wofür, sagt sie nicht. Wim.« Darunter in anderer Schrift: »Dass ihr ihn zwei Jahre lang nicht unterbrochen habt. J.« | "Dear people of the coast. Please don't write back any more. I don't have the time. Jette says I'm to say thank you. She won't say what for. Wim." Below, in a different hand: "For not interrupting him for two years. J."
+$note.bottle4 = „Liebe Leute an der Küste. Bitte nicht mehr zurückschreiben. Ich habe keine Zeit mehr. Jette sagt, ich soll Danke sagen. Wofür, sagt sie nicht. Wim.“ Darunter in anderer Schrift: „Dass ihr ihn zwei Jahre lang nicht unterbrochen habt. J.“ | "Dear people of the coast. Please don't write back any more. I don't have the time. Jette says I'm to say thank you. She won't say what for. Wim." Below, in a different hand: "For not interrupting him for two years. J."
 
 == ev.bottle.letter1
 ~: Eine Flasche, grün, mit Wachs zugemacht. Darin ein Zettel, eng beschrieben. | A bottle, green, sealed with wax. Inside, a note in very small writing.
-~: »An wen auch immer. Ich heiße Wim, ich sitze auf einem Leuchtfeuer, und es ist langweilig. Bitte schreib zurück. Die Strömung geht nur in eine Richtung, das weiß ich selbst.« | "To whom it may concern. My name is Wim, I sit on a beacon, and it is boring. Please write back. The current only goes one way, I'm aware of that."
+~: „An wen auch immer. Ich heiße Wim, ich sitze auf einem Leuchtfeuer, und es ist langweilig. Bitte schreib zurück. Die Strömung geht nur in eine Richtung, das weiß ich selbst.“ | "To whom it may concern. My name is Wim, I sit on a beacon, and it is boring. Please write back. The current only goes one way, I'm aware of that."
 * (Trotzdem eine Antwort hineinstecken und sie zurückwerfen.) <<set ev.bottle.back; resonance 1>> | (Put a reply in anyway and throw it back.) -> to1
 * (Den Zettel einstecken.) | (Keep the note.) -> to2
 @to1
 ~: Die Flasche treibt hinaus. Ein Stück. Dann kommt sie sehr langsam wieder zurück. | The bottle drifts out. A little way. Then, very slowly, it comes back.
 -> END
 @to2
-~: Unten steht noch etwas, ganz klein: »PS: Bei Regen ist es auch langweilig.« | At the bottom there is something else, very small. "PS: It's boring in the rain, too."
+~: Unten steht noch etwas, ganz klein: „PS: Bei Regen ist es auch langweilig.“ | At the bottom there is something else, very small. "PS: It's boring in the rain, too."
 
 == ev.bottle.letter2
 ~: Dieselbe Schrift. Das Wachs ist diesmal blau. | The same writing. This time the wax is blue.
-~: »Wieder Wim. Keine Antwort bisher. Ich habe eine Möwe gezähmt. Sie heißt Antwort. Jetzt kann ich sagen, ich hätte eine bekommen.« <<give 6>> | "Wim again. No reply so far. I've tamed a gull. I call it Reply. Now I can say I've had one."
-~: Am Boden der Flasche klebt eine Münze. »Für die Mühe.« | A coin is stuck to the bottom of the bottle. "For your trouble."
+~: „Wieder Wim. Keine Antwort bisher. Ich habe eine Möwe gezähmt. Sie heißt Antwort. Jetzt kann ich sagen, ich hätte eine bekommen.“ <<give 6>> | "Wim again. No reply so far. I've tamed a gull. I call it Reply. Now I can say I've had one."
+~: Am Boden der Flasche klebt eine Münze. „Für die Mühe.“ | A coin is stuck to the bottom of the bottle. "For your trouble."
 
 == ev.bottle.letter3
 ~: Das Wachs ist rot. Der Zettel riecht ganz leicht nach Seife. | The wax is red. The note smells very faintly of soap.
-~: »Hier Wim. Heute kam ein Boot mit Vorräten. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen Flaschen hin sind. Ich bin rot geworden.« | "Wim here. A supply boat came today. The skipper's name is Jette. She asked where all my bottles had got to. I went red."
-~: »Glaubst du, das ist ein gutes Zeichen? Antworte bitte SCHNELL.« Schnell ist dreimal unterstrichen. <<resonance 1>> | "Do you think that's a good sign? Please answer QUICKLY." Quickly is underlined three times.
+~: „Hier Wim. Heute kam ein Boot mit Vorräten. Die Bootsführerin heißt Jette. Sie hat gefragt, wo meine ganzen Flaschen hin sind. Ich bin rot geworden.“ | "Wim here. A supply boat came today. The skipper's name is Jette. She asked where all my bottles had got to. I went red."
+~: „Glaubst du, das ist ein gutes Zeichen? Antworte bitte SCHNELL.“ Schnell ist dreimal unterstrichen. <<resonance 1>> | "Do you think that's a good sign? Please answer QUICKLY." Quickly is underlined three times.
 
 == ev.bottle.letter4
 ~: Kein Wachs. Ein ordentlicher Korken. Und zwei Handschriften. | No wax. A proper cork. And two different hands.
-~: »Liebe Leute an der Küste. Bitte nicht mehr zurückschreiben. Ich habe keine Zeit mehr. Jette sagt, ich soll Danke sagen. Wofür, sagt sie nicht. Wim.« | "Dear people of the coast. Please don't write back any more. I don't have the time. Jette says I'm to say thank you. She won't say what for. Wim."
-~: »Dass ihr ihn zwei Jahre lang nicht unterbrochen habt. J.« <<give 15; resonance 2>> | "For not interrupting him for two years. J."
+~: „Liebe Leute an der Küste. Bitte nicht mehr zurückschreiben. Ich habe keine Zeit mehr. Jette sagt, ich soll Danke sagen. Wofür, sagt sie nicht. Wim.“ | "Dear people of the coast. Please don't write back any more. I don't have the time. Jette says I'm to say thank you. She won't say what for. Wim."
+~: „Dass ihr ihn zwei Jahre lang nicht unterbrochen habt. J.“ <<give 15; resonance 2>> | "For not interrupting him for two years. J."
 
 # --- Papers, please --------------------------------------------------------------------------------------------------------------------------------------------------------------
 == ~ev.patrol.troop
@@ -468,7 +468,7 @@ evtroop1: Sieh an. Da ist er ja, der Stempel. War auf der Rückseite. | Well, we
 @to3
 [ev.patrol.lied] -> again
 evtroop1: Laut? | Loudly?
-* Er hat das Wort »Latrinen« benutzt. | He used the word "latrines". -> to1
+* Er hat das Wort „Latrinen“ benutzt. | He used the word "latrines". -> to1
 @to1
 ~: Noch nie hat eine Patrouille so schnell so ordentlich ausgesehen. <<set tmp.ev.free; set ev.patrol.lied>> | No patrol has ever looked so tidy so quickly.
 evtroop1: Wir waren nie hier. Weitermachen! | We were never here. Carry on!
@@ -511,7 +511,7 @@ evporter: Mach ich. Irgendwer muss ja das Brot bringen. | I will. Somebody's got
 
 # --- What is in the crate ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 == ~ev.inspection.officer
-Inhalt? ... »Diverses« ist kein Inhalt. | Contents? ... "Sundries" is not contents.
+Inhalt? ... „Diverses“ ist kein Inhalt. | Contents? ... "Sundries" is not contents.
 Formular sieben B. Das ist sieben A. Sehen Sie das? A. | Form seven B. This is seven A. Do you see that? A.
 Ich habe Zeit. Ich habe sehr viel Zeit. | I have time. I have a great deal of time.
 == ~ev.inspection.docker
@@ -537,7 +537,7 @@ evdocker: Das ist Verbandszeug. Für die Krankenstation. Wenn der die Kiste aufm
 evdocker: Dass er woanders hinschaut. Eine Minute. Der Mann liebt Formulare. Red mit ihm über Formulare. | I need him to look somewhere else. One minute. The man loves forms. Talk to him about forms.
 -> END
 @to2
-evdocker: Weil Verbandszeug seit einem Monat »kriegswichtig« ist. Dreimal darfst du raten, für welche Seite. | Because bandages have been "vital to the war effort" for a month. I'll give you three guesses for whose.
+evdocker: Weil Verbandszeug seit einem Monat „kriegswichtig“ ist. Dreimal darfst du raten, für welche Seite. | Because bandages have been "vital to the war effort" for a month. I'll give you three guesses for whose.
 
 == ev.inspection.officer
 evofficer: Sie stören eine Amtshandlung. | You are interrupting official business.

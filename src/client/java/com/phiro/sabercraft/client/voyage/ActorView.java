@@ -95,8 +95,14 @@ public final class ActorView {
 			default -> Actor.Pose.STAND;
 		};
 
-		return this.def.height() * this.def.scale() * switch (posture) {
-			case SIT -> 0.66;
+		double height = this.def.height() * this.def.scale();
+
+		if (posture == Actor.Pose.SIT) {
+			// (Every seat is as high, for a child too.)
+			return com.phiro.sabercraft.client.voyage.figure.Moves.SEAT + height * 0.383;
+		}
+
+		return height * switch (posture) {
 			case KNEEL, DOWN -> 0.62;
 			case CROUCH -> 0.7;
 			case GROUND -> 0.52;

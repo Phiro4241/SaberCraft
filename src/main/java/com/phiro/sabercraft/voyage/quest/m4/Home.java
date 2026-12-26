@@ -195,7 +195,8 @@ public final class Home {
 		Vehicles.park(s, ground(EDGE[0] - 6.0, EDGE[1] + 2.5, 130.0));
 		s.tp(edge);
 		s.set("tmp.sits");
-		s.cast("elin", edge.step(-0.85, 0.0, 0.05)).pose(Actor.Pose.SIT);
+		// (Whoever sits there sits half a block over the floor of a chair.)
+		s.cast("elin", edge.step(-0.85, -0.5, 0.05)).pose(Actor.Pose.SIT);
 
 		for (int i = 0; i < 6; i++) {
 			double x = 372.0 + i * 11.0;

@@ -56,6 +56,12 @@ public final class VoyageProgress {
 	public double safeY;
 	public double safeZ;
 	public float safeYaw;
+	/** Where one left while one was free to go anywhere, and stood there in peace: whoever comes back stands there again (empty: at the safe place). */
+	public String leftPlace = "";
+	public double leftX;
+	public double leftY;
+	public double leftZ;
+	public float leftYaw;
 	/** The clock: the day since the chapter began, the hour (0 to 24). */
 	public int day = 1;
 	public double hour = 17.5;
@@ -99,6 +105,7 @@ public final class VoyageProgress {
 		this.tracked = this.tracked == null ? "" : this.tracked;
 		this.latest = this.latest == null ? "" : this.latest;
 		this.safePlace = this.safePlace == null ? "" : this.safePlace;
+		this.leftPlace = this.leftPlace == null ? "" : this.leftPlace;
 		this.difficulty = this.difficulty == null ? fresh.difficulty : this.difficulty;
 		return this;
 	}
