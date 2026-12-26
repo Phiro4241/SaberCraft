@@ -192,6 +192,10 @@ public abstract class Foe implements Brain {
 				this.strike(s);
 			} else if (this.body.thrown()) {
 				this.cancel();
+			} else if (this.body.climbing()) {
+				// (Both hands on the ladder.)
+				this.cancel();
+				this.sense(s);
 			} else {
 				this.sense(s);
 				this.think(s);
@@ -463,6 +467,11 @@ public abstract class Foe implements Brain {
 		return 2600;
 	}
 
+	/** Whether it goes up and down ladders. */
+	protected boolean climbs() {
+		return false;
+	}
+
 	/** One step of the way there ({@code speed} blocks a second). Returns whether it is there. */
 	protected boolean go(VoyageSession s, Vec3 goal, double speed, double near) {
 		Actor a = this.actor;
@@ -488,7 +497,7 @@ public abstract class Foe implements Brain {
 		} else if ((this.way == null || goal.distanceToSqr(this.wayTo) > 6.0) && this.now - this.wayAt > 24 && FightData.of(s).mayPath(s)) {
 			this.wayAt = this.now;
 			this.wayTo = goal;
-			this.way = ways.find(a.pos(), goal, this.effort());
+			this.way = ways.find(a.pos(), goal, this.effort(), this.climbs());
 
 			if (this.way != null) {
 				this.way = new ArrayList<>(this.way);
@@ -499,8 +508,16 @@ public abstract class Foe implements Brain {
 		List<Vec3> way = this.way;
 
 		if (way != null) {
+			if (this.climbs() && this.ladder(ways, way)) {
+				return false;
+			}
+
 			while (way.size() > 1 && Math.hypot(way.getFirst().x - a.x, way.getFirst().z - a.z) < 0.6) {
 				way.removeFirst();
+
+				if (this.climbs() && this.ladder(ways, way)) {
+					return false;
+				}
 			}
 
 			if (!way.isEmpty()) {
@@ -527,6 +544,45 @@ public abstract class Foe implements Brain {
 		return false;
 	}
 
+	/** At a ladder on its way: on to it, up or down to where it can stand again. */
+	private boolean ladder(Ways ways, List<Vec3> way) {
+		if (way.isEmpty() || !ways.rung(way.getFirst())) {
+			return false;
+		}
+
+		Vec3 at = this.actor.pos();
+		int end = 0;
+
+		if (Math.abs(way.getFirst().y - at.y) < 0.7 && Math.hypot(way.getFirst().x - at.x, way.getFirst().z - at.z) < 1.3 && Double.isNaN(ways.floor(way.getFirst().x, at.y, way.getFirst().z, 0.7))) {
+			// Down from the edge: its first rung hangs over the hole.
+			at = way.get(end++);
+		}
+
+		while (end < way.size() && upright(at, way.get(end)) && ways.rung(way.get(end))) {
+			at = way.get(end++);
+		}
+
+		// (The last rung may hang over a hole: off it, on to the floor beside it.)
+		if (end > 0 && end < way.size()) {
+			end++;
+		}
+
+		if (end == 0 || Double.isNaN(ways.floor(way.get(end - 1).x, way.get(end - 1).y, way.get(end - 1).z, 0.5))) {
+			return false;
+		}
+
+		this.stuck = 0;
+		this.pacesAt = null;
+		this.body.climb(way.subList(0, end));
+		way.subList(0, end).clear();
+		return true;
+	}
+
+	/** Whether one of two points of a way is right over the other. */
+	private static boolean upright(Vec3 a, Vec3 b) {
+		return Math.abs(a.y - b.y) > 0.7 && Math.hypot(a.x - b.x, a.z - b.z) < 0.6;
+	}
+
 	/** Whether it knows of no way to where it wants to go. */
 	protected final boolean noWay() {
 		return !this.direct && this.way == null;
@@ -543,7 +599,7 @@ public abstract class Foe implements Brain {
 		}
 
 		if (++this.caught >= 3) {
-			List<Vec3> out = ways.find(a.pos(), goal, this.effort());
+			List<Vec3> out = ways.find(a.pos(), goal, this.effort(), this.climbs());
 
 			this.out(out);
 			this.caughtAt = null;
@@ -576,7 +632,7 @@ public abstract class Foe implements Brain {
 		} else if (this.now - this.pacesSince > 90) {
 			this.pacesSince = this.now;
 			this.way = null;
-			this.out(ways.find(a.pos(), goal, this.effort()));
+			this.out(ways.find(a.pos(), goal, this.effort(), this.climbs()));
 		}
 
 		this.pacedAt = this.now;

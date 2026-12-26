@@ -86,7 +86,10 @@ final class VoyageBot {
 				}
 
 				if (sight.act != null && !SNAPS.isEmpty() && (!sight.act.startsWith("windup") || sight.progress > 0.6F) && SNAPS.remove(sight.act)) {
+					// (Also where the world is painted in some frames only.)
+					Sparse.full(true);
 					this.context.takeScreenshot("bot_" + sight.act.replace('.', '_'));
+					Sparse.full(false);
 				}
 
 				// How long until it falls, judged from how fast it goes up.

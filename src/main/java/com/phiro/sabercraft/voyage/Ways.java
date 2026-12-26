@@ -271,6 +271,11 @@ public final class Ways {
 		return this.ladders.contains(BlockPos.asLong(x, y, z)) || this.ladders.contains(BlockPos.asLong(x, y - 1, z));
 	}
 
+	/** Whether one holds on to a ladder at that point of a way. */
+	public boolean rung(Vec3 at) {
+		return this.ladder(Mth.floor(at.x), Mth.floor(at.y + 0.1), Mth.floor(at.z));
+	}
+
 	private static final double[] NONE = {};
 
 	/** The floor at that place nearest to a height, or NaN when there is none within reach. */
@@ -378,6 +383,11 @@ public final class Ways {
 	 * lie on the floor; the first is left out.
 	 */
 	public @org.jspecify.annotations.Nullable List<Vec3> find(Vec3 from, Vec3 to, int limit) {
+		return this.find(from, to, limit, true);
+	}
+
+	/** The same; whoever cannot climb goes round ({@code climbs}: up and down ladders too). */
+	public @org.jspecify.annotations.Nullable List<Vec3> find(Vec3 from, Vec3 to, int limit, boolean climbs) {
 		double startY = this.floor(from.x, from.y, from.z, 1.6);
 		double goalY = this.floor(to.x, to.y, to.z, 2.5);
 
@@ -385,7 +395,7 @@ public final class Ways {
 			return null;
 		}
 
-		return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, goalY, to.z), Map.of(), limit);
+		return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, goalY, to.z), Map.of(), limit, climbs);
 	}
 
 	/**
@@ -418,7 +428,7 @@ public final class Ways {
 				last = arrives ? new Vec3(nodeX(end) + 0.5, nodeY(end), nodeZ(end) + 0.5) : new Vec3(to.at().x, nodeY(end), to.at().z);
 			}
 
-			List<Vec3> way = this.find(first, last == null ? new Vec3(to.at().x, to.at().y, to.at().z) : last, last == null ? ends : Map.of(), limit);
+			List<Vec3> way = this.find(first, last == null ? new Vec3(to.at().x, to.at().y, to.at().z) : last, last == null ? ends : Map.of(), limit, true);
 
 			if (way != null) {
 				best = new ArrayList<>(way.size() + 1);
@@ -477,7 +487,7 @@ public final class Ways {
 	}
 
 	/** The way itself, both ends on the ground; {@code ends}: it may end at any of these instead (each with what that costs). */
-	private @org.jspecify.annotations.Nullable List<Vec3> find(Vec3 from, Vec3 end, Map<Long, Double> ends, int limit) {
+	private @org.jspecify.annotations.Nullable List<Vec3> find(Vec3 from, Vec3 end, Map<Long, Double> ends, int limit, boolean climbs) {
 		double startY = from.y;
 		double goalY = end.y;
 		Vec3 to = end;
@@ -528,7 +538,7 @@ public final class Ways {
 			double cost = costs.get(node);
 
 			// Up and down ladders, slowly, one after the other.
-			for (int side = -1; !this.ladders.isEmpty() && side < 4; side++) {
+			for (int side = -1; climbs && !this.ladders.isEmpty() && side < 4; side++) {
 				int nx = side < 0 ? x : x + SIDES[side][0];
 				int nz = side < 0 ? z : z + SIDES[side][1];
 				this.floors(nx, nz);

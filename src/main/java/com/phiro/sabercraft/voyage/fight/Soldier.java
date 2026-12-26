@@ -73,6 +73,11 @@ public class Soldier extends Foe {
 	}
 
 	@Override
+	protected boolean climbs() {
+		return true;
+	}
+
+	@Override
 	protected double weight() {
 		return this.is("heavy") ? 2.2 : this.is("elite") ? 1.3 : 1.0;
 	}

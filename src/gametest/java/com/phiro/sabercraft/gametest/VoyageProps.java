@@ -109,6 +109,26 @@ final class VoyageProps {
 	static String tell(VoyageSession s, String key) {
 		Actor a = s.actor(key);
 		return a == null ? "nobody" : String.format(Locale.ROOT, "%s %.2f %.2f %.2f (%.1f off) act '%s' pose %s health %.0f progress %.2f state %x", key, a.x, a.y, a.z, a.distance(s.pos()), a.act,
-				a.pose, a.health, a.progress, a.state);
+				a.pose, a.health, a.progress, a.state) + thinks(a);
+	}
+
+	/** Where one who fights wants to go, and whether it knows the way. */
+	private static String thinks(Actor a) {
+		StringBuilder out = new StringBuilder();
+
+		for (Class<?> type = a.brain == null ? null : a.brain.getClass(); type != null; type = type.getSuperclass()) {
+			for (java.lang.reflect.Field field : type.getDeclaredFields()) {
+				if (java.util.Set.of("spot", "clear", "stands", "direct", "way", "wayTo", "stuck").contains(field.getName())) {
+					try {
+						field.setAccessible(true);
+						out.append(' ').append(field.getName()).append(' ').append(field.get(a.brain));
+					} catch (IllegalAccessException error) {
+						out.append(" ?");
+					}
+				}
+			}
+		}
+
+		return out.toString();
 	}
 }

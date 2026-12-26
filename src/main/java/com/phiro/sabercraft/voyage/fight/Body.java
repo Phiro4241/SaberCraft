@@ -1,5 +1,9 @@
 package com.phiro.sabercraft.voyage.fight;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -52,6 +56,8 @@ public final class Body {
 	private int hung;
 	/** Where it is climbing out of the water. */
 	private @Nullable Vec3 shore;
+	/** Up or down a ladder: hand over hand from one of these points to the next, until it stands again. */
+	private final Deque<Vec3> rungs = new ArrayDeque<>();
 	/** On its way up a block, its feet not yet over the edge. */
 	private boolean hopping;
 	/** Ran into something in this tick (a wall): how fast it was. */
@@ -83,6 +89,18 @@ public final class Body {
 		this.wet = 0;
 		this.hung = 0;
 		this.shore = null;
+		this.rungs.clear();
+	}
+
+	/** Whether it is on a ladder. */
+	public boolean climbing() {
+		return !this.rungs.isEmpty();
+	}
+
+	/** On to a ladder; the last of the points is where it stands again. */
+	public void climb(List<Vec3> points) {
+		this.rungs.clear();
+		this.rungs.addAll(points);
 	}
 
 	public boolean thrown() {
@@ -116,6 +134,18 @@ public final class Body {
 			this.climb(a, this.shore);
 			a.driven = (float) Math.hypot(a.x - fromX, a.z - fromZ);
 			return false;
+		}
+
+		if (this.climbing()) {
+			if (!a.down() && this.vx * this.vx + this.vz * this.vz <= 0.0025 && this.vy <= 0.0) {
+				this.rung(a);
+				a.driven = 0.09F;
+				return false;
+			}
+
+			// Struck off it.
+			this.rungs.clear();
+			this.ground = false;
 		}
 
 		if (this.ground && wx * wx + wz * wz > 1.0E-8) {
@@ -456,6 +486,36 @@ public final class Body {
 			this.rest();
 			this.ground = true;
 		}
+	}
+
+	/** One tick on a ladder. */
+	private void rung(Actor a) {
+		Vec3 to = this.rungs.getFirst();
+		double dx = to.x - a.x;
+		double dz = to.z - a.z;
+		double off = Math.hypot(dx, dz);
+
+		if (off > 0.05) {
+			// (On to it, or off it at its end.)
+			double pace = Math.min(off, 0.11);
+			a.x += dx / off * pace;
+			a.z += dz / off * pace;
+			a.yaw = Mth.approachDegrees(a.yaw, yaw(dx, dz), 14.0F);
+		} else {
+			a.y += Mth.clamp(to.y - a.y, -0.13, 0.12);
+
+			if (Math.abs(to.y - a.y) < 0.02) {
+				this.rungs.removeFirst();
+			}
+		}
+
+		a.headYaw = Mth.approachDegrees(a.headYaw, a.yaw, 14.0F);
+		this.highest = Double.NaN;
+		this.falling = 0;
+		this.vx = 0.0;
+		this.vy = 0.0;
+		this.vz = 0.0;
+		this.ground = true;
 	}
 
 	/** What a fall that far takes. */
