@@ -13,7 +13,6 @@ final class Growth {
 	/** How many props stand in each patch of 48 x 48 blocks, and how many may. */
 	private final int[] patches = new int[16 * 16];
 	private static final int MOST = 32;
-	int count;
 
 	Growth(Ground g) {
 		this.g = g;
@@ -345,7 +344,6 @@ final class Growth {
 		double yaw = wind ? 50.0 * (this.r(id, 8) - 0.5) : flat ? 0.0 : this.r(id, 8) * 360.0;
 		this.g.put(what, x, z, yaw, variant);
 		this.g.take(x, z, r, small ? 1 : 2);
-		this.count++;
 		this.patches[patch(x, z)]++;
 		return true;
 	}

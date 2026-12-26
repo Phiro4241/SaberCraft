@@ -263,9 +263,8 @@ final class Dressing {
 	}
 
 	/** Driftwood in long lines along the slopes where the last tides ended. */
-	static int drift(Ground g) {
+	static void drift(Ground g) {
 		int cell = 15;
-		int n = 0;
 
 		for (int cz = 1; cz < 768 / cell; cz++) {
 			for (int cx = 1; cx < 768 / cell; cx++) {
@@ -298,13 +297,10 @@ final class Dressing {
 					if (g.free(px, pz, 1.4, 0) && g.steep(px, pz) < 1.3) {
 						g.put("w_drift", px, pz, yaw + 8.0 * i, id + i);
 						g.take(px, pz, 1.4, 1);
-						n++;
 					}
 				}
 			}
 		}
-
-		return n;
 	}
 
 	/** The western end of the sea floor: a wall of dead reef and rock, high enough that nobody asks what is behind it. */
