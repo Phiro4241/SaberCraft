@@ -274,7 +274,14 @@ public final class HudArt {
 	/** The way: a small lamp where it is, or at the edge with a pointer to the side one has to turn to. */
 	public static void marker(Ink ink, float x, float y, boolean seen, String far, float strong, float time) {
 		float beat = 0.5F + 0.5F * (float) Math.sin(time * 2.4F);
-		ink.push().pale(strong);
+		boolean behind = false;
+
+		// (Behind words that stand there: faint, and without its number.)
+		for (float[] said : SAID) {
+			behind |= x + 9.0F > said[0] && x - 9.0F < said[2] && y + 17.0F > said[1] && y - 5.0F < said[3];
+		}
+
+		ink.push().pale(behind ? strong * 0.3F : strong);
 		ink.glow(x, y, 9.0F + 2.0F * beat, Ink.tone(Sheet.LAMP, 0.38F));
 		ink.diamond(x, y, 5.0F, Ink.tone(0x04141A, 0.7F));
 		ink.path(new float[] {x, y - 5.0F, x + 5.0F, y, x, y + 5.0F, x - 5.0F, y}, true, 1.0F, Ink.tone(Sheet.LAMP, 1.0F));
@@ -286,7 +293,10 @@ public final class HudArt {
 			ink.path(new float[] {tip - side * 3.0F, y - 3.5F, tip, y, tip - side * 3.0F, y + 3.5F}, false, 1.2F, Ink.tone(Sheet.LAMP, 0.9F));
 		}
 
-		ink.middle(far, x, y + 8.0F, Ink.tone(Sheet.WORDS, 0.95F), Ink.TEXT);
+		if (!behind) {
+			ink.middle(far, x, y + 8.0F, Ink.tone(Sheet.WORDS, 0.95F), Ink.TEXT);
+		}
+
 		ink.pop();
 	}
 

@@ -82,6 +82,10 @@ Checkpoints, three difficulties (Easy, Normal, Hard), skippable cutscenes, its o
     <td width="50%"><img src="docs/media/screenshots/story-finale.jpg" alt="The player, in trooper armour, turns blaster bolts with a blue blade"><br><sub>The fight to the hangar.</sub></td>
     <td width="50%"><img src="docs/media/screenshots/story-escape.jpg" alt="The Star Destroyer breaking apart behind the escaping Falcon"><br><sub>The escape.</sub></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshots/ch2-harbour.jpg" alt="A harbour town under a wide evening sky, roofs, stairs and cranes"><br><sub>Chapter 2: a town to walk around in.</sub></td>
+    <td width="50%"><img src="docs/media/screenshots/ch2-night.jpg" alt="Houses on stilts over glowing fog at night, two moons and northern lights above"><br><sub>Chapter 2: the same planet at night.</sub></td>
+  </tr>
 </table>
 
 ## Starships

@@ -82,6 +82,10 @@ Kontrollpunkte, drei Schwierigkeitsgrade (Leicht, Normal, Schwer), überspringba
     <td width="50%"><img src="docs/media/screenshots/story-finale.jpg" alt="Der Spieler in Truppen-Rüstung lenkt Blasterschüsse mit einer blauen Klinge ab"><br><sub>Der Kampf bis zum Hangar.</sub></td>
     <td width="50%"><img src="docs/media/screenshots/story-escape.jpg" alt="Der Sternzerstörer zerbricht hinter dem fliehenden Falken"><br><sub>Die Flucht.</sub></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshots/ch2-harbour.jpg" alt="Eine Hafenstadt unter weitem Abendhimmel, Dächer, Treppen und Kräne"><br><sub>Kapitel 2: eine Stadt zum Herumlaufen.</sub></td>
+    <td width="50%"><img src="docs/media/screenshots/ch2-night.jpg" alt="Häuser auf Pfählen über leuchtendem Nebel bei Nacht, darüber zwei Monde und Polarlicht"><br><sub>Kapitel 2: derselbe Planet bei Nacht.</sub></td>
+  </tr>
 </table>
 
 ## Raumschiffe
