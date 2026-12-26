@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.story.StoryDifficulty;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Force;
@@ -202,13 +203,18 @@ final class GateFront {
 			});
 		}
 
-		// (Nothing in their way: a few more, but only when the first of them lie there.)
-		if (s.has("tmp.m8.through") && !s.has("tmp.m8.third") && Fights.alive(s, "m8.g2") <= 1) {
-			s.set("tmp.m8.third");
-			int more = s.has("c2.barricades") || Night.help(s) ? 0 : s.difficulty().ordinal();
+		// (Nothing in their way: one more, but only when the others lie there.)
+		if (s.has("tmp.m8.through") && !s.has("tmp.m8.last") && Fights.alive(s, "m8.g2") == 0) {
+			s.set("tmp.m8.last");
+			boolean more = !s.has("c2.barricades") && !Night.help(s) && s.difficulty() != StoryDifficulty.EASY;
 
-			if (more > 0) {
-				Fights.wave(s, "m8.g2", "storm", more, COME);
+			if (more) {
+				s.after(40, () -> {
+					Fights.wave(s, "m8.g2", "storm", 1, COME);
+					s.set("tmp.m8.third");
+				});
+			} else {
+				s.set("tmp.m8.third");
 			}
 		}
 

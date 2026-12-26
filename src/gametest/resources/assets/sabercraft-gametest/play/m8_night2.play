@@ -21,7 +21,7 @@ through 1 1 1; until at:m8.landing 8
 wait 30; die; wait 60; until at:m8.landing 20; wait 40
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
 wait 40; shot night2_land; fps; tally
-bot 60 tmp.m8.second; until tmp.m8.second 40; wait 62; shot night2_land2; bot 100 at:m8.dark; wait 80; bot 100 at:m8.dark; wait 80; bot 100 at:m8.dark; wait 80; tally; until at:m8.dark 60
+bot 60 tmp.m8.second; until tmp.m8.second 40; wait 58; bot 2 at:m8.dark; shot night2_land2; bot 100 at:m8.dark; wait 60; bot 100 at:m8.dark; wait 60; bot 100 at:m8.dark; wait 60; bot 100 at:m8.dark; wait 60; bot 100 at:m8.dark; wait 60; tally; until at:m8.dark 60
 until m8.memory 40; watch; wait 30
 hold h; until tmp.m8.shone 10; wait 10; shot night2_light; fps; tally; release
 talking 12; wait 6; through 1 1 1; until at:m8.relight 10
