@@ -6,30 +6,30 @@ hard
 bacta 1
 fresh
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-bot 60 tmp.m8.second; until tmp.m8.second 20; wait 58; bot 60 at:m8.dark; tally; wait 60; bot 60 at:m8.dark; tally
+bot 60 tmp.m8.second; until tmp.m8.second 20; fight 150 at:m8.dark; tally
 enter m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,m8.denn.x,m8.gate.forced,has.lamp
 hard
 bacta 1
 fresh
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-bot 60 tmp.m8.second; until tmp.m8.second 20; wait 58; bot 60 at:m8.dark; tally; wait 60; bot 60 at:m8.dark; tally
+bot 60 tmp.m8.second; until tmp.m8.second 20; fight 150 at:m8.dark; tally
 enter m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,m8.denn.x,m8.gate.forced,has.lamp
 hard
 bacta 1
 fresh
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-bot 60 tmp.m8.second; until tmp.m8.second 20; wait 58; bot 60 at:m8.dark; tally; wait 60; bot 60 at:m8.dark; tally
+bot 60 tmp.m8.second; until tmp.m8.second 20; fight 150 at:m8.dark; tally
 enter m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,m8.denn.x,m8.gate.forced,has.lamp
 hard
 bacta 1
 fresh
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-bot 60 tmp.m8.second; until tmp.m8.second 20; wait 58; bot 60 at:m8.dark; tally; wait 60; bot 60 at:m8.dark; tally
+bot 60 tmp.m8.second; until tmp.m8.second 20; fight 150 at:m8.dark; tally
 enter m8.landing c2.boats,c2.infirmary,c2.town=2,skill.push,skill.pull,skill.echo,skill.leap,hinted.skill.push,hinted.skill.pull,hinted.skill.echo,hinted.skill.leap,c2.bell,m8.denn.x,m8.gate.forced,has.lamp
 hard
 bacta 1
 fresh
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6
-bot 60 tmp.m8.second; until tmp.m8.second 20; wait 58; bot 60 at:m8.dark; tally; wait 60; bot 60 at:m8.dark; tally
+bot 60 tmp.m8.second; until tmp.m8.second 20; fight 150 at:m8.dark; tally
 log
 loose off

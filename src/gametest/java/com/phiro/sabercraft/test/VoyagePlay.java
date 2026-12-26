@@ -80,6 +80,7 @@ import com.phiro.sabercraft.voyage.Where;
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
+ * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
@@ -464,6 +465,16 @@ public final class VoyagePlay {
 				}
 			});
 			case "bot" -> new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(number(words, 1, 30.0), words.length > 2 ? () -> this.test(command.split("\\s+", 3)[2]) : () -> false);
+			case "fight" -> {
+				// Goes on through the breaths between two waves, and after a defeat.
+				String until = command.split("\\s+", 3)[2];
+				int from = this.<Integer>compute(s -> s.time());
+
+				while (!this.test(until) && this.<Integer>compute(s -> s.time()) - from < number(words, 1, 60.0) * 20.0) {
+					new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(20.0, () -> this.test(until));
+					this.context.waitTicks(10);
+				}
+			}
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();

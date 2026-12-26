@@ -201,7 +201,10 @@ final class GateFront {
 			});
 			// (The one with the staff walks. He has never had to run.)
 			s.after(130, () -> {
-				Fights.wave(s, "m8.g2", "shock", 1, COME);
+				if (!Night.help(s)) {
+					Fights.wave(s, "m8.g2", "shock", 1, COME);
+				}
+
 				s.set("tmp.m8.through");
 			});
 		}
