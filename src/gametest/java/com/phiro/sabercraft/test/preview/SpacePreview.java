@@ -25,6 +25,9 @@ final class SpacePreview {
 
 		for (int i = 1; i < parts.length; i++) {
 			long start = System.nanoTime();
+			// (300:REED_40_90: after so many ticks from 40 beside a reed, turned by 90 degrees.)
+			String[] words = parts[i].split(":");
+			parts[i] = words[0];
 
 			if (parts[i].endsWith("s")) {
 				// (What is to be done is done by itself first.)
@@ -33,7 +36,7 @@ final class SpacePreview {
 			}
 
 			play.on(Integer.parseInt(parts[i].replace("i", "").replace("b", "")), parts[i].endsWith("i"), parts[i].endsWith("b"));
-			FlightPreview.Picture p = play.picture();
+			FlightPreview.Picture p = play.picture(words.length > 1 ? words[1] : null);
 			Vec3 eye = p.at();
 			int[] sky = AirPreview.space(w, h, eye, p.yaw(), p.pitch(), p.roll(), 70.0 * p.fov(), 40.0 + play.time() / 20.0);
 			Raster raster = new Raster(w, h, eye, p.yaw(), p.pitch(), 70.0 * p.fov(), new Sky(13.0, -1.0, false));

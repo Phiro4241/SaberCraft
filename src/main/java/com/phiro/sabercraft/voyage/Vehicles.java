@@ -227,7 +227,9 @@ public final class Vehicles implements Feature {
 	public static void race(VoyageSession s, Course course, List<Race.Rival> rivals, Race.Show show, Consumer<Race.Result> then) {
 		Riding r = of(s);
 		stopGames(s, r);
-		r.race = new Race(s, course, rivals, show, then);
+		// (Its end is told outside of any quest: whose it is must be remembered.)
+		String quest = s.current();
+		r.race = new Race(s, course, rivals, show, result -> s.asQuest(quest, () -> then.accept(result)));
 	}
 
 	/**
@@ -252,7 +254,8 @@ public final class Vehicles implements Feature {
 	public static Chase chase(VoyageSession s, Actor actor, Course course, Runnable then) {
 		Riding r = of(s);
 		stopGames(s, r);
-		r.chase = new Chase(s, actor, course, then);
+		String quest = s.current();
+		r.chase = new Chase(s, actor, course, () -> s.asQuest(quest, then));
 		return r.chase;
 	}
 

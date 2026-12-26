@@ -74,6 +74,7 @@ public final class MeshBuilder {
 	private float subV1 = 1.0F;
 	private Vector3f sun;
 	private float sunAmbient = 0.6F;
+	private float sunMost = 1.0F;
 	/** Other tiles that may stand in for the pen's tile, picked per tile cell (for big plated surfaces). */
 	private int[] variants;
 	private int variantSeed;
@@ -212,6 +213,14 @@ public final class MeshBuilder {
 		this.space = sun != null;
 		this.sun = sun == null ? null : new Vector3f(sun).normalize();
 		this.sunAmbient = sun == null ? 0.6F : ambient;
+		this.sunMost = 1.0F;
+		return this;
+	}
+
+	/** The same where the light is weaker: most (0..1): how bright a side is that faces it. */
+	public MeshBuilder space(Vector3f sun, float ambient, float most) {
+		this.space(sun, ambient);
+		this.sunMost = most;
 		return this;
 	}
 
@@ -254,6 +263,7 @@ public final class MeshBuilder {
 	public MeshBuilder sun(Vector3f direction, float ambient) {
 		this.sun = direction == null ? null : new Vector3f(direction).normalize();
 		this.sunAmbient = ambient;
+		this.sunMost = 1.0F;
 		return this;
 	}
 
@@ -975,7 +985,7 @@ public final class MeshBuilder {
 		int colour = this.colour;
 
 		if (this.sun != null && !(this.space && this.layer != Layer.SOLID && this.layer != Layer.GLASS)) {
-			float light = this.sunAmbient + (1.0F - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
+			float light = this.sunAmbient + (this.sunMost - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
 			colour = Mesh.scale(colour, light, false);
 		}
 

@@ -1,0 +1,13 @@
+# The voice, and three noons.
+enter m7.voice c2.hale.saved,m7.tilde.stayed,c2.fleet.wait
+lang de
+wait 6; shots m7_voice 2
+until at:m7.hour 20
+wait 40; shot m7b_pad; wait 60; shot m7b_back
+enter m7.noon c2.fleet.wait,c2.hale.saved
+wait 4; shots m7_nwait 2
+enter m7.noon c2.fleet.station,c2.hale.saved
+wait 4; shots m7_nstat 2
+shots m7_nblast 3
+enter m7.noon c2.fleet.refuse,c2.hale.saved
+wait 4; shots m7_nref 3

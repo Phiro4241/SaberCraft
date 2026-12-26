@@ -76,7 +76,7 @@ public final class Crowd {
 
 	private static boolean thing(String look) {
 		return switch (Craft.kind(look)) {
-			case "falcon", "xwing", "tie", "shuttle", "freighter", "skiff", "fogboat", "speeder", "lift", "crate", "lamp", "windwheel" -> true;
+			case "falcon", "xwing", "tie", "petrel", "needle", "hulk", "fence", "shuttle", "freighter", "skiff", "fogboat", "speeder", "lift", "crate", "lamp", "windwheel" -> true;
 			default -> false;
 		};
 	}

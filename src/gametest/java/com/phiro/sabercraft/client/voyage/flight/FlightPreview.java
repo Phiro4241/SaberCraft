@@ -25,7 +25,52 @@ public final class FlightPreview {
 	private float pitch;
 	private int number;
 
-	public FlightPreview(String what) {
+	private static final List<String> SORTIE = List.of("convoy 3", "gate 3", "wreck", "relay");
+
+	/** How much the player's ship was hurt so far. */
+	private float hurt;
+	/** 0: a pilot who aims as well as a machine; 1: one who does this for the first time. */
+	private float clumsy;
+	private double wander;
+	private double wander2;
+
+	/** Flies the whole sortie by itself many times and tells how it went: for how hard it is. Arguments: flights, [codes]. */
+	public static void main(String[] args) {
+		int flights = args.length > 0 ? Integer.parseInt(args[0]) : 6;
+		String script = args.length > 1 ? args[1] : "convoy";
+		float clumsy = args.length > 2 ? Float.parseFloat(args[2]) : 0.0F;
+
+		for (String hard : new String[] {"0.75", "1.0", "1.25"}) {
+			for (int i = 0; i < flights; i++) {
+				FlightPreview play = new FlightPreview(script + "@" + hard + "@" + (11 + i * 7));
+				play.clumsy = clumsy;
+				SortieBattle b = (SortieBattle) play.battle;
+				StringBuilder line = new StringBuilder();
+				int stage = b.stage;
+				int since = 0;
+				float before = 0.0F;
+
+				while (b.outcome == Battle.Outcome.GOING && b.time < 20000) {
+					play.on(1, false, false);
+
+					if (b.stage != stage || b.outcome != Battle.Outcome.GOING) {
+						line.append(String.format(java.util.Locale.ROOT, " | %d: %.0fs hurt %.0f", stage + 1, (b.time - since) / 20.0, play.hurt - before));
+						stage = b.stage;
+						since = b.time;
+						before = play.hurt;
+					}
+				}
+
+				System.out.println(hard + " " + b.outcome + " in " + b.time / 20 + "s at " + (b.stage + 1) + "." + b.phase + " boats " + b.boats + " kills " + b.kills + line);
+			}
+		}
+	}
+
+	public FlightPreview(String name) {
+		// (gate@1.25: harder.)
+		String[] words = name.split("@");
+		String what = words[0];
+		float hard = words.length > 1 ? Float.parseFloat(words[1]) : 1.0F;
 		Battle.Out out = new Battle.Out() {
 			@Override
 			public void sound(String id, @Nullable Vec3 at, double volume, double pitch) {
@@ -44,13 +89,16 @@ public final class FlightPreview {
 			public void flash(double strength, int colour) {
 			}
 		};
+		long seed = words.length > 2 ? Long.parseLong(words[2]) : 5L;
 		this.battle = switch (what) {
 			case "turret" -> new TurretBattle(out, 1.0F, 5L, List.of("tie:3 left", "tie:4 wait:6 ram:1 front", "tie:3 behind ram:2"), 0);
 			case "turret2" -> new TurretBattle(out, 1.0F, 6L, List.of("tie:3 left", "tie:4 wait:3 ram:1 front", "tie:3 behind ram:2"), 1);
-			case "fight" -> new SortieBattle(out, 1.0F, 5L, List.of("fight tie:3 front / tie:3 left ram:1 wait:3 tie:2", "canyon tie:3"), 0);
-			case "escort" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 0);
-			case "canyon" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 1);
-			case "core" -> new SortieBattle(out, 1.0F, 5L, List.of("escort 3 tie:3 left / tie:4 front / ram:2 tie:2", "canyon tie:4", "core 4 tie:2"), 2);
+			case "cave" -> new SortieBattle(out, hard, seed, List.of("cave"), 0);
+			case "convoy" -> new SortieBattle(out, hard, seed, SORTIE, 0);
+			case "gate" -> new SortieBattle(out, hard, seed, SORTIE, 1);
+			case "codes" -> new SortieBattle(out, hard, seed, List.of("convoy 3 codes", "gate 3 codes", "wreck", "relay"), 1);
+			case "wreck" -> new SortieBattle(out, hard, seed, SORTIE, 2);
+			case "relay" -> new SortieBattle(out, hard, seed, SORTIE, 3);
 			default -> throw new IllegalArgumentException(what);
 		};
 	}
@@ -67,7 +115,7 @@ public final class FlightPreview {
 	}
 
 	public String describe() {
-		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + (this.battle instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " stage " + s.stage + " " + s.task() + " at " + s.me.pos() + " along " + Math.round(s.along) + " in " + s.within() + " core " + s.whole() + " torps " + s.torpedoes : "") + " " + this.battle.outcome + " " + this.events;
+		String text = "ships " + this.battle.ships.size() + " bolts " + this.battle.bolts.size() + " hull " + this.battle.hull + " kills " + this.battle.kills + (this.battle instanceof SortieBattle s ? " shield " + Math.round(s.shield) + " stage " + s.stage + "." + s.phase + " " + s.task() + " at " + s.me.pos() + " along " + Math.round(s.along) + " in " + s.within() + " boats " + s.boats + " rockets " + s.rockets : "") + " " + this.battle.outcome + " " + this.events;
 		this.events.clear();
 		return text;
 	}
@@ -76,9 +124,21 @@ public final class FlightPreview {
 	public void on(int ticks, boolean inside, boolean boost) {
 		for (int i = 0; i < ticks; i++) {
 			Eye2 aim = this.aim();
-			this.yaw = Mth.wrapDegrees(this.yaw + Mth.clamp(Mth.wrapDegrees(aim.yaw - this.yaw), -7.0F, 7.0F));
-			this.pitch += Mth.clamp(aim.pitch - this.pitch, -6.0F, 6.0F);
-			this.battle.tick(new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, this.battle.time % 8 == 0 && this.battle.time > 420, inside));
+
+			if (this.clumsy > 0.0F) {
+				// The hand wanders, turns more slowly and does not always shoot when it could.
+				this.wander = this.wander * 0.94 + this.battle.random.nextGaussian() * 1.5 * this.clumsy;
+				this.wander2 = this.wander2 * 0.94 + this.battle.random.nextGaussian() * 1.2 * this.clumsy;
+				aim = new Eye2(aim.yaw + (float) this.wander, aim.pitch + (float) this.wander2, aim.fire && this.battle.time / 20 % 5 < 3);
+			}
+
+			float turn = 7.0F - 3.4F * this.clumsy;
+			this.yaw = Mth.wrapDegrees(this.yaw + Mth.clamp(Mth.wrapDegrees(aim.yaw - this.yaw), -turn, turn));
+			this.pitch += Mth.clamp(aim.pitch - this.pitch, -turn * 0.85F, turn * 0.85F);
+			Battle.Input in = new Battle.Input(this.yaw, this.pitch, 1.0F, 0.0F, boost, false, aim.fire && this.number++ % 40 < 26, this.battle.time % 8 == 0 && this.battle.time > 420, inside);
+			float whole = this.battle.hull + (this.battle instanceof SortieBattle s ? s.shield : 0.0F);
+			this.battle.tick(this.battle.helped(in));
+			this.hurt += Math.max(0.0F, whole - this.battle.hull - (this.battle instanceof SortieBattle s ? s.shield : 0.0F));
 		}
 	}
 
@@ -118,7 +178,8 @@ public final class FlightPreview {
 		return new Eye2((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), to.length() < 220.0);
 	}
 
-	public Picture picture() {
+	/** From beside the first ship of a kind, instead of the pilot's place (null: from there). */
+	public Picture picture(@Nullable String kind) {
 		List<Quad> quads = new ArrayList<>();
 		MeshBuilder.Sink sink = (layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
 			float[] xyz = new float[12];
@@ -132,9 +193,27 @@ public final class FlightPreview {
 			quads.add(new Quad(layer, xyz, uv, colours[0]));
 		};
 		Battle.Eye eye = this.battle.eye(1.0F);
+
+		if (kind != null) {
+			String[] words = kind.split("_");
+			double far = words.length > 1 ? Double.parseDouble(words[1]) : 30.0;
+			double turn = Math.toRadians(words.length > 2 ? Double.parseDouble(words[2]) : 40.0);
+
+			for (Ship ship : this.battle.ships) {
+				if (ship.kind.name().equals(words[0])) {
+					Vec3 to = ship.pos();
+					Vec3 at = to.add(Math.sin(turn) * far, far * 0.3, -Math.cos(turn) * far);
+					Vec3 d = to.subtract(at);
+					eye = new Battle.Eye(at, (float) Math.toDegrees(Math.atan2(-d.x, d.z)), (float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), 0.0F);
+					break;
+				}
+			}
+		}
+
 		MeshBuilder b = new MeshBuilder(sink).space(SpaceSky.SUN, FlightScene.AMBIENT);
 		this.battle.draw(b, eye, 1.0F);
-		this.battle.kept((name, maker, pose) -> maker.accept(new MeshBuilder(sink).space(SpaceSky.SUN, FlightScene.AMBIENT).multiply(new Matrix4f(pose))), eye, 1.0F);
+		Battle.Eye from = eye;
+		this.battle.kept((name, maker, pose) -> maker.accept(new MeshBuilder(sink).space(SpaceSky.SUN, FlightScene.AMBIENT).multiply(new Matrix4f(pose))), from, 1.0F);
 		return new Picture(eye.at(), eye.yaw(), eye.pitch(), eye.roll(), this.battle.fov(1.0F), quads);
 	}
 }

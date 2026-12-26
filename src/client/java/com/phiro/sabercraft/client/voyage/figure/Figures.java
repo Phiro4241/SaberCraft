@@ -132,6 +132,12 @@ public final class Figures {
 			pen.eyeZ = (float) eye.z;
 			// It wavers now and then, as something half remembered does.
 			pen.echoStrength = 0.86F + 0.14F * m.wander(m.t * 1.7F, 101) - 0.35F * Motion.step(0.72F, 0.9F, m.wander(m.t * 0.6F, 102));
+			// (State 64: no memory, but somebody sent here as light: cold, and strong enough for a dark sky.)
+			pen.sent = (a.state() & 64) != 0;
+
+			if (pen.sent) {
+				pen.echoStrength = 2.3F - 1.1F * Motion.step(0.86F, 0.94F, m.wander(m.t * 1.3F, 102));
+			}
 		}
 
 		pen.groups = groups(m, a);

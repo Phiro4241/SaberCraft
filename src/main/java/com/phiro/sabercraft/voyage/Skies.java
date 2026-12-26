@@ -187,7 +187,7 @@ public final class Skies implements Feature {
 		return switch (Craft.kind(ship.look)) {
 			case "falcon" -> 1.15;
 			case "freighter" -> 0.75;
-			case "xwing", "tie" -> 1.4;
+			case "xwing", "tie", "petrel" -> 1.4;
 			default -> 1.0;
 		};
 	}

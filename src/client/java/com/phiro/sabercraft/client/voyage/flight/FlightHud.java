@@ -60,7 +60,10 @@ final class FlightHud implements HudElement {
 				this.sight(graphics, client, b, sortie, eye, width, height, partial);
 			}
 
-			this.state(graphics, client.font, b, sortie, width, height, partial);
+			if (sortie == null || !sortie.blind()) {
+				this.state(graphics, client.font, b, sortie, width, height, partial);
+			}
+
 			this.task(graphics, client.font, b, sortie, width, height, partial);
 			this.hurt(graphics, b, eye, width, height, partial);
 
@@ -91,6 +94,10 @@ final class FlightHud implements HudElement {
 	// --- The sight -----------------------------------------------------------------------------------
 
 	private void sight(GuiGraphicsExtractor g, Minecraft client, Battle b, @Nullable SortieBattle sortie, Battle.Eye eye, int width, int height, float partial) {
+		if (sortie != null && sortie.blind()) {
+			return;
+		}
+
 		int cx = width / 2;
 		int cy = height / 2;
 		int colour = b.hot ? FOE : 0xF4EFE4;
@@ -126,6 +133,20 @@ final class FlightHud implements HudElement {
 		}
 
 		// A hit.
+		if (sortie != null && sortie.brushed < 14) {
+			// Missed by a hair: the ring opens for a moment.
+			float t = (sortie.brushed + partial) / 14.0F;
+
+			for (int i = 0; i < 12; i++) {
+				pose.pushMatrix();
+				pose.translate(cx + 0.5F, cy + 0.5F);
+				pose.rotate((float) (Math.PI / 6.0 * i));
+				int r = 30 + Math.round(t * 16.0F);
+				g.fill(0, -r - 4, 1, -r, with((1.0F - t) * 0.8F, SHIELD));
+				pose.popMatrix();
+			}
+		}
+
 		if (b.scored < 7) {
 			float a = 1.0F - (b.scored + partial) / 7.0F;
 			int far = b.scoredKill ? 9 : 6;
@@ -159,9 +180,6 @@ final class FlightHud implements HudElement {
 	// --- Who is there --------------------------------------------------------------------------------
 
 	private void targets(GuiGraphicsExtractor g, Minecraft client, Battle b, @Nullable SortieBattle sortie, Battle.Eye eye, int width, int height, float partial) {
-		Ship nearest = null;
-		boolean hall = sortie != null && sortie.within();
-
 		for (Ship ship : b.ships) {
 			if (ship.dead || ship.dying > 0) {
 				continue;
@@ -172,12 +190,22 @@ final class FlightHud implements HudElement {
 			float[] p = on(client, at, eye, width, height);
 			boolean in = p != null && p[0] > 8 && p[0] < width - 8 && p[1] > 8 && p[1] < height - 8;
 
-			if (ship.kind == Ship.Kind.FREIGHTER) {
-				if (in && far < 420.0) {
+			if (ship.kind == Ship.Kind.BOAT) {
+				if (ship.number >= 3 || ship.mode == Ship.Mode.SCRIPT || ship.mode == Ship.Mode.HOLD) {
+					continue;
+				}
+
+				boolean struck = ship.hit < 24;
+
+				if (in && far < 460.0) {
 					int x = Math.round(p[0]);
-					int y = Math.round(p[1]) - Math.round((float) (900.0 / Math.max(30.0, far))) - 6;
-					this.bar(g, x - 14, y, 28, ship.health / ship.most, ship.hit < 20 && b.time / 3 % 2 == 0 ? FOE : FRIEND);
-				} else if (ship.hit < 60 && far < 600.0) {
+					int y = Math.round(p[1]) - Math.round((float) (1000.0 / Math.max(30.0, far))) - 6;
+					this.bar(g, x - 14, y, 28, ship.health / ship.most, struck && b.time / 3 % 2 == 0 ? FOE : FRIEND);
+
+					if (far < 240.0) {
+						g.centeredText(client.font, VoyageClient.text("flight.boat." + ship.number), x, y - 11, with((float) Mth.clamp(1.4 - far / 200.0, 0.0, 0.75), FRIEND));
+					}
+				} else if (ship.hit < 70 && far < 700.0) {
 					this.arrow(g, at, eye, width, height, FRIEND, 1.0F, b, partial);
 				}
 
@@ -185,7 +213,7 @@ final class FlightHud implements HudElement {
 			}
 
 			if (!ship.foe) {
-				if (in && far > 24.0 && far < 300.0) {
+				if (ship.kind == Ship.Kind.MATE && in && far > 24.0 && far < 300.0) {
 					int x = Math.round(p[0]);
 					int y = Math.round(p[1]);
 					g.fill(x - 3, y - 9, x + 4, y - 8, with(0.6F, FRIEND));
@@ -195,22 +223,27 @@ final class FlightHud implements HudElement {
 				continue;
 			}
 
-			boolean thing = ship.kind == Ship.Kind.COUPLING || ship.kind == Ship.Kind.CORE;
+			// What stands still and is to be shot; what is only in the way; the rest is after one.
+			boolean thing = ship.kind == Ship.Kind.LOCK || ship.kind == Ship.Kind.WINCH || ship.kind == Ship.Kind.REED;
+			boolean mine = ship.kind == Ship.Kind.MINE;
 
-			if (thing && (sortie == null || !sortie.hall() || ship.kind == Ship.Kind.CORE && sortie.phase != 2) || ship.kind == Ship.Kind.GUN && (far > 260.0 || hall && !sortie.hall()) || far > 460.0) {
+			if (sortie != null && (sortie.blind() || !sortie.open(ship) || ship.kind == Ship.Kind.CLEANER) || mine && far > 150.0 || far > 460.0) {
 				continue;
 			}
 
-			if (nearest == null || far < nearest.distance(eye.at())) {
-				nearest = ship;
-			}
-
 			boolean caught = sortie != null && ship == sortie.lock;
+			boolean urgent = ship.kind == Ship.Kind.RAM || ship.kind == Ship.Kind.NETTER || ship.kind == Ship.Kind.WINCH;
 
 			if (in) {
 				float size = Mth.clamp((float) (ship.kind.radius * 1.5 * height / far), 5.0F, 40.0F);
-				float a = (float) Mth.clamp(1.25 - far / 460.0, 0.35, 1.0) * (ship.kind == Ship.Kind.GUN && !caught ? 0.55F : 1.0F);
-				int colour = ship.kind == Ship.Kind.RAM ? b.time / 4 % 2 == 0 ? 0xFFD060 : FOE : thing ? 0xFFD060 : FOE;
+				float a = (float) Mth.clamp(1.25 - far / 460.0, 0.35, 1.0);
+				int colour = urgent ? b.time / 4 % 2 == 0 ? 0xFFD060 : FOE : thing || mine ? 0xFFD060 : FOE;
+
+				if (mine) {
+					this.diamond(g, p[0], p[1], Math.round(Math.min(9.0F, size)), with(a * 0.8F, colour));
+					continue;
+				}
+
 				this.bracket(g, p[0], p[1], size, with(a, colour));
 
 				if (caught) {
@@ -218,16 +251,21 @@ final class FlightHud implements HudElement {
 				}
 
 				// Where to aim to meet it.
-				if (!thing && ship.kind != Ship.Kind.GUN && far < 260.0) {
+				if (!thing && far < 260.0) {
 					Vec3 from = sortie == null ? Vec3.ZERO : sortie.me.pos(partial);
-					float[] lead = on(client, Battle.lead(from, at, ship.moved(), sortie == null ? 15.0 : 9.0), eye, width, height);
+					float[] lead = on(client, Battle.lead(from, at, ship.moved(), sortie == null ? 15.0 : PilotBattle.GUN), eye, width, height);
 
 					if (lead != null && Math.hypot(lead[0] - p[0], lead[1] - p[1]) > 4.0) {
 						this.diamond(g, lead[0], lead[1], 3, with(a, 0xFFD8A0));
 					}
 				}
-			} else if (far < 330.0 && ship.kind != Ship.Kind.GUN) {
-				this.arrow(g, at, eye, width, height, ship.kind == Ship.Kind.RAM ? 0xFFD060 : thing ? 0xFFD060 : FOE, (float) Mth.clamp(1.3 - far / 330.0, 0.3, 1.0), b, partial);
+			} else if (far < 330.0 && !mine) {
+				// (Of a school only the first few, or the arrows would stand in each other's way.)
+				boolean one = ship.kind != Ship.Kind.SPRAT || ship.number % 4 == 0;
+
+				if (one) {
+					this.arrow(g, at, eye, width, height, urgent || thing ? 0xFFD060 : FOE, (float) Mth.clamp(1.3 - far / 330.0, 0.3, 1.0), b, partial);
+				}
 			}
 		}
 
@@ -291,7 +329,7 @@ final class FlightHud implements HudElement {
 		this.bar(g, x - 12, Math.round(p[1] - size) - 5, 24, ship.health / ship.most, FOE);
 		g.centeredText(font, Math.round(far) + " m", x, Math.round(p[1] + size) + 4, with(0.8F, 0xF4EFE4));
 
-		if (sortie.torpedoes <= 0 || sortie.locked <= 0.02F) {
+		if (sortie.rockets <= 0 || sortie.locked <= 0.02F) {
 			return;
 		}
 
@@ -363,9 +401,9 @@ final class FlightHud implements HudElement {
 		g.text(font, VoyageClient.text("flight.shield"), middle - 74 - font.width(VoyageClient.text("flight.shield")), y - 12, with(0.75F, VoyageHud.TEXT));
 
 		// Torpedoes, one each, and the speed.
-		for (int i = 0; i < SortieBattle.TORPEDOES; i++) {
+		for (int i = 0; i < PilotBattle.ROCKETS; i++) {
 			int x = middle + 78 + i * 6;
-			boolean there = i < sortie.torpedoes;
+			boolean there = i < sortie.rockets;
 			g.fill(x, y - 8, x + 3, y - 1, there ? with(0.95F, 0xFFE08A) : 0x40C8D0DA);
 			g.fill(x + 1, y - 10, x + 2, y - 8, there ? with(0.95F, 0xFFE08A) : 0x40C8D0DA);
 		}
@@ -402,17 +440,28 @@ final class FlightHud implements HudElement {
 			String task = sortie.task();
 			words = VoyageClient.text("flight.task." + task);
 
+			share = sortie.through();
+
 			switch (task) {
-				case "fight" -> more = sortie.waves() > 1 ? Math.min(sortie.wave + 1, sortie.waves()) + "/" + sortie.waves() : "";
-				case "escort" -> more = Math.min(sortie.wave + 1, sortie.waves()) + "/" + sortie.waves();
-				case "canyon", "core.in", "core.out" -> share = sortie.through();
-				case "core.couplings" -> more = Integer.toString(b.count(s -> s.kind == Ship.Kind.COUPLING));
-				case "core.open" -> {
-					share = sortie.whole();
-					colour = 0xFF7A50;
-				}
+				case "convoy" -> more = Integer.toString(sortie.boats);
+				case "locks" -> more = Integer.toString(b.count(s -> s.kind == Ship.Kind.LOCK));
+				case "reeds" -> more = Integer.toString(b.count(s -> s.kind == Ship.Kind.REED && s.number < 9));
+				case "hook" -> colour = 0xFF7A50;
+				case "mate", "tow" -> colour = FRIEND;
 				default -> {
 				}
+			}
+
+			if (sortie.clung() > 0) {
+				// Shake them off: that is the most urgent now.
+				words = VoyageClient.text("flight.task.clung");
+				more = "";
+				share = -1.0F;
+				colour = b.time / 5 % 2 == 0 ? FOE : 0xFFD060;
+			}
+
+			if (sortie.blind()) {
+				return;
 			}
 		}
 

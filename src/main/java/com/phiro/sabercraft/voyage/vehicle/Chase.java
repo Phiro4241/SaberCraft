@@ -27,6 +27,8 @@ public final class Chase {
 	private final Runnable then;
 	private final Rider rider;
 	private final Actor actor;
+	/** Whose it is: what happens on the way happens in that quest. */
+	private final String quest;
 	private final List<Crate> crates = new ArrayList<>();
 	private final List<Geyser> geysers = new ArrayList<>();
 	private final List<At> marks = new ArrayList<>();
@@ -69,6 +71,7 @@ public final class Chase {
 		this.course = course;
 		this.then = then;
 		this.actor = actor;
+		this.quest = s.current();
 		Where start = new Where(Where.PLANET, course.at(0.0).add(0.0, 0.7, 0.0), course.yaw(0.5));
 
 		if (!Vehicles.riding(s) || s.pos().distanceTo(start.at()) > 30.0) {
@@ -150,7 +153,7 @@ public final class Chase {
 		while (!this.marks.isEmpty() && this.marks.stream().anyMatch(m -> m.along <= this.along)) {
 			At first = this.marks.stream().filter(m -> m.along <= this.along).findFirst().orElseThrow();
 			this.marks.remove(first);
-			first.then.accept(s);
+			s.asQuest(this.quest, () -> first.then.accept(s));
 		}
 
 		if (this.age % 4 == 0) {

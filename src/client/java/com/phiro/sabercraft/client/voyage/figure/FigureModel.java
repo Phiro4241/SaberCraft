@@ -69,6 +69,8 @@ final class FigureModel {
 		int light = -2;
 		boolean echo;
 		float echoStrength = 1.0F;
+		/** Sent as light from somewhere else: cold all the way up. */
+		boolean sent;
 		float tall = 1.8F;
 		float eyeX;
 		float eyeY;
@@ -202,7 +204,7 @@ final class FigureModel {
 			float grey = ((colour >> 16 & 255) * 0.35F + (colour >> 8 & 255) * 0.5F + (colour & 255) * 0.15F) / 255.0F;
 			float bright = this.bright[q] ? 1.0F : 0.3F + 0.7F * Mth.sqrt(grey);
 			float alpha = (0.13F + 0.2F * grey + 0.5F * rim + 0.07F * band) * pen.echoStrength * (0.35F + 0.65F * Mth.clamp(up * 5.0F, 0.0F, 1.0F));
-			float gold = Mth.clamp(up * 1.25F - 0.3F + 0.25F * (band - 0.5F), 0.0F, 1.0F);
+			float gold = pen.sent ? 0.0F : Mth.clamp(up * 1.25F - 0.3F + 0.25F * (band - 0.5F), 0.0F, 1.0F);
 			int red = (int) (Mth.lerp(gold, 120.0F, 255.0F) * bright);
 			int green = (int) (Mth.lerp(gold, 186.0F, 226.0F) * bright);
 			int blue = (int) (Mth.lerp(gold, 255.0F, 168.0F) * bright);
