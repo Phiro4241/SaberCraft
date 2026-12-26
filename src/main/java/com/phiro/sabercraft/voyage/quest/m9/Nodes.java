@@ -148,7 +148,8 @@ public final class Nodes {
 		int round = ring.arc / 5;
 		int k = ring.arc % 5;
 		int arc = round % 2 == 0 ? k + 1 : 5 - k;
-		ring.next = STEP[off] + (k == 4 ? 46 : 0);
+		// (While somebody has to be fought as well, it takes its time.)
+		ring.next = STEP[off] + (k == 4 ? 46 : 0) + (s.threatened() ? 10 : 0);
 		Vec3 at = Where.of("dusk.reactor.arc" + arc).at();
 		Fx.draw(s, "zone", at, at, WIDE, WARNS, 0x7FC8FF);
 		s.sound("voyage.arc_charge", at.add(0.0, 1.0, 0.0), 0.7F, 1.0F + 0.04F * off);
