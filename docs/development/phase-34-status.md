@@ -53,6 +53,8 @@ RESULTS
 
 So the town costs about one and a half times an ordinary overworld to draw, everything else about as much or less, and the server far less.
 
+**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same.
+
 ## 4. Not tested, and known limits
 
 - **Two people at two computers on one server.** The server test has a real server and one real client. Each player has a story, people and enemies of their own by design; two at once were not tried.
