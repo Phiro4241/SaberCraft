@@ -304,6 +304,12 @@ public final class SideBounties {
 				.weather(0.0F)
 				.music("none")
 				.enter(s -> {
+					// (The tables of the feast stand where this plays: they are in for the night.)
+					if (s.has("w.town.festive")) {
+						s.show("town.festive", false);
+						s.set("s6.c.feast");
+					}
+
 					Buckets.begins(s);
 					s.after(s.restored() ? 30 : 60, () -> Finds.say(s, "s6.c.first"));
 				})
@@ -335,6 +341,12 @@ public final class SideBounties {
 					s.after(36, () -> {
 						s.hour(8.6);
 						tidy(s, 0.0);
+
+						if (s.has("s6.c.feast")) {
+							s.unset("s6.c.feast");
+							s.show("town.festive", true);
+						}
+
 						s.tp(MORNING);
 						over(s, "c");
 					});

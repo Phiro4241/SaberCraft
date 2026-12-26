@@ -2,10 +2,13 @@ package com.phiro.sabercraft.client.voyage.ui;
 
 import org.joml.Vector3f;
 
+import net.minecraft.world.phys.Vec3;
+
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
+import com.phiro.sabercraft.client.planet.FogSea;
 import com.phiro.sabercraft.client.voyage.ActorModels;
 import com.phiro.sabercraft.client.voyage.ActorView;
 
@@ -30,6 +33,7 @@ public final class FindModels {
 		switch (a.variant) {
 			case "flame" -> {
 				if (a.state() == 1) {
+					FogSea.flame(new Vec3(a.x, a.y, a.z));
 					flame(b, time);
 				}
 

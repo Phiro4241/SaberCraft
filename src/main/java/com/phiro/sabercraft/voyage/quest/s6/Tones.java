@@ -17,7 +17,7 @@ import com.phiro.sabercraft.voyage.Where;
  */
 public final class Tones {
 	private static final int CALLS = 900;
-	private static final Vec3[] HIDES = {new Vec3(294.55, 87.05, 269.6), new Vec3(295.5, 88.35, 238.5), new Vec3(309.7, 87.05, 289.6)};
+	private static final Vec3[] HIDES = {new Vec3(294.55, 87.05, 269.6), new Vec3(295.5, 88.35, 238.5), new Vec3(312.35, 86.05, 293.45)};
 	private static final Vec3 BOARD = new Vec3(266.6, 88.9, 233.4);
 	/** Where it lands as it flees through the lane. */
 	private static final Vec3[] PERCHES = {new Vec3(316.2, 86.0, 290.4), new Vec3(318.4, 86.0, 285.6), new Vec3(308.3, 86.0, 283.9)};

@@ -654,6 +654,11 @@ public final class VoyagePlay {
 				}
 			}
 
+			// (Also the ones that are not written yet.)
+			for (int i = 1; quest == null && i <= 10; i++) {
+				progress.quests.put("m" + i, "done");
+			}
+
 			if (quest != null) {
 				if (quest.get(stage.substring(dot + 1)) == null) {
 					throw new IllegalArgumentException("no stage " + stage);
