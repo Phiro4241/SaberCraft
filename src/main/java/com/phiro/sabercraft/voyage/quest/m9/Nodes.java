@@ -50,12 +50,18 @@ public final class Nodes {
 				.hour(4.1, true)
 				.music("music.voyage_fight_2")
 				.enter(s -> {
+					Ring ring = s.data(Ring.class, Ring::new);
+
 					if (s.restored()) {
+						// (What is off stays off, whoever has to come back.)
 						s.add("help.m9.reactor", 1);
+						ring.off = Math.clamp(s.count("m9.nodes"), 0, 4);
+					} else {
+						s.count("m9.nodes", 0);
 					}
 
-					for (int n = 1; n <= 5; n++) {
-						s.show("dusk.node." + n + ".off", false);
+					for (int i = 0; i < 5; i++) {
+						s.show("dusk.node." + ORDER[i] + ".off", i < ring.off);
 					}
 
 					Dusk.opened(s, 5);
@@ -82,6 +88,7 @@ public final class Nodes {
 	private static void shut(VoyageSession s, int n) {
 		Ring ring = s.data(Ring.class, Ring::new);
 		ring.off++;
+		s.count("m9.nodes", ring.off);
 		s.unspot("m9.node");
 		s.show("dusk.node." + n + ".off", true);
 		s.sound("voyage.coupling_burst", node(n), 1.0F, 0.9F);

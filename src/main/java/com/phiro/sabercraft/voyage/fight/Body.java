@@ -364,7 +364,11 @@ public final class Body {
 			return false;
 		}
 
-		this.hung = 0;
+		if (y != before) {
+			// (In every other tick of hanging it only takes breath to fall.)
+			this.hung = 0;
+		}
+
 		a.y = y;
 		return this.falling > 120 || a.y < -8.0;
 	}
