@@ -85,19 +85,22 @@ final class Plea {
 			}
 		}
 
-		boolean near = false;
+		// Hunted: one of them is at him or on its way. About: some are left, but they have turned to the player.
+		boolean hunted = false;
+		boolean about = false;
 
-		for (Actor other : s.around(who.pos(), 11.0)) {
-			near |= other.key.startsWith(plea.key() + ".jaws") && !other.down() && other.side == Actor.Side.WILD;
+		if (!Lamps.safe(s, who.pos())) {
+			for (Actor other : s.around(who.pos(), 11.0)) {
+				if (other.key.startsWith(plea.key() + ".jaws") && !other.down() && other.side == Actor.Side.WILD) {
+					about = true;
+					hunted |= !(other.brain instanceof Jaw jaw) || jaw.prey() == who || other.distance(who.pos()) < 5.0;
+				}
+			}
 		}
 
-		int calm = near && !Lamps.safe(s, who.pos()) ? 0 : s.add("tmp.calm." + plea.id, 1);
-
-		if (near && !Lamps.safe(s, who.pos())) {
+		if (hunted) {
 			s.count("tmp.calm." + plea.id, 0);
-		}
-
-		if (calm > 26) {
+		} else if (s.add("tmp.calm." + plea.id, about ? 1 : 4) > 104) {
 			saved(s, plea, who);
 		}
 	}

@@ -27,7 +27,6 @@ heard; through 3 1
 heard; through 3
 heard; through 1 1 1
 heard; through 1 2
-heard; through 1 1 1 1
 until at:m5.quake 60
 stage m5.hand; wait 20; watch 30
 heard; shot m5b_above

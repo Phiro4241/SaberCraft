@@ -15,7 +15,7 @@ expect at:m6.quay
 at 282.6 84 334 90 10; wait 10; use m6.look.feast; wait 20
 at 293.8 85 355 0 5; wait 30
 expect at:m6.house; shot m6_hall
-tp house.hooks; wait 5; use m6.thing.hooks; wait 20
+at 295.4 85 359.0 -90 8; wait 5; use m6.thing.hooks; wait 20
 at 303.4 85 357.9 180 12; wait 5; use m6.thing.table; wait 40
 at 303.6 85 361.4 -40 12; wait 5; use m6.thing.cup; wait 40
 tp house.dorm.window; wait 5; use m6.thing.beds; wait 80
