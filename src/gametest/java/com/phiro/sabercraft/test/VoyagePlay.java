@@ -925,13 +925,19 @@ public final class VoyagePlay {
 	/** Waits until that figure's height is between the two (a lift, say), then walks straight to x z. */
 	private void step(String actor, double x, double z, double low, double high) {
 		int tries = 0;
+		StringBuilder waited = new StringBuilder();
 
 		for (int i = 0; i < 2400; i++) {
 			double y = this.compute(s -> s.actor(actor) == null ? Double.NaN : s.actor(actor).y);
 
+			if (i % 6 == 0) {
+				waited.append(this.<String>compute(s -> String.format(Locale.ROOT, " %.1f/%.2f(%.2f)", s.pos().z, s.pos().y, y)));
+			}
+
 			if (y >= low && y <= high) {
 				try {
 					this.go(Where.map(x, y, z, 0.0F), 6.0);
+					SaberCraft.LOGGER.info("PLAY hop: to {} after{}", this.<String>compute(s -> s.pos().toString()), waited);
 					return;
 				} catch (AssertionError e) {
 					// (The machine stood still just then: the next time it comes by, as anybody would.)
@@ -968,11 +974,16 @@ public final class VoyagePlay {
 				});
 
 				if (left < 0.8) {
+					if (i > 40) {
+						SaberCraft.LOGGER.info("PLAY slow way:{}", way);
+					}
+
 					return;
 				}
 
 				if (i % 8 == 0) {
-					String now = this.context.computeOnClient(client -> String.format(Locale.ROOT, " %.1f/%.1f/%s", left, client.player.getY(), client.player.input.keyPresses.forward() ? "w" : "-"));
+					String now = this.context.computeOnClient(client -> String.format(Locale.ROOT, " %.1f/%.2f/%s%s%.2f", left, client.player.getY(), client.player.input.keyPresses.forward() ? "w" : "-",
+							client.player.horizontalCollision ? "#" : "", client.player.getDeltaMovement().horizontalDistance()));
 					way.append(now);
 				}
 

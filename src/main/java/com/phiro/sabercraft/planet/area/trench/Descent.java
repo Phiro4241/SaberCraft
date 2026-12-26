@@ -81,6 +81,11 @@ public final class Descent {
 			c.fill(648, y - 1, f[0], 655, y - 1, f[1], DECK);
 
 			for (int x = 648; x <= 654; x += 3) {
+				if (y == MID && x == 651 && f[0] == 310) {
+					// (Over the small deck below: one would knock one's head there, stepping out of the cage.)
+					continue;
+				}
+
 				c.set(x, y - 2, f[0], Building.axis(LOG, Direction.Axis.Z));
 				c.set(x, y - 2, f[1], Building.axis(LOG, Direction.Axis.Z));
 			}

@@ -288,7 +288,7 @@ public final class Mission5 {
 
 		quest.stage("cages")
 				.at("trench.escape.1")
-				.goal(s -> s.has("tmp.up") ? s.has("tmp.third") ? Where.map(652.0, 35.5, 311.0, 0.0F).at() : Where.map(652.0, 33.0, 311.0, 0.0F).at() : Where.map(652.0, 21.6, 302.0, 0.0F).at())
+				.goal(s -> s.has("tmp.up") ? s.has("tmp.third") ? Where.map(652.6, 35.5, 311.0, 0.0F).at() : Where.map(652.8, 32.6, 311.0, 0.0F).at() : Where.map(652.0, 21.6, 302.0, 0.0F).at())
 				.held()
 				.hour(18.2, true)
 				.music("music.voyage_tide")
