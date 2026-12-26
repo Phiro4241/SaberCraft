@@ -3,7 +3,7 @@ normal; enter m9.reactor c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
 draw; wait 60
 tp dusk.reactor.node3; use m9.node; wait 20
 tp dusk.reactor.node1; use m9.node; wait 20
-win 40 tmp.cleared.stairs
+win 40 tmp.cleared.stairs; tally; wait 60; tally
 tp dusk.reactor.node4; use m9.node; wait 10
 tp dusk.reactor.node2; use m9.node; wait 10; shot tn_1
 win 40 tmp.cleared.stairs2; tally; shot tn_2
