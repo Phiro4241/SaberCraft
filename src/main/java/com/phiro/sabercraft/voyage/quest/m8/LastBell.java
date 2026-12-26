@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -43,6 +44,7 @@ final class LastBell {
 					Night.lamps(s, true);
 					Night.bell(s, 4);
 					oswin(s);
+					Kit.hands(s, true);
 					Fights.pack(s, "m8.last", "fogjaw", Night.many(s, 2), Where.map(276.0, 87.0, 243.0, 0.0F));
 				})
 				.tick(s -> {

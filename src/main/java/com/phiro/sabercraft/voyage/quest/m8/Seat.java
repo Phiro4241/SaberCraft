@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -66,6 +67,8 @@ final class Seat {
 	private static void full(VoyageSession s) {
 		Town.clear(s);
 		Night.lamps(s, true);
+		// (One does not hold out a hand with a blade in it.)
+		Kit.hands(s, false);
 		stage(s, false);
 
 		if (s.restored()) {

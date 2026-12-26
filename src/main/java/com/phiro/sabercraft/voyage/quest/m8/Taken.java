@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
@@ -46,6 +47,8 @@ final class Taken {
 				.music("none")
 				.goal(s -> Where.of("town.quay.lamp").at().add(0.0, 2.4, 0.0))
 				.enter(s -> {
+					// (There is nothing left here to draw it for.)
+					Kit.hands(s, false);
 					waits(s);
 
 					if (!s.restored()) {
@@ -70,6 +73,8 @@ final class Taken {
 				.silent()
 				.music("none")
 				.enter(s -> {
+					// (There is nothing left here to draw it for.)
+					Kit.hands(s, false);
 					waits(s);
 					stands(s);
 					s.film("m8.comes", x -> {
