@@ -182,7 +182,7 @@ public final class Cells {
 			for (String who : cell.people) {
 				int k = n++;
 				s.after(10 + k * 16, () -> {
-					Actor actor = put(s, who, Where.map(399.0 - (k % 2) * 1.2, 106.0, 111.6 + (k % 3) * 0.7, 90.0F));
+					Actor actor = put(s, who, Where.map(399.4 + (k % 2) * 1.1, 106.0, 111.4 + (k % 3) * 0.8, 90.0F));
 					s.walk(actor, Where.map(372.0 + k, 105.0, 119.0 + k * 0.5, 40.0F), who.equals("wim") ? 2.9 : 4.6, () -> s.dismiss(who));
 
 					if (k == 0) {

@@ -87,6 +87,8 @@ public final class Film {
 	public @Nullable String music;
 	/** Whether it may be skipped (if not: only by somebody who has seen it before). */
 	public boolean skips = true;
+	/** The player has the blade put away in it, however they came. */
+	public boolean sheathed;
 
 	private Film(String id) {
 		this.id = id;
@@ -217,6 +219,12 @@ public final class Film {
 	/** How dark people may be in the last shot (a lamp of that strength is always on them). */
 	public Film lit(int light) {
 		this.shots.getLast().light = light;
+		return this;
+	}
+
+	/** The blade is put away before its first picture. */
+	public Film sheathed() {
+		this.sheathed = true;
 		return this;
 	}
 

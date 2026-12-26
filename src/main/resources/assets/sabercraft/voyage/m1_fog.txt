@@ -19,7 +19,7 @@ marl: Hast du einen Jungen gesehen? So hoch. Taschen voll Muscheln. Hört auf ni
 * Er wollte zur Rampe. | He was heading for the slipway.
 ~: Der Mann mit der Laterne sieht zur alten Rampe. Er wird sehr ruhig. | The man with the lantern looks at the old slipway. He goes very quiet.
 marl: Die, die singt. Seit Wochen redet er von dieser blöden Muschel. | The one that sings. He's been on about that stupid shell for weeks.
-[m1.pip.dared] ~: Du hast "Hol sie doch" gesagt. Es ist noch keine Stunde her. | You said "Go and get it, then." That was less than an hour ago.
+[m1.pip.dared] ~: Du hast „Hol sie doch“ gesagt. Es ist noch keine Stunde her. | You said "Go and get it, then." That was less than an hour ago.
 sefa: Marl. Es steht schon über dem Schlick. | Marl. It's over the mud already.
 marl: Ich weiß, wo die Flut steht, Sefa! | I know where the tide is, Sefa!
 ~: Er macht einen Schritt auf die Rampe. Sein Bein knickt weg, und er fängt sich am Geländer, als wäre das Absicht gewesen. | He takes a step onto the slipway. His leg gives, and he catches himself on the railing as if he'd meant to.
@@ -28,7 +28,7 @@ marl: Ich weiß, wo die Flut steht, Sefa! | I know where the tide is, Sefa!
 * (Die Hand ausstrecken.) | (Hold out your hand.)
 marl: Solange die brennt, sehen sie dich nur an. | As long as it's burning, all they do is look at you.
 * Und wenn sie ausgeht? | And if it goes out?
-* Wer sind "sie"? | Who are "they"? -> they
+* Wer sind „sie“? | Who are "they"? -> they
 marl: Dann lass sie nicht ausgehen. | Then don't let it go out.
 -> go
 @they
@@ -40,8 +40,8 @@ $m1.slip.marl = Er pfeift, wenn er Angst hat! Hör auf das Pfeifen! | He whistle
 $m1.slip.jaws = Hörst du sie? Nicht rennen. Wer rennt, ist Essen. | Hear them? Don't run. Anything that runs is food.
 
 # What the shells remember.
-$m1.shell.said1 = Eine Frau, ganz nah: "Vierundzwanzig, fünfundzwanzig ... Kinder, haltet euch an den Händen." | A woman, very close: "Twenty-four, twenty-five ... children, hold hands."
-$m1.shell.said2 = Ein alter Mann, der lacht: "Das kommt wieder. Das Meer ist immer wiedergekommen." | An old man, laughing: "It'll be back. The sea has always come back."
+$m1.shell.said1 = Eine Frau, ganz nah: „Vierundzwanzig, fünfundzwanzig ... Kinder, haltet euch an den Händen.“ | A woman, very close: "Twenty-four, twenty-five ... children, hold hands."
+$m1.shell.said2 = Ein alter Mann, der lacht: „Das kommt wieder. Das Meer ist immer wiedergekommen.“ | An old man, laughing: "It'll be back. The sea has always come back."
 $m1.shell.said3 = Niemand. Nur Schritte auf Holz, viele, kleine. Dann eine Rampe, die sich schließt. | Nobody. Only footsteps on wood, many of them, small. Then a ramp closing.
 $m1.whistle.1 = Hallo? Ist da wer? Ich hab keine Angst. Ich frag nur. | Hello? Is somebody there? I'm not scared. I'm just asking.
 $m1.whistle.2 = Ich bin auf dem Boot! Dem kaputten! Nein, dem anderen kaputten! | I'm on the boat! The broken one! No, the other broken one!

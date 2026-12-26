@@ -92,6 +92,8 @@ public final class Actor {
 	private final Deque<Vec3> way = new ArrayDeque<>();
 	private @Nullable Runnable arrived;
 	private float speed;
+	/** Stands still on its way until somebody has caught up (set anew each time it sets off). */
+	public boolean waits;
 	/** How fast it moved in the last tick (blocks a tick), for the legs. */
 	public float moved;
 	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
@@ -221,6 +223,7 @@ public final class Actor {
 		this.arrived = arrived;
 		this.arriveYaw = endYaw;
 		this.blocked = 0;
+		this.waits = false;
 
 		if (points.isEmpty()) {
 			this.arrive();
@@ -233,6 +236,7 @@ public final class Actor {
 		this.arrived = null;
 		this.arriveYaw = Float.NaN;
 		this.moved = 0.0F;
+		this.waits = false;
 	}
 
 	/** Goes along a track from now on (ships, lifts); then {@code arrived} is called. */
@@ -351,6 +355,11 @@ public final class Actor {
 		if (this.way.isEmpty()) {
 			this.moved = this.driven;
 			this.driven = 0.0F;
+			return;
+		}
+
+		if (this.waits) {
+			this.moved = 0.0F;
 			return;
 		}
 

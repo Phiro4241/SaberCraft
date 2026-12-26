@@ -48,7 +48,7 @@ hanne: Sag nicht, von wem. <<set m2.tea; set met.hanne>> | Don't say who it's fr
 * Versprochen. | Promise.
 hanne: Man lässt eine Lampe nicht ohne Öl. Auch keine, die nicht brennt. | You don't leave a lamp without oil. Not even one that isn't burning.
 
-$m2.thought.gifts = Eine Kanne Lampenöl. Sechs Äpfel. Ein Paar gestrickte Handschuhe. Ein Zettel ohne Unterschrift: "Für das Licht." | A can of lamp oil. Six apples. A pair of knitted gloves. A note, unsigned: "For the light."
+$m2.thought.gifts = Eine Kanne Lampenöl. Sechs Äpfel. Ein Paar gestrickte Handschuhe. Ein Zettel ohne Unterschrift: „Für das Licht.“ | A can of lamp oil. Six apples. A pair of knitted gloves. A note, unsigned: "For the light."
 $m2.thought.basket = Ein Korb an einem Seil, das weit oben hinter der Kante verschwindet. Für Äpfel reicht er. Du klopfst gegen den Boden. Er würde auch für dich reichen. Nur zieht niemand. | A basket on a rope that vanishes over the edge far above. Big enough for apples. You knock on the bottom. Big enough for you, too. It's just that nobody's pulling.
 
 # On the rock.

@@ -694,7 +694,7 @@ final class ChartSheet extends Book {
 		String about = thing.kind.equals("person") ? "about." + thing.tag.getStringOr("id", "") : "ui.mark." + thing.kind + ".about";
 
 		if (Words.has(about)) {
-			y = ink.block(Words.of(about), x0, y, x1 - x0 - 5.0F, Ink.tone(WORDS, 0.95F), SMALL) + 4.0F;
+			y = ink.block(this.withKeys(Words.of(about)), x0, y, x1 - x0 - 5.0F, Ink.tone(WORDS, 0.95F), SMALL) + 4.0F;
 		}
 
 		String near = nearest(thing.x, thing.z);

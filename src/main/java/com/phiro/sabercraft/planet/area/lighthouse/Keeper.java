@@ -301,9 +301,10 @@ final class Keeper {
 
 	private static void workshop(Canvas c) {
 		double y = SHOP;
-		ring(c, "workbench", 32, 4.7, y, 2);
-		ring(c, "tool_rack", 40, 5.1, y + 1.5, 9);
-		ring(c, "stool", 30, 3.3, y, 2);
+		ring(c, "workbench", 46, 5.0, y, 2);
+		ring(c, "tool_rack", 46, 5.2, y + 1.5, 9);
+		// (Not in the way of whoever comes up the stairs.)
+		ring(c, "stool", 74, 3.7, y, 2);
 		ring(c, "crate_open", 62, 4.9, y, 5);
 		ring(c, "driftwood", 88, 4.7, y, 1);
 		ring(c, "net_heap", 8, 4.9, y, 1);
@@ -313,7 +314,7 @@ final class Keeper {
 		ring(c, "canisters", 196, 4.6, y, 1);
 		ring(c, "crate_stack", 262, 4.9, y, 1);
 		ring(c, "shelf_jars", 226, 5.2, y + 1.3, 3);
-		c.prop("toy_boat", 476.2, y + 0.9, 229.3, 20, 1);
+		c.prop("toy_boat", 475.9, y + 0.9, 229.9, 20, 1);
 		c.prop("guide_rope_2", 478.0, y + 1.1, 225.6, 90, 2);
 		c.prop("vines_hung", 474.5, y + 3, 223.5, 0, 5);
 		c.prop("lantern_hung_off", 470.5, y + 3, 229.5, 0, 0);

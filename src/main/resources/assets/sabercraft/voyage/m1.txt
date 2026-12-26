@@ -87,7 +87,7 @@ dax: Ich bleibe nirgends. Ist besser für alle. | I don't stay anywhere. It's be
 -> rorrak
 @money
 dax: Das ist eine sehr verletzende Frage. | That is a very hurtful question.
-dax: Dem Wirt. Vierhundert. Und eine Entschuldigung, die kostet mehr. | The innkeeper. Four hundred. And an apology, which is worth more.
+dax: Dem Wirt. Vierhundert. Und eine Entschuldigung, die kostet mehr. | The innkeeper. Four hundred. And an apology, and that costs more.
 @rorrak
 rorrak: Hrrraugh. Wruff. | Hrrraugh. Wruff.
 dax: Er sagt, er freut sich auf das Meer. Ich hab's ihm noch nicht gesagt. <<set m1.dax>> | He says he's looking forward to the ocean. I haven't told him yet.
@@ -105,7 +105,7 @@ tamsin: Ich wache auf und suche die Zellentür. Dann finde ich keine. Schöner M
 @fleet
 tamsin: Ja. Da wäre ich eine Nummer auf der Liste gewesen. Hier bin ich die, die den Kaffee versteckt. | Yes. I'd have been a number on a list there. Here I'm the one who hides the coffee.
 @close
-tamsin: Du hast die Tür aufgemacht, {player}. Du hättest auch weitergehen können. Ich vergesse so was nicht. Weder das eine noch das andere. <<set m1.tamsin>> | You opened that door, {player}. You could have walked on. I don't forget things like that. Neither one nor the other.
+tamsin: Du hast die Tür aufgemacht, {player}. Du hättest auch weitergehen können. Ich vergesse so was nicht. Weder das eine noch das andere. <<set m1.tamsin>> | You opened that door, {player}. You could have walked on. I don't forget a thing like that. I wouldn't have forgotten the other, either.
 -> END
 @again
 tamsin: Der Kaffee ist hinter dem Verbandskasten. Du weißt es nicht von mir. | The coffee's behind the medkit. You didn't hear it from me.
@@ -119,11 +119,11 @@ rorrak: Mrrf. | Mrrf.
 
 == m1.r2v7
 r2v7: Bwiip. Diiuu ... diiuu. | Bweep. Deeoo ... deeoo.
-~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | It plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
+~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | He plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
 * Woher hast du das? | Where did you get that?
 * Hör auf. Bitte. | Stop it. Please. -> stop
 r2v7: Bwuup. | Bwoop.
-~: Sein Auge dreht sich zu dir. Von dir, heißt das. | Its eye turns to you. From you, that means.
+~: Sein Auge dreht sich zu dir. Von dir, soll das heißen. | His eye turns to you. Meaning: from you.
 -> END
 @stop
-~: Er hört auf. In deinem Kopf geht es weiter. | It stops. In your head it goes on.
+~: Er hört auf. In deinem Kopf geht es weiter. | He stops. In your head it goes on.

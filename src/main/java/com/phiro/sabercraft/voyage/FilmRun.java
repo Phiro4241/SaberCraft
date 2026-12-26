@@ -60,6 +60,10 @@ final class FilmRun {
 			this.session.tp(at);
 		}
 
+		if (this.film.sheathed) {
+			Kit.hands(this.session, false);
+		}
+
 		this.stand = this.session.pos();
 	}
 
@@ -162,7 +166,7 @@ final class FilmRun {
 		Where end = this.film.end(this.session);
 
 		if (end != null) {
-			this.session.tp(end);
+			this.session.put(end);
 		}
 
 		this.close();

@@ -22,11 +22,11 @@ sefa: Zweck des Aufenthalts? | Purpose of your stay?
 sefa: Im Meer. | In the sea.
 * In dem von früher. | In the one you used to have.
 * Ich bin geduldig. | I'm patient.
-sefa: "Angeln." Das hatten wir lange nicht. <<set m1.purpose.fish>> | "Fishing." Haven't had that one in a while.
+sefa: „Angeln.“ Das hatten wir lange nicht. <<set m1.purpose.fish>> | "Fishing." Haven't had that one in a while.
 -> book
 @repair
 sefa: Ich sehe es. Ich rieche es auch. | I can see it. I can smell it, too.
-~: Sie schreibt "Reparatur". Dahinter, kleiner: "hoffentlich". <<set m1.purpose.repair>> | She writes "repairs". After it, smaller: "hopefully".
+~: Sie schreibt „Reparatur“. Dahinter, kleiner: „hoffentlich“. <<set m1.purpose.repair>> | She writes "repairs". After it, smaller: "hopefully".
 -> book
 @holiday
 sefa: Das hat hier noch nie jemand gesagt. | Nobody's ever said that here.
@@ -34,7 +34,7 @@ sefa: Schreibt man das groß? <<set m1.purpose.holiday>> | How do you spell it?
 -> book
 @note
 ~: Der Stift bleibt stehen. Nicht lange. | The pen stops. Not for long.
-sefa: Ich schreibe "Reparatur". | I'll put "repairs".
+sefa: Ich schreibe „Reparatur“. | I'll put "repairs".
 * Warum? | Why?
 * Danke. | Thank you. -> thanks
 sefa: Weil dieses Buch auch andere lesen. <<set m1.purpose.note>> | Because other people read this book too.
@@ -80,7 +80,7 @@ dax: Ja, gut. Ich hätte es ihm sagen sollen. | Yes, all right. I should have to
 
 == m1.landed.r2v7
 r2v7: Bwip? | Bweep?
-~: Er dreht den Kopf nach Osten, zum offenen Tor. Dort bleibt er stehen. | It turns its head east, towards the open gate. There it stays.
+~: Er dreht den Kopf nach Osten, zum offenen Tor. Dort bleibt er stehen. | He turns his head east, towards the open gate. There he stops.
 
 # In the town, before the bell.
 $m1.town.split.dax = Geht ruhig vor. Falls ihr aus der Kneipe Geschrei hört: Das bin ich noch nicht. Ich übe noch. | You go ahead. If you hear shouting from the cantina: that's not me yet. I'm still rehearsing.
@@ -145,8 +145,8 @@ denn: Halt. Papiere, bitte. Und langsam. Der Kollege guckt. | Halt. Papers, plea
 * Bitte sehr. | Here you are.
 * Welche hättest du denn gern? | Which ones would you like?
 ~: Er hält deine Karte falsch herum. Er merkt es. Er dreht sie nicht um. | He's holding your card upside down. He notices. He doesn't turn it round.
-[m1.hail.salt] denn: Hier steht "Salzhandel". | It says "salt trade" here.
-[!m1.hail.salt] denn: Hier steht "Landmaschinen". | It says "farm machinery" here.
+[m1.hail.salt] denn: Hier steht „Salzhandel“. | It says "salt trade" here.
+[!m1.hail.salt] denn: Hier steht „Landmaschinen“. | It says "farm machinery" here.
 * Stimmt genau. | That's right.
 * Hat Dax ausgefüllt. | Dax filled that in.
 ~: Sein Blick bleibt an deinem Gürtel hängen. Dort, wo der Griff steckt. | His eyes stop at your belt. Where the hilt is.
@@ -194,7 +194,7 @@ pip: Das sagt Marl auch immer. Dann kommt der Hammer. | That's what Marl always 
 @shell
 ~: Er drückt dir etwas in die Hand. Eine Muschel, schwer und warm von seiner Tasche. | He pushes something into your hand. A shell, heavy, and warm from his pocket.
 pip: Halt sie ans Ohr. Nicht so. Mit dem Loch. | Put it to your ear. Not like that. The hole.
-~: Eine Männerstimme, winzig und weit weg: "... und vergiss den Schal nicht ..." Dann nur noch Rauschen. | A man's voice, tiny and far away: "... and don't forget your scarf ..." Then only the sound of the sea.
+~: Eine Männerstimme, winzig und weit weg: „... und vergiss den Schal nicht ...“ Dann nur noch Rauschen. | A man's voice, tiny and far away: "... and don't forget your scarf ..." Then only the sound of the sea.
 pip: Stimmenmuscheln. Die haben sich das Meer gemerkt. Und wer gerade geredet hat. Ich hab vier. | Voice shells. They remember the sea. And whoever was talking just then. I've got four.
 * Vier sind schon viel. | Four's a lot.
 * Gibt es noch mehr? | Are there more?

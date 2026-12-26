@@ -19,6 +19,8 @@ $goal.m4.cliff = Unter der Mauer entlang | Along under the wall
 $goal.m4.cliff.grate = Das alte Abflussrohr in der Höhle | The old drain in the cave
 $goal.m4.cliff.roof = Oder hinauf, über die Dächer | Or up, across the roofs
 $goal.m4.walk = Geh neben Hale. Langsam. | Walk beside Hale. Slowly.
+$goal.m4.meet = Bleib bei Hale. | Stay with Hale.
+$goal.m4.down = Mit Hale hinunter zu den Zellen | Down to the cells with Hale
 $goal.m4.inside = Zu den Zellen, unter dem Hof | To the cells, below the yard
 $goal.m4.cells = Finde Elin. | Find Elin.
 $goal.m4.cells.code = Das Zahlenfeld im Zellengang | The keypad in the cell corridor
@@ -31,9 +33,10 @@ $goal.m4.gate = Das Tor ist offen. Noch. | The gate is open. For now.
 $goal.m4.run = Zum Speeder, an die Straße | To the speeder, down by the road
 $goal.m4.ride = Nach Hause, am Rand des Nebels entlang | Home, along the edge of the fog
 $goal.m4.halt = Elin will kurz anhalten. | Elin wants to stop for a moment.
-$goal.m4.home = Bring sie auf den Falken. | Take her aboard the Falcon.
+$goal.m4.home = Elin ist an Bord. | Elin is aboard.
+$goal.m4.night = Kestrel ist noch wach. | Kestrel is still up.
 
-$hint.m4.glass = [Benutzen] nimmt das Fernglas wieder herunter. | [Use] puts the binoculars down again.
+$hint.m4.glass = {use}: das Fernglas herunternehmen | {use}: lower the binoculars
 $hint.m4.sneak = Geduckt sieht und hört dich kaum jemand. | Crouched, you're hard to see and hard to hear.
 $hint.m4.call = Such dir einen Weg. Hale geht in jedem Fall durch das Tor. | Pick your way. Hale goes through the gate either way.
 

@@ -8,6 +8,8 @@ $chap.1.about = Ein Spion, ein Sternzerstörer und ein Wort, das niemand erklär
 $chap.2 = Das stille Meer | The Silent Sea
 $chap.2.about = Ein Meer, das über Nacht verschwand. Eine Stadt, die nicht darüber spricht. | A sea that was gone overnight. A town that does not talk about it.
 
+$chap.loading = Einen Moment. Das Wasser läuft noch ab. | One moment. The water is still running out.
+$chap.failed = Das hat nicht geklappt. Versuch es gleich noch einmal. | That did not work. Try again in a moment.
 $chap.state.unknown = Einen Moment | One moment
 $chap.state.none = Diese Welt kennt die Geschichte nicht | This world does not know the story
 $chap.state.new = Noch nicht begonnen | Not begun yet

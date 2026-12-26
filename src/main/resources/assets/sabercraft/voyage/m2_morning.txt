@@ -138,7 +138,7 @@ juna: Du kriegst sie zum Laufen. Du fährst sie aus, und du kommst zurück. Dann
 juna: Dann hab ich gleich zwei Motoren zu suchen. <<set met.juna>> | Then I'll have an engine to look for. Again.
 -> END
 @deal2
-juna: Sag das nicht so schnell. Der letzte Mensch, der so schnell "abgemacht" gesagt hat, war ich. <<set met.juna>> | Don't say that so quickly. The last person who said "deal" that quickly was me.
+juna: Sag das nicht so schnell. Der letzte Mensch, der so schnell „abgemacht“ gesagt hat, war ich. <<set met.juna>> | Don't say that so quickly. The last person who said "deal" that quickly was me.
 
 == m2.juna.wires
 juna: Vorn ist der Motor, hinten der Rest. Sie sollen miteinander reden. | Engine's at the front, everything else is at the back. They should be talking to each other.

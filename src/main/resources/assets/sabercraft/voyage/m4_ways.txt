@@ -3,7 +3,7 @@
 # --- The crane ---
 
 == m4.crane
-~: R2-V7 steht vor dem Hebelkasten wie vor einem alten Feind. M-31 sitzt obendrauf. | R2-V7 is facing the lever box like an old enemy. M-31 is sitting on top of him.
+~: R2-V7 steht vor dem Hebelkasten wie vor einem alten Feind. M-31 sitzt obendrauf. | R2-V7 is facing the lever box like an old enemy. M-31 is perched on his dome.
 m31: R2-V7 sagt, der Kranführer ist essen. | R2-V7 says the operator's gone to eat.
 m31: Er sagt außerdem, dass er noch nie einen Kran gefahren hat. | He also says he's never worked a crane.
 ~: R2-V7 pfeift. Es klingt beleidigt. <<sound droid.r2d2.interact>> | R2-V7 whistles. It sounds offended.

@@ -237,5 +237,5 @@ $m4.lists.2 = Es brennt gut. Es ist ja auch viel Lampenöl darin. | It burns wel
 $m4.stew.1 = Eine ganze Kelle Salz. Man hat hier ja genug davon. | A whole ladle of salt. There's no shortage of it here.
 $m4.power.1 = Das Licht geht aus. Irgendwo flucht jemand. | The lights go out. Somebody swears somewhere.
 $m4.shed.1 = Drinnen summt etwas im Schlaf. Der Riegel sitzt. | Something hums in its sleep in there. The bolt holds.
-$m4.pebbles.1 = Kieselsteine, der Größe nach. Jemand hat sie numeriert: eins bis vierzehn. Die Neun fehlt. | Pebbles, sorted by size. Somebody numbered them, one to fourteen. The nine is missing.
+$m4.pebbles.1 = Kieselsteine, der Größe nach. Jemand hat sie nummeriert: eins bis vierzehn. Die Neun fehlt. | Pebbles, sorted by size. Somebody numbered them, one to fourteen. The nine is missing.
 $hint.m4.locked = Verriegelt. Das Zahlenfeld ist weiter vorn im Gang. | Locked. The keypad is further up the corridor.

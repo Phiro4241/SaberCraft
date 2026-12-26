@@ -28,7 +28,7 @@ public final class Traces {
 			.add("scorch", s -> Ship.STERN.at(74.0, 7.4, 0.4), 13.0, 2.4, 18, s -> found(s, "scorch"))
 			.add("boat", s -> Ship.BOW.at(22.7, 5.2, Ship.MAIN + 0.35), 4.6, 0.7, 12, s -> found(s, "boat"))
 			.add("ramp", s -> Ship.BOW.at(10.4, -9.4, Ship.MAIN - 1.0), 10.0, 1.8, 24, s -> found(s, "ramp"))
-			.add("crust", s -> crust(), 6.5, 1.8, 16, s -> found(s, "crust"));
+			.add("crust", s -> crust(), 8.5, 2.6, 16, s -> found(s, "crust"));
 	/** What nobody needs. */
 	private static final Sight CORNERS = new Sight("m3.")
 			.add("ridge", "wreck.ridge", 0.0, 0.1, 0.0, 6.0, 1.6, 14, s -> Finds.say(s, "m3.see.ridge"))
@@ -140,14 +140,14 @@ public final class Traces {
 			s.spot("m3.well", Where.of("flats.well").at().add(0.0, 1.0, 0.0)).radius(1.2F).then(x -> {
 				x.set("m3.well");
 				x.unspot("m3.well");
-				x.sound("voyage.bubble");
+				x.sound("voyage.water_drip", x.pos(), 1.0F, 0.6F);
 				x.player().heal(20.0F);
 				Finds.say(x, "m3.see.well");
 			});
 		}
 
 		if (!s.has("m3.farmer")) {
-			s.cast("farmer", "farmer:3", Where.of("flats.camp")).named("who.farmer").act("sweep").talk("m3.farmer");
+			s.cast("farmer", "farmer:3", Where.map(334.5, 52.0, 508.5, 150.0F)).named("who.farmer").act("sweep").talk("m3.farmer");
 		}
 	}
 
@@ -223,7 +223,14 @@ public final class Traces {
 	public static boolean behind(VoyageSession s) {
 		Vec3 at = Ship.BOW.at(26.0, 0.6, Ship.MAIN);
 
-		if (s.pos().distanceTo(Seats.floor()) > 6.0 || !free(s, at.add(0.0, 1.5, 0.0)) || s.player().getViewVector(1.0F).dot(at.subtract(s.pos()).normalize()) > 0.4) {
+		if (s.pos().distanceTo(Seats.floor()) > 6.0) {
+			return false;
+		}
+
+		boolean seen = !free(s, at.add(0.0, 1.5, 0.0)) || s.player().getViewVector(1.0F).dot(at.subtract(s.pos()).normalize()) > 0.4;
+
+		// (She waits for their back. Whoever never turns it sees her step out of the light in the end.)
+		if (seen && s.add("tmp.behind", 1) < 16) {
 			return false;
 		}
 

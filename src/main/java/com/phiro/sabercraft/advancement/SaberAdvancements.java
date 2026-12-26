@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.ability.SaberAbility;
 import com.phiro.sabercraft.saber.SaberVariant;
+import com.phiro.sabercraft.voyage.Voyage;
 
 /**
  * The SaberCraft advancements (Phase 11). The advancement files (data/sabercraft/advancement,
@@ -72,7 +73,7 @@ public final class SaberAdvancements {
 	public static boolean award(ServerPlayer player, String name) {
 		AdvancementHolder holder = holder(player, name);
 
-		if (holder == null) {
+		if (holder == null || Voyage.session(player) != null) {
 			return false;
 		}
 
@@ -86,7 +87,8 @@ public final class SaberAdvancements {
 	 */
 	public static boolean award(ServerPlayer player, String name, String criterion) {
 		AdvancementHolder holder = holder(player, name);
-		return holder != null && player.getAdvancements().award(holder, criterion);
+		// (Phase 34: not in the middle of the second chapter, where a line in the chat would only be in the way.)
+		return holder != null && Voyage.session(player) == null && player.getAdvancements().award(holder, criterion);
 	}
 
 	/** Whether the player has the advancement, for tests and the menus. */

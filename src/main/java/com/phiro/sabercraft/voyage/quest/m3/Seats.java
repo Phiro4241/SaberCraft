@@ -49,7 +49,7 @@ public final class Seats {
 			e.walk(150, "she", aisle(21.4, 0.9, false), 0.95);
 			e.say(196, "k4", "m3.seats.6").say(236, "k5", "m3.seats.7").say(272, "k7", "m3.seats.8");
 			e.act(318, "she", "listen").say(326, "she", "m3.seats.9").say(376, "k8", "m3.seats.10");
-			e.pose(420, "she", Actor.Pose.KNEEL).face(420, "she", "k8").say(430, "she", "m3.seats.11").act(446, "she", "mend").sound(470, "voyage.cloth", seat(6, 1, 1));
+			e.pose(420, "she", Actor.Pose.KNEEL).face(420, "she", "k8").say(430, "she", "m3.seats.11").act(446, "she", "mend").sound(470, "voyage.cloth_flap", seat(6, 1, 1));
 			e.say(530, "k8", "m3.seats.12").act(560, "she", "").say(588, "she", "m3.seats.13").say(646, "k8", "m3.seats.14").say(706, "she", "m3.seats.15").say(772, "k8", "m3.seats.16");
 			e.act(790, "she", "cower");
 			e.lasts(860);

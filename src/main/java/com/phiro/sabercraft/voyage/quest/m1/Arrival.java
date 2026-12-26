@@ -301,30 +301,30 @@ public final class Arrival {
 				.at(0, s -> ship(s, Track.from(3.0, 119.0, -420.0).to(16, 2.0, 118.0, 6.0).to(18, 0.0, 117.5, 48.0).to(110, -8.0, 116.0, 92.0)))
 				.show(10, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.8F))
 				.title(40, 86, "m1.arrive.title", "m1.arrive.under")
-				.shot(112, Point.by(SHIP, 13.0, 5.5, -25.0), Point.by(SHIP, -9.0, -9.0, 50.0), Point.by(SHIP, 10.0, 4.5, -22.0), Point.by(SHIP, -12.0, -12.0, 50.0))
+				.shot(118, Point.by(SHIP, 13.0, 5.5, -25.0), Point.by(SHIP, -9.0, -9.0, 50.0), Point.by(SHIP, 10.0, 4.5, -22.0), Point.by(SHIP, -12.0, -12.0, 50.0))
 				.free().without()
 				.at(1, s -> ship(s, Track.from(-10.0, 116.0, 128.0).to(400, -46.0, 104.0, 372.0)))
 				.say(10, "dax", "m1.arrive.1")
-				.say(66, "kestrel", "m1.arrive.2")
+				.say(72, "kestrel", "m1.arrive.2")
 				// The cockpit from outside, the light of the planet on it.
 				.shot(110, Point.by(SHIP, -15.0, 3.6, 15.0), Point.by(SHIP, -5.4, 1.2, 4.0), Point.by(SHIP, -12.5, 2.6, 13.5), Point.by(SHIP, -5.4, 1.2, 4.6))
 				.free().without()
-				.say(8, "dax", "m1.arrive.3")
+				.say(20, "dax", "m1.arrive.3")
 				// Somebody has seen them.
-				.shot(126, Point.by("m1.tie1", 3.2, 2.2, -11.0), Point.by("m1.tie1", -1.0, -1.0, 40.0), Point.by("m1.tie1", 5.0, 3.0, -13.0), Point.near(SHIP, 0.0, 0.0, 0.0))
+				.shot(138, Point.by("m1.tie1", 3.2, 2.2, -11.0), Point.by("m1.tie1", -1.0, -1.0, 40.0), Point.by("m1.tie1", 5.0, 3.0, -13.0), Point.near(SHIP, 0.0, 0.0, 0.0))
 				.free().without()
 				.at(0, s -> {
 					for (int i = 0; i < 3; i++) {
 						double x = -34.0 + (i - 1) * 9.0;
 						double y = 118.0 + (i == 1 ? 0.0 : 2.4);
 						double z = 560.0 + (i == 1 ? 0.0 : 9.0);
-						fighter(s, "m1.tie" + i, Track.from(x, y, z).to(124, x - 2.0, y - 5.0, z - 170.0), null);
+						fighter(s, "m1.tie" + i, Track.from(x, y, z).to(138, x - 2.0, y - 5.0, z - 189.0), null);
 					}
 				})
 				.show(4, s -> s.sound("voyage.tie_pass"))
 				.radio(14, "control", "m1.arrive.4")
 				.fadeOut(10)
-				.at(124, s -> {
+				.at(136, s -> {
 					for (int i = 0; i < 3; i++) {
 						s.dismiss("m1.tie" + i);
 					}
@@ -407,7 +407,7 @@ public final class Arrival {
 				.shot(76, Point.at(309.6, 80.9, 237.4), Point.at(322.0, 84.0, 226.0), Point.at(309.0, 81.1, 236.6), Point.at(322.0, 82.4, 226.0))
 				.free().without()
 				// First steps.
-				.shot(96, Point.at(305.6, 82.4, 233.2), Point.at(316.0, 81.6, 229.4), Point.at(306.4, 82.0, 232.4), Point.at(315.0, 81.4, 229.6))
+				.shot(96, Point.at(307.4, 81.9, 232.0), Point.at(316.0, 81.6, 229.4), Point.at(308.2, 81.8, 231.4), Point.at(315.0, 81.4, 229.6))
 				.at(0, Harbour::landed)
 				.show(10, s -> s.sound("voyage.steam", null, 0.5F, 0.8F))
 				.fadeOut(8);

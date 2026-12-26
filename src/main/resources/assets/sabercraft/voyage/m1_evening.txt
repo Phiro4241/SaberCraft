@@ -91,10 +91,10 @@ kestrel: Welcher Vogel? | What bird?
 ~: Sie wischt Holzspäne vom Tisch. | She brushes wood shavings off the table.
 kestrel: Falls du mich mal suchst und ich nicht mehr da bin, wo ich sein sollte: Schau nach Vögeln. | If you're ever looking for me and I'm not where I should be: look for birds.
 @end
-kestrel: Ich habe den ganzen Abend gefragt, woher das kommt. Weißt du, was die Leute hier sagen? "Was für ein Ton?" | I've been asking all evening where it comes from. Do you know what people here say? "What note?"
+kestrel: Ich habe den ganzen Abend gefragt, woher das kommt. Weißt du, was die Leute hier sagen? „Was für ein Ton?“ | I've been asking all evening where it comes from. Do you know what people here say? "What note?"
 * Vielleicht hören sie ihn nicht. | Maybe they can't hear it.
 * Sie haben Angst. | They're afraid. -> afraid
-kestrel: Ich habe nicht gesagt, dass ich einen Ton suche. Ich habe gesagt: "Woher kommt das?" <<set m1.eve.kestrel>> | I never said I was looking for a note. I said "Where's that coming from?"
+kestrel: Ich habe nicht gesagt, dass ich einen Ton suche. Ich habe gesagt: „Woher kommt das?“ <<set m1.eve.kestrel>> | I never said I was looking for a note. I said "Where's that coming from?"
 -> END
 @afraid
 kestrel: Angst kenne ich. Die hier haben ein schlechtes Gewissen. Das ist leiser. <<set m1.eve.kestrel>> | I know what afraid looks like. This lot have a bad conscience. It's quieter.
@@ -133,6 +133,7 @@ pip: Morgen sind es zwölf. Merk dir das, falls dich jemand fragt. <<set m1.pip.
 @shell
 [m1.pip.owed] pip: Und du schuldest mir noch was. Ich sag dir, wenn mir was einfällt. | And you still owe me. I'll tell you when I've thought of something.
 [m1.pip.sorry] pip: Marl hab ich gesagt, dass es meine Idee war. War's ja auch. Fast. | I told Marl it was my idea. It was, too. Nearly.
+~: Er hält dir die Muschel hin, ohne sie loszulassen. | He holds the shell out to you without letting go of it.
 * Hörst du dir die Muschel noch einmal an? | Will you listen to the shell again?
 * Zeigst du sie Marl? | Will you show Marl? -> marl
 pip: Schon dreimal. Sie wird jedes Mal ein bisschen trauriger. Ist das normal? <<set m1.eve.pip>> | Three times already. It gets a bit sadder every time. Is that normal?
@@ -226,7 +227,7 @@ oswin: Du musst lauter reden. Ich habe vierzig Jahre unter einer Glocke gestande
 
 == m1.eve.r2v7
 r2v7: Dwiiit? | Dweet?
-~: Er schaut zur Bühne. Dann zu dir. Dann wieder zur Bühne. Seine Lampe blinkt im Takt. | It looks at the stage. Then at you. Then at the stage again. Its light is blinking in time.
+~: Er schaut zur Bühne. Dann zu dir. Dann wieder zur Bühne. Seine Lampe blinkt im Takt. | He looks at the stage. Then at you. Then at the stage again. His light is blinking in time.
 * Benimm dich. | Behave yourself.
 * Lieber nicht. | Better not.
 r2v7: Bwup. | Bwup.
@@ -247,7 +248,7 @@ caro: Leise ist gut. Leise zwingt sie zum Zuhören. <<set m1.hummed; set met.car
 caro: Das sagen die, die eins haben. | That's what people say who've got one.
 ~: Hinter dir surrt etwas. R2-V7 rollt an dir vorbei zur Bühne, sehr aufrecht, wie jemand, der gleich etwas Dummes tut. | Something whirrs behind you. R2-V7 rolls past you to the stage, very upright, like somebody about to do something stupid.
 * R2. Nein. | R2. No.
-* (Ihn lassen.) | (Let it.)
+* (Ihn lassen.) | (Let him.)
 r2v7: Bwiip. <<set met.caro; set m1.song>> | Bweep.
 
 $m1.tone.1 = Das singt hier niemand. | Nobody sings that here.
@@ -286,7 +287,7 @@ kestrel: Einundzwanzig Gäste. Einundzwanzig Leute, die exakt gleichzeitig aufh�
 kestrel: Der Alte ist zum Turm gegangen. Falls du morgen eine Tür suchst, an die du klopfen kannst. | The old one went to the tower. In case you want a door to knock on tomorrow.
 
 == m1.after.mira
-mira: Ich schreibe den Tagesbericht. "Die Bevölkerung verhält sich zurückhaltend." | I'm writing the daily report. "The population is reserved."
+mira: Ich schreibe den Tagesbericht. „Die Bevölkerung verhält sich zurückhaltend.“ | I'm writing the daily report. "The population is reserved."
 * Das ist eine Art, es zu sagen. | That's one way to put it.
 * Schreib das Lied hinein. | Put the song in. -> song
 mira: Es ist die Art, bei der niemand nachfragt. | It's the way that nobody asks about.
@@ -310,14 +311,14 @@ caro: Das ist eine Saite. Ich habe Schlimmeres verloren, das ich nicht neu aufzi
 tamsin: Als ich in der Zelle saß, gab es ein Klopfzeichen. Wenn einer es klopfte, wurden alle still. So war das eben. | When I was in the cell there was a knocking signal. Whenever somebody knocked it, everyone went quiet. That's what this was like.
 * Was hieß es? | What did it mean?
 * Schlaf gut, Tamsin. | Sleep well, Tamsin. -> sleep
-tamsin: "Er kommt." | "He's coming."
+tamsin: „Er kommt.“ | "He's coming."
 -> END
 @sleep
 tamsin: Lass deine Tür offen. Ich schlafe besser, wenn irgendwo eine offen ist. <<set m1.tamsin.door>> | Leave your door open. I sleep better if there's an open one somewhere.
 
 # The room.
 $m1.thought.window = Unter dem Fenster ist keine Straße mehr, kein Kai, kein Hafen. Nur Weiß, und irgendwo darin geht etwas sehr Großes langsam vorbei. | There's no street under the window any more, no quay, no harbour. Only white, and somewhere in it something very big is going slowly by.
-$m1.thought.pillow = Pips Muschel. Daneben ein Zettel: "NUR GELIEHEN". | Pip's shell. There's a note with it: "ONLY BORROWED".
+$m1.thought.pillow = Pips Muschel. Daneben ein Zettel: „NUR GELIEHEN“. | Pip's shell. There's a note with it: "ONLY BORROWED".
 
 # The game with one die. Ebb or flood: will the next one be lower or higher?
 == m1.dice

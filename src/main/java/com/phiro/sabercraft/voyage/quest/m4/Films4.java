@@ -26,20 +26,20 @@ public final class Films4 {
 				.fadeIn(30)
 				.at(6, s -> s.sound("voyage.wind_high"))
 				.show(20, s -> s.sound("voyage.bell_low", Where.of("fort.gate").at(), 3.0F, 0.8F))
-				.shot(95, Point.at(373.6, 107.2, 105.0), Point.at(379.0, 108.6, 113.0), Point.at(373.2, 107.4, 107.6), Point.at(380.0, 109.0, 113.2))
+				.shot(95, Point.at(371.0, 108.0, 114.5), Point.at(380.8, 109.4, 112.8), Point.at(372.2, 107.9, 114.2), Point.at(380.8, 109.4, 112.8))
 				.shot(110, Point.by("hale", 1.5, 1.9, -3.2), Point.by("hale", -3.0, -2.2, 8.0), Point.by("hale", 1.1, 1.75, -2.6), Point.by("hale", -3.0, -2.4, 8.0))
 				.say(34, "hale", "m4.arrive.1")
-				.shot(170, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))
+				.shot(188, Point.by("hale", -0.9, 1.15, 1.9), Point.near("hale", 0.0, 1.05, 0.0), Point.by("hale", -0.6, 1.1, 1.7), Point.near("hale", 0.0, 1.08, 0.0))
 				.fov(0.8)
 				.say(20, "hale", "m4.arrive.2")
 				.at(92, s -> hale(s).act("think"))
 				.say(98, "hale", "m4.arrive.3")
-				.shot(120, Point.at(375.6, 136.3, 81.8), Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5), Point.at(375.2, 136.3, 82.2),
+				.shot(192, Point.at(375.6, 136.3, 81.8), Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5), Point.at(375.2, 136.3, 82.2),
 						Point.between(Point.near("hale", 0.0, 1.1, 0.0), Point.near("", 0.0, 1.3, 0.0), 0.5))
 				.say(16, "hale", "m4.arrive.4")
 				.at(20, s -> hale(s).act("lookout").hold("binoculars"))
 				.fadeOut(10)
-				.radio(84, "kestrel", "m4.arrive.5");
+				.radio(102, "kestrel", "m4.arrive.5");
 	}
 
 	private static Actor hale(VoyageSession s) {
@@ -53,20 +53,24 @@ public final class Films4 {
 				.stand(s -> Where.of("fort.elin.door").plus(-0.6, 0.0, 0.0))
 				.end(s -> Where.map(428.2, 99.0, 112.6, -90.0F))
 				.music("music.voyage_elin")
-				.at(0, s -> s.cast("elin", Where.of("fort.elin.bed")).pose(Actor.Pose.SIT).act(""))
-				.shot(80, Point.by("elin", 0.7, 1.25, -1.7), Point.at(426.0, 100.6, 112.4), Point.by("elin", 0.6, 1.2, -1.5), Point.at(426.0, 100.4, 112.4))
+				// (On the edge of the bed: a seat lies at the height of the floor.)
+				.at(0, s -> s.cast("elin", Where.map(432.25, 99.0, 109.98, 0.0F)).pose(Actor.Pose.SIT).act(""))
+				.shot(80, Point.at(434.4, 100.7, 109.5), Point.at(426.0, 100.5, 112.4), Point.at(434.1, 100.6, 109.7), Point.at(426.0, 100.4, 112.4))
+				.free()
 				.fadeIn(12)
 				.at(26, s -> {
 					s.show("fort.elin.open", true);
 					s.sound("voyage.door_heavy", Where.of("fort.elin.door").at(), 1.2F, 0.8F);
 				})
-				.shot(84, Point.by("elin", -0.55, 0.9, 1.75), Point.near("elin", 0.0, 0.72, 0.0), Point.by("elin", -0.4, 0.86, 1.55), Point.near("elin", 0.0, 0.74, 0.0))
+				.shot(84, Point.by("elin", -0.6, 1.0, 1.8), Point.near("elin", 0.0, 0.95, 0.0), Point.by("elin", -0.45, 0.98, 1.6), Point.near("elin", 0.0, 0.97, 0.0))
+				.free()
 				.fov(0.75)
 				.say(18, "elin", "m4.room.1")
-				.shot(64, Point.by("elin", 1.0, 0.12, 1.15), Point.by("elin", 0.0, 0.05, 0.35), Point.by("elin", 0.85, 0.14, 1.1), Point.by("elin", 0.0, 0.05, 0.35))
+				.shot(64, Point.by("elin", 0.95, 0.8, 1.35), Point.by("elin", 0.0, 0.5, 0.4), Point.by("elin", 0.8, 0.78, 1.3), Point.by("elin", 0.0, 0.5, 0.4))
+				.free()
 				.fov(0.8)
 				.say(10, "elin", "m4.room.2")
-				.shot(110, Point.at(434.6, 100.7, 115.6), Point.at(430.0, 99.7, 111.8), Point.at(434.2, 100.6, 115.8), Point.at(428.6, 99.8, 112.4))
+				.shot(118, Point.at(431.9, 100.4, 114.6), Point.at(430.9, 99.9, 111.4), Point.at(431.3, 100.35, 114.8), Point.at(429.3, 99.95, 112.4))
 				.at(6, s -> {
 					Actor girl = s.actor("elin");
 
@@ -215,7 +219,7 @@ public final class Films4 {
 				.fov(0.75)
 				.music("music.voyage_elin")
 				.say(16, "elin", "m4.saved.6")
-				.say(70, "hale", "m4.saved.7")
+				.say(78, "hale", "m4.saved.7")
 				.at(104, s -> {
 					Actor girl = s.actor("elin");
 
@@ -239,11 +243,12 @@ public final class Films4 {
 					s.cast("kestrel", "falcon:quarters.table").act("crossed");
 				})
 				.shot(130, Point.from("falcon:bunk", 1.2, 1.5, 2.0), Point.near("elin", 0.0, 0.3, 0.0), Point.from("falcon:bunk", 1.0, 1.3, 1.7), Point.near("elin", 0.0, 0.3, 0.0))
+				.without()
 				.fadeIn(26)
-				.shot(110, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))
+				.shot(130, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))
 				.fov(0.8)
 				.say(20, "kestrel", "m4.sleep.1")
-				.say(70, "me", "m4.sleep.2")
+				.say(84, "me", "m4.sleep.2")
 				.fadeOut(10);
 	}
 }

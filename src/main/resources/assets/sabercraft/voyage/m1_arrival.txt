@@ -50,7 +50,7 @@ control^: Medizin für wen? | Medicine for whom?
 * Für die, die sie brauchen. | For whoever needs it.
 * Fragen Sie in zehn Minuten noch mal. | Ask me again in ten minutes.
 control^: Verstehe. Abfangjäger sind unterwegs. | I see. Interceptors are on their way.
-dax: Das "Verstehe" war richtig nett. <<set m1.hail.medicine>> | The "I see" was really quite nice.
+dax: Das „Verstehe“ war richtig nett. <<set m1.hail.medicine>> | The "I see" was really quite nice.
 -> guns
 @silent
 ~: Du drückst die Taste. Vier Sekunden lang hört das Imperium dir beim Atmen zu. | You press the key. For four seconds the Empire listens to you breathe.

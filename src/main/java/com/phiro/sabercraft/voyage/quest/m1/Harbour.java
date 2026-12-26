@@ -85,7 +85,7 @@ public final class Harbour {
 
 		quest.stage("town")
 				.at("falcon.outside")
-				.goal(s -> !s.has("m1.denn") ? Where.of("town.dock.gate").at() : !s.has("met.pip") ? Where.of("town.quay.plaza").at() : Where.of("town.quay.lamp").at())
+				.goal(s -> !s.has("m1.denn") && !s.has("met.pip") ? Where.of("town.dock.gate").at() : !s.has("met.pip") ? Where.of("town.quay.plaza").at() : Where.of("town.quay.lamp").at())
 				.held()
 				.hour(DUSK, true)
 				.tide(LOW)
@@ -128,7 +128,7 @@ public final class Harbour {
 		s.cast("rorrak", Where.map(318.6, 80.0, 235.2, 110.0F)).act("repair");
 		s.cast("r2v7", Where.map(314.6, 80.0, 226.0, 60.0F));
 		Actor kestrel = s.cast("kestrel", Where.map(311.4, 80.0, 226.2, 100.0F));
-		s.after(30, () -> s.walk(kestrel, Where.of("town.idle.11"), 1.9, () -> kestrel.act("lookout")));
+		s.after(30, () -> s.walk(kestrel, Where.map(309.9, 80.0, 216.4, 90.0F), 1.9, () -> kestrel.act("lookout")));
 		Actor mira = s.cast("mira", s.restored() ? Where.of("town.quay.edge") : Where.map(309.0, 80.0, 227.4, 90.0F));
 
 		if (!s.restored()) {
@@ -157,7 +157,7 @@ public final class Harbour {
 		for (int i = 0; i < 4; i++) {
 			String key = "m1.folk" + i;
 			String look = List.of("woman:4", "docker:3", "fisher:6", "child:2").get(i);
-			String from = List.of("town.quay.north", "town.quay.south", "town.market.fish.front", "town.idle.18").get(i);
+			String from = List.of("town.quay.north", "town.quay.lift.top", "town.market.fish.front", "town.idle.18").get(i);
 			String home = List.of("town.house5.door", "town.house1.door", "town.house7.door", "town.house1.door").get(i);
 			Actor one = s.cast(key, look, Where.of(from));
 			one.act(List.of("carry", "haul", "carry", "").get(i)).hold(List.of("basket", "rope", "crate", "bucket").get(i));
@@ -184,8 +184,8 @@ public final class Harbour {
 
 		if (!s.has("m1.denn") && denn != null && denn.distance(s.pos()) < 4.6 && s.pos().y > 84.0) {
 			denn.hold("datapad").act("");
-			s.set("m1.denn");
 			s.talk("m1.denn", () -> {
+				s.set("m1.denn");
 				s.set("met.denn");
 				denn.act("salute");
 				s.after(40, () -> denn.act("read"));
@@ -204,14 +204,16 @@ public final class Harbour {
 				Vec3 to = pip.pos().add(s.pos().subtract(pip.pos()).normalize().scale(Math.max(0.0, far - 2.2)));
 				s.walk(pip, new Where(s.place(), new Vec3(to.x, 86.0, to.z), Where.look(to, s.pos())), 4.4, null);
 			} else if (s.has("tmp.pip") && far < 3.6 && !pip.walking()) {
-				s.set("met.pip");
-				s.talk("m1.pip.first", () -> s.after(10, () -> s.walk(pip, Where.of("town.slip.top"), 4.6, () -> {
-					if (!s.at("m1.town")) {
-						return;
-					}
+				s.talk("m1.pip.first", () -> {
+					s.set("met.pip");
+					s.after(10, () -> s.walk(pip, Where.map(309.5, 86.0, 277.5, -90.0F), 4.6, () -> {
+						if (!s.at("m1.town")) {
+							return;
+						}
 
-					s.walk(pip, Where.of("town.slip.middle"), 3.4, () -> s.remove(pip));
-				})), "pip");
+						s.walk(pip, Where.of("town.slip.middle"), 3.4, () -> s.remove(pip));
+					}));
+				}, "pip");
 			} else if (s.has("tmp.pip") && !pip.walking() && far >= 3.6) {
 				s.walk(pip, new Where(s.place(), s.pos(), pip.yaw), 4.4, null);
 			}
@@ -231,11 +233,12 @@ public final class Harbour {
 		if (s.has("met.pip") && s.near("town.quay.lamp", 4.5) && s.age() > 60) {
 			if (!s.has("tmp.lamp.seen")) {
 				s.set("tmp.lamp.seen");
-				s.timer("tmp.bell", 90);
+				s.timer("tmp.bell", 70);
 			}
 		}
 
-		if (s.has("tmp.lamp.seen") && s.timer("tmp.bell")) {
+		// (A moment at the rail, before it begins.)
+		if (s.has("tmp.lamp.seen") && !s.timer("tmp.bell")) {
 			s.next();
 		}
 	}

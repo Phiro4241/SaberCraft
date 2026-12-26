@@ -27,13 +27,13 @@ $use.m3.seat = Hinsetzen | Sit down
 $use.m3.well = Wasser schöpfen | Draw some water
 
 # On the way.
-$m3.ready.dax = Das Lied zeigt mitten in die Salzebene. Da ist nichts. Da ist so viel nichts, dass die Karte aufhört. | The song points right into the middle of the Salt Flats. There's nothing there. There's so much nothing that the map stops.
+$m3.ready.dax = Genau nach Süden, bis nichts mehr kommt. Und dann noch ein Stück. So hat Kestrel es mir erklärt. | Due south until there's nothing left. And then a bit further. That's how Kestrel explained it to me.
 $m3.ready.dax.2 = Nimm Wasser mit. Und fahr nicht über die Stellen, die blubbern. | Take some water. And don't ride over the parts that bubble.
 $m3.ready.tamsin = Ich fahre vor. Sechs Wochen Zelle, ich brauch was ohne Wände. | I'll go ahead. Six weeks in a cell. I need something without walls.
 
 $m3.arrive.1 = Das ist kein Wrack. Das ist ein Haus. | That's not a wreck. That's a house.
 $m3.arrive.2 = Schau dir an, wie es liegt. | Look at the way it's lying.
-$m3.arrive.k = „Zweites Versprechen“. Steht am Bug. Ein Kinderbuchname für ein Schiff. | "Second Promise". It's on the bow. Funny name for a ship. Sounds like a children's book.
+$m3.arrive.k = „Zweites Versprechen“. Steht wirklich am Bug. Ich hatte gehofft, sie denkt sich das aus. | "Second Promise". It really is on the bow. I was hoping she'd made that up.
 
 # What one sees when one looks closely.
 $m3.see.belts = Achtundzwanzig Sitze, achtundzwanzig Gurte. Ganz hinten ist einer mit dem Messer gekürzt. Der Rest liegt noch auf dem Boden. | Twenty-eight seats, twenty-eight belts. At the very back one was cut short with a knife. The rest of it is still lying on the floor.

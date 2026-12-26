@@ -1,0 +1,51 @@
+# The fourth mission on his arm through the gate; the lights go out, the captain is read his own letters, the count runs out once.
+quick window
+hard
+enter m4.out ch1.trust.hale,c2.hale.heard,c2.tamsin,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,m4.tip.denn,m4.planned
+wait 20; by hale 2.4 0; talk hale; through 2; expect !m4.bound
+wait 10; talk hale; through 1 2 1
+until at:m4.walk 10
+at 374 ~105 118.6 -110 0; wait 100; shot m4c_gate
+quit; wait 40; again; expect at:m4.walk
+at 374 ~105 118.6 -110 0; wait 100; at 376.6 106 113.4 -90 0
+heard 20; shot m4c_sergeant; through 2 1 1
+expect m4.word
+until at:m4.meet 10
+wait 60; at 396.4 106 112.6 -90 0; heard 30; shot m4c_meet; through 1 1
+until at:m4.down 10
+# looks round for a while: he waits; then beside him again
+wait 400; expect at:m4.down; heard 60 hale; shot m4c_down; through 1 1
+until at:m4.cells 10
+wait 40; by m4.code 1.2; use m4.code; wait 10; through 1; expect m4.code
+tp fort.elin.door -1.2 0 0; look fort.elin.door; wait 5; use m4.elin.door; wait 10; through 1 1 2 2
+use m4.elin.open; wait 10; skip; wait 10; through 1
+until at:m4.up 10
+at 418.4 106 104 90 0
+until at:m4.stroud 10
+wait 10; skip; wait 10; through 1 1 1 1
+draw; # (Whoever loses meets him again, a little more tired each time.)
+bot 240 at:m4.stroud2; tally; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; tally
+until at:m4.stroud2 5
+bot 300 at:m4.after; tally; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; tally
+until at:m4.after 20
+wait 20; by stroud 2.4 0; talk stroud; through 2
+until at:m4.gate 10
+# stands there and cannot decide
+wait 1800; expect at:m4.gate; wait 60
+tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; bot 90 tmp.cleared.door; tally
+by m4.lever 1.3; use m4.lever
+until at:m4.saved 20
+wait 10; skip
+until at:m4.run 20
+wait 30; die; wait 20; expect at:m4.run
+at 372 ~105 119 60 0; wait 60; at 360 ~104 128 60 0; wait 60; at 348 ~103 136 60 0; wait 60; at 336 ~100 142 60 0
+heard 30; through 1 1
+until at:m4.ride 20
+wait 40; die; wait 20; expect at:m4.ride
+ride along 90 304 118 262 96 238 128 258 176 294 190 320 186 339.6 181.5
+until at:m4.halt 30
+heard 20; through 2 1 2 1 1
+until at:m4.home 20
+heard 20; through 1
+wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; talk kestrel; through 1 1 1
+until done:m4 20

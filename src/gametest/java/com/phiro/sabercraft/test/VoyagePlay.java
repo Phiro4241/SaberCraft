@@ -46,7 +46,8 @@ import com.phiro.sabercraft.voyage.Where;
  * tp town.quay [dx dy dz]              the player to a mark or a spot aboard
  * at 300 86 250 [yaw pitch]            the player to a point of the map; ~ as height: on the ground
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
- * heard [seconds]                      waits until somebody speaks to the player
+ * look at 382.9 57.1 570.6             at a point of the map
+ * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
@@ -76,7 +77,7 @@ import com.phiro.sabercraft.voyage.Where;
  * craft key look x y|~ z yaw [state]   a ship, a lift, a crate there; craft land|leave key; craft track key ticks x y z ...
  * mark name x y|~ z yaw                a mark the map does not have (yet), for this game;  mark? ...: only if it has none
  * ui book|shop|game|press|solve|is ...  the chapter's screens, see {@link com.phiro.sabercraft.client.voyage.ui.SheetPlay}
- * ride speeder|boat|off|race|chase|along|hold ...   see there
+ * ride speeder|boat|off|race|chase|along|hold|follow ...   see there
  * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
@@ -161,7 +162,7 @@ public final class VoyagePlay {
 				}
 
 				// (After a mistake: on with the next beginning.)
-				if (lost && !command.startsWith("enter ")) {
+				if (lost && !command.startsWith("enter ") && !List.of("easy", "normal", "hard").contains(command)) {
 					continue;
 				}
 
@@ -249,7 +250,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "tp" -> {
-				this.server(s -> s.tp(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
+				this.server(s -> s.put(Where.of(first).plus(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
 				this.loaded();
 			}
 			case "at" -> {
@@ -303,6 +304,10 @@ public final class VoyagePlay {
 			case "talk" -> {
 				this.context.runOnClient(client -> VoyageClient.send("talk", first));
 				this.pause(4);
+
+				if (!this.<Boolean>compute(s -> s.talking() || s.filming())) {
+					SaberCraft.LOGGER.warn("PLAY: {} does not answer (too far away, or has nothing to say)", first);
+				}
 			}
 			case "use" -> {
 				// (An animal of the wild has a new number every time: wild.cat.91.* finds it.)
@@ -328,7 +333,7 @@ public final class VoyagePlay {
 			}
 			case "through" -> this.through(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
-			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0));
+			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0), words.length > 2 ? words[2] : "");
 			case "film" -> {
 				this.server(s -> s.film(first, null));
 				this.context.waitTicks(3);
@@ -477,16 +482,7 @@ public final class VoyagePlay {
 				this.window(this.small);
 			}
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
-			case "easy", "normal", "hard" -> {
-				this.difficulty = words[0];
-				this.world.getServer().runOnServer(server -> {
-					VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
-
-					if (session != null) {
-						session.progress().difficulty = words[0];
-					}
-				});
-			}
+			case "easy", "normal", "hard" -> this.difficulty(words[0]);
 			case "draw" -> this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, !first.equals("off")));
 			case "clock" -> this.server(s -> s.hourTo(Double.parseDouble(first), (int) number(words, 2, 1200.0)));
 			case "wild" -> SaberCraft.LOGGER.info("PLAY {}", this.<String>compute(com.phiro.sabercraft.voyage.Wildlife::tell));
@@ -731,6 +727,18 @@ public final class VoyagePlay {
 
 	// --- Into the chapter ----------------------------------------------------------------------------------
 
+	private void difficulty(String id) {
+		this.difficulty = id;
+		this.world.getServer().runOnServer(server -> {
+			VoyageSession session = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+			if (session != null) {
+				session.progress().difficulty = id;
+			}
+		});
+		this.context.waitTicks(1);
+	}
+
 	private void enter(String stage, String extra) {
 		if (this.context.computeOnClient(client -> FilmPlayer.running() && FilmPlayer.skipsForTest())) {
 			this.skip();
@@ -914,6 +922,22 @@ public final class VoyagePlay {
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			case "hold" -> this.holds(words);
+			// ride follow 150: the same along the third mission's chase, from where the player is.
+			case "follow" -> {
+				String points = this.<String>compute(s -> {
+					var course = com.phiro.sabercraft.voyage.quest.m3.ChaseCourse.get();
+					StringBuilder text = new StringBuilder("ride follow " + words[2]);
+
+					for (double at = course.follow(s.pos(), 0.0) + 1.0; at < course.length(); at += 1.0) {
+						Vec3 point = course.at(at);
+						text.append(String.format(Locale.ROOT, " %.1f %.1f", point.x, point.z));
+					}
+
+					Vec3 end = course.at(course.length());
+					return text.append(String.format(Locale.ROOT, " %.1f %.1f", end.x, end.z)).toString();
+				});
+				this.along(points.split(" "));
+			}
 			default -> throw new IllegalArgumentException("no such ride");
 		}
 	}
@@ -1071,6 +1095,11 @@ public final class VoyagePlay {
 		int[] at = {3};
 
 		for (int i = 0; i < ticks && at[0] + 1 < words.length; i++) {
+			// (A film has begun: that was it.)
+			if (i % 10 == 9 && this.<Boolean>compute(VoyageSession::filming)) {
+				break;
+			}
+
 			this.context.runOnClient(client -> {
 				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
 
@@ -1084,6 +1113,18 @@ public final class VoyagePlay {
 
 				if (dx * dx + dz * dz < 36.0) {
 					at[0] += 2;
+				} else if (words[1].equals("follow")) {
+					// (Thrown off the way: on at whatever point of it is nearest now.)
+					for (int k = at[0] + 2; k + 1 < words.length && k < at[0] + 30; k += 2) {
+						double x = Double.parseDouble(words[k]) - (b.x - corner.x);
+						double z = Double.parseDouble(words[k + 1]) - (b.z - corner.z);
+
+						if (x * x + z * z < dx * dx + dz * dz) {
+							at[0] = k;
+							dx = x;
+							dz = z;
+						}
+					}
 				}
 
 				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - b.yaw);
@@ -1118,9 +1159,10 @@ public final class VoyagePlay {
 	private void look(String[] words) {
 		String at = words[1];
 
-		if (at.matches("-?[0-9.]+") && words.length > 3) {
+		if (at.equals("at") || at.matches("-?[0-9.]+") && words.length > 3) {
 			// (Three numbers: a point of the map.)
-			Vec3 point = this.compute(s -> s.world(new Vec3(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0))));
+			int from = at.equals("at") ? 2 : 1;
+			Vec3 point = this.compute(s -> s.world(new Vec3(number(words, from, 0), number(words, from + 1, 0), number(words, from + 2, 0))));
 			this.context.runOnClient(client -> face(client, point));
 		} else if (at.matches("-?[0-9.]+")) {
 			float yaw = (float) number(words, 1, 0);
@@ -1297,12 +1339,22 @@ public final class VoyagePlay {
 	}
 
 	/** Waits until somebody speaks to the player. */
-	private void heard(int most) {
+	private void heard(int most, String along) {
 		int begun = this.clock();
 
 		for (int i = 0; i < most * 6 && this.clock() - begun < most; i++) {
 			if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
 				return;
+			}
+
+			if (!along.isEmpty() && i % 15 == 0) {
+				this.server(s -> {
+					com.phiro.sabercraft.voyage.Actor actor = s.actor(along);
+
+					if (actor != null && !s.talking() && actor.distance(s.pos()) > 3.2) {
+						s.tp(actor.where().step(0.9, 0.0, -1.2));
+					}
+				});
 			}
 
 			this.context.waitTick();

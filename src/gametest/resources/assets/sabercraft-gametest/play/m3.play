@@ -1,0 +1,42 @@
+# The third mission from the first to the last stage, with the one who came along from the ship, with defeats and departures in between.
+quick window
+normal
+enter m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,skill.echo
+wait 40; tp travel.wreck
+until at:m3.arrive 10
+wait 10; skip; until at:m3.search 10
+wait 20; by tamsin 2.4 0; shot m3_tamsin; talk tamsin; through 1 1
+expect m3.tamsin.along
+# from under the nose, along the ramp, in at the front
+at 361 ~52 571 0 0; look at 364.1 52.5 566.1; wait 30; expect wreck.crust
+at 372.3 ~52 552 0 0; look at 372.3 53 557.7; wait 40; expect wreck.ramp
+tp wreck.seats; wait 5; at 380.4 56.1 568.1 -80 20; look at 382.9 57.1 570.6; wait 30; expect wreck.belts; shot m3_belts
+quit; wait 40; again; expect at:m3.search
+at 380.8 56.2 570 -40 30; look at 382.3 57.3 573.5; wait 5; use m3.boat; wait 20; expect wreck.boat
+tp wreck.hold; at 443 ~52 586 0 0; look at 443.1 56.4 579.6; wait 40; expect wreck.scorch
+tp wreck.upper; tp wreck.luggage; wait 5; look at 368.3 60 565.7; use m3.log; wait 10; expect wreck.log
+until at:m3.board 20
+die; wait 20; expect at:m3.board
+tp wreck.door; wait 5; at 372.1 55.5 566.9 -80 20; wait 5; shot m3_floor; use m3.board; wait 20; shot m3_board; ui solve
+until at:m3.echo 20
+wait 20; use echo.m3.seats; wait 200; shot m3_echo
+until at:m3.log 60
+heard 20; shot m3_log; through 1 1 1 1
+until at:m3.glint 10
+quit; wait 40; again; expect at:m3.glint
+at 374 ~52 590 60 -10; look wreck.ridge; wait 100; look wreck.ridge; shot m3_ridge
+until tmp.gone 20
+wait 10; skip
+until at:m3.chase 20
+wait 40; shot m3_chase
+ride follow 150
+until at:m3.bridge 60
+wait 10; skip
+until at:m3.hale 20
+quit; wait 40; again; expect at:m3.hale
+wait 20; by hale 3 1; shot m3_hale; talk hale; through 1 1 1 1 1 1 1 1 1 1 2 1 2
+until at:m3.legs 10
+heard 20; shot m3_legs; through 1 1 1
+until done:m3 40
+expect c2.hale.heard
+until at:m4.ready 20

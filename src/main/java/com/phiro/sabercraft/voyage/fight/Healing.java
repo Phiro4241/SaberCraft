@@ -73,6 +73,12 @@ public final class Healing {
 		if (s.threatened()) {
 			d.healAt = s.time();
 
+			// (Told once, at the moment it is good to know.)
+			if (s.count("bacta") > 0 && player.getHealth() < player.getMaxHealth() * 0.5F && !s.has("seen.heal")) {
+				s.set("seen.heal");
+				s.hint("hint.heal");
+			}
+
 			// (In a fight nothing heals by itself, but for the easy way.)
 			if (s.difficulty() != StoryDifficulty.EASY && player.getFoodData().getFoodLevel() > 17) {
 				player.getFoodData().setFoodLevel(17);

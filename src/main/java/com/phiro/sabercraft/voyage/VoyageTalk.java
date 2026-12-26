@@ -244,7 +244,7 @@ final class VoyageTalk {
 		tag.putString("name", speaker != null && !speaker.name.isEmpty() ? speaker.name : say.speaker().isEmpty() ? "" : "who." + say.speaker());
 		tag.putString("voice", say.voice().name());
 		tag.putInt("line", say.number());
-		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && say.voice() == Script.Voice.HERE ? speaker.id : 0);
+		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && speaker.distance(this.session.pos()) <= REACH + 12.0 && say.voice() == Script.Voice.HERE ? speaker.id : 0);
 
 		if (!this.people.isEmpty()) {
 			Actor partner = this.session.actor((this.here.isEmpty() ? this.people : this.here).getFirst());

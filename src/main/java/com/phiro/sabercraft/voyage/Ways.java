@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -170,19 +171,21 @@ public final class Ways {
 			int x = (cx << 4) + (i & 15);
 			int z = (cz << 4) + (i >> 4);
 			int column = i * height;
-			this.floors.put(column(x, z), this.scan(x, z, tops[i], 0, y -> cells[column + y] == null ? air : cells[column + y], (state, y) -> {
-				boolean anchor = OsmaraBlocks.anchor(state);
-
-				if (anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW)) {
-					// (As the world has it, see the mixin of the block states.)
-					VoxelShape own = map.shape(x, y, z);
-					VoxelShape plain = anchor ? Shapes.empty() : state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
-					return own == null ? plain : state.is(Blocks.SNOW) ? Shapes.or(own, plain) : own;
-				}
-
-				return state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
-			}));
+			this.floors.put(column(x, z), this.scan(x, z, tops[i], 0, y -> cells[column + y] == null ? air : cells[column + y], (state, y) -> solid(map, state, x, y, z, pos)));
 		}
+	}
+
+	/** What a cell of the map collides with (as the world has it, see the mixin of the block states). */
+	private static VoxelShape solid(OsmaraMap map, BlockState state, int x, int y, int z, BlockPos.MutableBlockPos pos) {
+		boolean anchor = OsmaraBlocks.anchor(state);
+
+		if (anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW)) {
+			VoxelShape own = map.shape(x, y, z);
+			VoxelShape plain = anchor ? Shapes.empty() : state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
+			return own == null ? plain : state.is(Blocks.SNOW) ? Shapes.or(own, plain) : own;
+		}
+
+		return state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
 	}
 
 	private interface Shaped {
@@ -277,6 +280,70 @@ public final class Ways {
 		for (double floor : this.floors(Mth.floor(x), Mth.floor(z))) {
 			if (Math.abs(floor - y) <= reach && (Double.isNaN(best) || Math.abs(floor - y) < Math.abs(best - y))) {
 				best = floor;
+			}
+		}
+
+		return best;
+	}
+
+	/** Whether something solid is in that part of a column a body would fill (read from the map as it was built). */
+	private static boolean filled(double x, double y, double z, double low, double high) {
+		OsmaraMap map = OsmaraMap.get();
+		AABB body = new AABB(x - 0.28, y + low, z - 0.28, x + 0.28, y + high, z + 0.28);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+		for (BlockPos cell : BlockPos.betweenClosed(Mth.floor(body.minX), Mth.floor(body.minY) - 1, Mth.floor(body.minZ), Mth.floor(body.maxX), Mth.floor(body.maxY), Mth.floor(body.maxZ))) {
+			BlockState state = map.at(cell.getX(), cell.getY(), cell.getZ());
+
+			if (state == null || state.isAir() || door(state)) {
+				continue;
+			}
+
+			for (AABB box : solid(map, state, cell.getX(), cell.getY(), cell.getZ(), pos).toAabbs()) {
+				if (box.move(cell).intersects(body)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Where one can stand nearest to a place that something fills (a crate, a table that came there later);
+	 * the place itself when it is free. Only on the map ({@link #over}).
+	 */
+	public Vec3 free(Vec3 at) {
+		if (!Osmara.land(Mth.floor(at.x), Mth.floor(at.z)) || !filled(at.x, at.y, at.z, 0.3, 1.7)) {
+			return at;
+		}
+
+		Vec3 best = at;
+		double least = 9.0;
+
+		for (int ring = 2; ring <= 12; ring++) {
+			for (int i = 0; i < 16; i++) {
+				double a = i * Math.PI / 8.0;
+				double dx = Math.sin(a) * ring * 0.25;
+				double dz = Math.cos(a) * ring * 0.25;
+				double y = this.floor(at.x + dx, at.y, at.z + dz, 1.1);
+				double far = ring * 0.25 + Math.abs(y - at.y) * 1.5;
+
+				if (Double.isNaN(y) || far >= least || filled(at.x + dx, y, at.z + dz, 0.3, 1.7)) {
+					continue;
+				}
+
+				// (Not through a wall.)
+				boolean wall = false;
+
+				for (int k = 1; k < ring && !wall; k++) {
+					wall = filled(at.x + dx * k / ring, at.y, at.z + dz * k / ring, 1.95, 2.2);
+				}
+
+				if (!wall) {
+					least = far;
+					best = new Vec3(at.x + dx, y, at.z + dz);
+				}
 			}
 		}
 

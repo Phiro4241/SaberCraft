@@ -29,7 +29,7 @@ public final class Mission3 {
 	public static Quest quest() {
 		Traces.init();
 		Bridge.init();
-		Quest quest = Quest.main(3, ID).reward(s -> {
+		Quest quest = Quest.main(3, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});
@@ -41,6 +41,7 @@ public final class Mission3 {
 						s.set("m3.ready.told");
 						s.after(120, () -> s.radio("dax", "m3.ready.dax"));
 						s.after(270, () -> s.radio("dax", "m3.ready.dax.2"));
+						s.after(640, () -> s.hint("hint.chart.travel"));
 
 						if (Traces.aboard(s)) {
 							s.after(400, () -> s.radio("tamsin", "m3.ready.tamsin"));
@@ -86,11 +87,18 @@ public final class Mission3 {
 						}
 					}
 				})
-				.until(s -> Traces.enough(s) && (Traces.aboard(s) || s.has("m3.tamsin.met")) && !s.talking());
+				.until(s -> {
+					if (Traces.enough(s) && (Traces.aboard(s) || s.has("m3.tamsin.met"))) {
+						// (Not the next one in the row: that is where somebody else turns up.)
+						s.go(ID, "board");
+					}
+
+					return false;
+				});
 
 		// (Only if nobody opened her door, back then.)
 		quest.stage("tamsin")
-				.at("wreck.nave")
+				.at(s -> Ridge.ground(420.0, 578.0, 57.0))
 				.held()
 				.hour(11.0, true).weather(0.0F)
 				.music("none")
@@ -101,13 +109,16 @@ public final class Mission3 {
 						Traces.waits(s);
 					}
 
-					s.sound("story.click", s.actor("tamsin").pos(), 1.4F, 1.4F);
+					s.sound("blaster.empty", s.actor("tamsin").pos(), 1.4F, 1.2F);
 					s.after(24, () -> s.talk("m3.tamsin", "tamsin"));
 				})
 				.talk("tamsin", "m3.tamsin")
 				.tick(s -> {
 					if (s.has("m3.tamsin.met") && !s.talking()) {
 						s.go(ID, "search");
+					} else if (!s.talking() && s.age() > 60 && s.every("tmp.asks", 60) && s.actor("tamsin").distance(s.pos()) < 20.0) {
+						// (Cut short by something: she is not done with whoever stands there.)
+						s.talk("m3.tamsin", "tamsin");
 					}
 				})
 				.until(s -> false);
@@ -168,7 +179,8 @@ public final class Mission3 {
 				.held()
 				.hour(15.5, true).weather(0.0F)
 				.music("none")
-				.goal(s -> null)
+				// (Whoever does not find it with the words alone is shown where after a while.)
+				.goal(s -> s.age() > 560 ? Ridge.eyes() : null)
 				.enter(s -> {
 					Traces.roof(s);
 					Ridge.lies(s);
@@ -181,7 +193,7 @@ public final class Mission3 {
 					}
 
 					// (Whoever comes too near is seen as well.)
-					if (!s.has("tmp.gone") && (s.has("tmp.caught") || s.near("wreck.ridge", 26.0) || s.age() > 2400)) {
+					if (!s.has("tmp.gone") && (s.has("tmp.caught") || s.near("wreck.ridge", 26.0) || s.age() > 1900)) {
 						s.set("tmp.gone");
 						s.film("m3.glint", VoyageSession::next);
 					}
@@ -252,6 +264,8 @@ public final class Mission3 {
 	}
 
 	public static List<Film> films() {
-		return Films3.all();
+		List<Film> films = Films3.all();
+		films.forEach(Film::sheathed);
+		return films;
 	}
 }

@@ -50,10 +50,15 @@ public final class Climb {
 				.music("music.voyage_basin")
 				.enter(s -> {
 					Harbour.docked(s);
-					Vehicles.park(s, Where.map(316.0, 86.0, 276.0, 90.0F));
+					Vehicles.park(s, Where.map(314.9, 86.0, 273.5, 90.0F));
 					cart(s);
 					basket(s, LOW);
 					s.after(200, () -> s.radio("dax", "m2.out.dax"));
+					s.after(60, () -> {
+						if (!Vehicles.riding(s)) {
+							s.hint("hint.speeder.call");
+						}
+					});
 				})
 				.tick(Climb::over)
 				.talk("hanne", s -> s.has("m2.cart.done") ? null : "m2.cart")
@@ -83,7 +88,7 @@ public final class Climb {
 						s.radio("dax", "m2.climb.dax");
 					}
 				})
-				.until(s -> s.count("tmp.way") >= FIRST.size());
+				.until(s -> s.count("tmp.way") >= FIRST.size() || s.pos().y > 88.0);
 
 		quest.stage("ledge")
 				.at("light.climb.3")
@@ -105,7 +110,7 @@ public final class Climb {
 						birds(s);
 					}
 				})
-				.until(s -> s.count("tmp.way") >= SECOND.size());
+				.until(s -> s.count("tmp.way") >= SECOND.size() || s.pos().y > 101.0);
 
 		quest.stage("last")
 				.at("light.climb.5")
@@ -127,7 +132,7 @@ public final class Climb {
 						s.radio("kestrel", "m2.climb.kestrel");
 					}
 				})
-				.until(s -> s.pos().y > 111.0 && s.near("light.top", 5.0));
+				.until(s -> s.pos().y > 111.0 && (s.near("light.top", 5.0) || s.near("light.door", 9.0)));
 	}
 
 	// --- Across ---------------------------------------------------------------------------------------------------------------
@@ -222,8 +227,12 @@ public final class Climb {
 	private static Vec3 way(VoyageSession s, List<String> way) {
 		int n = s.count("tmp.way");
 
-		if (n < way.size() && s.near(way.get(n), 2.6)) {
-			s.count("tmp.way", ++n);
+		// (Whoever finds a way of their own past one of them is as far as they are.)
+		for (int i = way.size() - 1; i >= n; i--) {
+			if (s.near(way.get(i), 2.6)) {
+				n = i + 1;
+				s.count("tmp.way", n);
+			}
 		}
 
 		return Where.of(way.get(Math.min(n, way.size() - 1))).at();

@@ -48,7 +48,7 @@ public final class Mission4 {
 			s.sound("voyage.ui_item");
 		});
 		Hooks.on("m4.parted", s -> s.walk("hale", "fort.cells.stair", 1.9, () -> s.dismiss("hale")));
-		Quest quest = Quest.main(4, ID).reward(s -> {
+		Quest quest = Quest.main(4, ID).tidy().reward(s -> {
 			s.give(120);
 			s.resonance(3);
 		});
@@ -125,6 +125,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.0, true).weather(0.3F)
 				.music("music.voyage_fort")
+				.goal(Ways::nearest)
 				.enter(s -> {
 					Garrison.outside(s);
 					Ways.droids(s);
@@ -151,6 +152,9 @@ public final class Mission4 {
 						s.go(ID, "walk");
 					} else if (s.near("fort.cliff", 6.0) || s.zone("in.fort.").startsWith("in.fort.drain")) {
 						s.go(ID, "cliff");
+					} else if (Ways.within(s)) {
+						s.set("m4.way.cliff");
+						s.go(ID, "inside");
 					}
 				})
 				.until(s -> false);
@@ -411,7 +415,7 @@ public final class Mission4 {
 				.until("m4.after");
 
 		quest.stage("gate")
-				.at(s -> Where.map(397.6, 106.0, 112.4, 90.0F))
+				.at(s -> Where.map(399.4, 106.0, 112.4, 90.0F))
 				.held().armed()
 				.hour(DARK, true).weather(0.3F)
 				.music("music.voyage_fight_1")
@@ -482,20 +486,27 @@ public final class Mission4 {
 				.held()
 				.hour(23.2, true).weather(0.0F)
 				.music("music.voyage_elin")
-				.goal(s -> s.has("m4.dax") ? null : Where.of("falcon:hold.table").at())
+				.goal("@dax")
 				.enter(s -> {
 					ruined(s);
+					s.cast("elin", Where.of("falcon:hold").step(-0.8, 0.0, 0.2));
+					s.cast("dax", "falcon:hold.table");
+					s.after(30, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", VoyageSession::next)), "dax", "elin"));
+				});
 
-					if (s.has("m4.dax")) {
-						asleep(s);
-					} else {
-						s.cast("elin", Where.of("falcon:hold").step(-0.8, 0.0, 0.2));
-						s.cast("dax", "falcon:hold.table");
-						s.after(30, () -> s.talk("m4.dax", () -> s.after(20, () -> s.film("m4.sleep", Mission4::asleep)), "dax", "elin"));
-					}
+		quest.stage("night")
+				.at("falcon:quarters")
+				.held()
+				.hour(23.4, true).weather(0.0F)
+				.music("music.voyage_elin")
+				.goal("@kestrel")
+				.enter(s -> {
+					ruined(s);
+					s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
+					s.cast("kestrel", "falcon:quarters.table").act("crossed");
+					s.dismiss("dax");
 				})
-				.talk("kestrel", s -> s.has("m4.dax") ? "m4.home" : null)
-				.talk("dax", s -> s.has("m4.dax") ? null : "m4.dax")
+				.talk("kestrel", "m4.home")
 				.until("m4.home");
 
 		return quest;
@@ -518,12 +529,6 @@ public final class Mission4 {
 		}
 	}
 
-	private static void asleep(VoyageSession s) {
-		s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
-		s.cast("kestrel", "falcon:quarters.table").act("crossed");
-		s.dismiss("dax");
-	}
-
 	/** What the night leaves behind. */
 	private static void ruined(VoyageSession s) {
 		s.show("fort.ruined", true);
@@ -540,6 +545,9 @@ public final class Mission4 {
 	}
 
 	public static List<Film> films() {
-		return Films4.all();
+		List<Film> films = Films4.all();
+		// (Only before the fight in the yard it stays where it is.)
+		films.stream().filter(film -> !film.id.equals("m4.alarm")).forEach(Film::sheathed);
+		return films;
 	}
 }

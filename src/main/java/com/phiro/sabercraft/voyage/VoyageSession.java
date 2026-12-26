@@ -63,6 +63,8 @@ public final class VoyageSession {
 	private final Map<Class<?>, Object> data = new HashMap<>();
 	private final Map<String, Integer> timers = new HashMap<>();
 	private final Map<String, Integer> stageAge = new HashMap<>();
+	/** Notes for one stage only ({@link Quest#tidy()}), by the quest whose code made them. */
+	private final Map<String, Set<String>> notes = new HashMap<>();
 	private final List<Later> later = new ArrayList<>();
 	private final Map<String, Ways> ways = new HashMap<>();
 
@@ -185,11 +187,21 @@ public final class VoyageSession {
 		this.dirty = true;
 	}
 
+	/** Puts the player down where one can stand: beside whatever fills that place by now. */
+	public void put(Where where) {
+		if (Where.PLANET.equals(where.place()) && com.phiro.sabercraft.planet.OsmaraMap.get().ready()) {
+			java.util.Set<String> shown = com.phiro.sabercraft.planet.OsmaraWorld.shown(com.phiro.sabercraft.planet.Osmara.index(this.origin(Where.PLANET).getX()));
+			this.tp(new Where(where.place(), Ways.over(shown).free(where.at()), where.yaw()));
+		} else {
+			this.tp(where);
+		}
+	}
+
 	/** Behind black: out of the picture, there, and back into it. {@code then} is called as the picture comes back. */
 	public void travel(Where where, @Nullable Runnable then) {
 		this.fade(12, 10, 14, "");
 		this.after(13, () -> {
-			this.tp(where);
+			this.put(where);
 
 			if (then != null) {
 				then.run();
@@ -234,7 +246,24 @@ public final class VoyageSession {
 
 	public void set(String flag) {
 		if (this.progress.flags.add(flag)) {
+			this.noted(flag);
 			this.changed(flag);
+		}
+	}
+
+	/** Notes of the running stage go with it, but not what the player wears, holds or sees. */
+	private static final Set<String> KEPT = Set.of("tmp.lamp", "tmp.lamp.full", "tmp.unarmed", "tmp.bound", "tmp.silence");
+	private static final List<String> KEPT_ALL = List.of("tmp.w.", "tmp.pick.", "tmp.wave.", "tmp.cleared.", "tmp.called.", "tmp.mate.");
+
+	private void noted(String name) {
+		if (!name.startsWith("tmp.") || this.current.isEmpty() || KEPT.contains(name) || KEPT_ALL.stream().anyMatch(name::startsWith)) {
+			return;
+		}
+
+		Quest quest = Quests.get(this.current);
+
+		if (quest != null && quest.tidy) {
+			this.notes.computeIfAbsent(this.current, x -> new HashSet<>()).add(name);
 		}
 	}
 
@@ -295,9 +324,13 @@ public final class VoyageSession {
 	}
 
 	public void count(String name, int value) {
-		this.progress.counts.put(name, value);
-		this.dirty = true;
-		this.unsaved = true;
+		Integer before = this.progress.counts.put(name, value);
+
+		if (before == null || before != value) {
+			this.noted(name);
+			this.dirty = true;
+			this.unsaved |= !name.startsWith("tmp.");
+		}
 	}
 
 	public int add(String name, int amount) {
@@ -585,6 +618,13 @@ public final class VoyageSession {
 
 		this.later.removeIf(later -> later.quest.equals(quest) && !quest.isEmpty());
 		this.spots.values().removeIf(spot -> spot.quest.equals(quest) && !quest.isEmpty());
+		Set<String> old = this.notes.remove(quest);
+
+		if (old != null) {
+			this.progress.flags.removeAll(old);
+			this.progress.counts.keySet().removeAll(old);
+			this.dirty = true;
+		}
 	}
 
 	private void enterStage(Quest.Stage stage, boolean restored) {
@@ -896,6 +936,9 @@ public final class VoyageSession {
 			actor.hidden = false;
 			actor.pose = Actor.Pose.STAND;
 			actor.act("");
+			// (As somebody newly made is: not as an earlier scene left them.)
+			actor.attentive = true;
+			actor.talks = true;
 		}
 
 		this.called(actor);
@@ -1434,7 +1477,7 @@ public final class VoyageSession {
 		}
 
 		this.showWorld();
-		this.tp(back == null ? this.safe() : back);
+		this.put(back == null ? this.safe() : back);
 		Kit.fit(this);
 
 		for (Feature feature : Features.all()) {

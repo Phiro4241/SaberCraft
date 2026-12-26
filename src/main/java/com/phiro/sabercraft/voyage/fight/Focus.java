@@ -43,6 +43,13 @@ public final class Focus {
 
 	static void tick(VoyageSession s) {
 		FightData d = FightData.of(s);
+		d.fought = s.threatened() ? d.fought + 1 : 0;
+
+		// (Told once, in the middle of a fight that has gone on for a while.)
+		if (d.fought > 180 && d.focus >= 1.0F && !s.has("seen.focus") && !s.has("tmp.silence")) {
+			s.set("seen.focus");
+			s.hint("hint.focus");
+		}
 
 		if (d.focusTicks > 0) {
 			if (--d.focusTicks == 0) {

@@ -24,6 +24,21 @@ public final class Ways {
 	private Ways() {
 	}
 
+	/** The marker while none is chosen: whichever way begins nearest. */
+	public static Vec3 nearest(VoyageSession s) {
+		Vec3 best = null;
+
+		for (String way : new String[] {"fort.crane", "fort.cliff", "fort.road"}) {
+			Vec3 at = Where.of(way).at().add(0.0, 2.2, 0.0);
+
+			if (best == null || at.distanceTo(s.pos()) < best.distanceTo(s.pos())) {
+				best = at;
+			}
+		}
+
+		return best;
+	}
+
 	// --- The crane -----------------------------------------------------------------------------------------------
 
 	/** The two at the lever box. */
@@ -78,7 +93,7 @@ public final class Ways {
 
 		// Out of it after all: over the wall one is where one is.
 		if (s.age() > 40 && (Math.abs(pos.x - tray.x) > 2.4 || Math.abs(pos.z - tray.z) > 2.4)) {
-			if (pos.x > 388.0) {
+			if (pos.x > 388.0 || pos.x > 384.0 && pos.y > 110.5 && s.player().onGround()) {
 				landed(s);
 			} else if (pos.y < tray.y - 3.0) {
 				s.fail("fail.fall");
@@ -109,6 +124,14 @@ public final class Ways {
 		s.sound("voyage.lift_stop", s.pos(), 1.0F, 1.0F);
 		s.radio("m31", "m4.lift.9");
 		s.go("m4", "inside");
+	}
+
+	/** Whether one has got in by a way of one's own (over the wall, through the yard): that counts as well. */
+	public static boolean within(VoyageSession s) {
+		String zone = s.zone("in.fort.");
+		Vec3 pos = s.pos();
+		boolean inside = !zone.isEmpty() && !zone.equals("in.fort.drain") && !zone.equals("in.fort.wreck") && !zone.equals("in.fort.gate");
+		return inside || pos.x > 394.5 && pos.x < 421.5 && pos.z > 98.0 && pos.z < 125.0 && pos.y > 105.0 && pos.y < 112.5 && s.player().onGround();
 	}
 
 	// --- The path ------------------------------------------------------------------------------------------------
@@ -159,7 +182,7 @@ public final class Ways {
 
 		String zone = s.zone("in.fort.");
 
-		if (zone.startsWith("in.fort.drain") && pos.x < 409.5 || zone.startsWith("in.fort.vaults") || s.near("fort.roofs.1", 3.5) || pos.y > 109.0 && pos.x > 422.0) {
+		if (zone.startsWith("in.fort.drain") && pos.x < 409.5 || within(s) || s.near("fort.roofs.1", 3.5) || pos.y > 109.0 && pos.x > 422.0) {
 			s.set("m4.way.cliff");
 			s.set("m4.way.roof", pos.y > 105.0);
 			s.go("m4", "inside");
@@ -226,13 +249,25 @@ public final class Ways {
 		}
 
 		double far = hale.distance(s.pos());
+		Vec3 goal = hale.goal();
+
+		// He does not leave a prisoner behind: he stands and waits for whoever looks round.
+		if (far < 3.6 || goal == null || goal.distanceTo(s.pos()) < goal.distanceTo(hale.pos())) {
+			hale.waits = false;
+		} else if (far > 5.5) {
+			hale.waits = true;
+		}
+
+		if (hale.waits) {
+			hale.lookAt(s.eye(), 8.0F, true);
+		}
 
 		if (far > 7.0 && s.every("m4.near", 120)) {
 			s.bark("hale", "m4.side.near");
 		}
 
-		if (far > 15.0) {
-			if (s.add("tmp.strayed", 1) > 70) {
+		if (far > 16.0) {
+			if (s.add("tmp.strayed", 1) > 160) {
 				s.fail("fail.m4.stray");
 			}
 		} else {

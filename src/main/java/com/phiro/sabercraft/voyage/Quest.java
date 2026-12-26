@@ -33,6 +33,8 @@ public final class Quest {
 	@Nullable Consumer<VoyageSession> reward;
 	/** A quest that is not told of in the menu until it is begun (all are not), nor when it is over. */
 	boolean secret;
+	/** What its code notes with {@code tmp.} is gone when the stage is over, not only when it begins again. */
+	boolean tidy;
 
 	private Quest(String id, int number) {
 		this.id = id;
@@ -63,6 +65,15 @@ public final class Quest {
 
 	public Quest secret() {
 		this.secret = true;
+		return this;
+	}
+
+	/**
+	 * What its code notes with {@code tmp.} lasts for one stage only: gone at the next one too, not only
+	 * when the player is put back. (Not: overlays, the lamp in the hand, empty hands.)
+	 */
+	public Quest tidy() {
+		this.tidy = true;
 		return this;
 	}
 

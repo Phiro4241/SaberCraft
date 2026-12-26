@@ -7,6 +7,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+import org.jspecify.annotations.Nullable;
+
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -41,6 +43,8 @@ public final class OsmaraWorld {
 	private record Late(ServerLevel level, ChunkPos pos, Set<String> with) {
 	}
 
+	private static @Nullable Thread builder;
+
 	private OsmaraWorld() {
 	}
 
@@ -72,9 +76,9 @@ public final class OsmaraWorld {
 		LATE.clear();
 	}
 
-	/** Builds the map in the background (when a story on it may soon begin). */
-	public static void prepare() {
-		if (!OsmaraMap.get().ready()) {
+	/** Builds the map in the background (when a story on it may soon begin). Asked for twice, it is still built once. */
+	public static synchronized void prepare() {
+		if (!OsmaraMap.get().ready() && (builder == null || !builder.isAlive())) {
 			Thread thread = new Thread(() -> {
 				try {
 					OsmaraMap.get().buildAll();
@@ -85,8 +89,14 @@ public final class OsmaraWorld {
 			}, "SaberCraft planet");
 			thread.setDaemon(true);
 			thread.setPriority(Thread.NORM_PRIORITY - 1);
+			builder = thread;
 			thread.start();
 		}
+	}
+
+	/** Whether it is being built right now. */
+	public static synchronized boolean building() {
+		return builder != null && builder.isAlive();
 	}
 
 	/** Fills a new chunk of the planet's dimension. (On the world's own workers.) */
