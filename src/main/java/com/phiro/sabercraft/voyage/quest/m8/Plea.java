@@ -22,6 +22,9 @@ final class Plea {
 		}
 	}
 
+	/** Ticks somebody can be hunted for without either end. */
+	private static final int LONG = 2400;
+
 	private Plea() {
 	}
 
@@ -98,7 +101,8 @@ final class Plea {
 			}
 		}
 
-		if (hunted) {
+		// (Whoever has held out as long as that has got through: they lose their taste for it.)
+		if (hunted && s.add("tmp.hunted." + plea.id, 1) < LONG) {
 			s.count("tmp.calm." + plea.id, 0);
 		} else if (s.add("tmp.calm." + plea.id, about ? 1 : 4) > 104) {
 			saved(s, plea, who);

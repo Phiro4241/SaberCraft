@@ -22,6 +22,9 @@ public final class Jaw extends Foe {
 	private double ring = 9.0;
 	private boolean left;
 	private int scared;
+	/** Where it runs from the light just now, and until when it does not look for another place. */
+	private @Nullable Vec3 refuge;
+	private int refugeAt;
 	private int leapt;
 	private boolean flees;
 	/** Somebody else it is after (null: the player). */
@@ -129,8 +132,7 @@ public final class Jaw extends Foe {
 
 		if (this.scared > this.now) {
 			this.pressing = false;
-			Vec3 away = new Vec3(a.x + dx / distance * 5.0, a.y, a.z + dz / distance * 5.0);
-			this.go(s, this.ground(s, away, a.pos()), this.kind.run(), 0.5);
+			this.go(s, this.dark(s, at), this.kind.run(), 0.5);
 			return;
 		}
 
@@ -161,6 +163,39 @@ public final class Jaw extends Foe {
 			this.begin(s, this.kind.blows().get(distance > 2.2 ? 0 : 1));
 			s.sound("voyage.jaw_growl", a.eye(), 1.0F, 1.25F);
 		}
+	}
+
+	/** Where it runs from the light: away from whoever it hunts, but above all to where it is dark and there is ground (not into the next corner, still in the light). */
+	private Vec3 dark(VoyageSession s, Vec3 from) {
+		Actor a = this.actor;
+
+		if (this.refuge != null && this.now < this.refugeAt) {
+			return this.refuge;
+		}
+
+		Vec3 here = a.pos();
+		Vec3 best = here;
+		double most = Double.NEGATIVE_INFINITY;
+
+		for (int i = 0; i < 12; i++) {
+			double turn = Math.PI / 6.0 * i;
+			Vec3 at = this.ground(s, new Vec3(a.x + Math.cos(turn) * 5.0, a.y, a.z + Math.sin(turn) * 5.0), here);
+
+			if (at == here) {
+				continue;
+			}
+
+			double worth = Math.hypot(at.x - from.x, at.z - from.z) + random(s).nextDouble() * 2.0 - (Lamps.safe(s, at) || Force.shines(s, at) ? 8.0 : 0.0);
+
+			if (worth > most) {
+				most = worth;
+				best = at;
+			}
+		}
+
+		this.refuge = best;
+		this.refugeAt = this.now + 24;
+		return best;
 	}
 
 	private void round(VoyageSession s, Vec3 at, double distance, double wanted) {
