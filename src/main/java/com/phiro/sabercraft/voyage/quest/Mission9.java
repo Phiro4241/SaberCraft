@@ -101,7 +101,7 @@ public final class Mission9 {
 		quest.stage("out")
 				.at("falcon.outside")
 				.held()
-				.hour(5.6, true)
+				.hour(5.1, true)
 				.enter(Mission9::aboard)
 				.enter(s -> s.film(s.has("c2.thorne.open") ? "m9.out.open" : "m9.out.seal", VoyageSession::next))
 				.silent();

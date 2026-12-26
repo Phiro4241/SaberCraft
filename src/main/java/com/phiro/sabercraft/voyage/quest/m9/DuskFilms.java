@@ -268,8 +268,22 @@ public final class DuskFilms {
 				.at(0, s -> s.showNow("choir.light", true))
 				.at(1, s -> s.showNow("choir.awake", true))
 				.show(10, s -> s.sound("voyage.choir_awake"))
+				.show(12, s -> below(s, 12.0))
+				.show(34, s -> below(s, 26.0))
+				.show(56, s -> below(s, 44.0))
+				.show(78, s -> below(s, 60.0))
+				.show(100, s -> below(s, 70.0))
+				.show(122, s -> below(s, 74.0))
 				.radio(26, "kestrel", "m9.out.4")
 				.show(90, s -> s.sound("voyage.singer_deep"))
 				.fadeOut(20);
+	}
+
+	/** The light of the choir, seen from above: it comes up through the fog, wider every time. */
+	private static void below(VoyageSession s, double size) {
+		double fog = VoyageSession.tideHeight(s.tide()) + 0.6;
+		s.effect("deeplight", new Vec3(690.0, fog, 356.0), size);
+		s.effect("deeplight", new Vec3(690.0 - size * 0.2, fog + 0.4, 356.0 + size * 0.3), size * 0.45);
+		s.effect("deeplight", new Vec3(690.0 + size * 0.35, fog + 0.8, 356.0 - size * 0.1), size * 0.3);
 	}
 }

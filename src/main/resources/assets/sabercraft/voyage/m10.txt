@@ -45,7 +45,7 @@ $fail.m10.hush = Eins, zwei, drei. Noch mal. | One, two, three. Again.
 $who.m10.isa = Ein Kind | A child
 $who.trooper = Ein Truppler ohne Helm | A trooper without a helmet
 
-# --- The quay at six. It ought to be light by now.
+# --- The quay, long after five. It ought to be light by now.
 
 == m10.sefa
 [m10.out] -> out

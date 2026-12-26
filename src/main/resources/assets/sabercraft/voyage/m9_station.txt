@@ -383,7 +383,7 @@ nurse^: Nein. Das sind wir hier nie. Mach zu. <<set c2.thorne.seal>> | No. We ne
 
 $m9.out.1 = Wer fehlt? | Who's missing?
 $m9.out.2 = Keiner. Flieg. | Nobody. Fly.
-$m9.out.3 = Es ist gleich sechs. Müsste es nicht langsam hell werden? | It's almost six. Shouldn't it be getting light by now?
+$m9.out.3 = Es ist nach fünf. Müsste es nicht langsam hell werden? | It's gone five. Shouldn't it be getting light by now?
 $m9.out.4 = ... Dax. Sieh nach unten. | ... Dax. Look down.
 
 == m9.picture

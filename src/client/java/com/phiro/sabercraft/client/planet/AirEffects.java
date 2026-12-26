@@ -33,6 +33,8 @@ public final class AirEffects {
 		VoyageEffects.add("spray", AirEffects::spray);
 		VoyageEffects.add("saltburst", AirEffects::saltburst);
 		VoyageEffects.add("glow", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.7, size * 1.1).life(34).in(9).colour(0xFFD9A0).alpha(0.9));
+		// (Light from far below that shines through the top of the fog.)
+		VoyageEffects.add("deeplight", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().flat().size(size * 0.8, size).life(90).in(40).colour(0x6FE6D8).alpha(0.75));
 		VoyageEffects.add("ring", (level, at, size) -> Puffs.add(at, EffectsTiles.RING).light().size(size * 0.2, size * 1.8).life(24).in(2).colour(0xBFEFE6).alpha(0.8));
 		VoyageEffects.add("lampflare", AirEffects::lampflare);
 		VoyageEffects.add("glint", AirEffects::glint);
