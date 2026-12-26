@@ -211,7 +211,7 @@ wenna: Vielleicht. Ich hab zweiundzwanzig Jahre von Vielleicht gelebt. Es ist be
 wenna: Ich weiß. | I know.
 
 == m10.end.mira
-mira: Der Kommodore hat angerufen. Er wollte wissen, ob das Wasser echt ist. Ich habe die Hand hineingehalten und das Comlink daneben. | The Commodore called. He wanted to know if the water's real. I put my hand in it and held the comlink next to it.
+mira: Der Kommodore hat angerufen. Er wollte wissen, ob das Wasser echt ist. Ich habe die Hand hineingehalten und das Komlink daneben. | The Commodore called. He wanted to know if the water's real. I put my hand in it and held the comlink next to it.
 * Und? | And?
 * Was hat er gesagt? | What did he say?
 mira: Eine Minute lang nichts. Dann hat er den Befehl zurückgenommen. Schriftlich. | Nothing, for a minute. Then he withdrew the order. In writing.

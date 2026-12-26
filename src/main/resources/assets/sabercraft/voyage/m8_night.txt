@@ -129,7 +129,7 @@ $m8.land.2 = Es ist auf dem oberen Feld. Und jemand macht gerade am Kontrollpunk
 == m8.gatehouse
 ~: Hinter dem Feld stehen sie in drei Reihen und klopfen. Davor steht Denn mit dem Schlüssel. Er hält ihn, als wäre er heiß.
 | Behind the field they're standing three deep, knocking. In front of it stands Denn with the key. He's holding it as if it were hot.
-m8.officer: Das Tor bleibt zu, Corporal. Bis das Shuttle ausgeladen ist. | The gate stays shut, Corporal. Until the shuttle's unloaded.
+m8.officer: Das Tor bleibt zu, Korporal. Bis das Shuttle ausgeladen ist. | The gate stays shut, Corporal. Until the shuttle's unloaded.
 denn: Da draußen steht meine Lehrerin, Sir. | My teacher's out there, sir.
 m8.officer: Dann wird sie wissen, was Warten heißt. | Then she'll know what waiting means.
 * Denn. | Denn.

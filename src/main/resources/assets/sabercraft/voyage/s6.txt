@@ -24,7 +24,7 @@ $goal.s6.bucket = Einer der Eimer stand vorhin woanders. | One of the buckets wa
 $goal.s6.shell = Es braucht ein neues Haus. | It needs a new house.
 $goal.s6.listen = Irgendwo in der Stadt piept etwas. | Something is beeping somewhere in town.
 $goal.s6.corner = Es ruft. Mach, dass es aufhört. | It's calling. Make it stop.
-$goal.s6.client = Gefreiter Aro bezahlt in Kantinenmarken. | Corporal Aro pays in canteen tokens.
+$goal.s6.client = Korporal Aro bezahlt in Kantinenmarken. | Corporal Aro pays in canteen tokens.
 $goal.s6.fifth = Hesk hat noch einen fünften Zettel. | Hesk has a fifth sheet.
 
 $who.vesko = Vesko | Vesko
@@ -341,7 +341,7 @@ $s6.d.calls = 7-K an Leitstelle. Bericht folgt. 7-K an Leitstelle. | 7-K to cont
 $s6.d.called = Auf der Straße rennen Stiefel. | Boots are running in the street.
 $s6.d.nobody = Es ruft und ruft. Niemand nimmt ab. | It calls and calls. Nobody answers.
 $s6.d.broken = Es liegt still. Nur der Speicher blinkt noch. | It lies still. Only the memory is still blinking.
-$s6.d.last = Gefreiter Aro, D., öffnet Schranke ohne Papiere. Nicht gemeldet. Sender ... überhitzt. | Corporal Aro, D., raises barrier without papers. Not reported. Transmitter ... overheated.
+$s6.d.last = Korporal Aro, D., öffnet Schranke ohne Papiere. Nicht gemeldet. Sender ... überhitzt. | Corporal Aro, D., raises barrier without papers. Not reported. Transmitter ... overheated.
 $s6.d.pulled = Der Sender ist warm und passt in eine Hand. | The transmitter is warm and fits in one hand.
 
 == s6.probe
@@ -349,7 +349,7 @@ $s6.d.pulled = Der Sender ist warm und passt in eine Hand. | The transmitter is 
 s6.probe: Einheit 7-K. Auftrag: beobachten. Dauer: bis auf Widerruf. Widerruf: nicht eingegangen. | Unit 7-K. Mission: observe. Duration: until recalled. Recall: not received.
 * Was hast du gemeldet? | What have you reported?
 * Über wen? | About whom?
-s6.probe: Zuletzt: Gefreiter Aro, D. Öffnet Schranke ohne Papiere. Frau, zwei Kinder, ein Käfig mit Huhn. Uhrzeit: 23 Uhr 09. | Most recent: Corporal Aro, D. Raises barrier without papers. Woman, two children, one cage containing chicken. Time: 23:09.
+s6.probe: Zuletzt: Korporal Aro, D. Öffnet Schranke ohne Papiere. Frau, zwei Kinder, ein Käfig mit Huhn. Uhrzeit: 23 Uhr 09. | Most recent: Corporal Aro, D. Raises barrier without papers. Woman, two children, one cage containing chicken. Time: 23:09.
 * Hast du das gesendet? | Did you send that?
 s6.probe: Nein. Sender überhitzt. | No. Transmitter overheated.
 * Und davor? | And before that?

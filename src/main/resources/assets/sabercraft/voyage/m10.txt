@@ -97,7 +97,7 @@ dax: Hab ich noch nie probiert. | Never tried it.
 dax: Hau schon ab. Je eher du weg bist, desto eher kann ich mich beschweren. | Go on, clear off. The sooner you've gone, the sooner I can start complaining.
 
 == m10.kestrel
-~: Sie verteilt Comlinks, die in einer Stunde nicht mehr funktionieren werden, und weiß es. | She's handing out comlinks that will stop working in an hour, and she knows it.
+~: Sie verteilt Komlinks, die in einer Stunde nicht mehr funktionieren werden, und weiß es. | She's handing out comlinks that will stop working in an hour, and she knows it.
 kestrel: Wir bringen dich bis zum Lift und halten ihn. Weiter kommt keiner von uns. | We'll take you as far as the lift and hold it. None of us gets any further than that.
 * Warum nicht? | Why not?
 * Bis zum Lift reicht. | The lift will do. -> do
