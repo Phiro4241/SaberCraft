@@ -111,7 +111,7 @@ final class PlanetFloats {
 				}
 
 				for (Placed other : near) {
-					if (other != p && together(p.prop, other.prop) && meet(p.box, other.box, TOUCH) && (touch(p.points, other.quads, other.box) || touch(other.points, p.quads, p.box))) {
+					if (other != p && together(p.prop, other.prop) && meet(p.box, other.box, TOUCH) && touch(p.quads, p.box, other.quads, other.box)) {
 						p.touches.add(other);
 					}
 				}
@@ -222,16 +222,16 @@ final class PlanetFloats {
 						for (Placed other : this.around(box)) {
 							if (other.held && !own.contains(other) && together(prop, other.prop) && meet(box, other.box, 0.0)) {
 								if (moved == null) {
-									moved = new float[q.length];
+									moved = new float[p.quads.length];
 
-									for (int i = 0; i < q.length; i += 3) {
-										moved[i] = (float) (q[i] + dx * by);
-										moved[i + 1] = (float) (q[i + 1] + dy * by);
-										moved[i + 2] = (float) (q[i + 2] + dz * by);
+									for (int i = 0; i < moved.length; i += 3) {
+										moved[i] = (float) (p.quads[i] + dx * by);
+										moved[i + 1] = (float) (p.quads[i + 1] + dy * by);
+										moved[i + 2] = (float) (p.quads[i + 2] + dz * by);
 									}
 								}
 
-								if (touch(moved, other.quads, other.box)) {
+								if (touch(moved, box, other.quads, other.box)) {
 									return by;
 								}
 							}
@@ -348,6 +348,88 @@ final class PlanetFloats {
 		}
 
 		return 0;
+	}
+
+	/** Which parts of the models are loose wherever they stand ({@code --loose}): by kind of prop, where in the model, and how far from the rest of it. */
+	static int loose(String out) throws java.io.IOException {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		Scene scene = new Scene(map, map.allProps().stream().flatMap(List::stream).toList());
+		Map<String, Map<String, List<Placed>>> told = new TreeMap<>();
+
+		for (Placed p : scene.all) {
+			if (!p.held && scene.byProp.get(p.prop).stream().anyMatch(o -> o.held)) {
+				double[] b = pieces(p.prop).get(p.number).box;
+				String where = String.format(Locale.ROOT, "%5.2f..%5.2f  %5.2f..%5.2f  %5.2f..%5.2f", b[0], b[3], b[1], b[4], b[2], b[5]);
+				told.computeIfAbsent(p.prop.type().id, k -> new TreeMap<>()).computeIfAbsent(where, k -> new ArrayList<>()).add(p);
+			}
+		}
+
+		try (PrintStream file = new PrintStream(out, java.nio.charset.StandardCharsets.UTF_8)) {
+			told.forEach((id, list) -> {
+				file.printf("== %s: %d places%n", id, list.values().stream().flatMap(List::stream).map(p -> p.prop).distinct().count());
+				list.forEach((where, places) -> {
+					Placed p = places.getFirst();
+					List<Piece> pieces = pieces(p.prop);
+					Piece own = pieces.get(p.number);
+					double least = 99;
+					int next = -1;
+
+					for (int i = 0; i < pieces.size(); i++) {
+						if (i != p.number) {
+							double far = far(own, pieces.get(i));
+
+							if (far < least) {
+								least = far;
+								next = i;
+							}
+						}
+					}
+
+					double[] n = next < 0 ? new double[6] : pieces.get(next).box;
+					file.printf(Locale.ROOT, "   %3dx  %s   %d quads, piece %d of %d, %.3f from piece %d (%.2f..%.2f %.2f..%.2f %.2f..%.2f)  e.g. v%d at %.2f %.2f %.2f%n", places.size(), where, own.quads.length / 12, p.number + 1,
+							pieces.size(), least, next + 1, n[0], n[3], n[1], n[4], n[2], n[5], p.prop.variant(), p.prop.x(), p.prop.y(), p.prop.z());
+				});
+			});
+		}
+
+		System.out.println(told.size() + " models with loose parts");
+		return 0;
+	}
+
+	private static double far(Piece a, Piece b) {
+		double least = 99 * 99;
+
+		for (int i = 0; i < a.points.length; i += 3) {
+			for (int q = 0; q < b.quads.length; q += 12) {
+				least = Math.min(least, toQuad(a.points[i], a.points[i + 1], a.points[i + 2], b.quads, q));
+			}
+		}
+
+		for (int i = 0; i < b.points.length; i += 3) {
+			for (int q = 0; q < a.quads.length; q += 12) {
+				least = Math.min(least, toQuad(b.points[i], b.points[i + 1], b.points[i + 2], a.quads, q));
+			}
+		}
+
+		return Math.sqrt(least);
+	}
+
+	/** The quads of a model that hang together with nothing that stands on the ground or is its greatest part (in the order they are drawn): for a picture. */
+	static List<float[]> loose(String id, int variant) {
+		List<Piece> pieces = MODELS.computeIfAbsent(id + ":" + variant, key -> split(quads(id, variant)));
+		List<float[]> out = new ArrayList<>();
+		Piece greatest = pieces.stream().max(java.util.Comparator.comparingInt(p -> p.quads.length)).orElse(null);
+
+		for (Piece p : pieces) {
+			if (p != greatest && p.box[1] > TOUCH) {
+				for (int q = 0; q < p.quads.length; q += 12) {
+					out.add(Arrays.copyOfRange(p.quads, q, q + 12));
+				}
+			}
+		}
+
+		return out;
 	}
 
 	// --- Settling ----------------------------------------------------------------------------------------------------
@@ -495,31 +577,33 @@ final class PlanetFloats {
 	// --- Models ------------------------------------------------------------------------------------------------------
 
 	private static List<Piece> pieces(OsmaraMap.Prop prop) {
-		return MODELS.computeIfAbsent(prop.type().id + ":" + prop.variant(), key -> {
-			PropModels.Model model = PropModels.of(prop.type().id);
-			List<float[]> quads = new ArrayList<>();
+		return MODELS.computeIfAbsent(prop.type().id + ":" + prop.variant(), key -> split(quads(prop.type().id, prop.variant())));
+	}
 
-			if (model != null) {
-				model.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
-					if (layer == MeshBuilder.Layer.LIGHT || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.GLOW) {
-						// (Light and pictures of light may be in the air.)
-						return;
-					}
+	private static List<float[]> quads(String id, int variant) {
+		PropModels.Model model = PropModels.of(id);
+		List<float[]> quads = new ArrayList<>();
 
-					float[] q = new float[12];
+		if (model != null) {
+			model.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+				if (layer == MeshBuilder.Layer.LIGHT || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.GLOW) {
+					// (Light and pictures of light may be in the air.)
+					return;
+				}
 
-					for (int i = 0; i < 4; i++) {
-						q[i * 3] = p[i * 5];
-						q[i * 3 + 1] = p[i * 5 + 1];
-						q[i * 3 + 2] = p[i * 5 + 2];
-					}
+				float[] q = new float[12];
 
-					quads.add(q);
-				}), prop.variant());
-			}
+				for (int i = 0; i < 4; i++) {
+					q[i * 3] = p[i * 5];
+					q[i * 3 + 1] = p[i * 5 + 1];
+					q[i * 3 + 2] = p[i * 5 + 2];
+				}
 
-			return split(quads);
-		});
+				quads.add(q);
+			}), variant);
+		}
+
+		return quads;
 	}
 
 	private static List<Piece> split(List<float[]> quads) {
@@ -530,7 +614,7 @@ final class PlanetFloats {
 
 		for (int i = 0; i < n; i++) {
 			root[i] = i;
-			points[i] = points(quads.get(i), 0.12, 14);
+			points[i] = points(quads.get(i), 0.12, 60);
 			boxes[i] = box(quads.get(i));
 		}
 
@@ -544,7 +628,7 @@ final class PlanetFloats {
 			for (int b = a + 1; b < n && boxes[order[b]][0] <= boxes[i][3] + TOUCH; b++) {
 				int j = order[b];
 
-				if (find(root, i) != find(root, j) && meet(boxes[i], boxes[j], TOUCH) && (touch(points[i], quads.get(j), boxes[j]) || touch(points[j], quads.get(i), boxes[i]))) {
+				if (find(root, i) != find(root, j) && meet(boxes[i], boxes[j], TOUCH) && quads(quads.get(i), 0, quads.get(j), 0)) {
 					root[find(root, i)] = find(root, j);
 				}
 			}
@@ -629,24 +713,141 @@ final class PlanetFloats {
 		return box;
 	}
 
-	private static boolean touch(float[] points, float[] quads, double[] box) {
-		for (int i = 0; i < points.length; i += 3) {
-			float x = points[i];
-			float y = points[i + 1];
-			float z = points[i + 2];
+	/** Whether two sets of quads come closer to each other than {@link #TOUCH}: exactly, so that thin rods that cross each other count too. */
+	private static boolean touch(float[] a, double[] boxA, float[] b, double[] boxB) {
+		int[] near = near(b, boxA);
 
-			if (x < box[0] - TOUCH || x > box[3] + TOUCH || y < box[1] - TOUCH || y > box[4] + TOUCH || z < box[2] - TOUCH || z > box[5] + TOUCH) {
-				continue;
-			}
-
-			for (int q = 0; q < quads.length; q += 12) {
-				if (triangle(x, y, z, quads, q, q + 3, q + 6) < TOUCH * TOUCH || triangle(x, y, z, quads, q, q + 6, q + 9) < TOUCH * TOUCH) {
+		for (int i : near(a, boxB)) {
+			for (int j : near) {
+				if (quads(a, i, b, j)) {
 					return true;
 				}
 			}
 		}
 
 		return false;
+	}
+
+	/** The quads that come near a box. */
+	private static int[] near(float[] quads, double[] box) {
+		int[] out = new int[quads.length / 12];
+		int count = 0;
+
+		for (int q = 0; q < quads.length; q += 12) {
+			boolean in = true;
+
+			for (int k = 0; k < 3 && in; k++) {
+				in = Math.min(Math.min(quads[q + k], quads[q + 3 + k]), Math.min(quads[q + 6 + k], quads[q + 9 + k])) <= box[3 + k] + TOUCH
+						&& Math.max(Math.max(quads[q + k], quads[q + 3 + k]), Math.max(quads[q + 6 + k], quads[q + 9 + k])) >= box[k] - TOUCH;
+			}
+
+			if (in) {
+				out[count++] = q;
+			}
+		}
+
+		return Arrays.copyOf(out, count);
+	}
+
+	/** Whether two quads touch: their corners, their edges, or one goes through the other. */
+	private static boolean quads(float[] a, int i, float[] b, int j) {
+		for (int k = 0; k < 3; k++) {
+			float a0 = Math.min(Math.min(a[i + k], a[i + 3 + k]), Math.min(a[i + 6 + k], a[i + 9 + k]));
+			float a1 = Math.max(Math.max(a[i + k], a[i + 3 + k]), Math.max(a[i + 6 + k], a[i + 9 + k]));
+			float b0 = Math.min(Math.min(b[j + k], b[j + 3 + k]), Math.min(b[j + 6 + k], b[j + 9 + k]));
+			float b1 = Math.max(Math.max(b[j + k], b[j + 3 + k]), Math.max(b[j + 6 + k], b[j + 9 + k]));
+
+			if (a0 > b1 + TOUCH || b0 > a1 + TOUCH) {
+				return false;
+			}
+		}
+
+		for (int c = 0; c < 12; c += 3) {
+			if (toQuad(a[i + c], a[i + c + 1], a[i + c + 2], b, j) < TOUCH * TOUCH || toQuad(b[j + c], b[j + c + 1], b[j + c + 2], a, i) < TOUCH * TOUCH) {
+				return true;
+			}
+		}
+
+		for (int c = 0; c < 12; c += 3) {
+			int d = (c + 3) % 12;
+
+			for (int e = 0; e < 12; e += 3) {
+				if (edges(a, i + c, i + d, b, j + e, j + (e + 3) % 12) < TOUCH * TOUCH) {
+					return true;
+				}
+			}
+
+			if (through(a, i + c, i + d, b, j, j + 3, j + 6) || through(a, i + c, i + d, b, j, j + 6, j + 9) || through(b, j + c, j + d, a, i, i + 3, i + 6) || through(b, j + c, j + d, a, i, i + 6, i + 9)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static double toQuad(double x, double y, double z, float[] q, int at) {
+		return Math.min(triangle(x, y, z, q, at, at + 3, at + 6), triangle(x, y, z, q, at, at + 6, at + 9));
+	}
+
+	/** How far (squared) two edges are from each other. */
+	private static double edges(float[] a, int p, int q, float[] b, int r, int s) {
+		double ux = a[q] - a[p];
+		double uy = a[q + 1] - a[p + 1];
+		double uz = a[q + 2] - a[p + 2];
+		double vx = b[s] - b[r];
+		double vy = b[s + 1] - b[r + 1];
+		double vz = b[s + 2] - b[r + 2];
+		double wx = a[p] - b[r];
+		double wy = a[p + 1] - b[r + 1];
+		double wz = a[p + 2] - b[r + 2];
+		double uu = square(ux, uy, uz);
+		double vv = square(vx, vy, vz);
+		double uv = ux * vx + uy * vy + uz * vz;
+		double uw = ux * wx + uy * wy + uz * wz;
+		double vw = vx * wx + vy * wy + vz * wz;
+		double d = uu * vv - uv * uv;
+
+		if (uu < 1e-12 || vv < 1e-12 || d < 1e-12) {
+			// (Points, and edges side by side: their corners tell.)
+			return 99;
+		}
+
+		double m = Math.clamp((uv * vw - vv * uw) / d, 0.0, 1.0);
+		double n = Math.clamp((uv * m + vw) / vv, 0.0, 1.0);
+		m = Math.clamp((uv * n - uw) / uu, 0.0, 1.0);
+		return square(wx + ux * m - vx * n, wy + uy * m - vy * n, wz + uz * m - vz * n);
+	}
+
+	/** Whether an edge goes through a triangle. */
+	private static boolean through(float[] e, int p, int q, float[] v, int a, int b, int c) {
+		double dx = e[q] - e[p];
+		double dy = e[q + 1] - e[p + 1];
+		double dz = e[q + 2] - e[p + 2];
+		double e1x = v[b] - v[a];
+		double e1y = v[b + 1] - v[a + 1];
+		double e1z = v[b + 2] - v[a + 2];
+		double e2x = v[c] - v[a];
+		double e2y = v[c + 1] - v[a + 1];
+		double e2z = v[c + 2] - v[a + 2];
+		double hx = dy * e2z - dz * e2y;
+		double hy = dz * e2x - dx * e2z;
+		double hz = dx * e2y - dy * e2x;
+		double det = e1x * hx + e1y * hy + e1z * hz;
+
+		if (Math.abs(det) < 1e-12) {
+			return false;
+		}
+
+		double sx = e[p] - v[a];
+		double sy = e[p + 1] - v[a + 1];
+		double sz = e[p + 2] - v[a + 2];
+		double m = (sx * hx + sy * hy + sz * hz) / det;
+		double qx = sy * e1z - sz * e1y;
+		double qy = sz * e1x - sx * e1z;
+		double qz = sx * e1y - sy * e1x;
+		double n = (dx * qx + dy * qy + dz * qz) / det;
+		double t = (e2x * qx + e2y * qy + e2z * qz) / det;
+		return m >= 0 && n >= 0 && m + n <= 1 && t >= 0 && t <= 1;
 	}
 
 	/** How far (squared) a point is from a triangle. */

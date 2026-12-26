@@ -56,6 +56,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --check                                builds everything, reports, looks for faults
  * --settle out.txt left.txt              measures how far things have to move until they touch what they stand on or hang from (with -Dsabercraft.unsettled=true;
  *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
+ * --loose out.txt                        which parts of the models hang together with nothing, by model
+ * --mark-loose                           paints such parts magenta in the pictures of props after it
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * </pre>
  */
@@ -68,6 +70,9 @@ public final class PlanetPreview {
 	private static boolean fog = true;
 	private static double tilt = 0.55;
 	private static double zoom = 1.0;
+	private static boolean markLoose;
+	/** The quads of the prop being drawn that hang together with nothing. */
+	private static List<float[]> loose = List.of();
 	private static double @Nullable [] air;
 	/** The overlays shown (without --show: none, but all their props where an anchor stands). */
 	private static @Nullable List<String> shown;
@@ -153,7 +158,9 @@ public final class PlanetPreview {
 					}
 
 					int variant = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+					loose = markLoose ? PlanetFloats.loose(parts[0], variant) : List.of();
 					sheet(b -> model.draw(b, variant), args[++i]);
+					loose = List.of();
 					done(args[i], start);
 				}
 				case "--model" -> {
@@ -216,6 +223,8 @@ public final class PlanetPreview {
 				}
 				case "--check" -> code = PlanetCheck.run();
 				case "--settle" -> code = PlanetFloats.settle(args[++i], args[++i]);
+				case "--loose" -> code = PlanetFloats.loose(args[++i]);
+				case "--mark-loose" -> markLoose = true;
 				case "--floats" -> {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
@@ -473,7 +482,8 @@ public final class PlanetPreview {
 
 			for (BlockQuads.Quad quad : list) {
 				float shade = quad.bright ? 1.0F : shade(quad);
-				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright, !quad.shade);
+				boolean marked = !loose.isEmpty() && loose.stream().anyMatch(q -> Arrays.equals(q, quad.xyz));
+				raster.quad(quad.xyz, quad.uv, marked ? quads.texture("minecraft:block/magenta_concrete") : quad.texture, marked ? 0xFFFFFF : quad.tint, new float[] {shade, shade, shade, shade}, quad.bright || marked, !quad.shade);
 			}
 
 			int[] pixels = raster.finish();
