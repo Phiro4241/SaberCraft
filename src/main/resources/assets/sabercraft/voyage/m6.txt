@@ -219,7 +219,7 @@ sefa: Trockene Füße. | Dry feet.
 sefa: Ich bin noch da. Ich bin immer noch da. | I'm still here. I'm always still here.
 
 == m6.sefa.late
-~: Sefa sitzt auf dem Prellstein neben dem Tor. Das Buch liegt offen auf ihren Knien. | Sefa is sitting on the kerbstone by the gate. The book lies open on her knees.
+~: Sefa sitzt auf der Böschung neben dem Tor. Das Buch liegt offen auf ihren Knien. | Sefa is sitting on the bank by the gate. The book lies open on her knees.
 sefa: Und? | Well?
 * Sie war es. | It was her.
 * Sie können die Zeile zumachen. | You can close the line. -> close

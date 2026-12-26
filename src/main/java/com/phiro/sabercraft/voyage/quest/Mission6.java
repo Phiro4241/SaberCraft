@@ -360,7 +360,8 @@ public final class Mission6 {
 	private static void home(VoyageSession s) {
 		House.now(s);
 		Lamp.late(s);
-		s.cast("sefa", Where.of("oldquay.gate.out").plus(2.0, 0.0, 1.8).facing(160.0F)).pose(Actor.Pose.SIT).act("").hold("book");
+		// (On the bank, her feet on the street.)
+		s.cast("sefa", Where.map(290.15, 83.7, 322.5, 100.0F)).pose(Actor.Pose.SIT).act("").hold("book");
 		s.cast("dax", Where.map(314.6, 80.6, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
 		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
 		Supper.late(s);
