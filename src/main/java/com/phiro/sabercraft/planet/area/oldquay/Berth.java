@@ -404,6 +404,6 @@ final class Berth {
 		c.prop("nest", 364.4, F, 363.8, 0, 1);
 		c.prop("buoys_hung", 366.5, F - 3, 362.5, -90, 1);
 		c.mark("find.oldquay.5", 364.5, F, 362.6, 90);
-		c.mark("leap.oldquay.leap2", 363.9, F, 362.9, -90);
+		c.mark("leap.oldquay.leap2", 364.3, F, 362.9, -90);
 	}
 }
