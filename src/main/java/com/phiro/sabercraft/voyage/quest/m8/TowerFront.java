@@ -98,6 +98,44 @@ final class TowerFront {
 		});
 	}
 
+	/** As long as somebody carries one of their own charges through the air, none of them shoots at it. */
+	private static void carried(VoyageSession s) {
+		boolean carries = false;
+
+		for (Charge charge : charges(s)) {
+			Movable movable = Force.movable(s, "m8.charge." + charge.id);
+			carries |= movable != null && movable.held() && !s.has("tmp.m8.gone." + charge.id);
+		}
+
+		if (carries) {
+			Fights.truce(s, 16);
+		}
+
+		if (carries != s.has("tmp.m8.carries")) {
+			s.set("tmp.m8.carries", carries);
+			int said = s.count("tmp.m8.shouts");
+			Actor one = shouts(s);
+
+			if (one != null && said < 2 && (carries || said == 1)) {
+				s.add("tmp.m8.shouts", 1);
+				s.overhear(one.key, carries ? "m8.tower.ours" : "m8.tower.now");
+			}
+		}
+	}
+
+	/** One of them who is on his feet. */
+	private static @Nullable Actor shouts(VoyageSession s) {
+		for (int i = 1; i <= 5; i++) {
+			Actor one = s.actor("m8.t.w" + i);
+
+			if (one != null && !one.down()) {
+				return one;
+			}
+		}
+
+		return null;
+	}
+
 	private static void drowned(VoyageSession s, Charge charge) {
 		if (s.has("tmp.m8.gone." + charge.id)) {
 			return;
@@ -164,6 +202,8 @@ final class TowerFront {
 		if (all && !s.has("tmp.m8.quiet")) {
 			s.set("tmp.m8.quiet");
 		}
+
+		carried(s);
 
 		Actor vosk = s.actor("m8.vosk");
 
