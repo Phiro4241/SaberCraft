@@ -157,6 +157,7 @@ public final class HudArt {
 
 		float h = 20.0F + rows.size() * 10.0F;
 		float y = Math.round(ink.height / 3.0F);
+		taken(0.0F, y - 2.0F, 34.0F + w, y + h + 2.0F);
 		float slow = 1.0F - (1.0F - in) * (1.0F - in);
 		ink.push().move((slow - 1.0F) * 34.0F, 0.0F).pale(in);
 		breath(ink, 0.0F, y, 30.0F + w + 34.0F, y + h, 0.68F, false);
@@ -286,10 +287,23 @@ public final class HudArt {
 
 	/** Where words over heads stand already in this picture. */
 	private static final List<float[]> SAID = new ArrayList<>();
+	/** Where low lines and notices stand: words over heads keep off them (in the picture after). */
+	private static final List<float[]> TAKEN = new ArrayList<>();
 
 	/** A new picture: nobody has said anything in it yet. */
 	public static void hush() {
 		SAID.clear();
+		SAID.addAll(TAKEN);
+		TAKEN.clear();
+	}
+
+	private static void taken(float left, float top, float right, float foot) {
+		if (TAKEN.size() > 8) {
+			// (Nobody has asked for them: a picture without words over heads.)
+			TAKEN.clear();
+		}
+
+		TAKEN.add(new float[] {left, top, right, foot});
 	}
 
 	/** What someone near says, over their head ({@code y}: the lower edge). */
@@ -341,6 +355,9 @@ public final class HudArt {
 		ink.push().move(0.0F, -lift);
 		SheetHud.thought(ink, words, in);
 		ink.pop();
+		float half = SheetHud.wide(ink, words) / 2.0F + 6.0F;
+		float top = SheetHud.top(ink, words) - lift;
+		taken(ink.width / 2.0F - half, top, ink.width / 2.0F + half, top + SheetHud.high(ink, words) - 7.0F);
 	}
 
 	/** An answer one may give. */

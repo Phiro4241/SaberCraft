@@ -110,6 +110,17 @@ public final class SheetHud implements HudElement {
 		return ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT).size() * 10.0F + 16.0F;
 	}
 
+	/** How wide such a line is, at its longest row. */
+	static float wide(Ink ink, String words) {
+		float w = 0.0F;
+
+		for (String row : ink.split(words, Math.min(320.0F, ink.width * 0.74F), Ink.TEXT)) {
+			w = Math.max(w, ink.width(row, Ink.TEXT));
+		}
+
+		return w;
+	}
+
 	/** Where such a line begins, at the top. */
 	public static float top(Ink ink, String words) {
 		return ink.height - 53.0F - high(ink, words) - raise;
@@ -119,12 +130,7 @@ public final class SheetHud implements HudElement {
 	static void thought(Ink ink, String words, float in) {
 		float wide = Math.min(320.0F, ink.width * 0.74F);
 		List<String> rows = ink.split(words, wide, Ink.TEXT);
-		float w = 0.0F;
-
-		for (String row : rows) {
-			w = Math.max(w, ink.width(row, Ink.TEXT));
-		}
-
+		float w = wide(ink, words);
 		float h = rows.size() * 10.0F;
 		float cx = ink.width / 2.0F;
 		float y = ink.height - 64.0F - h - raise;
