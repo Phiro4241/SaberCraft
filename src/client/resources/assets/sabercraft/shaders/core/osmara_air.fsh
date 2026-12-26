@@ -451,6 +451,13 @@ void main() {
 			float t0 = lift > high ? (lift - high) / -way.y : 0.0;
 			float t1 = way.y < -0.0005 ? (lift - low) / -way.y : 70.0;
 			t1 = min(t1, t0 + 420.0);
+			bool close = lift < high;
+
+			if (close) {
+				// (Just over the billows: what stands nearby decides how far it has to look.)
+				t1 = min(t1, end - begin);
+			}
+
 			calm = 1.0 / (1.0 + pow(t0 / 230.0, 2.0));
 
 			if (begin + t0 < end) {
@@ -459,7 +466,8 @@ void main() {
 				bool hit = false;
 
 				for (int i = 1; i <= 9; i++) {
-					float t = mix(t0, t1, (float(i) - 0.6 + 0.6 * rough) / 9.0);
+					float f = (float(i) - 0.6 + 0.6 * rough) / 9.0;
+					float t = mix(t0, t1, close ? f * f : f);
 					vec3 p = start + way * t;
 					float gap = p.y - Sea.x - surface(p.xz, log2(1.0 + t * 0.012), calm);
 
