@@ -31,7 +31,7 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
  * door frame; in the evening supper aboard, something that was recorded, and the pages at the end.
  */
 public final class Morning {
-	private static final Where FOOT = Where.map(341.4, 66.0, 291.4, -82.0F);
+	private static final Where FOOT = Where.map(341.4, 66.0, 291.4, -108.0F);
 	private static final String STILL = "tmp.m10.evening";
 
 	private Morning() {
