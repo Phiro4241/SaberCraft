@@ -225,8 +225,8 @@ public final class Mission4 {
 					Actor hale = s.cast("hale", Where.map(380.6, 106.0, 113.4, -90.0F));
 					Actor stroud = s.cast("stroud", "fort.yard.boss");
 					stroud.act("lookout");
-					s.walk(hale, Where.map(398.6, 106.0, 112.8, -90.0F), 1.6, () -> s.set("tmp.there"));
-					s.after(100, () -> s.walk(stroud, Where.map(400.8, 106.0, 112.0, 90.0F), 1.7, () -> s.set("tmp.came")));
+					s.walk(hale, Where.map(404.2, 106.0, 114.0, -120.0F), 1.6, () -> s.set("tmp.there"));
+					s.after(150, () -> s.walk(stroud, Where.map(406.4, 106.0, 112.4, 90.0F), 1.7, () -> s.set("tmp.came")));
 				})
 				.tick(s -> {
 					Ways.beside(s);
@@ -239,7 +239,7 @@ public final class Mission4 {
 				.until(s -> false);
 
 		quest.stage("down")
-				.at(s -> Where.map(398.0, 106.0, 111.6, -70.0F))
+				.at(s -> Where.map(402.2, 106.0, 112.8, -80.0F))
 				.held()
 				.hour(19.3, true).weather(0.3F)
 				.music("music.voyage_fort")
@@ -248,9 +248,9 @@ public final class Mission4 {
 					Garrison.yard(s);
 					Ways.bound(s);
 					s.cast("g.coffee", "storm:7", Where.of("fort.cells")).act("sleep");
-					Actor hale = s.cast("hale", Where.map(399.4, 106.0, 112.4, -90.0F));
+					Actor hale = s.cast("hale", Where.map(404.2, 106.0, 114.0, -90.0F));
 					s.walk(hale, Where.map(420.8, 99.0, 111.6, 90.0F), 1.8, () -> s.set("tmp.there"));
-					Actor stroud = s.cast("stroud", Where.map(400.8, 106.0, 112.0, 90.0F));
+					Actor stroud = s.cast("stroud", Where.map(406.4, 106.0, 112.4, 90.0F));
 					s.walk("stroud", "fort.patrol.a.1", 1.2, () -> s.walk(stroud, Where.of("fort.patrol.a.2"), 1.2, null));
 				})
 				.tick(s -> {

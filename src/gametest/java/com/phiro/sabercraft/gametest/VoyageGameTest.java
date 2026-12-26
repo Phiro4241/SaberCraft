@@ -19,9 +19,14 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 
 /**
  * Phase 34: plays the scripts under {@code assets/sabercraft-gametest/play} (see {@link VoyagePlay}).
- * {@code VOYAGE_PLAY} plays others instead: names of them, a file, or the commands themselves.
+ * Together they play all of chapter 2 in every way it can go, which takes hours, so without being
+ * asked it plays a short choice of them, {@link #SHORT}. {@code VOYAGE_PLAY} plays others instead:
+ * {@code all}, names of them, a file, or the commands themselves.
  */
 public class VoyageGameTest implements FabricClientGameTest {
+	/** The menu's chapters, a mission from its first to its last stage with its boss, a side quest's end, and the ways of the town. */
+	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay");
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		int distance = Integer.parseInt(System.getenv().getOrDefault("PLANET_DISTANCE", "10"));
@@ -62,7 +67,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 		Path folder = FabricLoader.getInstance().getModContainer("sabercraft-gametest").orElseThrow().findPath("assets/sabercraft-gametest/play").orElse(null);
 
 		try {
-			if (wanted.isEmpty()) {
+			if (wanted.equals("all")) {
 				try (Stream<Path> files = Files.list(folder)) {
 					for (Path file : files.sorted().toList()) {
 						scripts.add(new String[] {file.getFileName().toString().replace(".play", ""), Files.readString(file, StandardCharsets.UTF_8)});
@@ -71,7 +76,7 @@ public class VoyageGameTest implements FabricClientGameTest {
 			} else if (wanted.contains(" ") || wanted.contains("\n")) {
 				scripts.add(new String[] {"inline", wanted});
 			} else {
-				for (String name : wanted.split(",")) {
+				for (String name : wanted.isEmpty() ? SHORT : List.of(wanted.split(","))) {
 					Path file = name.contains("/") ? Path.of(name) : folder.resolve(name + ".play");
 					scripts.add(new String[] {file.getFileName().toString().replace(".play", ""), Files.readString(file, StandardCharsets.UTF_8)});
 				}

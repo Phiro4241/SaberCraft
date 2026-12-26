@@ -25,7 +25,7 @@ release; wait 20; shot m4_store
 die; wait 20; expect at:m4.inside
 tp fort.cells.stair; wait 10; tp fort.cell.1.door
 until at:m4.cells 10
-draw; bot 40 tmp.cleared.under; draw off
+draw; win 60 tmp.cleared.under; draw off
 by m4.code 1.2; use m4.code; wait 10; through 2; wait 40; use m4.code; wait 10; through 1; expect m4.code
 tp fort.cell.1.door; wait 10; use m4.cell.1; wait 20; shot m4_cell; through 2 1 1; expect m4.freed.wim
 tp fort.cell.2.door; wait 10; use m4.cell.2; wait 20; through 1 1 3 1; expect m4.freed.jesk
@@ -52,7 +52,7 @@ quit; wait 40; again; expect at:m4.after
 wait 20; by stroud 2.4 0; talk stroud; shot m4_after; through 3
 until at:m4.gate 10
 wait 80; shot m4_gate
-tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; bot 60 tmp.cleared.door; tally
+tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; win 60 tmp.cleared.door; tally
 by m4.lever 1.3; look fort.switch.gate; shot m4_lever; use m4.lever
 until at:m4.saved 20
 wait 10; skip

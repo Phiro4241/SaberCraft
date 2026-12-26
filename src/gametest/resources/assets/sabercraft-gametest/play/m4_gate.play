@@ -11,7 +11,7 @@ at 374 ~105 118.6 -110 0; wait 100; at 376.6 106 113.4 -90 0
 heard 20; shot m4c_sergeant; through 2 1 1
 expect m4.word
 until at:m4.meet 10
-wait 60; at 396.4 106 112.6 -90 0; heard 30; shot m4c_meet; through 1 1
+wait 60; at 401.8 106 113 -90 0; heard 30; shot m4c_meet; through 1 1
 until at:m4.down 10
 # looks round for a while: he waits; then beside him again
 wait 400; expect at:m4.down; heard 60 hale; shot m4c_down; through 1 1
@@ -33,7 +33,7 @@ wait 20; by stroud 2.4 0; talk stroud; through 2
 until at:m4.gate 10
 # stands there and cannot decide
 wait 1800; expect at:m4.gate; wait 60
-tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; bot 90 tmp.cleared.door; tally
+tp fort.guardroom; wait 30; tp fort.control -1 0 -2; draw; win 90 tmp.cleared.door; tally
 by m4.lever 1.3; use m4.lever
 until at:m4.saved 20
 wait 10; skip

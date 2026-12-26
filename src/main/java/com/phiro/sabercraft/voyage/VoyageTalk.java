@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -14,6 +15,9 @@ final class VoyageTalk {
 	private static final int CIRCLES = 200;
 	/** Whoever is further away than that does not take part. */
 	private static final double REACH = 24.0;
+	/** How far round a head comes on its neck, and somebody on their seat, in degrees. */
+	private static final float NECK = 70.0F;
+	private static final float SEAT = 75.0F;
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
@@ -68,6 +72,15 @@ final class VoyageTalk {
 				if (actor.pose == Actor.Pose.STAND && actor.attentive) {
 					actor.remember("talk.yaw", actor.yaw);
 					actor.lookAt(feet.add(0.0, 1.6, 0.0), 180.0F, true);
+				} else if (actor.pose == Actor.Pose.SIT && actor.attentive) {
+					// (Spoken to from behind: round on the seat as far as the head alone does not come.)
+					float round = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(actor.pos().x - feet.x, feet.z - actor.pos().z)) - actor.yaw);
+					float body = Math.clamp(Math.abs(round) - NECK, 0.0F, SEAT) * Math.signum(round);
+
+					if (body != 0.0F) {
+						actor.remember("talk.yaw", actor.yaw);
+						actor.remember("talk.seat", actor.yaw + body);
+					}
 				}
 			}
 		}
@@ -80,6 +93,10 @@ final class VoyageTalk {
 			Actor actor = this.session.actor(key);
 
 			if (this.near(actor) && !actor.down() && actor.attentive) {
+				if (actor.memory.containsKey("talk.seat")) {
+					actor.yaw = Mth.approachDegrees(actor.yaw, (float) actor.memory("talk.seat"), 7.0F);
+				}
+
 				actor.lookAt(this.session.eye(), 10.0F, false);
 			}
 		}
@@ -329,11 +346,12 @@ final class VoyageTalk {
 					actor.act("");
 				}
 
-				if (actor.brain == null && !actor.walking() && actor.memory.containsKey("talk.yaw")) {
+				if ((actor.brain == null || actor.memory.containsKey("talk.seat")) && !actor.walking() && actor.memory.containsKey("talk.yaw")) {
 					actor.yaw = (float) actor.memory("talk.yaw");
 				}
 
 				actor.memory.remove("talk.yaw");
+				actor.memory.remove("talk.seat");
 			}
 		}
 

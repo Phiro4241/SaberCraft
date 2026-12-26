@@ -71,7 +71,8 @@ public final class Hints {
 			return;
 		}
 
-		if (client.gui.screen() != null) {
+		// (Not over the second chapter: it can begin right from the title screen, with a film.)
+		if (client.gui.screen() != null || com.phiro.sabercraft.client.voyage.VoyageClient.active()) {
 			return;
 		}
 
