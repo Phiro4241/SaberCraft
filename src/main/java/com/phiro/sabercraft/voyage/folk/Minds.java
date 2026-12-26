@@ -171,7 +171,8 @@ final class Minds {
 			this.waved = 0;
 		}
 
-		if (blade && now - this.drawnSince > 6) {
+		// (On a night when everybody fights nobody minds.)
+		if (blade && !this.life.quiet && now - this.drawnSince > 6) {
 			this.blade(s, now);
 		}
 
