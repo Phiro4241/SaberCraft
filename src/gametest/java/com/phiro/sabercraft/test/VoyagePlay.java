@@ -827,6 +827,7 @@ public final class VoyagePlay {
 			}
 
 			rode[0] |= !state.equals("over");
+			double[] told = {trail ? -1.0 : this.compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? -1.0 : com.phiro.sabercraft.voyage.Vehicles.race(s).along())};
 			this.context.runOnClient(client -> {
 				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
 
@@ -835,7 +836,8 @@ public final class VoyagePlay {
 				}
 
 				Vec3 here = b.pos().subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
-				along[0] = course.follow(here, along[0]);
+				// (The race knows it best: whoever missed a gate has been put back.)
+				along[0] = course.follow(here, told[0] < 0.0 ? along[0] : told[0]);
 				Vec3 aim = course.at(Math.min(course.length(), along[0] + 2.5 + b.speed() * 5.0));
 				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(aim.x - here.x), aim.z - here.z)) - b.yaw);
 				double bend = course.bend(along[0]);
