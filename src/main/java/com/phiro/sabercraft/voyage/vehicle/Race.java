@@ -152,6 +152,8 @@ public final class Race {
 			Actor craft = s.cast("race.craft." + i, rival.craft, where);
 			Actor person = s.cast("race.rider." + i, rival.who, where);
 			craft.attentive = false;
+			craft.radius = 0.8F;
+			craft.height = 1.2F;
 			craft.quest = "";
 			person.quest = "";
 			person.talks = false;

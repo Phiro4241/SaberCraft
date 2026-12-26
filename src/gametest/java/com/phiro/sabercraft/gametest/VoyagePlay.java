@@ -1001,11 +1001,15 @@ public final class VoyagePlay {
 				});
 			}
 			// ride lap a 2 kesh twin: one race on a course with so many rounds, driven by itself; tells everybody's times.
-			case "lap" -> {
+			// ride start b 1 kesh twin: the same, but nobody drives.
+			case "lap", "start" -> {
 				java.util.List<String> rivals = java.util.List.of(words).subList(4, words.length);
 				this.server(s -> com.phiro.sabercraft.voyage.Vehicles.race(s, com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), rivals,
 						result -> SaberCraft.LOGGER.info("PLAY race over: {}", result)));
-				this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
+
+				if (words[1].equals("lap")) {
+					this.drive(com.phiro.sabercraft.voyage.vehicle.Course.of(words[2]).laps(Integer.parseInt(words[3])), 1.0, 200);
+				}
 			}
 			// ride state: what the client shows of a race;  ride state word...: fails unless all of these words are in it.
 			case "state" -> {
@@ -1204,7 +1208,14 @@ public final class VoyagePlay {
 		double widest = 0.0;
 		double way = 0.0;
 
+		String others = "";
+
 		for (int i = 0; i < ticks; i++) {
+			if (i % 10 == 5) {
+				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell());
+				others = told.isEmpty() ? others : told;
+			}
+
 			if (i % 10 == 9 && (!until.isEmpty() && this.test(until) || !this.<Boolean>compute(com.phiro.sabercraft.voyage.Vehicles::playing))) {
 				break;
 			}
@@ -1213,7 +1224,8 @@ public final class VoyagePlay {
 				var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
 				double along = com.phiro.sabercraft.client.voyage.vehicle.RideGame.alongForTest();
 
-				if (b == null || along < 0.0) {
+				// (Behind the line it only rolls out.)
+				if (b == null || along < 0.0 || along > course.length() - 0.6) {
 					return new double[0];
 				}
 
@@ -1267,8 +1279,7 @@ public final class VoyagePlay {
 			}
 		}
 
-		SaberCraft.LOGGER.info(String.format(Locale.ROOT, "PLAY hand: %s: %d ticks, %.0f blocks, %d of them off the road, at most %.1f from its middle, %d knocks, %d gates missed | %s", course.name, rode, way, off, widest, hits, missed,
-				this.<String>compute(s -> com.phiro.sabercraft.voyage.Vehicles.race(s) == null ? "over" : com.phiro.sabercraft.voyage.Vehicles.race(s).tell())));
+		SaberCraft.LOGGER.info(String.format(Locale.ROOT, "PLAY hand: %s: %d ticks, %.0f blocks, %d of them off the road, at most %.1f from its middle, %d knocks, %d gates missed | %s", course.name, rode, way, off, widest, hits, missed, others));
 	}
 
 	private void holds(String[] words) {

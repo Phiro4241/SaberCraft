@@ -181,9 +181,17 @@ public final class Grid {
 
 			double floor = s.ways(Where.PLANET).floor(actor.x, actor.y, actor.z, 3.0);
 
-			if (!Double.isNaN(floor)) {
-				actor.y = floor;
+			if (Double.isNaN(floor)) {
+				continue;
 			}
+
+			// (With one foot on a step they stand on it, not in it.)
+			for (int i = 0; i < 4; i++) {
+				double beside = s.ways(Where.PLANET).floor(actor.x + (i % 2 * 2 - 1) * 0.24, floor, actor.z + (i / 2 * 2 - 1) * 0.24, 0.65);
+				floor = Double.isNaN(beside) ? floor : Math.max(floor, beside);
+			}
+
+			actor.y = floor;
 		}
 	}
 

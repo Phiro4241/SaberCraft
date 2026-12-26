@@ -48,6 +48,7 @@ public final class Rider {
 	private int knocks;
 	private int beside;
 	private double nearest = 99.0;
+	private double widest;
 	private int fetched;
 
 	/** The actors are cast by whoever makes it ({@code speeder:N} and the person). */
@@ -161,9 +162,13 @@ public final class Rider {
 
 		this.body.tick(level, RideBody.Surface.NONE, throttle, steer, boost, false);
 
-		this.knocks += this.body.hit > 0.22 ? 1 : 0;
-		Vec3 line = this.course.at(this.along);
-		this.beside += Math.hypot(here.x - line.x, here.z - line.z) > 5.4 ? 1 : 0;
+		if (!this.finished) {
+			Vec3 line = this.course.at(this.along);
+			double aside = Math.hypot(here.x - line.x, here.z - line.z);
+			this.knocks += this.body.hit > 0.22 ? 1 : 0;
+			this.beside += aside > 5.4 ? 1 : 0;
+			this.widest = Math.max(this.widest, aside);
+		}
 
 		for (Rider other : others) {
 			if (other != this) {
@@ -204,7 +209,7 @@ public final class Rider {
 
 	/** For the tests: how cleanly it drove. */
 	public String tell() {
-		return String.format(java.util.Locale.ROOT, "(%d knocks, %d off the road, %d stuck, nearest %.1f)", this.knocks, this.beside, this.fetched, this.nearest);
+		return String.format(java.util.Locale.ROOT, "(%d knocks, %d off the road, at most %.1f from the middle, %d stuck, nearest %.1f)", this.knocks, this.beside, this.widest, this.fetched, this.nearest);
 	}
 
 	private double apart(Vec3 here, Vec3 other) {

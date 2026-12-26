@@ -148,7 +148,7 @@ final class ControlsSheet extends Book {
 
 		for (String key : row.keys) {
 			boolean word = key.startsWith("=");
-			String name = this.ink.fit(word ? Words.of("keys.name." + key.substring(1)) : this.host.key(key), most - 6.0F, SMALL);
+			String name = this.ink.fit(word ? Words.of("keys.name." + key.substring(1)) : this.host.bound(key) ? this.host.key(key) : Words.of("keys.none"), most - 6.0F, SMALL);
 
 			if (!draw) {
 				x += Math.max(9.0F * this.ink.size(SMALL) + 2.0F, this.ink.width(name, SMALL) + 6.0F) + 2.0F;

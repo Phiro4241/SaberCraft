@@ -54,6 +54,8 @@ public final class FilmsS4 {
 		String[][] row = id.equals("c") ? new String[][] {{"juna", "5", "-3.2", "0.5"}} : new String[][] {{"kesh", "1", "-3.2", "0.5"}, {"twin", "2", "3.2", "1.1"}};
 
 		for (String[] one : row) {
+			// (What stood there parked is what they sit on now.)
+			s.dismiss("s4.craft." + one[0]);
 			Where where = Grid.beside(course, Double.parseDouble(one[3]) * 2.0, Double.parseDouble(one[2])).facing(course.yaw(0.5)).plus(0.0, 0.5, 0.0);
 			Actor craft = s.cast("s4.row." + one[0], "speeder:" + one[1], where);
 			craft.attentive = false;

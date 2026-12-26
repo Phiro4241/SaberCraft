@@ -167,7 +167,7 @@ final class RaceGear {
 				double low = low(g, at, yaw, 0.15);
 
 				// (Not down in one of the pools that reach up to the edge here and there.)
-				if (!roped && room(g, track, at, along) && Math.abs(low - track.y[(int) along]) < 1.6) {
+				if (!roped && room(g, track, at, along) && g.c.ground(at[0], at[1]) > low - 0.3) {
 					g.c.prop("w_race_stake", at[0], low, at[1], (float) yaw, side < 0 ? 0 : 1);
 				}
 			}
@@ -220,7 +220,7 @@ final class RaceGear {
 				if (top - full > 0.3) {
 					g.c.set(x, full, z, OsmaraBlocks.DRIFTWOOD.slab());
 
-					if (full - 1 > ground && f < -0.4) {
+					if (full - 1 > ground) {
 						g.c.set(x, full - 1, z, board);
 					}
 				} else if (full - 1 > ground) {

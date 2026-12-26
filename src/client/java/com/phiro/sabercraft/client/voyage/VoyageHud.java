@@ -673,7 +673,8 @@ public final class VoyageHud implements HudElement {
 
 		boolean far = tag.getBooleanOr("far", false);
 
-		if (actor == null || actor.distance > (far ? 40.0 : 22.0)) {
+		// (Nor under the card before a race, where it would shine through.)
+		if (actor == null || actor.distance > (far ? 40.0 : 22.0) || com.phiro.sabercraft.client.voyage.vehicle.RideHud.card()) {
 			return;
 		}
 

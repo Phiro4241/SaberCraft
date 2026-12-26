@@ -36,6 +36,7 @@ public final class Focus {
 
 		d.focus -= 1.0F;
 		d.focusTicks = TICKS;
+		Lessons.known(s, "focus");
 		s.sound("story.focus_in", null, 1.0F, 1.0F);
 		CompoundTag tag = new CompoundTag();
 		tag.putInt("ticks", TICKS);
@@ -51,7 +52,9 @@ public final class Focus {
 			Lessons.teach(s, "focus");
 		}
 
-		if (d.fought > 50) {
+		if (Blow.guardTicks(s) > 12) {
+			Lessons.known(s, "guard");
+		} else if (d.fought > 50) {
 			Lessons.teach(s, "guard");
 		}
 

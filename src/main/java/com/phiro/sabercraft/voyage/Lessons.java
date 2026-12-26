@@ -28,7 +28,7 @@ public final class Lessons implements Feature {
 			new Lesson("guard", "hint.guard", true, s -> due(s, "guard") && s.threatened() && !s.has("tmp.fists")),
 			new Lesson("call", "hint.call", true, s -> s.has(Call.OWN) && s.threatened() && s.on(Where.PLANET) && !s.has("call.off") && s.zone("in.").isEmpty()),
 			skill("skill.echo"), skill("skill.pull"), skill("skill.push"), skill("skill.leap"), skill("skill.lamplight"), skill("up.throw"),
-			new Lesson("speeder", "hint.speeder.call", false, s -> s.has("has.speeder") && open(s) && !Vehicles.riding(s) && !Vehicles.playing(s) && s.zone("in.").isEmpty() && goal(s) > 60.0),
+			new Lesson("speeder", "hint.speeder.call", false, s -> s.has("has.speeder") && open(s) && !Vehicles.riding(s) && !Vehicles.playing(s) && s.zone("in.").isEmpty() && (goal(s) > 60.0 || s.done("m2"))),
 			new Lesson("chart", "hint.chart", false, s -> open(s) && (s.done("m2") || s.at("m2.ask") || s.at("m2.tower") || s.at("m2.out"))),
 			new Lesson("travel", "hint.chart.travel", false, s -> s.done("m2") && s.has("hinted.chart") && open(s) && s.travelRefused() == null && goal(s) > 160.0),
 			new Lesson("lamp", "hint.lamp", false, s -> s.done("m1") && s.has("has.lamp") && !s.has("tmp.lamp") && open(s) && s.night() && !Vehicles.riding(s) && s.zone("in.").isEmpty()),
@@ -89,7 +89,7 @@ public final class Lessons implements Feature {
 		Told told = of(s);
 
 		if (told.asked != null) {
-			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s)) {
+			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s) && !Vehicles.playing(s)) {
 				return;
 			}
 
@@ -98,7 +98,7 @@ public final class Lessons implements Feature {
 			cue(s, "", "", false);
 		}
 
-		if (s.filming() || s.talking()) {
+		if (s.filming() || s.talking() || Vehicles.playing(s)) {
 			return;
 		}
 

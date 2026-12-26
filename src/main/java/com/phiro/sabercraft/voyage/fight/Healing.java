@@ -47,6 +47,7 @@ public final class Healing {
 		}
 
 		d.healing = 1;
+		Lessons.known(s, "heal");
 		s.sound("blaster.vent", null, 0.5F, 1.4F);
 	}
 

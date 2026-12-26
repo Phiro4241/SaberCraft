@@ -88,7 +88,7 @@ public final class RideHud implements HudElement {
 			graphics.fill(0, 0, width, height, alpha(dip));
 		}
 
-		if (RideGame.racing && RideGame.readyAge < 8 && RideGame.intro) {
+		if (card()) {
 			intro(new GameInk(graphics), client.options, partial);
 			return;
 		}
@@ -123,6 +123,11 @@ public final class RideHud implements HudElement {
 	/** The keys have been read already. */
 	static void read() {
 		keysFor = 0;
+	}
+
+	/** Whether the card stands there that tells what a race is about. */
+	public static boolean card() {
+		return RideGame.racing && RideGame.readyAge < 8 && RideGame.intro;
 	}
 
 	/** Whether the keys are being shown just now. */

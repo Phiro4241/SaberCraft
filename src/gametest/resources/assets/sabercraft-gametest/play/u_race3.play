@@ -1,0 +1,11 @@
+# The two other courses by hand, against others: with real keys, only by what one sees, a picture every few seconds. Read the log: PLAY hand, PLAY race.
+enter - falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,hinted.speeder,hinted.chart,hinted.menu,hinted.journal,hinted.travel,hinted.lamp
+done m1 m2 m3
+normal; loose on; wait 40; hour 12
+ride start b 1 kesh twin; ride until intro 20; wait 200; shot race3_b_intro; key space 3; ride until on 12
+ride pictures race3_b 3; ride hand 90 boost; ride state; ride pictures off
+ride until none 20; wait 40
+# at night, as the side quest has it
+hour 22; tide 0; ride start c 1 juna; ride until intro 20; wait 200; shot race3_c_intro; key space 3; ride until on 12
+ride pictures race3_c 3; ride hand 90 boost; ride state; ride pictures off
+ride until none 20
