@@ -250,6 +250,13 @@ public final class RideClient implements Seat.Holder {
 			RideCamera.snap();
 		}
 
+		// (After a long way the land under it comes a moment later: it waits, or it would fall through.)
+		if (!level.hasChunksAt(Mth.floor(b.x) - 6, Mth.floor(b.z) - 6, Mth.floor(b.x) + 6, Mth.floor(b.z) + 6)) {
+			b.keep();
+			place(player);
+			return;
+		}
+
 		ticks++;
 		since++;
 		keys = drive != null ? drive : player.input.keyPresses;

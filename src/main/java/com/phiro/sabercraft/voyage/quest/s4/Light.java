@@ -40,6 +40,7 @@ public final class Light {
 		boolean down;
 		@Nullable Rider kesh;
 		int looked;
+		int lost;
 	}
 
 	private Light() {
@@ -62,11 +63,7 @@ public final class Light {
 		Course way = way();
 		Actor juna = s.cast("juna", new Where(Where.PLANET, way.at(0.0), way.yaw(0.5)));
 		juna.act("").hold("");
-		Vehicles.speeder(s, Grid.beside(way, 1.0, 1.5).facing(way.yaw(0.5)).plus(0.0, 0.6, 0.0), true);
-		Vehicles.with(s, "juna");
-		Vehicles.lamp(s, false);
-		// (With somebody on the back nobody races: about half a minute to the edge.)
-		Vehicles.calm(s, 0.46F);
+		sit(s, way, 0.5);
 		Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, way.at(8.0), way.yaw(8.0)));
 		craft.attentive = false;
 		craft.name = "";
@@ -79,6 +76,15 @@ public final class Light {
 		kept.down = false;
 		s.after(50, () -> kept.goes = true);
 		s.fade(0, 6, 20, "");
+	}
+
+	/** Both on the speeder, so far along the way; without a lamp. */
+	private static void sit(VoyageSession s, Course way, double along) {
+		Vehicles.speeder(s, Grid.beside(way, along * 2.0, 1.5).facing(way.yaw(along)).plus(0.0, 0.6, 0.0), true);
+		Vehicles.with(s, "juna");
+		Vehicles.lamp(s, false);
+		// (With somebody on the back nobody races: about half a minute to the edge.)
+		Vehicles.calm(s, 0.46F);
 	}
 
 	/** It is only a light that somebody's ride has left: it runs along the way as it is, over the ground as it is. */
@@ -137,7 +143,20 @@ public final class Light {
 			}
 		}
 
-		if (!kept.goes || kept.down) {
+		if (!kept.goes) {
+			return;
+		}
+
+		// Far off the way (down in the canyon, up in the hills): back to where they left it.
+		kept.lost = best > 1300.0 && !s.has("tmp.s4.halt") ? kept.lost + 1 : 0;
+
+		if (kept.lost == 80) {
+			double back = Math.max(0.5, mine - 2.0);
+			s.fade(8, 8, 16, "");
+			s.after(9, () -> sit(s, way, back));
+		}
+
+		if (kept.down) {
 			return;
 		}
 

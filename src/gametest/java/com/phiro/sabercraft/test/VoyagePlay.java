@@ -756,6 +756,23 @@ public final class VoyagePlay {
 			// ride trail 0.7 60 x z x z ...: along these points at that share of the speed one can go, for so many seconds at most.
 			case "trail" -> this.drive(com.phiro.sabercraft.voyage.vehicle.Course.through("trail", java.util.Arrays.stream(words, 4, words.length).mapToDouble(Double::parseDouble).toArray()), number(words, 2, 0.7),
 					number(words, 3, 60));
+			// ride log 5: where it is and how fast, without a hand on it, for so many seconds.
+			case "log" -> {
+				for (int i = 0; i < number(words, 2, 5) * 20.0; i++) {
+					String here = this.context.computeOnClient(client -> {
+						var b = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+						Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+						return b == null ? "none" : String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f yaw %.0f speed %.3f hit %.2f land %b", b.x - corner.x, b.y - corner.y, b.z - corner.z, b.yaw, b.speed(), b.hit,
+								client.level.hasChunksAt((int) b.x - 6, (int) b.z - 6, (int) b.x + 6, (int) b.z + 6));
+					});
+
+					if (i % 4 == 0) {
+						SaberCraft.LOGGER.info("PLAY rides: {} at {}", here, this.compute(s -> s.pos().toString()));
+					}
+
+					this.context.waitTick();
+				}
+			}
 			// Steers by itself along the points of the last course for so many seconds (as a player would, with the keys).
 			case "along" -> this.along(words);
 			default -> throw new IllegalArgumentException("no such ride");

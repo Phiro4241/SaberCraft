@@ -109,6 +109,16 @@ public final class RideBody {
 		this.air = 0;
 	}
 
+	/** A tick in which nothing of it moves. */
+	public void keep() {
+		this.x0 = this.x;
+		this.y0 = this.y;
+		this.z0 = this.z;
+		this.yaw0 = this.yaw;
+		this.pitch0 = this.pitch;
+		this.roll0 = this.roll;
+	}
+
 	public Vec3 pos() {
 		return new Vec3(this.x, this.y, this.z);
 	}
