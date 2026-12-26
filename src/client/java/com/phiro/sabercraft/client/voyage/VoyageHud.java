@@ -67,6 +67,8 @@ public final class VoyageHud implements HudElement {
 	private static @Nullable Passing title;
 	private static final List<Passing> toasts = new ArrayList<>();
 	private static final List<Passing> lines = new ArrayList<>();
+	/** Those of them that stood low in the picture when it was last drawn, the oldest first. */
+	private static final List<Passing> LOW = new ArrayList<>();
 	private static final Map<Passing, CompoundTag> speakers = new HashMap<>();
 	private static final List<Object[]> gains = new ArrayList<>();
 	private static int fadeAge = -1;
@@ -214,6 +216,12 @@ public final class VoyageHud implements HudElement {
 			}
 
 			gains.removeIf(gain -> (int) (gain[2] = (int) gain[2] + 1) > 70);
+		}
+
+		// (More than two of them low in the picture nobody can read: the oldest has been there long enough.)
+		if (LOW.size() > 2 && LOW.getFirst().age > 24) {
+			LOW.getFirst().age = Math.max(LOW.getFirst().age, LOW.getFirst().length - 6);
+			LOW.clear();
 		}
 
 		lines.removeIf(line -> ++line.age > line.length);
@@ -464,6 +472,7 @@ public final class VoyageHud implements HudElement {
 		// (In a cockpit what is to be done stands at the top, in the middle.)
 		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
 		HudArt.hush();
+		LOW.clear();
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
@@ -536,6 +545,7 @@ public final class VoyageHud implements HudElement {
 				// (Somebody without a name only says it.)
 				String who = Script.has(name) && !name.contains(".tag.") ? VoyageClient.text(name).getString() : actor.def.name().isEmpty() ? "" : name(actor).getString();
 				low(ink, (who.isEmpty() ? "" : who + ": ") + VoyageClient.text(line.key).getString(), in);
+				LOW.add(line);
 			}
 
 			return;

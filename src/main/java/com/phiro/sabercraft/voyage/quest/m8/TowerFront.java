@@ -82,7 +82,7 @@ final class TowerFront {
 			// Out of a roof hatch, with her tools between her teeth.
 			Night.posted(s, "kestrel", Where.map(277.5, 87.0, 247.6, 90.0F));
 			s.bark("kestrel", "m8.tower.2");
-			s.hint("hint.m8.well");
+			s.after(70, () -> s.hint("hint.m8.well"));
 		});
 	}
 
