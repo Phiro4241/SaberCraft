@@ -53,12 +53,12 @@ RESULTS
 
 So the town costs about one and a half times an ordinary overworld to draw, everything else about as much or less, and the server far less.
 
-**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same.
+**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places and a film were photographed, without a fault in the picture.
 
 ## 4. Not tested, and known limits
 
-- **Two people at two computers on one server.** The server test has a real server and one real client. Each player has a story, people and enemies of their own by design; two at once were not tried.
+- **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
 - **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
 - **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results.
-- **Shader packs and other mods** beside Fabric API, Mod Menu and YACL.
+- **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.
