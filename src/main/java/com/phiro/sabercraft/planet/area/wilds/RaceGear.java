@@ -176,7 +176,7 @@ final class RaceGear {
 		// Ramps: where it goes straight on for long enough before and behind them, on the right side only, so that nobody has to.
 		// (Whoever flies cannot steer; and at night nobody would see them in time.)
 		if (n == 1) {
-			for (int i : new int[] {28, 31}) {
+			for (int i : new int[] {13, 31}) {
 				double a = track.nearest(gates[i][0], gates[i][1]);
 				double b = track.nearest(gates[i + 1][0], gates[i + 1][1]);
 				jump(g, track, (a + b) * 0.5, n, i);
