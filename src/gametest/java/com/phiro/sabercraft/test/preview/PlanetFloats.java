@@ -45,6 +45,9 @@ final class PlanetFloats {
 	private static final int ABOVE = 2;
 	private static final int SIDE = 4;
 	private static final int INSIDE = 8;
+	private static final int WATER = 16;
+	/** What water holds. */
+	private static final java.util.regex.Pattern SWIMS = java.util.regex.Pattern.compile("(toy_boat|boat_row|boat_launch|barrel_lying|driftwood.*|buoy.*|gauge_life|lifebuoy)(_broken)?");
 	private static final AABB[] NOTHING = {};
 	private static final Map<BlockState, AABB[]> SHAPES = new ConcurrentHashMap<>();
 	private static final Map<String, List<Piece>> MODELS = new ConcurrentHashMap<>();
@@ -661,7 +664,8 @@ final class PlanetFloats {
 				List<Placed> own = scene.byProp.get(prop);
 
 				if (LINES.matcher(prop.type().id).matches()) {
-					now[i] = fasten(scene, prop, 1.3);
+					// (Not for ever: two lines that are made fast to each other would go on by a finger's breadth each time.)
+					now[i] = round < 3 ? fasten(scene, prop, 1.3) : prop;
 					moved += now[i] == prop ? 0 : 1;
 					continue;
 				}
@@ -717,6 +721,12 @@ final class PlanetFloats {
 			}
 
 			System.out.println("round " + round + ": " + moved + " moved, " + why.size() + " left");
+
+			for (int i = 0; i < now.length && moved < 40; i++) {
+				if (now[i] != then[i]) {
+					System.out.printf(Locale.ROOT, "  again %s %.2f %.2f %.2f by %.3f %.3f %.3f%n", now[i].type().id, now[i].x(), now[i].y(), now[i].z(), now[i].x() - then[i].x(), now[i].y() - then[i].y(), now[i].z() - then[i].z());
+				}
+			}
 
 			if (moved == 0) {
 				break;
@@ -1175,6 +1185,11 @@ final class PlanetFloats {
 			placed.points = turn(pieces.get(i).points, prop, cos, sin);
 			placed.box = box(placed.quads);
 			placed.contact = contact(map, prop.overlay(), placed.points, cells);
+
+			if (placed.contact == 0 && SWIMS.matcher(prop.type().id).matches() && wet(map, prop.overlay(), placed.points)) {
+				placed.contact = WATER;
+			}
+
 			out.add(placed);
 		}
 
@@ -1219,6 +1234,21 @@ final class PlanetFloats {
 		}
 
 		return contact;
+	}
+
+	private static boolean wet(OsmaraMap map, String overlay, float[] points) {
+		for (int i = 0; i < points.length; i += 3) {
+			int x = (int) Math.floor(points[i]);
+			int y = (int) Math.floor(points[i + 1]);
+			int z = (int) Math.floor(points[i + 2]);
+			BlockState state = overlay == null ? null : map.overlaid(overlay, x, y, z);
+
+			if (!(state == null ? map.at(x, y, z) : state).getFluidState().isEmpty()) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static boolean solid(OsmaraMap map, String overlay, Map<Long, AABB[]> cells, double x, double y, double z) {
