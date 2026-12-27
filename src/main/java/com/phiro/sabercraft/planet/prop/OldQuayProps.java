@@ -19,7 +19,7 @@ public final class OldQuayProps {
 		PropType.declare("oq_suitcase", -0.24, 0, -0.1, 0.24, 0.34, 0.1);
 		PropType.declare("oq_lamp", -0.2, 0, -0.2, 0.2, 3.0, 0.2);
 		PropType.declare("oq_lamp_off", -0.2, 0, -0.2, 0.2, 3.0, 0.2);
-		PropType.declare("oq_board", -0.75, 0, -0.1, 0.75, 1.9, 0.1);
+		PropType.declare("oq_board", -0.7, 0, -0.05, 0.7, 1.9, 0.1);
 		PropType.declare("oq_boom_4");
 		PropType.declare("oq_mist");
 		PropType.declare("oq_papers");
@@ -43,7 +43,7 @@ public final class OldQuayProps {
 		PropType.declare("oq_towels");
 		PropType.declare("oq_drawer_desk", -0.8, 0, -0.38, 0.8, 0.78, 0.38);
 		PropType.declare("oq_ray");
-		PropType.declare("oq_telescope", -0.3, 0, -0.3, 0.3, 1.4, 0.3);
+		PropType.declare("oq_telescope", -0.2, 0, -0.25, 0.2, 1.4, 0.2);
 
 		for (String id : LIT) {
 			PropType.declare("lit_" + id);

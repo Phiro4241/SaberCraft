@@ -364,7 +364,7 @@ final class Camp {
 		c.prop("flats_oar", 355.4, c.ground(355.4, 494.4), 494.4, 20, 0);
 		c.prop("flats_oar", 360.6, c.ground(360.6, 490.6), 490.6, 80, 2);
 		c.prop("harbour_board", 352.4, c.ground(352.4, 502.6), 502.6, -50, 2);
-		Building.lamp(c, "cairn_lamp", 354.6, c.ground(354.6, 505.0), 505.0, 0, 5);
+		Building.lamp(c, "cairn_lamp", 353.2, c.ground(353.2, 504.6), 504.6, 0, 5);
 		Building.span(c, "span_flags", 355.4, Y + 2.2, 494.4, 360.6, Y + 2.2, 490.6, 3);
 		c.prop("sign_post", 344.4, Y, 514.6, 140, 0);
 		// To the wreck and to the ridge.

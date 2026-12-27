@@ -217,7 +217,7 @@ final class HousesMarket {
 		TownKit.seat(c, "chair_wood", 262.9, y, 265.2, -90, 0, "house6.table.seat");
 		c.prop("chair_wood", 265.4, y, 266.4, 140, 0);
 		TownKit.against(c, "stove_iron_off", 262, y, 268, E, 0, 0);
-		c.prop("counter_2", 262.5, y, 266.4 + 3.1, -90, 1);
+		c.prop("counter_2", 262.5, y, 266.5, -90, 1);
 		TownKit.wall(c, "clock_wall", 262, y + 1.8, 264, E, 1);
 		c.prop("tarp_heap", 265.6, y, 263.9, 10, 0);
 		c.prop("chest", 266.3, y, 265.5, 90, 2);

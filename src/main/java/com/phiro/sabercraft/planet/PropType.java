@@ -20,6 +20,8 @@ public final class PropType {
 	public final String id;
 	/** Solid parts, relative to the foot's middle, front to the south (+z). */
 	private final AABB[] boxes;
+	/** The solid parts of forms that look quite different. */
+	private final List<Form> forms = new ArrayList<>(0);
 
 	private PropType(String id, AABB[] boxes) {
 		this.id = id;
@@ -28,19 +30,42 @@ public final class PropType {
 
 	/** Declares a prop; {@code boxes}: six numbers per solid part (x0, y0, z0, x1, y1, z1, blocks from the foot's middle). */
 	public static synchronized PropType declare(String id, double... boxes) {
-		AABB[] list = new AABB[boxes.length / 6];
-
-		for (int i = 0; i < list.length; i++) {
-			list[i] = new AABB(boxes[i * 6], boxes[i * 6 + 1], boxes[i * 6 + 2], boxes[i * 6 + 3], boxes[i * 6 + 4], boxes[i * 6 + 5]);
-		}
-
-		PropType type = new PropType(id, list);
+		PropType type = new PropType(id, boxes(boxes));
 
 		if (ALL.put(id, type) != null) {
 			throw new IllegalStateException("Prop declared twice: " + id);
 		}
 
 		return type;
+	}
+
+	/**
+	 * Other solid parts for one of its forms: for the props whose number leaves {@code which} when divided by {@code forms} (that is how the models choose
+	 * their form).
+	 */
+	public PropType form(int forms, int which, double... boxes) {
+		this.forms.add(new Form(forms, which, boxes(boxes)));
+		return this;
+	}
+
+	private static AABB[] boxes(double[] boxes) {
+		AABB[] list = new AABB[boxes.length / 6];
+
+		for (int i = 0; i < list.length; i++) {
+			list[i] = new AABB(boxes[i * 6], boxes[i * 6 + 1], boxes[i * 6 + 2], boxes[i * 6 + 3], boxes[i * 6 + 4], boxes[i * 6 + 5]);
+		}
+
+		return list;
+	}
+
+	private AABB[] boxes(int variant) {
+		for (Form form : this.forms) {
+			if (Math.floorMod(variant, form.forms) == form.which) {
+				return form.boxes;
+			}
+		}
+
+		return this.boxes;
 	}
 
 	public static PropType of(String id) {
@@ -58,14 +83,15 @@ public final class PropType {
 	}
 
 	/** Its solid parts at a place, turned: by quarters as they are, at other angles in slices, so that nobody bumps into the air beside a crate that stands askew. */
-	List<AABB> solid(OsmaraMap.Prop prop) {
-		List<AABB> out = new ArrayList<>(this.boxes.length);
+	public List<AABB> solid(OsmaraMap.Prop prop) {
+		AABB[] boxes = this.boxes(prop.variant());
+		List<AABB> out = new ArrayList<>(boxes.length);
 		double angle = Math.toRadians(prop.yaw());
 		double cos = Math.cos(angle);
 		double sin = Math.sin(angle);
 		boolean askew = Math.abs(sin) > 0.035 && Math.abs(cos) > 0.035;
 
-		for (AABB b : this.boxes) {
+		for (AABB b : boxes) {
 			if (askew && b.maxX - b.minX + b.maxZ - b.minZ > 0.5) {
 				slices(out, prop, b, cos, sin);
 				continue;
@@ -132,5 +158,8 @@ public final class PropType {
 				out.add(new AABB(at - step * 0.5, prop.y() + b.minY, from, at + step * 0.5, prop.y() + b.maxY, to));
 			}
 		}
+	}
+
+	private record Form(int forms, int which, AABB[] boxes) {
 	}
 }

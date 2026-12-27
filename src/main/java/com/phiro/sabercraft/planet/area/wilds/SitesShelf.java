@@ -317,6 +317,12 @@ final class SitesShelf {
 			}
 
 			double a = Math.toRadians(i * 360.0 / 11);
+
+			// (There the boat lies on its own walls.)
+			if (x - Math.sin(a) * 7.0 > 86 && Math.abs(z + Math.cos(a) * 7.0 - 325.5) < 1.5) {
+				continue;
+			}
+
 			g.put(i == 3 ? "drystone_fallen" : "drystone_4", x - Math.sin(a) * 7.0, z + Math.cos(a) * 7.0, Math.toDegrees(a), i);
 			g.take(x - Math.sin(a) * 7.0, z + Math.cos(a) * 7.0, 1.6, 2);
 		}

@@ -123,7 +123,13 @@ final class Kelp {
 			if (branch) {
 				double a = Noise.hash(seed, y, 6, 704) * Math.PI * 2;
 				int size = (int) (Noise.hash(seed, y, 7, 704) * 4);
-				c.prop("kelp_branch", cx + Math.cos(a) * (rr + 0.55), y + 0.4, cz + Math.sin(a) * (rr + 0.55), (float) Math.toDegrees(Math.atan2(-Math.cos(a), Math.sin(a))), size + 4 * (y % 5));
+				double bx = cx + Math.cos(a) * (rr + 0.55);
+				double bz = cz + Math.sin(a) * (rr + 0.55);
+
+				// (None grows into the nest.)
+				if (y < NEST || y >= NEST + 4 || Math.hypot(bx - GX, bz - GZ) >= 4.2) {
+					c.prop("kelp_branch", bx, y + 0.4, bz, (float) Math.toDegrees(Math.atan2(-Math.cos(a), Math.sin(a))), size + 4 * (y % 5));
+				}
 			}
 
 			if (y % 7 == 3) {

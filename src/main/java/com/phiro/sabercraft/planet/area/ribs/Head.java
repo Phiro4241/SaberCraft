@@ -5,6 +5,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Cast;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
@@ -38,6 +39,8 @@ final class Head {
 	}
 
 	private static void bone(Canvas c) {
+		Cast bone = new Cast();
+
 		for (int x = 560; x <= 582; x++) {
 			for (int z = 590; z <= 620; z++) {
 				for (int y = 44; y <= 57; y++) {
@@ -51,8 +54,11 @@ final class Head {
 					// Whole cubes only well under the smooth bone: they keep the light out of the mouth.
 					if (in > 1.15) {
 						c.set(x, y, z, OsmaraBlocks.BONE);
-					} else if (in > -0.05) {
-						c.set(x, y, z, Blocks.BARRIER);
+					} else if (in > -0.95) {
+						bone.fill(x, y, z, x + 0.99, y + 0.99, z + 0.99, (px, py, pz) -> {
+							double[] q = Skull.local(px, py, pz);
+							return Skull.inside(q[0], q[1], q[2]) > -0.05;
+						});
 					}
 				}
 			}
@@ -63,42 +69,40 @@ final class Head {
 				double[] j = Skull.jaw(t);
 				double[] h = Skull.jawThick(t);
 
-				for (double v = Math.max(0.3, j[1] - h[0]); v < j[1] + h[0]; v += 0.5) {
-					Skeleton.solid(c, Skull.at(t, j[0] * side, v), h[1] * 0.8);
+				for (double v = Math.max(0.3, j[1] - h[0]); v < j[1] + h[0]; v += 0.3) {
+					bone.ball(Skull.at(t, j[0] * side, v), h[1] * 0.9);
 				}
 			}
 
-			for (double[] d : Skull.TEETH) {
-				if (d[2] < 1.4) {
+			for (int i = 0; i < Skull.TEETH.length; i++) {
+				double[] d = Skull.TEETH[i];
+				boolean up = d[0] > 0.5;
+
+				// (Two are missing, the small ones are no hindrance.)
+				if (d[2] < 1.4 || i == 5 && side > 0 || i == 12 && side < 0) {
 					continue;
 				}
 
 				double[] o = Skull.outer(d[1], 0.03);
 				double[] j = Skull.jaw(d[1]);
-				double v = d[0] > 0.5 ? o[1] - d[2] * 0.4 : j[1] + Skull.jawThick(d[1])[0] + d[2] * 0.3;
-				Vec3 at = Skull.at(d[1], (d[0] > 0.5 ? o[0] - 0.42 : j[0]) * side, v);
-				int x = (int) Math.floor(at.x);
-				int y = (int) Math.floor(at.y);
-				int z = (int) Math.floor(at.z);
+				double root = up ? o[1] + 0.35 : j[1] + Skull.jawThick(d[1])[0] - 0.3;
+				double l = d[2];
 
-				if (c.isAir(x, y, z)) {
-					c.set(x, y, z, Blocks.BARRIER);
+				for (double u = 0.0; u < 0.85; u += 0.1) {
+					double out = up ? o[0] - 0.42 : j[0] - 0.05;
+					Vec3 at = Skull.at(d[1] - l * 0.34 * u * u, (out + l * d[3] * (u - 0.8 * u * u)) * side, root + (up ? -1 : 1) * (l + 0.35) * u);
+					bone.ball(at, Math.max(0.2, l * 0.19 * (1.0 - u * u)));
 				}
 			}
 		}
 
 		for (int i = 0; i < 6; i++) {
-			for (double u = 0.0; u < 0.8; u += 0.12) {
-				Vec3 at = Skull.crest(i, u);
-				int x = (int) Math.floor(at.x);
-				int y = (int) Math.floor(at.y);
-				int z = (int) Math.floor(at.z);
-
-				if (c.isAir(x, y, z)) {
-					c.set(x, y, z, Blocks.BARRIER);
-				}
+			for (double u = 0.0; u < 0.8; u += 0.05) {
+				bone.ball(Skull.crest(i, u), 0.3);
 			}
 		}
+
+		bone.into(c);
 	}
 
 	private static void put(Canvas c, String id, Vec3 foot, int piece) {

@@ -29,6 +29,7 @@ public final class OsmaraClient {
 	}
 
 	public static void init() {
+		OsmaraWorld.seen = OsmaraClient::overlays;
 		OsmaraModels.init();
 		OsmaraAir.init();
 		AirEffects.init();

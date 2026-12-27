@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.planet;
 
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -82,7 +83,7 @@ public final class Canvas {
 				long key = BlockPos.asLong(x, y, z);
 				this.own.boxes.remove(key);
 
-				if (this.own == this.base && this.map.shapedBefore(this.base.order, x, y, z)) {
+				if (this.own != this.base && this.base.boxes.containsKey(key) || this.map.shapedBefore(this.base.order, x, y, z)) {
 					this.own.cut.add(key);
 				}
 			}
@@ -371,18 +372,7 @@ public final class Canvas {
 			return false;
 		}
 
-		BlockState there = this.get(cell[0], cell[1], cell[2]);
-
-		// (A thin layer stays: props hang on it as well.)
-		if (!OsmaraBlocks.anchor(there) && !there.is(Blocks.SNOW)) {
-			if (there.is(Blocks.BARRIER) && !this.shaped(cell[0], cell[1], cell[2])) {
-				// (What was solid stays solid, though a prop hangs in it now.)
-				this.own.shape(cell[0], cell[1], cell[2], new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
-			}
-
-			this.own.set(cell[0], cell[1], cell[2], there.getFluidState().isEmpty() ? OsmaraBlocks.ANCHOR : OsmaraBlocks.ANCHOR_WET);
-		}
-
+		this.anchor(cell);
 		OsmaraMap.Prop prop = new OsmaraMap.Prop(type, x, y, z, yaw, variant, BlockPos.asLong(cell[0], cell[1], cell[2]),
 				this.overlay);
 		this.own.props.add(prop);
@@ -422,6 +412,57 @@ public final class Canvas {
 		return false;
 	}
 
+	/**
+	 * Once an area is built: where something was put into the cell a prop hangs on after the prop, the prop gets another cell near it. (It is
+	 * drawn from there: without one nobody would see it, though one would still bump into it.)
+	 */
+	void finish() {
+		this.hang();
+
+		for (Map.Entry<String, OsmaraMap.Built> entry : this.base.overlays.entrySet()) {
+			this.own = entry.getValue();
+			this.overlay = entry.getKey();
+			this.hang();
+		}
+
+		this.own = this.base;
+		this.overlay = null;
+	}
+
+	private void hang() {
+		for (int i = 0; i < this.own.props.size(); i++) {
+			OsmaraMap.Prop prop = this.own.props.get(i);
+			BlockState there = this.get(BlockPos.getX(prop.cell()), BlockPos.getY(prop.cell()), BlockPos.getZ(prop.cell()));
+
+			if (OsmaraBlocks.anchor(there) || there.is(Blocks.SNOW)) {
+				continue;
+			}
+
+			int[] cell = this.anchorCell((int) Math.floor(prop.x()), (int) Math.floor(prop.y() + 0.001), (int) Math.floor(prop.z()));
+
+			if (cell != null) {
+				this.anchor(cell);
+				this.own.props.set(i, new OsmaraMap.Prop(prop.type(), prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant(), BlockPos.asLong(cell[0], cell[1], cell[2]), prop.overlay()));
+			}
+		}
+	}
+
+	/** Makes a cell one that things hang on (a thin layer stays: they hang on it as well). */
+	private void anchor(int[] cell) {
+		BlockState there = this.get(cell[0], cell[1], cell[2]);
+
+		if (OsmaraBlocks.anchor(there) || there.is(Blocks.SNOW)) {
+			return;
+		}
+
+		if (there.is(Blocks.BARRIER) && !this.shaped(cell[0], cell[1], cell[2])) {
+			// (What was solid stays solid, though a prop hangs in it now.)
+			this.own.shape(cell[0], cell[1], cell[2], new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
+		}
+
+		this.own.set(cell[0], cell[1], cell[2], there.getFluidState().isEmpty() ? OsmaraBlocks.ANCHOR : OsmaraBlocks.ANCHOR_WET);
+	}
+
 	private int[] anchorCell(int x, int y, int z) {
 		int[][] order = {{0, 0, 0}, {0, 1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 2, 0}, {1, 1, 0}, {-1, 1, 0}, {0, 1, 1}, {0, 1, -1}};
 
@@ -439,7 +480,12 @@ public final class Canvas {
 	/** Whether something was said about what a cell collides with. */
 	private boolean shaped(int x, int y, int z) {
 		long key = BlockPos.asLong(x, y, z);
-		return this.own.boxes.containsKey(key) || this.base.boxes.containsKey(key) || !this.base.cut.contains(key) && this.map.shapedBefore(this.base.order, x, y, z);
+
+		if (this.own.boxes.containsKey(key) || this.own != this.base && this.own.cut.contains(key)) {
+			return this.own.boxes.containsKey(key);
+		}
+
+		return this.base.boxes.containsKey(key) || !this.base.cut.contains(key) && this.map.shapedBefore(this.base.order, x, y, z);
 	}
 
 	/** Makes a box (map space) solid without showing anything: its cells collide with exactly this shape. */

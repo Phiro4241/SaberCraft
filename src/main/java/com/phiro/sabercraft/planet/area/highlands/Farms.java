@@ -480,7 +480,7 @@ final class Farms {
 		c.prop("stile", 129.4, YARD - 1, 155.6, 0, 0);
 		c.prop("scarecrow", 124.2, YARD, 150.6, 200, 0);
 		c.prop("scarecrow", 141.0, YARD - 1, 160.6, 150, 3);
-		c.prop("plough", 134.0, YARD, 149.4, 0, 1);
+		c.prop("plough", 132.1, YARD, 149.4, 0, 1);
 		c.prop("basket", 129.8, YARD - 1, 160.4, 0, 1);
 		c.prop("handcart", 130.2, YARD - 1, 162.6, 170, 2);
 		c.prop("bench_wood", 115.0, YARD - 2, 174.4, 0, 1);

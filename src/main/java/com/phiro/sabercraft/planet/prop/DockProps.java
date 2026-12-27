@@ -55,7 +55,7 @@ public final class DockProps {
 		PropType.declare("practice_rack", -0.8, 0, -0.25, 0.8, 1.3, 0.25);
 		PropType.declare("droid_husk", -0.3, 0, -0.3, 0.3, 1.5, 0.3);
 		PropType.declare("droid_parts", -0.55, 0, -0.35, 0.55, 0.5, 0.35);
-		PropType.declare("jack_stand", -0.7, 0, -0.35, 0.7, 0.45, 0.35);
+		PropType.declare("jack_stand", -0.6, 0, -0.35, 0.6, 0.1, 0.35, -0.65, 0.1, -0.2, 0.65, 0.45, 0.2);
 		PropType.declare("kite");
 	}
 }

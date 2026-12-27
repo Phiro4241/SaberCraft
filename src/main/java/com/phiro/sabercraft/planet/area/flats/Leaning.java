@@ -2,9 +2,16 @@ package com.phiro.sabercraft.planet.area.flats;
 
 import java.util.List;
 
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Cast;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.PropType;
 
 /**
  * Phase 34: things that do not stand upright: any prop of the {@link #THINGS list}, as crooked as a part of the wreck, or tipped by hand (boats half sunk in
@@ -67,5 +74,33 @@ public final class Leaning {
 	/** Puts a thing on the ground, tipped forward and to its side, turned like a prop, sunk {@code deep} blocks into it (0 to 3.8). */
 	public static boolean ground(Canvas c, String id, double x, double y, double z, float yaw, double pitch, double roll, double deep, int variant) {
 		return c.prop("wreck_thing", x, y, z, yaw, code(tilt(pitch, roll), 0, id, variant) | Math.clamp((int) Math.round(deep * 8.0), 0, 31) << 26);
+	}
+
+	/** The same, and one bumps into it just as into the upright one: the boxes of what leans, leaning. */
+	public static boolean firm(Canvas c, String id, double x, double y, double z, float yaw, double pitch, double roll, double deep, int variant) {
+		if (!ground(c, id, x, y, z, yaw, pitch, roll, deep, variant)) {
+			return false;
+		}
+
+		OsmaraMap.Prop prop = c.props().getLast();
+		int tilt = tilt(prop.variant()) - 3;
+		Matrix4f there = new Matrix4f().translate((float) prop.x(), (float) prop.y(), (float) prop.z()).rotateY((float) Math.toRadians(-prop.yaw()))
+				.rotateX((float) Math.toRadians((tilt / 7 - 3) * 10)).rotateZ((float) Math.toRadians((tilt % 7 - 3) * 10)).translate(0.0F, (float) -sunk(prop.variant()), 0.0F);
+		Matrix4f back = there.invert(new Matrix4f());
+		PropType type = PropType.of(id);
+		Cast cast = new Cast();
+
+		for (AABB box : type.solid(new OsmaraMap.Prop(type, 0.0, 0.0, 0.0, 0.0F, variant(prop.variant()), 0L, null))) {
+			Vector3f low = new Vector3f();
+			Vector3f high = new Vector3f();
+			there.transformAab((float) box.minX, (float) box.minY, (float) box.minZ, (float) box.maxX, (float) box.maxY, (float) box.maxZ, low, high);
+			cast.fill(low.x, low.y, low.z, high.x, high.y, high.z, (px, py, pz) -> {
+				Vector3f at = back.transformPosition(new Vector3f((float) px, (float) py, (float) pz));
+				return at.x >= box.minX && at.x <= box.maxX && at.y >= box.minY && at.y <= box.maxY && at.z >= box.minZ && at.z <= box.maxZ;
+			});
+		}
+
+		cast.into(c);
+		return true;
 	}
 }

@@ -227,7 +227,7 @@ final class TownTower {
 		TownKit.bed(c, "bed_child", 255, HOME, 252, Direction.WEST, 3, null);
 		TownKit.against(c, "table_side", 255, HOME, 250, Direction.EAST, 0, 2);
 		Building.lamp(c, "lamp_table", 255.35, HOME + 0.6, 250.4, 0, 1);
-		TownKit.wall(c, "picture", 255, HOME + 1.2, 249, Direction.EAST, 4);
+		TownKit.wall(c, "picture", 255, HOME + 1.2, 250, Direction.EAST, 4);
 		c.prop("toy_boat", 257.0, HOME, 253.6, 40, 2);
 		TownKit.against(c, "stove_small", 258, HOME, 255, Direction.NORTH, 0, 1);
 		TownKit.wall(c, "shelf_crockery", 260, HOME + 0.2, 255, Direction.NORTH, 2);

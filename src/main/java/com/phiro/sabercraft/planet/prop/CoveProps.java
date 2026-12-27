@@ -16,7 +16,7 @@ public final class CoveProps {
 		PropType.declare("cove_algae_floor");
 		PropType.declare("cove_film");
 		PropType.declare("cove_hang");
-		PropType.declare("cove_stand", -0.35, 0, -0.35, 0.35, 1.2, 0.35);
+		PropType.declare("cove_stand", -0.35, 0, -0.35, 0.35, 0.85, 0.35, -0.2, 0.85, -0.2, 0.2, 1.2, 0.2);
 		PropType.declare("cove_flow");
 		PropType.declare("cove_puddle");
 		// What people painted and pinned on the rock.
@@ -30,6 +30,6 @@ public final class CoveProps {
 		PropType.declare("cove_coffee", -0.8, 0, -0.5, 0.8, 0.95, 0.2);
 		PropType.declare("cove_rack", -0.95, 0, -0.5, 0.95, 2.0, 0.05);
 		PropType.declare("cove_basket", -0.7, 0, -0.7, 0.7, 0.15, 0.7);
-		PropType.declare("cove_false_wall", -1.9, 0, -0.45, 1.9, 3.2, 0.45);
+		PropType.declare("cove_false_wall", -1.9, 0, -0.2, 1.9, 3.2, 0.45);
 	}
 }

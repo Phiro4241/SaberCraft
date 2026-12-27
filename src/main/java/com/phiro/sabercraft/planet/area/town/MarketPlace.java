@@ -279,6 +279,8 @@ final class MarketPlace {
 				c.prop("stool", 299.45, G, 259.4, 0, 2);
 		// He comes and goes by the side nobody sees.
 		c.clear(x0 + 3, G, z0 + 1, x0 + 3, G + 1, z0 + 1);
+		// (Past the foot of the rib, that is.)
+		c.solid(new AABB(301.37, G, 259.18, 302.0, G + 2, 259.86));
 		Building.lamp(c, "lantern_hung", 300.5, G + 2, 259.5, 0, 2);
 		c.prop("notices", 299.4, G + 0.9, 257.5, 180, 5);
 		c.prop("poster", 299.6, G + 1.0, 259.5, 0, 0);

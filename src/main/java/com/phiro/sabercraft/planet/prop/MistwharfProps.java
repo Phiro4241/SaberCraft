@@ -59,7 +59,7 @@ public final class MistwharfProps {
 		PropType.declare("mist_chart_table", -1.25, 0, -0.7, 1.25, 0.82, 0.7);
 		PropType.declare("mist_logs", -0.85, 0, -0.5, 0.85, 2.0, -0.14);
 		PropType.declare("mist_school", -0.95, 0, -3.3, 0.95, 0.4, 2.9, -1.2, 0.4, -3.3, -0.98, 1.0, 2.6, 0.98, 0.4, -3.3, 1.2, 1.0, 0.0, 0.98, 0.4, 1.2, 1.2, 1.0, 2.6);
-		PropType.declare("mist_shrine", -0.9, 0, -0.45, 0.9, 1.0, 0.45);
+		PropType.declare("mist_shrine", -0.9, 0, -0.45, 0.9, 0.75, 0.4, -0.9, 0.75, -0.35, 0.9, 1.8, -0.05);
 		PropType.declare("mist_float_candles");
 		PropType.declare("mist_kids_hut", -0.8, 0, -0.75, 0.8, 0.12, 0.8, -0.8, 0.12, -0.75, -0.7, 1.4, 0.7, 0.7, 0.12, -0.75, 0.8, 1.4, 0.7, -0.8, 0.12, -0.75, 0.8, 1.4, -0.65);
 		PropType.declare("mist_kids_boat", -0.45, 0, -1.0, 0.45, 0.35, 1.0);

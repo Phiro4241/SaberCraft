@@ -16,14 +16,16 @@ public final class RibValleyProps {
 		PropType.declare("ribs_walk");
 		// Smaller bones (area.ribs.Bones.put makes them solid).
 		PropType.declare("ribs_bone");
-		PropType.declare("ribs_calf", -1.6, 0.0, -4.6, 0.2, 1.0, -2.6, 0.4, 0.0, -3.9, 2.0, 1.0, -1.8, 1.9, 0.0, -2.6, 3.5, 1.2, -0.4, 2.0, 0.0, -0.4, 3.5, 1.0, 1.6);
+		PropType.declare("ribs_calf",
+				-4.75, 0, -1.8, -3, 0.85, 0.95, -3.35, 0, 1, -1.5, 1.15, 3.5, -1.5, 0, 1.5, 1.5, 1.35, 3.5, 2.15, 0, 0.85, 2.65, 0.85, 1.95,
+				2.35, 0, -0.7, 3.1, 0.45, 0.5);
 		PropType.declare("ribs_beast");
 		// What the hunters built.
 		PropType.declare("ribs_tent", -2.35, 0.0, -2.7, -1.85, 1.1, 2.6, -2.0, 1.1, -2.7, -1.55, 2.0, 2.6, 1.85, 0.0, -2.7, 2.35, 1.1, 2.6, 1.55, 1.1, -2.7, 2.0, 2.0, 2.6, -1.9, 0.0, -2.8, 1.9, 2.4,
 				-2.5, -1.4, 2.5, -2.7, 1.4, 2.8, 2.7);
 		PropType.declare("ribs_tarp", 2.0, 0.0, 1.5, 2.3, 2.6, 1.8, -2.3, 0.0, 1.5, -2.0, 2.6, 1.8, 2.0, 0.0, -1.8, 2.3, 2.0, -1.5, -2.3, 0.0, -1.8, -2.0, 2.0, -1.5);
-		PropType.declare("ribs_rack", -1.2, 0.0, -0.2, 1.2, 2.1, 0.15);
-		PropType.declare("ribs_totem", -0.5, 0.0, -0.5, 0.5, 2.9, 0.6);
+		PropType.declare("ribs_rack", -1.2, 1, -0.2, 1.2, 2, -0.05, -1.2, 0, -0.15, 1.2, 1, 0.1);
+		PropType.declare("ribs_totem", -0.45, 0, -0.45, 0.45, 0.6, 0.55, -0.2, 0.6, -0.2, 0.25, 2.9, 0.25, -0.4, 1.3, -0.35, 0.35, 1.9, 0.5, -0.35, 2.25, -0.25, 0.35, 2.8, 0.55);
 		PropType.declare("ribs_trophy", -0.15, 0.0, -0.15, 0.15, 1.9, 0.15);
 		PropType.declare("ribs_tripod");
 		PropType.declare("ribs_post", -0.2, 0.0, -0.25, 0.2, 2.6, 0.15);

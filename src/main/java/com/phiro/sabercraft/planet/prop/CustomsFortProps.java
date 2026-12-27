@@ -60,9 +60,9 @@ public final class CustomsFortProps {
 		PropType.declare("fort_chair", -0.25, 0, -0.25, 0.25, 0.46, 0.25);
 		PropType.declare("fort_screen");
 		PropType.declare("fort_console", -1.0, 0, -0.5, 1.0, 0.95, 0.25);
-		PropType.declare("fort_skimmer", -0.4, 0, -1.2, 0.4, 0.95, 1.2);
-		PropType.declare("fort_transformer", -1.0, 0, -0.8, 1.0, 2.1, 0.8);
-		PropType.declare("fort_cradle", -0.65, 0, -0.65, 0.65, 1.2, 0.3);
+		PropType.declare("fort_skimmer", -0.4, 0, -0.75, 0.4, 0.5, 1.05, -0.3, 0.5, -1, 0.3, 0.95, 1.05);
+		PropType.declare("fort_transformer", -1, 0, -0.75, 1, 0.65, 0.75, -0.8, 0.65, -0.75, 0.8, 1.65, 0.8, -0.65, 1.65, -0.1, 0.65, 2.05, 0.1);
+		PropType.declare("fort_cradle", -0.6, 0, -0.65, 0.6, 0.25, 0.35, -0.5, 0.25, -0.65, 0.5, 1.2, 0.3);
 		PropType.declare("fort_duct");
 		PropType.declare("fort_tray");
 
@@ -72,9 +72,9 @@ public final class CustomsFortProps {
 		PropType.declare("fort_scratch");
 		PropType.declare("fort_question", -0.4, 0, -0.45, 0.4, 0.55, 0.4, -0.4, 0.5, -0.5, 0.4, 1.6, -0.3);
 		PropType.declare("fort_evidence", -0.95, 0, -0.5, 0.95, 2.0, -0.02);
-		PropType.declare("fort_balance", -0.4, 0, -0.4, 0.4, 2.2, 0.4);
-		PropType.declare("fort_lens", -0.75, 0, -0.75, 0.75, 1.9, 0.75);
-		PropType.declare("fort_hammer", -0.8, 0, -0.5, 0.8, 1.7, -0.1);
+		PropType.declare("fort_balance", -0.4, 0, -0.4, 0.4, 0.4, 0.4, -0.1, 0.4, -0.1, 0.1, 2.2, 0.1);
+		PropType.declare("fort_lens", -0.75, 0, -0.75, 0.75, 0.25, 0.75, -0.65, 0.25, -0.7, 0.7, 1.85, 0, -0.15, 0.25, 0, 0.15, 1.15, 0.2);
+		PropType.declare("fort_hammer", -0.8, 0, -0.5, 0.8, 0.5, 0, -0.8, 0.5, -0.5, 0.8, 1.7, -0.3);
 
 		// After the fight.
 		PropType.declare("fort_scorch");

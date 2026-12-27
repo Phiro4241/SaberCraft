@@ -17,7 +17,6 @@ import com.phiro.sabercraft.planet.OsmaraBlocks;
 final class Field {
 	private static final int Y = Plain.TOP + 1;
 	private static final BlockState AIR = Blocks.AIR.defaultBlockState();
-	private static final BlockState BARRIER = Blocks.BARRIER.defaultBlockState();
 
 	private Field() {
 	}
@@ -90,55 +89,26 @@ final class Field {
 
 	// --- Boats -------------------------------------------------------------------------------------------------
 
-	/** A boat that lies tipped in the salt, solid under its deck. {@code sunk}: how deep. */
-	private static void boat(Canvas c, String id, double x, double z, double sunk, float yaw, double pitch, double roll, int variant, double length, double wide, double high) {
-		double y = c.ground(x, z, Y + 3);
-
-		if (!Leaning.ground(c, id, x, y, z, yaw, pitch, roll, sunk, variant)) {
+	/** Something that lies tipped in the salt, as solid as it looks. {@code sunk}: how deep. */
+	private static void lie(Canvas c, String id, double x, double z, double sunk, float yaw, double pitch, double roll, int variant) {
+		if (!Leaning.firm(c, id, x, c.ground(x, z, Y + 3), z, yaw, pitch, roll, sunk, variant)) {
 			throw new IllegalStateException("No room for " + id + " at " + x + ", " + z);
-		}
-
-		double cos = Math.cos(Math.toRadians(yaw));
-		double sin = Math.sin(Math.toRadians(yaw));
-
-		for (int xx = (int) Math.floor(x - length); xx <= x + length; xx++) {
-			for (int zz = (int) Math.floor(z - length); zz <= z + length; zz++) {
-				double dx = xx + 0.5 - x;
-				double dz = zz + 0.5 - z;
-				double along = -dx * sin + dz * cos;
-				double across = dx * cos + dz * sin;
-
-				if (Math.hypot(along / (length / 2), across / (wide / 2)) > 1.0) {
-					continue;
-				}
-
-				for (int yy = Y; yy < y + high - 0.4; yy++) {
-					if (c.open(xx, yy, zz)) {
-						c.set(xx, yy, zz, BARRIER);
-					}
-				}
-
-				// The salt climbed up on it.
-				if (c.open(xx, Y - 1, zz)) {
-					c.set(xx, Y - 1, zz, Plain.SALT);
-				}
-			}
 		}
 	}
 
 	private static void boats(Canvas c) {
-		boat(c, "boat_fishing", 365.4, 611.0, 1.0, 118, -10, 20, 1, 7.0, 3.2, 1.4);
-		boat(c, "boat_launch", 401.6, 626.6, 1.1, -30, 10, -20, 0, 5.4, 2.4, 1.0);
-		boat(c, "boat_row", 372.6, 607.2, 0.35, 40, 0, 20, 2, 3.0, 1.2, 0.4);
-		boat(c, "boat_row", 379.6, 631.4, 0.45, -80, -20, 10, 5, 3.0, 1.2, 0.4);
-		boat(c, "boat_row", 407.4, 618.8, 0.3, 10, 0, -10, 7, 3.0, 1.2, 0.4);
-		boat(c, "boat_fishing_broken", 352.4, 616.4, 0.5, 60, 0, 0, 2, 6.0, 2.4, 1.0);
-		boat(c, "hull_bow", 394.4, 633.6, 0.9, 200, 20, 10, 0, 3.0, 2.4, 1.6);
-		boat(c, "boat_row_broken", 330.4, 606.8, 0.15, 65, 0, 10, 1, 0.1, 0.1, 0.0);
-		Leaning.ground(c, "mast", 390.4, Y, 611.4, 30, 10, -20, 2.5, 3);
-		Leaning.ground(c, "mast", 402.6, c.ground(402.6, 634.0, Y + 1), 634.0, 70, -10, 10, 3.0, 1);
-		Leaning.ground(c, "tide_gauge", 396.6, Y, 620.8, 20, 0, 10, 1.6, 0);
-		Leaning.ground(c, "crate_small", 398.4, Y, 620.0, 50, 10, 20, 1.1, 0);
+		lie(c, "boat_fishing", 365.4, 611.0, 1.0, 118, -10, 20, 1);
+		lie(c, "boat_launch", 401.6, 626.6, 1.1, -30, 10, -20, 0);
+		lie(c, "boat_row", 372.6, 607.2, 0.35, 40, 0, 20, 2);
+		lie(c, "boat_row", 379.6, 631.4, 0.45, -80, -20, 10, 5);
+		lie(c, "boat_row", 407.4, 618.8, 0.3, 10, 0, -10, 7);
+		lie(c, "boat_fishing_broken", 352.4, 616.4, 0.5, 60, 0, 0, 2);
+		lie(c, "hull_bow", 394.4, 633.6, 0.9, 200, 20, 10, 0);
+		lie(c, "boat_row_broken", 330.4, 606.8, 0.15, 65, 0, 10, 1);
+		Leaning.firm(c, "mast", 390.4, Y, 611.4, 30, 10, -20, 2.5, 3);
+		Leaning.firm(c, "mast", 402.6, c.ground(402.6, 634.0, Y + 1), 634.0, 70, -10, 10, 3.0, 1);
+		Leaning.firm(c, "tide_gauge", 396.6, Y, 620.8, 20, 0, 10, 1.6, 0);
+		Leaning.firm(c, "crate_small", 398.4, Y, 620.0, 50, 10, 20, 1.1, 0);
 		c.prop("anchor_big", 375.6, c.ground(375.6, 634.6), 634.6, 210, 0);
 		c.prop("chain_big", 377.4, c.ground(377.4, 633.4), 633.4, 30, 0);
 		c.prop("oars", 371.0, c.ground(371.0, 604.6), 604.6, 0, 1);

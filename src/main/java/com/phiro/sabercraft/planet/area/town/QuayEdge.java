@@ -126,7 +126,7 @@ final class QuayEdge {
 		c.fill(327, 85, 259, 328, 85, 260, COPING);
 		DockKit.flight(c, 328, LOW, 253, Direction.SOUTH, 6, 2, OsmaraBlocks.QUAY, STONE);
 		DockKit.rail(c, "railing", 328.9, 259, 328.9, 261, 86, 0, 91);
-		DockKit.rail(c, "railing", 326.9, 253, 326.9, 259, 86, 0, 92);
+		DockKit.rail(c, "railing", 326.9, 258, 326.9, 259, 86, 0, 92);
 		// The stone is wet for ever here.
 		c.set(329, LOW - 1, 256, OsmaraBlocks.QUAY.slab());
 		c.prop("boat_row_upturned", 329.4, LOW, 271.6, 8.0F, 1);
