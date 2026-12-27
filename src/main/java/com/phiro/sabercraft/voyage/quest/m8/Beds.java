@@ -90,8 +90,9 @@ final class Beds {
 				Actor front = Town.thing(s, "m8.front." + bed, looks.get(bed * 2), STORE.plus(-1.0, 0.0, 0.6));
 				Actor back = Town.thing(s, "m8.back." + bed, looks.get(bed * 2 + 1), STORE.plus(0.4, 0.0, 0.2));
 				Town.thing(s, "m8.bed." + bed, "prop:fort_cot", STORE);
-				front.act("push");
-				back.act("push");
+				// (The bed hangs between the two: who goes ahead has it behind them.)
+				front.act("").hold("none");
+				back.act("carry").hold("none");
 				Where goal = Where.map(PLACES[bed], 87.0, 225.2, 180.0F);
 				s.walk(front, goal, 1.9, null);
 				s.after(16, () -> s.walk(back, goal.plus(0.0, 0.0, 1.8), 1.9, null));

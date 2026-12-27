@@ -16,7 +16,7 @@ public final class Truth {
 	private static final Where BESIDE = Where.map(287.5, 91.5, 359.8, 0.0F);
 	/** Where one stands who listens. */
 	public static final Where BEFORE = Where.map(290.4, 90.0, 361.2, 115.0F);
-	private static final Where FRAME = Where.map(296.7, 90.0, 358.0, -115.0F);
+	private static final Where FRAME = Where.map(296.9, 90.0, 358.0, -92.0F);
 	private static final String[] PARTS = {"m6.wenna", "m6.wenna.who", "m6.wenna.night", "m6.wenna.back", "m6.wenna.us", "m6.wenna.choice", "m6.wenna.him"};
 	/** How long it is quiet after a part. */
 	private static final int[] QUIET = {30, 50, 70, 90, 70, 110, 1};

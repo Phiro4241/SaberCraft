@@ -152,7 +152,7 @@ final class Darkness {
 		soldier.z += off.z * 0.9;
 		woman.lookAt(soldier.pos(), 180.0F, true);
 		woman.hold("");
-		woman.pose(Actor.Pose.KNEEL).act("haul");
+		woman.pose(Actor.Pose.KNEEL).act("handhold");
 		s.after(20, () -> s.bark(woman.key, "m8.dark.hold"));
 	}
 
@@ -299,8 +299,11 @@ final class Darkness {
 			return;
 		}
 
-		Actor nilo = s.cast("nilo", Where.map(lamp.x + 1.6, 86.0, lamp.z - 2.8, 150.0F));
-		nilo.act("haul").talks = false;
+		Vec3 stands = new Vec3(lamp.x + 1.6, 86.0, lamp.z - 2.8);
+		Vec3 tied = new Vec3(lamp.x + 0.6, 87.0, lamp.z + 0.7);
+		Actor nilo = s.cast("nilo", new Where(Where.PLANET, stands, Where.look(stands, tied)));
+		// (He has a rope round one of its beams.)
+		nilo.pulls("haul", tied).talks = false;
 		s.cast("bexa", Where.map(lamp.x + 3.6, 86.0, lamp.z - 0.6, 90.0F)).act("handsup").talks = false;
 		Movable beam = Force.movable(s, "m8.roof", "prop:stall_burnt", Where.map(lamp.x + 0.4, 86.0, lamp.z + 1.4, 30.0F), 1.4).size(1.0, 1.6);
 		beam.actor.attentive = false;
@@ -420,7 +423,8 @@ final class Darkness {
 			s.set("tmp.m8.name");
 			s.sound("voyage.wood_break", nilo.pos().add(0.0, 3.0, 0.0), 1.2F, 0.7F);
 			s.bark("bexa", "m8.relight.nilo");
-			bexa.act("haul");
+			nilo.act("").hold("");
+			bexa.act("beckon");
 			s.walk(bexa, Where.map(nilo.x + 0.9, 86.0, nilo.z + 0.2, 100.0F), 6.0, () -> {
 				s.walk(nilo, Where.map(bexa.x + 1.3, 86.0, bexa.z - 0.9, 100.0F), 5.0, null);
 				s.after(8, () -> {

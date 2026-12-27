@@ -297,6 +297,9 @@ final class Works {
 		c.mark("mist.jetty", 537.4, y, 434.0, -90);
 		c.mark("mist.boat", 541.3, 74, 434.0, 0);
 		c.mark("mist.jetty.end", 536.5, y, 444.4, 0);
+		// The blocks of the two davits of the old man's boat, where ropes are hauled.
+		c.mark("rope.mist.davit.1", 539.4, y + 2.95, 431.82, -90);
+		c.mark("rope.mist.davit.2", 539.4, y + 2.95, 436.42, -90);
 		c.mark("mist.boats.1", 531.6, 74, 434.8, 180);
 		c.mark("mist.boats.2", 547.6, 74, 444.2, 0);
 		c.mark("mist.boats.3", 526.4, 74, 443.8, 180);

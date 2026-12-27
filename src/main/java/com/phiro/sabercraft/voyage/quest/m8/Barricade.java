@@ -51,8 +51,8 @@ final class Barricade {
 	private static void begin(VoyageSession s) {
 		s.cast("marl", Afternoon.task(ID).at()).act("think");
 		Actor owner = s.cast("m8.owner", "woman:6", Where.map(291.4, 86.0, 268.1, 145.0F)).named("who.m8.owner");
-		owner.act(s.has("m8.b.coat") ? "crossed" : "touch");
-		Actor rorrak = s.cast("rorrak", Where.map(303.8, 86.0, 260.4, 60.0F));
+		owner.act(s.has("m8.b.coat") || s.has("m8.b.2") ? "crossed" : "touch");
+		Actor rorrak = s.cast("rorrak", Where.map(305.45, 86.0, 262.5, 90.0F));
 		rorrak.act("push");
 		row(s);
 
@@ -87,6 +87,13 @@ final class Barricade {
 
 	private static void settled(VoyageSession s, Load load) {
 		s.set("m8.b." + load.number);
+		Actor owner = s.actor("m8.owner");
+
+		if (load.number == 2 && owner != null) {
+			// (What she had her hand on stands at the barricade now.)
+			owner.act("crossed");
+		}
+
 		s.sound("voyage.wood_break", load.to.at(), 0.6F, 0.7F);
 		s.effect("dust", load.to.at(), 1.0);
 		s.after(16, () -> s.bark(load.number == 2 ? "m8.owner" : "marl", "m8.load." + load.number));

@@ -1,0 +1,23 @@
+# Where the people of the missions work on something with their hands (for PlanetPreview --acts, beside the days and rounds):
+#   who act[:held] pose x y z yaw [overlay]       or   who act[:held] pose mark [overlay]
+# Not here: who works at a thing of the story itself (a barrow, a boat, a stall, the lift's cage), and who is aboard a ship.
+m1.dax repair:wrench STAND 319.7 80 232.6 -180
+m1.rorrak repair STAND 318.4 80 231.5 -90
+m1.folk1 haul:crate STAND 327.8 86 288.2 -135
+m1.marl hoist STAND 329.4 86 288 -90
+m1.oswin ring STAND town.tower.rope
+m2.juna weld:tool STAND 312.5 86 255.4 -90
+m2.wenna cook STAND 474.1 113 231.4 0
+m2.wenna.lift hoist STAND 456.9 112 230.5 90
+m4.hale type STAND fort.control.desk
+m5.tamsin repair STAND 642.9 47 302 90
+m6.wenna touch STAND 296.9 90 358 -92
+m7.oswin ring STAND town.tower.rope
+m7.kestrel repair:wrench KNEEL 331 86 261.85 -135
+m8.oswin ring STAND 260.86 105 251.54 60
+m8.rorrak push STAND 305.45 86 262.5 90
+m9.dax repair STAND 315.5 80 226 -90
+m9.rorrak push STAND 608.25 130 51.7 -90
+m9.kestrel type STAND dusk.way.kestrel
+m9.mate push STAND 655.7 140 26.2 90
+s2.reads touch STAND 200.8 104 299.9 -90

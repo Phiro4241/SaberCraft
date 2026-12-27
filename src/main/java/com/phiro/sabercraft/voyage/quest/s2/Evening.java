@@ -13,7 +13,7 @@ import com.phiro.sabercraft.voyage.quest.Side;
 public final class Evening {
 	private static final Where IN = Where.map(194.0, 104.0, 284.0, 0.0F);
 	private static final Where PATH = Where.map(204.4, 104.4, 161.6, 150.0F);
-	private static final Where READS = Where.map(200.35, 104.0, 299.9, -90.0F);
+	private static final Where READS = Where.map(200.8, 104.0, 299.9, -90.0F);
 	private static final Where BENCHES = Where.map(195.6, 104.0, 294.6, -50.0F);
 	private static final Where ODA = Where.map(199.3, 104.0, 302.6, -120.0F);
 	private static final Where PLANES = Where.map(196.6, 104.0, 303.2, -100.0F);

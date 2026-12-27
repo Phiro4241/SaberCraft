@@ -51,7 +51,7 @@ public final class LastHour {
 		s.cast("dax", Where.map(336.6, 86.45, 261.5, -40.0F)).pose(Actor.Pose.SIT).act("drink").hold("mug");
 		thing(s, "m7.box", "prop:crate_small:1", Where.map(336.6, 86.0, 261.5, 20.0F));
 		s.cast("mira", "town.bastion.seat").pose(Actor.Pose.SIT).act(s.has("c2.fleet.wait") ? "read" : "think").hold(s.has("c2.fleet.wait") ? "letter" : "");
-		s.cast("kestrel", Where.map(331.8, 86.0, 262.8, 150.0F)).pose(Actor.Pose.KNEEL).act("repair").hold("wrench");
+		s.cast("kestrel", Where.map(331.0, 86.0, 261.85, -135.0F)).pose(Actor.Pose.KNEEL).act("repair").hold("wrench");
 		s.cast("kesh", Where.map(348.6, 86.0, 261.0, -84.0F)).pose(Actor.Pose.STAND).act("lookout").hold("");
 		s.cast("elin", "town.quay.bench2.seat").pose(Actor.Pose.SIT).act("").hold("");
 		s.cast("wenna", Where.map(326.4, 86.0, 265.8, -70.0F)).pose(Actor.Pose.STAND).act("listen").hold("cane");

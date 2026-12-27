@@ -40,6 +40,8 @@ public final class Climb {
 	private static final int LOST = 900;
 	/** The cart in the mud, beside the way to the lighthouse. */
 	private static final double[] CART = {367.4, 238.6};
+	/** How deep her barrow has sunk in. */
+	private static final double SUNK = 0.14;
 	/** Where the old woman sweeps. */
 	static final Where SWEEPS = Where.map(461.4, 112.0, 230.8, -70.0F);
 
@@ -165,16 +167,14 @@ public final class Climb {
 		}
 
 		Vec3 at = ground(CART[0], CART[1]);
-		Actor hanne = s.cast("hanne", "farmer:6", new Where(Where.PLANET, at.add(1.7, 0.0, 1.0), 40.0F));
+		// (She stands at the handles.)
+		Actor hanne = s.cast("hanne", "farmer:6", new Where(Where.PLANET, ground(CART[0] + 0.65, CART[1] - 1.79), 20.0F));
 		hanne.named("who.hanne");
 		hanne.act("push");
-		Actor cart = s.cast("m2.cart", "crate:2", new Where(Where.PLANET, at.add(0.0, -0.35, 0.0), 200.0F));
+		// Her barrow with sacks on it, one wheel deep in the mud.
+		Actor cart = s.cast("m2.cart", "prop:handcart:0", new Where(Where.PLANET, at.add(0.0, -SUNK, 0.0), 200.0F));
 		cart.attentive = false;
 		cart.roll = 14.0F;
-		Actor load = s.cast("m2.cart.load", "crate:0", new Where(Where.PLANET, at.add(-0.1, 0.5, 0.1), 190.0F));
-		load.attentive = false;
-		load.scale = 0.7F;
-		load.roll = 14.0F;
 	}
 
 	private static void over(VoyageSession s) {
@@ -194,20 +194,16 @@ public final class Climb {
 		if (s.has("tmp.cart") && !s.has("tmp.wheel") && !s.talking()) {
 			s.set("tmp.wheel");
 			s.actor("hanne").act("push");
-			s.spot("m2.wheel", at.add(-0.4, 0.6, -0.6)).text("m2.wheel").radius(1.1F).hold(46).then(x -> {
+			s.spot("m2.wheel", at.add(-0.6, 0.45, -0.1)).text("m2.wheel").radius(1.1F).hold(46).then(x -> {
 				x.unspot("m2.wheel");
 				x.set("m2.cart.done");
 				x.shake(0.25, 8);
 				x.sound("voyage.rope_creak", at, 1.0F, 0.9F);
 				x.effect("dust", at, 1.2);
 
-				for (String key : List.of("m2.cart", "m2.cart.load")) {
-					Actor part = x.actor(key);
-
-					if (part != null) {
-						part.roll = 0.0F;
-						part.at(new Where(Where.PLANET, part.pos().add(0.3, 0.35, 0.5), part.yaw));
-					}
+				if (x.actor("m2.cart") instanceof Actor cart) {
+					cart.roll = 0.0F;
+					cart.at(new Where(Where.PLANET, cart.pos().add(-0.1, SUNK, 0.28), cart.yaw));
 				}
 
 				x.bark("hanne", "m2.cart.done");

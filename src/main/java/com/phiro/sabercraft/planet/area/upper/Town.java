@@ -225,6 +225,8 @@ final class Town {
 		this.c.prop("bucket", 211.4, LOW, 235.4, 0, 0);
 		this.c.prop("sign_scratch", 214.0, LOW + 0.3, 232.5 - 1.0, 0, 2);
 		this.c.mark("upper.well", 211.0, LOW, 234.0, -90);
+		// (Over its roller the rope comes that is pulled.)
+		this.c.mark("rope.upper.gear", 213.9, LOW + 2.28, 234.0, -90);
 		this.c.mark("upper.square", 216.5, LOW, 238.5, 110);
 		this.c.mark("travel.upper", 218.0, LOW, 238.5, 90);
 

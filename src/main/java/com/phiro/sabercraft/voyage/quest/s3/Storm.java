@@ -65,6 +65,8 @@ final class Storm {
 					glow.progress = 0.75F;
 					Actor young = Memory.figure(s, "s3.young", "docker:9", EDGE + FIRST, Z, 90.0F, "", 0);
 					young.name = "who.s3.young";
+					// (The rope he hauls at is the one in our hands: s3.line.)
+					young.hold("none");
 					Actor coil = s.cast("s3.coil", "prop:rope_coil:1", Where.map(COIL.x, COIL.y, COIL.z, 30.0F));
 					coil.attentive = false;
 					coil.name = "";

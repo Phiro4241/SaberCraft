@@ -202,7 +202,7 @@ public final class Cages {
 		job(s, "cageB", 27.4, 32.0, 62, 24);
 		job(s, "cageC", 31.4, 35.0, 52, 26);
 		Actor rusk = s.cast("rusk", "rusk", Where.map(657.6, FOOT, 302.4, 90.0F));
-		rusk.act("haul");
+		rusk.pulls("crank", new Vec3(X - 0.25, com.phiro.sabercraft.planet.area.trench.Descent.WHEEL, A));
 		rusk.attentive = false;
 
 		if (Double.isNaN(of(s).fog) || s.restored()) {
@@ -271,8 +271,8 @@ public final class Cages {
 
 		job(s, "cageB", 34.4, 39.0, 62, 22);
 		job(s, "cageC", 38.0, 42.6, 60, 14);
-		Actor rusk = s.cast("rusk", "rusk", Where.map(645.8, MID, 302.6, -90.0F));
-		rusk.act("haul");
+		Actor rusk = s.cast("rusk", "rusk", Where.map(645.1, MID, 302.3, -90.0F));
+		rusk.pulls("crank", new Vec3(X - 2.55, com.phiro.sabercraft.planet.area.trench.Descent.WHEEL, A));
 		rusk.attentive = false;
 		s.after(16, () -> s.bark("rusk", "m5.cage.4"));
 

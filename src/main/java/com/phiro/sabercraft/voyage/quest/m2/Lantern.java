@@ -23,7 +23,7 @@ public final class Lantern {
 	private static final double TEA = 14.8;
 	private static final double LIGHT = 15.4;
 	private static final double GOLD = 16.4;
-	private static final Where STOVE = Where.map(472.7, 113.0, 230.3, -20.0F);
+	private static final Where STOVE = Where.map(474.1, 113.0, 231.4, 0.0F);
 	/** Upstairs: beside the lens, in the beam, in the door to the gallery. */
 	private static final Where BESIDE = Where.map(468.5, 132.0, 228.4, -120.0F);
 	private static final Where BEAM = Where.map(470.0, 132.0, 226.5, -90.0F);

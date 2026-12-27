@@ -145,11 +145,16 @@ public final class Figures {
 
 		boolean roped = Ropes.pulls(m.act) && Ropes.draw(b, m, a);
 
-		if (m.right != null && !(roped && m.right.is("hawser"))) {
+		if (m.held.equals("cart")) {
+			Ropes.cart(b);
+		}
+
+		// (Both hands are on the rope then.)
+		if (m.right != null && !roped) {
 			thing(b, m, m.right, -1, pen, detail);
 		}
 
-		if (m.left != null) {
+		if (m.left != null && !roped) {
 			thing(b, m, m.left, 1, pen, detail);
 		}
 

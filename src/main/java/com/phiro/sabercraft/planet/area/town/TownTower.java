@@ -278,7 +278,8 @@ final class TownTower {
 		}
 
 		c.prop("bell_great", CX, BELL + 3.3, CZ, 0, 0);
-		c.air(261, BELL - 1, 251);
+		// (Its rope comes down to the ringer through a hole.)
+		c.air(260, BELL - 1, 251);
 		// The ladder comes up in the north.
 		Building.ladder(c, 260, BELL - 1, 245, Direction.SOUTH, BELL - 1);
 		c.set(259, BELL, 245, OsmaraBlocks.BOATWOOD.fence);

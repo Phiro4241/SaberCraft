@@ -20,6 +20,7 @@ final class TownModels {
 		PropModels.add("boat_bar", Kit.of(TownModels::boatBar));
 		PropModels.add("holo_anchor", Kit.of(TownModels::holoAnchor));
 		PropModels.add("bell_great", Kit.of(TownModels::bellGreat));
+		PropModels.add("well_pulley", Kit.of(TownModels::wellPulley));
 		PropModels.add("bell_great_fallen", Kit.of(TownModels::bellFallen));
 		PropModels.add("clock_great", Kit.of(TownModels::clockGreat));
 		PropModels.add("gears_wall", Kit.of(TownModels::gearsWall));
@@ -375,8 +376,18 @@ final class TownModels {
 			k.beam(1.42, 2.7, 0, 1.42, 2.7 + Math.sin(a) * 0.95, Math.cos(a) * 0.95, 0.05, 0.07);
 		}
 
-		k.mat(CommonTiles.ROPE).rope(1.42, 2.7, 0.99, 1.42, -5.6, 0.95, 0, 0.026, 4).ball(1.42, 0.2, 0.96, 0.07, 6, 4);
-		k.mat(CommonTiles.CANVAS, Kit.RED).post(1.42, 0.955, -5.3, -4.7, 0.045, 0.045, 7);
+		// It runs aslant to the hole in the floor, through a ring, and hangs down in the room below, right before whoever rings.
+		k.mat(CommonTiles.ROPE).rope(1.42, 2.7, 0.99, 0.13, -3.2, 1.17, 0, 0.026, 4).rope(0.13, -3.2, 1.17, 0.13, -6.45, 1.17, 0, 0.026, 4).ball(0.13, -6.45, 1.17, 0.07, 6, 4);
+		k.mat(CommonTiles.IRON).hoop(0.13, -3.26, 1.17, 0.09, 0.022, 10, 5, 1).bar(0.13, -3.27, 1.26, 0.13, -3.27, 1.5, 0.022, 0.022, 5);
+		k.mat(CommonTiles.CANVAS, Kit.RED).post(0.13, 1.17, -6.15, -5.35, 0.045, 0.045, 7);
+	}
+
+	/** The wheel of a well, hung under a beam (the origin), with the rope that goes down into the water; what is pulled up at it is drawn with who pulls. */
+	private static void wellPulley(Kit k) {
+		k.mat(CommonTiles.IRON).bar(0, 0.05, 0, 0, -0.14, 0, 0.025, 0.025, 6).box(-0.075, -0.4, -0.03, -0.055, -0.12, 0.03).box(0.055, -0.4, -0.03, 0.075, -0.12, 0.03).box(-0.075, -0.14, -0.03, 0.075, -0.115, 0.03);
+		k.bar(-0.09, -0.34, 0, 0.09, -0.34, 0, 0.018, 0.018, 6);
+		k.mat(CommonTiles.WOOD_BROWN).hoop(0, -0.34, 0, 0.14, 0.03, 16, 6, 0).bar(0, -0.47, 0, 0, -0.21, 0, 0.02, 0.02, 5).bar(0, -0.34, -0.13, 0, -0.34, 0.13, 0.02, 0.02, 5);
+		k.mat(CommonTiles.ROPE).rope(0, -0.34, -0.17, 0, -4.4, -0.17, 0, 0.022, 4).hoop(0, -0.34, 0, 0.165, 0.016, 16, 4, 0);
 	}
 
 	/** The same bell on its side in what is left of its yoke, a crack up its flank. */

@@ -55,7 +55,8 @@ final class TownLife {
 		c.fill(274, y + 3, 234, 278, y + 3, 234, OsmaraBlocks.ROOF_SEA.stairs(S));
 		c.fill(274, y + 3, 236, 278, y + 3, 236, OsmaraBlocks.ROOF_SEA.stairs(N));
 		c.fill(275, y + 4, 235, 277, y + 4, 235, OsmaraBlocks.ROOF_SEA.slab());
-		c.prop("chain_hung", 276.5, y + 1, 235.5, 0, 0);
+		c.prop("well_pulley", 276.5, y + 3, 235.5, 0, 0);
+		c.mark("rope.town.well", 276.5, y + 2.75, 235.6, 0);
 		c.prop("bucket", 278.6, y, 236.4, 0, 0);
 		TownKit.mark(c, "well", 276.5, y, 238.0, 180);
 		TownKit.seat(c, "bench_stone", 273.4, y, 234.6, 90, 0, "well.seat");

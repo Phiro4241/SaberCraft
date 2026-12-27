@@ -465,7 +465,8 @@ public final class Mission5 {
 					x.actor("echo.m5.house.small").scale = 0.72F;
 				}
 			});
-			e.act(0, "boy", "haul");
+			// (She rides on his back: his hands hold her legs.)
+			e.act(0, "boy", "hips");
 			e.say(10, "boy", "m5.echo2.1");
 			e.walk(16, "boy", bend.plus(0.3, 0.0, 3.4), 0.7);
 			e.walk(16, "small", bend.plus(0.3, 0.62, 3.1), 0.7);

@@ -464,6 +464,21 @@ final class Acts {
 				s.v[Stance.LOOK] = 0.2F;
 				s.v[Stance.BROW] = -0.5F;
 			}
+			case "crank" -> {
+				// Both cranks of a winch, one up when the other is down; the weight goes over them.
+				float turned = cranked(m);
+
+				for (int side = -1; side <= 1; side += 2) {
+					float a = side < 0 ? turned : turned + Mth.PI;
+					reach(s, side, 0.25F, CRANK_Y + Mth.cos(a) * CRANK_R, CRANK_Z + Mth.sin(a) * CRANK_R).elbow(side, 0.9F, -0.4F, -0.3F).wrist(side, -0.1F, 0.0F, 1.0F, 0.0F, 1.0F, 0.0F).open(side, 0.0F);
+				}
+
+				s.add(Stance.BACK_PITCH, 15.0F);
+				s.add(Stance.BACK_YAW, Mth.cos(turned) * 7.0F);
+				s.add(Stance.HEAD_PITCH, -9.0F);
+				s.add(Stance.HIP_Y, (-0.035F + 0.012F * Mth.cos(turned * 2.0F)) * still);
+				s.v[Stance.BROW] = -0.5F;
+			}
 			case "play" -> play(s, m, t, still);
 			case "sing" -> {
 				float sway = Mth.sin(t * 1.5F);
@@ -933,11 +948,29 @@ final class Acts {
 		}
 	}
 
+	/** The axle of the winch somebody cranks, before them (blocks over the floor, ahead), and how long its cranks are. */
+	static final float CRANK_Y = 1.02F;
+	static final float CRANK_Z = 0.46F;
+	static final float CRANK_R = 0.17F;
+
+	/** How far the cranks are turned (radians). */
+	static float cranked(Motion m) {
+		return round(m, 1.5F) * Mth.TWO_PI;
+	}
+
+	/** One pull at a rope (seconds). */
+	static final float HAUL = 2.2F;
+
+	/** How far a pull is: 0 the arms stretched ahead, 1 the whole weight thrown back. */
+	static float pull(Motion m) {
+		float c = round(m, HAUL);
+		return c < 0.3F ? 1.0F - Motion.smooth(c / 0.3F) : Motion.smooth((c - 0.3F) / 0.6F);
+	}
+
 	/** Hand over hand on a rope that comes from ahead. */
 	private static void haul(Stance s, Motion m, float t, float still) {
-		float c = round(m, 2.2F);
 		// Reaches ahead (both arms), then throws its weight back.
-		float pull = c < 0.3F ? 1.0F - Motion.smooth(c / 0.3F) : Motion.smooth((c - 0.3F) / 0.6F);
+		float pull = pull(m);
 		s.hand(-1, 0.03F, Mth.lerp(pull, 1.12F, 0.98F), Mth.lerp(pull, 0.42F, 0.19F)).hangs(-1, 0.0F).belongs(-1, 0.0F, 0.0F).elbow(-1, 0.85F, -0.4F, -0.4F).wrist(-1, -0.45F, 0.0F, 0.8F, 0.0F, 0.0F, 1.0F);
 		s.hand(1, 0.03F, Mth.lerp(pull, 1.14F, 1.02F), Mth.lerp(pull, 0.58F, 0.37F)).hangs(1, 0.0F).belongs(1, 0.0F, 0.0F).elbow(1, 0.85F, -0.4F, -0.4F).wrist(1, -0.45F, 0.0F, 0.8F, 0.0F, 0.0F, 1.0F);
 		float lean = Mth.lerp(pull, 10.0F, -13.0F);

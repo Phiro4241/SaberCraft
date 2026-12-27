@@ -171,7 +171,7 @@ public final class Wards {
 
 					if (!s.has("tmp.m9.archive") && !s.has("tmp.m9.picking") && s.near("dusk.post.8", 7.0)) {
 						s.set("tmp.m9.picking");
-						Companions.task(s, Dusk.mate(s), Where.of("dusk.post.8"), Dusk.mate(s).equals("rorrak") ? "push" : "tinker", 50, () -> {
+						Companions.task(s, Dusk.mate(s), Where.of("dusk.post.8").step(0.0, 0.0, 0.3), Dusk.mate(s).equals("rorrak") ? "push" : "tinker", 50, () -> {
 							Dusk.open(s, 9);
 							s.set("tmp.m9.archive");
 						});

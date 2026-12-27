@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m5;
 
+import net.minecraft.world.phys.Vec3;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -44,10 +46,10 @@ public final class Mission5Crew {
 	/** Those who hold the rope, at the head of the shaft. */
 	public static void rope(VoyageSession s) {
 		if (tamsin(s)) {
-			s.cast("tamsin", Where.map(644.2, 47.0, 304.6, 90.0F)).act("repair");
+			s.cast("tamsin", Where.map(642.9, 47.0, 302.0, 90.0F)).act("repair");
 		} else {
 			s.cast("dax", Where.map(644.6, 47.0, 304.4, -80.0F)).act("think");
-			s.cast("rorrak", Where.map(643.4, 47.0, 302.0, 90.0F)).act("haul");
+			s.cast("rorrak", Where.map(643.4, 47.0, 302.0, 90.0F)).pulls("haul", new Vec3(642.05, 48.3, 302.0));
 		}
 	}
 

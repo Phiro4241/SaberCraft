@@ -32,13 +32,14 @@ ride along 12 330 270 345 262; ride off; wait 5
 tp travel.lighthouse
 until at:m2.foot 15
 wait 20; skip
+# (The way up is walked in m2_climb and m2_climb2.)
 tp light.climb.1; wait 10; tp light.climb.2; wait 10; tp light.climb.3
 until at:m2.ledge 10
 die; wait 20
 expect at:m2.ledge
-tp light.climb.4; wait 10; tp light.climb.5
+tp light.climb.4; wait 10; tp light.climb.5; wait 10; tp light.climb.6; wait 10; tp light.climb.7
 until at:m2.last 10
-tp light.climb.6; wait 10; tp light.climb.7; wait 10; tp light.climb.8; wait 10; tp light.top
+tp light.climb.8; wait 10; tp light.climb.9; wait 10; tp light.climb.10; wait 10; tp light.top
 until at:m2.door 10
 wait 20; skip; wait 10; through 1 1 1 1 1 1
 tp light.room
@@ -62,7 +63,7 @@ until at:m2.after 60
 wait 10; by wenna 2.6 0; talk wenna; through 1 1 1 1 1 1
 until at:m2.leave 10
 by wenna 2.4 0; heard 10; through 1 1 1 1
-at 453.9 112.1 231 90 10
+tp light.lift.top; wait 10; shot m2_lift; walk 449.7 112 230.5
 until at:m2.down 10
 wait 200; shot m2_down
 until done:m2 40

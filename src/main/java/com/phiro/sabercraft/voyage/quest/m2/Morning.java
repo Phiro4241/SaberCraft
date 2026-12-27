@@ -89,14 +89,14 @@ public final class Morning {
 				.enter(s -> {
 					about(s);
 					workshop(s);
-					s.cast("juna", Where.map(311.2, 86.0, 256.2, -60.0F)).act("weld").hold("tool");
+					s.cast("juna", Where.map(312.5, 86.0, 255.4, -90.0F)).act("weld").hold("tool");
 				})
 				.tick(s -> {
 					Actor juna = s.actor("juna");
 
 					if (juna != null && juna.distance(s.pos()) < 7.5 && !s.has("tmp.hey")) {
 						s.set("tmp.hey");
-						s.effect("sparks", juna.pos().add(0.8, 1.0, 0.4), 0.8);
+						s.effect("sparks", juna.pos().add(0.75, 1.0, 0.0), 0.8);
 						s.bark("juna", "m2.juna.hey");
 						juna.act("");
 					}

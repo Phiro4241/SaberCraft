@@ -82,8 +82,8 @@ final class LastBell {
 	}
 
 	private static void oswin(VoyageSession s) {
-		Actor oswin = s.cast("oswin", Where.of("town.tower.rope").plus(1.4, 0.0, -0.6).facing(70.0F));
-		oswin.act("haul");
+		Actor oswin = s.cast("oswin", Bellrope.OSWIN);
+		oswin.act("ring");
 		oswin.hold("");
 		oswin.talks = false;
 	}
@@ -141,7 +141,7 @@ final class LastBell {
 		s.effect("dust", BELL.add(0.0, 1.4, 0.0), 1.0 + strokes * 0.2);
 
 		if (oswin != null) {
-			oswin.act(strokes % 2 == 0 ? "haul" : "nod");
+			oswin.act(strokes % 2 == 0 ? "ring" : "nod");
 		}
 
 		if (strokes == 2 || strokes == 4 || strokes == 6) {
@@ -196,10 +196,10 @@ final class LastBell {
 		Film film = Film.of("m8.alone").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").great();
 		film.shot(90, Point.at(278.2, 88.1, 237.6), Point.at(265.5, 99.0, 247.5), Point.at(277.8, 88.1, 237.9), Point.at(265.5, 101.0, 247.5)).fov(0.9).without()
 				.at(0, s -> people(s));
-		film.shot(96, Point.at(260.2, 107.0, 247.0), Point.at(261.8, 106.6, 251.0), Point.at(260.35, 106.95, 247.4), Point.at(261.7, 106.6, 251.0)).fov(0.8).without()
+		film.shot(96, Point.at(260.2, 107.0, 247.0), Point.at(261.4, 106.7, 251.4), Point.at(260.35, 106.95, 247.4), Point.at(261.3, 106.7, 251.4)).fov(0.8).without()
 				.at(0, s -> {
-					Actor oswin = s.cast("oswin", Where.map(261.6, 105.0, 251.0, 172.0F));
-					oswin.hold("hammer");
+					Actor oswin = s.cast("oswin", Bellrope.OSWIN.facing(172.0F));
+					oswin.hold("");
 					oswin.act("");
 				})
 				.say(14, "oswin", "m8.film.tam")
@@ -207,9 +207,9 @@ final class LastBell {
 					Actor oswin = s.actor("oswin");
 
 					if (oswin != null) {
-						oswin.yaw = -100.0F;
-						oswin.headYaw = -100.0F;
-						oswin.act("hammer");
+						oswin.yaw = Bellrope.OSWIN.yaw();
+						oswin.headYaw = Bellrope.OSWIN.yaw();
+						oswin.act("ring");
 					}
 				});
 		// Down there they all look up, and she counts.

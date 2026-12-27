@@ -176,6 +176,14 @@ public final class Actor {
 		return this;
 	}
 
+	/** How {@link #held} begins for somebody at a rope whose other end the story names: then x/y/z. */
+	public static final String TIED = "hawser@";
+
+	/** Hauls (or "hoist", "ring") at a rope that is tied there, in the place's own coordinates. */
+	public Actor pulls(String act, Vec3 at) {
+		return this.act(act).hold(String.format(java.util.Locale.ROOT, "%s%.2f/%.2f/%.2f", TIED, at.x, at.y, at.z));
+	}
+
 	public Actor side(Side side) {
 		this.side = side;
 		return this;

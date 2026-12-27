@@ -109,8 +109,9 @@ public final class Films7 {
 				.at(0, s -> {
 					Cove7.enter(s, true);
 					Cove7.out(s);
-					with(s, "juna", a -> a.at(Where.map(82.4, 77.0, 451.6, 90.0F)).act("haul"));
-					with(s, "rorrak", a -> a.at(Where.map(90.6, 77.0, 451.4, -90.0F)).act("haul"));
+					// Behind her stern, each at a rope to a corner of the cloth.
+					with(s, "juna", a -> a.at(Where.map(83.4, 77.0, 445.0, 0.0F)).pulls("haul", new Vec3(83.6, 77.5, 448.2)));
+					with(s, "rorrak", a -> a.at(Where.map(89.6, 77.0, 445.0, 0.0F)).pulls("haul", new Vec3(89.4, 77.5, 448.2)));
 				})
 				// From below: a sail, and something in it.
 				.shot(96, Point.at(pad.x + 3.4, pad.y + 0.7, pad.z + 9.4), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0), Point.at(pad.x + 2.2, pad.y + 0.8, pad.z + 8.6), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0)).fov(0.86).fadeIn(10).free().without()
@@ -373,7 +374,7 @@ public final class Films7 {
 					crowd(s);
 				})
 				.shot(96, Point.at(257.4, 107.1, 250.0), Point.at(260.6, 106.3, 251.5), Point.at(257.8, 107.0, 250.1), Point.at(260.8, 106.3, 251.5)).fov(0.84).fadeIn(12).without().free()
-				.at(0, s -> s.cast("oswin", "town.tower.rope").act("ring").hold("rope"))
+				.at(0, s -> s.cast("oswin", "town.tower.rope").act("ring").hold(""))
 				.show(18, s -> s.sound("voyage.bell", new Vec3(263.6, 109.0, 250.2), 3.0F, 1.0F))
 				.show(62, s -> s.sound("voyage.bell", new Vec3(263.6, 109.0, 250.2), 3.0F, 1.0F))
 				.shot(112, Point.at(351.4, 87.3, 274.6), Point.at(341.0, 87.4, 260.6), Point.at(351.0, 87.5, 273.4), Point.at(341.0, 87.6, 260.0)).fov(0.9).free().without()

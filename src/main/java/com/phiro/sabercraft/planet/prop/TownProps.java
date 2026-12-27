@@ -54,6 +54,7 @@ public final class TownProps {
 		PropType.declare("boat_bar", bar);
 		PropType.declare("holo_anchor");
 		PropType.declare("bell_great");
+		PropType.declare("well_pulley");
 		PropType.declare("bell_great_fallen", -1.2, 0, -1.2, 1.2, 1.7, 1.2);
 		PropType.declare("clock_great");
 		PropType.declare("gears_wall");

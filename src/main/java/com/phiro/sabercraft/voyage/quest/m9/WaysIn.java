@@ -185,7 +185,7 @@ public final class WaysIn {
 				.armed()
 				.hour(3.7, true)
 				.enter(s -> {
-					Actor rorrak = s.cast("rorrak", Where.map(607.9, 130.0, 51.7, -90.0F));
+					Actor rorrak = s.cast("rorrak", Where.map(608.25, 130.0, 51.7, -90.0F));
 					rorrak.act("push");
 					rorrak.attentive = false;
 					s.after(20, () -> s.bark("rorrak", "m9.rorrak.wall.1"));

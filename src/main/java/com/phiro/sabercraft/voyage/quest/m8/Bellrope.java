@@ -18,6 +18,8 @@ final class Bellrope {
 	private static final Vec3 COIL = Where.of("town.tower.foot").at().add(1.6, 0.0, -0.9);
 	private static final Vec3 BELL = Where.of("town.tower.bell").at();
 	private static final Vec3 ROPE = Where.of("town.tower.rope").at();
+	/** Where the ringer stands: across from the player, the bell's rope between his hands. */
+	static final Where OSWIN = Where.map(260.86, 105.0, 251.54, 60.0F);
 	/** From one stroke to the next; how early or late one may pull. */
 	static final int SWING = 46;
 	private static final int WINDOW = 9;
@@ -74,7 +76,7 @@ final class Bellrope {
 	}
 
 	private static void above(VoyageSession s) {
-		s.cast("oswin", Where.of("town.tower.rope").plus(1.4, 0.0, -0.6).facing(70.0F)).act("lookout");
+		s.cast("oswin", OSWIN).act("lookout");
 	}
 
 	private static void yoke(VoyageSession s) {

@@ -123,9 +123,9 @@ public final class Harbour {
 	private static void town(VoyageSession s) {
 		docked(s);
 		// The crew goes its ways.
-		Actor dax = s.cast("dax", Where.map(316.8, 80.0, 233.6, 20.0F)).act("repair");
+		Actor dax = s.cast("dax", Where.map(319.7, 80.0, 232.6, -180.0F)).act("repair");
 		dax.hold("wrench");
-		s.cast("rorrak", Where.map(318.6, 80.0, 235.2, 110.0F)).act("repair");
+		s.cast("rorrak", Where.map(318.4, 80.0, 231.5, -90.0F)).act("repair");
 		s.cast("r2v7", Where.map(314.6, 80.0, 226.0, 60.0F));
 		Actor kestrel = s.cast("kestrel", Where.map(311.4, 80.0, 226.2, 100.0F));
 		s.after(30, () -> s.walk(kestrel, Where.map(309.9, 80.0, 216.4, 90.0F), 1.9, () -> kestrel.act("lookout")));
@@ -159,13 +159,17 @@ public final class Harbour {
 			String look = List.of("woman:4", "docker:3", "fisher:6", "child:2").get(i);
 			String from = List.of("town.quay.north", "town.quay.lift.top", "town.market.fish.front", "town.idle.18").get(i);
 			String home = List.of("town.house5.door", "town.house1.door", "town.house7.door", "town.house1.door").get(i);
-			Actor one = s.cast(key, look, Where.of(from));
-			one.act(List.of("carry", "haul", "carry", "").get(i)).hold(List.of("basket", "rope", "crate", "bucket").get(i));
+			// (One pulls a crate over the stones before he takes it up.)
+			Actor one = s.cast(key, look, i == 1 ? Where.map(327.8, 86.0, 288.2, -135.0F) : Where.of(from));
+			one.act(List.of("carry", "haul", "carry", "").get(i)).hold(List.of("basket", "crate", "crate", "bucket").get(i));
 			double speed = i == 3 ? 4.6 : 2.2;
-			s.after(300 + i * 160, () -> s.walk(one, Where.of(home), speed, () -> {
-				s.sound("voyage.door_wood", one.pos(), 0.8F, 0.95F);
-				s.remove(one);
-			}));
+			s.after(300 + i * 160, () -> {
+				one.act(one.act.equals("haul") ? "carry" : one.act);
+				s.walk(one, Where.of(home), speed, () -> {
+					s.sound("voyage.door_wood", one.pos(), 0.8F, 0.95F);
+					s.remove(one);
+				});
+			});
 		}
 	}
 
@@ -273,7 +277,7 @@ public final class Harbour {
 				.show(76, s -> bell(s, false))
 				// He who rings.
 				.shot(84, Point.at(263.4, 106.9, 249.0), Point.at(260.2, 106.6, 252.0), Point.at(263.0, 106.7, 249.8), Point.at(260.2, 106.4, 252.0))
-				.at(0, s -> s.cast("oswin", "town.tower.rope").act("ring").hold("rope"))
+				.at(0, s -> s.cast("oswin", "town.tower.rope").act("ring").hold(""))
 				.show(6, s -> bell(s, false))
 				.show(62, s -> bell(s, false))
 				// The street empties, the shutters close.
