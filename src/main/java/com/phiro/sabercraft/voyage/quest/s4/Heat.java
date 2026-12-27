@@ -116,6 +116,8 @@ public final class Heat implements Race.Show {
 			race.rider(0).craft.state = 1;
 			Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, course.at(5.0), course.yaw(5.0)));
 			craft.attentive = false;
+			craft.radius = 0.8F;
+			craft.height = 1.2F;
 			craft.name = "";
 			this.light = new Rider(course, craft, null, 6.0, 0.0);
 			this.light.racer = true;
@@ -124,6 +126,7 @@ public final class Heat implements Race.Show {
 		} else {
 			// (Half of them at the start, where it comes round again.)
 			Grid.crowd(s, course, 0.0);
+			Grid.settle(s);
 		}
 	}
 

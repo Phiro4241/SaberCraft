@@ -166,8 +166,8 @@ final class RaceGear {
 				double yaw = track.yaw(along) + 180.0;
 				double low = low(g, at, yaw, 0.15);
 
-				// (Not down in one of the pools that reach up to the edge here and there.)
-				if (!roped && room(g, track, at, along) && g.c.ground(at[0], at[1]) > low - 0.3) {
+				// (Not in the small pool of the flats that reaches up to the edge of the third course.)
+				if (!roped && room(g, track, at, along) && Math.hypot(at[0] - 463.0, at[1] - 556.0) > 4.2) {
 					g.c.prop("w_race_stake", at[0], low, at[1], (float) yaw, side < 0 ? 0 : 1);
 				}
 			}

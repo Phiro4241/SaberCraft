@@ -3,7 +3,9 @@ package com.phiro.sabercraft.voyage.quest.s4;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jspecify.annotations.Nullable;
 
@@ -173,7 +175,7 @@ public final class Grid {
 	}
 
 	/** Everybody on what is really under their feet, now that it is there. */
-	private static void settle(VoyageSession s) {
+	static void settle(VoyageSession s) {
 		for (Actor actor : List.copyOf(s.actors())) {
 			if (!actor.quest.equals("s4") || actor.key.startsWith("race.") || !s.level().isLoaded(BlockPos.containing(s.world(actor.pos())))) {
 				continue;
@@ -185,14 +187,25 @@ public final class Grid {
 				continue;
 			}
 
-			// (With one foot on a step they stand on it, not in it.)
-			for (int i = 0; i < 4; i++) {
-				double beside = s.ways(Where.PLANET).floor(actor.x + (i % 2 * 2 - 1) * 0.24, floor, actor.z + (i / 2 * 2 - 1) * 0.24, 0.65);
-				floor = Double.isNaN(beside) ? floor : Math.max(floor, beside);
-			}
-
-			actor.y = floor;
+			actor.y = step(s, actor, floor);
 		}
+	}
+
+	/** With one foot on a step they stand on it, not in it: the highest thing under both their feet that one could step up to. */
+	private static double step(VoyageSession s, Actor actor, double floor) {
+		Vec3 at = s.world(new Vec3(actor.x, floor, actor.z));
+		AABB feet = new AABB(at.x - 0.23, at.y, at.z - 0.23, at.x + 0.23, at.y + 0.62, at.z + 0.23);
+		double top = at.y;
+
+		for (VoxelShape shape : s.level().getBlockCollisions(null, feet)) {
+			for (AABB part : shape.toAabbs()) {
+				if (part.intersects(feet) && part.maxY < at.y + 0.62) {
+					top = Math.max(top, part.maxY);
+				}
+			}
+		}
+
+		return floor + top - at.y;
 	}
 
 	public static void clear(VoyageSession s) {

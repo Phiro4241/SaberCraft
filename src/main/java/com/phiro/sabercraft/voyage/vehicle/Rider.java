@@ -113,6 +113,11 @@ public final class Rider {
 		float want = Where.look(here, aim);
 		double off = Mth.wrapDegrees(want - this.body.yaw);
 
+		// Over the line it rolls out straight on, each on its own side (to turn round for a point behind it would take it into the others).
+		if (this.racer && this.finished) {
+			off = Mth.wrapDegrees(this.course.yaw(this.course.length()) - this.body.yaw);
+		}
+
 		// Who drives close beside it: a little room.
 		for (Rider other : others) {
 			if (other != this) {

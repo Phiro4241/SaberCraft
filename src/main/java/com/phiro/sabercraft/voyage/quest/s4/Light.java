@@ -66,6 +66,8 @@ public final class Light {
 		sit(s, way, 0.5);
 		Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, way.at(8.0), way.yaw(8.0)));
 		craft.attentive = false;
+		craft.radius = 0.8F;
+		craft.height = 1.2F;
 		craft.name = "";
 		Kept kept = s.data(Kept.class, Kept::new);
 		kept.light = craft;
@@ -198,6 +200,8 @@ public final class Light {
 		if (!s.has("s4.truth")) {
 			Actor light = s.cast("s4.light", "speeder:light", Where.map(723.2, 53.6, 691.6, -75.0F));
 			light.attentive = false;
+			light.radius = 0.8F;
+			light.height = 1.2F;
 			light.name = "";
 			look(s, "place", PLACE);
 			look(s, "lamp", LAMP);

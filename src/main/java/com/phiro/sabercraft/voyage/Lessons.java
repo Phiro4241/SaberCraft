@@ -88,8 +88,11 @@ public final class Lessons implements Feature {
 
 		Told told = of(s);
 
+		boolean fight = s.threatened();
+
 		if (told.asked != null) {
-			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s) && !Vehicles.playing(s)) {
+			// (One that waits for quiet makes way as soon as a fight begins: that has its own.)
+			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s) && !Vehicles.playing(s) && told.asked.fight == fight) {
 				return;
 			}
 
@@ -101,8 +104,6 @@ public final class Lessons implements Feature {
 		if (s.filming() || s.talking() || Vehicles.playing(s)) {
 			return;
 		}
-
-		boolean fight = s.threatened();
 
 		for (Lesson lesson : ALL) {
 			if (lesson.fight == fight && (fight || s.left("lesson.gap") <= 0) && !s.has("hinted." + lesson.id) && lesson.when.test(s)) {

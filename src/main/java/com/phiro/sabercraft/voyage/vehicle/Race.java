@@ -240,9 +240,9 @@ public final class Race {
 	/** How much slower somebody drives who is far ahead of the player (looks round, enjoys it), by the difficulty. */
 	private static double ease(VoyageSession s) {
 		return switch (s.difficulty()) {
-			case EASY -> 0.14;
-			case NORMAL -> 0.10;
-			case HARD -> 0.05;
+			case EASY -> 0.30;
+			case NORMAL -> 0.24;
+			case HARD -> 0.08;
 		};
 	}
 
