@@ -178,7 +178,8 @@ public final class Grid {
 		boolean all = true;
 
 		for (Actor actor : List.copyOf(s.actors())) {
-			if (!actor.quest.equals("s4") || actor.key.startsWith("race.")) {
+			// (Those who look on when one rides for the time alone belong to no quest.)
+			if (!actor.quest.equals("s4") && !actor.key.startsWith("s4.fan.") || actor.key.startsWith("race.")) {
 				continue;
 			}
 
