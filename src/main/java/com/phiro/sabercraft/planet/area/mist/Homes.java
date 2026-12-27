@@ -242,7 +242,7 @@ final class Homes {
 		MistKit.lamp(c, "wall", 551.9, y + 1.6, 380.5, 0, MistKit.BLUE);
 		c.mark("mist.house2.door", 543.5, y, 381.0, 0);
 		c.mark("mist.house2.door.2", 550.5, y, 381.0, 0);
-		c.mark("mist.house2.in", 543.7, y, 377.5, 180);
+		c.mark("mist.house2.in", 543.4, y, 377.5, 180);
 		c.zone("in.mist.house2", 541, y - 1, 369, 553, top + 3, 380, true);
 	}
 

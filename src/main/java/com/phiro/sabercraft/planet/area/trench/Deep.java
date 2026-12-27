@@ -70,7 +70,7 @@ public final class Deep {
 		}
 
 		// The nest, the high ledge in the gorge, what is walled up, the gallery, the cave in the chasm, the island with the eye.
-		c.mark("find.trench.1", 663.0, c.ground(663.0, 269.5, 40), 269.5, 0);
+		c.mark("find.trench.1", 662.7, c.ground(662.7, 267.6, 40), 267.6, 0);
 		c.mark("find.trench.2", 644.5, c.ground(644.5, 215.5, 48), 215.5, 90);
 		c.mark("find.trench.3", 720.4, Ruins.Y, 237.8, 0);
 		c.mark("find.trench.4", Ruins.HX + 9.6, Ruins.Y + 9, Ruins.HZ + 0.5, 90);

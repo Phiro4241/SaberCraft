@@ -142,7 +142,7 @@ final class DockYard {
 		c.mark("town.dock.corner", 305.0, y, 230.4, -90);
 		c.mark("town.dock.corner.seat", 303.2, y, 232.4, 200);
 		c.mark("town.dock.roof.seat", 303.1, y + 2.5, 225.0, -75);
-		c.mark("town.idle.12", 304.4, y, 233.6, 160);
+		c.mark("town.idle.12", 303.9, y, 233.6, 160);
 	}
 
 	private static void fuel(Canvas c) {

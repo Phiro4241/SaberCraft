@@ -262,7 +262,7 @@ final class Bridge {
 		Building.span(c, "span_rope", 682.3, 34.0, 493.5, 681.6, 28.4, 484.5, 1);
 		Building.span(c, "span_rope", 681.6, 28.4, 484.5, 682.4, 22.6, 473.5, 1);
 		c.mark("trench.bridge.stair", 657.0, c.ground(657.0, 484.5, 52), 484.5, 0);
-		c.mark("trench.bridge.foot", 683.0, c.ground(683.0, 469.5, 28), 469.5, -90);
+		c.mark("trench.bridge.foot", 683.5, c.ground(683.5, 469.5, 28), 469.5, -90);
 	}
 
 	/** Two posts and a beam, across a passage. */

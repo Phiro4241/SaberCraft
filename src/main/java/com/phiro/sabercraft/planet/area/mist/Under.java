@@ -46,7 +46,7 @@ final class Under {
 		MistKit.climb(c, "rope_ladder_2", 531, ground, 406, Direction.NORTH, KIDS - 1);
 		c.mark("mist.under.foot", 531.5, c.ground(531.5, 404.6, KIDS - 3), 404.6, 0);
 		c.mark("mist.under", 529.6, KIDS, 402.4, 40);
-		c.mark("mist.under.hatch", 532.4, Ship.HOLD, 391.6, 90);
+		c.mark("mist.under.hatch", 531.9, Ship.HOLD, 391.6, 90);
 
 		int y = KIDS;
 		c.prop("mist_kids_hut", 527.6, y, 400.8, 0, 0);

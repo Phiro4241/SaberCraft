@@ -62,6 +62,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --cells x0 y0 z0 x1 y1 z1              prints what is in these cells, floor by floor from above (north up)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * --fit out.txt kind ...                 the declared boxes of these kinds without the air in them
+ * --tight                                named places where whoever stands there stands in something
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
  * </pre>
  */
@@ -233,6 +234,7 @@ public final class PlanetPreview {
 					java.util.Collections.sort(lines);
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
+				case "--tight" -> code |= PlanetCheck.tight();
 				case "--check" -> code = PlanetCheck.run();
 				case "--cells" -> {
 					int[] at = new int[6];

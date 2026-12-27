@@ -47,7 +47,7 @@ public final class Descent {
 		c.mark("trench.lift.a", X, FOOT, A, 0);
 		c.mark("trench.lift.b", X, FOOT, B, 0);
 		c.mark("trench.lift.c", X, FOOT, C, 0);
-		c.mark("travel.trench", 640.5, TOP, 308.5, -90);
+		c.mark("travel.trench", 640.1, TOP, 308.5, -90);
 	}
 
 	/** The strips between and beside the cages (first and last cell from north to south). */

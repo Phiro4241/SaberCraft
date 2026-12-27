@@ -330,10 +330,10 @@ final class SitesShelf {
 		g.put("hay_stack", 80.6, 326.4, 20, 2);
 		g.put("trough", 88.4, 333.4, 60, 1);
 		g.put("feed_rack", 80.0, 332.6, 100, 1);
-		// A boat turned over on low walls, open to the south-east.
+		// A boat on two low walls, one can sleep under it, open to the south-east.
 		Canvas c = g.c;
-		c.fill(86, y, 324, 91, y, 327, OsmaraBlocks.SHELFSTONE);
-		c.clear(87, y, 325, 90, y, 328);
+		c.fill(86, y, 324, 91, y + 1, 327, OsmaraBlocks.SHELFSTONE);
+		c.clear(87, y, 325, 90, y + 1, 328);
 		g.again(86, 324, 91, 327);
 		g.c.prop("boat_launch", 88.6, y + 2.0, 325.9, 88, 3);
 		Make.lamp(g, "campfire", 85.6, 329.0, 0, 2);

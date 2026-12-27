@@ -52,6 +52,84 @@ final class PlanetCheck {
 		return faults == 0 ? 0 : 1;
 	}
 
+	/** Where whoever stands at a named place would stand in something (a rail, a table): prints them, how high it reaches and what things are there. */
+	static int tight() {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		int count = 0;
+
+		for (OsmaraMap.Mark mark : map.marks()) {
+			if (mark.name().startsWith("lane.") || mark.name().endsWith("seat") || mark.name().endsWith("bed")) {
+				continue;
+			}
+
+			double high = top(map, mark.x(), mark.y(), mark.z(), 0.2);
+
+			if (high > 0.2) {
+				StringBuilder near = new StringBuilder();
+				map.allProps().forEach(list -> list.forEach(prop -> {
+					if (prop.overlay() == null && Math.hypot(prop.x() - mark.x(), prop.z() - mark.z()) < 3.0 && prop.type().solid(prop).stream()
+							.anyMatch(box -> box.intersects(mark.x() - 0.2, mark.y() + 0.2, mark.z() - 0.2, mark.x() + 0.2, mark.y() + 1.6, mark.z() + 0.2))) {
+						near.append(' ').append(prop.type().id);
+					}
+				}));
+				System.out.printf(java.util.Locale.ROOT, "TIGHT %s at %.2f %.2f %.2f: %.2f high%s%s%n", mark.name(), mark.x(), mark.y(), mark.z(), high, near.isEmpty() ? ", blocks" : near, free(map, mark));
+				count++;
+			}
+		}
+
+		System.out.println(count + " places");
+		return 0;
+	}
+
+	/** The nearest point beside a place where there is room and the same floor. */
+	private static String free(OsmaraMap map, OsmaraMap.Mark mark) {
+		double[] best = null;
+
+		for (int i = -20; i <= 20; i++) {
+			for (int k = -20; k <= 20; k++) {
+				double x = mark.x() + i * 0.1;
+				double z = mark.z() + k * 0.1;
+				double far = Math.hypot(i, k) * 0.1;
+
+				if ((best == null || far < best[2]) && top(map, x, mark.y(), z, 0.32) < 0.05 && top(map, x, mark.y() - 0.3, z, 0.1) > 0.15) {
+					best = new double[] {x, z, far};
+				}
+			}
+		}
+
+		return best == null ? "; no room beside it" : String.format(java.util.Locale.ROOT, "; free at %.1f %.1f (%.1f away)", best[0], best[1], best[2]);
+	}
+
+	/** How high over somebody's feet something solid reaches where he stands, up to his chest. */
+	private static double top(OsmaraMap map, double x, double y, double z, double half) {
+		double high = 0.0;
+
+		for (int cx = (int) Math.floor(x - half); cx <= (int) Math.floor(x + half); cx++) {
+			for (int cy = (int) Math.floor(y); cy <= (int) Math.floor(y + 1.2); cy++) {
+				for (int cz = (int) Math.floor(z - half); cz <= (int) Math.floor(z + half); cz++) {
+					BlockState state = map.at(cx, cy, cz);
+					net.minecraft.world.phys.shapes.VoxelShape shape = map.shape(cx, cy, cz);
+
+					if (shape == null) {
+						shape = com.phiro.sabercraft.planet.OsmaraBlocks.anchor(state) ? net.minecraft.world.phys.shapes.Shapes.empty()
+								: state.getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, new net.minecraft.core.BlockPos(cx, cy, cz));
+					}
+
+					for (net.minecraft.world.phys.AABB box : shape.toAabbs()) {
+						net.minecraft.world.phys.AABB there = box.move(cx, cy, cz);
+
+						if (there.intersects(x - half, y + 0.01, z - half, x + half, y + 1.2, z + half)) {
+							high = Math.max(high, there.maxY - y);
+						}
+					}
+				}
+			}
+		}
+
+		return high;
+	}
+
 	/** (What only a thing hangs on is no block.) */
 	private static boolean open(BlockState state) {
 		return !state.blocksMotion() || com.phiro.sabercraft.planet.OsmaraBlocks.anchor(state);

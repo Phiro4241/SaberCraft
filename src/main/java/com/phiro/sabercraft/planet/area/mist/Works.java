@@ -67,7 +67,7 @@ final class Works {
 		Building.lamp(c, "lantern_hung", 516.5, y + 2.6, 411.6, 0, 2);
 		MistKit.lamp(c, "wall", 511.9, y + 1.7, 406.5, 180, MistKit.TEAL);
 		c.prop("sign_hanging", 515.0, y + 2.6, 406.5, 180, 11);
-		c.mark("mist.shop", 516.4, y, 411.6, 180);
+		c.mark("mist.shop", 515.9, y, 411.6, 180);
 		c.mark("mist.shop.door", 513.5, y, 405.6, 180);
 		c.mark("mist.shop.in", 514.6, y, 409.2, -40);
 		c.mark("mist.shop.work", 517.0, y, 413.6, 0);

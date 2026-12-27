@@ -141,7 +141,7 @@ final class QuayEdge {
 		c.prop("bollard", 330.2, LOW, 269.4, 0.0F, 2);
 		c.prop("bench_stone", 329.8, LOW, 252.0, -90.0F, 0);
 		c.prop("rope_coil", 328.0, LOW, 251.7, 0.0F, 1);
-		c.mark("town.quay.ledge", 329.0, LOW, 254.6, -90);
+		c.mark("town.quay.ledge", 329.5, LOW, 254.6, -90);
 		c.mark("town.quay.ledge.seat", 329.8, LOW, 252.0, -90);
 	}
 
@@ -343,7 +343,7 @@ final class QuayEdge {
 		c.mark("town.quay.north", 324.4, y, 264.9, -90);
 		c.mark("town.quay.south", 329.8, y, 290.2, -90);
 		c.mark("town.quay.plaza", 318.5, y, 264.5, -90);
-		c.mark("town.idle.16", 323.4, y, 272.0, -80);
+		c.mark("town.idle.16", 323.4, y, 271.7, -80);
 		c.mark("town.idle.17", 328.8, y, 294.4, -100);
 		c.mark("town.idle.18", 315.2, y, 270.2, 170);
 	}

@@ -373,7 +373,7 @@ final class Berth {
 		c.prop("mooring_ring", 341.5, 70, 368.5, 0, 1);
 		c.mark("oldquay.boat2", 336.9, c.ground(336.9, 383.4, 72), 383.4, 170);
 		c.mark("oldquay.boat3", 353.0, c.ground(353.0, 379.0, 72), 379.0, -130);
-		c.mark("oldquay.basin", 334.0, c.ground(334.0, 394.4, 72), 394.4, -140);
+		c.mark("oldquay.basin", 334.5, c.ground(334.5, 394.4, 72), 394.4, -140);
 	}
 
 	private static void rope(Canvas c, double ax, double az, double bx, double bz) {

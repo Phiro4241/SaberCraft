@@ -112,7 +112,7 @@ final class DockGate {
 		c.prop("accordion", 296.4, y + 0.32, 242.6, 30.0F, 1);
 		wall(c, "notices", 296, y + 1.3, 244, Direction.WEST, 3);
 		Building.lamp(c, "lamp_cage", 294.5, y + 1.8, 245.5, 180.0F, 3);
-		c.mark("town.checkpoint.store", 295.0, y, 243.2, 180);
+		c.mark("town.checkpoint.store", 295.4, y, 243.0, 180);
 		c.zone("in.dock.gate", 293, y - 1, 242, 297, y + 10, 246, true);
 	}
 
