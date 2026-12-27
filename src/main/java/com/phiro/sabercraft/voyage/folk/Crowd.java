@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Passing;
 import com.phiro.sabercraft.voyage.People;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
@@ -510,8 +512,16 @@ public final class Crowd {
 		if (leader.walker.busy()) {
 			soul.asideX = 0.0;
 			soul.asideZ = 0.0;
-		} else if (near && (first || (s.time() + a.id) % 10 == 0) 
-				&& !(even(ways, x + soul.asideX, floor, z + soul.asideZ) && this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ))) {
+
+			if (near) {
+				// (Round those who stand along the way.)
+				Vec3 clear = Passing.clear(s, a, x, floor, z);
+				x = clear.x;
+				floor = clear.y;
+				z = clear.z;
+			}
+		} else if (near && (first || (s.time() + a.id) % 10 == 0)
+				&& !(even(s, ways, x + soul.asideX, floor, z + soul.asideZ) && this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ))) {
 			this.aside(s, ways, soul, x, floor, z, fx, fz);
 		}
 
@@ -569,7 +579,7 @@ public final class Crowd {
 	}
 
 	/** Whether one stands level there: not half in a bench or on the edge of a step. */
-	private static boolean even(Ways ways, double x, double y, double z) {
+	private static boolean even(VoyageSession s, Ways ways, double x, double y, double z) {
 		for (int i = 0; i < 4; i++) {
 			double floor = ways.floor(x + (i % 2 == 0 ? 0.2 : -0.2), y, z + (i < 2 ? 0.2 : -0.2), 0.7);
 
@@ -578,7 +588,9 @@ public final class Crowd {
 			}
 		}
 
-		return true;
+		// (The ways know a bench only where it is under the middle of a block.)
+		Vec3 at = s.world(new Vec3(x, y, z));
+		return s.level(Where.PLANET).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
 	}
 
 	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
@@ -587,14 +599,14 @@ public final class Crowd {
 		soul.asideZ = 0.0;
 
 		for (double far : new double[] {0.0, 0.7, 1.1, 1.6}) {
-			for (int i = 0; i < 8; i++) {
+			for (int i = 0; i < (far == 0.0 ? 1 : 8); i++) {
 				// (Rather back or to the side than before the others.)
 				double turn = Math.PI + (i % 2 == 0 ? 1 : -1) * (i + 1) / 2 * Math.PI / 4.0;
 				double dx = (fx * Math.cos(turn) - fz * Math.sin(turn)) * far;
 				double dz = (fz * Math.cos(turn) + fx * Math.sin(turn)) * far;
 				double floor = ways.floor(x + dx, y, z + dz, 0.7);
 
-				if (!Double.isNaN(floor) && even(ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
+				if (!Double.isNaN(floor) && even(s, ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
 					soul.asideX = dx;
 					soul.asideZ = dz;
 					return;

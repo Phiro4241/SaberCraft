@@ -352,6 +352,38 @@ public final class Actor {
 		return points;
 	}
 
+	/** On a way on foot (not flown, not driven). */
+	boolean onFoot() {
+		return this.track == null && !this.way.isEmpty();
+	}
+
+	/** One point of a way, between the one before it and the one after it: where it shall be instead. */
+	interface Bend {
+		Vec3 point(Vec3 from, Vec3 point, Vec3 to);
+	}
+
+	/** Changes the points of its way within that distance; where it ends stays. */
+	void bend(double distance, Bend by) {
+		List<Vec3> points = new java.util.ArrayList<>(this.way);
+		Vec3 from = this.pos();
+		double left = distance;
+		boolean other = false;
+
+		for (int i = 0; i < points.size() - 1 && left > 0.0; i++) {
+			Vec3 point = points.get(i);
+			Vec3 now = by.point(from, point, points.get(i + 1));
+			left -= point.distanceTo(from);
+			other |= now != point;
+			points.set(i, now);
+			from = now;
+		}
+
+		if (other) {
+			this.way.clear();
+			this.way.addAll(points);
+		}
+	}
+
 	/** At the end of its way, at once. */
 	public void arriveNow() {
 		Vec3 goal = this.goal();

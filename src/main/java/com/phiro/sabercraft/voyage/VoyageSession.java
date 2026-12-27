@@ -1744,6 +1744,10 @@ public final class VoyageSession {
 				actor.brain.tick(this, actor);
 			}
 
+			if (here && free && actor.brain == null) {
+				Passing.tick(this, actor);
+			}
+
 			// (Where its way ends something may begin: that belongs to the quest it goes that way for.)
 			this.as(actor.quest, () -> actor.step(here && free && actor.brain == null ? feet : null));
 

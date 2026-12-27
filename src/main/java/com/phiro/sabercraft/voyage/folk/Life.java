@@ -500,16 +500,17 @@ public final class Life {
 			return;
 		}
 
+		// (Even in the middle of a greeting: nobody stays standing in somebody else.)
+		if ((now + a.id) % 10 == 0 || this.fresh < 9) {
+			this.makeRoom(s, soul, now);
+		}
+
 		if (soul.held >= now) {
 			return;
 		}
 
 		if (soul.kept) {
 			return;
-		}
-
-		if ((now + a.id) % 10 == 0) {
-			this.makeRoom(s, soul, now);
 		}
 
 		if (soul.named) {

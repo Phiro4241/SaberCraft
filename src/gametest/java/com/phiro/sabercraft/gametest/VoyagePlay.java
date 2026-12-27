@@ -208,6 +208,7 @@ public final class VoyagePlay {
 		}
 
 		SaberCraft.LOGGER.info("AUDIT {}: {} things found", name, VoyageAudit.found().size());
+		SaberCraft.LOGGER.info("PLAY {}: {}", name, VoyageAudit.through());
 
 		if (!this.problems.isEmpty()) {
 			throw new AssertionError(String.join("\n", this.problems));
