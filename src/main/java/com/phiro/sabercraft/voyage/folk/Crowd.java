@@ -510,12 +510,24 @@ public final class Crowd {
 		}
 
 		if (!first && (goes ? soul.stood != null : !at.equals(soul.stood))) {
-			// (Come to rest, or off the other way: two stay side by side as they are, nobody goes through the other to the
-			// far side.)
-			double beside = ((a.x - base.x) * -fz + (a.z - base.z) * fx) * soul.side;
+			// (Come to rest, or off the other way: each stays on the side they stand on, nobody goes through another to the
+			// far side. The first of them decides that for all who go along.)
+			double beside = 0.0;
+			boolean hand = false;
 
-			if (beside < 0.0 && soul.back < 0.6 && !soul.child() && this.all.stream().filter(one -> one.leader == leader).count() == 1) {
-				soul.side = -soul.side;
+			for (Soul one : this.all) {
+				if (one.leader == leader) {
+					beside += ((one.a.x - at.x) * -fz + (one.a.z - at.z) * fx) * one.side;
+					hand |= one.child();
+				}
+			}
+
+			if (beside < 0.0 && !hand) {
+				for (Soul one : this.all) {
+					if (one.leader == leader) {
+						one.side = -one.side;
+					}
+				}
 			}
 		}
 

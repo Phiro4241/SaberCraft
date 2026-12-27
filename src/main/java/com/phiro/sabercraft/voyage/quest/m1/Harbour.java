@@ -145,7 +145,8 @@ public final class Harbour {
 		}
 
 		if (s.has("ch1.opt.prisoner")) {
-			s.cast("tamsin", "town.dock.corner").act("lookout");
+			// (Beside the corner: others stop there on their rounds.)
+			s.cast("tamsin", Where.map(303.6, 83.0, 229.7, -90.0F)).act("lookout");
 		}
 
 		Actor sefa = s.cast("sefa", Where.map(310.9, 80.0, 230.6, 90.0F)).hold("book");

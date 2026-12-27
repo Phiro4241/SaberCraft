@@ -69,8 +69,9 @@ public final class Passing {
 			return true;
 		}
 
-		// (Whoever goes the same way, or crosses it, is gone in a moment.)
-		return Math.cos(Math.toRadians(other.yaw - a.yaw)) < -0.4;
+		// (Whoever only crosses the way is gone in a moment. One goes past the slower one, and keeps beside who is as fast.)
+		double along = Math.cos(Math.toRadians(other.yaw - a.yaw));
+		return along < -0.4 || along > 0.6;
 	}
 
 	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
