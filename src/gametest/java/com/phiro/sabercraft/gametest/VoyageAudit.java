@@ -93,7 +93,7 @@ final class VoyageAudit {
 				Actor b = people.get(j);
 
 				if (a.moved + b.moved > 0.02F && Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.45) {
-					THROUGH.merge(a.key + "/" + b.key, 1, Integer::sum);
+					THROUGH.merge(a.key + " (" + a.look + ") / " + b.key + " (" + b.look + ")", 1, Integer::sum);
 				}
 			}
 		}
