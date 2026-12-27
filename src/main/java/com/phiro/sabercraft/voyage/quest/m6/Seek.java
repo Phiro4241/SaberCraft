@@ -36,6 +36,8 @@ public final class Seek {
 	public static void enter(VoyageSession s) {
 		Small.shrink(s);
 		s.showNow("house.night22", true);
+		// (The cup of today does not stand on the table of that evening.)
+		s.dismiss("m6.cup");
 		Kit.hands(s, false);
 
 		if (s.has("m6.whistled")) {

@@ -444,6 +444,10 @@ final class Keeper {
 	private static void tuned(Canvas c, int i) {
 		hide(c, MIRRORS[i][0], LAMP, MIRRORS[i][1]);
 		c.prop("light_mirror", MIRRORS[i][0], LAMP, MIRRORS[i][1], (float) MIRRORS[i][2], i * 2 + 1);
+		// (Where the first one hung there is a light now, and one would walk into the foot of the mirror: solid again, the light above it.)
+		BlockPos foot = BlockPos.containing(MIRRORS[i][0], LAMP, MIRRORS[i][1]);
+		c.set(foot.getX(), foot.getY(), foot.getZ(), Blocks.BARRIER);
+		glow(c, foot.getX(), foot.getY() + 2, foot.getZ(), 9);
 	}
 
 	private static void marks(Canvas c) {
