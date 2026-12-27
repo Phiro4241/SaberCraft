@@ -123,8 +123,11 @@ public final class Passing {
 		return found;
 	}
 
-	/** Where somebody who goes along beside another is to be: there, or so far from whoever stands there that they do not touch. */
-	public static Vec3 clear(VoyageSession s, Actor a, double x, double y, double z) {
+	/**
+	 * Where somebody who goes along beside another is to be: there, or so far from whoever stands there that they do not
+	 * touch; where there is no room for that, right behind the other ({@code behind}: where that one went).
+	 */
+	public static Vec3 clear(VoyageSession s, Actor a, double x, double y, double z, Vec3 behind) {
 		for (Actor other : s.actors()) {
 			if (other == a || !person(other) || other.moved >= 0.004F || !other.place.equals(a.place) || Math.abs(other.y - y) > 1.3) {
 				continue;
@@ -138,10 +141,7 @@ public final class Passing {
 				double nx = other.x + dx / d * WIDE;
 				double nz = other.z + dz / d * WIDE;
 				double floor = s.ways(a.place).floor(nx, y, nz, 0.3);
-
-				if (!Double.isNaN(floor)) {
-					return new Vec3(nx, floor, nz);
-				}
+				return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
 			}
 		}
 

@@ -515,7 +515,7 @@ public final class Crowd {
 
 			if (near) {
 				// (Round those who stand along the way.)
-				Vec3 clear = Passing.clear(s, a, x, floor, z);
+				Vec3 clear = Passing.clear(s, a, x, floor, z, soul.back > 0.6 ? base : base.subtract(fx * 0.7, 0.0, fz * 0.7));
 				x = clear.x;
 				floor = clear.y;
 				z = clear.z;
