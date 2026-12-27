@@ -282,7 +282,19 @@ final class RaceGear {
 			}
 		}
 
-		double[] at = track.beside(3.0, side * 7.4);
-		Make.look(g, "race." + "abc".charAt(n), at[0], at[1], track.yaw(3.0) + side * 90.0);
+		double[] board = track.beside(where[0][0], side * where[0][1]);
+		double along = where[0][0];
+		double aside = 7.4;
+
+		if (Places.inside((int) board[0], (int) board[1])) {
+			// (Where a named place begins right behind the edge of the road there is room for the board only, a few steps before the line.)
+			along = track.length - 4.0;
+			aside = 5.6;
+			board = track.beside(along, side * 6.5);
+			g.put(things[0], board[0], board[1], track.yaw(along) - side * 90.0, n);
+		}
+
+		double[] at = track.beside(along, side * aside);
+		Make.look(g, "race." + "abc".charAt(n), at[0], at[1], track.yaw(along) + side * 90.0);
 	}
 }
