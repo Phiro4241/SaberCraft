@@ -382,6 +382,11 @@ public final class HudArt {
 		ink.pop();
 	}
 
+	/** Where the list of what is to be done ends, at the bottom. */
+	public static float goalsFoot() {
+		return goalsFoot;
+	}
+
 	/** How wide a line may be that has the foot of the goals beside it, from the left edge of the picture; 0: they are not in its way. */
 	public static float beside(Ink ink, float top, float wide) {
 		return top - 2.0F < goalsFoot && ink.width / 2.0F + wide / 2.0F + 6.0F > goalsLeft && wide + 14.0F > goalsLeft ? goalsLeft - 14.0F : 0.0F;

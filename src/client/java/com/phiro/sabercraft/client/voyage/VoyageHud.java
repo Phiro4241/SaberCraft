@@ -82,6 +82,8 @@ public final class VoyageHud implements HudElement {
 	private static @Nullable Lesson lesson;
 	/** How high the lines low in the picture stand by now. */
 	private static float lift;
+	/** Where the highest of those lines begins, 0: there is none. */
+	private static float lowest;
 	/** Whether it stands under the crosshair just now what the use key does. */
 	private static boolean prompted;
 	private static @Nullable Passing title;
@@ -338,6 +340,7 @@ public final class VoyageHud implements HudElement {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
 		Font font = client.font;
+		lowest = 0.0F;
 		boolean plain = !FilmPlayer.running() && !client.gui.hud.isHidden() && (client.gui.screen() == null || client.gui.screen().isInGameUi() && !TalkScreen.is(client.gui.screen()));
 
 		if (plain && client.gui.screen() == null) {
@@ -579,6 +582,11 @@ public final class VoyageHud implements HudElement {
 		}
 	}
 
+	/** Where the lines low in the picture begin, at the top; 0: there are none. */
+	public static float lowest() {
+		return lowest;
+	}
+
 	/** A line low in the picture, over those that are there already. */
 	private static void low(GameInk ink, String words, float in) {
 		// (Not across what the use key does now, nor across the words at the crosshair: over both then.)
@@ -598,6 +606,7 @@ public final class VoyageHud implements HudElement {
 		}
 
 		HudArt.low(ink, words, in, lift);
+		lowest = SheetHud.top(ink, words) - lift;
 		lift += SheetHud.high(ink, words);
 		SheetHud.narrow(0.0F);
 	}

@@ -48,6 +48,7 @@ public final class Rider {
 	private int knocks;
 	private int beside;
 	private double nearest = 99.0;
+	private double aside;
 	private double widest;
 	/** The same behind the line; and how far round again it has rolled there. */
 	private double after = 99.0;
@@ -178,10 +179,10 @@ public final class Rider {
 
 		if (!this.finished) {
 			Vec3 line = this.course.at(this.along);
-			double aside = Math.hypot(here.x - line.x, here.z - line.z);
+			this.aside = Math.hypot(here.x - line.x, here.z - line.z);
 			this.knocks += this.body.hit > 0.22 ? 1 : 0;
-			this.beside += aside > 5.4 ? 1 : 0;
-			this.widest = Math.max(this.widest, aside);
+			this.beside += this.aside > 5.4 ? 1 : 0;
+			this.widest = Math.max(this.widest, this.aside);
 		}
 
 		for (Rider other : others) {
@@ -221,6 +222,11 @@ public final class Rider {
 		}
 
 		this.show(s);
+	}
+
+	/** How far it is from the middle of the road. */
+	public double aside() {
+		return this.aside;
 	}
 
 	/** For the tests: how cleanly it drove. */

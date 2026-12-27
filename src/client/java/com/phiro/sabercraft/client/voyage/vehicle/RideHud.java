@@ -34,6 +34,11 @@ public final class RideHud implements HudElement {
 	/** How long the keys are still shown, and whether the boat's. */
 	private static int keysFor;
 	private static boolean keysBoat;
+	/** How much higher the keys stand because somebody says something low in the picture, and whether there is no room for them just now. */
+	private static float raised;
+	private static float raisedBefore;
+	private static float raisedTo;
+	private static boolean crowded;
 	private static float speedShown;
 	private static double clock;
 	/** How far up from the lower edge the card before a race reaches: what is said low in the picture stands over it. */
@@ -268,21 +273,32 @@ public final class RideHud implements HudElement {
 			return;
 		}
 
+		int count = keysBoat ? RideClient.lock ? 3 : 4 : RideClient.lock && !RideGame.racing ? 5 : 6;
+		// (Over what is said low in the picture. Where that leaves no room under the goals, they wait until it has been said.)
+		float over = VoyageHud.lowest() > 0.0F ? Math.max(0.0F, height - 46.0F - VoyageHud.lowest() + 4.0F) : 0.0F;
+		crowded = over > 0.0F && height - 46.0F - over - count * 14.0F - 7.0F < Math.max(12.0F, com.phiro.sabercraft.client.voyage.ui.HudArt.goalsFoot());
+
+		if (crowded) {
+			return;
+		}
+
+		raisedTo = over;
+		int bottom = height - 46 - Math.round(Mth.lerp(partial, raisedBefore, raised));
 		float in = Mth.clamp(Math.min((200.0F - keysFor + partial) / 12.0F, (keysFor - partial) / 20.0F), 0.0F, 1.0F);
 
 		if (keysBoat && RideClient.lock) {
 			// (Out there nobody gets off.)
-			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
+			card(graphics, font, width - 12, bottom, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
 					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"});
 		} else if (keysBoat) {
-			card(graphics, font, width - 12, height - 46, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
+			card(graphics, font, width - 12, bottom, in, new Object[] {options.keyUp, "ride.key.go"}, new Object[] {options.keyDown, "ride.key.brake"},
 					new Object[] {options.keyLeft, options.keyRight, "ride.key.steer"}, new Object[] {options.keyShift, "ride.key.off"});
 		} else {
 			boolean race = RideGame.racing;
 			Object[][] rows = {{options.keyUp, "ride.key.go"}, {options.keyDown, "ride.key.brake"}, {options.keyLeft, options.keyRight, "ride.key.steer"}, {options.keySprint, "ride.key.boost"},
 					{options.keyJump, "ride.key.hop"}, {options.keyShift, race ? "race.key.menu" : "ride.key.off"}};
 			// (Where nobody gets off, nobody is told how.)
-			card(graphics, font, width - 12, height - 46, in, RideClient.lock && !race ? java.util.Arrays.copyOf(rows, 5) : rows);
+			card(graphics, font, width - 12, bottom, in, RideClient.lock && !race ? java.util.Arrays.copyOf(rows, 5) : rows);
 		}
 	}
 
@@ -339,13 +355,22 @@ public final class RideHud implements HudElement {
 	}
 
 	static void tick() {
-		if (keysFor > 0 && RideClient.since > 30 && !RideClient.hold && !FilmPlayer.running()) {
+		if (keysFor > 0 && RideClient.since > 30 && !RideClient.hold && !FilmPlayer.running() && !crowded) {
 			keysFor--;
 		}
 
 		if (RideClient.body == null) {
 			keysFor = 0;
 		}
+
+		if (keysFor <= 0) {
+			crowded = false;
+			raisedTo = 0.0F;
+		}
+
+		raisedBefore = raised;
+		// (Up at once, down again gently.)
+		raised = raisedTo > raised ? raisedTo : Math.max(raisedTo, raised - 4.0F);
 	}
 
 	static String time(int ticks) {

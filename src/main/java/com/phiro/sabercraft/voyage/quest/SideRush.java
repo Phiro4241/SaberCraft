@@ -324,8 +324,11 @@ public final class SideRush {
 	}
 
 	private static void ride(VoyageSession s, String id) {
-		for (String key : List.of("s4.row.kesh", "s4.row.twin", "s4.row.juna", "kesh", "twin", "juna")) {
-			s.dismiss(key);
+		for (String key : List.of("s4.row.kesh", "s4.row.twin", "s4.row.juna", "s4.craft.kesh", "s4.craft.twin", "s4.craft.juna", "kesh", "twin", "juna")) {
+			// (Those who ride or speak over the radio now do not stand about here as well, nor stroll home across the track.)
+			if (s.actor(key) instanceof Actor actor) {
+				s.remove(actor);
+			}
 		}
 
 		Vehicles.race(s, Grid.course(id).laps(Heat.laps(id)), Heat.rivals(id), new Heat(id, false), result -> home(s, id, result));

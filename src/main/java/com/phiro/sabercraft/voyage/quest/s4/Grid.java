@@ -115,8 +115,7 @@ public final class Grid {
 			kept.up = false;
 			clear(s);
 		} else if (kept.up && !kept.settled && off < 60.0) {
-			kept.settled = true;
-			settle(s);
+			kept.settled = settle(s);
 		}
 	}
 
@@ -174,10 +173,17 @@ public final class Grid {
 		craft.height = 1.2F;
 	}
 
-	/** Everybody on what is really under their feet, now that it is there. */
-	static void settle(VoyageSession s) {
+	/** Everybody on what is really under their feet, now that it is there. False: for some of them it is not there yet. */
+	static boolean settle(VoyageSession s) {
+		boolean all = true;
+
 		for (Actor actor : List.copyOf(s.actors())) {
-			if (!actor.quest.equals("s4") || actor.key.startsWith("race.") || !s.level().isLoaded(BlockPos.containing(s.world(actor.pos())))) {
+			if (!actor.quest.equals("s4") || actor.key.startsWith("race.")) {
+				continue;
+			}
+
+			if (!s.level().isLoaded(BlockPos.containing(s.world(actor.pos())))) {
+				all = false;
 				continue;
 			}
 
@@ -189,6 +195,8 @@ public final class Grid {
 
 			actor.y = step(s, actor, floor);
 		}
+
+		return all;
 	}
 
 	/** With one foot on a step they stand on it, not in it: the highest thing under both their feet that one could step up to. */

@@ -47,6 +47,8 @@ public final class Heat implements Race.Show {
 	private int opening;
 	private boolean dusted;
 	private int swapped;
+	/** The one whose brother never comes stands beside the road by now. */
+	private boolean aside;
 	private boolean told;
 	private @Nullable Rider light;
 	private int lightStops = -1;
@@ -342,7 +344,10 @@ public final class Heat implements Race.Show {
 
 		if (s.has("s4.twin.key")) {
 			// (Nobody comes out from behind the rock.)
-			twin.limit = since < 60 ? 0.35 : 0.0;
+			// (He gets out of the way of the others and stops beside the road.)
+			twin.lane = Math.min(8.0, twin.lane + 0.16);
+			this.aside |= twin.aside() > 6.6 || since > 200;
+			twin.limit = this.aside ? 0.0 : 0.35;
 
 			if (since == 30) {
 				this.say("twin", "s4.b.call");
