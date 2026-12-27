@@ -124,9 +124,9 @@ final class VoyageAudit {
 		}
 	}
 
-	/** (Beasts, ships, small animals and droids that hover have their own rules.) */
+	/** (Beasts, ships, gulls in the air, small animals and droids that hover have their own rules.) */
 	private static boolean person(Actor a) {
-		return !CRAFTS.contains(a.look.split(":")[0]) && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
+		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("gulls") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
 	}
 
 	private static String tell(Actor a) {

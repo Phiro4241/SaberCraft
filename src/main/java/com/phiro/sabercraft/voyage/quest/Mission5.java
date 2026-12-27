@@ -2,12 +2,15 @@ package com.phiro.sabercraft.voyage.quest;
 
 import java.util.List;
 
+import net.minecraft.world.phys.Vec3;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.fight.Healing;
@@ -459,17 +462,31 @@ public final class Mission5 {
 		Where bend = Where.of("ruin.echo.2");
 		Force.echo(s, "m5.house", bend, e -> {
 			e.figure("boy", "child:2", bend.plus(-0.4, 0.0, -1.6).facing(0.0F));
-			e.figure("small", "child:9", bend.plus(-0.4, 0.62, -1.9).facing(0.0F));
-			e.at(1, x -> {
-				if (x.actor("echo.m5.house.small") != null) {
-					x.actor("echo.m5.house.small").scale = 0.72F;
-				}
-			});
-			// (She rides on his back: his hands hold her legs.)
+			// (She rides on his back: his hands hold her legs, and she goes where he goes, not over the floor.)
+			Vec3 up = bend.plus(-0.4, 0.42, -1.84).at();
+			Vec3 way = new Vec3(0.7, 0.0, 5.0);
+			e.figure("small", "child:9", bend.plus(-0.4, 0.42, -1.84).facing(0.0F));
+			e.pose(0, "small", Actor.Pose.SIT);
 			e.act(0, "boy", "hips");
 			e.say(10, "boy", "m5.echo2.1");
-			e.walk(16, "boy", bend.plus(0.3, 0.0, 3.4), 0.7);
-			e.walk(16, "small", bend.plus(0.3, 0.62, 3.1), 0.7);
+			e.at(1, x -> {
+				if (x.actor("echo.m5.house.small") instanceof Actor small) {
+					small.scale = 0.72F;
+				}
+			});
+			e.at(16, x -> {
+				int ticks = (int) (way.length() / 0.7 * 20.0);
+
+				for (String who : List.of("boy", "small")) {
+					if (x.actor("echo.m5.house." + who) instanceof Actor one) {
+						if (who.equals("boy")) {
+							one.walk(List.of(one.pos(), one.pos().add(way)), 0.7F, 0.0F, null);
+						} else {
+							one.ride(Track.from(up.x, up.y, up.z).to(ticks, up.x + way.x, up.y, up.z + way.z).level(), null);
+						}
+					}
+				}
+			});
 			e.say(58, "small", "m5.echo2.2");
 			e.say(104, "boy", "m5.echo2.3");
 			e.say(168, "small", "m5.echo2.4");

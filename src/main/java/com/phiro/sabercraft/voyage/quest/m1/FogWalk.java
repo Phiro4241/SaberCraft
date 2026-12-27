@@ -389,8 +389,8 @@ public final class FogWalk {
 		int tries = help(s, "lift");
 		s.cast("sefa", Where.map(330.4, 86.0, 290.6, -90.0F)).act("lookout").hold("lantern");
 		s.cast("marl", Where.map(329.4, 86.0, 288.0, -90.0F)).act("hoist");
-		s.cast("pip", Where.map(338.8, 67.0, 286.6, -90.0F));
-		Companions.stay(s, "pip", ground(s, 338.7, 68.0, 285.9, -90.0F));
+		s.cast("pip", Where.map(338.4, 67.0, 286.6, -90.0F));
+		Companions.stay(s, "pip", ground(s, 338.4, 68.0, 286.2, -90.0F));
 		Companions.fights(s, "pip", false);
 
 		if (s.restored()) {
