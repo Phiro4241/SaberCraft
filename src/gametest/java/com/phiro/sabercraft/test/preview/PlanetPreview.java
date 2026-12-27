@@ -58,8 +58,11 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
  * --loose out.txt                        which parts of the models hang together with nothing, by model
  * --mark-loose                           paints such parts magenta in the pictures of props after it
+ * --look x,y,z[,far] out.png             the same, from wherever one sees that point well
  * --cells x0 y0 z0 x1 y1 z1              prints what is in these cells, floor by floor from above (north up)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
+ * --fit out.txt kind ...                 the declared boxes of these kinds without the air in them
+ * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
  * </pre>
  */
 public final class PlanetPreview {
@@ -138,6 +141,14 @@ public final class PlanetPreview {
 				case "--cam" -> {
 					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
 					view(new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 75.0, args[++i]);
+					done(args[i], start);
+				}
+				case "--look" -> {
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					Vec3 at = new Vec3(c[0], c[1], c[2]);
+					Vec3 eye = eye(at, c.length > 3 ? c[3] : 4.5);
+					Vec3 to = at.subtract(eye);
+					view(eye, Math.toDegrees(Math.atan2(-to.x, to.z)), -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), 70.0, args[++i]);
 					done(args[i], start);
 				}
 				case "--at" -> {
@@ -239,6 +250,14 @@ public final class PlanetPreview {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
 				}
+				case "--fit" -> {
+					code = PlanetGhosts.fit(args[i + 1], java.util.Arrays.asList(args).subList(i + 2, args.length));
+					i = args.length;
+				}
+				case "--ghosts" -> {
+					code = PlanetGhosts.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
 				case "--films" -> code = PlanetCheck.films();
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
@@ -269,6 +288,50 @@ public final class PlanetPreview {
 		}
 
 		throw new IllegalArgumentException("No area " + id);
+	}
+
+	/** Where one sees a point best from: a free place round it, about so far away and a little above. */
+	private static Vec3 eye(Vec3 at, double far) {
+		Vec3 best = at.add(0.0, 1.0, far);
+		double most = -1.0E9;
+
+		for (int turn = 0; turn < 24; turn++) {
+			for (double up : new double[] {18, 5, 35, -12, 55}) {
+				for (double part : new double[] {1.0, 0.75, 0.5, 1.4}) {
+					double a = Math.toRadians(turn * 15);
+					double e = Math.toRadians(up);
+					Vec3 eye = at.add(Math.sin(a) * Math.cos(e) * far * part, Math.sin(e) * far * part, Math.cos(a) * Math.cos(e) * far * part);
+					double score = -Math.abs(up - 18) * 0.004 - Math.abs(part - 1.0) * 0.4;
+
+					for (double[] o : new double[][] {{0, 0.15, 0}, {0, 0.7, 0}, {0, -0.3, 0}, {0.5, 0.2, 0}, {-0.5, 0.2, 0}, {0, 0.2, 0.5}, {0, 0.2, -0.5}}) {
+						score += free(eye, at.add(o[0], o[1], o[2])) ? 1.0 : 0.0;
+					}
+
+					if (score > most && free(eye, eye)) {
+						most = score;
+						best = eye;
+					}
+				}
+			}
+		}
+
+		return best;
+	}
+
+	private static boolean free(Vec3 from, Vec3 to) {
+		int steps = Math.max(1, (int) (from.distanceTo(to) / 0.15));
+
+		for (int i = 0; i <= steps; i++) {
+			Vec3 at = from.lerp(to, i / (double) steps);
+			BlockState state = OsmaraMap.get().at((int) Math.floor(at.x), (int) Math.floor(at.y), (int) Math.floor(at.z));
+
+			// (What it hangs on or stands in may hide the last bit.)
+			if (state.blocksMotion() && !state.is(Blocks.BARRIER) && at.distanceTo(to) > 0.35) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private static void done(String out, long start) {
@@ -794,7 +857,7 @@ public final class PlanetPreview {
 					}
 				}
 
-				if (!s.is(Blocks.SNOW)) {
+				if (!s.is(Blocks.SNOW) && s.getFluidState().isEmpty()) {
 					return;
 				}
 			}
@@ -817,7 +880,7 @@ public final class PlanetPreview {
 				}
 			}
 
-			if (!s.getFluidState().isEmpty() && s.is(Blocks.WATER)) {
+			if (!s.getFluidState().isEmpty() && (s.is(Blocks.WATER) || OsmaraBlocks.anchor(s))) {
 				return;
 			}
 

@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.gametest;
 
+import java.util.List;
 import java.util.Locale;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -11,6 +12,7 @@ import net.minecraft.client.CameraType;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.test.preview.PlanetFloats;
 
 /**
  * Phase 34: the planet of chapter 2 in the game: its land comes, looks as painted and carries a
@@ -28,6 +30,7 @@ public class PlanetGameTest implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(20);
 			OsmaraMap.get().buildAll();
+			floats();
 			world.getServer().runCommand("gamemode spectator @a");
 			context.runOnClient(client -> hide(client, true));
 			String views = System.getenv().getOrDefault("PLANET_VIEWS",
@@ -83,6 +86,20 @@ public class PlanetGameTest implements FabricClientGameTest {
 			context.runOnClient(client -> hide(client, false));
 			world.getServer().runCommand("execute in minecraft:overworld run tp @a 0 -60 0");
 			context.waitTicks(30);
+		}
+	}
+
+	/**
+	 * Nothing on the planet may hang in the air: every part of a thing touches the rest of it, every thing stands, hangs or leans on something, ropes end
+	 * somewhere, and no thing lost the cell it is drawn from. What may (flames in glass, what flies) is listed in {@link PlanetFloats} with its reason.
+	 */
+	private static void floats() {
+		long start = System.nanoTime();
+		List<String> faults = PlanetFloats.faults();
+		SaberCraft.LOGGER.info("PHASE34 {} things float, looked for {} s", faults.size(), String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1.0E9));
+
+		if (!faults.isEmpty()) {
+			throw new AssertionError(faults.size() + " things on the planet hang in the air:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
 		}
 	}
 

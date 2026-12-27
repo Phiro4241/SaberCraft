@@ -39,7 +39,7 @@ final class PlanetCheck {
 			int z = (int) Math.floor(mark.z());
 			BlockState feet = map.at(x, y, z);
 			BlockState head = map.at(x, y + 1, z);
-			boolean free = !feet.blocksMotion() && !head.blocksMotion() || map.shape(x, y, z) != null || map.shape(x, y + 1, z) != null;
+			boolean free = open(feet) && open(head) || map.shape(x, y, z) != null || map.shape(x, y + 1, z) != null;
 			boolean floor = map.at(x, y - 1, z).blocksMotion() || feet.blocksMotion();
 
 			if (!free || !floor) {
@@ -50,6 +50,11 @@ final class PlanetCheck {
 
 		System.out.println(faults + " faults");
 		return faults == 0 ? 0 : 1;
+	}
+
+	/** (What only a thing hangs on is no block.) */
+	private static boolean open(BlockState state) {
+		return !state.blocksMotion() || com.phiro.sabercraft.planet.OsmaraBlocks.anchor(state);
 	}
 
 	/** Whether the words of every film can be read: prints those that are over (the next one, the film's end) too soon. */

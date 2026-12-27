@@ -89,7 +89,7 @@ public final class PlanetFloats {
 	}
 
 	/** One of them, where it is. */
-	private static final class Placed {
+	static final class Placed {
 		OsmaraMap.Prop prop;
 		int number;
 		int of;
@@ -102,7 +102,7 @@ public final class PlanetFloats {
 	}
 
 	/** All props in their places, what they touch and what is held. */
-	private static final class Scene {
+	static final class Scene {
 		final OsmaraMap map;
 		final Map<OsmaraMap.Prop, List<Placed>> byProp = new java.util.IdentityHashMap<>();
 		final List<Placed> all = new ArrayList<>();
@@ -498,7 +498,7 @@ public final class PlanetFloats {
 			return best;
 		}
 
-		private java.util.Set<Placed> around(double[] box) {
+		java.util.Set<Placed> around(double[] box) {
 			java.util.Set<Placed> near = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
 			for (int x = cell(box[0]); x <= cell(box[3]); x++) {
@@ -515,8 +515,12 @@ public final class PlanetFloats {
 
 	/** What hangs in the air on the whole planet (without what may): empty if all is well. For the tests. */
 	public static List<String> faults() {
-		return measure(new String[0], false).entrySet().stream().filter(e -> !e.getKey().startsWith("(") && !e.getKey().startsWith("BLOCKS by things"))
+		List<String> faults = measure(new String[0], false).entrySet().stream().filter(e -> !e.getKey().startsWith("(") && !e.getKey().startsWith("BLOCKS by things"))
 				.flatMap(e -> e.getValue().stream().map(line -> e.getKey() + ": " + line)).toList();
+		// (The game goes on after it and needs the room.)
+		MODELS.clear();
+		SINGLE.clear();
+		return faults;
 	}
 
 	static int run(String out, String[] area) throws java.io.IOException {
@@ -529,7 +533,7 @@ public final class PlanetFloats {
 			}
 		}
 
-		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "EDGE", "BLOCKS alone", "BLOCKS by things", "(right)")) {
+		for (String kind : List.of("LOST", "FLOATS", "ENDS", "HOVERS", "JUTS", "EDGE", "BLOCKS alone", "BLOCKS by things", "(right)")) {
 			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
 					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
 		}
@@ -563,6 +567,19 @@ public final class PlanetFloats {
 				tell(told, "FLOATS " + p.prop.type().id, p.prop, String.format(Locale.ROOT, "piece %d/%d, %.2fx%.2fx%.2f at %.2f %.2f %.2f, %s", p.number + 1, p.of, p.box[3] - p.box[0], p.box[4] - p.box[1],
 						p.box[5] - p.box[2], (p.box[0] + p.box[3]) / 2, p.box[1], (p.box[2] + p.box[5]) / 2,
 						whole ? scene.around(p.prop) : under > 8 ? "nothing below" : String.format(Locale.ROOT, "%.2f over what is below", under)));
+			}
+		}
+
+		// (The game draws a thing from the cell it hangs on: a block put there afterwards makes it vanish.)
+		for (OsmaraMap.Prop prop : props) {
+			int cx = BlockPos.getX(prop.cell());
+			int cy = BlockPos.getY(prop.cell());
+			int cz = BlockPos.getZ(prop.cell());
+			BlockState there = prop.overlay() == null ? null : map.overlaid(prop.overlay(), cx, cy, cz);
+			there = there == null ? map.at(cx, cy, cz) : there;
+
+			if (!OsmaraBlocks.anchor(there) && !there.is(Blocks.SNOW)) {
+				tell(told, "LOST   " + prop.type().id, prop, "never drawn: " + there + " stands in the cell it hangs on, " + BlockPos.of(prop.cell()).toShortString());
 			}
 		}
 
@@ -996,7 +1013,7 @@ public final class PlanetFloats {
 		return (int) Math.floor(v / 2.0);
 	}
 
-	private static boolean meet(double[] a, double[] b, double by) {
+	static boolean meet(double[] a, double[] b, double by) {
 		return a[0] - by <= b[3] && b[0] - by <= a[3] && a[1] - by <= b[4] && b[1] - by <= a[4] && a[2] - by <= b[5] && b[2] - by <= a[5];
 	}
 
@@ -1027,6 +1044,11 @@ public final class PlanetFloats {
 		}
 
 		return SINGLE.computeIfAbsent(prop, p -> split(quads(p.type().id, b -> PropModels.draw(b, p))));
+	}
+
+	/** What is seen of a prop, as its model has it: neither turned nor moved. */
+	static List<float[]> local(OsmaraMap.Prop prop) {
+		return quads(prop.type().id, b -> PropModels.draw(b, prop));
 	}
 
 	/** What is seen of a model, without its light. */
@@ -1128,7 +1150,7 @@ public final class PlanetFloats {
 	}
 
 	/** Points on a quad, its edges and corners among them. */
-	private static float[] points(float[] q, double step, int most) {
+	static float[] points(float[] q, double step, int most) {
 		int u = Math.clamp((int) Math.ceil(Math.max(length(q, 0, 1), length(q, 3, 2)) / step), 1, most);
 		int v = Math.clamp((int) Math.ceil(Math.max(length(q, 0, 3), length(q, 1, 2)) / step), 1, most);
 		float[] out = new float[(u + 1) * (v + 1) * 3];
@@ -1235,7 +1257,7 @@ public final class PlanetFloats {
 		return false;
 	}
 
-	private static double toQuad(double x, double y, double z, float[] q, int at) {
+	static double toQuad(double x, double y, double z, float[] q, int at) {
 		return Math.min(triangle(x, y, z, q, at, at + 3, at + 6), triangle(x, y, z, q, at, at + 6, at + 9));
 	}
 
@@ -1479,7 +1501,7 @@ public final class PlanetFloats {
 	}
 
 	/** What one sees of a block. */
-	private static AABB[] shape(OsmaraMap map, String overlay, int x, int y, int z) {
+	static AABB[] shape(OsmaraMap map, @org.jspecify.annotations.Nullable String overlay, int x, int y, int z) {
 		if (y < 0 || y >= Osmara.HEIGHT) {
 			return NOTHING;
 		}
