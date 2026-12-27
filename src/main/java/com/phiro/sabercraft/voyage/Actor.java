@@ -359,6 +359,17 @@ public final class Actor {
 		return this.way.getFirst();
 	}
 
+	/** The first point of its way that is so far off, or its end (there must be one). */
+	public Vec3 wayPoint(double far) {
+		for (Vec3 point : this.way) {
+			if (Math.hypot(point.x - this.x, point.z - this.z) >= far) {
+				return point;
+			}
+		}
+
+		return this.way.getLast();
+	}
+
 	/** Leaves out the next points of its way as long as that holds for them; never the last one. */
 	void leaveOut(java.util.function.Predicate<Vec3> which) {
 		while (this.way.size() > 1 && which.test(this.way.getFirst())) {

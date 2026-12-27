@@ -95,7 +95,7 @@ final class VoyageAudit {
 				if (a.moved + b.moved > 0.02F && Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.45) {
 					int ticks = THROUGH.merge(a.key + " (" + a.look + ") / " + b.key + " (" + b.look + ")", 1, Integer::sum);
 
-					if (ticks % 40 == 12) {
+					if (ticks == 1 || ticks % 40 == 12) {
 						SaberCraft.LOGGER.info("PLAY through: {}, goes {} {} | {}, goes {} {}", tell(a), a.walking(), a.moved, tell(b), b.walking(), b.moved);
 					}
 				}

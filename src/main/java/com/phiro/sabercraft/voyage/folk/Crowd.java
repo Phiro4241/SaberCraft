@@ -484,10 +484,21 @@ public final class Crowd {
 		}
 
 		// (Whoever leads and stands may turn to them, look about: their own place does not go round with that.)
-		boolean goes = leader.walker.busy();
+		boolean goes = leader.walker.busy() && l.goal() != null;
 
-		if (first || goes) {
+		if (first) {
 			soul.heading = l.yaw;
+			soul.turns = 0;
+		} else if (goes && soul.stood != null) {
+			// (Off again: beside them on the way they take now, before they have turned to it.)
+			Vec3 to = l.wayPoint(1.2);
+			soul.heading = Math.hypot(to.x - at.x, to.z - at.z) > 0.3 ? Math.toDegrees(Math.atan2(at.x - to.x, to.z - at.z)) : l.yaw;
+			soul.turns = 25;
+		} else if (goes && soul.turns > 0 && Math.abs(Mth.wrapDegrees(l.yaw - soul.heading)) > 30.0) {
+			soul.turns--;
+		} else if (goes) {
+			soul.heading = l.yaw;
+			soul.turns = 0;
 		}
 
 		double rad = Math.toRadians(soul.heading);
@@ -498,17 +509,17 @@ public final class Crowd {
 			base = base.subtract(fx * left, 0.0, fz * left);
 		}
 
-		if (goes || first) {
-			soul.stood = null;
-		} else if (!at.equals(soul.stood)) {
-			// (Come to rest: two stay side by side as they are, nobody goes through the other to the far side.)
-			soul.stood = at;
+		if (!first && (goes ? soul.stood != null : !at.equals(soul.stood))) {
+			// (Come to rest, or off the other way: two stay side by side as they are, nobody goes through the other to the
+			// far side.)
 			double beside = ((a.x - base.x) * -fz + (a.z - base.z) * fx) * soul.side;
 
 			if (beside < 0.0 && soul.back < 0.6 && !soul.child() && this.all.stream().filter(one -> one.leader == leader).count() == 1) {
 				soul.side = -soul.side;
 			}
 		}
+
+		soul.stood = goes || first ? null : at;
 
 		Ways ways = s.ways(Where.PLANET);
 		boolean near = a.place.equals(s.place()) && ways.loaded(base.x, base.z);
@@ -577,6 +588,13 @@ public final class Crowd {
 			if (near) {
 				Vec3 there = new Vec3(x, floor, z);
 				next = Passing.slide(s, a, from, next, there, there);
+				double close = Math.min(0.6, Math.hypot(x - l.x, z - l.z) - 0.05);
+				double then = Math.hypot(next.x - l.x, next.z - l.z);
+
+				if (l.moved >= 0.004F && then < close && then < Math.hypot(from.x - l.x, from.z - l.z)) {
+					// (The one who leads comes past them, turned round where it is narrow: that one first.)
+					next = from;
+				}
 			}
 
 			a.x = next.x;

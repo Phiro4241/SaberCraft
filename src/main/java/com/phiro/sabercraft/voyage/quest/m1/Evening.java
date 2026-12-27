@@ -55,7 +55,7 @@ public final class Evening {
 		s.cast("hesk", "town.cantina.booth2.seat").pose(Actor.Pose.SIT).act("read").hold("datapad");
 		s.cast("oswin", "town.cantina.table4.seat").pose(Actor.Pose.SIT).act("drink").hold("mug");
 		s.cast("rorrak", "town.cantina.booth3.seat").pose(Actor.Pose.SIT).act("eat");
-		s.cast("pip", Where.of("town.cantina.stage").step(1.6, -0.3, 3.05)).act("talk").hold("shell");
+		s.cast("pip", Where.of("town.cantina.stage").step(1.0, -0.28, 1.6)).act("talk").hold("shell");
 		s.cast("r2v7", Where.of("town.cantina.in").step(-1.2, 0.0, 0.8));
 
 		if (s.has("ch1.opt.prisoner")) {
