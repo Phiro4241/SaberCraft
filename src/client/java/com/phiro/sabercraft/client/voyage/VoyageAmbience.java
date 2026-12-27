@@ -30,7 +30,7 @@ import com.phiro.sabercraft.voyage.Where;
  * Phase 34: what the planet sounds like where one stands. Loops ({@link #LAYERS}) lie over each
  * other, each as loud as its place is near, the hour, the fog, the weather and the walls make it;
  * they move smoothly while one walks. In between come single sounds from somewhere around
- * ({@link #CALLS}) and the bells of the tower. It listens where the camera is, so films have the
+ * ({@link #CALLS}), the birds ({@link VoyageBirds}) and the bells of the tower. It listens where the camera is, so films have the
  * sound of what they show.
  *
  * <p>One more: a line in {@link #LAYERS} or {@link #CALLS} and the sound's name in sounds.json. A zone
@@ -47,7 +47,7 @@ public final class VoyageAmbience {
 	private static final float GAIN = 1.7F;
 
 	/** Everything that decides, once every few ticks. All places in map space. */
-	private static final class Around {
+	static final class Around {
 		Vec3 at = Vec3.ZERO;
 		double y;
 		float hour;
@@ -148,8 +148,6 @@ public final class VoyageAmbience {
 	}
 
 	private static final List<Call> CALLS = List.of(
-			new Call("gull", 0.8F, 180, 620, a -> a.open * a.day(5.8, 19.0) * Math.max(a.near(0.0, 50.0, "quarter.quay", "quarter.dock"), a.near(0.0, 40.0, "area.lighthouse", "area.oldquay")),
-					around(12.0, 34.0, -6.0, 18.0)),
 			new Call("rope_creak", 0.8F, 160, 560, a -> a.open * Math.max(a.near(0.0, 16.0, "quarter.quay", "quarter.dock"), a.near(0.0, 8.0, "area.mistwharf", "area.oldquay")),
 					around(4.0, 12.0, 1.0, 4.0)),
 			new Call("cloth_flap", 0.7F, 160, 480, a -> a.open * Math.max(a.near(0.0, 10.0, "quarter.market", "area.mistwharf"), a.near(0.0, 6.0, "area.uppertown", "area.farms") * 0.7F),
@@ -164,13 +162,17 @@ public final class VoyageAmbience {
 			new Call("singer_call", 0.9F, 2000, 5600, a -> a.night() * (a.tide > 55.0F ? a.outside(0.2F) : 0.0F) * (1.0F - a.near(0.0, 1.0, "in.dusk", "in.fort")), around(100.0, 150.0, 10.0, 0.0)));
 
 	/** A sound that comes a moment later. */
-	private record Later(long at, String sound, float volume, Vec3 from) {
+	private record Later(long at, String sound, float volume, Vec3 from, float pitch) {
+		Later(long at, String sound, float volume, Vec3 from) {
+			this(at, sound, volume, from, 1.0F);
+		}
 	}
 
 	private static final Map<String, Loop> LOOPS = new HashMap<>();
 	private static final Map<String, Integer> PAUSES = new HashMap<>();
 	private static final List<Later> LATER = new ArrayList<>();
 	private static final Around AROUND = new Around();
+	private static final VoyageBirds BIRDS = new VoyageBirds(RANDOM);
 	private static long time;
 	private static float hourBefore = -1.0F;
 	private static long hushedUntil;
@@ -185,6 +187,7 @@ public final class VoyageAmbience {
 		LOOPS.values().forEach(loop -> loop.target = 0.0F);
 		PAUSES.clear();
 		LATER.clear();
+		BIRDS.arrive();
 		hourBefore = -1.0F;
 		hushedUntil = 0;
 	}
@@ -209,6 +212,11 @@ public final class VoyageAmbience {
 			LOOPS.values().forEach(loop -> loop.target = 0.0F);
 			LATER.clear();
 			hourBefore = -1.0F;
+
+			if (!here) {
+				BIRDS.arrive();
+			}
+
 			tidy(client);
 			return;
 		}
@@ -322,6 +330,10 @@ public final class VoyageAmbience {
 			PAUSES.put(call.sound(), call.least() + RANDOM.nextInt(call.most() - call.least()));
 		}
 
+		for (VoyageBirds.Voice bird : BIRDS.tick(AROUND, VoyageBirds.quiet(client), VoyageBirds.seen(ActorScene.eye()))) {
+			LATER.add(new Later(time + bird.after(), bird.sound(), bird.volume(), AROUND.at.add(bird.way()), bird.pitch()));
+		}
+
 		if (time % 20 == 0 && RANDOM.nextInt(16) == 0) {
 			strokes();
 		}
@@ -392,7 +404,7 @@ public final class VoyageAmbience {
 
 			if (one.at() <= time) {
 				all.remove();
-				play(client, one.sound(), one.volume(), one.from(), 1.0F);
+				play(client, one.sound(), one.volume(), one.from(), one.pitch());
 			}
 		}
 	}

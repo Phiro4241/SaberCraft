@@ -170,6 +170,11 @@ public final class VoyageHud implements HudElement {
 		});
 	}
 
+	/** Whether somebody says something in passing just now. */
+	static boolean speaking() {
+		return !lines.isEmpty();
+	}
+
 	/** How many lines were said in passing so far. */
 	public static int saidForTest() {
 		return said;

@@ -2449,6 +2449,99 @@
       }
     ]
   },
+  "voyage.gull_far": {
+    "subtitle": "subtitles.sabercraft.voyage.gull_far",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/gull_far1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "sabercraft:voyage/gull_far2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "sabercraft:voyage/gull_far3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "voyage.bird_chirr": {
+    "subtitle": "subtitles.sabercraft.voyage.bird_chirr",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bird_chirr1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/bird_chirr2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/bird_chirr3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/bird_chirr4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.bird_whistle": {
+    "subtitle": "subtitles.sabercraft.voyage.bird_whistle",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bird_whistle1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/bird_whistle2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/bird_whistle3",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/bird_whistle4",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.bird_wings": {
+    "subtitle": "subtitles.sabercraft.voyage.bird_wings",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bird_wings1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/bird_wings2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/bird_wings3",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.bird_dusk": {
+    "subtitle": "subtitles.sabercraft.voyage.bird_dusk",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bird_dusk1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/bird_dusk2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/bird_dusk3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
   "voyage.cat_purr": {
     "sounds": [
       {

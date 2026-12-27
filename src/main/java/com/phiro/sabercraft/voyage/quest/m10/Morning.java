@@ -423,8 +423,8 @@ public final class Morning {
 
 		if (s.every("m10.waves", 220)) {
 			s.sound("voyage.sea_memory", new Vec3(356.0, 66.0, 288.0), 0.9F, 0.9F + s.random.nextFloat() * 0.2F);
-		} else if (s.every("m10.gulls", 150)) {
-			s.sound("voyage.gull", s.pos().add(18.0, 14.0, -10.0), 0.8F, 0.94F + s.random.nextFloat() * 0.12F);
+		} else if (s.every("m10.gulls", 800 + s.random.nextInt(900))) {
+			s.sound("voyage.gull_far", s.pos().add(18.0 + s.random.nextInt(24), 14.0, s.random.nextInt(50) - 25.0), 0.5F, 0.94F + s.random.nextFloat() * 0.12F);
 		}
 
 		if (s.has("c2.jorin.deep") && s.every("m10.calls", 640)) {

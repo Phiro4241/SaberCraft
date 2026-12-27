@@ -288,8 +288,8 @@ public final class Climb {
 
 	private static void birds(VoyageSession s) {
 		Vec3 from = Where.of("light.climb.5").at();
-		s.sound("voyage.gull", from, 1.8F, 1.1F);
-		s.sound("voyage.gull", s.pos().add(0.0, 2.0, 0.0), 1.4F, 0.9F);
+		s.sound("voyage.bird_wings", from, 1.4F, 1.0F);
+		s.sound("voyage.gull", s.pos().add(0.0, 2.0, 0.0), 0.7F, 0.9F);
 
 		for (int i = 0; i < 2; i++) {
 			String key = "m2.birds." + i;
