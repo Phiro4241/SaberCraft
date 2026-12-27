@@ -14,13 +14,15 @@ walk 341.7 71 276.2 14
 walk 341.5 70.5 282.5 14
 walk 340.6 68.5 284.6 14
 walk 337.5 67.5 284.6 14
-tough off
 until at:m1.lift 30
 wait 20; look 90 -70; shot m1l_rope_below
 bot 90 tmp.there; tally; wait 60; bot 90 tmp.there; wait 60; bot 90 tmp.there
 wait 60; look 90 25; shot m1l_foot
+# (The fight has led away from the lift: back beside it, and in on foot.)
+at 338.4 ~67 286.6 90 0; wait 20
 walk 338.4 67 288.0 8
 walk 335.0 67.36 288.0 8
+tough off
 until at:m1.up 30
 wait 20; look -90 40; shot m1l_floor
 wait 60; look 90 -60; shot m1l_ride

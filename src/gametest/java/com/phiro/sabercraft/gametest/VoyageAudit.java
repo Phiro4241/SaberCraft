@@ -103,12 +103,12 @@ final class VoyageAudit {
 			for (int j = i + 1; j < people.size(); j++) {
 				Actor b = people.get(j);
 
-				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.5) {
+				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.5 && !carries(a, b) && !carries(b, a)) {
 					now.put("two " + a.key + " " + b.key, "TWO IN ONE PLACE: " + tell(a) + " | " + tell(b));
 				}
 			}
 
-			String wrong = stands(s, a);
+			String wrong = people.stream().anyMatch(b -> carries(b, a)) ? null : stands(s, a);
 
 			if (wrong != null) {
 				now.put(wrong.substring(0, 4) + a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), wrong + ": " + tell(a));
@@ -124,9 +124,14 @@ final class VoyageAudit {
 		}
 	}
 
-	/** (Beasts, ships, gulls in the air, small animals and droids that hover have their own rules.) */
+	/** Whether somebody small sits on the other one's back. */
+	private static boolean carries(Actor under, Actor rider) {
+		return rider.pose == Actor.Pose.SIT && under.pose == Actor.Pose.STAND && rider.y - under.y > 0.3 && Math.hypot(rider.x - under.x, rider.z - under.z) < 0.4;
+	}
+
+	/** (Beasts, ships, gulls in the air, the stone that is held up, small animals and droids that hover have their own rules.) */
 	private static boolean person(Actor a) {
-		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("gulls") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
+		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("gulls") && !a.look.equals("stone:lintel") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
 	}
 
 	private static String tell(Actor a) {

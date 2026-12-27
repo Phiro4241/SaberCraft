@@ -19,7 +19,7 @@ public final class Roofs {
 	private static final Vec3 LAMPMAKER = new Vec3(316.6, 92.1, 362.5);
 	private static final Vec3 OFFICE = new Vec3(328.4, 88.1, 363.4);
 	private static final Vec3 QUAY = new Vec3(339.0, 84.1, 361.6);
-	private static final Where TEACHER = Where.map(295.4, 98.0, 362.3, 150.0F);
+	private static final Where TEACHER = Where.map(295.7, 98.0, 363.7, 150.0F);
 
 	private Roofs() {
 	}
@@ -58,7 +58,7 @@ public final class Roofs {
 		Actor wenna = s.actor("wenna");
 		Vec3 at = s.pos();
 
-		if (!s.has("m6.leap.told") && at.y > 97.5 && s.near(TEACHER.at(), 5.0)) {
+		if (!s.has("m6.leap.told") && at.y > 97.5 && s.near(TEACHER.at(), 6.5)) {
 			s.set("m6.leap.told");
 
 			if (wenna != null) {
