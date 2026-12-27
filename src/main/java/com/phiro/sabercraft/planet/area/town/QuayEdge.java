@@ -265,7 +265,7 @@ final class QuayEdge {
 		c.prop("bench_iron", 340.9, 86, 268.2, -62.0F, 0);
 		c.prop("bench_iron", 346.2, 86, 259.7, -165.0F, 2);
 		c.mark("town.quay", 341.0, 86, 264.5, -90);
-		c.mark("town.quay.lamp", 341.9, 86, 264.9, -90);
+		c.mark("town.quay.lamp", 341.6, 86, 264.9, -90);
 		c.mark("town.quay.edge", 349.3, 86, 264.5, -90);
 		c.mark("town.quay.bench.seat", 340.9, 86, 268.2, -62);
 		c.mark("town.quay.bench2.seat", 346.2, 86, 259.7, -165);
