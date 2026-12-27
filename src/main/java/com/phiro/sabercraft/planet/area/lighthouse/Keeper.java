@@ -465,7 +465,7 @@ final class Keeper {
 		c.mark("light.gallery", 465.5, LAMP, 229.5, 78);
 		c.mark("light.gallery.north", 472.5, LAMP, 219.6, 180);
 		c.mark("light.behind", MX + 8.4, BEHIND, MZ + 0.1, -90);
-		c.mark("light.boat", 459.6, GROUND, 227.6, 90);
+		c.mark("light.boat", 459.8, GROUND, 226.4, 90);
 		c.mark("light.boat.seat", 458.9, GROUND, 226.9, 90);
 		c.mark("light.boat.seat2", 458.9, GROUND, 225.9, 90);
 		c.mark("light.garden", 464.3, GROUND, 237.2, 0);

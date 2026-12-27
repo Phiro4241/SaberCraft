@@ -38,7 +38,7 @@ town.market.table1.seat eat:bread+drink:mug+talk 50-90 | town.market.table2.seat
 = sweep.market old,man 5.5-8,18.5-20.5 w1.6
 town.market.mid+1,0.6 sweep:broom 20-40 | town.market+1,1 sweep:broom 20-40 | town.idle.7 sweep:broom+stretch 20-40 | town.idle.6 sweep:broom 20-36
 = haggle docker,man 9-17 w1.2
-town.market.hesk.front+1.4,1.2,-30 read:datapad+think+crossed 30-60 | town.market.quay+0,-1.4 talk+shrug 20-40
+town.market.hesk.front+1.6,1.2,-30 read:datapad+think+crossed 30-60 | town.market.quay+0,-1.4 talk+shrug 20-40
 = water.1 woman,man,old 6-19 x2 w1.4
 town.well haul:bucket+pour:bucket 14-24 | town.house4.door+0,1 ~carry:bucket knock 6-9 | town.well+1,0.4 talk+stretch 14-26 | town.house1.door+1.2,0.6 ~carry:bucket pour:bucket 8-12
 
