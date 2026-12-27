@@ -49,6 +49,9 @@ public final class Rider {
 	private int beside;
 	private double nearest = 99.0;
 	private double widest;
+	/** The same behind the line; and how far round again it has rolled there. */
+	private double after = 99.0;
+	private double rolled;
 	private int fetched;
 
 	/** The actors are cast by whoever makes it ({@code speeder:N} and the person). */
@@ -113,9 +116,15 @@ public final class Rider {
 		float want = Where.look(here, aim);
 		double off = Mth.wrapDegrees(want - this.body.yaw);
 
-		// Over the line it rolls out straight on, each on its own side (to turn round for a point behind it would take it into the others).
+		// Over the line it rolls out round the first bend, each on its own side (to turn round for a point behind it would take it into the others).
 		if (this.racer && this.finished) {
-			off = Mth.wrapDegrees(this.course.yaw(this.course.length()) - this.body.yaw);
+			boolean round = this.course.at(0.0).distanceTo(this.course.at(this.course.length())) < 6.0;
+			this.rolled = round ? this.course.follow(here, this.rolled) : 0.0;
+			off = Mth.wrapDegrees((round ? Where.look(here, this.beside(this.rolled + 3.0 + speed * 4.0)) : this.course.yaw(this.course.length())) - this.body.yaw);
+
+			if (speed < 0.25) {
+				off = 0.0;
+			}
 		}
 
 		// Who drives close beside it: a little room.
@@ -176,7 +185,9 @@ public final class Rider {
 		}
 
 		for (Rider other : others) {
-			if (other != this) {
+			if (other != this && this.finished) {
+				this.after = Math.min(this.after, other.pos(s).distanceTo(here));
+			} else if (other != this && !other.finished) {
 				this.nearest = Math.min(this.nearest, other.pos(s).distanceTo(here));
 			}
 		}
@@ -214,7 +225,7 @@ public final class Rider {
 
 	/** For the tests: how cleanly it drove. */
 	public String tell() {
-		return String.format(java.util.Locale.ROOT, "(%d knocks, %d off the road, at most %.1f from the middle, %d stuck, nearest %.1f)", this.knocks, this.beside, this.widest, this.fetched, this.nearest);
+		return String.format(java.util.Locale.ROOT, "(%d knocks, %d off the road, at most %.1f from the middle, %d stuck, nearest %.1f, behind the line %.1f)", this.knocks, this.beside, this.widest, this.fetched, this.nearest, this.after);
 	}
 
 	private double apart(Vec3 here, Vec3 other) {

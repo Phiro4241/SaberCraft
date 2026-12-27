@@ -9,7 +9,7 @@ until hinted.guard 25
 hp 7
 lesson heal 20; wait 12; shot hint_heal
 until hinted.heal 25
-fresh; lesson focus 40; wait 12; shot hint_focus
+hp 20; tough; lesson focus 40; wait 12; shot hint_focus
 until hinted.focus 25
 bind guard default
 # (Whoever guards by themselves knows it.)
