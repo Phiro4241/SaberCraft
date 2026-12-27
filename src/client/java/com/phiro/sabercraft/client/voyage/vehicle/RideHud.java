@@ -274,9 +274,9 @@ public final class RideHud implements HudElement {
 		}
 
 		int count = keysBoat ? RideClient.lock ? 3 : 4 : RideClient.lock && !RideGame.racing ? 5 : 6;
-		// (Over what is said low in the picture. Where that leaves no room under the goals, they wait until it has been said.)
+		// (Over what is said low in the picture. Where that leaves no room under the goals, they wait until it has been said; and until large words are gone.)
 		float over = VoyageHud.lowest() > 0.0F ? Math.max(0.0F, height - 46.0F - VoyageHud.lowest() + 4.0F) : 0.0F;
-		crowded = over > 0.0F && height - 46.0F - over - count * 14.0F - 7.0F < Math.max(12.0F, com.phiro.sabercraft.client.voyage.ui.HudArt.goalsFoot());
+		crowded = VoyageHud.titled() || over > 0.0F && height - 46.0F - over - count * 14.0F - 7.0F < Math.max(12.0F, com.phiro.sabercraft.client.voyage.ui.HudArt.goalsFoot());
 
 		if (crowded) {
 			return;

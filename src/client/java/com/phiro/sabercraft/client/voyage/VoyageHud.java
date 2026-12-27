@@ -582,6 +582,11 @@ public final class VoyageHud implements HudElement {
 		}
 	}
 
+	/** Whether large words stand in the picture: what a place is called, or a mission. */
+	public static boolean titled() {
+		return title != null && waited == 0;
+	}
+
 	/** Where the lines low in the picture begin, at the top; 0: there are none. */
 	public static float lowest() {
 		return lowest;

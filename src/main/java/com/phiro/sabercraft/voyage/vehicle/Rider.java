@@ -101,9 +101,17 @@ public final class Rider {
 		}
 
 		if (!level.isLoaded(BlockPos.containing(this.body.pos()))) {
-			// Far from everybody: it goes along the line, nobody sees how.
-			this.along += Math.min(this.pace, this.limit) * 0.5;
-			Vec3 to = this.course.at(this.along);
+			double on = Math.min(this.pace, this.limit) * 0.5;
+
+			// (Who has stopped stays where they are, and not on the road.)
+			if (on <= 0.0) {
+				this.show(s);
+				return;
+			}
+
+			// Far from everybody: it goes along its side of the line, nobody sees how.
+			this.along += on;
+			Vec3 to = this.beside(this.along);
 			OsmaraMap map = OsmaraMap.get();
 			double y = Math.max(to.y, map.surface((int) to.x, (int) to.z) + 1.0);
 			Vec3 world = s.world(new Vec3(to.x, y + 0.55, to.z));
