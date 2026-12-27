@@ -19,7 +19,7 @@ public final class Roofs {
 	private static final Vec3 LAMPMAKER = new Vec3(316.6, 92.1, 362.5);
 	private static final Vec3 OFFICE = new Vec3(328.4, 88.1, 363.4);
 	private static final Vec3 QUAY = new Vec3(339.0, 84.1, 361.6);
-	private static final Where TEACHER = Where.map(295.4, 98.0, 361.9, 150.0F);
+	private static final Where TEACHER = Where.map(295.4, 98.0, 362.3, 150.0F);
 
 	private Roofs() {
 	}
