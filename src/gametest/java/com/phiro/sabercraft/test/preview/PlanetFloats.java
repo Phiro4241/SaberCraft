@@ -17,6 +17,7 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.planet.PropModels;
@@ -1542,6 +1543,18 @@ public final class PlanetFloats {
 		}
 
 		System.out.print(out);
+
+		// (Few cells: also what each of them is, and what one bumps into there.)
+		if ((at[3] - at[0] + 1) * (at[4] - at[1] + 1) * (at[5] - at[2] + 1) <= 64) {
+			for (BlockPos cell : BlockPos.betweenClosed(at[0], at[1], at[2], at[3], at[4], at[5])) {
+				BlockState state = map.at(cell.getX(), cell.getY(), cell.getZ());
+				VoxelShape shape = map.shape(cell.getX(), cell.getY(), cell.getZ());
+
+				if (!state.isAir() || shape != null) {
+					System.out.println(cell.toShortString() + ": " + state + (shape == null ? "" : " " + shape.toAabbs()));
+				}
+			}
+		}
 	}
 
 	private static boolean visible(BlockState state) {

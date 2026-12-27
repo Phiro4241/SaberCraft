@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.AABB;
 
 /** Phase 34: outside: the crown of antennas that one sees from everywhere, the pad, the rope way up the cliff, rails, pipes and lamps on the roofs. */
 final class DuskGear {
@@ -71,6 +72,14 @@ final class DuskGear {
 				double along = (k + 0.5) * PIECE;
 				double r = r0 + Math.sin(LEAN) * along;
 				c.prop("dusk_needle", Plans.x(angle, r), y0 + Math.cos(LEAN) * along, Plans.z(angle, r), Soft.yaw(angle), k);
+			}
+
+			// (Only the lowest piece is within reach.)
+			for (double along = -0.9; along < 7.0; along++) {
+				double r = r0 + Math.sin(LEAN) * (along + 0.5);
+				double half = along < 0.3 ? 1.1 : 0.85;
+				double y = y0 + Math.cos(LEAN) * along;
+				c.solid(new AABB(Plans.x(angle, r) - half, y, Plans.z(angle, r) - half, Plans.x(angle, r) + half, y + 1.0, Plans.z(angle, r) + half));
 			}
 		}
 

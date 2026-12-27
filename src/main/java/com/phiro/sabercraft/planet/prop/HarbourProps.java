@@ -29,7 +29,8 @@ public final class HarbourProps {
 
 		// Buoys and bells, signals.
 		PropType.declare("buoy_small", -0.3, 0, -0.3, 0.3, 0.5, 0.3);
-		PropType.declare("buoy_big", -0.85, 0, -0.8, 0.85, 1.1, 0.85, -0.45, 1.1, -0.45, 0.45, 2, 0.45, -0.2, 2, -0.15, 0.25, 2.6, 0.3);
+		PropType.declare("buoy_big", -0.85, 0, -0.8, 0.85, 1.1, 0.85, -0.45, 1.1, -0.45, 0.45, 2, 0.45, -0.2, 2, -0.15, 0.25, 2.6, 0.3)
+				.form(3, 2, -0.9, 0, -0.85, 0.9, 1.9, 0.6, -0.45, 0.85, 0.6, 0.45, 1.8, 1.8);
 		PropType.declare("buoys_hung");
 		PropType.declare("tide_bell_small", -0.14, 0, -0.14, 0.14, 2.4, 0.14);
 		PropType.declare("tide_bell_large",
