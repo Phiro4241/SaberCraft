@@ -153,7 +153,10 @@ final class WorkCheck {
 	private static String rope(OsmaraMap map, ActPlaces.Row row) {
 		Where w = row.where();
 
-		for (OsmaraMap.Mark mark : map.marks("rope.")) {
+		// (Who drags a load of their own does not reach for a rope that hangs nearby.)
+		boolean drags = row.act().equals("haul") && List.of("crate", "sack", "basket", "net").contains(row.held());
+
+		for (OsmaraMap.Mark mark : drags ? List.<OsmaraMap.Mark>of() : map.marks("rope.")) {
 			double dx = mark.x() - w.at().x;
 			double dz = mark.z() - w.at().z;
 			double far = Math.hypot(dx, dz);

@@ -48,6 +48,11 @@ final class Ropes {
 		return act.equals("haul") || act.equals("hoist") || act.equals("ring") || act.equals("crank");
 	}
 
+	/** Whether somebody drags a load of their own over the floor, whatever ropes hang nearby (a bucket hangs in a well where there is one). */
+	static boolean drags(String act, String held) {
+		return act.equals("haul") && (held.equals("crate") || LOADS.containsKey(held) && !held.equals("bucket"));
+	}
+
 	/** The other end of the rope for somebody who stands there and looks that way (relative to the planet's corner), or null: there is none. */
 	static OsmaraMap.Mark end(double x, double y, double z, float yaw) {
 		List<OsmaraMap.Mark> marks = OsmaraMap.get().marks("rope.");
@@ -103,7 +108,7 @@ final class Ropes {
 			BlockPos corner = ActorScene.origin();
 
 			if (m.rope == null && (corner.equals(BlockPos.ZERO) || corner.getZ() == Osmara.SPACING && Math.floorMod(corner.getX(), Osmara.SPACING) == 0)) {
-				OsmaraMap.Mark end = end(a.x, a.y, a.z, a.yaw);
+				OsmaraMap.Mark end = drags(m.act, m.held) ? null : end(a.x, a.y, a.z, a.yaw);
 				m.rope = end == null ? null : end.at();
 				m.ropeWell = end != null && end.name().endsWith(".well");
 			}

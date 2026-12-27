@@ -51,7 +51,7 @@ final class FortMarks {
 		c.mark("fort.garage", 401.5, 106, 128.4, 0);
 		c.mark("fort.power", 414.6, 106, 128.6, 0);
 		c.mark("fort.control", 390.6, 112, 112.5, -90);
-		c.mark("fort.control.desk", 392.6, 112, 113.7, -90);
+		c.mark("fort.control.desk", 393.6, 112, 114.68, -90);
 		c.mark("fort.control.seat", 393.0, 112.46, 110.85, -90);
 		c.mark("fort.light", 430.4, 106, 113.8, -90);
 		c.mark("fort.captain.bed", 435.4, 112.55, 114.6, -50);

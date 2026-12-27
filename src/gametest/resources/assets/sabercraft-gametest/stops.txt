@@ -37,3 +37,7 @@ speeder.bridge speeder:7 646 51.6 477.9 -90 0
 speeder.bridge2 speeder:4 681.8 51.45 477.9 -90 0
 crate.m8.1 crate:2 296.6 86 258.2 10 0
 crate.m8.2 crate:2 301.4 86 262 0 0
+speeder.own speeder:0 342 87.5 267.1 223 0
+skiff.pad2 skiff:9 314.5 104 202 -90 0
+freighter.pad2.b freighter:20 314.5 104 202 -90 0
+freighter.pad2.c freighter:23 314.5 104 202 -90 0

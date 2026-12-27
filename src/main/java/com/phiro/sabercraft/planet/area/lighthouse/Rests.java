@@ -69,7 +69,7 @@ public final class Rests {
 		c.prop("bollard", 451.8, 78, 226.0, 90, 1);
 		c.prop("bollard", 452.6, 78, 237.4, 90, 0);
 		c.prop("crate_wood", 458.4, 78, 221.0, 10, 2);
-		c.prop("crate_small", 458.3, 78.85, 221.1, 30, 1);
+		c.prop("crate_small", 458.4, 78.86, 221.0, 14, 1);
 		c.prop("barrel", 458.7, 78, 222.4, 0, 1);
 		c.prop("net_heap", 459.2, 78, 232.6, 40, 1);
 		c.prop("anchor", 459.3, 78, 227.6, 90, 0);
@@ -136,7 +136,7 @@ public final class Rests {
 		c.prop("boat_row_broken", 438.0, c.ground(438.0, 239.4, 66) - 0.06, 239.4, 120, 0);
 		c.prop("anchor_big", 442.6, c.ground(442.6, 243.6, 68), 243.6, 40, 0);
 		c.prop("driftwood_big", 438.6, c.ground(438.6, 246.6, 66), 246.6, -30, 1);
-		c.prop("shells", 436.4, c.ground(436.4, 238.6, 66), 238.6, 0, 1);
+		c.prop("shells", 434.2, 49, 239.4, 0, 1);
 		c.prop("crate_open", 445.0, 56, 226.2, 25, 1);
 		c.prop("rope_coil", 445.2, 56, 233.2, 10, 0);
 		Building.lamp(c, "lantern", 445.4, 56, 233.9, 120, 0);

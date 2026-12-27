@@ -1,0 +1,25 @@
+# The way back out of the fog and up with the lift of the quay, on foot: the stops, the rope and who pulls at it.
+quick window
+enter m1.back has.lamp
+wait 40; shot m1l_start
+at 353 ~62 266 0 0; wait 20; tough
+walk 353.0 62 270.0 14
+walk 351.3 62 273.4 14
+walk 351.5 62 286.0 14
+walk 350.2 64 290.4 14
+walk 346.5 65.6 291.0 14
+walk 342.2 67 288.4 14
+tough off
+until at:m1.lift 30
+wait 20; look 90 -70; shot m1l_rope_below
+bot 90 tmp.there; tally; wait 60; bot 90 tmp.there; wait 60; bot 90 tmp.there
+wait 60; look 90 25; shot m1l_foot
+walk 338.4 67 288.0 8
+walk 335.0 67.36 288.0 8
+until at:m1.up 30
+wait 20; look -90 40; shot m1l_floor
+wait 60; look 90 -60; shot m1l_ride
+wait 80; look 90 -45; shot m1l_marl
+until at:m1.home 40
+wait 20; shot m1l_film; skip; wait 10
+until at:m1.cantina 30

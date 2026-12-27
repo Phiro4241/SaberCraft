@@ -361,8 +361,8 @@ final class Keeper {
 		c.prop("fog_horn", 464.4, LAMP, 224.0, 70, 1);
 		c.prop("bench_wood", 472.4, LAMP, 218.8, 180, 2);
 		c.prop("nest", 479.2, LAMP, 221.2, 0, 1);
-		c.set(465, LAMP + 4, 229, OsmaraBlocks.DRIFTWOOD.fence);
-		c.prop("shell_chime", 465.5, LAMP + 3, 229.5, 0, 1);
+		c.set(466, LAMP + 4, 229, OsmaraBlocks.DRIFTWOOD.fence);
+		c.prop("shell_chime", 466.5, LAMP + 3, 229.5, 0, 1);
 		c.prop("guide_rope_2", 466.5, LAMP + 1.0, 228.6, 60, 6);
 	}
 

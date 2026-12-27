@@ -150,7 +150,7 @@ public final class Climb {
 					continue;
 				}
 
-				for (int y = COURT - 1; y > COURT - 5; y--) {
+				for (int y = COURT - 1; y > COURT - 5 || y > 44 && c.open(x, y, z); y--) {
 					if (c.open(x, y, z) || y == COURT - 1) {
 						c.set(x, y, z, y < COURT - 1 ? OsmaraBlocks.SHELL_GRIT.state() : Noise.hash(x, 12, z, 96) < 0.72 ? OsmaraBlocks.COBBLES.state() : STONE.at(x, y, z));
 					}
@@ -196,6 +196,13 @@ public final class Climb {
 						c.set(x, y, z, OsmaraBlocks.SOFT_SALT.full());
 					}
 				}
+			}
+		}
+
+		// Between the heap and the rock two holes would be left, each just wide enough to be caught in.
+		for (int[] hole : new int[][] {{443, 241, 52}, {444, 244, 51}}) {
+			for (int y = hole[2]; y > 44 && c.open(hole[0], y, hole[1]); y--) {
+				c.set(hole[0], y, hole[1], OsmaraBlocks.SOFT_SALT.full());
 			}
 		}
 	}
