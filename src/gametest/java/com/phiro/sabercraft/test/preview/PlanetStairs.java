@@ -210,7 +210,7 @@ public final class PlanetStairs {
 
 					// (As in the world: what stands there has a shape of its own.)
 					boolean anchor = OsmaraBlocks.anchor(state);
-					VoxelShape own = anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW) ? this.map.shape(x, y, z) : null;
+					VoxelShape own = anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW) ? this.map.shape(x, y, z, Set.of()) : null;
 					VoxelShape shape = own != null ? own : anchor ? Shapes.empty() : state.getCollisionShape(EmptyBlockGetter.INSTANCE, this.pos.set(x, y, z));
 
 					for (AABB part : shape.toAabbs()) {

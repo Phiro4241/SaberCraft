@@ -41,6 +41,7 @@ public final class OsmaraClient {
 	private static void receive(PlanetStatePayload payload) {
 		boolean jump = payload.jump() || !active;
 		state = payload;
+		OsmaraWorld.seen(payload.overlays());
 
 		if (jump) {
 			hour = hourBefore = payload.hour();

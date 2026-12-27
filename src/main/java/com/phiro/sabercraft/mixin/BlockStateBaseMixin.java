@@ -111,7 +111,7 @@ abstract class BlockStateBaseMixin {
 				info.setReturnValue(shape);
 			}
 		} else if (level instanceof Level world && Osmara.is(world)) {
-			this.sabercraft$prop(pos, info, outline);
+			this.sabercraft$prop(world, pos, info, outline);
 		}
 	}
 
@@ -119,7 +119,7 @@ abstract class BlockStateBaseMixin {
 	 * Phase 34: on the planet barriers, the cells props hang on and thin layers collide with what
 	 * the props there look like.
 	 */
-	private void sabercraft$prop(BlockPos pos, CallbackInfoReturnable<VoxelShape> info, boolean outline) {
+	private void sabercraft$prop(Level level, BlockPos pos, CallbackInfoReturnable<VoxelShape> info, boolean outline) {
 		BlockState state = (BlockState) (Object) this;
 		boolean anchor = OsmaraBlocks.anchor(state);
 
@@ -127,7 +127,7 @@ abstract class BlockStateBaseMixin {
 			return;
 		}
 
-		VoxelShape shape = OsmaraMap.get().shape(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()));
+		VoxelShape shape = OsmaraMap.get().shape(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()), OsmaraWorld.shown(level, pos));
 
 		if (shape != null) {
 			info.setReturnValue(state.is(Blocks.SNOW) ? Shapes.or(shape, Block.column(16.0, 0.0, (state.getValue(SnowLayerBlock.LAYERS) - (outline ? 0 : 1)) * 2.0)) : shape);

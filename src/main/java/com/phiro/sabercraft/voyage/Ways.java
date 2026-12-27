@@ -171,16 +171,16 @@ public final class Ways {
 			int x = (cx << 4) + (i & 15);
 			int z = (cz << 4) + (i >> 4);
 			int column = i * height;
-			this.floors.put(column(x, z), this.scan(x, z, tops[i], 0, y -> cells[column + y] == null ? air : cells[column + y], (state, y) -> solid(map, state, x, y, z, pos)));
+			this.floors.put(column(x, z), this.scan(x, z, tops[i], 0, y -> cells[column + y] == null ? air : cells[column + y], (state, y) -> solid(map, this.overlays, state, x, y, z, pos)));
 		}
 	}
 
 	/** What a cell of the map collides with (as the world has it, see the mixin of the block states). */
-	private static VoxelShape solid(OsmaraMap map, BlockState state, int x, int y, int z, BlockPos.MutableBlockPos pos) {
+	private static VoxelShape solid(OsmaraMap map, Set<String> overlays, BlockState state, int x, int y, int z, BlockPos.MutableBlockPos pos) {
 		boolean anchor = OsmaraBlocks.anchor(state);
 
 		if (anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW)) {
-			VoxelShape own = map.shape(x, y, z);
+			VoxelShape own = map.shape(x, y, z, overlays);
 			VoxelShape plain = anchor ? Shapes.empty() : state.getCollisionShape(EmptyBlockGetter.INSTANCE, pos.set(x, y, z));
 			return own == null ? plain : state.is(Blocks.SNOW) ? Shapes.or(own, plain) : own;
 		}
@@ -304,7 +304,7 @@ public final class Ways {
 				continue;
 			}
 
-			for (AABB box : solid(map, state, cell.getX(), cell.getY(), cell.getZ(), pos).toAabbs()) {
+			for (AABB box : solid(map, Set.of(), state, cell.getX(), cell.getY(), cell.getZ(), pos).toAabbs()) {
 				if (box.move(cell).intersects(body)) {
 					return true;
 				}

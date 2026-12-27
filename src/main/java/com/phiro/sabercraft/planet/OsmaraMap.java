@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.jspecify.annotations.Nullable;
@@ -566,8 +567,31 @@ public final class OsmaraMap {
 		final List<Zone> zones = new ArrayList<>();
 		final Long2ObjectOpenHashMap<List<Prop>> props = new Long2ObjectOpenHashMap<>();
 		final Long2ObjectOpenHashMap<VoxelShape> shapes = new Long2ObjectOpenHashMap<>();
+		/** The cells in which something collides only while an overlay is shown. */
+		final Long2ObjectOpenHashMap<Sometimes> sometimes = new Long2ObjectOpenHashMap<>();
 		final LongOpenHashSet hatches = new LongOpenHashSet();
 		final Map<String, List<Built>> overlays = new java.util.TreeMap<>();
+	}
+
+	/** What a cell collides with by itself (null: nothing said), and what each overlay adds to it. */
+	private record Sometimes(@Nullable VoxelShape always, Map<String, VoxelShape> with, Map<Set<String>, java.util.Optional<VoxelShape>> known) {
+		Sometimes(@Nullable VoxelShape always) {
+			this(always, new java.util.TreeMap<>(), new ConcurrentHashMap<>());
+		}
+
+		@Nullable VoxelShape shape(Set<String> shown) {
+			Set<String> here = new java.util.HashSet<>(this.with.keySet());
+			here.retainAll(shown);
+			return this.known.computeIfAbsent(here, names -> {
+				VoxelShape shape = this.always;
+
+				for (String name : names) {
+					shape = shape == null ? this.with.get(name) : Shapes.or(shape, this.with.get(name));
+				}
+
+				return java.util.Optional.ofNullable(shape);
+			}).orElse(null);
+		}
 	}
 
 	private Names names() {
@@ -604,9 +628,61 @@ public final class OsmaraMap {
 				}
 			}
 
+			this.sometimes(names);
 			this.names = names;
 			return names;
 		}
+	}
+
+	/** What collides only while an overlay is shown: a barricade that is not there yet must not be in the way. */
+	private void sometimes(Names names) {
+		LongOpenHashSet cells = new LongOpenHashSet();
+		names.overlays.values().forEach(overlay -> overlay.forEach(built -> cells.addAll(built.boxes.keySet())));
+
+		for (int i = 0; i < this.built.length; i++) {
+			Built built = this.built(i);
+
+			for (long key : cells) {
+				Sometimes cell = names.sometimes.get(key);
+
+				if (cell != null && built.cut.contains(key)) {
+					cell = null;
+				}
+
+				List<AABB> boxes = built.boxes.get(key);
+
+				if (boxes != null) {
+					VoxelShape own = shape(boxes);
+					cell = cell == null ? new Sometimes(own) : new Sometimes(cell.always == null ? own : Shapes.or(cell.always, own), cell.with, cell.known);
+				}
+
+				for (Map.Entry<String, Built> overlay : built.overlays.entrySet()) {
+					List<AABB> more = overlay.getValue().boxes.get(key);
+
+					if (more != null) {
+						cell = cell == null ? new Sometimes(null) : cell;
+						cell.with.merge(overlay.getKey(), shape(more), Shapes::or);
+					}
+				}
+
+				if (cell == null) {
+					names.sometimes.remove(key);
+				} else {
+					names.sometimes.put(key, cell);
+				}
+			}
+		}
+	}
+
+	private static VoxelShape shape(List<AABB> boxes) {
+		VoxelShape shape = Shapes.empty();
+
+		for (AABB box : boxes) {
+			shape = Shapes.or(shape, Shapes.box(box.minX, box.minY, box.minZ, Math.max(box.maxX, box.minX + 0.01), Math.max(box.maxY, box.minY + 0.01),
+					Math.max(box.maxZ, box.minZ + 0.01)));
+		}
+
+		return shape;
 	}
 
 	private static void add(Names names, Built built) {
@@ -619,14 +695,7 @@ public final class OsmaraMap {
 		}
 
 		for (Long2ObjectMap.Entry<List<AABB>> entry : built.boxes.long2ObjectEntrySet()) {
-			VoxelShape shape = names.shapes.getOrDefault(entry.getLongKey(), Shapes.empty());
-
-			for (AABB box : entry.getValue()) {
-				shape = Shapes.or(shape, Shapes.box(box.minX, box.minY, box.minZ, Math.max(box.maxX, box.minX + 0.01), Math.max(box.maxY, box.minY + 0.01),
-						Math.max(box.maxZ, box.minZ + 0.01)));
-			}
-
-			names.shapes.put(entry.getLongKey(), shape);
+			names.shapes.merge(entry.getLongKey(), shape(entry.getValue()), Shapes::or);
 		}
 	}
 
@@ -685,9 +754,18 @@ public final class OsmaraMap {
 		return Collections.unmodifiableCollection(this.names().props.values());
 	}
 
-	/** What the props in a cell collide with (map space), or null: nothing said (a barrier is a full block then, an anchor nothing). */
+	/** What the props in a cell collide with (map space) with every overlay, or null: nothing said (a barrier is a full block then, an anchor nothing). */
 	public @Nullable VoxelShape shape(int x, int y, int z) {
 		return this.names().shapes.get(BlockPos.asLong(x, y, z));
+	}
+
+	/** The same while just these overlays are shown. */
+	public @Nullable VoxelShape shape(int x, int y, int z, Set<String> shown) {
+		Names names = this.names();
+		long key = BlockPos.asLong(x, y, z);
+		VoxelShape all = names.shapes.get(key);
+		Sometimes cell = all == null ? null : names.sometimes.get(key);
+		return cell == null ? all : cell.shape(shown);
 	}
 
 	/** Whether the trapdoor in a cell is one to open ({@link Canvas#hatch}). */

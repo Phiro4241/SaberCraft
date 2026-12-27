@@ -39,6 +39,8 @@ import com.phiro.sabercraft.SaberCraft;
 public final class OsmaraWorld {
 	/** The overlays shown on each planet, by its number, each in the order of the names. */
 	private static final Map<Integer, Set<String>> SHOWN = new ConcurrentHashMap<>();
+	/** (Client.) The overlays shown on the planet the player is on, as the server told. */
+	private static volatile Set<String> seen = Set.of();
 	/** With which overlays a chunk was filled that is not in the world yet: what is shown may change until it is. */
 	private static final Map<Long, Set<String>> FILLED = new ConcurrentHashMap<>();
 	private static final Queue<Late> LATE = new ConcurrentLinkedQueue<>();
@@ -149,6 +151,16 @@ public final class OsmaraWorld {
 	/** The overlays shown on a planet. */
 	public static Set<String> shown(int index) {
 		return SHOWN.getOrDefault(index, Set.of());
+	}
+
+	/** The overlays shown where that place is, on either side. */
+	public static Set<String> shown(net.minecraft.world.level.Level level, BlockPos pos) {
+		return level.isClientSide() ? seen : shown(Osmara.index(pos.getX()));
+	}
+
+	/** (Client.) The server told what is shown. */
+	public static void seen(Set<String> overlays) {
+		seen = overlays;
 	}
 
 	/** Shows exactly these overlays on a planet; what is loaded already changes at once. */
