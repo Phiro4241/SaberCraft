@@ -101,7 +101,7 @@ final class DockWorkshop {
 				c.prop("crate_open", 308.6, Y, 258.4, 10.0F, 5);
 		c.prop("canisters", 314.4, Y, 253.4, 85.0F, 1);
 		c.prop("gas_bottles", 310.4, Y, 251.6, 0.0F, 1);
-		c.prop("propeller", 311.4, Y, 257.3, 180.0F, 2);
+		c.prop("propeller", 310.45, Y, 257.3, 180.0F, 2);
 		c.prop("oars", 314.5, Y, 252.5, 90.0F, 0);
 		c.prop("poster", 314.5, Y + 1.3, 254.3, 90.0F, 6);
 		c.prop("chain_hung", 311.5, Y + 3, 255.0, 0.0F, 7);
