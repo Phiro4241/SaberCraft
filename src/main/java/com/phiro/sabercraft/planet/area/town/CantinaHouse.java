@@ -241,7 +241,6 @@ final class CantinaHouse {
 
 		// The kitchen: soup since the morning, fish since yesterday.
 		TownKit.against(c, "stove_iron", 297, HALL, 287, S, 0, 1);
-		Building.run(c, "pipe", 2, S, new int[] {298, HALL + 3, 287}, new int[] {298, HALL + 4, 287});
 		c.prop("counter_2", 298.0, HALL, 290.5, 180, 1);
 		c.prop("counter_2", 300.0, HALL, 290.5, 180, 3);
 		c.prop("sink", 301.5, HALL, 290.5, 180, 0);

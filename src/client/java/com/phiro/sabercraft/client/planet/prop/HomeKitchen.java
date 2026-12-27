@@ -127,7 +127,13 @@ final class HomeKitchen {
 		}
 	}
 
-	/** The kitchen's iron range, 1.3 x 0.85 x 0.75, with a pipe up its back to 2.95: pots by the number. */
+	/** How high the pipe of a stove goes: into the ceiling over it; where there is none, it ends over one's head. */
+	private static double flue(Kit k, double x, double z) {
+		double roof = k.reach(x, 2.2, z, 0, 1, 0, 9.0);
+		return roof > 0.0 ? 2.2 + roof + 0.1 : 2.95;
+	}
+
+	/** The kitchen's iron range, 1.3 x 0.85 x 0.75, with a pipe up its back into the ceiling: pots by the number. */
 	private static void stoveIron(Kit k, boolean lit) {
 		k.mat(CommonTiles.IRON, 0xFFD8DCDC);
 
@@ -152,7 +158,7 @@ final class HomeKitchen {
 		// The splash plate and the pipe.
 		k.mat(CommonTiles.IRON).box(-0.62, 0.85, -0.38, 0.62, 1.1, -0.355).bev(-0.55, 1.1, -0.4, 0.55, 1.13, -0.2, 0.008, Kit.ALL);
 		k.mat(CommonTiles.PIPE, 0xFF70767A).staves(9, 0.085, 0.85, 0.085, 1.0);
-		k.at(0.3, 0, -0.27).staves(9, 0.1, 0.85, 0.1, 0.9, 0.075, 0.92, 0.075, 1.9, 0.09, 1.92, 0.09, 1.98, 0.075, 2.0, 0.075, 2.95).end();
+		k.at(0.3, 0, -0.27).staves(9, 0.1, 0.85, 0.1, 0.9, 0.075, 0.92, 0.075, 1.9, 0.09, 1.92, 0.09, 1.98, 0.075, 2.0, 0.075, flue(k, 0.3, -0.27)).end();
 		k.mat(CommonTiles.STEEL, 0xFFE8C070).at(0.3, 1.45, -0.27).hoop(0, 0, 0.08, 0.035, 0.008, 6, 3, 2).end();
 
 		switch (k.kind(3)) {
@@ -195,7 +201,7 @@ final class HomeKitchen {
 		k.mat(CommonTiles.IRON, Kit.shade(c, 0.85)).bev(-0.13, 0.3, 0.2, 0.13, 0.56, 0.29, 0.02);
 		fire(k, -0.09, 0.34, 0.09, 0.52, 0.294, lit);
 		k.mat(CommonTiles.STEEL, 0xFFE8C070).bar(0.1, 0.43, 0.3, 0.17, 0.43, 0.32, 0.011, 0.014, 5);
-		k.mat(CommonTiles.PIPE, 0xFF70767A).at(0, 0, -0.1).staves(8, 0.075, 0.85, 0.065, 0.9, 0.065, 1.7, 0.08, 1.72, 0.08, 1.78, 0.065, 1.8, 0.065, 2.95).end();
+		k.mat(CommonTiles.PIPE, 0xFF70767A).at(0, 0, -0.1).staves(8, 0.075, 0.85, 0.065, 0.9, 0.065, 1.7, 0.08, 1.72, 0.08, 1.78, 0.065, 1.8, 0.065, flue(k, 0, -0.1)).end();
 		// A tin plate below; wood or dried weed beside it.
 		k.mat(CommonTiles.STEEL, 0xFFA09890).box(-0.4, 0, -0.35, 0.4, 0.012, 0.45, Kit.UP | Kit.SIDES);
 
@@ -232,7 +238,7 @@ final class HomeKitchen {
 		k.mat(HomeTiles.ENAMEL, 0xFF9CB4C8).box(-0.28, 1.57, 0.19, 0.28, 1.6, 0.33).box(-0.28, 1.95, 0.19, 0.28, 1.98, 0.23).box(-0.28, 1.6, 0.19, -0.24, 1.95, 0.225).box(0.24, 1.6, 0.19, 0.28, 1.95, 0.225);
 		kettle(k.at(-0.06, 1.6, 0.265, 170).size(0.75), k.kind(3));
 		k.end();
-		k.mat(CommonTiles.PIPE, 0xFF70767A).at(0, 0, -0.12).staves(9, 0.08, 2.28, 0.08, 2.95).end();
+		k.mat(CommonTiles.PIPE, 0xFF70767A).at(0, 0, -0.12).staves(9, 0.08, 2.28, 0.08, flue(k, 0, -0.12)).end();
 		HomeModels.cushionAt(k, 0.63, 0.5, 0.05, 0, 0, HomeTiles.CUSHION, HomeModels.cloth(k, 5));
 		k.mat(HomeTiles.KNIT, HomeModels.cloth(k, 6)).both(true).surface(3, 4, (a, b) -> Kit.p(b < 0.5 ? -0.5 - 0.5 * b : -0.785, b < 0.5 ? 0.46 : 0.46 - (b - 0.5) * 0.6, -0.3 + 0.5 * a + 0.05 * b)).both(false);
 	}

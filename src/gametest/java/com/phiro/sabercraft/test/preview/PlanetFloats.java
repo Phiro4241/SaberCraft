@@ -199,6 +199,104 @@ public final class PlanetFloats {
 			return least > 90 ? 0 : least;
 		}
 
+		/** What part of the foot of a thing would rest on something if it stood a little beside. */
+		private double rests(OsmaraMap.Prop prop, List<Placed> own, double foot, double dx, double dz) {
+			int count = 0;
+			int on = 0;
+
+			for (Placed p : own) {
+				for (int i = 0; p.box[1] < foot + 0.02 && i < p.points.length; i += 3) {
+					if (p.points[i + 1] < foot + 0.02) {
+						count++;
+						on += below(this.map, this.grid, prop, own, p.points[i] + dx, p.points[i + 1], p.points[i + 2] + dz) < 0.07 ? 1 : 0;
+					}
+				}
+			}
+
+			return count > 8 ? on / (double) count : 1.0;
+		}
+
+		/** Where a small thing goes that stands over the edge of a table (or a step): beside, as little as it takes, where nothing else is. Null: it stands well, or there is no room. */
+		double @org.jspecify.annotations.Nullable [] ledge(OsmaraMap.Prop prop) {
+			List<Placed> own = this.byProp.get(prop);
+			double[] box = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9};
+
+			for (Placed p : own) {
+				for (int k = 0; k < 3; k++) {
+					box[k] = Math.min(box[k], p.box[k]);
+					box[k + 3] = Math.max(box[k + 3], p.box[k + 3]);
+				}
+
+				if ((p.contact & (ABOVE | INSIDE)) != 0) {
+					return null;
+				}
+			}
+
+			if (own.isEmpty() || own.stream().noneMatch(p -> p.held) || box[3] - box[0] > 1.15 || box[5] - box[2] > 1.15 || box[4] - box[1] > 1.15 || !stands(prop) || FREE.matcher(prop.type().id).matches()
+					|| SEATS.matcher(prop.type().id).matches()) {
+				return null;
+			}
+
+			double now = this.rests(prop, own, box[1], 0.0, 0.0);
+
+			if (now > 0.86 || now == 0.0) {
+				return null;
+			}
+
+			for (double by = 0.04; by < 0.42; by += 0.04) {
+				double[] best = null;
+				double most = 0.96;
+
+				for (int i = 0; i < 16; i++) {
+					double dx = Math.cos(Math.PI * i / 8) * by;
+					double dz = Math.sin(Math.PI * i / 8) * by;
+					double rests = this.rests(prop, own, box[1], dx, dz);
+
+					if (rests > most && this.room(prop, own, box[1] + 0.03, dx, dz)) {
+						most = rests;
+						best = new double[] {dx, 0.0, dz};
+					}
+				}
+
+				if (best != null) {
+					return best;
+				}
+			}
+
+			return null;
+		}
+
+		/** Whether a thing touches nothing beside it there (over {@code from}) that it does not touch now. */
+		private boolean room(OsmaraMap.Prop prop, List<Placed> own, double from, double dx, double dz) {
+			Map<Long, AABB[]> cells = new HashMap<>();
+
+			for (Placed p : own) {
+				for (int i = 0; i < p.points.length; i += 3) {
+					if (p.points[i + 1] > from && solid(this.map, prop.overlay(), cells, p.points[i] + dx, p.points[i + 1], p.points[i + 2] + dz)
+							&& !solid(this.map, prop.overlay(), cells, p.points[i], p.points[i + 1], p.points[i + 2])) {
+						return false;
+					}
+				}
+
+				double[] box = {p.box[0] + dx, p.box[1], p.box[2] + dz, p.box[3] + dx, p.box[4], p.box[5] + dz};
+				float[] moved = p.quads.clone();
+
+				for (int i = 0; i < moved.length; i += 3) {
+					moved[i] += (float) dx;
+					moved[i + 2] += (float) dz;
+				}
+
+				for (Placed other : this.around(box)) {
+					if (!own.contains(other) && (prop.overlay() == null || other.prop.overlay() == null || prop.overlay().equals(other.prop.overlay())) && other.box[4] > from && meet(box, other.box, 0.0)
+							&& !twins(prop, other.prop) && touch(moved, box, other.quads, other.box) && !touch(p.quads, p.box, other.quads, other.box)) {
+						return false;
+					}
+				}
+			}
+
+			return true;
+		}
+
 		/** Where a group that hangs in the air goes: down, up or back to the wall, by what its greatest part is. Null: nothing is near enough. */
 		double @org.jspecify.annotations.Nullable [] way(OsmaraMap.Prop lead, List<OsmaraMap.Prop> group) {
 			List<Placed> own = new ArrayList<>();
@@ -431,7 +529,7 @@ public final class PlanetFloats {
 			}
 		}
 
-		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "BLOCKS alone", "BLOCKS by things", "(right)")) {
+		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "EDGE", "BLOCKS alone", "BLOCKS by things", "(right)")) {
 			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
 					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
 		}
@@ -514,6 +612,10 @@ public final class PlanetFloats {
 
 			if (on > 0 && on < count * 0.45 && count > 8 && (contact & (ABOVE | INSIDE)) == 0) {
 				return new Stand(prop, "JUTS   ", String.format(Locale.ROOT, "foot at %.3f, %d %% of it on something", foot, on * 100 / count) + scene.look(prop));
+			}
+
+			if (on < count * 0.8 && count > 8 && (contact & (ABOVE | INSIDE)) == 0 && size(own) < 1.4) {
+				return new Stand(prop, "EDGE   ", String.format(Locale.ROOT, "foot at %.3f, %d %% of it on something", foot, on * 100 / count) + scene.look(prop));
 			}
 
 			return null;
@@ -637,6 +739,15 @@ public final class PlanetFloats {
 	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
 			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
 					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit|kite)(_off|_on|_lit)?");
+	/** (Somebody sits, lies or looks into them at a mark: they stay.) */
+	private static final java.util.regex.Pattern SEATS = java.util.regex.Pattern.compile(
+			"(chair.*|stool.*|bed.*|bench.*|cushion.*|settle|.*sofa.*|fort_(chair|cot)|desk.*|chest|w_.*|wreck_.*|.*console.*|cove_puddle|salt_plant|tuft.*|.*_fish_row|mist_(stake|lamp).*|line_post|lamp_(crook|street|double).*|landing_post.*|gauge_life|barrel_lying|dusk_(camera|halo).*)");
+
+	/** Whether two things are the same one at different times (a lamp and its dead twin). */
+	private static boolean twins(OsmaraMap.Prop one, OsmaraMap.Prop other) {
+		return Math.abs(one.x() - other.x()) + Math.abs(one.y() - other.y()) + Math.abs(one.z() - other.z()) < 0.01;
+	}
+
 	/** (Flat, with their back where a wall would be, but made for other places.) */
 	private static final java.util.regex.Pattern EDGES = java.util.regex.Pattern.compile("(mist_(rail|logs|nights).*|ladder.*|rungs.*|turf_edge|oars|guide_rope.*|names_lamps.*|booth_back|gauge_bulkhead|banner|fort_banner)");
 
@@ -730,6 +841,18 @@ public final class PlanetFloats {
 
 			why.clear();
 			int moved = 0;
+			// (When all have come down, what stands over an edge is moved in, one after the other.)
+			Map<OsmaraMap.Prop, double[]> ledges = new java.util.IdentityHashMap<>();
+
+			if (round == 2 || round == 3) {
+				List<double[]> found = java.util.Arrays.stream(then).parallel().map(p -> LINES.matcher(p.type().id).matches() ? null : scene.ledge(p)).toList();
+
+				for (int i = 0; i < then.length; i++) {
+					if (found.get(i) != null) {
+						ledges.put(then[i], found.get(i));
+					}
+				}
+			}
 			java.util.Set<OsmaraMap.Prop> done = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
 			for (int i = 0; i < now.length; i++) {
@@ -755,6 +878,10 @@ public final class PlanetFloats {
 					if (gap > 0.035 && gap < HOVER) {
 						now[i] = by(prop, 0.0, -gap, 0.0);
 						moved++;
+					} else if (ledges.get(prop) instanceof double[] in) {
+						now[i] = by(prop, in[0], 0.0, in[2]);
+						moved++;
+						System.out.printf(Locale.ROOT, "  in %s %.2f %.2f %.2f by %.2f %.2f%n", prop.type().id, prop.x(), prop.y(), prop.z(), in[0], in[2]);
 					}
 
 					continue;
