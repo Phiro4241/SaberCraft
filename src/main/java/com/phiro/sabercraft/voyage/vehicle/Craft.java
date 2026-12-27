@@ -185,14 +185,15 @@ public final class Craft {
 			// The tray of a crane: three high sides, open to the +z of it.
 			case "lift" -> number == 1 ? BOXES.computeIfAbsent("lift1", key -> new double[][] {{-1.2, -0.3, -1.2, 1.2, 0.16, 1.2}, {-1.2, 0.16, -1.2, 1.2, 1.3, -1.08}, {-1.2, 0.16, -1.2, -1.08, 1.3, 1.2},
 					{1.08, 0.16, -1.2, 1.2, 1.3, 1.2}}) : BOXES.computeIfAbsent(kind, key -> new double[][] {{-2.0, -0.34, -2.0, 2.0, 0.0, 2.0}, {1.87, 0.0, -2.0, 1.99, 1.10, 2.0}, {-1.99, 0.0, -2.0, -1.87, 1.10, 2.0},
-					{1.86, 0.0, 1.86, 1.98, 2.9, 1.98}, {-1.98, 0.0, 1.86, -1.86, 2.9, 1.98}, {1.86, 0.0, -1.98, 1.98, 2.9, -1.86}, {-1.98, 0.0, -1.98, -1.86, 2.9, -1.86}});
+					{1.86, 0.0, 1.86, 1.98, 2.9, 1.98}, {-1.98, 0.0, 1.86, -1.86, 2.9, 1.98}, {1.86, 0.0, -1.98, 1.98, 2.9, -1.86}, {-1.98, 0.0, -1.98, -1.86, 2.9, -1.86},
+					{1.55, 0.0, 1.45, 1.78, 0.95, 1.68}});
 			case "crate" -> BOXES.computeIfAbsent("crate" + Math.floorMod(number, 3), key -> switch (Math.floorMod(number, 3)) {
 				case 0 -> new double[][] {{-0.5, 0.0, -0.5, 0.5, 1.0, 0.5}};
 				case 1 -> new double[][] {{-0.38, 0.0, -0.38, 0.38, 1.05, 0.38}};
 				default -> new double[][] {{-0.55, 0.0, -1.0, 0.55, 0.87, 1.0}};
 			});
 			case "lamp" -> Math.floorMod(number, 3) == 0 ? BOXES.computeIfAbsent("lamp", key -> new double[][] {{-0.16, 0.0, -0.16, 0.16, 3.2, 0.16}}) : new double[0][];
-			case "speeder" -> BOXES.computeIfAbsent(kind, key -> new double[][] {{-0.30, 0.15, -1.1, 0.30, 0.85, 1.3}});
+			case "speeder" -> BOXES.computeIfAbsent(kind, key -> new double[][] {{-0.32, 0.12, -1.75, 0.32, 0.85, 1.75}});
 			case "freighter" -> (state & 2) != 0 ? NONE : hull("freighter." + Math.floorMod(number, 3));
 			case "skiff" -> hull("skiff." + Math.floorMod(number, SKIFFS));
 			case "petrel", "shuttle", "xwing" -> (state & 2) != 0 ? NONE : hull(kind);

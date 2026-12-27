@@ -47,8 +47,8 @@ final class BirdStairs {
 				boolean stair = i >= 2 && i - 1 <= steps;
 
 				for (int xx = x; xx <= x + 1; xx++) {
-					// (Also of the rail of the flight above, for whoever comes up under it.)
-					c.clear(xx, feet, z, xx, stair ? feet + 3 : feet + 2, z);
+					// (Also of the rail of the flight above, for whoever comes up under it: the whole of it.)
+					c.clear(xx, feet, z, xx, !stair ? feet + 2 : c.isAir(xx, feet + 3, z) ? feet + 3 : feet + 4, z);
 
 					if (stair) {
 						c.set(xx, feet, z, OsmaraBlocks.DRIFTWOOD.stairs(south ? Direction.NORTH : Direction.SOUTH));

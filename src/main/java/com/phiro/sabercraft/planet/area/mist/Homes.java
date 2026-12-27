@@ -156,7 +156,7 @@ final class Homes {
 
 		MistKit.bed(c, "bed_wood", 504, first, 385, Direction.WEST, 11, "house1.bed");
 		c.prop("bed_bunk", 511.6, first, 381.1, 0, 3);
-		c.prop("bed_child", 508.9, first, 386.2, 90, 4);
+		c.prop("bed_child", 508.2, first, 386.3, 90, 4);
 		c.prop("cradle", 505.0, first, 383.4, 30, 2);
 		MistKit.against(c, "wardrobe", 506, first, 386, Direction.NORTH, 2);
 		c.prop("rug_round", 508.4, first, 383.8, 0, 1);
@@ -170,7 +170,7 @@ final class Homes {
 		c.prop("chest", 512.0, first, 384.0, 90, 0);
 		c.prop("basket", 512.2, first, 385.8, 0, 2);
 		c.prop("shelf_books", 512.5, first + 1.5, 381.9, 90, 4);
-		c.prop("oq_boots", 507.4, first, 386.3, 180, 3);
+		c.prop("oq_boots", 507.2, first, 385.0, 180, 3);
 		Building.lamp(c, "lantern_hung", 508.5, first + 2.0, 382.5, 0, 2);
 		MistKit.lamp(c, "wall", 508.0, y + 1.6, 390.5, 0, MistKit.RED);
 		c.mark("mist.house1.door", 509.5, y, 391.0, 0);

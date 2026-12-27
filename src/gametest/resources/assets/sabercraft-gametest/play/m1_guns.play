@@ -42,3 +42,15 @@ wait 60; shot o_again
 fly auto on; wait 60; fly skip
 until at:m1.dive 60
 fly auto off
+# The other way round: first down to the lower gun (one is called back up), then up past the hold to the upper one.
+enter m1.guns ch1.opt.prisoner
+wait 60
+go 44 23.3; go 41 23.7; go 31.5 24; go 28 24.4; go 24.5 21.9; go 21 21.4; go 21 25.6; go 20.5 28.8
+look at 20.5 9.5 30.5; hold w; wait 12; release w; wait 60; where; shot o_down
+expect at:m1.guns, !tmp.manned
+look at 20.5 9.5 30.5; hold w; wait 170; release w; where
+until at:m1.turret 4
+# And by a hand on the rungs, once.
+enter m1.guns ch1.opt.eavesdrop
+wait 60; by m1.ladder 1.4; use m1.ladder; wait 5
+until at:m1.turret 15

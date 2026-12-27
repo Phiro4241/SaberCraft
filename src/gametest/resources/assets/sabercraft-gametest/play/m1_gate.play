@@ -1,0 +1,34 @@
+# The harbour on foot: round the ship, under it and up its ramp; to the gate, where nobody stands in anybody else (the audit
+# tells), also after coming back; and the great stair behind the dock up and down again.
+enter m1.landed ch1.opt.prisoner
+lang de
+until at:m1.landed 10
+wait 60; shot g_landed
+heard 40; through 1 4 1 1
+until at:m1.town 25
+wait 40; shot g_town
+go 311.2 230; go 311.2 217; look at 324 84 224; wait 3; shot g_west
+go 316 213.4; look at 322 83 224; wait 3; shot g_north
+go 333 213.4; look at 325 83 224; wait 3; shot g_northeast
+go 339 224; look at 325 83 224; wait 3; shot g_east
+# Under the hull, and a jump: the head stays below what one sees.
+go 331 220; go 326 219; look 0 -60; wait 3; shot g_under
+where; hold space; wait 6; where; shot g_jump; release space; wait 12
+go 320 219; go 312 222; go 311 229
+# Up the ramp and down again.
+look -90 -10; wait 3; shot g_ramp
+go 319 229.1; where; shot g_ramptop
+go 311.5 229.1; where
+# To the gate.
+walk town.checkpoint 40
+wait 20; shot g_gate; where
+through 2 2 1 2
+wait 160; shot g_gate2
+look at 300.8 87.4 241.6; wait 3; shot g_guard
+quit; wait 40; again
+wait 100; where; shot g_again
+look at 300.8 87.4 241.6; wait 200; shot g_guard2
+# Behind the dock: up, down, and up beside the wall.
+walk 295.5 86 223 40; look 180 -20; wait 3; shot g_stair
+walk town.dock.road 30; where; shot g_stairtop
+walk 295.5 86 223 30; where

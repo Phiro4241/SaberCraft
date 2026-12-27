@@ -66,6 +66,22 @@ public final class Hulls {
 		return all;
 	}
 
+	/** What is made of a few boxes by hand (its floor has to be even, its rails thin): only compared. */
+	private static Map<String, Consumer<MeshBuilder>> byHand() {
+		Map<String, Consumer<MeshBuilder>> all = new LinkedHashMap<>();
+		all.put("lift.0", b -> Harbour.lift(b, 0.0F, 2, false));
+		all.put("lift.1", b -> Harbour.tray(b, 0));
+
+		for (int i = 0; i < 3; i++) {
+			int kind = i;
+			all.put("crate." + i, b -> Harbour.crate(b, kind, 2));
+		}
+
+		all.put("lamp.0", b -> Harbour.lamp(b, 0, false, 2, 0.0F));
+		all.put("speeder", b -> Speeder.draw(b, 0, 0.0F, false, 2, 0.0F));
+		return all;
+	}
+
 	/** One small column: where its surface is and which way it looks (by height), and how far it reaches sideways. */
 	private static final class Column {
 		private final TreeMap<Integer, Integer> hits = new TreeMap<>();
@@ -302,13 +318,16 @@ public final class Hulls {
 	/** Compares what one bumps into with what one sees, at every craft one can walk up to. One line each that does not fit. */
 	public static List<String> check() {
 		List<String> bad = new ArrayList<>();
+		Map<String, Consumer<MeshBuilder>> all = new LinkedHashMap<>(crafts());
+		all.putAll(byHand());
 
-		for (Map.Entry<String, Consumer<MeshBuilder>> craft : crafts().entrySet()) {
+		for (Map.Entry<String, Consumer<MeshBuilder>> craft : all.entrySet()) {
 			String name = craft.getKey();
 			String kind = name.contains(".") ? name.substring(0, name.indexOf('.')) : name;
 			int number = kind.equals("falcon") || !name.contains(".") ? 0 : Integer.parseInt(name.substring(name.indexOf('.') + 1));
 			double[][] boxes = Craft.list(kind, number, name.endsWith("down") ? 1 : 0);
-			String told = compare(name, columns(craft.getValue()), boxes);
+			// (By hand: chains, rails and beams over one's head are left out.)
+			String told = compare(name, columns(craft.getValue()), boxes, crafts().containsKey(name) ? 0.08 : 0.65);
 
 			if (told != null) {
 				bad.add(told);
@@ -319,7 +338,7 @@ public final class Hulls {
 	}
 
 	/** How much of what is seen up to a man's height over any floor has nothing in it, and the other way round (blocks²). */
-	private static @org.jspecify.annotations.Nullable String compare(String name, Map<Long, Column> columns, double[][] boxes) {
+	private static @org.jspecify.annotations.Nullable String compare(String name, Map<Long, Column> columns, double[][] boxes, double most) {
 		double open = 0.0;
 		double empty = 0.0;
 		double all = 0.0;
@@ -367,7 +386,7 @@ public final class Hulls {
 		String told = String.format(Locale.ROOT, "%s: hull %.1f, open %.1f, bumps into nothing %.1f blocks³, %d boxes (open last at %s)", name, all, open, empty, boxes.length, where);
 		System.out.println(told);
 		// (Thin and slanting things, a wing, a panel, are a little thicker as boxes.)
-		return open > 0.08 * all || empty > 0.10 * all + 3.0 ? told : null;
+		return open > most * all || empty > 0.10 * all + 3.0 ? told : null;
 	}
 
 	// --- To look at ---------------------------------------------------------------------------------------
