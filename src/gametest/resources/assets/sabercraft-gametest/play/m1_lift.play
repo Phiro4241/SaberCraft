@@ -1,8 +1,9 @@
 # The way back out of the fog and up with the lift of the quay, on foot: the stops, the rope and who pulls at it.
 quick window
 enter m1.back has.lamp
-wait 40; shot m1l_start
-at 353 ~62 266 0 0; wait 20; tough
+tough; wait 40; shot m1l_start
+# (Twice: a machine that is still building the world may answer the first one late.)
+at 353 ~62 266 0 0; wait 60; at 353 ~62 266 0 0; wait 40
 walk 352.5 62.2 270.5 14
 walk 350.5 63 272.5 14
 walk 348.5 65 272.5 14

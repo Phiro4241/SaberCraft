@@ -5,14 +5,13 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.planet.Gale;
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -41,15 +40,11 @@ public final class Climb {
 	/** The cart in the mud, beside the way to the lighthouse. */
 	private static final double[] CART = {367.4, 238.6};
 	/** How deep her barrow has sunk in. */
-	private static final double SUNK = 0.14;
+	private static final double SUNK = 0.1;
 	/** Where the old woman sweeps. */
 	static final Where SWEEPS = Where.map(461.4, 112.0, 230.8, -70.0F);
 
 	private Climb() {
-	}
-
-	private static Vec3 ground(double x, double z) {
-		return new Vec3(x, OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0, z);
 	}
 
 	public static void stages(Quest quest) {
@@ -166,9 +161,9 @@ public final class Climb {
 			return;
 		}
 
-		Vec3 at = ground(CART[0], CART[1]);
+		Vec3 at = Ground.point(CART[0], CART[1]);
 		// (She stands at the handles.)
-		Actor hanne = s.cast("hanne", "farmer:6", new Where(Where.PLANET, ground(CART[0] + 0.65, CART[1] - 1.79), 20.0F));
+		Actor hanne = s.cast("hanne", "farmer:6", Ground.where(CART[0] + 0.65, CART[1] - 1.79, 20.0F));
 		hanne.named("who.hanne");
 		hanne.act("push");
 		// Her barrow with sacks on it, one wheel deep in the mud.
@@ -178,7 +173,7 @@ public final class Climb {
 	}
 
 	private static void over(VoyageSession s) {
-		Vec3 at = ground(CART[0], CART[1]);
+		Vec3 at = Ground.point(CART[0], CART[1]);
 
 		if (!s.has("tmp.hey") && !s.has("m2.cart.done") && s.pos().distanceTo(at) < 34.0) {
 			s.set("tmp.hey");

@@ -4,13 +4,13 @@ import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.town.QuaySlip;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
@@ -44,7 +44,7 @@ public final class FogWalk {
 	static Where ground(VoyageSession s, double x, double near, double z, float yaw) {
 		Ways ways = s.ways(Where.PLANET);
 		double floor = s.on(Where.PLANET) && ways.loaded(x, z) ? ways.floor(x, near, z, 9.0) : Double.NaN;
-		return Where.map(x, Double.isNaN(floor) ? OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0 : floor, z, yaw);
+		return Where.map(x, Double.isNaN(floor) ? Ground.at(x, z) : floor, z, yaw);
 	}
 
 	public static void stages(Quest quest) {

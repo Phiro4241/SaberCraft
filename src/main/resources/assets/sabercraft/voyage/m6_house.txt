@@ -3,7 +3,7 @@
 # --- Things that are still there. (Four of them are enough.)
 $m6.thing.hooks = Neunundzwanzig Haken. Über jedem ein kleines Bild, weil nicht alle lesen konnten. Für den letzten musst du dich bücken. Eine Laterne. | Twenty-nine hooks. A little picture above each, because not all of them could read. For the last one you have to bend down. A lantern.
 $m6.thing.table = Das Abendessen steht noch da. Neunundzwanzig kleine Löffel und ein großer. Der große ist sauber. | Supper is still on the table. Twenty-nine small spoons and one big one. The big one is clean.
-$m6.thing.cup = Neben dem kalten Herd steht eine Tasse. Kein Staub. Du legst die Hand daran. Sie ist noch warm. | Next to the cold stove there's a cup. No dust. You put your hand to it. It's still warm.
+$m6.thing.cup = Am Ende des Tisches, beim kalten Herd, steht eine Tasse. Kein Staub. Du legst die Hand daran. Sie ist noch warm. | At the end of the table, by the cold stove, there's a cup. No dust. You put your hand to it. It's still warm.
 $m6.thing.drawings = Häuser mit Beinen. Das Meer, so oft übermalt, dass sich das Papier wellt. Auf fast jedem Bild dieselbe Frau. Sie hat immer zu viele Arme. | Houses with legs. The sea, painted over until the paper buckled. The same woman in nearly every picture. She always has too many arms.
 $m6.thing.wash = Neunundzwanzig Becher. In einem stecken zwei Bürsten, eine große und eine kleine. | Twenty-nine mugs. One of them holds two brushes, a big one and a small one.
 $m6.thing.beds = Zwei Betten stehen dicht zusammen. Kratzer im Boden: Morgens hat sie jemand auseinandergeschoben, abends jemand wieder zurück. | Two beds stand close together. Scratches in the floor: every morning someone pushed them apart, every night someone pushed them back.

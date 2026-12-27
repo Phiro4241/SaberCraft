@@ -20,7 +20,7 @@ public final class House {
 	private static final List<Thing> INSIDE = List.of(
 			new Thing("hooks", new Vec3(297.3, 86.0, 360.2)),
 			new Thing("table", new Vec3(303.6, 85.9, 355.9)),
-			new Thing("cup", new Vec3(306.0, 86.0, 363.5)),
+			new Thing("cup", new Vec3(305.42, 86.0, 363.64)),
 			new Thing("drawings", new Vec3(297.3, 91.1, 360.4)),
 			new Thing("wash", new Vec3(292.6, 91.0, 366.2)),
 			new Thing("beds", new Vec3(308.2, 90.6, 365.9)),
@@ -74,8 +74,8 @@ public final class House {
 		}
 
 		if (!s.has("m6.wennas.cup")) {
-			// A cup by the cold stove, and it steams.
-			Actor cup = s.cast("m6.cup", "prop:cups:2", Where.map(306.0, 85.76, 363.5, 0.0F));
+			// A cup at the end of the table, by the cold stove, and it steams.
+			Actor cup = s.cast("m6.cup", "prop:cups:2", Where.map(305.42, 85.76, 363.64, 0.0F));
 			cup.attentive = false;
 		}
 	}

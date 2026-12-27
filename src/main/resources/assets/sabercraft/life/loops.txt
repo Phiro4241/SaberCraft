@@ -112,7 +112,7 @@ town.dock.gallery lookout+point 30-60 | town.checkpoint+3.4,2.6,-90 lookout+salu
 = sweeper woman,old,man 6-9,16-19 x2 w1.2
 town.idle.5 sweep:broom+stretch 24-44 | town.house7.door+1.8,1 sweep:broom 20-36 | town.idle.8 sweep:broom+talk 24-40
 = shutters man,woman 18.3-20 x2 w1.8 once
-town.house4.door+3,1.35 open+hum 8-12 | town.house1.door+3.5,-2.1,180 open+hum 8-12 | town.lamp.1 light:torch 6-10
+town.house4.door+3,1.12 open+hum 8-12 | town.house1.door+4.1,-1.92,180 open+hum 8-12 | town.lamp.1 light:torch 6-10
 = lamps old,man 18.4-20.2 w2.2 once
 town.lamp.1 light:torch 6-9 | town.lamp.2 light:torch 6-9 | town.lamp.4 light:torch 6-9 | town.lamp.3 light:torch 6-9 | town.lamp.9 light:torch 6-9 | town.lamp.8 light:torch 6-9 | town.lamp.7 light:torch 6-9 | town.lamp.10 light:torch 6-9
 = lamps.out old,man 5.6-6.8 w1.6 once

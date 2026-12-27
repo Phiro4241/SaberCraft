@@ -5,11 +5,11 @@ import java.util.List;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Games;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -204,9 +204,7 @@ public final class Morning {
 	// --- The ride ------------------------------------------------------------------------------------------------------------
 
 	private static Vec3 gate(int i) {
-		double x = LAP[i][0];
-		double z = LAP[i][1];
-		return new Vec3(x, OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0, z);
+		return Ground.point(LAP[i][0], LAP[i][1]);
 	}
 
 	/** Two laps and back to the first flags. */
@@ -265,7 +263,7 @@ public final class Morning {
 				for (int part = 0; part < 4; part++) {
 					double x = Mth.lerp(part / 4.0, way[k][0], way[k + 1][0]) + side;
 					double z = Mth.lerp(part / 4.0, way[k][1], way[k + 1][1]) + (k < 6 ? back : 0.0);
-					double y = OsmaraMap.get().surface(Mth.floor(x), Mth.floor(z)) + 1.0;
+					double y = Ground.at(x, z);
 					double far = Math.hypot(way[k + 1][0] - way[k][0], way[k + 1][1] - way[k][1]) / 4.0;
 					track = track == null ? Track.from(x, y, z) : track.to(Math.max(2, (int) Math.round(far / 1.12)), x, y, z);
 				}
