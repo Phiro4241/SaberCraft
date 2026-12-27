@@ -45,6 +45,9 @@ final class VoyageAudit {
 	private static final double SEAT = 0.5;
 	private static final Map<String, Integer> SEEN = new HashMap<>();
 	private static final Map<String, String> TOLD = new TreeMap<>();
+	/** What stands about and is no person: where it rests is told once ({@code STOP ...}), for {@code PlanetPreview --planes}. */
+	private static final Set<String> CRAFTS = Set.of("lift", "falcon", "freighter", "shuttle", "xwing", "tie", "petrel", "skiff", "fogboat", "speeder", "crate");
+	private static final Set<String> STOPS = new java.util.TreeSet<>();
 	private static boolean on;
 
 	private VoyageAudit() {
@@ -81,6 +84,14 @@ final class VoyageAudit {
 		List<Actor> people = new ArrayList<>();
 
 		for (Actor actor : s.actors()) {
+			if (!actor.hidden && !actor.walking() && actor.moved < 0.001F && Where.PLANET.equals(actor.place) && CRAFTS.contains(actor.look.split(":")[0]) && actor.pitch == 0.0F && actor.roll == 0.0F) {
+				String stop = String.format(Locale.ROOT, "%s %s %.3f %.3f %.3f %.1f %d", actor.key, actor.look, actor.x, actor.y, actor.z, actor.yaw, actor.state);
+
+				if (now.put("stop " + stop, "") == null && SEEN.getOrDefault("stop " + stop, 0) == LASTS && STOPS.add(stop)) {
+					SaberCraft.LOGGER.info("STOP {}", stop);
+				}
+			}
+
 			if (!actor.hidden && !actor.down() && !actor.solid && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
 				people.add(actor);
 			}
@@ -107,7 +118,7 @@ final class VoyageAudit {
 		SEEN.keySet().retainAll(now.keySet());
 
 		for (Map.Entry<String, String> entry : now.entrySet()) {
-			if (SEEN.merge(entry.getKey(), 1, Integer::sum) == LASTS && TOLD.put(entry.getKey(), entry.getValue()) == null) {
+			if (SEEN.merge(entry.getKey(), 1, Integer::sum) == LASTS && !entry.getKey().startsWith("stop ") && TOLD.put(entry.getKey(), entry.getValue()) == null) {
 				SaberCraft.LOGGER.warn("AUDIT {} (stages {}, hour {})", entry.getValue(), s.stages().stream().map(Object::toString).toList(), String.format(Locale.ROOT, "%.1f", s.hour()));
 			}
 		}
@@ -115,7 +126,7 @@ final class VoyageAudit {
 
 	/** (Beasts, ships, small animals and droids that hover have their own rules.) */
 	private static boolean person(Actor a) {
-		return a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
+		return !CRAFTS.contains(a.look.split(":")[0]) && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
 	}
 
 	private static String tell(Actor a) {

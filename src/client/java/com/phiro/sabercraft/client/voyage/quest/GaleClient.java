@@ -131,8 +131,8 @@ public final class GaleClient {
 				continue;
 			}
 
-			Puffs.add(from, EffectsTiles.DOT).speed(Gale.WAY.x * fast, (random.nextDouble() - 0.5) * 0.03, Gale.WAY.z * fast).size(0.02 + 0.014 * force, 0.02).life((int) (9.0 / fast)).colour(0xE8DCC4).alpha(0.5 + 0.4 * sign)
-					.lit(level).stretch(3.0 + 3.0 * force).drag(1.0).in(3);
+			Puffs.add(from, EffectsTiles.DOT).speed(Gale.WAY.x * fast, (random.nextDouble() - 0.5) * 0.03, Gale.WAY.z * fast).light().size(0.013 + 0.008 * force, 0.012).life((int) (9.0 / fast)).colour(0xF6EEDC).alpha(0.3 + 0.4 * sign)
+					.stretch(3.0 + 3.0 * force).drag(1.0).in(3);
 		}
 	}
 }

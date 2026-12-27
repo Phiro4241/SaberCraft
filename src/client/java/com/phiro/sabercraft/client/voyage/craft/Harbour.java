@@ -71,14 +71,13 @@ public final class Harbour {
 		}
 
 		b.fit(ShipsTiles.RUST).can(new Vector3f(0.0F, 4.3F, 0.0F), new Vector3f(0.0F, 0.35F, 0.0F), 0.16F, 0.16F, 8, 2.0F, true, true);
-		
+
 		// The rope, up to the wheel it runs over: piece by piece from the hook, so that it goes along with the lift.
 		b.fit(ShipsTiles.ROPE);
 
 		for (float y = 4.6F; y < over - 0.01F; y += 4.0F) {
 			b.pipe(0.05F, 5, 0.0F, y, 0.0F, 0.0F, Math.min(over, y + 4.0F), 0.0F);
 		}
-
 
 		// The lever, a lamp under the frame.
 		if (detail > 0) {

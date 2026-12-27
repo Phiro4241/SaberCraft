@@ -57,6 +57,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --settle out.txt left.txt              measures how far things have to move until they touch what they stand on or hang from (with -Dsabercraft.unsettled=true;
  *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
  * --leaps                                goes and jumps the way up the lighthouse as an ordinary player, with and without gusts
+ * --acts out.txt                         whether what people pull at, push or work on in their days and rounds is there (see WorkCheck)
+ * --planes out.txt places.txt            surfaces of resting crafts in one plane with blocks or props, which flicker (see CraftPlanes)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * </pre>
  */
@@ -223,6 +225,8 @@ public final class PlanetPreview {
 				}
 				case "--films" -> code = PlanetCheck.films();
 				case "--leaps" -> code = LeapCheck.run();
+				case "--acts" -> code = WorkCheck.run(args[++i]);
+				case "--planes" -> code = CraftPlanes.run(quads, args[++i], args[++i]);
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
 			}

@@ -370,9 +370,9 @@ public final class Climb {
 				// And the one that is: stairs, a net, a boat on ropes, a tower of timber, all along the red pennants.
 				.shot(150, Point.at(431.0, 62.0, 247.0), Point.at(453.0, 62.0, 240.0), Point.at(433.0, 86.0, 250.0), Point.at(456.0, 84.0, 234.0))
 				.free().without()
-				// Up there, very small, it sweeps.
-				.shot(130, Point.at(441.0, 101.0, 247.0), Point.at(461.0, 113.0, 230.8), Point.at(444.0, 106.0, 243.5), Point.at(461.4, 113.0, 230.8))
-				.free().without().fov(0.9, 0.6)
+				// Up there, behind the crane, somebody sweeps.
+				.shot(130, Point.at(437.0, 115.2, 233.0), Point.at(461.4, 112.9, 230.8), Point.at(442.0, 114.6, 232.2), Point.at(461.4, 112.9, 230.8))
+				.free().without().fov(0.6, 0.45)
 				.at(0, Climb::sweeps);
 
 		Film top = Film.of("m2.top")
