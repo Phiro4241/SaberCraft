@@ -95,7 +95,7 @@ final class VoyageAudit {
 		List<Actor> people = new ArrayList<>();
 
 		for (Actor actor : s.actors()) {
-			if (!actor.hidden && !actor.down() && !actor.solid && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
+			if (!actor.hidden && !actor.down() && !actor.solid && !actor.key.startsWith("sky.") && !actor.look.startsWith("lift") && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
 				people.add(actor);
 			}
 		}

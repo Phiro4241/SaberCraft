@@ -20,9 +20,10 @@ look -90 -10; wait 3; shot g_ramp
 go 319 229.1; where; shot g_ramptop
 go 311.5 229.1; where
 # To the gate.
-walk town.checkpoint 40
-wait 20; shot g_gate; where
+walk 303.4 85 235.8 40
+talking 10; shot g_gate; where
 through 2 2 1 2
+expect m1.denn
 wait 160; shot g_gate2
 look at 300.8 87.4 241.6; wait 3; shot g_guard
 quit; wait 40; again

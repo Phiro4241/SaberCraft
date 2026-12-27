@@ -510,7 +510,8 @@ public final class Crowd {
 		if (leader.walker.busy()) {
 			soul.asideX = 0.0;
 			soul.asideZ = 0.0;
-		} else if (near && (first || (s.time() + a.id) % 10 == 0) && !this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ)) {
+		} else if (near && (first || (s.time() + a.id) % 10 == 0) 
+				&& !(even(ways, x + soul.asideX, floor, z + soul.asideZ) && this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ))) {
 			this.aside(s, ways, soul, x, floor, z, fx, fz);
 		}
 
@@ -567,6 +568,19 @@ public final class Crowd {
 		}
 	}
 
+	/** Whether one stands level there: not half in a bench or on the edge of a step. */
+	private static boolean even(Ways ways, double x, double y, double z) {
+		for (int i = 0; i < 4; i++) {
+			double floor = ways.floor(x + (i % 2 == 0 ? 0.2 : -0.2), y, z + (i < 2 ? 0.2 : -0.2), 0.7);
+
+			if (Double.isNaN(floor) || Math.abs(floor - y) > 0.13) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
 	private void aside(VoyageSession s, Ways ways, Soul soul, double x, double y, double z, double fx, double fz) {
 		soul.asideX = 0.0;
@@ -580,7 +594,7 @@ public final class Crowd {
 				double dz = (fz * Math.cos(turn) + fx * Math.sin(turn)) * far;
 				double floor = ways.floor(x + dx, y, z + dz, 0.7);
 
-				if (!Double.isNaN(floor) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
+				if (!Double.isNaN(floor) && even(ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
 					soul.asideX = dx;
 					soul.asideZ = dz;
 					return;
