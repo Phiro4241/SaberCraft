@@ -203,7 +203,12 @@ final class Field {
 
 		for (int i = 0; i < 16; i++) {
 			double a = Math.PI * 2 * i / 16;
-			c.set((int) Math.floor(410.5 + Math.cos(a) * 2.2), up + 1, (int) Math.floor(mid + Math.sin(a) * 2.2), Blocks.IRON_BARS);
+			int x = (int) Math.floor(410.5 + Math.cos(a) * 2.2);
+			int z = (int) Math.floor(mid + Math.sin(a) * 2.2);
+
+			if (!c.open(x, up, z)) {
+				c.set(x, up + 1, z, Blocks.IRON_BARS);
+			}
 		}
 
 		// The lamp hangs in a cage of four posts under a little roof.

@@ -209,7 +209,7 @@ final class TownTower {
 					}
 				} else if (d <= 4.1 && d >= 1.4 && turn > 0.6 && turn <= 0.68 && oct(x, z) > 1.9 && (x != 260 || z > 246)) {
 					c.set(x, HOME, z, OsmaraBlocks.BOATWOOD.fence);
-				} else if (d < 1.9 && d > 1.2 && x >= 261 && z <= 251) {
+				} else if (d < 1.9 && d > 1.2 && x >= 261 && z < 251) {
 					c.set(x, HOME, z, OsmaraBlocks.BOATWOOD.fence);
 				}
 			}

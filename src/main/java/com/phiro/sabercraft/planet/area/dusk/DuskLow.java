@@ -66,7 +66,8 @@ final class DuskLow {
 		c.clear(645, y, 99, 646, 143, 100);
 		c.clear(645, y, 92, 646, y + 1, 98);
 		c.fill(645, y - 1, 94, 646, y - 1, 100, OsmaraBlocks.GRATING);
-		c.fill(645, 144, 99, 646, 144, 100, Blocks.IRON_BARS);
+		c.clear(645, 144, 99, 646, 144, 100);
+		c.fill(645, 143, 99, 646, 143, 100, Blocks.IRON_BARS);
 		Building.ladder(c, 646, y, 100, Direction.NORTH, 142);
 		// Its slats, one of them out.
 		c.clear(645, GROUND + 1, 101, 646, GROUND + 2, 103);

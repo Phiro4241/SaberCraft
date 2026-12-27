@@ -209,6 +209,7 @@ public final class Descent {
 		Building.span(c, "span_cable", 656.5, 41, 297.5, 656.5, 28.8, 304.5, 0);
 		Building.span(c, "span_cable", 656.5, 41, 318.5, 656.5, 28.8, 311.5, 0);
 		Building.gable(c, 646, top + 5, 296, 657, 319, Direction.Axis.Z, new Building.Roof(OsmaraBlocks.ROOF_SEA, DECK, OsmaraBlocks.DRIFTWOOD, 1, 0.5, 0.12, 615));
+		Building.crumbs(c, 644, top + 4, 294, 659, top + 14, 321, 12);
 
 		for (int z : new int[] {297, 304, 311, 318}) {
 			c.fill(656, top + 1, z, 656, top + 4, z, LOG);

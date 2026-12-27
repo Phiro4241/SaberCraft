@@ -290,6 +290,7 @@ final class Camp {
 		Building.beams(c, x0, Y + 4, z0, x1, z1, Direction.Axis.X, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.X));
 		Style s = Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 341);
 		Building.gable(c, x0, Y + 5, z0, x1, z1, Direction.Axis.X, s.gable().over(1).pitch(0.5).holes(0.12));
+		Building.crumbs(c, x0 - 2, Y + 4, z0 - 2, x1 + 2, Y + 12, z1 + 2, 6);
 		// A wall of boards against the wind, half of them gone.
 		for (int x = x0; x <= x1; x++) {
 			for (int y = Y; y < Y + 4; y++) {

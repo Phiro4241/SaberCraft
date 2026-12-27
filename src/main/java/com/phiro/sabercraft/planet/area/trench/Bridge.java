@@ -196,6 +196,12 @@ final class Bridge {
 			int z = 463 + (int) (Noise.hash(i, 2, 0, 866) * 25);
 			int y = c.top(x, z, 28) + 1;
 			float kind = Noise.hash(i, 3, 0, 866);
+
+			if (c.get(x, y - 1, z).is(Blocks.BARRIER) || !c.get(x, y - 1, z).isFaceSturdy(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO, net.minecraft.core.Direction.UP)) {
+				// (Nothing lies on half a block or on the wagon.)
+				continue;
+			}
+
 			c.set(x, y, z, kind < 0.35F ? IRON : kind < 0.7F ? OsmaraBlocks.MASONRY.full() : kind < 0.85F ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.DRIFTWOOD.slab());
 		}
 

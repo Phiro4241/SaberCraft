@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.trench;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 
@@ -45,6 +46,8 @@ public final class Deep {
 
 			return Math.max(1.0, wide[z] - crack(z));
 		});
+		// (A boulder of the lip that holds on to nothing.)
+		Building.crumbs(c, 618, 36, 188, 634, 54, 206, 20);
 		Descent.build(c);
 		Arena.build(c);
 		Ruins.build(c);

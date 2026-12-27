@@ -254,7 +254,7 @@ final class Berth {
 					for (int y = KEEL; y < DECK - 1; y++) {
 						int x = WX + side * ((int) Math.ceil(beam(y, z) - 1.05) - 1);
 
-						if (Math.abs(x - WX) > 1 && c.isAir(x, y, z)) {
+						if (Math.abs(x - WX) > 1 && c.isAir(x, y, z) && !c.open(x + side, y, z)) {
 							c.set(x, y, z, OsmaraBlocks.DRIFTWOOD.fence);
 						}
 					}

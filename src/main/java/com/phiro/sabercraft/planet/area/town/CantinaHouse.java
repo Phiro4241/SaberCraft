@@ -141,6 +141,11 @@ final class CantinaHouse {
 		TownKit.flight(c, OsmaraBlocks.BOATWOOD, 296, HALL, 275, E, 6, 2);
 		c.fill(302, GALLERY - 1, 275, 303, GALLERY - 1, 276, OsmaraBlocks.BOATWOOD.full());
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {298, HALL + 3, 277}, new int[] {300, HALL + 5, 277});
+
+		for (int i = 0; i < 3; i++) {
+			c.set(298 + i, HALL + 2 + i, 277, OsmaraBlocks.BOATWOOD.topSlab());
+		}
+
 		c.fill(301, HALL, 277, 301, HALL + 4, 277, post);
 		c.prop("barrel_lying", 302.6, HALL, 275.7, 90, 0);
 

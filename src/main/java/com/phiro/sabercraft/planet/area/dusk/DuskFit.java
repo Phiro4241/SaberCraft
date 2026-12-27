@@ -774,7 +774,7 @@ final class DuskFit {
 		c.prop("dusk_rug", 705.8, y, 30.2, 0.0F, 6);
 		c.prop("bed_child", 707.9, y, 29.6, 90.0F, 0);
 		c.prop("toy_boat", 704.2, y, 27.8, 40.0F, 0);
-		c.prop("doll", 707.8, y + 0.6, 30.0, 70.0F, 0);
+		c.prop("doll", 707.6, y + 0.6, 30.0, 70.0F, 0);
 		c.prop("dusk_kids_table", 704.6, y, 31.8, 0.0F);
 		wall(c, "drawings", 706.0, y + 0.9, 30.2, Direction.EAST, 1);
 		c.prop("dusk_lamp", 703.4, y, 29.6, 0.0F);

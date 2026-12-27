@@ -126,9 +126,11 @@ final class Houses {
 		Building.window(c, Window.SHUTTERED, 279, up + 1, z1, S, s, 5);
 		Building.window(c, Window.SMALL, 282, up + 1, z1, S, s, 6);
 		Building.window(c, Window.SMALL, 281, up + 1, z0, N, s, 7);
-		Building.window(c, Window.ROUND, 280, top + 1, z1, S, s, 8);
 		Building.chimney(c, 278, top + 1, 335, ridge - top + 1, s, 9);
 		age(c, x0, F, z0, x1, ridge + 1, z1, top, 0.4, 0.2, 3421);
+		// (What is left of the gable, whole again round its window.)
+		c.fill(279, top, z1, 282, top + 2, z1, (x, y, z) -> c.open(x, y, z) ? OsmaraBlocks.DRIFTWOOD.full() : null);
+		Building.window(c, Window.ROUND, 280, top + 1, z1, S, s, 8);
 		Changes.drift(c, 283.8, 333.5, 1.6, 1.2, 0.13, F + 1);
 		Changes.drift(c, 283.2, 334.0, 1.8, 1.4, 0.13, up + 1);
 		Building.join(c, x0 - 2, F, z0 - 2, x1 + 3, ridge + 2, z1 + 2);

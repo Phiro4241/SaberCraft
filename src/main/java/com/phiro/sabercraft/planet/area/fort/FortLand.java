@@ -176,7 +176,7 @@ final class FortLand {
 
 		for (int[] t : teeth) {
 			int y = c.top(t[0], t[1], 110) + 1;
-			c.set(t[0], y, t[1], OsmaraBlocks.FORT_CONCRETE);
+			c.fill(t[0], y - 1, t[1], t[0], y, t[1], OsmaraBlocks.FORT_CONCRETE);
 			c.set(t[0], y + 1, t[1], OsmaraBlocks.FORT.wall);
 		}
 	}

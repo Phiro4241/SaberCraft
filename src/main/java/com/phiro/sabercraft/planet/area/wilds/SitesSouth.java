@@ -185,7 +185,7 @@ final class SitesSouth {
 		double[][] fleet = {{0.4, 0.3, 40}, {-1.4, 0.8, 100}, {1.8, -0.5, -20}};
 
 		for (int i = 0; i < fleet.length; i++) {
-			g.c.prop("toy_boat", x + fleet[i][0], level, z + fleet[i][1], (float) fleet[i][2], i);
+			g.c.prop("toy_boat", x + fleet[i][0], level - 0.14, z + fleet[i][1], (float) fleet[i][2], i);
 		}
 
 		g.put("stool", x + 1.0, z + 4.4, 170, 1);

@@ -75,8 +75,15 @@ final class Kelp {
 			double l = r * 1.6 + 1.2 + Noise.hash(seed, i, 4, 702) * 2.4;
 			double ex = x + Math.cos(a) * l;
 			double ez = z + Math.sin(a) * l;
+			double end = c.ground(ex, ez, foot + 6);
+
+			if (foot - end > 6.0) {
+				// (At the edge of a lip: none hangs down into the canyon.)
+				continue;
+			}
+
 			c.line(x, foot + 1.6, z, x + Math.cos(a) * l * 0.55, foot + 0.6, z + Math.sin(a) * l * 0.55, 0.75, (px, py, pz) -> STEM);
-			c.line(x + Math.cos(a) * l * 0.55, foot + 0.5, z + Math.sin(a) * l * 0.55, ex, c.ground(ex, ez, foot + 6) - 0.6, ez, 0.62, (px, py, pz) -> STEM);
+			c.line(x + Math.cos(a) * l * 0.55, foot + 0.5, z + Math.sin(a) * l * 0.55, ex, end - 0.6, ez, 0.62, (px, py, pz) -> STEM);
 		}
 
 		int last = foot;
@@ -125,6 +132,8 @@ final class Kelp {
 			}
 		}
 
+		int wide = (int) (r * 1.6 + 5.0);
+		Building.crumbs(c, (int) x - wide, foot - 1, (int) z - wide, (int) x + wide, foot + 4, (int) z + wide, 12);
 		double t = (last + 1 - foot) / high;
 		double cx = x + east * t * t * 1.4 + Math.sin(t * 5.0 + wave) * 0.55;
 		double cz = z + south * t * t * 1.4 + Math.cos(t * 4.3 + wave) * 0.55;

@@ -216,11 +216,21 @@ final class Decks {
 			int bx = (int) Math.round(x + dx);
 			int bz = (int) Math.round(z + dz);
 			int low = c.top(bx, bz, y) - 1;
+			int lx = x;
+			int lz = z;
 
 			for (int h = y; h >= low; h--) {
 				double t = (y - h) / (double) Math.max(1, y - low);
 				int px = (int) Math.round(x + dx * t);
 				int pz = (int) Math.round(z + dz * t);
+
+				if (px != lx && pz != lz && c.open(px, h + 1, lz)) {
+					// (Never only over the corner.)
+					c.set(px, h + 1, lz, timber(px, h + 1, lz, seed));
+				}
+
+				lx = px;
+				lz = pz;
 
 				if (c.open(px, h, pz)) {
 					c.set(px, h, pz, timber(px, h, pz, seed));

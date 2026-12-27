@@ -229,6 +229,12 @@ overturned(c, top);
 			}
 
 			int y = c.top(x, 316);
+
+			if (c.get(x, y, 316).equals(OsmaraBlocks.MASONRY.slab())) {
+				// (A half step of the terrace: what stands on it needs a whole one.)
+				c.set(x, y, 316, OsmaraBlocks.MASONRY.full());
+			}
+
 			double far = Math.max(x < 283 ? 283 - x : x - 290, 0) / 15.0;
 			int high = 4 - (int) Math.round(far * 3 + (Noise.hash(x / 2, 1, 7, 341) - 0.3) * 2.0);
 

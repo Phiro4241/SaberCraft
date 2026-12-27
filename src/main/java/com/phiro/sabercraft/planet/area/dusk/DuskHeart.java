@@ -215,7 +215,7 @@ final class DuskHeart {
 		at(c, "dusk_lamp", 116.0, 9.8, y, 0, 0);
 		Building.light(c, Plans.x(116.0, 9.8), y + 2, Plans.z(116.0, 9.8), 11);
 		// A small frame on the floor by the window, turned to the wall.
-		c.prop("photos", X - 4.8, y, Z + 10.8, 8.0F, 19);
+		c.prop("photos", X - 4.8, y, Z + 10.8, 8.0F, 4096 + 3);
 		c.prop("dusk_waves", X + 5.8, y + 0.9, Z - 9.4, -30.0F);
 		// Steps from the deck to the door.
 		Soft.way(c, X, Z, 47.6, 10.6, 12.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.full());

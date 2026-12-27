@@ -37,7 +37,7 @@ import com.phiro.sabercraft.planet.prop.CommonProps;
  * <li>BLOCKS: a group of blocks that hangs together with nothing else.</li>
  * </ul>
  */
-final class PlanetFloats {
+public final class PlanetFloats {
 	/** So far apart two things still touch (what a player does not see as a gap). */
 	private static final double TOUCH = 0.045;
 	private static final double HOVER = 0.7;
@@ -51,6 +51,32 @@ final class PlanetFloats {
 	private static final AABB[] NOTHING = {};
 	private static final Map<BlockState, AABB[]> SHAPES = new ConcurrentHashMap<>();
 	private static final Map<String, List<Piece>> MODELS = new ConcurrentHashMap<>();
+
+	/** What may hang in the air, and why: what it says of it, and where on the map (from x z to x z, null: anywhere). */
+	private record Allowed(java.util.regex.Pattern what, double @org.jspecify.annotations.Nullable [] box, String why) {
+		Allowed(String what, double @org.jspecify.annotations.Nullable [] box, String why) {
+			this(java.util.regex.Pattern.compile(what), box, why);
+		}
+
+		boolean fits(String line, double x, double z) {
+			return (this.box == null || x >= this.box[0] && z >= this.box[1] && x < this.box[2] && z < this.box[3]) && this.what.matcher(line).find();
+		}
+	}
+
+	/** (Keep it short: what can be held is held.) */
+	private static final List<Allowed> ALLOWED = List.of(
+			new Allowed("^FLOATS mist_gutter_\\d .* 0\\.03x0\\.04x0\\.03 ", null, "drops that fall from a gutter"),
+			new Allowed("^ENDS +span_wire ", new double[] {558, 764, 561, 768}, "a fishing line ends in the water"),
+			new Allowed("^BLOCKS alone ", new double[] {572, 597, 575, 600}, "bone inside the great skull, which is a thing"),
+			// (These three are built anew by others: to be taken out here when that has come.)
+			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {340, 530, 470, 610}, "the wreck, built anew"),
+			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {430, 190, 510, 270}, "the lighthouse, built anew"),
+			new Allowed("^ENDS +span_flags ", new double[] {600, 440, 610, 450}, "flags of the race, built anew"));
+
+	/** (What sticks to a wall, hangs, or lies only on its ends or its feet by its nature: how far it is to the ground says nothing of it.) */
+	private static final java.util.regex.Pattern FREE = java.util.regex.Pattern.compile(
+			"(rope_ladder.*|mist_rope.*|w_sign|lichen|oq_drawer_desk|dusk_(ring|rail|lamp|letters).*|lattice.*|gantry_beam.*|whale_sail|names_(hull|keel|lamps)|gauge_(mast|lamp_top)|mist_(rail|net_dry).*|railing.*|track_\\d|tuft.*|turf_edge"
+					+ "|tide_mark|fort_(soot|scratch)|flats_crystals|rock_small|nest.*|figurehead|singer|ribs_(skull|walk)|toy_boat|boat_launch|dock_letters|doll)");
 
 	private PlanetFloats() {
 	}
@@ -389,22 +415,50 @@ final class PlanetFloats {
 		}
 	}
 
+	/** What hangs in the air on the whole planet (without what may): empty if all is well. For the tests. */
+	public static List<String> faults() {
+		return measure(new String[0], false).entrySet().stream().filter(e -> !e.getKey().startsWith("(") && !e.getKey().startsWith("BLOCKS by things"))
+				.flatMap(e -> e.getValue().stream().map(line -> e.getKey() + ": " + line)).toList();
+	}
+
 	static int run(String out, String[] area) throws java.io.IOException {
+		Map<String, List<String>> told = measure(area, true);
+
+		try (PrintStream file = new PrintStream(out, java.nio.charset.StandardCharsets.UTF_8)) {
+			for (Map.Entry<String, List<String>> entry : told.entrySet()) {
+				file.println("== " + entry.getKey() + " (" + entry.getValue().size() + ")");
+				entry.getValue().stream().sorted().forEach(line -> file.println("   " + line));
+			}
+		}
+
+		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "BLOCKS alone", "BLOCKS by things", "(right)")) {
+			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
+					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
+		}
+
+		return 0;
+	}
+
+	/** What is wrong, by what it is and the kind of thing. {@code all}: also what only stands badly. */
+	private static Map<String, List<String>> measure(String[] area, boolean all) {
+		long start = System.nanoTime();
 		OsmaraMap map = OsmaraMap.get();
 		map.buildAll();
+		time("the map", start);
 		double x0 = area.length > 3 ? Double.parseDouble(area[0]) : 0;
 		double z0 = area.length > 3 ? Double.parseDouble(area[1]) : 0;
 		double x1 = area.length > 3 ? Double.parseDouble(area[2]) : Osmara.SIZE;
 		double z1 = area.length > 3 ? Double.parseDouble(area[3]) : Osmara.SIZE;
 		List<OsmaraMap.Prop> props = map.allProps().stream().flatMap(List::stream).filter(p -> p.x() >= x0 && p.x() < x1 && p.z() >= z0 && p.z() < z1).toList();
+		start = System.nanoTime();
 		Scene scene = new Scene(map, props);
+		time("what touches what", start);
 		Map<OsmaraMap.Prop, List<Placed>> byProp = scene.byProp;
-		List<Placed> all = scene.all;
 		Map<Long, List<Placed>> grid = scene.grid;
-		System.out.printf("%d props, %d pieces%n", props.size(), all.size());
+		System.out.printf("%d props, %d pieces%n", props.size(), scene.all.size());
 		Map<String, List<String>> told = new TreeMap<>();
 
-		for (Placed p : all) {
+		for (Placed p : scene.all) {
 			if (!p.held) {
 				double under = under(map, grid, p.prop, List.of(p), p.points, p.box);
 				boolean whole = p.number == 0 && byProp.get(p.prop).stream().noneMatch(o -> o.held);
@@ -414,13 +468,16 @@ final class PlanetFloats {
 			}
 		}
 
+		start = System.nanoTime();
+
 		record Stand(OsmaraMap.Prop prop, String kind, String words) {
 		}
 
-		List<Stand> stands = props.parallelStream().map(prop -> {
+		List<Stand> stands = (all ? props : List.<OsmaraMap.Prop>of()).parallelStream().map(prop -> {
 			List<Placed> own = byProp.get(prop);
+			String id = prop.type().id;
 
-			if (own.isEmpty() || own.stream().noneMatch(p -> p.held)) {
+			if (own.isEmpty() || own.stream().noneMatch(p -> p.held) || HANGS.matcher(id).matches() || STICKS.matcher(id).matches() || SPANS.matcher(id).matches() || FREE.matcher(id).matches()) {
 				return null;
 			}
 
@@ -480,21 +537,15 @@ final class PlanetFloats {
 			}
 		}
 
+		time("how things stand", start);
+		start = System.nanoTime();
 		blocks(map, (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
+		time("blocks", start);
+		return told;
+	}
 
-		try (PrintStream file = new PrintStream(out, java.nio.charset.StandardCharsets.UTF_8)) {
-			for (Map.Entry<String, List<String>> entry : told.entrySet()) {
-				file.println("== " + entry.getKey() + " (" + entry.getValue().size() + ")");
-				entry.getValue().stream().sorted().forEach(line -> file.println("   " + line));
-			}
-		}
-
-		for (String kind : List.of("FLOATS", "ENDS", "HOVERS", "JUTS", "BLOCKS")) {
-			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
-					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
-		}
-
-		return 0;
+	private static void time(String what, long start) {
+		System.out.printf(Locale.ROOT, "%s: %.1f s%n", what, (System.nanoTime() - start) / 1e9);
 	}
 
 	/** Which parts of the models are loose wherever they stand ({@code --loose}): by kind of prop, where in the model, and how far from the rest of it. */
@@ -771,8 +822,19 @@ final class PlanetFloats {
 	}
 
 	private static void tell(Map<String, List<String>> told, String kind, OsmaraMap.Prop prop, String words) {
-		told.computeIfAbsent(kind, k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%.2f %.2f %.2f yaw %.0f v%d%s (world %d %d %d): %s", prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant(),
+		tell(told, kind, prop.x(), prop.z(), String.format(Locale.ROOT, "%.2f %.2f %.2f yaw %.0f v%d%s (world %d %d %d): %s", prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant(),
 				prop.overlay() == null ? "" : " [" + prop.overlay() + "]", (int) Math.floor(prop.x()) + 8192, (int) Math.floor(prop.y()), (int) Math.floor(prop.z()) + 8192, words));
+	}
+
+	private static void tell(Map<String, List<String>> told, String kind, double x, double z, String line) {
+		for (Allowed allowed : ALLOWED) {
+			if (allowed.fits(kind + " " + line, x, z)) {
+				told.computeIfAbsent("(right) " + allowed.why, k -> new ArrayList<>()).add(kind + " " + line);
+				return;
+			}
+		}
+
+		told.computeIfAbsent(kind, k -> new ArrayList<>()).add(line);
 	}
 
 	/** (What is there only at times holds nothing that is always there.) */
@@ -1412,103 +1474,144 @@ final class PlanetFloats {
 
 	// --- Blocks ------------------------------------------------------------------------------------------------------
 
-	/** Groups of blocks that hang together with nothing that reaches the ground. */
+	/**
+	 * Groups of blocks that hang together with nothing that reaches the ground. What lies whole and without a gap on the bottom of the
+	 * map is the ground; only what is above it is gone through.
+	 */
 	private static void blocks(OsmaraMap map, int x0, int z0, int x1, int z1, Map<Long, List<Placed>> grid, Map<String, List<String>> told) {
 		int w = x1 - x0;
 		int d = z1 - z0;
 		int h = Osmara.HEIGHT;
-		short[] ids = new short[w * d * h];
-		List<BlockState> states = new ArrayList<>();
+		List<BlockState> states = new ArrayList<>(List.of(Blocks.AIR.defaultBlockState(), Blocks.STONE.defaultBlockState()));
+		List<Boolean> whole = new ArrayList<>(List.of(false, true));
 		Map<BlockState, Short> index = new HashMap<>();
-		states.add(null);
+		int[] ground = new int[w * d];
+		short[][] over = new short[w * d][];
+		short[] cells = new short[256 * h];
 
 		for (int cx = x0 >> 4; cx < x1 + 15 >> 4; cx++) {
 			for (int cz = z0 >> 4; cz < z1 + 15 >> 4; cz++) {
-				map.chunk(cx, cz, (x, y, z, state) -> {
-					if (x >= x0 && x < x1 && z >= z0 && z < z1 && visible(state) && !state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()) {
-						ids[((x - x0) * d + z - z0) * h + y] = index.computeIfAbsent(state, s -> {
-							states.add(s);
-							return (short) (states.size() - 1);
-						});
+				Arrays.fill(cells, (short) 0);
+				map.chunk(cx, cz, (x, y, z, state) -> cells[((x & 15) << 4 | z & 15) * h + y] = index.computeIfAbsent(state, s -> {
+					if (!visible(s) || s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()) {
+						return (short) 0;
 					}
-				});
+
+					states.add(s);
+					whole.add(net.minecraft.world.level.block.Block.isShapeFullBlock(s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)));
+					return (short) (states.size() - 1);
+				}));
+
+				for (int i = 0; i < 256; i++) {
+					int x = (cx << 4 | i >> 4) - x0;
+					int z = (cz << 4 | i & 15) - z0;
+
+					if (x >= 0 && z >= 0 && x < w && z < d) {
+						int from = 0;
+						int to = h;
+
+						while (from < h && (whole.get(cells[i * h + from]) || from < 3)) {
+							from++;
+						}
+
+						while (to > from && cells[i * h + to - 1] == 0) {
+							to--;
+						}
+
+						ground[x * d + z] = from;
+						over[x * d + z] = Arrays.copyOfRange(cells, i * h + from, i * h + to);
+					}
+				}
 			}
 		}
 
 		Map<Long, Boolean> joined = new HashMap<>();
-		java.util.BitSet seen = new java.util.BitSet(ids.length);
-		int[] stack = new int[1 << 20];
+		java.util.BitSet seen = new java.util.BitSet(w * d * h);
+		int[] stack = new int[1 << 16];
 
-		for (int start = 0; start < ids.length; start++) {
-			// (First of all what is low down: nearly everything hangs together with that.)
-			if (ids[start] == 0 || seen.get(start)) {
-				continue;
-			}
+		for (int column = 0; column < over.length; column++) {
+			for (int up = 0; up < over[column].length; up++) {
+				int start = column * h + ground[column] + up;
 
-			int top = 0;
-			stack[top++] = start;
-			seen.set(start);
-			int size = 0;
-			boolean low = false;
-			List<Integer> some = new ArrayList<>();
-
-			while (top > 0) {
-				int at = stack[--top];
-				int y = at % h;
-				int z = at / h % d;
-				int x = at / h / d;
-				size++;
-				low |= y < 3 || x == 0 || z == 0 || x == w - 1 || z == d - 1;
-
-				if (some.size() < 4000) {
-					some.add(at);
+				if (over[column][up] == 0 || seen.get(start)) {
+					continue;
 				}
 
-				for (int k = 0; k < 27; k++) {
-					int dx = k % 3 - 1;
-					int dy = k / 3 % 3 - 1;
-					int dz = k / 9 - 1;
+				int top = 0;
+				stack[top++] = start;
+				seen.set(start);
+				int size = 0;
+				boolean low = false;
+				List<Integer> some = new ArrayList<>();
 
-					// (Over a corner nothing holds.)
-					if (k == 13 || Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2) {
-						continue;
+				while (top > 0) {
+					int at = stack[--top];
+					int y = at % h;
+					int z = at / h % d;
+					int x = at / h / d;
+					short one = over[at / h][y - ground[at / h]];
+					size++;
+					low |= x == 0 || z == 0 || x == w - 1 || z == d - 1;
+
+					if (some.size() < 4000) {
+						some.add(at);
 					}
 
-					int nx = x + dx;
-					int ny = y + dy;
-					int nz = z + dz;
+					for (int k = 0; k < 27; k++) {
+						int dx = k % 3 - 1;
+						int dy = k / 3 % 3 - 1;
+						int dz = k / 9 - 1;
+						int nx = x + dx;
+						int ny = y + dy;
+						int nz = z + dz;
 
-					if (nx < 0 || ny < 0 || nz < 0 || nx >= w || ny >= h || nz >= d) {
-						continue;
-					}
-
-					int next = (nx * d + nz) * h + ny;
-
-					if (ids[next] != 0 && !seen.get(next) && joined.computeIfAbsent((long) ids[at] << 32 | (long) ids[next] << 8 | k, key -> joined(states.get(ids[at]), states.get(ids[next]), dx, dy, dz))) {
-						seen.set(next);
-
-						if (top == stack.length) {
-							stack = Arrays.copyOf(stack, top * 2);
+						// (Over a corner nothing holds.)
+						if (k == 13 || Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2 || nx < 0 || nz < 0 || nx >= w || ny >= h || nz >= d) {
+							continue;
 						}
 
-						stack[top++] = next;
+						int next = (nx * d + nz) * h + ny;
+						int above = ny - ground[nx * d + nz];
+						boolean land = above < 0;
+
+						if (land && low || !land && (above >= over[nx * d + nz].length || seen.get(next))) {
+							continue;
+						}
+
+						short other = land ? 1 : over[nx * d + nz][above];
+
+						if (other != 0 && (whole.get(one) && whole.get(other)
+								|| joined.computeIfAbsent((long) one << 32 | (long) other << 8 | k, key -> joined(states.get(one), states.get(other), dx, dy, dz)))) {
+							low |= land;
+
+							if (!land) {
+								seen.set(next);
+
+								if (top == stack.length) {
+									stack = Arrays.copyOf(stack, top * 2);
+								}
+
+								stack[top++] = next;
+							}
+						}
 					}
 				}
-			}
 
-			if (!low) {
-				int at = some.stream().min(java.util.Comparator.comparingInt(i -> i % h)).orElseThrow();
-				int x = at / h / d + x0;
-				int y = at % h;
-				int z = at / h % d + z0;
-				boolean held = false;
+				if (!low) {
+					int at = some.stream().min(java.util.Comparator.comparingInt(i -> i % h)).orElseThrow();
+					int x = at / h / d + x0;
+					int y = at % h;
+					int z = at / h % d + z0;
+					BlockState lowest = states.get(over[at / h][y - ground[at / h]]);
+					boolean held = false;
 
-				for (int i : some) {
-					held |= holds(grid, i / h / d + x0, i % h, i / h % d + z0);
+					for (int i : some) {
+						held |= holds(grid, i / h / d + x0, i % h, i / h % d + z0);
+					}
+
+					tell(told, "BLOCKS " + (held ? "by things " : "alone ") + lowest.getBlock().getDescriptionId(), x, z, String.format(Locale.ROOT, "%d %d %d (world %d %d %d): %d blocks, lowest %s", x, y, z, x + 8192, y, z + 8192,
+							size, lowest) + look(map, null, new double[] {x - 0.5, y - 0.5, z - 0.5, x + 1.5, y + 1.5, z + 1.5}, 0));
 				}
-
-				told.computeIfAbsent("BLOCKS " + (held ? "by things " : "alone ") + states.get(ids[at]).getBlock().getDescriptionId(), k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%d %d %d (world %d %d %d): %d blocks, lowest %s", x, y, z, x + 8192, y,
-						z + 8192, size, states.get(ids[at])) + look(map, null, new double[] {x - 0.5, y - 0.5, z - 0.5, x + 1.5, y + 1.5, z + 1.5}, 0));
 			}
 		}
 	}

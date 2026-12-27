@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.properties.WallSide;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Phase 34: what everybody needs who builds houses on the planet: bodies, roofs, windows, doors, stairs,
@@ -1475,6 +1476,68 @@ public final class Building {
 			double dz = (bz - az) / n;
 			c.prop(id, ax + dx * (i + 0.5), (ya + yb) / 2.0, az + dz * (i + 0.5), (float) Math.toDegrees(Math.atan2(dz, dx)), CommonProps.span(length / n, yb - ya, style));
 		}
+	}
+
+	/**
+	 * Sweeps up what hangs in the air when things have fallen to ruin or were cut: groups of at most {@code most} blocks in the box
+	 * which touch nothing else that one sees (with a side or an edge). What holds on to a prop is not seen here: leave its box out.
+	 */
+	public static void crumbs(Canvas c, int x0, int y0, int z0, int x1, int y1, int z1, int most) {
+		java.util.Set<BlockPos> done = new java.util.HashSet<>();
+
+		for (BlockPos start : BlockPos.betweenClosed(x0, y0, z0, x1, y1, z1)) {
+			if (!solid(c.get(start.getX(), start.getY(), start.getZ())) || done.contains(start)) {
+				continue;
+			}
+
+			List<BlockPos> group = new ArrayList<>(List.of(start.immutable()));
+			java.util.Set<BlockPos> in = new java.util.HashSet<>(group);
+
+			for (int i = 0; i < group.size() && group.size() <= most; i++) {
+				BlockPos at = group.get(i);
+				BlockState state = c.get(at.getX(), at.getY(), at.getZ());
+
+				for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
+					if (!in.contains(next)) {
+						BlockState other = c.get(next.getX(), next.getY(), next.getZ());
+
+						if (solid(other) && touch(state, other, next.getX() - at.getX(), next.getY() - at.getY(), next.getZ() - at.getZ())) {
+							in.add(next.immutable());
+							group.add(next.immutable());
+						}
+					}
+				}
+			}
+
+			done.addAll(group);
+
+			if (group.size() <= most) {
+				for (BlockPos at : group) {
+					c.air(at.getX(), at.getY(), at.getZ());
+				}
+			}
+		}
+	}
+
+	private static boolean solid(BlockState state) {
+		return !state.isAir() && !state.is(Blocks.BARRIER) && !state.is(Blocks.LIGHT) && !OsmaraBlocks.anchor(state) && state.getFluidState().isEmpty();
+	}
+
+	/** Whether what one sees of two neighbours touches. */
+	private static boolean touch(BlockState one, BlockState other, int dx, int dy, int dz) {
+		for (AABB a : one.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) {
+			for (AABB b : other.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) {
+				double x = Math.min(a.maxX, b.maxX + dx) - Math.max(a.minX, b.minX + dx);
+				double y = Math.min(a.maxY, b.maxY + dy) - Math.max(a.minY, b.minY + dy);
+				double z = Math.min(a.maxZ, b.maxZ + dz) - Math.max(a.minZ, b.minZ + dz);
+
+				if (x > -0.045 && y > -0.045 && z > -0.045 && Math.max(x, Math.max(y, z)) > 0.1) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/** A post on the ground under a point in the open, as high as the point: a line is made fast to it. */

@@ -100,6 +100,8 @@ final class BirdStairs {
 			leg++;
 		}
 
+		// (Bits of the rails whose board the next flight took away.)
+		Building.crumbs(c, 392, 60, NORTH - 3, x + 4, TOP + 2, SOUTH + 2, 3);
 		Building.join(c, 392, 60, NORTH - 3, x + 4, TOP + 2, SOUTH + 2);
 		g.again(392, NORTH - 3, x + 4, SOUTH + 2);
 		g.takeBox(392, NORTH - 3, x + 4, SOUTH + 2, 2);

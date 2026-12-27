@@ -85,6 +85,7 @@ final class TownRoofs {
 			}
 		}
 
+		c.set(290, keel + 4, 283, OsmaraBlocks.BOATWOOD.topSlab());
 		c.set(290, keel + 5, 283, OsmaraBlocks.BOATWOOD.fence);
 		c.prop("chest", 293.5, keel + 5, 283.5, -90, 2);
 		c.prop("weather_vane", 292.5, keel + 7, 283.5, 60, 1);
