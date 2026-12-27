@@ -507,6 +507,15 @@ public final class Crowd {
 			}
 		}
 
+		if (leader.walker.busy()) {
+			soul.asideX = 0.0;
+			soul.asideZ = 0.0;
+		} else if (near && (first || (s.time() + a.id) % 10 == 0) && !this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ)) {
+			this.aside(s, ways, soul, x, floor, z, fx, fz);
+		}
+
+		x += soul.asideX;
+		z += soul.asideZ;
 		soul.goalX = x;
 		soul.goalZ = z;
 
@@ -525,7 +534,10 @@ public final class Crowd {
 			most = d;
 		}
 
-		boolean walks = leader.walker.busy() && l.moved > 0.004F || d > 0.35;
+		// (Quite up to their own place, or two stand in each other half.)
+		boolean comes = leader.walker.busy() && l.moved > 0.004F || d > 0.35;
+		soul.settles = comes || soul.settles && d > 0.1;
+		boolean walks = comes || soul.settles;
 
 		if (walks && d > 0.02) {
 			double step = Math.min(d, most);
@@ -552,6 +564,28 @@ public final class Crowd {
 			a.act(own[s.random.nextInt(own.length)]);
 			soul.actUntil = s.time() + 80 + s.random.nextInt(140);
 			a.lookAt(l.eye(), 60.0F, !soul.soldier());
+		}
+	}
+
+	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
+	private void aside(VoyageSession s, Ways ways, Soul soul, double x, double y, double z, double fx, double fz) {
+		soul.asideX = 0.0;
+		soul.asideZ = 0.0;
+
+		for (double far : new double[] {0.0, 0.7, 1.1, 1.6}) {
+			for (int i = 0; i < 8; i++) {
+				// (Rather back or to the side than before the others.)
+				double turn = Math.PI + (i % 2 == 0 ? 1 : -1) * (i + 1) / 2 * Math.PI / 4.0;
+				double dx = (fx * Math.cos(turn) - fz * Math.sin(turn)) * far;
+				double dz = (fz * Math.cos(turn) + fx * Math.sin(turn)) * far;
+				double floor = ways.floor(x + dx, y, z + dz, 0.7);
+
+				if (!Double.isNaN(floor) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
+					soul.asideX = dx;
+					soul.asideZ = dz;
+					return;
+				}
+			}
 		}
 	}
 

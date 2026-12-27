@@ -106,7 +106,7 @@ final class VoyageAudit {
 			for (int j = i + 1; j < people.size(); j++) {
 				Actor b = people.get(j);
 
-				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.5) {
+				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < (a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND ? 0.7 : 0.5)) {
 					now.put("two " + a.key + " " + b.key, "TWO IN ONE PLACE: " + tell(a) + " | " + tell(b));
 				}
 			}
@@ -166,7 +166,8 @@ final class VoyageAudit {
 				return "IN A WALL";
 			}
 		} else if (a.pose == Actor.Pose.SIT) {
-			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2));
+			// (Aboard, unseen lids over the seats keep the player off them: they are no part of the seat.)
+			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2), a.place.equals(Where.PLANET) ? Double.MAX_VALUE : at.y + SEAT + 0.05);
 
 			if (Double.isNaN(top) || top < at.y + SEAT - 0.2) {
 				return "SITS ON NOTHING";
@@ -182,11 +183,16 @@ final class VoyageAudit {
 
 	/** The highest solid thing in a box of the world (cut off at its lid), or NaN. */
 	private static double top(ServerLevel level, AABB box) {
+		return top(level, box, Double.MAX_VALUE);
+	}
+
+	/** The same without what only begins above that height. */
+	private static double top(ServerLevel level, AABB box, double below) {
 		double top = Double.NaN;
 
 		for (VoxelShape shape : level.getBlockCollisions(null, box)) {
 			for (AABB part : shape.toAabbs()) {
-				if (part.intersects(box)) {
+				if (part.intersects(box) && part.minY < below) {
 					double y = Math.min(part.maxY, box.maxY);
 					top = Double.isNaN(top) ? y : Math.max(top, y);
 				}

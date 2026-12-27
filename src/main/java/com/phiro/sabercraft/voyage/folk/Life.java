@@ -26,6 +26,8 @@ public final class Life {
 	private final Map<Soul, Place> taken = new HashMap<>();
 	/** So near to each other two places (or a place and somebody who stands there) are the same one. */
 	private static final double ROOM = 0.6;
+	/** The same for two who both stand. */
+	private static final double STANDS = 0.8;
 	final Crowd crowd = new Crowd(this);
 	final Minds minds = new Minds(this);
 	final Chatter chatter = new Chatter(this);
@@ -234,7 +236,7 @@ public final class Life {
 	/** Whether somebody other than {@code who} has that place, or is there. */
 	boolean isTaken(VoyageSession s, Place place, String who) {
 		for (Map.Entry<Soul, Place> entry : this.taken.entrySet()) {
-			if (!entry.getKey().key.equals(who) && same(entry.getValue().where(), place.where().place(), place.at())) {
+			if (!entry.getKey().key.equals(who) && same(entry.getValue().where(), entry.getValue().kind() == Place.Kind.STAND, place)) {
 				return true;
 			}
 		}
@@ -242,25 +244,40 @@ public final class Life {
 		return this.somebody(s, place, who) != null;
 	}
 
-	private static boolean same(Where one, String place, Vec3 at) {
-		return one.place().equals(place) && Math.abs(one.at().y - at.y) < 1.3 && Math.hypot(one.at().x - at.x, one.at().z - at.z) < ROOM;
+	private static boolean same(Where one, boolean stands, Place place) {
+		Vec3 at = place.at();
+		// (Seats are closer to each other than two who stand can be.)
+		double room = stands && place.kind() == Place.Kind.STAND ? STANDS : ROOM;
+		return one.place().equals(place.where().place()) && Math.abs(one.at().y - at.y) < 1.3 && Math.hypot(one.at().x - at.x, one.at().z - at.z) < room;
 	}
 
-	/** Whom a quest (or anything else but their own day) has put there, or null. */
+	/** Whom a quest, a small event or anything else but their own day has put there, or null. */
 	private @Nullable Actor somebody(VoyageSession s, Place place, String who) {
 		for (Actor actor : s.actors()) {
-			if (actor.key.equals(who) || actor.hidden || actor.walking() || actor.down() || !same(actor.where(), place.where().place(), place.at())) {
+			if (actor.key.equals(who) || actor.hidden || actor.walking() || actor.down() || !same(actor.where(), actor.pose == Actor.Pose.STAND, place)) {
 				continue;
 			}
 
 			Soul soul = this.souls.get(actor.key);
 
-			if (soul == null || soul.lent) {
+			if (soul == null || soul.lent || soul.kept) {
 				return actor;
 			}
 		}
 
 		return null;
+	}
+
+	/** Whether nobody stands there, or so near that one would stand in the other. */
+	boolean free(VoyageSession s, Actor who, double x, double y, double z) {
+		for (Actor actor : s.actors()) {
+			if (actor != who && !actor.hidden && !actor.down() && actor.height > 1.0F && actor.radius < 0.7F && actor.place.equals(who.place) && Math.abs(actor.y - y) < 1.3
+					&& Math.hypot(actor.x - x, actor.z - z) < STANDS) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/** A quest has put somebody where they are: they get up and go on to the next place of their day (at once, where nobody sees it). */
