@@ -1744,12 +1744,14 @@ public final class VoyageSession {
 				actor.brain.tick(this, actor);
 			}
 
-			if (here && free && actor.brain == null) {
-				Passing.tick(this, actor);
-			}
-
+			Vec3 from = actor.pos();
+			float yaw = actor.yaw;
 			// (Where its way ends something may begin: that belongs to the quest it goes that way for.)
 			this.as(actor.quest, () -> actor.step(here && free && actor.brain == null ? feet : null));
+
+			if (here && free && actor.brain == null) {
+				Passing.walked(this, actor, from, yaw);
+			}
 
 			if (actor.brain == null && here && !actor.walking() && free && actor.attentive && this.talk == null) {
 				if (actor.distance(feet) < 5.0) {

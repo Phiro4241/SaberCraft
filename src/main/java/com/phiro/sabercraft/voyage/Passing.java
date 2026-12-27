@@ -1,126 +1,157 @@
 package com.phiro.sabercraft.voyage;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Phase 34: whoever walks goes round those who stand in the way, and two who come towards each other give way to their
- * right, so that nobody walks through anybody. Only a way that is there already is bent a little, where the floor beside
- * it allows it; where it ends is never changed.
+ * right, so that nobody walks through anybody. Where somebody would come too near, their step goes along a circle round
+ * the other instead; their way and where it ends stay as they are. Where there is no room for that they go on as before.
  */
 public final class Passing {
-	/** So far from somebody's middle one goes past them. */
+	/** So far from somebody's middle one goes past them, and past somebody who comes towards one. */
 	private static final double WIDE = 0.85;
-	/** What lies farther ahead is looked at later. */
-	private static final double AHEAD = 3.2;
+	private static final double MEETS = 0.7;
 	private static final double NEAR = 48.0;
-	private static final int EVERY = 3;
-	/** How far one goes aside, the smallest step first, rather to the right (the positive ones). */
-	private static final double[] ASIDE = {0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.85, -0.85, 1.1, -1.1, 1.4, -1.4};
+	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
+	private static final int PATIENCE = 70;
 
 	private Passing() {
 	}
 
-	/** One tick of somebody on their way. */
-	static void tick(VoyageSession s, Actor a) {
-		if ((s.time() + a.id) % EVERY != 0 || !a.onFoot() || !person(a) || a.distance(s.pos()) > NEAR) {
+	/** Somebody has gone one tick of their way on foot: {@code from} there, looking there. */
+	static void walked(VoyageSession s, Actor a, Vec3 from, float yaw) {
+		Vec3 end = a.goal();
+
+		if (end == null || !person(a) || a.distance(s.pos()) > NEAR) {
 			return;
 		}
 
-		List<Vec3> them = new ArrayList<>();
+		// (What lies in somebody's place is left out: the next point is behind them.)
+		a.leaveOut(point -> taken(s, a, point, end));
+		Vec3 now = a.pos();
+		Vec3 slid = slide(s, a, from, now, a.next(), end);
 
+		if (slid != now) {
+			a.x = slid.x;
+			a.y = slid.y;
+			a.z = slid.z;
+			a.moved = (float) Math.hypot(slid.x - from.x, slid.z - from.z);
+
+			if (a.moved > 0.01F) {
+				a.yaw = Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(from.x - slid.x, slid.z - from.z)), 16.0F);
+			}
+		}
+	}
+
+	/** Whether somebody stands in that point of a way. */
+	private static boolean taken(VoyageSession s, Actor a, Vec3 point, Vec3 end) {
 		for (Actor other : s.actors()) {
-			if (other != a && person(other) && other.place.equals(a.place) && Math.abs(other.y - a.y) < 1.5 && Math.hypot(other.x - a.x, other.z - a.z) < AHEAD + WIDE) {
-				Vec3 at = where(a, other);
-
-				if (at != null) {
-					them.add(at);
-				}
+			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other, WIDE, end)) {
+				return true;
 			}
 		}
 
-		if (!them.isEmpty()) {
-			Ways ways = s.ways(a.place);
-			a.bend(AHEAD, (from, point, to) -> past(ways, from, point, to, them));
-		}
+		return false;
 	}
 
 	private static boolean person(Actor a) {
 		return !a.hidden && !a.down() && !a.solid && a.height > 1.0F && a.height < 2.6F && a.radius < 0.7F;
 	}
 
-	/** Where one has to go round them: where they stand, or where one would meet them. Null: they are no hindrance. */
-	private static @Nullable Vec3 where(Actor a, Actor other) {
+	private static boolean hinders(Actor a, Actor other) {
+		if (other == a || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3) {
+			return false;
+		}
+
 		if (other.moved < 0.004F) {
-			return other.pos();
+			return true;
 		}
 
-		double dx = -Math.sin(Math.toRadians(other.yaw));
-		double dz = Math.cos(Math.toRadians(other.yaw));
-
-		if (dx * -Math.sin(Math.toRadians(a.yaw)) + dz * Math.cos(Math.toRadians(a.yaw)) > -0.4) {
-			return null;
-		}
-
-		double share = other.moved / Math.max(0.01, other.moved + a.moved) * Math.hypot(other.x - a.x, other.z - a.z);
-		return new Vec3(other.x + dx * share, other.y, other.z + dz * share);
+		// (Whoever goes the same way, or crosses it, is gone in a moment.)
+		return Math.cos(Math.toRadians(other.yaw - a.yaw)) < -0.4;
 	}
 
-	/** How near the nearest of them is to that point. */
-	private static double nearest(List<Vec3> them, double x, double y, double z) {
-		double nearest = Double.MAX_VALUE;
-
-		for (Vec3 one : them) {
-			if (Math.abs(one.y - y) < 1.3) {
-				nearest = Math.min(nearest, Math.hypot(one.x - x, one.z - z));
-			}
-		}
-
-		return nearest;
+	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
+	private static double room(Actor other, double wide, Vec3 end) {
+		return Math.min(wide, Math.max(0.3, Math.hypot(end.x - other.x, end.z - other.z) - 0.02));
 	}
 
-	/** That point of a way, moved so far to the side that one touches nobody; where there is no room, as far as it goes. */
-	private static Vec3 past(Ways ways, Vec3 from, Vec3 point, Vec3 to, List<Vec3> them) {
-		double wx = to.x - from.x;
-		double wz = to.z - from.z;
-		double length = Math.hypot(wx, wz);
-		double best = nearest(them, point.x, point.y, point.z);
+	/**
+	 * Where a step from one point to the next leads: there, or round those who are in the way. {@code to}: where one goes to
+	 * with it, {@code end}: where one is to stand at last.
+	 */
+	public static Vec3 slide(VoyageSession s, Actor a, Vec3 from, Vec3 next, Vec3 to, Vec3 end) {
+		double step = Math.hypot(next.x - from.x, next.z - from.z);
+		Vec3 now = next;
 
-		if (length < 1.0E-3 || best >= WIDE - 0.01) {
-			return point;
+		if (step < 1.0E-3 || step > 1.0) {
+			return next;
 		}
 
-		double rx = -wz / length;
-		double rz = wx / length;
-		Vec3 found = point;
+		if (a.round > PATIENCE) {
+			// (Straight on, until they are out of it.)
+			a.round = taken(s, a, from, end) ? a.round : 0;
+			return next;
+		}
 
-		for (double by : ASIDE) {
-			double x = point.x + rx * by;
-			double z = point.z + rz * by;
-			double free = Math.min(WIDE, nearest(them, x, point.y, z));
-
-			if (free < best + 0.1) {
+		for (Actor other : s.actors()) {
+			if (!hinders(a, other)) {
 				continue;
 			}
 
-			// (Room for the shoulder as well, and no bench or crate to climb.)
-			double floor = ways.floor(x, point.y, z, 0.3);
-			double edge = by + Math.signum(by) * 0.32;
+			double wide = room(other, other.moved < 0.004F ? WIDE : MEETS, end);
 
-			if (!Double.isNaN(floor) && !Double.isNaN(ways.floor(point.x + rx * edge, point.y, point.z + rz * edge, 0.3))) {
-				best = free;
-				found = new Vec3(x, floor, z);
+			if (Math.hypot(now.x - other.x, now.z - other.z) >= wide) {
+				continue;
+			}
 
-				if (free >= WIDE - 0.01) {
+			double nx = from.x - other.x;
+			double nz = from.z - other.z;
+			double d = Math.hypot(nx, nz);
+
+			if (d < 1.0E-3) {
+				continue;
+			}
+
+			nx /= d;
+			nz /= d;
+			double gx = to.x - from.x;
+			double gz = to.z - from.z;
+			double length = Math.max(1.0E-3, Math.hypot(gx, gz));
+
+			// (Already on the way out.)
+			if ((gx * nx + gz * nz) / length > 0.2) {
+				continue;
+			}
+
+			// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
+			double side = (gx * -nz + gz * nx) / length;
+			Vec3 best = null;
+
+			for (int turn : new int[] {side > 0.08 ? 1 : -1, side > 0.08 ? -1 : 1}) {
+				double ring = Math.max(d, Math.min(wide, d + 0.05));
+				double x = nx * ring - nz * turn * step;
+				double z = nz * ring + nx * turn * step;
+				double l = Math.hypot(x, z);
+				x = other.x + x / l * ring;
+				z = other.z + z / l * ring;
+				double floor = s.ways(a.place).floor(x, from.y, z, 0.62);
+
+				if (!Double.isNaN(floor)) {
+					best = new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
 					break;
 				}
 			}
+
+			if (best != null) {
+				now = best;
+			}
 		}
 
-		return found;
+		a.round = now == next ? Math.max(0, a.round - 1) : a.round + 1;
+		return now;
 	}
 
 	/**

@@ -62,6 +62,9 @@ public final class Soul {
 	/** A step aside, where somebody stands already in the place they would have beside the other. */
 	double asideX;
 	double asideZ;
+	/** The way the other one went last (theirs while both stand), and where that one stood still. */
+	double heading;
+	@Nullable Vec3 stood;
 	/** Where they came along (only while somebody follows). */
 	final List<Vec3> trail = new ArrayList<>();
 	/** On their way home, to be gone behind that door. */

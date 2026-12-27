@@ -483,12 +483,31 @@ public final class Crowd {
 			}
 		}
 
-		double rad = Math.toRadians(l.yaw);
+		// (Whoever leads and stands may turn to them, look about: their own place does not go round with that.)
+		boolean goes = leader.walker.busy();
+
+		if (first || goes) {
+			soul.heading = l.yaw;
+		}
+
+		double rad = Math.toRadians(soul.heading);
 		double fx = -Math.sin(rad);
 		double fz = Math.cos(rad);
 
 		if (left > 0.01) {
 			base = base.subtract(fx * left, 0.0, fz * left);
+		}
+
+		if (goes || first) {
+			soul.stood = null;
+		} else if (!at.equals(soul.stood)) {
+			// (Come to rest: two stay side by side as they are, nobody goes through the other to the far side.)
+			soul.stood = at;
+			double beside = ((a.x - base.x) * -fz + (a.z - base.z) * fx) * soul.side;
+
+			if (beside < 0.0 && soul.back < 0.6 && !soul.child() && this.all.stream().filter(one -> one.leader == leader).count() == 1) {
+				soul.side = -soul.side;
+			}
 		}
 
 		Ways ways = s.ways(Where.PLANET);
@@ -509,7 +528,7 @@ public final class Crowd {
 			}
 		}
 
-		if (leader.walker.busy()) {
+		if (goes) {
 			soul.asideX = 0.0;
 			soul.asideZ = 0.0;
 
@@ -546,16 +565,24 @@ public final class Crowd {
 		}
 
 		// (Quite up to their own place, or two stand in each other half.)
-		boolean comes = leader.walker.busy() && l.moved > 0.004F || d > 0.35;
+		boolean comes = goes && l.moved > 0.004F || d > 0.35;
 		soul.settles = comes || soul.settles && d > 0.1;
 		boolean walks = comes || soul.settles;
 
 		if (walks && d > 0.02) {
 			double step = Math.min(d, most);
-			a.x += dx / d * step;
-			a.z += dz / d * step;
-			a.driven = (float) step;
-			a.yaw = Mth.approachDegrees(a.yaw, step > 0.02 ? (float) Math.toDegrees(Math.atan2(-dx, dz)) : l.yaw, 12.0F);
+			Vec3 from = a.pos();
+			Vec3 next = from.add(dx / d * step, 0.0, dz / d * step);
+
+			if (near) {
+				Vec3 there = new Vec3(x, floor, z);
+				next = Passing.slide(s, a, from, next, there, there);
+			}
+
+			a.x = next.x;
+			a.z = next.z;
+			a.driven = (float) Math.hypot(next.x - from.x, next.z - from.z);
+			a.yaw = Mth.approachDegrees(a.yaw, step > 0.02 ? (float) Math.toDegrees(Math.atan2(from.x - next.x, next.z - from.z)) : (float) soul.heading, 12.0F);
 			a.headYaw = Mth.approachDegrees(a.headYaw, a.yaw, 12.0F);
 		}
 
