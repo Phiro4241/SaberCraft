@@ -579,7 +579,7 @@ public final class Crowd {
 	}
 
 	/** Whether one stands level there: not half in a bench or on the edge of a step. */
-	private static boolean even(VoyageSession s, Ways ways, double x, double y, double z) {
+	static boolean even(VoyageSession s, Ways ways, double x, double y, double z) {
 		for (int i = 0; i < 4; i++) {
 			double floor = ways.floor(x + (i % 2 == 0 ? 0.2 : -0.2), y, z + (i < 2 ? 0.2 : -0.2), 0.7);
 
@@ -590,7 +590,7 @@ public final class Crowd {
 
 		// (The ways know a bench only where it is under the middle of a block.)
 		Vec3 at = s.world(new Vec3(x, y, z));
-		return s.level(Where.PLANET).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
+		return s.level(s.place()).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
 	}
 
 	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
