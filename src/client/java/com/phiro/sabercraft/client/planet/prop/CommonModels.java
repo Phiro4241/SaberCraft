@@ -831,6 +831,14 @@ final class CommonModels {
 	private static void toolRack(Kit k) {
 		k.mat(CommonTiles.WOOD_BROWN, k.pick(1, 0xFFE8D8C8, 0xFFB8C8C0, 0xFFD0B090)).box(-0.75, 0.05, -0.5, 0.75, 0.95, -0.46);
 		k.mat(CommonTiles.BOARD_BROWN).box(-0.8, 0.93, -0.5, 0.8, 0.98, -0.43).box(-0.8, 0.02, -0.5, 0.8, 0.07, -0.43);
+		// (Where no wall is behind it, it stands on two posts.)
+		if (!k.reaches(-0.6, 0.5, -0.44, 0, 0, -1, 0.35) && !k.reaches(0.6, 0.5, -0.44, 0, 0, -1, 0.35)) {
+			for (int s = -1; s <= 1; s += 2) {
+				double down = Math.max(0.1, k.reach(s * 0.7, 0.1, -0.52, 0, -1, 0, 1.9) - 0.08);
+				k.beam(s * 0.7, -down, -0.53, s * 0.7, 1.02, -0.53, 0.06, 0.06).beam(s * 0.7, 0.03 - down, -0.82, s * 0.7, 0.03 - down, -0.24, 0.06, 0.06).beam(s * 0.7, 0.05 - down, -0.78, s * 0.7, 0.55 - down, -0.53, 0.04, 0.04);
+			}
+		}
+
 		double z = -0.44;
 		k.at(-0.6, 0.86, z, 0, 0, 180);
 		wrench(k, 0.42);

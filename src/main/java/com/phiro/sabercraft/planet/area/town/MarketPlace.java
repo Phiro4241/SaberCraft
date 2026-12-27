@@ -242,7 +242,7 @@ final class MarketPlace {
 		int[] kinds = {0, 1, 2, 0, 2};
 
 		for (int i = 0; i < 5; i++) {
-			double[] q = beside(along - 0.8 + i * 0.45, 1, 4.65 + (i % 2) * 0.3);
+			double[] q = beside(along - 0.8 + i * 0.45, 1, 4.4 + (i % 2) * 0.3);
 			c.prop(i == 3 ? "candles" : "lantern", q[0], G + 0.9, q[1], i * 40, kinds[i]);
 		}
 

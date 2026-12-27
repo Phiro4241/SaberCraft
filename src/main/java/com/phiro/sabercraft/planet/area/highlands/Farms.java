@@ -204,7 +204,7 @@ final class Farms {
 		a.p("cups", 3.4, 0.77, 3.0, 0, 0).p("chair_arm", 4.6, 0, 1.0, 40, 0).p("basket", 5.4, 0, 1.8, 0, 2).p("photos", 5.5, 1.3, 4.4, 90, 0).p("shelf_shells", 0.5, 1.6, 0.9 + 0.2, -90, 0).p("clock_stand", 1.2, 0, 5.5, 180, 0).p("rug_round", 3.4, 0.01, 3.0, 0, 1);
 		a.p("coat_rack", 3.0, 0, 5.5, 180, 0).p("accordion", 4.7, 0.46, 0.9, 40, 1).p("grave_flowers", 3.7, 0.77, 2.8, 0, 0);
 		a.l("lantern_hung", 3.4, 3, 3.0, 0, 2);
-		a.p("bed_wood", 1.0, 0, 9.0, 180, 1).p("bed_wood", 2.3, 0, 9.0, 180, 2).p("wardrobe", 5.5, 0, 9.0, 90, 0).p("picture", 1.6, 1.2, 9.5, 180, 1).p("chest", 0.8, 0, 7.5, -90, 1).l("lamp_table", 0.8, 0.88, 7.5, 0, 2);
+		a.p("bed_wood", 1.0, 0, 9.0, 180, 1).p("bed_wood", 2.3, 0, 9.0, 180, 2).p("wardrobe", 5.5, 0, 9.0, 90, 0).p("picture", 1.6, 1.2, 9.5, 180, 1).p("chest", 0.8, 0, 7.5, -90, 1).p("table_side", 3.35, 0, 9.65, 0, 0).l("lamp_table", 3.35, 0.62, 9.65, 0, 2);
 		c.mark("farms.house2.door", 99.6, y, 129.5, 90);
 		a.mark("farms.house2.in", 4.6, 0, 4.8, 90).mark("farms.house2.table.seat", 4.4, 0, 3.0, 90).mark("farms.house2.bed", 3.5, 0, 8.6, 90);
 		c.zone("in.farms.house2", x0, y - 0.5, z0, x1 + 1, top + 4, z1 + 1, true);

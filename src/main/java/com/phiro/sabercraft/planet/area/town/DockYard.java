@@ -320,7 +320,7 @@ final class DockYard {
 		c.set(297, 88, 222, Blocks.CHISELED_NETHER_BRICKS);
 		// Half way: a niche somebody keeps candles in.
 		c.set(293, 97, 211, AIR);
-		c.prop("sign_post", 292.7, y, 202.0, 0.0F, 0);
+		c.prop("sign_post", 293.1, y, 202.3, 0.0F, 0);
 		c.prop("rock_cluster", 299.0, y, 200.4, 20.0F, 3);
 		c.prop("shrub_dry", 296.5, y, 201.0, 0.0F, 1);
 		DockKit.rail(c, "railing_rope", 298, 206.8, 304, 206.8, y, 0, 84);

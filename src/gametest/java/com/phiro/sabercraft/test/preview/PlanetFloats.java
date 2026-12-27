@@ -205,7 +205,7 @@ public final class PlanetFloats {
 			group.forEach(g -> own.addAll(this.byProp.get(g)));
 			String id = lead.type().id;
 
-			boolean hangs = HANGS.matcher(id).matches() && !STICKS.matcher(id).matches();
+			boolean hangs = HANGS.matcher(id).matches() && !sticks(lead);
 
 			if (hangs) {
 				double up = this.free(lead, own, 0, 1, 0, 1.6);
@@ -215,7 +215,7 @@ public final class PlanetFloats {
 				}
 			}
 
-			if (STICKS.matcher(id).matches()) {
+			if (sticks(lead)) {
 				// (Its back is to the wall: the front looks where it is turned.)
 				double sin = Math.sin(Math.toRadians(lead.yaw()));
 				double cos = Math.cos(Math.toRadians(lead.yaw()));
@@ -477,7 +477,7 @@ public final class PlanetFloats {
 			List<Placed> own = byProp.get(prop);
 			String id = prop.type().id;
 
-			if (own.isEmpty() || own.stream().noneMatch(p -> p.held) || HANGS.matcher(id).matches() || STICKS.matcher(id).matches() || SPANS.matcher(id).matches() || FREE.matcher(id).matches()) {
+			if (own.isEmpty() || own.stream().noneMatch(p -> p.held) || !stands(prop) || FREE.matcher(id).matches()) {
 				return null;
 			}
 
@@ -636,7 +636,29 @@ public final class PlanetFloats {
 			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|bell_great$|crane_hook|fort_magnet|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
 	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
 			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
-					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit)(_off|_on|_lit)?");
+					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit|kite)(_off|_on|_lit)?");
+	/** (Flat, with their back where a wall would be, but made for other places.) */
+	private static final java.util.regex.Pattern EDGES = java.util.regex.Pattern.compile("(mist_(rail|logs|nights).*|ladder.*|rungs.*|turf_edge|oars|guide_rope.*|names_lamps.*|booth_back|gauge_bulkhead|banner|fort_banner)");
+
+	/** Whether a thing hangs on a wall: by its name, or because its model is flat and its back is where the wall would be. */
+	private static boolean sticks(OsmaraMap.Prop prop) {
+		String id = prop.type().id;
+
+		if (STICKS.matcher(id).matches()) {
+			return true;
+		}
+
+		double back = 9;
+		double front = -9;
+
+		for (Piece piece : pieces(prop)) {
+			back = Math.min(back, piece.box[2]);
+			front = Math.max(front, piece.box[5]);
+		}
+
+		return back > -0.54 && back < -0.43 && front < -0.09 && !EDGES.matcher(id).matches();
+	}
+
 	/** (Between two points: they belong to both ends.) */
 	private static final java.util.regex.Pattern SPANS = java.util.regex.Pattern.compile("(span_.*|guide_rope.*|hammock)");
 
@@ -810,7 +832,8 @@ public final class PlanetFloats {
 	}
 
 	private static boolean stands(OsmaraMap.Prop prop) {
-		return !HANGS.matcher(prop.type().id).matches() && !STICKS.matcher(prop.type().id).matches() && !SPANS.matcher(prop.type().id).matches();
+		String id = prop.type().id;
+		return !HANGS.matcher(id).matches() && !SPANS.matcher(id).matches() && !EDGES.matcher(id).matches() && !sticks(prop);
 	}
 
 	private static double size(List<Placed> own) {

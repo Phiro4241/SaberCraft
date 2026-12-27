@@ -89,7 +89,7 @@ final class DockWorkshop {
 		Building.lamp(c, "lamp_cage", 308.5, Y + 2.5, 255.5, -90.0F, 1);
 		c.prop("stool", 309.8, Y, 255.9, 0.0F, 2);
 		c.prop("kettle", 308.5, Y + 0.92, 256.2, 60.0F, 0);
-		c.prop("cups", 308.4, Y + 0.92, 254.2, 0.0F, 1);
+		c.prop("cups", 308.6, Y + 0.92, 255.25, 0.0F, 1);
 		against(c, "droid_bench", 308, Y, 252, Direction.EAST, 0.4, 4);
 		Building.light(c, 309, Y + 1, 252, 9);
 		c.prop("droid_husk", 308.9, Y, 251.4, -40.0F, 1);
@@ -123,7 +123,7 @@ final class DockWorkshop {
 		wall(c, "poster", 314, y + 1.3, 254, Direction.SOUTH, 1);
 		wall(c, "poster", 312, y + 1.2, 254, Direction.SOUTH, 7);
 		c.prop("toy_boat", 308.4, y + 2.05, 254.5, 80.0F, 1);
-		c.prop("kite", 313.5, y + 2.0, 257.6, 150.0F, 2);
+		c.prop("kite", 313.5, y + 2.0, 257.5, 180.0F, 2);
 		against(c, "desk_papers", 311, y, 254, Direction.SOUTH, 0.0, 1);
 		c.prop("chair_wood", 310.9, y, 255.5, 180.0F, 1);
 		Building.lamp(c, "lamp_table", 310.9, y + 0.78, 254.4, 0.0F, 1);

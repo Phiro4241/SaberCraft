@@ -546,7 +546,7 @@ final class SitesSouth {
 		Building.ladder(c, lx, low, lz + 1, Direction.SOUTH, y - 1);
 		g.again(lx - 2, 723, lx + 3, lz + 4);
 		g.take(259, 730, 4.0, 2);
-		Building.lamp(c, "lamp_crook", 262.6, y, 726.4, 200, 1);
+		Building.lamp(c, "lamp_crook", 262.5, y, 724.5, 200, 1);
 		Make.lookAt(g, "watch", x + 3.0, y, z + 3.4, 0);
 		Make.findAt(g, 32, x + 1.6, y, z + 4.2, 120);
 		Make.keep(g, 259, 720, 7.0);

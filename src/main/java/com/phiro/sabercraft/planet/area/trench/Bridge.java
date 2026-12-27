@@ -186,7 +186,7 @@ final class Bridge {
 		}
 
 		c.prop("salt_wagon", 698.5, c.ground(698.5, 476.0, 28) - 0.35, 476.0, 70, 2);
-		c.prop("salt_heap", 700.2, c.ground(700.2, 477.6, 28), 477.6, 0);
+		c.prop("salt_heap", 699.6, c.ground(699.6, 479.7, 28), 479.7, 0);
 		c.prop("track_4", 694.0, c.ground(694.0, 474.5, 28) - 0.05, 474.5, 40, 1);
 		c.prop("rubble_big", 706.8, c.ground(706.8, 470.6, 28), 470.6, 0);
 		c.prop("rubble_big", 702.0, c.ground(702.0, 470.0, 28), 470.0, 80);

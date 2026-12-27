@@ -68,7 +68,7 @@ final class TownLife {
 		c.prop("anchor_big", 270.4, y, 231.4, 35, 1);
 		c.prop("chain_big", 271.8, y, 232.8, 60, 0);
 		c.prop("handcart", 280.6, y, 242.6, 95, 1);
-		c.prop("barrel_open", 290.4, y, 230.2, 0, 0);
+		c.prop("barrel_open", 288.5, y, 233.3, 0, 0);
 		c.prop("cargo_pallet", 289.6, y, 231.8, 20, 1);
 		c.prop("sign_post", 289.0, y, 241.4, -40, 1);
 		TownKit.mark(c, "square", 282.4, y, 239.6, 72);
