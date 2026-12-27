@@ -229,7 +229,7 @@ final class SitesShelf {
 		c.zone("in.wilds.hut", hx + 1, hy, hz + 1, hx + 5, hy + 3, hz + 4, true);
 		g.again(hx - 1, hz - 1, hx + 6, hz + 5);
 		Make.lookAt(g, "listeners", hx + 3.5, hy, hz + 3.4, 180);
-		Make.findAt(g, 3, hx + 2.6, hy, hz + 1.4, 90);
+		Make.findAt(g, 3, hx + 2.6, hy, hz + 2.2, 90);
 		g.takeBox(hx - 2, hz - 2, hx + 9, hz + 7, 2);
 		Routes.path(g, y - 3.4, new double[] {354, 48.8}, new double[] {366, 44}, new double[] {378, 43.4}, new double[] {385, 40.6}, new double[] {387, 38.6});
 		boardwalk(g, y);

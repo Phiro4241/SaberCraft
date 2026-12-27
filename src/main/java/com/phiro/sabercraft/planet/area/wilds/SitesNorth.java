@@ -135,7 +135,7 @@ final class SitesNorth {
 		Building.span(c, "span_flags", 419.8, 69.3, 24.8, 420.3, 69.3, 30.4, 2);
 		Building.span(c, "span_flags", 429.2, 69.2, 23.8, 429.7, 69.2, 30.0, 4);
 		Make.look(g, "birds", 425.6, 28.2, 180);
-		Make.find(g, 4, 415.0, 28.8, 90);
+		Make.find(g, 4, 415.45, 28.8, 90);
 		Make.gulls(g, 4, 422.4, 29.8);
 		Make.keep(g, 426, 27.5, 12.0);
 

@@ -64,7 +64,7 @@ public final class Valley {
 		mark(c, "jaws.r2", 652.5, 616.5, 60, 0);
 		mark(c, "find.ribs.1", 648.5, 622.5, 60, 0);
 		mark(c, "find.ribs.2", 611.5, 651.5, 40, 0);
-		mark(c, "find.ribs.3", 634.5, 676.5, 60, 0);
+		mark(c, "find.ribs.3", 634.0, 676.5, 60, 0);
 		mark(c, "find.ribs.4", 662.5, 690.5, 60, 0);
 		mark(c, "find.ribs.5", 559.5, 627.5, 37, 0);
 		c.zone("area.ribvalley", 520, 0, 566, 690, 120, 730, false);

@@ -342,7 +342,7 @@ final class Wild {
 		c.prop("campfire_off", 80.4, Land.ground(c, 80.4, 187.2), 187.2, 0, 1);
 		c.prop("cushions", 78.6, Land.ground(c, 78.6, 186.4), 186.4, 0, 3);
 		c.prop("star_stone", 72.0, Land.ground(c, 72.0, 187.0), 187.0, -90, 4);
-		c.mark("find.highlands.7", 74.0, Land.ground(c, 74.0, 187.0), 187.0, 90);
+		c.mark("find.highlands.7", 74.45, Land.ground(c, 74.45, 187.45), 187.45, 90);
 		c.mark("highlands.hollow", 88.4, Land.ground(c, 88.4, 183.0), 183.0, 50);
 		Building.street(c, Street.TRACK, 1.6, 73, new double[] {94, 178}, new double[] {90, 180}, new double[] {88, 183.6});
 	}

@@ -78,7 +78,7 @@ public final class Deep {
 		c.mark("find.trench.6", 756.0, Ruins.Y, 314.6, 0);
 		// The freighter's engine room, the bottom of the abyss, the wagon at the end of the line, the hall of salt.
 		c.mark("find.trench.7", Wrecks.x(0.84, 2.7), 27, Wrecks.z(0.84, 2.7), 168);
-		c.mark("find.trench.8", 676.0, c.ground(676.0, 394.5, 12), 394.5, 180);
+		c.mark("find.trench.8", 676.45, c.ground(676.45, 394.5, 12), 394.5, 180);
 		c.mark("find.trench.9", 743.0, c.ground(743.0, 477.6, 60), 477.6, 90);
 		c.mark("find.trench.10", 623.4, Descent.FOOT, 365.0, -90);
 	}
