@@ -219,7 +219,7 @@ public final class Cells {
 	/** Somebody waited here once: ten lamps in the plaster, and for whoever can hear it his voice. */
 	private static void scratched(VoyageSession s) {
 		s.spot("m4.lamp", Where.of("fort.cell.4").at().add(0.0, 1.25, 1.6)).radius(0.8F).reach(3.2F).then(x -> x.talk("m4.lamp"));
-		Force.echo(s, "fort.cell", Where.of("fort.cell.4"), e -> e.figure("boy", "child:4", "fort.cell.4").pose(0, "boy", Actor.Pose.SIT).say(30, "boy", "m4.boy.1").say(95, "boy", "m4.boy.2")
+		Force.echo(s, "fort.cell", Where.of("fort.cell.4"), e -> e.figure("boy", "child:4", "fort.cell.4").pose(0, "boy", Actor.Pose.GROUND).say(30, "boy", "m4.boy.1").say(95, "boy", "m4.boy.2")
 				.say(200, "boy", "m4.boy.3").lasts(270));
 	}
 

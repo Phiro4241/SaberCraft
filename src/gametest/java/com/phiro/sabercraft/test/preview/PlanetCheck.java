@@ -167,7 +167,7 @@ final class PlanetCheck {
 			}
 		}
 
-		System.out.println(faults + " faults");
+		System.out.println(faults + " faults, all films " + com.phiro.sabercraft.voyage.Films.all().stream().mapToInt(com.phiro.sabercraft.voyage.Film::length).sum() / 20 + " s");
 		return faults == 0 ? 0 : 1;
 	}
 

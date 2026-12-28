@@ -25,6 +25,8 @@ public final class Films {
 
 			for (Supplier<List<Film>> films : com.phiro.sabercraft.voyage.quest.FilmList.all()) {
 				for (Film film : films.get()) {
+					film.settle();
+
 					if (map.put(film.id, film) != null) {
 						throw new IllegalArgumentException("Film twice: " + film.id);
 					}
