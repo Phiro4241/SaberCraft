@@ -100,7 +100,6 @@ final class QuayFloor {
 		c.prop("dock_wheel", 333.6, y, 255.0, -90.0F, 1);
 		c.prop("mast", 341.0, y, 255.0, 90.0F, 2);
 		c.prop("anchor", 343.4, y, 254.6, -90.0F, 0);
-		c.prop("cargo_pallet", 337.2, y, 253.7, 4.0F, 1);
 		c.prop("winch", 342.2, y, 255.8, 90.0F, 0);
 		c.prop("rope_coil", 336.4, y, 256.6, 0.0F, 2);
 		c.prop("crate_open", 336.4, 65, 254.2, 40.0F, 1);
@@ -108,6 +107,16 @@ final class QuayFloor {
 		c.prop("boat_row_upturned", 338.4, y, 256.7, 90.0F, 0);
 		DockKit.line(c, "span_hawser", 331.8, y + 0.4, 252.6, 330.2, 80.5, 254.5);
 		DockKit.line(c, "span_hawser", 342.6, y + 0.4, 256.9, 342.4, 86.5, 261.7);
+		// Whoever takes from it what is still of use has laid boards up the bank behind it, and taken away the rail where they step aboard.
+		for (int i = 0; i < 5; i++) {
+			c.clear(337 - i, y0 - 1 + i, 251, 337 - i, y + 3, 251);
+			c.down(337 - i, y0 - 2 + i, 251, (px, py, pz) -> OsmaraBlocks.SEAFLOOR.state());
+			c.set(337 - i, y0 - 1 + i, 251, OsmaraBlocks.DRIFTWOOD.stairs(Direction.WEST, false));
+		}
+
+		c.clear(333, y, 252, 338, y + 1, 252);
+		Building.lamp(c, "lantern", 339.6, c.ground(339.6, 252.4, y0), 252.4, 20.0F, 2);
+		Building.light(c, 339, y0, 252, 9);
 		c.mark("town.basin.ship", 336.5, y, 255.2, -90);
 		c.mark("town.basin.hold", 338.2, 65, 254.6, 90);
 	}

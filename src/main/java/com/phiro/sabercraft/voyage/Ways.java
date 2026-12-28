@@ -429,11 +429,42 @@ public final class Ways {
 		double startY = this.floor(from.x, from.y, from.z, 1.6);
 		double goalY = this.floor(to.x, to.y, to.z, 2.5);
 
-		if (Double.isNaN(startY) || Double.isNaN(goalY)) {
+		if (Double.isNaN(goalY)) {
 			return null;
 		}
 
+		if (Double.isNaN(startY)) {
+			// (Close against a post or a crate: a step away from it first.)
+			Vec3 aside = this.aside(from);
+			List<Vec3> way = aside == null ? null : this.find(aside, new Vec3(to.x, goalY, to.z), Map.of(), limit, climbs);
+
+			if (way == null) {
+				return null;
+			}
+
+			List<Vec3> all = new ArrayList<>(way);
+			all.addFirst(aside);
+			return all;
+		}
+
 		return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, goalY, to.z), Map.of(), limit, climbs);
+	}
+
+	/** The nearest place beside one where there is a floor to stand on, a step away at most; null: none. */
+	private @org.jspecify.annotations.Nullable Vec3 aside(Vec3 from) {
+		for (double far : new double[] {0.5, 0.8, 1.1}) {
+			for (int i = 0; i < 8; i++) {
+				double x = from.x + Math.sin(i * Math.PI / 4.0) * far;
+				double z = from.z + Math.cos(i * Math.PI / 4.0) * far;
+				double y = this.floor(x, from.y, z, 0.7);
+
+				if (!Double.isNaN(y)) {
+					return new Vec3(x, y, z);
+				}
+			}
+		}
+
+		return null;
 	}
 
 	/**
