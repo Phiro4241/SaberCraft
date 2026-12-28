@@ -625,6 +625,10 @@ public final class Crowd {
 			a.headYaw = Mth.approachDegrees(a.headYaw, a.yaw, 12.0F);
 		}
 
+		if (near && goes && l.moved >= 0.004F) {
+			this.letBy(ways, soul, l);
+		}
+
 		// (On what is under them, not under where they are going.)
 		double under = near ? ways.ground(a.x, a.y, a.z, 0.8) : floor;
 		a.y += Mth.clamp((Double.isNaN(under) ? floor : under) - a.y, -0.35, 0.3);
@@ -659,6 +663,38 @@ public final class Crowd {
 		// (The ways know a bench only where it is under the middle of a block.)
 		Vec3 at = s.world(new Vec3(x, y, z));
 		return s.level(s.place()).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
+	}
+
+	/** The one who leads has turned round and comes straight at them: out of the way, to the side they stand on. */
+	private void letBy(Ways ways, Soul soul, Actor l) {
+		Actor a = soul.a;
+		double x = a.x - l.x;
+		double z = a.z - l.z;
+
+		if (Math.hypot(x, z) > 0.62) {
+			return;
+		}
+
+		Vec3 to = l.wayPoint(1.2);
+		double far = Math.hypot(to.x - l.x, to.z - l.z);
+		double yaw = Math.toRadians(l.yaw);
+		double fx = far > 0.3 ? (to.x - l.x) / far : -Math.sin(yaw);
+		double fz = far > 0.3 ? (to.z - l.z) / far : Math.cos(yaw);
+
+		if (x * fx + z * fz < -0.25) {
+			return;
+		}
+
+		double beside = z * fx - x * fz;
+		double way = Math.abs(beside) < 0.03 ? Math.signum(soul.side) : Math.signum(beside);
+		double nx = a.x - fz * way * 0.075;
+		double nz = a.z + fx * way * 0.075;
+
+		if (!Double.isNaN(ways.ground(nx - fz * way * 0.25, a.y, nz + fx * way * 0.25, 0.55))) {
+			a.x = nx;
+			a.z = nz;
+			a.driven = Math.max(a.driven, 0.075F);
+		}
 	}
 
 	/** Whether no wall is between the two of them (a table may be). */
