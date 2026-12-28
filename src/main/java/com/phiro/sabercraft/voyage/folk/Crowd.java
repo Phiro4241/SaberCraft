@@ -569,6 +569,13 @@ public final class Crowd {
 
 		x += soul.asideX;
 		z += soul.asideZ;
+
+		if (near && (soul.asideX != 0.0 || soul.asideZ != 0.0)) {
+			// (A step aside may be a step up.)
+			double there = ways.floor(x, floor, z, 0.7);
+			floor = Double.isNaN(there) ? floor : there;
+		}
+
 		soul.goalX = x;
 		soul.goalZ = z;
 
@@ -616,7 +623,9 @@ public final class Crowd {
 			a.headYaw = Mth.approachDegrees(a.headYaw, a.yaw, 12.0F);
 		}
 
-		a.y += Mth.clamp(floor - a.y, -0.35, 0.3);
+		// (On what is under them, not under where they are going.)
+		double under = near ? ways.ground(a.x, a.y, a.z, 0.8) : floor;
+		a.y += Mth.clamp((Double.isNaN(under) ? floor : under) - a.y, -0.35, 0.3);
 
 		if (soul.held >= s.time() || soul.mood != Soul.Mood.NONE) {
 			return;
