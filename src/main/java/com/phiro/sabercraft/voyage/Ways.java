@@ -71,6 +71,11 @@ public final class Ways {
 	/** Those floors that are no floors: the tops of tables, chairs, crates, a bar. One goes round them, not over them. */
 	private final LongOpenHashSet tops = new LongOpenHashSet();
 
+	/** What stands about and is no block (a parked speeder, a ship): its boxes by column, wider by half a body. */
+	private final Long2ObjectOpenHashMap<List<AABB>> things = new Long2ObjectOpenHashMap<>();
+	private long thingsNow = 1L;
+	private int thingsSeen = -1;
+
 	Ways(Level level, BlockPos origin) {
 		this.level = level;
 		this.origin = origin;
@@ -94,6 +99,48 @@ public final class Ways {
 		this.doors.clear();
 		this.ladders.clear();
 		this.tops.clear();
+	}
+
+	/** Looks now and then what stands about: {@code key} changes when it does. */
+	void things(int when, java.util.function.LongSupplier key, java.util.function.Supplier<List<AABB>> boxes) {
+		if (when == this.thingsSeen) {
+			return;
+		}
+
+		this.thingsSeen = when;
+		long now = key.getAsLong();
+
+		if (now == this.thingsNow) {
+			return;
+		}
+
+		this.thingsNow = now;
+		this.things.clear();
+
+		for (AABB box : boxes.get()) {
+			AABB wide = box.inflate(0.27, 0.0, 0.27);
+
+			for (int x = Mth.floor(wide.minX); x <= Mth.floor(wide.maxX); x++) {
+				for (int z = Mth.floor(wide.minZ); z <= Mth.floor(wide.maxZ); z++) {
+					this.things.computeIfAbsent(column(x, z), k -> new ArrayList<>()).add(wide);
+				}
+			}
+		}
+	}
+
+	/** Whether something like that is in the way of whoever stands there. */
+	private boolean thing(double x, double y, double z) {
+		List<AABB> all = this.things.isEmpty() ? null : this.things.get(column(Mth.floor(x), Mth.floor(z)));
+
+		if (all != null) {
+			for (AABB box : all) {
+				if (x > box.minX && x < box.maxX && z > box.minZ && z < box.maxZ && box.maxY > y + STEP && box.minY < y + HEAD) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/** Whether people open it by hand as they come to it. */
@@ -406,7 +453,7 @@ public final class Ways {
 			double z = from.z + (to.z - from.z) * i / steps;
 			double next = this.ground(x, y, z, STEP);
 
-			if (Double.isNaN(next) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
+			if (Double.isNaN(next) || this.thing(x, next, z) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
 				return false;
 			}
 
@@ -657,6 +704,11 @@ public final class Ways {
 					}
 
 					if (this.top(nx, floor, nz)) {
+						step += OVER;
+					}
+
+					// (Round a speeder or a ship, unless there is no way but over it.)
+					if (this.thing(nx + 0.5, floor, nz + 0.5) || this.thing((x + nx + 1) * 0.5, floor, (z + nz + 1) * 0.5)) {
 						step += OVER;
 					}
 

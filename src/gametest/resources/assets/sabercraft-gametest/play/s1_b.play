@@ -34,8 +34,12 @@ at 563.2 70 497.4 0 0
 look 562.0 70.85 498.33
 wait 6
 shot s1b_knot0
+by s1.calm 1.7
+wait 6
 use s1.calm
 wait 30
+at 563.2 70 497.4 0 0
+wait 6
 use s1.knot.0
 wait 50
 at 564.0 70 502.6 0 0

@@ -362,18 +362,18 @@ public final class Morning {
 				.stand(s -> Where.map(309.6, 86.0, 252.0, -90.0F))
 				.end(s -> HEAD)
 				.music("none")
-				.shot(70, Point.at(313.6, 87.4, 250.2), Point.at(311.7, 86.7, 252.6), Point.at(313.3, 87.2, 250.5), Point.at(311.7, 86.8, 252.6))
+				.shot(70, Point.at(313.6, 87.4, 250.2), Point.at(312.3, 86.7, 252.6), Point.at(313.3, 87.2, 250.5), Point.at(312.3, 86.8, 252.6))
 				.fov(0.9).fadeIn(4).without()
 				.at(0, s -> s.cast("juna", Where.map(313.3, 86.0, 252.8, 90.0F)).act("tinker").hold("tool"))
 				.say(6, "juna", "m2.start.1")
-				.show(18, s -> s.sound("voyage.steam", new Vec3(311.5, 86.8, 252.6), 0.6F, 1.4F))
-				.show(20, s -> s.effect("sparks", new Vec3(311.5, 87.0, 252.0), 0.7))
-				.show(44, s -> s.effect("sparks", new Vec3(311.3, 87.0, 253.2), 0.9))
+				.show(18, s -> s.sound("voyage.steam", new Vec3(312.1, 86.8, 252.6), 0.6F, 1.4F))
+				.show(20, s -> s.effect("sparks", new Vec3(312.1, 87.0, 252.0), 0.7))
+				.show(44, s -> s.effect("sparks", new Vec3(311.9, 87.0, 253.2), 0.9))
 				// It coughs. It breathes.
-				.shot(80, Point.at(311.9, 86.9, 249.2), Point.at(311.5, 86.7, 252.6), Point.at(311.7, 86.7, 249.6), Point.at(311.5, 86.8, 252.6))
+				.shot(80, Point.at(312.5, 86.9, 249.2), Point.at(312.1, 86.7, 252.6), Point.at(312.3, 86.7, 249.6), Point.at(312.1, 86.8, 252.6))
 				.fov(0.85).without()
-				.show(4, s -> s.sound("voyage.speeder_mount", new Vec3(311.5, 86.8, 252.6), 1.0F, 0.8F))
-				.show(20, s -> s.sound("voyage.speeder_idle", new Vec3(311.5, 86.8, 252.6), 1.0F, 0.9F))
+				.show(4, s -> s.sound("voyage.speeder_mount", new Vec3(312.1, 86.8, 252.6), 1.0F, 0.8F))
+				.show(20, s -> s.sound("voyage.speeder_idle", new Vec3(312.1, 86.8, 252.6), 1.0F, 0.9F))
 				.at(20, s -> {
 					Actor old = s.actor(OLD);
 
@@ -381,12 +381,12 @@ public final class Morning {
 						old.ride(Track.from(old.x, old.y, old.z).to(24, old.x, old.y + 0.42, old.z).to(16, old.x, old.y + 0.3, old.z).to(20, old.x, old.y + 0.36, old.z).level(), null);
 					}
 				})
-				.show(22, s -> s.effect("dust", new Vec3(311.5, 86.1, 252.6), 1.2))
+				.show(22, s -> s.effect("dust", new Vec3(312.1, 86.1, 252.6), 1.2))
 				// She has forgotten that anybody is there.
-				.shot(90, Point.at(312.1, 87.3, 251.9), Point.at(313.3, 87.5, 252.8), Point.at(312.0, 87.35, 252.0), Point.at(313.3, 87.5, 252.8))
+				.shot(90, Point.at(312.1, 87.6, 251.7), Point.at(313.3, 87.5, 252.8), Point.at(312.0, 87.6, 251.8), Point.at(313.3, 87.5, 252.8))
 				.fov(0.72).without()
 				.at(0, s -> s.actor("juna").act("warm").hold(""))
-				.show(0, s -> s.sound("voyage.speeder_idle", new Vec3(311.5, 86.8, 252.6), 0.9F, 1.0F))
+				.show(0, s -> s.sound("voyage.speeder_idle", new Vec3(312.1, 86.8, 252.6), 0.9F, 1.0F))
 				.say(26, "juna", "m2.start.2")
 				.fadeOut(12);
 		return List.of(morning, start);

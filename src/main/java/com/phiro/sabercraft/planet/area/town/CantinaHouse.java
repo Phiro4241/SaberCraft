@@ -144,7 +144,7 @@ final class CantinaHouse {
 			c.set(298 + i, HALL + 2 + i, 277, OsmaraBlocks.BOATWOOD.topSlab());
 		}
 
-		// (Boarded up below: whoever slipped in there from the foot of the stair stood in the pitch-dark and did not know where they were.)
+		// (Boarded up below: a hollow nobody has any business in, and one from which there is no way on.)
 		for (int i = 0; i < 3; i++) {
 			c.fill(298 + i, HALL, 275, 298 + i, HALL + i, 276, OsmaraBlocks.DRIFTWOOD.full());
 		}

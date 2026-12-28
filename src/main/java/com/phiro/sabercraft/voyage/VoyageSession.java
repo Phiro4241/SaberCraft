@@ -35,6 +35,7 @@ import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.story.StoryDifficulty;
+import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /**
  * Phase 34: one player in the second chapter: where they are, what is known, who is about, which
@@ -1102,7 +1103,9 @@ public final class VoyageSession {
 
 	/** The ways on foot of a place. */
 	public Ways ways(String place) {
-		return this.ways.computeIfAbsent(place, p -> new Ways(this.level(p), this.origin(p)));
+		Ways ways = this.ways.computeIfAbsent(place, p -> new Ways(this.level(p), this.origin(p)));
+		ways.things(this.time() / 10, () -> Craft.standing(this, place), () -> Craft.boxes(this, place));
+		return ways;
 	}
 
 	/** Lays out a thing to use for the quest whose code runs (gone when its stage is over). */

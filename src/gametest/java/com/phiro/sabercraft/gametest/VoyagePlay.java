@@ -336,6 +336,13 @@ public final class VoyagePlay {
 				if (!this.test("at:" + first)) {
 					SaberCraft.LOGGER.info("PLAY not there by itself, begins at {}", first);
 					this.enter(first, words.length > 2 ? words[2] : "");
+
+					// (And where the one before it would have left off: x,y,z.)
+					if (words.length > 3) {
+						String[] at = words[3].split(",");
+						this.server(session -> session.tp(Where.map(Double.parseDouble(at[0]), Double.parseDouble(at[1]), Double.parseDouble(at[2]), 0.0F)));
+						this.loaded();
+					}
 				}
 			}
 			case "tp" -> {

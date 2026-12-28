@@ -42,7 +42,8 @@ public final class TownTech {
 		kit.stand("tool_trolley", 308.8, 80, 207.4, 70.0F, 1);
 		// The fuel place in the south.
 		kit.against("terminal", 329, 80, 239, NORTH, 3 + 12);
-		kit.against("transformer", 321, 80, 239, NORTH, 1);
+		// (Not before the foot of the stairs behind it.)
+		kit.against("transformer", 317, 80, 239, NORTH, 1);
 		kit.stand("crate_lit", 340.9, 80, 234.4, 96.0F, 3);
 		kit.stand("loading_arm", 324.6, 80, 235.4, 0.0F, 1);
 		kit.stand("crate_lit", 320.2, 80, 236.4, 8.0F, 7);

@@ -95,12 +95,11 @@ final class DockWorkshop {
 		c.prop("droid_husk", 308.9, Y, 251.4, -40.0F, 1);
 		// Everything that waits to be mended.
 		against(c, "machine_tall", 314, Y, 251, Direction.WEST, 0.0, 1);
-		c.prop("jack_stand", 312.9, Y, 252.2, 80.0F, 1);
+		c.prop("jack_stand", 313.2, Y, 251.75, 80.0F, 1);
 		c.prop("droid_parts", 309.4, Y, 257.2, 20.0F, 2);
 		c.prop("engine_nacelle", 313.6, Y, 255.4, 8.0F, 1);
-				c.prop("crate_open", 308.6, Y, 258.4, 10.0F, 5);
+		c.prop("crate_open", 308.6, Y, 258.4, 10.0F, 5);
 		c.prop("canisters", 314.4, Y, 253.4, 85.0F, 1);
-		c.prop("gas_bottles", 310.4, Y, 251.6, 0.0F, 1);
 		c.prop("propeller", 310.45, Y, 257.3, 180.0F, 2);
 		c.prop("oars", 314.5, Y, 252.5, 90.0F, 0);
 		c.prop("poster", 314.5, Y + 1.3, 254.3, 90.0F, 6);
@@ -109,7 +108,8 @@ final class DockWorkshop {
 		Building.lamp(c, "lamp_oil_hung", 313.5, Y + 3, 256.5, 0.0F, 0);
 		c.mark("town.workshop", 311.6, Y, 255.4, 180);
 		c.mark("town.workshop.bench", 309.9, Y, 254.8, 90);
-		c.mark("town.workshop.speeder", 311.5, Y, 252.6, 180);
+		// (To one side: one goes in and out past it.)
+		c.mark("town.workshop.speeder", 312.1, Y, 252.6, 180);
 		c.mark("town.workshop.door", 317.0, Y, 256.5, 90);
 		c.mark("town.workshop.gate", 311.5, Y, 248.6, 0);
 		c.zone("in.workshop", 308, Y - 1, 251, 315, UP + 6, 259, true);

@@ -123,6 +123,38 @@ public final class Craft {
 		}
 	}
 
+	/** Changes whenever one of the crafts standing about in a place does, comes or goes. */
+	public static long standing(VoyageSession s, String place) {
+		long all = 1L;
+
+		for (Actor a : s.actors()) {
+			if (stands(a, place)) {
+				all = all * 31L + a.id;
+				all = all * 31L + a.look.hashCode() + a.state;
+				all = all * 31L + Double.hashCode(a.x) + 7L * Double.hashCode(a.y) + 13L * Double.hashCode(a.z) + 17L * Float.hashCode(a.yaw) + 19L * Float.hashCode(a.scale);
+			}
+		}
+
+		return all;
+	}
+
+	/** What one bumps into on them, in that place's own space. */
+	public static List<AABB> boxes(VoyageSession s, String place) {
+		List<VoxelShape> shapes = new ArrayList<>();
+
+		for (Actor a : s.actors()) {
+			if (stands(a, place)) {
+				boxes(new Standing(a.look, a.state, a.x, a.y, a.z, a.yaw, a.scale, false), new AABB(a.pos(), a.pos()).inflate(40.0), shapes);
+			}
+		}
+
+		return shapes.stream().map(VoxelShape::bounds).toList();
+	}
+
+	private static boolean stands(Actor a, String place) {
+		return !a.hidden && a.moved <= 0.02F && a.place.equals(place) && list(kind(a.look), number(a.look), a.state).length > 0;
+	}
+
 	private static void boxes(Standing c, AABB near, List<VoxelShape> to) {
 		String kind = kind(c.look);
 
