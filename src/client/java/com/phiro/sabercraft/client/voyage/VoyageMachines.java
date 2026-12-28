@@ -37,7 +37,7 @@ final class VoyageMachines {
 	private static final Map<String, Kind> KINDS = Map.ofEntries(Map.entry("transformer", Kind.POWER), Map.entry("cell_rack", Kind.POWER), Map.entry("charger", Kind.POWER), Map.entry("vending", Kind.POWER),
 			Map.entry("holo_pad", Kind.LIGHT), Map.entry("holo_stand", Kind.LIGHT), Map.entry("holo_sign", Kind.LIGHT), Map.entry("holo_billboard", Kind.LIGHT), Map.entry("fog_mast", Kind.MAST), Map.entry("sensor_mast", Kind.MAST),
 			Map.entry("wall_arms", Kind.MAST), Map.entry("antenna", Kind.MAST), Map.entry("loading_arm", Kind.MOTOR), Map.entry("condenser", Kind.MOTOR), Map.entry("roof_pod", Kind.MOTOR), Map.entry("terminal", Kind.SCREEN),
-			Map.entry("wall_screen", Kind.SCREEN), Map.entry("wall_panel", Kind.SCREEN), Map.entry("door_frame", Kind.SCREEN), Map.entry("wall_fins", Kind.VENT), Map.entry("roof_fins", Kind.VENT));
+			Map.entry("wall_screen", Kind.SCREEN), Map.entry("wall_panel", Kind.SCREEN), Map.entry("door_frame", Kind.SCREEN), Map.entry("wall_fins", Kind.VENT), Map.entry("roof_fins", Kind.VENT), Map.entry("cooker", Kind.VENT));
 	/** How wide the squares are they are sorted into, and so the farthest that is asked for. */
 	private static final int SQUARE = 24;
 	/** Where the lamps of the town are out, its machines are, too. */

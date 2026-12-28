@@ -267,10 +267,20 @@ final class Facades {
 		}
 
 		if (what < 0.8F) {
-			return this.plain(p, 1, 2) && this.kit.hang("wall_strip", p.x, p.y, p.z, p.out, number % 5 == 0 ? 0 : 2);
+			return this.plain(p, 1, 2) && this.strip(p, number % 5 == 0 ? 0 : 2);
 		}
 
 		return this.plain(p, 2, 1) && this.kit.hang("wall_number", p.x, p.y + 0.05, p.z, p.out, 0.5, 1 + number % 9 + number % 4 * 1000);
+	}
+
+	/** An upright tube of light, and the soft light it gives the wall round it. */
+	private boolean strip(Place p, int variant) {
+		if (!this.kit.hang("wall_strip", p.x, p.y, p.z, p.out, variant)) {
+			return false;
+		}
+
+		this.kit.glow(p.x + 0.5, p.y + 1.5, p.z + 0.5, 8);
+		return true;
 	}
 
 	/** What hangs over the heads. */
@@ -295,7 +305,7 @@ final class Facades {
 		}
 
 		if (what < 0.93F) {
-			return this.plain(p, 1, 2) && this.kit.hang("wall_strip", p.x, p.y, p.z, p.out, 0 | 8);
+			return this.plain(p, 1, 2) && this.strip(p, 0 | 8);
 		}
 
 		return this.plain(p, 2, 2) && this.kit.hang("wall_number", p.x, p.y + 0.2, p.z, p.out, 0.5, 1 + number % 9 + (number % 4) * 1000);

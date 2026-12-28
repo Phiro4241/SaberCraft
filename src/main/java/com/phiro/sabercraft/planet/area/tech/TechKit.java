@@ -59,6 +59,8 @@ public final class TechKit {
 	private final List<OsmaraMap.Mark> marks;
 	/** What it has put there. */
 	private final List<OsmaraMap.Prop> own = new ArrayList<>();
+	/** Where it has put light. */
+	private final List<BlockPos> glows = new ArrayList<>();
 	private final Map<Long, Integer> tops = new HashMap<>();
 
 	public TechKit(Canvas c, int seed) {
@@ -389,7 +391,8 @@ public final class TechKit {
 	private boolean stands(String id, double x, int from, double z, float yaw, int variant) {
 		double y = this.floor(x, from, z);
 
-		if (Double.isNaN(y)) {
+		if (Double.isNaN(y) || y > from + 0.6) {
+			this.why = "ground at " + y;
 			return false;
 		}
 
@@ -555,7 +558,30 @@ public final class TechKit {
 
 	/** A soft light round a picture of light or a sign, seen at night. */
 	void glow(double x, double y, double z, int level) {
-		Building.light(this.c, x, y, z, level);
+		BlockPos at = BlockPos.containing(x, y, z);
+
+		if (this.c.isAir(at.getX(), at.getY(), at.getZ()) && this.empty(at.getX(), at.getY(), at.getZ())) {
+			Building.light(this.c, x, y, z, level);
+			this.glows.add(at);
+		}
+	}
+
+	/**
+	 * Tubes of light lying along a wall, one about every {@code every} blocks from (x0, z0) to (x1, z1) (the free cells before the wall), where the wall has room for
+	 * one, each with the light it gives.
+	 */
+	void lights(int x0, int z0, int x1, int z1, double y, Direction out, int every, int colour) {
+		int dx = Integer.signum(x1 - x0);
+		int dz = Integer.signum(z1 - z0);
+		int length = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0));
+
+		for (int i = 0; i <= length; i++) {
+			if (this.hang("wall_strip", x0 + dx * i, y, z0 + dz * i, out, colour | 4 | 8)) {
+				// (Under what counts as a lamp against the fog.)
+				this.glow(x0 + dx * i + 0.5 + out.getStepX(), y + 0.5, z0 + dz * i + 0.5 + out.getStepZ(), 10);
+				i += every - 1;
+			}
+		}
 	}
 
 	/** What it has put there so far. */
@@ -569,7 +595,15 @@ public final class TechKit {
 	void dark(String overlay) {
 		Map<Long, List<OsmaraMap.Prop>> cells = new java.util.LinkedHashMap<>();
 		this.c.props().forEach(prop -> cells.computeIfAbsent(prop.cell(), unused -> new ArrayList<>()).add(prop));
-		this.c.overlay(overlay, () -> cells.values().stream().filter(this::shines).forEach(props -> this.again(props, prop -> prop.variant() | (SHINES.contains(prop.type().id) ? TechProps.DARK : 0))));
+		this.c.overlay(overlay, () -> {
+			cells.values().stream().filter(this::shines).forEach(props -> this.again(props, prop -> prop.variant() | (SHINES.contains(prop.type().id) ? TechProps.DARK : 0)));
+
+			for (BlockPos at : this.glows) {
+				if (this.c.get(at.getX(), at.getY(), at.getZ()).is(Blocks.LIGHT)) {
+					this.c.set(at.getX(), at.getY(), at.getZ(), NOTHING);
+				}
+			}
+		});
 	}
 
 	/** Whether a lamp of this kit is on that cell, in the open, and nothing of anybody else's. */
@@ -579,6 +613,6 @@ public final class TechKit {
 
 	/** An empty cell no prop hangs on. */
 	private static final BlockState NOTHING = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, 0);
-	private static final java.util.Set<String> SHINES = java.util.Set.of("door_frame", "wall_screen", "wall_strip", "wall_sign", "holo_sign", "terminal", "condenser", "vending", "scan_gate", "post_light", "guide_post", "holo_pad",
+	private static final java.util.Set<String> SHINES = java.util.Set.of("door_frame", "wall_screen", "wall_strip", "wall_sign", "holo_sign", "terminal", "condenser", "vending", "cooker", "scan_gate", "post_light", "guide_post", "holo_pad",
 			"holo_stand", "holo_picture", "charger", "cell_rack");
 }

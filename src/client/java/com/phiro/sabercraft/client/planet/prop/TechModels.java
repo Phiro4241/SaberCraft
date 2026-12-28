@@ -39,6 +39,7 @@ final class TechModels {
 		PropModels.add("terminal", tech(TechModels::terminal));
 		PropModels.add("condenser", tech(TechModels::condenser));
 		PropModels.add("vending", tech(TechModels::vending));
+		PropModels.add("cooker", tech(TechModels::cooker));
 		PropModels.add("crate_lit", tech(TechModels::crateLit));
 		PropModels.add("tool_trolley", tech(TechModels::toolTrolley));
 		PropModels.add("loading_arm", tech(TechModels::loadingArm));
@@ -509,7 +510,7 @@ final class TechModels {
 	/** Sells things for small coins, 1.05 wide, 2 high: rows of bottles and packets behind glass, lit; keys, a slot, a flap. */
 	private static void vending(Kit k) {
 		int enamel = k.v % 2 == 0 ? 0xFFC88064 : 0xFF8FB8AE;
-		Tech.casing(k, -0.52, -0.4, 0.52, 0.36, 1.98, enamel);
+		Tech.casing(k, -0.5, -0.4, 0.5, 0.36, 1.98, enamel);
 		k.mat(TechTiles.PLATE_LIT, 0xFFFFE6BC).bright().onSouth(-0.44, 1.68, 0.44, 1.92, 0.363, 0, 0.1, 1, 0.9).lit();
 		Tech.write(k, k.v % 2 == 0 ? "DRINKS" : "PROVISIONS", 0xFF7A3A28, 0, 1.71, 0.367, k.v % 2 == 0 ? 0.18 : 0.11);
 		// The window: a lit box let into the front.
@@ -540,6 +541,36 @@ final class TechModels {
 		k.mat(TechTiles.TICKER).bright().onSouth(0.26, 1.36, 0.48, 1.44, 0.364, 0, 0, 0.6, 0.25).lit();
 		k.mat(TechTiles.GRAPHITE).box(-0.3, 0.2, 0.36, 0.3, 0.46, 0.385).mat(CommonTiles.STEEL).box(-0.25, 0.23, 0.385, 0.25, 0.43, 0.395);
 		Tech.dot(k, Tech.TEAL, Tech.TWICE, 0.37, 0.98, 0.365, 0.024);
+	}
+
+	/** Cooks for a full house, 0.82 wide: an oven behind a glowing window, two pressure pots with glass lids on top, dials, a pipe for the steam. */
+	private static void cooker(Kit k) {
+		int enamel = enamel(k.v);
+		Tech.casing(k, -0.41, -0.4, 0.41, 0.32, 0.9, enamel);
+		k.mat(TechTiles.GRAPHITE).box(-0.41, 0.9, -0.4, 0.41, 0.93, 0.32, Kit.ALL);
+		// The oven: something on a grid in an orange light.
+		k.mat(TechTiles.GRAPHITE).bev(-0.38, 0.14, 0.31, 0.14, 0.6, 0.35, 0.015, Kit.ALL & ~Kit.NORTH);
+		k.mat(TechTiles.PLATE_LIT, 0xFFFF9C48).bright().onSouth(-0.33, 0.19, 0.09, 0.53, 0.353, 0, 0, 1, 1).lit();
+		k.mat(CommonTiles.STEEL, 0xFF60584E).box(-0.33, 0.33, 0.353, 0.09, 0.345, 0.358, Kit.SOUTH).mat(CommonTiles.PAINT, 0xFF6A3A24).box(-0.26, 0.345, 0.353, -0.14, 0.4, 0.359, Kit.SOUTH).box(-0.08, 0.345, 0.353, 0.03, 0.41, 0.359, Kit.SOUTH);
+		k.mat(CommonTiles.STEEL).bar(-0.34, 0.57, 0.375, 0.1, 0.57, 0.375, 0.012, 0.012, 6);
+		// Beside it the dials, over it what it says.
+		k.mat(TechTiles.DIAL).onSouth(0.18, 0.42, 0.36, 0.6, 0.324, 0, 0, 1, 1).mat(TechTiles.KEYS).onSouth(0.18, 0.16, 0.36, 0.34, 0.324, 0, 0, 0.6, 0.6);
+		k.mat(TechTiles.TICKER).bright().onSouth(-0.36, 0.68, 0.12, 0.8, 0.324, 0, 0, 1, 0.3).lit();
+		Tech.dot(k, Tech.AMBER, Tech.BURNS, 0.21, 0.74, 0.324, 0.024);
+		Tech.dot(k, Tech.TEAL, Tech.SWELLS, 0.32, 0.74, 0.324, 0.024);
+
+		for (int i = 0; i < 2; i++) {
+			double x = -0.205 + i * 0.41;
+			k.mat(TechTiles.GRAPHITE).latheAt(x, 0.93, -0.02, 12, 0.195, 0, 0.195, 0.03);
+			k.mat(CommonTiles.STEEL).latheAt(x, 0.96, -0.02, 12, 0.17, 0, 0.18, 0.02, 0.18, 0.24, 0.19, 0.25, 0.19, 0.27);
+			k.mat(CommonTiles.PAINT, i == 0 ? 0xFFB8743C : 0xFF7F9A5C).disc(x, 1.19, -0.02, 0.17, 12, true);
+			k.glass(TechTiles.GLASSY, 0xD8F0EC, 90).latheAt(x, 1.23, -0.02, 12, 0.185, 0, 0.16, 0.08, 0.09, 0.13, 0, 0.145);
+			k.mat(TechTiles.GRAPHITE).latheAt(x, 1.37, -0.02, 8, 0.03, 0, 0.035, 0.03, 0, 0.045);
+			k.mat(CommonTiles.PIPE, 0xFFB88060).tube(0.02, 6, false, x, 1.32, -0.12, x, 1.5, -0.2, x * 0.4, 1.62, -0.34);
+		}
+
+		k.mat(TechTiles.FINS).bar(0, 1.5, -0.38, 0, 2.02, -0.38, 0.07, 0.07, 10);
+		k.mat(TechTiles.GRAPHITE).bar(0, 1.54, -0.38, 0, 1.58, -0.38, 0.09, 0.09, 10).bar(0, 1.98, -0.38, 0, 2.02, -0.38, 0.09, 0.09, 10).bar(0, 2.0, -0.38, 0, 2.0, -0.5, 0.07, 0.07, 10);
 	}
 
 	/** Cargo that wants power: a pressed box with a lamp field and its number, 1.24 wide; some are two. */
