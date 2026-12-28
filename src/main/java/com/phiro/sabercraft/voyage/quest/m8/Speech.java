@@ -74,7 +74,7 @@ final class Speech {
 		Crew.elin(s);
 
 		if (s.has("c2.hale.saved")) {
-			stands(s, "hale", 341.6, 268.0, "", "");
+			stands(s, "hale", 341.95, 268.9, "", "");
 		}
 
 		if (Afternoon.tamsin(s)) {
