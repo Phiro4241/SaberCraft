@@ -5,6 +5,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Force;
+import com.phiro.sabercraft.voyage.Help;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -32,6 +33,22 @@ public final class Piers {
 
 	private static Where ring(int lane) {
 		return Where.of("ruin.push." + lane);
+	}
+
+	/** What there is to do next, whichever of the three it is. */
+	public static String words(VoyageSession s) {
+		return !up(s, 1) ? "goal.m5.piers.1" : !up(s, 2) ? "goal.m5.piers.2" : !up(s, 3) ? s.has("m5.crab.gone") ? "goal.m5.piers.4" : "goal.m5.piers.3" : "goal.m5.piers";
+	}
+
+	/** The block that is next, and once all three are up, the door beyond. */
+	public static Vec3 goal(VoyageSession s) {
+		if (up(s, 1) && up(s, 2) && up(s, 3)) {
+			return Where.of("ruin.door2").at();
+		}
+
+		int lane = !up(s, 1) ? 1 : !up(s, 2) ? 2 : 3;
+		Movable block = Force.movable(s, "m5.block." + lane);
+		return block != null && !block.placed() && (lane == 2 || s.has("m5.crab.gone")) ? block.actor.pos().add(0.0, 1.0, 0.0) : ring(lane).at();
 	}
 
 	public static void enter(VoyageSession s) {
@@ -146,6 +163,8 @@ public final class Piers {
 				s.hint("m5.piers.lost");
 			}
 		}
+
+		Help.think(s, words(s), 90, up(s, 1) ? up(s, 2) ? "m5.think.piers.3" : "m5.think.piers.2" : "m5.think.piers.1");
 
 		// Whoever stands before it for long is told what they could see.
 		if (!up(s, 1) && s.age() == 900 || up(s, 1) && !up(s, 2) && s.add("tmp.slow", 1) == 120) {

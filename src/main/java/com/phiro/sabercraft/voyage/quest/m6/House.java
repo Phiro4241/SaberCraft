@@ -1,10 +1,14 @@
 package com.phiro.sabercraft.voyage.quest.m6;
 
+import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Help;
+import com.phiro.sabercraft.voyage.Route;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -101,7 +105,21 @@ public final class House {
 		return s.count("m6.things") >= ENOUGH;
 	}
 
+	/** Whoever finds nothing more is shown the nearest of what is left. */
+	public static @Nullable Vec3 next(VoyageSession s) {
+		if (Help.level(s, step(s)) == 0) {
+			return null;
+		}
+
+		return INSIDE.stream().filter(thing -> !s.has("m6.thing." + thing.id)).map(Thing::at).min(Comparator.comparingDouble(at -> at.distanceTo(s.pos()))).map(at -> Route.to(s, at)).orElse(null);
+	}
+
+	private static String step(VoyageSession s) {
+		return "house" + s.count("m6.things");
+	}
+
 	public static void tick(VoyageSession s) {
+		Help.think(s, step(s), 500, "m6.think.house");
 		Actor cup = s.actor("m6.cup");
 
 		if (cup != null && s.every("m6.steam", 34) && s.pos().distanceTo(cup.pos()) < 7.0) {

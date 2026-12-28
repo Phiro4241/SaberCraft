@@ -1,57 +1,58 @@
 # Mission 6: the house with twenty-nine beds. (Phase 34)
 
 # --- Things that are still there. (Four of them are enough.)
-$m6.thing.hooks = Neunundzwanzig Haken. Über jedem ein kleines Bild, weil nicht alle lesen konnten. Für den letzten musst du dich bücken. Eine Laterne. | Twenty-nine hooks. A little picture above each, because not all of them could read. For the last one you have to bend down. A lantern.
-$m6.thing.table = Das Abendessen steht noch da. Neunundzwanzig kleine Löffel und ein großer. Der große ist sauber. | Supper is still on the table. Twenty-nine small spoons and one big one. The big one is clean.
-$m6.thing.cup = Am Ende des Tisches, beim kalten Herd, steht eine Tasse. Kein Staub. Du legst die Hand daran. Sie ist noch warm. | At the end of the table, by the cold stove, there's a cup. No dust. You put your hand to it. It's still warm.
-$m6.thing.drawings = Häuser mit Beinen. Das Meer, so oft übermalt, dass sich das Papier wellt. Auf fast jedem Bild dieselbe Frau. Sie hat immer zu viele Arme. | Houses with legs. The sea, painted over until the paper buckled. The same woman in nearly every picture. She always has too many arms.
-$m6.thing.wash = Neunundzwanzig Becher. In einem stecken zwei Bürsten, eine große und eine kleine. | Twenty-nine mugs. One of them holds two brushes, a big one and a small one.
-$m6.thing.beds = Zwei Betten stehen dicht zusammen. Kratzer im Boden: Morgens hat sie jemand auseinandergeschoben, abends jemand wieder zurück. | Two beds stand close together. Scratches in the floor: every morning someone pushed them apart, every night someone pushed them back.
-$m6.thing.slate = Auf der Tafel, in einer erwachsenen Schrift: „Morgen: Warum das Meer weggeht.“ Darunter, krakelig: „Weil es wiederkommen will.“ | On the slate, in a grown-up hand: "Tomorrow: why the sea goes out." Underneath, in a scrawl: "Because it wants to come back."
-$m6.thing.tea = Zwölf Dosen Tee, alle dieselbe Sorte. Du machst eine auf. Du hast das getrunken, vor ein paar Tagen, in einem Turm. | Twelve tins of tea, all the same kind. You open one. You drank this, a few days ago, in a tower.
-$m6.thing.theatre = Eintrittskarten, von Hand gemalt. „Heute: Das Ungeheuer vom Kai. Mit echtem Ungeheuer (Jost).“ | Tickets, drawn by hand. "Tonight: The Monster of the Quay. With a real monster (Jost)."
-$m6.thing.scope = Das Fernrohr ist festgeschraubt. Es zeigt nach Westen, dem letzten Schiff nach. Ins Messing geritzt: NICHT ANFASSEN. J. | The telescope is screwed tight. It points west, after the last ship. Scratched into the brass: HANDS OFF. J.
-$m6.thing.cradle = Eine Wiege neben einem Bett für Erwachsene. Am Rand Kerben, wie man Nächte zählt. Bei vierzig war es wohl geschafft. | A cradle beside a grown-up's bed. Notches on the rim, the way you'd count nights. At forty, it seems, the worst was over.
-$m6.thing.hideout = Eine Decke vor einem Loch unter der Treppe. Drinnen Kekskrümel, hart wie Kies. An der Wand steht: BESETZT. | A blanket across a hole under the stairs. Inside, biscuit crumbs as hard as gravel. On the wall it says: OCCUPIED.
-$m6.creak = Über dir geht jemand. Zwei Schritte. Dann nicht mehr. | Someone is walking about above you. Two steps. Then no more.
-$m6.box.look = Die Walze ist heil. Es fehlen nur die Räder, und die liegen alle in der Schublade. Als hätte sie jemand für später aufgehoben. | The drum is sound. Only the wheels are missing, and they're all in the drawer. As if someone had been keeping them for later.
-$m6.box.done = Sie spielt. Bis zum Schluss. | It plays. All the way to the end.
+$m6.thing.hooks = Neunundzwanzig Haken für neunundzwanzig Mäntel. Über jedem ist ein kleines Bild. Über dem niedrigsten ist eine Laterne. | Twenty-nine hooks for twenty-nine coats. There's a little picture above each of them. Above the lowest one there's a lantern.
+$m6.thing.table = Der Tisch ist noch für das Abendessen gedeckt: neunundzwanzig kleine Löffel und ein großer. | The table is still laid for supper: twenty-nine small spoons and one big one.
+$m6.thing.cup = Am Ende des Tisches steht eine Tasse Tee. Sie ist noch warm. Es ist also gerade jemand im Haus. | There's a cup of tea at the end of the table. It's still warm. So somebody's in the house right now.
+$m6.thing.drawings = Kinderzeichnungen. Auf fast jeder ist dieselbe Frau, mit einem Lichtschwert und vielen Armen, damit sie alle festhalten kann. | Children's drawings. Nearly all of them show the same woman, with a lightsaber and lots of arms, so that she can hold on to everybody.
+$m6.thing.wash = Neunundzwanzig Zahnputzbecher. In einem stecken zwei Bürsten, eine große und eine kleine. | Twenty-nine tooth mugs. One of them holds two brushes, a big one and a small one.
+$m6.thing.beds = Zwei Betten stehen ganz dicht nebeneinander, ein großes und ein kleines. Jemand wollte nicht allein schlafen. | Two beds stand right next to each other, a big one and a small one. Somebody didn't want to sleep alone.
+$m6.thing.slate = Auf der Tafel steht: „Morgen lernen wir, warum das Meer kommt und geht.“ In derselben Nacht ist das Meer verschwunden. | On the slate it says: "Tomorrow we'll learn why the sea comes and goes." That same night the sea disappeared.
+$m6.thing.tea = Zwölf Dosen mit derselben Teesorte. Du riechst daran. Es ist der furchtbare Tee von Wenna. | Twelve tins of the same kind of tea. You smell it. It's Wenna's terrible tea.
+$m6.thing.theatre = Selbst gemalte Eintrittskarten: „Heute: Das Ungeheuer vom Kai. Mit einem echten Ungeheuer (Jost).“ | Hand-drawn tickets: "Tonight: The Monster of the Quay. With a real monster (Jost)."
+$m6.thing.scope = Ein Fernrohr, das auf den Kai zeigt. Ins Messing ist geritzt: „Nicht anfassen! J.“ | A telescope pointing at the quay. Scratched into the brass: "Hands off! J."
+$m6.thing.cradle = Eine Wiege neben einem Bett für Erwachsene. Hier hat jemand viele Nächte lang auf ein krankes Kind aufgepasst. | A cradle beside a grown-up's bed. Somebody sat up here with a sick child for many nights.
+$m6.thing.hideout = Ein Versteck unter der Treppe, mit Kekskrümeln und einer Decke. An der Wand steht: „Besetzt“. | A hideout under the stairs, with biscuit crumbs and a blanket. On the wall it says: "Occupied".
+$m6.creak = Über mir geht jemand. Zwei Schritte, dann ist es wieder still. | Somebody's walking about above me. Two steps, then it's quiet again.
+$m6.think.house = Ich sollte mir ansehen, was die Kinder hier zurückgelassen haben. Vielleicht erinnere ich mich an etwas. | I should look at what the children left behind here. Maybe I'll remember something.
+$m6.box.look = Es fehlen nur die Zahnräder. Sie liegen alle in der Schublade. Ich muss sie nur wieder einsetzen. | Only the gear wheels are missing. They're all in the drawer. I just have to put them back in.
+$m6.box.done = Es ist das Schlaflied aus meinem Traum. | It's the lullaby from my dream.
 
 # --- What the music box wakes: one afternoon.
-$m6.whistle.1 = Nein. Du pustest. Pusten ist nicht pfeifen. | No. You're blowing. Blowing isn't whistling.
+$m6.whistle.1 = Nein, du pustest nur. So pfeift man nicht. | No, you're only blowing. That's not how you whistle.
 $m6.whistle.2 = Pfft. | Pfft.
-$m6.whistle.3 = Mach den Mund, als wärst du beleidigt. | Do your mouth like you're offended.
-$m6.whistle.4 = Ich bin nie beleidigt. | I'm never offended.
-$m6.whistle.5 = Genau so. Und jetzt Luft. | Just like that. And now breathe.
+$m6.whistle.3 = Mach einen Mund, als wärst du beleidigt. | Pull a face like you're in a huff.
+$m6.whistle.4 = Ich bin nie beleidigt! | I'm never in a huff!
+$m6.whistle.5 = Genau so. Und jetzt pusten. | Just like that. And now blow.
 $m6.whistle.6 = ...! | ...!
-$m6.whistle.7 = Siehst du. Jetzt kannst du mich überall rufen. | See. Now you can call me from anywhere.
-$m6.whistle.8 = Komm. Ich zähl. Diesmal find ich dich nicht. | Come on. I'll count. This time I won't find you.
+$m6.whistle.7 = Siehst du! Wenn du mich jetzt brauchst, pfeif einfach. Dann komm ich. | See! Now whenever you need me, just whistle. And I'll come.
+$m6.whistle.8 = Komm, wir spielen Verstecken. Ich zähle, du versteckst dich! | Come on, let's play hide-and-seek. I'll count, you hide!
 
 # --- Played as somebody small.
-$m6.seek.1 = Eins ... zwei ... drei ... Ich guck nicht! | One ... two ... three ... I'm not looking!
+$m6.seek.1 = Eins ... zwei ... drei ... Ich gucke nicht! | One ... two ... three ... I'm not looking!
 $m6.seek.2 = Elf ... zwölf ... Ich hör dich lachen! | Eleven ... twelve ... I can hear you giggling!
 $m6.seek.3 = Neunundzwanzig! Ich komme! | Twenty-nine! Coming!
-$m6.seek.4 = Hinter der Uhr ... nein. | Behind the clock ... no.
-$m6.seek.5 = Da guckt ein Fuß raus. Ach nein. Das ist ein Schuh. Ein sehr kleiner Schuh. | There's a foot sticking out. Oh no. That's a shoe. A very small shoe.
+$m6.seek.4 = Hinter der Uhr? Nein. | Behind the clock? No.
+$m6.seek.5 = Da guckt ein Fuß raus! Ach nein, das ist nur ein Schuh. | There's a foot sticking out! Oh no, it's only a shoe.
 $m6.seek.6 = Komisch. Hier ist wirklich niemand. | Funny. There's really nobody here.
 $m6.seek.7 = Hab dich! | Got you!
-$m6.seek.8 = Pfeifen gilt! Du hast dich verpfiffen! | You whistled! You gave yourself away!
-$m6.seek.9 = Ich geb auf! Du bist zu gut! | I give up! You're too good!
-$m6.seek.10 = Wenn du dich mal richtig verstecken musst: nicht pfeifen. Erst, wenn ich pfeife. | If you ever have to hide for real: don't whistle. Not until I do.
-$m6.seek.11 = „Und wenn du nicht pfeifst?“ | "And if you don't whistle?"
-$m6.seek.12 = Ich pfeif immer. | I always whistle.
-$m6.seek.hint = Der Tisch ist auf einmal sehr hoch. | The table is suddenly very tall.
-$m6.seek.hurry = Schnell, irgendwohin. | Quick, anywhere.
+$m6.seek.8 = Du hast gepfiffen! Da hab ich dich gehört! | You whistled! That's how I found you!
+$m6.seek.9 = Ich gebe auf! Du bist zu gut! | I give up! You're too good!
+$m6.seek.10 = Wenn du dich mal richtig verstecken musst, dann bleib ganz still. So lange, bis ich pfeife. | If you ever have to hide for real, keep very quiet. Until you hear me whistle.
+$m6.seek.11 = „Und wenn du nicht pfeifst?“ | "And what if you don't whistle?"
+$m6.seek.12 = Ich pfeife. Versprochen. | I will. I promise.
+$m6.seek.hint = Du bist wieder fünf Jahre alt. Versteck dich! | You're five years old again. Hide!
+$m6.seek.hurry = Schnell, irgendwo verstecken! | Quick, hide somewhere!
 
 # --- The same hall, one evening later.
-$m6.night.1 = Mio. Ilka. Pell. Nessa. | Mio. Ilka. Pell. Nessa.
-$m6.night.2 = ... Olin. Rohn. Achtundzwanzig, neunundzwanzig. Gut. Schuhe? | ... Olin. Rohn. Twenty-eight, twenty-nine. Good. Shoes?
-$m6.night.3 = Kinderhaus? Hier Liegeplatz. Ich hab Platz für achtundzwanzig. | Quay House? This is the berth. I've got room for twenty-eight.
-$m6.night.4 = Neunundzwanzig. | Twenty-nine.
-$m6.night.5 = Achtundzwanzig Sitze. Ich kann keine dazubauen. | Twenty-eight seats. I can't build any more.
-$m6.night.6 = Dann zähl ich noch mal. | Then I'll count again.
+$m6.night.1 = Mio. Ilka. Pell. Nessa. Alle anziehen, wir müssen weg! | Mio. Ilka. Pell. Nessa. Get dressed, everybody, we have to go!
+$m6.night.2 = ... Olin. Rohn. Achtundzwanzig, neunundzwanzig. Gut, alle da. | ... Olin. Rohn. Twenty-eight, twenty-nine. Good, everybody's here.
+$m6.night.3 = Kaihaus, hier ist das Schiff. Beeilt euch, das Imperium landet schon! Ich hab Platz für achtundzwanzig. | Quay House, this is the ship. Hurry, the Empire's already landing! I've got room for twenty-eight.
+$m6.night.4 = Wir sind aber neunundzwanzig Kinder! | But there are twenty-nine of us!
+$m6.night.5 = Es sind achtundzwanzig Sitze. Mehr geht nicht. | There are twenty-eight seats. That's all I can do.
+$m6.night.6 = Dann muss ich mich verzählt haben. | Then I must have counted wrong.
 $m6.night.7 = Mio. Ilka. Pell ... | Mio. Ilka. Pell ...
-$m6.night.8 = Du musst nicht noch mal zählen. | You don't have to count again.
-$m6.night.9 = Ich nehm die Lampe, du nimmst den Koffer. Und du drehst dich nicht um. | I'll take the lamp, you take the suitcase. And you don't look back.
-$m6.night.10 = Wohin gehen wir? | Where are we going?
-$m6.night.11 = Bis zur zehnten Lampe. | As far as the tenth lamp.
+$m6.night.8 = Du hast richtig gezählt. Ich bleibe hier. Ich bin der Älteste. | You counted right. I'll stay. I'm the oldest.
+$m6.night.9 = Komm, Kleines. Ich bring dich zum Schiff. Und dreh dich nicht um. | Come on, little one. I'll take you to the ship. And don't look back.
+$m6.night.10 = Ist es weit? | Is it far?
+$m6.night.11 = Nur bis zur zehnten Lampe. | Only as far as the tenth lamp.

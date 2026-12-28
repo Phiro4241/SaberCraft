@@ -1,113 +1,123 @@
 # Mission 5: the halls of the old people. (Phase 34)
 
 # --- An echo: a walk with children, long ago.
-$m5.echo1.1 = Nicht so laut. Die hören gut. | Not so loud. They have good ears.
-$m5.echo1.2 = Wer denn? | Who has?
-$m5.echo1.3 = Frag sie. Mit dem Lied. | Ask them. With the song.
+$m5.echo1.1 = Seid leise, Kinder. Die Steine hören euch. | Be quiet, children. The stones can hear you.
+$m5.echo1.2 = Wie macht man die Tür auf? | How do you open the door?
+$m5.echo1.3 = Mit dem Lied. Seht zu: Ein Stein nach dem anderen. | With the song. Watch: one stone after the other.
 $m5.echo1.4 = Und jetzt? | And now?
-$m5.echo1.5 = Jetzt warten wir, ob jemand antwortet. | Now we wait and see if anyone answers.
-$m5.echo1.6 = Und wenn keiner antwortet? | And if nobody does?
-$m5.echo1.7 = Dann singen wir es eben noch mal. | Then we just sing it again.
+$m5.echo1.5 = Jetzt antwortet uns der Chor. | Now the Choir will answer us.
+$m5.echo1.6 = Und wenn er nicht antwortet? | And if it doesn't?
+$m5.echo1.7 = Dann spielen wir es noch einmal. | Then we play it again.
 
-$m5.echo2.1 = Du bist schwer. | You're heavy.
-$m5.echo2.2 = Bin ich gar nicht. | I am not.
-$m5.echo2.3 = Wie ein Haus bist du. Wie zwei Häuser. | Heavy as a house. Heavy as two houses.
-$m5.echo2.4 = Dann lass mich doch runter. | Then put me down.
-$m5.echo2.5 = Nee. | Nah.
+$m5.echo2.1 = Du bist ganz schön schwer. | You're really heavy.
+$m5.echo2.2 = Bin ich gar nicht! | I am not!
+$m5.echo2.3 = Doch. So schwer wie ein Haus. Wie zwei Häuser! | You are. As heavy as a house. As two houses!
+$m5.echo2.4 = Dann lass mich runter. | Then put me down.
+$m5.echo2.5 = Nein. Ich trag dich bis nach Hause. | No. I'll carry you all the way home.
 
-$m5.echo3.1 = Kommst du immer wieder? | Do you always come back?
-$m5.echo3.2 = Hab ich dich je warten lassen? | Have I ever kept you waiting?
+$m5.echo3.1 = Kommst du immer wieder zurück? | Do you always come back?
+$m5.echo3.2 = Hab ich dich schon mal warten lassen? | Have I ever kept you waiting?
 $m5.echo3.3 = Einmal. | Once.
-$m5.echo3.4 = Wie lange? | How long?
-$m5.echo3.5 = Zwölf Lampen. | Twelve lamps.
-$m5.echo3.6 = Ich komm immer wieder, Großer. Das ist das Einzige, was ich richtig gut kann. | I always come back, big fellow. It's the one thing I'm properly good at.
+$m5.echo3.4 = Wie lange denn? | How long?
+$m5.echo3.5 = Bis alle Lampen am Kai aus waren. | Until all the lamps on the quay were out.
+$m5.echo3.6 = Ich komme immer zurück. Das verspreche ich dir. | I'll always come back. I promise you that.
 
 # --- The stones.
-$m5.stones.look = Fünf Steine. An jedem ein paar Punkte aus Gold: eins, zwei, drei, vier, fünf. | Five stones. On each a few dots of gold: one, two, three, four, five.
-$m5.stones.again = Er wird dunkel. Von vorn. | It goes dark. From the start.
-$m5.stones.near = Einer der Steine zittert ganz leicht. | One of the stones is trembling, ever so slightly.
-$m5.stones.voice = Da unten singt jemand mit. | Somebody down there is singing along.
-$m5.stones.last = Er hört auf. Vor dem letzten Ton. | He stops. Just before the last note.
+$m5.stones.look = Fünf Steine. Auf jedem sind goldene Punkte, von eins bis fünf. Und dahinter eine verschlossene Tür. | Five stones. There are golden dots on each of them, from one to five. And behind them, a locked door.
+$m5.stones.again = Das war der falsche Stein. Fang noch einmal von vorn an. | That was the wrong stone. Start again from the beginning.
+$m5.stones.near = Einer der Steine leuchtet schwach und zittert. Das ist der nächste. | One of the stones is glowing faintly and trembling. That's the next one.
+$m5.stones.voice = Von weiter unten singt eine Männerstimme mit. | A man's voice is singing along, from somewhere further down.
+$m5.stones.last = Er hört wieder vor dem letzten Ton auf. | He's stopped before the last note again.
+$m5.think.echo = Hier ist ein Nachhall. Wenn ich ihn mir anhöre, erfahre ich vielleicht, wie die Tür aufgeht. | There's an echo here. If I listen to it, I might find out how the door opens.
+$m5.think.stones.1 = Im Nachhall haben die Steine nacheinander geklungen. In dieser Reihenfolge muss ich sie berühren. | In the echo, the stones rang one after the other. I have to touch them in that order.
+$m5.think.stones.2 = Die goldenen Punkte zeigen, welcher Stein welcher ist: vier, eins, fünf, vier, drei. | The golden dots show which stone is which: four, one, five, four, three.
+$m5.think.last = Es fehlt nur noch ein Ton. Ich probiere die Steine einfach durch. | There's only one note missing. I'll just try the stones.
 $m5.stones.door = ... | ...
 
 # --- The lintel.
-$m5.trap.1 = Stehen bleiben. Ich hör dich. Der Stein über mir hört dich auch. | Stop there. I can hear you. So can the stone above me.
-$m5.trap.2 = Hast du ein Seil dabei? Nein. Ist ja auch egal. | Did you bring a rope? No. Well, never mind.
-$m5.trap.3 = Du gehst jetzt schön langsam rückw ... | Now you're going to walk back, nice and slow, and th ...
+$m5.trap.1 = Bleib stehen! Der Stein über mir kann jeden Moment herunterkommen. | Stay where you are! The stone above me could come down any moment.
+$m5.trap.2 = Mein Bein ist eingeklemmt. Hast du ein Seil dabei? | My leg's stuck. Did you bring a rope?
+$m5.trap.3 = Nein? Dann geh jetzt ganz langsam rückw ... | No? Then walk backwards now, very slow ...
 $m5.trap.4 = ... | ...
-$m5.trap.5 = Was machst du da. | What are you doing.
-$m5.trap.6 = Was immer du da machst: Hör nicht auf. | Whatever you're doing: don't stop.
-$m5.hold.1 = Höher! Mein Bein! | Higher! My leg!
-$m5.hold.2 = Gleich ... gleich ... | Nearly ... nearly ...
-$m5.hold.3 = Raus! Ich bin raus! Lass bloß nicht ... | I'm out! I'm out! Whatever you do, don't let g ...
-$m5.hold.4 = Er kippt! Weg damit! | It's tipping! Get it away from us!
+$m5.trap.5 = Was ... Wie machst du das? | What ... How are you doing that?
+$m5.trap.6 = Egal, wie du das machst: Hör nicht auf! | However you're doing it: don't stop!
+$m5.hold.1 = Höher! Mein Bein klemmt noch! | Higher! My leg's still stuck!
+$m5.hold.2 = Gleich hab ich es ... | Nearly there ...
+$m5.hold.3 = Ich bin draußen! | I'm out!
+$m5.hold.4 = Er kippt um! Stoß ihn weg! | It's tipping over! Push it away!
 $m5.hold.5 = Nicht loslassen! | Don't let go!
 
 == m5.rusk
-~: Er tastet sich ab wie jemand, der seinen Schlüssel sucht. Arme. Beine. Helm. Alles da. | He pats himself down like a man looking for his keys. Arms. Legs. Helmet. All there. <<does rusk search>>
-rusk: Das Ding wiegt so viel wie ein Haus. | That thing weighs as much as a house.
-* Wie zwei Häuser. | As two houses.
-* Ich weiß nicht, wie ich das gemacht habe. | I don't know how I did that. -> how
-* ... | ...
-rusk: Dann hab ich mich verschätzt. Kommt vor, von unten. | Then I misjudged. Happens, from underneath.
+~: Der Taucher tastet sich ab: Arme, Beine, Helm. Alles noch da. | The diver pats himself down: arms, legs, helmet. Everything's still there. <<does rusk search>>
+rusk: Der Stein wiegt so viel wie ein Haus. Und du hebst ihn einfach hoch. | That stone weighs as much as a house. And you just lift it.
+* Das war die Macht. | That was the Force.
+* Ich weiß selbst nicht, wie ich das gemacht habe. | I don't know myself how I did that. -> how
+* (Nichts sagen.) | (Say nothing.)
+rusk: Dann stimmt es also, was man sich über Leute wie dich erzählt. Danke. | So it's true, what they say about people like you. Thank you.
 -> carried
 @how
-rusk: Du hast die Hand gehoben, und er hat es sich anders überlegt. Mehr hab ich nicht gesehen. Ich hatte die Augen zu. | You raised your hand and it changed its mind. That's all I saw. I had my eyes shut.
+rusk: Du hast die Hand gehoben, und er ist nach oben geschwebt. Mir reicht das. Danke. | You raised your hand and it floated up. That's good enough for me. Thank you.
 @carried
-~: Er setzt sich auf einen Brocken und schraubt eine Flasche auf. Seine Hände brauchen drei Anläufe. | He sits down on a chunk of stone and unscrews a bottle. His hands need three goes at it. <<does rusk drink:bottle>>
-rusk: Mich hat mal was Großes aus der Tiefe hochgetragen. Und jetzt hält mir einer das Dach. Langsam gehen mir die Ausreden aus. | Something big carried me up from the deep once. And now somebody holds up the roof. I'm running out of excuses.
-* Ausreden wofür? | Excuses for what?
+~: Er setzt sich auf einen Steinbrocken und trinkt einen Schluck. Seine Hände zittern. | He sits down on a chunk of stone and takes a drink. His hands are shaking. <<does rusk drink:bottle>>
+rusk: Ich bin Rusk. Ich wohne hier unten. Außer dir kommt hier fast nie jemand her. | I'm Rusk. I live down here. Hardly anybody ever comes here, apart from you.
+* Warum wohnst du hier? | Why do you live here?
 * Was machst du hier unten? | What are you doing down here? -> diving
-rusk: Dafür, dass ich nicht raufgehe. | For not going back up.
+rusk: Oben hab ich mich mit allen gestritten. Hier unten sind nur Krabben. | I've fallen out with everybody up there. Down here there are only crabs.
 -> him
 @diving
-rusk: Tauchen. | Diving.
+rusk: Ich tauche. | I dive.
 * Hier ist kein Wasser. | There's no water here.
 * Und? Was gefunden? | And? Found anything? -> found
-rusk: Das sagen die oben auch immer. Darum bin ich unten. | That's what they keep saying up there. That's why I'm down here.
+rusk: Das sagen die da oben auch immer. Darum bin ich hier unten. | That's what they always say up there, too. That's why I'm down here.
 -> him
 @found
-rusk: Dich. | You.
+rusk: Heute? Dich. Zum Glück. | Today? You. Luckily.
 @him
 * Bist du allein hier? | Are you alone down here?
 * [got.m5.drawing] (Ihm die Zeichnung zeigen.) | (Show him the drawing.) -> drawing
 -> alone
 @drawing
-~: Er dreht das Blatt richtig herum. Es war richtig herum. | He turns the page the right way up. It was the right way up. <<does rusk read:paper>>
-rusk: Da sitzt er ja. | There he is, then.
+~: Er sieht sich Elins Zeichnung lange an. | He looks at Elin's drawing for a long time. <<does rusk read:paper>>
+rusk: Das ist der Chor. Und das in der Mitte ist er. Genau so sitzt er da. | That's the Choir. And that's him, in the middle. That's just how he sits there.
 @alone
-rusk: Einer kommt manchmal. Schwarzer Mantel, gute Manieren. Fragt jedes Mal, ob ich was brauche. | One comes by now and then. Black coat, good manners. Asks me every time if I need anything.
-rusk: Letzten Winter lag eine Decke vorm Zelt. | Last winter there was a blanket outside my tent.
-* Du weißt, wer das ist. | You know who that is.
+rusk: Manchmal kommt ein Mann in einem schwarzen Mantel vorbei. Er ist höflich und fragt mich jedes Mal, ob ich etwas brauche. | Sometimes a man in a black coat comes by. He's polite, and he always asks me if I need anything.
+rusk: Letzten Winter hat er mir eine Decke vor das Zelt gelegt. | Last winter he left a blanket outside my tent.
+* Er arbeitet für das Imperium. Er tötet Leute. | He works for the Empire. He kills people.
 * Ist er jetzt hier? | Is he here now? -> now
-rusk: Ich weiß, wer die Decke hingelegt hat. | I know who left the blanket.
+rusk: Das hab ich mir gedacht. Mir hat er nie etwas getan. Er sitzt seit drei Tagen beim Chor. | I thought as much. He's never done me any harm. He's been sitting by the Choir for three days.
 -> mother
 @now
-rusk: Seit drei Tagen. Er isst nichts. Ich hab ihm Suppe hingestellt. Gut, das versteh ich. | Three days now. He isn't eating. I left him some soup. All right, I can see why.
+rusk: Ja. Seit drei Tagen sitzt er beim Chor und singt. Er isst nicht mal. | Yes. He's been sitting by the Choir for three days, singing. He doesn't even eat.
 @mother
-rusk: Dazwischen wohnt noch wer. Die Mutter. Groß wie ein Fährhaus, und sie hat Eier. | There's someone else living in between. The Mother. Big as a ferry house, and she's got eggs.
-rusk: Lass sie in die Säulen rennen. Und wenn sie müde ist, geh einen Schritt zurück. Probier's wenigstens. | Let her run into the pillars. And when she's tired, take a step back. At least try it.
-* Ich versprech nichts. | I'm not promising anything. <<set c2.rusk.noword>>
-* Einen Schritt zurück. Gut. | One step back. All right. <<set c2.rusk.word>>
-rusk: Ich seh nach dem Lift. Wenn du rauswillst, willst du schnell raus. <<set c2.rusk.saved; give 0>> | I'll see to the lift. When you want out, you'll want out fast.
-~: Er steht auf, klopft dem Stein, der ihn fast erschlagen hätte, auf die Kante, wie man einem alten Hund auf den Rücken klopft. Dann geht er. | He gets up and pats the edge of the stone that nearly killed him, the way you'd pat an old dog. Then he goes. <<does rusk pat>>
+rusk: Auf dem Weg dahin kommst du an der Klippenmutter vorbei. Das ist eine Krabbe, so groß wie ein Fährhaus. Sie bewacht ihre Eier. | On the way there you'll have to get past the Cliffmother. She's a crab the size of a ferry house, and she's guarding her eggs.
+rusk: Lock sie gegen die Säulen, das macht sie müde. Und wenn sie am Boden liegt, lass sie leben. Ich bitte dich darum. | Lure her into the pillars, that'll tire her out. And when she's down, let her live. I'm asking you.
+* Ich kann nichts versprechen. | I can't promise anything. <<set c2.rusk.noword>>
+* Ich versuche es. | I'll try. <<set c2.rusk.word>>
+rusk: Ich mache den Lift wieder flott. Wenn die Flut kommt, musst du hier schnell raus. <<set c2.rusk.saved; give 0>> | I'll get the lift ready again. When the tide comes, you'll need to get out of here fast.
+~: Er klopft auf den Stein, der ihn fast erschlagen hätte, und geht. | He pats the stone that nearly killed him, and goes. <<does rusk pat>>
 
 # --- The piers.
-$m5.chalk.4 = „Drei Klötze, drei Pfeiler. Schieben. Einer beißt. R.“ | "Three blocks, three piers. Push. One of them bites. R."
-$m5.piers.1 = Schwer genug. Der Pfeiler kommt. | Heavy enough. The pier is rising.
-$m5.piers.2 = Der dritte Klotz liegt oben auf dem Schutt. | The third block is up there on the rubble.
-$m5.piers.side = Von dieser Seite schiebst du ihn nur in den Ring zurück. | From this side you only push it back into its ring.
-$m5.piers.lost = Der Klotz ist abgestürzt. Oben im Staub liegt er wieder da, als wäre nichts gewesen. | The block went over the edge. And there it lies again in the dust, as if nothing had happened.
-$m5.piers.pull = Der zweite Klotz steht neben seinem Ring. Zieh ihn hinein. | The second block stands beside its ring. Pull it in.
-$m5.piers.3 = Das war nicht der Klotz. | That wasn't the block.
+$m5.chalk.4 = Mit Kreide steht da: „Drei Klötze, drei Pfeiler. Die Klötze anschieben. Vorsicht: Einer ist kein Klotz! Rusk.“ | In chalk it says: "Three blocks, three piers. Give the blocks a push. Careful: one of them isn't a block! Rusk."
+$m5.piers.1 = Das Gewicht des Klotzes hebt den Pfeiler. Jetzt kann ich darauf stehen. | The weight of the block raises the pier. Now I can stand on it.
+$m5.piers.2 = Der echte dritte Klotz liegt oben auf dem Schutthaufen. | The real third block is up there on the rubble.
+$m5.piers.side = Von dieser Seite geht es nicht. Stell dich hinter den Klotz. | That won't work from this side. Stand behind the block.
+$m5.piers.lost = Der Klotz ist in den Abgrund gefallen. Zum Glück liegt noch einer bereit. | The block fell into the chasm. Luckily there's another one.
+$m5.piers.pull = Der zweite Klotz steht neben seinem Ring. Zieh ihn hinein: {pull} halten | The second block is standing next to its ring. Pull it in: hold {pull}
+$m5.piers.3 = Das war gar kein Klotz, sondern eine Krabbe! | That wasn't a block at all, that was a crab!
+$m5.think.piers.1 = Der Klotz steht genau vor der Rille. Wenn ich ihn von hinten anstoße, rutscht er bis in den Abgrund. | The block is standing right in front of the groove. If I push it from behind, it'll slide all the way to the chasm.
+$m5.think.piers.2 = Der zweite Klotz steht neben der Rille. Erst muss ich ihn in den Ring ziehen, dann kann ich ihn anstoßen. | The second block is standing beside its groove. First I have to pull it into the ring, then I can push it.
+$m5.think.piers.3 = Der dritte Klotz liegt oben auf dem Schutt. Ich kann ihn mit der Macht herunterholen. | The third block is up there on the rubble. I can fetch it down with the Force.
 
 # --- Light.
-$m5.light.head = Das Licht ging genau durch deinen Kopf. | The light went straight through your head.
-$m5.light.hint = Der Strahl ist in Kopfhöhe. {sneak}: ducken | The beam is at head height. {sneak}: duck
-$m5.light.stuck = Der letzte Spiegel klemmt. Von Hand geht da nichts. | The last mirror is stuck. No moving it by hand.
+$m5.light.head = Ich stehe mitten im Lichtstrahl. Dann kommt vorn kein Licht an, und die Brücke verschwindet. | I'm standing right in the beam. Then no light gets through ahead, and the bridge disappears.
+$m5.light.hint = Der Lichtstrahl ist in Kopfhöhe. {sneak}: ducken | The beam is at head height. {sneak}: duck
+$m5.light.stuck = Dieser Spiegel klemmt. Von Hand bewegt er sich nicht. | This mirror is stuck. It won't move by hand.
+$m5.think.light = Der Lichtstrahl trifft auf einen Spiegel. Wenn ich ihn drehe, läuft das Licht weiter, und eine Brücke entsteht. | The beam hits a mirror. If I turn it, the light travels on and makes a bridge.
+$m5.think.light.push = Der letzte Spiegel klemmt. Mit einem Stoß der Macht müsste er sich bewegen. | The last mirror is stuck. A push with the Force should move it.
+$m5.think.light.door = Die Tür ist offen. Über die Brücken muss ich geduckt gehen, damit ich nicht im Licht stehe. | The door is open. I have to stay low on the bridges, so I don't block the light.
 
 # --- The mother.
-$m5.mother.eggs = Hinter ihr, in der Mulde: siebzehn Lichter. Sie atmen. | Behind her, in the hollow: seventeen lights. They're breathing.
-$m5.mother.hint = {use} halten: die Klinge senken. Oder schlag zu. | Hold {use}: lower the blade. Or strike.
-$m5.mother.spared = Sie sieht dich an, bis du klein genug bist. Dann dreht sie sich um. | She looks at you until you are small enough. Then she turns away.
-$m5.mother.killed = Sie legt sich um die Mulde. Als wäre noch Zeit, sie zu wärmen. | She curls around the hollow. As if there were still time to keep it warm.
+$m5.mother.eggs = In der Mulde hinter ihr liegen siebzehn leuchtende Eier. Sie wollte sie nur beschützen. | There are seventeen glowing eggs in the hollow behind her. She only wanted to protect them.
+$m5.mother.hint = {use} halten: die Klinge senken und sie verschonen. Oder schlag zu. | Hold {use}: lower the blade and spare her. Or strike.
+$m5.mother.spared = Sie versteht, dass der Kampf vorbei ist, und zieht sich zurück. | She understands that the fight is over, and withdraws.
+$m5.mother.killed = Mit letzter Kraft legt sie sich schützend um ihre Eier. | With the last of her strength she curls up around her eggs to shield them.

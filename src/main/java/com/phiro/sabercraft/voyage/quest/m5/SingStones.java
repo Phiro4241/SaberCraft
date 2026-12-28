@@ -1,8 +1,10 @@
 package com.phiro.sabercraft.voyage.quest.m5;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Force;
+import com.phiro.sabercraft.voyage.Help;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -20,6 +22,24 @@ public final class SingStones {
 	private static final int BUSY = 22;
 
 	private SingStones() {
+	}
+
+	/** What there is to do: listen, play it, and end it. */
+	public static String words(VoyageSession s) {
+		if (s.has("m5.stones.open")) {
+			return "goal.m5.stones.open";
+		}
+
+		return s.has("m5.stones.first") ? "goal.m5.stones.last" : s.has("echo.m5.walk") ? "goal.m5.stones" : "goal.m5.stones.echo";
+	}
+
+	/** Where that is; which stone it is, one has to hear. */
+	public static @Nullable Vec3 goal(VoyageSession s) {
+		if (s.has("w.ruin.door1.open")) {
+			return Where.of("ruin.door1").at();
+		}
+
+		return s.has("m5.stones.first") || s.has("echo.m5.walk") ? null : Where.of("ruin.echo.1").at();
 	}
 
 	public static void enter(VoyageSession s) {
@@ -198,11 +218,19 @@ public final class SingStones {
 		}
 
 		if (s.has("m5.stones.first")) {
+			Help.think(s, "last", 700, "m5.think.last");
+
 			if (!s.timer("m5.stones.again") && !s.timer("m5.stones.busy") && s.near("ruin.stone.5", 14.0)) {
 				answer(s);
 			}
 
 			return;
+		}
+
+		if (s.has("echo.m5.walk")) {
+			Help.think(s, "stones" + s.count("help.m5.stones"), 700, "m5.think.stones.1", "m5.think.stones.2");
+		} else {
+			Help.think(s, "echo", 500, "m5.think.echo");
 		}
 
 		// Whoever has tried often enough sees which one it is.

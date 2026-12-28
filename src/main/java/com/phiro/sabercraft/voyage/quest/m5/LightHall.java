@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.quest.m5;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Force;
+import com.phiro.sabercraft.voyage.Help;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -17,6 +18,17 @@ public final class LightHall {
 	private static final Vec3[] MIRRORS = {new Vec3(742.5, 25.4, 316.5), new Vec3(742.5, 25.4, 331.5), new Vec3(760.5, 25.4, 331.5)};
 
 	private LightHall() {
+	}
+
+	/** What there is to do: turn them, one after the other, and go. */
+	public static String words(VoyageSession s) {
+		int lit = s.count("m5.mirrors");
+		return lit >= 3 ? "goal.m5.light.door" : lit == 2 && s.has("m5.light.tried") ? "goal.m5.light.push" : "goal.m5.light";
+	}
+
+	/** The next mirror, or the door once it is open. */
+	public static Vec3 goal(VoyageSession s) {
+		return s.count("m5.mirrors") >= 3 ? Where.of("ruin.door3").at() : MIRRORS[s.count("m5.mirrors")];
 	}
 
 	public static void enter(VoyageSession s) {
@@ -55,6 +67,7 @@ public final class LightHall {
 	}
 
 	private static void stuck(VoyageSession s) {
+		s.set("m5.light.tried");
 		s.unspot("m5.mirror.3");
 	}
 
@@ -90,6 +103,7 @@ public final class LightHall {
 		int lit = s.count("m5.mirrors");
 		int blocked = blocked(s, lit);
 		int dark = s.count("tmp.dark");
+		Help.think(s, words(s) + lit, 800, lit >= 3 ? "m5.think.light.door" : lit == 2 ? "m5.think.light.push" : "m5.think.light");
 
 		if (blocked > 0) {
 			s.count("tmp.clear", 0);

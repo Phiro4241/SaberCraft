@@ -104,6 +104,7 @@ public final class Mission5 {
 		// --- Down --------------------------------------------------------------------------------------------------------------------
 
 		quest.stage("winch")
+				.words(s -> s.has("m5.winch") ? "goal.m5.winch.kick" : "goal.m5.winch")
 				.at(s -> Where.map(646.4, 47.0, 306.6, 125.0F))
 				.goal(s -> s.has("m5.winch") ? Where.map(641.5, 48.0, 302.0, 0.0F).at() : null)
 				.enter(s -> {
@@ -126,6 +127,7 @@ public final class Mission5 {
 				.until("tmp.runs");
 
 		quest.stage("lift")
+				.words(s -> s.has("tmp.rides") ? "goal.m5.lift.ride" : "goal.m5.lift")
 				.at(s -> Where.map(648.5, 47.0, 304.6, -90.0F))
 				.goal(s -> s.has("tmp.rides") ? null : Where.map(652.0, 47.6, 302.0, 0.0F).at())
 				.held()
@@ -162,8 +164,9 @@ public final class Mission5 {
 		// --- The halls ----------------------------------------------------------------------------------------------------------------
 
 		quest.stage("stones")
+				.words(SingStones::words)
 				.at("ruin.gate.in")
-				.goal(s -> s.has("w.ruin.door1.open") ? Where.of("ruin.door1").at() : null)
+				.goal(SingStones::goal)
 				.held()
 				.hour(11.0, true)
 				.music("music.voyage_ruins")
@@ -185,6 +188,7 @@ public final class Mission5 {
 		quest.stage("trapped").empty().silent().held().film("m5.trapped");
 
 		quest.stage("hold")
+				.words(s -> s.has("m5.rusk.out") ? s.has("tmp.flung") || s.has("w.ruin.lintel.broken") ? "goal.m5.hold.rusk" : "goal.m5.hold.push" : "goal.m5.hold")
 				.at(s -> Where.map(734.4, 24.0, 255.4, 0.0F))
 				.goal("ruin.lintel")
 				.held()
@@ -193,8 +197,9 @@ public final class Mission5 {
 				.tick(Lintel::tick);
 
 		quest.stage("piers")
+				.words(Piers::words)
 				.at("ruin.lintel.beyond")
-				.goal(s -> s.has("m5.pier.3") ? Where.of("ruin.door2").at() : null)
+				.goal(Piers::goal)
 				.held()
 				.hour(13.0, true)
 				.music("music.voyage_ruins")
@@ -217,8 +222,9 @@ public final class Mission5 {
 				});
 
 		quest.stage("light")
+				.words(LightHall::words)
 				.at("ruin.hall3")
-				.goal(s -> s.count("m5.mirrors") >= 3 ? Where.of("ruin.door3").at() : null)
+				.goal(LightHall::goal)
 				.held()
 				.hour(14.0, true)
 				.music("music.voyage_ruins")

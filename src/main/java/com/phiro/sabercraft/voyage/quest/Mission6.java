@@ -116,7 +116,8 @@ public final class Mission6 {
 
 		quest.stage("house")
 				.at("house.hall")
-				.goal(s -> null)
+				.words(s -> "goal.m6.house." + Math.min(3, s.count("m6.things")))
+				.goal(House::next)
 				.held()
 				.hour(21.7, true)
 				.tide(0.7F)
@@ -132,7 +133,6 @@ public final class Mission6 {
 					}
 				})
 				.tick(House::tick)
-				.part("four", House::enough)
 				.until(House::enough);
 
 		quest.stage("box")
@@ -204,6 +204,7 @@ public final class Mission6 {
 				.tick(Truth::tick);
 
 		quest.stage("leap")
+				.words(s -> s.pos().y > 97.5 ? "goal.m6.leap.jump" : "goal.m6.leap")
 				.at(s -> Where.map(293.6, 94.0, 354.4, 0.0F))
 				.goal(s -> s.pos().y > 97.5 ? Roofs.top().at() : Where.of("house.attic").at())
 				.held()
@@ -218,6 +219,7 @@ public final class Mission6 {
 				.tick(Roofs::learns);
 
 		quest.stage("roofs")
+				.words(s -> s.has("tmp.walks") ? "goal.m6.roofs.walk" : "goal.m6.roofs")
 				.at(s -> Roofs.top())
 				.goal(s -> Roofs.next(s))
 				.held()
@@ -235,6 +237,7 @@ public final class Mission6 {
 		// --- The lamp -----------------------------------------------------------------------------------------------------------------
 
 		quest.stage("lamp")
+				.words(s -> s.has("m6.flask") ? "goal.m6.lamp.choose" : "goal.m6.lamp")
 				.at("oldquay.berth")
 				.goal(s -> s.has("m6.flask") ? null : s.actor("wenna") == null ? null : s.actor("wenna").pos())
 				.held()

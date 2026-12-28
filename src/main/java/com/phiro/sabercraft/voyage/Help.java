@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage;
 
+import java.util.function.Consumer;
 
 /**
  * Phase 34: somebody at the other end of the line who notices that it does not go on, and says something useful: first in general,
@@ -27,6 +28,15 @@ public final class Help {
 	 * @param lines    what is said, from vague to exact; none: there is nothing to say at this step
 	 */
 	public static void on(VoyageSession s, String step, int patience, String who, String... lines) {
+		waits(s, step, patience, key -> s.radio(who, key), lines);
+	}
+
+	/** The same where no radio reaches: it comes to their own mind. */
+	public static void think(VoyageSession s, String step, int patience, String... lines) {
+		waits(s, step, patience, key -> Finds.say(s, key), lines);
+	}
+
+	private static void waits(VoyageSession s, String step, int patience, Consumer<String> says, String... lines) {
 		Help help = s.data(Help.class, Help::new);
 
 		if (!help.about.equals(step)) {
@@ -41,7 +51,7 @@ public final class Help {
 
 		if (++help.idle >= patience * (1 + Math.max(0, help.level - lines.length + 1))) {
 			help.idle = 0;
-			s.radio(who, lines[Math.min(help.level, lines.length - 1)]);
+			says.accept(lines[Math.min(help.level, lines.length - 1)]);
 			help.level++;
 		}
 	}
