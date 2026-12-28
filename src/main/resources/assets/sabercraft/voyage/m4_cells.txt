@@ -177,7 +177,7 @@ elin: Man muss drüberspringen. | You have to jump over it.
 elin: Jetzt kannst du aufmachen. | You can open it now.
 -> END
 @wrong
-~: Stille. Dann gehen die kleinen Schritte wieder auf und ab, als wärst du nicht da. <<set m4.door.tried>> | Silence. Then the small steps go up and down again, as if you weren't there.
+~: Stille. Dann gehen die kleinen Schritte wieder auf und ab, als wärst du nicht da. <<set m4.door.tried; do m4.steps.wrong>> | Silence. Then the small steps go up and down again, as if you weren't there.
 
 $m4.room.1 = Die Schuhe hab ich schon an. | I've already got my shoes on.
 $m4.room.2 = Seit Dienstag. | Since Tuesday.

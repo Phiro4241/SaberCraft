@@ -11,10 +11,11 @@ look at 377.5 110 112.5; until m4.saw.gate 6; wait 80
 quit; wait 40; again; expect at:m4.watch
 at 371.0 135 85.0 -42 10; wait 5; use m4.glass; wait 10
 look at 368.8 107 136.5; until m4.saw.cliff 6; wait 80
-look at 388.9 106 79.6; until m4.saw.power 6; wait 80
-look at 413.5 126.4 92.5; until m4.saw.mess 6
+look at 388 109 75.5; until m4.saw.power 6; wait 80
+look at 396 107 78.5; until m4.saw.shed 6; wait 80
+look at 416.5 125 91; until m4.saw.mess 6; wait 200; shot m4_enough; use m4.glass.down
 until at:m4.plan 10
-heard 10; shot m4_plan; through 1 1 1 2 1 1
+heard 10; shot m4_plan; through 1 1 1 2 1 1; shot m4_planned
 until at:m4.out 10
 wait 20; by m31 2.4 0; talk m31; through 1 1; expect m4.crane.ready
 wait 10; tp fort.crate -1.8 0 0; look fort.crate; shot m4_crate; use m4.crate
@@ -70,3 +71,4 @@ wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; shot m4_home; talk
 until done:m4 20
 expect c2.hale.saved, !c2.hale.left, c2.prisoners=5
 until at:m5.morning 20
+jumps

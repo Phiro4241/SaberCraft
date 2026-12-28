@@ -14,7 +14,9 @@ import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.quest.m4.Cells;
 import com.phiro.sabercraft.voyage.quest.m4.Films4;
 import com.phiro.sabercraft.voyage.quest.m4.Garrison;
+import com.phiro.sabercraft.voyage.quest.m4.Help;
 import com.phiro.sabercraft.voyage.quest.m4.Home;
+import com.phiro.sabercraft.voyage.quest.m4.Route;
 import com.phiro.sabercraft.voyage.quest.m4.Watch;
 import com.phiro.sabercraft.voyage.quest.m4.Ways;
 import com.phiro.sabercraft.voyage.quest.m4.Yard;
@@ -86,19 +88,16 @@ public final class Mission4 {
 				.hour(DUSK, true).weather(0.2F)
 				.music("music.voyage_fort")
 				.goal(s -> Watch.PLACE.at())
+				.words(Watch::words)
 				.enter(s -> {
-					Garrison.outside(s);
-					Garrison.yard(s);
+					Watch.begin(s);
 					hale(s);
-					Actor stroud = s.cast("stroud", "fort.yard.boss").act("lookout");
-					stroud.attentive = false;
-					Watch.lies(s);
 				})
 				.use("m4.glass", Watch::take)
 				.part("ways", Watch::ways)
 				.part("weak", Watch::weak)
 				.tick(Watch::tick)
-				.leave(Watch::down)
+				.leave(Watch::over)
 				.until(Watch::enough);
 
 		quest.stage("plan")
@@ -112,8 +111,7 @@ public final class Mission4 {
 					hale(s);
 
 					if (!s.restored()) {
-						s.bark("hale", "m4.look.enough");
-						s.after(44, () -> s.talk("m4.plan", "hale"));
+						s.after(20, () -> s.talk("m4.plan", "hale"));
 					}
 				})
 				.talk("hale", "m4.plan")
@@ -126,6 +124,7 @@ public final class Mission4 {
 				.hour(19.0, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal(Ways::nearest)
+				.words(s -> s.has("m4.crane.ready") ? "crate" : "pick")
 				.enter(s -> {
 					Garrison.outside(s);
 					Ways.droids(s);
@@ -140,10 +139,16 @@ public final class Mission4 {
 				.talk("r2v7", s -> s.has("m4.crane.ready") ? null : "m4.crane")
 				.talk("hale", s -> s.has("m4.bound") ? null : "m4.walk")
 				.use("m4.crate", s -> s.go(ID, "lift"))
-				.part("crane", "m4.way.crane")
-				.part("cliff", "m4.way.cliff")
-				.part("gate", "m4.way.walk")
+				.part("crane", s -> s.has("m4.way.crane"), s -> !s.has("m4.crane.ready"))
+				.part("cliff", s -> s.has("m4.way.cliff"), s -> !s.has("m4.crane.ready"))
+				.part("gate", s -> s.has("m4.way.walk"), s -> !s.has("m4.crane.ready"))
 				.tick(s -> {
+					if (s.has("m4.crane.ready")) {
+						Help.on(s, "crate", 700, "kestrel", "m4.help.crate");
+					} else {
+						Help.on(s, "out", 900, "kestrel", "m4.help.out.1", "m4.help.out.2");
+					}
+
 					if (s.has("m4.crane.ready") && s.spot("m4.crate") == null) {
 						s.spot("m4.crate", Where.of("fort.crate").at().add(0.0, 0.9, 0.0)).radius(1.5F);
 					}
@@ -177,6 +182,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
+				.goal(Ways::along)
 				.enter(s -> {
 					Garrison.outside(s);
 					Ways.path(s);
@@ -270,7 +276,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.5, true).weather(0.3F)
 				.music("music.voyage_fort")
-				.goal("fort.cells")
+				.goal(Ways::toCells)
 				.enter(s -> {
 					Garrison.yard(s);
 					Garrison.under(s, true);
@@ -282,9 +288,21 @@ public final class Mission4 {
 				.use("m4.stew", Cells::stew).use("m4.log", Cells::log).use("m4.lists", Cells::lists).use("m4.lists.burn", Cells::burn)
 				.use("m4.pebbles", Cells::pebbles).use("m4.power", Cells::power).use("m4.shed", Cells::shed)
 				.use("m4.code", s -> s.talk("m4.code"))
+				// (Only what was seen from the wreck: none of it has to be done.)
+				.words(s -> List.of("power", "mess", "shed", "captain").stream().anyMatch(id -> Watch.knows(s, id)) ? "more" : "only")
+				.part("power", s -> s.has("m4.power"), s -> Watch.knows(s, "power"))
+				.part("mess", s -> s.has("m4.stew"), s -> Watch.knows(s, "mess"))
+				.part("shed", s -> s.has("m4.shed"), s -> Watch.knows(s, "shed"))
+				.part("captain", s -> s.has("m4.log"), s -> Watch.knows(s, "captain"))
 				.tick(s -> {
 					Garrison.answer(s);
 					chatter(s);
+
+					if (s.pos().y > 104.5) {
+						Help.on(s, "house", 1500, "kestrel", "m4.help.house.1", "m4.help.house.2");
+					} else {
+						Help.on(s, "vaults", 1100, "kestrel", "m4.help.vaults");
+					}
 				})
 				.until(s -> s.zone("in.fort.").startsWith("in.fort.cells"));
 
@@ -293,7 +311,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.6, true).weather(0.3F)
 				.music("music.voyage_fort")
-				.goal(s -> Where.of(s.has("m4.code") ? "fort.elin.door" : "fort.switch.cells").at())
+				.goal(s -> Route.to(s, Where.of(s.has("m4.code") ? "fort.elin.door" : "fort.switch.cells").at()))
 				.enter(s -> {
 					Garrison.yard(s);
 					Garrison.under(s, !s.has("m4.way.walk"));
@@ -332,7 +350,18 @@ public final class Mission4 {
 				.talk("elin", s -> s.has("w.fort.elin.open") && !s.has("m4.elin.goes") ? "m4.elin" : null)
 				.part("code", "m4.code")
 				.part("elin", "m4.elin.goes")
-				.tick(Garrison::answer)
+				.part("others", Cells::empty, s -> s.has("m4.code"))
+				.tick(s -> {
+					Garrison.answer(s);
+
+					if (!s.has("m4.code")) {
+						Help.on(s, "code", 700, "kestrel", "m4.help.code.1", "m4.help.code.2");
+					} else if (!s.has("m4.elin.trust")) {
+						Help.on(s, "door" + s.count("c2.prisoners"), 900, "kestrel", "m4.help.door");
+					} else {
+						Help.on(s, "open", 500, "kestrel", "m4.help.open");
+					}
+				})
 				.until("m4.elin.goes");
 
 		quest.stage("up")
@@ -340,7 +369,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.8, true).weather(0.3F)
 				.music("music.voyage_fort")
-				.goal("fort.cells.stair")
+				.goal(s -> Route.to(s, Where.of("fort.cells.stair").at()))
 				.enter(s -> {
 					Garrison.yard(s);
 					Garrison.under(s, true);
@@ -349,9 +378,11 @@ public final class Mission4 {
 					s.show("fort.elin.open", true);
 					Cells.elinGoes(s);
 				})
-				.use("m4.lists", Cells::lists).use("m4.pebbles", Cells::pebbles)
+				.use("m4.stew", Cells::stew).use("m4.log", Cells::log).use("m4.lists", Cells::lists).use("m4.lists.burn", Cells::burn)
+				.use("m4.pebbles", Cells::pebbles).use("m4.power", Cells::power).use("m4.shed", Cells::shed)
 				.tick(s -> {
 					Cells.hears(s);
+					Help.on(s, "up", 1100, "kestrel", "m4.help.up");
 
 					if (s.pos().y > 102.5 && s.every("m4.steps", 100000)) {
 						s.bark("elin", "m4.up.1");
@@ -367,21 +398,16 @@ public final class Mission4 {
 				.hour(DARK, true).weather(0.3F)
 				.goal("@stroud")
 				.enter(s -> {
-					Yard.shut(s);
-					Garrison.gone(s);
-
 					if (s.has("m4.stroud.talked")) {
+						Yard.shut(s);
+						Garrison.gone(s);
 						Yard.alarm(s);
 						Yard.behindGlass(s);
 						Yard.fight(s, 1);
 					} else {
-						Yard.behindGlass(s);
-						s.cast("elin", Yard.STAIR.step(-0.9, 0.0, 0.1));
-						// (Behind the gate still: he comes in the film.)
-						s.cast("stroud", Where.map(386.0, 106.0, 112.4, -90.0F));
+						// (Who stands where in it is seen to behind the black: nobody vanishes before one's eyes.)
 						s.film("m4.alarm", after -> {
 							Yard.alarm(after);
-							after.cast("stroud", Yard.CAPTAIN);
 							after.talk("m4.stroud", () -> Yard.fight(after, 1), "stroud", "elin");
 						});
 					}
@@ -412,6 +438,7 @@ public final class Mission4 {
 				.enter(s -> {
 					Yard.alarm(s);
 					Yard.behindGlass(s);
+					Yard.retreat(s);
 					Yard.kneels(s);
 				})
 				.talk("stroud", "m4.after")
@@ -422,6 +449,10 @@ public final class Mission4 {
 				.held().armed()
 				.hour(DARK, true).weather(0.3F)
 				.music("music.voyage_fight_1")
+				.goal(Yard::where)
+				.words(s -> !s.has("tmp.up") ? "choose" : s.has("tmp.asked") ? "lever" : "guards")
+				.part("go", s -> false, s -> !s.has("tmp.up"))
+				.part("hale", s -> false, s -> !s.has("tmp.up"))
 				.enter(Yard::gate)
 				.use("m4.lever", Yard::lever)
 				.tick(Yard::holding)

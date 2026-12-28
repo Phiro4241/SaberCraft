@@ -36,7 +36,10 @@ public final class Cells {
 		Hooks.on("m4.code.wrong", s -> {
 			s.sound("voyage.game_bad", s.pos(), 0.8F, 0.8F);
 			Fights.noise(s, s.pos(), 12.0);
+			s.asQuest("m4", () -> s.after(50, () -> s.radio("kestrel", "m4.help.code.2")));
 		});
+		// (She asks again; whoever has forgotten what he said on the wreck is told once more.)
+		Hooks.on("m4.steps.wrong", s -> s.asQuest("m4", () -> s.after(80, () -> s.radio("kestrel", "m4.help.steps"))));
 
 		for (Cell cell : CELLS) {
 			Hooks.on("m4.free." + cell.id, s -> free(s, cell));
@@ -59,7 +62,7 @@ public final class Cells {
 					waits(s, cell, i);
 				} else {
 					Actor actor = put(s, who, in.plus(i * 0.9, 0.0, i * 0.4));
-					actor.pose(who.equals("till") || who.equals("brook") ? Actor.Pose.STAND : Actor.Pose.SIT);
+					actor.pose(who.equals("till") || who.equals("brook") ? Actor.Pose.STAND : Actor.Pose.GROUND);
 					actor.act(who.equals("pell") ? "eat" : who.equals("wim") ? "sleep" : who.equals("jesk") ? "think" : "talk");
 				}
 			}
@@ -191,6 +194,11 @@ public final class Cells {
 				});
 			}
 		}
+	}
+
+	/** Whether everybody is out who can be let out. */
+	public static boolean empty(VoyageSession s) {
+		return CELLS.stream().allMatch(cell -> s.has("m4.freed." + cell.id));
 	}
 
 	public static boolean any(VoyageSession s) {

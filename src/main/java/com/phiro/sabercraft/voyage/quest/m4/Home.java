@@ -104,7 +104,18 @@ public final class Home {
 		Companions.fights(s, "elin", false);
 		Fights.attack(Garrison.man(s, "h.wall.1", "storm", "hunt", "fort.wall.3"));
 		Fights.attack(Garrison.man(s, "h.wall.2", "storm", "hunt", "fort.wall.4"));
-		s.after(120, () -> Fights.wave(s, "hunt2", "storm", s.has("m4.stew") ? 2 : 3, "fort.crane", "fort.patrol.c.2"));
+		boolean droids = !s.has("m4.shed");
+		s.after(120, () -> {
+			Fights.wave(s, "hunt2", "storm", (s.has("m4.stew") ? 2 : 3) - (droids ? 1 : 0), "fort.crane", "fort.patrol.c.2");
+
+			// (What sleeps in the shed comes along, if nobody has bolted it.)
+			if (droids) {
+				Fights.attack(Garrison.man(s, "h.probe", "probe", "hunt", "fort.crane"));
+				s.after(30, () -> s.bark("elin", "m4.run.probe"));
+			} else {
+				s.after(100, () -> s.radio("kestrel", "m4.run.shed"));
+			}
+		});
 
 		if (s.has("ch1.opt.prisoner") || s.has("c2.tamsin")) {
 			s.after(60, () -> s.radio("tamsin", "m4.run.tamsin"));

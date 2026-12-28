@@ -292,11 +292,13 @@ final class FortTower {
 	/** The flight from the yard's level down to the cells' corridor (laid again after the corridor is cut). */
 	static void cellStair(Canvas c) {
 		for (int z = 104; z <= 110; z++) {
-			int y = 106 - (z - 103);
+			// (The highest step is level with the yard, the lowest one stands on the corridor's floor: nobody has to jump.)
+			int y = 210 - z;
 
 			for (int x = 422; x <= 423; x++) {
+				c.set(x, y - 2, z, OsmaraBlocks.QUAY_BLOCK);
 				c.set(x, y - 1, z, OsmaraBlocks.QUAY.stairs(Direction.NORTH));
-				c.clear(x, y, z, x, Math.max(y + 3, Math.min(109, y + 6)), z);
+				c.clear(x, y, z, x, Math.max(y + 2, Math.min(109, y + 5)), z);
 			}
 		}
 	}

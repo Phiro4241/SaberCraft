@@ -26,6 +26,10 @@ public final class Ways {
 
 	/** The marker while none is chosen: whichever way begins nearest. */
 	public static Vec3 nearest(VoyageSession s) {
+		if (s.has("m4.crane.ready")) {
+			return Where.of("fort.crate").at().add(0.0, 1.6, 0.0);
+		}
+
 		Vec3 best = null;
 
 		for (String way : new String[] {"fort.crane", "fort.cliff", "fort.road"}) {
@@ -37,6 +41,18 @@ public final class Ways {
 		}
 
 		return best;
+	}
+
+	/** The marker on the path: along under the wall to the cave, to the grating there, through it. */
+	public static Vec3 along(VoyageSession s) {
+		Vec3 pos = s.pos();
+		String next = pos.y > 98.0 && pos.x < 394.0 ? "fort.cliff.2" : pos.y > 98.0 ? "fort.cliff.3" : pos.x < 418.0 && pos.z > 126.0 ? "fort.cliff.4" : s.has("w.open.fort.grate") ? "fort.grate.in" : "fort.grate";
+		return next.equals("fort.grate.in") ? Route.to(s, Where.of(next).at()) : Where.of(next).at().add(0.0, 1.4, 0.0);
+	}
+
+	/** The marker in the house: the stair down behind the yard, or the corridor of the cells for whoever is under the ground already. */
+	public static Vec3 toCells(VoyageSession s) {
+		return Route.to(s, Where.of("fort.cells").at());
 	}
 
 	// --- The crane -----------------------------------------------------------------------------------------------

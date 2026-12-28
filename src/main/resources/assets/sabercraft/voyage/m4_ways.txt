@@ -154,4 +154,4 @@ $m4.guard.2 = Gegen wen? Gegen die Möwen? | Against who? The gulls?
 $m4.guard.3 = Der Captain sagt, morgen früh sind alle Knöpfe zu. Hoher Besuch. | Captain says every button shut tomorrow morning. Important visitors.
 $m4.guard.4 = Wegen einem Kind? | For one kid?
 $m4.guard.5 = Wegen einem Kind. | For one kid.
-$fail.m4.stray = So geht kein Gefangener. | No prisoner walks like that.
+$fail.m4.stray = Zu weit weg von Hale. So geht kein Gefangener. | Too far from Hale. No prisoner walks like that.

@@ -1,7 +1,7 @@
 # The fourth mission by the path under the wall; nobody is let out but the one it is about, and one goes when one is told to.
 quick window
 easy
-enter m4.watch c2.hale.cold,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,m4.saw.crane,m4.saw.gate,m4.saw.cliff,m4.saw.wall,m4.saw.pad
+enter m4.watch c2.hale.cold,falcon.landed,has.lamp,has.speeder,skill.echo,skill.push,m4.saw.crane,m4.saw.gate,m4.saw.cliff,m4.saw.wall,m4.saw.pad,m4.saw.shed
 until at:m4.plan 10
 heard 10; through 2 1 1 1 1
 until at:m4.out 10
@@ -47,3 +47,4 @@ heard 20; through 2
 wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; talk kestrel; through 2 1 1
 until done:m4 20
 expect c2.hale.left, !c2.hale.saved
+jumps

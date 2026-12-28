@@ -50,3 +50,4 @@ until at:m4.home 20
 heard 20; through 1
 wait 30; skip; until at:m4.night 10; wait 10; by kestrel 2 0; talk kestrel; through 1 1 1
 until done:m4 20
+jumps
