@@ -183,13 +183,13 @@ rorrak: Hrrnn. | Hrrnn.
 rorrak: ... | ...
 
 == r.rorrak.after8
-[done:m8, !done:m10] <<about rorrak 6>>
-~: Sein Fell ist an einer Seite versengt. Er trägt zwei Balken. Auf dem oberen sitzen drei Kinder. | His fur is singed on one side. He is carrying two beams. Three children are sitting on the upper one. <<does rorrak beam:beam>>
+[done:m8, !done:m10] <<about rorrak 6 at:town.quay>>
+~: Sein Fell ist an einer Seite versengt. Er trägt zwei Balken. Auf dem oberen sitzen drei Kinder. | His fur is singed on one side. He is carrying two beams. Three children are sitting on the upper one. <<does rorrak shoulder:timber>>
 rorrak: Wrruh! | Wrruh!
 ~: „Das heißt: noch mal!“, ruft eines der Kinder. „Er kann schon zwei Wörter!“ | "That means: again!" one of the children shouts. "He knows two words already!" <<does rorrak look@up>>
 * Wie heißt das zweite? | What's the second one?
 * Tut es weh? | Does it hurt? -> hurt
-~: Alle drei Kinder brüllen gleichzeitig. Irgendwo fällt etwas um. Rorrak strahlt. | All three children roar at once. Somewhere something falls over. Rorrak beams. <<does rorrak roar*1.8, smile>>
+~: Alle drei Kinder brüllen gleichzeitig. Irgendwo fällt etwas um. Rorrak strahlt. | All three children roar at once. Somewhere something falls over. Rorrak beams. <<does rorrak smile*2.6; does rorrak.kid.* raisearm*1.6, laugh*1.2>>
 -> END
 @hurt
 ~: Er zeigt auf die versengte Stelle, dann auf die Kinder, dann zuckt er mit den Schultern. Die Balken zucken mit, die Kinder kreischen vor Glück. | He points at the singed patch, then at the children, then he shrugs. The beams shrug too, and the children shriek with joy. <<does rorrak point@aside*1.2, shrug>>

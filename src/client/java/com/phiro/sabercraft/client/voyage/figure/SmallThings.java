@@ -111,6 +111,9 @@ final class SmallThings {
 		// --- Longer ones
 		to.add("board", Things.Hold.LOAD, 2, t -> t.mid().tint(0xA97C4A).tile(PeopleTiles.WOOD).box(-0.42, -0.02, -0.07, 0.42, 0.015, 0.11));
 		to.add("plank", Things.Hold.SHOULDER, 0, t -> t.mid().tint(0xA97C4A).tile(PeopleTiles.WOOD).box(-0.07, -0.02, -0.7, 0.07, 0.02, 0.8));
+		// (Two squared beams, one on the other.)
+		to.add("timber", Things.Hold.SHOULDER, 0, t -> t.mid().tint(0x9A7450).tile(PeopleTiles.WOOD).box(-0.09, -0.02, -1.0, 0.08, 0.13, 1.1).tint(0xB08A5E).box(-0.085, 0.133, -0.92, 0.075, 0.28, 1.2));
+		// (A lamp for the hand, which shines ahead; no piece of wood.)
 		to.add("beam", fore, 0, t -> {
 			t.mid().tint(0x3C4246).tile(PeopleTiles.METAL).box(-0.024, -0.024, -0.08, 0.026, 0.024, 0.09);
 			t.all().glow(0).tint(0xFFF0C8).plain().box(-0.02, -0.02, 0.09, 0.022, 0.02, 0.094);

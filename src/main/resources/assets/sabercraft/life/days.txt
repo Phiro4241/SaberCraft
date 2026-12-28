@@ -2,6 +2,7 @@
 #
 #   = who [condition] home:<place> speed:1.35 look:<another look>
 #   = key [condition] home:<place> look:<look> lies:90          (no person: a thing that lies there, turned on its side so far)
+#   = key [condition] on:<who>:<what>@right,up,ahead,turn look:<look>      (sits on what that one carries, as long as all its stops say ~carry:<what>)
 #   HOUR [condition] stop | stop | stop
 #   | stop | stop                                 (goes on with the line before)
 #
@@ -240,13 +241,19 @@
 9 @320.1,80,205.9,90 ~carry:crate repair:wrench+hammer:hammer 50-80 | town.dock.fuel ~carry:crate stretch+count 30-50 | @315.5,80,226,-90 repair:wrench 40-60 | town.dock.cargo ~carry:crate count 15-20
 9.1 [done:m3, !done:m4] town.workshop.speeder+0.7,-0.7,90 scrub:brush+think 120-200 | @320.1,80,205.9,90 repair:wrench 40-60
 9.1 [done:m10] @313.1,80,221.2,90 !ground think+hum+lookout 160-240 | town.dock.fuel ~carry:crate stretch+count 30-50
+9.2 [done:m8, !done:m10] town.quay.plaza ~carry:timber carry:timber 40-60 | town.quay.south ~carry:timber carry:timber 40-60 | town.quay.north ~carry:timber carry:timber 40-60
 13 falcon:galley eat:bread+drink:mug 40-60
 14 @320.1,80,205.9,90 repair:wrench+weld:welder 60-90 | @341.2,80,207.4,-180 repair:wrench+think 40-60 | falcon:engine.drive repair:wrench 50-80
 14.1 [done:m3, !done:m4] town.workshop.speeder+0.7,-0.7,90 scrub:brush+think 120-200 | @341.2,80,207.4,-180 repair:wrench+think 40-60
 14.1 [done:m10] @313.1,80,221.2,90 !ground think+hum+lookout 160-240 | @341.2,80,207.4,-180 repair:wrench+think 40-60
+14.2 [done:m8, !done:m10] town.quay.north ~carry:timber carry:timber 40-60 | town.quay.plaza ~carry:timber carry:timber 40-60 | town.quay.south ~carry:timber carry:timber 40-60
 19 town.cantina.table2.seat eat:bread+drink:mug+laugh 90-140
 21.6 falcon:engine tinker:tool 40-60 | falcon:couch.1 think+hum 60-90
 23 falcon:couch.1 sleep 200-300
+
+= rorrak.kid.1 [done:m8, !done:m10] on:rorrak:timber@0.4,1.6,-0.5,90 look:child:3
+= rorrak.kid.2 [done:m8, !done:m10] on:rorrak:timber@0.4,1.6,0.62,90 look:child:8
+= rorrak.kid.3 [done:m8, !done:m10] on:rorrak:timber@0.4,1.6,1.1,90 look:child:1
 
 = mira [!done:m1] home:falcon:hold
 0 falcon:hold

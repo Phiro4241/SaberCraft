@@ -18,7 +18,7 @@ final class Speech {
 	private static final Object[][] CROWD = {
 			{"docker:4", 331.4, 262.9, "harpoon"}, {"woman:6", 331.8, 266.6, ""}, {"fisher:4", 330.3, 265.4, "rod"}, {"old:7", 330.0, 263.7, "basket"},
 			{"man:3", 329.0, 262.6, ""}, {"woman:5", 328.9, 266.8, "broom"}, {"farmer:5", 327.8, 264.6, ""}, {"child:4", 332.8, 266.9, "doll"},
-			{"docker:7", 326.9, 263.0, ""}, {"old:9", 326.6, 266.2, ""}, {"woman:9", 325.6, 264.3, "lantern"}};
+			{"docker:7", 326.9, 263.0, ""}, {"old:9", 326.6, 266.2, ""}, {"woman:9", 326.3, 264.5, "lantern"}};
 
 	private Speech() {
 	}
@@ -63,22 +63,22 @@ final class Speech {
 		box.scale = 0.8F;
 		stands(s, "sefa", 336.8, 262.2, "book", "");
 		stands(s, "marl", 335.6, 262.3, "", "crossed");
-		stands(s, "dax", 334.4, 266.9, "", "hips");
-		stands(s, "rorrak", 332.6, 268.0, "", "");
+		stands(s, "dax", 334.3, 266.4, "", "hips");
+		stands(s, "rorrak", 332.6, 267.4, "", "");
 		stands(s, "mira", 336.2, 267.4, "", "");
 		stands(s, "juna", 333.2, 262.0, "wrench", "");
 		stands(s, "ansa", 334.6, 263.2, "", "crossed");
 		stands(s, "kestrel", 331.2, 262.0, "", "crossed");
-		stands(s, "bo", 337.0, 261.4, "", "");
+		stands(s, "bo", 337.75, 262.0, "", "");
 		stands(s, "wenna", 338.0, 267.8, "", "listen");
 		Crew.elin(s);
 
 		if (s.has("c2.hale.saved")) {
-			stands(s, "hale", 340.4, 268.2, "", "");
+			stands(s, "hale", 341.6, 268.0, "", "");
 		}
 
 		if (Afternoon.tamsin(s)) {
-			stands(s, "tamsin", 330.4, 268.0, "rope", "");
+			stands(s, "tamsin", 330.4, 267.5, "rope", "");
 		}
 
 		if (s.has("c2.gate")) {

@@ -56,10 +56,10 @@ final class Darkness {
 
 	// --- The ring ------------------------------------------------------------------------------------------------------
 
-	private static Where place(int i) {
+	private static Where place(double i, double wide) {
 		double angle = Math.PI * 2.0 * i / RING.length + 0.2;
-		double x = MIDDLE.x + Math.cos(angle) * WIDE;
-		double z = MIDDLE.z + Math.sin(angle) * WIDE;
+		double x = MIDDLE.x + Math.cos(angle) * wide;
+		double z = MIDDLE.z + Math.sin(angle) * wide;
 		return Where.map(x, 87.0, z, Where.look(MIDDLE, new Vec3(x, 87.0, z)));
 	}
 
@@ -72,9 +72,23 @@ final class Darkness {
 		Lamps.fill(s, 0.0F);
 
 		for (int i = 0; i < RING.length; i++) {
-			Actor one = Town.thing(s, "m8.ring." + i, RING[i][0], place(i));
+			Actor one = Town.thing(s, "m8.ring." + i, RING[i][0], place(i, WIDE));
 			one.hold(RING[i][1]);
 			one.act(RING[i][0].startsWith("child") ? "cower" : "");
+		}
+
+		// (Those who fought here a moment ago stand a step before the others, in the gaps between them.)
+		int more = 0;
+
+		for (Actor one : List.copyOf(s.actors())) {
+			if (one.side == Actor.Side.FRIEND && !one.quest.equals(Afternoon.ID) && Where.PLANET.equals(one.place) && one.distance(MIDDLE) < 4.6) {
+				Where gap = place(more++ * 2 + 0.5, WIDE + 1.1);
+				one.at(gap);
+
+				if (one.brain instanceof com.phiro.sabercraft.voyage.fight.Foe foe) {
+					foe.post(gap.at(), gap.yaw());
+				}
+			}
 		}
 
 		if (s.has("c2.denn.free")) {

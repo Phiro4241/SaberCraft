@@ -189,6 +189,7 @@ public final class Gestures {
 				blow 1.7 once > .4 F=sip+0/-.04/.06 o1 head=4 > .7 F=sip+0/-.04/.06 o1 back=7 mouth=1 head=6 > 1.1 F=sip+0/-.04/.06 o1 back=7 mouth=1 head=6
 				peer 2.2 hold,thing > .45 F=near+-.05/.22/.02 head=8 back=6 brow=-.5 look=.4
 				beam 2.4 hold,thing > .45 F=ahead look=1
+				shoulder 3.0 hold,thing > .5 back=2 look=.6
 				unhelm 1.9 once,thing > 0 gone > .45 B=temples o.6 head=6 > .8 B=temples+.01/.22/.06 o.6 take > 1.4 B=load o.6
 				puton 1.8 once,thing > .5 B=temples+.01/.22/.06 o.6 > .95 B=temples o.6 head=5 gone > 1.4 B=temples+0/-.06/0 o.6 head=-3
 				turnhelmet 2.8 hold,thing > .45 B=load+0/.08/0~y,.012,.7 o.6 head=17 look=.4

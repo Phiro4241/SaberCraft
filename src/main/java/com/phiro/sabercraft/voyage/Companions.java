@@ -92,7 +92,7 @@ public final class Companions implements Feature {
 
 		FoeKind kind = FoeKind.of(KINDS.getOrDefault(key, "friend"));
 		actor.stop();
-		actor.health(kind.health()).side(Actor.Side.FRIEND);
+		actor.rise().health(kind.health()).side(Actor.Side.FRIEND);
 		actor.attentive = false;
 
 		if (actor.held.isEmpty()) {

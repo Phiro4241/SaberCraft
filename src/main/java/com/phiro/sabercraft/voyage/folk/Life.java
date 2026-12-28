@@ -26,6 +26,8 @@ public final class Life {
 	final Map<String, Soul> souls = new LinkedHashMap<>();
 	/** Who has which place. (Asked by where it is, not by its name: one bench has several names.) */
 	private final Map<Soul, Place> taken = new HashMap<>();
+	/** Those who sit on what somebody carries. */
+	private final Map<String, Day.On> riders = new HashMap<>();
 	/** So near to each other two places (or a place and somebody who stands there) are the same one. */
 	private static final double ROOM = 0.6;
 	/** The same for two who both stand. */
@@ -116,8 +118,13 @@ public final class Life {
 		Soul soul = this.souls.get(who);
 		Actor actor = s.actor(who);
 
-		if (Day.thing(who)) {
-			this.lay(s, who, day, actor, now);
+		if (Day.still(who)) {
+			if (day != null && day.on() != null || actor != null && this.riders.containsKey(who)) {
+				this.seat(s, who, day, actor, now);
+			} else {
+				this.lay(s, who, day, actor, now);
+			}
+
 			return;
 		}
 
@@ -220,6 +227,63 @@ public final class Life {
 		}
 	}
 
+	/** Somebody small on a beam another one carries: up there while that one has it on the shoulder, let down when they put it away. */
+	private void seat(VoyageSession s, String who, @Nullable Day day, @Nullable Actor there, boolean now) {
+		Day.On on = day == null ? null : day.on();
+		Soul under = on == null ? null : this.souls.get(on.who());
+		boolean up = under != null && !under.lent && !under.a.hidden && under.entry != null
+				&& under.entry.stops().stream().allMatch(stop -> stop.gait().held().equals(on.held()));
+
+		if (up && there == null) {
+			if (now || this.unseen(s, under.a.where())) {
+				Actor rider = new Actor(who, day.look(), under.a.where());
+				rider.height = 1.2F;
+				rider.radius = 0.25F;
+				rider.scale = 0.74F;
+				rider.pose = Actor.Pose.SIT;
+				rider.attentive = false;
+				s.add(rider);
+				rider.quest = "";
+				this.riders.put(who, on);
+				this.ride(s);
+			}
+		} else if (!up && there != null) {
+			if (now || this.unseen(s, there.where())) {
+				this.riders.remove(who);
+				s.remove(there);
+			} else if (there.pose == Actor.Pose.SIT) {
+				// (Down on their own feet, beside who carried them.)
+				double floor = s.ways(there.place).floor(there.x, there.y, there.z, 3.0);
+				there.at(new Where(there.place, new Vec3(there.x, Double.isNaN(floor) ? under == null ? there.y : under.a.y : floor, there.z), there.yaw));
+				there.pose(Actor.Pose.STAND).act("");
+			}
+		}
+	}
+
+	/** Keeps those who are carried where they sit. */
+	private void ride(VoyageSession s) {
+		for (Map.Entry<String, Day.On> entry : this.riders.entrySet()) {
+			Actor rider = s.actor(entry.getKey());
+			Day.On on = entry.getValue();
+			Actor under = s.actor(on.who());
+
+			if (rider == null || under == null || rider.pose != Actor.Pose.SIT) {
+				continue;
+			}
+
+			Where at = under.where().step(-on.right(), on.up(), on.ahead());
+			rider.x = at.at().x;
+			rider.y = at.at().y;
+			rider.z = at.at().z;
+			rider.yaw = under.yaw + on.turn();
+			rider.headYaw = rider.yaw;
+
+			if ((s.time() + rider.id * 37) % 130 == 0) {
+				rider.act(new String[] {"laugh", "wave", "", "point"}[s.random.nextInt(4)]);
+			}
+		}
+	}
+
 	private @Nullable Stop first(VoyageSession s, Day.Entry entry, String who) {
 		int from = Math.floorMod(who.hashCode() + (int) (s.hour() * 3.0), entry.stops().size());
 
@@ -307,6 +371,11 @@ public final class Life {
 
 	/** Where one can stand a step beside that place, or null: nowhere (or nobody is there to see it). */
 	private @Nullable Place beside(VoyageSession s, Soul soul, Place at) {
+		return this.beside(s, soul, at, false);
+	}
+
+	/** {@code near}: only what lies on the same side of walls and railings. */
+	private @Nullable Place beside(VoyageSession s, Soul soul, Place at, boolean near) {
 		Vec3 from = at.at();
 		String place = at.where().place();
 		Ways ways = s.ways(place);
@@ -321,13 +390,32 @@ public final class Life {
 				double z = from.z + Math.sin(i * Math.PI / 4.0) * far;
 				double floor = ways.floor(x, from.y, z, 0.3);
 
-				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z)) {
+				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z)
+						&& (!near || ways.straight(from, new Vec3(x, floor, z)))) {
 					return new Place(at.name() + " beside", new Where(place, new Vec3(x, floor, z), at.where().yaw()), Place.Kind.STAND);
 				}
 			}
 		}
 
 		return null;
+	}
+
+	/** Whoever comes to a place where others crouch or stand already goes a step aside; false: there is room, or none anywhere. */
+	boolean apart(VoyageSession s, Soul soul) {
+		Place at = soul.walker.at();
+
+		if (at == null || this.free(s, soul.a, soul.a.x, soul.a.y, soul.a.z)) {
+			return false;
+		}
+
+		Place beside = this.beside(s, soul, at, true);
+
+		if (beside == null) {
+			return false;
+		}
+
+		soul.walker.go(s, beside, 2.6, Stop.Acted.NONE, null);
+		return true;
 	}
 
 	/** Whether nobody stands there, or so near that one would stand in the other. */
@@ -471,6 +559,7 @@ public final class Life {
 			this.soul(s, soul, now);
 		}
 
+		this.ride(s);
 		this.crowd.tick(s);
 		this.watch.tick(s);
 		this.chatter.tick(s);

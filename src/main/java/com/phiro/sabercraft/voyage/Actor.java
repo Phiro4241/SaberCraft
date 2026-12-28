@@ -175,6 +175,16 @@ public final class Actor {
 		return this;
 	}
 
+	/** On their feet, whatever chair, bed or wall they were met at: whoever is called away from there has something to do. */
+	public Actor rise() {
+		if (this.pose == Pose.SIT || this.pose == Pose.LIE || this.pose == Pose.GROUND || this.pose == Pose.LEAN) {
+			this.pose = Pose.STAND;
+			this.act("");
+		}
+
+		return this;
+	}
+
 	public Actor hold(String held) {
 		this.held = held;
 		return this;

@@ -32,7 +32,7 @@ final class Crew {
 	static void about(VoyageSession s) {
 		s.cast("dax", "falcon.outside").act("push");
 		Town.thing(s, "m8.dax.crate", "prop:crate_wood:1", Where.of("falcon.outside").step(0.0, 0.0, 1.15));
-		s.cast("rorrak", s.has("c2.barricades") ? Where.map(296.6, 86.0, 239.6, -90.0F) : Where.map(303.4, 86.0, 259.6, 60.0F)).hold("crate");
+		s.cast("rorrak", s.has("c2.barricades") ? Where.map(296.6, 86.0, 239.6, -90.0F) : Where.map(304.7, 86.0, 259.6, 60.0F)).hold("crate");
 		s.cast("kestrel", Where.map(314.6, 86.0, 261.6, 180.0F)).act("tinker");
 		Town.thing(s, "m8.speaker", "prop:dusk_speaker", Where.map(314.6, 86.0, 260.6, 0.0F));
 		s.cast("m31", Where.map(306.2, 86.0, 260.2, 90.0F));
@@ -60,7 +60,7 @@ final class Crew {
 		s.cast("mira", Where.map(316.4, 86.0, 267.6, 0.0F)).act("point");
 
 		for (int i = 0; i < DRILL.length; i++) {
-			Actor one = Town.thing(s, "m8.drill." + i, DRILL[i][0], Where.map(313.2 + i * 1.25, 86.0, 271.2 + (i % 2) * 0.5, 180.0F));
+			Actor one = Town.thing(s, "m8.drill." + i, DRILL[i][0], Where.map(313.7 + i * 1.25, 86.0, 270.5 + (i % 2) * 0.6, 180.0F));
 			one.hold(DRILL[i][1]);
 			one.act(i % 3 == 1 ? "salute" : "");
 		}

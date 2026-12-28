@@ -20,9 +20,18 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * Phase 34: the day of someone with a name as {@code assets/sabercraft/life/days.txt} tells it (the
  * rules stand at its head). Of several days of one person the first whose condition holds counts;
  * if none does, they are nowhere (dead, taken, not yet here). A head with {@code lies:<roll>} is no
- * person but a thing that is at its home while the condition holds, turned on its side so far.
+ * person but a thing that is at its home while the condition holds, turned on its side so far; one with
+ * {@code on:<who>:<what>@right,up,ahead,turn} sits on what somebody else carries, as long as that one does.
  */
-record Day(String who, Cond when, String homeName, double speed, String look, @Nullable Float lies, List<Entry> entries) {
+record Day(String who, Cond when, String homeName, double speed, String look, @Nullable Float lies, @Nullable On on, List<Entry> entries) {
+	/** Somebody who sits on what another one carries: on whom, on what, how far to the right, up and ahead, and which way (from the other's look). */
+	record On(String who, String held, double right, double up, double ahead, float turn) {
+		static On of(String text) {
+			String[] parts = text.split("[:@,]");
+			return new On(parts[0], parts[1], Double.parseDouble(parts[2]), Double.parseDouble(parts[3]), Double.parseDouble(parts[4]), Float.parseFloat(parts[5]));
+		}
+	}
+
 	/** From that hour on it goes round these stops (if the condition holds). */
 	record Entry(double hour, Cond when, List<Stop> stops) {
 	}
@@ -60,9 +69,10 @@ record Day(String who, Cond when, String homeName, double speed, String look, @N
 		return null;
 	}
 
-	/** Whether that key belongs to a thing that lies about, not to a person. */
-	static boolean thing(String who) {
-		return all().get(who).getFirst().lies != null;
+	/** Whether that key belongs to a thing that lies about, or to somebody who is carried along: nobody with a day of their own. */
+	static boolean still(String who) {
+		Day day = all().get(who).getFirst();
+		return day.lies != null || day.on != null;
 	}
 
 	/** What one does at this hour. */
@@ -138,6 +148,7 @@ record Day(String who, Cond when, String homeName, double speed, String look, @N
 					double speed = 1.35;
 					String look = "";
 					Float lies = null;
+					On on = null;
 
 					for (int i = 1; i < words.length; i++) {
 						if (words[i].startsWith("home:")) {
@@ -148,10 +159,12 @@ record Day(String who, Cond when, String homeName, double speed, String look, @N
 							look = words[i].substring(5);
 						} else if (words[i].startsWith("lies:")) {
 							lies = Float.valueOf(words[i].substring(5));
+						} else if (words[i].startsWith("on:")) {
+							on = On.of(words[i].substring(3));
 						}
 					}
 
-					day = new Day(words[0], when, home, speed, look, lies, new ArrayList<>());
+					day = new Day(words[0], when, home, speed, look, lies, on, new ArrayList<>());
 					days.computeIfAbsent(words[0], unused -> new ArrayList<>()).add(day);
 					continue;
 				}

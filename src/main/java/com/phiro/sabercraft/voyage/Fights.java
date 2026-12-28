@@ -143,6 +143,7 @@ public final class Fights implements Feature {
 		}
 
 		String name = actor.name;
+		actor.rise();
 		fit(actor, k, Actor.Side.FRIEND);
 		actor.name = name;
 		Foe foe = new Soldier(actor, k);

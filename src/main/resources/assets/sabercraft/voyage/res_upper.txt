@@ -361,7 +361,7 @@ oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | 
 ~: Am Boden liegen Späne von einer ganzen Nacht. | The floor is covered in a whole night's shavings.
 * (Ihr helfen.) | (Help her.)
 * Das war eine lange Nacht. | It was a long night. -> long
-~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1; does oda beam:beam>> | You carry the wood inside together. It smells of resin and a little of smoke.
+~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1; does oda shoulder:plank>> | You carry the wood inside together. It smells of resin and a little of smoke.
 -> END
 @long
 oda: Sie sind alle lang. Diese hatte nur mehr Leute drin. | They are all long. This one just had more people in it.

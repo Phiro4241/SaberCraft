@@ -467,6 +467,9 @@ final class Minds {
 					if (soul.walker.at() == null) {
 						soul.mood = Soul.Mood.COWER;
 						soul.moodUntil = now + 200;
+					} else if (!a.act.equals("cower") && !a.act.equals("lookout") && this.life.apart(s, soul)) {
+						// (Others have run to the same door: a step on, not into them.)
+						soul.moodStep = 1;
 					} else if (soul.moodUntil - now < 60 && !a.act.equals("lookout")) {
 						a.act("lookout");
 					} else if (soul.moodUntil - now >= 60) {

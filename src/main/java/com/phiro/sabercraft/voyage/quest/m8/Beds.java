@@ -86,7 +86,8 @@ final class Beds {
 
 		for (int i = 0; i < 3; i++) {
 			int bed = i;
-			s.after(10 + i * 50, () -> {
+			// (One after the other: the store has one door.)
+			s.after(10 + i * 90, () -> {
 				Actor front = Town.thing(s, "m8.front." + bed, looks.get(bed * 2), STORE.plus(-1.0, 0.0, 0.6));
 				Actor back = Town.thing(s, "m8.back." + bed, looks.get(bed * 2 + 1), STORE.plus(0.4, 0.0, 0.2));
 				Town.thing(s, "m8.bed." + bed, "prop:fort_cot", STORE);
