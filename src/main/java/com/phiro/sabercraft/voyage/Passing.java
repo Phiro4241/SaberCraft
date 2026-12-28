@@ -1,0 +1,182 @@
+package com.phiro.sabercraft.voyage;
+
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Phase 34: whoever walks goes round those who stand in the way, and two who come towards each other give way to their
+ * right, so that nobody walks through anybody. Where somebody would come too near, their step goes along a circle round
+ * the other instead; their way and where it ends stay as they are. Where there is no room for that they go on as before.
+ */
+public final class Passing {
+	/** So far from somebody's middle one goes past them, and past somebody who comes towards one. */
+	private static final double WIDE = 0.85;
+	private static final double MEETS = 0.7;
+	private static final double NEAR = 48.0;
+	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
+	private static final int PATIENCE = 70;
+
+	private Passing() {
+	}
+
+	/** Somebody has gone one tick of their way on foot: {@code from} there, looking there. */
+	static void walked(VoyageSession s, Actor a, Vec3 from, float yaw) {
+		Vec3 end = a.goal();
+
+		if (end == null || !person(a) || a.distance(s.pos()) > NEAR) {
+			return;
+		}
+
+		// (What lies in somebody's place is left out: the next point is behind them.)
+		a.leaveOut(point -> taken(s, a, point, end));
+		Vec3 now = a.pos();
+		Vec3 slid = slide(s, a, from, now, a.next(), end);
+
+		if (slid != now) {
+			a.x = slid.x;
+			a.y = slid.y;
+			a.z = slid.z;
+			a.moved = (float) Math.hypot(slid.x - from.x, slid.z - from.z);
+
+			if (a.moved > 0.01F) {
+				a.yaw = Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(from.x - slid.x, slid.z - from.z)), 16.0F);
+			}
+		}
+	}
+
+	/** Whether somebody stands in that point of a way. */
+	private static boolean taken(VoyageSession s, Actor a, Vec3 point, Vec3 end) {
+		for (Actor other : s.actors()) {
+			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other, WIDE, end)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static boolean person(Actor a) {
+		return !a.hidden && !a.down() && !a.solid && a.height > 1.0F && a.height < 2.6F && a.radius < 0.7F;
+	}
+
+	private static boolean hinders(Actor a, Actor other) {
+		if (other == a || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3) {
+			return false;
+		}
+
+		if (other.moved < 0.004F) {
+			return true;
+		}
+
+		// (Whoever only crosses the way is gone in a moment. One goes past the slower one, and keeps beside who is as fast.)
+		double along = Math.cos(Math.toRadians(other.yaw - a.yaw));
+		return along < -0.4 || along > 0.6;
+	}
+
+	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
+	private static double room(Actor other, double wide, Vec3 end) {
+		return Math.min(wide, Math.max(0.3, Math.hypot(end.x - other.x, end.z - other.z) - 0.02));
+	}
+
+	/**
+	 * Where a step from one point to the next leads: there, or round those who are in the way. {@code to}: where one goes to
+	 * with it, {@code end}: where one is to stand at last.
+	 */
+	public static Vec3 slide(VoyageSession s, Actor a, Vec3 from, Vec3 next, Vec3 to, Vec3 end) {
+		double step = Math.hypot(next.x - from.x, next.z - from.z);
+		Vec3 now = next;
+
+		if (step < 1.0E-3 || step > 1.0) {
+			return next;
+		}
+
+		if (a.round > PATIENCE) {
+			// (Straight on, until they are out of it.)
+			a.round = taken(s, a, from, end) ? a.round : 0;
+			return next;
+		}
+
+		for (Actor other : s.actors()) {
+			if (!hinders(a, other)) {
+				continue;
+			}
+
+			double wide = room(other, other.moved < 0.004F ? WIDE : MEETS, end);
+
+			if (Math.hypot(now.x - other.x, now.z - other.z) >= wide) {
+				continue;
+			}
+
+			double nx = from.x - other.x;
+			double nz = from.z - other.z;
+			double d = Math.hypot(nx, nz);
+
+			if (d < 1.0E-3) {
+				continue;
+			}
+
+			nx /= d;
+			nz /= d;
+			double gx = to.x - from.x;
+			double gz = to.z - from.z;
+			double length = Math.max(1.0E-3, Math.hypot(gx, gz));
+
+			// (Already on the way out.)
+			if ((gx * nx + gz * nz) / length > 0.2) {
+				continue;
+			}
+
+			// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
+			double side = (gx * -nz + gz * nx) / length;
+			Vec3 best = null;
+
+			for (int turn : new int[] {side > 0.08 ? 1 : -1, side > 0.08 ? -1 : 1}) {
+				double ring = Math.max(d, Math.min(wide, d + 0.05));
+				double x = nx * ring - nz * turn * step;
+				double z = nz * ring + nx * turn * step;
+				double l = Math.hypot(x, z);
+				x = other.x + x / l * ring;
+				z = other.z + z / l * ring;
+				double floor = s.ways(a.place).floor(x, from.y, z, 0.62);
+
+				if (!Double.isNaN(floor)) {
+					best = new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
+					break;
+				}
+			}
+
+			if (best != null) {
+				now = best;
+			}
+		}
+
+		a.round = now == next ? Math.max(0, a.round - 1) : a.round + 1;
+		return now;
+	}
+
+	/**
+	 * Where somebody who goes along beside another is to be: there, or so far from whoever stands there that they do not
+	 * touch; where there is no room for that, right behind the other ({@code behind}: where that one went).
+	 */
+	public static Vec3 clear(VoyageSession s, Actor a, double x, double y, double z, Vec3 behind) {
+		for (Actor other : s.actors()) {
+			if (other == a || !person(other) || other.moved >= 0.004F || !other.place.equals(a.place) || Math.abs(other.y - y) > 1.3) {
+				continue;
+			}
+
+			double dx = x - other.x;
+			double dz = z - other.z;
+			double d = Math.hypot(dx, dz);
+
+			if (d < WIDE && d > 1.0E-3) {
+				double nx = other.x + dx / d * WIDE;
+				double nz = other.z + dz / d * WIDE;
+				double floor = s.ways(a.place).floor(nx, y, nz, 0.3);
+				return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
+			}
+		}
+
+		return new Vec3(x, y, z);
+	}
+}

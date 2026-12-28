@@ -548,14 +548,7 @@ public final class Skies implements Feature {
 				sky.flocks.add(mark);
 			}
 		}
-
-		if (!sky.flocks.isEmpty() && s.random.nextInt(9) == 0) {
-			Actor flock = s.actor("sky." + sky.flocks.getFirst());
-
-			if (flock != null) {
-				s.sound("voyage.gull", flock.pos(), 2.0F, 0.9F + s.random.nextFloat() * 0.25F);
-			}
-		}
+		// (What one hears of them now and then is up to the client: VoyageBirds.)
 	}
 
 	private static List<String> nearest(VoyageSession s, String prefix, int most, int count, double range) {

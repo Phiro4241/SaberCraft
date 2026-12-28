@@ -50,11 +50,12 @@ import com.phiro.sabercraft.voyage.Where;
  * look 90 [10]                         where the player looks;  look @sefa [dx dy dz], look town.quay [dx dy dz]: at someone, at a mark
  * look at 382.9 57.1 570.6             at a point of the map
  * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
- * go town.quay [seconds]               walks there (keys held, straight on), at most so long
  * walk 450.5 62 231.5 [12] [sneak]    on foot, with the keys, straight there (up steps as well);  see {@link VoyageSteps}
  * jump 455 70 245 [0.3] [walk]         runs off and jumps at the edge (so much before it), comes down there or it is a mistake
  * climb 454 78 226 [14]                up a net, a ladder, rungs, until the feet are up there;  calm [20]: waits for the lull after a gust, holding on
  * gust [20]                            waits until a gust blows where the player stands (to walk or jump right into it);  vel: where, and how fast
+ * go town.quay [seconds]               walks there (keys held, straight on), at most so long;  go x z [seconds]: to that point (or x,y,z)
+ * route town.quay | x y z [seconds]     the same along the way people would take: round corners, up and down stairs
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
@@ -99,6 +100,9 @@ import com.phiro.sabercraft.voyage.Where;
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
+ * flights [m1.]                       flies all films (whose name begins so) in a moment: no ship of the story may jump, spin or fly backwards
+ * hulls                                what one bumps into at the ships is where they are seen
+ * stairs                               every stair of the planet can be walked up and down without jumping
  * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
  * done m1 m2                           these missions are over, no others (for what people say and where they are)
  * quick on|off                         a tiny window and hardly any land drawn: for long fights nobody looks at
@@ -209,6 +213,7 @@ public final class VoyagePlay {
 		}
 
 		SaberCraft.LOGGER.info("AUDIT {}: {} things found", name, VoyageAudit.found().size());
+		SaberCraft.LOGGER.info("PLAY {}: {}", name, VoyageAudit.through());
 
 		if (!this.problems.isEmpty()) {
 			throw new AssertionError(String.join("\n", this.problems));
@@ -290,9 +295,36 @@ public final class VoyagePlay {
 			case "vel" -> SaberCraft.LOGGER.info("PLAY vel {}", this.context.<String, RuntimeException>computeOnClient(client -> client.player.position() + " " + client.player.getDeltaMovement()));
 			case "walk", "jump", "climb", "calm", "gust" -> this.steps(words);
 			case "go" -> {
-				// (To a mark, or to a point: x,y,z.)
-				String[] point = first.split(",");
-				this.go(point.length == 3 ? Where.map(Double.parseDouble(point[0]), Double.parseDouble(point[1]), Double.parseDouble(point[2]), 0.0F) : Where.of(first), number(words, 2, 20.0));
+				String[] exact = first.split(",");
+
+				if (exact.length == 3) {
+					this.go(Where.map(Double.parseDouble(exact[0]), Double.parseDouble(exact[1]), Double.parseDouble(exact[2]), 0.0F), number(words, 2, 20.0), 0.8);
+				} else if (first.matches("-?[0-9.]+")) {
+					// (A point of the place the player is in, here on foot: its height does not matter.)
+					this.go(new Where(this.compute(VoyageSession::place), new Vec3(number(words, 1, 0), 0.0, number(words, 2, 0)), 0.0F), number(words, 3, 20.0), 0.35);
+				} else {
+					this.go(Where.of(first), number(words, 2, 20.0), 0.8);
+				}
+			}
+			case "route" -> {
+				// (The way people find, but walked with the keys: round corners, up stairs, never put anywhere.)
+				boolean point = first.matches("-?[0-9.]+");
+				Vec3 to = point ? new Vec3(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0)) : Where.of(first).at();
+				List<Vec3> way = this.compute(s -> s.ways(s.place()).find(s.pos(), to, 90000));
+
+				if (way == null) {
+					throw new AssertionError("no way to " + to);
+				}
+
+				for (Vec3 next : way) {
+					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), 0.3);
+				}
+
+				Vec3 now = this.compute(VoyageSession::pos);
+
+				if (now.distanceTo(to) > 1.6) {
+					throw new AssertionError("walked to " + now + " instead of " + to);
+				}
 			}
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
@@ -564,6 +596,28 @@ public final class VoyagePlay {
 			case "dialogs" -> {
 				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.TalkRun.all(s, first));
 				SaberCraft.LOGGER.info("PLAY {}", told);
+			}
+			case "flights" -> {
+				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.FlightRun.films(s, first));
+				SaberCraft.LOGGER.info("PLAY {}", told);
+
+				if (!told.contains(" 0 faults")) {
+					throw new AssertionError(told);
+				}
+			}
+			case "hulls" -> {
+				List<String> bad = com.phiro.sabercraft.client.voyage.craft.Hulls.check();
+
+				if (!bad.isEmpty()) {
+					throw new AssertionError("one bumps into what is not there (PlanetPreview --hulls <file> writes it anew): " + String.join("; ", bad));
+				}
+			}
+			case "stairs" -> {
+				List<String> bad = com.phiro.sabercraft.test.preview.PlanetStairs.check();
+
+				if (!bad.isEmpty()) {
+					throw new AssertionError("stairs one cannot walk (PlanetPreview --stairs): " + String.join("; ", bad));
+				}
 			}
 			case "by" -> this.server(s -> {
 				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
@@ -1310,7 +1364,7 @@ public final class VoyagePlay {
 
 			if (y >= low && y <= high) {
 				try {
-					this.go(Where.map(x, y, z, 0.0F), 6.0);
+					this.go(Where.map(x, y, z, 0.0F), 6.0, 0.8);
 					SaberCraft.LOGGER.info("PLAY hop: to {} after{}", this.<String>compute(s -> s.pos().toString()), waited);
 					return;
 				} catch (AssertionError e) {
@@ -1329,7 +1383,7 @@ public final class VoyagePlay {
 		throw new AssertionError(actor + " never came to " + low + ".." + high);
 	}
 
-	private void go(Where to, double seconds) {
+	private void go(Where to, double seconds, double near) {
 		Vec3 goal = this.compute(s -> s.world(to.at()));
 		StringBuilder way = new StringBuilder();
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
@@ -1347,7 +1401,7 @@ public final class VoyagePlay {
 					return ahead.horizontalDistance();
 				});
 
-				if (left < 0.8) {
+				if (left < near) {
 					if (i > 40) {
 						SaberCraft.LOGGER.info("PLAY slow way:{}", way);
 					}
@@ -1644,7 +1698,8 @@ public final class VoyagePlay {
 		for (int i = 0; i < 4000 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
 			int age = this.context.computeOnClient(client -> FilmPlayer.ageForTest());
 
-			if (age >= next) {
+			// (Another film right after the first begins anew.)
+			if (age >= next || age < next - every) {
 				next = age - age % every + every;
 				this.picture(name + "_" + String.format(java.util.Locale.ROOT, "%04d", age));
 			}

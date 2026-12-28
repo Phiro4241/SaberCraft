@@ -111,9 +111,8 @@ public final class Bridge {
 		tamsin.hold("");
 
 		if (!s.restored()) {
-			Track track = Track.from(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9);
-			speeder.ride(track, null);
-			tamsin.ride(Track.from(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9), null);
+			speeder.ride(Track.flight(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9).stops(), null);
+			tamsin.ride(Track.flight(640.0, 52.0, 477.9).to(34, 667.0, 51.6, 477.9).to(26, 681.8, 51.45, 477.9).stops(), null);
 			s.sound("voyage.speeder_loop", stop.at(), 1.2F, 0.9F);
 		}
 	}

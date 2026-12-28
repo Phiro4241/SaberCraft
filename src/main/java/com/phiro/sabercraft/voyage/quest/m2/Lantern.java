@@ -37,7 +37,7 @@ public final class Lantern {
 	/** At the rope of the crane, on the deck above the cliff. */
 	private static final Where CRANE = Where.map(456.9, 112.0, 230.5, 90.0F);
 	/** The ship's light on its way: across the basin and down into the salt. */
-	private static final Track SHIP = Track.from(356.0, 92.0, 296.0).to(60, 372.0, 118.0, 330.0).to(80, 392.0, 132.0, 420.0).to(90, 402.0, 104.0, 540.0).to(40, 402.0, 82.0, 580.0);
+	private static final Track SHIP = Track.flight(356.0, 92.0, 296.0).to(60, 372.0, 118.0, 330.0).to(80, 392.0, 132.0, 420.0).to(90, 402.0, 104.0, 540.0).to(40, 402.0, 82.0, 580.0);
 
 	private Lantern() {
 	}

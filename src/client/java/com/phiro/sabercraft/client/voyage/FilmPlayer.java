@@ -39,6 +39,8 @@ public final class FilmPlayer {
 	/** Into black before it (counting down), whether the player stands in their place, whether it runs. */
 	private static int dip;
 	private static int dipLength = 9;
+	/** Right after another film: the picture is black already and stays so. */
+	private static boolean dark;
 	private static boolean placed;
 	private static boolean ready;
 	private static boolean running;
@@ -80,6 +82,7 @@ public final class FilmPlayer {
 			hudHidden = client.gui.hud.isHidden();
 		}
 
+		dark = film != null || afterglow > AFTERGLOW / 2;
 		film = next;
 		dipLength = dipTicks;
 		dip = dipTicks;
@@ -436,7 +439,7 @@ public final class FilmPlayer {
 			int bar = Math.max(18, this.height / 9);
 
 			if (!running || skipped) {
-				float in = skipped ? 1.0F : Mth.clamp(1.0F - (dip - a) / dipLength, 0.0F, 1.0F);
+				float in = skipped || dark ? 1.0F : Mth.clamp(1.0F - (dip - a) / dipLength, 0.0F, 1.0F);
 				int rise = Math.round(bar * in);
 				graphics.fill(0, 0, this.width, this.height, Math.round(in * 255.0F) << 24);
 				graphics.fill(0, 0, this.width, rise, 0xFF000000);

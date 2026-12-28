@@ -103,6 +103,8 @@ public final class Actor {
 	public float driven;
 	private float arriveYaw = Float.NaN;
 	private int blocked;
+	/** For how many ticks it has been going round somebody, see {@link Passing}. */
+	int round;
 	private @Nullable Track track;
 	private int trackAge;
 	/** Hit just now: the reaction shown and since when. */
@@ -260,14 +262,40 @@ public final class Actor {
 		this.x = at.x;
 		this.y = at.y;
 		this.z = at.z;
+
+		if (track.smooth()) {
+			// (A ship in flight lies as it flies from the first moment on, and flies on in the next.)
+			this.lie(track.way(0.0F, this.yaw));
+			this.trackAge = 1;
+		}
+
 		return this;
+	}
+
+	private void lie(float[] way) {
+		this.yaw = way[0];
+		this.headYaw = way[0];
+		this.pitch = way[1];
+		this.roll = way[2];
+	}
+
+	/** The track it is on now, null: none. */
+	public @Nullable Track track() {
+		return this.track;
 	}
 
 	/** Where its track ends, at once (a film skipped). */
 	public void endRide() {
-		if (this.track != null) {
-			this.trackAge = this.track.length();
+		Track last = this.track;
+
+		if (last != null) {
+			this.trackAge = last.length();
 			this.rideOn();
+
+			if (this.track == last) {
+				this.track = null;
+				this.moved = 0.0F;
+			}
 		}
 	}
 
@@ -284,12 +312,18 @@ public final class Actor {
 		this.x = at.x;
 		this.y = at.y;
 		this.z = at.z;
-		this.yaw = way[0];
-		this.headYaw = way[0];
-		this.pitch = Mth.approach(this.pitch, way[1], 4.0F);
-		this.roll = Mth.approach(this.roll, way[2], 4.0F);
 
-		if (this.trackAge++ >= track.length()) {
+		if (track.smooth()) {
+			this.lie(way);
+		} else {
+			this.yaw = way[0];
+			this.headYaw = way[0];
+			this.pitch = Mth.approach(this.pitch, way[1], 4.0F);
+			this.roll = Mth.approach(this.roll, way[2], 4.0F);
+		}
+
+		// (A ship nobody waits for does not stop in the middle of the sky: it flies on, until it is gone.)
+		if (this.trackAge++ >= track.length() + (this.arrived == null ? track.beyond() : 0)) {
 			Runnable then = this.arrived;
 			this.track = null;
 			this.arrived = null;
@@ -326,6 +360,29 @@ public final class Actor {
 		}
 
 		return points;
+	}
+
+	/** The next point of its way (there must be one). */
+	Vec3 next() {
+		return this.way.getFirst();
+	}
+
+	/** The first point of its way that is so far off, or its end (there must be one). */
+	public Vec3 wayPoint(double far) {
+		for (Vec3 point : this.way) {
+			if (Math.hypot(point.x - this.x, point.z - this.z) >= far) {
+				return point;
+			}
+		}
+
+		return this.way.getLast();
+	}
+
+	/** Leaves out the next points of its way as long as that holds for them; never the last one. */
+	void leaveOut(java.util.function.Predicate<Vec3> which) {
+		while (this.way.size() > 1 && which.test(this.way.getFirst())) {
+			this.way.removeFirst();
+		}
 	}
 
 	/** At the end of its way, at once. */

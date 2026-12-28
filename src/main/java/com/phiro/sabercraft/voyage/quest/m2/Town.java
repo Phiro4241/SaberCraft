@@ -82,7 +82,7 @@ public final class Town {
 		s.cast("bexa", "town.market.bexa").act("mend").hold("");
 		s.cast("ansa", Where.of("town.medic.desk")).act("write").hold("datapad");
 		s.cast("denn", "town.checkpoint.guard1").act("guard").hold("rifle");
-		s.cast("caro", "town.cantina.table4.seat").pose(Actor.Pose.SIT).act("mend").hold("lute");
+		s.cast("caro", "town.cantina.stage").pose(Actor.Pose.GROUND).act("mend").hold("lute");
 		s.cast("merrit", "town.quay.bench.seat").pose(Actor.Pose.SIT).act("smoke");
 		s.cast("marl", "town.cantina.bar").act("scrub").hold("mug");
 		s.cast("dax", "town.market.fish.front").act("shrug").hold("fish");

@@ -117,7 +117,8 @@ public final class Ridge {
 	static void runs(VoyageSession s) {
 		Actor hale = s.actor("hale");
 		Where back = Where.of("wreck.ridge.back");
-		s.cast("m3.speeder", "speeder:7", back.plus(0.0, 0.45, 0.0)).attentive = false;
+		// (It stands as he will ride off.)
+		s.cast("m3.speeder", "speeder:7", back.plus(0.0, 0.45, 0.0).facing(Where.look(back.at(), Where.of("chase.m3.1").at()))).attentive = false;
 
 		if (hale != null) {
 			hale.hold("").act("");
@@ -148,6 +149,6 @@ public final class Ridge {
 	}
 
 	private static Track way(Vec3 from, Where one, Where two) {
-		return Track.from(from.x, from.y, from.z).to(24, one.at().x, one.at().y + 0.6, one.at().z).to(24, two.at().x, two.at().y + 0.6, two.at().z).to(26, two.at().x + 4.0, two.at().y + 0.6, two.at().z - 22.0);
+		return Track.flight(from.x, from.y, from.z).starts().to(30, one.at().x, one.at().y + 0.6, one.at().z).to(24, two.at().x, two.at().y + 0.6, two.at().z).to(26, two.at().x + 4.0, two.at().y + 0.6, two.at().z - 22.0);
 	}
 }

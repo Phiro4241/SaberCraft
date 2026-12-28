@@ -148,7 +148,7 @@ public final class Films7 {
 		return Film.of("m7.off").stand(s -> Where.of("cove.pad.out")).music("music.voyage_dawn")
 				// The rock face, a curtain of old sails, and then somebody comes through it.
 				.shot(58, Point.at(94.5, 71.0, 519.0), Point.at(87.5, 79.0, 490.0), Point.at(93.0, 69.5, 517.0), Point.at(89.0, 86.0, 498.0)).fov(0.9, 1.05).ease(Film.Ease.IN).fadeIn(4).white().free().without()
-				.at(6, s -> craft(s, SHIP, "petrel:0", Where.PLANET, Track.from(87.5, 79.0, 456.0).to(26, 87.5, 78.6, 486.0).to(20, 88.6, 80.0, 511.0).to(40, 106.0, 98.0, 640.0)))
+				.at(6, s -> craft(s, SHIP, "petrel:0", Where.PLANET, Track.flight(87.5, 79.0, 456.0).to(26, 87.5, 78.6, 486.0).to(18, 88.6, 80.0, 511.0).to(26, 104.0, 90.0, 562.0).to(24, 142.0, 98.0, 606.0)))
 				.show(24, s -> {
 					s.sound("voyage.engine_pass", new Vec3(88.0, 78.0, 500.0), 3.0F, 1.0F);
 					s.effect("dust", new Vec3(87.5, 74.0, 491.0), 4.0);
@@ -157,7 +157,7 @@ public final class Films7 {
 				.radio(22, "juna", "m7.off.1")
 				// Low over the trench, two of them.
 				.shot(118, Point.by(SHIP, 7.0, 4.6, -15.0), Point.by(SHIP, -1.5, 0.6, 14.0), Point.by(SHIP, 3.5, 3.2, -13.0), Point.by(SHIP, -3.0, 1.6, 16.0)).fov(0.92).free().without()
-				.at(0, s -> both(s, Where.PLANET, Track.from(196.0, 74.0, 560.0).to(130, 372.0, 90.0, 402.0), beside()))
+				.at(0, s -> both(s, Where.PLANET, Track.flight(196.0, 74.0, 560.0).to(65, 284.0, 81.0, 482.0).to(65, 372.0, 90.0, 402.0), beside()))
 				.show(4, s -> s.sound("voyage.ship_loop", null, 0.7F, 1.0F))
 				.show(28, s -> s.sound("voyage.engine_pass", null, 0.9F, 1.25F))
 				.radio(46, "kesh", "m7.off.2")
@@ -176,12 +176,11 @@ public final class Films7 {
 					for (int i = 0; i < 3; i++) {
 						double[] at = Harbour7.BOATS[i];
 						double ahead = i == 1 ? 1.0 : -1.0;
-						Actor boat = craft(s, "m7.boat." + i, "freighter:" + i, Where.PLANET, Track.from(at[0], at[1], at[2]).to(64 + i * 8, at[0] + 1.0, at[1] + 8.0, at[2] + ahead * 1.5).to(90, at[0] + 14.0, at[1] + 44.0, at[2] + ahead * 40.0).tilt(0.0, -17.0));
-						boat.yaw = i == 1 ? 0.0F : 180.0F;
+						craft(s, "m7.boat." + i, "freighter:" + i, Where.PLANET, Track.flight(at[0], at[1], at[2]).heading(i == 1 ? 0.0 : 180.0, 0.0).to(100 + i * 8, at[0] + 3.0, at[1] + 7.0, at[2] + ahead * 17.0).to(70, at[0] + 16.0, at[1] + 30.0, at[2] + ahead * 58.0).lift(0, 70 + i * 8, 7.0));
 					}
 				})
 				.show(2, s -> s.sound("voyage.ship_start", new Vec3(358.0, 88.0, 268.0), 2.0F, 0.8F))
-				.at(52, s -> both(s, Where.PLANET, Track.from(300.0, 108.0, 420.0).to(48, 372.0, 104.0, 270.0).to(50, 420.0, 134.0, 110.0), Track.from(286.0, 116.0, 436.0).to(52, 362.0, 111.0, 280.0).to(50, 408.0, 142.0, 116.0)))
+				.at(52, s -> both(s, Where.PLANET, Track.flight(300.0, 115.0, 420.0).to(48, 372.0, 113.0, 270.0).to(50, 420.0, 138.0, 110.0), Track.flight(286.0, 123.0, 436.0).to(52, 362.0, 119.0, 280.0).to(50, 408.0, 146.0, 116.0)))
 				.show(86, s -> s.sound("voyage.engine_pass", new Vec3(366.0, 96.0, 270.0), 2.4F, 1.0F))
 				.radio(14, "dax", "m7.off.3")
 				.show(100, s -> s.sound("voyage.bell", null, 0.5F, 1.0F))
@@ -204,7 +203,7 @@ public final class Films7 {
 			double x = 196.0 + 176.0 * u + 0.744 * off[i][0] + 0.668 * off[i][1];
 			double y = 74.0 + 16.0 * u + off[i][2];
 			double z = 560.0 - 158.0 * u - 0.668 * off[i][0] + 0.744 * off[i][1];
-			track = track == null ? Track.from(x, y, z).bank(1.6) : track.to(32, x, y, z);
+			track = track == null ? Track.flight(x, y, z).bank(1.6) : track.to(32, x, y, z);
 		}
 
 		return track;
@@ -225,21 +224,20 @@ public final class Films7 {
 	/** Out of the blue into the black. */
 	private static Film rise() {
 		return Film.of("m7.rise").stand(s -> Where.space(0.0, 120.0, 0.0, 0.0F)).end(s -> Where.space(0.0, 120.0, 0.0, 0.0F))
-				.shot(108, Point.at(-9.0, 131.0, -44.0), Point.near(SHIP, 0.0, 2.0, 0.0), Point.at(-6.0, 133.0, -40.0), Point.near(SHIP, 0.0, 2.0, 0.0)).fov(0.9).fadeIn(14).white().free().without()
+				.shot(108, Point.at(-9.0, 131.0, 44.0), Point.near(SHIP, 0.0, 2.0, 0.0), Point.at(-6.0, 133.0, 40.0), Point.near(SHIP, 0.0, 2.0, 0.0)).fov(0.9).fadeIn(14).white().free().without()
+				// (One flight each through both shots.)
 				.at(0, s -> {
-					both(s, Where.SPACE, Track.from(26.0, 44.0, 104.0).to(100, -2.0, 125.0, -26.0).to(60, -30.0, 160.0, -130.0), Track.from(48.0, 40.0, 122.0).to(108, 11.0, 127.0, -16.0).to(60, 0.0, 176.0, -110.0));
+					both(s, Where.SPACE, Track.flight(26.0, 44.0, -104.0).to(100, 0.0, 124.0, 24.0).to(56, 3.0, 135.0, 92.0).to(74, 8.0, 142.0, 170.0).to(60, 11.0, 146.0, 230.0),
+							Track.flight(48.0, 40.0, -122.0).to(108, 17.0, 126.0, 20.0).to(52, 20.0, 138.0, 84.0).to(72, 22.0, 147.0, 163.0).to(60, 23.0, 152.0, 226.0));
 
 					for (int i = 0; i < 3; i++) {
-						craft(s, "m7.boat." + i, "freighter:" + i, Where.SPACE, Track.from(-70.0 + i * 44.0, 128.0 + i % 2 * 12.0, 170.0 + i * 22.0).to(400, -64.0 + i * 46.0, 150.0 + i % 2 * 12.0, 380.0 + i * 22.0));
+						craft(s, "m7.boat." + i, "freighter:" + i, Where.SPACE, Track.flight(-70.0 + i * 44.0, 128.0 + i % 2 * 12.0, 170.0 + i * 22.0).to(400, -64.0 + i * 46.0, 150.0 + i % 2 * 12.0, 380.0 + i * 22.0));
 					}
 				})
 				.show(58, s -> s.sound("voyage.engine_pass", null, 1.0F, 1.1F))
 				// The boats, small, and what is waiting behind them.
 				.shot(110, Point.by(SHIP, -9.0, 5.0, -24.0), Point.by(SHIP, 5.0, 0.0, 40.0), Point.by(SHIP, -5.0, 4.0, -20.0), Point.by(SHIP, 4.0, 2.0, 40.0)).fov(0.9).free().without()
-				.at(0, s -> {
-					Wheelhouse.sky(s);
-					both(s, Where.SPACE, Track.from(4.0, 130.0, 60.0).to(120, 8.0, 140.0, 190.0), Track.from(20.0, 134.0, 52.0).to(120, 22.0, 146.0, 184.0));
-				})
+				.at(0, Wheelhouse::sky)
 				.fadeOut(8);
 	}
 

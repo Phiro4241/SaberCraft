@@ -175,7 +175,7 @@ public final class Light {
 			kept.down = true;
 			Actor craft = kept.light;
 			craft.progress = 0.2F;
-			craft.ride(Track.from(craft.x, craft.y, craft.z).to(34, 706.0, 58.4, 693.5).to(30, 712.5, 54.6, 692.0).to(34, 719.0, 53.6, 691.0).to(30, 723.2, 53.6, 691.6).level(), null);
+			craft.ride(Track.flight(craft.x, craft.y, craft.z).heading(craft.yaw, kept.speed).stops().to(34, 706.0, 58.4, 693.5).to(30, 712.5, 54.6, 692.0).to(34, 719.0, 53.6, 691.0).to(30, 723.2, 53.6, 691.6).level(), null);
 		}
 	}
 

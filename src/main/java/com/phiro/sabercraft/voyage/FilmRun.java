@@ -34,6 +34,11 @@ final class FilmRun {
 		this.then = then;
 	}
 
+	/** How far it is (ticks; below 0: it has not begun yet). */
+	int age() {
+		return this.age;
+	}
+
 	void begin() {
 		ServerPlayer player = this.session.player();
 		player.stopUsingItem();

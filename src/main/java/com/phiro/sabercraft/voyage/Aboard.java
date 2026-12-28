@@ -50,8 +50,10 @@ final class Aboard {
 		spot("storage.south", 29.5, 15.0, 180.0F);
 		spot("ramp", 35.0, 32.0, 0.0F);
 		Where.aboard("ramp.foot", 35.5, 3.0, 39.5, 180.0F);
-		Where.aboard("gunner.top", 20.5, 13.0, 30.2, 180.0F);
-		Where.aboard("gunner.bottom", 20.5, 1.5, 30.2, 180.0F);
+		// The gun well: before the rungs (they are on the north side of the post), the upper dome beside its seat.
+		spot("ladder.foot", 20.5, 28.7, 0.0F);
+		Where.aboard("gunner.top", 21.6, 13.0, 28.6, 150.0F);
+		Where.aboard("gunner.seat", 20.5, 13.0, 28.5, 180.0F);
 	}
 
 	private static void spot(String name, double x, double z, float yaw) {

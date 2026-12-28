@@ -1,7 +1,7 @@
 # Mission 1, first part: aboard, over the planet, down to the harbour. (Phase 34)
 
 $goal.m1.front = Geh nach vorn ins Cockpit. | Go up front to the cockpit.
-$goal.m1.guns = Klettere ans Geschütz. | Climb up to the guns.
+$goal.m1.guns = Steig im Aufenthaltsraum die Leiter hinauf zum Geschütz. | Climb the ladder in the main hold up to the guns.
 $goal.m1.turret = Halt die Jäger vom Schiff fern. | Keep the fighters off the ship.
 $who.control = Verkehrskontrolle | Traffic control
 
@@ -10,6 +10,7 @@ $use.m1.coffee = Hinter den Verbandskasten sehen | Look behind the medkit
 $use.m1.seat = Den leeren Platz ansehen | Look at the empty seat
 $use.m1.scratch = Die Kratzer an der Koje ansehen | Look at the scratches by the bunk
 $use.m1.guns = Hinauf ans Geschütz | Up to the guns
+$use.m1.gunseat = Ans Geschütz setzen | Sit down at the guns
 $use.m1.pipe = Ventil zudrehen | Close the valve
 $m1.thought.coffee = Kalt. Stark. Jemand hat einen Smiley auf die Dose gemalt und wieder durchgestrichen. | Cold. Strong. Somebody drew a smiley on the tin and crossed it out again.
 $m1.coffee.told = Ich hab nichts gehört. Vor allem nicht den Deckel. | I didn't hear anything. Least of all the lid.
@@ -67,6 +68,7 @@ $m1.guns.1 = Das waren die Freundlichen. Die anderen kommen noch. | Those were t
 $m1.guns.2 = Im Aufenthaltsraum pfeift eine Leitung. Wenn jemand vorbeikommt: nach rechts drehen. Rechts! | There's a pipe whistling in the main hold. If anybody's passing: turn it right. Right!
 $m1.guns.pipe = Wruff! | Wruff!
 $m1.guns.pipe.dax = Er sagt, du hast jetzt einen Freund fürs Leben. Oder dass der Boden nass ist. | He says you've got a friend for life. Or that the floor's wet.
+$m1.guns.down = Falsche Richtung! Unten klemmt der Sitz. Die Leiter hinauf, ganz nach oben! | Wrong way! The seat's stuck down there. Up the ladder, all the way!
 $m1.guns.hurry = Kein Druck. Nur falls du die Leiter suchst: Es ist das Ding mit den Sprossen. | No pressure. Just in case you're looking for the ladder: it's the thing with the rungs.
 $m1.guns.hurry2 = Jetzt doch Druck. | All right, pressure.
 

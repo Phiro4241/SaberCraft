@@ -101,7 +101,7 @@ public final class Call implements Feature {
 		Actor ship = s.cast("call.ship", "falcon", Where.map(from.x, low + 34.0, from.z, Where.look(from, to)));
 		ship.attentive = false;
 		ship.safe = true;
-		ship.ride(Track.from(from.x, low + 34.0, from.z).to(COMING, at.x, low, at.z).to(38, to.x, low + 62.0, to.z), () -> s.remove(ship));
+		ship.ride(Track.flight(from.x, low + 34.0, from.z).to(COMING, at.x, low, at.z).to(38, to.x, low + 62.0, to.z), () -> s.remove(ship));
 		s.sound("voyage.falcon_start", at, 0.7F, 1.25F);
 		s.after(COMING - 12, () -> s.sound("voyage.freighter_pass", at, 1.0F, 1.1F));
 		s.after(COMING - 7, () -> s.asQuest("", () -> fire(s, ship)));

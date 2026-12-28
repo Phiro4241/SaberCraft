@@ -189,7 +189,7 @@ public final class Vehicles implements Feature {
 			double a = Math.toRadians(yaw);
 			Vec3 from = to.add(Math.sin(a) * 26.0, 3.0, -Math.cos(a) * 26.0);
 			actor.at(new Where(Where.PLANET, from, yaw));
-			actor.ride(Track.from(from.x, from.y, from.z).to(26, to.x + Math.sin(a) * 3.0, to.y + 0.7, to.z - Math.cos(a) * 3.0).to(16, to.x, to.y, to.z).level(), null);
+			actor.ride(Track.flight(from.x, from.y, from.z).to(44, to.x, to.y, to.z).stops().level(), null);
 		}
 
 		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);

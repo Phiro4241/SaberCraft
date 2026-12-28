@@ -35,7 +35,7 @@ public final class DuskFilms {
 				.at(0, s -> {
 					Actor falcon = s.cast("m9.falcon", "falcon", Where.map(790.0, 112.0, 300.0, 140.0F));
 					falcon.state = 2;
-					falcon.ride(Track.from(790.0, 110.0, 300.0).to(50, 724.0, 118.0, 226.0).bank(12.0).to(50, 664.0, 126.0, 176.0).bank(18.0).to(50, 610.0, 142.0, 118.0).to(60, 560.0, 152.0, 60.0), null);
+					falcon.ride(Track.flight(790.0, 110.0, 300.0).to(50, 724.0, 118.0, 226.0).to(50, 664.0, 126.0, 176.0).to(50, 610.0, 142.0, 118.0).to(60, 560.0, 154.0, 60.0).to(100, 445.0, 196.0, -55.0).to(300, 100.0, 262.0, -400.0), null);
 				})
 				.show(20, s -> s.sound("voyage.falcon_land", new Vec3(700.0, 124.0, 200.0), 2.0F, 1.1F))
 				.radio(34, "dax", "m9.flight.1");
@@ -218,9 +218,9 @@ public final class DuskFilms {
 				.shot(150, Point.at(668.3, 159.8, 64.4), Point.at(668.0, 160.0, 80.0), Point.at(668.2, 159.6, 66.4), Point.at(668.0, 160.4, 82.0))
 				.fadeIn(16).without().free().fov(0.88, 0.78)
 				.at(0, s -> {
-					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(688.0, 146.0, 101.0, 60.0F));
+					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(704.0, 143.0, 112.0, 60.0F));
 					shuttle.state = 2;
-					shuttle.ride(Track.from(688.0, 146.0, 101.0).to(46, 678.0, 155.0, 97.5).to(54, 667.0, 159.6, 96.4).to(60, 646.0, 166.0, 101.0).bank(10.0).to(50, 600.0, 172.0, 130.0), null);
+					shuttle.ride(Track.flight(704.0, 143.0, 112.0).to(46, 688.0, 153.0, 113.0).to(54, 666.0, 160.6, 113.0).to(54, 636.0, 167.0, 119.0).to(50, 590.0, 173.0, 142.0), null);
 				})
 				.show(4, s -> s.sound("ship.flyby_heavy", new Vec3(670.0, 160.0, 100.0), 1.4F, 0.8F))
 				.radio(40, "thorne", "m9.core.3")
@@ -236,12 +236,12 @@ public final class DuskFilms {
 				.shot(64, Point.at(694.6, 141.4, 108.4), Point.at(702.8, 141.5, 103.6), Point.at(695.4, 141.6, 109.4), Point.at(703.4, 142.0, 103.4))
 				.radio(8, "dax", "m9.out.1")
 				.radio(48, "me", "m9.out.2")
-				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.at(708, 160, 104))
+				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.near("m9.falcon", 0.0, 0.0, 0.0))
 				.free().without().fov(0.95, 1.0)
 				.at(0, s -> {
 					Actor falcon = s.actor("m9.falcon") != null ? s.actor("m9.falcon") : s.cast("m9.falcon", "falcon", Out.PAD);
 					falcon.state = 2;
-					falcon.ride(Track.from(712.0, 140.0, 99.0).to(40, 712.0, 150.0, 99.0).to(44, 724.0, 164.0, 122.0).bank(16.0).to(50, 700.0, 172.0, 176.0).bank(10.0).to(60, 640.0, 178.0, 250.0), null);
+					falcon.ride(Track.flight(712.0, 140.0, 99.0).heading(-90.0, 0.0).to(52, 735.0, 143.0, 101.0).to(32, 766.0, 150.0, 126.0).to(30, 758.0, 157.0, 176.0).to(32, 708.0, 162.0, 216.0).to(40, 640.0, 167.0, 270.0).to(56, 556.0, 173.0, 346.0).lift(4, 62, 12.0), null);
 					s.dismiss("corin");
 					s.dismiss(Dusk.mate(s));
 				})

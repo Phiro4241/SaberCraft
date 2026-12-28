@@ -88,10 +88,11 @@ final class DockCrane {
 		c.set(305, y + 1, 217, Blocks.GLASS_PANE);
 		c.set(302, y + 1, 211, Blocks.GLASS_PANE);
 		c.set(300, y + 1, 217, Blocks.GLASS_PANE);
+		// (The landing first: a door in the air makes itself steps, and these came down across the great stairs behind the dock.)
+		c.fill(298, y - 1, 213, 299, y - 1, 214, OsmaraBlocks.GRATING);
 		Building.door(c, Building.Door.PLAIN, 300, y, 214, Direction.WEST, s, 1);
 		// Steps up to it from the deck.
 		DockKit.flight(c, 299, 96, 218, Direction.NORTH, 4, 1, OsmaraBlocks.STEEL, null);
-		c.fill(298, y - 1, 213, 299, y - 1, 214, OsmaraBlocks.GRATING);
 		c.fill(299, 96, 215, 299, 98, 215, (x, yy, z) -> null);
 		DockKit.rail(c, "railing", 298.1, 213, 298.1, 215, y, 1, 65);
 		c.prop("railing_2", 299.0, y, 213.1, 0.0F, 4);

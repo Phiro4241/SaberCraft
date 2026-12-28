@@ -196,6 +196,12 @@ public final class FlightPreview {
 
 		if (kind != null) {
 			String[] words = kind.split("_");
+
+			// (LOOK_30_-8: from where one sits, turned by so much and so much up.)
+			if (words[0].equals("LOOK")) {
+				eye = new Battle.Eye(eye.at(), Float.parseFloat(words[1]), Float.parseFloat(words[2]), 0.0F);
+			}
+
 			double far = words.length > 1 ? Double.parseDouble(words[1]) : 30.0;
 			double turn = Math.toRadians(words.length > 2 ? Double.parseDouble(words[2]) : 40.0);
 

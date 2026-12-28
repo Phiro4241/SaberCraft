@@ -29,13 +29,15 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.FlightRun;
 import com.phiro.sabercraft.voyage.Voyage;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Looks on while a script plays, whatever it plays: whether two people share one place, whether somebody at rest hangs in the
- * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}).
+ * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}), and at once
+ * what flies badly ({@link FlightRun}).
  */
 final class VoyageAudit {
 	private static final double NEAR = 48.0;
@@ -48,6 +50,8 @@ final class VoyageAudit {
 	/** What stands about and is no person: where it rests is told once ({@code STOP ...}), for {@code PlanetPreview --planes}. */
 	private static final Set<String> CRAFTS = Set.of("lift", "falcon", "freighter", "shuttle", "xwing", "tie", "petrel", "skiff", "fogboat", "speeder", "crate");
 	private static final Set<String> STOPS = new java.util.TreeSet<>();
+	/** For how many ticks two people went or stood in each other, by who they were. */
+	private static final Map<String, Integer> THROUGH = new TreeMap<>();
 	private static boolean on;
 
 	private VoyageAudit() {
@@ -60,6 +64,8 @@ final class VoyageAudit {
 	static void begin() {
 		SEEN.clear();
 		TOLD.clear();
+		THROUGH.clear();
+		FlightRun.begin();
 		on = true;
 	}
 
@@ -68,12 +74,59 @@ final class VoyageAudit {
 		return new ArrayList<>(TOLD.values());
 	}
 
+	/** Who went through whom, and for how long (told, not judged: in a narrow door it happens). */
+	static String through() {
+		StringBuilder text = new StringBuilder();
+		THROUGH.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(6).forEach(e -> text.append(", ").append(e.getKey()).append(' ').append(e.getValue()));
+		return THROUGH.values().stream().mapToInt(i -> i).sum() + " ticks in which somebody walked through somebody" + text;
+	}
+
+	private static void through(VoyageSession s) {
+		List<Actor> people = new ArrayList<>();
+
+		for (Actor actor : s.actors()) {
+			if (!actor.hidden && !actor.down() && !actor.solid && !actor.key.startsWith("sky.") && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
+				people.add(actor);
+			}
+		}
+
+		for (int i = 0; i < people.size(); i++) {
+			for (int j = i + 1; j < people.size(); j++) {
+				Actor a = people.get(i);
+				Actor b = people.get(j);
+
+				if (a.moved + b.moved > 0.02F && Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.45) {
+					int ticks = THROUGH.merge(a.key + " (" + a.look + ") / " + b.key + " (" + b.look + ")", 1, Integer::sum);
+
+					if (ticks == 1 || ticks % 40 == 12) {
+						SaberCraft.LOGGER.info("PLAY through: {}, goes {} {} | {}, goes {} {}", tell(a), a.walking(), a.moved, tell(b), b.walking(), b.moved);
+					}
+				}
+			}
+		}
+	}
+
 	private static void tick(MinecraftServer server) {
-		if (!on || server.getTickCount() % EVERY != 0 || server.getPlayerList().getPlayers().isEmpty()) {
+		if (!on || server.getPlayerList().getPlayers().isEmpty()) {
 			return;
 		}
 
 		VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+
+		if (s != null) {
+			for (String fault : FlightRun.tick(s)) {
+				TOLD.put("flight " + fault, fault);
+				SaberCraft.LOGGER.warn("AUDIT {}", fault);
+			}
+
+			if (!s.filming()) {
+				through(s);
+			}
+		}
+
+		if (server.getTickCount() % EVERY != 0) {
+			return;
+		}
 
 		if (s == null || s.filming()) {
 			SEEN.clear();
@@ -92,7 +145,7 @@ final class VoyageAudit {
 				}
 			}
 
-			if (!actor.hidden && !actor.down() && !actor.solid && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
+			if (!actor.hidden && !actor.down() && !actor.solid && !actor.key.startsWith("sky.") && !actor.look.startsWith("lift") && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
 				people.add(actor);
 			}
 		}
@@ -103,7 +156,7 @@ final class VoyageAudit {
 			for (int j = i + 1; j < people.size(); j++) {
 				Actor b = people.get(j);
 
-				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < 0.5 && !carries(a, b) && !carries(b, a)) {
+				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < least(a, b) && !carries(a, b) && !carries(b, a)) {
 					now.put("two " + a.key + " " + b.key, "TWO IN ONE PLACE: " + tell(a) + " | " + tell(b));
 				}
 			}
@@ -127,6 +180,13 @@ final class VoyageAudit {
 	/** Whether somebody small sits on the other one's back. */
 	private static boolean carries(Actor under, Actor rider) {
 		return rider.pose == Actor.Pose.SIT && under.pose == Actor.Pose.STAND && rider.y - under.y > 0.3 && Math.hypot(rider.x - under.x, rider.z - under.z) < 0.4;
+	}
+
+	/** So near two may be to each other at the least: things lie side by side on a table, and somebody sits on a stool. */
+	private static double least(Actor a, Actor b) {
+		boolean thing = a.look.startsWith("prop:") || b.look.startsWith("prop:");
+		boolean stand = a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND;
+		return !thing ? stand ? 0.7 : 0.5 : a.look.startsWith("prop:") && b.look.startsWith("prop:") || !stand ? 0.0 : 0.5;
 	}
 
 	/** (Beasts, ships, gulls in the air, the stone that is held up, small animals and droids that hover have their own rules.) */
@@ -168,14 +228,20 @@ final class VoyageAudit {
 				return "IN A WALL";
 			}
 		} else if (a.pose == Actor.Pose.SIT) {
-			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2));
+			// (Aboard, unseen lids over the seats keep the player off them: they are no part of the seat.)
+			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2), a.place.equals(Where.PLANET) ? Double.MAX_VALUE : at.y + SEAT + 0.05);
 
 			if (Double.isNaN(top) || top < at.y + SEAT - 0.2) {
 				return "SITS ON NOTHING";
 			}
 
 			if (top > at.y + SEAT + 0.2) {
-				return String.format(Locale.ROOT, "SITS %.2f IN THE SEAT", top - at.y - SEAT);
+				// (The back of a bench that stands askew reaches a little under the sides of who sits on it.)
+				double middle = top(level, new AABB(at.x - 0.05, at.y - 0.6, at.z - 0.05, at.x + 0.05, at.y + 1.1, at.z + 0.05));
+
+				if (Double.isNaN(middle) || middle > at.y + SEAT + 0.2) {
+					return String.format(Locale.ROOT, "SITS %.2f IN THE SEAT", top - at.y - SEAT);
+				}
 			}
 		}
 
@@ -184,11 +250,16 @@ final class VoyageAudit {
 
 	/** The highest solid thing in a box of the world (cut off at its lid), or NaN. */
 	private static double top(ServerLevel level, AABB box) {
+		return top(level, box, Double.MAX_VALUE);
+	}
+
+	/** The same without what only begins above that height. */
+	private static double top(ServerLevel level, AABB box, double below) {
 		double top = Double.NaN;
 
 		for (VoxelShape shape : level.getBlockCollisions(null, box)) {
 			for (AABB part : shape.toAabbs()) {
-				if (part.intersects(box)) {
+				if (part.intersects(box) && part.minY < below) {
 					double y = Math.min(part.maxY, box.maxY);
 					top = Double.isNaN(top) ? y : Math.max(top, y);
 				}

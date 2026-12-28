@@ -1,0 +1,6 @@
+# What can be checked without playing it: whether all stairs can be walked, whether one bumps into the ships where they are
+# seen, and how they fly in all films.
+stairs
+hulls
+enter m1.guns
+flights

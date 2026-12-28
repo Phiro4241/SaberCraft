@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Passing;
 import com.phiro.sabercraft.voyage.People;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
@@ -481,13 +483,55 @@ public final class Crowd {
 			}
 		}
 
-		double rad = Math.toRadians(l.yaw);
+		// (Whoever leads and stands may turn to them, look about: their own place does not go round with that.)
+		boolean goes = leader.walker.busy() && l.goal() != null;
+
+		if (first) {
+			soul.heading = l.yaw;
+			soul.turns = 0;
+		} else if (goes && soul.stood != null) {
+			// (Off again: beside them on the way they take now, before they have turned to it.)
+			Vec3 to = l.wayPoint(1.2);
+			soul.heading = Math.hypot(to.x - at.x, to.z - at.z) > 0.3 ? Math.toDegrees(Math.atan2(at.x - to.x, to.z - at.z)) : l.yaw;
+			soul.turns = 25;
+		} else if (goes && soul.turns > 0 && Math.abs(Mth.wrapDegrees(l.yaw - soul.heading)) > 30.0) {
+			soul.turns--;
+		} else if (goes) {
+			soul.heading = l.yaw;
+			soul.turns = 0;
+		}
+
+		double rad = Math.toRadians(soul.heading);
 		double fx = -Math.sin(rad);
 		double fz = Math.cos(rad);
 
 		if (left > 0.01) {
 			base = base.subtract(fx * left, 0.0, fz * left);
 		}
+
+		if (!first && (goes ? soul.stood != null : !at.equals(soul.stood))) {
+			// (Come to rest, or off the other way: each stays on the side they stand on, nobody goes through another to the
+			// far side. The first of them decides that for all who go along.)
+			double beside = 0.0;
+			boolean hand = false;
+
+			for (Soul one : this.all) {
+				if (one.leader == leader) {
+					beside += ((one.a.x - at.x) * -fz + (one.a.z - at.z) * fx) * one.side;
+					hand |= one.child();
+				}
+			}
+
+			if (beside < 0.0 && !hand) {
+				for (Soul one : this.all) {
+					if (one.leader == leader) {
+						one.side = -one.side;
+					}
+				}
+			}
+		}
+
+		soul.stood = goes || first ? null : at;
 
 		Ways ways = s.ways(Where.PLANET);
 		boolean near = a.place.equals(s.place()) && ways.loaded(base.x, base.z);
@@ -507,6 +551,24 @@ public final class Crowd {
 			}
 		}
 
+		if (goes) {
+			soul.asideX = 0.0;
+			soul.asideZ = 0.0;
+
+			if (near) {
+				// (Round those who stand along the way.)
+				Vec3 clear = Passing.clear(s, a, x, floor, z, soul.back > 0.6 ? base : base.subtract(fx * 0.7, 0.0, fz * 0.7));
+				x = clear.x;
+				floor = clear.y;
+				z = clear.z;
+			}
+		} else if (near && (first || (s.time() + a.id) % 10 == 0)
+				&& !(even(s, ways, x + soul.asideX, floor, z + soul.asideZ) && this.life.free(s, a, x + soul.asideX, floor, z + soul.asideZ))) {
+			this.aside(s, ways, soul, x, floor, z, fx, fz);
+		}
+
+		x += soul.asideX;
+		z += soul.asideZ;
 		soul.goalX = x;
 		soul.goalZ = z;
 
@@ -525,14 +587,32 @@ public final class Crowd {
 			most = d;
 		}
 
-		boolean walks = leader.walker.busy() && l.moved > 0.004F || d > 0.35;
+		// (Quite up to their own place, or two stand in each other half.)
+		boolean comes = goes && l.moved > 0.004F || d > 0.35;
+		soul.settles = comes || soul.settles && d > 0.1;
+		boolean walks = comes || soul.settles;
 
 		if (walks && d > 0.02) {
 			double step = Math.min(d, most);
-			a.x += dx / d * step;
-			a.z += dz / d * step;
-			a.driven = (float) step;
-			a.yaw = Mth.approachDegrees(a.yaw, step > 0.02 ? (float) Math.toDegrees(Math.atan2(-dx, dz)) : l.yaw, 12.0F);
+			Vec3 from = a.pos();
+			Vec3 next = from.add(dx / d * step, 0.0, dz / d * step);
+
+			if (near) {
+				Vec3 there = new Vec3(x, floor, z);
+				next = Passing.slide(s, a, from, next, there, there);
+				double close = Math.min(0.6, Math.hypot(x - l.x, z - l.z) - 0.05);
+				double then = Math.hypot(next.x - l.x, next.z - l.z);
+
+				if (l.moved >= 0.004F && then < close && then < Math.hypot(from.x - l.x, from.z - l.z)) {
+					// (The one who leads comes past them, turned round where it is narrow: that one first.)
+					next = from;
+				}
+			}
+
+			a.x = next.x;
+			a.z = next.z;
+			a.driven = (float) Math.hypot(next.x - from.x, next.z - from.z);
+			a.yaw = Mth.approachDegrees(a.yaw, step > 0.02 ? (float) Math.toDegrees(Math.atan2(from.x - next.x, next.z - from.z)) : (float) soul.heading, 12.0F);
 			a.headYaw = Mth.approachDegrees(a.headYaw, a.yaw, 12.0F);
 		}
 
@@ -552,6 +632,43 @@ public final class Crowd {
 			a.act(own[s.random.nextInt(own.length)]);
 			soul.actUntil = s.time() + 80 + s.random.nextInt(140);
 			a.lookAt(l.eye(), 60.0F, !soul.soldier());
+		}
+	}
+
+	/** Whether one stands level there: not half in a bench or on the edge of a step. */
+	static boolean even(VoyageSession s, Ways ways, double x, double y, double z) {
+		for (int i = 0; i < 4; i++) {
+			double floor = ways.floor(x + (i % 2 == 0 ? 0.2 : -0.2), y, z + (i < 2 ? 0.2 : -0.2), 0.7);
+
+			if (Double.isNaN(floor) || Math.abs(floor - y) > 0.13) {
+				return false;
+			}
+		}
+
+		// (The ways know a bench only where it is under the middle of a block.)
+		Vec3 at = s.world(new Vec3(x, y, z));
+		return s.level(s.place()).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
+	}
+
+	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
+	private void aside(VoyageSession s, Ways ways, Soul soul, double x, double y, double z, double fx, double fz) {
+		soul.asideX = 0.0;
+		soul.asideZ = 0.0;
+
+		for (double far : new double[] {0.0, 0.7, 1.1, 1.6}) {
+			for (int i = 0; i < (far == 0.0 ? 1 : 8); i++) {
+				// (Rather back or to the side than before the others.)
+				double turn = Math.PI + (i % 2 == 0 ? 1 : -1) * (i + 1) / 2 * Math.PI / 4.0;
+				double dx = (fx * Math.cos(turn) - fz * Math.sin(turn)) * far;
+				double dz = (fz * Math.cos(turn) + fx * Math.sin(turn)) * far;
+				double floor = ways.floor(x + dx, y, z + dz, 0.7);
+
+				if (!Double.isNaN(floor) && even(s, ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
+					soul.asideX = dx;
+					soul.asideZ = dz;
+					return;
+				}
+			}
 		}
 	}
 

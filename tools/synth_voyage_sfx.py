@@ -579,6 +579,80 @@ def gull(rng, i):
     return hall(x, "plaza", .3, .6)
 
 
+@sound("gull_far", .15, 3, range_=96, subtitle=True)
+def gull_far(rng, i):
+    """The same birds a long way off: thin, a few of them, the air has taken the edges."""
+    x = np.zeros(int(3.4 * RATE))
+
+    for start, long, high_, loud in (((.05, .5, 1.0, 1), (.8, .34, .93, .6), (1.7, .42, 1.08, .45)), ((.05, .3, 1.05, .7), (.5, .62, .95, 1)), ((.05, .4, .9, .8), (1.3, .55, 1.0, 1), (2.2, .26, 1.1, .4)))[i]:
+        t = axis(long)
+        base = 1180 * high_ * rng.uniform(.95, 1.05)
+        pitch = curve(t, [(0, base * .8), (long * .25, base * 1.12), (long * .6, base), (long, base * .75)])
+        put(x, start, throat(pitch, [(1700, 600, 1), (2700, 700, .4)], rng, .3, .05, 1.1) * arch(t, long, .35, .7), loud)
+
+    return hall(shape(x, chain(high(600), low(2600))), "wide", .9, 1.8)
+
+
+@sound("bird_chirr", .15, 4, range_=32, subtitle=True)
+def bird_chirr(rng, i):
+    """Something small under a roof: a dry little run, down or up."""
+    count, step, start, end = ((7, .062, 4300, 3300), (5, .085, 3500, 4200), (11, .045, 3900, 3500), (3, .13, 4500, 3700))[i]
+    x = np.zeros(int((count * step + .5) * RATE))
+
+    for k in range(count):
+        long = step * .62
+        t = axis(long)
+        f = start + (end - start) * k / max(1, count - 1) + rng.normal(0, 45)
+        note = sine(f * (1.12 - .22 * t / long)) + .12 * sine(2 * f * (1.12 - .22 * t / long))
+        put(x, .02 + k * step * rng.uniform(.97, 1.03), note * arch(t, long, .3, .8), (.55 + .45 * np.sin(np.pi * (k + .8) / (count + .6))) * rng.uniform(.85, 1.05))
+
+    return hall(x, "plaza", .22, .5)
+
+
+@sound("bird_whistle", .16, 4, range_=64, subtitle=True)
+def bird_whistle(rng, i):
+    """Out over the open land: two or three clear notes, then nothing for a long time."""
+    notes = (((0, .42, 1960, 2080), (.62, .7, 1570, 1480)), ((0, .24, 1750, 1900), (.34, .24, 1900, 2050), (.72, .85, 2350, 1990)), ((0, 1.1, 1660, 2210),), ((0, .3, 2210, 2170), (.5, .3, 2210, 2150), (1.05, .6, 1840, 1750)))[i]
+    x = np.zeros(int((notes[-1][0] + notes[-1][1] + .3) * RATE))
+
+    for start, long, a, b in notes:
+        t = axis(long)
+        pitch = curve(t, [(0, a * .97), (long * .2, a), (long * .75, b), (long, b * .985)]) * (1 + .004 * np.sin(2 * np.pi * 6.5 * t))
+        put(x, .02 + start, (sine(pitch) + .06 * sine(2 * pitch) + .03 * hiss(long, 1500, 5000, rng, -3)) * arch(t, long, .3, .6))
+
+    return hall(x, "wide", .5, 1.8)
+
+
+@sound("bird_wings", .2, 3, range_=20, subtitle=True)
+def bird_wings(rng, i):
+    """Off a ledge and away: soft beats that get quicker and fainter. No cry."""
+    count = (9, 13, 6)[i]
+    x = np.zeros(int(2.0 * RATE))
+    at = .02
+
+    for k in range(count):
+        long = .085
+        t = axis(long)
+        put(x, at, (hiss(long, 180, 1500, rng, -4) + .35 * hiss(long, 1500, 5200, rng, -4)) * arch(t, long, .4, .9), (1 - .75 * k / count) * rng.uniform(.75, 1))
+        at += .115 - .035 * min(1, k / 5) + rng.uniform(-.006, .006)
+
+    return hall(x, "plaza", .15, .4)
+
+
+@sound("bird_dusk", .17, 3, range_=64, subtitle=True)
+def bird_dusk(rng, i):
+    """When the lamps are lit: low, hollow, a question."""
+    notes = (((0, .34, 392), (.55, .75, 349)), ((0, .9, 330),), ((0, .22, 415), (.34, .22, 415), (.8, .7, 370)))[i]
+    x = np.zeros(int((notes[-1][0] + notes[-1][1] + .3) * RATE))
+
+    for start, long, f in notes:
+        t = axis(long)
+        pitch = curve(t, [(0, f * .93), (long * .25, f), (long * .7, f * 1.01), (long, f * .92)])
+        put(x, .02 + start, (sine(pitch) + .16 * sine(2 * pitch) + .05 * sine(3 * pitch) + .08 * hiss(long, 250, 1200, rng, -4)) * arch(t, long, .35, .7))
+
+    return hall(x, "wide", .45, 1.6)
+
+
 @sound("cat_purr", loop=3.0, loud=-32, range_=6)
 def cat_purr(rng, i):
     s = 3.0

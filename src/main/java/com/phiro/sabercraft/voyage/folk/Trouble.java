@@ -543,8 +543,8 @@ final class Trouble {
 					this.gull.yaw += (float) (this.s.random.nextGaussian() * 25.0);
 				}
 
-				if (this.since % 110 == 40) {
-					this.s.sound("voyage.gull", this.gull.pos(), 0.8F, 1.25F);
+				if (this.since % 270 == 40) {
+					this.s.sound("voyage.gull", this.gull.pos(), 0.5F, 1.25F);
 				}
 
 				this.call(fisher, "call", 260);

@@ -252,6 +252,8 @@ public final class QuayHouse {
 		Building.window(c, Window.ROUND, X1, ATTIC + 2, 359, E, STYLE, 31);
 		Building.window(c, Window.ROUND, X0, ATTIC + 2, 360, W, STYLE, 32);
 		Building.dormer(c, 291, ATTIC, Z0, N, STYLE);
+		// (Its eave ends where the attic begins: it would hang over the head of the stair.)
+		c.clear(293, ATTIC + 1, 355, 293, ATTIC + 1, 358);
 		Building.dormer(c, 303, ATTIC, Z0, N, STYLE);
 		Building.dormer(c, 300, ATTIC, Z1, S, STYLE);
 		// The kitchen's chimney goes up outside the gable.

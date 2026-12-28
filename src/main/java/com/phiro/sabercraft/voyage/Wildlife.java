@@ -1025,10 +1025,6 @@ public final class Wildlife implements Feature {
 					a.act(what < 4 ? "" : what < 7 ? "preen" : what < 9 ? "eat" : what == 9 ? "call" : what < 12 ? "look" : "sleep");
 					l.until = now + (a.act.equals("call") ? 34 : a.act.equals("sleep") ? 300 : 60 + s.random.nextInt(120));
 
-					if (a.act.equals("call") && d < 50.0) {
-						s.sound("voyage.gull", a.eye(), 0.8F, 0.9F + s.random.nextFloat() * 0.25F);
-					}
-
 					if (what == 3) {
 						a.yaw += s.random.nextFloat() * 120.0F - 60.0F;
 						a.headYaw = a.yaw;
@@ -1042,8 +1038,11 @@ public final class Wildlife implements Feature {
 				}
 
 				if (now == l.flees || l.goal == Vec3.ZERO) {
-					if (d < 40.0) {
-						s.sound("voyage.gull", a.eye(), 0.9F, 1.05F + s.random.nextFloat() * 0.2F);
+					// (A whole row takes off at once: one cries, and seldom; of the others one hears the wings.)
+					if (d < 26.0 && s.every("gulls.cry", 700)) {
+						s.sound("voyage.gull", a.eye(), 0.45F, 1.05F + s.random.nextFloat() * 0.2F);
+					} else if (d < 16.0 && s.every("gulls.wings", 50)) {
+						s.sound("voyage.bird_wings", a.eye(), 0.5F, 0.92F + s.random.nextFloat() * 0.2F);
 					}
 
 					// Away from whoever comes, and up.

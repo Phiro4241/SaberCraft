@@ -163,9 +163,9 @@ public final class Out {
 
 		if (me.y < 142.0 && me.z > 52.0) {
 			once(s, "ship", () -> {
-				Actor falcon = s.cast("m9.falcon", "falcon", Where.map(776.0, 176.0, 150.0, 60.0F));
+				Actor falcon = s.cast("m9.falcon", "falcon", Where.map(640.0, 182.0, 250.0, -150.0F));
 				falcon.state = 2;
-				falcon.ride(Track.from(776.0, 176.0, 150.0).to(60, 744.0, 160.0, 122.0).to(60, 712.0, 146.0, 99.0).to(24, 712.0, 140.0, 99.0).level(), () -> {
+				falcon.ride(Track.flight(640.0, 182.0, 250.0).to(44, 670.0, 172.0, 190.0).to(33, 684.0, 164.0, 146.0).to(30, 692.0, 158.5, 114.0).to(48, 712.0, 156.0, 99.0).arrives(PAD.yaw()).stops().lift(112, 190, -16.0), () -> {
 					falcon.at(PAD);
 					falcon.state = 1;
 				});

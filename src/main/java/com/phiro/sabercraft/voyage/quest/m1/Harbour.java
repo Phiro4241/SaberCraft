@@ -46,6 +46,15 @@ public final class Harbour {
 		if (s.has("ch1.opt.prisoner")) {
 			s.cast("tamsin", Where.map(312.4, 80.0, 233.8, 140.0F)).act("lookout");
 		}
+
+		guard(s);
+	}
+
+	/** One of the Empire's by the gate: there from the start, so that nobody on a round of their own takes that post first. */
+	private static void guard(VoyageSession s) {
+		if (s.actor("m1.guard") == null) {
+			s.cast("m1.guard", "storm:2", Where.of("town.checkpoint.guard2")).act("crossed");
+		}
 	}
 
 	public static void stages(Quest quest) {
@@ -136,14 +145,15 @@ public final class Harbour {
 		}
 
 		if (s.has("ch1.opt.prisoner")) {
-			s.cast("tamsin", "town.dock.corner").act("lookout");
+			// (Beside the corner: others stop there on their rounds.)
+			s.cast("tamsin", Where.map(303.6, 83.0, 229.7, -90.0F)).act("lookout");
 		}
 
 		Actor sefa = s.cast("sefa", Where.map(310.9, 80.0, 230.6, 90.0F)).hold("book");
 		s.after(50, () -> s.walk(sefa, Where.of("town.harbour.door").step(0.0, 0.0, 0.8), 1.5, () -> sefa.act("write")));
 		// The Empire's desk at the gate.
 		s.cast("denn", Where.map(299.6, 86.0, 236.6, -80.0F)).act("read").hold("datapad");
-		s.cast("m1.guard", "storm:2", Where.of("town.checkpoint.guard2")).act("crossed");
+		guard(s);
 		// The market packs up.
 		s.cast("nilo", Where.of("town.market.nilo.front").facing(-60.0F)).act("carry").hold("crate");
 		s.cast("bexa", "town.market.bexa.front").act("count");

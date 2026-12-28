@@ -159,7 +159,7 @@ final class FortWalls {
 		c.fill(378, 108, 105, 381, 108, 107, Blocks.AIR);
 		// The stair up to the control room.
 		Building.stairs(c, OsmaraBlocks.STEEL, Works.panels(2, true), null, 1, new int[] {385, 106, 104}, new int[] {392, 112, 104});
-		c.clear(389, 111, 104, 391, 111, 104);
+		c.clear(388, 111, 104, 391, 111, 104);
 		c.set(392, 111, 104, OsmaraBlocks.IMP_FLOOR);
 		c.set(384, 111, 105, OsmaraBlocks.IMP_LIGHT);
 		c.set(388, 111, 106, OsmaraBlocks.IMP_LIGHT);
@@ -183,7 +183,7 @@ final class FortWalls {
 
 	private static void control(Canvas c) {
 		Works.hollow(c, 384, 112, 104, 392, 116, 120, METAL_FLOOR, Works.panels(4, false));
-		c.clear(389, 111, 104, 391, 111, 104);
+		c.clear(388, 111, 104, 391, 111, 104);
 		Works.lining(c, 384, 112, 104, 392, 116, 120, Works.panels(1, true), Works.panels(8, false), (x, y, z) -> (x == 383 ? OsmaraBlocks.IMP_STRIP : OsmaraBlocks.IMP_PANEL_DARK).state());
 
 		// A bay of glass over the yard, standing out one cell.
