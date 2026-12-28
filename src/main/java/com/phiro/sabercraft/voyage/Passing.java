@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
  * Phase 34: whoever walks goes round those who stand in the way, and two who come towards each other give way to their
  * right, so that nobody walks through anybody. Where somebody would come too near, their step goes along a circle round
  * the other instead; their way and where it ends stay as they are. Where there is no room for that they go on as before.
+ * Of two whose ways cross one waits a moment.
  */
 public final class Passing {
 	/** So far from somebody's middle one goes past them, and past somebody who comes towards one. */
@@ -20,6 +21,8 @@ public final class Passing {
 	private static final double SEES = 2.4;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
+	/** So near two whose ways cross do not come: one of them waits. */
+	private static final double CROSSES = 0.62;
 	/** After so many whoever only stands about there is asked to make room, see {@link Room}. */
 	private static final int ASKS = 14;
 
@@ -96,6 +99,27 @@ public final class Passing {
 		return along < -0.4 || along > 0.6;
 	}
 
+	/** Whether somebody else is just crossing their way so close before them that they had better wait a moment. */
+	private static boolean yields(VoyageSession s, Actor a, Vec3 from, Vec3 next) {
+		if (s.film != null && !a.quest.isEmpty()) {
+			return false;
+		}
+
+		for (Actor other : s.actors()) {
+			if (other == a || other.id > a.id || other.moved < 0.004F || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3 || Room.near(a, other) || hinders(a, other)) {
+				continue;
+			}
+
+			double far = Math.hypot(next.x - other.x, next.z - other.z);
+
+			if (far < CROSSES && far < Math.hypot(from.x - other.x, from.z - other.z)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/** Whether that is a thing one goes to: the stool one is to sit on is not gone round. */
 	private static boolean goal(Actor other, Vec3 end) {
 		return !Room.body(other) && Math.hypot(end.x - other.x, end.z - other.z) < 0.45;
@@ -122,6 +146,11 @@ public final class Passing {
 			// (Straight on, until they are out of it.)
 			a.round = taken(s, a, from, end) ? a.round : 0;
 			return next;
+		}
+
+		if (a.round <= ASKS && yields(s, a, from, next)) {
+			a.round += 2;
+			return from;
 		}
 
 		for (Actor other : s.actors()) {

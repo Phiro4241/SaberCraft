@@ -144,6 +144,7 @@ public final class Room {
 		List<Actor> fresh = new ArrayList<>();
 		List<Actor> rests = new ArrayList<>();
 		List<Actor> rises = new ArrayList<>();
+		List<Actor> passers = new ArrayList<>();
 		Map<Integer, Was> now = new HashMap<>();
 
 		// (A film ends as it begins: with a cut.)
@@ -185,6 +186,10 @@ public final class Room {
 			people.add(a);
 
 			if (walks || a.pose == Actor.Pose.RIDE) {
+				if (blind && s.film != null && a.quest.isEmpty() && a.walking() && a.track() == null) {
+					passers.add(a);
+				}
+
 				continue;
 			}
 
@@ -226,6 +231,10 @@ public final class Room {
 
 		for (Actor a : rises) {
 			this.rises(a, people);
+		}
+
+		for (Actor a : passers) {
+			this.passes(a, people);
 		}
 
 		if (moved || s.talk != null && !this.talked) {
@@ -748,6 +757,26 @@ public final class Room {
 		}
 	}
 
+	/** Somebody of the town is just on their way through the place a film cuts to: beside those it shows, not in them. */
+	private void passes(Actor a, List<Actor> people) {
+		for (Actor other : people) {
+			if (other.quest.isEmpty() || Math.abs(a.y - other.y) > 1.2 || Math.hypot(a.x - other.x, a.z - other.z) > 0.9 || near(a, other)) {
+				continue;
+			}
+
+			Vec3 to = this.free(a, a.pos(), false, false, people);
+
+			if (to != null) {
+				this.tells("PASSED THROUGH THE PICTURE", to.y - a.y, a);
+				a.x = to.x;
+				a.y = to.y;
+				a.z = to.z;
+			}
+
+			return;
+		}
+	}
+
 	/** Whether they may stand somewhere else at once: nobody sees it, and they do not come from somewhere just now (at the cut to a film nobody asks where from). */
 	private boolean hops(Actor a) {
 		return this.unseen() && a.driven < 0.01F && (a.moved < 0.01F || this.s.film != null);
@@ -1142,7 +1171,8 @@ public final class Room {
 
 	// --- Bodies ----------------------------------------------------------------------------------------------------------------------
 
-	private static boolean near(Actor a, Actor b) {
+	/** Whether those two are close to each other on purpose. */
+	static boolean near(Actor a, Actor b) {
 		return a.close.contains(b.key) || b.close.contains(a.key);
 	}
 

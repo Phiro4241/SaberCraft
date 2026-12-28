@@ -121,7 +121,7 @@ public final class Stands {
 	}
 
 	static String tell(Actor a) {
-		return String.format(Locale.ROOT, "%s (%s) at %s %.2f %.2f %.2f yaw %.0f, %s%s%s", a.key, a.look, a.place, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "" : " " + a.act, a.quest.isEmpty() ? "" : ", of " + a.quest);
+		return String.format(Locale.ROOT, "%s (%s) at %s %.2f %.2f %.2f yaw %.0f, %s%s%s", a.key, a.look, a.place, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "" : " " + a.act, (a.walking() ? " walks" : a.moved + a.driven > 0.01F ? " goes" : "") + (a.quest.isEmpty() ? "" : ", of " + a.quest));
 	}
 
 	/** What is wrong with the place somebody at rest is in, or null. */
