@@ -69,10 +69,7 @@ public final class PlanetFloats {
 			new Allowed("^FLOATS mist_gutter_\\d .* 0\\.03x0\\.04x0\\.03 ", null, "drops that fall from a gutter"),
 			new Allowed("^ENDS +span_wire ", new double[] {558, 764, 561, 768}, "a fishing line ends in the water"),
 			new Allowed("^BLOCKS alone ", new double[] {572, 597, 575, 600}, "bone inside the great skull, which is a thing"),
-			// (These three are built anew by others: to be taken out here when that has come.)
-			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {340, 530, 470, 610}, "the wreck, built anew"),
-			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {430, 190, 510, 270}, "the lighthouse, built anew"),
-			new Allowed("^ENDS +span_flags ", new double[] {600, 440, 610, 450}, "flags of the race, built anew"));
+			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {340, 530, 470, 610}, "the wreck, built anew"));
 
 	/** (What sticks to a wall, hangs, or lies only on its ends or its feet by its nature: how far it is to the ground says nothing of it.) */
 	private static final java.util.regex.Pattern FREE = java.util.regex.Pattern.compile(
