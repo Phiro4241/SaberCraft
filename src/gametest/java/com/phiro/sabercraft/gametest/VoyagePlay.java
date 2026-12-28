@@ -1692,6 +1692,11 @@ public final class VoyagePlay {
 
 				bumps = round && this.context.computeOnClient(client -> client.player.horizontalCollision) ? bumps + 1 : 0;
 
+				// (Up a whole block one jumps, as anybody would.)
+				if (bumps > 4 && bumps % 12 == 5 && this.context.computeOnClient(client -> client.player.onGround() && goal.y > client.player.getY() + 0.55 && goal.y < client.player.getY() + 1.2)) {
+					this.context.getInput().holdKeyFor(GLFW.GLFW_KEY_SPACE, 3);
+				}
+
 				if (bumps > 20) {
 					int key = sides++ % 2 == 0 ? GLFW.GLFW_KEY_D : GLFW.GLFW_KEY_A;
 					this.context.getInput().holdKey(key);

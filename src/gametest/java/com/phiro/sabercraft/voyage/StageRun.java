@@ -18,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -613,7 +614,11 @@ public final class StageRun {
 
 		if (sits) {
 			this.sat = Sit.sits(s) ? s.count(Sit.COUNT) - 1000.0F : Float.isNaN(this.sat) ? s.player().getYRot() : this.sat;
-			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f SIT - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - 0.5, s.pos().z, this.sat, s.place()));
+			// (Their legs are straight: on a floor they lie on it, over an edge they hang, see RiderPose.)
+			Vec3 at = s.world(s.pos().add(-Math.sin(Math.toRadians(this.sat)) * 0.6, 0.0, Math.cos(Math.toRadians(this.sat)) * 0.6));
+			double floor = Room.top(s, s.place(), new AABB(at.x - 0.1, at.y - 0.6, at.z - 0.1, at.x + 0.1, at.y + 0.1, at.z + 0.1), Double.MAX_VALUE);
+			boolean flat = floor > at.y - 0.1;
+			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f %s - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - (flat ? 0.0 : 0.5), s.pos().z, this.sat, flat ? "GROUND" : "SIT", s.place()));
 		} else {
 			this.sat = Float.NaN;
 		}

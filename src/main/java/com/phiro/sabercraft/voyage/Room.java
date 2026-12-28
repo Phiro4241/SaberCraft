@@ -796,7 +796,8 @@ public final class Room {
 
 	/** Somebody who cannot get past them asks this one to make room; whether they do. */
 	boolean asks(Actor a, Actor who, Vec3 to) {
-		if (a.brain != null || a.walking() || weight(a) >= 5 || this.steps.containsKey(a) || this.s.talk != null && this.s.talk.with(a.key)) {
+		// (A stool in the way does not step aside.)
+		if (!body(a) || a.brain != null || a.walking() || weight(a) >= 5 || this.steps.containsKey(a) || this.s.talk != null && this.s.talk.with(a.key)) {
 			return false;
 		}
 
@@ -1122,11 +1123,16 @@ public final class Room {
 
 	/** So far apart two who stand about are at the least (in a film they may stand closer, shoulder to shoulder). */
 	static double apart(Actor a, Actor b) {
-		if (!up(a.pose) || !up(b.pose) || Folk.droid(a.look) || Folk.droid(b.look)) {
+		if (!up(a.pose) || !up(b.pose)) {
 			return 0.0;
 		}
 
-		return Math.min(a.height * a.scale, b.height * b.scale) < 1.4 ? 0.52 : ELBOWS.contains(a.act) || ELBOWS.contains(b.act) ? 0.95 : 0.7;
+		if (Folk.droid(a.look) || Folk.droid(b.look)) {
+			// (Beside those of a story they are as they were put.)
+			return a.quest.isEmpty() && b.quest.isEmpty() ? 0.88 : 0.0;
+		}
+
+		return Math.min(a.height * a.scale, b.height * b.scale) < 1.4 ? 0.52 : ELBOWS.contains(a.act) && ELBOWS.contains(b.act) ? 1.05 : ELBOWS.contains(a.act) || ELBOWS.contains(b.act) ? 0.95 : 0.7;
 	}
 
 	/** Whether somebody is where the player is. */
@@ -1138,7 +1144,7 @@ public final class Room {
 		}
 
 		// (Who only lives here gives them an arm's length; whoever belongs to the scene may stand shoulder to shoulder with them.)
-		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < (ELBOWS.contains(a.act) ? 0.95 : 0.7) && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
+		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < (ELBOWS.contains(a.act) ? 0.95 : 0.8) && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
 	}
 
 	private static Disc[] me(Vec3 at) {

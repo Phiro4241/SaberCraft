@@ -149,14 +149,14 @@
 22.3 town.house4.bed
 
 = bexa home:town.house4.guest speed:1.3
-0 @264.3,95.6,226.0,0,bed
+0 town.house4.bed
 6.2 @267.5,91,221.5,90 cook:ladle+hum 30-50
 7.3 town.market.bexa weigh:scales+wave+trade 60-110 | town.market.bexa+-0.9,0.2 sweep:broom+hum 25-40 | town.market.spices think+weigh:bread 15-25
 12.3 town.market.bexa eat:bread+talk+shakehead 40-60
 13 town.market.bexa weigh:scales+wave+trade 60-110 | town.market.bexa.front crossed+talk 20-35 | town.market.nilo.front crossed+point+shakehead 12-20
 18.3 town.market.bexa count:coins+sweep:broom 30-50
 19.1 @267.5,91,221.5,90 cook:ladle+hum 40-60 | town.house4.table.seat mend+hum 60-90
-22 @264.3,95.6,226.0,0,bed
+22 town.house4.bed
 
 = hesk home:town.house7.bed speed:1.2
 0 town.house7.radio.seat listen+write:pen 80-120

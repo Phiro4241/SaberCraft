@@ -33,6 +33,8 @@ public final class Life {
 	private static final double ROOM = 0.6;
 	/** The same for two who both stand. */
 	private static final double STANDS = 0.8;
+	/** The same beside somebody who holds their arms over their head: their elbows stick out. */
+	private static final double COWERS = 1.15;
 	final Crowd crowd = new Crowd(this);
 	final Minds minds = new Minds(this);
 	final Chatter chatter = new Chatter(this);
@@ -424,7 +426,7 @@ public final class Life {
 	boolean free(VoyageSession s, Actor who, double x, double y, double z) {
 		for (Actor actor : s.actors()) {
 			if (actor != who && !actor.hidden && !actor.down() && actor.height > 1.0F && actor.radius < 0.7F && actor.place.equals(who.place) && Math.abs(actor.y - y) < 1.3
-					&& Math.hypot(actor.x - x, actor.z - z) < STANDS) {
+					&& Math.hypot(actor.x - x, actor.z - z) < (actor.act.equals("cower") ? COWERS : STANDS)) {
 				return false;
 			}
 		}
