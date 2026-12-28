@@ -268,7 +268,8 @@ public final class Walker {
 	private void stand(VoyageSession s) {
 		Actor a = this.a;
 
-		if (this.at == null || this.at.kind() != Place.Kind.STAND || !Where.PLANET.equals(a.place) || !s.on(Where.PLANET) || this.stood++ % 10 != 0) {
+		// (Whoever keeps beside another one, or has run off, has no place of their own just then.)
+		if ((this.at == null ? a.walking() || a.pose != Actor.Pose.STAND : this.at.kind() != Place.Kind.STAND) || !Where.PLANET.equals(a.place) || !s.on(Where.PLANET) || this.stood++ % 10 != 0) {
 			return;
 		}
 

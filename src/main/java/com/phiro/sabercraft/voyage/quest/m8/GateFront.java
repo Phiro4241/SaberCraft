@@ -106,7 +106,7 @@ final class GateFront {
 
 	private static void waiting(VoyageSession s) {
 		for (int i = 0; i < LOOKS.size(); i++) {
-			Actor one = Town.thing(s, "m8.wait." + i, LOOKS.get(i), Town.ground(s, 301.3 + i % 2 * 1.05, 86.0, 236.4 + i / 2 * 1.25 + i % 2 * 0.4, 90.0F));
+			Actor one = Town.thing(s, "m8.wait." + i, LOOKS.get(i), Town.ground(s, 301.2 + i % 2 * 0.65, 86.0, 236.2 + i / 2 * 1.25 + i % 2 * 0.62, 90.0F));
 			one.act(i % 2 == 0 ? "beckon" : "knock");
 			one.hold(i == 5 ? "doll" : i == 3 ? "basket" : "");
 		}

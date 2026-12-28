@@ -115,7 +115,14 @@ public final class Mission9 {
 		s.cast("sefa", "town.harbour.desk.seat").pose(Actor.Pose.SIT).act("write");
 		s.cast("mira", Where.map(322.3, 86.0, 255.3, -90.0F)).act("crossed");
 		s.cast("dax", Where.map(315.5, 80.0, 226.0, -90.0F)).act("repair");
-		s.cast("rorrak", Where.map(324.75, 86.0, 262.4, -90.0F)).pose(Actor.Pose.SIT).act("think");
+
+		if (s.has("c2.barricades")) {
+			// (Where he used to sit there is a barricade now; he sits before it, his back against it.)
+			s.cast("rorrak", Where.map(325.45, 86.0, 261.6, -90.0F)).pose(Actor.Pose.GROUND).act("think");
+		} else {
+			s.cast("rorrak", Where.map(324.75, 86.0, 262.4, -90.0F)).pose(Actor.Pose.SIT).act("think");
+		}
+
 		s.cast("m31", Where.map(328.4, 86.0, 262.8, 170.0F));
 
 		if (Dusk.here(s, "tamsin")) {

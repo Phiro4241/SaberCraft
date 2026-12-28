@@ -291,7 +291,7 @@ final class Darkness {
 		if (!s.has("c2.gate")) {
 			// Those who stand before a shut gate, on the stairs.
 			for (int i = 0; i < 6; i++) {
-				Actor one = Town.thing(s, "m8.stairs." + i, List.of("woman:3", "old:5", "man:4", "child:5", "farmer:2", "woman:8").get(i), Town.ground(s, 243.2 - i * 0.7, 98.0, 237.4 + i % 3 * 0.9, 90.0F));
+				Actor one = Town.thing(s, "m8.stairs." + i, List.of("woman:3", "old:5", "man:4", "child:5", "farmer:2", "woman:8").get(i), Town.ground(s, 243.2 - i * 0.7, 100.0, 237.4 + i % 3 * 0.9, 90.0F));
 				one.act(i % 2 == 0 ? "beckon" : "knock");
 			}
 
