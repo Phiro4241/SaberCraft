@@ -113,7 +113,6 @@ final class DockYard {
 		c.prop("plates", 303.9, y + 0.76, 231.6, 0.0F, 1);
 		c.prop("stool", 304.4, y, 231.7, 0.0F, 2);
 		c.prop("stool", 303.2, y, 232.4, 0.0F, 0);
-		c.prop("crate_small", 302.6, y, 233.5, 12.0F, 1);
 		c.prop("barrel_open", 302.4, y, 230.6, 0.0F, 0);
 		c.prop("kelp_pot", 302.5, y, 231.55, 0.0F, 2);
 		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 300.55, 88.3, 232.9, 5);
