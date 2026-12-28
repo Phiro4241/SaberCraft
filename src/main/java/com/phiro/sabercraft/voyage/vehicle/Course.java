@@ -24,6 +24,8 @@ public final class Course {
 	public final int[] gateAt;
 	/** How many rounds it is made of. */
 	public final int laps;
+	/** Whether it ends at the gate it begins with. */
+	public final boolean round;
 	private static final double STEP = 2.0;
 
 	private Course(String name, List<Gate> gates) {
@@ -34,15 +36,16 @@ public final class Course {
 		this.name = name;
 		this.laps = laps;
 		this.gates = List.copyOf(gates);
+		this.round = gates.size() > 3 && gates.getFirst().at.equals(gates.getLast().at);
 		List<Vec3> points = new ArrayList<>();
 		this.gateAt = new int[gates.size()];
 
 		for (int i = 0; i < gates.size() - 1; i++) {
 			this.gateAt[i] = points.size();
-			Vec3 a = gates.get(Math.max(0, i - 1)).at;
+			Vec3 a = gates.get(i > 0 ? i - 1 : this.round ? gates.size() - 2 : 0).at;
 			Vec3 b = gates.get(i).at;
 			Vec3 c = gates.get(i + 1).at;
-			Vec3 d = gates.get(Math.min(gates.size() - 1, i + 2)).at;
+			Vec3 d = gates.get(i + 2 < gates.size() ? i + 2 : this.round ? 1 : i + 1).at;
 			int n = Math.max(1, (int) Math.round(b.distanceTo(c) / STEP));
 
 			for (int k = 0; k < n; k++) {
@@ -55,7 +58,7 @@ public final class Course {
 		this.line = points.toArray(new Vec3[0]);
 	}
 
-	/** A course by its name, or null: there are no such marks. */
+	/** A course by its name, or null: there are no such marks. The race courses are rounds: they end at the gate they begin with. */
 	public static @org.jspecify.annotations.Nullable Course of(String name) {
 		List<Gate> gates = new ArrayList<>();
 		String prefix = Where.known("race." + name + ".0") ? "race." + name + "." : name + ".";
@@ -63,6 +66,10 @@ public final class Course {
 		for (int i = 0; Where.known(prefix + i); i++) {
 			Where at = Where.of(prefix + i);
 			gates.add(new Gate(at.at(), at.yaw()));
+		}
+
+		if (prefix.startsWith("race.") && gates.size() > 2) {
+			gates.add(gates.getFirst());
 		}
 
 		return gates.size() < 2 ? null : new Course(name, gates);
@@ -87,7 +94,7 @@ public final class Course {
 		return new Course(name, gates);
 	}
 
-	/** The same way so many times round (its last gate stands close behind its first). */
+	/** The same way so many times round (its last gate is its first one, or stands close behind it). */
 	public Course laps(int times) {
 		List<Gate> all = new ArrayList<>(this.gates);
 
@@ -96,6 +103,11 @@ public final class Course {
 		}
 
 		return new Course(this.name, all, times);
+	}
+
+	/** The same way under another name: its best time and its ghost are kept apart. */
+	public Course named(String other) {
+		return new Course(other, this.gates, this.laps);
 	}
 
 	private static Vec3 spline(Vec3 a, Vec3 b, Vec3 c, Vec3 d, double t) {
@@ -154,6 +166,11 @@ public final class Course {
 
 	/** How sharply the line turns ahead of a point (degrees over about 24 blocks). */
 	public double bend(double along) {
-		return Math.abs(net.minecraft.util.Mth.wrapDegrees(this.yaw(along + 13.0) - this.yaw(along + 2.0)));
+		return Math.abs(this.turn(along + 2.0, along + 13.0));
+	}
+
+	/** By how many degrees it turns between two points of it, to the right positive. */
+	public double turn(double from, double to) {
+		return net.minecraft.util.Mth.wrapDegrees(this.yaw(to) - this.yaw(from));
 	}
 }

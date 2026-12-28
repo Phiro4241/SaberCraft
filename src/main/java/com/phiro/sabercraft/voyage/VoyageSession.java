@@ -1792,7 +1792,8 @@ public final class VoyageSession {
 		}
 	}
 
-	private @Nullable Vec3 marker() {
+	/** Where what is to be done is, or null. */
+	@Nullable Vec3 marker() {
 		Quest.Stage stage = this.stage(this.shown());
 
 		if (stage == null || stage.goal == null) {

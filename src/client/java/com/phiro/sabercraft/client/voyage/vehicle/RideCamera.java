@@ -5,6 +5,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.voyage.vehicle.Course;
 import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
 /**
@@ -13,6 +15,8 @@ import com.phiro.sabercraft.voyage.vehicle.RideBody;
  * looks around; left alone it comes back behind the vehicle. From the eyes it leans along.
  */
 final class RideCamera {
+	/** So many ticks it flies along a course nobody has shown the player yet. */
+	static final int TOUR = 170;
 	private static double clock = -1.0;
 	private static boolean first = true;
 	private static float lag;
@@ -42,8 +46,43 @@ final class RideCamera {
 		return fov;
 	}
 
+	/** A look at the course: from behind the start over the line and round its first bends, as far as the land is there. */
+	private static Seat.View tour(Minecraft client, Course line, float partial) {
+		double seen = Math.min(client.options.getEffectiveRenderDistance() * 16.0 - 60.0, 128.0) / 2.0;
+		float t = Mth.clamp((RideGame.introAge + partial) / TOUR, 0.0F, 1.0F);
+		double at = Mth.lerp(t * t * (3.0F - 2.0F * t) * 0.6F + t * 0.4F, -9.0, Math.max(20.0, seen));
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+		Vec3 foot = foot(line, at).add(corner);
+		Vec3 pivot = foot.add(0.0, 1.6, 0.0);
+		double up = Seat.room(pivot, new Vec3(0.0, 1.0, 0.0), 6.4);
+		Vec3 eye = pivot.add(0.0, up, 0.0);
+		Vec3 to = foot(line, at + 10.0).add(corner).add(0.0, 0.8, 0.0).subtract(eye);
+		float yaw = (float) Math.toDegrees(Math.atan2(-to.x, to.z));
+		float pitch = (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance()));
+		return new Seat.View(eye, yaw, pitch, 0.0F, true);
+	}
+
+	/** A point of the line, its corners cut a little; before its beginning: where a round comes from, or straight on backwards. */
+	private static Vec3 foot(Course line, double at) {
+		Vec3 sum = Vec3.ZERO;
+
+		for (int i = -2; i <= 2; i++) {
+			double p = at + i * 2.0;
+			sum = sum.add(p >= 0.0 ? line.at(p) : line.round ? line.at(line.length() + p) : line.at(0.0).add(line.at(0.0).subtract(line.at(2.0)).scale(-p / 2.0)));
+		}
+
+		return sum.scale(0.2);
+	}
+
 	static Seat.View view(RideBody b, float partial) {
 		Minecraft client = Minecraft.getInstance();
+
+		if (RideGame.touring() && RideGame.line != null) {
+			first = true;
+			fov = 1.0F;
+			return tour(client, RideGame.line, partial);
+		}
+
 		LocalPlayer player = client.player;
 		boolean eyes = client.options.getCameraType().isFirstPerson();
 		boolean front = client.options.getCameraType().isMirrored();

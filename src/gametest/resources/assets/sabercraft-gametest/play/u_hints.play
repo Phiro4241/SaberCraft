@@ -1,0 +1,50 @@
+# The hints that are told once: each when it is of use, with the keys as they are set, never over a film or a talk; and the page with all keys.
+normal; ui lang de
+# the first way to the lighthouse: the speeder is told before it, by another key too
+enter m2.out has.lamp,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,met.juna,hinted.chart,hinted.menu,hinted.journal
+bind speeder j
+lesson speeder 20 [J]
+wait 15; shot hint_speeder
+frame 640 480 2; shot hint_speeder_small; frame
+expect !hinted.speeder
+until hinted.speeder 20
+lesson none 6
+key j 3; wait 70; shot hint_called; use ride.speeder; wait 10; expect riding
+key shift 3; wait 10
+quit; wait 40; again; wait 40
+lesson none 6
+# no key at all: it says where to set one
+bind speeder none
+run unset hinted.speeder
+lesson speeder 30 [keine Taste]
+wait 15; shot hint_unbound; frame 640 480 2; shot hint_unbound_small; frame
+bind speeder default
+until hinted.speeder 20
+# pressed before anyone has said it: nobody says it any more
+run unset hinted.speeder
+key x 3; wait 10; expect hinted.speeder
+# a talk comes: the hint waits, and all of it stands there afterwards
+run unset hinted.speeder
+lesson speeder 30
+ui book keys; wait 5; shot keys_de; lesson none 2; ui close
+lesson speeder 10
+until hinted.speeder 20
+# the first look at the chart, on the way through the town
+enter m2.ask has.lamp,falcon.landed,has.speeder,seen.ride.speeder,met.juna,hinted.speeder
+lesson chart 20 [M]
+shot hint_chart; until hinted.chart 20
+# a game that is long past all of it
+enter - falcon.landed,has.speeder,seen.ride.speeder,has.lamp,skill.push,skill.pull
+done m1 m2 m3
+run set hinted.menu; set hinted.journal; set hinted.travel; set hinted.chart; set hinted.speeder
+at 361.5 ~ 303 -135 12; wait 20
+lesson skill.pull 20; until hinted.skill.pull 20
+lesson skill.push 30
+until hinted.skill.push 20
+# the page with all keys
+bind guard k; bind swapOffhand none
+ui lang de; ui book keys; wait 10; shot keys_page_de; key down 2; key down 2; key down 2; wait 10; shot keys_page_de2
+frame 640 480 2; shot keys_small; frame; ui press change; wait 5; ui is KeyBindsScreen; shot keys_change; key esc 2; wait 5; ui is book; key m 2; wait 3; key m 2; wait 5; ui is none
+ui lang en; ui book keys; wait 10; shot keys_page_en; ui close
+bind guard default; bind swapOffhand default
+bind chart b; key b 3; wait 6; ui is book; key b 3; wait 6; ui is none; bind chart default

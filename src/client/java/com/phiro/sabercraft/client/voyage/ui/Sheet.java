@@ -49,6 +49,20 @@ public abstract class Sheet {
 
 		/** The name of a key the player has set ({@code use}, {@code chart}...). */
 		String key(String name);
+
+		/** Whether they have set one for it. */
+		default boolean bound(String name) {
+			return true;
+		}
+
+		/** Whether that key opens the chart. */
+		default boolean opens(int key) {
+			return key == GLFW.GLFW_KEY_M;
+		}
+
+		/** Where the game lets one set its keys; the way back leads here. */
+		default void keybinds() {
+		}
 	}
 
 	// The colours of all screens: dark sea glass, salt, one warm lamp.
@@ -154,6 +168,11 @@ public abstract class Sheet {
 	/** Whether being hurt closes it. */
 	public boolean careful() {
 		return true;
+	}
+
+	/** Whether the world stands still meanwhile (alone in a world). */
+	public boolean pauses() {
+		return false;
 	}
 
 	/** Whether the world behind it is out of focus. */

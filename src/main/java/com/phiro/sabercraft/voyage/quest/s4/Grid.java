@@ -3,7 +3,9 @@ package com.phiro.sabercraft.voyage.quest.s4;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jspecify.annotations.Nullable;
 
@@ -113,14 +115,13 @@ public final class Grid {
 			kept.up = false;
 			clear(s);
 		} else if (kept.up && !kept.settled && off < 60.0) {
-			kept.settled = true;
-			settle(s);
+			kept.settled = settle(s);
 		}
 	}
 
-	/** Where she waits who puts the races on: at the first start further along, the ground beside the line falls away there. */
+	/** Where she waits who puts the races on, beside the track: at the first start further along. */
 	private static Where asks(Course course, String id) {
-		return id.equals("a") ? beside(course, 7.4, -4.6) : beside(course, 1.0, -7.4);
+		return id.equals("a") ? beside(course, 7.4, -6.5) : beside(course, 1.0, -7.4);
 	}
 
 	public static void set(VoyageSession s, String id, boolean riders) {
@@ -138,9 +139,9 @@ public final class Grid {
 		if (riders) {
 			craft(s, "s4.craft.kesh", 1, course, 0.6, -3.2);
 			craft(s, "s4.craft.twin", 2, course, 1.8, 3.2);
-			Where kesh = beside(course, 4.4, -5.0);
+			Where kesh = beside(course, 4.4, -6.3);
 			s.cast("kesh", kesh.facing(Where.look(kesh.at(), beside(course, 0.6, -3.2).at()))).act("tinker");
-			s.cast("twin", beside(course, 2.6, 5.0)).act("stretch");
+			s.cast("twin", beside(course, 2.6, 6.3)).act("stretch");
 		}
 	}
 
@@ -172,19 +173,48 @@ public final class Grid {
 		craft.height = 1.2F;
 	}
 
-	/** Everybody on what is really under their feet, now that it is there. */
-	private static void settle(VoyageSession s) {
+	/** Everybody on what is really under their feet, now that it is there. False: for some of them it is not there yet. */
+	static boolean settle(VoyageSession s) {
+		boolean all = true;
+
 		for (Actor actor : List.copyOf(s.actors())) {
-			if (!actor.quest.equals("s4") || actor.key.startsWith("race.") || !s.level().isLoaded(BlockPos.containing(s.world(actor.pos())))) {
+			// (Those who look on when one rides for the time alone belong to no quest.)
+			if (!actor.quest.equals("s4") && !actor.key.startsWith("s4.fan.") || actor.key.startsWith("race.")) {
+				continue;
+			}
+
+			if (!s.level().isLoaded(BlockPos.containing(s.world(actor.pos())))) {
+				all = false;
 				continue;
 			}
 
 			double floor = s.ways(Where.PLANET).floor(actor.x, actor.y, actor.z, 3.0);
 
-			if (!Double.isNaN(floor)) {
-				actor.y = floor;
+			if (Double.isNaN(floor)) {
+				continue;
+			}
+
+			actor.y = step(s, actor, floor);
+		}
+
+		return all;
+	}
+
+	/** With one foot on a step they stand on it, not in it: the highest thing under both their feet that one could step up to. */
+	private static double step(VoyageSession s, Actor actor, double floor) {
+		Vec3 at = s.world(new Vec3(actor.x, floor, actor.z));
+		AABB feet = new AABB(at.x - 0.23, at.y, at.z - 0.23, at.x + 0.23, at.y + 0.62, at.z + 0.23);
+		double top = at.y;
+
+		for (VoxelShape shape : s.level().getBlockCollisions(null, feet)) {
+			for (AABB part : shape.toAabbs()) {
+				if (part.intersects(feet) && part.maxY < at.y + 0.62) {
+					top = Math.max(top, part.maxY);
+				}
 			}
 		}
+
+		return floor + top - at.y;
 	}
 
 	public static void clear(VoyageSession s) {

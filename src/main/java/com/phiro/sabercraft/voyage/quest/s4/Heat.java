@@ -47,6 +47,8 @@ public final class Heat implements Race.Show {
 	private int opening;
 	private boolean dusted;
 	private int swapped;
+	/** The one whose brother never comes stands beside the road by now. */
+	private boolean aside;
 	private boolean told;
 	private @Nullable Rider light;
 	private int lightStops = -1;
@@ -56,15 +58,20 @@ public final class Heat implements Race.Show {
 		this.free = free;
 	}
 
+	@Override
+	public Race.Show again() {
+		return new Heat(this.id, this.free);
+	}
+
 	public static int laps(String id) {
 		return id.equals("a") ? 3 : 2;
 	}
 
 	public static List<Race.Rival> rivals(String id) {
 		return switch (id) {
-			case "a" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -0.8), new Race.Rival("twin", "speeder:2", 0.97, 1.4));
-			case "b" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -0.8), new Race.Rival("twin", "speeder:2", 1.02, 1.2));
-			default -> List.of(new Race.Rival("juna", "speeder:5", 1.03, 1.2));
+			case "a" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -1.9), new Race.Rival("twin", "speeder:2", 0.97, 1.9));
+			case "b" -> List.of(new Race.Rival("kesh", "speeder:1", 1.0, -1.9), new Race.Rival("twin", "speeder:2", 1.02, 1.7));
+			default -> List.of(new Race.Rival("juna", "speeder:5", 1.03, 1.8));
 		};
 	}
 
@@ -111,6 +118,8 @@ public final class Heat implements Race.Show {
 			race.rider(0).craft.state = 1;
 			Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, course.at(5.0), course.yaw(5.0)));
 			craft.attentive = false;
+			craft.radius = 0.8F;
+			craft.height = 1.2F;
 			craft.name = "";
 			this.light = new Rider(course, craft, null, 6.0, 0.0);
 			this.light.racer = true;
@@ -119,6 +128,7 @@ public final class Heat implements Race.Show {
 		} else {
 			// (Half of them at the start, where it comes round again.)
 			Grid.crowd(s, course, 0.0);
+			Grid.settle(s);
 		}
 	}
 
@@ -334,7 +344,10 @@ public final class Heat implements Race.Show {
 
 		if (s.has("s4.twin.key")) {
 			// (Nobody comes out from behind the rock.)
-			twin.limit = since < 60 ? 0.35 : 0.0;
+			// (He gets out of the way of the others and stops beside the road.)
+			twin.lane = Math.min(8.0, twin.lane + 0.16);
+			this.aside |= twin.aside() > 6.6 || since > 200;
+			twin.limit = this.aside ? 0.0 : 0.35;
 
 			if (since == 30) {
 				this.say("twin", "s4.b.call");
@@ -361,7 +374,9 @@ public final class Heat implements Race.Show {
 		}
 
 		Course course = race.course();
-		int stop = course.gateAt[course.gates.size() - 1 - 11];
+		// (The nineteenth gate of the last round.)
+		int each = (course.gates.size() - 1) / course.laps;
+		int stop = course.gateAt[course.gates.size() - 1 - each + 19];
 		double lead = course.metres(this.light.along - race.along());
 
 		if (this.lightStops < 0) {

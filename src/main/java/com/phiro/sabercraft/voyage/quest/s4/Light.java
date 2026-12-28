@@ -25,7 +25,7 @@ public final class Light {
 	private static final Vec3 CANS = new Vec3(723.3, 53.0, 687.6);
 	private static final double[] BROW = {700.3, 694.2};
 	/** Where there is room on both sides: in the dark nobody sees a rock in time. */
-	private static final double[] WAY = {504, 738, 520, 737, 536, 739, 552, 740.5, 564, 741.5, 575, 742.6, 585, 740.5, 593, 736, 606, 733, 620, 734, 632, 737, 646, 737.4, 658, 736.8, 668, 734.7, 678, 732.5, 686.5, 728.6, 693.4, 722.2, 697, 713.5, 697.6, 704, 698, 695.5};
+	private static final double[] WAY = {497.5, 735.5, 508, 736.5, 520, 737, 536, 739, 552, 740.5, 564, 741.5, 575, 742.6, 585, 740.5, 593, 736, 606, 733, 620, 734, 632, 737, 646, 737.4, 658, 736.8, 668, 734.7, 678, 732.5, 686.5, 728.6, 693.4, 722.2, 697, 713.5, 697.6, 704, 698, 695.5};
 	private static final double[] COMES = {741, 733, 736, 719, 729, 705, 721.5, 698.5};
 	private static final String[] LINES = {"s4.l.0", "s4.l.1", "s4.l.2", "s4.l.3", "s4.l.4", "s4.l.5"};
 	/** When (share of the way) she says them. */
@@ -38,6 +38,8 @@ public final class Light {
 		double speed;
 		boolean goes;
 		boolean down;
+		/** Whether the one who came has got off by now. */
+		boolean parked;
 		@Nullable Rider kesh;
 		int looked;
 		int lost;
@@ -66,6 +68,8 @@ public final class Light {
 		sit(s, way, 0.5);
 		Actor craft = s.cast("s4.light", "speeder:light", new Where(Where.PLANET, way.at(8.0), way.yaw(8.0)));
 		craft.attentive = false;
+		craft.radius = 0.8F;
+		craft.height = 1.2F;
 		craft.name = "";
 		Kept kept = s.data(Kept.class, Kept::new);
 		kept.light = craft;
@@ -198,6 +202,8 @@ public final class Light {
 		if (!s.has("s4.truth")) {
 			Actor light = s.cast("s4.light", "speeder:light", Where.map(723.2, 53.6, 691.6, -75.0F));
 			light.attentive = false;
+			light.radius = 0.8F;
+			light.height = 1.2F;
 			light.name = "";
 			look(s, "place", PLACE);
 			look(s, "lamp", LAMP);
@@ -260,7 +266,7 @@ public final class Light {
 			if (kept.kesh.finished) {
 				s.after(24, () -> down(s));
 			}
-		} else if (kept.kesh.body.speed() > 0.02) {
+		} else if (!kept.parked && kept.kesh.body.speed() > 0.02) {
 			kept.kesh.tick(s, List.of(), null);
 		}
 	}
@@ -286,6 +292,12 @@ public final class Light {
 
 		if (kesh == null) {
 			return;
+		}
+
+		if (s.actor("s4.craft.kesh") instanceof Actor craft) {
+			// (Without a hand on it, it settles on the ground.)
+			s.data(Kept.class, Kept::new).parked = true;
+			craft.ride(Track.from(craft.x, craft.y, craft.z).to(24, craft.x, Grid.ground(craft.x, craft.z), craft.z).level(), null);
 		}
 
 		Where beside = new Where(Where.PLANET, new Vec3(kesh.x + 1.3, Grid.ground(kesh.x + 1.3, kesh.z), kesh.z), 180.0F);

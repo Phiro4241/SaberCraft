@@ -5,6 +5,7 @@ import java.util.List;
 /** Phase 34: everything that goes on beside the quests, in the order it is asked. */
 public final class Features {
 	private static final List<Feature> ALL = List.of(
+			new Lessons(),
 			new Pathfinder(),
 			new Residents(),
 			new SmallEvents(),

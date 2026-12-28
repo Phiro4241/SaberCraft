@@ -1,7 +1,7 @@
 # Riding, races, chases, flying. (Phase 34)
 
 $use.ride.speeder = Aufsteigen | Get on
-$hint.speeder.call = {speeder}: deinen Speeder rufen | {speeder}: call your speeder
+$hint.speeder.call = Mit {speeder} rufst du deinen Speeder, mit {use} steigst du auf. | Press {speeder} to call your speeder and {use} to get on.
 $hint.speeder.inside = Hier drin hört dich kein Speeder. Geh nach draußen. | No speeder can hear you in here. Go outside.
 $hint.speeder.room = Hier ist zu wenig Platz für deinen Speeder. | There isn't enough room for your speeder here.
 $hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.
@@ -20,12 +20,33 @@ $ride.close = Haarscharf | That was close
 $race.go = Los | Go
 $race.place = Platz %s/%s | Place %s/%s
 $race.lap = Runde %s/%s | Lap %s/%s
-$race.missed = Tor verpasst. Fahr zurück. | You missed a gate. Turn around.
-$race.giveup = Aufgeben | Give up
+$race.missed = Tor verpasst. Gleich geht es davor weiter. | You missed a gate. You'll be put back just before it.
+$race.astray = Du bist neben der Strecke. Gleich geht es darauf weiter. | You have left the course. You'll be put back on it.
+$race.wrong = Falsche Richtung. Dreh um. | Wrong way. Turn around.
+$race.early = Zu früh. Warte auf Grün. | Too early. Wait for green.
 $race.won = Gewonnen | You win
 $race.finished = Platz %s | Place %s
 $race.home = Im Ziel | Finished
 $race.best = Neue Bestzeit | New best time
+
+# Before a race, and its menu.
+$race.title = Rennen | Race
+$race.title.m2.test = Testfahrt | Test ride
+$race.title.a = Hafenrunde | Harbour Round
+$race.title.b = Riffkante | Reef Edge
+$race.title.c = Nachtfahrt | Night Run
+$race.laps = %s Runden | %s laps
+$race.rival = ein Gegner | one opponent
+$race.rivals = %s Gegner | %s opponents
+$race.about = Fahr durch alle Tore, immer der Straße nach. Rote Pfähle stehen links, grüne rechts. Pfeile zeigen dir die Kurven. | Ride through every gate and stay on the road. Red stakes stand on the left, green ones on the right. Arrows show you the bends.
+$race.about.m2.test = Die erste Runde ist zum Üben, die zweite geht auf Zeit. | The first lap is for practice, the second one is timed.
+$race.about.c = Es ist dunkel. Halte dich an die Lampen am Rand. | It is dark. Go by the lamps along the edge.
+$race.ready = Ich bin bereit | I'm ready
+$race.key.menu = Rennmenü | Race menu
+$race.menu.on = Weiterfahren | Keep riding
+$race.menu.back = Zurück auf die Strecke | Back onto the course
+$race.menu.again = Neu starten | Start again
+$race.menu.quit = Rennen aufgeben | Give up the race
 
 # At the guns and in the fighter.
 $flight.mouse = Maus | Mouse

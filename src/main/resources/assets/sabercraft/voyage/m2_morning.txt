@@ -165,6 +165,9 @@ $m2.test.6 = Die laufen nur mit, wenn sie jemanden mögen. | They only run along
 $m2.hint.boost = {sprint} halten: Schub | Hold {sprint}: boost
 $m2.hint.hop = {jump}: Hüpfen | {jump}: hop
 $m2.test.7 = Letzte Fahnen! | Last flags!
+$m2.test.lap = Und jetzt noch mal, auf Zeit! Ab hier läuft die Uhr! | And again, against the clock! It's running from here!
+$m2.test.early = Halt, halt. Erst wenn die Lampen grün sind. | Whoa, whoa. Not until the lamps are green.
+$m2.test.missed = Das Tor hast du verpasst. Macht nichts, gleich noch mal. | You missed that gate. Never mind, have another go.
 
 # Afterwards, over the comlink.
 == m2.juna.after

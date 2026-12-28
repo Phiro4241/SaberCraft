@@ -15,13 +15,15 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
- * Phase 34: a race: a start row, a countdown, gates in their order, rivals who drive as well as they can
- * (and only a little better when they are behind), the ghost of the player's best time.
+ * Phase 34: a race: a start row, a word about the course (whoever has never driven it is shown it and says when they are ready), a
+ * countdown, gates in their order, rivals who drive as well as they can (and only a little better when they are behind), the ghost of
+ * the player's best time. Whoever leaves the course is told and put back on it; from the menu of the race it can be begun anew or given up.
  */
 public final class Race {
 	/** How it ended: the player's place, the ticks it took, whether that is their best, whether they gave up. */
@@ -68,12 +70,27 @@ public final class Race {
 
 		default void end(VoyageSession s, Race race, Result result) {
 		}
+
+		/** The player opened the throttle before it was green (told once in a race). */
+		default void early(VoyageSession s, Race race) {
+		}
+
+		/** The race is begun anew: whoever makes something of it that time. */
+		default Show again() {
+			return this;
+		}
 	}
 
 	private static final int COUNTDOWN = 84;
+	/** So much of the count is over at once when somebody has said that they are ready. */
+	private static final int READY = 12;
 	/** Every so many ticks a point of the ghost's way is kept. */
 	private static final int GHOST = 4;
-	private static final double GATE = 6.5;
+	private static final double GATE = 8.0;
+	/** Whoever is further from the line than that is not on the course any more. */
+	private static final double WIDE = 22.0;
+	/** Ticks from the word that a gate was missed until the player is fetched back. */
+	private static final int FETCH = 55;
 
 	private final Course course;
 	private final Consumer<Result> then;
@@ -87,17 +104,33 @@ public final class Race {
 	private final List<Integer> finishedAt = new ArrayList<>();
 	private final List<int[]> track = new ArrayList<>();
 	private final List<int[]> ghost;
+	/** Whether the player is still being shown the course. */
+	private boolean waits;
+	/** Ticks since everybody stands on the start and it counts. */
 	private int age;
 	private int gate = 1;
 	private int ticks;
 	private double along;
+	/** Since when the next gate has been missed, or the course been left; how far away it was a moment ago. */
 	private int off;
 	private double far;
+	private int astray;
+	/** Since when they have been going the wrong way round, and where they were a tick ago. */
+	private int wrong;
+	private Vec3 last = Vec3.ZERO;
+	private int fetched;
+	private boolean early;
+	private boolean restart;
 	private int over = -1;
 	private int place = 1;
 	private Result result = new Result(0, 0, false, true);
 
 	public Race(VoyageSession s, Course course, List<Rival> rivals, Show show, Consumer<Result> then) {
+		this(s, course, rivals, show, then, false);
+	}
+
+	private Race(VoyageSession s, Course course, List<Rival> rivals, Show show, Consumer<Result> then, boolean again) {
+		this.waits = !again && !s.has("seen.race." + course.name);
 		this.course = course;
 		this.then = then;
 		this.rivals = List.copyOf(rivals);
@@ -105,9 +138,11 @@ public final class Race {
 		this.ahead = new boolean[rivals.size()];
 		this.turned = new int[rivals.size()];
 		this.homeAt = new int[rivals.size()];
+		int best = best(s, course);
 		this.ghost = load(s);
-		double[] lanes = {-3.2, 3.2, -6.0, 6.0};
+		double[] lanes = {-3.2, 3.2, -4.6, 4.6};
 		Course.Gate start = course.gates.getFirst();
+		this.last = start.at();
 		Vehicles.speeder(s, new Where(Where.PLANET, start.at().add(0.0, 0.6, 0.0), course.yaw(0.5)), true);
 		hold(s, true);
 
@@ -117,6 +152,8 @@ public final class Race {
 			Actor craft = s.cast("race.craft." + i, rival.craft, where);
 			Actor person = s.cast("race.rider." + i, rival.who, where);
 			craft.attentive = false;
+			craft.radius = 0.8F;
+			craft.height = 1.2F;
 			craft.quest = "";
 			person.quest = "";
 			person.talks = false;
@@ -142,7 +179,9 @@ public final class Race {
 		tag.put("gates", gates);
 		tag.putInt("of", rivals.size() + 1);
 		tag.putInt("laps", course.laps);
-		tag.putInt("best", s.count("race." + course.name + ".best"));
+		tag.putInt("best", best);
+		tag.putString("name", course.name);
+		tag.putBoolean("intro", this.waits);
 
 		if (!this.ghost.isEmpty()) {
 			int[] flat = new int[this.ghost.size() * 4];
@@ -158,6 +197,37 @@ public final class Race {
 		show.grid(s, this);
 	}
 
+	/** The same race from the start again. */
+	public Race again(VoyageSession s) {
+		return new Race(s, this.course, this.rivals, this.show.again(), this.then, true);
+	}
+
+	/** The player's best time on a course, 0: none yet. One from before the course ran where it runs now does not count any more. */
+	public static int best(VoyageSession s, Course course) {
+		String line = "race." + course.name + ".line";
+		int hash = 17;
+
+		for (Course.Gate gate : course.gates) {
+			hash = hash * 31 + (int) Math.round(gate.at().x * 2.0);
+			hash = hash * 31 + (int) Math.round(gate.at().z * 2.0);
+		}
+
+		hash = hash & 0xFFFFFF | 1;
+
+		if (s.count(line) != hash) {
+			s.count(line, hash);
+			s.count("race." + course.name + ".best", 0);
+
+			try {
+				Files.deleteIfExists(file(s, course));
+			} catch (IOException e) {
+				SaberCraft.LOGGER.warn("Voyage: could not remove the old ghost of {}", course.name, e);
+			}
+		}
+
+		return s.count("race." + course.name + ".best");
+	}
+
 	/** How much better or worse rivals drive than they are, by the difficulty. */
 	private static double skill(VoyageSession s) {
 		return switch (s.difficulty()) {
@@ -170,9 +240,9 @@ public final class Race {
 	/** How much slower somebody drives who is far ahead of the player (looks round, enjoys it), by the difficulty. */
 	private static double ease(VoyageSession s) {
 		return switch (s.difficulty()) {
-			case EASY -> 0.14;
-			case NORMAL -> 0.10;
-			case HARD -> 0.05;
+			case EASY -> 0.30;
+			case NORMAL -> 0.24;
+			case HARD -> 0.08;
 		};
 	}
 
@@ -185,6 +255,10 @@ public final class Race {
 
 	/** Returns whether it goes on. */
 	public boolean tick(VoyageSession s) {
+		if (this.waits) {
+			return true;
+		}
+
 		this.age++;
 
 		if (this.age == 24 || this.age == 44 || this.age == 64) {
@@ -301,32 +375,74 @@ public final class Race {
 			return;
 		}
 
-		// Past it on the wrong side, or far away: a word, then back to the last gate.
+		if (this.fetched > 0) {
+			// (Just put back: they have to get going first.)
+			this.fetched--;
+			this.last = player;
+			return;
+		}
+
+		// Past it on the wrong side, or far away: a word, then they are fetched back.
 		// (Once it has been missed only turning round counts: whoever races on is fetched back, however fast.)
 		double far = d.horizontalDistance();
 		boolean returns = far < this.far - 0.05 && far < 80.0;
-		boolean lost = past > 9.0 && past < 60.0 && side < 60.0 || far > 170.0 || this.off >= 20;
-		this.off = !lost ? 0 : returns && this.off >= 20 ? this.off : this.off + 1;
+		boolean lost = past > 5.0 && past < 60.0 && side < 60.0 || far > 170.0 || this.off >= 10;
+		this.off = !lost ? 0 : returns && this.off >= 10 ? this.off : this.off + 1;
 		this.far = far;
 
-		if (this.off == 20) {
+		if (this.off == 10) {
 			this.word(s, "missed", 0);
 			this.show.missed(s, this);
 		}
 
-		if (this.off > 100) {
-			this.off = 0;
+		// Off the course altogether, or fallen down somewhere beside it.
+		Vec3 line = this.course.at(this.along);
+		double beside = Math.hypot(player.x - line.x, player.z - line.z);
+		boolean down = player.y < Ground.at(line.x, line.z) - 6.0 && beside > 9.0;
+		this.astray = beside > WIDE || down ? this.astray + 1 : 0;
+
+		if (this.astray == 12 && this.off < 10) {
+			this.word(s, "astray", 0);
+		}
+
+		// The wrong way round.
+		Vec3 way = player.subtract(this.last).multiply(1.0, 0.0, 1.0);
+		this.last = player;
+		double a2 = Math.toRadians(this.course.yaw(this.along));
+		double with = -way.x * Math.sin(a2) + way.z * Math.cos(a2);
+		boolean turned = this.off < 10 && way.length() > 0.2 && with < -0.4 * way.length();
+		this.wrong = turned ? this.wrong + 1 : way.length() > 0.2 ? 0 : this.wrong;
+
+		if (this.wrong >= 22 && this.wrong % 20 == 2) {
+			this.word(s, "wrong", 0);
+		}
+
+		if (this.off > 10 + FETCH || this.astray > 12 + FETCH || this.wrong > 110) {
 			this.back(s);
 		}
 	}
 
-	/** Back to the last gate, with a little speed. */
+	/** Back onto the course, a little before the gate that comes next, already rolling. */
 	private void back(VoyageSession s) {
-		Course.Gate last = this.course.gates.get(this.gate - 1);
-		s.fade(4, 4, 8, "");
+		double to = Math.max(this.course.gateAt[this.gate - 1], this.course.gateAt[this.gate] - 11.0);
+		this.off = 0;
+		this.astray = 0;
+		this.wrong = 0;
+		this.fetched = 34;
+		this.word(s, "back", 0);
+		s.fade(4, 5, 9, "");
 		s.after(5, () -> {
-			Vehicles.speeder(s, new Where(Where.PLANET, last.at().add(0.0, 0.7, 0.0), last.yaw()), true);
-			this.along = this.course.gateAt[this.gate - 1];
+			if (this.over >= 0) {
+				return;
+			}
+
+			Vec3 at = this.course.at(to);
+			float yaw = this.course.yaw(to + 0.5);
+			Vehicles.speeder(s, new Where(Where.PLANET, new Vec3(at.x, Ground.at(at.x, at.z) + 0.7, at.z), yaw), true);
+			double a = Math.toRadians(yaw);
+			Vehicles.drag(s, new Vec3(-Math.sin(a) * 0.45, 0.0, Math.cos(a) * 0.45), 0.0);
+			this.along = to;
+			this.last = at;
 		});
 	}
 
@@ -365,17 +481,43 @@ public final class Race {
 	}
 
 	public boolean action(VoyageSession s, String action) {
-		if (action.equals("ride.back") && this.over < 0 && this.age > COUNTDOWN) {
-			this.back(s);
-			return true;
+		switch (action) {
+			case "ride.ready" -> {
+				if (this.waits) {
+					this.waits = false;
+					this.age = READY;
+					s.set("seen.race." + this.course.name);
+				}
+			}
+			case "ride.early" -> {
+				if (!this.waits && this.age < COUNTDOWN && !this.early) {
+					this.early = true;
+					this.show.early(s, this);
+				}
+			}
+			case "ride.back" -> {
+				if (this.over < 0 && this.age > COUNTDOWN && this.fetched == 0) {
+					this.back(s);
+				}
+			}
+			case "ride.again" -> this.restart = this.over < 0;
+			case "ride.giveup" -> {
+				if (this.over < 0) {
+					this.waits = false;
+					this.end(s, true);
+				}
+			}
+			default -> {
+				return false;
+			}
 		}
 
-		if (action.equals("ride.giveup") && this.over < 0) {
-			this.end(s, true);
-			return true;
-		}
+		return true;
+	}
 
-		return false;
+	/** Whether the player wants to begin anew. */
+	public boolean restarts() {
+		return this.restart;
 	}
 
 	/** Clears it away. */
@@ -431,7 +573,7 @@ public final class Race {
 		StringBuilder text = new StringBuilder(this.course.name + " tick " + this.ticks + " gate " + this.gate + " place " + this.place + " at " + (int) this.along + "/" + this.course.length());
 
 		for (int i = 0; i < this.riders.size(); i++) {
-			text.append(", ").append(this.rivals.get(i).who).append(' ').append((int) this.riders.get(i).along).append(this.homeAt[i] > 0 ? " home at " + this.homeAt[i] : "");
+			text.append(", ").append(this.rivals.get(i).who).append(' ').append((int) this.riders.get(i).along).append(this.homeAt[i] > 0 ? " home at " + this.homeAt[i] : "").append(' ').append(this.riders.get(i).tell());
 		}
 
 		return text.toString();
@@ -444,8 +586,12 @@ public final class Race {
 
 	// --- The ghost ------------------------------------------------------------------------------------
 
+	private static Path file(VoyageSession s, Course course) {
+		return s.server.getWorldPath(LevelResource.ROOT).resolve("sabercraft").resolve("story").resolve(s.player + ".ghost." + course.name.replaceAll("[^a-z0-9_]", "_"));
+	}
+
 	private Path file(VoyageSession s) {
-		return s.server.getWorldPath(LevelResource.ROOT).resolve("sabercraft").resolve("story").resolve(s.player + ".ghost." + this.course.name.replaceAll("[^a-z0-9_]", "_"));
+		return file(s, this.course);
 	}
 
 	private void save(VoyageSession s) {

@@ -107,6 +107,11 @@ public final class SheetHud implements HudElement {
 		ink.layer();
 	}
 
+	/** Whether a thought stands there. */
+	public static boolean thinking() {
+		return !thought.isEmpty();
+	}
+
 	/** How much room a thought takes just now: hints stand above it. */
 	public static float thoughtHigh(Ink ink) {
 		return thought.isEmpty() || over(ink) > 0.0F ? 0.0F : high(ink, Words.of(thought));

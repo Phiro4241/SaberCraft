@@ -2,6 +2,7 @@ package com.phiro.sabercraft.voyage.fight;
 
 import net.minecraft.nbt.CompoundTag;
 
+import com.phiro.sabercraft.voyage.Lessons;
 import com.phiro.sabercraft.voyage.VoyageSession;
 
 /**
@@ -35,6 +36,7 @@ public final class Focus {
 
 		d.focus -= 1.0F;
 		d.focusTicks = TICKS;
+		Lessons.known(s, "focus");
 		s.sound("story.focus_in", null, 1.0F, 1.0F);
 		CompoundTag tag = new CompoundTag();
 		tag.putInt("ticks", TICKS);
@@ -45,10 +47,15 @@ public final class Focus {
 		FightData d = FightData.of(s);
 		d.fought = s.threatened() ? d.fought + 1 : 0;
 
-		// (Told once, in the middle of a fight that has gone on for a while.)
+		// (Each told once, in the middle of a fight that has gone on for a while.)
 		if (d.fought > 180 && d.focus >= 1.0F && !s.has("seen.focus") && !s.has("tmp.silence")) {
-			s.set("seen.focus");
-			s.hint("hint.focus");
+			Lessons.teach(s, "focus");
+		}
+
+		if (Blow.guardTicks(s) > 12) {
+			Lessons.known(s, "guard");
+		} else if (d.fought > 50) {
+			Lessons.teach(s, "guard");
 		}
 
 		if (d.focusTicks > 0) {

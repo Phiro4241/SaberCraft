@@ -59,7 +59,8 @@ public final class Pathfinder implements Feature {
 			clear(session, at, 30.0);
 		}
 
-		if (session.talking() || session.has(HUSH)) {
+		// (Nor in a race: its name would stand in the middle of the picture. The place is still there afterwards.)
+		if (session.talking() || session.has(HUSH) || Vehicles.playing(session)) {
 			return;
 		}
 
