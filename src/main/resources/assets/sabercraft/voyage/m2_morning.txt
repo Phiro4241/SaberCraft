@@ -21,14 +21,14 @@ $m2.thought.salt = Frisch von heute Nacht. Darin, winzig, der Abdruck einer Hund
 marl: Du siehst aus, als hättest du geschlafen. Das schaffen die wenigsten in der ersten Nacht. | You look as if you slept. Not many manage that on their first night.
 * Ich habe von einer Lampe geträumt. | I dreamt of a lamp.
 * Es war sehr still. | It was very quiet. -> quiet
-~: Er schenkt Kaffee nach, obwohl die Tasse voll ist. Er merkt es erst, als es über den Rand läuft. | He pours more coffee although the cup is full. He doesn't notice till it runs over.
+~: Er schenkt Kaffee nach, obwohl die Tasse voll ist. Er merkt es erst, als es über den Rand läuft. | He pours more coffee although the cup is full. He doesn't notice till it runs over. <<does marl pour>>
 marl: Tja. Träume. | Well. Dreams.
 -> pip
 @quiet
 marl: Das ist es hier nur, wenn alle zuhören. | It only gets that quiet here when everybody's listening.
 @pip
 marl: Der Junge hat Hausarrest. Drei Tage. | The boy's grounded. Three days.
-~: Pip winkt dir durch das Küchenfenster zu. Von draußen. <<set m2.marl>> | Pip waves at you through the kitchen window. From outside.
+~: Pip winkt dir durch das Küchenfenster zu. Von draußen. <<set m2.marl; does pip wave>> | Pip waves at you through the kitchen window. From outside.
 * Er wirkt sehr reumütig. | He seems very sorry.
 * (Nicht hinsehen.) | (Don't look.) -> look
 marl: Er ist hinter mir, oder. | He's behind me, isn't he.
@@ -71,10 +71,10 @@ mira: Guten Morgen. Zwei Tage. | Good morning. Two days.
 -> END
 @fleet
 mira: Die Flotte erreicht mich. Das ist etwas anderes. | The fleet reaches me. That's not the same.
-~: Sie steckt das Funkgerät in die Tasche, bevor es piepen kann. | She puts the comlink in her pocket before it can beep.
+~: Sie steckt das Funkgerät in die Tasche, bevor es piepen kann. | She puts the comlink in her pocket before it can beep. <<does mira pocket:comlink>>
 
 == m2.dax
-~: Unter dem Schiff liegen, von groß nach klein sortiert, die Reste von etwas. Rorrak hält das größte Stück im Arm. | Under the ship, sorted from large to small, lie the remains of something. Rorrak is cradling the biggest piece.
+~: Unter dem Schiff liegen, von groß nach klein sortiert, die Reste von etwas. Rorrak hält das größte Stück im Arm. | Under the ship, sorted from large to small, lie the remains of something. Rorrak is cradling the biggest piece. <<does rorrak cradle:scrap>>
 dax: Die gute Nachricht: Der Stabilisator ist in einem Stück. Es ist nur ein sehr flaches Stück. | The good news: the stabiliser is in one piece. It's just a very flat piece.
 * Und die schlechte? | And the bad news?
 * Kann Rorrak ihn reparieren? | Can Rorrak fix it? -> rorrak
@@ -100,7 +100,7 @@ dax: Werkstatt. Funken, laute Musik, fliegende Schrauben. Nicht zu verfehlen. | 
 
 == m2.rorrak
 rorrak: Hrrn. | Hrrn.
-~: Er hat dem flachen Stück eine Decke untergelegt. | He's put a blanket under the flat piece.
+~: Er hat dem flachen Stück eine Decke untergelegt. | He's put a blanket under the flat piece. <<does rorrak present@down>>
 
 # The bargain.
 $m2.juna.hey = Nicht reinkommen! ... Jetzt! Jetzt reinkommen! | Don't come in! ... Now! Come in now!
@@ -108,7 +108,7 @@ $m2.juna.hey = Nicht reinkommen! ... Jetzt! Jetzt reinkommen! | Don't come in! .
 == m2.juna
 [m1.juna] juna: Ah. Die Hand. Da ist sie wieder. | Ah. The hand. There it is.
 [!m1.juna] juna: Juna. Fass nichts an, das brummt. Und nichts, das nicht brummt. | Juna. Don't touch anything that hums. Or anything that doesn't.
-~: Ihre rechte Hand steckt in einem Verband. Auf den Verband hat jemand einen Speeder gemalt, mit Flammen. | Her right hand is in a bandage. Somebody has drawn a speeder on the bandage, with flames.
+~: Ihre rechte Hand steckt in einem Verband. Auf den Verband hat jemand einen Speeder gemalt, mit Flammen. | Her right hand is in a bandage. Somebody has drawn a speeder on the bandage, with flames. <<does juna showhand>>
 * Ich brauche einen Stabilisator. | I need a stabiliser.
 * Was ist mit deiner Hand passiert? | What happened to your hand? -> hand
 juna: Ich weiß. Er hängt über dir. Schönes Licht, oder? | I know. It's above your head. Gives a nice light, doesn't it?
@@ -118,7 +118,7 @@ juna: Testfahrt. Vier Sekunden. Die ersten drei waren unglaublich. | Test ride. 
 * Und ich brauche einen Stabilisator. | And I need a stabiliser.
 @deal
 juna: Geld will ich nicht. Mit Geld kommt man hier nur bis zum Markt. | I don't want money. Money only gets you as far as the market.
-~: Sie zieht eine Plane weg. Darunter: ein Speeder, der aussieht, als hätten ihn drei verschiedene Leute im Streit gebaut. | She pulls off a tarpaulin. Under it: a speeder that looks as if it had been built by three different people during an argument.
+~: Sie zieht eine Plane weg. Darunter: ein Speeder, der aussieht, als hätten ihn drei verschiedene Leute im Streit gebaut. | She pulls off a tarpaulin. Under it: a speeder that looks as if it had been built by three different people during an argument. <<does juna yank>>
 juna: Das ist sie. Läuft seit zwei Jahren fast. | That's her. She's been nearly running for two years.
 * Fast? | Nearly?
 * Woher hast du den Motor? | Where did you get the engine? -> engine
@@ -126,7 +126,7 @@ juna: Die Teile verstehen sich nicht. Einer muss den Strom so stecken, dass kein
 -> bargain
 @engine
 juna: Aus dem Boot von meinem Vater. | From my father's boat.
-~: Sie wischt einen Fleck vom Gehäuse. Er ist eingebrannt, er geht nicht weg. Das weiß sie. | She wipes at a mark on the casing. It's burnt in, it won't come off. She knows that.
+~: Sie wischt einen Fleck vom Gehäuse. Er ist eingebrannt, er geht nicht weg. Das weiß sie. | She wipes at a mark on the casing. It's burnt in, it won't come off. She knows that. <<does juna wipe:rag>>
 juna: Er ist rausgefahren. Das Boot ist zurückgekommen. <<set m2.juna.father>> | He went out. The boat came back.
 * Das tut mir leid. | I'm sorry.
 * (Nichts sagen.) | (Say nothing.)

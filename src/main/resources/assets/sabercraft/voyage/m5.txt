@@ -45,14 +45,14 @@ $place.m5.deep.under = Wo der Nebel schläft | Where the fog sleeps
 
 == m5.elin
 [m5.elin] -> again
-~: Elin malt mit den Wartungsstiften aus dem Werkzeugfach. Grün ist fast leer. | Elin is drawing with the maintenance pens from the tool locker. The green one is almost empty.
+~: Elin malt mit den Wartungsstiften aus dem Werkzeugfach. Grün ist fast leer. | Elin is drawing with the maintenance pens from the tool locker. The green one is almost empty. <<does elin write>>
 elin: Nicht an den Tisch stoßen. Ich bin bei neunzehn. | Don't bump the table. I'm at nineteen.
 * Neunzehn was? | Nineteen what?
 * ... | ... -> wait
 elin: Steine. | Stones.
 -> ring
 @wait
-~: Du wartest. Bei achtundzwanzig legt sie den Stift hin. | You wait. At twenty-eight she puts the pen down.
+~: Du wartest. Bei achtundzwanzig legt sie den Stift hin. | You wait. At twenty-eight she puts the pen down. <<does elin still*1.2, putdown:pen>>
 elin: Du kannst gut warten. Papa kann das nicht. | You're good at waiting. Papa isn't.
 @ring
 elin: Achtundzwanzig. Sie stehen im Kreis. Der da ist durchgestrichen, weil er kaputt ist. | Twenty-eight. They stand in a ring. That one's crossed out because it's broken.
@@ -63,7 +63,7 @@ elin: Hab ich nicht. Ich hör's. Wo es dunkel klingt, mal ich dunkel. | I didn't
 @broken
 elin: Da fehlt ein Ton. Das Lied macht einen Schritt drüber, wie über eine Stufe. | There's a note missing. The song steps over it, like over a stair.
 @middle
-~: In der Mitte sitzt jemand. Ganz klein. Ein einziger Strich in Rot. | In the middle someone is sitting. Very small. A single stroke of red.
+~: In der Mitte sitzt jemand. Ganz klein. Ein einziger Strich in Rot. | In the middle someone is sitting. Very small. A single stroke of red. <<does elin present@down>>
 * Wer ist das? | Who is that?
 * Sitzt der immer da? | Is he always there? -> always
 elin: Der Mann. | The man.
@@ -76,10 +76,10 @@ elin: Nein. Mir war kalt, und er hat mir das hier gegeben. | No. I was cold, and
 -> glove
 @asked
 elin: Ob ich wen kenne, der singt und es nicht merkt. | If I know anyone who sings and doesn't notice.
-~: Sie sieht dich an, eine Sekunde zu lang für sechs Jahre. | She looks at you, one second too long for a six-year-old.
+~: Sie sieht dich an, eine Sekunde zu lang für sechs Jahre. | She looks at you, one second too long for a six-year-old. <<does elin look@you>>
 elin: Und mir war kalt. Da hat er mir das gegeben. | And I was cold. So he gave me this.
 @glove
-~: Ein Handschuh. Schwarzes Leder, am Daumen geflickt. Beide Hände von ihr passen hinein. | A glove. Black leather, mended at the thumb. Both her hands would fit in it.
+~: Ein Handschuh. Schwarzes Leder, am Daumen geflickt. Beide Hände von ihr passen hinein. | A glove. Black leather, mended at the thumb. Both her hands would fit in it. <<does elin present@down>>
 elin: Den musst du ihm zurückgeben. Er hat jetzt nur einen. <<item m5.glove>> | You have to give it back to him. He's only got one now.
 * Wo ist dieser Kreis, Elin? | Where is this ring, Elin?
 * Ich weiß nicht, ob ich den treffen will. | I'm not sure I want to meet him. -> sure
@@ -88,7 +88,7 @@ elin: Den musst du ihm zurückgeben. Er hat jetzt nur einen. <<item m5.glove>> |
 elin: Musst du ja nicht wollen. | You don't have to want to.
 @down
 elin: Unten. Wo der Nebel schläft. | Down. Where the fog sleeps.
-~: Sie reißt das Blatt sehr gerade ab und schiebt es über den Tisch. <<item m5.drawing>> | She tears the page off very straight and pushes it across the table.
+~: Sie reißt das Blatt sehr gerade ab und schiebt es über den Tisch. <<item m5.drawing; does elin yank*0.9, slide:paper>> | She tears the page off very straight and pushes it across the table.
 [c2.hale.saved] elin: Papa schläft noch. Ich hab ihm auch einen Stein gemalt. Damit er nicht allein liegt. | Papa's still asleep. I drew him a stone too. So he isn't lying there alone.
 [c2.hale.saved] -> close
 [!c2.hale.left] -> close
@@ -98,7 +98,7 @@ elin: Wenn man ganz unten ist. Hört man dann auch Papa? | When you're all the w
 * ... | ... -> close
 elin: Gut. | Good.
 @close
-~: Sie nimmt ein neues Blatt. Grün ist jetzt leer. Sie schüttelt den Stift, sieht ihn streng an und nimmt Blau. <<set m5.elin>> | She takes a new page. The green one is empty now. She shakes it, gives it a stern look and picks up the blue.
+~: Sie nimmt ein neues Blatt. Grün ist jetzt leer. Sie schüttelt den Stift, sieht ihn streng an und nimmt Blau. <<set m5.elin; does elin write*2.0, shake:pen*1.4, write>> | She takes a new page. The green one is empty now. She shakes it, gives it a stern look and picks up the blue.
 kestrel: Unterm Graben, hundertsechzig Meter. Ich hab drei Geräte dafür gebraucht. Sie einen Filzstift. | Under the Trench, a hundred and sixty metres. It took me three instruments. It took her a felt-tip.
 kestrel: Frag oben am Markt. Irgendwer hier lebt davon, alte Geschichten zu erzählen. | Ask up at the market. Somebody around here makes a living telling old stories.
 -> END
@@ -106,7 +106,7 @@ kestrel: Frag oben am Markt. Irgendwer hier lebt davon, alte Geschichten zu erz�
 elin: Ich mal jetzt den Nebel. Dafür braucht man viel Papier. | I'm drawing the fog now. You need a lot of paper for that.
 
 == m5.dax
-~: Dax steht vor dem Werkzeugfach und zählt Stifte. Er kommt immer auf dieselbe Zahl. | Dax is standing at the tool locker counting pens. He keeps getting the same number.
+~: Dax steht vor dem Werkzeugfach und zählt Stifte. Er kommt immer auf dieselbe Zahl. | Dax is standing at the tool locker counting pens. He keeps getting the same number. <<does dax tally>>
 dax: Grün ist die Kühlleitung. Ohne Grün weiß ich nicht mehr, welche Leitung mich umbringt. | Green marks the coolant line. Without green I can't tell which line is going to kill me.
 * Kauf ihr doch eigene. | Buy her some of her own, then.
 * Kommst du mit nach unten? | Coming down there with me? -> down
@@ -114,7 +114,7 @@ dax: Hab ich. Zwölf Farben. Sie sagt, die riechen falsch. | I did. Twelve colou
 -> END
 @down
 dax: Ich bin Pilot. Unten ist genau die Richtung, für deren Vermeidung man mich bezahlt. | I'm a pilot. Down is precisely the direction people pay me to avoid.
-~: Er schraubt einen Stift zu, der schon zu ist. | He puts the cap on a pen that already has one.
+~: Er schraubt einen Stift zu, der schon zu ist. | He puts the cap on a pen that already has one. <<does dax twist>>
 dax: Aber wenn du oben jemanden brauchst, der wartet: Darin werd ich langsam besser. | But if you need someone up top who waits: I'm getting better at that.
 
 == m5.mira
@@ -126,18 +126,18 @@ mira: Weil ich gern vorher weiß, wann ich mir Sorgen machen muss. | Because I l
 @long
 mira: Das ist keine Zeitangabe. | That is not a time.
 @close
-~: In ihrer Brusttasche steckt ein gefalteter Zettel. Als sie merkt, dass du hinsiehst, knöpft sie die Tasche zu. | There's a folded slip of paper in her breast pocket. When she notices you looking, she buttons it shut.
+~: In ihrer Brusttasche steckt ein gefalteter Zettel. Als sie merkt, dass du hinsiehst, knöpft sie die Tasche zu. | There's a folded slip of paper in her breast pocket. When she notices you looking, she buttons it shut. <<does mira pocket>>
 mira: Vor der Flut. Sag einfach: vor der Flut. | Before the tide. Just say: before the tide.
 
 == m5.rorrak
-~: Rorrak kocht. Im Topf schwimmt etwas, das einmal eine eigene Meinung hatte. | Rorrak is cooking. Something is floating in the pot that used to have opinions.
+~: Rorrak kocht. Im Topf schwimmt etwas, das einmal eine eigene Meinung hatte. | Rorrak is cooking. Something is floating in the pot that used to have opinions. <<does rorrak cook:ladle>>
 rorrak: Mrrrah? | Mrrrah?
 * Ein Löffel. Nur einer. | One spoon. Just one.
 * Später. Ganz sicher später. | Later. Definitely later. -> later
-~: Es schmeckt nach Meer. Rorrak sieht dir beim Schlucken zu und ist sehr zufrieden. | It tastes of the sea. Rorrak watches you swallow and is very pleased.
+~: Es schmeckt nach Meer. Rorrak sieht dir beim Schlucken zu und ist sehr zufrieden. | It tastes of the sea. Rorrak watches you swallow and is very pleased. <<does rorrak look@you*1.6, smile>>
 -> END
 @later
-~: Er zeigt mit der Kelle auf dich, dann auf den Topf, dann auf die Uhr. Das war eine Verabredung. | He points the ladle at you, then at the pot, then at the clock. That was an appointment.
+~: Er zeigt mit der Kelle auf dich, dann auf den Topf, dann auf die Uhr. Das war eine Verabredung. | He points the ladle at you, then at the pot, then at the clock. That was an appointment. <<does rorrak point:ladle@you*1.1, point:ladle@down*1.1, point:ladle@up>>
 
 == m5.tamsin
 tamsin: Ich war neulich am Graben. Der alte Salzlift hat eine Winde, und die Winde hat schlechte Laune. | I was out at the Trench the other day. The old salt lift has a winch, and the winch has a temper.
@@ -167,11 +167,11 @@ merrit: ... und deshalb, meine Herrschaften, hat die Krabbe keine Nase. Nächste
 * Was steht unten im Graben? | What's at the bottom of the Trench?
 * (Die Zeichnung hinlegen.) | (Put the drawing down.) -> drawing
 merrit: Salz, Tang und ein Haufen Leute, die besser aufgepasst hätten. | Salt, kelp and a good many people who should have been more careful.
-~: Dann siehst du ihn auf das Blatt in deiner Hand schauen. | Then you see him looking at the page in your hand.
+~: Dann siehst du ihn auf das Blatt in deiner Hand schauen. | Then you see him looking at the page in your hand. <<does merrit look@belt>>
 @drawing
-~: Er lacht noch. Dann hört er damit auf, von den Augen abwärts. | He's still laughing. Then he stops, from the eyes down.
+~: Er lacht noch. Dann hört er damit auf, von den Augen abwärts. | He's still laughing. Then he stops, from the eyes down. <<does merrit laugh*1.8, still>>
 merrit: Kinder. Geht spielen. | Children. Off you go. <<do m5.play>>
-~: Sie gehen. Er wartet, bis auch die Katze weg ist. | They go. He waits until even the cat has left.
+~: Sie gehen. Er wartet, bis auch die Katze weg ist. | They go. He waits until even the cat has left. <<does merrit look@away>>
 merrit: Wer hat das gemalt? | Who drew this?
 * Ein Mädchen. Sechs Jahre. | A girl. Six years old.
 * Jemand, der gut hört. | Someone with good ears.
@@ -186,22 +186,22 @@ merrit: Ja. Ich hab es zweiundzwanzig Jahre als Märchen erzählt. Das war einfa
 @lift
 merrit: Der Salzlift am Rand läuft noch, wenn man ihn tritt. Unten wohnt Rusk. Taucher. Hat sich mit allen hier oben zerstritten, jetzt zankt er mit Krabben. | The salt lift on the rim still runs if you kick it. Rusk lives down there. Diver. Fell out with everyone up here, so now he quarrels with crabs.
 merrit: Und wenn dir da unten etwas vorsingt: nicht klatschen. Antworten. <<set m5.merrit>> | And if something down there sings to you: don't clap. Answer.
-~: Er schiebt dir die Zeichnung zurück. Mit zwei Fingern, als wäre sie heiß. | He pushes the drawing back to you. With two fingers, as if it were hot.
+~: Er schiebt dir die Zeichnung zurück. Mit zwei Fingern, als wäre sie heiß. | He pushes the drawing back to you. With two fingers, as if it were hot. <<does merrit slide:paper>>
 -> END
 @again
 merrit: Nicht klatschen. Antworten. Und iss vorher was. | Don't clap. Answer. And eat something first.
 
 == m5.sefa
-~: Sefa schlägt das Hafenbuch auf, ohne hinzusehen. Ihr Metallarm findet die Seite allein. | Sefa opens the harbour book without looking. Her metal arm finds the page by itself.
+~: Sefa schlägt das Hafenbuch auf, ohne hinzusehen. Ihr Metallarm findet die Seite allein. | Sefa opens the harbour book without looking. Her metal arm finds the page by itself. <<does sefa read:book>>
 sefa: Name kenn ich. Wohin? | Name I know. Where to?
 * Runter. | Down.
 * In den Graben. | Into the Trench.
 sefa: Dafür hab ich keine Spalte. | I haven't got a column for that.
-~: Sie zieht eine. Mit dem Lineal. | She draws one. With a ruler.
+~: Sie zieht eine. Mit dem Lineal. | She draws one. With a ruler. <<does sefa write>>
 sefa: Ich zähl die Leute raus, und ich zähl sie rein. Wenn eine Zeile offen bleibt, schlaf ich schlecht. | I count people out and I count people in. When a line stays open, I sleep badly.
 * Hast du offene Zeilen? | Do you have any open lines?
 * Ich bin vor der Flut zurück. | I'll be back before the tide. -> back
-~: Sie legt die Hand flach auf den Deckel des älteren Buchs. Nur kurz. | She lays her hand flat on the cover of the older book. Only briefly.
+~: Sie legt die Hand flach auf den Deckel des älteren Buchs. Nur kurz. | She lays her hand flat on the cover of the older book. Only briefly. <<does sefa lay>>
 sefa: Eine. | One.
 -> close
 @back
@@ -220,7 +220,7 @@ tamsin: Mich hat's neulich gehalten. Ich hab aber auch nicht gefrühstückt. | I
 @deep
 tamsin: Sechsundzwanzig Meter bis zum Wald. Danach hab ich aufgehört, Steine zu werfen. Es kam keiner mehr unten an. | Twenty-six metres to the forest. After that I stopped throwing stones. None of them seemed to land.
 @rope
-~: Sie knotet dir ein dünnes Seil ans Handgelenk. Schmugglerknoten, einmal um den Daumen. | She ties a thin rope round your wrist. A smuggler's knot, once around the thumb.
+~: Sie knotet dir ein dünnes Seil ans Handgelenk. Schmugglerknoten, einmal um den Daumen. | She ties a thin rope round your wrist. A smuggler's knot, once around the thumb. <<does tamsin tie>>
 tamsin: Der Funk stirbt da unten. Dreimal ziehen heißt: Hol mich rauf. | The comlink dies down there. Three tugs means: pull me up.
 * Und zweimal? | And two?
 * Und wenn das Seil zu kurz ist? | And if the rope's too short? -> short
@@ -238,9 +238,9 @@ tamsin: Ich hab gehört, du brauchst jemanden an der Winde. | I heard you need s
 tamsin: Eben. Fragen musst du noch üben. | Exactly. You still need to practise asking.
 -> rope
 @thanks
-~: Sie zuckt mit einer Schulter, als hättest du ihr zu viel Wechselgeld gegeben. | She shrugs one shoulder, as if you'd given her too much change.
+~: Sie zuckt mit einer Schulter, als hättest du ihr zu viel Wechselgeld gegeben. | She shrugs one shoulder, as if you'd given her too much change. <<does tamsin shrug>>
 @rope
-~: Sie knotet dir ein dünnes Seil ans Handgelenk. Fest. | She ties a thin rope round your wrist. Tight.
+~: Sie knotet dir ein dünnes Seil ans Handgelenk. Fest. | She ties a thin rope round your wrist. Tight. <<does tamsin tie>>
 tamsin: Der Funk stirbt da unten. Dreimal ziehen heißt: Hol mich rauf. | The comlink dies down there. Three tugs means: pull me up.
 * Und du bist dann noch da. | And you'll still be here.
 * Dreimal. Verstanden. | Three. Got it. -> close
@@ -257,7 +257,7 @@ dax: Auf der anderen Seite vom Seil. Er sagt, er zieht, ich zähle. | On the oth
 @wait
 dax: Tu ich. Das hier ist oben. Es ist ein sehr knappes Oben. | I am. This is up top. It's a very narrow up top.
 @winch
-~: Er tritt einen Kiesel über die Kante. Ihr hört ihn nicht ankommen. | He kicks a pebble over the edge. Neither of you hears it land.
+~: Er tritt einen Kiesel über die Kante. Ihr hört ihn nicht ankommen. | He kicks a pebble over the edge. Neither of you hears it land. <<does dax kick>>
 dax: Weißt du, was ich an Aufzügen hasse? Man kann nicht abhauen. | You know what I hate about lifts? You can't bolt.
 * Du haust nicht ab. | You don't bolt.
 * Dann halt dich am Hebel fest. | Then hold on to the lever. -> lever

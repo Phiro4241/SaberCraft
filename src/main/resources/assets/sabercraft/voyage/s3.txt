@@ -51,7 +51,7 @@ $item.core.5 = Speicherkern 5 | Memory core 5
 
 == s3.eye
 seventeen: Warten Sie. | Wait.
-~: Er greift sich ins Gesicht, dreht zweimal, und hält dir ein Auge hin. Er hat noch eines. | He reaches into his face, turns twice, and holds out an eye to you. He has one left.
+~: Er greift sich ins Gesicht, dreht zweimal, und hält dir ein Auge hin. Er hat noch eines. | He reaches into his face, turns twice, and holds out an eye to you. He has one left. <<does seventeen offer:lens>>
 seventeen: Halten Sie einen Kern daran. Dann sehen Sie, was ich gesehen habe. | Hold a core to it. Then you will see what I saw.
 * Willst du es nicht selbst sehen? | Don't you want to see it yourself?
 * Brauchst du das nicht? | Don't you need that? -> need
@@ -224,7 +224,7 @@ $s3.ramp.6 = Geh nach Hause. Du quietschst. Die hören dich. | Go home. You sque
 
 == s3.ask
 seventeen: Vier. | Four.
-~: Er sieht die vier Kerne in deiner Hand nicht an. Er zählt sie am Klang. | He doesn't look at the four cores in your hand. He counts them by their sound.
+~: Er sieht die vier Kerne in deiner Hand nicht an. Er zählt sie am Klang. | He doesn't look at the four cores in your hand. He counts them by their sound. <<does seventeen hark>>
 * Wo ist der fünfte? | Where's the fifth?
 * Willst du wissen, was darauf ist? | Do you want to know what's on them? -> want
 seventeen: Das müsste ich vergessen haben. | I would have to have forgotten that.
@@ -233,7 +233,7 @@ seventeen: Das müsste ich vergessen haben. | I would have to have forgotten tha
 seventeen: Ich habe gefragt, wie viele es sind. | I asked how many there are.
 * Den fünften habe ich noch nicht gefunden. | I haven't found the fifth one yet.
 @crate
-~: Er stellt die Kiste ab, die er gerade trägt. Er rückt sie gerade. Dann geht er zwei Schritte von ihr weg. | He puts down the crate he is carrying. He straightens it. Then he takes two steps away from it.
+~: Er stellt die Kiste ab, die er gerade trägt. Er rückt sie gerade. Dann geht er zwei Schritte von ihr weg. | He puts down the crate he is carrying. He straightens it. Then he takes two steps away from it. <<does seventeen stow:crate*2.4, stepback>>
 * Was ist in der Kiste, Siebzehn? | What's in the crate, Seventeen?
 seventeen: Das steht auf keiner Liste. Ich trage sie jeden Tag von hier nach dort. Sie ist fast leer. Ich habe nie nachgesehen. | It is not on any list. I carry it from here to there every day. It is almost empty. I have never looked.
 * Warum nicht? | Why not?
@@ -243,7 +243,7 @@ seventeen: Das steht auch auf keiner Liste. <<set tmp.s3.asked>> | That is not o
 seventeen: Sie haben gezählt. | You have counted.
 * Fünf. | Five.
 seventeen: Fünf. Das stimmt mit dem Loch überein. | Five. That agrees with the hole.
-~: Er könnte jetzt gehen. Er hebt sogar einen Fuß. | He could go now. He even lifts a foot.
+~: Er könnte jetzt gehen. Er hebt sogar einen Fuß. | He could go now. He even lifts a foot. <<does seventeen look@away>>
 seventeen: Auf Nummer fünf ist etwas. Das schließe ich aus dem Loch. Es ist das ordentlichste. | There is something on number five. I infer that from the hole. It is the tidiest.
 seventeen: Muss ich es wissen? | Do I have to know it?
 * Du hast die Rampe zugemacht. | You closed the ramp. -> told
@@ -252,7 +252,7 @@ seventeen: Muss ich es wissen? | Do I have to know it?
 
 @told
 seventeen: Welche Rampe. | What ramp.
-~: Es ist keine Frage. Sein linker Arm hebt sich, ein Stück, als läge etwas darin. | It isn't a question. His left arm rises a little, as if something were lying in it.
+~: Es ist keine Frage. Sein linker Arm hebt sich, ein Stück, als läge etwas darin. | It isn't a question. His left arm rises a little, as if something were lying in it. <<does seventeen level>>
 * Achtundzwanzig waren an Bord. Einer nicht. Er hat gesagt: Los. | Twenty-eight were on board. One wasn't. He said: Go.
 seventeen: Und ich bin gegangen. | And I left.
 * Er hat dich nach Hause geschickt. | He sent you home.
@@ -262,22 +262,22 @@ seventeen: Von einem Kind nehme ich keine Anweisungen an. Das steht im Handbuch.
 @two
 seventeen: Das steht so nicht im Handbuch. | That is not how the manual puts it.
 @weighs
-~: Lange sagt er nichts. Unter der Stadt klopft etwas, aber nicht mehr im Takt. | For a long time he says nothing. Something knocks under the town, but no longer in time.
+~: Lange sagt er nichts. Unter der Stadt klopft etwas, aber nicht mehr im Takt. | For a long time he says nothing. Something knocks under the town, but no longer in time. <<does seventeen hark>>
 seventeen: Neunzehn Kilogramm. Ich trage es seit zweiundzwanzig Jahren. Ich hielt es für einen Fehler. | Nineteen kilograms. I have been carrying it for twenty-two years. I thought it was a fault.
 seventeen: Darf man das abstellen? | May one put it down?
 * Ja. | Yes. -> down
 * Nein. Aber zu zweit ist es leichter. | No. But it's lighter with two. -> half
 * [done:m6] Das Kind war ich, Siebzehn. | That child was me, Seventeen. -> me
 @down
-~: Er geht in die Knie, sehr langsam, und setzt etwas auf den Boden, das nicht da ist. Dann rückt er es gerade. <<set s3.told>> | He goes down on his knees, very slowly, and puts something on the floor that isn't there. Then he straightens it.
+~: Er geht in die Knie, sehr langsam, und setzt etwas auf den Boden, das nicht da ist. Dann rückt er es gerade. <<set s3.told; does seventeen stow>> | He goes down on his knees, very slowly, and puts something on the floor that isn't there. Then he straightens it.
 -> END
 @half
 seventeen: Neun Komma fünf. <<set s3.told>> | Nine point five.
-~: Er denkt darüber nach. Dann nickt er. Das ist ein Gewicht, mit dem man arbeiten kann. | He thinks it over. Then he nods. That is a weight one can work with.
+~: Er denkt darüber nach. Dann nickt er. Das ist ein Gewicht, mit dem man arbeiten kann. | He thinks it over. Then he nods. That is a weight one can work with. <<does seventeen think*1.8, nod>>
 -> END
 @me
 seventeen: Das weiß ich. <<set s3.told>> | I know.
-~: Er beugt sich vor, bis die beiden blanken Stellen an seinem Hals auf deiner Höhe sind. | He leans forward until the two bare patches on his neck are level with you.
+~: Er beugt sich vor, bis die beiden blanken Stellen an seinem Hals auf deiner Höhe sind. | He leans forward until the two bare patches on his neck are level with you. <<does seventeen leanin>>
 seventeen: Sie haben zugenommen. | You have put on weight.
 -> END
 
@@ -286,19 +286,19 @@ seventeen: Wann? | When?
 * Wenn du noch einmal fragst. | When you ask again.
 * Wenn wir beide sitzen. | When we're both sitting down. -> sit
 seventeen: Dann frage ich noch einmal. Ich trage es ein. <<set s3.kept>> | Then I shall ask again. I am making a note of it.
-~: Er trägt es ein. Man sieht ihm an, dass er kein Datum findet. | He makes a note of it. You can tell that he can't find a date.
+~: Er trägt es ein. Man sieht ihm an, dass er kein Datum findet. | He makes a note of it. You can tell that he can't find a date. <<does seventeen write>>
 -> END
 @sit
 seventeen: Ich kann nicht sitzen. <<set s3.kept>> | I am unable to sit.
-~: Er sieht sich nach etwas um, worauf man es lernen könnte. | He looks round for something one could learn it on.
+~: Er sieht sich nach etwas um, worauf man es lernen könnte. | He looks round for something one could learn it on. <<does seventeen look@left*1.2, look@right>>
 -> END
 
 @lied
-~: Er sieht dich lange an, mit dem Auge, das er noch hat. | He looks at you for a long time, with the eye he has left.
+~: Er sieht dich lange an, mit dem Auge, das er noch hat. | He looks at you for a long time, with the eye he has left. <<does seventeen look@you>>
 seventeen: Leer. | Empty.
 * Leer. | Empty.
 seventeen: Danke. Das war sehr freundlich gelogen. <<set s3.lied>> | Thank you. That was a very kind lie.
-~: Er hält die Hände auf, als hättest du ihm etwas gegeben, und stellt es vorsichtig neben die Kiste. | He holds out his hands as if you had given him something, and puts it down carefully next to the crate.
+~: Er hält die Hände auf, als hättest du ihm etwas gegeben, und stellt es vorsichtig neben die Kiste. | He holds out his hands as if you had given him something, and puts it down carefully next to the crate. <<does seventeen openhand*1.8, stow>>
 seventeen: Gewicht: null. Zerbrechlich. | Weight: zero. Fragile.
 
 == s3.four
@@ -310,7 +310,7 @@ seventeen: Dann setzen Sie sie bitte ein. Von links nach rechts. | Then please p
 @loud
 seventeen: Das Loch hat Schrauben für beides. Von links nach rechts, bitte. | The hole has screws for both. From left to right, please.
 @in
-~: Es klickt viermal. Er steht ganz still. Dann fängt sein Fuß an zu klopfen. <<do s3.puts; set tmp.s3.in>> | It clicks four times. He stands quite still. Then his foot begins to tap.
+~: Es klickt viermal. Er steht ganz still. Dann fängt sein Fuß an zu klopfen. <<do s3.puts; set tmp.s3.in; does seventeen stamp>> | It clicks four times. He stands quite still. Then his foot begins to tap.
 
 $s3.beat.1 = Takt: vier. | Beat: four.
 $s3.beat.2 = Sie stehen auf dem Platz von Sechzehn. | You are standing in Sixteen's place.

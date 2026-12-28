@@ -49,7 +49,7 @@ $who.trooper = Ein Truppler ohne Helm | A trooper without a helmet
 
 == m10.sefa
 [m10.out] -> out
-~: Das Buch liegt offen auf dem Poller. Sie hält es mit der Metallhand fest, obwohl kein Wind geht. | The book lies open on the bollard. She's holding it down with her metal hand, though there's no wind.
+~: Das Buch liegt offen auf dem Poller. Sie hält es mit der Metallhand fest, obwohl kein Wind geht. | The book lies open on the bollard. She's holding it down with her metal hand, though there's no wind. <<does sefa rail>>
 sefa: Zweck der Reise? | Purpose of your trip?
 * Jemanden abholen. | Picking someone up.
 * Urlaub. | Vacation. -> joke
@@ -64,19 +64,19 @@ sefa: Wie viele raus? | How many out?
 * Zähl selbst. | Count for yourself. -> self
 -> write
 @self
-~: Sie zählt. Sie nimmt es genau. Es dauert trotzdem nicht lange. | She counts. She's thorough about it. It still doesn't take long.
+~: Sie zählt. Sie nimmt es genau. Es dauert trotzdem nicht lange. | She counts. She's thorough about it. It still doesn't take long. <<does sefa tally@down>>
 sefa: Eins. | One.
 @write
-~: Sie schreibt. Darunter lässt sie eine Zeile frei, und das ist kein Versehen. | She writes. She leaves the line below it blank, and it isn't an oversight.
+~: Sie schreibt. Darunter lässt sie eine Zeile frei, und das ist kein Versehen. | She writes. She leaves the line below it blank, and it isn't an oversight. <<does sefa write>>
 sefa: Ich zähl raus und ich zähl rein. Rein ist mir lieber. <<set m10.out>> | I count out and I count in. I prefer in.
 -> END
 @out
 sefa: Das Boot wird nicht besser vom Anschauen. | That boat won't get any better for being looked at.
 
 == m10.dax
-[c2.lamp.lit] ~: Er hat sich an den Pfahl der Lampe gelehnt. Es riecht nach Öl. Seine Finger auch. | He's leaning against the lamp post. There's a smell of oil. Mostly from his fingers.
+[c2.lamp.lit] ~: Er hat sich an den Pfahl der Lampe gelehnt. Es riecht nach Öl. Seine Finger auch. | He's leaning against the lamp post. There's a smell of oil. Mostly from his fingers. <<does dax look@hands>>
 [c2.lamp.lit] dax: Ich hab nachgefüllt. Keine Ahnung, ob man das so macht. | I topped it up. No idea if that's how it's done.
-[!c2.lamp.lit] ~: Er steht unter der dunklen Lampe und leuchtet mit einer Taschenlampe auf seine Schuhe. | He's standing under the dark lamp, shining a torch at his boots.
+[!c2.lamp.lit] ~: Er steht unter der dunklen Lampe und leuchtet mit einer Taschenlampe auf seine Schuhe. | He's standing under the dark lamp, shining a torch at his boots. <<does dax light:torch@down>>
 [!c2.lamp.lit] dax: Die da oben geht nicht. Also hab ich die hier. Und Ersatzbatterien. | That one up there isn't working. So I've got this. And spare batteries.
 dax: Was guckst du so? | What are you looking at me like that for?
 * Du fliegst nicht? | You're not flying?
@@ -90,14 +90,14 @@ dax: Also bleib ich hier stehen. Genau hier. Ich geh nicht mal aufs Klo. | So I'
 * Kannst du das? | Can you do that?
 * Danke. | Thanks. -> thanks
 dax: Stehen bleiben? | Stay put?
-~: Er denkt ernsthaft darüber nach. | He gives it serious thought.
+~: Er denkt ernsthaft darüber nach. | He gives it serious thought. <<does dax think>>
 dax: Hab ich noch nie probiert. | Never tried it.
 -> END
 @thanks
 dax: Hau schon ab. Je eher du weg bist, desto eher kann ich mich beschweren. | Go on, clear off. The sooner you've gone, the sooner I can start complaining.
 
 == m10.kestrel
-~: Sie verteilt Komlinks, die in einer Stunde nicht mehr funktionieren werden, und weiß es. | She's handing out comlinks that will stop working in an hour, and she knows it.
+~: Sie verteilt Komlinks, die in einer Stunde nicht mehr funktionieren werden, und weiß es. | She's handing out comlinks that will stop working in an hour, and she knows it. <<does kestrel look@hands>>
 kestrel: Wir bringen dich bis zum Lift und halten ihn. Weiter kommt keiner von uns. | We'll take you as far as the lift and hold it. None of us gets any further than that.
 * Warum nicht? | Why not?
 * Bis zum Lift reicht. | The lift will do. -> do
@@ -107,7 +107,7 @@ kestrel: Bei dir ist es anders. Du hast das Lied. Ich hab nur einen Löffel. | I
 @do
 kestrel: Sag das nicht so. Dann muss ich ja nett werden. | Don't say it like that. I'll have to start being nice.
 @bird
-~: Sie kratzt mit dem Daumennagel etwas in die Bordwand. Einen Vogel. | With her thumbnail she scratches something into the side of the boat. A bird.
+~: Sie kratzt mit dem Daumennagel etwas in die Bordwand. Einen Vogel. | With her thumbnail she scratches something into the side of the boat. A bird. <<does kestrel carve:knife@down>>
 
 == m10.rorrak
 rorrak: Hrrooh. Wuuh. | Hrrooh. Wuuh.
@@ -121,7 +121,7 @@ rorrak: Rruh. | Rruh.
 m31: Das übersetze ich nicht. Es ist zu freundlich. | I shan't translate that. It's too kind.
 
 == m10.tamsin
-~: Sie hat ein Seil über der Schulter und eins um die Hüfte, für den Fall, dass ein Seil nicht reicht. | She has one rope over her shoulder and one round her waist, in case one rope isn't enough.
+~: Sie hat ein Seil über der Schulter und eins um die Hüfte, für den Fall, dass ein Seil nicht reicht. | She has one rope over her shoulder and one round her waist, in case one rope isn't enough. <<does tamsin look@down>>
 tamsin: Ich häng oben ein und warte. Dreimal ziehen, dann hol ich dich. | I'll hook on at the top and wait. Tug three times and I'll pull you up.
 * Und wenn ich es vergesse? | And if I forget?
 * Dreimal. | Three times. -> three
@@ -132,8 +132,8 @@ tamsin: Ich häng oben ein und warte. Dreimal ziehen, dann hol ich dich. | I'll 
 tamsin: Nicht zweimal. Zweimal ist der Wind. | Not twice. Twice is the wind.
 
 == m10.hale
-[c2.hale.found] ~: Er hat einen Stock, den er nicht benutzt, und eine Decke, die er zusammengelegt hat. | He has a stick he isn't using and a blanket he has folded up.
-[!c2.hale.found] ~: Er hat den Mantel bis oben zugeknöpft. Er sieht aus wie jemand, der gleich eine Prüfung abnimmt. Oder ablegt. | He has buttoned his coat right up. He looks like a man about to give an exam. Or sit one.
+[c2.hale.found] ~: Er hat einen Stock, den er nicht benutzt, und eine Decke, die er zusammengelegt hat. | He has a stick he isn't using and a blanket he has folded up. <<does hale present@down>>
+[!c2.hale.found] ~: Er hat den Mantel bis oben zugeknöpft. Er sieht aus wie jemand, der gleich eine Prüfung abnimmt. Oder ablegt. | He has buttoned his coat right up. He looks like a man about to give an exam. Or sit one. <<does hale straighten>>
 [!c2.taken.elin] -> here
 hale: Ich fahre bis zum Lift mit. Danach tue ich etwas, das ich nicht gut kann. | I'm coming as far as the lift. After that I'll do something I'm not good at.
 * Warten? | Waiting?
@@ -142,7 +142,7 @@ hale: Jemandem vertrauen. | Trusting someone.
 -> END
 @bring
 hale: Ich weiß. | I know.
-~: Er meint es. Man sieht, was es ihn kostet. | He means it. You can see what it costs him.
+~: Er meint es. Man sieht, was es ihn kostet. | He means it. You can see what it costs him. <<does hale still>>
 hale: Sie wird sagen, ihr sei nicht kalt. Glaub ihr nicht. | She'll say she isn't cold. Don't believe her.
 -> END
 @here
@@ -153,13 +153,13 @@ hale: Ich bin bei vier. | I'm at four.
 hale: Du bist noch gar nicht weg. Ich übe. | You haven't left yet. I'm practising.
 
 == m10.elin
-~: Sie sitzt auf dem Sockel der Lampe und trägt drei Jacken. Keine davon gehört ihr. | She's sitting on the lamp's plinth, wearing three jackets. None of them is hers.
+~: Sie sitzt auf dem Sockel der Lampe und trägt drei Jacken. Keine davon gehört ihr. | She's sitting on the lamp's plinth, wearing three jackets. None of them is hers. <<does elin look@down>>
 [c2.glove.back, !m10.glove] -> glove
 elin: Wie viele seid ihr, wenn ihr wiederkommt? | How many of you will there be when you come back?
 * Einer mehr. | One more.
 * Ich weiß es nicht. | I don't know. -> unknown
 elin: Zwei mehr. Die Frau auch. | Two more. The lady as well.
-~: Sie rechnet nach. Es stimmt. | She checks her sum. It's right.
+~: Sie rechnet nach. Es stimmt. | She checks her sum. It's right. <<does elin tally>>
 elin: Dann stell ich schon mal Becher hin. | Then I'll start putting cups out.
 -> END
 @unknown
@@ -170,7 +170,7 @@ elin: Neunundzwanzig. Sefa hat welche. | Twenty-nine. Sefa's got some.
 -> END
 @glove
 elin: Er hat einen Handschuh von mir. | He's got a glove of mine.
-~: Sie hält dir etwas Kleines, Rotes hin. Den anderen. | She's holding out something small and red. The other one.
+~: Sie hält dir etwas Kleines, Rotes hin. Den anderen. | She's holding out something small and red. The other one. <<does elin offer:glove>>
 elin: Einer nützt keinem was. Er soll sie zusammen haben. Aber nur geliehen. <<set m10.glove>> | One's no use to anybody. He should have both. But only borrowed.
 * Ich sag es ihm. | I'll tell him.
 * Und deine Hände? | And your hands? -> hands
@@ -184,7 +184,7 @@ elin: Ich hab Taschen. | I've got pockets.
 [c2.ilyra.forgive] wenna: Hier hat er gestanden. Ich will wissen, wie lang das ist. | This is where he stood. I want to know how long it is.
 [c2.ilyra.blame] wenna: Du musst nichts sagen. Ich steh hier nicht, um dir leidzutun. Ich steh hier, weil hier einer gestanden hat. | You needn't say anything. I'm not standing here to make you sorry for me. I'm standing here because somebody did.
 [c2.ilyra.silent] wenna: Auf der Treppe hast du nichts gesagt. Lass dir Zeit. Ich geh heute nirgends hin. | On the stairs you didn't say a word. Take your time. I'm not going anywhere today.
-~: Sie hat keinen Mantel an. | She isn't wearing a coat.
+~: Sie hat keinen Mantel an. | She isn't wearing a coat. <<does wenna cold>>
 * Soll ich ihm etwas ausrichten? | Shall I tell him anything?
 * Dir wird kalt. | You'll get cold. -> cold
 * [!c2.lamp.lit] (Die Lampe anzünden.) | (Light the lamp.) -> lamp
@@ -194,7 +194,7 @@ wenna: Nein. Sonst hört er mich, und nicht dich. | No. Or he'll hear me, and no
 wenna: Ja. | Yes.
 -> foot
 @lamp
-~: Sie hat deine Hand, bevor der Funke fällt. | She has your hand before the spark falls.
+~: Sie hat deine Hand, bevor der Funke fällt. | She has your hand before the spark falls. <<does wenna takehand>>
 wenna: Nicht jetzt. Jetzt wäre es ein Trick. | Not now. Now it would be a trick.
 wenna: Zünd sie an, wenn ihr wieder da seid. Dann ist es eine Lampe. | Light it when you're back. Then it's a lamp.
 @foot
@@ -223,7 +223,7 @@ bo: Mit wem denn sonst. | Who else.
 bo: Motor aus, Mund zu. Es war vor uns da. | Engine off, mouth shut. It was here first.
 
 == m10.oswin
-~: Er hält das Glockenseil, das keins mehr ist, nur noch ein Ende davon. | He's holding the bell rope, or what's left of it.
+~: Er hält das Glockenseil, das keins mehr ist, nur noch ein Ende davon. | He's holding the bell rope, or what's left of it. <<does oswin look@hands>>
 oswin: Ich hab heute noch nicht geläutet. Zum Aufstehen läutet man, wenn es hell wird. | I haven't rung today. You ring for getting up when it gets light.
 * Dann warte noch einen Moment. | Then wait a little longer.
 * Läute trotzdem. | Ring it anyway. -> ring
@@ -244,10 +244,10 @@ oda: Doch. Ich habe das Messer weggelegt. Wir warten einmal ab. | I did. I put t
 == m10.pip
 ~: Jemand rennt. Man hört es schon oben am Kai, und auf der Rampe wird es nicht langsamer. | Somebody's running. You can hear it from up on the quay, and it doesn't slow down on the slipway.
 pip: Warte! Da! Halt die mal! | Wait! Here! Hold this!
-~: Eine Muschel, groß wie zwei Fäuste, noch warm von seinen Händen. | A shell, as big as two fists, still warm from his hands.
+~: Eine Muschel, groß wie zwei Fäuste, noch warm von seinen Händen. | A shell, as big as two fists, still warm from his hands. <<does pip offer:shell>>
 pip: Da ist die Stadt drin. Also, alle. Ich bin rumgegangen. | The town's in there. Everybody, I mean. I went round.
 [c2.oswin.dead] pip: Oswin auch. Von vorgestern. Er hustet. | Oswin too. From the day before yesterday. He's coughing.
-~: Er hält sie waagerecht, damit nichts herausläuft. | He's holding it level, so that nothing runs out.
+~: Er hält sie waagerecht, damit nichts herausläuft. | He's holding it level, so that nothing runs out. <<does pip cradle:shell>>
 * Was sagen sie? | What are they saying?
 * Und wozu? | What's it for? -> why
 pip: Nichts. Sie singen. Ganz furchtbar. | Nothing. They're singing. It's awful.
@@ -288,12 +288,12 @@ $m10.lift.rorrak = Rrruh. | Rrruh.
 $m10.lift.hale = Sie heißt Elin. Falls ich es nachher nicht mehr weiß. | Her name is Elin. In case I don't know it later.
 
 == m10.trooper
-~: Er hat den Helm neben sich gelegt, sehr ordentlich, wie Schuhe vor einer Tür. | He has put his helmet down beside him, very neatly, like shoes outside a door.
+~: Er hat den Helm neben sich gelegt, sehr ordentlich, wie Schuhe vor einer Tür. | He has put his helmet down beside him, very neatly, like shoes outside a door. <<does trooper look@down>>
 trooper: Die Direktorin hat gesagt, wir sollen nach Hause gehen. | The Director told us to go home.
 * Dann geh. | Then go.
 * Wo ist das? | Where's that? -> where
 trooper: Ja. | Yes.
-~: Er bleibt sitzen. | He stays where he is.
+~: Er bleibt sitzen. | He stays where he is. <<does trooper still>>
 -> END
 @where
 trooper: Das versuche ich gerade. | I'm trying to.

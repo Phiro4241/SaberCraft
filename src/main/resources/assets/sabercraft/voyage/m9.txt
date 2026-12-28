@@ -71,7 +71,7 @@ $look.m9.drawing = Ein Haus, ein Turm, vier Leute. Der vierte hat ein rotes Lich
 
 == m9.plan
 [m9.plan] -> again
-~: Auf dem Tisch liegt die Seekarte. Auf der Seekarte liegt ein Teller. Auf dem Teller steht eine Zuckerdose, und das ist die Station.
+~: Auf dem Tisch liegt die Seekarte. Auf der Seekarte liegt ein Teller. Auf dem Teller steht eine Zuckerdose, und das ist die Station. <<does kestrel present@down>>
 | On the table lies the sea chart. On the chart lies a plate. On the plate stands a sugar bowl, and that is the station.
 kestrel: Sag nichts. Der Projektor ist abgesoffen. | Don't say it. The projector drowned.
 * Was ist der Löffel? | What's the spoon?
@@ -82,7 +82,7 @@ kestrel: Station Dämmerung, oben an der Klippe. Genau darunter der Chor. Thorne
 | Station Dusk, up on the cliff. Right below it, the Choir. Thorne keeps a heart up there, and without the heart the Choir's a heap of stones.
 [c2.taken.elin] sefa: Und die Kleine? | And the little one?
 [c2.taken.wenna] sefa: Und die Alte vom Licht? | And the old woman from the light?
-~: Eine Weile sehen alle auf den Teller. | For a while they all look at the plate.
+~: Eine Weile sehen alle auf den Teller. | For a while they all look at the plate. <<does sefa look@down>>
 * Er tut ihr nichts. | He won't hurt her.
 * Erst das Herz. Dann er. | The heart first. Then him. -> after
 * (Nichts sagen.) | (Say nothing.) -> after
@@ -105,7 +105,7 @@ sefa: Ich zähle euch raus. | I'll be counting you out.
 * Und wieder rein. | And back in.
 * Wie viele sind es heute? | How many is it today?
 sefa: Rede du. Ich schreib. | You do the talking. I do the writing.
-~: Vor ihr liegt das Buch. Eine Zeile ist seit zweiundzwanzig Jahren offen. | The book is in front of her. One line has been open for twenty-two years.
+~: Vor ihr liegt das Buch. Eine Zeile ist seit zweiundzwanzig Jahren offen. | The book is in front of her. One line has been open for twenty-two years. <<does sefa rail>>
 
 == m9.mira
 [c2.mira.left] -> civil
@@ -124,7 +124,7 @@ mira: Alle. Das ist ja das Dumme. | All of them. That's the stupid part.
 mira: Wenn du zurück bist. | When you're back.
 
 == m9.elin
-~: Elin sitzt auf dem Sockel der Lampe, die Füße reichen nicht bis zum Boden. Sie hat Dr. Reiks Jacke an. | Elin is sitting on the lamp's plinth, her feet don't reach the ground. She's wearing Dr. Reik's jacket.
+~: Elin sitzt auf dem Sockel der Lampe, die Füße reichen nicht bis zum Boden. Sie hat Dr. Reiks Jacke an. | Elin is sitting on the lamp's plinth, her feet don't reach the ground. She's wearing Dr. Reik's jacket. <<does elin dangle>>
 elin: Die Frau mit den kaputten Augen hat gesagt, ich soll loslassen. | The woman with the broken eyes said I should let go.
 elin: Ich hab nicht losgelassen. Sie hat. | I didn't let go. She did.
 * Wir holen sie. | We'll get her back.
@@ -154,7 +154,7 @@ kestrel: Weil niemand mit Verstand vorn reingeht. Die schauen alle nach hinten. 
 @lock
 kestrel: Ich bin beharrlicher. Schlösser geben irgendwann auf. Wie Menschen, nur früher. | I'm more stubborn. Locks give up eventually. Like people, only sooner.
 @ask
-~: Sie dreht den Löffel zwischen den Fingern. | She turns the spoon between her fingers.
+~: Sie dreht den Löffel zwischen den Fingern. | She turns the spoon between her fingers. <<does kestrel twiddle:spoon>>
 * Hast du Angst? | Are you scared?
 * Komm mit. | Come with me. -> take <<set c2.mate.kestrel>>
 * Ich rede noch mit den anderen. | I'll talk to the others first. -> later
@@ -179,13 +179,13 @@ kestrel: Erst die Zuckerdose. | The sugar bowl first.
 == m9.rorrak
 [c2.mate.rorrak] -> chosen
 [c2.mate.kestrel / c2.mate.tamsin / c2.mate.hale] -> other
-~: Rorrak sitzt auf einer Kiste, die für etwas anderes gebaut ist. Er hat eine Faust voll Mörtel und zerbröselt ihn sehr langsam. | Rorrak is sitting on a crate that was built for something else. He has a fistful of mortar and is crumbling it, very slowly.
+~: Rorrak sitzt auf einer Kiste, die für etwas anderes gebaut ist. Er hat eine Faust voll Mörtel und zerbröselt ihn sehr langsam. | Rorrak is sitting on a crate that was built for something else. He has a fistful of mortar and is crumbling it, very slowly. <<does rorrak crumble>>
 rorrak: Hrrroarr. Wuh. | Hrrroarr. Wuh.
 m31: Er sagt, die Wäscherei habe eine schlechte Wand. Das Wort für die Wand habe ich gemildert. | He says the laundry has a bad wall. I have softened the word for the wall.
 * Geht das auch leise? | Can it be done quietly?
 * Komm mit, Großer. | Come along, big fellow. -> take <<set c2.mate.rorrak>>
 * Ich überlege noch. | I'm still thinking. -> later
-~: Rorrak sieht den Droiden an. Der Droide sieht dich an. | Rorrak looks at the droid. The droid looks at you.
+~: Rorrak sieht den Droiden an. Der Droide sieht dich an. | Rorrak looks at the droid. The droid looks at you. <<does rorrak look@m31; does m31 look@you>>
 m31: Nein. | No.
 * Dann laut. Komm mit. | Loud, then. Come along. -> take <<set c2.mate.rorrak>>
 * Ich überlege noch. | I'm still thinking.
@@ -207,7 +207,7 @@ m31: Er wünscht Glück. Und der Wand auch. | He wishes you luck. The wall too.
 == m9.tamsin
 [c2.mate.tamsin] -> chosen
 [c2.mate.kestrel / c2.mate.rorrak / c2.mate.hale] -> other
-~: Tamsin legt Karabiner in eine Reihe. Es ist nicht die erste Reihe heute Nacht. | Tamsin is laying carabiners in a row. It's not the first row tonight.
+~: Tamsin legt Karabiner in eine Reihe. Es ist nicht die erste Reihe heute Nacht. | Tamsin is laying carabiners in a row. It's not the first row tonight. <<does tamsin arrange>>
 tamsin: Die Galerie über der Eingangshalle. Acht Meter Glas und Beton, oben zwei Posten, die sich langweilen. | The gallery over the entrance hall. Eight metres of glass and concrete, two bored guards at the top.
 * Und wie kommen wir da rauf? | And how do we get up there?
 * Bist du fit? | Are you fit? -> fit
@@ -218,7 +218,7 @@ tamsin: Seil. Ich schieße, du kletterst, keiner niest. | Rope. I shoot, you cli
 [c2.tamsin] tamsin: ... Ja. Bin ich. | ... Yes. I am.
 [!c2.tamsin] tamsin: Du hast mich aus einer Zelle getragen, da war ich nicht fit. Das hier ist ein guter Tag. | You carried me out of a cell, I wasn't fit then. This is a good day.
 @ask
-~: Der nächste Karabiner. Klick. | The next carabiner. Click.
+~: Der nächste Karabiner. Klick. | The next carabiner. Click. <<does tamsin arrange>>
 * Komm mit. | Come with me. -> take <<set c2.mate.tamsin>>
 * Gib mir noch einen Moment. | Give me a moment.
 tamsin: Ich zähl solange. | I'll keep counting.
@@ -246,7 +246,7 @@ hale: Mich nicht. Aber Lieutenant Hale, der einen wertvollen Fang abliefert. Mit
 hale: Du müsstest nur aussehen, als hättest du verloren. | You'd only have to look as if you'd lost.
 [c2.taken.elin] hale: Meine Tochter sitzt da unten bei einem Mann, der niemanden mehr loslassen kann. Ich zähle Minuten. Das habe ich von ihr. | My daughter is down there with a man who can't let go of anyone any more. I'm counting minutes. I got that from her.
 [c2.taken.wenna] hale: Elin schläft bei Dr. Reik. Sie hat mir aufgetragen, die Stufen zu zählen. | Elin's asleep at Dr. Reik's. She has instructed me to count the steps.
-~: Er prüft, ob alle Knöpfe zu sind. Sie sind alle zu. | He checks that all his buttons are done up. They all are.
+~: Er prüft, ob alle Knöpfe zu sind. Sie sind alle zu. | He checks that all his buttons are done up. They all are. <<does hale straighten>>
 * Komm mit. | Come with me. -> take <<set c2.mate.hale>>
 * Noch nicht. | Not yet.
 hale: Natürlich. Ich sitze hier sehr gut. Das ist gelogen, aber höflich. | Of course. I'm very comfortable here. That's a lie, but a polite one.
@@ -262,17 +262,17 @@ hale: Ich übe gerade mein Gesicht. | I'm practising my face.
 hale: Eine vernünftige Entscheidung. Ich hätte mich auch nicht genommen. | A sensible decision. I wouldn't have picked me either.
 
 == m9.dax
-~: Dax klopft auf die Landestütze, als wäre sie ein Pferd. | Dax is patting the landing strut as if it were a horse.
+~: Dax klopft auf die Landestütze, als wäre sie ein Pferd. | Dax is patting the landing strut as if it were a horse. <<does dax pat>>
 dax: Ich setz euch ab, flieg eine Runde und tu so, als wär ich Wetter. | I drop you off, fly a circle and pretend to be weather.
 [c2.mate.hale] dax: Und wenn der da komisch guckt, schmeiß ihn aus dem Fenster. Ich zahl das Fenster. | And if that one looks at you funny, throw him out of a window. I'll pay for the window.
 [c2.mate.rorrak] dax: Und bring mir den Teppich heil zurück. Er tut nur so, als wär ihm alles egal. | And bring me my rug back in one piece. He only pretends not to care.
 [c2.mate.kestrel] dax: Pass auf sie auf. Sie passt schon auf alles andere auf. | Look after her. She's already looking after everything else.
 [c2.mate.tamsin] dax: Und falls sie wieder Karabiner zählt: Lass sie. | And if she starts counting carabiners again: let her.
-~: Er klopft noch einmal auf die Stütze. | He pats the strut once more.
+~: Er klopft noch einmal auf die Stütze. | He pats the strut once more. <<does dax pat>>
 * Los. | Let's go. -> go
 * Kommst du auch wieder? | You will come back?
 * Noch nicht. | Not yet. -> END
-~: Er macht den Mund auf. Es kommt kein Witz. | He opens his mouth. No joke comes out.
+~: Er macht den Mund auf. Es kommt kein Witz. | He opens his mouth. No joke comes out. <<does dax almost*1.8, still>>
 dax: Ja. | Yes.
 @go
 dax: Dann rein da, bevor ich nachdenke. <<set m9.go>> | Then get in, before I start thinking.
@@ -318,7 +318,7 @@ $m9.hale.coat.4 = Bitte sehr. Dein Schwert. Ich habe mich daran gewöhnt, wie le
 $m9.hale.coat.5 = Schade. Ich mochte die Klingel. | Pity. I liked the bell.
 
 == m9.coat
-~: Der Offizier hat eine Tasse in der Hand, auf der „Bitte leise“ steht. | The officer is holding a mug that says "Quiet please".
+~: Der Offizier hat eine Tasse in der Hand, auf der „Bitte leise“ steht. | The officer is holding a mug that says "Quiet please". <<does deskofficer cradle:mug>>
 hale: Lieutenant Hale, Sicherheitsbüro. Ich liefere ab. | Lieutenant Hale, Security Bureau. Making a delivery.
 deskofficer: Um diese Zeit? | At this hour?
 hale: Fragen Sie die Ware. Sie hat sich den Zeitpunkt ausgesucht. | Ask the goods. They chose the time.
@@ -326,11 +326,11 @@ deskofficer: Das ist ... von dem Plakat. Aus dem Personalraum. | That's ... from
 * Auf dem Plakat sehe ich besser aus. | I look better on the poster. -> joke
 * (Auf den Boden sehen.) | (Look at the floor.)
 * Ich kenne kein Plakat. | I don't know about any poster. -> lie <<add tmp.m9.doubt>>
-~: Er sieht dich lange an. Du siehst seine Schuhe an. Sie sind sehr sauber. | He looks at you for a long time. You look at his shoes. They are very clean.
+~: Er sieht dich lange an. Du siehst seine Schuhe an. Sie sind sehr sauber. | He looks at you for a long time. You look at his shoes. They are very clean. <<does deskofficer look@you>>
 -> two
 @joke
 deskofficer: Das sagen alle. | Everybody says that.
-~: Er lacht. Hale lacht nicht, und das hilft. | He laughs. Hale doesn't, and that helps.
+~: Er lacht. Hale lacht nicht, und das hilft. | He laughs. Hale doesn't, and that helps. <<does deskofficer laugh>>
 -> two
 @lie
 deskofficer: Ach nein? | Oh no?
@@ -342,18 +342,18 @@ deskofficer: Hier kommt nachts nie was an. Außer Patienten. Bist du Patient? | 
 * Ich höre Musik, die keiner spielt. | I hear music nobody's playing. -> music
 * Nein. | No. <<add tmp.m9.doubt>>
 * Er hat mir einen Tee versprochen. | He promised me tea. -> tea
-~: Der Offizier setzt die Tasse ab. Hale räuspert sich. | The officer puts down his mug. Hale clears his throat.
+~: Der Offizier setzt die Tasse ab. Hale räuspert sich. | The officer puts down his mug. Hale clears his throat. <<does deskofficer putdown:mug; does hale clear>>
 hale: Das sagen sie am Anfang alle. | They all say that in the beginning.
 -> three
 @music
-~: Er setzt die Tasse ab. Auf einmal ist er sehr freundlich. | He puts down his mug. All at once he is very kind.
+~: Er setzt die Tasse ab. Auf einmal ist er sehr freundlich. | He puts down his mug. All at once he is very kind. <<does hale putdown:mug>>
 deskofficer: Das hört auf. Versprochen. Meine Schwester hat das auch gehabt. | It'll stop. I promise. My sister had it too.
 -> three
 @tea
 deskofficer: Tee haben wir. | Tea we have.
 @three
 deskofficer: Lieutenant. Eine Frage noch. Der Hale, der auf der Tenebris war. Verwandt? | Lieutenant. One more question. The Hale who was on the Tenebris. Any relation?
-~: Zum ersten Mal hörst du Hale atmen. | For the first time you hear Hale breathe.
+~: Zum ersten Mal hörst du Hale atmen. | For the first time you hear Hale breathe. <<does deskofficer sigh>>
 * Sein Bruder. Der Hübschere. | His brother. The better-looking one. -> brother
 * (Ihm auf den Fuß treten.) | (Tread on Hale's foot.) -> foot
 * Den hab ich umgebracht. | I killed that one. -> killed
@@ -364,7 +364,7 @@ hale: Der Hübschere ist tot. | The better-looking one is dead.
 hale: Au. Entschuldigung. Ja. Verwandt. Wir reden nicht darüber. | Ow. I beg your pardon. Yes. Related. We don't talk about it.
 -> end
 @killed
-~: Der Offizier sieht von dir zu Hale. Hale nickt, sehr müde. | The officer looks from you to Hale. Hale nods, very tired.
+~: Der Offizier sieht von dir zu Hale. Hale nickt, sehr müde. | The officer looks from you to Hale. Hale nods, very tired. <<does deskofficer look@you*1.2, look@hale; does hale nod>>
 deskofficer: Dann ... gut, dass wir dich haben. | Then ... it's good that we've got you.
 @end
 [tmp.m9.doubt>=2] -> trouble

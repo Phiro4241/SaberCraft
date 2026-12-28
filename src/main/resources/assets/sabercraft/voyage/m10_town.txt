@@ -4,7 +4,7 @@
 
 == m10.book
 [m10.book] -> done
-~: Es ist die Seite von vor zweiundzwanzig Jahren. Sie hat sie die ganze Zeit offen gelassen. | It's the page from twenty-two years ago. She has kept it open all this time.
+~: Es ist die Seite von vor zweiundzwanzig Jahren. Sie hat sie die ganze Zeit offen gelassen. | It's the page from twenty-two years ago. She has kept it open all this time. <<does sefa present@down>>
 ~: „Raus: Zweites Versprechen, 28 Kinder. Am Kai: 1.“ Dahinter ist Platz. | "Out: Second Promise, 28 children. On the quay: 1." After that there's a gap.
 [c2.jorin.home] -> home
 [c2.jorin.deep] -> deep
@@ -22,7 +22,7 @@ sefa: Da fehlt seit zweiundzwanzig Jahren ein Wort. Du hast ihn gebracht, also s
 * „Zurück.“ | "Returned." -> back
 * (Ihm den Stift geben.) | (Give him the pen.) -> pen
 @pen
-~: Er schreibt langsam, mit der Zungenspitze zwischen den Zähnen. So hat er es zuletzt mit elf getan. <<set c2.book.pen>> | He writes slowly, the tip of his tongue between his teeth. He was eleven when he last did this.
+~: Er schreibt langsam, mit der Zungenspitze zwischen den Zähnen. So hat er es zuletzt mit elf getan. <<set c2.book.pen; does jorin write:pen>> | He writes slowly, the tip of his tongue between his teeth. He was eleven when he last did this.
 -> blot
 @stayed
 ~: Du schreibst es. Es steht da, als hätte es schon immer da gestanden. <<set c2.book.stayed>> | You write it. It looks as if it had always been there.
@@ -32,11 +32,11 @@ sefa: Da fehlt seit zweiundzwanzig Jahren ein Wort. Du hast ihn gebracht, also s
 -> blot
 @sea
 sefa: Zur See. | At sea.
-~: Sie sieht hinaus auf das bisschen Wasser. | She looks out at what little water there is.
+~: Sie sieht hinaus auf das bisschen Wasser. | She looks out at what little water there is. <<does sefa look@past>>
 sefa: Das hab ich lange nicht mehr schreiben dürfen. <<set c2.book.sea>> | It's a long time since I've been able to write that.
 -> blot
 @not
-~: Du schreibst es. Sie nickt. Sie hat das oft genug selbst schreiben müssen. <<set c2.book.not>> | You write it. She nods. She has had to write it often enough herself.
+~: Du schreibst es. Sie nickt. Sie hat das oft genug selbst schreiben müssen. <<set c2.book.not; does sefa nod>> | You write it. She nods. She has had to write it often enough herself.
 -> blot
 @open
 sefa: Gut. Dann bleibt sie offen. Darin hab ich Übung. <<set c2.book.open>> | Good. Then it stays open. I've had practice at that.
@@ -44,7 +44,7 @@ sefa: Gut. Dann bleibt sie offen. Darin hab ich Übung. <<set c2.book.open>> | G
 sefa: Und jetzt du. Raus: eins. Rein ... | And now you. Out: one. In ...
 [c2.jorin.home] sefa: ... drei. Ich verrechne mich nie. Aber das zähl ich zweimal. | ... three. I never miscount. But I'm counting that twice.
 [!c2.jorin.home] sefa: ... zwei. | ... two.
-~: Sie klappt das Buch zu. Du siehst zum ersten Mal den Einband. Er ist blau. <<set m10.book>> | She closes the book. It's the first time you've seen the cover. It's blue.
+~: Sie klappt das Buch zu. Du siehst zum ersten Mal den Einband. Er ist blau. <<set m10.book; does sefa shut:book>> | She closes the book. It's the first time you've seen the cover. It's blue.
 -> END
 @done
 sefa: Morgen fang ich ein neues an. Heute guck ich nur. | Tomorrow I'll start a new one. Today I'm just looking.
@@ -54,7 +54,7 @@ sefa: Morgen fang ich ein neues an. Heute guck ich nur. | Tomorrow I'll start a 
 == m10.frame
 ~: Neunundzwanzig Kerben. Rechts oben ist das Holz noch glatt. Jemand hat dort Platz gelassen. | Twenty-nine notches. At the top right the wood's still smooth. Somebody left room there.
 [!c2.jorin.home] -> small
-~: Jorin hat ein Messer in der Hand. Es sieht zum ersten Mal nach nichts Schlimmem aus. | Jorin has a knife in his hand. For the first time it doesn't look like anything bad.
+~: Jorin hat ein Messer in der Hand. Es sieht zum ersten Mal nach nichts Schlimmem aus. | Jorin has a knife in his hand. For the first time it doesn't look like anything bad. <<does jorin carve:knife>>
 jorin: Fersen an die Wand. | Heels against the wall.
 * (Dich hinstellen.) | (Stand there.) -> cut
 * Ich bin ausgewachsen. | I'm fully grown.
@@ -66,7 +66,7 @@ elin: Fersen an die Wand. Ich mach das. Ich hab gefragt, ob ich das Messer darf.
 * (Dich hinstellen.) | (Stand there.) -> cut
 elin: Pip. | Pip.
 @cut
-~: Über deinem Kopf kratzt es im Holz. Späne fallen dir in den Kragen. <<sound voyage.rope_creak; set tmp.m10.cut>> | Something scrapes in the wood above your head. Shavings fall down your collar.
+~: Über deinem Kopf kratzt es im Holz. Späne fallen dir in den Kragen. <<sound voyage.rope_creak; set tmp.m10.cut; does elin look@up>> | Something scrapes in the wood above your head. Shavings fall down your collar.
 [c2.jorin.home] jorin: Das glaubt uns keiner. | Nobody's going to believe us.
 [c2.jorin.home] elin: Jetzt ich! | Now me!
 [!c2.jorin.home] elin: Du bist jetzt die höchste. Also musst du aufpassen. | You're the highest one now. So you have to look out for everybody.
@@ -78,7 +78,7 @@ elin: Pip. | Pip.
 # --- Last words.
 
 == m10.end.dax
-~: Er steht unter der Lampe. Immer noch. Er schwankt ein bisschen. | He's standing under the lamp. Still. He's swaying slightly.
+~: Er steht unter der Lampe. Immer noch. Er schwankt ein bisschen. | He's standing under the lamp. Still. He's swaying slightly. <<does dax sway>>
 dax: Vier Stunden und elf Minuten. Frag mich, ob ich auf dem Klo war. | Four hours and eleven minutes. Ask me if I went to the toilet.
 * Warst du auf dem Klo? | Did you go to the toilet?
 * Du bist stehen geblieben. | You stayed put. -> stayed
@@ -89,7 +89,7 @@ dax: Ja. | Yes.
 dax: Sag das noch mal, wenn Marl dabei ist. | Say that again when Marl's around.
 
 == m10.end.kestrel
-~: Auf der Kiste vor ihr liegt eine Liste. Fünfundzwanzig Namen, und neben jedem ein Ort, mit Bleistift. | On the crate in front of her there's a list. Twenty-five names, each with a place beside it, in pencil.
+~: Auf der Kiste vor ihr liegt eine Liste. Fünfundzwanzig Namen, und neben jedem ein Ort, mit Bleistift. | On the crate in front of her there's a list. Twenty-five names, each with a place beside it, in pencil. <<does kestrel look@down>>
 kestrel: Fünfundzwanzig Leute, die nachts bis neun zählen und nicht wissen, warum. | Twenty-five people who count to nine at night and don't know why.
 * Dann sagen wir es ihnen. | Then we'll tell them.
 * Vielleicht wollen sie es nicht wissen. | Maybe they don't want to know. -> not
@@ -98,13 +98,13 @@ kestrel: Nicht allen auf einmal. Wir fangen mit einer Bäckerin an. | Not all at
 @not
 kestrel: Dann fragen wir. Das hat ja bisher noch keiner probiert. | Then we ask. Nobody's tried that so far.
 @hale
-[c2.hale.dead] ~: Neben der Liste steht eine Aktentasche. Sie hat sie nicht aufgemacht. | Next to the list there's a briefcase. She hasn't opened it.
+[c2.hale.dead] ~: Neben der Liste steht eine Aktentasche. Sie hat sie nicht aufgemacht. | Next to the list there's a briefcase. She hasn't opened it. <<does kestrel look@down>>
 [c2.hale.dead] kestrel: Ich hatte mir so gute Sachen überlegt, die ich ihm noch sagen wollte. | I'd thought of such good things to say to him.
 [!c2.hale.dead] kestrel: Hale hat mir Kaffee gebracht. Ich hab ihn getrunken. Frag nicht. | Hale brought me coffee. I drank it. Don't ask.
 kestrel: Komm heute Abend aufs Schiff. Ich muss euch was vorspielen. | Come aboard tonight. There's something I have to play you.
 
 == m10.end.rorrak
-~: Rorrak steht bis zu den Knöcheln im Wasser und rührt sich nicht. | Rorrak is standing in water up to his ankles, not moving.
+~: Rorrak steht bis zu den Knöcheln im Wasser und rührt sich nicht. | Rorrak is standing in water up to his ankles, not moving. <<does rorrak still>>
 rorrak: Wuh. | Wuh.
 m31: Er sagt: nass. | He says: wet.
 * Gut nass oder schlecht nass? | Good wet or bad wet?
@@ -112,7 +112,7 @@ m31: Er sagt: nass. | He says: wet.
 m31: Das habe ich ihn gefragt. Er denkt seit zwanzig Minuten darüber nach. | I asked him that. He has been thinking about it for twenty minutes.
 -> END
 @stand
-~: Ihr steht eine Weile nebeneinander. Es ist kalt. Es ist wunderbar. | The two of you stand side by side for a while. It's cold. It's wonderful.
+~: Ihr steht eine Weile nebeneinander. Es ist kalt. Es ist wunderbar. | The two of you stand side by side for a while. It's cold. It's wonderful. <<does m31 look@past>>
 
 == m10.end.tamsin
 tamsin: Du hast kein einziges Mal gezogen. | You didn't tug once.
@@ -125,7 +125,7 @@ tamsin: Ja. Lass uns das so beibehalten. | Yes. Let's keep it that way.
 
 == m10.end.hale
 [!c2.taken.elin] -> count
-~: Elin schläft an seiner Schulter. Er hat seit einer Stunde den Arm nicht bewegt. | Elin's asleep on his shoulder. He hasn't moved his arm in an hour.
+~: Elin schläft an seiner Schulter. Er hat seit einer Stunde den Arm nicht bewegt. | Elin's asleep on his shoulder. He hasn't moved his arm in an hour. <<does hale look@hands>>
 hale: Ich spüre den Arm nicht mehr. | I can't feel my arm any more.
 * Soll ich sie nehmen? | Shall I take her?
 * Tut mir leid. | Sorry.
@@ -141,11 +141,11 @@ hale: Kestrel hat heute Morgen meinen Kaffee getrunken. Ich glaube, das war der 
 
 == m10.end.arm
 hale: Der Arm ist wieder da. | My arm's back.
-~: Er klingt nicht, als hätte er ihn vermisst. | He doesn't sound as though he'd missed it.
+~: Er klingt nicht, als hätte er ihn vermisst. | He doesn't sound as though he'd missed it. <<does hale still>>
 hale: Kestrel hat heute Morgen meinen Kaffee getrunken. Ich glaube, das war der schwierigere Teil. | Kestrel drank my coffee this morning. I believe that was the harder part.
 
 == m10.end.elin
-~: Auf der Kaimauer stehen Becher in einer Reihe. Neunundzwanzig. Sie hat sie nach etwas geordnet, das nur sie versteht. | There are cups lined up on the quay wall. Twenty-nine. She has sorted them by something only she understands.
+~: Auf der Kaimauer stehen Becher in einer Reihe. Neunundzwanzig. Sie hat sie nach etwas geordnet, das nur sie versteht. | There are cups lined up on the quay wall. Twenty-nine. She has sorted them by something only she understands. <<does elin look@down>>
 elin: Es sind noch nicht alle da. Das macht nichts. Die bleiben stehen. | They're not all here yet. It doesn't matter. The cups can stay.
 * Welcher ist meiner? | Which one's mine?
 * Und deiner? | And yours? -> hers
@@ -159,10 +159,10 @@ elin: Ich hab einen eigenen. Der zählt extra. | I've got my own. It counts extr
 [c2.jorin.quay] elin: Seinen hab ich auch hingestellt. Falls. | I put his out as well. In case.
 [c2.jorin.deep] elin: Seinen hab ich ganz außen hingestellt. Da kommt er am besten ran. | I put his right at the end. That's where he can reach it best.
 [c2.hale.dead] elin: In dem da ist Kaffee. Papa hat ihn immer kalt werden lassen. | There's coffee in that one. Daddy always let his go cold.
-[c2.hale.dead] ~: Sie rückt ihn ein Stück näher an ihren eigenen. | She moves it a little closer to her own.
+[c2.hale.dead] ~: Sie rückt ihn ein Stück näher an ihren eigenen. | She moves it a little closer to her own. <<does elin nudge>>
 
 == m10.end.two
-~: Zwischen ihnen ist eine Handbreit Platz. Vorhin waren es zwei. | There's a hand's breadth between them. Earlier it was two.
+~: Zwischen ihnen ist eine Handbreit Platz. Vorhin waren es zwei. | There's a hand's breadth between them. Earlier it was two. <<does wenna look@jorin>>
 wenna: Er redet nicht. | He isn't talking.
 jorin: Sie auch nicht. | Neither is she.
 * Soll ich gehen? | Shall I go?
@@ -173,14 +173,14 @@ wenna: Bleib. Du hast früher auch immer dazwischengesessen. | Stay. You always 
 @tea
 ~: Auf der Treppe hat sie gesagt: Jetzt du. Das hier ist die Antwort. | On the stairs she said: now you. This is the answer.
 wenna: Ich weiß. | I know.
-~: Sie muss sich ein bisschen wegdrehen dafür. | She has to turn away a little to say it.
+~: Sie muss sich ein bisschen wegdrehen dafür. | She has to turn away a little to say it. <<does wenna look@away>>
 @sit
 ~: Keiner sagt etwas. Es ist das längste Gespräch, das an diesem Kai seit zweiundzwanzig Jahren geführt wurde. | Nobody says anything. It's the longest conversation anyone has had on this quay in twenty-two years.
 jorin: Und die Fünfundzwanzig? | And the twenty-five?
 * Die holen wir. | We'll go and get them.
 * Die fragen wir. | We'll go and ask them. -> ask
 jorin: Nicht holen. | Not get.
-~: Er sucht das Wort eine Weile. | It takes him a while to find the word.
+~: Er sucht das Wort eine Weile. | It takes him a while to find the word. <<does jorin almost*1.8, still>>
 jorin: Besuchen. | Visit.
 -> END
 @ask
@@ -188,14 +188,14 @@ jorin: Ja. Das ist besser. Ich warte draußen. | Yes. That's better. I'll wait o
 
 == m10.end.wenna
 [c2.jorin.deep] -> sea
-~: Der Helm liegt neben ihr, als wäre das sein Platz. Sie hat ihn mit den Fingern gelesen, jede Schramme. | The helmet's lying beside her as though that were its place. She has read it with her fingers, every scratch.
+~: Der Helm liegt neben ihr, als wäre das sein Platz. Sie hat ihn mit den Fingern gelesen, jede Schramme. | The helmet's lying beside her as though that were its place. She has read it with her fingers, every scratch. <<does wenna feel>>
 wenna: Keiner hat mir gesagt, wie klein der innen ist. | Nobody told me how small it is inside.
 * Er hat den Schluss gesungen. | He sang the ending.
 * Es tut mir leid. | I'm sorry.
 wenna: Ich weiß. Man hat ihn bis hierher gehört. | I know. You could hear him all the way here.
 -> me
 @sea
-~: Sie sitzt mit dem Gesicht zum Wasser und wartet, bis es wieder ruft. | She sits facing the water, waiting for it to call again.
+~: Sie sitzt mit dem Gesicht zum Wasser und wartet, bis es wieder ruft. | She sits facing the water, waiting for it to call again. <<does wenna look@past>>
 wenna: Da. Hörst du? Der Tiefe. Der immer ein bisschen zu spät einsetzt. | There. Do you hear? The low one. The one that always comes in a little late.
 * Ist er das? | Is that him?
 * ... | ...
@@ -204,7 +204,7 @@ wenna: Vielleicht. Ich hab zweiundzwanzig Jahre von Vielleicht gelebt. Es ist be
 [c2.ilyra.forgive] wenna: Setz dich. Ich hab Tee gemacht. Ich entschuldige mich vorher. | Sit down. I've made tea. I apologise in advance.
 [c2.ilyra.blame] wenna: Du bist noch böse auf mich. Das darfst du. Komm trotzdem zum Tee. | You're still angry with me. You're allowed to be. Come for tea all the same.
 [!c2.ilyra.silent] -> END
-~: Sie rückt ein Stück. Mehr Platz ist da nicht, aber sie rückt. | She moves over. There isn't any more room there, but she moves over.
+~: Sie rückt ein Stück. Mehr Platz ist da nicht, aber sie rückt. | She moves over. There isn't any more room there, but she moves over. <<does wenna shift>>
 * Dein Tee ist furchtbar. | Your tea's terrible.
 * ... | ... -> END
 ~: Auf der Treppe hat sie gesagt: Jetzt du. Das hier ist die Antwort. | On the stairs she said: now you. This is the answer.
@@ -229,14 +229,14 @@ oswin: Heute Abend läute ich einen extra. Wie immer. | Tonight I'll ring one ex
 
 == m10.end.denn
 [c2.oswin.dead] -> rope
-~: Ohne die Uniform sieht er aus wie jemandes kleiner Bruder. | Out of uniform he looks like somebody's little brother.
+~: Ohne die Uniform sieht er aus wie jemandes kleiner Bruder. | Out of uniform he looks like somebody's little brother. <<does denn smile>>
 denn: Meine Mutter sagt, ich soll den Helm als Blumentopf nehmen. | My mother says I should use the helmet as a flowerpot.
 * Und? | And?
 * Kluge Frau. | Wise woman.
 denn: Petersilie. | Parsley.
 -> END
 @rope
-~: Er hat ein Stück Glockenseil in der Hand und sieht zum Turm hinauf. | He's holding a length of bell rope, looking up at the tower.
+~: Er hat ein Stück Glockenseil in der Hand und sieht zum Turm hinauf. | He's holding a length of bell rope, looking up at the tower. <<does denn look@up>>
 denn: Einer muss ja läuten. Abends einen extra, hat er immer gesagt. | Someone has to ring it. One extra in the evening, he always said.
 * Für seinen Sohn. | For his son.
 * Dann jetzt zwei. | Two, now. -> two
@@ -274,14 +274,14 @@ marl: Hab ihm ein Bier hingestellt. Er schuldet mir jetzt drei Credits. | Gave h
 
 == m10.end.bo
 bo: Eine Handbreit. Davon schwimmt kein Boot. | A hand's breadth. That won't float a boat.
-~: Er lächelt so breit, dass man die Zähne zählen könnte. | He's smiling so wide that you could count his teeth.
+~: Er lächelt so breit, dass man die Zähne zählen könnte. | He's smiling so wide that you could count his teeth. <<does bo smile>>
 bo: Morgen sind es zwei. | Tomorrow it'll be two.
 
 == m10.end.oda
 [c2.jorin.home] oda: Heute habe ich einen Namen aus dem Holz genommen. Ich wusste gar nicht, wie man das macht. | Today I took a name out of the wood. I didn't even know how it's done.
 [c2.jorin.quay] oda: Ich habe zwei Bretter hingelegt. Auf dem einen steht sein Name. Das andere ist leer. Ich weiß nicht, welches ich aufhänge. | I've put out two boards. One has his name on it. The other is blank. I don't know which one to hang.
 [c2.jorin.deep] oda: Manche Namen gehören in kein Haus. Ich habe seinen aufs Wasser gelegt. Er schwimmt. | Some names don't belong in a house. I laid his on the water. It floats.
-[c2.jorin.home] ~: Sie wischt sich Späne vom Ärmel und sieht sehr jung aus. | She brushes shavings from her sleeve and looks very young.
+[c2.jorin.home] ~: Sie wischt sich Späne vom Ärmel und sieht sehr jung aus. | She brushes shavings from her sleeve and looks very young. <<does oda brush>>
 [c2.oswin.dead] oda: Oswins Namen habe ich so groß gemacht, dass er ihn hören kann. | I've made Oswin's name big enough for him to hear.
 
 == m10.end.pip
@@ -293,21 +293,21 @@ pip: Pst. Du kommst gleich drin vor. | Shh. You're about to come into it.
 [c2.jorin.home] -> gone
 pip: Und? Hat sie funktioniert? | And? Did it work?
 * (Ihm die Muschel zurückgeben.) | (Give him back the shell.)
-~: Er hält sie ans Ohr. Lange. | He holds it to his ear. For a long time.
+~: Er hält sie ans Ohr. Lange. | He holds it to his ear. For a long time. <<does pip offer:shell>>
 pip: Da ist jetzt einer mehr drauf. | There's one more on it now.
 -> END
 @gone
 pip: Und meine Muschel? | And my shell?
 * Sie ist noch unten. Sie hält einen Stein fest. | It's still down there. It's holding a stone up.
 pip: Dann hat das Meer sie. | Then the sea's got it.
-~: Er überlegt, ob er böse sein soll. | He considers whether to be cross.
+~: Er überlegt, ob er böse sein soll. | He considers whether to be cross. <<does pip think>>
 pip: Aber nur geliehen. | But only borrowed.
 
 == m10.end.ansa
 ansa: Siebenundvierzig Verletzte, und alle nörgeln. Ein besseres Zeichen gibt es nicht. | Forty-seven patients, and all of them grumbling. There's no better sign.
 [c2.thorne.open] ansa: Und zweiundsechzig neue. Die schlafen mir zu gut. Ich lese ihnen vor. Furchtbare Bücher. | And sixty-two new ones. They sleep too well for my liking. I'm reading to them. Dreadful books.
 [c2.thorne.seal] ansa: Morgen fahre ich hinauf zur Station und mache die Türen auf. Eine nach der anderen. Mit jemandem, der Fragen stellt. | Tomorrow I'm going up to the station to open the doors. One at a time. With somebody who asks questions.
-~: Sie hat Ringe unter den Augen, auf die man eine Tasse stellen könnte. | She has rings under her eyes you could stand a cup on.
+~: Sie hat Ringe unter den Augen, auf die man eine Tasse stellen könnte. | She has rings under her eyes you could stand a cup on. <<does ansa rubeyes>>
 * Danke, Ansa. | Thank you, Ansa.
 * Schlaf auch mal. | You should get some sleep yourself. -> sleep
 ansa: Dank mir, wenn sie wieder streiten. | Thank me when they start arguing again.
@@ -316,12 +316,12 @@ ansa: Dank mir, wenn sie wieder streiten. | Thank me when they start arguing aga
 ansa: Heute nicht. Heute ist Schlaf eine Diagnose. | Not today. Today sleep's a diagnosis.
 
 == m10.end.nurse
-~: Sie sitzt auf der Kaimauer und hat die Schuhe ausgezogen. | She's sitting on the quay wall with her shoes off.
+~: Sie sitzt auf der Kaimauer und hat die Schuhe ausgezogen. | She's sitting on the quay wall with her shoes off. <<does nurse look@down>>
 nurse: Bett vier hat geweint. Einfach so. | Bed four cried. Just like that.
 ~: Sie sagt es, wie man von einem ersten Schritt erzählt. | She says it the way one tells of a first step.
 
 == m10.end.corin
-~: Sein Finger schlägt auf die Mauer. Vier, eins, fünf, vier, drei. Zwei, drei, vier. Dann liegt er still. | His finger taps on the wall. Four, one, five, four, three. Two, three, four. Then it lies still.
+~: Sein Finger schlägt auf die Mauer. Vier, eins, fünf, vier, drei. Zwei, drei, vier. Dann liegt er still. | His finger taps on the wall. Four, one, five, four, three. Two, three, four. Then it lies still. <<does corin drum*3.4, still>>
 corin: Es hat einen Schluss. | It's got an ending.
 [!c2.jorin.home] -> not
 corin: Jorin schuldet mir noch eine Wette. Du bist nie weiter als neun gekommen. | Jorin still owes me a bet. You never got further than nine.
@@ -333,7 +333,7 @@ corin: ... Mist. | ... Damn.
 corin: Er hat immer auf zehn gesetzt. Ich hätte ihn einmal gewinnen lassen sollen. | He always put his on ten. I should have let him win once.
 
 == m10.end.stroud
-~: Er hält ganz allein ein Boot gerade, damit Bo die Keile darunterschlagen kann. Es soll schwimmen. Morgen, übermorgen, irgendwann. | He's holding a boat upright all by himself so that Bo can knock the wedges in. It's supposed to float. Tomorrow, the day after, some day.
+~: Er hält ganz allein ein Boot gerade, damit Bo die Keile darunterschlagen kann. Es soll schwimmen. Morgen, übermorgen, irgendwann. | He's holding a boat upright all by himself so that Bo can knock the wedges in. It's supposed to float. Tomorrow, the day after, some day. <<does stroud look@down>>
 stroud: Ich stelle mich. Morgen. | I'm turning myself in. Tomorrow.
 * Und heute? | And today?
 * Bei wem? | To whom? -> whom
@@ -360,7 +360,7 @@ caro: Komisch. Es klingt, als käme da noch was. | Funny. It sounds as if there'
 == m10.end.pasks
 bexa: Sag meinem Mann, das Wasser ist salzig genug, ich mach den Laden zu. | Tell my husband the water's salty enough, I'm closing the shop.
 nilo: Sag meiner Frau, sie soll herkommen und sich das ansehen. | Tell my wife to come over here and look at this.
-~: Sie steht schon neben ihm. | She's already standing next to him.
+~: Sie steht schon neben ihm. | She's already standing next to him. <<does nilo look@bexa>>
 
 == m10.end.seventeen
 seventeen: Achtundzwanzig Passagiere. Rampe: offen. | Twenty-eight passengers. Ramp: open.

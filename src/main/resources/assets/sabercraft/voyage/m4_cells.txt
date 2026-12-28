@@ -28,7 +28,7 @@ wim: Vierzig Credits. Ich hab eine Lampe auf dem Kai angezündet, ohne Steuermar
 * Und du hattest keine vierzig. | And you didn't have forty.
 * Für eine Lampe? | For a lamp?
 wim: Doch. Ich hatte vierzig. | I did, though. I had forty.
-~: Er sucht seine Mütze. Er hat sie auf. | He looks for his cap. He's wearing it.
+~: Er sucht seine Mütze. Er hat sie auf. | He looks for his cap. He's wearing it. <<does wim search>>
 wim: Brennt sie noch? | Is it still burning?
 * Ich hab sie brennen sehen. | I saw it burning. <<set m4.wim.yes>>
 * Ich weiß es nicht. | I don't know.
@@ -37,7 +37,7 @@ wim: Brennt sie noch? | Is it still burning?
 ~: Er steht auf, in drei Etappen. <<do m4.free.wim>> | He gets up, in three stages.
 
 == m4.jesk
-~: Ein junger Mann in Uniformhosen. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They took the jacket.
+~: Ein junger Mann in Uniformhosen. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They took the jacket. <<does jesk look@you>>
 jesk: Ich bleibe hier. | I'm staying here.
 * Warum sitzt du hier? | What are you in for?
 * Du bist einer von ihnen. | You're one of them.
@@ -59,7 +59,7 @@ jesk: Dann hab ich hier nichts mehr zu bewachen. <<do m4.free.jesk>> | Then ther
 jesk: ... Jawohl. | ... At once. <<do m4.free.jesk>>
 -> END
 @sky
-~: Er denkt nach. Es dauert ungefähr so lange. | He thinks about it. It takes about that long.
+~: Er denkt nach. Es dauert ungefähr so lange. | He thinks about it. It takes about that long. <<does jesk think>>
 jesk: Da waren Sterne. Auf Osmara sieht man nie Sterne. | There were stars. You never see stars on Osmara. <<do m4.free.jesk>>
 
 == m4.dockers
@@ -72,7 +72,7 @@ brook: Durch den Zoll. Wir haben sie durch den Zoll getragen. | Through customs.
 till: Weil jemand nach links gezeigt hat. | Because somebody pointed left.
 * Wenn das Tor aufgeht: geradeaus. | When the gate opens: straight ahead.
 * Nehmt den alten Wim in die Mitte. | Put old Wim between you. <<set m4.wim.carried>>
-~: Sie sehen sich an. Darauf können sie sich einigen. <<do m4.free.dockers>> | They look at each other. That's something they can agree on.
+~: Sie sehen sich an. Darauf können sie sich einigen. <<do m4.free.dockers; does till look@other; does brook look@till>> | They look at each other. That's something they can agree on.
 
 == m4.pell
 [m4.pell.no] -> back
@@ -91,7 +91,7 @@ pell: Danke. | Thanks.
 pell: Es zieht immer noch. | There's still a draught.
 -> ask
 @salt
-~: Pell legt den Löffel hin. Er hatte ihn die ganze Zeit in der Hand. | Pell puts down the spoon. It was in his hand the whole time.
+~: Pell legt den Löffel hin. Er hatte ihn die ganze Zeit in der Hand. | Pell puts down the spoon. It was in his hand the whole time. <<does pell putdown:spoon>>
 pell: Das ist unmenschlich. | That's inhuman.
 -> free
 @outside
@@ -104,7 +104,7 @@ pell: Marl kocht? Dann bleibe ich hier. | Marl's cooking? Then I'm staying here.
 pell: Und? | So?
 * Du bist auf der Liste. | You're on the list.
 * Wo der hinfährt, gibt es keine Suppe. | There's no soup where it's going.
-~: Er isst einen Löffel, den es nicht gibt. Dann steht er auf. | He eats a spoonful that isn't there. Then he gets up.
+~: Er isst einen Löffel, den es nicht gibt. Dann steht er auf. | He eats a spoonful that isn't there. Then he gets up. <<does pell eat:spoon>>
 pell: Man wird ja nirgends in Ruhe gelassen. | They won't leave you in peace anywhere.
 @free
 ~: Er nimmt die Decke mit. Und das Kissen. <<do m4.free.pell>> | He takes the blanket along. And the pillow.
@@ -142,7 +142,7 @@ elin: Der mit dem roten Licht. Er ist nicht reingekommen. Er stand nur da. | The
 @steps
 elin: Du bleibst stehen, bevor du um eine Ecke gehst. Das macht sonst keiner. | You stop before you go round a corner. Nobody else does that.
 [m4.way.walk] elin: Papa war auch auf der Treppe. Dann ist er wieder raufgegangen. | Daddy was on the stairs, too. Then he went back up.
-[m4.way.walk] ~: Sie sagt es, wie man das Wetter sagt. | She says it the way you'd say what the weather's like.
+[m4.way.walk] ~: Sie sagt es, wie man das Wetter sagt. | She says it the way you'd say what the weather's like. <<does elin shrug>>
 @who
 elin: Wer hat dich geschickt? | Who sent you?
 * Dein Vater. | Your father.
@@ -197,12 +197,12 @@ elin: Dann schleichen wir erst und rennen dann. | Then first we sneak and then w
 [!m4.pebbles] -> hand
 ~: Sie sieht die Schachtel, bevor du sie ihr hinhältst. | She sees the box before you hold it out.
 * Das hier ist deins. | This is yours.
-~: Sie macht die Schachtel auf. Kieselsteine. Sie zählt mit den Augen, die Lippen bewegen sich nicht. | She opens the box. Pebbles. She counts with her eyes; her lips don't move.
+~: Sie macht die Schachtel auf. Kieselsteine. Sie zählt mit den Augen, die Lippen bewegen sich nicht. | She opens the box. Pebbles. She counts with her eyes; her lips don't move. <<does elin openbox:box>>
 elin: Dreizehn. | Thirteen.
 * Fehlt einer? | Is one missing?
 elin: Die Neun hat Papa. Bis er sie repariert hat. <<set m4.pebbles.given>> | Daddy has the nine. Until he's fixed it.
 @hand
-~: Sie nimmt deinen Ärmel. Nicht deine Hand, den Ärmel. | She takes your sleeve. Not your hand. Your sleeve.
+~: Sie nimmt deinen Ärmel. Nicht deine Hand, den Ärmel. | She takes your sleeve. Not your hand. Your sleeve. <<does elin tug>>
 elin: Wenn ich ziehe, musst du stehen bleiben. <<set m4.elin.goes>> | When I pull, you have to stop.
 
 # Elin on the way up: she hears them.

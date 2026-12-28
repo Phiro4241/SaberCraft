@@ -18,7 +18,7 @@ nurse: Pst. Bett vier ist gerade erst eingeschlafen. | Shh. Bed four has only ju
 nurse: Ich weiß, wer du bist. Du hängst im Personalraum. | I know who you are. You're on the wall in the staff room.
 * Und du rufst niemanden? | And you're not calling anyone?
 nurse: Auf meiner Station wird nicht geschossen. Das weiß die Wache, und jetzt weißt du es auch. | Nobody shoots on my ward. The guards know that, and now you do too.
-~: Sie zieht eine Decke gerade, die schon gerade war. | She straightens a blanket that was straight already.
+~: Sie zieht eine Decke gerade, die schon gerade war. | She straightens a blanket that was straight already. <<does nurse smoothe>>
 * Was macht ihr mit ihnen? | What do you do to them?
 * Sind sie freiwillig hier? | Are they here of their own free will? -> free
 nurse: Wir machen es leise. | We make it quiet.
@@ -27,7 +27,7 @@ nurse: Der da drüben hat früher jeden Sturm zwei Tage vorher gehört. Er hat s
 * Und wenn er Ja sagt? | And if he says yes?
 * Vielleicht frage ich ihn. | Maybe I will ask him. -> corin
 nurse: Hat noch keiner. | Nobody has yet.
-~: Sie sagt es zu schnell. | She says it too quickly.
+~: Sie sagt es zu schnell. | She says it too quickly. <<does nurse look@down>>
 @corin
 nurse: Das Zimmer hinten. Der junge Mann. Er isst, er schläft, er sagt Danke. | The room at the back. The young man. He eats, he sleeps, he says thank you.
 nurse: Nur sein Finger hört nicht auf. Ich habe es nicht in den Bericht geschrieben. | Only his finger won't stop. I left it out of the report.
@@ -35,7 +35,7 @@ nurse: Nur sein Finger hört nicht auf. Ich habe es nicht in den Bericht geschri
 * Mach auf. | Open it. -> open
 nurse: Weil ich mitsumme. | Because I catch myself humming along.
 @open
-~: Sie sucht den Schlüssel länger, als man einen Schlüssel sucht. <<set m9.nurse; do m9.quiet>> | She looks for the key for longer than one looks for a key.
+~: Sie sucht den Schlüssel länger, als man einen Schlüssel sucht. <<set m9.nurse; do m9.quiet; does nurse search>> | She looks for the key for longer than one looks for a key.
 -> END
 @again
 nurse: Hinten. Und mach die Tür leise zu. | At the back. And close the door quietly.
@@ -67,7 +67,7 @@ oldpatient: Das sagt meine Tochter auch. Glaub ich. Sie sagt, sie ist meine Toch
 
 == m9.corin
 [m9.corin] -> again
-~: Ein Mann um die dreißig, frisch gekämmt. Sein Zeigefinger schlägt auf das Bettgestell: vier, eins, fünf, vier, drei. Pause. Von vorn. | A man of about thirty, hair freshly combed. His index finger is tapping the bed frame: four, one, five, four, three. Pause. Again.
+~: Ein Mann um die dreißig, frisch gekämmt. Sein Zeigefinger schlägt auf das Bettgestell: vier, eins, fünf, vier, drei. Pause. Von vorn. | A man of about thirty, hair freshly combed. His index finger is tapping the bed frame: four, one, five, four, three. Pause. Again. <<does corin drum>>
 corin: Guten Morgen. Danke, mir geht es gut. | Good morning. Thank you, I'm fine.
 * Corin? | Corin?
 * Was tippst du da? | What's that you're tapping?
@@ -75,14 +75,14 @@ corin: Danke, mir geht es gut. | Thank you, I'm fine.
 * (Mittippen.) | (Tap along.) -> tap
 * Erinnerst du dich an ein Haus am Kai? | Do you remember a house on the quay?
 corin: Es ist sehr ruhig hier. | It's very quiet here.
-~: Der Finger hat gestockt. Einen Schlag lang. | The finger missed. One beat.
+~: Der Finger hat gestockt. Einen Schlag lang. | The finger missed. One beat. <<does corin still>>
 * (Mittippen.) | (Tap along.) -> tap
 * (Ihn in Ruhe lassen.) | (Let him be.)
 corin: Guten Morgen. <<set m9.corin>> | Good morning.
 -> END
 @tap
-~: Du tippst mit. Beim dritten Mal hört er in der Mitte auf. Du nicht. Zwei, drei, vier. <<do m9.tune>> | You tap along. The third time round he stops in the middle. You don't. Two, three, four.
-~: Er sieht dich an, als käme er gerade aus dem Nebenzimmer. | He looks at you as if he had just come in from the next room.
+~: Du tippst mit. Beim dritten Mal hört er in der Mitte auf. Du nicht. Zwei, drei, vier. <<do m9.tune; does corin drum>> | You tap along. The third time round he stops in the middle. You don't. Two, three, four.
+~: Er sieht dich an, als käme er gerade aus dem Nebenzimmer. | He looks at you as if he had just come in from the next room. <<does corin look@you>>
 corin: Bett drei. | Bed three.
 * Du warst in Bett drei? | You were in bed three?
 * ... | ...
@@ -96,11 +96,11 @@ corin: Neun. | Nine.
 corin: Jorin hat immer auf zehn gesetzt. | Jorin always put his on ten.
 @last
 corin: Er spielt es falsch. Am Ende. Zwei, drei, vier. Sag ihm das. | He plays it wrong. The end. Two, three, four. Tell him.
-~: Sein Gesicht geht wieder zu, sehr ordentlich. | His face closes again, very neatly.
+~: Sein Gesicht geht wieder zu, sehr ordentlich. | His face closes again, very neatly. <<does corin look@front>>
 corin: Danke, mir geht es gut. <<set m9.corin.tap; set m9.corin>> | Thank you, I'm fine.
 -> END
 @again
-~: Der Finger schlägt weiter. Du hörst es noch auf dem Gang. | The finger keeps tapping. You can still hear it in the corridor.
+~: Der Finger schlägt weiter. Du hörst es noch auf dem Gang. | The finger keeps tapping. You can still hear it in the corridor. <<does corin drum>>
 
 # --- The archive.
 
@@ -134,7 +134,7 @@ $m9.isa.6 = ... Dann bauen wir uns was. | ... Then we'll build something.
 ~: Das Wachbuch. „Zelle 2 verweigert weiterhin das Bett. Steht.“ Elf Einträge. Alle gleich. <<set m9.notes>> | The guard's log. "Cell 2 still refuses the bed. Stands." Eleven entries. All the same.
 
 == m9.found
-~: Er sitzt aufrecht. Es ist das Einzige, was noch an ihm stimmt. | He's sitting upright. It's the only thing about him that's still right.
+~: Er sitzt aufrecht. Es ist das Einzige, was noch an ihm stimmt. | He's sitting upright. It's the only thing about him that's still right. <<does hale upright>>
 hale: Guten Morgen. Danke, mir geht es ... | Good morning. Thank you, I'm ...
 * Hale. | Hale.
 * Corvan. | Corvan.
@@ -142,17 +142,17 @@ hale: ... gut. | ... fine.
 * [m9.notes] Lieutenant! Meldung! | Lieutenant! Report! -> order
 * [m9.drawing] (Ihm die Zeichnung geben.) | (Give him the drawing.) -> drawing
 @order
-~: Etwas in seinem Rücken gehorcht, bevor er es tut. | Something in his spine obeys before he does.
+~: Etwas in seinem Rücken gehorcht, bevor er es tut. | Something in his spine obeys before he does. <<does hale upright>>
 hale: Lieutenant Hale, ISB. Drei Dosen. Ich habe ... die erste gezählt. | Lieutenant Hale, ISB. Three doses. I counted ... the first.
 [m9.drawing] -> drawing
 hale: Elin. Sag mir, ob sie ... | Elin. Tell me if she ...
 -> elin
 @drawing
-~: Er sieht das Blatt an, wie man ein Protokoll liest. Dann noch einmal, anders. | He looks at the sheet the way one reads a report. Then again, differently.
+~: Er sieht das Blatt an, wie man ein Protokoll liest. Dann noch einmal, anders. | He looks at the sheet the way one reads a report. Then again, differently. <<does hale read:paper>>
 hale: Vier Leute. Das bin ich nicht. Das ... Da steht einer daneben. Mit Aktentasche. | Four people. That's not me. That ... There's one standing beside them. With a briefcase.
 hale: Sie hat mich danebengemalt. | She's drawn me beside them.
 @elin
-~: Er sieht dich nicht an, während er fragt. | He doesn't look at you while he's asking.
+~: Er sieht dich nicht an, während er fragt. | He doesn't look at you while he's asking. <<does hale look@down>>
 * [c2.taken.elin] Er hat sie. Der mit dem roten Licht. Wir holen sie. | He has her. The one with the red light. We're getting her back. -> taken
 * [!c2.taken.elin] Sie zählt die Bretter bis zum Schiff. | She's counting the planks to the ship. -> safe
 @taken
@@ -166,7 +166,7 @@ hale: Wie viele? | How many?
 hale: ... Das sind achtundfünfzig. Sie macht kleine Schritte, wenn sie müde ist. <<set c2.hale.found>> | ... It's fifty-eight. She takes small steps when she's tired.
 
 == m9.lost
-~: Er sitzt aufrecht. Es ist das Einzige, was noch an ihm stimmt. | He's sitting upright. It's the only thing about him that's still right.
+~: Er sitzt aufrecht. Es ist das Einzige, was noch an ihm stimmt. | He's sitting upright. It's the only thing about him that's still right. <<does hale upright>>
 hale: Ist es schon drei? | Is it three yet?
 * Es ist gleich vier. | It's nearly four.
 * Steh auf, Hale. Wir gehen. | Get up, Hale. We're leaving.
@@ -176,15 +176,15 @@ hale: Man hat mir gesagt, um drei schlafe ich ein. Ich wollte nicht unpünktlich
 hale: Zähl mir die Stufen vor. Sie zählt sie immer. | Count the steps for me. She always counts them.
 * Eins. Zwei. Drei. | One. Two. Three.
 * Ich weiß nicht, wie viele es sind. | I don't know how many there are. -> dont
-~: Du zählst. Bei vierzehn hört er auf mitzuzählen. Du machst weiter bis vierundvierzig. | You count. At fourteen he stops counting along. You go on to forty-four.
+~: Du zählst. Bei vierzehn hört er auf mitzuzählen. Du machst weiter bis vierundvierzig. | You count. At fourteen he stops counting along. You go on to forty-four. <<does hale look@down>>
 -> end
 @dont
 hale: Das weiß man erst oben. | One only knows at the top.
 @end
-~: Er sitzt noch immer aufrecht. <<set c2.hale.dead>> | He's still sitting upright.
+~: Er sitzt noch immer aufrecht. <<set c2.hale.dead; does hale upright>> | He's still sitting upright.
 
 == m9.stroud
-~: Kein Hammer, kein Schild. Er steht trotzdem, als hätte er beides. | No hammer, no shield. He stands as if he had both all the same.
+~: Kein Hammer, kein Schild. Er steht trotzdem, als hätte er beides. | No hammer, no shield. He stands as if he had both all the same. <<does stroud upright>>
 stroud: Captain Varrik Stroud. Ich würde salutieren, aber die Decke ist niedrig. | Captain Varrik Stroud. I'd salute, but the ceiling's low.
 * Was haben Sie angestellt? | What did you do?
 * Sie haben ein Kind eingesperrt. | You locked up a child. -> child
@@ -192,14 +192,14 @@ stroud: Man hat mir befohlen, Kinder zu verladen. Ich habe um eine schriftliche 
 -> warden
 @child
 stroud: Ja. | Yes.
-~: Er sagt es wie einen Dienstgrad. | He says it like a rank.
+~: Er sagt es wie einen Dienstgrad. | He says it like a rank. <<does stroud upright>>
 stroud: Als ich das zweite verladen sollte, habe ich um eine schriftliche Fassung gebeten. | When I was told to load the second, I asked for it in writing.
 @warden
 stroud: Der Wärter hängt an vier Ankern. Wer die zerlegt, hat ihn am Boden. Ich habe das Ding abgenommen. Ich fand es übertrieben. | The Warden hangs from four anchors. Take those apart and you have it on the floor. I signed for that thing. I thought it excessive.
 * (Die Zelle öffnen.) | (Open the cell.) -> free <<set c2.stroud.free; do m9.cell>>
 * Bleiben Sie, wo Sie sind. | Stay where you are.
 stroud: Verständlich. | Understandable.
-~: Er bleibt stehen. Das hätte er auch bei offener Tür getan. <<set m9.stroud>> | He goes on standing. He would have done so with the door open, too.
+~: Er bleibt stehen. Das hätte er auch bei offener Tür getan. <<set m9.stroud; does stroud upright>> | He goes on standing. He would have done so with the door open, too.
 -> END
 @free
 stroud: Ich schulde Ihnen nichts. Merken Sie sich das, sonst wird es peinlich. | I owe you nothing. Remember that, or it'll get embarrassing.
@@ -208,7 +208,7 @@ stroud: Unten gibt es einen Tunnel zum Landefeld. Ich halte ihn offen. Das ist k
 # --- The room with two chairs.
 
 == m9.thorne
-~: Zwei Stühle, ein Tisch, zwei Tassen. Der Tee ist heiß. Sie muss gewusst haben, wann du oben bist. | Two chairs, one table, two cups. The tea is hot. She must have known when you'd get up here.
+~: Zwei Stühle, ein Tisch, zwei Tassen. Der Tee ist heiß. Sie muss gewusst haben, wann du oben bist. | Two chairs, one table, two cups. The tea is hot. She must have known when you'd get up here. <<does thorne present@down>>
 thorne: Nehmen Sie bitte den da. Meiner knarrt. | Please, take that one. Mine creaks.
 * (Hinsetzen.) | (Sit down.) <<do m9.sit>>
 * Ich stehe. | I'll stand. -> stand
@@ -227,7 +227,7 @@ thorne: Ja. Sie haben auch Wind gemacht. | Yes. You did cause a draught.
 thorne: Hinter Ihnen. Es läuft Ihnen nicht weg. Setzen wir uns erst. | Behind you. It won't run away. Let us sit first.
 -> sleep
 @inside
-~: Sie nickt, wie man bei einer Rechnung nickt, die stimmt. | She nods the way one nods at a sum that comes out right.
+~: Sie nickt, wie man bei einer Rechnung nickt, die stimmt. | She nods the way one nods at a sum that comes out right. <<does thorne nod>>
 @sleep
 thorne: Wie schlafen Sie? | How do you sleep?
 * Gut. | Well.
@@ -238,7 +238,7 @@ thorne: Sie zählen. Das tun sie alle, die Kinder von dort unten. Bis neun, bis 
 * Er ist nicht mehr da. | He isn't there any more. -> gone
 * ... | ... -> ship
 @taps
-~: Sie stellt die Tasse ab, ohne getrunken zu haben. | She puts the cup down without having drunk.
+~: Sie stellt die Tasse ab, ohne getrunken zu haben. | She puts the cup down without having drunk. <<does thorne putdown:cup>>
 thorne: Das hat mir niemand gemeldet. | Nobody reported that to me.
 * Ich melde es. | I'm reporting it.
 * Vielleicht hatten sie Angst. | Maybe they were afraid. -> afraid
@@ -246,7 +246,7 @@ thorne: ... Danke. | ... Thank you.
 -> ship
 @afraid
 thorne: Vor mir? | Of me?
-~: Es ist eine echte Frage. | It is a genuine question.
+~: Es ist eine echte Frage. | It is a genuine question. <<does thorne look@you>>
 -> ship
 @gone
 thorne: Er ist da. Es tut ihm nur nichts mehr weh. Ich verstehe, dass man das verwechselt. | He is there. Nothing hurts him any more, that's all. I understand how one might confuse the two.
@@ -261,7 +261,7 @@ thorne: Ein paar. Die anderen haben gekocht, geputzt, Post sortiert. | Some of t
 thorne: Das glaube ich Ihnen. Niemand will es. Es passiert nur jedes Mal. | I believe you. Nobody wants it. It just happens every time.
 -> always
 @too
-~: Zum ersten Mal sieht sie dich an und nicht die Akte. | For the first time she looks at you, and not at the file.
+~: Zum ersten Mal sieht sie dich an und nicht die Akte. | For the first time she looks at you, and not at the file. <<does thorne look@you>>
 @always
 thorne: Ein Kind mit einem Lied im Kopf wird groß, und ein Schiff bricht auseinander. Ich mache Ihnen keinen Vorwurf. Ich stelle nur fest, dass es immer so ausgeht. Auf der einen oder auf der anderen Seite. | A child with a song in its head grows up, and a ship breaks apart. I'm not reproaching you. I only observe that it always ends this way. On one side or on the other.
 * Und deshalb eine Waffe. | And so you build a weapon.
@@ -276,7 +276,7 @@ thorne: Dann hätte ich gern, dass Sie es noch einmal sagen. Sehr laut. Ich hör
 thorne: Niemanden. Das verzeihe ich mir nicht. Es ändert nur nichts an der Rechnung. | No one. I don't forgive myself for that. It just doesn't change the sum.
 @isa
 thorne: Keine Jedi mehr. Keine Jäger. Kein Kind, das im Schlaf ein Haus anzündet und sich dann fünf Jahre lang nicht mehr traut, die Augen ... | No more Jedi. No more hunters. No child who sets a house on fire in her sleep and then for five years doesn't dare to close her ...
-~: Sie sieht zu dem Bild hinüber. Es steht mit dem Gesicht zur Wand. | She looks across at the picture. It stands with its face to the wall.
+~: Sie sieht zu dem Bild hinüber. Es steht mit dem Gesicht zur Wand. | She looks across at the picture. It stands with its face to the wall. <<does thorne look@aside>>
 * [m9.isa] Isa. | Isa. -> name
 * [m9.photo] Sie hat Ihre Hände. | She has your hands. -> name
 * Das tut mir leid. | I'm sorry.
@@ -287,7 +287,7 @@ thorne: Das sagen alle. Es stimmt sogar meistens. | Everyone says that. Mostly i
 thorne: Nein. | No.
 -> light
 @name
-~: Lange sagt sie nichts. Unten im Berg springt eine Pumpe an und geht wieder aus. | For a long time she says nothing. Down in the rock a pump starts up and stops again.
+~: Lange sagt sie nichts. Unten im Berg springt eine Pumpe an und geht wieder aus. | For a long time she says nothing. Down in the rock a pump starts up and stops again. <<does thorne still>>
 thorne: Sie hat mich jeden Abend gefragt, ob ich loslasse. An dem einen Abend hat sie nicht gefragt. | Every evening she asked me whether I'd let go. On that one evening she didn't ask.
 @light
 thorne: Zünden Sie es an. Bitte. | Light it. Please.
@@ -308,40 +308,40 @@ thorne: Ja. | Yes.
 thorne: Das geht vorbei. Meine hat eine Woche gezittert. Vor Erleichterung, glaube ich. | It passes. Mine shook for a week. With relief, I think.
 -> sing
 @again
-~: Du hast es gesagt, bevor du es wusstest. | You said it before you knew it.
+~: Du hast es gesagt, bevor du es wusstest. | You said it before you knew it. <<does thorne still>>
 thorne: Das sagen mehr, als Sie denken. | More people say that than you'd think.
 @sing
 thorne: Siebenundzwanzig Stimmen, und der Chor trägt es bis an den Rand. Einmal. Danach ist es still, und es bleibt still. | Twenty-seven voices, and the Choir carries it to the rim. Once. After that it is quiet, and it stays quiet.
 * Und die siebenundzwanzig? | And the twenty-seven?
 * [m9.files] In der Tabelle gibt es eine Spalte „Rest“. | There's a column in the table called "Remainder". -> rest
-~: Sie stellt die Tasse genau auf den Ring, den sie vorhin hinterlassen hat. | She sets the cup down exactly on the ring it left before.
+~: Sie stellt die Tasse genau auf den Ring, den sie vorhin hinterlassen hat. | She sets the cup down exactly on the ring it left before. <<does thorne putdown:cup>>
 thorne: Eine Stimme kommt irgendwoher. Bei Corin war es ein Drittel. Bei einem ganzen Lied ... Sie schlafen ein. Alle zur selben Zeit. Sie haben keine Angst. | A voice comes from somewhere. With Corin it was a third. With a whole song ... They fall asleep. All at the same moment. They are not afraid.
 -> burn
 @rest
 thorne: Sie lesen gründlich. | You read thoroughly.
 thorne: Es bleibt keiner. Sie schlafen ein, alle zur selben Zeit. Sie haben keine Angst. | There isn't one. They fall asleep, all at the same moment. They are not afraid.
 @burn
-~: Sie rührt um. Dreimal, wie immer. | She stirs. Three times, as always.
+~: Sie rührt um. Dreimal, wie immer. | She stirs. Three times, as always. <<does thorne stir:spoon>>
 * Sie bringen sie um. | You're killing them.
 * Weiß er das? | Does he know? -> he
 thorne: Ja. | Yes.
-~: Sie hat keine Sekunde gezögert. Es ist das Schlimmste, was sie heute gesagt hat. | She didn't hesitate for a second. It's the worst thing she has said today.
+~: Sie hat keine Sekunde gezögert. Es ist das Schlimmste, was sie heute gesagt hat. | She didn't hesitate for a second. It's the worst thing she has said today. <<does thorne look@you>>
 * Weiß er das? | Does he know?
 @he
 thorne: Er glaubt, dass sie nach Hause kommen. Ich habe ihm nicht widersprochen. | He believes they're coming home. I haven't contradicted him.
-~: Auf dem Tisch, neben der Zuckerdose, brennt ein kleines Licht. Es hat die ganze Zeit gebrannt. <<sound voyage.comm_in; music none>> | On the table, beside the sugar bowl, a small light is burning. It has been burning all along.
+~: Auf dem Tisch, neben der Zuckerdose, brennt ein kleines Licht. Es hat die ganze Zeit gebrannt. <<sound voyage.comm_in; music none; does thorne look@down>> | On the table, beside the sugar bowl, a small light is burning. It has been burning all along.
 jorin^: Nein. | No.
-~: Sehr langsam legt sie den Löffel hin. | Very slowly she puts down the spoon.
+~: Sehr langsam legt sie den Löffel hin. | Very slowly she puts down the spoon. <<does thorne putdown:spoon>>
 thorne: Jorin. Seit wann? | Jorin. Since when?
 jorin^: Seit der ersten Tasse. | Since the first cup.
 jorin^: Sie haben gesagt: nach Hause. | You said: home.
 thorne: Es ist ein Zuhause. Das einzige, aus dem niemand mehr geholt wird. | It is a home. The only one nobody will ever be taken from again.
-~: Er atmet. Es klingt wie jemand, der bis zehn zählt. | He is breathing. It sounds like someone counting to ten.
+~: Er atmet. Es klingt wie jemand, der bis zehn zählt. | He is breathing. It sounds like someone counting to ten. <<does thorne still>>
 jorin^: Kleines Licht. | Little light.
 * Ich bin hier. | I'm here.
 * Lass sie gehen, Jorin. | Let them go, Jorin.
 jorin^: Bleib da oben. | Stay up there.
-~: Das kleine Licht geht aus. <<sound voyage.comm_out>> | The small light goes out.
+~: Das kleine Licht geht aus. <<sound voyage.comm_out; does thorne look@down>> | The small light goes out.
 
 $m9.core.1 = Er war immer der Zuverlässigste. | He was always the most reliable one.
 $m9.core.2 = Bleiben Sie da stehen. Wenn ich es fallen lasse, haben wir beide nichts mehr zu entscheiden. | Stay where you are. If I drop this, neither of us will have anything left to decide.

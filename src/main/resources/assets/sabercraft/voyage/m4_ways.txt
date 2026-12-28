@@ -3,10 +3,10 @@
 # --- The crane ---
 
 == m4.crane
-~: R2-V7 steht vor dem Hebelkasten wie vor einem alten Feind. M-31 sitzt obendrauf. | R2-V7 is facing the lever box like an old enemy. M-31 is perched on his dome.
+~: R2-V7 steht vor dem Hebelkasten wie vor einem alten Feind. M-31 sitzt obendrauf. | R2-V7 is facing the lever box like an old enemy. M-31 is perched on his dome. <<does r2v7 look@right; does m31 look@right>>
 m31: R2-V7 sagt, der Kranführer ist essen. | R2-V7 says the operator's gone to eat.
 m31: Er sagt außerdem, dass er noch nie einen Kran gefahren hat. | He also says he's never worked a crane.
-~: R2-V7 pfeift. Es klingt beleidigt. <<sound droid.r2d2.interact>> | R2-V7 whistles. It sounds offended.
+~: R2-V7 pfeift. Es klingt beleidigt. <<sound droid.r2d2.interact; does r2v7 chirp>> | R2-V7 whistles. It sounds offended.
 m31: Er sagt: „Wie schwer kann das sein.“ Ich gebe das nur weiter. | He says, "How hard can it be." I'm only passing it on.
 * Und was sagst du? | And what do you say?
 * Sag ihm, ich vertraue ihm. | Tell him I trust him. -> trust
@@ -21,7 +21,7 @@ m31: Drinnen setzt er dich im Lager ab. Bitte unten bleiben. Du stehst sonst üb
 @juna
 m31: Er fragt, ob es etwas gibt, was er wissen sollte. | He's asking if there's anything he should know.
 * Über der Mauer hängt er. Der grüne Hebel, zweimal kurz. | It gets stuck above the wall. Green lever, two short pulls.
-~: Die beiden sehen sich an. Dann den grünen Hebel. | The two of them look at each other. Then at the green lever.
+~: Die beiden sehen sich an. Dann den grünen Hebel. | The two of them look at each other. Then at the green lever. <<does r2v7 look@m31*1.4, look@right; does m31 look@r2v7*1.4, look@right>>
 m31: R2-V7 sagt, das hätte er selbst herausgefunden. <<set m4.crane.ready>> | R2-V7 says he'd have worked that out himself.
 
 $m4.lift.1 = Er fragt, ob links da ist, wo der Daumen rechts ist. | He's asking if left is where the thumb is on the right.
@@ -56,7 +56,7 @@ $m4.cliff.talk.8 = Ich geh jetzt immer auf Zehenspitzen an der Tür vorbei. Frag
 hale: Das Tor also. | The gate, then.
 * Das Tor. | The gate.
 * Noch nicht. | Not yet. -> END
-~: Er hält Handschellen hoch. Dann streckt er die andere Hand aus. | He holds up a pair of binders. Then he holds out his other hand.
+~: Er hält Handschellen hoch. Dann streckt er die andere Hand aus. | He holds up a pair of binders. Then he holds out his other hand. <<does hale offer:binders>>
 hale: Dein Schwert. | Your blade.
 * (Es ihm geben.) | (Give it to him.) -> given
 * Wenn du mich verkaufst ... | If you sell me out ...
@@ -64,7 +64,7 @@ hale: Dann verkaufe ich das Einzige, was mich zu ihr bringt. | Then I'm selling 
 @given
 kestrel^: Ich zähle mit, Hale. Jeden Schritt. | I'm counting, Hale. Every step.
 hale: Das tut da drin noch jemand. | So is somebody else in there.
-~: Die Handschellen schließen nicht richtig. Er hat eine Büroklammer hineingesteckt. <<do m4.bound>> | The binders don't quite close. He's stuck a paper clip in them.
+~: Die Handschellen schließen nicht richtig. Er hat eine Büroklammer hineingesteckt. <<do m4.bound; does hale present@down>> | The binders don't quite close. He's stuck a paper clip in them.
 hale: Hände nach vorn. Nicht so. Du siehst aus, als wolltest du jemanden umarmen. | Hands in front. Not like that. You look as if you're about to hug somebody.
 * Besser? | Better?
 * So sehe ich immer aus. | I always look like this.
@@ -75,7 +75,7 @@ $m4.side.1 = Sie sehen auf die Handschellen, nicht auf dein Gesicht. Das ist der
 $m4.side.2 = Ich habe das vier Jahre lang gemacht. Mit echten Schlössern. | I did this for four years. With real locks.
 
 == m4.sergeant
-~: Der Sergeant am Tor hat eine Liste. Er sieht nicht auf. | The sergeant at the gate has a list. He doesn't look up.
+~: Der Sergeant am Tor hat eine Liste. Er sieht nicht auf. | The sergeant at the gate has a list. He doesn't look up. <<does officer read:list>>
 officer: Lieutenant. Sie stehen nicht auf der Liste. | Lieutenant. You're not on the list.
 hale: Ich schreibe die Listen. | I write the lists.
 officer: Und das da? | And that one?
@@ -93,13 +93,13 @@ officer: Was denn? | Declare what?
 hale: Seit der Stadt geht das so. Ich habe Kopfschmerzen, Sergeant. | It's been like this since town. I have a headache, Sergeant.
 @word
 officer: Das Tageswort, Lieutenant. | The word of the day, Lieutenant.
-~: Hales Gesicht ändert sich nicht. Seine Hand an deinem Arm schon. | Hale's face doesn't change. His hand on your arm does.
+~: Hales Gesicht ändert sich nicht. Seine Hand an deinem Arm schon. | Hale's face doesn't change. His hand on your arm does. <<does officer still>>
 * [m4.tip.denn] (stolpern und leise:) Trockene Füße. | (stumble, and quietly:) Dry feet. -> known
 * (Abwarten.) | (Wait.)
 hale: Wie heißen Sie, Sergeant? | What's your name, Sergeant?
 officer: Orlo, Sir. | Orlo, sir.
 hale: Orlo. Sie verlangen vom Sicherheitsdienst das Tageswort. Schreiben Sie das bitte auf Ihre Liste, mit Uhrzeit. Ich unterschreibe es Ihnen. | Orlo. You're asking the Security Bureau for the word of the day. Please put that on your list, with the time. I'll sign it for you.
-~: Der Sergeant sieht seine Liste an. Dann den Stift. Dann das Tor. | The sergeant looks at his list. Then at the pen. Then at the gate.
+~: Der Sergeant sieht seine Liste an. Dann den Stift. Dann das Tor. | The sergeant looks at his list. Then at the pen. Then at the gate. <<does officer read:list*1.4, write*1.2, look@fort.gate>>
 officer: Passieren, Lieutenant. <<do m4.gate.open>> | Go ahead, Lieutenant.
 -> END
 @known
@@ -110,7 +110,7 @@ hale: Das ist es auch. <<do m4.gate.open; set m4.word>> | It is.
 == m4.meet
 stroud: Hale. Ich habe gehört, Sie sind tot. | Hale. I heard you were dead.
 hale: Das habe ich auch gehört. | So did I.
-~: Captain Stroud sieht nicht Hale an. Er sieht deine Hände an. | Captain Stroud isn't looking at Hale. He's looking at your hands.
+~: Captain Stroud sieht nicht Hale an. Er sieht deine Hände an. | Captain Stroud isn't looking at Hale. He's looking at your hands. <<does stroud look@belt>>
 stroud: Schwielen. Hier und hier. Die kriegt man nicht vom Netzeflicken. | Calluses. Here and here. You don't get those mending nets.
 * Vom Rudern. | From rowing. -> row
 * (Die Hände ruhig halten.) | (Keep your hands still.)
@@ -120,11 +120,11 @@ stroud: Aha. | I see.
 stroud: Auf einem Meer ohne Wasser. | On a sea without water.
 * Es dauert auch ewig. | It does take forever.
 * Deshalb die Schwielen. | Hence the calluses.
-~: Etwas in seinem Gesicht wäre an einem anderen Ort ein Lächeln gewesen. | Something in his face would have been a smile, somewhere else.
+~: Etwas in seinem Gesicht wäre an einem anderen Ort ein Lächeln gewesen. | Something in his face would have been a smile, somewhere else. <<does stroud smile>>
 @five
 stroud: Runter damit, Zelle vier. | Take that down. Cell four.
 stroud: Und Hale. Ich gehe jetzt um den Hof. Das dauert bei mir fünf Minuten. Was in fünf Minuten da unten passiert, sehe ich nicht. | And Hale. I'm going to walk round the yard now. That takes me five minutes. What happens down there in five minutes, I don't see.
-~: Hale sagt nichts. Es ist das erste Mal, dass ihm nichts einfällt. | Hale says nothing. It's the first time nothing comes to him.
+~: Hale sagt nichts. Es ist das erste Mal, dass ihm nichts einfällt. | Hale says nothing. It's the first time nothing comes to him. <<does hale almost>>
 stroud: Sie hat Ihre Augen. Wegtreten. <<set m4.stroud.met>> | She has your eyes. Dismissed.
 
 == m4.down
@@ -132,11 +132,11 @@ stroud: Sie hat Ihre Augen. Wegtreten. <<set m4.stroud.met>> | She has your eyes
 hale: Holen Sie sich einen Kaffee. | Get yourself a coffee.
 storm: Wir haben keinen Kaffee, Lieutenant. | We don't have any coffee, Lieutenant.
 hale: Dann suchen Sie welchen. | Then go and find some. <<do m4.coffee>>
-~: Er wartet, bis die Schritte weg sind. Dann hält er dir dein Schwert hin, mit dem Griff zuerst. <<do m4.saber>> | He waits until the footsteps are gone. Then he holds out your blade, hilt first.
+~: Er wartet, bis die Schritte weg sind. Dann hält er dir dein Schwert hin, mit dem Griff zuerst. <<do m4.saber; does hale look@away*1.6, offer:hilt>> | He waits until the footsteps are gone. Then he holds out your blade, hilt first.
 hale: Am Ende des Gangs. Die runde Tür. | At the end of the corridor. The round door.
 * Komm mit. | Come with me.
 * Du gehst nicht hin? | You're not going? -> not
-~: Er sieht den Gang hinunter. Ziemlich lange, für einen Mann, der fünf Minuten hat. | He looks down the corridor. For quite a while, for a man who has five minutes.
+~: Er sieht den Gang hinunter. Ziemlich lange, für einen Mann, der fünf Minuten hat. | He looks down the corridor. For quite a while, for a man who has five minutes. <<does hale look@away>>
 @not
 hale: Wenn ich zu ihr gehe, gehe ich nicht wieder hinauf. Und jemand muss an das Tor. | If I go to her, I won't go back up. And somebody has to be at the gate.
 * Ich bringe sie dir. | I'll bring her to you.

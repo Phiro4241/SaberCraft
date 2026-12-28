@@ -62,7 +62,7 @@ $note.s2.grave = Der Bug eines kleinen Boots, abgesägt. Innen steht in Kindersc
 
 == s2.oda
 oda: Und? Redet er? | Well? Is it talking?
-~: Du erzählst von der Lampe, den Blumen, den zwei Metern. Sie hört zu, wie andere essen: ohne aufzusehen, und am Ende ist alles weg. | You tell her about the lamp, the flowers, the two metres. She listens the way other people eat: without looking up, and by the end it's all gone.
+~: Du erzählst von der Lampe, den Blumen, den zwei Metern. Sie hört zu, wie andere essen: ohne aufzusehen, und am Ende ist alles weg. | You tell her about the lamp, the flowers, the two metres. She listens the way other people eat: without looking up, and by the end it's all gone. <<does oda work>>
 oda: Blau? Das wächst nur beim Wal. Unten vor Nebelsteg, wo die Rippen aus dem Boden stehen. | Blue? That only grows by the whale. Down below Mistwharf, where the ribs stick out of the ground.
 [!done:m6] oda: Und Lampen, die jemand füllt und keiner anzündet, kenne ich genau eine. Die ist größer und steht auf dem Kap. | And I know of exactly one lamp that somebody fills and nobody lights. It's bigger, and it stands on the cape.
 [done:m6] oda: Und Lampen, die jemand füllt und keiner anzündet, kannte ich genau eine. Frag Wenna. | And I knew of exactly one lamp that somebody filled and nobody lit. Ask Wenna.
@@ -84,19 +84,19 @@ $s2.whale.prints = Stiefel. Immer derselbe Weg, hin und zurück. Er ist schon ei
 $s2.whale.comes = Da kommt jemand. | Somebody's coming.
 
 == s2.whale
-~: Bo gießt zu Ende. Neun Blumen, und jede bekommt gleich viel. Dann erst sieht er dich an. | Bo finishes watering. Nine flowers, and each one gets the same. Only then does he look at you.
+~: Bo gießt zu Ende. Neun Blumen, und jede bekommt gleich viel. Dann erst sieht er dich an. | Bo finishes watering. Nine flowers, and each one gets the same. Only then does he look at you. <<does bo look@you>>
 bo: Hrm. | Hrm.
 * Zwölf Liter sind viel, wenn man selbst Durst hat. | Twelve litres is a lot when you're thirsty yourself.
 * Die Blumen auf dem Hang sind von dir. | The flowers on the slope are yours. -> yours
 bo: Trink ich eben Tee. | I'll drink tea, then.
-~: Man sieht ihm an, dass er gerade darüber nachdenkt, woraus Tee gemacht wird. | You can see him just now working out what tea is made of.
+~: Man sieht ihm an, dass er gerade darüber nachdenkt, woraus Tee gemacht wird. | You can see him just now working out what tea is made of. <<does bo think>>
 * Die Blumen auf dem Hang sind von dir. | The flowers on the slope are yours.
 @yours
 bo: Blumen sind Blumen. | Flowers are flowers.
 * Wer liegt da, Bo? | Who's lying there, Bo?
 bo: Einer, dem ich was schuldig bin. | Somebody I owe.
 * Was? | What?
-~: Er hebt den leeren Kanister auf und stellt ihn wieder hin. | He picks up the empty canister and puts it down again.
+~: Er hebt den leeren Kanister auf und stellt ihn wieder hin. | He picks up the empty canister and puts it down again. <<does bo pickup:can*1.6, putdown:can>>
 bo: Hundertelf Stufen. | A hundred and eleven steps.
 
 # --- The lamp -----------------------------------------------------------------------------------------------------------------------------
@@ -118,7 +118,7 @@ wenna: Der Stein ist für jemanden, der sich verspätet. Solange nichts daraufst
 wenna: Das sage ich dir nicht. Es ist kein Geheimnis. Es ist Aberglaube. | I shan't tell you. It isn't a secret. It's superstition.
 * Da ist ein Grab. Zwei Meter lang. | There's a grave. Two metres long.
 @long
-~: Sie stellt die Tasse neben die Untertasse. Das ist ihr noch nie passiert, seit du sie kennst. | She puts the cup down next to the saucer. That has never happened, not since you've known her.
+~: Sie stellt die Tasse neben die Untertasse. Das ist ihr noch nie passiert, seit du sie kennst. | She puts the cup down next to the saucer. That has never happened, not since you've known her. <<does wenna putdown:cup>>
 wenna: Ich habe dort nichts gegraben. | I never dug anything there.
 wenna: Dann grüße ich seit zweiundzwanzig Jahren jeden Monat einen Fremden mit dem falschen Namen. | Then for twenty-two years, once a month, I've been greeting a stranger by the wrong name.
 wenna: Finde heraus, wie er heißt. Ich entschuldige mich ungern ins Blaue. <<set s2.lamp>> | Find out what he's called. I dislike apologising at random.
@@ -132,7 +132,7 @@ wenna: Der Bug von unserem kleinen Boot. „Nur für Kapitäne“ hat er hineing
 [done:m10, c2.jorin.home] wenna: Er hat ihn sich angesehen. „Zu klein“, hat er gesagt. Und dann hat er nichts mehr gesagt, bis abends. | He's been to look at it. "Too small," he said. And then he didn't say another word till evening.
 [done:m10, !c2.jorin.home] wenna: Jetzt könnte man einen daraufsetzen. Ich gehe jeden Tag hin und tue es nicht. | Now one could put a name on it. I go there every day and don't.
 * Da ist ein Grab, Wenna. Zwei Meter lang. | There's a grave, Wenna. Two metres long.
-~: Sie stellt die Tasse neben die Untertasse. Das ist ihr noch nie passiert, seit du sie kennst. | She puts the cup down next to the saucer. That has never happened, not since you've known her.
+~: Sie stellt die Tasse neben die Untertasse. Das ist ihr noch nie passiert, seit du sie kennst. | She puts the cup down next to the saucer. That has never happened, not since you've known her. <<does wenna putdown:cup>>
 wenna: Ich habe dort nichts gegraben. | I never dug anything there.
 wenna: Dann grüße ich seit zweiundzwanzig Jahren jeden Monat einen Fremden mit seinem Namen. | Then for twenty-two years, once a month, I've been greeting a stranger by his name.
 wenna: Finde heraus, wie er wirklich heißt. Ich entschuldige mich ungern ins Blaue. <<set s2.lamp>> | Find out what he's really called. I dislike apologising at random.
@@ -149,7 +149,7 @@ oswin: Was? | What?
 oswin: Von den Booten? Der alte Hobb. Die Lindqvist-Schwestern. Und einer mit einem Akkordeon, den kannte keiner. | Off the boats? Old Hobb. The Lindqvist sisters. And one with an accordion nobody knew.
 oswin: Hängen alle bei Oda. Sind alle gefunden worden. | They're all up at Oda's. They were all found.
 * Alle? | All of them?
-~: Er sieht an dir vorbei, als käme hinter dir gleich noch jemand. | He looks past you, as if somebody else were about to come in behind you.
+~: Er sieht an dir vorbei, als käme hinter dir gleich noch jemand. | He looks past you, as if somebody else were about to come in behind you. <<does oswin look@past>>
 oswin: Alle, die nicht wiederkommen. | All the ones who aren't coming back.
 * Und Tam? | And Tam?
 * Wie groß ist Tam? | How tall is Tam? -> tall
@@ -159,13 +159,13 @@ oswin: Tam ist bloß spät. Der hat meine gute Jacke an, die grüne. Schon wegen
 oswin: Eins achtundsiebzig. Er sagt eins achtzig. Er hat meine gute Jacke an, die grüne, und die ist ihm in den Ärmeln zu kurz. <<set s2.length>> | One seventy-eight. He says one eighty. He's got my good jacket on, the green one, and the sleeves are too short for him.
 @plank
 [!s1.plate] -> END
-~: Er wischt mit dem Ärmel über den Tisch. Immer dieselbe Stelle. | He wipes the table with his sleeve. Always the same spot.
+~: Er wischt mit dem Ärmel über den Tisch. Immer dieselbe Stelle. | He wipes the table with his sleeve. Always the same spot. <<does oswin wipe>>
 * Bo hat ein Brett gefunden. T, E, E ... | Bo found a plank. T, E, E ... -> found
 * (Nichts weiter sagen.) | (Leave it there.)
 -> END
 @found
 oswin: Das Boot. Ja. Das war nie dicht. | The boat. Yes. That never was watertight.
-~: Er nickt lange. | He nods for a long time.
+~: Er nickt lange. | He nods for a long time. <<does oswin nod>>
 oswin: Gut, dass er schwimmen kann. | Good thing he can swim.
 
 $s2.three.all = Zwei haben denselben Stein, und keiner weiß vom anderen. | Two people share one stone, and neither knows about the other.
@@ -181,7 +181,7 @@ $s2.echo.6 = Hör auf. Hör doch auf. | Stop it. Please stop it.
 $s2.echo.sleeve = Aus dem Segeltuch hängt ein Ärmel. Er ist grün. | A sleeve is hanging out of the sailcloth. It is green.
 
 == s2.bo
-~: Neun Blumen hat er dabei. Er sieht dich an, und dann die Stelle, wo damals der Spaten stand. | He has nine flowers with him. He looks at you, and then at the place where the spade stood, back then.
+~: Neun Blumen hat er dabei. Er sieht dich an, und dann die Stelle, wo damals der Spaten stand. | He has nine flowers with him. He looks at you, and then at the place where the spade stood, back then. <<does bo look@you*1.4, look@down>>
 bo: Du hast es gesehen. | You saw.
 * Das ist Tam. | It's Tam.
 * Warum hast du es ihm nie gesagt? | Why did you never tell him? -> why
@@ -192,7 +192,7 @@ bo: Er hing in meinem Netz. Das Meer war weg, und er hing da, als ob er wartet, 
 @why
 bo: Ich bin hin. Hundertelf Stufen. Oben hat er geläutet. Sieben. | I went. A hundred and eleven steps. He was up there, ringing. Seven.
 bo: Und dann noch einen. Der ist für Tam, hat er gesagt. Dass er heimfindet. | And then one more. That one's for Tam, he said. So he'll find his way home.
-~: Er steckt die Blumen ins Glas, eine nach der anderen. | He puts the flowers in the jar, one after another.
+~: Er steckt die Blumen ins Glas, eine nach der anderen. | He puts the flowers in the jar, one after another. <<does bo arrange>>
 bo: Da bin ich wieder runter. | So I went back down.
 * Zweiundzwanzig Jahre, Bo. | Twenty-two years, Bo.
 * Und keiner hat gefragt. | And nobody asked. -> asked
@@ -200,15 +200,15 @@ bo: Morgen, hab ich gedacht. Jeden Tag. | Tomorrow, I thought. Every day.
 -> END
 @asked
 bo: Nein. | No.
-[!done:m8] ~: Er sieht zum Turm hinüber. | He looks across at the tower.
-[done:m8] ~: Er sieht dorthin, wo der Turm stand. | He looks across to where the tower stood.
+[!done:m8] ~: Er sieht zum Turm hinüber. | He looks across at the tower. <<does bo look@left>>
+[done:m8] ~: Er sieht dorthin, wo der Turm stand. | He looks across to where the tower stood. <<does bo look@left>>
 bo: Ich hab immer gehofft, es fragt mal einer. | I always hoped somebody would.
 
 # --- The wall -----------------------------------------------------------------------------------------------------------------------------
 
 == s2.tell
 oda: Sag. | Go on.
-~: Du erzählst es ihr. Den Bug, das Netz, die hundertelf Stufen. Das Messer liegt die ganze Zeit still. | You tell her. The bow, the net, the hundred and eleven steps. The knife lies still the whole time.
+~: Du erzählst es ihr. Den Bug, das Netz, die hundertelf Stufen. Das Messer liegt die ganze Zeit still. | You tell her. The bow, the net, the hundred and eleven steps. The knife lies still the whole time. <<does oda still>>
 oda: Einer liegt da, und keiner weiß es. Und einer liegt nicht da, und eine weiß es. | One is lying there, and nobody knows. And one isn't lying there, and somebody knows that.
 [!done:m6] oda: Und von dem Zweiten haben wir nicht einmal den Namen. | And we don't even have a name for the second.
 [done:m6, !done:m8] oda: Tam kommt nicht wieder. Und von dem Jungen kann mir das keiner beweisen. | Tam isn't coming back. And the boy, nobody can prove that to me.
@@ -222,7 +222,7 @@ oda: Nein. Ich habe es nur gehört. Du hast es gesehen. | No. I've only heard it
 @what
 oda: Das fragst du mich, und ich habe das Messer. Genau so geht es schief. | You're asking me, and I'm the one with the knife. That's exactly how it goes wrong.
 @knife
-~: Sie hält dir das Messer hin, mit dem Griff zuerst. | She holds the knife out to you, handle first.
+~: Sie hält dir das Messer hin, mit dem Griff zuerst. | She holds the knife out to you, handle first. <<does oda offer:knife>>
 oda: Fang mit dem ersten Strich an. Senkrecht. Der Rest ergibt sich. <<set tmp.s2.told>> | Start with the first stroke. Straight down. The rest follows.
 
 $s2.carve.1 = Tiefer. Es soll ja halten. | Deeper. It's meant to last.
@@ -235,39 +235,39 @@ $s2.carve.none = Ein Strich. | One stroke.
 # --- Tam ----------------------------------------------------------------------------------------------------------------------------------
 
 == s2.end.tam
-[done:m8] ~: Oswin hat den Finger auf dem T. Er ist den ganzen Berg heraufgekommen, mit dem Ende vom Seil in der Tasche, ohne Pause. | Oswin has his finger on the T. He has come all the way up the hill, with the end of the rope in his pocket, without a rest.
-[!done:m8] ~: Oswin hat den Finger auf dem T. Er ist seine hundertelf Stufen hinuntergestiegen und dann den ganzen Berg hinauf, ohne Pause. | Oswin has his finger on the T. He has come down his hundred and eleven steps and then all the way up the hill, without a rest.
+[done:m8] ~: Oswin hat den Finger auf dem T. Er ist den ganzen Berg heraufgekommen, mit dem Ende vom Seil in der Tasche, ohne Pause. | Oswin has his finger on the T. He has come all the way up the hill, with the end of the rope in his pocket, without a rest. <<does oswin feel>>
+[!done:m8] ~: Oswin hat den Finger auf dem T. Er ist seine hundertelf Stufen hinuntergestiegen und dann den ganzen Berg hinauf, ohne Pause. | Oswin has his finger on the T. He has come down his hundred and eleven steps and then all the way up the hill, without a rest. <<does oswin feel>>
 oswin: Die ganze Zeit? | All this time?
 bo: Ja. | Yes.
 oswin: Oben auf dem Hang. Wo man die Glocke hört. | Up on the slope. Where you can hear the bell.
 bo: Ja. | Yes.
-~: Oda hobelt an einem Brett, das schon lange glatt ist. | Oda is planing a board that has been smooth for a long time.
+~: Oda hobelt an einem Brett, das schon lange glatt ist. | Oda is planing a board that has been smooth for a long time. <<does bo carve:knife>>
 oswin: Dann ist er ja gar nicht zu spät. Er war schon da. Ich hab bloß woanders gewartet. | Then he wasn't late at all. He was here already. I was just waiting in the wrong place.
 * Es tut mir leid. | I'm sorry.
 * (Dich zu ihm stellen.) | (Go and stand beside him.)
 oswin: Hast du ihm die Jacke gelassen, Bo? | Did you leave him the jacket, Bo?
 bo: Ja. | Yes.
 oswin: Gut. Er friert leicht. | Good. He feels the cold.
-~: Bo dreht seine Mütze in den Händen. Dann rückt Oswin auf der Bank ein Stück. Es ist viel Bank. | Bo is turning his cap round in his hands. Then Oswin shifts along on the bench. It's a lot of bench.
+~: Bo dreht seine Mütze in den Händen. Dann rückt Oswin auf der Bank ein Stück. Es ist viel Bank. | Bo is turning his cap round in his hands. Then Oswin shifts along on the bench. It's a lot of bench. <<does bo twiddle:cap; does oswin shift>>
 oswin: Ich läut weiter acht. Jetzt weiß ich wenigstens, wohin. | I'll go on ringing eight. At least now I know which way.
 
 == s2.end.tam.late
 ~: Oda hat das Brett neben das lange gehängt. Auf dem langen steht: „Oswin Teel. Tam, komm rein.“ | Oda has hung the board next to the long one. The long one says: "Oswin Teel. Tam, come inside."
 oda: So. Jetzt ist er drin. | There. Now he's in.
-~: Bo ist bis zu den Bänken gekommen. Weiter kommt er nicht. | Bo has got as far as the benches. He gets no further.
+~: Bo ist bis zu den Bänken gekommen. Weiter kommt er nicht. | Bo has got as far as the benches. He gets no further. <<does bo still>>
 bo: Zweiundzwanzig Jahre hätt ich Zeit gehabt. | I had twenty-two years.
 * Komm her, Bo. | Come here, Bo.
 * Was hättest du gesagt? | What would you have said? -> said
-~: Er kommt nach vorn und bleibt vor den beiden Brettern stehen. Man sieht, dass er etwas sagt. Man hört es nicht. <<do s2.comes>> | He comes to the front and stops before the two boards. You can see him say something. You can't hear it.
+~: Er kommt nach vorn und bleibt vor den beiden Brettern stehen. Man sieht, dass er etwas sagt. Man hört es nicht. <<do s2.comes; does bo mumble>> | He comes to the front and stops before the two boards. You can see him say something. You can't hear it.
 -> END
 @said
 bo: Drei Worte. | Three words.
-~: Dann geht er nach vorn und sagt sie. Leise, zum langen Brett. <<do s2.comes>> | Then he goes to the front and says them. Quietly, to the long board.
+~: Dann geht er nach vorn und sagt sie. Leise, zum langen Brett. <<do s2.comes; does bo mumble>> | Then he goes to the front and says them. Quietly, to the long board.
 
 # --- Jorin --------------------------------------------------------------------------------------------------------------------------------
 
 == s2.end.jorin.wenna
-~: Wenna liest mit den Fingern. J. O. R. Beim I hört sie auf. | Wenna reads with her fingers. J. O. R. At the I she stops.
+~: Wenna liest mit den Fingern. J. O. R. Beim I hört sie auf. | Wenna reads with her fingers. J. O. R. At the I she stops. <<does wenna feel*2.4, still>>
 wenna: Das hast du geschnitzt. | You carved this.
 * Den ersten Buchstaben. | The first letter.
 * War es falsch? | Was it wrong? -> wrong
@@ -277,54 +277,54 @@ wenna: Man merkt es. Der Rest ist sauber. | One can tell. The rest is neat.
 [!done:m8] wenna: Wenn er kommt, soll er sich beschweren. Laut. Ich freue mich darauf. | If he turns up, let him complain. Loudly. I look forward to it.
 [done:m8, !done:m10] wenna: Der Junge kommt nicht wieder. Der andere hat seine Hände. Wenigstens einer von beiden hat jetzt einen Platz. | The boy isn't coming back. The other one has his hands. At least one of the two has a place now.
 [done:m10] wenna: Zweiundzwanzig Jahre zu spät. Jetzt nicht mehr. | Twenty-two years late. Not any more.
-~: Hinten bei den Bänken steht Bo. Sie dreht den Kopf dorthin, wo er atmet. | Bo is standing back by the benches. She turns her head to where he is breathing.
+~: Hinten bei den Bänken steht Bo. Sie dreht den Kopf dorthin, wo er atmet. | Bo is standing back by the benches. She turns her head to where he is breathing. <<does wenna look@bo>>
 wenna: Und wie heißt Ihrer? | And what is yours called?
 bo: Tam. | Tam.
 wenna: Am Ersten sage ich es ihm richtig. | On the first I'll say it to him properly.
 
 == s2.end.jorin.alone
-~: Oda hat das Brett aufgehängt. Bo steht davor und bewegt die Lippen. | Oda has hung the board. Bo is standing in front of it, moving his lips.
+~: Oda hat das Brett aufgehängt. Bo steht davor und bewegt die Lippen. | Oda has hung the board. Bo is standing in front of it, moving his lips. <<does bo mumble>>
 bo: Dann steht jetzt einer drauf, der nicht drin liegt. | So now there's one written up who isn't in it.
 oda: Und einer liegt drin, der nicht draufsteht. Für den bist du da. | And one in it who isn't written up. For him there's you.
 bo: Hrm. | Hrm.
-~: Er legt eine von den neun Blumen auf die Bank. Acht nimmt er wieder mit, den Hang hinauf. | He lays one of the nine flowers on the bench. The other eight he takes with him, back up the slope.
+~: Er legt eine von den neun Blumen auf die Bank. Acht nimmt er wieder mit, den Hang hinauf. | He lays one of the nine flowers on the bench. The other eight he takes with him, back up the slope. <<does bo putdown>>
 
 == s2.end.jorin.self
-~: Er steht vor dem Brett. Er hat die Hände hinter dem Rücken, wie einer, der im Museum nichts anfassen will. | He is standing in front of the board. He has his hands behind his back, like someone who doesn't want to touch anything in a museum.
+~: Er steht vor dem Brett. Er hat die Hände hinter dem Rücken, wie einer, der im Museum nichts anfassen will. | He is standing in front of the board. He has his hands behind his back, like someone who doesn't want to touch anything in a museum. <<does jorin look@names.wall>>
 jorin: Der Haken ist schief. | The hook's crooked.
 * Mein erstes J. | My first J.
 * Soll ich es wegnehmen lassen? | Shall I have it taken down? -> away
 jorin: Man sieht es. | It shows.
 @away
 jorin: Lass es hängen. | Leave it up.
-~: Er legt doch einen Finger darauf. Nur kurz. | He puts a finger on it after all. Only for a moment.
+~: Er legt doch einen Finger darauf. Nur kurz. | He puts a finger on it after all. Only for a moment. <<does jorin feel>>
 jorin: Er war in Ordnung, der Junge. Ich hab ihn auch gekannt. | He was all right, that boy. I knew him too.
 
 # --- One stroke ---------------------------------------------------------------------------------------------------------------------------
 
 == s2.end.none
-~: Am Stein stehen zwei Leute und tun, als wäre der andere nicht da. | Two people are standing at the stone, each pretending the other isn't there.
+~: Am Stein stehen zwei Leute und tun, als wäre der andere nicht da. | Two people are standing at the stone, each pretending the other isn't there. <<does wenna look@away>>
 wenna: Hier riecht es nach Fisch. | It smells of fish here.
 bo: Hrm. | Hrm.
 wenna: Und nach Blumen. Dann sind Sie das. | And of flowers. So that's you.
 bo: Und Sie sind die Lampe. | And you're the lamp.
-~: Eine Weile sagt keiner etwas. Der Wind sucht sich einen Grashalm aus. | For a while nobody says anything. The wind picks out a blade of grass.
+~: Eine Weile sagt keiner etwas. Der Wind sucht sich einen Grashalm aus. | For a while nobody says anything. The wind picks out a blade of grass. <<does bo still>>
 wenna: Wer liegt da? | Who's lying there?
 bo: Meiner. | Mine.
 [c2.jorin.home] wenna: Und meiner sitzt zu Hause und lässt den Tee anbrennen. | And mine's at home, burning the tea.
 [!c2.jorin.home] wenna: Meiner ist spät. | Mine's late.
 bo: Dann braucht's hier Licht. | Then it wants a light here.
 wenna: Ja. Das sehe sogar ich. | Yes. Even I can see that.
-~: Bo klopft seine Taschen ab. Dann sehen beide dich an. Wenna auch, ungefähr. | Bo pats his pockets. Then they both look at you. Wenna too, roughly.
+~: Bo klopft seine Taschen ab. Dann sehen beide dich an. Wenna auch, ungefähr. | Bo pats his pockets. Then they both look at you. Wenna too, roughly. <<does bo search*2.0, look@you; does wenna look@you>>
 
 == s2.end.none.alone
-~: Bo steht am Stein, mit neun Blumen, und Oda neben ihm, mit dem Hobel in der Schürze. | Bo is standing at the stone with nine flowers, and Oda beside him with the plane in her apron.
+~: Bo steht am Stein, mit neun Blumen, und Oda neben ihm, mit dem Hobel in der Schürze. | Bo is standing at the stone with nine flowers, and Oda beside him with the plane in her apron. <<does oda look@down>>
 oda: Da kommt noch wer her und füllt die Lampe. Sie weiß nichts von dir. | Somebody else comes here and fills that lamp. She doesn't know about you.
 bo: Hrm. | Hrm.
 oda: Dann soll sie es wenigstens brennen sehen, wenn sie wiederkommt. | Then at least let her find it burning when she's back.
 bo: Die sieht doch nichts. | But she can't see.
 oda: Bo. | Bo.
-~: Er klopft seine Taschen ab. Dann sieht er dich an. | He pats his pockets. Then he looks at you.
+~: Er klopft seine Taschen ab. Dann sieht er dich an. | He pats his pockets. Then he looks at you. <<does bo search*2.0, look@you>>
 
 $s2.none.1 = Man hört sie brennen. | You can hear it burning.
 $s2.none.2 = Acht. | Eight.
@@ -333,12 +333,12 @@ $s2.none.4 = Für die, die spät sind. | For the ones who are late.
 
 == s2.none.board
 oda: Das ist der ehrlichste Name, den ich je aufgehängt habe. | That's the most honest name I've ever hung up.
-~: Sie bläst den Staub aus dem Schnitt und sucht dann etwas unter der Bank. | She blows the dust out of the cut, and then looks for something under the bench.
+~: Sie bläst den Staub aus dem Schnitt und sucht dann etwas unter der Bank. | She blows the dust out of the cut, and then looks for something under the bench. <<does oda blow*1.4, search>>
 oda: Hier. Für dich. | Here. For you.
-~: Ein kleines Brett, glatt gehobelt, ohne einen Schnitt. | A small board, planed smooth, without a single cut.
+~: Ein kleines Brett, glatt gehobelt, ohne einen Schnitt. | A small board, planed smooth, without a single cut. <<does oda look@down>>
 oda: Ich habe vor, es umsonst gehobelt zu haben. | I intend to have planed it for nothing.
 
 == s2.board
 oda: Hier. Für dich. | Here. For you.
-~: Ein kleines Brett, glatt gehobelt, ohne einen Schnitt. | A small board, planed smooth, without a single cut.
+~: Ein kleines Brett, glatt gehobelt, ohne einen Schnitt. | A small board, planed smooth, without a single cut. <<does oda look@down>>
 oda: Ich habe vor, es umsonst gehobelt zu haben. | I intend to have planed it for nothing.

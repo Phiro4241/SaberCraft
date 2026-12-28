@@ -90,23 +90,23 @@ $m7.tall.2 = Hier spricht Kommodore Ister Vane. Nennen Sie Ihren Namen und ... |
 $m7.tall.3 = ... Verzeihung. Das ist die Einstellung für Häfen. | ... I beg your pardon. That's the setting for harbours.
 
 == m7.vane
-~: Jetzt steht er auf dem Armaturenbrett, neben der Pfeife, nicht größer als eine Tasse. Es steht ihm besser. | Now he's standing on the dashboard, next to the whistle, no bigger than a mug. It suits him better.
+~: Jetzt steht er auf dem Armaturenbrett, neben der Pfeife, nicht größer als eine Tasse. Es steht ihm besser. | Now he's standing on the dashboard, next to the whistle, no bigger than a mug. It suits him better. <<does vane upright>>
 vane: Wir versuchen seit elf Tagen, dieses Relais auszuschalten. Womit fliegen Sie da? | We've been trying to take out that relay for eleven days. What is that you're flying?
 * Mit einem Boot. | A boat.
 * Ich habe jemanden für Sie in der Leitung. | I've got someone on the line for you. -> line
 * Mit der Zeit. Ihnen läuft sie auch davon. | Against the clock. So are you. -> clock
 vane: Einem Boot. | A boat.
-~: Er schreibt das auf. Er glaubt es sogar. | He writes it down. He actually believes it.
+~: Er schreibt das auf. Er glaubt es sogar. | He writes it down. He actually believes it. <<does vane write>>
 -> line
 @clock
 vane: Siebzehn Minuten, bevor ich den Stab zusammenrufe. Reden Sie. | Seventeen minutes before I call my staff together. Talk.
 @line
 mira^: Kommodore. Hier ist Sen. | Commodore. This is Sen.
-~: Er knöpft die Jacke zu. Sie war schon zu. | He buttons his jacket. It was already buttoned.
+~: Er knöpft die Jacke zu. Sie war schon zu. | He buttons his jacket. It was already buttoned. <<does mira straighten>>
 vane: Lieutenant. Ich habe Sie als vermisst gemeldet. Ich habe Ihrer Mutter geschrieben. | Lieutenant. I listed you as missing. I wrote to your mother.
 mira^: Dann müssen Sie ihr noch einmal schreiben, Sir. | Then you'll have to write to her again, sir.
 vane: Ja. | Yes.
-~: Es dauert einen Moment, bis er weiterredet. | It takes him a moment to go on.
+~: Es dauert einen Moment, bis er weiterredet. | It takes him a moment to go on. <<does vane still>>
 vane: Sehr gern. | With great pleasure.
 [m7.boats>=3] vane: Ihre Boote liegen bei mir längsseits. Es gibt Suppe, offenbar bringen sie eigene mit. Mit diesem Gespräch hat das nichts zu tun. | Your boats are alongside. They're being given soup, although it seems they've brought their own. That has nothing to do with this conversation.
 [m7.boats<3] vane: Was von Ihren Booten durchgekommen ist, liegt bei mir längsseits. Es gibt Suppe. Auf das, was umgekehrt ist, wird nicht geschossen. Mit diesem Gespräch hat das nichts zu tun. | Such of your boats as got through are alongside. They're being given soup. Whatever turned back will not be fired on. That has nothing to do with this conversation.
@@ -130,13 +130,13 @@ vane: Vierhundert, sagt meine Karte. | Four hundred, according to my chart.
 mira^: Neunhundertvier. Seite eins, erste Zeile, in jedem Bericht. Heute Morgen lässt Oswin Teel seine Eier anbrennen. Das steht nicht drin. Das hätte drinstehen sollen. | Nine hundred and four. Page one, line one, in every report. This morning Oswin Teel is burning his eggs. That isn't in there. It should have been.
 vane: Ich habe keinen Bericht bekommen, Lieutenant. | I didn't receive any reports, Lieutenant.
 mira^: Ich weiß, Sir. Deshalb lese ich ihn vor. <<add m7.case 1; set m7.said.mira>> | I know, sir. That's why I'm reading it out.
-~: Er lässt sie ausreden. Es ist ein langer Bericht. | He lets her finish. It's a long report.
+~: Er lässt sie ausreden. Es ist ein langer Bericht. | He lets her finish. It's a long report. <<does vane still>>
 -> case
 @codes
 vane: Stroud wechselt sie täglich. | Stroud changes them daily.
 * Stroud wechselt gar nichts mehr. | Stroud isn't changing anything any more.
 * Sein Tor hat heute Morgen „Sie sind spät dran“ gesagt. | His gate told us this morning we were running late.
-~: Du liest ihm die ersten sechs Zeichen vor. Hinter ihm steht jemand auf und läuft. | You read him the first six characters. Behind him somebody gets up and starts running.
+~: Du liest ihm die ersten sechs Zeichen vor. Hinter ihm steht jemand auf und läuft. | You read him the first six characters. Behind him somebody gets up and starts running. <<does vane look@away>>
 vane: Man muss keine Tür verbrennen, die man aufschließen kann. <<add m7.case 1; set m7.said.codes>> | One needn't burn down a door one can unlock.
 -> case
 @log
@@ -147,12 +147,12 @@ vane: Sie braucht alle. | She needs all of them.
 vane: Dann läuft meine Uhr falsch. Nicht viel. Aber falsch. <<add m7.case 1; set m7.said.log>> | Then my clock is wrong. Not by much. But wrong.
 -> case
 @one
-~: Er sieht dich an, zum ersten Mal, nicht das Schiff. | For the first time he looks at you, not at the ship.
+~: Er sieht dich an, zum ersten Mal, nicht das Schiff. | For the first time he looks at you, not at the ship. <<does vane look@you>>
 vane: Dann läuft meine Uhr falsch. Ich bitte um Entschuldigung. <<add m7.case 1; set m7.said.log>> | Then my clock is wrong. I apologise.
 -> case
 @back
-[c2.prisoners>=3] ~: Du nennst ihm Namen. Leute aus der Zollfeste, die wieder zu Hause schlafen. Beim dritten legt er den Stift hin. | You give him names. People from the Customs Fort who are sleeping at home again. At the third he puts down his pen.
-[c2.prisoners<3] ~: Du nennst ihm einen Namen. Jemand aus der Zollfeste, der wieder zu Hause schläft. Er legt den Stift hin. | You give him a name. Somebody from the Customs Fort who's sleeping at home again. He puts down his pen.
+[c2.prisoners>=3] ~: Du nennst ihm Namen. Leute aus der Zollfeste, die wieder zu Hause schlafen. Beim dritten legt er den Stift hin. | You give him names. People from the Customs Fort who are sleeping at home again. At the third he puts down his pen. <<does vane write*1.8, putdown:pen>>
+[c2.prisoners<3] ~: Du nennst ihm einen Namen. Jemand aus der Zollfeste, der wieder zu Hause schläft. Er legt den Stift hin. | You give him a name. Somebody from the Customs Fort who's sleeping at home again. He puts down his pen. <<does vane write*1.8, putdown:pen>>
 vane: Den habe ich beerdigt. Ohne Sarg. Ich habe eine Rede gehalten. | I buried that one. Without a coffin. I gave a speech.
 * War sie gut? | Was it any good?
 * Er lässt grüßen. | He sends his regards. -> regards
@@ -166,7 +166,7 @@ vane: ... Das tut er nicht. Aber danke. <<add m7.case 1; set m7.said.back>> | ..
 vane: Ja. Das ist genau der Blick, den ich habe. | Yes. That is precisely the view I have.
 -> case
 @once
-~: Er nimmt etwas vom Tisch, sieht es an und legt es wieder hin. Man sieht nicht, was. | He picks something up off the table, looks at it and puts it back. You can't see what it is.
+~: Er nimmt etwas vom Tisch, sieht es an und legt es wieder hin. Man sieht nicht, was. | He picks something up off the table, looks at it and puts it back. You can't see what it is. <<does vane pickup:pen*1.6, look@hands>>
 vane: Doch. Letzten Winter. Hier. Jemand bat mich um eine Nacht. Mit guten Gründen, mit besseren als Ihren. | I have. Last winter. Here. Somebody asked me for one night. With good reasons, better ones than yours.
 vane: Die „Zuversicht“. Die „Langer Atem“. Die „Grete Holm“. Sie sind heute Morgen durch sie hindurchgeflogen. | The "Confidence". The "Long Breath". The "Grete Holm". You flew through them this morning.
 * Es tut mir leid. | I'm sorry.
@@ -185,16 +185,16 @@ vane: Also. Was wollen Sie von mir? | So. What do you want from me?
 @wait
 [m7.case>=2] -> yes
 vane: Nein. | No.
-~: Er sagt es, wie man eine Tür zumacht, hinter der jemand schläft. | He says it the way you close a door behind which somebody is sleeping.
+~: Er sagt es, wie man eine Tür zumacht, hinter der jemand schläft. | He says it the way you close a door behind which somebody is sleeping. <<does vane look@down>>
 vane: Es war gut. Es war nicht genug. Was noch? | It was good. It wasn't enough. What else?
 * Dann schießen Sie auf ihre Station. Nicht auf den Graben. | Then fire on her station. Not on the Trench. -> station
 * Dann nichts. Ich handle nicht um neunhundert Leute. | Then nothing. I don't haggle over nine hundred people. -> refuse
 @yes
-~: Er sieht zur Seite. Irgendwo dort hängt eine Uhr. | He looks to one side. Somewhere over there is a clock.
+~: Er sieht zur Seite. Irgendwo dort hängt eine Uhr. | He looks to one side. Somewhere over there is a clock. <<does vane look@aside>>
 vane: Morgen. Zwölf Uhr. Nicht dreizehn Uhr, nicht „gleich“. | Tomorrow. Twelve o'clock. Not thirteen hundred, not "in a minute".
 mira^: Hätte ich das bitte schriftlich, Sir? | Might I have that in writing, sir?
 vane: ... Ich habe Sie zu gut ausgebildet. <<set c2.fleet.wait>> | ... I trained you too well.
-~: Er schreibt. Man hört die Feder. Dann hält er das Blatt hoch, damit du es sehen kannst. Seine Schrift ist sehr klein. | He writes. You can hear the pen. Then he holds up the sheet for you to see. His handwriting is very small.
+~: Er schreibt. Man hört die Feder. Dann hält er das Blatt hoch, damit du es sehen kannst. Seine Schrift ist sehr klein. | He writes. You can hear the pen. Then he holds up the sheet for you to see. His handwriting is very small. <<does vane write*2.6, showpage:paper>>
 vane: Bringen Sie mir einen Grund, das hier nicht zu bereuen. | Bring me a reason not to regret this.
 -> flicker
 @station
@@ -215,12 +215,12 @@ vane: Ich schreibe es auf. | I'll write that down.
 -> flicker
 @refuse
 vane: Dann um zwölf. | Twelve o'clock, then.
-~: Er ist nicht wütend. Das wäre leichter. | He isn't angry. That would be easier.
+~: Er ist nicht wütend. Das wäre leichter. | He isn't angry. That would be easier. <<does vane still>>
 mira^: Sir. Ich lege mein Patent nieder. | Sir. I resign my commission.
 vane: Lieutenant. | Lieutenant.
 mira^: Nein, Sir. Das ist es ja gerade. <<set c2.fleet.refuse; set c2.mira.left>> | No, sir. That's rather the point.
 ~: Etwas Kleines fällt sehr weit herunter. Man hört, dass es nicht ins Wasser fällt. | Something small falls a very long way. You can hear that it doesn't land in water.
 vane: ... Mittag bleibt Mittag. | ... Noon is still noon.
 @flicker
-~: Er sagt noch etwas. Du siehst, wie sein Mund sich bewegt. | He says something else. You can see his mouth moving.
+~: Er sagt noch etwas. Du siehst, wie sein Mund sich bewegt. | He says something else. You can see his mouth moving. <<does vane explain>>
 ~: Der Kanal ist frei, seit heute Morgen. Für alle. | The channel's been clear since this morning. For everybody.

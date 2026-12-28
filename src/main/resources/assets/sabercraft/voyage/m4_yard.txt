@@ -22,7 +22,7 @@ elin: Fünfhundert. <<do m4.child>> | Five hundred.
 stroud: Dann muss ich vorsichtig sein. Das kann ich nicht besonders gut. | Then I'll have to be careful. I'm not very good at that.
 elin: Ich geh schon. Er sagt es nicht böse. <<do m4.child>> | I'll go. He doesn't mean it in a bad way.
 @man
-~: Er wartet, bis die Tür zu ist. Dann erst nimmt er den Hammer von der Schulter. | He waits until the door has closed. Only then does he take the hammer off his shoulder.
+~: Er wartet, bis die Tür zu ist. Dann erst nimmt er den Hammer von der Schulter. | He waits until the door has closed. Only then does he take the hammer off his shoulder. <<does stroud look@behind*1.6, crouch>>
 [m4.stroud.met] stroud: Fünf Minuten, habe ich gesagt. | I said five minutes.
 stroud: Wie heißen Sie? | What's your name?
 * {player}. | {player}.
@@ -34,24 +34,24 @@ stroud: Varrik Stroud. Man soll wissen, mit wem man es zu tun hatte. | Varrik St
 stroud: Wenn ich Sie gehen lasse, steht morgen ein anderer hier. Einer, der nicht heizt. | If I let you go, there'll be somebody else standing here tomorrow. Somebody who doesn't heat the guardroom.
 -> fight
 @nine
-~: Er sieht einen Moment lang aus, als hätte ihn jemand beim Namen gerufen. | For a moment he looks as if somebody had called him by his first name.
+~: Er sieht einen Moment lang aus, als hätte ihn jemand beim Namen gerufen. | For a moment he looks as if somebody had called him by his first name. <<does stroud startle>>
 stroud: Zehn. Das zehnte liegt noch auf dem Tisch. | Ten. The tenth is still on the desk.
 * Dann schicken Sie es ab. | Then send it.
 * Warum gehen Sie nicht einfach? | Why don't you just leave?
 stroud: Morgen. | Tomorrow.
 stroud: Truppler, Sie halten sich raus. Alle. Das hier mache ich selbst. <<set m4.alone>> | Troopers, you stay out of this. All of you. I'll do this one myself.
 @fight
-~: Er klappt das Visier nicht herunter. <<set m4.stroud.talked>> | He doesn't lower his visor.
+~: Er klappt das Visier nicht herunter. <<set m4.stroud.talked; does stroud still>> | He doesn't lower his visor.
 
 == m4.after
 stroud: Gut. Das war's. | All right. That's that.
-~: Der Hammer liegt, wo er hingefallen ist. Er sieht ihn an wie jemanden, mit dem er lange zusammengewohnt hat. | The hammer lies where it fell. He looks at it like somebody he's lived with for a long time.
+~: Der Hammer liegt, wo er hingefallen ist. Er sieht ihn an wie jemanden, mit dem er lange zusammengewohnt hat. | The hammer lies where it fell. He looks at it like somebody he's lived with for a long time. <<does stroud look@down>>
 stroud: Der Transport kommt nicht morgen. Er kommt heute, mit zwei Kompanien. Ich habe ihn gerufen, als die Sirene ging. | The transport isn't coming tomorrow. It's coming tonight, with two companies. I called it when the siren went.
 stroud: Das war meine Arbeit. Jetzt ist es nicht mehr meine Arbeit. Deshalb sage ich es Ihnen. | That was my job. It isn't my job any more. That's why I'm telling you.
 * Kommen Sie mit. | Come with us. -> come
 * Danke. | Thank you. -> thanks
 * (Ihm die Hand hinhalten.) | (Hold out your hand.)
-~: Er nimmt sie nicht, um aufzustehen. Er drückt sie nur. | He doesn't take it to get up. He just shakes it.
+~: Er nimmt sie nicht, um aufzustehen. Er drückt sie nur. | He doesn't take it to get up. He just shakes it. <<does stroud shakehead>>
 -> go
 @come
 stroud: Einer muss hier sitzen, wenn sie fragen. Sonst fragen sie die Jungs. | Somebody has to be sitting here when they ask. Otherwise they'll ask the boys.
@@ -61,7 +61,7 @@ stroud: Bedanken Sie sich nicht. Laufen Sie. | Don't thank me. Run.
 @go
 [m4.alone] stroud: Und das zehnte Gesuch: Es ist abgeschickt. So kann man es auch sehen. | And the tenth request: consider it sent. That's one way of looking at it.
 stroud: Die Kleine zählt nicht, weil sie Angst hat. Ich dachte das zuerst auch. Sie passt auf uns auf. | The little one doesn't count because she's scared. I thought so too, at first. She's keeping an eye on us.
-~: Er salutiert. Im Knien. Es sieht trotzdem richtig aus. <<set m4.after>> | He salutes. On his knees. It looks right all the same.
+~: Er salutiert. Im Knien. Es sieht trotzdem richtig aus. <<set m4.after; does stroud salute>> | He salutes. On his knees. It looks right all the same.
 
 # --- The gate ---
 $m4.gate.1 = Vierhundertzwölf. Ich war noch nicht fertig. | Four hundred and twelve. I wasn't finished yet.
@@ -117,7 +117,7 @@ $m4.run.tamsin = Ich hab das Tor im Visier. Lauft. | I've got the gate in my sig
 $m4.run.kestrel = Sechzig Meter noch. Lauft einfach. | Sixty metres to go. Just run.
 
 == m4.kestrel.takes
-~: Kestrel sitzt auf einem Speeder, der nicht ihr gehört. Sie sieht Hale an. Hale sieht den freien Platz an. | Kestrel is sitting on a speeder that isn't hers. She looks at Hale. Hale looks at the empty seat.
+~: Kestrel sitzt auf einem Speeder, der nicht ihr gehört. Sie sieht Hale an. Hale sieht den freien Platz an. | Kestrel is sitting on a speeder that isn't hers. She looks at Hale. Hale looks at the empty seat. <<does kestrel look@hale; does hale look@down>>
 kestrel: Ich hab mir das anders vorgestellt. | I'd pictured this differently.
 hale: Ich mir auch. | So had I.
 kestrel: In meiner Version hast du auch geblutet. Aber es war mir egal. | You were bleeding in my version, too. But I didn't mind.

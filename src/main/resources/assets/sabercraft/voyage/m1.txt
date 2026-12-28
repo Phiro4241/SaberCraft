@@ -26,7 +26,7 @@ kestrel: Zahlen. Bis neun. Dann warst du still, als hätte jemand das Licht ausg
 kestrel: Ich war elf Monate Spionin. Ich höre auch zu, wenn ich nicht will. | I was a spy for eleven months. I listen even when I don't want to.
 kestrel: Du hast gezählt. Bis neun. | You were counting. Up to nine.
 @tracker
-~: Auf dem Tisch liegt der Peilsender aus dem Zerstörer, in dreißig Einzelteilen. Jedes Teil ist beschriftet. | The tracker from the destroyer lies on the desk in thirty pieces. Every piece has a label.
+~: Auf dem Tisch liegt der Peilsender aus dem Zerstörer, in dreißig Einzelteilen. Jedes Teil ist beschriftet. | The tracker from the destroyer lies on the desk in thirty pieces. Every piece has a label. <<does kestrel present@down>>
 kestrel: Wir dachten, das Ding sucht Menschen. Tut es nicht. Es sucht einen Ton. | We thought this thing looks for people. It doesn't. It looks for a note.
 * Einen Ton? | A note?
 * Kristalle singen nicht. | Crystals don't sing. -> sing
@@ -36,7 +36,7 @@ kestrel: Hör selbst. Das hier bist du. <<sound voyage.tone_near>> | Listen. Thi
 kestrel: Deiner schon. Das hier bist du. <<sound voyage.tone_near>> | Yours does. This one is you.
 @second
 kestrel: Und das hier ist nicht von dir. <<sound voyage.tone_far>> | And this one isn't.
-~: Derselbe Ton. Tiefer im Raum, älter, wie durch Wasser. | The same note. Further away, older, as if through water.
+~: Derselbe Ton. Tiefer im Raum, älter, wie durch Wasser. | The same note. Further away, older, as if through water. <<does kestrel hark>>
 * Woher kommt er? | Where does it come from?
 kestrel: Osmara. Ein Planet, dem vor zweiundzwanzig Jahren das Meer abhandengekommen ist. In einer Nacht. | Osmara. A planet that lost its ocean twenty-two years ago. In one night.
 kestrel: Dass man ein Meer verlieren kann, wusste ich auch nicht. | I didn't know you could lose an ocean either.
@@ -58,7 +58,7 @@ mira: Du siehst furchtbar aus. Setz dich. | You look awful. Sit down.
 mira: Drei Tage. So lange dürfen wir uns auf Osmara umsehen. Danach entscheiden andere. | Three days. That's how long we may look around on Osmara. After that, others decide.
 * Worüber entscheiden sie? | Decide what?
 * Drei Tage sind viel für die Flotte. | Three days is a lot, for the fleet. -> much
-~: Sie räumt drei Datenchips in eine gerade Reihe. Sie lagen schon gerade. | She arranges three data chips in a straight row. They were straight before.
+~: Sie räumt drei Datenchips in eine gerade Reihe. Sie lagen schon gerade. | She arranges three data chips in a straight row. They were straight before. <<does mira arrange>>
 mira: Über das Übliche. | The usual.
 -> close
 @nice
@@ -66,7 +66,7 @@ mira: Ich bin nett. Wäre ich ehrlich, hättest du jetzt einen Spiegel. | I am b
 -> fleet
 @much
 mira: Ja. Das habe ich auch gedacht. | Yes. I thought so too.
-~: Sie sagt es zu den Datenchips. | She says it to the data chips.
+~: Sie sagt es zu den Datenchips. | She says it to the data chips. <<does mira look@down>>
 @close
 mira: Wir gehen hin, wir finden die Quelle, wir gehen wieder. Keine Helden. Von denen habe ich genug Briefe geschrieben. <<set m1.mira>> | We go there, we find the source, we leave. No heroes. I've written enough letters about those.
 -> END
@@ -111,19 +111,19 @@ tamsin: Du hast die Tür aufgemacht, {player}. Du hättest auch weitergehen kön
 tamsin: Der Kaffee ist hinter dem Verbandskasten. Du weißt es nicht von mir. | The coffee's behind the medkit. You didn't hear it from me.
 
 == m1.rorrak
-~: Rorrak hält eine Leitung in jeder Hand und eine dritte zwischen den Zähnen. | Rorrak has a cable in each hand and a third between his teeth.
+~: Rorrak hält eine Leitung in jeder Hand und eine dritte zwischen den Zähnen. | Rorrak has a cable in each hand and a third between his teeth. <<does rorrak work>>
 rorrak: Mrrf. | Mrrf.
 * Kann ich helfen? | Can I help?
 * Ich geh dann mal. | I'll just go.
-~: Er sieht dich an, dann die Leitung, dann wieder dich. Es ist ein freundliches Nein. | He looks at you, then at the cable, then at you again. It's a friendly no.
+~: Er sieht dich an, dann die Leitung, dann wieder dich. Es ist ein freundliches Nein. | He looks at you, then at the cable, then at you again. It's a friendly no. <<does rorrak look@you*1.1, look@hands*1.1, look@you*0.9, shakehead>>
 
 == m1.r2v7
 r2v7: Bwiip. Diiuu ... diiuu. | Bweep. Deeoo ... deeoo.
-~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | He plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where.
+~: Er spielt den Ton nach. Immer wieder dieselben fünf Töne. Du kennst sie. Du weißt nur nicht, woher. | He plays the note back. Then more of them, the same five over and over. You know them. You just don't know from where. <<does r2v7 chirp>>
 * Woher hast du das? | Where did you get that?
 * Hör auf. Bitte. | Stop it. Please. -> stop
 r2v7: Bwuup. | Bwoop.
-~: Sein Auge dreht sich zu dir. Von dir, soll das heißen. | His eye turns to you. Meaning: from you.
+~: Sein Auge dreht sich zu dir. Von dir, soll das heißen. | His eye turns to you. Meaning: from you. <<does r2v7 look@you>>
 -> END
 @stop
-~: Er hört auf. In deinem Kopf geht es weiter. | He stops. In your head it goes on.
+~: Er hört auf. In deinem Kopf geht es weiter. | He stops. In your head it goes on. <<does r2v7 still>>

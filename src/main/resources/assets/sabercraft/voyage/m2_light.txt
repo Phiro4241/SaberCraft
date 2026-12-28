@@ -21,7 +21,7 @@ $use.m2.chair = Den zweiten Stuhl ansehen | Look at the second chair
 $m2.top.1 = Du trittst links schwerer auf als rechts. | You tread harder on the left than on the right.
 
 == m2.wenna
-~: Sie hat sich nicht umgedreht. Sie fegt das Salz von den Steinen. Der Wind bringt es zurück. Sie fegt es noch einmal. | She hasn't turned round. She's sweeping the salt off the stones. The wind brings it back. She sweeps it again.
+~: Sie hat sich nicht umgedreht. Sie fegt das Salz von den Steinen. Der Wind bringt es zurück. Sie fegt es noch einmal. | She hasn't turned round. She's sweeping the salt off the stones. The wind brings it back. She sweeps it again. <<does wenna sweep:broom@away>>
 wenna: Und du bist die Treppe nicht gegangen. | And you didn't take the stairs.
 * Es gibt eine Treppe? | There are stairs?
 * Guten Tag. | Good afternoon. -> day
@@ -30,9 +30,9 @@ wenna: Es gab eine. | There were.
 @day
 wenna: Ist es einer? Von hier aus klingt er windig. | Is it a good one? From up here it sounds windy.
 @who
-~: Sie dreht sich um. Ihre Augen sind offen und sehen an dir vorbei, eine Handbreit über deine Schulter. Über beide läuft eine Narbe, sehr gerade. | She turns round. Her eyes are open and look past you, a hand's breadth over your shoulder. A scar runs across both of them, very straight.
+~: Sie dreht sich um. Ihre Augen sind offen und sehen an dir vorbei, eine Handbreit über deine Schulter. Über beide läuft eine Narbe, sehr gerade. | She turns round. Her eyes are open and look past you, a hand's breadth over your shoulder. A scar runs across both of them, very straight. <<does wenna look@past>>
 wenna: Diesen Schritt würde ich überall ... | That step I'd know any ...
-~: Sie klopft den Besen an der Mauer aus. Länger, als er es braucht. | She knocks the broom clean on the wall. For longer than it needs.
+~: Sie klopft den Besen an der Mauer aus. Länger, als er es braucht. | She knocks the broom clean on the wall. For longer than it needs. <<does wenna tamp:broom>>
 wenna: Solche Schritte, meine ich. Ganz allgemein. Leute, die etwas wollen. | Steps like that, I mean. In general. People who want something.
 * Oswin schickt mich. | Oswin sent me.
 * Ich will nur etwas fragen. | I only want to ask something. -> ask
@@ -51,16 +51,16 @@ $m2.thought.chair = Zwei Stühle. Auf dem einen ist das Polster durchgesessen. A
 
 # Tea.
 == m2.tea
-~: Sie hält einen Finger in die Tasse und gießt, bis es heiß wird. Sie verschüttet keinen Tropfen. <<sound voyage.tea_pour>> | She holds a finger in the cup and pours until it gets hot. She doesn't spill a drop.
+~: Sie hält einen Finger in die Tasse und gießt, bis es heiß wird. Sie verschüttet keinen Tropfen. <<sound voyage.tea_pour; does wenna pour:kettle>> | She holds a finger in the cup and pours until it gets hot. She doesn't spill a drop.
 [m2.tea] -> packet
 wenna: Trink. | Drink.
 -> sip
 @packet
-~: Das Päckchen in deiner Jacke raschelt. Sie hebt den Kopf. | The packet in your jacket rustles. She lifts her head.
+~: Das Päckchen in deiner Jacke raschelt. Sie hebt den Kopf. | The packet in your jacket rustles. She lifts her head. <<does wenna hark>>
 * (Das Päckchen auf den Tisch legen.) | (Put the packet on the table.) -> give
 * (Trinken.) | (Drink.) -> sip
 @give
-~: Sie zieht es zu sich heran, ohne zu fragen, was es ist. Sie riecht daran. Lange. | She pulls it towards her without asking what it is. She smells it. For a long time.
+~: Sie zieht es zu sich heran, ohne zu fragen, was es ist. Sie riecht daran. Lange. | She pulls it towards her without asking what it is. She smells it. For a long time. <<does wenna smell:packet>>
 wenna: Das ist der gute. Und du weißt natürlich nicht, von wem. | That's the good one. And of course you don't know who it's from.
 * Keine Ahnung. | No idea.
 * Ich habe es versprochen. | I promised. -> promised
@@ -74,7 +74,7 @@ wenna: Dann halt es. <<set m2.tea.given; resonance 1>> | Then keep it.
 * Er ist furchtbar. | It's terrible. -> honest
 * Ich hatte schon schlimmeren. | I've had worse. -> worse
 * (Austrinken.) | (Finish it.)
-~: Sie hört dir beim Schlucken zu. | She listens to you swallow.
+~: Sie hört dir beim Schlucken zu. | She listens to you swallow. <<does wenna hark>>
 wenna: Tapfer. Dumm, aber tapfer. Das war kein Kompliment. <<set m2.tea.drunk>> | Brave. Stupid, but brave. That wasn't a compliment.
 -> knee
 @worse
@@ -87,11 +87,11 @@ wenna: Dann stimmt es also, dass sie dort gar nichts können. | Then it's true t
 wenna: Gut. Dann können wir reden. Die Höflichen kommen meistens nicht bis hier herauf. | Good. Then we can talk. The polite ones don't usually make it up here.
 @knee
 wenna: Streck das Bein aus. Die Narbe am Knie zieht, wenn der Wind auf West dreht. | Stretch your leg. That scar on your knee aches when the wind goes round to the west.
-~: Du hast nichts von einer Narbe gesagt. | You haven't said anything about a scar.
+~: Du hast nichts von einer Narbe gesagt. | You haven't said anything about a scar. <<does wenna still>>
 * Woher wissen Sie das? | How do you know that?
 * (Das Bein ausstrecken.) | (Stretch your leg.) -> leg
 wenna: Du gehst so. | It's the way you walk.
-~: Es ist eine gute Antwort. Sie kommt nur ein wenig schnell. | It's a good answer. It just comes a little quickly.
+~: Es ist eine gute Antwort. Sie kommt nur ein wenig schnell. | It's a good answer. It just comes a little quickly. <<does wenna still>>
 -> what
 @leg
 ~: Es hilft. | It helps.
@@ -104,19 +104,19 @@ wenna: Und jetzt sag mir, was du hörst. Nicht, was du denkst. Was du hörst. | 
 wenna: Den hört jeder. Noch einmal. | Anyone can hear that. Again.
 -> again
 @spoon
-~: Der Löffel hält an. | The spoon stops.
+~: Der Löffel hält an. | The spoon stops. <<does wenna still:spoon>>
 wenna: Und jetzt? | And now?
 @again
-~: Du hörst den Ofen. Ein Seil an einem Haken. Darunter, viel tiefer, als der Felsen lang ist, etwas, das nicht aufhört. | You hear the stove. A rope on a hook. Beneath that, much deeper than the rock is tall, something that doesn't stop.
+~: Du hörst den Ofen. Ein Seil an einem Haken. Darunter, viel tiefer, als der Felsen lang ist, etwas, das nicht aufhört. | You hear the stove. A rope on a hook. Beneath that, much deeper than the rock is tall, something that doesn't stop. <<does wenna hark>>
 * Es summt. | There's a humming.
 @hum
 wenna: Seit wann hörst du das? | Since when have you heard it?
 * Seit gestern. | Since yesterday.
 * Schon immer, glaube ich. | Always, I think. -> always
-~: Sie rührt weiter, in einer leeren Tasse. | She goes on stirring, in an empty cup.
+~: Sie rührt weiter, in einer leeren Tasse. | She goes on stirring, in an empty cup. <<does wenna stir:spoon>>
 -> song
 @always
-~: Sie legt den Löffel hin. Sie braucht zwei Versuche, um die Untertasse zu finden. <<set m2.always>> | She puts the spoon down. It takes her two tries to find the saucer.
+~: Sie legt den Löffel hin. Sie braucht zwei Versuche, um die Untertasse zu finden. <<set m2.always; does wenna putdown:spoon>> | She puts the spoon down. It takes her two tries to find the saucer.
 @song
 wenna: Frag schon. | Go on, ask.
 * Im Ort sagt man, Sie wissen etwas über ein Lied. | In town they say you know something about a song.
@@ -132,7 +132,7 @@ wenna: Neun Fenster zur Seeseite, und immer war eins davon offen. Es hat gezogen
 wenna: Man hat dort Tee bekommen. Besseren. | One used to be given tea there. Better tea.
 @children
 wenna: Das frage ich mich jeden Abend. | I ask myself that every evening.
-~: Der Wind drückt gegen die Tür, und einen Moment lang hört sie nur auf ihn. | The wind leans on the door, and for a moment she listens to nothing else.
+~: Der Wind drückt gegen die Tür, und einen Moment lang hört sie nur auf ihn. | The wind leans on the door, and for a moment she listens to nothing else. <<does wenna hark>>
 wenna: Ich antworte nicht gern im Sitzen. Kannst du mit einem Schraubenschlüssel umgehen? | I don't like answering questions sitting down. Do you know which end of a spanner is which?
 * Wofür? | What for?
 * Halbwegs. | More or less.
@@ -161,7 +161,7 @@ $m2.light.1 = Da. | There.
 $m2.light.2 = Da bist du ja. | There you are.
 
 == m2.lens.done
-~: Sie hält beide Hände in den Strahl, als wäre er Wasser. Ihre Augen stehen offen darin und blinzeln nicht. | She's holding both hands in the beam as if it were water. Her eyes are open in it and don't blink.
+~: Sie hält beide Hände in den Strahl, als wäre er Wasser. Ihre Augen stehen offen darin und blinzeln nicht. | She's holding both hands in the beam as if it were water. Her eyes are open in it and don't blink. <<does wenna bask>>
 wenna: Und? Wie sieht es aus? | Well? What does it look like?
 * Hell. | Bright. -> bright
 * Es fällt bis nach ganz unten. Im Licht tanzt Staub. | It falls right to the bottom. There's dust dancing in it. -> dust
@@ -173,7 +173,7 @@ wenna: Hell. Und wie ist das Meer so? Nass? | Bright. And what's the sea like? W
 wenna: Weiter. | Go on.
 * Unten auf dem Boden ist eine Stelle ganz blank. Da hat oft jemand gestanden. | There's a spot on the floor down there that's worn smooth. Somebody used to stand there a lot.
 * Auf der Treppe liegt ein Strich aus Licht, auf jeder Stufe einer. | There's a line of light on the stairs, one on every step.
-~: Sie nickt, sehr langsam, wie jemand, der eine Rechnung nachprüft. <<set m2.told>> | She nods, very slowly, like somebody checking a sum.
+~: Sie nickt, sehr langsam, wie jemand, der eine Rechnung nachprüft. <<set m2.told; does wenna nod>> | She nods, very slowly, like somebody checking a sum.
 wenna: Danke. Die meisten sagen „hell“. | Thank you. Most people say "bright".
 -> end
 @lamp
@@ -213,7 +213,7 @@ $m2.echo.4 = Ich habe gesagt: bevor sie ausgeht. | I said: before it goes out.
 $m2.echo.5 = Dann flieg. Ins Salz. Sollen sie im Salz suchen. | Go, then. Into the salt. Let them look in the salt.
 
 == m2.after
-~: Wenna steht in der Tür, mit dem Rücken zur Galerie. Sie hat sich nicht bewegt. | Wenna is standing in the doorway with her back to the gallery. She hasn't moved.
+~: Wenna steht in der Tür, mit dem Rücken zur Galerie. Sie hat sich nicht bewegt. | Wenna is standing in the doorway with her back to the gallery. She hasn't moved. <<does wenna still@away>>
 wenna: Hat sie sich umgedreht? | Did she turn round?
 * Nein. | No.
 * Ihr Gesicht habe ich nicht gesehen. | I didn't see her face. -> face
@@ -232,7 +232,7 @@ wenna: Nein. | No.
 * Wer war sie? | Who was she?
 @was
 wenna: Jemand, der zu viel versprochen hat. | Somebody who promised too much.
-~: Du wartest. Es kommt nichts mehr. | You wait. Nothing more comes.
+~: Du wartest. Es kommt nichts mehr. | You wait. Nothing more comes. <<does wenna still>>
 * Das Schiff ist nach Süden geflogen. Ins Salz. | The ship went south. Into the salt.
 wenna: Da liegt es noch. Es heißt „Zweites Versprechen“. Frag mich nicht, wer sich solche Namen ausdenkt. | It's still there. It's called the "Second Promise". Don't ask me who comes up with names like that.
 wenna: Fahr hin. Und sieh es dir an. Richtig. Nicht so, wie sie es sich hier ansehen. | Go there. And look at it. Properly. Not the way they look at it here.
@@ -244,7 +244,7 @@ wenna: Und wer fegt dann hier? | And who'd do the sweeping?
 [m2.told] wenna: Weil du „Staub“ gesagt hast und nicht „hell“. | Because you said "dust" and not "bright".
 [!m2.told] wenna: Weil du gefragt hast. Die anderen stellen Öl hin und laufen. | Because you asked. The others put down their oil and run.
 @name
-~: Sie hält dir die Tür auf. Du gehst noch nicht. | She holds the door for you. You don't go yet.
+~: Sie hält dir die Tür auf. Du gehst noch nicht. | She holds the door for you. You don't go yet. <<does wenna present>>
 * Sie haben mich nicht nach meinem Namen gefragt. | You haven't asked me my name.
 * Danke für den Tee. | Thank you for the tea. -> tea
 ~: Einen Moment lang ist der Wind das Einzige, was etwas sagt. | For a moment the wind is the only one saying anything.
@@ -264,13 +264,13 @@ wenna: Es gibt einen Korb. <<set m2.after>> | There's a basket.
 
 == m2.wenna.leave
 wenna: Nimm das hier mit. Für deine Lampe. Sie rußt, ich rieche es bis hierher. | Take this with you. For your lamp. It's sooting, I can smell it from here.
-~: Ein Docht, von Hand geflochten, sehr eng. So etwas dauert einen ganzen Abend. <<set up.lamp; set m2.wick>> | A wick, plaited by hand, very tight. That sort of thing takes a whole evening.
+~: Ein Docht, von Hand geflochten, sehr eng. So etwas dauert einen ganzen Abend. <<set up.lamp; set m2.wick; does wenna give:wick>> | A wick, plaited by hand, very tight. That sort of thing takes a whole evening.
 * Danke, Wenna. | Thank you, Wenna.
 * Ich komme wieder. | I'll be back. -> back
 wenna: Schulter an die Tür. Von außen klemmt sie auch. | Shoulder to the door. It sticks from the outside too.
 -> END
 @back
-~: Sie steht schon mit der Hand an der Klinke. Die Hand schließt sich. | She already has her hand on the latch. The hand closes.
+~: Sie steht schon mit der Hand an der Klinke. Die Hand schließt sich. | She already has her hand on the latch. The hand closes. <<does wenna rail>>
 wenna: Das sagen sie. <<set m2.back.promised>> | That's what they say.
 
 # Only for those who stay and listen.

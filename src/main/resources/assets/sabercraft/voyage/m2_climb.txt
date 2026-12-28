@@ -42,7 +42,7 @@ hanne: Dann nimm das mit. Für das Licht. | Then take this along. For the light.
 @know
 hanne: Keiner kennt sie. Aber jede Woche stellt jemand etwas an den Felsen. Öl. Äpfel. Nie derselbe, und keiner war es. | Nobody knows her. But every week somebody leaves something at the rock. Oil. Apples. Never the same person, and nobody ever did it.
 @tea
-~: Sie gibt dir ein Päckchen in altem Papier. Es riecht nach Tee, und zwar nach gutem. | She gives you a packet wrapped in old paper. It smells of tea, and of good tea at that.
+~: Sie gibt dir ein Päckchen in altem Papier. Es riecht nach Tee, und zwar nach gutem. | She gives you a packet wrapped in old paper. It smells of tea, and of good tea at that. <<does hanne give:packet>>
 hanne: Sag nicht, von wem. <<set m2.tea; set met.hanne>> | Don't say who it's from.
 * Warum bringt ihr ihr Sachen, wenn ihr nicht über sie redet? | Why bring her things if you won't talk about her?
 * Versprochen. | Promise.

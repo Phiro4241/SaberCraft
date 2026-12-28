@@ -32,7 +32,7 @@ $m1.arrive.3 = Dann ist deine Karte älter als ich hübsch. | Then your chart is
 $m1.arrive.4 = Frachter auf Kurs drei-eins. Dieser Raum ist gesperrt. Kennung und Ladung. | Freighter on heading three-one. This space is closed. Identification and cargo.
 
 == m1.hail
-~: Dax sieht das Funkgerät an. Dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio. Then at you. Then he slides the microphone over.
+~: Dax sieht das Funkgerät an. Dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio. Then at you. Then he slides the microphone over. <<does dax look@front*1.3, look@you*1.2, slide>>
 dax: Du machst das. Dir glaubt man. | You do it. People believe you.
 control^: Frachter. Kennung und Ladung. Ich frage nur zweimal. | Freighter. Identification and cargo. I only ask twice.
 * Wir haben Salz geladen. | We're carrying salt. -> salt

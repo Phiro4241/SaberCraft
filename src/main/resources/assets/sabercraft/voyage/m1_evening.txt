@@ -18,7 +18,7 @@ $m1.eve.caro.calls = He, du da, mit dem Schlick an den Stiefeln. Kennst du ein L
 
 == m1.eve.bar
 [m1.eve.bar] -> again
-~: Marl stellt einen Teller vor dich hin, bevor du sitzt. Es ist sehr viel auf dem Teller. | Marl puts a plate down before you've sat down. There is a great deal on the plate.
+~: Marl stellt einen Teller vor dich hin, bevor du sitzt. Es ist sehr viel auf dem Teller. | Marl puts a plate down before you've sat down. There is a great deal on the plate. <<does marl putdown:plate>>
 marl: Du zahlst hier nicht. Heute nicht, morgen nicht. Frag nicht, sonst überlege ich es mir. | You don't pay here. Not tonight, not tomorrow. Don't ask, or I'll think about it.
 dax: Das gilt bestimmt für die ganze Mannsch... | I take it that goes for the whole cr...
 marl: Du schuldest mir vierhundert. | You owe me four hundred.
@@ -30,11 +30,11 @@ dax: Es war ein sehr schlechtes Schiff. | It was a very bad ship.
 marl: Es war MEIN sehr schlechtes Schiff. | It was MY very bad ship.
 -> end
 @sorry
-~: Es wird still zwischen den beiden. Marl wischt eine Stelle, die sauber ist. | It goes quiet between the two of them. Marl wipes a spot that is clean.
+~: Es wird still zwischen den beiden. Marl wischt eine Stelle, die sauber ist. | It goes quiet between the two of them. Marl wipes a spot that is clean. <<does marl wipe:rag>>
 marl: Wir waren zu dritt unterwegs, damals. Er ist gestartet, als ich noch auf der Rampe stand. | There were three of us, back then. He took off while I was still standing on the ramp.
 dax: Ich dachte, du bist drin. | I thought you were in.
 marl: Ich weiß, was du gedacht hast. Ich will hören, was du sagst. <<set m1.eve.sorry>> | I know what you thought. I want to hear what you say.
-~: Dax macht den Mund auf. Dann trinkt er. | Dax opens his mouth. Then he drinks.
+~: Dax macht den Mund auf. Dann trinkt er. | Dax opens his mouth. Then he drinks. <<does dax almost*1.4, sip:mug>>
 @end
 marl: Stimmt was nicht mit dem Essen? | Something wrong with the food?
 * Es waren acht Schläge heute. Nicht sieben. | There were eight strokes tonight. Not seven. -> eight
@@ -43,7 +43,7 @@ marl: Iss. Der Junge erzählt es sowieso so, als hättest du ihn allein aus dem 
 -> END
 @eight
 marl: Du hörst gut. | You've got good ears.
-~: Er sieht nicht zu dem alten Mann am Fenster hinüber. Er sieht so deutlich nicht hinüber, dass du es tust. | He doesn't look over at the old man by the window. He doesn't look so plainly that you do.
+~: Er sieht nicht zu dem alten Mann am Fenster hinüber. Er sieht so deutlich nicht hinüber, dass du es tust. | He doesn't look over at the old man by the window. He doesn't look so plainly that you do. <<does marl look@down>>
 marl: Der achte ist für jemand anderen. <<set m1.eve.bar; set m1.eighth>> | The eighth one's for somebody else.
 -> END
 @again
@@ -51,7 +51,7 @@ marl: Der Teller ist noch halb voll. Ich nehme das persönlich. | That plate's s
 
 == m1.eve.mira
 [m1.eve.mira] -> again
-~: Mira hat ein volles Glas vor sich und ein leeres daneben. Das leere hat sie verkehrt herum hingestellt. | Mira has a full glass in front of her and an empty one beside it. She has put the empty one upside down.
+~: Mira hat ein volles Glas vor sich und ein leeres daneben. Das leere hat sie verkehrt herum hingestellt. | Mira has a full glass in front of her and an empty one beside it. She has put the empty one upside down. <<does mira look@down>>
 * Kommt noch jemand? | Is somebody else coming?
 * (Hinsetzen.) | (Sit down.)
 mira: Alte Gewohnheit. Der Platz ist für die, die heute nicht dabei sind. | Old habit. It's for whoever isn't here tonight.
@@ -66,12 +66,12 @@ mira: Du bist da hinuntergegangen. Ohne zu fragen, ohne Funk, mit einer Laterne.
 * War das falsch? | Was that wrong?
 * Du hättest es auch getan. | You'd have done the same. -> too
 mira: Als Offizierin: ja. | Speaking as an officer: yes.
-~: Sie schiebt dir das volle Glas hin. | She pushes the full glass over to you.
+~: Sie schiebt dir das volle Glas hin. | She pushes the full glass over to you. <<does mira slide:mug>>
 mira: Trink aus, bevor ich wieder eine bin. <<set m1.eve.mira>> | Drink up before I'm one again.
 -> END
 @too
 mira: Ich hätte gefragt, wie viele Leute wir für ein Kind verlieren dürfen. Ich hätte die Zahl sogar gewusst. | I'd have asked how many people we're allowed to lose for one child. I'd even have known the number.
-~: Sie dreht das leere Glas eine Vierteldrehung weiter. | She turns the empty glass by a quarter.
+~: Sie dreht das leere Glas eine Vierteldrehung weiter. | She turns the empty glass by a quarter. <<does mira twist:mug>>
 mira: Schön, dass du sie nicht kennst. <<set m1.eve.mira>> | I'm glad you don't know it.
 -> END
 @again
@@ -80,15 +80,15 @@ mira: Geh schlafen, {player}. Einer von uns sollte. | Get some sleep, {player}. 
 == m1.eve.kestrel
 [m1.eve.kestrel] -> again
 kestrel: Setz dich so, dass du die Tür siehst. Nein. Die andere Tür. | Sit so you can see the door. No. The other door.
-~: Neben ihrem Teller liegt ein kleiner Empfänger. In die Tischkante ist ein Vogel geritzt, ganz frisch. | A small receiver lies beside her plate. There's a bird scratched into the edge of the table, brand new.
+~: Neben ihrem Teller liegt ein kleiner Empfänger. In die Tischkante ist ein Vogel geritzt, ganz frisch. | A small receiver lies beside her plate. There's a bird scratched into the edge of the table, brand new. <<does kestrel present@down>>
 * Schon etwas gehört? | Heard anything yet?
 * War der Vogel schon da? | Was that bird there before? -> bird
 kestrel: Alle Kanäle sind bei Flut tot. Rauschen. Aber es rauscht nicht zufällig. Hör mal. | Every channel is dead when the tide's in. Static. But it isn't random. Listen.
-~: Sie hält dir den Empfänger ans Ohr. Rauschen. Es geht auf und ab. Langsam. Als würde es atmen. | She holds the receiver to your ear. Static. It rises and falls. Slowly. As if it were breathing.
+~: Sie hält dir den Empfänger ans Ohr. Rauschen. Es geht auf und ab. Langsam. Als würde es atmen. | She holds the receiver to your ear. Static. It rises and falls. Slowly. As if it were breathing. <<does kestrel offer:comlink>>
 -> end
 @bird
 kestrel: Welcher Vogel? | What bird?
-~: Sie wischt Holzspäne vom Tisch. | She brushes wood shavings off the table.
+~: Sie wischt Holzspäne vom Tisch. | She brushes wood shavings off the table. <<does kestrel brush>>
 kestrel: Falls du mich mal suchst und ich nicht mehr da bin, wo ich sein sollte: Schau nach Vögeln. | If you're ever looking for me and I'm not where I should be: look for birds.
 @end
 kestrel: Ich habe den ganzen Abend gefragt, woher das kommt. Weißt du, was die Leute hier sagen? „Was für ein Ton?“ | I've been asking all evening where it comes from. Do you know what people here say? "What note?"
@@ -104,7 +104,7 @@ kestrel: Ich höre noch ein bisschen zu. Es ist wie Meer, nur ohne den Teil, der
 
 == m1.eve.bo
 [m1.eve.bo] -> again
-~: Ein breiter Mann knotet ein Netz, dessen Maschen so fein sind, dass man fast nicht hindurchsehen kann. | A broad man is knotting a net so fine you can hardly see through it.
+~: Ein breiter Mann knotet ein Netz, dessen Maschen so fein sind, dass man fast nicht hindurchsehen kann. | A broad man is knotting a net so fine you can hardly see through it. <<does bo work>>
 * Was fängt man damit? | What do you catch with that?
 * Die Maschen sind zu klein für Fische. | That mesh is too fine for fish.
 bo: Nebel. Zwölf Liter die Nacht, wenn er gut steht. Was glaubst du, was du da trinkst? | Fog. Twelve litres a night when it's thick. What do you think you're drinking?
@@ -113,7 +113,7 @@ bo: Und das andere fange ich nicht. Das fahre ich nur besuchen. | And the other 
 * Welches andere? | What other thing?
 * Lebt es noch viel da draußen? | Is there much alive out there?
 bo: Heute Nacht hast du die Kleinen gesehen. Die, die beißen. Die Großen beißen nicht. Die Großen singen. | You've seen the small ones tonight. The ones that bite. The big ones don't bite. The big ones sing.
-~: Er hält die Hand flach über den Tisch und lässt sie langsam über den Rand gleiten, sehr weit. Das Netz rutscht mit. | He holds his hand flat above the table and lets it glide slowly over the edge, a very long way. The net slides after it.
+~: Er hält die Hand flach über den Tisch und lässt sie langsam über den Rand gleiten, sehr weit. Das Netz rutscht mit. | He holds his hand flat above the table and lets it glide slowly over the edge, a very long way. The net slides after it. <<does bo glide>>
 bo: So einer ist einmal unter mir durch. Es hat bis zum Frühstück gedauert. <<set m1.eve.bo; set met.bo>> | One of them passed under me once. It took until breakfast.
 -> END
 @again
@@ -124,23 +124,23 @@ bo: Komm mal mit raus, wenn du nachts nichts vorhast. Und nichts gegen Stille. |
 pip: Du hast gerade die Stelle mit den zwei Köpfen verpasst. | You've just missed the bit with the two heads.
 * Es waren fünf. Mit je einem Kopf. | There were five. With one head each.
 * Zwei Köpfe, ja. Ich war dabei. | Two heads, yes. I was there. -> yes
-~: Sein Publikum besteht aus zwei Dockarbeitern, einem Droiden und einer Frau, die schläft. Alle drei Wachen sehen dich an. | His audience is two dockers, a droid and a woman who's asleep. The three who are awake look at you.
+~: Sein Publikum besteht aus zwei Dockarbeitern, einem Droiden und einer Frau, die schläft. Alle drei Wachen sehen dich an. | His audience is two dockers, a droid and a woman who's asleep. The three who are awake look at you. <<does pip look@you>>
 pip: Im Dunkeln zählt man anders. | You count differently in the dark.
 -> shell
 @yes
-~: Er strahlt. Dann beugt er sich zu dir. | He beams. Then he leans over to you.
+~: Er strahlt. Dann beugt er sich zu dir. | He beams. Then he leans over to you. <<does pip smile*1.2, leanin>>
 pip: Morgen sind es zwölf. Merk dir das, falls dich jemand fragt. <<set m1.pip.backed>> | Tomorrow it'll be twelve. Remember that, in case somebody asks.
 @shell
 [m1.pip.owed] pip: Und du schuldest mir noch was. Ich sag dir, wenn mir was einfällt. | And you still owe me. I'll tell you when I've thought of something.
 [m1.pip.sorry] pip: Marl hab ich gesagt, dass es meine Idee war. War's ja auch. Fast. | I told Marl it was my idea. It was, too. Nearly.
-~: Er hält dir die Muschel hin, ohne sie loszulassen. | He holds the shell out to you without letting go of it.
+~: Er hält dir die Muschel hin, ohne sie loszulassen. | He holds the shell out to you without letting go of it. <<does pip offer:shell>>
 * Hörst du dir die Muschel noch einmal an? | Will you listen to the shell again?
 * Zeigst du sie Marl? | Will you show Marl? -> marl
 pip: Schon dreimal. Sie wird jedes Mal ein bisschen trauriger. Ist das normal? <<set m1.eve.pip>> | Three times already. It gets a bit sadder every time. Is that normal?
 -> END
 @marl
 pip: Hab ich. Er hat sie ans Ohr gehalten und dann gesagt, sie ist leer. | I did. He held it to his ear and then he said it's empty.
-~: Er sieht zur Theke. | He looks over at the bar.
+~: Er sieht zur Theke. | He looks over at the bar. <<does pip look@town.cantina.marl>>
 pip: Marl lügt sonst nie. Er kann das gar nicht. <<set m1.eve.pip; set m1.marl.lied>> | Marl never lies. He's no good at it.
 -> END
 @again
@@ -148,7 +148,7 @@ pip: Psst. Gleich kommt die Stelle, wo ich dich rette. | Shh. I'm just getting t
 
 == m1.eve.hesk
 [m1.eve.hesk] -> again
-~: Vier Augen lesen vier verschiedene Zeilen. Eines davon liest dich. | Four eyes are reading four different lines. One of them is reading you.
+~: Vier Augen lesen vier verschiedene Zeilen. Eines davon liest dich. | Four eyes are reading four different lines. One of them is reading you. <<does hesk work>>
 hesk: Setz dich. Nicht so nah. Nicht so weit weg. Da. | Sit. Not that close. Not that far. There.
 hesk: Kopfgeld. Botengänge. Dinge, die jemand verloren hat und nicht nennen möchte. | Bounties. Errands. Things somebody has lost and would rather not name.
 * Steht mein Name auch auf so einer Liste? | Is my name on one of those lists? -> list
@@ -156,7 +156,7 @@ hesk: Kopfgeld. Botengänge. Dinge, die jemand verloren hat und nicht nennen mö
 hesk: Es ist sogar sehr ehrliche Arbeit. Nur die Leute sind es nicht. | It's very honest work. It's just the people who aren't.
 -> end
 @list
-~: Das vierte Auge blinzelt. Die anderen drei lesen weiter. | The fourth eye blinks. The other three keep reading.
+~: Das vierte Auge blinzelt. Die anderen drei lesen weiter. | The fourth eye blinks. The other three keep reading. <<does hesk look@you*2, work>>
 hesk: Es gibt eine Liste, die nicht an mir vorbeikommt, sondern über mir. Siebenundzwanzig Namen. Kein Preis dahinter. | There is one list that doesn't come across my table. It comes over my head. Twenty-seven names. No price beside them.
 hesk: Alles hat einen Preis. Wenn keiner dasteht, wird mir kalt. <<set m1.hesk.list>> | Everything has a price. When there isn't one, I get cold.
 @end
@@ -175,7 +175,7 @@ tamsin: Furchtbar. Ich nehme noch eine. | It's awful. I'm having another.
 @not
 tamsin: Nein. Ich sehe sie mir noch an. | No. I'm still looking at it.
 @end
-~: Sie nickt zum Fenster. Dahinter ist es weiß, und das Weiß bewegt sich. | She nods at the window. It's white behind it, and the white is moving.
+~: Sie nickt zum Fenster. Dahinter ist es weiß, und das Weiß bewegt sich. | She nods at the window. It's white behind it, and the white is moving. <<does tamsin nod@297.5/87.5/274>>
 tamsin: Als du da unten warst, habe ich die Sekunden gezählt. Dumme Angewohnheit. Nächstes Mal komme ich mit. | When you were down there I counted the seconds. Stupid habit. Next time I'm coming with you.
 * Wie viele waren es? | How many were there?
 * Abgemacht. | Deal. -> deal
@@ -189,32 +189,32 @@ tamsin: Drei Suppen. Sag Dax, es geht auf seine Rechnung. | Three soups. Tell Da
 
 == m1.eve.rorrak
 [m1.eve.rorrak] -> again
-~: Vor Rorrak stehen sieben leere Teller, ordentlich gestapelt. Der achte wird gerade leer. | There are seven empty plates in front of Rorrak, neatly stacked. The eighth is on its way.
+~: Vor Rorrak stehen sieben leere Teller, ordentlich gestapelt. Der achte wird gerade leer. | There are seven empty plates in front of Rorrak, neatly stacked. The eighth is on its way. <<does rorrak eat>>
 rorrak: Hrrm? | Hrrm?
 * Schmeckt es? | Is it good?
 * Tut mir leid wegen des Meeres. | I'm sorry about the sea. -> sea
-~: Er hält dir einen Löffel hin. Es ist kein Angebot, das man ablehnt. | He holds out a spoon to you. It isn't the kind of offer one refuses.
+~: Er hält dir einen Löffel hin. Es ist kein Angebot, das man ablehnt. | He holds out a spoon to you. It isn't the kind of offer one refuses. <<does rorrak offer:spoon>>
 -> end
 @sea
-~: Er hört auf zu kauen. Dann legt er eine Hand auf deine Schulter. Dein Stuhl knarrt. | He stops chewing. Then he puts a hand on your shoulder. Your chair creaks.
+~: Er hört auf zu kauen. Dann legt er eine Hand auf deine Schulter. Dein Stuhl knarrt. | He stops chewing. Then he puts a hand on your shoulder. Your chair creaks. <<does rorrak still*1, pat>>
 rorrak: Wrrruaah. | Wrrruaah.
-~: Er zeigt zum Fenster, auf den Nebel, und hebt die Schultern. Es ist nass, heißt das vielleicht. Es zählt. | He points at the window, at the fog, and lifts his shoulders. It's wet, he may be saying. It counts.
+~: Er zeigt zum Fenster, auf den Nebel, und hebt die Schultern. Es ist nass, heißt das vielleicht. Es zählt. | He points at the window, at the fog, and lifts his shoulders. It's wet, he may be saying. It counts. <<does rorrak point@297.5/87.5/274*1.8, shrug>>
 @end
-~: Irgendetwas in der Schüssel sieht dich an. Rorrak isst es, damit du es nicht musst. <<set m1.eve.rorrak>> | Something in the bowl is looking at you. Rorrak eats it so you won't have to.
+~: Irgendetwas in der Schüssel sieht dich an. Rorrak isst es, damit du es nicht musst. <<set m1.eve.rorrak; does rorrak eat>> | Something in the bowl is looking at you. Rorrak eats it so you won't have to.
 -> END
 @again
 rorrak: Mrrf. | Mrrf.
-~: Neun Teller. | Nine plates.
+~: Neun Teller. | Nine plates. <<does rorrak eat>>
 
 == m1.eve.oswin
 [m1.eve.oswin] -> again
-~: Der alte Mann sitzt am Fenster, die Hände um einen Becher. An den Handflächen hat er Schwielen wie von einem Seil. | The old man sits at the window with his hands round a mug. His palms are calloused, as if from a rope.
+~: Der alte Mann sitzt am Fenster, die Hände um einen Becher. An den Handflächen hat er Schwielen wie von einem Seil. | The old man sits at the window with his hands round a mug. His palms are calloused, as if from a rope. <<does oswin cradle:mug>>
 * Darf ich mich setzen? | May I sit down?
 * Schöner Abend. | Nice evening.
 oswin: Drei nach neun. | Three minutes past nine.
 * Ich habe nicht nach der Uhrzeit gefragt. | I didn't ask for the time. -> loud
 * (Trotzdem setzen.) | (Sit down anyway.)
-~: Ihr seht beide eine Weile in das Weiß hinaus. Er bewegt die Lippen. Er zählt etwas. <<set m1.eve.oswin>> | For a while you both look out into the white. His lips are moving. He's counting something.
+~: Ihr seht beide eine Weile in das Weiß hinaus. Er bewegt die Lippen. Er zählt etwas. <<set m1.eve.oswin; does oswin mumble:mug@286.5/87.5/277.5>> | For a while you both look out into the white. His lips are moving. He's counting something.
 -> END
 @loud
 oswin: Was? | What?
@@ -223,17 +223,17 @@ oswin: Was? | What?
 oswin: Du musst lauter reden. Ich habe vierzig Jahre unter einer Glocke gestanden. <<set m1.eve.oswin>> | You'll have to speak up. I've spent forty years standing under a bell.
 -> END
 @again
-~: Er zählt noch. Du willst ihn nicht durcheinanderbringen. | He's still counting. You don't want to make him lose his place.
+~: Er zählt noch. Du willst ihn nicht durcheinanderbringen. | He's still counting. You don't want to make him lose his place. <<does oswin mumble:mug@286.5/87.5/277.5>>
 
 == m1.eve.r2v7
 r2v7: Dwiiit? | Dweet?
-~: Er schaut zur Bühne. Dann zu dir. Dann wieder zur Bühne. Seine Lampe blinkt im Takt. | He looks at the stage. Then at you. Then at the stage again. His light is blinking in time.
+~: Er schaut zur Bühne. Dann zu dir. Dann wieder zur Bühne. Seine Lampe blinkt im Takt. | He looks at the stage. Then at you. Then at the stage again. His light is blinking in time. <<does r2v7 look@town.cantina.stage*1.6, look@you*1.2, look@town.cantina.stage>>
 * Benimm dich. | Behave yourself.
 * Lieber nicht. | Better not.
 r2v7: Bwup. | Bwup.
 
 == m1.eve.caro
-~: Sie spielt, ohne hinzusehen, etwas Schnelles mit einem Loch darin, dort wo ein zweites Instrument hingehört. | She's playing without looking, something quick with a hole in it where a second instrument belongs.
+~: Sie spielt, ohne hinzusehen, etwas Schnelles mit einem Loch darin, dort wo ein zweites Instrument hingehört. | She's playing without looking, something quick with a hole in it where a second instrument belongs. <<does caro work>>
 caro: Später, ja? Im Moment höre ich noch, wer hier wen anlügt. Das ist der beste Teil am Beruf. | Later, all right? Right now I'm still listening to who's lying to whom. Best part of the job.
 
 == m1.eve.song
@@ -246,7 +246,7 @@ caro: Leise ist gut. Leise zwingt sie zum Zuhören. <<set m1.hummed; set met.car
 -> END
 @droid
 caro: Das sagen die, die eins haben. | That's what people say who've got one.
-~: Hinter dir surrt etwas. R2-V7 rollt an dir vorbei zur Bühne, sehr aufrecht, wie jemand, der gleich etwas Dummes tut. | Something whirrs behind you. R2-V7 rolls past you to the stage, very upright, like somebody about to do something stupid.
+~: Hinter dir surrt etwas. R2-V7 rollt an dir vorbei zur Bühne, sehr aufrecht, wie jemand, der gleich etwas Dummes tut. | Something whirrs behind you. R2-V7 rolls past you to the stage, very upright, like somebody about to do something stupid. <<does r2v7 go@291.1/84/280; does caro look@r2v7>>
 * R2. Nein. | R2. No.
 * (Ihn lassen.) | (Let him.)
 r2v7: Bwiip. <<set met.caro; set m1.song>> | Bweep.
@@ -256,7 +256,7 @@ $m1.tone.1 = Das singt hier niemand. | Nobody sings that here.
 # When everybody has gone.
 == m1.after.marl
 [m1.key] -> again
-~: Marl wischt denselben Tisch zum dritten Mal. Er sagt lange nichts. | Marl is wiping the same table for the third time. He says nothing for a long while.
+~: Marl wischt denselben Tisch zum dritten Mal. Er sagt lange nichts. | Marl is wiping the same table for the third time. He says nothing for a long while. <<does marl wipe:rag>>
 marl: Die zahlen morgen. Die kommen wieder. Die kommen immer wieder, wo sollen sie hin. | They'll pay tomorrow. They'll be back. They always come back, where else would they go.
 * Was war das für ein Lied? | What was that song?
 * Habe ich etwas falsch gemacht? | Did I do something wrong? -> wrong
@@ -264,10 +264,10 @@ marl: Das war keins. | That wasn't one.
 -> key
 @wrong
 marl: Nein. Du hast nichts falsch gemacht. | No. You did nothing wrong.
-~: Er betont das zweite Wort nicht. Aber er hört es selbst. | He doesn't stress the word "you". But he hears it all the same.
+~: Er betont das zweite Wort nicht. Aber er hört es selbst. | He doesn't stress the word "you". But he hears it all the same. <<does marl look@down>>
 @key
 marl: Oben, die Tür neben der Lampe. Der Junge schläft bei mir, das Zimmer ist frei. | Upstairs, the door next to the lamp. The boy's sleeping in my room, so his is free.
-~: Der Schlüssel hängt an einem Stück Netz. Er legt ihn hin und hält ihn einen Moment fest. | The key is on a piece of net. He puts it down and holds on to it for a moment.
+~: Der Schlüssel hängt an einem Stück Netz. Er legt ihn hin und hält ihn einen Moment fest. | The key is on a piece of net. He puts it down and holds on to it for a moment. <<does marl lay:key>>
 marl: Wenn du morgen jemanden fragen willst: Frag nicht alle. Frag die, die nicht antworten. <<set m1.key>> | If you're going to ask people tomorrow: don't ask everybody. Ask the ones who don't answer.
 -> END
 @again
@@ -293,16 +293,16 @@ mira: Ich schreibe den Tagesbericht. „Die Bevölkerung verhält sich zurückha
 mira: Es ist die Art, bei der niemand nachfragt. | It's the way that nobody asks about.
 -> END
 @song
-~: Sie schreibt. Sie hält inne. Sie löscht es wieder. | She writes. She stops. She deletes it.
+~: Sie schreibt. Sie hält inne. Sie löscht es wieder. | She writes. She stops. She deletes it. <<does mira write:datapad*2.2, still:datapad*1.2, write:datapad>>
 mira: Noch nicht. <<set m1.mira.hid>> | Not yet.
 
 == m1.after.caro
-~: Sie hält die gerissene Saite zwischen zwei Fingern und sieht hindurch, als wäre sie ein Fenster. | She holds the broken string between two fingers and looks through it as if it were a window.
+~: Sie hält die gerissene Saite zwischen zwei Fingern und sieht hindurch, als wäre sie ein Fenster. | She holds the broken string between two fingers and looks through it as if it were a window. <<does caro peer:string>>
 caro: Zweimal hat die mir das Leben gerettet. Und dann reißt sie bei fünf Tönen. | Saved my life twice, that string. And then it snaps at five notes.
 * Kennst du sie? Die fünf Töne? | Do you know them? The five notes?
 * Tut mir leid wegen der Saite. | Sorry about the string. -> string
 caro: Ich bin erst seit elf Jahren hier. Mir sagt keiner was. | I've only been here eleven years. Nobody tells me anything.
-~: Sie summt es noch einmal, ganz leise. Sie macht einen Fehler darin. Sie merkt es. <<set m1.caro.knows>> | She hums it once more, very softly. She gets one note wrong. She notices.
+~: Sie summt es noch einmal, ganz leise. Sie macht einen Fehler darin. Sie merkt es. <<set m1.caro.knows; does caro hum*3.5, still>> | She hums it once more, very softly. She gets one note wrong. She notices.
 -> END
 @string
 caro: Das ist eine Saite. Ich habe Schlimmeres verloren, das ich nicht neu aufziehen konnte. | It's a string. I've lost worse things I couldn't replace.
@@ -327,12 +327,12 @@ fisher: Ebbe oder Flut. Ein Würfel. Du sagst, ob der nächste höher fällt ode
 * Nur zusehen. | Just watching. -> no
 <<do m1.dice.begin>>
 @round
-[tmp.die.1] ~: Der Würfel zeigt eine Eins. | The die shows a one.
-[tmp.die.2] ~: Der Würfel zeigt eine Zwei. | The die shows a two.
-[tmp.die.3] ~: Der Würfel zeigt eine Drei. | The die shows a three.
-[tmp.die.4] ~: Der Würfel zeigt eine Vier. | The die shows a four.
-[tmp.die.5] ~: Der Würfel zeigt eine Fünf. | The die shows a five.
-[tmp.die.6] ~: Der Würfel zeigt eine Sechs. | The die shows a six.
+[tmp.die.1] ~: Der Würfel zeigt eine Eins. | The die shows a one. <<does fisher dice>>
+[tmp.die.2] ~: Der Würfel zeigt eine Zwei. | The die shows a two. <<does fisher dice>>
+[tmp.die.3] ~: Der Würfel zeigt eine Drei. | The die shows a three. <<does fisher dice>>
+[tmp.die.4] ~: Der Würfel zeigt eine Vier. | The die shows a four. <<does fisher dice>>
+[tmp.die.5] ~: Der Würfel zeigt eine Fünf. | The die shows a five. <<does fisher dice>>
+[tmp.die.6] ~: Der Würfel zeigt eine Sechs. | The die shows a six. <<does fisher dice>>
 fisher: Und? | Well?
 * Flut. Höher. | Flood. Higher. -> high
 * Ebbe. Tiefer. | Ebb. Lower. -> low
@@ -346,12 +346,12 @@ fisher: Und? | Well?
 [tmp.die.run>=3] -> won
 -> round
 @lost
-[tmp.die.1] ~: Eins. | One.
-[tmp.die.2] ~: Zwei. | Two.
-[tmp.die.3] ~: Drei. | Three.
-[tmp.die.4] ~: Vier. | Four.
-[tmp.die.5] ~: Fünf. | Five.
-[tmp.die.6] ~: Sechs. | Six.
+[tmp.die.1] ~: Eins. | One. <<does fisher dice>>
+[tmp.die.2] ~: Zwei. | Two. <<does fisher dice>>
+[tmp.die.3] ~: Drei. | Three. <<does fisher dice>>
+[tmp.die.4] ~: Vier. | Four. <<does fisher dice>>
+[tmp.die.5] ~: Fünf. | Five. <<does fisher dice>>
+[tmp.die.6] ~: Sechs. | Six. <<does fisher dice>>
 fisher: Daneben. Das Meer hat auch nie gefragt, was wir gedacht haben. | Missed. The sea never asked us what we thought either.
 * Noch einmal. | Again. -> again
 * Genug. | Enough.
@@ -367,7 +367,7 @@ fisher: Drei. Na schön. Das war meine Miete. <<give 15; set m1.dice.won>> | Thr
 fisher: Wer hier gewinnt, bleibt meistens länger, als er wollte. Nur so gesagt. | People who win here usually stay longer than they meant to. Just saying.
 -> END
 @keep
-~: Er schiebt dir die Münzen trotzdem hin. Stolz ist hier teurer als Miete. | He pushes the coins over anyway. Pride costs more than rent here.
+~: Er schiebt dir die Münzen trotzdem hin. Stolz ist hier teurer als Miete. | He pushes the coins over anyway. Pride costs more than rent here. <<does fisher slide:coins>>
 -> END
 @wonagain
 fisher: Schon wieder. Ich glaube, der Würfel mag dich. Mich mag er nicht, und wir kennen uns seit dreißig Jahren. | Again. I think that die likes you. It doesn't like me, and we've known each other for thirty years.

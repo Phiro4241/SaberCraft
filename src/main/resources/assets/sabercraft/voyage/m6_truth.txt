@@ -5,9 +5,9 @@ $m6.frame.2 = Fast alle haben einen Namen. Die da oben nicht. | Nearly all of th
 $m6.frame.3 = Die unterste hat zwei. | The lowest has two.
 
 == m6.wenna
-~: Auf der Treppe sitzt jemand. Sie hat ihre Tasse mitgebracht. | Someone is sitting on the stairs. She has brought her cup along.
+~: Auf der Treppe sitzt jemand. Sie hat ihre Tasse mitgebracht. | Someone is sitting on the stairs. She has brought her cup along. <<does wenna cradle:cup>>
 wenna: Ich hab die Betten jeden Abend gezählt. Neunundzwanzig. | I counted the beds every evening. Twenty-nine.
-~: Sie sagt es zu der Wand gegenüber. | She says it to the wall opposite.
+~: Sie sagt es zu der Wand gegenüber. | She says it to the wall opposite. <<does wenna look@front>>
 * Wie lange sitzt du schon da? | How long have you been sitting there?
 * Da steht mein Name. | My name is on there. -> name
 * Wozu brauchst du Licht? | What do you need a light for? -> light
@@ -23,8 +23,8 @@ wenna: Ich nicht. | I don't.
 @quiet
 wenna: Auch gut. In diesem Haus musste noch nie jemand etwas sagen. | That's fine too. Nobody ever had to say anything in this house.
 @reach
-~: Sie stellt die Tasse auf die Stufe und geht quer durch den Flur. Neun Schritte. Sie zählt sie nicht einmal mehr. <<do m6.reach>> | She puts the cup on the step and walks across the landing. Nine steps. She doesn't even count them any more.
-~: Ihre Finger finden den Türrahmen. An der untersten Kerbe bleiben sie liegen. | Her fingers find the door frame. They come to rest on the lowest notch.
+~: Sie stellt die Tasse auf die Stufe und geht quer durch den Flur. Neun Schritte. Sie zählt sie nicht einmal mehr. <<do m6.reach; does wenna putdown:cup>> | She puts the cup on the step and walks across the landing. Nine steps. She doesn't even count them any more.
+~: Ihre Finger finden den Türrahmen. An der untersten Kerbe bleiben sie liegen. | Her fingers find the door frame. They come to rest on the lowest notch. <<does wenna feel>>
 wenna: Das zweite Wort hat er selbst geritzt. Seine Kerbe ist da oben, die ohne Namen. Er hat gesagt, er gehört da runter. | He cut the second word himself. His own notch is up there, the one with no name. He said he belonged down here.
 
 == m6.wenna.who
@@ -38,24 +38,24 @@ wenna: Ilyra Voss ist tot. Es gibt eine amtliche Meldung. Er hat sie selbst gesc
 wenna: Jemand, der sich um eins verzählt hat. | Someone who was out by one.
 -> talked
 @tea
-~: Das trifft. Man sieht es nur an der Tasse. | That goes in. You can only tell by the cup.
+~: Das trifft. Man sieht es nur an der Tasse. | That goes in. You can only tell by the cup. <<does wenna cradle:cup>>
 wenna: Das hat er gesagt? | He said that?
 @talked
 wenna: Dann hat er dich gefunden. Und du bist wieder raufgekommen. Hat er ... | So he found you. And you came back up. Did he ...
-~: Sie bringt die Frage nicht zu Ende. | She doesn't finish the question.
+~: Sie bringt die Frage nicht zu Ende. | She doesn't finish the question. <<does wenna still>>
 * [!c2.jorin.fought] Er hat geredet. | He talked.
 * [c2.jorin.fought] Ich hab zugeschlagen. Er hat mir die Klinge weggenommen und weitergeredet. | I went for him. He took my blade away and carried on talking.
 * [c2.glove.back] Er hat gefragt, ob dem Kind noch kalt ist. | He asked if the child was still cold. -> cold
 wenna: Das war schon immer das Schlimmste. Wenn er ruhig geworden ist. | That was always the worst of it. When he went quiet and calm.
 -> END
 @cold
-~: Sie dreht den Kopf weg. Das ist unnötig, sie kann dich ja nicht sehen. Sie tut es trotzdem. | She turns her head away. There's no need to, she can't see you. She does it anyway.
+~: Sie dreht den Kopf weg. Das ist unnötig, sie kann dich ja nicht sehen. Sie tut es trotzdem. | She turns her head away. There's no need to, she can't see you. She does it anyway. <<does wenna look@aside>>
 
 == m6.wenna.night
-~: Sie dreht die Tasse, bis der Henkel wieder da ist, wo er war. | She turns the cup until the handle is back where it was.
+~: Sie dreht die Tasse, bis der Henkel wieder da ist, wo er war. | She turns the cup until the handle is back where it was. <<does wenna twist:cup>>
 * Er sagt, ich soll dich fragen, womit die Lampe gebrannt hat. | He says to ask you what the lamp was burning.
 * Erzähl mir von der Nacht. | Tell me about that night. -> night
-~: Sie stellt die Tasse ab. Sie trifft die Stufe erst beim zweiten Mal. | She puts the cup down. She only finds the step at the second try.
+~: Sie stellt die Tasse ab. Sie trifft die Stufe erst beim zweiten Mal. | She puts the cup down. She only finds the step at the second try. <<does wenna putdown:cup>>
 wenna: Das kommt zum Schluss. Sonst komm ich nicht bis dahin. | That comes last. Or I won't get that far.
 @night
 wenna: Achtundzwanzig Sitze. Ich hab dreimal gezählt, unten an der Tür, jedem die Hand auf den Kopf. Es wurden nicht weniger. | Twenty-eight seats. I counted three times, down by the door, my hand on every head. There were never any fewer of you.
@@ -72,13 +72,13 @@ wenna: Elf und zwei Monate. Er hat gesagt: Los. Und ich war froh, dass es jemand
 == m6.wenna.back
 wenna: Sie waren hinter uns her. Ich hab das Schiff ins Salz gesetzt und euch zu Fuß weggebracht. Die Kleinen getragen, immer zwei. | They were after us. I put the ship down in the salt and got you away on foot. Carried the little ones, two at a time.
 wenna: Neunzehn Stunden. Dann war ich wieder am Kai. | Nineteen hours. Then I was back on the quay.
-~: Sie hält die Hand flach in die Luft, über etwas, das nicht da ist. | She holds her palm flat in the air, over something that isn't there.
+~: Sie hält die Hand flach in die Luft, über etwas, das nicht da ist. | She holds her palm flat in the air, over something that isn't there. <<does wenna level>>
 wenna: Kein Mensch. Und die Lampe war aus. | Not a soul. And the lamp was out.
 wenna: Aber das Glas war noch warm. | But the glass was still warm.
 * ... | ...
 * Wie lange brennt so eine Lampe? | How long does a lamp like that burn?
 wenna: Zehn Stunden. Dann ist das Öl alle. | Ten hours. Then the oil's gone.
-~: Du rechnest. Sie lässt dir die Zeit dafür. | You do the sum. She gives you the time for it.
+~: Du rechnest. Sie lässt dir die Zeit dafür. | You do the sum. She gives you the time for it. <<does wenna still>>
 wenna: Ich hab die Schale ausgekippt. Dochte. Späne vom Geländer. Ein Schuh. Die Knöpfe von seinem Mantel, bis auf einen halben. | I tipped out the bowl. Wicks. Splinters off the railing. A shoe. The buttons from his coat, all but one half.
 wenna: Neun Stunden. Damit ich den Kai finde. | Nine hours. So that I'd find the quay.
 
@@ -96,25 +96,25 @@ wenna: Ja. Es sollte weg sein, damit du noch da bist. Ich hab keine bessere Rech
 * Und er? | And him?
 wenna: Vor zwei Jahren stand er vor mir. Ich hab mich gefreut. Eine ganze Sekunde lang. | Two years ago he was standing in front of me. I was happy. For one whole second.
 wenna: Er hat gesagt, dann muss ich den leeren Kai nicht mehr sehen. Er hat es nett gemeint. | He said, this way I wouldn't have to look at the empty quay any more. He meant it kindly.
-~: Sie fasst nicht an die Binde. Sie lässt die Hände, wo sie sind. | She doesn't touch the blindfold. She leaves her hands where they are.
+~: Sie fasst nicht an die Binde. Sie lässt die Hände, wo sie sind. | She doesn't touch the blindfold. She leaves her hands where they are. <<does wenna still>>
 
 == m6.wenna.choice
-~: Unten im Haus schlägt eine Tür, vom Wind. Sie wartet, bis es wieder still ist. Dann macht sie den Rücken gerade. | A door bangs somewhere downstairs, in the wind. She waits until it's quiet again. Then she straightens her back.
+~: Unten im Haus schlägt eine Tür, vom Wind. Sie wartet, bis es wieder still ist. Dann macht sie den Rücken gerade. | A door bangs somewhere downstairs, in the wind. She waits until it's quiet again. Then she straightens her back. <<does wenna hark*2.4, upright>>
 wenna: So. Jetzt du. | There. Now you.
 * Du hast achtundzwanzig von uns rausgebracht. | You got twenty-eight of us out. <<unset c2.ilyra.blame; unset c2.ilyra.silent; set c2.ilyra.forgive>>
 * Du hättest umdrehen müssen. | You should have turned round. -> turned <<unset c2.ilyra.forgive; unset c2.ilyra.silent; set c2.ilyra.blame>>
 * (Dich neben sie setzen.) | (Sit down next to her.) -> sit <<unset c2.ilyra.forgive; unset c2.ilyra.blame; set c2.ilyra.silent>>
 wenna: Lass das. Ich hab mich an die andere Zahl gewöhnt. | Don't. I've got used to the other number.
-~: Aber sie hält dir ihre Tasse hin. Der Tee ist kalt. Er ist immer noch furchtbar. | But she holds out her cup to you. The tea is cold. It's still terrible.
+~: Aber sie hält dir ihre Tasse hin. Der Tee ist kalt. Er ist immer noch furchtbar. | But she holds out her cup to you. The tea is cold. It's still terrible. <<does wenna offer:cup>>
 -> END
 @turned
 wenna: Ja. | Yes.
-~: Sie wartet, ob noch etwas kommt. Dann nickt sie, als hättest du ihr etwas zurückgegeben, das ihr gehört. | She waits to see if there's more. Then she nods, as if you had given back something that belongs to her.
+~: Sie wartet, ob noch etwas kommt. Dann nickt sie, als hättest du ihr etwas zurückgegeben, das ihr gehört. | She waits to see if there's more. Then she nods, as if you had given back something that belongs to her. <<does wenna hark*1.6, nod>>
 wenna: Das hat mir noch keiner gesagt. Alle waren immer so freundlich. | Nobody's ever said that to me. Everyone has always been so kind.
 -> END
 @sit
 ~: Die Stufe ist schmal. Ihre Schulter ist spitz und warm. <<do m6.beside>> | The step is narrow. Her shoulder is sharp and warm.
-~: Nach einer Weile summt sie. Vier Töne. Vor dem fünften hört sie auf, und du nimmst ihn. | After a while she hums. Four notes. She stops before the fifth, and you take it.
+~: Nach einer Weile summt sie. Vier Töne. Vor dem fünften hört sie auf, und du nimmst ihn. | After a while she hums. Four notes. She stops before the fifth, and you take it. <<does wenna hum>>
 
 == m6.wenna.him
 wenna: Willst du wissen, wie er war? | Do you want to know what he was like?
@@ -144,12 +144,12 @@ $m6.roofs.2 = Ich hatte dich auf dem Boden abgelegt. Als Eintrag. | I had you fi
 
 # --- At the berth.
 == m6.lamp
-~: Wenna geht bis an die Kante. Sie zählt die Schritte, man sieht es an den Lippen. | Wenna walks right to the edge. She is counting the steps, you can see it on her lips.
+~: Wenna geht bis an die Kante. Sie zählt die Schritte, man sieht es an den Lippen. | Wenna walks right to the edge. She is counting the steps, you can see it on her lips. <<does wenna mumble>>
 wenna: Steht der Koffer noch da? | Is the suitcase still there?
 * Ja. | Yes.
 * Wem gehört er? | Whose is it?
 wenna: Den hat er für dich gepackt. Beides konnte er nicht tragen. Du warst schwer wie zwei Häuser, hat er immer gesagt. | He packed it for you. He couldn't carry both. Heavy as two houses, he always said you were.
-~: Sie holt eine kleine Flasche aus dem Mantel. Das Glas ist blank gerieben, wie etwas, das man jeden Tag in der Hand hat. | She takes a small flask out of her coat. The glass is rubbed bright, like a thing that's held every day.
+~: Sie holt eine kleine Flasche aus dem Mantel. Das Glas ist blank gerieben, wie etwas, das man jeden Tag in der Hand hat. | She takes a small flask out of her coat. The glass is rubbed bright, like a thing that's held every day. <<does wenna pocketout:flask>>
 wenna: Gutes Öl. Seit zwei Jahren steh ich jeden Abend hier und nehm es wieder mit heim. | Good oil. For two years I've stood here every evening and taken it home again.
 * Warum? | Why?
 * Soll ich? | Shall I? -> shall
@@ -158,13 +158,13 @@ wenna: Eine Lampe heißt, dass jemand kommt. Ich wollte nicht noch mal lügen. |
 @shall
 wenna: Das frag ich mich seit zwei Jahren. | I've been asking myself that for two years.
 @give
-~: Sie drückt dir die Flasche in die Hand. <<item m6.flask; set m6.flask>> | She presses the flask into your hand.
+~: Sie drückt dir die Flasche in die Hand. <<item m6.flask; set m6.flask; does wenna give:flask>> | She presses the flask into your hand.
 wenna: Ich sag nichts dazu. Ich seh es ja nicht einmal. | I won't say a word. I can't even see it.
 
 == m6.lamp.lit
 wenna: Es riecht wie damals. | It smells the way it did then.
 ~: Drüben in der Stadt geht eine zweite an, groß wie ein Haus. Dann, weit draußen im Nebel, pfeift jemand. Zwei Töne. <<do m6.whistles>> | Over in the town a second one comes on, as big as a house. Then, far out in the fog, someone whistles. Two notes.
-~: Wennas Hand schließt sich um deinen Arm. | Wenna's hand closes round your arm.
+~: Wennas Hand schließt sich um deinen Arm. | Wenna's hand closes round your arm. <<does wenna rail>>
 wenna: War das der Wind? | Was that the wind?
 * Nein. | No. -> no
 * Ja. | Yes. -> wind
@@ -176,17 +176,17 @@ wenna: War das der Wind? | Was that the wind?
 wenna: Du lügst wie er. Viel zu freundlich. | You lie the way he does. Much too kindly.
 -> stay
 @no
-~: Sie sagt nichts. Sie lässt nur den Arm nicht los. <<set c2.whistle.told>> | She says nothing. She just doesn't let go of your arm.
+~: Sie sagt nichts. Sie lässt nur den Arm nicht los. <<set c2.whistle.told; does wenna rail>> | She says nothing. She just doesn't let go of your arm.
 @stay
 wenna: Geh schlafen. Ich bleib hier, bis sie ausgeht. | Go and get some sleep. I'll stay until it burns out.
 
 == m6.lamp.dark
 wenna: Gut. Dann lügt heute wenigstens keiner. | Good. Then at least nobody's lying tonight.
-~: Weit draußen im Nebel steht ein rotes Licht. Es steht da eine ganze Weile. | Far out in the fog there's a red light. It stands there for quite a while.
+~: Weit draußen im Nebel steht ein rotes Licht. Es steht da eine ganze Weile. | Far out in the fog there's a red light. It stands there for quite a while. <<does wenna look@front>>
 wenna: Ist da was? | Is something out there?
 * Er ist da. | He's there.
 * Nichts. | Nothing. -> nothing
-~: Sie hebt die Hand. Nicht hoch. Nur so weit, dass es noch kein Winken ist. Dann ist das Licht weg. <<do m6.gone; set c2.dark.told>> | She raises her hand. Not high. Just short of a wave. Then the light is gone.
+~: Sie hebt die Hand. Nicht hoch. Nur so weit, dass es noch kein Winken ist. Dann ist das Licht weg. <<do m6.gone; set c2.dark.told; does wenna halfwave>> | She raises her hand. Not high. Just short of a wave. Then the light is gone.
 -> stay
 @nothing
 wenna: Du lügst wie er. Viel zu freundlich. | You lie the way he does. Much too kindly.
@@ -203,7 +203,7 @@ $m6.lamp.m31 = Ich bringe sie nach Hause. Sie sagt, sie braucht mich nicht. Ich 
 
 # --- Aboard, late.
 == m6.late.dax
-~: Dax sitzt auf der Rampe und tut so, als würde er ein Scharnier ölen. | Dax is sitting on the ramp pretending to oil a hinge.
+~: Dax sitzt auf der Rampe und tut so, als würde er ein Scharnier ölen. | Dax is sitting on the ramp pretending to oil a hinge. <<does dax oil>>
 dax: Ich hab die Tür offen gelassen. | I left the door open.
 * Ist mir aufgefallen. | I noticed.
 * Du hast gewartet. | You waited up. -> waited

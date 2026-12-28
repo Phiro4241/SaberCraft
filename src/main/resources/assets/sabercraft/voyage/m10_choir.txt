@@ -41,7 +41,7 @@ jorin: Ja. Das ist der Teil, über den ich am wenigsten nachgedacht habe. | Yes.
 @she
 jorin: Sie will schlafen. Ich will, dass es stimmt. | She wants to sleep. I want it to add up.
 @say
-~: Er wartet. Er hat es nicht eilig. Er hat es zum ersten Mal seit langer Zeit nicht eilig. | He waits. He's in no hurry. For the first time in a long while he's in no hurry.
+~: Er wartet. Er hat es nicht eilig. Er hat es zum ersten Mal seit langer Zeit nicht eilig. | He waits. He's in no hurry. For the first time in a long while he's in no hurry. <<does jorin look@you>>
 + [c2.lamp.lit] Die Lampe am Kai brennt. | The lamp on the quay is burning. -> lit
 + [!c2.lamp.lit] Ich habe die Lampe nicht angezündet. | I didn't light the lamp. -> dark
 + [m10.glove] (Ihm den Handschuh geben.) | (Give him the glove.) -> glove
@@ -49,22 +49,22 @@ jorin: Sie will schlafen. Ich will, dass es stimmt. | She wants to sleep. I want
 + Sie ist wiedergekommen. | She did come back. -> back
 * (Die Klinge ziehen.) | (Draw your blade.) -> blade
 @lit
-~: Er sieht an dir vorbei nach oben, als könnte man sie von hier aus sehen. | He looks past you, upwards, as if you could see it from here.
+~: Er sieht an dir vorbei nach oben, als könnte man sie von hier aus sehen. | He looks past you, upwards, as if you could see it from here. <<does jorin look@up>>
 jorin: Ich weiß. Ich bin daran vorbeigegangen. Ich dachte, wenn ich nicht hinsehe, geht sie aus. <<set tmp.said.lamp>> | I know. I walked past it. I thought if I didn't look, it would go out.
 -> say2
 @dark
 jorin: Ich weiß. | I know.
-~: Es ist kein Vorwurf. Er hat nur schon lange nicht mehr damit gerechnet. <<set c2.jorin.told>> | It isn't a reproach. He just stopped expecting it a long time ago.
+~: Es ist kein Vorwurf. Er hat nur schon lange nicht mehr damit gerechnet. <<set c2.jorin.told; does jorin still>> | It isn't a reproach. He just stopped expecting it a long time ago.
 -> say2
 @glove
-~: Er zieht den anderen aus der Brusttasche und legt die beiden aufeinander, Daumen auf Daumen. | He takes the other one from his breast pocket and lays them together, thumb on thumb.
+~: Er zieht den anderen aus der Brusttasche und legt die beiden aufeinander, Daumen auf Daumen. | He takes the other one from his breast pocket and lays them together, thumb on thumb. <<does jorin twiddle:glove>>
 jorin: Jetzt sind es wieder zwei. Sag ihr, ich hab sie nur geliehen. <<set c2.jorin.gloves>> | Now there are two again. Tell her I only borrowed them.
 -> say2
 @corin
 jorin: Corin hat immer schon gepetzt. | Corin always was a telltale.
 ~: Dann erst kommt es bei ihm an. | Only then does it reach him.
 jorin: ... Corin spricht? | ... Corin's talking?
-~: Etwas in seinem Gesicht geht auf und gleich wieder zu. <<set c2.jorin.corin>> | Something in his face opens, and closes again at once.
+~: Etwas in seinem Gesicht geht auf und gleich wieder zu. <<set c2.jorin.corin; does jorin almost*1.8, still>> | Something in his face opens, and closes again at once.
 -> say2
 @back
 jorin: Nach neunzehn Stunden. Da war ich seit zwei Stunden fort. Ich hab es ausgerechnet, sobald ich rechnen konnte. <<set tmp.said.back>> | After nineteen hours. By then I'd been gone for two. I worked it out as soon as I could do sums.
@@ -76,11 +76,11 @@ jorin: Noch etwas? | Anything else?
 + [!tmp.said.back] Sie ist wiedergekommen. | She did come back. -> back
 * Komm mit nach Hause. | Come home with me.
 * (Die Klinge ziehen.) | (Draw your blade.) -> blade
-~: Er setzt den Helm auf. Er tut es langsam, damit du vorher noch einmal hinsehen kannst. | He puts on the helmet. He does it slowly, so that you can take one more look first.
+~: Er setzt den Helm auf. Er tut es langsam, damit du vorher noch einmal hinsehen kannst. | He puts on the helmet. He does it slowly, so that you can take one more look first. <<does jorin puton:helmet>>
 jorin: Das mach ich doch gerade. | That's what I'm doing.
 -> last
 @blade
-~: Er setzt den Helm auf. | He puts on the helmet.
+~: Er setzt den Helm auf. | He puts on the helmet. <<does jorin puton:helmet>>
 @last
 [c2.jorin.fought] jorin: Rechte Schulter, hab ich gesagt. Mal sehen, ob du zugehört hast. | Right shoulder, I said. Let's see whether you were listening.
 [!c2.jorin.fought] jorin: Ich hab dir einmal Platz gemacht, kleines Licht. Heute nicht. | I made room for you once, little light. Not today.
@@ -147,16 +147,16 @@ $m10.last.3 = Hör auf ... mich anzusehen ... | Stop ... looking at me ...
 $m10.fall.1 = Zähl noch mal durch. | Count them once more.
 
 == m10.edge
-~: Die Platte, auf der er steht, sinkt. Nicht schnell. Er sieht hinunter, wie man auf eine Uhr sieht. | The plate he's standing on is sinking. Not fast. He looks down the way you'd look at a clock.
+~: Die Platte, auf der er steht, sinkt. Nicht schnell. Er sieht hinunter, wie man auf eine Uhr sieht. | The plate he's standing on is sinking. Not fast. He looks down the way you'd look at a clock. <<does jorin look@down>>
 jorin: Zähl noch mal durch. Stimmt es? | Count them once more. Does it add up?
 * Achtundzwanzig. | Twenty-eight.
 * Neunundzwanzig. | Twenty-nine. -> nine
 * ... | ... -> now
 jorin: Dann stimmt es ja. | Then it adds up.
-~: Er hat sich nicht mitgezählt. Er merkt es nicht einmal. | He hasn't counted himself. He doesn't even notice.
+~: Er hat sich nicht mitgezählt. Er merkt es nicht einmal. | He hasn't counted himself. He doesn't even notice. <<does jorin tally>>
 -> now
 @nine
-~: Er zählt nach. Man sieht es an seinen Lippen. <<set c2.jorin.counted>> | He checks. You can see it on his lips.
+~: Er zählt nach. Man sieht es an seinen Lippen. <<set c2.jorin.counted; does jorin tally>> | He checks. You can see it on his lips.
 jorin: Mich hat noch nie jemand mitgezählt. | No one's ever counted me in.
 @now
 jorin: Und jetzt? | And now?
@@ -166,7 +166,7 @@ jorin: Und jetzt? | And now?
 @hand
 ~: Es sind keine zwei Meter. | It's less than two metres.
 [tmp.m10.open] -> takes
-~: Er sieht die Hand an. So lange, wie man etwas ansieht, das man sich merken will. | He looks at the hand. For as long as one looks at something one means to remember.
+~: Er sieht die Hand an. So lange, wie man etwas ansieht, das man sich merken will. | He looks at the hand. For as long as one looks at something one means to remember. <<does jorin look@belt>>
 jorin: Behalt sie. Du brauchst sie noch. | Keep it. You'll be needing it.
 -> hole
 @takes
@@ -175,7 +175,7 @@ jorin: Die war mal so klein, dass ich Angst hatte, sie zu verlieren. | It used t
 * Keiner bleibt am Kai. | Nobody stays on the quay. -> quay
 -> jump
 @quay
-~: Er macht den Mund auf und wieder zu. | He opens his mouth and shuts it again.
+~: Er macht den Mund auf und wieder zu. | He opens his mouth and shuts it again. <<does jorin almost*1.8, still>>
 @jump
 ~: Dann springt er. Linker Fuß zuerst. <<set c2.jorin.home>> | Then he jumps. Left foot first.
 -> END
@@ -188,7 +188,7 @@ jorin: Mit einem Loch hält das nicht, bis ihr oben seid. | With a hole in it, i
 jorin: Ich weiß ja jetzt, wie es geht. <<set c2.jorin.quay>> | And now I know how it goes.
 -> END
 @blade
-~: Er sieht die Klinge an. Er nickt. Er sieht beinahe erleichtert aus. | He looks at the blade. He nods. He looks almost relieved.
+~: Er sieht die Klinge an. Er nickt. Er sieht beinahe erleichtert aus. | He looks at the blade. He nods. He looks almost relieved. <<does jorin look@belt*1.4, nod>>
 jorin: Dann schuldet hier keiner mehr etwas. | Then nobody here owes anything any more.
 ~: Du hast noch nicht zugeschlagen. Er macht einen Schritt zurück. <<set c2.jorin.deep>> | You haven't struck yet. He takes a step back.
 

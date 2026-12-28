@@ -111,7 +111,7 @@ marl: Den Pfad gibt es nicht. | There is no path.
 marl: Zweihundertmal. Mit Fässern. | Two hundred times. With barrels.
 -> gulls
 @pity
-~: Er poliert ein Glas, das sauber ist. Dann stellt er es hin. | He polishes a glass that's already clean. Then he puts it down.
+~: Er poliert ein Glas, das sauber ist. Dann stellt er es hin. | He polishes a glass that's already clean. Then he puts it down. <<does marl wipe:glass*2.6, putdown:glass>>
 marl: Zweihundertmal bin ich ihn gegangen. Mit Fässern. | Two hundred times I walked it. With barrels.
 @gulls
 marl: Die Soldaten waren nie das Problem. Die Möwen. Die sitzen an der engen Stelle, und wenn einer rennt, schreien sie das ganze Haus wach. | The soldiers were never the problem. The gulls were. They sit right where it's narrow, and if somebody runs, they scream the whole place awake.
@@ -124,10 +124,10 @@ marl: Sag's keinem. | Don't tell anyone.
 denn: Ich darf nicht über die Feste reden. | I'm not allowed to talk about the fort.
 * Dann rede ich, und du nickst. | Then I'll talk and you nod.
 * Da sitzt ein Kind in der Zelle. | There's a child in a cell up there. -> child
-~: Er nickt. Dann merkt er es. | He nods. Then he notices.
+~: Er nickt. Dann merkt er es. | He nods. Then he notices. <<does denn nod*1.4, still>>
 -> word
 @child
-~: Er sieht sich um. Dann sehr lange auf seine Stiefel. | He looks around. Then at his boots, for a long time.
+~: Er sieht sich um. Dann sehr lange auf seine Stiefel. | He looks around. Then at his boots, for a long time. <<does denn look@left*0.8, look@right*0.8, look@down>>
 denn: Das hat uns keiner gesagt. | Nobody told us that.
 @word
 denn: Am Tor fragen sie nach dem Tageswort. Der Captain sucht es aus. Heute ist es „Trockene Füße“. | They ask for the word of the day at the gate. The captain picks it. Today it's "dry feet".
@@ -148,7 +148,7 @@ hale: Sie hat recht. Ich würde mir auch nicht trauen. | She's right. I wouldn't
 [!ch1.trust.hale] hale: Du hast mir schon einmal nicht geglaubt. Es war das Klügste, was an dem Tag jemand getan hat. | You didn't believe me once before. It was the smartest thing anybody did that day.
 * Ich weiß. | I know.
 * Und diesmal? | And this time?
-~: Er antwortet nicht sofort. Der Ascheregen läuft ihm in den Kragen. | He doesn't answer right away. The ash rain runs down his collar.
+~: Er antwortet nicht sofort. Der Ascheregen läuft ihm in den Kragen. | He doesn't answer right away. The ash rain runs down his collar. <<does hale still>>
 hale: Unten im Zellengang ist ein Zahlenfeld. Sieben-eins-vier. | There's a keypad down in the cell corridor. Seven-one-four.
 * [ch1.trust.hale] Den Code kenne ich. | I know that code.
 * Und der stimmt? | And that's the right one?
@@ -172,7 +172,7 @@ hale: Vergiss es nicht. Sie fragt nur einmal. Das hat sie von ihrer Mutter. | Do
 [c2.hale.cold] hale: Du musst mich nicht mögen. Merk dir nur die Treppe. | You don't have to like me. Just remember the stairs.
 [c2.hale.heard] hale: Du hast mir auf der Brücke zugehört. Das hätte nicht jeder getan. | You listened to me on the bridge. Not everybody would have.
 hale: Ich warte an der Straße. Falls du das Tor willst. | I'll be waiting by the road. In case you want the gate.
-~: Er zieht einen Kragen gerade, der nicht mehr da ist. <<set m4.planned>> | He straightens a collar that isn't there any more.
+~: Er zieht einen Kragen gerade, der nicht mehr da ist. <<set m4.planned; does hale straighten>> | He straightens a collar that isn't there any more.
 
 == m4.plan.again
 hale: Vierzehn Stufen. Die neunte ist kaputt. Sieben-eins-vier. | Fourteen steps. The ninth one's broken. Seven-one-four.

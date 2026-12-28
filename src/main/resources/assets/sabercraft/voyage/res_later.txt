@@ -5,7 +5,7 @@
 
 == r.hale.after3
 [done:m3, !done:m4] <<about hale 6>>
-~: Er sitzt auf der äußersten Kante der Bank. So sitzt jemand, der jederzeit aufgefordert werden kann zu gehen. | He is sitting on the very edge of the bench, like somebody who may be asked to leave at any moment.
+~: Er sitzt auf der äußersten Kante der Bank. So sitzt jemand, der jederzeit aufgefordert werden kann zu gehen. | He is sitting on the very edge of the bench, like somebody who may be asked to leave at any moment. <<does hale look@down>>
 hale: Eure Spionin hat mir einen Stuhl angeboten. Danach hat sie ihn verkabelt. Ich finde das korrekt. | Your spy offered me a chair. Then she wired it up. I consider that correct.
 * Kann ich dir etwas bringen? | Can I get you anything?
 * Sie hat Gründe. | She has her reasons. -> reasons
@@ -16,7 +16,7 @@ hale: Drei. Ich kenne ihre Namen. Sie glaubt, ich hätte sie vergessen. Es wäre
 
 == r.hale.stair
 [done:m3, !done:m4] <<about hale 4>>
-~: Er hat ein Stück Verpackung gefaltet, sehr genau, zu einer Treppe. Vierzehn Stufen. | He has folded a bit of packaging, very precisely, into a staircase. Fourteen steps.
+~: Er hat ein Stück Verpackung gefaltet, sehr genau, zu einer Treppe. Vierzehn Stufen. | He has folded a bit of packaging, very precisely, into a staircase. Fourteen steps. <<does hale look@hands>>
 * Die neunte ist geknickt. | The ninth one's bent.
 * Das ist gut geworden. | That came out well. -> good
 hale: Ja. Das ist die einzige, die stimmt. | Yes. That's the only one that's right.
@@ -26,7 +26,7 @@ hale: Ich habe Zeit. Es ist erstaunlich, was man alles repariert, wenn es zu sp�
 
 == r.hale.after4
 [done:m4, c2.hale.saved, !done:m6] <<about hale 6>>
-~: Er versucht, sich aufzusetzen, weil jemand hereinkommt. Es ist offenbar stärker als er. | He tries to sit up because somebody has come in. Evidently it is stronger than he is.
+~: Er versucht, sich aufzusetzen, weil jemand hereinkommt. Es ist offenbar stärker als er. | He tries to sit up because somebody has come in. Evidently it is stronger than he is. <<does hale look@you>>
 * Bleib liegen. | Stay down.
 * Du hättest nicht bleiben müssen. | You didn't have to stay behind. -> stay
 hale: Dr. Reik sagt, ich hatte Glück. Ich habe gefragt, ob sie das in den Bericht schreibt. Sie sagt, sie schreibt keine Berichte mehr. | Dr Reik says I was lucky. I asked if she'd put that in the report. She says she doesn't write reports any more.
@@ -34,7 +34,7 @@ hale: Dr. Reik sagt, ich hatte Glück. Ich habe gefragt, ob sie das in den Beric
 @stay
 hale: Doch. Eine Tür war zu halten. Es war das erste Mal seit Langem, dass ich wusste, auf welcher Seite. | I did. There was a door to be held. It was the first time in years I knew from which side.
 @elin
-~: Unter seinem Kissen liegt ein Kieselstein. Er deckt ihn mit der Hand zu, als dürfte man ihn beschlagnahmen. | There is a pebble under his pillow. He covers it with his hand, as if it might be confiscated.
+~: Unter seinem Kissen liegt ein Kieselstein. Er deckt ihn mit der Hand zu, als dürfte man ihn beschlagnahmen. | There is a pebble under his pillow. He covers it with his hand, as if it might be confiscated. <<does hale lay>>
 hale: Sie war heute sechsmal da. Sie zählt, ob ich atme. Ich gebe mir Mühe, es deutlich zu machen. | She's been here six times today. She counts whether I'm breathing. I'm taking care to make it obvious.
 
 == r.hale.after6
@@ -49,11 +49,11 @@ hale: Siebenundzwanzig Akten. Ein Strich bedeutet, dass jemand nicht nachgefragt
 
 == r.hale.after8
 [done:m8, c2.hale.saved, !done:m10] <<about hale 6>>
-[c2.taken.elin] ~: Vor ihm liegen dreizehn Kieselsteine in einer Reihe. Er hat an einer Stelle Platz gelassen. | Thirteen pebbles lie in a row in front of him. He has left room in one place.
+[c2.taken.elin] ~: Vor ihm liegen dreizehn Kieselsteine in einer Reihe. Er hat an einer Stelle Platz gelassen. | Thirteen pebbles lie in a row in front of him. He has left room in one place. <<does hale look@down>>
 [c2.taken.elin] hale: Er hat ihre Hand genommen. Nicht den Arm. Die Hand. Ich habe es gesehen und nichts tun können, und ich sage mir seitdem: die Hand. | He took her hand. Not her arm. Her hand. I saw it and couldn't do a thing, and I've been telling myself ever since: her hand.
-[c2.taken.wenna] ~: Elin schläft quer über seinen Knien. Er hat ihr einen Schuh ausgezogen und sich an den zweiten nicht herangetraut. | Elin is asleep across his knees. He has taken off one of her shoes and hasn't dared to touch the other.
+[c2.taken.wenna] ~: Elin schläft quer über seinen Knien. Er hat ihr einen Schuh ausgezogen und sich an den zweiten nicht herangetraut. | Elin is asleep across his knees. He has taken off one of her shoes and hasn't dared to touch the other. <<does hale still>>
 [c2.taken.wenna] hale: Die alte Dame ist mitgegangen, damit sie es nicht muss. Ich habe mich nicht bedankt. Es ging zu schnell. | The old lady went so that she wouldn't have to. I didn't thank her. It was all too quick.
-~: Er spricht leise. Er spricht immer leise, aber heute mit Absicht. | He speaks quietly. He always does, but today on purpose.
+~: Er spricht leise. Er spricht immer leise, aber heute mit Absicht. | He speaks quietly. He always does, but today on purpose. <<does hale look@you>>
 * Das holen wir nach. | We'll see to that.
 * Ich brauche dich da oben. | I need you up there. -> need
 hale: Ja. Ich habe eine Liste gemacht, was ich dort noch zu sagen habe. Es ist eine sehr höfliche Liste. | Yes. I've made a list of what I still have to say there. It's a very polite list.
@@ -71,9 +71,9 @@ hale: Nägel. Gut. Ich habe Leim gekauft. Bexa hat mir dabei sehr mitleidig zuge
 @never
 hale: Ich habe es zwei Jahre lang vorgehabt. Ich dachte, das wäre schon die halbe Arbeit. | I'd been meaning to for two years. I thought that was half the work.
 @pebble
-~: Elin steht hinter ihm und schüttelt langsam den Kopf. | Elin is standing behind him, slowly shaking her head.
+~: Elin steht hinter ihm und schüttelt langsam den Kopf. | Elin is standing behind him, slowly shaking her head. <<does elin shakehead>>
 elin: Sie soll kaputt bleiben. Sonst muss ich nicht mehr springen. | It's supposed to stay broken. Otherwise I won't have to jump.
-~: Er nickt sehr ernst und steckt den Leim wieder ein. | He nods very gravely and puts the glue away again.
+~: Er nickt sehr ernst und steckt den Leim wieder ein. | He nods very gravely and puts the glue away again. <<does elin nod*1.4, pocket>>
 
 == ~r.hale
 [!done:m4] Ich sitze hier, bis mir jemand sagt, dass ich woanders sitzen soll. | I'll sit here until somebody tells me to sit elsewhere.
@@ -88,22 +88,22 @@ elin: Sie soll kaputt bleiben. Sonst muss ich nicht mehr springen. | It's suppos
 == r.elin.after4
 [done:m4, !done:m6] <<about elin 6>>
 elin: Nummer elf. | Number eleven.
-~: Sie rückt ein Stück. Es ist die halbe Bank, abgemessen. | She moves over. It is half the bench, measured out.
+~: Sie rückt ein Stück. Es ist die halbe Bank, abgemessen. | She moves over. It is half the bench, measured out. <<does elin shift>>
 * Was zählst du? | What are you counting?
 * Darf ich mich setzen? | May I sit down? -> sit
 elin: Leute, die lächeln, bevor sie etwas sagen. Bis jetzt vier. Bei dreien stimmt was nicht. | People who smile before they say something. Four so far. There's something wrong with three of them.
 -> END
 @sit
 elin: Da ist doch der Platz. | That's what the space is for.
-~: Eine Weile zählt ihr zusammen. Du weißt nicht genau, was, aber sie nickt manchmal. | For a while you count together. You don't know exactly what, but now and then she nods.
+~: Eine Weile zählt ihr zusammen. Du weißt nicht genau, was, aber sie nickt manchmal. | For a while you count together. You don't know exactly what, but now and then she nods. <<does elin tally>>
 
 == r.elin.song
 [done:m4, !done:m8] <<about elin 4>>
-~: Sie summt. Beim letzten Ton hält sie an und hebt einen Finger, als wäre dort eine Pfütze. | She is humming. At the last note she stops and raises a finger, as if there were a puddle there.
+~: Sie summt. Beim letzten Ton hält sie an und hebt einen Finger, als wäre dort eine Pfütze. | She is humming. At the last note she stops and raises a finger, as if there were a puddle there. <<does elin hum*2.6, fingerup>>
 * Sing weiter. | Go on.
 * Warum hörst du auf? | Why do you stop? -> why
 elin: Da kommt noch jemand. Erst wenn der fertig ist. | There's somebody else first. Not until they've finished.
-~: Ihr wartet. Draußen schlägt eine Leine gegen einen Mast. Dann singt sie den letzten Ton. | You wait. Outside a rope is slapping against a mast. Then she sings the last note.
+~: Ihr wartet. Draußen schlägt eine Leine gegen einen Mast. Dann singt sie den letzten Ton. | You wait. Outside a rope is slapping against a mast. Then she sings the last note. <<does elin hum>>
 -> END
 @why
 elin: Der unter dem Boden atmet da. Dann stört man nicht. | The one under the ground is breathing there. You don't interrupt.
@@ -137,12 +137,12 @@ elin: Ich hab hundertneunzehn Leute gezählt, die heute schon geweint haben. Bei
 
 == r.elin.after10
 [done:m10] <<about elin 6>>
-~: Sie hat ein kleines Heft. Auf dem Umschlag steht „RAUS UND REIN“, die Buchstaben sind verschieden groß. | She has a small notebook. The cover says "OUT AND IN", in letters of different sizes.
+~: Sie hat ein kleines Heft. Auf dem Umschlag steht „RAUS UND REIN“, die Buchstaben sind verschieden groß. | She has a small notebook. The cover says "OUT AND IN", in letters of different sizes. <<does elin look@hands>>
 elin: Sefa sagt, ich darf die Möwen machen. | Sefa says I can do the gulls.
 * Wie viele sind es? | How many are there?
 * Und die Schiffe? | And the ships? -> ships
 elin: Sie halten nicht still. Das ist erlaubt, sagt sie. Man schreibt dann „viele“. | They won't keep still. That's allowed, she says. You write "many".
-~: Es ist wohl das erste Mal in ihrem Leben, dass ihr das reicht. | It is probably the first time in her life that this has been enough for her.
+~: Es ist wohl das erste Mal in ihrem Leben, dass ihr das reicht. | It is probably the first time in her life that this has been enough for her. <<does elin smile>>
 -> END
 @ships
 elin: Die macht sie selber. Die wartet sie nämlich ab. | She does those herself. Because she waits for them.
@@ -171,10 +171,10 @@ wenna: Der linke quietscht, der rechte schämt sich für ihn. | The left one squ
 
 == r.wenna.after3
 [done:m3, !done:m4] <<about wenna 6>>
-~: Sie hält dir die Hand hin, die Fläche nach oben. Du brauchst einen Moment, bis du verstehst. Sie will das Salz. | She holds out her hand, palm up. It takes you a moment to understand. She wants the salt.
+~: Sie hält dir die Hand hin, die Fläche nach oben. Du brauchst einen Moment, bis du verstehst. Sie will das Salz. | She holds out her hand, palm up. It takes you a moment to understand. She wants the salt. <<does wenna openhand>>
 * (Ihr etwas Salz geben.) | (Give her some of the salt.)
 * Ich war am Schiff. | I was at the ship. -> ship
-~: Sie zerreibt es zwischen den Fingern. Sie riecht daran. Sie legt es auf die Fensterbank, zu nichts anderem. | She rubs it between her fingers. She smells it. She puts it on the windowsill, by itself.
+~: Sie zerreibt es zwischen den Fingern. Sie riecht daran. Sie legt es auf die Fensterbank, zu nichts anderem. | She rubs it between her fingers. She smells it. She puts it on the windowsill, by itself. <<does wenna rubfingers*1.8, smell*1.8, putdown>>
 wenna: Achtundzwanzig Sitze. Man sagt es so. | Twenty-eight seats. So people say.
 * Wer sagt das? | Who says so?
 wenna: Heute: ich. | Today, I do.
@@ -184,7 +184,7 @@ wenna: Ich weiß. Du gehst, als hättest du dort etwas liegen lassen. | I know. 
 
 == r.wenna.lamp
 [done:m2, !done:m6] <<about wenna 3>>
-~: Der Docht ist neu. Das Öl ist frisch. Der Staub auf dem Schalter ist zwei Jahre alt. | The wick is new. The oil is fresh. The dust on the switch is two years old.
+~: Der Docht ist neu. Das Öl ist frisch. Der Staub auf dem Schalter ist zwei Jahre alt. | The wick is new. The oil is fresh. The dust on the switch is two years old. <<does wenna look@down>>
 * Sie würde brennen. | It would light.
 * Soll ich sie anmachen? | Shall I light it? -> light
 wenna: Ja. Das ist ja das Unangenehme an ihr. | Yes. That's what's so disagreeable about it.
@@ -199,16 +199,16 @@ wenna: Ein Kind. Sechs, vielleicht sieben. Es ist gestern hier vorbeigefahren un
 * Das kannst du von hier oben hören? | You can hear that from up here?
 * Sie heißt Elin. | Her name's Elin. -> elin
 wenna: Wenn der Wind nichts anderes zu tun hat. | When the wind has nothing better to do.
-~: Sie hat zwei Tassen hingestellt, obwohl du noch gar nicht geklopft hattest. | She has put out two cups, although you hadn't even knocked.
+~: Sie hat zwei Tassen hingestellt, obwohl du noch gar nicht geklopft hattest. | She has put out two cups, although you hadn't even knocked. <<does wenna present@down>>
 -> END
 @elin
 wenna: Elin. Gut. Sag es ihr oft. Kinder brauchen jemanden, der den Namen richtig ausspricht, auch wenn sie nicht zuhören. | Elin. Good. Say it to her often. Children need somebody who pronounces their name properly, even when they're not listening.
 
 == r.wenna.after6
 [done:m6, !done:m7] <<about wenna 6>>
-[c2.ilyra.silent] ~: Sie hört dich kommen und schiebt den zweiten Stuhl vom Tisch weg, damit du nicht fragen musst. Mehr nicht. | She hears you coming and pushes the second chair back from the table so that you don't have to ask. Nothing more.
+[c2.ilyra.silent] ~: Sie hört dich kommen und schiebt den zweiten Stuhl vom Tisch weg, damit du nicht fragen musst. Mehr nicht. | She hears you coming and pushes the second chair back from the table so that you don't have to ask. Nothing more. <<does wenna present@down>>
 [!c2.ilyra.silent] wenna: Ich habe Pfannkuchen versucht. Sag nichts. Riechen reicht. | I tried to make pancakes. Don't say anything. Smelling is enough.
-~: Auf dem Tisch stehen zwei Teller. Sie hat den zweiten nicht erwähnt. | There are two plates on the table. She hasn't mentioned the second.
+~: Auf dem Tisch stehen zwei Teller. Sie hat den zweiten nicht erwähnt. | There are two plates on the table. She hasn't mentioned the second. <<does wenna look@down>>
 * (Dich setzen.) | (Sit down.)
 * Es brennt etwas an. | Something's burning. -> burnt
 ~: In dieser Küche passen neunundzwanzig Leute an den Tisch. Ihr sitzt an der Ecke. | In this kitchen the table seats twenty-nine. You sit at one corner of it.
@@ -244,11 +244,11 @@ wenna: Er hat heute früh den Tee gekocht. | He made the tea this morning.
 * Und? | And?
 * War er besser? | Was it any better? -> better
 wenna: Entsetzlich. Er kann es genau wie ich. | Horrible. He does it exactly the way I do.
-~: Du hast sie noch nie so stolz gesehen. | You've never seen her so proud.
+~: Du hast sie noch nie so stolz gesehen. | You've never seen her so proud. <<does wenna upright>>
 -> END
 @better
 wenna: Nein. | No.
-~: Sie trinkt ihn trotzdem aus. Du hast sie noch nie eine Tasse austrinken sehen. | She finishes it all the same. You've never seen her finish a cup.
+~: Sie trinkt ihn trotzdem aus. Du hast sie noch nie eine Tasse austrinken sehen. | She finishes it all the same. You've never seen her finish a cup. <<does wenna drink:cup>>
 -> END
 @lamp
 wenna: Ich zünde sie jeden Abend an. Ich weiß, dass keiner kommt. Es kommen trotzdem Leute. Gestern Bo, mit einem Fisch, ganz verlegen. | I light it every evening. I know nobody's coming. People come anyway. Yesterday it was Bo, with a fish, terribly embarrassed.
@@ -270,16 +270,16 @@ Setz dich. Nicht auf die Katze. Es gibt keine Katze? Dann ist es ein Kissen. | S
 
 == r.jorin.after10
 [done:m10, c2.jorin.home] <<about jorin 6>>
-~: Er steht auf, als du kommst. Er scheint es selbst nicht zu merken. | He gets up as you come closer. He doesn't seem to notice it himself.
+~: Er steht auf, als du kommst. Er scheint es selbst nicht zu merken. | He gets up as you come closer. He doesn't seem to notice it himself. <<does jorin upright>>
 jorin: Sefa hat mir ein Tau in die Hand gegeben und gesagt: Halt mal. Das war vor zwei Stunden. | Sefa put a rope in my hand and said: hold this. That was two hours ago.
 * Du darfst loslassen. | You're allowed to let go.
 * Wie ist es? | How is it? -> how
-~: Er sieht das Tau an. Er denkt ernsthaft darüber nach. | He looks at the rope. He gives it serious thought.
+~: Er sieht das Tau an. Er denkt ernsthaft darüber nach. | He looks at the rope. He gives it serious thought. <<does jorin look@down*1.4, think>>
 jorin: Noch nicht. | Not yet.
 -> END
 @how
 jorin: Laut. Sie reden alle durcheinander, und keiner wartet, bis ich fertig bin. | Loud. They all talk at once, and nobody waits for me to finish.
-~: Es dauert, bis dir auffällt, dass das keine Beschwerde war. | It takes you a while to realise that this wasn't a complaint.
+~: Es dauert, bis dir auffällt, dass das keine Beschwerde war. | It takes you a while to realise that this wasn't a complaint. <<does jorin still>>
 
 == r.jorin.door
 [done:m10, c2.jorin.home] <<about jorin 4>>
@@ -289,7 +289,7 @@ jorin: Tarn war hier. Er hat von einer Tür gesprochen. | Tarn was here. He talk
 jorin: Dass ich ihn damals gesehen habe. Oben am Fenster. Ich dachte, er zählt mit. | That I saw him that night. Up at the window. I thought he was counting along with me.
 -> END
 @angry
-~: Er zieht das Tau einmal um den Poller, ordentlich, und noch einmal. | He takes the rope once round the bollard, neatly, and then once more.
+~: Er zieht das Tau einmal um den Poller, ordentlich, und noch einmal. | He takes the rope once round the bollard, neatly, and then once more. <<does jorin wind:rope>>
 jorin: Montags. | On Mondays.
 
 == ~r.jorin

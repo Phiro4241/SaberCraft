@@ -49,9 +49,9 @@ $item.s1.lamp = Bos Bootslampe | Bo's boat lamp
 
 == s1.jetty
 [night] -> dark
-[!w.mist.burnt] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are.
-[w.mist.burnt, w.mist.mended] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are.
-[w.mist.burnt, !w.mist.mended] ~: Bo sieht nicht auf. Unter seinem Arm klemmen Bretter. Sie riechen noch nach Baum. | Bo doesn't look up. He has boards under his arm. They still smell of tree.
+[!w.mist.burnt] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are. <<does bo mend:net@down>>
+[w.mist.burnt, w.mist.mended] ~: Bo sieht nicht auf. Auf seinen Knien liegt ein Netz, das älter ist als du. | Bo doesn't look up. The net across his knees is older than you are. <<does bo mend:net@down>>
+[w.mist.burnt, !w.mist.mended] ~: Bo sieht nicht auf. Unter seinem Arm klemmen Bretter. Sie riechen noch nach Baum. | Bo doesn't look up. He has boards under his arm. They still smell of tree. <<does bo look@down>>
 [w.mist.burnt, w.mist.mended] bo: Bleib auf den hellen Brettern. Den schwarzen trau ich noch nicht. | Keep to the pale boards. The black ones I don't trust yet.
 [w.mist.burnt, !w.mist.mended] bo: Kein Steg, kein Boot. Erst die Bretter. | No jetty, no boat. Boards first.
 [!w.mist.burnt] bo: Zu hell. | Too light.
@@ -72,10 +72,10 @@ bo: Zwei Sachen. Dann raus. | Two things. Then out.
 [w.mist.burnt, !w.mist.mended] -> nails
 bo: Zwei Sachen. Die Lampe. Und der Knoten. | Two things. The lamp. And the knot.
 @go
-~: Er rückt zur Seite und hält dir ein Stück Netz hin. | He shifts over and holds out a piece of net to you. <<do s1.help>>
+~: Er rückt zur Seite und hält dir ein Stück Netz hin. | He shifts over and holds out a piece of net to you. <<do s1.help; does bo offer:net>>
 -> END
 @nails
-~: Er gibt dir den Hammer. Den guten. Er selbst nimmt den Stein. | He gives you the hammer. The good one. He takes the stone himself. <<do s1.help>>
+~: Er gibt dir den Hammer. Den guten. Er selbst nimmt den Stein. | He gives you the hammer. The good one. He takes the stone himself. <<do s1.help; does bo give:hammer>>
 
 $s1.mend.lamp = Die Lampe deckst du zu. Draußen wollen wir sehen. Nicht gesehen werden. | Cover the lamp. Out there we want to see. Not be seen.
 $s1.mend.1 = Links rum. Rechts rum macht's jeder. | Over left. Anybody can do right.
@@ -85,7 +85,7 @@ $s1.mend.wait = Noch nicht. Die Lichter da drüben müssen erst an. | Not yet. T
 $s1.mend.now = Jetzt. | Now.
 
 == s1.knot
-~: Ein Ruck an der Schlaufe, und das ganze Netz fällt dir auf die Füße. | One tug at the loop, and the whole net drops on your feet.
+~: Ein Ruck an der Schlaufe, und das ganze Netz fällt dir auf die Füße. | One tug at the loop, and the whole net drops on your feet. <<does bo yank>>
 bo: Hält einen Kutter. Und ein Kind kriegt ihn auf. Mit kalten Fingern. | It'll hold a cutter. And a child can undo it. With cold fingers.
 * Wozu soll den ein Kind aufkriegen? | Why should a child need to undo it?
 * Wer hat dir den beigebracht? | Who taught you that? -> who
@@ -93,7 +93,7 @@ bo: Hoffentlich zu nichts. | Hopefully no reason.
 -> END
 @who
 bo: Keiner. Den hab ich gemacht, nachdem ich einen mal nicht aufgekriegt hab. | Nobody. I made it up after one I couldn't undo.
-~: Er sieht auf seine verbundene Hand. Dann auf deine. | He looks at his bandaged hand. Then at yours.
+~: Er sieht auf seine verbundene Hand. Dann auf deine. | He looks at his bandaged hand. Then at yours. <<does bo look@hands*1.4, look@belt>>
 
 # --- Out ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -153,22 +153,22 @@ $s1.strand.2 = Das ist kein Großes. | That's not a big one.
 
 == s1.bank
 bo: Das ist ein Junges. | That's a young one.
-~: Das Netz ist überall. Wo es sitzt, leuchtet die Haut nicht mehr. | The net is everywhere. Where it sits, the skin has stopped glowing.
+~: Das Netz ist überall. Wo es sitzt, leuchtet die Haut nicht mehr. | The net is everywhere. Where it sits, the skin has stopped glowing. <<does bo look@down>>
 bo: Wenn der Nebel fort ist, liegt es trocken. Dann erledigt sich das. | Once the fog's gone it's lying dry. Then that's that.
 * Was ist es wert? | What is it worth? -> worth
 * Und was willst du? | And what do you want? -> want
 * Ich mache es los. | I'll get it out. -> hands
 @worth
 bo: Das Fett brennt. Fünf Winter, das ganze Dorf. | The fat burns. Five winters, the whole village.
-~: Hinter euch, wo der Nebel tief ist, geht etwas auf und ab. | Behind you, where the fog is deep, something is pacing.
+~: Hinter euch, wo der Nebel tief ist, geht etwas auf und ab. | Behind you, where the fog is deep, something is pacing. <<does bo hark>>
 * Und was willst du? | And what do you want? -> want
 * Dann weiß ich Bescheid. | Then I know what I need to. -> hands
 @want
-~: Er macht den Mund auf. Er macht ihn wieder zu. | He opens his mouth. He closes it again.
+~: Er macht den Mund auf. Er macht ihn wieder zu. | He opens his mouth. He closes it again. <<does bo almost*1.8, still>>
 bo: Hat nie einer gefragt. | Nobody ever asked.
 @hands
 bo: Ich krieg's nicht auf. Damit nicht. | I can't undo it. Not with these.
-~: Beide Hände sind verbunden. Die eine blutet durch. | Both his hands are bandaged. One is bleeding through.
+~: Beide Hände sind verbunden. Die eine blutet durch. | Both his hands are bandaged. One is bleeding through. <<does bo showhand>>
 bo: Die Harpune heb ich auch nicht mehr. Da steckt sie. Den Knoten kennst du. | Can't lift the harpoon any more either. There it is. The knot you know.
 
 $s1.bank.knot.1 = Links rum war's. Also rechts rum auf. | Over left, it was. So it comes undone right.
@@ -214,7 +214,7 @@ $s1.dark.3 = Die ruft morgen auch noch. | She'll still be calling tomorrow.
 # --- On the jetty, in the morning ---------------------------------------------------------------------------------------------------------
 
 == s1.end.free
-~: Bo hat zwei Fische auf die Planken gelegt. Es sind die größten von elf. | Bo has laid two fish on the planks. They're the biggest of the eleven.
+~: Bo hat zwei Fische auf die Planken gelegt. Es sind die größten von elf. | Bo has laid two fish on the planks. They're the biggest of the eleven. <<does bo present@down>>
 bo: Ich fahr da raus, seit ich zwölf bin. | I've been going out there since I was twelve.
 bo: Reingeholt hab ich viel, losgemacht noch nie was. | I've brought plenty in and never once let anything go.
 bo: Morgen um vier, wenn du magst. | Tomorrow at four, if you like.
@@ -222,13 +222,13 @@ bo: Morgen um vier, wenn du magst. | Tomorrow at four, if you like.
 * Gern. | I'd like that. -> glad
 * Was stand auf dem Brett? | What did the plank say? -> plank
 @three
-~: Er sieht aus, als hätte er sich dabei verhoben. | He looks as if he has strained something doing it.
+~: Er sieht aus, als hätte er sich dabei verhoben. | He looks as if he has strained something doing it. <<does bo still>>
 -> lamp
 @glad
 bo: Zieh was Warmes an. | Wear something warm.
 -> lamp
 @plank
-~: Er isst seinen Fisch auf. Er wischt sich die Hände ab. Er sieht aufs Wasser, das keins ist. | He finishes his fish. He wipes his hands. He looks at the water that isn't any. <<set s1.asked>>
+~: Er isst seinen Fisch auf. Er wischt sich die Hände ab. Er sieht aufs Wasser, das keins ist. | He finishes his fish. He wipes his hands. He looks at the water that isn't any. <<set s1.asked; does bo brush*1.8, look@past>>
 [s2.bo] bo: Weißt du doch. | You know what it said.
 [s2.bo] -> lamp
 bo: Frag mich das mal an Land. | Ask me that on land some time.
@@ -245,9 +245,9 @@ bo: Geh ins Bett. | Go to bed.
 * Bo. | Bo.
 * (Nichts sagen.) | (Say nothing.)
 bo: Deine Lampe. Gib her. | Your lamp. Give it here.
-~: Er füllt sie. Sie brennt heller als vorher, und ein wenig blau. | He fills it. It burns brighter than before, and a little blue. <<do s1.lamp>>
+~: Er füllt sie. Sie brennt heller als vorher, und ein wenig blau. | He fills it. It burns brighter than before, and a little blue. <<do s1.lamp; does bo pour:can>>
 bo: Die geht dir nicht mehr aus. | That won't go out on you again.
-~: Draußen ruft es. Bo macht die Tür seines Hauses zu, obwohl er noch davor steht. | Out there, something calls. Bo closes the door of his house, though he is still standing outside it.
+~: Draußen ruft es. Bo macht die Tür seines Hauses zu, obwohl er noch davor steht. | Out there, something calls. Bo closes the door of his house, though he is still standing outside it. <<does bo hark>>
 
 $who.s1.kid = Ein Kind | A child
 

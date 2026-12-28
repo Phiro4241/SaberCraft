@@ -5,7 +5,7 @@
 
 == r.ansa.first
 [!done:m8] <<about ansa 9>>
-~: Sie nimmt dein Handgelenk, bevor sie dich ansieht, und zählt. | She takes your wrist before she looks at you, and counts.
+~: Sie nimmt dein Handgelenk, bevor sie dich ansieht, und zählt. | She takes your wrist before she looks at you, and counts. <<does ansa takehand>>
 ansa: Achtundachtzig im Stehen. Entweder du hast Angst vor Ärzten, oder du bist zu Fuß gekommen. | Eighty-eight, standing still. Either you're afraid of doctors or you walked here.
 * Beides. | Both.
 * Mir fehlt nichts. | There's nothing wrong with me. -> fine
@@ -17,7 +17,7 @@ ansa: Das sagen alle. Manche davon tropfen dabei. | Everybody says that. Some of
 ansa: Hier drin gilt eine einzige Regel. Draußen kannst du sein, was du willst. Hier bist du ein Puls. | There is one rule in here. Outside you can be whatever you like. In here you are a pulse.
 * Auch die in Weiß? | Even the ones in white?
 * Einverstanden. | Fair enough. -> END
-~: Auf dem Haken neben der Tür hängt ein Helm. Er gehört niemandem, der gerade hier ist. | A helmet hangs on the hook by the door. It belongs to nobody who is here right now.
+~: Auf dem Haken neben der Tür hängt ein Helm. Er gehört niemandem, der gerade hier ist. | A helmet hangs on the hook by the door. It belongs to nobody who is here right now. <<does ansa look@behind>>
 ansa: Die husten genauso. Der Nebel fragt nicht nach dem Dienstgrad. | They cough just the same. The fog doesn't ask for rank.
 
 == r.ansa.after1
@@ -32,15 +32,15 @@ ansa: Er schläft mit Licht. Das ist keine Krankheit. Das ist hier Allgemeinbild
 
 == r.ansa.sleep
 [done:m1] <<about ansa 3>>
-~: Drei Becher stehen auf dem Tisch. Alle drei sind halb voll und kalt. | There are three mugs on the desk. All of them half full and cold.
+~: Drei Becher stehen auf dem Tisch. Alle drei sind halb voll und kalt. | There are three mugs on the desk. All of them half full and cold. <<does ansa look@down>>
 * Wann hast du zuletzt geschlafen? | When did you last sleep?
 * Soll ich neuen machen? | Shall I make fresh? -> tea
 ansa: Was für ein Tag ist heute? | What day is it today?
-~: Du sagst es ihr. Sie rechnet kurz und behält das Ergebnis für sich. | You tell her. She does a quick sum and keeps the result to herself.
+~: Du sagst es ihr. Sie rechnet kurz und behält das Ergebnis für sich. | You tell her. She does a quick sum and keeps the result to herself. <<does ansa tally>>
 ansa: Ich höre Leute atmen. Das ist mein Problem. Wenn keiner atmet, liege ich wach, und wenn einer atmet, passe ich auf. <<set res.ansa.sleep>> | I listen to people breathing. That's my trouble. When nobody's breathing I lie awake, and when somebody is, I keep watch.
 -> END
 @tea
-~: Du setzt Wasser auf. Als du dich umdrehst, schläft sie im Sitzen, den Stift noch in der Hand. Genau eine Minute lang. | You put water on. When you turn round, she is asleep sitting up, the pen still in her hand. For exactly one minute.
+~: Du setzt Wasser auf. Als du dich umdrehst, schläft sie im Sitzen, den Stift noch in der Hand. Genau eine Minute lang. | You put water on. When you turn round, she is asleep sitting up, the pen still in her hand. For exactly one minute. <<does ansa nodoff>>
 ansa: Ich habe nachgedacht. <<set res.ansa.sleep; set res.ansa.tea; add c2.kind 1>> | I was thinking.
 * Natürlich. | Of course.
 
@@ -56,7 +56,7 @@ ansa: Leute, die auf dem Blatt eine Nummer haben. Ich schreibe daneben, wie es i
 
 == r.ansa.after3
 [done:m3, !done:m4] <<about ansa 6>>
-~: Sie zieht dir mit einer Pinzette etwas aus dem Ärmel. Es ist ein Salzkristall, so lang wie ein Fingernagel. | With a pair of tweezers she pulls something out of your sleeve. It is a salt crystal as long as a fingernail.
+~: Sie zieht dir mit einer Pinzette etwas aus dem Ärmel. Es ist ein Salzkristall, so lang wie ein Fingernagel. | With a pair of tweezers she pulls something out of your sleeve. It is a salt crystal as long as a fingernail. <<does ansa pluck>>
 ansa: Das war auf dem Weg nach innen. | This one was on its way in.
 * Danke. | Thank you.
 * Kann ich ihn behalten? | Can I keep it? -> keep
@@ -69,7 +69,7 @@ ansa: Das fragen sonst nur Kinder. Hier. Nicht in den Mund. | Usually only child
 
 == r.ansa.after4
 [done:m4, !done:m6] <<about ansa 6>>
-~: Sie wäscht sich die Hände. Sie waren schon sauber. Sie wäscht sie noch einmal. | She is washing her hands. They were clean already. She washes them again.
+~: Sie wäscht sich die Hände. Sie waren schon sauber. Sie wäscht sie noch einmal. | She is washing her hands. They were clean already. She washes them again. <<does ansa wash>>
 ansa: „Transportfähig.“ Das steht unter jedem Blatt aus der Feste. In meiner Schrift. | "Fit for transport." It's at the bottom of every form from the fort. In my handwriting.
 * Du wolltest sie da herausholen. | You were trying to get them out of there.
 * Wusstest du, wohin? | Did you know where to? -> where
@@ -99,16 +99,16 @@ ansa: Und du? Schläfst du? | And you? Are you sleeping?
 ansa: Das ist entweder ein gutes Zeichen oder Schock. Komm morgen wieder, dann wissen wir es. | That's either a good sign or shock. Come back tomorrow and we'll know.
 -> END
 @no
-~: Sie schiebt dir einen der drei Becher hin. Er ist warm. Jemand muss ihn eben gemacht haben. | She pushes one of the three mugs towards you. It is warm. Somebody must have just made it.
+~: Sie schiebt dir einen der drei Becher hin. Er ist warm. Jemand muss ihn eben gemacht haben. | She pushes one of the three mugs towards you. It is warm. Somebody must have just made it. <<does ansa slide:mug>>
 ansa: Dann bleib hier sitzen. Ich passe sowieso auf. | Then sit here. I'm keeping watch anyway.
 
 == r.ansa.after8
 [done:m8, !done:m10] <<about ansa 6>>
-~: Sie sitzt auf dem Boden, mit dem Rücken an Bett drei. In Bett drei liegt ein Sturmtruppler ohne Helm. Daneben schläft der Fischer, der ihn hergetragen hat. | She is sitting on the floor with her back against bed three. In bed three lies a stormtrooper without a helmet. Next to him sleeps the fisherman who carried him in.
+~: Sie sitzt auf dem Boden, mit dem Rücken an Bett drei. In Bett drei liegt ein Sturmtruppler ohne Helm. Daneben schläft der Fischer, der ihn hergetragen hat. | She is sitting on the floor with her back against bed three. In bed three lies a stormtrooper without a helmet. Next to him sleeps the fisherman who carried him in. <<does ansa look@down>>
 [c2.infirmary] ansa: Siebenundvierzig. Alle in Betten. Weil du die Betten hingestellt hast. Weißt du, wie viel Zeit ein Bett spart? | Forty-seven. All of them in beds. Because you put the beds there. Do you know how much time a bed saves?
 [!c2.infirmary] ansa: Siebenundvierzig. Die meisten auf Türen. Man kann erstaunlich gut auf Türen liegen. | Forty-seven. Most of them on doors. You can lie on a door surprisingly well.
 [c2.oswin.dead] ansa: Und einer, bei dem ich nur noch die Uhr ansehen konnte. Er hat gelächelt, das war das Schlimmste. | And one where all I could do was look at the clock. He was smiling, that was the worst of it.
-~: Sie sagt das im Sitzen. Du hast sie noch nie sitzen sehen. | She says this sitting down. You have never seen her sit.
+~: Sie sagt das im Sitzen. Du hast sie noch nie sitzen sehen. | She says this sitting down. You have never seen her sit. <<does ansa sigh>>
 * Hast du geschlafen? | Have you slept?
 * Was brauchst du? | What do you need? -> need
 ansa: Ich sitze. Das ist die Vorstufe. | I'm sitting. That's the preliminary stage.
@@ -118,14 +118,14 @@ ansa: Dass morgen niemand kommt. Nur einen Tag. Setz das bitte auf deine Liste. 
 
 == r.ansa.after10
 [done:m10] <<about ansa 6>>
-~: Auf der Tür klebt ein Zettel: „Bin da. Schlafe. Nur bei Blut.“ | There is a note on the door: "I'm in. Asleep. Blood only."
+~: Auf der Tür klebt ein Zettel: „Bin da. Schlafe. Nur bei Blut.“ | There is a note on the door: "I'm in. Asleep. Blood only." <<does ansa rubeyes>>
 ansa: Neun Stunden. Am Stück. Ich bin aufgewacht und habe gedacht, ich bin tot. | Nine hours. In one go. I woke up and thought I was dead.
 * Und? | And?
 * Steht dir gut. | It suits you. -> suits
 ansa: Dann hat draußen etwas geplätschert. Ich habe zehn Minuten gebraucht, um darauf zu kommen, was das ist. Ich habe das Geräusch noch nie gehört. | Then something was lapping outside. It took me ten minutes to work out what it was. I'd never heard that sound before.
 -> END
 @suits
-~: Sie sieht in das Glas des Schranks, als würde sie sich eine Zweitmeinung holen. | She looks into the glass of the cabinet as if to get a second opinion.
+~: Sie sieht in das Glas des Schranks, als würde sie sich eine Zweitmeinung holen. | She looks into the glass of the cabinet as if to get a second opinion. <<does ansa look@aside>>
 ansa: Achtundfünfzig. Dein Puls. Du hast es nicht gemerkt, oder? Ich habe dein Handgelenk schon die ganze Zeit. | Fifty-eight. Your pulse. You didn't notice, did you? I've had your wrist the whole time.
 
 == r.ansa.menu
@@ -142,7 +142,7 @@ ansa: Du bist die einzige Person, die hier hereinkommt und etwas dalässt. | You
 
 == r.tarn.first
 [!done:m8] <<about tarn 9>>
-~: Er legt ein Blatt über ein anderes Blatt, ohne hinzusehen. Das kann er sehr schnell. | He lays one sheet over another without looking. He is very quick at it.
+~: Er legt ein Blatt über ein anderes Blatt, ohne hinzusehen. Das kann er sehr schnell. | He lays one sheet over another without looking. He is very quick at it. <<does tarn shuffle:paper>>
 tarn: Tarn Velis. Ich spreche für die Stadt. Meistens leise. | Tarn Velis. I speak for the town. Softly, for the most part.
 * Mit wem? | To whom?
 * Und was sagt die Stadt? | And what does the town say? -> says
@@ -159,15 +159,15 @@ tarn: Man hat mir berichtet, in der Cantina sei gestern gesungen worden. | I'm t
 * Gesummt. | Humming.
 * Ist das verboten? | Is that forbidden? -> law
 tarn: Dann werde ich schreiben: Gesummt. Danke. Das sind vier Buchstaben weniger Ärger. | Then I shall write: humming. Thank you. That is a good deal less trouble than singing.
-~: Er schreibt nichts. Er wartet, bis du aus der Tür bist, um das Lied nicht wiederzuerkennen. | He writes nothing. He is waiting for you to leave, so that he doesn't have to recognise the song.
+~: Er schreibt nichts. Er wartet, bis du aus der Tür bist, um das Lied nicht wiederzuerkennen. | He writes nothing. He is waiting for you to leave, so that he doesn't have to recognise the song. <<does tarn look@away>>
 -> END
 @law
 tarn: Seit heute. Vorher war es nicht nötig. In zweiundzwanzig Jahren hat es niemand ausprobiert. | As of today. It wasn't necessary before. In twenty-two years nobody had tried.
-~: Seine Hand liegt auf der Schreibtischplatte. Zwei Finger halten einen Takt, bis er es merkt. | His hand is lying on the desk. Two fingers are keeping time, until he notices.
+~: Seine Hand liegt auf der Schreibtischplatte. Zwei Finger halten einen Takt, bis er es merkt. | His hand is lying on the desk. Two fingers are keeping time, until he notices. <<does tarn drum*2.6, still>>
 
 == r.tarn.bow
 [done:m1, !done:m6] <<about tarn 3>>
-~: Er steht vor dem Spiegel im Flur und übt eine Verbeugung. Er bricht ab, als er dich sieht. | He is standing at the mirror in the hall, practising a bow. He breaks off when he sees you.
+~: Er steht vor dem Spiegel im Flur und übt eine Verbeugung. Er bricht ab, als er dich sieht. | He is standing at the mirror in the hall, practising a bow. He breaks off when he sees you. <<does tarn bow*2.4, startle>>
 tarn: Zwei Handbreit. Weniger nehmen sie übel. Mehr merken sie sich. | Two hands deep. Any less and they take offence. Any more and they remember it.
 * Wie halten Sie das aus? | How do you bear it?
 * Tut das nicht weh? | Doesn't that hurt? -> hurt
@@ -182,7 +182,7 @@ tarn: Im Rücken? Nein. <<set res.tarn.bow>> | My back? No.
 tarn: Sie waren auf der Salzebene. Ich frage nicht. Ich stelle fest, dass ich nicht frage. | You were out on the salt flats. I'm not asking. I am noting that I'm not asking.
 * Da liegt ein Schiff mit einem Namen. | There's a ship out there with a name on it.
 * Dann erzähle ich nichts. | Then I'm not telling. -> silent
-~: Er dreht den Stift um. Das stumpfe Ende nach unten, so kann er nichts schreiben. | He turns his pen upside down. Blunt end first, he can't write anything that way.
+~: Er dreht den Stift um. Das stumpfe Ende nach unten, so kann er nichts schreiben. | He turns his pen upside down. Blunt end first, he can't write anything that way. <<does tarn twist:pen>>
 tarn: Es gibt einen Aktenordner dazu. Er ist leer. Ich habe ihn selbst geleert, auf Anordnung. Den Ordner habe ich behalten. | There is a file about that. It's empty. I emptied it myself, under orders. I kept the folder.
 -> END
 @silent
@@ -203,7 +203,7 @@ tarn: Ich bin Ihnen nicht dankbar. Ich möchte nur, dass Sie wissen, dass ich he
 
 == r.tarn.after6
 [done:m6, !done:m8] <<about tarn 6>>
-~: Der leere Ordner liegt auf dem Tisch. Er hat ihn aufgeschlagen, als stünde etwas darin. | The empty folder is on the desk. He has opened it as if there were something inside.
+~: Der leere Ordner liegt auf dem Tisch. Er hat ihn aufgeschlagen, als stünde etwas darin. | The empty folder is on the desk. He has opened it as if there were something inside. <<does tarn look@down>>
 tarn: Ich war dreißig. Ich war der Schreiber. Der Sprecher vor mir war krank, also habe ich in jener Nacht an die Türen geklopft. An jede. | I was thirty. I was the clerk. The speaker before me was ill, so I was the one who knocked on the doors that night. On every one of them.
 * Um zu helfen? | To help?
 * Was haben Sie gesagt? | What did you say? -> said
@@ -218,15 +218,15 @@ tarn: Und unten an der Lampe stand ein Junge und hat jedes Mal hochgesehen, wenn
 tarn: Weil ich seitdem jeden Tag Türen offen halte, die niemand braucht. Und weil ich nicht weiß, ob ich es heute anders machen würde. <<set res.tarn.door>> | Because since then I've spent every day holding doors open that nobody needs. And because I don't know whether I would do any better today.
 -> END
 @go
-~: Als du an der Tür bist, sagt er es noch einmal, aber nicht zu dir. <<set res.tarn.door>> | When you are at the door, he says it once more, but not to you.
+~: Als du an der Tür bist, sagt er es noch einmal, aber nicht zu dir. <<set res.tarn.door; does tarn look@down>> | When you are at the door, he says it once more, but not to you.
 tarn: Es geht vorbei. | It will pass.
 
 == r.tarn.after8
 [done:m8, !done:m10] <<about tarn 6>>
-~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes.
+~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes. <<does tarn look@down>>
 [c2.gate] tarn: Sechshundert Menschen in meinem Sitzungssaal. Jemand hat in das Goldene Buch gekotzt. Es war der beste Abend, den der Saal je gesehen hat. | Six hundred people in my council chamber. Somebody was sick in the Golden Book. It was the finest evening that chamber has ever seen.
 [!c2.gate] tarn: Ich habe das Tor aufgemacht. Zu spät, aber ich habe es aufgemacht. Schreiben Sie bitte beides auf, falls jemand fragt. | I opened the gate. Too late, but I opened it. If anybody asks, please write down both.
-~: Er steht in Strümpfen da und hat es nicht bemerkt. | He is standing there in his socks and hasn't noticed.
+~: Er steht in Strümpfen da und hat es nicht bemerkt. | He is standing there in his socks and hasn't noticed. <<does tarn look@hands>>
 * Diesmal sind Sie hinausgegangen. | This time you went out.
 * Ihre Schuhe. | Your shoes. -> shoes
 tarn: Ja. Es ist gar nicht so weit bis zur Lampe. Einundneunzig Schritte. Ich hatte es immer für weiter gehalten. | Yes. It isn't far to the lamp at all. Ninety-one steps. I had always believed it was further.
@@ -242,13 +242,13 @@ tarn: Ich habe heute früh meinen Rücktritt geschrieben. Dann ist Sefa gekommen
 tarn: Sie hat zwei Rechtschreibfehler angestrichen und ihn aus dem Fenster geworfen. | She underlined two spelling mistakes and threw it out of the window.
 [c2.jorin.home] tarn: Er ist hier, nicht wahr? Ich muss zu ihm. Ich habe elf Tonlagen, und keine davon passt. | He's here, isn't he? I have to go to him. I have eleven tones of voice, and not one of them fits.
 [c2.jorin.quay / c2.jorin.deep] tarn: Ich wollte ihm etwas sagen. Zweiundzwanzig Jahre lang habe ich daran gefeilt. Jetzt habe ich einen sehr guten Satz und niemanden, der ihn braucht. | I had something to say to him. I've been polishing it for twenty-two years. Now I have a very good sentence and nobody who needs it.
-~: Er zupft an seinen Manschetten und hört damit auf, als er es merkt. | He tugs at his cuffs, and stops when he catches himself.
+~: Er zupft an seinen Manschetten und hört damit auf, als er es merkt. | He tugs at his cuffs, and stops when he catches himself. <<does tarn straighten*1.6, still>>
 * Fang mit der Tür an. | Start with the door.
 * Sag es der Stadt. | Say it to the town. -> town
 tarn: Mit der Tür. Ja. Das ist kürzer als alles, was ich habe. | With the door. Yes. That's shorter than anything I've got.
 -> END
 @town
-~: Er sieht auf den Platz hinunter. Zum ersten Mal, seit du ihn kennst, steht er ganz gerade. | He looks down at the square. For the first time since you've known him, he is standing perfectly straight.
+~: Er sieht auf den Platz hinunter. Zum ersten Mal, seit du ihn kennst, steht er ganz gerade. | He looks down at the square. For the first time since you've known him, he is standing perfectly straight. <<does tarn upright@town.square>>
 tarn: In ganzen Sätzen. Du lieber Himmel. | In complete sentences. Good heavens.
 
 == ~r.tarn
@@ -264,9 +264,9 @@ tarn: In ganzen Sätzen. Du lieber Himmel. | In complete sentences. Good heavens
 
 == r.oda.first
 [!done:m8] <<about oda 9>>
-~: Das Messer hält an, mitten in einem Buchstaben. | The knife stops in the middle of a letter.
+~: Das Messer hält an, mitten in einem Buchstaben. | The knife stops in the middle of a letter. <<does oda still>>
 oda: Moment. Ein halbes R sieht aus wie ein P, und dann hat jemand für immer einen falschen Namen. | One moment. Half an R looks like a P, and then somebody has the wrong name for ever.
-~: Sie schneidet zu Ende, bläst den Staub weg und sieht dich dann erst an. | She finishes the cut, blows the dust away and only then looks at you.
+~: Sie schneidet zu Ende, bläst den Staub weg und sieht dich dann erst an. | She finishes the cut, blows the dust away and only then looks at you. <<does oda carve:knife*1.6, blow*1.2, look@you>>
 oda: So. Jetzt du. Hast du jemanden an der Wand? | There. Now you. Do you have anyone on the wall?
 * Nein. | No.
 * Ich weiß es nicht. | I don't know. -> unsure
@@ -298,7 +298,7 @@ oda: Gut. Und wenn du es weißt, sag es erst mir. Nicht dem Stein. <<start s2>> 
 oda: Ich hatte schon ein Brett herausgelegt. Für den Kleinen. Ein kurzes, „Pip“ braucht nicht viel. | I had already laid out a board. For the little one. A short one, "Pip" doesn't take up much.
 * Du kannst es wieder weglegen. | You can put it away again.
 * Du bist schnell. | You're quick. -> quick
-~: Sie dreht das Brett um. Auf der Rückseite steht, mit Bleistift: „Frühstück, Eier, Salz“. | She turns the board over. On the back, in pencil, it says: "breakfast, eggs, salt".
+~: Sie dreht das Brett um. Auf der Rückseite steht, mit Bleistift: „Frühstück, Eier, Salz“. | She turns the board over. On the back, in pencil, it says: "breakfast, eggs, salt". <<does oda turnover:board>>
 oda: Schon passiert. | Already have.
 -> END
 @quick
@@ -310,7 +310,7 @@ oda: Ich bin langsam. Deshalb fange ich früh an. Es ist mir jedes Mal eine Freu
 * Für wen ist die? | Who is that for?
 * Geht dir das Holz aus? | Running out of wood? -> wood
 oda: Für niemanden. Es ist frei. | For nobody. It's free.
-~: Sie sagt es ein wenig zu schnell für jemanden, der sonst für einen Buchstaben eine Stunde braucht. <<set res.oda.wall>> | She says it a little too fast for somebody who otherwise takes an hour over one letter.
+~: Sie sagt es ein wenig zu schnell für jemanden, der sonst für einen Buchstaben eine Stunde braucht. <<set res.oda.wall; does oda look@aside>> | She says it a little too fast for somebody who otherwise takes an hour over one letter.
 -> END
 @wood
 oda: Holz ist genug da. Es fehlt mir an Gewissheit. <<set res.oda.wall>> | There's plenty of wood. What I'm short of is certainty.
@@ -330,7 +330,7 @@ oda: Einmal. Mit Hammer und Meißel, für die Namen am Rumpf. Dann stand ich vor
 oda: Heute standen Leute vor meiner Wand und haben sich selbst gelesen. Mit dem Finger, von links nach rechts. | Today there were people standing at my wall, reading themselves. With one finger, left to right.
 [c2.prisoners>=1] oda: Einer hat gesagt: Das R ist schön geworden. | One of them said: the R came out nicely.
 [!c2.prisoners>=1] oda: Aus der Feste ist jemand heimgekommen, von allein, durch das offene Tor. Er hat mich gefragt, wer das sein soll. | Somebody came home from the fort, on foot, through the open gate. He asked me who that was supposed to be.
-~: Sie fährt mit dem Daumen über einen Buchstaben, den es nicht mehr braucht. | She runs her thumb over a letter nobody needs any more.
+~: Sie fährt mit dem Daumen über einen Buchstaben, den es nicht mehr braucht. | She runs her thumb over a letter nobody needs any more. <<does oda rail>>
 * Was machst du jetzt mit den Namen? | What will you do with the names now?
 * Was ist das für ein Gefühl? | What does that feel like? -> feel
 oda: Ich habe ein Tuch darübergehängt. Ich weiß, wie man sie ins Holz bekommt. Heraus hat noch nie jemand verlangt. | I've hung a cloth over them. I know how to get them into the wood. Nobody has ever asked for one out again.
@@ -340,7 +340,7 @@ oda: Wie ein Splitter, der herauskommt. Tut kurz weh, und dann guckst du dauernd
 
 == r.oda.after6
 [done:m6, !done:m8] <<about oda 6>>
-~: Sie steht vor der freien Stelle an der Wand. Vier Reihen. Neunundzwanzig hätten Platz. | She is standing in front of the empty patch on the wall. Four rows. There would be room for twenty-nine.
+~: Sie steht vor der freien Stelle an der Wand. Vier Reihen. Neunundzwanzig hätten Platz. | She is standing in front of the empty patch on the wall. Four rows. There would be room for twenty-nine. <<does oda look@away>>
 oda: Du hast sie gezählt. Man sieht es dir an, deine Lippen bewegen sich. | You've been counting. I can tell, your lips are moving.
 * Warum stehen sie nicht da? | Why aren't they up there?
 * Neunundzwanzig. | Twenty-nine. -> number
@@ -349,19 +349,19 @@ oda: Weil ich nicht lüge. An dieser Wand stehen die, die nicht wiederkommen. Vo
 @number
 oda: Eines davon war sehr klein. Es hat mir einmal einen Knopf geschenkt, für die Wand. Damit die Namen etwas zum Zumachen haben. | One of them was very small, and gave me a button once, for the wall. So that the names would have something to do themselves up with.
 @hand
-~: Sie nimmt deine Hand und legt sie auf das glatte Holz. Es ist warm, obwohl keine Sonne darauf scheint. | She takes your hand and lays it on the smooth wood. It is warm, although there is no sun on it.
+~: Sie nimmt deine Hand und legt sie auf das glatte Holz. Es ist warm, obwohl keine Sonne darauf scheint. | She takes your hand and lays it on the smooth wood. It is warm, although there is no sun on it. <<does oda takehand>>
 oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | One place less for me to worry about.
 
 == r.oda.after8
 [done:m8, !done:m10] <<about oda 6>>
-[c2.oswin.dead] ~: Das Brett ist lang. Darauf steht „Oswin Teel“, und darunter, viel kleiner: „Tam, komm rein.“ | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside."
+[c2.oswin.dead] ~: Das Brett ist lang. Darauf steht „Oswin Teel“, und darunter, viel kleiner: „Tam, komm rein.“ | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside." <<does oda look@down>>
 [c2.oswin.dead] oda: Er hat mir den Text vor zwanzig Jahren bezahlt. Ich habe gesagt, das sind zu viele Buchstaben. Er hat gesagt, er hat Zeit. | He paid me for the wording twenty years ago. I told him it was too many letters. He said he had time.
-[!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another.
+[!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another. <<does oda stow:board>>
 [!c2.oswin.dead] oda: Sieben habe ich gestern Abend hingelegt. Vorsichtshalber. Ich brauche keins. Kannst du die nehmen, bitte, ich sehe gerade schlecht. | I laid out seven last night. To be on the safe side. I don't need a single one. Could you take these, please, I can't see very well just now.
 ~: Am Boden liegen Späne von einer ganzen Nacht. | The floor is covered in a whole night's shavings.
 * (Ihr helfen.) | (Help her.)
 * Das war eine lange Nacht. | It was a long night. -> long
-~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1>> | You carry the wood inside together. It smells of resin and a little of smoke.
+~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1; does oda beam:beam>> | You carry the wood inside together. It smells of resin and a little of smoke.
 -> END
 @long
 oda: Sie sind alle lang. Diese hatte nur mehr Leute drin. | They are all long. This one just had more people in it.
@@ -372,7 +372,7 @@ oda: Sie sind alle lang. Diese hatte nur mehr Leute drin. | They are all long. T
 [c2.jorin.home] oda: Er hat ruhige Hände. Das sagt man so. Seine sind wirklich ruhig, zum ersten Mal, glaube ich. | He has steady hands. People say that. His really are steady, for the first time, I think.
 [c2.jorin.quay] oda: Ich habe das leere Brett aufgehängt. Das mit dem Namen liegt unter meinem Bett. Falls er es einmal selbst abholen will. | I hung up the blank board. The one with the name is under my bed. In case he ever wants to collect it himself.
 [c2.jorin.deep] oda: Ich war heute früh unten und habe nachgesehen. Sein Name schwimmt noch. Er ist schon ein Stück weiter draußen. | I went down early this morning to look. His name is still afloat. It's a little further out already.
-~: Sie wischt mit dem Ärmel über die Bank, auf der nichts mehr liegt. | She wipes her sleeve across the bench, which has nothing left on it.
+~: Sie wischt mit dem Ärmel über die Bank, auf der nichts mehr liegt. | She wipes her sleeve across the bench, which has nothing left on it. <<does oda brush>>
 * Und die übrigen? | And the rest?
 * Was machst du mit der Stelle? | What will you do with the patch? -> patch
 oda: Laufen herum. Auf fünfundzwanzig Planeten. Ich hebe mir den Hobel auf. | Walking around. On twenty-five planets. I'm keeping my plane handy.

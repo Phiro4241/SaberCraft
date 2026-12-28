@@ -17,12 +17,12 @@ $m1.marl.call2 = Das ist nicht lustig, Junge! | This isn't funny, boy!
 marl: Hast du einen Jungen gesehen? So hoch. Taschen voll Muscheln. Hört auf nichts. | Have you seen a boy? This high. Pockets full of shells. Listens to nothing.
 * Pip. Eben noch. | Pip. Just now.
 * Er wollte zur Rampe. | He was heading for the slipway.
-~: Der Mann mit der Laterne sieht zur alten Rampe. Er wird sehr ruhig. | The man with the lantern looks at the old slipway. He goes very quiet.
+~: Der Mann mit der Laterne sieht zur alten Rampe. Er wird sehr ruhig. | The man with the lantern looks at the old slipway. He goes very quiet. <<does marl look@town.slip.middle>>
 marl: Die, die singt. Seit Wochen redet er von dieser blöden Muschel. | The one that sings. He's been on about that stupid shell for weeks.
-[m1.pip.dared] ~: Du hast „Hol sie doch“ gesagt. Es ist noch keine Stunde her. | You said "Go and get it, then." That was less than an hour ago.
+[m1.pip.dared] ~: Du hast „Hol sie doch“ gesagt. Es ist noch keine Stunde her. | You said "Go and get it, then." That was less than an hour ago. <<does marl look@down>>
 sefa: Marl. Es steht schon über dem Schlick. | Marl. It's over the mud already.
 marl: Ich weiß, wo die Flut steht, Sefa! | I know where the tide is, Sefa!
-~: Er macht einen Schritt auf die Rampe. Sein Bein knickt weg, und er fängt sich am Geländer, als wäre das Absicht gewesen. | He takes a step onto the slipway. His leg gives, and he catches himself on the railing as if he'd meant to.
+~: Er macht einen Schritt auf die Rampe. Sein Bein knickt weg, und er fängt sich am Geländer, als wäre das Absicht gewesen. | He takes a step onto the slipway. His leg gives, and he catches himself on the railing as if he'd meant to. <<does marl stumble>>
 * Gib mir die Lampe. | Give me the lamp.
 * Ich gehe. | I'll go.
 * (Die Hand ausstrecken.) | (Hold out your hand.)
@@ -64,7 +64,7 @@ pip: Ist das eine echte Lampe? Eine von Marl? Dann geht's. | Is that a proper la
 pip: Du hast gesagt, ich soll sie holen. | You told me to get it.
 * Ja. Das war dumm von mir. | Yes. That was stupid of me.
 * Das bleibt unter uns. | Let's keep that between us. -> secret
-~: Er überlegt, ob Erwachsene das sagen dürfen. <<set m1.pip.sorry>> | He considers whether grown-ups are allowed to say that.
+~: Er überlegt, ob Erwachsene das sagen dürfen. <<set m1.pip.sorry; does pip think>> | He considers whether grown-ups are allowed to say that.
 pip: Geht schon. Ich war ja auch dumm. | It's all right. I was stupid too.
 -> shell
 @secret

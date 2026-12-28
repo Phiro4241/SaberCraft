@@ -16,12 +16,12 @@ nilo: Siehst du? Es funktioniert. | See? It works.
 
 == r.nilo.why
 [done:m1, !done:m6] <<about nilo 3>>
-~: Er sortiert Schrauben nach einer Ordnung, die nur er versteht. | He is sorting screws by a system only he understands.
+~: Er sortiert Schrauben nach einer Ordnung, die nur er versteht. | He is sorting screws by a system only he understands. <<does nilo arrange>>
 * Worüber habt ihr euch eigentlich gestritten? | What did you two actually fall out about?
 * Zwanzig Jahre? | Twenty years? -> years
 nilo: Über eine Lampe. Ob man sie ins Fenster stellt oder nicht. | About a lamp. Whether to put it in the window or not.
 * Und? | And?
-~: Er hat plötzlich eine Schraube in der Hand, die in keine Schachtel passt. | Suddenly he's holding a screw that doesn't fit any of the boxes.
+~: Er hat plötzlich eine Schraube in der Hand, die in keine Schachtel passt. | Suddenly he's holding a screw that doesn't fit any of the boxes. <<does nilo look@hands>>
 nilo: Wir haben sie nicht reingestellt. <<set res.pasks.lamp>> | We didn't put it there.
 -> END
 @years
@@ -94,7 +94,7 @@ nilo: Boote. Alle wollen plötzlich Boote. Ich habe dreihundert Speederteile und
 * Und was sagt Bexa? | What does Bexa say?
 * Bau Boote daraus. | Make boats out of them. -> build
 nilo: Frag sie selbst. ... Nein. Warte. Ich frage sie. | Ask her yourself. ... No. Wait. I'll ask her.
-~: Er geht hinüber. Es sind elf Schritte. Er hat sie wohl noch nie gezählt. | He walks over. It's eleven steps. He has probably never counted them.
+~: Er geht hinüber. Es sind elf Schritte. Er hat sie wohl noch nie gezählt. | He walks over. It's eleven steps. He has probably never counted them. <<does nilo look@bexa>>
 -> END
 @build
 nilo: Mit einem halben Anker? ... Gib mir bis morgen. | With half an anchor? ... Give me until tomorrow.
@@ -108,7 +108,7 @@ nilo: Heute nicht. Der beliebteste Artikel auf diesem Markt. | Not today. The mo
 -> END
 @tell
 nilo: Ja. Sag ihr, dass ihr Zelt links schief hängt. | Yes. Tell her that her awning's crooked on the left.
-~: Er sieht hinüber, und einen Moment lang sieht er gar nicht das Zelt an. <<set res.nilo.tell>> | He looks across, and for a moment it isn't the awning he's looking at.
+~: Er sieht hinüber, und einen Moment lang sieht er gar nicht das Zelt an. <<set res.nilo.tell; does nilo look@bexa>> | He looks across, and for a moment it isn't the awning he's looking at.
 
 # --- Bexa ----------------------------------------------------------------------------------------------------------
 
@@ -130,10 +130,10 @@ bexa: Und? Was will er? | Well? What does he want?
 * Dein Zelt hängt links schief. | Your awning's crooked on the left.
 * Ich soll dich grüßen. | He sends his love. -> greet
 bexa: Es hängt rechts zu hoch. Sag ihm das. | It's too high on the right. Tell him that.
-~: Sie rückt es links zurecht, als du dich umdrehst. | She straightens it on the left as soon as you turn away.
+~: Sie rückt es links zurecht, als du dich umdrehst. | She straightens it on the left as soon as you turn away. <<does bexa straighten>>
 -> END
 @greet
-~: Sie sieht dich an, dann den Stand gegenüber, dann wieder dich. | She looks at you, then at the stall opposite, then back at you.
+~: Sie sieht dich an, dann den Stand gegenüber, dann wieder dich. | She looks at you, then at the stall opposite, then back at you. <<does bexa look@you*1.4, look@nilo*1.4, look@you>>
 bexa: Du lügst schlecht. Mach das öfter. <<add c2.kind 1>> | You're a bad liar. Do it more often.
 
 == r.bexa.after1
@@ -145,7 +145,7 @@ bexa: Leg ab, das dauert fünf Minuten. Und Pip bekommt eine Mütze, damit er en
 -> END
 @tripped
 bexa: Über Zähne. | Over teeth.
-~: Sie näht es, während du es noch anhast. Sie sticht dich genau einmal. Mit Absicht, glaubst du. | She stitches it while you're still wearing it. She pricks you exactly once. On purpose, you think.
+~: Sie näht es, während du es noch anhast. Sie sticht dich genau einmal. Mit Absicht, glaubst du. | She stitches it while you're still wearing it. She pricks you exactly once. On purpose, you think. <<does bexa mend>>
 
 == r.bexa.lamp
 [res.pasks.lamp, !done:m6] <<about bexa 4>>
@@ -153,7 +153,7 @@ bexa: Er hat dir von der Lampe erzählt. | He told you about the lamp.
 * Nur, dass ihr gestritten habt. | Only that you quarrelled.
 * Welches Fenster war es? | Which window was it? -> window
 bexa: ICH wollte sie hineinstellen. Schreib das irgendwo auf. | I was the one who wanted to put it there. Write that down somewhere.
-~: Sie faltet dasselbe Tuch dreimal. | She folds the same cloth three times.
+~: Sie faltet dasselbe Tuch dreimal. | She folds the same cloth three times. <<does bexa fold:cloth>>
 bexa: Aber ich habe es auch nicht getan. Das ist der Teil, über den wir nicht reden. | But I didn't do it either. That's the part we don't talk about.
 -> END
 @window
@@ -183,12 +183,12 @@ bexa: Sie hat sich blaue ausgesucht. Weil blau lauter klingt, wenn man läuft, s
 
 == r.bexa.after6
 [done:m6, !done:m8] <<about bexa 6>>
-~: Sie fragt nicht. Sie legt dir etwas um die Schultern. Es ist grün und sehr weich. | She doesn't ask. She lays something round your shoulders. It's green and very soft.
+~: Sie fragt nicht. Sie legt dir etwas um die Schultern. Es ist grün und sehr weich. | She doesn't ask. She lays something round your shoulders. It's green and very soft. <<does bexa give:cloth>>
 bexa: Ich habe damals zwei gestrickt. Einen habe ich noch. | I knitted two of them, back then. I still have one.
 * Danke. | Thank you.
 [res.pasks.scarf] bexa: Er hat dir also erzählt, wo der andere hin ist. | So he told you where the other one went.
 [!res.pasks.scarf] bexa: Den anderen habe ich vom Balkon geworfen. Er hat ihn gefangen. Er hat hochgeschaut und gewinkt. | The other I threw from the balcony. He caught it. He looked up and waved.
-~: Sie zieht den einen Handschuh glatt, obwohl er schon glatt ist. | She smooths the one glove, though it is smooth already.
+~: Sie zieht den einen Handschuh glatt, obwohl er schon glatt ist. | She smooths the one glove, though it is smooth already. <<does bexa smoothe:cloth>>
 * Es war mehr, als alle anderen getan haben. | It was more than anyone else did.
 bexa: Das ist das Schlimmste, was mir je einer Nettes gesagt hat. | That's the worst nice thing anyone has ever said to me.
 
@@ -213,7 +213,7 @@ nilo: Sag meiner Frau, ich habe sie hineingestellt. | Tell my wife I'm the one w
 bexa: Nilo. Die Lampe steht im Fenster. | Nilo. The lamp is in the window.
 nilo: Ich weiß, Bex. Ich hab sie hineingestellt. | I know, Bex. I put it there.
 @both
-~: Beide sehen zum Kai. Dann streiten sie sich darüber, wer das Öl bezahlt. | They both look towards the quay. Then they argue about who's paying for the oil.
+~: Beide sehen zum Kai. Dann streiten sie sich darüber, wer das Öl bezahlt. | They both look towards the quay. Then they argue about who's paying for the oil. <<does nilo look@town.quay>>
 
 == r.bexa.last
 [done:m10] <<about bexa 3>>
@@ -240,7 +240,7 @@ bexa: Ich habe noch Wolle davon. Man weiß ja nie, wer friert. | I've still got 
 
 == r.hesk.first
 [!done:m8] <<about hesk 9>>
-~: Zwei Augen lesen. Eines sieht dich an. Das vierte passt auf die anderen auf. | Two eyes are reading. One is looking at you. The fourth keeps watch over the others.
+~: Zwei Augen lesen. Eines sieht dich an. Das vierte passt auf die anderen auf. | Two eyes are reading. One is looking at you. The fourth keeps watch over the others. <<does hesk read:datapad>>
 hesk: Näher. Ich schreie nicht. Schreien ist gratis und deshalb nichts wert. | Closer. I don't shout. Shouting is free and therefore worthless.
 * Womit handelst du? | What do you deal in?
 * Und wenn ich nichts verstehe? | And if I can't understand you? -> not
@@ -275,14 +275,14 @@ hesk: Dass ich vier Augen habe und keine Ohren. | That I have four eyes and no e
 == r.hesk.radio
 [done:m3, !active:s5, !done:s5] <<about hesk 3>>
 hesk: Für dich. Gratis. Merk dir das Datum. | For you. Free of charge. Remember the date.
-~: Er schiebt dir einen Zettel hin. Darauf stehen Zahlen, immer dieselben, jeden Abend zur gleichen Zeit. | He slides you a slip of paper. Numbers on it, always the same, every evening at the same hour.
+~: Er schiebt dir einen Zettel hin. Darauf stehen Zahlen, immer dieselben, jeden Abend zur gleichen Zeit. | He slides you a slip of paper. Numbers on it, always the same, every evening at the same hour. <<does hesk slide:paper>>
 * Was ist das? | What is it?
 * Warum gratis? | Why free? -> free
 hesk: Mein Funk fängt es nach der Glocke. Jemand zählt. Seit Jahren. Dort draußen wohnt niemand. | My radio picks it up after the bell. Somebody counting. For years. Nobody lives out there.
 -> END
 @free
 hesk: Weil ich es loswerden will. | Because I want to be rid of it.
-~: Alle vier Augen sehen gleichzeitig auf den Zettel. Das hast du noch nie gesehen. <<set res.hesk.gauge>> | All four eyes look at the slip at the same time. You've never seen that before.
+~: Alle vier Augen sehen gleichzeitig auf den Zettel. Das hast du noch nie gesehen. <<set res.hesk.gauge; does hesk look@down>> | All four eyes look at the slip at the same time. You've never seen that before.
 
 == r.hesk.after3
 [done:m3, !done:m4] <<about hesk 6>>
@@ -322,7 +322,7 @@ hesk: Ich habe heute Nacht jemanden aus dem Wasser ... aus dem Nebel gezogen. Oh
 * Wen? | Whom?
 * Wie fühlt es sich an? | How does it feel? -> feel
 hesk: Jemanden mit Schulden bei mir. Ich bin doch nicht verrückt. | Somebody who owes me money. I'm not mad.
-~: Das vierte Auge sieht weg. Es ist das ehrliche. | The fourth eye looks away. That's the honest one.
+~: Das vierte Auge sieht weg. Es ist das ehrliche. | The fourth eye looks away. That's the honest one. <<does hesk look@aside>>
 -> END
 @feel
 hesk: Wie ein Verlust. Ich verbuche es unter Werbung. | Like a loss. I'm entering it under advertising.
@@ -335,7 +335,7 @@ hesk: Fünfundzwanzig Leute, die nicht wissen, was sie sind. Irgendwo da drauße
 hesk: Ich suche nicht. Ich habe nur die Augen offen. Es sind ja genug. | I don't look for people. I just keep my eyes open. There are enough of them.
 -> END
 @cost
-~: Er schreibt eine Zahl auf, streicht sie durch und schreibt eine kleinere darunter. Dann streicht er die auch durch. | He writes down a number, crosses it out and writes a smaller one below. Then he crosses that out too.
+~: Er schreibt eine Zahl auf, streicht sie durch und schreibt eine kleinere darunter. Dann streicht er die auch durch. | He writes down a number, crosses it out and writes a smaller one below. Then he crosses that out too. <<does hesk write>>
 
 == r.hesk.menu
 hesk: Leise. Was? | Quietly. What?
@@ -428,7 +428,7 @@ merrit: Weil du sie jetzt kennst. Ich habe zweiundzwanzig Jahre lang alles erzä
 -> END
 @true
 merrit: Ein alter Mann saß am Fenster und dachte: Morgen erzähle ich das jemandem. | An old man sat at his window and thought: tomorrow I'll tell someone about this.
-~: Er wartet einen Moment. Mehr kommt nicht. Das war sie. | He waits a moment. There is no more. That was it.
+~: Er wartet einen Moment. Mehr kommt nicht. Das war sie. | He waits a moment. There is no more. That was it. <<does merrit look@you>>
 
 == r.merrit.house
 [done:m6] <<about merrit 3>>
@@ -455,7 +455,7 @@ merrit: Pip hat erzählt. Die ganze Nacht. Von jemandem mit einer Handlampe. Es 
 merrit: Von hier ist das Meer am schönsten. | The sea is at its finest from here.
 * Ja. | Yes.
 * Es ist ziemlich klein. | It's rather small. -> small
-~: Ihr sagt beide nichts. Es ist eine Handbreit tief und sehr blau. | Neither of you says anything. It's a hand's breadth deep and very blue.
+~: Ihr sagt beide nichts. Es ist eine Handbreit tief und sehr blau. | Neither of you says anything. It's a hand's breadth deep and very blue. <<does merrit look@down>>
 -> END
 @small
 merrit: Das war ich auch mal. Wart ab. | So was I, once. Give it time.
@@ -494,7 +494,7 @@ caro: Marl ist im Keller, Fässer zählen. Bis sieben, und dann fängt er wieder
 * (Die erste Zeile summen.) | (Hum the first line.) -> hum
 * Ein andermal. | Another time. -> END
 @hum
-~: Sie spielt es dir nach. Beim zweiten Mal stimmt es. Beim dritten Mal tut es weh. <<set res.caro.song1; add c2.kind 1>> | She plays it back to you. The second time it's right. The third time it hurts.
+~: Sie spielt es dir nach. Beim zweiten Mal stimmt es. Beim dritten Mal tut es weh. <<set res.caro.song1; add c2.kind 1; does caro play:lute>> | She plays it back to you. The second time it's right. The third time it hurts.
 caro: Oh. Es geht gar nicht traurig weiter. Es klingt nur so, weil alle hier aufhören, bevor es weitergeht. | Oh. It doesn't go on sadly at all. It only sounds that way because everybody here stops before it goes on.
 
 == r.caro.song2
@@ -507,7 +507,7 @@ caro: Zwei Kekse. Sie verhandelt wie Bexa. | Two biscuits. She bargains like Bex
 caro: Jetzt fehlt mir die dritte. Ich glaub, da geht es hoch. Es MUSS hochgehen. | Now I'm missing the third. I think that's where it goes up. It HAS to go up.
 * (Die dritte Zeile summen.) | (Hum the third line.) <<set res.caro.song3>>
 * Es geht hoch. | It goes up. <<set res.caro.song3>>
-~: Sie hört mit geschlossenen Augen zu. Ihre Finger finden es schon. | She listens with her eyes closed. Her fingers are already finding it.
+~: Sie hört mit geschlossenen Augen zu. Ihre Finger finden es schon. | She listens with her eyes closed. Her fingers are already finding it. <<does caro shuteyes>>
 
 == r.caro.after1
 [done:m1, !done:m3] <<about caro 6>>
@@ -527,7 +527,7 @@ caro: Wie klingt sie, die Ebene? | What does it sound like, out on the flats?
 caro: Das ist selten. Das ist das Teuerste, was es gibt. Ich zahl dir ein Getränk, wenn du mir morgen eine Flasche davon mitbringst. | That's rare. That's the most expensive thing there is. I'll buy you a drink if you bring me a bottle of it tomorrow.
 -> END
 @crack
-~: Sie klopft es sofort auf den Tisch. Trocken, unregelmäßig. Es stimmt genau. | She taps it out on the table at once. Dry, uneven. It's exactly right.
+~: Sie klopft es sofort auf den Tisch. Trocken, unregelmäßig. Es stimmt genau. | She taps it out on the table at once. Dry, uneven. It's exactly right. <<does caro drum>>
 
 == r.caro.after4
 [done:m4, !done:m6] <<about caro 6>>
@@ -549,7 +549,7 @@ caro: Wie jemand, der neben einem Kleineren hergeht. | Like someone walking besi
 @whole
 [res.caro.song1] caro: Dann sag mir eins: Endet es zu Hause? | Then tell me one thing: does it end at home?
 [!res.caro.song1] caro: Du musst es mir nicht vorsingen. Nur eins: Endet es zu Hause? | You don't have to sing it to me. Just one thing: does it end at home?
-~: Sie hat die Hand flach auf den Saiten, damit nichts klingt. | She keeps her hand flat on the strings so that nothing sounds.
+~: Sie hat die Hand flach auf den Saiten, damit nichts klingt. | She keeps her hand flat on the strings so that nothing sounds. <<does caro lay>>
 * Es endet mit einer Lampe. | It ends with a lamp.
 caro: Ja. Das ist dasselbe. | Yes. That's the same thing.
 
@@ -557,10 +557,10 @@ caro: Ja. Das ist dasselbe. | Yes. That's the same thing.
 [done:m8, !done:m10] <<about caro 6>>
 [res.caro.song1] caro: Ich hab es gespielt. Im Keller, als das Licht ausging. Ich hatte ja die Zeilen von dir. | I played it. In the cellar, when the lights went out. I had the lines from you, after all.
 [!res.caro.song1] caro: Im Keller hat jemand angefangen zu singen, als das Licht ausging. Ich hab einfach die Akkorde darunter gesucht. | In the cellar somebody began to sing when the lights went out. I just searched for the chords underneath.
-~: Sie zupft einen Ton und wartet, bis er ganz weg ist. | She plucks one note and waits until it is quite gone.
+~: Sie zupft einen Ton und wartet, bis er ganz weg ist. | She plucks one note and waits until it is quite gone. <<does caro play:lute*1.6, hark>>
 * Was ist passiert? | What happened?
 caro: Sie konnten es alle. Ich hab elf Jahre in einer Stadt gespielt, die ein Lied auswendig kann, und keiner hat es mir gesagt. | They all knew it. I've played eleven years in a town that knows a song by heart, and nobody told me.
-~: Sie wischt die Laute ab. Sie ist gar nicht nass. | She wipes down her lute. It isn't even wet.
+~: Sie wischt die Laute ab. Sie ist gar nicht nass. | She wipes down her lute. It isn't even wet. <<does caro wipe:rag>>
 
 == r.caro.after10
 [done:m10] <<about caro 6>>

@@ -44,7 +44,7 @@ $m5.hold.4 = Er kippt! Weg damit! | It's tipping! Get it away from us!
 $m5.hold.5 = Nicht loslassen! | Don't let go!
 
 == m5.rusk
-~: Er tastet sich ab wie jemand, der seinen Schlüssel sucht. Arme. Beine. Helm. Alles da. | He pats himself down like a man looking for his keys. Arms. Legs. Helmet. All there.
+~: Er tastet sich ab wie jemand, der seinen Schlüssel sucht. Arme. Beine. Helm. Alles da. | He pats himself down like a man looking for his keys. Arms. Legs. Helmet. All there. <<does rusk search>>
 rusk: Das Ding wiegt so viel wie ein Haus. | That thing weighs as much as a house.
 * Wie zwei Häuser. | As two houses.
 * Ich weiß nicht, wie ich das gemacht habe. | I don't know how I did that. -> how
@@ -54,7 +54,7 @@ rusk: Dann hab ich mich verschätzt. Kommt vor, von unten. | Then I misjudged. H
 @how
 rusk: Du hast die Hand gehoben, und er hat es sich anders überlegt. Mehr hab ich nicht gesehen. Ich hatte die Augen zu. | You raised your hand and it changed its mind. That's all I saw. I had my eyes shut.
 @carried
-~: Er setzt sich auf einen Brocken und schraubt eine Flasche auf. Seine Hände brauchen drei Anläufe. | He sits down on a chunk of stone and unscrews a bottle. His hands need three goes at it.
+~: Er setzt sich auf einen Brocken und schraubt eine Flasche auf. Seine Hände brauchen drei Anläufe. | He sits down on a chunk of stone and unscrews a bottle. His hands need three goes at it. <<does rusk drink:bottle>>
 rusk: Mich hat mal was Großes aus der Tiefe hochgetragen. Und jetzt hält mir einer das Dach. Langsam gehen mir die Ausreden aus. | Something big carried me up from the deep once. And now somebody holds up the roof. I'm running out of excuses.
 * Ausreden wofür? | Excuses for what?
 * Was machst du hier unten? | What are you doing down here? -> diving
@@ -73,7 +73,7 @@ rusk: Dich. | You.
 * [got.m5.drawing] (Ihm die Zeichnung zeigen.) | (Show him the drawing.) -> drawing
 -> alone
 @drawing
-~: Er dreht das Blatt richtig herum. Es war richtig herum. | He turns the page the right way up. It was the right way up.
+~: Er dreht das Blatt richtig herum. Es war richtig herum. | He turns the page the right way up. It was the right way up. <<does rusk read:paper>>
 rusk: Da sitzt er ja. | There he is, then.
 @alone
 rusk: Einer kommt manchmal. Schwarzer Mantel, gute Manieren. Fragt jedes Mal, ob ich was brauche. | One comes by now and then. Black coat, good manners. Asks me every time if I need anything.
@@ -90,7 +90,7 @@ rusk: Lass sie in die Säulen rennen. Und wenn sie müde ist, geh einen Schritt 
 * Ich versprech nichts. | I'm not promising anything. <<set c2.rusk.noword>>
 * Einen Schritt zurück. Gut. | One step back. All right. <<set c2.rusk.word>>
 rusk: Ich seh nach dem Lift. Wenn du rauswillst, willst du schnell raus. <<set c2.rusk.saved; give 0>> | I'll see to the lift. When you want out, you'll want out fast.
-~: Er steht auf, klopft dem Stein, der ihn fast erschlagen hätte, auf die Kante, wie man einem alten Hund auf den Rücken klopft. Dann geht er. | He gets up and pats the edge of the stone that nearly killed him, the way you'd pat an old dog. Then he goes.
+~: Er steht auf, klopft dem Stein, der ihn fast erschlagen hätte, auf die Kante, wie man einem alten Hund auf den Rücken klopft. Dann geht er. | He gets up and pats the edge of the stone that nearly killed him, the way you'd pat an old dog. Then he goes. <<does rusk pat>>
 
 # --- The piers.
 $m5.chalk.4 = „Drei Klötze, drei Pfeiler. Schieben. Einer beißt. R.“ | "Three blocks, three piers. Push. One of them bites. R."

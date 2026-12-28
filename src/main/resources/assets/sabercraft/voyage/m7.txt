@@ -42,7 +42,7 @@ $m7.see.tamsin = Sie hat sich so hingelegt, dass sie die Tür sieht. Sie schläf
 $m7.see.cups = Drei Becher. Alle drei von Mira, alle drei voll, alle drei kalt. | Three mugs. All three Mira's, all three full, all three cold.
 
 == m7.mira
-~: Sie ist angezogen. Kragen zu, Stiefel geputzt. Vor ihr steht ein Kaffee, der längst eine Haut hat.
+~: Sie ist angezogen. Kragen zu, Stiefel geputzt. Vor ihr steht ein Kaffee, der längst eine Haut hat. <<does mira look@down>>
 | She's dressed. Collar done up, boots polished. In front of her is a coffee that grew a skin some time ago.
 mira: Setz dich nicht. Wenn du dich setzt, wird es ein Gespräch. | Don't sit down. If you sit down, it turns into a conversation.
 * (Dich setzen.) | (Sit down.) -> sit
@@ -50,10 +50,10 @@ mira: Setz dich nicht. Wenn du dich setzt, wird es ein Gespräch. | Don't sit do
 mira: Gut. Danke. | Good. Thank you.
 -> say
 @sit
-~: Sie sieht dir dabei zu und hat danach keinen Plan mehr. | She watches you do it, and after that she's run out of plan.
+~: Sie sieht dir dabei zu und hat danach keinen Plan mehr. | She watches you do it, and after that she's run out of plan. <<does mira look@down>>
 @say
 mira: Ich habe es geübt. Viermal. Der Anfang ist jedes Mal gut. | I've practised this. Four times. The beginning's always good.
-~: Ihre Hand liegt auf der Brusttasche. Wie gestern Abend. Wie am ersten Tag, wenn man es recht bedenkt.
+~: Ihre Hand liegt auf der Brusttasche. Wie gestern Abend. Wie am ersten Tag, wenn man es recht bedenkt. <<does mira pocket>>
 | Her hand is on her breast pocket. Like last night. Like the first day, come to think of it.
 * Was ist in der Tasche? | What's in the pocket?
 * Ist jemand gestorben? | Has somebody died? -> dead
@@ -64,10 +64,10 @@ mira: Ein Blatt. Vier Zeilen. Man bekommt es in jede Tasche, das ist das Schlimm
 mira: Noch nicht. | Not yet.
 -> now
 @wait
-~: Du wartest. Das hat sie nicht geübt. | You wait. She hasn't practised that.
+~: Du wartest. Das hat sie nicht geübt. | You wait. She hasn't practised that. <<does mira almost*1.4, look@down>>
 @now
 mira: Es geht um heute. Um zwölf. Ich hätte dir das schon ... | It's about today. About twelve o'clock. I should have told you ...
-~: Es knackt. Überall gleichzeitig. <<set m7.almost>> | There's a crackle. Everywhere at once.
+~: Es knackt. Überall gleichzeitig. <<set m7.almost; does mira hark>> | There's a crackle. Everywhere at once.
 
 # --- The film: it comes out by itself.
 
@@ -80,13 +80,13 @@ $m7.order.5 = Ziehen Sie Ihre Leute bis elf Uhr ab. Wiederhole. | Withdraw your 
 # --- Everybody is awake.
 
 == m7.hold
-~: Der Lautsprecher fängt wieder von vorn an. Kestrel reißt das Kabel aus der Wand. | The loudspeaker starts again from the top. Kestrel rips the cable out of the wall.
+~: Der Lautsprecher fängt wieder von vorn an. Kestrel reißt das Kabel aus der Wand. | The loudspeaker starts again from the top. Kestrel rips the cable out of the wall. <<does kestrel yank>>
 kestrel: Ich hatte alles auf laut gestellt. Falls sich der mit dem roten Licht noch mal meldet. | I'd put everything on speaker. In case the one with the red light called again.
-~: Dax steht da, einen Stiefel am Fuß, den anderen in der Hand. | Dax is standing there with one boot on his foot and the other in his hand.
+~: Dax steht da, einen Stiefel am Fuß, den anderen in der Hand. | Dax is standing there with one boot on his foot and the other in his hand. <<does dax look@mira>>
 dax: Seit wann? | Since when?
 mira: Zwölf Uhr. Heute. Das sind noch sechs Stunden und ... | Twelve o'clock. Today. That's six hours and ...
 dax: Nicht bis wann. Seit wann. | I didn't ask until when. Since when.
-~: Mira knöpft die Tasche auf. Das Papier ist weich vom vielen Falten. <<hold mira letter>> | Mira unbuttons the pocket. The paper has gone soft from being folded.
+~: Mira knöpft die Tasche auf. Das Papier ist weich vom vielen Falten. <<hold mira letter; does mira unbutton>> | Mira unbuttons the pocket. The paper has gone soft from being folded.
 mira: Seit dem ersten Tag. | Since day one.
 dax: Du hattest das seit dem ersten Tag in der Tasche. | You've had that in your pocket since day one.
 ~: Er setzt sich und zieht den Stiefel an. Ganz langsam. Dax ist nie langsam, wenn er wütend ist. <<do m7.sits>> | He sits down and puts the boot on. Very slowly. Dax is never slow when he's angry.
@@ -115,7 +115,7 @@ elin: Das ist keine Zahl. | That's not a number.
 elin: Das muss doch jemand gezählt haben. | Somebody must have counted.
 -> count
 @look
-~: Mira hat die Frage verstanden. Sie hat auch verstanden, wer sie stellt. | Mira has understood the question. She's also understood who's asking it.
+~: Mira hat die Frage verstanden. Sie hat auch verstanden, wer sie stellt. | Mira has understood the question. She's also understood who's asking it. <<does mira still>>
 @count
 mira: Neunhundertvier. Es steht in jedem meiner Berichte. Seite eins, erste Zeile. | Nine hundred and four. It's in every one of my reports. Page one, line one.
 kestrel: In welchen Berichten? | What reports?
@@ -126,7 +126,7 @@ mira: Ich habe jeden Tag einen geschickt. | I sent one every day.
 hale: Auf den Formularen gibt es unten ein Feld. „Bevölkerung unterrichtet“. Wir haben immer „entfällt“ eingetragen. | There's a box at the bottom of those forms. "Population informed." We always put "not applicable".
 kestrel: Wir. | We.
 hale: Ich hatte eine sehr schöne Handschrift. | I had beautiful handwriting.
-~: Elin geht zu ihm und nimmt seine andere Hand. Damit ist das Thema für beide beendet. <<do m7.takes>> | Elin goes over and takes his other hand. As far as the two of them are concerned, that settles it.
+~: Elin geht zu ihm und nimmt seine andere Hand. Damit ist das Thema für beide beendet. <<do m7.takes; does elin look@hale>> | Elin goes over and takes his other hand. As far as the two of them are concerned, that settles it.
 -> you
 @gone
 kestrel: Hale hätte gewusst, was die auf ihre Formulare schreiben. | Hale would have known what they put on their forms.
@@ -139,14 +139,14 @@ dax: Und du? Sag du was. Auf dich hören hier alle, frag mich nicht, wieso. | Wh
 * Streiten können wir uns ab Mittag. | We can argue after noon. -> none
 @dax
 mira: Ja. | Yes.
-~: Mehr sagt sie nicht. Es wäre leichter, wenn sie sich verteidigen würde. <<set m7.side.dax>> | That's all she says. It would be easier if she defended herself.
+~: Mehr sagt sie nicht. Es wäre leichter, wenn sie sich verteidigen würde. <<set m7.side.dax; does mira look@down>> | That's all she says. It would be easier if she defended herself.
 -> plan
 @mira
-~: Mira sieht dich an, als hättest du ihr einen Stuhl hingestellt. <<set m7.side.mira>> | Mira looks at you as if you'd pulled out a chair for her.
+~: Mira sieht dich an, als hättest du ihr einen Stuhl hingestellt. <<set m7.side.mira; does mira look@you>> | Mira looks at you as if you'd pulled out a chair for her.
 dax: Schön. Dann tragen wir es jetzt alle. Leichter wird es davon nicht. | Fine. So now we're all carrying it. Doesn't make it any lighter.
 -> plan
 @none
-~: Rorrak brummt. Es klingt nach Zustimmung oder nach Frühstück. <<set m7.side.none>> | Rorrak growls. It sounds like agreement, or breakfast.
+~: Rorrak brummt. Es klingt nach Zustimmung oder nach Frühstück. <<set m7.side.none; does rorrak roar>> | Rorrak growls. It sounds like agreement, or breakfast.
 @plan
 mira: Ich kann mit ihm reden. Mit Vane. Er hört mir zu. Wenn er mich hört. | I can talk to him. To Vane. He listens to me. If he hears me.
 kestrel: Tut er nicht. Alles, was von hier nach oben geht, läuft durch das Ohr. Imperiales Relais, hinter dem Zaun. Die fischen raus, was sie wollen, und lassen den Rest durch. <<act kestrel type>>
@@ -163,7 +163,7 @@ dax: ... Du hilfst ihr nachts? | ... You help her at night?
 kestrel: Noch jemand mit einem Geheimnis? Heute wäre der Tag dafür. | Anyone else with a secret? Today would be the day for it.
 dax: Sefa hat drei Boote in der Werft versteckt. Ich wollte mal eins stehlen. | Sefa's got three boats hidden in the yard. I meant to steal one once.
 mira: Du fliegst zum Relais. Dax holt so viele raus, wie in die Boote passen. Ich schreibe auf, was ich ihm sage. | You go for the relay. Dax gets out as many as the boats will hold. I write down what I'm going to tell him.
-~: An der Luke dreht Dax sich noch einmal um. Er sieht Mira an, sagt nichts und geht. Er kommt noch einmal zurück und nimmt ihren kalten Kaffee mit. <<do m7.goes>>
+~: An der Luke dreht Dax sich noch einmal um. Er sieht Mira an, sagt nichts und geht. Er kommt noch einmal zurück und nimmt ihren kalten Kaffee mit. <<do m7.goes; does dax look@mira>>
 | At the hatch Dax turns round again. He looks at Mira, says nothing and goes. Then he comes back and takes her cold coffee with him.
 
 $m7.after.mira = „Sehr geehrter Kommodore.“ Nein. | "Dear Commodore." No.

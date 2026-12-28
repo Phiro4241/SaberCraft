@@ -665,25 +665,25 @@ storm: Hände dahin, wo ich sie sehe. Was hast du unter dem Mantel? | Hands wher
 * Durchsuch mich doch. | Go on, search me. -> search
 * (Die Hand an die Klinge legen.) | (Put your hand on the blade.) -> draw
 @lamp
-~: Sie sehen sich an. Es ist erstaunlich, wie viel man an zwei Helmen ablesen kann. | They look at each other. It is remarkable how much you can read from two helmets.
+~: Sie sehen sich an. Es ist erstaunlich, wie viel man an zwei Helmen ablesen kann. | They look at each other. It is remarkable how much you can read from two helmets. <<does storm look@other>>
 storm: Eine Lampe. Die summt. | A lamp. That hums.
 * Billiges Modell. | It's a cheap model.
 storm: ... Meine zu Hause auch. Weitergehen. <<set c2.watch.lied>> | ... So does mine at home. Move along.
 -> END
 @lamp2
 storm: Die Lampe. Natürlich. Der Hauptmann hat herzlich gelacht, als ich ihm davon erzählt habe. | The lamp. Of course. The captain had a good laugh when I told him about it.
-~: Das Gewehr hebt sich ein Stück. | The rifle comes up a little.
+~: Das Gewehr hebt sich ein Stück. | The rifle comes up a little. <<does storm ready>>
 * [credits>=20] (Zwanzig Credits hinhalten.) | (Hold out twenty credits.) -> pay
 * Dann eben so. | Have it your way. -> draw
 * (Langsam die Hände heben.) | (Slowly raise your hands.) -> search
 @pay
-~: Die Credits verschwinden in einem Handschuh. Es geht sehr schnell. Er macht das nicht zum ersten Mal. <<give -20>> | The credits vanish into a glove. It is done very quickly. This isn't his first time.
+~: Die Credits verschwinden in einem Handschuh. Es geht sehr schnell. Er macht das nicht zum ersten Mal. <<give -20; does storm pocket>> | The credits vanish into a glove. It is done very quickly. This isn't his first time.
 storm: Gebühr für das Führen einer Lampe. Weitergehen. | Fee for carrying a lamp. Move along.
 -> END
 @search
-~: Er klopft dich ab. Er findet ein Stück Brot, eine Muschel und etwas, das er lieber nicht gefunden hätte. | He pats you down. He finds a piece of bread, a shell and something he would rather not have found.
+~: Er klopft dich ab. Er findet ein Stück Brot, eine Muschel und etwas, das er lieber nicht gefunden hätte. | He pats you down. He finds a piece of bread, a shell and something he would rather not have found. <<does storm search>>
 * Ist das ein Problem? | Is that a problem?
-~: Er sieht seinen Kameraden an. Dann die leere Straße hinter dir. Dann steckt er es sehr vorsichtig zurück. | He looks at his comrade. Then at the empty street behind you. Then he puts it back, very carefully.
+~: Er sieht seinen Kameraden an. Dann die leere Straße hinter dir. Dann steckt er es sehr vorsichtig zurück. | He looks at his comrade. Then at the empty street behind you. Then he puts it back, very carefully. <<does storm look@other*1.3, look@away*1.3, look@down>>
 storm: Ich hab in elf Tagen Dienstschluss. Elf Tage. Ich hab ein Brot gefunden, verstanden? Weitergehen. | I'm out in eleven days. Eleven days. I found some bread, understood? Move along.
 -> END
 @draw

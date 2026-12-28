@@ -23,7 +23,7 @@ juna: Die große? | The big one?
 @joke
 ~: Es scheppert. Dann kommt langsam ein Gesicht unter der Plane hervor. <<do m7.out>> | There's a clang. Then a face slowly emerges from under the canvas.
 juna: Um zwölf geht die Welt unter, und du machst Witze. | The world ends at twelve, and you're making jokes.
-~: Sie sieht die Spule in deiner Hand. Die große. Sie atmet wieder. | She sees the coil in your hand. The big one. She starts breathing again.
+~: Sie sieht die Spule in deiner Hand. Die große. Sie atmet wieder. | She sees the coil in your hand. The big one. She starts breathing again. <<does juna sigh>>
 @out
 juna: Gut. Also. Regel eins: Keiner lacht. <<do m7.out>> | Right. So. Rule one: nobody laughs.
 kesh: Ich hab gestern schon gelacht. Darf ich stehen bleiben? | I did my laughing yesterday. Can I stay?
@@ -39,7 +39,7 @@ $m7.cloth.4 = Sturmvogel. So heißt sie. | Petrel. That's her name.
 $m7.cloth.5 = Die letzte Naht ist von mir. Die sieht man. | The last seam's mine. It shows.
 
 == m7.juna.coil
-~: Niemand lacht. Kesh nimmt sogar die Brille ab. | Nobody laughs. Kesh even takes his goggles off.
+~: Niemand lacht. Kesh nimmt sogar die Brille ab. | Nobody laughs. Kesh even takes his goggles off. <<does kesh look@down>>
 * Sie ist schön. | She's beautiful.
 * Fliegt sie? | Does she fly? -> fly
 juna: Ja, oder? ... Ja. | She is, isn't she? ... Yes.
@@ -67,13 +67,13 @@ kesh: Mit ihrer Schwester. Rot. Damit man mich findet, falls. <<set m7.kesh>> | 
 kesh: Linker Flügel. Ich wink dann. | Left wing. I'll give you a wave.
 
 == m7.rorrak
-~: Rorrak hat beide Tanks gefüllt. Er zeigt auf dich, auf den Himmel und auf den Boden. Genau in dieser Reihenfolge. | Rorrak has filled both tanks. He points at you, at the sky and at the ground. In precisely that order.
+~: Rorrak hat beide Tanks gefüllt. Er zeigt auf dich, auf den Himmel und auf den Boden. Genau in dieser Reihenfolge. | Rorrak has filled both tanks. He points at you, at the sky and at the ground. In precisely that order. <<does rorrak point@you*0.9, point@up*0.9, point@down>>
 * Ich versuch's. | I'll try.
 * Und wenn der Boden zuerst kommt? | And if the ground comes first? -> first
-~: Er hebt einen Finger. Versuchen steht nicht auf seiner Liste. | He raises one finger. Trying isn't on his list.
+~: Er hebt einen Finger. Versuchen steht nicht auf seiner Liste. | He raises one finger. Trying isn't on his list. <<does rorrak fingerup>>
 -> END
 @first
-~: Er überlegt. Dann klopft er auf den Rumpf, einmal, wie auf die Schulter von jemandem, dem man Geld geliehen hat. | He thinks about it. Then he pats the hull, once, like the shoulder of somebody who owes him money.
+~: Er überlegt. Dann klopft er auf den Rumpf, einmal, wie auf die Schulter von jemandem, dem man Geld geliehen hat. | He thinks about it. Then he pats the hull, once, like the shoulder of somebody who owes him money. <<does rorrak think*1.8, pat>>
 
 # --- Two engines.
 
@@ -91,7 +91,7 @@ $m7.tune.hint = Hör auf Junas letzten Ton | Listen for Juna's last note
 
 == m7.whistle
 ~: Beide Motoren singen einen einzigen Ton. Die ganze Höhle singt mit. | Both engines are singing one single note. The whole cave is singing along.
-~: Juna steht da, als hätte jemand ihren Namen gerufen. | Juna stands there as if somebody had called her name.
+~: Juna steht da, als hätte jemand ihren Namen gerufen. | Juna stands there as if somebody had called her name. <<does juna still>>
 juna: Das hat er immer gepfiffen. Beim Schweißen. Und am Ende immer derselbe falsche Ton. | That's what he always whistled. While he was welding. And always the same wrong note at the end.
 juna: Ich hab ihn damit aufgezogen, bis ich zwölf war. | I teased him about it till I was twelve.
 * Er war nicht falsch. | It wasn't wrong.
@@ -99,17 +99,17 @@ juna: Ich hab ihn damit aufgezogen, bis ich zwölf war. | I teased him about it 
 juna: Nein. | No.
 @quiet
 juna: Er hat gar nicht gepfiffen. Er hat gestimmt. | He wasn't whistling. He was tuning.
-~: Kesh putzt sehr gründlich seine Brille. Rorrak hat etwas im Auge, in beiden. <<act rorrak think>> | Kesh is polishing his goggles very thoroughly. Rorrak has something in his eye, in both of them.
+~: Kesh putzt sehr gründlich seine Brille. Rorrak hat etwas im Auge, in beiden. <<act rorrak think; does kesh wipe:goggles>> | Kesh is polishing his goggles very thoroughly. Rorrak has something in his eye, in both of them.
 ~: Juna macht eine Pfeife von ihrem Hals los. Messing, verbeult, an einer Schnur. <<hold juna pipe>> | Juna takes a whistle from round her neck. Brass, dented, on a string.
 juna: Die hängt vorn im Ruderhaus. Wenn du im Nebel sitzt und keiner hört dich: pfeifen. Dann kommt wer. | That hangs in the front of the wheelhouse. If you're stuck in the fog and nobody can hear you: whistle. Then somebody comes.
 juna: Die bringst du wieder. Und das Boot. Und dich, wenn's geht. Das ist mein Weg hier weg, klar? <<hold juna; set m7.pipe>> | You're bringing that back. And the boat. And you, if possible. That's my way off this rock, all right?
 * Klar. | All right.
 * In der Reihenfolge? | In that order? -> order
-~: Sie nickt sehr oft hintereinander. | She nods a great many times in a row.
+~: Sie nickt sehr oft hintereinander. | She nods a great many times in a row. <<does juna nod>>
 -> END
 @order
 juna: In der Reihenfolge. | In that order.
-~: Es ist gelogen, und sie kann überhaupt nicht lügen. | It's a lie, and she's no good at all at lying.
+~: Es ist gelogen, und sie kann überhaupt nicht lügen. | It's a lie, and she's no good at all at lying. <<does juna look@aside>>
 
 == m7.juna.board
 juna: Nicht verabschieden. Das bringt Unglück. Einfach einsteigen. | No goodbyes. It's bad luck. Just get in.

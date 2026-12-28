@@ -33,7 +33,7 @@ $m8.hour.18 = Sechs! Alle Kinder rein! Ich nicht! Sechs! | Six! All children ind
 # --- The board.
 
 == m8.list
-~: Sie hat die Tafel aus dem Hafenkontor geholt. Sonst stehen da Schiffe drauf. Heute stehen da acht Zeilen.
+~: Sie hat die Tafel aus dem Hafenkontor geholt. Sonst stehen da Schiffe drauf. Heute stehen da acht Zeilen. <<does sefa present@down>>
 | She's brought the board out of the harbour office. Usually it lists ships. Today there are eight lines on it.
 sefa: Acht Sachen. Bis es dunkel ist, schaffst du fünf. | Eight things. You'll get through five before dark.
 * Und die anderen drei? | And the other three?
@@ -47,7 +47,7 @@ sefa: Ich mag dich. Fünf. | I like you. Five.
 @who
 sefa: Alle. Jeder hat was gerufen. Ich hab aufgeschrieben, was zweimal kam. | Everybody. They all shouted something. I wrote down whatever came up twice.
 @after
-~: Sie sieht ins Becken. Der Nebel steht schon am Fuß der Rampe. Um drei Uhr nachmittags.
+~: Sie sieht ins Becken. Der Nebel steht schon am Fuß der Rampe. Um drei Uhr nachmittags. <<does sefa look@360/76/276>>
 | She looks down into the basin. The fog's already at the foot of the slipway. At three in the afternoon.
 sefa: Zweiundzwanzig Jahre lang wusste ich auf die Minute, wann er kommt. Heute rate ich. | Twenty-two years I've known to the minute when it comes. Today I'm guessing.
 * Wie hoch kommt er? | How high will it come?
@@ -61,7 +61,7 @@ sefa: Frag sie nicht danach. Gib ihnen was zu tragen. | Don't ask them that. Giv
 sefa: Such dir was aus. Falsch gibt es nicht. Es gibt nur zu wenig Tag. <<set m8.list>> | Take your pick. There's no wrong one. There's just not enough day.
 
 == m8.sefa.board
-~: Sie hält die Kreide wie andere Leute ein Messer. | She holds the chalk the way other people hold a knife.
+~: Sie hält die Kreide wie andere Leute ein Messer. | She holds the chalk the way other people hold a knife. <<does sefa cradle:pen>>
 [c2.town=0] sefa: Noch keine Zeile durch. Ich hab extra eine lange Kreide genommen. | Not a line crossed off yet. I took a long piece of chalk specially.
 [c2.town>=1, c2.town<4] sefa: Eine Zeile durchstreichen ist das Schönste am Schreiben. Mach weiter. | Crossing out a line is the best part of writing. Keep going.
 [c2.town>=4] sefa: Man kann die Tafel fast wieder für Schiffe nehmen. | You could almost use this board for ships again.
@@ -76,7 +76,7 @@ sefa: Bleib hier. Jetzt kommen sie alle. | Stay here. They're all coming now.
 
 == m8.dax
 [m8.dax.asked] -> again
-~: Er schiebt eine Kiste von der linken Seite des Frachtraums auf die rechte. Dann sieht er sie an und schiebt sie zurück.
+~: Er schiebt eine Kiste von der linken Seite des Frachtraums auf die rechte. Dann sieht er sie an und schiebt sie zurück. <<does dax shove>>
 | He pushes a crate from the left side of the hold to the right. Then he looks at it and pushes it back.
 dax: Ich räum auf. | I'm tidying up.
 * Du räumst um. | You're rearranging.
@@ -85,24 +85,24 @@ dax: Das ist die Vorstufe. | That's how it starts.
 * Wie viele Leute passen da rein? | How many people would fit in there?
 @fit
 dax: Acht. Sitzend. Vierzig, wenn sich alle mögen. | Eight. Sitting down. Forty, if they all get on.
-~: Er sieht nicht dich an, sondern die Kiste. | He isn't looking at you. He's looking at the crate.
+~: Er sieht nicht dich an, sondern die Kiste. | He isn't looking at you. He's looking at the crate. <<does dax look@down>>
 dax: Falls du fragst, ob sie heute Nacht fliegt: Der Tank ist voll. Mehr sag ich nicht. <<set m8.dax.asked>> | If you're asking whether she flies tonight: the tank's full. That's all I'm saying.
 -> END
 @again
 dax: Vierzig. Ich hab's noch mal ausgemessen. Mit Rorrak als Maßeinheit. | Forty. I measured again. Using Rorrak as the unit.
 
 == m8.rorrak
-~: Er trägt etwas, das vor Kurzem noch eine Theke war. | He's carrying something that until recently was a bar counter.
+~: Er trägt etwas, das vor Kurzem noch eine Theke war. | He's carrying something that until recently was a bar counter. <<does rorrak work>>
 rorrak: Hrraa. Wruh. | Hrraa. Wruh.
 * Ist das Marls Theke? | Is that Marl's bar?
 * Brauchst du Hilfe? | Need a hand? -> hand
-~: Er legt einen Finger an die Schnauze. | He puts a finger to his muzzle.
+~: Er legt einen Finger an die Schnauze. | He puts a finger to his muzzle. <<does rorrak hush>>
 -> END
 @hand
-~: Er überlegt ehrlich. Dann gibt er dir einen Nagel. | He gives it honest thought. Then he hands you a nail.
+~: Er überlegt ehrlich. Dann gibt er dir einen Nagel. | He gives it honest thought. Then he hands you a nail. <<does rorrak think*2.2, give:nail>>
 
 == m8.mira
-~: Vor ihr stehen sieben Leute mit Besen, Haken und einem Gewehr. Das Gewehr hält ein Kind. Sie nimmt es ihm weg.
+~: Vor ihr stehen sieben Leute mit Besen, Haken und einem Gewehr. Das Gewehr hält ein Kind. Sie nimmt es ihm weg. <<does mira look@you>>
 | Seven people stand before her with brooms, hooks and one rifle. A child is holding the rifle. She takes it away.
 mira: Noch mal. Links ist da, wo der Kran steht. | Once more. Left is where the crane is.
 * Und wenn der Kran umfällt? | And if the crane falls over?
@@ -125,7 +125,7 @@ kestrel: Es ist der einzige Ort in dieser Stadt, an dem mir keiner einen Schrank
 
 == m8.elin
 [m8.elin.stone] -> again
-~: Sie sitzt auf dem Sockel der Lampe. Neben ihr liegt eine lange Reihe Kieselsteine. | She's sitting on the plinth of the lamp. Beside her lies a long row of pebbles.
+~: Sie sitzt auf dem Sockel der Lampe. Neben ihr liegt eine lange Reihe Kieselsteine. | She's sitting on the plinth of the lamp. Beside her lies a long row of pebbles. <<does elin look@down>>
 elin: Das sind die Kinder, die heute Nacht in den Keller gehen. Einundvierzig. | These are the children going down to the cellar tonight. Forty-one.
 * Und wo liegst du? | And which one's you?
 * Gut gezählt. | Well counted. -> good
@@ -136,7 +136,7 @@ elin: Ich hab dreimal gezählt. Mich hab ich weggelassen. Wer zählt, zählt nic
 @count
 * Doch. Zweiundvierzig. | You do. Forty-two.
 * (Einen Stein dazulegen.) | (Add a pebble.)
-~: Sie denkt sehr lange darüber nach. Dann rückt sie den Stein genau in die Reihe. <<set m8.elin.stone>> | She thinks about it for a very long time. Then she nudges the pebble exactly into line.
+~: Sie denkt sehr lange darüber nach. Dann rückt sie den Stein genau in die Reihe. <<set m8.elin.stone; does elin think*2.6, nudge>> | She thinks about it for a very long time. Then she nudges the pebble exactly into line.
 elin: Der mit dem roten Licht kommt heute. Oder? | The one with the red light's coming today. Isn't he?
 * Ich glaube, ja. | I think so.
 * Ich pass auf. | I'll be watching.
@@ -146,7 +146,7 @@ elin: Er singt den vierten Ton zu tief. Vielleicht hat ihm das nie einer gesagt.
 elin: Zweiundvierzig. Ich hab noch mal nachgesehen. | Forty-two. I checked again.
 
 == m8.wenna
-~: Sie rollt Verbände auf. Jede Rolle ist genau so dick wie die davor. | She's rolling bandages. Every roll is exactly as thick as the one before.
+~: Sie rollt Verbände auf. Jede Rolle ist genau so dick wie die davor. | She's rolling bandages. Every roll is exactly as thick as the one before. <<does wenna roll:bandage>>
 wenna: Dein linker Schuh ist offen. | Your left shoe's undone.
 * Hört man das? | You can hear that?
 * Du solltest nicht hier sein. | You shouldn't be here. -> here
@@ -156,7 +156,7 @@ wenna: Man hört alles, wenn keiner redet. Heute redet keiner. Sie klopfen alle 
 wenna: Ich war zweiundzwanzig Jahre lang nicht hier. Es hat sich nicht bewährt. | I wasn't here for twenty-two years. It didn't work out.
 
 == m8.hale
-~: Er faltet Laken. Die Ecken sind so scharf, dass Dr. Reik sie zweimal angefasst hat. | He's folding sheets. The corners are so sharp that Dr Reik has touched them twice.
+~: Er faltet Laken. Die Ecken sind so scharf, dass Dr. Reik sie zweimal angefasst hat. | He's folding sheets. The corners are so sharp that Dr Reik has touched them twice. <<does hale fold:sheet>>
 hale: Neun Uhr. Ein Shuttle, zwanzig Mann. Sie werden am Kontrollpunkt landen und zuerst zur Glocke wollen. | Nine o'clock. One shuttle, twenty men. They'll land by the checkpoint, and they'll want the bell first.
 * Woher weißt du das? | How do you know?
 * Warum die Glocke? | Why the bell? -> bell
@@ -170,13 +170,13 @@ tamsin: Kellertür geht nach innen auf. Wer baut denn so was? | The cellar door 
 * Ist das schlimm? | Is that bad?
 * Du zählst wieder Ausgänge. | You're counting exits again. -> exits
 tamsin: Wenn siebzig Leute drücken, ja. | If seventy people are pushing, yes.
-~: Sie sieht die Angeln an, wie andere Leute Kuchen ansehen. | She's eyeing the hinges the way other people eye cake.
+~: Sie sieht die Angeln an, wie andere Leute Kuchen ansehen. | She's eyeing the hinges the way other people eye cake. <<does tamsin look@aside>>
 -> END
 @exits
 tamsin: Einer. Darum häng ich sie nachher aus. | One. That's why I'm taking it off later.
 
 == m8.merrit
-~: Um ihn herum sitzen elf Kinder und warten. Er wartet auch. | Eleven children sit around him, waiting. He's waiting, too.
+~: Um ihn herum sitzen elf Kinder und warten. Er wartet auch. | Eleven children sit around him, waiting. He's waiting, too. <<does merrit look@away>>
 merrit: Gleich fällt mir was ein. | It'll come to me in a minute.
 * Lass dir Zeit. | Take your time.
 * Erzähl was mit Lampen. | Tell one with lamps in it. -> lamps

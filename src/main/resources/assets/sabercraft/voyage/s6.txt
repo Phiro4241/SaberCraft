@@ -53,7 +53,7 @@ $s6.dusk = Als das Licht aus dem Tal geht | As the light leaves the valley
 [!s6.a.paid, !s6.b.paid, !s6.c.paid, !s6.d.paid] hesk: Vier Zettel. Lies von unten nach oben. Unten steht die Wahrheit, oben der Preis. | Four sheets. Read from the bottom up. The truth is at the bottom, the price at the top.
 [s6.a.paid / s6.b.paid / s6.c.paid / s6.d.paid] hesk: Du lebst. Das macht dich zur Fachkraft. Such dir etwas aus. | You're alive. That makes you a specialist. Pick something.
 @menu
-~: Er dreht die Zettel um, ohne hinzusehen. Eines der Augen sieht doch hin. | He turns the sheets over without looking. One of the eyes does look.
+~: Er dreht die Zettel um, ohne hinzusehen. Eines der Augen sieht doch hin. | He turns the sheets over without looking. One of the eyes does look. <<does hesk shuffle:paper>>
 * [!s6.a.done] „Jäger verloren.“ | "Lost: one fighter." -> a
 * [!s6.b.done] „Bestie, groß.“ | "Beast, large." -> b
 * [!s6.c.done] „Ungeheuer im Brunnen.“ | "Monster in the well." -> c
@@ -95,7 +95,7 @@ hesk: Es kommt nachts. Setz dich hin und sei langweilig. <<go s6.well>> | It com
 * Zeig mir die anderen. | Show me the others. -> menu
 hesk: Ich nenne keine Auftraggeber. Ich zeige dir nur sehr deutlich die Marken. | I don't name clients. I am merely showing you the tokens, very clearly.
 @goes2
-~: Er schiebt dir ein Komlink hin, das leise piept. Es hört nicht auf. <<go s6.listen>> | He slides you a comlink that is beeping softly. It doesn't stop.
+~: Er schiebt dir ein Komlink hin, das leise piept. Es hört nicht auf. <<go s6.listen; does hesk slide:comlink>> | He slides you a comlink that is beeping softly. It doesn't stop.
 
 == s6.other
 hesk: Der Zettel ist noch in deiner Tasche. | The sheet is still in your pocket.
@@ -115,7 +115,7 @@ $s6.a.left = Zwei linke Stiefel. Das ist jemand anderes. Jemand Armes. | Two lef
 
 == s6.pilot
 vesko: Vorsicht, das Geländer ist noch nass. Und das Dach. Und ich, glaube ich. | Careful, the railing's still wet. So is the roof. So am I, I think.
-~: Er hat Farbe bis zu den Ellbogen. Es ist Flottengrau. Darunter kommt Rot zum Vorschein. | He has paint up to his elbows. It's Navy grey. There's red showing through underneath.
+~: Er hat Farbe bis zu den Ellbogen. Es ist Flottengrau. Darunter kommt Rot zum Vorschein. | He has paint up to his elbows. It's Navy grey. There's red showing through underneath. <<does vesko look@hands>>
 * DS-61-4. | DS-61-4.
 * Schönes Haus. | Nice house. -> house
 vesko: Vesko. DS war das Schiff, einundsechzig die Staffel, und vier ... vier war der, der nach drei kommt. | Vesko. DS was the ship, sixty-one the squadron, and four ... four was whoever comes after three.
@@ -131,7 +131,7 @@ vesko: Elf Jahre bin ich geflogen. Weißt du, was so ein Jäger nicht hat? | I f
 * Räder. | Wheels.
 vesko: Beine. Man fliegt hinein, und ein Greifarm hängt einen an die Decke. Wie einen Mantel. | Legs. You fly in, and a claw hangs you up from the ceiling. Like a coat.
 vesko: Elf Jahre lang bin ich jeden Tag losgeflogen und nie irgendwo angekommen. | For eleven years I took off every day and never arrived anywhere.
-~: Er sieht auf seine Stiefel. Sie stehen auf Muschelgrus. Es scheint ihn immer noch zu überraschen. | He looks at his boots. They are standing on shell grit. It still seems to surprise him.
+~: Er sieht auf seine Stiefel. Sie stehen auf Muschelgrus. Es scheint ihn immer noch zu überraschen. | He looks at his boots. They are standing on shell grit. It still seems to surprise him. <<does vesko look@down>>
 vesko: Da unten war eine flache Stelle. Ich hab gedacht: einmal. Nur mal sehen, wie das ist. | There was a flat place down there. I thought: just once. Just to see what it's like.
 * Und? | And?
 * Du hast einen Flügel verloren. | You lost a wing.
@@ -146,7 +146,7 @@ vesko: Es ist sehr laut. Und dann ist es sehr leise. | It's very loud. And then 
 vesko: Niemanden. Das war ich elf Jahre lang. Diesmal klingt es freundlicher. | Nobody. I was that for eleven years. It sounds friendlier this time.
 -> helmet
 @dock
-~: Der Pinsel tropft. Er merkt es nicht. | The brush is dripping. He doesn't notice.
+~: Der Pinsel tropft. Er merkt es nicht. | The brush is dripping. He doesn't notice. <<does vesko still:brush>>
 vesko: Den ganzen Tag? | All day?
 * Den ganzen Tag. | All day.
 * Mit zwei Lampen. | With two lamps.
@@ -157,7 +157,7 @@ vesko: Behalt den Helm. Irgendwas brauchen sie ja für ihre Liste. | Keep the he
 -> after
 @take
 vesko: Gut. | All right.
-~: Er wischt den Pinsel ab, gründlich, bis er wieder weiß ist. Dann stellt er ihn in Haus sieben. | He wipes the brush, thoroughly, until it is white again. Then he puts it into house seven.
+~: Er wischt den Pinsel ab, gründlich, bis er wieder weiß ist. Dann stellt er ihn in Haus sieben. | He wipes the brush, thoroughly, until it is white again. Then he puts it into house seven. <<does vesko wipe:brush>>
 vesko: Hängen sie einen danach eigentlich wieder auf? | Do they hang you up again afterwards, do you know?
 * ... Streich weiter. | ... Keep painting. <<set s6.a.free>> -> free
 * Geh vor. | You first. <<set s6.a.caught; add c2.dark 1>>
@@ -169,9 +169,9 @@ vesko: Man gewöhnt sich an den Boden. Schade. | You get used to the ground. Pit
 vesko: Der zweite Anstrich ist der, auf den es ankommt. | It's the second coat that matters.
 
 == s6.scouts
-~: Zwei Späher kommen die Dünen herauf, die Nasen am Boden. Einer sieht aus wie jemand, der seit Stunden Stiefel ansieht. | Two scouts come up the dunes, noses to the ground. One looks like somebody who has been staring at boots for hours.
+~: Zwei Späher kommen die Dünen herauf, die Nasen am Boden. Einer sieht aus wie jemand, der seit Stunden Stiefel ansieht. | Two scouts come up the dunes, noses to the ground. One looks like somebody who has been staring at boots for hours. <<does s6.scout look@down>>
 s6.scout: Raumjägerpilot. Fahnenflüchtig. Bewaffnet. Gesehen? | Starfighter pilot. Deserter. Armed. Seen him?
-~: Hinter dir fällt sehr leise ein Pinsel in einen Eimer. | Behind you, very quietly, a brush falls into a bucket.
+~: Hinter dir fällt sehr leise ein Pinsel in einen Eimer. | Behind you, very quietly, a brush falls into a bucket. <<does s6.scout look@past>>
 * Die Spur geht dahinten weiter. Nach links. | The trail goes on back there. To the left. -> left
 * [s6.helmet] Das ist alles, was übrig ist. (Den Helm zeigen.) | This is all that's left. (Show the helmet.) -> show
 * Hier wohnen nur Möwen. | Only gulls live here. -> gulls
@@ -180,19 +180,19 @@ s6.scout: Raumjägerpilot. Fahnenflüchtig. Bewaffnet. Gesehen? | Starfighter pi
 s6.scout2: Die mit den zwei linken Füßen? Der sind wir schon nachgelaufen. | The one with two left feet? We've been down that one.
 s6.scout: Zweimal. | Twice.
 * Dann hat er vielleicht die Stiefel gewechselt. | Then perhaps he changed boots.
-~: Sie sehen sich an. Es ist die beste Idee, die heute jemand hatte. | They look at each other. It's the best idea anybody has had all day. <<set s6.scouts.gone>>
+~: Sie sehen sich an. Es ist die beste Idee, die heute jemand hatte. | They look at each other. It's the best idea anybody has had all day. <<set s6.scouts.gone; does s6.scout look@s6.scout2; does s6.scout2 look@s6.scout>>
 -> END
 @show
-~: Der Späher dreht den Helm. Er liest, was innen steht. Er liest es noch einmal. | The scout turns the helmet over. He reads what it says inside. He reads it again.
+~: Der Späher dreht den Helm. Er liest, was innen steht. Er liest es noch einmal. | The scout turns the helmet over. He reads what it says inside. He reads it again. <<does s6.scout read:helmet>>
 s6.scout: „Erste Landung.“ | "First landing."
 s6.scout2: Sein Pech. | Tough luck.
 s6.scout: Ja. Seine letzte dann wohl auch. | Yes. His last as well, I suppose.
-~: Er gibt dir den Helm zurück und salutiert vor ihm. Nur ein bisschen. <<set s6.scouts.gone>> | He hands the helmet back to you and salutes it. Only slightly.
+~: Er gibt dir den Helm zurück und salutiert vor ihm. Nur ein bisschen. <<set s6.scouts.gone; does s6.scout offer:helmet*1.8, salute>> | He hands the helmet back to you and salutes it. Only slightly.
 -> END
 @gulls
 s6.scout: Möwen. | Gulls.
 s6.scout2: Die eine da streicht ein Haus. | That one there's painting a house.
-~: Alle drei sehen hin. Vesko winkt mit dem Pinsel. Er hat eine Papiermütze auf. | All three of you look. Vesko waves the brush. He is wearing a paper hat.
+~: Alle drei sehen hin. Vesko winkt mit dem Pinsel. Er hat eine Papiermütze auf. | All three of you look. Vesko waves the brush. He is wearing a paper hat. <<does vesko wave>>
 s6.scout: Gut gemacht, die Farbe. | Nice paintwork.
 s6.scout2: Das ist Flottengrau. | That's Navy grey.
 s6.scout: Gibt's hier jetzt überall. | It's everywhere round here nowadays. <<set s6.scouts.gone>>
@@ -213,14 +213,14 @@ hesk: Leere Helme zahle ich zu zwei Dritteln. Die Flotte hat Hunderte davon. <<g
 [s6.a.dock] hesk: Am Dock steht übrigens ein Neuer mit zwei Lampen. Alle vier Augen haben ihn nicht gesehen. | By the way, there's a new man at the dock with two lamps. All four eyes have failed to see him.
 -> END
 @caught
-~: Hesk sieht hinaus. Er sieht lange hinaus, mit allen vieren. | Hesk looks out. He looks for a long time, with all four.
+~: Hesk sieht hinaus. Er sieht lange hinaus, mit allen vieren. | Hesk looks out. He looks for a long time, with all four. <<does hesk look@front>>
 hesk: Er hat Farbe an den Händen. | He's got paint on his hands.
-~: Er zählt dir neunzig hin und legt jede Münze so hin, dass man den Preis sieht. <<give 90; set s6.a.paid>> | He counts out ninety and lays down each coin so that you can see what it's worth.
+~: Er zählt dir neunzig hin und legt jede Münze so hin, dass man den Preis sieht. <<give 90; set s6.a.paid; does hesk countout:coins>> | He counts out ninety and lays down each coin so that you can see what it's worth.
 hesk: Das war der leichteste von den vieren. So einer wird immer am pünktlichsten bezahlt. | That was the easiest of the four. That kind always gets paid most promptly.
 
 == s6.vesko.dock
 vesko: Links. Links! ... Halt! ... Perfekt. | Left. Left! ... Stop! ... Perfect.
-~: Es ist kein Schiff da. Er übt. | There is no ship. He's practising.
+~: Es ist kein Schiff da. Er übt. | There is no ship. He's practising. <<does vesko mumble>>
 * Wie läuft es? | How's it going?
 * Vermisst du das Fliegen? | Do you miss flying? -> miss
 vesko: Gestern sind vier angekommen. Alle. Man glaubt gar nicht, wie schön das ist, wenn alle ankommen. | Four arrived yesterday. All of them. You wouldn't believe how lovely it is when they all arrive.
@@ -234,7 +234,7 @@ vesko: Haus sieben ist vergeben. An mich. Ich zahle in Fisch. | House seven's ta
 vesko: Das klären wir noch. Die Vermieterin beißt. | We're still sorting that out. The landlady bites.
 
 == s6.vesko.back
-~: Er streicht. An derselben Stelle wie damals, als hätte jemand nur kurz auf Pause gedrückt. | He's painting. In the same spot as before, as if somebody had just paused him for a moment.
+~: Er streicht. An derselben Stelle wie damals, als hätte jemand nur kurz auf Pause gedrückt. | He's painting. In the same spot as before, as if somebody had just paused him for a moment. <<does vesko paint:brush>>
 vesko: Sie haben die Tür offen gelassen, als sie weggeflogen sind. Ich hab sie noch hinter mir zugemacht. Aus Höflichkeit. | They left the door open when they flew off. I closed it behind me. Out of politeness.
 * Es tut mir leid. | I'm sorry.
 * Du bist zurückgekommen. | You came back.
@@ -256,7 +256,7 @@ $s6.film.den.1 = Er war mal so groß wie eine Katze. Sagt man. | He used to be t
 == s6.pay.b
 hesk: Der Verein war schon da und hat nach seinem Netz gefragt. Nicht nach seinen Leuten. | The club's been here asking for its net. Not for its people.
 * (Das Netz auf den Tisch werfen.) | (Throw the net on the table.)
-~: Hesk liest das Messingschild. Er liest es mit einem Auge nach dem anderen. | Hesk reads the brass tag. He reads it with one eye after another.
+~: Hesk liest das Messingschild. Er liest es mit einem Auge nach dem anderen. | Hesk reads the brass tag. He reads it with one eye after another. <<does hesk read:tag>>
 hesk: „Welpenfang.“ | "Pup catching."
 * Es ist mit ihm gewachsen. Das Netz nicht. | He grew. The net didn't.
 * Er hat elf Laternen im Bau. | He's got eleven lanterns in his den.
@@ -268,7 +268,7 @@ hesk: Hm. Das Netz war als Bedingung vermerkt, der Zahn nur als Wunsch. Ich habe
 hesk: Den Rest ziehe ich dem Verein ab. Als Miete für sieben Jahre Hals. | I'm deducting the rest from the club. Rent for seven years of neck.
 -> END
 @dead
-~: Er schiebt den Zahn mit dem Stift von sich weg. | He pushes the tooth away with his pen.
+~: Er schiebt den Zahn mit dem Stift von sich weg. | He pushes the tooth away with his pen. <<does hesk nudge>>
 hesk: Hundert. Der Verein hängt ihn sich ins Vereinsheim. Darunter können sie dann über Mut reden. <<give 100; set s6.b.paid>> | A hundred. The club will hang it in the clubhouse. Then they can sit underneath and talk about courage.
 
 # --- c: the monster in the well -------------------------------------------------------------------------------------------------------------
@@ -293,7 +293,7 @@ nilo: Sag ihr ... Moment. DER Eimer? | Tell her ... Wait. THE bucket?
 [!done:m8] nilo: Weggeworfen? ICH? Frag sie, warum SIE ... Neun Jahre lang hab ich gedacht, sie hat ... | Threw it away? ME? Ask her why SHE ... For nine years I thought she'd ...
 [done:m8] bexa: Nilo. Ich dachte, du hättest ihn weggeworfen. | Nilo. I thought you'd thrown it away.
 [done:m8] nilo: Und ich dachte, du. Neun Jahre lang. | And I thought you had. For nine years.
-~: Beide sehen die Krabbe an. Die Krabbe sieht die Münzen an. | They both look at the crab. The crab looks at the coins.
+~: Beide sehen die Krabbe an. Die Krabbe sieht die Münzen an. | They both look at the crab. The crab looks at the coins. <<does nilo look@down; does bexa look@down; does nilo look@down>>
 * Sie hat keinen Panzer. | It hasn't got a shell.
 * Sie hat ihn die ganze Zeit getragen. | It's been wearing it all this time.
 bexa: Das arme Ding friert ja. | The poor thing's freezing.
@@ -306,12 +306,12 @@ nilo: Sag ihr, ich hätte da was. Neuwertig. | Tell her I've got something. As g
 * Lass ihr den Eimer. | Let it keep the bucket. <<set s6.c.bucket>> -> keep
 @done
 ~: Die Krabbe klopft dagegen. Sie horcht. Dann ist sie so schnell drin, dass keiner es gesehen hat. <<do s6.in>> | The crab knocks on it. It listens. Then it's inside so fast that nobody saw it happen.
-[!done:m8] ~: Bexa nimmt den Eimer. Nilo sagt, er sei schief. Sie sagt, er sei immer schief gewesen. Sie haben es zueinander gesagt. | Bexa takes the bucket. Nilo says it's crooked. She says it always was. They said it to each other.
-[done:m8] ~: Bexa nimmt den Eimer. Nilo sagt, er sei schief. Sie sagt, das sei ja gerade das Gute daran. | Bexa takes the bucket. Nilo says it's crooked. She says that's what is good about it.
+[!done:m8] ~: Bexa nimmt den Eimer. Nilo sagt, er sei schief. Sie sagt, er sei immer schief gewesen. Sie haben es zueinander gesagt. | Bexa takes the bucket. Nilo says it's crooked. She says it always was. They said it to each other. <<does bexa pickup:bucket; does nilo point@down>>
+[done:m8] ~: Bexa nimmt den Eimer. Nilo sagt, er sei schief. Sie sagt, das sei ja gerade das Gute daran. | Bexa takes the bucket. Nilo says it's crooked. She says that's what is good about it. <<does bexa pickup:bucket; does nilo point@down>>
 -> coins
 @keep
 bexa: Meinen ... | My ...
-~: Sie sieht hin, wie das Ding sich unter „N + B“ zurechtrückt. <<do s6.in>> | She watches the thing settle itself underneath "N + B".
+~: Sie sieht hin, wie das Ding sich unter „N + B“ zurechtrückt. <<do s6.in; does bexa look@down>> | She watches the thing settle itself underneath "N + B".
 [!done:m8] bexa: Sag ihm, er kann mir einen neuen machen. | Tell him he can make me a new one.
 [!done:m8] nilo: Sag ihr, der wird genauso schief. | Tell her it'll be just as crooked.
 [done:m8] bexa: Mach mir einen neuen. | Make me a new one.
@@ -375,30 +375,30 @@ s6.probe: Darf ich trotzdem zusehen? | May I watch all the same?
 [done:m8] denn: Morgen. Was hast du da? | Morning. What have you got there?
 * Zweihundertvierzehnmal „Sender überhitzt“. | "Transmitter overheated", two hundred and fourteen times.
 * Dreiundzwanzig Uhr neun. Ein Huhn. | Nine minutes past eleven. A chicken. -> hen
-~: Er sieht auf die Linse in deiner Hand. Er sieht sehr lange darauf. | He looks at the lens in your hand. He looks at it for a very long time.
+~: Er sieht auf die Linse in deiner Hand. Er sieht sehr lange darauf. | He looks at the lens in your hand. He looks at it for a very long time. <<does denn look@belt>>
 -> knew
 @hen
-[!done:m8] ~: Man hört, wie jemand in einem Helm die Luft anhält. | You can hear somebody hold their breath inside a helmet.
+[!done:m8] ~: Man hört, wie jemand in einem Helm die Luft anhält. | You can hear somebody hold their breath inside a helmet. <<does denn still>>
 [done:m8] ~: Er wird rot. Früher hat das keiner gesehen. | He goes red. Nobody used to see that.
 @knew
 denn: Es hat es gewusst. Die ganze Zeit. | It knew. All this time.
 * Es hat nichts gemeldet. | It didn't report anything.
 * Es ist kein guter Spitzel. | It isn't a very good informer.
 denn: Ich bin auch kein guter ... Ist ja egal. | I'm not a very good ... Never mind.
-[s6.d.kept] ~: Du gibst ihm den Speicher. Er hält ihn mit beiden Händen, wie etwas, das noch schläft. | You give him the memory. He holds it in both hands, like something that is still asleep.
+[s6.d.kept] ~: Du gibst ihm den Speicher. Er hält ihn mit beiden Händen, wie etwas, das noch schläft. | You give him the memory. He holds it in both hands, like something that is still asleep. <<does denn cradle:chip>>
 [s6.d.loop] denn: Und jetzt? Meldet es weiter? | And now? Is it still reporting?
 [s6.d.loop] ~: Aus der Gasse kommt eine Blechstimme: „Keine besonderen Vorkommnisse.“ | A tinny voice comes from the alley: "Nothing to report."
 [s6.d.rest] denn: Sitzt es noch da? Darf es das? | Is it still sitting there? Is it allowed to?
 [s6.d.rest] denn: Dann stell ich ihm was hin. Was trinken die denn? | Then I'll put something out for it. What do they drink?
-[s6.d.smashed] ~: Er sieht das verbogene Blech an. „Das hätte nicht ...“, sagt er. Den Rest nicht. | He looks at the bent metal. "It didn't have to ..." he says. Not the rest.
+[s6.d.smashed] ~: Er sieht das verbogene Blech an. „Das hätte nicht ...“, sagt er. Den Rest nicht. | He looks at the bent metal. "It didn't have to ..." he says. Not the rest. <<does denn look@hands>>
 denn: Woher wusstest du, dass ich das war? Der Zettel war doch geheim. | How did you know it was me? The paper was confidential.
 * Kantinenmarken. | Canteen tokens.
-~: Er denkt nach. Dann schlägt er sich die Hand vor den Kopf. | He thinks about it. Then he smacks his forehead.
+~: Er denkt nach. Dann schlägt er sich die Hand vor den Kopf. | He thinks about it. Then he smacks his forehead. <<does denn think*1.4, facepalm>>
 [!done:m8] ~: Es scheppert. | It clangs.
 <<go s6.board>>
 
 == s6.pay.d
-~: Hesk zählt achtzig Kantinenmarken auf den Tisch. Auf jeder ist ein kleiner Löffel. | Hesk counts eighty canteen tokens on to the table. Each has a little spoon on it.
+~: Hesk zählt achtzig Kantinenmarken auf den Tisch. Auf jeder ist ein kleiner Löffel. | Hesk counts eighty canteen tokens on to the table. Each has a little spoon on it. <<does hesk countout:coins>>
 * Was soll ich damit? | What am I supposed to do with those?
 * Nimmst du die in Zahlung? | Will you take them in payment?
 hesk: Marl nimmt sie. Er sagt, dafür bekommt man in der Kaserne Eintopf, und das sei Strafe genug. Ich tausche: vierzig, bar. <<give 40; set s6.d.paid>> | Marl takes them. He says they get you stew at the barracks, and that's punishment enough. I'll swap: forty, cash.
@@ -415,7 +415,7 @@ $s6.lamp.3 = Tonhöhe verbessert. Keine besonderen Vorkommnisse. | Pitch improve
 
 == s6.fifth
 hesk: Einen habe ich noch. | I have one more.
-~: Er holt ihn nicht aus der Mappe. Er holt ihn unter der Tischplatte hervor, wo er mit Klebeband hing. | He doesn't take it out of the folder. He takes it from under the table top, where it was held by sticky tape.
+~: Er holt ihn nicht aus der Mappe. Er holt ihn unter der Tischplatte hervor, wo er mit Klebeband hing. | He doesn't take it out of the folder. He takes it from under the table top, where it was held by sticky tape. <<does hesk pickup:paper>>
 ~: „Person mit Lichtschwert. Sehr gefährlich. Summt.“ Die Zeichnung ist schlecht. Die Zahl darunter hat vier Nullen. | "Person with lightsaber. Extremely dangerous. Hums." The drawing is bad. The number below it has four zeros.
 * Seit wann hast du den? | How long have you had this?
 * Die Nase stimmt nicht. | The nose is wrong. -> nose
@@ -434,7 +434,7 @@ hesk: Ich handle mit Abwesenden. Du bist ständig da. | I deal in people who are
 [done:m10] hesk: Er ist ohnehin verfallen. Heb ihn auf. In zehn Jahren ist er etwas wert. | It has expired anyway. Keep it. In ten years it'll be worth something.
 [s6.a.caught] hesk: Bei dem Piloten habe ich nichts Kleingedrucktes ergänzt. Ich denke seitdem darüber nach. Mit allen vieren. | I didn't add any small print for the pilot. I've been thinking about that ever since. With all four.
 [!s6.a.caught] hesk: Vier Aufträge, kein einziger ordentlich erledigt. Du bist die schlechteste Kraft, die ich je hatte. | Four contracts, not one of them properly carried out. You're the worst I've ever had.
-~: Das vierte Auge zwinkert. Er merkt es nicht. | The fourth eye winks. He doesn't notice.
+~: Das vierte Auge zwinkert. Er merkt es nicht. | The fourth eye winks. He doesn't notice. <<does hesk look@you>>
 <<do s6.sheet>>
 
 $item.s6.sheet = Steckbrief, leider verloren | Wanted poster, unfortunately lost

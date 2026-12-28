@@ -16,7 +16,7 @@ dax: Könnten wir jeden Tag. Ich hab das mal ausgerechnet, dann hab ich den Zett
 [done:m1, res.marl.ship, !res.marl.even, !done:m10] <<about dax 5>>
 ~: Du wartest, bis er mit dem Kopf in der Wartungsklappe steckt. | You wait until he has his head inside the service hatch.
 * Zimtschnecke. | Cinnamon Bun.
-~: Sein Schraubenschlüssel fällt genau einmal zu Boden. Er hebt ihn nicht auf. | His spanner hits the floor exactly once. He doesn't pick it up.
+~: Sein Schraubenschlüssel fällt genau einmal zu Boden. Er hebt ihn nicht auf. | His spanner hits the floor exactly once. He doesn't pick it up. <<does dax startle>>
 dax: Er hat es dir erzählt. | He told you.
 * Er stand auf der Rampe. | He was standing on the ramp.
 * Er vermisst nicht das Geld. | It's not the money he misses. -> money
@@ -30,7 +30,7 @@ dax: Eine Stunde später hab ich mich umgedreht und wollte ihm einen Witz erzäh
 * Kennst du den Witz noch? | Do you still remember the joke? -> joke
 dax: Und sag was? „Hallo, ich bin's, der mit deinem Schiff“? | And say what? "Hello, it's me, the one with your ship"?
 * Zum Beispiel. | For instance. <<set res.dax.told>>
-~: Er sucht den Schraubenschlüssel, der direkt vor ihm liegt. | He looks for the spanner, which is right in front of him.
+~: Er sucht den Schraubenschlüssel, der direkt vor ihm liegt. | He looks for the spanner, which is right in front of him. <<does dax search>>
 -> END
 @joke
 dax: Ja. Er ist nicht gut. Er war es damals schon nicht. <<set res.dax.told>> | Yes. It isn't a good one. It wasn't even then.
@@ -52,7 +52,7 @@ dax: Ich erzähl dir jetzt was, und du machst keinen Spruch. Die Sprüche mache 
 * Versprochen. | Promise.
 * Kommt drauf an. | Depends. -> END
 dax: Ich war neun. Eine Station, ein letztes Schiff, zu viele Leute. Das Übliche. Und da steht einer auf und sagt: Nimm meinen, ich nehm das nächste. | I was nine. A station, one last ship, too many people. The usual. And this man gets up and says: take mine, I'll catch the next one.
-~: Er klopft auf die Armlehne, als würde sie dazugehören. | He pats the armrest as if it belonged to the story.
+~: Er klopft auf die Armlehne, als würde sie dazugehören. | He pats the armrest as if it belonged to the story. <<does dax pat>>
 * Und das nächste? | And the next one?
 * Wie hieß er? | What was his name? -> name
 dax: Welches nächste? <<set res.dax.seat>> | What next one?
@@ -67,20 +67,20 @@ dax: Die Kleine hat im Cockpit die Schalter gezählt. Zweihundertvierzehn. Ich h
 * Wer hatte recht? | Who was right?
 dax: Ich hab nachgezählt. Zwei Stunden. Ich wohne seit elf Jahren in diesem Schiff, und es gibt zwei Schalter, von denen ich nichts weiß. | I checked. Two hours. I've lived on this ship for eleven years, and there are two switches I know nothing about.
 [c2.hale.left] dax: Sie hat auch gefragt, wann ihr Vater kommt. Ich hab gesagt: mit dem nächsten Schiff. | She also asked when her father's coming. I said: on the next ship.
-[c2.hale.left] ~: Er hört sich selbst dabei zu und hört auf zu grinsen. | He hears himself say it, and stops grinning.
+[c2.hale.left] ~: Er hört sich selbst dabei zu und hört auf zu grinsen. | He hears himself say it, and stops grinning. <<does dax still>>
 [c2.hale.saved] dax: Und ihr Vater hat sich für den Flug bedankt. Schriftlich. Mit Datum. Ich weiß nicht, was ich mit so was mache. | And her father thanked me for the flight. In writing. With the date. I don't know what to do with a thing like that.
 
 == r.dax.after6
 [done:m6, !done:m8] <<about dax 6>>
 dax: Achtundzwanzig Plätze und neunundzwanzig Kinder. | Twenty-eight seats and twenty-nine children.
-~: Er sagt es wie eine Rechnung, die er schon oft gemacht hat. | He says it like a sum he has done many times.
+~: Er sagt es wie eine Rechnung, die er schon oft gemacht hat. | He says it like a sum he has done many times. <<does dax look@down>>
 * Es war nicht deine Nacht. | It wasn't your night.
 * Du hättest den Platz genommen. | You'd have taken the seat. -> took
 dax: Doch. Es ist immer dieselbe. Irgendwer steht auf, und irgendwer fliegt weg und wird Pilot. | It was, though. It's always the same one. Somebody gets up, and somebody flies away and becomes a pilot.
 -> END
 @took
 dax: Ich HAB den Platz genommen. Das ist es ja. | I DID take the seat. That's the thing.
-~: Er sieht zum Pilotensitz. Das Polster ist an einer Stelle durchgesessen, und er hat es nie flicken lassen. | He looks at the pilot's seat. The padding is worn through in one place, and he has never had it mended.
+~: Er sieht zum Pilotensitz. Das Polster ist an einer Stelle durchgesessen, und er hat es nie flicken lassen. | He looks at the pilot's seat. The padding is worn through in one place, and he has never had it mended. <<does dax look@aside>>
 
 == r.dax.after8
 [done:m8, !done:m10] <<about dax 6>>
@@ -123,18 +123,18 @@ Nicht anfassen. Ach so, du bist's. Trotzdem. | Don't touch. Oh, it's you. Still.
 == r.rorrak.after1
 [done:m1, !done:m3] <<about rorrak 6>>
 rorrak: Hrrrm. | Hrrrm.
-~: Er hält dir ein Rohr hin. Dann zeigt er auf die Stelle, wo es hingehört. Dann auf deine Hände. | He holds a pipe out to you. Then he points at the place where it goes. Then at your hands.
+~: Er hält dir ein Rohr hin. Dann zeigt er auf die Stelle, wo es hingehört. Dann auf deine Hände. | He holds a pipe out to you. Then he points at the place where it goes. Then at your hands. <<does rorrak offer:pipe*1.6, point@down*1.4, point@belt>>
 * (Das Rohr halten.) | (Hold the pipe.)
 * Heißt das, du brauchst Hilfe? | Does that mean you need help? -> help
-~: Ihr arbeitet eine Weile. Er summt. Es klingt wie ein Frachter, der sich wohlfühlt. <<set res.rorrak.pipe>> | You work for a while. He hums. It sounds like a freighter that is feeling good about itself.
+~: Ihr arbeitet eine Weile. Er summt. Es klingt wie ein Frachter, der sich wohlfühlt. <<set res.rorrak.pipe; does rorrak hum>> | You work for a while. He hums. It sounds like a freighter that is feeling good about itself.
 rorrak: Wrruh. | Wrruh.
 -> END
 @help
-~: Er sieht das Rohr an. Er sieht dich an. Er schraubt es mit einer Hand fest und tätschelt dir mit der anderen den Kopf. | He looks at the pipe. He looks at you. He screws it in with one hand and pats you on the head with the other.
+~: Er sieht das Rohr an. Er sieht dich an. Er schraubt es mit einer Hand fest und tätschelt dir mit der anderen den Kopf. | He looks at the pipe. He looks at you. He screws it in with one hand and pats you on the head with the other. <<does rorrak look@hands*1.1, look@you*1.1, tighten*1.6, pat>>
 
 == r.rorrak.words
 [done:m1] <<about rorrak 4 with:dax>>
-~: Rorrak redet. Es dauert fast eine Minute, mit Händen. Am Ende legt er sich eine davon auf die Brust. | Rorrak talks. It takes nearly a minute, with his hands. At the end he lays one of them on his chest.
+~: Rorrak redet. Es dauert fast eine Minute, mit Händen. Am Ende legt er sich eine davon auf die Brust. | Rorrak talks. It takes nearly a minute, with his hands. At the end he lays one of them on his chest. <<does dax explain*4.5, heart>>
 * Was hat er gesagt? | What did he say?
 dax: Er sagt, du stehst auf seinem Fuß. | He says you're standing on his foot.
 * So lange? | All that?
@@ -142,68 +142,68 @@ dax: Er sagt, du stehst auf seinem Fuß. | He says you're standing on his foot.
 dax: Er ist sehr höflich. | He's very polite.
 -> END
 @not
-~: Rorrak sieht Dax an. Dax sieht woandershin. | Rorrak looks at Dax. Dax looks somewhere else.
+~: Rorrak sieht Dax an. Dax sieht woandershin. | Rorrak looks at Dax. Dax looks somewhere else. <<does dax look@away>>
 dax: Na gut. Er sagt, es ist lauter an Bord, seit du da bist, und dass er das gernhat. Zufrieden? <<set res.rorrak.said>> | All right. He says it's noisier on board since you came, and that he likes it. Happy now?
 rorrak: Hraa. | Hraa.
 dax: Und du stehst wirklich fast auf seinem Fuß. | And you really are nearly standing on his foot.
 
 == r.rorrak.after3
 [done:m3, !done:m4] <<about rorrak 6>>
-~: Er hat den Speeder auf die Seite gelegt wie ein Schaf und kratzt ihm das Salz aus dem Bauch. | He has laid the speeder on its side like a sheep and is scraping the salt out of its belly.
+~: Er hat den Speeder auf die Seite gelegt wie ein Schaf und kratzt ihm das Salz aus dem Bauch. | He has laid the speeder on its side like a sheep and is scraping the salt out of its belly. <<does rorrak scrape>>
 rorrak: Wrrraaah. Hrm. Hrm! | Wrrraaah. Hrm. Hrm!
 * Es war eine Verfolgungsjagd. | It was a chase.
 * Tut mir leid. | I'm sorry. -> sorry
-~: Er hört auf zu kratzen. Er setzt sich hin. Er macht eine Handbewegung, die in jeder Sprache „Erzähl“ heißt. | He stops scraping. He sits down. He makes a gesture that means "tell me" in every language.
+~: Er hört auf zu kratzen. Er setzt sich hin. Er macht eine Handbewegung, die in jeder Sprache „Erzähl“ heißt. | He stops scraping. He sits down. He makes a gesture that means "tell me" in every language. <<does rorrak crouch*1.4, beckon>>
 -> END
 @sorry
-~: Er hält dir den Eimer mit dem Salz hin. Es ist ein sehr großer Eimer. Dann lacht er, und die Werkzeuge an der Wand klirren. | He holds out the bucket of salt. It is a very large bucket. Then he laughs, and the tools rattle on the wall.
+~: Er hält dir den Eimer mit dem Salz hin. Es ist ein sehr großer Eimer. Dann lacht er, und die Werkzeuge an der Wand klirren. | He holds out the bucket of salt. It is a very large bucket. Then he laughs, and the tools rattle on the wall. <<does rorrak offer:bucket*2.0, laugh>>
 
 == r.rorrak.after4
 [done:m4, !done:m6] <<about rorrak 6>>
-~: Er schnitzt. In seinen Händen sieht das Messer aus wie ein Zahnstocher. Es wird ein Stuhl, ein sehr kleiner. | He is whittling. In his hands the knife looks like a toothpick. It is going to be a chair, a very small one.
+~: Er schnitzt. In seinen Händen sieht das Messer aus wie ein Zahnstocher. Es wird ein Stuhl, ein sehr kleiner. | He is whittling. In his hands the knife looks like a toothpick. It is going to be a chair, a very small one. <<does rorrak carve:knife>>
 * Für Elin? | For Elin?
 * Für mich? | For me? -> me
 rorrak: Mrrf. | Mrrf.
-~: Er stellt ihn hin und drückt mit einem Finger darauf. Der Stuhl hält. Er wirkt sehr erleichtert. | He puts it down and presses on it with one finger. The chair holds. He seems greatly relieved.
+~: Er stellt ihn hin und drückt mit einem Finger darauf. Der Stuhl hält. Er wirkt sehr erleichtert. | He puts it down and presses on it with one finger. The chair holds. He seems greatly relieved. <<does rorrak pressdown>>
 -> END
 @me
-~: Er misst dich mit den Augen, dann den Stuhl. Er scheint ernsthaft darüber nachzudenken. | He measures you with his eyes, then the chair. He appears to be giving it serious thought.
+~: Er misst dich mit den Augen, dann den Stuhl. Er scheint ernsthaft darüber nachzudenken. | He measures you with his eyes, then the chair. He appears to be giving it serious thought. <<does rorrak think>>
 rorrak: Hrrnn. | Hrrnn.
-~: Er schüttelt den Kopf. Es tut ihm leid. | He shakes his head. He is sorry about it.
+~: Er schüttelt den Kopf. Es tut ihm leid. | He shakes his head. He is sorry about it. <<does rorrak shakehead>>
 
 == r.rorrak.after6
 [done:m6, !done:m8] <<about rorrak 6>>
-~: Er sagt nichts. Er rückt ein Stück, und das ganze Deck knarrt. Neben ihm ist jetzt ein Platz frei. | He says nothing. He moves over a little, and the whole deck creaks. There is a space beside him now.
+~: Er sagt nichts. Er rückt ein Stück, und das ganze Deck knarrt. Neben ihm ist jetzt ein Platz frei. | He says nothing. He moves over a little, and the whole deck creaks. There is a space beside him now. <<does rorrak shift>>
 * (Dich setzen.) | (Sit down.)
 * Ich will nicht reden. | I don't want to talk. -> quiet
-~: Er riecht nach Öl und nach Suppe. Irgendwann liegt sein Arm um deine Schultern wie ein Sack Mehl. Es ist kein unangenehmes Gewicht. | He smells of oil and soup. At some point his arm is lying round your shoulders like a sack of flour. It isn't an unpleasant weight.
+~: Er riecht nach Öl und nach Suppe. Irgendwann liegt sein Arm um deine Schultern wie ein Sack Mehl. Es ist kein unangenehmes Gewicht. | He smells of oil and soup. At some point his arm is lying round your shoulders like a sack of flour. It isn't an unpleasant weight. <<does rorrak pat>>
 -> END
 @quiet
-~: Er hebt beide Hände: Ich doch auch nicht. Er kann das ohnehin sehr gut. | He raises both hands: neither do I. It's something he is very good at anyway.
+~: Er hebt beide Hände: Ich doch auch nicht. Er kann das ohnehin sehr gut. | He raises both hands: neither do I. It's something he is very good at anyway. <<does rorrak shrug>>
 rorrak: ... | ...
 
 == r.rorrak.after8
 [done:m8, !done:m10] <<about rorrak 6>>
-~: Sein Fell ist an einer Seite versengt. Er trägt zwei Balken. Auf dem oberen sitzen drei Kinder. | His fur is singed on one side. He is carrying two beams. Three children are sitting on the upper one.
+~: Sein Fell ist an einer Seite versengt. Er trägt zwei Balken. Auf dem oberen sitzen drei Kinder. | His fur is singed on one side. He is carrying two beams. Three children are sitting on the upper one. <<does rorrak beam:beam>>
 rorrak: Wrruh! | Wrruh!
-~: „Das heißt: noch mal!“, ruft eines der Kinder. „Er kann schon zwei Wörter!“ | "That means: again!" one of the children shouts. "He knows two words already!"
+~: „Das heißt: noch mal!“, ruft eines der Kinder. „Er kann schon zwei Wörter!“ | "That means: again!" one of the children shouts. "He knows two words already!" <<does rorrak look@up>>
 * Wie heißt das zweite? | What's the second one?
 * Tut es weh? | Does it hurt? -> hurt
-~: Alle drei Kinder brüllen gleichzeitig. Irgendwo fällt etwas um. Rorrak strahlt. | All three children roar at once. Somewhere something falls over. Rorrak beams.
+~: Alle drei Kinder brüllen gleichzeitig. Irgendwo fällt etwas um. Rorrak strahlt. | All three children roar at once. Somewhere something falls over. Rorrak beams. <<does rorrak roar*1.8, smile>>
 -> END
 @hurt
-~: Er zeigt auf die versengte Stelle, dann auf die Kinder, dann zuckt er mit den Schultern. Die Balken zucken mit, die Kinder kreischen vor Glück. | He points at the singed patch, then at the children, then he shrugs. The beams shrug too, and the children shriek with joy.
+~: Er zeigt auf die versengte Stelle, dann auf die Kinder, dann zuckt er mit den Schultern. Die Balken zucken mit, die Kinder kreischen vor Glück. | He points at the singed patch, then at the children, then he shrugs. The beams shrug too, and the children shriek with joy. <<does rorrak point@aside*1.2, shrug>>
 
 == r.rorrak.after10
 [done:m10] <<about rorrak 6>>
-~: Er hat den kleinen Stuhl an den Rand des Beckens gestellt und sitzt daneben auf dem Boden. Für das Wasser, falls es sich setzen möchte. | He has put the little chair at the edge of the basin and is sitting beside it on the ground. For the water, in case it would like to sit down.
+~: Er hat den kleinen Stuhl an den Rand des Beckens gestellt und sitzt daneben auf dem Boden. Für das Wasser, falls es sich setzen möchte. | He has put the little chair at the edge of the basin and is sitting beside it on the ground. For the water, in case it would like to sit down. <<does rorrak look@down>>
 rorrak: Hrrraaa ... {player}. | Hrrraaa ... {player}.
 * Du kannst meinen Namen sagen. | You can say my name.
 * (Dich danebensetzen.) | (Sit down beside him.) -> water
-~: Er wirkt überrascht. Er versucht es noch einmal, leiser. Beim zweiten Mal klingt es wie etwas, das man zudeckt, damit es warm bleibt. | He seems surprised. He tries it again, more quietly. The second time it sounds like something you cover up to keep it warm.
+~: Er wirkt überrascht. Er versucht es noch einmal, leiser. Beim zweiten Mal klingt es wie etwas, das man zudeckt, damit es warm bleibt. | He seems surprised. He tries it again, more quietly. The second time it sounds like something you cover up to keep it warm. <<does rorrak hum>>
 -> END
 @water
-~: Er legt dir die Hand auf den Kopf. Das Wasser kommt, leckt an einem Stuhlbein und geht wieder. Ihr sitzt da, bis jemand zum Essen ruft. | He puts his hand on your head. The water comes, licks at one leg of the chair and goes away again. The two of you sit there until somebody calls you to dinner.
+~: Er legt dir die Hand auf den Kopf. Das Wasser kommt, leckt an einem Stuhlbein und geht wieder. Ihr sitzt da, bis jemand zum Essen ruft. | He puts his hand on your head. The water comes, licks at one leg of the chair and goes away again. The two of you sit there until somebody calls you to dinner. <<does rorrak pat>>
 
 == ~r.rorrak
 Hrrrm. | Hrrrm.
@@ -216,7 +216,7 @@ Wrrruh! | Wrrruh!
 
 == r.mira.after1
 [done:m1, !done:m3] <<about mira 6>>
-~: Sie dreht ein leeres Glas um und stellt es verkehrt herum auf den Tisch. Es scheint eine Angewohnheit zu sein. | She turns an empty glass over and puts it upside down on the table. It seems to be a habit.
+~: Sie dreht ein leeres Glas um und stellt es verkehrt herum auf den Tisch. Es scheint eine Angewohnheit zu sein. | She turns an empty glass over and puts it upside down on the table. It seems to be a habit. <<does mira twist:glass>>
 mira: Tag eins. Niemand tot, ein Kind gerettet, das Schiff kaputt. Ich habe schon schlechtere Berichte geschrieben. | Day one. Nobody dead, one child rescued, ship broken. I've written worse reports.
 * Was schreibst du über mich? | What do you write about me?
 * Warum das Glas? | Why the glass? -> glass
@@ -224,11 +224,11 @@ mira: „Handelt, bevor der Befehl kommt.“ In meiner Akte war das ein Tadel. |
 -> END
 @glass
 mira: Damit keiner nachschenkt. <<set res.mira.glass>> | So that nobody fills it up.
-~: Sie sagt es so schnell, dass es vorbereitet klingt. | She says it so quickly that it sounds rehearsed.
+~: Sie sagt es so schnell, dass es vorbereitet klingt. | She says it so quickly that it sounds rehearsed. <<does mira look@aside>>
 
 == r.mira.names
 [done:m1, !done:m7] <<about mira 3>>
-~: Vor ihr liegt ein Stapel Briefe. Alle fangen gleich an. Keiner ist fertig. | There is a stack of letters in front of her. They all begin the same way. None of them is finished.
+~: Vor ihr liegt ein Stapel Briefe. Alle fangen gleich an. Keiner ist fertig. | There is a stack of letters in front of her. They all begin the same way. None of them is finished. <<does mira look@down>>
 * An wen? | Who are they to?
 * Ich störe. | I'm interrupting. -> stay
 mira: Eltern. Einer ist an einen Hund. Er hatte sonst niemanden, und seine Nachbarin liest ihn vor. | Parents. One is to a dog. He had nobody else, and his neighbour will read it out.
@@ -237,7 +237,7 @@ mira: Dass er jeden Morgen gesungen hat und dass es schrecklich war. Das Wahre t
 -> END
 @stay
 mira: Ja. Bleib. <<set res.mira.letters>> | Yes. Stay.
-~: Sie schreibt einen ganzen Satz, während du dasitzt. Es ist der erste heute. | She writes a whole sentence while you sit there. It is the first one today.
+~: Sie schreibt einen ganzen Satz, während du dasitzt. Es ist der erste heute. | She writes a whole sentence while you sit there. It is the first one today. <<does mira write>>
 
 == r.mira.after3
 [done:m3, !done:m4] <<about mira 6>>
@@ -247,7 +247,7 @@ mira: Die Liste ist das Waisenhaus. Fünfundzwanzig Namen, alle erwachsen, alle 
 mira: Ja. Wenn man wüsste, wovor. „Guten Tag, Sie haben als Kind gesungen“ ist kein guter Anfang. | Yes. If one knew what about. "Good afternoon, you sang as a child" isn't much of an opening.
 -> END
 @fleet
-~: Ihre Hand geht zur Brusttasche und tut dann so, als hätte sie einen Knopf schließen wollen. | Her hand goes to her breast pocket, and then pretends it was going to do up a button.
+~: Ihre Hand geht zur Brusttasche und tut dann so, als hätte sie einen Knopf schließen wollen. | Her hand goes to her breast pocket, and then pretends it was going to do up a button. <<does mira pocket*1.6, unbutton>>
 mira: Die Flotte sagt, was sie immer sagt. Sie hat Zahlen. <<set res.mira.pocket>> | The fleet says what it always says. It has figures.
 
 == r.mira.after4
@@ -256,28 +256,28 @@ mira: Elin hat mich gefragt, wie viele Leute ich habe. | Elin asked me how many 
 * Was hast du gesagt? | What did you say?
 * Und? Wie viele? | Well? How many?
 mira: Neunundzwanzig, habe ich gesagt. Dann hat sie gefragt, wie viele ich am Anfang hatte. | Twenty-nine, I said. Then she asked how many I had at the start.
-~: Vor ihr steht ein Glas, mit der Öffnung nach oben. Elin hat Buntstifte hineingestellt. | In front of her is a glass, the right way up. Elin has put crayons in it.
+~: Vor ihr steht ein Glas, mit der Öffnung nach oben. Elin hat Buntstifte hineingestellt. | In front of her is a glass, the right way up. Elin has put crayons in it. <<does mira look@down>>
 mira: Sie hat gesagt: „Dann musst du besser zählen.“ Kein Vorgesetzter hat es je so genau getroffen. | She said: "Then you need to count better." No superior officer has ever hit it so exactly.
 
 == r.mira.after6
 [done:m6, !done:m7] <<about mira 6>>
-~: Sie sitzt da, als wollte sie aufstehen. Sie sitzt schon lange so. | She is sitting as if about to get up. She has been sitting like that for a long time.
+~: Sie sitzt da, als wollte sie aufstehen. Sie sitzt schon lange so. | She is sitting as if about to get up. She has been sitting like that for a long time. <<does mira upright>>
 mira: Ich muss dir etwas sagen. | There's something I have to tell you.
 * Dann sag es. | Then tell me.
 * Heute bitte nicht. | Not today, please. -> not
-~: Sie macht den Mund auf. Oben knarrt eine Koje, Elin dreht sich um. Mira macht den Mund wieder zu. | She opens her mouth. Above you a bunk creaks, Elin is turning over. Mira closes her mouth again.
+~: Sie macht den Mund auf. Oben knarrt eine Koje, Elin dreht sich um. Mira macht den Mund wieder zu. | She opens her mouth. Above you a bunk creaks, Elin is turning over. Mira closes her mouth again. <<does mira almost*1.6, still>>
 mira: Morgen. Beim ersten Licht. <<set res.mira.almost>> | Tomorrow. At first light.
 -> END
 @not
 mira: Nein. Heute nicht. Schlaf. | No. Not today. Sleep.
-~: Sie ist nicht erleichtert. Das fällt dir erst später auf. | She isn't relieved. You only notice that later.
+~: Sie ist nicht erleichtert. Das fällt dir erst später auf. | She isn't relieved. You only notice that later. <<does mira still>>
 
 == r.mira.after7
 [done:m7, !done:m8] <<about mira 6>>
 [c2.mira.left] ~: An ihrem Kragen sind zwei kleine Löcher, wo die Abzeichen waren. | There are two small holes in her collar where her insignia used to be.
 [c2.mira.left] mira: Es ist leichter, als ich dachte. Vier Gramm. | It's lighter than I expected. Four grams.
 [!c2.mira.left] mira: Ich hatte es seit dem ersten Tag in der Tasche. Den Satz werde ich noch oft sagen, und er wird nicht besser. | I had it in my pocket from day one. I'm going to say that sentence a lot, and it won't improve.
-~: Sie dreht einen Stift zwischen den Fingern, einmal herum und wieder zurück. | She turns a pencil between her fingers, once round and back again.
+~: Sie dreht einen Stift zwischen den Fingern, einmal herum und wieder zurück. | She turns a pencil between her fingers, once round and back again. <<does mira twiddle:pencil>>
 * Warum hast du nichts gesagt? | Why didn't you say anything?
 * Jetzt wissen es alle. | Now everybody knows. -> known
 mira: Weil ich gehofft habe, dass ich vorher einen besseren Satz finde. Man findet keinen. | Because I hoped I'd find a better sentence first. There isn't one.
@@ -287,7 +287,7 @@ mira: Ja. Und keiner ist gegangen. Ich verstehe es nicht. Ich habe nachgezählt.
 
 == r.mira.after8
 [done:m8, !done:m10] <<about mira 6>>
-~: Sie steht am Kai mit einer Liste, auf der kein einziger Name durchgestrichen ist, und weiß nicht, wohin damit. | She is standing on the quay with a list on which not a single name has been crossed out, and doesn't know what to do with it.
+~: Sie steht am Kai mit einer Liste, auf der kein einziger Name durchgestrichen ist, und weiß nicht, wohin damit. | She is standing on the quay with a list on which not a single name has been crossed out, and doesn't know what to do with it. <<does mira read:paper>>
 [c2.oswin.dead] mira: Einer. Den Glöckner. Er hatte niemanden, dem man schreibt. Ich habe an den Turm geschrieben. | One. The bell-ringer. He had nobody to write to. I've written to the tower.
 mira: Ich habe in dieser Nacht dreiundzwanzig Befehle gegeben. Hast du gehört, was die Leute geantwortet haben? | I gave twenty-three orders last night. Did you hear what people answered?
 * „Jawohl“? | "Yes, sir"?
@@ -295,7 +295,7 @@ mira: Ich habe in dieser Nacht dreiundzwanzig Befehle gegeben. Hast du gehört, 
 mira: „Ja, Mira.“ Einfach so. Mit Vornamen. Und dann haben sie es trotzdem getan. | "Yes, Mira." Just like that. First name. And then they did it anyway.
 -> END
 @hold
-~: Zum ersten Mal, seit du sie kennst, lacht sie laut. Sie erschrickt selbst darüber. | For the first time since you've known her she laughs out loud. It startles her.
+~: Zum ersten Mal, seit du sie kennst, lacht sie laut. Sie erschrickt selbst darüber. | For the first time since you've known her she laughs out loud. It startles her. <<does mira laugh>>
 mira: Genau das. Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that. I held a chicken for an hour.
 
 == r.mira.after10
@@ -303,7 +303,7 @@ mira: Genau das. Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that. I 
 ~: Das Glas steht richtig herum. Es ist sogar etwas drin. | The glass is the right way up. There is even something in it.
 [c2.mira.left] mira: Sefa hat mir einen Schreibtisch angeboten. Mit Blick. Ich soll Schiffe eintragen, die ankommen. Nur solche, die ankommen. | Sefa has offered me a desk. With a view. I'm to write down the ships that arrive. Only the ones that arrive.
 [!c2.mira.left] mira: Die Flotte will einen Bericht. Ich bin bei Seite vierzig und erst beim Tee. | The fleet wants a report. I'm on page forty and I've only got as far as the tea.
-~: Vor ihr stehen zwei Tassen. Sie hebt die eine und dreht die andere nicht um. | There are two cups in front of her. She lifts one and doesn't turn the other one over.
+~: Vor ihr stehen zwei Tassen. Sie hebt die eine und dreht die andere nicht um. | There are two cups in front of her. She lifts one and doesn't turn the other one over. <<does mira raise:cup>>
 * Auf wen trinkst du? | Who are you drinking to?
 * Fünfundzwanzig sind noch da draußen. | There are still twenty-five out there. -> list
 mira: Sonst drehe ich es für jeden um, der fehlt. Heute fällt mir keiner ein, der fehlt und nicht schon einmal umgedreht wurde. Also: Prost. | I turn it over for everyone who's missing. Today I can't think of anyone missing who hasn't had a turn. So: cheers.
@@ -338,7 +338,7 @@ kestrel: Ich habe vier Stunden das Schloss vom Lagerhaus angesehen. Das zählt a
 * Der ist von dir. | That's one of yours.
 * Warum immer ein Vogel? | Why always a bird? -> why
 kestrel: Beweise? | Got any proof?
-~: Sie schiebt ihr Messer in den Ärmel, ohne besonders zu eilen. | She slides her knife up her sleeve, in no particular hurry.
+~: Sie schiebt ihr Messer in den Ärmel, ohne besonders zu eilen. | She slides her knife up her sleeve, in no particular hurry. <<does kestrel stowsleeve:knife>>
 -> END
 @why
 kestrel: Elf Monate unter falschem Namen. Irgendwann weißt du morgens nicht, wer aufwacht. Also ritzt man etwas, das man wiederfindet. | Eleven months under a false name. At some point you don't know who's waking up in the morning. So you scratch something you can find again.
@@ -357,7 +357,7 @@ kestrel: Danke. Jetzt müssen wir nur noch beide so tun, als wäre es wahr. | Th
 kestrel: Drei Leute sind auf seine Unterschrift hin verschwunden. Drei, die ich kannte. Ich habe die Namen unter meinem Tisch. Willst du sie sehen? | Three people disappeared on his signature. Three I knew. I've got the names under my desk. Do you want to see them?
 * Ja. | Yes.
 * Sag sie mir. | Tell me them.
-~: Sie sagt drei Namen. Sie sagt sie so, dass man sich nicht traut, sie zu wiederholen. <<set res.kestrel.three>> | She says three names. She says them in such a way that you don't dare repeat them.
+~: Sie sagt drei Namen. Sie sagt sie so, dass man sich nicht traut, sie zu wiederholen. <<set res.kestrel.three; does kestrel count>> | She says three names. She says them in such a way that you don't dare repeat them.
 
 == r.kestrel.after4
 [done:m4, !done:m6] <<about kestrel 6>>
@@ -381,16 +381,16 @@ kestrel: Es stand keiner drin. Es wusste keiner, wie du heißt. Ich wollte nur n
 kestrel: Bleibt unter uns. | That stays between us.
 -> END
 @nest
-~: Sie sieht genauer hin. Es stimmt. Drei Striche unter dem Vogel. Sie muss es im Halbschlaf gemacht haben. | She looks more closely. It's true. Three strokes beneath the bird. She must have done it half asleep.
+~: Sie sieht genauer hin. Es stimmt. Drei Striche unter dem Vogel. Sie muss es im Halbschlaf gemacht haben. | She looks more closely. It's true. Three strokes beneath the bird. She must have done it half asleep. <<does kestrel leanin@down>>
 kestrel: Verdammt. | Damn.
 
 == r.kestrel.after8
 [done:m8, !done:m10] <<about kestrel 6>>
 [c2.taken.elin] ~: Ein Kinderstuhl steht neben ihrem Platz. Sie hat ihr Funkgerät darauf abgestellt, damit er nicht leer ist. | There is a child's chair beside her station. She has put her radio on it so that it isn't empty.
 [c2.taken.elin] kestrel: Ich habe die Tür nicht verriegelt. Das ist mein Beruf. Türen. | I didn't bolt the door. That's what I do. Doors.
-[c2.taken.wenna] ~: Elin schläft unter ihrem Tisch, mit dem Kopf auf ihrem Fuß. Kestrel sitzt seit vier Stunden so. | Elin is asleep under her desk with her head on Kestrel's foot. Kestrel has been sitting like that for four hours.
+[c2.taken.wenna] ~: Elin schläft unter ihrem Tisch, mit dem Kopf auf ihrem Fuß. Kestrel sitzt seit vier Stunden so. | Elin is asleep under her desk with her head on Kestrel's foot. Kestrel has been sitting like that for four hours. <<does kestrel still>>
 [c2.taken.wenna] kestrel: Leise. Ich habe den Fuß vor Stunden verloren, aber sie braucht ihn noch. | Quietly. I lost that foot hours ago, but she's still using it.
-~: Sie redet, ohne den Blick von der Schiffstür zu nehmen. | She talks without taking her eyes off the ship's door.
+~: Sie redet, ohne den Blick von der Schiffstür zu nehmen. | She talks without taking her eyes off the ship's door. <<does kestrel look@away>>
 * Wir holen sie zurück. | We'll get them back.
 * Hast du etwas? | Have you got something? -> found
 kestrel: Ja. Und diesmal gehe ich durch die Vordertür. | Yes. And this time I'm going in by the front door.
@@ -431,7 +431,7 @@ tamsin: Umso besser. Dann kann man rennen. | All the better. You can run on it.
 -> END
 @count
 tamsin: Seit der Zelle. Da gab es einen. Den kannte ich dann sehr gut. | Since the cell. There was one. I got to know it very well.
-~: Sie sagt es leicht. Dann rückt sie den Stuhl so, dass die Tür ganz zu sehen ist. | She says it lightly. Then she moves her chair so that she can see the whole of the door.
+~: Sie sagt es leicht. Dann rückt sie den Stuhl so, dass die Tür ganz zu sehen ist. | She says it lightly. Then she moves her chair so that she can see the whole of the door. <<does tamsin shift>>
 
 == r.tamsin.first
 [c2.tamsin, !ch1.opt.prisoner, !done:m8] <<about tamsin 7>>
@@ -440,7 +440,7 @@ tamsin: Schau nicht so. Ich bin hier, weil ihr Suppe habt. | Don't look like tha
 * Deine Tür. Ich hätte ... | Your door. I should have ...
 * Es ist gute Suppe. | It's good soup. -> soup
 tamsin: Ja. Hättest du. | Yes. You should have.
-~: Sie isst einen Löffel. | She eats a spoonful.
+~: Sie isst einen Löffel. | She eats a spoonful. <<does tamsin eat:spoon>>
 tamsin: Das war's. Ich trage das jetzt nicht jeden Tag mit mir herum. Dafür hab ich zu wenig Taschen. <<set res.tamsin.said>> | That's that. I'm not going to carry it about with me every day. I haven't got the pockets.
 -> END
 @soup
@@ -448,7 +448,7 @@ tamsin: Sie ist furchtbar. Aber sie ist warm, und keiner hat vorher den Riegel g
 
 == r.tamsin.soup
 [done:m1] <<about tamsin 3>>
-~: Auf dem Kocher steht ein Topf. Sie sieht hinein wie in ein Verhör. | There is a pot on the cooker. She is looking into it as if she were interrogating it.
+~: Auf dem Kocher steht ein Topf. Sie sieht hinein wie in ein Verhör. | There is a pot on the cooker. She is looking into it as if she were interrogating it. <<does tamsin look@down>>
 tamsin: Probier mal. | Try this.
 * (Probieren.) | (Try it.)
 * Was ist da drin? | What's in it? -> what
@@ -475,7 +475,7 @@ tamsin: Ich hab mich kurz reingestellt. | I went and stood inside for a moment.
 * Warum? | Why?
 * Allein? | On your own? -> alone
 tamsin: Um zu sehen, ob ich wieder rauskomme. | To see if I could come out again.
-~: Sie zieht eine Schulter hoch. Es hat offenbar geklappt. | She lifts one shoulder. Evidently it worked.
+~: Sie zieht eine Schulter hoch. Es hat offenbar geklappt. | She lifts one shoulder. Evidently it worked. <<does tamsin shrug>>
 -> END
 @alone
 tamsin: Das ist eine Zelle, keine Kneipe. | It's a cell, not a pub.
@@ -498,7 +498,7 @@ tamsin: Ich hab die Türen ausgehängt. | I've taken the doors off.
 * Welche? | Which ones?
 * Alle? | All of them?
 tamsin: Die im Keller. Damit keiner denkt, es ist zu. Dreiundsiebzig Leute, und nicht einer hat gefragt, ob er raus darf. | The ones in the cellar. So nobody would think they were shut in. Seventy-three people, and not one of them asked to be let out.
-~: Sie hat eine Schramme quer über die Nase und sieht aus, als hätte sie gut geschlafen. | She has a graze right across her nose and looks as if she'd had a good night's sleep.
+~: Sie hat eine Schramme quer über die Nase und sieht aus, als hätte sie gut geschlafen. | She has a graze right across her nose and looks as if she'd had a good night's sleep. <<does tamsin smile>>
 tamsin: Marl will sie wiederhaben. Ich hab gesagt, ich denk drüber nach. | Marl wants them back. I said I'd think about it.
 
 == r.tamsin.after10
@@ -507,11 +507,11 @@ tamsin: Frag mich, wie viele Ausgänge der Platz hat. | Ask me how many exits th
 * Wie viele? | How many?
 * Sieben. | Seven. -> seven
 tamsin: Keine Ahnung. | No idea.
-~: Sie grinst so breit, dass man die Lücke im Backenzahn sieht. | She grins so broadly that you can see the gap where a molar used to be.
+~: Sie grinst so breit, dass man die Lücke im Backenzahn sieht. | She grins so broadly that you can see the gap where a molar used to be. <<does tamsin smile>>
 -> END
 @seven
 tamsin: Acht. Du hast das Wasser vergessen. ... Ach, verdammt. | Eight. You forgot the water. ... Oh, damn it.
-~: Sie hat doch gezählt. Aber sie lacht dabei. | She was counting after all. But she's laughing.
+~: Sie hat doch gezählt. Aber sie lacht dabei. | She was counting after all. But she's laughing. <<does tamsin laugh>>
 
 == ~r.tamsin
 Ich steh hier gut. Danke. | I'm fine standing here. Thanks.
@@ -526,40 +526,40 @@ Iss was. Du siehst aus wie ein Seil. | Eat something. You look like a rope.
 == r.r2v7.after1
 [done:m1, !done:m3] <<about r2v7 6>>
 r2v7: Bwiip. | Bweep.
-~: Er spielt den Ton, sehr leise, und dreht die Kuppel zu dir: War das falsch? | He plays the note, very softly, and turns his dome towards you: was that wrong?
+~: Er spielt den Ton, sehr leise, und dreht die Kuppel zu dir: War das falsch? | He plays the note, very softly, and turns his dome towards you: was that wrong? <<does r2v7 chirp>>
 * Nein. Das war gut. | No. That was good.
 * Mach das nicht noch mal in einer vollen Cantina. | Don't do that again in a crowded cantina. -> crowd
 r2v7: Diiuu! | Deeoo!
-~: Er fährt einen kleinen Kreis um dich. Dann noch einen, weil es so schön war. | He drives a small circle round you. Then another, because it was so nice.
+~: Er fährt einen kleinen Kreis um dich. Dann noch einen, weil es so schön war. | He drives a small circle round you. Then another, because it was so nice. <<does r2v7 circle>>
 -> END
 @crowd
 r2v7: Bwup. | Bwup.
-~: Es klingt nach „zur Kenntnis genommen“ und nicht nach „versprochen“. | It sounds like "noted" rather than "promised".
+~: Es klingt nach „zur Kenntnis genommen“ und nicht nach „versprochen“. | It sounds like "noted" rather than "promised". <<does r2v7 chirp>>
 
 == r.r2v7.friend
 [done:m1] <<about r2v7 3>>
-~: Er hat eine Klappe offen. Darin liegen eine Schraube, ein Knopf, eine kleine Muschel und ein Bonbon. | He has a flap open. Inside are a screw, a button, a small shell and a boiled sweet.
+~: Er hat eine Klappe offen. Darin liegen eine Schraube, ein Knopf, eine kleine Muschel und ein Bonbon. | He has a flap open. Inside are a screw, a button, a small shell and a boiled sweet. <<does r2v7 look@down>>
 r2v7: Dwiiit? | Dweeet?
 * Ist das deine Sammlung? | Is that your collection?
 * Für mich? | For me? -> me
-~: Die Klappe geht zu. Dann wieder auf. Er möchte, dass du es noch einmal ansiehst, und diesmal richtig. | The flap shuts. Then opens again. He would like you to look once more, and properly this time.
+~: Die Klappe geht zu. Dann wieder auf. Er möchte, dass du es noch einmal ansiehst, und diesmal richtig. | The flap shuts. Then opens again. He would like you to look once more, and properly this time. <<does r2v7 chirp>>
 -> END
 @me
-~: Er überlegt lange. Dann schiebt er dir das Bonbon hin. Es klebt schon ein wenig. <<set res.r2.sweet>> | He thinks about it for a long time. Then he pushes the sweet towards you. It is a little sticky already.
+~: Er überlegt lange. Dann schiebt er dir das Bonbon hin. Es klebt schon ein wenig. <<set res.r2.sweet; does r2v7 nudge>> | He thinks about it for a long time. Then he pushes the sweet towards you. It is a little sticky already.
 
 == r.r2v7.after3
 [done:m3, !done:m4] <<about r2v7 6>>
 r2v7: Krrrk. Bwiip. Krrrk. | Krrrk. Bweep. Krrrk.
-~: Salz. In jedem Gelenk. Er fährt vor und zurück, um es dir vorzuführen, und es knirscht jedes Mal. | Salt. In every joint. He drives forwards and back to demonstrate, and it crunches every time.
+~: Salz. In jedem Gelenk. Er fährt vor und zurück, um es dir vorzuführen, und es knirscht jedes Mal. | Salt. In every joint. He drives forwards and back to demonstrate, and it crunches every time. <<does r2v7 circle>>
 * (Ihn sauber machen.) | (Clean him.)
 * Klingt doch musikalisch. | Sounds quite musical. -> music
-~: Du holst mit einer Bürste eine Handvoll heraus. Er hält ganz still. Als du fertig bist, ist er lautlos, und das gefällt ihm auch wieder nicht. | You brush out a handful. He keeps perfectly still. When you have finished, he moves without a sound, and he isn't sure he likes that either.
+~: Du holst mit einer Bürste eine Handvoll heraus. Er hält ganz still. Als du fertig bist, ist er lautlos, und das gefällt ihm auch wieder nicht. | You brush out a handful. He keeps perfectly still. When you have finished, he moves without a sound, and he isn't sure he likes that either. <<does r2v7 still>>
 r2v7: Krrrk. | Krrrk.
-~: Das hat er jetzt mit dem Lautsprecher gemacht. | He did that one with his speaker.
+~: Das hat er jetzt mit dem Lautsprecher gemacht. | He did that one with his speaker. <<does r2v7 chirp>>
 -> END
 @music
 r2v7: Krrrk-krrrk. Krrrk. | Krrrk-krrrk. Krrrk.
-~: Ein Rhythmus. Vom Dock antwortet ein Hammer. | A rhythm. From the dock a hammer answers.
+~: Ein Rhythmus. Vom Dock antwortet ein Hammer. | A rhythm. From the dock a hammer answers. <<does r2v7 chirp>>
 
 == r.r2v7.after4
 [done:m4, !done:m6] <<about r2v7 6>>
@@ -567,18 +567,18 @@ r2v7: Krrrk-krrrk. Krrrk. | Krrrk-krrrk. Krrrk.
 * Bist du das? | Is that you?
 * Hat Elin das gemacht? | Did Elin do that?
 r2v7: Diiuu. | Deeoo.
-~: Er fährt seit heute Morgen rückwärts, damit der Wind es nicht abreißt. | He has been driving backwards since this morning so that the wind won't tear it off.
+~: Er fährt seit heute Morgen rückwärts, damit der Wind es nicht abreißt. | He has been driving backwards since this morning so that the wind won't tear it off. <<does r2v7 chirp>>
 
 == r.r2v7.after6
 [done:m6, !done:m8] <<about r2v7 6>>
-~: Er steht vor dir und sagt nichts. Seine Lampe geht an und aus, langsam, wie jemand, der atmet. | He stands in front of you and says nothing. His lamp goes on and off, slowly, like somebody breathing.
+~: Er steht vor dir und sagt nichts. Seine Lampe geht an und aus, langsam, wie jemand, der atmet. | He stands in front of you and says nothing. His lamp goes on and off, slowly, like somebody breathing. <<does r2v7 still>>
 * Spiel es. | Play it.
 * Nicht heute, R2. | Not today, R2. -> not
-~: Er spielt die vier Zeilen ganz durch. Zum ersten Mal, ohne nach dem ersten Ton zu dir zu sehen. | He plays the four lines all the way through. For the first time without looking at you after the first note.
+~: Er spielt die vier Zeilen ganz durch. Zum ersten Mal, ohne nach dem ersten Ton zu dir zu sehen. | He plays the four lines all the way through. For the first time without looking at you after the first note. <<does r2v7 chirp>>
 -> END
 @not
 r2v7: Bwup. | Bwup.
-~: Er fährt so nah heran, dass seine Lampe auf deinen Schuhen liegt, und bleibt da. | He comes so close that the light of his lamp lies on your shoes, and stays there.
+~: Er fährt so nah heran, dass seine Lampe auf deinen Schuhen liegt, und bleibt da. | He comes so close that the light of his lamp lies on your shoes, and stays there. <<does r2v7 closer>>
 
 == r.r2v7.after8
 [done:m8, !done:m10] <<about r2v7 6>>
@@ -587,23 +587,23 @@ r2v7: Bwiip-bwiip-bwiip! | Bweep-bweep-bweep!
 * Du warst sehr tapfer. | You were very brave.
 * Soll ich das abwischen? | Shall I wipe that off? -> wipe
 r2v7: Diiuu. | Deeoo.
-~: Er will offenbar, dass du es lauter sagst. Es sind Leute in der Nähe. | Evidently he would like you to say it louder. There are people nearby.
+~: Er will offenbar, dass du es lauter sagst. Es sind Leute in der Nähe. | Evidently he would like you to say it louder. There are people nearby. <<does r2v7 closer>>
 -> END
 @wipe
 r2v7: BWUP. | BWUP.
-~: Er fährt drei Meter zurück. Nein. | He retreats three metres. No.
+~: Er fährt drei Meter zurück. Nein. | He retreats three metres. No. <<does r2v7 retreat>>
 
 == r.r2v7.after10
 [done:m10] <<about r2v7 6>>
-~: Er steht am Rand des Wassers und fährt eine Handbreit hinein. Dann wieder heraus. Er wiederholt das, um sicherzugehen. | He is standing at the edge of the water and drives a hand's breadth into it. Then out again. He repeats this to make sure.
+~: Er steht am Rand des Wassers und fährt eine Handbreit hinein. Dann wieder heraus. Er wiederholt das, um sicherzugehen. | He is standing at the edge of the water and drives a hand's breadth into it. Then out again. He repeats this to make sure. <<does r2v7 circle>>
 r2v7: Dwiiit? | Dweeet?
 * Das ist das Meer, R2. | That's the sea, R2.
 * Du rostest. | You'll rust. -> rust
-~: Er macht ein Bild davon. Dann macht er eins von dir. Dann, nach kurzem Überlegen, eins von sich selbst. | He takes a picture of it. Then he takes one of you. Then, after a moment's thought, one of himself.
+~: Er macht ein Bild davon. Dann macht er eins von dir. Dann, nach kurzem Überlegen, eins von sich selbst. | He takes a picture of it. Then he takes one of you. Then, after a moment's thought, one of himself. <<does r2v7 look@down*1.4, look@you*1.4, look@aside>>
 -> END
 @rust
 r2v7: Bwup-bwup. | Bwup-bwup.
-~: Das ist ihm vollkommen egal. | He could not care less.
+~: Das ist ihm vollkommen egal. | He could not care less. <<does r2v7 look@away>>
 
 == ~r.r2v7
 Bwiip! | Bweep!
@@ -634,7 +634,7 @@ m31: Ich habe hier siebzehn Wörter für Nebel gesammelt. Keines davon klingt fr
 m31: Eines. Man senkt dabei die Stimme. Das ist im Wörterbuch schwer darzustellen. | One. You lower your voice when you say it. That's hard to show in a dictionary.
 -> END
 @read
-~: Er liest sie vor. Bei „Milch“ muss er dreimal ansetzen, weil draußen einer der Fischer mitspricht. <<set res.m31.fog>> | He reads them out. At "milk" he has to start again three times, because one of the fishers outside is joining in.
+~: Er liest sie vor. Bei „Milch“ muss er dreimal ansetzen, weil draußen einer der Fischer mitspricht. <<set res.m31.fog; does m31 chirp>> | He reads them out. At "milk" he has to start again three times, because one of the fishers outside is joining in.
 
 == r.m31.after3
 [done:m3, !done:m4] <<about m31 6>>
@@ -654,7 +654,7 @@ m31: Elin hat mich gefragt, ob ich auch jemandem fehle. | Elin asked me whether 
 m31: Dass ich seit neun Tagen nicht gelöscht wurde. Sie hat gesagt, das zählt. | That I haven't been deleted for nine days. She said that counts.
 -> END
 @me
-~: Seine Räder machen ein Geräusch, für das es in keinem der siebzehn Dialekte ein Wort gibt. | His wheels make a noise for which there is no word in any of the seventeen dialects.
+~: Seine Räder machen ein Geräusch, für das es in keinem der siebzehn Dialekte ein Wort gibt. | His wheels make a noise for which there is no word in any of the seventeen dialects. <<does m31 chirp>>
 m31: Ich trage das nach. | I'll add that.
 
 == r.m31.after6

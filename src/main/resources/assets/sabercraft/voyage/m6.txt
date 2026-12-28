@@ -43,7 +43,7 @@ $place.m6.house.under = Neunundzwanzig Betten | Twenty-nine beds
 # --- Aboard. Seven plates.
 
 == m6.rorrak
-~: Rorrak drückt dir einen Löffel in die Hand. Das ist keine Frage. | Rorrak presses a spoon into your hand. It isn't a question.
+~: Rorrak drückt dir einen Löffel in die Hand. Das ist keine Frage. | Rorrak presses a spoon into your hand. It isn't a question. <<does rorrak give:spoon>>
 
 == m6.dax
 dax: Setz dich zwischen Mira und Kestrel. Bitte. Ich hab da heute schon gesessen. | Sit between Mira and Kestrel. Please. I've had my turn there today.
@@ -55,20 +55,20 @@ mira: Vor der Flut, hatten wir gesagt. | Before the tide, we said.
 mira: Ja. Das steht auf meiner Liste. Ganz oben. | Yes. That's on my list. At the very top.
 -> END
 @here
-~: Sie will etwas sagen, rückt dann aber nur dein Glas ein Stück nach links. Dahin, wo es schon stand. | She wants to say something, but then she only moves your glass a little to the left. To where it already was.
+~: Sie will etwas sagen, rückt dann aber nur dein Glas ein Stück nach links. Dahin, wo es schon stand. | She wants to say something, but then she only moves your glass a little to the left. To where it already was. <<does mira almost*1.4, slide:glass>>
 
 == m6.kestrel
 kestrel: Alle Nadeln sind gesprungen, als du unten warst. Eine ist nicht zurückgekommen. | Every needle jumped while you were down there. One of them never came back.
 
 == m6.tamsin
 tamsin: Dein Handgelenk. Zeig mal. | Your wrist. Let's see.
-~: Das Seil hat einen roten Streifen hinterlassen. Sie sieht ihn an, als hätte sie ihn gemacht. | The rope has left a red line. She looks at it as if she'd done it herself.
+~: Das Seil hat einen roten Streifen hinterlassen. Sie sieht ihn an, als hätte sie ihn gemacht. | The rope has left a red line. She looks at it as if she'd done it herself. <<does tamsin look@you>>
 
 == m6.supper
 ~: Rorrak hat für zwölf gekocht. Niemand weiß, wen er noch erwartet. | Rorrak has cooked for twelve. Nobody knows who else he's expecting.
 ~: Gegessen wird auf dem Spieltisch. Dax hat eine Stunde gebraucht, um ihn abzuschalten. Einer der Läufer blinkt noch, mitten in der Suppe. | Supper is served on the games table. It took Dax an hour to switch it off. One of the pieces still flickers, right in the soup.
 dax: Was ist das Graue? | What's the grey stuff?
-~: Rorrak sagt es ihm. | Rorrak tells him.
+~: Rorrak sagt es ihm. | Rorrak tells him. <<does rorrak explain>>
 dax: Ich hätte nicht fragen sollen. <<act rorrak laugh>> | I shouldn't have asked.
 mira: Iss. Es sieht schlimmer aus, als es schmeckt. | Eat. It looks worse than it tastes.
 * Nein, tut es nicht. | No, it doesn't.
@@ -77,11 +77,11 @@ dax: Danke. | Thank you.
 @eat
 ~: Eine Weile hört man nur Löffel. Es ist fast schön. | For a while there's only the sound of spoons. It's almost nice.
 [c2.hale.saved] -> saved
-~: Dann sieht Kestrel den Teller neben Elin. Da sitzt niemand. Rorrak hat ihn trotzdem hingestellt. | Then Kestrel notices the plate next to Elin. Nobody's sitting there. Rorrak put it out all the same.
+~: Dann sieht Kestrel den Teller neben Elin. Da sitzt niemand. Rorrak hat ihn trotzdem hingestellt. | Then Kestrel notices the plate next to Elin. Nobody's sitting there. Rorrak put it out all the same. <<does kestrel look@elin>>
 kestrel: Für wen ist der? | Who's that for?
 dax: Er sagt, er hat sich verzählt. | He says he miscounted.
 mira: Rorrak verzählt sich nicht. | Rorrak doesn't miscount.
-~: Kestrel schiebt den Teller weg. Eine Handbreit. Das reicht. <<do m6.pushed>> | Kestrel pushes the plate away. A hand's breadth. It's enough.
+~: Kestrel schiebt den Teller weg. Eine Handbreit. Das reicht. <<do m6.pushed; does kestrel slide:plate>> | Kestrel pushes the plate away. A hand's breadth. It's enough.
 mira: Wir haben einen Mann in einem Tor stehen lassen. <<hold mira; act mira crossed>> | We left a man standing in a gate.
 kestrel: Wir haben einen Offizier in seiner eigenen Festung gelassen. Andere nennen das Feierabend. | We left an officer in his own fort. Most people call that the end of a shift.
 * Er hat mich darum gebeten. | He asked me to.
@@ -124,7 +124,7 @@ dax: Früher haben wir beim Essen über Treibstoff geredet. | We used to talk ab
 [!ch1.opt.prisoner, !c2.tamsin] -> below
 tamsin: Ich hab in so einer Zelle gelegen. Weißt du, worüber man da nachdenkt? Ob sich draußen jemand deinetwegen anschreit. | I've lain in one of those cells. Know what you think about in there? Whether anyone's outside shouting because of you.
 tamsin: Ich hätte viel dafür gegeben. | I'd have given a lot for that.
-~: Das nimmt allen kurz die Luft. | That takes the wind out of everyone for a moment.
+~: Das nimmt allen kurz die Luft. | That takes the wind out of everyone for a moment. <<does tamsin look@down>>
 @below
 dax: Und du? Du hast seit dem Lift drei Sätze gesagt. Ich weiß das, weil ein Kind mitzählt. | And you? You've said three sentences since the lift. I know because a child is keeping count.
 mira: Was war da unten? | What was down there?
@@ -144,7 +144,7 @@ dax: Das hier? Das hat noch nie jemand gefragt. | This? Nobody's ever asked that
 <<do m6.stands>>
 [ch1.opt.prisoner / c2.tamsin] elin: Ihr seid sechs. | There are six of you.
 [!ch1.opt.prisoner, !c2.tamsin] elin: Ihr seid fünf. | There are five of you.
-~: Elin steht neben dem Tisch, den leeren Teller in beiden Händen. Niemand weiß, seit wann. | Elin is standing beside the table, her empty plate in both hands. Nobody knows since when.
+~: Elin steht neben dem Tisch, den leeren Teller in beiden Händen. Niemand weiß, seit wann. | Elin is standing beside the table, her empty plate in both hands. Nobody knows since when. <<does elin look@down>>
 elin: Und es reden immer nur zwei. Die anderen warten, bis sie dran sind. | And it's only ever two of you talking. The rest are waiting for their turn.
 ~: Irgendwo im Schiff tropft ein Rohr. | Somewhere in the ship a pipe is dripping.
 elin: Ich hab aufgegessen. | I've finished mine.
@@ -156,7 +156,7 @@ dax: Draußen ist Flut. | The tide's in.
 dax: Dann ... ja. Lampe hoch. <<set m6.ate>> | Then ... right. Lamp up.
 -> END
 @up
-~: Dax macht den Mund auf. Mira legt ihm zwei Finger auf den Ärmel, und er macht ihn wieder zu. <<set m6.ate>> | Dax opens his mouth. Mira lays two fingers on his sleeve, and he closes it again.
+~: Dax macht den Mund auf. Mira legt ihm zwei Finger auf den Ärmel, und er macht ihn wieder zu. <<set m6.ate; does dax almost*1.4, still; does mira rest@dax>> | Dax opens his mouth. Mira lays two fingers on his sleeve, and he closes it again.
 
 # --- Those who stayed at the table, if one turns round once more.
 == m6.after.dax
@@ -172,7 +172,7 @@ elin: Gut. Dann muss ich nicht wach bleiben. | Good. Then I don't have to stay a
 elin: Das ist zum Kämpfen. Nicht zum Heimgehen. | That's for fighting. Not for going home.
 
 == m6.after.mira
-~: Mira stapelt Teller. Auf ihrer Brusttasche liegt eine Hand, als würde sie dort etwas festhalten. | Mira is stacking plates. One hand rests on her breast pocket, as if she were holding something in there.
+~: Mira stapelt Teller. Auf ihrer Brusttasche liegt eine Hand, als würde sie dort etwas festhalten. | Mira is stacking plates. One hand rests on her breast pocket, as if she were holding something in there. <<does mira pocket>>
 mira: Bis morgen. | See you in the morning.
 
 == m6.after.kestrel
@@ -197,7 +197,7 @@ sefa: Niemand. Seit zweiundzwanzig Jahren. Darum steh ich ja hier. | Nobody. Not
 @gown
 sefa: Ich steh jeden Abend hier. Sonst seh ich aber nichts. | I stand here every night. Usually there's nothing to see.
 @line
-~: Unter dem Arm hat sie das ältere Buch. Sie schlägt es auf, ohne zu suchen. | Under her arm is the older book. She opens it without having to search.
+~: Unter dem Arm hat sie das ältere Buch. Sie schlägt es auf, ohne zu suchen. | Under her arm is the older book. She opens it without having to search. <<does sefa read:book>>
 sefa: „Voss, Ilyra, mit Kindern. Raus.“ Und dahinter ist die Spalte leer. | "Voss, Ilyra, with children. Out." And after that the column is empty.
 * Die offene Zeile. | The open line.
 * Hast du sie gekannt? | Did you know her? -> knew
@@ -219,23 +219,23 @@ sefa: Trockene Füße. | Dry feet.
 sefa: Ich bin noch da. Ich bin immer noch da. | I'm still here. I'm always still here.
 
 == m6.sefa.late
-~: Sefa sitzt auf der Böschung neben dem Tor. Das Buch liegt offen auf ihren Knien. | Sefa is sitting on the bank by the gate. The book lies open on her knees.
+~: Sefa sitzt auf der Böschung neben dem Tor. Das Buch liegt offen auf ihren Knien. | Sefa is sitting on the bank by the gate. The book lies open on her knees. <<does sefa read:book>>
 sefa: Und? | Well?
 * Sie war es. | It was her.
 * Du kannst die Zeile zumachen. | You can close the line. -> close
 sefa: Ilyra. | Ilyra.
-~: Sie probiert den Namen an wie einen alten Mantel. | She tries the name on like an old coat.
+~: Sie probiert den Namen an wie einen alten Mantel. | She tries the name on like an old coat. <<does sefa read:book>>
 @close
-~: Sie nimmt den Stift. „Zurück“, schreibt sie, und dann hält sie an. | She takes the pen. "Returned," she writes, and then she stops.
+~: Sie nimmt den Stift. „Zurück“, schreibt sie, und dann hält sie an. | She takes the pen. "Returned," she writes, and then she stops. <<does sefa write:pen*2.6, still>>
 sefa: Mit wie vielen? | With how many?
 * Mit einem. | With one. -> one
 * Lass die Zahl noch offen. | Leave the number open for now. -> open
 @one
-~: Sie schreibt die Eins sehr klein, als könnte noch eine Stelle davor kommen. <<set c2.line.one; set m6.line>> | She writes the one very small, as if another digit might still go in front of it.
+~: Sie schreibt die Eins sehr klein, als könnte noch eine Stelle davor kommen. <<set c2.line.one; set m6.line; does sefa write:pen>> | She writes the one very small, as if another digit might still go in front of it.
 sefa: Eins ist eine Zahl. Ich hatte schon mal keine. | One is a number. I've had none before.
 -> END
 @open
-~: Sie nickt. Sie lässt den Stift im Buch liegen, damit es nicht zuschlägt. <<set c2.line.open; set m6.line>> | She nods. She leaves the pen in the book, so that it won't fall shut.
+~: Sie nickt. Sie lässt den Stift im Buch liegen, damit es nicht zuschlägt. <<set c2.line.open; set m6.line; does sefa nod*1.6, lay:pen>> | She nods. She leaves the pen in the book, so that it won't fall shut.
 sefa: Dann bleib ich noch ein bisschen sitzen. | Then I'll sit here a little longer.
 
 # --- What people left behind. (Whoever looks.)

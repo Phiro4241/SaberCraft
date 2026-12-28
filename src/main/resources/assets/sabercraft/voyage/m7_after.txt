@@ -14,7 +14,7 @@ $m7.voice.title = Alle Kanäle | All channels
 $m7.cheer = Da kommt sie! Da kommt sie, sie hat noch beide Flügel! | There she is! There she is, she's still got both wings!
 
 == m7.back
-~: Juna sieht zuerst das Boot an. Dann dich. Dann wieder das Boot. | Juna looks at the boat first. Then at you. Then at the boat again.
+~: Juna sieht zuerst das Boot an. Dann dich. Dann wieder das Boot. | Juna looks at the boat first. Then at you. Then at the boat again. <<does juna look@aside*1.3, look@you*1.1, look@aside>>
 juna: Da ist ein Kratzer. | There's a scratch.
 * Da sind elf. | There are eleven.
 * Der war schon da. | That was there before. -> before
@@ -34,7 +34,7 @@ juna: Elf Kratzer. Ich lass sie drin. Sie sieht jetzt aus, als wäre sie wo gewe
 
 == m7.dax.after
 [m7.dax.back] -> again
-~: Er sitzt auf einer Kiste und trinkt Miras Kaffee von heute Morgen. Kalt. Mit Haut. | He's sitting on a crate drinking Mira's coffee from this morning. Cold. With the skin on.
+~: Er sitzt auf einer Kiste und trinkt Miras Kaffee von heute Morgen. Kalt. Mit Haut. | He's sitting on a crate drinking Mira's coffee from this morning. Cold. With the skin on. <<does dax cradle:mug>>
 dax: Raus, abgeladen, wiedergekommen. | Out, unloaded, back again.
 * In der Reihenfolge. | In that order.
 * Wo ist die „Geduld“? | Where's the "Patience"? -> where
@@ -43,7 +43,7 @@ dax: Fast. Zwischendurch bin ich noch mal umgedreht. | Nearly. I turned round on
 @where
 dax: Im Becken. Sie liegt. Ich hab sie gelandet, und sie liegt. | In the basin. She's lying down. I landed her, and she's lying down.
 @why
-~: Er sieht in den Becher. | He looks into the mug.
+~: Er sieht in den Becher. | He looks into the mug. <<does dax look@hands>>
 dax: Ich war draußen. Alle waren draußen. Und dann dreht meine Hand den Hebel. Ich hab ihr dabei zugesehen. <<set m7.dax.back>> | I was out. Everyone was out. And then my hand turned the lever. I watched it do it.
 * Gute Hand. | Good hand.
 * Und der Herd? | And the stove? -> stove
@@ -56,7 +56,7 @@ dax: War aus. | It was off.
 dax: Setz dich. Ist noch Kaffee da. Nein, nimm ihn nicht. | Sit down. There's coffee left. No, don't drink it.
 
 == m7.kesh.after
-~: Sein Arm liegt in einem Schal. Es ist der gute. | His arm is in a scarf. The good one.
+~: Sein Arm liegt in einem Schal. Es ist der gute. | His arm is in a scarf. The good one. <<does kesh showhand>>
 kesh: Links war's schön, oder? | Nice on the left, wasn't it?
 * Sehr. | Very.
 * Dein Schiff ist weg. | Your ship's gone. -> ship
@@ -68,8 +68,8 @@ kesh: Rot sieht man lang. Ich hab ihr nachgewinkt, bis sie ein Punkt war. | You 
 == m7.mira.after
 [m7.mira.back] -> again
 [c2.mira.left] -> left
-[c2.fleet.wait] ~: Sie hat ein Blatt Papier in der Hand und hält es so, dass der Wind nicht herankommt. | She has a sheet of paper in her hand and is holding it so that the wind can't get at it.
-[c2.fleet.station] ~: Sie sieht nach Osten. Da steigt noch nichts auf. | She's looking east. Nothing's rising there yet.
+[c2.fleet.wait] ~: Sie hat ein Blatt Papier in der Hand und hält es so, dass der Wind nicht herankommt. | She has a sheet of paper in her hand and is holding it so that the wind can't get at it. <<does mira read:paper>>
+[c2.fleet.station] ~: Sie sieht nach Osten. Da steigt noch nichts auf. | She's looking east. Nothing's rising there yet. <<does mira look@east>>
 mira: Er hat mich reden lassen. Vier Minuten. Früher waren es zwei. | He let me talk. For four minutes. It used to be two.
 * Hat er zugehört? | Did he listen?
 * Und jetzt? | And now? -> now
@@ -84,20 +84,20 @@ mira: Ich habe sie ins Hafenbecken geworfen. | I threw them into the harbour.
 mira: Es war kein Wasser drin. | There was no water in it.
 * Soll ich sie holen? | Shall I fetch them?
 * Das hast du schön gesagt vorhin. | That was well said, earlier. -> said
-~: Sie denkt wirklich darüber nach. | She gives it genuine thought.
+~: Sie denkt wirklich darüber nach. | She gives it genuine thought. <<does mira think>>
 mira: Pip war schneller. Er verlangt Finderlohn. | Pip got there first. He wants a finder's fee.
 -> done
 @said
 mira: Ich hatte es nicht geübt. Vielleicht lag es daran. | I hadn't practised it. Perhaps that was why.
 @done
-~: Dax kommt vorbei. Er stellt einen Becher neben sie. Leer, gespült. Er geht weiter. Sie sieht ihm nach, als hätte er ihr Blumen gebracht. <<set m7.mira.back>> | Dax walks past. He puts a mug down beside her. Empty, washed. He walks on. She watches him go as if he'd brought her flowers.
+~: Dax kommt vorbei. Er stellt einen Becher neben sie. Leer, gespült. Er geht weiter. Sie sieht ihm nach, als hätte er ihr Blumen gebracht. <<set m7.mira.back; does mira look@dax>> | Dax walks past. He puts a mug down beside her. Empty, washed. He walks on. She watches him go as if he'd brought her flowers.
 -> END
 @again
 mira: Noch keine Stunde. Es kommt mir länger vor, seit ich nichts mehr verschweige. | Not even an hour. It feels longer now that I'm not keeping anything quiet.
 
 == m7.sefa.after
 [m7.boats<3] -> less
-~: Das Hafenbuch liegt offen. Hundertsechsundzwanzig neue Zeilen, alle in der linken Spalte. | The harbour book is open. A hundred and twenty-six new lines, all in the left-hand column.
+~: Das Hafenbuch liegt offen. Hundertsechsundzwanzig neue Zeilen, alle in der linken Spalte. | The harbour book is open. A hundred and twenty-six new lines, all in the left-hand column. <<does sefa look@down>>
 sefa: Raus. Alle raus, keiner rein. Zum ersten Mal hoff ich, dass es so bleibt. | Out. All of them out, none in. For the first time I hope it stays that way.
 * Und die anderen? | And the others?
 * Du hättest mitfliegen können. | You could have gone with them. -> go
@@ -107,7 +107,7 @@ sefa: Siebenhundertachtundsiebzig. Einer davon spielt Mundharmonika. Es wird ein
 sefa: Und wer schreibt dann auf, dass ich weg bin? | And who'd write down that I'd left?
 -> END
 @less
-~: Das Hafenbuch liegt offen. Links stehen die neuen Zeilen. Einige sind wieder durchgestrichen, sehr sauber, mit Lineal. | The harbour book is open. The new lines are on the left. Some of them have been crossed out again, very neatly, with a ruler.
+~: Das Hafenbuch liegt offen. Links stehen die neuen Zeilen. Einige sind wieder durchgestrichen, sehr sauber, mit Lineal. | The harbour book is open. The new lines are on the left. Some of them have been crossed out again, very neatly, with a ruler. <<does sefa look@down>>
 sefa: Nicht alle sind durchgekommen. Wer umgekehrt ist, ist heil runter. Nass, wütend und heil. | Not all of them got through. The ones who turned back got down in one piece. Wet, furious and in one piece.
 * Das war meine Schuld. | That was my fault.
 * Und jetzt? | And now? -> now
@@ -117,7 +117,7 @@ sefa: Ich hab eine Spalte für raus und eine für rein. Für Schuld hab ich kein
 sefa: Jetzt sitzen sie bei Bexa und erzählen, wie knapp es war. Es wird mit jeder Suppe knapper. | Now they're sitting at Bexa's telling everyone how close it was. It gets closer with every bowl.
 
 == m7.kestrel.after
-~: Sie hat einen Lautsprecher abmontiert und ihm den Rücken zugedreht. | She's taken down a loudspeaker and turned her back on it.
+~: Sie hat einen Lautsprecher abmontiert und ihm den Rücken zugedreht. | She's taken down a loudspeaker and turned her back on it. <<does kestrel look@away>>
 kestrel: Neunzehn Schlösser, ein Zaun, ein Ohr. Ich hab uns den Weg freigemacht. Und sie bedankt sich. | Nineteen locks, a fence, an Ear. I cleared the way for us. And she says thank you.
 * Woher sollten wir das wissen? | How were we supposed to know?
 * Sie klang nett. | She sounded nice. -> nice
@@ -127,7 +127,7 @@ kestrel: Ich hätte es wissen sollen. Das ist mein ganzer Beruf. | I should have
 kestrel: Ja. Mir haben auch die Knie gezittert. | Yes. My knees were shaking too.
 
 == m7.elin.after
-~: Sie sitzt auf der Bank und lässt die Beine hängen. Der Boden ist weit weg. | She's sitting on the bench with her legs dangling. The ground is a long way off.
+~: Sie sitzt auf der Bank und lässt die Beine hängen. Der Boden ist weit weg. | She's sitting on the bench with her legs dangling. The ground is a long way off. <<does elin dangle>>
 elin: Hast du da oben jemanden gehört? Auf einmal war das Summen weg. | Did you hear anyone up there? All of a sudden the humming was gone.
 * Jemand hat unser Lied gesungen. | Somebody was singing our song.
 * Welches Summen? | What humming? -> hum
@@ -147,7 +147,7 @@ hale: Dann sitzt man. | Then you're sitting down.
 hale: Jedes Wort. Auch das „bitte“. Das wird Ihnen erst später unheimlich. | Every word. Even the "please". That's the part that gets to you later.
 
 == m7.wenna.after
-~: Wenna steht mitten auf dem Weg, den Kopf schief. Alle gehen um sie herum. | Wenna is standing in the middle of the path with her head on one side. Everybody walks round her.
+~: Wenna steht mitten auf dem Weg, den Kopf schief. Alle gehen um sie herum. | Wenna is standing in the middle of the path with her head on one side. Everybody walks round her. <<does wenna listen@away>>
 wenna: Die hat einmal jemandem vorgelesen. Abends. Man hört das. | She used to read to somebody. In the evenings. You can hear it.
 * Macht es das besser? | Does that make it better?
 * Kommst du mit in die Stadt? | Are you coming into town? -> town
@@ -157,7 +157,7 @@ wenna: Nein. Es macht es müder. | No. It makes it more tired.
 wenna: Ich bin in der Stadt. Ich steh nur im Weg. | I am in town. I'm just in the way.
 
 == m7.tamsin.after
-~: Tamsin sitzt oben auf der Mauer und isst einen Apfel. Sie wirft dir auch einen zu. | Tamsin's sitting up on the wall eating an apple. She throws you one too.
+~: Tamsin sitzt oben auf der Mauer und isst einen Apfel. Sie wirft dir auch einen zu. | Tamsin's sitting up on the wall eating an apple. She throws you one too. <<does tamsin eat:apple*2.2, toss:apple@you>>
 tamsin: Ich hab die Leute gezählt, die rennen wollten. Es waren vier. Und dann hat Bexa ihren Stand aufgemacht. | I counted the people who wanted to run. There were four. And then Bexa opened her stall.
 * Und die vier? | And the four?
 * (Den Apfel essen.) | (Eat the apple.)
