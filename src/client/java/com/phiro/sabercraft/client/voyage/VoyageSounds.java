@@ -26,11 +26,13 @@ public final class VoyageSounds {
 		piece = "";
 		VoyageMusic.clear();
 		VoyageAmbience.clear();
+		VoyageDroids.clear();
 	}
 
 	static void tick(Minecraft client) {
 		VoyageMusic.tick(client);
 		VoyageAmbience.tick(client);
+		VoyageDroids.tick(client);
 	}
 
 	/** The piece the story asks for now (empty: as the place has it, {@code none}: silence). */

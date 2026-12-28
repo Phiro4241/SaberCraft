@@ -86,6 +86,12 @@ public final class Figures {
 		return model;
 	}
 
+	/** Whether a look has a person's bones (others are {@link Machine}s, beasts and the like). */
+	public static boolean has(String look) {
+		int colon = look.indexOf(':');
+		return MAKERS.containsKey(colon < 0 ? look : look.substring(0, colon));
+	}
+
 	/** How tall a look is, and how broad with its arms (blocks; for {@code Folk}). */
 	public static float[] size(String look) {
 		Build b = model(look).build;

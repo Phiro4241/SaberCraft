@@ -532,6 +532,7 @@ public final class VoyageSession {
 
 		this.leaveStage(quest);
 		this.progress.quests.put(quest, VoyageProgress.DONE);
+		this.actors.values().forEach(this::called);
 
 		if (quest.equals(this.progress.tracked)) {
 			this.progress.tracked = "";
@@ -916,6 +917,7 @@ public final class VoyageSession {
 
 	/** Adds an actor of one's own making. */
 	public Actor add(Actor actor) {
+		this.called(actor);
 		actor.quest = actor.quest.isEmpty() ? this.current : actor.quest;
 		this.actors.put(actor.key, actor);
 		return actor;
@@ -952,10 +954,16 @@ public final class VoyageSession {
 		return actor;
 	}
 
-	/** Somebody who has come back is called by his name, wherever he is met from then on. */
+	/** Somebody who has come back is called by his name, wherever he is met from then on; and what has been done to the astromech one sees on him. */
 	private void called(Actor actor) {
 		if (actor.key.equals("jorin") && this.has("c2.jorin.home")) {
 			actor.name = "who.jorin.named";
+		} else if (actor.key.equals("r2v7")) {
+			// (A drawing on his dome; soot on his left side. See {@code figure/Astromech}.)
+			actor.state = (this.done("m4") && !this.done("m6") ? 1 : 0) | (this.done("m8") && !this.done("m10") ? 2 : 0);
+		} else if (actor.key.equals("m31")) {
+			// (On his own wheels again, wherever he stood before.)
+			actor.state = 0;
 		}
 	}
 

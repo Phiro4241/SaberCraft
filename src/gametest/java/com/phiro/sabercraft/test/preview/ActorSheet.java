@@ -435,8 +435,43 @@ final class ActorSheet {
 		}
 
 		for (String look : looks) {
+			if (!Figures.has(look)) {
+				measure(look);
+				continue;
+			}
+
 			float[] size = Figures.size(look);
 			System.out.printf(Locale.ROOT, "%s %.2f high, %.2f broad, quads %d %d %d%n", look, size[0], size[1], Figures.quads(look, 2), Figures.quads(look, 1), Figures.quads(look, 0));
 		}
+	}
+
+	/** One without a person's bones: its quads at each detail, and the box it fills while it stands there for ten seconds. */
+	private static void measure(String look) {
+		float[] box = {9.0F, 9.0F, 9.0F, -9.0F, -9.0F, -9.0F};
+		int[] count = new int[3];
+
+		for (int detail = 0; detail < 3; detail++) {
+			OfflineActor actor = new OfflineActor(look, 3, 50.0F);
+			int at = detail;
+			MeshBuilder b = new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+				count[at]++;
+
+				if (layer != MeshBuilder.Layer.GLOW) {
+					for (int i = 0; i < 12; i++) {
+						int axis = i % 3;
+						float v = p[i / 3 * 5 + axis];
+						box[axis] = Math.min(box[axis], v);
+						box[axis + 3] = Math.max(box[axis + 3], v);
+					}
+				}
+			});
+
+			for (int i = 0; i < 400; i++) {
+				actor.frame(0.025F);
+				actor.draw(b, detail, new Vec3(2.0, 1.6, 4.0));
+			}
+		}
+
+		System.out.printf(Locale.ROOT, "%s from %.2f %.2f %.2f to %.2f %.2f %.2f, quads %d %d %d%n", look, box[0], box[1], box[2], box[3], box[4], box[5], count[2] / 400, count[1] / 400, count[0] / 400);
 	}
 }

@@ -538,11 +538,11 @@ r2v7: Bwup. | Bwup.
 
 == r.r2v7.friend
 [done:m1] <<about r2v7 3>>
-~: Er hat eine Klappe offen. Darin liegen eine Schraube, ein Knopf, eine kleine Muschel und ein Bonbon. | He has a flap open. Inside are a screw, a button, a small shell and a boiled sweet. <<does r2v7 look@down>>
+~: Er hat eine Klappe offen. Darin liegen eine Schraube, ein Knopf, eine kleine Muschel und ein Bonbon. <<act r2v7 open>> | He has a flap open. Inside are a screw, a button, a small shell and a boiled sweet.
 r2v7: Dwiiit? | Dweeet?
 * Ist das deine Sammlung? | Is that your collection?
 * Für mich? | For me? -> me
-~: Die Klappe geht zu. Dann wieder auf. Er möchte, dass du es noch einmal ansiehst, und diesmal richtig. | The flap shuts. Then opens again. He would like you to look once more, and properly this time. <<does r2v7 chirp>>
+~: Die Klappe geht zu. Dann wieder auf. Er möchte, dass du es noch einmal ansiehst, und diesmal richtig. <<act r2v7 count>> | The flap shuts. Then opens again. He would like you to look once more, and properly this time.
 -> END
 @me
 ~: Er überlegt lange. Dann schiebt er dir das Bonbon hin. Es klebt schon ein wenig. <<set res.r2.sweet; does r2v7 nudge>> | He thinks about it for a long time. Then he pushes the sweet towards you. It is a little sticky already.

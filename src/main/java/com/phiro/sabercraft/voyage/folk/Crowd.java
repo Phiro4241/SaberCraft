@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Folk;
 import com.phiro.sabercraft.voyage.Passing;
 import com.phiro.sabercraft.voyage.People;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -23,6 +24,8 @@ import com.phiro.sabercraft.voyage.vehicle.Craft;
  * player's eyes. Whoever goes a certain round is always the same person.
  */
 public final class Crowd {
+	/** So many machines among them at a time at most, and never more than one in four: one meets them everywhere, but it is a town of people. */
+	private static final int DROIDS = 5;
 	/** So many people near the player at most, with and without a name (animals have their own measure; whoever walks by with a name comes on top: 40 in all). */
 	static final int MOST = 37;
 	/** That near. */
@@ -203,12 +206,19 @@ public final class Crowd {
 		List<Double> weights = new ArrayList<>();
 		double sum = 0.0;
 		int free = MOST - this.others - this.all.size();
+		int droids = 0;
+
+		for (Soul soul : this.all) {
+			droids += soul.droid() ? 1 : 0;
+		}
+
+		boolean enough = droids >= Mth.clamp(this.wanted(s) / 4, 2, DROIDS);
 
 		for (Loop loop : Loop.all()) {
 			Stop first = loop.stops().getFirst();
 			double far = first.place().at().distanceTo(me);
 
-			if (far > COMES || loop.with().size() >= free || loop.troops() && this.life.watch.rests(s) || !loop.fits(s) || this.count(loop) >= loop.most()) {
+			if (far > COMES || enough && Folk.droid(loop.looks().getFirst()) || loop.with().size() >= free || loop.troops() && this.life.watch.rests(s) || !loop.fits(s) || this.count(loop) >= loop.most()) {
 				continue;
 			}
 
@@ -270,7 +280,7 @@ public final class Crowd {
 		boolean there = true;
 
 		if (!at && !this.life.unseen(s, from.where())) {
-			from = this.door(s, from.at());
+			from = loop.looks().stream().anyMatch(kind -> kind.startsWith("lifter")) ? null : this.door(s, from.at());
 			there = false;
 
 			if (from == null) {
@@ -372,10 +382,16 @@ public final class Crowd {
 			return;
 		}
 
+		if (soul.heavy() && !this.hidden(s, soul)) {
+			// (No stairs and no house door for that one: it works on until nobody looks.)
+			soul.ends = Math.max(soul.ends, s.time() + 100);
+			return;
+		}
+
 		this.life.leave(soul);
 		soul.leaves = true;
 		soul.now = null;
-		Place door = this.nearest(soul.a.pos(), 90.0);
+		Place door = soul.heavy() ? null : this.nearest(soul.a.pos(), 90.0);
 
 		if (door != null) {
 			soul.walker.go(s, door, soul.speed, Stop.Acted.NONE, null);

@@ -57,5 +57,12 @@ final class Voices {
 		VoyageHud.voice("officer", 0xB8C0A8, 0.92F);
 		VoyageHud.voice("probe", 0xFF8060, 1.9F);
 		VoyageHud.voice("interrogator", 0xFF6058, 0.56F);
+		VoyageHud.voice("lifter", 0xF0C060, 0.62F);
+		VoyageHud.voice("brush", 0x80D8E8, 1.7F);
+		VoyageHud.voice("courier", 0xF09078, 1.3F);
+		VoyageHud.voice("fogeye", 0xB8D0E8, 1.45F);
+		VoyageHud.voice("salvor", 0xD8A070, 0.74F);
+		VoyageHud.voice("lamper", 0xFFD080, 1.12F);
+		VoyageHud.voice("clause", 0xD8E0B8, 0.9F);
 	}
 }

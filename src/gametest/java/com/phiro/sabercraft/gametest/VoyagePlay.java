@@ -97,7 +97,7 @@ import com.phiro.sabercraft.voyage.Where;
  * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
- * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
+ * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them (by, cam @, look @: also a kind, as lifter: the nearest)
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
  * flights [m1.]                       flies all films (whose name begins so) in a moment: no ship of the story may jump, spin or fly backwards
@@ -113,7 +113,7 @@ import com.phiro.sabercraft.voyage.Where;
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
  * blocks                               every kind of block of the planet used and struck: nothing may change (but doors)
- * answers 40 [30]                      goes to everybody within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
+ * answers 40 [30 [droids]]             goes to everybody (or every droid) within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
  * audit                                fails if two people were in one place, somebody hung in the air or stood in a wall so far (see {@link VoyageAudit})
  * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
  * small on                             a small window (pictures stay as large): more ticks a second
@@ -324,7 +324,9 @@ public final class VoyagePlay {
 				}
 
 				for (Vec3 next : way) {
-					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), 0.3);
+					// (Who stands in that very place is walked round, as anybody would.)
+					boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
+					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), taken ? 1.45 : 0.3, true);
 				}
 
 				Vec3 now = this.compute(VoyageSession::pos);
@@ -410,7 +412,8 @@ public final class VoyagePlay {
 				}
 			}
 			case "talk" -> {
-				this.context.runOnClient(client -> VoyageClient.send("talk", first));
+				String whom = this.compute(s -> who(s, first) == null ? first : who(s, first).key);
+				this.context.runOnClient(client -> VoyageClient.send("talk", whom));
 				this.pause(4);
 
 				if (!this.<Boolean>compute(s -> s.talking() || s.filming())) {
@@ -625,6 +628,12 @@ public final class VoyagePlay {
 					this.context.waitTicks(3);
 				}
 			}
+			// (Which of the rounds somebody is on is chance: this one, now.)
+			case "round" -> {
+				if (!this.<Boolean>compute(s -> com.phiro.sabercraft.voyage.folk.Rounds.put(s, first))) {
+					throw new AssertionError("nobody could come on the round " + first);
+				}
+			}
 			case "step" -> {
 				List<String> steps = List.of(first.split("/"));
 				int most = (int) (number(words, 2, 30.0) * 20.0);
@@ -665,7 +674,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "by" -> this.server(s -> {
-				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
+				com.phiro.sabercraft.voyage.Actor actor = who(s, first);
 
 				if (actor == null && s.spot(first) != null) {
 					// (A thing to use: a step from it, where one can stand.)
@@ -750,7 +759,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "blocks" -> SaberCraft.LOGGER.info("PLAY blocks: {}", this.<String>compute(VoyageAudit::blocks));
-			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0));
+			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0), words.length > 3 && words[3].equals("droids"));
 			case "audit" -> {
 				List<String> found = VoyageAudit.found();
 
@@ -1367,7 +1376,7 @@ public final class VoyagePlay {
 
 			Vec3 at = this.compute(s -> {
 				if (words[2].startsWith("@")) {
-					var actor = s.actor(words[2].substring(1));
+					var actor = who(s, words[2].substring(1));
 					return actor == null ? null : actor.pos();
 				}
 
@@ -1491,11 +1500,26 @@ public final class VoyagePlay {
 		this.context.waitTicks(2);
 	}
 
+	/** Somebody by their name, else the nearest who looks so ({@code lifter}). */
+	private static com.phiro.sabercraft.voyage.@Nullable Actor who(VoyageSession s, String key) {
+		com.phiro.sabercraft.voyage.Actor best = s.actor(key);
+
+		if (best == null) {
+			for (com.phiro.sabercraft.voyage.Actor actor : s.actors()) {
+				if (actor.place.equals(s.place()) && (actor.look + ":").startsWith(key + ":") && (best == null || actor.distance(s.pos()) < best.distance(s.pos()))) {
+					best = actor;
+				}
+			}
+		}
+
+		return best;
+	}
+
 	/** An actor's chest or a mark, in the world. */
 	private Vec3 point(String at) {
 		return this.compute(s -> {
 			if (at.startsWith("@")) {
-				var actor = s.actor(at.substring(1));
+				var actor = who(s, at.substring(1));
 
 				if (actor == null && s.spot(at.substring(1)) != null) {
 					return s.world(s.spot(at.substring(1)).at);
@@ -1568,6 +1592,13 @@ public final class VoyagePlay {
 	}
 
 	private void go(Where to, double seconds, double near) {
+		this.go(to, seconds, near, false);
+	}
+
+	/** {@code round}: whoever bumps into something for a second takes a few steps to the side, then to the other. */
+	private void go(Where to, double seconds, double near, boolean round) {
+		int bumps = 0;
+		int sides = 0;
 		Vec3 goal = this.compute(s -> s.world(to.at()));
 		StringBuilder way = new StringBuilder();
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
@@ -1591,6 +1622,16 @@ public final class VoyagePlay {
 					}
 
 					return;
+				}
+
+				bumps = round && this.context.computeOnClient(client -> client.player.horizontalCollision) ? bumps + 1 : 0;
+
+				if (bumps > 20) {
+					int key = sides++ % 2 == 0 ? GLFW.GLFW_KEY_D : GLFW.GLFW_KEY_A;
+					this.context.getInput().holdKey(key);
+					this.context.waitTicks(4 + sides * 3);
+					this.context.getInput().releaseKey(key);
+					bumps = 0;
 				}
 
 				if (i % 8 == 0) {
@@ -1621,7 +1662,7 @@ public final class VoyagePlay {
 			shot = new ArrivalFilm.Shot(at, (float) number(words, 4, 0), (float) number(words, 5, 0));
 		} else {
 			Vec3 at = this.point(words[1]);
-			float yaw = this.compute(s -> words[1].startsWith("@") ? s.actor(words[1].substring(1)).yaw : Where.of(words[1]).yaw());
+			float yaw = this.compute(s -> words[1].startsWith("@") ? who(s, words[1].substring(1)).yaw : Where.of(words[1]).yaw());
 			Vec3 from = new Where("", at, yaw).step(number(words, 2, 0), number(words, 3, 0.4), number(words, 4, 3.0)).at();
 			Vec3 way = at.subtract(from);
 			shot = new ArrivalFilm.Shot(from, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
@@ -1724,13 +1765,13 @@ public final class VoyagePlay {
 	}
 
 	/** Whom the hint offers to speak to has to answer, whoever is not offered has nothing to say. */
-	private void answers(double radius, int most) {
+	private void answers(double radius, int most, boolean droids) {
 		int offered = 0;
 		int silent = 0;
 		List<String> wrong = new ArrayList<>();
 		Where home = this.compute(s -> new Where(s.place(), s.pos(), 0.0F));
 
-		for (String key : this.<List<String>>compute(s -> VoyageAudit.speakers(s, radius))) {
+		for (String key : this.<List<String>>compute(s -> VoyageAudit.speakers(s, radius).stream().filter(x -> !droids || com.phiro.sabercraft.voyage.Folk.droid(s.actor(x).look)).toList())) {
 			if (offered + silent >= most) {
 				break;
 			}
@@ -1745,10 +1786,14 @@ public final class VoyagePlay {
 			this.context.waitTicks(8);
 			boolean speaks = this.compute(s -> s.actor(key) != null && s.speaks(s.actor(key)));
 			int before = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest());
-			this.context.runOnClient(client -> VoyageClient.send("talk", key));
 			boolean answered = false;
 
-			for (int i = 0; i < 12 && !answered; i++) {
+			// (Whoever has just greeted one of their own accord says nothing more for a second and a half: asked once more after it.)
+			for (int i = 0; i < (speaks ? 52 : 12) && !answered; i++) {
+				if (i % 40 == 0) {
+					this.context.runOnClient(client -> VoyageClient.send("talk", key));
+				}
+
 				this.context.waitTick();
 				answered = this.context.computeOnClient(client -> client.gui.screen() != null || FilmPlayer.running() || com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest() > before);
 			}
@@ -2138,8 +2183,8 @@ public final class VoyagePlay {
 
 		// Somebody is to be seen (or not).
 		if (cond.startsWith("there:") || cond.startsWith("!there:")) {
-			String who = cond.substring(cond.indexOf(':') + 1);
-			return this.compute(s -> s.actor(who) != null && !s.actor(who).hidden) == cond.startsWith("there:");
+			String whom = cond.substring(cond.indexOf(':') + 1);
+			return this.compute(s -> who(s, whom) != null && !who(s, whom).hidden) == cond.startsWith("there:");
 		}
 
 		if (cond.startsWith("up:")) {

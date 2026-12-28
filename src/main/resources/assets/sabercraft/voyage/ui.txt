@@ -218,6 +218,7 @@ $about.hesk = Vier Augen, eine Stimme wie Papier. Vermittelt Kopfgelder und verk
 $about.merrit = Erzählt alte Geschichten. Wer genau zuhört, findet hinterher etwas. | Tells old stories. Those who listen closely find something afterwards.
 $about.caro = Macht Musik im „Letzten Anker“. Sammelt Lieder, die sonst keiner mehr kann. | Makes music at the Last Anchor. Collects songs nobody else remembers.
 $about.seventeen = Ein Ladedroide aus dem Hafen. Sagt, ihm fehle etwas. Er weiß nur nicht mehr, was. | A loader droid from the docks. Says something is missing. He just cannot recall what.
+$about.clause = Schreibdroide im Rathaus der Oberstadt. Übersetzt, beglaubigt und hebt alles auf, auch Einkaufszettel. | Clerk droid at the town hall in the upper town. Translates, certifies and keeps everything, shopping lists included.
 $about.wenna = Lebt allein im Blinden Leuchtturm und kocht Tee, vor dem man gewarnt wird. | Lives alone in the Blind Lighthouse and makes tea people warn you about.
 $about.elin = Sechs Jahre alt. Zählt Dinge, damit sie bleiben. | Six years old. Counts things so that they stay.
 $about.dax = Fliegt den Falken und redet dabei. Beides hört man ihm an. | Flies the Falcon and talks while doing it. You can hear both.

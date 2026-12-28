@@ -2,12 +2,11 @@ package com.phiro.sabercraft.client.voyage.figure;
 
 import java.util.Map;
 
-import com.phiro.sabercraft.client.interior.CrewActors;
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.InteriorScene;
+import com.phiro.sabercraft.client.interior.tiles.DroidsTiles;
 import com.phiro.sabercraft.client.interior.tiles.Folk2Tiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
-import com.phiro.sabercraft.client.voyage.ActorModels;
 
 /**
  * Phase 34: the droids of the second chapter that go on legs: the loaders of the docks and small
@@ -23,8 +22,13 @@ final class Droids {
 	}
 
 	static void init() {
-		ActorModels.add("r2v7", (b, a, detail) -> CrewActors.astromech(b));
-		ActorModels.add("m31", (b, a, detail) -> CrewActors.mouse(b));
+		Machine.add("r2v7", Astromech::new);
+		Machine.add("m31", Scribe::new);
+		Machine.add("lifter", Lifter::new);
+		Machine.add("brush", Brush::new);
+		Machine.add("courier", Courier::new);
+		Machine.add("fogeye", FogEye::new);
+		Machine.add("salvor", Salvor::new);
 		Hover.init();
 	}
 
@@ -32,6 +36,8 @@ final class Droids {
 		to.put("dockdroid", v -> loader(Troops.number(v), false));
 		to.put("seventeen", v -> loader(17, true));
 		to.put("repair", v -> mender(Troops.number(v)));
+		to.put("clerk", v -> clerk(Troops.number(v)));
+		to.put("lamper", v -> lamper(Troops.number(v)));
 	}
 
 	// --- Parts ----------------------------------------------------------------------------------------------
@@ -336,13 +342,29 @@ final class Droids {
 			// Tools stick out of its back.
 			t.mid().tint(STEEL).tile(PeopleTiles.METAL).bar(-w * 0.5F, h * 0.5F, -d - 0.02F, -w * 0.7F, h + 0.16F, -d - 0.04F, 0.011F).bar(0.02F, h * 0.5F, -d - 0.02F, 0.04F, h + 0.2F, -d - 0.05F, 0.013F).bar(w * 0.5F, h * 0.5F, -d - 0.02F, w * 0.7F, h + 0.12F, -d - 0.03F, 0.011F);
 			t.tint(0xB4573A).box(w * 0.62F, h + 0.05F, -d - 0.05F, w * 0.82F, h + 0.15F, -d - 0.015F).tint(DARK).box(-w * 0.8F, h + 0.13F, -d - 0.06F, -w * 0.62F, h + 0.18F, -d - 0.02F);
-			t.tint(DARK).box(-w * 0.8F, h * 0.12F, -d - 0.05F, w * 0.8F, h * 0.62F, -d + 0.01F);
+			t.tint(0xA88A60).tile(DroidsTiles.CANVAS).box(-w * 0.8F, h * 0.12F, -d - 0.05F, w * 0.8F, h * 0.62F, -d + 0.01F).near().tint(0x4A3020).tile(PeopleTiles.LEATHER).box(-w * 0.84F, h * 0.46F, -d - 0.055F, w * 0.84F, h * 0.53F, -d + 0.008F);
+		}
+
+		if (round) {
+			// A lid for the tools on top, a gauge, screws round the belt; a coil of cable and a spanner behind.
+			t.near().tint(0xD8D2C0).tile(DroidsTiles.HATCH).sheet(-0.075F, h * 0.64F, 0.0F, h * 0.86F, w * 0.99F, true, false).white().tile(DroidsTiles.DIAL).sheet(0.02F, h * 0.66F, 0.085F, h * 0.84F, w * 0.99F, true, false);
+			t.mid().tint(0x2E3034).tile(DroidsTiles.HOSE).round(0.0F, h * 0.12F, -w * 1.0F, 0.075F, h * 0.46F, 0.075F, 8, true, true);
+			t.tint(STEEL).tile(PeopleTiles.METAL).bar(-0.06F, h * 0.5F, -w * 1.12F, -0.1F, h + 0.1F, -w * 1.02F, 0.01F).box(-0.128F, h + 0.09F, -w * 1.02F - 0.014F, -0.076F, h + 0.13F, -w * 1.02F + 0.014F);
+			t.tint(0xB4573A).tile(PeopleTiles.PLATE).round(0.075F, h * 0.4F, -w * 0.98F, 0.03F, h * 0.95F, 0.03F, 8, true, true).tint(0xB8924C).tile(PeopleTiles.METAL).round(0.075F, h * 0.95F, -w * 0.98F, 0.014F, h * 1.03F, 0.01F, 6, true, false);
+		} else {
+			// A gauge, a gas bottle on its right and a bundle of cable on its left.
+			t.near().white().tile(DroidsTiles.DIAL).sheet(-w * 0.62F, h * 0.5F, -w * 0.2F, h * 0.75F, d + 0.0045F, true, false);
+			t.mid().tint(0xB4573A).tile(PeopleTiles.PLATE).round(-w - 0.03F, h * 0.08F, -0.05F, 0.034F, h * 0.62F, 0.034F, 8, true, true).tint(0xB8924C).tile(PeopleTiles.METAL).round(-w - 0.03F, h * 0.62F, -0.05F, 0.016F, h * 0.72F, 0.01F, 6, true, false);
+			t.tint(0x2E3034).tile(DroidsTiles.HOSE).block(w, h * 0.14F, -0.1F, w + 0.05F, h * 0.55F, 0.05F, 0.02F, 0.02F, 0.02F, 0.02F, Tailor.ALL);
 		}
 
 		t.all().on(Rig.HEAD).tint(DARK).tile(Folk2Tiles.JOINT).round(0.0F, -0.05F, 0.0F, 0.04F, 0.03F, 0.04F, 6, false, false);
 		float hw = b.headW;
 		float hh = b.headH;
 		float hd = b.headD;
+		// A lamp on a short arm beside its eye, so that it sees what it mends.
+		t.near().tint(STEEL).tile(PeopleTiles.METAL).bar(hw * 0.7F, hh * 0.8F, 0.0F, hw + 0.03F, hh + 0.03F, 0.03F, 0.007F).tint(DARK).block(hw + 0.005F, hh + 0.01F, 0.01F, hw + 0.055F, hh + 0.055F, 0.075F, 0.0F, 0.0F, 0.0F, 0.0F, Tailor.ALL);
+		t.glow(0).tintAlpha(0xFFFFF0C8).plain().sheet(hw + 0.012F, hh + 0.017F, hw + 0.048F, hh + 0.048F, 0.0765F, true, false).solid().all();
 
 		if (round) {
 			t.tint(0xE8E4D8).cloth(Folk2Tiles.DOCK_PLAIN, 0.4F).round(0.0F, 0.02F, 0.0F, hw * 0.9F, hh * 0.6F, hw * 1.08F, 8, false, true).round(0.0F, hh * 0.6F, 0.0F, hw * 1.08F, hh, hw * 0.6F, 8, true, false);
@@ -362,6 +384,7 @@ final class Droids {
 			int pad = side < 0 ? Rig.PAD_R : Rig.PAD_L;
 			t.all().tint(paint).tile(PeopleTiles.PLATE).on(pad).block(-0.05F, -0.05F, -0.05F, 0.05F, 0.05F, 0.05F, 0.012F, 0.012F, 0.012F, 0.012F, Tailor.ALL);
 			t.tint(STEEL).tile(PeopleTiles.METAL).on(pad + 1).box(-0.024F, -b.upper, -0.024F, 0.024F, 0.0F, 0.024F).tint(DARK).on(pad + 2).box(-0.036F, -0.036F, -0.036F, 0.036F, 0.036F, 0.036F);
+			t.near().tint(0x2E3034).tile(DroidsTiles.HOSE).on(pad + 1).bar(side * 0.032F, -0.03F, -0.01F, side * 0.036F, -b.upper + 0.02F, -0.022F, 0.011F).all();
 			t.tint(paint).tile(Folk2Tiles.DOCK_PLAIN).on(pad + 3).block(-0.034F, -b.fore + 0.05F, -0.034F, 0.034F, -0.03F, 0.034F, 0.01F, 0.01F, 0.0F, 0.0F, Tailor.ALL);
 			gripper(t, b, side, 0xB8BCC0);
 
@@ -388,5 +411,202 @@ final class Droids {
 		}
 
 		return t.white().done();
+	}
+
+	// --- The old clerk -------------------------------------------------------------------------------------------------
+
+	/** Tall, bent from forty years over the same desk: cream enamel, a green waistcoat of tin, an eye-shade, a brass moustache. */
+	private static FigureModel clerk(int n) {
+		Build b = new Build();
+		b.leg = 0.92F;
+		b.torso = 0.56F;
+		b.neck = 0.1F;
+		b.headH = 0.27F;
+		b.headW = 0.105F;
+		b.headD = 0.12F;
+		b.chestW = 0.18F;
+		b.waistW = 0.115F;
+		b.hipW = 0.14F;
+		b.chestD = 0.115F;
+		b.bellyD = 0.09F;
+		b.hipD = 0.1F;
+		b.armW = 0.032F;
+		b.foreW = 0.04F;
+		b.handW = 0.045F;
+		b.thighW = 0.045F;
+		b.shinW = 0.05F;
+		b.upper = 0.31F;
+		b.fore = 0.31F;
+		b.footL = 0.27F;
+		b.footW = 0.075F;
+		b.feet = 0.11F;
+		b.poke = 0.1F;
+		b.stoop = 15.0F;
+		b.life = 0.7F;
+		b.tempo = 0.72F;
+		b.rest = 0;
+		int enamel = n % 2 == 0 ? 0xE9DFC4 : 0xD2D8D2;
+		int tin = n % 2 == 0 ? 0x3C6450 : 0x5A3C4C;
+		int brass = 0xB8924C;
+		float h = b.torso;
+		float w = b.chestW;
+		float d = b.chestD;
+		Tailor t = new Tailor(b);
+		// Chest and waistcoat, a pocket with pens, a drawer for stamps.
+		t.on(Rig.CHEST).tint(enamel).tile(DroidsTiles.SHELL).block(-w, h * 0.45F, -d, w, h, d, 0.05F, 0.03F, 0.04F, 0.015F, Tailor.ALL);
+		t.tint(tin).tile(DroidsTiles.SHELL).block(-w - 0.008F, h * 0.46F, -d * 0.4F, w + 0.008F, h * 0.93F, d + 0.014F, 0.05F, 0.02F, 0.04F, 0.012F, Tailor.ALL & ~Tailor.BACK);
+		t.mid().tint(enamel).plain().free(new float[] {-0.05F, h * 0.94F, d + 0.0F}, new float[] {0.0F, h * 0.7F, d + 0.0135F}, new float[] {0.0F, h * 0.7F, d + 0.0135F}, new float[] {0.05F, h * 0.94F, d + 0.0F});
+		t.near().tint(brass).tile(PeopleTiles.METAL);
+
+		for (int i = 0; i < 4; i++) {
+			barrel(t, 0.0, h * (0.66 - i * 0.052), d + 0.008, d + 0.019, 0.0085, 0.007, 6);
+		}
+
+		t.white().tile(DroidsTiles.HATCH).box(0.045F, h * 0.72F, d + 0.0F, 0.115F, h * 0.83F, d + 0.014F);
+		t.tint(0x2A3A78).plain().bar(0.06F, h * 0.76F, d + 0.018F, 0.056F, h * 0.94F, d + 0.018F, 0.0045F).tint(0xB03A2C).bar(0.078F, h * 0.76F, d + 0.018F, 0.08F, h * 0.92F, d + 0.018F, 0.0045F).tint(0xE0C060).bar(0.096F, h * 0.76F, d + 0.018F, 0.1F, h * 0.9F, d + 0.018F, 0.0045F);
+		t.white().tile(PeopleTiles.PLATE).tint(brass).box(-0.118F, h * 0.73F, d + 0.002F, -0.05F, h * 0.8F, d + 0.0145F);
+		// A bellows for a belly; a card index on the belt, a ring of stamps that dangles.
+		t.all().tint(0x8A8478).tile(DroidsTiles.HOSE).tube(Tailor.SIDES, new Tailor.Ring(Rig.CHEST, Rig.CHEST, -b.waistW, h * 0.48F, -b.bellyD, b.waistW, b.bellyD, 0.8F),
+				new Tailor.Ring(Rig.BELLY, Rig.BELLY, -b.waistW * 0.9F, h * 0.3F, -b.bellyD * 0.9F, b.waistW * 0.9F, b.bellyD * 0.9F, 1.0F), new Tailor.Ring(Rig.PELVIS, Rig.PELVIS, -b.waistW, h * 0.1F, -b.bellyD, b.waistW, b.bellyD, 0.8F));
+		t.on(Rig.PELVIS).tint(enamel).tile(DroidsTiles.SHELL).block(-b.hipW, -0.05F, -b.hipD, b.hipW, h * 0.14F, b.hipD, 0.02F, 0.01F, 0.05F, 0.02F, Tailor.ALL);
+		t.mid().tint(0x4A3424).tile(PeopleTiles.LEATHER).box(-b.hipW - 0.004F, h * 0.09F, -b.hipD - 0.004F, b.hipW + 0.004F, h * 0.14F, b.hipD + 0.004F);
+		t.tint(0x7A5638).tile(PeopleTiles.WOOD).box(b.hipW, -0.08F, -0.07F, b.hipW + 0.07F, 0.05F, 0.08F).near().white().tile(DroidsTiles.PAPER).box(b.hipW + 0.008F, 0.03F, -0.06F, b.hipW + 0.062F, 0.072F, 0.07F);
+		t.on(Rig.DANGLE).tint(brass).tile(PeopleTiles.METAL).bar(-b.hipW - 0.01F, h * 0.08F, 0.03F, -b.hipW - 0.02F, -0.03F, 0.03F, 0.004F);
+
+		for (int i = 0; i < 3; i++) {
+			float z = -0.005F + i * 0.034F;
+			t.tint(0x6A4630).tile(PeopleTiles.WOOD).box(-b.hipW - 0.03F, -0.085F, z, -b.hipW - 0.012F, -0.03F, z + 0.018F).tint(0x3A3040).plain().box(-b.hipW - 0.034F, -0.097F, z - 0.004F, -b.hipW - 0.008F, -0.085F, z + 0.022F);
+		}
+
+		// The back: two bottles would be too young for him; a wind-up key, a small vent.
+		t.mid().on(Rig.CHEST).tint(brass).tile(PeopleTiles.METAL).bar(0.0F, h * 0.7F, -d + 0.01F, 0.0F, h * 0.7F, -d - 0.07F, 0.01F).box(-0.045F, h * 0.665F, -d - 0.085F, 0.045F, h * 0.735F, -d - 0.07F);
+		t.near().tint(0x9A9484).tile(DroidsTiles.V7_GRILLE).sheet(-0.06F, h * 0.76F, 0.06F, h * 0.88F, -d - 0.002F, false, false);
+
+		// The head: a dome of enamel, spectacles, the shade over them, a moustache.
+		float hh = b.headH;
+		float hw = b.headW;
+		float hd = b.headD;
+		t.all().on(Rig.HEAD).tint(0x8A8478).tile(DroidsTiles.HOSE).round(0.0F, -0.11F, -0.03F, 0.035F, 0.03F, 0.032F, 8, false, false);
+		t.tint(enamel).tile(DroidsTiles.SHELL).block(-hw * 0.86F, 0.0F, -hd * 0.8F, hw * 0.86F, hh * 0.42F, hd * 0.86F, -0.012F, -0.01F, 0.02F, 0.03F, Tailor.ALL);
+		t.round(0.0F, hh * 0.42F, 0.0F, hw * 1.1F, hh * 0.74F, hw * 1.12F, 10, false, false).round(0.0F, hh * 0.74F, 0.0F, hw * 1.12F, hh, hw * 0.55F, 10, true, false);
+		lens(t, -0.045F, hh * 0.5F, hd * 0.86F, 0.032F, 0.045F, 0xFFE0A0, InteriorScene.ANIM_SHIMMER);
+		lens(t, 0.045F, hh * 0.5F, hd * 0.86F, 0.032F, 0.045F, 0xFFE0A0, InteriorScene.ANIM_SHIMMER);
+		t.near().tint(brass).tile(PeopleTiles.METAL).bar(-0.012F, hh * 0.53F, hd + 0.02F, 0.012F, hh * 0.53F, hd + 0.02F, 0.004F).bar(-0.085F, hh * 0.52F, hd + 0.01F, -hw - 0.012F, hh * 0.52F, -0.02F, 0.004F).bar(0.085F, hh * 0.52F, hd + 0.01F, hw + 0.012F, hh * 0.52F, -0.02F, 0.004F);
+		t.mid().tint(tin).tile(DroidsTiles.SHELL).block(-hw * 1.05F, hh * 0.7F, hd * 0.55F, hw * 1.05F, hh * 0.735F, hd + 0.11F, 0.0F, 0.0F, 0.0F, 0.0F, Tailor.ALL).tint(0x2A2A2E).tile(PeopleTiles.LEATHER).round(0.0F, hh * 0.7F, 0.0F, hw * 1.15F, hh * 0.77F, hw * 1.15F, 10, false, false);
+		t.tint(brass).tile(PeopleTiles.METAL).bar(0.0F, hh * 0.24F, hd * 0.95F, -0.075F, hh * 0.13F, hd * 0.86F, 0.013F, 0.004F).bar(0.0F, hh * 0.24F, hd * 0.95F, 0.075F, hh * 0.13F, hd * 0.86F, 0.013F, 0.004F);
+		t.near().glow(InteriorScene.ANIM_FLICKER).when(FigureModel.SPEAKS).tintAlpha(0xD0FFD890).plain().sheet(-0.03F, hh * 0.05F, 0.03F, hh * 0.08F, hd * 0.86F - 0.012F, true, false).solid().when(FigureModel.ALWAYS);
+		// (A pen behind what would be an ear.)
+		t.tint(0xE0A83C).plain().bar(-hw - 0.012F, hh * 0.62F, 0.07F, -hw - 0.02F, hh * 0.72F, -0.09F, 0.005F);
+
+		for (int side = -1; side <= 1; side += 2) {
+			int pad = side < 0 ? Rig.PAD_R : Rig.PAD_L;
+			t.all().on(pad).tint(enamel).tile(DroidsTiles.SHELL).block(-0.055F, -0.06F, -0.06F, 0.055F, 0.055F, 0.06F, 0.02F, 0.02F, 0.01F, 0.01F, Tailor.ALL);
+			t.on(pad + 1).tint(brass).tile(PeopleTiles.METAL).box(-0.02F, -b.upper, -0.02F, 0.02F, 0.0F, 0.02F).tint(enamel).tile(DroidsTiles.SHELL).block(-0.036F, -b.upper + 0.05F, -0.036F, 0.036F, -0.05F, 0.036F, 0.004F, 0.004F, 0.008F, 0.008F, Tailor.ALL);
+			t.mid().tint(0x26262A).tile(PeopleTiles.LEATHER).box(-0.041F, -b.upper * 0.62F, -0.041F, 0.041F, -b.upper * 0.5F, 0.041F);
+			t.all().tint(brass).tile(PeopleTiles.METAL);
+			drum(t, pad + 2, 0.0, 0.0, 0.034, 0.034, 8);
+			t.on(pad + 3).tint(enamel).tile(DroidsTiles.SHELL).block(-0.04F, -b.fore + 0.05F, -0.04F, 0.04F, -0.025F, 0.04F, 0.008F, 0.008F, 0.0F, 0.0F, Tailor.ALL);
+			t.mid().tint(0x2C3450).tile(PeopleTiles.FELT).box(-0.043F, -b.fore + 0.05F, -0.043F, 0.043F, -b.fore + 0.11F, 0.043F);
+			gripper(t, b, side, enamel);
+			int k = side < 0 ? 0 : Rig.LEG;
+			float ankle = Build.ANKLE * b.footL / 0.24F;
+			float half = (b.leg - ankle) * 0.5F;
+			t.all().on(Rig.THIGH_R + k).tint(brass).tile(PeopleTiles.METAL).box(-0.024F, -half, -0.024F, 0.024F, 0.03F, 0.024F).tint(enamel).tile(DroidsTiles.SHELL).block(-0.048F, -half + 0.05F, -0.048F, 0.048F, -0.05F, 0.048F, 0.0F, 0.0F, 0.012F, 0.012F, Tailor.ALL);
+			t.tint(brass).tile(PeopleTiles.METAL);
+			drum(t, Rig.KNEE_R + k, 0.0, 0.0, 0.046, 0.046, 8);
+			t.on(Rig.SHIN_R + k).tint(enamel).tile(DroidsTiles.SHELL).block(-0.05F, -half + 0.03F, -0.05F, 0.05F, -0.035F, 0.05F, 0.01F, 0.01F, 0.012F, 0.012F, Tailor.ALL);
+			t.on(Rig.FOOT_R + k).tint(tin).tile(DroidsTiles.SHELL).block(-b.footW, -ankle + 0.015F, -0.1F, b.footW, 0.02F, b.footL - 0.1F, 0.028F, 0.05F, 0.0F, 0.0F, Tailor.ALL).tint(0x26262A).tile(Folk2Tiles.TREAD).box(-b.footW - 0.003F, -ankle, -0.103F, b.footW + 0.003F, -ankle + 0.017F, b.footL - 0.097F);
+		}
+
+		return t.all().white().done();
+	}
+
+	private static void barrel(Tailor t, double x, double y, double z0, double z1, double r0, double r1, int n) {
+		Machine.barrel(t, x, y, z0, z1, r0, r1, n, true, false);
+	}
+
+	// --- The one who tends the lamps -------------------------------------------------------------------------------------
+
+	/** A lantern that has learnt to walk: glass and a flame for a body, a tin roof for a hat, one eye under it, and legs up to the lamps. */
+	private static FigureModel lamper(int n) {
+		Build b = new Build();
+		b.leg = 1.2F;
+		b.torso = 0.36F;
+		b.neck = 0.02F;
+		b.headH = 0.2F;
+		b.headW = 0.09F;
+		b.headD = 0.09F;
+		b.chestW = 0.13F;
+		b.waistW = 0.1F;
+		b.hipW = 0.075F;
+		b.chestD = 0.13F;
+		b.bellyD = 0.1F;
+		b.hipD = 0.08F;
+		b.armW = 0.02F;
+		b.foreW = 0.024F;
+		b.handW = 0.036F;
+		b.thighW = 0.026F;
+		b.shinW = 0.026F;
+		b.upper = 0.34F;
+		b.fore = 0.36F;
+		b.footL = 0.17F;
+		b.footW = 0.06F;
+		b.feet = 0.075F;
+		b.life = 0.9F;
+		b.tempo = 0.8F;
+		b.rest = 0;
+		int tin = new int[] {0x3E6A58, 0x4A5A72, 0x7A4636}[Math.floorMod(n, 3)];
+		int brass = 0xB8924C;
+		float h = b.torso;
+		Tailor t = new Tailor(b);
+		// The lantern: a floor, six posts, glass, the flame, a lid.
+		t.on(Rig.CHEST).tint(tin).tile(DroidsTiles.SHELL).round(0.0F, h * 0.02F, 0.0F, 0.085F, h * 0.16F, 0.145F, 6, false, true).round(0.0F, h * 0.16F, 0.0F, 0.15F, h * 0.22F, 0.15F, 6, true, false).round(0.0F, h * 0.86F, 0.0F, 0.15F, h * 0.93F, 0.15F, 6, false, true).round(0.0F, h * 0.93F, 0.0F, 0.145F, h * 1.02F, 0.06F, 6, true, false);
+		t.tint(brass).tile(PeopleTiles.METAL);
+
+		for (int i = 0; i < 6; i++) {
+			double a = Math.PI * 2.0 * (i + 0.5) / 6.0;
+			double x = Math.sin(a) * 0.138;
+			double z = Math.cos(a) * 0.138;
+			t.bar(x, h * 0.2, z, x, h * 0.88, z, 0.008);
+		}
+
+		t.mid().round(0.0F, h * 0.21F, 0.0F, 0.034F, h * 0.36F, 0.024F, 6, true, false);
+		t.tint(0xF2E8C8).plain().bar(0.0F, h * 0.34F, 0.0F, 0.0F, h * 0.44F, 0.0F, 0.007F);
+		t.all().glow(InteriorScene.ANIM_FLICKER).tintAlpha(0xFFFFC86A).plain().block(-0.024F, h * 0.4F, -0.024F, 0.024F, h * 0.72F, 0.024F, 0.021F, 0.021F, 0.01F, 0.01F, Tailor.ALL).tintAlpha(0xFFFFF4D0).block(-0.012F, h * 0.41F, -0.012F, 0.012F, h * 0.58F, 0.012F, 0.01F, 0.01F, 0.004F, 0.004F, Tailor.ALL);
+		t.tintAlpha(0x34FFC060).round(0.0F, h * 0.22F, 0.0F, 0.128F, h * 0.86F, 0.128F, 6, false, false);
+		t.mid().tintAlpha(0x70FFB04A).tile(PeopleTiles.GLOW_SOFT).sheet(-0.2F, h * 0.12F, 0.2F, h * 0.98F, 0.0F, true, true).solid();
+		// A belt of small things: a snuffer, a can of oil, wicks.
+		t.mid().on(Rig.PELVIS).tint(tin).tile(DroidsTiles.HATCH).round(0.0F, -0.07F, 0.0F, 0.05F, h * 0.06F, 0.085F, 6, true, true);
+		t.near().tint(brass).tile(PeopleTiles.METAL).round(0.115F, -0.05F, 0.03F, 0.036F, 0.045F, 0.036F, 8, false, true).round(0.115F, 0.045F, 0.03F, 0.036F, 0.07F, 0.008F, 8, true, false).bar(0.115F, 0.06F, 0.03F, 0.16F, 0.1F, 0.05F, 0.006F, 0.003F);
+		t.tint(0xD8CCA8).tile(PeopleTiles.ROPE).round(-0.11F, -0.03F, 0.02F, 0.03F, 0.02F, 0.03F, 8, true, true).on(Rig.DANGLE).tint(0x6A6E74).tile(PeopleTiles.METAL).bar(-0.07F, 0.0F, 0.08F, -0.08F, -0.12F, 0.09F, 0.004F).round(-0.082F, -0.17F, 0.09F, 0.024F, -0.12F, 0.006F, 6, false, false);
+
+		// The hat, and the eye that looks out from under it.
+		float hh = b.headH;
+		t.all().on(Rig.HEAD).tint(DARK).tile(PeopleTiles.METAL).round(0.0F, -0.04F, 0.0F, 0.03F, 0.02F, 0.028F, 6, false, false);
+		t.tint(brass).tile(DroidsTiles.HATCH).round(0.0F, 0.01F, 0.0F, 0.062F, hh * 0.6F, 0.07F, 8, true, true);
+		t.tint(tin).tile(DroidsTiles.SHELL).round(0.0F, hh * 0.56F, 0.0F, 0.185F, hh * 0.92F, 0.05F, 8, false, true).round(0.0F, hh * 0.92F, 0.0F, 0.05F, hh * 1.1F, 0.034F, 8, true, false);
+		t.mid().tint(brass).tile(PeopleTiles.METAL).round(0.0F, hh * 0.535F, 0.0F, 0.188F, hh * 0.565F, 0.188F, 8, false, false).round(0.0F, hh * 1.1F, 0.0F, 0.012F, hh * 1.24F, 0.016F, 6, true, false);
+		lens(t, 0.0F, hh * 0.32F, 0.055F, 0.034F, 0.045F, 0xFFD27A, InteriorScene.ANIM_SHIMMER);
+		t.near().glow(InteriorScene.ANIM_FLICKER).when(FigureModel.SPEAKS).tintAlpha(0xD0FFC060).plain().sheet(-0.02F, 0.014F, 0.02F, 0.02F, 0.066F, true, false).solid().when(FigureModel.ALWAYS);
+
+		for (int side = -1; side <= 1; side += 2) {
+			int pad = side < 0 ? Rig.PAD_R : Rig.PAD_L;
+			t.all().on(pad).tint(brass).tile(PeopleTiles.METAL).box(-0.03F, -0.03F, -0.03F, 0.03F, 0.03F, 0.03F);
+			t.on(pad + 1).tint(STEEL).box(-0.013F, -b.upper, -0.013F, 0.013F, 0.0F, 0.013F).mid().tint(tin).tile(DroidsTiles.SHELL).block(-0.024F, -b.upper * 0.7F, -0.024F, 0.024F, -0.05F, 0.024F, 0.004F, 0.004F, 0.008F, 0.008F, Tailor.ALL);
+			t.all().tint(brass).tile(PeopleTiles.METAL);
+			drum(t, pad + 2, 0.0, 0.0, 0.024, 0.022, 6);
+			t.on(pad + 3).tint(STEEL).box(-0.013F, -b.fore + 0.03F, -0.013F, 0.013F, 0.0F, 0.013F).mid().tint(tin).tile(DroidsTiles.SHELL).block(-0.025F, -b.fore + 0.05F, -0.025F, 0.025F, -b.fore * 0.35F, 0.025F, 0.008F, 0.008F, 0.0F, 0.0F, Tailor.ALL);
+			gripper(t, b, side, brass);
+			int k = side < 0 ? 0 : Rig.LEG;
+			float ankle = Build.ANKLE * b.footL / 0.24F;
+			float half = (b.leg - ankle) * 0.5F;
+			t.all().on(Rig.THIGH_R + k).tint(STEEL).tile(PeopleTiles.METAL).box(-0.015F, -half, -0.015F, 0.015F, 0.03F, 0.015F).mid().tint(tin).tile(DroidsTiles.SHELL).block(-0.028F, -half * 0.55F, -0.028F, 0.028F, -0.02F, 0.028F, 0.004F, 0.004F, 0.01F, 0.01F, Tailor.ALL);
+			t.all().tint(brass).tile(PeopleTiles.METAL);
+			drum(t, Rig.KNEE_R + k, 0.0, 0.0, 0.034, 0.03, 8);
+			t.on(Rig.SHIN_R + k).tint(STEEL).box(-0.014F, -half, -0.014F, 0.014F, 0.0F, 0.014F).near().tint(0xC8CACC).bar(0.0F, -half * 0.2F, -0.026F, 0.0F, -half * 0.85F, -0.02F, 0.006F);
+			t.all().on(Rig.FOOT_R + k).tint(tin).tile(DroidsTiles.SHELL).block(-b.footW, -ankle, -0.06F, b.footW, -ankle + 0.045F, b.footL - 0.06F, 0.02F, 0.03F, 0.0F, 0.0F, Tailor.ALL).tint(STEEL).tile(PeopleTiles.METAL).box(-0.018F, -ankle + 0.04F, -0.018F, 0.018F, 0.02F, 0.018F);
+		}
+
+		return t.all().white().done();
 	}
 }
