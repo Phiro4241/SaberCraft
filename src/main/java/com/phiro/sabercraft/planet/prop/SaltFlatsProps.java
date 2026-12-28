@@ -15,7 +15,7 @@ public final class SaltFlatsProps {
 		PropType.declare("wreck_panel");
 		// What is in it (placed by area.flats.WreckRooms in the ship's own axes: variant = number x 4 + part).
 		for (String id : new String[] {"wreck_thing", "wreck_seats", "wreck_mugs", "wreck_galley", "wreck_core", "wreck_bridge", "wreck_hooks", "wreck_sheet", "wreck_ladder", "wreck_rail",
-				"wreck_boat", "wreck_engine", "wreck_bell", "wreck_bench", "wreck_lamp", "wreck_mark", "wreck_cables", "wreck_transom"}) {
+				"wreck_boat", "wreck_engine", "wreck_glow", "wreck_bench", "wreck_lamp", "wreck_mark", "wreck_cables", "wreck_transom"}) {
 			PropType.declare(id);
 		}
 

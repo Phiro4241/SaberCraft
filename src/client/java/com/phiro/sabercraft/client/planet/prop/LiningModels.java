@@ -16,6 +16,7 @@ import com.phiro.sabercraft.planet.area.flats.Decks;
 import com.phiro.sabercraft.planet.area.flats.Decks.Gap;
 import com.phiro.sabercraft.planet.area.flats.Decks.Panel;
 import com.phiro.sabercraft.planet.area.flats.Decks.Style;
+import com.phiro.sabercraft.planet.area.flats.Hull;
 import com.phiro.sabercraft.planet.area.flats.Ship;
 import com.phiro.sabercraft.planet.area.flats.Ship.Part;
 
@@ -108,35 +109,36 @@ final class LiningModels {
 		return us;
 	}
 
+	/** The lining: the same pieces of the {@link Hull} as outside, seen from the room. */
 	private static void side(Kit k, Panel p, Vec3 foot) {
-		boolean south = p.side() > 0;
+		Hull hull = Hull.of(p.part());
 		List<Double> us = cuts(p);
 
-		for (int i = 0; i + 1 < us.size(); i++) {
-			double u0 = us.get(i);
-			double u1 = us.get(i + 1);
+		for (int c = 0; c + 1 < us.size(); c++) {
+			double u0 = us.get(c);
+			double u1 = us.get(c + 1);
 			double um = (u0 + u1) / 2.0;
+			int i = (int) Math.floor(um) * 2;
 
 			for (int row = (int) p.v0(); row < p.v1(); row++) {
-				boolean open = Decks.open(p.part(), um, row + 0.5, p.side());
 				double[] m = Ship.lining(um, row + 0.5, 1, in(p));
 				double up = m[1] < Ship.UPPER - 0.5 ? m[1] - Ship.MAIN : m[1] - Ship.UPPER;
-				double tu = frac(u0 / 2.0);
-				double tv = row % 2 == 0 ? 0.5 : 0.0;
+				paint(k, p.style(), up, um, row);
 
-				if (!open) {
-					paint(k, p.style(), up, um, row);
-					quad(k, lining(p, u0, row + 1, 0, foot), lining(p, u0, row, 0, foot), lining(p, u1, row, 0, foot), lining(p, u1, row + 1, 0, foot), tu, tv, tu + (u1 - u0) / 2.0,
-							tv + 0.5, south);
+				if (WreckModels.whole(hull, p.side(), i, row * 2)) {
+					piece(k, p, foot, u0, u1, row, row + 1.0, 0);
 					continue;
 				}
 
-				boolean window = Ship.window(p.part(), (int) Math.floor(um), row);
-				boolean canopy = Ship.canopy(p.part(), (int) Math.floor(um), row);
-				reveal(k, p, foot, u0, u1, row, window || canopy);
+				for (int e = 0; e < 4; e++) {
+					int ii = i + (e & 1);
+					int jj = row * 2 + (e >> 1);
+					double a = Math.max(u0, ii / 2.0);
+					double b = Math.min(u1, (ii + 1) / 2.0);
 
-				if (window || canopy) {
-					glass(k, p, foot, u0, u1, row, canopy);
+					if (b - a > 0.01 && hull.plate(p.side(), ii, jj)) {
+						piece(k, p, foot, a, b, jj / 2.0, (jj + 1) / 2.0, hull.cut(p.side(), ii, jj));
+					}
 				}
 			}
 
@@ -147,55 +149,11 @@ final class LiningModels {
 		}
 	}
 
-	/** Between lining and skin, where the lining ends beside an opening. */
-	private static void reveal(Kit k, Panel p, Vec3 foot, double u0, double u1, int row, boolean neat) {
-		double um = (u0 + u1) / 2.0;
-		k.mat(neat ? CommonTiles.PAINT : CommonTiles.RUST, neat ? 0xFFD8D0BC : 0xFFB09A88);
-		k.b.twoSided(true);
-
-		if (!Decks.open(p.part(), um, row + 1.5, p.side())) {
-			k.quad(lining(p, u0, row + 1, 0, foot), lining(p, u0, row + 1, 1, foot), lining(p, u1, row + 1, 1, foot), lining(p, u1, row + 1, 0, foot), 0, 0, 1, 1);
-		}
-
-		if (!Decks.open(p.part(), um, row - 0.5, p.side())) {
-			k.quad(lining(p, u0, row, 0, foot), lining(p, u0, row, 1, foot), lining(p, u1, row, 1, foot), lining(p, u1, row, 0, foot), 0, 0, 1, 1);
-		}
-
-		if (!Decks.open(p.part(), u0 - 0.5, row + 0.5, p.side())) {
-			k.quad(lining(p, u0, row + 1, 0, foot), lining(p, u0, row, 0, foot), lining(p, u0, row, 1, foot), lining(p, u0, row + 1, 1, foot), 0, 0, 1, 1);
-		}
-
-		if (!Decks.open(p.part(), u1 + 0.5, row + 0.5, p.side())) {
-			k.quad(lining(p, u1, row + 1, 0, foot), lining(p, u1, row, 0, foot), lining(p, u1, row, 1, foot), lining(p, u1, row + 1, 1, foot), 0, 0, 1, 1);
-		}
-
-		k.b.twoSided(false);
-	}
-
-	private static void glass(Kit k, Panel p, Vec3 foot, double u0, double u1, int row, boolean canopy) {
-		Vector3f a = lining(p, u0, row + 1, 1, foot);
-		Vector3f b = lining(p, u0, row, 1, foot);
-		Vector3f c = lining(p, u1, row, 1, foot);
-		Vector3f d = lining(p, u1, row + 1, 1, foot);
-		float chance = Decks.chance((int) Math.floor(u0), row, p.side());
-
-		// The frame.
-		k.mat(CommonTiles.STEEL, canopy ? 0xFFB8B4A8 : 0xFFCFC8B6);
-		beam(k, a, b, 0.14);
-		beam(k, b, c, 0.14);
-
-		if (!canopy) {
-			beam(k, c, d, 0.14);
-			beam(k, d, a, 0.14);
-		}
-
-		if (canopy && chance < 0.34) {
-			return;
-		}
-
-		k.glass(OutpostsTiles.WINDOW_SALT, 0xFFFFFF, 235).both(true);
-		k.quad(a, b, c, d, 0, 0, 1, 1);
-		k.lit();
+	private static void piece(Kit k, Panel p, Vec3 foot, double u0, double u1, double r0, double r1, int cut) {
+		double tu = frac(u0 / 2.0);
+		double tv = 1.0 - frac(r0 / 2.0);
+		WreckModels.torn(k, lining(p, u0, r1, 0, foot), lining(p, u0, r0, 0, foot), lining(p, u1, r0, 0, foot), lining(p, u1, r1, 0, foot), tu, tv - (r1 - r0) / 2.0, tu + (u1 - u0) / 2.0, tv, cut,
+				p.side() < 0);
 	}
 
 	private static void beam(Kit k, Vector3f a, Vector3f b, double w) {
@@ -208,7 +166,7 @@ final class LiningModels {
 		k.mat(p.style() == Style.BARE ? CommonTiles.RUST : CommonTiles.PAINT, p.style() == Style.BARE ? 0xFFD0BCA8 : p.style() == Style.CABIN ? 0xFFD9CFB8 : 0xFF93A098);
 
 		for (int row = (int) p.v0(); row < p.v1(); row++) {
-			if (Decks.open(p.part(), um, row + 0.5, p.side())) {
+			if (!WreckModels.whole(Hull.of(p.part()), p.side(), (int) Math.floor(um) * 2, row * 2)) {
 				continue;
 			}
 
@@ -232,6 +190,7 @@ final class LiningModels {
 
 	// --- Floors and ceilings -------------------------------------------------------------------------
 
+	/** A floor: whole tiles where all of it is left, half ones where it is torn ({@link Decks#laid}). */
 	private static void floor(Kit k, Panel p, Vec3 foot) {
 		Part part = p.part();
 		double v = p.v0();
@@ -240,38 +199,39 @@ final class LiningModels {
 		for (int i = 0; i + 1 < us.size(); i++) {
 			double u0 = us.get(i);
 			double u1 = us.get(i + 1);
-			double h0 = Ship.half(u0, v, in(p) - 0.35);
-			double h1 = Ship.half(u1, v, in(p) - 0.35);
+			double h0 = Decks.edge(p, u0);
+			double h1 = Decks.edge(p, u1);
 
-			for (int s = -7; s < 7; s++) {
-				boolean near = false;
-
-				for (int e = 0; e < 4; e++) {
-					near |= !Decks.floor(p, e % 2 == 0 ? u0 + 0.01 : u1 - 0.01, Math.clamp(s + e / 2, p.s0(), p.s1()));
+			for (int s = -9; s < 9; s++) {
+				if (s + 1 <= p.s0() || s >= p.s1()) {
+					continue;
 				}
 
-				int parts = near ? 2 : 1;
+				int left = 0;
 
-				for (int a = 0; a < parts; a++) {
-					for (int b = 0; b < parts; b++) {
-						double ua = u0 + (u1 - u0) * a / parts;
-						double ub = u0 + (u1 - u0) * (a + 1) / parts;
-						double sa = s + b / (double) parts;
-						double sb = s + (b + 1.0) / parts;
+				for (int e = 0; e < 4; e++) {
+					left += left(p, Math.floor(u0) + (e & 1) * 0.5, s + (e >> 1) * 0.5) ? 1 : 0;
+				}
 
-						if (near && !Decks.floor(p, (ua + ub) / 2, (sa + sb) / 2)) {
-							continue;
-						}
+				if (left == 4) {
+					cell(k, p, foot, u0, u1, s, s + 1.0, h0, h1, v, false);
+					continue;
+				}
 
-						double ha = h0 + (h1 - h0) * a / parts;
-						double hb = h0 + (h1 - h0) * (a + 1) / parts;
-						cell(k, p, foot, ua, ub, sa, sb, ha, hb, v, near);
+				for (int e = 0; e < 4; e++) {
+					double ua = Math.floor(u0) + (e & 1) * 0.5;
+					double sa = s + (e >> 1) * 0.5;
+					double a = Math.max(ua, u0);
+					double b = Math.min(ua + 0.5, u1);
+
+					if (b - a > 0.01 && left(p, ua, sa)) {
+						cell(k, p, foot, a, b, sa, sa + 0.5, h0 + (h1 - h0) * (a - u0) / (u1 - u0), h0 + (h1 - h0) * (b - u0) / (u1 - u0), v, true);
 					}
 				}
 			}
 
 			// Joists under the plates.
-			if (v == Ship.UPPER && h0 > 1.0 && Decks.floor(p, u0 + 0.4, 0.0) && Decks.floor(p, u0 + 0.4, -3.0)) {
+			if (v == Ship.UPPER && h0 > 1.0 && Decks.piece(p, u0 + 0.4, 0.0) && Decks.piece(p, u0 + 0.4, -3.0) && Decks.piece(p, u0 + 0.4, -1.5)) {
 				double h = Math.min(h0, h1);
 				Vector3f a = at(part, u0 + 0.4, -h, v - 0.40, foot);
 				Vector3f b = at(part, u0 + 0.4, h, v - 0.40, foot);
@@ -280,7 +240,13 @@ final class LiningModels {
 		}
 	}
 
+	private static boolean left(Panel p, double u, double s) {
+		return Decks.piece(p, u + 0.25, s + 0.25);
+	}
+
 	private static void cell(Kit k, Panel p, Vec3 foot, double ua, double ub, double sa, double sb, double ha, double hb, double v, boolean near) {
+		sa = Math.max(sa, p.s0());
+		sb = Math.min(sb, p.s1());
 		double[] s = {Math.clamp(sa, -ha, ha), Math.clamp(sb, -ha, ha), Math.clamp(sb, -hb, hb), Math.clamp(sa, -hb, hb)};
 
 		if (s[1] - s[0] < 0.01 && s[2] - s[3] < 0.01) {
@@ -289,7 +255,7 @@ final class LiningModels {
 
 		Part part = p.part();
 		float chance = Decks.chance((int) Math.floor(ua), (int) Math.floor(sa), 9);
-		double drop = near && chance < 0.4 ? 0.06 : 0.0;
+		double drop = near && chance < 0.4 ? 0.04 : 0.0;
 		// Seen from above: a: far left ... along the ship runs to the right.
 		Vector3f a = at(part, ua, s[0], v - drop, foot);
 		Vector3f b = at(part, ua, s[1], v, foot);
@@ -314,7 +280,7 @@ final class LiningModels {
 		}
 
 		quad(k, a, b, c, d, tu, tv, tu + w, tv + h, false);
-		double under = 0.34;
+		double under = Decks.THICK;
 		k.mat(p.style() == Style.TILES ? CommonTiles.STEEL : OutpostsTiles.LINER_PANEL, Kit.shade(p.style() == Style.TILES ? 0xFFB0A898 : 0xFFE4DAC4, 0.9 + chance * 0.1));
 		Vector3f aa = at(part, ua, s[0], v - under, foot);
 		Vector3f bb = at(part, ua, s[1], v - under, foot);
@@ -322,7 +288,7 @@ final class LiningModels {
 		Vector3f dd = at(part, ub, s[3], v - under, foot);
 		quad(k, aa, bb, cc, dd, tu, tv, tu + w, tv + h, true);
 
-		if (near) {
+		if (near || p.sill()) {
 			// The broken edge.
 			k.mat(CommonTiles.RUST, 0xFFB8A090);
 			k.b.twoSided(true);
@@ -340,10 +306,11 @@ final class LiningModels {
 		k.mat(CommonTiles.GRAIN, 0xFFFBF7F0);
 
 		for (double u = p.u0(); u < p.u1() - 0.01; u += step) {
-			for (double s = -7.0; s < 7.0; s += step) {
+			for (double s = -8.0; s < 7.0; s += step) {
 				double[] h = {Decks.salt(p.part(), p.v0(), u, s), Decks.salt(p.part(), p.v0(), u, s + step), Decks.salt(p.part(), p.v0(), u + step, s + step), Decks.salt(p.part(), p.v0(), u + step, s)};
 
-				if (h[0] + h[1] + h[2] + h[3] < 0.02 || !Decks.floor(p.part(), p.v0(), u + step / 2, s + step / 2) || Ship.depth(u + step / 2, s + step / 2, p.v0() + 0.3) < Ship.IN - 0.7) {
+				if (h[0] + h[1] + h[2] + h[3] < 0.02 || !Decks.floor(p.part(), p.v0(), Math.floor((u + step / 2) * 2.0) / 2.0 + 0.25, Math.floor((s + step / 2) * 2.0) / 2.0 + 0.25)
+						|| !Decks.sill(p.part(), p.v0(), u + step / 2, s + step / 2) && Ship.depth(u + step / 2, s + step / 2, p.v0() + 0.3) < Ship.IN - 0.7) {
 					continue;
 				}
 
@@ -438,7 +405,7 @@ final class LiningModels {
 				double h = Math.min(tv, (v1 - v0) / 2.0);
 
 				for (int face = 0; face < 2; face++) {
-					double off = face == 0 ? -0.12 : 0.12;
+					double off = face == 0 ? -Decks.WALL : Decks.WALL;
 					paint(k, p.style(), up, a0 + 40.0, (int) Math.floor(v0 + 20.0));
 					quad(k, wall(p, t0, v1, off, foot), wall(p, b0, v0, off, foot), wall(p, b1, v0, off, foot), wall(p, t1, v1, off, foot), tu, tv - h, tu + w, tv, face == 1);
 				}

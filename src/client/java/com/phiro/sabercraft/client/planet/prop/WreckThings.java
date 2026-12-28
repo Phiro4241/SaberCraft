@@ -52,10 +52,10 @@ final class WreckThings {
 		add("wreck_rail", WreckThings::rail);
 		add("wreck_boat", WreckThings::boat);
 		add("wreck_engine", WreckThings::engine);
-		add("wreck_bell", WreckThings::bell);
 		add("wreck_bench", WreckThings::bench);
 		add("wreck_lamp", WreckThings::lamp);
 		add("wreck_transom", WreckThings::transom);
+		add("wreck_glow", WreckThings::glow);
 		PropModels.add("wreck_mark", Kit.of(WreckThings::mark));
 		PropModels.add("wreck_cables", Kit.of(WreckThings::cables));
 	}
@@ -215,6 +215,71 @@ final class WreckThings {
 			if (k.r(i) < 0.72) {
 				k.mat(HomeTiles.KNIT, k.pick(i + 5, Kit.CLOTHS)).at(-0.02, 0.60, -0.62 + i * 0.62, k.r(i + 9, -12, 12)).tube(0.14, 8, false, -0.24, 0, 0, 0.24, 0, 0);
 				k.mat(OutpostsTiles.BELT_WEB).tube(0.146, 8, false, -0.03, 0, 0, 0.03, 0, 0).end();
+			}
+		}
+	}
+
+	/**
+	 * What still glimmers aboard, on its own small cells: 0 a strip in the floor, two long, its arrows pointing to the front; 1 bars beside a door (its middle at the
+	 * foot, seen from the front) and a lamp over it; 2 a lamp on a wall (its back at z = 0); 3 the same with a lit sign under it: up here.
+	 */
+	private static void glow(Kit k) {
+		int amber = 0xFFFFB24A;
+
+		switch (k.v & 3) {
+			case 0 -> {
+				k.mat(CommonTiles.STEEL, 0xFF8E8A80).bev(-0.07, 0.0, -1.0, 0.07, 0.018, 1.0, 0.008);
+				k.bright().mat(CommonTiles.PAINT, amber);
+
+				for (int i = 0; i < 4; i++) {
+					if (k.r(i + 60) < 0.12) {
+						continue;
+					}
+
+					double z = -0.78 + i * 0.5;
+					k.onTop(-0.03, z - 0.14, 0.03, z + 0.10, 0.0205, 0, 0, 0.2, 1);
+					k.quad(Kit.p(-0.055, 0.021, z + 0.10), Kit.p(0.055, 0.021, z + 0.10), Kit.p(0.0, 0.021, z + 0.20), Kit.p(0.0, 0.021, z + 0.20), 0, 0, 0.3, 0.3);
+				}
+
+				k.lit();
+			}
+			case 1 -> {
+				double w = 0.9 + (k.v >> 2 & 15) * 0.1;
+
+				for (int side = -1; side <= 1; side += 2) {
+					k.mat(CommonTiles.STEEL, 0xFF8E8A80).box(side * w - 0.045, 0.25, 0.0, side * w + 0.045, 1.75, 0.035);
+
+					for (int i = 0; i < 5; i++) {
+						boolean dead = k.r(i * 2 + side + 70) < 0.2;
+						(dead ? k.lit() : k.bright()).mat(CommonTiles.PAINT, dead ? 0xFF5E5246 : amber).box(side * w - 0.025, 0.32 + i * 0.28, 0.03, side * w + 0.025, 0.52 + i * 0.28, 0.045);
+					}
+
+					k.lit();
+				}
+			}
+			default -> {
+				k.mat(CommonTiles.PAINT, 0xFFC9BFA8).box(-0.16, -0.10, 0.0, 0.16, 0.10, 0.05);
+				k.bright().mat(CommonTiles.PAINT, amber).bev(-0.11, -0.055, 0.05, 0.11, 0.055, 0.12, 0.03).lit();
+				k.mat(CommonTiles.STEEL, 0xFF8E8A80);
+
+				for (int i = -1; i <= 1; i++) {
+					k.tube(0.008, 4, false, i * 0.07, -0.08, 0.05, i * 0.07, -0.06, 0.135, i * 0.07, 0.06, 0.135, i * 0.07, 0.08, 0.05);
+				}
+
+				if ((k.v & 3) == 3) {
+					// Somebody who climbs, and the way: up.
+					k.mat(CommonTiles.PAINT, 0xFF2F5A58).box(-0.24, -0.66, 0.0, 0.24, -0.18, 0.03);
+					k.bright().mat(CommonTiles.PAINT, 0xFFBFF4E6);
+					k.box(-0.17, -0.62, 0.03, -0.145, -0.22, 0.036).box(0.0, -0.62, 0.03, 0.025, -0.22, 0.036);
+
+					for (int i = 0; i < 5; i++) {
+						k.box(-0.15, -0.58 + i * 0.08, 0.03, 0.005, -0.56 + i * 0.08, 0.036);
+					}
+
+					k.box(0.115, -0.60, 0.03, 0.145, -0.36, 0.036);
+					k.quad(Kit.p(0.13, -0.24, 0.037), Kit.p(0.065, -0.37, 0.037), Kit.p(0.195, -0.37, 0.037), Kit.p(0.195, -0.37, 0.037), 0, 0, 0.3, 0.3);
+					k.lit();
+				}
 			}
 		}
 	}
@@ -520,10 +585,9 @@ final class WreckThings {
 		k.mat(CommonTiles.PIPE, 0xFF9AAEB0).tube(0.11, 7, false, -1.75, 2.8, 0.4, -1.75, 3.5, 0.4, 0.0, 3.7, 0.4, 0.0, 2.8, 0.4);
 	}
 
-	/** An engine's bell at the stern, looking aft (-z), its throat at the foot; odd: the small one. */
+	/** An engine's bell at the stern, looking aft (-z), its throat at the foot. */
 	private static void bell(Kit k) {
-		double s = k.v % 3 == 2 ? 0.72 : 1.0;
-		k.at(0, 0, 0, 0, -90, 0).size(s);
+		k.at(0, 0, 0, 0, -90, 0);
 		k.mat(HarbourTiles.HEAT_METAL, 0xFFD8CCC0).lathe(18, 1.15, -0.3, 1.05, 0.0, 1.10, 0.4, 1.45, 1.1, 1.75, 1.75, 1.92, 2.3);
 		k.mat(CommonTiles.STEEL, 0xFFC4BCB0).lathe(18, 1.92, 2.3, 2.0, 2.34, 1.96, 2.42, 1.84, 2.36);
 		k.mat(HarbourTiles.SOOTY, 0xFF6A6260).lathe(18, 1.84, 2.36, 1.66, 1.75, 1.36, 1.1, 1.0, 0.4, 0.0, 0.3);
@@ -555,8 +619,8 @@ final class WreckThings {
 				k.mat(CommonTiles.RUST, 0xFFD8C8B8);
 				Vector3f r0 = Kit.p(high0[0], high0[1] - foot, u - 78.9);
 				Vector3f r1 = Kit.p(low0[0], low0[1] - foot, u - 78.9);
-				Vector3f r2 = Kit.p(low[0], low[1] - foot, u - 79.62);
-				Vector3f r3 = Kit.p(high[0], high[1] - foot, u - 79.62);
+				Vector3f r2 = Kit.p(low[0], low[1] - foot, u - Ship.TRANSOM1);
+				Vector3f r3 = Kit.p(high[0], high[1] - foot, u - Ship.TRANSOM1);
 
 				if (side > 0) {
 					k.quad(r0, r1, r2, r3, 0, 0, 0.7, 1);
@@ -572,8 +636,7 @@ final class WreckThings {
 					for (int e = 0; e < 4; e++) {
 						double t = e < 2 ? a : b;
 						double[] at = e == 0 || e == 3 ? high : low;
-						double bulge = 0.75 * (1.0 - t * t) * Math.clamp((at[1] + 6.0) / 5.0, 0.0, 1.0) * Math.clamp((Ship.high(79.5) - at[1]) / 5.0, 0.0, 1.0);
-						q[e] = Kit.p(at[0] * t, at[1] - foot, u - 79.62 - bulge);
+						q[e] = Kit.p(at[0] * t, at[1] - foot, u - Ship.TRANSOM1 - Ship.bulge(t, at[1]));
 					}
 
 					float chance = com.phiro.sabercraft.planet.Noise.hash(i / 2, row / 2, side, 347);
@@ -590,18 +653,9 @@ final class WreckThings {
 			}
 		}
 
-		for (int i = -1; i <= 1; i++) {
-			double r = i == 0 ? 1.7 : 1.25;
-			k.at(i * 3.9, (i == 0 ? 1.6 : 0.4) - foot, u - 79.9, 0, -90, 0);
-			k.mat(HarbourTiles.HEAT_METAL).lathe(18, r * 1.12, -0.2, r * 1.15, 0.35, r, 0.8, r * 1.02, 1.5, r * 0.94, 1.55, r * 0.8, 0.9);
-			k.mat(CommonTiles.RUST, 0xFF6A5A50).lathe(18, r * 0.8, 0.9, r * 0.34, 0.6, r * 0.3, 1.0, 0, 1.15);
-			k.mat(CommonTiles.IRON, 0xFF4A4644);
-
-			for (int j = 0; j < 8; j++) {
-				double a = j * Math.PI / 4;
-				k.beam(Math.cos(a) * r * 0.3, 0.86, Math.sin(a) * r * 0.3, Math.cos(a) * r * 0.86, 0.96, Math.sin(a) * r * 0.86, 0.06, 0.18);
-			}
-
+		for (double[] bell : Ship.BELLS) {
+			k.at(bell[0], bell[1] - foot, u - 79.75).size(bell[2] / 1.92);
+			bell(k);
 			k.end();
 		}
 	}

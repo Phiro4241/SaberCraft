@@ -25,9 +25,6 @@ public final class Ship {
 	public static final int FRAMES = 6;
 	public static final double FRAME_FIRST = 31.0;
 	public static final double FRAME_EVERY = 4.4;
-	/** Windows of the great cabin and of the upper walk: every {@code WINDOW_EVERY} blocks, one block wide. */
-	public static final int WINDOW_ROW = 14;
-	public static final int WINDOW_ROW_UP = 18;
 
 	/** A part of it: from where to where, where its first point's axis is, the way it runs (degrees, 0 east, 90 south), what it lost of its level. */
 	public static final class Part {
@@ -90,9 +87,9 @@ public final class Ship {
 	}
 
 	/** The bow with the bridge and the great cabin; the open frames in the middle; the stern with the hold and the engines. */
-	public static final Part BOW = new Part(0, 0.0, 27.5, 360.6, 55.2, 565.2, 8.0, 4.0, 8.0);
+	public static final Part BOW = new Part(0, 0.0, 28.5, 360.6, 55.2, 565.2, 0.0, 3.0, 6.0);
 	public static final Part NAVE = new Part(1, 29.5, 54.5, 394.6, 56.6, 555.4, 47.0, 1.0, -6.0);
-	public static final Part STERN = new Part(2, 55.0, 79.5, 423.4, 57.8, 574.6, -7.0, -2.0, -9.0);
+	public static final Part STERN = new Part(2, 55.0, 79.5, 423.4, 57.8, 574.6, 0.0, -2.0, -6.0);
 	private static final Part[] PARTS = {BOW, NAVE, STERN};
 
 	/** The section's points at full size: side, height. */
@@ -187,6 +184,11 @@ public final class Ship {
 
 	/** How deep a point lies inside the skin (blocks; negative: outside). */
 	public static double depth(double u, double s, double v) {
+		return depth(u, s, v, new double[1]);
+	}
+
+	/** The same; {@code row} gets the row of the skin it lies behind. */
+	static double depth(double u, double s, double v, double[] row) {
 		double a = Math.abs(s);
 		double best = Double.MAX_VALUE;
 		double tw = taper(u, 0);
@@ -199,11 +201,17 @@ public final class Ship {
 			double es = SECTION[j + 1][0] * tw - as;
 			double ev = SECTION[j + 1][1] * (SECTION[j + 1][1] < 0.0 ? td : th) - av;
 			double t = Noise.clamp(((a - as) * es + (v - av) * ev) / Math.max(1.0E-9, es * es + ev * ev), 0.0, 1.0);
-			best = Math.min(best, Math.hypot(a - as - es * t, v - av - ev * t));
+			double ds = a - as - es * t;
+			double dv = v - av - ev * t;
+			double d = ds * ds + dv * dv;
+
+			if (d < best) {
+				best = d;
+				row[0] = j + t;
+			}
 		}
 
-		double slope = u < 11.0 ? W * (taper(u + 0.5, 0) - taper(u - 0.5, 0)) : 0.0;
-		best /= Math.sqrt(1.0 + slope * slope * 0.6);
+		best = Math.sqrt(best) / slant(u);
 		return v > -DEEP * td && v < HIGH * th && a < wide(u, v) ? best : -best;
 	}
 
@@ -224,10 +232,34 @@ public final class Ship {
 		return Math.sqrt(1.0 + slope * slope * 0.6);
 	}
 
-	/** A point of the lining (side, height). */
+	/** A point of the lining (side, height). Where its two sides meet under the ridge or over the keel it ends: all rows beyond lie in that point. */
 	public static double[] lining(double u, double row, int side, double in) {
 		double[] q = skin(u, row, 1, -in * slant(u));
-		return new double[] {Math.max(0.0, q[0]) * side, q[1]};
+
+		if (q[0] >= 0.0) {
+			return new double[] {q[0] * side, q[1]};
+		}
+
+		double beyond = row;
+		double before = row;
+		double step = row > ROWS / 2.0 ? -0.5 : 0.5;
+
+		while (before > 0.0 && before < ROWS + 0.01 && skin(u, before, 1, -in * slant(u))[0] < 0.0) {
+			beyond = before;
+			before += step;
+		}
+
+		for (int i = 0; i < 12; i++) {
+			double middle = (before + beyond) / 2.0;
+
+			if (skin(u, middle, 1, -in * slant(u))[0] < 0.0) {
+				beyond = middle;
+			} else {
+				before = middle;
+			}
+		}
+
+		return new double[] {0.0, skin(u, before, 1, -in * slant(u))[1]};
 	}
 
 	/** Half the width of a room at a height: where a point lies so deep inside. */
@@ -263,6 +295,32 @@ public final class Ship {
 
 	/** Behind the stern's end: along, to the side, height: the foot of the prop that closes it. */
 	public static final double[] TRANSOM = {82.4, 0.0, -1.0};
+	/** From here on the stern is closed: plates that bulge out a little, and the bells of the dead engines (side, height, radius). */
+	static final double TRANSOM0 = 78.4;
+	public static final double TRANSOM1 = 79.62;
+	public static final double[][] BELLS = {{-3.9, 0.4, 1.25}, {0.0, 1.6, 1.7}, {3.9, 0.4, 1.25}};
+
+	/** How far the stern's end stands out at a point of it: {@code t} 0 in the middle, 1 at the rim. */
+	public static double bulge(double t, double v) {
+		return 0.75 * (1.0 - t * t) * Math.clamp((v + 6.0) / 5.0, 0.0, 1.0) * Math.clamp((high(79.5) - v) / 5.0, 0.0, 1.0);
+	}
+
+	/** Whether a point lies in the stern's end or in one of its bells. */
+	static boolean stern(double u, double s, double v) {
+		double wide = v > -DEEP && v < HIGH ? wide(Math.min(u, 79.5), v) : 0.0;
+
+		if (Math.abs(s) < wide && u < TRANSOM1 + bulge(Math.abs(s) / wide, v)) {
+			return true;
+		}
+
+		for (double[] bell : BELLS) {
+			if (u < 81.45 && Math.hypot(s - bell[0], v - bell[1]) < bell[2] * 1.06) {
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	/** Where such a picture's prop stands: outside before it. */
 	public static Vec3 markFoot(Part p, int index, int side) {
@@ -275,20 +333,15 @@ public final class Ship {
 		return 1.6 * Math.sin(s * 0.9 + v * 0.7) + 1.1 * Math.sin(v * 1.7 - s * 0.6) + 0.5 * Math.sin(s * 2.9 + v * 2.3);
 	}
 
-	/** How far a point lies inside a gap (blocks; negative: how far beside one): torn ends, holes, great doors. */
+	/** How far a point lies inside a gap (blocks; negative: how far beside one): torn ends, holes. The doors: {@link #door}. */
 	public static double gap(Part part, double u, double s, double v) {
 		double most = -99.0;
 
 		if (part == BOW) {
 			// (The roof reaches further than the floor.)
-			most = u - (25.8 + wild(s, v) * 0.7 + Math.max(0.0, v) * 0.14);
-
-			if (s < 0.0) {
-				most = Math.max(most, door(u, v, 9.0, 11.8, MAIN - 0.1, MAIN + 2.7));
-			}
+			most = u - (26.7 + wild(s, v) * 0.36 + Math.max(0.0, v) * 0.10);
 		} else if (part == STERN) {
-			most = 56.9 - wild(s, v) * 0.7 - Math.max(0.0, v - 3.0) * 0.12 - u;
-			most = Math.max(most, door(u, v, BAY0 + 1.0, BAY1 - 0.8, -9.0, s < 0.0 ? 3.0 : 2.4 + 0.4 * Math.sin(u * 2.2)));
+			most = 56.7 - wild(s, v) * 0.36 - Math.max(0.0, v - 3.0) * 0.12 - u;
 		}
 
 		for (double[] h : HOLES) {
@@ -304,27 +357,48 @@ public final class Ship {
 		return most;
 	}
 
-	private static double door(double u, double v, double u0, double u1, double v0, double v1) {
-		return Math.min(Math.min(u - u0, u1 - u), Math.min(v - v0, v1 - v));
-	}
-
 	/** The hold in the stern: open from side to side, from the salt to the roof. */
 	public static final double BAY0 = 62.4;
 	public static final double BAY1 = 70.8;
+	/** The passengers' door on the port side: along, and the rows its opening takes (the hull leans in: inside it ends lower than outside). */
+	public static final double DOOR0 = 9.0;
+	public static final double DOOR1 = 12.0;
+	private static final int DOOR_LOW = 23;
+	private static final int DOOR_HIGH = 34;
+	private static final int BAY_HIGH = 32;
 
-	/** Whether the skin has a window at a piece (one block along, one row). */
-	public static boolean window(Part part, int u, int row) {
-		if (part == BOW) {
-			return (row == WINDOW_ROW && u >= 13 && u <= 24 && u % 2 == 1) || (row == WINDOW_ROW_UP && u >= 15 && u <= 23 && u % 4 == 3);
-		}
-
-		return part == STERN && row == WINDOW_ROW && (u == 58 || u == 60 || u == 71 || u == 73);
+	/** Whether a piece of the {@link Hull} belongs to an opening that was built so. */
+	static boolean door(Part part, int side, int i, int j) {
+		return part == BOW ? side < 0 && i >= DOOR0 * 2.0 && i < DOOR1 * 2.0 && j >= DOOR_LOW && j < DOOR_HIGH
+				: part == STERN && i >= Math.ceil(BAY0 * 2.0 + 1.0) && i < Math.floor(BAY1 * 2.0 - 1.0) && j < BAY_HIGH;
 	}
 
-	/** Whether a piece belongs to the bridge's glass. */
+	/** Whether a piece lies beside such an opening: its edge is straight. */
+	static boolean neat(Part part, int side, int i, int j) {
+		return door(part, side, i + 1, j) || door(part, side, i - 1, j) || door(part, side, i, j + 1) || door(part, side, i, j - 1);
+	}
+
+	/** Whether a piece of the {@link Hull} is glass: the windows of the great cabin, of the galley, of the room of the engines; the bridge's great panes. */
+	static boolean glass(Part part, int i, int j) {
+		int u = Math.floorDiv(i, 2);
+
+		if (part == BOW) {
+			return canopy(part, u, j / 2) || j >= 26 && j < 30 && u >= 13 && u <= 24 && u % 2 == 1 || j >= 37 && j < 39 && u >= 15 && u <= 23 && u % 4 == 3;
+		}
+
+		return part == STERN && j >= 26 && j < 30 && (u == 58 || u == 60 || u == 73);
+	}
+
+	/** Whether a piece (a block along, a row) belongs to the bridge's glass. */
 	public static boolean canopy(Part part, int u, int row) {
 		return part == BOW && u >= 2 && u <= 6 && row >= 13 && row <= 16 + (u >= 4 ? 1 : 0);
 	}
+
+	/** So deep behind the skin sit the panes of the windows. */
+	public static final double PANE = 0.12;
+	/** How deep a girder of the middle part is, and half how wide. */
+	public static final double GIRDER_DEEP = 0.95;
+	public static final double GIRDER_HALF = 0.26;
 
 	/** Where a frame of the middle part stands. */
 	public static double frame(int i) {
@@ -352,12 +426,12 @@ public final class Ship {
 	}
 
 	private static int pieceCount(Part p) {
-		return (int) Math.ceil((p.u1 - Math.floor(p.u0)) / PIECE);
+		return (int) Math.ceil((p.u1 - pieceFrom(p, 0)) / PIECE);
 	}
 
 	/** Where along the ship a piece begins; its rows, its side. */
 	public static int pieceFrom(Part p, int piece) {
-		return (int) Math.floor(p.u0) + piece / 6 * PIECE;
+		return (p == BOW ? -1 : (int) Math.floor(p.u0)) + piece / 6 * PIECE;
 	}
 
 	/** The foot of a piece: outside before it, a little lower than its lowest edge (null: nothing left of it). */

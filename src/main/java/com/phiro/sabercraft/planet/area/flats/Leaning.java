@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -63,7 +64,17 @@ public final class Leaning {
 	/** Puts a thing aboard: along, to the side, over a floor; {@code look}: 0 to the nose, 90 to starboard, 180 to the stern, -90 to port. */
 	public static boolean aboard(Canvas c, Ship.Part part, String id, double u, double s, double v, double look, int variant) {
 		Vec3 at = part.at(u, s, v);
-		return c.prop("wreck_thing", at.x, at.y, at.z, 0, code(part.index, look, id, variant));
+
+		if (!c.prop("wreck_thing", at.x, at.y, at.z, 0, code(part.index, look, id, variant))) {
+			return false;
+		}
+
+		OsmaraMap.Prop prop = c.props().getLast();
+		firm(c, prop, new Matrix4f().translate((float) prop.x(), (float) prop.y(), (float) prop.z())
+				.mul(new Matrix4f(new Vector4f(part.side.toVector3f(), 0.0F), new Vector4f(part.up.toVector3f(), 0.0F), new Vector4f(part.along.scale(-1.0).toVector3f(), 0.0F),
+						new Vector4f(0.0F, 0.0F, 0.0F, 1.0F)))
+				.rotateY((float) Math.toRadians(-yaw(prop.variant()))));
+		return true;
 	}
 
 	/** How deep a thing is sunk into the ground (its foot stands on it, so that it gets the light up there): blocks in eighths, 0 to 3.8. */
@@ -86,8 +97,14 @@ public final class Leaning {
 		int tilt = tilt(prop.variant()) - 3;
 		Matrix4f there = new Matrix4f().translate((float) prop.x(), (float) prop.y(), (float) prop.z()).rotateY((float) Math.toRadians(-prop.yaw()))
 				.rotateX((float) Math.toRadians((tilt / 7 - 3) * 10)).rotateZ((float) Math.toRadians((tilt % 7 - 3) * 10)).translate(0.0F, (float) -sunk(prop.variant()), 0.0F);
+		firm(c, prop, there);
+		return true;
+	}
+
+	/** Makes the boxes of the upright thing solid where it leans. */
+	private static void firm(Canvas c, OsmaraMap.Prop prop, Matrix4f there) {
 		Matrix4f back = there.invert(new Matrix4f());
-		PropType type = PropType.of(id);
+		PropType type = PropType.of(thing(prop.variant()));
 		Cast cast = new Cast();
 
 		for (AABB box : type.solid(new OsmaraMap.Prop(type, 0.0, 0.0, 0.0, 0.0F, variant(prop.variant()), 0L, null))) {
@@ -101,6 +118,5 @@ public final class Leaning {
 		}
 
 		cast.into(c);
-		return true;
 	}
 }

@@ -6,6 +6,8 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.area.flats.Ship.Part;
 
+import static com.phiro.sabercraft.planet.area.flats.Ship.BAY0;
+import static com.phiro.sabercraft.planet.area.flats.Ship.BAY1;
 import static com.phiro.sabercraft.planet.area.flats.Ship.BOW;
 import static com.phiro.sabercraft.planet.area.flats.Ship.MAIN;
 import static com.phiro.sabercraft.planet.area.flats.Ship.NAVE;
@@ -27,6 +29,7 @@ final class WreckRooms {
 		hold(c);
 		engines(c);
 		outside(c);
+		glows(c);
 		marks(c);
 	}
 
@@ -39,13 +42,16 @@ final class WreckRooms {
 		}
 	}
 
-	/** Makes a box solid, in the ship's axes, roughly. */
+	/** Makes a box solid, in the ship's axes: in columns a quarter of a block wide, each as high as the ship's floor lies there. */
 	private static void solid(Canvas c, Part p, double u0, double u1, double s0, double s1, double v0, double v1) {
-		for (double u = u0 + 0.2; u < u1; u += 0.4) {
-			for (double s = s0 + 0.2; s < s1; s += 0.4) {
-				Vec3 a = p.at(u, s, v0);
-				Vec3 b = p.at(u, s, v1);
-				c.solid(new AABB(a.x - 0.2, a.y, a.z - 0.2, a.x + 0.2, b.y, a.z + 0.2));
+		int nu = (int) Math.ceil((u1 - u0) / 0.5);
+		int ns = (int) Math.ceil((s1 - s0) / 0.5);
+
+		for (int i = 0; i < nu; i++) {
+			for (int k = 0; k < ns; k++) {
+				Vec3 a = p.at(u0 + (u1 - u0) * i / nu, s0 + (s1 - s0) * k / ns, v0);
+				Vec3 b = p.at(u0 + (u1 - u0) * (i + 1) / nu, s0 + (s1 - s0) * (k + 1) / ns, v1);
+				c.solid(new AABB(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z), Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z)));
 			}
 		}
 	}
@@ -83,7 +89,7 @@ final class WreckRooms {
 	/** Salt crystals grew where the salt came in; they keep a little light, so that nobody is quite in the dark here. */
 	private static void crystals(Canvas c) {
 		double[][] bow = {{12.8, -5.1, 1}, {16.2, -5.6, 0}, {20.6, -5.4, 2}, {23.6, -4.6, 1}, {21.6, 5.5, 0}, {17.4, 0.6, 2}, {10.6, -5.2, 1}, {8.9, -4.6, 0}};
-		double[][] stern = {{58.0, 5.2, 1}, {59.4, 5.5, 2}, {61.8, 5.2, 0}, {58.4, 1.8, 1}, {64.6, 5.0, 2}, {68.6, 4.6, 0}};
+		double[][] stern = {{58.0, 5.2, 1}, {59.4, 5.5, 2}, {61.8, 5.2, 0}, {58.4, 1.8, 1}};
 		double[][] upper = {{14.8, -3.2, 1}, {19.6, -3.1, 0}, {24.0, -2.9, 2}};
 		grow(c, BOW, MAIN, bow);
 		grow(c, STERN, MAIN, stern);
@@ -107,7 +113,8 @@ final class WreckRooms {
 				double u = 13.9 + i * 1.5;
 				double s = side == 0 ? -2.3 : 2.3;
 				put(c, BOW, "wreck_seats", u, s, MAIN, 0, i * 2 + side);
-				solid(c, BOW, u - 0.3, u + 0.4, s - 0.6, s + 0.6, MAIN, MAIN + 0.45);
+				solid(c, BOW, u - 0.28, u + 0.24, s - 0.62, s + 0.62, MAIN, MAIN + 0.46);
+				solid(c, BOW, u + 0.24, u + 0.42, s - 0.62, s + 0.62, MAIN, MAIN + 1.1);
 			}
 		}
 
@@ -123,11 +130,11 @@ final class WreckRooms {
 		});
 		put(c, BOW, "wreck_sheet", 12.27, -2.1, MAIN + 1.55, 0, 0);
 		put(c, BOW, "wreck_sheet", 24.27, 3.3, MAIN + 0.8, 0, 1);
-		put(c, BOW, "wreck_sheet", 24.27, -3.2, MAIN + 1.3, 0, 2);
+		put(c, BOW, "wreck_sheet", 24.27, 0.6, MAIN + 1.3, 0, 2);
 		put(c, BOW, "wreck_lamp", 14.4, 0.0, Decks.CEILING, 0, 0);
 		put(c, BOW, "wreck_lamp", 21.4, 0.0, Decks.CEILING, 0, 0);
 		put(c, BOW, "wreck_lamp", 10.0, -1.6, Decks.CEILING, 0, 0);
-		put(c, BOW, "wreck_ladder", 25.05, -3.6, MAIN, 0, 0);
+		put(c, BOW, "wreck_ladder", Decks.AFT + 0.24, Decks.LADDER, MAIN, 0, 0);
 		thing(c, BOW, "toy_blocks", 16.2, 0.5, MAIN, 30, 1);
 		thing(c, BOW, "basket", 12.9, 3.6, MAIN, 100, 2);
 		thing(c, BOW, "crate_open", 12.9, -4.2, MAIN + 0.1, 60, 4);
@@ -163,8 +170,8 @@ final class WreckRooms {
 		thing(c, BOW, "sacks", 12.4, -1.6, UPPER, 90, 1);
 		thing(c, BOW, "bedroll", 11.4, -2.1, UPPER, 5, 1);
 		thing(c, BOW, "lantern_off", 9.9, -0.2, UPPER, 0, 2);
-		thing(c, BOW, "crate_metal", 14.3, -0.4, UPPER, 20, 1);
-		thing(c, BOW, "crate_small", 14.2, 0.5, UPPER, 100, 0);
+		thing(c, BOW, "crate_metal", 14.5, -1.5, UPPER, 20, 1);
+		thing(c, BOW, "crate_small", 14.2, 1.65, UPPER, 100, 0);
 		thing(c, BOW, "barrel_lying", 22.6, -2.2, UPPER, 30, 1);
 		thing(c, BOW, "rope_coil", 20.4, 2.0, UPPER, 0, 1);
 		thing(c, BOW, "bucket", 15.8, 1.8, UPPER, 0, 1);
@@ -205,7 +212,6 @@ final class WreckRooms {
 	private static void hold(Canvas c) {
 		put(c, STERN, "wreck_rail", 68.7, -3.95, MAIN, 0, 1);
 		solid(c, STERN, 66.8, 70.2, -4.05, -3.85, MAIN, MAIN + 1.0);
-		c.prop("crate_stack", 426.5, c.ground(426.5, 579.5, 56), 579.5, 20, 1);
 	}
 
 	private static void engines(Canvas c) {
@@ -232,12 +238,57 @@ final class WreckRooms {
 		}
 	}
 
+	/** The ship's own small lights: they show the way in, through the rooms and up, as they were meant to. */
+	private static void glows(Canvas c) {
+		// From the door across the vestibule, down the aisle to the ladder.
+		strip(c, BOW, 10.5, -3.4, 3, 1);
+		strip(c, BOW, 13.6, 1.35, 2, 2);
+		strip(c, BOW, 15.8, 1.35, 2, 3);
+		strip(c, BOW, 18.0, 1.35, 2, 4);
+		strip(c, BOW, 20.2, 1.35, 2, 5);
+		strip(c, BOW, 22.4, 1.35, 2, 6);
+		strip(c, BOW, 25.4, 1.7, 3, 7);
+		put(c, BOW, "wreck_glow", 12.27, 0.0, MAIN, 0, 1 + 4 * 4);
+		put(c, BOW, "wreck_glow", Decks.AFT - 0.13, -1.75, MAIN, 0, 1 + 4 * 4);
+		put(c, BOW, "wreck_glow", Decks.AFT + 0.13, 1.25, MAIN + 2.1, 2, 3);
+		put(c, BOW, "wreck_glow", 13.53, 1.35, UPPER + 1.0, 2, 2);
+		put(c, BOW, "wreck_glow", 7.73, 0.0, UPPER + 2.0, 2, 2);
+		shine(c, BOW, 10.5, -1.0, MAIN + 2.2, 9);
+		shine(c, BOW, 18.6, 1.0, MAIN + 2.4, 7);
+		shine(c, BOW, 25.2, 1.4, MAIN + 2.0, 9);
+		shine(c, BOW, 21.0, 0.5, UPPER + 1.4, 8);
+		shine(c, BOW, 14.2, 0.5, UPPER + 1.2, 9);
+		shine(c, BOW, 9.4, 0.0, UPPER + 1.2, 10);
+		// The galley, the way to the core.
+		strip(c, STERN, 60.6, -4.2, 2, 8);
+		put(c, STERN, "wreck_glow", BAY0 - 0.13, -1.0, MAIN + 1.9, 0, 2);
+		put(c, STERN, "wreck_glow", BAY0 + 0.13, -2.9, MAIN + 1.9, 2, 2);
+		put(c, STERN, "wreck_glow", BAY1 - 0.13, -3.3, MAIN + 1.9, 0, 2);
+		put(c, STERN, "wreck_glow", BAY0 + 0.13, 3.4, -2.6, 2, 3);
+		put(c, STERN, "wreck_glow", 73.77, -2.9, MAIN + 1.9, 0, 2);
+		put(c, STERN, "wreck_glow", 77.77, -3.6, MAIN + 1.9, 0, 2);
+		shine(c, STERN, 61.4, -1.0, MAIN + 1.6, 9);
+		shine(c, STERN, 63.4, -2.6, MAIN + 1.4, 9);
+		shine(c, STERN, 63.4, 3.0, -2.6, 9);
+		shine(c, STERN, 69.8, -3.0, MAIN + 1.6, 8);
+		shine(c, STERN, 73.2, -2.9, MAIN + 1.8, 9);
+		shine(c, STERN, 76.8, -3.8, MAIN + 1.6, 9);
+	}
+
+	/** A strip in the floor, unless salt lies on it; {@code quarters}: where its arrows point (0: to the nose). */
+	private static void strip(Canvas c, Part p, double u, double s, int quarters, int number) {
+		if (Decks.salt(p, MAIN, u, s) < 0.05) {
+			put(c, p, "wreck_glow", u, s, MAIN + 0.004, quarters, number * 4);
+		}
+	}
+
+	private static void shine(Canvas c, Part p, double u, double s, double v, int level) {
+		Vec3 at = p.at(u, s, v);
+		com.phiro.sabercraft.planet.Building.light(c, at.x, at.y, at.z, level);
+	}
+
 	/** What is on the skin outside. */
 	private static void outside(Canvas c) {
-		for (int i = 0; i < 3; i++) {
-			put(c, STERN, "wreck_bell", 79.6, i == 0 ? -3.0 : i == 1 ? 3.0 : 0.0, i == 2 ? 4.4 : -1.0, 0, i);
-		}
-
 		Vec3 end = STERN.at(Ship.TRANSOM[0], Ship.TRANSOM[1], Ship.TRANSOM[2]);
 		c.prop("wreck_transom", end.x, end.y, end.z, 0, STERN.index);
 
@@ -271,9 +322,10 @@ final class WreckRooms {
 		mark(c, "wreck.seats", BOW, 13.6, -0.2, MAIN, 180);
 		mark(c, "wreck.boat", BOW, 22.6, 4.6, MAIN, 90);
 		mark(c, "wreck.belt", BOW, 21.6, -0.2, MAIN, -90);
-		mark(c, "wreck.torn", BOW, 25.3, 0.4, MAIN, 180);
-		mark(c, "wreck.upper", BOW, 20.6, 1.2, UPPER, 0);
-		mark(c, "wreck.luggage", BOW, 10.6, 0.3, UPPER, 0);
+		mark(c, "wreck.torn", BOW, 25.6, -1.7, MAIN, 180);
+		mark(c, "wreck.ladder", BOW, Decks.AFT + 0.9, Decks.LADDER, MAIN, 0);
+		mark(c, "wreck.upper", BOW, 21.6, 0.5, UPPER, 0);
+		mark(c, "wreck.luggage", BOW, 10.6, 0.1, UPPER, 0);
 		mark(c, "wreck.list", BOW, 11.0, -2.1, MAIN, 180);
 		mark(c, "wreck.nave", NAVE, 42.0, 0.0, -4.0, 180);
 		mark(c, "wreck.hold", STERN, 66.4, 0.0, -4.0, 180);
@@ -287,7 +339,7 @@ final class WreckRooms {
 		c.mark("wreck.ridge.back", 332.5, c.ground(332.5, 594.5, 68), 594.5, 30);
 		c.mark("travel.wreck", 384.5, c.ground(384.5, 541.5), 541.5, -20);
 		c.zone("area.wreck", 352, 48, 544, 458, 74, 594, false);
-		c.zone("in.wreck", 363, 53, 560, 386, 66, 575, true);
-		c.zone("in.wreck", 425, 53, 565, 448, 66, 582, true);
+		c.zone("in.wreck", 362, 53, 559.4, 386.6, 66, 571.0, true);
+		c.zone("in.wreck", 426, 53, 568.8, 447.5, 66, 580.4, true);
 	}
 }

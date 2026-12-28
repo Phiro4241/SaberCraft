@@ -21,8 +21,12 @@ import static com.phiro.sabercraft.planet.area.flats.Ship.UPPER;
  * the builder ({@link Wreck}) makes them solid, the client ({@code LiningModels}) draws them, one prop {@code wreck_panel} each (variant = its number here).
  */
 public final class Decks {
+	/** So thick is a floor. */
+	public static final double THICK = 0.34;
+	/** Half the thickness of a bulkhead. */
+	public static final double WALL = 0.12;
 	/** The ceiling of the main deck: the underside of the upper one. */
-	public static final double CEILING = UPPER - 0.34;
+	public static final double CEILING = UPPER - THICK;
 
 	public enum Kind {
 		SIDE, FLOOR, WALL, SALT
@@ -51,18 +55,33 @@ public final class Decks {
 		public boolean across() {
 			return this.kind == Kind.WALL && this.u0 == this.u1;
 		}
+
+		/** The threshold in the hull's door: it lies in the hull itself. */
+		public boolean sill() {
+			return this.kind == Kind.FLOOR && this.s1 <= SILL;
+		}
 	}
+
+	/** Up to here the threshold of the hull's door reaches in: there the vestibule's floor goes on. */
+	private static final double SILL = -4.9;
+	/** The bulkhead behind the great cabin; at its back a ladder leads up to the walk under the roof. */
+	public static final double AFT = 24.4;
+	/** Where the ladder stands, to the side. */
+	public static final double LADDER = 0.5;
 
 	public static final List<Panel> PANELS = new ArrayList<>();
 
 	static {
 		// The lining.
 		for (int side = -1; side <= 1; side += 2) {
-			double[] bow = {2.0, 4.8, Ship.BRIDGE, 10, 14, 18, 22, 27};
+			double[] bow = {2.0, 4.8, Ship.BRIDGE, 10, 14, 18, 22, 25, 28.5};
 
 			for (int i = 0; i + 1 < bow.length; i++) {
-				for (double[] rows : new double[][] {{10, 15}, {15, 20}, {20, 26}}) {
-					add(new Panel(Kind.SIDE, BOW, bow[i], bow[i + 1], 0, 0, rows[0], rows[1], side, i < 2 ? Style.BRIDGE : Style.CABIN, List.of()));
+				for (double[] rows : new double[][] {{3, 11}, {11, 15}, {15, 20}, {20, 26}}) {
+					// (Under the floor only where one can look in from the torn end.)
+					if (rows[0] > 3 || bow[i] >= 14) {
+						add(new Panel(Kind.SIDE, BOW, bow[i], bow[i + 1], 0, 0, rows[0], rows[1], side, rows[0] == 3 ? Style.BARE : i < 2 ? Style.BRIDGE : Style.CABIN, List.of()));
+					}
 				}
 			}
 
@@ -80,13 +99,15 @@ public final class Decks {
 		floor(BOW, 2.0, 4.8, MAIN, Style.PLATES);
 		floor(BOW, 4.8, 7.6, MAIN, Style.PLATES);
 
-		for (double u = 7.6; u < 26.0; u += 3.0) {
+		for (double u = 7.6; u < 27.0; u += 3.0) {
 			floor(BOW, u, u + 3.0, MAIN, Style.TILES);
 		}
 
-		for (double u = 7.6; u < 26.0; u += 3.0) {
+		for (double u = 7.6; u < 25.0; u += 3.0) {
 			floor(BOW, u, u + 3.0, UPPER, Style.PLATES);
 		}
+
+		add(new Panel(Kind.FLOOR, BOW, Ship.DOOR0, Ship.DOOR1, -9.0, SILL, MAIN, 0, 0, Style.PLATES, List.of()));
 
 		floor(STERN, 55.4, 58.4, MAIN, Style.TILES);
 		floor(STERN, 58.4, BAY0, MAIN, Style.TILES);
@@ -102,9 +123,9 @@ public final class Decks {
 		across(BOW, 2.05, -3.5, 5.0, Style.BRIDGE);
 		across(BOW, 7.6, MAIN, CEILING, Style.BRIDGE, new Gap(-1.0, 1.0, 0.0, 2.35));
 		across(BOW, 12.4, MAIN, CEILING, Style.CABIN, new Gap(-1.15, 1.15, 0.0, 2.45));
-		across(BOW, 24.4, MAIN, CEILING, Style.CABIN, new Gap(-1.7, 1.7, 0.0, 2.6));
+		across(BOW, AFT, MAIN, CEILING, Style.CABIN, new Gap(-2.9, -0.6, 0.0, 2.6));
 		add(new Panel(Kind.WALL, BOW, 7.6, 12.4, 1.7, 1.7, MAIN, CEILING, 0, Style.CABIN, List.of(new Gap(9.2, 10.7, 0.0, 2.35))));
-		across(BOW, 13.4, UPPER, 9.9, Style.CABIN, new Gap(1.15, 2.35, 0.0, 1.95));
+		across(BOW, 13.4, UPPER, 9.9, Style.CABIN, new Gap(-0.4, 1.0, 0.0, 2.15));
 		across(BOW, 7.6, UPPER, 9.9, Style.CABIN);
 		across(STERN, BAY0, -7.0, MAIN - 0.34, Style.BARE, new Gap(-0.1, 2.1, 0.0, 4.9));
 		across(STERN, BAY0, MAIN - 0.34, CEILING, Style.BARE, new Gap(-9.0, -4.0, 0.34, 2.8));
@@ -121,7 +142,7 @@ public final class Decks {
 
 	static {
 		// The salt that came in.
-		for (double u = 8.0; u < 26.0; u += 3.0) {
+		for (double u = 8.0; u < 27.0; u += 3.0) {
 			add(new Panel(Kind.SALT, BOW, u, u + 3.0, -9, 9, MAIN, 0, 0, Style.PLATES, List.of()));
 		}
 
@@ -167,22 +188,36 @@ public final class Decks {
 		add(new Panel(Kind.WALL, part, u, u, -9.0, 9.0, v0, v1, 0, style, List.of(gaps)));
 	}
 
-	/** Whether a deck has a floor at a place (the hull not asked). */
-	public static boolean floor(Panel p, double u, double s) {
-		return u > p.u0 - 0.001 && u < p.u1 + 0.001 && s >= p.s0 && s <= p.s1 && (p.style == Style.GRATE || floor(p.part, p.v0, u, s));
+	/** Whether a floor is laid at a place: it is torn in pieces half a block wide, and ends behind the lining. */
+	public static boolean laid(Panel p, double u, double s) {
+		return u >= p.u0 && u <= p.u1 && s >= p.s0 && s <= p.s1 && Math.abs(s) <= edge(p, u) && piece(p, u, s);
 	}
 
-	/** The same for a whole deck. */
+	/** Whether a place lies on the threshold in the hull's door. */
+	public static boolean sill(Part part, double floor, double u, double s) {
+		return part == BOW && floor == MAIN && u > Ship.DOOR0 && u < Ship.DOOR1 && s < SILL;
+	}
+
+	/** So far to the sides a floor reaches. */
+	public static double edge(Panel p, double u) {
+		return p.sill() ? Ship.wide(u, p.v0) + 0.1 : Ship.half(u, p.v0, Ship.in((p.u0 + p.u1) / 2.0) - 0.3);
+	}
+
+	/** Whether the piece (half a block each way) a point lies on is left of a floor. */
+	public static boolean piece(Panel p, double u, double s) {
+		return p.style == Style.GRATE || p.sill() || floor(p.part, p.v0, Math.floor(u * 2.0) / 2.0 + 0.25, Math.floor(s * 2.0) / 2.0 + 0.25);
+	}
+
+	/** Whether a deck has a floor at a place (the hull not asked). */
 	public static boolean floor(Part part, double v, double u, double s) {
 		if (part == BOW) {
-			double torn = u - (25.3 + 0.8 * Math.sin(s * 1.3 + v) + 0.5 * Math.sin(s * 2.9));
-
-			if (torn > 0.0) {
-				return false;
+			if (v == UPPER) {
+				// (Before the ladder it ends straight.)
+				double ragged = Math.min(1.0, Math.max(0.0, Math.abs(s - LADDER) - 0.8) / 0.8);
+				return u < 24.5 + ragged * (0.5 + 0.6 * Math.sin(s * 1.9)) && Math.hypot(u - 17.4, s + 2.3) > 1.6 + 0.3 * Math.sin(Math.atan2(s + 2.3, u - 17.4) * 5.0);
 			}
 
-			// The light well over the great cabin.
-			return v != UPPER || Math.hypot(u - 17.4, s + 1.2) > 1.9 + 0.35 * Math.sin(Math.atan2(s + 1.2, u - 17.4) * 5.0);
+			return u < 26.6 + 0.6 * Math.sin(s * 1.3 + v) + 0.4 * Math.sin(s * 2.9);
 		}
 
 		if (u < 57.6 + 0.7 * Math.sin(s * 1.1 + v) && v == MAIN || u < 57.2 + 0.6 * Math.sin(s * 1.4)) {
@@ -192,20 +227,7 @@ public final class Decks {
 		return u < 74.8 || Math.abs(s) > 3.2;
 	}
 
-	/** Whether the lining is open at a piece of it (a block long, a row high): windows, holes, doors, torn ends. */
-	public static boolean open(Part part, double u, double row, int side) {
-		int i = (int) Math.floor(u);
-		int r = (int) Math.floor(row);
-
-		if (Ship.window(part, i, r) || Ship.canopy(part, i, r)) {
-			return true;
-		}
-
-		double[] q = Ship.skin(u, row, side, -0.6);
-		return Ship.gap(part, u, q[0], q[1]) > -0.25;
-	}
-
-	/** The height of a wall's gap there, or null: closed. */
+	/** Whether a wall is open there. */
 	public static boolean passage(Panel p, double along, double v) {
 		for (Gap gap : p.gaps) {
 			if (along > gap.from && along < gap.to && v > p.v0 + gap.sill && v < p.v0 + gap.top) {
