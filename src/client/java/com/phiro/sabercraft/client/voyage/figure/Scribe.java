@@ -48,7 +48,7 @@ final class Scribe extends Machine {
 	}
 
 	@Override
-	protected FigureModel model() {
+	protected FigureModel model(int number) {
 		if (model == null) {
 			model = make();
 		}
@@ -149,10 +149,6 @@ final class Scribe extends Machine {
 	}
 
 	// --- What it looks like -----------------------------------------------------------------------------------------------
-
-	private static float[] v(double x, double y, double z) {
-		return new float[] {(float) x, (float) y, (float) z};
-	}
 
 	/** A plate over the back from z0 to z1 (z1 further ahead): how wide and high it is at both ends. */
 	private static void plate(Tailor t, double z0, double w0, double h0, double z1, double w1, double h1, int top) {

@@ -82,7 +82,7 @@ final class Astromech extends Machine {
 	}
 
 	@Override
-	protected FigureModel model() {
+	protected FigureModel model(int number) {
 		if (model == null) {
 			model = make();
 		}
@@ -392,10 +392,6 @@ final class Astromech extends Machine {
 		t.far().tile(DroidsTiles.V7_PLATE);
 		prism(t, 0.222, 0.2, 0.074, 0.262, 0.222, 0.2, 0.074, 0.685, false, false);
 		t.all();
-	}
-
-	private static float[] v(double x, double y, double z) {
-		return new float[] {(float) x, (float) y, (float) z};
 	}
 
 	private static void front(Tailor t) {

@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.interior.tiles.Folk2Tiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 import com.phiro.sabercraft.client.voyage.ActorModels;
 import com.phiro.sabercraft.client.voyage.ActorView;
@@ -74,6 +75,11 @@ abstract class Machine {
 	private double x;
 	private double z;
 	private float yaw;
+	/** How far it went in this frame, ahead and to its left; and where that has brought it (blocks from where it was first seen). */
+	protected float wentAhead;
+	protected float wentAside;
+	protected float wx;
+	protected float wz;
 	/** How fast it goes ahead and to its left (blocks a second), and how hard it speeds up or brakes. */
 	protected float ahead;
 	protected float aside;
@@ -127,7 +133,7 @@ abstract class Machine {
 	// --- What each kind does its own way ---------------------------------------------------------------------------
 
 	/** What it is made of. */
-	protected abstract FigureModel model();
+	protected abstract FigureModel model(int number);
 
 	/** Puts every bone in its place for this frame. */
 	protected abstract void solve(ActorView a);
@@ -138,7 +144,7 @@ abstract class Machine {
 
 	/** Which of its {@link FigureModel} groups are shown besides those of a voice. */
 	protected int groups(ActorView a) {
-		return 0;
+		return this.awake();
 	}
 
 	/** How far ahead and behind, and how far to the sides, it stands on the ground (0: it hovers). */
@@ -226,6 +232,10 @@ abstract class Machine {
 			f = a.speed * 20.0F * dt;
 		}
 
+		this.wentAhead = f;
+		this.wentAside = s;
+		this.wx += -Mth.sin(yaw) * f + Mth.cos(yaw) * s;
+		this.wz += Mth.cos(yaw) * f + Mth.sin(yaw) * s;
 		this.rolled += f;
 		this.drifted += s;
 		this.turned += left;
@@ -323,7 +333,7 @@ abstract class Machine {
 		pen.seed = this.seed;
 		pen.echo = false;
 		pen.groups = 1 | (this.act.equals("talk") ? 1 << FigureModel.SPEAKS : 1 << FigureModel.SILENT) | this.groups(a);
-		this.model().draw(b, pen, detail);
+		this.model(number(a)).draw(b, pen, detail);
 
 		if (detail > 0) {
 			this.lights(b, a, pen.world);
@@ -370,6 +380,32 @@ abstract class Machine {
 	}
 
 	// --- Pieces ----------------------------------------------------------------------------------------------------------
+
+	/** The paints of what works in the harbour. */
+	static final int[] PAINTS = {0xD9A032, 0x5F86A0, 0xB9603A, 0x6E8C5A, 0xD8CDB0, 0x8A6C98, 0x4E9A94};
+
+	static float[] v(double x, double y, double z) {
+		return new float[] {(float) x, (float) y, (float) z};
+	}
+
+	/** Its number, for its paint and what it carries. */
+	static int number(ActorView a) {
+		return a.variant.isEmpty() ? a.def.key().hashCode() & 63 : Troops.number(a.variant);
+	}
+
+	/** An eye that looks ahead at z: a barrel, dark glass, light (out when it sleeps). */
+	static void lens(Tailor t, double x, double y, double z, double r, double out, int light, int anim) {
+		t.solid().mid().tint(0x3A3C40).tile(PeopleTiles.METAL);
+		barrel(t, x, y, z, z + out, r * 1.18, r * 1.26, 8, false, false);
+		t.all().tint(0x121416).tile(Folk2Tiles.EYE_GLOW).sheet(x - r * 1.26, y - r * 1.26, x + r * 1.26, y + r * 1.26, z + out * 0.55, true, false);
+		t.glow(anim).when(FigureModel.EXTRA_1).tintAlpha(0xF8000000 | light).sheet(x - r, y - r, x + r, y + r, z + out * 0.62, true, false);
+		t.near().tintAlpha(0xE0FFFFFF).plain().sheet(x - r * 0.45, y + r * 0.2, x - r * 0.2, y + r * 0.45, z + out * 0.66, true, false).solid().when(FigureModel.ALWAYS).all();
+	}
+
+	/** Shown while its lamps are lit, or while they are out. */
+	protected int awake() {
+		return this.asleep < 0.6F && this.broken < 0.6F ? 1 << FigureModel.EXTRA_1 : 1 << FigureModel.EXTRA_2;
+	}
 
 	/** Eight points round a box with cut corners, from the left end of its front (seen from there) on. */
 	private static float[][] points(float hx, float hz, float c, float y) {
