@@ -1,0 +1,80 @@
+# The second part of the same: the second mission, from the first morning to the foot of the lighthouse's lift, with keys, mouse and the use key alone.
+# (Played after way1 it goes on from there; alone it begins with what one has by then.)
+quick window
+normal
+reach m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+wait 60; skip; wait 40; shot way2_morning
+meet marl; through 1 1 1
+meet pip; through 1 1
+meet dax; through 1 1 1 1
+until at:m2.juna 15
+meet juna 60; through 1 1 1 1 1
+until at:m2.wires 15
+meet m2.engine; wait 20; shot way2_wires; ui solve; wait 40; skip
+until at:m2.slip 30
+wait 20; ride along 22 336 279.5 352 280 360 288 364 296
+until at:m2.test 20
+ride until tour 5; wait 170; ride state intro
+key space 3; ride until on 12
+ride hand 200 boost
+until at:m2.kept 60
+heard 20; through 1 1 1
+until at:m2.ask 15
+wait 20; shot way2_ask
+meet sefa 60; through 1 1 1 1
+meet tarn 60; through 1 1 1
+meet ansa 60; through 1 1 1
+until at:m2.tower 60
+meet oswin 60; through 1 1 1 1; wait 20; skip; wait 10; through 1 1 1 1
+until at:m2.out 15
+wait 40; shot way2_out
+# Over the dry sea.
+meet ride.speeder 60; wait 20; shot way2_ride
+ride trail 0.6 120 309 274.5 306 277.5 309.5 279.5 327 279.5 340 283 346 292 356 293 372.3 302.6 392.8 314.2 404 306 404.7 288.8 412.4 265.8 418.5 243.5 426 236
+until at:m2.foot 15
+wait 20; skip; wait 30; where
+# Up the rock.
+walk 445.0 56 235.5
+walk 452.6 61 235.5; walk 454.5 61 236.6; walk 454.5 65 240.4; jump 454.5 65 244.5
+walk 454.5 67 247.6; walk 456.0 67 249.5; climb 458.8 78 249.5; walk 461.0 78 249.2
+until at:m2.ledge 5
+walk 458.6 78 248.4; walk 456.5 78 247.2; jump 456.5 77.67 242.9; jump 456.5 78 237.6
+walk 456.0 78 232.0; walk 453.0 78 224.2; climb 453.0 82 220.6; walk 455.0 82 220.6; climb 455.0 86 223.4; walk 453.0 86 223.4; climb 453.0 91 220.6
+walk 457.9 91 221.2
+calm; jump 457.0 92 227.9; walk 457.2 92 228.0
+calm; jump 456.4 91 234.9; walk 456.4 91 234.6
+calm; jump 455.9 91 240.0; walk 455.5 91 241.8; walk 458.6 91 240.8
+until at:m2.last 5
+walk 455.5 91 241.8; walk 454.9 92 245.0; walk 455.3 92 249.5; climb 458.4 104 249.5
+walk 458.5 104 248.0; walk 458.5 108 242.9
+calm; jump 458.5 109 239.3; walk 458.5 109 239.2
+calm; jump 458.5 110 234.3; walk 458.5 112 230.5
+until at:m2.door 10
+wait 20; skip; wait 10; through 1 1 1 1 1 1
+# In the tower.
+route light.room 40
+until at:m2.tea 10
+meet m2.sit; heard 10; through 1 1 1 1 1 1 1 1
+until at:m2.lens1 10
+meet m2.mirror 60; wait 20; shot way2_mirror; ui solve
+until at:m2.lens2 20
+wait 20; meet m2.mirror; wait 20; ui solve
+until at:m2.lens3 20
+wait 20; meet m2.mirror; wait 20; ui solve
+until at:m2.seen 20
+wait 20; skip; wait 10; through 1 1 1 1
+until at:m2.lesson 15
+heard 15; through 1 1 1 1
+until at:m2.echo 10
+wait 20; meet echo.m2.gallery; wait 300; shot way2_echo
+until at:m2.after 60
+wait 10; meet wenna; through 1 1 1 1 1 1
+until at:m2.leave 10
+meet wenna; through 1 1 1 1
+route light.lift.top 60; walk 449.7 112 230.5
+until at:m2.down 10
+wait 100; shot way2_down
+until done:m2 60
+until at:m3.ready 20
+log
+audit

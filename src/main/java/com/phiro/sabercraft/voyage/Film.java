@@ -62,13 +62,13 @@ public final class Film {
 			this.lookEnd = lookEnd;
 		}
 
-		/** The same shot, beginning and ending later. */
-		private Shot moved(int begins, int ends) {
-			if (begins == 0 && ends == 0) {
+		/** The same shot at another time. */
+		private Shot at(int from, int to) {
+			if (from == this.from && to == this.to) {
 				return this;
 			}
 
-			Shot shot = new Shot(this.from + begins, this.to + ends, this.camera, this.look, this.cameraEnd, this.lookEnd);
+			Shot shot = new Shot(from, to, this.camera, this.look, this.cameraEnd, this.lookEnd);
 			shot.fov = this.fov;
 			shot.fovEnd = this.fovEnd;
 			shot.ease = this.ease;
@@ -319,50 +319,35 @@ public final class Film {
 	}
 
 	/**
-	 * Gives all words the time it takes to read them: where the next ones (or the end) would come too early, everything from there on waits for a moment. The picture before
-	 * the cut simply stays longer, its camera glides more slowly. To be done once, when the film is written.
+	 * Gives all words the time it takes to read them: where the next ones (or the end) would come too early, everything between the two goes on more slowly. To be done
+	 * once, when the film is written. (What flies along a track of its own does not know of it: such pictures have to be long enough as they are written.)
 	 */
 	void settle() {
-		for (int i = 0; ; i++) {
-			this.lines.sort(Comparator.comparingInt(Line::from));
+		this.lines.sort(Comparator.comparingInt(Line::from));
 
-			if (i >= this.lines.size()) {
-				return;
-			}
-
+		for (int i = 0; i < this.lines.size(); i++) {
 			Line line = this.lines.get(i);
 			int next = i + 1 < this.lines.size() ? this.lines.get(i + 1).from : this.length;
 			int more = (int) Math.ceil(reading(line.key) * ENOUGH) - (next - line.from);
 
-			if (more <= 0) {
-				continue;
+			if (more > 0) {
+				this.stretch(line.from, next, more);
+				this.lines.set(i, new Line(line.from, Math.min(line.from + reading(line.key), next + more), line.speaker, line.key, line.voice));
 			}
-
-			int at = next;
-
-			for (Shot shot : this.shots) {
-				// (Rather the picture they are said in than the one after it.)
-				if (shot.from > line.from && shot.from <= next && shot.from - line.from >= (next - line.from) / 2) {
-					at = shot.from;
-				}
-			}
-
-			this.wait(at, more);
-			int to = Math.min(line.from + reading(line.key), next + more);
-			this.lines.set(i, new Line(line.from, to, line.speaker, line.key, line.voice));
 		}
 	}
 
 	/** So much of the time it takes to read them, words have to have. */
 	private static final double ENOUGH = 0.92;
 
-	/** Everything from that tick on comes later. */
-	private void wait(int at, int ticks) {
-		this.shots.replaceAll(shot -> shot.moved(shot.from >= at ? ticks : 0, shot.to >= at ? ticks : 0));
-		this.lines.replaceAll(line -> new Line(line.from + (line.from >= at ? ticks : 0), line.to + (line.to >= at ? ticks : 0), line.speaker, line.key, line.voice));
-		this.titles.replaceAll(title -> new Title(title.from + (title.from >= at ? ticks : 0), title.to + (title.from >= at ? ticks : 0), title.key, title.under));
-		this.events.replaceAll(event -> event.at >= at ? new Event(event.at + ticks, event.then) : event);
-		this.length += ticks;
+	/** What happens between the two times takes so much longer; what comes after them comes later. */
+	private void stretch(int from, int to, int more) {
+		java.util.function.IntUnaryOperator when = at -> at <= from ? at : at >= to ? at + more : from + Math.round((at - from) * (to - from + more) / (float) (to - from));
+		this.shots.replaceAll(shot -> shot.at(when.applyAsInt(shot.from), when.applyAsInt(shot.to)));
+		this.lines.replaceAll(line -> new Line(when.applyAsInt(line.from), when.applyAsInt(line.to), line.speaker, line.key, line.voice));
+		this.titles.replaceAll(title -> new Title(when.applyAsInt(title.from), when.applyAsInt(title.to), title.key, title.under));
+		this.events.replaceAll(event -> new Event(when.applyAsInt(event.at), event.then));
+		this.length += more;
 	}
 
 	// --- Reading it ------------------------------------------------------------------------------------

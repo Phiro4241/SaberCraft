@@ -26,10 +26,10 @@ dax: Setz dich, wir springen gleich aus dem Hyperraum. | Have a seat, we're abou
 # Out of the jump.
 $m1.arrive.title = OSMARA | OSMARA
 $m1.arrive.under = Zweiundzwanzig Jahre, nachdem das Meer verschwand | Twenty-two years after the sea disappeared
-$m1.arrive.1 = Da ist es: Osmara. Hübsch, oder? | There it is: Osmara. Pretty, isn't it?
+$m1.arrive.1 = Da ist es: Osmara. Hübsch, oder? | There it is: Osmara. Pretty, huh?
 $m1.arrive.2 = Auf meiner Karte ist da überall Wasser. | On my chart there's water all over it.
 $m1.arrive.3 = Dann ist deine Karte über zwanzig Jahre alt. | Then your chart is more than twenty years old.
-$m1.arrive.4 = Frachter auf Kurs drei-eins, hier spricht die imperiale Kontrolle. Dieser Raum ist gesperrt. Nennen Sie Kennung und Ladung. | Freighter on heading three-one, this is Imperial Control. This space is closed. State your identification and cargo.
+$m1.arrive.4 = Frachter, hier imperiale Kontrolle. Dieser Raum ist gesperrt. Kennung und Ladung! | Freighter, this is Imperial Control. This space is closed. Identify yourself!
 
 == m1.hail
 ~: Dax schaut erst das Funkgerät an, dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio, then at you. Then he slides the microphone over. <<does dax look@front*1.3, look@you*1.2, slide>>
@@ -86,7 +86,7 @@ $m1.turret.again2 = Schieß in kurzen Stößen, dann überhitzt das Geschütz ni
 
 # Down.
 $m1.hit.1 = Das war der letzte! Haben wir es ... | That was the last one! Did we ...
-$m1.hit.2 = Wir haben den Stabilisator verloren! Haltet euch fest, das wird eine harte Landung! | We've lost the stabiliser! Hold on, this is going to be a hard landing!
+$m1.hit.2 = Der Stabilisator ist weg! Haltet euch fest, das wird hart! | We've lost the stabiliser! Hold on, this will be rough!
 $m1.dive.1 = Hier unten war früher Wasser! Wo soll ich denn jetzt landen? | There used to be water down here! Where am I supposed to land now?
 $m1.dive.2 = Hört ihr die Glocke? Da vorn ist der Hafen! | Do you hear that bell? There's the harbour up ahead!
 $m1.dock.title = KIELHAFEN | KEELHAVEN

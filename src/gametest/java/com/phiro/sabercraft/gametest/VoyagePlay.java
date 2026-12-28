@@ -57,6 +57,7 @@ import com.phiro.sabercraft.voyage.Where;
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long;  go x z [seconds]: to that point (or x,y,z)
  * route town.quay | x y z [seconds]     the same along the way people would take: round corners, up and down stairs
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
+ * meet sefa | m2.engine [seconds]      goes there the same way, looks at them (or at that thing) and presses the use key, as a player does
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
@@ -104,6 +105,7 @@ import com.phiro.sabercraft.voyage.Where;
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
  * flights [m1.]                       flies all films (whose name begins so) in a moment: no ship of the story may jump, spin or fly backwards
  * stages [m4|m4.home|all] [all|mixed|0..3] [ticks] [once]   goes through these stages by itself, in all courses of the story or one (mixed: each stage in one, in turn), and looks where everybody is (see {@link com.phiro.sabercraft.voyage.StageRun}); once: only as after a login
+ * saves /folder [m3]                   goes on with each saved file of that folder (those whose name begins so): the story is where it was, the player on their feet
  * hulls                                what one bumps into at the ships is where they are seen
  * stairs                               every stair of the planet can be walked up and down without jumping
  * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
@@ -372,27 +374,10 @@ public final class VoyagePlay {
 			case "route" -> {
 				// (The way people find, but walked with the keys: round corners, up stairs, never put anywhere.)
 				boolean point = first.matches("-?[0-9.]+");
-				Vec3 to = point ? new Vec3(number(words, 1, 0), number(words, 2, 0), number(words, 3, 0)) : Where.of(first).at();
-				List<Vec3> way = this.compute(s -> s.ways(s.place()).find(s.pos(), to, 90000));
-
-				if (way == null) {
-					throw new AssertionError("no way to " + to);
-				}
-
-				SaberCraft.LOGGER.info("PLAY route from {}: {}", this.compute(VoyageSession::pos), way);
-
-				for (Vec3 next : way) {
-					// (Who stands in that very place is walked round, as anybody would.)
-					boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
-					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
-				}
-
-				Vec3 now = this.compute(VoyageSession::pos);
-
-				if (now.distanceTo(to) > 1.6) {
-					throw new AssertionError("walked to " + now + " instead of " + to);
-				}
+				Vec3 to = point ? new Vec3(number(words, 1, 0), height(words[2], number(words, 1, 0), number(words, 3, 0)), number(words, 3, 0)) : Where.of(first).at();
+				this.route(to, number(words, point ? 4 : 2, 20.0));
 			}
+			case "meet" -> this.meet(first, number(words, 2, 20.0));
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {
@@ -720,6 +705,7 @@ public final class VoyagePlay {
 				SaberCraft.LOGGER.info("PLAY {}", told);
 			}
 			case "stages" -> this.stages(words);
+			case "saves" -> this.saves(java.nio.file.Path.of(first), words.length > 2 ? words[2] : "");
 			case "flights" -> {
 				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.FlightRun.films(s, first));
 				SaberCraft.LOGGER.info("PLAY {}", told);
@@ -1007,6 +993,85 @@ public final class VoyagePlay {
 	}
 
 	/** Every stage by itself, a few in each tick of the game. */
+	/** Files of the chapter as somebody left them (another version, too): each is gone on with; the story has to be where it was, the player on their feet, and the land as it is now. */
+	private void saves(java.nio.file.Path folder, String prefix) {
+		List<java.nio.file.Path> files;
+
+		try (var all = java.nio.file.Files.list(folder)) {
+			files = all.filter(f -> f.toString().endsWith(".json") && f.getFileName().toString().startsWith(prefix)).sorted().toList();
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+
+		List<String> wrong = new ArrayList<>();
+
+		for (java.nio.file.Path file : files) {
+			String name = file.getFileName().toString();
+			com.google.gson.JsonObject was;
+
+			try {
+				was = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file)).getAsJsonObject();
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+
+			this.host.runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				Voyage.leave(player);
+			});
+			this.context.waitTicks(6);
+			this.host.runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				java.nio.file.Path to = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("sabercraft").resolve("story");
+
+				try {
+					java.nio.file.Files.createDirectories(to);
+					java.nio.file.Files.deleteIfExists(to.resolve(player.getUUID() + ".ch2.replay.json"));
+					java.nio.file.Files.copy(file, to.resolve(player.getUUID() + ".ch2.json"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				} catch (java.io.IOException e) {
+					throw new java.io.UncheckedIOException(e);
+				}
+
+				Voyage.enter(player, "continue");
+			});
+			this.context.waitTicks(10);
+			this.loaded();
+			this.context.waitTicks(30);
+			StringBuilder faults = new StringBuilder();
+
+			for (var quest : was.getAsJsonObject("quests").entrySet()) {
+				String now = this.compute(s -> s.progress().quests.getOrDefault(quest.getKey(), ""));
+
+				if (!now.equals(quest.getValue().getAsString())) {
+					faults.append(' ').append(quest.getKey()).append(": ").append(quest.getValue().getAsString()).append(" -> ").append(now);
+				}
+			}
+
+			for (var flag : was.getAsJsonArray("flags")) {
+				if (!flag.getAsString().startsWith("w.") && !flag.getAsString().startsWith("tmp.") && !this.<Boolean>compute(s -> s.has(flag.getAsString()))) {
+					faults.append(" lost ").append(flag.getAsString());
+				}
+			}
+
+			faults.append(this.<String>compute(s -> {
+				ServerPlayer player = s.player();
+				boolean stuck = !player.isPassenger() && !s.level().noCollision(player, player.getBoundingBox().deflate(0.05));
+				double floor = s.ways(s.place()).floor(s.pos().x, s.pos().y + 0.3, s.pos().z, 1.6);
+				return (stuck ? " stuck" : "") + (Double.isNaN(floor) && !s.filming() ? " no floor" : "");
+			}));
+			SaberCraft.LOGGER.info("PLAY save {}: {} {}{}", name, this.<String>compute(s -> s.pos() + (s.filming() ? " film" : "")), was.getAsJsonObject("quests"), faults.isEmpty() ? "" : " WRONG" + faults);
+
+			if (!faults.isEmpty()) {
+				wrong.add(name + faults);
+				this.picture("save_" + name.replace(".json", ""));
+			}
+		}
+
+		if (!wrong.isEmpty()) {
+			throw new AssertionError(files.size() + " saves, wrong: " + String.join("; ", wrong));
+		}
+	}
+
 	private void stages(String[] words) {
 		String which = words.length > 1 ? words[1] : "all";
 		boolean every = words.length < 3 || words[2].equals("all");
@@ -1736,6 +1801,128 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError(actor + " never came to " + low + ".." + high);
+	}
+
+	/** Walks there with the keys, along the way people find. */
+	private void route(Vec3 to, double seconds) {
+		List<Vec3> way = this.compute(s -> s.ways(s.place()).find(s.pos(), to, 90000));
+
+		if (way == null) {
+			throw new AssertionError("no way to " + to);
+		}
+
+		SaberCraft.LOGGER.info("PLAY route from {}: {}", this.compute(VoyageSession::pos), way);
+
+		for (Vec3 next : way) {
+			// (Who stands in that very place is walked round, as anybody would.)
+			boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
+			this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), seconds, taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
+		}
+
+		Vec3 now = this.compute(VoyageSession::pos);
+
+		// (Somebody on the way has begun to speak.)
+		if (now.distanceTo(to) > 1.6 && !this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+			throw new AssertionError("walked to " + now + " instead of " + to);
+		}
+	}
+
+	/** Goes to somebody (or to a thing to use) on foot, looks at them and presses the use key: all as a player does it. */
+	private void meet(String key, double seconds) {
+		boolean person = this.compute(s -> who(s, key) != null);
+		String saw = "no place to stand";
+
+		// (Whoever walks meanwhile is gone after.)
+		for (int go = 0; go < 6; go++) {
+			List<Vec3> places = this.places(key);
+
+			if (!places.isEmpty()) {
+				saw = this.meet(key, person, places.get(go % places.size()), seconds);
+
+				if (saw.isEmpty()) {
+					return;
+				}
+			}
+
+			this.context.waitTicks(10);
+		}
+
+		throw new AssertionError("points at " + saw + " at " + this.compute(VoyageSession::pos));
+	}
+
+	/** Where one can stand to speak to somebody (or to use something), the best place first. */
+	private List<Vec3> places(String key) {
+		return this.compute(s -> {
+			com.phiro.sabercraft.voyage.Actor actor = who(s, key);
+
+			if (actor == null && s.spot(key) == null) {
+				throw new IllegalStateException("nobody and nothing by that name: " + key);
+			}
+
+			Vec3 thing = actor != null ? actor.pos().add(0.0, 1.2, 0.0) : s.spot(key).at;
+			com.phiro.sabercraft.voyage.Ways ways = s.ways(s.place());
+			List<Vec3> found = new ArrayList<>();
+
+			for (double far : actor != null ? new double[] {2.0, 1.6, 2.6} : new double[] {1.6, 1.1, 2.2, 2.8}) {
+				for (int turn : new int[] {0, 25, -25, 50, -50, 80, -80, 110, -110, 145, -145, 180}) {
+					Vec3 at = new Where(s.place(), thing, (actor != null ? actor.yaw : Where.look(thing, s.pos())) + turn).step(0.0, 0.0, far).at();
+					double floor = ways.floor(at.x, actor != null ? actor.y : thing.y, at.z, 2.0);
+					Vec3 on = new Vec3(at.x, floor, at.z);
+
+					if (!Double.isNaN(floor) && free(s, on, thing) && ways.find(s.pos(), on, 90000) != null
+							&& s.actors().stream().noneMatch(x -> x != actor && !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(on) < 0.8)) {
+						found.add(on);
+					}
+				}
+			}
+
+			return found;
+		});
+	}
+
+	/** Goes there and tries it; empty: it has worked, else what one points at. */
+	private String meet(String key, boolean person, Vec3 place, double seconds) {
+		this.route(place, seconds);
+
+		if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+			// (They have begun by themselves.)
+			return "";
+		}
+
+		this.look(new String[] {"look", (person ? "@" : "") + key});
+
+		if (!person) {
+			Vec3 thing = this.compute(s -> s.world(s.spot(key).at));
+			this.context.runOnClient(client -> face(client, thing));
+		}
+
+		this.context.waitTicks(6);
+		String saw = this.context.computeOnClient(client -> {
+			var target = com.phiro.sabercraft.client.voyage.VoyageInput.target(client, 1.0F);
+			return target == null ? "nothing" : target.thing() != null ? target.thing().id() : target.actor() == null ? "?" : target.actor().key();
+		});
+
+		if (!saw.equals(this.compute(s -> person ? who(s, key).key : key))) {
+			return saw;
+		}
+
+		int hold = person ? 0 : this.compute(s -> s.spot(key).hold);
+
+		if (hold > 0) {
+			this.context.getInput().holdMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+			this.context.waitTicks(hold + 6);
+			this.context.getInput().releaseMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+		} else {
+			this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+		}
+
+		this.pause(5);
+
+		if (person) {
+			this.talking(100);
+		}
+
+		return "";
 	}
 
 	private void go(Where to, double seconds, double near) {

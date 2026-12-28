@@ -1,0 +1,81 @@
+# The chapter as somebody plays it who begins it from the menu: with keys, mouse and the use key alone. The script puts nobody anywhere,
+# gives nothing and ends nothing. First part: from the bunk in the Falcon to the first night in the town.
+quick window
+enter - ch1.opt.prisoner,skill.echo
+ui chapters; ui press chapters; ui press anew.2; ui press ask.yes; ui press ask.yes; wait 3
+ui press say.a; ui press say.b; ui press say.a; ui press level.normal
+wait 40; skip
+until at:m1.crew 20
+go 8.6 25.5; go 12.3 25.6; go 13.4 24.2; go 16.5 21.9; go 21 21.4; go 21 24.6
+look @mira; wait 3; click; wait 20; through 1 1 1
+go 21 25.6; go 20.5 28.8; go 23.6 30.2
+look @kestrel; wait 3; click; wait 20; through 1 1 1
+go 20.5 28.8; go 21 25.6; go 21 21.4; go 24.5 21.9; go 28 24.4; go 31.5 24; go 41 23.7; go 43.6 23.5
+look @dax; wait 3; click; wait 20; through 1 1 1
+until at:m1.front 10
+until film 20; wait 30; skip; wait 10; through 1 1 1
+until at:m1.guns 15
+wait 40; shot way_guns
+# Up the ladder, as one is told.
+go 44 23.3; go 41 23.7; go 31.5 24; go 28 24.4; go 24.5 21.9; go 21 21.4; go 21 25.6; go 20.5 28.8
+look at 20.5 9.5 30.5; wait 3; hold w; wait 90; release w
+until at:m1.turret 4
+fly auto on
+until at:m1.dive 400
+fly auto off
+wait 10; skip; wait 30; skip
+until at:m1.landed 60
+heard 40; through 1 4 1 1
+until at:m1.town 25
+wait 20; shot way_town
+# Down the ramp, to the gate, through the market to the quay.
+route 303.4 85 235.8 60
+talking 10; through 2 2 1 2
+expect m1.denn
+route town.market.mid 60; shot way_market
+route town.quay.plaza 60; heard 20; through 1 1 1
+until met.pip 5
+route town.quay.lamp 30
+until at:m1.bell 30
+wait 10; skip; wait 10
+until at:m1.marl 40
+shot way_marl
+meet marl 60; through 1 1 1 1
+until at:m1.slip 15
+key c 3; wait 20; shot way_lamp
+route town.slip.foot 60; route 353.5 ~ 271 40; route 351 ~ 259 40
+until at:m1.wreck 10
+shot way_wreck
+meet pip; through 1 1 1 1
+until at:m1.back 15
+route 353 ~ 266 40; shot way_back
+route town.slip.foot 60; route 340.5 ~ 287.8 60
+until at:m1.lift 30
+fight 200 tmp.there
+wait 40; shot way_lift
+route 338.4 67 286.6 40; walk 338.4 67 288.0 8; walk 335.0 67.36 288.0 8
+until at:m1.up 30
+until at:m1.home 60
+wait 10; skip; wait 10
+until at:m1.cantina 30
+wait 40; shot way_cantina
+meet marl; through 1 2 1 1 1
+meet mira; through 1 1 1
+meet kestrel; through 1 1 1
+meet caro; through 1
+until at:m1.tone 15
+wait 10; skip; wait 10
+until at:m1.after 30
+wait 100
+meet marl; through 1 1 1
+expect m1.key
+route 296.4 90 287.8 60
+until at:m1.room 10
+shot way_room
+meet m1.pillow; wait 30
+meet m1.bed; wait 30; skip
+until done:m1 40
+until at:m2.morning 20
+wait 40; shot way_morning
+log
+audit

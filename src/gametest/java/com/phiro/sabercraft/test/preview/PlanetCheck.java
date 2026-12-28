@@ -167,6 +167,21 @@ final class PlanetCheck {
 			}
 		}
 
+		// (Which pictures stay longer than they were written, so that one can read: a ship in them must not have arrived by then.)
+		for (java.util.function.Supplier<java.util.List<com.phiro.sabercraft.voyage.Film>> list : com.phiro.sabercraft.voyage.quest.FilmList.all()) {
+			for (com.phiro.sabercraft.voyage.Film written : list.get()) {
+				com.phiro.sabercraft.voyage.Film film = com.phiro.sabercraft.voyage.Films.get(written.id);
+
+				for (int i = 0; i < written.shots().size(); i++) {
+					int more = film.shots().get(i).to - film.shots().get(i).from - written.shots().get(i).to + written.shots().get(i).from;
+
+					if (more > 0) {
+						System.out.printf("WAITS %s shot %d: %d + %d%n", film.id, i, written.shots().get(i).to - written.shots().get(i).from, more);
+					}
+				}
+			}
+		}
+
 		System.out.println(faults + " faults, all films " + com.phiro.sabercraft.voyage.Films.all().stream().mapToInt(com.phiro.sabercraft.voyage.Film::length).sum() / 20 + " s");
 		return faults == 0 ? 0 : 1;
 	}

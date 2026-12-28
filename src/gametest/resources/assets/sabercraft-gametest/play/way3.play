@@ -1,0 +1,49 @@
+# The third part of the same: over the salt to the great wreck, through it, and on until the mission is over: with keys, mouse and the use key alone.
+# (Played after way2 it goes on from there; alone it begins with what one has by then.)
+quick window
+normal
+reach m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,has.speeder,skill.echo
+wait 60; shot way3_ready
+key x 3; wait 80; meet ride.speeder 60; wait 20
+ride trail 0.7 180 418.5 243.5 412.4 265.8 404.7 288.8 404 312 389.6 334.7 380.8 359.5 378 372 381.4 393.1 391.1 415.6 396.6 440.1 399.1 465.3 400 478 395 510 386 534
+until at:m3.arrive 10
+wait 10; skip
+until at:m3.search 10
+wait 30; where; shot way3_wreck
+meet tamsin; through 1 1
+expect m3.tamsin.along
+route 372.4 52 550.5 40; look at 371.2 53.2 556; wait 10; aims m3.ramp; click; wait 30; expect wreck.ramp
+walk 371.5 52.5 554.5; walk 371.4 54.8 560.8; walk 372.4 55.1 565.2
+walk 378 55.5 565.3; walk 382.4 55.8 565.4; look at 383.5 56.6 567.5; wait 10; aims m3.belts; click; wait 30; expect wreck.belts
+walk 384.2 55.8 563.6; walk 386 55.8 563.6; walk 386.2 55.9 565.7; climb 384 60.2 565.4 14
+walk 378 59.9 565; walk 370.6 59.5 564.7; look at 368.4 59.9 564.8; wait 10; aims m3.log; click; wait 30; expect wreck.log
+walk 378 59.9 565; walk 383.6 60.2 565.4; walk 386 56 565.8 8; wait 20
+walk 386.6 55.8 563.6; walk 390 54.5 564; route 420 53 573 40; walk 424.3 55.8 573.8; walk 427.6 57.1 574
+walk 429 57.4 574.4; look at 430.4 58 576; wait 10; aims m3.cups; click; wait 30; expect wreck.cups
+route 434.5 52 574.5 30; route wreck.scorch 40; look at 443.3 57.1 583; wait 10; aims m3.scorch; click; wait 40; expect wreck.scorch
+until at:m3.board 20
+route wreck.ramp 60; walk 371.5 52.5 554.5; walk 371.4 54.8 560.8; walk 371.6 55 563.5; wait 20; look at 373.5 55.7 565.3; wait 10; aims m3.board; click; wait 30
+shot way3_board; ui solve
+until at:m3.echo 20
+wait 20; meet echo.m3.seats; wait 200; shot way3_echo
+until at:m3.log 60
+heard 20; through 1 1 1 1
+until at:m3.glint 10
+shot way3_glint
+route wreck.ramp 40; route 374 ~ 590 60; look wreck.ridge; wait 100; look wreck.ridge; shot way3_ridge
+until tmp.gone 20
+wait 10; skip
+until at:m3.chase 20
+wait 40; shot way3_chase
+ride follow 150
+until at:m3.bridge 60
+wait 10; skip
+until at:m3.hale 20
+wait 40; meet hale; shot way3_hale; through 1 1 1 1 1 1 1 1 1 1 1 2 1
+until at:m3.legs 10
+heard 20; shot way3_legs; through 1 1 1
+until done:m3 40
+until at:m4.ready 20
+wait 60; shot way3_after
+log
+audit
