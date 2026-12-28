@@ -49,7 +49,7 @@ public final class Morning {
 		s.cast("mira", MIRA).pose(Actor.Pose.STAND).act("think").hold("");
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("sleep").hold("");
 		s.cast("dax", "falcon:couch.1").pose(Actor.Pose.SIT).act("sleep").hold("");
-		s.cast("rorrak", Where.falcon(20.6, DECK, 41.6, 180.0F)).pose(Actor.Pose.SIT).act("sleep").hold("");
+		s.cast("rorrak", Where.falcon(20.6, DECK, 41.6, 180.0F)).pose(Actor.Pose.GROUND).act("sleep").hold("");
 		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep").hold("");
 		s.cast("m31", Where.falcon(23.6, DECK, 25.6, 60.0F));
 

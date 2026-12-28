@@ -103,7 +103,7 @@ public final class QuaySlip {
 		DockKit.rail(c, "railing_rope", 325.1, 275, 325.1, 283, 86.0, 0, 102);
 		DockKit.rail(c, "railing", 311, 275.2, 321, 275.2, 86, 0, 103);
 		DockKit.rail(c, "railing", 311, 283.8, 321, 283.8, 86, 0, 104);
-		DockKit.rail(c, "railing", 322, 283.8, 330, 283.8, 86, 0, 105);
+		DockKit.rail(c, "railing", 325.1, 283.8, 330.1, 283.8, 86, 0, 105);
 	}
 
 	/** Silt and gravel the tide heaped up against the slip's foot; it carries one down to the south, where the basin begins. */

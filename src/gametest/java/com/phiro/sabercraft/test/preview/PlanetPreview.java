@@ -89,7 +89,7 @@ public final class PlanetPreview {
 	private static List<float[]> loose = List.of();
 	private static double @Nullable [] air;
 	/** The overlays shown (without --show: none, but all their props where an anchor stands). */
-	private static @Nullable List<String> shown;
+	static @Nullable List<String> shown;
 	private static final List<String> STANDS = new ArrayList<>();
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;

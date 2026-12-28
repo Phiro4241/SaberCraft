@@ -361,7 +361,7 @@ public final class Mission6 {
 		House.now(s);
 		Lamp.late(s);
 		// (On the bank, her feet on the street.)
-		s.cast("sefa", Where.map(290.15, 83.8, 322.5, 100.0F)).pose(Actor.Pose.SIT).act("").hold("book");
+		s.cast("sefa", Where.map(290.15, 83.87, 322.5, 100.0F)).pose(Actor.Pose.SIT).act("").hold("book");
 		Actor box = s.cast("m6.box", "prop:crate_small:1", Where.map(314.6, 80.0, 229.0, 70.0F));
 		box.attentive = false;
 		box.talks = false;

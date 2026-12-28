@@ -169,11 +169,13 @@ final class LastBell {
 	static Film both() {
 		Film film = Film.of("m8.both").stand(s -> OUTSIDE).end(s -> OUTSIDE).music("none").great();
 		film.shot(76, Point.at(272.0, 114.0, 272.0), Point.at(263.0, 109.6, 250.0), Point.at(271.2, 113.4, 269.4), Point.at(263.0, 110.2, 250.0)).fov(0.8).without()
+				.at(0, s -> s.cast("oswin", Bellrope.OSWIN).act("ring"))
 				.show(26, s -> rings(s, 1.0F));
 		film.shot(54, Point.at(254.2, 110.8, 255.2), Point.at(262.6, 112.0, 250.5), Point.at(254.6, 110.9, 254.8), Point.at(262.6, 112.1, 250.5)).fov(0.7).without().shake(0.35)
 				.show(0, s -> crumbles(s))
 				.show(20, s -> crumbles(s));
 		film.shot(46, Point.at(292.0, 112.0, 252.0), Point.at(262.5, 103.0, 250.0), Point.at(292.4, 112.0, 252.0), Point.at(262.5, 98.0, 250.0)).fov(0.8).without().shake(0.7)
+				.at(0, s -> s.cast("oswin", Bellrope.OSWIN).hidden = true)
 				.show(0, s -> crumbles(s))
 				.at(14, s -> falls(s))
 				.fadeOut(8);
@@ -216,7 +218,7 @@ final class LastBell {
 		film.shot(84, Point.at(268.4, 88.3, 243.0), Point.at(273.2, 88.2, 240.0), Point.at(269.4, 88.4, 242.8), Point.at(273.5, 88.35, 239.7)).fov(0.7).without()
 				.show(10, s -> rings(s, 0.96F));
 		film.shot(60, Point.at(292.0, 112.0, 252.0), Point.at(262.5, 103.0, 250.0), Point.at(292.4, 112.0, 252.0), Point.at(262.5, 97.0, 250.0)).fov(0.8).without().shake(0.6)
-				.at(0, s -> s.dismiss("oswin"))
+				.at(0, s -> s.cast("oswin", Bellrope.OSWIN).hidden = true)
 				.show(0, s -> crumbles(s))
 				.at(26, s -> falls(s))
 				.fadeOut(10);

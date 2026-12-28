@@ -123,7 +123,8 @@ final class OnTheRope {
 			from = to;
 		}
 
-		line.head = LOOKS.length * APART * 0.5;
+		// (The last of them where it begins, by the door.)
+		line.head = (LOOKS.length - 1) * APART + 0.1;
 
 		for (int i = 0; i < LOOKS.length; i++) {
 			Actor one = LOOKS[i].contains(":") ? s.cast(key(i), LOOKS[i], START) : s.cast(key(i), START);
@@ -169,8 +170,11 @@ final class OnTheRope {
 			Vec3 at = line.point(line.head - i * APART);
 			Vec3 ahead = line.point(line.head - i * APART + 0.7);
 			double step = one.pos().distanceTo(at);
+			// (The line is drawn straight from step to step: their feet are on the stairs, also where they stop.)
+			double floor = s.ways(Where.PLANET).ground(at.x, at.y, at.z, 0.62);
+			double y = Double.isNaN(floor) ? at.y : floor;
 			one.x = at.x;
-			one.y = at.y;
+			one.y = jump ? y : one.y + Mth.clamp(y - one.y, -0.1, 0.1);
 			one.z = at.z;
 			one.driven = jump ? 0.0F : (float) step;
 
@@ -185,12 +189,12 @@ final class OnTheRope {
 		if (!s.has("tmp.m8.go")) {
 			if (s.near(START.at(), 6.0) && !s.has("tmp.m8.asked") && !s.talking()) {
 				s.set("tmp.m8.asked");
-				s.talk("m8.rope", () -> {
+				s.talk("m8.rope", () -> s.unseen(() -> {
 					line(s);
 					s.set("tmp.m8.go");
 					s.music("music.voyage_lullaby");
 					s.hint("hint.m8.rope");
-				}, "merrit", "elin");
+				}), "merrit", "elin");
 			}
 
 			return;

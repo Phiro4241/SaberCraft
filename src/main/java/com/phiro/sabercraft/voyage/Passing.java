@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
  * Phase 34: whoever walks goes round those who stand in the way, and two who come towards each other give way to their
  * right, so that nobody walks through anybody. Where somebody would come too near, their step goes along a circle round
  * the other instead; their way and where it ends stay as they are. Where there is no room for that they go on as before.
+ * Of two whose ways cross one waits a moment.
  */
 public final class Passing {
 	/** So far from somebody's middle one goes past them, and past somebody who comes towards one. */
@@ -16,8 +17,14 @@ public final class Passing {
 	private static final double NEAR = 48.0;
 	/** Where somebody else has one's place, one stops so far before it. */
 	private static final double BEFORE = 0.95;
+	/** From so far off one sees that it is taken, and looks for another beside it. */
+	private static final double SEES = 2.4;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
+	/** So near two whose ways cross do not come: one of them waits. */
+	private static final double CROSSES = 0.62;
+	/** After so many whoever only stands about there is asked to make room, see {@link Room}. */
+	private static final int ASKS = 14;
 
 	private Passing() {
 	}
@@ -30,14 +37,22 @@ public final class Passing {
 			return;
 		}
 
-		if (a.distance(end) < BEFORE && occupied(s, a, end)) {
-			// (Somebody stands where they wanted to: here is as good.)
-			a.arriveHere();
-			return;
+		if (a.distance(end) < SEES && s.room.taken(a, end)) {
+			// (Somebody stands where they wanted to: beside them, then, or where they are by now.)
+			Vec3 other = s.room.free(a, end);
+
+			if (other != null) {
+				a.endAt(other);
+				end = other;
+			} else if (a.distance(end) < BEFORE) {
+				a.arriveHere();
+				return;
+			}
 		}
 
 		// (What lies in somebody's place is left out: the next point is behind them.)
-		a.leaveOut(point -> taken(s, a, point, end));
+		Vec3 last = end;
+		a.leaveOut(point -> taken(s, a, point, last));
 		Vec3 now = a.pos();
 		Vec3 slid = slide(s, a, from, now, a.next(), end);
 
@@ -53,22 +68,10 @@ public final class Passing {
 		}
 	}
 
-	/** Whether somebody else stands (or sits) so near to the end of a way that there is no room for two. */
-	private static boolean occupied(VoyageSession s, Actor a, Vec3 end) {
-		for (Actor other : s.actors()) {
-			if (other != a && person(other) && other.moved < 0.004F && !other.walking() && other.place.equals(a.place) && Math.abs(other.y - end.y) < 1.3
-					&& Math.hypot(other.x - end.x, other.z - end.z) < 0.45) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	/** Whether somebody stands in that point of a way. */
 	private static boolean taken(VoyageSession s, Actor a, Vec3 point, Vec3 end) {
 		for (Actor other : s.actors()) {
-			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other.pos(), WIDE, end)) {
+			if (hinders(a, other) && !goal(other, end) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other.pos(), WIDE, end)) {
 				return true;
 			}
 		}
@@ -96,6 +99,32 @@ public final class Passing {
 		return along < -0.4 || along > 0.6;
 	}
 
+	/** Whether somebody else is just crossing their way so close before them that they had better wait a moment. */
+	private static boolean yields(VoyageSession s, Actor a, Vec3 from, Vec3 next) {
+		if (s.film != null && !a.quest.isEmpty()) {
+			return false;
+		}
+
+		for (Actor other : s.actors()) {
+			if (other == a || other.id > a.id || other.moved < 0.004F || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3 || Room.near(a, other) || hinders(a, other)) {
+				continue;
+			}
+
+			double far = Math.hypot(next.x - other.x, next.z - other.z);
+
+			if (far < CROSSES && far < Math.hypot(from.x - other.x, from.z - other.z)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Whether that is a thing one goes to: the stool one is to sit on is not gone round. */
+	private static boolean goal(Actor other, Vec3 end) {
+		return !Room.body(other) && Math.hypot(end.x - other.x, end.z - other.z) < 0.45;
+	}
+
 	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
 	private static double room(Vec3 other, double wide, Vec3 end) {
 		return Math.min(wide, Math.max(0.3, Math.hypot(end.x - other.x, end.z - other.z) - 0.02));
@@ -119,8 +148,13 @@ public final class Passing {
 			return next;
 		}
 
+		if (a.round <= ASKS && yields(s, a, from, next)) {
+			a.round += 2;
+			return from;
+		}
+
 		for (Actor other : s.actors()) {
-			if (!hinders(a, other)) {
+			if (!hinders(a, other) || goal(other, end)) {
 				continue;
 			}
 
@@ -128,6 +162,11 @@ public final class Passing {
 
 			if (Math.hypot(now.x - other.x, now.z - other.z) >= wide) {
 				continue;
+			}
+
+			if (a.round > ASKS && a.round % 12 == 0 && other.moved < 0.004F && s.room.asks(other, a, to)) {
+				// (Past them there is no way: they make room.)
+				a.round = Math.min(a.round, PATIENCE - 24);
 			}
 
 			now = round(s, a, from, now, to, other.x, other.z, wide, step);
@@ -195,18 +234,29 @@ public final class Passing {
 				continue;
 			}
 
-			double dx = x - other.x;
-			double dz = z - other.z;
-			double d = Math.hypot(dx, dz);
-
-			if (d < WIDE && d > 1.0E-3) {
-				double nx = other.x + dx / d * WIDE;
-				double nz = other.z + dz / d * WIDE;
-				double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
-				return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
+			if (Math.hypot(x - other.x, z - other.z) < WIDE) {
+				return beside(s, a, x, y, z, other.pos(), behind);
 			}
 		}
 
-		return new Vec3(x, y, z);
+		// (The same for the player: whoever is led by the hand past them does not walk through them.)
+		Vec3 me = s.pos();
+		boolean there = s.on(a.place) && !Vehicles.riding(s) && Math.abs(me.y - y) < 1.3 && Math.hypot(x - me.x, z - me.z) < WIDE;
+		return there ? beside(s, a, x, y, z, me, behind) : new Vec3(x, y, z);
+	}
+
+	private static Vec3 beside(VoyageSession s, Actor a, double x, double y, double z, Vec3 other, Vec3 behind) {
+		double dx = x - other.x;
+		double dz = z - other.z;
+		double d = Math.hypot(dx, dz);
+
+		if (d < 1.0E-3) {
+			return behind;
+		}
+
+		double nx = other.x + dx / d * WIDE;
+		double nz = other.z + dz / d * WIDE;
+		double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
+		return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
 	}
 }

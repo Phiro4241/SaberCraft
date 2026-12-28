@@ -26,7 +26,7 @@ final class Heads {
 
 	private static final List<Where> TIRED = List.of(
 			Where.map(311.8, 86.0, 264.6, 200.0F), Where.map(314.8, 86.0, 273.4, 150.0F), Where.map(322.6, 86.0, 264.4, 20.0F),
-			Where.map(321.6, 86.0, 271.4, 200.0F), Where.map(326.4, 86.0, 270.6, -90.0F), Where.map(317.4, 86.0, 260.4, 10.0F));
+			Where.map(321.6, 86.0, 271.4, 200.0F), Where.map(326.4, 86.0, 270.6, -90.0F), Where.map(317.1, 86.0, 261.4, 10.0F));
 
 	private Heads() {
 	}
@@ -153,7 +153,7 @@ final class Heads {
 			elin.pose(Actor.Pose.SIT);
 			s.cast("pip", Where.map(339.7, 86.0, 267.3, -60.0F)).act("handhold");
 		} else {
-			s.cast("wenna", Where.map(343.4, 86.0, 259.7, -90.0F)).act("listen");
+			s.cast("wenna", Where.map(343.4, 86.0, 259.3, -90.0F)).act("listen");
 			s.cast("pip", Where.map(339.7, 86.0, 267.3, -60.0F)).pose(Actor.Pose.GROUND);
 			Town.thing(s, "m8.pebbles", "prop:shells", Where.map(341.45, 86.0, 266.6, 90.0F));
 		}
@@ -174,7 +174,7 @@ final class Heads {
 		}
 	}
 
-	private static final Where ELIN = Where.map(342.12, 86.0, 266.5, 90.0F);
+	private static final Where ELIN = Where.map(342.05, 86.0, 266.5, 90.0F);
 
 	private static void row(VoyageSession s, String group, String[] looks, double x, double z, double dx, double dz, float yaw) {
 		for (int i = 0; i < looks.length; i++) {

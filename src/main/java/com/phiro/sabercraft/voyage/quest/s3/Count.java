@@ -62,7 +62,7 @@ final class Count {
 					}
 
 					Actor boy = Memory.figure(s, "s3.kid." + BOY, "child:2", x(LITTLE * 2) + 0.42, NEAR_ROW + 0.52, 160.0F, "boy", 31);
-					boy.act("handhold");
+					boy.act("handhold").close("s3.kid." + LITTLE * 2);
 					Actor woman = Memory.figure(s, "s3.woman", "ilyra", WOMAN.x, WOMAN.z, 70.0F, "woman", 0);
 					woman.act("count");
 					Memory.crate(s, "s3.stack.0", 0, STACK.x, STACK.y, STACK.z, 6.0F);

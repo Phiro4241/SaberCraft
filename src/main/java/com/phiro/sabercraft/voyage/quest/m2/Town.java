@@ -18,7 +18,8 @@ public final class Town {
 	private static final double NOON = 12.0;
 	/** Whom one may ask; three of the five will do. */
 	private static final List<String> ASKED = List.of("m2.ask.sefa", "m2.ask.pasks", "m2.ask.tarn", "m2.ask.ansa", "m2.ask.denn");
-	private static final Where RINGER = Where.map(261.8, 109.0, 252.4, -60.0F);
+	/** (On a low crate.) */
+	private static final Where RINGER = Where.map(261.8, 108.92, 252.4, -60.0F);
 
 	private Town() {
 	}
@@ -178,7 +179,7 @@ public final class Town {
 				// Over his shoulder: the other half of the harbour.
 				.shot(130, Point.at(262.6, 111.0, 253.2), Point.at(296.0, 92.0, 352.0), Point.at(263.2, 111.0, 254.2), Point.at(296.0, 91.0, 352.0))
 				.fadeIn(6)
-				.at(0, s -> s.cast("oswin", RINGER.facing(-30.0F)).pose(Actor.Pose.STAND).act("point"))
+				.at(0, s -> s.cast("oswin", RINGER.step(0.0, 0.08, -0.62).facing(-30.0F)).pose(Actor.Pose.STAND).act("point"))
 				.say(18, "oswin", "m2.tower.1")
 				// Boats on dry ground, a house with too many windows.
 				.shot(150, Point.at(316.0, 104.0, 322.0), Point.at(297.0, 90.0, 352.0), Point.at(300.0, 94.0, 334.0), Point.at(297.0, 90.0, 352.0))

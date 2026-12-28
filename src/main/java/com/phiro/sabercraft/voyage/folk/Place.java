@@ -6,6 +6,7 @@ import java.util.Map;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
@@ -88,7 +89,8 @@ public record Place(String name, Where where, Kind kind) {
 				double z = Math.floor(at.z) + dz + 0.5;
 				double y = ways.floor(x, at.y, z, 1.1);
 
-				if (!Double.isNaN(y)) {
+				// (Not in a doorway: there one is in everybody's way, and the door falls shut on them.)
+				if (!Double.isNaN(y) && !Ways.door(OsmaraMap.get().at((int) Math.floor(x), (int) Math.floor(y + 0.1), (int) Math.floor(z)))) {
 					double d = Math.hypot(x - at.x, z - at.z) + Math.abs(y - at.y) * 1.5;
 
 					if (d < least) {

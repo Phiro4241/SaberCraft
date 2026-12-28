@@ -70,7 +70,7 @@ final class FortMarks {
 
 		c.mark("fort.elin", 433.0, 99, 113.4, 90);
 		c.mark("fort.elin.door", 425.5, 99, 112.5, -90);
-		c.mark("fort.elin.bed", 432.0, 99.12, 109.6, 90);
+		c.mark("fort.elin.bed", 432.0, 99.42, 109.6, 90);
 		c.mark("fort.elin.wall", 432.5, 99, 115.4, 0);
 		c.mark("fort.question", 388.0, 99, 112.6, 90);
 		c.mark("fort.evidence", 393.0, 99, 104.6, 90);

@@ -173,7 +173,7 @@ final class HouseRooms {
 		this.put("rug_long", 294.0, y, 356.2, 90, 1);
 		this.put("clock_stand", 296.6, y, 353.72, 0, 1);
 		this.put("notices", 291.6, y + 1.2, 361.5, 180, 3);
-		this.put("settle", 293.2, y, 361.6, 180, 2);
+		this.put("settle", 292.2, y, 361.6, 180, 2);
 		// The place under the stairs: a blanket for a door.
 		this.put("oq_hideout", 287.95, y, 354.3, 90, 0);
 		this.put("oq_blanket", 288.98, y, 354.0, 90, 0);

@@ -42,7 +42,7 @@ public final class CraftFeel {
 			Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 
 			for (ActorView a : ActorScene.actors()) {
-				to.accept(new Craft.Standing(a.def.look(), a.state(), corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.speed > 0.05F));
+				to.accept(new Craft.Standing(a.def.look(), a.state(), corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.def.scale(), a.speed > 0.05F));
 			}
 		};
 		ClientTickEvents.END_CLIENT_TICK.register(CraftFeel::tick);

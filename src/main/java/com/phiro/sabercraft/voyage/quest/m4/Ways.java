@@ -92,7 +92,7 @@ public final class Ways {
 		Where box = Where.of("fort.crane").facing(180.0F);
 		// (He keeps his dome still for it, and the small one looks for no ground: see {@code figure/Astromech} and {@code Scribe}.)
 		s.cast("r2v7", box).state |= 4;
-		s.cast("m31", box.step(0.045, 0.957, 0.075)).state = 1;
+		s.cast("m31", box.step(0.045, 0.957, 0.075)).close("r2v7").state = 1;
 	}
 
 	/** The player is in the crate: off it goes. */

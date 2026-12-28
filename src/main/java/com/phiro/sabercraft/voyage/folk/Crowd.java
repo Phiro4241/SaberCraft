@@ -609,7 +609,8 @@ public final class Crowd {
 		double most = Math.max(0.06, l.moved * 1.35 + 0.012);
 
 		if (d > 6.0) {
-			most = d;
+			// (Left behind: they run, where one can see it.)
+			most = near && d < 24.0 && (Sight.seen(s, a.pos()) || Sight.seen(s, new Vec3(x, floor, z))) ? Math.max(most, 0.3) : d;
 		}
 
 		// (Quite up to their own place, or two stand in each other half.)
@@ -734,7 +735,7 @@ public final class Crowd {
 		soul.asideX = 0.0;
 		soul.asideZ = 0.0;
 
-		for (double far : new double[] {0.0, 0.7, 1.1, 1.6}) {
+		for (double far : new double[] {0.0, 0.7, 1.1, 1.6, 2.2, 2.9}) {
 			for (int i = 0; i < (far == 0.0 ? 1 : 8); i++) {
 				// (Rather back or to the side than before the others.)
 				double turn = Math.PI + (i % 2 == 0 ? 1 : -1) * (i + 1) / 2 * Math.PI / 4.0;

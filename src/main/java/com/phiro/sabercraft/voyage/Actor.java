@@ -88,6 +88,11 @@ public final class Actor {
 	public String quest = "";
 	/** The conversation it opens, when no quest has another for it (empty: {@code == <key>}, else its calls). */
 	public String talk = "";
+	/**
+	 * Whom they are close to on purpose, by name ({@code ""}: the player): held by the hand, embraced, carried, side by side
+	 * on a bench. Between all others there is always room, see {@link Room}.
+	 */
+	public java.util.Set<String> close = java.util.Set.of();
 	/** Values of whoever leads it. */
 	public final Map<String, Double> memory = new HashMap<>();
 
@@ -101,6 +106,8 @@ public final class Actor {
 	public float moved;
 	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
 	public float driven;
+	/** Just sitting down or getting up: on its way between a seat and the floor before it. */
+	public boolean between;
 	/** What it does for a moment on top of what it is doing (the gestures a conversation tells of), or null. */
 	@Nullable Show show;
 	private float arriveYaw = Float.NaN;
@@ -222,6 +229,12 @@ public final class Actor {
 		return this;
 	}
 
+	/** Close to these on purpose (see {@link #close}); none: to nobody any more. */
+	public Actor close(String... keys) {
+		this.close = java.util.Set.of(keys);
+		return this;
+	}
+
 	public Actor named(String key) {
 		this.name = key;
 		return this;
@@ -253,6 +266,14 @@ public final class Actor {
 		if (points.isEmpty()) {
 			this.arrive();
 		}
+	}
+
+	/** On the way already, but from farther off: first along these points. */
+	void comesBy(List<Vec3> points) {
+		List<Vec3> rest = List.copyOf(this.way);
+		this.way.clear();
+		this.way.addAll(points);
+		this.way.addAll(rest);
 	}
 
 	public void stop() {
@@ -353,6 +374,14 @@ public final class Actor {
 
 	public @Nullable Vec3 goal() {
 		return this.way.isEmpty() ? null : this.way.peekLast();
+	}
+
+	/** Its way ends there instead: a little beside where it was to end. */
+	void endAt(Vec3 end) {
+		if (!this.way.isEmpty()) {
+			this.way.removeLast();
+			this.way.addLast(end);
+		}
 	}
 
 	/** The points of its way within that distance (for doors that open before it). */
@@ -461,7 +490,8 @@ public final class Actor {
 			double length = Math.max(1.0E-4, Math.hypot(dx, dz));
 			double ahead = ((stand.x - this.x) * dx + (stand.z - this.z) * dz) / length;
 
-			if (stand.distanceToSqr(this.x, this.y, this.z) < 1.0 && ahead > 0.1) {
+			// (With a barrow or a crate before one, a hand farther off.)
+			if (stand.distanceToSqr(this.x, this.y, this.z) < (Room.elbows(this) ? 1.5 : 1.0) && ahead > 0.1) {
 				this.blocked++;
 				this.moved = 0.0F;
 				return;

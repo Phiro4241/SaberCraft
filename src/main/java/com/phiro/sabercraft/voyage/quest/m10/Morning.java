@@ -215,7 +215,7 @@ public final class Morning {
 		}
 
 		// (In the pool at the foot of the slip: the hand of water that has come.)
-		s.cast("rorrak", Where.map(343.6, 64.5, 290.5, -60.0F)).act("think");
+		s.cast("rorrak", Where.map(343.6, 65.0, 290.5, -60.0F)).act("think");
 		s.cast("m31", new Where(Where.PLANET, new Vec3(341.2, 66.0, 288.5), -60.0F));
 		hatched(s);
 

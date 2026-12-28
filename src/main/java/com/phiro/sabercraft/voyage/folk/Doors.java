@@ -20,7 +20,7 @@ import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Phase 34: wooden doors open for whoever walks up to them near the player, and fall shut behind
- * them. What the player opened by hand stays as it is.
+ * them; never on somebody who has stopped in the doorway. What the player opened by hand stays as it is.
  */
 final class Doors {
 	private static final double NEAR = 46.0;
@@ -61,11 +61,24 @@ final class Doors {
 
 			if (!(state.getBlock() instanceof DoorBlock door) || !state.getValue(DoorBlock.OPEN)) {
 				all.remove();
-			} else if (one.getValue() < now && s.world(me).distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) > 1.7) {
+			} else if (one.getValue() < now && s.world(me).distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5) > 1.7 && !within(s, pos)) {
 				door.setOpen(null, level, state, pos, false);
 				all.remove();
 			}
 		}
+	}
+
+	/** Whether somebody stands in that doorway, or so close to it that the door would hit them. */
+	private static boolean within(VoyageSession s, BlockPos pos) {
+		Vec3 door = s.local(Vec3.atBottomCenterOf(pos));
+
+		for (Actor a : s.actors()) {
+			if (!a.hidden && a.place.equals(Where.PLANET) && Math.abs(a.y - door.y) < 1.5 && Math.max(Math.abs(a.x - door.x), Math.abs(a.z - door.z)) < 0.5 + a.radius * a.scale) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private void at(VoyageSession s, ServerLevel level, Actor a, double x, double z, int now) {

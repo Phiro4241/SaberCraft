@@ -43,8 +43,22 @@ public final class Seat {
 	}
 
 	private static @Nullable Holder now;
+	/** Whether the player sat a tick ago, and which way they looked when they sat down. */
+	private static boolean sat;
+	private static float yaw;
 
 	private Seat() {
+	}
+
+	/** Once a tick: which way somebody sits who has just sat down. */
+	public static void tick(Minecraft client) {
+		boolean sits = client.player != null && sits();
+
+		if (sits && !sat) {
+			yaw = client.player.getYRot();
+		}
+
+		sat = sits;
 	}
 
 	/** Takes the seat (from whoever had it). */
@@ -97,8 +111,8 @@ public final class Seat {
 		}
 
 		if (now == null) {
-			// On an edge, a bench, the ground: the story says so.
-			return sits() ? new float[] {0.0F, 0.0F, Minecraft.getInstance().player.getViewYRot(partial), 2.0F, 0.0F} : null;
+			// On an edge, a bench, the ground: the story says so. The legs stay where they are, only the head looks round.
+			return sits() ? new float[] {0.0F, 0.0F, sat ? yaw : Minecraft.getInstance().player.getViewYRot(partial), 2.0F, 0.0F} : null;
 		}
 
 		return now.posture(partial);

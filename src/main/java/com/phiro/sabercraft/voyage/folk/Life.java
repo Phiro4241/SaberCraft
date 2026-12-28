@@ -16,6 +16,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.People;
+import com.phiro.sabercraft.voyage.Room;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
@@ -32,6 +33,8 @@ public final class Life {
 	private static final double ROOM = 0.6;
 	/** The same for two who both stand. */
 	private static final double STANDS = 0.8;
+	/** The same beside somebody who holds their arms over their head: their elbows stick out. */
+	private static final double COWERS = 1.15;
 	final Crowd crowd = new Crowd(this);
 	final Minds minds = new Minds(this);
 	final Chatter chatter = new Chatter(this);
@@ -242,6 +245,7 @@ public final class Life {
 				rider.scale = 0.74F;
 				rider.pose = Actor.Pose.SIT;
 				rider.attentive = false;
+				rider.close(on.who());
 				s.add(rider);
 				rider.quest = "";
 				this.riders.put(who, on);
@@ -255,7 +259,7 @@ public final class Life {
 				// (Down on their own feet, beside who carried them.)
 				double floor = s.ways(there.place).floor(there.x, there.y, there.z, 3.0);
 				there.at(new Where(there.place, new Vec3(there.x, Double.isNaN(floor) ? under == null ? there.y : under.a.y : floor, there.z), there.yaw));
-				there.pose(Actor.Pose.STAND).act("");
+				there.pose(Actor.Pose.STAND).act("").close();
 			}
 		}
 	}
@@ -390,7 +394,7 @@ public final class Life {
 				double z = from.z + Math.sin(i * Math.PI / 4.0) * far;
 				double floor = ways.floor(x, from.y, z, 0.3);
 
-				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z)
+				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z) && Room.open(s, place, x, floor, z)
 						&& (!near || ways.straight(from, new Vec3(x, floor, z)))) {
 					return new Place(at.name() + " beside", new Where(place, new Vec3(x, floor, z), at.where().yaw()), Place.Kind.STAND);
 				}
@@ -422,12 +426,12 @@ public final class Life {
 	boolean free(VoyageSession s, Actor who, double x, double y, double z) {
 		for (Actor actor : s.actors()) {
 			if (actor != who && !actor.hidden && !actor.down() && actor.height > 1.0F && actor.radius < 0.7F && actor.place.equals(who.place) && Math.abs(actor.y - y) < 1.3
-					&& Math.hypot(actor.x - x, actor.z - z) < STANDS) {
+					&& Math.hypot(actor.x - x, actor.z - z) < (actor.act.equals("cower") ? COWERS : STANDS)) {
 				return false;
 			}
 		}
 
-		return true;
+		return !s.on(who.place) || Math.abs(s.pos().y - y) >= 1.3 || Math.hypot(s.pos().x - x, s.pos().z - z) >= STANDS;
 	}
 
 	/** A quest has put somebody where they are: they get up and go on to the next place of their day (at once, where nobody sees it). */
@@ -446,6 +450,7 @@ public final class Life {
 
 		if (home != null && this.unseen(s, soul.a.where()) && this.unseen(s, home.where()) && !this.isTaken(s, home, soul.key)) {
 			soul.walker.put(home);
+			this.rests(s, soul);
 			this.take(s, soul, home);
 		}
 	}
@@ -468,12 +473,14 @@ public final class Life {
 
 				if (home != null) {
 					soul.walker.put(home);
+					this.rests(s, soul);
 					soul.now = null;
 				}
 			} else if (stop == null) {
 				// (Every place of this hour is somebody else's.)
 				if (soul.day != null && soul.day.home() != null) {
 					soul.walker.put(soul.day.home());
+					this.rests(s, soul);
 					soul.now = null;
 				}
 			} else {
@@ -713,6 +720,7 @@ public final class Life {
 		if (soul.walker.lost() > 1 && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
 			// (No way there: they are home as soon as nobody looks.)
 			soul.walker.put(home);
+			this.rests(s, soul);
 			return;
 		}
 
@@ -720,7 +728,17 @@ public final class Life {
 			return;
 		}
 
-		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, null);
+		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, () -> this.rests(s, soul));
+	}
+
+	/** Home before their time: by night they sleep, by day they lie awake there; whatever they were busy with has stayed where it was. */
+	private void rests(VoyageSession s, Soul soul) {
+		boolean lies = soul.a.pose == Actor.Pose.LIE;
+		soul.act(new Stop.Acted(!lies ? "" : s.hour() > 21.0 || s.hour() < 7.0 ? "sleep" : "listen", "_"));
+
+		if (lies) {
+			soul.a.held = "";
+		}
 	}
 
 	/** On to the next stop of the round. */

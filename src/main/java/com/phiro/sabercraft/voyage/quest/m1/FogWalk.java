@@ -461,8 +461,15 @@ public final class FogWalk {
 		lift.attentive = false;
 		lift.state = Craft.wheel(QuaySlip.LIFT_WHEEL);
 		Companions.leave(s, "pip");
+		Vec3 from = s.restored() || s.actor("pip") == null ? null : s.actor("pip").pos();
 		Actor pip = s.cast("pip", Where.map(LIFT.x + 1.1, DEEP + 0.1, LIFT.z - 0.9, -70.0F));
 		pip.act("lookout").hold("shell");
+
+		if (from != null && from.distanceTo(pip.pos()) < 5.0) {
+			// (He hops in after one.)
+			pip.ride(Track.from(from.x, from.y, from.z).to(9, pip.x, pip.y, pip.z).level(), null);
+		}
+
 		s.sound("voyage.lift_loop", LIFT.add(0.0, -14.0, 0.0), 1.4F, 0.95F);
 		s.after(10, () -> {
 			lift.ride(Track.from(LIFT.x, DEEP, LIFT.z).to(UP, LIFT.x, LIFT.y, LIFT.z).level(), () -> {
@@ -495,10 +502,10 @@ public final class FogWalk {
 				.at(20, s -> s.actor("pip").act("read"))
 				.say(28, "pip", "m1.home.2")
 				.shot(120, Point.at(326.4, 87.5, 289.7), Point.at(329.0, 86.9, 287.4), Point.at(326.9, 87.3, 289.3), Point.at(329.0, 86.9, 287.4))
-				.at(6, s -> s.walk("pip", "town.quay.lift.top", 2.2))
+				.at(6, s -> s.walk(s.actor("pip"), Where.map(329.35, 86.0, 287.45, 90.0F), 3.3, null))
 				.at(10, s -> s.actor("marl").pose(Actor.Pose.KNEEL).hold(""))
 				.at(26, s -> {
-					s.cast("pip", Where.map(329.35, 86.0, 287.45, 90.0F)).act("hug");
+					s.cast("pip", Where.map(329.35, 86.0, 287.45, 90.0F)).act("hug").close("marl");
 					s.actor("marl").act("hug");
 				})
 				// She counts them back in.

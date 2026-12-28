@@ -49,7 +49,7 @@ town.well haul:bucket+pour:bucket 14-24 | town.house4.door+0,1 ~carry:bucket kno
 = dock.tally man,woman 7-18
 town.idle.11 count:datapad+write:datapad+point 30-50 | town.dock.fuel+1.5,0 write:datapad+think 20-36 | town.dock.hall+2,2 count:datapad 20-30
 = dock.weld docker,man 7-18 x2 w1.5
-@324,80,204.4,-180 weld:welder 40-70 | @330.5,80,203.5,-180 weld:welder+hammer:hammer 40-70 | @342,80,206.3,90 hammer:hammer+repair:wrench 30-60
+@324.1,80,204.45,-180 weld:welder 40-70 | @330.5,80,203.5,-180 weld:welder+hammer:hammer 40-70 | @342,80,206.3,90 hammer:hammer+repair:wrench 30-60
 = dock.repair repair,repair,dockdroid 0-24 x2 w1.8
 @330.4,80,206.5,90 repair 20-40 | @326,80.25,238.3,45 repair 20-40 | town.idle.13+1.4,0 think 10-18 | @322.5,80,203.5,-90 repair 20-40
 = dock.edge docker,docker 9-17.5,11.5-13 w1.4
@@ -57,9 +57,9 @@ town.dock.corner.seat smoke:pipe+eat:bread+laugh 50-90 | town.idle.12 stretch+ta
 = quay.carry docker,docker,fisher 6-18.5 x3 w2.4
 town.quay.plaza+1.2,-1.4 haul:sack 8-14 | town.harbour.door+1.6,0.4 ~carry:sack stretch+talk 8-14 | town.quay.north+0.8,-1.2 ~carry:crate count 8-14 | town.workshop.door+0,0.6 ~carry:crate knock+talk 8-14
 = quay.smoke docker,old,fisher 7-21.5 x2 w2
-town.quay.edge+-3.4,0.1 !lean+smoke:pipe+lookout 50-90 | town.quay.south+0.6,0 smoke:pipe+think+talk 40-70
+@349.5,86,240.5,-90 smoke:pipe+lookout+crossed 50-90 | town.quay.south+0.6,0 smoke:pipe+think+talk 40-70
 = quay.fish fisher,old,man 5-19 x2 w1.8
-town.bastion.walk+0,0 fish:rod 90-160 | town.quay.lift.top+1.4,0 fish:rod 90-160
+town.bastion.walk+0.6,-0.2 fish:rod 90-160 | town.quay.lift.top+1.4,0 fish:rod 90-160
 = quay.nets fisher,fisher,woman 6-18 x2 w2
 town.idle.17 mend:net 50-90 | town.quay.gate+-1.6,-2 mend:net+talk 50-90 | town.lamp.10+0.2,-1.4 mend:net+hum 50-90
 = quay.bench old,old,woman 8-20 x2 w1.8
@@ -131,9 +131,9 @@ town.house4.shop+0.4,0.6 tinker:tool+think 70-120 | town.house4.in listen+think 
 = potter man:3 7-19 w1.4
 town.house8.wheel.seat tinker+hum 80-140 | town.house8.table.seat drink:mug+think 40-60 | town.house8.door sweep:broom+stretch 20-36
 = sisters old:12+old:15 9-19 w1.5
-town.house5.door+0.8,1 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
+@294.4,86,260.3,180 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
 = mother3 woman:11 6-21 w1.5
-@252.9,99,222.2,-120 cook:ladle+polish:plate 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+1,0.8 sweep:broom+wave+lookout 24-44
+@252.9,99,222.2,-120 cook:ladle+polish:plate 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+0.6,2.6 sweep:broom+wave+lookout 24-44
 = tag child+child+child 8.5-12,14-18.6 w2.2
 town.commons.play laugh+dance 5-9 *4 | town.idle.10 count+point 3-6 *4 | town.commons.play+-5,2 dance 3-6 *4 | town.wash+-1.6,-2 laugh+wave 3-6 *4 | town.idle.9+1,0 stretch 3-5 *4
 = tag2 child+child 9-12.5,14-18.4 w1.7
@@ -141,7 +141,7 @@ town.square+2.6,1 dance+laugh 5-9 *3.8 | town.idle.1 point+laugh 4-7 *3.8 | town
 = kid.fish child 9-18 w1.2
 town.quay.ledge.seat fish:rod+hum 60-120 | town.slip.top+1.2,1.4 count:shell+think 20-40
 = kid.sit child,child 10-18.5 x2 w1.3
-town.commons.table.seat write:drawing+hum 50-90 | town.house3.door+-1.6,1.4 count:shell+hum 30-60 | town.house3.table2.seat write:drawing+hum 40-70
+town.commons.table.seat write:drawing+hum 50-90 | town.house3.door+-1.6,2.2 count:shell+hum 30-60 | town.house3.table2.seat write:drawing+hum 40-70
 = kid.watch child 9-18 w1
 town.dock.gallery lookout+point 30-60 | town.checkpoint+3.4,2.6,-90 lookout+salute 16-30 ?!done:m8
 = sweeper woman,old,man 6-9,16-19 x2 w1.2
@@ -176,11 +176,11 @@ town.cantina.booth1b.seat listen+drink:mug+nod 90-150 | town.cantina.booth3b.sea
 = cantina.stand docker,man 18-23.6 x2 w1.8
 town.cantina.bar+1.95,0.05 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | @300.5,84,275.65,0 crossed+talk 30-50
 = cantina.dance woman+man 19-23.4 w1.6
-town.cantina.stage+2,2.2 dance+laugh 40-70 | @294.2,84,276.4,150 drink:mug+talk 30-50
+town.cantina.stage+1.9,2.6 dance+laugh 40-70 | @294.2,84,276.4,150 drink:mug+talk 30-50
 = cantina.block man:42 18.5-23 w0.8
 town.cantina.gallery.seat drink:mug+think+point 90-150
 = cantina.serve woman:21 11-14.5,17-23.6 w2
-town.cantina.bar+0,4.85,180 pour:jug+think 8-14 | town.cantina.table1.seat+0.7,1.1,150 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
+town.cantina.bar+0,4.85,180 pour:jug+think 8-14 | @289.2,84,278.3,125 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
 
 # --- The Empire --------------------------------------------------------------------------------------------------------------------------------
 
@@ -282,7 +282,7 @@ mist.shop trade+count:coins+think 60-110
 = mist.talk fisher,woman,man 7-21 x3 w2
 mist.idle.3 talk+laugh 30-60 | mist.idle.4 lookout+think 30-60 | mist.square talk+nod 24-44 | mist.idle.5 smoke:pipe+lookout 40-60
 = mist.kids child+child 9-18.5 w1.8
-mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing.top wave+lookout 8-14 *3.2
+mist.square+1,-0.6 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.landing.top wave+lookout 8-14 *3.2
 = mist.night fisher 20-24,0-5 w2
 mist.landing.top lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
 = mist.keeper woman:31 10-23.6 w2.4

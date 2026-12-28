@@ -114,7 +114,7 @@ public final class Mission9 {
 		s.cast("kestrel", Where.map(325.4, 86.0, 254.6, 120.0F)).act("think");
 		s.cast("sefa", "town.harbour.desk.seat").pose(Actor.Pose.SIT).act("write");
 		s.cast("mira", Where.map(322.3, 86.0, 255.3, -90.0F)).act("crossed");
-		s.cast("dax", Where.map(315.5, 80.0, 226.0, -90.0F)).act("repair");
+		s.cast("dax", Where.map(314.8, 80.0, 226.0, -90.0F)).act("repair");
 
 		if (s.has("c2.barricades")) {
 			// (Where he used to sit there is a barricade now; he sits before it, his back against it.)
@@ -134,7 +134,7 @@ public final class Mission9 {
 		}
 
 		if (s.has("c2.taken.wenna")) {
-			s.cast("elin", Where.map(342.12, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
+			s.cast("elin", Where.map(342.05, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
 		} else {
 			s.cast("wenna", Where.map(347.6, 86.0, 266.0, -90.0F)).act("listen");
 		}
@@ -270,8 +270,9 @@ public final class Mission9 {
 	}
 
 	private static void aboard(VoyageSession s) {
-		s.cast(Dusk.mate(s), Where.map(Out.RAMP_X + 1.4, 140.0, Out.RAMP_Z - 0.9, -90.0F));
-		s.cast("corin", Where.map(Out.RAMP_X + 2.2, 140.0, Out.RAMP_Z + 0.8, -90.0F));
+		// (On their way up the ramp.)
+		s.cast(Dusk.mate(s), Where.map(Out.RAMP_X + 1.4, 140.59, Out.RAMP_Z - 0.6, -90.0F)).close("m9.falcon");
+		s.cast("corin", Where.map(Out.RAMP_X + 2.4, 141.02, Out.RAMP_Z + 0.5, -90.0F)).close("m9.falcon");
 		Actor falcon = s.cast("m9.falcon", "falcon", Out.PAD);
 		falcon.state = 1;
 	}

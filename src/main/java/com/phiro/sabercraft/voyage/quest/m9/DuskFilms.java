@@ -84,12 +84,14 @@ public final class DuskFilms {
 
 	/** Where there is ground beside the player: at the right, else at the left. */
 	private static Where beside(VoyageSession s, Where me) {
-		for (double side : new double[] {-1.2, 1.2, 0.5}) {
-			Where where = me.step(side, 0.0, -0.5);
-			double floor = s.ways(where.place()).floor(where.at().x, where.at().y, where.at().z, 0.3);
+		for (double side : new double[] {-1.2, 1.2, -0.8, 0.8}) {
+			for (double ahead : new double[] {-0.5, 0.2, 0.8}) {
+				Where where = me.step(side, 0.0, ahead);
+				double floor = s.ways(where.place()).floor(where.at().x, where.at().y, where.at().z, 0.8);
 
-			if (!Double.isNaN(floor)) {
-				return where;
+				if (!Double.isNaN(floor)) {
+					return where.step(0.0, floor - where.at().y, 0.0);
+				}
 			}
 		}
 

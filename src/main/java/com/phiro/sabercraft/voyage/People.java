@@ -62,6 +62,17 @@ public final class People {
 		return actor;
 	}
 
+	/** Whether that is the look of somebody: a person, a droid, a beast; not a craft, a rope, a light. */
+	public static boolean known(String look) {
+		int end = 0;
+
+		while (end < look.length() && look.charAt(end) != ':' && look.charAt(end) != '+') {
+			end++;
+		}
+
+		return KINDS.containsKey(look.substring(0, end));
+	}
+
 	/** Sets what the kind of its model says. */
 	static void fit(Actor actor) {
 		int colon = actor.look.indexOf(':');

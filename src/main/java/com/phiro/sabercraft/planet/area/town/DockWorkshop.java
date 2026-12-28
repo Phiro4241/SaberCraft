@@ -119,7 +119,7 @@ final class DockWorkshop {
 		int y = UP;
 		// The bed under the eastern window, the whole wall by it full of things from the sky.
 		c.prop("bed_wood", 314.4, y, 256.2, 0.0F, 1);
-		c.mark("town.workshop.bed", 314.4, y, 256.2, 0);
+		c.mark("town.workshop.bed", 314.4, y + 0.55, 256.2, 0);
 		wall(c, "poster", 314, y + 1.3, 254, Direction.SOUTH, 1);
 		wall(c, "poster", 312, y + 1.2, 254, Direction.SOUTH, 7);
 		c.prop("toy_boat", 308.4, y + 2.05, 254.5, 80.0F, 1);

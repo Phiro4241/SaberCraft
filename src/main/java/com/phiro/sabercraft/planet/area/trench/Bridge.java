@@ -88,7 +88,8 @@ final class Bridge {
 		for (int x = WEST; x <= END + 1; x++) {
 			for (int z = 471; z <= 479; z++) {
 				int m = Math.abs(z - 475);
-				double end = END - Noise.hash(1, 7, z, 862) * 3.5 - (m >= 3 ? 1.2 : 0);
+				// (On the south side the planks break off in one line: room for two to sit there.)
+				double end = z == 477 || z == 478 ? END - 3 : END - Noise.hash(1, 7, z, 862) * 3.5 - (m >= 3 ? 1.2 : 0);
 
 				if (x > end) {
 					continue;

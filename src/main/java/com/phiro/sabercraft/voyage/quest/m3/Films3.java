@@ -114,7 +114,7 @@ public final class Films3 {
 
 					if (hale != null) {
 						hale.stop();
-						hale.at(Bridge.HIS.step(0.0, 0.0, -1.3));
+						hale.at(Bridge.KNEELS);
 						hale.pose = Actor.Pose.KNEEL;
 						hale.act("kneelhurt");
 					}

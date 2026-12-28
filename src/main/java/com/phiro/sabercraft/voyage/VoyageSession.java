@@ -85,6 +85,10 @@ public final class VoyageSession {
 
 	@Nullable VoyageTalk talk;
 	@Nullable FilmRun film;
+	/** That nobody stands in somebody else. */
+	final Room room = new Room(this);
+	/** Only for checks that let the story go by itself: hears what else the client would be told, and the client nothing. */
+	java.util.function.@Nullable BiConsumer<String, CompoundTag> listener;
 
 	private float tide;
 	private float weather;
@@ -945,6 +949,7 @@ public final class VoyageSession {
 			}
 
 			// (As somebody newly made is: not as an earlier scene left them.)
+			actor.close();
 			actor.attentive = true;
 			actor.talks = true;
 		}
@@ -1301,6 +1306,11 @@ public final class VoyageSession {
 
 	/** Tells the client something once (see the client's cues). */
 	public void cue(String kind, CompoundTag data) {
+		if (this.listener != null) {
+			this.listener.accept(kind, data);
+			return;
+		}
+
 		ServerPlayer player = this.player();
 
 		if (player != null && ServerPlayNetworking.canSend(player, VoyagePayload.TYPE)) {
@@ -1372,7 +1382,14 @@ public final class VoyageSession {
 		tag.putInt("stay", stay);
 		tag.putInt("out", out);
 		tag.putString("key", words);
+		this.room.dark(in, stay);
 		this.cue("fade", tag);
+	}
+
+	/** What nobody should see happen (people who stand somewhere else from then on): in a moment of black. */
+	public void unseen(Runnable what) {
+		this.fade(8, 6, 12, "");
+		this.after(10, what);
 	}
 
 	/** The picture shakes ({@code strength} about 0.2 to 2). */
@@ -1666,6 +1683,7 @@ public final class VoyageSession {
 
 		this.tellMusic();
 		this.showWorld();
+		this.room.tick();
 		this.tell(player);
 
 		if (this.ticks % 10 == 0) {
@@ -1742,7 +1760,7 @@ public final class VoyageSession {
 		Quest.Stage by = this.ruling(stage -> !Float.isNaN(stage.weather));
 		double pace = !Double.isNaN(this.hourTo) ? this.hourStep : this.film != null || this.ruling(stage -> stage.still) != null ? 0.0 : PACE;
 
-		if (ServerPlayNetworking.canSend(player, PlanetStatePayload.TYPE)) {
+		if (this.listener == null && ServerPlayNetworking.canSend(player, PlanetStatePayload.TYPE)) {
 			ServerPlayNetworking.send(player, new PlanetStatePayload(this.progress.hour, pace, (float) this.fogHeight(), by != null ? by.weather : this.weather, jump,
 					this.overlays()));
 		}
@@ -1779,7 +1797,8 @@ public final class VoyageSession {
 			// (Where its way ends something may begin: that belongs to the quest it goes that way for.)
 			this.as(actor.quest, () -> actor.step(here && free && actor.brain == null ? feet : null));
 
-			if (here && free && actor.brain == null) {
+			// (In a film everybody goes as it is written; those of the town who only come along there go round each other as always.)
+			if (here && (free || actor.quest.isEmpty()) && actor.brain == null) {
 				Passing.walked(this, actor, from, yaw);
 			}
 
@@ -1844,7 +1863,7 @@ public final class VoyageSession {
 	}
 
 	private void tellActors(ServerPlayer player) {
-		if (!ServerPlayNetworking.canSend(player, VoyageActorsPayload.TYPE)) {
+		if (this.listener != null || !ServerPlayNetworking.canSend(player, VoyageActorsPayload.TYPE)) {
 			return;
 		}
 

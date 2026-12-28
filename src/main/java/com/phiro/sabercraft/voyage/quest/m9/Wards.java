@@ -58,6 +58,12 @@ public final class Wards {
 				.music("music.voyage_dusk")
 				.enter(s -> {
 					Dusk.opened(s, 7);
+
+					if (Dusk.mate(s).equals("rorrak")) {
+						// (The way they came in: open too for whoever begins here.)
+						s.show("dusk.wall.broken", true);
+					}
+
 					Dusk.follow(s, false);
 					people(s);
 					s.after(50, () -> Dusk.voice(s, "ward"));

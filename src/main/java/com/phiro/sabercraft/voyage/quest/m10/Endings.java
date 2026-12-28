@@ -28,6 +28,8 @@ public final class Endings {
 	private static final Vec3 PLATE = new Vec3(683.4, 13.0, 391.4);
 	/** The gap in the ring. */
 	private static final Vec3 GAP = new Vec3(687.9, 17.0, 382.3);
+	/** The step before it, where somebody stands who fills it. */
+	private static final Vec3 STEP = new Vec3(687.9, 16.5, 382.35);
 	/** The boat on its way home, and where the dark lamp stands. */
 	private static final Vec3 BOAT = new Vec3(376.0, 0.0, 284.0);
 
@@ -217,12 +219,12 @@ public final class Endings {
 				.show(4, s -> s.sound("voyage.quake", null, 0.8F, 1.0F))
 				.show(4, s -> s.shake(0.9, 60))
 				.at(20, s -> s.effect("debris", GAP.add(0.0, 5.0, 0.6), 2.0))
-				.shot(150, Point.at(686.2, 17.8, 378.4), Point.at(687.8, 17.7, 381.8), Point.at(686.5, 17.7, 379.0), Point.at(687.8, 17.65, 381.8))
+				.shot(150, Point.at(686.2, 17.6, 379.1), Point.at(687.8, 17.4, 382.5), Point.at(686.5, 17.5, 379.7), Point.at(687.8, 17.35, 382.5))
 				.lit(10)
 				.free().without().fov(0.82)
 				.at(0, s -> {
 					Actor one = s.actor(who);
-					one.at(Where.map(687.7, 17.0, 381.6, 168.0F));
+					one.at(Where.map(687.7, 16.5, 382.4, 168.0F));
 					one.pose(Actor.Pose.KNEEL).hold("shell").act("listen");
 				})
 				.show(2, s -> RingFilms.sing(s, 1))
@@ -320,14 +322,14 @@ public final class Endings {
 				})
 				.show(0, s -> s.sound("voyage.force_leap", PLATE, 0.8F, 0.8F))
 				.say(22, NAMED, "m10.quay.1")
-				.at(76, s -> s.walk(s.actor("jorin"), new Where(Where.PLANET, GAP, 0.0F), 3.2, null))
-				.shot(110, Point.at(685.0, 18.3, 379.8), Point.at(687.9, 18.4, 382.6), Point.at(685.6, 18.2, 379.7), Point.at(687.9, 18.5, 382.6))
+				.at(76, s -> s.walk(s.actor("jorin"), new Where(Where.PLANET, STEP, 0.0F), 3.2, null))
+				.shot(110, Point.at(685.0, 18.3, 379.8), Point.at(687.9, 18.0, 382.6), Point.at(685.6, 18.1, 379.7), Point.at(687.9, 18.05, 382.6))
 				.lit(10)
 				.fov(0.84)
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.stop();
-					jorin.at(new Where(Where.PLANET, GAP, 180.0F));
+					jorin.at(new Where(Where.PLANET, STEP, 180.0F));
 					jorin.pose(Actor.Pose.STAND).act("push");
 				})
 				.at(10, s -> s.showNow("choir.awake", false))
@@ -349,7 +351,7 @@ public final class Endings {
 				})
 				.show(30, s -> s.sound("voyage.lullaby_hum", GAP, 1.6F, 0.76F))
 				.say(64, who, "m10.quay." + who)
-				.shot(110, Point.at(689.4, 17.6, 378.6), Point.at(687.9, 18.5, 382.4), Point.at(689.0, 18.0, 379.4), Point.at(687.9, 18.6, 382.4))
+				.shot(110, Point.at(689.4, 17.5, 378.6), Point.at(687.9, 18.1, 382.4), Point.at(689.0, 17.8, 379.4), Point.at(687.9, 18.15, 382.4))
 				.lit(10)
 				.fov(0.74)
 				.at(0, s -> s.actor("jorin").act("sing"))
@@ -426,7 +428,8 @@ public final class Endings {
 					Actor jorin = s.actor("jorin");
 					Vec3 brow = RingFilms.BROW;
 					jorin.stop();
-					jorin.pose(Actor.Pose.STAND).act("");
+					// (On its head: that carries him.)
+					jorin.pose(Actor.Pose.STAND).act("").close("singer");
 					jorin.ride(Track.from(683.6, 13.0, 393.8).to(26, 684.2, 13.0, 396.4).to(24, 684.7, 13.9, 398.8).to(26, brow.x, brow.y, brow.z), () -> {
 						jorin.yaw = 180.0F;
 						jorin.headYaw = 180.0F;
@@ -451,12 +454,12 @@ public final class Endings {
 				// Three seconds of nothing.
 				.shot(70, Point.at(690.0, 26.0, 398.0), Point.at(690.0, 5.0, 398.2), Point.at(690.0, 24.0, 398.0), Point.at(690.0, 5.0, 398.2))
 				.free().grey(0.3)
-				.shot(150, Point.at(685.6, 18.1, 379.2), Point.at(688.1, 17.7, 382.6), Point.at(685.9, 18.0, 379.6), Point.at(688.1, 17.8, 382.6))
+				.shot(150, Point.at(685.6, 18.1, 379.2), Point.at(688.1, 17.4, 382.6), Point.at(685.9, 18.0, 379.6), Point.at(688.1, 17.5, 382.6))
 				.lit(9)
 				.fov(0.8).free()
 				.at(16, s -> {
 					// Where the stone is missing stands one more of them; eleven, with one lamp's glass at his belt.
-					Actor kid = Ring.echo(s, "m10.last", "echo:child:28", new Where(Where.PLANET, GAP.add(0.2, 0.0, 0.3), 180.0F), 1.0F);
+					Actor kid = Ring.echo(s, "m10.last", "echo:child:28", new Where(Where.PLANET, STEP.add(0.2, 0.0, 0.25), 180.0F), 1.0F);
 					kid.hold("lantern");
 				})
 				.show(16, s -> s.sound("voyage.force_echo", GAP, 1.2F, 0.9F))
@@ -550,16 +553,19 @@ public final class Endings {
 			him.look = "jorin:bare";
 			him.named("who.jorin.named").pose(Actor.Pose.STAND).hold("").act("lookout");
 			him.attentive = false;
+			him.close("m10.home");
 		} else {
 			Actor kestrel = s.cast("kestrel", aboard(1.2, 0.05));
 			kestrel.pose(Actor.Pose.STAND).hold("").act("lookout");
 			kestrel.attentive = false;
+			kestrel.close("m10.home");
 		}
 
 		Actor who = s.cast(elin ? "elin" : "wenna", aboard(0.3, 0.0));
 		who.at(new Where(Where.PLANET, step(0.0, 0.42, 0.25), HEADS));
 		who.pose(Actor.Pose.SIT).act("listen");
 		who.attentive = false;
+		who.close("m10.home");
 	}
 
 	/** Who has stood there all night. */

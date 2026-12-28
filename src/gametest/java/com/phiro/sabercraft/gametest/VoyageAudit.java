@@ -20,23 +20,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.FlightRun;
+import com.phiro.sabercraft.voyage.Stands;
 import com.phiro.sabercraft.voyage.Voyage;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Looks on while a script plays, whatever it plays: whether two people share one place, whether somebody at rest hangs in the
- * air, sits on nothing or stands in a wall. What lasts for three seconds is told in the log ({@code AUDIT ...}), and at once
+ * air, sits on nothing or stands in a wall (see {@link Stands}). What lasts for three seconds is told in the log ({@code AUDIT ...}), and at once
  * what flies badly ({@link FlightRun}).
  */
 final class VoyageAudit {
@@ -44,7 +43,6 @@ final class VoyageAudit {
 	private static final int EVERY = 20;
 	/** (So many looks in a row.) */
 	private static final int LASTS = 3;
-	private static final double SEAT = 0.5;
 	private static final Map<String, Integer> SEEN = new HashMap<>();
 	private static final Map<String, String> TOLD = new TreeMap<>();
 	/** What stands about and is no person: where it rests is told once ({@code STOP ...}), for {@code PlanetPreview --planes}. */
@@ -134,7 +132,6 @@ final class VoyageAudit {
 		}
 
 		Map<String, String> now = new HashMap<>();
-		List<Actor> people = new ArrayList<>();
 
 		for (Actor actor : s.actors()) {
 			if (!actor.hidden && !actor.walking() && actor.moved < 0.001F && Where.PLANET.equals(actor.place) && CRAFTS.contains(actor.look.split(":")[0]) && actor.pitch == 0.0F && actor.roll == 0.0F) {
@@ -144,28 +141,13 @@ final class VoyageAudit {
 					SaberCraft.LOGGER.info("STOP {}", stop);
 				}
 			}
-
-			if (!actor.hidden && !actor.down() && !actor.solid && !actor.key.startsWith("sky.") && !actor.look.startsWith("lift") && !actor.walking() && actor.moved < 0.01F && actor.driven < 0.01F && s.on(actor.place) && person(actor) && actor.distance(s.pos()) < NEAR) {
-				people.add(actor);
-			}
 		}
 
-		for (int i = 0; i < people.size(); i++) {
-			Actor a = people.get(i);
+		now.putAll(Stands.look(s, NEAR, false));
+		String me = Stands.player(s);
 
-			for (int j = i + 1; j < people.size(); j++) {
-				Actor b = people.get(j);
-
-				if (Math.abs(a.y - b.y) < 1.2 && Math.hypot(a.x - b.x, a.z - b.z) < least(a, b) && !carries(a, b) && !carries(b, a)) {
-					now.put("two " + a.key + " " + b.key, "TWO IN ONE PLACE: " + tell(a) + " | " + tell(b));
-				}
-			}
-
-			String wrong = people.stream().anyMatch(b -> carries(b, a)) ? null : stands(s, a);
-
-			if (wrong != null) {
-				now.put(wrong.substring(0, 4) + a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), wrong + ": " + tell(a));
-			}
+		if (me != null) {
+			now.put("player " + Mth.floor(s.pos().x) + " " + Mth.floor(s.pos().z), me);
 		}
 
 		SEEN.keySet().retainAll(now.keySet());
@@ -177,20 +159,6 @@ final class VoyageAudit {
 		}
 	}
 
-	/** Whether somebody small sits on the other one's back. */
-	private static boolean carries(Actor under, Actor rider) {
-		return rider.pose == Actor.Pose.SIT && under.pose == Actor.Pose.STAND && rider.y - under.y > 0.3 && Math.hypot(rider.x - under.x, rider.z - under.z) < 0.4;
-	}
-
-	/** So near two may be to each other at the least: things lie side by side on a table, and somebody sits on a stool. */
-	private static double least(Actor a, Actor b) {
-		boolean thing = a.look.startsWith("prop:") || b.look.startsWith("prop:");
-		boolean stand = a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND;
-		// (A child that is held by the hand walks close by.)
-		boolean child = a.look.startsWith("child") || b.look.startsWith("child");
-		return !thing ? stand && !child ? 0.7 : 0.5 : a.look.startsWith("prop:") && b.look.startsWith("prop:") || !stand ? 0.0 : 0.5;
-	}
-
 	/** (Beasts, ships, gulls in the air, the stone that is held up, small animals and droids that hover have their own rules.) */
 	private static boolean person(Actor a) {
 		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("echo:") && !a.look.endsWith(":helmet") && !a.look.startsWith("gulls") && !a.look.equals("stone:lintel") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
@@ -198,86 +166,6 @@ final class VoyageAudit {
 
 	private static String tell(Actor a) {
 		return String.format(Locale.ROOT, "%s (%s) at %s %.2f %.2f %.2f yaw %.0f, %s%s%s", a.key, a.look, a.place, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "" : " " + a.act, a.quest.isEmpty() ? "" : ", of " + a.quest);
-	}
-
-	private static @org.jspecify.annotations.Nullable String stands(VoyageSession s, Actor a) {
-		ServerLevel level = s.level(a.place);
-		Vec3 at = s.world(a.pos());
-
-		if (!level.isLoaded(BlockPos.containing(at))) {
-			return null;
-		}
-
-		if (a.pose == Actor.Pose.STAND || a.pose == Actor.Pose.CROUCH || a.pose == Actor.Pose.KNEEL) {
-			// (Aboard, the table and the couch's back are an unseen row higher than they are drawn, so that nobody climbs them.)
-			boolean ship = !a.place.equals(Where.PLANET);
-			double top = top(level, new AABB(at.x - 0.22, at.y - 1.5, at.z - 0.22, at.x + 0.22, at.y + 0.6, at.z + 0.22), ship ? at.y + 0.05 : Double.MAX_VALUE);
-
-			// (What moves carries them: a lift, a crate.)
-			if (Double.isNaN(top) || top < at.y - 0.13) {
-				for (Actor other : s.actors()) {
-					if (other.solid && other.place.equals(a.place) && other.box().inflate(0.1).intersects(a.box())) {
-						return null;
-					}
-				}
-
-				return Double.isNaN(top) ? "OVER NOTHING" : String.format(Locale.ROOT, "HANGS %.2f IN THE AIR", at.y - top);
-			}
-
-			if (top > at.y + 0.13) {
-				return String.format(Locale.ROOT, "SUNK %.2f INTO THE GROUND", top - at.y);
-			}
-
-			if (!(ship && a.look.startsWith("prop:")) && !Double.isNaN(top(level, new AABB(at.x - 0.12, at.y + 0.75, at.z - 0.12, at.x + 0.12, at.y + (a.pose == Actor.Pose.STAND ? 1.65 : 1.0), at.z + 0.12)))) {
-				return "IN A WALL";
-			}
-		} else if (a.pose == Actor.Pose.SIT) {
-			// (Aboard, unseen lids over the seats keep the player off them: they are no part of the seat.)
-			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2), a.place.equals(Where.PLANET) ? Double.MAX_VALUE : at.y + SEAT + 0.05);
-
-			if (Double.isNaN(top) || top < at.y + SEAT - 0.2) {
-				// (On a crate, on a stool that somebody put there: a thing, not a block.)
-				for (Actor other : s.actors()) {
-					if (other.look.startsWith("prop:") && !other.hidden && other.place.equals(a.place) && Math.hypot(other.x - a.x, other.z - a.z) < 0.35 && Math.abs(other.y - a.y) < 0.2) {
-						return null;
-					}
-				}
-
-				return "SITS ON NOTHING";
-			}
-
-			if (top > at.y + SEAT + 0.2) {
-				// (The back of a bench that stands askew reaches a little under the sides of who sits on it.)
-				double middle = top(level, new AABB(at.x - 0.05, at.y - 0.6, at.z - 0.05, at.x + 0.05, at.y + 1.1, at.z + 0.05));
-
-				if (Double.isNaN(middle) || middle > at.y + SEAT + 0.2) {
-					return String.format(Locale.ROOT, "SITS %.2f IN THE SEAT", top - at.y - SEAT);
-				}
-			}
-		}
-
-		return null;
-	}
-
-	/** The highest solid thing in a box of the world (cut off at its lid), or NaN. */
-	private static double top(ServerLevel level, AABB box) {
-		return top(level, box, Double.MAX_VALUE);
-	}
-
-	/** The same without what only begins above that height. */
-	private static double top(ServerLevel level, AABB box, double below) {
-		double top = Double.NaN;
-
-		for (VoxelShape shape : level.getBlockCollisions(null, box)) {
-			for (AABB part : shape.toAabbs()) {
-				if (part.intersects(box) && part.minY < below) {
-					double y = Math.min(part.maxY, box.maxY);
-					top = Double.isNaN(top) ? y : Math.max(top, y);
-				}
-			}
-		}
-
-		return top;
 	}
 
 	/** Every kind of block of the planet, used and struck by a player as a real one would: nothing may turn into something else. */

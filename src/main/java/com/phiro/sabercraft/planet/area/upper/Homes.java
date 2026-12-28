@@ -76,7 +76,7 @@ final class Homes {
 		At b = a.up(4);
 		b.p("bed_wood", -2.6, 0, 1.4, 0, 1).p("table_side", -1.4, 0, 0.6, 0, 1).l("lamp_table", -1.4, 0.62, 0.6, 0, 1).p("wardrobe", 0.4, 0, 3.9, 180, 0).p("map_wall", -3.6, 1.2, -1.4, -90, 2).p("chest", -1.0, 0, -3.2, 0, 1).p("clock_wall", -0.6, 1.4, -3.9, 0, 0);
 		b.p("rug_round", -0.6, 0.01, 1.6, 0, 1).p("books_stack", -3.2, 0, -0.4, 60, 2).p("picture", 1.4, 1.2, 3.8, 160, 3).l("lantern_hung", 1.2, 2, 1.4, 0, 0);
-		b.mark("upper.house1.bed", 0.4, 0, 1.2, 90);
+		b.mark("upper.house1.bed", -2.6, 0.55, 1.4, 0);
 		// Top: the world as it was. Light from all sides.
 		At t = a.up(8);
 		t.p("table_long", -1.4, 0, 1.2, 90, 2).p("globe_sea", -3.0, 0, -1.6, 0, 0).p("upper_telescope", 0.2, 0, 3.0, 0, 0).p("upper_telescope", -3.2, 0, 2.2, 60, 0).p("desk_papers", -0.6, 0, -2.9, 180, 0).p("stool", -0.6, 0, -1.7, 180, 1);
@@ -136,7 +136,7 @@ final class Homes {
 		b.p("drawings", 5.5, 1.2, 7.9, 90, 8).p("shelf_shells", 0.5, 1.2, 7.8, -90, 3).p("toy_boat", 4.2, 0, 9.2, 0, 7).p("poster", 2.0, 1.2, 11.5, 180, 6);
 		b.p("screen", 1.0, 0, 5.4, 0, 1).p("bed_wood", 1.4, 0, 1.9, 0, 0).p("wardrobe", 3.6, 0, 0.5, 0, 2).p("chest_drawers", 0.5, 0, 4.2, -90, 2).p("mirror", 0.5, 1.1, 4.2, -90, 1).p("airer", 3.0, 0, 4.2, 30, 2);
 		b.l("lamp_table", 0.5, 0.96, 4.4, 0, 0).l("lantern_hung", 3.0, 2, 9.0, 0, 1);
-		b.mark("upper.house2.bed", 2.6, 0, 2.4, 90).mark("upper.house2.kids", 3.0, 0, 7.4, 0);
+		b.mark("upper.house2.bed", 1.4, 0.55, 1.9, 0).mark("upper.house2.kids", 3.0, 0, 7.4, 0);
 		c.mark("upper.house2.door", 193.2, y, 219.5, 90);
 		c.zone("in.upper.house2", x0, y - 0.5, z0, x1 + 1, top + 5, z1 + 1, true);
 		// Behind the house the washing, a hutch, herbs in boxes.
@@ -194,7 +194,7 @@ final class Homes {
 		a.mark("upper.house3.in", 4.6, 0, 5.0, 180).mark("upper.house3.table.seat", 2.4, 0, 4.1, 180).mark("upper.house3.harmonium.seat", 6.5, 0, 6.0, -90).mark("upper.house3.chair.seat", 5.06, 0, 2.67, -40);
 		At b = new At(c, x0 + 1, top, z0 + 1);
 		b.p("bed_wood", 1.4, 0, 2.2, 0, 2).p("chest", 2.4, 0, 4.6, 90, 1).p("books_stack", 0.6, 0, 4.2, 0, 1).l("lantern", 0.6, 0, 3.6, 0, 2).p("rug_long", 1.5, 0.01, 4.8, 90, 2);
-		b.mark("upper.house3.bed", 2.5, 0, 3.0, 90);
+		b.mark("upper.house3.bed", 1.4, 0.55, 2.2, 0);
 		c.mark("upper.house3.door", 190.4, y, 244.5, 90);
 		c.zone("in.upper.house3", x0, y - 0.5, z0, x1 + 1, top + 5, z1 + 1, true);
 		// Outside a chair by the door, bells he tunes, a bed of samphire.
@@ -299,7 +299,7 @@ final class Homes {
 		v.p("bed_wood", 1.4, 0, 1.4, 0, 1).p("wardrobe", 3.4, 0, 0.5, 0, 1).p("desk_papers", 4.0, 0, 8.2, -90, 1).p("chair_arm", 2.8, 0, 8.2, -90, 2).p("bookcase", 0.5, 0, 7.6, -90, 12).p("bookcase", 0.5, 0, 8.9, -90, 13).p("map_wall", 1.6, 1.0, 10.5, 180, 0);
 		v.p("table_side", 2.4, 0, 0.7, 0, 0).l("lamp_table", 2.4, 0.62, 0.7, 0, 2).p("names_ship", 2.6, 1.2, 5.4, 90, 0).p("rug_big", 2.6, 0.01, 5.6, 0, 1).p("upper_telescope", 4.2, 0, 5.4, -90, 0).p("photos", 0.5, 1.3, 2.4, -90, 8).p("shelf_shells", 3.4, 1.3, 10.5, 180, 4);
 		v.l("lamp_floor", 0.9, 0, 6.2, -90, 0);
-		v.mark("upper.house4.bed", 2.6, 0, 1.8, 90).mark("upper.house4.study", 2.8, 0, 7.2, -90);
+		v.mark("upper.house4.bed", 1.4, 0.55, 1.4, 0).mark("upper.house4.study", 2.8, 0, 7.2, -90);
 		// The ladder to the hold of the hull: his cargo, his last flag.
 		Building.ladder(c, 225, first, 258, Direction.WEST, top - 1);
 		At h = new At(c, x0 + 1, top, z0 + 1);

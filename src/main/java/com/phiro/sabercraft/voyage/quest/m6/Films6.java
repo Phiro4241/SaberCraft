@@ -18,8 +18,8 @@ public final class Films6 {
 	/** Who sits on the bench in the hall, one afternoon. */
 	/** Somebody of six in a coat and a cap: never seen but from behind. */
 	private static final String SMALL = "child:9";
-	private static final Where BOY = Where.map(293.75, 85.0, 361.35, 180.0F);
-	private static final Where CHILD = Where.map(292.75, 85.0, 361.35, 180.0F);
+	private static final Where BOY = Where.map(292.72, 85.0, 361.4, 180.0F);
+	private static final Where CHILD = Where.map(291.72, 85.0, 361.4, 180.0F);
 	/** The children in the hall, that evening: two rows, a way between them. */
 	private static final double[][] ROWS = {{290.9, 355.3}, {291.8, 355.5}, {292.7, 355.2}, {294.9, 355.3}, {295.8, 355.5}, {290.5, 357.25}, {291.6, 356.9}, {292.5, 356.6}, {295.0, 356.8}, {295.9, 356.6}, {291.55, 357.95}, {292.35, 358.2}, {295.3, 358.1}};
 
@@ -62,11 +62,11 @@ public final class Films6 {
 					small.yaw = -128.0F;
 					small.headYaw = -92.0F;
 				})
-				.shot(100, Point.at(291.6, 86.5, 355.2), Point.at(293.2, 85.9, 361.0), Point.at(291.9, 86.4, 356.2), Point.at(293.2, 85.9, 361.0)).fov(0.86).fadeIn(18).white().without()
+				.shot(100, Point.at(291.6, 86.5, 355.2), Point.at(292.2, 85.9, 361.0), Point.at(291.9, 86.4, 356.2), Point.at(292.2, 85.9, 361.0)).fov(0.86).fadeIn(18).white().without()
 				.show(2, s -> s.sound("voyage.children_far", new Vec3(294.0, 87.0, 374.0), 0.8F, 1.0F))
 				.show(20, s -> s.sound("voyage.whistle_try", CHILD.at(), 1.0F, 1.25F))
 				.say(42, "m6.boy", "m6.whistle.1")
-				.shot(128, Point.at(291.62, 86.32, 361.02), Point.at(293.62, 86.02, 361.2), Point.at(291.72, 86.3, 360.92), Point.at(293.64, 86.04, 361.2)).fov(0.62).free().without()
+				.shot(128, Point.at(290.59, 86.32, 361.02), Point.at(292.59, 86.02, 361.2), Point.at(290.69, 86.3, 360.92), Point.at(292.61, 86.04, 361.2)).fov(0.62).free().without()
 				.at(0, s -> with(s, "m6.boy", a -> {
 					a.yaw = 158.0F;
 					a.headYaw = 118.0F;
@@ -75,10 +75,10 @@ public final class Films6 {
 				.say(24, "me", "m6.whistle.2")
 				.say(64, "m6.boy", "m6.whistle.3")
 				// (Four feet, and none of them reaches the floor.)
-				.shot(112, Point.at(293.55, 85.36, 359.3), Point.at(293.25, 85.24, 361.3), Point.at(293.3, 85.36, 359.4), Point.at(293.22, 85.24, 361.3)).fov(0.36).free().without()
+				.shot(112, Point.at(292.52, 85.36, 359.3), Point.at(292.22, 85.24, 361.3), Point.at(292.27, 85.36, 359.4), Point.at(292.19, 85.24, 361.3)).fov(0.36).free().without()
 				.say(6, "me", "m6.whistle.4")
 				.say(58, "m6.boy", "m6.whistle.5")
-				.shot(126, Point.at(293.1, 86.12, 359.85), Point.at(293.82, 86.08, 361.25), Point.at(293.18, 86.12, 360.0), Point.at(293.82, 86.08, 361.25)).fov(0.5).without().free()
+				.shot(126, Point.at(292.07, 86.12, 359.85), Point.at(292.79, 86.08, 361.25), Point.at(292.15, 86.12, 360.0), Point.at(292.79, 86.08, 361.25)).fov(0.5).without().free()
 				.show(4, s -> s.sound("voyage.whistle_song", CHILD.at(), 0.8F, 1.12F))
 				.at(20, s -> with(s, "m6.boy", a -> a.act("laugh")))
 				.at(56, s -> with(s, "m6.boy", a -> a.act("")))
@@ -100,10 +100,10 @@ public final class Films6 {
 						child.act(i % 5 == 1 ? "hug" : i % 5 == 3 ? "warm" : "");
 					}
 
-					Actor boy = figure(s, "m6.boy", "child:2", Where.map(287.9, 86.0, 359.75, -40.0F));
+					Actor boy = figure(s, "m6.boy", "child:2", Where.map(287.95, 86.0, 359.89, -28.0F));
 					boy.pose(Actor.Pose.SIT);
 					boy.named("who.m6.boy");
-					Actor small = figure(s, "m6.small", SMALL, Where.map(288.55, 86.14, 359.78, 34.0F));
+					Actor small = figure(s, "m6.small", SMALL, Where.map(288.55, 86.14, 359.78, 34.0F)).close("m6.boy");
 					small.headYaw = 88.0F;
 					small.pose(Actor.Pose.SIT);
 					small.scale = 0.72F;
@@ -128,7 +128,7 @@ public final class Films6 {
 				.shot(234, Point.at(293.3, 86.7, 359.4), Point.at(291.9, 86.5, 361.0), Point.at(292.65, 86.65, 359.85), Point.at(291.85, 86.55, 361.0)).fov(0.66).without().free()
 				.at(0, s -> with(s, "m6.ilyra", a -> {
 					a.stop();
-					a.at(Where.map(291.7, 85.0, 360.9, -66.0F));
+					a.at(Where.map(291.7, 85.0, 360.8, -66.0F));
 					a.act("listen");
 				}))
 				.show(0, s -> s.sound("voyage.comm_in", null, 0.8F, 0.9F))

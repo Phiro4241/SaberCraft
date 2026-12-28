@@ -40,8 +40,8 @@ public final class WaysIn {
 	public static Where start(VoyageSession s) {
 		return switch (Dusk.mate(s)) {
 			case "rorrak" -> Where.map(603.6, 130.0, 50.4, -90.0F);
-			case "tamsin" -> Where.map(651.5, 140.0, 108.5, 180.0F);
-			case "hale" -> Where.map(738.5, 139.0, 40.5, 90.0F);
+			case "tamsin" -> Where.map(651.5, 140.63, 108.5, 180.0F);
+			case "hale" -> Where.map(738.5, 139.38, 40.5, 90.0F);
 			default -> Where.map(686.5, 140.0, 112.5, 100.0F);
 		};
 	}
@@ -296,7 +296,7 @@ public final class WaysIn {
 				.armed()
 				.hour(3.7, true)
 				.enter(s -> {
-					Companions.stay(s, "tamsin", Where.map(653.5, 140.0, 106.4, 180.0F));
+					Companions.stay(s, "tamsin", Where.map(654.65, 140.0, 106.5, 180.0F));
 					Fights.group(Fights.patrol(Fights.foe(s, "rope.1", "storm", Where.of("dusk.patrol.a.2")), "dusk.patrol.a.2", "dusk.patrol.a.1"), "below");
 					// Two who look out of the window, their backs to the ladder.
 					Fights.group(Fights.guard(Fights.foe(s, "rope.2", "storm", Where.map(664.5, 148.0, 91.4, -10.0F))), "gallery");

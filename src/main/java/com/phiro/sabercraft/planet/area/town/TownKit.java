@@ -80,7 +80,8 @@ final class TownKit {
 				case "med_bed" -> 0.72;
 				default -> 0.55;
 			};
-			c.mark("town." + mark, px, y + high, pz, yaw(foot));
+			// (A hand down from the headboard.)
+			c.mark("town." + mark, px + foot.getStepX() * 0.13, y + high, pz + foot.getStepZ() * 0.13, yaw(foot));
 		}
 	}
 
