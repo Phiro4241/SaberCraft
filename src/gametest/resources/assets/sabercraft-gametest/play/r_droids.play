@@ -10,6 +10,7 @@ hour 10
 tp town.dock.corner
 wait 300
 folk
+round lift.dock
 until there:lifter 60
 by lifter 2.4 0
 look @lifter 0 -0.6 0
@@ -63,6 +64,7 @@ shot droids_clause
 through
 tp light.top
 wait 200
+round eye.light
 until there:fogeye 40
 by fogeye 2.4 0
 look @fogeye

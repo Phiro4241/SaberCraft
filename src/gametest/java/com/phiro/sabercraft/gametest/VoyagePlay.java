@@ -324,7 +324,9 @@ public final class VoyagePlay {
 				}
 
 				for (Vec3 next : way) {
-					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), 0.3);
+					// (Who stands in that very place is walked round, as anybody would.)
+					boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
+					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), taken ? 1.45 : 0.3, true);
 				}
 
 				Vec3 now = this.compute(VoyageSession::pos);
@@ -624,6 +626,12 @@ public final class VoyagePlay {
 					}
 
 					this.context.waitTicks(3);
+				}
+			}
+			// (Which of the rounds somebody is on is chance: this one, now.)
+			case "round" -> {
+				if (!this.<Boolean>compute(s -> com.phiro.sabercraft.voyage.folk.Rounds.put(s, first))) {
+					throw new AssertionError("nobody could come on the round " + first);
 				}
 			}
 			case "step" -> {
@@ -1577,6 +1585,13 @@ public final class VoyagePlay {
 	}
 
 	private void go(Where to, double seconds, double near) {
+		this.go(to, seconds, near, false);
+	}
+
+	/** {@code round}: whoever bumps into something for a second takes a few steps to the side, then to the other. */
+	private void go(Where to, double seconds, double near, boolean round) {
+		int bumps = 0;
+		int sides = 0;
 		Vec3 goal = this.compute(s -> s.world(to.at()));
 		StringBuilder way = new StringBuilder();
 		this.context.getInput().holdKey(GLFW.GLFW_KEY_W);
@@ -1600,6 +1615,16 @@ public final class VoyagePlay {
 					}
 
 					return;
+				}
+
+				bumps = round && this.context.computeOnClient(client -> client.player.horizontalCollision) ? bumps + 1 : 0;
+
+				if (bumps > 20) {
+					int key = sides++ % 2 == 0 ? GLFW.GLFW_KEY_D : GLFW.GLFW_KEY_A;
+					this.context.getInput().holdKey(key);
+					this.context.waitTicks(4 + sides * 3);
+					this.context.getInput().releaseKey(key);
+					bumps = 0;
 				}
 
 				if (i % 8 == 0) {
