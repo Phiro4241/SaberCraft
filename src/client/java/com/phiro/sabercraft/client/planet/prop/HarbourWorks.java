@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: the working harbour: cranes and gantries, containers and pallets, fuel, landing lights, marks on the pads, engines. */
@@ -482,18 +483,43 @@ final class HarbourWorks {
 		k.mat(CommonTiles.PAINT, Kit.RED).bow(0, -0.03, 0.02, 0, -0.03, 0.2, 0, -0.09, 0, 0.014, 4, 4);
 	}
 
+	/** A column where ships take fuel and power: screen and keys, a round lit sign over it, a hose; one of three is dead. */
 	private static void fuelPump(Kit k) {
 		boolean dead = k.kind(3) == 2;
-		int paint = k.pick(1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFB8D8D0);
-		k.mat(CommonTiles.IRON).bev(-0.42, 0, -0.32, 0.42, 0.1, 0.32, 0.02);
-		k.mat(CommonTiles.PAINT, Kit.shade(Kit.RED, paint == 0xFFFFFFFF ? 1 : 0.9)).bev(-0.36, 0.1, -0.24, 0.36, 1.45, 0.24, 0.04);
-		k.mat(HarbourTiles.PUMP_FACE, paint).onSouth(-0.31, 0.55, 0.31, 1.4, 0.243, 0, 0, 1, 1);
-		k.mat(CommonTiles.LOUVRE, Kit.RED).onSouth(-0.25, 0.16, 0.25, 0.5, 0.243, 0, 0, 1, 1);
+		int paint = k.pick(1, 0xFFD07A5C, 0xFFD07A5C, 0xFF8FB8AE);
+		k.mat(TechTiles.GRAPHITE).bev(-0.42, 0, -0.32, 0.42, 0.1, 0.32, 0.02);
+		k.mat(TechTiles.CASING, paint).bev(-0.36, 0.1, -0.24, 0.36, 1.3, 0.24, 0.04);
+		// The head leans back.
+		k.mat(TechTiles.ENAMEL, Tech.SAND).bev(-0.38, 1.3, -0.26, 0.38, 1.46, 0.2, 0.03, Kit.ALL);
+		k.mat(TechTiles.GRAPHITE).box(-0.32, 0.72, 0.2, 0.32, 1.27, 0.262);
+
+		if (dead) {
+			k.mat(TechTiles.GLASSY).onSouth(-0.28, 0.93, 0.28, 1.24, 0.265, 0, 0, 1, 0.6);
+		} else {
+			k.mat(TechTiles.WAVE).bright().onSouth(-0.28, 0.93, 0.28, 1.24, 0.265, 0, 0, 1, 1).lit();
+		}
+
+		k.mat(TechTiles.KEYS).onSouth(-0.28, 0.75, 0.02, 0.91, 0.265, 0, 0, 1, 0.5);
+		Tech.write(k, "FUEL", Tech.CHALK, 0.16, 0.77, 0.265, 0.075);
+		Tech.dot(k, dead ? Tech.RED : Tech.TEAL, dead ? Tech.SLOW : Tech.BURNS, 0.25, 0.885, 0.266, 0.018);
+		Tech.fins(k, -0.25, 0.2, 0.25, 0.56, 0.243);
 		// The round sign on it.
-		k.mat(CommonTiles.IRON).post(0, 0, 1.45, 1.55, 0.05, 0.05, 6);
-		k.at(0, 1.75, 0, 0, 90, 0).mat(CommonTiles.PAINT, Kit.SALT).lathe(12, 0, -0.05, 0.22, -0.05, 0.22, 0.05, 0, 0.05).end();
-		k.mat(HarbourTiles.FREIGHT_MARKS, 0xFFB04030).quarter(1, -0.17, 1.58, 0.17, 1.92, 0.054);
-		k.at(0, 0, 0, 180).quarter(1, -0.17, 1.58, 0.17, 1.92, 0.054).end();
+		k.mat(TechTiles.GRAPHITE).post(0, 0, 1.45, 1.55, 0.05, 0.05, 6);
+		k.at(0, 1.75, 0, 0, 90, 0).mat(TechTiles.GRAPHITE).lathe(12, 0.19, -0.05, 0.23, -0.045, 0.23, 0.045, 0.19, 0.05);
+		k.mat(dead ? TechTiles.PLATE_DARK : TechTiles.PLATE_LIT, dead ? 0xFFFFFFFF : 0xFFFFE8C0);
+
+		if (!dead) {
+			k.bright();
+		}
+
+		k.disc(0, 0.04, 0, 0.2, 12, true).disc(0, -0.04, 0, 0.2, 12, false).lit().end();
+
+		for (int side = 0; side < 2; side++) {
+			k.at(0, 0, 0, side * 180);
+			Tech.mark(k, "bolt", dead ? Tech.CHALK : 0xFFA83C28, 0, 1.63, 0.044, 0.25);
+			k.end();
+		}
+
 		// The hose from the top round to its holder.
 		k.mat(HarbourTiles.HOSE);
 
@@ -507,8 +533,8 @@ final class HarbourWorks {
 			k.end();
 		}
 
-		k.mat(CommonTiles.IRON).box(0.36, 0.7, -0.03, 0.42, 0.76, 0.1).box(0.36, 1.18, -0.05, 0.4, 1.3, 0.05);
-		k.spot(HarbourTiles.TAR, 0xFFFFFFFF, 9, -9, 9, 0.0).spot(CommonTiles.DIRT, 0xFFFFFFFF, 0.3, 0.012, 0.5, 1.0);
+		k.mat(TechTiles.GRAPHITE).box(0.36, 0.7, -0.03, 0.42, 0.76, 0.1).box(0.36, 1.18, -0.05, 0.4, 1.29, 0.05);
+		k.spot(CommonTiles.DIRT, 0xFFFFFFFF, 0.3, 0.012, 0.5, 1.0);
 	}
 
 	/** 0: a coil on the ground with its coupling, 1: on a reel in a frame, 2: a stretch lying in bends, 3 long (along x). */

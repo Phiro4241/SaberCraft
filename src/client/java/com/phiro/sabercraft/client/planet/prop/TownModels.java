@@ -5,6 +5,7 @@ import org.joml.Vector3f;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
 import com.phiro.sabercraft.client.interior.tiles.HomeTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.prop.TownProps;
 
@@ -411,18 +412,25 @@ final class TownModels {
 
 	// --- Clocks --------------------------------------------------------------------------------------
 
-	/** A clock for a whole house: 2.6 across, its face warm from behind; wall, middle at y + 0.5. The hands stand by the variant (minutes). */
+	/** A clock for a whole house: 2.6 across, its glass lit from behind, a band for the fog's tide; wall, middle at y + 0.5. The hands stand by the variant (minutes). */
 	private static void clockGreat(Kit k) {
 		k.at(0, 0.5, -0.5);
-		k.mat(CommonTiles.WOOD_TAR).at(0, 0, 0, 0, 90, 0).lathe(20, 0, 0.0, 1.32, 0.0, 1.36, 0.06, 1.3, 0.12, 0, 0.12).end();
-		k.mat(HomeTiles.CLOCK_FACE, 0xFFFFE6B4).scale(0).bright().at(0, 0, 0.125, 0, 90, 0).disc(0, 0, 0, 1.2, 24, true).end().lit();
-		k.mat(HarbourTiles.BRONZE).hoop(0, 0, 0.14, 1.24, 0.07, 24, 6, 2);
+		k.mat(TechTiles.GRAPHITE).at(0, 0, 0, 0, 90, 0).lathe(20, 0, 0.0, 1.3, 0.0, 1.3, 0.06, 1.22, 0.12, 0, 0.12).end();
+		k.mat(TechTiles.DIAL).scale(0).bright().at(0, 0, 0.125, 0, 90, 0).disc(0, 0, 0, 1.2, 24, true).end().lit();
+
+		// A ring of sheet in four pieces, its bolts; lamps for the four watches of the day.
+		for (int i = 0; i < 4; i++) {
+			k.at(0, 0, 0, 0, 90, 0).mat(TechTiles.ENAMEL, 0xFFC9C2AE).latheArc(6, i * 90 + 4, i * 90 + 86, 1.18, 0.12, 1.2, 0.2, 1.34, 0.2, 1.36, 0.02).end();
+			double a = Math.toRadians(i * 90);
+			Tech.dot(k, i == k.v % 720 / 180 ? Tech.TEAL : Tech.AMBER, Tech.BURNS, Math.sin(a) * 1.27, Math.cos(a) * 1.27, 0.2, 0.05);
+		}
+
 		double minutes = k.v % 720;
 		double hour = Math.toRadians(90 - minutes * 0.5);
 		double minute = Math.toRadians(90 - minutes % 60 * 6);
-		k.mat(CommonTiles.IRON, 0xFF302820).beam(-Math.cos(hour) * 0.15, -Math.sin(hour) * 0.15, 0.17, Math.cos(hour) * 0.62, Math.sin(hour) * 0.62, 0.17, 0.03, 0.09);
-		k.beam(-Math.cos(minute) * 0.2, -Math.sin(minute) * 0.2, 0.2, Math.cos(minute) * 0.98, Math.sin(minute) * 0.98, 0.2, 0.025, 0.06);
-		k.mat(HarbourTiles.BRONZE).at(0, 0, 0.14, 0, 90, 0).lathe(10, 0.09, 0, 0.09, 0.08, 0, 0.09).end();
+		k.mat(CommonTiles.PAINT, 0xFFF0C070).bright().beam(-Math.cos(hour) * 0.15, -Math.sin(hour) * 0.15, 0.15, Math.cos(hour) * 0.55, Math.sin(hour) * 0.55, 0.15, 0.02, 0.09);
+		k.mat(CommonTiles.PAINT, 0xFFA8E4DC).bright().beam(-Math.cos(minute) * 0.2, -Math.sin(minute) * 0.2, 0.18, Math.cos(minute) * 0.92, Math.sin(minute) * 0.92, 0.18, 0.02, 0.05).lit();
+		k.mat(TechTiles.GRAPHITE).at(0, 0, 0.12, 0, 90, 0).lathe(10, 0.11, 0, 0.11, 0.1, 0, 0.11).end();
 		k.end();
 	}
 

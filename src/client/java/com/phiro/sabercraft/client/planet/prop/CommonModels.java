@@ -100,6 +100,46 @@ final class CommonModels {
 		}
 	}
 
+	/**
+	 * A box of pressed sheet as the harbour's makers build them, {@code w} x {@code h} x {@code d}: dark corner posts and rails, a groove round its lid, latches, a lamp
+	 * that says whether it is locked. (Only tiles of the great sheet: people carry these about.)
+	 */
+	static void pressed(Kit k, double w, double h, double d, int paint, boolean lid) {
+		double x = w / 2;
+		double z = d / 2;
+		double seam = h - Math.min(0.16, h * 0.28);
+		k.mat(CommonTiles.PAINT_PANEL, paint).box(-x + 0.03, 0.05, -z + 0.03, x - 0.03, lid ? seam : h, z - 0.03, Kit.SIDES);
+		k.mat(CommonTiles.IRON);
+
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sz = -1; sz <= 1; sz += 2) {
+				k.box(sx * (x - 0.045) - 0.045, 0, sz * (z - 0.045) - 0.045, sx * (x - 0.045) + 0.045, seam, sz * (z - 0.045) + 0.045, Kit.SIDES, 1);
+			}
+
+			k.box(-x + 0.09, 0.03, sx * (z - 0.02) - 0.02, x - 0.09, 0.1, sx * (z - 0.02) + 0.02, sx < 0 ? Kit.UP | Kit.NORTH : Kit.UP | Kit.SOUTH, 0);
+			k.box(sx * (x - 0.02) - 0.02, 0.03, -z + 0.09, sx * (x - 0.02) + 0.02, 0.1, z - 0.09, sx < 0 ? Kit.UP | Kit.WEST : Kit.UP | Kit.EAST, 2);
+		}
+
+		if (lid) {
+			k.mat(CommonTiles.IRON).box(-x + 0.05, seam, -z + 0.05, x - 0.05, seam + 0.02, z - 0.05, Kit.SIDES);
+			k.mat(CommonTiles.PAINT, Kit.shade(paint, 1.06)).bev(-x, seam + 0.02, -z, x, h, z, 0.035, Kit.ALL);
+			k.mat(CommonTiles.LOUVRE, paint).onTop(-x * 0.5, -z * 0.5, x * 0.5, z * 0.5, h + 0.003, 0.1, 0.1, 0.9, 0.9);
+			k.mat(CommonTiles.STEEL).box(-x * 0.62 - 0.035, seam - 0.05, z - 0.03, -x * 0.62 + 0.035, seam + 0.07, z + 0.018).box(x * 0.62 - 0.035, seam - 0.05, z - 0.03, x * 0.62 + 0.035, seam + 0.07, z + 0.018);
+		} else {
+			// Its inside, the floor of it, the rim.
+			k.mat(CommonTiles.PAINT, Kit.shade(paint, 0.5));
+			k.face(Kit.p(x - 0.03, h, z - 0.06), Kit.p(-(w - 0.06), 0, 0), Kit.p(0, -h + 0.06, 0), false).face(Kit.p(-x + 0.03, h, -z + 0.06), Kit.p(w - 0.06, 0, 0), Kit.p(0, -h + 0.06, 0), false);
+			k.face(Kit.p(-x + 0.06, h, z - 0.03), Kit.p(0, 0, -(d - 0.06)), Kit.p(0, -h + 0.06, 0), false).face(Kit.p(x - 0.06, h, -z + 0.03), Kit.p(0, 0, d - 0.06), Kit.p(0, -h + 0.06, 0), false);
+			k.mat(CommonTiles.PAINT, Kit.shade(paint, 0.42)).box(-x + 0.03, 0, -z + 0.03, x - 0.03, 0.06, z - 0.03, Kit.UP);
+			k.mat(CommonTiles.IRON);
+
+			for (int s = -1; s <= 1; s += 2) {
+				k.box(-x, h - 0.05, s * (z - 0.035) - 0.035, x, h + 0.005, s * (z - 0.035) + 0.035, Kit.ALL, 0);
+				k.box(s * (x - 0.035) - 0.035, h - 0.05, -z + 0.07, s * (x - 0.035) + 0.035, h + 0.005, z - 0.07, Kit.UP | Kit.DOWN | Kit.EAST | Kit.WEST, 2);
+			}
+		}
+	}
+
 	/** Rope handles at both ends. */
 	static void handles(Kit k, double x, double y) {
 		k.mat(CommonTiles.ROPE);
@@ -127,35 +167,42 @@ final class CommonModels {
 				k.mat(CommonTiles.STENCIL, 0xFF3E3A36).quarter((int) (k.r(5) * 4), -0.42, 0.42, -0.14, 0.7, 0.445);
 			}
 			case 1 -> {
-				crate(k, 0.98, 0.7, 0.72, CommonTiles.WOOD_BROWN, 0xFFE2D2BC, true);
-				handles(k, 0.49, 0.5);
+				pressed(k, 0.98, 0.72, 0.74, k.pick(6, 0xFFC09468, 0xFFB9B6A6, 0xFF8FA8A0), true);
+				k.mat(CommonTiles.SCRIPT, 0xFFF0E8D4).onSouth(-0.3, 0.2, 0.2, 0.42, 0.344, 0, 0.3, 1, 0.72);
 			}
 			case 2 -> {
-				crate(k, 0.8, 0.98, 0.8, CommonTiles.WOOD_TAR, 0xFFE8F0EC, true);
-				k.mat(CommonTiles.STENCIL, 0xFFDCD6C6).quarter((int) (k.r(5) * 4), 0.02, 0.18, 0.28, 0.44, 0.375);
+				pressed(k, 0.84, 1.0, 0.84, 0xFF6E8088, true);
+				k.mat(CommonTiles.STENCIL, 0xFFDCD6C6).quarter((int) (k.r(5) * 4), 0.02, 0.18, 0.28, 0.44, 0.394);
+				k.mat(CommonTiles.SWITCHES).onSouth(-0.26, 0.46, -0.06, 0.6, 0.394, 0, 0.55, 1, 1);
 			}
 			default -> {
-				// Painted once, and now held together by two straps.
-				crate(k, 0.92, 0.8, 0.88, CommonTiles.WOOD_PAINTED, k.pick(6, Kit.TEAL, Kit.RED, Kit.OCHRE, Kit.SALT), true);
+				// One latch is gone, and now two straps hold it together.
+				pressed(k, 0.92, 0.82, 0.88, k.pick(6, Kit.TEAL, Kit.RED, Kit.OCHRE, Kit.SALT), true);
 				k.mat(CommonTiles.IRON);
 
 				for (double x : new double[] {-0.24, 0.24}) {
-					k.box(x - 0.03, 0.0, -0.45, x + 0.03, 0.845, 0.452, Kit.SOUTH | Kit.NORTH | Kit.UP);
+					k.box(x - 0.03, 0.0, -0.452, x + 0.03, 0.83, 0.454, Kit.SOUTH | Kit.NORTH | Kit.UP);
 				}
 			}
 		}
 
 		if (k.r(9) < 0.35) {
-			k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, 0.1, kind == 2 ? 1.022 : kind == 1 ? 0.742 : kind == 0 ? 0.902 : 0.842, 0.05, 0.5);
+			k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, 0.1, kind == 2 ? 1.006 : kind == 1 ? 0.726 : kind == 0 ? 0.902 : 0.836, 0.05, 0.5);
 		}
 	}
 
 	private static void crateSmall(Kit k) {
 		int kind = k.kind(3);
 		k.at(0, 0, 0, k.r(1, -9, 9));
-		crate(k, 0.62, 0.42, 0.46, kind == 1 ? CommonTiles.WOOD_BROWN : kind == 2 ? CommonTiles.WOOD_PAINTED : CommonTiles.WOOD_GREY,
-				kind == 2 ? k.pick(2, Kit.PAINTS) : 0xFFFFFFFF, true);
-		mark(k, (int) (k.r(3) * 16), 0.42, 0.236);
+
+		if (kind == 0) {
+			crate(k, 0.62, 0.42, 0.46, CommonTiles.WOOD_GREY, 0xFFFFFFFF, true);
+			mark(k, (int) (k.r(3) * 16), 0.42, 0.236);
+		} else {
+			pressed(k, 0.62, 0.45, 0.46, kind == 1 ? 0xFFC9BFA4 : k.pick(2, Kit.PAINTS), true);
+			mark(k, (int) (k.r(3) * 16), 0.36, 0.206);
+		}
+
 		handles(k, 0.31, 0.3);
 		k.end();
 	}
@@ -164,7 +211,13 @@ final class CommonModels {
 	private static void crateOpen(Kit k) {
 		int kind = k.kind(6);
 		double h = 0.62;
-		crate(k, 0.92, h, 0.72, k.r(2) < 0.5 ? CommonTiles.WOOD_GREY : CommonTiles.WOOD_BROWN, 0xFFF0E8DC, false);
+
+		if (k.r(2) < 0.35) {
+			crate(k, 0.92, h, 0.72, CommonTiles.WOOD_GREY, 0xFFF0E8DC, false);
+		} else {
+			pressed(k, 0.92, h, 0.72, k.pick(12, 0xFFC9BFA4, 0xFF86A69E, 0xFFB47C5C, 0xFF8C98A4), false);
+		}
+
 		handles(k, 0.46, 0.46);
 
 		switch (kind) {
@@ -334,9 +387,9 @@ final class CommonModels {
 			metalBox(k, 1.8, 0.46, 0.56, k.pick(1, Kit.SEA, Kit.NAVY, Kit.GREY, Kit.OCHRE), true);
 			k.mat(CommonTiles.SCRIPT, 0xFFE6E0D0).onSouth(-0.3, 0.12, 0.3, 0.32, 0.283, 0, 0.3, 1, 0.7);
 		} else {
-			crate(k, 1.86, 0.44, 0.56, CommonTiles.WOOD_GREY, 0xFFFFFFFF, true);
+			pressed(k, 1.86, 0.46, 0.56, 0xFFC9BFA4, true);
 			handles(k, 0.93, 0.3);
-			k.mat(CommonTiles.SCRIPT, 0xFF4A4038).onSouth(-0.35, 0.14, 0.35, 0.33, 0.284, 0, 0, 1, 0.55);
+			k.mat(CommonTiles.SCRIPT, 0xFF4A4038).onSouth(-0.35, 0.12, 0.35, 0.29, 0.254, 0, 0, 1, 0.55);
 			k.mat(CommonTiles.ROPE).soft(0.02, 4, 0.5, 0, 0.3, 0.5, 0.49, 0.3, 0.5, 0.49, -0.3, 0.5, 0, -0.3);
 			k.soft(0.02, 4, -0.5, 0, 0.3, -0.5, 0.49, 0.3, -0.5, 0.49, -0.3, -0.5, 0, -0.3);
 		}
@@ -383,42 +436,36 @@ final class CommonModels {
 
 	// --- Barrels and sacks -----------------------------------------------------------------------------
 
-	/** A barrel standing on the origin; {@code open}: without its lid. */
+	/** A drum standing on the origin, moulded in the harbour's salt works: two belts pressed out of it, a dark rim at foot and head; {@code open}: without its lid. */
 	static void barrelBody(Kit k, double r, double h, int colour, boolean open) {
-		double m = r * 1.16;
-		k.mat(CommonTiles.STAVES, colour).scale(1.05).staves(14, r, 0, (r + m) / 2 * 1.02, h * 0.2, m, h * 0.5, (r + m) / 2 * 1.02, h * 0.8, r, h);
-		k.mat(CommonTiles.IRON, 0xFFE8D8C8);
-
-		for (double y : new double[] {0.05, 0.27, 0.67, 0.88}) {
-			double q = r + (m - r) * Math.sin(Math.PI * Math.clamp(y, 0.0, 1.0)) + 0.011;
-			double q2 = r + (m - r) * Math.sin(Math.PI * Math.clamp(y + 0.07, 0.0, 1.0)) + 0.011;
-			k.lathe(14, q - 0.012, h * y, q, h * y, q2, h * (y + 0.07), q2 - 0.012, h * (y + 0.07));
-		}
-
+		double m = r * 1.1;
+		double e = m - r;
+		k.mat(CommonTiles.PAINT, Kit.mix(colour, 0xFFD6CDB4, 0.4)).scale(1.05).lathe(12, r, h * 0.06, r, h * 0.27, m, h * 0.27 + e, m, h * 0.36, r, h * 0.36 + e, r, h * 0.6, m, h * 0.6 + e, m, h * 0.69, r,
+				h * 0.69 + e, r, h * 0.94);
+		k.mat(CommonTiles.IRON, 0xFFE8E4DC).lathe(12, r * 0.98, 0, r * 1.05, 0.0, r * 1.05, h * 0.06, r, h * 0.065).lathe(12, r, h * 0.935, r * 1.05, h * 0.94, r * 1.05, h, r - 0.035, h);
 		// The rim's inside and the head.
-		k.mat(CommonTiles.WOOD_GREY, Kit.shade(colour, 0.72));
-		double floor = open ? h * 0.16 : h - 0.05;
-		k.lathe(14, r, h, r - 0.035, h, (open ? r : r - 0.035), floor);
-		k.mat(CommonTiles.WOOD_GREY, Kit.shade(colour, open ? 0.5 : 0.95)).disc(0, floor, 0, r - 0.01, 14, true);
+		double floor = open ? h * 0.16 : h - 0.04;
+		k.mat(CommonTiles.PAINT, Kit.shade(Kit.mix(colour, 0xFFD6CDB4, 0.4), open ? 0.5 : 0.82));
+		k.lathe(12, r - 0.035, h, r - 0.035, floor).disc(0, floor, 0, r - 0.01, 12, true);
 	}
 
 	/** A small keg or a barrel's upper end for stacks. */
 	static void barrelTop(Kit k, double r, double h) {
-		barrelBody(k, r, h, k.pick(1, 0xFFFFFFFF, 0xFFD8C0A0, 0xFFB8C4BC), false);
-		k.mat(CommonTiles.WOOD_END).at(0, h - 0.05, r * 0.5).lathe(6, 0.035, 0, 0.03, 0.035, 0, 0.035).end();
+		barrelBody(k, r, h, k.pick(1, 0xFFE8DCC0, 0xFFC88A5C, 0xFF7FA79C), false);
+		k.mat(CommonTiles.STEEL).at(0, h - 0.04, r * 0.5).lathe(6, 0.045, 0, 0.045, 0.03, 0, 0.03).end();
 	}
 
 	private static void barrel(Kit k) {
 		int kind = k.kind(3);
 		double h = kind == 1 ? 0.8 : 0.98;
 		double r = kind == 2 ? 0.36 : 0.33;
-		int[] tones = {0xFFFFFFFF, 0xFFC8A888, 0xFF9CB0A8};
+		int[] tones = {0xFFE8DCC0, 0xFFC88A5C, 0xFF7FA79C};
 		barrelBody(k, r, h, tones[kind], false);
-		k.mat(CommonTiles.WOOD_END).at(0.05, h - 0.05, 0.14).lathe(6, 0.04, 0, 0.035, 0.04, 0, 0.04).end();
+		k.mat(CommonTiles.STEEL).at(0.05, h - 0.04, 0.14).lathe(6, 0.05, 0, 0.05, 0.035, 0.02, 0.045).end();
 
 		if (k.r(4) < 0.6) {
-			// A burnt mark on its belly, and a tap on some.
-			k.sign((int) (k.r(5) * 16), 0xFF4A3828, 0, h * 0.48, r * 1.16 + 0.004, 0.24);
+			// What is in it, sprayed on its belly, and a tap on some.
+			k.sign((int) (k.r(5) * 16), 0xFF3E3A38, 0, h * 0.49, r + 0.004, h * 0.2);
 		} else {
 			k.mat(CommonTiles.PAINT, Kit.OCHRE).bar(0, h * 0.2, r, 0, h * 0.2, r + 0.17, 0.022, 0.022, 6).bar(0, h * 0.2, r + 0.14, 0, h * 0.2 - 0.07, r + 0.14, 0.018, 0.022, 6);
 			k.box(-0.012, h * 0.2 + 0.015, r + 0.08, 0.012, h * 0.2 + 0.1, r + 0.1).box(-0.05, h * 0.2 + 0.09, r + 0.075, 0.05, h * 0.2 + 0.115, r + 0.105);
@@ -471,8 +518,9 @@ final class CommonModels {
 
 	private static void barrelLying(Kit k) {
 		int tone = k.pick(1, 0xFFFFFFFF, 0xFFC8A888, 0xFF9CB0A8);
-		k.at(-0.48, 0.42, 0, 0, 0, -90);
+		k.at(-0.48, 0.365, 0, 0, 0, -90);
 		barrelBody(k, 0.33, 0.96, tone, k.kind(2) == 1);
+		k.disc(0, 0.012, 0, 0.325, 12, false);
 		k.end();
 		k.mat(CommonTiles.BOARD_BROWN).at(0.2, 0, 0.26, 0, 0, 0).box(-0.06, 0, -0.1, 0.06, 0.12, 0.1).end();
 		k.at(-0.2, 0, -0.3).box(-0.06, 0, -0.1, 0.06, 0.13, 0.1).end();
@@ -934,17 +982,19 @@ final class CommonModels {
 		k.spot(CommonTiles.DIRT, 0xFFD0B090, 0.35, 0.923, 0.05, 0.45);
 	}
 
-	/** A two-wheeled barrow, by variant empty, with sacks, crates or nets. */
 	private static void handcart(Kit k) {
 		int kind = k.kind(3);
 		k.at(0, 0, 0.0, 0, 4, 0);
-		k.mat(CommonTiles.WOOD_GREY, 0xFFE8E0D0).box(-0.45, 0.5, -0.8, 0.45, 0.56, 0.6, Kit.ALL, 2);
 		int paint = k.pick(1, Kit.TEAL, Kit.RED, Kit.OCHRE, Kit.SEA);
-		k.mat(CommonTiles.WOOD_PAINTED, paint).box(-0.48, 0.52, -0.82, -0.44, 0.78, 0.6).box(0.44, 0.52, -0.82, 0.48, 0.78, 0.6).box(-0.44, 0.52, -0.82, 0.44, 0.78, -0.78);
-		k.mat(CommonTiles.BOARD_BROWN).beam(-0.4, 0.47, -0.85, -0.3, 0.55, 1.45, 0.06, 0.06).beam(0.4, 0.47, -0.85, 0.3, 0.55, 1.45, 0.06, 0.06);
+		k.mat(CommonTiles.STEEL, 0xFFC8C8C4).box(-0.44, 0.5, -0.78, 0.44, 0.56, 0.6, Kit.ALL, 2);
+		k.mat(CommonTiles.PAINT, paint).bev(-0.49, 0.48, -0.82, -0.44, 0.78, 0.62, 0.012, Kit.ALL).bev(0.44, 0.48, -0.82, 0.49, 0.78, 0.62, 0.012, Kit.ALL).box(-0.44, 0.5, -0.82, 0.44, 0.78, -0.78);
+		k.mat(CommonTiles.HAZARD).onNorth(-0.4, 0.56, 0.4, 0.72, -0.823, 0, 0, 1, 0.2);
+		k.mat(CommonTiles.IRON).beam(-0.4, 0.45, -0.75, -0.3, 0.55, 1.42, 0.05, 0.05).beam(0.4, 0.45, -0.75, 0.3, 0.55, 1.42, 0.05, 0.05);
 		k.bar(-0.36, 0.55, 1.38, 0.36, 0.55, 1.38, 0.022, 0.022, 6);
 		k.box(-0.3, 0.0, 0.72, -0.24, 0.5, 0.78).box(0.24, 0.0, 0.72, 0.3, 0.5, 0.78);
-		k.mat(CommonTiles.IRON).bar(-0.62, 0.36, -0.15, 0.62, 0.36, -0.15, 0.025, 0.025, 6).box(-0.4, 0.36, -0.2, -0.34, 0.5, -0.1).box(0.34, 0.36, -0.2, 0.4, 0.5, -0.1);
+		k.bar(-0.62, 0.36, -0.15, 0.62, 0.36, -0.15, 0.025, 0.025, 6).box(-0.4, 0.36, -0.2, -0.34, 0.5, -0.1).box(0.34, 0.36, -0.2, 0.4, 0.5, -0.1);
+		// The motor that helps uphill, its cell.
+		k.mat(CommonTiles.MACHINE).box(-0.2, 0.28, -0.28, 0.2, 0.46, 0.0);
 		wheel(k.at(-0.56, 0.36, -0.15), 0.36);
 		k.end();
 		wheel(k.at(0.56, 0.36, -0.15), 0.36);
@@ -967,16 +1017,17 @@ final class CommonModels {
 		k.end();
 	}
 
-	/** An upright wheel turning about x, its middle at the origin. */
+	/** An upright wheel turning about x, its middle at the origin: a fat soft tyre on a pressed disc. */
 	static void wheel(Kit k, double r) {
-		k.mat(CommonTiles.BOARD_BROWN);
 		k.at(0, 0, 0, 0, 0, 90);
-		k.lathe(14, r - 0.05, -0.03, r - 0.008, -0.03, r - 0.008, 0.03, r - 0.05, 0.03, r - 0.05, -0.03);
-		k.mat(CommonTiles.RUST).lathe(14, r - 0.008, -0.032, r, -0.032, r, 0.032, r - 0.008, 0.032);
-		k.mat(CommonTiles.BOARD_BROWN).lathe(8, 0.0, -0.06, 0.06, -0.06, 0.06, 0.06, 0, 0.06);
+		k.mat(CommonTiles.LEATHER, 0xFF4C4A4C).lathe(14, r * 0.72, -0.055, r * 0.94, -0.06, r, -0.035, r, 0.035, r * 0.94, 0.06, r * 0.72, 0.055);
+		k.mat(CommonTiles.PAINT, 0xFFC4BCA6).lathe(14, 0.05, -0.04, r * 0.3, -0.045, r * 0.6, -0.02, r * 0.74, -0.05).lathe(14, r * 0.74, 0.05, r * 0.6, 0.02, r * 0.3, 0.045, 0.05, 0.04);
+		k.mat(CommonTiles.IRON).lathe(8, 0.0, -0.07, 0.06, -0.065, 0.06, 0.065, 0, 0.07);
 
-		for (int i = 0; i < 6; i++) {
-			k.at(0, 0, 0, i * 60).box(0.05, -0.014, -0.018, r - 0.04, 0.014, 0.018, Kit.SIDES | Kit.UP | Kit.DOWN).end();
+		// Holes that make it lighter.
+		for (int i = 0; i < 5; i++) {
+			double a = Math.PI * 2 * i / 5;
+			k.mat(CommonTiles.IRON, 0xFF585858).at(Math.cos(a) * r * 0.45, 0, Math.sin(a) * r * 0.45).box(-0.03, -0.04, -0.03, 0.03, 0.04, 0.03, Kit.UP | Kit.DOWN).end();
 		}
 
 		k.end();

@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.client.planet.prop;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: benches for streets, quays and yards. One sits at 0.46. */
@@ -58,51 +59,45 @@ final class CommonSeats {
 		}
 	}
 
-	/** The quay's bench: cast sides with a scroll, painted slats; 2: one slat gone, another tied on with rope. */
+	/** A moulded shell with holes in rows on two feet of sheet; on some one of the seats is cracked and mended. */
 	private static void benchIron(Kit k) {
 		int kind = k.kind(3);
-		int paint = k.pick(1, Kit.TEAL, 0xFFFFFFFF, Kit.RED, Kit.OCHRE, Kit.NAVY);
+		int paint = k.pick(1, 0xFF8FB8AE, Tech.SAND, 0xFFC88064, 0xFFDCBC78, 0xFF8898A8);
 
 		for (int s = -1; s <= 1; s += 2) {
-			double x = s * 0.74;
-			k.mat(kind == 2 ? CommonTiles.RUST : CommonTiles.IRON);
-			// The leg's bow, the seat's rail, the back and its scroll.
-			k.tube(0.026, 6, false, x, 0, 0.27, x, 0.1, 0.2, x, 0.26, 0.17, x, 0.4, 0.22, x, 0.42, 0.1, x, 0.4, -0.14, x, 0.5, -0.2, x, 0.72, -0.25, x, 0.92, -0.32, x, 0.96, -0.38, x, 0.92,
-					-0.41, x, 0.88, -0.38);
-			k.tube(0.026, 6, false, x, 0.41, -0.12, x, 0.26, -0.13, x, 0.1, -0.2, x, 0, -0.28);
-			k.tube(0.018, 5, false, x, 0.62, -0.22, x, 0.66, -0.02, x, 0.64, 0.16, x, 0.57, 0.2, x, 0.51, 0.16, x, 0.54, 0.11);
-			k.hoop(x, 0.2, 0.0, 0.1, 0.014, 9, 4, 0);
-			k.box(x - 0.045, 0, 0.22, x + 0.045, 0.02, 0.32).box(x - 0.045, 0, -0.33, x + 0.045, 0.02, -0.23);
+			double x = s * 0.56;
+			k.mat(TechTiles.GRAPHITE).box(x - 0.09, 0, -0.26, x + 0.09, 0.04, 0.26, Kit.STAND);
+			k.beam(x, 0.03, 0.12, x, 0.4, 0.0, 0.1, 0.07).beam(x, 0.03, -0.2, x, 0.4, -0.06, 0.1, 0.05);
+			k.beam(x, 0.36, -0.14, x, 0.88, -0.31, 0.07, 0.035);
 		}
 
-		k.mat(CommonTiles.WOOD_PAINTED, paint);
+		k.box(-0.8, 0.385, -0.16, 0.8, 0.42, 0.16);
 
-		for (int i = 0; i < 4; i++) {
-			double z = 0.2 - i * 0.105;
-			double drop = kind == 2 && i == 1 ? 1 : 0;
+		// Three shells: seat, bend and back of each in one.
+		for (int i = 0; i < 3; i++) {
+			double x0 = -0.84 + i * 0.565;
+			double x1 = x0 + 0.55;
+			double[][] line = {{0.4, 0.27}, {0.455, 0.23}, {0.46, 0.02}, {0.45, -0.12}, {0.52, -0.2}, {0.92, -0.33}, {0.95, -0.37}};
+			k.mat(TechTiles.WEAVE, Kit.shade(paint, 0.94 + 0.08 * k.r(20 + i)));
 
-			if (drop > 0) {
-				continue;
+			for (int j = 0; j + 1 < line.length; j++) {
+				double[] a = line[j];
+				double[] b = line[j + 1];
+				double t = 0.022;
+				k.face(Kit.p(x0, b[0], b[1]), Kit.p(x1 - x0, 0, 0), Kit.p(0, a[0] - b[0], a[1] - b[1]), false);
+				k.face(Kit.p(x1, b[0] - (j < 4 ? t : 0), b[1] - (j < 4 ? 0 : t)), Kit.p(x0 - x1, 0, 0), Kit.p(0, a[0] - b[0] - (j == 4 ? t : 0), a[1] - b[1] + (j == 4 ? t : 0)), false);
 			}
 
-			k.mat(CommonTiles.WOOD_PAINTED, Kit.shade(paint, 0.92 + 0.12 * k.r(20 + i))).box(-0.84, 0.435, z - 0.043, 0.84, 0.462, z + 0.043);
-		}
+			// Its rim, so that the shell has an edge.
+			k.mat(TechTiles.GRAPHITE);
 
-		for (int i = 0; i < 3; i++) {
-			double y = 0.56 + i * 0.125;
-			double z = -0.185 - i * 0.048;
-			k.at(0, y, z, 0, -18, i == 2 && kind == 2 ? 2.2 : 0);
-			k.mat(CommonTiles.WOOD_PAINTED, Kit.shade(paint, 0.92 + 0.12 * k.r(30 + i))).box(-0.84, -0.045, -0.013, 0.84, 0.045, 0.013).end();
+			for (double x : new double[] {x0, x1}) {
+				k.beam(x, 0.449, 0.23, x, 0.452, 0.0, 0.02, 0.026).beam(x, 0.445, -0.13, x, 0.515, -0.205, 0.02, 0.026).beam(x, 0.52, -0.209, x, 0.925, -0.34, 0.02, 0.026).beam(x, 0.452, 0.0, x, 0.443, -0.13, 0.02, 0.026);
+			}
 		}
 
 		if (kind == 2) {
-			k.mat(CommonTiles.ROPE).hoop(0.74, 0.83, -0.29, 0.055, 0.012, 7, 4, 1).hoop(0.74, 0.8, -0.28, 0.055, 0.012, 7, 4, 1);
-		}
-
-		if (kind == 1) {
-			// A small plate for somebody.
-			k.mat(CommonTiles.STEEL, 0xFFE8C070).at(0, 0.685, -0.216, 0, -18, 0).box(-0.12, -0.03, -0.004, 0.12, 0.03, 0.004);
-			k.mat(CommonTiles.SCRIPT, 0xFF40301C).onSouth(-0.1, -0.022, 0.1, 0.022, 0.0055, 0, 0.5, 0.6, 0.72).end();
+			k.mat(TechTiles.PATCH).at(0.0, 0.7, -0.262, 0, -18, 6).onSouth(-0.13, -0.12, 0.13, 0.12, 0.012, 0, 0, 1, 0.8).end();
 		}
 	}
 
