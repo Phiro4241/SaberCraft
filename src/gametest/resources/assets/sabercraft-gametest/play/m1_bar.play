@@ -1,0 +1,44 @@
+# The bar on the first evening, on foot and with the keys: its people, what they do while they talk, the song, how it empties, and what is left of it
+normal
+enter m1.cantina ch1.opt.prisoner
+wait 40; shot bar_in; sound
+wait 100; sound
+route 302.4 84 279.2 40
+look @bo; wait 6; shot bar_bo0
+click; talking 5; wait 14; shot bar_bo1; next; wait 10; shot bar_bo2; answer 1; wait 30; shot bar_bo3; next; next; wait 20; shot bar_bo4; next; answer 2; wait 16; shot bar_bo5; next; wait 12; shot bar_bo6; wait 14; shot bar_bo7; wait 16; shot bar_bo8; next; through
+sound
+route 302.4 84 281.2 20
+look @mira; wait 6; click; talking 5; wait 14; shot bar_mira1; next; wait 14; shot bar_mira2; through 1 1 1
+route 300.4 84 283.4 30; go 299.6 283.8 3
+look @rorrak; wait 6; click; talking 5; wait 14; shot bar_ror1; next; wait 10; shot bar_ror2; answer 2; wait 12; shot bar_ror3; wait 12; shot bar_ror4; through
+route 293.4 84 282.6 60
+look @tamsin; wait 6; shot bar_tam; click; talking 5; wait 10; shot bar_tam1; answer 2; next; next; wait 14; shot bar_tam2; through 1 1
+route 292.6 84 281.9 30
+look @oswin; wait 6; click; talking 5; wait 20; shot bar_osw1
+quit; again
+wait 40; shot bar_osw2; route 292.6 84 281.9 30; look @oswin; wait 6; shot bar_osw3; click; talking 5; through 1 1; wait 20; shot bar_osw4
+route 291.7 84 280.5 20
+look @pip; wait 6; click; talking 5; wait 14; shot bar_pip1; answer 2; wait 16; shot bar_pip2; key esc 2; wait 3; key esc 2; wait 3; key esc 2; wait 3; key esc 2; wait 3
+through 1 1; shot bar_pip3; wait 10; shot bar_pip4; wait 40; shot bar_pip5
+sound
+wait 40; route 289.7 84 281.3 20; look @caro; wait 30; shot bar_caro0
+click; talking 5; through 1
+until at:m1.tone 20
+wait 100; shot bar_tone1; wait 100; shot bar_tone2; wait 80; shot bar_tone3; wait 80; shot bar_tone4; sound
+wait 60; skip
+until at:m1.after 30
+wait 20; sound; shot bar_after0
+route 294.9 84 278 20; look town.cantina.bar
+times 16 | wait 36 ; shot bar_leave
+sound
+wait 600; sound
+quit; again
+wait 60; shot bar_again; sound
+look @kestrel; wait 5; shot bar_kes
+route 291.6 84 280.6 40
+look @marl; wait 4; shot bar_marl0; click; talking 5; wait 4; shot bar_marl1; wait 5; shot bar_marl2; wait 12; shot bar_marl3; next; wait 12; shot bar_marl4; answer 2; next; wait 14; shot bar_marl5; through; wait 6; shot bar_marl6; wait 16; shot bar_marl7; wait 40; shot bar_marl8
+route 289.7 84 281.3 20; look @caro; wait 6; shot bar_caro1; click; talking 5; wait 20; shot bar_caro2; through 1; wait 10; shot bar_caro3; wait 40; shot bar_caro4
+wait 1200; sound; shot bar_later
+route town.cantina.in 60; sound
+route 291.5 86 269.6 40; sound; wait 15; sound; wait 30; sound; wait 60; sound; shot bar_out
+audit

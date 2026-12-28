@@ -68,12 +68,14 @@ public final class Passing {
 	/** Whether somebody stands in that point of a way. */
 	private static boolean taken(VoyageSession s, Actor a, Vec3 point, Vec3 end) {
 		for (Actor other : s.actors()) {
-			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other, WIDE, end)) {
+			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other.pos(), WIDE, end)) {
 				return true;
 			}
 		}
 
-		return false;
+		// (The player is somebody, too: a point of the way they stand in is never reached.)
+		Vec3 me = s.pos();
+		return s.film == null && a.place.equals(s.place()) && Math.abs(me.y - point.y) < 1.3 && Math.hypot(me.x - point.x, me.z - point.z) < room(me, WIDE, end);
 	}
 
 	private static boolean person(Actor a) {
@@ -95,7 +97,7 @@ public final class Passing {
 	}
 
 	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
-	private static double room(Actor other, double wide, Vec3 end) {
+	private static double room(Vec3 other, double wide, Vec3 end) {
 		return Math.min(wide, Math.max(0.3, Math.hypot(end.x - other.x, end.z - other.z) - 0.02));
 	}
 
@@ -122,7 +124,7 @@ public final class Passing {
 				continue;
 			}
 
-			double wide = room(other, other.moved < 0.004F ? WIDE : MEETS, end);
+			double wide = room(other.pos(), other.moved < 0.004F ? WIDE : MEETS, end);
 
 			if (Math.hypot(now.x - other.x, now.z - other.z) >= wide) {
 				continue;
@@ -131,9 +133,8 @@ public final class Passing {
 			now = round(s, a, from, now, to, other.x, other.z, wide, step);
 		}
 
-		// (The player is somebody, too.)
 		Vec3 me = s.pos();
-		double wide = Math.min(WIDE, Math.max(0.3, Math.hypot(end.x - me.x, end.z - me.z) - 0.02));
+		double wide = room(me, WIDE, end);
 
 		if (s.film == null && a.place.equals(s.place()) && Math.abs(me.y - a.y) < 1.3 && Math.hypot(now.x - me.x, now.z - me.z) < wide) {
 			now = round(s, a, from, now, to, me.x, me.z, wide, step);

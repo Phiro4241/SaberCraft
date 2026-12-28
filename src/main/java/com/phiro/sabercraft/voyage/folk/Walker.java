@@ -5,11 +5,13 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
@@ -37,6 +39,7 @@ public final class Walker {
 	private @Nullable Runnable then;
 	private boolean arrived;
 	private int age;
+	private int stood;
 	private Vec3 from = Vec3.ZERO;
 	private float fromYaw;
 	/** How often no way was found in a row. */
@@ -90,11 +93,12 @@ public final class Walker {
 		this.a.pose = place.pose();
 		this.at = place;
 		this.lost = 0;
+		this.stood = 0;
 	}
 
 	/** Turns to where one looks at that place again (after a talk, a glance). */
 	void turnBack() {
-		if (this.phase == Phase.REST && this.at != null && this.at.kind() == Place.Kind.STAND && this.a.pose != Actor.Pose.SIT && this.a.pos().distanceToSqr(this.at.at()) < 0.05) {
+		if (this.phase == Phase.REST && this.at != null && this.at.kind() == Place.Kind.STAND && this.a.pose != Actor.Pose.SIT && near(this.a.pos(), this.at.at(), 0.22)) {
 			this.goal = this.at;
 			this.then = null;
 			this.phase = Phase.TURNS;
@@ -181,8 +185,7 @@ public final class Walker {
 		Actor a = this.a;
 
 		switch (this.phase) {
-			case REST -> {
-			}
+			case REST -> this.stand(s);
 			case ASKS -> {
 				if (this.asked != null && this.asked.isDone()) {
 					List<Vec3> found = this.asked.isCompletedExceptionally() ? null : this.asked.join();
@@ -252,6 +255,39 @@ public final class Walker {
 				if (t >= 1.0F) {
 					this.done();
 				}
+			}
+		}
+	}
+
+	/** Whether that is the same place, be the ground there a little lower or higher than the map tells ({@link #stand}). */
+	static boolean near(Vec3 one, Vec3 other, double room) {
+		return Math.hypot(one.x - other.x, one.z - other.z) < room && Math.abs(one.y - other.y) < 0.65;
+	}
+
+	/** On the ground as it is just now: where water, rubble or a dam has come, that is not as high as the map tells. */
+	private void stand(VoyageSession s) {
+		Actor a = this.a;
+
+		if (this.at == null || this.at.kind() != Place.Kind.STAND || !Where.PLANET.equals(a.place) || !s.on(Where.PLANET) || this.stood++ % 10 != 0) {
+			return;
+		}
+
+		Ways ways = s.ways(Where.PLANET);
+
+		if (!ways.loaded(a.x, a.z)) {
+			this.stood = 0;
+			return;
+		}
+
+		Vec3 world = s.world(a.pos());
+		boolean over = s.level(Where.PLANET).noCollision(new AABB(world.x - 0.2, world.y - 0.12, world.z - 0.2, world.x + 0.2, world.y + 0.02, world.z + 0.2));
+		boolean under = !over && !s.level(Where.PLANET).noCollision(new AABB(world.x - 0.05, world.y + 0.12, world.z - 0.05, world.x + 0.05, world.y + 0.3, world.z + 0.05));
+
+		if (over || under) {
+			double floor = ways.floor(a.x, a.y, a.z, 0.62);
+
+			if (!Double.isNaN(floor) && (over ? floor < a.y : floor > a.y)) {
+				a.y = floor;
 			}
 		}
 	}

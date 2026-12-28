@@ -39,7 +39,9 @@ final class PlanetCheck {
 			int z = (int) Math.floor(mark.z());
 			BlockState feet = map.at(x, y, z);
 			BlockState head = map.at(x, y + 1, z);
-			boolean free = open(feet) && open(head) || map.shape(x, y, z) != null || map.shape(x, y + 1, z) != null;
+			boolean free = open(feet) && open(head) || map.shape(x, y, z) != null || map.shape(x, y + 1, z) != null
+					// (Somebody sits on a step: a seat is half a block above its mark, and that is the step's top.)
+					|| mark.name().endsWith(".seat") && Math.abs(mark.y() + 0.5 - (y + 1)) < 0.05 && open(head) && open(map.at(x, y + 2, z));
 			boolean floor = map.at(x, y - 1, z).blocksMotion() || feet.blocksMotion();
 
 			if (!free || !floor) {

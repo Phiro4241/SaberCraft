@@ -59,7 +59,8 @@ public final class ShowCheck {
 						continue;
 					}
 
-					if (!people.contains(who)) {
+					// (name.*: all of a group a quest has cast.)
+					if (!people.contains(who) && !who.endsWith(".*")) {
 						bad.add(talk.id() + ": who is " + who);
 					}
 

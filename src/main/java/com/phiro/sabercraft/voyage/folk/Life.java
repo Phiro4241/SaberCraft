@@ -176,7 +176,7 @@ public final class Life {
 			soul.day = day;
 			soul.speed = day.speed();
 
-			if (actor.pos().distanceToSqr(place.at()) < 0.01) {
+			if (Walker.near(actor.pos(), place.at(), 0.1)) {
 				soul.walker.put(place);
 				this.take(s, soul, place);
 
@@ -688,7 +688,9 @@ public final class Life {
 
 	private void act(VoyageSession s, Soul soul, Stop stop) {
 		if (soul.a.pose == Actor.Pose.LIE) {
-			soul.act(new Stop.Acted("sleep", "_"));
+			// (Awake in bed only where the day says so: somebody who is ill.)
+			boolean awake = stop.act(s.random).act().equals("listen");
+			soul.act(new Stop.Acted(awake ? "listen" : "sleep", "_"));
 			soul.a.held = "";
 			soul.actUntil = Integer.MAX_VALUE;
 			return;

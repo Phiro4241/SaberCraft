@@ -309,7 +309,7 @@
 0 falcon:hold.east think 80-120 | falcon:couch.0 think 80-120
 = hale [done:m4, c2.hale.saved, !done:m7, !c2.hale.dead] home:town.medic.bed1.bed speed:1.0
 0 town.medic.bed1.bed sleep 200-300
-8 town.medic.bed1.bed think 200-300 | town.medic.bed1 stretch+think 20-30 ?done:m5
+8 town.medic.bed1.bed listen 200-300 | town.medic.bed1 stretch+think 20-30 ?done:m5
 21 town.medic.bed1.bed sleep 200-300
 = hale [done:m7, c2.hale.saved, !c2.hale.dead] home:falcon:hold.east speed:1.25
 0 falcon:couch.0 sleep 200-300

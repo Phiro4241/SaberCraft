@@ -1505,7 +1505,14 @@ public final class VoyagePlay {
 					throw new IllegalArgumentException("nobody named " + at);
 				}
 
-				return s.world(actor.pos().add(0.0, actor.height * actor.scale * 0.7, 0.0));
+				// (Whoever sits on the floor or lies is that much lower.)
+				double chest = switch (actor.pose) {
+					case GROUND -> 0.36;
+					case LIE -> 0.14;
+					case KNEEL, CROUCH -> 0.52;
+					default -> 0.7;
+				};
+				return s.world(actor.pos().add(0.0, actor.height * actor.scale * chest, 0.0));
 			}
 
 			return s.world(Where.of(at).at().add(0.0, 1.2, 0.0));
