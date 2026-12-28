@@ -245,7 +245,7 @@ public final class GlassHud {
 		String name = text("glass.name." + thing.id());
 		String kind = text(thing.way() ? "glass.way" : "glass.spot");
 		String title = anew ? text("glass.found") + ": " + name : name;
-		List<String> rows = ink.split(text("glass.means." + thing.id()), 290.0F, Ink.TEXT);
+		List<String> rows = ink.split(text("glass.means." + thing.id()), Math.min(340.0F, ink.width * 0.66F), Ink.TEXT);
 		float w = Math.max(ink.width(title, Ink.TEXT), ink.width(kind, Sheet.SMALL));
 
 		for (String row : rows) {
@@ -253,7 +253,8 @@ public final class GlassHud {
 		}
 
 		float h = 24.0F + rows.size() * 10.0F;
-		float y = cy - 34.0F - h;
+		// (High enough to leave free what one is looking at, and the mark that has just been set on it.)
+		float y = Math.max(ink.height * 0.055F + 13.0F, cy - 48.0F - h);
 		ink.push().pale(in);
 		ink.glass(cx - w / 2.0F - 9.0F, y, cx + w / 2.0F + 9.0F, y + h, 3.0F, Ink.tone(DARK, 0.78F), Ink.tone(DARK, 0.78F));
 

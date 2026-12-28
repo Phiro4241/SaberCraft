@@ -182,7 +182,7 @@ public final class Watch {
 
 	/** The view goes over the fort: whatever it rests on long enough is known. */
 	private static void looks(VoyageSession s, State state) {
-		Scout.Look look = Scout.look(s.local(s.player().getEyePosition()), s.player().getViewVector(1.0F), thing -> !s.has(thing.flag()));
+		Scout.Look look = Scout.next(s.local(s.player().getEyePosition()), s.player().getViewVector(1.0F), thing -> s.has(thing.flag()));
 		String on = look.on() ? look.thing().id() : "";
 		state.rest.replaceAll((id, ticks) -> id.equals(on) ? ticks : ticks - 2);
 		state.rest.values().removeIf(ticks -> ticks <= 0);

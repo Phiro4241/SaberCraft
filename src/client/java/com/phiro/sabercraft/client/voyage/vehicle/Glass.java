@@ -124,7 +124,7 @@ public final class Glass implements Seat.Holder, HudElement {
 		}
 
 		freshAge++;
-		Scout.Look next = Scout.look(eye, view, one -> !KNOWN.contains(one.id()));
+		Scout.Look next = Scout.next(eye, view, one -> KNOWN.contains(one.id()));
 		Scout.Look old = Scout.look(eye, view, one -> KNOWN.contains(one.id()));
 		boolean same = next.thing() == thing;
 		thing = next.thing();

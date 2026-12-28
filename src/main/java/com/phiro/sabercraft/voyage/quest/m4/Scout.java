@@ -151,6 +151,13 @@ public final class Scout {
 		return new Look(best, least);
 	}
 
+	/** The next one to be found there. (Whoever looks right at something known does not mean what lies a little beside it.) */
+	public static Look next(Vec3 eye, Vec3 view, Predicate<Thing> known) {
+		Look next = look(eye, view, thing -> !known.test(thing));
+		boolean at = next.on() && next.off > 0.0 && THINGS.stream().anyMatch(thing -> known.test(thing) && thing.off(eye, view) <= 0.0);
+		return at ? new Look(next.thing, ON + 0.01) : next;
+	}
+
 	/** By how many degrees a view goes past the nearest side of a box; 0 if it meets it. */
 	public static double off(Vec3 eye, Vec3 view, AABB box) {
 		if (box.contains(eye)) {
