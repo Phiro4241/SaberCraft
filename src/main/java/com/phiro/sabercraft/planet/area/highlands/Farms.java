@@ -168,7 +168,7 @@ final class Farms {
 		b.l("lantern_hung", 3.4, 2, 6.4, 0, 0).l("lantern_hung", 2.6, 2, 2.4, 0, 3).p("rug_long", 1.8, 0.01, 7.0, 0, 1);
 		c.mark("farms.house.door", 112.5, y, z1 + 3.4, 180);
 		r.mark("farms.house.in", 4.5, 0, 5.4, 180).mark("farms.house.table.seat", 9.2, 0, 3.4, 90).mark("farms.house.stove", 6.4, 0, 2.0, 180);
-		b.mark("farms.house.bed", 2.2, 0, 7.4, 90);
+		b.mark("farms.house.bed", 1.0, 0.55, 8.6, 180);
 		c.zone("in.farms.house", x0, y - 0.5, z0, x1 + 1, top + 4, z1 + 1, true);
 		c.zone("in.farms.house.ship", hx0, y - 0.5, hz0, hx1 + 1, htop + 5, hz1 + 1, true);
 	}
@@ -206,7 +206,7 @@ final class Farms {
 		a.l("lantern_hung", 3.4, 3, 3.0, 0, 2);
 		a.p("bed_wood", 1.0, 0, 9.0, 180, 1).p("bed_wood", 2.3, 0, 9.0, 180, 2).p("wardrobe", 5.5, 0, 9.0, 90, 0).p("picture", 1.6, 1.2, 9.5, 180, 1).p("chest", 0.8, 0, 7.5, -90, 1).p("table_side", 3.35, 0, 9.65, 0, 0).l("lamp_table", 3.35, 0.62, 9.65, 0, 2);
 		c.mark("farms.house2.door", 99.6, y, 129.5, 90);
-		a.mark("farms.house2.in", 4.6, 0, 4.8, 90).mark("farms.house2.table.seat", 4.4, 0, 3.0, 90).mark("farms.house2.bed", 3.5, 0, 8.6, 90);
+		a.mark("farms.house2.in", 4.6, 0, 4.8, 90).mark("farms.house2.table.seat", 4.4, 0, 3.0, 90).mark("farms.house2.bed", 2.3, 0.55, 9.0, 180);
 		c.zone("in.farms.house2", x0, y - 0.5, z0, x1 + 1, top + 4, z1 + 1, true);
 		c.prop("bench_wood", 98.8, y, 126.6, -90, 2);
 		c.prop("planter", 98.7, y, 132.6, -90, 1);

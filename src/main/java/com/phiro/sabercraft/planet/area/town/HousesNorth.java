@@ -180,8 +180,7 @@ final class HousesNorth {
 
 		// The bedroom: a bed by the window over the square.
 		int b = y + 8;
-		TownKit.bed(c, "bed_iron", 265, b, 226, N, 2, null);
-		TownKit.mark(c, "house4.bed", 265.5, b + 0.55, 226.0 - 0.0, 0);
+		TownKit.bed(c, "bed_iron", 265, b, 226, N, 2, "house4.bed");
 		TownKit.against(c, "wardrobe", 265, b, 221, E, 0, 1);
 		TownKit.against(c, "chest_drawers", 268, b, 220, S, 0, 4);
 		TownKit.against(c, "desk_papers", 270, b, 227, N, 0, 1);

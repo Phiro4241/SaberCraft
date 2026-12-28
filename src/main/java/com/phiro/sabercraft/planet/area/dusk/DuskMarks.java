@@ -95,7 +95,7 @@ final class DuskMarks {
 		c.mark("dusk.play", 629.5, y, 43.6, 180);
 		c.mark("dusk.play.window", 625.0, y, 38.8, 70);
 		c.mark("dusk.corin", 629.2, y, 90.6, -40);
-		c.mark("dusk.corin.bed", 631.2, y + 0.1, 92.45, -150);
+		c.mark("dusk.corin.bed", 631.2, y + 0.18, 92.45, -150);
 		c.mark("dusk.corin.seat", 627.4, y, 93.6, -100);
 		c.mark("dusk.lab", 668.0, y, 35.6, 180);
 		c.mark("dusk.lab.desk", 676.75, y, 37.6, -90);
@@ -178,7 +178,7 @@ final class DuskMarks {
 		}
 
 		c.mark("dusk.hale", 633.0, y, 66.4, -90);
-		c.mark("dusk.hale.bed", 630.95, y, 66.5, -90);
+		c.mark("dusk.hale.bed", 630.95, y + 0.07, 66.5, -90);
 		c.mark("dusk.hale.door", 638.2, y, 66.8, 90);
 		c.mark("dusk.cell.1", 633.4, y, 62.2, -90);
 		c.mark("dusk.cell.3", 633.4, y, 71.8, -90);

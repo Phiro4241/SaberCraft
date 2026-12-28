@@ -72,7 +72,7 @@ final class QuayHouse {
 
 		// Above: laid for two, one cup never used.
 		c.prop("bed_wood", 322.2, up, 257.53, 90.0F, 2);
-		c.mark("town.harbour.bed", 322.2, up, 257.53, 90);
+		c.mark("town.harbour.bed", 322.2, up + 0.55, 257.53, 90);
 		against(c, "wardrobe", 324, up, 251, Direction.SOUTH, -0.1, 1);
 		c.prop("table_round", 325.6, up, 254.8, 0.0F, 1);
 		c.prop("cups", 325.6, up + 0.76, 254.8, 90.0F, 1);

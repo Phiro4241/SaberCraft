@@ -223,7 +223,7 @@ final class TownTower {
 		Building.window(c, Window.PORTHOLE, 263, HOME + 1, 244, Direction.NORTH, s, 4);
 		Building.window(c, Window.PORTHOLE, 258, HOME + 1, 244, Direction.NORTH, s, 5);
 		// Two beds, a shelf between them, a picture of a boy.
-		TownKit.bed(c, "bed_wood", 255, HOME, 248, Direction.WEST, 2, "tower.bed");
+		TownKit.bed(c, "bed_wood", 256, HOME, 248, Direction.WEST, 2, "tower.bed");
 		TownKit.bed(c, "bed_child", 255, HOME, 252, Direction.WEST, 3, null);
 		TownKit.against(c, "table_side", 255, HOME, 250, Direction.EAST, 0, 2);
 		Building.lamp(c, "lamp_table", 255.35, HOME + 0.6, 250.4, 0, 1);

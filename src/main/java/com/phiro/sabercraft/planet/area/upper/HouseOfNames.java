@@ -638,7 +638,7 @@ final class HouseOfNames {
 		this.c.mark("names.altar", 194.0, FEET, 299.6, 0);
 		this.c.mark("names.wall", 188.2, FEET, 289.0, 90);
 		this.c.mark("names.oda", 193.0, FEET, SCREEN + 2.7, 180);
-		this.c.mark("names.oda.bed", 191.4, FEET, SCREEN + 4.6, 90);
+		this.c.mark("names.oda.bed", 190.18, FEET + 0.65, SCREEN + 4.4, 0);
 		this.c.mark("names.oda.table.seat", 195.7, FEET, SCREEN + 4.6, 150);
 		this.c.mark("names.loft", 194.5, LOFT, STERN + 5.0, 180);
 		this.c.mark("names.crypt", 194.0, FEET - 7, 298.6, 180);

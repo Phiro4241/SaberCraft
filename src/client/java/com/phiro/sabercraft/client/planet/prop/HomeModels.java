@@ -289,7 +289,7 @@ final class HomeModels {
 				double z = t < 0.3 ? -0.5 : t < 0.5 ? -0.5 + (t - 0.3) * 0.7 : -0.28 + (1.12 - y) * 0.15;
 				return Kit.p(-0.3 + 0.5 * a + 0.04 * b, y, z);
 			}).both(false);
-			case 1 -> cushionAt(k, 0.08, 0.62, -0.13, 8, -70, print(k, 8), cloth(k, 9));
+			case 1 -> cushionAt(k, 0.08, 0.62, -0.175, 8, -72, print(k, 8), cloth(k, 9));
 			default -> {
 				// Where the cover gave way it was patched.
 				k.mat(HomeTiles.FABRIC_CHECK, cloth(k, 9)).onTop(-0.15, 0.05, 0.1, 0.28, 0.4525, 0, 0, 0.7, 0.6);
