@@ -67,6 +67,9 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
  * --fit out.txt kind ...                 the declared boxes of these kinds without the air in them
  * --tight                                named places where whoever stands there stands in something
+ * --plan x0,z0,x1,z1,feet                a floor plan in letters, the things and named places on it (see PlanetPlan)
+ * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
+ * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
  * </pre>
  */
@@ -289,6 +292,11 @@ public final class PlanetPreview {
 				case "--plan" -> {
 					int[] at = Arrays.stream(args[++i].split(",")).mapToInt(Integer::parseInt).toArray();
 					PlanetPlan.run(at[0], at[1], at[2], at[3], at[4]);
+				}
+				case "--sizes" -> code = PropRoom.sizes(args[++i]);
+				case "--clash" -> {
+					String out = args[++i];
+					code = PropRoom.clash(out, i + 4 < args.length && !args[i + 1].startsWith("--") ? new String[] {args[++i], args[++i], args[++i], args[++i]} : new String[0]);
 				}
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);

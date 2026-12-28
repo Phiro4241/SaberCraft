@@ -401,6 +401,27 @@ public final class Canvas {
 		return List.copyOf(this.base.props);
 	}
 
+	/** The props its {@link #overlay}s bring, those so far. */
+	public List<OsmaraMap.Prop> changedProps() {
+		return this.base.overlays.values().stream().flatMap(built -> built.props.stream()).toList();
+	}
+
+	/** Whether one of the area's {@link #overlay}s so far touches a cell. */
+	public boolean changes(int x, int y, int z) {
+		for (OsmaraMap.Built built : this.base.overlays.values()) {
+			if (built.get(x, y, z) != null) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** The places this area has named so far. */
+	public java.util.Collection<OsmaraMap.Mark> marks() {
+		return java.util.Collections.unmodifiableCollection(this.base.marks.values());
+	}
+
 	/** Whether a point lies in one of the rooms named so far ({@link #zone} with {@code indoors}). */
 	public boolean indoors(double x, double y, double z) {
 		for (OsmaraMap.Zone zone : this.base.zones) {

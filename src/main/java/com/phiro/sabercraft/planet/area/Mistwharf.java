@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.tech.PlaceTech;
 
 /** Phase 34: The stilt village of the fog fishers. */
 public final class Mistwharf implements Area {
@@ -33,5 +34,6 @@ public final class Mistwharf implements Area {
 	@Override
 	public void build(Canvas c) {
 		com.phiro.sabercraft.planet.area.mist.Village.build(c);
+		PlaceTech.mistwharf(c);
 	}
 }

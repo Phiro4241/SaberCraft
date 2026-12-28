@@ -16,43 +16,52 @@ final class TechModels {
 	}
 
 	static void init() {
-		PropModels.add("door_frame", Kit.of(TechModels::doorFrame));
-		PropModels.add("wall_panel", Kit.of(TechModels::wallPanel));
-		PropModels.add("wall_screen", Kit.of(TechModels::wallScreen));
-		PropModels.add("wall_fins", Kit.of(TechModels::wallFins));
-		PropModels.add("wall_plate", Kit.of(TechModels::wallPlate));
-		PropModels.add("wall_strip", Kit.of(TechModels::wallStrip));
-		PropModels.add("wall_box", Kit.of(TechModels::wallBox));
-		PropModels.add("wall_sign", Kit.of(TechModels::wallSign));
-		PropModels.add("wall_number", Kit.of(TechModels::wallNumber));
-		PropModels.add("wall_arms", Kit.of(TechModels::wallArms));
-		PropModels.add("holo_sign", Kit.of(TechModels::holoSign));
-		PropModels.add("wall_flag", Kit.of(TechModels::wallFlag));
-		PropModels.add("fog_mast", Kit.of(TechModels::fogMast));
-		PropModels.add("roof_pod", Kit.of(TechModels::roofPod));
-		PropModels.add("roof_fins", Kit.of(TechModels::roofFins));
-		PropModels.add("roof_pipes", Kit.of(TechModels::roofPipes));
-		PropModels.add("sensor_mast", Kit.of(TechModels::sensorMast));
-		PropModels.add("transformer", Kit.of(TechModels::transformer));
-		PropModels.add("cell_rack", Kit.of(TechModels::cellRack));
-		PropModels.add("charger", Kit.of(TechModels::charger));
-		PropModels.add("terminal", Kit.of(TechModels::terminal));
-		PropModels.add("condenser", Kit.of(TechModels::condenser));
-		PropModels.add("vending", Kit.of(TechModels::vending));
-		PropModels.add("crate_lit", Kit.of(TechModels::crateLit));
-		PropModels.add("tool_trolley", Kit.of(TechModels::toolTrolley));
-		PropModels.add("loading_arm", Kit.of(TechModels::loadingArm));
-		PropModels.add("sled_open", Kit.of(TechModels::sledOpen));
-		PropModels.add("scan_gate", Kit.of(TechModels::scanGate));
-		PropModels.add("post_light", Kit.of(TechModels::postLight));
-		PropModels.add("guide_post", Kit.of(TechModels::guidePost));
-		PropModels.add("holo_pad", Kit.of(TechModels::holoPad));
-		PropModels.add("holo_stand", Kit.of(TechModels::holoStand));
-		PropModels.add("holo_picture", Kit.of(TechModels::holoPicture));
-		PropModels.add("ground_number", Kit.of(TechModels::groundNumber));
-		PropModels.add("ground_stripes", Kit.of(TechModels::groundStripes));
-		PropModels.add("ground_line", Kit.of(TechModels::groundLine));
-		PropModels.add("ground_duct", Kit.of(TechModels::groundDuct));
+		PropModels.add("door_frame", tech(TechModels::doorFrame));
+		PropModels.add("wall_panel", tech(TechModels::wallPanel));
+		PropModels.add("wall_screen", tech(TechModels::wallScreen));
+		PropModels.add("wall_fins", tech(TechModels::wallFins));
+		PropModels.add("wall_plate", tech(TechModels::wallPlate));
+		PropModels.add("wall_strip", tech(TechModels::wallStrip));
+		PropModels.add("wall_box", tech(TechModels::wallBox));
+		PropModels.add("wall_sign", tech(TechModels::wallSign));
+		PropModels.add("wall_number", tech(TechModels::wallNumber));
+		PropModels.add("wall_arms", tech(TechModels::wallArms));
+		PropModels.add("holo_sign", tech(TechModels::holoSign));
+		PropModels.add("wall_flag", tech(TechModels::wallFlag));
+		PropModels.add("fog_mast", tech(TechModels::fogMast));
+		PropModels.add("roof_pod", tech(TechModels::roofPod));
+		PropModels.add("roof_fins", tech(TechModels::roofFins));
+		PropModels.add("roof_pipes", tech(TechModels::roofPipes));
+		PropModels.add("sensor_mast", tech(TechModels::sensorMast));
+		PropModels.add("transformer", tech(TechModels::transformer));
+		PropModels.add("cell_rack", tech(TechModels::cellRack));
+		PropModels.add("charger", tech(TechModels::charger));
+		PropModels.add("terminal", tech(TechModels::terminal));
+		PropModels.add("condenser", tech(TechModels::condenser));
+		PropModels.add("vending", tech(TechModels::vending));
+		PropModels.add("crate_lit", tech(TechModels::crateLit));
+		PropModels.add("tool_trolley", tech(TechModels::toolTrolley));
+		PropModels.add("loading_arm", tech(TechModels::loadingArm));
+		PropModels.add("sled_open", tech(TechModels::sledOpen));
+		PropModels.add("scan_gate", tech(TechModels::scanGate));
+		PropModels.add("post_light", tech(TechModels::postLight));
+		PropModels.add("guide_post", tech(TechModels::guidePost));
+		PropModels.add("holo_pad", tech(TechModels::holoPad));
+		PropModels.add("holo_stand", tech(TechModels::holoStand));
+		PropModels.add("holo_picture", tech(TechModels::holoPicture));
+		PropModels.add("ground_number", tech(TechModels::groundNumber));
+		PropModels.add("ground_stripes", tech(TechModels::groundStripes));
+		PropModels.add("ground_line", tech(TechModels::groundLine));
+		PropModels.add("ground_duct", tech(TechModels::groundDuct));
+	}
+
+	/** Like {@link Kit#of}, but these things also stand there with their light out, see {@link TechProps#DARK}. */
+	private static PropModels.Model tech(java.util.function.Consumer<Kit> shape) {
+		return (b, variant) -> {
+			Kit kit = new Kit(b, variant & ~TechProps.DARK);
+			kit.dark = (variant & TechProps.DARK) != 0;
+			shape.accept(kit);
+		};
 	}
 
 	private static int enamel(int i) {
@@ -268,6 +277,16 @@ final class TechModels {
 
 	/** A picture of light, seen from both sides; its lower edge at y, h high, about its middle. */
 	private static void picture(Kit k, int which, double y, double h, double w) {
+		if (which == TechProps.ROUTES || which == TechProps.NEWS || which == TechProps.PRICES || which == TechProps.WARNING) {
+			// (What is to be read has something dark behind it: light alone is lost by day.)
+			double wide = which == TechProps.ROUTES ? w * 1.35 : w;
+			double high = which == TechProps.ROUTES ? h * 0.9 : h;
+
+			if (!k.dark) {
+				k.glass(TechTiles.ENAMEL, 0x0E2630, 120).both(true).onSouth(-wide - 0.03, y - 0.03, wide + 0.03, y + high + 0.03, 0, 0, 0, 1, 1).both(false).lit();
+			}
+		}
+
 		if (which == TechProps.ROUTES) {
 			Tech.light(k, TechTiles.BOARD_LEFT, 0xFFFFFF, 245, -w * 1.35, y, 0, y + h * 0.9, 0);
 			Tech.light(k, TechTiles.BOARD_RIGHT, 0xFFFFFF, 245, 0, y, w * 1.35, y + h * 0.9, 0);

@@ -38,9 +38,30 @@ public final class TechProps {
 
 	/** The guide posts: for each its plates from above, each a word and the way its arrow points (degrees clockwise from east on a map, when the post is not turned). */
 	public static final List<int[][]> GUIDES = List.<int[][]>of(
-			guide("MARKET", 0, "BRINE BAR", 45, "DOCK 1", 180));
+			// Keelhaven, before the dock's gate, on the town's side.
+			guide("DOCK 1", 0, "HEALER", 215, "UPPER TOWN", 180, "MARKET", 135),
+			// The quay before the harbour master's house.
+			guide("LIGHTHOUSE", 345, "MARKET", 180, "BRINE BAR", 160, "DOCK 1", 235),
+			// The upper town's square, before the gate to the stairs.
+			guide("STAIRS", 0, "SCHOOL", 125, "WATER", 200),
+			// Mistwharf's square.
+			guide("BOATS", 85, "INN", 260, "NETS", 10, "SAILS", 160));
+
+	/** Added to any of these things' numbers: its lamps, screens and pictures are out (where the power is gone). */
+	public static final int DARK = 1 << 21;
+	private static final java.util.Set<String> IDS = new java.util.HashSet<>();
 
 	private TechProps() {
+	}
+
+	/** Whether a kind of prop is one of these. */
+	public static boolean ours(String id) {
+		return IDS.contains(id);
+	}
+
+	private static PropType add(String id, double... boxes) {
+		IDS.add(id);
+		return PropType.declare(id, boxes);
 	}
 
 	private static int[][] guide(Object... plates) {
@@ -74,51 +95,51 @@ public final class TechProps {
 
 	static void declare() {
 		// On walls.
-		PropType frame = PropType.declare("door_frame", -0.72, 0, -0.5, -0.5, 2.3, -0.36, 0.5, 0, -0.5, 0.72, 2.3, -0.36);
+		PropType frame = add("door_frame", -0.72, 0, -0.5, -0.5, 2.3, -0.36, 0.5, 0, -0.5, 0.72, 2.3, -0.36);
 		frame.form(2, 1, -1.22, 0, -0.5, -1.0, 2.3, -0.36, 1.0, 0, -0.5, 1.22, 2.3, -0.36);
-		PropType.declare("wall_panel", -0.2, 0.75, -0.5, 0.2, 1.4, -0.36);
-		PropType.declare("wall_screen", -0.5, 0.7, -0.5, 0.5, 1.5, -0.36);
-		PropType.declare("wall_fins", -0.45, 0, -0.5, 0.45, 0.8, -0.28);
-		PropType.declare("wall_plate");
-		PropType.declare("wall_strip");
-		PropType.declare("wall_box", -0.42, 0, -0.5, 0.42, 0.95, -0.16);
-		PropType.declare("wall_sign");
-		PropType.declare("wall_number");
-		PropType.declare("wall_arms");
-		PropType.declare("holo_sign");
-		PropType.declare("wall_flag");
+		add("wall_panel", -0.2, 0.75, -0.5, 0.2, 1.4, -0.36);
+		add("wall_screen", -0.5, 0.7, -0.5, 0.5, 1.5, -0.36);
+		add("wall_fins", -0.45, 0, -0.5, 0.45, 0.8, -0.28);
+		add("wall_plate");
+		add("wall_strip");
+		add("wall_box", -0.42, 0, -0.5, 0.42, 0.95, -0.16);
+		add("wall_sign");
+		add("wall_number");
+		add("wall_arms");
+		add("holo_sign");
+		add("wall_flag");
 
 		// On roofs and masts.
-		PropType.declare("fog_mast", -0.42, 0, -0.42, 0.42, 0.95, 0.42, -0.08, 0.95, -0.08, 0.08, 4.8, 0.08);
-		PropType.declare("roof_pod", -0.8, 0, -0.8, 0.8, 0.55, 0.8, -0.55, 0.55, -0.55, 0.55, 0.85, 0.55);
-		PropType.declare("roof_fins", -0.6, 0, -0.4, 0.6, 0.85, 0.4);
-		PropType.declare("roof_pipes", -0.5, 0, -0.25, 0.5, 1.25, 0.25);
-		PropType.declare("sensor_mast", -0.2, 0, -0.2, 0.2, 0.4, 0.2, -0.06, 0.4, -0.06, 0.06, 3.2, 0.06);
+		add("fog_mast", -0.42, 0, -0.42, 0.42, 0.95, 0.42, -0.08, 0.95, -0.08, 0.08, 4.8, 0.08);
+		add("roof_pod", -0.8, 0, -0.8, 0.8, 0.55, 0.8, -0.55, 0.55, -0.55, 0.55, 0.85, 0.55);
+		add("roof_fins", -0.6, 0, -0.4, 0.6, 0.85, 0.4);
+		add("roof_pipes", -0.5, 0, -0.25, 0.5, 1.25, 0.25);
+		add("sensor_mast", -0.2, 0, -0.2, 0.2, 0.4, 0.2, -0.06, 0.4, -0.06, 0.06, 3.2, 0.06);
 
 		// Machines.
-		PropType.declare("transformer", -0.7, 0, -0.45, 0.7, 1.25, 0.45);
-		PropType.declare("cell_rack", -0.6, 0, -0.26, 0.6, 1.55, 0.26);
-		PropType.declare("charger", -0.22, 0, -0.2, 0.22, 1.35, 0.2);
-		PropType.declare("terminal", -0.32, 0, -0.24, 0.32, 1.2, 0.24);
-		PropType.declare("condenser", -0.48, 0, -0.45, 0.48, 1.75, 0.45);
-		PropType.declare("vending", -0.52, 0, -0.4, 0.52, 2.0, 0.4);
-		PropType.declare("crate_lit", -0.62, 0, -0.42, 0.62, 0.86, 0.42);
-		PropType.declare("tool_trolley", -0.5, 0, -0.28, 0.5, 0.95, 0.28);
-		PropType.declare("loading_arm", -0.5, 0, -0.5, 0.5, 1.0, 0.5, -0.2, 1.0, -0.2, 0.2, 2.6, 0.2);
-		PropType.declare("sled_open", -1.5, 0, -0.55, 1.5, 0.95, 0.55);
-		PropType.declare("scan_gate", -1.65, 0, -0.2, -1.3, 2.6, 0.2, 1.3, 0, -0.2, 1.65, 2.6, 0.2);
-		PropType.declare("post_light", -0.09, 0, -0.09, 0.09, 0.9, 0.09);
-		PropType.declare("guide_post", -0.09, 0, -0.09, 0.09, 2.6, 0.09);
+		add("transformer", -0.7, 0, -0.45, 0.7, 1.25, 0.45);
+		add("cell_rack", -0.6, 0, -0.26, 0.6, 1.55, 0.26);
+		add("charger", -0.22, 0, -0.2, 0.22, 1.35, 0.2);
+		add("terminal", -0.32, 0, -0.24, 0.32, 1.2, 0.24);
+		add("condenser", -0.48, 0, -0.45, 0.48, 1.75, 0.45);
+		add("vending", -0.52, 0, -0.4, 0.52, 2.0, 0.4);
+		add("crate_lit", -0.62, 0, -0.42, 0.62, 0.86, 0.42);
+		add("tool_trolley", -0.5, 0, -0.28, 0.5, 0.95, 0.28);
+		add("loading_arm", -0.5, 0, -0.5, 0.5, 1.0, 0.5, -0.2, 1.0, -0.2, 0.2, 2.6, 0.2);
+		add("sled_open", -1.5, 0, -0.55, 1.5, 0.95, 0.55);
+		add("scan_gate", -1.65, 0, -0.2, -1.3, 2.6, 0.2, 1.3, 0, -0.2, 1.65, 2.6, 0.2);
+		add("post_light", -0.09, 0, -0.09, 0.09, 0.9, 0.09);
+		add("guide_post", -0.09, 0, -0.09, 0.09, 2.6, 0.09);
 
 		// Pictures of light.
-		PropType.declare("holo_pad", -0.5, 0, -0.5, 0.5, 0.32, 0.5);
-		PropType.declare("holo_stand", -0.24, 0, -0.24, 0.24, 0.95, 0.24);
-		PropType.declare("holo_picture");
+		add("holo_pad", -0.5, 0, -0.5, 0.5, 0.32, 0.5);
+		add("holo_stand", -0.24, 0, -0.24, 0.24, 0.95, 0.24);
+		add("holo_picture");
 
 		// On the ground.
-		PropType.declare("ground_number");
-		PropType.declare("ground_stripes");
-		PropType.declare("ground_line");
-		PropType.declare("ground_duct");
+		add("ground_number");
+		add("ground_stripes");
+		add("ground_line");
+		add("ground_duct");
 	}
 }

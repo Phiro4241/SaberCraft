@@ -45,6 +45,8 @@ final class Kit {
 	private int tile = CommonTiles.PAINT;
 	private int colour = 0xFFFFFFFF;
 	private float scale = 1.0F;
+	/** Whether its lamps, screens and pictures of light are out. */
+	boolean dark;
 	/** Two-sided pieces lie over things: bent ones are split so that they stand out. */
 	private boolean cloth;
 	/** Counts the parts, so that each gets its own piece of the texture. */
@@ -142,6 +144,10 @@ final class Kit {
 
 	/** Shines by itself from now on, until {@link #lit}. */
 	Kit bright() {
+		if (this.dark) {
+			return this.mat(this.tile, shade(this.colour, 0.35));
+		}
+
 		this.b.layer(Layer.SOLID).fullBright();
 		return this;
 	}
@@ -162,7 +168,7 @@ final class Kit {
 	/** Light one sees through (holograms, a lamp's halo), until {@link #lit}. */
 	Kit holo(int tile, int rgb, int alpha) {
 		this.mat(tile, rgb);
-		this.b.layer(Layer.GLOW).fullBright().colourAlpha(rgb & 0xFFFFFF | alpha << 24);
+		this.b.layer(Layer.GLOW).fullBright().colourAlpha(rgb & 0xFFFFFF | (this.dark ? 0 : alpha) << 24);
 		return this;
 	}
 
