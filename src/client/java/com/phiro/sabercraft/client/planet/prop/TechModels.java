@@ -57,7 +57,7 @@ final class TechModels {
 	}
 
 	/** Like {@link Kit#of}, but these things also stand there with their light out, see {@link TechProps#DARK}. */
-	private static PropModels.Model tech(java.util.function.Consumer<Kit> shape) {
+	static PropModels.Model tech(java.util.function.Consumer<Kit> shape) {
 		return (b, variant) -> {
 			Kit kit = new Kit(b, variant & ~TechProps.DARK);
 			kit.dark = (variant & TechProps.DARK) != 0;

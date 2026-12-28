@@ -166,6 +166,10 @@ final class Tech {
 
 	/** A picture of light, seen from both sides (it does not read backwards: each side has its own). */
 	static void light(Kit k, int tile, int rgb, int alpha, double x0, double y0, double x1, double y1, double z, double u0, double v0, double u1, double v1) {
+		if (k.dark) {
+			return;
+		}
+
 		k.holo(tile, rgb, alpha).onSouth(x0, y0, x1, y1, z + 0.004, u0, v0, u1, v1).onNorth(x0, y0, x1, y1, z - 0.004, u0, v0, u1, v1).lit();
 	}
 

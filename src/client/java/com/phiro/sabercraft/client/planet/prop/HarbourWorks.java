@@ -23,7 +23,7 @@ final class HarbourWorks {
 		PropModels.add("container", Kit.of(k -> container(k, false)));
 		PropModels.add("container_open", Kit.of(k -> container(k, true)));
 		PropModels.add("cargo_pallet", Kit.of(HarbourWorks::cargoPallet));
-		PropModels.add("fuel_pump", Kit.of(HarbourWorks::fuelPump));
+		PropModels.add("fuel_pump", TechModels.tech(HarbourWorks::fuelPump));
 		PropModels.add("fuel_hose", Kit.of(HarbourWorks::fuelHose));
 		PropModels.add("fuel_tank", Kit.of(HarbourWorks::fuelTank));
 		PropModels.add("engine_nacelle", Kit.of(HarbourWorks::engineNacelle));

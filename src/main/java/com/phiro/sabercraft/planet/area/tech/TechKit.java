@@ -590,13 +590,14 @@ public final class TechKit {
 	}
 
 	/**
-	 * In one of the area's overlays the power is gone: everything of this kit in the open, whose lamps are seen, stands there dark. Call it last.
+	 * In one of the area's overlays the power is gone: everything of this kit in the open, whose lamps are seen, and the lit boards of the place stand there dark.
+	 * Call it last.
 	 */
 	void dark(String overlay) {
 		Map<Long, List<OsmaraMap.Prop>> cells = new java.util.LinkedHashMap<>();
 		this.c.props().forEach(prop -> cells.computeIfAbsent(prop.cell(), unused -> new ArrayList<>()).add(prop));
 		this.c.overlay(overlay, () -> {
-			cells.values().stream().filter(this::shines).forEach(props -> this.again(props, prop -> prop.variant() | (SHINES.contains(prop.type().id) ? TechProps.DARK : 0)));
+			cells.values().stream().filter(this::shines).forEach(props -> this.again(props, prop -> prop.variant() | (SHINES.contains(prop.type().id) || BOARDS.contains(prop.type().id) ? TechProps.DARK : 0)));
 
 			for (BlockPos at : this.glows) {
 				if (this.c.get(at.getX(), at.getY(), at.getZ()).is(Blocks.LIGHT)) {
@@ -608,9 +609,18 @@ public final class TechKit {
 
 	/** Whether a lamp of this kit is on that cell, in the open, and nothing of anybody else's. */
 	private boolean shines(List<OsmaraMap.Prop> props) {
+		OsmaraMap.Prop first = props.getFirst();
+
+		if (props.size() == 1 && BOARDS.contains(first.type().id)) {
+			BlockPos cell = BlockPos.of(first.cell());
+			return !this.c.changes(cell.getX(), cell.getY(), cell.getZ()) && !this.c.indoors(first.x(), first.y() + 0.5, first.z());
+		}
+
 		return props.stream().allMatch(prop -> TechProps.ours(prop.type().id)) && props.stream().anyMatch(prop -> SHINES.contains(prop.type().id) && !this.c.indoors(prop.x(), prop.y() + 0.5, prop.z()));
 	}
 
+	/** What stood there before this kit came and shines by the same power. */
+	private static final java.util.Set<String> BOARDS = java.util.Set.of("harbour_board", "holo_billboard", "fuel_pump");
 	/** An empty cell no prop hangs on. */
 	private static final BlockState NOTHING = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, 0);
 	private static final java.util.Set<String> SHINES = java.util.Set.of("door_frame", "wall_screen", "wall_strip", "wall_sign", "holo_sign", "terminal", "condenser", "vending", "cooker", "scan_gate", "post_light", "guide_post", "holo_pad",

@@ -36,7 +36,7 @@ final class CommonLamps {
 		PropModels.add("sign_post", Kit.of(CommonLamps::signPost));
 		PropModels.add("poster", Kit.of(CommonLamps::poster));
 		PropModels.add("notices", Kit.of(CommonLamps::notices));
-		PropModels.add("holo_billboard", Kit.of(CommonLamps::holoBillboard));
+		PropModels.add("holo_billboard", TechModels.tech(CommonLamps::holoBillboard));
 		PropModels.add("banner", Kit.of(CommonLamps::banner));
 		PropModels.add("flag_pole", Kit.of(CommonLamps::flagPole));
 		PropModels.add("line_post", Kit.of(CommonLamps::linePost));

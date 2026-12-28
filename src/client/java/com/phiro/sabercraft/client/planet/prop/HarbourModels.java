@@ -30,7 +30,7 @@ final class HarbourModels {
 		PropModels.add("fog_horn", Kit.of(HarbourModels::fogHorn));
 		PropModels.add("tide_gauge", Kit.of(HarbourModels::tideGauge));
 		PropModels.add("tide_mark", Kit.of(HarbourModels::tideMark));
-		PropModels.add("harbour_board", Kit.of(HarbourModels::harbourBoard));
+		PropModels.add("harbour_board", TechModels.tech(HarbourModels::harbourBoard));
 		PropModels.add("railing_1", Kit.of(k -> railing(k, 1)));
 		PropModels.add("railing_2", Kit.of(k -> railing(k, 2)));
 		PropModels.add("railing_4", Kit.of(k -> railing(k, 4)));
