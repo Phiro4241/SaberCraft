@@ -276,7 +276,7 @@ final class Works {
 		c.fill(531, y, 446, 532, y + 2, 446, s.wall());
 		Building.pent(c, 530, y + 3, 442, 533, 446, Direction.WEST, s.gable().over(1).pitch(0.5));
 		c.prop("settle", 531.5, y, 444.2, -90, 2);
-		c.mark("mist.jetty.seat", 531.6, y, 444.2, -90);
+		c.mark("mist.jetty.seat", 531.64, y, 444.2, -90);
 		c.prop("lifebuoy", 531.5, y + 1.5, 445.5, 180, 0);
 		c.prop("oars", 533.0, y, 447.4, 0, 0);
 		c.prop("tide_bell_small", 541.6, y, 446.4, 0, 1);
@@ -367,7 +367,7 @@ final class Works {
 		MistKit.lamp(c, "hung", 529.5, 84.0, 371.4, 0, MistKit.ROSE);
 		c.mark("mist.school", 529.6, 78.0, 369.6, 0);
 		c.mark("mist.school.1.seat", 529.1, 78.0, 372.0, 180);
-		c.mark("mist.school.2.seat", 530.1, 78.0, 372.0, 180);
+		c.mark("mist.school.2.seat", 530.1, 77.93, 372.0, 180);
 		c.mark("mist.school.3.seat", 529.1, 78.0, 373.2, 180);
 		c.zone("quarter.mist.school", 528, 77, 367, 532, 84, 376, false);
 	}

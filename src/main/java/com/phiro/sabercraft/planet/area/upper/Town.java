@@ -256,7 +256,7 @@ final class Town {
 
 		// Idle places: at the well, on the benches, at the wall, before the school ...
 		double[][] idle = {{216.2, LOW, 233.0, 60}, {219.2, LOW, 231.4, 0}, {210.4, LOW, 239.8, 200}, {223.0, LOW, 236.0, 130}, {204.0, LOW, 236.6, -100}, {193.0, LOW, 236.0, -20}, {214.0, LOW, 246.5, 0},
-				{231.0, LOW, 246.8, -80}};
+				{231.0, LOW, 246.45, -80}};
 
 		for (int i = 0; i < idle.length; i++) {
 			this.c.mark("upper.idle." + (i + 1), idle[i][0], idle[i][1], idle[i][2], (float) idle[i][3]);

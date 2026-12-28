@@ -81,7 +81,7 @@ final class Homes {
 
 		// The veranda: his bench, his pipe, the big one's hook.
 		c.prop("settle", 551.4, y, 430.6, 90, 3);
-		c.mark("mist.bo.seat", 551.3, y, 430.6, 90);
+		c.mark("mist.bo.seat", 551.3, y, 430.5, 90);
 		c.prop("table_side", 551.4, y, 432.1, 90, 2);
 		c.prop("cups", 551.4, y + 0.6, 432.1, 20, 2);
 		c.prop("barrel_open", 551.4, y, 425.6, 0, 0);

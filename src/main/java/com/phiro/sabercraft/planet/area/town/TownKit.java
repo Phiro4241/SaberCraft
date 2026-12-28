@@ -81,7 +81,7 @@ final class TownKit {
 				default -> 0.55;
 			};
 			// (A hand down from the headboard.)
-			c.mark("town." + mark, px + foot.getStepX() * 0.08, y + high, pz + foot.getStepZ() * 0.08, yaw(foot));
+			c.mark("town." + mark, px + foot.getStepX() * 0.13, y + high, pz + foot.getStepZ() * 0.13, yaw(foot));
 		}
 	}
 

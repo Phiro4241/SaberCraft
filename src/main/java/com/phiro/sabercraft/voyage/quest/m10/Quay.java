@@ -90,7 +90,7 @@ public final class Quay {
 		if (elinTaken(s)) {
 			s.cast("wenna", Where.map(347.6, 86.0, 266.0, -90.0F)).act("listen");
 		} else {
-			s.cast("elin", Where.map(342.12, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
+			s.cast("elin", Where.map(342.05, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
 		}
 
 		if (Dusk.here(s, "hale") && !haleRides(s)) {

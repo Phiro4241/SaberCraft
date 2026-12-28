@@ -69,7 +69,7 @@ final class Ramp {
 					Actor small = Memory.figure(s, "s3.small", "child:7", SMALL.x, SMALL.z, Where.look(SMALL, WOMAN), "", 19);
 					small.name = "who.s3.small";
 					small.scale = 0.72F;
-					small.act("hug");
+					small.act("hug").close("s3.woman");
 					Actor boy = Memory.figure(s, "s3.boy", "child:2", BOY.x, BOY.z, 40.0F, "", 0);
 					boy.name = "who.s3.boy";
 					boy.hold("lantern");
@@ -143,7 +143,7 @@ final class Ramp {
 
 			if (small != null) {
 				// The last place on the left.
-				small.at(new Where(Where.PLANET, DOOR.add(0.75, 0.84, -1.0), 40.0F)).pose(Actor.Pose.SIT).act("");
+				small.at(new Where(Where.PLANET, DOOR.add(0.75, 0.84, -1.0), 40.0F)).pose(Actor.Pose.SIT).act("").close("s3.door");
 				small.headPitch = 0.0F;
 			}
 

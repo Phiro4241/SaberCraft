@@ -174,7 +174,7 @@ final class Heads {
 		}
 	}
 
-	private static final Where ELIN = Where.map(342.12, 86.0, 266.5, 90.0F);
+	private static final Where ELIN = Where.map(342.05, 86.0, 266.5, 90.0F);
 
 	private static void row(VoyageSession s, String group, String[] looks, double x, double z, double dx, double dz, float yaw) {
 		for (int i = 0; i < looks.length; i++) {

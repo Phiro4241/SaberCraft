@@ -953,23 +953,39 @@ public final class VoyagePlay {
 			}
 
 			SaberCraft.LOGGER.info("PLAY stages {} course {}: {}", which, now, book.tell());
+			write(book);
 		}
+
+		// The films that no stage shows by itself.
+		List<String> films = com.phiro.sabercraft.voyage.StageRun.films(book, which);
+
+		for (int i = 0; i < films.size() && fresh; i++) {
+			String film = films.get(i);
+			int course = i % com.phiro.sabercraft.voyage.StageRun.variants();
+			this.host.runOnServer(server -> com.phiro.sabercraft.voyage.StageRun.film(server.getPlayerList().getPlayers().getFirst(), film, course, book));
+			this.context.waitTick();
+		}
+
+		SaberCraft.LOGGER.info("PLAY stages {} and {} films: {}", which, films.size(), book.tell());
 
 		this.host.runOnServer(server -> com.phiro.sabercraft.voyage.StageRun.over(server.getPlayerList().getPlayers().getFirst()));
 		this.context.waitTicks(10);
 		VoyageAudit.begin();
-
-		try {
-			book.write(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("stages"));
-		} catch (java.io.IOException error) {
-			throw new AssertionError(error);
-		}
-
+		write(book);
 		book.lines().forEach(line -> SaberCraft.LOGGER.warn("AUDIT {}", line));
 		SaberCraft.LOGGER.info("PLAY stages {}: {}", which, book.tell());
 
 		if (!book.lines().isEmpty()) {
 			throw new AssertionError(book.tell() + ", the first: " + book.lines().getFirst());
+		}
+	}
+
+	/** What was found so far, in the folder of the game ({@code stages/}). */
+	private static void write(com.phiro.sabercraft.voyage.StageRun.Book book) {
+		try {
+			book.write(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("stages"));
+		} catch (java.io.IOException error) {
+			throw new AssertionError(error);
 		}
 	}
 

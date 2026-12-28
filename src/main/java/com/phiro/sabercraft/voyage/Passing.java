@@ -200,18 +200,29 @@ public final class Passing {
 				continue;
 			}
 
-			double dx = x - other.x;
-			double dz = z - other.z;
-			double d = Math.hypot(dx, dz);
-
-			if (d < WIDE && d > 1.0E-3) {
-				double nx = other.x + dx / d * WIDE;
-				double nz = other.z + dz / d * WIDE;
-				double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
-				return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
+			if (Math.hypot(x - other.x, z - other.z) < WIDE) {
+				return beside(s, a, x, y, z, other.pos(), behind);
 			}
 		}
 
-		return new Vec3(x, y, z);
+		// (The same for the player: whoever is led by the hand past them does not walk through them.)
+		Vec3 me = s.pos();
+		boolean there = s.on(a.place) && !Vehicles.riding(s) && Math.abs(me.y - y) < 1.3 && Math.hypot(x - me.x, z - me.z) < WIDE;
+		return there ? beside(s, a, x, y, z, me, behind) : new Vec3(x, y, z);
+	}
+
+	private static Vec3 beside(VoyageSession s, Actor a, double x, double y, double z, Vec3 other, Vec3 behind) {
+		double dx = x - other.x;
+		double dz = z - other.z;
+		double d = Math.hypot(dx, dz);
+
+		if (d < 1.0E-3) {
+			return behind;
+		}
+
+		double nx = other.x + dx / d * WIDE;
+		double nz = other.z + dz / d * WIDE;
+		double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
+		return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
 	}
 }

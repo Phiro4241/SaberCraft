@@ -103,7 +103,7 @@ public final class Films6 {
 					Actor boy = figure(s, "m6.boy", "child:2", Where.map(287.95, 86.0, 359.81, -40.0F));
 					boy.pose(Actor.Pose.SIT);
 					boy.named("who.m6.boy");
-					Actor small = figure(s, "m6.small", SMALL, Where.map(288.55, 86.14, 359.78, 34.0F));
+					Actor small = figure(s, "m6.small", SMALL, Where.map(288.55, 86.14, 359.78, 34.0F)).close("m6.boy");
 					small.headYaw = 88.0F;
 					small.pose(Actor.Pose.SIT);
 					small.scale = 0.72F;

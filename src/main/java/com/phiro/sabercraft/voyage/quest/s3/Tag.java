@@ -61,10 +61,10 @@ final class Tag {
 					}
 
 					Memory.crate(s, "s3.box", 1, CRATE.x, CRATE.y, CRATE.z, 8.0F);
-					// The smallest of them all does not run. It sits there and watches.
-					Actor small = Memory.figure(s, "s3.small", "child:7", 341.0, 366.2, 200.0F, "child", 19);
+					// The smallest of them all does not run. It sits there, on a crate at the wall, and watches.
+					Actor small = Memory.figure(s, "s3.small", "child:7", 340.85, 366.84, 200.0F, "child", 19);
 					small.scale = 0.72F;
-					small.y = Memory.F + 0.82;
+					small.y = Memory.F - 0.04;
 					small.pose(Actor.Pose.SIT);
 					s.after(30, () -> Droid.line(s, 201));
 					s.after(110, () -> touches(s));

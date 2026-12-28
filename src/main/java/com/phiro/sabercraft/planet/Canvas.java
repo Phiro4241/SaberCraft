@@ -516,8 +516,13 @@ public final class Canvas {
 				for (int z = (int) Math.floor(box.minZ + 1.0E-4); z <= (int) Math.floor(box.maxZ - 1.0E-4); z++) {
 					BlockState state = this.get(x, y, z);
 
-					if (state.isAir()) {
+					if (state.isAir() || state.is(Blocks.LIGHT)) {
 						this.set(x, y, z, Blocks.BARRIER);
+
+						// (A light that was there first shines from above it: a bench under a lamp is a bench.)
+						if (!state.isAir() && this.isAir(x, y + 1, z)) {
+							this.set(x, y + 1, z, state);
+						}
 					} else if (state.is(Blocks.BARRIER) && !this.shaped(x, y, z)) {
 						// (Wholly solid as it is: a shape would only take from it.)
 						continue;

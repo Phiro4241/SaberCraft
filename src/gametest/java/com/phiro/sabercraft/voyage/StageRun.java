@@ -140,7 +140,7 @@ public final class StageRun {
 			Files.write(out.resolve("poses.txt"), this.poses);
 			Files.write(out.resolve("moves.txt"), this.moves.values());
 			Files.write(out.resolve("comes.txt"), this.comes.values());
-			// (Which films no stage shows.)
+			// (Which films nothing has shown.)
 			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
 		}
 	}
@@ -199,32 +199,90 @@ public final class StageRun {
 				run.enter(before);
 				book.ticks += run.goes(before, 30);
 
-				if (!stage.equals(quest + "." + s.progress.quests.get(quest)) && s.active(quest)) {
-					run.leads(stage);
-				}
+				String now = s.progress.quests.get(quest);
 
-				book.ticks += run.goes(stage, ticks);
-				book.stages++;
+				// (In this course the story goes round that stage: the one before has already led to a later one.)
+				if (order.indexOf(now) <= at) {
+					if (!stage.equals(quest + "." + now) && s.active(quest)) {
+						run.leads(stage);
+					}
 
-				if (book.who) {
-					run.who();
+					book.ticks += run.goes(stage, ticks);
+					book.stages++;
+
+					if (book.who) {
+						run.who();
+					}
 				}
 			}
 		} finally {
-			s.listener = null;
-			Room.told = null;
+			run.stops(start);
+		}
+	}
 
-			if (s.talk != null) {
-				s.talk.close(false);
-			}
+	/** Which films no stage has shown so far (they come later in one: after a conversation, at a choice, at the end). */
+	public static List<String> films(Book book, String which) {
+		Pattern wanted = Pattern.compile(which.isEmpty() || which.equals("all") ? ".*" : which.replace(".", "\\.").replace("*", ".*") + "(\\..*)?");
+		return Films.all().stream().map(film -> film.id).filter(id -> !book.films.contains(id) && wanted.matcher(id).matches() && Quests.get(id.substring(0, Math.max(0, id.indexOf('.')))) != null).toList();
+	}
+
+	/** The stages out of which films come that do not have their name (by how the film's name begins). */
+	private static final Map<String, String> OUT_OF = Map.of("m8.goes", "m8.comes", "m10.down", "m10.farewell", "m10.hush", "m10.hunter", "m10.shell", "m10.hush", "m10.fall", "m10.last", "m10.deep", "m10.edge");
+
+	/** One film by itself, in the stage it comes out of: the one that is called like it, else the first one of its quest. */
+	public static void film(ServerPlayer player, String id, int course, Book book) {
+		VoyageSession s = Voyage.session(player);
+
+		if (s == null) {
+			throw new IllegalStateException("not in the chapter");
+		}
+
+		StreetsIdle.await();
+		long start = System.nanoTime();
+		StageRun run = new StageRun(s, VARIANTS.get(course), book);
+		s.listener = run::hears;
+		Room.told = text -> book.moves.computeIfAbsent(text.replaceAll("^MOVED \\S+ ", ""), key -> text + run.where());
+
+		try {
+			String quest = id.substring(0, id.indexOf('.'));
+			List<String> order = Quests.get(quest).order();
+			String stage = OUT_OF.entrySet().stream().filter(entry -> (id + ".").startsWith(entry.getKey() + ".")).map(Map.Entry::getValue).findFirst()
+					.orElse(quest + "." + order.stream().filter(name -> (id + ".").startsWith(quest + "." + name + ".")).findFirst().orElse(order.getFirst()));
+			run.title = "film " + id + " out of " + stage + " (" + run.variant.name + ")";
+			run.enter(stage);
+			book.ticks += run.goes(stage, 40);
 
 			if (s.film != null) {
 				s.film.abort();
 			}
 
-			player.setInvulnerable(false);
-			book.seconds += (System.nanoTime() - start) / 1.0E9;
+			if (s.talk != null) {
+				s.talk.close(false);
+			}
+
+			s.asQuest(quest, () -> s.film(id, null));
+			run.cut = true;
+			book.ticks += run.goes(stage, 2, 6000);
+		} finally {
+			run.stops(start);
 		}
+	}
+
+	private void stops(long start) {
+		VoyageSession s = this.s;
+		s.listener = null;
+		Room.told = null;
+
+		if (s.talk != null) {
+			s.talk.close(false);
+		}
+
+		if (s.film != null) {
+			s.film.abort();
+		}
+
+		s.player().setInvulnerable(false);
+		this.book.seconds += (System.nanoTime() - start) / 1.0E9;
 	}
 
 	/** Afterwards the player is where one is after a login. */
@@ -388,6 +446,10 @@ public final class StageRun {
 
 	/** So many ticks (those of films and conversations not counted), or until the stage after next. */
 	private int goes(String stage, int most) {
+		return this.goes(stage, most, most * 30);
+	}
+
+	private int goes(String stage, int most, int longest) {
 		VoyageSession s = this.s;
 		ServerPlayer player = s.player();
 		String quest = stage.substring(0, stage.indexOf('.'));
@@ -395,7 +457,7 @@ public final class StageRun {
 		int all = 0;
 		int shot = -1;
 
-		while (free < most && all < most * 30) {
+		while (free < most && all < longest) {
 			all++;
 
 			try {
@@ -526,7 +588,7 @@ public final class StageRun {
 		this.since.keySet().retainAll(now.keySet());
 
 		for (Actor a : s.actors()) {
-			if (!a.hidden && !a.walking() && a.track() == null && s.on(a.place) && a.pose != Actor.Pose.STAND && a.pose != Actor.Pose.RIDE && a.pose != Actor.Pose.DOWN && a.pose != Actor.Pose.SWIM && a.distance(s.pos()) < RADIUS && Stands.someone(a)
+			if (!a.hidden && !a.walking() && a.brain == null && a.track() == null && s.on(a.place) && a.pose != Actor.Pose.STAND && a.pose != Actor.Pose.RIDE && a.pose != Actor.Pose.DOWN && a.pose != Actor.Pose.SWIM && a.distance(s.pos()) < RADIUS && Stands.someone(a)
 					&& a.close.isEmpty() && a.pos().equals(this.were.get(a.id)) && !Room.carried(s, a)) {
 				this.poses.add(String.format(Locale.ROOT, "%s %s %s %.2f %.2f %.2f %.0f %s %s %s %.2f %s", a.quest.isEmpty() ? "-" : a.quest, a.key, a.look, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "-" : a.act.startsWith("talk") || a.act.equals("listen") ? "talk" : a.act,
 						a.held.isEmpty() ? "-" : a.held, a.scale, a.place));

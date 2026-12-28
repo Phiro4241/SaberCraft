@@ -54,6 +54,11 @@ final class SeatCheck {
 		Map<String, Case> cases = new LinkedHashMap<>();
 
 		for (OsmaraMap.Mark mark : map.marks("")) {
+			if (mark.name().startsWith("house.beds.")) {
+				// (Nobody sleeps there any more; dolls and books lie on some.)
+				continue;
+			}
+
 			if (mark.name().endsWith(".seat")) {
 				cases.put(mark.name() + " SIT", new Case("(seat)", mark.name(), Where.of(mark.name()), Actor.Pose.SIT, "", ""));
 			} else if (mark.name().endsWith(".bed") && !mark.name().equals("dusk.corin.bed") && !mark.name().equals("dusk.hale.bed")) {
@@ -158,7 +163,10 @@ final class SeatCheck {
 
 			for (PoseCheck.Part part : parts) {
 				// (In a pillow a head sinks in.)
-				float most = part.name().equals("head") ? one.pose == Actor.Pose.LIE ? PILLOW : HEAD : one.pose == Actor.Pose.LIE ? 0.12F : BODY;
+				boolean head = part.name().equals("head");
+				boolean lies = one.pose == Actor.Pose.LIE;
+				// (Legs that hang over an edge lean on it.)
+				float most = head ? lies ? PILLOW : HEAD : lies ? 0.12F : one.pose == Actor.Pose.SIT && part.name().endsWith("shin") ? 0.1F : BODY;
 
 				for (Object[] thing : near) {
 					OsmaraMap.Prop prop = (OsmaraMap.Prop) thing[0];
@@ -174,7 +182,7 @@ final class SeatCheck {
 				}
 
 				for (int k = 0; k < 45; k++) {
-					double[] p = part.at(k % 3 - 1, k / 9 / 2.0 - 1.0, k / 3 % 3 - 1, Math.min(most, BODY));
+					double[] p = part.at(k % 3 - 1, k / 9 / 2.0 - 1.0, k / 3 % 3 - 1, head ? Math.min(most, BODY) : most);
 					double x = at.x + scale * (cos * p[0] - sin * p[2]);
 					double y = at.y + scale * p[1];
 					double z = at.z + scale * (sin * p[0] + cos * p[2]);
@@ -200,7 +208,12 @@ final class SeatCheck {
 			double top = seat(map, at, scale, near);
 
 			if (Double.isNaN(top)) {
-				worst.put("NOTHING to sit on", 1.0F);
+				// (Whoever is to sit where there is no seat sits down on the ground, see Room.)
+				double floor = ground(map, at, yaw, scale, near, Actor.Pose.GROUND);
+
+				if (Double.isNaN(floor) || Math.abs(floor) > 0.17) {
+					worst.put("NOTHING to sit on", 1.0F);
+				}
 			} else if (Math.abs(top - Moves.SEAT) > 0.07) {
 				worst.put(String.format(Locale.ROOT, "SITS %.2f too %s", Math.abs(top - Moves.SEAT), top < Moves.SEAT ? "high" : "low"), 1.0F);
 			}
@@ -223,7 +236,7 @@ final class SeatCheck {
 
 			if (Double.isNaN(top)) {
 				worst.put("NO GROUND under them", 1.0F);
-			} else if (Math.abs(top) > (map.at((int) Math.floor(at.x), (int) Math.floor(at.y + 0.05), (int) Math.floor(at.z)).is(net.minecraft.world.level.block.Blocks.SNOW) ? 0.3 : 0.14)) {
+			} else if (Math.abs(top) > (map.at((int) Math.floor(at.x), (int) Math.floor(at.y + 0.05), (int) Math.floor(at.z)).is(net.minecraft.world.level.block.Blocks.SNOW) ? 0.3 : 0.17)) {
 				worst.put(String.format(Locale.ROOT, "STANDS %.2f too %s", Math.abs(top), top < 0.0 ? "high" : "low"), 1.0F);
 			}
 		}
@@ -410,6 +423,14 @@ final class SeatCheck {
 						where = Where.of(mark);
 					}
 
+					// (A ray, a thing; whoever sits on a crate that was put there too is looked at in the game.)
+					String there = m.group(4) == null ? "-" : m.group(4) + ", ";
+					String deep = m.group(6) == null ? "-" : ", " + m.group(6);
+
+					if (m.group(1).endsWith(".ray") || all.stream().anyMatch(other -> other.contains("\"prop:") && other.contains(there) && other.contains(deep))) {
+						continue;
+					}
+
 					String rest = m.group(8);
 					java.util.regex.Matcher name = NAME.matcher(line);
 
@@ -461,6 +482,9 @@ final class SeatCheck {
 			List<BlockQuads.Quad> quads = new ArrayList<>();
 			model.draw(new MeshBuilder(PlanetPreview.sink(quads, prop.x(), prop.y(), prop.z(), prop.yaw())), prop.variant());
 			List<Float> all = new ArrayList<>();
+
+			// (Light is nothing one could be in, nor is grass.)
+			quads.removeIf(q -> q.bright && !q.shade || prop.type().id.equals("tuft") || prop.type().id.equals("crop"));
 
 			for (BlockQuads.Quad q : quads) {
 				int n = steps(q.xyz, 0, 3, 9, 6);

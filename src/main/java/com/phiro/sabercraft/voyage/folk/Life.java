@@ -429,7 +429,7 @@ public final class Life {
 			}
 		}
 
-		return true;
+		return !s.on(who.place) || Math.abs(s.pos().y - y) >= 1.3 || Math.hypot(s.pos().x - x, s.pos().z - z) >= STANDS;
 	}
 
 	/** A quest has put somebody where they are: they get up and go on to the next place of their day (at once, where nobody sees it). */

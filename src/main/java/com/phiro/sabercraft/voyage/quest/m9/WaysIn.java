@@ -40,8 +40,8 @@ public final class WaysIn {
 	public static Where start(VoyageSession s) {
 		return switch (Dusk.mate(s)) {
 			case "rorrak" -> Where.map(603.6, 130.0, 50.4, -90.0F);
-			case "tamsin" -> Where.map(651.5, 140.0, 108.5, 180.0F);
-			case "hale" -> Where.map(738.5, 139.0, 40.5, 90.0F);
+			case "tamsin" -> Where.map(651.5, 140.63, 108.5, 180.0F);
+			case "hale" -> Where.map(738.5, 139.38, 40.5, 90.0F);
 			default -> Where.map(686.5, 140.0, 112.5, 100.0F);
 		};
 	}

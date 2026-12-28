@@ -1550,6 +1550,15 @@ public final class PlanetFloats {
 				if (!state.isAir() || shape != null) {
 					System.out.println(cell.toShortString() + ": " + state + (shape == null ? "" : " " + shape.toAabbs()));
 				}
+
+				for (String overlay : PlanetPreview.shown == null ? List.<String>of() : PlanetPreview.shown) {
+					BlockState then = map.overlaid(overlay, cell.getX(), cell.getY(), cell.getZ());
+					VoxelShape with = map.shape(cell.getX(), cell.getY(), cell.getZ(), java.util.Set.of(overlay));
+
+					if (then != null || with != shape) {
+						System.out.println("  " + overlay + ": " + (then == null ? "the same" : then) + (with == null ? "" : " " + with.toAabbs()));
+					}
+				}
 			}
 		}
 	}

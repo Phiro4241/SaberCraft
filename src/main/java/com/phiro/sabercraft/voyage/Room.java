@@ -89,6 +89,8 @@ public final class Room {
 	private final Map<Actor, Step> steps = new HashMap<>();
 	/** Who was moved, and until when it leaves them alone then. */
 	private final Map<Integer, Integer> lately = new HashMap<>();
+	/** Who fights, and for how many ticks already with their feet in something. */
+	private final Map<Integer, Integer> sunk = new HashMap<>();
 	private String wasPlace = "";
 	private Vec3 wasAt = Vec3.ZERO;
 	private int pressed;
@@ -201,6 +203,7 @@ public final class Room {
 		this.was.clear();
 		this.was.putAll(now);
 		this.lately.keySet().retainAll(now.keySet());
+		this.sunk.keySet().retainAll(now.keySet());
 		this.wasPlace = s.place();
 		this.wasAt = s.pos();
 
@@ -669,12 +672,22 @@ public final class Room {
 
 		if (a.brain != null) {
 			// (Whoever fights only gets out of what they were pushed into, a step.)
+			boolean in = !flies(a) && !carried(this.s, a) && !this.borne(a) && this.stuck(a);
+			int since = in ? this.sunk.merge(a.id, 1, Integer::sum) : 0;
 			Was before = this.was.get(a.id);
-			Vec3 to = before == null || before.walks || flies(a) || a.moved > 0.01F || carried(this.s, a) || this.borne(a) || !this.stuck(a) ? null : this.free(a, a.pos(), true, false, people);
+
+			if (!in) {
+				this.sunk.remove(a.id);
+			}
+
+			// (A stride through the edge of a crate is a stride; whoever goes on fighting in it is stuck.)
+			Vec3 to = !in || before == null || (before.walks || a.moved > 0.01F) && since < 8 ? null : this.free(a, a.pos(), true, false, people);
 
 			if (to != null && to.distanceTo(a.pos()) < 1.6) {
 				this.tells("FOUGHT INTO SOMETHING", to.y - a.y, a);
 				this.steps.put(a, new Step(a, to, null, Integer.MAX_VALUE));
+			} else if (!flies(a) && up(a.pose)) {
+				this.elbows(a, people);
 			}
 
 			return;
@@ -702,6 +715,34 @@ public final class Room {
 				}
 
 				return;
+			}
+		}
+	}
+
+	/** Two who fight side by side drift apart until neither has an arm in the other. */
+	private void elbows(Actor a, List<Actor> people) {
+		for (Actor other : people) {
+			double x = a.x - other.x;
+			double z = a.z - other.z;
+			double far = Math.hypot(x, z);
+
+			if (other == a || other.brain == null || other.walking() || !up(other.pose) || near(a, other) || Math.abs(a.y - other.y) > 1.0 || far >= apart(a, other)) {
+				continue;
+			}
+
+			if (far < 0.01) {
+				x = Math.cos(a.id);
+				z = Math.sin(a.id);
+				far = 1.0;
+			}
+
+			x = a.x + x / far * 0.05;
+			z = a.z + z / far * 0.05;
+			double y = this.s.ways(a.place).ground(x, a.y, z, 0.3);
+
+			if (!Double.isNaN(y) && Math.abs(y - a.y) < 0.05 && open(this.s, a.place, x, a.y, z)) {
+				a.x = x;
+				a.z = z;
 			}
 		}
 	}
@@ -844,7 +885,8 @@ public final class Room {
 			}
 		}
 
-		return false;
+		Vec3 me = this.s.pos();
+		return this.s.film == null && !this.absent() && this.s.on(a.place) && !a.close.contains("") && Math.abs(me.y - end.y) < 1.3 && Math.hypot(me.x - end.x, me.z - end.z) < 0.7;
 	}
 
 	/** A free place near the end of somebody's way, or null. */
@@ -1065,7 +1107,14 @@ public final class Room {
 
 	/** Whether somebody is where the player is. */
 	private boolean meets(Actor a) {
-		return !this.absent() && this.s.on(a.place) && a.distance(this.s.pos()) < 2.6 && !a.close.contains("") && deep(discs(a, a.pos(), a.pose), me(this.s.pos())) > LEAST * 0.5;
+		Vec3 me = this.s.pos();
+
+		if (this.absent() || !this.s.on(a.place) || a.distance(me) > 2.6 || a.close.contains("")) {
+			return false;
+		}
+
+		// (Who only lives here gives them an arm's length; whoever belongs to the scene may stand shoulder to shoulder with them.)
+		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < 0.7 && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
 	}
 
 	private static Disc[] me(Vec3 at) {

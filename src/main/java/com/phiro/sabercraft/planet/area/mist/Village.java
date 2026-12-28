@@ -118,9 +118,9 @@ public final class Village {
 		Building.light(c, 537.5, y + 3, 406.5, 15);
 		Building.light(c, 539.5, y + 3, 406.5, 14);
 		Building.light(c, 535.5, y + 3, 406.5, 14);
-		c.mark("mist.tree.1.seat", 537.5, y, 405.48, 180);
-		c.mark("mist.tree.2.seat", 536.48, y, 406.5, 90);
-		c.mark("mist.tree.3.seat", 537.5, y, 407.52, 0);
+		c.mark("mist.tree.1.seat", 537.5, y, 405.55, 180);
+		c.mark("mist.tree.2.seat", 536.55, y, 406.5, 90);
+		c.mark("mist.tree.3.seat", 537.5, y, 407.45, 0);
 		// The hearth on its plates, stools round it.
 		c.fill(541, y - 1, 404, 543, y - 1, 406, OsmaraBlocks.DECK_PLATE);
 		Building.lamp(c, "campfire", 542.5, y, 405.5, 0, 1);
