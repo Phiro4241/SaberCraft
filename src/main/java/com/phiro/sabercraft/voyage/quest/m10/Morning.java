@@ -3,15 +3,10 @@ package com.phiro.sabercraft.voyage.quest.m10;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.oldquay.HeightMarks;
@@ -219,9 +214,8 @@ public final class Morning {
 			put(s, "stroud", 345.8, 65.5, 289.75, 180.0F, "push").hold("");
 		}
 
-		Vec3 wet = wet(s, new Vec3(346.5, 66.0, 294.0), 7);
-		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(347.5, 65.5, 289.5) : wet, -60.0F);
-		s.cast("rorrak", stands).act("think");
+		// (In the pool at the foot of the slip: the hand of water that has come.)
+		s.cast("rorrak", Where.map(343.6, 64.5, 290.5, -60.0F)).act("think");
 		s.cast("m31", new Where(Where.PLANET, new Vec3(341.2, 66.0, 288.5), -60.0F));
 		hatched(s);
 
@@ -363,32 +357,6 @@ public final class Morning {
 
 	private static Vec3 floor(VoyageSession s, double x, double z) {
 		return new Vec3(x, OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0, z);
-	}
-
-	/** The nearest place where a hand of water stands. */
-	private static @Nullable Vec3 wet(VoyageSession s, Vec3 near, int reach) {
-		ServerLevel level = s.level(Where.PLANET);
-		BlockPos origin = s.origin(Where.PLANET);
-		Vec3 best = null;
-
-		for (int x = -reach; x <= reach; x++) {
-			for (int z = -reach; z <= reach; z++) {
-				for (int y = -4; y <= 2; y++) {
-					BlockPos at = BlockPos.containing(near.x + x, near.y + y, near.z + z);
-					BlockState state = level.getBlockState(at.offset(origin));
-
-					if (state.getValueOrElse(BlockStateProperties.WATERLOGGED, false) && level.getBlockState(at.offset(origin).above()).isAir()) {
-						Vec3 stands = new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5);
-
-						if (best == null || stands.distanceToSqr(near) < best.distanceToSqr(near)) {
-							best = stands;
-						}
-					}
-				}
-			}
-		}
-
-		return best;
 	}
 
 	private static void tick(VoyageSession s) {
