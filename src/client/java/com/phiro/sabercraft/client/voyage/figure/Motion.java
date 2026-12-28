@@ -77,6 +77,12 @@ final class Motion {
 	private double tableOn;
 	private float tableYaw;
 	private boolean seated;
+	/** Whether their legs hang over an edge, and where they sat when that was looked up. */
+	private boolean edge;
+	private double edgeX = Double.NaN;
+	private double edgeOn;
+	private float edgeYaw;
+	private float edgeAt;
 
 	final Stance now = new Stance();
 	private final Stance goal = new Stance();
@@ -418,6 +424,26 @@ final class Motion {
 
 		this.tableZ = side < 0 ? this.tableZR : this.tableZL;
 		return side < 0 ? this.tableR : this.tableL;
+	}
+
+	/** Whether their legs hang over an edge. */
+	boolean edge() {
+		ActorView a = this.a;
+
+		if (a == null) {
+			return false;
+		}
+
+		// (Asked anew now and then: the ground they sit on may have come only after them.)
+		if (this.edgeX != a.x + a.z * 31.0 || this.edgeOn != a.y || Math.abs(Mth.wrapDegrees(a.yaw - this.edgeYaw)) > 6.0F || this.t - this.edgeAt > 2.0F || this.t < this.edgeAt) {
+			this.edgeX = a.x + a.z * 31.0;
+			this.edgeOn = a.y;
+			this.edgeYaw = a.yaw;
+			this.edgeAt = this.t;
+			this.edge = Figures.edge(a, this.at);
+		}
+
+		return this.edge;
 	}
 
 	/** The stance last shown (the face, the fingers). */

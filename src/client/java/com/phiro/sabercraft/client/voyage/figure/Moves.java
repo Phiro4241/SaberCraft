@@ -313,17 +313,18 @@ public final class Moves {
 		s.head(-1.0F, 0.0F, over * 2.0F);
 		float ankle = Build.ANKLE * b.footL / 0.24F;
 		float half = (b.leg - ankle) * 0.5F;
-		// The shins of a grown one reach the floor; a child's feet dangle.
+		// The shins of a grown one reach the floor; a child's feet dangle, and everybody's over an edge.
 		float need = (hip - ankle) / half - 1.0F;
 		float drop = Mth.clamp(need, 0.0F, 0.62F);
-		boolean dangles = need > 0.78F;
+		boolean edge = m.edge();
+		boolean dangles = need > 0.78F || edge;
 		float knee = half / legK * 0.985F;
 
 		for (int side = -1; side <= 1; side += 2) {
 			float ahead = side * plateau(m, 0.05F * b.life, 4) * 0.07F;
 
 			if (dangles) {
-				float swing = Mth.sin(m.t * 3.1F * b.life * 0.7F + side * 1.5F) * 0.07F * Motion.smooth(m.wander(m.t * 0.2F, 5) * 2.0F + 0.8F);
+				float swing = Mth.sin(m.t * 3.1F * b.life * 0.7F + side * 1.5F) * (edge ? 0.045F : 0.07F) * Motion.smooth(m.wander(m.t * 0.2F, 5) * 2.0F + 0.8F);
 				float y = Build.ANKLE + (hip - ankle - half * 1.05F) / legK;
 				s.foot(side, 0.11F, y + Math.abs(swing) * 0.2F, knee - 0.06F + swing, -8.0F - swing * 60.0F, 4.0F, 4.0F);
 			} else {
@@ -336,7 +337,7 @@ public final class Moves {
 
 		int style = (int) (m.hash(15) * 4.0F);
 
-		if (m.act.isEmpty() && m.right == null && !dangles) {
+		if (m.act.isEmpty() && m.right == null && (!dangles || edge)) {
 			if (style == 1) {
 				// The hands together between the knees, leaning forward.
 				s.back(20.0F, 0.0F, over * -2.0F);

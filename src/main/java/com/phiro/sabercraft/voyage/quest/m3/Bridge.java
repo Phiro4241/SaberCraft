@@ -14,9 +14,14 @@ public final class Bridge {
 	/** Where the player's speeder stands, and where they get off. */
 	static final Where PARK = Where.map(671.6, 51.0, 477.9, -90.0F);
 	public static final Where COMES = Where.map(679.4, 51.0, 477.9, -90.0F);
-	/** The end of the planks on the south side: where he sits, and a place beside him. */
-	static final Where HIS = Where.map(688.62, 51.0, 477.5, -90.0F);
-	static final Where BESIDE = Where.map(687.62, 51.0, 478.5, -90.0F);
+	/**
+	 * The end of the planks on the south side: where he sits, and a place beside him, both on the last hand's breadth, the legs
+	 * over it. (Whoever sits there sits half a block over the floor of a chair; the player's feet are on the planks.)
+	 */
+	static final Where HIS = Where.map(688.8, 50.5, 477.4, -90.0F);
+	/** Where he came to a stop, a step before it. */
+	static final Where KNEELS = Where.map(687.3, 51.0, 477.45, -90.0F);
+	static final Where BESIDE = Where.map(688.72, 51.0, 478.42, -90.0F);
 
 	private Bridge() {
 	}

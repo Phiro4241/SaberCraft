@@ -253,6 +253,30 @@ public final class Figures {
 		return Double.isNaN(top) ? Float.NaN : (float) ((top - a.y) / scale);
 	}
 
+	/** What {@link #edge} answers without a world. */
+	public static boolean testEdge;
+
+	/** Whether there is nothing under the feet of somebody who sits: on the edge of something, their legs hang over it. */
+	static boolean edge(ActorView a, BlockPos.MutableBlockPos at) {
+		if (level == null) {
+			return testEdge;
+		}
+
+		float scale = a.def.scale();
+		double yaw = a.yaw * Mth.DEG_TO_RAD;
+
+		for (int side = -1; side <= 1; side += 2) {
+			double wx = a.x + (Math.cos(yaw) * side * 0.12 - Math.sin(yaw) * 0.5) * scale;
+			double wz = a.z + (Math.sin(yaw) * side * 0.12 + Math.cos(yaw) * 0.5) * scale;
+
+			if (!Double.isNaN(floor(wx, a.y, wz, 0.42, 0.3, at))) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	/** What they have put down: it lies (or stands) there, however they turn. */
 	private static void laid(MeshBuilder b, Motion m, ActorView a, FigureModel.Pen pen, int detail) {
 		float scale = a.def.scale();
