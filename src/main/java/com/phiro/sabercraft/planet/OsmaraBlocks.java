@@ -62,6 +62,46 @@ public final class OsmaraBlocks {
 		return cube(name, 1, false, false);
 	}
 
+	/** Pictures that are not all as frequent as each other (else each is): a mended wall is not a wall of mends. The numbers add up to the shares of the first ones. */
+	private static final Map<String, float[]> SHARES = Map.of("plaster_sand", new float[] {0.62F, 0.94F}, "plaster_blue", new float[] {0.62F, 0.94F}, "plaster_rose", new float[] {0.64F},
+			"masonry", new float[] {0.46F, 0.74F, 0.975F});
+	/** Which pictures of the families there are several of. */
+	private static final Map<String, Integer> SEVERAL = Map.of("masonry", 4);
+
+	/** How many pictures there are of one of a family's textures ({@code <name>_1.png}.. if more than one). */
+	public static int pictures(String own) {
+		return SEVERAL.getOrDefault(own, 1);
+	}
+
+	/** Which picture (from 0) a cell shows of a texture that has {@code count} (map space). */
+	public static int picture(String name, int count, int x, int y, int z) {
+		if (count <= 1) {
+			return 0;
+		}
+
+		float r = Noise.hash(x, y, z, 5);
+		float[] shares = SHARES.get(name);
+
+		if (shares == null) {
+			return (int) (r * count);
+		}
+
+		int v = 0;
+
+		while (v < shares.length && v < count - 1 && r >= shares[v]) {
+			v++;
+		}
+
+		return v;
+	}
+
+	/** The same for a block of a family (its stairs and slabs show none that would be cut). */
+	public static int picture(String name, int count, BlockState state, int x, int y, int z) {
+		int v = picture(name, count, x, y, z);
+		Family family = familyOf(state.getBlock());
+		return v == count - 1 && family != null && state.getBlock() != family.block ? 0 : v;
+	}
+
 	public static List<Cube> cubes() {
 		return Collections.unmodifiableList(CUBES);
 	}
