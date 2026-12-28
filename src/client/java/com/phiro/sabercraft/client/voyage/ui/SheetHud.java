@@ -122,6 +122,11 @@ public final class SheetHud implements HudElement {
 		return over(ink) > 0.0F ? high(ink, Words.of(thought)) : 0.0F;
 	}
 
+	/** How much of a thought that went over the crosshair shows just now. */
+	public static float above() {
+		return thought.isEmpty() || !over ? 0.0F : Math.clamp(Math.min(thoughtAge / 6.0F, (thoughtLong - thoughtAge) / 10.0F), 0.0F, 1.0F);
+	}
+
 	/** How far up a long thought goes in a small window: not across what the use key does now, but over the crosshair. */
 	private static float over(Ink ink) {
 		over = !thought.isEmpty() && (over || VoyageHud.prompts() && top(ink, Words.of(thought)) < ink.height / 2.0F + 34.0F);

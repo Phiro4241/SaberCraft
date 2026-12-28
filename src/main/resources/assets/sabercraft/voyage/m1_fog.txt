@@ -1,103 +1,103 @@
 # Mission 1, third part: down the slip with a lamp, and back up. (Phase 34)
 
-$goal.m1.marl = Jemand ruft. | Somebody's calling.
-$goal.m1.slip = Folge den Muscheln hinunter in den Nebel. | Follow the shells down into the fog.
-$goal.m1.wreck = Hol Pip von dem Wrack. | Get Pip off the wreck.
-$goal.m1.back = Bring Pip zum Lastenaufzug. | Bring Pip to the goods lift.
-$goal.m1.lift = Haltet durch, bis der Aufzug unten ist. | Hold out until the lift is down.
+$goal.m1.marl = Jemand ruft nach Pip. Finde heraus, was los ist. | Somebody's calling for Pip. Find out what's going on.
+$goal.m1.slip = Folge den leuchtenden Muscheln die Bootsrampe hinunter und such Pip. | Follow the glowing shells down the slipway and look for Pip.
+$goal.m1.wreck = Pip sitzt auf dem alten Wrack fest. Kletter hinauf und hol ihn. | Pip's stuck on the old wreck. Climb up and get him.
+$goal.m1.back = Bring Pip zum Lastenaufzug. Bleib im Licht der Lampe. | Take Pip to the goods lift. Stay in the light of the lamp.
+$goal.m1.lift = Halte die Nebelhunde fern, bis der Aufzug unten ist. | Keep the fogjaws away until the lift is down.
 
 $use.m1.shell = Muschel ans Ohr halten | Hold the shell to your ear
-$m1.lamp = {handlamp}: Lampe an und aus. Was im Nebel lebt, mag ihr Licht nicht. | {handlamp}: lamp on and off. What lives in the fog doesn't like its light.
+$m1.lamp = {handlamp}: Lampe an- und ausschalten. Die Tiere im Nebel meiden das Licht. | {handlamp}: switch the lamp on and off. The animals in the fog avoid the light.
 $m1.blade = Nimm das Lichtschwert in die Hand: {guard} Deckung, {dash} ausweichen | Take your lightsaber in hand: {guard} guard, {dash} dodge
 
 $m1.marl.call = Pip! ... PIP! | Pip! ... PIP!
-$m1.marl.call2 = Das ist nicht lustig, Junge! | This isn't funny, boy!
+$m1.marl.call2 = Junge, komm sofort zurück! | Boy, come back here this minute!
 
 == m1.marl
-marl: Hast du einen Jungen gesehen? So hoch. Taschen voll Muscheln. Hört auf nichts. | Have you seen a boy? This high. Pockets full of shells. Listens to nothing.
-* Pip. Eben noch. | Pip. Just now.
-* Er wollte zur Rampe. | He was heading for the slipway.
-~: Der Mann mit der Laterne sieht zur alten Rampe. Er wird sehr ruhig. | The man with the lantern looks at the old slipway. He goes very quiet. <<does marl look@town.slip.middle>>
-marl: Die, die singt. Seit Wochen redet er von dieser blöden Muschel. | The one that sings. He's been on about that stupid shell for weeks.
-[m1.pip.dared] ~: Du hast „Hol sie doch“ gesagt. Es ist noch keine Stunde her. | You said "Go and get it, then." That was less than an hour ago. <<does marl look@down>>
-sefa: Marl. Es steht schon über dem Schlick. | Marl. It's over the mud already.
-marl: Ich weiß, wo die Flut steht, Sefa! | I know where the tide is, Sefa!
-~: Er macht einen Schritt auf die Rampe. Sein Bein knickt weg, und er fängt sich am Geländer, als wäre das Absicht gewesen. | He takes a step onto the slipway. His leg gives, and he catches himself on the railing as if he'd meant to. <<does marl stumble>>
-* Gib mir die Lampe. | Give me the lamp.
-* Ich gehe. | I'll go.
-* (Die Hand ausstrecken.) | (Hold out your hand.)
-marl: Solange die brennt, sehen sie dich nur an. | As long as it's burning, all they do is look at you.
+marl: Hast du einen Jungen gesehen? Ungefähr so groß, die Taschen voller Muscheln? | Have you seen a boy? About this tall, pockets full of shells?
+* Pip? Ja, gerade eben noch. | Pip? Yes, just now.
+* Er wollte zur Bootsrampe. | He was heading for the slipway.
+~: Der Mann mit der Laterne sieht erschrocken zur alten Bootsrampe hinunter. | The man with the lantern looks down at the old slipway, alarmed. <<does marl look@town.slip.middle>>
+marl: Die singende Muschel! Seit Wochen redet er von nichts anderem. Er ist da runtergegangen, und gleich kommt die Flut! | That singing shell! He's talked about nothing else for weeks. He's gone down there, and the tide's about to come in!
+[m1.pip.dared] ~: Du hast ihm gesagt, er soll sie sich holen. | You were the one who told him to go and get it. <<does marl look@down>>
+sefa: Marl, der Nebel steht schon am Fuß der Rampe. | Marl, the fog's already at the foot of the slipway.
+marl: Das sehe ich selbst, Sefa! | I can see that, Sefa!
+~: Er will losgehen, aber sein krankes Bein knickt weg. Er hält sich am Geländer fest. | He sets off, but his bad leg gives way. He grabs the railing. <<does marl stumble>>
+* Gib mir die Lampe. Ich hole ihn. | Give me the lamp. I'll get him.
+* Bleib hier. Ich gehe. | Stay here. I'll go.
+* (Die Hand nach der Lampe ausstrecken.) | (Hold out your hand for the lamp.)
+marl: Danke. Da unten sind Nebelhunde. Vor dem Licht haben sie Angst. Solange die Lampe brennt, greifen sie dich nicht an. | Thank you. There are fogjaws down there. They're afraid of the light. As long as the lamp's burning, they won't attack you.
 * Und wenn sie ausgeht? | And if it goes out?
-* Wer sind „sie“? | Who are "they"? -> they
-marl: Dann lass sie nicht ausgehen. | Then don't let it go out.
+* Was sind Nebelhunde? | What are fogjaws? -> they
+marl: Dann musst du kämpfen. Also pass gut auf sie auf. | Then you'll have to fight. So take good care of it.
 -> go
 @they
-sefa: Der Grund, warum wir um sieben Schläge die Türen zumachen. | The reason we shut our doors at seven strokes.
+sefa: Raubtiere. Früher haben sie im Meer gelebt, heute jagen sie im Nebel. Ihretwegen schließen wir abends die Türen ab. | Predators. They used to live in the sea, now they hunt in the fog. They're the reason we lock our doors at night.
 @go
-sefa: Ich schreibe euch beide auf raus. Macht mir die Rechnung nicht kaputt. | I'm putting you both down as out. Don't spoil my sums.
+sefa: Ich schreibe euch beide als draußen auf. Und ich will euch heute noch beide wieder reinschreiben. | I'm writing you both down as out. And I want to write you both back in tonight.
 
-$m1.slip.marl = Er pfeift, wenn er Angst hat! Hör auf das Pfeifen! | He whistles when he's scared! Listen for the whistling!
-$m1.slip.jaws = Hörst du sie? Nicht rennen. Wer rennt, ist Essen. | Hear them? Don't run. Anything that runs is food.
+$m1.slip.marl = Er pfeift immer, wenn er Angst hat! Hör auf das Pfeifen, dann findest du ihn! | He always whistles when he's scared! Listen for the whistling and you'll find him!
+$m1.slip.jaws = Das sind die Nebelhunde. Bleib im Licht und renn nicht, dann lassen sie dich in Ruhe. | Those are the fogjaws. Stay in the light and don't run, and they'll leave you alone.
 
 # What the shells remember.
 $m1.shell.said1 = Eine Frau, ganz nah: „Vierundzwanzig, fünfundzwanzig ... Kinder, haltet euch an den Händen.“ | A woman, very close: "Twenty-four, twenty-five ... children, hold hands."
-$m1.shell.said2 = Ein alter Mann, der lacht: „Das kommt wieder. Das Meer ist immer wiedergekommen.“ | An old man, laughing: "It'll be back. The sea has always come back."
-$m1.shell.said3 = Niemand. Nur Schritte auf Holz, viele, kleine. Dann eine Rampe, die sich schließt. | Nobody. Only footsteps on wood, many of them, small. Then a ramp closing.
-$m1.whistle.1 = Hallo? Ist da wer? Ich hab keine Angst. Ich frag nur. | Hello? Is somebody there? I'm not scared. I'm just asking.
-$m1.whistle.2 = Ich bin auf dem Boot! Dem kaputten! Nein, dem anderen kaputten! | I'm on the boat! The broken one! No, the other broken one!
+$m1.shell.said2 = Ein alter Mann, der lacht: „Das ist nur Ebbe. Das Meer ist immer wiedergekommen.“ | An old man, laughing: "It's only low tide. The sea has always come back."
+$m1.shell.said3 = Man hört viele kleine Schritte auf Holz. Dann schließt sich eine Schiffsrampe. | You hear a lot of small footsteps on wood. Then a ship's ramp closes.
+$m1.whistle.1 = Hallo? Ist da jemand? Ich hab keine Angst! ... Ist da wirklich jemand? | Hello? Is somebody there? I'm not scared! ... Is there really somebody there?
+$m1.whistle.2 = Hier bin ich! Oben auf dem kaputten Boot! | Here I am! Up on the broken boat!
 
-$m1.wreck.call = Hier! Hier oben! Bring das Licht mit! | Here! Up here! Bring the light!
-$m1.wreck.call2 = Da vorn liegt eine Planke. Mich hat sie getragen! | There's a plank at the front. It held me!
+$m1.wreck.call = Hier oben! Bring das Licht mit! | Up here! Bring the light!
+$m1.wreck.call2 = Vorne liegt eine Planke, da kannst du hochlaufen! | There's a plank at the front, you can walk up it!
 
 == m1.pip.wreck
-pip: Nicht bewegen. Sie zählen nur, was sich bewegt. | Don't move. They only count what moves.
+pip: Beweg dich nicht so schnell! Dann greifen sie an! | Don't move so fast! That makes them attack!
 * Wie viele sind es? | How many are there?
-* Komm her zu mir. | Come over here to me. -> come
-pip: Fünf. Vorhin waren es drei. | Five. It was three before.
+* Komm her zu mir, Pip. | Come over here to me, Pip. -> come
+pip: Fünf. Vorhin waren es nur drei. | Five. It was only three before.
 -> dare
 @come
-pip: Ist das eine echte Lampe? Eine von Marl? Dann geht's. | Is that a proper lamp? One of Marl's? All right, then.
+pip: Ist das Marls Lampe? Vor der haben sie Angst. | Is that Marl's lamp? They're scared of that.
 @dare
 [m1.pip.dared] -> dared
 -> shell
 @dared
-pip: Du hast gesagt, ich soll sie holen. | You told me to get it.
-* Ja. Das war dumm von mir. | Yes. That was stupid of me.
-* Das bleibt unter uns. | Let's keep that between us. -> secret
-~: Er überlegt, ob Erwachsene das sagen dürfen. <<set m1.pip.sorry; does pip think>> | He considers whether grown-ups are allowed to say that.
-pip: Geht schon. Ich war ja auch dumm. | It's all right. I was stupid too.
+pip: Du hast doch gesagt, ich soll sie mir holen. | But you told me to go and get it.
+* Ja. Das hätte ich nicht sagen sollen. Tut mir leid. | Yes. I shouldn't have said that. I'm sorry.
+* Das muss Marl ja nicht erfahren. | Marl doesn't need to know about that. -> secret
+~: Damit hat er nicht gerechnet. <<set m1.pip.sorry; does pip think>> | He wasn't expecting that.
+pip: Ist schon gut. Ich hätte ja auch nicht gehen müssen. | It's all right. I didn't have to go, either.
 -> shell
 @secret
-pip: Das kostet was. <<set m1.pip.owed>> | That'll cost you.
+pip: Dann schuldest du mir aber was. <<set m1.pip.owed>> | But then you owe me.
 @shell
-pip: Ich hab sie. Hör mal. Ganz schnell. <<sound voyage.lullaby_hum>> | I've got it. Listen. Really quickly.
-~: Jemand summt. Du kennst jeden Ton, einen Atemzug bevor er kommt. | Somebody's humming. You know each note, one breath before it comes.
-* Das kenne ich. | I know this.
+pip: Ich hab sie gefunden! Die Muschel, die singt! Hör mal! <<sound voyage.lullaby_hum>> | I found it! The shell that sings! Listen!
+~: In der Muschel summt eine Frau. Du kennst die Melodie. Du hast sie heute Nacht geträumt. | Inside the shell a woman is humming. You know the tune. You dreamt it last night.
+* Das kenne ich! | I know that!
 * (Nichts sagen.) | (Say nothing.) -> quiet
-pip: Kannst du gar nicht. Das kennt keiner. Deshalb ist sie ja die beste. <<set m1.pip.told>> | You can't. Nobody knows it. That's why it's the best one.
+pip: Kann gar nicht sein. Das kennt niemand, ich hab alle gefragt. <<set m1.pip.told>> | You can't. Nobody knows it, I've asked everybody.
 -> go
 @quiet
-pip: Du guckst komisch. | You've got a funny look on your face.
+pip: Ist was? Du guckst so komisch. | What's wrong? You look all funny.
 @go
-pip: Bei drei gehen wir. Nicht bei eins. Marl geht immer bei eins. | We go on three. Not on one. Marl always goes on one.
+pip: Können wir jetzt nach Hause? Wir gehen bei drei, ja? | Can we go home now? We go on three, all right?
 
-$m1.back.1 = Eins. Zwei. ... Zweieinhalb. ... Drei! | One. Two. ... Two and a half. ... Three!
+$m1.back.1 = Eins ... zwei ... drei! | One ... two ... three!
 == ~m1.back.pool
-Nicht umdrehen. Marl sagt, das macht es schlimmer. | Don't look back. Marl says that makes it worse.
-Ich halte mich nur an deiner Jacke fest, damit du dich nicht verläufst. | I'm only holding your jacket so you don't get lost.
-Wenn ich zehn Lampen zähle, sind wir da. Ich hab erst eine. | When I've counted ten lamps we're there. I've only got one so far.
-Riechst du das? Nasser Hund. Aber groß. | Can you smell that? Wet dog. But big.
-Mein Schuh ist voll Schlick. Sag ich nur. | My shoe's full of mud. Just saying.
-Links ist die Mauer. Rechts ist nichts. Wir gehen links. | The wall's on the left. There's nothing on the right. We're going left.
-$m1.back.rays = Schleierrochen! Die tun nichts. Die sind nur schön. | Veilrays! They don't do anything. They're just pretty.
-$m1.back.low = Deine Lampe wird müde. | Your lamp's getting tired.
+Dreh dich nicht um. Marl sagt, dann bekommt man nur mehr Angst. | Don't look back. Marl says it only makes you more scared.
+Ich halte mich an deiner Jacke fest, ja? | I'm holding on to your jacket, all right?
+Ich zähle immer Lampen, wenn ich Angst hab. Jetzt ist es nur eine. | I always count lamps when I'm scared. There's only one now.
+Das riecht hier nach nassem Hund. Nach ganz großem nassem Hund. | It smells of wet dog here. Really big wet dog.
+Mein Schuh ist voller Matsch. | My shoe's full of mud.
+Wir müssen immer an der Mauer lang, dann kommen wir zum Aufzug. | We have to keep to the wall, that takes us to the lift.
+$m1.back.rays = Guck mal, Schleierrochen! Die tun keinem was. | Look, veilrays! They don't hurt anybody.
+$m1.back.low = Deine Lampe geht gleich aus! | Your lamp's about to go out!
 
-$m1.lift.1 = Zum Lastenaufzug! Ich lasse ihn runter! Der braucht einen Moment! | To the goods lift! I'm sending it down! It needs a moment!
-$m1.lift.dark = Die Lampe ... Du? Die Lampe ist aus. | The lamp ... Um? The lamp's gone out.
-$m1.lift.2 = Er klemmt! ... Jetzt klemmt er nicht mehr! | It's stuck! ... It's not stuck any more!
-$m1.lift.there = Er ist da! Schnell, schnell, schnell! | It's here! Quick, quick, quick!
-$m1.up.1 = Guck mal. Man kommt oben raus wie aus dem Bett. | Look. It's like coming out from under a blanket.
+$m1.lift.1 = Geht zum Lastenaufzug! Ich lasse ihn runter, aber das dauert einen Moment! | Get to the goods lift! I'm sending it down, but it'll take a moment!
+$m1.lift.dark = Die Lampe ist aus! Mach sie wieder an! | The lamp's out! Turn it back on!
+$m1.lift.2 = Er hängt fest! ... So, jetzt läuft er wieder! | It's jammed! ... There, it's moving again!
+$m1.lift.there = Der Aufzug ist da! Schnell, rein! | The lift's here! Quick, get in!
+$m1.up.1 = Guck mal! Von oben sieht der Nebel aus wie eine riesige Decke. | Look! From up here the fog looks like a giant blanket.
 
-$m1.home.1 = Hast du sie wenigstens? | Did you at least get it?
+$m1.home.1 = Mach das nie wieder, hörst du? ... Hast du die Muschel wenigstens gefunden? | Don't you ever do that again, do you hear? ... Did you at least find the shell?
 $m1.home.2 = Ja. | Yes.
-$m1.home.3 = Zwei raus. Zwei rein. ... Heute stimmt es. | Two out. Two in. ... Tonight it adds up.
+$m1.home.3 = Zwei waren draußen, zwei sind wieder da. Heute fehlt keiner. | Two out, two back in. Nobody's missing tonight.

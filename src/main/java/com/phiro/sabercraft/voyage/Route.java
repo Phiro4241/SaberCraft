@@ -1,4 +1,4 @@
-package com.phiro.sabercraft.voyage.quest.m4;
+package com.phiro.sabercraft.voyage;
 
 import java.util.List;
 
@@ -7,7 +7,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import com.phiro.sabercraft.voyage.VoyageSession;
 
 /**
  * Phase 34: a marker for the inside of a house. It does not hang behind three walls where one wants to get in the end, but on the way

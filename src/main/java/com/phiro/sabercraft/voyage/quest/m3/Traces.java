@@ -3,37 +3,37 @@ package com.phiro.sabercraft.voyage.quest.m3;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.flats.Ship;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Help;
 import com.phiro.sabercraft.voyage.Hooks;
+import com.phiro.sabercraft.voyage.Route;
 import com.phiro.sabercraft.voyage.Sight;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
 /**
- * Phase 34: what there is to find in and round the great wreck. Nothing is marked: whoever looks at a thing long enough from close by has found it, and
- * says in a sentence what they see. The flags ({@code wreck.<id>}) are the cards of the board "wreck".
+ * Phase 34: what there is to find in and round the great wreck: five places, each with one trace that is needed, and some things more. The list on the
+ * screen names the places; what is worth a look there carries a small light and says so under the crosshair. Whoever does not get on for a while is told
+ * where to look, and the marker leads there. The flags ({@code wreck.<id>}) are the cards of the board "wreck".
  */
 public final class Traces {
-	/** In the order in which somebody who helps would ask for them. */
-	private static final List<String> ALL = List.of("belts", "scorch", "cups", "log", "boat", "ramp", "crust");
-	private static final List<String> SMALL = List.of("belts", "cups", "boat");
-	private static final Sight SIGHT = new Sight("wreck.")
-			.add("belts", s -> Ship.BOW.at(22.9, 2.3, Ship.MAIN + 0.55), 6.0, 1.1, 14, s -> found(s, "belts"))
-			.add("cups", s -> Ship.STERN.at(62.2, 1.4, Ship.MAIN + 1.2), 5.5, 1.1, 14, s -> found(s, "cups"))
-			.add("scorch", s -> Ship.STERN.at(74.0, 7.4, 0.4), 13.0, 2.4, 18, s -> found(s, "scorch"))
-			.add("boat", s -> Ship.BOW.at(22.7, 5.2, Ship.MAIN + 0.35), 4.6, 0.7, 12, s -> found(s, "boat"))
-			.add("ramp", s -> Ship.BOW.at(10.4, -9.4, Ship.MAIN - 1.0), 10.0, 1.8, 24, s -> found(s, "ramp"))
-			.add("crust", s -> crust(), 8.5, 2.6, 16, s -> found(s, "crust"));
-	/** What nobody needs. */
-	private static final Sight CORNERS = new Sight("m3.")
-			.add("ridge", "wreck.ridge", 0.0, 0.1, 0.0, 6.0, 1.6, 14, s -> Finds.say(s, "m3.see.ridge"))
-			.add("cockpit", s -> Ship.BOW.at(3.0, 0.0, Ship.MAIN + 1.0), 4.0, 1.0, 14, s -> Finds.say(s, "m3.see.cockpit"))
-			.add("coat", s -> Ship.BOW.at(8.4, 2.33, Ship.MAIN + 1.3), 3.6, 0.8, 14, s -> Finds.say(s, "m3.see.coat"));
+	/** A place to be searched: its line in the list, the trace that is needed there, where the marker leads. */
+	private record Place(String id, String trace, String mark) {
+	}
+
+	/** In the order in which somebody who helps would go through the ship. */
+	private static final List<Place> PLACES = List.of(new Place("ramp", "ramp", "wreck.ramp"), new Place("seats", "belts", "wreck.seats"), new Place("luggage", "log", "wreck.luggage"),
+			new Place("galley", "cups", "wreck.cups"), new Place("holes", "scorch", "wreck.scorch"));
+	/** How long (ticks) nothing is found until somebody says something, and again until they say it exactly. */
+	private static final int PATIENCE = 900;
+	/** What is far off and nobody needs: found by looking there. */
+	private static final Sight FAR = new Sight("m3.").add("ridge", "wreck.ridge", 0.0, 0.1, 0.0, 6.0, 1.6, 14, s -> Finds.say(s, "m3.see.ridge"));
 
 	private Traces() {
 	}
@@ -72,19 +72,31 @@ public final class Traces {
 
 	// --- What is found -------------------------------------------------------------------------------------------------
 
+	/** Something is found: what one sees, a card at the side, and what somebody else makes of it. */
 	private static void found(VoyageSession s, String id) {
+		s.set("wreck." + id);
+		s.unspot("m3." + id);
+		s.sound("voyage.ui_item");
+		s.toast("trace", "board.wreck.card." + id);
 		Finds.say(s, "m3.see." + id);
-		s.sound("voyage.ui_tick");
-		s.timer("m3.nudge", 2600);
+
+		if (!needed(id)) {
+			return;
+		}
+
 		int n = count(s);
 
 		if (enough(s)) {
 			s.after(110, () -> s.radio(helper(s), "m3.found.5"));
 		} else if (n == 3) {
 			s.after(110, () -> s.radio(helper(s), helper(s).equals("tamsin") ? "m3.found.3" : "m3.found.3.k"));
-		} else if (n == 1 && helper(s).equals("tamsin")) {
-			s.after(110, () -> s.radio("tamsin", "m3.found.1"));
+		} else if (n == 1) {
+			s.after(110, () -> s.radio(helper(s), "m3.found.1"));
 		}
+	}
+
+	private static boolean needed(String trace) {
+		return PLACES.stream().anyMatch(place -> place.trace.equals(trace));
 	}
 
 	/** Who talks to the player here: Tamsin, if she does. */
@@ -92,49 +104,48 @@ public final class Traces {
 		return s.has("m3.tamsin.along") || s.has("m3.tamsin.met") ? "tamsin" : "kestrel";
 	}
 
+	/** How many of the traces that are needed are found. */
 	public static int count(VoyageSession s) {
-		return (int) ALL.stream().filter(id -> s.has("wreck." + id)).count();
+		return (int) PLACES.stream().filter(place -> done(s, place.id)).count();
+	}
+
+	/** Whether the trace of a place is found. */
+	public static boolean done(VoyageSession s, String place) {
+		return PLACES.stream().anyMatch(p -> p.id.equals(place) && s.has("wreck." + p.trace));
 	}
 
 	/** Enough to lay out: the board can be solved with these. */
 	public static boolean enough(VoyageSession s) {
-		return count(s) >= 5 && s.has("wreck.log") && s.has("wreck.scorch") && SMALL.stream().filter(id -> s.has("wreck." + id)).count() >= 2;
+		return count(s) == PLACES.size();
 	}
 
-	/** What lies there to be taken in the hand. */
+	/** The lines of the list on the screen. */
+	public static List<String> places() {
+		return PLACES.stream().map(Place::id).toList();
+	}
+
+	/** What can be looked at or taken in the hand. */
 	public static void lies(VoyageSession s) {
 		s.show("wreck.boat.gone", s.has("m3.boat"));
+		trace(s, "ramp", Ship.BOW.at(10.4, -9.4, Ship.MAIN - 1.0), 2.0F, 6.5F);
+		trace(s, "belts", Ship.BOW.at(22.9, 2.3, Ship.MAIN + 0.55), 1.2F, 3.6F);
+		trace(s, "cups", Ship.STERN.at(62.0, 1.4, Ship.MAIN + 1.2), 1.2F, 3.8F);
+		trace(s, "scorch", shots(), 3.4F, 13.0F);
+		trace(s, "crust", crust(), 2.4F, 6.0F);
+		trace(s, "log", Ship.BOW.at(8.0, 0.0, Ship.UPPER + 0.6), 1.2F, 3.4F);
 
 		if (!s.has("m3.boat")) {
-			s.spot("m3.boat", Ship.BOW.at(22.7, 5.2, Ship.MAIN + 0.35)).radius(0.7F).reach(2.6F).then(x -> {
+			s.spot("m3.boat", Ship.BOW.at(22.7, 5.2, Ship.MAIN + 0.35)).radius(0.9F).reach(3.2F).then(x -> {
 				x.set("m3.boat");
-				x.unspot("m3.boat");
 				x.show("wreck.boat.gone", true);
 				x.item("m3.boat");
-
-				if (!x.has("wreck.boat")) {
-					x.set("wreck.boat");
-					found(x, "boat");
-				}
+				found(x, "boat");
 			});
 		}
 
-		if (!s.has("wreck.log")) {
-			s.spot("m3.log", Ship.BOW.at(8.0, 0.0, Ship.UPPER + 0.6)).radius(0.9F).hold(20).then(x -> {
-				x.set("wreck.log");
-				x.unspot("m3.log");
-				x.sound("voyage.ui_item");
-				found(x, "log");
-			});
-		}
-
-		if (!s.has("m3.seat")) {
-			s.spot("m3.seat", Ship.BOW.at(18.4, -2.3, Ship.MAIN + 0.5)).radius(0.8F).reach(2.4F).then(x -> {
-				x.set("m3.seat");
-				x.unspot("m3.seat");
-				Finds.say(x, "m3.see.seat");
-			});
-		}
+		thought(s, "cockpit", Ship.BOW.at(3.0, 0.0, Ship.MAIN + 1.0), 1.1F, 3.4F);
+		thought(s, "coat", Ship.BOW.at(8.4, 2.33, Ship.MAIN + 1.3), 0.8F, 3.0F);
+		thought(s, "seat", Ship.BOW.at(18.4, -2.3, Ship.MAIN + 0.5), 0.8F, 2.4F);
 
 		if (!s.has("m3.well")) {
 			s.spot("m3.well", Where.of("flats.well").at().add(0.0, 1.0, 0.0)).radius(1.2F).then(x -> {
@@ -151,20 +162,75 @@ public final class Traces {
 		}
 	}
 
+	private static void trace(VoyageSession s, String id, Vec3 at, float radius, float reach) {
+		if (!s.has("wreck." + id)) {
+			s.spot("m3." + id, at).radius(radius).reach(reach).then(x -> found(x, id));
+		}
+	}
+
+	/** Something that says a little about those who were here, and is no trace. */
+	private static void thought(VoyageSession s, String id, Vec3 at, float radius, float reach) {
+		if (!s.has("m3." + id)) {
+			s.spot("m3." + id, at).radius(radius).reach(reach).then(x -> {
+				x.set("m3." + id);
+				x.unspot("m3." + id);
+				Finds.say(x, "m3.see." + id);
+			});
+		}
+	}
+
+	/** Before the middle one of the three holes, a hand's breadth outside. */
+	private static Vec3 shots() {
+		double[] shot = Ship.SHOTS[1];
+		double[] q = Ship.skin(shot[0], shot[1], 1, 0.4);
+		return Ship.STERN.at(shot[0], q[0], q[1]);
+	}
+
+	// --- Whoever does not get on -----------------------------------------------------------------------------------------
+
+	private static String step(VoyageSession s) {
+		return "m3.search." + count(s);
+	}
+
+	/** The place somebody would send them to next: where they are just now, else the nearest outside, else in the order of the ship. */
+	private static @Nullable Place next(VoyageSession s) {
+		List<Place> open = PLACES.stream().filter(place -> !s.has("wreck." + place.trace)).toList();
+		boolean inside = s.zone("in.").startsWith("in.wreck");
+		boolean fore = s.pos().x < 400.0;
+
+		for (Place place : open) {
+			if (inside ? fore ? List.of("seats", "luggage").contains(place.id) : place.id.equals("galley") : place.id.equals("holes") && !fore) {
+				return place;
+			}
+		}
+
+		return open.isEmpty() ? null : open.getFirst();
+	}
+
+	/** Where the marker stands: first at the ramp, then nowhere, until somebody had to help. */
+	public static @Nullable Vec3 marker(VoyageSession s) {
+		if (enough(s)) {
+			return Route.to(s, Seats.floor());
+		}
+
+		Place next = next(s);
+
+		if (next == null || Help.level(s, step(s)) == 0 && (count(s) > 0 || s.zone("in.").startsWith("in.wreck"))) {
+			return null;
+		}
+
+		return Route.to(s, Where.of(next.mark).at());
+	}
+
 	/** One tick of looking round. */
 	public static void look(VoyageSession s) {
-		SIGHT.tick(s);
-		CORNERS.tick(s);
+		FAR.tick(s);
+		Place next = next(s);
 
-		if (!s.timer("m3.nudge") && !s.talking() && !enough(s)) {
-			s.timer("m3.nudge", 2600);
-
-			if (s.has("m3.nudged")) {
-				ALL.stream().filter(id -> !s.has("wreck." + id)).findFirst().ifPresent(id -> s.radio(helper(s), "m3.nudge." + id));
-			}
-
-			// (Not right at the beginning: first they have the place to themselves.)
-			s.set("m3.nudged");
+		if (next == null) {
+			Help.on(s, step(s), PATIENCE, helper(s), "m3.nudge.back");
+		} else {
+			Help.on(s, step(s), PATIENCE, helper(s), "m3.nudge." + next.id + ".1", "m3.nudge." + next.id + ".2");
 		}
 	}
 

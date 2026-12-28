@@ -1,7 +1,5 @@
-package com.phiro.sabercraft.voyage.quest.m4;
+package com.phiro.sabercraft.voyage;
 
-import com.phiro.sabercraft.voyage.Fights;
-import com.phiro.sabercraft.voyage.VoyageSession;
 
 /**
  * Phase 34: somebody at the other end of the line who notices that it does not go on, and says something useful: first in general,
@@ -13,6 +11,12 @@ public final class Help {
 	private int level;
 
 	private Help() {
+	}
+
+	/** How many lines were said since the last step forward (0: they are on their own yet). */
+	public static int level(VoyageSession s, String step) {
+		Help help = s.data(Help.class, Help::new);
+		return help.about.equals(step) ? help.level : 0;
 	}
 
 	/**

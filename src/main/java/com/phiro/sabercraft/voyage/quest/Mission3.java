@@ -55,15 +55,22 @@ public final class Mission3 {
 				.hour(10.0, true).weather(0.0F)
 				.enter(s -> s.film(Traces.aboard(s) ? "m3.arrive.tamsin" : "m3.arrive.alone", VoyageSession::next));
 
-		// Whoever looks closely finds it. Nothing else shows the way.
-		quest.stage("search")
+		// Five places, a trace in each. Where they are stands on the screen; what they are one finds oneself.
+		Quest.Stage search = quest.stage("search")
 				.at("travel.wreck")
 				.held()
 				.hour(11.0, true).weather(0.0F)
 				.music("music.voyage_flats")
-				.goal(s -> Traces.enough(s) ? Seats.floor() : null)
+				.goal(Traces::marker)
+				.words(s -> Traces.enough(s) ? "enough" : "look")
 				.enter(s -> {
 					Traces.lies(s);
+
+					if (!s.has("m3.search.told")) {
+						s.set("m3.search.told");
+						s.after(50, () -> s.radio("kestrel", "m3.search.k"));
+						s.after(190, () -> s.radio("kestrel", "m3.search.k.2"));
+					}
 
 					if (Traces.aboard(s) && !s.has("m3.tamsin.along")) {
 						s.cast("tamsin", Ridge.ground(381.6, 545.4, -20.0)).act("hips").talk("m3.tamsin.along");
@@ -94,6 +101,10 @@ public final class Mission3 {
 
 					return false;
 				});
+
+		for (String place : Traces.places()) {
+			search.part(place, s -> Traces.done(s, place), s -> !Traces.enough(s));
+		}
 
 		// (Only if nobody opened her door, back then.)
 		quest.stage("tamsin")
@@ -130,7 +141,7 @@ public final class Mission3 {
 				.goal(s -> Seats.floor())
 				.enter(s -> {
 					Traces.lies(s);
-					s.spot("m3.board", Seats.floor()).radius(1.1F).reach(3.0F);
+					s.spot("m3.board", Seats.floor()).radius(1.5F).reach(4.0F);
 
 					if (s.restored() || s.actor("tamsin") == null) {
 						Traces.roof(s);

@@ -1,68 +1,85 @@
 # Mission 3. (Phase 34)
 
 $quest.m3 = Spuren im Salz | Traces in the Salt
-$quest.m3.about = Ein Schiff, das zwei Versprechen lang war. Und keiner hat es gesucht. | A ship as long as two promises. And nobody ever looked for it.
+$quest.m3.about = Weit draußen in den Salzebenen liegt das Schiff, mit dem damals Kinder von Osmara fortgebracht wurden. Alle sagen, es sei abgestürzt. Kestrel glaubt das nicht. | Far out on the Salt Flats lies the ship that carried children away from Osmara back then. Everybody says it crashed. Kestrel doesn't believe it.
 
-$goal.m3.ready = Wenn du so weit bist: das Wrack in den Salzebenen. | When you're ready: the wreck out on the Salt Flats.
+$goal.m3.ready = Fahr zum Wrack in den Salzebenen. | Ride out to the wreck on the Salt Flats.
 $goal.m3.arrive = Das Wrack | The wreck
-$goal.m3.search = Finde heraus, was hier passiert ist. | Find out what happened here.
-$goal.m3.search.enough = Sieh genau hin. Es liegt alles noch da. | Look closely. It's all still here.
+$goal.m3.search = Untersuche das Wrack. | Examine the wreck.
+$goal.m3.search.look = Was ist hier wirklich passiert? Finde an fünf Stellen je eine Spur. | What really happened here? Find a trace in each of five places.
+$goal.m3.search.ramp = Die Rampe an der offenen Tür | The ramp at the open door
+$goal.m3.search.seats = Der Raum mit den Sitzen | The room with the seats
+$goal.m3.search.luggage = Das Gepäck im oberen Stock | The luggage on the upper deck
+$goal.m3.search.galley = Die Küche im hinteren Teil | The galley in the rear part
+$goal.m3.search.holes = Von außen: die Bordwand am Heck | From outside: the hull at the stern
+$goal.m3.search.enough = Du hast alle fünf Spuren. Bring sie in den Raum mit den Sitzen. | You've got all five traces. Take them to the room with the seats.
 $goal.m3.tamsin = Jemand steht über dir. | Somebody's standing above you.
-$goal.m3.board = Leg die Spuren nebeneinander, im Raum mit den Sitzen. | Lay the traces out, in the room with the seats.
-$goal.m3.echo = Der Raum summt. Hör zu. | The room is humming. Listen.
-$goal.m3.log = Kestrel liest den Logbuchkern. | Kestrel is reading the log core.
-$goal.m3.glint = Sieh unauffällig zum Kamm hinüber. | Look over at the ridge. Casually.
-$goal.m3.chase = Lass das nicht entkommen. | Don't let that get away.
+$goal.m3.board = Leg die Spuren im Raum mit den Sitzen aus und finde heraus, was zusammengehört. | Lay out the traces in the room with the seats and work out what belongs together.
+$goal.m3.echo = Etwas in diesem Raum erinnert sich. Berühr das Leuchten und hör zu. | Something in this room remembers. Touch the light and listen.
+$goal.m3.log = Hör dir an, was Kestrel im Logbuch gefunden hat. | Listen to what Kestrel has found in the log.
+$goal.m3.glint = Jemand beobachtet dich. Sieh zum Kamm hinüber. | Somebody is watching you. Look over at the ridge.
+$goal.m3.chase = Bleib an dem Speeder dran. | Stay on that speeder's tail.
 $goal.m3.bridge = Die Brücke | The bridge
-$goal.m3.hale = Geh hin. | Go to him.
-$goal.m3.legs = Setz dich, wenn du willst. | Sit down, if you like.
+$goal.m3.hale = Sprich mit Lieutenant Hale. | Talk to Lieutenant Hale.
+$goal.m3.legs = Setz dich zu ihm und hör zu. | Sit down beside him and listen.
 
 $use.m3.board = Die Spuren auslegen | Lay out the traces
-$use.m3.log = Ein Bündel hängt noch da | One bundle is still hanging here
+$use.m3.log = Das Bündel auspacken | Unwrap the bundle
 $use.m3.boat = Das kleine Boot aufheben | Pick up the little boat
+$use.m3.ramp = Die Rampe ansehen | Look at the ramp
+$use.m3.belts = Die Gurte ansehen | Look at the belts
+$use.m3.cups = Die Becher ansehen | Look at the mugs
+$use.m3.scorch = Die Löcher ansehen | Look at the holes
+$use.m3.crust = Den Boden unter dem Bug ansehen | Look at the ground under the bow
 $use.m3.sit = An die Kante setzen | Sit down on the edge
-$use.m3.cockpit = Den Kursspeicher einschalten | Switch on the course memory
-$use.m3.coat = Ein Mantel am Haken | A coat on a hook
+$use.m3.cockpit = Die Kursanzeige ansehen | Look at the course display
+$use.m3.coat = Den Mantel ansehen | Look at the coat
 $use.m3.seat = Hinsetzen | Sit down
 $use.m3.well = Wasser schöpfen | Draw some water
 
 # On the way.
-$m3.ready.dax = Genau nach Süden, bis nichts mehr kommt. Und dann noch ein Stück. So hat Kestrel es mir erklärt. | Due south until there's nothing left. And then a bit further. That's how Kestrel explained it to me.
-$m3.ready.dax.2 = Nimm Wasser mit. Und fahr nicht über die Stellen, die blubbern. | Take some water. And don't ride over the parts that bubble.
-$m3.ready.tamsin = Ich fahre vor. Sechs Wochen Zelle, ich brauch was ohne Wände. | I'll go ahead. Six weeks in a cell. I need something without walls.
+$m3.ready.dax = Das Wrack liegt ganz im Süden, mitten in den Salzebenen. Nimm den Speeder, zu Fuß bist du ewig unterwegs. | The wreck is far down south, in the middle of the Salt Flats. Take the speeder. On foot it takes forever.
+$m3.ready.dax.2 = Und bleib weg von den Stellen, an denen es blubbert. Da kommt kochendes Wasser hoch. | And stay away from the spots where it bubbles. Boiling water comes up there.
+$m3.ready.tamsin = Ich fahr schon mal vor. Nach sechs Wochen Zelle brauch ich frische Luft. | I'll go on ahead. After six weeks in a cell I need some fresh air.
 
-$m3.arrive.1 = Das ist kein Wrack. Das ist ein Haus. | That's not a wreck. That's a house.
-$m3.arrive.2 = Schau dir an, wie es liegt. | Look at the way it's lying.
-$m3.arrive.k = „Zweites Versprechen“. Steht wirklich am Bug. Ich hatte gehofft, sie denkt sich das aus. | "Second Promise". It really is on the bow. I was hoping she'd made that up.
+$m3.arrive.1 = Abgestürzt, sagen alle. Sieht das für dich nach einem Absturz aus? | Everybody says it crashed. Does that look like a crash to you?
+$m3.arrive.2 = Es steht fast gerade. Komm, wir sehen uns das genauer an. | It's standing nearly level. Come on, let's take a closer look.
+$m3.arrive.k = „Zweites Versprechen“ steht am Bug. Dann stimmt es also. Das ist das Schiff, mit dem die Kinder weg sind. | It says "Second Promise" on the bow. So it's true. This is the ship the children left on.
 
 # What one sees when one looks closely.
-$m3.see.belts = Achtundzwanzig Sitze, achtundzwanzig Gurte. Ganz hinten ist einer mit dem Messer gekürzt. Der Rest liegt noch auf dem Boden. | Twenty-eight seats, twenty-eight belts. At the very back one was cut short with a knife. The rest of it is still lying on the floor.
-$m3.see.cups = Achtundzwanzig kleine Becher und ein großer, abgewaschen. Unter jedem Haken stand ein Name. Jemand hat die Namen ausgekratzt, einen nach dem anderen. Ordentlich. | Twenty-eight small mugs and a big one, washed up. There was a name under every hook. Somebody scratched them out, one by one. Neatly.
-$m3.see.log = In ein Kinderhemd gewickelt: der Logbuchkern. Bis hierher hat keiner gesucht. Es waren ja nur kleine Haken. | Wrapped in a child's shirt: the log core. Nobody searched this far. They were only little hooks, after all.
-$m3.see.scorch = Die Ränder der Löcher sind nach innen gebogen. Eine gerade Reihe, von oben. | The edges of the holes are bent inwards. A straight row, from above.
-$m3.see.boat = Eine Lampe, ein J. Der Kiel ist blank vom Anfassen. | A lamp, a J. The keel is shiny from being held.
-$m3.see.ramp = Die Rampe ist ausgefahren bis zum letzten Zahn. So etwas fällt nicht auf. So etwas kurbelt jemand herunter. | The ramp is out to its very last notch. A thing like that doesn't fall open. Somebody winds it down.
-$m3.see.crust = Kein Graben, keine Schleifspur. Wo ein Schiff abstürzt, pflügt es. Hier liegt das Salz glatt bis an den Bug. | No trench, no skid marks. A ship that comes down hard ploughs up the ground. Here the salt lies smooth, right up to the bow.
-$m3.see.cockpit = Zwei Kurse. Der erste führt fort von Osmara. Der zweite wieder hierher, neunzehn Stunden später. | Two courses. The first leads away from Osmara. The second leads back here, nineteen hours later.
-$m3.see.coat = Ein Frauenmantel. In der Tasche ein Streichholzheft, leer bis auf das letzte. | A woman's coat. In the pocket a book of matches, empty except for the last one.
-$m3.see.well = Kalt, und kein bisschen salzig. Jemand hat ein Schild hingehängt: „Lass den Deckel zu.“ | Cold, and not salty at all. Somebody's hung up a sign: "Keep the lid on."
+$m3.see.belts = Achtundzwanzig Sitze, achtundzwanzig Gurte, und keiner ist gerissen. Einer wurde mit dem Messer gekürzt, damit er einem ganz kleinen Kind passt. | Twenty-eight seats, twenty-eight belts, and not one of them torn. One was cut shorter with a knife, to fit a very small child.
+$m3.see.cups = Achtundzwanzig kleine Becher und ein großer. Abgewaschen und aufgehängt, keiner ist zerbrochen. Unter den Haken standen Namen. Jemand hat sie ausgekratzt. | Twenty-eight small mugs and a big one. Washed and hung up, none of them broken. There were names under the hooks. Somebody scratched them out.
+$m3.see.log = In ein Kinderhemd gewickelt: der Logbuchkern des Schiffs. Jemand hat ihn hier versteckt. | Wrapped in a child's shirt: the ship's log core. Somebody hid it here.
+$m3.see.scorch = Drei Löcher in einer geraden Reihe, die Ränder nach innen gebogen. Das war kein Unfall. Jemand hat von oben auf das Schiff geschossen. | Three holes in a straight row, their edges bent inwards. This was no accident. Somebody shot at the ship from above.
+$m3.see.boat = Ein Spielzeugboot aus Holz. Eine Lampe und ein J sind hineingeschnitzt. Es ist ganz glatt vom vielen Anfassen. | A wooden toy boat. A lamp and a J are carved into it. It's worn smooth from being held so often.
+$m3.see.ramp = Die Rampe ist ganz ausgefahren. Bei einem Absturz passiert das nicht. Jemand hat sie in Ruhe von Hand heruntergekurbelt. | The ramp is fully extended. That doesn't happen in a crash. Somebody took their time and wound it down by hand.
+$m3.see.crust = Kein Graben, keine Schleifspur. Ein abstürzendes Schiff reißt den Boden auf. Hier ist das Salz glatt bis an den Bug. | No trench, no skid marks. A crashing ship tears up the ground. Here the salt is smooth right up to the bow.
+$m3.see.cockpit = Zwei Kurse sind gespeichert. Der erste führt weg von Osmara. Der zweite wieder hierher, neunzehn Stunden später. | Two courses are stored. The first leads away from Osmara. The second leads back here, nineteen hours later.
+$m3.see.coat = Ein Frauenmantel. In der Tasche steckt ein Streichholzheft, nur noch ein Streichholz ist drin. | A woman's coat. There's a book of matches in the pocket, with just one match left.
+$m3.see.well = Kalt und überhaupt nicht salzig. Auf einem Schild steht: „Bitte Deckel wieder zumachen.“ | Cold, and not salty at all. A sign says: "Please put the lid back on."
 
 # Nudges: from whoever is there.
-$m3.nudge.belts = Der große Raum in der Mitte. Zähl mal die Sitze. | The big room in the middle. Try counting the seats.
-$m3.nudge.cups = Warst du schon in der Küche? Da stehen noch die Becher. | Have you been to the galley yet? The mugs are still there.
-$m3.nudge.log = Wo würdest du was verstecken, das keiner finden soll? Geh mal nach oben, zum Gepäck. | Where would you hide something nobody's supposed to find? Try upstairs, where they kept the luggage.
-$m3.nudge.scorch = Von außen hab ich Löcher gesehen. Geh mal ganz herum. | I saw holes from the outside. Walk all the way round.
-$m3.nudge.boat = Im großen Raum ist Salz hereingeweht. Schau, was drin steckt. | Salt has blown into the big room. See what's stuck in it.
-$m3.nudge.ramp = Wie sind die eigentlich hier rausgekommen? | How did they get out of here, anyway?
-$m3.nudge.crust = Schau dir das Salz an. Vorn, unter dem Bug. | Have a look at the salt. At the front, under the bow.
+$m3.search.k = Ich hab einen Bauplan von diesem Schiffstyp gefunden: Rampe an der Seite, dahinter die Sitze. Darüber das Gepäck, hinten die Küche. | I've found a plan of this type of ship: a ramp at the side, the seats behind it. The luggage above them, the galley at the back.
+$m3.search.k.2 = Sieh dir alles einmal an, und geh auch außen herum bis zum Heck. Irgendwas muss verraten, was hier passiert ist. | Have a look at all of it, and walk round the outside to the stern, too. Something has to show what happened here.
+$m3.nudge.ramp.1 = Fang doch bei der Rampe an. Da sind sie schließlich ausgestiegen. | Why don't you start with the ramp? That's where they got off, after all.
+$m3.nudge.ramp.2 = Die Rampe führt zur offenen Tür, vorn an der Seite, von der du gekommen bist. Sieh dir an, wie sie im Salz steht. | The ramp leads up to the open door, near the front, on the side you came from. Look at how it sits in the salt.
+$m3.nudge.seats.1 = Im Raum mit den Sitzen gibt es bestimmt noch was zu finden. Die Rampe hoch, dann bist du drin. | There must be something left in the room with the seats. Up the ramp and you're in it.
+$m3.nudge.seats.2 = Sieh dir die Gurte an. In der letzten Reihe rechts stimmt mit einem was nicht. | Look at the belts. There's something odd about one of them, last row on the right.
+$m3.nudge.luggage.1 = Wenn ich etwas verstecken müsste, dann oben zwischen dem Gepäck. Irgendwo muss es eine Leiter geben. | If I had to hide something, I'd hide it upstairs with the luggage. There has to be a ladder somewhere.
+$m3.nudge.luggage.2 = Geh im Raum mit den Sitzen durch die hintere Tür. Gleich dahinter ist die Leiter. Oben ganz vorn hängt noch ein Bündel. | Go through the rear door of the room with the seats. The ladder is right behind it. Upstairs, at the very front, there's still a bundle hanging.
+$m3.nudge.galley.1 = Das Schiff ist in der Mitte durchgebrochen, die Küche liegt im hinteren Teil. Über die Salzwehe kommst du von vorn hinein. | The ship is broken in two, and the galley is in the rear part. You can get in from the front, over the salt drift.
+$m3.nudge.galley.2 = In der Küche hängen noch die Becher an der Wand. Sieh sie dir an. | The mugs are still hanging on the wall in the galley. Have a look at them.
+$m3.nudge.holes.1 = Warst du schon hinter dem Schiff? Geh mal außen herum bis zum Heck, auf die andere Seite. | Have you been behind the ship yet? Walk round the outside to the stern, to the far side.
+$m3.nudge.holes.2 = Ganz hinten in der Bordwand sind drei Löcher mit schwarzem Rand, alle in einer Reihe. Stell dich davor und sieh sie dir an. | At the very back there are three holes in the hull with black edges, all in a row. Stand in front of them and take a look.
+$m3.nudge.back = Geh zurück in den Raum mit den Sitzen und leg alles vor der ersten Reihe auf den Boden. | Go back to the room with the seats and lay everything out on the floor, in front of the first row.
 
-$m3.see.ridge = Zwei Knie, zwei Ellenbogen, im Salz abgedrückt. Und kein Krümel Salz darauf. | Two knees, two elbows, printed in the salt. And not a grain of salt has settled in them.
-$m3.see.seat = Du setzt dich, nur kurz. Der Gurt geht bei dir nicht zu. | You sit down, just for a moment. The belt won't close on you.
+$m3.see.ridge = Im Salz sind Abdrücke, zwei Knie und zwei Ellenbogen. Sie sind frisch. Hier hat jemand gelegen und zum Wrack hinübergesehen. | There are prints in the salt, two knees and two elbows. They're fresh. Somebody lay here, watching the wreck.
+$m3.see.seat = Du setzt dich kurz hin. Der Gurt ist viel zu kurz für dich. Hier haben Kinder gesessen. | You sit down for a moment. The belt is far too short for you. These seats were for children.
 
-$m3.found.1 = Hm. | Hm.
-$m3.found.3 = Das passt nicht zusammen. | That doesn't add up.
-$m3.found.3.k = Bis jetzt klingt das für mich nicht nach einem Absturz. | So far this doesn't sound like a crash to me.
-$m3.found.5 = Das reicht, um was draus zu machen. Leg es mal nebeneinander. | That's enough to make something of. Put it all side by side.
+$m3.found.1 = Gut gesehen. Weiter so. | Good eye. Keep going.
+$m3.found.3 = Moment. Das passt doch alles nicht zu einem Absturz. | Hang on. None of this fits a crash.
+$m3.found.3.k = Also, nach einem Absturz klingt das für mich bis jetzt nicht. | So far this doesn't sound like a crash to me.
+$m3.found.5 = Das ist alles, was wir brauchen. Geh zurück zu den Sitzen und leg die Sachen nebeneinander. Dann sehen wir, was zusammenpasst. | That's all we need. Go back to the seats and put everything side by side. Then we'll see what fits together.
 
 == m3.tamsin.along
 tamsin: Du hast getrödelt. Ich war schon zweimal drum herum und einmal obendrauf. | You took your time. I've been round it twice and on top of it once.

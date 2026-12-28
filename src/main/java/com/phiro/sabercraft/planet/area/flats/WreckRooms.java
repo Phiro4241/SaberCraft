@@ -273,6 +273,8 @@ final class WreckRooms {
 		shine(c, STERN, 69.8, -3.0, MAIN + 1.6, 8);
 		shine(c, STERN, 73.2, -2.9, MAIN + 1.8, 9);
 		shine(c, STERN, 76.8, -3.8, MAIN + 1.6, 9);
+		// (It shines out through the holes.)
+		shine(c, STERN, 74.9, 4.6, 1.4, 12);
 	}
 
 	/** A strip in the floor, unless salt lies on it; {@code quarters}: where its arrows point (0: to the nose). */

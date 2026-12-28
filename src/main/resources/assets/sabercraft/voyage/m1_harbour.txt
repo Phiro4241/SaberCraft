@@ -1,271 +1,271 @@
 # Mission 1, second part: the harbour in its last light. (Phase 34)
 
-$goal.m1.landed = Eine Frau mit einem Buch kommt auf dich zu. | A woman with a book is coming your way.
-$goal.m1.town = Sieh dir Kielhafen an, bevor es dunkel wird. | See a little of Keelhaven before dark.
+$goal.m1.landed = Eine Frau kommt auf dich zu. Sprich mit ihr. | A woman is coming your way. Talk to her.
+$goal.m1.town = Sieh dir Kielhafen an, bevor es dunkel wird. | Have a look around Keelhaven before it gets dark.
 
 == m1.sefa.wait
-sefa: Moment. Ich zähle noch. | One moment. I'm still counting.
+sefa: Einen Moment noch. Ich zähle gerade. | Just a moment. I'm counting.
 
 == m1.sefa
-[ch1.opt.prisoner] sefa: Sechs. Und ein Droide. Kommt noch wer? | Six. And a droid. Anyone else coming?
-[!ch1.opt.prisoner] sefa: Fünf. Und ein Droide. Kommt noch wer? | Five. And a droid. Anyone else coming?
-* Nein. | No.
-* Reicht das nicht? | Isn't that enough?
-sefa: Ich zähle Leute rein, und ich zähle Leute raus. Wenn die Zahlen nicht stimmen, schlafe ich schlecht. | I count people in, and I count people out. When the numbers don't match, I sleep badly.
-~: Sie schlägt ein Buch auf, dick wie ein Backstein. Der Arm, der es hält, ist aus Metall und zittert nicht. | She opens a book as thick as a brick. The arm that holds it is metal and doesn't shake. <<does sefa read:book>>
-sefa: Zweck des Aufenthalts? | Purpose of your stay?
-* Angeln. | Fishing. -> fish
-* Reparatur. Sieht man, oder? | Repairs. You can tell, can't you? -> repair
-* Urlaub. | Holiday. -> holiday
-* Wir suchen einen Ton. | We're looking for a note. -> note
+[ch1.opt.prisoner] sefa: Sechs Leute und ein Droide. Kommt noch jemand? | Six people and a droid. Anyone else?
+[!ch1.opt.prisoner] sefa: Fünf Leute und ein Droide. Kommt noch jemand? | Five people and a droid. Anyone else?
+* Nein, das sind alle. | No, that's everybody.
+* Warum wollen Sie das wissen? | Why do you want to know?
+sefa: Ich bin Sefa Brann, die Hafenmeisterin. Ich schreibe auf, wer ankommt und wer wieder abfliegt. Dann merke ich, wenn jemand fehlt. | I'm Sefa Brann, the harbour master. I write down who arrives and who leaves again. That way I notice when somebody's missing.
+~: Sie schlägt ein dickes Buch auf. Einer ihrer Arme ist aus Metall. | She opens a thick book. One of her arms is made of metal. <<does sefa read:book>>
+sefa: Was führt euch nach Kielhafen? | What brings you to Keelhaven?
+* Wir wollen angeln. | We've come for the fishing. -> fish
+* Unser Schiff muss repariert werden. | Our ship needs repairs. -> repair
+* Wir machen Urlaub. | We're on holiday. -> holiday
+* Wir suchen die Quelle eines Tons. | We're looking for the source of a note. -> note
 @fish
-sefa: Im Meer. | In the sea.
-* In dem von früher. | In the one you used to have.
+sefa: In einem Meer, das es nicht mehr gibt. | In a sea that isn't there any more.
+* War nur ein Scherz. | I was only joking.
 * Ich bin geduldig. | I'm patient.
-sefa: „Angeln.“ Das hatten wir lange nicht. <<set m1.purpose.fish>> | "Fishing." Haven't had that one in a while.
+sefa: „Angeln.“ Na gut, dann schreibe ich das so auf. <<set m1.purpose.fish>> | "Fishing." All right, that's what I'll put down.
 -> book
 @repair
-sefa: Ich sehe es. Ich rieche es auch. | I can see it. I can smell it, too.
-~: Sie schreibt „Reparatur“. Dahinter, kleiner: „hoffentlich“. <<set m1.purpose.repair; does sefa write>> | She writes "repairs". After it, smaller: "hopefully".
+sefa: Das habe ich gesehen. Und die ganze Stadt hat es gehört. | I saw. And the whole town heard it.
+~: Sie schreibt „Reparatur“ in das Buch. <<set m1.purpose.repair; does sefa write>> | She writes "repairs" in the book.
 -> book
 @holiday
-sefa: Das hat hier noch nie jemand gesagt. | Nobody's ever said that here.
-sefa: Schreibt man das groß? <<set m1.purpose.holiday>> | How do you spell it?
+sefa: Urlaub? Hier? Das hat noch nie jemand gesagt. | On holiday? Here? Nobody's ever said that before.
+sefa: Na, dann willkommen. Ihr seid die Ersten. <<set m1.purpose.holiday>> | Well, welcome, then. You're the first.
 -> book
 @note
-~: Der Stift bleibt stehen. Nicht lange. | The pen stops. Not for long. <<does sefa still>>
-sefa: Ich schreibe „Reparatur“. | I'll put "repairs".
+~: Sie hört auf zu schreiben und sieht sich um, ob jemand zuhört. | She stops writing and looks round to see whether anybody's listening. <<does sefa still>>
+sefa: Ich schreibe „Reparatur“. | I'll put down "repairs".
 * Warum? | Why?
 * Danke. | Thank you. -> thanks
-sefa: Weil dieses Buch auch andere lesen. <<set m1.purpose.note>> | Because other people read this book too.
+sefa: Weil das Imperium dieses Buch auch liest. Und nach Tönen sollte man hier nicht laut fragen. <<set m1.purpose.note>> | Because the Empire reads this book too. And this isn't a place to go asking about notes out loud.
 -> book
 @thanks
-sefa: Danken kannst du mir beim Rauszählen. <<set m1.purpose.note>> | Thank me when I count you out.
+sefa: Schon gut. Aber frag hier nicht so laut danach. Das Imperium hört mit. <<set m1.purpose.note>> | That's all right. But don't go asking about it so loudly. The Empire's listening.
 @book
-[m1.hail.salt] sefa: Ihr seid übrigens die mit dem Salz. Ich habe seit dem Frühjahr nicht mehr so gelacht. | You're the ones with the salt, by the way. I haven't laughed like that since spring.
-[m1.hail.medicine] sefa: Und falls das mit der Medizin stimmt: Dr. Reik wohnt am Platz. Falls nicht, sag es ihr nicht. | And if that thing about the medicine is true: Dr. Reik lives on the square. If it isn't, don't tell her.
-[m1.hail.silent] sefa: Dein Atmen kam übrigens über jeden Lautsprecher im Hafen. Klingt gesund. | Your breathing came out of every speaker in the harbour, by the way. Sounds healthy.
-sefa: Vierzig die Nacht. Zwei Schläge heißt: ein Schiff. Sieben Schläge heißt: Tür zu. | Forty a night. Two strokes means: a ship. Seven strokes means: shut the door.
-* Was passiert nach sieben Schlägen? | What happens after seven strokes? -> tide
-* Und wer zu spät kommt? | And if somebody's late? -> late
+[m1.hail.salt] sefa: Ach, ihr wart das mit dem Salz. Den Funkspruch hat der ganze Hafen gehört. Wir haben Tränen gelacht. | Oh, you were the ones with the salt. The whole harbour heard that call. We laughed till we cried.
+[m1.hail.medicine] sefa: Falls ihr wirklich Medizin dabeihabt: Dr. Reik wohnt am Platz. Sie kann alles gebrauchen. | If you really do have medicine with you: Dr. Reik lives on the square. She can use anything she gets.
+[m1.hail.silent] sefa: Ihr wart das übrigens, die man im ganzen Hafen atmen gehört hat. | You're the ones the whole harbour heard breathing, by the way.
+sefa: Der Liegeplatz kostet vierzig Credits die Nacht. Und merkt euch eins: Wenn die Glocke siebenmal schlägt, geht ihr ins Haus und macht die Tür zu. | The berth is forty credits a night. And remember one thing: when the bell strikes seven times, you go indoors and shut the door.
+* Was passiert dann? | What happens then? -> tide
+* Und wenn jemand noch draußen ist? | And if somebody's still outside? -> late
 @tide
-sefa: Dann kommt die Flut. | The tide comes in.
-* Hier gibt es kein Wasser. | There's no water here.
-sefa: Habe ich Wasser gesagt? | Did I say water?
+sefa: Dann kommt die Flut. | That's when the tide comes in.
+* Ich dachte, das Meer ist weg. | I thought the sea was gone.
+sefa: Ist es auch. Statt Wasser kommt jetzt jeden Abend Nebel, und zwar bis an die Kaimauer. Darin leben Tiere, denen willst du nicht begegnen. | It is. Instead of water we get fog now, every evening, right up to the quay. There are animals living in it that you don't want to meet.
 -> forty
 @late
-sefa: Den schreibe ich mit Bleistift. | I write them in pencil.
+sefa: Jeden Abend steigt Nebel aus dem Becken auf, bis an die Kaimauer. Wir nennen ihn die Flut. Darin leben Raubtiere. Wer dann noch draußen ist, braucht eine Lampe und viel Glück. | Every evening fog comes up out of the basin, right up to the quay. We call it the tide. There are predators living in it. Anyone still outside by then needs a lamp and a lot of luck.
 @forty
-dax: Vierzig? Früher waren es zwanzig. | Forty? It used to be twenty.
-sefa: Früher hast du bezahlt, Orren. | You used to pay, Orren.
-~: Dax findet auf einmal die Landestütze sehr spannend. | All at once Dax finds the landing gear fascinating. <<does dax look@town.dock.pad>>
-sefa: Trockene Füße. | Dry feet.
+dax: Vierzig Credits? Früher waren es zwanzig. | Forty credits? It used to be twenty.
+sefa: Früher hast du deine Rechnungen auch bezahlt, Orren. | You used to pay your bills, too, Orren.
+~: Dax interessiert sich plötzlich sehr für die Landestützen. | All at once Dax takes a great interest in the landing gear. <<does dax look@town.dock.pad>>
+sefa: Trockene Füße! So verabschiedet man sich hier. | Dry feet. That's how we say goodbye round here.
 
 == m1.landed.dax
-dax: Das ist nur ein Kratzer. Das da ist auch nur ein Kratzer. Und das da drüben war mal der Stabilisator. | That's just a scratch. That's just a scratch too. And that over there used to be the stabiliser.
+dax: Der Kratzer da war schon vorher. Der da auch. Aber das Loch da drüben, da war mal der Stabilisator. Ohne den kommen wir hier nicht mehr weg. | That scratch was there before. So was that one. But that hole over there, that's where the stabiliser used to be. Without it we're not getting off this planet.
 
 == m1.landed.kestrel
-kestrel: Fester Boden. Und er riecht nach Fisch. Wonach riecht Fisch, wenn es keinen gibt? | Solid ground. And it smells of fish. What does fish smell like when there isn't any?
+kestrel: Seltsam. Hier riecht es überall nach Meer, dabei ist seit zweiundzwanzig Jahren keins mehr da. | Strange. It smells of the sea all over the place, and there hasn't been one for twenty-two years.
 
 == m1.landed.mira
-mira: Drei Tage. Heute zählt mit. | Three days. Today counts.
+mira: Wir haben drei Tage, und der heutige zählt schon mit. | We've got three days, and today already counts.
 
 == m1.landed.tamsin
-tamsin: Vier Ausgänge, zwei davon bewacht. Entschuldige. Mache ich immer. | Four exits, two of them guarded. Sorry. I always do that.
+tamsin: Vier Ausgänge, zwei davon sind bewacht. Entschuldige, alte Gewohnheit. Ich war mal Späherin. | Four exits, two of them guarded. Sorry, old habit. I used to be a scout.
 
 == m1.landed.rorrak
 rorrak: Hrrrm. | Hrrrm.
-~: Er sieht auf das trockene Hafenbecken hinaus. Dann zu Dax. Dann wieder hinaus. | He looks out over the dry harbour basin. Then at Dax. Then out again. <<does rorrak look@360/76/276*1.6, look@dax*1.2, look@360/76/276>>
-dax: Ja, gut. Ich hätte es ihm sagen sollen. | Yes, all right. I should have told him.
+~: Er sieht auf das trockene Hafenbecken hinaus. Dann sieht er Dax vorwurfsvoll an. | He looks out over the dry harbour basin. Then he gives Dax a reproachful look. <<does rorrak look@360/76/276*1.6, look@dax*1.2, look@360/76/276>>
+dax: Ja, ja. Ich hätte dir das mit dem Meer sagen sollen. | Yes, yes. I should have told you about the sea.
 
 == m1.landed.r2v7
 r2v7: Bwip? | Bweep?
-~: Er dreht den Kopf nach Osten, zum offenen Tor. Dort bleibt er stehen. | He turns his head east, towards the open gate. There he stops. <<does r2v7 look@east>>
+~: Er dreht den Kopf zum offenen Hafentor. Von dort draußen scheint der Ton zu kommen. | He turns his head towards the open harbour gate. That's where the note seems to be coming from, out there. <<does r2v7 look@east>>
 
 # In the town, before the bell.
-$m1.town.split.dax = Geht ruhig vor. Falls ihr aus der Kneipe Geschrei hört: Das bin ich noch nicht. Ich übe noch. | You go ahead. If you hear shouting from the cantina: that's not me yet. I'm still rehearsing.
-$m1.town.split.kestrel = Ich such mir was Hohes. Wenn der Ton wiederkommt, will ich wissen, woher. | I'm finding something tall. If that note comes back, I want to know where from.
+$m1.town.split.dax = Geht ruhig schon vor in die Stadt. Ich sehe mir erst mal den Schaden an. Und ich muss mir überlegen, was ich dem Wirt sage. | You go ahead into town. I'll have a look at the damage first. And I need to think about what to say to that landlord.
+$m1.town.split.kestrel = Ich suche mir einen hohen Platz und peile den Ton an. Seht ihr euch solange in der Stadt um. | I'll find somewhere high up and get a fix on that note. You have a look round town in the meantime.
 
 == m1.town.dax
-dax: Der Wirt vom Letzten Anker. Schreit der eher, oder wirft der eher? Ich frage für jemanden. | The landlord of the Last Anchor. Would you say he's a shouter or a thrower? Asking for somebody.
-* Du schuldest ihm Geld. | You owe him money.
-* Du hast Angst. | You're scared. -> scared
-dax: Geld ist nur das, was man zählen kann. | Money's just the part you can count.
+dax: Du, der Wirt vom Letzten Anker ... wenn der hört, dass ich hier bin, brüllt er dann, oder wirft er gleich mit Flaschen? | Listen, the landlord of the Last Anchor ... when he hears I'm here, will he shout, or will he go straight to throwing bottles?
+* Du schuldest ihm Geld, oder? | You owe him money, don't you?
+* Du hast Angst vor ihm. | You're scared of him. -> scared
+dax: Vierhundert Credits. Aber das Geld ist nicht das Problem. | Four hundred credits. But the money's not the problem.
 -> END
 @scared
-dax: Ich bin hier unter dem Schiff, weil jemand unter dem Schiff sein muss. | I'm under the ship because somebody has to be under the ship.
+dax: Ich habe keine Angst. Ich repariere hier ein Schiff. | I'm not scared. I'm repairing a ship here.
 
 == m1.town.kestrel
-kestrel: Hier oben auf dem Kran nistet etwas. Wir haben uns auf Abstand geeinigt. | Something's nesting on that crane. We've agreed to keep our distance.
+kestrel: Von dem Kran da oben hätte ich den besten Empfang. Leider brüten da gerade Möwen, und die sind sehr deutlich geworden. | I'd get the best reception from up on that crane. Unfortunately there are gulls nesting there, and they've made themselves very clear.
 
 == m1.town.rorrak
 rorrak: Wrrruh. | Wrrruh.
-~: Er hält dir ein verbogenes Stück Metall hin, so groß wie dein Arm. Er ist traurig darüber. | He holds out a bent piece of metal the length of your arm. He is sad about it. <<does rorrak offer:scrap>>
+~: Er zeigt dir ein verbogenes Metallteil, so lang wie dein Arm. Das war mal der Stabilisator. | He shows you a bent piece of metal the length of your arm. That used to be the stabiliser. <<does rorrak offer:scrap>>
 
 == m1.town.r2v7
 r2v7: Diiuu. | Deeoo.
-~: Nur ein Ton diesmal. Leise. Als könnte ihn jemand hören. | Just one note this time. Softly. As if somebody might hear. <<does r2v7 chirp>>
+~: Er spielt wieder den Ton, diesmal ganz leise. Er will offenbar nicht, dass ihn jemand hört. | He plays the note again, very quietly this time. He doesn't seem to want anybody to hear. <<does r2v7 chirp>>
 
 == m1.town.tamsin
-tamsin: Alle hier schauen zum Tor, wenn sie denken, dass niemand schaut. Nicht zum Schiff. Zum Meer. | Everybody here looks at the gate when they think nobody's looking. Not at the ship. At the sea.
-* Da ist keins. | There isn't one.
-* Vielleicht warten sie. | Maybe they're waiting. -> wait
-tamsin: Sag das denen. | Tell them that.
+tamsin: Ist dir das aufgefallen? Die Leute hier sehen immer wieder zum Hafentor hinaus. Dahin, wo früher das Meer war. | Have you noticed? The people here keep looking out through the harbour gate. To where the sea used to be.
+* Da ist doch nichts mehr. | But there's nothing there any more.
+* Vielleicht warten sie, dass es zurückkommt. | Maybe they're waiting for it to come back. -> wait
+tamsin: Eben. Und trotzdem gucken alle. | Exactly. And they all look anyway.
 -> END
 @wait
-tamsin: Zweiundzwanzig Jahre? Dann möchte ich nicht zu spät kommen. | For twenty-two years? I wouldn't want to be the one who's late.
+tamsin: Nach zweiundzwanzig Jahren? Das wäre ganz schön traurig. | After twenty-two years? That would be pretty sad.
 
 $m1.mira.call = Verstanden. Ja. ... Nein, ich sage es ihnen selbst. | Understood. Yes. ... No, I'll tell them myself.
 
 == m1.town.mira
 [m1.mira.quay] -> again
-mira: Die Flotte wünscht uns Glück. | The fleet wishes us luck.
-* Wörtlich? | Literally?
-* Was sagst du uns selbst? | What will you tell us yourself? -> what
-mira: Nein. | No.
+mira: Oh, {player}. Das war nur die Flotte. Sie wünscht uns viel Glück. | Oh, {player}. That was only the fleet. They wish us luck.
+* Das hat sie gesagt? | Is that what they said?
+* Was wolltest du uns selbst sagen? | What did you want to tell us yourself? -> what
+mira: So ungefähr. | More or less.
 -> look
 @what
-mira: Dass das Essen an Bord bleibt. Wir essen hier wie alle anderen. | That we're saving the rations. We eat here like everyone else.
-~: Sie lügt schlecht. Sie weiß es. <<set m1.mira.lied; does mira look@away>> | She's a bad liar. She knows it.
+mira: Dass ... wir unsere Vorräte schonen sollen. Wir essen heute in der Stadt. | That ... we should go easy on our supplies. We're eating in town tonight.
+~: Das war gelogen. Mira ist keine gute Lügnerin. <<set m1.mira.lied; does mira look@away>> | That was a lie. Mira isn't a good liar.
 @look
-mira: Sieh dir das an. Ein Kai, und darunter nichts. Wer baut so etwas nicht ab? <<set m1.mira.quay>> | Look at that. A quay, and nothing under it. Who doesn't tear a thing like that down?
-* Jemand, der noch wartet. | Somebody who's still waiting.
+mira: Sieh mal. Die Leute halten den Kai in Ordnung, streichen die Geländer, und das seit zweiundzwanzig Jahren. Dabei legt hier nie wieder ein Boot an. <<set m1.mira.quay>> | Look at that. They keep the quay in good repair and paint the railings, and they've done it for twenty-two years. And no boat will ever tie up here again.
+* Vielleicht hoffen sie noch. | Maybe they still have hope.
 * Es ist ein schöner Kai. | It's a nice quay.
-~: Mira antwortet nicht. Sie legt eine Hand auf das Geländer, als wäre es ein Schiff. | Mira doesn't answer. She puts a hand on the railing as if it were a ship. <<does mira rail>>
+~: Mira nickt. Irgendetwas macht ihr zu schaffen. | Mira nods. Something is troubling her. <<does mira rail>>
 -> END
 @again
-mira: Geh ruhig. Ich brauche noch einen Moment mit dem Meer. | You go on. I need another minute with the sea.
+mira: Geh ruhig weiter. Ich bleibe noch einen Moment hier. | You go on. I'll stay here for another minute.
 
 == m1.town.sefa
-sefa: Du gehst hier spazieren. Gut. Die meisten rennen. | You're taking a stroll. Good. Most people run.
+sefa: Seht euch ruhig um. Aber denkt an die Glocke: Bei sieben Schlägen geht ihr ins Haus. | Have a look round, by all means. But remember the bell: at seven strokes you go indoors.
 
 # The boy at the gate.
 == m1.denn
-denn: Halt. Papiere, bitte. Und langsam. Der Kollege guckt. | Halt. Papers, please. And slowly. My colleague's watching.
+denn: Halt. Die Papiere, bitte. Und lass dir ruhig Zeit, mein Kollege guckt zu. | Halt. Your papers, please. And take your time, my colleague's watching.
 * Bitte sehr. | Here you are.
 * Welche hättest du denn gern? | Which ones would you like?
-~: Er hält deine Karte falsch herum. Er merkt es. Er dreht sie nicht um. | He's holding your card upside down. He notices. He doesn't turn it round. <<does denn read:card>>
-[m1.hail.salt] denn: Hier steht „Salzhandel“. | It says "salt trade" here.
-[!m1.hail.salt] denn: Hier steht „Landmaschinen“. | It says "farm machinery" here.
+~: Er hält deinen Ausweis falsch herum und tut so, als würde er lesen. Er macht das noch nicht lange. | He holds your ID upside down and pretends to read it. He hasn't been doing this for long. <<does denn read:card>>
+[m1.hail.salt] denn: Hier steht, ihr handelt mit Salz. | It says here you trade in salt.
+[!m1.hail.salt] denn: Hier steht, ihr handelt mit Landmaschinen. | It says here you trade in farm machinery.
 * Stimmt genau. | That's right.
-* Hat Dax ausgefüllt. | Dax filled that in.
-~: Sein Blick bleibt an deinem Gürtel hängen. Dort, wo der Griff steckt. | His eyes stop at your belt. Where the hilt is. <<does denn look@belt>>
-denn: Und das da? | And that?
+* Das hat Dax ausgefüllt. | Dax filled that in.
+~: Dann bemerkt er den Griff deines Lichtschwerts am Gürtel. | Then he notices the hilt of your lightsaber on your belt. <<does denn look@belt>>
+denn: Und was ist das? | And what's that?
 * Eine Taschenlampe. | A torch. -> torch
 * Ein Erbstück. | An heirloom. -> heirloom
 * (Die Jacke darüberziehen.) | (Pull your jacket over it.) -> jacket
 @torch
-denn: Eine Taschenlampe. | A torch.
-~: Er sieht sie eine Sekunde zu lang an. | He looks at it a second too long. <<does denn look@belt>>
-denn: Gute Idee. Abends braucht man hier eine. <<set m1.denn.torch>> | Good idea. You need one here at night.
+denn: Eine Taschenlampe. Aha. | A torch. I see.
+~: Er weiß ganz genau, dass das keine Taschenlampe ist. | He knows perfectly well that it isn't a torch. <<does denn look@belt>>
+denn: Gut. Abends braucht man hier eine. <<set m1.denn.torch>> | Good. You need one round here at night.
 -> bell
 @heirloom
-denn: Von wem? | From whom?
-* Das weiß ich nicht genau. | I'm not exactly sure.
-* Ist eine lange Geschichte. | It's a long story.
-denn: Dann ... pass drauf auf. Hier verschwindet viel. <<set m1.denn.heirloom>> | Then ... look after it. A lot goes missing here.
+denn: Von wem hast du das? | Who did you get it from?
+* Das weiß ich selbst nicht so genau. | I'm not too sure myself.
+* Das ist eine lange Geschichte. | It's a long story.
+denn: Dann steck es weg, bevor mein Leutnant es sieht. Der würde es dir abnehmen. <<set m1.denn.heirloom>> | Then put it away before my lieutenant sees it. He'd take it off you.
 -> bell
 @jacket
-denn: Ist auch kalt. Ja. <<set m1.denn.jacket>> | It is cold, too. Yes.
-~: Er schreibt nichts auf. | He doesn't write anything down. <<does denn still>>
+denn: Schon gut. Ich hab nichts gesehen. <<set m1.denn.jacket>> | It's all right. I didn't see anything.
+~: Er schreibt nichts davon auf. | He doesn't write any of it down. <<does denn still>>
 @bell
-denn: Willkommen in Kielhafen. Wenn die Glocke läutet, bitte von der Straße. | Welcome to Keelhaven. When the bell rings, please get off the street.
-* Befehl vom Imperium? | Imperial orders?
-* Und du? | And you? -> you
-denn: Von meiner Oma. Das Imperium hat es bloß abgeschrieben. | My gran's. The Empire just copied them down.
+denn: Willkommen in Kielhafen. Und wenn die Glocke läutet, geh bitte von der Straße. | Welcome to Keelhaven. And when the bell rings, please get off the street.
+* Ist das ein Befehl vom Imperium? | Is that an order from the Empire?
+* Und wo gehst du dann hin? | And where do you go then? -> you
+denn: Nein, von meiner Oma. Ich bin von hier. | No, from my gran. I'm from round here.
 -> END
 @you
-denn: Ich auch. Der Leutnant sogar zuerst. | Me too. The lieutenant's always first.
+denn: Auch ins Haus. Vor dem Nebel haben sogar die Sturmtruppen Angst. | Indoors, same as you. Even the stormtroopers are afraid of that fog.
 
 == m1.town.denn
-denn: Weitergehen, bitte. Also ... wenn du magst. | Move along, please. I mean ... if you like.
+denn: Bitte weitergehen. Also ... wenn es dir nichts ausmacht. | Move along, please. I mean ... if you don't mind.
 
 # A boy with full pockets.
-$m1.pip.hey = Du! Du bist aus dem kaputten Schiff! | You! You're from the broken ship!
+$m1.pip.hey = He, du! Du bist doch aus dem kaputten Schiff! | Hey, you! You're from that broken ship!
 
 == m1.pip.first
-pip: Das hat gequalmt. Ich hab's von oben gesehen. Ich sehe alles von oben. | It was smoking. I saw it from up there. I see everything from up there.
-* Und jetzt siehst du mich von unten. | And now you're seeing me from below.
-* Es ist nicht kaputt. Es ist müde. | It's not broken. It's tired. -> tired
-pip: Du bist gar nicht so groß. | You're not that big.
+pip: Ich hab gesehen, wie ihr gelandet seid! Alles war voller Rauch! Seid ihr abgeschossen worden? | I saw you land! There was smoke everywhere! Did you get shot down?
+* Fast. | Nearly.
+* Es ist nur ein bisschen kaputt. | It's only a little bit broken. -> tired
+pip: Cool! | Cool!
 -> shell
 @tired
-pip: Das sagt Marl auch immer. Dann kommt der Hammer. | That's what Marl always says. Then he gets the hammer.
+pip: Ein bisschen? Da fehlt ein ganzes Stück! | A little bit? There's a whole chunk missing!
 @shell
-~: Er drückt dir etwas in die Hand. Eine Muschel, schwer und warm von seiner Tasche. | He pushes something into your hand. A shell, heavy, and warm from his pocket. <<does pip give:shell>>
-pip: Halt sie ans Ohr. Nicht so. Mit dem Loch. | Put it to your ear. Not like that. The hole.
-~: Eine Männerstimme, winzig und weit weg: „... und vergiss den Schal nicht ...“ Dann nur noch Rauschen. | A man's voice, tiny and far away: "... and don't forget your scarf ..." Then only the sound of the sea.
-pip: Stimmenmuscheln. Die haben sich das Meer gemerkt. Und wer gerade geredet hat. Ich hab vier. | Voice shells. They remember the sea. And whoever was talking just then. I've got four.
+~: Er drückt dir eine Muschel in die Hand. | He pushes a shell into your hand. <<does pip give:shell>>
+pip: Halt die mal ans Ohr! | Put that to your ear!
+~: In der Muschel hörst du ganz leise die Stimme eines Mannes: „... und vergiss deinen Schal nicht ...“ Danach nur noch Rauschen. | Inside the shell you hear a man's voice, very faintly: "... and don't forget your scarf ..." After that, nothing but the sound of the sea.
+pip: Das sind Stimmenmuscheln. In denen steckt drin, was die Leute damals gesagt haben, als das Meer noch da war. Ich hab schon vier. | Those are voice shells. They've got what people said inside them, back when there was still a sea. I've got four already.
 * Vier sind schon viel. | Four's a lot.
-* Gibt es noch mehr? | Are there more?
-pip: Eine fehlt mir. Da unten, wo die Rampe aufhört. In der singt jemand. | There's one I haven't got. Down there, where the slipway ends. There's somebody singing in it.
-* Was singt sie? | What do they sing? -> what
-* Dann hol sie doch. | Go and get it, then. -> dare
-* Lass sie, wo sie ist. | Leave it where it is. -> leave
+* Gibt es noch mehr davon? | Are there more of them?
+pip: Eine will ich unbedingt noch haben. Die liegt unten auf dem alten Wrack, hinter der Bootsrampe. In der singt jemand! | There's one more I really want. It's down on the old wreck, past the slipway. There's somebody singing in it!
+* Was singt da jemand? | Singing what? -> what
+* Dann hol sie dir doch. | Go and get it, then. -> dare
+* Lass das lieber, da ist es gefährlich. | Better not, it's dangerous down there. -> leave
 @what
-pip: Weiß ich doch nicht. Deshalb fehlt sie mir ja. | I don't know, do I? That's why it's missing.
+pip: Weiß ich nicht, ich hab's nur von weitem gehört. Deshalb will ich sie ja haben. | I don't know, I only heard it from far away. That's why I want it.
 -> bye
 @dare
-~: Er sieht zur Rampe. Dann zum Himmel. Man sieht ihn rechnen. | He looks at the slipway. Then at the sky. You can watch him doing sums. <<does pip look@town.slip.middle*1.4, look@up*1.4, tally>>
-pip: ... Echt? <<set m1.pip.dared>> | ... Really?
+~: Er sieht zur Bootsrampe hinunter und überlegt, ob er es noch vor der Flut schafft. | He looks down at the slipway and works out whether he can make it before the tide. <<does pip look@town.slip.middle*1.4, look@up*1.4, tally>>
+pip: ... Echt? Meinst du? <<set m1.pip.dared>> | ... Really? You think so?
 -> bye
 @leave
-pip: Das sagen alle. Alle sagen immer dasselbe. | That's what everybody says. Everybody always says the same.
+pip: Das sagen immer alle. | That's what everybody always says.
 @bye
-pip: Ich bin Pip. Wenn du mich suchst: Ich bin immer da, wo ich nicht hindarf. | I'm Pip. If you're looking for me: I'm always where I'm not allowed.
+pip: Ich heiße Pip. Tschüs! Ich muss los! | I'm Pip. Bye! I've got to go!
 
 == m1.town.pip
-pip: Gleich. Ich muss noch was. | In a minute. I've got to do something.
+pip: Keine Zeit! Ich muss noch was erledigen! | No time! There's something I've got to do!
 
 # Others, packing up.
 == m1.town.pasks
 [m1.pasks] -> again
-bexa: Sag meinem Mann, dass er die Lampen reinholen soll. | Tell my husband to bring the lamps in.
-~: Ihr Mann steht einen Schritt neben ihr. | Her husband is standing one step away. <<does bexa look@nilo>>
+bexa: Sag meinem Mann, er soll die Lampen reinholen. | Tell my husband to bring the lamps in.
+~: Ihr Mann steht direkt neben ihr. | Her husband is standing right next to her. <<does bexa look@nilo>>
 * Du sollst die Lampen reinholen. | You're to bring the lamps in.
-* Er steht genau hier. | He's right here. -> here
-nilo: Sag meiner Frau, die Lampen sind drin. Seit zehn Minuten. | Tell my wife the lamps are in. Have been for ten minutes.
-bexa: Sag ihm, er hätte das sagen können. | Tell him he could have said so.
+* Er steht doch neben dir. | But he's right next to you. -> here
+nilo: Sag meiner Frau, die sind schon seit zehn Minuten drin. | Tell my wife they've been in for ten minutes.
+bexa: Sag ihm, das hätte er auch gleich sagen können. | Tell him he could have said so.
 -> end
 @here
-bexa: Das macht er seit neunzehn Jahren. | He's been doing that for nineteen years.
-nilo: Zwanzig. | Twenty.
+bexa: Mit dem rede ich heute nicht. | I'm not talking to him today.
+nilo: Gestern auch nicht. | Not yesterday, either.
 @end
-nilo: Morgen wieder. Teile, Schrauben, Kristalle ohne Fragen. Heute nicht. Heute Glocke. <<set m1.pasks; set met.nilo; set met.bexa>> | Back tomorrow. Parts, bolts, crystals with no questions. Not today. Today, bell.
+nilo: Wir machen gerade zu, gleich läutet die Glocke. Komm morgen wieder. Ich verkaufe Ersatzteile und Kristalle, meine Frau Gewürze und Kleidung. <<set m1.pasks; set met.nilo; set met.bexa>> | We're just closing, the bell's about to ring. Come back tomorrow. I sell spare parts and crystals, my wife sells spices and clothes.
 -> END
 @again
-bexa: Morgen, Schatz. Bei Flut verkauft man nichts, was man behalten will. | Tomorrow, love. When the tide's coming you don't sell anything you want to keep.
+bexa: Morgen, Schatz. Geh lieber rein, bevor der Nebel kommt. | Tomorrow, love. You'd better get inside before the fog comes.
 
 == m1.town.merrit
 [m1.merrit] -> again
-merrit: Setz dich. Von hier ist das Meer am schönsten. | Sit down. This is where the sea looks best.
-* Ich sehe keins. | I don't see one.
-* (Sich danebenstellen und schauen.) | (Stand beside him and look.) -> look
-merrit: Eben. Von woanders tut es weh. | Exactly. From anywhere else it hurts.
+merrit: Setz dich zu mir. Von dieser Bank aus hat man früher das Meer gesehen. | Come and sit with me. You used to be able to see the sea from this bench.
+* Heute sieht man nur noch Salz. | Now all you can see is salt.
+* (Sich dazusetzen.) | (Stay with the old man for a while.) -> look
+merrit: Ja. Aber ich weiß noch genau, wie es aussah. | Yes. But I still remember just what it looked like.
 -> tale
 @look
-~: Eine ganze Weile sagt ihr beide nichts. Es ist nicht unangenehm. | For quite a while neither of you says anything. It isn't uncomfortable.
+~: Eine Weile seht ihr beide schweigend hinaus. | For a while you both look out in silence.
 @tale
-merrit: Siehst du den Turm da draußen, auf dem Fels? Blind. Seit der Nacht. Manchmal, wenn der Nebel hoch steht, geht dort trotzdem jemand die Treppe hoch. | See that tower out there, on the rock? Blind. Since that night. Sometimes, when the fog's high, somebody still climbs the stairs.
-* Wer? | Who?
-* Eine Geschichte für Kinder. | A story for children.
-merrit: Wenn ich das wüsste, wäre es keine Geschichte. Es wäre Klatsch. <<set m1.merrit; set met.merrit>> | If I knew that, it wouldn't be a story. It'd be gossip.
+merrit: Siehst du den Leuchtturm da draußen auf dem Felsen? In der Nacht, als das Meer verschwand, ist sein Licht ausgegangen. Seitdem ist er dunkel. Aber manchmal sieht man dort jemanden die Treppe hinaufgehen. | See the lighthouse out there on the rock? The night the sea disappeared, its light went out. It's been dark ever since. But sometimes you can see somebody climbing the stairs.
+* Wer wohnt da? | Who lives there?
+* Das klingt nach einer Gruselgeschichte. | That sounds like a ghost story.
+merrit: Eine Frau, sagen die Fischer. Mehr weiß keiner. Sie kommt nie in die Stadt. <<set m1.merrit; set met.merrit>> | A woman, the fishermen say. That's all anybody knows. She never comes into town.
 -> END
 @again
-merrit: Morgen erzähle ich dir eine andere. Falls es morgen gibt. Meistens gibt es morgen. | I'll tell you another one tomorrow. If there's a tomorrow. There usually is.
+merrit: Komm morgen wieder vorbei. Ich kenne noch viele Geschichten über diese Küste. | Drop by again tomorrow. I know a lot more stories about this coast.
 
 == m1.town.juna
 [m1.juna] -> again
-~: Jemand liegt halb unter einem Speeder ohne Nase. Nur die Stiefel schauen heraus. | Somebody's lying half under a speeder with no nose. All you can see is boots.
-juna: Bin zu. Morgen. Außer es brennt. | I'm closed. Tomorrow. Unless it's on fire.
-* Ein bisschen brennt es. | It is on fire a little.
-* Ich schau nur. | Just looking. -> look
-juna: War das euer Schiff? Dieses Geräusch? Oh nein. Oh, das wird teuer. Ich freu mich. | Was that your ship? That noise? Oh no. Oh, that's going to be expensive. I can't wait.
+~: Jemand liegt unter einem halb zerlegten Speeder. Nur die Stiefel schauen heraus. | Somebody's lying under a half-dismantled speeder. All you can see is a pair of boots.
+juna: Ich hab schon zu! Komm morgen wieder. Außer es brennt. | I'm closed! Come back tomorrow. Unless something's on fire.
+* Unser Schiff brennt ein bisschen. | Our ship's on fire a little.
+* Ich wollte nur mal schauen. | I just wanted a look. -> look
+juna: Ach, der Frachter, das wart ihr? Der ist ja richtig hinüber! Bringt ihn mir morgen, den krieg ich wieder hin. | Oh, that freighter, that was you? That thing's a proper wreck! Come and see me tomorrow, I can fix it.
 -> end
 @look
-juna: Schauen ist gratis. Anfassen kostet. Draufsitzen kostet richtig. | Looking's free. Touching costs. Sitting on it really costs.
+juna: Schauen kostet nichts. Aber nicht anfassen, der Lack ist noch feucht. | Looking's free. But don't touch, the paint's still wet.
 @end
-juna: Juna. Ich gebe dir die Hand, wenn ich wieder weiß, wo sie ist. <<set m1.juna; set met.juna>> | Juna. I'll shake your hand once I find mine again.
+juna: Ich bin Juna. Ich repariere alles, was fliegt oder fährt. Die Hand gebe ich dir lieber nicht, die ist voller Öl. <<set m1.juna; set met.juna>> | I'm Juna. I fix anything that flies or drives. I won't shake your hand, mine's covered in oil.
 -> END
 @again
-juna: Morgen! Und bring das Schiff mit! | Tomorrow! And bring the ship!
+juna: Morgen! Dann sehe ich mir euer Schiff an! | Tomorrow! I'll have a look at your ship then!

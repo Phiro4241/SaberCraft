@@ -109,6 +109,8 @@ public final class VoyageHud implements HudElement {
 	private static final int OPENS = 16;
 	private static String goalShown = "";
 	private static int goalAge;
+	/** How many parts of it were done when it was drawn last (-1: none was drawn). */
+	private static int goalDone = -1;
 
 	/** The colour of someone's name and how high their voice is. */
 	public static void voice(String who, int colour, float pitch) {
@@ -308,7 +310,7 @@ public final class VoyageHud implements HudElement {
 			}
 
 			// (One thing after the other: large words first.)
-			if (title == null && !toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
+			if (title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty() && ++toasts.getFirst().age > toasts.getFirst().length) {
 				toasts.removeFirst();
 			}
 
@@ -389,7 +391,7 @@ public final class VoyageHud implements HudElement {
 			return;
 		}
 
-		if (spoken && words.age < 8) {
+		if ((spoken || SheetHud.above() > 0.0F) && words.age < 8) {
 			words.age = 0;
 
 			// (The name of a place that long after one came there says nothing any more.)
@@ -435,20 +437,31 @@ public final class VoyageHud implements HudElement {
 		if (!goal.equals(goalShown)) {
 			goalShown = goal;
 			goalAge = 0;
+			goalDone = -1;
 		}
 
 		ListTag parts = quest.getListOrEmpty("parts");
 		List<String> words = new ArrayList<>();
 		boolean[] done = new boolean[parts.size()];
+		int ready = 0;
 
 		for (int i = 0; i < done.length; i++) {
 			CompoundTag part = parts.getCompoundOrEmpty(i);
 			words.add(goalWords(part.getStringOr("key", "")));
 			done[i] = part.getBooleanOr("done", false);
+			ready += done[i] ? 1 : 0;
 		}
+
+		if (ready > goalDone && goalDone >= 0) {
+			goalAge = 0;
+		}
+
+		goalDone = ready;
 
 		// (Large words have the picture for themselves.)
 		float strong = title == null ? 1.0F : Math.max(1.0F - 2.0F * titled(partial), 0.0F);
+		// (So does a long thought that had to go up beside them.)
+		strong *= 1.0F - 0.9F * SheetHud.above();
 		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
 		ink.push().pale(strong);
 		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), goalWords(goal), words, done, fresh, time);
@@ -665,7 +678,7 @@ public final class VoyageHud implements HudElement {
 			}
 		}
 
-		if (title == null && !toasts.isEmpty()) {
+		if (title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty()) {
 			Passing toast = toasts.getFirst();
 			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
 		}
@@ -693,6 +706,7 @@ public final class VoyageHud implements HudElement {
 			case "side" -> "side";
 			case "side.done", "main.done" -> "done";
 			case "note" -> "journal";
+			case "trace" -> "look";
 			case "shell" -> "shell";
 			default -> "finds";
 		};

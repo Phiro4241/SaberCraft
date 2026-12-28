@@ -8,9 +8,10 @@ import java.util.Set;
 /**
  * Phase 34: the tables on which what was found is put together: cards, and questions two of them
  * answer. {@code Games.open(s, "board", "<board>", then)} shows the cards whose flag is set; a
- * question none of them can answer is left out. Texts: {@code board.<board>.card.<card>} and
- * {@code .about}, {@code .q.<question>} and {@code .help}, {@code .a.<question>} (what follows from
- * it), {@code .end}.
+ * question none of them can answer is left out. Texts: {@code board.<board>.card.<card>},
+ * {@code .fact} (what it says, in a few words) and {@code .about}, {@code .q.<question>}, {@code .help} and
+ * {@code .both} (if both things fit the question and still do not answer it), {@code .a.<question>} (what
+ * follows from it), {@code .end}.
  */
 public final class Boards {
 	/** @param flag what has to be known for it to lie on the table (empty: it always does) */
@@ -63,7 +64,7 @@ public final class Boards {
 				new Card("crust", "saltflats", "wreck.crust")),
 				List.of(
 						question("fall", "ramp+log", "belts+ramp", "cups+log", "belts+log", "cups+ramp", "belts+cups", "ramp+crust", "belts+crust", "cups+crust", "log+crust"),
-						question("shot", "scorch+crust", "scorch+log", "scorch+ramp"),
-						question("who", "belts+cups", "belts+boat", "cups+boat")));
+						question("shot", "scorch+ramp", "scorch+log", "scorch+crust", "scorch+cups", "scorch+belts"),
+						question("who", "belts+cups", "belts+boat", "cups+boat", "log+boat")));
 	}
 }

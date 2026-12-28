@@ -10,6 +10,7 @@ $use.look = Ansehen | Look closer
 
 $toast.shell = Stimmenmuschel | Voice shell
 $toast.find = Gefunden | Found
+$toast.trace = Spur gefunden | Trace found
 $find.white.no = Er rührt sich nicht. Als wartete er, bis du alles gelernt hast. | It will not move. As if it were waiting until you have learnt everything.
 $find.crate.oil = Etwas Lampenöl ist auch dabei. | There is some lamp oil in it, too.
 $find.crate.bacta = Eine Bacta-Ampulle, noch versiegelt. | A bacta vial, still sealed.

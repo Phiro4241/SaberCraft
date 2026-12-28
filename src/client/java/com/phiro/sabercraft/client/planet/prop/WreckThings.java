@@ -676,7 +676,8 @@ final class WreckThings {
 		k.surface(n, n, (a, b) -> {
 			double u = at[0] + (side > 0 ? 0.5 - a : a - 0.5) * -size;
 			double row = at[1] + (0.5 - b) * size;
-			double[] q = Ship.skin(u, row, side, 0.035);
+			// (They lie over each other here and there.)
+			double[] q = Ship.skin(u, row, side, 0.035 + ((k.v >> 3) % Ship.MARKS.length) * 0.007);
 			Vec3 w = p.at(u, q[0], q[1]);
 			return Kit.p(w.x - real.x, w.y - real.y, w.z - real.z);
 		}, sign ? null : (i, j) -> {

@@ -143,8 +143,10 @@ final class WreckModels {
 		double[] m = Ship.skin((u0 + u1) / 2, (r0 + r1) / 2, side, 0.0);
 		double gap = Ship.gap(p, (u0 + u1) / 2, m[0], m[1]);
 		float chance = Noise.hash((int) Math.floor(u0 / 2.0), (int) Math.floor(r0 / 2.0), side, 340 + p.index);
-		boolean rust = gap > -0.9;
-		int colour = paint(p, u0, r0, m[1], gap, chance);
+		// (Round the shots the paint is burnt, not rusted: black at the edge, brown further out.)
+		double shot = Ship.shot(p, (u0 + u1) / 2, m[0], m[1]);
+		boolean rust = gap > -0.9 && shot > 0.9;
+		int colour = shot < 2.2 ? Kit.mix(0xFF1C1917, paint(p, u0, r0, m[1], -9.0, chance), Math.clamp((shot + chance * 0.5 - 0.5) / 1.7, 0.0, 1.0) * 0.9) : paint(p, u0, r0, m[1], gap, chance);
 		// Plates two blocks long, the seams run through.
 		double tu = frac(u0 / 2.0);
 		double tv = 1.0 - frac(r0 / 2.0);

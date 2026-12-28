@@ -12,82 +12,82 @@ $use.m1.scratch = Die Kratzer an der Koje ansehen | Look at the scratches by the
 $use.m1.guns = Hinauf ans Geschütz | Up to the guns
 $use.m1.gunseat = Ans Geschütz setzen | Sit down at the guns
 $use.m1.pipe = Ventil zudrehen | Close the valve
-$m1.thought.coffee = Kalt. Stark. Jemand hat einen Smiley auf die Dose gemalt und wieder durchgestrichen. | Cold. Strong. Somebody drew a smiley on the tin and crossed it out again.
-$m1.coffee.told = Ich hab nichts gehört. Vor allem nicht den Deckel. | I didn't hear anything. Least of all the lid.
-$m1.thought.seat = Drei Leute drängen sich auf zwei Plätze, und der hier bleibt frei. Niemand sagt, warum. | Three people squeeze onto two seats, and this one stays empty. Nobody says why.
-$m1.thought.scratch = Neun Striche. Der neunte ist frisch. Unter deinen Fingernägeln ist Farbe. | Nine lines. The ninth is fresh. There's paint under your fingernails.
+$m1.thought.coffee = Der Kaffee ist kalt, aber stark. Auf die Dose hat jemand „Finger weg, Dax“ geschrieben. | The coffee's cold, but strong. Somebody has written "Hands off, Dax" on the tin.
+$m1.coffee.told = Ich hab genau gehört, dass da eine Dose aufging! | I heard that! Somebody just opened a tin!
+$m1.thought.seat = Auf dem Platz liegt eine gefaltete Decke. Sie war für die Gefangene vom Zerstörer gedacht. Aber ihre Zelle hat niemand geöffnet. | There's a folded blanket on the seat. It was meant for the prisoner from the destroyer. But nobody opened her cell.
+$m1.thought.scratch = Neun Striche, in die Wand gekratzt. Der letzte ist ganz frisch, und unter deinen Fingernägeln ist Farbe. Das warst du, im Schlaf. | Nine lines, scratched into the wall. The last one is quite fresh, and there's paint under your fingernails. You did that, in your sleep.
 
-$m1.front.1 = Alle, die gern aus Fenstern schauen: jetzt nach vorn. | Anybody who likes looking out of windows: up front, now.
-$m1.front.near = Bleib gleich hier. Das willst du sehen. | Stay right here. You'll want to see this.
+$m1.front.1 = Wir sind gleich da. Komm nach vorn ins Cockpit, das willst du sehen. | We're nearly there. Come up front to the cockpit, you'll want to see this.
+$m1.front.near = Bleib hier vorn, es geht gleich los. | Stay up here, it's about to start.
 
 == m1.front.dax
-dax: Komm rein, komm rein. Beste Plätze. Einzige Plätze. | Come in, come in. Best seats in the house. Only seats in the house.
+dax: Setz dich, wir springen gleich aus dem Hyperraum. | Have a seat, we're about to drop out of hyperspace.
 
 # Out of the jump.
 $m1.arrive.title = OSMARA | OSMARA
-$m1.arrive.under = Zweiundzwanzig Jahre nach dem Meer | Twenty-two years after the sea
-$m1.arrive.1 = Da wären wir. Schön, oder? | Here we are. Pretty, isn't it?
-$m1.arrive.2 = Auf meiner Karte ist das blau. | On my chart that's blue.
-$m1.arrive.3 = Dann ist deine Karte älter als ich hübsch. | Then your chart is older than I am handsome.
-$m1.arrive.4 = Frachter auf Kurs drei-eins. Dieser Raum ist gesperrt. Kennung und Ladung. | Freighter on heading three-one. This space is closed. Identification and cargo.
+$m1.arrive.under = Zweiundzwanzig Jahre, nachdem das Meer verschwand | Twenty-two years after the sea disappeared
+$m1.arrive.1 = Da ist es: Osmara. Hübsch, oder? | There it is: Osmara. Pretty, isn't it?
+$m1.arrive.2 = Auf meiner Karte ist da überall Wasser. | On my chart there's water all over it.
+$m1.arrive.3 = Dann ist deine Karte über zwanzig Jahre alt. | Then your chart is more than twenty years old.
+$m1.arrive.4 = Frachter auf Kurs drei-eins, hier spricht die imperiale Kontrolle. Dieser Raum ist gesperrt. Nennen Sie Kennung und Ladung. | Freighter on heading three-one, this is Imperial Control. This space is closed. State your identification and cargo.
 
 == m1.hail
-~: Dax sieht das Funkgerät an. Dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio. Then at you. Then he slides the microphone over. <<does dax look@front*1.3, look@you*1.2, slide>>
-dax: Du machst das. Dir glaubt man. | You do it. People believe you.
-control^: Frachter. Kennung und Ladung. Ich frage nur zweimal. | Freighter. Identification and cargo. I only ask twice.
+~: Dax schaut erst das Funkgerät an, dann dich. Dann schiebt er dir das Mikrofon hin. | Dax looks at the radio, then at you. Then he slides the microphone over. <<does dax look@front*1.3, look@you*1.2, slide>>
+dax: Mach du das. Meine Stimme kennen die hier. | You do it. They know my voice around here.
+control^: Frachter, letzte Aufforderung. Kennung und Ladung! | Freighter, last warning. Identification and cargo!
 * Wir haben Salz geladen. | We're carrying salt. -> salt
-* Medizin. Es ist eilig. | Medicine. It's urgent. -> medicine
+* Wir bringen Medizin. Es ist dringend. | We're bringing medicine. It's urgent. -> medicine
 * (Die Taste drücken und nichts sagen.) | (Press the key and say nothing.) -> silent
 @salt
-~: Vier Sekunden Rauschen. | Four seconds of static.
-control^: Sie bringen Salz. Nach Osmara. | You're bringing salt. To Osmara.
+~: Vier Sekunden lang rauscht es nur. | Four seconds of static.
+control^: Sie bringen Salz. Auf einen Planeten, der aus Salz besteht. | You're bringing salt. To a planet made of salt.
 * Es ist sehr gutes Salz. | It's very good salt.
 * Das klang im Kopf besser. | That sounded better in my head.
-control^: Abfangjäger sind unterwegs. | Interceptors are on their way.
-dax: Salz. Nach Osmara. Das lasse ich mir auf ein Kissen sticken. <<set m1.hail.salt>> | Salt. To Osmara. I'm having that stitched on a cushion.
+control^: Halten Sie Ihre Position. Unsere Jäger sind unterwegs. | Hold your position. Our fighters are on their way.
+dax: Salz! Nach Osmara! Das erzähle ich noch meinen Enkeln. <<set m1.hail.salt>> | Salt! To Osmara! I'll be telling my grandchildren about this.
 -> guns
 @medicine
 control^: Medizin für wen? | Medicine for whom?
-* Für die, die sie brauchen. | For whoever needs it.
+* Für die Leute in Kielhafen. | For the people in Keelhaven.
 * Fragen Sie in zehn Minuten noch mal. | Ask me again in ten minutes.
-control^: Verstehe. Abfangjäger sind unterwegs. | I see. Interceptors are on their way.
-dax: Das „Verstehe“ war richtig nett. <<set m1.hail.medicine>> | The "I see" was really quite nice.
+control^: Uns ist keine Lieferung gemeldet. Unsere Jäger sind unterwegs. | We have no record of a delivery. Our fighters are on their way.
+dax: War einen Versuch wert. <<set m1.hail.medicine>> | It was worth a try.
 -> guns
 @silent
-~: Du drückst die Taste. Vier Sekunden lang hört das Imperium dir beim Atmen zu. | You press the key. For four seconds the Empire listens to you breathe.
-control^: ... Abfangjäger sind unterwegs. | ... Interceptors are on their way.
-dax: Ehrlichster Funkspruch meines Lebens. <<set m1.hail.silent>> | Most honest transmission of my life.
+~: Du drückst die Taste. Vier Sekunden lang hört das Imperium nur deinen Atem. | You press the key. For four seconds all the Empire hears is your breathing.
+control^: ... Frachter, wir können Sie atmen hören. Unsere Jäger sind unterwegs. | ... Freighter, we can hear you breathing. Our fighters are on their way.
+dax: Na toll. Du hättest wenigstens auflegen können. <<set m1.hail.silent>> | Oh, great. You could at least have hung up.
 @guns
-dax: Im Aufenthaltsraum ist eine Leiter. Nach oben. Nicht nach unten, unten klemmt der Sitz. | There's a ladder in the main hold. Go up. Not down, the seat's stuck down there.
+dax: Wir bekommen Gesellschaft! Geh ans obere Geschütz und halt sie uns vom Leib. Die Leiter ist im Aufenthaltsraum. Nimm nicht das untere, da klemmt der Sitz. | We're about to have company! Get to the upper guns and keep them off us. The ladder's in the main hold. Don't use the lower ones, the seat's stuck down there.
 * Und wenn ich nicht treffe? | And if I miss?
-* Bin schon weg. | On my way. -> END
-dax: Dann sehen sie wenigstens, dass jemand zu Hause ist. | Then at least they'll know somebody's home.
+* Bin schon unterwegs. | On my way. -> END
+dax: Dann schieß wenigstens in ihre Richtung. Das macht sie nervös. | Then at least shoot in their direction. That makes them nervous.
 
 # To the guns.
-$m1.guns.1 = Das waren die Freundlichen. Die anderen kommen noch. | Those were the friendly ones. The others are still coming.
-$m1.guns.2 = Im Aufenthaltsraum pfeift eine Leitung. Wenn jemand vorbeikommt: nach rechts drehen. Rechts! | There's a pipe whistling in the main hold. If anybody's passing: turn it right. Right!
+$m1.guns.1 = Sie kommen! Beeil dich da hinten! | Here they come! Hurry up back there!
+$m1.guns.2 = Im Aufenthaltsraum ist ein Rohr undicht. Falls jemand vorbeikommt: Dreht bitte das Ventil zu! | There's a leaking pipe in the main hold. If anybody's passing: please close the valve!
 $m1.guns.pipe = Wruff! | Wruff!
-$m1.guns.pipe.dax = Er sagt, du hast jetzt einen Freund fürs Leben. Oder dass der Boden nass ist. | He says you've got a friend for life. Or that the floor's wet.
+$m1.guns.pipe.dax = Rorrak sagt danke. Das Rohr wollte er schon seit Tagen reparieren. | Rorrak says thank you. He's been meaning to fix that pipe for days.
 $m1.guns.down = Falsche Richtung! Unten klemmt der Sitz. Die Leiter hinauf, ganz nach oben! | Wrong way! The seat's stuck down there. Up the ladder, all the way!
-$m1.guns.hurry = Kein Druck. Nur falls du die Leiter suchst: Es ist das Ding mit den Sprossen. | No pressure. Just in case you're looking for the ladder: it's the thing with the rungs.
-$m1.guns.hurry2 = Jetzt doch Druck. | All right, pressure.
+$m1.guns.hurry = Die Leiter ist mitten im Aufenthaltsraum! Klettere nach oben und setz dich ans Geschütz! | The ladder's in the middle of the main hold! Climb up and sit down at the guns!
+$m1.guns.hurry2 = Ich will ja nicht drängeln, aber sie schießen schon auf uns! | I don't mean to rush you, but they're already shooting at us!
 
-$m1.turret.wave1 = Drei von links. Links ist da, wo der Kaffeefleck ist. | Three from the left. Left is the side with the coffee stain.
-$m1.turret.first = Einer weniger. Vor sie zielen, nicht auf sie. | One down. Aim ahead of them, not at them.
-$m1.turret.wave2 = Rechts, und gleich noch zwei von oben. Geduld, nicht Munition. | Right side, and two more from above in a moment. Patience, not ammunition.
-$m1.turret.wave3 = Der hintere bremst nicht. Warum bremst der nicht? | The one at the back isn't slowing down. Why isn't it slowing down?
-$m1.turret.wave4 = Hinter uns! Ich mag es nicht, wenn die hinter uns sind! | Behind us! I don't like it when they're behind us!
-$m1.turret.ram = Der will uns rammen. Der hat eine Mutter, und er will uns rammen! | He's going to ram us. That man has a mother and he's going to ram us!
-$m1.turret.ram2 = Noch einer mit zu viel Schwung! | Another one coming in too fast!
+$m1.turret.wave1 = Drei Jäger von links! Schieß! | Three fighters from the left! Shoot!
+$m1.turret.first = Getroffen! Du musst ein Stück vor sie zielen, nicht direkt auf sie. | Got him! Aim a little ahead of them, not right at them.
+$m1.turret.wave2 = Die Nächsten kommen von rechts, und gleich noch zwei von oben! | The next ones are coming from the right, and two more from above in a moment!
+$m1.turret.wave3 = Der hintere wird immer schneller! Was hat der vor? | The one at the back keeps getting faster! What's he up to?
+$m1.turret.wave4 = Hinter uns! Sie sind hinter uns! | Behind us! They're behind us!
+$m1.turret.ram = Der will uns rammen! Schieß ihn ab, schnell! | He's going to ram us! Shoot him down, quick!
+$m1.turret.ram2 = Noch einer, der uns rammen will! | Another one trying to ram us!
 $m1.turret.rammed = Hrraaaugh! | Hrraaaugh!
-$m1.turret.low = Das war der letzte Schild, der diesen Namen verdient. | That was the last shield worth the name.
-$m1.turret.again = Noch einmal. Ruhig. Die haben mehr Angst als du. | Again. Easy. They're more scared than you are.
-$m1.turret.again2 = Kurze Stöße. Atmen. Dann der nächste. | Short bursts. Breathe. Then the next one.
+$m1.turret.low = Die Schilde sind gleich weg! | The shields are almost gone!
+$m1.turret.again = Noch mal von vorn. Ganz ruhig, du schaffst das. | Once more from the top. Stay calm, you can do this.
+$m1.turret.again2 = Schieß in kurzen Stößen, dann überhitzt das Geschütz nicht. Einen nach dem anderen. | Fire in short bursts, that way the guns don't overheat. One at a time.
 
 # Down.
-$m1.hit.1 = Das war's! Das war der letzte! Haben wir ... | That's it! That was the last one! Did we ...
-$m1.hit.2 = Stabilisator weg. Wer beten will: kurz. | Stabiliser's gone. If anyone wants to pray: keep it short.
-$m1.dive.1 = Da unten soll doch Wasser sein! Wo ist das Wasser? | There's supposed to be water down there! Where's the water?
-$m1.dive.2 = Hört ihr das? Da läutet jemand. | Do you hear that? Somebody's ringing a bell.
+$m1.hit.1 = Das war der letzte! Haben wir es ... | That was the last one! Did we ...
+$m1.hit.2 = Wir haben den Stabilisator verloren! Haltet euch fest, das wird eine harte Landung! | We've lost the stabiliser! Hold on, this is going to be a hard landing!
+$m1.dive.1 = Hier unten war früher Wasser! Wo soll ich denn jetzt landen? | There used to be water down here! Where am I supposed to land now?
+$m1.dive.2 = Hört ihr die Glocke? Da vorn ist der Hafen! | Do you hear that bell? There's the harbour up ahead!
 $m1.dock.title = KIELHAFEN | KEELHAVEN
-$m1.dock.under = Kurz vor der Flut | Shortly before the tide
+$m1.dock.under = Hafenstadt auf Osmara. Bald kommt der Nebel. | Harbour town on Osmara. The fog will be here soon.

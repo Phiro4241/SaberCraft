@@ -284,14 +284,33 @@ public final class Ship {
 		return a;
 	}
 
+	/** The three shots into the stern's starboard side, one straight row, steeply down: along, row, radius. Whoever goes round the ship sees them. */
+	public static final double[][] SHOTS = {{72.4, 15.0, 1.0}, {74.9, 13.4, 1.5}, {77.4, 11.8, 1.0}};
 	/** Holes in the skin: part, along, side, height, radius. The first ones were shot into it from outside, the others are rust and salt. */
 	private static final double[][] HOLES = {
-			{2, 75.4, 7.4, 1.2, 2.1}, {2, 71.6, 3.2, 8.0, 1.5}, {2, 60.6, 7.2, 2.6, 1.0}, {0, 21.4, 6.0, 5.0, 1.4},
+			shot(0), shot(1), shot(2), {2, 71.6, 3.2, 8.0, 1.5}, {2, 60.6, 7.2, 2.6, 1.0}, {0, 21.4, 6.0, 5.0, 1.4},
 			{0, 17.6, -4.4, 6.6, 1.5}, {0, 4.6, -4.4, 2.0, 1.2}, {2, 66.4, -1.6, 9.2, 2.4}, {2, 77.6, -6.0, 4.4, 1.3}, {0, 14.4, 7.9, -2.0, 1.0}, {2, 59.0, -5.4, 5.0, 1.1}};
 
-	/** What is laid on the skin outside: along, row, size, 1: the ship's sign, 0: scorched. */
-	public static final double[][] MARKS = {{16.0, 17.2, 4.4, 1}, {75.4, 13.2, 7.4, 0}, {72.0, 10.6, 1.8, 0}, {69.6, 13.4, 1.4, 0}, {77.6, 9.6, 1.6, 0}, {66.4, 17.6, 2.4, 0}, {60.6, 13.8, 4.4, 0},
-			{71.6, 19.0, 5.0, 0}};
+	private static double[] shot(int i) {
+		double[] q = skin(SHOTS[i][0], SHOTS[i][1], 1, 0.0);
+		return new double[] {2, SHOTS[i][0], q[0], q[1], SHOTS[i][2]};
+	}
+
+	/** How far a point of the starboard skin is from the edge of the nearest shot (blocks; negative: in it). */
+	public static double shot(Part part, double u, double s, double v) {
+		double least = 99.0;
+
+		for (int i = 0; i < SHOTS.length && part == STERN && s > 0.0; i++) {
+			double[] h = HOLES[i];
+			least = Math.min(least, Math.sqrt((u - h[1]) * (u - h[1]) + (s - h[2]) * (s - h[2]) + (v - h[3]) * (v - h[3])) - h[4]);
+		}
+
+		return least;
+	}
+
+	/** What is laid on the skin outside: along, row, size, 1: the ship's sign, 0: scorched. (Round the shots it is black.) */
+	public static final double[][] MARKS = {{16.0, 17.2, 4.4, 1}, {SHOTS[1][0], SHOTS[1][1], 7.0, 0}, {SHOTS[0][0], SHOTS[0][1], 5.0, 0}, {SHOTS[2][0], SHOTS[2][1], 5.0, 0},
+			{66.4, 17.6, 2.4, 0}, {60.6, 13.8, 4.4, 0}, {71.6, 19.0, 5.0, 0}};
 
 	/** Behind the stern's end: along, to the side, height: the foot of the prop that closes it. */
 	public static final double[] TRANSOM = {82.4, 0.0, -1.0};
@@ -386,7 +405,7 @@ public final class Ship {
 			return canopy(part, u, j / 2) || j >= 26 && j < 30 && u >= 13 && u <= 24 && u % 2 == 1 || j >= 37 && j < 39 && u >= 15 && u <= 23 && u % 4 == 3;
 		}
 
-		return part == STERN && j >= 26 && j < 30 && (u == 58 || u == 60 || u == 73);
+		return part == STERN && j >= 26 && j < 30 && (u == 58 || u == 60);
 	}
 
 	/** Whether a piece (a block along, a row) belongs to the bridge's glass. */
