@@ -373,6 +373,10 @@ public class CrabMother extends Boss {
 			return;
 		}
 
+		// (Over a rock or down from it the trail climbs, it does not jump.)
+		double floor = s.ways(a.place).floor(a.x, a.y, a.z, 2.5);
+		a.y += Double.isNaN(floor) ? 0.0 : Mth.clamp(floor - a.y, -0.4, 0.4);
+
 		if (left > move.lock()) {
 			Vec3 me = s.pos();
 			double dx = me.x - a.x;
@@ -383,8 +387,6 @@ public class CrabMother extends Boss {
 			if (off > 0.2) {
 				a.x += dx / off * pace;
 				a.z += dz / off * pace;
-				double floor = s.ways(a.place).floor(a.x, me.y, a.z, 2.5);
-				a.y = Double.isNaN(floor) ? a.y : floor;
 			}
 
 			if (age % 3 == 0) {

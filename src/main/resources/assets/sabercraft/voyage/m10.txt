@@ -1,311 +1,312 @@
 # Mission 10: the quay before it, the way over, the way in. (Phase 34)
 
 $quest.m10 = Das stille Meer | The Silent Sea
-$quest.m10.about = Einer fehlt noch. | One is still missing.
+$quest.m10.about = Thorne hat den Kern zum Chor gebracht. Wenn sie ihn einsetzt, verstummt die Macht für immer, und die siebenundzwanzig Kinder aus dem Kaihaus sterben. Jorin will sie aufhalten, aber auf seine eigene Weise. Fahr mit Bos Boot zum Chor, bevor es zu spät ist, und bring ihn und seine Geisel nach Hause. | Thorne has taken the core to the Choir. If she uses it, the Force falls silent for good and the twenty-seven children from the Quay House die. Jorin wants to stop her, but in his own way. Take Bo's boat to the Choir before it's too late, and bring him and his hostage home.
 
-$goal.m10.farewell = Am Kai stehen sie schon. | They're already standing on the quay.
-$goal.m10.farewell.sefa = Trag dich aus bei Sefa. | Sign out with Sefa.
-$goal.m10.farewell.boat = Bos Boot liegt am Fuß der Rampe. | Bo's boat is at the foot of the slipway.
-$goal.m10.over = Über den Nebel. Dem Licht über dem Graben nach. | Across the fog. Follow the light above the Trench.
-$goal.m10.way = Zum Chor. | To the Choir.
-$goal.m10.guard = Thornes letzte Wache | Thorne's last guard
-$goal.m10.ring = Er steht in der Mitte. | He's standing in the middle.
-$goal.m10.hunter = Bleib stehen. | Stay on your feet.
-$goal.m10.hush = Es ist nichts mehr da. Nur noch du. | There's nothing left. Only you.
-$goal.m10.tide = Das Lied. Bis zum Schluss. | The song. To the end.
-$goal.m10.last = Bring es zu Ende. | Finish it.
-$goal.m10.edge = Er steht auf der falschen Seite. | He's standing on the wrong side.
-$goal.m10.morning = Es ist Morgen. | It's morning.
-$goal.m10.morning.book = Sefa hat das Buch offen. | Sefa has the book open.
-$goal.m10.morning.frame = Am Alten Kai wartet jemand am Türrahmen. | Somebody's waiting by the door frame at the Old Quay.
-$goal.m10.late = Sieh dich um. Heute Abend gibt es Essen auf der Falcon. | Have a look round. Supper's on the Falcon tonight.
-$goal.m10.night = Sie haben mit dem Essen auf dich gewartet. | They've waited supper for you.
+$goal.m10.farewell = Alle warten am Kai auf dich. Von hier geht es mit dem Boot zum Chor. | Everybody's waiting for you on the quay. From here a boat will take you to the Choir.
+$goal.m10.farewell.sefa = Melde dich bei Sefa ab | Sign out with Sefa
+$goal.m10.farewell.boat = Steig unten an der Rampe in Bos Boot | Get into Bo's boat at the bottom of the slipway
+$goal.m10.over = Fahr mit dem Boot über den Nebel. Halte auf das Licht über dem Chor zu. | Steer the boat across the fog. Head for the light above the Choir.
+$goal.m10.way = Geh hinunter zum Chor. Jorin und Thorne sind schon dort. | Go down to the Choir. Jorin and Thorne are already there.
+$goal.m10.guard = Thornes letzte Soldaten versperren den Weg. Besiege sie. | Thorne's last soldiers are blocking the way. Defeat them.
+$goal.m10.ring = Jorin steht in der Mitte des Chors. Sprich mit ihm. | Jorin is standing in the middle of the Choir. Talk to him.
+$goal.m10.hunter = Jorin lässt sich nicht überreden. Besiege ihn, bevor er sich für die anderen opfert. | Jorin won't be talked out of it. Defeat him before he sacrifices himself for the others.
+$goal.m10.hush = Die Macht ist weg, und dein Lichtschwert geht nicht mehr. Kämpfe mit den Fäusten weiter. | The Force is gone, and your lightsaber doesn't work any more. Go on fighting with your fists.
+$goal.m10.tide = Spiel das Lied bis zum Ende, um den Chor zu befreien. Stoß die Steine in der richtigen Reihenfolge an. | Play the song to the end to set the Choir free. Ring the stones in the right order.
+$goal.m10.last = Jorin gibt noch nicht auf. Besiege ihn. | Jorin isn't giving up yet. Defeat him.
+$goal.m10.edge = Die Platte unter Jorin versinkt. Sprich mit ihm und entscheide, was aus ihm wird. | The slab under Jorin is sinking. Talk to him and decide what becomes of him.
+$goal.m10.morning = Es ist Morgen, und das Meer kommt zurück. Geh durch die Stadt und sprich mit den anderen. | It's morning, and the sea is coming back. Walk through the town and talk to the others.
+$goal.m10.morning.book = Geh zu Sefa und schreib mit ihr das Hafenbuch zu Ende | Go to Sefa and finish the harbour book with her
+$goal.m10.morning.frame = Sieh dir im Kaihaus den Türrahmen mit den Kerben an | Look at the door frame with the notches at the Quay House
+$goal.m10.late = Verabschiede dich in Ruhe von allen. Wenn du fertig bist, geh zum Falken. Dort gibt es Abendessen. | Take your time saying goodbye to everybody. When you're done, go to the Falcon. There'll be supper.
+$goal.m10.night = Das Essen ist fertig. Geh an Bord des Falken. | Supper's ready. Go aboard the Falcon.
 
-$m10.evening = Es wird Abend. Einfach so. | Evening comes. Just like that.
+$m10.evening = Es wird Abend. | Evening comes.
 
-$place.m10.boat = Das Boot | The boat
+$place.m10.boat = Bos Boot | Bo's boat
 
-$hint.m10.boat = Halt auf das Licht zu | Steer for the light
-$hint.m10.stop = Lass das Boot treiben | Let the boat drift
-$hint.m10.fists = Ohne Klinge: {attack} schlägt, {guard} fängt ab, {dash} weicht aus | No blade: {attack} strikes, {guard} braces, {dash} slips aside
-$hint.m10.pillar = {push}: den leuchtenden Stein anstoßen | {push}: ring the glowing stone
-$hint.m10.plate = Auf der Platte erreicht dich die Welle nicht | On the raised plate the wave can't reach you
-$hint.m10.child = Jemand winkt | Someone is waving
+$hint.m10.boat = Halte auf das Licht zu | Steer for the light
+$hint.m10.stop = Lass alle Tasten los und lass das Boot treiben | Let go of all keys and let the boat drift
+$hint.m10.fists = Ohne Lichtschwert: {attack} schlagen, {guard} abwehren, {dash} ausweichen | Without your lightsaber: {attack} to strike, {guard} to block, {dash} to dodge
+$hint.m10.pillar = Sieh den leuchtenden Stein an und drück {push} | Look at the glowing stone and press {push}
+$hint.m10.plate = Steig auf die erhöhte Platte. Dort trifft dich die Welle nicht. | Get up on the raised slab. The wave can't hit you there.
+$hint.m10.child = Ein Kind steht mit einer Laterne vor dem nächsten Stein | A child with a lantern is standing in front of the next stone
 
 $use.m10.boat = Ins Boot steigen | Get into the boat
 $use.m10.frame = Den Türrahmen ansehen | Look at the door frame
 $use.m10.lamp = Die Lampe anzünden | Light the lamp
-$use.m10.supper = Zu den anderen setzen | Join the others
+$use.m10.supper = Zu den anderen setzen | Sit down with the others
 $use.m10.helmet = Den Helm ansehen | Look at the helmet
-$use.m10.cups = Die Becher | The cups
+$use.m10.cups = Die Becher ansehen | Look at the cups
 
-$fail.m10.boat = Der Nebel hat dich zurückgetragen. | The fog carried you back.
-$fail.m10.hush = Eins, zwei, drei. Noch mal. | One, two, three. Again.
+$fail.m10.boat = Der Nebel hat dein Boot zurückgetrieben. | The fog has driven your boat back.
+$fail.m10.hush = Steh auf und versuch es noch einmal. | Get up and try again.
 
-$who.m10.isa = Ein Kind | A child
-$who.trooper = Ein Truppler ohne Helm | A trooper without a helmet
+$who.m10.isa = Isa | Isa
+$who.trooper = Ein Soldat ohne Helm | A trooper without his helmet
 
 # --- The quay, long after five. It ought to be light by now.
 
 == m10.sefa
 [m10.out] -> out
-~: Das Buch liegt offen auf dem Poller. Sie hält es mit der Metallhand fest, obwohl kein Wind geht. | The book lies open on the bollard. She's holding it down with her metal hand, though there's no wind. <<does sefa rail>>
-sefa: Zweck der Reise? | Purpose of your trip?
-* Jemanden abholen. | Picking someone up.
-* Urlaub. | Vacation. -> joke
+~: Sefa hat das Hafenbuch aufgeschlagen. Eigentlich müsste es längst hell sein, aber die Sonne geht nicht auf. | Sefa has opened the harbour book. It ought to have been light long ago, but the sun isn't rising. <<does sefa rail>>
+sefa: Wohin geht die Fahrt? | Where are you headed?
+* Zum Chor. Ich hole Jorin nach Hause. | To the Choir. I'm bringing Jorin home.
+* In den Urlaub. | On holiday. -> joke
 * ... | ... -> count
-sefa: Dann schreib ich dir gleich eine Zeile mehr. | Then I'll leave an extra line.
+sefa: Dann lasse ich gleich noch eine Zeile für ihn frei. | Then I'll leave a line free for him.
 -> count
 @joke
-sefa: Dann nimm eine Jacke mit. | Then take a jacket.
+sefa: Dann nimm dir eine Jacke mit. Es ist kalt da unten. | Then take a jacket. It's cold down there.
 @count
-sefa: Wie viele raus? | How many out?
-* Eins. | One.
+sefa: Und wie viele fahren mit? | And how many are going with you?
+* Die anderen kommen nur bis zum Aufzug mit. Danach bin ich allein. | The others are coming as far as the lift. After that I'm on my own.
 * Zähl selbst. | Count for yourself. -> self
 -> write
 @self
-~: Sie zählt. Sie nimmt es genau. Es dauert trotzdem nicht lange. | She counts. She's thorough about it. It still doesn't take long. <<does sefa tally@down>>
-sefa: Eins. | One.
+~: Sie sieht sich um. | She looks around. <<does sefa tally@down>>
+sefa: Bis zum Aufzug alle. Danach nur noch du. | Everybody as far as the lift. After that, only you.
 @write
-~: Sie schreibt. Darunter lässt sie eine Zeile frei, und das ist kein Versehen. | She writes. She leaves the line below it blank, and it isn't an oversight. <<does sefa write>>
-sefa: Ich zähl raus und ich zähl rein. Rein ist mir lieber. <<set m10.out>> | I count out and I count in. I prefer in.
+~: Sie trägt dich ein und lässt darunter eine Zeile frei. | She writes you down and leaves the line below free. <<does sefa write>>
+sefa: Komm wieder, hörst du? Ich will heute Abend „zurück“ hinter deinen Namen schreiben. <<set m10.out>> | You come back, do you hear? Tonight I want to write "returned" next to your name.
 -> END
 @out
-sefa: Das Boot wird nicht besser vom Anschauen. | That boat won't get any better for being looked at.
+sefa: Bos Boot liegt unten an der Rampe. Trockene Füße, {player}. | Bo's boat is at the bottom of the slipway. Dry feet, {player}.
 
 == m10.dax
-[c2.lamp.lit] ~: Er hat sich an den Pfahl der Lampe gelehnt. Es riecht nach Öl. Seine Finger auch. | He's leaning against the lamp post. There's a smell of oil. Mostly from his fingers. <<does dax look@hands>>
-[c2.lamp.lit] dax: Ich hab nachgefüllt. Keine Ahnung, ob man das so macht. | I topped it up. No idea if that's how it's done.
-[!c2.lamp.lit] ~: Er steht unter der dunklen Lampe und leuchtet mit einer Taschenlampe auf seine Schuhe. | He's standing under the dark lamp, shining a torch at his boots. <<does dax light:torch@down>>
-[!c2.lamp.lit] dax: Die da oben geht nicht. Also hab ich die hier. Und Ersatzbatterien. | That one up there isn't working. So I've got this. And spare batteries.
-dax: Was guckst du so? | What are you looking at me like that for?
-* Du fliegst nicht? | You're not flying?
-* Gut siehst du aus. | You look good. -> good
-dax: Alles, was summt, fällt da drüben vom Himmel. Und die Falcon summt immer. | Everything that hums drops out of the sky over there. And the Falcon always hums.
+[c2.lamp.lit] ~: Dax lehnt am Pfahl der großen Lampe. Seine Finger sind voller Öl. | Dax is leaning against the post of the big lamp. His fingers are covered in oil. <<does dax look@hands>>
+[c2.lamp.lit] dax: Ich habe Öl nachgefüllt. Die Lampe geht mir heute nicht aus. | I've topped up the oil. This lamp isn't going out on my watch.
+[!c2.lamp.lit] ~: Dax steht unter der dunklen Lampe am Kai und hat eine Taschenlampe in der Hand. | Dax is standing under the dark lamp on the quay with a torch in his hand. <<does dax light:torch@down>>
+[!c2.lamp.lit] dax: Irgendwer muss euch ja leuchten, wenn ihr zurückkommt. Ich habe auch Ersatzbatterien dabei. | Somebody has to light your way when you come back. I've even got spare batteries.
+dax: Was guckst du so? | Why are you looking at me like that?
+* Du fliegst uns nicht hin? | You're not flying us there?
+* Das sieht gut aus. | That suits you. -> good
+dax: Geht nicht. Über dem Chor fällt jeder Antrieb aus. Der Falke würde einfach vom Himmel fallen. | Can't be done. Above the Choir every engine cuts out. The Falcon would simply drop out of the sky.
 -> stay
 @good
-dax: Ich seh aus wie eine Straßenlaterne. | I look like a street lamp.
+dax: Ich komme mir vor wie eine Straßenlaterne. | I feel like a street lamp.
 @stay
-dax: Also bleib ich hier stehen. Genau hier. Ich geh nicht mal aufs Klo. | So I'm staying here. Right here. I'm not even going to the toilet.
-* Kannst du das? | Can you do that?
-* Danke. | Thanks. -> thanks
-dax: Stehen bleiben? | Stay put?
+dax: Also bleibe ich hier stehen, bis du wieder da bist. Ich laufe diesmal nicht weg. | So I'm going to stand right here until you're back. This time I'm not running off.
+* Schaffst du das? | Can you manage that?
+* Danke, Dax. | Thanks, Dax. -> thanks
+dax: An einer Stelle stehen bleiben? | Stay in one place?
 ~: Er denkt ernsthaft darüber nach. | He gives it serious thought. <<does dax think>>
-dax: Hab ich noch nie probiert. | Never tried it.
+dax: Das habe ich noch nie probiert. | I've never tried it.
 -> END
 @thanks
-dax: Hau schon ab. Je eher du weg bist, desto eher kann ich mich beschweren. | Go on, clear off. The sooner you've gone, the sooner I can start complaining.
+dax: Jetzt geh schon, bevor ich rührselig werde. | Now get going, before I get all soppy.
 
 == m10.kestrel
-~: Sie verteilt Komlinks, die in einer Stunde nicht mehr funktionieren werden, und weiß es. | She's handing out comlinks that will stop working in an hour, and she knows it. <<does kestrel look@hands>>
-kestrel: Wir bringen dich bis zum Lift und halten ihn. Weiter kommt keiner von uns. | We'll take you as far as the lift and hold it. None of us gets any further than that.
-* Warum nicht? | Why not?
-* Bis zum Lift reicht. | The lift will do. -> do
-kestrel: Rusk war heute Nacht unten. Als er wieder oben war, wusste er zehn Minuten lang nicht, wie er heißt. | Rusk went down last night. When he came back up, for ten minutes he couldn't remember his name.
-kestrel: Bei dir ist es anders. Du hast das Lied. Ich hab nur einen Löffel. | It's different for you. You've got the song. All I've got is a spoon.
+~: Kestrel verteilt Funkgeräte. | Kestrel is handing out comlinks. <<does kestrel look@hands>>
+kestrel: Wir bringen dich bis zum Aufzug und halten ihn für dich frei. Hinunter musst du allein. | We'll take you to the lift and hold it for you. You'll have to go down on your own.
+* Warum kommt ihr nicht mit? | Why aren't you coming with me?
+* Bis zum Aufzug reicht mir. | The lift will do. -> do
+kestrel: Rusk war heute Nacht unten. Als er wieder oben war, wusste er zehn Minuten lang seinen Namen nicht mehr. | Rusk went down there last night. When he came back up, he couldn't remember his name for ten minutes.
+kestrel: Der Chor nimmt den Leuten die Erinnerung. Nur wer das Lied kennt, hält es dort aus. Also du. | The Choir takes away people's memories. Only somebody who knows the song can stand it down there. And that's you.
 -> bird
 @do
-kestrel: Sag das nicht so. Dann muss ich ja nett werden. | Don't say it like that. I'll have to start being nice.
+kestrel: Gut. Und wenn du in zwei Stunden nicht zurück bist, komme ich trotzdem runter. | Good. And if you're not back in two hours, I'm coming down anyway.
 @bird
-~: Sie kratzt mit dem Daumennagel etwas in die Bordwand. Einen Vogel. | With her thumbnail she scratches something into the side of the boat. A bird. <<does kestrel carve:knife@down>>
+~: Sie ritzt etwas in die Bordwand des Boots: einen kleinen Vogel. Ihr Zeichen für alle, die sie wiedersehen will. | She scratches something into the side of the boat: a little bird. It's her mark for everyone she means to see again. <<does kestrel carve:knife@down>>
 
 == m10.rorrak
 rorrak: Hrrooh. Wuuh. | Hrrooh. Wuuh.
-m31: Er sagt, falls du nicht zurückkommst, holt er dich. Ich habe ihn auf den Widerspruch hingewiesen. | He says that if you don't come back, he will come and get you. I have pointed out the contradiction.
+m31: Er sagt: Wenn du nicht zurückkommst, holt er dich. Er meint das ernst. | He says: if you do not come back, he will come and get you. He is serious.
 * Sag ihm, ich komme zurück. | Tell him I'm coming back.
 * Sag ihm danke. | Tell him thanks. -> thanks
-m31: Er hat es gehört. Er tut nur so, als wäre er mit dem Ruder beschäftigt. | He heard. He is only pretending to be busy with the oar.
+m31: Er hat es gehört. Er tut nur so, als wäre er mit dem Ruder beschäftigt. | He heard you. He is only pretending to be busy with the oar.
 -> END
 @thanks
 rorrak: Rruh. | Rruh.
-m31: Das übersetze ich nicht. Es ist zu freundlich. | I shan't translate that. It's too kind.
+m31: Er sagt, du bist sein Freund. Das sagt er sonst nur zu Dax. | He says you are his friend. Usually he only says that to Dax.
 
 == m10.tamsin
-~: Sie hat ein Seil über der Schulter und eins um die Hüfte, für den Fall, dass ein Seil nicht reicht. | She has one rope over her shoulder and one round her waist, in case one rope isn't enough. <<does tamsin look@down>>
-tamsin: Ich häng oben ein und warte. Dreimal ziehen, dann hol ich dich. | I'll hook on at the top and wait. Tug three times and I'll pull you up.
-* Und wenn ich es vergesse? | And if I forget?
-* Dreimal. | Three times. -> three
-[c2.tamsin] tamsin: Dann bin ich trotzdem da. Einer von uns muss ja damit anfangen. | Then I'll be there anyway. One of us has to start.
-[!c2.tamsin] tamsin: Dann bin ich trotzdem da. Das hab ich von dir. | Then I'll be there anyway. I got that from you.
+~: Tamsin hat sich zwei Seile umgehängt. | Tamsin has slung two ropes over her shoulder. <<does tamsin look@down>>
+tamsin: Ich warte oben am Schacht. Wenn der Aufzug ausfällt, zieh dreimal am Seil. Dann hole ich dich hoch. | I'll be waiting at the top of the shaft. If the lift fails, tug the rope three times. Then I'll pull you up.
+* Und wenn ich nicht ziehen kann? | And if I can't tug it?
+* Dreimal. Verstanden. | Three times. Got it. -> three
+[c2.tamsin] tamsin: Dann komme ich runter und hole dich. Ich lasse niemanden mehr zurück. | Then I'll come down and get you. I'm not leaving anybody behind again.
+[!c2.tamsin] tamsin: Dann komme ich runter und hole dich. So wie du mich damals. | Then I'll come down and get you. The way you did for me.
 -> END
 @three
-tamsin: Nicht zweimal. Zweimal ist der Wind. | Not twice. Twice is the wind.
+tamsin: Genau. Bei zweimal denke ich, es ist der Wind. | Exactly. If it's only twice, I'll think it's the wind.
 
 == m10.hale
-[c2.hale.found] ~: Er hat einen Stock, den er nicht benutzt, und eine Decke, die er zusammengelegt hat. | He has a stick he isn't using and a blanket he has folded up. <<does hale present@down>>
-[!c2.hale.found] ~: Er hat den Mantel bis oben zugeknöpft. Er sieht aus wie jemand, der gleich eine Prüfung abnimmt. Oder ablegt. | He has buttoned his coat right up. He looks like a man about to give an exam. Or sit one. <<does hale straighten>>
+[c2.hale.found] ~: Hale stützt sich auf einen Stock. Unter dem Arm hat er eine Decke. | Hale is leaning on a stick. He has a blanket under his arm. <<does hale present@down>>
+[!c2.hale.found] ~: Hale hat den Mantel bis oben zugeknöpft. Er sieht aus, als hätte er nicht geschlafen. | Hale has buttoned his coat right up. He looks as if he hasn't slept. <<does hale straighten>>
 [!c2.taken.elin] -> here
-hale: Ich fahre bis zum Lift mit. Danach tue ich etwas, das ich nicht gut kann. | I'm coming as far as the lift. After that I'll do something I'm not good at.
-* Warten? | Waiting?
-* Ich bring sie mit. | I'll bring her back. -> bring
-hale: Jemandem vertrauen. | Trusting someone.
--> END
+hale: Ich fahre bis zum Aufzug mit. Weiter schaffe ich es nicht. Den Rest musst du für mich tun. | I'm coming as far as the lift. I can't make it any further. You'll have to do the rest for me.
+* Ich bringe dir Elin zurück. | I'll bring Elin back to you.
+* Du vertraust mir also? | So you trust me? -> bring
+hale: Ich weiß. | I know you will.
+-> last
 @bring
-hale: Ich weiß. | I know.
-~: Er meint es. Man sieht, was es ihn kostet. | He means it. You can see what it costs him. <<does hale still>>
-hale: Sie wird sagen, ihr sei nicht kalt. Glaub ihr nicht. | She'll say she isn't cold. Don't believe her.
+hale: Ja. Mehr als mir selbst. | Yes. More than I trust myself.
+~: Man sieht ihm an, wie schwer es ihm fällt, hier zu warten. | You can see how hard it is for him to wait here. <<does hale still>>
+@last
+hale: Sie wird behaupten, dass ihr nicht kalt ist. Glaub ihr nicht. | She'll claim that she isn't cold. Don't believe her.
 -> END
 @here
-hale: Elin hat mir verboten mitzufahren. Ich soll hier sitzen und zählen, wie lange du weg bist. | Elin has forbidden me to come. I'm to sit here and count how long you're gone.
-* Und? | And?
-* Kannst du das? | Can you do that?
-hale: Ich bin bei vier. | I'm at four.
-hale: Du bist noch gar nicht weg. Ich übe. | You haven't left yet. I'm practising.
+hale: Elin hat mir verboten mitzufahren. Sie sagt, ich habe mich genug in Gefahr gebracht. | Elin has forbidden me to come. She says I've put myself in enough danger.
+* Da hat sie recht. | She's right.
+* Pass gut auf sie auf. | Look after her.
+hale: Ja. Ich habe ihr versprochen, dass ich nicht mehr weggehe. | Yes. I've promised her that I won't go away again.
+hale: Diesmal halte ich mein Versprechen. | This time I'll keep my promise.
 
 == m10.elin
-~: Sie sitzt auf dem Sockel der Lampe und trägt drei Jacken. Keine davon gehört ihr. | She's sitting on the lamp's plinth, wearing three jackets. None of them is hers. <<does elin look@down>>
+~: Elin sitzt am Sockel der Lampe und trägt drei Jacken übereinander. | Elin is sitting at the foot of the lamp, wearing three jackets on top of each other. <<does elin look@down>>
 [c2.glove.back, !m10.glove] -> glove
 elin: Wie viele seid ihr, wenn ihr wiederkommt? | How many of you will there be when you come back?
 * Einer mehr. | One more.
 * Ich weiß es nicht. | I don't know. -> unknown
-elin: Zwei mehr. Die Frau auch. | Two more. The lady as well.
-~: Sie rechnet nach. Es stimmt. | She checks her sum. It's right. <<does elin tally>>
-elin: Dann stell ich schon mal Becher hin. | Then I'll start putting cups out.
+elin: Zwei mehr. Wenna kommt auch wieder mit. | Two more. Wenna's coming back too.
+~: Sie zählt an den Fingern nach. | She checks on her fingers. <<does elin tally>>
+elin: Ich stelle schon mal Becher hin. Für Kakao. | I'll start putting out cups. For cocoa.
 -> END
 @unknown
-elin: Dann stell ich alle hin. | Then I'll put them all out.
-* Alle? | All of them?
+elin: Dann stelle ich für alle einen Becher hin. | Then I'll put out a cup for everybody.
+* Für alle? | For everybody?
 * Gute Idee. | Good idea.
-elin: Neunundzwanzig. Sefa hat welche. | Twenty-nine. Sefa's got some.
+elin: Für alle Kinder aus dem Kaihaus. Das sind neunundzwanzig. Sefa leiht mir welche. | For all the children from the Quay House. That's twenty-nine. Sefa's lending me some.
 -> END
 @glove
-elin: Er hat einen Handschuh von mir. | He's got a glove of mine. <<mood elin low>>
-~: Sie hält dir etwas Kleines, Rotes hin. Den anderen. | She's holding out something small and red. The other one. <<does elin offer:glove>>
-elin: Einer nützt keinem was. Er soll sie zusammen haben. Aber nur geliehen. <<set m10.glove>> | One's no use to anybody. He should have both. But only borrowed.
-* Ich sag es ihm. | I'll tell him.
-* Und deine Hände? | And your hands? -> hands
-elin: Und er soll vor dem Schluss nicht aufhören. | And he's not to stop before the end.
+elin: Jorin hat einen Handschuh von mir. | Jorin has one of my gloves. <<mood elin low>>
+~: Sie hält dir den anderen hin. Er ist klein und rot. | She holds out the other one. It's small and red. <<does elin offer:glove>>
+elin: Einer allein ist blöd. Gib ihm den anderen auch. Aber nur geliehen! <<set m10.glove>> | One on its own is silly. Give him the other one too. But only as a loan!
+* Ich sage es ihm. | I'll tell him.
+* Und womit wärmst du deine Hände? | And how will you keep your hands warm? -> hands
+elin: Sag ihm, er kann ihn mir zurückgeben, wenn er nach Hause kommt. | Tell him he can give it back to me when he comes home.
 -> END
 @hands
-elin: Ich hab Taschen. | I've got pockets.
+elin: Ich habe Taschen. Und Papa. | I've got pockets. And Daddy.
 
 == m10.wenna
-~: Sie steht neben der Lampe, genau dort, wo einer stehen würde, der wartet. | She's standing by the lamp, exactly where someone would stand who was waiting.
-[c2.ilyra.forgive] wenna: Hier hat er gestanden. Ich will wissen, wie lang das ist. | This is where he stood. I want to know how long it is.
-[c2.ilyra.blame] wenna: Du musst nichts sagen. Ich steh hier nicht, um dir leidzutun. Ich steh hier, weil hier einer gestanden hat. | You needn't say anything. I'm not standing here to make you sorry for me. I'm standing here because somebody did.
-[c2.ilyra.silent] wenna: Auf der Treppe hast du nichts gesagt. Lass dir Zeit. Ich geh heute nirgends hin. | On the stairs you didn't say a word. Take your time. I'm not going anywhere today.
-~: Sie hat keinen Mantel an. | She isn't wearing a coat. <<does wenna cold>>
-* Soll ich ihm etwas ausrichten? | Shall I tell him anything?
-* Dir wird kalt. | You'll get cold. -> cold
+~: Wenna steht neben der Lampe am Kai. | Wenna is standing next to the lamp on the quay.
+[c2.ilyra.forgive] wenna: Genau hier hat Jorin auf mich gewartet. Heute warte ich auf ihn. | This is exactly where Jorin waited for me. Today I'm waiting for him.
+[c2.ilyra.blame] wenna: Du bist mir noch böse, und das ist in Ordnung. Ich warte hier auf Jorin. Diesmal gehe ich nicht weg. | You're still angry with me, and that's all right. I'm waiting here for Jorin. This time I'm not leaving.
+[c2.ilyra.silent] wenna: Du hast mir noch nicht gesagt, was du über mich denkst. Lass dir Zeit. Ich warte hier auf Jorin. | You still haven't told me what you think of me. Take your time. I'm waiting here for Jorin.
+~: Sie hat keinen Mantel an und zittert. | She isn't wearing a coat, and she's shivering. <<does wenna cold>>
+* Soll ich ihm etwas von dir ausrichten? | Shall I give him a message from you?
+* Du frierst. | You're freezing. -> cold
 * [!c2.lamp.lit] (Die Lampe anzünden.) | (Light the lamp.) -> lamp
-wenna: Nein. Sonst hört er mich, und nicht dich. | No. Or he'll hear me, and not you.
+wenna: Nein. Er hört eher auf dich als auf mich. | No. He's more likely to listen to you than to me.
 -> foot
 @cold
-wenna: Ja. | Yes.
+wenna: Er hat damals auch gefroren. | So was he, back then.
 -> foot
 @lamp
-~: Sie hat deine Hand, bevor der Funke fällt. | She has your hand before the spark falls. <<does wenna takehand>>
-wenna: Nicht jetzt. Jetzt wäre es ein Trick. | Not now. Now it would be a trick.
-wenna: Zünd sie an, wenn ihr wieder da seid. Dann ist es eine Lampe. | Light it when you're back. Then it's a lamp.
+~: Sie hält deine Hand fest. | She catches hold of your hand. <<does wenna takehand>>
+wenna: Noch nicht. Er soll nicht denken, dass wir ihn damit herlocken wollen. | Not yet. I don't want him to think we're trying to lure him here with it.
+wenna: Zünde sie an, wenn ihr zusammen zurückkommt. | Light it when the two of you come back together.
 @foot
-wenna: Links zuerst, kleines Licht. | Left foot first, little light.
+wenna: Bring ihn nach Hause, kleines Licht. | Bring him home, little light.
 
 == m10.mira
-[c2.fleet.wait] mira: Der Kommodore sieht um zwölf auf die Uhr. Ich stehe neben der Uhr. | At noon the Commodore looks at the clock. I'll be standing next to the clock.
-[c2.fleet.station] mira: Die Flotte hat geschossen, wie versprochen. Jetzt hört sie zu. Das kann sie besser, als ich dachte. | The fleet fired, as promised. Now it's listening. It's better at that than I thought.
-[c2.fleet.refuse] mira: Mittag bleibt Mittag. Ich habe noch einmal gefragt. Als Privatperson. | Noon is still noon. I asked again. As a private citizen.
-[c2.fleet.refuse] mira: Er wollte wissen, wie es mir geht. Ich glaube, das war ein Vielleicht. | He wanted to know how I was. I think that was a maybe.
-mira: Ich sollte schlafen. Das sagen alle. | I ought to sleep. Everybody says so.
-* Alle haben recht. | Everybody's right.
+[c2.fleet.wait] mira: Kommodore Vane wartet bis zwölf Uhr, wie versprochen. Ich bleibe am Funk und passe auf, dass er es nicht vergisst. | Commodore Vane will wait until noon, as he promised. I'm staying on the radio to make sure he doesn't forget.
+[c2.fleet.station] mira: Die Flotte hat geschossen, wie versprochen. Weiter greift sie nicht ein. Den Rest überlässt der Kommodore dir. | The fleet has fired, as promised. It won't do any more than that. The Commodore is leaving the rest to you.
+[c2.fleet.refuse] mira: Um zwölf Uhr schießt die Flotte auf den Graben. Ich habe den Kommodore noch einmal gebeten, es nicht zu tun. | At twelve the fleet will fire on the Trench. I've asked the Commodore once more not to do it.
+[c2.fleet.refuse] mira: Er hat nicht Nein gesagt. Er hat gesagt, er denkt darüber nach. | He didn't say no. He said he'd think about it.
+mira: Ich sollte schlafen. Das sagen mir alle. | I ought to sleep. Everybody keeps telling me so.
+* Sie haben recht. | They're right.
 * Bis zwölf bin ich zurück. | I'll be back by noon. -> back
-mira: Ich habe es versucht. Ich liege dann da und stehe. | I tried. I lie there, standing.
+mira: Ich habe es versucht. Es geht nicht, solange du da draußen bist. | I tried. I can't, not while you're out there.
 -> END
 @back
-mira: Das ist kein Befehl. Aber: ja. | That's not an order. But: yes.
+mira: Ich verlasse mich darauf. | I'm counting on it.
 
 == m10.bo
-bo: Sie zieht nach links, wenn sie müde wird. Dann red mit ihr. | She pulls to the left when she's tired. Talk to her then.
-* Mit dem Boot? | To the boat?
-* Und wenn uns da draußen etwas begegnet? | And if we meet something out there? -> meet
-bo: Mit wem denn sonst. | Who else.
+bo: Das Boot zieht nach links, wenn der Motor heiß wird. Dann red ihm gut zu. | She pulls to the left when the engine gets hot. Talk to her nicely then.
+* Dem Boot? | To the boat?
+* Und wenn uns da draußen etwas begegnet? | And what if we run into something out there? -> meet
+bo: Wem denn sonst? | Who else?
 -> END
 @meet
-bo: Motor aus, Mund zu. Es war vor uns da. | Engine off, mouth shut. It was here first.
+bo: Motor aus und ganz still sein. Die Tiefsänger tun keinem was. Sie mögen nur keinen Lärm. | Turn off the engine and keep very quiet. The deepsingers don't hurt anybody. They just don't like noise.
 
 == m10.oswin
-~: Er hält das Glockenseil, das keins mehr ist, nur noch ein Ende davon. | He's holding the bell rope, or what's left of it. <<does oswin look@hands>>
-oswin: Ich hab heute noch nicht geläutet. Zum Aufstehen läutet man, wenn es hell wird. | I haven't rung today. You ring for getting up when it gets light.
-* Dann warte noch einen Moment. | Then wait a little longer.
+~: Oswin hat ein Stück vom Glockenseil in der Hand. | Oswin is holding a piece of the bell rope. <<does oswin look@hands>>
+oswin: Ich läute jeden Morgen, wenn es hell wird. Heute wird es einfach nicht hell. | I ring the bell every morning when it gets light. Today it just won't get light.
+* Dann warte noch ein bisschen. | Then wait a little longer.
 * Läute trotzdem. | Ring it anyway. -> ring
 oswin: Was? | What?
-* WARTE NOCH! | WAIT A LITTLE!
+* WARTE NOCH EIN BISSCHEN! | WAIT A LITTLE LONGER!
 * (Nicken.) | (Nod.)
-oswin: Kein Grund zu schreien. | No need to shout.
+oswin: Du musst nicht schreien. Ich warte. | No need to shout. I'll wait.
 -> END
 @ring
-oswin: Trotzdem ist ein gutes Wort. | Anyway is a good word.
+oswin: Trotzdem? Das gefällt mir. | Anyway? I like that.
 
 == m10.oda
-oda: Ich habe heute Nacht keinen Namen geschnitzt. Das ist gegen die Gewohnheit. | I carved no name last night. That's against my habit.
-* Hattest du keinen? | Didn't you have one?
+oda: Ich habe heute Nacht keinen einzigen Namen geschnitzt. | I haven't carved a single name tonight.
+* Ist denn niemand gestorben? | Didn't anybody die?
 * Gut so. | Good.
-oda: Doch. Ich habe das Messer weggelegt. Wir warten einmal ab. | I did. I put the knife away. For once we'll wait and see.
+oda: Ich habe das Messer weggelegt. Für dich fange ich gar nicht erst an. Du kommst wieder. | I've put the knife away. I'm not even going to start on yours. You're coming back.
 
 == m10.pip
-~: Jemand rennt. Man hört es schon oben am Kai, und auf der Rampe wird es nicht langsamer. | Somebody's running. You can hear it from up on the quay, and it doesn't slow down on the slipway.
-pip: Warte! Da! Halt die mal! | Wait! Here! Hold this!
-~: Eine Muschel, groß wie zwei Fäuste, noch warm von seinen Händen. | A shell, as big as two fists, still warm from his hands. <<does pip offer:shell>>
-pip: Da ist die Stadt drin. Also, alle. Ich bin rumgegangen. | The town's in there. Everybody, I mean. I went round.
-[c2.oswin.dead] pip: Oswin auch. Von vorgestern. Er hustet. | Oswin too. From the day before yesterday. He's coughing.
-~: Er hält sie waagerecht, damit nichts herausläuft. | He's holding it level, so that nothing runs out. <<does pip cradle:shell>>
-* Was sagen sie? | What are they saying?
-* Und wozu? | What's it for? -> why
-pip: Nichts. Sie singen. Ganz furchtbar. | Nothing. They're singing. It's awful.
+~: Pip kommt den Kai heruntergerannt. | Pip comes running down the quay.
+pip: Warte! Nimm die mit! | Wait! Take this with you!
+~: Er gibt dir eine große Muschel. Solche Muscheln nehmen Stimmen auf. | He gives you a large shell. Shells like this one record voices. <<does pip offer:shell>>
+pip: Da singt die ganze Stadt drauf! Ich war bei allen! Es ist dein Lied! | The whole town's singing on it! I went to everybody! It's your song!
+[c2.oswin.dead] pip: Oswin ist auch drauf. Von vorgestern. Er hustet ein bisschen. | Oswin's on it too. From the day before yesterday. He's coughing a bit.
+~: Er hält sie sehr vorsichtig, mit beiden Händen. | He's holding it very carefully, with both hands. <<does pip cradle:shell>>
+* Wie klingt es? | How does it sound?
+* Wofür ist die? | What's it for? -> why
+pip: Ganz furchtbar! Keiner trifft den Ton! | Awful! Nobody can hold a tune!
 @why
-pip: Falls es da unten zu still ist. <<set m10.shell; sound voyage.sea_memory>> | In case it's too quiet down there.
-* Die kriegst du wieder. | You'll get it back.
+pip: Falls es dir da unten zu still wird. Dann bist du nicht allein. <<set m10.shell; sound voyage.sea_memory>> | In case it gets too quiet for you down there. Then you won't be alone.
+* Du bekommst sie wieder. | You'll get it back.
 * Danke, Pip. | Thanks, Pip.
-pip: Ist ja nur geliehen. | It's only borrowed.
+pip: Ist ja nur geliehen! | It's only a loan!
 
 # Straight to the boat, past the book.
 == m10.boat.first
-~: Am Bug steht mit Kreide: „Erst austragen. S.“ Sie hat gewusst, wer hier vorbeikommt, ohne oben anzuhalten. | Chalked on the bow: "Sign out first. S." She knew who'd come by here without stopping up there.
+~: Am Bug steht mit Kreide: „Erst bei mir abmelden! Sefa.“ | Chalked on the bow: "Sign out with me first! Sefa."
 
 == m10.boat
-~: Das Boot liegt auf dem Nebel wie auf Wasser. Weit draußen steht ein Licht in der Luft, wo keins sein sollte. | The boat lies on the fog as if on water. Far out there's a light in the air where there shouldn't be one.
+~: Das Boot schwimmt auf dem dichten Nebel wie auf Wasser. Weit draußen leuchtet es über dem Chor. | The boat floats on the thick fog as if it were water. Far out there's a glow above the Choir.
 * (Ablegen.) | (Cast off.) <<set tmp.m10.off>>
 * (Noch nicht.) | (Not yet.)
 
 # --- Over the fog.
-$m10.sea.1 = Zweites Boot, hinter dir. Rorrak rudert. Der Motor läuft auch. Er traut ihm nicht. | Second boat, behind you. Rorrak's rowing. The engine's running, too. He doesn't trust it.
-$m10.sea.2 = Hafen an Boot. Dreh dich nicht um. | Harbour to boat. Don't look back.
-$m10.sea.3 = Ach was. Dreh dich um. | Oh, go on. Look back.
-$m10.sea.many = Wir fahren nur zufällig in dieselbe Richtung. | We just happen to be going the same way.
-$m10.sea.few = Vier Boote. Mehr schwimmen nicht mehr. Vier sind vier. | Four boats. No more of them float. Four is four.
-$m10.sea.4 = {player}? Unter dir ist etwas. | {player}? There's something below you.
-$m10.sea.5 = Das ist nicht der Grund. | That's not the sea bed.
-$m10.sea.6 = Motor aus. Alle. | Engines off. All of you.
-$m10.sea.7 = ... Hat es uns gesehen? | ... Did it see us?
-$m10.sea.8 = Es sieht nicht. Es hört zu. | It doesn't see. It listens.
-$m10.sea.9 = Es schwimmt vor uns her. In dieselbe Richtung. | It's swimming ahead of us. The same way.
-$m10.sea.10 = Dann fährt es wohl auch zufällig dahin. | Then I suppose it just happens to be going there too.
-$m10.sea.land = Da ist der Mast vom Lift. Ab hier wird es leise. | There's the mast of the lift. It goes quiet from here on.
+$m10.sea.1 = Hier Kestrel. Wir sind im zweiten Boot direkt hinter dir. | Kestrel here. We're in the second boat, right behind you.
+$m10.sea.2 = Hier Dax, vom Kai. Sieh nicht zurück! | Dax here, from the quay. Don't look back!
+$m10.sea.3 = Ach was. Sieh doch zurück. | Oh, go on. Do look back.
+$m10.sea.many = Die halbe Stadt kommt mit. Wir lassen dich nicht allein fahren. | Half the town's coming along. We're not letting you go alone.
+$m10.sea.few = Wir sind nur vier Boote. Mehr haben die Nacht nicht überstanden. Aber wir kommen mit. | There are only four boats of us. No more survived the night. But we're coming with you.
+$m10.sea.4 = {player}? Unter deinem Boot bewegt sich etwas. | {player}? Something's moving under your boat.
+$m10.sea.5 = Etwas sehr Großes. | Something very big.
+$m10.sea.6 = Ein Tiefsänger! Motoren aus, alle! Und leise! | A deepsinger! Engines off, everybody! And quiet!
+$m10.sea.7 = ... Hat er uns gesehen? | ... Did it see us?
+$m10.sea.8 = Der sieht nicht. Der hört nur. | It can't see. It only hears.
+$m10.sea.9 = Er schwimmt vor uns her. Er will auch zum Chor. | It's swimming ahead of us. It wants to get to the Choir as well.
+$m10.sea.10 = Dann ruft der Chor also nicht nur dich. | So you're not the only one the Choir is calling.
+$m10.sea.land = Da vorne ist der Mast vom Aufzug. Wir sind da. | There's the mast of the lift up ahead. We're here.
 
 # --- Down.
-$m10.lift.kestrel = Zwei Stunden. Dann komm ich runter und vergess, wie ich heiße. | Two hours. Then I'm coming down there to forget my name.
-$m10.lift.tamsin = Dreimal ziehen. | Three tugs.
+$m10.lift.kestrel = Du hast zwei Stunden. Dann komme ich dich holen, egal, was der Chor mit mir macht. | You've got two hours. Then I'm coming to get you, whatever the Choir does to me.
+$m10.lift.tamsin = Denk dran: dreimal ziehen. | Remember: three tugs.
 $m10.lift.rorrak = Rrruh. | Rrruh.
-$m10.lift.hale = Sie heißt Elin. Falls ich es nachher nicht mehr weiß. | Her name is Elin. In case I don't know it later.
+$m10.lift.hale = Sag Elin, dass ich hier oben auf sie warte. | Tell Elin I'm waiting for her up here.
 
 == m10.trooper
-~: Er hat den Helm neben sich gelegt, sehr ordentlich, wie Schuhe vor einer Tür. | He has put his helmet down beside him, very neatly, like shoes outside a door. <<does trooper look@down>>
-trooper: Die Direktorin hat gesagt, wir sollen nach Hause gehen. | The Director told us to go home.
-* Dann geh. | Then go.
-* Wo ist das? | Where's that? -> where
-trooper: Ja. | Yes.
-~: Er bleibt sitzen. | He stays where he is. <<does trooper still>>
+~: Ein Soldat sitzt auf dem Boden. Seinen Helm hat er neben sich gelegt. | A trooper is sitting on the ground. He has put his helmet down beside him. <<does trooper look@down>>
+trooper: Direktorin Thorne hat gesagt, wir können nach Hause gehen. | Director Thorne told us we could go home.
+* Dann geh nach Hause. | Then go home.
+* Und wo ist das? | And where is that? -> where
+trooper: Ja. Das mache ich. | Yes. I'll do that.
+~: Er bleibt sitzen. Der Chor hat ihm die Erinnerung genommen. | He stays where he is. The Choir has taken his memory. <<does trooper still>>
 -> END
 @where
-trooper: Das versuche ich gerade. | I'm trying to.
+trooper: Ich weiß es nicht mehr. Der Chor singt, und ich vergesse alles. | I don't know any more. The Choir sings, and I forget everything.
 
-$m10.gate.shut = Tor ist zu. Die haben die halbe Wand draufgesprengt. | Gate's shut. They've brought half the wall down on it.
-$m10.mother.1 = Keiner bewegt sich. | Nobody move.
-$m10.mother.2 = Sie hat dich gehört. | She's heard you.
-$m10.mother.3 = Sie weiß noch, wer den Schritt zurück gemacht hat. | She remembers who took the step back.
-$m10.mother.4 = ... Das ist jetzt auch ein Tor. | ... Well, that's a gate too, now.
-$m10.gate.open = Das Tor steht offen. Das gefällt mir nicht. | The gate's open. I don't like that.
-$m10.gate.order = Hier ist Schluss. Anweisung der Direktorin. | This is as far as you go. Director's orders.
-$m10.gate.order2 = Die Direktorin hat uns hier hingestellt. Sie hat nicht gesagt, wogegen. | The director put us here. She never said against what.
-$m10.gate.rebels = Hier Flotte, Landetrupp. Man sagte uns, es gäbe hier einen Lift. | Fleet here, landing party. We were told there was a lift.
-$m10.gate.done = Geh. Wir räumen hier auf. | Go. We'll tidy up here.
-$m10.gate.alone = Rusk. Ich bin Rusk. Gut. Geh, solange ich das noch weiß. | Rusk. I'm Rusk. Good. Go, while I still know that.
+$m10.gate.shut = Das Tor ist zu. Sie haben die Felswand davor gesprengt. | The gate's shut. They've blown up the rock face in front of it.
+$m10.mother.1 = Die Klippenmutter! Keiner bewegt sich! | The Cliffmother! Nobody move!
+$m10.mother.2 = Sie hat dich bemerkt. | She's noticed you.
+$m10.mother.3 = Sie erkennt dich! Du hast sie damals verschont. | She recognises you! You spared her that time.
+$m10.mother.4 = ... Sie hat uns gerade ein neues Tor gemacht. | ... She's just made us a new gate.
+$m10.gate.open = Das Tor steht offen. Das sieht nach einer Falle aus. | The gate's open. It looks like a trap.
+$m10.gate.order = Halt! Die Direktorin lässt hier niemanden durch! | Halt! The Director isn't letting anybody through here!
+$m10.gate.order2 = Wir haben Befehl, das Tor zu halten. Warum, weiß ich nicht mehr. | We've got orders to hold the gate. I can't remember why.
+$m10.gate.rebels = Hier Landetrupp der Flotte. Der Kommodore hält Wort. Wir helfen dir am Tor! | Fleet landing party here. The Commodore keeps his word. We'll help you at the gate!
+$m10.gate.done = Geh weiter! Um den Rest kümmern wir uns. | Go on! We'll take care of the rest.
+$m10.gate.alone = Hier Rusk. Ich halte dir oben den Rücken frei. Geh, bevor ich wieder alles vergesse! | Rusk here. I'll cover you from up here. Go, before I forget everything again!
