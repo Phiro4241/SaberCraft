@@ -214,7 +214,7 @@ $m2.echo.5 = Dann flieg. Ins Salz. Sollen sie im Salz suchen. | Go, then. Into t
 
 == m2.after
 ~: Wenna steht in der Tür, mit dem Rücken zur Galerie. Sie hat sich nicht bewegt. | Wenna is standing in the doorway with her back to the gallery. She hasn't moved. <<does wenna still@away>>
-wenna: Hat sie sich umgedreht? | Did she turn round?
+wenna: Hat sie sich umgedreht? | Did she turn round? <<mood wenna sad>>
 * Nein. | No.
 * Ihr Gesicht habe ich nicht gesehen. | I didn't see her face. -> face
 wenna: Nein. Das hat sie nicht. | No. She didn't.
@@ -253,7 +253,7 @@ wenna: Nein. <<set m2.name>> | No.
 @tea
 wenna: Lüg nicht. | Don't lie.
 @basket
-wenna: Und sag Wenna zu mir, nicht Sie. Es zieht hier oben schon genug. | And call me Wenna. It's draughty enough up here.
+wenna: Und sag Wenna zu mir, nicht Sie. Es zieht hier oben schon genug. | And call me Wenna. It's draughty enough up here. <<mood wenna warm>>
 wenna: Vorn an der Kante hängt ein Korb. Der trägt dich hinunter. | There's a basket out at the edge. It'll carry you down.
 * Warum hast du mich damit nicht hochgezogen? | Why didn't you pull me up in it?
 * Es gibt einen Korb. | There's a basket. -> is

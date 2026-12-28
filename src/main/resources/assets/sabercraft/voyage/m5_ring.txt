@@ -32,7 +32,7 @@ jorin: Neun. Ja. Die zehnte stand schon hinter mir. | Nine. Yes. The tenth one w
 jorin: Nein. Das hab ich nur gesagt, damit du weitergehst. | No. I only said that to keep you walking.
 
 == m5.ring.sit
-jorin: Setz dich. Ich tu dir nichts. | Sit down. I won't hurt you.
+jorin: Setz dich. Ich tu dir nichts. | Sit down. I won't hurt you. <<mood jorin low>>
 * Heute nicht, meinst du. | Not today, you mean.
 * (Dich setzen.) | (Sit down.) -> sit
 * (Stehen bleiben.) | (Stay standing.) -> stand
@@ -87,7 +87,7 @@ jorin: Nein. Sie halten still, weil sie mich hören. Ich singe, weil ich mich so
 jorin: So ging das. | So that's how it went.
 
 == m5.ring.face
-jorin: Du erinnerst dich wirklich nicht. | You really don't remember.
+jorin: Du erinnerst dich wirklich nicht. | You really don't remember. <<mood jorin low>>
 * Nein. | No.
 * An deine Stimme. Ein bisschen. | Your voice. A little. -> voice
 * Hilf mir. | Help me. -> help
@@ -112,7 +112,7 @@ jorin: Nein. Du hast geschrien. Man musste dir die Finger einzeln aufmachen. | N
 @silent
 ~: Er nickt, als wäre das eine Antwort. Vielleicht ist es eine. | He nods as if that were an answer. Perhaps it is. <<does jorin nod>>
 @who
-jorin: Sie hat gesagt, sie kommt wieder, bevor die Lampe ausgeht. Und ich war groß. Groß sein heißt, dass man wartet. | She said she'd be back before the lamp went out. And I was big. Being big means you wait.
+jorin: Sie hat gesagt, sie kommt wieder, bevor die Lampe ausgeht. Und ich war groß. Groß sein heißt, dass man wartet. | She said she'd be back before the lamp went out. And I was big. Being big means you wait. <<mood jorin sad>>
 * Wer hat das gesagt? | Who said that?
 * Wie lange hast du gewartet? | How long did you wait? -> long
 jorin: Ihr Name gehört mir. Einen Rest darf ich behalten. | Her name is mine. I'm allowed to keep something.
@@ -137,7 +137,7 @@ jorin: Dann ist es still. | Then it's quiet.
 jorin: Das sagen Kinder immer, wenn man sie abends hereinruft. | That's what children always say when you call them in at night.
 
 == m5.ring.tea
-jorin: Von allein findet keiner hierher. Wer hat dir beigebracht, Steinen zuzuhören? | Nobody finds this place alone. Who taught you to listen to stones?
+jorin: Von allein findet keiner hierher. Wer hat dir beigebracht, Steinen zuzuhören? | Nobody finds this place alone. Who taught you to listen to stones? <<mood jorin low>>
 * Niemand. | Nobody. -> nobody
 * Eine alte Frau. | An old woman.
 * Das geht dich nichts an. | That's none of your business. -> none
@@ -156,7 +156,7 @@ jorin: Die Haare zu, die Worte spitz, der Tee eine Strafe. | Hair tied up, words
 * ... | ... -> alive
 jorin: Weil ich sie zuletzt gesehen habe. Und sie mich. | Because I was the last thing she saw.
 @alive
-jorin: Sie lebt also noch. Ich hatte das anders gemeldet. | So she's still alive. I'd reported otherwise.
+jorin: Sie lebt also noch. Ich hatte das anders gemeldet. | So she's still alive. I'd reported otherwise. <<mood jorin sad>>
 * Lass sie in Ruhe. | Leave her alone.
 * Wer ist sie? | Who is she? -> ask
 jorin: Das tu ich. Seit zwei Jahren. Du ahnst nicht, wie viel Ruhe. | I am. For two years now. You've no idea how alone.

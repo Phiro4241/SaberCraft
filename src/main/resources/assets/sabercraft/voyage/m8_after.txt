@@ -10,7 +10,7 @@ $m8.film.sefa = Zweck des Aufenthalts? | Purpose of your stay?
 
 == m8.jorin.elin
 ~: Er sieht sie an. Er braucht einen Moment, bis er begreift, dass sie eine Antwort will. | He looks at her. It takes him a moment to understand that she wants an answer. <<does jorin look@you>>
-jorin: Abholen. | Collection.
+jorin: Abholen. | Collection. <<mood jorin low>>
 sefa: Name? | Name?
 jorin: Steht schon drin. Zweiundzwanzig Jahre weiter vorn. | It's in there already. Twenty-two years further back.
 ~: Sefa blättert nicht. Sie weiß, welche Zeile. | Sefa doesn't turn the pages. She knows which line. <<does sefa read:book>>
@@ -44,7 +44,7 @@ jorin: Alle. | All of them.
 ~: Sie rechnet. Man kann sehen, was herauskommt. Sie rutscht vom Sockel. | She does the sum. You can see what it comes to. She slides down off the plinth. <<does elin tally>>
 * Elin. Nein. | Elin. No.
 * Ich hol dich. Hörst du? | I'm coming to get you. Do you hear? -> fetch
-elin: Neunhundertdreizehn ist mehr als eins. | Nine hundred and thirteen is more than one.
+elin: Neunhundertdreizehn ist mehr als eins. | Nine hundred and thirteen is more than one. <<mood elin sad>>
 -> home
 @fetch
 elin: Ich weiß. Ich zähl so lange. | I know. I'll count till then.
@@ -53,7 +53,7 @@ jorin: Ich bring sie nach Hause. | I'm bringing her home.
 
 == m8.jorin.wenna
 ~: Er sieht sie an. Er braucht einen Moment, bis er begreift, dass sie eine Antwort will. | He looks at her. It takes him a moment to understand that she wants an answer. <<does jorin look@you>>
-jorin: Abholen. | Collection.
+jorin: Abholen. | Collection. <<mood jorin low>>
 sefa: Name? | Name?
 jorin: Steht schon drin. Zweiundzwanzig Jahre weiter vorn. | It's in there already. Twenty-two years further back.
 [c2.lamp.lit] jorin: Drüben brennt eine. Ich bin zweimal stehen geblieben. | There's one burning, over there. I stopped twice.
@@ -77,12 +77,12 @@ jorin: Dich hab ich schon mal weggeschickt. Das mach ich nicht noch mal. Du komm
 wenna: Jorin. | Jorin.
 ~: Den Namen hat hier zweiundzwanzig Jahre lang keiner gesagt. Er atmet ein. Er atmet aus. Er vergisst das nächste Mal. | Nobody's said that name here for twenty-two years. He breathes in. He breathes out. He forgets the next one. <<does jorin sigh>>
 jorin: Du hast gesagt, bevor die Lampe ausgeht. | You said, before the lamp goes out.
-wenna: Ja. Ich bin spät dran. | Yes. I'm running late.
+wenna: Ja. Ich bin spät dran. | Yes. I'm running late. <<mood wenna sad>>
 ~: Sie geht zwei Schritte auf ihn zu. Sie weiß genau, wo er steht. | She takes two steps towards him. She knows exactly where he's standing. <<does wenna look@jorin>>
 jorin: Ich brauche eine, die singt. | I need somebody who sings.
 wenna: Und wer, glaubst du, hat es euch beigebracht? | And who do you suppose taught you?
 elin: Ich komm mit! | I'm coming, too!
-wenna: Du bleibst hier. Den Weg kenn ich. Es ist der einzige, den ich kenne. | You're staying here. I know the way. It's the only one I do know.
+wenna: Du bleibst hier. Den Weg kenn ich. Es ist der einzige, den ich kenne. | You're staying here. I know the way. It's the only one I do know. <<mood wenna warm>>
 * Du musst das nicht. | You don't have to do this.
 * Ich hol dich da raus. | I'll get you out of there. -> fetch
 wenna: Doch. Das ist ja das Angenehme daran. | I do, though. That's the restful part.

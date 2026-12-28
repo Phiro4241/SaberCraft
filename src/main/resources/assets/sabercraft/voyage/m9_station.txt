@@ -44,13 +44,13 @@ nurse: Hinten. Und mach die Tür leise zu. | At the back. And close the door qui
 oldpatient: Schön still hier, nicht? | Nice and quiet here, isn't it?
 * Ja. | Yes.
 * Zu still. | Too quiet. -> too
-oldpatient: Ich hatte immer das Meer im Kopf. Erst war es schön. Dann war es das Meer. | I always had the sea in my head. First it was lovely. Then it was the sea.
+oldpatient: Ich hatte immer das Meer im Kopf. Erst war es schön. Dann war es das Meer. | I always had the sea in my head. First it was lovely. Then it was the sea. <<mood oldpatient low>>
 * Fehlt es dir? | Do you miss it?
 * Schlaf gut. | Sleep well. -> END
 oldpatient: Was? | Miss what?
 -> END
 @too
-oldpatient: Das sagt meine Tochter auch. Glaub ich. Sie sagt, sie ist meine Tochter. | That's what my daughter says. I think. She says she's my daughter.
+oldpatient: Das sagt meine Tochter auch. Glaub ich. Sie sagt, sie ist meine Tochter. | That's what my daughter says. I think. She says she's my daughter. <<mood oldpatient sad>>
 
 == m9.bed.1
 ~: „Bett 1. Hat Regen gehört, bevor er kam. Schläft durch seit 41 Nächten.“ | "Bed 1. Heard rain before it came. Sleeping through for 41 nights."
@@ -68,7 +68,7 @@ oldpatient: Das sagt meine Tochter auch. Glaub ich. Sie sagt, sie ist meine Toch
 == m9.corin
 [m9.corin] -> again
 ~: Ein Mann um die dreißig, frisch gekämmt. Sein Zeigefinger schlägt auf das Bettgestell: vier, eins, fünf, vier, drei. Pause. Von vorn. | A man of about thirty, hair freshly combed. His index finger is tapping the bed frame: four, one, five, four, three. Pause. Again. <<does corin drum>>
-corin: Guten Morgen. Danke, mir geht es gut. | Good morning. Thank you, I'm fine.
+corin: Guten Morgen. Danke, mir geht es gut. | Good morning. Thank you, I'm fine. <<mood corin low>>
 * Corin? | Corin?
 * Was tippst du da? | What's that you're tapping?
 corin: Danke, mir geht es gut. | Thank you, I'm fine.
@@ -87,7 +87,7 @@ corin: Bett drei. | Bed three.
 * Du warst in Bett drei? | You were in bed three?
 * ... | ...
 corin: Nein. Du. | No. You were.
-corin: Du hast im Schlaf gezählt. Wir haben gewettet, wie weit du kommst. | You used to count in your sleep. We had bets on how far you'd get.
+corin: Du hast im Schlaf gezählt. Wir haben gewettet, wie weit du kommst. | You used to count in your sleep. We had bets on how far you'd get. <<mood corin warm>>
 * Wie weit bin ich gekommen? | How far did I get?
 * Wer ist wir? | Who's we? -> we
 corin: Neun. | Nine.
@@ -97,7 +97,7 @@ corin: Jorin hat immer auf zehn gesetzt. | Jorin always put his on ten.
 @last
 corin: Er spielt es falsch. Am Ende. Zwei, drei, vier. Sag ihm das. | He plays it wrong. The end. Two, three, four. Tell him.
 ~: Sein Gesicht geht wieder zu, sehr ordentlich. | His face closes again, very neatly. <<does corin look@front>>
-corin: Danke, mir geht es gut. <<set m9.corin.tap; set m9.corin>> | Thank you, I'm fine.
+corin: Danke, mir geht es gut. <<mood corin low; set m9.corin.tap; set m9.corin>> | Thank you, I'm fine.
 -> END
 @again
 ~: Der Finger schlägt weiter. Du hörst es noch auf dem Gang. | The finger keeps tapping. You can still hear it in the corridor. <<does corin drum>>
@@ -138,7 +138,7 @@ $m9.isa.6 = ... Dann bauen wir uns was. | ... Then we'll build something.
 hale: Guten Morgen. Danke, mir geht es ... | Good morning. Thank you, I'm ...
 * Hale. | Hale.
 * Corvan. | Corvan.
-hale: ... gut. | ... fine.
+hale: ... gut. | ... fine. <<mood hale sad>>
 * [m9.notes] Lieutenant! Meldung! | Lieutenant! Report! -> order
 * [m9.drawing] (Ihm die Zeichnung geben.) | (Give him the drawing.) -> drawing
 @order
@@ -157,7 +157,7 @@ hale: Sie hat mich danebengemalt. | She's drawn me beside them.
 * [!c2.taken.elin] Sie zählt die Bretter bis zum Schiff. | She's counting the planks to the ship. -> safe
 @taken
 ~: Er steht auf. Es dauert. Du hilfst nicht, weil er dich ansieht. | He gets up. It takes a while. You don't help, because of how he looks at you.
-hale: Dann sollten wir hier nicht so herumsitzen. <<set c2.hale.found>> | Then we oughtn't to be sitting around in here.
+hale: Dann sollten wir hier nicht so herumsitzen. <<mood hale plain; set c2.hale.found>> | Then we oughtn't to be sitting around in here.
 -> END
 @safe
 hale: Wie viele? | How many?
@@ -298,7 +298,7 @@ thorne: Sie sollen wissen, worüber wir reden. Drei Sekunden. Länger traue ich 
 $m9.count = Auch gut. Dann hören Sie nur hin. | That's all right too. Then just listen.
 
 == m9.after
-thorne: Da. | There.
+thorne: Da. | There. <<mood thorne low>>
 * Da war nichts. | There was nothing.
 * (Deine Hand zittert.) | (Your hand is shaking.) -> hand
 * Noch mal. | Again. -> again
@@ -332,7 +332,7 @@ thorne: Er glaubt, dass sie nach Hause kommen. Ich habe ihm nicht widersprochen.
 ~: Auf dem Tisch, neben der Zuckerdose, brennt ein kleines Licht. Es hat die ganze Zeit gebrannt. <<sound voyage.comm_in; music none; does thorne look@down>> | On the table, beside the sugar bowl, a small light is burning. It has been burning all along.
 jorin^: Nein. | No.
 ~: Sehr langsam legt sie den Löffel hin. | Very slowly she puts down the spoon. <<does thorne putdown:spoon>>
-thorne: Jorin. Seit wann? | Jorin. Since when?
+thorne: Jorin. Seit wann? | Jorin. Since when? <<mood thorne sad>>
 jorin^: Seit der ersten Tasse. | Since the first cup.
 jorin^: Sie haben gesagt: nach Hause. | You said: home.
 thorne: Es ist ein Zuhause. Das einzige, aus dem niemand mehr geholt wird. | It is a home. The only one nobody will ever be taken from again.

@@ -29,7 +29,7 @@ sefa: Fürs nächste Mal. | For next time.
 @many
 sefa: Vierzig pro Boot. Wenn sich alle dünn machen, sechsundvierzig. | Forty to a boat. If everybody breathes in, forty-six.
 ~: Sie rechnet nicht laut weiter. Es steht ihr im Gesicht. | She doesn't do the rest of the sum aloud. It's written on her face. <<does sefa look@down>>
-sefa: Wer nicht laufen kann, zuerst. Dann die Kleinsten. Der Rest steht am Kai und winkt, als wär's ein Ausflug. | Those who can't walk go first. Then the smallest. The rest stand on the quay and wave as if it were an outing.
+sefa: Wer nicht laufen kann, zuerst. Dann die Kleinsten. Der Rest steht am Kai und winkt, als wär's ein Ausflug. | Those who can't walk go first. Then the smallest. The rest stand on the quay and wave as if it were an outing. <<mood sefa low>>
 * Haben die Boote Namen? | Do the boats have names?
 * Und wenn der Zaun nicht aufgeht? | And if the fence doesn't open? -> fence
 sefa: Geduld. Trotzdem. Die ersten zwei hat mein Mann getauft. Die dritte ich. | Patience. Nevertheless. My husband named the first two. I named the third.

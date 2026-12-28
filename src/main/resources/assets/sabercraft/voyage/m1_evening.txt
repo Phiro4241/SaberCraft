@@ -54,7 +54,7 @@ marl: Der Teller ist noch halb voll. Ich nehme das persönlich. | That plate's s
 ~: Mira hat ein volles Glas vor sich und ein leeres daneben. Das leere hat sie verkehrt herum hingestellt. | Mira has a full glass in front of her and an empty one beside it. She has put the empty one upside down. <<does mira look@down>>
 * Kommt noch jemand? | Is somebody else coming?
 * (Hinsetzen.) | (Sit down.)
-mira: Alte Gewohnheit. Der Platz ist für die, die heute nicht dabei sind. | Old habit. It's for whoever isn't here tonight.
+mira: Alte Gewohnheit. Der Platz ist für die, die heute nicht dabei sind. | Old habit. It's for whoever isn't here tonight. <<mood mira low>>
 * Und wer fehlt heute? | And who's missing tonight?
 * Ein großer Tisch, für ein Glas. | Big table for one glass. -> table
 mira: Heute? Niemand. Das ist das Schöne an heute. | Tonight? Nobody. That's the nice thing about tonight.
@@ -298,7 +298,7 @@ mira: Noch nicht. <<set m1.mira.hid>> | Not yet.
 
 == m1.after.caro
 ~: Sie hält die gerissene Saite zwischen zwei Fingern und sieht hindurch, als wäre sie ein Fenster. | She holds the broken string between two fingers and looks through it as if it were a window. <<does caro peer:string>>
-caro: Zweimal hat die mir das Leben gerettet. Und dann reißt sie bei fünf Tönen. | Saved my life twice, that string. And then it snaps at five notes.
+caro: Zweimal hat die mir das Leben gerettet. Und dann reißt sie bei fünf Tönen. | Saved my life twice, that string. And then it snaps at five notes. <<mood caro sad>>
 * Kennst du sie? Die fünf Töne? | Do you know them? The five notes?
 * Tut mir leid wegen der Saite. | Sorry about the string. -> string
 caro: Ich bin erst seit elf Jahren hier. Mir sagt keiner was. | I've only been here eleven years. Nobody tells me anything.

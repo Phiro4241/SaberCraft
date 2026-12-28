@@ -27,7 +27,7 @@ $m10.awake.wenna = Da kommt jemand. Linker Fuß zuerst. | Someone's coming. Left
 [c2.taken.wenna] jorin: Da drüben. Zwei Jahre lang hab ich mir überlegt, was sie sagt, wenn ich sie hole. Sie hat gefragt, ob ich gegessen habe. | Over there. For two years I've wondered what she'd say when I came for her. She asked whether I'd eaten.
 -> plan
 @slept
-jorin: Seit zweiundzwanzig Jahren nicht. Aber gleich. | Not for twenty-two years. Any moment now, though.
+jorin: Seit zweiundzwanzig Jahren nicht. Aber gleich. | Not for twenty-two years. Any moment now, though. <<mood jorin low>>
 @plan
 jorin: Ich hab sie alle im Kopf. Fünfundzwanzig, die nicht wissen, wer sie sind. Eine, die zählt. Und dich. Wenn ich es allein singe, muss keiner von euch mit. | I've got them all in my head. Twenty-five who don't know who they are. One who counts. And you. If I sing it alone, none of you has to come along.
 * Und danach hört niemand mehr etwas. | And afterwards nobody hears anything.
@@ -63,7 +63,7 @@ jorin: Jetzt sind es wieder zwei. Sag ihr, ich hab sie nur geliehen. <<set c2.jo
 @corin
 jorin: Corin hat immer schon gepetzt. | Corin always was a telltale.
 ~: Dann erst kommt es bei ihm an. | Only then does it reach him.
-jorin: ... Corin spricht? | ... Corin's talking?
+jorin: ... Corin spricht? | ... Corin's talking? <<mood jorin sad>>
 ~: Etwas in seinem Gesicht geht auf und gleich wieder zu. <<set c2.jorin.corin; does jorin almost*1.8, still>> | Something in his face opens, and closes again at once.
 -> say2
 @back
@@ -148,7 +148,7 @@ $m10.fall.1 = Zähl noch mal durch. | Count them once more.
 
 == m10.edge
 ~: Die Platte, auf der er steht, sinkt. Nicht schnell. Er sieht hinunter, wie man auf eine Uhr sieht. | The plate he's standing on is sinking. Not fast. He looks down the way you'd look at a clock. <<does jorin look@down>>
-jorin: Zähl noch mal durch. Stimmt es? | Count them once more. Does it add up?
+jorin: Zähl noch mal durch. Stimmt es? | Count them once more. Does it add up? <<mood jorin low>>
 * Achtundzwanzig. | Twenty-eight.
 * Neunundzwanzig. | Twenty-nine. -> nine
 * ... | ... -> now
@@ -181,7 +181,7 @@ jorin: Die war mal so klein, dass ich Angst hatte, sie zu verlieren. | It used t
 -> END
 @his
 ~: Damit hat er nicht gerechnet. | He wasn't expecting that.
-jorin: Das hat mich noch nie jemand gelassen. | No one's ever let me do that.
+jorin: Das hat mich noch nie jemand gelassen. | No one's ever let me do that. <<mood jorin warm>>
 @hole
 ~: Hinter dir, im Kreis, knirscht der Stumpf des zerbrochenen Steins. Das Licht flackert dort, wo er fehlt. | Behind you in the ring the stump of the broken stone grinds. The light flickers where it's missing.
 jorin: Mit einem Loch hält das nicht, bis ihr oben seid. | With a hole in it, it won't hold until you're up there.

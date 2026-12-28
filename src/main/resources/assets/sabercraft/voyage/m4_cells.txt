@@ -38,7 +38,7 @@ wim: Brennt sie noch? | Is it still burning?
 
 == m4.jesk
 ~: Ein junger Mann in Uniformhosen. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They took the jacket. <<does jesk look@you>>
-jesk: Ich bleibe hier. | I'm staying here.
+jesk: Ich bleibe hier. | I'm staying here. <<mood jesk low>>
 * Warum sitzt du hier? | What are you in for?
 * Du bist einer von ihnen. | You're one of them.
 jesk: Ich hatte Nachtwache, vorn bei der Kleinen. Ich hab ihr die Tür aufgemacht. | I had night watch, down by the little one. I opened her door.
@@ -60,7 +60,7 @@ jesk: ... Jawohl. | ... At once. <<do m4.free.jesk>>
 -> END
 @sky
 ~: Er denkt nach. Es dauert ungefähr so lange. | He thinks about it. It takes about that long. <<does jesk think>>
-jesk: Da waren Sterne. Auf Osmara sieht man nie Sterne. | There were stars. You never see stars on Osmara. <<do m4.free.jesk>>
+jesk: Da waren Sterne. Auf Osmara sieht man nie Sterne. | There were stars. You never see stars on Osmara. <<mood jesk warm; do m4.free.jesk>>
 
 == m4.dockers
 till: Ich hab gesagt: links. | I said left.
@@ -76,7 +76,7 @@ till: Weil jemand nach links gezeigt hat. | Because somebody pointed left.
 
 == m4.pell
 [m4.pell.no] -> back
-pell: Mach die Tür zu, es zieht. | Shut the door, there's a draught.
+pell: Mach die Tür zu, es zieht. | Shut the door, there's a draught. <<mood pell low>>
 * Du bist frei. | You're free.
 * Hier ist offen. | It's open.
 pell: Um halb acht gibt es Suppe. | There's soup at half past seven.

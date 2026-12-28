@@ -169,7 +169,7 @@ elin: Dann stell ich alle hin. | Then I'll put them all out.
 elin: Neunundzwanzig. Sefa hat welche. | Twenty-nine. Sefa's got some.
 -> END
 @glove
-elin: Er hat einen Handschuh von mir. | He's got a glove of mine.
+elin: Er hat einen Handschuh von mir. | He's got a glove of mine. <<mood elin low>>
 ~: Sie hält dir etwas Kleines, Rotes hin. Den anderen. | She's holding out something small and red. The other one. <<does elin offer:glove>>
 elin: Einer nützt keinem was. Er soll sie zusammen haben. Aber nur geliehen. <<set m10.glove>> | One's no use to anybody. He should have both. But only borrowed.
 * Ich sag es ihm. | I'll tell him.

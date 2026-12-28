@@ -218,8 +218,8 @@ public final class Show {
 		return first.equals(part.thing) || both || !ONE.contains(first) ? part.thing : first + '+' + part.thing;
 	}
 
-	/** What fits into one hand and leaves the other one free. */
-	private static final java.util.Set<String> ONE = java.util.Set.of("mug", "cup", "glass", "bottle", "bread", "tool", "wrench", "hammer", "knife", "spoon", "flower", "cane", "torch", "lantern", "pipe", "datapad");
+	/** What fits into one hand, or hangs from the shoulder, and leaves the other one free. */
+	private static final java.util.Set<String> ONE = java.util.Set.of("mug", "cup", "glass", "bottle", "bread", "tool", "wrench", "hammer", "knife", "spoon", "flower", "cane", "torch", "lantern", "pipe", "datapad", "lute");
 
 	/** The act the figures show, null: what the actor does by itself. */
 	@Nullable String act() {

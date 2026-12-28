@@ -70,7 +70,7 @@ kesh: Rot sieht man lang. Ich hab ihr nachgewinkt, bis sie ein Punkt war. | You 
 [c2.mira.left] -> left
 [c2.fleet.wait] ~: Sie hat ein Blatt Papier in der Hand und hält es so, dass der Wind nicht herankommt. | She has a sheet of paper in her hand and is holding it so that the wind can't get at it. <<does mira read:paper>>
 [c2.fleet.station] ~: Sie sieht nach Osten. Da steigt noch nichts auf. | She's looking east. Nothing's rising there yet. <<does mira look@east>>
-mira: Er hat mich reden lassen. Vier Minuten. Früher waren es zwei. | He let me talk. For four minutes. It used to be two.
+mira: Er hat mich reden lassen. Vier Minuten. Früher waren es zwei. | He let me talk. For four minutes. It used to be two. <<mood mira sad>>
 * Hat er zugehört? | Did he listen?
 * Und jetzt? | And now? -> now
 mira: Er hat gefragt, ob die Eier jeden Morgen anbrennen. | He asked if the eggs get burnt every morning.
@@ -85,7 +85,7 @@ mira: Es war kein Wasser drin. | There was no water in it.
 * Soll ich sie holen? | Shall I fetch them?
 * Das hast du schön gesagt vorhin. | That was well said, earlier. -> said
 ~: Sie denkt wirklich darüber nach. | She gives it genuine thought. <<does mira think>>
-mira: Pip war schneller. Er verlangt Finderlohn. | Pip got there first. He wants a finder's fee.
+mira: Pip war schneller. Er verlangt Finderlohn. | Pip got there first. He wants a finder's fee. <<mood mira warm>>
 -> done
 @said
 mira: Ich hatte es nicht geübt. Vielleicht lag es daran. | I hadn't practised it. Perhaps that was why.

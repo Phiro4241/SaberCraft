@@ -51,14 +51,14 @@ bexa: Nein. | No.
 ~: Bexa faltet ein Tuch. Sie faltet es wieder auf. Sie faltet es noch einmal. Es ist ein sehr kleines Tuch, kaum größer als deine Hand. | Bexa folds a cloth. She unfolds it. She folds it again. It is a very small cloth, not much bigger than your hand. <<does bexa fold:cloth>>
 nilo: Bexa. | Bexa.
 ~: Es ist das erste Mal, dass er sie direkt anspricht. | It's the first time he has spoken to her directly. <<does nilo look@bexa>>
-bexa: Nie gehört, das Lied. Nie. | Never heard it, that song. Never.
+bexa: Nie gehört, das Lied. Nie. | Never heard it, that song. Never. <<mood bexa sad>>
 * Für wen war das Tuch? | Who was the cloth for? -> caught
 * Schönes Tuch. | It's a nice cloth.
 bexa: Das ist nicht zu verkaufen. <<set m2.ask.pasks>> | It isn't for sale.
 -> END
 @caught
 ~: Sie legt es in die unterste Kiste. Nilo stellt sich so hin, dass du sie nicht mehr sehen kannst. | She puts it in the bottom box. Nilo moves to where you can't see her any more. <<does bexa stow:cloth>>
-nilo: Wir haben dort drüben Brot ausgefahren, früher. Jeden Morgen. Ein ganzes Blech. Dann eines Morgens nicht mehr. | We used to deliver bread over there. Every morning. A whole tray. Then one morning we didn't.
+nilo: Wir haben dort drüben Brot ausgefahren, früher. Jeden Morgen. Ein ganzes Blech. Dann eines Morgens nicht mehr. | We used to deliver bread over there. Every morning. A whole tray. Then one morning we didn't. <<mood nilo low>>
 * Wo drüben? | Over where?
 nilo: Kauf eine Schraube oder geh. Bitte. <<set m2.ask.pasks; set m2.caught.pasks; resonance 1>> | Buy a bolt or go. Please.
 -> END
@@ -105,7 +105,7 @@ ansa: Also? | Well?
 ansa: Ich bin zugezogen. Vierzehn Jahre. Das heißt, in sechzig bin ich von hier. | I'm not local. Fourteen years. That means I'll be local in another sixty.
 ansa: Aber ich weiß, was sie im Fieber summen. Alle dasselbe. Docker, Fischer, einmal ein Leutnant. Ich habe beim ersten Mal gefragt. | But I know what they hum when they've got a fever. The same thing, all of them. Dockers, fishers, once a lieutenant. The first time, I asked.
 * Und? | And?
-ansa: Ich bekam eine Flasche Schnaps geschenkt und keine Antwort. Es war sehr guter Schnaps. | I was given a bottle of schnapps and no answer. It was very good schnapps.
+ansa: Ich bekam eine Flasche Schnaps geschenkt und keine Antwort. Es war sehr guter Schnaps. | I was given a bottle of schnapps and no answer. It was very good schnapps. <<mood ansa low>>
 ~: Sie notiert etwas. Dann streicht sie es durch. | She makes a note. Then she crosses it out. <<does ansa write>>
 ansa: Es ist ein Schlaflied. So viel höre ich. Man singt es nicht für sich. Man singt es für jemanden, der nicht schlafen will. <<set m2.ask.ansa; set met.ansa>> | It's a lullaby. I can hear that much. You don't sing it for yourself. You sing it for somebody who won't go to sleep.
 -> END

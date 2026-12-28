@@ -24,7 +24,7 @@ elin: Von innen. | From inside.
 -> wrong
 @along
 ~: Sie hört auf und sieht dich an. Ziemlich lange. | She stops and looks at you. For quite a while. <<does elin look@you>>
-elin: Du kannst es richtig. | You know it right.
+elin: Du kannst es richtig. | You know it right. <<mood elin low>>
 * Wieso richtig? | What do you mean, right?
 @wrong
 elin: Der Mann mit dem roten Licht singt es auch. Nur falsch. | The man with the red light sings it, too. Only wrong.
@@ -38,13 +38,13 @@ elin: Nein. Er stand vor der Tür und hat gesungen. Dann hat er aufgehört, vor 
 elin: Als ob noch einer kommt. | As if there's somebody still coming.
 ~: Eine Weile sagt keiner etwas. Es ist nicht unangenehm. | For a while nobody says anything. It isn't awkward. <<does elin look@up>>
 [c2.hale.left] -> father
-elin: Stirbt Papa? | Is Daddy dying?
+elin: Stirbt Papa? | Is Daddy dying? <<mood elin sad>>
 * Nein. | No.
 * Kestrel lässt ihn nicht. | Kestrel won't let him.
 elin: Gut. Er muss noch was reparieren. | Good. He's still got something to fix.
 -> tired
 @father
-elin: Kommt Papa nach? | Is Daddy coming later?
+elin: Kommt Papa nach? | Is Daddy coming later? <<mood elin sad>>
 * Ja. | Yes. -> yes
 * Ich weiß es nicht. | I don't know. -> unknown
 * (Nichts sagen.) | (Say nothing.)

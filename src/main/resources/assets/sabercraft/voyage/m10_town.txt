@@ -8,12 +8,12 @@
 ~: „Raus: Zweites Versprechen, 28 Kinder. Am Kai: 1.“ Dahinter ist Platz. | "Out: Second Promise, 28 children. On the quay: 1." After that there's a gap.
 [c2.jorin.home] -> home
 [c2.jorin.deep] -> deep
-sefa: Ich muss da etwas eintragen. Ich weiß nur nicht, was. | I have to enter something there. I just don't know what.
+sefa: Ich muss da etwas eintragen. Ich weiß nur nicht, was. | I have to enter something there. I just don't know what. <<mood sefa low>>
 * „Geblieben.“ | "Stayed." -> stayed
 * „Zurück.“ | "Returned." -> back
 * (Die Zeile offen lassen.) | (Leave the line open.) -> open
 @deep
-sefa: Ich muss da etwas eintragen. Ich weiß nur nicht, was. | I have to enter something there. I just don't know what.
+sefa: Ich muss da etwas eintragen. Ich weiß nur nicht, was. | I have to enter something there. I just don't know what. <<mood sefa low>>
 * „Zur See.“ | "At sea." -> sea
 * „Nicht zurück.“ | "Not returned." -> not
 * (Die Zeile offen lassen.) | (Leave the line open.) -> open
@@ -33,7 +33,7 @@ sefa: Da fehlt seit zweiundzwanzig Jahren ein Wort. Du hast ihn gebracht, also s
 @sea
 sefa: Zur See. | At sea.
 ~: Sie sieht hinaus auf das bisschen Wasser. | She looks out at what little water there is. <<does sefa look@past>>
-sefa: Das hab ich lange nicht mehr schreiben dürfen. <<set c2.book.sea>> | It's a long time since I've been able to write that.
+sefa: Das hab ich lange nicht mehr schreiben dürfen. <<mood sefa warm; set c2.book.sea>> | It's a long time since I've been able to write that.
 -> blot
 @not
 ~: Du schreibst es. Sie nickt. Sie hat das oft genug selbst schreiben müssen. <<set c2.book.not; does sefa nod>> | You write it. She nods. She has had to write it often enough herself.
@@ -47,7 +47,7 @@ sefa: Und jetzt du. Raus: eins. Rein ... | And now you. Out: one. In ...
 ~: Sie klappt das Buch zu. Du siehst zum ersten Mal den Einband. Er ist blau. <<set m10.book; does sefa shut:book>> | She closes the book. It's the first time you've seen the cover. It's blue.
 -> END
 @done
-sefa: Morgen fang ich ein neues an. Heute guck ich nur. | Tomorrow I'll start a new one. Today I'm just looking.
+sefa: Morgen fang ich ein neues an. Heute guck ich nur. | Tomorrow I'll start a new one. Today I'm just looking. <<mood sefa warm>>
 
 # --- The door frame.
 
@@ -163,8 +163,8 @@ elin: Ich hab einen eigenen. Der zählt extra. | I've got my own. It counts extr
 
 == m10.end.two
 ~: Zwischen ihnen ist eine Handbreit Platz. Vorhin waren es zwei. | There's a hand's breadth between them. Earlier it was two. <<does wenna look@jorin>>
-wenna: Er redet nicht. | He isn't talking.
-jorin: Sie auch nicht. | Neither is she.
+wenna: Er redet nicht. | He isn't talking. <<mood wenna warm>>
+jorin: Sie auch nicht. | Neither is she. <<mood jorin low>>
 * Soll ich gehen? | Shall I go?
 * [c2.ilyra.silent] Dein Tee ist furchtbar. | Your tea's terrible. -> tea
 * (Dich dazwischensetzen.) | (Sit down between them.) -> sit
@@ -181,7 +181,7 @@ jorin: Und die Fünfundzwanzig? | And the twenty-five?
 * Die fragen wir. | We'll go and ask them. -> ask
 jorin: Nicht holen. | Not get.
 ~: Er sucht das Wort eine Weile. | It takes him a while to find the word. <<does jorin almost*1.8, still>>
-jorin: Besuchen. | Visit.
+jorin: Besuchen. | Visit. <<mood jorin warm>>
 -> END
 @ask
 jorin: Ja. Das ist besser. Ich warte draußen. | Yes. That's better. I'll wait outside.

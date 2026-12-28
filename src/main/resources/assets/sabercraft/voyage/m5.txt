@@ -61,7 +61,7 @@ elin: Achtundzwanzig. Sie stehen im Kreis. Der da ist durchgestrichen, weil er k
 elin: Hab ich nicht. Ich hör's. Wo es dunkel klingt, mal ich dunkel. | I didn't. I hear it. Where it sounds dark I draw dark.
 -> middle
 @broken
-elin: Da fehlt ein Ton. Das Lied macht einen Schritt drüber, wie über eine Stufe. | There's a note missing. The song steps over it, like over a stair.
+elin: Da fehlt ein Ton. Das Lied macht einen Schritt drüber, wie über eine Stufe. | There's a note missing. The song steps over it, like over a stair. <<mood elin low>>
 @middle
 ~: In der Mitte sitzt jemand. Ganz klein. Ein einziger Strich in Rot. | In the middle someone is sitting. Very small. A single stroke of red. <<does elin present@down>>
 * Wer ist das? | Who is that?
@@ -80,7 +80,7 @@ elin: Ob ich wen kenne, der singt und es nicht merkt. | If I know anyone who sin
 elin: Und mir war kalt. Da hat er mir das gegeben. | And I was cold. So he gave me this.
 @glove
 ~: Ein Handschuh. Schwarzes Leder, am Daumen geflickt. Beide Hände von ihr passen hinein. | A glove. Black leather, mended at the thumb. Both her hands would fit in it. <<does elin present@down>>
-elin: Den musst du ihm zurückgeben. Er hat jetzt nur einen. <<item m5.glove>> | You have to give it back to him. He's only got one now.
+elin: Den musst du ihm zurückgeben. Er hat jetzt nur einen. <<mood elin warm; item m5.glove>> | You have to give it back to him. He's only got one now.
 * Wo ist dieser Kreis, Elin? | Where is this ring, Elin?
 * Ich weiß nicht, ob ich den treffen will. | I'm not sure I want to meet him. -> sure
 -> down
@@ -170,7 +170,7 @@ merrit: Salz, Tang und ein Haufen Leute, die besser aufgepasst hätten. | Salt, 
 ~: Dann siehst du ihn auf das Blatt in deiner Hand schauen. | Then you see him looking at the page in your hand. <<does merrit look@belt>>
 @drawing
 ~: Er lacht noch. Dann hört er damit auf, von den Augen abwärts. | He's still laughing. Then he stops, from the eyes down. <<does merrit laugh*1.8, still>>
-merrit: Kinder. Geht spielen. | Children. Off you go. <<do m5.play>>
+merrit: Kinder. Geht spielen. | Children. Off you go. <<mood merrit low; do m5.play>>
 ~: Sie gehen. Er wartet, bis auch die Katze weg ist. | They go. He waits until even the cat has left. <<does merrit look@away>>
 merrit: Wer hat das gemalt? | Who drew this?
 * Ein Mädchen. Sechs Jahre. | A girl. Six years old.
@@ -185,7 +185,7 @@ merrit: Nein. Dann hat ihnen einer den Mund zugehalten. | No. Then someone put a
 merrit: Ja. Ich hab es zweiundzwanzig Jahre als Märchen erzählt. Das war einfacher. | Yes. I've been telling it as one for twenty-two years. It was easier.
 @lift
 merrit: Der Salzlift am Rand läuft noch, wenn man ihn tritt. Unten wohnt Rusk. Taucher. Hat sich mit allen hier oben zerstritten, jetzt zankt er mit Krabben. | The salt lift on the rim still runs if you kick it. Rusk lives down there. Diver. Fell out with everyone up here, so now he quarrels with crabs.
-merrit: Und wenn dir da unten etwas vorsingt: nicht klatschen. Antworten. <<set m5.merrit>> | And if something down there sings to you: don't clap. Answer.
+merrit: Und wenn dir da unten etwas vorsingt: nicht klatschen. Antworten. <<mood merrit plain; set m5.merrit>> | And if something down there sings to you: don't clap. Answer.
 ~: Er schiebt dir die Zeichnung zurück. Mit zwei Fingern, als wäre sie heiß. | He pushes the drawing back to you. With two fingers, as if it were hot. <<does merrit slide:paper>>
 -> END
 @again

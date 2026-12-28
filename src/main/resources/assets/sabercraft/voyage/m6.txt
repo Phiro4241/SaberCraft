@@ -122,8 +122,8 @@ dax: Früher haben wir beim Essen über Treibstoff geredet. | We used to talk ab
 @cell
 <<act rorrak serve>>
 [!ch1.opt.prisoner, !c2.tamsin] -> below
-tamsin: Ich hab in so einer Zelle gelegen. Weißt du, worüber man da nachdenkt? Ob sich draußen jemand deinetwegen anschreit. | I've lain in one of those cells. Know what you think about in there? Whether anyone's outside shouting because of you.
-tamsin: Ich hätte viel dafür gegeben. | I'd have given a lot for that.
+tamsin: Ich hab in so einer Zelle gelegen. Weißt du, worüber man da nachdenkt? Ob sich draußen jemand deinetwegen anschreit. | I've lain in one of those cells. Know what you think about in there? Whether anyone's outside shouting because of you. <<mood tamsin low>>
+tamsin: Ich hätte viel dafür gegeben. | I'd have given a lot for that. <<mood tamsin sad>>
 ~: Das nimmt allen kurz die Luft. | That takes the wind out of everyone for a moment. <<does tamsin look@down>>
 @below
 dax: Und du? Du hast seit dem Lift drei Sätze gesagt. Ich weiß das, weil ein Kind mitzählt. | And you? You've said three sentences since the lift. I know because a child is keeping count.
@@ -189,7 +189,7 @@ $m6.m31.5 = Du warst zwei Stunden drin. Ich habe die Fenster gezählt. Viermal. 
 
 == m6.sefa
 ~: Sefa steht am Gitter zum Alten Kai. Im Schlafrock, den Schlüsselbund am Metallarm. | Sefa is standing at the gate to the Old Quay. In her dressing gown, the ring of keys on her metal arm.
-sefa: Da drüben brennt Licht. Im Kinderhaus. | There's a light on over there. In the Quay House.
+sefa: Da drüben brennt Licht. Im Kinderhaus. | There's a light on over there. In the Quay House. <<mood sefa low>>
 * Wer wohnt da? | Who lives there?
 * Und deshalb stehst du im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown
 sefa: Niemand. Seit zweiundzwanzig Jahren. Darum steh ich ja hier. | Nobody. Not for twenty-two years. That's why I'm standing here.
@@ -201,7 +201,7 @@ sefa: Ich steh jeden Abend hier. Sonst seh ich aber nichts. | I stand here every
 sefa: „Voss, Ilyra, mit Kindern. Raus.“ Und dahinter ist die Spalte leer. | "Voss, Ilyra, with children. Out." And after that the column is empty.
 * Die offene Zeile. | The open line.
 * Hast du sie gekannt? | Did you know her? -> knew
-sefa: Ich hab die Zahl geschrieben und gesagt: Beeilt euch. Seitdem beeil ich mich mit gar nichts mehr. | I wrote down the number and I said: hurry. I haven't hurried about anything since.
+sefa: Ich hab die Zahl geschrieben und gesagt: Beeilt euch. Seitdem beeil ich mich mit gar nichts mehr. | I wrote down the number and I said: hurry. I haven't hurried about anything since. <<mood sefa sad>>
 -> go
 @knew
 sefa: Sie hat mir jeden Winter Tee geschenkt. Er steht noch da. Man kann ihn nicht trinken. | Every winter she gave me tea. I've still got it. You can't drink it.

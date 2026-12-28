@@ -87,7 +87,7 @@ dax: Seit wann? | Since when?
 mira: Zwölf Uhr. Heute. Das sind noch sechs Stunden und ... | Twelve o'clock. Today. That's six hours and ...
 dax: Nicht bis wann. Seit wann. | I didn't ask until when. Since when.
 ~: Mira knöpft die Tasche auf. Das Papier ist weich vom vielen Falten. <<hold mira letter; does mira unbutton>> | Mira unbuttons the pocket. The paper has gone soft from being folded.
-mira: Seit dem ersten Tag. | Since day one.
+mira: Seit dem ersten Tag. | Since day one. <<mood mira sad>>
 dax: Du hattest das seit dem ersten Tag in der Tasche. | You've had that in your pocket since day one.
 ~: Er setzt sich und zieht den Stiefel an. Ganz langsam. Dax ist nie langsam, wenn er wütend ist. <<do m7.sits>> | He sits down and puts the boot on. Very slowly. Dax is never slow when he's angry.
 mira: Wenn wir Thorne rechtzeitig gefunden hätten, hätte es nie jemand lesen müssen. | If we'd found Thorne in time, nobody would ever have had to read it.
@@ -105,7 +105,7 @@ kestrel: Sagen wir, wie es ist. Da unten steht etwas, das einer ganzen Galaxis d
 kestrel: Es gibt Leute, die rechnen das in einer Minute aus. Ich hab's gerade getan. Es hat keine Minute gedauert. | There are people who can work that out in a minute. I just did. It didn't take a minute.
 dax: Ich schulde Marl vierhundert Credits. Soll ich hingehen und sagen, es hat sich erledigt? | I owe Marl four hundred credits. Shall I go over and tell him it's taken care of?
 ~: Elin steht im Gang, die Decke um die Schultern. Niemand weiß, wie lange schon. <<do m7.elin>> | Elin is standing in the corridor with the blanket round her shoulders. Nobody knows how long she's been there.
-elin: Wie viele wohnen hier? | How many people live here?
+elin: Wie viele wohnen hier? | How many people live here? <<mood elin low>>
 * Viele. | A lot.
 * Ich weiß es nicht. | I don't know. -> unknown
 * (Mira ansehen.) | (Look at Mira.) -> look
@@ -148,7 +148,7 @@ dax: Schön. Dann tragen wir es jetzt alle. Leichter wird es davon nicht. | Fine
 @none
 ~: Rorrak brummt. Es klingt nach Zustimmung oder nach Frühstück. <<set m7.side.none; does rorrak roar>> | Rorrak growls. It sounds like agreement, or breakfast.
 @plan
-mira: Ich kann mit ihm reden. Mit Vane. Er hört mir zu. Wenn er mich hört. | I can talk to him. To Vane. He listens to me. If he hears me.
+mira: Ich kann mit ihm reden. Mit Vane. Er hört mir zu. Wenn er mich hört. | I can talk to him. To Vane. He listens to me. If he hears me. <<mood mira plain>>
 kestrel: Tut er nicht. Alles, was von hier nach oben geht, läuft durch das Ohr. Imperiales Relais, hinter dem Zaun. Die fischen raus, was sie wollen, und lassen den Rest durch. <<act kestrel type>>
 | He doesn't. Everything that goes up from here runs through the Ear. Imperial relay, out past the fence. They fish out what they like and let the rest through.
 mira: Und was ist der Rest? | And what's the rest?
