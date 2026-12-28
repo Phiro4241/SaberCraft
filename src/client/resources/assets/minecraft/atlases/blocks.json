@@ -8,6 +8,14 @@
     {
       "type": "minecraft:single",
       "resource": "sabercraft:interior/atlas"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sabercraft:interior/tech"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sabercraft:interior/live"
     }
   ]
 }

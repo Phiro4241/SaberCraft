@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -87,6 +88,8 @@ public final class PlanetPreview {
 	private static final List<String> STANDS = new ArrayList<>();
 	private static BlockQuads quads;
 	private static BlockQuads.Texture atlas;
+	/** The sheets a prop's tiles are on (MeshBuilder#atlasU): the great one, the machines', one moment of the one that moves. */
+	private static final BlockQuads.Texture[] SHEETS = new BlockQuads.Texture[3];
 
 	private PlanetPreview() {
 	}
@@ -99,6 +102,10 @@ public final class PlanetPreview {
 		Path jar = Path.of(System.getProperty("preview.client"));
 		quads = new BlockQuads(jar, List.of(root.resolve("src/client/resources"), root.resolve("src/main/resources")));
 		atlas = quads.texture("sabercraft:interior/atlas");
+		SHEETS[0] = atlas;
+		BlockQuads.Texture tech = quads.texture("sabercraft:interior/tech");
+		SHEETS[1] = new BlockQuads.Texture("tech atlas", tech.w(), tech.h(), tech.argb(), true);
+		SHEETS[2] = moment(quads.texture("sabercraft:interior/live"), Integer.getInteger("sabercraft.preview.moment", 5));
 		int code = 0;
 
 		for (int i = 0; i < args.length; i++) {
@@ -278,6 +285,10 @@ public final class PlanetPreview {
 					} else {
 						com.phiro.sabercraft.client.voyage.craft.Hulls.write(java.nio.file.Path.of(args[i]));
 					}
+				}
+				case "--plan" -> {
+					int[] at = Arrays.stream(args[++i].split(",")).mapToInt(Integer::parseInt).toArray();
+					PlanetPlan.run(at[0], at[1], at[2], at[3], at[4]);
 				}
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
@@ -533,7 +544,7 @@ public final class PlanetPreview {
 	/** A model on a neutral floor, seen from its front right and its back left. */
 	private static void sheet(java.util.function.Consumer<MeshBuilder> model, String out) throws Exception {
 		List<BlockQuads.Quad> list = new ArrayList<>();
-		model.accept(new MeshBuilder(sink(list, 0.0, 0.0, 0.0, 0.0F)));
+		model.accept(new MeshBuilder(sink(list, 0.0, 0.0, 0.0, 0.0F)).sheets());
 		float[] lo = {1.0E9F, 1.0E9F, 1.0E9F};
 		float[] hi = {-1.0E9F, -1.0E9F, -1.0E9F};
 
@@ -612,6 +623,19 @@ public final class PlanetPreview {
 		return nx * nx * 0.6F + ny * ny * (ny > 0 ? 1.0F : 0.5F) + nz * nz * 0.8F;
 	}
 
+	/** One picture of the sheet that moves (four lie beside each other). */
+	private static BlockQuads.Texture moment(BlockQuads.Texture all, int i) {
+		int w = TechTiles.LIVE_ROW * 64;
+		int h = TechTiles.LIVE_ROWS * 64;
+		int[] argb = new int[w * h];
+
+		for (int y = 0; y < h; y++) {
+			System.arraycopy(all.argb(), (i / 4 * h + y) * all.w() + i % 4 * w, argb, y * w, w);
+		}
+
+		return new BlockQuads.Texture("live atlas", w, h, argb, true);
+	}
+
 	/** Collects a model's quads, moved and turned to a place. */
 	static MeshBuilder.Sink sink(List<BlockQuads.Quad> out, double x, double y, double z, float yaw) {
 		float cos = (float) Math.cos(Math.toRadians(yaw));
@@ -623,6 +647,7 @@ public final class PlanetPreview {
 			}
 
 			BlockQuads.Quad quad = new BlockQuads.Quad();
+			int sheet = Math.min(2, (int) (p[3] * 0.5F));
 
 			for (int i = 0; i < 4; i++) {
 				float px = p[i * 5];
@@ -630,11 +655,11 @@ public final class PlanetPreview {
 				quad.xyz[i * 3] = (float) (x + px * cos - pz * sin);
 				quad.xyz[i * 3 + 1] = (float) (y + p[i * 5 + 1]);
 				quad.xyz[i * 3 + 2] = (float) (z + px * sin + pz * cos);
-				quad.uv[i * 2] = p[i * 5 + 3];
+				quad.uv[i * 2] = p[i * 5 + 3] - sheet * 2;
 				quad.uv[i * 2 + 1] = p[i * 5 + 4];
 			}
 
-			quad.texture = atlas;
+			quad.texture = SHEETS[sheet];
 			quad.tint = colours[0];
 			quad.bright = lightMode == 1 || layer == MeshBuilder.Layer.GLOW || layer == MeshBuilder.Layer.HOLO || layer == MeshBuilder.Layer.LIGHT;
 			quad.cull = null;
@@ -866,7 +891,7 @@ public final class PlanetPreview {
 
 					List<BlockQuads.Quad> list = new ArrayList<>();
 
-					if (!PropModels.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop)) {
+					if (!PropModels.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())).sheets(), prop)) {
 						System.err.println("No model for prop " + prop.type().id);
 						continue;
 					}
@@ -905,7 +930,7 @@ public final class PlanetPreview {
 			}
 
 			List<List<BlockQuads.Quad>> variants = quads.of(s);
-			List<BlockQuads.Quad> list = variants.size() == 1 ? variants.getFirst() : variants.get((int) (Noise.hash(x, y, z, 5) * variants.size()));
+			List<BlockQuads.Quad> list = variants.size() == 1 ? variants.getFirst() : variants.get(BlockQuads.pick(s, variants.size(), x, y, z));
 
 			if (s.is(Blocks.SNOW) && y > 0 && this.cells[this.at(i, y - 1, k)] != null) {
 				OsmaraBlocks.Cube below = OsmaraBlocks.cubeOf(this.cells[this.at(i, y - 1, k)]);

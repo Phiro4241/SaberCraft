@@ -12,6 +12,9 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
+
 /**
  * Phase 15: builds the models of the interiors and hulls from shapes: textured rectangles and
  * polygons (split along the texture grid so the atlas tiles repeat), boxes, prisms, cylinders,
@@ -55,6 +58,8 @@ public final class MeshBuilder {
 
 	// The pen.
 	private int tile = InteriorAtlas.WHITE;
+	/** Phase 34: whether the sink knows the sheets of {@link TechTiles} (what is baked into the land does, what is drawn as an actor has only the great one). */
+	private boolean sheets;
 	private @Nullable Vector3f lightA;
 	private @Nullable Vector3f shine;
 	private @Nullable Vector3f lightB;
@@ -931,13 +936,65 @@ public final class MeshBuilder {
 		this.quads++;
 	}
 
-	/** Phase 34: where a place of a tile (0..1) is in the atlas. */
+	/** Phase 34: this builder's sink knows the tiles of {@link TechTiles}. */
+	public MeshBuilder sheets() {
+		this.sheets = true;
+		return this;
+	}
+
+	/** What comes nearest to a tile of the other sheets on the great one. */
+	private static int plain(int tile) {
+		if (tile < TechTiles.TECH) {
+			return tile;
+		}
+
+		if (tile >= TechTiles.LIVE) {
+			return tile == TechTiles.LAMPS ? CommonTiles.LAMP_WARM : CommonTiles.SCREEN;
+		}
+
+		return switch (tile) {
+			case TechTiles.SIGNS_A, TechTiles.SIGNS_B, TechTiles.SIGNS_C, TechTiles.STICKERS -> CommonTiles.SCRIPT;
+			case TechTiles.SPRAY_A, TechTiles.SPRAY_B, TechTiles.SPRAY_C, TechTiles.STROKE -> CommonTiles.STENCIL;
+			case TechTiles.GRAPHITE, TechTiles.GLASSY, TechTiles.PLATE_DARK, TechTiles.FLOOR_DUCT -> CommonTiles.IRON;
+			case TechTiles.CASING, TechTiles.HATCH, TechTiles.CARGO, TechTiles.PATCH -> CommonTiles.PAINT_PANEL;
+			case TechTiles.RIBBED, TechTiles.FINS, TechTiles.COIL, TechTiles.CERAMIC -> CommonTiles.CORRUGATED;
+			case TechTiles.GRILLE -> CommonTiles.LOUVRE;
+			case TechTiles.KEYS, TechTiles.BREAKERS -> CommonTiles.SWITCHES;
+			case TechTiles.MESH -> CommonTiles.NET;
+			case TechTiles.STRIPES -> CommonTiles.HAZARD;
+			case TechTiles.PLATE_LIT, TechTiles.LENS -> CommonTiles.LAMP_WARM;
+			case TechTiles.DIAL -> CommonTiles.GAUGES;
+			default -> CommonTiles.PAINT;
+		};
+	}
+
+	/** Phase 34: where a place of a tile (0..1) is in the atlas; for the tiles of {@link TechTiles} 2 more than its place on the first sheet, 4 on the second. */
 	public static float atlasU(int tile, float u) {
-		return (tile % InteriorAtlas.GRID + INSET + Mth.clamp(u, 0.0F, 1.0F) * (1.0F - 2.0F * INSET)) / InteriorAtlas.GRID;
+		float inside = INSET + Mth.clamp(u, 0.0F, 1.0F) * (1.0F - 2.0F * INSET);
+
+		if (tile >= TechTiles.LIVE) {
+			return 4.0F + ((tile - TechTiles.LIVE) % TechTiles.LIVE_ROW + inside) / TechTiles.LIVE_ROW;
+		}
+
+		if (tile >= TechTiles.TECH) {
+			return 2.0F + ((tile - TechTiles.TECH) % TechTiles.TECH_ROW + inside) / TechTiles.TECH_ROW;
+		}
+
+		return (tile % InteriorAtlas.GRID + inside) / InteriorAtlas.GRID;
 	}
 
 	public static float atlasV(int tile, float v) {
-		return (tile / InteriorAtlas.GRID + INSET + Mth.clamp(v, 0.0F, 1.0F) * (1.0F - 2.0F * INSET)) / InteriorAtlas.GRID;
+		float inside = INSET + Mth.clamp(v, 0.0F, 1.0F) * (1.0F - 2.0F * INSET);
+
+		if (tile >= TechTiles.LIVE) {
+			return ((tile - TechTiles.LIVE) / TechTiles.LIVE_ROW + inside) / TechTiles.LIVE_ROWS;
+		}
+
+		if (tile >= TechTiles.TECH) {
+			return ((tile - TechTiles.TECH) / TechTiles.TECH_ROW + inside) / TechTiles.TECH_ROW;
+		}
+
+		return (tile / InteriorAtlas.GRID + inside) / InteriorAtlas.GRID;
 	}
 
 	/** A quad with UVs in tile space (0..1). */
@@ -978,11 +1035,9 @@ public final class MeshBuilder {
 	private void emitOne(Vector3f[] p, float[] u, float[] v, Vector3f localNormal, boolean back) {
 		this.matrix.normal(this.normalMatrix);
 		Vector3f n = this.shine != null ? this.shine : this.normalMatrix.transform(new Vector3f(localNormal)).normalize();
-		int col = this.tile % InteriorAtlas.GRID;
-		int row = this.tile / InteriorAtlas.GRID;
-		float cell = 1.0F / InteriorAtlas.GRID;
 		Vector3f centre = new Vector3f();
 		int colour = this.colour;
+		int tile = this.sheets ? this.tile : plain(this.tile);
 
 		if (this.sun != null && !(this.space && this.layer != Layer.SOLID && this.layer != Layer.GLASS)) {
 			float light = this.sunAmbient + (this.sunMost - this.sunAmbient) * Math.max(0.0F, n.dot(this.sun));
@@ -995,10 +1050,8 @@ public final class MeshBuilder {
 			this.xyzuv[i * 5] = w.x;
 			this.xyzuv[i * 5 + 1] = w.y;
 			this.xyzuv[i * 5 + 2] = w.z;
-			float uu = Mth.clamp(u[i], 0.0F, 1.0F);
-			float vv = Mth.clamp(v[i], 0.0F, 1.0F);
-			this.xyzuv[i * 5 + 3] = (col + INSET + uu * (1.0F - 2.0F * INSET)) * cell;
-			this.xyzuv[i * 5 + 4] = (row + INSET + vv * (1.0F - 2.0F * INSET)) * cell;
+			this.xyzuv[i * 5 + 3] = atlasU(tile, u[i]);
+			this.xyzuv[i * 5 + 4] = atlasV(tile, v[i]);
 			Vector3f lightA = this.lightA;
 			Vector3f lightB = this.lightB;
 			this.colours[i] = lightA == null || lightB == null ? colour : Mesh.scale(colour, falloff(p[i], lightA, lightB, this.lightInner, this.lightRadius), false);
