@@ -68,7 +68,7 @@ public final class Passing {
 	/** Whether somebody stands in that point of a way. */
 	private static boolean taken(VoyageSession s, Actor a, Vec3 point, Vec3 end) {
 		for (Actor other : s.actors()) {
-			if (hinders(a, other) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other.pos(), WIDE, end)) {
+			if (hinders(a, other) && !goal(other, end) && other.moved < 0.004F && Math.abs(other.y - point.y) < 1.3 && Math.hypot(other.x - point.x, other.z - point.z) < room(other.pos(), WIDE, end)) {
 				return true;
 			}
 		}
@@ -96,6 +96,11 @@ public final class Passing {
 		return along < -0.4 || along > 0.6;
 	}
 
+	/** Whether that is a thing one goes to: the stool one is to sit on is not gone round. */
+	private static boolean goal(Actor other, Vec3 end) {
+		return !Room.body(other) && Math.hypot(end.x - other.x, end.z - other.z) < 0.45;
+	}
+
 	/** How far one stays away from them: less, where one is to stand nearer to them than that. */
 	private static double room(Vec3 other, double wide, Vec3 end) {
 		return Math.min(wide, Math.max(0.3, Math.hypot(end.x - other.x, end.z - other.z) - 0.02));
@@ -120,7 +125,7 @@ public final class Passing {
 		}
 
 		for (Actor other : s.actors()) {
-			if (!hinders(a, other)) {
+			if (!hinders(a, other) || goal(other, end)) {
 				continue;
 			}
 

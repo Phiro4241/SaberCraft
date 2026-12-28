@@ -84,6 +84,8 @@ public final class StageRun {
 	private final Map<String, String> found;
 	private final Map<String, Integer> times;
 	private final Set<String> poses;
+	/** Two of the town who were in each other in a film, and when to look again. */
+	private final Map<String, Integer> passing = new HashMap<>();
 	private final Map<String, Integer> since = new HashMap<>();
 	private final Map<Integer, Vec3> were = new HashMap<>();
 	private String title = "";
@@ -234,7 +236,7 @@ public final class StageRun {
 	}
 
 	/** The stages out of which films come that do not have their name (by how the film's name begins). */
-	private static final Map<String, String> OUT_OF = Map.of("m8.goes", "m8.comes", "m10.down", "m10.down", "m10.rise", "m10.tide", "m10.hush", "m10.hunter", "m10.shell", "m10.hush", "m10.fall", "m10.last", "m10.deep", "m10.edge");
+	private static final Map<String, String> OUT_OF = Map.of("m8.goes", "m8.comes", "m10.down", "m10.down", "m10.rise", "m10.tide", "m10.hush", "m10.hunter", "m10.shell", "m10.hush", "m10.fall", "m10.last", "m10.deep", "m10.edge", "m10.home", "m10.edge", "m10.quay", "m10.edge");
 
 	/** In which course a film can be seen that is not to be seen in all: who has a part in it is there. */
 	private static final Map<String, Integer> IN = Map.of("m10.down", 2);
@@ -517,6 +519,8 @@ public final class StageRun {
 					if (in == 1 || in == half || in == seen.to - seen.from - 1) {
 						this.looks(film.film.id + " shot " + is, true, seen.eyes || seen.without);
 					}
+
+					this.again(film.film.id + " shot " + is);
 				}
 			} else {
 				shot = -1;
@@ -580,6 +584,25 @@ public final class StageRun {
 		});
 	}
 
+	/** Two of the town who were in each other in a picture of a film a moment ago: whether they still are. */
+	private void again(String film) {
+		if (this.passing.isEmpty() || this.passing.values().stream().noneMatch(at -> at <= this.s.time())) {
+			return;
+		}
+
+		Map<String, String> now = Stands.look(this.s, RADIUS, true);
+
+		for (Map.Entry<String, Integer> entry : Map.copyOf(this.passing).entrySet()) {
+			if (entry.getValue() <= this.s.time()) {
+				this.passing.remove(entry.getKey());
+
+				if (entry.getValue() == this.s.time() && now.containsKey(entry.getKey())) {
+					this.note(film + " " + entry.getKey(), film + ": " + now.get(entry.getKey()), this.s.time());
+				}
+			}
+		}
+	}
+
 	private void looks(String film, boolean once, boolean without) {
 		VoyageSession s = this.s;
 		Map<String, String> now = Stands.look(s, RADIUS, once);
@@ -593,6 +616,12 @@ public final class StageRun {
 		}
 
 		for (Map.Entry<String, String> entry : now.entrySet()) {
+			// (Two of the town who pass each other behind it all: once more a moment later.)
+			if (once && entry.getKey().startsWith("two ") && !entry.getValue().contains(", of ")) {
+				this.passing.putIfAbsent(entry.getKey(), s.time() + 7);
+				continue;
+			}
+
 			// (What is over within a third of a second is a step in passing; a picture of a film is a picture.)
 			if (this.since.merge(entry.getKey(), 1, Integer::sum) == (once ? 1 : 3)) {
 				this.note(film + " " + entry.getKey(), (film.isEmpty() ? "" : film + ": ") + entry.getValue(), s.time());

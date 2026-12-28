@@ -327,7 +327,7 @@ public final class VoyagePlay {
 				for (Vec3 next : way) {
 					// (Who stands in that very place is walked round, as anybody would.)
 					boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
-					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), taken ? 1.45 : 0.3, true);
+					this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), number(words, point ? 4 : 2, 20.0), taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
 				}
 
 				Vec3 now = this.compute(VoyageSession::pos);

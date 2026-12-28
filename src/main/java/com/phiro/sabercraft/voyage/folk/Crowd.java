@@ -609,7 +609,8 @@ public final class Crowd {
 		double most = Math.max(0.06, l.moved * 1.35 + 0.012);
 
 		if (d > 6.0) {
-			most = d;
+			// (Left behind: they run, where one can see it.)
+			most = near && d < 24.0 && (Sight.seen(s, a.pos()) || Sight.seen(s, new Vec3(x, floor, z))) ? Math.max(most, 0.3) : d;
 		}
 
 		// (Quite up to their own place, or two stand in each other half.)

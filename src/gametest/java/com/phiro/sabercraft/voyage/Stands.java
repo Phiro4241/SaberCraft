@@ -53,9 +53,15 @@ public final class Stands {
 
 					// (Whoever is close on purpose holds a hand, or an arm round somebody.)
 					double far = Math.hypot(a.x - b.x, a.z - b.z);
+
+					// (Two of the town who go past each other may brush sleeves.)
+					if (far > 0.5 && a.quest.isEmpty() && b.quest.isEmpty() && !(rests(a) && rests(b))) {
+						continue;
+					}
+
 					boolean stand = !close(a, b) && s.film == null && a.brain == null && b.brain == null && a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND && rests(a) && rests(b);
 
-					if (clash.deep() > (close(a, b) ? 0.22F : DEEP) || stand && far < Room.apart(a, b) - 0.02 && Math.abs(a.y - b.y) < 1.2) {
+					if (clash.deep() > (close(a, b) ? 0.22F : DEEP) || stand && far < Math.min(0.7, Room.apart(a, b)) - 0.02 && Math.abs(a.y - b.y) < 1.2) {
 						now.put("two " + a.key + " " + b.key, String.format(Locale.ROOT, "TWO IN ONE PLACE (%s %.2f, %.2f apart): ", clash.what(), clash.deep(), Math.hypot(a.x - b.x, a.z - b.z)) + tell(a) + " | " + tell(b));
 					}
 				}
@@ -98,7 +104,7 @@ public final class Stands {
 	}
 
 	private static boolean rests(Actor a) {
-		return !a.walking() && a.moved < 0.01F && a.driven < 0.01F;
+		return !a.walking() && a.moved < 0.01F && a.driven < 0.01F && !(a.quest.isEmpty() && a.between);
 	}
 
 	private static boolean close(Actor a, Actor b) {
@@ -133,6 +139,9 @@ public final class Stands {
 			double wide = 0.2;
 			double top = Room.top(s, a.place, new AABB(at.x - wide, at.y - 1.5, at.z - wide, at.x + wide, at.y + 0.6, at.z + wide), ship ? at.y + 0.05 : Double.MAX_VALUE);
 
+			// (Whoever is led by the hand goes up a step, and is between two for a tick.)
+			boolean strides = a.moved + a.driven > 0.02F;
+
 			// (What moves carries them: a lift, a crate.)
 			if (Double.isNaN(top) || top < at.y - 0.13) {
 				for (Actor other : s.actors()) {
@@ -141,13 +150,14 @@ public final class Stands {
 					}
 				}
 
-				return Double.isNaN(top) ? "OVER NOTHING" : String.format(Locale.ROOT, "HANGS %.2f IN THE AIR", at.y - top);
+				return Double.isNaN(top) ? "OVER NOTHING" : strides && top > at.y - 0.55 ? null : String.format(Locale.ROOT, "HANGS %.2f IN THE AIR", at.y - top);
 			}
 
-			// (Beside a step: a heel may be over it.)
-			double under = top > at.y + 0.13 && top < at.y + 0.55 ? Room.top(s, a.place, new AABB(at.x - 0.08, at.y - 1.5, at.z - 0.08, at.x + 0.08, at.y + 0.6, at.z + 0.08), ship ? at.y + 0.05 : Double.MAX_VALUE) : top;
+			// (Beside a step: a heel may be over it, and whoever fights there has half a foot on it.)
+			double heel = a.brain == null ? 0.08 : 0.005;
+			double under = top > at.y + 0.13 && top < at.y + 0.55 ? Room.top(s, a.place, new AABB(at.x - heel, at.y - 1.5, at.z - heel, at.x + heel, at.y + 0.6, at.z + heel), ship ? at.y + 0.05 : Double.MAX_VALUE) : top;
 
-			if (under > at.y + 0.13) {
+			if (under > at.y + 0.13 && !(strides && under < at.y + 0.55)) {
 				return String.format(Locale.ROOT, "SUNK %.2f INTO THE GROUND", top - at.y);
 			}
 

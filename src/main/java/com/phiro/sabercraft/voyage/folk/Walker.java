@@ -257,6 +257,8 @@ public final class Walker {
 				}
 			}
 		}
+
+		a.between = this.phase == Phase.RISES || this.phase == Phase.SETTLES;
 	}
 
 	/** Whether that is the same place, be the ground there a little lower or higher than the map tells ({@link #stand}). */

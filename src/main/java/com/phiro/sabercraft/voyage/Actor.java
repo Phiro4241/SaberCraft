@@ -106,6 +106,8 @@ public final class Actor {
 	public float moved;
 	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
 	public float driven;
+	/** Just sitting down or getting up: on its way between a seat and the floor before it. */
+	public boolean between;
 	/** What it does for a moment on top of what it is doing (the gestures a conversation tells of), or null. */
 	@Nullable Show show;
 	private float arriveYaw = Float.NaN;
@@ -488,7 +490,8 @@ public final class Actor {
 			double length = Math.max(1.0E-4, Math.hypot(dx, dz));
 			double ahead = ((stand.x - this.x) * dx + (stand.z - this.z) * dz) / length;
 
-			if (stand.distanceToSqr(this.x, this.y, this.z) < 1.0 && ahead > 0.1) {
+			// (With a barrow or a crate before one, a hand farther off.)
+			if (stand.distanceToSqr(this.x, this.y, this.z) < (Room.elbows(this) ? 1.5 : 1.0) && ahead > 0.1) {
 				this.blocked++;
 				this.moved = 0.0F;
 				return;

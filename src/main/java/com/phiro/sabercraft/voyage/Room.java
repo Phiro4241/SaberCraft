@@ -152,7 +152,8 @@ public final class Room {
 			this.cut = s.time() + 2;
 		}
 
-		if (moved || !s.ways(s.place()).loaded(s.pos().x, s.pos().z)) {
+		// (In a film the player is moved about while one sees something else.)
+		if (moved && (this.shot() == null || this.shot().eyes) || !s.ways(s.place()).loaded(s.pos().x, s.pos().z)) {
 			this.cut = s.time() + 2;
 		}
 
@@ -167,7 +168,9 @@ public final class Room {
 				this.comes(a, before);
 			}
 
-			now.put(a.id, new Was(a.place, a.pos(), a.yaw, a.hidden, a.pose, a.walking()));
+			// (Whoever is just sitting down is not there yet.)
+			boolean walks = a.walking() || a.quest.isEmpty() && a.between;
+			now.put(a.id, new Was(a.place, a.pos(), a.yaw, a.hidden, a.pose, walks));
 
 			if (!body(a) || !s.on(a.place) || a.distance(s.pos()) > NEAR) {
 				continue;
@@ -181,7 +184,7 @@ public final class Room {
 
 			people.add(a);
 
-			if (a.walking() || a.pose == Actor.Pose.RIDE) {
+			if (walks || a.pose == Actor.Pose.RIDE) {
 				continue;
 			}
 
@@ -196,9 +199,9 @@ public final class Room {
 				rests.add(a);
 			} else if (put || before.at.distanceTo(a.pos()) > (a.moved + a.driven > 0.01F || before.walks ? JUMP : 0.15)) {
 				fresh.add(a);
-			} else if (before.pose != a.pose && (up(before.pose) != up(a.pose) || a.pose == Actor.Pose.SIT)) {
+			} else if (before.pose != a.pose && (up(before.pose) != up(a.pose) || a.pose == Actor.Pose.SIT) || before.walks && !up(a.pose)) {
 				(up(a.pose) ? rises : fresh).add(a);
-			} else if (before.walks || blind || s.time() % 10 == a.id % 10) {
+			} else if (before.walks || blind || s.film != null || s.time() % 10 == a.id % 10) {
 				rests.add(a);
 			}
 		}
@@ -248,6 +251,11 @@ public final class Room {
 		}
 
 		this.steps(people);
+	}
+
+	/** Whether somebody of the town is on the move without a way of their own: beside whoever leads them, or up from a chair. */
+	private static boolean goes(Actor a) {
+		return a.quest.isEmpty() && a.brain == null && (a.between || a.driven > 0.01F);
 	}
 
 	/** Whether that takes up the room of somebody on their feet. */
@@ -626,7 +634,7 @@ public final class Room {
 		}
 
 		for (Actor a : people) {
-			if (a.walking() || !this.meets(a)) {
+			if (a.walking() || goes(a) || !this.meets(a)) {
 				continue;
 			}
 
@@ -669,7 +677,7 @@ public final class Room {
 
 	/** Somebody who has come to rest (or has long been there) stands in somebody: a step aside. */
 	private void rests(Actor a, List<Actor> people) {
-		if (this.steps.containsKey(a) || weight(a) >= 5) {
+		if (this.steps.containsKey(a) || weight(a) >= 5 || goes(a)) {
 			return;
 		}
 
@@ -701,7 +709,14 @@ public final class Room {
 
 			if (to != null) {
 				this.tells("CAME INTO SOMETHING", to.y - a.y, a);
-				this.steps.put(a, new Step(a, to, null, Integer.MAX_VALUE));
+
+				if (this.hops(a)) {
+					a.x = to.x;
+					a.y = to.y;
+					a.z = to.z;
+				} else {
+					this.steps.put(a, new Step(a, to, null, Integer.MAX_VALUE));
+				}
 			}
 
 			return;
@@ -710,7 +725,7 @@ public final class Room {
 		for (Actor other : people) {
 			if (other != a && !other.walking() && clash(a, other) && (weight(other) > weight(a) || weight(other) == weight(a) && other.id < a.id || other.brain != null)) {
 				// (Before anybody sees it, if they do not come from somewhere just now.)
-				if (this.unseen() && a.moved + a.driven < 0.01F) {
+				if (this.hops(a)) {
 					this.moves(a, other, "", people);
 					return;
 				}
@@ -726,6 +741,11 @@ public final class Room {
 				return;
 			}
 		}
+	}
+
+	/** Whether they may stand somewhere else at once: nobody sees it, and they do not come from somewhere just now (at the cut to a film nobody asks where from). */
+	private boolean hops(Actor a) {
+		return this.unseen() && a.driven < 0.01F && (a.moved < 0.01F || this.s.film != null);
 	}
 
 	/** Two who fight side by side drift apart until neither has an arm in the other. */
@@ -907,7 +927,7 @@ public final class Room {
 		}
 
 		Vec3 me = this.s.pos();
-		return this.s.film == null && !this.absent() && this.s.on(a.place) && !a.close.contains("") && Math.abs(me.y - end.y) < 1.3 && Math.hypot(me.x - end.x, me.z - end.z) < 0.7;
+		return this.s.film == null && !this.absent() && this.s.on(a.place) && !a.close.contains("") && Math.abs(me.y - end.y) < 1.3 && Math.hypot(me.x - end.x, me.z - end.z) < 0.9;
 	}
 
 	/** A free place near the end of somebody's way, or null. */
@@ -1044,9 +1064,13 @@ public final class Room {
 			if (deep(mine, discs(other, other.pos(), other.pose)) > (a == null || apart(a, other) < 0.6 || !up(other.pose) ? -0.04 : -this.air) && (!other.walking() || other.track() != null) || goal != null && deep(mine, discs(other, goal, Actor.Pose.STAND)) > 0.0) {
 				return no(2);
 			}
+
+			if (a != null && !other.walking() && Math.hypot(x - other.x, z - other.z) < apart(a, other) && Math.abs(y - other.y) < 1.2) {
+				return no(2);
+			}
 		}
 
-		if (a != null && s.on(place) && !this.absent() && deep(mine, me(s.pos())) > -0.12) {
+		if (a != null && s.on(place) && !this.absent() && (deep(mine, me(s.pos())) > -0.12 || a.quest.isEmpty() && Math.hypot(x - s.pos().x, z - s.pos().z) < 0.92 && Math.abs(y - s.pos().y) < 1.2)) {
 			return no(3);
 		}
 
@@ -1121,6 +1145,13 @@ public final class Room {
 	/** What somebody does with their elbows out. */
 	private static final java.util.Set<String> ELBOWS = java.util.Set.of("cower", "carry", "push", "haul", "stretch");
 
+	static boolean elbows(Actor a) {
+		return ELBOWS.contains(a.act);
+	}
+
+	/** Acts with a hand out to the side now and then: those of the town keep clear of it. */
+	private static final java.util.Set<String> HANDS = java.util.Set.of("talk", "shrug", "wave", "point", "cheer", "clap", "count", "salute");
+
 	/** So far apart two who stand about are at the least (in a film they may stand closer, shoulder to shoulder). */
 	static double apart(Actor a, Actor b) {
 		if (!up(a.pose) || !up(b.pose)) {
@@ -1132,7 +1163,16 @@ public final class Room {
 			return a.quest.isEmpty() && b.quest.isEmpty() ? 0.88 : 0.0;
 		}
 
-		return Math.min(a.height * a.scale, b.height * b.scale) < 1.4 ? 0.52 : ELBOWS.contains(a.act) && ELBOWS.contains(b.act) ? 1.05 : ELBOWS.contains(a.act) || ELBOWS.contains(b.act) ? 0.95 : 0.7;
+		if (Math.min(a.height * a.scale, b.height * b.scale) < 1.4) {
+			// (Whoever crouches down has their head where a child's is.)
+			return a.quest.isEmpty() && b.quest.isEmpty() && (a.act.equals("cower") || b.act.equals("cower")) ? 0.95 : 0.52;
+		}
+
+		if (ELBOWS.contains(a.act) || ELBOWS.contains(b.act)) {
+			return ELBOWS.contains(a.act) && ELBOWS.contains(b.act) ? 1.05 : 0.95;
+		}
+
+		return !a.quest.isEmpty() || !b.quest.isEmpty() ? 0.7 : HANDS.contains(a.act) || HANDS.contains(b.act) ? 0.9 : 0.76;
 	}
 
 	/** Whether somebody is where the player is. */
@@ -1144,7 +1184,7 @@ public final class Room {
 		}
 
 		// (Who only lives here gives them an arm's length; whoever belongs to the scene may stand shoulder to shoulder with them.)
-		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < (ELBOWS.contains(a.act) ? 0.95 : 0.8) && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
+		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < (ELBOWS.contains(a.act) ? 0.95 : 0.88) && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
 	}
 
 	private static Disc[] me(Vec3 at) {
