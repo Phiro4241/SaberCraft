@@ -113,7 +113,7 @@ import com.phiro.sabercraft.voyage.Where;
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
  * blocks                               every kind of block of the planet used and struck: nothing may change (but doors)
- * answers 40 [30]                      goes to everybody within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
+ * answers 40 [30 [droids]]             goes to everybody (or every droid) within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
  * audit                                fails if two people were in one place, somebody hung in the air or stood in a wall so far (see {@link VoyageAudit})
  * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
  * small on                             a small window (pictures stay as large): more ticks a second
@@ -751,7 +751,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "blocks" -> SaberCraft.LOGGER.info("PLAY blocks: {}", this.<String>compute(VoyageAudit::blocks));
-			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0));
+			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0), words.length > 3 && words[3].equals("droids"));
 			case "audit" -> {
 				List<String> found = VoyageAudit.found();
 
@@ -1733,13 +1733,13 @@ public final class VoyagePlay {
 	}
 
 	/** Whom the hint offers to speak to has to answer, whoever is not offered has nothing to say. */
-	private void answers(double radius, int most) {
+	private void answers(double radius, int most, boolean droids) {
 		int offered = 0;
 		int silent = 0;
 		List<String> wrong = new ArrayList<>();
 		Where home = this.compute(s -> new Where(s.place(), s.pos(), 0.0F));
 
-		for (String key : this.<List<String>>compute(s -> VoyageAudit.speakers(s, radius))) {
+		for (String key : this.<List<String>>compute(s -> VoyageAudit.speakers(s, radius).stream().filter(x -> !droids || com.phiro.sabercraft.voyage.Folk.droid(s.actor(x).look)).toList())) {
 			if (offered + silent >= most) {
 				break;
 			}

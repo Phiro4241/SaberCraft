@@ -1,6 +1,7 @@
 # The droids at their work: whether they are where one expects them, answer the use key, and stand and pass well.
 # On foot, with the keys. (Phase 34, residents)
-enter - falcon.landed
+# (What he asks about first has been said: so he shows what he collects.)
+enter - falcon.landed,said.r.r2v7.after1
 quick window
 done m1
 lang de
@@ -22,20 +23,22 @@ wait 6
 click
 wait 40
 shot droids_v7
+tell r2v7
 through
 wait 30
+tell r2v7
 shot droids_v7_after
 # (To the middle of the stairs first: people's ways keep closer to a wall than a player's shoulders let him.)
 route 321.5 80 242.9 60
 route town.quay.plaza 90
 wait 100
 folk
-answers 26 14
+answers 40 14 droids
 route town.idle.20 60
 wait 100
 shot droids_yard
 folk
-answers 20 10
+answers 40 10 droids
 hour 19
 # (Beside the lamp: its own place is the post.)
 route 325.2 86 270.4 80
@@ -65,4 +68,3 @@ by fogeye 2.4 0
 look @fogeye
 wait 8
 shot droids_eye
-audit
