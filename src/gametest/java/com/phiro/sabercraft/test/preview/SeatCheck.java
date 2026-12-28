@@ -238,6 +238,18 @@ final class SeatCheck {
 			}
 		}
 
+		if (one.pose == Actor.Pose.STAND && com.phiro.sabercraft.voyage.Ways.door(map.at((int) Math.floor(at.x), (int) Math.floor(at.y + 0.1), (int) Math.floor(at.z)))) {
+			worst.put("IN A DOORWAY", 1.0F);
+		}
+
+		if (one.pose == Actor.Pose.STAND) {
+			for (OsmaraMap.Mark mark : map.marks("")) {
+				if (mark.name().endsWith(".seat") && Math.abs(mark.y() - at.y) < 1.2 && Math.hypot(mark.x() - at.x, mark.z() - at.z) < 0.66) {
+					worst.put(String.format(Locale.ROOT, "ON THE KNEES of whoever sits on %s, %.2f", mark.name(), Math.hypot(mark.x() - at.x, mark.z() - at.z)), 1.0F);
+				}
+			}
+		}
+
 		if (!worst.isEmpty()) {
 			StringBuilder words = new StringBuilder();
 

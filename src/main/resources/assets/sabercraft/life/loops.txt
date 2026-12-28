@@ -131,7 +131,7 @@ town.house4.shop+0.4,0.6 tinker:tool+think 70-120 | town.house4.in listen+think 
 = potter man:3 7-19 w1.4
 town.house8.wheel.seat tinker+hum 80-140 | town.house8.table.seat drink:mug+think 40-60 | town.house8.door sweep:broom+stretch 20-36
 = sisters old:12+old:15 9-19 w1.5
-town.house5.door+0.8,1 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
+@294.4,86,260.3,180 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
 = mother3 woman:11 6-21 w1.5
 @252.9,99,222.2,-120 cook:ladle+polish:plate 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+0.6,2.6 sweep:broom+wave+lookout 24-44
 = tag child+child+child 8.5-12,14-18.6 w2.2
@@ -180,7 +180,7 @@ town.cantina.stage+1.9,2.6 dance+laugh 40-70 | @294.2,84,276.4,150 drink:mug+tal
 = cantina.block man:42 18.5-23 w0.8
 town.cantina.gallery.seat drink:mug+think+point 90-150
 = cantina.serve woman:21 11-14.5,17-23.6 w2
-town.cantina.bar+0,4.85,180 pour:jug+think 8-14 | town.cantina.table1.seat+0.7,1.1,150 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
+town.cantina.bar+0,4.85,180 pour:jug+think 8-14 | @289.2,84,278.3,125 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
 
 # --- The Empire --------------------------------------------------------------------------------------------------------------------------------
 

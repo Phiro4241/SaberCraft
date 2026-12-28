@@ -356,7 +356,7 @@
 = elin [done:m4, !c2.taken.elin / done:m9] home:falcon:hold.table speed:1.5
 0 falcon:couch.1 sleep 200-300
 7 falcon:hold.table write:drawing+hum 80-130 | falcon:hold.north count+hum 20-35
-9.5 [!done:m8 / done:m9] town.medic.desk+1.2,0.4 write:drawing+count 50-80 | town.medic.in count+hum 20-30 | town.medic.bed1+-0.7,0.2 think+hum 40-60 ?c2.hale.saved
+9.5 [!done:m8 / done:m9] @285.4,87,224.7,-90 write:drawing+count 50-80 | town.medic.in count+hum 20-30 | town.medic.bed1+-0.7,0.2 think+hum 40-60 ?c2.hale.saved
 12.8 [!done:m8 / done:m9] town.quay.bench.seat eat:bread+count 40-60
 14 [!done:m8 / done:m9] town.slip.pip+-1,0.3 count:shell+hum 40-60 | town.quay lookout+count+hum 30-50 | town.slip.top count+laugh 20-35
 18 falcon:hold.table write:drawing+hum 80-130 | falcon:hold.west think+hum 30-40
