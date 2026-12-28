@@ -2,12 +2,10 @@ package com.phiro.sabercraft.client.voyage.figure;
 
 import java.util.Map;
 
-import com.phiro.sabercraft.client.interior.CrewActors;
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.InteriorScene;
 import com.phiro.sabercraft.client.interior.tiles.Folk2Tiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
-import com.phiro.sabercraft.client.voyage.ActorModels;
 
 /**
  * Phase 34: the droids of the second chapter that go on legs: the loaders of the docks and small
@@ -23,8 +21,8 @@ final class Droids {
 	}
 
 	static void init() {
-		ActorModels.add("r2v7", (b, a, detail) -> CrewActors.astromech(b));
-		ActorModels.add("m31", (b, a, detail) -> CrewActors.mouse(b));
+		Machine.add("r2v7", Astromech::new);
+		Machine.add("m31", Scribe::new);
 		Hover.init();
 	}
 

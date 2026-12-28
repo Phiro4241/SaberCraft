@@ -27,6 +27,7 @@ final class Tailor {
 	static final int SIDES = FRONT | BACK | LEFT | RIGHT;
 
 	final Build b;
+	private final float[] restX = new float[Rig.COUNT];
 	private final float[] restY = new float[Rig.COUNT];
 	private final float[] restZ = new float[Rig.COUNT];
 
@@ -86,8 +87,15 @@ final class Tailor {
 	}
 
 	private void rest(int bone, float y, float z) {
+		this.rest(bone, 0.0F, y, z);
+	}
+
+	/** Where a bone begins in the space its pieces are written in. */
+	Tailor rest(int bone, float x, float y, float z) {
+		this.restX[bone] = x;
 		this.restY[bone] = y;
 		this.restZ[bone] = z;
+		return this;
 	}
 
 	// --- The needle --------------------------------------------------------------------------------------
@@ -276,7 +284,7 @@ final class Tailor {
 
 	private void corner(int at, int bone, float x, float y, float z) {
 		this.bones[at] = (byte) bone;
-		this.places[at * 3] = x;
+		this.places[at * 3] = x - this.restX[bone];
 		this.places[at * 3 + 1] = y - this.restY[bone];
 		this.places[at * 3 + 2] = z - this.restZ[bone];
 	}
@@ -572,16 +580,71 @@ final class Tailor {
 
 		for (int i = from * 4; i < this.count * 4; i++) {
 			int bone = this.bones[i];
-			double[] p = {this.places[i * 3] - x, this.places[i * 3 + 1] + this.restY[bone] - y, this.places[i * 3 + 2] + this.restZ[bone] - z};
+			double[] p = {this.places[i * 3] + this.restX[bone] - x, this.places[i * 3 + 1] + this.restY[bone] - y, this.places[i * 3 + 2] + this.restZ[bone] - z};
 			int a = (axis + 1) % 3;
 			int b = (axis + 2) % 3;
 			double pa = p[a] * c - p[b] * s;
 			double pb = p[a] * s + p[b] * c;
 			p[a] = pa;
 			p[b] = pb;
-			this.places[i * 3] = (float) (p[0] + x);
+			this.places[i * 3] = (float) (p[0] + x) - this.restX[bone];
 			this.places[i * 3 + 1] = (float) (p[1] + y) - this.restY[bone];
 			this.places[i * 3 + 2] = (float) (p[2] + z) - this.restZ[bone];
+		}
+
+		return this;
+	}
+
+	/** Takes the first {@code n} quads made since {@code from} away again. */
+	Tailor drop(int from, int n) {
+		int left = this.count - from - n;
+		System.arraycopy(this.bones, (from + n) * 4, this.bones, from * 4, left * 4);
+		System.arraycopy(this.places, (from + n) * 12, this.places, from * 12, left * 12);
+		System.arraycopy(this.uvs, (from + n) * 8, this.uvs, from * 8, left * 8);
+		System.arraycopy(this.colours, (from + n) * 4, this.colours, from * 4, left * 4);
+		System.arraycopy(this.layers, from + n, this.layers, from, left);
+		System.arraycopy(this.brights, from + n, this.brights, from, left);
+		System.arraycopy(this.anims, from + n, this.anims, from, left);
+		System.arraycopy(this.shown, from + n, this.shown, from, left);
+		System.arraycopy(this.masks, from + n, this.masks, from, left);
+		this.count -= n;
+		return this;
+	}
+
+	/** Turns the quads made since {@code from} inside out: one sees them from the other side. */
+	Tailor flip(int from) {
+		for (int q = from; q < this.count; q++) {
+			swap(this.bones, q * 4, q * 4 + 3);
+			swap(this.bones, q * 4 + 1, q * 4 + 2);
+			swap(this.places, q * 12, q * 12 + 9, 3);
+			swap(this.places, q * 12 + 3, q * 12 + 6, 3);
+			swap(this.uvs, q * 8, q * 8 + 6, 2);
+			swap(this.uvs, q * 8 + 2, q * 8 + 4, 2);
+		}
+
+		return this;
+	}
+
+	private static void swap(byte[] in, int a, int b) {
+		byte one = in[a];
+		in[a] = in[b];
+		in[b] = one;
+	}
+
+	private static void swap(float[] in, int a, int b, int n) {
+		for (int i = 0; i < n; i++) {
+			float one = in[a + i];
+			in[a + i] = in[b + i];
+			in[b + i] = one;
+		}
+	}
+
+	/** Moves everything made since {@code from} quads. */
+	Tailor move(int from, double x, double y, double z) {
+		for (int i = from * 4; i < this.count * 4; i++) {
+			this.places[i * 3] += (float) x;
+			this.places[i * 3 + 1] += (float) y;
+			this.places[i * 3 + 2] += (float) z;
 		}
 
 		return this;
