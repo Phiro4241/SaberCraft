@@ -155,7 +155,7 @@ public final class Wards {
 					Dusk.opened(s, 7, 8);
 					Dusk.follow(s, false);
 					people(s);
-					Dusk.staff(s, "lab", "scientist:15", "dusk.lab.desk", "type");
+					Dusk.staff(s, "lab", "scientist:15", "dusk.lab.desk", "type").pose(Actor.Pose.SIT);
 					s.after(20, () -> Dusk.say(s, "corin"));
 					s.spot("m9.file", Where.of("dusk.archive.desk").at().add(0.0, 1.0, -0.8)).text("m9.file");
 					s.spot("m9.tapes", new Vec3(648.6, 141.4, 24.6)).text("m9.tapes");

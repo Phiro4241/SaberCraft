@@ -213,20 +213,20 @@ public final class Morning {
 
 		// The foot of the slip: a boat that wants to stand upright, and somebody with wet feet.
 		Quay.boat(s, "m10.boat.dry", new Vec3(345.6, 66.0, 288.0), -90.0F);
-		put(s, "bo", 342.4, 66.0, 289.8, -110.0F, "laugh");
+		put(s, "bo", 342.4, 65.5, 289.8, -110.0F, "laugh");
 
 		if (s.has("c2.stroud.free")) {
-			put(s, "stroud", 345.8, 66.0, 289.75, 180.0F, "push").hold("");
+			put(s, "stroud", 345.8, 65.5, 289.75, 180.0F, "push").hold("");
 		}
 
 		Vec3 wet = wet(s, new Vec3(346.5, 66.0, 294.0), 7);
-		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(347.5, 66.0, 289.5) : wet, -60.0F);
+		Where stands = new Where(Where.PLANET, wet == null ? new Vec3(347.5, 65.5, 289.5) : wet, -60.0F);
 		s.cast("rorrak", stands).act("think");
 		s.cast("m31", new Where(Where.PLANET, new Vec3(341.2, 66.0, 288.5), -60.0F));
 		hatched(s);
 
 		// The quay.
-		put(s, "dax", 345.6, 88.0, 263.6, -90.0F, "lookout");
+		put(s, "dax", 345.6, 87.5, 263.6, -90.0F, "lookout");
 		put(s, "sefa", 338.4, 86.0, 262.6, 100.0F, "write").hold("book");
 		put(s, "kestrel", 333.2, 86.0, 263.3, 172.0F, "write").hold("datapad");
 		s.cast("m10.crate", "find:crate", Where.map(333.0, 86.0, 262.3, 12.0F)).attentive = false;
@@ -250,7 +250,7 @@ public final class Morning {
 		put(s, "tarn", 310.5, 86.0, 265.3, -96.0F, "crossed");
 		put(s, "marl", 319.0, 86.0, 265.2, 200.0F, "serve");
 		put(s, "merrit", 316.4, 86.0, 265.0, -30.0F, "drink").hold("mug");
-		put(s, "caro", 313.6, 86.0, 262.4, -80.0F, "sing").hold("lute");
+		put(s, "caro", 314.4, 86.0, 262.4, -80.0F, "sing").hold("lute");
 		put(s, "oda", 329.4, 86.0, 266.4, -100.0F, "count");
 		put(s, "pip", 326.8, 86.0, 270.2, 150.0F, "point");
 		put(s, "m10.kid.1", "child:3", 326.4, 86.0, 268.7, -30.0F).pose(Actor.Pose.GROUND);
@@ -322,7 +322,7 @@ public final class Morning {
 
 	/** The great one down at the water with her young; or those who came out of the eggs, and whom they follow. */
 	private static void hatched(VoyageSession s) {
-		Actor rusk = put(s, "rusk", 339.7, 66.0, 288.4, -70.0F, "shrug");
+		Actor rusk = put(s, "rusk", 339.7, 66.5, 288.4, -70.0F, "shrug");
 
 		if (!Below.spared(s)) {
 			for (int i = 0; i < 4; i++) {

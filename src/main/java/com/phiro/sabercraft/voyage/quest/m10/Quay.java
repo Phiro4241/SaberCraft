@@ -98,8 +98,8 @@ public final class Quay {
 		}
 
 		// By the boats: those who come along.
-		s.cast("bo", Where.map(344.6, 66.0, 289.6, -60.0F)).act("lookout");
-		s.cast("kestrel", Where.map(348.6, 66.0, 288.4, -110.0F)).hold("spoon");
+		s.cast("bo", Where.map(344.6, 65.5, 289.6, -60.0F)).act("lookout");
+		s.cast("kestrel", Where.map(348.6, 65.5, 288.4, -110.0F)).hold("spoon");
 		s.cast("rorrak", Where.map(346.7, 66.0, 288.5, -90.0F)).act("think");
 		s.cast("m31", Where.map(345.6, 66.0, 288.4, -70.0F));
 
@@ -108,7 +108,7 @@ public final class Quay {
 		}
 
 		if (haleRides(s)) {
-			s.cast("hale", Where.map(346.5, 66.0, 293.8, -130.0F));
+			s.cast("hale", Where.map(346.4, 65.5, 289.8, -130.0F));
 		}
 
 		boat(s, "m10.own", BOAT, -90.0F);
