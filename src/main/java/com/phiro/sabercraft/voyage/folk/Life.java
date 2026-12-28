@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -242,7 +243,19 @@ public final class Life {
 			}
 		}
 
-		return this.somebody(s, place, who) != null;
+		return this.blocked(s, place) || this.somebody(s, place, who) != null;
+	}
+
+	/** Whether something solid stands there now that does not at other times: barricades, rubble, what a quest has put down. */
+	private boolean blocked(VoyageSession s, Place place) {
+		Vec3 at = place.at();
+
+		if (place.kind() != Place.Kind.STAND || !Where.PLANET.equals(place.where().place()) || !s.on(Where.PLANET) || !s.ways(Where.PLANET).loaded(at.x, at.z)) {
+			return false;
+		}
+
+		Vec3 world = s.world(at);
+		return !s.level(Where.PLANET).noCollision(new AABB(world.x - 0.18, world.y + 0.3, world.z - 0.18, world.x + 0.18, world.y + 1.5, world.z + 0.18));
 	}
 
 	private static boolean same(Where one, boolean stands, Place place) {

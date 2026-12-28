@@ -359,7 +359,7 @@ public final class Moves {
 		s.back(18.0F, 0.0F, over * -3.0F);
 		s.head(-9.0F, 0.0F, 0.0F);
 
-		if (m.hash(16) < 0.5F || m.act.equals("sit_floor") && m.hash(16) < 0.62F) {
+		if (m.right != null && m.right.is("lute") || m.hash(16) < 0.5F || m.act.equals("sit_floor") && m.hash(16) < 0.62F) {
 			// Cross-legged.
 			s.foot(-1, -0.045F, 0.08F, 0.23F, 55.0F, 55.0F, 68.0F);
 			s.foot(1, -0.045F, 0.085F, 0.3F, 55.0F, 55.0F, 68.0F);

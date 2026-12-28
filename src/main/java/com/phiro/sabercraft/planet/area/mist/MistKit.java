@@ -101,7 +101,7 @@ final class MistKit {
 
 		if (mark != null) {
 			double a = Math.toRadians(yaw);
-			double ahead = id.equals("settle") || id.equals("bench_iron") ? 0.08 : 0.0;
+			double ahead = id.equals("settle") ? 0.12 : id.equals("chair_arm") ? 0.09 : id.equals("bench_iron") ? 0.08 : 0.0;
 			c.mark("mist." + mark, x - Math.sin(a) * ahead, y, z + Math.cos(a) * ahead, yaw);
 		}
 	}

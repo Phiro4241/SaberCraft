@@ -255,13 +255,13 @@ public final class Cells {
 		}
 
 		if (!s.has("m4.log")) {
-			s.spot("m4.log", Where.of("fort.office.seat").at().add(-1.3, 0.7, 0.0)).radius(0.8F);
+			s.spot("m4.log", Where.of("fort.office.seat").at().add(-1.3, 1.16, 0.0)).radius(0.8F);
 		}
 
 		if (!s.has("m4.lists")) {
 			s.spot("m4.lists", Where.of("fort.evidence").at().add(-1.0, 1.1, -1.4)).radius(0.9F);
 		} else if (!s.has("m4.lists.burnt")) {
-			s.spot("m4.lists.burn", Where.of("fort.mess.fire.seat").at().add(1.4, 0.8, 0.6)).radius(1.2F);
+			s.spot("m4.lists.burn", Where.of("fort.mess.fire.seat").at().add(1.4, 1.24, 0.6)).radius(1.2F);
 		}
 
 		if (!s.has("m4.pebbles")) {
@@ -316,7 +316,7 @@ public final class Cells {
 		s.unspot("m4.lists.burn");
 		Finds.say(s, "m4.lists.2");
 		s.sound("voyage.lamp_on", s.pos(), 1.0F, 0.7F);
-		s.effect("sparks", Where.of("fort.mess.fire.seat").at().add(1.4, 0.8, 0.6), 0.8);
+		s.effect("sparks", Where.of("fort.mess.fire.seat").at().add(1.4, 1.24, 0.6), 0.8);
 	}
 
 	public static void pebbles(VoyageSession s) {

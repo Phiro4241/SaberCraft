@@ -71,8 +71,8 @@ final class DuskMarks {
 		int y = GROUND;
 		c.mark("dusk.lobby", 668.0, y, 99.0, 180);
 		c.mark("dusk.lobby.desk", 659.7, y, 96.6, -90);
-		// (Whoever sits somewhere: the mark is where the feet stand, the seat is half a block higher.)
-		c.mark("dusk.lobby.seat", 674.3, y + 0.1, 96.4, 90);
+		// (Whoever sits somewhere: the mark is the floor under the feet; a seat has its top half a block higher.)
+		c.mark("dusk.lobby.seat", 674.3, y - 0.04, 96.4, 90);
 		c.mark("dusk.lobby.stair", 676.2, y, 104.4, 180);
 		double[] hall = {116.0, 160.0, 214.0, 250.0, 334.0, 28.0};
 
@@ -91,12 +91,12 @@ final class DuskMarks {
 		}
 
 		c.mark("dusk.treatment", 638.2, y, 81.0, -160);
-		c.mark("dusk.treatment.seat", 639.6, y + 0.62, 77.6, 20);
+		c.mark("dusk.treatment.seat", 639.6, y, 77.6, 20);
 		c.mark("dusk.play", 629.5, y, 43.6, 180);
 		c.mark("dusk.play.window", 625.0, y, 38.8, 70);
 		c.mark("dusk.corin", 629.2, y, 90.6, -40);
 		c.mark("dusk.corin.bed", 631.2, y + 0.1, 92.45, -150);
-		c.mark("dusk.corin.seat", 627.4, y + 0.52, 93.6, -100);
+		c.mark("dusk.corin.seat", 627.4, y, 93.6, -100);
 		c.mark("dusk.lab", 668.0, y, 35.6, 180);
 		c.mark("dusk.lab.desk", 676.3, y, 37.6, -90);
 		c.mark("dusk.lab.bench", 662.0, y, 31.8, 0);
@@ -105,8 +105,8 @@ final class DuskMarks {
 		c.mark("dusk.archive.desk", 641.4, y, 29.2, 180);
 		c.mark("dusk.archive.gallery", 643.0, y + 6, 30.0, 180);
 		c.mark("dusk.canteen", 693.4, y, 44.0, 180);
-		c.mark("dusk.canteen.seat", 690.0, y + 0.45, 38.75, 0);
-		c.mark("dusk.canteen.seat.2", 697.2, y + 0.45, 37.55, 0);
+		c.mark("dusk.canteen.seat", 690.0, y, 38.75, 0);
+		c.mark("dusk.canteen.seat.2", 697.2, y, 37.55, 0);
 		c.mark("dusk.kitchen", 704.0, y, 45.6, 0);
 		c.mark("dusk.bunks", 693.0, y, 33.0, 180);
 		c.mark("dusk.staff", 707.6, y, 39.4, 90);
@@ -139,12 +139,12 @@ final class DuskMarks {
 		c.mark("dusk.gallery", 668.0, y, 91.2, 0);
 		c.mark("dusk.gallery.window", 657.8, y, 95.0, 10);
 		c.mark("dusk.lounge", 641.6, y, 66.0, 90);
-		c.mark("dusk.lounge.seat", 634.9, y + 0.52, 66.0, -90);
+		c.mark("dusk.lounge.seat", 634.9, y, 66.0, -90);
 		c.mark("dusk.antenna", 668.0, y, 32.4, 180);
 		c.mark("dusk.antenna.table", 668.0, y, 37.2, 180);
 		c.mark("dusk.office", 694.6, y, 39.0, 180);
-		c.mark("dusk.office.seat", 694.6, y + 0.52, 32.3, 0);
-		c.mark("dusk.office.guest.seat", 692.8, y + 0.42, 36.0, 160);
+		c.mark("dusk.office.seat", 694.6, y, 32.3, 0);
+		c.mark("dusk.office.guest.seat", 692.8, y, 36.0, 160);
 		c.mark("dusk.terrace", 706.0, y, 44.0, 0);
 		c.mark("dusk.catwalk", 701.4, y, 65.6, -90);
 		c.mark("dusk.hatch", 704.6, y, 32.6, 180);
@@ -154,7 +154,7 @@ final class DuskMarks {
 		ring(c, "dusk.deck.door", 47.6, 18.4, DECK, 180);
 		c.mark("dusk.observation", 673.6, TOP, 71.6, 125);
 		c.mark("dusk.thorne", X - 1.9, TOP, Z + 6.9, -80);
-		c.mark("dusk.seat", X + 1.9, TOP + 0.52, Z + 6.9, 80);
+		c.mark("dusk.seat", X + 1.9, TOP, Z + 6.9, 80);
 		c.mark("dusk.thorne.stand", 668.0, TOP, 76.4, 0);
 		c.mark("dusk.core", X, TOP, Z - 7.4, 0);
 		c.mark("dusk.core.before", X, TOP, Z - 5.6, 180);

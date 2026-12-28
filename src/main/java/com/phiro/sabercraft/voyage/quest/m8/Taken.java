@@ -27,7 +27,7 @@ final class Taken {
 	/** The edge, and the corner of the way round the plinth. */
 	private static final Where COMES = Where.map(350.6, 86.0, 264.0, 90.0F);
 	private static final Where CORNER = Where.map(347.0, 86.0, 261.1, 90.0F);
-	private static final Where ELIN = Where.map(341.75, 86.5, 266.5, 90.0F);
+	private static final Where ELIN = Where.map(342.12, 86.0, 266.5, 90.0F);
 	/** Where they sit: at both sides of the way to the quay. */
 	private static final double[][] ROWS = {
 			{283.6, 247.8}, {288.0, 249.6}, {282.4, 257.4}, {289.4, 259.0}, {294.8, 261.8}, {296.8, 268.0}, {304.6, 261.2}, {305.8, 268.4},

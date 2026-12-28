@@ -90,7 +90,7 @@ public final class Quay {
 		if (elinTaken(s)) {
 			s.cast("wenna", Where.map(347.6, 86.0, 266.0, -90.0F)).act("listen");
 		} else {
-			s.cast("elin", Where.map(341.75, 86.5, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
+			s.cast("elin", Where.map(342.12, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
 		}
 
 		if (Dusk.here(s, "hale") && !haleRides(s)) {
@@ -100,8 +100,8 @@ public final class Quay {
 		// By the boats: those who come along.
 		s.cast("bo", Where.map(344.6, 66.0, 289.6, -60.0F)).act("lookout");
 		s.cast("kestrel", Where.map(348.6, 66.0, 288.4, -110.0F)).hold("spoon");
-		s.cast("rorrak", Where.map(346.4, 66.0, 287.6, -90.0F)).act("think");
-		s.cast("m31", Where.map(345.0, 66.0, 287.0, -70.0F));
+		s.cast("rorrak", Where.map(346.7, 66.0, 288.5, -90.0F)).act("think");
+		s.cast("m31", Where.map(345.6, 66.0, 288.4, -70.0F));
 
 		if (Dusk.here(s, "tamsin")) {
 			s.cast("tamsin", Where.map(342.4, 66.0, 291.6, -100.0F)).hold("rope");

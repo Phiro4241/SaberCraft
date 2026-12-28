@@ -301,14 +301,14 @@ public final class Morning {
 		}
 
 		if (home(s)) {
-			Actor jorin = s.cast("jorin", "jorin:bare", Where.map(341.75, 86.5, 264.8, 90.0F));
+			Actor jorin = s.cast("jorin", "jorin:bare", Where.map(342.18, 86.0, 264.8, 90.0F));
 			jorin.look = "jorin:bare";
 			jorin.pose(Actor.Pose.SIT).hold("").act("");
-			put(s, "wenna", 341.75, 86.5, 265.95, 90.0F, "listen").pose(Actor.Pose.SIT);
+			put(s, "wenna", 342.18, 86.0, 265.95, 90.0F, "listen").pose(Actor.Pose.SIT);
 		} else if (s.has("c2.jorin.deep")) {
 			put(s, "wenna", 347.5, 86.0, 267.2, -100.0F, "listen").pose(Actor.Pose.GROUND);
 		} else {
-			put(s, "wenna", 341.75, 86.5, 265.5, 90.0F, "listen").pose(Actor.Pose.SIT);
+			put(s, "wenna", 342.18, 86.0, 265.5, 90.0F, "listen").pose(Actor.Pose.SIT);
 			Endings.helmet(s, Where.map(342.0, 86.5, 264.65, 80.0F));
 			s.spot("m10.helmet", new Vec3(342.0, 86.8, 264.65)).text("m10.helmet").radius(0.4F);
 		}

@@ -57,6 +57,19 @@ public record Place(String name, Where where, Kind kind) {
 		double floor = ways.floor(at.x, at.y, at.z, 0.3);
 
 		if (!Double.isNaN(floor)) {
+			// (Half in a counter or a wall: the nearest spot beside it where a body has room.)
+			for (int step = 0; step <= 4; step++) {
+				for (int way = 0; way < (step == 0 ? 1 : 8); way++) {
+					double x = at.x + Math.sin(way * Math.PI / 4.0) * step * 0.13;
+					double z = at.z + Math.cos(way * Math.PI / 4.0) * step * 0.13;
+					double y = ways.floor(x, floor, z, 0.3);
+
+					if (!Double.isNaN(y) && ways.fits(new Vec3(x, y, z))) {
+						return new Place(place.name, new Where(Where.PLANET, new Vec3(x, y, z), place.where.yaw()), Kind.STAND);
+					}
+				}
+			}
+
 			return new Place(place.name, new Where(Where.PLANET, new Vec3(at.x, floor, at.z), place.where.yaw()), Kind.STAND);
 		}
 

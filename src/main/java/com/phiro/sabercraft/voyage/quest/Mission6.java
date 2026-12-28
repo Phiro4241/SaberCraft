@@ -361,8 +361,11 @@ public final class Mission6 {
 		House.now(s);
 		Lamp.late(s);
 		// (On the bank, her feet on the street.)
-		s.cast("sefa", Where.map(290.15, 83.7, 322.5, 100.0F)).pose(Actor.Pose.SIT).act("").hold("book");
-		s.cast("dax", Where.map(314.6, 80.6, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
+		s.cast("sefa", Where.map(290.15, 83.8, 322.5, 100.0F)).pose(Actor.Pose.SIT).act("").hold("book");
+		Actor box = s.cast("m6.box", "prop:crate_small:1", Where.map(314.6, 80.0, 229.0, 70.0F));
+		box.attentive = false;
+		box.talks = false;
+		s.cast("dax", Where.map(314.6, 79.96, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
 		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
 		Supper.late(s);
 		s.spot("m6.plate", Supper.seat().plus(0.0, 0.5, -1.2)).text("m6.look").radius(0.7F).then(x -> {

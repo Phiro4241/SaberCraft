@@ -217,8 +217,8 @@ final class CantinaHouse {
 			c.prop("booth_back", x + 1.28, HALL, 285.05, 90, i + 1);
 			Building.lamp(c, "lantern_hung", x, GALLERY - 2, 285.0, 0, i);
 			String name = i == 0 ? "cantina.booth" : "cantina.booth" + (i + 1);
-			TownKit.mark(c, name + ".seat", x - 1.1, HALL, 285.1, -90);
-			TownKit.mark(c, (i == 0 ? "cantina.booth1b" : name + "b") + ".seat", x + 1.1, HALL, 285.1, 90);
+			TownKit.mark(c, name + ".seat", x - 1.03, HALL, 285.1, -90);
+			TownKit.mark(c, (i == 0 ? "cantina.booth1b" : name + "b") + ".seat", x + 1.03, HALL, 285.1, 90);
 		}
 
 		TownKit.wall(c, "picture", 291, HALL + 1.6, 285, N, 0);

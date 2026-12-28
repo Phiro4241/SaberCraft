@@ -195,7 +195,7 @@ final class Things {
 			return of("slate");
 		}
 
-		if (thing == null && act.equals("mend")) {
+		if (thing == null && act.equals("mend") && !held.equals("lute")) {
 			return of("mesh");
 		}
 

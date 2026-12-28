@@ -631,6 +631,15 @@ final class Rig {
 		return (float) Math.atan2(z, -y + left) * Mth.RAD_TO_DEG;
 	}
 
+	/** The same for a shin; one that lies crossed before them goes to the side, and the cloth hangs down from the knee. */
+	private float shin(int knee, int foot) {
+		float dx = this.m[foot * N + 9] - this.m[knee * N + 9];
+		float dy = this.m[foot * N + 10] - this.m[knee * N + 10];
+		float dz = this.m[foot * N + 11] - this.m[knee * N + 11];
+		float across = Math.abs(this.aside(foot) - this.aside(knee)) / Math.max(0.01F, Mth.sqrt(dx * dx + dy * dy + dz * dz));
+		return this.ahead(knee, foot, 0.0F) * Mth.clamp((0.75F - across) / 0.25F, 0.0F, 1.0F);
+	}
+
 	/** How far a joint is to the left of the hips' middle. */
 	private float aside(int bone) {
 		int p = PELVIS * N;
@@ -671,11 +680,13 @@ final class Rig {
 		child(m, SKIRT_B, HEM_B, 0.0F, -knee - rise, 0.0F);
 		scale(m, HEM_F * N, low);
 		scale(m, HEM_B * N, low);
-		float shinR = this.ahead(KNEE_R, FOOT_R, 0.0F);
-		float shinL = this.ahead(KNEE_L, FOOT_L, 0.0F);
+		float shinR = this.shin(KNEE_R, FOOT_R);
+		float shinL = this.shin(KNEE_L, FOOT_L);
 		float f = Math.max(shinR, shinL);
 		float k = Math.min(shinR, shinL);
-		pitch(m, HEM_F, Math.max(front * 0.96F - 1.0F, -drag * 0.4F) - Math.max(f, -8.0F - drag * 0.4F));
+		// (Over raised knees the cloth falls down before the shins, it does not stand out.)
+		float over = Mth.clamp((front - 30.0F) / 60.0F, 0.0F, 1.0F) * 21.0F;
+		pitch(m, HEM_F, Math.max(front * 0.96F - 1.0F, -drag * 0.4F) - Math.max(f, -8.0F - drag * 0.4F) + over);
 		pitch(m, HEM_B, Math.min(back * 0.96F + 1.0F, 6.0F - drag + Math.max(0.0F, back)) - Math.min(k * 0.9F, 4.0F - drag + Math.max(0.0F, k)));
 		// A cape hangs down from the shoulders, over the back; so does long hair.
 		float chest = this.lean(CHEST);

@@ -69,7 +69,7 @@ final class Beds {
 	private static void patients(VoyageSession s) {
 		s.cast("ansa", WARD).act("write");
 		s.cast("pip", "town.medic.bed1.bed").pose(Actor.Pose.LIE);
-		s.cast("merrit", Where.map(284.2, 87.2, 219.6, -90.0F)).pose(Actor.Pose.SIT);
+		s.cast("merrit", Where.map(283.78, 87.18, 219.5, -90.0F)).pose(Actor.Pose.SIT);
 		s.cast("wenna", Where.map(286.4, 87.0, 221.0, 80.0F)).act("listen");
 
 		if (s.has("c2.hale.saved")) {

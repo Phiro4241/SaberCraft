@@ -89,7 +89,7 @@ public final class Tea {
 	private static void talk(Quest quest) {
 		quest.stage("chairs")
 				.at("dusk.observation")
-				.goal(s -> Where.of("dusk.seat").at().add(0.0, 1.2, 0.0))
+				.goal(s -> Where.of("dusk.seat").at().add(0.0, 1.7, 0.0))
 				.held()
 				.hour(4.7, true)
 				.music("music.voyage_thorne")

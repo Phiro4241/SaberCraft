@@ -75,7 +75,7 @@ final class Lamplighter {
 		}
 
 		if (!s.has("m8.l.round")) {
-			s.cast("m8.guard", "storm", Where.map(261.2, 91.0, 241.4, -60.0F)).named("who.m8.guard").hold("rifle");
+			s.cast("m8.guard", "storm", Where.map(260.55, 91.0, 240.6, -60.0F)).named("who.m8.guard").hold("rifle");
 		}
 	}
 

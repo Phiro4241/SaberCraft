@@ -127,7 +127,7 @@ public final class Mission9 {
 		}
 
 		if (s.has("c2.taken.wenna")) {
-			s.cast("elin", Where.map(341.75, 86.5, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
+			s.cast("elin", Where.map(342.12, 86.0, 266.5, 90.0F)).pose(Actor.Pose.SIT).act("count");
 		} else {
 			s.cast("wenna", Where.map(347.6, 86.0, 266.0, -90.0F)).act("listen");
 		}

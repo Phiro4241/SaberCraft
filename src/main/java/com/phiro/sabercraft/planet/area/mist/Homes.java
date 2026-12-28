@@ -60,7 +60,7 @@ final class Homes {
 		c.prop("ship_model", 560.68, y + 0.96, 430.5, 90, 1);
 		c.prop("photos", 560.5, y + 1.7, 426.4, 90, 2);
 		MistKit.against(c, "chair_arm", 560, y, 428, Direction.WEST, 1);
-		c.mark("mist.bo.chair.seat", 559.9, y, 428.5, 90);
+		c.mark("mist.bo.chair.seat", 560.43, y, 428.5, 90);
 		c.prop("rug_big", 557.5, y, 429.0, 90, 1);
 		c.prop("map_wall", 553.5, y + 1.0, 426.6, -90, 1);
 		c.prop("coat_rack", 553.5, y, 429.9, -90, 5);

@@ -92,7 +92,9 @@ public final class Den {
 
 	private static void seat(Canvas c, String id, double x, double y, double z, float yaw, int variant, String mark) {
 		c.prop(id, x, y, z, yaw, variant);
-		c.mark("cove." + mark, x, y, z, yaw);
+		double a = Math.toRadians(yaw);
+		double ahead = id.equals("settle") ? 0.12 : id.equals("chair_arm") ? 0.09 : 0.0;
+		c.mark("cove." + mark, x - Math.sin(a) * ahead, y, z + Math.cos(a) * ahead, yaw);
 	}
 
 	// --- The deck ----------------------------------------------------------------------------------------

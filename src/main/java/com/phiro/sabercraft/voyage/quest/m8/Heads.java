@@ -155,7 +155,7 @@ final class Heads {
 		} else {
 			s.cast("wenna", Where.map(343.4, 86.0, 259.7, -90.0F)).act("listen");
 			s.cast("pip", Where.map(339.7, 86.0, 267.3, -60.0F)).pose(Actor.Pose.GROUND);
-			Town.thing(s, "m8.pebbles", "prop:shells", ELIN);
+			Town.thing(s, "m8.pebbles", "prop:shells", Where.map(341.45, 86.0, 266.6, 90.0F));
 		}
 
 		if (s.has("c2.hale.saved")) {
@@ -174,7 +174,7 @@ final class Heads {
 		}
 	}
 
-	private static final Where ELIN = Where.map(341.75, 86.5, 266.5, 90.0F);
+	private static final Where ELIN = Where.map(342.12, 86.0, 266.5, 90.0F);
 
 	private static void row(VoyageSession s, String group, String[] looks, double x, double z, double dx, double dz, float yaw) {
 		for (int i = 0; i < looks.length; i++) {

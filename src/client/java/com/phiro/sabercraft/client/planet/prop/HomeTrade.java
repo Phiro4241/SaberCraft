@@ -78,7 +78,7 @@ final class HomeTrade {
 		k.mat(HomeTiles.MEDIC).onSouth(-0.3, 0.52, 0.3, 0.95, 1.055, 0, 0, 1, 0.9).mat(HomeTiles.ENAMEL, 0xFFE8F0EE).bev(-0.42, 0.5, 1.0, 0.42, 1.0, 1.05, 0.012, Kit.ALL).box(-0.42, 0.5, -1.02, 0.42, 1.12, -0.98);
 		// Mattress: flat, then the raised head.
 		k.mat(HomeTiles.CUSHION, 0xFF8CC0BC).bev(-0.4, 0.56, -0.3, 0.4, 0.68, 0.99, 0.025, Kit.ALL);
-		k.at(0, 0.56, -0.3, 0, 24, 0).bev(-0.4, 0, -0.68, 0.4, 0.12, 0.02, 0.025, Kit.ALL);
+		k.at(0, 0.56, -0.3, 0, 7, 0).bev(-0.4, 0, -0.68, 0.4, 0.12, 0.02, 0.025, Kit.ALL);
 		k.mat(HomeTiles.LINEN).at(0, 0.12, -0.42).surface(6, 4, (a, b) -> Kit.p((a - 0.5) * 0.56, 0.1 * Math.pow(Math.sin(Math.PI * a), 0.4) * Math.pow(Math.sin(Math.PI * b), 0.45) - (used ? 0.05 * Math.exp(-Math.pow((a - 0.5) * 4, 2)) * Math.sin(Math.PI * b) : 0), (b - 0.5) * 0.34)).end().end();
 		k.mat(HomeTiles.LINEN, 0xFFE8F4F4).both(true).surface(8, 6, (a, b) -> {
 			double px = (a - 0.5) * 1.14;

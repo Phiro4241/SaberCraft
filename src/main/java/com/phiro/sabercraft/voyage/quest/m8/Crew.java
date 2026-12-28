@@ -52,7 +52,7 @@ final class Crew {
 	}
 
 	static void elin(VoyageSession s) {
-		Actor elin = s.cast("elin", Where.map(341.75, 86.5, 266.5, 90.0F));
+		Actor elin = s.cast("elin", Where.map(342.12, 86.0, 266.5, 90.0F));
 		elin.pose(Actor.Pose.SIT).act("count");
 	}
 

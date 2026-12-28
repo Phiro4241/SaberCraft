@@ -119,7 +119,7 @@ final class FortFit {
 	private static void mess(Canvas c, Lamps l) {
 		Room mess = new Room(c, 401, 106, 86, 413, 96);
 		mess.in("fort_table", 405.6, 0, 88.6, 0, 1).in("fort_table", 409.6, 0, 88.6, 0, 0).in("fort_table", 405.6, 0, 92.4, 0, 2).in("fort_table", 409.6, 0, 92.4, 0, 3);
-		mess.in("campfire", 414.4, 0, 90.9, 0, 0).light(413, 1, 90, 13).in("chair_arm", 412.4, 0, 92.8, 140, 0).in("chair_arm", 412.6, 0, 88.8, 50, 1).in("rug_round", 412.0, 0, 90.9, 0, 0);
+		mess.in("campfire", 414.4, 0, 90.9, 0, 0).light(413, 1, 90, 13).in("chair_arm", 412.4, 0, 92.8, -134, 0).in("chair_arm", 412.6, 0, 88.8, -40, 1).in("rug_round", 412.0, 0, 90.9, 0, 0);
 
 		Works.glow(c, 402, 109, 87, 413, 96, 4, 13);
 

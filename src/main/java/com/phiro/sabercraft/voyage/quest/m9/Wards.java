@@ -105,7 +105,7 @@ public final class Wards {
 		}
 
 		// On the edge of the bed, the feet on the floor.
-		Actor old = s.cast("oldpatient", "old:12", Where.map(625.3, 140.05, 69.85, 180.0F));
+		Actor old = s.cast("oldpatient", "old:12", Where.map(625.0, 140.1, 70.28, 180.0F));
 		old.pose(Actor.Pose.SIT).act("think").talk("m9.oldpatient").named("who.oldpatient");
 		Actor corin = s.cast("corin", "dusk.corin.bed");
 		corin.pose(Actor.Pose.SIT).act("count").talk("m9.corin");

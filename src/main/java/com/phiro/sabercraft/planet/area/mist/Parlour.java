@@ -61,11 +61,11 @@ final class Parlour {
 		c.prop("bread", 540.1, y + 0.76, 394.2, 10, 2);
 		MistKit.against(c, "stove_iron", 539, y, 388, Direction.SOUTH, 1);
 		c.prop("chair_arm", 541.4, y, 388.7, 20, 1);
-		c.mark("mist.tavern.5.seat", 541.4, y, 388.7, 20);
+		c.mark("mist.tavern.5.seat", 541.37, y, 388.79, 20);
 
 		// The bow: whoever can play sits here.
-		c.prop("bench_wood", 528.0, y, 393.2, -120, 1);
-		c.mark("mist.tavern.stage.seat", 528.0, y, 393.2, -120);
+		c.prop("bench_wood", 528.42, y, 393.0, -120, 1);
+		c.mark("mist.tavern.stage.seat", 528.45, y, 392.98, -120);
 		c.prop("music_drum", 527.6, y, 389.8, 0, 1);
 		c.prop("accordion", 529.2, y, 393.8, 60, 2);
 		c.prop("wheel_chandelier", 534.5, y + 3, 392.5, 0, 0);

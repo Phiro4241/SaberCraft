@@ -429,6 +429,11 @@ final class Acts {
 				s.v[Stance.LOOK] = 0.3F;
 			}
 			case "mend" -> {
+				if (m.right != null && m.right.is("lute")) {
+					tune(s, m);
+					break;
+				}
+
 				// The needle dives through the net and is drawn out wide.
 				float c = round(m, 2.1F);
 				float out = Motion.bell(0.25F, 0.55F, 0.62F, 0.95F, c);
@@ -1103,6 +1108,21 @@ final class Acts {
 		if (still > 0.5F || m.pose == Actor.Pose.SIT && m.b.height() > 1.3F) {
 			s.v[Stance.FOOT_R + Stance.PITCH] -= 13.0F * Math.max(0.0F, Mth.sin(t * 4.4F));
 		}
+	}
+
+	/** A string is struck, listened after, and drawn a little tighter at the peg; the lute lies as it does to be played. */
+	private static void tune(Stance s, Motion m) {
+		float c = round(m, 3.4F);
+		float strike = Motion.bell(0.04F, 0.1F, 0.12F, 0.2F, c);
+		float turn = Motion.bell(0.3F, 0.42F, 0.72F, 0.86F, c);
+		float to = turn * Mth.sin(m.t * 5.0F);
+		s.hand(-1, 0.09F, 0.99F - 0.06F * strike, 0.285F).hangs(-1, 0.0F).belongs(-1, 0.0F, 0.0F).elbow(-1, 0.8F, -0.5F, -0.4F).open(-1, 0.3F);
+		s.hand(1, 0.42F, 1.19F + 0.008F * to, 0.25F).hangs(1, 0.0F).belongs(1, 0.0F, 0.0F).elbow(1, 0.6F, -0.8F, -0.1F).wrist(1, -0.5F, 0.55F + 0.2F * to, 0.5F, -0.3F, 0.4F, -0.8F).open(1, 0.1F);
+		s.add(Stance.HEAD_PITCH, 9.0F);
+		s.add(Stance.HEAD_ROLL, 9.0F - 4.0F * turn);
+		s.add(Stance.HEAD_YAW, -14.0F * turn);
+		s.v[Stance.LOOK] = 0.3F;
+		s.v[Stance.LIDS] = c > 0.14F && c < 0.32F ? 1.0F : 0.0F;
 	}
 
 	/** Steps from foot to foot with turns of the hips; two ways of it, by the seed. */

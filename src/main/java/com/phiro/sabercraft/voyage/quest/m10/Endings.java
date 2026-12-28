@@ -290,11 +290,11 @@ public final class Endings {
 				.at(0, s -> {
 					s.dismiss("elin");
 					s.dismiss("dax");
-					Actor mother = s.cast("wenna", Where.map(341.75, 86.5, 265.95, 90.0F));
-					mother.at(Where.map(341.75, 86.5, 265.95, 90.0F));
+					Actor mother = s.cast("wenna", Where.map(342.18, 86.0, 265.95, 90.0F));
+					mother.at(Where.map(342.18, 86.0, 265.95, 90.0F));
 					mother.pose(Actor.Pose.SIT).act("listen");
 					Actor jorin = s.actor("jorin");
-					jorin.at(Where.map(341.75, 86.5, 264.8, 90.0F));
+					jorin.at(Where.map(342.18, 86.0, 264.8, 90.0F));
 					jorin.pose(Actor.Pose.SIT).act("");
 				})
 				.at(80, s -> s.actor("wenna").act("handhold"))

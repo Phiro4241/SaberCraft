@@ -346,6 +346,11 @@ public final class Ways {
 		return false;
 	}
 
+	/** Whether a body has room there: nothing solid reaches into it above the knees. Only on the map ({@link #over}). */
+	public boolean fits(Vec3 at) {
+		return !Osmara.land(Mth.floor(at.x), Mth.floor(at.z)) || !filled(at.x, at.y, at.z, 0.3, 1.7);
+	}
+
 	/**
 	 * Where one can stand nearest to a place that something fills (a crate, a table that came there later);
 	 * the place itself when it is free. Only on the map ({@link #over}).

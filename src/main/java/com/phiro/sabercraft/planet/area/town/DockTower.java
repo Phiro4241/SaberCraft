@@ -193,7 +193,7 @@ final class DockTower {
 		Building.light(c, 347, y + 2, 205, 12);
 		Building.railing(c, OsmaraBlocks.STEEL.slab(), 1.0, new int[] {339, y, 199}, new int[] {339, y, 200});
 		c.mark("town.dock.control", 344.5, y, 201.9, 0);
-		c.mark("town.dock.control.chair.seat", 343.2, y, 201.4, 15);
+		c.mark("town.dock.control.chair.seat", 343.18, y, 201.49, 15);
 		c.mark("town.dock.balcony", 342.5, y, 209.5, 0);
 		c.zone("in.dock.control", 338, y - 1, 196, 351, y + 4, 207, true);
 	}

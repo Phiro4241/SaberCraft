@@ -253,6 +253,6 @@ final class TownHall {
 		a.p("medicine_cabinet", 4.6, 1.3, 11.5, 180, 1).p("toy_boat", 14.9, 0, 11.2, 40, 0).p("cupboard", 10.6, 0, 11.4, 180, 2).p("crest_banner", 6.6, 3.4, 9.5 + 0.0, 180, 1);
 		a.p("crate_small", 13.4, 0, 11.0, 0, 1).p("books_stack", 13.4, 0.55, 11.0, 0, 2).p("kelp_pot", 15.1, 0, 0.9, 0, 1);
 		a.l("lamp_oil_hung", 12.4, 3, 6.0, 0, 0).l("lantern_hung", 3.4, 3, 6.6, 0, 0).l("lantern_hung", 7.4, 3, 7.4, 0, 1).l("lamp_floor", 1.0, 0, 6.4, -90, 2);
-		a.mark("upper.tarn.desk", 11.3, 0, 7.3, -90).mark("upper.tarn.desk.seat", 11.3, 0, 6.2, -90).mark("upper.tarn.guest", 14.2, 0, 7.6, 70).mark("upper.tarn.in", 8.8, 0, 7.6, -90).mark("upper.tarn.sofa.seat", 0.8, 0, 8.3, -90);
+		a.mark("upper.tarn.desk", 11.3, 0, 7.3, -90).mark("upper.tarn.desk.seat", 11.39, 0, 6.2, -90).mark("upper.tarn.guest", 14.2, 0, 7.6, 70).mark("upper.tarn.in", 8.8, 0, 7.6, -90).mark("upper.tarn.sofa.seat", 0.8, 0, 8.3, -90);
 	}
 }

@@ -48,7 +48,7 @@ public final class LastHour {
 	/** Those who are down at the quay by now. */
 	static void people(VoyageSession s) {
 		s.cast("sefa", Where.map(346.8, 86.0, 268.6, -40.0F)).pose(Actor.Pose.STAND).act("write").hold("book");
-		s.cast("dax", Where.map(336.6, 86.45, 261.5, -40.0F)).pose(Actor.Pose.SIT).act("drink").hold("mug");
+		s.cast("dax", Where.map(336.6, 85.96, 261.5, -40.0F)).pose(Actor.Pose.SIT).act("drink").hold("mug");
 		thing(s, "m7.box", "prop:crate_small:1", Where.map(336.6, 86.0, 261.5, 20.0F));
 		s.cast("mira", "town.bastion.seat").pose(Actor.Pose.SIT).act(s.has("c2.fleet.wait") ? "read" : "think").hold(s.has("c2.fleet.wait") ? "letter" : "");
 		s.cast("kestrel", Where.map(331.0, 86.0, 261.85, -135.0F)).pose(Actor.Pose.KNEEL).act("repair").hold("wrench");

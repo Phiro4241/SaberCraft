@@ -41,22 +41,22 @@ final class FortMarks {
 		c.mark("fort.mess", 409.4, 106, 95.0, 180);
 		c.mark("fort.mess.seat", 405.6, 106.0, 89.35, 180);
 		c.mark("fort.mess.seat.2", 409.6, 106.0, 91.65, 0);
-		c.mark("fort.mess.fire.seat", 412.4, 106.44, 92.8, -40);
+		c.mark("fort.mess.fire.seat", 412.46, 106.0, 92.74, -134);
 		c.mark("fort.store", 395.9, 106, 95.2, 180);
 		c.mark("fort.armoury", 390.4, 106, 118.4, 90);
 		c.mark("fort.guardroom", 389.6, 106, 106.8, 60);
-		c.mark("fort.guardroom.seat", 387.0, 106.46, 106.7, 0);
+		c.mark("fort.guardroom.seat", 387.0, 106.0, 106.7, 0);
 		c.mark("fort.washroom", 389.5, 106, 125.2, 0);
 		c.mark("fort.watch", 389.5, 112, 126.6, 30);
 		c.mark("fort.garage", 401.5, 106, 128.4, 0);
 		c.mark("fort.power", 414.6, 106, 128.6, 0);
 		c.mark("fort.control", 390.6, 112, 112.5, -90);
 		c.mark("fort.control.desk", 393.6, 112, 114.68, -90);
-		c.mark("fort.control.seat", 393.0, 112.46, 110.85, -90);
+		c.mark("fort.control.seat", 393.0, 112.0, 110.85, 174);
 		c.mark("fort.light", 430.4, 106, 113.8, -90);
 		c.mark("fort.captain.bed", 435.4, 112.55, 114.6, -50);
 		c.mark("fort.office", 432.6, 118, 112.5, -90);
-		c.mark("fort.office.seat", 435.9, 118.46, 112.5, 90);
+		c.mark("fort.office.seat", 435.9, 118.0, 112.5, 80);
 		c.mark("fort.office.window", 429.4, 118, 111.5, 90);
 
 		c.mark("fort.cells", 419.5, 99, 112.5, 90);

@@ -230,6 +230,7 @@ final class SeatCheck {
 	}
 
 	private static final java.util.regex.Pattern CAST = java.util.regex.Pattern.compile("(?:cast|figure)\\((?:s, )?\"([^\"]+)\", (?:\"[a-z]+:?[0-9]*\", )?(?:\"([a-z0-9]+\\.[a-z0-9.]+)\"|Where\\.of\\(\"([a-z0-9.]+)\"\\)|Where\\.map\\(([-0-9.]+), ([-0-9.]+), ([-0-9.]+), ([-0-9.]+)F?\\))\\)(.*)");
+	private static final java.util.regex.Pattern NAME = java.util.regex.Pattern.compile("Actor (\\w+) = ");
 	private static final java.util.regex.Pattern ACT = java.util.regex.Pattern.compile("\\.act\\(\"([^\"]*)\"\\)");
 	private static final java.util.regex.Pattern HELD = java.util.regex.Pattern.compile("\\.hold\\(\"([^\"]*)\"\\)");
 	private static final java.util.regex.Pattern POSE = java.util.regex.Pattern.compile("Pose\\.([A-Z]+)");
@@ -238,7 +239,10 @@ final class SeatCheck {
 	private static void story(Map<String, Case> cases) throws IOException {
 		try (java.util.stream.Stream<Path> files = Files.walk(Path.of(System.getProperty("preview.root", "."), "src/main/java/com/phiro/sabercraft/voyage/quest"))) {
 			for (Path file : files.filter(f -> f.toString().endsWith(".java")).sorted().toList()) {
-				for (String line : Files.readAllLines(file)) {
+				List<String> all = Files.readAllLines(file);
+
+				for (int n = 0; n < all.size(); n++) {
+					String line = all.get(n);
 					java.util.regex.Matcher m = CAST.matcher(line);
 
 					if (!m.find()) {
@@ -259,14 +263,25 @@ final class SeatCheck {
 					}
 
 					String rest = m.group(8);
+					java.util.regex.Matcher name = NAME.matcher(line);
+
+					if (name.find()) {
+						// (And what the lines after it do with the same one.)
+						for (int k = n + 1; k < Math.min(all.size(), n + 6) && !all.get(k).contains(".cast("); k++) {
+							if (all.get(k).trim().startsWith(name.group(1) + ".")) {
+								rest += all.get(k).trim();
+							}
+						}
+					}
+
 					java.util.regex.Matcher act = ACT.matcher(rest);
 					java.util.regex.Matcher held = HELD.matcher(rest);
 					java.util.regex.Matcher pose = POSE.matcher(rest);
-					String name = file.getFileName().toString().replace(".java", "") + " " + m.group(1);
+					String who = file.getFileName().toString().replace(".java", "") + " " + m.group(1);
 					String place = mark == null ? String.format(Locale.ROOT, "%.1f,%.1f,%.1f", where.at().x, where.at().y, where.at().z) : mark;
 					Actor.Pose how = pose.find() ? Actor.Pose.valueOf(pose.group(1)) : Actor.Pose.STAND;
 					String does = act.find() ? act.group(1) : "";
-					cases.putIfAbsent("story " + place + " " + how + " " + does, new Case(name, place, where, how, does, held.find() ? held.group(1) : ""));
+					cases.putIfAbsent("story " + place + " " + how + " " + does, new Case(who, place, where, how, does, held.find() ? held.group(1) : ""));
 				}
 			}
 		}

@@ -191,7 +191,7 @@ final class Homes {
 		a.l("stove_tiled", 1.5, 0, 0.6, 0, 0).p("counter_1", 0.5, 0, 2.5, -90, 3).p("sink", 0.5, 0, 3.5, -90, 0).p("cupboard", 0.5, 0, 5.8, -90, 3).p("table_side", 2.4, 0, 3.2, 0, 3).p("chair_wood", 2.4, 0, 4.1, 180, 2).p("meal", 2.4, 0.62, 3.3, 0, 3);
 		a.p("music_drum", 6.9, 0, 0.8, 0, 2).p("music_drum", 0.8, 0, 7.0, 0, 1).p("books_stack", 7.3, 0, 2.6, 0, 2);
 		a.l("lamp_floor", 4.0, 0, 5.4, 0, 1).l("lantern_hung", 2.0, 2, 3.6, 0, 0);
-		a.mark("upper.house3.in", 4.6, 0, 5.0, 180).mark("upper.house3.table.seat", 2.4, 0, 4.1, 180).mark("upper.house3.harmonium.seat", 6.5, 0, 6.0, -90).mark("upper.house3.chair.seat", 5.0, 0, 2.6, -40);
+		a.mark("upper.house3.in", 4.6, 0, 5.0, 180).mark("upper.house3.table.seat", 2.4, 0, 4.1, 180).mark("upper.house3.harmonium.seat", 6.5, 0, 6.0, -90).mark("upper.house3.chair.seat", 5.06, 0, 2.67, -40);
 		At b = new At(c, x0 + 1, top, z0 + 1);
 		b.p("bed_wood", 1.4, 0, 2.2, 0, 2).p("chest", 2.4, 0, 4.6, 90, 1).p("books_stack", 0.6, 0, 4.2, 0, 1).l("lantern", 0.6, 0, 3.6, 0, 2).p("rug_long", 1.5, 0.01, 4.8, 90, 2);
 		b.mark("upper.house3.bed", 2.5, 0, 3.0, 90);
@@ -287,7 +287,7 @@ final class Homes {
 		d.p("chair_arm", 3.4, 0, 9.8, 180, 1).p("meal", 3.4, 0.77, 8.6, 0, 1).p("cups", 3.8, 0.77, 8.4, 0, 2).l("candles", 3.4, 0.77, 7.4, 0, 1).p("fruit_bowl", 3.4, 0.77, 4.4, 0, 0).p("photos", 2.0, 1.4, 0.5, 0, 6);
 		d.p("covered_chair", 0.9, 0, 9.9, -140, 1).p("covered_big", 1.6, 0, 0.7, 0, 1).p("covered_big", 5.6, 0, 10.2, 180, 0).p("crest_banner", 5.0, 2.2, 0.5, 0, 0).p("figurehead", 0.5, 1.4, 4.2, -90, 2).p("rug_big", 3.4, 0.005, 4.6, 90, 0);
 		d.l("lamp_oil_hung", 3.4, 3, 5.4, 0, 1);
-		d.mark("upper.house4.table.seat", 3.4, 0, 9.8, 180).mark("upper.house4.in", 1.4, 0, 7.6, -90);
+		d.mark("upper.house4.table.seat", 3.4, 0, 9.71, 180).mark("upper.house4.in", 1.4, 0, 7.6, -90);
 		c.mark("upper.house4.hall", 222.4, y, 254.0, 90);
 		// Above: one half lived in, one half under sheets.
 		c.fill(226, first, z0 + 1, 226, first + 3, z1 - 1, up.wall());

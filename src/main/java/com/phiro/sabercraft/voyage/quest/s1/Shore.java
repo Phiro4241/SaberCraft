@@ -428,7 +428,7 @@ public final class Shore {
 		calf.name = "";
 		calf.roll = 14.0F;
 		calf.act("dead");
-		Actor bo = s.cast("bo", Where.map(536.6, 76.0, 446.0, 180.0F));
+		Actor bo = s.cast("bo", Where.map(536.6, 76.0, 445.6, 180.0F));
 		bo.act("").hold("");
 		bo.talk = "";
 		String[] looks = {"fisher:4", "woman:6", "old:2", "man:9", "fisher:11", "woman:3"};
