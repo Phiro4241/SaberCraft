@@ -9,10 +9,12 @@ import net.minecraft.nbt.ListTag;
 import com.phiro.sabercraft.voyage.VoyageProgress;
 
 /**
- * Phase 34: the journal: the mission with what was learnt on it, tasks beside it with their steps,
- * notes and the people one has met. What is chosen on the left is told on the right.
+ * Phase 34: the journal: the story so far in one piece, the mission with what has happened on it and
+ * what was learnt, tasks beside it with their steps, notes and the people one has met. What is
+ * chosen on the left is told on the right.
  */
 final class JournalSheet extends Book {
+	private static final String STORY = "story";
 	private static String kept = "";
 	private String chosen = kept;
 
@@ -61,7 +63,15 @@ final class JournalSheet extends Book {
 			}
 		}
 
-		return List.of(main, side, notes, people, done.reversed());
+		List<Row> story = state.getListOrEmpty("story").isEmpty() ? List.of() : List.of(new Row(STORY, "journal", Words.of("ui.story"), "", LAMP, false));
+		return List.of(story, main, side, notes, people, done.reversed());
+	}
+
+	/** What is open at first: the mission one is on, else whatever comes first. */
+	private String first(List<List<Row>> all) {
+		String tracked = "quest." + this.host.state().getStringOr("tracked", "");
+		List<String> ids = all.stream().flatMap(List::stream).map(Row::id).toList();
+		return ids.contains(tracked) ? tracked : ids.isEmpty() ? "" : ids.getFirst();
 	}
 
 	@Override
@@ -71,7 +81,7 @@ final class JournalSheet extends Book {
 		List<List<Row>> all = this.rows();
 
 		if (this.chosen.isEmpty() || all.stream().flatMap(List::stream).noneMatch(row -> row.id.equals(this.chosen))) {
-			this.chosen = all.stream().flatMap(List::stream).map(Row::id).findFirst().orElse("");
+			this.chosen = this.first(all);
 		}
 
 		if (this.chosen.isEmpty()) {
@@ -80,7 +90,7 @@ final class JournalSheet extends Book {
 		}
 
 		float mid = this.bx0 + Math.clamp((this.bx1 - this.bx0) * 0.36F, 130.0F, 250.0F);
-		String[] heads = {"ui.journal.main", "ui.journal.side", "ui.journal.notes", "ui.journal.people", "ui.journal.done"};
+		String[] heads = {"", "ui.journal.main", "ui.journal.side", "ui.journal.notes", "ui.journal.people", "ui.journal.done"};
 		float off = this.area("list", this.bx0, this.by0, mid, this.by1);
 		float y = this.by0 - off;
 
@@ -89,7 +99,7 @@ final class JournalSheet extends Book {
 				continue;
 			}
 
-			y = this.heading(Words.of(heads[k]), this.bx0, mid - 6.0F, y + 2.0F) + 1.0F;
+			y = heads[k].isEmpty() ? y + 2.0F : this.heading(Words.of(heads[k]), this.bx0, mid - 6.0F, y + 2.0F) + 1.0F;
 
 			for (Row row : all.get(k)) {
 				float high = row.under.isEmpty() ? 13.0F : 13.0F + ink.row(SMALL);
@@ -130,6 +140,8 @@ final class JournalSheet extends Book {
 
 		if (this.chosen.startsWith("quest.")) {
 			this.quest(this.chosen.substring(6), x0, this.by0, this.bx1, this.by1);
+		} else if (this.chosen.equals(STORY)) {
+			this.story(x0);
 		} else if (this.chosen.startsWith("note.")) {
 			this.leaf(this.chosen, x0);
 		} else {
@@ -202,6 +214,14 @@ final class JournalSheet extends Book {
 			}
 		}
 
+		// What has happened on it.
+		List<String> recap = strings(quest.getListOrEmpty("recap"));
+
+		if (!recap.isEmpty()) {
+			y = this.heading(Words.of("ui.story.recap"), x0, x1 - 8.0F, y + 7.0F) + 1.0F;
+			y = this.told(recap, x0, x1, y, tone, WORDS);
+		}
+
 		// What was learnt on it.
 		List<String> learnt = strings(this.host.state().getListOrEmpty("journal")).stream().filter(note -> note.startsWith(id + ".")).toList();
 
@@ -218,6 +238,48 @@ final class JournalSheet extends Book {
 
 				y += 4.0F;
 			}
+		}
+
+		this.endArea("text", y);
+	}
+
+	/** Short paragraphs under each other, each with its mark. */
+	private float told(List<String> lines, float x0, float x1, float y, int tone, int words) {
+		for (String line : lines) {
+			this.ink.diamond(x0 + 2.5F, y + 3.5F, 1.4F, Ink.tone(tone, 0.8F));
+			y = this.ink.block(Words.of(line), x0 + 9.0F, y, x1 - x0 - 17.0F, Ink.tone(words, 1.0F), BODY) + 4.0F;
+		}
+
+		return y;
+	}
+
+	/** Everything one has to know, a paragraph for each mission, then where one is and what is still unknown. */
+	private void story(float x0) {
+		Ink ink = this.ink;
+		CompoundTag state = this.host.state();
+		float off = this.area("text", x0, this.by0, this.bx1, this.by1);
+		float y = this.by0 - off + 2.0F;
+		ink.engraved(Words.of("ui.story.kind"), x0, y, Ink.tone(LAMP, 0.95F), SMALL, 1.0F);
+		y += ink.row(SMALL) + 3.0F;
+		y = ink.block(Words.of("ui.story"), x0, y, this.bx1 - x0 - 8.0F, Ink.tone(0xFFF0D6, 1.0F), this.tight() ? 1.0F : 2.0F) + 5.0F;
+		y = this.told(strings(state.getListOrEmpty("story")), x0, this.bx1, y, LAMP, WORDS);
+		String tracked = state.getStringOr("tracked", "");
+		ListTag quests = state.getListOrEmpty("quests");
+
+		for (int i = 0; i < quests.size(); i++) {
+			CompoundTag quest = quests.getCompoundOrEmpty(i);
+
+			if (quest.getStringOr("id", "").equals(tracked) && quest.contains("goal")) {
+				y = this.heading(Words.of("ui.story.now"), x0, this.bx1 - 8.0F, y + 5.0F) + 1.0F;
+				y = this.told(List.of(quest.getStringOr("goal", "")), x0, this.bx1, y, LAMP, 0xFFE7BF);
+			}
+		}
+
+		List<String> open = strings(state.getListOrEmpty("open"));
+
+		if (!open.isEmpty()) {
+			y = this.heading(Words.of("ui.story.open"), x0, this.bx1 - 8.0F, y + 5.0F) + 1.0F;
+			y = this.told(open, x0, this.bx1, y, TEAL, WORDS);
 		}
 
 		this.endArea("text", y);

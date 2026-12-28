@@ -120,7 +120,7 @@ $m10.shell.2 = Nimmt die schon auf? | Is it recording yet?
 $m10.shell.3 = Ja, Pip. Und jetzt alle zusammen! | Yes, Pip. And now, all together!
 $m10.shell.4 = Welche Strophe? | Which verse?
 $m10.shell.5 = Es gibt nur eine, Bo. | There's only one, Bo.
-$m10.shell.6 = Das ist unser Lied. Aber sie singen es weiter. Es hat einen Schluss? | That's our song. But they go on singing. It has an ending?
+$m10.shell.6 = Das ist unser Lied. Aber bei uns hört es hier auf. Die singen ja noch weiter! | That's our song. But this is where ours stops. They're still singing!
 $m10.shell.7 = Mach das aus. | Turn it off.
 $m10.shell.8 = MACH DAS AUS! | TURN IT OFF!
 
@@ -139,7 +139,7 @@ $m10.t.wenna = Achte auf das Kind mit der Laterne! Es kennt den Schluss! | Watch
 
 $m10.rise.1 = Ein Tiefsänger ... Und das Meer! Es kommt zurück! | A deepsinger ... And the sea! It's coming back!
 $m10.rise.2 = Es war nie fort. Es war die ganze Zeit da unten. | It was never gone. It was down there all the time.
-$m10.rise.3 = Zweiundzwanzig Jahre lang habe ich das Lied falsch gesungen ... | For twenty-two years I sang the song wrong ...
+$m10.rise.3 = Zweiundzwanzig Jahre lang habe ich das Lied nie zu Ende gesungen ... | For twenty-two years I never sang the song to its end ...
 $m10.last.1 = Ich habe auf euch gewartet! | I waited for you!
 $m10.last.2 = Ihr seid nicht gekommen! Keiner ist gekommen! | You didn't come! Nobody came!
 $m10.last.3 = Sieh mich nicht so an ... | Don't look at me like that ...

@@ -6,8 +6,8 @@ import java.util.List;
 /**
  * Phase 34: a condition as written in the chapter's script: what is known, decided, counted.
  * {@code a, !b} both have to hold; {@code a / b} one is enough; {@code credits>=40} compares a
- * count; {@code done:m4}, {@code at:m4.gate}, {@code active:s2} ask how far a quest is;
- * {@code night}, {@code day}, {@code fog} ask the clock.
+ * count; {@code done:m4}, {@code at:m4.gate}, {@code past:m4.gate} (that stage is over),
+ * {@code active:s2} ask how far a quest is; {@code night}, {@code day}, {@code fog} ask the clock.
  */
 public interface Cond {
 	Cond ALWAYS = session -> true;
@@ -93,6 +93,11 @@ public interface Cond {
 		if (term.startsWith("at:")) {
 			String stage = term.substring(3);
 			return session -> session.at(stage);
+		}
+
+		if (term.startsWith("past:")) {
+			String stage = term.substring(5);
+			return session -> session.past(stage);
 		}
 
 		if (term.contains(" ")) {

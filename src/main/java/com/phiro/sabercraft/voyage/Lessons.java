@@ -33,6 +33,7 @@ public final class Lessons implements Feature {
 			new Lesson("travel", "hint.chart.travel", false, s -> s.done("m2") && s.has("hinted.chart") && open(s) && s.travelRefused() == null && goal(s) > 160.0),
 			new Lesson("lamp", "hint.lamp", false, s -> s.done("m1") && s.has("has.lamp") && !s.has("tmp.lamp") && open(s) && s.night() && !Vehicles.riding(s) && s.zone("in.").isEmpty()),
 			new Lesson("journal", "hint.journal", false, s -> s.has("hinted.chart") && open(s) && s.travelRefused() == null && s.stages().stream().filter(stage -> !stage.silent).count() > 1),
+			new Lesson("story", "hint.story", false, s -> s.has("hinted.chart") && open(s) && s.past("m2.tower")),
 			new Lesson("menu", "hint.menu", false, s -> s.has("hinted.chart") && open(s) && s.left("lesson.menu") <= 0));
 
 	/** What a session keeps of it. */

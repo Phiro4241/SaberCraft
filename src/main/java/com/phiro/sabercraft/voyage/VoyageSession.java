@@ -403,6 +403,20 @@ public final class VoyageSession {
 		return dot > 0 && stage.substring(dot + 1).equals(this.progress.quests.get(stage.substring(0, dot)));
 	}
 
+	/** Whether that stage is over ({@code quest.stage}): a later one goes on, or the whole quest is done. */
+	public boolean past(String stage) {
+		int dot = stage.indexOf('.');
+		Quest quest = dot < 0 ? null : Quests.get(stage.substring(0, dot));
+		String now = quest == null ? null : this.progress.quests.get(quest.id);
+
+		if (now == null) {
+			return false;
+		}
+
+		int index = quest.order().indexOf(stage.substring(dot + 1));
+		return index >= 0 && (VoyageProgress.DONE.equals(now) || quest.order().indexOf(now) > index);
+	}
+
 	public Quest.@Nullable Stage stage(String quest) {
 		Quest q = Quests.get(quest);
 		String stage = this.progress.quests.get(quest);
@@ -2067,10 +2081,13 @@ public final class VoyageSession {
 				q.put("parts", parts);
 			}
 
+			q.put("recap", Recap.known(this, quest.id));
 			quests.add(q);
 		}
 
 		tag.put("quests", quests);
+		tag.put("story", Recap.known(this, "story"));
+		tag.put("open", Recap.known(this, "open"));
 		tag.putString("tracked", this.shown());
 		tag.put("journal", strings(this.progress.journal));
 		tag.put("places", strings(this.progress.places));

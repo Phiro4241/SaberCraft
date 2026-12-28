@@ -72,19 +72,19 @@ jorin: Das war Direktorin Thorne. Ich hätte sie da rausholen sollen. Du warst s
 
 == m5.ring.song
 jorin: Die Kleine sagt, ich singe das Lied falsch. Stimmt das? | The little girl says I sing the song wrong. Is that true?
-* Ja. Du hörst vor dem Schluss auf. | Yes. You stop before the end.
+* Ja. Die letzte Zeile geht anders. | Yes. The last line goes differently.
 * [c2.jorin.fought] (Noch einmal zuschlagen.) | (Strike again.) -> END <<do m5.again>>
-* (Den Schluss für ihn summen.) | (Hum the ending for him.) -> hum
+* (Die letzte Zeile für ihn summen.) | (Hum the last line for him.) -> hum
 * Warum singst du es überhaupt? | Why do you sing it at all? -> still
-jorin: Ich weiß nicht mehr, wie es endet. Ich hab es vergessen, und außer uns kennt es niemand. | I don't remember how it ends. I've forgotten, and nobody knows it but us.
+jorin: Ich weiß nicht mehr, wie die letzte Zeile geht. Ich hab sie vergessen, und außer uns kennt sie niemand. | I don't remember how the last line goes. I've forgotten it, and nobody knows it but us.
 -> END
 @still
 jorin: Weil es mir jemand jeden Abend vorgesungen hat. Dir auch. Es ist das Einzige, was ich von früher noch habe. | Because somebody sang it to me every night. To you, too. It's the only thing I have left from those days.
 -> END
 @hum
-~: Du summst den Schluss, ohne nachzudenken. Einer der Steine im Kreis singt den letzten Ton mit. <<sound voyage.stone_4; set c2.jorin.hummed>> | You hum the ending without thinking. One of the stones in the ring joins in on the last note.
+~: Du summst die letzte Zeile, ohne nachzudenken. Einer der Steine im Kreis singt leise mit. <<sound voyage.stone_4; set c2.jorin.hummed>> | You hum the last line without thinking. One of the stones in the ring softly sings along.
 ~: Er sagt lange nichts. | He says nothing for a long time. <<does jorin still>>
-jorin: So geht es also zu Ende. Danke. | So that's how it ends. Thank you.
+jorin: Stimmt. So ging sie. Danke. | That's right. That's how it went. Thank you.
 
 == m5.ring.face
 jorin: Du erkennst mich wirklich nicht. | You really don't recognize me. <<mood jorin low>>

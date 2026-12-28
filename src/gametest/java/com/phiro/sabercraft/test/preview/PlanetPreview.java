@@ -252,6 +252,7 @@ public final class PlanetPreview {
 				case "--tight" -> code |= PlanetCheck.tight();
 				case "--check" -> code = PlanetCheck.run();
 				case "--scout" -> code = ScoutCheck.run();
+				case "--story" -> code = com.phiro.sabercraft.voyage.StoryCheck.run(args[++i]);
 				case "--scout-floor" -> ScoutCheck.floor(Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]));
 				case "--cells" -> {
 					int[] at = new int[6];

@@ -174,6 +174,13 @@ final class Samples {
 		}
 
 		state.put("quests", quests);
+
+		// Somewhere in particular, with what was decided there: "at m6.lamp c2.lamp.lit".
+		if (how.startsWith("at ")) {
+			String[] words = how.substring(3).split(" ");
+			com.phiro.sabercraft.voyage.StoryCheck.tell(com.phiro.sabercraft.voyage.StoryCheck.at(words[0], java.util.Arrays.copyOfRange(words, 1, words.length)), state);
+		}
+
 		state.put("journal", fresh ? list() : list("rumour.1", "rumour.5"));
 		state.put("places", all ? list(Places.all().stream().map(Places.Place::id).toArray(String[]::new)) : fresh ? list("keelhaven") : list("keelhaven", "uppertown", "oldquay", "lighthouse", "saltflats", "farms", "mistwharf"));
 		state.put("people", fresh ? list() : list("kestrel", "mira", "sefa", "juna", "bexa", "nilo", "wenna"));
