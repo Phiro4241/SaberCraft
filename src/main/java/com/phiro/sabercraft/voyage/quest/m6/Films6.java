@@ -21,7 +21,7 @@ public final class Films6 {
 	private static final Where BOY = Where.map(293.75, 85.0, 361.35, 180.0F);
 	private static final Where CHILD = Where.map(292.75, 85.0, 361.35, 180.0F);
 	/** The children in the hall, that evening: two rows, a way between them. */
-	private static final double[][] ROWS = {{290.9, 355.3}, {291.8, 355.5}, {292.7, 355.2}, {294.9, 355.3}, {295.8, 355.5}, {290.7, 356.7}, {291.6, 356.9}, {292.5, 356.6}, {295.0, 356.8}, {295.9, 356.6}, {291.0, 358.1}, {292.1, 358.2}, {295.3, 358.1}};
+	private static final double[][] ROWS = {{290.9, 355.3}, {291.8, 355.5}, {292.7, 355.2}, {294.9, 355.3}, {295.8, 355.5}, {290.5, 357.25}, {291.6, 356.9}, {292.5, 356.6}, {295.0, 356.8}, {295.9, 356.6}, {291.55, 357.95}, {292.35, 358.2}, {295.3, 358.1}};
 
 	private Films6() {
 	}

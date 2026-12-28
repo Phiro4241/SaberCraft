@@ -116,6 +116,11 @@ public final class Life {
 		Soul soul = this.souls.get(who);
 		Actor actor = s.actor(who);
 
+		if (Day.thing(who)) {
+			this.lay(s, who, day, actor, now);
+			return;
+		}
+
 		if (soul != null && actor != soul.a) {
 			// (A quest made another of them, or gave them back for good.)
 			this.forget(soul);
@@ -194,6 +199,24 @@ public final class Life {
 			soul.day = day;
 			soul.speed = day.speed();
 			soul.entry = null;
+		}
+	}
+
+	/** A thing that lies about on some days: laid there and taken away while nobody looks. */
+	private void lay(VoyageSession s, String who, @Nullable Day day, @Nullable Actor there, boolean now) {
+		Place home = day == null ? null : day.home();
+
+		if (home == null) {
+			if (there != null && (now || this.unseen(s, there.where()))) {
+				s.remove(there);
+			}
+		} else if (there == null && (now || this.unseen(s, home.where()))) {
+			Actor thing = new Actor(who, day.look(), home.where());
+			thing.roll = day.lies();
+			thing.attentive = false;
+			thing.talks = false;
+			s.add(thing);
+			thing.quest = "";
 		}
 	}
 

@@ -19,9 +19,10 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 /**
  * Phase 34: the day of someone with a name as {@code assets/sabercraft/life/days.txt} tells it (the
  * rules stand at its head). Of several days of one person the first whose condition holds counts;
- * if none does, they are nowhere (dead, taken, not yet here).
+ * if none does, they are nowhere (dead, taken, not yet here). A head with {@code lies:<roll>} is no
+ * person but a thing that is at its home while the condition holds, turned on its side so far.
  */
-record Day(String who, Cond when, String homeName, double speed, String look, List<Entry> entries) {
+record Day(String who, Cond when, String homeName, double speed, String look, @Nullable Float lies, List<Entry> entries) {
 	/** From that hour on it goes round these stops (if the condition holds). */
 	record Entry(double hour, Cond when, List<Stop> stops) {
 	}
@@ -57,6 +58,11 @@ record Day(String who, Cond when, String homeName, double speed, String look, Li
 		}
 
 		return null;
+	}
+
+	/** Whether that key belongs to a thing that lies about, not to a person. */
+	static boolean thing(String who) {
+		return all().get(who).getFirst().lies != null;
 	}
 
 	/** What one does at this hour. */
@@ -131,6 +137,7 @@ record Day(String who, Cond when, String homeName, double speed, String look, Li
 					String home = "";
 					double speed = 1.35;
 					String look = "";
+					Float lies = null;
 
 					for (int i = 1; i < words.length; i++) {
 						if (words[i].startsWith("home:")) {
@@ -139,10 +146,12 @@ record Day(String who, Cond when, String homeName, double speed, String look, Li
 							speed = Double.parseDouble(words[i].substring(6));
 						} else if (words[i].startsWith("look:")) {
 							look = words[i].substring(5);
+						} else if (words[i].startsWith("lies:")) {
+							lies = Float.valueOf(words[i].substring(5));
 						}
 					}
 
-					day = new Day(words[0], when, home, speed, look, new ArrayList<>());
+					day = new Day(words[0], when, home, speed, look, lies, new ArrayList<>());
 					days.computeIfAbsent(words[0], unused -> new ArrayList<>()).add(day);
 					continue;
 				}

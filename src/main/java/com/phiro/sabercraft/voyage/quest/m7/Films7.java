@@ -317,7 +317,7 @@ public final class Films7 {
 				.shot(168, Point.at(343.0, 88.7, 267.2), Point.at(362.0, 84.0, 258.0), Point.at(343.6, 88.4, 267.0), Point.at(362.0, 86.0, 258.0)).fov(0.92).without().free()
 				.at(0, s -> {
 					String[] looks = {"docker:4", "woman:2", "old:4", "child:8", "fisher:2"};
-					double[][] at = {{348.4, 262.0}, {349.3, 263.9}, {348.9, 265.6}, {348.2, 266.1}, {346.9, 268.0}};
+					double[][] at = {{348.4, 262.0}, {349.3, 263.9}, {349.1, 265.6}, {348.55, 265.2}, {345.8, 267.3}};
 
 					for (int i = 0; i < looks.length; i++) {
 						figure(s, "m7.w." + i, looks[i], Where.map(at[i][0], 86.0, at[i][1], -86.0F + i * 53 % 24)).act(i == 3 ? "handhold" : "");
@@ -345,20 +345,21 @@ public final class Films7 {
 		s.cast("nilo", "town.market.nilo").act("tinker").hold("tool");
 		figure(s, "m7.t.0", "woman:6", Where.map(274.6, 86.0, 262.4, 120.0F)).act("talk").hold("basket");
 		figure(s, "m7.t.1", "docker:3", Where.map(275.9, 86.0, 260.6, 60.0F)).act("carry").hold("crate");
-		figure(s, "m7.t.3", "docker:5", Where.map(282.6, 86.0, 263.2, 90.0F)).hold("sack").walk(List.of(new Vec3(282.6, 86.0, 263.2), new Vec3(271.0, 86.0, 264.4)), 1.15F, 90.0F, null);
-		figure(s, "m7.t.2", "old:5", Where.map(272.2, 86.0, 264.6, 200.0F)).act("").hold("cane");
+		// (Between the stalls, not through them.)
+		s.walk(figure(s, "m7.t.3", "docker:5", Where.map(282.6, 86.0, 263.2, 90.0F)).hold("sack"), Where.map(271.4, 86.0, 265.6, 90.0F), 1.15, null);
+		figure(s, "m7.t.2", "old:5", Where.map(273.2, 86.0, 266.2, 200.0F)).act("").hold("cane");
 		s.cast("marl", "town.cantina.marl").act("polish").hold("mug");
 		s.cast("sefa", Where.map(348.0, 86.0, 266.6, -100.0F)).act("write").hold("book");
 		String[] kids = {"child:1", "child:8", "child:3"};
 
 		for (int i = 0; i < 3; i++) {
-			Actor kid = figure(s, "m7.k." + i, kids[i], Where.map(346.6 + i * 1.1, 86.0, 260.7 + i % 2 * 1.2, 40.0F + i * 110.0F));
+			Actor kid = figure(s, "m7.k." + i, kids[i], Where.map(345.6 + i * 1.05, 86.0, 260.7 + i % 2 * 0.9, 40.0F + i * 110.0F));
 			kid.act(i == 1 ? "dance" : "laugh");
 			kid.scale = 0.85F + i * 0.07F;
 		}
 
 		figure(s, "m7.q.0", "fisher:2", Where.map(343.8, 86.0, 267.6, -60.0F)).act("mend").hold("net");
-		figure(s, "m7.q.1", "man:7", Where.map(344.6, 86.0, 260.2, -120.0F)).act("talk");
+		figure(s, "m7.q.1", "man:7", Where.map(343.2, 86.0, 261.2, -132.0F)).act("talk");
 		s.cast("ansa", Where.map(284.3, 87.0, 222.0, 172.0F)).act("write").hold("slate");
 	}
 
@@ -383,7 +384,7 @@ public final class Films7 {
 
 	private static void crowd(VoyageSession s) {
 		String[] looks = {"woman:4", "man:8", "docker:2", "old:4", "child:3", "fisher:1", "woman:9"};
-		double[][] at = {{343.6, 262.0}, {347.2, 265.2}, {346.4, 268.4}, {344.6, 269.0}, {342.8, 260.0}, {347.0, 261.0}, {343.4, 270.6}};
+		double[][] at = {{343.8, 261.3}, {347.2, 265.2}, {345.6, 267.6}, {344.4, 269.0}, {342.8, 260.0}, {347.0, 261.0}, {343.4, 270.6}};
 
 		for (int i = 0; i < looks.length; i++) {
 			figure(s, "m7.n." + i, looks[i], Where.map(at[i][0], 86.0, at[i][1], -90.0F + i * 37 % 50 - 25.0F)).act(i % 2 == 0 ? "lookout" : "").headPitch = -30.0F;

@@ -186,12 +186,14 @@ final class VoyageAudit {
 	private static double least(Actor a, Actor b) {
 		boolean thing = a.look.startsWith("prop:") || b.look.startsWith("prop:");
 		boolean stand = a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND;
-		return !thing ? stand ? 0.7 : 0.5 : a.look.startsWith("prop:") && b.look.startsWith("prop:") || !stand ? 0.0 : 0.5;
+		// (A child that is held by the hand walks close by.)
+		boolean child = a.look.startsWith("child") || b.look.startsWith("child");
+		return !thing ? stand && !child ? 0.7 : 0.5 : a.look.startsWith("prop:") && b.look.startsWith("prop:") || !stand ? 0.0 : 0.5;
 	}
 
 	/** (Beasts, ships, gulls in the air, the stone that is held up, small animals and droids that hover have their own rules.) */
 	private static boolean person(Actor a) {
-		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("gulls") && !a.look.equals("stone:lintel") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
+		return !CRAFTS.contains(a.look.split(":")[0]) && !a.look.startsWith("echo:") && !a.look.startsWith("gulls") && !a.look.equals("stone:lintel") && a.height > 1.2F && a.height < 2.6F && a.radius < 0.6F && a.pose != Actor.Pose.SWIM && a.pose != Actor.Pose.RIDE;
 	}
 
 	private static String tell(Actor a) {
@@ -207,7 +209,9 @@ final class VoyageAudit {
 		}
 
 		if (a.pose == Actor.Pose.STAND || a.pose == Actor.Pose.CROUCH || a.pose == Actor.Pose.KNEEL) {
-			double top = top(level, new AABB(at.x - 0.22, at.y - 1.5, at.z - 0.22, at.x + 0.22, at.y + 0.6, at.z + 0.22));
+			// (Aboard, the table and the couch's back are an unseen row higher than they are drawn, so that nobody climbs them.)
+			boolean ship = !a.place.equals(Where.PLANET);
+			double top = top(level, new AABB(at.x - 0.22, at.y - 1.5, at.z - 0.22, at.x + 0.22, at.y + 0.6, at.z + 0.22), ship ? at.y + 0.05 : Double.MAX_VALUE);
 
 			// (What moves carries them: a lift, a crate.)
 			if (Double.isNaN(top) || top < at.y - 0.13) {
@@ -224,7 +228,7 @@ final class VoyageAudit {
 				return String.format(Locale.ROOT, "SUNK %.2f INTO THE GROUND", top - at.y);
 			}
 
-			if (!Double.isNaN(top(level, new AABB(at.x - 0.12, at.y + 0.75, at.z - 0.12, at.x + 0.12, at.y + (a.pose == Actor.Pose.STAND ? 1.65 : 1.0), at.z + 0.12)))) {
+			if (!(ship && a.look.startsWith("prop:")) && !Double.isNaN(top(level, new AABB(at.x - 0.12, at.y + 0.75, at.z - 0.12, at.x + 0.12, at.y + (a.pose == Actor.Pose.STAND ? 1.65 : 1.0), at.z + 0.12)))) {
 				return "IN A WALL";
 			}
 		} else if (a.pose == Actor.Pose.SIT) {
@@ -232,6 +236,13 @@ final class VoyageAudit {
 			double top = top(level, new AABB(at.x - 0.2, at.y - 0.6, at.z - 0.2, at.x + 0.2, at.y + 1.1, at.z + 0.2), a.place.equals(Where.PLANET) ? Double.MAX_VALUE : at.y + SEAT + 0.05);
 
 			if (Double.isNaN(top) || top < at.y + SEAT - 0.2) {
+				// (On a crate, on a stool that somebody put there: a thing, not a block.)
+				for (Actor other : s.actors()) {
+					if (other.look.startsWith("prop:") && !other.hidden && other.place.equals(a.place) && Math.hypot(other.x - a.x, other.z - a.z) < 0.35 && Math.abs(other.y - a.y) < 0.2) {
+						return null;
+					}
+				}
+
 				return "SITS ON NOTHING";
 			}
 

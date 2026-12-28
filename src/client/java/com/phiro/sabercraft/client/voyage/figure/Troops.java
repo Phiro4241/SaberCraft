@@ -18,7 +18,7 @@ final class Troops {
 	}
 
 	static void all(Map<String, Figures.Maker> to) {
-		to.put("storm", v -> trooper(number(v), false));
+		to.put("storm", v -> v.startsWith("bare") ? bare(number(v)) : trooper(number(v), false));
 		to.put("shock", v -> trooper(number(v), true));
 		to.put("scout", v -> scout(number(v)));
 		to.put("heavy", v -> heavy(number(v)));
@@ -40,6 +40,13 @@ final class Troops {
 		b.life = 0.65F;
 		b.feet = 0.13F;
 		return b;
+	}
+
+	/** One of them without a helmet ({@code storm:bare}): there is somebody under it. */
+	private static FigureModel bare(int v) {
+		Wardrobe w = armour(new Wardrobe(soldier()).colours(0xC99878, 0x5A4030, 0x4E5E6A), 0xEDEBE6);
+		w.collar(PeopleTiles.CANVAS, 0x2A2C30, 0.04F, -0.01F).head(v % 2 == 0 ? PeopleTiles.FACE_PLAIN : PeopleTiles.FACE_ROUGH, 0, 1, 0, 1.0F).hair(Wardrobe.CROP);
+		return w.done();
 	}
 
 	/** The white armour without its helmet. */

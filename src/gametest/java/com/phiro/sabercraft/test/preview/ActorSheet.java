@@ -254,7 +254,7 @@ final class ActorSheet {
 
 	/** An actor where it stands in a view of the planet, in the light that is there. */
 	static void stand(String spec, Raster raster, BlockQuads.Texture atlas, Vec3 eye, java.util.function.ToDoubleFunction<Vec3> light) {
-		// (The size is the 14th value, or a last word like *0.72 behind the numbers; the 15th is the state.)
+		// (The size is the 14th value, or a last word like *0.72 behind the numbers; the 15th is the state, the 16th how far it lies on its side.)
 		String[] f = (spec.contains("*") ? spec.substring(0, spec.indexOf('*')) : spec).split(",", -1);
 		float size = spec.contains("*") ? Float.parseFloat(spec.substring(spec.indexOf('*') + 1)) : f.length > 13 ? Float.parseFloat(f[13]) : 1.0F;
 		float[] n = new float[8];
@@ -292,6 +292,7 @@ final class ActorSheet {
 		actor.view.y = n[1];
 		actor.view.z = n[2];
 		actor.view.pitch = n[4];
+		actor.view.roll = f.length > 15 ? Float.parseFloat(f[15]) : 0.0F;
 		actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
 			float[] xyz = new float[12];
 			float[] uv = new float[8];

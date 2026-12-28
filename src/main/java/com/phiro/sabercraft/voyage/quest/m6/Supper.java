@@ -19,15 +19,19 @@ public final class Supper {
 	private static final double TOP = 7.77;
 	/** Over the middle of the table; nothing of the ship is there. */
 	private static final BlockPos LAMP = new BlockPos(16, 9, 27);
-	/** Where each of them sits, as an angle round the table (0: towards +x, 90: towards +z). */
-	private static final double MIRA = 80.0;
+	/**
+	 * Where each of them sits, as an angle round the table (0: towards +x, 90: towards +z). The hold's wall is near on the far side:
+	 * between 160 and 280 nobody has room. The couch goes from 70 to 140, stools stand everywhere else. The player sits between
+	 * Mira, who has Dax at her elbow, and Kestrel, who has the plate beside her that nobody sits at; next to that one sits Elin.
+	 */
+	private static final double DAX = 152.0;
+	private static final double MIRA = 128.0;
 	private static final double PLAYER = 104.0;
-	private static final double KESTREL = 128.0;
-	private static final double TAMSIN = 218.0;
-	private static final double DAX = 254.0;
-	private static final double ELIN = 290.0;
-	private static final double EMPTY = 322.0;
-	private static final double RORRAK = 352.0;
+	private static final double KESTREL = 80.0;
+	private static final double EMPTY = 53.0;
+	private static final double ELIN = 26.0;
+	private static final double TAMSIN = 358.0;
+	private static final double RORRAK = 326.0;
 
 	private Supper() {
 	}
@@ -114,7 +118,7 @@ public final class Supper {
 
 	/** Those who stay when one gets up. */
 	public static void after(VoyageSession s) {
-		s.cast("mira", Where.falcon(18.9, DECK, 29.0, 120.0F)).pose(Actor.Pose.STAND).act("serve").hold("");
+		s.cast("mira", round(ELIN + 13.5, 2.15, DECK)).pose(Actor.Pose.STAND).act("serve").hold("");
 		s.cast("kestrel", round(KESTREL, 2.75, DECK)).pose(Actor.Pose.SIT).act("think").hold("");
 		s.cast("dax", round(DAX, 2.35, DECK)).pose(Actor.Pose.SIT).act("").hold("mug");
 		s.cast("elin", Where.falcon(22.4, DECK, 29.4, 100.0F)).pose(Actor.Pose.STAND).act("").hold("");
@@ -157,7 +161,7 @@ public final class Supper {
 		Actor elin = s.actor("elin");
 
 		if (elin != null) {
-			elin.at(round(ELIN + 10.0, 2.15, DECK));
+			elin.at(round(ELIN + 13.5, 2.15, DECK));
 			elin.pose(Actor.Pose.STAND).act("").hold("tray");
 			s.dismiss("m6.plate.4");
 		}
