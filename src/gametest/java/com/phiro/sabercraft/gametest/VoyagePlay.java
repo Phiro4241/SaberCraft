@@ -1656,6 +1656,13 @@ public final class VoyagePlay {
 
 				bumps = round && this.context.computeOnClient(client -> client.player.horizontalCollision) ? bumps + 1 : 0;
 
+				// (A step too high to walk up: anybody hops.)
+				if (bumps > 2 && bumps % 12 == 3 && this.context.computeOnClient(client -> goal.y - client.player.getY() > 0.62)) {
+					this.context.getInput().holdKey(GLFW.GLFW_KEY_SPACE);
+					this.context.waitTicks(2);
+					this.context.getInput().releaseKey(GLFW.GLFW_KEY_SPACE);
+				}
+
 				if (bumps > 20) {
 					int key = sides++ % 2 == 0 ? GLFW.GLFW_KEY_D : GLFW.GLFW_KEY_A;
 					this.context.getInput().holdKey(key);
@@ -1988,6 +1995,7 @@ public final class VoyagePlay {
 
 		for (int i = 0; i < most && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
 			if (this.context.computeOnClient(client -> FilmPlayer.ageForTest()) > 22) {
+				VoyageJumps.skipped();
 				this.context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
 			}
 

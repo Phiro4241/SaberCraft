@@ -1160,7 +1160,7 @@ public abstract class Boss extends Foe {
 	/** Further than this (blocks) no move of its takes it in one tick: what the tests hold it to. */
 	public double fastest() {
 		if (this.flyTo != null && this.flyFrom != null) {
-			return 0.4 + (this.flyFrom.distanceTo(this.flyTo) + 4.0 * this.flyHigh) / this.flyLong;
+			return Math.max(1.3, 0.4 + (this.flyFrom.distanceTo(this.flyTo) + 4.0 * this.flyHigh) / this.flyLong);
 		}
 
 		// (A leap that has just come down.)

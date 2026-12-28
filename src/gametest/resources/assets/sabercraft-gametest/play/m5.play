@@ -73,7 +73,7 @@ quick off; wait 60
 at 755.6 20 374.4 -135 0; wait 6; look @mother; wait 40; shot m5_mercy
 use m5.lower
 until at:m5.climb 30
-expect c2.mother.spared
+expect c2.mother.spared; jumps
 tp choir.balcony; wait 20
 until at:m5.ring 10
 watch 40; wait 10

@@ -40,6 +40,7 @@ import com.phiro.sabercraft.voyage.fight.Boss;
 final class VoyageJumps {
 	/** How far a fighter may be moved behind the black after a film (blocks): a step to one side. */
 	private static final double STEP = 1.6;
+	private static final double SCENE = 20.0;
 	/** So long (ticks) the client may take to show what the server did. */
 	private static final int LATE = 4;
 	private static final double WALK = 1.3;
@@ -66,6 +67,7 @@ final class VoyageJumps {
 	private static String stage = "";
 	private static boolean filmed;
 	private static volatile boolean fresh;
+	private static volatile boolean skips;
 	private static int moved;
 	/** Everybody else: where they were a tick ago, and whether the player saw them there. */
 	private static final Map<String, Vec3> OTHERS = new HashMap<>();
@@ -111,6 +113,11 @@ final class VoyageJumps {
 	/** The script itself puts everybody somewhere else (another stage, a new session). */
 	static void fresh() {
 		fresh = true;
+	}
+
+	/** The film that runs is skipped: what was seen of it last is not its last picture (black comes between). */
+	static void skipped() {
+		skips = true;
 	}
 
 	static List<String> found() {
@@ -300,6 +307,13 @@ final class VoyageJumps {
 
 	/** Where a film leaves them, there they stand when it is over. */
 	private static void films(VoyageSession s) {
+		if (skips) {
+			skips = film;
+			filmed = false;
+			SHOWN.clear();
+			return;
+		}
+
 		if (film && black < 0.5F) {
 			filmed = true;
 			shownMe = s.pos();
@@ -328,7 +342,8 @@ final class VoyageJumps {
 
 			Vec3 me = shownMe;
 
-			if (me != null && !SHOWN.isEmpty() && s.pos().distanceTo(me) > STEP) {
+			// (Much further off it is another scene: a new place, another hour.)
+			if (me != null && !SHOWN.isEmpty() && s.pos().distanceTo(me) > STEP && s.pos().distanceTo(me) < SCENE) {
 				tell(String.format(Locale.ROOT, "the player stood at %.1f %.1f %.1f in the film's last picture and stands at %.1f %.1f %.1f after it (%s)", me.x, me.y, me.z, s.pos().x, s.pos().y, s.pos().z, stage));
 			}
 

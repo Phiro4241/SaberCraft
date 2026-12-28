@@ -294,13 +294,19 @@ public class OldTooth extends Boss {
 		return age >= flight + 3;
 	}
 
-	/** Out of the leap, onto the ground. */
+	/** Out of the leap, onto the ground: broken off high up it falls the rest of the way. */
 	private void down(VoyageSession s, Actor a) {
 		this.body.held = false;
 		double floor = s.ways(a.place).floor(a.x, a.y, a.z, 3.0);
-		a.y = Double.isNaN(floor) ? this.to.y : floor;
+		double ground = Double.isNaN(floor) ? this.to.y : floor;
 		this.body.rest();
-		this.body.ground = true;
+		this.body.ground = a.y - ground < 0.5;
+
+		if (this.body.ground) {
+			a.y = ground;
+		} else {
+			this.body.vy = -0.3;
+		}
 	}
 
 	@Override

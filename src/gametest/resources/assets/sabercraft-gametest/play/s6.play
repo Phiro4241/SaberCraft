@@ -60,7 +60,7 @@ at 300.2 86 262.4 180 5; heard 20; through 1 1; wait 10; expect s6.d.paid
 wait 40; heard 10; through 1 1 1; wait 10; expect at:s6.den
 draw; bacta 3; at 600.5 ~ 664 0 5; shots s6_film 2
 wait 40; shot s6_den; reach s6.tooth 5
-easy; skill 4 0.1; bot 200 s6.b.dead/at:s6.net; reach s6.net 30; wait 20; shot s6_net
+easy; skill 4 0.1; bot 200 s6.b.dead/at:s6.net; jumps; reach s6.net 30; wait 20; shot s6_net
 draw off; by s6.nest 2.5; use s6.nest; wait 20; shot s6_nest; wait 80
 by s6.net; use s6.net; reach s6.board 20
 hour 12; at 300.2 86 262.4 180 5; heard 20; shot s6_pay_b; through 1 1 1; wait 10
