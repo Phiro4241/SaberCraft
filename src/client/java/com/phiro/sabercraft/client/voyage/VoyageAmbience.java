@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -33,12 +34,17 @@ import com.phiro.sabercraft.voyage.Where;
  * ({@link #CALLS}), the birds ({@link VoyageBirds}) and the bells of the tower. It listens where the camera is, so films have the
  * sound of what they show.
  *
+ * <p>Nobody is to hear that anything goes round: nothing one would know again is in a loop (a glass,
+ * a laugh, a hammer, a call are single sounds, from where somebody is, with pauses nobody can
+ * count); a place full of people has two beds of different lengths; the wind is there twice, at two
+ * speeds; and each bed swells and sinks in its own time ({@link Layer#sway}).
+ *
  * <p>One more: a line in {@link #LAYERS} or {@link #CALLS} and the sound's name in sounds.json. A zone
  * or spot the map does not have simply stays silent.
  */
 public final class VoyageAmbience {
 	/** Never more loops at once than this (the loudest). */
-	private static final int MOST = 9;
+	private static final int MOST = 10;
 	/** Below this a loop is not worth a voice. */
 	private static final float FAINT = 0.015F;
 	/** How much of its full loudness a loop may change in a tick. */
@@ -86,8 +92,15 @@ public final class VoyageAmbience {
 		float of(Around a);
 	}
 
-	/** A loop: its sound, how loud (0 to 1) it is here, where it comes from (null: from all around). */
-	private record Layer(String sound, Level level, @Nullable Function<Around, @Nullable Vec3> from) {
+	/**
+	 * A loop: its sound, how loud (0 to 1) it is here, where it comes from (null: from all around),
+	 * by how much of that it swells and sinks by itself, how fast it plays a second time over
+	 * itself (0: only once), and by how much both go faster and slower all the time.
+	 */
+	private record Layer(String sound, Level level, @Nullable Function<Around, @Nullable Vec3> from, float sway, float twin, float bend) {
+		Layer(String sound, Level level, @Nullable Function<Around, @Nullable Vec3> from) {
+			this(sound, level, from, 0.0F, 0.0F, 0.0F);
+		}
 	}
 
 	private static float square(float x) {
@@ -110,30 +123,60 @@ public final class VoyageAmbience {
 		return mark == null ? 0.0F : VoyagePlaces.share(mark.at().distanceTo(a.at), full, none);
 	}
 
+	/** Out of a bar (or from outside, dull and far): how much of it is heard here. */
+	private static float bar(Around a, float outside) {
+		float in = 0.0F;
+
+		for (String name : VoyageCrowd.BARS) {
+			in = Math.max(in, VoyagePlaces.in(a.at, name) ? 1.0F : square(a.near(0.0, 14.0, name)) * outside);
+		}
+
+		return in * a.peace;
+	}
+
+	private static float market(Around a) {
+		return square(a.near(0.0, 42.0, "quarter.market")) * a.day(7.0, 19.0) * a.outside(0.12F) * a.peace;
+	}
+
+	private static float dock(Around a) {
+		return square(a.near(0.0, 52.0, "quarter.dock")) * a.day(6.5, 18.5) * a.outside(0.15F) * a.peace;
+	}
+
+	private static float children(Around a) {
+		return a.near(2.0, 34.0, "quarter.houses", "area.uppertown") * a.day(8.5, 17.5) * a.outside(0.1F) * a.peace;
+	}
+
 	private static final List<Layer> LAYERS = List.of(
 			// The air: over the land, on the plain, in the canyon, the fog itself, the salt in a storm, the weather behind a wall.
-			new Layer("wind_high", a -> a.open * (1.0F - a.canyon) * (float) (0.12 + 0.55 * Mth.clamp((a.y - 82.0) / 34.0, 0.0, 1.0) + 0.45 * a.weather), null),
-			new Layer("wind_plain", a -> a.open * (1.0F - a.canyon) * (float) Mth.clamp((88.0 - a.y) / 14.0, 0.0, 1.0) * (0.55F + 0.4F * a.weather), null),
-			new Layer("wind_canyon", a -> a.outside(0.3F) * a.canyon * 0.75F, null),
-			new Layer("fog_wind", a -> a.outside(0.1F) * (a.tide < 42.0F ? 0.0F : (float) Mth.clamp((a.tide + 16.0 - a.y) / 16.0, 0.0, 1.0)) * 0.85F, null),
-			new Layer("salt_rain", a -> a.outside(0.15F) * Mth.clamp((a.weather - 0.15F) / 0.6F, 0.0F, 1.0F), null),
-			new Layer("wind_inside", a -> a.house * (0.45F + 0.55F * a.weather), null),
-			new Layer("kelp_hum", a -> Math.max(a.near(0.0, 24.0, "area.choir") * 0.8F, a.canyon * 0.55F), null),
+			new Layer("wind_high", a -> a.open * (1.0F - a.canyon) * (float) (0.12 + 0.55 * Mth.clamp((a.y - 82.0) / 34.0, 0.0, 1.0) + 0.45 * a.weather), null, 0.35F, 0.83F, 0.06F),
+			new Layer("wind_plain", a -> a.open * (1.0F - a.canyon) * (float) Mth.clamp((88.0 - a.y) / 14.0, 0.0, 1.0) * (0.55F + 0.4F * a.weather), null, 0.35F, 0.86F, 0.06F),
+			new Layer("wind_canyon", a -> a.outside(0.3F) * a.canyon * 0.75F, null, 0.35F, 0.81F, 0.06F),
+			new Layer("fog_wind", a -> a.outside(0.1F) * (a.tide < 42.0F ? 0.0F : (float) Mth.clamp((a.tide + 16.0 - a.y) / 16.0, 0.0, 1.0)) * 0.85F, null, 0.35F, 0.79F, 0.06F),
+			new Layer("salt_rain", a -> a.outside(0.15F) * Mth.clamp((a.weather - 0.15F) / 0.6F, 0.0F, 1.0F), null, 0.3F, 0.89F, 0.06F),
+			new Layer("wind_inside", a -> a.house * (0.45F + 0.55F * a.weather), null, 0.4F, 0.82F, 0.06F),
+			new Layer("kelp_hum", a -> Math.max(a.near(0.0, 24.0, "area.choir") * 0.8F, a.canyon * 0.55F), null, 0.4F, 0.749F, 0.01F),
 			// The town: heard from where it is, muffled behind walls.
-			new Layer("town_inside", a -> a.house * a.near(0.0, 12.0, "area.keelhaven", "area.uppertown") * a.day(6.5, 21.0) * a.peace, null),
-			new Layer("market_murmur", a -> square(a.near(0.0, 42.0, "quarter.market")) * a.day(7.0, 19.0) * a.outside(0.12F) * a.peace * 0.9F, zone("quarter.market")),
-			new Layer("cantina_murmur", a -> (VoyagePlaces.in(a.at, "in.cantina") ? 1.0F : square(a.near(0.0, 14.0, "in.cantina")) * 0.3F) * (0.55F + 0.45F * (1.0F - a.day(6.0, 17.0))) * a.peace,
-					zone("in.cantina")),
-			new Layer("dock_work", a -> square(a.near(0.0, 52.0, "quarter.dock")) * a.day(6.5, 18.5) * a.outside(0.15F) * a.peace * 0.85F, zone("quarter.dock")),
-			new Layer("steps_crowd", a -> Math.max(a.near(0.0, 12.0, "quarter.market"), Math.max(a.near(0.0, 8.0, "quarter.quay") * 0.6F, a.near(0.0, 8.0, "quarter.houses") * 0.5F))
-					* a.day(7.0, 20.0) * a.open * a.peace * 0.7F, zone("quarter.market", "quarter.quay", "quarter.houses")),
-			new Layer("children_far", a -> a.near(2.0, 34.0, "quarter.houses", "area.uppertown") * a.day(8.5, 17.5) * a.outside(0.1F) * a.peace * 0.55F, zone("quarter.houses", "area.uppertown")),
+			new Layer("town_inside", a -> a.house * a.near(0.0, 12.0, "area.keelhaven", "area.uppertown") * a.day(6.5, 21.0) * a.peace, null, 0.3F, 0.84F, 0.02F),
+			new Layer("market_crowd", a -> market(a) * 0.85F * VoyageCrowd.voices(), zone("quarter.market"), 0.25F, 0.0F, 0.0F),
+			new Layer("market_talk", a -> market(a) * 0.85F * a.near(0.0, 20.0, "quarter.market") * VoyageCrowd.voices(), zone("quarter.market"), 0.5F, 0.0F, 0.0F),
+			new Layer("cantina_murmur", a -> bar(a, 0.3F) * VoyageCrowd.full() * VoyageCrowd.voices(), zone(VoyageCrowd.BARS), 0.2F, 0.0F, 0.0F),
+			new Layer("cantina_talk", a -> bar(a, 0.05F) * (0.25F + 0.75F * VoyageCrowd.full()) * VoyageCrowd.there() * VoyageCrowd.voices() * 0.9F, zone(VoyageCrowd.BARS), 0.45F, 0.0F, 0.0F),
+			new Layer("dock_work", a -> dock(a) * 0.85F, zone("quarter.dock"), 0.3F, 0.0F, 0.0F),
+			new Layer("steps_town", a -> Math.max(a.near(0.0, 12.0, "quarter.market"), Math.max(a.near(0.0, 8.0, "quarter.quay") * 0.6F, a.near(0.0, 8.0, "quarter.houses") * 0.5F))
+					* a.day(7.0, 20.0) * a.open * a.peace * 0.7F, zone("quarter.market", "quarter.quay", "quarter.houses"), 0.4F, 0.0F, 0.0F),
 			new Layer("mill_turn", a -> square(spotNear(a, 3.0, 34.0, "spin.wind.")) * a.outside(0.2F), spot(34.0, "spin.wind.")),
-			new Layer("fire_loop", a -> square(spotNear(a, 1.0, 13.0, "ribs.fire", "light.stove")) * 0.8F, spot(13.0, "ribs.fire", "light.stove")),
-			new Layer("imp_air", a -> a.near(0.0, 3.0, "in.dusk", "in.fort", "in.gauge") * 0.9F, null));
+			new Layer("fire_loop", a -> square(spotNear(a, 1.0, 13.0, "ribs.fire", "light.stove")) * 0.8F, spot(13.0, "ribs.fire", "light.stove"), 0.3F, 0.87F, 0.06F),
+			new Layer("imp_air", a -> a.near(0.0, 3.0, "in.dusk", "in.fort", "in.gauge") * 0.9F, null, 0.15F, 0.0F, 0.0F));
 
-	/** A single sound now and then: how likely and loud it is here (0: not at all), the pause (ticks, at full level), where from. */
-	private record Call(String sound, float volume, int least, int most, Level level, Function<Around, @Nullable Vec3> from) {
+	/**
+	 * A single sound now and then: how likely and loud it is here (0: not at all), the pause (ticks),
+	 * where from. {@code people}: somebody's own, the rarer the fewer are there, and none of them
+	 * cuts in while somebody speaks to the player.
+	 */
+	private record Call(String sound, float volume, int least, int most, Level level, Function<Around, @Nullable Vec3> from, boolean people) {
+		Call(String sound, float volume, int least, int most, Level level, Function<Around, @Nullable Vec3> from) {
+			this(sound, volume, least, most, level, from, false);
+		}
 	}
 
 	private static final RandomSource RANDOM = RandomSource.create();
@@ -147,13 +190,39 @@ public final class VoyageAmbience {
 		};
 	}
 
+	/** From one of the people there, or else from somewhere around. */
+	private static Function<Around, @Nullable Vec3> from(Function<RandomSource, @Nullable Vec3> somebody, @Nullable Function<Around, @Nullable Vec3> else_) {
+		return a -> {
+			Vec3 at = somebody.apply(RANDOM);
+			return at != null || else_ == null ? at : else_.apply(a);
+		};
+	}
+
+	/** Somewhere in the nearest of those places. */
+	private static Function<Around, @Nullable Vec3> over(double spread, String... names) {
+		return a -> {
+			Vec3 at = VoyagePlaces.nearest(a.at, names);
+			return at == null ? null : at.add((RANDOM.nextDouble() - 0.5) * spread, 1.5, (RANDOM.nextDouble() - 0.5) * spread);
+		};
+	}
+
 	private static final List<Call> CALLS = List.of(
+			// People in a bar.
+			new Call("cantina_glass", 0.75F, 24, 260, a -> bar(a, 0.12F) * VoyageCrowd.there(), from(VoyageCrowd::drinker, null), true),
+			new Call("cantina_voice", 0.7F, 60, 420, a -> bar(a, 0.2F) * VoyageCrowd.full(), from(VoyageCrowd::drinker, null), true),
+			new Call("cantina_laugh", 0.75F, 160, 900, a -> bar(a, 0.25F) * VoyageCrowd.full(), from(VoyageCrowd::drinker, null), true),
+			new Call("cantina_chair", 0.6F, 160, 1100, a -> bar(a, 0.1F) * VoyageCrowd.there(), from(VoyageCrowd::drinker, null), true),
+			// The market, the dock, the children of the upper lanes.
+			new Call("market_voice", 0.8F, 70, 460, a -> market(a), from(VoyageCrowd::passer, over(16.0, "quarter.market")), true),
+			new Call("market_ware", 0.7F, 50, 380, a -> market(a) * a.near(0.0, 18.0, "quarter.market"), over(14.0, "quarter.market")),
+			new Call("dock_sound", 0.9F, 90, 620, a -> dock(a), over(18.0, "quarter.dock")),
+			new Call("child_call", 0.8F, 60, 700, a -> children(a), from(VoyageCrowd::child, over(24.0, "quarter.houses", "area.uppertown")), true),
 			new Call("rope_creak", 0.8F, 160, 560, a -> a.open * Math.max(a.near(0.0, 16.0, "quarter.quay", "quarter.dock"), a.near(0.0, 8.0, "area.mistwharf", "area.oldquay")),
 					around(4.0, 12.0, 1.0, 4.0)),
 			new Call("cloth_flap", 0.7F, 160, 480, a -> a.open * Math.max(a.near(0.0, 10.0, "quarter.market", "area.mistwharf"), a.near(0.0, 6.0, "area.uppertown", "area.farms") * 0.7F),
 					around(4.0, 14.0, -1.0, 5.0)),
 			new Call("water_drip", 0.7F, 40, 170, a -> Math.max(a.near(0.0, 2.0, "quarter.tunnels", "in.ruin", "in.skullcave", "in.gauge"), a.canyon * 0.4F), around(3.0, 11.0, 1.0, 3.0)),
-			new Call("house_creak", 0.75F, 260, 900, a -> a.near(0.0, 1.0, "in.house", "in.wreck", "in.light", "in.names"), around(3.0, 9.0, 1.0, 4.0)),
+			new Call("house_creak", 0.75F, 260, 900, a -> Math.max(a.near(0.0, 1.0, "in.house", "in.wreck", "in.light", "in.names"), a.near(0.0, 1.0, VoyageCrowd.BARS) * (1.0F - VoyageCrowd.full())), around(3.0, 9.0, 1.0, 4.0)),
 			new Call("steam", 0.5F, 260, 900, a -> a.near(0.0, 8.0, "quarter.dock") * a.day(6.5, 18.5) * a.peace * a.open, around(9.0, 22.0, 1.0, 3.0)),
 			new Call("strider_call", 0.8F, 800, 2400, a -> a.open * a.day(5.5, 20.0) * spotNear(a, 40.0, 110.0, "herd."), spot(110.0, "herd.")),
 			new Call("ray_song", 0.7F, 700, 2400, a -> a.open * a.night() * (a.tide > 50.0F && a.y < 92.0 ? 0.9F : 0.0F), around(24.0, 44.0, -4.0, 16.0)),
@@ -188,6 +257,7 @@ public final class VoyageAmbience {
 		PAUSES.clear();
 		LATER.clear();
 		BIRDS.arrive();
+		VoyageCrowd.clear();
 		hourBefore = -1.0F;
 		hushedUntil = 0;
 	}
@@ -227,6 +297,7 @@ public final class VoyageAmbience {
 			mix(client);
 		}
 
+		VoyageCrowd.tick(client, AROUND.at, time);
 		calls(client);
 		bells();
 		later(client);
@@ -262,7 +333,7 @@ public final class VoyageAmbience {
 	private record Wish(Layer layer, float level) {
 	}
 
-	/** Decides how loud each loop is to be; the loudest get a voice. */
+	/** Decides how loud each loop is to be; the loudest get a voice (and their second one). */
 	private static void mix(Minecraft client) {
 		float share = volume * (FilmPlayer.running() ? 0.7F : 1.0F);
 		List<Wish> wishes = new ArrayList<>();
@@ -272,35 +343,52 @@ public final class VoyageAmbience {
 
 			if (level > FAINT) {
 				wishes.add(new Wish(layer, level));
-			} else if (LOOPS.get(layer.sound()) instanceof Loop loop) {
-				loop.target = 0.0F;
+			} else {
+				quiet(layer);
 			}
 		}
 
 		wishes.sort(Comparator.comparingDouble(wish -> -wish.level()));
 
 		for (int i = 0; i < wishes.size(); i++) {
-			Wish wish = wishes.get(i);
-			Loop loop = LOOPS.get(wish.layer().sound());
+			Layer layer = wishes.get(i).layer();
+			float level = wishes.get(i).level();
 
 			if (i >= MOST) {
-				if (loop != null) {
-					loop.target = 0.0F;
-				}
-
-				continue;
+				quiet(layer);
+			} else if (layer.twin() == 0.0F) {
+				voice(client, layer.sound(), layer, 1.0F, level);
+			} else {
+				// (Two that know nothing of each other are together as loud as one.)
+				voice(client, layer.sound(), layer, 1.0F, level * 0.71F);
+				voice(client, layer.sound() + "+", layer, layer.twin(), level * 0.71F);
 			}
+		}
+	}
 
-			if (loop == null || loop.isStopped() || loop.age > 40 && !client.getSoundManager().isActive(loop)) {
-				// New, or the sound engine dropped it.
-				loop = new Loop(wish.layer());
-				LOOPS.put(wish.layer().sound(), loop);
-				loop.target = wish.level();
-				loop.move();
-				client.getSoundManager().play(loop);
+	private static void quiet(Layer layer) {
+		for (String name : layer.twin() == 0.0F ? List.of(layer.sound()) : List.of(layer.sound(), layer.sound() + "+")) {
+			if (LOOPS.get(name) instanceof Loop loop) {
+				loop.target = 0.0F;
 			}
+		}
+	}
 
-			loop.target = wish.level();
+	private static void voice(Minecraft client, String name, Layer layer, float pitch, float level) {
+		Loop loop = LOOPS.get(name);
+		boolean anew = loop == null || loop.isStopped() || loop.age > 40 && !client.getSoundManager().isActive(loop);
+
+		if (anew) {
+			// New, or the sound engine dropped it.
+			loop = new Loop(layer, pitch);
+			LOOPS.put(name, loop);
+		}
+
+		loop.target = Math.max(FAINT * 0.5F, Math.min(1.0F, level * loop.sway()));
+
+		if (anew) {
+			loop.move();
+			client.getSoundManager().play(loop);
 		}
 	}
 
@@ -326,8 +414,19 @@ public final class VoyageAmbience {
 				continue;
 			}
 
-			play(client, call.sound(), call.volume() * (0.4F + 0.6F * Math.min(1.0F, level)), from, 0.94F + 0.12F * RANDOM.nextFloat());
-			PAUSES.put(call.sound(), call.least() + RANDOM.nextInt(call.most() - call.least()));
+			if (call.people() && VoyageCrowd.hushed()) {
+				// (Not into the middle of a sentence.)
+				PAUSES.put(call.sound(), 30 + RANDOM.nextInt(60));
+				continue;
+			}
+
+			// No two alike: now near and clear, now hardly more than a hint of it.
+			float loud = call.volume() * (0.4F + 0.6F * Math.min(1.0F, level)) * (call.people() ? 0.45F + 0.55F * RANDOM.nextFloat() : 1.0F);
+			play(client, call.sound(), loud, from, 0.94F + 0.12F * RANDOM.nextFloat());
+			float often = call.people() ? Math.max(0.3F, Math.min(1.0F, level)) : 1.0F;
+			// (Many short pauses, a few long ones.)
+			float share = RANDOM.nextFloat() * RANDOM.nextFloat();
+			PAUSES.put(call.sound(), (int) ((call.least() + share * (call.most() - call.least())) / often));
 		}
 
 		for (VoyageBirds.Voice bird : BIRDS.tick(AROUND, VoyageBirds.quiet(client), VoyageBirds.seen(ActorScene.eye()))) {
@@ -422,15 +521,59 @@ public final class VoyageAmbience {
 		}
 
 		HEARD.add(sound + " " + Math.round(gain * 100.0F) + " at " + Math.round(far));
-		client.getSoundManager().play(new SimpleSoundInstance(SaberCraft.id("voyage." + sound), SoundSource.AMBIENT, gain, pitch, SoundInstance.createUnseededRandom(), false, 0,
+		client.getSoundManager().play(new SimpleSoundInstance(SaberCraft.id("voyage." + sound), SoundSource.AMBIENT, gain, pitch, another(client, sound), false, 0,
 				SoundInstance.Attenuation.LINEAR, from.x, from.y, from.z, false));
+	}
+
+	/** The takes of a sound that have not been heard since all of them were. */
+	private static final Map<String, List<Integer>> TAKES = new HashMap<>();
+
+	/** A roll of the dice by which the sound engine takes one it has not taken for longest (it would take the same one twice in a row). */
+	private static RandomSource another(Minecraft client, String sound) {
+		WeighedSoundEvents all = client.getSoundManager().getSoundEvent(SaberCraft.id("voyage." + sound));
+		int count = all == null ? 0 : all.getWeight();
+
+		if (count < 2) {
+			return SoundInstance.createUnseededRandom();
+		}
+
+		List<Integer> left = TAKES.computeIfAbsent(sound, unused -> new ArrayList<>());
+
+		if (left.isEmpty()) {
+			for (int i = 0; i < count; i++) {
+				left.add(i);
+			}
+		}
+
+		// (The last one of a round stays out of the first half of the next.)
+		int take = left.remove(RANDOM.nextInt(left.size() == count ? Math.max(1, count - 1) : left.size()));
+
+		if (left.isEmpty()) {
+			for (int i = 0; i < count; i++) {
+				if (i != take) {
+					left.add(i);
+				}
+			}
+
+			left.add(take);
+		}
+
+		for (int i = 0; i < 400; i++) {
+			long seed = RANDOM.nextLong();
+
+			if (RandomSource.create(seed).nextInt(count) == take) {
+				return RandomSource.create(seed);
+			}
+		}
+
+		return SoundInstance.createUnseededRandom();
 	}
 
 	/** For the tests: the loops playing now and how loud each is, and the last single sounds (how loud, how far). */
 	public static String describe() {
 		StringBuilder text = new StringBuilder();
 		LOOPS.forEach((name, loop) -> text.append(text.isEmpty() ? "" : ", ").append(name).append(' ').append(Math.round(loop.getVolume() * 100.0F)));
-		return text + "; heard " + HEARD;
+		return text + "; " + VoyageCrowd.describe() + "; heard " + HEARD;
 	}
 
 	/** One loop while it plays: follows its target, comes from its place. */
@@ -438,8 +581,12 @@ public final class VoyageAmbience {
 		private final Layer layer;
 		private float target;
 		private int age;
+		private final float speed;
+		/** Where in its own swell it is. */
+		private final double slow = RANDOM.nextDouble() * 100.0;
+		private final double slower = RANDOM.nextDouble() * 100.0;
 
-		Loop(Layer layer) {
+		Loop(Layer layer, float pitch) {
 			super(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(SaberCraft.id("voyage." + layer.sound())), SoundSource.AMBIENT, SoundInstance.createUnseededRandom());
 			this.layer = layer;
 			this.looping = true;
@@ -447,12 +594,23 @@ public final class VoyageAmbience {
 			this.attenuation = SoundInstance.Attenuation.NONE;
 			this.relative = true;
 			this.volume = 0.0F;
+			// (A hair off, so that two of them never fall into step.)
+			this.speed = pitch * (0.985F + 0.03F * RANDOM.nextFloat());
+			this.pitch = this.speed;
+		}
+
+		/** How much of its loudness it has by itself just now: it swells and sinks over half a minute and more, never the same way. */
+		private float sway() {
+			double t = this.age / 20.0;
+			double wave = 0.6 * Math.sin(t / 5.9 + this.slower) + 0.4 * Math.sin(t / 2.3 + this.slow) * Math.sin(t / 17.0 + this.slower);
+			return 1.0F + this.layer.sway() * (float) wave;
 		}
 
 		@Override
 		public void tick() {
 			this.age++;
 			this.volume = Mth.approach(this.volume, this.target, STEP * Math.max(0.25F, Math.max(this.target, this.volume)));
+			this.pitch = this.speed * (1.0F + this.layer.bend() * (float) Math.sin(this.age / 20.0 / 7.3 + this.slow) * (float) Math.sin(this.age / 20.0 / 23.0 + this.slower));
 
 			if (this.target <= 0.0F && this.volume <= 0.001F && this.age > 10) {
 				this.stop();

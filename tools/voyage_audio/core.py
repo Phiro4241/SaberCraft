@@ -426,40 +426,55 @@ def glue(x, amount, seconds=0.12):
 
 # --- Files -------------------------------------------------------------------------------------------------
 
-def write_wav(path, x):
+def at_rate(x, rate):
+    """The same circle of sound with fewer points on it (its length must come out even)."""
+    n = x.shape[1]
+    m = n * rate // RATE
+
+    if m * RATE != n * rate:
+        raise ValueError(f"{n} samples do not fit a rate of {rate}")
+
+    return np.fft.irfft(np.fft.rfft(x)[:, :m // 2 + 1], m) * m / n
+
+
+def write_wav(path, x, rate=RATE):
     x = np.atleast_2d(x)
     data = (np.clip(x, -1, 1) * 32767).astype("<i2").T.reshape(-1).tobytes()
 
     with wave.open(path, "wb") as f:
         f.setnchannels(x.shape[0])
         f.setsampwidth(2)
-        f.setframerate(RATE)
+        f.setframerate(rate)
         f.writeframes(data)
 
 
-def write_ogg(path, x, quality):
+def write_ogg(path, x, quality, rate=RATE):
     """An Ogg Vorbis file; the same sound always makes the same bytes."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
 
     with tempfile.TemporaryDirectory() as folder:
         raw = os.path.join(folder, "x.wav")
-        write_wav(raw, x)
+        write_wav(raw, x, rate)
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", str(quality),
                         "-fflags", "+bitexact", "-flags:a", "+bitexact", path], check=True)
 
 
-def write_loop(path, x, quality):
+def write_loop(path, x, quality, rate=RATE):
     """As :func:`write_ogg`, for what plays round and round. The encoder does not know that the end leads into the beginning and leaves a small step there: it is
-    measured in the finished file and led out of the way in the last and first milliseconds."""
+    measured in the finished file and led out of the way in the last and first milliseconds. ``rate``: what the file has (22050 for what has no highs)."""
     x = np.atleast_2d(x)
+
+    if rate != RATE:
+        x = at_rate(x, rate)
+
     y = x.copy()
     width = 300
     ramp = np.sin(np.linspace(0, np.pi / 2, width)) ** 2
     best = None
 
     for _ in range(4):
-        write_ogg(path, y, quality)
-        back = read_ogg(path)
+        write_ogg(path, y, quality, rate)
+        back = read_ogg(path, rate)
         step = (back[:, 0] - back[:, -1]) - (x[:, 0] - x[:, -1])
         size = np.abs(step).max()
 
@@ -472,12 +487,12 @@ def write_loop(path, x, quality):
         y[:, -width:] += step[:, None] / 2 * ramp
         y[:, :width] -= step[:, None] / 2 * ramp[::-1]
 
-    write_ogg(path, best[1], quality)
+    write_ogg(path, best[1], quality, rate)
 
 
-def read_ogg(path):
+def read_ogg(path, rate=RATE):
     """A sound file as (channels, n)."""
     channels = int(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=channels", "-of", "csv=p=0", path], capture_output=True, text=True,
                                   check=True).stdout.strip())
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ar", str(RATE), "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ar", str(rate), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype="<f4").reshape(-1, channels).T.astype(float)

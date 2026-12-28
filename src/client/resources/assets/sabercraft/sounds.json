@@ -2961,22 +2961,6 @@
       }
     ]
   },
-  "voyage.cantina_murmur": {
-    "sounds": [
-      {
-        "name": "sabercraft:voyage/cantina_murmur",
-        "attenuation_distance": 24
-      }
-    ]
-  },
-  "voyage.dock_work": {
-    "sounds": [
-      {
-        "name": "sabercraft:voyage/dock_work",
-        "attenuation_distance": 40
-      }
-    ]
-  },
   "voyage.hammer": {
     "sounds": [
       {
@@ -3172,11 +3156,399 @@
       }
     ]
   },
+  "voyage.cantina_murmur": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_murmur",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.cantina_talk": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_talk",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.market_crowd": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/market_crowd",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.market_talk": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/market_talk",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.steps_town": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/steps_town",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.dock_work": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/dock_work",
+        "attenuation_distance": 40
+      }
+    ]
+  },
   "voyage.town_inside": {
     "sounds": [
       {
         "name": "sabercraft:voyage/town_inside",
         "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.cantina_voice": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_voice1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice3",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice4",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice5",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice6",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice7",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice8",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice9",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_voice10",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.cantina_laugh": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_laugh1",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh2",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh3",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh4",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh5",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh6",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh7",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/cantina_laugh8",
+        "attenuation_distance": 22
+      }
+    ]
+  },
+  "voyage.cantina_glass": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_glass1",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass2",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass3",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass4",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass5",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass6",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass7",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass8",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass9",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass10",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass11",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/cantina_glass12",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "voyage.cantina_chair": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/cantina_chair1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_chair2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_chair3",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_chair4",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/cantina_chair5",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.market_voice": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/market_voice1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice6",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice7",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice8",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice9",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/market_voice10",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "voyage.market_ware": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/market_ware1",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware2",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware3",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware4",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware5",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware6",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware7",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware8",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware9",
+        "attenuation_distance": 26
+      },
+      {
+        "name": "sabercraft:voyage/market_ware10",
+        "attenuation_distance": 26
+      }
+    ]
+  },
+  "voyage.dock_sound": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/dock_sound1",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound2",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound3",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound4",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound5",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound6",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound7",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound8",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound9",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound10",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound11",
+        "attenuation_distance": 44
+      },
+      {
+        "name": "sabercraft:voyage/dock_sound12",
+        "attenuation_distance": 44
+      }
+    ]
+  },
+  "voyage.child_call": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/child_call1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call3",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call4",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call5",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call6",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call7",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call8",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call9",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "sabercraft:voyage/child_call10",
+        "attenuation_distance": 48
       }
     ]
   },

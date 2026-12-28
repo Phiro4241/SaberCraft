@@ -31,13 +31,14 @@ OUT = os.path.join(SOUNDS, "voyage")
 ALL = {}
 
 
-def sound(name, peak=0.6, takes=1, loop=0.0, loud=None, range_=16, subtitle=False, quality=None, wide=False):
+def sound(name, peak=0.6, takes=1, loop=0.0, loud=None, range_=16, subtitle=False, quality=None, wide=False, rate=RATE):
     """Registers a sound. ``loop``: its length in seconds; ``loud``: a loop's (or a long sound's) loudness in LUFS instead of a peak;
-    ``wide``: all around (two rolls of the dice, left and right; the game cannot put such a one at a place)."""
+    ``wide``: all around (two rolls of the dice, left and right; the game cannot put such a one at a place);
+    ``rate``: what the file is written with (long beds without highs need only half of it)."""
 
     def keep(make):
         ALL[name] = dict(make=make, peak=peak, takes=takes, loop=loop, loud=loud, range=range_, subtitle=subtitle, quality=quality if quality is not None else 1 if wide else 2 if loop else 4,
-                         wide=wide)
+                         wide=wide, rate=rate)
         return make
 
     return keep
@@ -1124,21 +1125,6 @@ def market_murmur(rng, i):
     return x + hiss(s, 150, 1500, rng, -3, True) * .05
 
 
-@sound("cantina_murmur", loop=20.0, loud=-24, range_=24)
-def cantina_murmur(rng, i):
-    s = 20.0
-    x = murmur(rng, s, 80, "tavern", .6, 2000)
-
-    for k in range(12):
-        # Glasses, plates, a chair.
-        around(x, rng.uniform(0, s), take(("cup", "cup", "block", "stomp")[k % 4], (rng.uniform(84, 96) if k % 4 < 2 else 58), rng.uniform(.3, .7), .6, k) * (.4 if k % 4 < 2 else .5))
-
-    for k in range(3):
-        around(x, 2.5 + 6.2 * k, laugh(rng, rng.choice([130, 210])) * .7)
-
-    return x
-
-
 def laugh(rng, base):
     x = np.zeros(int(1.4 * RATE))
     at = 0.0
@@ -1149,26 +1135,6 @@ def laugh(rng, base):
         at += rng.uniform(.15, .19)
 
     return x
-
-
-@sound("dock_work", loop=20.0, loud=-25, range_=40)
-def dock_work(rng, i):
-    s = 20.0
-    x = shape(engine(s, 55, rng, 8, 1.1, .2, 0, (200, 1400, .4)), low(700, 1)) * .06
-
-    for start, count, gap, pitch, gain in ((.8, 5, .46, 57, .5), (8.2, 4, .52, 55, .45), (14.6, 6, .43, 57, .4)):
-        for k in range(count):
-            around(x, start + k * gap + rng.normal(0, .015), take("anvil", pitch, rng.uniform(.5, .8), 1.2, k) * gain)
-
-    around(x, 4.4, creak(rng, 1.8, 480) * .3)
-    around(x, 12.0, grains(1.6, 60, rng, 1500, 5000, .007) * .35)
-    around(x, 17.8, take("clank", 45, .7) * .5)
-    around(x, 6.6, thump(.6, 70, rng, .3, .1, .5) * .4)
-
-    for k in range(4):
-        around(x, 3 + 4.7 * k, shape(np.pad(babble(rng, 125, 4), (0, 4096)), low(1500, 1)) * .25)
-
-    return hall_loop(x, "plaza", .5)
 
 
 @sound("hammer", .55, 3, range_=24)
@@ -1348,19 +1314,397 @@ def wind_inside(rng, i):
     return x + hiss(s, 505, 560, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 2 * .10 + hiss(s, 1010, 1100, rng, 0, True) * np.clip(drift(s, 8, rng), 0, 1) ** 3 * .03
 
 
-@sound("town_inside", loop=20.0, loud=-32, range_=32, wide=True, quality=0)
+# --- People, for a long time: beds nobody can count round, and what stands out of them ------------------------------------------------------------------------------
+#
+# A bed is long and even: many voices, none of them one would know again, no glass and no laugh in it. Two beds of
+# different lengths lie over each other, so that together they do not come round for half an hour. Whatever stands
+# out (a glass, a laugh, a call, a crate) is a sound of its own that the game plays now and then, from where people are.
+
+def far_off(x, dark):
+    """Further away: without its highs."""
+    return shape(np.pad(x, (0, good_size(len(x) + 200) - len(x))), low(dark, 1))[:len(x) + 200]
+
+
+def even(x):
+    """All phrases equally loud before the distance is told."""
+    return x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def people(rng):
+    """The height of anybody's voice."""
+    return rng.choice([rng.uniform(92, 142), rng.uniform(165, 240)], p=[.58, .42])
+
+
+def chatter(rng, s, each, near, dark):
+    """A whole loop of many people talking at once: ``each`` phrases a second, evenly spread, their loudness between ``near``."""
+    x = np.zeros(int(s * RATE))
+    count = int(s * each)
+
+    for k in range(count):
+        gain = rng.uniform(*near)
+        words = far_off(even(babble(rng, people(rng), int(rng.integers(5, 14)), 1.0, rng.uniform(.85, 1.2))), dark * (.6 + gain) * rng.uniform(.8, 1.2))
+        around(x, (k + rng.uniform(-1.5, 1.5)) * s / count % s, words * gain)
+
+    return x
+
+
+def tables(rng, s, count, near, dark):
+    """Some tables not far away: at each one somebody talks, then somebody else, then nobody for a while."""
+    x = np.zeros(int(s * RATE))
+
+    for table in range(count):
+        gain = rng.uniform(*near)
+        voices = [people(rng) for _ in range(int(rng.integers(2, 4)))]
+        at, who = rng.uniform(0, 2), 0
+
+        while at < s - 1.0:
+            who = (who + int(rng.integers(1, len(voices)))) % len(voices)
+            words = far_off(even(babble(rng, voices[who] * rng.uniform(.95, 1.06), int(rng.integers(3, 12)), 1.0, rng.uniform(.9, 1.25))), dark * rng.uniform(.8, 1.2))
+            around(x, at, words * gain * rng.uniform(.75, 1))
+            at += len(words) / RATE + (rng.uniform(.1, .9) if rng.random() < .8 else rng.uniform(1.5, 4.5))
+
+    return x
+
+
+def passers(rng, s, count, room_="plaza", wet=.35):
+    """People who come by and go again, each with steps of their own."""
+    x = np.zeros(int(s * RATE))
+
+    for walker in range(count):
+        gap = rng.uniform(.44, .64)
+        long = rng.uniform(5.0, 11.0)
+        first = (walker + rng.uniform(0, .8)) * s / count
+        gain = rng.uniform(.35, 1)
+        tone = rng.uniform(75, 135)
+        hard = rng.uniform(1800, 3800)
+
+        for k in range(int(long / gap)):
+            here = float(np.sin(np.pi * (k + .5) * gap / long)) ** 1.5
+            step = thump(.16, tone * (1.08 if k % 2 else 1), rng, .2, .022, .8, (250, hard)) * edges(int(round(.16 * RATE)), .002, .05)
+            around(x, (first + k * gap + rng.normal(0, .014)) % s, step * gain * here * rng.uniform(.65, 1))
+
+    return hall_loop(x, room_, wet)
+
+
+@sound("cantina_murmur", loop=53.0, loud=-25, range_=24, rate=22050)
+def cantina_murmur(rng, i):
+    """A full bar from its other end."""
+    return hall_loop(chatter(rng, 53.0, 5.0, (.25, .5), 1500), "tavern", .8)
+
+
+@sound("cantina_talk", loop=37.0, loud=-27, range_=24, rate=22050)
+def cantina_talk(rng, i):
+    """The tables next to it: one hears that they talk, not what."""
+    return hall_loop(tables(rng, 37.0, 6, (.35, .8), 1900), "tavern", .5)
+
+
+@sound("market_crowd", loop=47.0, loud=-25, range_=32, rate=22050)
+def market_crowd(rng, i):
+    s = 47.0
+    return hall_loop(chatter(rng, s, 5.5, (.2, .5), 1900), "plaza", .5) + hiss(s, 150, 1500, rng, -3, True) * .1
+
+
+@sound("market_talk", loop=31.0, loud=-27, range_=32, rate=22050)
+def market_talk(rng, i):
+    return hall_loop(tables(rng, 31.0, 7, (.3, .8), 2600), "plaza", .35)
+
+
+@sound("steps_town", loop=41.0, loud=-28, range_=20, rate=22050)
+def steps_town(rng, i):
+    return passers(rng, 41.0, 17)
+
+
+@sound("dock_work", loop=43.0, loud=-27, range_=40, rate=22050)
+def dock_work(rng, i):
+    """The machines of the dock and people a long way off; blows and calls are sounds of their own."""
+    s = 43.0
+    x = shape(engine(s, 55, rng, 8, 1.1, .2, 0, (200, 1400, .4)), low(700, 1)) * (.8 + .2 * drift(s, 9, rng)) * .3
+    x += hiss(s, 120, 900, rng, -4, True) * (.7 + .3 * drift(s, 14, rng)) * .5
+    return hall_loop(x + chatter(rng, s, 1.2, (.1, .3), 1100) * .8, "plaza", .5)
+
+
+@sound("town_inside", loop=41.0, loud=-32, range_=32, wide=True, quality=0, rate=22050)
 def town_inside(rng, i):
-    """The town through a wall: steps, a cart, somebody calling, no words."""
-    s = 20.0
-    x = murmur(rng, s, 26, "plaza", .5, 500) * .8
+    """The town through a wall: people and steps, no words."""
+    s = 41.0
+    x = hall_loop(chatter(rng, s, 1.6, (.2, .6), 600), "plaza", .5) * .5
+    x += passers(rng, s, 9) * .6
+    return shape(x + hiss(s, 60, 300, rng, -4, True) * .12, chain(low(480, 2)))
 
-    for k in range(46):
-        around(x, rng.uniform(0, s), thump(.2, rng.uniform(70, 120), rng, .2, .03, .2, (100, 700)) * rng.uniform(.1, .6))
 
-    for at in (3.1, 3.7, 4.3, 12.4, 13.0):
-        around(x, at, take("anvil", 55, .6, 1.2, 0) * .3)
+def phrase(rng, base, syllables, quick=1.0, end=1.0, dark=2200):
+    """A few words from one person nearby; ``end``: how high it goes at the end (a question above 1)."""
+    x = babble(rng, base, syllables, 1.0, quick)
 
-    return shape(x + hiss(s, 60, 300, rng, -4, True) * .1, chain(low(480, 2)))
+    if end != 1.0:
+        # The last third is played faster and faster: it rises.
+        n = len(x)
+        speed = np.interp(np.arange(n), [0, n * .6, n], [1, 1, end])
+        at = np.cumsum(speed)
+        x = np.interp(np.arange(0, int(at[-1])) if end < 1 else at[at < n - 1], np.arange(n), x)
+
+    return far_off(even(x), dark) * edges(len(x) + 200, .01, .05)
+
+
+@sound("cantina_voice", .3, 10, range_=20)
+def cantina_voice(rng, i):
+    """One of them a little louder than the rest: a question, a mutter, a call to the bar, two at once."""
+    man, woman = rng.uniform(100, 135), rng.uniform(180, 230)
+    x = np.zeros(int(3.4 * RATE))
+
+    if i == 0:
+        put(x, 0, phrase(rng, man, 6, 1.1, 1.3))
+    elif i == 1:
+        put(x, 0, phrase(rng, man * .85, 9, 1.0, .9, 1300), .7)
+    elif i == 2:
+        put(x, 0, phrase(rng, woman * 1.15, 2, .8, 1.15, 3000))
+    elif i == 3:
+        put(x, 0, phrase(rng, woman, 7, 1.15))
+        put(x, .7, phrase(rng, man, 4, 1.0, .92), .8)
+    elif i == 4:
+        put(x, 0, phrase(rng, woman * .95, 11, 1.2))
+    elif i == 5:
+        put(x, 0, laugh(rng, man * 1.2)[:int(.55 * RATE)] * edges(int(.55 * RATE), .01, .12), 5)
+        put(x, .75, phrase(rng, man * 1.1, 6, 1.1))
+    elif i == 6:
+        # Somebody very large.
+        put(x, 0, phrase(rng, 68, 6, .7, .9, 1500))
+    elif i == 7:
+        # A table drinks to something: all of them, not quite together.
+        for k in range(5):
+            t = axis(rng.uniform(.4, .65))
+            base = people(rng) * 1.15
+            put(x, rng.uniform(0, .16), far_off(even(throat(curve(t, [(0, base * .9), (t[-1] * .3, base * 1.12), (t[-1], base * .85)]), [(560, 130, 1), (1000, 180, .6), (2600, 350, .2)], rng, .2, .15)
+                                                    * arch(t, t[-1], .25, .5)), 2200), rng.uniform(.4, .8))
+    elif i == 8:
+        put(x, 0, phrase(rng, man * 1.2, 3, 1.0, 1.1, 2800))
+        put(x, 1.35, phrase(rng, woman, 3, 1.1, .9, 1800), .6)
+    else:
+        put(x, 0, phrase(rng, woman * .9, 4, .8, 1.25, 1700), .8)
+        put(x, 1.1, phrase(rng, woman * .9, 6, 1.1, .92, 1700), .7)
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "tavern", .8, .8)
+
+
+@sound("cantina_laugh", .3, 8, range_=22)
+def cantina_laugh(rng, i):
+    """From a chuckle to a whole table."""
+    many = (1, 1, 1, 2, 2, 3, 4, 1)[i]
+    x = np.zeros(int((1.6 + .35 * many) * RATE))
+
+    for k in range(many):
+        base = people(rng) * rng.uniform(1.1, 1.35)
+        one = laugh(rng, base)
+        put(x, 0 if k == 0 else rng.uniform(.1, .5) + .15 * k, far_off(one, (2600, 1500, 2000, 2200, 1800, 2200, 2200, 1100)[i])[:len(one)], 1 if k == 0 else rng.uniform(.4, .9))
+
+    if i in (2, 5):
+        put(x, 1.35, phrase(rng, people(rng), 4, 1.15, .95), .13)
+
+    return hall(x, "tavern", .8, .8)
+
+
+@sound("cantina_glass", .3, 12, range_=18)
+def cantina_glass(rng, i):
+    """What hands do in a bar: a glass, two that touch, a stack of plates, a spoon, a mug, dice."""
+    x = np.zeros(int(2.2 * RATE))
+    high_ = rng.uniform(82, 95)
+
+    def wood(at, gain, pitch=165):
+        put(x, at, thump(.2, pitch, rng, .15, .03, .4, (200, 2500)), gain)
+
+    if i in (0, 1):
+        put(x, .0, take("cup", high_, .4, .5, i), .5)
+        wood(0, .35)
+    elif i in (2, 3):
+        put(x, 0, take("cup", high_, .7, .9, i))
+        put(x, .004, take("cup", high_ + 1.7, .6, .9, i + 1), .8)
+
+        if i == 3:
+            put(x, .31, take("cup", high_ - 2.3, .5, .8, 2), .7)
+    elif i == 4:
+        # Plates, one on the other.
+        for k, at in enumerate((0, .17, .29, .52)):
+            put(x, at, take("cup", 71 + k * .6, .45, .22, k), rng.uniform(.4, .8))
+            put(x, at, hiss(.05, 1500, 6000, rng) * np.exp(-axis(.05) / .008), .12)
+    elif i == 5:
+        # A spoon goes round in a cup.
+        for k in range(9):
+            put(x, k * .15 + rng.normal(0, .012), take("cup", 88 + (k % 2) * .8, .3, .12, k), rng.uniform(.25, .6))
+    elif i in (6, 7):
+        wood(0, 1, (140, 120)[i - 6])
+        put(x, .012, take("block", (52, 48)[i - 6], .4, None, i), .3)
+    elif i == 8:
+        # Dice.
+        for at in np.cumsum(rng.uniform(.02, .09, 9)):
+            put(x, at, take("tick", rng.uniform(70, 82), .5, None, int(at * 99)), rng.uniform(.3, 1) * (1 - at * .9))
+    elif i == 9:
+        # A bottle to a glass, and what comes out of it.
+        put(x, 0, take("cup", 79, .4, .4, 1), .5)
+        t = axis(1.5)
+
+        for at in np.sort(rng.uniform(.12, 1.4, 55)):
+            f = (480 + 520 * at / 1.4) * rng.uniform(.75, 1.5)
+            d = axis(.06)
+            put(x, at, sine(f * (1 + .25 * d / .06)) * np.exp(-d / .012), rng.uniform(.06, .22))
+
+        put(x, .1, hiss(1.5, 900, 6000, rng, -3) * edges(len(t), .1, .3), .05)
+    elif i == 10:
+        put(x, 0, take("cup", 76, .4, .25, 1), .6)
+        put(x, .23, take("cup", 84, .3, .3, 2), .4)
+        wood(.02, .5)
+        wood(.45, .4, 190)
+    else:
+        # Knife and plate.
+        for at in (0, .22, .41, .9):
+            put(x, at, take("cup", 91, .3, .1, 1), rng.uniform(.3, .5))
+            put(x, at, hiss(.09, 2500, 7500, rng) * arch(axis(.09), .09), .1)
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "tavern", .6, .6)
+
+
+@sound("cantina_chair", .3, 5, range_=20)
+def cantina_chair(rng, i):
+    """Somebody moves up, sits down, gets up, puts a boot somewhere."""
+    x = np.zeros(int(1.5 * RATE))
+
+    if i < 3:
+        s = (.35, .5, .24)[i]
+        t = axis(s)
+        put(x, 0, creak(rng, s, (230, 190, 280)[i], 2600) * arch(t, s, .4, .4), .6)
+        put(x, 0, hiss(s, 180, 2200, rng, -4) * np.clip(1 + .8 * slow_noise(len(t), 38, rng), 0, 2.4) * arch(t, s, .4, .5), .28)
+        put(x, s + .04, thump(.3, 115, rng, .2, .05, .5, (150, 1500)), .5)
+    elif i == 3:
+        put(x, 0, creak(rng, .6, 170, 1800), .5)
+    else:
+        for at in (0, .42, .86):
+            put(x, at, thump(.25, 90, rng, .2, .045, .6, (150, 1500)), rng.uniform(.6, 1))
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "tavern", .5, .5)
+
+
+@sound("market_voice", .32, 10, range_=32)
+def market_voice(rng, i):
+    """Somebody praises what they sell, somebody answers, somebody is called."""
+    x = np.zeros(int(3.6 * RATE))
+    base = (150, 235, 120, 260, 170, 210, 140, 100, 245, 185)[i] * rng.uniform(.95, 1.05)
+
+    if i % 5 == 0:
+        # A long call: two notes, held.
+        for at, long, up in ((0, .3, 1.15), (.34, .8, 1.4), (1.2, .25, 1.2), (1.5, .55, 1.05))[:4 if i else 2]:
+            t = axis(long)
+            put(x, at, far_off(even(throat(curve(t, [(0, base * up * .92), (long * .3, base * up), (long, base * up * .9)]), [(rng.uniform(560, 760), 130, 1), (rng.uniform(1000, 1700), 180, .6), (2700, 350, .25)],
+                                          rng, .25, .12, .9) * arch(t, long, .2, .4)), 3200))
+    elif i % 5 in (1, 2):
+        put(x, 0, phrase(rng, base * 1.15, (4, 7)[i % 5 - 1], 1.0, (1.2, .92)[i % 5 - 1], 3000))
+        put(x, 1.5, phrase(rng, base * .8, 4, 1.1, .95, 2000), .5)
+    elif i % 5 == 3:
+        put(x, 0, phrase(rng, base * 1.2, 2, .75, 1.12, 3400))
+    else:
+        put(x, 0, phrase(rng, base, 9, 1.25, .95, 2600), .8)
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "plaza", .5, 1.0)
+
+
+@sound("market_ware", .32, 10, range_=26)
+def market_ware(rng, i):
+    """Crates, coins, a knife on a board, a lid, a chain, a sack."""
+    x = np.zeros(int(1.8 * RATE))
+
+    if i in (0, 1):
+        put(x, 0, thump(.35, (95, 80)[i], rng, .25, .06, .7, (150, 2200)))
+        put(x, .02, take("block", (50, 46)[i], .5, None, i), .4)
+
+        if i:
+            put(x, .28, thump(.25, 110, rng, .2, .04, .5, (150, 1800)), .5)
+    elif i in (2, 3):
+        # Coins from one hand into the other.
+        for at in np.cumsum(rng.uniform(.03, .13, (5, 9)[i - 2])):
+            put(x, at, metal(.25, rng.uniform(2600, 4200), rng, 9, 3, .12, .1) * rng.uniform(.3, .9))
+    elif i == 4:
+        for k in range(8):
+            put(x, k * .135 + rng.normal(0, .01), take("block", 62 + (k % 3) * .6, .5, None, k), rng.uniform(.5, .9))
+    elif i == 5:
+        put(x, 0, metal(.6, 620, rng, 18, 7, .25, .2) * .5)
+        put(x, .11, metal(.4, 640, rng, 18, 7, .15, .2) * .3)
+    elif i == 6:
+        for at in np.sort(rng.uniform(0, 1.1, 26)):
+            put(x, at, metal(.12, rng.uniform(1300, 2300), rng, 8, 4, .05, .1), rng.uniform(.2, .8))
+    elif i == 7:
+        put(x, 0, grains(.9, 160, rng, 2200, 8500, .003), 1)
+        put(x, .5, thump(.3, 80, rng, .2, .06, .4, (100, 900)), .5)
+    elif i == 8:
+        t = axis(.5)
+        put(x, 0, hiss(.5, 200, 3000, rng, -4) * arch(t, .5, .25), .8)
+        put(x, .33, hiss(.4, 200, 2600, rng, -4) * arch(axis(.4), .4, .2), .6)
+    else:
+        put(x, 0, creak(rng, .5, 420, 3500), .6)
+        put(x, .55, thump(.25, 130, rng, .2, .04, .5, (200, 2500)), .6)
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "plaza", .4, .8)
+
+
+@sound("dock_sound", .42, 12, range_=44)
+def dock_sound(rng, i):
+    """The work at the dock, one thing at a time."""
+    x = np.zeros(int(4.6 * RATE))
+
+    if i < 4:
+        # A hammer; nobody strikes twice alike.
+        gap, at = (.46, .55, .4, .62)[i], 0.0
+
+        for k in range((5, 3, 6, 2)[i]):
+            put(x, at, take("anvil", (57, 55, 59, 53)[i], rng.uniform(.45, .85), 1.2, k), rng.uniform(.6, 1))
+            at += gap * rng.uniform(.88, 1.15)
+    elif i == 4:
+        put(x, 0, creak(rng, 1.9, 480), .8)
+    elif i == 5:
+        put(x, 0, creak(rng, 1.2, 310), .8)
+        put(x, 1.3, thump(.5, 65, rng, .3, .1, .5))
+    elif i in (6, 7):
+        for at in np.sort(rng.uniform(0, (1.6, .9)[i - 6], (46, 26)[i - 6])):
+            put(x, at, metal(.16, rng.uniform(900, 1900), rng, 10, 5, .07, .1), rng.uniform(.2, .9))
+
+        put(x, (1.65, .95)[i - 6], take("clank", (45, 50)[i - 6], .7), .8)
+    elif i == 8:
+        put(x, 0, thump(.7, 58, rng, .35, .13, .6))
+        put(x, .03, take("clank", 41, .7), .5)
+    elif i == 9:
+        put(x, 0, phrase(rng, 135, 3, .8, 1.1, 1900))
+        put(x, 1.5, phrase(rng, 180, 2, .8, .95, 1300), .5)
+    elif i == 10:
+        put(x, 0, phrase(rng, 215, 2, .7, .92, 2100))
+    else:
+        for k in range(3):
+            put(x, k * .48, thump(.4, 85, rng, .25, .07, .5, (120, 1500)), rng.uniform(.6, 1))
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(x[:end], "plaza", .6, 1.2)
+
+
+@sound("child_call", .22, 10, range_=48)
+def child_call(rng, i):
+    """Children somewhere: a name, a rule of the game, a protest."""
+    x = np.zeros(int(3.2 * RATE))
+    base = rng.uniform(300, 400)
+
+    if i < 5:
+        put(x, 0, phrase(rng, base, (2, 3, 4, 6, 1)[i], (.8, 1.1, 1.25, 1.35, .6)[i], (1.12, .9, 1.2, 1, 1.15)[i], 3000))
+    elif i < 8:
+        put(x, 0, phrase(rng, base, (3, 2, 5)[i - 5], 1.1, 1.1, 3000))
+        put(x, (.8, .55, 1.0)[i - 5], phrase(rng, base * 1.13, (2, 4, 3)[i - 5], 1.2, .95, 2800), .8)
+    else:
+        put(x, 0, laugh(rng, base * .95), 4)
+
+        if i == 9:
+            put(x, .4, laugh(rng, base * 1.1), 3)
+
+    end = int(np.nonzero(np.abs(x) > 1e-4)[0][-1]) + 1
+    return hall(shape(np.pad(x[:end], (0, good_size(end + 2000) - end)), chain(low(2600, 1), high(280))), "wide", .7, 1.6)
 
 
 # --- The Force, stones, silence --------------------------------------------------------------------------------------------------------
@@ -1880,7 +2224,7 @@ def _voice(rng, base, tract, i):
 for kind_, base_, tract_ in (("low", 105, .95), ("mid", 165, 1.05), ("high", 245, 1.2)):
     for number_ in range(4):
         ALL[f"voice_{kind_}_{number_ + 1}"] = dict(make=(lambda b, tr, k: lambda rng, i: _voice(rng, b, tr, k))(base_, tract_, number_), peak=.22, takes=1, loop=0, loud=None, range=12,
-                                                   subtitle=False, quality=2, wide=False)
+                                                   subtitle=False, quality=2, wide=False, rate=RATE)
 
 
 # --- Fights between ships ---------------------------------------------------------------------------------
@@ -2280,7 +2624,7 @@ def main():
         for k, file in enumerate(files(name)):
             x = make(name, k)
             path = os.path.join(options["--out"], file + ".ogg")
-            (write_loop if ALL[name]["loop"] else write_ogg)(path, x, ALL[name]["quality"])
+            (write_loop if ALL[name]["loop"] else write_ogg)(path, x, ALL[name]["quality"], ALL[name]["rate"])
             print(look.report(file, x, bool(ALL[name]["loop"])) + f"  {os.path.getsize(path) / 1024:.0f} KiB", flush=True)
 
             if options["--look"]:
