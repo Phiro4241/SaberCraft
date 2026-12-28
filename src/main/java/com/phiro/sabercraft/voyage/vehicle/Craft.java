@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 import org.jspecify.annotations.Nullable;
@@ -45,7 +46,8 @@ public final class Craft {
 
 	/** The player's own client's. */
 	public static @Nullable Source client;
-	private static final Map<String, double[][]> BOXES = new HashMap<>();
+	/** (Asked for by the server and by the client, each in its own thread.) */
+	private static final Map<String, double[][]> BOXES = new ConcurrentHashMap<>();
 	/** The ramp of the Falcon: hinge (x, y, z), length, half its width; it comes down to -z. */
 	public static final double[] RAMP = {-4.6, 2.75, -3.0, 6.8, 1.15};
 	/** So many kinds of skiff stand differently in the way (their loads). */
@@ -53,7 +55,7 @@ public final class Craft {
 	private static final double[][] NONE = new double[0][];
 	/** The hulls, made from the models that are drawn (see the tool that writes the file). */
 	private static final String FILE = "/assets/" + SaberCraft.MOD_ID + "/voyage/hulls.txt";
-	private static @Nullable Map<String, double[][]> hulls;
+	private static volatile @Nullable Map<String, double[][]> hulls;
 
 	private Craft() {
 	}
