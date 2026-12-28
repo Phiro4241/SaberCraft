@@ -166,9 +166,9 @@
 0 upper.registry write:pen+think 90-150
 7 town.notice write:pen+read+think 40-70 | town.harbour.board read+write:pen 30-50 | town.market.mid count:datapad+think 20-30
 9.5 upper.registry write:pen+read:book 70-120 | upper.hall.in read:book+think 20-35
-12.5 upper.hall.door+1,0.8 stretch+lookout 30-50 | upper.square+2,-1 count:datapad+think 30-50
+12.5 upper.hall.door+1,0.4 stretch+lookout 30-50 | upper.square+2,-1 count:datapad+think 30-50
 14 upper.registry write:pen+read:book 70-120 | upper.hall.in talk+think 20-35
-18.5 upper.idle.4 lookout+think 50-80 | upper.hall.door+1,0.8 read:book 40-60
+18.5 upper.idle.4 lookout+think 50-80 | upper.hall.door+1,0.4 read:book 40-60
 20.5 upper.registry write:pen+think 90-150
 
 = caro home:upper.house3.chair.seat speed:1.3
