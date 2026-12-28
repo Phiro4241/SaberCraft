@@ -54,7 +54,7 @@ public final class Ways {
 	private static final double LOW = 0.28;
 	private static final double HIGH = 1.4;
 	/** What it costs to go over such a thing all the same, where there is no other way (in blocks of a detour). */
-	private static final double OVER = 7.0;
+	private static final double OVER = 20.0;
 	private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
 	/** (Null: read from the map.) */

@@ -81,7 +81,7 @@ public final class Town {
 		s.cast("denn", "town.checkpoint.guard1").act("guard").hold("rifle");
 		s.cast("caro", "town.cantina.stage").pose(Actor.Pose.GROUND).act("mend").hold("lute");
 		s.cast("merrit", "town.quay.bench.seat").pose(Actor.Pose.SIT).act("smoke");
-		s.cast("marl", "town.cantina.bar").act("scrub").hold("mug");
+		s.cast("marl", "town.cantina.bar").act("polish").hold("mug");
 		s.cast("dax", "town.market.fish.front").act("shrug").hold("fish");
 
 		if (!s.has("m2.ask.tarn")) {

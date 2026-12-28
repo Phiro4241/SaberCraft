@@ -15,7 +15,7 @@ town.market.fish weigh:fish+trade+wave+mend:net 60-120 | town.market.fish+0.9,0.
 = market.fruit woman,farmer 7-18.5 w2
 town.market.fruit trade+wave+count:basket+weigh:scales 60-120 | town.market.fruit+-0.9,0.1 think+crossed 30-50
 = market.pots man,old 8-18 w1.6
-town.market.pots scrub+trade+think 60-120
+town.market.pots polish:mug+trade+think 60-120
 = market.lamps woman,man 8-18.8 w1.4
 town.market.lamps repair:lantern+trade+think 60-120
 = market.spices old,woman 7.5-18 w1.4
@@ -23,7 +23,7 @@ town.market.spices weigh:scales+trade+wave 60-110
 = market.soup docker,man 10-20 w2
 town.market.soup cook:ladle+pour:ladle+talk+wave 60-120
 = market.curios man,old 9-17.5
-town.market.curios think+scrub+trade 60-110
+town.market.curios think+polish:cup+trade 60-110
 = shop.1 woman,man,woman 7-18.5 x3 w2.4
 town.market.fruit+0.2,1.7,180 trade:basket+point+think 14-30 | town.market.fish.front talk+shakehead+trade 14-26 | town.market.spices+0.2,1.6,180 think+trade+nod 14-26 | town.market.pots+0.1,2.9,180 think+point 12-20
 | town.market.mid ~:basket think 6-12
@@ -139,13 +139,13 @@ town.cantina.table1.seat drink:mug+eat:bread+laugh 90-150 | town.cantina.table4.
 = cantina.table2 docker,old,fisher,woman 17-24,0-0.8 x3 w2.6
 town.cantina.booth1b.seat listen+drink:mug+nod 90-150 | town.cantina.booth3b.seat talk+drink:mug+laugh 90-150 | town.cantina.booth2b.seat talk+drink:mug+shrug 90-150
 = cantina.stand docker,man 18-23.6 x2 w1.8
-town.cantina.bar+1,0.6 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | town.cantina.in+-1.6,1 crossed+talk 30-50
+town.cantina.bar+1.95,0.05 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | town.cantina.in+-1.6,1 crossed+talk 30-50
 = cantina.dance woman+man 19-23.4 w1.6
 town.cantina.stage+2,2.2 dance+laugh 40-70 | town.cantina.in+1,1.2 drink:mug+talk 30-50
 = cantina.block man:42 18.5-23 w0.8
 town.cantina.gallery.seat drink:mug+think+point 90-150
 = cantina.serve woman:21 11-14.5,17-23.6 w2
-town.cantina.bar+-1.2,0.4 pour:jug+think 8-14 | town.cantina.table1.seat+0.7,1.1,150 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
+town.cantina.bar+0,4.85,180 pour:jug+think 8-14 | town.cantina.table1.seat+0.7,1.1,150 ~serve:tray talk+pour:jug 8-12 | town.cantina.booth2.seat+1.1,-1.6 ~serve:tray talk+nod 8-12 | town.cantina.table3.seat+-1,0.8 ~serve:tray nod 7-11
 
 # --- The Empire --------------------------------------------------------------------------------------------------------------------------------
 
@@ -251,7 +251,7 @@ mist.square+1,-1 dance+laugh 8-14 *3.2 | mist.idle.6 point+hum 8-14 *3.2 | mist.
 = mist.night fisher 20-24,0-5 w2
 mist.landing.top lookout:lantern+think 50-90 | mist.idle.4 ~:lantern lookout:lantern 40-70
 = mist.keeper woman:31 10-23.6 w2.4
-mist.tavern.keeper pour:jug+scrub:mug+talk 70-130 | @551.5,74,389.4,-180 cook:ladle+hum 40-70
+mist.tavern.keeper pour:jug+polish:mug+talk 70-130 | @551.5,74,389.4,-180 cook:ladle+hum 40-70
 = mist.guests fisher,old,woman,man 11-14,17-23.6 x4 w2.4
 mist.tavern.bar.1.seat drink:mug+talk 60-120 | mist.tavern.bar.2.seat drink:mug+laugh 60-120 | mist.tavern.3.seat eat:bread+drink:mug 60-120 | mist.tavern.4.seat listen+drink:mug 60-120 | mist.tavern.5.seat think+drink:mug 60-120
 = mist.music man:40 18.4-23.5 w1.6

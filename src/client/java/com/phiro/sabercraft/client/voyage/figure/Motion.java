@@ -207,7 +207,7 @@ final class Motion {
 			this.act = act;
 		}
 
-		if (!held.equals(this.held) || changed || !this.begun) {
+		if (!held.equals(this.held) || changed || !this.begun || a.pose != this.pose) {
 			if (!held.equals(this.held)) {
 				this.flow(0.3F);
 
@@ -223,6 +223,17 @@ final class Motion {
 
 			if (this.b.pistol && this.toldRight != null && held.isEmpty() && this.toldRight.is("rifle")) {
 				this.toldRight = Things.of("pistol");
+			}
+
+			boolean low = a.pose == Actor.Pose.SIT || a.pose == Actor.Pose.GROUND || a.pose == Actor.Pose.KNEEL || a.pose == Actor.Pose.CROUCH;
+
+			if (this.toldRight != null && this.toldRight.hold == Things.Hold.SHOULDER && (low || act.equals("mend"))) {
+				// (Nobody sits down with a net over the shoulder: it lies in the lap, and what mends it is in the other hand.)
+				if (this.toldRight.is("net") && this.toldLeft == null) {
+					this.toldLeft = Things.of("mesh");
+				}
+
+				this.toldRight = act.equals("mend") ? Things.of("needle") : null;
 			}
 		}
 

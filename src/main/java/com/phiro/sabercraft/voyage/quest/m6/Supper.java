@@ -118,7 +118,7 @@ public final class Supper {
 		s.cast("kestrel", round(KESTREL, 2.75, DECK)).pose(Actor.Pose.SIT).act("think").hold("");
 		s.cast("dax", round(DAX, 2.35, DECK)).pose(Actor.Pose.SIT).act("").hold("mug");
 		s.cast("elin", Where.falcon(22.4, DECK, 29.4, 100.0F)).pose(Actor.Pose.STAND).act("").hold("");
-		s.cast("rorrak", "falcon:galley").act("scrub").hold("");
+		s.cast("rorrak", "falcon:galley").act("polish").hold("plate");
 
 		if (tamsin(s)) {
 			s.cast("tamsin", round(TAMSIN, 2.35, DECK)).pose(Actor.Pose.SIT).act("drink").hold("mug");

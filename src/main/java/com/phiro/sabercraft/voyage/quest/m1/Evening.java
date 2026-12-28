@@ -174,7 +174,7 @@ public final class Evening {
 		s.cast("caro", "town.cantina.stage").pose(Actor.Pose.GROUND).act("mend").hold("lute");
 		s.cast("mira", Where.of("town.cantina.table2.seat")).pose(Actor.Pose.SIT).act("write").hold("datapad");
 		// (By the anchor under the landing: beside the way out, with an eye on it.)
-		s.cast("kestrel", Where.map(294.6, 84.0, 277.1, -35.0F)).act("type").hold("datapad");
+		s.cast("kestrel", Where.map(295.35, 84.0, 276.1, 15.0F)).act("type").hold("datapad");
 		s.cast("r2v7", DROID);
 
 		if (s.has("ch1.opt.prisoner")) {

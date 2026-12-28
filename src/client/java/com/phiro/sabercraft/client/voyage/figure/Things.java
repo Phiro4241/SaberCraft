@@ -199,6 +199,11 @@ final class Things {
 			return of("mesh");
 		}
 
+		// (A mug, a pot, a blade is dried with a cloth.)
+		if (thing == null && act.equals("polish") && !held.isEmpty() && !held.equals("rag") && !held.equals("cloth")) {
+			return of("rag");
+		}
+
 		return thing;
 	}
 

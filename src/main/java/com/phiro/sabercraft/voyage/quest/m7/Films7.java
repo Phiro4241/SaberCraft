@@ -347,7 +347,7 @@ public final class Films7 {
 		figure(s, "m7.t.1", "docker:3", Where.map(275.9, 86.0, 260.6, 60.0F)).act("carry").hold("crate");
 		figure(s, "m7.t.3", "docker:5", Where.map(282.6, 86.0, 263.2, 90.0F)).hold("sack").walk(List.of(new Vec3(282.6, 86.0, 263.2), new Vec3(271.0, 86.0, 264.4)), 1.15F, 90.0F, null);
 		figure(s, "m7.t.2", "old:5", Where.map(272.2, 86.0, 264.6, 200.0F)).act("").hold("cane");
-		s.cast("marl", "town.cantina.marl").act("scrub").hold("mug");
+		s.cast("marl", "town.cantina.marl").act("polish").hold("mug");
 		s.cast("sefa", Where.map(348.0, 86.0, 266.6, -100.0F)).act("write").hold("book");
 		String[] kids = {"child:1", "child:8", "child:3"};
 

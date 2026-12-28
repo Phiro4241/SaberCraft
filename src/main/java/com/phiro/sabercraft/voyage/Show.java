@@ -328,11 +328,13 @@ public final class Show {
 		Vec3 me = s.eye();
 		float to = yaw(actor, me);
 		this.body = false;
+		// (Who lowers the eyes beside whoever they talk to does not turn the face away with it.)
+		float half = actor.yaw + Mth.clamp(Mth.wrapDegrees(to - actor.yaw) * 0.5F, -42.0F, 42.0F);
 
 		switch (at) {
 			case "you" -> this.look = null;
-			case "down" -> this.look = eye.add(ahead(actor.yaw, 1.0)).add(0.0, -1.15, 0.0);
-			case "hands" -> this.look = eye.add(ahead(actor.yaw, 0.55)).add(0.0, -0.42, 0.0);
+			case "down" -> this.look = eye.add(ahead(half, 1.0)).add(0.0, -1.15, 0.0);
+			case "hands" -> this.look = eye.add(ahead(actor.yaw + (half - actor.yaw) * 0.4F, 0.55)).add(0.0, -0.42, 0.0);
 			case "belt" -> this.look = eye.add(ahead(actor.yaw + 24.0F, 0.5)).add(0.0, -0.75, 0.0);
 			case "up" -> this.look = eye.add(ahead(actor.yaw, 2.0)).add(0.0, 1.7, 0.0);
 			case "front" -> this.look = eye.add(ahead(actor.yaw, 4.0));

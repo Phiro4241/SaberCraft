@@ -113,7 +113,7 @@ bo: Und das andere fange ich nicht. Das fahre ich nur besuchen. | And the other 
 * Welches andere? | What other thing?
 * Lebt es noch viel da draußen? | Is there much alive out there?
 bo: Heute Nacht hast du die Kleinen gesehen. Die, die beißen. Die Großen beißen nicht. Die Großen singen. | You've seen the small ones tonight. The ones that bite. The big ones don't bite. The big ones sing.
-~: Er hält die Hand flach über den Tisch und lässt sie langsam über den Rand gleiten, sehr weit. Das Netz rutscht mit. | He holds his hand flat above the table and lets it glide slowly over the edge, a very long way. The net slides after it. <<does bo glide>>
+~: Er hält die Hand flach über den Tisch und lässt sie langsam über den Rand gleiten, sehr weit. Das Netz rutscht mit. | He holds his hand flat above the table and lets it glide slowly over the edge, a very long way. The net slides after it. <<does bo skim>>
 bo: So einer ist einmal unter mir durch. Es hat bis zum Frühstück gedauert. <<set m1.eve.bo; set met.bo>> | One of them passed under me once. It took until breakfast.
 -> END
 @again

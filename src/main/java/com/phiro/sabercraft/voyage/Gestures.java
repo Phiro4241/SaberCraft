@@ -115,6 +115,7 @@ public final class Gestures {
 				crumble 1.6 once > .35 F=near+0/.04/.04~x,.01,5 o.3 head=12 look=.4 > 1.3 F=near+0/.04/.04~x,.01,5 o.3 head=12 look=.4
 				pat 1.5 once > .3 F=table~y,.035,2.4 o1 back=4 > 1.15 F=table~y,.035,2.4 o1 back=4
 				feel 2.0 once > .4 F=table~x,.05,.8 o1 head=11 look=.5 back=5 > 1.6 F=table~x,.05,.8 o1 head=11 look=.5 back=5
+				skim 4.6 once > .6 F=table+.02/.09/-.04 o1 back=4 head=12 look=.5 > 3.5 F=table+.34/.1/.04 o1 back=6 head=10 look=.7 tilt=0/-9/-4 > 4.1 F=table+.42/.02/.02 o1 back=6 head=9 look=.7 tilt=0/-11/-5
 				drum 2.0 once > .35 F=table~y,.018,5 o.8 > 1.7 F=table~y,.018,5 o.8
 				pressdown 1.4 once > .35 F=table o1 back=9 > .9 F=table o1 back=9 look=.6
 				nudge 1.3 once > .3 F=beside o.3 back=0/0/0 tilt=0/12/4 > .55 F=beside+.07/0/0 o.3 tilt=0/14/6 smile=.4 > .8 F=beside o.3 tilt=0/12/4 smile=.4
