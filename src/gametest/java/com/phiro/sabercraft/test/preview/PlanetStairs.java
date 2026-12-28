@@ -16,6 +16,7 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -78,6 +79,93 @@ public final class PlanetStairs {
 		Map<String, List<Lane>> flights = stairs.flights(stairs.lanes(new int[] {0, 0, Osmara.SIZE - 1, Osmara.SIZE - 1}));
 		// (Nothing found at all: then something is wrong with looking for them.)
 		return flights.size() < 30 ? List.of("only " + flights.size() + " flights found") : stairs.faults(flights);
+	}
+
+	/** x0 z0 x1 z1: every ladder there (nothing: everywhere). */
+	static int ladders(String... box) {
+		PlanetStairs stairs = new PlanetStairs();
+		stairs.map.buildAll();
+		int[] in = {1, 1, Osmara.SIZE - 2, Osmara.SIZE - 2};
+
+		for (int i = 0; i < Math.min(4, box.length); i++) {
+			in[i] = Integer.parseInt(box[i]);
+		}
+
+		int count = 0;
+		int bad = 0;
+
+		for (int x = in[0]; x <= in[2]; x++) {
+			for (int z = in[1]; z <= in[3]; z++) {
+				for (int y = 1; Osmara.land(x, z) && y < Osmara.HEIGHT - 3; y++) {
+					if (!stairs.ladder(x, y, z)) {
+						continue;
+					}
+
+					int top = y;
+
+					while (stairs.ladder(x, top + 1, z)) {
+						top++;
+					}
+
+					count++;
+					String fault = stairs.climb(x, y, z, top);
+
+					if (fault != null) {
+						bad++;
+						System.out.println("FAULT ladder " + x + " " + y + " " + z + " to " + top + ": " + fault);
+					}
+
+					y = top;
+				}
+			}
+		}
+
+		System.out.println(count + " ladders, " + bad + " faults");
+		return bad == 0 ? 0 : 1;
+	}
+
+	private boolean ladder(int x, int y, int z) {
+		BlockState state = this.map.at(x, y, z);
+		return state != null && state.getBlock() instanceof LadderBlock;
+	}
+
+	/** Null: one gets on to it at its foot, up it, and off it at its top; else what is wrong. */
+	private @org.jspecify.annotations.Nullable String climb(int x, int y, int z, int top) {
+		for (int at = y; at <= top; at++) {
+			if (!this.solid(body(x + 0.5, at, z + 0.5, 0.02, 1.0)).isEmpty()) {
+				return "no room on it at " + at;
+			}
+		}
+
+		if (!this.beside(x, y - 1, z, y) && !this.beside(x, y, z, y) && !this.beside(x, y + 1, z, y)) {
+			return "nobody gets on to it at its foot";
+		}
+
+		return this.beside(x, top + 1, z, y) || this.beside(x, top, z, y) || this.beside(x, top - 1, z, y) || this.beside(x, top - 2, z, y) ? null : "nobody gets off it at its top";
+	}
+
+	/** Whether one stands beside a ladder with the feet about at that height, and gets from there on to it (which begins at {@code foot}). */
+	private boolean beside(int x, int y, int z, int foot) {
+		for (Direction way : Direction.Plane.HORIZONTAL) {
+			double floor = this.floor(x + 0.5 + way.getStepX(), y, z + 0.5 + way.getStepZ());
+
+			if (Double.isNaN(floor)) {
+				continue;
+			}
+
+			double feet = Math.max(floor, foot) + 0.02;
+			boolean free = true;
+
+			for (int i = 0; i <= 10 && free; i++) {
+				free = this.solid(body(x + 0.5 + way.getStepX() * i / 10.0, feet, z + 0.5 + way.getStepZ() * i / 10.0, 0.0, HIGH)).isEmpty();
+			}
+
+			if (free) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private List<String> faults(Map<String, List<Lane>> flights) {

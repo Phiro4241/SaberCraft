@@ -217,6 +217,8 @@ public final class Films4 {
 				.shot(150, Point.by("elin", -0.6, 1.05, 1.45), Point.near("elin", 0.0, 1.0, 0.0), Point.by("elin", -1.5, 1.35, 1.6), Point.between(Point.near("elin", 0.0, 1.0, 0.0), Point.near("hale", 0.0, 1.0, 0.0), 0.5))
 				.fov(0.75)
 				.music("music.voyage_elin")
+				// (Whoever plays looks out to the road afterwards, not back into the fort.)
+				.at(0, s -> s.stand(Where.map(377.2, 106.0, 114.6, 58.0F)))
 				.say(16, "elin", "m4.saved.6")
 				.say(78, "hale", "m4.saved.7")
 				.at(104, s -> {

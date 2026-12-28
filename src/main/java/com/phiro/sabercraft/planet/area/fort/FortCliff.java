@@ -148,8 +148,22 @@ final class FortCliff {
 		Building.lamp(c, "lantern_hung", 368.5, 112, 135.5, 0, 0);
 		c.prop("chain_hung", 370.5, 112, 135.5, 90, 1);
 		c.prop("buoys_hung", 366.5, 109, 134.5, 180, 0);
-		c.prop("crate_stack", 363.4, c.ground(363, 134), 134.0, 20, 1);
-		c.prop("barrel", 365.4, c.ground(365, 133), 133.4, 0, 1);
+		c.prop("crate_stack", 366.6, c.ground(366, 132), 132.4, 20, 1);
+		c.prop("barrel", 362.1, c.ground(362, 134), 134.4, 0, 1);
+
+		// Worn steps up to it from the road: nobody has to look for where one gets up here.
+		for (int x = 363; x <= 364; x++) {
+			c.set(x, 104, 132, OsmaraBlocks.QUAY.slab());
+
+			for (int i = 0; i < 3; i++) {
+				c.down(x, 103 + i, 133 + i, ROCK);
+				c.set(x, 104 + i, 133 + i, OsmaraBlocks.QUAY.stairs(Direction.SOUTH));
+				c.clear(x, 105 + i, 133 + i, x, 109 + i, 133 + i);
+			}
+
+			c.set(x, 106, 136, OsmaraBlocks.QUAY_BLOCK);
+			c.clear(x, 107, 136, x, 110, 136);
+		}
 	}
 
 	private static void path(Canvas c) {
@@ -197,7 +211,10 @@ final class FortCliff {
 		}
 
 		c.air(398, 101, 137);
-		Building.ladder(c, 398, 88, 137, Direction.SOUTH, 101);
+		// (It stands out over the planks, with a light beside it: one sees from the ledge where it goes down.)
+		c.fill(398, 102, 136, 398, 103, 136, ROCK.at(398, 102, 136));
+		Building.ladder(c, 398, 88, 137, Direction.SOUTH, 103);
+		Building.lamp(c, "lantern", 399.5, 103, 137.5, 0, 1);
 
 		// Round the corner on planks to the cave.
 		planks(c, 408, 88, 136, 413, 137, 0.1);
@@ -216,7 +233,7 @@ final class FortCliff {
 		// The mechanics' ladder up to the catwalk under the pad.
 		c.fill(431, 87, 126, 431, 103, 126, OsmaraBlocks.IMP_PANEL_DARK);
 		c.air(431, 103, 127);
-		Building.ladder(c, 431, 90, 127, Direction.SOUTH, 103);
+		Building.ladder(c, 431, 88, 127, Direction.SOUTH, 103);
 	}
 
 	/** The customs' boat cave: a grotto in the cliff with a slip, davits, the drain's mouth at its back. */

@@ -9,10 +9,14 @@ tp fort.cliff
 until at:m4.cliff 10
 wait 20; hold shift; at 383 102 138.5 -90 5; wait 20; shot m4b_path; at 392 102 138.5 -90 5; wait 20; release
 at 396.2 102 138.5 -90 0; wait 10; die; wait 20; expect at:m4.cliff
-tp fort.cliff.3; wait 10; tp fort.cliff.4; wait 20; shot m4b_cave
+# (All of it on foot: the ledge, the ladder at its end, round to the cave, through the drain and up into the vaults.)
+walk 364.6 107 136.6 10; walk 370.5 102 137.0 20; walk 373 102 138.2 20; walk 396.5 102 138.5 90 sneak; look -110 35; wait 5; shot m4b_ladder
+walk 398.5 102 138.4 10; look 180 10; hold w; wait 7; release; wait 130; expect !film
+route fort.cliff.4 60; wait 20; shot m4b_cave; route fort.grate 60
 by m4.grate 1.2; use m4.grate; wait 10; expect w.open.fort.grate
-at 408.5 88 123.5 90 0
+walk 394 88 123.5 60
 until at:m4.inside 10
+climb 392.5 99 120.3 20
 quit; wait 40; again; expect at:m4.inside
 tp fort.vaults; wait 10; tp fort.cell.4.door; until at:m4.cells 10
 by m4.code 1.2; use m4.code; wait 10; through 1; expect m4.code

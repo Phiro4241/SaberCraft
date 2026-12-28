@@ -2,6 +2,7 @@ package com.phiro.sabercraft.voyage.quest.m4;
 
 import java.util.List;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -213,12 +214,12 @@ public final class Yard {
 		}
 	}
 
-	/** Beaten, on one knee, the hammer beside him: there where he fell. (Only whoever comes back later finds him in the middle.) */
+	/** Beaten, on one knee, the hammer beside him: there where he fell. (Only whoever comes back later finds him near the middle.) */
 	public static void kneels(VoyageSession s) {
 		Actor actor = s.actor("stroud");
 
 		if (actor == null || s.restored()) {
-			actor = s.cast("stroud", Where.of("fort.yard.middle").facing(s.pos().x < 408.0 ? 90.0F : -90.0F));
+			actor = s.cast("stroud", Where.map(409.6, 106.0, 109.6, 80.0F));
 		}
 
 		// (No enemy any more: one can speak to him.)
@@ -227,6 +228,16 @@ public final class Yard {
 		actor.health = Math.max(1.0F, actor.health);
 		actor.pose = Actor.Pose.KNEEL;
 		actor.act("kneelhurt");
+	}
+
+	/** Whoever goes round him is turned to, slowly, on his knee. */
+	public static void turns(VoyageSession s) {
+		Actor actor = s.actor("stroud");
+
+		if (actor != null && !s.talking() && actor.distance(s.pos()) < 9.0) {
+			boolean behind = Math.abs(Mth.wrapDegrees(Where.look(actor.pos(), s.pos()) - actor.yaw)) > 40.0F;
+			actor.lookAt(s.eye(), 3.0F, behind);
+		}
 	}
 
 	// --- The gate ------------------------------------------------------------------------------------------------

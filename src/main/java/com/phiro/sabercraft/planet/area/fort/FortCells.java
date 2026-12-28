@@ -193,11 +193,14 @@ final class FortCells {
 		c.fill(392, 87, 121, 416, 87, 123, OsmaraBlocks.COBBLES_WET);
 		c.clear(392, 88, 121, 392, 89, 123);
 		c.clear(392, 88, 123, 416, 89, 123);
-		Building.ladder(c, 392, 88, 121, Direction.NORTH, Y - 1);
+		// (On the far wall: from the tunnel one walks right up to it.)
+		Building.ladder(c, 392, 88, 121, Direction.SOUTH, Y - 1);
 		FortWalls.hatch(c, 392, Y, 121, Direction.NORTH);
 		c.fill(410, 88, 123, 410, 89, 123, Blocks.IRON_BARS);
 		Works.light(c, 400, 89, 123, 3);
 		// (Behind the bars: one sees that there are some.)
 		Works.light(c, 407, 89, 123, 13);
+		// (And at the other end, where it goes up, somebody has left a light.)
+		Building.lamp(c, "lantern", 393.6, 88, 123.75, 0, 1);
 	}
 }

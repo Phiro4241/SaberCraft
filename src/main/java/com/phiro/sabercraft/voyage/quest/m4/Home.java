@@ -49,18 +49,26 @@ public final class Home {
 			if (hale != null && kestrel != null) {
 				Companions.leave(s, "hale");
 				hale.stop();
-				hale.at(behind(kestrel.where()));
-				hale.pose = Actor.Pose.RIDE;
-				hale.act("");
+				Where beside = kestrel.where().step(0.9, 0.0, -0.58);
+
+				// (He limps up to it first.)
+				if (hale.distance(beside.at()) > 1.6) {
+					s.walk(hale, ground(beside.at().x, beside.at().z, beside.yaw()), 2.6, () -> sits(s));
+				} else {
+					sits(s);
+				}
 			}
 		});
 		Hooks.on("m4.kestrel.goes", s -> {
+			sits(s);
+
 			for (String key : List.of("m4.speeder.kestrel", "kestrel", "hale")) {
 				Actor actor = s.actor(key);
 
 				if (actor != null) {
 					Vec3 at = actor.pos();
-					Track track = Track.from(at.x, at.y, at.z);
+					// (It stands: it gathers speed first.)
+					Track track = Track.from(at.x, at.y, at.z).rest(1);
 
 					for (double[] leg : new double[][] {{26.0, 310.0, 152.0}, {30.0, 270.0, 168.0}, {30.0, 230.0, 190.0}}) {
 						Where to = ground(leg[1], leg[2], 0.0);
@@ -73,6 +81,19 @@ public final class Home {
 
 			s.sound("voyage.speeder_boost", s.pos(), 1.0F, 1.0F);
 		});
+	}
+
+	/** Behind her on the speeder. */
+	private static void sits(VoyageSession s) {
+		Actor hale = s.actor("hale");
+		Actor kestrel = s.actor("kestrel");
+
+		if (hale != null && kestrel != null && hale.pose != Actor.Pose.RIDE) {
+			hale.stop();
+			hale.at(behind(kestrel.where()));
+			hale.pose = Actor.Pose.RIDE;
+			hale.act("");
+		}
 	}
 
 	private static Where behind(Where on) {
@@ -95,11 +116,12 @@ public final class Home {
 	public static void run(VoyageSession s) {
 		s.showNow("fort.alarm", true);
 		speeders(s, true);
-		s.cast("hale", Where.map(379.6, 106.0, 113.8, 60.0F)).act("kneelhurt");
+		// (Where the film before has left them.)
+		s.cast("hale", Where.map(380.4, 106.0, 113.4, 60.0F)).act("kneelhurt");
 		Companions.follow(s, "hale");
 		Companions.fights(s, "hale", false);
 		Companions.mustLive(s, "hale", "fail.m4.hale");
-		s.cast("elin", Where.map(379.0, 106.0, 111.4, 60.0F));
+		s.cast("elin", Where.map(379.7, 106.0, 112.6, 60.0F));
 		Companions.follow(s, "elin");
 		Companions.fights(s, "elin", false);
 		Fights.attack(Garrison.man(s, "h.wall.1", "storm", "hunt", "fort.wall.3"));

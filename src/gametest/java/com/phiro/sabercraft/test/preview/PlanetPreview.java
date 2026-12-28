@@ -292,6 +292,10 @@ public final class PlanetPreview {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;
 				}
+				case "--ladders" -> {
+					code = PlanetStairs.ladders(java.util.Arrays.copyOfRange(args, i + 1, args.length));
+					i = args.length;
+				}
 				case "--hulls" -> {
 					// (With a file: written anew from the models; "check": compared with them.)
 					if (args[++i].equals("check")) {

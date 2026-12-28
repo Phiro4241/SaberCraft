@@ -43,11 +43,24 @@ public final class Ways {
 		return best;
 	}
 
-	/** The marker on the path: along under the wall to the cave, to the grating there, through it. */
+	/** The top of the ladder at the end of the ledge. */
+	private static final Vec3 LADDER = new Vec3(398.5, 102.8, 137.5);
+
+	/** The marker on the path: along under the wall, down the ladder to the cave, to the grating there, through it. */
 	public static Vec3 along(VoyageSession s) {
 		Vec3 pos = s.pos();
+
+		if (pos.y > 101.5 && pos.x >= 390.0 && pos.x < 404.0) {
+			return LADDER;
+		}
+
 		String next = pos.y > 98.0 && pos.x < 394.0 ? "fort.cliff.2" : pos.y > 98.0 ? "fort.cliff.3" : pos.x < 418.0 && pos.z > 126.0 ? "fort.cliff.4" : s.has("w.open.fort.grate") ? "fort.grate.in" : "fort.grate";
 		return next.equals("fort.grate.in") ? Route.to(s, Where.of(next).at()) : Where.of(next).at().add(0.0, 1.4, 0.0);
+	}
+
+	/** What is to be done on the path just now: along it, in the cave, through the pipe. */
+	public static String words(VoyageSession s) {
+		return s.has("w.open.fort.grate") ? "pipe" : s.pos().y > 98.0 && s.pos().x < 420.0 ? "path" : "cave";
 	}
 
 	/** The marker in the house: the stair down behind the yard, or the corridor of the cells for whoever is under the ground already. */
@@ -196,6 +209,14 @@ public final class Ways {
 		if (pos.y < 96.0 && pos.x > 404.0 && !s.has("m4.heard.pad") && !Fights.alarm(s, "pad")) {
 			s.set("m4.heard.pad");
 			chat(s, "m4.cliff.talk.", new int[] {1, 2, 1, 2, 1, 2, 1, 1}, "g.pad.1", "g.pad.2");
+		}
+
+		if (s.has("w.open.fort.grate")) {
+			Help.on(s, "pipe", 700, "kestrel", "m4.help.pipe");
+		} else if (pos.y > 101.5) {
+			Help.on(s, "ledge", 900, "kestrel", "m4.help.ledge");
+		} else {
+			Help.on(s, "cave", 900, "kestrel", "m4.help.cave.1", "m4.help.cave.2");
 		}
 
 		String zone = s.zone("in.fort.");

@@ -731,10 +731,11 @@ public final class VoyageHud implements HudElement {
 		Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(actor.x, actor.y + actor.def.height() * actor.def.scale() + 0.35, actor.z);
 		float[] on = project(client, at, width, height);
 
-		boolean under = on != null && title != null && on[1] < height * 0.66F;
+		// (Under a title; or close by and so low in the picture that it would lie across the row with one's own things.)
+		boolean under = on != null && (title != null && on[1] < height * 0.66F || on[1] > height * 0.82F && actor.distance < 8.0);
 
 		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || under) {
-			// Close by, but not in the picture (behind one on the saddle, under a title): one hears it all the same.
+			// Close by, but not in the picture (behind one on the saddle, under a title, below): one hears it all the same.
 			if (far || actor.distance < 8.0) {
 				String name = tag.getStringOr("name", "");
 				// (Somebody without a name only says it.)

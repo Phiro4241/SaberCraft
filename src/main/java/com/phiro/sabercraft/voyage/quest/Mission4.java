@@ -2,6 +2,8 @@ package com.phiro.sabercraft.voyage.quest;
 
 import java.util.List;
 
+import net.minecraft.world.phys.Vec3;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
@@ -30,6 +32,9 @@ public final class Mission4 {
 	public static final String ID = "m4";
 	private static final double DUSK = 18.5;
 	private static final double DARK = 20.4;
+
+	/** Out of the stair's door, where the yard begins. */
+	private static final Vec3 YARD = new Vec3(418.5, 106.0, 104.0);
 
 	private Mission4() {
 	}
@@ -183,13 +188,14 @@ public final class Mission4 {
 				.hour(19.2, true).weather(0.3F)
 				.music("music.voyage_fort")
 				.goal(Ways::along)
+				.words(Ways::words)
 				.enter(s -> {
 					Garrison.outside(s);
 					Ways.path(s);
 				})
 				.use("m4.grate", Ways::grate)
-				.part("grate", s -> s.has("w.open.fort.grate"))
-				.part("roof", s -> false)
+				.part("grate", s -> false, s -> Ways.words(s).equals("cave"))
+				.part("roof", s -> false, s -> Ways.words(s).equals("cave"))
 				.tick(Ways::onPath)
 				.until(s -> false);
 
@@ -369,7 +375,7 @@ public final class Mission4 {
 				.held()
 				.hour(19.8, true).weather(0.3F)
 				.music("music.voyage_fort")
-				.goal(s -> Route.to(s, Where.of("fort.cells.stair").at()))
+				.goal(s -> Route.to(s, YARD))
 				.enter(s -> {
 					Garrison.yard(s);
 					Garrison.under(s, true);
@@ -442,6 +448,7 @@ public final class Mission4 {
 					Yard.kneels(s);
 				})
 				.talk("stroud", "m4.after")
+				.tick(Yard::turns)
 				.until("m4.after");
 
 		quest.stage("gate")
@@ -484,7 +491,8 @@ public final class Mission4 {
 				.tick(s -> {
 					Home.running(s);
 
-					if (s.near(Home.road().at(), 6.0) && !s.has("tmp.asked") && s.actor("hale").distance(s.pos()) < 14.0) {
+					// (He limps: they wait for him.)
+					if (s.near(Home.road().at(), 6.0) && !s.has("tmp.asked") && (s.actor("hale").distance(s.pos()) < 6.0 || s.add("tmp.m4.waits", 1) > 200)) {
 						s.set("tmp.asked");
 						Fights.calmAll(s);
 						Fights.truce(s, 2000);

@@ -33,6 +33,10 @@ public final class Watch {
 	private static final int[] PATIENCE = {260, 240, 280};
 	/** So long (ticks) one may go on looking when there is enough. */
 	private static final int LINGER = 240;
+	/** And so long when there is nothing left to be found. */
+	private static final int DONE = 70;
+	/** So much of what he has to say waits; whoever finds a lot at once does not hear about it long after. */
+	private static final int WAITING = 2;
 
 	private Watch() {
 	}
@@ -196,6 +200,11 @@ public final class Watch {
 		s.forget(POINT);
 		s.sound("voyage.ui_note");
 		state.says.add(on);
+
+		if (state.says.size() > WAITING) {
+			state.says.poll();
+		}
+
 		state.idle = 0;
 		state.level = 0;
 		state.enough = 0;
@@ -206,7 +215,7 @@ public final class Watch {
 		if (!s.has("tmp.m4.enough")) {
 			s.set("tmp.m4.enough");
 			says(s, "m4.look.enough");
-		} else if (++state.enough > LINGER) {
+		} else if (++state.enough > (Scout.THINGS.stream().allMatch(thing -> s.has(thing.flag())) ? DONE : LINGER)) {
 			down(s);
 		}
 	}

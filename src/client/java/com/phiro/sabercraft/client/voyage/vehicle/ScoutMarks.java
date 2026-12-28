@@ -23,6 +23,8 @@ import com.phiro.sabercraft.voyage.quest.m4.Scout;
 public final class ScoutMarks {
 	private static final double FAR = 90.0;
 	private static final double CLOSE = 2.4;
+	/** The floor between the yard and the vaults. */
+	private static final double UNDER = 104.5;
 
 	private ScoutMarks() {
 	}
@@ -57,6 +59,12 @@ public final class ScoutMarks {
 
 		for (Scout.Mark mark : Scout.MARKS) {
 			Vec3 there = mark.stages().contains(stage) ? where(mark) : null;
+
+			// (Under the yard nothing of what is above helps anybody.)
+			if (there != null && mark.stages().contains("cells") && eye.y < UNDER && there.y > UNDER) {
+				continue;
+			}
+
 			double distance = there == null ? 0.0 : there.distanceTo(eye);
 			float[] on = there == null || distance > FAR || distance < CLOSE ? null : VoyageHud.project(client, there, width, height);
 

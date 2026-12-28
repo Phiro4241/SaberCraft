@@ -36,10 +36,18 @@ public final class Cells {
 		Hooks.on("m4.code.wrong", s -> {
 			s.sound("voyage.game_bad", s.pos(), 0.8F, 0.8F);
 			Fights.noise(s, s.pos(), 12.0);
-			s.asQuest("m4", () -> s.after(50, () -> s.radio("kestrel", "m4.help.code.2")));
+			s.asQuest("m4", () -> s.after(50, () -> {
+				if (!s.has("m4.code")) {
+					s.radio("kestrel", "m4.help.code.2");
+				}
+			}));
 		});
 		// (She asks again; whoever has forgotten what he said on the wreck is told once more.)
-		Hooks.on("m4.steps.wrong", s -> s.asQuest("m4", () -> s.after(80, () -> s.radio("kestrel", "m4.help.steps"))));
+		Hooks.on("m4.steps.wrong", s -> s.asQuest("m4", () -> s.after(80, () -> {
+			if (!s.has("m4.elin.trust")) {
+				s.radio("kestrel", "m4.help.steps");
+			}
+		})));
 
 		for (Cell cell : CELLS) {
 			Hooks.on("m4.free." + cell.id, s -> free(s, cell));
@@ -161,9 +169,10 @@ public final class Cells {
 
 	/** Where they wait until the gate goes: in their own open doors, out of the way. */
 	private static Where place(Cell cell, int i) {
-		Where door = Where.of("fort.cell." + cell.number + ".door");
-		double in = cell.number < 4 ? -0.9 : 0.9;
-		return door.plus(i * 0.8 - 0.3, 0.0, in).facing(cell.number < 4 ? 0.0F : 180.0F);
+		// (Two blocks wide, the middle of each a multiple of six from the first; two of them stand side by side.)
+		double middle = 406.0 + (cell.number - 1) % 3 * 6.0;
+		boolean north = cell.number < 4;
+		return Where.map(middle + (cell.people.size() > 1 ? i - 0.5 : 0.0), 99.0, north ? 109.7 : 115.3, north ? 0.0F : 180.0F);
 	}
 
 	private static void waits(VoyageSession s, Cell cell, int i) {
