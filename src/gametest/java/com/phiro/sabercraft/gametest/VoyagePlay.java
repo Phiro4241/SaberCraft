@@ -101,6 +101,7 @@ import com.phiro.sabercraft.voyage.Where;
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
  * flights [m1.]                       flies all films (whose name begins so) in a moment: no ship of the story may jump, spin or fly backwards
+ * stages [m4|m4.home|all] [all|0..3] [ticks] [once]   goes through these stages by itself, in all courses of the story or one, and looks where everybody is (see {@link com.phiro.sabercraft.voyage.StageRun}); once: only as after a login
  * hulls                                what one bumps into at the ships is where they are seen
  * stairs                               every stair of the planet can be walked up and down without jumping
  * clock 12 1200                        the hour goes on to that one within so many ticks;  draw / draw off: the blade
@@ -651,6 +652,7 @@ public final class VoyagePlay {
 				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.TalkRun.all(s, first));
 				SaberCraft.LOGGER.info("PLAY {}", told);
 			}
+			case "stages" -> this.stages(words);
 			case "flights" -> {
 				String told = this.<String>compute(s -> com.phiro.sabercraft.voyage.FlightRun.films(s, first));
 				SaberCraft.LOGGER.info("PLAY {}", told);
@@ -921,6 +923,49 @@ public final class VoyagePlay {
 			}
 		});
 		this.context.waitTicks(1);
+	}
+
+	/** Every stage by itself, a few in each tick of the game. */
+	private void stages(String[] words) {
+		String which = words.length > 1 ? words[1] : "all";
+		boolean every = words.length < 3 || words[2].equals("all");
+		int ticks = (int) number(words, 3, 160.0);
+		boolean fresh = words.length < 5 || !words[4].equals("once");
+		com.phiro.sabercraft.voyage.StageRun.Book book = new com.phiro.sabercraft.voyage.StageRun.Book();
+		List<String> all = com.phiro.sabercraft.voyage.StageRun.stages(which);
+		book.who = all.size() == 1;
+
+		for (int course = 0; course < com.phiro.sabercraft.voyage.StageRun.variants(); course++) {
+			if (!every && course != Integer.parseInt(words[2])) {
+				continue;
+			}
+
+			int now = course;
+
+			for (String stage : all) {
+				this.host.runOnServer(server -> com.phiro.sabercraft.voyage.StageRun.run(server.getPlayerList().getPlayers().getFirst(), stage, now, ticks, fresh, book));
+				this.context.waitTick();
+			}
+
+			SaberCraft.LOGGER.info("PLAY stages {} course {}: {}", which, now, book.tell());
+		}
+
+		this.host.runOnServer(server -> com.phiro.sabercraft.voyage.StageRun.over(server.getPlayerList().getPlayers().getFirst()));
+		this.context.waitTicks(10);
+		VoyageAudit.begin();
+
+		try {
+			book.write(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("stages"));
+		} catch (java.io.IOException error) {
+			throw new AssertionError(error);
+		}
+
+		book.lines().forEach(line -> SaberCraft.LOGGER.warn("AUDIT {}", line));
+		SaberCraft.LOGGER.info("PLAY stages {}: {}", which, book.tell());
+
+		if (!book.lines().isEmpty()) {
+			throw new AssertionError(book.tell() + ", the first: " + book.lines().getFirst());
+		}
 	}
 
 	private void enter(String stage, String extra) {

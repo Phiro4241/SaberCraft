@@ -1,0 +1,564 @@
+package com.phiro.sabercraft.voyage;
+
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.regex.Pattern;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.voyage.folk.StreetsIdle;
+
+/**
+ * Development tool, Phase 34: goes through all stages of all quests by itself, each as after a login (everything set up
+ * from nothing) and as the stage before it leads on to it, in several courses the story can take ({@link #VARIANTS}: who is
+ * aboard, who was saved, who was chosen), and looks at where everybody is: see {@link Stands}. Films and conversations are
+ * let run at once, nobody has to look on; the client hears nothing of it. A stage takes a fraction of a second.
+ */
+public final class StageRun {
+	/** One course of the story: flags, each with the stage from which on it holds. */
+	private record Variant(String name, Map<String, String> flags, Set<String> done) {
+	}
+
+	private static Variant variant(String name, String done, String... flags) {
+		Map<String, String> all = new TreeMap<>();
+
+		for (String flag : flags) {
+			String[] parts = flag.split("@");
+
+			for (String one : parts[0].split(" ")) {
+				all.put(one, parts[1]);
+			}
+		}
+
+		return new Variant(name, all, done.isEmpty() ? Set.of() : Set.of(done.split(" ")));
+	}
+
+	private static final String TASKS = "c2.barricades c2.boats c2.nets c2.bell c2.lamps c2.infirmary c2.gate c2.kettle";
+	private static final List<Variant> VARIANTS = List.of(
+			variant("all", "s1 s2 s3 s4 s5 s6", "ch1.trust.hale ch1.opt.prisoner@m1.wake", "c2.hale.heard@m3.legs", "c2.hale.saved c2.prisoners@m4.saved", "c2.mother.spared@m5.climb", "c2.jorin.spoke@m5.tremor",
+					"c2.ilyra.forgive@m6.leap", "c2.lamp.lit@m6.home", "c2.fleet.wait m7.tilde.aboard@m7.voice", TASKS + "@m8.dusk", "c2.denn.free@m9.plan", "c2.taken.wenna@m9.plan", "c2.mate.kestrel@m9.go",
+					"c2.thorne.open@m9.run", "c2.jorin.home@m10.dawn"),
+			variant("few", "", "c2.hale.cold@m3.legs", "c2.hale.left@m4.left", "c2.mother.killed@m5.climb", "c2.jorin.fought@m5.tremor", "c2.ilyra.blame@m6.leap", "c2.fleet.refuse c2.mira.left@m7.voice",
+					"c2.oswin.dead c2.taken.elin@m9.plan", "c2.mate.rorrak@m9.go", "c2.hale.dead@m9.keeper", "c2.thorne.seal@m9.run", "c2.jorin.deep@m10.dawn"),
+			variant("won", "s1 s4", "ch1.trust.hale@m1.wake", "c2.hale.heard c2.tamsin@m3.glint", "c2.hale.saved@m4.saved", "c2.mother.spared@m5.climb", "c2.jorin.spoke@m5.tremor", "c2.ilyra.silent@m6.leap", "c2.lamp.lit@m6.home",
+					"c2.fleet.station@m7.voice", "c2.barricades c2.bell c2.infirmary@m8.dusk", "c2.taken.elin@m9.plan", "c2.mate.tamsin@m9.go", "c2.thorne.open@m9.run", "c2.jorin.quay@m10.dawn"),
+			variant("hale", "s2 s3 s5", "ch1.opt.prisoner@m1.wake", "c2.hale.cold@m3.legs", "c2.hale.saved@m4.saved", "c2.mother.killed@m5.climb", "c2.jorin.fought@m5.tremor", "c2.ilyra.forgive@m6.leap", "c2.fleet.wait@m7.voice",
+					"c2.boats c2.nets c2.gate@m8.dusk", "c2.oswin.dead c2.taken.wenna@m9.plan", "c2.mate.hale@m9.go", "c2.thorne.seal@m9.run", "c2.jorin.home@m10.dawn"));
+
+	private static final double RADIUS = 40.0;
+	private static final double SEEN = 26.0;
+	/** Put somewhere else before the player's eyes: further than one goes in a tick. */
+	private static final double POPS = 0.75;
+
+	private final VoyageSession s;
+	private final Variant variant;
+	private final Field line;
+	private final Field shown;
+	/** What was found: by its name, with where first and how often. */
+	private final Map<String, String> found;
+	private final Map<String, Integer> times;
+	private final Set<String> poses;
+	private final Map<String, Integer> since = new HashMap<>();
+	private final Map<Integer, Vec3> were = new HashMap<>();
+	private String title = "";
+	private String wasPlace = "";
+	private Vec3 wasAt = Vec3.ZERO;
+	/** Black until that tick, from that one on. */
+	private int darkFrom = -1;
+	private int darkTo = -1;
+	private boolean cut = true;
+	private int turn;
+	private long chunk = Long.MIN_VALUE;
+
+	private StageRun(VoyageSession s, Variant variant, Map<String, String> found, Map<String, Integer> times, Set<String> poses) {
+		this.s = s;
+		this.variant = variant;
+		this.found = found;
+		this.times = times;
+		this.poses = poses;
+
+		try {
+			this.line = VoyageTalk.class.getDeclaredField("line");
+			this.shown = VoyageTalk.class.getDeclaredField("shown");
+			this.line.setAccessible(true);
+			this.shown.setAccessible(true);
+		} catch (ReflectiveOperationException error) {
+			throw new IllegalStateException(error);
+		}
+	}
+
+	/** What a whole run has found so far (kept between the calls of a script: a quest at a time, so that the game breathes). */
+	public static final class Book {
+		final Map<String, String> found = new TreeMap<>();
+		final Map<String, Integer> times = new TreeMap<>();
+		final Set<String> poses = new TreeSet<>();
+		/** Who had to be moved by {@link Room}: fine for the player, but whoever wrote the scene meant something else. */
+		final Map<String, String> moves = new TreeMap<>();
+		/** Tell everybody who is there in the end (for a look at one stage). */
+		public boolean who;
+		int stages;
+		long ticks;
+		double seconds;
+
+		public List<String> lines() {
+			List<String> lines = new ArrayList<>();
+			this.found.forEach((key, text) -> lines.add(text + " [" + this.times.get(key) + "x]"));
+			return lines;
+		}
+
+		public String tell() {
+			return String.format(Locale.ROOT, "%d stages, %d ticks in %.0f s, %d faults, %d moved", this.stages, this.ticks, this.seconds, this.found.size(), this.moves.size());
+		}
+
+		public void write(Path out) throws IOException {
+			Files.createDirectories(out);
+			Files.write(out.resolve("stages.txt"), this.lines());
+			Files.write(out.resolve("poses.txt"), this.poses);
+			Files.write(out.resolve("moves.txt"), this.moves.values());
+		}
+	}
+
+	/** The names of all stages (of the quests whose name matches), in their order: {@code m4.home}. */
+	public static List<String> stages(String which) {
+		Pattern wanted = Pattern.compile(which.isEmpty() || which.equals("all") ? ".*" : which.replace(".", "\\.").replace("*", ".*") + "(\\..*)?");
+		List<String> all = new ArrayList<>();
+
+		for (Quest quest : Quests.all()) {
+			for (String stage : quest.order()) {
+				if (wanted.matcher(quest.id + "." + stage).matches()) {
+					all.add(quest.id + "." + stage);
+				}
+			}
+		}
+
+		return all;
+	}
+
+	public static int variants() {
+		return VARIANTS.size();
+	}
+
+	/** One stage in one course of the story, both ways into it. */
+	public static void run(ServerPlayer player, String stage, int course, int ticks, boolean fresh, Book book) {
+		VoyageSession s = Voyage.session(player);
+
+		if (s == null) {
+			throw new IllegalStateException("not in the chapter");
+		}
+
+		StreetsIdle.await();
+		Variant variant = VARIANTS.get(course);
+		long start = System.nanoTime();
+		StageRun run = new StageRun(s, variant, book.found, book.times, book.poses);
+		s.listener = run::hears;
+		Room.told = text -> book.moves.computeIfAbsent(text.replaceAll("^MOVED \\S+ ", ""), key -> text + run.where());
+
+		try {
+			String quest = stage.substring(0, stage.indexOf('.'));
+			List<String> order = Quests.get(quest).order();
+			int at = order.indexOf(stage.substring(quest.length() + 1));
+			run.title = stage + " (" + variant.name + ")";
+			run.enter(stage);
+			book.ticks += run.goes(stage, ticks);
+			book.stages++;
+
+			if (book.who) {
+				run.who();
+			}
+
+			if (fresh && at > 0) {
+				String before = quest + "." + order.get(at - 1);
+				run.title = before + " -> " + stage + " (" + variant.name + ")";
+				run.enter(before);
+				book.ticks += run.goes(before, 30);
+
+				if (!stage.equals(quest + "." + s.progress.quests.get(quest)) && s.active(quest)) {
+					run.leads(stage);
+				}
+
+				book.ticks += run.goes(stage, ticks);
+				book.stages++;
+
+				if (book.who) {
+					run.who();
+				}
+			}
+		} finally {
+			s.listener = null;
+			Room.told = null;
+
+			if (s.talk != null) {
+				s.talk.close(false);
+			}
+
+			if (s.film != null) {
+				s.film.abort();
+			}
+
+			player.setInvulnerable(false);
+			book.seconds += (System.nanoTime() - start) / 1.0E9;
+		}
+	}
+
+	/** Afterwards the player is where one is after a login. */
+	public static void over(ServerPlayer player) {
+		VoyageProgress progress = new VoyageProgress();
+		progress.started = true;
+		progress.finished = true;
+		progress.flags.add("falcon.landed");
+		Voyage.enterForTest(player, progress);
+	}
+
+	// --- Setting it up -------------------------------------------------------------------------------------------------------------
+
+	/** Whether that stage comes at or after the other one in the story. */
+	private static boolean from(String stage, String since) {
+		Quest quest = Quests.get(stage.substring(0, stage.indexOf('.')));
+		Quest other = Quests.get(since.substring(0, since.indexOf('.')));
+
+		if (quest == null || other == null || !quest.main()) {
+			return true;
+		}
+
+		if (quest != other) {
+			return quest.number > other.number;
+		}
+
+		int begins = quest.order().indexOf(since.substring(since.indexOf('.') + 1));
+
+		if (begins < 0) {
+			throw new IllegalArgumentException("no stage " + since);
+		}
+
+		return quest.order().indexOf(stage.substring(stage.indexOf('.') + 1)) >= begins;
+	}
+
+	private void enter(String stage) {
+		VoyageSession s = this.s;
+		int dot = stage.indexOf('.');
+		Quest quest = Quests.get(stage.substring(0, dot));
+		VoyageProgress before = s.progress;
+		VoyageProgress progress = new VoyageProgress();
+		progress.started = true;
+		progress.active = true;
+		progress.stashed = before.stashed;
+		progress.returnDimension = before.returnDimension;
+		progress.returnX = before.returnX;
+		progress.returnY = before.returnY;
+		progress.returnZ = before.returnZ;
+		progress.returnMode = before.returnMode;
+		progress.ownDroids = before.ownDroids;
+		progress.difficulty = "easy";
+
+		for (Quest main : Quests.main()) {
+			// (A side quest: in the middle of the story.)
+			if (quest.main() ? main.number < quest.number : main.number < 7) {
+				progress.quests.put(main.id, VoyageProgress.DONE);
+			}
+		}
+
+		String now = quest.main() ? stage : "m7.wake";
+
+		for (Map.Entry<String, String> flag : this.variant.flags.entrySet()) {
+			if (from(now, flag.getValue())) {
+				if (flag.getKey().equals("c2.prisoners")) {
+					progress.counts.put("c2.prisoners", 3);
+				} else {
+					progress.flags.add(flag.getKey());
+				}
+			}
+		}
+
+		if (!quest.main() || quest.number > 1) {
+			progress.flags.addAll(List.of("falcon.landed", "has.lamp", "pip.saved"));
+		}
+
+		if (!quest.main() || quest.number > 2) {
+			progress.flags.addAll(List.of("has.speeder", "skill.echo", "skill.push", "skill.pull", "skill.leap"));
+
+			for (String side : this.variant.done) {
+				if (!side.equals(quest.id)) {
+					progress.quests.put(side, VoyageProgress.DONE);
+				}
+			}
+		}
+
+		progress.flags.add("lessons.off");
+		progress.quests.put(quest.id, stage.substring(dot + 1));
+		progress.tracked = quest.id;
+		progress.latest = quest.id;
+		s.progress = progress;
+		s.failing();
+		s.putBack();
+		this.cut = true;
+		this.darkFrom = -1;
+		this.darkTo = -1;
+		this.since.clear();
+		this.were.clear();
+		this.load();
+	}
+
+	/** On to a stage as the one before it would, at once: the player where it goes on, if that is far. */
+	private void leads(String stage) {
+		VoyageSession s = this.s;
+		int dot = stage.indexOf('.');
+
+		if (s.talk != null) {
+			s.talk.close(false);
+		}
+
+		if (s.film != null) {
+			s.film.skip();
+		}
+
+		s.go(stage.substring(0, dot), stage.substring(dot + 1));
+		Quest.Stage next = s.stage(stage.substring(0, dot));
+		Where at = next == null ? null : next.begins(s);
+
+		if (at != null && s.film == null && (!at.place().equals(s.place()) || at.at().distanceTo(s.pos()) > 30.0)) {
+			s.tp(at);
+			this.cut = true;
+		}
+
+		this.load();
+	}
+
+	/** The land round the player is there. */
+	private void load() {
+		Vec3 at = this.s.world(this.s.pos());
+		int cx = Mth.floor(at.x) >> 4;
+		int cz = Mth.floor(at.z) >> 4;
+		long now = (long) cx << 32 | cz & 0xFFFFFFFFL;
+
+		if (now == this.chunk && this.s.place().equals(this.wasPlace)) {
+			return;
+		}
+
+		this.chunk = now;
+		ServerLevel level = this.s.level();
+		int r = this.s.on(Where.PLANET) ? 3 : 1;
+
+		for (int x = -r; x <= r; x++) {
+			for (int z = -r; z <= r; z++) {
+				level.getChunk(cx + x, cz + z);
+			}
+		}
+	}
+
+	// --- Letting it go --------------------------------------------------------------------------------------------------------------
+
+	private void hears(String kind, CompoundTag tag) {
+		if (kind.equals("fade")) {
+			// (A new one goes on from the black that is there.)
+			int now = this.s.time();
+			int in = tag.getIntOr("in", 0);
+			this.darkFrom = this.darkTo >= now ? Math.min(this.darkFrom, now + in) : now + in;
+			this.darkTo = now + in + tag.getIntOr("stay", 0) + 2;
+		} else if (kind.equals("film.end") || kind.equals("film.placed") || kind.equals("film.go")) {
+			this.cut = true;
+		}
+	}
+
+	/** So many ticks (those of films and conversations not counted), or until the stage after next. */
+	private int goes(String stage, int most) {
+		VoyageSession s = this.s;
+		ServerPlayer player = s.player();
+		String quest = stage.substring(0, stage.indexOf('.'));
+		int free = 0;
+		int all = 0;
+		int shot = -1;
+
+		while (free < most && all < most * 30) {
+			all++;
+
+			try {
+				if (s.film != null) {
+					if (s.film.age() < 0) {
+						s.film.ready(s.film.film.id);
+					}
+				} else if (s.talk != null) {
+					if (all % 6 == 0) {
+						this.talks();
+					}
+				} else {
+					free++;
+				}
+
+				s.tick();
+			} catch (RuntimeException error) {
+				SaberCraft.LOGGER.warn("Stages: {} broke at {}", this.title, all, error);
+				this.note("broke " + stage + error, "BROKE: " + error, all);
+				return all;
+			}
+
+			player.setHealth(player.getMaxHealth());
+			this.load();
+			boolean jumped = !s.place().equals(this.wasPlace) || s.pos().distanceToSqr(this.wasAt) > 9.0;
+			this.wasPlace = s.place();
+			this.wasAt = s.pos();
+			int now = s.time();
+			FilmRun film = s.film;
+			boolean black = now >= this.darkFrom && now <= this.darkTo;
+
+			if (film != null) {
+				int is = film.age() < 1 ? -1 : film.film.shotAt(film.age() - 1);
+				Film.Shot seen = is < 0 ? null : film.film.shots().get(is);
+				this.cut |= is != shot || seen == null || seen.black || seen.fadeIn > 0 && film.age() - seen.from <= 2 || seen.fadeOut > 0 && seen.to - film.age() <= 1;
+				shot = is;
+
+				if (seen != null && !seen.black) {
+					int in = film.age() - 1 - seen.from;
+					int half = (seen.to - seen.from) / 2;
+
+					if (in == 1 || in == half || in == seen.to - seen.from - 1) {
+						this.looks(film.film.id + " shot " + is, true, seen.eyes || seen.without);
+					}
+				}
+			} else {
+				shot = -1;
+
+				if (all % 5 == 1) {
+					this.looks("", false, false);
+				}
+			}
+
+			this.pops(this.cut || jumped || black || now < this.darkTo && now >= this.darkFrom);
+			this.cut = false;
+
+			if (all % 5 == 0) {
+				StreetsIdle.await();
+			}
+
+			if (!s.active(quest)) {
+				return all;
+			}
+		}
+
+		return all;
+	}
+
+	/** One line on, or an answer. */
+	@SuppressWarnings("unchecked")
+	private void talks() {
+		try {
+			VoyageTalk talk = this.s.talk;
+			Script.Say say = (Script.Say) this.line.get(talk);
+
+			if (say == null) {
+				talk.close(true);
+				return;
+			}
+
+			List<Script.Answer> answers = (List<Script.Answer>) this.shown.get(talk);
+
+			if (answers.isEmpty()) {
+				talk.next(say.number());
+			} else {
+				talk.answer(say.number(), answers.get(this.turn++ % answers.size()).number());
+			}
+		} catch (ReflectiveOperationException error) {
+			throw new IllegalStateException(error);
+		}
+	}
+
+	// --- Looking --------------------------------------------------------------------------------------------------------------------
+
+	private String where() {
+		return " (" + this.title + (this.s.film == null ? "" : ", film " + this.s.film.film.id + " shot " + this.s.film.film.shotAt(Math.max(0, this.s.film.age()))) + ", tick " + this.s.time() + ")";
+	}
+
+	private void note(String key, String text, int age) {
+		this.times.merge(key, 1, Integer::sum);
+		this.found.computeIfAbsent(key, k -> {
+			String line = text + " (" + this.title + ", now " + this.s.stages().stream().filter(stage -> stage.quest.id.equals(this.s.progress.latest)).map(stage -> stage.quest.id + "." + stage.id).toList() + ", tick " + age + ")";
+			SaberCraft.LOGGER.info("STAGES {}", line);
+			return line;
+		});
+	}
+
+	private void looks(String film, boolean once, boolean without) {
+		VoyageSession s = this.s;
+		Map<String, String> now = Stands.look(s, RADIUS, once);
+
+		if (!without) {
+			String me = Stands.player(s);
+
+			if (me != null) {
+				now.put("player " + Mth.floor(s.pos().x) + " " + Mth.floor(s.pos().z), me);
+			}
+		}
+
+		for (Map.Entry<String, String> entry : now.entrySet()) {
+			// (What is over within a third of a second is a step in passing; a picture of a film is a picture.)
+			if (this.since.merge(entry.getKey(), 1, Integer::sum) == (once ? 1 : 3)) {
+				this.note(film + " " + entry.getKey(), (film.isEmpty() ? "" : film + ": ") + entry.getValue(), s.time());
+			}
+		}
+
+		this.since.keySet().retainAll(now.keySet());
+
+		for (Actor a : s.actors()) {
+			if (!a.hidden && !a.walking() && a.track() == null && s.on(a.place) && a.pose != Actor.Pose.STAND && a.pose != Actor.Pose.RIDE && a.pose != Actor.Pose.DOWN && a.pose != Actor.Pose.SWIM && a.distance(s.pos()) < RADIUS && Stands.someone(a)) {
+				this.poses.add(String.format(Locale.ROOT, "%s %s %s %.2f %.2f %.2f %.0f %s %s %s %.2f %s", a.quest.isEmpty() ? "-" : a.quest, a.key, a.look, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "-" : a.act.startsWith("talk") || a.act.equals("listen") ? "talk" : a.act,
+						a.held.isEmpty() ? "-" : a.held, a.scale, a.place));
+			}
+		}
+
+		if (s.has("tmp.sits")) {
+			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f SIT - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - 0.5, s.pos().z, s.player().getYRot(), s.place()));
+		}
+	}
+
+	private void who() {
+		for (Actor a : this.s.actors()) {
+			if (this.s.on(a.place) && a.distance(this.s.pos()) < RADIUS) {
+				SaberCraft.LOGGER.info("STAGES there: {} {}{}{}", this.title, a.quest.isEmpty() ? "" : a.quest + ": ", Stands.tell(a), (a.hidden ? " hidden" : "") + (a.walking() ? " walks" : "") + (a.solid ? " solid" : ""));
+			}
+		}
+
+		SaberCraft.LOGGER.info("STAGES there: {} player {} {} {}", this.title, this.s.place(), this.s.pos(), this.s.progress.flags.stream().filter(flag -> flag.startsWith("tmp.")).toList());
+	}
+
+	/** Who is suddenly somewhere else before the player's eyes. */
+	private void pops(boolean unseen) {
+		VoyageSession s = this.s;
+		Map<Integer, Vec3> now = new HashMap<>();
+
+		for (Actor a : s.actors()) {
+			if (!Stands.someone(a) || !s.on(a.place)) {
+				continue;
+			}
+
+			now.put(a.id, a.pos());
+			Vec3 before = this.were.get(a.id);
+
+			if (!unseen && before != null && a.distance(s.pos()) < SEEN && before.distanceTo(s.pos()) < SEEN) {
+				double far = before.distanceTo(a.pos());
+
+				if (far > POPS && a.side != Actor.Side.ENEMY) {
+					String film = s.film == null ? "" : s.film.film.id + " shot " + s.film.film.shotAt(s.film.age()) + ": ";
+					this.note("pops " + film + a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), film + String.format(Locale.ROOT, "POPS %.1f FROM %.1f %.1f %.1f: ", far, before.x, before.y, before.z) + Stands.tell(a), s.time());
+				}
+			}
+		}
+
+		this.were.clear();
+		this.were.putAll(now);
+	}
+}

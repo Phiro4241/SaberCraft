@@ -282,6 +282,7 @@ final class ActorSheet {
 
 		actor.act = f[1];
 		actor.actAge = 0.0F;
+		com.phiro.sabercraft.client.voyage.figure.Figures.testEdge = actor.pose == Actor.Pose.SIT && SeatCheck.edge(com.phiro.sabercraft.planet.OsmaraMap.get(), new Vec3(n[0], n[1], n[2]), n[3], size);
 
 		for (float at = 0.0F; at < Float.parseFloat(f[4].isEmpty() ? "2" : f[4]); at += 1.0F / 40.0F) {
 			actor.frame(1.0F / 40.0F);

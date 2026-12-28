@@ -88,6 +88,11 @@ public final class Actor {
 	public String quest = "";
 	/** The conversation it opens, when no quest has another for it (empty: {@code == <key>}, else its calls). */
 	public String talk = "";
+	/**
+	 * Whom they are close to on purpose, by name ({@code ""}: the player): held by the hand, embraced, carried, side by side
+	 * on a bench. Between all others there is always room, see {@link Room}.
+	 */
+	public java.util.Set<String> close = java.util.Set.of();
 	/** Values of whoever leads it. */
 	public final Map<String, Double> memory = new HashMap<>();
 
@@ -222,6 +227,12 @@ public final class Actor {
 		return this;
 	}
 
+	/** Close to these on purpose (see {@link #close}); none: to nobody any more. */
+	public Actor close(String... keys) {
+		this.close = java.util.Set.of(keys);
+		return this;
+	}
+
 	public Actor named(String key) {
 		this.name = key;
 		return this;
@@ -353,6 +364,14 @@ public final class Actor {
 
 	public @Nullable Vec3 goal() {
 		return this.way.isEmpty() ? null : this.way.peekLast();
+	}
+
+	/** Its way ends there instead: a little beside where it was to end. */
+	void endAt(Vec3 end) {
+		if (!this.way.isEmpty()) {
+			this.way.removeLast();
+			this.way.addLast(end);
+		}
 	}
 
 	/** The points of its way within that distance (for doors that open before it). */

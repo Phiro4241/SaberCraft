@@ -16,6 +16,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.People;
+import com.phiro.sabercraft.voyage.Room;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
@@ -390,7 +391,7 @@ public final class Life {
 				double z = from.z + Math.sin(i * Math.PI / 4.0) * far;
 				double floor = ways.floor(x, from.y, z, 0.3);
 
-				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z)
+				if (!Double.isNaN(floor) && Crowd.even(s, ways, x, floor, z) && this.free(s, soul.a, x, floor, z) && Room.open(s, place, x, floor, z)
 						&& (!near || ways.straight(from, new Vec3(x, floor, z)))) {
 					return new Place(at.name() + " beside", new Where(place, new Vec3(x, floor, z), at.where().yaw()), Place.Kind.STAND);
 				}
@@ -446,6 +447,7 @@ public final class Life {
 
 		if (home != null && this.unseen(s, soul.a.where()) && this.unseen(s, home.where()) && !this.isTaken(s, home, soul.key)) {
 			soul.walker.put(home);
+			this.rests(s, soul);
 			this.take(s, soul, home);
 		}
 	}
@@ -468,12 +470,14 @@ public final class Life {
 
 				if (home != null) {
 					soul.walker.put(home);
+					this.rests(s, soul);
 					soul.now = null;
 				}
 			} else if (stop == null) {
 				// (Every place of this hour is somebody else's.)
 				if (soul.day != null && soul.day.home() != null) {
 					soul.walker.put(soul.day.home());
+					this.rests(s, soul);
 					soul.now = null;
 				}
 			} else {
@@ -713,6 +717,7 @@ public final class Life {
 		if (soul.walker.lost() > 1 && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
 			// (No way there: they are home as soon as nobody looks.)
 			soul.walker.put(home);
+			this.rests(s, soul);
 			return;
 		}
 
@@ -720,7 +725,17 @@ public final class Life {
 			return;
 		}
 
-		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, null);
+		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, () -> this.rests(s, soul));
+	}
+
+	/** Home before their time: by night they sleep, by day they lie awake there; whatever they were busy with has stayed where it was. */
+	private void rests(VoyageSession s, Soul soul) {
+		boolean lies = soul.a.pose == Actor.Pose.LIE;
+		soul.act(new Stop.Acted(!lies ? "" : s.hour() > 21.0 || s.hour() < 7.0 ? "sleep" : "listen", "_"));
+
+		if (lies) {
+			soul.a.held = "";
+		}
 	}
 
 	/** On to the next stop of the round. */

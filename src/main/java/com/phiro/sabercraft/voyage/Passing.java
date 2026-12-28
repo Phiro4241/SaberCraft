@@ -16,8 +16,12 @@ public final class Passing {
 	private static final double NEAR = 48.0;
 	/** Where somebody else has one's place, one stops so far before it. */
 	private static final double BEFORE = 0.95;
+	/** From so far off one sees that it is taken, and looks for another beside it. */
+	private static final double SEES = 2.4;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
+	/** After so many whoever only stands about there is asked to make room, see {@link Room}. */
+	private static final int ASKS = 14;
 
 	private Passing() {
 	}
@@ -30,14 +34,22 @@ public final class Passing {
 			return;
 		}
 
-		if (a.distance(end) < BEFORE && occupied(s, a, end)) {
-			// (Somebody stands where they wanted to: here is as good.)
-			a.arriveHere();
-			return;
+		if (a.distance(end) < SEES && s.room.taken(a, end)) {
+			// (Somebody stands where they wanted to: beside them, then, or where they are by now.)
+			Vec3 other = s.room.free(a, end);
+
+			if (other != null) {
+				a.endAt(other);
+				end = other;
+			} else if (a.distance(end) < BEFORE) {
+				a.arriveHere();
+				return;
+			}
 		}
 
 		// (What lies in somebody's place is left out: the next point is behind them.)
-		a.leaveOut(point -> taken(s, a, point, end));
+		Vec3 last = end;
+		a.leaveOut(point -> taken(s, a, point, last));
 		Vec3 now = a.pos();
 		Vec3 slid = slide(s, a, from, now, a.next(), end);
 
@@ -51,18 +63,6 @@ public final class Passing {
 				a.yaw = Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(from.x - slid.x, slid.z - from.z)), 16.0F);
 			}
 		}
-	}
-
-	/** Whether somebody else stands (or sits) so near to the end of a way that there is no room for two. */
-	private static boolean occupied(VoyageSession s, Actor a, Vec3 end) {
-		for (Actor other : s.actors()) {
-			if (other != a && person(other) && other.moved < 0.004F && !other.walking() && other.place.equals(a.place) && Math.abs(other.y - end.y) < 1.3
-					&& Math.hypot(other.x - end.x, other.z - end.z) < 0.45) {
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	/** Whether somebody stands in that point of a way. */
@@ -128,6 +128,11 @@ public final class Passing {
 
 			if (Math.hypot(now.x - other.x, now.z - other.z) >= wide) {
 				continue;
+			}
+
+			if (a.round > ASKS && a.round % 12 == 0 && other.moved < 0.004F && s.room.asks(other, a, to)) {
+				// (Past them there is no way: they make room.)
+				a.round = Math.min(a.round, PATIENCE - 24);
 			}
 
 			now = round(s, a, from, now, to, other.x, other.z, wide, step);
