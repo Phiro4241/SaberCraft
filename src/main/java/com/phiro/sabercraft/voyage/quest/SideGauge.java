@@ -67,7 +67,11 @@ public final class SideGauge {
 						});
 					}
 				})
-				.part("power", s -> s.has(Power.RUNS) && s.has(Power.NINE));
+				.part("power", s -> s.has("s5.saw.note"))
+				.part("oil", s -> s.has("s5.oil"), s -> s.has("s5.saw.note"))
+				.part("air", s -> s.has("s5.air"), s -> s.has("s5.saw.note"))
+				.part("board", Power::set, s -> s.has("s5.saw.note"))
+				.part("wheel", s -> s.has(Power.RUNS), s -> s.has("s5.saw.note"));
 		power(hatch);
 
 		for (Object[] look : LOOKS) {
@@ -239,6 +243,7 @@ public final class SideGauge {
 		quest.stage("sea")
 				.at(s -> Count.door())
 				.goal(s -> s.has("s5.saw.sea") ? CRYSTAL : BENCH.at().add(0.0, 0.6, 0.0))
+				.words(s -> s.has("s5.saw.sea") ? "stone" : null)
 				.enter(s -> {
 					s.set(Power.RUNS);
 					s.set(Power.LIGHT);
@@ -325,7 +330,10 @@ public final class SideGauge {
 				.use("s5.switch.light", s -> Power.flip(s, Power.LIGHT))
 				.use("s5.switch.horns", s -> Power.flip(s, Power.HORNS))
 				.use("s5.switch.nine", s -> Power.flip(s, Power.NINE))
-				.use("s5.note", s -> Finds.say(s, "s5.note.wall"));
+				.use("s5.note", s -> {
+					s.set("s5.saw.note");
+					Finds.say(s, "s5.note.wall");
+				});
 	}
 
 	public static List<Film> films() {

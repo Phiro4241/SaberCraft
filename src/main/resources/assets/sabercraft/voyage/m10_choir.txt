@@ -1,7 +1,7 @@
 # Mission 10: the ring of stones. (Phase 34)
 
 # --- The ring awake.
-$m10.awake.1 = Der Kern ist da, Jorin. Wenn der Chor singt, verstummt die Macht. Dann jagt euch nie wieder jemand. | The core is here, Jorin. When the Choir sings, the Force falls silent. Then nobody will ever hunt you again.
+$m10.awake.1 = Der Kern ist da, Jorin. Wenn der Chor singt, verstummt die Macht. Dann jagt Sie nie wieder jemand. | The core is here, Jorin. When the Choir sings, the Force falls silent. Then nobody will ever hunt you again.
 $m10.awake.2 = Und meine Geschwister sterben dabei. Das haben Sie mir verschwiegen. | And my brothers and sisters will die for it. You kept that from me.
 $m10.awake.3 = Ich hätte es Ihnen sagen müssen. | I should have told you.
 $m10.awake.4 = Ja. | Yes.

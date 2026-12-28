@@ -220,6 +220,7 @@ public final class SideBounties {
 		quest.stage("tooth")
 				.at("ribs.den.edge")
 				.goal(s -> null)
+				.words(s -> s.has("tmp.s6.torn") ? "torn" : null)
 				.armed()
 				.held()
 				.hour(22.2, true)

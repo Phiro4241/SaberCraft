@@ -332,10 +332,10 @@ thorne: Nein. Er glaubt, dass seine Geschwister nach Hause kommen und dass danac
 ~: Auf dem Tisch leuchtet ein Funkgerät. Es ist eingeschaltet. Jemand hat das ganze Gespräch mitgehört. <<sound voyage.comm_in; music none; does thorne look@down>> | A comlink on the table is glowing. It's switched on. Somebody has been listening to the whole conversation.
 jorin^: Nein. | No.
 ~: Ganz langsam legt sie den Löffel hin. | Very slowly she puts down her spoon. <<does thorne putdown:spoon>>
-thorne: Jorin. Wie lange hörst du schon zu? | Jorin. How long have you been listening? <<mood thorne sad>>
+thorne: Jorin. Wie lange hören Sie schon zu? | Jorin. How long have you been listening? <<mood thorne sad>>
 jorin^: Von Anfang an. | From the beginning.
 jorin^: Sie haben gesagt, sie kommen nach Hause. | You said they were coming home.
-thorne: Es wäre ein Zuhause geworden, Jorin. Eines, aus dem euch niemand mehr holen kann. | It would have been a home, Jorin. One that nobody could ever take you from again.
+thorne: Es wäre ein Zuhause geworden, Jorin. Eines, aus dem Sie niemand mehr holen kann. | It would have been a home, Jorin. One that nobody could ever take you from again.
 ~: Eine Weile hörst du nur seinen Atem. | For a while all you can hear is his breathing. <<does thorne still>>
 jorin^: Kleines Licht. Bist du da? | Little light. Are you there?
 * Ich bin hier. | I'm here.

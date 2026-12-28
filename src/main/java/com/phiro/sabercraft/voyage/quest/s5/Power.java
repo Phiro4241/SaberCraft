@@ -131,6 +131,11 @@ public final class Power {
 		return n;
 	}
 
+	/** Whether the board is as the engine and the voice need it: two of three, and hers among them. */
+	public static boolean set(VoyageSession s) {
+		return closed(s) == 2 && s.has(NINE);
+	}
+
 	/** One of the three knives. With the third the fuse goes; with one alone the engine has nothing to do and stops. */
 	public static void flip(VoyageSession s, String which) {
 		s.set(which, !s.has(which));

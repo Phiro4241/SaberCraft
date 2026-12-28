@@ -12,8 +12,8 @@ import com.phiro.sabercraft.client.story.StoryClient;
 
 /**
  * Phase 34: the player's own keys in a hint: {@code {push} {pull} {lamp} {leap} {jump} {throw}
- * {guard} {dash} {focus} {heal} {use} {attack} {sneak} {sprint} {chart} {speeder} {handlamp}} and the
- * like in the text become their names.
+ * {guard} {dash} {focus} {heal} {use} {attack} {sneak} {sprint} {chart} {speeder} {handlamp}
+ * {saber} {stow}} and the like in the text become their names.
  */
 public final class KeyWords {
 	private static final Map<String, KeyMapping> KEYS = new LinkedHashMap<>();
@@ -83,6 +83,8 @@ public final class KeyWords {
 			KEYS.put("left", options.keyLeft);
 			KEYS.put("right", options.keyRight);
 			KEYS.put("view", options.keyTogglePerspective);
+			KEYS.put("saber", options.keyHotbarSlots[0]);
+			KEYS.put("stow", options.keyHotbarSlots[1]);
 			KEYS.put("chart", com.phiro.sabercraft.client.voyage.ui.Sheets.CHART);
 			KEYS.put("speeder", com.phiro.sabercraft.client.voyage.ui.Sheets.SPEEDER);
 			KEYS.put("handlamp", com.phiro.sabercraft.client.voyage.ui.Sheets.LAMP);
