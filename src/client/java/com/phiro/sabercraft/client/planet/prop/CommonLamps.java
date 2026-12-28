@@ -769,7 +769,7 @@ final class CommonLamps {
 		k.both(false).end();
 	}
 
-	/** A shop's awning on a wall (origin: the wall cell its frame is screwed to), its front edge 1.35 out and lower; striped. */
+	/** A shop's awning on a wall (origin: the wall cell its frame is screwed to), its front edge 1.35 out and lower: one colour, light at its two ends. */
 	private static void awning(Kit k, double w) {
 		int c = k.pick(1, Kit.TEAL, Kit.RED, Kit.OCHRE, Kit.NAVY, Kit.SEA, Kit.ORANGE);
 		int plain = 0xFFF2EAD8;
@@ -782,15 +782,14 @@ final class CommonLamps {
 
 		for (int i = 0; i < stripes; i++) {
 			double xa = x0 + i * step;
-			k.mat(CommonTiles.CANVAS, i % 2 == 0 ? c : plain);
+			k.mat(CommonTiles.CANVAS, i == 0 || i == stripes - 1 ? plain : c);
 			k.surface(1, 4, (a, b) -> {
 				double x = xa + a * step;
 				double droop = sag * Math.sin(Math.PI * b) * (0.6 + 0.4 * Math.abs(Math.sin((x - x0) / w * Math.PI * 2)));
 				return Kit.p(x, 0.78 - b * 0.55 - droop, -0.49 + b * 1.35);
 			});
-			// The scalloped hem.
-			k.quad(Kit.p(xa, 0.23, 0.86), Kit.p(xa + step * 0.12, 0.06, 0.87), Kit.p(xa + step * 0.88, 0.06, 0.87), Kit.p(xa + step, 0.23, 0.86), 0, 0.6, 0.4, 0.8);
-			k.quad(Kit.p(xa + step * 0.12, 0.06, 0.87), Kit.p(xa + step * 0.35, 0.015, 0.87), Kit.p(xa + step * 0.65, 0.015, 0.87), Kit.p(xa + step * 0.88, 0.06, 0.87), 0, 0.8, 0.4, 0.85);
+			// The hem.
+			k.quad(Kit.p(xa, 0.23, 0.86), Kit.p(xa, 0.08, 0.87), Kit.p(xa + step, 0.08, 0.87), Kit.p(xa + step, 0.23, 0.86), 0, 0.6, 0.4, 0.8);
 		}
 
 		if (patched) {

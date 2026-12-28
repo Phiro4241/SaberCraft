@@ -266,11 +266,53 @@ final class TownModels {
 		}
 	}
 
-	/** A ship's wheel under the ceiling with lanterns at its spokes. Variant 1: over the market, larger, with floats and shells. The chain goes up to y + 1. */
+	/** Over the market: a ring of graphite with tubes of light in it, hung from its hub by six wires, floats and shells on a line under it. */
+	private static void ringLight(Kit k) {
+		double r = 1.25;
+		double y = -1.7;
+		k.chain(0, 1.0, 0, 0.9 - y - 0.6, 0.07);
+		k.mat(TechTiles.CASING, 0xFFE0D8C8).latheAt(0, y + 0.55, 0, 10, 0, 0, 0.16, 0.02, 0.2, 0.08, 0.2, 0.2, 0.1, 0.28, 0, 0.28);
+		k.mat(TechTiles.GRAPHITE).hoop(0, y + 0.05, 0, r, 0.05, 24, 4, 1).hoop(0, y - 0.05, 0, r, 0.05, 24, 4, 1);
+
+		for (int i = 0; i < 6; i++) {
+			double a = Math.PI / 3 * i;
+			double c = Math.cos(a);
+			double s = Math.sin(a);
+			k.mat(CommonTiles.STEEL).bar(c * 0.17, y + 0.62, s * 0.17, c * r, y + 0.08, s * r, 0.01, 0.01, 4);
+			k.at(c * r, y, s * r, 90 - Math.toDegrees(a)).mat(TechTiles.CASING, 0xFFE0D8C8).box(-0.08, -0.13, -0.08, 0.08, 0.13, 0.08);
+			Tech.dot(k, i == 4 ? Tech.AMBER : Tech.TEAL, i == 4 ? Tech.SLOW : Tech.BURNS, 0, 0.06, 0.082, 0.016);
+			k.end();
+			// The tubes between the clamps; one is dead.
+			boolean dead = i == 4;
+			k.mat(dead ? CommonTiles.LAMP_DEAD : CommonTiles.LAMP_WARM, dead ? 0xFFFFFFFF : 0xFFFFEFD0);
+
+			if (!dead) {
+				k.bright();
+			}
+
+			Vector3f[] tube = new Vector3f[4];
+
+			for (int j = 0; j < 4; j++) {
+				double b = a + Math.toRadians(5 + j * 50.0 / 3);
+				tube[j] = Kit.p(Math.cos(b) * (r - 0.01), y - 0.13, Math.sin(b) * (r - 0.01));
+			}
+
+			k.tube(0.04, 6, false, tube).lit();
+			k.mat(CommonTiles.ROPE).rope(c * r, y - 0.13, s * r, Math.cos(a + Math.PI / 3) * r, y - 0.13, Math.sin(a + Math.PI / 3) * r, 0.24, 0.012, 5);
+			double m = a + Math.PI / 6;
+			k.mat(CommonTiles.SHELL).ball(Math.cos(m) * r * 0.87, y - 0.42, Math.sin(m) * r * 0.87, 0.05, 6, 4);
+		}
+	}
+
+	/** A ship's wheel under the ceiling with lanterns at its spokes; variant 1: {@link #ringLight}. The chain goes up to y + 1. */
 	private static void chandelier(Kit k) {
-		boolean market = k.kind(2) == 1;
-		double r = market ? 1.25 : 0.95;
-		double y = market ? -1.7 : -0.55;
+		if (k.kind(2) == 1) {
+			ringLight(k);
+			return;
+		}
+
+		double r = 0.95;
+		double y = -0.55;
 		k.chain(0, 1.0, 0, 0.9 - y, 0.07);
 		k.mat(CommonTiles.IRON);
 
@@ -288,8 +330,8 @@ final class TownModels {
 			double s = Math.sin(a);
 			k.mat(CommonTiles.BOARD_BROWN).bar(c * 0.15, y, s * 0.15, c * r * 1.12, y, s * r * 1.12, 0.035, 0.028, 6).bar(c * r * 1.1, y, s * r * 1.1, c * r * 1.25, y, s * r * 1.25, 0.03, 0.045, 6);
 
-			if (i % 2 == 0 || market) {
-				boolean dead = !market && i == 6;
+			if (i % 2 == 0) {
+				boolean dead = i == 6;
 				k.at(c * r * 0.9, y - 0.5, s * r * 0.9, i * 37);
 				k.mat(CommonTiles.IRON).bar(0, 0.34, 0, 0, 0.46, 0, 0.01, 0.01, 4).latheAt(0, 0.27, 0, 6, 0.1, 0, 0.02, 0.08).latheAt(0, 0, 0, 6, 0.02, 0, 0.09, 0.0, 0.09, 0.03, 0.05, 0.03);
 
@@ -303,17 +345,6 @@ final class TownModels {
 			} else {
 				k.mat(HomeTiles.WAX).post(c * r * 0.9, s * r * 0.9, y + 0.05, y + 0.18, 0.03, 0.028, 6);
 				k.mat(CommonTiles.FLAME).bright().ball(c * r * 0.9, y + 0.23, s * r * 0.9, 0.022, 0.05, 0.022, 5, 3, -90, 90).lit();
-			}
-
-			if (market) {
-				k.mat(CommonTiles.ROPE).rope(c * r * 0.9, y - 0.05, s * r * 0.9, Math.cos(a + 0.785) * r * 0.9, y - 0.05, Math.sin(a + 0.785) * r * 0.9, 0.16, 0.012, 4);
-
-				if (i % 2 == 0) {
-					double f = a + 0.39;
-					k.mat(CommonTiles.PAINT, k.pick(i, Kit.ORANGE, Kit.TEAL, Kit.SALT, Kit.RED)).ball(Math.cos(f) * r * 0.86, y - 0.3, Math.sin(f) * r * 0.86, 0.1, 7, 5);
-				} else {
-					CommonWild.shell(k, Math.cos(a + 0.39) * r * 0.86, y - 0.23, Math.sin(a + 0.39) * r * 0.88, 0.13);
-				}
 			}
 		}
 	}

@@ -23,6 +23,8 @@ public final class TownTech {
 		Facades houses = new Facades(kit, 236, 196, 352, 322);
 		houses.doors(80, 92, 0.35);
 		houses.walls(83, 104, 0.3, 2.4);
+		// (The way over the market, see TownRoofs, stays as free as it was.)
+		houses.spare(282, 92, 247, 289, 101, 262).spare(271, 92, 256, 283, 105, 284).spare(262, 92, 268, 272, 100, 280).spare(288, 90, 279, 296, 108, 287).spare(264, 97, 226, 272, 104, 232);
 		houses.roofs(92, 0.06, 7.0);
 		kit.dark("town.lamps.out");
 	}

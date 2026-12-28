@@ -304,8 +304,8 @@ final class HomeThings {
 		if (k.kind(2) == 0) {
 			k.mat(CommonTiles.STEEL, 0xFFE8C070).at(0, 0, -0.5, 0, 90, 0).lathe(16, 0.24, 0, 0.26, 0.03, 0.24, 0.06, 0.21, 0.05).mat(TechTiles.DIAL).disc(0, 0.048, 0, 0.225, 16, true).end();
 		} else {
-			int c = HomeModels.wood(k, 1);
-			k.mat(CommonTiles.BOARD_BROWN, c).bev(-0.2, -0.22, -0.5, 0.2, 0.22, -0.36, 0.015, Kit.ALL).surface(6, 1, (a, b) -> Kit.p(-0.24 + 0.48 * a, b < 0.5 ? 0.22 + 0.14 * Math.sin(Math.PI * a) : 0.2, -0.355));
+			int c = Tech.ENAMELS[new int[] {1, 5, 3}[(int) (k.r(6) * 2.99)]];
+			k.mat(TechTiles.ENAMEL, c).bev(-0.2, -0.22, -0.5, 0.2, 0.22, -0.37, 0.025, Kit.ALL).mat(TechTiles.GRAPHITE).box(-0.18, 0.22, -0.48, 0.18, 0.26, -0.39).box(-0.185, -0.185, -0.37, 0.185, 0.185, -0.357);
 			k.mat(TechTiles.DIAL).at(0, 0, -0.355, 0, 90, 0).disc(0, 0, 0, 0.17, 14, true).end();
 			// Weights and pendulum.
 			k.mat(CommonTiles.STEEL, 0xFFE8C070).bar(0, -0.22, -0.42, 0.05, -0.62, -0.42, 0.006, 0.006, 4).at(0.055, -0.66, -0.42, 0, 90, 0).lathe(10, 0.055, -0.008, 0.055, 0.008, 0, 0.012).end();
@@ -315,15 +315,15 @@ final class HomeThings {
 		k.end();
 	}
 
-	/** A tall clock on the floor, 0.55 wide, 2.05 high. */
+	/** A tall clock on the floor, 0.55 wide, 2.05 high: a case of enamelled sheet, the tide on a small screen below. */
 	private static void clockStand(Kit k) {
-		int c = HomeModels.wood(k, 1);
-		k.mat(CommonTiles.BOARD_BROWN, c);
-		k.bev(-0.28, 0, -0.2, 0.28, 0.12, 0.2, 0.02).bev(-0.25, 0.12, -0.18, 0.25, 0.5, 0.17, 0.012, Kit.ALL).box(-0.19, 0.5, -0.15, -0.15, 1.42, 0.13, Kit.ALL, 1).box(0.15, 0.5, -0.15, 0.19, 1.42, 0.13, Kit.ALL, 1).box(-0.15, 0.5, -0.15, 0.15, 1.42, -0.12,
+		int c = Tech.ENAMELS[new int[] {4, 1, 5}[k.kind(3)]];
+		k.mat(TechTiles.GRAPHITE);
+		k.bev(-0.28, 0, -0.2, 0.28, 0.12, 0.2, 0.02).mat(TechTiles.ENAMEL, c).bev(-0.25, 0.12, -0.18, 0.25, 0.5, 0.17, 0.012, Kit.ALL).box(-0.19, 0.5, -0.15, -0.15, 1.42, 0.13, Kit.ALL, 1).box(0.15, 0.5, -0.15, 0.19, 1.42, 0.13, Kit.ALL, 1).box(-0.15, 0.5, -0.15, 0.15, 1.42, -0.12,
 				Kit.ALL, 1);
 		k.bev(-0.27, 1.42, -0.19, 0.27, 1.92, 0.17, 0.015, Kit.ALL).bev(-0.3, 1.9, -0.21, 0.3, 1.95, 0.2, 0.01, Kit.ALL);
-		k.surface(8, 1, (a, b) -> Kit.p(-0.27 + 0.54 * a, b < 0.5 ? 1.95 + 0.12 * Math.sin(Math.PI * a) : 1.94, 0.15)).surface(8, 1, (a, b) -> Kit.p(0.27 - 0.54 * a, b < 0.5 ? 1.95 + 0.12 * Math.sin(Math.PI * a) : 1.94, 0.12));
-		k.mat(HomeTiles.PANEL_WOOD, c).onSouth(-0.2, 0.16, 0.2, 0.47, 0.173, 0, 0, 1, 1);
+		k.mat(TechTiles.GRAPHITE).bev(-0.12, 1.95, -0.1, 0.12, 2.01, 0.1, 0.01, Kit.ALL);
+		k.mat(TechTiles.GRAPHITE).box(-0.18, 0.2, 0.165, 0.18, 0.44, 0.176).mat(TechTiles.TIDE).bright().onSouth(-0.16, 0.22, 0.16, 0.42, 0.178, 0, 0, 1, 0.62).lit();
 		k.mat(TechTiles.DIAL).at(0, 1.67, 0.174, 0, 90, 0).disc(0, 0, 0, 0.215, 16, true).end();
 		k.mat(CommonTiles.STEEL, 0xFFE8C070).at(0, 1.42, 0, 0, 0, k.r(4, -7, 7)).bar(0, 0, 0, 0, -0.62, 0, 0.007, 0.007, 4).at(0, -0.66, 0, 0, 90, 0).lathe(12, 0.085, -0.012, 0.085, 0.012, 0, 0.018).end().end();
 		k.mat(CommonTiles.IRON).at(-0.09, 0.8, -0.04).staves(7, 0, 0, 0.03, 0.01, 0.03, 0.2, 0, 0.22).end().at(0.09, 0.95, -0.04).staves(7, 0, 0, 0.03, 0.01, 0.03, 0.2, 0, 0.22).end();

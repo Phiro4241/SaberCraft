@@ -25,9 +25,9 @@ public final class PlaceTech {
 		kit.stand("condenser", 207.4, 100, 233.0, 0.0F, 2);
 		kit.stand("terminal", 221.6, 100, 226.4, 180.0F, 1);
 		// (The house of names, whose walls are a ship, and the hall's clock keep their faces.)
-		Facades houses = new Facades(kit, 140, 200, 236, 336).spare(178, 96, 262, 210, 132, 322).spare(210, 113, 222, 220, 124, 227).spare(209, 102, 223, 211, 107, 226);
+		Facades houses = new Facades(kit, 140, 200, 236, 336).spare(207, 103, 206, 211, 110, 208).spare(178, 96, 262, 210, 132, 322).spare(210, 113, 222, 220, 124, 227).spare(209, 102, 223, 211, 107, 226);
 		houses.doors(98, 112, 0.3);
-		houses.walls(98, 124, 0.22, 2.8);
+		houses.walls(98, 124, 0.4, 2.5);
 		houses.roofs(106, 0.05, 8.0);
 	}
 
@@ -36,6 +36,8 @@ public final class PlaceTech {
 		TechKit kit = new TechKit(c, 3403);
 		kit.stand("fog_mast", 461.4, 112, 233.6, 0.0F, 1);
 		kit.stand("terminal", 455.4, 112, 232.4, 180.0F, 2);
+		// What the watch sees from up here: the beam's sweep and a chart of the sea floor.
+		kit.stand("holo_stand", 472.6, 125, 229.6, 150.0F, TechProps.CHART + 8);
 		Facades houses = new Facades(kit, 459, 214, 486, 240);
 		houses.doors(112, 113, 1.0);
 		houses.walls(112, 131, 0.1, 3.4);
