@@ -256,7 +256,7 @@ final class MarketPlace {
 
 		for (int i = 0; i < 3; i++) {
 			double[] q = beside(along - 0.9 + i * 0.85, -1, 4.9);
-			c.prop(i == 1 ? "fruit_bowl" : "cups", q[0], G + 0.9, q[1], i == 1 ? (float) p[2] - 56.0F : i * 50, i);
+			c.prop(i == 1 ? "fruit_bowl" : "cups", q[0], G + 0.9, q[1], i == 1 ? (float) p[2] - 56.0F : i * 90, i);
 		}
 
 		thing(c, "pots", 4, -1, -1.0, 3.7, 0, 0, 1);

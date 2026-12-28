@@ -478,6 +478,8 @@ final class WreckThings {
 			k.mat(CommonTiles.LEATHER, 0xFF9A6E56).bev(-0.31, 0.40, -0.30, 0.31, 0.52, 0.32, 0.05);
 			k.at(0, 0.5, -0.28, 0, -10, 0).mat(CommonTiles.LEATHER, 0xFF9A6E56).bev(-0.30, 0, -0.08, 0.30, 0.78, 0.06, 0.05).bev(-0.18, 0.80, -0.07, 0.18, 1.02, 0.05, 0.05).end();
 			k.mat(CommonTiles.STEEL).bev(-0.38, 0.66, -0.24, -0.31, 0.71, 0.18, 0.02).bev(0.31, 0.66, -0.24, 0.38, 0.71, 0.18, 0.02);
+			// (What the armrests stand on: a bracket from the seat's edge.)
+			k.bev(-0.36, 0.42, -0.04, -0.30, 0.67, 0.02, 0.01).bev(0.30, 0.42, -0.04, 0.36, 0.67, 0.02, 0.01);
 			// The yoke.
 			k.mat(CommonTiles.IRON).tube(0.03, 6, false, 0, 0.58, 1.2, 0, 0.80, 0.86);
 			k.mat(CommonTiles.IRON).bow(-0.17, 0.92, 0.82, 0.17, 0.92, 0.82, 0, -0.14, 0.02, 0.022, 6, 5);

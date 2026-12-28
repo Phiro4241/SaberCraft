@@ -190,7 +190,7 @@ final class TownLife {
 		Building.span(c, "span_cable", 267.6, G + 7.0, 262.6, 272.0, G + 10.2, 274.4, 4);
 		Building.span(c, "span_cable", 303.6, G + 9.2, 288.6, 303.0, G + 6.4, 302.0, 3);
 		Building.span(c, "span_flags", 247.0, G + 17.6, 226.4, 252.0, G + 17.6, 232.0, 7);
-		Building.span(c, "span_laundry", 256.6, G + 16.4, 226.4, 259.4, G + 12.4, 231.8, 2);
+		Building.span(c, "span_laundry", 256.6, G + 16.4, 226.4, 259.4, G + 13.6, 231.8, 2);
 		c.prop("power_pole", 266.6, c.top(266, 212) + 1, 211.4, 20, 1);
 	}
 
