@@ -139,9 +139,9 @@ town.cantina.table1.seat drink:mug+eat:bread+laugh 90-150 | town.cantina.table4.
 = cantina.table2 docker,old,fisher,woman 17-24,0-0.8 x3 w2.6
 town.cantina.booth1b.seat listen+drink:mug+nod 90-150 | town.cantina.booth3b.seat talk+drink:mug+laugh 90-150 | town.cantina.booth2b.seat talk+drink:mug+shrug 90-150
 = cantina.stand docker,man 18-23.6 x2 w1.8
-town.cantina.bar+1.95,0.05 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | town.cantina.in+-1.6,1 crossed+talk 30-50
+town.cantina.bar+1.95,0.05 drink:mug+laugh+talk 50-90 | town.cantina.stage+3.4,1.6,150 drink:mug+dance+laugh 40-70 | @300.5,84,275.65,0 crossed+talk 30-50
 = cantina.dance woman+man 19-23.4 w1.6
-town.cantina.stage+2,2.2 dance+laugh 40-70 | town.cantina.in+1,1.2 drink:mug+talk 30-50
+town.cantina.stage+2,2.2 dance+laugh 40-70 | @294.2,84,276.4,150 drink:mug+talk 30-50
 = cantina.block man:42 18.5-23 w0.8
 town.cantina.gallery.seat drink:mug+think+point 90-150
 = cantina.serve woman:21 11-14.5,17-23.6 w2
