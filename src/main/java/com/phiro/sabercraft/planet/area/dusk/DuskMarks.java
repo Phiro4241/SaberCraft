@@ -98,7 +98,7 @@ final class DuskMarks {
 		c.mark("dusk.corin.bed", 631.2, y + 0.1, 92.45, -150);
 		c.mark("dusk.corin.seat", 627.4, y, 93.6, -100);
 		c.mark("dusk.lab", 668.0, y, 35.6, 180);
-		c.mark("dusk.lab.desk", 676.3, y, 37.6, -90);
+		c.mark("dusk.lab.desk", 676.75, y, 37.6, -90);
 		c.mark("dusk.lab.bench", 662.0, y, 31.8, 0);
 		c.mark("dusk.lab.tanks", 668.0, y, 27.2, 180);
 		c.mark("dusk.archive", 646.0, y, 29.6, 160);

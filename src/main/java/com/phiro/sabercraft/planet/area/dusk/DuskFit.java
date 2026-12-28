@@ -464,7 +464,7 @@ final class DuskFit {
 		c.prop("stool", 661.2, y, 35.6, 0.0F, 0);
 		c.prop("stool", 674.8, y, 31.7, 0.0F, 0);
 		c.prop("dusk_reading", 677.8, y, 37.4, 90.0F);
-		c.prop("dusk_chair", 676.4, y, 37.6, -80.0F, 2);
+		c.prop("dusk_chair", 676.85, y, 37.6, -80.0F, 2);
 		c.prop("dusk_model", 664.6, y, 38.0, 0.0F);
 		c.prop("dusk_bench", 658.1, y, 37.0, -90.0F, 1);
 		c.prop("dusk_case", 672.0, y, 38.8, 0.0F, 2);
