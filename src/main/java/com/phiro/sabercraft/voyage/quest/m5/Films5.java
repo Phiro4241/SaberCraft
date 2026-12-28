@@ -116,6 +116,7 @@ public final class Films5 {
 	private static Film spared() {
 		return Film.of("m5.spared").stand(s -> Where.map(752.9, 20.0, 376.4, -128.0F)).music("none")
 				.shot(78, Point.by("mother", 8.0, 1.8, 3.0), Point.by("mother", 0.4, 1.3, 2.9), Point.by("mother", 7.0, 1.5, 3.2), Point.by("mother", 0.4, 1.3, 3.1)).fov(0.86).free()
+				.at(0, Mother::before)
 				.at(2, s -> Kit.hands(s, true))
 				.at(24, s -> Kit.hands(s, false))
 				.show(24, s -> s.sound("voyage.cloth_flap", null, 0.6F, 1.0F))
@@ -128,6 +129,7 @@ public final class Films5 {
 	private static Film killed() {
 		return Film.of("m5.killed").stand(s -> Where.map(753.8, 20.0, 375.8, -128.0F)).music("none")
 				.shot(16, Point.by("", 1.3, 1.9, -2.2), Point.near("mother", 0.0, 1.8, 0.0)).fov(0.86)
+				.at(0, Mother::before)
 				.at(1, s -> Kit.hands(s, true))
 				.at(2, s -> s.player().swing(InteractionHand.MAIN_HAND, true))
 				.show(7, s -> s.sound("story.clash_big", null, 1.0F, 0.7F))

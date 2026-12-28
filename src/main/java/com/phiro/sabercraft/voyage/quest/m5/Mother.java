@@ -113,11 +113,10 @@ public final class Mother {
 		if (far > 1.0) {
 			she.state |= CrabMother.SIDLES;
 			s.walk(she, LAST, Math.max(1.6, far / 4.0), () -> lies(s, she));
-			// (Should anything be in her way.)
-			s.after(120, () -> {
+			// (Should anything be in her way, she gets no further than there.)
+			s.after(160, () -> {
 				if (!she.act.equals("stunned") && !s.has("c2.mother.spared") && !s.has("c2.mother.killed")) {
 					she.stop();
-					she.at(LAST);
 					lies(s, she);
 				}
 			});
@@ -190,6 +189,15 @@ public final class Mother {
 		s.unspot("m5.lower");
 		s.set("c2.mother.killed");
 		s.film("m5.killed", x -> x.after(40, () -> x.next("m5", "mercy")));
+	}
+
+	/** Behind the black before a film: she lies where its pictures look for her. */
+	static void before(VoyageSession s) {
+		Actor she = s.actor("mother");
+
+		if (she != null && she.pos().distanceTo(LAST.at()) > 0.3) {
+			she.at(LAST);
+		}
 	}
 
 	/** For the film: she lies still. */

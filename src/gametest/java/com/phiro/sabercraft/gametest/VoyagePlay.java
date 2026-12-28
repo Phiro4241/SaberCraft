@@ -96,6 +96,8 @@ import com.phiro.sabercraft.voyage.Where;
  * bot 30 [cond]                        fights by itself, at most so many seconds, until the condition holds or all are beaten
  * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
+ * scout keys|mouse 9 240               searches the fort through the glass without knowing where anything is, until so many are found, at most so many seconds
+ * turns stroud 410 106 118 [air]        that opponent there at once, a last stroke from the end of its phase (or in the middle of a leap), and that stroke
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
  * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them (by, cam @, look @: also a kind, as lifter: the nearest)
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
@@ -114,6 +116,8 @@ import com.phiro.sabercraft.voyage.Where;
  * bacta 3                              so many charges
  * blocks                               every kind of block of the planet used and struck: nothing may change (but doors)
  * answers 40 [30 [droids]]             goes to everybody (or every droid) within so many blocks (at most so many of them): whom the hint offers has to answer, nobody else may
+ * until boss                           until a great opponent fights
+ * jumps                                fails if somebody who fights a duel was suddenly somewhere else so far (see {@link VoyageJumps})
  * audit                                fails if two people were in one place, somebody hung in the air or stood in a wall so far (see {@link VoyageAudit})
  * reach s3.storm 10                    waits for that stage; if it does not come, that is a mistake, and it is gone to at once (with loose on)
  * small on                             a small window (pictures stay as large): more ticks a second
@@ -148,6 +152,7 @@ public final class VoyagePlay {
 		this.difficulty = "normal";
 		this.loose = false;
 		VoyageAudit.begin();
+		VoyageJumps.begin();
 		boolean soft = false;
 		boolean lost = false;
 
@@ -214,6 +219,7 @@ public final class VoyagePlay {
 
 		SaberCraft.LOGGER.info("AUDIT {}: {} things found", name, VoyageAudit.found().size());
 		SaberCraft.LOGGER.info("PLAY {}: {}", name, VoyageAudit.through());
+		SaberCraft.LOGGER.info("JUMPS {}: {}", name, VoyageJumps.told());
 
 		if (!this.problems.isEmpty()) {
 			throw new AssertionError(String.join("\n", this.problems));
@@ -267,10 +273,15 @@ public final class VoyagePlay {
 		String[] words = command.split("\\s+");
 		String first = words.length > 1 ? words[1] : "";
 
+		if (java.util.Set.of("enter", "stage", "quit", "again").contains(words[0])) {
+			VoyageJumps.fresh();
+		}
+
 		switch (words[0]) {
 			case "enter" -> {
 				this.back = "";
 				this.enter(first, words.length > 2 ? words[2] : "");
+				VoyageJumps.fresh();
 				this.tough(false);
 			}
 			case "resume" -> {
@@ -322,6 +333,8 @@ public final class VoyagePlay {
 				if (way == null) {
 					throw new AssertionError("no way to " + to);
 				}
+
+				SaberCraft.LOGGER.info("PLAY route from {}: {}", this.compute(VoyageSession::pos), way);
 
 				for (Vec3 next : way) {
 					// (Who stands in that very place is walked round, as anybody would.)
@@ -544,6 +557,7 @@ public final class VoyagePlay {
 			case "stage" -> this.server(s -> {
 				int dot = first.indexOf('.');
 				s.go(first.substring(0, dot), first.substring(dot + 1));
+				VoyageJumps.fresh();
 				// (Far from where it happens: there.)
 				Where at = Quests.get(first.substring(0, dot)).get(first.substring(dot + 1)).begins(s);
 
@@ -605,6 +619,15 @@ public final class VoyagePlay {
 				this.window(this.small);
 			}
 			case "duel" -> this.duel(first, (int) number(words, 2, 1));
+			case "scout" -> {
+				int enough = (int) number(words, 2, 6);
+				int found = new VoyageScout(this.context, first.equals("mouse"), () -> this.<Integer>compute(s -> (int) s.progress().flags.stream().filter(flag -> flag.startsWith("m4.saw.")).count())).search((int) number(words, 3, 240.0), enough);
+
+				if (found < enough) {
+					throw new AssertionError("only " + found + " things of the fort were found");
+				}
+			}
+			case "turns" -> this.turns(first, number(words, 2, 0.0), number(words, 3, 0.0), number(words, 4, 0.0), words.length > 5 && words[5].equals("air"));
 			case "easy", "normal", "hard" -> this.difficulty(words[0]);
 			// (Nobody strikes for so long: these machines take many ticks for what a hand does at once.)
 			case "truce" -> this.server(s -> com.phiro.sabercraft.voyage.Fights.truce(s, (int) number(words, 1, 100.0)));
@@ -765,6 +788,13 @@ public final class VoyagePlay {
 
 				if (!found.isEmpty()) {
 					throw new AssertionError(found.size() + " things wrong: " + String.join(" ## ", found));
+				}
+			}
+			case "jumps" -> {
+				List<String> found = VoyageJumps.found();
+
+				if (!found.isEmpty()) {
+					throw new AssertionError(found.size() + " jumps: " + String.join(" ## ", found));
 				}
 			}
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
@@ -2073,6 +2103,51 @@ public final class VoyagePlay {
 		});
 	}
 
+	/** Puts a great opponent there and ends the phase of its fight with one stroke from behind; {@code air}: while it leaps to the player. */
+	private void turns(String key, double x, double y, double z, boolean air) {
+		this.server(s -> {
+			var actor = s.actor(key);
+
+			if (actor == null || !(actor.brain instanceof com.phiro.sabercraft.voyage.fight.Boss boss)) {
+				throw new AssertionError("nobody fights as " + key);
+			}
+
+			actor.at(Where.map(x, y, z, actor.yaw));
+			VoyageJumps.fresh();
+
+			if (air) {
+				boss.leap(s, s.pos());
+			}
+		});
+		this.context.waitTicks(air ? 7 : 3);
+
+		for (int i = 0; i < 60; i++) {
+			boolean over = this.<Boolean>compute(s -> {
+				var actor = s.actor(key);
+
+				if (actor == null || !(actor.brain instanceof com.phiro.sabercraft.voyage.fight.Boss boss)) {
+					return true;
+				}
+
+				if (boss.state() == com.phiro.sabercraft.voyage.fight.Boss.State.TURN || boss.state() == com.phiro.sabercraft.voyage.fight.Boss.State.BEATEN) {
+					return true;
+				}
+
+				Vec3 back = actor.pos().subtract(com.phiro.sabercraft.voyage.fight.Body.look(actor.yaw).scale(1.5));
+				com.phiro.sabercraft.voyage.Fights.hit(s, actor, new com.phiro.sabercraft.voyage.Brain.Hit(com.phiro.sabercraft.voyage.Brain.Kind.SABER, 1000.0F, back, true));
+				return false;
+			});
+
+			if (over) {
+				return;
+			}
+
+			this.context.waitTicks(1);
+		}
+
+		throw new AssertionError(key + " could not be struck");
+	}
+
 	/** Whether blows do nothing: while something else is tried in the middle of a fight. */
 	private void tough(boolean on) {
 		this.server(s -> {
@@ -2177,6 +2252,10 @@ public final class VoyagePlay {
 		}
 
 		// The player rides (or not).
+		if (cond.equals("boss")) {
+			return this.<Boolean>compute(s -> s.actors().stream().anyMatch(actor -> actor.brain instanceof com.phiro.sabercraft.voyage.fight.Boss boss && boss.awake()));
+		}
+
 		if (cond.equals("riding") || cond.equals("!riding")) {
 			return this.<Boolean>compute(com.phiro.sabercraft.voyage.Vehicles::riding) == cond.equals("riding");
 		}

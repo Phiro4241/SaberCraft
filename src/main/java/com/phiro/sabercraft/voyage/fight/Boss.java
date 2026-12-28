@@ -151,6 +151,9 @@ public abstract class Boss extends Foe {
 	private int flyAge;
 	private int flyLong;
 	private double flyHigh;
+	/** How fast the last one was, and when it ended. */
+	private double flew;
+	private int flewAt = -1000;
 
 	private record Hazard(Vec3 at, double radius, Predicate<VoyageSession> live, int ticks) {
 	}
@@ -253,6 +256,14 @@ public abstract class Boss extends Foe {
 		return this;
 	}
 
+	/** In one leap to there, for all to see: a step back before the first blow, instead of standing somewhere else suddenly. */
+	public void leap(VoyageSession s, Vec3 to) {
+		if (this.actor.distance(to) > 1.0) {
+			s.sound("saber.dark.swing", this.actor.eye(), 0.7F, 0.6F);
+			this.fly(to, 14, 1.5);
+		}
+	}
+
 	public State state() {
 		return this.state;
 	}
@@ -278,6 +289,8 @@ public abstract class Boss extends Foe {
 	/** Goes back to the beginning of the fight without anything left over ({@code VoyageSession.putBack} does so by itself). */
 	public void halt() {
 		this.state = State.WAIT;
+		// (In the middle of a leap it comes down there, and does not go on with it later.)
+		this.flyTo = null;
 		this.actor.safe = true;
 	}
 
@@ -1144,6 +1157,16 @@ public abstract class Boss extends Foe {
 		this.turns(s, phase);
 	}
 
+	/** Further than this (blocks) no move of its takes it in one tick: what the tests hold it to. */
+	public double fastest() {
+		if (this.flyTo != null && this.flyFrom != null) {
+			return 0.4 + (this.flyFrom.distanceTo(this.flyTo) + 4.0 * this.flyHigh) / this.flyLong;
+		}
+
+		// (A leap that has just come down.)
+		return this.clock - this.flewAt < 3 ? Math.max(1.3, this.flew) : 1.3;
+	}
+
 	// --- Leaps -------------------------------------------------------------------------------------------------------------------
 
 	/** Leaps there in so many ticks, so high; then {@link #lands}. */
@@ -1187,6 +1210,8 @@ public abstract class Boss extends Foe {
 		this.face(s.eye(), 8.0F);
 
 		if (this.flyAge >= this.flyLong) {
+			this.flew = this.fastest();
+			this.flewAt = this.clock;
 			this.flyTo = null;
 			a.x = to.x;
 			a.y = to.y;

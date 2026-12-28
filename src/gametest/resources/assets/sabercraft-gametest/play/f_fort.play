@@ -1,0 +1,25 @@
+# The duel in the yard with the two of them everywhere: nobody may suddenly stand somewhere else, not between its halves, not in the film before it, not when it is over.
+quick window
+easy; lang de
+enter m4.up skill.push,m4.elin.trust,m4.elin.goes,m4.way.crane
+wait 40; tp fort.cells.stair; wait 20; at 418.4 106 104 90 0
+until at:m4.stroud 10
+# (The film to its end, not skipped: who stands where in its last picture stands there still.)
+watch 60; wait 30; shot f4_film_over; through 2 2 2 2
+until boss 10; wait 30; shot f4_begins
+# at the gate and at the other end of the yard
+at 396.4 106 112.5 -90 0; turns stroud 419.2 106 114.6; wait 14; shot f4_turn_far; until at:m4.stroud2 10; wait 40; shot f4_turned_far
+# lost there: back to the same half
+die; wait 60; expect at:m4.stroud2; wait 40
+at 419 106 104 90 0; wait 5; turns stroud 397.4 106 119.4; wait 20; shot f4_beaten_edge; until at:m4.after 10; wait 30; shot f4_after_edge
+by stroud 2.4 0; look @stroud; talk stroud; through 1; until at:m4.gate 10; wait 90; shot f4_gate
+# behind the barriers, in the middle of a leap
+enter m4.stroud skill.push,m4.elin.trust,m4.elin.goes,m4.way.cliff,m4.stroud.talked
+until boss 10; wait 60; at 399.5 106 102 -60 0; turns stroud 412.4 106 117.4 air; until at:m4.stroud2 10; wait 60
+at 408 106 121 180 0; turns stroud 413 106 103.4 air; until at:m4.after 10; wait 40; shot f4_after_air
+# the film skipped at once
+enter m4.up skill.push,m4.elin.trust,m4.elin.goes,m4.way.walk,m4.stroud.met
+wait 40; tp fort.cells.stair; wait 20; at 418.4 106 104 90 0
+until at:m4.stroud 10; skip; wait 60; through 1 1 1 1; until boss 10; wait 60
+turns stroud 401 106 104; until at:m4.stroud2 10; wait 60; shot f4_skipped
+jumps

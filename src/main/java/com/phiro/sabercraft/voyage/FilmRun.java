@@ -72,6 +72,12 @@ final class FilmRun {
 		this.stand = this.session.pos();
 	}
 
+	/** Behind a cut of the camera the player stands somewhere else: from there on that is their place in the picture. */
+	void stand(Where at) {
+		this.session.tp(at);
+		this.stand = this.session.pos();
+	}
+
 	/** The client has the world round the player and the black before the first picture. */
 	void ready(String id) {
 		if (id.equals(this.film.id) && this.placed && this.age < 0) {

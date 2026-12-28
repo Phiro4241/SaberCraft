@@ -1336,6 +1336,16 @@ public final class VoyageSession {
 		run.begin();
 	}
 
+	/**
+	 * In a film, together with the beginning of a shot: the player stands there from now on. (So that the last picture already
+	 * shows everybody where the game goes on.)
+	 */
+	public void stand(Where at) {
+		if (this.film != null) {
+			this.film.stand(at);
+		}
+	}
+
 	public boolean filming() {
 		return this.film != null;
 	}

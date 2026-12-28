@@ -235,6 +235,12 @@ public final class Mission9 {
 					if (s.restored()) {
 						caged(s);
 					} else {
+						// (It holds still until the picture is black.)
+						if (s.actor("warden") instanceof Actor keeper && keeper.brain instanceof Warden warden) {
+							warden.halt();
+							warden.arena(Where.of("dusk.warden.middle").at(), 14.6);
+						}
+
 						s.film("m9.cage", Mission9::caged);
 					}
 				});
@@ -255,7 +261,9 @@ public final class Mission9 {
 	}
 
 	private static Warden warden(VoyageSession s) {
-		Warden warden = new Warden(s, s.cast("warden", "warden", Where.of("dusk.warden.middle")));
+		// (Where the film before it has left it: on its rail, or on the floor.)
+		Actor before = s.restored() ? null : s.actor("warden");
+		Warden warden = new Warden(s, s.cast("warden", "warden", before == null || before.hidden ? Where.of("dusk.warden.middle") : before.where()));
 		warden.rail(11.5, 10.5).cage(4.6);
 		warden.arena(Where.of("dusk.warden.middle").at(), 14.6);
 		return warden;

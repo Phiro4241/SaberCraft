@@ -1,0 +1,343 @@
+package com.phiro.sabercraft.gametest;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.FilmPlayer;
+import com.phiro.sabercraft.client.voyage.VoyageHud;
+import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Voyage;
+import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.fight.Boss;
+
+/**
+ * Looks on while a script plays: whether somebody who fights a duel is suddenly somewhere else. Every tick of the server each of
+ * them may go no further than their fastest move takes them ({@link Boss#fastest}); more than that is only allowed while nobody
+ * sees it: the picture is black, or a film cuts to another camera in that moment. And whoever a film leaves somewhere has to
+ * stand there when the picture comes back, the player too. The same is looked at once more on the client, where they are drawn.
+ * What was found is told in the log ({@code JUMP ...}); the play command {@code jumps} fails if there was anything.
+ *
+ * <p>Of everybody else it is only told ({@code SEEN ...}, for whoever looks after that place) when they are suddenly there, gone
+ * or elsewhere before the player's eyes.
+ */
+final class VoyageJumps {
+	/** How far a fighter may be moved behind the black after a film (blocks): a step to one side. */
+	private static final double STEP = 1.6;
+	/** So long (ticks) the client may take to show what the server did. */
+	private static final int LATE = 4;
+	private static final double WALK = 1.3;
+	/** On the client a tick may show what the server did in a few. */
+	private static final double DRAWN = 4.5;
+	/** So near (blocks) others are looked at. */
+	private static final double NEAR = 24.0;
+
+	private record Jump(int tick, String who, Vec3 from, Vec3 to, double most, String where) {
+		private String told() {
+			return String.format(Locale.ROOT, "%s %.1f %.1f %.1f to %.1f %.1f %.1f: %.1f blocks in a tick (fastest %.1f), %s", this.who, this.from.x, this.from.y, this.from.z, this.to.x, this.to.y, this.to.z,
+					this.from.distanceTo(this.to), this.most, this.where);
+		}
+	}
+
+	/** Who fights or has fought in this script. */
+	private static final Set<String> FIGHTERS = new HashSet<>();
+	private static final Map<String, Vec3> LAST = new HashMap<>();
+	/** Where each of them stood in the last picture of a film, and before one began. */
+	private static final Map<String, Vec3> SHOWN = new HashMap<>();
+	private static final List<Jump> OPEN = new ArrayList<>();
+	private static final List<String> FOUND = new ArrayList<>();
+	private static String place = "";
+	private static String stage = "";
+	private static boolean filmed;
+	private static volatile boolean fresh;
+	private static int moved;
+	/** Everybody else: where they were a tick ago, and whether the player saw them there. */
+	private static final Map<String, Vec3> OTHERS = new HashMap<>();
+	private static final Map<String, Vec3> SIGHT = new HashMap<>();
+	private static final List<Jump> SEEN = new ArrayList<>();
+	private static @Nullable Vec3 shownMe;
+	/** Where each of them was drawn a tick ago. */
+	private static final Map<String, Vec3> DRAW = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final Set<String> WATCHED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	private static final java.util.Queue<Jump> DRAWNS = new java.util.concurrent.ConcurrentLinkedQueue<>();
+	/** What the client shows: how black the picture is, when it was black or cut last (ticks of the server), whether a film runs. */
+	private static volatile float black;
+	private static volatile int hidden = -1000;
+	private static volatile boolean film;
+	private static volatile int now;
+	private static int shot = -1;
+
+	private VoyageJumps() {
+	}
+
+	static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(VoyageJumps::server);
+		ClientTickEvents.END_CLIENT_TICK.register(VoyageJumps::client);
+	}
+
+	static void begin() {
+		FIGHTERS.clear();
+		LAST.clear();
+		SHOWN.clear();
+		OPEN.clear();
+		FOUND.clear();
+		OTHERS.clear();
+		SIGHT.clear();
+		SEEN.clear();
+		DRAW.clear();
+		WATCHED.clear();
+		DRAWNS.clear();
+		shownMe = null;
+		filmed = false;
+		moved = 0;
+	}
+
+	/** The script itself puts everybody somewhere else (another stage, a new session). */
+	static void fresh() {
+		fresh = true;
+	}
+
+	static List<String> found() {
+		return List.copyOf(FOUND);
+	}
+
+	static String told() {
+		return FOUND.size() + " jumps of " + (FIGHTERS.isEmpty() ? "nobody" : String.join(" ", FIGHTERS)) + ", " + moved + " ticks looked at";
+	}
+
+	private static void client(Minecraft client) {
+		int at = FilmPlayer.shotForTest();
+		black = Math.max(FilmPlayer.blackForTest(), VoyageHud.blackForTest());
+		film = FilmPlayer.running();
+
+		if (black > 0.94F || at != shot && at >= 0 && shot >= 0) {
+			hidden = now;
+		}
+
+		shot = at;
+
+		for (String key : WATCHED) {
+			ActorView actor = ActorScene.actor(key);
+
+			if (actor == null || !actor.shows()) {
+				DRAW.remove(key);
+				continue;
+			}
+
+			Vec3 to = new Vec3(actor.x, actor.y, actor.z);
+			Vec3 from = DRAW.put(key, to);
+
+			if (from != null && from.distanceTo(to) > DRAWN) {
+				DRAWNS.add(new Jump(now, key, from, to, DRAWN, "as it is drawn"));
+			}
+		}
+	}
+
+	private static void server(MinecraftServer server) {
+		now++;
+
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			VoyageSession s = Voyage.session(player);
+
+			if (s != null) {
+				look(s);
+			}
+		}
+	}
+
+	private static void look(VoyageSession s) {
+		String at = s.place();
+		String on = new java.util.TreeMap<>(s.progress().quests).entrySet().stream().filter(quest -> !quest.getValue().equals("done")).map(quest -> quest.getKey() + "." + quest.getValue())
+				.collect(java.util.stream.Collectors.joining(" "));
+
+		// (Gone to another place: black by itself.)
+		if (!at.equals(place) || fresh) {
+			fresh = false;
+			LAST.clear();
+			SHOWN.clear();
+			OTHERS.clear();
+			SIGHT.clear();
+			DRAW.clear();
+			OPEN.clear();
+			SEEN.clear();
+			shownMe = null;
+		}
+
+		place = at;
+		stage = on;
+
+		for (Actor actor : s.actors()) {
+			if (actor.brain instanceof Boss) {
+				FIGHTERS.add(actor.key);
+				WATCHED.add(actor.key);
+			}
+		}
+
+		for (Jump drawn = DRAWNS.poll(); drawn != null; drawn = DRAWNS.poll()) {
+			// (What the server did itself is told already.)
+			Jump one = drawn;
+
+			if (OPEN.stream().noneMatch(jump -> jump.who.equals(one.who))) {
+				OPEN.add(one);
+			}
+		}
+
+		others(s, on);
+
+		LAST.keySet().removeIf(key -> s.actor(key) == null || s.actor(key).hidden || !s.on(s.actor(key).place));
+
+		// (Of all of them it is kept where they were: whoever begins to fight now may have been put there for it.)
+		for (Actor actor : s.actors()) {
+			if (actor.hidden || !s.on(actor.place)) {
+				continue;
+			}
+
+			String key = actor.key;
+			Vec3 to = actor.pos();
+			Vec3 from = LAST.put(key, to);
+
+			if (!FIGHTERS.contains(key)) {
+				continue;
+			}
+
+			moved++;
+			double most = actor.brain instanceof Boss boss ? boss.fastest() : WALK;
+
+			if (from != null && from.distanceTo(to) > most) {
+				OPEN.add(new Jump(now, key, from, to, most, s.filming() ? "film " + FilmPlayer.name() : "no film, stage " + on));
+			}
+		}
+
+		films(s);
+
+		over(OPEN, true);
+		over(SEEN, false);
+	}
+
+	private static void over(List<Jump> open, boolean counts) {
+		for (Iterator<Jump> all = open.iterator(); all.hasNext();) {
+			Jump jump = all.next();
+
+			// (Drawn a little later than it was done: a cut just before counts as well.)
+			if (hidden >= jump.tick - 2 && hidden <= jump.tick + LATE) {
+				all.remove();
+			} else if (now > jump.tick + LATE) {
+				if (counts) {
+					tell(jump.told());
+				} else {
+					SaberCraft.LOGGER.info("SEEN {} {}", jump.who, jump.where);
+				}
+
+				all.remove();
+			}
+		}
+	}
+
+	/** Everybody who does not fight a duel: suddenly there, gone, or elsewhere while the player looks that way. */
+	private static void others(VoyageSession s, String on) {
+		Map<String, Vec3> here = new HashMap<>();
+		Map<String, Vec3> seen = new HashMap<>();
+
+		for (Actor actor : s.actors()) {
+			if (!actor.hidden && s.on(actor.place) && !FIGHTERS.contains(actor.key) && !actor.key.contains("echo")) {
+				here.put(actor.key, actor.pos());
+
+				if (!s.filming() && actor.distance(s.pos()) < NEAR && sees(s, actor.eye())) {
+					seen.put(actor.key, actor.pos());
+				}
+			}
+		}
+
+		for (Map.Entry<String, Vec3> one : seen.entrySet()) {
+			Vec3 before = OTHERS.get(one.getKey());
+
+			if (before == null && !OTHERS.isEmpty()) {
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+			} else if (before != null && before.distanceTo(one.getValue()) > 2.5) {
+				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
+						one.getValue().z, before.x, before.y, before.z, on)));
+			}
+		}
+
+		for (Map.Entry<String, Vec3> one : SIGHT.entrySet()) {
+			if (!here.containsKey(one.getKey()) && !FIGHTERS.contains(one.getKey()) && one.getValue().distanceTo(s.pos()) < NEAR - 2.0) {
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly gone from %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+			}
+		}
+
+		OTHERS.clear();
+		OTHERS.putAll(here);
+		SIGHT.clear();
+		SIGHT.putAll(seen);
+	}
+
+	private static boolean sees(VoyageSession s, Vec3 eye) {
+		Vec3 to = eye.subtract(s.eye());
+
+		if (to.length() > 0.5 && to.normalize().dot(s.player().getViewVector(1.0F)) < 0.62) {
+			return false;
+		}
+
+		return s.level().clip(new net.minecraft.world.level.ClipContext(s.world(s.eye()), s.world(eye), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()))
+				.getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+	}
+
+	/** Where a film leaves them, there they stand when it is over. */
+	private static void films(VoyageSession s) {
+		if (film && black < 0.5F) {
+			filmed = true;
+			shownMe = s.pos();
+
+			for (String key : FIGHTERS) {
+				Actor actor = s.actor(key);
+
+				if (actor != null && !actor.hidden && s.on(actor.place)) {
+					SHOWN.put(key, actor.pos());
+				} else {
+					SHOWN.remove(key);
+				}
+			}
+		} else if (!film && filmed && black < 0.9F) {
+			filmed = false;
+
+			for (Map.Entry<String, Vec3> shown : SHOWN.entrySet()) {
+				Actor actor = s.actor(shown.getKey());
+
+				if (actor != null && !actor.hidden && actor.pos().distanceTo(shown.getValue()) > STEP) {
+					Vec3 to = actor.pos();
+					Vec3 from = shown.getValue();
+					tell(String.format(Locale.ROOT, "%s stood at %.1f %.1f %.1f in the film's last picture and stands at %.1f %.1f %.1f after it (%s)", shown.getKey(), from.x, from.y, from.z, to.x, to.y, to.z, stage));
+				}
+			}
+
+			Vec3 me = shownMe;
+
+			if (me != null && !SHOWN.isEmpty() && s.pos().distanceTo(me) > STEP) {
+				tell(String.format(Locale.ROOT, "the player stood at %.1f %.1f %.1f in the film's last picture and stands at %.1f %.1f %.1f after it (%s)", me.x, me.y, me.z, s.pos().x, s.pos().y, s.pos().z, stage));
+			}
+
+			SHOWN.clear();
+		}
+	}
+
+	private static void tell(String what) {
+		FOUND.add(what);
+		SaberCraft.LOGGER.info("JUMP {}", what);
+	}
+}

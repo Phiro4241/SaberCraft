@@ -23,6 +23,11 @@ public final class RingFilms {
 	static final Vec3 BROW = new Vec3(685.0, 14.6, 401.0);
 	private static final double X = Ring.X;
 	private static final double Z = Ring.Z;
+	/** Where the player stands when each of these is over: they go there with the cut to its last shot, which does not show them. */
+	private static final Where HUSHED = Where.map(X, 16.0, 357.4, 0.0F);
+	private static final Where SHELLED = Where.map(X, 16.0, 355.6, 0.0F);
+	private static final Where RISEN = Where.map(X, 16.0, 356.0, 0.0F);
+	private static final Where FALLEN = Where.map(684.6, 16.0, 387.4, 25.0F);
 
 	private RingFilms() {
 	}
@@ -315,7 +320,7 @@ public final class RingFilms {
 	private static Film hush() {
 		Film film = Film.of("m10.hush")
 				.stand(s -> Where.map(X, 16.0, 359.6, 0.0F))
-				.end(s -> Where.map(X, 16.0, 357.4, 0.0F))
+				.end(s -> HUSHED)
 				.music("none")
 				.great()
 				.shot(76, Point.at(687.7, 17.3, 361.0), Point.at(690.5, 17.4, 360.6), Point.at(688.1, 17.35, 360.8), Point.at(690.5, 17.45, 360.6))
@@ -376,6 +381,7 @@ public final class RingFilms {
 		return film.shot(110, Point.at(687.4, 17.2, 358.4), Point.at(690.5, 17.2, 362.2), Point.at(688.0, 17.3, 357.8), Point.at(690.5, 17.2, 362.4))
 				.fov(0.86).grey(0.12)
 				.at(0, s -> {
+					s.stand(HUSHED);
 					Actor jorin = s.actor("jorin");
 					jorin.at(Where.map(X, 16.0, 363.6, 180.0F));
 					jorin.act("ready");
@@ -396,7 +402,7 @@ public final class RingFilms {
 	private static Film shell() {
 		return Film.of("m10.shell")
 				.stand(s -> Where.map(X, 16.0, 359.0, 0.0F))
-				.end(s -> Where.map(X, 16.0, 355.6, 0.0F))
+				.end(s -> SHELLED)
 				.music("none")
 				.great()
 				.shot(128, Point.at(692.3, 16.5, 356.9), Point.at(690.3, 17.4, 361.6), Point.at(692.1, 16.6, 357.2), Point.at(690.3, 17.4, 361.6))
@@ -443,6 +449,7 @@ public final class RingFilms {
 				.say(96, "jorin", "m10.shell.7")
 				.shot(92, Point.at(686.6, 16.9, 356.8), Point.at(690.5, 17.4, 361.4), Point.at(686.9, 17.0, 355.8), Point.at(690.5, 17.5, 361.4))
 				.fov(0.95)
+				.at(0, s -> s.stand(SHELLED))
 				.show(0, s -> s.sound("saber.ignite", null, 1.0F, 1.0F))
 				.at(10, s -> s.actor("jorin").hold("ringsaber").act("cast"))
 				.show(10, s -> s.sound("saber.dark.ignite", new Vec3(X, 17.4, 361.8), 1.4F, 0.9F))
@@ -495,7 +502,7 @@ public final class RingFilms {
 	private static Film rise() {
 		return Film.of("m10.rise")
 				.stand(s -> Where.map(687.9, 16.0, 366.5, 0.0F))
-				.end(s -> Where.map(X, 16.0, 356.0, 0.0F))
+				.end(s -> RISEN)
 				.music("none")
 				.great()
 				.shot(96, Point.at(690.5, 21.5, 352.0), Point.at(690.5, 15.0, 386.0), Point.at(690.5, 21.0, 356.0), Point.at(690.5, 13.0, 390.0))
@@ -582,6 +589,7 @@ public final class RingFilms {
 				.lit(10)
 				.fov(0.8).free()
 				.at(0, s -> {
+					s.stand(RISEN);
 					Actor jorin = s.actor("jorin");
 					jorin.yaw = 138.0F;
 					jorin.lookAt(new Vec3(691.6, 17.8, 367.4), 60.0F, false);
@@ -603,7 +611,7 @@ public final class RingFilms {
 	private static Film fall() {
 		return Film.of("m10.fall")
 				.stand(s -> Where.map(686.0, 16.0, 384.2, 20.0F))
-				.end(s -> Where.map(684.6, 16.0, 387.4, 25.0F))
+				.end(s -> FALLEN)
 				.music("none")
 				.great()
 				.shot(58, Point.at(692.4, 18.2, 386.4), Point.at(684.4, 16.6, 390.0), Point.at(692.0, 18.0, 387.0), Point.at(683.6, 16.6, 391.2))
@@ -637,6 +645,7 @@ public final class RingFilms {
 				.lit(9)
 				.fov(0.94).free().without()
 				.at(0, s -> {
+					s.stand(FALLEN);
 					Actor singer = risen(s);
 					singer.act("look");
 					singer.at(Where.map(687.0, 19.0, 419.0, 180.0F));

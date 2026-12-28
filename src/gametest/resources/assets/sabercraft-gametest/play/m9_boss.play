@@ -13,3 +13,4 @@ win 200 at:m9.rise
 shot m9b_4
 tally
 until at:m9.rise 10
+jumps

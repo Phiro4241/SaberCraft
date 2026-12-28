@@ -89,6 +89,8 @@ public final class Ring {
 					helps(s, him, "help.m10.hunter");
 					him.film(2, "m10.hush").turn(2, VoyageSession::next);
 					him.begin(s, "who.jorin");
+					// (They have just stood face to face: he takes the first step back himself.)
+					him.leap(s, new Vec3(X, Y, 365.4));
 				})
 				.tick(Ring::hunts);
 
@@ -180,8 +182,11 @@ public final class Ring {
 		}
 	}
 
+	/** He, as he looks in this part: there, for whoever begins with it; else where he stands just now (what goes before ends there). */
 	static Actor jorin(VoyageSession s, String look, double z) {
-		Actor jorin = s.cast("jorin", look, Where.map(X, Y, z, 180.0F));
+		Actor before = s.actor("jorin");
+		boolean stays = before != null && !before.hidden && !s.restored() && before.pos().distanceTo(new Vec3(X, Y, Z)) < WIDE;
+		Actor jorin = s.cast("jorin", look, stays ? before.where() : Where.map(X, Y, z, 180.0F));
 		jorin.look = look;
 		return jorin;
 	}

@@ -207,12 +207,10 @@ public class Warden extends Boss {
 		Actor a = this.actor;
 		this.fallen = true;
 		this.body.held = false;
-		this.body.rest();
-		this.body.ground = true;
 		a.hold("");
 		a.state |= FLOOR;
 		double floor = s.ways(a.place).floor(a.x, this.middle().y, a.z, 2.5);
-		a.y = Double.isNaN(floor) ? this.middle().y : floor;
+		this.fly(new Vec3(a.x, Double.isNaN(floor) ? this.middle().y : floor, a.z), 7, 0.0);
 
 		for (Anchor anchor : this.anchors) {
 			if (!anchor.cut) {
@@ -778,6 +776,11 @@ public class Warden extends Boss {
 		}
 
 		return age >= 68;
+	}
+
+	@Override
+	public double fastest() {
+		return this.move == DROP && !this.fallen ? Math.max(2.8, super.fastest()) : super.fastest();
 	}
 
 	/** Down from the rail like a stone. */

@@ -29,6 +29,8 @@ public final class Body {
 	private static final double HOP = 1.12;
 	private static final double DOWN = 1.3;
 	private static final double GRAVITY = 0.08;
+	/** How fast (blocks a tick) whoever is outside its circle is brought back: a little more than the fastest of them runs. */
+	private static final double INWARD = 0.8;
 	/** From this height on a fall hurts, and what each block more takes. */
 	private static final double SAFE_FALL = 3.2;
 	private static final float FALL_DAMAGE = 3.0F;
@@ -170,8 +172,10 @@ public final class Body {
 			double off = Math.hypot(dx, dz);
 
 			if (off > this.bound) {
-				a.x = this.middle.x + dx / off * this.bound;
-				a.z = this.middle.z + dz / off * this.bound;
+				// (Where the circle has just become narrower it is pressed back in, not suddenly inside.)
+				double in = Math.max(this.bound, off - INWARD);
+				a.x = this.middle.x + dx / off * in;
+				a.z = this.middle.z + dz / off * in;
 				this.blocked = true;
 			}
 		}

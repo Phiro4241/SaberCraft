@@ -3,7 +3,9 @@ package com.phiro.sabercraft.voyage.quest.m4;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.ability.SaberAbilities;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
@@ -45,16 +47,38 @@ public final class Yard {
 		}
 	}
 
+	/** Behind the black before the film: the yard is empty but for those it is about, and he is outside the gate still. */
+	static void empty(VoyageSession s) {
+		shut(s);
+		Garrison.gone(s);
+		behindGlass(s);
+		s.cast("elin", STAIR.step(-0.9, 0.0, 0.1));
+		s.cast("stroud", Where.map(386.0, 106.0, 112.4, -90.0F));
+	}
+
 	/** He stands up there behind the glass. */
 	public static Actor behindGlass(VoyageSession s) {
 		return s.cast("hale", "fort.control.desk").act("steer");
 	}
 
-	/** The captain, ready to fight from that phase on. */
+	/** The captain, ready to fight from that phase on. Only whoever begins here again finds him where the fight begins; else he goes on from where he stands. */
 	public static void fight(VoyageSession s, int phase) {
-		Actor actor = s.cast("stroud", phase == 1 ? CAPTAIN : Where.map(402.0, 106.0, 112.0, -90.0F));
+		Holder holder = s.data(Holder.class, Holder::new);
+		Actor actor = s.actor("stroud");
+
+		if (phase == 2 && !s.restored() && holder.captain != null && actor != null && actor.brain == holder.captain && holder.captain.phase() == 2) {
+			SaberAbilities.freshForStory(s.player());
+			return;
+		}
+
+		if (actor == null || s.restored() || phase == 2) {
+			actor = s.cast("stroud", phase == 1 ? CAPTAIN : Where.map(402.0, 106.0, 112.0, -90.0F));
+		}
+
 		HammerCaptain captain = new HammerCaptain(s, actor);
-		s.data(Holder.class, Holder::new).captain = captain;
+		holder.captain = captain;
+		holder.least = 0.0F;
+		holder.since = 0;
 
 		int lost = s.restored() ? s.add("help.m4.stroud", 1) : s.count("help.m4.stroud");
 		// (Those who are still busy with their supper come late.)
@@ -69,17 +93,19 @@ public final class Yard {
 		if (!s.has("m4.power")) {
 			for (int i = 1; i <= 3; i++) {
 				int number = i;
-				captain.hazard(Where.of("fort.coupling." + i).at(), 2.6, 90, x -> !x.has("tmp.burst." + number));
+				captain.hazard(Where.of("fort.coupling." + i).at(), 2.6, 90, x -> !burst(x, number));
 			}
 		}
+
+		captain.beaten(x -> {
+			x.set("m4.stroud.beaten");
+			x.after(50, () -> x.go("m4", "after"));
+		});
 
 		if (phase == 1) {
 			captain.turn(2, x -> x.go("m4", "stroud2"));
 		} else {
-			captain.from(2).beaten(x -> {
-				x.set("m4.stroud.beaten");
-				x.after(50, () -> x.go("m4", "after"));
-			});
+			captain.from(2);
 		}
 
 		// Whoever has lost to him is told what they may not have seen, and he is tired in the end as well.
@@ -94,22 +120,52 @@ public final class Yard {
 		captain.begin(s, "who.stroud");
 	}
 
+	/** Whether that coupling has gone already (its own flag would be forgotten between the two halves of the fight). */
+	private static boolean burst(VoyageSession s, int number) {
+		return s.has("tmp.w.fort.coupling." + number + ".burst");
+	}
+
 	private static final class Holder {
 		HammerCaptain captain;
+		/** The least strength he has had, and for how long nothing has been taken from it. */
+		float least;
+		int since;
+		int tips;
+	}
+
+	/** Whoever strikes at his shield for half a minute without anything coming of it is told what does. */
+	private static void stuck(VoyageSession s, Holder holder, Actor actor) {
+		if (actor.health < holder.least - 1.0F || holder.least <= 0.0F) {
+			holder.least = actor.health;
+			holder.since = 0;
+		} else if (++holder.since > 560) {
+			holder.since = 0;
+			int tip = holder.tips++ % 3;
+
+			if (tip == 0 || s.has("m4.power")) {
+				s.radio("hale", tip % 2 == 0 ? "m4.fight.tip.3" : "m4.fight.tip.1");
+			} else {
+				s.radio("hale", tip == 1 ? "m4.fight.tip.1" : "m4.fight.tip.2");
+			}
+		}
 	}
 
 	/** What the yard does while they fight: couplings burst, the magnet comes down when he stands under it. */
 	public static void fighting(VoyageSession s) {
-		HammerCaptain captain = s.data(Holder.class, Holder::new).captain;
+		Holder holder = s.data(Holder.class, Holder::new);
+		HammerCaptain captain = holder.captain;
 		Actor actor = s.actor("stroud");
 
 		if (captain == null || actor == null) {
 			return;
 		}
 
+		if (captain.awake()) {
+			stuck(s, holder, actor);
+		}
+
 		for (int i = 1; i <= 3; i++) {
-			if (!s.has("m4.power") && !s.has("tmp.burst." + i) && captain.isStunned() && actor.distance(Where.of("fort.coupling." + i).at()) < 3.2) {
-				s.set("tmp.burst." + i);
+			if (!s.has("m4.power") && !burst(s, i) && captain.isStunned() && actor.distance(Where.of("fort.coupling." + i).at()) < 3.2) {
 				s.showNow("fort.coupling." + i + ".burst", true);
 				s.sound("voyage.coupling_burst", actor.pos(), 1.4F, 1.0F);
 				s.effect("sparks", Where.of("fort.coupling." + i).at().add(0.0, 1.4, 0.0), 2.0);
@@ -122,12 +178,13 @@ public final class Yard {
 			return;
 		}
 
-		if (s.age() > 160 && !s.has("tmp.told")) {
+		// (Whoever looked up at it from the wreck knows it at once.)
+		if (s.age() > (Watch.knows(s, "magnet") ? 40 : 160) && !s.has("tmp.told")) {
 			s.set("tmp.told");
-			s.radio("hale", "m4.fight.magnet.1");
+			s.radio("hale", Watch.knows(s, "magnet") ? "m4.fight.magnet.seen" : "m4.fight.magnet.1");
 		}
 
-		if (s.age() > 160 && actor.distance(MIDDLE) < 2.4 && s.add("tmp.under", 1) > 6) {
+		if (s.has("tmp.told") && s.age() > 90 && actor.distance(MIDDLE) < 2.4 && s.add("tmp.under", 1) > 6) {
 			s.set("tmp.magnet");
 			s.showNow("fort.magnet.low", true);
 			s.sound("voyage.magnet_loop", MIDDLE.add(0.0, 4.0, 0.0), 1.4F, 1.0F);
@@ -138,9 +195,32 @@ public final class Yard {
 		}
 	}
 
-	/** Beaten, on one knee, the hammer beside him. */
+	/** Their captain is beaten: those who came to help him go back in, each by the door that is nearest. */
+	public static void retreat(VoyageSession s) {
+		for (Actor man : List.copyOf(s.actors())) {
+			if (man.side != Actor.Side.ENEMY || man.key.equals("stroud") || man.down()) {
+				continue;
+			}
+
+			Fights.calm(man);
+			man.brain = null;
+			man.side = Actor.Side.NEUTRAL;
+			man.safe = true;
+			man.stop();
+			man.act("");
+			String in = man.z < 112.0 ? "fort.mess" : "fort.power";
+			s.walk(man, Where.of(in), 2.6, () -> s.dismiss(man.key));
+		}
+	}
+
+	/** Beaten, on one knee, the hammer beside him: there where he fell. (Only whoever comes back later finds him in the middle.) */
 	public static void kneels(VoyageSession s) {
-		Actor actor = s.cast("stroud", Where.of("fort.yard.middle").facing(s.pos().x < 408.0 ? 90.0F : -90.0F));
+		Actor actor = s.actor("stroud");
+
+		if (actor == null || s.restored()) {
+			actor = s.cast("stroud", Where.of("fort.yard.middle").facing(s.pos().x < 408.0 ? 90.0F : -90.0F));
+		}
+
 		// (No enemy any more: one can speak to him.)
 		actor.brain = null;
 		actor.side = Actor.Side.NEUTRAL;
@@ -162,7 +242,12 @@ public final class Yard {
 	public static void gate(VoyageSession s) {
 		alarm(s);
 		behindGlass(s);
-		s.cast("elin", Where.map(392.2, 106.0, 111.2, -90.0F));
+
+		// (She comes out of the guardroom, where she was sent.)
+		if (s.actor("elin") == null || s.restored()) {
+			s.cast("elin", s.restored() ? Where.map(392.2, 106.0, 111.2, -90.0F) : Where.of("fort.guardroom"));
+		}
+
 		Companions.follow(s, "elin");
 		Companions.fights(s, "elin", false);
 		kneels(s);
@@ -175,6 +260,11 @@ public final class Yard {
 		}
 
 		s.spot("m4.lever", Where.of("fort.switch.gate").at().add(0.0, 1.0, 0.6)).hold(36).radius(1.0F);
+	}
+
+	/** Where the marker is at the gate: nowhere while there are two ways (each has its own mark), then up to the lever. */
+	public static @Nullable Vec3 where(VoyageSession s) {
+		return s.has("tmp.up") ? Route.to(s, Where.of("fort.switch.gate").at()) : null;
 	}
 
 	/** Upstairs, where he is, or on the stair there. */
@@ -208,6 +298,10 @@ public final class Yard {
 			Companions.stay(s, "elin", Where.map(389.9, 106.0, 111.0, 0.0F));
 			s.bark("elin", "m4.gate.wait.1");
 			s.after(70, () -> s.bark("elin", "m4.gate.wait.2"));
+		}
+
+		if (!s.has("tmp.up") && age == 640) {
+			s.radio("kestrel", "m4.help.gate");
 		}
 
 		if (s.has("tmp.up")) {

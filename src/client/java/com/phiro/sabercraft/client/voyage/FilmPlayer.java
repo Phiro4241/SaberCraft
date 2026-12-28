@@ -351,6 +351,28 @@ public final class FilmPlayer {
 		return film != null ? 0.0F : Mth.clamp((afterglow - partial) / AFTERGLOW, 0.0F, 1.0F);
 	}
 
+	/** For the tests: which shot of a film is seen just now, -1: none. */
+	public static int shotForTest() {
+		return film == null || !running ? -1 : film.shotAt(time(0.0F));
+	}
+
+	/** For the tests: how black a film, or the way into it and out of it, makes the picture (0 to 1). */
+	public static float blackForTest() {
+		if (film == null) {
+			return Mth.clamp(afterglow / (float) AFTERGLOW, 0.0F, 1.0F);
+		}
+
+		if (!running || skipped) {
+			return skipped || dark ? 1.0F : Mth.clamp(1.0F - (float) dip / dipLength, 0.0F, 1.0F);
+		}
+
+		float t = time(0.0F);
+		Film.Shot shot = film.shots().get(film.shotAt(t));
+		float cover = shot.black ? 1.0F : Math.max(1.0F - t / 8.0F, 1.0F - (film.length() - t) / 8.0F);
+		cover = shot.fadeIn > 0 ? Math.max(cover, 1.0F - (t - shot.from) / shot.fadeIn) : cover;
+		return Mth.clamp(shot.fadeOut > 0 ? Math.max(cover, 1.0F - (shot.to - t) / shot.fadeOut) : cover, 0.0F, 1.0F);
+	}
+
 	public static boolean isScreen(@Nullable Screen screen) {
 		return screen instanceof FilmScreen;
 	}

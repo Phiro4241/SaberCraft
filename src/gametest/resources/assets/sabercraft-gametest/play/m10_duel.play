@@ -18,3 +18,4 @@ win 240 at:m10.edge
 tally
 until at:m10.edge 60
 wait 30; shot mAh_6
+jumps

@@ -89,8 +89,7 @@ public final class Films4 {
 				.stand(s -> Yard.STAIR)
 				.music("none")
 				.at(0, s -> {
-					s.cast("elin", Yard.STAIR.step(-0.9, 0.0, 0.1));
-					Yard.behindGlass(s);
+					Yard.empty(s);
 					s.showNow("fort.alarm", false);
 					s.showNow("fort.gate.half", false);
 				})
