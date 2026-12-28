@@ -20,8 +20,8 @@ public final class SaltFlatsProps {
 		}
 
 		// What salt does.
-		PropType.declare("flats_slabs");
-		PropType.declare("flats_crystals", -0.35, 0.0, -0.35, 0.35, 0.8, 0.35);
+		PropType.declare("flats_slabs", -1.3, 0, -0.35, 1.3, 0.6, 0.35);
+		PropType.declare("flats_crystals", -0.5, 0, -0.45, 0.5, 0.4, 0.45, -0.2, 0.4, -0.2, 0.2, 1.1, 0.15);
 		PropType.declare("flats_drip");
 		// What people left or work with.
 		PropType.declare("flats_float", -0.25, 0.0, -0.25, 0.25, 1.0, 0.25);
@@ -31,7 +31,10 @@ public final class SaltFlatsProps {
 		PropType.declare("flats_sluice", -0.62, 0.0, -0.08, 0.62, 1.2, 0.08);
 		PropType.declare("flats_heap", -0.6, 0.0, -0.6, 0.6, 0.45, 0.6, -0.3, 0.45, -0.3, 0.3, 0.8, 0.3);
 		PropType.declare("flats_sledge", -0.5, 0.0, -1.0, 0.5, 0.55, 0.95);
-		PropType.declare("flats_figure", -0.4, 0.0, -0.35, 0.4, 1.9, 0.35);
+		PropType.declare("flats_figure", -0.45, 0, -0.45, 0.45, 1.3, 0.45, -0.3, 1.3, -0.25, 0.3, 1.9, 0.25)
+				.form(6, 3, -0.4, 0, -0.3, 0.3, 0.55, 0.3, -0.3, 0.6, -0.2, 0.4, 1.3, 0.3)
+				.form(6, 4, -0.5, 0, -0.4, 0.45, 1.45, 0.4)
+				.form(6, 5, -0.4, 0, -0.3, 0.3, 1, 0.3);
 		PropType.declare("flats_oar", -0.1, 0.0, -0.1, 0.1, 1.9, 0.1);
 	}
 }

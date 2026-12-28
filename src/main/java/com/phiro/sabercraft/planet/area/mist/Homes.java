@@ -53,11 +53,11 @@ final class Homes {
 		c.prop("candles", 556.0, y + 0.76, 428.7, 0, 1);
 		c.prop("bed_box", 554.7, y, 432.2, 180, 5);
 		c.mark("mist.bo.bed", 554.6, y + 0.65, 432.1, 90);
-		c.prop("chest", 557.4, y, 432.3, 180, 2);
+		c.prop("chest", 556.3, y, 432.3, 180, 2);
 		c.prop("oars", 560.4, y, 432.5, 180, 1);
-		c.prop("accordion", 557.4, y + 0.88, 432.3, 170, 1);
+		c.prop("accordion", 556.3, y + 0.88, 432.3, 170, 1);
 		MistKit.against(c, "chest_drawers", 560, y, 430, Direction.WEST, 2);
-		c.prop("ship_model", 560.3, y + 0.97, 430.5, 90, 1);
+		c.prop("ship_model", 560.68, y + 0.96, 430.5, 90, 1);
 		c.prop("photos", 560.5, y + 1.7, 426.4, 90, 2);
 		MistKit.against(c, "chair_arm", 560, y, 428, Direction.WEST, 1);
 		c.mark("mist.bo.chair.seat", 559.9, y, 428.5, 90);
@@ -242,7 +242,7 @@ final class Homes {
 		MistKit.lamp(c, "wall", 551.9, y + 1.6, 380.5, 0, MistKit.BLUE);
 		c.mark("mist.house2.door", 543.5, y, 381.0, 0);
 		c.mark("mist.house2.door.2", 550.5, y, 381.0, 0);
-		c.mark("mist.house2.in", 543.7, y, 377.5, 180);
+		c.mark("mist.house2.in", 543.4, y, 377.5, 180);
 		c.zone("in.mist.house2", 541, y - 1, 369, 553, top + 3, 380, true);
 	}
 
@@ -355,7 +355,6 @@ final class Homes {
 		c.prop("lamp_table", 577.9, y + 0.76, 427.8, 0, 0);
 		Building.light(c, 577.5, y + 1.4, 427.5, 12);
 		c.prop("books_stack", 575.6, y, 425.4, 0, 1);
-		c.prop("shelf_books", 575.4, y + 1.4, 429.5, -135, 2);
 		c.prop("rug_round", 577.5, y, 427.5, 0, 0);
 		c.prop("mist_nights", 576.3, y, 424.3, -25, 4);
 		c.prop("cupboard", 576.4, y, 430.6, 205, 1);
@@ -403,12 +402,12 @@ final class Homes {
 		c.prop("stove_small_off", 520.0, y, 425.4, 0, 0);
 		c.prop("cradle", 519.6, y, 427.2, 20, 1);
 		c.prop("tide_mark", 520.5, y + 0.4, 429.4, 90, 1);
-		c.prop("oq_boots", 515.4, y, 425.6, -90, 1);
+		c.prop("oq_boots", 515.4, y, 426.8, -90, 1);
 		c.prop("photos", 515.5, y + 1.2, 430.4, -90, 6);
 		MistKit.climb(c, "ladder_wood_2", 515, y, 425, Direction.SOUTH, top - 1);
 		c.prop("crate_small", 519.4, top, 427.4, 10, 1);
 		c.prop("nest", 518.6, top, 429.5, 0, 1);
-		c.prop("lantern_hung_off", 512.6, y + 2.2, 427.4, 0, 0);
+		c.prop("lantern_off", 512.9, y, 427.4, 0, 0);
 		// Outside things rot where they were put down; but somebody still brings a light to the door.
 		Building.window(c, Window.BOARDED, 514, y + 1, 429, Direction.WEST, s, 5);
 		c.prop("boat_row_broken", 511.4, y, 422.4, 78, 1);

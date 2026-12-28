@@ -143,8 +143,8 @@ final class HarbourGoods {
 		for (int i = 0; i < 5; i++) {
 			double a = k.r(20 + i, 0, 6.28);
 			double r = k.r(30 + i, 0.15, 0.42);
-			double h = k.kind(3) == 0 ? 0.52 * (1 - r) + 0.05 : k.kind(3) == 1 ? 0.12 + 0.1 * k.r(i) : 0.6 - r * 0.25;
-			k.mat(CommonTiles.PAINT, floatColour(k, 40 + i)).ball(Math.cos(a) * r + (k.kind(3) == 1 ? 0.25 : 0), h, Math.sin(a) * r * 0.8 + (k.kind(3) == 1 ? 0.35 : 0), 0.085, 7, 5);
+			double h = k.kind(3) == 0 ? 0.52 * (1 - r) + 0.05 : k.kind(3) == 1 ? 0.08 + 0.2 * Math.max(0, 1 - r / 0.4) : 0.6 - r * 0.25;
+			k.mat(CommonTiles.PAINT, floatColour(k, 40 + i)).ball(Math.cos(a) * r + (k.kind(3) == 1 ? 0.25 : 0), h, Math.sin(a) * r * 0.8 + (k.kind(3) == 1 ? 0.3 : 0), 0.085, 7, 5);
 		}
 
 		k.mat(CommonTiles.ROPE).soft(0.02, 4, 0.5, 0.2, 0.3, 0.75, 0.04, 0.4, 0.9, 0.02, 0.15, 0.75, 0.02, -0.15, 0.95, 0.02, -0.4);

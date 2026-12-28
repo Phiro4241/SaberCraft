@@ -112,7 +112,7 @@ final class HomeThings {
 
 		for (int i = 0; i < n; i++) {
 			double a = i * 6.283 / n + k.r(1) * 3;
-			double d = kind == 1 ? 0.75 : 0.3;
+			double d = kind == 1 ? 0.66 : 0.3;
 			int g = i;
 			boolean round = k.r(i + 30) < 0.4;
 			k.mat(round ? HomeTiles.CUSHION : HomeModels.print(k, i + 3), HomeModels.cloth(k, i + 10)).scale(0.7).at(Math.cos(a) * d, 0, Math.sin(a) * d, k.r(i + 20, 0, 90), 0, kind == 0 && i == 2 ? 12 : 0);
@@ -211,7 +211,7 @@ final class HomeThings {
 			k.mat(HomeTiles.PHOTOS).at(-0.02, 0.335, 0.1, -20).onTop(-0.07, -0.09, 0.07, 0.09, 0, 0.5, 0, 1, 0.5).end();
 			CommonModels.bottle(k.at(0.05, 0.35, -0.15, 0, 0, 90), 0, 0, 0, 0.045, 0.25, 0xFF6A9080);
 			k.end();
-			k.mat(HomeTiles.DRAWINGS).at(0, 0.6, -0.36, 0, -12, 0).quarter(k.kind(4), -0.1, 0, 0.1, 0.2, 0).end();
+			k.mat(HomeTiles.DRAWINGS).at(0, 0.4, -0.25, 0, -12, 0).quarter(k.kind(4), -0.1, 0.16, 0.1, 0.36, -0.142).end();
 		}
 	}
 
@@ -304,7 +304,7 @@ final class HomeThings {
 			k.mat(CommonTiles.STEEL, 0xFFE8C070).at(0, 0, -0.5, 0, 90, 0).lathe(16, 0.24, 0, 0.26, 0.03, 0.24, 0.06, 0.21, 0.05).mat(HomeTiles.CLOCK_FACE).disc(0, 0.048, 0, 0.225, 16, true).end();
 		} else {
 			int c = HomeModels.wood(k, 1);
-			k.mat(CommonTiles.BOARD_BROWN, c).bev(-0.2, -0.22, -0.5, 0.2, 0.22, -0.36, 0.015).surface(6, 1, (a, b) -> Kit.p(-0.24 + 0.48 * a, b < 0.5 ? 0.22 + 0.14 * Math.sin(Math.PI * a) : 0.2, -0.355));
+			k.mat(CommonTiles.BOARD_BROWN, c).bev(-0.2, -0.22, -0.5, 0.2, 0.22, -0.36, 0.015, Kit.ALL).surface(6, 1, (a, b) -> Kit.p(-0.24 + 0.48 * a, b < 0.5 ? 0.22 + 0.14 * Math.sin(Math.PI * a) : 0.2, -0.355));
 			k.mat(HomeTiles.CLOCK_FACE).at(0, 0, -0.355, 0, 90, 0).disc(0, 0, 0, 0.17, 14, true).end();
 			// Weights and pendulum.
 			k.mat(CommonTiles.STEEL, 0xFFE8C070).bar(0, -0.22, -0.42, 0.05, -0.62, -0.42, 0.006, 0.006, 4).at(0.055, -0.66, -0.42, 0, 90, 0).lathe(10, 0.055, -0.008, 0.055, 0.008, 0, 0.012).end();
@@ -359,7 +359,14 @@ final class HomeThings {
 	}
 
 	/** Five small photographs in frames of all kinds, about 1.1 wide. */
+	/** Photos in frames on a wall; from variant 16 on a single one that stands on the floor and leans back. */
 	private static void photos(Kit k) {
+		if (k.v >= 4096) {
+			k.at(0, 0.17, 0.06, 0, -12, 0).mat(HomeTiles.PHOTOS).quarter(k.v & 3, -0.12, -0.138, 0.12, 0.138, 0.008);
+			k.mat(CommonTiles.BOARD_BROWN, HomeModels.wood(k, 20)).bev(-0.145, -0.163, -0.02, 0.145, 0.163, 0.007, 0.007, Kit.ALL).end();
+			return;
+		}
+
 		double[] x = {-0.42, -0.1, 0.24, 0.46, -0.3};
 		double[] y = {0.55, 0.62, 0.5, 0.82, 0.2};
 
@@ -378,8 +385,15 @@ final class HomeThings {
 	private static void coatRack(Kit k) {
 		k.mat(CommonTiles.BOARD_BROWN, HomeModels.wood(k, 1)).bev(-0.6, 1.58, -0.5, 0.6, 1.72, -0.465, 0.01, Kit.ALL).box(-0.62, 1.82, -0.5, 0.62, 1.85, -0.26);
 
+		// (Away from the walls it stands on two posts.)
+		boolean wall = k.reaches(0, 1.65, -0.45, 0, 0, -1, 0.3);
+
 		for (int s = -1; s <= 1; s += 2) {
 			k.beam(s * 0.5, 1.72, -0.48, s * 0.5, 1.82, -0.32, 0.02, 0.02);
+
+			if (!wall) {
+				k.beam(s * 0.56, -0.02, -0.48, s * 0.56, 1.84, -0.48, 0.05, 0.05).beam(s * 0.56, 0.03, -0.74, s * 0.56, 0.03, -0.2, 0.05, 0.05);
+			}
 		}
 
 		for (int i = 0; i < 4; i++) {
@@ -463,8 +477,8 @@ final class HomeThings {
 			}
 		}
 
-		k.mat(CommonTiles.CANVAS, 0xFFF0E4C0).at(0.62, 0.95, -0.44, 0, 0, -6).onSouth(-0.12, -0.14, 0.12, 0.14, 0, 0, 0, 0.3, 0.3).mat(CommonTiles.SCRIPT, 0xFF4A4440).onSouth(-0.1, -0.12, 0.1, 0.12, 0.002, 0, 0.3, 0.8, 1).end();
-		k.mat(CommonTiles.CANVAS, 0xFFE8F0E0).at(-0.6, 0.62, -0.44, 0, 0, 5).onSouth(-0.1, -0.1, 0.1, 0.1, 0, 0, 0, 0.3, 0.3).mat(CommonTiles.SCRIPT, 0xFF8C3A30).onSouth(-0.08, -0.08, 0.08, 0.08, 0.002, 0.2, 0, 0.9, 0.7).end();
+		k.mat(CommonTiles.CANVAS, 0xFFF0E4C0).at(0.62, 0.95, -0.458, 0, 0, -6).onSouth(-0.12, -0.14, 0.12, 0.14, 0, 0, 0, 0.3, 0.3).mat(CommonTiles.SCRIPT, 0xFF4A4440).onSouth(-0.1, -0.12, 0.1, 0.12, 0.002, 0, 0.3, 0.8, 1).end();
+		k.mat(CommonTiles.CANVAS, 0xFFE8F0E0).at(-0.6, 0.62, -0.458, 0, 0, 5).onSouth(-0.1, -0.1, 0.1, 0.1, 0, 0, 0, 0.3, 0.3).mat(CommonTiles.SCRIPT, 0xFF8C3A30).onSouth(-0.08, -0.08, 0.08, 0.08, 0.002, 0.2, 0, 0.9, 0.7).end();
 	}
 
 	// --- Lamps ---------------------------------------------------------------------------------------------------
@@ -479,6 +493,7 @@ final class HomeThings {
 			boolean cloth = k.kind(3) == 1;
 			k.mat(HomeTiles.CROCKERY, HomeKitchen.glaze(k.v)).scale(0.5).lathe(10, 0.07, 0, 0.075, 0.015, 0.06, 0.03, 0.095, 0.1, 0.085, 0.16, 0.03, 0.21, 0.025, 0.24);
 			int c = HomeModels.cloth(k, 4);
+			k.mat(CommonTiles.STEEL, 0xFFE8C070).bar(0, 0.22, 0, 0, 0.42, 0, 0.006, 0.006, 4);
 			shade(k, 0.24, 0.43, 0.16, 0.1, cloth ? HomeTiles.FABRIC_WAVE : CommonTiles.CANVAS, c, lit);
 			glow(k, 0.29, 0.028, lit);
 		}
@@ -511,7 +526,8 @@ final class HomeThings {
 		if (kind == 0) {
 			k.mat(CommonTiles.BOARD_BROWN, HomeModels.wood(k, 1)).lathe(12, 0.2, 0, 0.21, 0.03, 0.1, 0.06, 0.05, 0.1).staves(8, 0.05, 0.1, 0.03, 0.2, 0.024, 0.7, 0.045, 0.75, 0.024, 0.8, 0.022, 1.35);
 			shade(k, 1.28, 1.6, 0.29, 0.16, HomeTiles.FABRIC_FLOWER, HomeModels.cloth(k, 2), lit);
-			glow(k, 1.4, 0.04, lit);
+			k.mat(CommonTiles.IRON).bar(0, 1.34, 0, 0, 1.6, 0, 0.012, 0.012, 5).bar(0, 1.4, 0, 0.1, 1.38, 0.05, 0.006, 0.006, 4);
+			glow(k, 1.44, 0.04, lit);
 			k.mat(CommonTiles.ROPE, 0xFFF0D090).bar(0.1, 1.38, 0.05, 0.1, 1.12, 0.05, 0.004, 0.004, 3).ball(0.1, 1.11, 0.05, 0.014, 5, 4);
 		} else if (kind == 1) {
 			k.mat(CommonTiles.IRON);
@@ -538,7 +554,14 @@ final class HomeThings {
 
 	/** A brass ship's lamp on three chains from the ceiling: the origin's block is the one under the ceiling; its light 0.05 over the origin. */
 	private static void lampOil(Kit k, boolean lit) {
-		k.mat(CommonTiles.IRON).lathe(8, 0, 0.94, 0.02, 0.94, 0.07, 0.97, 0.06, 1.0);
+		double up = k.over(0, 0);
+
+		if (up == 0.0) {
+			k.mat(CommonTiles.IRON).lathe(8, 0, 0.94, 0.02, 0.94, 0.07, 0.97, 0.06, 1.0);
+		} else {
+			// (On a chain from a high ceiling.)
+			k.mat(CommonTiles.IRON).lathe(8, 0, 0.94 + up, 0.02, 0.94 + up, 0.07, 0.97 + up, 0.06, 1.0 + up).chain(0, 0.97 + up, 0, up + 0.05, 0.045);
+		}
 
 		for (int i = 0; i < 3; i++) {
 			double a = Math.toRadians(i * 120 + 90);
@@ -546,6 +569,13 @@ final class HomeThings {
 		}
 
 		k.hoop(0, 0.3, 0, 0.175, 0.012, 12, 4, 1);
+
+		// Three arms from the ring down to the bowl.
+		for (int i = 0; i < 3; i++) {
+			double a = Math.toRadians(i * 120 + 90);
+			k.bar(Math.cos(a) * 0.17, 0.3, Math.sin(a) * 0.17, Math.cos(a) * 0.105, -0.06, Math.sin(a) * 0.105, 0.007, 0.007, 4);
+		}
+
 		k.mat(CommonTiles.STEEL, 0xFFE8C070).lathe(12, 0, -0.17, 0.05, -0.16, 0.1, -0.1, 0.11, -0.04, 0.05, 0.0, 0.05, 0.03);
 		// Shade above and glass.
 		k.mat(k.kind(2) == 0 ? HomeTiles.ENAMEL : HomeTiles.COPPER, k.kind(2) == 0 ? k.pick(1, 0xFF7CA090, 0xFFF0ECE0, 0xFFB85848) : 0xFFFFFFFF).both(true).lathe(14, 0.25, 0.17, 0.19, 0.27, 0.06, 0.36, 0.05, 0.4).both(false);
@@ -888,7 +918,7 @@ final class HomeThings {
 			k.beam(s * 0.6, 0.02, -0.25, s * 0.6, 0.7, 0.05, 0.03, 0.03).beam(s * 0.6, 0.02, 0.25, s * 0.6, 0.7, -0.05, 0.03, 0.03).beam(s * 0.6, 0.02, -0.28, s * 0.6, 0.02, 0.28, 0.03, 0.04);
 		}
 
-		k.bar(-0.6, 0.35, 0, 0.6, 0.35, 0, 0.012, 0.012, 5).box(-0.2, 0.1, -0.12, 0.2, 0.12, 0.14).hoop(0.38, 0.4, -0.05, 0.2, 0.012, 14, 4, 2);
+		k.bar(-0.6, 0.35, 0, 0.6, 0.35, 0, 0.012, 0.012, 5).box(-0.2, 0.1, -0.12, 0.2, 0.12, 0.14).box(-0.62, 0.085, -0.23, -0.58, 0.105, 0.23).box(0.58, 0.085, -0.23, 0.62, 0.105, 0.23).bar(-0.61, 0.1, 0, 0.61, 0.1, 0, 0.01, 0.01, 5).hoop(0.38, 0.4, -0.05, 0.2, 0.012, 14, 4, 2);
 		k.mat(HomeTiles.TABLE_TOP, c).bev(-0.75, 0.7, -0.35, 0.75, 0.76, 0.35, 0.012, Kit.ALL);
 		// The machine.
 		k.at(0.2, 0.76, -0.05, 180).mat(CommonTiles.PAINT, 0xFF2C3034).bev(-0.22, 0, -0.09, 0.22, 0.03, 0.09, 0.008).bev(0.1, 0.03, -0.05, 0.19, 0.27, 0.05, 0.02).bev(-0.19, 0.2, -0.04, 0.19, 0.29, 0.04, 0.02, Kit.ALL).box(-0.17, 0.09, -0.025, -0.11, 0.2, 0.025);

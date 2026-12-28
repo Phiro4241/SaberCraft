@@ -71,7 +71,8 @@ final class MistwharfModels {
 		k.mat(CommonTiles.BOARD_GREY);
 
 		for (int i = 0; i < posts; i++) {
-			k.bar(px[i], -0.5, z, px[i] + k.r(i + 12, -0.03, 0.03), top[i], z + k.r(i + 14, -0.03, 0.02), 0.062, 0.05, 6);
+			// (Its foot is at the edge of the deck.)
+			k.bar(px[i], -0.5, z - 0.04, px[i] + k.r(i + 12, -0.03, 0.03), top[i], z + k.r(i + 14, -0.03, 0.02), 0.066, 0.05, 6);
 			k.mat(CommonTiles.ROPE).hoop(px[i], top[i] - 0.1, z, 0.062, 0.016, 7, 4, 1).mat(CommonTiles.BOARD_GREY);
 		}
 
@@ -106,12 +107,12 @@ final class MistwharfModels {
 			switch (k.pick(31, 0, 1, 2, 3, 4, 4, 4)) {
 				case 0 -> {
 					k.mat(HarbourTiles.GLASS_PORT, Kit.mix(LAMPS[k.pick(32, 0, 1, 2, 3, 4)], 0xFFFFFFFF, 0.45)).ball(x, 0.62, z + 0.12, 0.14, 9, 6);
-					k.mat(CommonTiles.ROPE).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 0).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 2).bar(x, 0.76, z + 0.1, x, 0.98, z, 0.012, 0.012, 3);
+					k.mat(CommonTiles.ROPE).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 0).hoop(x, 0.62, z + 0.12, 0.142, 0.011, 9, 3, 2).bar(x, 0.66, z, x, 1.02, z, 0.012, 0.012, 3);
 				}
-				case 1 -> k.mat(CommonTiles.CANVAS, k.pick(33, Kit.CLOTHS)).both(true).surface(3, 4, (s, t) -> Kit.p(x - 0.3 + 0.6 * s, t < 0.4 ? 0.7 + 0.34 * t / 0.4 : 1.04 - 0.55 * (t - 0.4) / 0.6, z + (t < 0.4 ? 0.09 : -0.08) + 0.025 * Math.sin(s * 9 + t * 2)))
+				case 1 -> k.mat(CommonTiles.CANVAS, k.pick(33, Kit.CLOTHS)).both(true).surface(3, 4, (s, t) -> Kit.p(x - 0.3 + 0.6 * s, t < 0.4 ? 0.7 + 0.32 * t / 0.4 : 1.02 - 0.53 * (t - 0.4) / 0.6, z + (t < 0.4 ? 0.065 - 0.05 * t : -0.05) + 0.015 * Math.sin(s * 9 + t * 2)))
 						.both(false);
-				case 2 -> k.mat(CommonTiles.ROPE_COIL).both(true).at(x, 0.72, z + 0.08, 0, 6, 0).onSouth(-0.24, -0.24, 0.24, 0.24, 0, 0, 0, 1, 1).end().both(false);
-				case 3 -> k.mat(CommonTiles.PAINT, k.pick(34, Kit.PAINTS)).latheAt(x, 0.42, z + 0.16, 8, 0.0, 0, 0.09, 0, 0.12, 0.24, 0.1, 0.24, 0.09, 0.05).mat(CommonTiles.IRON).bow(x - 0.11, 0.66, z + 0.16, x + 0.11, 0.66, z + 0.16, 0, 0.28, 0, 0.01, 6, 3);
+				case 2 -> k.mat(CommonTiles.ROPE_COIL).both(true).at(x, 0.77, z + 0.03, 0, 4, 0).onSouth(-0.24, -0.24, 0.24, 0.24, 0, 0, 0, 1, 1).end().both(false);
+				case 3 -> k.mat(CommonTiles.PAINT, k.pick(34, Kit.PAINTS)).latheAt(x, 0.42, z + 0.16, 8, 0.0, 0, 0.09, 0, 0.12, 0.24, 0.1, 0.24, 0.09, 0.05).mat(CommonTiles.IRON).bow(x - 0.11, 0.66, z + 0.16, x + 0.11, 0.66, z + 0.16, 0, 0.28, -0.14, 0.01, 6, 3);
 				default -> {
 				}
 			}
@@ -209,7 +210,7 @@ final class MistwharfModels {
 
 		k.lit();
 		k.mat(CommonTiles.IRON, 0xFF8A8078).lathe(8, 0, (shape == 1 ? -0.9 : shape == 0 ? -0.82 : -0.76) * s, 0.15 * s, (shape == 1 ? -0.88 : shape == 0 ? -0.8 : -0.74) * s, 0.16 * s, (shape == 1 ? -0.84 : shape == 0 ? -0.76 : -0.7) * s);
-		k.mat(CommonTiles.ROPE, Kit.shade(c, 0.8)).bar(0, -0.8 * s, 0, 0.01, -1.1 * s, 0.01, 0.012, 0.035 * s, 4);
+		k.mat(CommonTiles.ROPE, Kit.shade(c, 0.8)).bar(0, -0.73 * s, 0, 0.01, -1.1 * s, 0.01, 0.012, 0.035 * s, 4);
 		int glow = c & 0xFFFFFF;
 
 		for (int i = 0; i < 2; i++) {
@@ -223,7 +224,7 @@ final class MistwharfModels {
 	}
 
 	private static void lampHung(Kit k) {
-		k.mat(CommonTiles.ROPE).bar(0, 0.95, 0, 0, 0.62, 0, 0.014, 0.014, 3);
+		k.mat(CommonTiles.ROPE).bar(0, 1.0 + k.over(0, 0), 0, 0, 0.62, 0, 0.014, 0.014, 3);
 		k.at(0, 0.66, 0);
 		skin(k, 1.0, k.v & 7, shape(k));
 		k.end();
@@ -259,7 +260,20 @@ final class MistwharfModels {
 	/** Over a deck's edge: an arm, a long rope, the lantern down where the fog stands at night (variant >> 3: the rope, in quarter blocks). */
 	private static void lampDeep(Kit k) {
 		double drop = (k.v >> 3) / 4.0;
-		k.mat(CommonTiles.WOOD_GREY).bar(0, 0.3, -0.75, 0.0, 0.62, 0.06, 0.05, 0.035, 6).bar(0, -0.25, -0.5, 0, 0.44, -0.3, 0.03, 0.03, 5);
+		// (Where no post stands behind it, the arm comes up from the edge of the deck.)
+		double back = k.reach(0, -0.25, -0.48, 0, 0, -1, 1.3);
+		k.mat(CommonTiles.WOOD_GREY);
+
+		double upper = back > 0.05 ? 0.0 : k.reach(0, 0.25, -0.48, 0, 0, -1, 1.6);
+
+		if (back > 0.05) {
+			k.bar(0, -0.3, -0.46 - back, 0, 0.62, 0.06, 0.05, 0.035, 6).box(-0.08, -0.45, -0.49 - back, 0.08, -0.12, -0.42 - back);
+		} else if (upper > 0.05) {
+			k.bar(0, 0.22, -0.46 - upper, 0, 0.62, 0.06, 0.05, 0.035, 6).box(-0.08, 0.06, -0.49 - upper, 0.08, 0.4, -0.42 - upper);
+		} else {
+			k.bar(0, 0.3, -0.75, 0, 0.62, 0.06, 0.05, 0.035, 6).bar(0, -0.25, -0.5 - back, 0, 0.44, -0.3, 0.03, 0.03, 5);
+		}
+
 		k.mat(CommonTiles.ROPE).bar(0, 0.6, 0, 0, -drop, 0, 0.018, 0.018, 4).hoop(0, 0.58, 0.0, 0.05, 0.016, 7, 4, 0);
 		k.at(0, -drop + 0.04, 0);
 		skin(k, 1.25, k.v & 7, (int) (drop * 4) % 3);
@@ -303,8 +317,9 @@ final class MistwharfModels {
 		for (int i = 0; i < 26; i++) {
 			double a = k.r(40 + i, 0.05, 0.95);
 			double b = k.r(80 + i, 0.05, 0.98);
-			double y = 7.7 + (0.6 - 7.7) * b;
-			double z = belly * Math.sin(Math.PI * a) * Math.sin(Math.PI * b) + (k.r(120 + i) < 0.5 ? 0.06 : -0.06);
+			double top = 7.86 - 0.3 * 4 * a * (1 - a);
+			double y = top + (0.64 - 0.12 * 4 * a * (1 - a) - top) * b;
+			double z = belly * Math.sin(Math.PI * a) * Math.sin(Math.PI * b) + 0.05 * Math.sin(a * 17 + b * 5) + (k.r(120 + i) < 0.5 ? 0.012 : -0.012);
 			k.ball(-w + 2 * w * a, y, z, 0.022, 4, 3);
 		}
 
@@ -372,7 +387,7 @@ final class MistwharfModels {
 		Boats.fogboat(k.b, 0.0F, afloat, 2, k.v * 0.7F, k.v * 5.0F % 11.0F - 5.0F, BOATS[k.v & 7]);
 		k.lit();
 		// The slings and the two falls up to the davits.
-		double up = afloat ? 4.75 : 3.4;
+		double up = afloat ? 4.5 : 3.7;
 
 		for (int s = -1; s <= 1; s += 2) {
 			double z = s * 2.3;
@@ -397,8 +412,8 @@ final class MistwharfModels {
 		k.mat(CommonTiles.IRON).bar(0, 1.9, 0, 0, 3.0, 1.1, 0.03, 0.03, 5).hoop(0, 2.98, 2.3, 0.1, 0.03, 9, 4, 0);
 		k.mat(CommonTiles.WOOD_BROWN).at(0, 2.86, 2.3).box(-0.07, -0.1, -0.09, 0.07, 0.12, 0.09).end();
 		// The winch at hand's height, its rope up to the block.
-		k.mat(HarbourTiles.WIRE_DRUM).at(0, 0.95, 0.16, 90).lathe(8, 0.0, -0.16, 0.1, -0.16, 0.1, 0.16, 0, 0.16).end();
-		k.mat(CommonTiles.IRON).box(-0.2, 0.75, 0.05, -0.16, 1.15, 0.28).box(0.16, 0.75, 0.05, 0.2, 1.15, 0.28).bar(0.2, 0.95, 0.16, 0.34, 0.95, 0.16, 0.02, 0.02, 5).bar(0.34, 0.95, 0.16, 0.34, 1.2, 0.2, 0.02, 0.02, 5);
+		k.mat(HarbourTiles.WIRE_DRUM).at(0, 0.95, 0.16, 0, 0, 90).lathe(8, 0.0, -0.17, 0.1, -0.17, 0.1, 0.17, 0, 0.17).end();
+		k.mat(CommonTiles.IRON).box(-0.2, 0.8, 0.05, 0.2, 0.84, 0.09).box(-0.2, 1.06, 0.05, 0.2, 1.1, 0.09).box(-0.2, 0.75, 0.05, -0.16, 1.15, 0.28).box(0.16, 0.75, 0.05, 0.2, 1.15, 0.28).bar(0.2, 0.95, 0.16, 0.34, 0.95, 0.16, 0.02, 0.02, 5).bar(0.34, 0.95, 0.16, 0.34, 1.2, 0.2, 0.02, 0.02, 5);
 		k.mat(CommonTiles.ROPE).tube(0.022, 4, false, 0, 1.05, 0.18, 0, 2.6, 0.55, 0, 3.12, 1.4, 0, 2.95, 2.25);
 	}
 
@@ -451,7 +466,7 @@ final class MistwharfModels {
 
 	/** The lantern tree: two old wheels on a mast, from them the lanterns of all families, no two hung alike; a bench round its foot. */
 	private static void lanternTree(Kit k) {
-		k.mat(UpperTiles.RIB).bar(0, 0, 0, 0.03, 5.9, 0.02, 0.17, 0.1, 9);
+		k.mat(UpperTiles.RIB).bar(0, 0, 0, 0.03, 5.9, 0.02, 0.17, 0.1, 9).bar(0.03, 5.85, 0.02, 0.03, 6.1, 0, 0.02, 0.016, 5);
 		k.mat(CommonTiles.ROPE);
 
 		for (int i = 0; i < 5; i++) {
@@ -563,6 +578,7 @@ final class MistwharfModels {
 
 		k.box(-1.89, 0.95, -1.85, -1.81, 1.04, 1.85).box(-1.88, 0.45, -1.85, -1.82, 0.53, 1.85);
 		k.mat(HarbourTiles.BRONZE).at(-1.7, 0.92, -1.6).lathe(9, 0.12, -0.24, 0.09, -0.16, 0.07, -0.04, 0, 0).end();
+		k.mat(CommonTiles.IRON).bar(-1.7, 0.9, -1.6, -1.7, 1.0, -1.84, 0.016, 0.016, 5);
 	}
 
 	/** The four falls from the lift's corners up to the wheel in its roof. */
@@ -630,7 +646,7 @@ final class MistwharfModels {
 
 	/** The great lantern over the stern. */
 	private static void sternLamp(Kit k) {
-		k.mat(CommonTiles.IRON, 0xFFB8A888).tube(0.06, 6, false, 0, 0, -0.5, 0, 0.9, -0.42, 0, 1.3, 0).lathe(8, 0.3, 1.3, 0.34, 1.36, 0.1, 1.42);
+		k.mat(CommonTiles.IRON, 0xFFB8A888).tube(0.06, 6, false, 0, 0, -0.5, 0, 0.9, -0.42, 0, 1.3, 0).lathe(8, 0.03, 1.28, 0.3, 1.3, 0.34, 1.36, 0.1, 1.42);
 		k.mat(CommonTiles.LAMP_WARM).bright().lathe(8, 0.24, 1.42, 0.38, 2.2, 0.3, 2.3).lit();
 		k.mat(HarbourTiles.BRONZE);
 

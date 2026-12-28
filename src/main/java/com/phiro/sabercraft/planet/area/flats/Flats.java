@@ -42,7 +42,7 @@ public final class Flats {
 		}
 
 		c.mark("crabs.f1", 306.5, c.ground(306.5, 633.5), 633.5, 0);
-		c.mark("crabs.f2", 462.5, c.ground(462.5, 602.5), 602.5, 0);
+		c.mark("crabs.f2", 464.5, c.ground(464.5, 604.5), 604.5, 0);
 		c.mark("crabs.f3", 422.5, c.ground(422.5, 487.5), 487.5, 0);
 		c.zone("area.saltflats", 300, 0, 480, 470, 120, 640, false);
 	}

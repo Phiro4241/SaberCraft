@@ -89,7 +89,7 @@ final class DockWorkshop {
 		Building.lamp(c, "lamp_cage", 308.5, Y + 2.5, 255.5, -90.0F, 1);
 		c.prop("stool", 309.8, Y, 255.9, 0.0F, 2);
 		c.prop("kettle", 308.5, Y + 0.92, 256.2, 60.0F, 0);
-		c.prop("cups", 308.4, Y + 0.92, 254.2, 0.0F, 1);
+		c.prop("cups", 308.6, Y + 0.92, 255.25, 0.0F, 1);
 		against(c, "droid_bench", 308, Y, 252, Direction.EAST, 0.4, 4);
 		Building.light(c, 309, Y + 1, 252, 9);
 		c.prop("droid_husk", 308.9, Y, 251.4, -40.0F, 1);
@@ -101,7 +101,7 @@ final class DockWorkshop {
 				c.prop("crate_open", 308.6, Y, 258.4, 10.0F, 5);
 		c.prop("canisters", 314.4, Y, 253.4, 85.0F, 1);
 		c.prop("gas_bottles", 310.4, Y, 251.6, 0.0F, 1);
-		c.prop("propeller", 311.4, Y, 257.3, 180.0F, 2);
+		c.prop("propeller", 310.45, Y, 257.3, 180.0F, 2);
 		c.prop("oars", 314.5, Y, 252.5, 90.0F, 0);
 		c.prop("poster", 314.5, Y + 1.3, 254.3, 90.0F, 6);
 		c.prop("chain_hung", 311.5, Y + 3, 255.0, 0.0F, 7);
@@ -122,8 +122,8 @@ final class DockWorkshop {
 		c.mark("town.workshop.bed", 314.4, y, 256.2, 0);
 		wall(c, "poster", 314, y + 1.3, 254, Direction.SOUTH, 1);
 		wall(c, "poster", 312, y + 1.2, 254, Direction.SOUTH, 7);
-		c.prop("toy_boat", 314.6, y + 2.5, 254.8, 40.0F, 1);
-		c.prop("kite", 313.5, y + 2.0, 257.6, 150.0F, 2);
+		c.prop("toy_boat", 308.4, y + 2.05, 254.5, 80.0F, 1);
+		c.prop("kite", 313.5, y + 2.0, 257.5, 180.0F, 2);
 		against(c, "desk_papers", 311, y, 254, Direction.SOUTH, 0.0, 1);
 		c.prop("chair_wood", 310.9, y, 255.5, 180.0F, 1);
 		Building.lamp(c, "lamp_table", 310.9, y + 0.78, 254.4, 0.0F, 1);
@@ -138,7 +138,7 @@ final class DockWorkshop {
 		c.prop("basket", 312.9, y, 257.4, 0.0F, 0);
 		c.prop("kelp_pot", 308.5, y, 255.5, 0.0F, 1);
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {309, y, 257}, new int[] {312, y, 257});
-		Building.lamp(c, "lantern_hung", 312.5, y + 3, 256.5, 0.0F, 2);
+		Building.lamp(c, "lantern_hung", 312.5, y + 3, 255.5, 0.0F, 2);
 		c.mark("town.workshop.loft", 310.4, y, 256.4, 180);
 		// The terrace: a deck chair, a glass, washing, a grave of a droid turned into a flower pot.
 		c.prop("chair_arm", 309.2, y, 251.4, 160.0F, 2);

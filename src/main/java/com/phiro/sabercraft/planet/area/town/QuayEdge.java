@@ -126,7 +126,7 @@ final class QuayEdge {
 		c.fill(327, 85, 259, 328, 85, 260, COPING);
 		DockKit.flight(c, 328, LOW, 253, Direction.SOUTH, 6, 2, OsmaraBlocks.QUAY, STONE);
 		DockKit.rail(c, "railing", 328.9, 259, 328.9, 261, 86, 0, 91);
-		DockKit.rail(c, "railing", 326.9, 253, 326.9, 259, 86, 0, 92);
+		DockKit.rail(c, "railing", 326.9, 258, 326.9, 259, 86, 0, 92);
 		// The stone is wet for ever here.
 		c.set(329, LOW - 1, 256, OsmaraBlocks.QUAY.slab());
 		c.prop("boat_row_upturned", 329.4, LOW, 271.6, 8.0F, 1);
@@ -141,7 +141,7 @@ final class QuayEdge {
 		c.prop("bollard", 330.2, LOW, 269.4, 0.0F, 2);
 		c.prop("bench_stone", 329.8, LOW, 252.0, -90.0F, 0);
 		c.prop("rope_coil", 328.0, LOW, 251.7, 0.0F, 1);
-		c.mark("town.quay.ledge", 329.0, LOW, 254.6, -90);
+		c.mark("town.quay.ledge", 329.5, LOW, 254.6, -90);
 		c.mark("town.quay.ledge.seat", 329.8, LOW, 252.0, -90);
 	}
 
@@ -265,7 +265,7 @@ final class QuayEdge {
 		c.prop("bench_iron", 340.9, 86, 268.2, -62.0F, 0);
 		c.prop("bench_iron", 346.2, 86, 259.7, -165.0F, 2);
 		c.mark("town.quay", 341.0, 86, 264.5, -90);
-		c.mark("town.quay.lamp", 341.9, 86, 264.9, -90);
+		c.mark("town.quay.lamp", 341.6, 86, 264.9, -90);
 		c.mark("town.quay.edge", 349.3, 86, 264.5, -90);
 		c.mark("town.quay.bench.seat", 341.02, 86, 268.26, -62);
 		c.mark("town.quay.bench2.seat", 346.22, 86, 259.62, -165);
@@ -336,13 +336,14 @@ final class QuayEdge {
 		c.prop("anchor", 318.4, y, 290.2, 40.0F, 1);
 		c.prop("boat_row_broken", 316.4, y, 297.0, 80.0F, 0);
 		c.prop("sign_post", 312.6, y, 297.6, 20.0F, 0);
+		Building.pole(c, 318.4, 89.8, 291.6);
 		Building.span(c, "span_nets", 318.4, 89.8, 291.6, 325.8, 90.0, 298.2, 1);
 
 		// Boats' ropes lead over the edge, every one still tied (the boats: QuayFloor).
 		c.mark("town.quay.north", 324.4, y, 264.9, -90);
 		c.mark("town.quay.south", 329.8, y, 290.2, -90);
 		c.mark("town.quay.plaza", 318.5, y, 264.5, -90);
-		c.mark("town.idle.16", 323.4, y, 272.0, -80);
+		c.mark("town.idle.16", 323.4, y, 271.7, -80);
 		c.mark("town.idle.17", 328.8, y, 294.4, -100);
 		c.mark("town.idle.18", 315.2, y, 270.2, 170);
 	}

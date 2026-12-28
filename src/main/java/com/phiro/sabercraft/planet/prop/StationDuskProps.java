@@ -14,10 +14,12 @@ public final class StationDuskProps {
 			PropType.declare(id);
 		}
 
-		PropType.declare("dusk_buttress", -1.1, 0, -1.2, 1.1, 1.6, 1.2);
-		PropType.declare("dusk_tarp", -1.0, 0, -3.1, 1.0, 1.5, 3.1, -2.4, 0, -2.2, 2.4, 0.9, 0.5);
-		PropType.declare("dusk_cabin", -1.1, 0, -1.5, 1.1, 0.95, 1.5, -1.1, 0.95, -1.5, -1.0, 3.2, 1.5, 1.0, 0.95, -1.5, 1.1, 3.2, 1.5, -1.0, 0.95, -1.5, 1.0, 1.4, -0.9, -1.1, 2.95, -1.5, 1.1, 3.2, 1.5);
-		PropType.declare("dusk_pulley", -0.9, 0, -0.6, 0.3, 1.4, 0.6);
+		PropType.declare("dusk_buttress", -1.1, 0, -1.2, 1.1, 0.9, 1.2, -1, 0.9, -1, 0.95, 1.6, 1);
+		PropType.declare("dusk_tarp", -2.3, 0, -3.1, 2.3, 0.5, 3.1, -1.6, 0.5, -3.1, 1.6, 0.95, 3, -0.6, 0.95, -3.1, 0.6, 1.5, 2.4);
+		PropType.declare("dusk_cabin",
+				-1.1, 0, -1.5, 1.1, 0.95, 1.5, -1.1, 0.95, -1.5, -1.0, 3.2, 1.5, 1.0, 0.95, -1.5, 1.1, 3.2, 1.5, -1.0, 0.95, -1.5, 1.0, 1.4, -0.9,
+				-1.1, 2.95, -1.5, 1.1, 3.2, 1.5);
+		PropType.declare("dusk_pulley", -0.85, 0, -1.3, 0.55, 1.7, 1.3, -0.6, 1.7, -0.9, 0.6, 4.1, 0.85);
 		PropType.declare("dusk_node", -0.5, 0, -0.5, 0.5, 2.4, 0.5);
 		PropType.declare("dusk_node_off", -0.5, 0, -0.5, 0.5, 2.4, 0.5);
 		PropType.declare("dusk_rod", -0.2, 0, -0.2, 0.2, 2.0, 0.2);
@@ -26,7 +28,7 @@ public final class StationDuskProps {
 		PropType.declare("dusk_cage", -1.9, 0, -0.55, 1.9, 6, 0.1);
 		PropType.declare("dusk_terminal", -0.15, 0, -0.15, 0.15, 1.1, 0.15);
 		PropType.declare("dusk_crate", -0.6, 0, -0.5, 0.6, 0.8, 0.5);
-		PropType.declare("dusk_core", -0.4, 0, -0.4, 0.4, 1.6, 0.4);
+		PropType.declare("dusk_core", -0.4, 0, -0.4, 0.4, 0.1, 0.4, -0.35, 0.1, -0.35, 0.35, 1.6, 0.35);
 		PropType.declare("dusk_shutter", -2, 0, -0.1, 2, 4, 0.1);
 
 		// What stands in the rooms.
@@ -44,11 +46,11 @@ public final class StationDuskProps {
 		PropType.declare("dusk_monitor", -0.12, 0, -0.12, 0.12, 1.3, 0.12);
 		PropType.declare("dusk_wheelchair", -0.3, 0, -0.35, 0.3, 0.56, 0.4);
 		PropType.declare("dusk_trolley", -0.45, 0, -0.28, 0.45, 0.88, 0.28);
-		PropType.declare("dusk_bench", -1.5, 0, -0.42, 1.5, 0.94, 0.42);
+		PropType.declare("dusk_bench", -1.4, 0, -0.35, 1.4, 0.75, 0.3, -1.5, 0.75, -0.4, 1.5, 0.95, 0.4);
 		PropType.declare("dusk_tank", -0.72, 0, -0.72, 0.72, 3.1, 0.72);
 		PropType.declare("dusk_drawers", -1, 0, -0.5, 1, 2.6, 0);
 		PropType.declare("dusk_reading", -0.95, 0, -0.45, 0.95, 0.79, 0.45);
-		PropType.declare("dusk_canteen", -1.4, 0, -0.48, 1.4, 0.77, 0.48);
+		PropType.declare("dusk_canteen", -1.4, 0.6, -0.5, 1.4, 0.75, 0.5, -1.2, 0, -0.3, 1.2, 0.1, 0.3, -0.95, 0.1, -0.1, -0.65, 0.6, 0.1, 0.65, 0.1, -0.1, 0.95, 0.6, 0.1);
 		PropType.declare("dusk_chair", -0.22, 0, -0.22, 0.22, 0.45, 0.22);
 		PropType.declare("dusk_counter", -1.5, 0, -0.5, 1.5, 0.94, 0.12);
 		PropType.declare("dusk_pod", -1.15, 0, -0.5, 1.15, 2.4, 0.5);
@@ -56,7 +58,7 @@ public final class StationDuskProps {
 		PropType.declare("dusk_washer", -0.7, 0, -0.5, 0.7, 1.7, 0.42);
 		PropType.declare("dusk_basket", -0.42, 0, -0.42, 0.42, 0.8, 0.42);
 		PropType.declare("dusk_console", -1.45, 0, -0.35, 1.45, 0.8, 0.3);
-		PropType.declare("dusk_model", -0.75, 0, -0.75, 0.75, 0.9, 0.75);
+		PropType.declare("dusk_model", -0.75, 0.65, -0.75, 0.75, 0.9, 0.75, -0.5, 0, -0.5, 0.5, 0.1, 0.5, -0.25, 0.1, -0.25, 0.25, 0.65, 0.25);
 		PropType.declare("dusk_tea_table", -0.5, 0, -0.5, 0.5, 0.73, 0.5);
 		PropType.declare("dusk_tea_chair", -0.45, 0, -0.42, 0.45, 0.52, 0.42);
 		PropType.declare("dusk_toys", -1, 0, -0.45, 1, 0.42, -0.05);

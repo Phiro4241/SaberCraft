@@ -27,10 +27,12 @@ public final class TownProps {
 		// The whale over the market: only its foots are solid (see MarketPlace), one stands on planks laid over its back.
 		PropType.declare("whale_rib");
 		PropType.declare("whale_sail");
-		PropType.declare("whale_vertebra");
+		PropType.declare("whale_vertebra", -0.65, -0.6, -1, 0.65, 0.6, 1);
 		PropType.declare("whale_jaw");
 		// Its walls round the den (front +z: the snout).
-		PropType.declare("whale_skull", -3.6, 0.6, -4.0, -3.0, 3.4, 1.6, 3.0, 0.6, -4.0, 3.6, 3.4, 1.6, -3.0, 0.6, 1.4, 3.0, 3.0, 2.0);
+		PropType.declare("whale_skull",
+				-3.5, 0.6, -3, -3, 2.6, 1.1, 3, 0.6, -3, 3.5, 2.6, 1.1, -2.9, 0.6, 1.4, 2.9, 3, 2, -2, -0.2, 2, 2, 2.5, 3.6,
+				-1.5, 0, 3.6, 1.5, 2, 5, -1, 0.1, 5, 1, 1.4, 6.5);
 
 		double[] bar = new double[18 * 6];
 
@@ -58,11 +60,11 @@ public final class TownProps {
 		PropType.declare("bell_great_fallen", -1.2, 0, -1.2, 1.2, 1.7, 1.2);
 		PropType.declare("clock_great");
 		PropType.declare("gears_wall");
-		PropType.declare("kiln", -1.25, 0, -1.25, 1.25, 1.9, 1.15);
+		PropType.declare("kiln", -1.2, 0, -0.85, 1.2, 1.55, 1.2, -0.85, 0, -1.25, 0.8, 1.45, -0.85, -0.8, 1.6, -0.8, 0.8, 1.9, 0.8);
 		PropType.declare("potter_wheel", -0.45, 0, -0.45, 0.45, 0.8, 0.45);
 		PropType.declare("pots", -0.6, 0, -0.3, 0.6, 0.6, 0.3);
 		PropType.declare("pot_shelf");
-		PropType.declare("telescope", -0.3, 0, -0.3, 0.3, 1.2, 0.3);
+		PropType.declare("telescope", -0.2, 0, -0.2, 0.2, 1.2, 0.2);
 		PropType.declare("ship_wheel", -0.3, 0, -0.2, 0.3, 1.1, 0.2);
 		PropType.declare("ship_model");
 		PropType.declare("wheel_chandelier");

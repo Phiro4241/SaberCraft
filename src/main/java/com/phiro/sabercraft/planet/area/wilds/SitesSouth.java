@@ -185,7 +185,7 @@ final class SitesSouth {
 		double[][] fleet = {{0.4, 0.3, 40}, {-1.4, 0.8, 100}, {1.8, -0.5, -20}};
 
 		for (int i = 0; i < fleet.length; i++) {
-			g.c.prop("toy_boat", x + fleet[i][0], level, z + fleet[i][1], (float) fleet[i][2], i);
+			g.c.prop("toy_boat", x + fleet[i][0], level - 0.14, z + fleet[i][1], (float) fleet[i][2], i);
 		}
 
 		g.put("stool", x + 1.0, z + 4.4, 170, 1);
@@ -429,7 +429,8 @@ final class SitesSouth {
 		c.prop("bollard_pair", 563.4, y, 759.2, 90, 1);
 		c.prop("tide_bell_small", 556.2, y, 757.6, 0, 2);
 		c.prop("boat_row", 566.2, y - 6.0, 759.6, 4, 2);
-		Building.span(c, "span_rope", 563.4, y + 0.5, 759.2, 565.4, y - 5.3, 758.2, 1);
+		Building.span(c, "span_rope", 563.4, y + 0.5, 759.2, 566.3, y - 5.15, 757.9, 1);
+		Building.span(c, "span_rope", 564.5, y + 0.9, 761.5, 566.1, y - 5.4, 761.3, 1);
 		g.again(553, 740, 566, 766);
 		c.mark("wilds.fishing", 558.0, y, 761.4, 0);
 		c.mark("find.w38", 563.0, y, 763.0, 300);
@@ -545,7 +546,7 @@ final class SitesSouth {
 		Building.ladder(c, lx, low, lz + 1, Direction.SOUTH, y - 1);
 		g.again(lx - 2, 723, lx + 3, lz + 4);
 		g.take(259, 730, 4.0, 2);
-		Building.lamp(c, "lamp_crook", 262.6, y, 726.4, 200, 1);
+		Building.lamp(c, "lamp_crook", 261.5, y, 725.5, 200, 1);
 		Make.lookAt(g, "watch", x + 3.0, y, z + 3.4, 0);
 		Make.findAt(g, 32, x + 1.6, y, z + 4.2, 120);
 		Make.keep(g, 259, 720, 7.0);

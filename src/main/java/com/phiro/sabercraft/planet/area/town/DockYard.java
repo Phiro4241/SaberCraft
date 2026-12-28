@@ -116,7 +116,7 @@ final class DockYard {
 		c.prop("crate_small", 302.6, y, 233.5, 12.0F, 1);
 		c.prop("barrel_open", 302.4, y, 230.6, 0.0F, 0);
 		c.prop("kelp_pot", 304.6, y, 233.7, 0.0F, 2);
-		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 302.1, 88.2, 233.0, 5);
+		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 300.55, 88.3, 232.9, 5);
 		// Its roof is level with the street: two chairs, the best seats when a ship comes in.
 		c.prop("chair_arm", 303.1, y + 2.5, 225.0, -75.0F, 2);
 		c.prop("chair_wood", 303.2, y + 2.5, 226.6, -100.0F, 1);
@@ -142,7 +142,7 @@ final class DockYard {
 		c.mark("town.dock.corner", 305.0, y, 230.4, -90);
 		c.mark("town.dock.corner.seat", 303.2, y, 232.4, 200);
 		c.mark("town.dock.roof.seat", 303.1, y + 2.5, 225.0, -75);
-		c.mark("town.idle.12", 304.4, y, 233.6, 160);
+		c.mark("town.idle.12", 303.9, y, 233.6, 160);
 	}
 
 	private static void fuel(Canvas c) {
@@ -320,7 +320,7 @@ final class DockYard {
 		c.set(297, 88, 222, Blocks.CHISELED_NETHER_BRICKS);
 		// Half way: a niche somebody keeps candles in.
 		c.set(293, 97, 211, AIR);
-		c.prop("sign_post", 292.7, y, 202.0, 0.0F, 0);
+		c.prop("sign_post", 293.1, y, 202.3, 0.0F, 0);
 		c.prop("rock_cluster", 299.0, y, 200.4, 20.0F, 3);
 		c.prop("shrub_dry", 296.5, y, 201.0, 0.0F, 1);
 		DockKit.rail(c, "railing_rope", 298, 206.8, 304, 206.8, y, 0, 84);

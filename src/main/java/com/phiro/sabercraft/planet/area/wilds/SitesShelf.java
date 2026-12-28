@@ -229,7 +229,7 @@ final class SitesShelf {
 		c.zone("in.wilds.hut", hx + 1, hy, hz + 1, hx + 5, hy + 3, hz + 4, true);
 		g.again(hx - 1, hz - 1, hx + 6, hz + 5);
 		Make.lookAt(g, "listeners", hx + 3.5, hy, hz + 3.4, 180);
-		Make.findAt(g, 3, hx + 2.6, hy, hz + 1.4, 90);
+		Make.findAt(g, 3, hx + 2.6, hy, hz + 2.2, 90);
 		g.takeBox(hx - 2, hz - 2, hx + 9, hz + 7, 2);
 		Routes.path(g, y - 3.4, new double[] {354, 48.8}, new double[] {366, 44}, new double[] {378, 43.4}, new double[] {385, 40.6}, new double[] {387, 38.6});
 		boardwalk(g, y);
@@ -317,6 +317,12 @@ final class SitesShelf {
 			}
 
 			double a = Math.toRadians(i * 360.0 / 11);
+
+			// (There the boat lies on its own walls.)
+			if (x - Math.sin(a) * 7.0 > 86 && Math.abs(z + Math.cos(a) * 7.0 - 325.5) < 1.5) {
+				continue;
+			}
+
 			g.put(i == 3 ? "drystone_fallen" : "drystone_4", x - Math.sin(a) * 7.0, z + Math.cos(a) * 7.0, Math.toDegrees(a), i);
 			g.take(x - Math.sin(a) * 7.0, z + Math.cos(a) * 7.0, 1.6, 2);
 		}
@@ -324,10 +330,10 @@ final class SitesShelf {
 		g.put("hay_stack", 80.6, 326.4, 20, 2);
 		g.put("trough", 88.4, 333.4, 60, 1);
 		g.put("feed_rack", 80.0, 332.6, 100, 1);
-		// A boat turned over on low walls, open to the south-east.
+		// A boat on two low walls, one can sleep under it, open to the south-east.
 		Canvas c = g.c;
-		c.fill(86, y, 324, 91, y, 327, OsmaraBlocks.SHELFSTONE);
-		c.clear(87, y, 325, 90, y, 328);
+		c.fill(86, y, 324, 91, y + 1, 327, OsmaraBlocks.SHELFSTONE);
+		c.clear(87, y, 325, 90, y + 1, 328);
 		g.again(86, 324, 91, 327);
 		g.c.prop("boat_launch", 88.6, y + 2.0, 325.9, 88, 3);
 		Make.lamp(g, "campfire", 85.6, 329.0, 0, 2);
@@ -378,7 +384,7 @@ final class SitesShelf {
 		g.again(134, 38, 158, 50);
 		c.prop("ladder_leaning", 143.4, y, 48.9, 180, 1);
 		c.prop("w_sledge", 151.0, y, 52.2, 80, 4);
-		c.prop("crate_open", 139.4, y, 50.4, 30, 2);
+		c.prop("crate_open", 139.4, c.ground(139.4, 50.4, (int) y + 1), 50.4, 30, 2);
 		c.prop("workbench", 135.2, y, 49.6, 60, 3);
 		c.prop("rubble_big", 157.0, y, 48.4, 20, 1);
 		c.prop("rubble", 148.6, y, 49.4, 70, 2);

@@ -67,7 +67,7 @@ final class Works {
 		Building.lamp(c, "lantern_hung", 516.5, y + 2.6, 411.6, 0, 2);
 		MistKit.lamp(c, "wall", 511.9, y + 1.7, 406.5, 180, MistKit.TEAL);
 		c.prop("sign_hanging", 515.0, y + 2.6, 406.5, 180, 11);
-		c.mark("mist.shop", 516.4, y, 411.6, 180);
+		c.mark("mist.shop", 515.9, y, 411.6, 180);
 		c.mark("mist.shop.door", 513.5, y, 405.6, 180);
 		c.mark("mist.shop.in", 514.6, y, 409.2, -40);
 		c.mark("mist.shop.work", 517.0, y, 413.6, 0);
@@ -292,7 +292,7 @@ final class Works {
 		c.prop("net_heap", 543.0, y, 442.4, 60, 0);
 		MistKit.lamp(c, "pole", 534.4, y, 428.6, -90, MistKit.AMBER);
 		MistKit.lamp(c, "pole", 538.6, y, 439.6, 90, MistKit.WHITE);
-		MistKit.lamp(c, "pole", 529.6, y, 440.9, 0, MistKit.RED);
+		MistKit.lamp(c, "pole", 530.6, y, 441.4, 0, MistKit.RED);
 		MistKit.lamp(c, "pole", 544.4, y, 446.6, 180, MistKit.GREEN);
 		c.mark("mist.jetty", 537.4, y, 434.0, -90);
 		c.mark("mist.boat", 541.3, 74, 434.0, 0);
@@ -315,7 +315,14 @@ final class Works {
 		c.prop("mist_boat", x, HUNG, z, yaw, look);
 
 		for (int s = -1; s <= 1; s += 2) {
-			c.prop("mist_davit", edge + (east ? -0.35 : 1.35), 76, z + s * 2.3, east ? -90 : 90, s < 0 ? 0 : 1);
+			// (The deck reaches as far as they stand.)
+			int far = (int) Math.floor(x + (east ? -2.3 : 2.3));
+
+			for (int i = 0; i < 4 && c.open(far + (east ? -i : i), 75, (int) Math.floor(z + s * 2.3)); i++) {
+				c.set(far + (east ? -i : i), 75, (int) Math.floor(z + s * 2.3), OsmaraBlocks.BOATWOOD.topSlab());
+			}
+
+			c.prop("mist_davit", x + (east ? -2.3 : 2.3), 76, z + s * 2.3, east ? -90 : 90, s < 0 ? 0 : 1);
 		}
 	}
 
@@ -354,9 +361,10 @@ final class Works {
 			c.fill(527, 85, z, 532, 85, z, Building.axis(MistKit.BEAM, Direction.Axis.X));
 		}
 
+		c.fill(529, 85, 368, 529, 85, 374, Building.axis(MistKit.BEAM, Direction.Axis.Z));
 		c.prop("mist_school", 529.6, 77.6, 371.4, 0, 0);
 		c.prop("slate_board", 529.6, 78.0, 368.9, 0, 1);
-		MistKit.lamp(c, "hung", 529.6, 82.4, 371.4, 0, MistKit.ROSE);
+		MistKit.lamp(c, "hung", 529.5, 84.0, 371.4, 0, MistKit.ROSE);
 		c.mark("mist.school", 529.6, 78.0, 369.6, 0);
 		c.mark("mist.school.1.seat", 529.1, 78.0, 372.0, 180);
 		c.mark("mist.school.2.seat", 530.1, 78.0, 372.0, 180);
@@ -377,8 +385,8 @@ final class Works {
 		Building.light(c, 536.5, y + 1.6, 356.9, 13);
 		c.prop("cushions", 536.5, y, 357.6, 0, 1);
 		c.mark("mist.shrine", 536.5, y, 358.4, 180);
-		c.prop("shell_chime", 534.5, y + 3.0, 359.4, 0, 1);
-		c.prop("shell_chime", 538.5, y + 3.0, 359.4, 0, 4);
+		c.prop("shell_chime", 534.5, y + 1.0, 359.4, 0, 1);
+		c.prop("shell_chime", 538.5, y + 1.0, 359.4, 0, 4);
 		c.prop("mist_float_candles", 533.4, y, 356.4, 0, 0);
 		c.prop("mist_float_candles", 539.4, y, 355.4, 60, 1);
 		Building.light(c, 533.5, y + 1, 356.4, 10);

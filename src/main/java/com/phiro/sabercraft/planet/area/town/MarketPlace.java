@@ -242,7 +242,7 @@ final class MarketPlace {
 		int[] kinds = {0, 1, 2, 0, 2};
 
 		for (int i = 0; i < 5; i++) {
-			double[] q = beside(along - 1.0 + i * 0.5, 1, 4.65 + (i % 2) * 0.3);
+			double[] q = beside(along - 0.8 + i * 0.45, 1, 4.4 + (i % 2) * 0.3);
 			c.prop(i == 3 ? "candles" : "lantern", q[0], G + 0.9, q[1], i * 40, kinds[i]);
 		}
 
@@ -256,7 +256,7 @@ final class MarketPlace {
 
 		for (int i = 0; i < 3; i++) {
 			double[] q = beside(along - 0.9 + i * 0.85, -1, 4.9);
-			c.prop(i == 1 ? "fruit_bowl" : "cups", q[0], G + 0.9, q[1], i * 50, i);
+			c.prop(i == 1 ? "fruit_bowl" : "cups", q[0], G + 0.9, q[1], i == 1 ? (float) p[2] - 56.0F : i * 50, i);
 		}
 
 		thing(c, "pots", 4, -1, -1.0, 3.7, 0, 0, 1);
@@ -279,6 +279,8 @@ final class MarketPlace {
 				c.prop("stool", 299.45, G, 259.4, 0, 2);
 		// He comes and goes by the side nobody sees.
 		c.clear(x0 + 3, G, z0 + 1, x0 + 3, G + 1, z0 + 1);
+		// (Past the foot of the rib, that is.)
+		c.solid(new AABB(301.37, G, 259.18, 302.0, G + 2, 259.86));
 		Building.lamp(c, "lantern_hung", 300.5, G + 2, 259.5, 0, 2);
 		c.prop("notices", 299.4, G + 0.9, 257.5, 180, 5);
 		c.prop("poster", 299.6, G + 1.0, 259.5, 0, 0);
@@ -314,7 +316,7 @@ final class MarketPlace {
 	private static void middle(Canvas c) {
 		MarketWhale.Spot s = MarketWhale.at(17.0);
 		c.prop("capstan", s.x() + 0.2, G, s.z() - 0.2, 20, 1);
-		c.prop("notices", s.x() + 0.2, G + 0.1, s.z() + 1.6, 0, 9);
+		c.prop("notices", s.x() + 0.2, G + 0.1, s.z() + 0.76, 0, 9);
 		double y = G + 5.8;
 		c.prop("wheel_chandelier", s.x(), y, s.z(), 15, 1);
 		Building.light(c, s.x(), y - 2.6, s.z(), 15);

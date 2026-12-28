@@ -232,8 +232,8 @@ final class HarbourBoats {
 		}
 
 		if (k.r(6) < 0.75) {
-			oar(k, 0.2, 0.46, -1.35, 0.12, 0.62, 1.05);
-			oar(k, 0.32, 0.46, -1.2, 0.3, 0.6, 1.2);
+			oar(k, 0.2, 0.405, -1.35, 0.12, 0.565, 1.05);
+			oar(k, 0.32, 0.405, -1.2, 0.3, 0.545, 1.2);
 		}
 
 		if (k.r(7) < 0.5) {
@@ -255,7 +255,7 @@ final class HarbourBoats {
 	private static void boatRowUpturned(Kit k) {
 		int kind = k.kind(3);
 		int paint = boatPaint(k, 1);
-		double y = kind == 0 ? 0.95 : 0.6;
+		double y = kind == 0 ? 0.73 : 0.6;
 		double lift = kind == 0 ? 0.5 : 0.02;
 
 		if (kind == 0) {
@@ -266,13 +266,19 @@ final class HarbourBoats {
 				double z = s * 0.95;
 				k.box(-0.75, 0.42, z - 0.05, 0.75, 0.51, z + 0.05);
 
+				if (s < 0) {
+					// (The stern lies on a wedge: the boat has more sheer in front.)
+					k.box(-0.68, 0.51, z - 0.045, 0.68, 0.6, z + 0.045);
+				}
+
 				for (int e = -1; e <= 1; e += 2) {
 					k.beam(e * 0.6, 0.45, z, e * 0.68, 0, z - 0.2, 0.06, 0.06).beam(e * 0.6, 0.45, z, e * 0.68, 0, z + 0.2, 0.06, 0.06);
 				}
 			}
 
-			k.mat(HarbourTiles.TAR).at(0.95, 0, 0.7).lathe(8, 0.1, 0, 0.13, 0.24, 0.11, 0.24, 0.11, 0.19, 0, 0.19).end();
-			k.mat(HarbourTiles.TAR).heap(0.98, 0.005, 0.5, 0.2, 0.012, 0.26, 2, 0.5);
+			double beside = k.grounded(0.95, 0.7) ? 1 : -1;
+			k.mat(HarbourTiles.TAR).at(beside * 0.95, k.ground(beside * 0.95, 0.7), 0.7).lathe(8, 0.1, 0, 0.13, 0.24, 0.11, 0.24, 0.11, 0.19, 0, 0.19).end();
+			k.mat(HarbourTiles.TAR).heap(beside * 0.98, 0.005 + k.ground(beside * 0.98, 0.5), 0.5, 0.2, 0.012, 0.26, 2, 0.5);
 		}
 
 		k.at(0, y + lift - 0.02 * kind, 0, 0, kind == 0 ? 0 : 3.4, 180 + (kind == 2 ? 6 : 0));
@@ -397,7 +403,7 @@ final class HarbourBoats {
 			k.mat(CommonTiles.PAINT, Kit.shade(trim, 0.85)).box(-0.55, deck, -2.75, -0.45, deck + 0.5, -2.45).box(0.45, deck, -2.75, 0.55, deck + 0.5, -2.45);
 			k.mat(HarbourTiles.NET_HEAP, 0xFFFFFFFF).bar(-0.45, deck + 0.42, -2.6, 0.45, deck + 0.42, -2.6, 0.24, 0.24, 9);
 			k.mat(HarbourTiles.NET_HEAP, 0xFFD8E8D8).heap(0.35, deck, -3.1, 0.5, 0.34, 0.35, 3, 0.5);
-			k.mat(CommonTiles.ROPE_COIL).disc(-0.55, deck + 0.02, 1.6, 0.26, 8, true);
+			k.mat(CommonTiles.ROPE_COIL).disc(-0.55, FISHER.at(0.5 + 1.6 / FISHER.length, 0.72, 1, 0).y + 0.02, 1.6, 0.26, 8, true);
 			k.mat(CommonTiles.PAINT, Kit.ORANGE).ball(0.75, deck + 0.12, -1.9, 0.13, 7, 5).mat(CommonTiles.PAINT, Kit.SALT).ball(0.8, deck + 0.12, -1.62, 0.12, 7, 5);
 		}
 
@@ -406,7 +412,7 @@ final class HarbourBoats {
 		// The mast before the house, with a lamp and stays.
 		double mz = 0.05;
 		double top = broken ? deck + 1.9 : deck + 3.4;
-		k.mat(CommonTiles.BOARD_GREY, 0xFFF0E0C8).staves(7, 0.09, deck, 0.08, deck + 1.5, 0.055, top, 0, top + 0.02);
+		k.mat(CommonTiles.BOARD_GREY, 0xFFF0E0C8).staves(7, 0.09, broken ? 0.1 : deck, 0.08, deck + 1.5, 0.055, top, 0, top + 0.02);
 
 		if (broken) {
 			k.at(0.1, top - 0.1, mz, 20, 104, 0).staves(6, 0.055, 0, 0.045, 1.4, 0, 1.42).end();
@@ -619,7 +625,7 @@ final class HarbourBoats {
 		if (!broken) {
 			k.mat(CommonTiles.IRON).post(0.3, -0.4, h, h + 0.9, 0.02, 0.014, 5).bar(0.1, h + 0.7, -0.4, 0.5, h + 0.7, -0.4, 0.01, 0.01, 4);
 			k.mat(CommonTiles.PAINT, 0xFFC04838).ball(0.3, h + 0.94, -0.4, 0.05, 6, 4);
-			k.at(0.0, h + 0.25, 0.3).mat(CommonTiles.STEEL).bar(0, 0, -0.1, 0, 0, 0.1, 0.1, 0.13, 8);
+			k.at(0.0, h + 0.25, 0.3).mat(CommonTiles.STEEL).bar(0, 0, -0.1, 0, 0, 0.1, 0.1, 0.13, 8).bar(0, -0.2, -0.02, 0, -0.08, -0.02, 0.05, 0.03, 6);
 			k.mat(HarbourTiles.LENS_LIGHT, 0xFFB8B4A8).onSouth(-0.1, -0.1, 0.1, 0.1, 0.105, 0, 0, 1, 1).end();
 		}
 
@@ -706,7 +712,7 @@ final class HarbourBoats {
 				k.mat(CommonTiles.RUST);
 
 				for (int s = -1; s <= 1; s += 2) {
-					k.beam(s * 0.5, 0, -0.3, s * 0.2, 0.7, 0, 0.07, 0.07).beam(s * 0.5, 0, 0.3, s * 0.2, 0.7, 0, 0.07, 0.07).box(s * 0.5 - 0.1, 0, -0.38, s * 0.5 + 0.1, 0.02, 0.38);
+					k.beam(s * 0.5, 0, -0.3, s * 0.2, 0.7, 0, 0.07, 0.07).beam(s * 0.5, 0, 0.3, s * 0.2, 0.7, 0, 0.07, 0.07).box(s * 0.5 - 0.1, 0, -0.38, s * 0.5 + 0.1, 0.02, 0.38).box(s * 0.38 - 0.03, 0.25, -0.2, s * 0.38 + 0.03, 0.31, 0.2);
 				}
 
 				k.box(-0.42, 0.25, -0.03, 0.42, 0.31, 0.03).box(-0.3, 0.7, -0.14, 0.3, 0.76, 0.14);

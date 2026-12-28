@@ -263,7 +263,7 @@ public final class QuayHouse {
 		c.set(X1 + 1, GROUND + 6, 365, OsmaraBlocks.MASONRY.stairs(N));
 		c.set(X1 + 1, ATTIC + 9, 364, OsmaraBlocks.MASONRY.wall);
 		c.set(X1 + 1, ATTIC + 10, 364, OsmaraBlocks.MASONRY.slab());
-		Building.chimney(c, 297, ATTIC + 6, 356, 5, STYLE, 3);
+		Building.chimney(c, 297, ATTIC + 5, 356, 6, STYLE, 3);
 	}
 
 	// --- Below -----------------------------------------------------------------------------------------

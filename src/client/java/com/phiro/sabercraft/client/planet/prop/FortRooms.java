@@ -118,6 +118,7 @@ final class FortRooms {
 			k.end();
 
 			if (open) {
+				k.mat(CommonTiles.STEEL).bar(x - 0.24, 1.6, -0.3, x + 0.24, 1.6, -0.3, 0.012, 0.012, 5);
 				k.mat(CommonTiles.LEATHER, 0xFF565A62).surface(4, 2, (a, b) -> Kit.p(x - 0.15 + a * 0.3, 1.6 - b * 0.9, -0.3 + 0.04 * Math.sin(a * 9)), null, 0, 0, 1, 1);
 				k.mat(ImperialTiles.SHELL, 0xFFF2F2EE).ball(x, 1.82, -0.26, 0.13, 0.14, 0.14, 10, 6, -90, 90);
 				k.mat(CommonTiles.PAINT, 0xFF9A7048).box(x - 0.12, 0.12, -0.38, x + 0.1, 0.34, -0.16);
@@ -310,6 +311,7 @@ final class FortRooms {
 			k.bar(0, 0.85, 0.42, s * 0.36, 0.98, 0.32, 0.02, 0.02, 5);
 		}
 
+		k.bar(0, 0.68, 0.36, 0, 0.87, 0.42, 0.035, 0.028, 6);
 		k.box(-0.32, 0, -0.75, 0.32, 0.06, -0.65).box(-0.32, 0, 0.65, 0.32, 0.06, 0.75).box(-0.04, 0.06, -0.73, 0.04, 0.4, -0.67).box(-0.04, 0.06, 0.67, 0.04, 0.42, 0.73);
 
 		if (open) {
@@ -374,7 +376,13 @@ final class FortRooms {
 	/** A tray of cables under a ceiling, 2 long along x. */
 	private static void tray(Kit k) {
 		k.mat(CommonTiles.GRATE).both(true).onTop(-1, -0.25, 1, 0.25, 0, 0, 0, 1, 0.25).both(false);
-		k.mat(CommonTiles.STEEL).box(-1, 0, -0.27, 1, 0.08, -0.25).box(-1, 0, 0.25, 1, 0.08, 0.27).bar(0, 0, -0.26, 0, 0.6, -0.26, 0.01, 0.01, 4).bar(0, 0, 0.26, 0, 0.6, 0.26, 0.01, 0.01, 4);
+		k.mat(CommonTiles.STEEL).box(-1, 0, -0.27, 1, 0.08, -0.25).box(-1, 0, 0.25, 1, 0.08, 0.27);
+
+		for (int s = -1; s <= 1; s += 2) {
+			// (The rods go up to the ceiling.)
+			k.bar(0, 0, s * 0.26, 0, 0.6 + k.reach(0, 0.59, s * 0.26, 0, 1, 0, 6), s * 0.26, 0.01, 0.01, 4);
+		}
+
 		k.mat(CommonTiles.CABLES);
 
 		for (int i = 0; i < 4; i++) {
@@ -495,7 +503,7 @@ final class FortRooms {
 
 	/** A third of the old light's lens in its bronze frame. */
 	private static void lens(Kit k) {
-		k.mat(HarbourTiles.BRONZE).lathe(16, 0.8, 0, 0.8, 0.12, 0.7, 0.2, 0.55, 0.22);
+		k.mat(HarbourTiles.BRONZE).lathe(16, 0.8, 0, 0.8, 0.12, 0.7, 0.2, 0.55, 0.22, 0, 0.22);
 
 		for (int i = 0; i <= 3; i++) {
 			double a = Math.toRadians(-160 + i * 50);

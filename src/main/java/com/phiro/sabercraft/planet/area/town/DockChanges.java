@@ -244,15 +244,18 @@ public final class DockChanges {
 	/** {@code town.festive}: strings of lamps from the masts to the mole, cloth, a long table by the edge. */
 	public static void festive(Canvas c) {
 		double y = 86;
-		Building.lights(c, 318.4, 91.0, 259.0, 325.0, 89.6, 268.8, 1, 12);
+		Building.lights(c, 320.02, 91.0, 259.0, 325.0, 89.6, 268.8, 1, 12);
 		Building.lights(c, 325.0, 89.6, 260.8, 344.5, 94.6, 264.5, 2, 12);
 		Building.lights(c, 325.0, 89.6, 268.8, 344.5, 94.6, 264.5, 1, 12);
 		Building.lights(c, 313.0, 90.0, 268.0, 325.0, 89.6, 268.8, 2, 12);
 		Building.lights(c, 316.5, 90.4, 256.0, 319.6, 91.0, 256.0, 1, 11);
 		Building.lights(c, 330.0, 89.6, 284.8, 322.5, 90.0, 292.0, 2, 12);
+		Building.pole(c, 322.5, 90.0, 292.0);
+		Building.pole(c, 306.4, 90.0, 229.0);
+		Building.pole(c, 330.0, 88.4, 261.4);
 		Building.span(c, "span_flags", 298.4, 94.0, 238.5, 306.4, 90.0, 229.0, 2);
 		Building.span(c, "span_flags", 298.4, 94.0, 241.5, 312.0, 90.6, 249.6, 5);
-		Building.span(c, "span_flags", 318.6, 91.4, 257.6, 330.0, 88.4, 261.4, 8);
+		Building.span(c, "span_flags", 320.02, 91.4, 257.6, 330.0, 88.4, 261.4, 8);
 		c.prop("table_long", 317.6, y, 263.3, 0.0F, 1);
 		c.prop("table_long", 320.3, y, 263.4, 2.0F, 2);
 		c.prop("table_long", 317.6, y, 266.8, -3.0F, 3);

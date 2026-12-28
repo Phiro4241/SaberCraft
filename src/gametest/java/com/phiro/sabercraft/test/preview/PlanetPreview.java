@@ -59,7 +59,14 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --leaps                                goes and jumps the way up the lighthouse as an ordinary player, with and without gusts
  * --acts out.txt                         whether what people pull at, push or work on in their days and rounds is there (see WorkCheck)
  * --planes out.txt places.txt            surfaces of resting crafts in one plane with blocks or props, which flicker (see CraftPlanes)
+ * --loose out.txt                        which parts of the models hang together with nothing, by model
+ * --mark-loose                           paints such parts magenta in the pictures of props after it
+ * --look x,y,z[,far] out.png             the same, from wherever one sees that point well
+ * --cells x0 y0 z0 x1 y1 z1              prints what is in these cells, floor by floor from above (north up)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
+ * --fit out.txt kind ...                 the declared boxes of these kinds without the air in them
+ * --tight                                named places where whoever stands there stands in something
+ * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
  * </pre>
  */
 public final class PlanetPreview {
@@ -71,6 +78,9 @@ public final class PlanetPreview {
 	private static boolean fog = true;
 	private static double tilt = 0.55;
 	private static double zoom = 1.0;
+	private static boolean markLoose;
+	/** The quads of the prop being drawn that hang together with nothing. */
+	private static List<float[]> loose = List.of();
 	private static double @Nullable [] air;
 	/** The overlays shown (without --show: none, but all their props where an anchor stands). */
 	private static @Nullable List<String> shown;
@@ -137,6 +147,14 @@ public final class PlanetPreview {
 					view(new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 75.0, args[++i]);
 					done(args[i], start);
 				}
+				case "--look" -> {
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					Vec3 at = new Vec3(c[0], c[1], c[2]);
+					Vec3 eye = eye(at, c.length > 3 ? c[3] : 4.5);
+					Vec3 to = at.subtract(eye);
+					view(eye, Math.toDegrees(Math.atan2(-to.x, to.z)), -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), 70.0, args[++i]);
+					done(args[i], start);
+				}
 				case "--at" -> {
 					String[] parts = args[++i].split(",");
 					OsmaraMap.Mark mark = OsmaraMap.get().mark(parts[0]);
@@ -156,7 +174,9 @@ public final class PlanetPreview {
 					}
 
 					int variant = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+					loose = markLoose ? PlanetFloats.loose(parts[0], variant) : List.of();
 					sheet(b -> model.draw(b, variant), args[++i]);
+					loose = List.of();
 					done(args[i], start);
 				}
 				case "--model" -> {
@@ -217,10 +237,30 @@ public final class PlanetPreview {
 					java.util.Collections.sort(lines);
 					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), lines);
 				}
+				case "--tight" -> code |= PlanetCheck.tight();
 				case "--check" -> code = PlanetCheck.run();
+				case "--cells" -> {
+					int[] at = new int[6];
+
+					for (int k = 0; k < 6; k++) {
+						at[k] = Integer.parseInt(args[++i]);
+					}
+
+					PlanetFloats.cells(at);
+				}
 				case "--settle" -> code = PlanetFloats.settle(args[++i], args[++i]);
+				case "--loose" -> code = PlanetFloats.loose(args[++i]);
+				case "--mark-loose" -> markLoose = true;
 				case "--floats" -> {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
+				case "--fit" -> {
+					code = PlanetGhosts.fit(args[i + 1], java.util.Arrays.asList(args).subList(i + 2, args.length));
+					i = args.length;
+				}
+				case "--ghosts" -> {
+					code = PlanetGhosts.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
 				}
 				case "--films" -> code = PlanetCheck.films();
@@ -256,6 +296,50 @@ public final class PlanetPreview {
 		}
 
 		throw new IllegalArgumentException("No area " + id);
+	}
+
+	/** Where one sees a point best from: a free place round it, about so far away and a little above. */
+	private static Vec3 eye(Vec3 at, double far) {
+		Vec3 best = at.add(0.0, 1.0, far);
+		double most = -1.0E9;
+
+		for (int turn = 0; turn < 24; turn++) {
+			for (double up : new double[] {18, 5, 35, -12, 55}) {
+				for (double part : new double[] {1.0, 0.75, 0.5, 1.4}) {
+					double a = Math.toRadians(turn * 15);
+					double e = Math.toRadians(up);
+					Vec3 eye = at.add(Math.sin(a) * Math.cos(e) * far * part, Math.sin(e) * far * part, Math.cos(a) * Math.cos(e) * far * part);
+					double score = -Math.abs(up - 18) * 0.004 - Math.abs(part - 1.0) * 0.4;
+
+					for (double[] o : new double[][] {{0, 0.15, 0}, {0, 0.7, 0}, {0, -0.3, 0}, {0.5, 0.2, 0}, {-0.5, 0.2, 0}, {0, 0.2, 0.5}, {0, 0.2, -0.5}}) {
+						score += free(eye, at.add(o[0], o[1], o[2])) ? 1.0 : 0.0;
+					}
+
+					if (score > most && free(eye, eye)) {
+						most = score;
+						best = eye;
+					}
+				}
+			}
+		}
+
+		return best;
+	}
+
+	private static boolean free(Vec3 from, Vec3 to) {
+		int steps = Math.max(1, (int) (from.distanceTo(to) / 0.15));
+
+		for (int i = 0; i <= steps; i++) {
+			Vec3 at = from.lerp(to, i / (double) steps);
+			BlockState state = OsmaraMap.get().at((int) Math.floor(at.x), (int) Math.floor(at.y), (int) Math.floor(at.z));
+
+			// (What it hangs on or stands in may hide the last bit.)
+			if (state.blocksMotion() && !state.is(Blocks.BARRIER) && at.distanceTo(to) > 0.35) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private static void done(String out, long start) {
@@ -479,7 +563,8 @@ public final class PlanetPreview {
 
 			for (BlockQuads.Quad quad : list) {
 				float shade = quad.bright ? 1.0F : shade(quad);
-				raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright, !quad.shade);
+				boolean marked = !loose.isEmpty() && loose.stream().anyMatch(q -> Arrays.equals(q, quad.xyz));
+				raster.quad(quad.xyz, quad.uv, marked ? quads.texture("minecraft:block/magenta_concrete") : quad.texture, marked ? 0xFFFFFF : quad.tint, new float[] {shade, shade, shade, shade}, quad.bright || marked, !quad.shade);
 			}
 
 			int[] pixels = raster.finish();
@@ -767,15 +852,12 @@ public final class PlanetPreview {
 						continue;
 					}
 
-					PropModels.Model model = PropModels.of(prop.type().id);
+					List<BlockQuads.Quad> list = new ArrayList<>();
 
-					if (model == null) {
+					if (!PropModels.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop)) {
 						System.err.println("No model for prop " + prop.type().id);
 						continue;
 					}
-
-					List<BlockQuads.Quad> list = new ArrayList<>();
-					model.draw(new MeshBuilder(sink(list, prop.x(), prop.y(), prop.z(), prop.yaw())), prop.variant());
 
 					for (BlockQuads.Quad q : list) {
 						Arrays.fill(light, q.bright ? 1.0F : l * shade(q));
@@ -783,7 +865,7 @@ public final class PlanetPreview {
 					}
 				}
 
-				if (!s.is(Blocks.SNOW)) {
+				if (!s.is(Blocks.SNOW) && s.getFluidState().isEmpty()) {
 					return;
 				}
 			}
@@ -806,7 +888,7 @@ public final class PlanetPreview {
 				}
 			}
 
-			if (!s.getFluidState().isEmpty() && s.is(Blocks.WATER)) {
+			if (!s.getFluidState().isEmpty() && (s.is(Blocks.WATER) || OsmaraBlocks.anchor(s))) {
 				return;
 			}
 

@@ -181,8 +181,9 @@ final class Yard {
 		// Washing over the street; flags of that spring, faded.
 		Building.span(c, "span_laundry", 285.2, F + 6.4, 330.8, 292.8, F + 5.4, 331.6, 4);
 		Building.span(c, "span_flags", 301.6, F + 5.6, 334.6, 302.6, F + 5.2, 334.8, 2);
+		Building.pole(c, 310.6, F + 4.2, 345.0);
 		Building.span(c, "span_flags", 310.6, F + 4.2, 345.0, 315.8, F + 5.4, 341.2, 5);
-		Building.span(c, "span_cable", 302.2, F + 5.2, 341.4, 313.6, F + 3.6, 346.4, 1);
+		Building.span(c, "span_cable", 301.7, F + 3.8, 341.7, 313.6, F + 3.6, 346.4, 1);
 
 		// What fell from carts and hands on the way to the ships.
 		Object[][] things = {

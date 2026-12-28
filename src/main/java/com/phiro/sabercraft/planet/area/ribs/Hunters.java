@@ -137,6 +137,9 @@ final class Hunters {
 			}
 		}
 
+		Building.pole(c, 631.0, 49.4, 624.6);
+		Building.pole(c, 641.2, 47.0, 622.8);
+		Building.pole(c, 646.0, 46.8, 618.8);
 		Building.span(c, "span_flags", 622.6, 48.6, 618.6, 631.0, 49.4, 624.6, 5);
 		Building.span(c, "span_nets", 641.2, 47.0, 622.8, 646.0, 46.8, 618.8, 1);
 		post(c, 627.0, y(c, 627.0, 619.4), 619.4, -140, 0);
@@ -198,7 +201,7 @@ final class Hunters {
 		}
 
 		Building.span(c, "span_flags", 634.6, 47.2, 670.0, 645.6, 47.2, 665.6, 7);
-		c.prop("ribs_chime", 645.4, 46.0, 665.6, 0, 3);
+		c.prop("ribs_chime", 645.55, 46.2, 665.6, 0, 3);
 		c.prop("ribs_chime", 634.9, 46.2, 670.2, 0, 7);
 		prop(c, "ribs_tally", 639.4, 665.0, 20, 2);
 		prop(c, "bench_stone", 641.0, 665.4, 0, 0);
@@ -360,7 +363,7 @@ final class Hunters {
 			Vec3 r = Leviathan.right(along).scale(i % 2 == 0 ? 2.4 : -2.4);
 			double top = a.y - 2.6;
 			c.prop("ribs_chime", a.x + r.x, top - 1.0, a.z + r.z, i * 30, i);
-			c.prop("span_rope", a.x + r.x * 0.75, a.y - 0.9, a.z + r.z * 0.75, 0, 0);
+			Building.span(c, "span_rope", a.x + r.x * 0.3, a.y - 0.7, a.z + r.z * 0.3, a.x + r.x, top + 0.02, a.z + r.z, 0);
 		}
 	}
 

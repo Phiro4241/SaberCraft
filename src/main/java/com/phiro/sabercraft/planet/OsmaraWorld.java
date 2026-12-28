@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
 
@@ -26,7 +27,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.phiro.sabercraft.SaberCraft;
 
@@ -149,6 +152,14 @@ public final class OsmaraWorld {
 	/** The overlays shown on a planet. */
 	public static Set<String> shown(int index) {
 		return SHOWN.getOrDefault(index, Set.of());
+	}
+
+	/** What the client sees shown on its planet (put here by it: this side does not know the client). */
+	public static volatile Supplier<Set<String>> seen = Set::of;
+
+	/** What the props in a cell of a planet collide with as it is shown now ({@link OsmaraMap#shape}). */
+	public static @Nullable VoxelShape shape(Level level, BlockPos pos) {
+		return OsmaraMap.get().shape(Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()), level.isClientSide() ? seen.get() : shown(Osmara.index(pos.getX())));
 	}
 
 	/** Shows exactly these overlays on a planet; what is loaded already changes at once. */

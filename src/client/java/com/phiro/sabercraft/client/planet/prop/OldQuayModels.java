@@ -209,6 +209,8 @@ final class OldQuayModels {
 		}
 
 		k.mat(OldquayTiles.BARRIER_PAINT).box(-1.0, 0.82, -0.02, broken ? 0.25 : 1.0, 1.04, 0.03).box(-1.0, 0.42, -0.02, 1.0, 0.6, 0.03);
+		// (The lower board hangs on two irons across the legs.)
+		k.mat(CommonTiles.IRON).box(-0.87, 0.5, -0.17, -0.83, 0.53, 0.17).box(0.83, 0.5, -0.17, 0.87, 0.53, 0.17);
 		k.mat(CommonTiles.LAMP_DEAD).latheAt(-0.85, 1.05, 0, 8, 0.07, 0, 0.075, 0.09, 0.04, 0.14, 0, 0.145);
 	}
 
@@ -238,7 +240,7 @@ final class OldQuayModels {
 		k.mat(CommonTiles.IRON).hoop(0, 0.33, 0, 0.285, 0.018, 16, 4, 1);
 
 		if (lit) {
-			k.mat(CommonTiles.LAMP_WARM, 0xFFFFF0C8).bright().ball(0, 0.32, 0, 0.09, 0.15, 0.09, 8, 5, -90, 90).lit();
+			k.mat(CommonTiles.LAMP_WARM, 0xFFFFF0C8).bright().ball(0, 0.32, 0, 0.09, 0.15, 0.09, 8, 5, -90, 90).lit().mat(CommonTiles.IRON).bar(0, 0.0, 0, 0, 0.2, 0, 0.03, 0.03, 6);
 		}
 
 		k.end();
@@ -535,7 +537,7 @@ final class OldQuayModels {
 		HomeModels.jar(k, 0.35, 2.0, 0.35, 0.05, 0.13, 2);
 		HomeModels.jar(k, 0.5, 2.0, 0.35, 0.05, 0.16, 5);
 		HomeKitchen.plateStack(k, 1.0, 2.0, 0.33, 7);
-		k.mat(CommonTiles.STEEL).bar(-1.4, 1.84, 0.36, 1.4, 1.84, 0.36, 0.012, 0.012, 5);
+		k.mat(CommonTiles.STEEL).bar(-1.4, 1.84, 0.36, 1.4, 1.84, 0.36, 0.012, 0.012, 5).bar(-1.38, 1.84, 0.36, -1.38, 1.91, 0.36, 0.01, 0.01, 4).bar(1.38, 1.84, 0.36, 1.38, 1.91, 0.36, 0.01, 0.01, 4).bar(0, 1.84, 0.36, 0, 1.91, 0.36, 0.01, 0.01, 4);
 
 		for (int i = 0; i < 5; i++) {
 			double x = -1.2 + i * 0.3;
@@ -780,7 +782,7 @@ final class OldQuayModels {
 			double a = k.r(i + 30) * Math.PI * 2;
 			double u = k.r(i + 50) < 0.5 ? 0 : 0.5;
 			double w = k.r(i + 70) < 0.5 ? 0 : 0.5;
-			k.at(Math.cos(a) * far, 0.008 + i * 0.003, Math.sin(a) * far, k.r(i + 90) * 360, (k.r(i + 110) - 0.5) * 6, 0);
+			k.at(Math.cos(a) * far, 0.008 + i * 0.003 + k.ground(Math.cos(a) * far, Math.sin(a) * far), Math.sin(a) * far, k.r(i + 90) * 360, (k.r(i + 110) - 0.5) * 6, 0);
 			k.mat(drawn ? OldquayTiles.KIDS_A + i % 3 : OldquayTiles.PAPER_BOAT).both(true).onTop(-0.13, -0.17, 0.13, 0.17, 0, u, w, u + 0.5, w + 0.5).both(false).end();
 		}
 	}
@@ -822,7 +824,7 @@ final class OldQuayModels {
 			k.mat(CommonTiles.STEEL, BRASS).beam(Math.cos(a) * 0.03, 0.72, Math.sin(a) * 0.03, Math.cos(a) * 0.18, 0.68, Math.sin(a) * 0.18, 0.012, 0.03).mat(CommonTiles.BOARD_BROWN, 0xFFE0C8B0);
 		}
 
-		k.mat(CommonTiles.STEEL, BRASS).lathe(10, 0.09, 1.16, 0.09, 1.24, 0.04, 1.27, 0.04, 1.34);
+		k.mat(CommonTiles.STEEL, BRASS).lathe(10, 0, 1.155, 0.09, 1.16, 0.09, 1.24, 0.04, 1.27, 0.04, 1.4);
 		k.at(0, 1.42, 0, 0, 90 - 24, 0);
 		k.mat(CommonTiles.STEEL, BRASS).lathe(14, 0, -0.52, 0.032, -0.52, 0.032, -0.42, 0.045, -0.4, 0.045, -0.1, 0.06, -0.08, 0.06, 0.3, 0.078, 0.32, 0.078, 0.66, 0.088, 0.68, 0.088, 0.74, 0.07, 0.74, 0.07, 0.7);
 		k.mat(CommonTiles.LEATHER, 0xFF6A4030).lathe(14, 0.0465, -0.36, 0.0465, -0.14);

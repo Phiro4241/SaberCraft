@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.Noise;
 
 /**
@@ -198,6 +199,53 @@ final class Kit {
 	Kit end() {
 		this.b.pop();
 		return this;
+	}
+
+	/** How far the ground lies over the prop's foot at a point beside it (0 where there is none within a step): what is strewn over uneven ground goes along with it. */
+	double ground(double x, double z) {
+		double up = PropModels.ground(x, z, 1.3);
+		return Double.isNaN(up) ? 0.0 : up;
+	}
+
+	/** Whether there is ground within a step at a point beside the prop's foot (else what would lie there is better left out). */
+	boolean grounded(double x, double z) {
+		return !Double.isNaN(PropModels.ground(x, z, 1.3));
+	}
+
+	/** The ground where something r wide lies: as low as its lowest side, if that is not over an edge. */
+	double low(double x, double z, double r) {
+		double mid = this.ground(x, z);
+		double low = mid;
+
+		for (int i = 0; i < 4; i++) {
+			double side = PropModels.ground(x + (i == 0 ? r : i == 1 ? -r : 0), z + (i == 2 ? r : i == 3 ? -r : 0), 1.3);
+
+			if (side < low && side > mid - 0.4) {
+				low = side;
+			}
+		}
+
+		return low;
+	}
+
+	/**
+	 * How far it is from a point of the prop to the next block in a direction (of length 1), at most {@code most}; 0: there is none so near (or the
+	 * prop stands nowhere). What hangs is led up to what is over it that way, what is tied between two walls to the walls.
+	 */
+	double reach(double x, double y, double z, double dx, double dy, double dz, double most) {
+		double far = PropModels.reach(x, y, z, dx, dy, dz, most);
+		return Double.isNaN(far) ? 0.0 : far;
+	}
+
+	/** Whether there is a block in a direction, at most {@code most} from a point of the prop. */
+	boolean reaches(double x, double y, double z, double dx, double dy, double dz, double most) {
+		return !Double.isNaN(PropModels.reach(x, y, z, dx, dy, dz, most));
+	}
+
+	/** How far the ceiling is over the point (0, 1, 0) from which hung things hang, if it is higher than that. */
+	double over(double x, double z) {
+		double up = this.reach(x, 1.0, z, 0, 1, 0, 12.0);
+		return up < 0.03 ? 0.0 : up;
 	}
 
 	static Vector3f p(double x, double y, double z) {

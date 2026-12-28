@@ -32,7 +32,7 @@ final class UpperTownModels {
 		PropModels.add("well_gear", Kit.of(UpperTownModels::wellGear));
 		PropModels.add("sign_scratch", Kit.of(UpperTownModels::scratch));
 		PropModels.add("glass_panel", Kit.of(UpperTownModels::glassPanel));
-		PropModels.add("ribbons", Kit.of(k -> ribbons(k, 0, 1.0, 0, 5, 0.1)));
+		PropModels.add("ribbons", Kit.of(UpperTownModels::ribbonsHung));
 	}
 
 	// --- Plants ------------------------------------------------------------------------------------------
@@ -113,6 +113,23 @@ final class UpperTownModels {
 	}
 
 	/** Ribbons tied to something: {@code n} of them from a height. */
+	/** A bunch of them on a ring; where the ceiling is higher the ring hangs on a cord. */
+	private static void ribbonsHung(Kit k) {
+		double up = k.reach(0, 1.0, 0, 0, 1, 0, 4.0);
+		k.mat(CommonTiles.ROPE).hoop(0, 1.0, 0, 0.1, 0.014, 8, 4, 1);
+
+		if (up > 0.03) {
+			k.bar(0, 1.12, 0, 0, 1.0 + up, 0, 0.01, 0.01, 3);
+
+			for (int i = 0; i < 3; i++) {
+				double a = Math.PI * 2 * i / 3;
+				k.bar(Math.cos(a) * 0.1, 1.0, Math.sin(a) * 0.1, 0, 1.13, 0, 0.008, 0.008, 3);
+			}
+		}
+
+		ribbons(k, 0, 1.0, 0, 5, 0.1);
+	}
+
 	static void ribbons(Kit k, double x, double y, double z, int n, double r) {
 		k.both(true);
 
@@ -397,7 +414,7 @@ final class UpperTownModels {
 			}
 		}
 
-		k.mat(CommonTiles.WOOD_GREY).beam(-1.0, 2.05, -0.62, -1.0, 2.6, 0, 0.08, 0.08).beam(-1.0, 2.05, 0.62, -1.0, 2.6, 0, 0.08, 0.08).beam(1.0, 2.05, -0.62, 1.0, 2.6, 0, 0.08, 0.08).beam(1.0, 2.05, 0.62, 1.0, 2.6, 0,
+		k.mat(CommonTiles.WOOD_GREY).box(-1.06, 2.0, -0.05, -0.94, 2.56, 0.05).box(0.94, 2.0, -0.05, 1.06, 2.56, 0.05).beam(-1.0, 2.05, -0.62, -1.0, 2.6, 0, 0.08, 0.08).beam(-1.0, 2.05, 0.62, -1.0, 2.6, 0, 0.08, 0.08).beam(1.0, 2.05, -0.62, 1.0, 2.6, 0, 0.08, 0.08).beam(1.0, 2.05, 0.62, 1.0, 2.6, 0,
 				0.08, 0.08);
 	}
 

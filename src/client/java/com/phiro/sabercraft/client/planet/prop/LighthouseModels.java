@@ -357,7 +357,7 @@ final class LighthouseModels {
 
 	/** Shells, bones and bits of glass on threads: every one of them tells another wind. Hangs from the cell's top. */
 	private static void chime(Kit k) {
-		k.mat(CommonTiles.ROPE).bar(0, 1, 0, 0, 0.82, 0, 0.008, 0.008, 4);
+		k.mat(CommonTiles.ROPE).bar(0, 1 + k.over(0, 0), 0, 0, 0.82, 0, 0.008, 0.008, 4);
 		k.mat(CommonTiles.WOOD_GREY).hoop(0, 0.8, 0, 0.2, 0.014, 12, 5, 1);
 
 		for (int i = 0; i < 3; i++) {

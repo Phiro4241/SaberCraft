@@ -123,6 +123,7 @@ final class HighlandsModels {
 				stem(k, l, 0.48, 0.07, 0.1);
 				k.end();
 				k.mat(CommonTiles.BOARD_GREY).box(-0.42 * grow, 0.62, -0.36, 0.42 * grow, 0.67, 0.02).box(-0.46 * grow, 0.14, -0.4, 0.46 * grow, 0.2, 0.06);
+				k.mat(CommonTiles.WOOD_GREY).box(-0.26, 0.66, -0.46, 0.26, 1.23, -0.405);
 				k.mat(UpperTiles.NAMES_A).quarter(k.v >> 3 & 3, -0.24, 0.72, 0.24, 1.2, -0.4);
 				k.mat(CommonTiles.SHELL).ball(0.26, 0.72, -0.12, 0.055, 6, 4);
 			}
@@ -244,11 +245,16 @@ final class HighlandsModels {
 		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, 0.55, 0, -0.55, 0.45, 0.4, 2, 30).cross(k.r(41) < 0.4 ? UpperTiles.LAVENDER : CommonTiles.TUFT, 0xFFF4ECD8, -0.5, 0, 0.3, 0.4, 0.36, 2, 80);
 
 		if (k.r(42) < 0.5) {
-			UpperTownModels.ribbons(k, kind == 4 ? 0.4 : 0, kind == 1 || kind == 6 ? 1.45 : kind == 4 ? 1.66 : kind == 5 ? 0.9 : 1.08, kind == 1 ? 0.0 : kind == 4 ? -0.3 : 0.42, 3, 0.06);
+			double x = kind == 4 ? 0.4 : 0;
+			double y = kind == 1 || kind == 6 ? 1.45 : kind == 4 ? 1.66 : kind == 5 ? 0.9 : 1.08;
+			double z = kind == 1 ? 0.0 : kind == 4 ? -0.3 : 0.42;
+			// A ring of cord, tied to what stands there.
+			k.mat(CommonTiles.ROPE).hoop(x, y, z, 0.06, 0.012, 8, 3, 1).bar(x, y, z - 0.05, x, y - 0.02, z - 0.55, 0.012, 0.012, 3);
+			UpperTownModels.ribbons(k, x, y, z, 3, 0.06);
 		}
 
 		if (k.r(43) < 0.35) {
-			k.mat(CommonTiles.SHELL).ball(-0.32, 0.03, 0.55, 0.08, 0.05, 0.06, 6, 4, -90, 90).ball(-0.18, 0.03, 0.62, 0.05, 0.04, 0.05, 6, 4, -90, 90);
+			k.mat(CommonTiles.SHELL).ball(-0.32, 0.03 + k.ground(-0.32, 0.55), 0.55, 0.08, 0.05, 0.06, 6, 4, -90, 90).ball(-0.18, 0.03 + k.ground(-0.18, 0.62), 0.62, 0.05, 0.04, 0.05, 6, 4, -90, 90);
 		}
 	}
 
@@ -359,7 +365,7 @@ final class HighlandsModels {
 		}
 
 		// What hangs in it.
-		double[][] hang = {{3.4, 4.5, 0.1}, {2.4, 4.0, 1.3}, {4.4, 4.9, -0.2}, {1.6, 3.4, -0.9}, {4.2, 4.6, 2.1}, {3.3, 4.6, -2.0}, {2.9, 4.2, 1.5}, {5.2, 5.1, -0.1}};
+		double[][] hang = {{3.4, 4.5, 0.1}, {2.4, 4.0, 1.3}, {4.4, 4.9, -0.2}, {1.6, 3.4, -0.9}, {4.2, 4.8, 2.1}, {3.3, 4.6, -2.0}, {2.9, 4.2, 1.5}, {5.2, 5.1, -0.1}};
 
 		for (int i = 0; i < hang.length; i++) {
 			double x = hang[i][0];
@@ -371,7 +377,7 @@ final class HighlandsModels {
 			}
 
 			double l = 0.6 + 0.9 * k.r(60 + i);
-			k.mat(CommonTiles.ROPE).bar(x + 0.2, y - l, z, x + 0.2, y, z, 0.009, 0.009, 3);
+			k.mat(CommonTiles.ROPE).bar(x + 0.2, y - l, z, x + 0.2, y, z, 0.009, 0.009, 3).bar(x + 0.2, y, z, x - 0.04, y + 0.04, z, 0.009, 0.009, 3);
 
 			if (i % 3 == 0) {
 				k.mat(UpperTiles.FLOAT_LAMP).bright().ball(x + 0.2, y - l - 0.1, z, 0.12, 8, 5).lit();
@@ -561,6 +567,8 @@ final class HighlandsModels {
 	/** A dry stone wall along x, 1 high, 0.6 thick, with stones on edge along its top. */
 	private static void drystone(Kit k, int length, boolean fallen) {
 		double half = length / 2.0;
+		// How far the uppermost course is still there.
+		double kept = -half;
 
 		for (int course = 0; course < 4; course++) {
 			double y0 = course * 0.205 - 0.03;
@@ -581,9 +589,12 @@ final class HighlandsModels {
 				boolean gone = fallen && (x + x1) / 2 > 0.15 - course * 0.32 && (x + x1) / 2 < 0.98 - 0.02 * course;
 
 				if (!gone) {
+					kept = course == 3 ? x1 : kept;
+					// (The lowest ones reach down to the ground, where it falls away.)
+					double foot = course > 0 ? 0.0 : Math.max(-0.6, Math.min(0.0, Math.min(k.ground(x + 0.02, 0), k.ground(x1 - 0.02, 0))));
 					double in = 0.045 * Noise.hash(course * 31 + i, k.v, 2, 941);
 					k.mat(i % 3 == 0 ? CommonTiles.ROCK_SALT : CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.76 + 0.34 * Noise.hash(course * 31 + i, k.v, 3, 941)));
-					k.box(x + 0.008, y0, -thick + in, x1 - 0.008, y0 + h - 0.012 * r, thick - in * 0.8, Kit.ALL & ~Kit.DOWN);
+					k.box(x + 0.008, y0 + foot, -thick + in, x1 - 0.008, y0 + h - 0.012 * r, thick - in * 0.8, Kit.ALL & ~Kit.DOWN);
 				}
 
 				x = x1;
@@ -598,7 +609,7 @@ final class HighlandsModels {
 			float r = Noise.hash(i, k.v, 4, 941);
 			double w = 0.13 + 0.1 * r;
 
-			if (!fallen || x < -0.5) {
+			if (x + w / 2 < kept) {
 				k.mat(CommonTiles.ROCK, Kit.shade(0xFFF4EADC, 0.8 + 0.34 * Noise.hash(i, k.v, 5, 941)));
 				k.at(x + w / 2, 0.78, 0, 0, 0, 16 * (r - 0.3)).box(-w / 2 + 0.01, 0, -0.2 - 0.05 * r, w / 2 - 0.01, 0.19 + 0.08 * r, 0.21, Kit.STAND).end();
 			}
@@ -609,15 +620,17 @@ final class HighlandsModels {
 
 		if (fallen) {
 			for (int j = 0; j < 9; j++) {
-				k.mat(CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.8 + 0.3 * k.r(80 + j))).rock(k.r(60 + j, 0.0, 1.0), 0, k.r(70 + j, -0.1, 0.95), 0.16 + 0.08 * k.r(j), 0.14, 0.15, j, true);
+				k.mat(CommonTiles.ROCK, Kit.shade(0xFFFFF6EA, 0.8 + 0.3 * k.r(80 + j))).rock(k.r(60 + j, 0.0, 1.0), k.low(k.r(60 + j, 0.0, 1.0), k.r(70 + j, -0.1, 0.95), 0.12), k.r(70 + j, -0.1, 0.95), 0.16 + 0.08 * k.r(j), 0.14, 0.15, j, true);
 			}
 		}
 
-		if (k.r(90) < 0.5) {
+		if (k.r(90) < 0.5 && !fallen) {
 			k.spot(CommonTiles.LICHEN, 0xFFFFFFFF, k.r(91, -half + 0.4, half - 0.4), 0.84, 0, 0.5);
 		}
 
-		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, k.r(92, -half + 0.3, half - 0.3), 0, 0.36, 0.5, 0.4, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, k.r(93, -half + 0.3, half - 0.3), 0, -0.36, 0.45, 0.36, 2, 60);
+		double left = k.r(92, -half + 0.3, half - 0.3);
+		double right = k.r(93, -half + 0.3, half - 0.3);
+		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, left, k.low(left, 0.36, 0.2), 0.36, 0.5, 0.4, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, right, k.low(right, -0.36, 0.2), -0.36, 0.45, 0.36, 2, 60);
 	}
 
 	/** Steps over a wall that runs along x: two boards on each side, a post to hold on to. */
@@ -626,7 +639,8 @@ final class HighlandsModels {
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.board(-0.5, 0.29, s * 0.78 - 0.15, 0.5, 0.35, s * 0.78 + 0.15).board(-0.5, 0.64, s * 0.46 - 0.15, 0.5, 0.7, s * 0.46 + 0.15);
-			k.mat(CommonTiles.WOOD_GREY).box(-0.38, 0, s * 0.78 - 0.08, -0.26, 0.29, s * 0.78 + 0.08).box(0.26, 0, s * 0.78 - 0.08, 0.38, 0.29, s * 0.78 + 0.08).box(-0.38, 0, s * 0.46 - 0.08, -0.26, 0.64, s * 0.46 + 0.08)
+			double foot = Math.min(0, Math.max(-0.6, k.low(0, s * 0.78, 0.4)));
+			k.mat(CommonTiles.WOOD_GREY).box(-0.38, foot, s * 0.78 - 0.08, -0.26, 0.29, s * 0.78 + 0.08).box(0.26, foot, s * 0.78 - 0.08, 0.38, 0.29, s * 0.78 + 0.08).box(-0.38, 0, s * 0.46 - 0.08, -0.26, 0.64, s * 0.46 + 0.08)
 					.box(0.26, 0, s * 0.46 - 0.08, 0.38, 0.64, s * 0.46 + 0.08);
 			k.mat(CommonTiles.BOARD_GREY);
 		}
@@ -790,7 +804,7 @@ final class HighlandsModels {
 		});
 
 		if (k.kind(2) == 0) {
-			k.mat(UpperTiles.STAR_SEVEN).onSouth(-0.38, 0.75, 0.38, 1.55, 0.262, 0, 0, 1, 1);
+			k.mat(UpperTiles.STAR_SEVEN).onSouth(-0.38, 0.75, 0.38, 1.55, 0.243, 0, 0, 1, 1);
 		}
 
 		k.end();

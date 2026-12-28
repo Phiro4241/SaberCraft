@@ -207,7 +207,7 @@ final class Outskirts {
 		Bits.glow(c, "grave_lamp", 181.4, y, 315.5, 0, 1, 11);
 		c.prop("dew_basin", 185.4, y, 317.2, 0, 1);
 		c.prop("bench_stone", 180.2, y, 317.2, -60, 2);
-		c.prop("ribbons", 183.6, y + 2.0, 316.4, 0, 5);
+		c.prop("ribbons", 183.6, y + 2.0, 316.1, 0, 5);
 		c.mark("upper.shrine", 182.5, y, 317.6, 180);
 		double gx = 196.4;
 		double gz = 317.0;

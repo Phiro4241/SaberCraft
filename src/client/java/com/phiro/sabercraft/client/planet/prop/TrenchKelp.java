@@ -102,6 +102,8 @@ final class TrenchKelp {
 			double wave = k.r(i + 40, 0.05, 0.22);
 			blade(k, t -> Kit.p(x + Math.cos(turn) * wave * Math.sin(t * 7 + turn), -h * t + 0.05, z + Math.sin(turn) * wave * Math.sin(t * 7 + turn)), Kit.p(-Math.sin(turn), 0, Math.cos(turn)),
 					k.r(i + 50, 0.16, 0.34), 7, k.pick(i + 60, LEAVES), 160);
+			// They all grow from one place.
+			k.mat(DeepTiles.KELP_BARK).bar(0, 0.06, 0, x, 0.03, z, 0.05, 0.03, 5);
 		}
 	}
 
@@ -170,6 +172,11 @@ final class TrenchKelp {
 		int colour = k.pick(1, CUPS);
 		int n = 8 + k.v % 5;
 
+		if (wall) {
+			// The crust they grow from.
+			k.mat(DeepTiles.KELP_BARK, Kit.mix(0xFFC8C0B8, colour, 0.25)).heap(0, -0.02, 0, 0.66, 0.08, 0.66, k.v, 0.5);
+		}
+
 		for (int i = 0; i < n; i++) {
 			double a = k.r(i, 0, Math.PI * 2);
 			double r = Math.sqrt(k.r(i + 20, 0, 1)) * 0.62;
@@ -177,8 +184,14 @@ final class TrenchKelp {
 			double h = s * k.r(i + 60, 1.2, 3.0);
 			double x = Math.cos(a) * r;
 			double z = Math.sin(a) * r;
-			k.mat(DeepTiles.KELP_BARK, Kit.mix(0xFFFFFFFF, colour, 0.5)).latheAt(x, -0.01, z, 6, s * 0.8, 0, s * 0.6, h * 0.5, s, h * 0.86, s * 0.86, h);
-			k.mat(DeepTiles.GOLD_LIGHT, Kit.mix(colour == 0xFFFFFFFF ? 0xFF7CF4DC : colour, 0xFFFFFFFF, 0.25)).bright().disc(x, h - 0.004, z, s * 0.84, 6, true).lit();
+			double y = wall ? 0.0 : k.low(x, z, s * 0.6);
+
+			if (!wall && !k.grounded(x, z)) {
+				continue;
+			}
+
+			k.mat(DeepTiles.KELP_BARK, Kit.mix(0xFFFFFFFF, colour, 0.5)).latheAt(x, y - 0.01, z, 6, s * 0.8, 0, s * 0.6, h * 0.5, s, h * 0.86, s * 0.86, h);
+			k.mat(DeepTiles.GOLD_LIGHT, Kit.mix(colour == 0xFFFFFFFF ? 0xFF7CF4DC : colour, 0xFFFFFFFF, 0.25)).bright().disc(x, y + h - 0.004, z, s * 0.84, 6, true).lit();
 		}
 
 		k.holo(DeepTiles.HALO_SPOT, colour == 0xFFFFFFFF ? 0xFF58D8C4 : colour, 130).onTop(-1.3, -1.3, 1.3, 1.3, 0.04, 0, 0, 1, 1);
@@ -261,7 +274,7 @@ final class TrenchKelp {
 			double a = Math.toRadians(40 + i * 80 + k.r(i, -20, 20));
 			double x = Math.cos(a) * 1.7;
 			double z = Math.sin(a) * 1.5;
-			k.at(x, 0.12, z, k.r(i + 5, 0, 360)).mat(DeepTiles.CRAB_SHELL, 0xFFE0DCC8);
+			k.at(x, 0.12 + k.low(x, z, 0.4), z, k.r(i + 5, 0, 360)).mat(DeepTiles.CRAB_SHELL, 0xFFE0DCC8);
 			k.bar(-0.6, 0, 0, 0.1, 0.14, 0.1, 0.15, 0.11, 6).bar(0.1, 0.14, 0.1, 0.8, -0.06, -0.05, 0.12, 0.02, 6).end();
 		}
 	}

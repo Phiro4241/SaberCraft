@@ -106,8 +106,8 @@ final class FlatsThings {
 		// Dried weed and beards of salt under it.
 		for (int i = 0; i < 4; i++) {
 			double a = k.r(s + 20 + i, 0, Math.PI * 2);
-			k.mat(CommonTiles.KELP, 0xFFB0A070).both(true).quad(Kit.p(Math.cos(a) * 0.36 - 0.12, 0.34, Math.sin(a) * 0.36), Kit.p(Math.cos(a) * 0.4 - 0.1, -0.55 - 0.2 * i, Math.sin(a) * 0.4),
-					Kit.p(Math.cos(a) * 0.4 + 0.12, -0.5 - 0.2 * i, Math.sin(a) * 0.4), Kit.p(Math.cos(a) * 0.36 + 0.12, 0.34, Math.sin(a) * 0.36), 0, 0, 0.6, 1).both(false);
+			k.mat(CommonTiles.KELP, 0xFFB0A070).both(true).quad(Kit.p(Math.cos(a) * 0.09 - 0.12, 0.15, Math.sin(a) * 0.09), Kit.p(Math.cos(a) * 0.4 - 0.1, -0.55 - 0.2 * i, Math.sin(a) * 0.4),
+					Kit.p(Math.cos(a) * 0.4 + 0.12, -0.5 - 0.2 * i, Math.sin(a) * 0.4), Kit.p(Math.cos(a) * 0.09 + 0.12, 0.15, Math.sin(a) * 0.09), 0, 0, 0.6, 1).both(false);
 		}
 
 		k.end();
@@ -301,7 +301,7 @@ final class FlatsThings {
 		}
 
 		switch (kind) {
-			case 0 -> k.at(0, 1.95, 0, 0, -8, 6).mat(HarbourTiles.BUOY_PAINT, Kit.RED).both(true).lathe(11, 0.34, -0.06, 0.24, 0.02, 0.2, 0.16, 0.08, 0.24, 0, 0.25).both(false).end();
+			case 0 -> k.at(0, 1.89, 0, 0, -8, 6).mat(HarbourTiles.BUOY_PAINT, Kit.RED).both(true).lathe(11, 0.34, -0.06, 0.22, 0.02, 0.19, 0.1, 0.08, 0.155, 0, 0.16).both(false).end();
 			case 1 -> k.at(0, 1.94, 0, 0, 6, -9).mat(CommonTiles.RUST).lathe(10, 0.21, -0.02, 0.17, 0.28, 0, 0.28).mat(CommonTiles.IRON).bow(-0.2, 0, 0, 0.2, 0, 0, 0, -0.1, 0.26, 0.012, 6, 3).end();
 			case 2 -> {
 				k.mat(HomeTiles.KNIT, 0xFFC2553F).lathe(10, 0.24, 1.5, 0.27, 1.56, 0.22, 1.64);

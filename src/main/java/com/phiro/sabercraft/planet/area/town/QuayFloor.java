@@ -205,7 +205,7 @@ final class QuayFloor {
 		c.prop("books_stack", 333.6, y + 0.72, 248.2, 0.0F, 2);
 		c.mark("town.dock.hatch", 336.5, 83, 241.2, 0);
 		c.mark("town.dock.hatch.room", 335.6, y, 247.2, 0);
-		c.mark("find.town.6", 334.0, y, 247.3, 90);
+		c.mark("find.town.6", 334.35, y, 247.3, 90);
 		c.mark("town.basin.hatch", 338.5, foot, 252.5, 180);
 		c.zone("in.dock.hatch", 333, y - 1, 244, 339, y + 4, 250, true);
 	}

@@ -141,6 +141,11 @@ final class CantinaHouse {
 		TownKit.flight(c, OsmaraBlocks.BOATWOOD, 296, HALL, 275, E, 6, 2);
 		c.fill(302, GALLERY - 1, 275, 303, GALLERY - 1, 276, OsmaraBlocks.BOATWOOD.full());
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {298, HALL + 3, 277}, new int[] {300, HALL + 5, 277});
+
+		for (int i = 0; i < 3; i++) {
+			c.set(298 + i, HALL + 2 + i, 277, OsmaraBlocks.BOATWOOD.topSlab());
+		}
+
 		c.fill(301, HALL, 277, 301, HALL + 4, 277, post);
 		c.prop("barrel_lying", 302.6, HALL, 275.7, 90, 0);
 
@@ -236,7 +241,6 @@ final class CantinaHouse {
 
 		// The kitchen: soup since the morning, fish since yesterday.
 		TownKit.against(c, "stove_iron", 297, HALL, 287, S, 0, 1);
-		Building.run(c, "pipe", 2, S, new int[] {298, HALL + 3, 287}, new int[] {298, HALL + 4, 287});
 		c.prop("counter_2", 298.0, HALL, 290.5, 180, 1);
 		c.prop("counter_2", 300.0, HALL, 290.5, 180, 3);
 		c.prop("sink", 301.5, HALL, 290.5, 180, 0);

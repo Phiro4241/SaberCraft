@@ -453,7 +453,10 @@ final class CommonModels {
 							Math.sin(a) * (0.2 + l * 0.12), 0.02, 0.016, 5);
 				}
 
-				k.mat(CommonTiles.IRON).at(0.2, 1.4, 0.2, 20).bow(0, 0, 0, 0.08, 0.02, 0, 0, 0.1, 0, 0.012, 5, 4).end();
+				// (A gaff: the hook sits on the tip of the first of them.)
+				double tip = k.r(20);
+				double tall = k.r(30, 1.2, 2.0);
+				k.mat(CommonTiles.IRON).at(Math.cos(tip) * (0.2 + tall * 0.12), tall - 0.02, Math.sin(tip) * (0.2 + tall * 0.12), 20).bow(0, 0, 0, 0.08, 0.02, 0, 0, 0.1, 0, 0.012, 5, 4).end();
 				k.mat(CommonTiles.CANVAS, k.pick(9, Kit.CLOTHS)).at(-0.12, 0.35, 0.05, 0, 0, 6).lathe(7, 0.03, 0, 0.055, 0.5, 0.05, 1.0, 0.0, 1.2).end();
 			}
 			default -> {
@@ -675,7 +678,7 @@ final class CommonModels {
 		for (int i = 0; i < 16; i++) {
 			double a = i * 0.9;
 			double r = 0.12 + (i % 8) * 0.036;
-			k.at(Math.cos(a) * r, 0.05 + (i > 9 ? 0.07 : 0.0) + k.r(i) * 0.03, Math.sin(a) * r, k.r(i + 20, 0, 180), k.r(i + 40, 50, 130), 0);
+			k.at(Math.cos(a) * r, 0.05 + (i > 9 ? 0.04 : 0.0) + k.r(i) * 0.018, Math.sin(a) * r, k.r(i + 20, 0, 180), k.r(i + 40, 50, 130), 0);
 			k.b.scale(1.0F, 1.6F, 1.0F);
 			k.hoop(0, 0, 0, 0.06, 0.021, 6, 4, 2).end();
 		}
@@ -695,6 +698,12 @@ final class CommonModels {
 	/** Chains from the ceiling (origin: the cell under it), one with a hook. */
 	private static void chainHung(Kit k) {
 		k.mat(CommonTiles.IRON).box(-0.3, 0.94, -0.06, 0.3, 1.0, 0.06);
+		double up = k.over(0, 0);
+
+		if (up > 0.0) {
+			// (The bar hangs on two chains of its own from a high ceiling.)
+			k.chain(-0.26, 1.0 + up, 0, up + 0.04, 0.09).chain(0.26, 1.0 + up, 0, up + 0.04, 0.09);
+		}
 		k.chain(-0.2, 0.95, 0, k.r(1, 1.2, 1.9), 0.09);
 		k.chain(0.02, 0.95, 0.01, k.r(2, 0.6, 1.4), 0.09);
 		double l = k.r(3, 1.4, 1.9);
@@ -822,6 +831,14 @@ final class CommonModels {
 	private static void toolRack(Kit k) {
 		k.mat(CommonTiles.WOOD_BROWN, k.pick(1, 0xFFE8D8C8, 0xFFB8C8C0, 0xFFD0B090)).box(-0.75, 0.05, -0.5, 0.75, 0.95, -0.46);
 		k.mat(CommonTiles.BOARD_BROWN).box(-0.8, 0.93, -0.5, 0.8, 0.98, -0.43).box(-0.8, 0.02, -0.5, 0.8, 0.07, -0.43);
+		// (Where no wall is behind it, it stands on two posts.)
+		if (!k.reaches(-0.6, 0.5, -0.44, 0, 0, -1, 0.35) && !k.reaches(0.6, 0.5, -0.44, 0, 0, -1, 0.35)) {
+			for (int s = -1; s <= 1; s += 2) {
+				double down = Math.max(0.1, k.reach(s * 0.7, 0.1, -0.52, 0, -1, 0, 1.9) - 0.08);
+				k.beam(s * 0.7, -down, -0.53, s * 0.7, 1.02, -0.53, 0.06, 0.06).beam(s * 0.7, 0.03 - down, -0.82, s * 0.7, 0.03 - down, -0.24, 0.06, 0.06).beam(s * 0.7, 0.05 - down, -0.78, s * 0.7, 0.55 - down, -0.53, 0.04, 0.04);
+			}
+		}
+
 		double z = -0.44;
 		k.at(-0.6, 0.86, z, 0, 0, 180);
 		wrench(k, 0.42);
@@ -899,7 +916,7 @@ final class CommonModels {
 				k.end();
 				k.mat(CommonTiles.PAINT, Kit.SALT).at(0.25, 0.92, -0.2).lathe(9, 0.045, 0, 0.05, 0.11, 0.04, 0.11, 0.035, 0.03).end();
 				k.mat(CommonTiles.IRON).at(0.4, 0.92, 0.0).lathe(8, 0.09, 0, 0.09, 0.02, 0.02, 0.03, 0.015, 0.3).beam(0, 0.3, 0, -0.18, 0.44, 0.06, 0.02, 0.02).end();
-				k.mat(CommonTiles.PAINT, Kit.SEA).at(0.22, 1.36, 0.06, 0, 0, 40).lathe(8, 0.1, -0.05, 0.05, 0.04, 0.02, 0.06).end();
+				k.mat(CommonTiles.PAINT, Kit.SEA).at(0.22, 1.36, 0.06, 0, 0, 40).lathe(8, 0.1, -0.05, 0.05, 0.025, 0.02, 0.035, 0, 0.035).end();
 			}
 			default -> {
 				k.at(-0.25, 1.06, -0.05, 12, 90, 0);

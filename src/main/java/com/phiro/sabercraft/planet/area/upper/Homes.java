@@ -84,7 +84,7 @@ final class Homes {
 		t.p("sign_scratch", -3.9, 0.3, 0.0, -90, 1).mark("find.upper.3", -2.6, 0, -0.4, 90).mark("upper.house1.maps", 0.2, 0, 1.4, 90);
 		c.mark("upper.house1.door", 192.6, y, 211.5, 90);
 		c.zone("in.upper.house1", 181, y - 0.5, 207, 190, y + 13, 216, true);
-		Building.street(c, Building.Street.UPPER, 1.6, 31, new double[] {191.6, y, 211.5}, new double[] {192.6, y, 212.5}, new double[] {192.6, y, 217});
+		Building.street(c, Building.Street.UPPER, 1.6, 31, new double[] {192.4, y, 211.5}, new double[] {192.6, y, 212.5}, new double[] {192.6, y, 217});
 		c.prop("planter", 191.6, y, 209.4, 90, 0);
 		c.prop("rock_cluster", 181.0, y, 206.0, 0, 3);
 		c.prop("salt_plant", 187.6, y, 217.2, 0, 5);
@@ -293,7 +293,7 @@ final class Homes {
 		c.fill(226, first, z0 + 1, 226, first + 3, z1 - 1, up.wall());
 		c.clear(226, first, 253, 226, first + 1, 253);
 		At u = new At(c, x0 + 1, first, z0 + 1);
-		u.p("covered_big", 1.4, 0, 0.7, 0, 3).p("covered_chair", 4.6, 0, 1.0, 20, 2).p("covered_chair", 5.4, 0, 2.2, 80, 3).p("cradle", 3.2, 0, 1.0, 0, 2).p("chest", 5.2, 0, 10.0, 90, 0).p("covered_big", 4.0, 0, 10.4, 180, 4).p("crate_stack", 2.6, 0, 3.0, 0, 0).p("mirror", 5.5, 1.0, 8.4, 90, 0);
+		u.p("covered_big", 1.4, 0, 0.7, 0, 3).p("covered_chair", 4.6, 0, 1.0, 20, 2).p("covered_chair", 5.4, 0, 2.2, 80, 3).p("cradle", 3.2, 0, 1.0, 0, 2).p("chest", 5.2, 0, 8.9, 90, 0).p("covered_big", 4.0, 0, 10.4, 180, 4).p("crate_stack", 2.6, 0, 3.0, 0, 0).p("mirror", 5.5, 1.0, 8.4, 90, 0);
 		u.l("lantern_hung", 3.6, 3, 5.6, 0, 1);
 		At v = new At(c, 227, first, z0 + 1);
 		v.p("bed_wood", 1.4, 0, 1.4, 0, 1).p("wardrobe", 3.4, 0, 0.5, 0, 1).p("desk_papers", 4.0, 0, 8.2, -90, 1).p("chair_arm", 2.8, 0, 8.2, -90, 2).p("bookcase", 0.5, 0, 7.6, -90, 12).p("bookcase", 0.5, 0, 8.9, -90, 13).p("map_wall", 1.6, 1.0, 10.5, 180, 0);

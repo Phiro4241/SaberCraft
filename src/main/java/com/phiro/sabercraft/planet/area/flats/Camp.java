@@ -290,6 +290,7 @@ final class Camp {
 		Building.beams(c, x0, Y + 4, z0, x1, z1, Direction.Axis.X, Building.axis(Blocks.STRIPPED_WARPED_STEM.defaultBlockState(), Direction.Axis.X));
 		Style s = Style.boards(OsmaraBlocks.DRIFTWOOD, OsmaraBlocks.ROOF_SEA, 341);
 		Building.gable(c, x0, Y + 5, z0, x1, z1, Direction.Axis.X, s.gable().over(1).pitch(0.5).holes(0.12));
+		Building.crumbs(c, x0 - 2, Y + 4, z0 - 2, x1 + 2, Y + 12, z1 + 2, 6);
 		// A wall of boards against the wind, half of them gone.
 		for (int x = x0; x <= x1; x++) {
 			for (int y = Y; y < Y + 4; y++) {
@@ -310,7 +311,7 @@ final class Camp {
 		c.prop("crate_stack", 331.4, Y, 511.0, 90, 1);
 		c.prop("broom", 326.6, Y, 516.6, 180, 2);
 		c.prop("broom", 327.3, Y, 516.6, 180, 3);
-		Building.lamp(c, "lantern_hung", 327.5, Y + 3, 514.4, 0, 0);
+		Building.lamp(c, "lantern_hung", 327.5, Y + 3, 515.5, 0, 0);
 		c.mark("flats.shed", 328.5, Y, 513.5, 60);
 	}
 
@@ -363,7 +364,7 @@ final class Camp {
 		c.prop("flats_oar", 355.4, c.ground(355.4, 494.4), 494.4, 20, 0);
 		c.prop("flats_oar", 360.6, c.ground(360.6, 490.6), 490.6, 80, 2);
 		c.prop("harbour_board", 352.4, c.ground(352.4, 502.6), 502.6, -50, 2);
-		Building.lamp(c, "cairn_lamp", 354.6, c.ground(354.6, 505.0), 505.0, 0, 5);
+		Building.lamp(c, "cairn_lamp", 353.2, c.ground(353.2, 504.6), 504.6, 0, 5);
 		Building.span(c, "span_flags", 355.4, Y + 2.2, 494.4, 360.6, Y + 2.2, 490.6, 3);
 		c.prop("sign_post", 344.4, Y, 514.6, 140, 0);
 		// To the wreck and to the ridge.

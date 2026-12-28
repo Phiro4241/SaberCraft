@@ -38,6 +38,7 @@ final class CommonLamps {
 		PropModels.add("holo_billboard", Kit.of(CommonLamps::holoBillboard));
 		PropModels.add("banner", Kit.of(CommonLamps::banner));
 		PropModels.add("flag_pole", Kit.of(CommonLamps::flagPole));
+		PropModels.add("line_post", Kit.of(CommonLamps::linePost));
 		PropModels.add("wind_sock", Kit.of(CommonLamps::windSock));
 		PropModels.add("weather_vane", Kit.of(CommonLamps::weatherVane));
 		PropModels.add("awning_2", Kit.of(k -> awning(k, 2.0)));
@@ -210,11 +211,13 @@ final class CommonLamps {
 	private static void lanternHung(Kit k, boolean lit) {
 		int kind = k.kind(3);
 		double y = kind == 2 ? 0.05 : -0.15;
-		k.mat(CommonTiles.IRON).lathe(7, 0.05, 0.97, 0.07, 0.985, 0.07, 1.0);
+		// (Where the ceiling is higher, the chain is longer.)
+		double top = 1.0 + k.over(0, 0);
+		k.mat(CommonTiles.IRON).lathe(7, 0.05, top - 0.03, 0.07, top - 0.015, 0.07, top);
 
 		if (kind == 1) {
 			// A fisher's glass ball in a net.
-			k.mat(CommonTiles.ROPE).bar(0, y + 0.36, 0, 0, 0.98, 0, 0.012, 0.012, 4);
+			k.mat(CommonTiles.ROPE).bar(0, y + 0.36, 0, 0, top - 0.02, 0, 0.012, 0.012, 4);
 			k.mat(lit ? CommonTiles.LAMP_WARM : CommonTiles.LAMP_DEAD, lit ? k.pick(3, 0xFFFFFFFF, 0xFFBFE8D8, 0xFFFFD0A0) : 0xFFFFFFFF);
 
 			if (lit) {
@@ -233,7 +236,7 @@ final class CommonLamps {
 			return;
 		}
 
-		k.chain(0, 0.98, 0, 0.98 - y - (kind == 0 ? 0.56 : 0.4), 0.045);
+		k.chain(0, top - 0.02, 0, top - 0.02 - y - (kind == 0 ? 0.56 : 0.4), 0.045);
 		k.at(0, y, 0, k.r(4, 0, 90));
 		lantern(k, kind == 0 ? 6 : 4, kind == 0 ? 0.16 : 0.13, kind == 0 ? 0.42 : 0.3, lit, kind == 0 ? 0xFFFFFFFF : 0xFFE0C8B0);
 		k.end();
@@ -395,7 +398,16 @@ final class CommonLamps {
 			// The gap between the legs: a dark wedge.
 			k.mat(CommonTiles.CANVAS, Kit.shade(colour, 0.45));
 			double x = (p.x + q.x) / 2;
-			k.quad(Kit.p(x, p.y - h * 0.45, 0.03), Kit.p(x - 0.05, p.y - h, 0.03), Kit.p(x + 0.05, p.y - h, 0.03), Kit.p(x, p.y - h * 0.45, 0.03), 0, 0, 0.1, 0.4);
+			k.surface(1, 3, (a, b) -> {
+				double t = 0.45 + 0.55 * b;
+				double wind = (0.05 + 0.10 * t) * Math.sin(2.5 + seed * 1.3 + t * 2.4) * (0.3 + t);
+				return Kit.p(x + (a - 0.5) * 0.1 * b, p.y - h * t, wind + 0.012);
+			}, null, 0, 0, 0.1, 0.4);
+			k.surface(1, 3, (a, b) -> {
+				double t = 0.45 + 0.55 * b;
+				double wind = (0.05 + 0.10 * t) * Math.sin(2.5 + seed * 1.3 + t * 2.4) * (0.3 + t);
+				return Kit.p(x + (a - 0.5) * 0.1 * b, p.y - h * t, wind - 0.012);
+			}, null, 0, 0, 0.1, 0.4);
 		}
 
 		k.both(false);
@@ -413,21 +425,26 @@ final class CommonLamps {
 		int tone = new int[] {0xFFFFFFFF, 0xFFB8D8C8, 0xFFE0B090, 0xFFB0B8C8}[style % 4];
 
 		for (int layer = 0; layer < 2; layer++) {
-			double drop = layer == 0 ? 1.7 : 1.1;
-			double side = layer == 0 ? 0.12 : -0.14;
+			int which = layer;
 			k.mat(layer == 0 ? CommonTiles.NET_TORN : CommonTiles.NET, Kit.shade(tone, layer == 0 ? 1.0 : 0.85)).both(true);
-			k.surface(na, 4, (s, t) -> {
-				Vector3f top = hang(k, 0.05 + s * 0.9, slack);
-				double d = drop * (0.75 + 0.25 * Math.sin(s * 7 + style * 2 + side * 4));
-				return Kit.p(top.x + 0.1 * Math.sin(t * 3 + s * 5) * t, top.y - d * t, side * Math.min(1, t * 3) + 0.12 * Math.sin(s * 11 + t * 2) * t);
-			});
+			k.surface(na, 4, (s, t) -> net(k, which, s, t));
 			k.both(false);
 		}
 
+		// Floats, tied into its meshes.
 		for (int i = 0; i < l * 0.8; i++) {
-			Vector3f p = hang(k, 0.1 + 0.8 * k.r(i), slack);
-			k.mat(CommonTiles.PAINT, new int[] {Kit.ORANGE, Kit.SALT, Kit.OCHRE}[i % 3]).ball(p.x, p.y - 0.15 - k.r(i + 30) * 0.8, 0.14, 0.06, 6, 4);
+			Vector3f p = net(k, 0, 0.06 + 0.88 * k.r(i), 0.1 + 0.6 * k.r(i + 30));
+			k.mat(CommonTiles.PAINT, new int[] {Kit.ORANGE, Kit.SALT, Kit.OCHRE}[i % 3]).ball(p.x, p.y, p.z + 0.03, 0.06, 6, 4);
 		}
+	}
+
+	/** A point of the net on the line: {@code s} along it, {@code t} down. */
+	private static Vector3f net(Kit k, int layer, double s, double t) {
+		double drop = layer == 0 ? 1.7 : 1.1;
+		double side = layer == 0 ? 0.12 : -0.14;
+		Vector3f top = hang(k, 0.05 + s * 0.9, 0.05);
+		double d = drop * (0.75 + 0.25 * Math.sin(s * 7 + CommonProps.spanStyle(k.v) * 2 + side * 4));
+		return Kit.p(top.x + 0.1 * Math.sin(t * 3 + s * 5) * t, top.y - d * t, side * Math.min(1, t * 3) + 0.12 * Math.sin(s * 11 + t * 2) * t);
 	}
 
 	// --- Signs and pictures ----------------------------------------------------------------------------
@@ -475,6 +492,18 @@ final class CommonLamps {
 		int more = (k.v >> 4) + picture * 3;
 		int paint = new int[] {Kit.TEAL, Kit.SALT, Kit.RED, Kit.NAVY, Kit.OCHRE, Kit.SEA}[more % 6];
 		int ink = more % 6 == 1 || more % 6 == 4 ? 0xFF4A3C34 : 0xFFFFF2D8;
+
+		// (In the open it stands on two posts.)
+		if (!k.reaches(0, 0.5, -0.45, 0, 0, -1, 0.4)) {
+			for (int s = -1; s <= 1; s += 2) {
+				double down = k.reach(s * 0.62, 0.4, -0.52, 0, -1, 0, 1.6);
+
+				if (down > 0.0) {
+					k.mat(CommonTiles.WOOD_GREY).bar(s * 0.62, 0.36 - down, -0.53, s * 0.62, 0.9, -0.53, 0.05, 0.04, 6);
+				}
+			}
+		}
+
 		k.at(0, 0.5, -0.5, 0, 0, k.r(1, -1.5, 1.5));
 		k.mat(CommonTiles.WOOD_SIGN, paint).box(-0.88, -0.24, 0.01, 0.88, 0.24, 0.05);
 		k.mat(CommonTiles.BOARD_BROWN).board(-0.93, 0.24, 0, 0.93, 0.3, 0.08).board(-0.93, -0.3, 0, 0.93, -0.24, 0.08).board(-0.94, -0.26, 0, -0.88, 0.26, 0.08).board(0.88, -0.26, 0, 0.94, 0.26, 0.08);
@@ -608,6 +637,20 @@ final class CommonLamps {
 	}
 
 	/** A mast with a long pennant in the wind, 4.4 high. */
+	/** A post for the end of a line, which is made fast at its variant / 8 blocks: a grey pole, a turn of rope, stones about its foot. */
+	private static void linePost(Kit k) {
+		double h = k.v / 8.0;
+		double r = 0.05 + 0.004 * h;
+		k.mat(CommonTiles.WOOD_GREY).bar(0, -0.12, 0, 0, h + 0.14, 0, r + 0.02, r, 7);
+		k.mat(CommonTiles.ROPE).hoop(0, h, 0, r + 0.012, 0.018, 8, 4, 1).hoop(0, h - 0.04, 0, r + 0.012, 0.018, 8, 4, 1);
+		k.mat(CommonTiles.ROCK);
+
+		for (int i = 0; i < 4; i++) {
+			double a = i * 1.7 + k.v;
+			k.rock(Math.cos(a) * 0.15, 0.03, Math.sin(a) * 0.15, 0.1, 0.07, 0.09, i + k.v, false);
+		}
+	}
+
 	private static void flagPole(Kit k) {
 		int c = k.pick(1, 0xFF7FA39B, 0xFFB9654A, 0xFFD8B061, 0xFF6F8296, 0xFF8FA06C);
 		int c2 = k.pick(2, 0xFFF0E8D8, 0xFFE8DCC0, 0xFF3E5A62);
@@ -698,7 +741,13 @@ final class CommonLamps {
 		if (patched) {
 			k.mat(CommonTiles.BURLAP, 0xFFE0C8A8);
 			double x = k.r(4, -w * 0.3, w * 0.3);
-			k.quad(Kit.p(x - 0.14, 0.56, 0.1), Kit.p(x - 0.12, 0.44, 0.36), Kit.p(x + 0.15, 0.45, 0.35), Kit.p(x + 0.12, 0.565, 0.09), 0, 0, 0.3, 0.3);
+			// Sewn onto the cloth, so it follows the way that hangs.
+			k.surface(2, 2, (a, b) -> {
+				double t = 0.43 + 0.2 * b;
+				double px = x - 0.14 + 0.27 * a + 0.03 * b;
+				double droop = sag * Math.sin(Math.PI * t) * (0.6 + 0.4 * Math.abs(Math.sin((px - x0) / w * Math.PI * 2)));
+				return Kit.p(px, 0.79 - t * 0.55 - droop, -0.485 + t * 1.35);
+			}, null, 0, 0, 0.3, 0.3);
 		}
 
 		k.both(false);
@@ -706,10 +755,6 @@ final class CommonLamps {
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.bar(s * (w / 2 - 0.03), 0.12, -0.5, s * (w / 2 - 0.03), 0.21, 0.84, 0.015, 0.015, 5).box(s * (w / 2 - 0.03) - 0.03, 0.06, -0.5, s * (w / 2 - 0.03) + 0.03, 0.18, -0.48);
-		}
-
-		if (k.r(5) < 0.5) {
-			k.spot(CommonTiles.SALT_CRUST, 0xFFFFFFFF, 0, 0, 0, 0.01);
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.trench;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 
@@ -45,6 +46,8 @@ public final class Deep {
 
 			return Math.max(1.0, wide[z] - crack(z));
 		});
+		// (A boulder of the lip that holds on to nothing.)
+		Building.crumbs(c, 618, 36, 188, 634, 54, 206, 20);
 		Descent.build(c);
 		Arena.build(c);
 		Ruins.build(c);
@@ -67,7 +70,7 @@ public final class Deep {
 		}
 
 		// The nest, the high ledge in the gorge, what is walled up, the gallery, the cave in the chasm, the island with the eye.
-		c.mark("find.trench.1", 663.0, c.ground(663.0, 269.5, 40), 269.5, 0);
+		c.mark("find.trench.1", 662.7, c.ground(662.7, 267.6, 40), 267.6, 0);
 		c.mark("find.trench.2", 644.5, c.ground(644.5, 215.5, 48), 215.5, 90);
 		c.mark("find.trench.3", 720.4, Ruins.Y, 237.8, 0);
 		c.mark("find.trench.4", Ruins.HX + 9.6, Ruins.Y + 9, Ruins.HZ + 0.5, 90);
@@ -75,7 +78,7 @@ public final class Deep {
 		c.mark("find.trench.6", 756.0, Ruins.Y, 314.6, 0);
 		// The freighter's engine room, the bottom of the abyss, the wagon at the end of the line, the hall of salt.
 		c.mark("find.trench.7", Wrecks.x(0.84, 2.7), 27, Wrecks.z(0.84, 2.7), 168);
-		c.mark("find.trench.8", 676.0, c.ground(676.0, 394.5, 12), 394.5, 180);
+		c.mark("find.trench.8", 676.45, c.ground(676.45, 394.5, 12), 394.5, 180);
 		c.mark("find.trench.9", 743.0, c.ground(743.0, 477.6, 60), 477.6, 90);
 		c.mark("find.trench.10", 623.4, Descent.FOOT, 365.0, -90);
 	}

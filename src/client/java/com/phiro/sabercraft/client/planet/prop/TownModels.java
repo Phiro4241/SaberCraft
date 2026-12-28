@@ -117,7 +117,7 @@ final class TownModels {
 					// The rail for the feet, on brackets.
 					k.mat(CommonTiles.STEEL, 0xFFE8C070);
 					k.bar(g * (o0 + 0.02), 0.2, z0, g * (o1 + 0.02), 0.2, z1, 0.022, 0.022, 5);
-					k.bar(g * (o0 + 0.02), 0.2, z0, g * (o0 - 0.4), 0.12, z0, 0.016, 0.016, 4);
+					k.bar(g * (o0 + 0.02), 0.2, z0, g * 0.96, 0.12, z0, 0.016, 0.016, 4);
 				} else {
 					k.mat(CommonTiles.STEEL, 0xFFE8C070).bar(g * (o0 + 0.02), 0.2, z0, g * (o1 + 0.02), 0.2, z1, 0.022, 0.022, 5);
 				}
@@ -176,8 +176,8 @@ final class TownModels {
 
 		for (int i = 0; i < 8; i++) {
 			double x = -1.36 + i * 0.36 + (i > 3 ? 0.2 : 0);
-			k.mat(CommonTiles.IRON).bar(x, 3.26, 0.6, x, 3.16, 0.6, 0.008, 0.008, 4);
-			k.at(x, 2.98, 0.6, 30 * i, 0, 12);
+			k.mat(CommonTiles.IRON).bar(x, 3.3, 0.6, x, 3.09, 0.6, 0.007, 0.007, 4).bow(x - 0.03, 3.07, 0.6, x + 0.03, 3.07, 0.6, 0, 0.05, 0, 0.006, 5, 3);
+			k.at(x, 2.985, 0.6, 30 * i, 0, 12);
 			HomeKitchen.cup(k, 0, 0, 0, i + 2, true);
 			k.end();
 		}
@@ -290,7 +290,7 @@ final class TownModels {
 			if (i % 2 == 0 || market) {
 				boolean dead = !market && i == 6;
 				k.at(c * r * 0.9, y - 0.5, s * r * 0.9, i * 37);
-				k.mat(CommonTiles.IRON).bar(0, 0.34, 0, 0, 0.46, 0, 0.01, 0.01, 4).latheAt(0, 0.27, 0, 6, 0.1, 0, 0.02, 0.08).latheAt(0, 0, 0, 6, 0.02, 0, 0.09, 0.0, 0.09, 0.03);
+				k.mat(CommonTiles.IRON).bar(0, 0.34, 0, 0, 0.46, 0, 0.01, 0.01, 4).latheAt(0, 0.27, 0, 6, 0.1, 0, 0.02, 0.08).latheAt(0, 0, 0, 6, 0.02, 0, 0.09, 0.0, 0.09, 0.03, 0.05, 0.03);
 
 				if (dead) {
 					k.mat(CommonTiles.LAMP_DEAD).latheAt(0, 0.03, 0, 6, 0.075, 0, 0.08, 0.24);
@@ -311,7 +311,7 @@ final class TownModels {
 					double f = a + 0.39;
 					k.mat(CommonTiles.PAINT, k.pick(i, Kit.ORANGE, Kit.TEAL, Kit.SALT, Kit.RED)).ball(Math.cos(f) * r * 0.86, y - 0.3, Math.sin(f) * r * 0.86, 0.1, 7, 5);
 				} else {
-					CommonWild.shell(k, Math.cos(a + 0.39) * r * 0.86, y - 0.34, Math.sin(a + 0.39) * r * 0.86, 0.13);
+					CommonWild.shell(k, Math.cos(a + 0.39) * r * 0.86, y - 0.23, Math.sin(a + 0.39) * r * 0.88, 0.13);
 				}
 			}
 		}
@@ -358,7 +358,7 @@ final class TownModels {
 
 	/** The town's bell with its yoke and wheel; hangs from y + 3, the mouth at y + 0.6; its rope goes down through the floor. */
 	private static void bellGreat(Kit k) {
-		k.mat(CommonTiles.BOARD_GREY).bev(-1.75, 2.72, -0.2, 1.75, 3.05, 0.2, 0.04).bev(-0.7, 2.42, -0.17, 0.7, 2.74, 0.17, 0.05);
+		k.mat(CommonTiles.BOARD_GREY).bev(-1.75, 2.72, -0.2, 1.75, 3.05, 0.2, 0.04).bev(-0.7, 2.42, -0.17, 0.7, 2.74, 0.17, 0.05, Kit.ALL);
 		k.mat(CommonTiles.IRON);
 
 		for (int i = -1; i <= 1; i += 2) {
@@ -432,7 +432,7 @@ final class TownModels {
 
 		for (int i = 0; i < at.length; i++) {
 			double[] g = at[i];
-			k.mat(CommonTiles.IRON).at(g[0], g[1], -0.5, 0, 90, 0).lathe(6, 0.05, 0, 0.05, 0.2, 0, 0.21).end();
+			k.mat(CommonTiles.IRON).at(g[0], g[1], -0.5, 0, 90, 0).lathe(6, 0.05, 0, 0.05, 0.2, 0, 0.21).lathe(8, g[2] * 0.36, 0.02, g[2] * 0.36, 0.15, 0.04, 0.16).end();
 			k.at(g[0], g[1], -0.42 + 0.04 * (i % 2), 0, 90, 11 * i);
 			CommonModels.gear(k, g[2], 0.06, g[3] == 1 ? CommonTiles.RUST : g[3] == 2 ? CommonTiles.STEEL : HarbourTiles.BRONZE);
 			k.end();
@@ -452,7 +452,14 @@ final class TownModels {
 		k.mat(CommonTiles.EMBER).bright().heap(0, 0.05, 0.82, 0.3, 0.16, 0.24, 3, 0.6).lit();
 		k.mat(CommonTiles.FLAME).bright().cross(CommonTiles.FLAME, 0xFFFFFFFF, 0, 0.12, 0.8, 0.5, 0.55, 2, 15).lit();
 		k.mat(CommonTiles.IRON).box(0.4, 0.05, 1.24, 1.0, 0.92, 1.28).bolts(0.45, 0.15, 1.29, 0.45, 0.8, 1.29, 3, 0.05);
-		k.mat(CommonTiles.PIPE, Kit.GREY).post(-0.2, -0.5, 1.6, 3.3, 0.15, 0.14, 8).latheAt(-0.2, 3.3, -0.5, 8, 0.24, 0, 0.02, 0.18);
+		k.mat(CommonTiles.PIPE, Kit.GREY).post(-0.2, -0.5, 1.6, 3.3, 0.15, 0.14, 8).latheAt(-0.2, 3.36, -0.5, 8, 0.24, 0, 0.02, 0.18);
+
+		// Its hat on three irons.
+		for (int i = 0; i < 3; i++) {
+			double a = i * 2.1;
+			k.bar(-0.2 + Math.cos(a) * 0.14, 3.22, -0.5 + Math.sin(a) * 0.14, -0.2 + Math.cos(a) * 0.17, 3.42, -0.5 + Math.sin(a) * 0.17, 0.014, 0.014, 4);
+		}
+
 		k.mat(HarbourTiles.SOOTY, 0xFFC0B0A0).onSouth(-0.4, 1.2, 0.4, 1.6, 1.01, 0, 0, 1, 1);
 		// Wood for the night, bricks left over.
 		k.mat(CommonTiles.WOOD_GREY);
@@ -648,7 +655,7 @@ final class TownModels {
 		k.mat(HomeTiles.TABLE_TOP).at(0.85, 0.05, 0.42, -8, 14, -4).box(-0.7, 0, -0.03, 0.7, 0.9, 0.03).end();
 
 		for (int i = 0; i < 5; i++) {
-			CommonModels.sack(k, -1.7 + i * 0.85, 0.02 + (i % 2) * 0.06, -0.55 + 0.2 * k.r(i + 11), 90 * (i % 2) + 20 * k.r(i), 0, 0xFFCBB48A, i);
+			CommonModels.sack(k, -1.7 + i * 0.85, k.low(-1.7 + i * 0.85, -0.5, 0.25), -0.55 + 0.2 * k.r(i + 11), 90 * (i % 2) + 20 * k.r(i), 0, 0xFFCBB48A, i);
 		}
 
 		k.mat(HarbourTiles.HOSE).soft(0.03, 4, -2.0, 1.3, -0.1, -1.2, 1.0, 0.3, -0.4, 1.4, 0.1, 0.4, 0.95, 0.35, 1.3, 1.45, 0.0, 2.0, 1.0, 0.2);
@@ -669,7 +676,7 @@ final class TownModels {
 		k.box(-1.25, 0.55, -0.35, 0.3, 0.7, 0.4).beam(0.2, 0.6, 0.1, 1.2, 0.05, 0.2, 0.7, 0.08).beam(-1.0, 1.4, -0.6, 1.0, 0.1, 0.4, 0.09, 0.09);
 		k.mat(CommonTiles.CANVAS_WORN, 0xFF6E5A4C).both(true).surface(3, 3, (a, b) -> Kit.p(-1.2 + a * 1.4, 1.25 - 0.75 * b - 0.3 * a, -0.6 + b * 1.1 + 0.1 * Math.sin(a * 9)), (i, j) -> (i + j + k.v) % 4 == 0).both(false);
 		k.mat(CommonTiles.RUBBLE, 0xFF4A423C).heap(0.1, 0, 0.1, 1.3, 0.3, 0.8, k.v, 0.7);
-		k.mat(CommonTiles.EMBER).bright().ball(0.3, 0.24, 0.2, 0.12, 0.05, 0.1, 6, 3, 0, 90).ball(-0.5, 0.2, 0.35, 0.09, 0.04, 0.08, 6, 3, 0, 90).ball(-0.1, 0.27, -0.25, 0.1, 0.04, 0.07, 6, 3, 0, 90).lit();
+		k.mat(CommonTiles.EMBER).bright().ball(0.3, 0.24, 0.2, 0.12, 0.05, 0.1, 6, 3, 0, 90).ball(-0.5, 0.2, 0.35, 0.09, 0.04, 0.08, 6, 3, 0, 90).ball(-0.1, 0.19, -0.25, 0.1, 0.05, 0.07, 6, 3, 0, 90).lit();
 	}
 
 	/** Where a cat lives: a crate on its side with a cushion, a bowl, a fish's bones, a ball of yarn. */

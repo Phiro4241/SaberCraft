@@ -526,6 +526,10 @@ final class SitesHarbour {
 			Building.join(c, mx - 10, my - 2, mz - 6, mx + 10, my + 2, mz + 6);
 		}
 
+		int x0 = (int) Math.min(ax, bx);
+		int z0 = (int) Math.min(az, bz);
+		Building.crumbs(c, x0 - 8, 40, z0 - 8, (int) Math.max(ax, bx) + 8, (int) Math.max(ay, by) + 6, (int) Math.max(az, bz) + 8, 60);
+
 		// Rails where the road still lies, and the last wagon at the town's end.
 		double yaw = Math.toDegrees(Math.atan2(uz, ux));
 

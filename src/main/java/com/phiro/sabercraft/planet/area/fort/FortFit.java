@@ -70,7 +70,7 @@ final class FortFit {
 		Works.light(c, 391, 109, 112, 11);
 		Building.lamp(c, "lamp_cage", 391.5, 108.4, 110.5, 0, 0);
 		Building.lamp(c, "lamp_cage", 386.5, 108.4, 114.5, 180, 1);
-		c.prop("fort_papers", 386.4, 107.4, 110.5, 0, 2);
+		c.prop("fort_papers", 385.9, 107.4, 110.5, 0, 2);
 		l.alarm(382.6, 109.4, 110.5, 0);
 	}
 
@@ -147,7 +147,7 @@ final class FortFit {
 		beds.in("rug_long", 408.5, 0, 91.4, 0, 1).in("fort_things", 412.4, 0, 87.2, 0, 6).in("lute", 412.8, 0, 93.3, 100, 0).in("fort_things", 407.9, 0, 86.7, 0, 5).in("radio", 409.0, 0.42, 91.2, 20, 0);
 		beds.in("fort_things", 403.9, 0, 86.5, 0, 0).n("fort_scratch", 403.0, 2.4, 6).w("fort_roster", 88.2, 1.7, 2).in("drum", 403.4, 0, 94.6, 0, 1).in("fort_things", 403.4, 0.9, 94.6, 0, 1);
 		beds.lamp("lamp_oil_hung", 408.5, 4, 91.5, 0, 1).light(405, 3, 91, 9).light(412, 3, 91, 9);
-		Building.span(c, "span_laundry", 404.5, 116.6, 93.4, 412.5, 116.6, 93.4, 5);
+		Building.span(c, "span_laundry", 402.0, 117.6, 93.4, 413.0, 118.1, 93.4, 5);
 	}
 
 	// --- South hall ----------------------------------------------------------------------------------

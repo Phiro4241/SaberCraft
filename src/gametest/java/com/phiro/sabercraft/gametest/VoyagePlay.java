@@ -287,9 +287,13 @@ public final class VoyagePlay {
 			}
 			case "look" -> this.look(words);
 			case "stone" -> this.stone(words);
-			case "go" -> this.go(Where.of(first), number(words, 2, 20.0));
 			case "vel" -> SaberCraft.LOGGER.info("PLAY vel {}", this.context.<String, RuntimeException>computeOnClient(client -> client.player.position() + " " + client.player.getDeltaMovement()));
 			case "walk", "jump", "climb", "calm", "gust" -> this.steps(words);
+			case "go" -> {
+				// (To a mark, or to a point: x,y,z.)
+				String[] point = first.split(",");
+				this.go(point.length == 3 ? Where.map(Double.parseDouble(point[0]), Double.parseDouble(point[1]), Double.parseDouble(point[2]), 0.0F) : Where.of(first), number(words, 2, 20.0));
+			}
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
 			case "shot" -> {

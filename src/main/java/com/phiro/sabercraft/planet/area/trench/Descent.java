@@ -49,7 +49,7 @@ public final class Descent {
 		c.mark("trench.lift.a", X, FOOT, A, 0);
 		c.mark("trench.lift.b", X, FOOT, B, 0);
 		c.mark("trench.lift.c", X, FOOT, C, 0);
-		c.mark("travel.trench", 640.5, TOP, 308.5, -90);
+		c.mark("travel.trench", 640.1, TOP, 308.5, -90);
 	}
 
 	/** The strips between and beside the cages (first and last cell from north to south). */
@@ -211,6 +211,7 @@ public final class Descent {
 		Building.span(c, "span_cable", 656.5, 41, 297.5, 656.5, 28.8, 304.5, 0);
 		Building.span(c, "span_cable", 656.5, 41, 318.5, 656.5, 28.8, 311.5, 0);
 		Building.gable(c, 646, top + 5, 296, 657, 319, Direction.Axis.Z, new Building.Roof(OsmaraBlocks.ROOF_SEA, DECK, OsmaraBlocks.DRIFTWOOD, 1, 0.5, 0.12, 615));
+		Building.crumbs(c, 644, top + 4, 294, 659, top + 14, 321, 12);
 
 		for (int z : new int[] {297, 304, 311, 318}) {
 			c.fill(656, top + 1, z, 656, top + 4, z, LOG);
@@ -313,7 +314,7 @@ public final class Descent {
 		c.prop("salt_wagon", 660.2, FOOT, 321.8, 78, 2);
 		c.prop("crate_stack", 650.0, FOOT, 320.0, 0, 2);
 		c.prop("sacks", 652.4, FOOT, 319.9, 20, 1);
-		c.prop("barrel_lying", 661.0, FOOT, 296.6, 40);
+		c.prop("barrel_lying", 662.5, FOOT, 297.2, 40);
 		c.prop("chain_pile", 657.6, FOOT, 301.0, 0);
 		c.prop("winch", 657.8, FOOT, 319.6, 180);
 	}
@@ -337,7 +338,7 @@ public final class Descent {
 		}
 
 		Building.span(c, "span_rope", 649.0, 42.1, 281.0, 649.2, 36.4, 293.6, 0);
-		Building.span(c, "span_rope", 652.6, 36.2, 295.0, 652.8, 30.4, 283.8, 0);
+		Building.span(c, "span_rope", 652.4, 35.3, 296.0, 652.8, 30.4, 283.8, 0);
 		Building.lamp(c, "lantern", 645.6, 41, 280.4, 0);
 		c.prop("cairn", 648.6, 27, 277.0, 0);
 		c.mark("trench.stairs", 640.5, TOP, 294.5, 180);

@@ -26,9 +26,9 @@ public final class DockSide {
 		QuayFloor.build(c);
 		DockLamps.build(c);
 		c.mark("town.barricade.3", 300.6, 86, 235.6, 90);
-		c.mark("town.barricade.4", 308.9, 86, 279.0, -90);
+		c.mark("town.barricade.4", 309.25, 86, 279.4, -90);
 		c.mark("gulls.1", 346.8, 86, 268.6, 0);
-		c.mark("gulls.2", 336.5, 86, 248.6, 0);
+		c.mark("gulls.2", 334.5, 86, 247.3, 0);
 		c.mark("gulls.3", 339.4, 97, 302.4, 0);
 		c.zone("quarter.dock", 292, 50, 196, 352, 126, 249, false);
 		c.zone("quarter.quay", 306, 50, 249, 352, 126, 322, false);

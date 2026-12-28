@@ -638,6 +638,8 @@ final class HomeTrade {
 			double x = -0.95 + i * 0.32;
 
 			if (i % 3 == 2) {
+				k.mat(CommonTiles.ROPE).bar(x, 2.06, 0.65, x + 0.01, 1.57, 0.62, 0.004, 0.004, 3);
+
 				for (int j = 0; j < 5; j++) {
 					k.mat(HomeTiles.FRUIT, j % 2 == 0 ? 0xFFC04830 : 0xFFD87838).ball(x + (j % 2) * 0.02, 1.88 - j * 0.075, 0.62, 0.035, 0.045, 0.035, 6, 4, -90, 90);
 				}
@@ -660,7 +662,7 @@ final class HomeTrade {
 		posts(k, 2.4, 1.3, 2.4, 2.25, CommonTiles.IRON, 0xFFFFFFFF);
 
 		for (int i = 0; i < 4; i++) {
-			k.at(-1.0 + i * 0.67, 2.42 + (i % 2) * 0.03, 0.05, k.r(i, -3, 3), 6.5, 0).mat(CommonTiles.CORRUGATED, k.pick(i + 5, 0xFFFFFFFF, 0xFFC8A088, 0xFF98B0A8, 0xFFE0C0A0)).box(-0.38, -0.01, -0.85, 0.38, 0.012, 0.85).end();
+			k.at(-1.0 + i * 0.67, 2.335 + (i % 2) * 0.025, 0.05, k.r(i, -3, 3), 6.5, 0).mat(CommonTiles.CORRUGATED, k.pick(i + 5, 0xFFFFFFFF, 0xFFC8A088, 0xFF98B0A8, 0xFFE0C0A0)).box(-0.38, -0.01, -0.85, 0.38, 0.012, 0.85).end();
 		}
 
 		k.mat(CommonTiles.PAINT_PANEL, k.pick(1, 0xFF7C9490, 0xFFB07850)).box(-1.12, 0.05, 0.55, 1.12, 0.85, 0.58);
@@ -734,7 +736,7 @@ final class HomeTrade {
 		}
 
 		// A figure with a dress in front of the corner.
-		k.at(1.05, 0, 0.95, -20).mat(CommonTiles.BOARD_BROWN).lathe(9, 0.17, 0, 0.16, 0.03, 0.03, 0.06, 0.025, 0.8);
+		k.at(1.05, 0, 0.95, -20).mat(CommonTiles.BOARD_BROWN).lathe(9, 0.17, 0, 0.16, 0.03, 0.03, 0.06, 0.025, 1.0).disc(0, 0.965, 0, 0.13, 10, false);
 		k.mat(HomeTiles.FABRIC_FLOWER, HomeModels.cloth(k, 70)).scale(0.6).both(true).surface(14, 4, (a, b) -> {
 			double t = -Math.PI * 2 * a;
 			double r = b < 0.1 ? 0.13 : 0.13 + 0.15 * Math.pow(b, 1.3) + 0.018 * Math.sin(a * 44) * b;
@@ -823,8 +825,8 @@ final class HomeTrade {
 			k.end();
 		}
 
-		price(k, -0.5, 0.84, 0.3, 4);
-		price(k, 0.6, 0.84, 0.3, 4);
+		price(k, -0.53, 0.76, 0.255, 4);
+		price(k, 0.54, 0.76, 0.255, 4);
 
 		// Garlands, baskets, melons on the floor.
 		for (int i = 0; i < 5; i++) {
@@ -914,17 +916,17 @@ final class HomeTrade {
 			double a = Math.toRadians(18 + i * 36);
 			double x = Math.cos(a) * 1.2;
 			double z = -0.15 + Math.sin(a) * 0.93;
-			k.mat(CommonTiles.ROPE).bar(x, 2.2, z, x, 1.95, z, 0.004, 0.004, 3);
+			k.mat(CommonTiles.ROPE).bar(x, 2.26, z, x, 1.9, z, 0.004, 0.004, 3);
 
 			switch ((i + k.v) % 5) {
 				case 0 -> {
-					k.mat(CommonTiles.SHELL, 0xFFF0E0D0);
+					k.mat(CommonTiles.ROPE).bar(x, 1.95, z, x, 1.66, z, 0.004, 0.004, 3).mat(CommonTiles.SHELL, 0xFFF0E0D0);
 
 					for (int j = 0; j < 4; j++) {
 						k.ball(x, 1.93 - j * 0.09, z, 0.03, 0.025, 0.03, 6, 4, -90, 90);
 					}
 				}
-				case 1 -> k.mat(CommonTiles.STEEL, 0xFFE8C070).both(true).latheAt(x, 1.82, z, 9, 0.085, 0, 0.07, 0.03, 0.055, 0.1, 0, 0.14).both(false).ball(x, 1.81, z, 0.02, 5, 4);
+				case 1 -> k.mat(CommonTiles.STEEL, 0xFFE8C070).both(true).latheAt(x, 1.82, z, 9, 0.085, 0, 0.07, 0.03, 0.055, 0.1, 0, 0.14).both(false).ball(x, 1.81, z, 0.02, 5, 4).bar(x, 1.95, z, x, 1.81, z, 0.005, 0.005, 3);
 				case 2 -> k.at(x, 1.97, z, 0, 0, 180).cross(CommonTiles.TUFT, 0xFFF0E8D8, 0, 0, 0, 0.16, 0.3, 2, 30).end();
 				case 3 -> k.glass(CommonTiles.PAINT, 0x88D8C8, 150).ball(x, 1.86, z, 0.09, 9, 6).mat(CommonTiles.ROPE).hoop(x, 1.86, z, 0.092, 0.006, 9, 3, 0).hoop(x, 1.86, z, 0.092, 0.006, 9, 3, 2);
 				default -> {

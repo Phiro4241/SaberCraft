@@ -260,7 +260,7 @@ final class WildsThings {
 		k.at(0, 0.22, 0, 0, 0, 3 * (k.r(4) - 0.5));
 		upright(k, 1.75, 0.46, 0.5, c, 0);
 		k.mat(CommonTiles.BOARD_GREY).box(-0.42, 0.34, -0.36, 0.42, 0.38, 0.06);
-		k.mat(CommonTiles.IRON).bar(0, 1.42, -0.1, 0, 1.3, -0.1, 0.01, 0.01, 3);
+		k.mat(CommonTiles.IRON).bar(0, 1.56, -0.1, 0, 1.3, -0.1, 0.01, 0.01, 3);
 		lantern(k, 0, 0.88, -0.1);
 		k.mat(CommonTiles.SHELL, 0xFFE8C8B4).ball(-0.25, 0.4, -0.05, 0.08, 0.06, 0.07, 6, 3, 0, 90).ball(0.27, 0.4, -0.12, 0.06, 0.05, 0.06, 6, 3, 0, 90);
 		k.cross(UpperTiles.FLOWERS, 0xFFFFFFFF, 0.17, 0.38, -0.1, 0.24, 0.28, 2, 20);
@@ -472,7 +472,7 @@ final class WildsThings {
 		k.mat(HomeTiles.TICKING).bev(-0.76, y + 0.3, -1.62, 0.1, y + 0.45, 0.43, 0.04);
 		k.mat(HomeTiles.QUILT).bev(-0.8, y + 0.41, -1.05, 0.14, y + 0.52, 0.47, 0.04);
 		k.mat(HomeTiles.LINEN).bev(-0.62, y + 0.44, -1.58, 0.0, y + 0.6, -1.2, 0.06);
-		k.mat(CommonTiles.BOARD_GREY).box(0.45, y + 0.75, -1.3, 1.05, y + 0.79, 0.5);
+		k.mat(CommonTiles.BOARD_GREY).box(0.45, y + 0.75, -1.3, 1.26, y + 0.79, 0.5);
 		k.mat(HomeTiles.CROCKERY).latheAt(0.7, y + 0.79, 0.2, 7, 0.05, 0, 0.06, 0.1, 0.05, 0.1, 0.045, 0.02);
 		k.mat(HomeTiles.BOOK_COVER, 0xFF7A5A8A).box(0.6, y + 0.79, -0.4, 0.85, y + 0.84, -0.1);
 		k.mat(HomeTiles.BOOK_COVER, 0xFF5A8A7A).box(0.62, y + 0.84, -0.38, 0.83, y + 0.88, -0.12);
@@ -708,7 +708,7 @@ final class WildsThings {
 			double ww = w * (layer == 0 ? 1.0 : 0.72);
 			int l = layer;
 			k.glass(WildsTiles.SALTFALL, 0xFFFFFFFF, layer == 0 ? 235 : 170).scale(1.5).both(true);
-			k.surface(4, 8, (a, b) -> Kit.p((a - 0.5) * 2 * ww * (0.8 + 0.3 * b) + 0.1 * Math.sin(b * 5 + l), 8.0 * (1 - b), z + 0.55 * b * b + 0.14 * Math.sin(a * Math.PI) + 0.05 * Math.sin(b * 11 + a * 4)));
+			k.surface(4, 8, (a, b) -> Kit.p((a - 0.5) * 2 * ww * (0.8 + 0.3 * b) + 0.1 * Math.sin(b * 5 + l), 8.0 * (1 - b), -0.25 + (z + 0.25) * Math.min(1, 4 * Math.min(b, 1 - b)) + 0.55 * b * b + 0.14 * Math.sin(a * Math.PI) + 0.05 * Math.sin(b * 11 + a * 4)));
 			k.both(false).lit();
 		}
 
@@ -835,7 +835,7 @@ final class WildsThings {
 			double d = i == 0 ? 0 : 0.65 + 0.2 * k.r(i + 3);
 			boolean lies = k.r(i + 9) < 0.45;
 			int c = Kit.shade(0xFFC08A68, 0.8 + 0.3 * k.r(i + 15));
-			k.at(Math.cos(a) * d, lies ? 0.2 : -0.06, Math.sin(a) * d, k.r(i + 21) * 360, lies ? 84 : 8 * (k.r(i + 25) - 0.5), 0);
+			k.at(Math.cos(a) * d, (lies ? 0.2 : -0.06) + k.low(Math.cos(a) * d, Math.sin(a) * d, 0.15), Math.sin(a) * d, k.r(i + 21) * 360, lies ? 84 : 8 * (k.r(i + 25) - 0.5), 0);
 			k.mat(CommonTiles.ROCK_SALT, c).lathe(8, 0.05, 0, 0.17, 0.18, 0.23, 0.45, 0.17, 0.68, 0.08, 0.78, 0.075, 0.92, 0.11, 0.95, 0.07, 0.95, 0.05, 0.8, 0, 0.78);
 			k.bow(0.08, 0.9, 0, 0.19, 0.62, 0, 0.12, 0.05, 0, 0.018, 4, 3).bow(-0.08, 0.9, 0, -0.19, 0.62, 0, -0.12, 0.05, 0, 0.018, 4, 3);
 			k.end();

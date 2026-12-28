@@ -170,7 +170,7 @@ final class HousesNorth {
 		c.prop("sink", 266.5, k, 223.7, -90, 0);
 		c.prop("table_round", 268.9, k, 226.1, 0, 1);
 		c.prop("meal", 268.6, k + 0.77, 226.2, 90, 1);
-		c.prop("clock_wall", 269.2, k + 0.95, 225.9, 0, 0);
+		c.prop("clock_wall", 269.2, k + 1.5, 223.5, 0, 0);
 		TownKit.seat(c, "chair_wood", 267.8, k, 226.2, -90, 0, "house4.table.seat");
 		c.prop("chair_wood", 270.0, k, 226.4, 80, 0);
 		c.prop("books_stack", 270.0, k + 0.46, 226.4, 40, 0);

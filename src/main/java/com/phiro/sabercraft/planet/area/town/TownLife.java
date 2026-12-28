@@ -6,6 +6,7 @@ import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Building.Style;
 import com.phiro.sabercraft.planet.Building.Window;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import net.minecraft.core.Direction;
 
@@ -68,7 +69,7 @@ final class TownLife {
 		c.prop("anchor_big", 270.4, y, 231.4, 35, 1);
 		c.prop("chain_big", 271.8, y, 232.8, 60, 0);
 		c.prop("handcart", 280.6, y, 242.6, 95, 1);
-		c.prop("barrel_open", 290.4, y, 230.2, 0, 0);
+		c.prop("barrel_open", 288.5, y, 233.3, 0, 0);
 		c.prop("cargo_pallet", 289.6, y, 231.8, 20, 1);
 		c.prop("sign_post", 289.0, y, 241.4, -40, 1);
 		TownKit.mark(c, "square", 282.4, y, 239.6, 72);
@@ -197,7 +198,7 @@ final class TownLife {
 		double[][] at = {{262.6, 252.8}, {262.5, 243.6}, {276.8, 252.8}, {256.4, 274.4}, {283.4, 270.9}, {288.0, 252.6}, {304.4, 291.8}, {282.4, 300.6}, {278.8, 303.4}, {264.4, 227.4}, {291.2, 229.4}, {271.6, 262.6}, {286.4, 301.6}};
 
 		for (int i = 0; i < at.length; i++) {
-			int y = c.top((int) at[i][0], (int) at[i][1]) + 1;
+			int y = c.top((int) at[i][0], (int) at[i][1], i == 4 ? G + 2 : Osmara.HEIGHT - 1) + 1;
 			c.prop(i % 4 == 3 ? "tuft_flower" : i % 4 == 1 ? "shrub_dry" : "tuft", at[i][0], y, at[i][1], i * 50, i);
 		}
 

@@ -433,7 +433,8 @@ final class CommonMachines {
 			default -> {
 				k.mat(CommonTiles.PAINT, Kit.shade(paint, 0.7)).bev(-0.32, 0.24, 0.43, 0.2, 0.84, 0.46, 0.02, Kit.ALL);
 				k.mat(CommonTiles.IRON).bow(0.12, 0.44, 0.46, 0.12, 0.64, 0.46, 0, 0, 0.05, 0.013, 4, 4);
-				k.mat(CommonTiles.PAINT, Kit.RED).hoop(0.36, 0.62, 0.5, 0.09, 0.015, 9, 4, 2).bar(0.36, 0.62, 0.43, 0.36, 0.62, 0.5, 0.018, 0.018, 5);
+				k.mat(CommonTiles.PAINT, Kit.RED).hoop(0.36, 0.62, 0.5, 0.09, 0.015, 9, 4, 2).bar(0.36, 0.62, 0.43, 0.36, 0.62, 0.5, 0.018, 0.018, 5)
+						.bar(0.27, 0.62, 0.5, 0.45, 0.62, 0.5, 0.01, 0.01, 4).bar(0.36, 0.53, 0.5, 0.36, 0.71, 0.5, 0.01, 0.01, 4);
 				k.mat(CommonTiles.PIPE, 0xFFB88060).tube(0.05, 7, false, 0.1, 0.9, 0.1, 0.1, 1.05, 0.1, 0.1, 1.12, 0.02, 0.1, 1.12, -0.5);
 				k.mat(CommonTiles.PIPE, Kit.GREY).lathe(9, 0.16, 0.92, 0.16, 1.2, 0.1, 1.28, 0, 1.3);
 			}
@@ -552,7 +553,7 @@ final class CommonMachines {
 		if (kind == 0) {
 			k.mat(CommonTiles.PAINT, 0xFFC8705A);
 			lattice(k, 0.32, 0.12, 0, 5.6, 7, 0.05);
-			k.mat(CommonTiles.IRON).box(-0.4, 0, -0.4, 0.4, 0.06, 0.4).bar(0, 5.6, 0, 0, 7.2, 0, 0.03, 0.02, 6);
+			k.mat(CommonTiles.IRON).box(-0.4, 0, -0.4, 0.4, 0.06, 0.4).box(-0.14, 5.56, -0.14, 0.14, 5.6, 0.14, Kit.ALL).bar(0, 5.0, 0, 0, 7.2, 0, 0.03, 0.02, 6);
 			k.mat(CommonTiles.STEEL);
 
 			for (int i = 0; i < 5; i++) {

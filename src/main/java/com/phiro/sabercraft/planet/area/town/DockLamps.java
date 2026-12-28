@@ -17,7 +17,7 @@ final class DockLamps {
 			new Lamp("floodlight", 302.7, 83, 211.0, -60, 1, 0), new Lamp("floodlight", 332.5, 86, 244.6, 165, 0, 0), new Lamp("landing_post", 305.6, 83, 214.5, 0, 0, 0),
 			new Lamp("landing_post", 305.6, 83, 221.5, 0, 0, 0), new Lamp("lamp_cage", 329.5, 81.4, 239.5, 180, 2, 0), new Lamp("lamp_wall", 337.5, 83.0, 210.5, 90, 0, 0),
 			new Lamp("landing_post", 305.8, 104, 200.4, 0, 2, 0), new Lamp("landing_post", 305.8, 104, 207.4, 0, 2, 0), new Lamp("lamp_crook", 335.4, 95, 205.4, 180, 1, 0),
-			new Lamp("lantern", 293.5, 89, 222.5, 0, 1, 0), new Lamp("lamp_street", 303.4, 104, 205.3, 0, 3, 0),
+			new Lamp("lantern", 293.5, -1, 222.5, 0, 1, 0), new Lamp("lamp_street", 303.4, 104, 205.3, 0, 3, 0),
 			// The gate and the street behind the dock.
 			new Lamp("lamp_wall", 291.5, 88.2, 234.5, 90, 1, 0), new Lamp("lamp_wall", 291.5, 88.2, 242.5, 90, 0, 0), new Lamp("lantern_hung", 295.5, 89, 238.5, 0, 0, 0),
 			new Lamp("lamp_double", 300.4, 86, 232.4, 90, 2, 0), new Lamp("lamp_wall", 308.5, 88.6, 249.5, 180, 1, 0), new Lamp("lamp_wall", 316.5, 88.4, 257.6, -90, 0, 0),
@@ -25,11 +25,11 @@ final class DockLamps {
 			new Lamp("lamp_street", 325.0, 86, 260.6, 0, 0, 7), new Lamp("lamp_street", 325.0, 86, 269.0, 90, 1, 8), new Lamp("lamp_street", 313.8, 86, 274.4, 180, 2, 9),
 			new Lamp("lamp_street", 330.0, 86, 284.6, 270, 3, 10), new Lamp("lamp_street", 329.9, 86, 298.0, 0, 4, 11), new Lamp("lamp_street", 319.0, 86, 248.4, 90, 5, 12),
 			new Lamp("lamp_wall", 321.1, 87.9, 259.5, 0, 0, 0), new Lamp("lamp_cage", 327.5, 82.0, 268.5, -90, 3, 0),
-			new Lamp("lamp_cage", 322.5, 83.0, 276.5, 0, 1, 0), new Lamp("lamp_cage", 330.5, 80.0, 282.5, 180, 2, 0), new Lamp("lamp_street", 344.6, -1, 274.4, 0, 4, 0),
+			new Lamp("lamp_cage", 322.5, 83.0, 276.5, 0, 1, 0), new Lamp("lamp_cage", 330.5, 80.0, 282.5, 90, 2, 0), new Lamp("lamp_street", 344.6, -1, 274.4, 0, 4, 0),
 			new Lamp("lamp_cage", 331.5, 88.4, 285.5, 90, 1, 0), new Lamp("lamp_cage", 338.5, 69.2, 285.5, -90, 0, 0),
 			// The two lights of the harbour's mouth, the crane's tip, the walls towards the sea.
 			new Lamp("landing_post", 345.0, 91, 214.4, 0, 2, 0), new Lamp("landing_post", 345.0, 91.5, 230.6, 0, 1, 0), new Lamp("lamp_cage", 350.5, 83.0, 208.5, -90, 1, 0),
-			new Lamp("lamp_cage", 349.5, 88.6, 239.5, -90, 2, 0), new Lamp("lamp_cage", 338.5, 83.0, 251.5, 0, 0, 0), new Lamp("lantern_hung", 334.8, 92, 288.0, 0, 0, 0),
+			new Lamp("landing_post", 349.5, 88, 239.5, -90, 2, 0), new Lamp("lamp_cage", 338.5, 83.0, 251.5, 0, 0, 0), new Lamp("lantern_hung", 334.8, 92, 288.0, 0, 0, 0),
 			new Lamp("lamp_crook", 334.6, 86, 249.0, 90, 0, 0), new Lamp("lantern", 340.5, 86.6, 267.5, 0, 2, 0), new Lamp("lamp_cage", 327.5, 88.6, 250.5, -90, 3, 0),
 			new Lamp("lamp_crook", 313.4, 86, 302.4, 90, 2, 0), new Lamp("lamp_crook", 328.4, 97, 314.6, 180, 1, 0)};
 

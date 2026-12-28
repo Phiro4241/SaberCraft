@@ -110,8 +110,8 @@ final class CustomsFortModels {
 	private static void coupling(Kit k, boolean on) {
 		k.mat(ImperialTiles.ARMOUR_DARK).lathe(12, 0.78, 0, 0.78, 0.14, 0.62, 0.24, 0.62, 0.36, 0.44, 0.42);
 		k.mat(CommonTiles.HAZARD).scale(0.5).lathe(12, 0.785, 0.02, 0.785, 0.13);
-		k.mat(ImperialTiles.WINDING).lathe(12, 0.44, 0.42, 0.5, 0.46, 0.5, 0.96, 0.44, 1.0);
-		k.lathe(12, 0.44, 1.5, 0.5, 1.54, 0.5, 1.9, 0.44, 1.94);
+		k.mat(ImperialTiles.WINDING).lathe(12, 0.44, 0.42, 0.5, 0.46, 0.5, 0.96, 0.44, 1.0, 0.32, 1.0);
+		k.lathe(12, 0.32, 1.5, 0.44, 1.5, 0.5, 1.54, 0.5, 1.9, 0.44, 1.94);
 
 		if (on) {
 			k.mat(ImperialTiles.CHARGE_GLOW, 0xFF3C8CC8).bright().lathe(10, 0.34, 0.98, 0.34, 1.52).lit();
@@ -146,7 +146,7 @@ final class CustomsFortModels {
 
 	private static void couplingBurst(Kit k) {
 		k.mat(ImperialTiles.ARMOUR_DARK).lathe(12, 0.78, 0, 0.78, 0.14, 0.62, 0.24, 0.62, 0.36, 0.44, 0.42, 0.2, 0.36);
-		k.mat(ImperialTiles.WINDING, 0xFF8A7464).lathe(12, 0.44, 0.42, 0.54, 0.46, 0.5, 0.74, 0.3, 0.7);
+		k.mat(ImperialTiles.WINDING, 0xFF8A7464).lathe(12, 0.44, 0.42, 0.54, 0.46, 0.5, 0.74, 0.3, 0.7, 0.08, 0.72);
 		k.mat(ImperialTiles.ARMOUR, 0xFF70747A);
 		k.beam(0.41, 0.3, 0.41, 0.85, 1.15, 0.7, 0.1, 0.1).beam(-0.41, 0.3, 0.41, -0.5, 1.5, 0.75, 0.1, 0.1).beam(-0.41, 0.3, -0.41, -0.95, 0.9, -0.6, 0.1, 0.1).beam(0.41, 0.3, -0.41, 0.38, 0.8, -0.44, 0.1, 0.1);
 		k.at(1.15, 0.3, 0.65, 30, 80, 20).mat(ImperialTiles.ARMOUR_DARK).lathe(12, 0.44, 0, 0.68, 0.06, 0.68, 0.2, 0.4, 0.32, 0.12, 0.36).end();
@@ -172,6 +172,13 @@ final class CustomsFortModels {
 			k.mat(ImperialTiles.ARMOUR, Kit.shade(STEEL, 0.92 + 0.06 * i)).bev(-0.355, 0, -0.05, 0.355, 0.98, 0.05, 0.025, Kit.ALL);
 			k.at(0, 0.98, 0, 0, -28, 0).bev(-0.355, -0.03, -0.05, 0.355, 0.26, 0.05, 0.025, Kit.ALL).end();
 			k.mat(CommonTiles.HAZARD).scale(0.8).onSouth(-0.33, 0.04, 0.33, 0.2, 0.052, 0, 0, 1, 0.25).onNorth(-0.33, 0.04, 0.33, 0.2, -0.052, 0, 0, 1, 0.25);
+
+			if (kind == 2 && i == 0) {
+				k.mat(ImperialTiles.WHEEL, 0xFF3E434C).onSouth(-0.26, 0.28, 0.26, 0.8, 0.053, 0, 0, 1, 1);
+			} else if (i == 1) {
+				k.mat(ImperialTiles.SCORCH, SOOT).onSouth(-0.32, 0.25, 0.3, 0.87, 0.054, 0, 0, 1, 1);
+			}
+
 			k.end();
 		}
 
@@ -187,11 +194,7 @@ final class CustomsFortModels {
 			k.at(-0.42, 0, 0.42, 4).bev(-0.34, 0, -0.2, 0.34, 0.21, 0.2, 0.08, Kit.ALL).end();
 			k.at(0.32, 0, 0.44, -6).bev(-0.34, 0, -0.2, 0.34, 0.2, 0.2, 0.08, Kit.ALL).end();
 			k.at(-0.06, 0.18, 0.41, 9, 3, 0).bev(-0.34, 0, -0.19, 0.34, 0.2, 0.19, 0.08, Kit.ALL).end();
-		} else if (kind == 2) {
-			k.mat(ImperialTiles.WHEEL, 0xFF3E434C).onSouth(-0.26, 0.36, 0.26, 0.88, 0.11, 0, 0, 1, 1);
 		}
-
-		k.mat(ImperialTiles.SCORCH, SOOT).onSouth(0.35, 0.3, 0.95, 0.9, 0.125, 0, 0, 1, 1);
 	}
 
 	private static void barricadeBroken(Kit k) {
@@ -340,7 +343,18 @@ final class CustomsFortModels {
 	}
 
 	private static void alarm(Kit k, boolean on) {
-		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.2, 0.05, -0.5, 0.2, 0.55, -0.4);
+		if (!k.reaches(0, 0.3, -0.45, 0, 0, -1, 0.2) && k.reaches(0, 0.3, 0, 0, 1, 0, 2.0)) {
+			// (Away from the walls it hangs from the ceiling, its back up.)
+			k.at(0, 0.3 + k.reach(0, 0.3, 0, 0, 1, 0, 2.0) - 0.5, -0.3, 0, 90, 0);
+			alarmBox(k, on);
+			k.end();
+		} else {
+			alarmBox(k, on);
+		}
+	}
+
+	private static void alarmBox(Kit k, boolean on) {
+		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.2, 0.05, -0.5, 0.2, 0.55, -0.4, Kit.ALL);
 		k.at(0, 0.3, -0.4, 0, 90, 0).mat(on ? HarbourTiles.LENS_LIGHT : CommonTiles.LAMP_DEAD, on ? RED : 0xFF7A3A36);
 
 		if (on) {
@@ -396,7 +410,7 @@ final class CustomsFortModels {
 		k.mat(ImperialTiles.ARMOUR_DARK).bev(-0.95, 2.5, -0.95, 0.95, 2.66, 0.95, 0.05, Kit.ALL).box(-0.67, 0.0, -0.67, 0.67, 0.05, 0.7);
 		k.glass(InteriorAtlas.IMP_GLASS, 0xB8C8D0, 90).box(-0.72, 1.1, -0.5, -0.7, 2.0, 0.52, Kit.EAST | Kit.WEST).box(0.7, 1.1, -0.5, 0.72, 2.0, 0.52, Kit.EAST | Kit.WEST).lit();
 		k.mat(CommonTiles.STEEL).box(-0.6, 0.95, -0.66, 0.6, 1.0, -0.36);
-		k.mat(CommonTiles.PAINT, 0xFF8A4A3A).lathe(8, 0.05, 1.0, 0.055, 1.1, 0.045, 1.1, 0.04, 1.02);
+		k.mat(CommonTiles.PAINT, 0xFF8A4A3A).latheAt(0.32, 1.0, -0.5, 8, 0.05, 0, 0.055, 0.1, 0.045, 0.1, 0.04, 0.02);
 		k.mat(ImperialTiles.LETTERS).quarter(3, -0.45, 1.35, -0.1, 1.8, -0.665).quarter(1, 0.12, 1.5, 0.42, 1.8, -0.665);
 		k.mat(CommonTiles.IRON).at(0.38, 0.05, -0.36, 0).lathe(8, 0.2, 0, 0.2, 0.4, 0.14, 0.44, 0, 0.44).end();
 		k.mat(CommonTiles.EMBER).bright().onSouth(0.28, 0.2, 0.48, 0.36, -0.155, 0, 0, 1, 1).lit();
@@ -427,10 +441,13 @@ final class CustomsFortModels {
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.at(s * 0.62, 0, 0, 0, 90, 0).mat(ImperialTiles.ARMOUR_DARK).lathe(10, 0.2, -0.5, 0.2, 0.6, 0.12, 0.7, 0.09, 0.8, 0.08, 2.2, 0.13, 2.25, 0.13, 2.45, 0.06, 2.45).end();
-			k.mat(ImperialTiles.WINDING).at(s * 0.62, 0, 0, 0, 90, 0).lathe(10, 0.15, 0.85, 0.15, 1.2).end();
+			k.mat(ImperialTiles.WINDING).at(s * 0.62, 0, 0, 0, 90, 0).lathe(10, 0.09, 0.85, 0.14, 0.87, 0.14, 1.18, 0.09, 1.2).end();
 		}
 
 		k.mat(CommonTiles.IRON).bar(-0.62, 0, 0, 0.62, 0, 0, 0.07, 0.07, 6);
+		// The sight, in a frame on two arms.
+		k.bar(-0.21, 0, 0, -0.21, 0.29, 0.51, 0.018, 0.018, 4).bar(0.21, 0, 0, 0.21, 0.29, 0.51, 0.018, 0.018, 4).bar(-0.21, 0.15, 0.51, -0.21, 0.43, 0.51, 0.012, 0.012, 4).bar(0.21, 0.15, 0.51, 0.21, 0.43, 0.51, 0.012, 0.012, 4).bar(-0.21, 0.15, 0.51, 0.21, 0.15, 0.51,
+				0.012, 0.012, 4);
 		k.glass(InteriorAtlas.IMP_GLASS, 0x9CD0C4, 120).box(-0.2, 0.16, 0.5, 0.2, 0.42, 0.52).lit();
 		k.end().end();
 	}

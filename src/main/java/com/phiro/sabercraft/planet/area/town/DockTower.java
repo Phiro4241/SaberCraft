@@ -267,7 +267,7 @@ final class DockTower {
 		DockKit.rail(c, "railing", 350.9, 238, 350.9, 250, 86, 4, 48);
 		c.mark("town.bastion", 343.4, 86, 248.4, -60);
 		c.mark("town.bastion.seat", 334.0, 86, 249.1, 0);
-		c.mark("town.bastion.walk", 349.8, 86, 241.4, -90);
+		c.mark("town.bastion.walk", 349.1, 86, 242.1, -90);
 		// A parapet with gaps where one leans.
 		c.fill(327, 86, 250, 348, 86, 250, (x, y, z) -> x % 6 == 3 || x % 6 == 4 ? AIR : (x % 6 == 0 ? OsmaraBlocks.QUAY.full() : OsmaraBlocks.QUAY.wall.defaultBlockState()));
 	}

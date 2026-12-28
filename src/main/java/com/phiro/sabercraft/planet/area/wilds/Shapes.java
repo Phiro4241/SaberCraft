@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.wilds;
 
+import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -218,5 +219,9 @@ final class Shapes {
 				}
 			}
 		}
+
+		// (Its torn edge: no splinter without the trunk.)
+		int far = (int) (0.32 * h + r) + 1;
+		Building.crumbs(g.c, (int) x - 3, base + (int) h - 2, (int) z - far, (int) x + far, base + (int) h + 2, (int) z + far, 4);
 	}
 }

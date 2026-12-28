@@ -104,8 +104,10 @@ final class RibThings {
 			double[] q = Bones.calf(u + 0.01);
 			double yaw = Math.toDegrees(Math.atan2(q[0] - p[0], q[2] - p[2]));
 			double r = 0.30 * (1.0 - 0.72 * Math.max(0.0, u - 0.25) / 0.75);
-			k.at(p[0], p[1], p[2], yaw);
+			// (The tail comes down to the ground; between the bones there is what held them.)
+			k.at(p[0], p[1] - 0.14 * Math.pow(u, 4), p[2], yaw);
 			vertebra(k, r, 0.55 * Math.sin(Math.PI * Math.min(1.0, 0.12 + u * 0.95)) + 0.05, i);
+			k.bar(0, 0, -0.17, 0, 0, 0.17, r * 0.55, r * 0.55, 5);
 
 			if (i >= 3 && i <= 14) {
 				double t = (i - 3) / 11.0;
@@ -200,13 +202,13 @@ final class RibThings {
 				k.mat(CommonTiles.PAINT, 0xFF2E241C).ball(0.05, 0.17, 2.02, 0.11, 0.07, 0.12, 8, 4, -90, 90);
 
 				for (int i = -4; i <= 4; i++) {
-					k.mat(B, tone(k, i + 60)).bar(0, 0, -2.05, i * 0.14, 0.02, -2.75 - Math.abs(i) * 0.06, 0.022, 0.012, 4);
+					k.mat(B, tone(k, i + 60)).bar(0, 0, -1.96, i * 0.14, 0.02, -2.75 - Math.abs(i) * 0.06, 0.022, 0.012, 4);
 				}
 
 				k.end();
 			}
 			case 2 -> {
-				for (int i = 0; i < 9; i++) {
+				for (int i = -2; i < 9; i++) {
 					double r = 0.05;
 					k.mat(B, tone(k, i)).at(0, 0.12, 0.5 - i * 0.12).bev(-r, -r, -0.05, r, r, 0.05, 0.015).end();
 				}
@@ -249,7 +251,7 @@ final class RibThings {
 
 				for (int s = -1; s <= 1; s += 2) {
 					for (int e = 0; e < 2; e++) {
-						k.at(s * 0.2, 0.1, e == 0 ? 0.78 : -0.9, s * (70 + e * 30));
+						k.at(s * 0.2, 0.06 + k.low(s * 0.7, e == 0 ? 0.6 : -0.9, 0.3), e == 0 ? 0.78 : -0.9, s * (70 + e * 30));
 						shank(k, 0.62, 0.05, e + 30);
 						k.at(0, 0, 0.62, s * 65);
 						shank(k, 0.66, 0.04, e + 40);
@@ -298,6 +300,15 @@ final class RibThings {
 		Vector3f c = BoneModels.local(Bones.walk(from + 0.4, Bones.WALK_SIDE - Bones.WALK_WIDE / 2), foot);
 		Vector3f d = BoneModels.local(Bones.walk(from + 0.4, Bones.WALK_SIDE + Bones.WALK_WIDE / 2 + 0.1), foot);
 		k.mat(CommonTiles.WOOD_GREY).beam(c.x, c.y - 0.16, c.z, d.x, d.y - 0.16, d.z, 0.1, 0.12);
+
+		// Two stringers over them, from one piece of the way to the next.
+		for (int s = -1; s <= 1; s += 2) {
+			for (int i = 0; i < 2; i++) {
+				Vector3f e = BoneModels.local(Bones.walk(from + i * Bones.WALK_STEP / 2, Bones.WALK_SIDE + s * Bones.WALK_WIDE * 0.32), foot);
+				Vector3f f = BoneModels.local(Bones.walk(from + (i + 1) * Bones.WALK_STEP / 2, Bones.WALK_SIDE + s * Bones.WALK_WIDE * 0.32), foot);
+				k.beam(e.x, e.y - 0.12, e.z, f.x, f.y - 0.12, f.z, 0.09, 0.07);
+			}
+		}
 
 		if (k.v % 4 == 1) {
 			k.mat(CommonTiles.CANVAS_WORN, k.pick(50, Kit.RED, Kit.OCHRE, Kit.TEAL)).both(true).surface(3, 2, (s, t) -> Kit.p(a.x + 0.06 + 0.4 * s, a.y + 0.98 - 0.3 * t, a.z + 0.08 * Math.sin(s * 6))).both(false);
@@ -375,7 +386,7 @@ final class RibThings {
 			// Charms along the front edge.
 			for (int i = 0; i < 6; i++) {
 				double x = -1.6 + i * 0.64;
-				double y = 2.68 - 0.6 * 0.42 * 4 * ((x + 2.2) / 4.4) * (1 - (x + 2.2) / 4.4);
+				double y = 2.77 - 0.15 * (x + 2.2) / 4.4 - 0.6 * 0.42 * 4 * ((x + 2.2) / 4.4) * (1 - (x + 2.2) / 4.4);
 				k.mat(CommonTiles.ROPE).bar(x, y, 1.7, x, y - 0.35 - 0.12 * (i % 3), 1.7, 0.008, 0.008, 3);
 				k.mat(i % 2 == 0 ? OutpostsTiles.TOOTH : CommonTiles.SHELL).ball(x, y - 0.42 - 0.12 * (i % 3), 1.7, 0.05, 0.1, 0.05, 6, 4, -90, 90);
 			}
@@ -579,7 +590,7 @@ final class RibThings {
 	/** Bones on strings that knock together in the wind; the origin is the cell it hangs in (top at y + 1). */
 	private static void chime(Kit k) {
 		k.mat(CommonTiles.ROPE).bar(0, 1.0, 0, 0, 0.72, 0, 0.012, 0.012, 4);
-		k.mat(CommonTiles.WOOD_GREY).hoop(0, 0.72, 0, 0.2, 0.022, 10, 4, 1);
+		k.mat(CommonTiles.WOOD_GREY).hoop(0, 0.72, 0, 0.2, 0.022, 10, 4, 1).bar(-0.2, 0.72, 0, 0.2, 0.72, 0, 0.014, 0.014, 4).bar(0, 0.72, -0.2, 0, 0.72, 0.2, 0.014, 0.014, 4);
 
 		for (int i = 0; i < 6; i++) {
 			double a = i * Math.PI / 3;

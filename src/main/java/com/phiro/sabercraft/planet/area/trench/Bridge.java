@@ -186,7 +186,7 @@ final class Bridge {
 		}
 
 		c.prop("salt_wagon", 698.5, c.ground(698.5, 476.0, 28) - 0.35, 476.0, 70, 2);
-		c.prop("salt_heap", 700.2, c.ground(700.2, 477.6, 28), 477.6, 0);
+		c.prop("salt_heap", 699.6, c.ground(699.6, 479.7, 28), 479.7, 0);
 		c.prop("track_4", 694.0, c.ground(694.0, 474.5, 28) - 0.05, 474.5, 40, 1);
 		c.prop("rubble_big", 706.8, c.ground(706.8, 470.6, 28), 470.6, 0);
 		c.prop("rubble_big", 702.0, c.ground(702.0, 470.0, 28), 470.0, 80);
@@ -196,6 +196,12 @@ final class Bridge {
 			int z = 463 + (int) (Noise.hash(i, 2, 0, 866) * 25);
 			int y = c.top(x, z, 28) + 1;
 			float kind = Noise.hash(i, 3, 0, 866);
+
+			if (c.get(x, y - 1, z).is(Blocks.BARRIER) || !c.get(x, y - 1, z).isFaceSturdy(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO, net.minecraft.core.Direction.UP)) {
+				// (Nothing lies on half a block or on the wagon.)
+				continue;
+			}
+
 			c.set(x, y, z, kind < 0.35F ? IRON : kind < 0.7F ? OsmaraBlocks.MASONRY.full() : kind < 0.85F ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.DRIFTWOOD.slab());
 		}
 
@@ -256,7 +262,7 @@ final class Bridge {
 		Building.span(c, "span_rope", 682.3, 34.0, 493.5, 681.6, 28.4, 484.5, 1);
 		Building.span(c, "span_rope", 681.6, 28.4, 484.5, 682.4, 22.6, 473.5, 1);
 		c.mark("trench.bridge.stair", 657.0, c.ground(657.0, 484.5, 52), 484.5, 0);
-		c.mark("trench.bridge.foot", 683.0, c.ground(683.0, 469.5, 28), 469.5, -90);
+		c.mark("trench.bridge.foot", 683.5, c.ground(683.5, 469.5, 28), 469.5, -90);
 	}
 
 	/** Two posts and a beam, across a passage. */

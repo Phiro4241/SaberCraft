@@ -99,6 +99,8 @@ final class CommonWild {
 		}
 
 		k.both(false);
+		// The stems they all grow from, along whatever is above.
+		k.mat(CommonTiles.WOOD_BROWN, 0xFFB8C090).bar(-0.42, 0.985, -0.3, 0.42, 0.985, 0.3, 0.02, 0.016, 4).bar(-0.3, 0.985, 0.36, 0.3, 0.985, -0.36, 0.016, 0.014, 4);
 	}
 
 	static void pot(Kit k, double r, double h, int colour) {
@@ -192,6 +194,13 @@ final class CommonWild {
 			double x = Math.cos(a) * r * t;
 			double z = Math.sin(a) * r * 0.82 * t;
 			double y = Math.max(0, h * Math.cos(Math.min(1.0, t) * Math.PI / 2) * 0.9 - 0.03);
+
+			if (y < 0.2 && !k.grounded(x, z)) {
+				continue;
+			}
+
+			// (At the rim they lie on the ground, whatever it does.)
+			y = y < 0.2 ? Math.min(y, k.low(x, z, 0.15)) : y;
 			double s = k.r(i + 10, 0.1, 0.2) * (r > 1 ? 1.4 : 1.0);
 
 			if (i % 3 == 0) {
@@ -304,7 +313,7 @@ final class CommonWild {
 			k.end();
 		} else {
 			for (int i = 0; i < 5; i++) {
-				k.at(k.r(i, -0.35, 0.35), 0.05 + (i > 2 ? 0.07 : 0), k.r(i + 10, -0.3, 0.3), k.r(i + 20, 0, 180), k.r(i + 30, -6, 6), 0);
+				k.at(k.r(i, -0.35, 0.35), 0.05 + (i > 2 ? 0.035 : 0), k.r(i + 10, -0.3, 0.3), k.r(i + 20, 0, 180), k.r(i + 30, -6, 6), 0);
 				bone(k, k.r(i + 40, 0.4, 0.8), k.r(i + 50, 0.028, 0.042));
 				k.end();
 			}
@@ -573,7 +582,13 @@ final class CommonWild {
 		k.mat(CommonTiles.CANVAS, Kit.shade(c, 0.85)).quad(Kit.p(0, h, -l), Kit.p(-w, 0, -l), Kit.p(w, 0, -l), Kit.p(0, h, -l), 0, 0, 1, 1);
 		k.quad(Kit.p(0, h, l), Kit.p(-w, 0, l), Kit.p(-w * 0.72, 0.02, l + 0.3), Kit.p(-0.16, h * 0.86, l + 0.12), 0, 0, 0.5, 1);
 		k.quad(Kit.p(0, h, l), Kit.p(w * 0.8, 0.02, l + 0.35), Kit.p(w, 0, l), Kit.p(w, 0, l), 0, 0, 0.5, 1);
-		k.mat(CommonTiles.CANVAS_WORN, Kit.shade(c, 0.9)).quad(Kit.p(-0.36, 1.12, 0.4), Kit.p(-0.68, 0.7, 0.4), Kit.p(-0.7, 0.68, 0.9), Kit.p(-0.38, 1.1, 0.88), 0.1, 0.1, 0.5, 0.5);
+		k.mat(CommonTiles.CANVAS_WORN, Kit.shade(c, 0.9)).surface(3, 3, (a, b) -> {
+			// A patch, sewn onto the left side and hanging as it does.
+			double z = 0.4 + 0.48 * a;
+			double t = 0.3 + 0.27 * b;
+			double sag = 0.06 * Math.sin(t * Math.PI) + 0.05 * Math.sin((z / l + 1) * 0.5 * Math.PI) * (1 - t);
+			return Kit.p(-(t * w - sag * 0.8) - 0.012, h - t * h - 0.07 * Math.sin((z / l + 1) * 0.5 * Math.PI) * (1 - t) + 0.008, z);
+		}, null, 0.1, 0.1, 0.5, 0.5);
 		k.both(false);
 		k.mat(CommonTiles.BOARD_GREY).bar(0, 0, l, 0, h + 0.18, l, 0.03, 0.025, 6).bar(0, 0, -l, 0, h + 0.16, -l, 0.03, 0.025, 6).bar(0, h, -l - 0.05, 0, h, l + 0.05, 0.022, 0.022, 5);
 		k.mat(CommonTiles.ROPE);
@@ -639,7 +654,7 @@ final class CommonWild {
 
 		for (int i = 0; i < 5; i++) {
 			double a = i * 1.3 + k.r(40);
-			k.mat(CommonTiles.ROCK).rock(Math.cos(a) * 0.58, 0, Math.sin(a) * 0.55, 0.16, 0.13, 0.14, k.v + 20 + i, true);
+			k.mat(CommonTiles.ROCK).rock(Math.cos(a) * 0.55, k.low(Math.cos(a) * 0.55, Math.sin(a) * 0.52, 0.14), Math.sin(a) * 0.52, 0.17, 0.13, 0.15, k.v + 20 + i, true);
 		}
 
 		if (lamp > 0) {
@@ -650,8 +665,11 @@ final class CommonWild {
 			k.end();
 			k.mat(CommonTiles.CANVAS_WORN, k.pick(60, Kit.CLOTHS)).both(true).surface(1, 3, (a, b) -> Kit.p(0.05 + b * 0.32, top + 0.26 - b * 0.12 - a * 0.1, 0.05 * Math.sin(b * 6))).both(false);
 			// What people laid down here: shells, a coin, a flower.
-			shell(k.other(k.v + 3), 0.3, 0.32, 0.4, 0.12);
-			shell(k.other(k.v + 4), -0.28, 0.3, 0.42, 0.1);
+			for (int s = -1; s <= 1; s += 2) {
+				if (k.grounded(s * 0.29, 0.73)) {
+					shell(k.other(k.v + (s > 0 ? 3 : 4)), s * 0.29, k.ground(s * 0.29, 0.73), 0.73, s > 0 ? 0.12 : 0.1);
+				}
+			}
 		}
 
 		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, -0.55, 0, 0.3, 0.6, 0.4, 2, 30);

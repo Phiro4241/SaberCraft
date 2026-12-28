@@ -158,10 +158,10 @@ final class Stores {
 		c.prop("handcart", 326.2, F, 338.6, 200, 1);
 		c.prop("clock_stand", 327.6, F, 333.6, 120, 1);
 		c.prop("crane_hook", 324.5, top - 2, 334.5, 0, 12);
-		c.prop("lamp_cage_off", 319.5, F + 2.6, 338.5, -90, 0);
+		c.prop("lamp_cage_off", 317.5, F + 2.6, 338.5, -90, 0);
 		c.prop("oq_ray", 318.5, up, 340.5, 180, 0);
 		c.prop("oq_ray", 329.5, up, 340.5, 180, 0);
-		c.prop("vines_hung", 325.5, top - 2, 330.5, 0, 6);
+		c.prop("vines_hung", 325.5, top + 1, 330.5, 0, 6);
 		Houses.pale(c, 9, 324.5, F + 3, 336.5, 319.5, F + 2, 331.5, 329.5, F + 2, 333.5, 324.5, up + 2, 332.5, 318.5, up + 1, 332.5, 330.5, up + 1, 336.5, 324.5, top + 2, 334.5);
 
 		// Above, on the other side of the gap, somebody has slept here since: long ago, for one winter.

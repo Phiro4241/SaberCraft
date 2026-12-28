@@ -60,6 +60,7 @@ final class QuayHill {
 
 		c.clear(313, 86, 300, 313, 90, 301);
 		c.fill(313, 85, 300, 313, 85, 301, OsmaraBlocks.QUAY_BLOCK);
+		Building.pole(c, 325.8, 100.2, 300.1);
 		c.prop("sign_hanging", 325.8, 99.2, 299.5, 180.0F, 8);
 	}
 
@@ -135,6 +136,7 @@ final class QuayHill {
 	/** Along the foot of the hill to the south: the old way to the other harbour, shut for a long time. */
 	private static void path(Canvas c) {
 		Building.street(c, Building.Street.TRACK, 4, 151, new double[] {309.5, 86, 298}, new double[] {309.5, 86, 306}, new double[] {309.5, 85, 312}, new double[] {309.0, 84, 318});
+		Building.crumbs(c, 300, 84, 296, 318, 92, 318, 3);
 		c.fill(306, 80, 318, 314, 87, 318, STONE);
 		c.fill(306, 88, 318, 314, 88, 318, (x, y, z) -> x % 3 == 0 ? OsmaraBlocks.QUAY.full() : OsmaraBlocks.QUAY.slab());
 		c.clear(308, 84, 318, 310, 87, 318);

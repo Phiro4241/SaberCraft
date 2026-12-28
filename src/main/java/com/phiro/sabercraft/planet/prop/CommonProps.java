@@ -64,7 +64,7 @@ public final class CommonProps {
 		PropType.declare("broom");
 		PropType.declare("tool_rack");
 		PropType.declare("workbench", -1.0, 0, -0.4, 1.0, 0.92, 0.4);
-		PropType.declare("handcart", -0.6, 0, -0.85, 0.6, 0.8, 0.7);
+		PropType.declare("handcart", -0.6, 0, -0.6, 0.6, 0.8, 0.7, -0.5, 0.5, -0.8, 0.5, 0.8, -0.6);
 		PropType.declare("ladder_leaning");
 		PropType.declare("rungs_2");
 
@@ -86,6 +86,7 @@ public final class CommonProps {
 		}
 
 		// Between two points.
+		PropType.declare("line_post", -0.08, 0, -0.08, 0.08, 1.6, 0.08);
 		PropType.declare("span_rope");
 		PropType.declare("span_cable");
 		PropType.declare("span_flags");
@@ -99,7 +100,7 @@ public final class CommonProps {
 		PropType.declare("sign_post", -0.1, 0, -0.1, 0.1, 2.5, 0.1);
 		PropType.declare("poster");
 		PropType.declare("notices");
-		PropType.declare("holo_billboard", -1.0, 0, -0.24, 1.0, 2.8, 0.24);
+		PropType.declare("holo_billboard", -1, 0, -0.25, 1, 0.35, 0.25, -1, 0.35, -0.12, 1, 2.8, 0.12);
 		PropType.declare("banner");
 		PropType.declare("flag_pole", -0.08, 0, -0.08, 0.08, 4.3, 0.08);
 		PropType.declare("wind_sock", -0.08, 0, -0.08, 0.08, 3.2, 0.08);
@@ -129,8 +130,10 @@ public final class CommonProps {
 		PropType.declare("machine_block", -0.5, 0, -0.45, 0.5, 0.95, 0.47);
 		PropType.declare("machine_tall", -0.48, 0, -0.48, 0.48, 1.95, 0.42);
 		PropType.declare("console", -0.82, 0, -0.46, 0.82, 0.8, 0.36, -0.82, 0.8, -0.46, 0.82, 1.4, -0.24);
-		PropType.declare("antenna", -0.3, 0, -0.3, 0.3, 5.0, 0.3);
-		PropType.declare("dish", -0.2, 0, -0.2, 0.2, 1.2, 0.2);
+		PropType.declare("antenna", -0.3, 0, -0.3, 0.3, 5, 0.3)
+				.form(2, 1, -0.1, 0, -0.1, 0.1, 3, 0.1);
+		PropType.declare("dish", -0.2, 0, -0.2, 0.2, 1.1, 0.2, -0.5, 1.1, -0.05, 0.5, 1.6, 0.5)
+				.form(3, 2, -0.15, 0, -0.15, 0.15, 0.9, 0.15);
 		PropType.declare("power_pole", -0.15, 0, -0.15, 0.15, 5.9, 0.15);
 		PropType.declare("water_tank", -0.9, 0, -0.9, -0.7, 1.9, -0.7, 0.7, 0, -0.9, 0.9, 1.9, -0.7, -0.9, 0, 0.7, -0.7, 1.9, 0.9, 0.7, 0, 0.7, 0.9, 1.9, 0.9,
 				-0.85, 1.9, -0.85, 0.85, 3.6, 0.85);
@@ -147,7 +150,7 @@ public final class CommonProps {
 		PropType.declare("planter", -0.66, 0, -0.24, 0.66, 0.37, 0.24);
 		PropType.declare("lichen");
 		PropType.declare("rock_small", -0.3, 0, -0.28, 0.3, 0.32, 0.28);
-		PropType.declare("rock_cluster", -0.7, 0, -0.6, 0.7, 0.6, 0.6);
+		PropType.declare("rock_cluster", -0.8, 0, -0.8, 0.8, 0.55, 0.8);
 		PropType.declare("rock_big", -1.05, 0, -0.85, 1.3, 1.1, 0.85, -0.7, 1.1, -0.6, 0.7, 1.6, 0.6);
 		PropType.declare("rubble", -0.6, 0, -0.5, 0.6, 0.3, 0.5);
 		PropType.declare("rubble_big", -1.4, 0, -1.1, 1.4, 0.45, 1.1, -0.8, 0.45, -0.7, 0.8, 0.85, 0.7);
@@ -158,13 +161,13 @@ public final class CommonProps {
 		PropType.declare("bone_rib", -0.2, 0, -0.4, 0.2, 2.6, 0.2);
 		PropType.declare("skull", -0.45, 0, -0.55, 0.45, 0.8, 0.7);
 		PropType.declare("shells");
-		PropType.declare("shell_big", -0.6, 0, -0.4, 0.6, 0.6, 0.45);
+		PropType.declare("shell_big", -0.6, 0, -0.4, 0.6, 0.35, 0.45, -0.5, 0.35, -0.35, 0.45, 0.6, 0);
 		PropType.declare("campfire", -0.5, 0, -0.5, 0.5, 0.16, 0.5);
 		PropType.declare("campfire_off", -0.5, 0, -0.5, 0.5, 0.16, 0.5);
 		PropType.declare("tent", -1.15, 0, -1.3, -0.85, 0.5, 1.3, 0.85, 0, -1.3, 1.15, 0.5, 1.3, -1.0, 0, -1.4, 1.0, 1.5, -1.25);
 		PropType.declare("bedroll");
-		PropType.declare("cairn", -0.45, 0, -0.4, 0.45, 1.2, 0.4);
-		PropType.declare("cairn_lamp", -0.45, 0, -0.4, 0.45, 1.8, 0.4);
-		PropType.declare("cairn_lamp_off", -0.45, 0, -0.4, 0.45, 1.8, 0.4);
+		PropType.declare("cairn", -0.45, 0, -0.4, 0.45, 0.75, 0.4, -0.3, 0.75, -0.3, 0.3, 1.2, 0.35);
+		PropType.declare("cairn_lamp", -0.45, 0, -0.4, 0.45, 1, 0.4, -0.3, 1, -0.25, 0.35, 1.8, 0.2);
+		PropType.declare("cairn_lamp_off", -0.45, 0, -0.4, 0.45, 1, 0.4, -0.3, 1, -0.25, 0.35, 1.8, 0.2);
 	}
 }

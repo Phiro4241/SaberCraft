@@ -74,6 +74,10 @@ final class TrenchWorks {
 				double r = 1.0 - 0.26 * t + 0.12 * Math.exp(-t * 9);
 				return Kit.p(Math.cos(g) * wide * r, 0.26 + t * (neck - 0.2), Math.sin(g) * deep * r);
 			});
+			k.surface(12, 1, (a, b) -> {
+				double g = -a * Math.PI * 2;
+				return Kit.p(Math.cos(g) * wide * 0.74 * b, neck + 0.06, Math.sin(g) * deep * 0.74 * b);
+			});
 			k.mat(DeepTiles.CHOIR, 0xFFF4F0FF).tube(wide * 0.30, 7, true, ring);
 			k.mat(DeepTiles.GOLD, 0xFFE0CC9C).at(0, neck + 0.02, 0, 0, 0, 0).surface(12, 1, (a, b) -> {
 				double g = -a * Math.PI * 2;
@@ -364,7 +368,8 @@ final class TrenchWorks {
 
 		for (int i = 0; i < 12; i++) {
 			double t = i / 12.0;
-			k.at(-3.6 + t * 2.4, 0.16 + t * t * 1.3, 0.2, 0, 90 * (i % 2), 0).box(-0.12, -0.03, -0.03, 0.12, 0.03, 0.03).end();
+			double u = (i + 1) / 12.0;
+			k.beam(-3.6 + t * 2.4, 0.16 + t * t * 1.3, 0.2, -3.6 + u * 2.4, 0.16 + u * u * 1.3, 0.2, i % 2 == 0 ? 0.07 : 0.035, i % 2 == 0 ? 0.035 : 0.07);
 		}
 	}
 
@@ -381,6 +386,12 @@ final class TrenchWorks {
 			double x = i < 2 ? -1.05 : 1.05;
 			double z = i % 2 == 0 ? -0.8 : 0.8;
 			k.mat(DeepTiles.RAIL, 0xFFB0A8A0).at(x, 0.36, z - 0.06, 0, 90, 0).lathe(12, 0, -0.02, 0.36, 0, 0.36, 0.09, 0.30, 0.10, 0.1, 0.12, 0, 0.12).end();
+		}
+
+		// Two axles in their bearings.
+		for (int s = -1; s <= 1; s += 2) {
+			k.mat(DeepTiles.RAIL, 0xFF9A928C).bar(s * 1.05, 0.36, -0.86, s * 1.05, 0.36, 0.86, 0.06, 0.06, 7);
+			k.mat(DeepTiles.TRUSS).box(s * 1.05 - 0.1, 0.28, -0.62, s * 1.05 + 0.1, 0.62, -0.48).box(s * 1.05 - 0.1, 0.28, 0.48, s * 1.05 + 0.1, 0.62, 0.62);
 		}
 
 		k.mat(DeepTiles.TRUSS).beam(-1.7, 0.62, -0.55, 1.7, 0.62, -0.55, 0.18, 0.2).beam(-1.7, 0.62, 0.55, 1.7, 0.62, 0.55, 0.18, 0.2);

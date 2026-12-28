@@ -462,7 +462,7 @@ final class HouseRooms {
 		this.put("rug_long", 304.4, y, 360.2, 0, 1);
 		this.put("oars", 299.6, y, 356.2, 0, 1);
 		this.put("toy_boat", 304.8, y + 0.42, 359.0, 30, 7);
-		this.lamp("lantern", 303.9, y + 0.42, 359.6, 0, 1);
+		this.lamp("lantern", 304.3, y + 0.42, 359.72, 0, 1);
 		// A theatre between the chimneys: a stage of crates, five cushions, tickets on the floor.
 		this.put("stage_set", 295.8, y, 361.4, 0, 1);
 		this.put("cushions", 295.0, y, 363.4, 180, 1);
@@ -483,7 +483,7 @@ final class HouseRooms {
 
 	private void cellar() {
 		double y = CELLAR;
-		this.put("shelf_jars", 294.0, y + 1.3, 359.5, 0, 1);
+		this.put("shelf_jars", 296.5, y + 1.0, 353.5, 0, 1);
 		this.put("rope_coil", 290.4, y, 354.6, 0, 1);
 		this.put("crate_wood", 287.6, y, 356.4, 10, 0);
 		this.put("shelf_jars", 287.5, y + 1.2, 358.6, -90, 3);

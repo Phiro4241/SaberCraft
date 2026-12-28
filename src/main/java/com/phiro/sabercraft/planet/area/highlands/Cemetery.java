@@ -159,7 +159,7 @@ final class Cemetery {
 		c.set(206, Y + 6, z, Building.axis(up, Direction.Axis.X));
 		c.set(206, Y + 7, z, OsmaraBlocks.DRIFTWOOD.slab());
 		c.prop("ribbons", 206.5, Y + 6, 177.5, 0, 2);
-		c.prop("names_board", 206.5, Y + 5.0, 178.55, 0, 4);
+		c.prop("names_board", 206.5, Y + 6.05, 178.5, 0, 4);
 		c.mark("cemetery.gate", 206.5, Land.ground(c, 206.5, 180.0), 180.0, 180);
 		c.mark("travel.cemetery", 204.6, Land.ground(c, 204.6, 182.6), 182.6, 180);
 	}

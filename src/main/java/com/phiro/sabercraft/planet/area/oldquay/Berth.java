@@ -254,7 +254,7 @@ final class Berth {
 					for (int y = KEEL; y < DECK - 1; y++) {
 						int x = WX + side * ((int) Math.ceil(beam(y, z) - 1.05) - 1);
 
-						if (Math.abs(x - WX) > 1 && c.isAir(x, y, z)) {
+						if (Math.abs(x - WX) > 1 && c.isAir(x, y, z) && !c.open(x + side, y, z)) {
 							c.set(x, y, z, OsmaraBlocks.DRIFTWOOD.fence);
 						}
 					}
@@ -368,12 +368,12 @@ final class Berth {
 		// They are still made fast; the ropes are only much too short for so little water.
 		rope(c, 341.0, 367.9, 338.4, 372.0);
 		rope(c, 346.6, 367.9, 347.0, 372.4);
-		rope(c, 351.6, 367.9, 355.0, 374.4);
+		rope(c, 351.62, 367.8, 355.9, 375.9);
 		c.prop("mooring_ring", 343.5, 71, 369.5, 0, 0);
-		c.prop("mooring_ring", 339.5, 70, 369.5, 0, 1);
+		c.prop("mooring_ring", 341.5, 70, 368.5, 0, 1);
 		c.mark("oldquay.boat2", 336.9, c.ground(336.9, 383.4, 72), 383.4, 170);
 		c.mark("oldquay.boat3", 353.0, c.ground(353.0, 379.0, 72), 379.0, -130);
-		c.mark("oldquay.basin", 334.0, c.ground(334.0, 394.4, 72), 394.4, -140);
+		c.mark("oldquay.basin", 334.5, c.ground(334.5, 394.4, 72), 394.4, -140);
 	}
 
 	private static void rope(Canvas c, double ax, double az, double bx, double bz) {

@@ -43,7 +43,7 @@ public final class Gauge9Props {
 		PropType.declare("gauge_bulkhead");
 		PropType.declare("gauge_glass");
 		PropType.declare("gauge_kelp");
-		PropType.declare("gauge_coral");
+		PropType.declare("gauge_coral", -0.55, 0, -0.55, 0.55, 0.6, 0.55);
 		PropType.declare("gauge_life");
 	}
 }

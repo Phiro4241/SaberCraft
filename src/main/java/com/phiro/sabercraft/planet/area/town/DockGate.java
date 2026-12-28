@@ -92,7 +92,7 @@ final class DockGate {
 		wall(c, "poster", 293, y + 1.1, 234, Direction.EAST, 0);
 		wall(c, "map_wall", 293, y + 1.3, 232, Direction.EAST, 0);
 		c.prop("crate_imperial", 296.4, y, 233.0, 90.0F, 1);
-		c.prop("cups", 293.5, y + 0.78, 231.9, 0.0F, 2);
+		c.prop("cups", 293.45, y + 0.78, 232.45, 0.0F, 2);
 		c.prop("toy_boat", 293.4, y + 0.78, 233.2, 100.0F, 5);
 		c.mark("town.checkpoint.desk", 294.7, y, 232.9, 90);
 		c.zone("in.checkpoint", 293, y - 1, 231, 297, y + 4, 235, true);
@@ -112,7 +112,7 @@ final class DockGate {
 		c.prop("accordion", 296.4, y + 0.32, 242.6, 30.0F, 1);
 		wall(c, "notices", 296, y + 1.3, 244, Direction.WEST, 3);
 		Building.lamp(c, "lamp_cage", 294.5, y + 1.8, 245.5, 180.0F, 3);
-		c.mark("town.checkpoint.store", 295.0, y, 243.2, 180);
+		c.mark("town.checkpoint.store", 295.4, y, 243.0, 180);
 		c.zone("in.dock.gate", 293, y - 1, 242, 297, y + 10, 246, true);
 	}
 

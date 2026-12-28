@@ -173,7 +173,7 @@ final class Town {
 		this.c.prop("mooring_ring", 191.5, LOW - 2.4, 224.4, 180, 0);
 		this.c.prop("bucket", 197.2, LOW - 2, 225.6, 0, 0);
 		this.c.prop("rope_coil", 188.0, LOW - 2, 225.6, 0, 1);
-		this.c.prop("tide_gauge", 188.6, LOW - 3.9, 214.6, 0, 1);
+		this.c.prop("tide_gauge", 187.5, LOW - 3.9, 214.6, -90, 1);
 		this.c.prop("oars", 199.5, LOW - 2, 226.4, 180, 1);
 		// At the far end of the walk: a blanket, a candle, a child's drawings.
 		this.c.prop("bedroll", 200.2, LOW - 2, 212.6, 0, 1);
@@ -223,7 +223,7 @@ final class Town {
 		this.c.solid(new net.minecraft.world.phys.AABB(213, LOW, 233, 215, LOW + 1.4, 235));
 		this.c.prop("well_gear", 214.0, LOW + 1, 234.0, 90, 0);
 		this.c.prop("bucket", 211.4, LOW, 235.4, 0, 0);
-		this.c.prop("sign_scratch", 214.0, LOW + 0.3, 232.5 - 1.0, 0, 2);
+		this.c.prop("sign_scratch", 214.0, LOW + 0.3, 232.5, 180, 2);
 		this.c.mark("upper.well", 211.0, LOW, 234.0, -90);
 		// (Over its roller the rope comes that is pulled.)
 		this.c.mark("rope.upper.gear", 213.9, LOW + 2.28, 234.0, -90);
@@ -426,7 +426,7 @@ final class Town {
 		Building.lamp(this.c, "lamp_wall", 206.0, LOW + 2.6, 206.5, 0, 0);
 		Building.lamp(this.c, "lamp_wall", 212.0, LOW + 2.6, 203.5, 180, 1);
 		this.c.prop("crest_banner", 209.0, LOW + 6.4, 206.5, 0, 0);
-		this.c.prop("ribbons", 208.0, LOW + 4.0, 203.6, 0, 3);
+		this.c.prop("ribbons", 208.0, LOW + 4.0, 203.9, 0, 3);
 		this.c.mark("upper.north", 209.0, LOW, 207.6, 180);
 		this.c.prop("tamarisk", 214.0, LOW, 207.0, 0, 4);
 		this.c.prop("rock_cluster", 201.8, HIGH - 3, 203.0, 0, 5);
@@ -666,7 +666,7 @@ final class Town {
 		this.c.fill(186, HIGH + 4, 226, 189, HIGH + 4, 226, OsmaraBlocks.DRIFTWOOD.slab());
 
 		for (int i = 0; i < 4; i++) {
-			this.c.prop("vines_hung", 186.5 + i, HIGH + 2, 223.6 + 2.6 * Noise.hash(i, 1, 1, 80), 90 * i, i * 5 + 1);
+			this.c.prop("vines_hung", 186.5 + i, HIGH + 2.5, i % 2 == 0 ? 224.5 : 226.5, 90 * i, i * 5 + 1);
 		}
 
 		this.c.prop("tree_wind", 181.6, HIGH, 228.0, 0, 9);

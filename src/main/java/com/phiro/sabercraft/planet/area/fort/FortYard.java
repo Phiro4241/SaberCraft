@@ -183,6 +183,7 @@ final class FortYard {
 		}
 
 		for (int z : new int[] {101, 123}) {
+			c.fill(405, 120, z, 410, 120, z, OsmaraBlocks.STEEL.full());
 			c.fill(406, 121, z, 409, 121, z, OsmaraBlocks.HULL_YELLOW);
 			c.set(405, 121, z, OsmaraBlocks.IMP_HAZARD);
 			c.set(410, 121, z, OsmaraBlocks.IMP_HAZARD);

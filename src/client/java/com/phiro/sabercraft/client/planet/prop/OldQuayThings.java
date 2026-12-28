@@ -25,6 +25,8 @@ final class OldQuayThings {
 				star(k, 0.18, 1.3, -0.58, 0.04);
 				star(k, 0.02, 1.55, -0.66, 0.035);
 				k.mat(CommonTiles.ROPE).box(-0.202, 1.45, -0.621, -0.199, 2.4, -0.618).box(0.179, 1.32, -0.581, 0.182, 2.4, -0.578).box(0.019, 1.57, -0.661, 0.022, 2.4, -0.658);
+				// (Tied to a stick that is stuck to the headboard.)
+				k.mat(CommonTiles.BOARD_GREY).bar(-0.24, 2.39, -0.61, 0.24, 2.39, -0.62, 0.012, 0.012, 5).bar(-0.24, 0.6, -0.72, -0.24, 2.4, -0.61, 0.014, 0.01, 5);
 				k.at(0.05, BED, 0.15, 30, -14, 0).mat(CommonTiles.BOARD_BROWN).ball(0, 0.06, 0, 0.045, 0.04, 0.16, 8, 5, -90, 90).box(-0.17, 0.05, -0.08, 0.17, 0.065, 0.03).mat(CommonTiles.PAINT, Kit.RED).box(-0.19, 0.02, -0.09, -0.16, 0.1, 0.06).box(0.16, 0.02, -0.09, 0.19, 0.1, 0.06).end();
 			}
 			case 1 -> {

@@ -42,6 +42,18 @@ final class CoveModels {
 		double w = 4.1;
 		k.mat(CommonTiles.ROPE).rope(-w - 0.2, 0.2, 0, w + 0.2, 0.2, 0, 0.3, 0.05, 10);
 
+		// Its rope is led on to the rock beside it, or up to the rock over it.
+		for (int s = -1; s <= 1; s += 2) {
+			double e = s * (w + 0.2);
+			double side = k.reach(e, 0.2, 0, s, 0, 0, 6.0);
+
+			if (side > 0.0) {
+				k.bar(e, 0.2, 0, e + s * side, 0.2, 0, 0.05, 0.04, 5);
+			} else {
+				k.bar(e, 0.2, 0, e, 0.2 + k.reach(e, 0.2, 0, 0, 1, 0, 9.0), 0, 0.05, 0.04, 5);
+			}
+		}
+
 		for (int layer = 0; layer < 2; layer++) {
 			int l = layer;
 			k.mat(Outposts2Tiles.RAG_NET, layer == 0 ? 0xFFFFFFFF : 0xFFB8B4A8).scale(1.6 + layer * 0.35).both(true).surface(14, (int) Math.max(5, h), (a, b) -> {

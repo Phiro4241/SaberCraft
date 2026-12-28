@@ -214,11 +214,11 @@ final class Wild {
 			c.prop(kinds[i % kinds.length], x, Land.ground(c, x, z), z, i * 60, i * 5 + 2);
 		}
 
-		c.prop("bench_wood", 199.4, Land.ground(c, 199.4, 111.6), 111.6, -80, 1);
+		c.prop("bench_wood", 199.0, Land.ground(c, 199.0, 113.4), 113.4, -80, 1);
 		c.prop("bucket", 201.6, Land.ground(c, 201.6, 103.2), 103.2, 0, 1);
 		c.prop("tamarisk", 217.6, Land.ground(c, 217.6, 104.4), 104.4, 0, 2);
 		c.prop("tamarisk", 215.4, Land.ground(c, 215.4, 117.4), 117.4, 0, 6);
-		c.prop("toy_boat", 204.8, 100.0, 111.0, 60, 2);
+		c.prop("toy_boat", 204.8, 99.86, 111.0, 60, 2);
 		c.mark("highlands.pond", 198.2, Land.ground(c, 198.2, 108.6), 108.6, -80);
 		c.mark("highlands.herd.1", 216.4, Land.ground(c, 216.4, 113.0), 113.0, 60);
 		c.mark("highlands.herd.2", 205.4, Land.ground(c, 205.4, 118.2), 118.2, 170);
@@ -342,7 +342,7 @@ final class Wild {
 		c.prop("campfire_off", 80.4, Land.ground(c, 80.4, 187.2), 187.2, 0, 1);
 		c.prop("cushions", 78.6, Land.ground(c, 78.6, 186.4), 186.4, 0, 3);
 		c.prop("star_stone", 72.0, Land.ground(c, 72.0, 187.0), 187.0, -90, 4);
-		c.mark("find.highlands.7", 74.0, Land.ground(c, 74.0, 187.0), 187.0, 90);
+		c.mark("find.highlands.7", 74.45, Land.ground(c, 74.45, 187.45), 187.45, 90);
 		c.mark("highlands.hollow", 88.4, Land.ground(c, 88.4, 183.0), 183.0, 50);
 		Building.street(c, Street.TRACK, 1.6, 73, new double[] {94, 178}, new double[] {90, 180}, new double[] {88, 183.6});
 	}
