@@ -1,17 +1,31 @@
 package com.phiro.sabercraft.gametest;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 import net.minecraft.client.CameraType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.test.preview.PlanetFloats;
 
 /**
@@ -31,6 +45,7 @@ public class PlanetGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			OsmaraMap.get().buildAll();
 			floats();
+			clicks(context, world);
 			world.getServer().runCommand("gamemode spectator @a");
 			context.runOnClient(client -> hide(client, true));
 			String views = System.getenv().getOrDefault("PLANET_VIEWS",
@@ -101,6 +116,101 @@ public class PlanetGameTest implements FabricClientGameTest {
 		if (!faults.isEmpty()) {
 			throw new AssertionError(faults.size() + " things on the planet hang in the air:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
 		}
+	}
+
+	/**
+	 * What the planet is built of stays as it is, however often one clicks on it, with an empty hand and with something in it: every kind of block round the
+	 * bar and in the town's streets. Doors still open there, and a note block in an ordinary world is still tuned.
+	 */
+	private static void clicks(ClientGameTestContext context, TestSingleplayerContext world) {
+		world.getServer().runCommand("gamemode survival @a");
+
+		for (String place : List.of("town.cantina.in", "town.market.mid", "travel.lighthouse", "travel.wreck")) {
+			OsmaraMap.Mark mark = OsmaraMap.get().mark(place);
+			world.getServer().runCommand(String.format(Locale.ROOT, "execute in sabercraft:osmara run tp @a %.3f %.3f %.3f",
+					Osmara.origin(0).getX() + mark.x(), mark.y() + 0.1, Osmara.origin(0).getZ() + mark.z()));
+			context.waitTicks(60);
+			String told = world.getServer().computeOnServer(server -> clicked(server.getPlayerList().getPlayers().getFirst()));
+			SaberCraft.LOGGER.info("PHASE34 clicks at {}: {}", place, told);
+
+			if (told.startsWith("!")) {
+				throw new AssertionError("a click changed the planet at " + place + ": " + told);
+			}
+		}
+
+		world.getServer().runCommand("execute in minecraft:overworld run tp @a 0 -60 0");
+		context.waitTicks(20);
+		boolean tuned = world.getServer().computeOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			BlockPos pos = player.blockPosition().offset(2, 0, 0);
+			player.level().setBlockAndUpdate(pos, Blocks.NOTE_BLOCK.defaultBlockState());
+			BlockState before = player.level().getBlockState(pos);
+			click(player, pos, ItemStack.EMPTY);
+			boolean changed = player.level().getBlockState(pos) != before;
+			player.level().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+			return changed;
+		});
+
+		if (!tuned) {
+			throw new AssertionError("a note block outside of the planet is not tuned any more");
+		}
+	}
+
+	private static String clicked(ServerPlayer player) {
+		ServerLevel level = player.level();
+		Map<BlockState, BlockPos> kinds = new LinkedHashMap<>();
+		BlockPos here = player.blockPosition();
+
+		for (BlockPos pos : BlockPos.betweenClosed(here.offset(-28, -10, -28), here.offset(28, 14, 28))) {
+			BlockState state = level.getBlockState(pos);
+
+			if (!state.isAir()) {
+				kinds.putIfAbsent(state, pos.immutable());
+			}
+		}
+
+		int notes = 0;
+		int doors = 0;
+
+		for (Map.Entry<BlockState, BlockPos> kind : kinds.entrySet()) {
+			BlockState state = kind.getKey();
+			BlockPos pos = kind.getValue();
+			notes += state.is(Blocks.NOTE_BLOCK) ? 1 : 0;
+
+			if (OsmaraWorld.opens(state, pos)) {
+				click(player, pos, ItemStack.EMPTY);
+				boolean moved = level.getBlockState(pos) != state;
+				click(player, pos, ItemStack.EMPTY);
+
+				if (moved && level.getBlockState(pos) != state) {
+					return "! a door does not shut again: " + state;
+				}
+
+				doors += moved ? 1 : 0;
+				continue;
+			}
+
+			for (ItemStack stack : List.of(ItemStack.EMPTY, new ItemStack(Items.STICK), ItemStack.EMPTY)) {
+				for (int i = 0; i < 3; i++) {
+					click(player, pos, stack.copy());
+				}
+
+				state.attack(level, pos, player);
+
+				if (level.getBlockState(pos) != state) {
+					return "! " + state + " became " + level.getBlockState(pos) + " at " + pos;
+				}
+			}
+		}
+
+		player.closeContainer();
+		return kinds.size() + " kinds of blocks, " + notes + " of them note blocks, " + doors + " doors opened and shut";
+	}
+
+	private static void click(ServerPlayer player, BlockPos pos, ItemStack stack) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		player.gameMode.useItemOn(player, player.level(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 	}
 
 	private static void hide(net.minecraft.client.Minecraft client, boolean hidden) {

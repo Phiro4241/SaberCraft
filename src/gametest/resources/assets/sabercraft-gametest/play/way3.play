@@ -30,7 +30,7 @@ until at:m3.log 60
 heard 20; through 1 1 1 1
 until at:m3.glint 10
 shot way3_glint
-route wreck.ramp 40; route 374 ~ 590 60; look wreck.ridge; wait 100; look wreck.ridge; shot way3_ridge
+route wreck.ramp 40; route 352 ~ 570 60; look wreck.ridge; wait 100; look wreck.ridge; shot way3_ridge
 until tmp.gone 20
 wait 10; skip
 until at:m3.chase 20

@@ -209,7 +209,7 @@ final class BoardGame extends GameSheet {
 		int down = (n + across - 1) / across;
 		float gap = tight ? 4.0F : 7.0F;
 		float cw = Math.min(152.0F, (x1 - x0 - gap * (across - 1)) / across);
-		float ch = Math.min(tight ? 40.0F : 62.0F, (y1 - foot - y - gap * (down - 1)) / down);
+		float ch = Math.min(tight ? 46.0F : 62.0F, (y1 - foot - y - gap * (down - 1)) / down);
 
 		for (int i = 0; i < n; i++) {
 			int row = i / across;
@@ -319,9 +319,10 @@ final class BoardGame extends GameSheet {
 		boolean tight = this.tight();
 		var font = h < 54.0F ? SMALL : BODY;
 		float s = tight ? 10.0F : 14.0F;
-		Icons.draw(ink, card.icon(), x0 + 5.0F, y0 + 5.0F, s, Ink.tone(Ink.mix(0xBFE9DF, 0xFFE7BF, near), pale), this.time);
+		float in = tight ? 3.0F : 5.0F;
+		Icons.draw(ink, card.icon(), x0 + 5.0F, y0 + in, s, Ink.tone(Ink.mix(0xBFE9DF, 0xFFE7BF, near), pale), this.time);
 		List<String> name = ink.split(this.name(card.id()), w - s - 14.0F, font);
-		float ty = y0 + 5.0F + (s - Math.min(2, name.size()) * ink.row(font)) / 2.0F + 1.0F;
+		float ty = y0 + in + (s - Math.min(2, name.size()) * ink.row(font)) / 2.0F + 1.0F;
 
 		for (int k = 0; k < Math.min(2, name.size()); k++) {
 			ink.text(name.get(k), x0 + s + 9.0F, ty, Ink.tone(0xFFE7BF, pale), font);
@@ -329,13 +330,12 @@ final class BoardGame extends GameSheet {
 		}
 
 		// What it tells, as much as there is room for (all of it stands below when one points at it).
-		float fy = y0 + 5.0F + Math.max(s, name.size() * ink.row(font)) + 2.0F;
+		float fy = y0 + in + Math.max(s, name.size() * ink.row(font)) + (tight ? 1.0F : 2.0F);
+		List<String> fact = ink.split(Words.of(this.key("card." + card.id() + ".fact")), w - 11.0F, font);
+		int room = Math.clamp((int) ((y0 + h - 1.0F - fy) / ink.row(font)), 0, fact.size());
 
-		for (String row : ink.split(Words.of(this.key("card." + card.id() + ".fact")), w - 11.0F, font)) {
-			if (fy + ink.row(font) > y0 + h - 1.0F) {
-				break;
-			}
-
+		for (int k = 0; k < room; k++) {
+			String row = fact.get(k) + (k == room - 1 && room < fact.size() ? " …" : "");
 			ink.text(row, x0 + 6.0F, fy, Ink.tone(WORDS, 0.88F * pale), font);
 			fy += ink.row(font);
 		}

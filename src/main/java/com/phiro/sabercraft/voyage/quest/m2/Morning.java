@@ -370,8 +370,8 @@ public final class Morning {
 				.show(20, s -> s.effect("sparks", new Vec3(312.1, 87.0, 252.0), 0.7))
 				.show(44, s -> s.effect("sparks", new Vec3(311.9, 87.0, 253.2), 0.9))
 				// It coughs. It breathes.
-				.shot(80, Point.at(312.5, 86.9, 249.2), Point.at(312.1, 86.7, 252.6), Point.at(312.3, 86.7, 249.6), Point.at(312.1, 86.8, 252.6))
-				.fov(0.85).without()
+				.shot(80, Point.at(313.5, 87.1, 246.6), Point.at(312.3, 86.8, 252.6), Point.at(313.3, 87.0, 247.2), Point.at(312.3, 86.9, 252.6))
+				.fov(0.8).without()
 				.show(4, s -> s.sound("voyage.speeder_mount", new Vec3(312.1, 86.8, 252.6), 1.0F, 0.8F))
 				.show(20, s -> s.sound("voyage.speeder_idle", new Vec3(312.1, 86.8, 252.6), 1.0F, 0.9F))
 				.at(20, s -> {
@@ -383,7 +383,7 @@ public final class Morning {
 				})
 				.show(22, s -> s.effect("dust", new Vec3(312.1, 86.1, 252.6), 1.2))
 				// She has forgotten that anybody is there.
-				.shot(90, Point.at(312.1, 87.6, 251.7), Point.at(313.3, 87.5, 252.8), Point.at(312.0, 87.6, 251.8), Point.at(313.3, 87.5, 252.8))
+				.shot(90, Point.at(312.8, 87.75, 250.8), Point.at(313.25, 87.5, 252.8), Point.at(312.7, 87.7, 250.95), Point.at(313.25, 87.5, 252.8))
 				.fov(0.72).without()
 				.at(0, s -> s.actor("juna").act("warm").hold(""))
 				.show(0, s -> s.sound("voyage.speeder_idle", new Vec3(312.1, 86.8, 252.6), 0.9F, 1.0F))

@@ -21,6 +21,8 @@ until at:m2.kept 60
 heard 20; through 1 1 1
 until at:m2.ask 15
 wait 20; shot way2_ask
+# (Back up to the town on the speeder, and off it with the key that the game names.)
+ride trail 0.5 60 364 296 360 288 352 280 336 279.5 321 279.5; key shift 3; wait 20; shot way2_off
 meet sefa 60; through 1 1 1 1
 meet tarn 60; through 1 1 1
 meet ansa 60; through 1 1 1
