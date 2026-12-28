@@ -955,6 +955,9 @@ public final class VoyageSession {
 		} else if (actor.key.equals("r2v7")) {
 			// (A drawing on his dome; soot on his left side. See {@code figure/Astromech}.)
 			actor.state = (this.done("m4") && !this.done("m6") ? 1 : 0) | (this.done("m8") && !this.done("m10") ? 2 : 0);
+		} else if (actor.key.equals("m31")) {
+			// (On his own wheels again, wherever he stood before.)
+			actor.state = 0;
 		}
 	}
 

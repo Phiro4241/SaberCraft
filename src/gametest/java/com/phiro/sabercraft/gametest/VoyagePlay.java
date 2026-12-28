@@ -1754,10 +1754,14 @@ public final class VoyagePlay {
 			this.context.waitTicks(8);
 			boolean speaks = this.compute(s -> s.actor(key) != null && s.speaks(s.actor(key)));
 			int before = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest());
-			this.context.runOnClient(client -> VoyageClient.send("talk", key));
 			boolean answered = false;
 
-			for (int i = 0; i < 12 && !answered; i++) {
+			// (Whoever has just greeted one of their own accord says nothing more for a second and a half: asked once more after it.)
+			for (int i = 0; i < (speaks ? 52 : 12) && !answered; i++) {
+				if (i % 40 == 0) {
+					this.context.runOnClient(client -> VoyageClient.send("talk", key));
+				}
+
 				this.context.waitTick();
 				answered = this.context.computeOnClient(client -> client.gui.screen() != null || FilmPlayer.running() || com.phiro.sabercraft.client.voyage.VoyageHud.saidForTest() > before);
 			}

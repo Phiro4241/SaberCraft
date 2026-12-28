@@ -152,6 +152,11 @@ abstract class Machine {
 		return 0.2F;
 	}
 
+	/** Whether it stands on something the ground knows nothing of (somebody's back): then no wheel looks for a floor. */
+	protected boolean carried(ActorView a) {
+		return false;
+	}
+
 	/** How high the light is taken. */
 	protected float tall() {
 		return 0.6F;
@@ -299,7 +304,10 @@ abstract class Machine {
 	private void floor(ActorView a) {
 		float r = this.tread() * a.def.scale();
 
-		if (r <= 0.0F) {
+		if (r <= 0.0F || this.carried(a)) {
+			this.ground = 0.0F;
+			this.slope = 0.0F;
+			this.bank = 0.0F;
 			return;
 		}
 

@@ -644,7 +644,7 @@ final class Astromech extends Machine {
 		t.glow(InteriorScene.ANIM_BLINK).when(FigureModel.EXTRA_1).tintAlpha(0xF0FFB04A).tile(Folk2Tiles.EYE_GLOW).sheet(-0.063, 0.8, -0.027, 0.836, 0.188, true, false).solid().when(FigureModel.ALWAYS);
 		// The ear: a dish on a stalk at his left.
 		t.mid().tint(0x6E6660).tile(PeopleTiles.METAL).bar(0.13, 0.9, -0.03, 0.205, 0.9, -0.03, 0.012, 0.009).box(0.2, 0.888, -0.044, 0.226, 0.91, -0.016);
-		t.on(DISH).tint(STEEL).round(0.215, 0.908, -0.03, 0.01, 0.928, 0.008, 6, false, false);
+		t.on(DISH).tint(STEEL).round(0.215, 0.905, -0.03, 0.012, 0.94, 0.01, 6, false, false).box(0.203, 0.936, -0.041, 0.227, 0.974, -0.0145);
 		int from = t.quads();
 		t.tint(0xD8CDB4).tile(DroidsTiles.SHELL);
 		barrel(t, 0.215, 0.955, -0.012, 0.016, 0.022, 0.066, 10, false, false);

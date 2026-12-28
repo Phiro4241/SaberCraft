@@ -25,6 +25,8 @@ shot droids_v7
 through
 wait 30
 shot droids_v7_after
+# (To the middle of the stairs first: people's ways keep closer to a wall than a player's shoulders let him.)
+route 321.5 80 242.9 60
 route town.quay.plaza 90
 wait 100
 folk

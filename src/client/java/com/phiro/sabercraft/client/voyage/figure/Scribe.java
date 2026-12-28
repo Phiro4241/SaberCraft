@@ -30,6 +30,9 @@ final class Scribe extends Machine {
 	private static final int WHEEL_FR = FRAME.bone(0, -0.118, 0.042, 0.115);
 	private static final int WHEEL_FL = FRAME.bone(0, 0.118, 0.042, 0.115);
 
+	/** What the actor's state says: he stands on the other one's dome. */
+	private static final int CARRIED = 1;
+
 	private static final int DARK = 0x2C2C32;
 	private static final int STEEL = 0x8E9094;
 	private static final int BRASS = 0xB08C4C;
@@ -59,6 +62,11 @@ final class Scribe extends Machine {
 	@Override
 	protected float tread() {
 		return 0.12F;
+	}
+
+	@Override
+	protected boolean carried(ActorView a) {
+		return (a.state() & CARRIED) != 0;
 	}
 
 	@Override

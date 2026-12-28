@@ -44,9 +44,9 @@ public final class Ways {
 	/** The two at the lever box, the small one on top of the other. */
 	public static void droids(VoyageSession s) {
 		Where box = Where.of("fort.crane").facing(180.0F);
-		// (He keeps his dome still for it: see {@code figure/Astromech}.)
+		// (He keeps his dome still for it, and the small one looks for no ground: see {@code figure/Astromech} and {@code Scribe}.)
 		s.cast("r2v7", box).state |= 4;
-		s.cast("m31", box.step(0.045, 0.957, 0.075));
+		s.cast("m31", box.step(0.045, 0.957, 0.075)).state = 1;
 	}
 
 	/** The player is in the crate: off it goes. */
