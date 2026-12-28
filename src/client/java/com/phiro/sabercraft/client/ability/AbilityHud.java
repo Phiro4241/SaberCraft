@@ -32,6 +32,7 @@ final class AbilityHud implements HudElement {
 		// the screen, these lines came through a film's black bars and over the dialog box before.)
 		if (!CombatConfig.get().abilityHud || client.player == null
 				|| !SaberVariant.canHold(client.player.getMainHandItem()) || client.gui.hud.isHidden() || StoryCinema.hidesHud()
+				|| com.phiro.sabercraft.client.voyage.vehicle.Glass.on()
 				|| client.gui.screen() instanceof com.phiro.sabercraft.client.story.DialogScreen) {
 			return;
 		}

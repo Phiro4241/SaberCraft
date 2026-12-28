@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area.fort;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
@@ -22,6 +23,7 @@ final class FortCliff {
 	static void build(Canvas c) {
 		pad(c);
 		path(c);
+		hoist(c);
 		cave(c);
 		climb(c);
 		bastion(c);
@@ -131,6 +133,23 @@ final class FortCliff {
 				}
 			}
 		}
+	}
+
+	/**
+	 * What shows from afar where the old path begins: the hoist of those who brought their goods up here at night, its lantern (somebody still fills it), what they left.
+	 * It stands across the view from the wreck above the fort: from there one sees only grass otherwise.
+	 */
+	private static void hoist(Canvas c) {
+		BlockState log = Blocks.WARPED_STEM.defaultBlockState();
+		c.down(366, 106, 135, ROCK);
+		c.fill(366, 107, 135, 366, 112, 135, log);
+		c.fill(365, 113, 135, 371, 113, 135, Building.axis(log, Direction.Axis.X));
+		c.set(367, 112, 135, OsmaraBlocks.BOATWOOD.stairs(Direction.WEST, true));
+		Building.lamp(c, "lantern_hung", 368.5, 112, 135.5, 0, 0);
+		c.prop("chain_hung", 370.5, 112, 135.5, 90, 1);
+		c.prop("buoys_hung", 366.5, 109, 134.5, 180, 0);
+		c.prop("crate_stack", 363.4, c.ground(363, 134), 134.0, 20, 1);
+		c.prop("barrel", 365.4, c.ground(365, 133), 133.4, 0, 1);
 	}
 
 	private static void path(Canvas c) {

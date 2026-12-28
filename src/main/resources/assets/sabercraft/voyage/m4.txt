@@ -6,41 +6,85 @@ $quest.m4.about = Eine Festung, ein Kind, ein Mann ohne Uniform. Und morgen frü
 $goal.m4.ready = Wenn du so weit bist: Hale wartet auf dem Wrack über der Zollfeste. | When you're ready: Hale is waiting on the wreck above the Customs Fort.
 $goal.m4.arrive = Der Ausguck | The lookout
 $goal.m4.watch = Sieh dir die Feste an. | Take a good look at the fort.
+$goal.m4.watch.take = Nimm das Fernglas an der Kante und sieh dir die Feste an. | Take the binoculars at the edge and look the fort over.
+$goal.m4.watch.look = Suche die Feste mit dem Fernglas ab. | Search the fort through the binoculars.
+$goal.m4.watch.enough = Das reicht. Setz das Fernglas ab. | That's enough. Lower the binoculars.
 $goal.m4.watch.ways = Drei Wege hinein | Three ways in
-$goal.m4.watch.weak = Zwei schwache Stellen | Two weak spots
+$goal.m4.watch.weak = Drei schwache Stellen | Three weak spots
 $goal.m4.plan = Sprich mit Hale. | Talk to Hale.
 $goal.m4.out = Geh hinein. Wie, ist deine Sache. | Get inside. How is up to you.
-$goal.m4.out.crane = Der Kran: R2-V7 steht am Hebel | The crane: R2-V7 is at the lever
-$goal.m4.out.cliff = Der Schmugglerpfad unter der Mauer | The smugglers' path under the wall
-$goal.m4.out.gate = Das Tor: Hale wartet an der Straße | The gate: Hale is waiting by the road
+$goal.m4.out.pick = Such dir einen Weg in die Feste aus. | Pick a way into the fort.
+$goal.m4.out.crate = Steig in die Kiste neben dem Kran. | Climb into the crate next to the crane.
+$goal.m4.out.crane = Der Kran: Sprich mit R2-V7 am Hebel. | The crane: talk to R2-V7 at the lever.
+$goal.m4.out.cliff = Der Schmugglerpfad: Folge der Klippe. | The smugglers' path: follow the cliff.
+$goal.m4.out.gate = Das Tor: Sprich mit Hale an der Straße. | The gate: talk to Hale by the road.
 $goal.m4.crane = Steig in die Kiste. | Get into the crate.
-$goal.m4.lift = Unten bleiben. | Stay low.
-$goal.m4.cliff = Unter der Mauer entlang | Along under the wall
-$goal.m4.cliff.grate = Das alte Abflussrohr in der Höhle | The old drain in the cave
-$goal.m4.cliff.roof = Oder hinauf, über die Dächer | Or up, across the roofs
+$goal.m4.lift = Bleib geduckt ({sneak}), bis die Kiste unten ist. | Stay crouched ({sneak}) until the crate is down.
+$goal.m4.cliff = Schleich unter der Mauer entlang bis zur Höhle. | Sneak along under the wall to the cave.
+$goal.m4.cliff.grate = Heb das Gitter am alten Abflussrohr an. | Lift the grate on the old drain.
+$goal.m4.cliff.roof = Oder klettere hinauf und geh über die Dächer. | Or climb up and go across the roofs.
 $goal.m4.walk = Geh neben Hale. Langsam. | Walk beside Hale. Slowly.
 $goal.m4.meet = Bleib bei Hale. | Stay with Hale.
-$goal.m4.down = Mit Hale hinunter zu den Zellen | Down to the cells with Hale
-$goal.m4.inside = Zu den Zellen, unter dem Hof | To the cells, below the yard
+$goal.m4.down = Geh mit Hale hinunter zu den Zellen. | Go down to the cells with Hale.
+$goal.m4.inside = Finde den Weg zu den Zellen unter dem Hof. | Find your way to the cells below the yard.
+$goal.m4.inside.only = Finde den Weg zu den Zellen unter dem Hof. | Find your way to the cells below the yard.
+$goal.m4.inside.more = Finde den Weg zu den Zellen unter dem Hof. Unterwegs, wenn du willst: | Find your way to the cells below the yard. On the way, if you like:
+$goal.m4.inside.power = Hauptschalter umlegen | Throw the main switch
+$goal.m4.inside.mess = Eintopf versalzen | Salt the stew
+$goal.m4.inside.shed = Droiden einsperren | Lock the droids in
+$goal.m4.inside.captain = Strouds Dienstbuch lesen | Read Stroud's log
 $goal.m4.cells = Finde Elin. | Find Elin.
-$goal.m4.cells.code = Das Zahlenfeld im Zellengang | The keypad in the cell corridor
-$goal.m4.cells.elin = Die runde Tür am Ende | The round door at the end
-$goal.m4.up = Hinauf in den Hof. Elin hält sich an dir fest. | Up to the yard. Elin is holding on to you.
-$goal.m4.stroud = Captain Stroud | Captain Stroud
-$goal.m4.stroud2 = Captain Stroud | Captain Stroud
-$goal.m4.after = Er hat noch etwas zu sagen. | He has something left to say.
+$goal.m4.cells.code = Entriegle die Zellen am Zahlenfeld im Gang. | Unlock the cells at the keypad in the corridor.
+$goal.m4.cells.elin = Hol Elin hinter der runden Tür ab. | Get Elin out from behind the round door.
+$goal.m4.cells.others = Wenn du willst: Lass die anderen Gefangenen frei. | If you like: let the other prisoners out.
+$goal.m4.up = Bring Elin hinauf in den Hof. | Take Elin up to the yard.
+$goal.m4.stroud = Besiege Captain Stroud. Von vorn deckt ihn sein Schild. | Defeat Captain Stroud. His shield covers him from the front.
+$goal.m4.stroud2 = Besiege Captain Stroud. Den Schild gibt er jetzt auf. | Defeat Captain Stroud. He's giving up the shield now.
+$goal.m4.after = Captain Stroud hat noch etwas zu sagen. Geh zu ihm. | Captain Stroud has something left to say. Go to him.
 $goal.m4.gate = Das Tor ist offen. Noch. | The gate is open. For now.
-$goal.m4.run = Zum Speeder, an die Straße | To the speeder, down by the road
-$goal.m4.ride = Nach Hause, am Rand des Nebels entlang | Home, along the edge of the fog
+$goal.m4.gate.choose = Das Tor ist nur offen, solange Hale den Hebel hält. | The gate is only open as long as Hale holds the lever.
+$goal.m4.gate.go = Geh mit Elin durch das Tor hinaus. | Go out through the gate with Elin.
+$goal.m4.gate.hale = Oder hol Hale: durch die Wachstube die Treppe hinauf. | Or get Hale: up the stairs in the guardroom.
+$goal.m4.gate.guards = Vertreib die drei vor Hales Tür. | Drive off the three outside Hale's door.
+$goal.m4.gate.lever = Klemm den Hebel am Tormotor fest. | Wedge the lever of the gate motor.
+$goal.m4.run = Lauf mit Hale und Elin zum Speeder an der Straße. | Run to the speeder by the road with Hale and Elin.
+$goal.m4.ride = Fahr mit Elin nach Hause, am Rand des Nebels entlang. | Ride home with Elin, along the edge of the fog.
 $goal.m4.halt = Elin will kurz anhalten. | Elin wants to stop for a moment.
 $goal.m4.home = Elin ist an Bord. | Elin is aboard.
-$goal.m4.night = Kestrel ist noch wach. | Kestrel is still up.
+$goal.m4.night = Kestrel ist noch wach. Sprich mit ihr. | Kestrel is still up. Talk to her.
 
-$hint.m4.glass = {use}: das Fernglas herunternehmen | {use}: lower the binoculars
-$hint.m4.sneak = Geduckt sieht und hört dich kaum jemand. | Crouched, you're hard to see and hard to hear.
+$hint.m4.sneak = Geduckt ({sneak}) sieht und hört dich kaum jemand. | Crouched ({sneak}), you're hard to see and hard to hear.
 $hint.m4.call = Such dir einen Weg. Hale geht in jedem Fall durch das Tor. | Pick your way. Hale goes through the gate either way.
 
-$fail.m4.shut = Das Tor ist zu. | The gate is shut.
+# What was seen from the wreck, marked where it helps.
+$mark.m4.crane = Ladekran | Loading crane
+$mark.m4.cliff = Schmugglerpfad | Smugglers' path
+$mark.m4.gate = Hale, am Tor | Hale, at the gate
+$mark.m4.wall = Mauerwache | Wall guard
+$mark.m4.power = Hauptschalter | Main switch
+$mark.m4.mess = Eintopf | Stew
+$mark.m4.shed = Riegel am Droidenschuppen | Bolt on the droid shed
+$mark.m4.captain = Strouds Büro | Stroud's office
+$mark.m4.magnet = Unter dem Magneten | Under the magnet
+$mark.m4.go = Hinaus | The way out
+$mark.m4.hale = Hinauf zu Hale | Up to Hale
+
+# When it does not go on for a while: Kestrel listens.
+$m4.help.out.1 = Kran, Pfad oder Tor, {player}. Nimm irgendeinen Weg, sie führen alle drei hinein. | Crane, path or gate, {player}. Take any of them. They all lead inside.
+$m4.help.out.2 = Unten im Ladehof stehen R2-V7 und M-31 am Kran. Sprich mit den beiden, dann heben sie dich rüber. | R2-V7 and M-31 are down in the loading yard, at the crane. Talk to them and they'll lift you over.
+$m4.help.crate = Die Kiste steht gleich neben dem Kran. Steig ein, den Rest macht R2-V7. | The crate's right next to the crane. Get in, and R2-V7 does the rest.
+$m4.help.house.1 = Die Zellen liegen unter dem Hof. Du brauchst eine Treppe nach unten. | The cells are under the yard. You need a staircase going down.
+$m4.help.house.2 = Auf Hales Plan ist die Treppe hinten im Hof, am Fuß vom runden Turm. | On Hale's plan the stairs are at the back of the yard, at the foot of the round tower.
+$m4.help.vaults = Du bist schon tief genug. Die Zellen liegen auf derselben Ebene, unter dem Hof. | You're deep enough. The cells are on the same level, under the yard.
+$m4.help.code.1 = Im Gang vor den Zellen hängt ein Zahlenfeld. Hale hat dir die Zahlen gesagt. | There's a keypad in the corridor by the cells. Hale told you the numbers.
+$m4.help.code.2 = Sieben-eins-vier, {player}. Ich hab mitgeschrieben. | Seven-one-four, {player}. I wrote it down.
+$m4.help.door = Eine runde Tür, hat Hale gesagt. Ganz am Ende vom Gang. | A round door, Hale said. Right at the end of the corridor.
+$m4.help.steps = Vierzehn Stufen, und die neunte ist kaputt. Das will sie hören. | Fourteen steps, and the ninth one's broken. That's what she wants to hear.
+$m4.help.open = Sie macht nicht selbst auf, {player}. Die Tür geht nur von deiner Seite. | She can't open it herself, {player}. That door only works from your side.
+$m4.help.up = Zurück zur Treppe und hinauf in den Hof. Elin bleibt bei dir. | Back to the stairs and up to the yard. Elin will stay with you.
+$m4.help.gate = Entscheide dich, {player}. Mit Elin hinaus, oder hinauf zu Hale. Nur bleib nicht stehen. | Make up your mind, {player}. Out with Elin, or up to Hale. Just don't stand there.
+
+$fail.m4.shut = Hale konnte den Hebel nicht länger halten. Das Tor ist zu. | Hale couldn't hold the lever any longer. The gate is shut.
 $fail.m4.elin = Sie haben Elin. | They have Elin.
 $fail.m4.hale = Hale hat es nicht geschafft. | Hale didn't make it.
 
@@ -84,16 +128,87 @@ $m4.saw.crane = Der Kran. Salzfilter, seit heute früh. Was in der Kiste liegt, 
 $m4.saw.cliff = Der Schmugglerpfad. Auf der Karte im Hafenamt steht „eingestürzt“. Die Karte haben Schmuggler gezeichnet. | The smugglers' path. The map in the harbour office says "collapsed". Smugglers drew that map.
 $m4.saw.gate = Zwei Mann am Tor. Wer hineinwill, braucht einen Grund. Ein Gefangener ist ein Grund. | Two men at the gate. If you want in, you need a reason. A prisoner is a reason.
 $m4.saw.wall = Die auf der Mauer schauen nach innen. Sie bewachen etwas. Sie erwarten nichts. | The ones on the wall are facing in. They're guarding something. They aren't expecting anything.
-$m4.saw.power = Hörst du ihn husten? Ein Generator für Licht, Kran und Tor. Beim Zoll wurde immer gespart. | Hear it cough? One generator for the lights, the crane and the gate. Customs never got any money.
+$m4.saw.power = Hörst du ihn husten? Ein Generator für Licht, Kran und Tor. Und nur ein Hauptschalter. Beim Zoll wurde immer gespart. | Hear it cough? One generator for the lights, the crane and the gate. And only one main switch. Customs never got any money.
 $m4.saw.captain = Captain Stroud. Er grüßt jeden einzelnen Mann. Unterschätz ihn nicht, er meint es ernst. | Captain Stroud. He salutes every single man. Don't underestimate him. He means it.
-$m4.saw.pad = Die Landeplattform. Leer, bis morgen um sechs. Dann holen sie sie ab. | The landing pad. Empty, until six tomorrow. Then they come for her.
 $m4.saw.shed = Sondendroiden, im Schuppen. Sie schlafen. Der Riegel ist außen. | Probe droids, in the shed. Asleep. The bolt's on the outside.
 $m4.saw.mess = Rauch. Es gibt Eintopf. Das halbe Haus ist zwanzig Minuten lang mit Kauen beschäftigt. | Smoke. It's stew tonight. Half the garrison will be busy chewing for twenty minutes.
-$m4.look.crane = Links unten. Das Gelbe über dem Ladehof. | Down on the left. The yellow thing above the loading yard.
+$m4.saw.magnet = Der Magnetkran. Damit heben sie Speeder. Wer Eisen trägt, sollte nicht darunter stehen. | The magnet crane. They lift speeders with it. If you're wearing iron, don't stand under it.
+
+# While one looks: what it is about, what is missing.
+$m4.look.take = Das Fernglas liegt vorn an der Kante. Nimm es. | The binoculars are up front, at the edge. Take them.
+$m4.look.first = Sag mir, was du siehst. Drei Wege hinein, und wo sie nachlässig sind. | Tell me what you see. Three ways in, and where they're careless.
+$m4.look.enough = Das reicht. Die Landeplattform ist noch leer, bis morgen um sechs. Dann holen sie sie ab. Setz das Glas ab. | That's enough. The landing pad's still empty, until six tomorrow. Then they come for her. Put the glasses down.
+$m4.down.ways = Das reicht noch nicht. Wir brauchen drei Wege hinein, sonst haben wir keinen. | That's not enough yet. We need three ways in, or we don't have one.
+$m4.down.weak = Die Wege haben wir. Fehlt noch, wo sie nachlässig sind. Sieh noch mal hin. | We've got the ways in. Now we need to know where they're careless. Take another look.
+
+# Nothing new for a while. First which way to turn.
+$m4.turn.left = Weiter links. | Further left.
+$m4.turn.right = Weiter rechts. | Further right.
+$m4.turn.up = Höher. | Higher.
+$m4.turn.down = Tiefer. | Lower.
+$m4.turn.left.up = Weiter links, und höher. | Further left, and higher.
+$m4.turn.left.down = Weiter links, und tiefer. | Further left, and lower.
+$m4.turn.right.up = Weiter rechts, und höher. | Further right, and higher.
+$m4.turn.right.down = Weiter rechts, und tiefer. | Further right, and lower.
+$m4.turn.far.left = Viel weiter links. Du hast noch nicht alles gesehen. | Much further left. You haven't seen all of it.
+$m4.turn.far.right = Viel weiter rechts. Du hast noch nicht alles gesehen. | Much further right. You haven't seen all of it.
+$m4.turn.near.1 = Nicht so schnell. Da war etwas. | Not so fast. There was something.
+$m4.turn.near.2 = Du bist ganz nah dran. Halt das Glas ruhig. | You're very close. Hold the glasses still.
+
+# Then what to look for.
+$m4.look.crane = Der Ladehof, direkt unter uns. Irgendwie kommt das Zeug ja über die Mauer. | The loading yard, right below us. That stuff has to get over the wall somehow.
 $m4.look.gate = Folg der Straße. Irgendwo hört sie auf. | Follow the road. It stops somewhere.
-$m4.look.cliff = Ganz rechts. Wo der Boden aufhört. | Far right. Where the ground ends.
-$m4.look.weak = Nicht nur die Türen. Sieh dir an, was sie falsch machen. | Not just the doors. Look at what they're doing wrong.
-$m4.look.enough = Das reicht. Komm her. | That's enough. Come here.
+$m4.look.cliff = Rechts neben der Feste, am Rand der Klippe. Da brennt eine Laterne, wo keine sein dürfte. | To the right of the fort, on the edge of the cliff. There's a lantern burning where there shouldn't be one.
+$m4.look.power = Irgendwo machen die ihren Strom. Such etwas, das qualmt. | They make their own power somewhere. Look for something that smokes.
+$m4.look.shed = Hinter dem Haus steht ein Schuppen. Das Dach hat ein Loch. | There's a shed behind the house. It has a hole in its roof.
+$m4.look.mess = Es ist Essenszeit. Achte auf den Schornstein. | It's dinner time. Watch the chimney.
+$m4.look.magnet = Über dem Hof hängt etwas Schweres. | There's something heavy hanging over the yard.
+$m4.look.captain = Unten im Hof lässt jemand antreten. | Somebody's holding a roll call down in the yard.
+$m4.look.wall = Auf dem Dach über dem Tor stehen zwei. Achte darauf, wohin sie schauen. | There are two on the roof above the gate. See which way they're facing.
+
+# Then where it is.
+$m4.show.crane = Der gelbe Kran unter uns. Die Kiste hängt schon daran. | The yellow crane below us. The crate's already on it.
+$m4.show.gate = Rechts vom Kran, am Ende der Straße. Zwei Pfeiler mit Scheinwerfern, dazwischen das Tor. | To the right of the crane, at the end of the road. Two pillars with searchlights, and the gate between them.
+$m4.show.cliff = Rechts am Tor vorbei, bis das Gras aufhört. Ein Holzgalgen mit einer Laterne. Da fängt der Pfad an. | Past the gate on the right, to where the grass stops. A wooden hoist with a lantern on it. That's where the path starts.
+$m4.show.power = Links unten, der Betonkasten mit den zwei Lüftern auf dem Dach. | Down on the left, the concrete box with the two vents on its roof.
+$m4.show.shed = Links unten, neben dem Betonkasten. Durch das Loch im Dach sieht man sie hängen. | Down on the left, next to the concrete box. You can see them hanging there through the hole in the roof.
+$m4.show.mess = Der hohe Schornstein hinter dem roten Dach, links vom großen Turm. | The tall chimney behind the red roof, left of the big tower.
+$m4.show.magnet = Die gelbe Brücke quer über dem Hof. Der Magnet hängt in der Mitte. | The yellow bridge across the yard. The magnet's hanging in the middle.
+$m4.show.captain = Im Hof, unter dem Magnetkran. Drei Mann in einer Reihe, einer davor. | In the yard, under the magnet crane. Three men in a row, one in front of them.
+$m4.show.wall = Auf dem Dach über dem Tor, gleich hinter dem Geschütz. | On the roof above the gate, right behind the gun.
+
+# In the glass itself.
+$glass.how.1 = Umsehen: mit der Maus oder mit {go} {left} {back} {right} | Look around: with the mouse, or with {go} {left} {back} {right}
+$glass.how.2 = Etwas gefunden? Der Ring wird enger. Halt still, bis er voll ist. | Found something? The ring closes in. Hold still until it is full.
+$glass.how.3 = {use}: Fernglas absetzen | {use}: lower the binoculars
+$glass.keys = Maus oder {go} {left} {back} {right}: umsehen     {use}: absetzen | Mouse or {go} {left} {back} {right}: look around     {use}: lower
+$glass.keys.enough = Genug gesehen.     {use}: Fernglas absetzen | You've seen enough.     {use}: lower the binoculars
+$glass.count = %n von %m Punkten erkannt | %n of %m points identified
+$glass.ways = Wege hinein | Ways in
+$glass.weak = Schwachstellen | Weak spots
+$glass.way = Ein Weg hinein | A way in
+$glass.spot = Eine Schwachstelle | A weak spot
+$glass.open = offen | open
+$glass.found = Erkannt | Identified
+$glass.name.crane = Ladekran | Loading crane
+$glass.name.gate = Tor | Gate
+$glass.name.cliff = Schmugglerpfad | Smugglers' path
+$glass.name.power = Generator | Generator
+$glass.name.shed = Droidenschuppen | Droid shed
+$glass.name.mess = Küche | Kitchen
+$glass.name.magnet = Magnetkran | Magnet crane
+$glass.name.captain = Captain Stroud | Captain Stroud
+$glass.name.wall = Mauerwachen | Wall guards
+$glass.name.pad = Landeplattform | Landing pad
+$glass.means.crane = In der Kiste über die Mauer, bis ins Lager. | Over the wall in the crate, into the store.
+$glass.means.gate = Mit Hale durch das Tor, als sein Gefangener. | Through the gate with Hale, as his prisoner.
+$glass.means.cliff = Eine alte Treppe, unter der Mauer entlang zu den Kellern. | Old steps, along under the wall to the vaults.
+$glass.means.power = Der Hauptschalter sitzt an der Südseite vom Hof. Ohne ihn ist es dunkel. | The main switch is on the south side of the yard. Without it, the fort is dark.
+$glass.means.shed = Riegel vor, und kein Sondendroide kommt euch nach. | Bolt it, and no probe droid comes after you.
+$glass.means.mess = Wem der Eintopf nicht bekommt, der kämpft nicht. | Anybody the stew disagrees with won't be fighting.
+$glass.means.magnet = Der Magnet reißt an allem, was aus Eisen ist. | The magnet tears at anything made of iron.
+$glass.means.captain = Sein Büro ist oben im runden Turm. Dort liegt sein Dienstbuch. | His office is at the top of the round tower. His log is up there.
+$glass.means.wall = Sie schauen in den Hof, nicht nach draußen. | They watch the yard, not what's outside.
 
 == m4.tip.juna
 juna: Der Kran an der Feste? Den hab ich repariert. Zweimal. Bezahlt haben sie einmal. | The crane at the fort? I fixed it. Twice. They paid once.
@@ -137,7 +252,7 @@ denn: Das sagen die Leute hier, wenn jemand hinausfährt. Er fand es höflich. <
 denn: Ich hab hier nur gestanden. | I was only standing here.
 
 == m4.plan
-hale: So. Drei Türen, und keine davon ist eine. | So. Three doors, and none of them is one.
+hale: Gut. Drei Wege hinein, und jeder hat seinen Haken. | Good. Three ways in, and every one has its catch.
 hale: Der Kran bringt dich ins Lager. Der Pfad bringt dich in die Keller. Und durch das Tor kommst du mit mir. | The crane takes you to the store. The path takes you to the vaults. And the gate takes you with me.
 * Mit dir? | With you?
 * Und wenn ich den Kran nehme? | And if I take the crane?
@@ -169,6 +284,9 @@ hale: Weil sie jedes Mal drüberspringt. Und „neun“ ruft. | Because she jump
 @right
 hale: Vergiss es nicht. Sie fragt nur einmal. Das hat sie von ihrer Mutter. | Don't forget it. She only asks once. She gets that from her mother.
 @go
+[m4.saw.power] hale: Der Hauptschalter ist an der Südseite vom Hof. Ohne Strom sehen sie nichts. Der Magnet und die Kupplungen gehen dann allerdings auch nicht. | The main switch is on the south side of the yard. No power, and they can't see a thing. The magnet and the couplings go dead as well, mind you.
+[m4.saw.mess] hale: In der Küche steht der Topf auf dem Herd. Das Salz steht daneben. Nur eine Feststellung. | In the kitchen the pot's on the stove. The salt's right next to it. I'm only mentioning it.
+[m4.saw.shed] hale: Und wenn du am Schuppen vorbeikommst: Riegel vor. Dann schicken sie uns die Droiden nicht hinterher. | And if you pass the shed, bolt it. Then they can't send the droids after us.
 [c2.hale.cold] hale: Du musst mich nicht mögen. Merk dir nur die Treppe. | You don't have to like me. Just remember the stairs.
 [c2.hale.heard] hale: Du hast mir auf der Brücke zugehört. Das hätte nicht jeder getan. | You listened to me on the bridge. Not everybody would have.
 hale: Ich warte an der Straße. Falls du das Tor willst. | I'll be waiting by the road. In case you want the gate.

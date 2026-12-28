@@ -21,8 +21,17 @@ public final class Garrison {
 
 	/** Outside and on the walls: what one sees from the lookout and has to pass. */
 	public static void outside(VoyageSession s) {
+		wall(s);
+		court(s);
+	}
+
+	private static void wall(VoyageSession s) {
 		Fights.patrol(man(s, "g.wall.1", "storm", "wall", "fort.patrol.b.1"), "fort.patrol.b.1", "fort.patrol.b.2", "fort.patrol.b.3", "fort.patrol.b.2");
 		Fights.patrol(man(s, "g.wall.2", "storm", "wall", "fort.patrol.b.3"), "fort.patrol.b.3", "fort.patrol.b.4", "fort.patrol.b.3", "fort.patrol.b.2");
+	}
+
+	/** Those before the gate. */
+	static void court(VoyageSession s) {
 		Fights.guard(man(s, "g.gate.1", "storm", "court", "fort.post.1"));
 		Fights.guard(man(s, "g.gate.2", "officer", "court", "fort.post.2"));
 		Fights.patrol(man(s, "g.court", "storm", "court", "fort.patrol.c.4"), "fort.patrol.c.4", "fort.patrol.c.1", "fort.patrol.c.2", "fort.patrol.c.1");

@@ -55,6 +55,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --space x,y,z,yaw,pitch[,fov] out     the space over the planet
  * --marks file                           writes every mark: name x y z yaw
  * --check                                builds everything, reports, looks for faults
+ * --scout                                what is to be found with the field glass over the fort: whether it can be seen from there (see ScoutCheck)
+ * --scout-floor y x0 z0 x1 z1            where somebody on that floor could be seen from there
  * --settle out.txt left.txt              measures how far things have to move until they touch what they stand on or hang from (with -Dsabercraft.unsettled=true;
  *                                        the first file is assets/sabercraft/planet/settle.txt); the second: what it finds no place for
  * --leaps                                goes and jumps the way up the lighthouse as an ordinary player, with and without gusts
@@ -249,6 +251,8 @@ public final class PlanetPreview {
 				}
 				case "--tight" -> code |= PlanetCheck.tight();
 				case "--check" -> code = PlanetCheck.run();
+				case "--scout" -> code = ScoutCheck.run();
+				case "--scout-floor" -> ScoutCheck.floor(Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]), Integer.parseInt(args[++i]));
 				case "--cells" -> {
 					int[] at = new int[6];
 

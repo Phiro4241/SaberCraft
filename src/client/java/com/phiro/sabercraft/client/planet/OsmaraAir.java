@@ -121,7 +121,8 @@ public final class OsmaraAir {
 		f.seconds = Swell.seconds(client.level.getGameTime(), partial);
 		f.hour = OsmaraClient.hour(partial);
 		f.tide = OsmaraClient.tide(partial);
-		f.weather = OsmaraClient.weather(partial);
+		// (A field glass sees through most of the dust.)
+		f.weather = OsmaraClient.weather(partial) * (1.0F - 0.75F * com.phiro.sabercraft.client.voyage.vehicle.Glass.raised(partial));
 		f.grey = OsmaraSky.grey();
 		f.wind = Weather.wind(partial);
 		f.zeroToOne = RenderSystem.getDevice().getDeviceInfo().isZZeroToOne();

@@ -233,7 +233,7 @@ public final class VoyageHud implements HudElement {
 			return;
 		}
 
-		boolean free = VoyageInput.free(client) && !client.gui.hud.isHidden() && fadeAge < 0 && curtain < 0 && !com.phiro.sabercraft.client.voyage.vehicle.RideGame.on()
+		boolean free = VoyageInput.free(client) && !com.phiro.sabercraft.client.voyage.vehicle.Glass.on() && !client.gui.hud.isHidden() && fadeAge < 0 && curtain < 0 && !com.phiro.sabercraft.client.voyage.vehicle.RideGame.on()
 				&& !com.phiro.sabercraft.client.voyage.flight.FlightClient.flying();
 
 		if (lesson.age < 0) {
@@ -348,20 +348,27 @@ public final class VoyageHud implements HudElement {
 		lowest = 0.0F;
 		boolean plain = !FilmPlayer.running() && !client.gui.hud.isHidden() && (client.gui.screen() == null || client.gui.screen().isInGameUi() && !TalkScreen.is(client.gui.screen()));
 
-		if (plain && client.gui.screen() == null) {
+		if (plain && client.gui.screen() == null && com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
+			// (What one sees through a glass has a picture of its own.)
+			GameInk ink = new GameInk(graphics);
+			prompted = false;
+			HudArt.noGoals();
+			com.phiro.sabercraft.client.voyage.vehicle.GlassHud.draw(ink, client, width, height, partial, (VoyageClient.age() + partial) / 20.0F, voice(partial));
+			ink.layer();
+		} else if (plain && client.gui.screen() == null) {
 			GameInk ink = new GameInk(graphics);
 			prompted = false;
 			float time = (VoyageClient.age() + partial) / 20.0F;
 
 			if (!com.phiro.sabercraft.client.voyage.flight.FlightClient.flying()) {
+				// (Under the goals: those stay to be read.)
+				com.phiro.sabercraft.client.voyage.vehicle.ScoutMarks.draw(ink, client, width, height, partial);
 				goals(ink, partial, time);
 				marker(ink, client, width, height, partial, time);
 				things(ink, client, width, height, partial);
 				wants(ink, client, width, height, partial);
 
-				if (!com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
-					prompt(ink, client, partial);
-				}
+				prompt(ink, client, partial);
 			}
 
 			lift = Math.max(SheetHud.thoughtHigh(ink), com.phiro.sabercraft.client.voyage.vehicle.RideHud.foot());
@@ -436,7 +443,7 @@ public final class VoyageHud implements HudElement {
 
 		for (int i = 0; i < done.length; i++) {
 			CompoundTag part = parts.getCompoundOrEmpty(i);
-			words.add(VoyageClient.text(part.getStringOr("key", "")).getString());
+			words.add(goalWords(part.getStringOr("key", "")));
 			done[i] = part.getBooleanOr("done", false);
 		}
 
@@ -444,8 +451,13 @@ public final class VoyageHud implements HudElement {
 		float strong = title == null ? 1.0F : Math.max(1.0F - 2.0F * titled(partial), 0.0F);
 		float fresh = title == null ? Mth.clamp(1.0F - (goalAge + partial) / 40.0F, 0.0F, 1.0F) : 0.0F;
 		ink.push().pale(strong);
-		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), VoyageClient.text(goal).getString(), words, done, fresh, time);
+		HudArt.goals(ink, 9.0F + com.phiro.sabercraft.client.voyage.fight.FightClient.foot(), VoyageClient.text("quest." + quest.getStringOr("id", "")).getString(), goalWords(goal), words, done, fresh, time);
 		ink.pop();
+	}
+
+	/** (What is to be done may name keys.) */
+	private static String goalWords(String key) {
+		return com.phiro.sabercraft.client.voyage.fight.KeyWords.fill(VoyageClient.text(key)).getString();
 	}
 
 	/** The quest shown, or null. */
@@ -686,6 +698,25 @@ public final class VoyageHud implements HudElement {
 		};
 	}
 
+	/** What was said last by somebody one hears just now, wherever they are; null: nobody says anything. */
+	private static com.phiro.sabercraft.client.voyage.vehicle.GlassHud.@Nullable Voice voice(float partial) {
+		for (int i = lines.size() - 1; i >= 0; i--) {
+			Passing line = lines.get(i);
+			CompoundTag tag = speakers.get(line);
+			ActorView actor = tag == null ? null : ActorScene.actor(tag.getIntOr("actor", 0));
+
+			if (tag == null || !line.kind.equals("radio") && (actor == null || actor.distance > 12.0)) {
+				continue;
+			}
+
+			String name = tag.getStringOr("name", "");
+			String who = line.kind.equals("radio") ? name(line.under).getString() : Script.has(name) && !name.contains(".tag.") ? VoyageClient.text(name).getString() : "";
+			return new com.phiro.sabercraft.client.voyage.vehicle.GlassHud.Voice(who, VoyageClient.text(line.key).getString(), in(line, partial, 6.0F));
+		}
+
+		return null;
+	}
+
 	/** What someone near says, over their head. */
 	private static void bark(GameInk ink, Minecraft client, int width, int height, Passing line, CompoundTag tag, float in) {
 		ActorView actor = ActorScene.actor(tag.getIntOr("actor", 0));
@@ -702,8 +733,8 @@ public final class VoyageHud implements HudElement {
 
 		boolean under = on != null && title != null && on[1] < height * 0.66F;
 
-		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || under || com.phiro.sabercraft.client.voyage.vehicle.Glass.on()) {
-			// Close by, but not in the picture (behind one on the saddle, beside one's field glass, under a title): one hears it all the same.
+		if (on == null || on[0] < 0.0F || on[0] > width || far && (on[1] < 0.0F || on[1] > height || actor.distance > 14.0) || under) {
+			// Close by, but not in the picture (behind one on the saddle, under a title): one hears it all the same.
 			if (far || actor.distance < 8.0) {
 				String name = tag.getStringOr("name", "");
 				// (Somebody without a name only says it.)
@@ -773,6 +804,19 @@ public final class VoyageHud implements HudElement {
 				graphics.centeredText(font, VoyageClient.text(fadeWords), width / 2, height / 2 - 5, alpha << 24 | 0xD8D4CA);
 			}
 		}
+	}
+
+	/** For the tests: how black a fade makes the picture (0 to 1). */
+	public static float blackForTest() {
+		if (curtain >= 0) {
+			return 1.0F;
+		}
+
+		if (fadeAge < 0) {
+			return 0.0F;
+		}
+
+		return Mth.clamp(fadeAge < fadeIn ? (float) fadeAge / Math.max(1, fadeIn) : fadeAge < fadeIn + fadeStay ? 1.0F : 1.0F - (float) (fadeAge - fadeIn - fadeStay) / Math.max(1, fadeOut), 0.0F, 1.0F);
 	}
 
 	/** Where a point of the world is on the screen, or null: behind. */

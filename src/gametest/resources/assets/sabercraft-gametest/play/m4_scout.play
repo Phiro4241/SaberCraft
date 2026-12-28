@@ -1,0 +1,15 @@
+# The fort through the field glass, by somebody who has never seen it: first with the keys, everything there is; then with the mouse, only what is needed;
+# then somebody who only stares into the sky, and is helped until the arrow shows where it is.
+quick window
+lang de
+enter m4.watch c2.hale.heard,falcon.landed,has.lamp,has.speeder,skill.push
+wait 60; by m4.glass 1.6; look at 372.6 135.9 85.8; wait 10; shot sc_begin; use m4.glass; wait 90; shot sc_first
+scout keys 9 420
+wait 30; shot sc_all; until at:m4.plan 40; wait 60; shot sc_plan
+lang en
+enter m4.watch c2.hale.heard,falcon.landed,has.lamp,has.speeder,skill.push
+wait 60; use m4.glass; wait 60
+scout mouse 3 200; shot sc_three
+use m4.glass.down; wait 30; shot sc_early; expect at:m4.watch; wait 60; use m4.glass; wait 40; shot sc_again
+look -170 -20; wait 290; shot sc_help1; until tmp.m4.point.cliff/tmp.m4.point.power/tmp.m4.point.shed/tmp.m4.point.mess/tmp.m4.point.captain/tmp.m4.point.wall 1600; wait 12; shot sc_help3
+expect at:m4.watch

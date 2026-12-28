@@ -136,6 +136,8 @@ final class FortGear {
 			}
 		}
 
+		// (Two of its sheets are gone, a tarp was never found: from above one looks in upon the cradles.)
+		c.clear(394, 107, 77, 397, 108, 79);
 		c.fill(393, 104, 76, 399, 107, 76, Works.panels(203, false));
 		c.fill(399, 104, 76, 399, 107, 80, Works.panels(204, false));
 		c.fill(399, 105, 78, 399, 106, 79, Blocks.IRON_BARS);
@@ -145,8 +147,10 @@ final class FortGear {
 		c.fill(396, 104, 80, 396, 107, 80, OsmaraBlocks.IMP_PANEL_DARK);
 
 		for (int i = 0; i < 3; i++) {
-			c.prop("fort_cradle", 394.6 + i * 1.7, 104, 77.7, 0, i == 1 ? 1 : 2 * i);
+			c.prop("fort_cradle", 394.6 + i * 1.7, 104, 77.7, 0, i == 0 ? 1 : 2 * i);
 		}
+
+		Works.light(c, 395, 106, 79, 10);
 
 		c.prop("droid_bench", 401.6, 104, 81.0, -90, 3);
 		c.prop("sign_board", 397.9, 106.4, 81.3, 0, 7);
