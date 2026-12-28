@@ -249,7 +249,8 @@ public final class Devices implements Feature {
 	private static int other(Device device, int n) {
 		for (List<OsmaraMap.Prop> props : OsmaraMap.get().allProps()) {
 			for (OsmaraMap.Prop prop : props) {
-				if (device.others.get(n - 1).equals(prop.overlay())) {
+				// (The projector itself keeps its number: the picture over it tells.)
+				if (!prop.type().id.equals("holo_pad") && device.others.get(n - 1).equals(prop.overlay())) {
 					return prop.variant() & 7;
 				}
 			}
