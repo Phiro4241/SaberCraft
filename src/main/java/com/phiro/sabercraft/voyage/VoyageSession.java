@@ -2224,10 +2224,18 @@ public final class VoyageSession {
 				}
 			}
 			case "does" -> {
+				String does = command.rest().substring(first.length()).trim();
 				Actor actor = this.talk == null ? this.actor(first) : this.talk.who(first);
 
 				if (actor != null) {
-					Show.does(this, actor, command.rest().substring(first.length()).trim());
+					Show.does(this, actor, does);
+				} else if (first.endsWith(".*")) {
+					// All of a group (the children round a storyteller).
+					for (Actor one : List.copyOf(this.actors())) {
+						if (one.key.startsWith(first.substring(0, first.length() - 1))) {
+							Show.does(this, one, does);
+						}
+					}
 				}
 			}
 			case "walk" -> this.walk(first, second, command.arg(2).isEmpty() ? 1.6 : Double.parseDouble(command.arg(2)));

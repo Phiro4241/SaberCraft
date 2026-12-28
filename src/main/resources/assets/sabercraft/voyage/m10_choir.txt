@@ -190,7 +190,7 @@ jorin: Ich weiß ja jetzt, wie es geht. <<set c2.jorin.quay>> | And now I know h
 @blade
 ~: Er sieht die Klinge an. Er nickt. Er sieht beinahe erleichtert aus. | He looks at the blade. He nods. He looks almost relieved. <<does jorin look@belt*1.4, nod>>
 jorin: Dann schuldet hier keiner mehr etwas. | Then nobody here owes anything any more.
-~: Du hast noch nicht zugeschlagen. Er macht einen Schritt zurück. <<set c2.jorin.deep>> | You haven't struck yet. He takes a step back.
+~: Du hast noch nicht zugeschlagen. Er macht einen Schritt zurück. <<does jorin stepback; set c2.jorin.deep>> | You haven't struck yet. He takes a step back.
 
 # --- Three ways it ends.
 $m10.home.1 = Und wer hält das Loch zu? | And who's going to plug the hole?

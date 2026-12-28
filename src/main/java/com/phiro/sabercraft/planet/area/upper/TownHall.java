@@ -223,7 +223,8 @@ final class TownHall {
 		a.p("chest", 1.0, 0, 4.4, -90, 2).p("poster", 0.5, 1.4, 6.0, -90, 5).p("coat_rack", 7.4, 0, 11.5, 180, 1);
 		a.p("crest_banner", 9.4, 2.4, 2.7, 0, 0);
 		a.l("lamp_oil_hung", 8.6, 3, 6.4, 0, 0).l("lamp_oil_hung", 12.0, 3, 6.4, 0, 1).l("lantern_hung", 3.0, 3, 5.0, 0, 0);
-		a.mark("upper.hall.in", 9.6, 0, 9.4, 180).mark("upper.hall.seat", 13.4, 0, 6.4, 90);
+		a.p("mirror", 10.9, 0.6, 11.5, 180, 1);
+		a.mark("upper.hall.mirror", 10.9, 0, 10.35, 0).mark("upper.hall.in", 9.6, 0, 9.4, 180).mark("upper.hall.seat", 13.4, 0, 6.4, 90);
 	}
 
 	/** Over it: births, boats, rations: shelves to the ceiling, two desks, one kept tidy. */

@@ -13,7 +13,7 @@ dax: Nein. Marl hat durch mich durchgesehen. Das kann er. Früher hat er dabei g
 dax: Könnten wir jeden Tag. Ich hab das mal ausgerechnet, dann hab ich den Zettel verbrannt. | We could do that any day. I worked out the odds once, then I burnt the piece of paper.
 
 == r.dax.bun
-[done:m1, res.marl.ship, !res.marl.even, !done:m10] <<about dax 5>>
+[done:m1, res.marl.ship, !res.marl.even, !done:m10] <<about dax 5 at:falcon:engine,@315.5>>
 ~: Du wartest, bis er mit dem Kopf in der Wartungsklappe steckt. | You wait until he has his head inside the service hatch.
 * Zimtschnecke. | Cinnamon Bun.
 ~: Sein Schraubenschlüssel fällt genau einmal zu Boden. Er hebt ihn nicht auf. | His spanner hits the floor exactly once. He doesn't pick it up. <<does dax startle>>
@@ -83,7 +83,7 @@ dax: Ich HAB den Platz genommen. Das ist es ja. | I DID take the seat. That's th
 ~: Er sieht zum Pilotensitz. Das Polster ist an einer Stelle durchgesessen, und er hat es nie flicken lassen. | He looks at the pilot's seat. The padding is worn through in one place, and he has never had it mended. <<does dax look@aside>>
 
 == r.dax.after8
-[done:m8, !done:m10] <<about dax 6>>
+[done:m8, !done:m10] <<about dax 6 at:falcon:>>
 ~: Im Frachtraum hallt es. Er ist vollkommen leer. | There is an echo in the hold. It is completely empty.
 dax: Elf Jahre Zeug. Weißt du, was ich vermisse? | Eleven years of stuff. Know what I miss?
 * Die Kaffeemaschine. | The coffee machine.
@@ -148,7 +148,7 @@ rorrak: Hraa. | Hraa.
 dax: Und du stehst wirklich fast auf seinem Fuß. | And you really are nearly standing on his foot.
 
 == r.rorrak.after3
-[done:m3, !done:m4] <<about rorrak 6>>
+[done:m3, !done:m4] <<about rorrak 6 at:town.workshop.speeder>>
 ~: Er hat den Speeder auf die Seite gelegt wie ein Schaf und kratzt ihm das Salz aus dem Bauch. | He has laid the speeder on its side like a sheep and is scraping the salt out of its belly. <<does rorrak scrape>>
 rorrak: Wrrraaah. Hrm. Hrm! | Wrrraaah. Hrm. Hrm!
 * Es war eine Verfolgungsjagd. | It was a chase.
@@ -172,7 +172,7 @@ rorrak: Hrrnn. | Hrrnn.
 ~: Er schüttelt den Kopf. Es tut ihm leid. | He shakes his head. He is sorry about it. <<does rorrak shakehead>>
 
 == r.rorrak.after6
-[done:m6, !done:m8] <<about rorrak 6>>
+[done:m6, !done:m8] <<about rorrak 6 at:falcon:>>
 ~: Er sagt nichts. Er rückt ein Stück, und das ganze Deck knarrt. Neben ihm ist jetzt ein Platz frei. | He says nothing. He moves over a little, and the whole deck creaks. There is a space beside him now. <<does rorrak shift>>
 * (Dich setzen.) | (Sit down.)
 * Ich will nicht reden. | I don't want to talk. -> quiet
@@ -195,7 +195,7 @@ rorrak: Wrruh! | Wrruh!
 ~: Er zeigt auf die versengte Stelle, dann auf die Kinder, dann zuckt er mit den Schultern. Die Balken zucken mit, die Kinder kreischen vor Glück. | He points at the singed patch, then at the children, then he shrugs. The beams shrug too, and the children shriek with joy. <<does rorrak point@aside*1.2, shrug>>
 
 == r.rorrak.after10
-[done:m10] <<about rorrak 6>>
+[done:m10] <<about rorrak 6 at:@313>>
 ~: Er hat den kleinen Stuhl an den Rand des Beckens gestellt und sitzt daneben auf dem Boden. Für das Wasser, falls es sich setzen möchte. | He has put the little chair at the edge of the basin and is sitting beside it on the ground. For the water, in case it would like to sit down. <<does rorrak look@down>>
 rorrak: Hrrraaa ... {player}. | Hrrraaa ... {player}.
 * Du kannst meinen Namen sagen. | You can say my name.
@@ -215,7 +215,7 @@ Wrrruh! | Wrrruh!
 # --- Mira -----------------------------------------------------------------------------------------------------------------------
 
 == r.mira.after1
-[done:m1, !done:m3] <<about mira 6>>
+[done:m1, !done:m3] <<about mira 6 at:town.cantina,town.market.table2,falcon:hold.table>>
 ~: Sie dreht ein leeres Glas um und stellt es verkehrt herum auf den Tisch. Es scheint eine Angewohnheit zu sein. | She turns an empty glass over and puts it upside down on the table. It seems to be a habit. <<does mira twist:glass>>
 mira: Tag eins. Niemand tot, ein Kind gerettet, das Schiff kaputt. Ich habe schon schlechtere Berichte geschrieben. | Day one. Nobody dead, one child rescued, ship broken. I've written worse reports.
 * Was schreibst du über mich? | What do you write about me?
@@ -227,7 +227,7 @@ mira: Damit keiner nachschenkt. <<set res.mira.glass>> | So that nobody fills it
 ~: Sie sagt es so schnell, dass es vorbereitet klingt. | She says it so quickly that it sounds rehearsed. <<does mira look@aside>>
 
 == r.mira.names
-[done:m1, !done:m7] <<about mira 3>>
+[done:m1, !done:m7] <<about mira 3 at:falcon:hold.table>>
 ~: Vor ihr liegt ein Stapel Briefe. Alle fangen gleich an. Keiner ist fertig. | There is a stack of letters in front of her. They all begin the same way. None of them is finished. <<does mira look@down>>
 * An wen? | Who are they to?
 * Ich störe. | I'm interrupting. -> stay
@@ -260,7 +260,7 @@ mira: Neunundzwanzig, habe ich gesagt. Dann hat sie gefragt, wie viele ich am An
 mira: Sie hat gesagt: „Dann musst du besser zählen.“ Kein Vorgesetzter hat es je so genau getroffen. | She said: "Then you need to count better." No superior officer has ever hit it so exactly.
 
 == r.mira.after6
-[done:m6, !done:m7] <<about mira 6>>
+[done:m6, !done:m7] <<about mira 6 at:falcon:couch>>
 ~: Sie sitzt da, als wollte sie aufstehen. Sie sitzt schon lange so. | She is sitting as if about to get up. She has been sitting like that for a long time. <<does mira upright>>
 mira: Ich muss dir etwas sagen. | There's something I have to tell you.
 * Dann sag es. | Then tell me.
@@ -286,7 +286,7 @@ mira: Weil ich gehofft habe, dass ich vorher einen besseren Satz finde. Man find
 mira: Ja. Und keiner ist gegangen. Ich verstehe es nicht. Ich habe nachgezählt. | Yes. And nobody left. I don't understand it. I counted.
 
 == r.mira.after8
-[done:m8, !done:m10] <<about mira 6>>
+[done:m8, !done:m10] <<about mira 6 at:town.quay>>
 ~: Sie steht am Kai mit einer Liste, auf der kein einziger Name durchgestrichen ist, und weiß nicht, wohin damit. | She is standing on the quay with a list on which not a single name has been crossed out, and doesn't know what to do with it. <<does mira read:paper>>
 [c2.oswin.dead] mira: Einer. Den Glöckner. Er hatte niemanden, dem man schreibt. Ich habe an den Turm geschrieben. | One. The bell-ringer. He had nobody to write to. I've written to the tower.
 mira: Ich habe in dieser Nacht dreiundzwanzig Befehle gegeben. Hast du gehört, was die Leute geantwortet haben? | I gave twenty-three orders last night. Did you hear what people answered?
@@ -299,7 +299,7 @@ mira: „Ja, Mira.“ Einfach so. Mit Vornamen. Und dann haben sie es trotzdem g
 mira: Genau das. Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that. I held a chicken for an hour.
 
 == r.mira.after10
-[done:m10] <<about mira 6>>
+[done:m10] <<about mira 6 at:town.cantina,falcon:hold.table>>
 ~: Das Glas steht richtig herum. Es ist sogar etwas drin. | The glass is the right way up. There is even something in it.
 [c2.mira.left] mira: Sefa hat mir einen Schreibtisch angeboten. Mit Blick. Ich soll Schiffe eintragen, die ankommen. Nur solche, die ankommen. | Sefa has offered me a desk. With a view. I'm to write down the ships that arrive. Only the ones that arrive.
 [!c2.mira.left] mira: Die Flotte will einen Bericht. Ich bin bei Seite vierzig und erst beim Tee. | The fleet wants a report. I'm on page forty and I've only got as far as the tea.
@@ -360,7 +360,7 @@ kestrel: Drei Leute sind auf seine Unterschrift hin verschwunden. Drei, die ich 
 ~: Sie sagt drei Namen. Sie sagt sie so, dass man sich nicht traut, sie zu wiederholen. <<set res.kestrel.three; does kestrel count>> | She says three names. She says them in such a way that you don't dare repeat them.
 
 == r.kestrel.after4
-[done:m4, !done:m6] <<about kestrel 6>>
+[done:m4, !done:m6] <<about kestrel 6 at:falcon:station>>
 ~: Unter dem Technikplatz sitzt Elins Stoffrest und bewacht einen Schraubenzieher. | Under the engineering station sits a scrap of cloth that belongs to Elin, guarding a screwdriver.
 kestrel: Sie hat mich gefragt, warum mein Vogel kein Nest hat. | She asked me why my bird hasn't got a nest.
 * Und warum hat er keins? | And why hasn't it?
@@ -385,7 +385,7 @@ kestrel: Bleibt unter uns. | That stays between us.
 kestrel: Verdammt. | Damn.
 
 == r.kestrel.after8
-[done:m8, !done:m10] <<about kestrel 6>>
+[done:m8, !done:m10] <<about kestrel 6 at:falcon:station>>
 [c2.taken.elin] ~: Ein Kinderstuhl steht neben ihrem Platz. Sie hat ihr Funkgerät darauf abgestellt, damit er nicht leer ist. | There is a child's chair beside her station. She has put her radio on it so that it isn't empty.
 [c2.taken.elin] kestrel: Ich habe die Tür nicht verriegelt. Das ist mein Beruf. Türen. | I didn't bolt the door. That's what I do. Doors.
 [c2.taken.wenna] ~: Elin schläft unter ihrem Tisch, mit dem Kopf auf ihrem Fuß. Kestrel sitzt seit vier Stunden so. | Elin is asleep under her desk with her head on Kestrel's foot. Kestrel has been sitting like that for four hours. <<does kestrel still>>
@@ -434,7 +434,7 @@ tamsin: Seit der Zelle. Da gab es einen. Den kannte ich dann sehr gut. | Since t
 ~: Sie sagt es leicht. Dann rückt sie den Stuhl so, dass die Tür ganz zu sehen ist. | She says it lightly. Then she moves her chair so that she can see the whole of the door. <<does tamsin shift>>
 
 == r.tamsin.first
-[c2.tamsin, !ch1.opt.prisoner, !done:m8] <<about tamsin 7>>
+[c2.tamsin, !ch1.opt.prisoner, !done:m8] <<about tamsin 7 at:falcon:cargo>>
 ~: Sie hat ihr Zeug in die Ecke gelegt, die am weitesten von allen anderen weg ist. Aber es ist eine Ecke an Bord. | She has put her things in the corner that is furthest from everybody else. But it is a corner on board.
 tamsin: Schau nicht so. Ich bin hier, weil ihr Suppe habt. | Don't look like that. I'm here because you've got soup.
 * Deine Tür. Ich hätte ... | Your door. I should have ...
@@ -447,7 +447,7 @@ tamsin: Das war's. Ich trage das jetzt nicht jeden Tag mit mir herum. Dafür hab
 tamsin: Sie ist furchtbar. Aber sie ist warm, und keiner hat vorher den Riegel gezählt. | It's awful. But it's warm, and nobody counted the bolts first.
 
 == r.tamsin.soup
-[done:m1] <<about tamsin 3>>
+[done:m1] <<about tamsin 3 at:falcon:galley>>
 ~: Auf dem Kocher steht ein Topf. Sie sieht hinein wie in ein Verhör. | There is a pot on the cooker. She is looking into it as if she were interrogating it. <<does tamsin look@down>>
 tamsin: Probier mal. | Try this.
 * (Probieren.) | (Try it.)
@@ -594,7 +594,7 @@ r2v7: BWUP. | BWUP.
 ~: Er fährt drei Meter zurück. Nein. | He retreats three metres. No. <<does r2v7 retreat>>
 
 == r.r2v7.after10
-[done:m10] <<about r2v7 6>>
+[done:m10] <<about r2v7 6 at:@311.9>>
 ~: Er steht am Rand des Wassers und fährt eine Handbreit hinein. Dann wieder heraus. Er wiederholt das, um sicherzugehen. | He is standing at the edge of the water and drives a hand's breadth into it. Then out again. He repeats this to make sure. <<does r2v7 circle>>
 r2v7: Dwiiit? | Dweeet?
 * Das ist das Meer, R2. | That's the sea, R2.

@@ -38,7 +38,7 @@ sefa: Er schuldet mir noch einen Korb. | He still owes me a basket.
 sefa: Nein. Ich stand oben und habe gezählt, wie viele losgelaufen sind. Ich bin nicht weit gekommen. | No. I stood up there and counted how many started running. I didn't get far.
 
 == r.sefa.line
-[done:m1] <<about sefa 3>>
+[done:m1] <<about sefa 3 at:town.harbour.desk>>
 ~: Du siehst ihr über die Schulter. Ganz hinten im Buch, unter alten Seiten, steckt ein Lesezeichen. Es ist ein Stück Schal. | You look over her shoulder. At the very back of the book, under old pages, there is a bookmark. It is a scrap of scarf.
 * Was ist auf der Seite? | What's on that page?
 * (Nicht fragen.) | (Don't ask.) -> quiet
@@ -80,7 +80,7 @@ sefa: Mit Tinte. | In ink.
 sefa: Schon passiert. Mit Tinte. Falls hier jemand fragt, der eine Uniform trägt: Ich brauche eine neue Brille. | Already done. In ink. If anybody in a uniform asks: I need new glasses.
 
 == r.sefa.after6
-[done:m6, !done:m8] <<about sefa 6>>
+[done:m6, !done:m8] <<about sefa 6 at:town.harbour.desk,town.harbour.table>>
 ~: Das Buch liegt offen da. Nicht vorn. Ganz hinten. | The book lies open. Not at the front. At the very back. <<does sefa look@down>>
 sefa: Du warst im Alten Kai. Da war Licht. Da ist nie Licht. | You were at the Old Quay. There was a light. There is never a light there.
 * Ich weiß jetzt, wessen Zeile das ist. | I know now whose line it is.
@@ -227,7 +227,7 @@ oswin: Und wer läutet dann? | And who would ring then?
 ~: Es ist keine Klage. Es ist eine Personalfrage. | It isn't a complaint. It's a staffing question. <<does oswin still>>
 
 == r.oswin.after10
-[done:m10] <<about oswin 6>>
+[done:m10] <<about oswin 6 sits>>
 ~: Er sitzt ganz still. Unten im Becken schlägt etwas gegen Stein. Klein, regelmäßig. | He's sitting very still. Down in the basin something is lapping against stone. Small, regular. <<does oswin still>>
 oswin: Hörst du das? | Do you hear that?
 * Das ist Wasser. | That's water.
@@ -301,7 +301,7 @@ juna: Bexa hat welche. Sag, ich schick dich, dann wird's teurer. | Bexa has some
 juna: Mein Vater hatte die beste von allen. War auch egal. <<set res.juna.father>> | My father had the best one of all. Didn't matter.
 
 == r.juna.after3
-[done:m3, !done:m4] <<about juna 6>>
+[done:m3, !done:m4] <<about juna 6 at:town.workshop>>
 ~: Sie geht einmal um den Speeder herum. Sie sagt nichts. Das ist neu. | She walks round the speeder once. She says nothing. That's new. <<does juna look@aside>>
 juna: Das hier ist ein Einschuss. | This is a blaster hole.
 * Zwei, genau genommen. | Two, strictly speaking.
@@ -401,7 +401,7 @@ marl: Dann wische ich nicht mehr unter deinem Stuhl. | Then I stop wiping under 
 ~: Er meint es als Drohung. Es klingt wie ein Zuhause. | He means it as a threat. It sounds like a home. <<does marl look@you>>
 
 == r.marl.debt
-[done:m1, !res.marl.even, !done:m10] <<about marl 3>>
+[done:m1, !res.marl.even, !done:m10] <<about marl 3 at:town.cantina>>
 ~: Hinter der Theke hängt ein Schiffsschild ohne Schiff. Der Name ist mit Klebeband verdeckt. | Behind the bar hangs a ship's nameplate without a ship. The name is covered with tape.
 * Erzähl mir von dem Schiff. | Tell me about the ship.
 * Was fehlt dir mehr? Die vierhundert oder das Schiff? | Which do you miss more? The four hundred or the ship? -> miss
@@ -458,7 +458,7 @@ marl: Sag das nie wieder in diesem Raum. Hier verkehren Leute. | Never say that 
 marl: Er war dreimal an der Theke und hat dreimal Wasser bestellt. Bei DEM. Es arbeitet in ihm. | He's been to the bar three times and ordered water three times. HIM. Something's at work in there.
 
 == r.marl.sorry
-[done:m4, !done:m10] <<about marl 5 with:dax>>
+[done:m4, !done:m10] <<about marl 5 with:dax at:town.cantina>>
 ~: Dax steht vor der Theke wie vor einem Richter. Marl poliert ein Glas, das man nicht weiter polieren kann. | Dax stands at the bar as if before a judge. Marl polishes a glass that can't be polished any further. <<does dax look@down; does dax wipe:glass>>
 dax: Ich hab gedacht, du bist drin. Das ist wahr. Aber ich hab nicht nachgesehen. Das ist auch wahr. | I thought you were in. That's true. But I didn't check. That's true too.
 marl: Und? | And?
@@ -598,7 +598,7 @@ pip: Wart ihr da wirklich neunundzwanzig? In EINEM Zimmer? Und keiner hat euch i
 pip: Marl zählt auch. Er denkt, ich schlafe. | Marl counts too. He thinks I'm asleep.
 
 == r.pip.after8
-[done:m8, !done:m10] <<about pip 6>>
+[done:m8, !done:m10] <<about pip 6 sits>>
 ~: Er erzählt nichts. Er sitzt nur da und hält eine Muschel fest. | He isn't telling anything. He just sits there holding on to a shell. <<does pip cradle:shell>>
 * Wie viele waren es diesmal? | How many were there this time?
 * (Danebensetzen.) | (Sit down beside him.) -> sit
@@ -722,7 +722,7 @@ bo: Es schwimmt. | It floats.
 bo: Das sagt man so. | It's a figure of speech.
 
 == r.bo.after10
-[done:m10] <<about bo 6>>
+[done:m10] <<about bo 6 at:@310.6>>
 ~: Er hat die Stiefel ausgezogen. Er steht im Dock, bis zu den Knöcheln, und macht nichts. | He has taken off his boots. He's standing in the dock up to his ankles, doing nothing.
 bo: Hrm. | Hrm.
 * Hrm. | Hrm.

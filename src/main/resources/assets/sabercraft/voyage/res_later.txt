@@ -4,7 +4,7 @@
 # --- Hale -----------------------------------------------------------------------------------------------------------
 
 == r.hale.after3
-[done:m3, !done:m4] <<about hale 6>>
+[done:m3, !done:m4] <<about hale 6 at:falcon:couch>>
 ~: Er sitzt auf der äußersten Kante der Bank. So sitzt jemand, der jederzeit aufgefordert werden kann zu gehen. | He is sitting on the very edge of the bench, like somebody who may be asked to leave at any moment. <<does hale look@down>>
 hale: Eure Spionin hat mir einen Stuhl angeboten. Danach hat sie ihn verkabelt. Ich finde das korrekt. | Your spy offered me a chair. Then she wired it up. I consider that correct.
 * Kann ich dir etwas bringen? | Can I get you anything?
@@ -25,8 +25,8 @@ hale: Ja. Das ist die einzige, die stimmt. | Yes. That's the only one that's rig
 hale: Ich habe Zeit. Es ist erstaunlich, was man alles repariert, wenn es zu spät ist. | I have the time. It's remarkable what one gets round to repairing once it's too late.
 
 == r.hale.after4
-[done:m4, c2.hale.saved, !done:m6] <<about hale 6>>
-~: Er versucht, sich aufzusetzen, weil jemand hereinkommt. Es ist offenbar stärker als er. | He tries to sit up because somebody has come in. Evidently it is stronger than he is. <<does hale look@you>>
+[done:m4, c2.hale.saved, !done:m6] <<about hale 6 lies>>
+~: Er versucht, sich aufzusetzen, weil jemand hereinkommt. Es ist offenbar stärker als er. | He tries to sit up because somebody has come in. Evidently it is stronger than he is. <<does hale upright, look@you>>
 * Bleib liegen. | Stay down.
 * Du hättest nicht bleiben müssen. | You didn't have to stay behind. -> stay
 hale: Dr. Reik sagt, ich hatte Glück. Ich habe gefragt, ob sie das in den Bericht schreibt. Sie sagt, sie schreibt keine Berichte mehr. | Dr Reik says I was lucky. I asked if she'd put that in the report. She says she doesn't write reports any more.
@@ -48,7 +48,7 @@ hale: Dann hast du etwas, das der Geheimdienst nicht hat. Heb es gut auf. | Then
 hale: Siebenundzwanzig Akten. Ein Strich bedeutet, dass jemand nicht nachgefragt hat. Es war meine Handschrift. | Twenty-seven files. A line means that somebody didn't ask. It was my handwriting.
 
 == r.hale.after8
-[done:m8, c2.hale.saved, !done:m10] <<about hale 6>>
+[done:m8, c2.hale.saved, !done:m10] <<about hale 6 at:falcon:hold.table>>
 [c2.taken.elin] ~: Vor ihm liegen dreizehn Kieselsteine in einer Reihe. Er hat an einer Stelle Platz gelassen. | Thirteen pebbles lie in a row in front of him. He has left room in one place. <<does hale look@down>>
 [c2.taken.elin] hale: Er hat ihre Hand genommen. Nicht den Arm. Die Hand. Ich habe es gesehen und nichts tun können, und ich sage mir seitdem: die Hand. | He took her hand. Not her arm. Her hand. I saw it and couldn't do a thing, and I've been telling myself ever since: her hand.
 [c2.taken.wenna] ~: Elin schläft quer über seinen Knien. Er hat ihr einen Schuh ausgezogen und sich an den zweiten nicht herangetraut. | Elin is asleep across his knees. He has taken off one of her shoes and hasn't dared to touch the other. <<does hale still>>
@@ -183,7 +183,7 @@ wenna: Heute: ich. | Today, I do.
 wenna: Ich weiß. Du gehst, als hättest du dort etwas liegen lassen. | I know. You're walking as if you'd left something there.
 
 == r.wenna.lamp
-[done:m2, !done:m6] <<about wenna 3>>
+[done:m2, !done:m6] <<about wenna 3 at:light.top>>
 ~: Der Docht ist neu. Das Öl ist frisch. Der Staub auf dem Schalter ist zwei Jahre alt. | The wick is new. The oil is fresh. The dust on the switch is two years old. <<does wenna look@down>>
 * Sie würde brennen. | It would light.
 * Soll ich sie anmachen? | Shall I light it? -> light
@@ -205,7 +205,7 @@ wenna: Wenn der Wind nichts anderes zu tun hat. | When the wind has nothing bett
 wenna: Elin. Gut. Sag es ihr oft. Kinder brauchen jemanden, der den Namen richtig ausspricht, auch wenn sie nicht zuhören. | Elin. Good. Say it to her often. Children need somebody who pronounces their name properly, even when they're not listening.
 
 == r.wenna.after6
-[done:m6, !done:m7] <<about wenna 6>>
+[done:m6, !done:m7] <<about wenna 6 at:house.kitchen>>
 [c2.ilyra.silent] ~: Sie hört dich kommen und schiebt den zweiten Stuhl vom Tisch weg, damit du nicht fragen musst. Mehr nicht. | She hears you coming and pushes the second chair back from the table so that you don't have to ask. Nothing more. <<does wenna present@down>>
 [!c2.ilyra.silent] wenna: Ich habe Pfannkuchen versucht. Sag nichts. Riechen reicht. | I tried to make pancakes. Don't say anything. Smelling is enough.
 ~: Auf dem Tisch stehen zwei Teller. Sie hat den zweiten nicht erwähnt. | There are two plates on the table. She hasn't mentioned the second. <<does wenna look@down>>
@@ -269,7 +269,7 @@ Setz dich. Nicht auf die Katze. Es gibt keine Katze? Dann ist es ein Kissen. | S
 # --- Jorin, if he came home --------------------------------------------------------------------------------------------------------------
 
 == r.jorin.after10
-[done:m10, c2.jorin.home] <<about jorin 6>>
+[done:m10, c2.jorin.home] <<about jorin 6 sits>>
 ~: Er steht auf, als du kommst. Er scheint es selbst nicht zu merken. | He gets up as you come closer. He doesn't seem to notice it himself. <<does jorin upright>>
 jorin: Sefa hat mir ein Tau in die Hand gegeben und gesagt: Halt mal. Das war vor zwei Stunden. | Sefa put a rope in my hand and said: hold this. That was two hours ago.
 * Du darfst loslassen. | You're allowed to let go.

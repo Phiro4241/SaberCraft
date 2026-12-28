@@ -73,6 +73,8 @@ final class Tailor {
 		this.rest(Rig.FLAP_L, t * 0.1F, 0.0F);
 		this.rest(Rig.HEM_F, -knee, 0.0F);
 		this.rest(Rig.HEM_B, -knee, 0.0F);
+		this.rest(Rig.TAIL_R, -knee, 0.0F);
+		this.rest(Rig.TAIL_L, -knee, 0.0F);
 		this.rest(Rig.CAPE1, t * 0.98F, -b.chestD - 0.012F);
 		this.rest(Rig.CAPE2, t * 0.48F, -b.chestD - 0.012F);
 		this.rest(Rig.CAPE3, t * -0.02F, -b.chestD - 0.012F);

@@ -183,7 +183,7 @@ merrit: Gleich fällt mir was ein. | It'll come to me in a minute.
 merrit: Hab ich ja. Bis heute Abend. | I've got some. Till tonight.
 -> END
 @lamps
-~: Elf Köpfe drehen sich zu dir um. Jemand flüstert: „Ist das die Lampe?“ | Eleven heads turn to look at you. Somebody whispers: "Is that the lamp?"
+~: Elf Köpfe drehen sich zu dir um. Jemand flüstert: „Ist das die Lampe?“ | Eleven heads turn to look at you. Somebody whispers: "Is that the lamp?" <<does m8.child.* look@you*3>>
 merrit: Jetzt hast du es verraten. | Now you've given it away.
 
 == m8.m31

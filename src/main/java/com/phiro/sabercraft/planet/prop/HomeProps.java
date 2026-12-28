@@ -30,6 +30,7 @@ public final class HomeProps {
 		PropType.declare("table_low", -0.5, 0, -0.34, 0.5, 0.42, 0.34);
 		PropType.declare("table_side", -0.25, 0, -0.22, 0.25, 0.6, 0.22);
 		PropType.declare("chair_wood", -0.21, 0, -0.21, 0.21, 0.46, 0.21);
+		PropType.declare("chair_little", -0.13, 0, -0.13, 0.13, 0.28, 0.13);
 		PropType.declare("chair_arm", -0.42, 0, -0.38, 0.42, 0.45, 0.36, -0.4, 0.45, -0.45, 0.4, 1.0, -0.2);
 		PropType.declare("stool", -0.19, 0, -0.19, 0.19, 0.46, 0.19);
 		PropType.declare("stool_bar", -0.19, 0, -0.19, 0.19, 0.78, 0.19);

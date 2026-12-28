@@ -319,8 +319,8 @@ final class HomeTrade {
 		}
 
 		k.beam(0, 0, -0.32, 0, 0.6, -0.14, 0.025, 0.02).box(-0.14, 0.1, 0.08, 0.14, 0.125, 0.11).end();
-		// A stool with an accordion, the singer's horn on a stand.
-		k.at(0.35, 0.28, 0.1, 10).mat(HomeTiles.TABLE_TOP).lathe(10, 0.18, 0.41, 0.2, 0.42, 0.2, 0.46).disc(0, 0.46, 0, 0.2, 10, true).mat(CommonTiles.BOARD_BROWN);
+		// A stool with an accordion (beside the rug: whoever sings stands or sits there), the singer's horn on a stand.
+		k.at(1.18, 0.28, 0.32, -25).mat(HomeTiles.TABLE_TOP).lathe(10, 0.18, 0.41, 0.2, 0.42, 0.2, 0.46).disc(0, 0.46, 0, 0.2, 10, true).mat(CommonTiles.BOARD_BROWN);
 
 		for (int i = 0; i < 3; i++) {
 			double a = Math.toRadians(30 + i * 120);

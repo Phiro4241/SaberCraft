@@ -31,7 +31,7 @@ ansa: Wächst. Gestern waren es drei Nebelhunde. Heute Morgen sieben. Ich beobac
 ansa: Er schläft mit Licht. Das ist keine Krankheit. Das ist hier Allgemeinbildung. | He sleeps with the light on. That isn't an illness. Around here it's general knowledge.
 
 == r.ansa.sleep
-[done:m1] <<about ansa 3>>
+[done:m1] <<about ansa 3 at:town.medic>>
 ~: Drei Becher stehen auf dem Tisch. Alle drei sind halb voll und kalt. | There are three mugs on the desk. All of them half full and cold. <<does ansa look@down>>
 * Wann hast du zuletzt geschlafen? | When did you last sleep?
 * Soll ich neuen machen? | Shall I make fresh? -> tea
@@ -103,7 +103,7 @@ ansa: Das ist entweder ein gutes Zeichen oder Schock. Komm morgen wieder, dann w
 ansa: Dann bleib hier sitzen. Ich passe sowieso auf. | Then sit here. I'm keeping watch anyway.
 
 == r.ansa.after8
-[done:m8, !done:m10] <<about ansa 6>>
+[done:m8, !done:m10] <<about ansa 6 at:town.medic.bed3>>
 ~: Sie sitzt auf dem Boden, mit dem Rücken an Bett drei. In Bett drei liegt ein Sturmtruppler ohne Helm. Daneben schläft der Fischer, der ihn hergetragen hat. | She is sitting on the floor with her back against bed three. In bed three lies a stormtrooper without a helmet. Next to him sleeps the fisherman who carried him in. <<does ansa look@down>>
 [c2.infirmary] ansa: Siebenundvierzig. Alle in Betten. Weil du die Betten hingestellt hast. Weißt du, wie viel Zeit ein Bett spart? | Forty-seven. All of them in beds. Because you put the beds there. Do you know how much time a bed saves?
 [!c2.infirmary] ansa: Siebenundvierzig. Die meisten auf Türen. Man kann erstaunlich gut auf Türen liegen. | Forty-seven. Most of them on doors. You can lie on a door surprisingly well.
@@ -117,7 +117,7 @@ ansa: Ich sitze. Das ist die Vorstufe. | I'm sitting. That's the preliminary sta
 ansa: Dass morgen niemand kommt. Nur einen Tag. Setz das bitte auf deine Liste. | For nobody to come tomorrow. Just for a day. Please put that on your list.
 
 == r.ansa.after10
-[done:m10] <<about ansa 6>>
+[done:m10] <<about ansa 6 at:town.medic>>
 ~: Auf der Tür klebt ein Zettel: „Bin da. Schlafe. Nur bei Blut.“ | There is a note on the door: "I'm in. Asleep. Blood only." <<does ansa rubeyes>>
 ansa: Neun Stunden. Am Stück. Ich bin aufgewacht und habe gedacht, ich bin tot. | Nine hours. In one go. I woke up and thought I was dead.
 * Und? | And?
@@ -166,7 +166,7 @@ tarn: Seit heute. Vorher war es nicht nötig. In zweiundzwanzig Jahren hat es ni
 ~: Seine Hand liegt auf der Schreibtischplatte. Zwei Finger halten einen Takt, bis er es merkt. | His hand is lying on the desk. Two fingers are keeping time, until he notices. <<does tarn drum*2.6, still>>
 
 == r.tarn.bow
-[done:m1, !done:m6] <<about tarn 3>>
+[done:m1, !done:m6] <<about tarn 3 at:upper.hall.mirror>>
 ~: Er steht vor dem Spiegel im Flur und übt eine Verbeugung. Er bricht ab, als er dich sieht. | He is standing at the mirror in the hall, practising a bow. He breaks off when he sees you. <<does tarn bow*2.4, startle>>
 tarn: Zwei Handbreit. Weniger nehmen sie übel. Mehr merken sie sich. | Two hands deep. Any less and they take offence. Any more and they remember it.
 * Wie halten Sie das aus? | How do you bear it?
@@ -202,7 +202,7 @@ tarn: Doch. Die Briefe sind der Grund, warum heute noch keine Patrouille Türen 
 tarn: Ich bin Ihnen nicht dankbar. Ich möchte nur, dass Sie wissen, dass ich heute Nacht gut geschlafen habe. Das ist mir unangenehm. | I'm not grateful to you. I merely want you to know that I slept well last night. I find it embarrassing.
 
 == r.tarn.after6
-[done:m6, !done:m8] <<about tarn 6>>
+[done:m6, !done:m8] <<about tarn 6 at:upper.tarn.desk>>
 ~: Der leere Ordner liegt auf dem Tisch. Er hat ihn aufgeschlagen, als stünde etwas darin. | The empty folder is on the desk. He has opened it as if there were something inside. <<does tarn look@down>>
 tarn: Ich war dreißig. Ich war der Schreiber. Der Sprecher vor mir war krank, also habe ich in jener Nacht an die Türen geklopft. An jede. | I was thirty. I was the clerk. The speaker before me was ill, so I was the one who knocked on the doors that night. On every one of them.
 * Um zu helfen? | To help?
@@ -223,7 +223,7 @@ tarn: Es geht vorbei. | It will pass.
 
 == r.tarn.after8
 [done:m8, !done:m10] <<about tarn 6>>
-~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes. <<does tarn look@down>>
+~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes. <<does tarn look:bucket@down>>
 [c2.gate] tarn: Sechshundert Menschen in meinem Sitzungssaal. Jemand hat in das Goldene Buch gekotzt. Es war der beste Abend, den der Saal je gesehen hat. | Six hundred people in my council chamber. Somebody was sick in the Golden Book. It was the finest evening that chamber has ever seen.
 [!c2.gate] tarn: Ich habe das Tor aufgemacht. Zu spät, aber ich habe es aufgemacht. Schreiben Sie bitte beides auf, falls jemand fragt. | I opened the gate. Too late, but I opened it. If anybody asks, please write down both.
 ~: Er steht in Strümpfen da und hat es nicht bemerkt. | He is standing there in his socks and hasn't noticed. <<does tarn look@hands>>
@@ -305,7 +305,7 @@ oda: Schon passiert. | Already have.
 oda: Ich bin langsam. Deshalb fange ich früh an. Es ist mir jedes Mal eine Freude, ein Brett umsonst gehobelt zu haben. | I'm slow. That's why I start early. It's a joy, every time, to have planed a board for nothing.
 
 == r.oda.wall
-[done:m1, !done:m6] <<about oda 3>>
+[done:m1, !done:m6] <<about oda 3 at:names.>>
 ~: An der langen Wand ist eine Stelle frei. Vier Reihen, glatt gehobelt, ohne einen Schnitt. | There is an empty patch on the long wall. Four rows, planed smooth, without a single cut.
 * Für wen ist die? | Who is that for?
 * Geht dir das Holz aus? | Running out of wood? -> wood
@@ -339,7 +339,7 @@ oda: Ich habe ein Tuch darübergehängt. Ich weiß, wie man sie ins Holz bekommt
 oda: Wie ein Splitter, der herauskommt. Tut kurz weh, und dann guckst du dauernd hin. | Like a splinter coming out. It hurts for a second, and then you keep looking at the place.
 
 == r.oda.after6
-[done:m6, !done:m8] <<about oda 6>>
+[done:m6, !done:m8] <<about oda 6 at:names.>>
 ~: Sie steht vor der freien Stelle an der Wand. Vier Reihen. Neunundzwanzig hätten Platz. | She is standing in front of the empty patch on the wall. Four rows. There would be room for twenty-nine. <<does oda look@away>>
 oda: Du hast sie gezählt. Man sieht es dir an, deine Lippen bewegen sich. | You've been counting. I can tell, your lips are moving.
 * Warum stehen sie nicht da? | Why aren't they up there?
@@ -353,7 +353,7 @@ oda: Eines davon war sehr klein. Es hat mir einmal einen Knopf geschenkt, für d
 oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | One place less for me to worry about.
 
 == r.oda.after8
-[done:m8, !done:m10] <<about oda 6>>
+[done:m8, !done:m10] <<about oda 6 at:names.>>
 [c2.oswin.dead] ~: Das Brett ist lang. Darauf steht „Oswin Teel“, und darunter, viel kleiner: „Tam, komm rein.“ | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside." <<does oda look@down>>
 [c2.oswin.dead] oda: Er hat mir den Text vor zwanzig Jahren bezahlt. Ich habe gesagt, das sind zu viele Buchstaben. Er hat gesagt, er hat Zeit. | He paid me for the wording twenty years ago. I told him it was too many letters. He said he had time.
 [!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another. <<does oda stow:board>>

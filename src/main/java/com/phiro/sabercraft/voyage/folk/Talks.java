@@ -25,7 +25,9 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  *
  * The first number is its weight: of all that fit and were not said yet the heaviest comes first
  * (9 first meeting and offers of work, 5 after a mission, 3 small talk that waits its turn).
- * {@code with:bexa}: only while that one stands by, who then takes part. Each is held once, but one
+ * {@code with:bexa}: only while that one stands by, who then takes part. What tells where they are
+ * or how they sit is only said there: {@code at:town.quay,falcon:hold.table} (places of their day
+ * that begin so), {@code sits}, {@code lies} (in bed and awake: else one lets them sleep). Each is held once, but one
  * with {@code quest:s1} (an offer of work) comes again until that quest is begun. When
  * nothing is new: {@code == r.<who>.menu}, else a line of the pool {@code == ~r.<who>}.
  */
@@ -35,7 +37,20 @@ final class Talks {
 	/** Before an offer is made again that was not taken. */
 	private static final int OFFER = 3000;
 
-	private record About(String id, int weight, @Nullable String with, @Nullable String quest, boolean keeps, Cond when) {
+	private record About(String id, int weight, @Nullable String with, @Nullable String quest, boolean keeps, List<String> at, boolean sits, boolean lies, Cond when) {
+		/** Whether they are where it tells of, and as it tells. */
+		boolean fits(@Nullable Soul soul) {
+			if (soul == null) {
+				return this.at.isEmpty() && !this.sits && !this.lies;
+			}
+
+			if (soul.a.pose == Actor.Pose.LIE != this.lies || this.lies && soul.a.act.equals("sleep") || this.sits && soul.a.pose != Actor.Pose.SIT && soul.a.pose != Actor.Pose.GROUND) {
+				return false;
+			}
+
+			Place there = soul.walker.at();
+			return this.at.isEmpty() || there != null && !soul.walker.busy() && this.at.stream().anyMatch(there.name()::startsWith);
+		}
 	}
 
 	private static volatile @Nullable Map<String, List<About>> all;
@@ -55,8 +70,18 @@ final class Talks {
 					String with = null;
 					String quest = null;
 					boolean keeps = false;
+					List<String> at = List.of();
+					boolean sits = false;
+					boolean lies = false;
 
 					for (int i = 2; i < 6; i++) {
+						sits |= c.arg(i).equals("sits");
+						lies |= c.arg(i).equals("lies");
+
+						if (c.arg(i).startsWith("at:")) {
+							at = List.of(c.arg(i).substring(3).split(","));
+						}
+
 						if (c.arg(i).startsWith("quest:")) {
 							quest = c.arg(i).substring(6);
 							keeps = true;
@@ -67,7 +92,7 @@ final class Talks {
 						}
 					}
 
-					map.computeIfAbsent(c.arg(0), unused -> new ArrayList<>()).add(new About(talk.id(), c.arg(1).isEmpty() ? 3 : Integer.parseInt(c.arg(1)), with, quest, keeps, head.when()));
+					map.computeIfAbsent(c.arg(0), unused -> new ArrayList<>()).add(new About(talk.id(), c.arg(1).isEmpty() ? 3 : Integer.parseInt(c.arg(1)), with, quest, keeps, at, sits, lies, head.when()));
 				}
 			}
 
@@ -98,6 +123,10 @@ final class Talks {
 			}
 
 			if (about.keeps && s.actor(who) instanceof Actor asked && asked.memory("offered") > 0.0 && s.time() - asked.memory("offered") < OFFER) {
+				continue;
+			}
+
+			if (!about.fits(life.soul(who))) {
 				continue;
 			}
 
@@ -134,7 +163,7 @@ final class Talks {
 			return life.chatter.words(s, soul, "say");
 		}
 
-		if (actor.pose == Actor.Pose.LIE) {
+		if (actor.pose == Actor.Pose.LIE && (!soul.named || next(s, life, soul.key) == null)) {
 			return life.chatter.words(s, soul, "asleep");
 		}
 
@@ -168,7 +197,7 @@ final class Talks {
 			return true;
 		}
 
-		if (actor.pose == Actor.Pose.LIE) {
+		if (actor.pose == Actor.Pose.LIE && (!soul.named || next(s, life, soul.key) == null)) {
 			if (s.every("life.asleep", 60)) {
 				life.chatter.say(s, soul, "asleep");
 			}

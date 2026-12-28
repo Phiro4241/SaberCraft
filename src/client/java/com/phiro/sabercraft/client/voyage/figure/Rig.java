@@ -69,9 +69,14 @@ final class Rig {
 	static final int WRAP_BR = 46;
 	static final int WRAP_FL = 47;
 	static final int WRAP_BL = 48;
-	static final int COUNT = 49;
+	/** The flaps of a long coat from the knees on. */
+	static final int TAIL_R = 49;
+	static final int TAIL_L = 50;
+	static final int COUNT = 51;
 
 	static final int N = 12;
+	/** How far above a raised thigh a coat's flap lies, as measured before the hips. */
+	private static final float LAP = 0.02F;
 
 	final float[] m = new float[COUNT * N];
 	/** Which way cloth hangs now (degrees, + is backwards): cape x3, scarf x2, hair x2 and dangling things ahead; then the same sideways. */
@@ -633,11 +638,15 @@ final class Rig {
 
 	/** The same for a shin; one that lies crossed before them goes to the side, and the cloth hangs down from the knee. */
 	private float shin(int knee, int foot) {
+		return this.ahead(knee, foot, 0.0F) * Mth.clamp((0.75F - this.across(knee, foot)) / 0.25F, 0.0F, 1.0F);
+	}
+
+	/** How much of a shin's length goes to the side. */
+	private float across(int knee, int foot) {
 		float dx = this.m[foot * N + 9] - this.m[knee * N + 9];
 		float dy = this.m[foot * N + 10] - this.m[knee * N + 10];
 		float dz = this.m[foot * N + 11] - this.m[knee * N + 11];
-		float across = Math.abs(this.aside(foot) - this.aside(knee)) / Math.max(0.01F, Mth.sqrt(dx * dx + dy * dy + dz * dz));
-		return this.ahead(knee, foot, 0.0F) * Mth.clamp((0.75F - across) / 0.25F, 0.0F, 1.0F);
+		return Math.abs(this.aside(foot) - this.aside(knee)) / Math.max(0.01F, Mth.sqrt(dx * dx + dy * dy + dz * dz));
 	}
 
 	/** How far a joint is to the left of the hips' middle. */
@@ -645,6 +654,31 @@ final class Rig {
 		int p = PELVIS * N;
 		int o = bone * N + 9;
 		return (this.m[o] - this.m[p + 9]) * this.m[p] + (this.m[o + 1] - this.m[p + 10]) * this.m[p + 1] + (this.m[o + 2] - this.m[p + 11]) * this.m[p + 2];
+	}
+
+	/** How much closer to the leg the cloth before the hips lies when the thigh is raised so far (degrees). */
+	private static float lay(Build b, float thigh) {
+		float lay = b.thighW + LAP - b.hipD - b.torso * 0.1F * Mth.sin(thigh * Mth.DEG_TO_RAD);
+		return Math.min(0.0F, lay) * Motion.step(25.0F, 80.0F, thigh);
+	}
+
+	/**
+	 * A front flap of a coat: it goes with its leg. Over a raised thigh it lies on it (and not as far from it as it hangs before
+	 * the hips), and from the knee on it falls down before the shin; on the floor, with the knees drawn up, those go outwards, and
+	 * the flap with them.
+	 */
+	private void flap(Build b, int flap, int tail, float thigh, float shin, float wide, float drag) {
+		float[] m = this.m;
+		float rise = b.torso * 0.1F;
+		float up = Motion.step(25.0F, 80.0F, thigh);
+		float turn = thigh * Mth.lerp(up, 0.9F, 1.0F) - drag * 0.3F;
+		child(m, PELVIS, flap, 0.0F, rise, 0.0F);
+		pitch(m, flap, -turn);
+		child(m, flap, flap, 0.0F, 0.0F, lay(b, turn));
+		scale(m, flap * N, Mth.lerp(Motion.step(95.0F, 115.0F, thigh), 1.0F, Mth.clamp(wide, 1.0F, 1.7F)));
+		child(m, flap, tail, 0.0F, -b.leg * 0.47F - rise, 0.0F);
+		pitch(m, tail, Mth.clamp(turn - Math.max(shin, -8.0F - drag * 0.4F) + Mth.clamp((thigh - 30.0F) / 60.0F, 0.0F, 1.0F) * 26.0F, 0.0F, 150.0F));
+		child(m, tail, tail, 0.0F, 0.0F, 0.02F * up);
 	}
 
 	private void cloth(float[] v, Build b) {
@@ -667,12 +701,11 @@ final class Rig {
 		child(m, PELVIS, SKIRT_B, aside, rise, 0.0F);
 		scale(m, SKIRT_F * N, wide);
 		scale(m, SKIRT_B * N, wide);
-		child(m, PELVIS, FLAP_R, 0.0F, rise, 0.0F);
-		child(m, PELVIS, FLAP_L, 0.0F, rise, 0.0F);
 		pitch(m, SKIRT_F, -Math.max(front * 0.96F - 1.0F, -drag * 0.4F));
+		// (Legs crossed on the floor lie higher where the shins meet.)
+		float crossed = Mth.clamp((Math.max(this.across(KNEE_R, FOOT_R), this.across(KNEE_L, FOOT_L)) - 0.5F) / 0.25F, 0.0F, 1.0F);
+		child(m, SKIRT_F, SKIRT_F, 0.0F, 0.0F, lay(b, front) * (1.0F - crossed));
 		pitch(m, SKIRT_B, -Math.min(back * 0.96F + 1.0F, 6.0F - drag + Math.max(0.0F, back)));
-		pitch(m, FLAP_R, -(right * 0.9F - drag * 0.3F));
-		pitch(m, FLAP_L, -(left * 0.9F - drag * 0.3F));
 		float fr = this.aside(FOOT_R);
 		float fl = this.aside(FOOT_L);
 		float low = Mth.clamp((Math.max(fl - aside, aside - fr) + b.shinW + 0.03F) / ((b.hipW + 0.03F) * wide), 1.0F, 1.5F);
@@ -688,6 +721,8 @@ final class Rig {
 		float over = Mth.clamp((front - 30.0F) / 60.0F, 0.0F, 1.0F) * 21.0F;
 		pitch(m, HEM_F, Math.max(front * 0.96F - 1.0F, -drag * 0.4F) - Math.max(f, -8.0F - drag * 0.4F) + over);
 		pitch(m, HEM_B, Math.min(back * 0.96F + 1.0F, 6.0F - drag + Math.max(0.0F, back)) - Math.min(k * 0.9F, 4.0F - drag + Math.max(0.0F, k)));
+		this.flap(b, FLAP_R, TAIL_R, right, shinR, (b.shinW + 0.03F - kr) / (b.hipW + 0.02F), drag);
+		this.flap(b, FLAP_L, TAIL_L, left, shinL, (b.shinW + 0.03F + kl) / (b.hipW + 0.02F), drag);
 		// A cape hangs down from the shoulders, over the back; so does long hair.
 		float chest = this.lean(CHEST);
 		float head = this.lean(HEAD);

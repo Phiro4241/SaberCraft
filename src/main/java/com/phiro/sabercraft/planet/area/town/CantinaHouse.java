@@ -109,8 +109,8 @@ final class CantinaHouse {
 
 		Building.beams(c, 287, GALLERY + 3, 275, 303, 285, Direction.Axis.Z, post);
 
-		// The way in: a landing over the room, two broad steps down.
-		c.fill(289, HALL, 275, 293, G - 1, 277, (x, y, z) -> y == G - 1 ? OsmaraBlocks.QUAY_BLOCK.state() : OsmaraBlocks.QUAY.full());
+		// The way in: a landing over the room, two broad steps down. (No deeper than this: between the lowest step and the bow all have to pass who want to the other half of the room.)
+		c.fill(289, HALL, 275, 293, G - 1, 276, (x, y, z) -> y == G - 1 ? OsmaraBlocks.QUAY_BLOCK.state() : OsmaraBlocks.QUAY.full());
 		c.clear(290, G, 274, 292, G + 2, 274);
 		c.set(290, G + 2, 274, OsmaraBlocks.QUAY.stairs(W, true));
 		c.set(292, G + 2, 274, OsmaraBlocks.QUAY.stairs(E, true));
@@ -120,22 +120,20 @@ final class CantinaHouse {
 		c.fill(289, G - 1, 274, 293, G - 1, 274, OsmaraBlocks.QUAY.full());
 
 		for (int x = 290; x <= 292; x++) {
-			c.set(x, G - 1, 278, x == 291 ? OsmaraBlocks.QUAY.slab() : OsmaraBlocks.QUAY.stairs(N));
-			c.set(x, G - 2, 278, OsmaraBlocks.QUAY.full());
-			c.set(x, G - 2, 279, OsmaraBlocks.QUAY.stairs(N));
+			c.set(x, G - 1, 277, x == 291 ? OsmaraBlocks.QUAY.slab() : OsmaraBlocks.QUAY.stairs(N));
+			c.set(x, G - 2, 277, OsmaraBlocks.QUAY.full());
+			c.set(x, G - 2, 278, OsmaraBlocks.QUAY.stairs(N));
 		}
 
-		c.set(293, G, 277, OsmaraBlocks.BOATWOOD.fence);
 		c.set(293, G, 276, OsmaraBlocks.BOATWOOD.fence);
 		c.set(293, G, 275, OsmaraBlocks.BOATWOOD.fence);
-		c.set(289, G, 277, OsmaraBlocks.BOATWOOD.fence);
 		c.set(289, G, 276, OsmaraBlocks.BOATWOOD.fence);
 		c.prop("door_cords", 290.5, G, 274.5, 0, 0);
 		c.prop("door_cords", 292.5, G, 274.5, 0, 3);
-		c.prop("rug_long", 291.5, G, 276.4, 90, 0);
+		c.prop("rug_long", 291.5, G, 275.9, 90, 0);
 		TownKit.wall(c, "coat_rack", 289, G, 275, S, 7);
 		TownKit.mark(c, "cantina.door", 291.5, G, 272.5, 180);
-		TownKit.mark(c, "cantina.in", 292.5, G, 276.4, 0);
+		TownKit.mark(c, "cantina.in", 292.3, G, 276.1, 0);
 
 		// The stair to the gallery along the front wall, barrels under it.
 		TownKit.flight(c, OsmaraBlocks.BOATWOOD, 296, HALL, 275, E, 6, 2);

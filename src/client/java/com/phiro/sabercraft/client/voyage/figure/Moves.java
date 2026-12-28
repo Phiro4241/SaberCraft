@@ -383,11 +383,15 @@ public final class Moves {
 		float y = b.hipD * 1.0F + 0.015F;
 		float breath = Mth.sin(m.t * 1.25F + m.own * 5.0F);
 		s.hips(0.0F, (y - b.leg) / legK, 0.02F, -90.0F, 0.0F, 0.0F);
-		s.back(1.0F + breath * 0.6F, 0.0F, 0.0F);
+		// (Whoever is spoken to in bed lifts the head; and one or the other tries to sit up, and does not get far.)
+		boolean tries = m.show && m.act.endsWith("upright");
+		float sat = tries ? Motion.step(0.1F, 1.0F, m.age) * (1.0F - 0.75F * Motion.step(1.7F, 2.5F, m.age)) : 0.0F;
+		float awake = Math.max(sat, m.addressed || m.show ? 0.35F : 0.0F);
+		s.back(1.0F + breath * 0.6F + sat * 34.0F, 0.0F, 0.0F);
 		float aside = m.hash(17) < 0.5F ? -1.0F : 1.0F;
-		s.head(3.0F, aside * 14.0F * (0.4F + m.hash(18)), 0.0F);
-		s.v[Stance.LOOK] = 0.0F;
-		s.v[Stance.LIDS] = m.act.equals("sleep") || m.act.isEmpty() && m.hash(19) < 0.7F ? 1.0F : 0.0F;
+		s.head(3.0F + awake * 26.0F, aside * 14.0F * (0.4F + m.hash(18)) * (1.0F - awake), 0.0F);
+		s.v[Stance.LOOK] = awake > 0.0F ? 0.7F : 0.0F;
+		s.v[Stance.LIDS] = awake == 0.0F && (m.act.equals("sleep") || m.act.isEmpty() && m.hash(19) < 0.7F) ? 1.0F : 0.0F;
 		float up = m.hash(20) < 0.35F ? 1.0F : 0.0F;
 		s.foot(-1, 0.105F, Build.ANKLE + 0.045F, 0.66F, -76.0F, 14.0F, 5.0F);
 		s.foot(1, 0.11F, Build.ANKLE + 0.045F * (1.0F - up), Mth.lerp(up, 0.65F, 0.42F), Mth.lerp(up, -76.0F, 0.0F), 14.0F, 5.0F);

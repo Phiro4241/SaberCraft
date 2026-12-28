@@ -172,6 +172,9 @@ public final class DockChanges {
 
 	/** {@code town.water}: a hand of water: round the pad in the dock, in hollows of the slip's foot, in pools on the sea floor. */
 	public static void water(Canvas c) {
+		// By its edge a little chair somebody has whittled.
+		c.prop("chair_little", 312.55, 80, 222.1, 90.0F, 3);
+
 		for (int x = 306; x <= 343; x++) {
 			for (int z = 209; z <= 239; z++) {
 				double d = Math.hypot(x + 0.5 - DockYard.PAD_X, z + 0.5 - DockYard.PAD_Z);

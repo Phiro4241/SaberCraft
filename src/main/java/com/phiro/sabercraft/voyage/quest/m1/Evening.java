@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Show;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -277,8 +278,8 @@ public final class Evening {
 
 	public static List<Film> films() {
 		Film tone = Film.of("m1.tone")
-				.stand(s -> Where.map(290.7, 84.0, 281.1, 70.0F))
-				.end(s -> Where.map(290.7, 84.0, 281.1, -75.0F))
+				.stand(s -> Where.map(289.7, 84.0, 281.3, 70.0F))
+				.end(s -> Where.map(289.7, 84.0, 281.3, -75.0F))
 				.music("none")
 				// Five notes, quietly.
 				.shot(120, Point.at(293.4, 86.3, 279.2), Point.at(288.2, 85.4, 281.5), Point.at(292.7, 86.0, 279.9), Point.at(288.1, 85.5, 281.4))
@@ -303,9 +304,9 @@ public final class Evening {
 				.at(10, s -> s.actor("bo").act("").hold(""))
 				// The string.
 				.shot(70, Point.from("town.cantina.stage", 1.0, 1.35, 1.9), Point.from("town.cantina.stage", 0.0, 1.1, 0.0), Point.from("town.cantina.stage", 0.8, 1.3, 1.7), Point.from("town.cantina.stage", 0.0, 1.1, 0.0))
-				.fov(0.8)
+				.fov(0.8).without()
 				.show(24, s -> s.sound("voyage.string_snap", null, 1.0F, 1.0F))
-				.at(24, s -> s.actor("caro").act("cower"))
+				.at(24, s -> s.actor("caro").act(Show.MARK + "stringsnap"))
 				// Nobody speaks. A chair.
 				.shot(110, Point.at(299.4, 88.9, 279.0), Point.at(291.6, 84.6, 282.0), Point.at(298.8, 88.5, 279.3), Point.at(291.8, 84.7, 282.0))
 				.at(0, s -> {

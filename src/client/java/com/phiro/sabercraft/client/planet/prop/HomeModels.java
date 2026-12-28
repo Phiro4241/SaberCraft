@@ -16,6 +16,12 @@ final class HomeModels {
 		PropModels.add("table_low", Kit.of(HomeModels::tableLow));
 		PropModels.add("table_side", Kit.of(HomeModels::tableSide));
 		PropModels.add("chair_wood", Kit.of(HomeModels::chairWood));
+		// (What two big hands have whittled for somebody very small.)
+		PropModels.add("chair_little", Kit.of(k -> {
+			k.at(0, 0, 0).size(0.6);
+			chairWood(k);
+			k.end();
+		}));
 		PropModels.add("chair_arm", Kit.of(HomeModels::chairArm));
 		PropModels.add("stool", Kit.of(HomeModels::stool));
 		PropModels.add("stool_bar", Kit.of(HomeModels::stoolBar));

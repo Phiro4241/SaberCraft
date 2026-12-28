@@ -230,6 +230,7 @@ public final class Gestures {
 				scrape 2.0 like:carve
 				oil 2.4 like:polish
 				pluck 1.4 like:crumble
+				stringsnap 2.6 hold,thing > .1 F=near+.12/.1/.1 o1 back=-7 head=-5 tilt=0/-16/5 lids=1 brow=1 mouth=1 shrug=.05 > .5 F=near+.12/.09/.08 o.8 back=-6 head=-4 tilt=0/-14/4 lids=1 brow=1 mouth=1 shrug=.05 > .95 F=near+.08/.04/.06 o.6 back=-2 head=6 brow=.8 mouth=0 shrug=.03 > 1.5 F=near+.05/0/.05 o.5 back=3 head=19 tilt=0/6/0 brow=.6 look=0 > 2.4 F=clasp+.05/-.05/0 o.8 back=5 head=23 tilt=0/6/2 brow=.3 smile=-.3 look=0
 				hang 2.0 like:dangle
 				turnover 1.9 like:level
 				roll 2.6 like:wind

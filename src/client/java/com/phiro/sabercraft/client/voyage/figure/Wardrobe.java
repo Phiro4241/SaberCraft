@@ -195,56 +195,80 @@ final class Wardrobe {
 		return this;
 	}
 
-	/** A coat's tails: two flaps before the thighs, a back behind them. */
+	/** A coat's tails: two flaps before the thighs, a back behind them; those that reach below the knees fall down from there. */
 	Wardrobe tails(int front, int back, int colour, int lining, float g, float gap, float length) {
 		Tailor t = this.t.solid().tint(colour).all();
 		float w = this.b.hipW + g;
-		float y0 = this.b.torso * 0.1F;
-		float y1 = -this.b.leg * 0.47F * length;
+		float knee = this.b.leg * 0.47F;
 		float zf = this.b.hipD + g;
 		float zb = -this.b.hipD - g;
 		float flare = 0.022F + 0.03F * length + (this.skirtOut > 0.0F ? 0.034F : 0.0F);
+		// Down to the knees, and from there on: how far down, how far out, and which part of the cloth's picture.
+		boolean lower = length > 1.02F;
+		float[] y = lower ? new float[] {this.b.torso * 0.1F, -knee, -knee * length} : new float[] {this.b.torso * 0.1F, -knee * length};
+		float[] out = lower ? new float[] {0.0F, flare / length, flare} : new float[] {0.0F, flare};
+		float[] slit = lower ? new float[] {gap, gap + 0.012F / length, gap + 0.012F} : new float[] {gap, gap + 0.012F};
+		int rows = y.length - 1;
 
-		for (int side = -1; side <= 1; side += 2) {
-			int flap = side < 0 ? Rig.FLAP_R : Rig.FLAP_L;
-			float in = side * gap;
-			float out = side * w;
-			float wide = side * (w + flare);
-			float inner = side * (gap + 0.012F);
-			t.all().part(front, side < 0 ? 0.0F : 0.62F, 0.4F, side < 0 ? 0.38F : 1.0F, 1.0F);
+		for (int row = 0; row < rows; row++) {
+			float v0 = (y[0] - y[row]) / (y[0] - y[rows]);
+			float v1 = (y[0] - y[row + 1]) / (y[0] - y[rows]);
+			float light0 = 0.96F - 0.1F * v0;
+			float light1 = 0.96F - 0.1F * v1;
+			float y0 = y[row];
+			float y1 = y[row + 1];
+			float f0 = zf + out[row];
+			float f1 = zf + out[row + 1];
+			float b0 = zb - out[row];
+			float b1 = zb - out[row + 1];
+			int o = Rig.SKIRT_B;
+			int u = row == 0 ? Rig.SKIRT_B : Rig.HEM_B;
 
-			// (Right to left as seen from the front.)
-			if (side < 0) {
-				t.quad(flap, out, y0, zf, flap, wide, y1, zf + flare, flap, inner, y1, zf + flare, flap, in, y0, zf, 0.96F, 0.86F);
-			} else {
-				t.quad(flap, in, y0, zf, flap, inner, y1, zf + flare, flap, wide, y1, zf + flare, flap, out, y0, zf, 0.96F, 0.86F);
+			for (int side = -1; side <= 1; side += 2) {
+				int flap = side < 0 ? Rig.FLAP_R : Rig.FLAP_L;
+				int low = row == 0 ? flap : side < 0 ? Rig.TAIL_R : Rig.TAIL_L;
+				float x0 = side * (w + out[row]);
+				float x1 = side * (w + out[row + 1]);
+				float in0 = side * slit[row];
+				float in1 = side * slit[row + 1];
+				t.all().part(front, side < 0 ? 0.0F : 0.62F, 0.4F + 0.6F * v0, side < 0 ? 0.38F : 1.0F, 0.4F + 0.6F * v1);
+
+				// (Right to left as seen from the front.)
+				if (side < 0) {
+					t.quad(flap, x0, y0, f0, low, x1, y1, f1, low, in1, y1, f1, flap, in0, y0, f0, light0, light1);
+				} else {
+					t.quad(flap, in0, y0, f0, low, in1, y1, f1, low, x1, y1, f1, flap, x0, y0, f0, light0, light1);
+				}
+
+				t.part(back, 0.0F, 0.78F + 0.22F * v0, 0.3F, 0.78F + 0.22F * v1);
+
+				if (side < 0) {
+					t.quad(o, x0, y0, b0, u, x1, y1, b1, low, x1, y1, f1, flap, x0, y0, f0, light0 - 0.02F, light1 - 0.02F);
+				} else {
+					t.quad(flap, x0, y0, f0, low, x1, y1, f1, u, x1, y1, b1, o, x0, y0, b0, light0 - 0.02F, light1 - 0.02F);
+				}
+
+				// The lining, seen when the coat swings.
+				t.near().tint(lining).cloth(PeopleTiles.LINEN);
+
+				if (side < 0) {
+					t.quad(flap, in0, y0, f0 - 0.004F, low, in1, y1, f1 - 0.004F, low, x1, y1, f1 - 0.004F, flap, x0, y0, f0 - 0.004F, 0.7F, 0.62F);
+				} else {
+					t.quad(flap, x0, y0, f0 - 0.004F, low, x1, y1, f1 - 0.004F, low, in1, y1, f1 - 0.004F, flap, in0, y0, f0 - 0.004F, 0.7F, 0.62F);
+				}
+
+				t.tint(colour);
 			}
 
-			t.part(back, 0.0F, 0.78F, 0.3F, 1.0F);
-
-			if (side < 0) {
-				t.quad(Rig.SKIRT_B, out, y0, zb, Rig.SKIRT_B, wide, y1, zb - flare, flap, wide, y1, zf + flare, flap, out, y0, zf, 0.94F, 0.84F);
-			} else {
-				t.quad(flap, out, y0, zf, flap, wide, y1, zf + flare, Rig.SKIRT_B, wide, y1, zb - flare, Rig.SKIRT_B, out, y0, zb, 0.94F, 0.84F);
-			}
-
-			// The lining, seen when the coat swings.
+			float x0 = w + out[row];
+			float x1 = w + out[row + 1];
+			t.all().part(back, 0.0F, 0.78F + 0.22F * v0, 1.0F, 0.78F + 0.22F * v1);
+			t.quad(o, x0, y0, b0, u, x1, y1, b1, u, -x1, y1, b1, o, -x0, y0, b0, light0, light1);
 			t.near().tint(lining).cloth(PeopleTiles.LINEN);
-
-			if (side < 0) {
-				t.quad(flap, in, y0, zf - 0.004F, flap, inner, y1, zf + flare - 0.004F, flap, wide, y1, zf + flare - 0.004F, flap, out, y0, zf - 0.004F, 0.7F, 0.62F);
-			} else {
-				t.quad(flap, out, y0, zf - 0.004F, flap, wide, y1, zf + flare - 0.004F, flap, inner, y1, zf + flare - 0.004F, flap, in, y0, zf - 0.004F, 0.7F, 0.62F);
-			}
-
+			t.quad(o, -x0, y0, b0 + 0.004F, u, -x1, y1, b1 + 0.004F, u, x1, y1, b1 + 0.004F, o, x0, y0, b0 + 0.004F, 0.7F, 0.6F);
 			t.tint(colour);
 		}
 
-		t.all().part(back, 0.0F, 0.78F, 1.0F, 1.0F);
-		int o = Rig.SKIRT_B;
-		t.quad(o, w, y0, zb, o, w + flare, y1, zb - flare, o, -w - flare, y1, zb - flare, o, -w, y0, zb, 0.96F, 0.86F);
-		t.near().tint(lining).cloth(PeopleTiles.LINEN);
-		t.quad(o, -w, y0, zb + 0.004F, o, -w - flare, y1, zb - flare + 0.004F, o, w + flare, y1, zb - flare + 0.004F, o, w, y0, zb + 0.004F, 0.7F, 0.6F);
 		t.all();
 		return this;
 	}
