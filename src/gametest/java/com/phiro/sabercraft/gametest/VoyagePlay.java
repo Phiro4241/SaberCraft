@@ -2147,8 +2147,8 @@ public final class VoyagePlay {
 
 		// Somebody is to be seen (or not).
 		if (cond.startsWith("there:") || cond.startsWith("!there:")) {
-			String who = cond.substring(cond.indexOf(':') + 1);
-			return this.compute(s -> s.actor(who) != null && !s.actor(who).hidden) == cond.startsWith("there:");
+			String whom = cond.substring(cond.indexOf(':') + 1);
+			return this.compute(s -> who(s, whom) != null && !who(s, whom).hidden) == cond.startsWith("there:");
 		}
 
 		if (cond.startsWith("up:")) {

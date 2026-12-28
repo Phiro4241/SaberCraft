@@ -90,7 +90,7 @@ final class Salvor extends Machine {
 
 	@Override
 	protected int groups(ActorView a) {
-		return this.awake() | (this.is("haul", "scrub", "repair", "tinker", "count", "hoist") && this.sinceTurn(7.0F) > 3.4F ? 1 << G_LOAD : 0);
+		return this.awake() | (this.is("haul", "scrub", "repair", "tinker", "count", "hoist") && this.sinceTurn(7.0F) > 3.2F && this.sinceTurn(7.0F) < 6.1F ? 1 << G_LOAD : 0);
 	}
 
 	private void feet(ActorView a) {
@@ -158,13 +158,16 @@ final class Salvor extends Machine {
 		boolean works = this.is("haul", "scrub", "repair", "tinker", "count", "hoist", "hammer", "weld");
 		float turn = this.sinceTurn(7.0F);
 		// It swings out, lets the magnet down, waits for the click, and brings it back over the basket.
-		float down = works ? Motion.bell(1.6F, 3.0F, 3.6F, 4.8F, turn) : 0.0F;
-		float over = works ? step(4.6F, 5.8F, turn) * (1.0F - step(6.4F, 7.0F, turn)) : 0.0F;
-		float goalSlew = works ? Mth.lerp(over, 24.0F * (this.hash(this.turnOf(7.0F), 4) - 0.7F), 168.0F) : 172.0F;
+		float down = works ? Motion.bell(1.9F, 3.0F, 3.5F, 4.4F, turn) : 0.0F;
+		float over = works ? step(4.7F, 5.4F, turn) : 0.0F;
+		// (High over its own legs while it turns.)
+		float high = works ? Math.max(step(3.9F, 4.7F, turn), 1.0F - step(0.8F, 1.6F, turn)) : 1.0F;
+		float goalSlew = works ? Mth.lerp(over, 24.0F * (this.hash(this.turnOf(7.0F), 4) - 0.7F), 198.0F) : 204.0F;
 		this.slew = ease(this.slew, goalSlew, dt * 3.2F);
-		this.boom = ease(this.boom, works ? 30.0F : 8.0F, dt * 3.0F);
-		this.reach = ease(this.reach, works ? 22.0F : 48.0F, dt * 3.0F);
-		this.wire = ease(this.wire, works ? 0.02F + down * 0.2F : 0.0F, dt * 5.0F);
+		// (On the way the magnet lies in the basket, on top of everything.)
+		this.boom = ease(this.boom, Mth.lerp(high, 30.0F, -20.0F), dt * 4.0F);
+		this.reach = ease(this.reach, Mth.lerp(high, 22.0F, 20.0F), dt * 4.0F);
+		this.wire = ease(this.wire, Mth.lerp(high, 0.02F, -0.05F) + down * 0.2F, dt * 5.0F);
 		this.crouch = ease(this.crouch, works ? 0.06F : this.heed * 0.04F + this.asleep * 0.3F + this.broken * 0.36F, dt * 3.0F);
 		float mean = 0.0F;
 
@@ -188,7 +191,7 @@ final class Salvor extends Machine {
 		this.place(JIB);
 		this.pitch(JIB, this.reach);
 		this.swingV += ((this.push * -3.0F - this.swing) * 30.0F - this.swingV * 2.6F) * dt;
-		this.swing = Mth.clamp(this.swing + this.swingV * dt, -45.0F, 45.0F);
+		this.swing = Mth.clamp(this.swing + this.swingV * dt, Mth.lerp(high, -45.0F, -8.0F), Mth.lerp(high, 45.0F, 8.0F));
 		this.place(WIRE);
 		// (A wire hangs straight, whatever it hangs from.)
 		this.pitch(WIRE, -(this.boom + this.reach) + this.swing + 2.0F * Mth.sin(t * 2.3F));
@@ -313,7 +316,7 @@ final class Salvor extends Machine {
 		drum(t, 0.126, 0.154, Y + 0.5, 0.48, 0.022, 0.022, 8, true, true);
 		// (The wire is long enough for all it lets down; what is not out yet hides in the magnet's block.)
 		t.on(WIRE).tint(0x6A6E74).bar(0.14, Y + 0.5, 0.48, 0.14, Y + 0.24, 0.48, 0.0035);
-		t.on(MAGNET).bar(0.14, Y + 0.44, 0.48, 0.14, Y + 0.23, 0.48, 0.0032);
+		t.on(MAGNET).bar(0.14, Y + 0.42, 0.48, 0.14, Y + 0.23, 0.48, 0.0032);
 		t.all().tint(0xB4382C).tile(PeopleTiles.PLATE).round(0.14, Y + 0.17, 0.48, 0.05, Y + 0.23, 0.03, 8, true, false);
 		t.mid().tint(0xC8CACC).tile(PeopleTiles.METAL).round(0.14, Y + 0.15, 0.48, 0.055, Y + 0.17, 0.055, 8, true, true);
 		t.when(G_LOAD).tint(0x8A6A4A).tile(PeopleTiles.METAL).box(0.1, Y + 0.08, 0.45, 0.19, Y + 0.15, 0.51).tint(0x6A8088).bar(0.12, Y + 0.14, 0.47, 0.05, Y + 0.03, 0.5, 0.012).when(FigureModel.ALWAYS);
