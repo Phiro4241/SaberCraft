@@ -42,7 +42,7 @@ final class Aboard {
 		// The galley, the sick bay, the engine room, the holds, the ramp.
 		spot("galley", 7.2, 35.2, 90.0F);
 		spot("medbay", 7.4, 37.2, 0.0F);
-		spot("engine", 20.5, 43.8, 0.0F);
+		spot("engine", 20.5, 43.76, 0.0F);
 		spot("engine.drive", 17.53, 46.0, -90.0F);
 		spot("cargo", 12.5, 9.0, 180.0F);
 		spot("cargo.south", 12.5, 15.0, 180.0F);
