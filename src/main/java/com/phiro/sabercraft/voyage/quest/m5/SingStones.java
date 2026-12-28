@@ -25,12 +25,12 @@ public final class SingStones {
 	}
 
 	/** What there is to do: listen, play it, and end it. */
-	public static String words(VoyageSession s) {
+	public static @Nullable String words(VoyageSession s) {
 		if (s.has("m5.stones.open")) {
-			return "goal.m5.stones.open";
+			return "open";
 		}
 
-		return s.has("m5.stones.first") ? "goal.m5.stones.last" : s.has("echo.m5.walk") ? "goal.m5.stones" : "goal.m5.stones.echo";
+		return s.has("m5.stones.first") ? "last" : s.has("echo.m5.walk") ? null : "echo";
 	}
 
 	/** Where that is; which stone it is, one has to hear. */

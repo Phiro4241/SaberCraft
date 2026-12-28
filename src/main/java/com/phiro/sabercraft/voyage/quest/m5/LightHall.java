@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m5;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Help;
@@ -21,9 +22,9 @@ public final class LightHall {
 	}
 
 	/** What there is to do: turn them, one after the other, and go. */
-	public static String words(VoyageSession s) {
+	public static @Nullable String words(VoyageSession s) {
 		int lit = s.count("m5.mirrors");
-		return lit >= 3 ? "goal.m5.light.door" : lit == 2 && s.has("m5.light.tried") ? "goal.m5.light.push" : "goal.m5.light";
+		return lit >= 3 ? "door" : lit == 2 && s.has("m5.light.tried") ? "push" : null;
 	}
 
 	/** The next mirror, or the door once it is open. */

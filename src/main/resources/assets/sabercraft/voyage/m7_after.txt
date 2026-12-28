@@ -1,193 +1,193 @@
 # Mission 7: a voice, and an hour. (Phase 34)
 
 $m7.voice.1 = Guten Morgen. Bitte entschuldigen Sie die Störung. | Good morning. Please forgive the interruption.
-$m7.voice.2 = Mein Name ist Maelis Thorne. | My name is Maelis Thorne.
-$m7.voice.2b = Einige von Ihnen schlafen in letzter Zeit schlecht. Das liegt an mir. Es tut mir leid. | Some of you have been sleeping badly of late. That is my doing. I am sorry.
-$m7.voice.3 = Heute früh war jemand so freundlich, diesen Kanal freizuräumen. Dafür möchte ich mich bedanken. | Early this morning somebody was kind enough to clear this channel. I should like to say thank you.
-$m7.voice.4 = Heute Nacht wird die Flut höher steigen als je zuvor. | Tonight the tide will rise higher than ever before.
-$m7.voice.4b = Sie müssen nichts vorbereiten. Es ist an alles gedacht. | There is nothing you need to prepare. Everything has been thought of.
-$m7.voice.5 = Es wird nicht wehtun. Es wird nur sehr still. | It will not hurt. It will only be very quiet.
-$m7.voice.6 = Lassen Sie die Kinder heute ruhig einmal im großen Bett schlafen. | Do let the children sleep in the big bed tonight, just this once.
-$m7.voice.7 = Und gehen Sie bitte früh zu Bett. | And please go to bed early.
+$m7.voice.2 = Mein Name ist Maelis Thorne. Ich leite die Station auf dem Kamm. | My name is Maelis Thorne. I am the director of the station on the ridge.
+$m7.voice.2b = Viele von Ihnen schlafen seit Wochen schlecht. Das liegt an meiner Arbeit, und es tut mir leid. | Many of you have been sleeping badly for weeks. That is because of my work, and I am sorry.
+$m7.voice.3 = Das Relais hat bisher auch meinen Funk gesperrt. Jemand war so freundlich, es heute zu zerstören. Vielen Dank. | Until now the relay blocked my signal too. This morning somebody was kind enough to destroy it. Thank you very much.
+$m7.voice.4 = Heute Nacht wird die Flut höher steigen als je zuvor. Auch über Ihre Häuser. | Tonight the tide will rise higher than ever before. It will rise over your houses, too.
+$m7.voice.4b = Bitte versuchen Sie nicht zu fliehen. Es ist in der ganzen Galaxis dasselbe. | Please do not try to flee. It will be the same all over the galaxy.
+$m7.voice.5 = Es wird nicht wehtun. Danach wird es nur sehr still sein. | It will not hurt. Afterwards it will simply be very quiet.
+$m7.voice.6 = Lassen Sie Ihre Kinder heute Nacht bei sich schlafen. | Let your children sleep beside you tonight.
+$m7.voice.7 = Und gehen Sie bitte früh zu Bett. Gute Nacht. | And please go to bed early. Good night.
 $m7.voice.title = Alle Kanäle | All channels
 
-$m7.cheer = Da kommt sie! Da kommt sie, sie hat noch beide Flügel! | There she is! There she is, she's still got both wings!
+$m7.cheer = Da kommt sie! Und beide Flügel sind noch dran! | Here she comes! And she's still got both wings!
 
 == m7.back
-~: Juna sieht zuerst das Boot an. Dann dich. Dann wieder das Boot. | Juna looks at the boat first. Then at you. Then at the boat again. <<does juna look@aside*1.3, look@you*1.1, look@aside>>
-juna: Da ist ein Kratzer. | There's a scratch.
-* Da sind elf. | There are eleven.
-* Der war schon da. | That was there before. -> before
+~: Juna sieht erst das Schiff an, dann dich, dann wieder das Schiff. | Juna looks at the ship first, then at you, then at the ship again. <<does juna look@aside*1.3, look@you*1.1, look@aside>>
+juna: Da ist ein Kratzer dran. | There's a scratch on her.
+* Es sind elf. | There are eleven.
+* Der war schon vorher da. | That was there before. -> before
 juna: Elf! | Eleven!
 -> hug
 @before
-juna: Ich weiß, wo die Kratzer waren. Ich hab sie alle gemacht. | I know where the scratches were. I made every one of them.
+juna: Von wegen! Ich kenne jeden Kratzer an ihr. Die habe ich alle selbst gemacht. | Oh no it wasn't! I know every scratch on her. I made them all myself.
 @hug
-~: Dann umarmt sie das Boot. Weil sie schon mal dabei ist, nimmt sie dich mit dazu. | Then she hugs the boat. While she's at it, she includes you.
-* (Ihr die Pfeife geben.) | (Give her the whistle.)
-* In der Reihenfolge. | In that order.
-juna: Behalt sie. Bis das vorbei ist. | Hang on to it. Till this is over.
-~: Unten auf dem Platz stehen die Leute noch genau so da wie eben. Niemand hat Lust, sich als Erster zu bewegen. <<set m7.back>> | Down in the square people are still standing exactly as they were. Nobody wants to be the first to move.
+~: Dann umarmt sie erst das Schiff und danach dich. | Then she hugs the ship, and after that she hugs you.
+* (Ihr die Pfeife zurückgeben.) | (Give her back the whistle.)
+* Pfeife, Schiff und ich. In dieser Reihenfolge. | Whistle, ship and me. In that order.
+juna: Behalt die Pfeife noch, bis das alles vorbei ist. Heute Abend brauchst du sie vielleicht. | Hang on to the whistle until this is all over. You might need it tonight.
+~: Unten auf dem Platz stehen die Leute zusammen und reden leise. Thornes Durchsage hat jeder gehört. <<set m7.back>> | Down in the square, people are standing together and talking in low voices. Everybody heard Thorne's announcement.
 
 == m7.juna.after
-juna: Elf Kratzer. Ich lass sie drin. Sie sieht jetzt aus, als wäre sie wo gewesen. | Eleven scratches. I'm leaving them in. She looks as if she's been somewhere now.
+juna: Elf Kratzer. Weißt du was? Die bleiben dran. Mein Vater wäre stolz auf sie. | Eleven scratches. You know what? They're staying. My father would be proud of her.
 
 == m7.dax.after
 [m7.dax.back] -> again
-~: Er sitzt auf einer Kiste und trinkt Miras Kaffee von heute Morgen. Kalt. Mit Haut. | He's sitting on a crate drinking Mira's coffee from this morning. Cold. With the skin on. <<does dax cradle:mug>>
-dax: Raus, abgeladen, wiedergekommen. | Out, unloaded, back again.
-* In der Reihenfolge. | In that order.
+~: Dax sitzt auf einer Kiste und trinkt Miras kalten Kaffee von heute Morgen. | Dax is sitting on a crate, drinking Mira's cold coffee from this morning. <<does dax cradle:mug>>
+dax: Leute rausgebracht, abgesetzt, zurückgekommen. | Got them out, set them down, came back.
+* Ich wusste es. | I knew you would.
 * Wo ist die „Geduld“? | Where's the "Patience"? -> where
-dax: Fast. Zwischendurch bin ich noch mal umgedreht. | Nearly. I turned round once in the middle.
+dax: Ich nicht. | I didn't.
 -> why
 @where
-dax: Im Becken. Sie liegt. Ich hab sie gelandet, und sie liegt. | In the basin. She's lying down. I landed her, and she's lying down.
+dax: Unten im Becken, heil gelandet. | Down in the basin. I landed her in one piece.
 @why
-~: Er sieht in den Becher. | He looks into the mug. <<does dax look@hands>>
-dax: Ich war draußen. Alle waren draußen. Und dann dreht meine Hand den Hebel. Ich hab ihr dabei zugesehen. <<set m7.dax.back>> | I was out. Everyone was out. And then my hand turned the lever. I watched it do it.
-* Gute Hand. | Good hand.
-* Und der Herd? | And the stove? -> stove
-dax: Sag's ihr nicht. Sonst will sie mehr Geld. | Don't tell it. It'll want a raise.
+~: Er sieht in seinen Becher. | He looks into his mug. <<does dax look@hands>>
+dax: Ich war schon in Sicherheit, alle waren in Sicherheit. Und dann höre ich, dass Kesh abstürzt, und habe umgedreht, ohne nachzudenken. <<set m7.dax.back>> | I was already safe. Everybody was safe. Then I hear Kesh is going down, and I turned round without even thinking.
+* Du bist eben doch keiner, der abhaut. | So you're not the one who runs, after all.
+* Erzähl das mal Marl. | You should tell Marl that. -> stove
+dax: Sag das nicht zu laut. Sonst verlassen sich die Leute noch auf mich. | Don't say it too loud. People might start relying on me.
 -> END
 @stove
-dax: War aus. | It was off.
+dax: Morgen. Falls es ein Morgen gibt. | Tomorrow. If there is one.
 -> END
 @again
-dax: Setz dich. Ist noch Kaffee da. Nein, nimm ihn nicht. | Sit down. There's coffee left. No, don't drink it.
+dax: Setz dich. Es ist noch Kaffee da. Aber glaub mir, den willst du nicht. | Sit down. There's coffee left. But believe me, you don't want it.
 
 == m7.kesh.after
-~: Sein Arm liegt in einem Schal. Es ist der gute. | His arm is in a scarf. The good one. <<does kesh showhand>>
-kesh: Links war's schön, oder? | Nice on the left, wasn't it?
-* Sehr. | Very.
-* Dein Schiff ist weg. | Your ship's gone. -> ship
-kesh: Nächstes Mal flieg ich rechts. Da kenn ich dann keinen Pfosten. | Next time I'm flying on the right. I won't know any posts there.
+~: Kesh trägt den Arm in einer Schlinge, die er aus seinem Schal gemacht hat. | Kesh has his arm in a sling he's made out of his scarf. <<does kesh showhand>>
+kesh: War schön, neben dir zu fliegen. | It was good, flying beside you.
+* Fand ich auch. | I thought so too.
+* Dein Gleiter ist hin. | Your racer's gone. -> ship
+kesh: Nächstes Mal fliege ich rechts. Dann habe ich mal ein anderes Problem. | Next time I'll fly on the right. Then at least I'll have a different problem.
 -> END
 @ship
-kesh: Rot sieht man lang. Ich hab ihr nachgewinkt, bis sie ein Punkt war. | You can see red for a long time. I waved until she was a dot.
+kesh: Ja. Aber ich bin noch da. Danke, dass du mich nicht zurückgelassen hast. | Yes. But I'm still here. Thanks for not leaving me behind.
 
 == m7.mira.after
 [m7.mira.back] -> again
 [c2.mira.left] -> left
-[c2.fleet.wait] ~: Sie hat ein Blatt Papier in der Hand und hält es so, dass der Wind nicht herankommt. | She has a sheet of paper in her hand and is holding it so that the wind can't get at it. <<does mira read:paper>>
-[c2.fleet.station] ~: Sie sieht nach Osten. Da steigt noch nichts auf. | She's looking east. Nothing's rising there yet. <<does mira look@east>>
-mira: Er hat mich reden lassen. Vier Minuten. Früher waren es zwei. | He let me talk. For four minutes. It used to be two. <<mood mira sad>>
-* Hat er zugehört? | Did he listen?
+[c2.fleet.wait] ~: Sie hält Vanes schriftlichen Befehl in der Hand: kein Beschuss vor morgen, zwölf Uhr. | She's holding Vane's written order: no bombardment before twelve o'clock tomorrow. <<does mira read:paper>>
+[c2.fleet.station] ~: Sie sieht nach Osten, wo gleich der erste Schuss einschlagen wird. | She's looking east, where the first shot will land any moment now. <<does mira look@east>>
+mira: Er hat mir zugehört. Vier Minuten lang. So lange hat er mich noch nie ausreden lassen. | He listened to me. For four whole minutes. He's never let me talk for that long. <<mood mira sad>>
+* Was hat er gefragt? | What did he ask?
 * Und jetzt? | And now? -> now
-mira: Er hat gefragt, ob die Eier jeden Morgen anbrennen. | He asked if the eggs get burnt every morning.
+mira: Ob Oswin seine Eier wirklich jeden Morgen anbrennen lässt. | Whether Oswin really burns his eggs every single morning.
 -> done
 @now
-mira: Jetzt warte ich darauf, dass jemand hier nicht mehr mit mir redet. Bisher bringen mir alle Tee. | Now I'm waiting for people here to stop talking to me. So far they all keep bringing me tea.
+mira: Ich dachte, hier redet keiner mehr mit mir, wenn alle von dem Befehl wissen. Stattdessen bringen sie mir Tee. | I thought nobody here would speak to me once they all knew about the order. Instead they keep bringing me tea.
 -> done
 @left
-~: Ihr Kragen steht offen. Rechts und links sind zwei kleine Löcher im Stoff. | Her collar is open. There are two small holes in the cloth, one on each side.
+~: Miras Kragen steht offen. Ihre Rangabzeichen sind weg. | Mira's collar is open. Her rank badges are gone.
 mira: Ich habe sie ins Hafenbecken geworfen. | I threw them into the harbour.
-mira: Es war kein Wasser drin. | There was no water in it.
+mira: Ich hatte vergessen, dass da kein Wasser drin ist. | I'd forgotten there's no water in it.
 * Soll ich sie holen? | Shall I fetch them?
-* Das hast du schön gesagt vorhin. | That was well said, earlier. -> said
-~: Sie denkt wirklich darüber nach. | She gives it genuine thought. <<does mira think>>
-mira: Pip war schneller. Er verlangt Finderlohn. | Pip got there first. He wants a finder's fee. <<mood mira warm>>
+* Du warst sehr mutig vorhin. | That was very brave of you, earlier. -> said
+~: Sie denkt einen Moment lang ernsthaft darüber nach. | For a moment she seriously considers it. <<does mira think>>
+mira: Pip hat sie schon gefunden. Jetzt will er Finderlohn. | Pip has already found them. Now he wants a finder's fee. <<mood mira warm>>
 -> done
 @said
-mira: Ich hatte es nicht geübt. Vielleicht lag es daran. | I hadn't practised it. Perhaps that was why.
+mira: Ich hatte furchtbare Angst. Aber es war richtig. | I was terrified. But it was the right thing to do.
 @done
-~: Dax kommt vorbei. Er stellt einen Becher neben sie. Leer, gespült. Er geht weiter. Sie sieht ihm nach, als hätte er ihr Blumen gebracht. <<set m7.mira.back; does mira look@dax>> | Dax walks past. He puts a mug down beside her. Empty, washed. He walks on. She watches him go as if he'd brought her flowers.
+~: Dax kommt vorbei und stellt ihr wortlos ihren Becher hin, sauber gespült. Er ist ihr nicht mehr böse. <<set m7.mira.back; does mira look@dax>> | Dax walks past and puts her mug down beside her without a word, washed and clean. He isn't angry with her any more.
 -> END
 @again
-mira: Noch keine Stunde. Es kommt mir länger vor, seit ich nichts mehr verschweige. | Not even an hour. It feels longer now that I'm not keeping anything quiet.
+mira: Endlich muss ich nichts mehr verschweigen. Ich hätte nicht gedacht, wie gut das tut. | I don't have to keep anything secret any more. I never knew how good that would feel.
 
 == m7.sefa.after
 [m7.boats<3] -> less
-~: Das Hafenbuch liegt offen. Hundertsechsundzwanzig neue Zeilen, alle in der linken Spalte. | The harbour book is open. A hundred and twenty-six new lines, all in the left-hand column. <<does sefa look@down>>
-sefa: Raus. Alle raus, keiner rein. Zum ersten Mal hoff ich, dass es so bleibt. | Out. All of them out, none in. For the first time I hope it stays that way.
+~: Im Hafenbuch stehen hundertsechsundzwanzig neue Namen in der Spalte für alle, die gegangen sind. | There are a hundred and twenty-six new names in the harbour book, in the column for people who have left. <<does sefa look@down>>
+sefa: Alle drei Boote sind durchgekommen. Das vergesse ich dir nicht. | All three boats got through. I won't forget that.
 * Und die anderen? | And the others?
 * Du hättest mitfliegen können. | You could have gone with them. -> go
-sefa: Siebenhundertachtundsiebzig. Einer davon spielt Mundharmonika. Es wird ein langer Tag. | Seven hundred and seventy-eight. One of them plays the mouth organ. It's going to be a long day.
+sefa: Siebenhundertachtundsiebzig sind noch hier. Und heute Nacht kommt Thornes Flut. Wir müssen uns vorbereiten. | Seven hundred and seventy-eight are still here. And Thorne's tide comes tonight. We have to get ready.
 -> END
 @go
-sefa: Und wer schreibt dann auf, dass ich weg bin? | And who'd write down that I'd left?
+sefa: Ich bin die Hafenmeisterin. Ich gehe als Letzte. | I'm the harbour master. I leave last.
 -> END
 @less
-~: Das Hafenbuch liegt offen. Links stehen die neuen Zeilen. Einige sind wieder durchgestrichen, sehr sauber, mit Lineal. | The harbour book is open. The new lines are on the left. Some of them have been crossed out again, very neatly, with a ruler. <<does sefa look@down>>
-sefa: Nicht alle sind durchgekommen. Wer umgekehrt ist, ist heil runter. Nass, wütend und heil. | Not all of them got through. The ones who turned back got down in one piece. Wet, furious and in one piece.
+~: Im Hafenbuch stehen viele neue Namen. Einige hat Sefa wieder durchgestrichen. | There are many new names in the harbour book. Sefa has crossed some of them out again. <<does sefa look@down>>
+sefa: Nicht alle Boote sind durchgekommen. Die anderen sind umgekehrt. Verletzt ist niemand. | Not all the boats got through. The others turned back. Nobody's hurt.
 * Das war meine Schuld. | That was my fault.
 * Und jetzt? | And now? -> now
-sefa: Ich hab eine Spalte für raus und eine für rein. Für Schuld hab ich keine. | I've a column for out and a column for in. I haven't got one for fault.
+sefa: Unsinn. Ohne dich wäre heute keiner rausgekommen. | Nonsense. Without you nobody would have got out today.
 -> END
 @now
-sefa: Jetzt sitzen sie bei Bexa und erzählen, wie knapp es war. Es wird mit jeder Suppe knapper. | Now they're sitting at Bexa's telling everyone how close it was. It gets closer with every bowl.
+sefa: Jetzt sitzen sie bei Bexa, essen Suppe und erzählen allen, wie knapp es war. | Now they're sitting at Bexa's, eating soup and telling everybody how close it was.
 
 == m7.kestrel.after
-~: Sie hat einen Lautsprecher abmontiert und ihm den Rücken zugedreht. | She's taken down a loudspeaker and turned her back on it. <<does kestrel look@away>>
-kestrel: Neunzehn Schlösser, ein Zaun, ein Ohr. Ich hab uns den Weg freigemacht. Und sie bedankt sich. | Nineteen locks, a fence, an Ear. I cleared the way for us. And she says thank you.
-* Woher sollten wir das wissen? | How were we supposed to know?
-* Sie klang nett. | She sounded nice. -> nice
-kestrel: Ich hätte es wissen sollen. Das ist mein ganzer Beruf. | I should have known. It's my whole profession.
+~: Kestrel hat einen Lautsprecher abmontiert und starrt ihn böse an. | Kestrel has taken down a loudspeaker and is glaring at it. <<does kestrel look@away>>
+kestrel: Das Ohr hat auch Thorne blockiert. Und wir schalten es für sie aus. Jetzt erreicht sie jeden Lautsprecher auf diesem Planeten. | The Ear was blocking Thorne as well. And we go and knock it out for her. Now she can reach every loudspeaker on this planet.
+* Das konnten wir nicht wissen. | We couldn't have known that.
+* Sie klang eigentlich ganz nett. | She actually sounded quite nice. -> nice
+kestrel: Ich hätte es wissen müssen. Das ist mein Beruf. | I should have known. It's my job.
 -> END
 @nice
-kestrel: Ja. Mir haben auch die Knie gezittert. | Yes. My knees were shaking too.
+kestrel: Genau das macht mir Angst. | That's exactly what frightens me.
 
 == m7.elin.after
-~: Sie sitzt auf der Bank und lässt die Beine hängen. Der Boden ist weit weg. | She's sitting on the bench with her legs dangling. The ground is a long way off. <<does elin dangle>>
-elin: Hast du da oben jemanden gehört? Auf einmal war das Summen weg. | Did you hear anyone up there? All of a sudden the humming was gone.
-* Jemand hat unser Lied gesungen. | Somebody was singing our song.
-* Welches Summen? | What humming? -> hum
-elin: Ja. Das war ich nicht. | Yes. That wasn't me.
+~: Elin sitzt auf der Bank und lässt die Beine baumeln. | Elin is sitting on the bench, swinging her legs. <<does elin dangle>>
+elin: Hast du da oben auch das Lied gehört? | Did you hear the song up there too?
+* Ja. Die Station hat es gespielt. | Yes. The station was playing it.
+* Du hörst es immer, oder? | You hear it all the time, don't you? -> hum
+elin: Sie hat es aufgenommen, um Leute wie uns zu finden. Der Mann mit dem roten Licht hat mir das erzählt. | It recorded it so they could find people like us. The man with the red light told me.
 -> END
 @hum
-elin: Das immer da ist. Hörst du's nicht mehr? Dann bist du schon groß. | The one that's always there. Can't you hear it any more? Then you're grown up.
+elin: Seit ich auf Osmara bin. Es kommt von unten, von den Steinen. Und heute ist es lauter als sonst. | Ever since I came to Osmara. It comes from below, from the stones. And today it's louder than usual.
 
 == m7.hale.after
-~: Er trägt eine fremde Jacke über dem Krankenhemd und einen Ausdruck, als wäre es seine. | He's wearing somebody else's jacket over the hospital gown, and an expression as if it were his own.
-hale: Ich habe sechs Jahre für diese Stimme gearbeitet. Sie bietet einem immer zuerst einen Stuhl an. | I worked for that voice for six years. She always starts by offering you a chair.
+~: Hale trägt eine geliehene Jacke über dem Krankenhemd und hält sich sehr gerade. | Hale is wearing a borrowed jacket over his hospital gown and holding himself very straight.
+hale: Ich habe sechs Jahre lang für diese Frau gearbeitet. Sie ist immer höflich. Sie bietet einem immer zuerst einen Stuhl an. | I worked for that woman for six years. She is always polite. She always offers you a chair first.
 * Und dann? | And then?
-* Meint sie es ernst? | Does she mean it? -> mean
-hale: Dann sitzt man. | Then you're sitting down.
+* Meint sie das ernst mit heute Nacht? | Does she mean it, about tonight? -> mean
+hale: Dann erklärt sie einem freundlich, warum es keinen anderen Weg gibt. Und irgendwann glaubt man ihr. | Then she explains to you, very kindly, why there is no other way. And at some point you believe her.
 -> END
 @mean
-hale: Jedes Wort. Auch das „bitte“. Das wird Ihnen erst später unheimlich. | Every word. Even the "please". That's the part that gets to you later.
+hale: Jedes Wort. Sie glaubt wirklich, dass sie den Menschen damit hilft. | Every word. She truly believes she is helping people.
 
 == m7.wenna.after
-~: Wenna steht mitten auf dem Weg, den Kopf schief. Alle gehen um sie herum. | Wenna is standing in the middle of the path with her head on one side. Everybody walks round her. <<does wenna listen@away>>
-wenna: Die hat einmal jemandem vorgelesen. Abends. Man hört das. | She used to read to somebody. In the evenings. You can hear it.
-* Macht es das besser? | Does that make it better?
-* Kommst du mit in die Stadt? | Are you coming into town? -> town
-wenna: Nein. Es macht es müder. | No. It makes it more tired.
+~: Wenna steht mitten auf dem Weg und horcht. Die Leute gehen um sie herum. | Wenna is standing in the middle of the path, listening. People walk round her. <<does wenna listen@away>>
+wenna: Diese Frau hatte einmal ein Kind. Man hört es, wenn sie „bitte früh zu Bett“ sagt. | That woman had a child once. You can hear it when she says "please go to bed early".
+* Macht es das besser? | Does that make it any better?
+* Was machst du hier in der Stadt? | What are you doing here in town? -> town
+wenna: Nein. Aber es erklärt vielleicht, warum sie nicht aufhört. | No. But perhaps it explains why she won't stop.
 -> END
 @town
-wenna: Ich bin in der Stadt. Ich steh nur im Weg. | I am in town. I'm just in the way.
+wenna: Heute Nacht wird jede Hand gebraucht. Auch die von einer blinden alten Frau. | Every pair of hands will be needed tonight. Even a blind old woman's.
 
 == m7.tamsin.after
-~: Tamsin sitzt oben auf der Mauer und isst einen Apfel. Sie wirft dir auch einen zu. | Tamsin's sitting up on the wall eating an apple. She throws you one too. <<does tamsin eat:apple*2.2, toss:apple@you>>
-tamsin: Ich hab die Leute gezählt, die rennen wollten. Es waren vier. Und dann hat Bexa ihren Stand aufgemacht. | I counted the people who wanted to run. There were four. And then Bexa opened her stall.
+~: Tamsin sitzt auf der Mauer und isst einen Apfel. Dir wirft sie auch einen zu. | Tamsin is sitting on the wall eating an apple. She throws you one as well. <<does tamsin eat:apple*2.2, toss:apple@you>>
+tamsin: Nach der Durchsage wollten vier Leute wegrennen. Dann hat Bexa ihren Suppenstand aufgemacht. | After that announcement four people wanted to make a run for it. Then Bexa opened her soup stall.
 * Und die vier? | And the four?
 * (Den Apfel essen.) | (Eat the apple.)
-tamsin: Stehen an. | They're in the queue.
+tamsin: Die stehen jetzt an. Mir gefällt diese Stadt. | They're standing in the queue now. I like this town.
 
-$m7.hat = Du legst den Hut auf die Bank. Größe achtundfünfzig. Falls jemand zu spät kommt. | You put the hat on the bench. Size fifty-eight. In case anyone's late.
+$m7.hat = Du legst den Hut auf die Bank, wie du es Tilde versprochen hast. | You put the hat on the bench, as you promised Tilde.
 $use.m7.hat = Den Hut hinlegen | Leave the hat here
 $use.m7.sit = Dich setzen | Sit down
-$m7.bench.hat = Ein Hut liegt da. Er ist ordentlich hingelegt worden. | There's a hat lying there. It's been set down neatly.
+$m7.bench.hat = Der Hut von Tildes Mann liegt auf der Bank. | Tilde's husband's hat is lying on the bench.
 
 == m7.bench
-[m7.tilde.stayed] m7.tilde: Setzen Sie sich. Nicht da. Da. | Sit down. Not there. There.
-[m7.tilde.stayed] ~: Zwischen euch liegt der Hut. | The hat lies between the two of you.
-[!m7.tilde.stayed] ~: Die Bank ist noch warm von der Sonne. Nebenan liegt der Hut. | The bench is still warm from the sun. The hat is lying next to you.
-~: Einer nach dem anderen sehen die Leute nach oben. Keiner hat es abgesprochen. | One after another, people look up. Nobody arranged it.
-[m7.tilde.stayed] m7.tilde: So. Jetzt haben wir alles erledigt. | There. Now we've seen to everything.
-~: Oswin zählt leise mit. Er zählt immer mit. | Oswin is counting under his breath. He always does.
+[m7.tilde.stayed] m7.tilde: Setzen Sie sich ruhig zu mir. | Do come and sit with me.
+[m7.tilde.stayed] ~: Zwischen euch liegt der Hut von ihrem Mann. | Her husband's hat lies between the two of you.
+[!m7.tilde.stayed] ~: Du setzt dich auf die Bank. Neben dir liegt der Hut von Tildes Mann. | You sit down on the bench. Tilde's husband's hat is lying beside you.
+~: Es ist gleich zwölf. Überall bleiben Leute stehen und sehen zum Himmel. | It's nearly twelve. All around, people stop and look up at the sky.
+[m7.tilde.stayed] m7.tilde: Jetzt können wir nur noch warten. Darin habe ich Übung. | All we can do now is wait. I've had practice at that.
+~: Oben am Glockenturm zählt Oswin laut die Sekunden. | Up at the bell tower Oswin is counting the seconds out loud.
 
 # --- Twelve.
 
-$m7.noon.wait.1 = Zwölf. | Twelve.
-$m7.noon.wait.2 = Und? | Well?
-$m7.noon.wait.3 = Nichts. | Nothing.
-$m7.noon.wait.4 = Das ist das schönste Nichts, das ich je gehört hab. | That's the loveliest nothing I've ever heard.
-$m7.noon.station.1 = Zwölf. | Twelve.
-$m7.noon.station.2 = Daneben. | Missed.
-$m7.noon.station.3 = Das hat er gesagt. | He said it would.
-$m7.noon.station.4 = Alle draußen. Alle. Nur die Stege. | Everyone's out. Everyone. Just the jetties.
-$m7.noon.refuse.1 = Zwölf. | Twelve.
-$m7.noon.refuse.2 = Das ist zu früh. Der kommt erst abends. | That's too early. It only comes in the evening.
-$m7.noon.refuse.3 = Von da oben sieht er jetzt gar nichts mehr. | From up there he can't see a thing now.
-$m7.noon.refuse.4 = Mittag bleibt Mittag, Lieutenant. Morgen. | Noon is still noon, Lieutenant. Tomorrow.
-$m7.noon.refuse.5 = Sie hat uns gerade gerettet. Ist das nicht ekelhaft? | She's just saved us. Isn't that disgusting?
+$m7.noon.wait.1 = Zwölf Uhr. | Twelve o'clock.
+$m7.noon.wait.2 = Und? Schießen sie? | Well? Are they firing?
+$m7.noon.wait.3 = Nein. Er hält sein Wort. Wir haben Zeit bis morgen Mittag. | No. He's keeping his word. We have until noon tomorrow.
+$m7.noon.wait.4 = So froh war ich noch nie, dass nichts passiert. | I've never been so glad that nothing happened.
+$m7.noon.station.1 = Zwölf Uhr. | Twelve o'clock.
+$m7.noon.station.2 = Daneben. Er hat die Station verfehlt, wie er gesagt hat. | A miss. He missed the station, just as he said he would.
+$m7.noon.station.3 = Aber jetzt weiß er, wie er sie treffen kann. | But now he knows how to hit it.
+$m7.noon.station.4 = In Nebelsteg ist niemand verletzt. Nur die Stege sind weg. | Nobody's hurt in Mistwharf. Only the jetties are gone.
+$m7.noon.refuse.1 = Zwölf Uhr. | Twelve o'clock.
+$m7.noon.refuse.2 = Seht mal, der Nebel! Der kommt doch sonst erst abends! | Look, the fog! It never comes until evening!
+$m7.noon.refuse.3 = Das ist Thornes Werk. Durch den Nebel sieht die Flotte nichts mehr. Er kann nicht schießen. | That's Thorne's doing. The fleet can't see a thing through that fog. He can't fire.
+$m7.noon.refuse.4 = Hier Vane. Wir sehen kein Ziel mehr. Der Beschuss ist auf morgen, zwölf Uhr, verschoben. | Vane here. We've lost our target. The bombardment is postponed until twelve o'clock tomorrow.
+$m7.noon.refuse.5 = Ausgerechnet Thorne hat uns gerettet. Und heute Nacht bringt uns ihr Nebel um. | Thorne, of all people, just saved us. And tonight her fog is going to kill us.

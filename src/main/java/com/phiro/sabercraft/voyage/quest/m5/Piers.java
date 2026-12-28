@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m5;
 
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
@@ -36,8 +37,8 @@ public final class Piers {
 	}
 
 	/** What there is to do next, whichever of the three it is. */
-	public static String words(VoyageSession s) {
-		return !up(s, 1) ? "goal.m5.piers.1" : !up(s, 2) ? "goal.m5.piers.2" : !up(s, 3) ? s.has("m5.crab.gone") ? "goal.m5.piers.4" : "goal.m5.piers.3" : "goal.m5.piers";
+	public static @Nullable String words(VoyageSession s) {
+		return !up(s, 1) ? "1" : !up(s, 2) ? "2" : !up(s, 3) ? s.has("m5.crab.gone") ? "4" : "3" : null;
 	}
 
 	/** The block that is next, and once all three are up, the door beyond. */

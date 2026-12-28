@@ -152,7 +152,8 @@ public final class Cove7 {
 		s.count(count, (s.count(count) + 1) % NOTES);
 		int off = s.count(count) + LOW;
 		s.sound("voyage.ui_tick", at, 0.8F, 0.9F);
-		s.effect("steam", at, 0.5 + Math.abs(off) * 0.12);
+		// (The further off, the more steam: it can be seen as well as heard.)
+		s.effect("steam", at, 0.15 + Math.abs(off) * 0.3);
 		sing(s, at, off, 1.0F);
 		int turns = s.add("m7.turns", 1);
 
@@ -162,7 +163,9 @@ public final class Cove7 {
 
 		if (off == 0) {
 			s.bark("juna", left ? "m7.tune.one" : "m7.tune.other");
-		} else if (turns % 3 == 0) {
+		} else if (turns == 9) {
+			s.bark("juna", "m7.tune.steam");
+		} else if (turns % 2 == 0) {
 			s.bark("juna", Math.abs(off) == 1 ? "m7.tune.near" : off > 0 ? "m7.tune.high" : "m7.tune.low");
 		}
 	}

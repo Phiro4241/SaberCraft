@@ -3,124 +3,125 @@
 $place.m7.cove = Schmugglerbucht | Smugglers' Cove
 $use.m7.fit = Die Spule einsetzen | Fit the coil
 $use.m7.start = Die Motoren anwerfen | Start the engines
-$use.m7.valve = Eine Raste weiter | One notch on
+$use.m7.valve = Ventil eine Stufe weiterdrehen | Turn the valve one step
 $use.m7.board = Einsteigen | Climb in
 $use.m7.see = Ansehen | Look
 
-$m7.see.photo = Ein Foto, mit Klebeband am Balken. Ein Mann mit Ölflecken und ein Kind mit Ölflecken. Beide tun so, als wäre nichts. | A photo, taped to the beam. A man covered in oil and a child covered in oil. Both are acting as if nothing had happened.
-$m7.see.list = Eine Strichliste an der Wand. „Rausgeholt: 212.“ Darunter, in anderer Schrift: „Zurückgekommen: ich.“ Das „ich“ ist durchgestrichen. | A tally on the wall. "Pulled out: 212." Below it, in another hand: "Came back: me." The "me" has been crossed out.
-$m7.see.bunk = Jemand hat hier geschlafen. Öfter. Auf dem Kissen liegen Metallspäne. | Somebody's been sleeping here. Often. There are metal shavings on the pillow.
+$m7.see.photo = Ein Foto: Juna als kleines Kind neben ihrem Vater. Beide sind voller Öl und lachen. | A photo: Juna as a small child beside her father. They're both covered in oil and laughing.
+$m7.see.list = An der Wand steht: „Aus dem Nebel gerettet: 212 Leute.“ Das hat Junas Vater geschrieben. Aus dem letzten Einsatz kam er selbst nicht zurück. | On the wall it says: "Rescued from the fog: 212 people." Juna's father wrote that. He didn't come back from his last trip himself.
+$m7.see.bunk = Auf dem Kissen liegen Metallspäne. Juna schläft wohl öfter hier als zu Hause. | There are metal shavings on the pillow. It looks as if Juna sleeps here more often than at home.
 
 == m7.juna
-~: Unter einer Segelplane steht etwas mit zu vielen Ecken. Unten ragen zwei Stiefel heraus. | Under a sailcloth stands something with too many corners. Two boots stick out at the bottom.
-juna: Rorrak, wenn du das bist: Zange. Wenn du das nicht bist: nicht gucken. | Rorrak, if that's you: pliers. If it isn't: don't look.
+~: Unter einer großen Plane steht ein Schiff. Zwei Stiefel ragen darunter hervor. | A ship is standing under a large tarpaulin. Two boots are sticking out from under it.
+juna: Rorrak, bist du das? Gib mir mal die Zange. | Rorrak, is that you? Pass me the pliers.
 * Ich hab die Spule. | I've got the coil.
-* Ich hab die schöne genommen. | I brought the pretty one. -> joke
+* Ich hab leider die glänzende genommen. | I'm afraid I brought the shiny one. -> joke
 juna: Die große? | The big one?
-* Die hässliche. | The ugly one.
+* Ja, die große. | Yes, the big one.
 * Die, die auf dem Zettel stand. | The one on the note.
 -> out
 @joke
-~: Es scheppert. Dann kommt langsam ein Gesicht unter der Plane hervor. <<do m7.out>> | There's a clang. Then a face slowly emerges from under the canvas.
-juna: Um zwölf geht die Welt unter, und du machst Witze. | The world ends at twelve, and you're making jokes.
-~: Sie sieht die Spule in deiner Hand. Die große. Sie atmet wieder. | She sees the coil in your hand. The big one. She starts breathing again. <<does juna sigh>>
+~: Es scheppert, und Juna kriecht hastig unter der Plane hervor. <<do m7.out>> | There's a clang, and Juna scrambles out from under the tarpaulin.
+juna: Was? Mit der glänzenden fliegt sie keinen Meter! | What? She won't fly a metre with the shiny one!
+~: Dann sieht sie die große Spule in deiner Hand und atmet auf. | Then she sees the big coil in your hand and breathes again. <<does juna sigh>>
 @out
-juna: Gut. Also. Regel eins: Keiner lacht. <<do m7.out>> | Right. So. Rule one: nobody laughs.
-kesh: Ich hab gestern schon gelacht. Darf ich stehen bleiben? | I did my laughing yesterday. Can I stay?
-juna: Regel zwei: Kesh hält die Klappe. | Rule two: Kesh shuts up.
-* Was ist da drunter? | What's under there?
+juna: Super, danke! Damit ist sie fertig. Aber wehe, einer lacht. <<do m7.out>> | Brilliant, thanks! That's the last part. But don't anybody dare laugh.
+kesh: Ich hab gestern schon gelacht. Heute halte ich den Mund. | I did my laughing yesterday. Today I'm keeping quiet.
+juna: Das glaub ich erst, wenn ich's höre. | I'll believe that when I hear it.
+* Was ist unter der Plane? | What's under the tarpaulin?
 * (Einen Schritt zurücktreten.) | (Step back.)
-~: Sie nimmt eine Ecke der Plane. Rorrak nimmt die andere. Es dauert länger, als es müsste. <<set m7.out>> | She takes one corner of the canvas. Rorrak takes the other. It takes longer than it needs to.
+~: Juna nimmt eine Ecke der Plane, Rorrak die andere. <<set m7.out>> | Juna takes one corner of the tarpaulin, Rorrak the other.
 
-$m7.cloth.1 = Mein Vater hat damit Leute aus dem Meer geholt. | My father used to pull people out of the sea with her.
-$m7.cloth.2 = Dann war das Meer weg. Da hat er sie aus dem Nebel geholt. | Then the sea was gone. So he pulled them out of the fog.
-$m7.cloth.3 = Sie hat Flügel gekriegt, weil im Nebel keiner rudern kann. | She got wings because you can't row through fog.
-$m7.cloth.4 = Sturmvogel. So heißt sie. | Petrel. That's her name.
-$m7.cloth.5 = Die letzte Naht ist von mir. Die sieht man. | The last seam's mine. It shows.
+$m7.cloth.1 = Das war das Rettungsboot von meinem Vater. | This was my father's rescue boat.
+$m7.cloth.2 = Als das Meer weg war, hat er damit Leute aus dem Nebel geholt. | When the sea was gone, he used her to get people out of the fog.
+$m7.cloth.3 = Dafür hat er ihr Flügel und zwei Motoren angebaut. | He gave her wings and two engines for that.
+$m7.cloth.4 = Sie heißt „Sturmvogel“. Seit er tot ist, stand sie hier. | She's called the "Petrel". She's been standing here ever since he died.
+$m7.cloth.5 = Ich hab sie repariert. Und ein paar Kanonen hat sie jetzt auch. | I fixed her up. And now she's got a few guns as well.
 
 == m7.juna.coil
-~: Niemand lacht. Kesh nimmt sogar die Brille ab. | Nobody laughs. Kesh even takes his goggles off. <<does kesh look@down>>
+~: Niemand lacht. Kesh nimmt sogar seine Schutzbrille ab. | Nobody laughs. Kesh even takes his goggles off. <<does kesh look@down>>
 * Sie ist schön. | She's beautiful.
-* Fliegt sie? | Does she fly? -> fly
-juna: Ja, oder? ... Ja. | She is, isn't she? ... Yes.
+* Fliegt sie auch? | Does she fly? -> fly
+juna: Ja, oder? Hat ja auch nur vier Jahre gedauert. | She is, isn't she? It only took me four years.
 -> coil
 @fly
-juna: Zweimal. Einmal hoch, einmal runter. Das Runter war kürzer. | Twice. Once up, once down. The down was shorter.
+juna: Zweimal ist sie schon geflogen. Beim zweiten Mal bin ich sogar fast gelandet. | She's flown twice already. The second time I very nearly landed.
 @coil
-juna: Spule in den linken Motor. Klappe auf, rein, Klappe zu, Finger raus vor Klappe zu. <<set m7.sheet>> | Coil goes in the left engine. Flap open, in, flap shut, fingers out before flap shut.
+juna: Setz bitte die Spule in den linken Motor ein. Klappe auf, Spule rein, Klappe zu. Dann werfen wir sie an. <<set m7.sheet>> | Fit the coil into the left engine, please. Flap open, coil in, flap shut. Then we start her up.
 
 == m7.juna.fit
-juna: Linker Motor. Links von ihr aus, nicht von dir aus. | Left engine. Her left, not yours.
+juna: Die Spule kommt in den linken Motor. Links in Flugrichtung! | The coil goes in the left engine. Left as she flies!
 
 == m7.kesh
 [m7.kesh] -> again
-~: Kesh hat eine Flosse, eine Brille und einen Schal und benutzt alle drei gleichzeitig, um gut auszusehen. | Kesh has a fin, a pair of goggles and a scarf, and is using all three at once to look good.
-kesh: Ich flieg an deinem linken Flügel. Rechts seh ich nicht so gut. | I'll be on your left wing. I don't see so well on the right.
+~: Kesh trägt Fliegerbrille und Schal und lehnt sehr lässig an einer Kiste. | Kesh is wearing flying goggles and a scarf, and leaning very casually against a crate.
+kesh: Ich fliege links neben dir. Rechts sehe ich nicht mehr so gut. | I'll be flying on your left. I can't see so well on the right any more.
 * Seit wann? | Since when?
 * Womit fliegst du? | What are you flying? -> ship
-kesh: Seit rechts ein Pfosten war. | Since there was a post on the right.
+kesh: Seit ich mit rechts gegen einen Mast geflogen bin. | Since I flew into a mast on that side.
 -> END
 @ship
-kesh: Mit ihrer Schwester. Rot. Damit man mich findet, falls. <<set m7.kesh>> | Her sister ship. Red. So they can find me, if.
+kesh: Mit meinem Renngleiter. Der ist rot. Falls ich abstürze, findet man mich leichter. <<set m7.kesh>> | My racer. She's red. That way they'll find me more easily if I crash.
 -> END
 @again
-kesh: Linker Flügel. Ich wink dann. | Left wing. I'll give you a wave.
+kesh: Ich bin links neben dir. Schau einfach rüber, dann winke ich. | I'll be on your left. Just look over and I'll wave.
 
 == m7.rorrak
-~: Rorrak hat beide Tanks gefüllt. Er zeigt auf dich, auf den Himmel und auf den Boden. Genau in dieser Reihenfolge. | Rorrak has filled both tanks. He points at you, at the sky and at the ground. In precisely that order. <<does rorrak point@you*0.9, point@up*0.9, point@down>>
+~: Rorrak hat beide Tanks gefüllt. Jetzt zeigt er auf dich, dann nach oben und dann wieder auf den Boden: Du sollst heil zurückkommen. | Rorrak has filled both tanks. Now he points at you, then up, then back at the ground: he wants you back in one piece. <<does rorrak point@you*0.9, point@up*0.9, point@down>>
 * Ich versuch's. | I'll try.
-* Und wenn der Boden zuerst kommt? | And if the ground comes first? -> first
-~: Er hebt einen Finger. Versuchen steht nicht auf seiner Liste. | He raises one finger. Trying isn't on his list. <<does rorrak fingerup>>
+* Und wenn es schiefgeht? | And if it goes wrong? -> first
+~: Er schüttelt den Kopf und hebt einen Finger. Versuchen reicht ihm nicht. | He shakes his head and raises one finger. Trying isn't good enough for him. <<does rorrak fingerup>>
 -> END
 @first
-~: Er überlegt. Dann klopft er auf den Rumpf, einmal, wie auf die Schulter von jemandem, dem man Geld geliehen hat. | He thinks about it. Then he pats the hull, once, like the shoulder of somebody who owes him money. <<does rorrak think*1.8, pat>>
+~: Er überlegt. Dann klopft er auf den Rumpf der „Sturmvogel“. Er hat sie mitgebaut, und er vertraut ihr. | He thinks about it. Then he pats the hull of the "Petrel". He helped build her, and he trusts her. <<does rorrak think*1.8, pat>>
 
 # --- Two engines.
 
-$m7.tune.0 = Oh nein. Oh nein, nein, nein. Hört ihr das? Die mögen sich nicht! | Oh no. Oh no, no, no. Can you hear that? They don't like each other!
-$m7.tune.1 = Wenn die nicht denselben Ton singen, rüttelt sie sich auseinander. Dreh an den Ventilen! | If they don't sing the same note she'll shake herself to bits. Turn the valves!
-$m7.tune.2 = Und welcher Ton ist es? Keine Ahnung! Das hat er mir nie gesagt! | And which note is it? No idea! He never told me!
-$m7.tune.high = Zu hoch! | Too high!
-$m7.tune.low = Tiefer als mein Onkel. | Lower than my uncle.
-$m7.tune.near = Fast. Fast! | Nearly. Nearly!
-$m7.tune.whistle = Juna pfeift, ohne es zu merken. Eine kleine Melodie. Der letzte Ton ist schief. Er ist immer schief. | Juna's whistling without noticing. A little tune. The last note's off. It's always off.
-$m7.tune.stop = Rorrak hebt die Hand. Noch mal, heißt das. Den letzten Ton. | Rorrak raises his hand. Again, that means. The last note.
-$m7.tune.one = Der linke hat ihn. | The left one's got it.
-$m7.tune.other = Der rechte hat ihn. | The right one's got it.
-$m7.tune.hint = Hör auf Junas letzten Ton | Listen for Juna's last note
+$m7.tune.0 = Oh nein, hört ihr das? Die Motoren laufen nicht gleich! | Oh no, can you hear that? The engines aren't running together!
+$m7.tune.1 = Beide müssen denselben Ton machen, sonst schüttelt sie sich auseinander. Dreh an den Ventilen, links und rechts! | They have to make the same note or she'll shake herself to pieces. Turn the valves, left and right!
+$m7.tune.2 = Welcher Ton der richtige ist, weiß ich auch nicht! Das hat mir mein Vater nie gesagt! | I don't know which note is the right one! My father never told me!
+$m7.tune.high = Der ist noch zu hoch! | That one's still too high!
+$m7.tune.low = Der ist noch zu tief! | That one's still too low!
+$m7.tune.near = Fast! Noch ein kleines Stück! | Nearly! Just a little more!
+$m7.tune.steam = Je weniger Dampf aus dem Ventil kommt, desto besser stimmt es! | The less steam comes out of the valve, the closer you are!
+$m7.tune.whistle = Juna pfeift vor sich hin, immer dieselbe Melodie. Der letzte Ton klingt jedes Mal ein wenig falsch. | Juna is whistling to herself, always the same tune. The last note sounds slightly off every time.
+$m7.tune.stop = Rorrak horcht auf und zeigt auf Juna. Ihr letzter Ton ist genau der, den die Motoren brauchen! | Rorrak pricks up his ears and points at Juna. Her last note is exactly the one the engines need!
+$m7.tune.one = Der linke Motor stimmt! | The left engine's right!
+$m7.tune.other = Der rechte Motor stimmt! | The right engine's right!
+$m7.tune.hint = Dreh beide Ventile, bis die Motoren wie Junas letzter Ton klingen | Turn both valves until the engines sound like Juna's last note
 
 == m7.whistle
-~: Beide Motoren singen einen einzigen Ton. Die ganze Höhle singt mit. | Both engines are singing one single note. The whole cave is singing along.
-~: Juna steht da, als hätte jemand ihren Namen gerufen. | Juna stands there as if somebody had called her name. <<does juna still>>
-juna: Das hat er immer gepfiffen. Beim Schweißen. Und am Ende immer derselbe falsche Ton. | That's what he always whistled. While he was welding. And always the same wrong note at the end.
-juna: Ich hab ihn damit aufgezogen, bis ich zwölf war. | I teased him about it till I was twelve.
-* Er war nicht falsch. | It wasn't wrong.
+~: Beide Motoren laufen jetzt auf demselben Ton. Das Rütteln hört auf. | Both engines are running on the same note now. The shaking stops.
+~: Juna steht da und rührt sich nicht. | Juna stands there without moving. <<does juna still>>
+juna: Das ist das Lied von meinem Vater. Er hat es immer beim Arbeiten gepfiffen. Und der letzte Ton war immer falsch. | That's my father's tune. He always whistled it while he worked. And the last note was always wrong.
+juna: Ich habe ihn jahrelang damit aufgezogen. | I teased him about it for years.
+* Der Ton war gar nicht falsch. | The note wasn't wrong at all.
 * (Nichts sagen.) | (Say nothing.) -> quiet
-juna: Nein. | No.
+juna: Nein. War er nicht. | No. It wasn't.
 @quiet
-juna: Er hat gar nicht gepfiffen. Er hat gestimmt. | He wasn't whistling. He was tuning.
-~: Kesh putzt sehr gründlich seine Brille. Rorrak hat etwas im Auge, in beiden. <<act rorrak think; does kesh wipe:goggles>> | Kesh is polishing his goggles very thoroughly. Rorrak has something in his eye, in both of them.
-~: Juna macht eine Pfeife von ihrem Hals los. Messing, verbeult, an einer Schnur. <<hold juna pipe>> | Juna takes a whistle from round her neck. Brass, dented, on a string.
-juna: Die hängt vorn im Ruderhaus. Wenn du im Nebel sitzt und keiner hört dich: pfeifen. Dann kommt wer. | That hangs in the front of the wheelhouse. If you're stuck in the fog and nobody can hear you: whistle. Then somebody comes.
-juna: Die bringst du wieder. Und das Boot. Und dich, wenn's geht. Das ist mein Weg hier weg, klar? <<hold juna; set m7.pipe>> | You're bringing that back. And the boat. And you, if possible. That's my way off this rock, all right?
-* Klar. | All right.
-* In der Reihenfolge? | In that order? -> order
-~: Sie nickt sehr oft hintereinander. | She nods a great many times in a row. <<does juna nod>>
+juna: Er hat damit die Motoren gestimmt. Und ich habe das nie verstanden. | He was using it to tune the engines. And I never understood.
+~: Kesh putzt sehr gründlich seine Brille. Rorrak wischt sich über die Augen. <<act rorrak think; does kesh wipe:goggles>> | Kesh is polishing his goggles very thoroughly. Rorrak wipes his eyes.
+~: Juna nimmt eine alte Messingpfeife ab, die sie an einer Schnur um den Hals trägt. <<hold juna pipe>> | Juna takes off an old brass whistle that she wears on a string round her neck.
+juna: Die gehört ins Cockpit. Wenn du im Nebel feststeckst und der Funk nicht geht, dann pfeif. Jemand hört dich bestimmt. | This belongs in the cockpit. If you're stuck in the fog and the radio's dead, whistle. Somebody will hear you.
+juna: Die Pfeife will ich wiederhaben. Das Schiff auch. Und dich, bitte. Klar? <<hold juna; set m7.pipe>> | I want that whistle back. And the ship. And you, please. Got it?
+* Klar. | Got it.
+* In dieser Reihenfolge? | In that order? -> order
+~: Sie nickt ein paarmal zu oft. | She nods a few times too many. <<does juna nod>>
 -> END
 @order
-juna: In der Reihenfolge. | In that order.
-~: Es ist gelogen, und sie kann überhaupt nicht lügen. | It's a lie, and she's no good at all at lying. <<does juna look@aside>>
+juna: Ja, genau in dieser Reihenfolge. | Yes, in exactly that order.
+~: Das ist gelogen, und lügen kann Juna überhaupt nicht. | It's a lie, and Juna is a hopeless liar. <<does juna look@aside>>
 
 == m7.juna.board
-juna: Nicht verabschieden. Das bringt Unglück. Einfach einsteigen. | No goodbyes. It's bad luck. Just get in.
+juna: Steig einfach ein und verabschiede dich nicht. Das bringt Unglück. | Just climb in, and don't say goodbye. It's bad luck.
 
 # --- Out.
 
-$m7.cave.1 = Immer an den Lampen lang! Er hat sie selbst aufgehängt! | Just follow the lamps! He hung them himself!
-$m7.cave.2 = Nicht so ... doch! Schneller! Nein! ... Ich guck nicht hin! | Not so ... yes! Faster! No! ... I'm not looking!
-$m7.cave.3 = Da vorn wird's hell. Bis gleich, Himmel. | It's getting light up ahead. See you in a minute, sky.
-$m7.cave.again = Das war die Wand. Die ist da schon immer. | That was the wall. It's always been there.
-$m7.off.1 = SIE FLIEGT! Rorrak, sie ... sie fliegt! | SHE'S FLYING! Rorrak, she's ... she's flying!
+$m7.cave.1 = Folge immer den Lampen! Die hat mein Vater aufgehängt! | Just follow the lamps! My father put them up!
+$m7.cave.2 = Nicht so schnell ... doch, schneller! Nein! Ach, ich kann gar nicht hinsehen! | Not so fast ... no, faster! No! Oh, I can't look!
+$m7.cave.3 = Da vorn ist der Ausgang. Ich warte draußen auf dich. | That's the way out up ahead. I'll be waiting for you outside.
+$m7.cave.again = Das war die Wand. Noch einmal von vorn. | That was the wall. Once more from the beginning.
+$m7.off.1 = Sie fliegt! Rorrak, sie fliegt wirklich! | She's flying! Rorrak, she's really flying!
 $m7.off.2 = Guten Morgen, Osmara. | Good morning, Osmara.
-$m7.off.3 = Die „Geduld“ hat keine mehr. Wo bleibt ihr? | The "Patience" is running out of it. Where are you two?
-$m7.off.4 = Hundertsechsundzwanzig raus. Und zwei. Ich warte mit dem Zuklappen. | A hundred and twenty-six out. And two. I'll wait before I close the book.
+$m7.off.3 = Hier „Geduld“. Die Boote sind voll. Wo bleibt ihr? | "Patience" here. The boats are full. Where are you two?
+$m7.off.4 = Hundertsechsundzwanzig Leute sind raus. Bitte bringt sie heil durch den Zaun. | A hundred and twenty-six people are out. Please get them through that fence in one piece.

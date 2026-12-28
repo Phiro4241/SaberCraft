@@ -2051,7 +2051,8 @@ public final class VoyageSession {
 			Quest.Stage stage = quest.get(entry.getValue());
 
 			if (stage != null && !stage.silent) {
-				q.putString("goal", stage.words == null ? stage.text() : stage.text() + "." + stage.words.apply(this));
+				String more = stage.words == null ? null : stage.words.apply(this);
+				q.putString("goal", more == null ? stage.text() : stage.text() + "." + more);
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
 					if (stage.shown.containsKey(id) && !stage.shown.get(id).test(this)) {
