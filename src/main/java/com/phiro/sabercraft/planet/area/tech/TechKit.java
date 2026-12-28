@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -47,6 +48,8 @@ public final class TechKit {
 
 	/** How far from the wanted place something may stand. */
 	private static final double REACH = 1.6;
+	/** The overlays of the projectors' other pictures begin like this. */
+	private static final String TURNED = "tech.holo.";
 
 	final Canvas c;
 	/** Added to every number: nothing, or {@link TechProps#DARK}. */
@@ -320,7 +323,8 @@ public final class TechKit {
 				String n = Integer.toString(variant % 1000);
 				double size = 0.9 + 0.5 * (variant / 10000 % 100);
 				int signs = n.equals("910") || n.equals("911") ? 1 : n.length();
-				return new double[] {-signs * size * 0.4, 0.0, -0.5, signs * size * 0.4, size, -0.49};
+				// (It is only paint, but over other things it does not go.)
+				return new double[] {-signs * size * 0.4, 0.0, -0.5, signs * size * 0.4, size, -0.44};
 			}
 			default -> {
 			}
@@ -528,7 +532,17 @@ public final class TechKit {
 
 	/** The overlay in which the n-th other picture (from 1) stands over the projector at that place of the map. */
 	public static String turned(double x, double z, int n) {
-		return "tech.holo." + (int) Math.floor(x) + "." + (int) Math.floor(z) + "." + n;
+		return TURNED + (int) Math.floor(x) + "." + (int) Math.floor(z) + "." + n;
+	}
+
+	/** Where on the map (without its height) the projector of such an overlay stands; null: it is another kind of overlay. */
+	public static @Nullable BlockPos turnedAt(String overlay) {
+		if (!overlay.startsWith(TURNED)) {
+			return null;
+		}
+
+		String[] words = overlay.substring(TURNED.length()).split("\\.");
+		return new BlockPos(Integer.parseInt(words[0]), 0, Integer.parseInt(words[1]));
 	}
 
 	/** Other pictures the projector put there last (or the stand with a picture) can be turned to, one after the other (see {@code voyage.Devices}). */

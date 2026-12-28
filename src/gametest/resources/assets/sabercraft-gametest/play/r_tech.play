@@ -7,11 +7,11 @@ lang de
 hour 10
 at 313 80 229.1 90 0
 wait 60
-# The table of routes before the ramp: three pictures and back to the first.
-route 309.2 80 229.4 12
-look at 307.7 80.9 229.7
+# The table of routes beside the ramp: three pictures and back to the first.
+route 310.4 80 225.4 12
+look at 308.8 80.9 224.9
 wait 12
-aims dev.turn.307.229
+aims dev.turn.308.224
 click
 wait 24
 shot tech_1_chart
@@ -24,13 +24,14 @@ shot tech_3_routes
 # Up the steps from their front, out through the gate, over the square.
 route 310.2 80 232.6 12
 route 291 87 238.5 40
-route 285.6 87 236 12
-look at 283.8 87.9 236
+route 287 87 234.4 12
+look at 286.9 87.9 232.3
 wait 12
-aims dev.turn.283.236
+aims dev.turn.286.232
 click
 wait 30
 shot tech_4_news
+route 285.6 87 236.6 12
 look at 285.8 88.8 234.8
 wait 12
 aims dev.guide.285.234

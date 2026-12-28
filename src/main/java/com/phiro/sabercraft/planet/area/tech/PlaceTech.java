@@ -59,16 +59,10 @@ public final class PlaceTech {
 		kit.dark("mist.burnt");
 	}
 
-	/** The customs fort: a warning before its gate, little else. */
-	public static void fort(Canvas c) {
-		TechKit kit = new TechKit(c, 3405);
-		kit.projector(374.4, 106, 108.6, 90.0F, TechProps.WARNING);
-	}
-
 	/** Station Dusk: a chart in its lobby. */
 	public static void dusk(Canvas c) {
 		TechKit kit = new TechKit(c, 3406);
-		kit.projector(664.4, 140, 101.4, 0.0F, TechProps.GLOBE, TechProps.SHIP);
+		kit.projector(670.8, 140, 101.6, 0.0F, TechProps.GLOBE, TechProps.SHIP);
 	}
 
 	/** The gauge station: what it measures is seen. */

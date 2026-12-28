@@ -32,12 +32,11 @@ public final class TownTech {
 
 	/** The dry dock: what one sees first when one comes down the ship's ramp. */
 	private static void dock(TechKit kit) {
-		// The table of routes, straight before the ramp; other pictures can be asked for, see voyage.Devices.
-		kit.projector(307.4, 80, 229.4, -90.0F, TechProps.ROUTES, TechProps.CHART, TechProps.SHIP);
-		// Cargo and power on the west side.
-		kit.stand("loading_arm", 309.7, 80, 213.5, 0.0F, 1);
+		// The table of routes, seen from the ramp; other pictures can be asked for, see voyage.Devices. (Nothing of all this may stand where the story has somebody or a
+		// camera: the preview's --views says so.)
+		kit.projector(308.2, 80, 224.9, -90.0F, TechProps.ROUTES, TechProps.CHART, TechProps.SHIP);
+		// Power on the west side.
 		kit.against("cell_rack", 306, 80, 211, EAST, 1);
-		kit.stand("crate_lit", 309.9, 80, 215.7, 8.0F, 7);
 		// Under the first arch somebody has a sled open.
 		kit.stand("sled_open", 311.0, 80, 208.4, 0.0F, 1);
 		kit.stand("tool_trolley", 308.8, 80, 207.4, 70.0F, 1);
@@ -45,6 +44,8 @@ public final class TownTech {
 		kit.against("terminal", 329, 80, 239, NORTH, 3 + 12);
 		kit.against("transformer", 321, 80, 239, NORTH, 1);
 		kit.stand("crate_lit", 340.9, 80, 234.4, 96.0F, 3);
+		kit.stand("loading_arm", 324.6, 80, 235.4, 0.0F, 1);
+		kit.stand("crate_lit", 320.2, 80, 236.4, 8.0F, 7);
 		kit.stand("tool_trolley", 317.4, 80, 236.6, 160.0F, 0);
 		// The stairs up to the gate.
 		kit.stand("ground_stripes", 308.3, 80, 237.5, 90.0F, 2);
@@ -59,7 +60,7 @@ public final class TownTech {
 	/** Behind the gate and on the square before the bell tower. */
 	private static void square(TechKit kit) {
 		kit.stand("guide_post", 286.4, 87, 234.6, 0.0F, 0);
-		kit.projector(282.6, 87, 236.0, -90.0F, TechProps.NEWS, TechProps.GLOBE);
+		kit.projector(287.1, 87, 232.2, 0.0F, TechProps.NEWS, TechProps.GLOBE);
 		kit.against("condenser", 262, 87, 242, EAST, 1);
 	}
 
@@ -86,8 +87,8 @@ public final class TownTech {
 		kit.stand("charger", 320.4, 86, 284.6, 0.0F, 1);
 		kit.stand("tool_trolley", 325.4, 86, 298.4, 200.0F, 2);
 
-		for (int x = 330; x <= 340; x += 5) {
-			kit.stand("post_light", x, 86, 262.4, 0.0F, 0);
-		}
+		kit.stand("post_light", 330.0, 86, 262.4, 0.0F, 0);
+		// (Before the lamp's square people stand and films look: no third one there.)
+		kit.stand("post_light", 335.0, 86, 262.6, 0.0F, 0);
 	}
 }

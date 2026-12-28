@@ -294,6 +294,7 @@ public final class PlanetPreview {
 					PlanetPlan.run(at[0], at[1], at[2], at[3], at[4]);
 				}
 				case "--sizes" -> code = PropRoom.sizes(args[++i]);
+				case "--views" -> code = TechRoom.views(args[++i]);
 				case "--clash" -> {
 					String out = args[++i];
 					code = PropRoom.clash(out, i + 4 < args.length && !args[i + 1].startsWith("--") ? new String[] {args[++i], args[++i], args[++i], args[++i]} : new String[0]);
