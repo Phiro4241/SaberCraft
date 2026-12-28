@@ -1,0 +1,13 @@
+# What a story shows and hides far from the player is as it should be when they come back:
+# a chunk may stay in memory all the while without being in the world.
+enter m9.cage c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40; skip; wait 60
+stands
+# Far away, and at once another beginning: the cage is hidden while nobody is near it.
+at 330 ~ 250 0; wait 30
+enter m9.gate c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+wait 40
+at 668 140 58 0; wait 60
+stands
+at 330 ~ 250 0; wait 60
+stands

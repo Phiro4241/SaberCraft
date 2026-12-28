@@ -70,7 +70,7 @@ nilo: Bitte sprich sie nicht noch mal darauf an. | Please don't bring it up with
 == m2.ask.tarn
 [m2.ask.tarn] -> again
 ~: Ein Mann in einem sehr sauberen Mantel sitzt am Brunnen und liest ein amtliches Schreiben. | A man in a very clean coat is sitting at the well, reading an official paper. <<does tarn read:paper>>
-tarn: Guten Tag. Tarn Velis, ich bin der Sprecher dieser Stadt. Kann ich Ihnen helfen? | Good day. Tarn Velis, I'm the speaker of this town. Can I help you?
+tarn: Guten Tag. Tarn Velis, ich bin hier der Gouverneur. Kann ich Ihnen helfen? | Good day. Tarn Velis, I'm the governor here. Can I help you?
 * Es geht um ein altes Lied. | It's about an old song.
 * Was lesen Sie da? | What are you reading? -> paper
 @song

@@ -151,7 +151,7 @@ public final class HudArt {
 	}
 
 	/** Something found, met, done: a small plate from the left edge. */
-	public static void toast(Ink ink, String icon, String kind, String words, float in, float time) {
+	public static void toast(Ink ink, String icon, String kind, String words, float foot, float low, float in, float time) {
 		List<String> rows = ink.split(words, Math.min(190.0F, ink.width * 0.42F), Ink.TEXT);
 		float w = ink.width(kind, Ink.TEXT);
 
@@ -161,6 +161,12 @@ public final class HudArt {
 
 		float h = 20.0F + rows.size() * 10.0F;
 		float y = Math.round(ink.height / 3.0F);
+
+		// (In a small window what is said low in the picture may reach up to here: above it then, below the radio.)
+		if (low > 0.0F && y + h + 4.0F > low) {
+			y = Math.max(foot + 2.0F, low - h - 6.0F);
+		}
+
 		taken(0.0F, y - 2.0F, 34.0F + w, y + h + 2.0F);
 		float slow = 1.0F - (1.0F - in) * (1.0F - in);
 		ink.push().move((slow - 1.0F) * 34.0F, 0.0F).pale(in);

@@ -3,11 +3,9 @@ package com.phiro.sabercraft.planet;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Queue;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
@@ -44,13 +42,15 @@ public final class OsmaraWorld {
 	private static final Map<Integer, Set<String>> SHOWN = new ConcurrentHashMap<>();
 	/** With which overlays a chunk was filled that is not in the world yet: what is shown may change until it is. */
 	private static final Map<Long, Set<String>> FILLED = new ConcurrentHashMap<>();
-	private static final Queue<Late> LATE = new ConcurrentLinkedQueue<>();
+	/**
+	 * With which overlays each chunk in memory stands. One can be there without being in the world for a while (nobody near it),
+	 * and come back into it just as it was: it is not filled anew then.
+	 */
+	private static final Map<Long, Set<String>> STANDS = new ConcurrentHashMap<>();
+	/** Those of them that stand otherwise than is shown by now: put right as soon as they are in the world. */
+	private static final Set<Long> STALE = ConcurrentHashMap.newKeySet();
 	/** Changing cells by hand: no neighbour hears of it, no light source is dropped, clients see it. */
 	public static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
-
-	/** A chunk that came into the world with other overlays than are shown by then. */
-	private record Late(ServerLevel level, ChunkPos pos, Set<String> with) {
-	}
 
 	private static @Nullable Thread builder;
 
@@ -61,20 +61,26 @@ public final class OsmaraWorld {
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> clear());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> clear());
 		ServerChunkEvents.CHUNK_LOAD.register((level, chunk, fresh) -> {
-			Set<String> with = Osmara.is(level) ? FILLED.remove(chunk.getPos().pack()) : null;
+			long key = chunk.getPos().pack();
+			Set<String> with = Osmara.is(level) ? FILLED.remove(key) : null;
 
-			if (with != null && !with.equals(shown(Osmara.index(chunk.getPos().getMinBlockX())))) {
-				LATE.add(new Late(level, chunk.getPos(), with));
+			if (with != null) {
+				STANDS.put(key, with);
+
+				if (!with.equals(shown(Osmara.index(chunk.getPos().getMinBlockX())))) {
+					STALE.add(key);
+				}
+			}
+		});
+		ServerChunkEvents.CHUNK_UNLOAD.register((level, chunk) -> {
+			if (Osmara.is(level)) {
+				STANDS.remove(chunk.getPos().pack());
+				STALE.remove(chunk.getPos().pack());
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			for (Late late = LATE.poll(); late != null; late = LATE.poll()) {
-				int index = Osmara.index(late.pos.getMinBlockX());
-				BlockPos origin = Osmara.origin(index);
-
-				if (late.level.getChunkSource().getChunkNow(late.pos.x(), late.pos.z()) != null) {
-					refresh(late.level, OsmaraMap.get(), origin, late.pos.x() - (origin.getX() >> 4), late.pos.z() - (origin.getZ() >> 4), late.with, shown(index));
-				}
+			if (!STALE.isEmpty() && server.getLevel(Osmara.DIMENSION) instanceof ServerLevel level) {
+				STALE.removeIf(key -> refresh(level, ChunkPos.unpack(key)));
 			}
 		});
 	}
@@ -82,7 +88,8 @@ public final class OsmaraWorld {
 	private static void clear() {
 		SHOWN.clear();
 		FILLED.clear();
-		LATE.clear();
+		STANDS.clear();
+		STALE.clear();
 	}
 
 	/** Builds the map in the background (when a story on it may soon begin). Asked for twice, it is still built once. */
@@ -191,16 +198,33 @@ public final class OsmaraWorld {
 		BlockPos origin = Osmara.origin(index);
 
 		for (long key : chunks) {
-			int cx = (int) (key >> 32);
-			int cz = (int) key;
+			ChunkPos pos = new ChunkPos((origin.getX() >> 4) + (int) (key >> 32), (origin.getZ() >> 4) + (int) key);
 
-			if (level.getChunkSource().getChunkNow((origin.getX() >> 4) + cx, (origin.getZ() >> 4) + cz) != null) {
-				refresh(level, map, origin, cx, cz, before, wanted);
+			if (!refresh(level, pos)) {
+				STALE.add(pos.pack());
 			}
 		}
 	}
 
-	private static void refresh(ServerLevel level, OsmaraMap map, BlockPos origin, int cx, int cz, Set<String> before, Set<String> wanted) {
+	/** Makes a chunk stand as is shown now. False: it is in memory, but not in the world just now. */
+	private static boolean refresh(ServerLevel level, ChunkPos pos) {
+		Set<String> before = STANDS.get(pos.pack());
+
+		if (before == null) {
+			return true;
+		}
+
+		if (level.getChunkSource().getChunkNow(pos.x(), pos.z()) == null) {
+			return false;
+		}
+
+		OsmaraMap map = OsmaraMap.get();
+		int index = Osmara.index(pos.getMinBlockX());
+		BlockPos origin = Osmara.origin(index);
+		Set<String> wanted = shown(index);
+		int cx = pos.x() - (origin.getX() >> 4);
+		int cz = pos.z() - (origin.getZ() >> 4);
+		STANDS.put(pos.pack(), wanted);
 		Map<Long, BlockState> cells = new java.util.HashMap<>();
 
 		// Every cell that differed goes back to the land, then what is shown now goes over it.
@@ -221,6 +245,8 @@ public final class OsmaraWorld {
 				level.setBlock(at, cell.getValue(), QUIET);
 			}
 		}
+
+		return true;
 	}
 
 	/** Whether a click opens or shuts it: doors, gates and the hatches one goes down through ({@link Canvas#hatch}); shutters and shelves are only drawn with such blocks. */

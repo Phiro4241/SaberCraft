@@ -18,7 +18,7 @@ $who.wim = Wim Karp | Wim Karp
 $who.jesk = Gefreiter Jesk | Private Jesk
 $who.brook = Brook | Brook
 $who.till = Till | Till
-$who.pell = Pell | Pell
+$who.pell = Tobb | Tobb
 
 == m4.wim
 wim: Ist es schon Morgen? | Is it morning already?
@@ -91,7 +91,7 @@ pell: Danke. | Thanks.
 pell: Es zieht immer noch. | There's still a draught.
 -> ask
 @salt
-~: Pell legt entsetzt den Löffel hin. | Pell puts down the spoon, horrified. <<does pell putdown:spoon>>
+~: Tobb legt entsetzt den Löffel hin. | Tobb puts down the spoon, horrified. <<does pell putdown:spoon>>
 pell: Versalzen? Was sind das nur für Menschen! | Ruined? What kind of people are they!
 -> free
 @outside

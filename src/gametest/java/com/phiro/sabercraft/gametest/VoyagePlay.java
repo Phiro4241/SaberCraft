@@ -124,6 +124,7 @@ import com.phiro.sabercraft.voyage.Where;
  * small on                             a small window (pictures stay as large): more ticks a second
  * back x y z yaw                       where the bot goes on in "win" after a defeat (up a climb it does not find itself)
  * snap strike.slam windup.throw         the bot takes a picture of these the next time it sees them
+ * stands [5]                           fails unless all blocks so many chunks round the player are as the map and what the story shows have them
  * </pre>
  */
 public final class VoyagePlay {
@@ -145,6 +146,49 @@ public final class VoyagePlay {
 	public VoyagePlay(ClientGameTestContext context, TestServerContext host) {
 		this.context = context;
 		this.host = host;
+	}
+
+	/** Where the planet round the player is not as the map with what the story shows on it (but doors, which open and shut). */
+	private List<String> stands(int far) {
+		return this.compute(s -> {
+			List<String> found = new ArrayList<>();
+			net.minecraft.server.level.ServerLevel level = s.level(Where.PLANET);
+			net.minecraft.world.level.ChunkPos me = s.player().chunkPosition();
+
+			if (!s.on(Where.PLANET)) {
+				return found;
+			}
+
+			int index = com.phiro.sabercraft.planet.Osmara.index(s.player().getBlockX());
+			net.minecraft.core.BlockPos origin = com.phiro.sabercraft.planet.Osmara.origin(index);
+
+			for (int cx = me.x() - far; cx <= me.x() + far; cx++) {
+				for (int cz = me.z() - far; cz <= me.z() + far; cz++) {
+					net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+
+					if (chunk == null) {
+						continue;
+					}
+
+					java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> wanted = new java.util.HashMap<>();
+					OsmaraMap.get().chunk(cx - (origin.getX() >> 4), cz - (origin.getZ() >> 4), com.phiro.sabercraft.planet.OsmaraWorld.shown(index), (x, y, z, state) -> wanted.put(new net.minecraft.core.BlockPos(x, y, z), state));
+
+					for (int y = 0; y < com.phiro.sabercraft.planet.Osmara.HEIGHT; y++) {
+						for (int i = 0; i < 256; i++) {
+							net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos((cx << 4) - origin.getX() + (i & 15), y, (cz << 4) - origin.getZ() + (i >> 4));
+							net.minecraft.world.level.block.state.BlockState is = chunk.getBlockState(at.offset(origin));
+							net.minecraft.world.level.block.state.BlockState should = wanted.getOrDefault(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+
+							if (is != should && is.getBlock() != should.getBlock()) {
+								found.add(at.toShortString() + " " + is.getBlock() + " for " + should.getBlock());
+							}
+						}
+					}
+				}
+			}
+
+			return found;
+		});
 	}
 
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
@@ -790,6 +834,13 @@ public final class VoyagePlay {
 
 				if (!found.isEmpty()) {
 					throw new AssertionError(found.size() + " things wrong: " + String.join(" ## ", found));
+				}
+			}
+			case "stands" -> {
+				List<String> found = this.stands((int) number(words, 1, 5));
+
+				if (!found.isEmpty()) {
+					throw new AssertionError(found.size() + " blocks are otherwise than shown: " + String.join("; ", found.subList(0, Math.min(8, found.size()))));
 				}
 			}
 			case "jumps" -> {

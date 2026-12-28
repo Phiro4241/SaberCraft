@@ -345,7 +345,7 @@ final class Samples {
 			switch (this.how) {
 				case "title" -> {
 					HudArt.title(this.ink, "Der Leuchtturm", "Ein Licht, das niemand mehr anzündet.", in, this.time);
-					HudArt.toast(this.ink, "chart", "Entdeckt", "Der alte Kai", in, this.time);
+					HudArt.toast(this.ink, "chart", "Entdeckt", "Der alte Kai", 0.0F, 0.0F, in, this.time);
 				}
 				case "long" -> HudArt.title(this.ink, "Zwischen den Lampen der Nacht und dem Meer", "Mission 3. Zwei Leute am Ende der Mole, und keiner von beiden will zuerst reden.", in, this.time);
 				case "voices" -> {
@@ -361,7 +361,7 @@ final class Samples {
 					HudArt.marker(this.ink, this.ink.width * 0.3F, this.ink.height * 0.4F, true, "84 m", 0.85F, this.time);
 					HudArt.marker(this.ink, this.ink.width - 16.0F, this.ink.height * 0.5F, false, "212 m", 0.7F, this.time);
 					HudArt.low(this.ink, "Halte [H], um die Handlampe zu heben. Im Nebel hält sie manches fern.", in, 0.0F);
-					HudArt.toast(this.ink, "done", "Aufgabe erledigt", "Vierzig Fässer, ein Loch und die Frage, wer es gebohrt hat", in, this.time);
+					HudArt.toast(this.ink, "done", "Aufgabe erledigt", "Vierzig Fässer, ein Loch und die Frage, wer es gebohrt hat", 0.0F, 0.0F, in, this.time);
 				}
 			}
 		}

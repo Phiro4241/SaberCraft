@@ -680,7 +680,7 @@ public final class VoyageHud implements HudElement {
 
 		if (title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty()) {
 			Passing toast = toasts.getFirst();
-			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), in(toast, partial, 8.0F), time);
+			HudArt.toast(ink, icon(toast), VoyageClient.text("toast." + toast.kind).getString(), VoyageClient.text(toast.key).getString(), y, lowest, in(toast, partial, 8.0F), time);
 		}
 
 		// (Over what stands low in the picture already.)
