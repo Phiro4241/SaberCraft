@@ -355,7 +355,7 @@ public final class Life {
 	/** Whom a quest, a small event or anything else but their own day has put there, or null. */
 	private @Nullable Actor somebody(VoyageSession s, Place place, String who) {
 		for (Actor actor : s.actors()) {
-			if (actor.key.equals(who) || actor.hidden || actor.walking() || actor.down() || !same(actor.where(), actor.pose == Actor.Pose.STAND, place)) {
+			if (actor.key.equals(who) || actor.hidden || actor.walking() || actor.down() || Day.still(actor.key) || !same(actor.where(), actor.pose == Actor.Pose.STAND, place)) {
 				continue;
 			}
 

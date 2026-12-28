@@ -37,6 +37,12 @@ public record Place(String name, Where where, Kind kind) {
 		KNOWN.clear();
 	}
 
+	/** Just there, for a thing that lies about: no body's room round it. */
+	static @Nullable Place exact(String text) {
+		Place place = raw(text);
+		return place == NONE ? null : place;
+	}
+
 	private static Place read(String text) {
 		return stand(raw(text));
 	}

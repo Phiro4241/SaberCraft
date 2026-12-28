@@ -55,7 +55,7 @@ record Day(String who, Cond when, String homeName, double speed, String look, @N
 	}
 
 	@Nullable Place home() {
-		return Place.of(this.homeName);
+		return this.lies != null ? Place.exact(this.homeName) : Place.of(this.homeName);
 	}
 
 	/** The day that holds for someone now, or null: they are not here. */
@@ -71,8 +71,8 @@ record Day(String who, Cond when, String homeName, double speed, String look, @N
 
 	/** Whether that key belongs to a thing that lies about, or to somebody who is carried along: nobody with a day of their own. */
 	static boolean still(String who) {
-		Day day = all().get(who).getFirst();
-		return day.lies != null || day.on != null;
+		List<Day> days = all().getOrDefault(who, List.of());
+		return !days.isEmpty() && (days.getFirst().lies != null || days.getFirst().on != null);
 	}
 
 	/** What one does at this hour. */
