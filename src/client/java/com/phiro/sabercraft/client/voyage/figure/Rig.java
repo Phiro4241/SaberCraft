@@ -304,6 +304,33 @@ final class Rig {
 	}
 
 	/** An arm; the left one is drawn by {@code both} to the second grip of what the right one holds. */
+	/** Moves the point kept in {@code t} out of a (rounded) box fastened to a bone, straight away from its middle. */
+	private void round(int bone, float w, float y0, float y1, float d) {
+		float[] m = this.m;
+		float[] t = this.t;
+		int o = bone * N;
+		float dx = t[0] - m[o + 9];
+		float dy = t[1] - m[o + 10];
+		float dz = t[2] - m[o + 11];
+		float middle = (y0 + y1) * 0.5F;
+		float half = (y1 - y0) * 0.5F;
+		float x = (m[o] * dx + m[o + 1] * dy + m[o + 2] * dz) / w;
+		float y = (m[o + 3] * dx + m[o + 4] * dy + m[o + 5] * dz - middle) / half;
+		float z = (m[o + 6] * dx + m[o + 7] * dy + m[o + 8] * dz) / d;
+		float in = (float) Math.pow(x * x * x * x * x * x + y * y * y * y * y * y + z * z * z * z * z * z, 1.0 / 6.0);
+
+		if (in >= 1.0F || in < 0.2F) {
+			return;
+		}
+
+		x *= w / in;
+		y = y * half / in + middle;
+		z *= d / in;
+		t[0] = m[o] * x + m[o + 3] * y + m[o + 6] * z + m[o + 9];
+		t[1] = m[o + 1] * x + m[o + 4] * y + m[o + 7] * z + m[o + 10];
+		t[2] = m[o + 2] * x + m[o + 5] * y + m[o + 8] * z + m[o + 11];
+	}
+
 	private void arm(float[] v, Build b, int side, float both) {
 		float[] m = this.m;
 		int h = Stance.hand(side);
@@ -368,6 +395,20 @@ final class Rig {
 			px += both * (m[o] * this.gripX + m[o + 3] * this.gripY + m[o + 6] * this.gripZ + m[o + 9] - px);
 			py += both * (m[o + 1] * this.gripX + m[o + 4] * this.gripY + m[o + 7] * this.gripZ + m[o + 10] - py);
 			pz += both * (m[o + 2] * this.gripX + m[o + 5] * this.gripY + m[o + 8] * this.gripZ + m[o + 11] - pz);
+		}
+
+		if (both < 0.5F) {
+			// (Whatever a hand is on its way to: it goes round the trunk and the head, not through them.)
+			float half = v[h + Stance.OPEN] > 0.5F ? b.handW * 0.72F : b.handW;
+			float[] t = this.t;
+			t[0] = px;
+			t[1] = py;
+			t[2] = pz;
+			this.round(CHEST, b.chestW + half * 0.6F, -b.torso * 0.42F, b.torso * 0.5F, b.chestD + half * 0.6F);
+			this.round(HEAD, b.headW + half, -half, b.headH + half, b.headD + half);
+			px = t[0];
+			py = t[1];
+			pz = t[2];
 		}
 
 		// The elbow's side, turned with the chest.

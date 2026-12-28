@@ -252,7 +252,7 @@ final class Things {
 		String[][] tools = {{"drink", "mug"}, {"eat", "bread"}, {"read", "book"}, {"write", "pen"}, {"type", ""}, {"tinker", "tool"}, {"repair", "wrench"}, {"weld", "welder"},
 				{"hammer", "hammer"}, {"sweep", "broom"}, {"scrub", "scrubber"}, {"cook", "ladle"}, {"pour", "jug"}, {"serve", "tray"}, {"carry", "crate"}, {"fish", "rod"},
 				{"mend", "needle"}, {"play", "lute"}, {"light", "torch"}, {"lookout", ""}, {"smoke", "pipe"}, {"paint", "brush"}, {"haul", "hawser"}, {"fire", "rifle"}, {"aim", "rifle"},
-				{"reload", "rifle"}, {"throw", "orb"}, {"weigh", "scales"}, {"trade", "coins"}};
+				{"reload", "rifle"}, {"throw", "orb"}, {"weigh", "scales"}, {"trade", "coins"}, {"wipe", "rag"}, {"polish", "rag"}};
 
 		for (String[] tool : tools) {
 			if (!tool[1].isEmpty()) {
@@ -515,7 +515,13 @@ final class Things {
 		ALL.put("lamp", ALL.get("lantern"));
 		ALL.put("blaster", ALL.get("pistol"));
 		ALL.put("box", ALL.get("crate"));
-		ALL.put("bottle", ALL.get("jug"));
+		SmallThings.all((name, hold, carry, make) -> add(name, hold, make).carry(carry));
+
+		for (String name : new String[] {"cat", "chicken"}) {
+			ALL.get(name).at(0.01, 1.06, 0.26);
+		}
+
+		ALL.put("list", ALL.get("paper"));
 		ALL.put("saber", of("saber:6fb8ff"));
 	}
 

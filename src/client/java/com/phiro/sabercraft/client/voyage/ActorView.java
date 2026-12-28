@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Show;
 
 /**
  * Phase 34: an actor as it is drawn in one frame: between the server's last two words of it. Its
@@ -83,7 +84,18 @@ public final class ActorView {
 	}
 
 	public String act() {
-		return this.now.act();
+		String act = this.now.act();
+
+		if (act.startsWith("talk") && Speech.said(this.id)) {
+			return "listen";
+		}
+
+		return act.startsWith(Show.MARK) ? act.substring(Show.MARK.length()) : act;
+	}
+
+	/** Whether that is a gesture made once, from its beginning. */
+	public boolean shows() {
+		return this.now.act().startsWith(Show.MARK);
 	}
 
 	/** How high the face is, as they stand, sit or kneel just now. */

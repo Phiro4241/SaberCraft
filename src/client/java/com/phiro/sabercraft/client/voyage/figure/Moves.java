@@ -42,7 +42,7 @@ public final class Moves {
 
 		Actor.Pose p = m.pose;
 
-		if (p == Actor.Pose.DOWN || p == Actor.Pose.SWIM || p == Actor.Pose.LIE && !m.act.equals("read") && !m.act.equals("talk") && !m.act.equals("cry") && !m.act.equals("point")) {
+		if (p == Actor.Pose.DOWN || p == Actor.Pose.SWIM || p == Actor.Pose.LIE && !m.act.equals("read") && !m.act.startsWith("talk") && !m.act.equals("cry") && !m.act.equals("point")) {
 			stoop(s, m, p == Actor.Pose.SWIM ? 0.3F : 0.0F);
 			return;
 		}
@@ -51,11 +51,11 @@ public final class Moves {
 			Carry.hold(s, m);
 		}
 
-		if (!Fighting.act(s, m)) {
+		if (!(m.show && Shows.act(s, m)) && !Fighting.act(s, m)) {
 			Acts.act(s, m);
 		}
 
-		if (m.addressed && s.v[Stance.LOOK] < 0.9F) {
+		if (m.addressed && !m.show && s.v[Stance.LOOK] < 0.9F) {
 			// (Spoken to at work: the hands go on, the face comes up.)
 			s.v[Stance.LOOK] = 0.9F;
 			s.v[Stance.HEAD_PITCH] *= 0.25F;
@@ -70,6 +70,10 @@ public final class Moves {
 	static Actor.Pose posture(Motion m) {
 		if (m.pose != Actor.Pose.STAND || m.walk > 0.25F) {
 			return m.pose;
+		}
+
+		if (m.show && Shows.crouches(m.act)) {
+			return Actor.Pose.CROUCH;
 		}
 
 		return switch (m.act) {
@@ -113,7 +117,7 @@ public final class Moves {
 
 		if (w > 0.0F) {
 			Gait.go(s, m, w);
-		} else if (m.act.isEmpty() || m.act.equals("idle") || m.act.equals("listen") || m.act.equals("lookout")) {
+		} else if (m.act.isEmpty() || m.act.equals("idle") || m.act.equals("listen") || m.act.equals("lookout") || m.show && Shows.has(m.act)) {
 			rest(s, m);
 		}
 	}
@@ -142,7 +146,8 @@ public final class Moves {
 		int i = Mth.floor(x);
 		float pick = Motion.hash(m.seed + 41, i);
 		int style = m.b.rest >= 0 ? pick < 0.7F ? m.b.rest : 0 : pick < 0.52F ? 0 : pick < 0.65F ? 2 : pick < 0.78F ? 3 : pick < 0.9F ? 4 : 1;
-		style = m.restStyle(style);
+		// (Whoever uses a hand lets the other one go as well.)
+		style = m.restStyle(m.show && Shows.hands(m.act) ? 0 : style);
 
 		switch (style) {
 			case 1 -> behind(s);
@@ -178,7 +183,7 @@ public final class Moves {
 
 	/** Small things hands do by themselves: scratch the neck, look at the nails, stretch the shoulders. */
 	private static void fidget(Stance s, Motion m) {
-		if (m.right != null) {
+		if (m.right != null || m.show || m.addressed) {
 			return;
 		}
 

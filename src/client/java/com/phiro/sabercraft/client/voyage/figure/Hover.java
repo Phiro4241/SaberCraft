@@ -265,7 +265,7 @@ final class Hover {
 		pen.echo = false;
 		boolean awake = h.down < 0.7F;
 		// Its lamps go out when it lies there.
-		pen.groups = 1 | (awake ? 1 << FigureModel.EXTRA_1 : 1 << FigureModel.EXTRA_2) | (a.act().equals("talk") || a.act().startsWith("windup") ? 1 << FigureModel.SPEAKS : 1 << FigureModel.SILENT);
+		pen.groups = 1 | (awake ? 1 << FigureModel.EXTRA_1 : 1 << FigureModel.EXTRA_2) | (a.act().startsWith("talk") || a.act().startsWith("windup") ? 1 << FigureModel.SPEAKS : 1 << FigureModel.SILENT);
 		(ask ? ball : probe).draw(b, pen, detail);
 
 		if (detail > 0) {

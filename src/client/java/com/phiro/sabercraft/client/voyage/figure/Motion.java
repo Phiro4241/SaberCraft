@@ -27,6 +27,8 @@ final class Motion {
 	float poseAge;
 	String act = "";
 	String held = "";
+	/** A gesture while they talk: it begins at its beginning ({@link #age}), not somewhere in its round. */
+	boolean show;
 	Actor.Pose pose = Actor.Pose.STAND;
 	Actor.Pose poseBefore = Actor.Pose.STAND;
 	/** How it goes: blocks a second; 0 standing .. 1 walking; 0 walking .. 1 running; how far through a stride (0..1). */
@@ -53,6 +55,28 @@ final class Motion {
 	/** What the right hand holds (or what goes with the act), and the left. */
 	Things.Thing right;
 	Things.Thing left;
+	/** What they are holding, as they were told (a gesture may bring it into the hand only later), and what a gesture has made of it. */
+	private Things.Thing toldRight;
+	private Things.Thing toldLeft;
+	private int thing;
+	private String swapped = "";
+	/** What was put down before them, and where it lies (the place's own coordinates). */
+	Things.Thing laid;
+	double laidX;
+	double laidY;
+	double laidZ;
+	float laidYaw;
+	int laidSide;
+	/** How far ahead of them the hand comes down on what stands there ({@link #table}). */
+	float tableZ = 0.46F;
+	private float tableR = Float.NaN;
+	private float tableL = Float.NaN;
+	private float tableZR;
+	private float tableZL;
+	private double tableX = Double.NaN;
+	private double tableOn;
+	private float tableYaw;
+	private boolean seated;
 
 	final Stance now = new Stance();
 	private final Stance goal = new Stance();
@@ -174,6 +198,8 @@ final class Motion {
 		float before = this.age;
 		this.age = a.actAge / 20.0F;
 
+		this.show = a.shows();
+
 		if (!act.equals(this.act) || this.age < before - 0.3F) {
 			boolean fight = act.startsWith("strike") || act.equals("fire") || act.equals("block") || act.equals("cast") || act.equals("push");
 			this.flow(fight ? 0.09F : act.startsWith("windup") ? 0.16F : 0.34F);
@@ -192,13 +218,15 @@ final class Motion {
 			}
 
 			this.held = held;
-			this.right = Things.right(held, act);
-			this.left = Things.left(held, act);
+			this.toldRight = Things.right(held, act);
+			this.toldLeft = Things.left(held, act);
 
-			if (this.b.pistol && this.right != null && held.isEmpty() && this.right.is("rifle")) {
-				this.right = Things.of("pistol");
+			if (this.b.pistol && this.toldRight != null && held.isEmpty() && this.toldRight.is("rifle")) {
+				this.toldRight = Things.of("pistol");
 			}
 		}
+
+		this.things();
 
 		if (a.pose != this.pose) {
 			this.poseBefore = this.pose;
@@ -283,6 +311,102 @@ final class Motion {
 		}
 
 		this.rig.solve(shown, this.b);
+	}
+
+	/** What is in the hands now: as told, but for a gesture that takes something up, puts it down or puts it away. */
+	private void things() {
+		int thing = Shows.thing(this);
+		String swapped = Shows.swapped(this);
+		boolean other = this.held.indexOf('+') >= 0;
+		Things.Thing one = other ? this.toldLeft : this.toldRight;
+
+		if (thing != this.thing || !swapped.equals(this.swapped)) {
+			this.flow(0.28F);
+
+			if (thing == Shows.LAID && one != null) {
+				this.lay(one, other ? 1 : -1);
+			}
+		} else if (thing == Shows.LAID && this.laid == null && one != null && this.age < 0.1F) {
+			this.lay(one, other ? 1 : -1);
+		}
+
+		this.thing = thing;
+		this.swapped = swapped;
+		boolean has = thing == Shows.HAND;
+		this.right = !other && !has ? null : this.toldRight;
+		this.left = other && !has ? null : this.toldLeft;
+
+		if (has && !swapped.isEmpty() && one != null && Things.of(swapped) != null) {
+			if (other) {
+				this.left = Things.of(swapped);
+			} else {
+				this.right = Things.of(swapped);
+			}
+		}
+
+		// What lies there is taken up again, or left behind.
+		if (this.laid != null && (has && (this.right == this.laid || this.left == this.laid) || Math.hypot(this.laidX - this.a.x, this.laidZ - this.a.z) > 1.5)) {
+			this.laid = null;
+		}
+	}
+
+	/** Puts it down where the hand comes down on what stands there; without anything there it is in a pocket. */
+	private void lay(Things.Thing one, int side) {
+		float top = this.table(side);
+
+		if (Float.isNaN(top)) {
+			return;
+		}
+
+		float scale = this.a.def.scale();
+		double yaw = this.a.yaw * Mth.DEG_TO_RAD;
+		double x = side * 0.15 * scale;
+		double z = this.tableZ * scale;
+		this.laid = one;
+		this.laidSide = side;
+		this.laidX = this.a.x + Math.cos(yaw) * x - Math.sin(yaw) * z;
+		this.laidZ = this.a.z + Math.sin(yaw) * x + Math.cos(yaw) * z;
+		this.laidY = this.a.y + top * scale;
+		this.laidYaw = this.a.yaw;
+	}
+
+	/** How high the top of what stands before them is, there where that hand comes down (in a stance's own measure), NaN: nothing. */
+	float table(int side) {
+		ActorView a = this.a;
+		boolean sits = this.pose == Actor.Pose.SIT;
+
+		if (this.tableX != a.x + a.z * 31.0 || this.tableOn != a.y || Math.abs(Mth.wrapDegrees(a.yaw - this.tableYaw)) > 6.0F || this.seated != sits) {
+			this.tableX = a.x + a.z * 31.0;
+			this.tableOn = a.y;
+			this.tableYaw = a.yaw;
+			this.seated = sits;
+
+			for (int k = -1; k <= 1; k += 2) {
+				float top = Float.NaN;
+				float ahead = 0.46F;
+
+				for (float z : new float[] {0.36F, 0.44F, 0.52F, 0.6F}) {
+					float found = Figures.table(a, k * 0.15F, z, sits, this.at);
+
+					if (!Float.isNaN(found)) {
+						top = found;
+						ahead = Math.min(0.54F, z + 0.06F);
+						break;
+					}
+				}
+
+				if (k < 0) {
+					this.tableR = top;
+					this.tableZR = ahead;
+				} else {
+					this.tableL = top;
+					this.tableZL = ahead;
+				}
+			}
+		}
+
+		this.tableZ = side < 0 ? this.tableZR : this.tableZL;
+		return side < 0 ? this.tableR : this.tableL;
 	}
 
 	/** The stance last shown (the face, the fingers). */

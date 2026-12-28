@@ -38,7 +38,7 @@ import com.phiro.sabercraft.voyage.Actor;
  * {@code detail=1}, {@code view=30:10:1:0.9} (camera round it, down, how near,
  * at which share of its height), {@code progress=},
  * {@code state=}, {@code enemy=1}, {@code label=...}, {@code wind=14} (a wind-up of so many ticks:
- * its progress runs), {@code hour=23} (the sky behind it), {@code dim=0.3} (how much of the light is left).
+ * its progress runs), {@code table=0.77} (so high something stands before them and all after them), {@code hour=23} (the sky behind it), {@code dim=0.3} (how much of the light is left).
  */
 final class ActorSheet {
 	/** One picture. */
@@ -162,6 +162,7 @@ final class ActorSheet {
 				case "wind" -> wind = Float.parseFloat(value);
 				case "hour" -> hour = Double.parseDouble(value);
 				case "dim" -> dim = Float.parseFloat(value);
+				case "table" -> com.phiro.sabercraft.client.voyage.figure.Figures.testTable = Float.parseFloat(value);
 				case "label" -> label = value.replace('_', ' ');
 				default -> throw new IllegalArgumentException(words[i]);
 			}

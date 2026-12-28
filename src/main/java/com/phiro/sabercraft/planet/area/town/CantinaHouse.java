@@ -155,7 +155,8 @@ final class CantinaHouse {
 		Building.light(c, BAR_X - 2, HALL + 2, BAR_Z, 12);
 		TownKit.mark(c, "cantina.marl", BAR_X + 1.6, HALL, BAR_Z, 130);
 		TownKit.mark(c, "cantina.bar", 296.4, HALL, 278.3, 0);
-		double[][] stools = {{294.6, 278.75, 0}, {297.6, 278.55, 0}, {299.2, 278.7, 0}, {293.0, 280.9, -90}, {295.6, 283.0, 180}, {299.0, 283.05, 180}};
+		// (None before the bow: whoever sat there had its carved head in theirs.)
+		double[][] stools = {{294.6, 278.75, 0}, {297.6, 278.55, 0}, {299.2, 278.7, 0}, {295.6, 283.0, 180}, {299.0, 283.05, 180}};
 
 		for (int i = 0; i < stools.length; i++) {
 			c.prop("stool_bar", stools[i][0], HALL, stools[i][1], (float) stools[i][2], i);

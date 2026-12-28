@@ -23,7 +23,11 @@ final class VoyageTalk {
 	private static final float NECK = 70.0F;
 	private static final float SEAT = 75.0F;
 	/** What nobody lets go of to talk: how they are, not what they are busy with. */
-	private static final Set<String> STAYS = Set.of("cower", "handsup", "handhold", "kneelhurt", "sit_floor", "sleep", "cry", "hug", "pray", "crossed", "hips", "carry", "push", "haul");
+	private static final Set<String> STAYS = Set.of("cower", "handsup", "handhold", "kneelhurt", "sit_floor", "sleep", "cry", "hug", "pray", "carry", "push", "haul");
+	/** How somebody stands (or sits) who listens: they come back to it after every line of their own. */
+	private static final Set<String> STANDS = Set.of("crossed", "hips");
+	/** What a script can say about how somebody speaks, instead of what the line itself tells. */
+	private static final Set<String> MOODS = Set.of("ask", "loud", "low", "sad", "warm", "plain");
 	/** What a script has somebody do along with a line: with the next line it is over. */
 	private static final Set<String> GESTURES = Set.of("laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "beckon", "salute", "stretch", "touch", "knock", "open");
 
@@ -39,6 +43,8 @@ final class VoyageTalk {
 	private final Map<String, String> work = new HashMap<>();
 	/** Who makes a gesture along with the line said now. */
 	private final Set<String> gestures = new HashSet<>();
+	/** How they speak by order of the script. */
+	private final Map<String, String> moods = new HashMap<>();
 	/** Who has turned to the player. */
 	private final Set<String> turned = new HashSet<>();
 	private int at;
@@ -122,7 +128,12 @@ final class VoyageTalk {
 					actor.yaw = Mth.approachDegrees(actor.yaw, (float) actor.memory("talk.seat"), 7.0F);
 				}
 
-				actor.lookAt(this.session.eye(), 14.0F, this.turns(actor));
+				if (actor.show != null && actor.show.looks()) {
+					// (For a moment something else is worth a look.)
+					this.turned.remove(actor.key);
+				} else {
+					actor.lookAt(this.session.eye(), 14.0F, this.turns(actor));
+				}
 			}
 		}
 
@@ -278,12 +289,65 @@ final class VoyageTalk {
 		}
 	}
 
+	/**
+	 * Who that is in the scripts: the actor of that name; or else, where somebody without a name of their own is spoken to (a fisher,
+	 * a guard), the only one who stands there.
+	 */
+	@Nullable Actor who(String name) {
+		Actor actor = this.session.actor(name);
+
+		if (actor != null || name.isEmpty() || this.here.size() != 1 || People.all().containsKey(name)) {
+			return actor;
+		}
+
+		for (Script.Step step : this.talk.steps()) {
+			if (step instanceof Script.Say say && say.speaker().equals(this.here.getFirst())) {
+				return null;
+			}
+		}
+
+		return this.session.actor(this.here.getFirst());
+	}
+
+	/** Told by the script: from now on they speak like that ({@code plain}: as each line tells). */
+	void mood(String who, String mood) {
+		Actor actor = this.who(who);
+
+		if (actor != null && MOODS.contains(mood)) {
+			this.moods.put(actor.key, mood);
+		}
+	}
+
+	/** The act of whoever says that line: a question goes with other hands than a shout. */
+	private String speech(Script.Say say, String key) {
+		String mood = this.moods.getOrDefault(key, "plain");
+		String text = Script.texts(false).getOrDefault(Script.PREFIX + this.talk.id() + "." + say.number(), "");
+		String own = text.endsWith("?") ? "ask" : text.endsWith("!") || text.endsWith("!\"") ? "loud" : text.endsWith("…") || text.endsWith("...") ? "low" : "plain";
+		String is = mood.equals("plain") || mood.equals("warm") && own.equals("ask") ? own : mood;
+		return is.equals("plain") ? "talk" : "talk." + is;
+	}
+
 	private void say(Script.Say say) {
 		this.line = say;
 		this.shown = new ArrayList<>();
 		this.asks = say;
 		this.answers();
+
+		for (Actor actor : this.session.actors()) {
+			if (actor.show != null) {
+				actor.show.rest(actor);
+			}
+		}
+
 		this.session.run(say.commands());
+
+		for (String key : this.people) {
+			Actor actor = this.session.actor(key);
+
+			if (actor != null && actor.show != null) {
+				actor.show.work(this.work.getOrDefault(key, actor.act));
+			}
+		}
 
 		if (this.session.talk != this) {
 			return;
@@ -297,7 +361,7 @@ final class VoyageTalk {
 			}
 		}
 
-		Actor speaker = this.session.actor(say.speaker());
+		Actor speaker = this.who(say.speaker());
 		CompoundTag tag = new CompoundTag();
 		tag.putString("key", this.talk.id() + "." + say.number());
 		tag.putString("speaker", say.speaker());
@@ -336,8 +400,10 @@ final class VoyageTalk {
 			if (GESTURES.contains(actor.act) && !made) {
 				// (Told to by the script for this line.)
 				this.gestures.add(key);
-			} else if (actor.act.isEmpty() || actor.act.equals("talk") || actor.act.equals("listen") || GESTURES.contains(actor.act)) {
-				actor.act(key.equals(say.speaker()) ? "talk" : "listen");
+			} else if (actor.act.isEmpty() || actor.act.startsWith("talk") || actor.act.equals("listen") || STANDS.contains(actor.act) || GESTURES.contains(actor.act)) {
+				boolean speaks = speaker != null && key.equals(speaker.key);
+				String stands = this.work.getOrDefault(key, "");
+				actor.act(speaks ? this.speech(say, key) : STANDS.contains(stands) ? stands : "listen");
 			}
 		}
 
@@ -394,7 +460,11 @@ final class VoyageTalk {
 			Actor actor = this.session.actor(key);
 
 			if (actor != null) {
-				if (actor.act.equals("talk") || actor.act.equals("listen") || this.gestures.contains(key)) {
+				if (actor.show != null) {
+					actor.show.end(this.session, actor);
+				}
+
+				if (actor.act.startsWith("talk") || actor.act.equals("listen") || STANDS.contains(actor.act) && this.work.containsKey(key) || this.gestures.contains(key)) {
 					actor.act("");
 				}
 

@@ -34,7 +34,7 @@ public final class TownProps {
 				-3.5, 0.6, -3, -3, 2.6, 1.1, 3, 0.6, -3, 3.5, 2.6, 1.1, -2.9, 0.6, 1.4, 2.9, 3, 2, -2, -0.2, 2, 2, 2.5, 3.6,
 				-1.5, 0, 3.6, 1.5, 2, 5, -1, 0.1, 5, 1, 1.4, 6.5);
 
-		double[] bar = new double[18 * 6];
+		double[] bar = new double[20 * 6];
 
 		for (int i = 0; i < 18; i++) {
 			// Nine pieces along each side: from the planks to a little inside of the worktop.
@@ -51,6 +51,20 @@ public final class TownProps {
 			bar[i * 6 + 3] = left ? -in : out;
 			bar[i * 6 + 4] = 1.08;
 			bar[i * 6 + 5] = (t1 - 0.5) * BAR_LONG;
+		}
+
+		// The bow before the worktop's end, closed right across: the only way in is over the stern.
+		for (int i = 0; i < 2; i++) {
+			double t0 = BAR_END + (1.0 - BAR_END) * i / 2.0;
+			double t1 = BAR_END + (1.0 - BAR_END) * (i + 1) / 2.0;
+			double w = (barHalf(t0) + barHalf(t1)) / 2.0;
+			int at = (18 + i) * 6;
+			bar[at] = -w;
+			bar[at + 1] = 0.0;
+			bar[at + 2] = (t0 - 0.5) * BAR_LONG;
+			bar[at + 3] = w;
+			bar[at + 4] = i == 0 ? 1.2 : 1.6;
+			bar[at + 5] = (t1 - 0.5) * BAR_LONG;
 		}
 
 		PropType.declare("boat_bar", bar);

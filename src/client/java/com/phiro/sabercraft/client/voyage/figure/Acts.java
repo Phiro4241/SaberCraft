@@ -15,6 +15,12 @@ final class Acts {
 
 	/** A round of {@code seconds}: 0..1 again and again, each person at another place in it. */
 	private static float round(Motion m, float seconds) {
+		if (m.show) {
+			// (Once, from the beginning.)
+			float x = m.age / seconds;
+			return x - Mth.floor(x);
+		}
+
 		float x = m.t * m.b.tempo / seconds + m.own * 7.0F;
 		return x - Mth.floor(x);
 	}
@@ -61,8 +67,13 @@ final class Acts {
 		float life = m.b.life;
 		int hand = free(m);
 
+		if (m.act.startsWith("talk")) {
+			talk(s, m, life);
+			return;
+		}
+
 		switch (m.act) {
-			case "talk" -> talk(s, m, life);
+			case "explain" -> talk(s, m, life);
 			case "listen" -> {
 				nods(s, m, 4.6F, 8.0F);
 				s.add(Stance.HEAD_ROLL, Moves.plateau(m, 0.16F, 31) * 6.0F);
@@ -533,7 +544,7 @@ final class Acts {
 						s.hand(side, 0.1F, 1.575F, 0.29F).belongs(side, 0.0F, 1.0F).hangs(side, 0.0F).elbow(side, 0.8F, -0.8F, 0.1F).wrist(side, -0.2F, 0.4F, 0.85F, -0.2F, 0.9F, -0.4F).open(side, 0.0F);
 					}
 				} else if (m.pose != Actor.Pose.LEAN) {
-					s.hand(hand, 0.12F, 1.675F, 0.25F).belongs(hand, 0.0F, 1.0F).hangs(hand, 0.0F).elbow(hand, 0.95F, -0.4F, 0.2F).wrist(hand, -0.9F, 0.15F, 0.3F, 0.3F, 0.3F, -0.9F).open(hand, 1.0F);
+					s.hand(hand, 0.17F, 1.71F, 0.285F).belongs(hand, 0.0F, 1.0F).hangs(hand, 0.0F).elbow(hand, 0.95F, -0.4F, 0.35F).wrist(hand, -0.95F, 0.12F, 0.05F, 0.1F, 0.2F, -0.95F).open(hand, 1.0F);
 
 					if (m.left == null && hand < 0) {
 						Moves.hip(s, 1);
@@ -562,7 +573,7 @@ final class Acts {
 
 				for (int side = -1; side <= 1; side += 2) {
 					if (side == hand || m.right == null) {
-						s.hand(side, 0.065F, 1.555F, 0.245F).belongs(side, 0.0F, 1.0F).hangs(side, 0.0F).elbow(side, 0.6F, -0.9F, 0.1F).wrist(side, -0.35F, 0.9F, 0.1F, -0.3F, 0.2F, -0.9F).open(side, 1.0F);
+						s.hand(side, 0.085F, 1.545F, 0.27F).belongs(side, 0.0F, 1.0F).hangs(side, 0.0F).elbow(side, 0.6F, -0.9F, 0.1F).wrist(side, -0.12F, 1.0F, -0.06F, 0.95F, 0.12F, 0.0F).open(side, 1.0F);
 					}
 				}
 
@@ -598,16 +609,19 @@ final class Acts {
 				s.face(0.3F, 0.5F, 0.0F, 1.0F);
 			}
 			case "cower" -> {
-				float shiver = Mth.sin(t * 31.0F) * 0.004F;
+				float shiver = Mth.sin(t * 31.0F) * 0.003F;
 
+				// The hands over the ears, the elbows drawn in before the chest.
 				for (int side = -1; side <= 1; side += 2) {
-					s.hand(side, 0.1F, 1.79F + shiver, 0.02F).belongs(side, 0.0F, 1.0F).hangs(side, 0.0F).elbow(side, 0.75F, -0.3F, 0.75F).wrist(side, -0.75F, 0.2F, -0.5F, -0.4F, 0.1F, 0.8F).open(side, 1.0F);
+					s.hand(side, 0.268F, 1.6F + shiver, -0.01F).belongs(side, 0.0F, 1.0F).hangs(side, 0.0F).elbow(side, 0.75F, -0.75F, 0.55F).wrist(side, -0.05F, 0.92F, -0.35F, 0.0F, -0.3F, -0.95F).open(side, 1.0F);
 				}
 
-				s.add(Stance.BACK_PITCH, 24.0F);
-				s.v[Stance.HEAD_PITCH] = 18.0F + shiver * 200.0F;
+				s.add(Stance.BACK_PITCH, 20.0F);
+				s.v[Stance.HEAD_PITCH] = 20.0F + shiver * 200.0F;
 				s.v[Stance.LOOK] = 0.15F;
-				s.face(1.0F, -1.0F, 0.0F, Mth.sin(t * 0.7F) > 0.0F ? 1.0F : 0.0F);
+				s.v[Stance.SHRUG_R] = 0.03F;
+				s.v[Stance.SHRUG_L] = 0.03F;
+				s.face(1.0F, -1.0F, 0.0F, Mth.sin(t * 0.7F) > -0.3F ? 1.0F : 0.0F);
 			}
 			case "handsup" -> {
 				float tremble = Mth.sin(t * 17.0F) * 0.004F;
@@ -658,7 +672,7 @@ final class Acts {
 				}
 			}
 			case "salute" -> {
-				s.hand(hand, 0.17F, 1.655F, 0.19F).belongs(hand, 0.0F, 1.0F).hangs(hand, 0.0F).elbow(hand, 1.0F, 0.1F, 0.1F).wrist(hand, -0.75F, 0.55F, 0.1F, 0.2F, 0.2F, -0.95F).open(hand, 1.0F);
+				s.hand(hand, 0.235F, 1.69F, 0.2F).belongs(hand, 0.0F, 1.0F).hangs(hand, 0.0F).elbow(hand, 1.0F, 0.1F, 0.1F).wrist(hand, -0.75F, 0.55F, 0.1F, 0.2F, 0.2F, -0.95F).open(hand, 1.0F);
 				s.add(Stance.BACK_PITCH, -4.0F);
 
 				if (still > 0.0F) {
@@ -769,8 +783,8 @@ final class Acts {
 				float k = Motion.bell(0.05F, 0.3F, 0.55F, 0.75F, c);
 				Stance to = Moves.TO.get();
 				to.set(s);
-				reach(to, -1, 0.1F, 2.02F, 0.0F).elbow(-1, 1.0F, 0.0F, 0.3F).wrist(-1, -0.6F, 0.8F, 0.0F, 0.0F, 0.0F, 1.0F);
-				reach(to, 1, 0.08F, 2.04F, 0.03F).elbow(1, 1.0F, 0.0F, 0.3F).wrist(1, -0.6F, 0.8F, 0.0F, 0.0F, 0.0F, 1.0F);
+				reach(to, -1, 0.34F, 1.96F, 0.02F).elbow(-1, 1.0F, 0.0F, 0.3F).wrist(-1, 0.1F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F);
+				reach(to, 1, 0.31F, 1.99F, 0.05F).elbow(1, 1.0F, 0.0F, 0.3F).wrist(1, 0.1F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F);
 				to.add(Stance.BACK_PITCH, -15.0F);
 				to.add(Stance.BACK_ROLL, 8.0F * Mth.sin(t * 1.1F));
 				to.add(Stance.HEAD_PITCH, -14.0F);
@@ -833,52 +847,83 @@ final class Acts {
 				s.v[Stance.LOOK] = 0.2F;
 				s.v[Stance.BROW] = -0.35F;
 			}
-			default -> {
-			}
+			default -> Shows.act(s, m);
 		}
 	}
 
+	/** How somebody speaks: how fast one gesture follows the other, how large they are, head and back meanwhile, the face. */
+	private record Mood(float pace, float size, float head, float back, float brow, float smile, float still) {
+	}
+
+	private static final Mood PLAIN = new Mood(1.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.18F);
+	private static final java.util.Map<String, Mood> MOODS = java.util.Map.of(
+			// A question: open hands, the head aside, the brows up.
+			"ask", new Mood(0.85F, 1.0F, -2.0F, 3.0F, 0.6F, 0.1F, 0.22F),
+			// Called out, or in anger: large, quick, leaning into it.
+			"loud", new Mood(1.35F, 1.7F, -4.0F, 6.0F, -0.4F, 0.0F, 0.06F),
+			// Under one's breath, or with stops: close to the body, and seldom.
+			"low", new Mood(0.6F, 0.55F, 7.0F, 5.0F, -0.1F, 0.0F, 0.45F),
+			// It is hard to say: the head down, the hands with oneself.
+			"sad", new Mood(0.5F, 0.4F, 12.0F, 6.0F, 0.7F, -0.7F, 0.5F),
+			// Glad.
+			"warm", new Mood(1.05F, 1.15F, -2.0F, 0.0F, 0.35F, 0.8F, 0.12F));
+
 	/** Gestures while speaking: another every second or two, a beat with the words, the head with them. */
 	private static void talk(Stance s, Motion m, float life) {
-		float pace = 0.62F * m.b.tempo * (0.75F + 0.25F * life);
+		Mood mood = m.act.length() > 5 ? MOODS.getOrDefault(m.act.substring(5), PLAIN) : PLAIN;
+		float pace = 0.62F * m.b.tempo * (0.75F + 0.25F * life) * mood.pace;
 		float x = m.t * pace + m.own * 31.0F;
 		int n = Mth.floor(x);
 		float f = x - n;
-		float beat = Mth.sin(m.t * 6.3F + m.wander(m.t, 60) * 2.0F);
-		boolean right = m.right == null || m.right.hold == Things.Hold.DOWN;
+		float beat = Mth.sin(m.t * 6.3F + m.wander(m.t, 60) * 2.0F) * mood.size;
+		boolean right = m.right == null || m.right.hold == Things.Hold.DOWN && m.right.carry != 1;
 		boolean left = m.left == null && (m.right == null || !m.right.both && m.right.carry != 2 && m.right.carry != 3);
 		Stance to = Moves.TO.get();
+		s.add(Stance.HEAD_PITCH, mood.head);
+		s.add(Stance.BACK_PITCH, mood.back);
 
 		// Out of the gesture before into this one.
-		float in = Motion.step(0.0F, 0.32F, f);
+		float in = Motion.step(0.0F, 0.32F / Math.max(1.0F, mood.pace * 0.8F), f);
 
 		if (in < 1.0F) {
 			to.set(s);
-			gesture(to, m, n - 1, beat, right, left);
+			gesture(to, m, n - 1, beat, right, left, mood);
 			Stance was = WAS.get();
 			was.set(to);
 			to.set(s);
-			gesture(to, m, n, beat, right, left);
+			gesture(to, m, n, beat, right, left, mood);
 			was.toward(to, in);
 			s.set(was);
 		} else {
-			gesture(s, m, n, beat, right, left);
+			gesture(s, m, n, beat, right, left, mood);
 		}
 
-		// The lips: syllables, with stops between the phrases.
+		lips(s, m);
+		float lively = life * (0.5F + 0.5F * mood.size);
+		s.add(Stance.HEAD_PITCH, m.wander(m.t * 1.3F, 63) * 4.5F * lively + beat * 1.2F);
+		s.add(Stance.HEAD_ROLL, m.wander(m.t * 0.8F, 64) * 6.0F * lively + (mood.brow > 0.5F && mood.smile > 0.0F ? 4.0F : 0.0F));
+		s.add(Stance.HEAD_YAW, m.wander(m.t * 0.7F, 65) * 6.0F * lively);
+		s.v[Stance.BROW] = mood.brow + m.wander(m.t * 0.9F, 66) * 0.6F;
+		s.v[Stance.SMILE] += mood.smile;
+
+		if (mood.smile < -0.5F && m.wander(m.t * 0.4F, 67) > 0.35F) {
+			s.v[Stance.LIDS] = 1.0F;
+		}
+	}
+
+	/** The lips: syllables, with stops between the phrases. */
+	static void lips(Stance s, Motion m) {
 		float phrase = m.wander(m.t * 0.55F, 61);
 		float syllable = Mth.sin(m.t * 17.0F + m.wander(m.t * 2.1F, 62) * 5.0F);
 		s.v[Stance.MOUTH] = phrase > -0.55F && syllable > -0.1F ? 1.0F : 0.0F;
-		s.add(Stance.HEAD_PITCH, m.wander(m.t * 1.3F, 63) * 4.5F * life + beat * 1.2F);
-		s.add(Stance.HEAD_ROLL, m.wander(m.t * 0.8F, 64) * 6.0F * life);
-		s.add(Stance.HEAD_YAW, m.wander(m.t * 0.7F, 65) * 6.0F * life);
-		s.v[Stance.BROW] = m.wander(m.t * 0.9F, 66) * 0.7F;
 	}
 
 	private static final ThreadLocal<Stance> WAS = ThreadLocal.withInitial(Stance::new);
 
-	private static void gesture(Stance s, Motion m, int n, float beat, boolean right, boolean left) {
-		float pick = Motion.hash(m.seed + 201, n) / Mth.clamp(m.b.life, 0.5F, 1.3F);
+	private static void gesture(Stance s, Motion m, int n, float beat, boolean right, boolean left, Mood mood) {
+		// (Some of the time the hands rest: more so for whoever speaks low, less so for the lively.)
+		float rests = mood.still / Mth.clamp(m.b.life, 0.6F, 1.4F);
+		float pick = (Motion.hash(m.seed + 201, n) - rests) / (1.0F - rests);
 		int side = Motion.hash(m.seed + 202, n) < 0.62F ? -1 : 1;
 
 		if (side < 0 && !right) {
@@ -893,29 +938,67 @@ final class Acts {
 			}
 		}
 
-		float up = beat * 0.02F * m.b.life;
+		if (pick < 0.0F) {
+			return;
+		}
 
-		if (pick < 0.24F) {
+		float up = beat * 0.02F * m.b.life;
+		float big = mood.size - 1.0F;
+		boolean both = right && left;
+
+		if (mood.smile < -0.5F) {
+			// Hands that do not know where to go: at the heart, round the other arm, one in the other.
+			if (pick < 0.3F) {
+				reach(s, side, -0.02F, 1.17F, 0.19F).elbow(side, 0.9F, -0.5F, 0.1F).wrist(side, -0.95F, 0.2F, 0.0F, 0.1F, 0.95F, 0.2F).open(side, 1.0F);
+			} else if (pick < 0.6F && both) {
+				reach(s, side, -0.17F, 1.04F, 0.23F).elbow(side, 0.9F, -0.6F, 0.0F).wrist(side, -0.95F, 0.05F, -0.1F, 0.0F, 0.9F, 0.3F).open(side, 0.7F);
+			} else if (both) {
+				Moves.clasped(s);
+			}
+
+			return;
+		}
+
+		if (pick < 0.2F) {
 			// An open palm.
-			reach(s, side, 0.31F, 1.08F + up, 0.33F).elbow(side, 0.35F, -0.9F, -0.4F).wrist(side, 0.2F, 0.2F, 0.95F, 0.85F, 0.5F, 0.0F).open(side, 1.0F);
+			reach(s, side, 0.31F + big * 0.05F, 1.08F + up + big * 0.05F, 0.33F + big * 0.05F).elbow(side, 0.35F, -0.9F, -0.4F).wrist(side, 0.2F, 0.2F, 0.95F, 0.85F, 0.5F, 0.0F).open(side, 1.0F);
 			s.add(Stance.BACK_YAW, side * 3.0F);
-		} else if (pick < 0.4F && right && left) {
+		} else if (pick < 0.34F && both) {
 			// Both hands, as if they held it.
 			for (int k = -1; k <= 1; k += 2) {
-				reach(s, k, 0.2F, 1.1F + up * 1.2F, 0.35F).elbow(k, 0.7F, -0.7F, -0.3F).wrist(k, -0.05F, 0.25F, 0.95F, -0.2F, 0.95F, 0.0F).open(k, 1.0F);
+				reach(s, k, 0.2F + big * 0.06F, 1.1F + up * 1.2F + big * 0.04F, 0.35F).elbow(k, 0.7F, -0.7F, -0.3F).wrist(k, -0.05F, 0.25F, 0.95F, -0.2F, 0.95F, 0.0F).open(k, 1.0F);
 			}
-		} else if (pick < 0.52F) {
+		} else if (pick < 0.44F) {
 			// A finger raised.
 			reach(s, side, 0.27F, 1.34F + up * 1.5F, 0.28F).elbow(side, 0.5F, -0.9F, 0.0F).wrist(side, -0.05F, 1.0F, 0.15F, -0.4F, 0.1F, -0.8F).open(side, 0.6F);
-		} else if (pick < 0.62F) {
+		} else if (pick < 0.52F) {
 			// A hand on the heart.
-			reach(s, side, -0.02F, 1.17F + up * 0.3F, 0.185F).elbow(side, 0.9F, -0.5F, 0.1F).wrist(side, -0.95F, 0.2F, 0.0F, 0.1F, 0.95F, 0.2F).open(side, 1.0F);
-		} else if (pick < 0.72F && right && left) {
+			reach(s, side, -0.02F, 1.17F + up * 0.3F, 0.19F).elbow(side, 0.9F, -0.5F, 0.1F).wrist(side, -0.95F, 0.2F, 0.0F, 0.1F, 0.95F, 0.2F).open(side, 1.0F);
+		} else if (pick < 0.6F && both) {
 			// Counts it on the fingers.
 			reach(s, -1, 0.02F, 1.13F + up, 0.3F).elbow(-1, 0.8F, -0.6F, -0.2F).wrist(-1, -0.7F, -0.1F, 0.6F, 0.1F, 0.9F, 0.0F).open(-1, 0.4F);
-			reach(s, 1, 0.06F, 1.09F, 0.31F).elbow(1, 0.8F, -0.6F, -0.2F).wrist(1, -0.45F, 0.4F, 0.75F, 0.8F, 0.5F, 0.0F).open(1, 1.0F);
-		} else if (pick < 0.82F) {
+			reach(s, 1, 0.08F, 1.06F, 0.33F).elbow(1, 0.8F, -0.6F, -0.2F).wrist(1, -0.45F, 0.4F, 0.75F, 0.8F, 0.5F, 0.0F).open(1, 1.0F);
+		} else if (pick < 0.68F) {
 			Moves.hip(s, side);
+		} else if (pick < 0.76F) {
+			// More or less: a flat hand, tipped to and fro.
+			float tip = Mth.sin(m.t * 7.5F) * 0.45F;
+			reach(s, side, 0.25F, 1.1F + up, 0.38F).elbow(side, 0.6F, -0.8F, -0.3F).wrist(side, -0.05F, 0.1F, 1.0F, -0.9F, 0.15F + tip, 0.0F).open(side, 1.0F);
+			s.add(Stance.HEAD_ROLL, -side * 4.0F);
+		} else if (pick < 0.84F && both) {
+			// The edge of one hand into the other: that is how it is.
+			float chop = Math.max(0.0F, Mth.sin(m.t * 6.3F));
+			reach(s, 1, 0.05F, 1.02F, 0.33F).elbow(1, 0.85F, -0.6F, -0.2F).wrist(1, -0.45F, 0.1F, 0.85F, 0.95F, 0.2F, 0.3F).open(1, 1.0F);
+			reach(s, -1, 0.03F, 1.12F + chop * 0.07F, 0.35F).elbow(-1, 0.8F, -0.5F, -0.2F).wrist(-1, -0.25F, 0.15F, 0.95F, 0.1F, 1.0F, 0.0F).open(-1, 1.0F);
+		} else if (pick < 0.92F) {
+			// Over there, with the thumb or the whole hand.
+			reach(s, side, 0.38F, 1.2F + up, 0.24F).elbow(side, 0.3F, -0.95F, -0.2F).wrist(side, 0.6F, 0.55F, 0.45F, 0.3F, 0.3F, -0.85F).open(side, 0.8F);
+			s.add(Stance.HEAD_YAW, side * 7.0F);
+		} else if (both) {
+			// Calm down: both palms to the floor.
+			for (int k = -1; k <= 1; k += 2) {
+				reach(s, k, 0.25F, 1.0F + up * 1.6F, 0.36F).elbow(k, 0.7F, -0.6F, -0.3F).wrist(k, -0.05F, 0.05F, 1.0F, -1.0F, 0.1F, 0.0F).open(k, 1.0F);
+			}
 		}
 	}
 

@@ -57,6 +57,23 @@ final class FigureModel {
 		this.details = details;
 	}
 
+	private float lowest = Float.NaN;
+
+	/** How far it reaches down from the middle of its bone (a thing for the hand). */
+	float lowest() {
+		if (Float.isNaN(this.lowest)) {
+			float low = 0.0F;
+
+			for (int i = 1; i < this.places.length; i += 3) {
+				low = Math.min(low, this.places[i]);
+			}
+
+			this.lowest = low;
+		}
+
+		return this.lowest;
+	}
+
 	/** What the drawing needs again and again. */
 	static final class Pen {
 		final float[] world = new float[Rig.COUNT * Rig.N];

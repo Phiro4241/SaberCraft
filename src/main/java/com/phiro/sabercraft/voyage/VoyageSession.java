@@ -1030,8 +1030,14 @@ public final class VoyageSession {
 		Ways ways = this.ways(actor.place);
 		String quest = this.current;
 		Runnable arrived = then == null ? null : () -> this.as(quest, then);
+		// (Whoever sits gets up first, beside the seat, and not on it or on the table before it.)
+		boolean sits = actor.pose == Actor.Pose.SIT || actor.pose == Actor.Pose.LIE || actor.pose == Actor.Pose.GROUND;
 		List<Vec3> way = actor.place.equals(this.place) && ways.loaded(actor.x, actor.z) && ways.loaded(to.at().x, to.at().z)
-				? ways.find(actor.pos(), to.at(), 24000) : null;
+				? sits ? ways.beside(actor.where(), true, to, false, 24000) : ways.find(actor.pos(), to.at(), 24000) : null;
+
+		if (sits) {
+			actor.pose = Actor.Pose.STAND;
+		}
 
 		if (way == null) {
 			// Straight there, as far as nobody sees it; the distance keeps its time.
@@ -1753,6 +1759,14 @@ public final class VoyageSession {
 				Passing.walked(this, actor, from, yaw);
 			}
 
+			if (actor.show != null) {
+				if (this.talk == null || !here || actor.walking() || actor.down()) {
+					actor.show.end(this, actor);
+				} else {
+					actor.show.tick(this, actor);
+				}
+			}
+
 			if (actor.brain == null && here && !actor.walking() && free && actor.attentive && this.talk == null) {
 				if (actor.distance(feet) < 5.0) {
 					actor.lookAt(this.eye(), 7.0F, false);
@@ -1833,8 +1847,11 @@ public final class VoyageSession {
 					| (actor.side == Actor.Side.FRIEND ? VoyageActorsPayload.FRIEND : 0) | (actor.side == Actor.Side.WILD ? VoyageActorsPayload.WILD : 0)
 					| (!actor.safe && actor.health < actor.maxHealth ? VoyageActorsPayload.HURT : 0) | (actor.brain != null ? VoyageActorsPayload.LED : 0)
 					| (actor.solid ? VoyageActorsPayload.SOLID : 0) | (actor.attentive && this.talk != null && this.talk.with(actor.key) ? VoyageActorsPayload.ADDRESSED : 0);
+			String shown = actor.show == null ? null : actor.show.act();
+			String hands = actor.show == null ? null : actor.show.hands(actor);
 			snaps.add(new VoyageActorsPayload.Snap(actor.id, (float) actor.x, (float) actor.y, (float) actor.z, actor.yaw, actor.headYaw, actor.headPitch, actor.pitch,
-					actor.roll, actor.moved, (byte) actor.pose.ordinal(), actor.act, (int) Math.max(0, this.ticks - actor.actSince), actor.held, (byte) actor.mark, flags,
+					actor.roll, actor.moved, (byte) actor.pose.ordinal(), shown == null ? actor.act : shown,
+					(int) Math.max(0, this.ticks - (shown == null ? actor.actSince : actor.show.since())), hands == null ? actor.held : hands, (byte) actor.mark, flags,
 					actor.state, actor.progress, (byte) actor.react, (int) Math.min(2000, Math.max(0, this.ticks - actor.reactSince)), actor.reactYaw,
 					actor.maxHealth <= 0.0F ? 1.0F : actor.health / actor.maxHealth));
 		}
@@ -2195,6 +2212,22 @@ public final class VoyageSession {
 
 				if (actor != null) {
 					actor.hold(second);
+
+					if (actor.show != null) {
+						actor.show.holds();
+					}
+				}
+			}
+			case "mood" -> {
+				if (this.talk != null) {
+					this.talk.mood(first, second);
+				}
+			}
+			case "does" -> {
+				Actor actor = this.talk == null ? this.actor(first) : this.talk.who(first);
+
+				if (actor != null) {
+					Show.does(this, actor, command.rest().substring(first.length()).trim());
 				}
 			}
 			case "walk" -> this.walk(first, second, command.arg(2).isEmpty() ? 1.6 : Double.parseDouble(command.arg(2)));

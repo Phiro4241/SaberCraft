@@ -94,6 +94,7 @@ public final class TalkScreen extends Screen {
 	}
 
 	static void close() {
+		Speech.ends();
 		Minecraft client = Minecraft.getInstance();
 
 		if (client.gui.screen() instanceof TalkScreen) {
@@ -119,6 +120,7 @@ public final class TalkScreen extends Screen {
 
 		this.answers = list;
 		this.words = VoyageClient.text(this.key).getString();
+		Speech.begins(this.actor, this.words.length());
 		this.shown = 0.0F;
 		this.pause = 0;
 		this.blip = 0;

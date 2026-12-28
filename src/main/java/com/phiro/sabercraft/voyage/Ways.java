@@ -50,6 +50,11 @@ public final class Ways {
 	private static final double JUMP = 1.12;
 	private static final double DROP = 1.3;
 	private static final double HEAD = 1.75;
+	/** So high over the ground a thing that stands on it has a top one does not walk over; what is lower is a mat or a step, what is higher a roof. */
+	private static final double LOW = 0.28;
+	private static final double HIGH = 1.4;
+	/** What it costs to go over such a thing all the same, where there is no other way (in blocks of a detour). */
+	private static final double OVER = 7.0;
 	private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
 	/** (Null: read from the map.) */
@@ -63,6 +68,8 @@ public final class Ways {
 	private final LongOpenHashSet doors = new LongOpenHashSet();
 	/** The cells with a ladder. */
 	private final LongOpenHashSet ladders = new LongOpenHashSet();
+	/** Those floors that are no floors: the tops of tables, chairs, crates, a bar. One goes round them, not over them. */
+	private final LongOpenHashSet tops = new LongOpenHashSet();
 
 	Ways(Level level, BlockPos origin) {
 		this.level = level;
@@ -86,6 +93,7 @@ public final class Ways {
 		this.floors.clear();
 		this.doors.clear();
 		this.ladders.clear();
+		this.tops.clear();
 	}
 
 	/** Whether people open it by hand as they come to it. */
@@ -197,6 +205,8 @@ public final class Ways {
 		List<Double> found = new ArrayList<>();
 		// From the sky down: how much room there is over each surface.
 		double ceiling = 1.0E9;
+		// The top of a thing that may stand on whatever comes below it.
+		double thing = Double.NaN;
 
 		for (int y = top; y >= bottom; y--) {
 			BlockState state = states.apply(y);
@@ -240,8 +250,19 @@ public final class Ways {
 				continue;
 			}
 
+			boolean prop = OsmaraBlocks.anchor(state) || state.is(Blocks.BARRIER);
+
+			if (!prop && !Double.isNaN(high) && !Double.isNaN(thing)) {
+				if (thing - high > LOW && thing - high < HIGH) {
+					this.tops.add(node(x, z, eighths(thing - this.origin.getY())));
+				}
+
+				thing = Double.NaN;
+			}
+
 			if (!Double.isNaN(high) && ceiling - high >= HEAD) {
 				found.add(high - this.origin.getY());
+				thing = prop ? high : Double.NaN;
 			}
 
 			ceiling = Math.min(ceiling, Double.isNaN(high) && shape.max(Direction.Axis.Y) < 0.6 ? ceiling : low);
@@ -289,6 +310,17 @@ public final class Ways {
 		}
 
 		return best;
+	}
+
+	/** Whether that floor of a column is the top of a table, a chair, a crate: nothing one walks over. */
+	private boolean top(double x, double floor, double z) {
+		return !this.tops.isEmpty() && this.tops.contains(node(Mth.floor(x), Mth.floor(z), eighths(floor)));
+	}
+
+	/** The same as {@link #floor}, but only ground to walk on: NaN over a table, unless one stands on it already. */
+	public double ground(double x, double y, double z, double reach) {
+		double floor = this.floor(x, y, z, reach);
+		return !Double.isNaN(floor) && Math.abs(floor - y) > 0.15 && this.top(x, floor, z) ? Double.NaN : floor;
 	}
 
 	/** Whether something solid is in that part of a column a body would fill (read from the map as it was built). */
@@ -366,9 +398,9 @@ public final class Ways {
 		for (int i = 1; i <= steps; i++) {
 			double x = from.x + (to.x - from.x) * i / steps;
 			double z = from.z + (to.z - from.z) * i / steps;
-			double next = this.floor(x, y, z, STEP);
+			double next = this.ground(x, y, z, STEP);
 
-			if (Double.isNaN(next) || Double.isNaN(this.floor(x + sx, next, z + sz, STEP)) || Double.isNaN(this.floor(x - sx, next, z - sz, STEP))) {
+			if (Double.isNaN(next) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
 				return false;
 			}
 
@@ -473,7 +505,7 @@ public final class Ways {
 					double rise = floor - at.y;
 
 					// (Not on the seat itself, nor on the table before it.)
-					if (rise > (beside ? 0.3 : 0.7) || rise < -1.15) {
+					if (rise > (beside ? 0.3 : 0.7) || rise < -1.15 || beside && this.top(x + dx, floor, z + dz)) {
 						continue;
 					}
 
@@ -578,6 +610,10 @@ public final class Ways {
 
 					if (Math.abs(rise) > STEP) {
 						step += 3.0;
+					}
+
+					if (this.top(nx, floor, nz)) {
+						step += OVER;
 					}
 
 					// Not along walls and edges when there is room.

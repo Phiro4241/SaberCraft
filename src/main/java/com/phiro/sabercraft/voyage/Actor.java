@@ -101,6 +101,8 @@ public final class Actor {
 	public float moved;
 	/** How far its {@link Brain} moved it by itself in this tick (blocks; it is on no way then). */
 	public float driven;
+	/** What it does for a moment on top of what it is doing (the gestures a conversation tells of), or null. */
+	@Nullable Show show;
 	private float arriveYaw = Float.NaN;
 	private int blocked;
 	/** For how many ticks it has been going round somebody, see {@link Passing}. */
@@ -398,6 +400,12 @@ public final class Actor {
 		}
 	}
 
+	/** At the end of its way where it is now (somebody else has the place it wanted). */
+	void arriveHere() {
+		this.way.clear();
+		this.arrive();
+	}
+
 	private void arrive() {
 		Runnable then = this.arrived;
 
@@ -436,7 +444,7 @@ public final class Actor {
 		double fromZ = this.z;
 
 		// Someone in the way: it waits a moment, then goes on past them.
-		if (stand != null && this.blocked < 40) {
+		if (stand != null && this.blocked < 14) {
 			Vec3 next = this.way.peekFirst();
 			double dx = next.x - this.x;
 			double dz = next.z - this.z;

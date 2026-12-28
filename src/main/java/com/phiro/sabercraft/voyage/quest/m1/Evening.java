@@ -25,6 +25,14 @@ public final class Evening {
 			"town.cantina.booth3b.seat", new String[] {"fisher:4", "eat", ""},
 			"town.cantina.stool1.seat", new String[] {"fisher:9", "drink", "mug"});
 
+	/** The droid stands beside the stage: from there he sees everything, and nobody has to go round him who wants to the door. */
+	private static final Where DROID = Where.map(290.3, 84.0, 283.5, 70.0F);
+	/** In front of the stage, when it is he who knows the tune. */
+	private static final Where TUNE = Where.map(289.95, 84.0, 282.3, 90.0F);
+	/** Who goes when it has gone quiet, one after another. */
+	private static final List<String> LEAVE = List.of("m1.guest.town.cantina.booth.seat", "bo", "m1.guest.town.cantina.booth1b.seat", "pip", "hesk", "m1.guest.town.cantina.stool1.seat", "rorrak",
+			"m1.guest.town.cantina.booth3b.seat", "m1.guest.town.cantina.table1.seat");
+
 	static {
 		Hooks.on("m1.dice.begin", s -> {
 			int first = 2 + s.random.nextInt(4);
@@ -55,8 +63,8 @@ public final class Evening {
 		s.cast("hesk", "town.cantina.booth2.seat").pose(Actor.Pose.SIT).act("read").hold("datapad");
 		s.cast("oswin", "town.cantina.table4.seat").pose(Actor.Pose.SIT).act("drink").hold("mug");
 		s.cast("rorrak", "town.cantina.booth3.seat").pose(Actor.Pose.SIT).act("eat");
-		s.cast("pip", Where.of("town.cantina.stage").step(1.0, -0.28, 3.05)).act("talk").hold("shell");
-		s.cast("r2v7", Where.of("town.cantina.in").step(-1.2, 0.0, 0.8));
+		s.cast("pip", Where.map(290.25, 84.0, 280.3, -60.0F)).act("talk").hold("shell");
+		s.cast("r2v7", DROID);
 
 		if (s.has("ch1.opt.prisoner")) {
 			s.cast("tamsin", "town.cantina.stool4.seat").pose(Actor.Pose.SIT).act("drink").hold("mug");
@@ -131,7 +139,7 @@ public final class Evening {
 
 		quest.stage("after")
 				.at("town.cantina.in")
-				.goal(s -> s.has("m1.key") ? Where.of("town.cantina.room").at() : Where.of("town.cantina.marl").at())
+				.goal(s -> s.has("m1.key") ? Where.of("town.cantina.room").at() : s.actor("marl") == null ? Where.of("town.cantina.marl").at() : s.actor("marl").pos())
 				.held()
 				.empty()
 				.hour(22.0, true)
@@ -160,26 +168,63 @@ public final class Evening {
 
 	private static void emptied(VoyageSession s) {
 		Harbour.docked(s);
-		s.cast("marl", "town.cantina.bar").act("scrub").hold("mug");
+		// (At the old man's table.)
+		s.cast("marl", Where.map(291.2, 84.0, 282.85, 180.0F)).act("wipe").hold("rag");
 		s.cast("dax", "town.cantina.stool3.seat").pose(Actor.Pose.SIT).act("think");
 		s.cast("caro", "town.cantina.stage").pose(Actor.Pose.GROUND).act("mend").hold("lute");
 		s.cast("mira", Where.of("town.cantina.table2.seat")).pose(Actor.Pose.SIT).act("write").hold("datapad");
-		s.cast("kestrel", Where.of("town.cantina.in").step(1.5, 0.0, 1.0)).act("type").hold("datapad");
-		s.cast("r2v7", Where.of("town.cantina.in").step(-1.2, 0.0, 0.8));
+		// (By the anchor under the landing: beside the way out, with an eye on it.)
+		s.cast("kestrel", Where.map(294.6, 84.0, 277.1, -35.0F)).act("type").hold("datapad");
+		s.cast("r2v7", DROID);
 
 		if (s.has("ch1.opt.prisoner")) {
 			s.cast("tamsin", "town.cantina.stool4.seat").pose(Actor.Pose.SIT).act("crossed");
 		}
 
-		for (String key : List.of("rorrak", "bo", "hesk", "pip", "oswin")) {
-			s.dismiss(key);
+		s.dismiss("oswin");
+
+		// The others go, one after another, as people do who do not want to be the first. (Who comes back later finds them gone.)
+		for (int i = 0; i < LEAVE.size(); i++) {
+			String key = LEAVE.get(i);
+			Actor actor = s.actor(key);
+
+			if (actor == null) {
+				continue;
+			}
+
+			if (s.restored()) {
+				s.dismiss(key);
+				continue;
+			}
+
+			actor.act("").hold("");
+			s.after(20 + i * 42 + s.random.nextInt(14), () -> leaves(s, key));
+		}
+	}
+
+	/** Gets up and goes: out of the door, or up to bed. */
+	private static void leaves(VoyageSession s, String key) {
+		Actor actor = s.actor(key);
+
+		if (actor == null || !actor.quest.equals("m1") || !s.at("m1.after")) {
+			return;
 		}
 
-		GUESTS.keySet().forEach(key -> s.dismiss("m1.guest." + key));
+		if (key.equals("pip")) {
+			s.dismiss(key);
+			return;
+		}
+
+		s.sound("voyage.chair_scrape", actor.pos(), 0.5F, 0.9F + s.random.nextFloat() * 0.25F);
+		// (Out of the door and on, to one side or the other.)
+		int i = LEAVE.indexOf(key);
+		Where on = i % 2 == 0 ? Where.map(307.5 - i * 0.3, 86.0, 270.8 + i % 3 * 0.5, -90.0F) : Where.map(283.2 + i * 0.3, 86.0, 270.6 + i % 3 * 0.5, 90.0F);
+		s.walk(actor, on, 1.15 + s.random.nextFloat() * 0.35, () -> s.dismiss(key));
 	}
 
 	private static void room(VoyageSession s) {
 		Harbour.docked(s);
+		LEAVE.forEach(s::dismiss);
 		s.spot("m1.window", Where.of("town.cantina.room").at().add(0.6, 1.3, 2.6)).text("m1.window").hold(10).then(x -> {
 			x.unspot("m1.window");
 			x.set("m1.window");
@@ -228,8 +273,8 @@ public final class Evening {
 
 	public static List<Film> films() {
 		Film tone = Film.of("m1.tone")
-				.stand(s -> Where.map(290.4, 84.0, 282.2, 70.0F))
-				.end("town.cantina.in")
+				.stand(s -> Where.map(290.7, 84.0, 281.1, 70.0F))
+				.end(s -> Where.map(290.7, 84.0, 281.1, -75.0F))
 				.music("none")
 				// Five notes, quietly.
 				.shot(120, Point.at(293.4, 86.3, 279.2), Point.at(288.2, 85.4, 281.5), Point.at(292.7, 86.0, 279.9), Point.at(288.1, 85.5, 281.4))
@@ -239,7 +284,7 @@ public final class Evening {
 					s.actor("caro").act("listen");
 
 					if (!s.has("m1.hummed")) {
-						s.cast("r2v7", Where.of("town.cantina.stage").step(1.4, -0.3, 3.1).facing(90.0F));
+						s.cast("r2v7", TUNE);
 					}
 				})
 				.show(16, s -> s.sound(s.has("m1.hummed") ? "voyage.lullaby_hum" : "voyage.tone_near", null, 1.0F, 1.0F))

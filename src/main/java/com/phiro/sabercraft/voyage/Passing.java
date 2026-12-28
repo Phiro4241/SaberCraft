@@ -14,6 +14,8 @@ public final class Passing {
 	private static final double WIDE = 0.85;
 	private static final double MEETS = 0.7;
 	private static final double NEAR = 48.0;
+	/** Where somebody else has one's place, one stops so far before it. */
+	private static final double BEFORE = 0.95;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
 
@@ -25,6 +27,12 @@ public final class Passing {
 		Vec3 end = a.goal();
 
 		if (end == null || !person(a) || a.distance(s.pos()) > NEAR) {
+			return;
+		}
+
+		if (a.distance(end) < BEFORE && occupied(s, a, end)) {
+			// (Somebody stands where they wanted to: here is as good.)
+			a.arriveHere();
 			return;
 		}
 
@@ -43,6 +51,18 @@ public final class Passing {
 				a.yaw = Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(from.x - slid.x, slid.z - from.z)), 16.0F);
 			}
 		}
+	}
+
+	/** Whether somebody else stands (or sits) so near to the end of a way that there is no room for two. */
+	private static boolean occupied(VoyageSession s, Actor a, Vec3 end) {
+		for (Actor other : s.actors()) {
+			if (other != a && person(other) && other.moved < 0.004F && !other.walking() && other.place.equals(a.place) && Math.abs(other.y - end.y) < 1.3
+					&& Math.hypot(other.x - end.x, other.z - end.z) < 0.45) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/** Whether somebody stands in that point of a way. */
@@ -108,50 +128,59 @@ public final class Passing {
 				continue;
 			}
 
-			double nx = from.x - other.x;
-			double nz = from.z - other.z;
-			double d = Math.hypot(nx, nz);
+			now = round(s, a, from, now, to, other.x, other.z, wide, step);
+		}
 
-			if (d < 1.0E-3) {
-				continue;
-			}
+		// (The player is somebody, too.)
+		Vec3 me = s.pos();
+		double wide = Math.min(WIDE, Math.max(0.3, Math.hypot(end.x - me.x, end.z - me.z) - 0.02));
 
-			nx /= d;
-			nz /= d;
-			double gx = to.x - from.x;
-			double gz = to.z - from.z;
-			double length = Math.max(1.0E-3, Math.hypot(gx, gz));
-
-			// (Already on the way out.)
-			if ((gx * nx + gz * nz) / length > 0.2) {
-				continue;
-			}
-
-			// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
-			double side = (gx * -nz + gz * nx) / length;
-			Vec3 best = null;
-
-			for (int turn : new int[] {side > 0.08 ? 1 : -1, side > 0.08 ? -1 : 1}) {
-				double ring = Math.max(d, Math.min(wide, d + 0.05));
-				double x = nx * ring - nz * turn * step;
-				double z = nz * ring + nx * turn * step;
-				double l = Math.hypot(x, z);
-				x = other.x + x / l * ring;
-				z = other.z + z / l * ring;
-				double floor = s.ways(a.place).floor(x, from.y, z, 0.62);
-
-				if (!Double.isNaN(floor)) {
-					best = new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
-					break;
-				}
-			}
-
-			if (best != null) {
-				now = best;
-			}
+		if (s.film == null && a.place.equals(s.place()) && Math.abs(me.y - a.y) < 1.3 && Math.hypot(now.x - me.x, now.z - me.z) < wide) {
+			now = round(s, a, from, now, to, me.x, me.z, wide, step);
 		}
 
 		a.round = now == next ? Math.max(0, a.round - 1) : a.round + 1;
+		return now;
+	}
+
+	/** One step along the circle round somebody who stands at {@code ox}, {@code oz}; {@code now} where there is no room for that. */
+	private static Vec3 round(VoyageSession s, Actor a, Vec3 from, Vec3 now, Vec3 to, double ox, double oz, double wide, double step) {
+		double nx = from.x - ox;
+		double nz = from.z - oz;
+		double d = Math.hypot(nx, nz);
+
+		if (d < 1.0E-3) {
+			return now;
+		}
+
+		nx /= d;
+		nz /= d;
+		double gx = to.x - from.x;
+		double gz = to.z - from.z;
+		double length = Math.max(1.0E-3, Math.hypot(gx, gz));
+
+		// (Already on the way out.)
+		if ((gx * nx + gz * nz) / length > 0.2) {
+			return now;
+		}
+
+		// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
+		double side = (gx * -nz + gz * nx) / length;
+
+		for (int turn : new int[] {side > 0.08 ? 1 : -1, side > 0.08 ? -1 : 1}) {
+			double ring = Math.max(d, Math.min(wide, d + 0.05));
+			double x = nx * ring - nz * turn * step;
+			double z = nz * ring + nx * turn * step;
+			double l = Math.hypot(x, z);
+			x = ox + x / l * ring;
+			z = oz + z / l * ring;
+			double floor = s.ways(a.place).ground(x, from.y, z, 0.62);
+
+			if (!Double.isNaN(floor)) {
+				return new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
+			}
+		}
+
 		return now;
 	}
 
@@ -172,7 +201,7 @@ public final class Passing {
 			if (d < WIDE && d > 1.0E-3) {
 				double nx = other.x + dx / d * WIDE;
 				double nz = other.z + dz / d * WIDE;
-				double floor = s.ways(a.place).floor(nx, y, nz, 0.3);
+				double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
 				return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
 			}
 		}

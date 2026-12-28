@@ -585,6 +585,12 @@ public final class Life {
 		this.leave(soul);
 		soul.now = null;
 
+		if (soul.walker.lost() > 1 && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
+			// (No way there: they are home as soon as nobody looks.)
+			soul.walker.put(home);
+			return;
+		}
+
 		if (soul.walker.lost() > 3) {
 			return;
 		}
