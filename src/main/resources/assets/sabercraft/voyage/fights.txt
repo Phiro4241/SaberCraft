@@ -2,26 +2,26 @@
 
 $use.takedown = Außer Gefecht setzen | Take down
 $use.rest = Ausruhen | Rest
-$use.echo = Hinhören | Listen
+$use.echo = Echo ansehen | Watch the echo
 $use.helpup = Aufhelfen | Help up
-$use.echo_end = Loslassen | Let go
+$use.echo_end = Echo beenden | End the echo
 $use.force_pull = Heranziehen | Pull
 $use.force_push = Wegstoßen | Push
-$use.force_throw = Schleudern | Hurl
-$hint.skill.echo = Manche Orte summen leise. Geh hin und hör zu. | Some places hum quietly. Go there and listen.
-$hint.skill.pull = {pull} halten: heranziehen und tragen | Hold {pull}: pull and carry
-$hint.skill.push = {push}: wegstoßen | {push}: push away
-$hint.skill.leap = In der Luft noch einmal {jump}: Flutsprung | {jump} once more in the air: tideleap
-$hint.skill.lamplight = {lamp} halten: die Klinge als Lampe | Hold {lamp}: the blade as a lamp
-$hint.up.throw = {throw}: Klinge werfen | {throw}: throw the blade
-$hint.guard = {guard} halten: Deckung, {dash}: ausweichen | Hold {guard}: guard, {dash}: dodge
-$hint.focus = {focus}: Fokus. Alles wird langsamer, nur du nicht. | {focus}: Focus. Everything slows down, except you.
-$hint.heal = {heal}: Bacta. Halt kurz still. | {heal}: bacta. Stand still for a moment.
-$hint.takedown = Von hinten und leise: {use} | Quietly, from behind: {use}
-$fight.no_bacta = Kein Bacta mehr. | No bacta left.
-$fight.well = Alles noch dran. | Still in one piece.
-$fight.no_rest = Nicht jetzt. | Not now.
-$fail.fall = Zu tief. | Too far down.
+$use.force_throw = Werfen | Throw
+$hint.skill.echo = Wo die Luft flimmert, steckt ein Echo aus der Vergangenheit. Geh hin und drücke {use}. | Where the air shimmers there's an echo of the past. Go there and press {use}.
+$hint.skill.pull = Halte {pull}: Du ziehst etwas heran und trägst es, solange du drückst. | Hold {pull}: you pull something towards you and carry it for as long as you hold.
+$hint.skill.push = Drücke {push}: Du stößt weg, was vor dir ist. | Press {push}: you push away whatever is in front of you.
+$hint.skill.leap = Drücke in der Luft noch einmal {jump}: Du springst ein zweites Mal. | Press {jump} again in mid-air: you jump a second time.
+$hint.skill.lamplight = Halte {lamp}: Dein Lichtschwert leuchtet als Lampe und hält Nebelhunde fern. | Hold {lamp}: your lightsaber shines like a lamp and keeps fogjaws away.
+$hint.up.throw = Drücke {throw}: Du wirfst dein Lichtschwert, und es kommt zurück. | Press {throw}: you throw your lightsaber, and it comes back.
+$hint.guard = Halte {guard}, um Angriffe abzuwehren. Mit {dash} weichst du aus. | Hold {guard} to block attacks. Press {dash} to dodge.
+$hint.focus = Drücke {focus}: Für kurze Zeit wird alles langsamer, nur du nicht. | Press {focus}: for a short time everything slows down, except you.
+$hint.heal = Drücke {heal}, um dich mit Bacta zu heilen. Bleib dabei kurz stehen. | Press {heal} to heal yourself with bacta. Stand still for a moment while you do.
+$hint.takedown = Schleiche dich von hinten an und drücke {use}, um jemanden lautlos zu überwältigen. | Sneak up from behind and press {use} to take somebody down silently.
+$fight.no_bacta = Du hast kein Bacta mehr. | You have no bacta left.
+$fight.well = Du bist nicht verletzt. | You're not hurt.
+$fight.no_rest = Hier kannst du dich gerade nicht ausruhen. | You can't rest here right now.
+$fail.fall = Du bist abgestürzt. | You fell to your death.
 
 == ~foe.spot
 Da ist wer! | Someone is there!

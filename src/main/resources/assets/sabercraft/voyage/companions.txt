@@ -8,8 +8,8 @@ Links von dir! | On your left!
 Da vorne, mehrere! | Up ahead, several!
 
 == ~mate.clear
-Das war's. | That's it.
-Alle noch da? Gut. | Everyone still here? Good.
+Das waren alle. | That's all of them.
+Bist du verletzt? Nein? Gut. | Are you hurt? No? Good.
 Weiter. | Moving on.
 
 == ~mate.down
@@ -37,52 +37,52 @@ Und ich hatte das Ding gerade geputzt. | And I'd just cleaned this thing.
 Deck mir den Rücken, ich deck dir deinen. | Cover my back, I'll cover yours.
 
 == ~mate.kestrel.clear
-Ruhig. Horch kurz. ... Gut. | Quiet. Listen. ... Good.
+Leise, hör mal ... Gut, da kommt keiner mehr. | Quiet, listen ... Good, nobody else is coming.
 Notiert: Das war knapp. | Noted: that was close.
 
 == ~mate.kestrel.idle
-Falls du überlegst: Türen gehen nicht vom Anstarren auf. Hab ich versucht. | In case you're pondering: staring at doors doesn't open them. I've tried.
-Hier stimmt die Frequenz nicht. Alles brummt einen halben Ton zu tief. | The frequency's off here. Everything hums half a tone low.
-Ich zähl die Ausgänge. Immer. | I count the exits. Always.
+Wollen wir weiter? Hier rumzustehen ist gefährlich. | Shall we go on? It's dangerous to stand around here.
+Hör mal, wie das hier brummt. Irgendwo in der Nähe läuft ein großer Generator. | Listen to that hum. There's a big generator running somewhere near here.
+Ich merke mir immer zuerst, wo es wieder rausgeht. | The first thing I do is remember the way out.
 
 == ~mate.kestrel.down
-Das war mein guter Arm! | That was my good arm!
+Au! Mein Arm! | Ow! My arm!
 
 == ~mate.kestrel.thanks
 Bleibt unter uns. | That stays between us.
-Danke. Ich schreib's auf die Liste. | Thanks. I'll put it on the list.
+Danke. Du hast was gut bei mir. | Thanks. I owe you one.
 
 == ~mate.tamsin.fight
 Ich hab sie im Blick. Geh du ran. | I've got eyes on them. You go in.
 Tief bleiben, ich schieß über dich! | Stay low, I'm shooting over you!
 
 == ~mate.tamsin.clear
-Spur kalt. Weiter. | Trail's cold. On we go.
-Sauber. Fast. | Clean. Almost.
+Die Luft ist rein. Weiter. | The coast is clear. Let's move on.
+Gut gemacht. Beim nächsten Mal etwas leiser. | Well done. A little quieter next time.
 
 == ~mate.tamsin.idle
-Trink was. Du vergisst das immer. | Drink something. You always forget.
-Der Wind dreht. Merk dir, von wo wir gekommen sind. | Wind's turning. Remember which way we came.
+Trink mal was. Das vergisst du immer. | Have a drink of water. You always forget.
+Merk dir, wo wir hergekommen sind. Hier sieht alles gleich aus. | Remember where we came from. Everything looks the same out here.
 
 == ~mate.tamsin.thanks
-Diesmal bist du stehen geblieben. | This time you stopped.
+Danke. Gut, dass du da bist. | Thanks. I'm glad you're here.
 
 == ~mate.hale.fight
 Wenn Sie gestatten. | If you'll permit me.
-Zwei Schützen, einer davon schlecht. | Two marksmen, one of them poor.
+Bleiben Sie hinter mir. | Stay behind me.
 
 == ~mate.hale.clear
-Man wird uns vermissen. Oder die. | We'll be missed. Or they will.
+Man wird diese Männer bald vermissen. Wir sollten gehen. | Those men will be missed soon. We should go.
 
 == ~mate.hale.idle
-Ich warte. Darin hat man mich ausgebildet. | I'm waiting. I was trained for it.
-Hier riecht es nach Vorsatz. | It smells of intent here.
+Ich warte auf Ihr Zeichen. | I'm waiting for your signal.
+Wir sollten hier nicht lange stehen bleiben. | We shouldn't stay here long.
 
 == ~mate.hale.down
-Wie unpassend. | How inconvenient.
+Ich ... bin getroffen. | I'm ... hit.
 
 == ~mate.hale.thanks
-Verbindlichsten Dank. Im Ernst. | Much obliged. I mean it.
+Ich danke Ihnen. Aufrichtig. | Thank you. I mean that.
 
 == ~mate.rorrak.fight
 Hraaaugh! | Hraaaugh!

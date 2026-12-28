@@ -1,28 +1,28 @@
 # Phase 34: the small games. A place may have its own words: game.<id>.title and game.<id>.goal
 
 $game.router.title = Leitungen | Conduits
-$game.router.goal = Bring den Strom vom Kern zu jeder Lampe. | Bring the current from the core to every lamp.
+$game.router.goal = Dreh die Leitungen so, dass der Strom vom Kern in der Mitte zu jeder Lampe fließt. | Turn the conduits so that the current flows from the core in the middle to every lamp.
 $game.gears.title = Spieluhr | Music box
-$game.gears.goal = Jedes Rad kennt ein Stück der Melodie. Der Streifen zeigt, wie sie geht. | Every wheel knows a piece of the tune. The strip shows how it goes.
+$game.gears.goal = Dreh die Räder, bis die Melodie stimmt. Der Streifen oben zeigt dir, wie sie klingen soll. | Turn the wheels until the tune is right. The strip at the top shows you how it should sound.
 $game.tuner.title = Empfänger | Receiver
-$game.tuner.goal = Dreh, bis sich deine Welle mit der anderen deckt. | Turn until your wave lies on the other one.
+$game.tuner.goal = Dreh an beiden Reglern, bis deine Welle genau auf der anderen liegt. | Turn both dials until your wave lies exactly on top of the other one.
 $game.lens.title = Spiegel | Mirrors
-$game.lens.goal = Lenk das Licht in jedes Glas. | Lead the light into every glass.
+$game.lens.goal = Dreh die Spiegel, bis das Licht jedes Glas trifft. | Turn the mirrors until the light hits every glass.
 $game.board.title = Was wir wissen | What we know
 $game.board.goal = Welche zwei Dinge beantworten zusammen die Frage? | Which two things answer the question together?
 $game.slice.title = Schloss | Lock
-$game.slice.goal = Halt jeden Ring an, wenn seine Lücke im Licht steht. | Stop each ring when its gap stands in the light.
+$game.slice.goal = Halte jeden Ring an, wenn seine Lücke genau im Licht steht. | Stop each ring when its gap is exactly in the light.
 $game.hook.title = Seil | Rope
-$game.hook.goal = Hol es ein. Zieht es, gib nach. Ruht es, hol nach. | Wind it in. When it pulls, give. When it rests, take.
+$game.hook.goal = Hol das Seil ein. Wenn es stark zieht, lass locker, sonst reißt es. | Wind in the rope. When it pulls hard, let go, or it will snap.
 
-$game.leave = Lassen | Leave it
+$game.leave = Aufhören | Stop
 $game.turn = Drehen | Turn
 $game.space = LEERTASTE | SPACE
 $game.slice.go = Anhalten | Stop
-$game.tuner.pitch = Höhe | Pitch
-$game.tuner.loud = Weite | Width
+$game.tuner.pitch = Tonhöhe | Pitch
+$game.tuner.loud = Lautstärke | Volume
 $game.gears.play = Anhören | Listen
-$game.hook.wind = Halten: einholen | Hold: wind in
+$game.hook.wind = Gedrückt halten: einholen | Hold: wind in
 $game.board.number = Frage {0} von {1} | Question {0} of {1}
 $game.board.place = Spur {0} | Trace {0}
 $game.board.look = Klick auf eine Spur, die etwas über diese Frage verrät. | Click on a trace that tells you something about this question.

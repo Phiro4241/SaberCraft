@@ -1,14 +1,14 @@
 # The hand lamp and the lamps of the coast. (Phase 34)
 
 $use.lamp = Lampe anzünden | Light the lamp
-$lamp.low = Die Glut wird schwach. | The ember is growing weak.
-$lamp.gone = Die Lampe ist aus. | The lamp is out.
-$lamp.empty = Nur noch Asche. An einer brennenden Lampe glüht sie wieder auf. | Only ashes. Near a burning lamp it will glow again.
-$lamp.none = Du hast keine Lampe bei dir. | You have no lamp with you.
-$lamp.lit.1 = Eine von sieben, sagt die Kerbe im Stein. Von irgendwo bellt etwas und läuft davon. | One of seven, says the notch in the stone. Somewhere something barks and runs away.
-$lamp.lit.2 = Zwei. In Kielhafen macht jemand ein Fenster auf, um besser zu sehen. | Two. In Keelhaven somebody opens a window to see better.
-$lamp.lit.3 = Drei. Man könnte jetzt fast eine Linie zwischen ihnen ziehen. | Three. You could almost draw a line between them now.
-$lamp.lit.4 = Vier. Aus der Ferne sehen sie aus wie Boote auf dem Heimweg. | Four. From afar they look like boats on their way home.
-$lamp.lit.5 = Fünf. Jemand hat hier Öl hingestellt. Für die nächste Person, die vorbeikommt. | Five. Somebody has left oil here. For whoever comes by next.
-$lamp.lit.6 = Sechs. Unten im Nebel dreht etwas Großes langsam bei. | Six. Down in the fog something large is slowly turning towards the light.
-$lamp.lit.7 = Sieben. Die alte Küstenlinie steht wieder da. Nur das Wasser fehlt noch. | Seven. The old coastline stands there again. Only the water is missing.
+$lamp.low = Deine Handlampe geht bald aus. | Your hand lamp is about to go out.
+$lamp.gone = Deine Handlampe ist aus. | Your hand lamp has gone out.
+$lamp.empty = Deine Handlampe ist leer. Neben einer brennenden Lampe füllt sie sich wieder auf. | Your hand lamp is empty. Stand near a burning lamp and it will fill up again.
+$lamp.none = Du hast noch keine Handlampe. | You don't have a hand lamp yet.
+$lamp.lit.1 = Die erste von sieben alten Küstenlampen brennt wieder. Ihr Licht hält die Nebelhunde fern. | The first of seven old coast lamps is burning again. Its light keeps the fogjaws away.
+$lamp.lit.2 = Zwei von sieben Küstenlampen brennen. In Kielhafen öffnet jemand das Fenster, um sie zu sehen. | Two of the seven coast lamps are burning. In Keelhaven somebody opens a window to look at them.
+$lamp.lit.3 = Drei von sieben Küstenlampen brennen. Man erkennt schon, wo früher die Küste war. | Three of the seven coast lamps are burning. You can begin to see where the coast used to be.
+$lamp.lit.4 = Vier von sieben Küstenlampen brennen. Von Weitem sehen sie aus wie Boote auf dem Heimweg. | Four of the seven coast lamps are burning. From far away they look like boats on their way home.
+$lamp.lit.5 = Fünf von sieben Küstenlampen brennen. Jemand hat hier Öl zum Nachfüllen hingestellt. | Five of the seven coast lamps are burning. Somebody has left some oil here for refilling it.
+$lamp.lit.6 = Sechs von sieben Küstenlampen brennen. Unten im Nebel dreht sich etwas Großes zum Licht um. | Six of the seven coast lamps are burning. Down in the fog something large turns towards the light.
+$lamp.lit.7 = Alle sieben Küstenlampen brennen wieder. So sah die Küste aus, als hier noch Boote fuhren. | All seven coast lamps are burning again. This is how the coast looked when boats still sailed here.

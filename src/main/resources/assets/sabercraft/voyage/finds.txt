@@ -6,13 +6,13 @@ $use.find.part = Aufheben | Pick up
 $use.find.crystal = Kristall nehmen | Take the crystal
 $use.find.credits = Beutel einstecken | Take the pouch
 $use.find.crate = Kiste öffnen | Open the crate
-$use.look = Ansehen | Look closer
+$use.look = Ansehen | Take a look
 
 $toast.shell = Stimmenmuschel | Voice shell
 $toast.find = Gefunden | Found
 $toast.trace = Spur gefunden | Trace found
-$find.white.no = Er rührt sich nicht. Als wartete er, bis du alles gelernt hast. | It will not move. As if it were waiting until you have learnt everything.
-$find.crate.oil = Etwas Lampenöl ist auch dabei. | There is some lamp oil in it, too.
+$find.white.no = Der weiße Kristall lässt sich nicht lösen. Erst musst du alle Fähigkeiten der Macht gelernt haben. | The white crystal won't come loose. You have to learn every Force ability first.
+$find.crate.oil = Etwas Lampenöl ist auch dabei. | There's some lamp oil in it as well.
 $find.crate.bacta = Eine Bacta-Ampulle, noch versiegelt. | A bacta vial, still sealed.
 
 # --- Voices of one night ---------------------------------------------------------------------------------
@@ -20,253 +20,253 @@ $find.crate.bacta = Eine Bacta-Ampulle, noch versiegelt. | A bacta vial, still s
 $who.shell.1 = Eine Fischhändlerin | A fishmonger
 $item.shell.1 = Stimmenmuschel: Die Fischhändlerin | Voice shell: The fishmonger
 $shell.1.title = Die Fischhändlerin | The fishmonger
-$shell.1.1 = Geht das so? Einfach reinsprechen? ... Also gut. Für meine Schwester. | Is this right? Just talk into it? ... All right then. For my sister.
-$shell.1.2 = Das Wasser steht heute ganz still. Kein Fisch, keine Möwe. Nicht mal die Katze will raus. | The water is very still today. No fish, no gulls. Even the cat won't go out.
-$shell.1.3 = Ich mach den Stand früher zu. Morgen hol ich's nach. | I'll close the stall early. I'll make up for it tomorrow.
+$shell.1.1 = Geht das so? Einfach reinsprechen? ... Also gut. Das ist für meine Schwester. | Does this work? Do I just talk into it? ... All right then. This is for my sister.
+$shell.1.2 = Das Wasser ist heute unheimlich still. Keine Fische, keine Möwen. Nicht einmal die Katze will raus. | The water is eerily still today. No fish, no gulls. Even the cat won't go out.
+$shell.1.3 = Ich mach den Stand heute früher zu. Morgen bleib ich dafür länger. | I'm closing the stall early today. I'll stay longer tomorrow to make up for it.
 
 $who.shell.2 = Jemand von den Docks | Someone from the docks
 $item.shell.2 = Stimmenmuschel: Die Leiter | Voice shell: The ladder
 $shell.2.title = Die Leiter | The ladder
-$shell.2.1 = Zwölf Boote draußen, neun zurück. Die drei sind immer die letzten, ich weiß. | Twelve boats out, nine back. Those three are always the last, I know.
-$shell.2.2 = Trotzdem. Ich lass die Leiter unten. | Still. I'm leaving the ladder down.
-$shell.2.3 = Falls einer von euch das hört: Die Leiter ist unten. | If one of you hears this: the ladder is down.
+$shell.2.1 = Zwölf Boote sind raus, neun sind zurück. Die drei kommen immer als Letzte, ich weiß. | Twelve boats went out, nine are back. Those three are always the last ones in, I know.
+$shell.2.2 = Aber heute hab ich ein schlechtes Gefühl. Ich lass die Leiter unten. | But I've got a bad feeling today. I'm leaving the ladder down.
+$shell.2.3 = Falls einer von euch das hört: Die Leiter ist unten. Ihr könnt jederzeit hoch. | If any of you hears this: the ladder is down. You can come up any time.
 
 $who.shell.3 = Ein Junge | A boy
 $item.shell.3 = Stimmenmuschel: Der Junge im Boot | Voice shell: The boy in the boat
 $shell.3.title = Der Junge im Boot | The boy in the boat
-$shell.3.1 = Großvater sagt, ich soll erzählen, was ich sehe. Ich seh nichts. Das Meer ist weg. | Grandfather says I should tell what I see. I don't see anything. The sea is gone.
-$shell.3.2 = Wir sitzen auf dem Grund. Das Boot ist heil. Rundherum zappelt alles. | We're sitting on the bottom. The boat is fine. Everything around us is flapping.
-$shell.3.3 = Erst hat er gelacht. Dann hat er mir seine Jacke gegeben. | First he laughed. Then he gave me his jacket.
+$shell.3.1 = Großvater sagt, ich soll erzählen, was ich sehe. Ich seh kein Wasser mehr. Das Meer ist weg. | Grandfather says I should tell you what I can see. I can't see any water. The sea is gone.
+$shell.3.2 = Unser Boot liegt auf dem Meeresboden. Es ist noch ganz. Überall um uns herum zappeln Fische. | Our boat is lying on the bottom of the sea. It's still in one piece. There are fish flapping all around us.
+$shell.3.3 = Großvater hat gelacht, damit ich keine Angst habe. Dann hat er mir seine Jacke gegeben. | Grandfather laughed so that I wouldn't be scared. Then he gave me his jacket.
 
 $who.shell.4 = Eine Bäuerin | A farmer
 $item.shell.4 = Stimmenmuschel: Von oben | Voice shell: From above
 $shell.4.title = Von oben | From above
-$shell.4.1 = Von hier hat man alles gesehen. Ich wollte, es wär neblig gewesen. | You could see everything from here. I wish there had been fog.
-$shell.4.2 = Es ging hinaus, auf einmal, wie ein Tuch, das einer vom Tisch zieht. Dann ist es aufgestanden. | It went out all at once, like a cloth pulled off a table. Then it stood up.
-$shell.4.3 = Weiß. Höher als wir. Und es hat geleuchtet. | White. Higher than us. And it was glowing.
-$shell.4.4 = Die Kinder haben gefragt, ob das schön ist. Ich hab Ja gesagt. | The children asked if it was beautiful. I said yes.
+$shell.4.1 = Von unserem Hof aus hat man alles gesehen. Ich wünschte, wir hätten es nicht gesehen. | From our farm you could see everything. I wish we hadn't.
+$shell.4.2 = Das ganze Meer ist auf einmal hinausgelaufen, als hätte jemand ein Tuch vom Tisch gezogen. Und dann hat es sich weit draußen aufgetürmt. | The whole sea ran out at once, as if somebody had pulled a cloth off a table. And then it piled up, far out there.
+$shell.4.3 = Eine weiße Wand, höher als unsere Klippe. Und sie hat geleuchtet. | A white wall, higher than our cliff. And it was glowing.
+$shell.4.4 = Die Kinder haben gefragt, ob das schön ist. Ich hab Ja gesagt. Was hätte ich denn sagen sollen? | The children asked if it was beautiful. I said yes. What else could I have said?
 
 $who.shell.5 = Ein Lehrer | A teacher
-$item.shell.5 = Stimmenmuschel: Drei Atemzüge | Voice shell: Three breaths
-$shell.5.title = Drei Atemzüge | Three breaths
-$shell.5.1 = Die Glocken läuten, und niemand steht am Seil. Ich war oben und hab nachgesehen. | The bells are ringing and nobody is at the rope. I went up and looked.
-$shell.5.2 = Davor war es still. Nicht leise. Still. Drei Atemzüge vielleicht. | Before that it was silent. Not quiet. Silent. Three breaths, perhaps.
-$shell.5.3 = Die halbe Klasse hat geweint und konnte nicht sagen, warum. Die andere Hälfte hat gar nichts gemerkt. | Half the class was crying and couldn't say why. The other half hadn't noticed a thing.
+$item.shell.5 = Stimmenmuschel: Die Stille | Voice shell: The silence
+$shell.5.title = Die Stille | The silence
+$shell.5.1 = Alle Glocken läuten, und keiner zieht am Seil. Ich bin extra hochgestiegen und hab nachgesehen. | All the bells are ringing, and nobody is pulling the rope. I climbed all the way up to check.
+$shell.5.2 = Kurz davor war es völlig still. Kein Wind, kein Vogel, nicht einmal der eigene Atem. Etwa drei Sekunden lang. | Just before that there was no sound at all. No wind, no birds, not even your own breath. For about three seconds.
+$shell.5.3 = Die halbe Klasse hat plötzlich geweint und wusste nicht, warum. Die andere Hälfte hat gar nichts gemerkt. | Half the class suddenly burst into tears and didn't know why. The other half hadn't noticed a thing.
 
 $who.shell.6 = Jemand am Steuer | Someone at the helm
 $item.shell.6 = Stimmenmuschel: Achtundzwanzig Gurte | Voice shell: Twenty-eight belts
 $shell.6.title = Achtundzwanzig Gurte | Twenty-eight belts
-$shell.6.1 = Achtundzwanzig Plätze, achtundzwanzig Gurte. Einer ist viel zu groß für das, was drin sitzt. | Twenty-eight seats, twenty-eight belts. One is far too big for what's sitting in it.
-$shell.6.2 = Sie singen. Ich hab gesagt, seid still, man hört uns doch. Jetzt singen sie leise. | They're singing. I told them to hush, we'll be heard. Now they're singing quietly.
-$shell.6.3 = Ich flieg einen Umweg. Wenn einer fragt: Ich war nie hier. | I'm taking the long way round. If anyone asks: I was never here.
+$shell.6.1 = Achtundzwanzig Plätze, achtundzwanzig Kinder. Einen Gurt hab ich kürzer geschnitten. Das Kind auf dem letzten Platz ist erst fünf. | Twenty-eight seats, twenty-eight children. I cut one of the belts shorter. The child in the last seat is only five.
+$shell.6.2 = Sie singen. Ich hab gesagt, sie sollen still sein, weil man uns sonst hört. Jetzt singen sie leise. | They're singing. I told them to be quiet or we'll be heard. Now they're singing quietly.
+$shell.6.3 = Ich fliege einen Umweg, damit uns keiner folgt. Falls jemand fragt: Ich war nie hier. | I'm taking the long way round so that nobody can follow us. If anyone asks: I was never here.
 
 $who.shell.7 = Jemand vom Zoll | Someone from customs
 $item.shell.7 = Stimmenmuschel: Das Wachbuch | Voice shell: The logbook
 $shell.7.title = Das Wachbuch | The logbook
-$shell.7.1 = Befehl: Kein Schiff verlässt den Hafen. Unterschrieben, bevor das Wasser weg war. Ich hab auf die Uhr gesehen. | Orders: no ship leaves harbour. Signed before the water was gone. I looked at the clock.
-$shell.7.2 = Am Alten Kai ging trotzdem eins raus. Ohne Lichter. | One went out from the Old Quay all the same. No lights.
-$shell.7.3 = Ich hab's ins Buch geschrieben. Dann war es kalt, und ich hab die Seite für den Ofen gebraucht. | I wrote it in the book. Then it was cold, and I needed the page for the stove.
+$shell.7.1 = Befehl von oben: Kein Schiff darf den Hafen verlassen. Unterschrieben war er schon, bevor das Meer verschwunden ist. Ich hab auf die Uhrzeit gesehen. | Orders from above: no ship may leave the harbour. They were signed before the sea disappeared. I checked the time on them.
+$shell.7.2 = Am Alten Kai ist trotzdem ein Schiff gestartet, ohne Lichter. | One ship took off from the Old Quay all the same, without any lights.
+$shell.7.3 = Ich hätte es melden müssen. Ich hab die Seite aus dem Wachbuch gerissen und in den Ofen gesteckt. | I should have reported it. I tore the page out of the logbook and put it in the stove.
 
 $who.shell.8 = Jemand aus dem Labor | Someone from the lab
 $item.shell.8 = Stimmenmuschel: Versuch eins | Voice shell: Trial one
 $shell.8.title = Versuch eins | Trial one
-$shell.8.1 = Versuch eins. Drei Sekunden, hat sie gesagt. Länger nicht. | Trial one. Three seconds, she said. No longer.
-$shell.8.2 = Die Anzeigen sind auf null gegangen. Alle. Auch die, die nicht angeschlossen waren. | The displays went to zero. All of them. Even the ones that weren't connected.
-$shell.8.3 = Dann hat oben einer gerufen: Wo ist das Meer. | Then someone shouted from above: Where is the sea.
-$shell.8.4 = Sie hat es aufgeschrieben. Mit Uhrzeit. | She wrote it down. With the time.
+$shell.8.1 = Versuch eins. Wir schalten die Singsteine drei Sekunden lang stumm. Länger nicht, hat Direktorin Thorne gesagt. | Trial one. We silence the singing stones for three seconds. No longer than that, Director Thorne said.
+$shell.8.2 = Alle Anzeigen sind auf null gefallen. Auch die, die gar nicht angeschlossen waren. | Every display dropped to zero. Even the ones that weren't plugged in.
+$shell.8.3 = Dann hat oben jemand gerufen: Das Meer ist weg! | Then somebody up above shouted: the sea's gone!
+$shell.8.4 = Direktorin Thorne ist nicht einmal erschrocken. Sie hat auf die Uhr gesehen und es aufgeschrieben. | Director Thorne didn't even flinch. She looked at the clock and wrote it down.
 
 $who.shell.9 = Jemand, der getaucht ist | Someone who dived
-$item.shell.9 = Stimmenmuschel: Vierzig Faden | Voice shell: Forty fathoms
-$shell.9.title = Vierzig Faden | Forty fathoms
-$shell.9.1 = Vierzig Faden tief war ich, als es aufgehört hat. Die Großen singen da unten. Oben hört man das nicht. | I was forty fathoms down when it stopped. The big ones sing down there. You can't hear it from above.
-$shell.9.2 = Mitten im Ton haben sie aufgehört. Dann war kein Wasser mehr um mich. | They stopped in the middle of a note. Then there was no water round me any more.
-$shell.9.3 = Einer hat mich getragen. Frag nicht, wie. Bis an den Rand hat er mich getragen, und dann lag er da. | One of them carried me. Don't ask how. It carried me to the edge, and then it lay there.
+$item.shell.9 = Stimmenmuschel: Siebzig Meter tief | Voice shell: Seventy metres down
+$shell.9.title = Siebzig Meter tief | Seventy metres down
+$shell.9.1 = Ich war siebzig Meter tief, als es passiert ist. Da unten singen die Tiefsänger. Oben hört man das nicht. | I was seventy metres down when it happened. The deepsingers sing down there. You can't hear it from above.
+$shell.9.2 = Mitten im Ton haben sie aufgehört. Und dann war kein Wasser mehr um mich. | They stopped in the middle of a note. And then there was no more water around me.
+$shell.9.3 = Einer von ihnen hat mich auf dem Rücken bis zum Rand getragen. Ich lebe noch. Er nicht. | One of them carried me to the edge on its back. I'm still alive. It isn't.
 
 $who.shell.10 = Eine Köchin | A cook
 $item.shell.10 = Stimmenmuschel: Neunundzwanzig Teller | Voice shell: Twenty-nine plates
 $shell.10.title = Neunundzwanzig Teller | Twenty-nine plates
-$shell.10.1 = Neunundzwanzig Teller. Ich deck sie hin, irgendwas muss man ja tun. | Twenty-nine plates. I'm laying them out, you have to do something.
-$shell.10.2 = Sie hat sie an der Tür gezählt, bei jedem die Hand auf dem Kopf. Dann hat einer die Zahl der Plätze gerufen, und sie hat noch mal gezählt. | She counted them at the door, her hand on every head. Then somebody called out the number of seats, and she counted again.
-$shell.10.3 = Ich bin dann gegangen. Einer muss es ja sagen. Ich bin gegangen. | Then I left. Somebody has to say it. I left.
+$shell.10.1 = Neunundzwanzig Teller. Ich decke den Tisch, obwohl keiner essen wird. Irgendetwas muss ich ja tun. | Twenty-nine plates. I'm laying the table although nobody is going to eat. I have to do something.
+$shell.10.2 = Ilyra hat die Kinder an der Tür gezählt. Neunundzwanzig. Dann hat jemand gerufen, dass das Schiff nur achtundzwanzig Plätze hat, und sie hat noch einmal gezählt. | Ilyra counted the children at the door. Twenty-nine. Then somebody shouted that the ship only has twenty-eight seats, and she counted them again.
+$shell.10.3 = Da bin ich gegangen. Ich hätte helfen müssen, und ich bin gegangen. Irgendwem muss ich das sagen. | That's when I left. I should have helped, and I left. I have to tell somebody.
 
 $who.shell.11 = Jemand vom Leuchtturm | Someone from the lighthouse
 $item.shell.11 = Stimmenmuschel: Am Morgen danach | Voice shell: The morning after
 $shell.11.title = Am Morgen danach | The morning after
-$shell.11.1 = Ich dreh die Lampe langsamer als sonst. Dann sieht man sie länger. | I'm turning the lamp slower than usual. That way you can see it longer.
-$shell.11.2 = Am Morgen kam eine Frau übers Becken gelaufen. Zu Fuß, wo gestern noch Meer war. | In the morning a woman came running across the basin. On foot, where yesterday there was sea.
-$shell.11.3 = Sie hat gefragt, ob am Kai noch jemand unter der Lampe steht. Ich hab durchs Glas gesehen. | She asked whether anyone was still standing under the lamp on the quay. I looked through the glass.
-$shell.11.4 = Die Lampe ist aus, hab ich gesagt. Seitdem mach ich meine auch nicht mehr an. | The lamp is out, I said. I haven't lit mine since.
+$shell.11.1 = Ich lasse das Licht heute langsamer kreisen als sonst. Falls noch jemand da draußen ist. | I'm turning the light more slowly than usual today. In case somebody is still out there.
+$shell.11.2 = Heute früh kam eine Frau durch das leere Hafenbecken gelaufen. Zu Fuß, wo gestern noch Meer war. | Early this morning a woman came running through the empty harbour basin. On foot, where there was sea yesterday.
+$shell.11.3 = Sie hat gefragt, ob am Alten Kai noch ein Junge unter der Lampe steht. Ich hab durchs Fernglas gesehen. | She asked whether there was still a boy standing under the lamp on the Old Quay. I looked through the spyglass.
+$shell.11.4 = Da war niemand mehr. Ich musste es ihr sagen. Danach wollte ich mein Licht nie wieder anmachen. | There was nobody there. I had to tell her. After that I never wanted to light my lamp again.
 
 $who.shell.12 = Ein Kind | A child
 $item.shell.12 = Stimmenmuschel: Unter der Lampe | Voice shell: Under the lamp
 $shell.12.title = Unter der Lampe | Under the lamp
-$shell.12.1 = Wenn man reinspricht, bleibt es drin, hat sie gesagt. Also. | If you talk into it, it stays inside, she said. So.
-$shell.12.2 = Ich steh an der Lampe. Es ist nicht schlimm. Ich hab den besseren Platz, man sieht alles. | I'm by the lamp. It's not bad. I've got the better spot, you can see everything.
-$shell.12.3 = Ich sing einfach weiter. Dann hören sie, wo ich bin. | I'll just keep singing. Then they'll hear where I am.
-$shell.12.4 = Da kommen welche. Sie haben Lichter. | There's somebody coming. They have lights.
-$shell.12.5 = ... Sie haben gar nicht gefragt, ob ich warte. | ... They never even asked if I was waiting.
+$shell.12.1 = Ilyra hat gesagt, was man in die Muschel spricht, das bleibt drin. Also. | Ilyra said that whatever you say into the shell stays inside. So.
+$shell.12.2 = Ich stehe unter der Lampe am Kai und warte, bis sie mich holen. Es ist nicht schlimm. Von hier sieht man alles. | I'm standing under the lamp on the quay, waiting for them to come and get me. It's not so bad. You can see everything from here.
+$shell.12.3 = Ich singe einfach weiter. Dann hören sie, wo ich bin. | I'll just keep singing. Then they'll hear where I am.
+$shell.12.4 = Da kommen welche! Ich sehe Lichter! | Somebody's coming! I can see lights!
+$shell.12.5 = ... Das sind Soldaten. | ... They're soldiers.
 
 # --- Datapads --------------------------------------------------------------------------------------------------
 
 $item.pad.1 = Datapad: Bekanntmachung 88 | Datapad: Notice 88
 $pad.1.title = Bekanntmachung 88 | Notice 88
-$pad.1.text = Lampenöl wird ab sofort besteuert, da Licht eine Leistung des Hafens ist. Zuwiderhandlung: 40 Credits. Gezeichnet, Zollfeste.
+$pad.1.text = Lampenöl wird ab sofort besteuert, da Licht eine Leistung des Hafens ist. Wer nicht zahlt, zahlt 40 Credits Strafe. Gezeichnet: Zollfeste. | Lamp oil is taxed with immediate effect, light being a service provided by the harbour. Failure to pay: a fine of 40 credits. Signed: Customs Fort.
   | Lamp oil is taxed with immediate effect, light being a service of the harbour. Violation: 40 credits. Signed, Customs Fort.
-$pad.1.hand = (Darunter, mit Kohle:) Dann sitzt halt im Dunkeln. (In anderer Schrift:) Tun wir. Mit euch.
+$pad.1.hand = (Mit Kohle daruntergeschrieben:) Dann sitzt ihr eben bald selbst im Dunkeln! | (Added below in charcoal:) Then you'll soon be sitting in the dark yourselves!
   | (Below, in charcoal:) Then sit in the dark. (In another hand:) We do. With you.
 
 $item.pad.2 = Datapad: Siebter Antrag | Datapad: Seventh request
 $pad.2.title = Siebter Antrag | Seventh request
-$pad.2.text = Ich bitte zum siebten Mal um Versetzung. Kein bestimmter Ort. Ein Posten mit Wetter genügt, irgendeinem Wetter. Der Nebel ist kein Wetter. Er wartet.
+$pad.2.text = Hiermit bitte ich zum siebten Mal um Versetzung. Der Ort ist mir egal, Hauptsache ohne Nebel. Er kommt jeden Abend bis an mein Fenster, und ich habe das Gefühl, dass er mich ansieht. | I hereby request a transfer for the seventh time. I don't mind where, as long as there is no fog. Every evening it comes right up to my window, and I have the feeling that it is looking at me.
   | I request a transfer for the seventh time. No particular place. A post with weather would do, any weather. The fog is not weather. It waits.
-$pad.2.hand = (Nicht abgeschickt. Die sechs davor auch nicht.)
+$pad.2.hand = (Nie abgeschickt. Die sechs Anträge davor auch nicht.) | (Never sent. Nor were the six requests before it.)
   | (Not sent. Neither were the six before it.)
 
 $item.pad.3 = Datapad: Wachbuch, Posten vier | Datapad: Guard log, post four
 $pad.3.title = Wachbuch, Posten vier | Guard log, post four
-$pad.3.text = 21:40 Nebel. 21:50 Nebel. 22:00 Nebel singt. 22:01 Eintrag gestrichen auf Anweisung. 22:10 Nebel. 22:20 Nebel. 22:30 Nebel, zweistimmig.
+$pad.3.text = 21:40 Uhr: Nebel. 21:50 Uhr: Nebel. 22:00 Uhr: Der Nebel singt. 22:01 Uhr: Eintrag auf Anweisung gestrichen. 22:10 Uhr: Nebel. 22:20 Uhr: Nebel. 22:30 Uhr: Nebel, jetzt zweistimmig. | 21:40: fog. 21:50: fog. 22:00: the fog is singing. 22:01: entry struck out by order. 22:10: fog. 22:20: fog. 22:30: fog, now in two voices.
   | 21:40 fog. 21:50 fog. 22:00 fog is singing. 22:01 entry struck out by order. 22:10 fog. 22:20 fog. 22:30 fog, two voices.
-$pad.3.hand = (Am Rand:) Wer das streicht, macht die nächste Nachtwache selbst.
+$pad.3.hand = (Am Rand:) Wer das noch einmal streicht, macht die nächste Nachtwache selbst. | (In the margin:) Whoever strikes that out again can do the next night watch himself.
   | (In the margin:) Whoever strikes this out takes the next night watch himself.
 
 $item.pad.4 = Datapad: Schlafprotokoll | Datapad: Sleep record
-$pad.4.title = Schlafprotokoll | Sleep record
-$pad.4.text = Nacht 1: Albträume in allen Betten. Nacht 9: zwei. Nacht 14: keine Träume mehr. Bewertung: Erfolg.
+$pad.4.title = Schlafprotokoll, Station Dämmerung | Sleep record, Station Dusk
+$pad.4.text = Nacht 1: Alle Patienten haben Albträume. Nacht 9: nur noch zwei. Nacht 14: Kein Patient träumt mehr. Bewertung: voller Erfolg. | Night 1: every patient has nightmares. Night 9: only two. Night 14: no patient dreams any more. Assessment: complete success.
   | Night 1: nightmares in every bed. Night 9: two. Night 14: no more dreams. Assessment: success.
-$pad.4.hand = Nacht 15: Eine Pflegekraft fragt, ob sie nicht mehr träumen sollten oder nicht mehr aufwachen. Vermerk: versetzt.
+$pad.4.hand = Nacht 15: Eine Pflegerin meldet, dass die Patienten auch tagsüber kaum noch wach werden. Vermerk: Pflegerin versetzt. | Night 15: a nurse reports that the patients hardly wake up in the daytime either. Note: nurse transferred.
   | Night 15: One of the nurses asks whether they were meant to stop dreaming or to stop waking. Note: transferred.
 
 $item.pad.5 = Datapad: Materialanforderung | Datapad: Requisition
 $pad.5.title = Materialanforderung | Requisition
-$pad.5.text = Angefordert: 27 Stühle, gepolstert. Begründung: Gäste. Rückfrage der Beschaffung: Welcher Posten hat siebenundzwanzig Gäste?
+$pad.5.text = Angefordert: 27 gepolsterte Stühle. Begründung: Gäste. Rückfrage der Beschaffung: Welcher Außenposten hat denn siebenundzwanzig Gäste? | Requested: 27 padded chairs. Reason: guests. Query from procurement: what sort of outpost has twenty-seven guests?
   | Requested: 27 chairs, padded. Reason: guests. Query from procurement: What post has twenty-seven guests?
-$pad.5.hand = Antwort: Keine weiteren Rückfragen. (Geliefert wurden 26 und ein Hocker.)
+$pad.5.hand = Antwort von Direktorin Thorne: Keine weiteren Fragen. (Geliefert: 26 Stühle und ein Hocker.) | Reply from Director Thorne: no further questions. (Delivered: 26 chairs and one stool.)
   | Reply: No further queries. (Delivered: 26 and one stool.)
 
 $item.pad.6 = Datapad: Pegelbuch | Datapad: Gauge book
 $pad.6.title = Pegelbuch, letzte Seite | Gauge book, last page
-$pad.6.text = 18:00 Pegel null. 19:00 Pegel null. 20:00 Pegel null. Ich trag es trotzdem ein. Wenn keiner mehr misst, ist es, als wär nie Wasser da gewesen.
+$pad.6.text = 18:00 Uhr: Wasserstand null. 19:00 Uhr: null. 20:00 Uhr: null. Ich messe trotzdem weiter. Sonst vergessen die Leute noch, dass hier einmal Wasser war. | 18:00: water level zero. 19:00: zero. 20:00: zero. I keep measuring all the same. Otherwise people will forget there was ever water here.
   | 18:00 level zero. 19:00 level zero. 20:00 level zero. I enter it all the same. If nobody measures any more, it is as if there had never been water.
-$pad.6.hand = 21:00 Pegel null. Die Maschine sagt Gute Nacht. Ich hab ihr das nicht beigebracht.
+$pad.6.hand = 21:00 Uhr: null. Der Droide hat mir Gute Nacht gesagt. Ich habe ihm das nie beigebracht. | 21:00: zero. The droid said good night to me. I never taught it that.
   | 21:00 level zero. The machine says good night. I never taught it that.
 
 $item.pad.7 = Datapad: Packliste | Datapad: Packing list
 $pad.7.title = Packliste Bucht | Packing list, cove
-$pad.7.text = Decken, zwölf. Funkgerät, halbes. Kiste „Carida, Depot C-3“, bitte nicht öffnen, wir haben Kestrel versprochen, nicht zu fragen. Kaffee: leer.
+$pad.7.text = Decken: zwölf. Funkgerät: ein halbes. Kiste „Carida, Depot C-3“: bitte nicht öffnen, wir haben Kestrel versprochen, keine Fragen zu stellen. Kaffee: leer. | Blankets: twelve. Radio sets: half of one. Crate marked "Carida, Depot C-3": please don't open, we promised Kestrel not to ask any questions. Coffee: empty.
   | Blankets, twelve. Radio set, half. Crate marked "Carida, Depot C-3", please don't open, we promised Kestrel not to ask. Coffee: empty.
-$pad.7.hand = Falls du das liest und nicht zu uns gehörst: Der Kaffee war schon leer.
+$pad.7.hand = Falls du das liest und nicht zu uns gehörst: Der Kaffee war wirklich schon leer. | If you're reading this and you're not one of us: the coffee really was empty already.
   | If you are reading this and you are not one of us: the coffee was already empty.
 
 $item.pad.8 = Datapad: Salzpreise | Datapad: Price of salt
 $pad.8.title = Was Salz kostet | What salt costs
-$pad.8.text = Grobes Salz: drei. Feines Salz: fünf. Salz aus den Wracks: neun, und du hörst dir die Geschichte dazu an.
+$pad.8.text = Grobes Salz: drei Credits. Feines Salz: fünf Credits. Salz aus den Wracks: neun Credits, die Geschichte zum Schiff gibt es dazu. | Coarse salt: three credits. Fine salt: five credits. Salt from the wrecks: nine credits, with the story of the ship thrown in.
   | Coarse salt: three. Fine salt: five. Salt from the wrecks: nine, and you listen to the story that comes with it.
-$pad.8.hand = Salz ohne Geschichte haben wir nicht mehr.
+$pad.8.hand = (Darunter:) Salz ohne Geschichte ist zurzeit ausverkauft. | (Below:) Salt without a story is currently sold out.
   | We are out of salt without a story.
 
 $item.pad.9 = Datapad: Regeln fürs Tauchen | Datapad: Rules for divers
 $pad.9.title = Regeln für den Graben | Rules for the Trench
-$pad.9.text = Erstens: nie allein. Zweitens: nie ohne Seil. Drittens: nie dem Licht nach, das singt.
+$pad.9.text = Erstens: Tauche nie allein. Zweitens: Tauche nie ohne Seil. Drittens: Folge nie dem singenden Licht. | One: never dive alone. Two: never dive without a rope. Three: never follow the singing light.
   | One: never alone. Two: never without a rope. Three: never follow the light that sings.
-$pad.9.hand = (Nachtrag:) Drei gebrochen. Eins und zwei dann auch.
+$pad.9.hand = (Später ergänzt:) Bin dem Licht gefolgt. Das Seil war zu kurz, und jetzt bin ich allein hier unten. | (Added later:) Followed the light. The rope was too short, and now I'm down here on my own.
   | (Added later:) Broke three. Then one and two as well.
 
 $item.pad.10 = Datapad: Wettertagebuch | Datapad: Weather diary
 $pad.10.title = Wettertagebuch | Weather diary
-$pad.10.text = Erstes Jahr ohne Meer: kein Regen. Zweites Jahr: kein Regen. Neuntes Jahr: Die Kleine fragt, was Regen ist. Zweiundzwanzigstes Jahr: kein Regen.
+$pad.10.text = Erstes Jahr ohne Meer: kein Regen. Zweites Jahr: kein Regen. Neuntes Jahr: Meine Tochter fragt, was Regen ist. Zweiundzwanzigstes Jahr: kein Regen. | First year without the sea: no rain. Second year: no rain. Ninth year: my daughter asks what rain is. Twenty-second year: no rain.
   | First year without the sea: no rain. Second year: no rain. Ninth year: the little one asks what rain is. Twenty-second year: no rain.
-$pad.10.hand = Den Eimer lass ich draußen.
+$pad.10.hand = Den Eimer lasse ich trotzdem draußen stehen. | I'm still leaving the bucket out.
   | I'm leaving the bucket out.
 
 # --- Parts of a saber, crystals ---------------------------------------------------------------------------------
 
 $part.sentinel = Ilyras Griff | Ilyra's hilt
-$part.sentinel.about = Schwarz und Silber, an einer Stelle glatt gegriffen. | Black and silver, worn smooth in one place.
+$part.sentinel.about = Schwarz und silbern. Der Griff ist an einer Stelle glatt, weil Ilyra ihn jahrelang in der Hand hatte. | Black and silver. The hilt is worn smooth in one place, because Ilyra held it for years.
 $item.part.standard = Schlichter Griff | Plain hilt
 $part.standard = Schlichter Griff | Plain hilt
-$part.standard.about = Flach, ohne Zierrat. Jemand hat ihn gebaut, um ihn zu benutzen. | Flat, no ornament. Somebody built it to be used.
+$part.standard.about = Glatt und schmucklos. Ein Griff für jemanden, der ihn wirklich benutzt. | Smooth and unadorned. A hilt for somebody who really uses it.
 $item.part.guardian = Griff mit Klammer | Clamped hilt
 $part.guardian = Griff mit Klammer | Clamped hilt
-$part.guardian.about = Silber, schwarze Rippen. Die Klammer stammt von einem Boot. | Silver, black ridges. The clamp comes off a boat.
+$part.guardian.about = Silbern mit schwarzen Rippen. Die Klammer stammt von einem Fischerboot. | Silver with black ridges. The clamp comes from a fishing boat.
 $item.part.kenobi = Griff mit Trichter | Flared hilt
 $part.kenobi = Griff mit Trichter | Flared hilt
-$part.kenobi.about = Schwarze Ringe, ein weiter Kragen. Liegt ruhig in der Hand. | Black rings, a wide collar. It rests easily in the hand.
+$part.kenobi.about = Schwarze Ringe und ein weiter Kragen. Liegt ruhig in der Hand. | Black rings and a wide collar. It rests easily in the hand.
 $item.part.skywalker = Eigenbau | Home-built hilt
 $part.skywalker = Eigenbau | Home-built hilt
-$part.skywalker.about = Man sieht, wo beim Bauen jemand geflucht hat. | You can see where somebody swore while building it.
+$part.skywalker.about = Selbst gebaut, und das sieht man. Funktioniert trotzdem einwandfrei. | Home-made, and it shows. It works perfectly all the same.
 $item.part.anakin = Griff mit Krallen | Clawed hilt
 $part.anakin = Griff mit Krallen | Clawed hilt
-$part.anakin.about = Goldener Schalter, scharfer Kragen. Für Leute, die nicht warten. | Golden switch, sharp collar. For people who do not wait.
+$part.anakin.about = Goldener Schalter, scharfkantiger Kragen. Für ungeduldige Leute. | Golden switch, sharp-edged collar. For impatient people.
 $item.part.dooku = Gebogener Griff | Curved hilt
 $part.dooku = Gebogener Griff | Curved hilt
-$part.dooku.about = Leder und Silber. Gemacht zum Fechten, nicht zum Prügeln. | Leather and silver. Made for fencing, not for brawling.
+$part.dooku.about = Leder und Silber. Gemacht zum Fechten, nicht zum Draufhauen. | Leather and silver. Made for fencing, not for bashing.
 $item.part.tano = Schmaler Griff | Slim hilt
 $part.tano = Schmaler Griff | Slim hilt
-$part.tano.about = Weiß und leicht. Er will andersherum gehalten werden. | White and light. It wants to be held the other way round.
+$part.tano.about = Weiß und leicht. Gebaut für jemanden, der die Klinge gern nach hinten hält. | White and light. Built for somebody who likes to hold the blade backwards.
 $item.part.ezra = Klappgriff | Folding hilt
 $part.ezra = Klappgriff | Folding hilt
-$part.ezra.about = Grau und orange, aus drei Dingen gebaut, die etwas anderes waren. | Grey and orange, built from three things that used to be something else.
+$part.ezra.about = Grau und orange, zusammengebaut aus drei ganz anderen Geräten. | Grey and orange, put together from three completely different devices.
 
 $crystal.green = Grün: Ilyras Kristall | Green: Ilyra's crystal
-$crystal.green.about = Er ist wärmer als die Hand, die ihn hält. | It is warmer than the hand that holds it.
+$crystal.green.about = Ilyras Kristall. Er fühlt sich immer ein wenig warm an. | Ilyra's crystal. It always feels a little warm.
 $item.crystal.blue = Blauer Kristall | Blue crystal
 $crystal.blue = Blauer Kristall | Blue crystal
-$crystal.blue.about = Tief wie das, was hier einmal war. | Deep as what was here once.
+$crystal.blue.about = So blau wie das Meer, das hier einmal war. | As blue as the sea that used to be here.
 $item.crystal.purple = Violetter Kristall | Violet crystal
 $crystal.purple = Violetter Kristall | Violet crystal
-$crystal.purple.about = Aus dem Graben. Er summt, wenn man wegsieht. | From the Trench. It hums when you look away.
+$crystal.purple.about = Aus dem Graben. Wenn es ganz still ist, hört man ihn summen. | From the Trench. When it's very quiet you can hear it humming.
 $item.crystal.yellow = Gelber Kristall | Yellow crystal
 $crystal.yellow = Gelber Kristall | Yellow crystal
-$crystal.yellow.about = Eine Lampe, die man nicht füllen muss. | A lamp you never have to fill.
+$crystal.yellow.about = Er leuchtet auch ohne Schwert ein wenig, wie eine kleine Lampe. | It glows a little even without a saber, like a small lamp.
 $item.crystal.red = Roter Kristall | Red crystal
 $crystal.red = Roter Kristall | Red crystal
-$crystal.red.about = Jemand hat ihn dazu gebracht, rot zu sein. Man hört es noch. | Somebody made it be red. You can still hear it.
+$crystal.red.about = Er war nicht immer rot. Jemand hat ihn mit Gewalt dazu gebracht, und das hört man seinem Ton an. | It wasn't always red. Somebody forced it, and you can hear that in its note.
 $item.crystal.white = Weißer Kristall | White crystal
 $crystal.white = Weißer Kristall | White crystal
-$crystal.white.about = Er hat gewartet. | It was waiting.
+$crystal.white.about = Er lag am schwersten erreichbaren Ort von Osmara. Jetzt gehört er dir. | It lay in the hardest place to reach on Osmara. Now it's yours.
 $item.crystal.mute = Stummer Kristall | Mute crystal
 $crystal.mute = Stummer Kristall | Mute crystal
-$crystal.mute.about = Grau, sieben Kanten. Er passt in keinen Griff. Vielleicht gehört er in kein Schwert. | Grey, seven edges. It fits no hilt. Perhaps it does not belong in a sword.
+$crystal.mute.about = Grau, mit sieben Kanten. Er gibt keinen Ton von sich und passt in keinen Schwertgriff. Wozu er gut ist, weiß niemand. | Grey, with seven edges. It makes no sound and fits no saber hilt. Nobody knows what it's for.
 
 # --- Small things to look at (each belongs to the mark of that name) ---------------------------------------------------
 
-$look.town.well = Trocken bis zum Grund. Unten liegen Münzen. Die meisten sind neu. | Dry to the bottom. There are coins down there. Most of them are new.
-$look.town.notice = Gesucht: Katze, grau, eine Flosse. Darunter: Gesucht: Mensch für Katze. | Missing: cat, grey, one fin. Below that: Wanted: human for cat.
-$look.town.quay.lamp = Eine alte Eisenlampe. Am Pfosten ist eine Stelle blank, etwa auf Hüfthöhe. | An old iron lamp. One spot on the post is worn bright, about hip high.
-$look.town.harbour.board = Ankunft, Abfahrt, Ladung. Unter „Wetter“ steht seit Jahren dasselbe Wort. | Arrivals, departures, cargo. Under "Weather" it has said the same word for years.
-$look.town.cantina.stage = Trommeln, eine Laute, ein Glas für Trinkgeld. Im Glas liegt ein Zettel: Danke, reicht. | Drums, a lute, a jar for tips. There is a note in the jar: Thanks, that'll do.
-$look.town.cantina.back = Hier stapelt sich, was niemand bezahlt hat. Auf einer Flasche steht „Dax, 400“. | What nobody paid for is stacked back here. One bottle is marked "Dax, 400".
-$look.town.tower.bell = Im Rand der Glocke sind Kerben. Eine für jeden Abend, bis der Platz ausging. | There are notches in the rim of the bell. One for every evening, until there was no room left.
-$look.town.droidyard = Ein Haufen Greifarme, nach Größe sortiert. Ordnung ist auch eine Art Hoffnung. | A heap of gripper arms, sorted by size. Tidiness is a kind of hope, too.
-$look.town.training = Fußspuren im Holz, immer dieselben Schritte. Jemand übt hier seit Jahren und wird nicht besser. | Footmarks in the wood, always the same steps. Somebody has practised here for years without improving.
-$look.town.roofs.3 = In den Pfosten ist ein kleiner Vogel geritzt. Er sieht nach Westen. | A small bird is scratched into the post. It is looking west.
-$look.town.tunnel.pumps = Die Pumpen laufen noch. Sie pumpen nichts von hier nach dort. | The pumps are still running. They pump nothing from here to there.
-$look.town.workshop.bench = Zwei Tassen. Eine ist sauber und steht schon lange da. | Two cups. One is clean and has been standing there for a long time.
-$look.town.medic.desk = Zwei Listen, dieselbe Handschrift: „bezahlt“ und „bezahlt nie, trotzdem kommen“. | Two lists in the same hand: "paid" and "never pays, come anyway".
-$look.upper.school = Auf der Tafel: „Ein Meer ist ...“ Weiter ist die Klasse nicht gekommen. | On the blackboard: "A sea is ..." The class got no further.
-$look.upper.garden = Ein Becken, das den Tau fängt. Jeden Morgen eine Handbreit. Jeden Abend hat jemand genau die Hälfte genommen. | A basin that catches the dew. A hand's breadth every morning. Every evening somebody has taken exactly half.
-$look.upper.tarn.desk = Zwei Entwürfe derselben Rede. In einem ist das Wort „wir“ durchgestrichen. | Two drafts of the same speech. In one, the word "we" is crossed out.
-$look.names.wall = Manche Namen sind so oft berührt worden, dass man sie nur noch fühlen kann. | Some names have been touched so often that you can only feel them now.
-$look.names.loft = Eine Orgel, gut gestimmt. Auf dem Notenblatt steht nur ein Wort, dreimal unterstrichen: „Leiser.“ | An organ, well in tune. There is a single word on the sheet, underlined three times: "Quieter."
-$look.farms.table2 = Ein Tisch für zwei, am Rand der Klippe. Ein Teller ist leer gegessen. | A table for two at the edge of the cliff. One plate has been eaten clean.
-$look.farms.barn = Heu vom letzten Jahr. Oben ist eine Kuhle hineingelegen. Eine kleine. | Last year's hay. Somebody has lain a hollow into the top. A small one.
-$look.cemetery.tree = Der einzige Baum weit und breit. Jemand gießt ihn. Womit, weiß keiner. | The only tree for miles. Somebody waters it. Nobody knows with what.
-$look.oldquay.crane = Der Haken hängt noch genau dort, wo die letzte Ladung losgemacht wurde. | The hook still hangs exactly where the last load was let go.
-$look.house.swing = Die Schaukel hat drei Paar Kerben im Sitz. Man hat zu dritt darauf gesessen. | There are three pairs of notches in the swing's seat. They used to sit on it three at a time.
-$look.house.kitchen.table = Ins Holz geritzt: „Suppe schon wieder“. In anderer Schrift: „Iss“. | Scratched into the wood: "Soup again". In another hand: "Eat".
-$look.light.stove = Der Tee darauf ist so stark, dass der Löffel sich überlegt, ob er bleibt. | The tea on it is so strong the spoon is thinking about staying.
-$look.light.garden = Tomaten, Kohl und eine Reihe, in der nichts wächst. Gegossen sind alle drei. | Tomatoes, cabbage, and a row where nothing grows. All three have been watered.
-$look.light.boat = Eine Bank aus einem Boot, nach Westen gestellt. Zwei Plätze. Einer ist blank gesessen, der andere wartet. | A bench made from a boat, turned to the west. Two seats. One is worn bright, the other is waiting.
-$look.mist.nets = Die Netze sind feiner als für Fische. Man fängt den Nebel und trinkt ihn am Morgen. | The nets are finer than for fish. You catch the fog and drink it in the morning.
-$look.mist.smoke = An der Räucherstange: „Nicht wenden. Sie wendet sich selbst.“ | On the smoking rack: "Do not turn. It turns on its own."
-$look.mist.under = Unter dem Steg hängt ein zweiter, kleinerer Steg. Kinderhände, gute Knoten. | Under the wharf hangs a second, smaller wharf. Children's hands, good knots.
-$look.flats.well = Das Wasser ist salziger als das Salz. Trotzdem steht ein Becher da. | The water is saltier than the salt. There is a cup all the same.
-$look.flats.camp = Ein Zelt, ein Topf, ein Spiel mit Muscheln. Schwarz ist seit Tagen am Zug. | A tent, a pot, a game with shells. It has been black's move for days.
-$look.wreck.galley = Ein Geschirrtuch, zum Trocknen aufgehängt. Seit zweiundzwanzig Jahren trocken. | A tea towel, hung up to dry. It's been dry for twenty-two years.
-$look.ribs.fire = Die Asche ist warm. An der Rippe darüber zählt jemand Jagden. Oder Freunde. | The ashes are warm. Someone is keeping a tally on the rib above. Of hunts. Or friends.
-$look.trench.kelp = Versteinerter Tang. Er neigt sich noch immer in die letzte Strömung. | Kelp turned to stone. It still leans into the last current.
-$look.fort.mess = Speiseplan, Woche 31: Eintopf. Woche 32: der Eintopf. | Menu, week 31: stew. Week 32: the stew.
-$look.dusk.lobby = Ein Teppich. Der einzige der ganzen Station, und jeder geht außen herum. | A carpet. The only one in the whole station, and everybody walks around it.
-$look.gauge.window = Auf der Scheibe, von innen, mit dem Finger: eine Linie. Daneben: „bis hier“. | On the pane, from inside, drawn with a finger: a line. Next to it: "up to here".
-$look.cove.map = Eine Sternkarte. Sieben Punkte sind umkringelt. Einer davon ist dieser hier. | A star chart. Seven points are circled. One of them is this one.
-$look.cove.bunk = Unter der Koje klebt ein Aufkleber: ein grinsendes Kabeltier mit Pilotenbrille. | There is a sticker under the bunk: a grinning cable-chewer wearing flight goggles.
+$look.town.well = Der Brunnen ist bis zum Grund ausgetrocknet. Unten liegen Münzen, und die meisten sind neu. | The well is dry right down to the bottom. There are coins down there, and most of them are new.
+$look.town.notice = „Entlaufen: Katze, grau, eine Flosse.“ Darunter hat jemand geschrieben: „Hier ist eine Katze. Wer vermisst sie?“ | "Missing: cat, grey, one fin." Below it somebody has written: "There's a cat here. Who's missing one?"
+$look.town.quay.lamp = Eine alte Eisenlampe. Am Pfosten ist eine blanke Stelle, etwa auf Hüfthöhe. Hier hat sich oft ein Kind festgehalten. | An old iron lamp. There's a shiny spot on the post at about hip height. A child used to hold on here a lot.
+$look.town.harbour.board = Ankunft, Abfahrt, Ladung. Unter „Wetter“ steht seit zweiundzwanzig Jahren dasselbe Wort: „Nebel“. | Arrivals, departures, cargo. Under "Weather" it has said the same word for twenty-two years: "Fog".
+$look.town.cantina.stage = Trommeln, eine Laute und ein Glas für Trinkgeld. Darin liegt ein Zettel: „Danke, ihr könnt jetzt aufhören.“ | Drums, a lute and a jar for tips. There's a note in it: "Thanks, you can stop now."
+$look.town.cantina.back = Hier stehen die Flaschen, die noch nicht bezahlt sind. Auf einer klebt ein Zettel: „Dax, 400 Credits“. | This is where the bottles nobody has paid for are kept. One has a label on it: "Dax, 400 credits".
+$look.town.tower.bell = Im Rand der Glocke sind Kerben, eine für jeden Abend, an dem Oswin geläutet hat. Es ist kein Platz mehr für neue. | There are notches in the rim of the bell, one for every evening Oswin has rung it. There's no room left for new ones.
+$look.town.droidyard = Ein Haufen alter Greifarme, sauber nach Größe sortiert. | A heap of old gripper arms, neatly sorted by size.
+$look.town.training = Im Holz sind Fußspuren eingetreten, immer dieselben Schritte. Hier übt jemand seit Jahren. | Footprints are worn into the wood, always the same steps. Somebody has been practising here for years.
+$look.town.roofs.3 = In den Pfosten ist ein kleiner Vogel geritzt. Sein Schnabel zeigt nach Westen. | A small bird is scratched into the post. Its beak points west.
+$look.town.tunnel.pumps = Die Pumpen laufen immer noch, obwohl es seit zweiundzwanzig Jahren nichts mehr abzupumpen gibt. | The pumps are still running, although there has been nothing to pump out for twenty-two years.
+$look.town.workshop.bench = Zwei Tassen. Eine ist benutzt. Die andere ist sauber und schon ganz verstaubt. | Two cups. One has been used. The other is clean and covered in dust.
+$look.town.medic.desk = Zwei Listen in derselben Handschrift. „Hat bezahlt“ steht über der einen, „Kann nicht zahlen, trotzdem behandeln“ über der anderen. | Two lists in the same handwriting. One is headed "Has paid", the other "Can't pay, treat anyway".
+$look.upper.school = An der Tafel steht: „Ein Meer ist ...“ Keines der Kinder konnte den Satz beenden. | On the blackboard it says: "A sea is ..." None of the children could finish the sentence.
+$look.upper.garden = Ein Becken, in dem sich über Nacht Tau sammelt. Wer sich Wasser holt, lässt immer die Hälfte für die anderen. | A basin where dew collects overnight. Whoever takes water always leaves half of it for the others.
+$look.upper.tarn.desk = Zwei Entwürfe für dieselbe Rede. In einem heißt es „wir haben weggesehen“, im anderen „ich habe weggesehen“. | Two drafts of the same speech. One says "we looked away", the other "I looked away".
+$look.names.wall = Hier stehen die Namen aller, die mit dem Meer verschwunden sind. Manche wurden so oft berührt, dass man sie kaum noch lesen kann. | These are the names of everybody who vanished with the sea. Some have been touched so often that you can hardly read them.
+$look.names.loft = Eine alte Orgel. Auf dem Notenblatt steht nur ein Wort, dreimal unterstrichen: „Leiser!“ | An old organ. There's only one word on the sheet music, underlined three times: "Quieter!"
+$look.farms.table2 = Ein Tisch für zwei, direkt am Rand der Klippe. Nur ein Teller ist benutzt. | A table for two, right at the edge of the cliff. Only one of the plates has been used.
+$look.farms.barn = Heu vom letzten Jahr. Oben hat sich jemand eine kleine Kuhle zum Schlafen gemacht. | Last year's hay. Somebody has made a small hollow on top to sleep in.
+$look.cemetery.tree = Der einzige Baum weit und breit. Irgendwer gießt ihn regelmäßig, obwohl Wasser hier so knapp ist. | The only tree for miles around. Somebody waters it regularly, even though water is so scarce here.
+$look.oldquay.crane = Der Haken hängt noch genau so, wie er nach der letzten Ladung vor zweiundzwanzig Jahren hängen geblieben ist. | The hook is still hanging just as it was left after the last load twenty-two years ago.
+$look.house.swing = Die Schaukel ist an drei Stellen abgewetzt. Hier haben immer drei Kinder gleichzeitig gesessen. | The swing is worn in three places. There were always three children sitting on it at once.
+$look.house.kitchen.table = Ins Holz geritzt: „Schon wieder Suppe“. Darunter in einer anderen Schrift: „Iss“. | Scratched into the wood: "Soup again". Below it, in another hand: "Eat it".
+$look.light.stove = Der Tee ist so stark, dass der Löffel darin fast von allein steht. | The tea is so strong that the spoon almost stands up in it by itself.
+$look.light.garden = Tomaten, Kohl und ein leeres Beet. Gegossen sind alle drei. | Tomatoes, cabbage and an empty bed. All three have been watered.
+$look.light.boat = Eine Bank aus einem alten Boot, mit Blick nach Westen. Eine Seite ist blank gesessen, die andere sieht unbenutzt aus. | A bench made from an old boat, facing west. One side is worn smooth, the other looks unused.
+$look.mist.nets = Mit diesen feinen Netzen fangen die Leute den Nebel. Am Morgen tropft Trinkwasser heraus. | People use these fine nets to catch the fog. In the morning drinking water drips out of them.
+$look.mist.smoke = Ein Schild an der Räucherstange: „Bitte nicht wenden. Der Fisch ist noch nicht ganz tot.“ | A sign on the smoking rack: "Please don't turn. The fish is not quite dead yet."
+$look.mist.under = Unter dem Steg haben Kinder einen zweiten, kleineren Steg gebaut. Die Knoten sind erstaunlich gut. | Children have built a second, smaller jetty under the jetty. The knots are surprisingly good.
+$look.flats.well = Das Wasser ist so salzig, dass man es nicht trinken kann. Trotzdem steht ein Becher daneben. | The water is too salty to drink. There's a cup beside it all the same.
+$look.flats.camp = Ein Zelt, ein Topf und ein angefangenes Brettspiel mit Muscheln. Die Spieler sind seit Tagen nicht zurückgekommen. | A tent, a pot and a half-finished board game played with shells. The players haven't been back for days.
+$look.wreck.galley = Ein Geschirrtuch, zum Trocknen aufgehängt. Seit zweiundzwanzig Jahren hat es keiner abgenommen. | A tea towel, hung up to dry. Nobody has taken it down for twenty-two years.
+$look.ribs.fire = Die Asche ist noch warm. An der Rippe darüber sind Striche eingeritzt, einer für jede Jagd. | The ashes are still warm. Marks have been scratched into the rib above, one for every hunt.
+$look.trench.kelp = Versteinerter Tang. Er neigt sich noch immer so, wie ihn die letzte Strömung gebogen hat. | Petrified kelp. It still leans the way the last current bent it.
+$look.fort.mess = Speiseplan. Woche 31: Eintopf. Woche 32: der Rest vom Eintopf. | Menu. Week 31: stew. Week 32: what's left of the stew.
+$look.dusk.lobby = Der einzige Teppich auf der ganzen Station. Er sieht aus, als hätte ihn noch nie jemand betreten. | The only carpet in the whole station. It looks as if nobody has ever set foot on it.
+$look.gauge.window = Jemand hat mit dem Finger eine Linie auf die Scheibe gemalt. Daneben steht: „Bis hier stand das Wasser“. | Somebody has drawn a line on the pane with a finger. Next to it: "The water used to reach up to here".
+$look.cove.map = Eine Sternkarte. Sieben Planeten sind umkringelt. Einer davon ist Osmara. | A star chart. Seven planets are circled. One of them is Osmara.
+$look.cove.bunk = Unter der Koje klebt ein Bild: ein grinsendes Kabeltier mit Pilotenbrille. | There's a sticker under the bunk: a grinning cable-chewer wearing flight goggles.
