@@ -45,22 +45,39 @@ public final class Ways {
 
 	/** The top of the ladder at the end of the ledge. */
 	private static final Vec3 LADDER = new Vec3(398.5, 102.8, 137.5);
+	/** The ladder from the catwalk to the landing pad; the rungs in the rock farther east; the net up to the gallery. */
+	private static final Vec3 PAD = new Vec3(432.5, 106.0, 134.5);
+	private static final Vec3 CHIMNEY = new Vec3(441.5, 91.0, 118.5);
+	private static final Vec3 NET = new Vec3(442.5, 105.0, 110.5);
 
-	/** The marker on the path: along under the wall, down the ladder to the cave, to the grating there, through it. */
+	/** The marker on the path: along under the wall, down the ladder to the cave, to the grating there, through it; or on round the outside and up. */
 	public static Vec3 along(VoyageSession s) {
 		Vec3 pos = s.pos();
 
-		if (pos.y > 101.5 && pos.x >= 390.0 && pos.x < 404.0) {
-			return LADDER;
-		}
+		return switch (words(s)) {
+			case "pipe" -> Route.to(s, Where.of("fort.grate.in").at());
+			case "path" -> pos.y > 101.5 && pos.x >= 390.0 ? LADDER : over(pos.x < 390.0 ? "fort.cliff.2" : "fort.cliff.3");
+			case "climb" -> {
+				if (pos.y > 101.5) {
+					yield pos.x < 436.0 ? PAD : pos.z > 111.5 ? NET : over("fort.roofs.1");
+				}
 
-		String next = pos.y > 98.0 && pos.x < 394.0 ? "fort.cliff.2" : pos.y > 98.0 ? "fort.cliff.3" : pos.x < 418.0 && pos.z > 126.0 ? "fort.cliff.4" : s.has("w.open.fort.grate") ? "fort.grate.in" : "fort.grate";
-		return next.equals("fort.grate.in") ? Route.to(s, Where.of(next).at()) : Where.of(next).at().add(0.0, 1.4, 0.0);
+				yield pos.x < 436.0 && pos.z > 126.5 && pos.y < 92.0 ? over("fort.cliff.5") : pos.x < 436.0 ? PAD : CHIMNEY;
+			}
+			default -> over(pos.x < 418.0 && pos.z > 126.0 ? "fort.cliff.4" : "fort.grate");
+		};
 	}
 
-	/** What is to be done on the path just now: along it, in the cave, through the pipe. */
+	private static Vec3 over(String mark) {
+		return Where.of(mark).at().add(0.0, 1.4, 0.0);
+	}
+
+	/** What is to be done on the path just now: along it, in the cave, through the pipe, or up on the outside. */
 	public static String words(VoyageSession s) {
-		return s.has("w.open.fort.grate") ? "pipe" : s.pos().y > 98.0 && s.pos().x < 420.0 ? "path" : "cave";
+		Vec3 pos = s.pos();
+		// (Beyond the cave: whoever goes on there wants to get up, also when the grating is open.)
+		boolean east = pos.x > 429.0 || pos.x > 420.0 && pos.y > 92.0;
+		return east ? "climb" : s.has("w.open.fort.grate") ? "pipe" : pos.y > 91.0 ? "path" : "cave";
 	}
 
 	/** The marker in the house: the stair down behind the yard, or the corridor of the cells for whoever is under the ground already. */
@@ -211,7 +228,9 @@ public final class Ways {
 			chat(s, "m4.cliff.talk.", new int[] {1, 2, 1, 2, 1, 2, 1, 1}, "g.pad.1", "g.pad.2");
 		}
 
-		if (s.has("w.open.fort.grate")) {
+		if (words(s).equals("climb")) {
+			Help.on(s, "climb", 900, "kestrel", "m4.help.climb");
+		} else if (s.has("w.open.fort.grate")) {
 			Help.on(s, "pipe", 700, "kestrel", "m4.help.pipe");
 		} else if (pos.y > 101.5) {
 			Help.on(s, "ledge", 900, "kestrel", "m4.help.ledge");

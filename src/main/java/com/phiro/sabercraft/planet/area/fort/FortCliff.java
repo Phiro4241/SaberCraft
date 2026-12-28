@@ -223,12 +223,14 @@ final class FortCliff {
 		Building.stilts(c, 408, 86, 136, 413, 137, 5, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
 		Building.stilts(c, 415, 86, 132, 419, 133, 4, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
 
-		// And on from the cave to the eastern terrace under the light: here three fields are gone (one jumps).
+		// And on from the cave to the eastern terrace under the light: here two fields are gone (one jumps), then it goes round the pad's strut.
 		planks(c, 424, 88, 128, 427, 130, 0.08);
 		planks(c, 430, 88, 127, 433, 129, 0.08);
 		planks(c, 436, 88, 125, 437, 128, 0.0);
+		planks(c, 433, 88, 129, 437, 131, 0.0);
 		Building.stilts(c, 424, 86, 129, 427, 130, 3, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
 		Building.stilts(c, 430, 86, 128, 433, 129, 3, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
+		Building.stilts(c, 434, 86, 130, 437, 131, 3, OsmaraBlocks.BOATWOOD, Blocks.CRIMSON_STEM.defaultBlockState());
 
 		// The mechanics' ladder up to the catwalk under the pad.
 		c.fill(431, 87, 126, 431, 103, 126, OsmaraBlocks.IMP_PANEL_DARK);
