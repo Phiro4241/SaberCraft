@@ -226,6 +226,11 @@ final class Chatter {
 
 	/** Something said to nobody: by name, by kind, or as one speaks in that place. */
 	private boolean call(VoyageSession s, Soul soul) {
+		// (A machine mutters to itself: one has to be near, and see it.)
+		if (soul.droid() && (soul.a.distance(s.pos()) > 11.0 || !Sight.clear(s, s.eye(), soul.a.eye()))) {
+			return false;
+		}
+
 		List<String> pools = new ArrayList<>();
 		OsmaraMap.Zone in = Where.PLANET.equals(soul.a.place) ? OsmaraMap.get().zone(soul.a.pos().add(0.0, 0.6, 0.0), "in.") : null;
 		OsmaraMap.Zone quarter = Where.PLANET.equals(soul.a.place) ? OsmaraMap.get().zone(soul.a.pos(), "quarter.") : null;
