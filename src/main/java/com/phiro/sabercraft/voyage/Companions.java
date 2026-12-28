@@ -95,7 +95,8 @@ public final class Companions implements Feature {
 		actor.rise().health(kind.health()).side(Actor.Side.FRIEND);
 		actor.attentive = false;
 
-		if (actor.held.isEmpty()) {
+		// (What they had in their hands for their own day is nothing to go into a fight with.)
+		if (actor.held.isEmpty() || actor.quest.isEmpty()) {
 			actor.hold(kind.held());
 		}
 

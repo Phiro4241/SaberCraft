@@ -936,6 +936,12 @@ public final class VoyageSession {
 			actor.hidden = false;
 			actor.pose = Actor.Pose.STAND;
 			actor.act("");
+
+			if (actor.quest.isEmpty()) {
+				// (Called away from their day: what they were carrying just then stays there.)
+				actor.hold("");
+			}
+
 			// (As somebody newly made is: not as an earlier scene left them.)
 			actor.attentive = true;
 			actor.talks = true;
