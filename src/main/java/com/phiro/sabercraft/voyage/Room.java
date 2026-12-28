@@ -282,6 +282,11 @@ public final class Room {
 		return IDLE.contains(a.act) ? 1 + of : 3 + of;
 	}
 
+	/** The same as things are just now: in a film whoever of the town stands about makes room, whatever they do. */
+	private int weighs(Actor a) {
+		return this.s.film != null && a.quest.isEmpty() && up(a.pose) ? 0 : weight(a);
+	}
+
 	/** What one can do just as well a step farther on. */
 	private static final java.util.Set<String> IDLE = java.util.Set.of("", "talk", "listen", "think", "crossed", "lookout", "warm", "nod", "wave", "point", "shrug", "laugh", "cry", "cheer", "drink", "eat", "serve", "read", "hold", "ready", "salute",
 			"shiver", "clap", "whisper", "shout", "hips", "plead", "hug", "look", "fear", "cower");
@@ -416,7 +421,7 @@ public final class Room {
 			}
 
 			// (Whoever has stood there for a while would be moved before everybody's eyes: only for somebody who cannot stand anywhere else.)
-			Actor gives = weight(other) < (this.unseen() ? weight(a) : weight(a) >= 5 ? 5 : 0) ? other : a;
+			Actor gives = this.weighs(other) < (this.unseen() ? this.weighs(a) : weight(a) >= 5 ? 5 : 0) ? other : a;
 			this.moves(gives, gives == a ? other : a, "", people);
 		}
 
@@ -723,7 +728,7 @@ public final class Room {
 		}
 
 		for (Actor other : people) {
-			if (other != a && !other.walking() && clash(a, other) && (weight(other) > weight(a) || weight(other) == weight(a) && other.id < a.id || other.brain != null)) {
+			if (other != a && !other.walking() && clash(a, other) && (this.weighs(other) > this.weighs(a) || this.weighs(other) == this.weighs(a) && other.id < a.id || other.brain != null)) {
 				// (Before anybody sees it, if they do not come from somewhere just now.)
 				if (this.hops(a)) {
 					this.moves(a, other, "", people);
@@ -767,10 +772,12 @@ public final class Room {
 
 			x = a.x + x / far * 0.05;
 			z = a.z + z / far * 0.05;
-			double y = this.s.ways(a.place).ground(x, a.y, z, 0.3);
+			// (On stairs a step up or down, too.)
+			double y = this.s.ways(a.place).ground(x, a.y, z, 0.55);
 
-			if (!Double.isNaN(y) && Math.abs(y - a.y) < 0.05 && open(this.s, a.place, x, a.y, z)) {
+			if (!Double.isNaN(y) && Math.abs(y - a.y) < 0.55 && open(this.s, a.place, x, y, z)) {
 				a.x = x;
+				a.y = y;
 				a.z = z;
 			}
 		}
@@ -1044,6 +1051,11 @@ public final class Room {
 
 		Vec3 at = new Vec3(x, y, z);
 
+		// (Nobody waits in a doorway.)
+		if (Ways.door(s.level(place).getBlockState(BlockPos.containing(at.add(Vec3.atLowerCornerOf(s.origin(place))).add(0.0, 0.1, 0.0))))) {
+			return no(1);
+		}
+
 		if (this.level) {
 			Vec3 feet = at.add(Vec3.atLowerCornerOf(s.origin(place)));
 
@@ -1139,7 +1151,7 @@ public final class Room {
 			return false;
 		}
 
-		return (this.s.film == null || a.quest.isEmpty() && b.quest.isEmpty()) && apart(a, b) > Math.hypot(a.x - b.x, a.z - b.z) && Math.abs(a.y - b.y) < 1.2 || deep(discs(a, a.pos(), a.pose), discs(b, b.pos(), b.pose)) > LEAST;
+		return (this.s.film == null || a.quest.isEmpty() || b.quest.isEmpty()) && apart(a, b) > Math.hypot(a.x - b.x, a.z - b.z) && Math.abs(a.y - b.y) < 1.2 || deep(discs(a, a.pos(), a.pose), discs(b, b.pos(), b.pose)) > LEAST;
 	}
 
 	/** What somebody does with their elbows out. */

@@ -22,7 +22,7 @@ public final class Home {
 	/** Round the outside, off the road: x, z. */
 	private static final double[][] WAY = {{304.0, 118.0}, {262.0, 96.0}, {238.0, 128.0}, {258.0, 176.0}, {294.0, 190.0}, {320.0, 186.0}};
 	/** The edge over the basin, looking out: the fort on its cliff to the left, the fog below. */
-	private static final double[] EDGE = {339.67, 181.48, -108.0};
+	private static final double[] EDGE = {339.9, 181.48, -108.0};
 	/** What Elin says on the way (after so many legs). */
 	private static final List<String> SAYS = List.of("m4.ride.fort", "m4.ride.1", "m4.ride.2", "m4.ride.3", "m4.ride.4");
 
@@ -196,7 +196,7 @@ public final class Home {
 		s.tp(edge);
 		s.set("tmp.sits");
 		// (Whoever sits there sits half a block over the floor of a chair.)
-		s.cast("elin", edge.step(-0.85, -0.5, 0.05)).pose(Actor.Pose.SIT);
+		s.cast("elin", edge.step(-0.85, -0.5, -0.16)).pose(Actor.Pose.SIT);
 
 		for (int i = 0; i < 6; i++) {
 			double x = 372.0 + i * 11.0;
