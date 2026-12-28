@@ -143,7 +143,7 @@ public final class FogWalk {
 				});
 
 		quest.stage("back")
-				.at(s -> Where.of(WRECK).step(0.0, 0.0, 2.0))
+				.at(s -> Where.of(WRECK).step(1.7, 0.0, 0.0))
 				.goal("town.quay.lift.foot")
 				.held()
 				.empty()

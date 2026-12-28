@@ -24,6 +24,8 @@ through 1 1
 reach s1.mend 6
 wait 20
 shot s1a_mend
+by s1.knot.1 1.6
+wait 4
 use s1.knot.1
 wait 45
 use s1.knot.2

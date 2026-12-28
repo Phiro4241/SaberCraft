@@ -2,7 +2,7 @@
 # (Played after way1 it goes on from there; alone it begins with what one has by then.)
 quick window
 normal
-reach m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
+resume m2.morning has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
 wait 60; skip; wait 40; shot way2_morning
 meet marl; through 1 1 1
 meet pip; through 1 1

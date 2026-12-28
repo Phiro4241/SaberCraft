@@ -2,7 +2,7 @@
 # (Played after way2 it goes on from there; alone it begins with what one has by then.)
 quick window
 normal
-reach m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,has.speeder,skill.echo
+resume m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,has.speeder,skill.echo
 wait 60; shot way3_ready
 key x 3; wait 80; meet ride.speeder 60; wait 20
 ride trail 0.7 180 418.5 243.5 412.4 265.8 404.7 288.8 404 312 389.6 334.7 380.8 359.5 378 372 381.4 393.1 391.1 415.6 396.6 440.1 399.1 465.3 400 478 395 510 386 534

@@ -135,13 +135,18 @@ final class CantinaHouse {
 		TownKit.mark(c, "cantina.door", 291.5, G, 272.5, 180);
 		TownKit.mark(c, "cantina.in", 292.3, G, 276.1, 0);
 
-		// The stair to the gallery along the front wall, barrels under it.
+		// The stair to the gallery along the front wall.
 		TownKit.flight(c, OsmaraBlocks.BOATWOOD, 296, HALL, 275, E, 6, 2);
 		c.fill(302, GALLERY - 1, 275, 303, GALLERY - 1, 276, OsmaraBlocks.BOATWOOD.full());
 		Building.railing(c, OsmaraBlocks.BOATWOOD.fence.defaultBlockState(), 0.0, new int[] {298, HALL + 3, 277}, new int[] {300, HALL + 5, 277});
 
 		for (int i = 0; i < 3; i++) {
 			c.set(298 + i, HALL + 2 + i, 277, OsmaraBlocks.BOATWOOD.topSlab());
+		}
+
+		// (Boarded up below: whoever slipped in there from the foot of the stair stood in the pitch-dark and did not know where they were.)
+		for (int i = 0; i < 3; i++) {
+			c.fill(298 + i, HALL, 275, 298 + i, HALL + i, 276, OsmaraBlocks.DRIFTWOOD.full());
 		}
 
 		c.fill(301, HALL, 277, 301, HALL + 4, 277, post);

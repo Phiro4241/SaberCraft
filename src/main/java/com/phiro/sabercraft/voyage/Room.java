@@ -276,7 +276,7 @@ public final class Room {
 	}
 
 	/** Whether that is somebody (or a droid) with a body: beasts, ships and what flies have their own rules. */
-	static boolean body(Actor a) {
+	public static boolean body(Actor a) {
 		return !a.hidden && !a.down() && !a.solid && a.pose != Actor.Pose.SWIM && a.side != Actor.Side.WILD && a.radius < 0.7F && a.height < 2.6F && (a.height > 1.0F || Folk.droid(a.look)) && !a.look.endsWith(":helmet") && People.known(a.look);
 	}
 

@@ -13,6 +13,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Room;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
@@ -392,7 +393,8 @@ public abstract class Foe implements Brain {
 			if (this.roundWait == 0) {
 				this.roundAt = (this.roundAt + 1) % this.round.size();
 			}
-		} else if (this.go(s, goal.at(), this.kind.walk(), 0.6)) {
+		} else if (this.go(s, goal.at(), this.kind.walk(), s.actors().stream().anyMatch(x -> x != a && x.distance(goal.at()) < 1.2 && x.place.equals(a.place) && Room.body(x)) ? 1.8 : 0.6)) {
+			// (Beside whoever stands there already.)
 			this.roundWait = 50 + random(s).nextInt(70);
 		}
 	}
@@ -666,6 +668,23 @@ public abstract class Foe implements Brain {
 				if (off < 1.3 && off > 1.0E-3) {
 					dx += ox / off * (1.3 - off) * 0.9;
 					dz += oz / off * (1.3 - off) * 0.9;
+				}
+			}
+		}
+
+		// (Whoever has no part in the fight is gone round, not through: a captain who looks after his men, a prisoner, a friend.)
+		for (Actor other : s.actors()) {
+			if (other.brain == null && other != a && Math.abs(other.y - a.y) < 1.2 && other.place.equals(a.place) && Math.abs(other.x - a.x) < 1.1 && Math.abs(other.z - a.z) < 1.1 && Room.body(other)) {
+				double ox = a.x - other.x;
+				double oz = a.z - other.z;
+				double off = Math.hypot(ox, oz);
+
+				if (off < 1.1 && off > 1.0E-3) {
+					double push = (1.1 - off) * 2.2;
+					// (To the side it is on already, so that nobody comes to a stop in front of them.)
+					double side = dx * oz - dz * ox >= 0.0 ? 1.0 : -1.0;
+					dx += (ox / off + oz / off * side * 0.8) * push;
+					dz += (oz / off - ox / off * side * 0.8) * push;
 				}
 			}
 		}

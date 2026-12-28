@@ -49,7 +49,7 @@ shot way_wreck
 meet pip; through 1 1 1 1
 until at:m1.back 15
 route 353 ~ 266 40; shot way_back
-route town.slip.foot 60; route 340.5 ~ 287.8 60
+route town.slip.foot 60; route 340.5 66.5 287.8 60
 until at:m1.lift 30
 fight 200 tmp.there
 wait 40; shot way_lift

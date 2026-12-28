@@ -176,8 +176,8 @@ public final class Evening {
 		s.cast("dax", "town.cantina.stool3.seat").pose(Actor.Pose.SIT).act("think");
 		s.cast("caro", "town.cantina.stage").pose(Actor.Pose.GROUND).act("mend").hold("lute");
 		s.cast("mira", Where.of("town.cantina.table2.seat")).pose(Actor.Pose.SIT).act("write").hold("datapad");
-		// (By the anchor under the landing: beside the way out, with an eye on it.)
-		s.cast("kestrel", Where.map(295.35, 84.0, 276.1, 15.0F)).act("type").hold("datapad");
+		// (At the bar beside him. By the anchor she stood right at the foot of the stair everybody has to go up.)
+		s.cast("kestrel", "town.cantina.stool2.seat").pose(Actor.Pose.SIT).act("type").hold("datapad");
 		s.cast("r2v7", DROID);
 		s.cast("m1.plates", "prop:plates:0", Where.map(298.02, 84.77, 285.08, 0.0F));
 		s.dismiss("m1.meal");

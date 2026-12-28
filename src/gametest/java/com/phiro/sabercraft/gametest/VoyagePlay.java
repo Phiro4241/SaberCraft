@@ -334,6 +334,7 @@ public final class VoyagePlay {
 			case "resume" -> {
 				// (Goes on where the script before it ended; alone it begins there.)
 				if (!this.test("at:" + first)) {
+					SaberCraft.LOGGER.info("PLAY not there by itself, begins at {}", first);
 					this.enter(first, words.length > 2 ? words[2] : "");
 				}
 			}
@@ -1055,10 +1056,23 @@ public final class VoyagePlay {
 
 			faults.append(this.<String>compute(s -> {
 				ServerPlayer player = s.player();
-				boolean stuck = !player.isPassenger() && !s.level().noCollision(player, player.getBoundingBox().deflate(0.05));
+				// (A step of the ground a hand high beside the feet is nothing to be stuck in.)
+				net.minecraft.world.phys.AABB body = player.getBoundingBox().deflate(0.05);
+				boolean stuck = !s.filming() && !player.isPassenger() && !s.level().noCollision(player, body.setMinY(body.minY + 0.25));
 				double floor = s.ways(s.place()).floor(s.pos().x, s.pos().y + 0.3, s.pos().z, 1.6);
-				return (stuck ? " stuck" : "") + (Double.isNaN(floor) && !s.filming() ? " no floor" : "");
+				return (stuck ? " stuck" : "") + (Double.isNaN(floor) && !s.filming() && s.on(Where.PLANET) && !player.isPassenger() ? " no floor" : "");
 			}));
+			// (And behind the film, where one is running: does one stand well there?)
+			if (this.<Boolean>compute(VoyageSession::filming)) {
+				this.skip();
+				this.context.waitTicks(30);
+				faults.append(this.<String>compute(s -> {
+					ServerPlayer player = s.player();
+					net.minecraft.world.phys.AABB body = player.getBoundingBox().deflate(0.05);
+					return !s.filming() && !player.isPassenger() && !s.level().noCollision(player, body.setMinY(body.minY + 0.25)) ? " stuck after the film" : "";
+				}));
+			}
+
 			SaberCraft.LOGGER.info("PLAY save {}: {} {}{}", name, this.<String>compute(s -> s.pos() + (s.filming() ? " film" : "")), was.getAsJsonObject("quests"), faults.isEmpty() ? "" : " WRONG" + faults);
 
 			if (!faults.isEmpty()) {
@@ -1816,7 +1830,16 @@ public final class VoyagePlay {
 		for (Vec3 next : way) {
 			// (Who stands in that very place is walked round, as anybody would.)
 			boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
-			this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), seconds, taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
+			this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), Math.min(seconds, 25.0), taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
+			Vec3 at = this.compute(VoyageSession::pos);
+
+			if (at.distanceTo(next) > 2.2) {
+				if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen)) {
+					return;
+				}
+
+				throw new AssertionError("does not get on at " + at + " towards " + next + " on the way to " + to);
+			}
 		}
 
 		Vec3 now = this.compute(VoyageSession::pos);
@@ -1889,9 +1912,9 @@ public final class VoyagePlay {
 			return "";
 		}
 
-		this.look(new String[] {"look", (person ? "@" : "") + key});
-
-		if (!person) {
+		if (person) {
+			this.look(new String[] {"look", "@" + key});
+		} else {
 			Vec3 thing = this.compute(s -> s.world(s.spot(key).at));
 			this.context.runOnClient(client -> face(client, thing));
 		}
@@ -1965,6 +1988,11 @@ public final class VoyagePlay {
 					this.context.getInput().holdKeyFor(GLFW.GLFW_KEY_SPACE, 3);
 				}
 
+				// (A closed door in the way: look at it and press the use key.)
+				if (bumps == 5) {
+					this.door();
+				}
+
 				if (bumps > 20) {
 					int key = sides++ % 2 == 0 ? GLFW.GLFW_KEY_D : GLFW.GLFW_KEY_A;
 					this.context.getInput().holdKey(key);
@@ -1986,6 +2014,32 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("did not get to " + to.at() + ":" + way);
+	}
+
+	private void door() {
+		boolean closed = this.context.computeOnClient(client -> {
+			Vec3 eye = client.player.getEyePosition();
+			Vec3 ahead = client.player.getForward().multiply(1.0, 0.0, 1.0).normalize();
+
+			for (double far = 0.3; far < 1.6; far += 0.2) {
+				net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(eye.add(ahead.scale(far)));
+				var state = client.level.getBlockState(at);
+
+				if (com.phiro.sabercraft.voyage.Ways.door(state) && !state.getValue(net.minecraft.world.level.block.DoorBlock.OPEN)) {
+					face(client, eye.add(ahead.scale(far)));
+					return true;
+				}
+			}
+
+			return false;
+		});
+
+		if (closed) {
+			SaberCraft.LOGGER.info("PLAY opens a door at {}", this.compute(VoyageSession::pos));
+			this.context.waitTicks(2);
+			this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+			this.context.waitTicks(4);
+		}
 	}
 
 	private void camera(String[] words) {
