@@ -255,6 +255,10 @@ public final class PlanetPreview {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
 				}
+				case "--seats" -> {
+					code = SeatCheck.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
 				case "--fit" -> {
 					code = PlanetGhosts.fit(args[i + 1], java.util.Arrays.asList(args).subList(i + 2, args.length));
 					i = args.length;

@@ -153,4 +153,42 @@ public final class PoseCheck {
 		System.out.println(bad + " of " + cases.size() * 2 + " cut into themselves (" + look + ")");
 		return bad;
 	}
+
+	// --- For what stands about them ------------------------------------------------------------------------------------------
+
+	/** A piece of a body as a box of its own: its axes and middle in the rig's space (as {@link Rig#m}), half its width and depth, from where to where it goes. */
+	public record Part(String name, float[] m, float w, float y0, float y1, float d) {
+		/** How deep a point (in the rig's space) is in it; 0: it is not. */
+		public float depth(double x, double y, double z) {
+			return PoseCheck.depth(this.m, 0, (float) x, (float) y, (float) z, this.w, this.y0, this.y1, this.d);
+		}
+
+		/** A point of the box ({@code u}, {@code v}, {@code t} from -1 to 1) in the rig's space, {@code in} inside of its skin. */
+		public double[] at(double u, double t, double v, double in) {
+			double lx = u * Math.max(0.0, this.w - in);
+			double ly = this.y0 + in + (t + 1.0) / 2.0 * Math.max(0.0, this.y1 - this.y0 - 2.0 * in);
+			double lz = v * Math.max(0.0, this.d - in);
+			return new double[] {this.m[0] * lx + this.m[3] * ly + this.m[6] * lz + this.m[9], this.m[1] * lx + this.m[4] * ly + this.m[7] * lz + this.m[10], this.m[2] * lx + this.m[5] * ly + this.m[8] * lz + this.m[11]};
+		}
+	}
+
+	private static Part part(String name, Motion m, int bone, float w, float y0, float y1, float d) {
+		return new Part(name, java.util.Arrays.copyOfRange(m.rig.m, bone * Rig.N, bone * Rig.N + 12), w, y0, y1, d);
+	}
+
+	/** The pieces of a person as they are now (drawn once before); empty for what is no person. */
+	public static List<Part> parts(OfflineActor actor) {
+		none(actor);
+
+		if (!(actor.view.kept instanceof Motion m)) {
+			return List.of();
+		}
+
+		Build b = m.b;
+		float half = (b.leg - Build.ANKLE) * 0.5F;
+		return List.of(part("head", m, Rig.HEAD, b.headW * 0.96F, 0.0F, b.headH, b.headD * 0.96F), part("chest", m, Rig.CHEST, b.chestW * 0.9F, -b.torso * 0.2F, b.torso * 0.48F, b.chestD * 0.9F),
+				part("right thigh", m, Rig.THIGH_R, b.thighW * 0.8F, -half, -0.12F, b.thighW * 0.8F), part("left thigh", m, Rig.THIGH_L, b.thighW * 0.8F, -half, -0.12F, b.thighW * 0.8F),
+				part("right shin", m, Rig.SHIN_R, b.shinW * 0.8F, -half, 0.0F, b.shinW * 0.8F), part("left shin", m, Rig.SHIN_L, b.shinW * 0.8F, -half, 0.0F, b.shinW * 0.8F),
+				part("right arm", m, Rig.FORE_R, b.foreW * 0.8F, -b.fore * 0.8F, 0.0F, b.foreW * 0.8F), part("left arm", m, Rig.FORE_L, b.foreW * 0.8F, -b.fore * 0.8F, 0.0F, b.foreW * 0.8F));
+	}
 }
