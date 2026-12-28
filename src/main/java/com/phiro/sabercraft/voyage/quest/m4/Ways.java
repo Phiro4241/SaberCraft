@@ -21,6 +21,13 @@ public final class Ways {
 	private static final int UP = LIFT + 150;
 	private static final int OVER = UP + 136;
 
+	/** The top of the ladder at the end of the ledge. */
+	private static final Vec3 LADDER = new Vec3(398.5, 102.8, 137.5);
+	/** The ladder from the catwalk to the landing pad; the rungs in the rock farther east; the net up to the gallery. */
+	private static final Vec3 PAD = new Vec3(432.5, 106.0, 134.5);
+	private static final Vec3 CHIMNEY = new Vec3(441.5, 91.0, 118.5);
+	private static final Vec3 NET = new Vec3(442.5, 105.0, 110.5);
+
 	private Ways() {
 	}
 
@@ -42,13 +49,6 @@ public final class Ways {
 
 		return best;
 	}
-
-	/** The top of the ladder at the end of the ledge. */
-	private static final Vec3 LADDER = new Vec3(398.5, 102.8, 137.5);
-	/** The ladder from the catwalk to the landing pad; the rungs in the rock farther east; the net up to the gallery. */
-	private static final Vec3 PAD = new Vec3(432.5, 106.0, 134.5);
-	private static final Vec3 CHIMNEY = new Vec3(441.5, 91.0, 118.5);
-	private static final Vec3 NET = new Vec3(442.5, 105.0, 110.5);
 
 	/** The marker on the path: along under the wall, down the ladder to the cave, to the grating there, through it; or on round the outside and up. */
 	public static Vec3 along(VoyageSession s) {

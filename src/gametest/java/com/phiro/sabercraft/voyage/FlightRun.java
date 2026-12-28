@@ -71,7 +71,8 @@ public final class FlightRun {
 	/** All craft now against a tick ago. */
 	private static void look(VoyageSession s, String where, @Nullable Film film, int age, Map<String, String> found) {
 		boolean cut = !where.equals(shot);
-		boolean hidden = film == null ? cut : age < 0 || dark(film, age);
+		// (Also when it has gone wrong: everything stops, it gets dark, and all begins anew.)
+		boolean hidden = film == null ? cut || s.failing() : age < 0 || dark(film, age);
 		// (Whoever cannot see it does not mind.)
 		boolean change = hidden || dark;
 		shot = where;
