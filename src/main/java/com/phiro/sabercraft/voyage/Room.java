@@ -202,6 +202,9 @@ public final class Room {
 			if (!put && (a.brain != null || a.quest.isEmpty() && s.time() < this.lately.getOrDefault(a.id, 0))) {
 				// (Whoever fights is where the fight takes them; who lives here and was just moved gets up from a chair, maybe.)
 				rests.add(a);
+			} else if (!put && a.quest.isEmpty() && !blind && up(a.pose) && up(before.pose) && Math.abs(before.at.y - a.y) > 0.13 && Math.abs(before.at.y - a.y) < 0.6 && Math.hypot(before.at.x - a.x, before.at.z - a.z) < 0.15) {
+				// (Down from a step, or up on one: they have not been put there.)
+				rests.add(a);
 			} else if (put || before.at.distanceTo(a.pos()) > (a.moved + a.driven > 0.01F || before.walks ? JUMP : 0.15)) {
 				fresh.add(a);
 			} else if (before.pose != a.pose && (up(before.pose) != up(a.pose) || a.pose == Actor.Pose.SIT) || before.walks && !up(a.pose)) {
@@ -759,21 +762,47 @@ public final class Room {
 
 	/** Somebody of the town is just on their way through the place a film cuts to: beside those it shows, not in them. */
 	private void passes(Actor a, List<Actor> people) {
+		Actor in = null;
+
 		for (Actor other : people) {
-			if (other.quest.isEmpty() || Math.abs(a.y - other.y) > 1.2 || Math.hypot(a.x - other.x, a.z - other.z) > 0.9 || near(a, other)) {
-				continue;
+			if (!other.quest.isEmpty() && !near(a, other) && Math.abs(a.y - other.y) < 1.2 && Math.hypot(a.x - other.x, a.z - other.z) < 0.9) {
+				in = other;
+				break;
 			}
+		}
 
-			Vec3 to = this.free(a, a.pos(), false, false, people);
-
-			if (to != null) {
-				this.tells("PASSED THROUGH THE PICTURE", to.y - a.y, a);
-				a.x = to.x;
-				a.y = to.y;
-				a.z = to.z;
-			}
-
+		if (in == null) {
 			return;
+		}
+
+		Vec3 best = null;
+		double least = 99.0;
+		this.level = true;
+		this.air = 0.12;
+
+		for (int i = 0; i < 32; i++) {
+			// (Rather beside them or behind them than where they are going.)
+			double angle = Math.toRadians(in.yaw) + i % 16 * Math.PI / 8.0;
+			double far = i < 16 ? 1.0 : 1.5;
+			double x = in.x - Math.sin(angle) * far;
+			double z = in.z + Math.cos(angle) * far;
+			double cost = Math.hypot(x - a.x, z - a.z) + Math.max(0.0, Math.cos(i % 16 * Math.PI / 8.0));
+
+			if (cost < least && people.stream().noneMatch(other -> other != a && Math.abs(a.y - other.y) < 1.2 && Math.hypot(x - other.x, z - other.z) < 0.9)) {
+				Vec3 at = this.stands(a, a.pos(), x, z, people, null, false);
+
+				if (at != null) {
+					least = cost;
+					best = at;
+				}
+			}
+		}
+
+		if (best != null) {
+			this.tells("PASSED THROUGH THE PICTURE", best.y - a.y, a);
+			a.x = best.x;
+			a.y = best.y;
+			a.z = best.z;
 		}
 	}
 

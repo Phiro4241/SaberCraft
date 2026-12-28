@@ -572,7 +572,15 @@ public final class StageRun {
 	// --- Looking --------------------------------------------------------------------------------------------------------------------
 
 	private String where() {
-		return " (" + this.title + (this.s.film == null ? "" : ", film " + this.s.film.film.id + " shot " + this.s.film.film.shotAt(Math.max(0, this.s.film.age()))) + ", tick " + this.s.time() + ")";
+		String film = "";
+
+		if (this.s.film != null) {
+			int age = Math.max(0, this.s.film.age());
+			int shot = this.s.film.film.shotAt(age);
+			film = ", film " + this.s.film.film.id + " shot " + shot + (this.s.film.film.shots().isEmpty() ? "" : " after " + (age - this.s.film.film.shots().get(shot).from));
+		}
+
+		return " (" + this.title + film + ", tick " + this.s.time() + ")";
 	}
 
 	private void note(String key, String text, int age) {
@@ -681,7 +689,7 @@ public final class StageRun {
 				this.book.comes.computeIfAbsent(a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), key -> "COMES FROM NOWHERE: " + Stands.tell(a) + String.format(Locale.ROOT, ", %.0f off", a.distance(s.pos())) + this.where());
 			}
 
-			if (!unseen && before != null && (Sight.seen(s, before) || Sight.seen(s, a.pos())) && a.distance(s.pos()) < SEEN && before.distanceTo(s.pos()) < SEEN) {
+			if (!unseen && before != null && (Sight.seen(s, before) || Sight.seen(s, a.pos())) && a.distance(s.pos()) < SEEN && before.distanceTo(s.pos()) < SEEN && (this.shows(before) || this.shows(a.pos()))) {
 				double far = before.distanceTo(a.pos());
 
 				if (far > POPS && (Math.hypot(before.x - a.x, before.z - a.z) > 0.6 || far > 1.7) && a.side != Actor.Side.ENEMY && !a.act.equals("land") && !a.act.equals("leap")) {
@@ -693,5 +701,46 @@ public final class StageRun {
 
 		this.were.clear();
 		this.were.putAll(now);
+	}
+
+	/** Whether that is in front of the camera of the film that runs, where the shot begins or where it ends (without a film, and through the player's eyes: always). */
+	private boolean shows(Vec3 at) {
+		FilmRun film = this.s.film;
+
+		if (film == null || film.film.shots().isEmpty()) {
+			return true;
+		}
+
+		Film.Shot shot = film.film.shots().get(film.film.shotAt(Math.max(0, film.age() - 1)));
+
+		if (shot.eyes) {
+			return true;
+		}
+
+		Point.Stage stage = new Point.Stage() {
+			@Override
+			public Vec3 feet(String key) {
+				Actor a = key.isEmpty() ? null : StageRun.this.s.actor(key);
+				return a == null ? StageRun.this.s.pos() : a.pos();
+			}
+
+			@Override
+			public float yaw(String key) {
+				Actor a = key.isEmpty() ? null : StageRun.this.s.actor(key);
+				return a == null ? StageRun.this.s.player().getYRot() : a.yaw;
+			}
+		};
+
+		for (int i = 0; i < 2; i++) {
+			Vec3 camera = (i == 0 ? shot.camera : shot.cameraEnd).in(stage);
+			Vec3 look = (i == 0 ? shot.look : shot.lookEnd).in(stage).subtract(camera);
+			Vec3 to = at.add(0.0, 1.0, 0.0).subtract(camera);
+
+			if (to.length() < 3.0 || look.dot(to) > 0.0) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }
