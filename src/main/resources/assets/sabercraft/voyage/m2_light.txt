@@ -210,7 +210,7 @@ $m2.echo.1 = Sechsundzwanzig ... siebenundzwanzig ... achtundzwanzig. | Twenty-s
 $m2.echo.2 = Achtundzwanzig. Einer fehlt. | Twenty-eight. One's missing.
 $m2.echo.3 = Mach die Lampe an. Bitte. Dann weiß ich, dass du noch am Kai bist. | Light the lamp. Please. Then I'll know you're still on the quay.
 $m2.echo.4 = Ich hab dir versprochen, dass ich zurückkomme. | I promised you I'd come back.
-$m2.echo.5 = Dann flieg ohne mich. Weit hinaus ins Salz. Sollen sie uns dort suchen. | Fly on without me, then. Far out into the salt. Let them look for us there.
+$m2.echo.5 = Dann bringe ich das Schiff weit hinaus ins Salz. Sollen sie uns dort suchen. | Then I'll take the ship far out into the salt. Let them look for us there.
 
 == m2.after
 ~: Wenna steht in der Tür und hat dir den Rücken zugedreht. | Wenna is standing in the doorway with her back to you. <<does wenna still@away>>

@@ -1,104 +1,104 @@
 # Mission 4: the way home. (Phase 34)
 
 $m4.ride.1 = Du fährst schneller als Papa. | You go faster than Daddy.
-$m4.ride.2 = Er sagt immer, er hat Zeit. | He always says he's got time.
-$m4.ride.3 = Da unten ist auch Licht. Im Nebel. | There's light down there, too. In the fog.
+$m4.ride.2 = Er sagt immer, wir haben Zeit. | He always says we've got time.
+$m4.ride.3 = Da unten im Nebel sind Lichter. | There are lights down there in the fog.
 $m4.ride.4 = Kannst du mal anhalten? Nur kurz. | Can you stop? Only for a minute.
-$m4.ride.fort = Es brennt. | It's burning.
-$m4.ride.k.left = Ich höre euch. ... Seit der Tenebris wollte ich, dass er da drin sitzt. | I can hear you. ... Ever since the Tenebris I've wanted him to be sitting in there.
-$m4.ride.k.left.2 = Fahrt vorsichtig. | Ride carefully.
-$m4.ride.k.saved = Er lebt. Er redet. Leider beides. | He's alive. He's talking. Both, unfortunately.
-$m4.ride.k.saved.2 = Ich bring ihn zu Doktor Reik. Fahrt langsam. Einer von uns sollte es tun. | I'm taking him to Doctor Reik. Go slowly. One of us should.
+$m4.ride.fort = Hinter uns brennt es. | Something's burning behind us.
+$m4.ride.k.left = Ich hab alles mitgehört. ... Seit der Tenebris hab ich mir gewünscht, dass Hale mal selbst in einer Zelle sitzt. | I heard everything. ... Ever since the Tenebris I've been wishing that Hale would end up in a cell himself.
+$m4.ride.k.left.2 = Jetzt sitzt er drin, und es fühlt sich falsch an. Fahrt vorsichtig. | Now he's in one, and it feels wrong. Ride carefully.
+$m4.ride.k.saved = Hale lebt. Und er redet ununterbrochen. | Hale's alive. And he won't stop talking.
+$m4.ride.k.saved.2 = Ich bring ihn zu Doktor Reik. Lasst euch Zeit, euch verfolgt keiner mehr. | I'm taking him to Doctor Reik. Take your time, nobody's following you any more.
 
 == m4.halt
-~: Unten im Nebel ziehen Lichter. Große, langsame. Elin zeigt nicht darauf, sie sieht nur hin. | Lights are drifting down in the fog. Big, slow ones. Elin doesn't point. She just looks. <<does elin look@up>>
-elin: Sechs. | Six.
+~: Unten im Nebel schwimmen große, leuchtende Tiere vorbei, ganz langsam. | Down in the fog, huge glowing creatures are drifting past, very slowly. <<does elin look@up>>
+elin: Sechs Stück. | Six of them.
 * Sieben. Da hinten ist noch einer. | Seven. There's another one, further out.
 * Was sind das für welche? | What are they?
-[m4.pebbles.given] ~: Sie hat die Schachtel auf dem Schoß. Die Lücke zwischen acht und zehn hat sie gelassen. | She has the box on her lap. She's left the gap between eight and ten. <<does elin hug:box>>
-~: Dann summt sie. Vier Töne, und noch einmal vier. <<sound voyage.lullaby_hum; act elin hum; does elin hum>> | Then she hums. Four notes, and another four.
+[m4.pebbles.given] ~: Sie hat die Schachtel mit den Kieselsteinen auf dem Schoß und hält sie mit beiden Händen fest. | She has the box of pebbles on her lap and holds on to it with both hands. <<does elin hug:box>>
+~: Dann summt sie eine Melodie. Du kennst sie. Es ist das Schlaflied aus deinem Traum. <<sound voyage.lullaby_hum; act elin hum; does elin hum>> | Then she hums a tune. You know it. It's the lullaby from your dream.
 * Woher kennst du das? | Where do you know that from?
 * (Mitsummen.) | (Hum along.) -> along
-elin: Von innen. | From inside.
-~: Sie zeigt auf ihren Kopf. Dann überlegt sie und zeigt etwas tiefer. | She points at her head. Then she thinks about it and points a little lower. <<does elin scratchhead*1.4, think*1.2, pointself>>
+elin: Ich hab es nicht gelernt. Ich höre es einfach, seit wir auf Osmara sind. In meinem Kopf. | I never learned it. I just hear it, ever since we came to Osmara. In my head.
+~: Sie zeigt auf ihren Kopf, überlegt und zeigt dann auf ihr Herz. | She points at her head, thinks about it, and then points at her heart. <<does elin scratchhead*1.4, think*1.2, pointself>>
 -> wrong
 @along
-~: Sie hört auf und sieht dich an. Ziemlich lange. | She stops and looks at you. For quite a while. <<does elin look@you>>
-elin: Du kannst es richtig. | You know it right. <<mood elin low>>
+~: Sie hört auf und sieht dich überrascht an. | She stops and looks at you in surprise. <<does elin look@you>>
+elin: Du kannst es auch! Und du kannst es richtig. | You know it, too! And you know it right. <<mood elin low>>
 * Wieso richtig? | What do you mean, right?
 @wrong
-elin: Der Mann mit dem roten Licht singt es auch. Nur falsch. | The man with the red light sings it, too. Only wrong.
+elin: Der Mann mit dem roten Licht singt es auch. Aber er singt es falsch. | The man with the red light sings it, too. But he sings it wrong.
 * Falsch? Wie? | Wrong how?
 * Hat er mit dir geredet? | Did he talk to you? -> talked
 elin: Er hört immer vor dem Schluss auf. | He always stops before the end.
 -> why
 @talked
-elin: Nein. Er stand vor der Tür und hat gesungen. Dann hat er aufgehört, vor dem Schluss. | No. He stood outside the door and sang. Then he stopped, before the end.
+elin: Nein. Er stand vor meiner Tür und hat es leise gesungen. Und dann hat er aufgehört, vor dem Schluss. | No. He stood outside my door and sang it quietly. And then he stopped, before the end.
 @why
-elin: Als ob noch einer kommt. | As if there's somebody still coming.
-~: Eine Weile sagt keiner etwas. Es ist nicht unangenehm. | For a while nobody says anything. It isn't awkward. <<does elin look@up>>
+elin: Ich glaube, er wartet auf jemanden. Und wenn das Lied zu Ende ist, muss er nicht mehr warten. | I think he's waiting for somebody. And when the song's over, there's nobody left to wait for.
+~: Er kennt also dasselbe Lied wie du und Elin. Eine Weile sagt keiner etwas. | So he knows the same song as you and Elin. For a while nobody says anything. <<does elin look@up>>
 [c2.hale.left] -> father
-elin: Stirbt Papa? | Is Daddy dying? <<mood elin sad>>
+elin: Stirbt Papa? | Is Daddy going to die? <<mood elin sad>>
 * Nein. | No.
 * Kestrel lässt ihn nicht. | Kestrel won't let him.
-elin: Gut. Er muss noch was reparieren. | Good. He's still got something to fix.
+elin: Gut. Er muss doch noch die Stufe reparieren. | Good. He still has to fix that step.
 -> tired
 @father
 elin: Kommt Papa nach? | Is Daddy coming later? <<mood elin sad>>
 * Ja. | Yes. -> yes
 * Ich weiß es nicht. | I don't know. -> unknown
 * (Nichts sagen.) | (Say nothing.)
-elin: Nummer elf sagt nichts. <<set m4.told.nothing>> | Number eleven isn't saying anything.
-~: Es klingt nicht wie ein Vorwurf. Sie schreibt es nur auf, irgendwo. | It doesn't sound like a reproach. She's just writing it down somewhere. <<does elin write>>
+elin: Du sagst ja gar nichts. <<set m4.told.nothing>> | You're not saying anything.
+~: Sie sieht wieder hinunter in den Nebel. | She looks back down into the fog. <<does elin write>>
 -> tired
 @yes
 elin: Das hat er auch gesagt. <<set m4.told.yes>> | That's what he said, too.
 -> tired
 @unknown
-elin: Das ist wenigstens nicht gelogen. <<set m4.told.unknown>> | At least that's not a lie.
+elin: Wenigstens lügst du mich nicht an. <<set m4.told.unknown>> | At least you're not lying to me.
 @tired
-elin: Ich bin nicht müde. | I'm not tired.
+elin: Ich bin gar nicht müde. | I'm not tired at all.
 * Ich auch nicht. | Me neither.
 * Natürlich nicht. | Of course not.
-~: Dann lehnt sie sich an, und das war's. <<set m4.halted; does elin leanon>> | Then she leans against you, and that's that.
+~: Dann lehnt sie sich an dich und schläft fast sofort ein. <<set m4.halted; does elin leanon>> | Then she leans against you and falls asleep almost at once.
 
 == m4.dax
-dax: Ich hab den Sitz hinten frei gemacht. Den guten. | I cleared the seat in the back. The good one.
-~: Er sieht, wer an deinem Ärmel hängt, und redet leiser. | He sees who's hanging on to your sleeve and lowers his voice. <<does dax look@elin>>
-dax: Sie kann auch die Koje haben. Alle Kojen. Ich schlaf im Stehen. | She can have the bunk. She can have all the bunks. I'll sleep standing up.
+dax: Ihr seid zurück! Ich hab hinten einen Sitz frei gemacht. Den guten. | You're back! I cleared a seat in the back. The good one.
+~: Er sieht Elin an deinem Ärmel und redet leiser. | He sees Elin holding on to your sleeve and lowers his voice. <<does dax look@elin>>
+dax: Sie kann natürlich auch meine Koje haben. Ich schlaf im Sitzen. | Of course she can have my bunk, too. I'll sleep in the chair.
 * Danke, Dax. | Thanks, Dax.
-* Du schnarchst im Stehen. | You snore standing up.
+* Du schnarchst im Sitzen. | You snore in that chair.
 dax: Hat sie schon was gegessen? | Has she had anything to eat?
 elin: Eintopf. Drei Tage lang. | Stew. For three days.
-dax: Ich mach Pfannkuchen. | I'll make pancakes.
-~: Es ist mitten in der Nacht. Er geht wirklich in die Küche. <<set m4.dax; does dax still>> | It's the middle of the night. He really does go to the galley.
+dax: Dann mach ich jetzt Pfannkuchen. | Then I'm making pancakes. Right now.
+~: Es ist mitten in der Nacht. Er geht trotzdem in die Küche. <<set m4.dax; does dax still>> | It's the middle of the night. He goes to the galley anyway.
 
 $m4.sleep.1 = Sie hat die Schuhe noch an. | She's still got her shoes on.
-$m4.sleep.2 = Lass sie. | Leave them.
+$m4.sleep.2 = Lass sie ihr an. Dann fühlt sie sich sicherer. | Leave them on her. She'll feel safer.
 
 == m4.home
 [c2.hale.left] -> left
-kestrel: Er liegt bei der Ärztin. Rippe, Schulter, Stolz. Zwei davon heilen. | He's at the doctor's. Rib, shoulder, pride. Two of those will heal.
+kestrel: Hale liegt bei Doktor Reik. Eine Rippe ist gebrochen, und die Schulter ist verbrannt. Er kommt durch. | Hale's with Doctor Reik. One broken rib, and his shoulder's burned. He'll pull through.
 * Danke fürs Fahren. | Thanks for driving.
-* Und du? | And you?
-kestrel: Er hat sich den ganzen Weg bei mir bedankt. Es war furchtbar. | He thanked me the whole way. It was awful.
+* Und wie geht es dir? | And how are you?
+kestrel: Er hat sich den ganzen Weg bei mir bedankt. Ich wollte ihn weiter hassen, und jetzt weiß ich nicht mehr, wie. | He thanked me the whole way. I wanted to go on hating him, and now I don't know how.
 -> people
 @left
-kestrel: Sie bringen ihn weg. Der Transport ist vor zehn Minuten gestartet. Station Dämmerung. | They're taking him away. The transport left ten minutes ago. Station Dusk.
-~: Sie hat die Frequenz aufgeschrieben. Und den Kurs. Und die Uhrzeit. | She's written down the frequency. And the course. And the time. <<does kestrel write>>
+kestrel: Sie haben Hale. Der Transport ist vor zehn Minuten gestartet. Sie bringen ihn auf Direktorin Thornes Station. | They've got Hale. The transport left ten minutes ago. They're taking him to Director Thorne's station.
+~: Sie hat die Frequenz, den Kurs und die Uhrzeit mitgeschrieben. | She's written down the frequency, the course and the time. <<does kestrel write>>
 * Du wolltest ihn erschießen. | You wanted to shoot him.
 * Wir holen ihn. | We'll get him back.
-kestrel: Ich weiß, was ich wollte. | I know what I wanted.
+kestrel: Gestern wollte ich ihn noch erschießen. Heute will ich, dass Elin ihren Vater wiederbekommt. | Yesterday I still wanted to shoot him. Today I want Elin to get her father back.
 @people
-[c2.prisoners>=5] kestrel: Fünf Leute schlafen heute wieder zu Hause. Sefa hat ihr Buch aufgeschlagen und nur genickt. | Five people are sleeping at home again tonight. Sefa opened her book and just nodded.
-[c2.prisoners>=1, c2.prisoners<5] kestrel: Heute schläft in der Stadt jemand wieder zu Hause. Sefa hat es in ihr Buch geschrieben. Mit Uhrzeit. | Somebody in town is sleeping at home again tonight. Sefa wrote it in her book. With the time.
-kestrel: Die Kleine zählt im Schlaf. Bis vierzehn. Dann von vorn. | The little one counts in her sleep. Up to fourteen. Then she starts again.
+[c2.prisoners>=5] kestrel: Fünf Gefangene sind dank dir wieder zu Hause. Sefa hat jeden einzelnen in ihr Buch eingetragen. | Thanks to you, five prisoners are home again. Sefa wrote every single one of them in her book.
+[c2.prisoners>=1, c2.prisoners<5] kestrel: Dank dir ist heute jemand aus der Stadt wieder zu Hause. Sefa hat es in ihr Buch geschrieben. | Thanks to you, somebody from the town is home again tonight. Sefa wrote it in her book.
+kestrel: Die Kleine zählt sogar im Schlaf. Immer bis vierzehn, dann von vorn. | The little one even counts in her sleep. Always up to fourteen, then she starts again.
 * Lässt sie die Neun aus? | Does she skip the nine?
-* Alle zählen auf diesem Planeten. | Everybody on this planet counts.
-~: Kestrel hat eine Decke geholt. Sie steht damit seit einer Weile im Gang. | Kestrel has fetched a blanket. She's been standing in the corridor with it for a while. <<does kestrel present>>
-kestrel: Ich hab so was noch nie gemacht. Legt man die einfach drüber? | I've never done this before. Do you just put it on top?
+* Sie zählt, wenn sie Angst hat. | She counts when she's scared.
+~: Kestrel hält eine Decke im Arm und bleibt damit im Gang stehen. | Kestrel is holding a blanket and has stopped in the corridor with it. <<does kestrel present>>
+kestrel: Ich hab noch nie ein Kind zugedeckt. Legt man die einfach drüber? | I've never tucked in a child before. Do you just put it on top?
 * Einfach drüber. | Just on top.
 * Leise. | Quietly.
-~: Sie legt sie einfach drüber. <<set m4.home; does kestrel lay:blanket>> | She just puts it on top.
+~: Sie deckt Elin zu, ganz vorsichtig. <<set m4.home; does kestrel lay:blanket>> | She tucks Elin in, very gently.
 
-$m4.ride.k.road = Nicht die Straße, da kommen sie runter. Fahrt außen herum, ohne Licht. | Not the road, that's where they're coming down. Go round the outside, no lights.
+$m4.ride.k.road = Nehmt nicht die Straße, da kommen ihre Truppen. Fahrt außen herum, ohne Licht. | Don't take the road, their troops are coming down it. Go round the outside, no lights.
