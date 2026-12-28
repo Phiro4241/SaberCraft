@@ -287,6 +287,8 @@ final class CommonModels {
 		k.at(-0.42, 0.9, 0, k.r(3, -22, 22));
 		crateWood(k.other(k.v * 4 + 1));
 		k.end();
+		// A strap holds the two below together.
+		k.mat(CommonTiles.IRON).box(-0.4, 0.4, -0.03, 0.4, 0.45, 0.03);
 
 		if (kind == 1) {
 			k.at(0.5, 0.74, -0.02, k.r(4, -20, 40));
@@ -444,7 +446,7 @@ final class CommonModels {
 				h * 0.69 + e, r, h * 0.94);
 		k.mat(CommonTiles.IRON, 0xFFE8E4DC).lathe(12, r * 0.98, 0, r * 1.05, 0.0, r * 1.05, h * 0.06, r, h * 0.065).lathe(12, r, h * 0.935, r * 1.05, h * 0.94, r * 1.05, h, r - 0.035, h);
 		// The rim's inside and the head.
-		double floor = open ? h * 0.16 : h - 0.04;
+		double floor = open ? h * 0.16 : h - 0.05;
 		k.mat(CommonTiles.PAINT, Kit.shade(Kit.mix(colour, 0xFFD6CDB4, 0.4), open ? 0.5 : 0.82));
 		k.lathe(12, r - 0.035, h, r - 0.035, floor).disc(0, floor, 0, r - 0.01, 12, true);
 	}

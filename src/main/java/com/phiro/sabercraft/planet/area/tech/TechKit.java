@@ -16,10 +16,12 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -28,6 +30,7 @@ import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.PropType;
 import com.phiro.sabercraft.planet.prop.CommonProps;
 import com.phiro.sabercraft.planet.prop.TechProps;
 
@@ -422,6 +425,11 @@ public final class TechKit {
 			return true;
 		}
 
+		if (this.sliver(id, x, y, z, yaw, variant)) {
+			this.why = "reaches a little into the next cell";
+			return false;
+		}
+
 		for (OsmaraMap.Mark mark : this.marks) {
 			if (Math.abs(mark.y() - y) < 1.5 && mark.x() > box[0] - 0.45 && mark.x() < box[3] + 0.45 && mark.z() > box[2] - 0.45 && mark.z() < box[5] + 0.45) {
 				this.why = mark.name() + " stands there";
@@ -430,6 +438,23 @@ public final class TechKit {
 		}
 
 		return true;
+	}
+
+	/** Whether what one bumps into reaches so little into a cell that whoever looks for a way takes it for free, and then sticks there. */
+	private boolean sliver(String id, double x, double y, double z, float yaw, int variant) {
+		PropType type = PropType.of(id);
+		List<AABB> solid = type.solid(new OsmaraMap.Prop(type, x, y, z, yaw, variant, 0L, null));
+
+		if (solid.isEmpty()) {
+			return false;
+		}
+
+		AABB all = solid.stream().reduce(AABB::minmax).get();
+		return little(1.0 - Mth.frac(all.minX)) || little(1.0 - Mth.frac(all.minZ)) || little(Mth.frac(all.maxX)) || little(Mth.frac(all.maxZ));
+	}
+
+	private static boolean little(double in) {
+		return in > 0.001 && in < 0.17;
 	}
 
 	/**
@@ -470,6 +495,7 @@ public final class TechKit {
 	void against(String id, int x, int from, int z, Direction out, int variant) {
 		double in = 0.5 + size(id, variant)[2] - 0.015;
 		Direction right = out.getCounterClockWise();
+		List<String> whys = new ArrayList<>();
 
 		for (int i = 0; i <= 16; i++) {
 			double along = (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * 0.25;
@@ -480,17 +506,50 @@ public final class TechKit {
 				this.put(id, px, this.floor(px, from, pz), pz, Building.yaw(out), variant);
 				return;
 			}
+
+			whys.add(this.why);
 		}
 
-		LOGGER.warn("No room for {} against the wall at {} {} {} ({}): {}", id, x, from, z, out, this.why);
+		LOGGER.warn("No room for {} against the wall at {} {} {} ({}): {}", id, x, from, z, out, whys.stream().distinct().toList());
 	}
 
-	/** A projector on the ground with its picture over it and the light it gives. */
-	void projector(double x, int from, double z, float yaw, int picture) {
+	/** A projector on the ground with its picture over it and the light it gives; the other pictures it can be {@link #turns turned} to. */
+	void projector(double x, int from, double z, float yaw, int picture, int... others) {
 		if (this.stand("holo_pad", x, from, z, yaw, picture)) {
 			Vec3 at = this.last();
 			this.glow(at.x, at.y + 1.2, at.z, 9);
 			this.over("holo_picture", at.x, at.y, at.z, yaw, picture);
+			this.turns(others);
+		}
+	}
+
+	/** The overlay in which the n-th other picture (from 1) stands over the projector at that place of the map. */
+	public static String turned(double x, double z, int n) {
+		return "tech.holo." + (int) Math.floor(x) + "." + (int) Math.floor(z) + "." + n;
+	}
+
+	/** Other pictures the projector put there last (or the stand with a picture) can be turned to, one after the other (see {@code voyage.Devices}). */
+	void turns(int... others) {
+		OsmaraMap.Prop base = this.own.getLast();
+
+		for (int i = 0; i < others.length; i++) {
+			int picture = others[i];
+			this.c.overlay(turned(base.x(), base.z(), i + 1), () -> this.again(this.hangers(base.cell()), prop -> prop == base ? prop.variant() & ~7 | picture : prop.variant()));
+		}
+	}
+
+	/** Everything that hangs on a cell (a projector and its picture share one). */
+	private List<OsmaraMap.Prop> hangers(long cell) {
+		return this.c.props().stream().filter(prop -> prop.cell() == cell).toList();
+	}
+
+	/** In an overlay: the things of one cell once more, with other numbers. */
+	private void again(List<OsmaraMap.Prop> props, java.util.function.ToIntFunction<OsmaraMap.Prop> variant) {
+		BlockPos cell = BlockPos.of(props.getFirst().cell());
+		this.c.set(cell.getX(), cell.getY(), cell.getZ(), NOTHING);
+
+		for (OsmaraMap.Prop prop : props) {
+			this.c.prop(prop.type(), prop.x(), prop.y(), prop.z(), prop.yaw(), variant.applyAsInt(prop));
 		}
 	}
 
@@ -508,19 +567,14 @@ public final class TechKit {
 	 * In one of the area's overlays the power is gone: everything of this kit in the open, whose lamps are seen, stands there dark. Call it last.
 	 */
 	void dark(String overlay) {
-		List<OsmaraMap.Prop> all = this.c.props();
-		Map<Long, Integer> hangers = new HashMap<>();
-		all.forEach(prop -> hangers.merge(prop.cell(), 1, Integer::sum));
-		this.c.overlay(overlay, () -> {
-			for (OsmaraMap.Prop prop : all) {
-				if (!TechProps.ours(prop.type().id) || !SHINES.contains(prop.type().id) || hangers.get(prop.cell()) > 1 || this.c.indoors(prop.x(), prop.y() + 0.5, prop.z())) {
-					continue;
-				}
+		Map<Long, List<OsmaraMap.Prop>> cells = new java.util.LinkedHashMap<>();
+		this.c.props().forEach(prop -> cells.computeIfAbsent(prop.cell(), unused -> new ArrayList<>()).add(prop));
+		this.c.overlay(overlay, () -> cells.values().stream().filter(this::shines).forEach(props -> this.again(props, prop -> prop.variant() | (SHINES.contains(prop.type().id) ? TechProps.DARK : 0))));
+	}
 
-				this.c.set(BlockPos.getX(prop.cell()), BlockPos.getY(prop.cell()), BlockPos.getZ(prop.cell()), NOTHING);
-				this.c.prop(prop.type(), prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant() | TechProps.DARK);
-			}
-		});
+	/** Whether a lamp of this kit is on that cell, in the open, and nothing of anybody else's. */
+	private boolean shines(List<OsmaraMap.Prop> props) {
+		return props.stream().allMatch(prop -> TechProps.ours(prop.type().id)) && props.stream().anyMatch(prop -> SHINES.contains(prop.type().id) && !this.c.indoors(prop.x(), prop.y() + 0.5, prop.z()));
 	}
 
 	/** An empty cell no prop hangs on. */

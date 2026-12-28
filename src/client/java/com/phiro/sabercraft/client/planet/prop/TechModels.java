@@ -270,13 +270,13 @@ final class TechModels {
 		Tech.wire(k, -0.5, 0.012, 0.0, 0.39, 0.0, 0.8);
 		Tech.eye(k, 0, 0.17, 0.12 + s * 0.8, 0.09);
 		k.at(0, 0.32, 0.12 + s * 0.8, 90);
-		picture(k, k.v & 7, 0, s * 2, s);
+		picture(k, k.v & 7, 0, s * 2, s, -0.15, s * 0.6);
 		k.end();
 		Tech.dot(k, Tech.TEAL, Tech.BURNS, 0.05, 0.3, -0.437, 0.016);
 	}
 
-	/** A picture of light, seen from both sides; its lower edge at y, h high, about its middle. */
-	private static void picture(Kit k, int which, double y, double h, double w) {
+	/** A picture of light, seen from both sides; its lower edge at y, h high, about its middle. What is to be read is thrown on a pane that stands on two rods at {@code foot}, {@code apart} from the middle. */
+	private static void picture(Kit k, int which, double y, double h, double w, double foot, double apart) {
 		if (which == TechProps.ROUTES || which == TechProps.NEWS || which == TechProps.PRICES || which == TechProps.WARNING) {
 			// (What is to be read has something dark behind it: light alone is lost by day.)
 			double wide = which == TechProps.ROUTES ? w * 1.35 : w;
@@ -285,6 +285,9 @@ final class TechModels {
 			if (!k.dark) {
 				k.glass(TechTiles.ENAMEL, 0x0E2630, 120).both(true).onSouth(-wide - 0.03, y - 0.03, wide + 0.03, y + high + 0.03, 0, 0, 0, 1, 1).both(false).lit();
 			}
+
+			k.mat(TechTiles.GRAPHITE).box(-wide - 0.03, y - 0.05, -0.012, wide + 0.03, y - 0.025, 0.012);
+			k.box(-apart - 0.012, foot, -0.012, -apart + 0.012, y - 0.05, 0.012, Kit.SIDES).box(apart - 0.012, foot, -0.012, apart + 0.012, y - 0.05, 0.012, Kit.SIDES);
 		}
 
 		if (which == TechProps.ROUTES) {
@@ -735,7 +738,7 @@ final class TechModels {
 		k.mat(TechTiles.KEYS).onSouth(-0.12, 0.8, 0.12, 0.9, 0.244, 0, 0, 1, 0.45);
 		Tech.eye(k, 0, 0.92, 0, 0.15);
 		Tech.cone(k, 0, 0.97, 1.14, 0, 0.13, 0.3);
-		picture(k, k.v & 7, 1.12, 0.84, 0.42);
+		picture(k, k.v & 7, 1.12, 0.84, 0.42, 0.91, 0.215);
 	}
 
 	/** A picture over a {@code holo_pad}: number % 8, 1.9 wide, from 0.55 to 2.4 over the ground, a ring of light on the pad. */
@@ -747,7 +750,7 @@ final class TechModels {
 		if (which == TechProps.GLOBE || which == TechProps.SHIP) {
 			Tech.crossed(k, new int[] {TechTiles.GLOBE, TechTiles.SHIP}[which], 0xFFFFFF, 215, 0, 0.6, 2.4, 0, 1.8);
 		} else {
-			picture(k, which, 0.62, 1.8, 0.9);
+			picture(k, which, 0.62, 1.8, 0.9, 0.3, 0.35);
 		}
 	}
 

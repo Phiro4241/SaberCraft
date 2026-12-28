@@ -146,6 +146,11 @@ final class PropRoom {
 					continue;
 				}
 
+				if (other.prop.x() == one.prop.x() && other.prop.z() == one.prop.z() && (one.prop.type().id + other.prop.type().id).matches("holo_padholo_picture|holo_pictureholo_pad")) {
+					// (The rods of a picture's pane stand on the projector.)
+					continue;
+				}
+
 				int in = Math.max(within(one, other), within(other, one));
 
 				if (in > 0) {

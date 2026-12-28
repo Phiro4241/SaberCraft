@@ -659,12 +659,13 @@ final class CommonLamps {
 		int tile = new int[] {TechTiles.FISH, TechTiles.GLOBE, TechTiles.NEWS, TechTiles.SHIP}[kind];
 		Tech.light(k, tile, tone, 235, -0.84, 0.78, 0.84, 2.46, 0);
 		String word = new String[] {"EAT AT BRINE", "OSMARA", "NEWS", "FREIGHT"}[kind];
-		k.bright();
 		double size = Math.min(0.24, 1.6 / word.length() / 0.75);
-		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.01, size);
+		k.mat(TechTiles.PLATE_DARK, 0xFF6E7C80).box(-0.94, 0.47, -0.008, 0.94, 0.53 + size, 0.008);
+		k.bright();
+		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.011, size);
 		k.at(0, 0, 0, 180);
 		k.bright();
-		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.01, size);
+		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.011, size);
 		k.end().lit();
 		k.mat(CommonTiles.CABLES).soft(0.03, 5, 0.8, 0.12, -0.22, 0.86, 0.05, -0.42, 1.2, 0.03, -0.5, 1.6, 0.03, -0.46);
 	}

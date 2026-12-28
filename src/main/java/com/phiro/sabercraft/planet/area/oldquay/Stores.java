@@ -167,7 +167,7 @@ final class Stores {
 		// Above, on the other side of the gap, somebody has slept here since: long ago, for one winter.
 		c.prop("hammock", 330.8, up, 330.6, 90, 1);
 		c.prop("crate_wood", 331.3, up, 332.8, 0, 2);
-		c.prop("lantern_off", 331.3, up + 0.9, 332.8, 0, 1);
+		c.prop("lantern_off", 331.3, up + 0.86, 332.8, 0, 1);
 		c.prop("books_stack", 330.6, up, 333.6, 10, 0);
 		c.prop("oq_blanket", 331.4, up, 339.0, 90, 1);
 		c.prop("campfire_off", 330.6, up, 338.6, 0, 0);

@@ -1,0 +1,59 @@
+# The small technology of the harbour on foot, with normal keys: from the ramp to the quay and back to the market, using what can be used. (Phase 34)
+enter - falcon.landed credits=9
+quick window
+done m1
+hud on
+lang de
+hour 10
+at 313 80 229.1 90 0
+wait 60
+# The table of routes before the ramp: three pictures and back to the first.
+route 309.2 80 229.4 12
+look at 307.7 80.9 229.7
+wait 12
+aims dev.turn.307.229
+click
+wait 24
+shot tech_1_chart
+click
+wait 24
+shot tech_2_ship
+click
+wait 24
+shot tech_3_routes
+# Out through the gate, over the square.
+route 291 87 238.5 40
+route 285.6 87 236 12
+look at 283.8 87.9 236
+wait 12
+aims dev.turn.283.236
+click
+wait 30
+shot tech_4_news
+look at 286.4 88.8 234.6
+wait 12
+aims dev.guide.286.234
+click
+wait 10
+shot tech_5_guide
+# Water from the condenser at the foot of the stairs, then the market and its machine.
+route 264.6 87 239.6 25
+shot tech_6_water
+route 296.4 86 270.6 45
+look at 296.4 87.3 273
+wait 12
+aims dev.vend.296.273
+expect credits>=9
+click
+wait 60
+shot tech_7_vend
+expect credits<=7
+# Along the quay and back to the dock from the other side, where the radio is.
+route 326.2 86 254.5 45
+look at 327.6 87.3 254.5
+wait 12
+shot tech_8_quay
+route 322 86 262 20
+route 336 86 262 20
+shot tech_9_quay
+audit

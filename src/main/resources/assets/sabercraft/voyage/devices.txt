@@ -1,0 +1,79 @@
+# The small technology of the harbours one can try out: displays, drinks machines, the radio, water, signposts, doorbells. (Phase 34)
+
+$use.dev.turn = Nächstes Bild zeigen | Show the next picture
+$use.dev.look = Anzeige lesen | Read the display
+$use.dev.vend = Getränk kaufen (2 Credits) | Buy a drink (2 credits)
+$use.dev.radio = Hafenfunk hören | Listen to the harbour radio
+$use.dev.tap = Wasser trinken | Drink some water
+$use.dev.guide = Wegweiser lesen | Read the signpost
+$use.dev.ring = Klingeln | Ring the bell
+
+# --- Pictures of light: what one sees in them ----------------------------------------------------------------
+
+$dev.routes.1 = Abflüge heute: ein Frachter, ein Postflug. Beide haben Verspätung. | Departures today: one freighter, one mail flight. Both are late.
+$dev.routes.2 = Dock 1 ist belegt, Dock 2 ist frei, Dock 3 wird repariert. | Dock 1 is taken, dock 2 is free, dock 3 is under repair.
+$dev.chart.1 = Eine Karte des Beckens. Je dunkler die Farbe, desto tiefer liegt der Grund. | A chart of the basin. The darker the colour, the deeper the ground.
+$dev.chart.2 = Die Punkte am Rand sind Leuchtfeuer. Die meisten sind als „aus“ eingetragen. | The dots along the edge are beacons. Most of them are marked “out”.
+$dev.ship.1 = Ein leichter Frachter von allen Seiten. Darunter steht: zu verkaufen. | A light freighter from all sides. The line below says: for sale.
+$dev.ship.2 = Der Frachter dreht sich langsam. Der Preis wurde schon zweimal gesenkt. | The freighter turns slowly. Its price has been cut twice already.
+$dev.globe.1 = Osmara von oben: helle Ebenen, dunkle Gräben, viel Nebel. | Osmara from above: pale plains, dark trenches, a lot of fog.
+$dev.globe.2 = Der blinkende Punkt auf dem Planeten ist dieser Ort hier. | The blinking dot on the planet is this very place.
+$dev.news.1 = Nachrichten: Salzfisch ist auf dem Markt billiger geworden. | News: salt fish has become cheaper at the market.
+$dev.news.2 = Nachrichten: Abends wieder Nebel. Bitte rechtzeitig nach Hause gehen. | News: fog again in the evening. Please be home in good time.
+$dev.news.3 = Nachrichten: Am Kai wurde eine Brille gefunden. Abzuholen beim Hafenmeister. | News: a pair of glasses has been found on the quay. Ask the harbour master.
+$dev.news.4 = Nachrichten: Der große Kran bekommt neue Seile. Bitte nicht darunter stehen. | News: the big crane is getting new cables. Please don't stand under it.
+$dev.fish.1 = Fang von heute: drei Kisten, eine davon mit Krabben. | Today's catch: three crates, one of them crabs.
+$dev.fish.2 = Fang von heute: weniger als gestern, mehr als letzte Woche. | Today's catch: less than yesterday, more than last week.
+$dev.prices.1 = Preise von heute: Fisch teurer, Salz wie immer, Ersatzteile fast unbezahlbar. | Today's prices: fish is up, salt is the same as ever, spare parts cost a fortune.
+$dev.prices.2 = Preise von heute: Zwei Zeilen sind durchgestrichen. Tee ist ausverkauft. | Today's prices: two lines are crossed out. The tea is sold out.
+$dev.warning.1 = Kontrollpunkt: Papiere bereithalten, Waffen abgeben, nicht rennen. | Checkpoint: have your papers ready, hand in your weapons, no running.
+$dev.warning.2 = Kontrollpunkt: Wer hier fotografiert, bezahlt eine Strafe. | Checkpoint: anyone taking pictures here will be fined.
+
+# --- Drinks machines and water ---------------------------------------------------------------------------------
+
+$dev.vend.1 = Eine Dose Algenlimonade. Kalt und ziemlich salzig. | A can of kelp lemonade. Cold and rather salty.
+$dev.vend.2 = Heiße Brühe im Becher. Das tut gut. | Hot broth in a cup. That feels good.
+$dev.vend.3 = Kalter Tee. Der Deckel klemmt, der Tee schmeckt. | Cold tea. The lid is stuck, the tea is fine.
+$dev.vend.poor = Dafür reichen deine Credits nicht. | You don't have enough credits for that.
+$dev.tap.1 = Kühl und klar. Der Kondensator zieht das Wasser aus dem Nebel. | Cool and clear. The condenser draws the water from the fog.
+$dev.tap.2 = Das Wasser schmeckt ein bisschen nach Metall. | The water tastes a little of metal.
+$dev.tap.3 = Der Tank ist halb voll. Für heute reicht das. | The tank is half full. That will do for today.
+
+# --- The harbour radio -----------------------------------------------------------------------------------------
+
+$dev.radio.1 = Hafenfunk: Dock 2 ist frei. Bitte langsam einfliegen, hier laufen Leute herum. | Harbour radio: dock 2 is free. Come in slowly, please, there are people about.
+$dev.radio.2 = Hafenfunk: Wind aus Westen, gute Sicht. Zum Abend hin Nebel. | Harbour radio: wind from the west, clear view. Fog towards evening.
+$dev.radio.3 = Hafenfunk: Wer hat den Hubwagen vom Kai genommen? Bitte zurückbringen. | Harbour radio: who took the lift truck from the quay? Please bring it back.
+$dev.radio.4 = Hafenfunk: Ein Frachter bittet um Landeerlaubnis. Zum dritten Mal. | Harbour radio: a freighter requests permission to land. For the third time.
+$dev.radio.5 = Hafenfunk: Das Signalhorn wird heute getestet. Kein Grund zur Sorge. | Harbour radio: the horn is being tested today. No need to worry.
+$dev.radio.6 = Hafenfunk: Ein Droide sucht seinen Besitzer. Er wartet am Dock. | Harbour radio: a droid is looking for its owner. It is waiting at the dock.
+$dev.radio.7 = Hafenfunk: Wasser gibt es wie immer am Morgen. Kanister bitte selbst mitbringen. | Harbour radio: water is handed out in the morning as usual. Please bring your own can.
+$dev.radio.8 = Hafenfunk: Die Nachtwache sucht noch jemanden mit guten Augen. | Harbour radio: the night watch still needs someone with good eyes.
+$dev.radio.9 = Nur Rauschen, dann ein paar kodierte Töne. Das war nicht für dich bestimmt. | Only static, then a few coded tones. That was not meant for you.
+$dev.radio.10 = Hafenfunk: Kiste 41 steht immer noch im Weg. Kiste 41. Bitte. | Harbour radio: crate 41 is still in the way. Crate 41. Please.
+
+# --- Signposts: what is written on them, by the compass ----------------------------------------------------------
+
+$dev.guide.0 = Osten: Dock 1. Westen: Oberstadt. Nordwesten: Ärztin. Südwesten: Markt. | East: dock 1. West: Upper Town. North-west: doctor. South-west: market.
+$dev.guide.1 = Osten: Leuchtturm. Westen: Markt und Bar. Nordwesten: Dock 1. | East: lighthouse. West: market and bar. North-west: dock 1.
+$dev.guide.2 = Osten: Treppe zum Hafen. Süden: Schule. Westen: Wasser. | East: stairs to the harbour. South: school. West: water.
+$dev.guide.3 = Süden: Boote. Norden: Gasthaus. Osten: Netze. Westen: Segel. | South: boats. North: inn. East: nets. West: sails.
+
+# --- Doorbells: who answers ------------------------------------------------------------------------------------------
+
+$dev.ring.1 = Eine Stimme: „Moment! ... Ach so. Ich dachte, du bist der Mechaniker.“ | A voice: “One moment! ... Oh. I thought you were the mechanic.”
+$dev.ring.2 = Eine Stimme: „Wir kaufen nichts.“ | A voice: “We're not buying anything.”
+$dev.ring.3 = Eine Stimme: „Ja? ... Da hast du dich in der Tür geirrt.“ | A voice: “Yes? ... You've got the wrong door.”
+$dev.ring.4 = Eine Stimme: „Stell es einfach vor die Tür, danke!“ | A voice: “Just leave it by the door, thank you!”
+$dev.ring.5 = Eine Kinderstimme: „Ich darf niemandem aufmachen.“ | A child's voice: “I'm not allowed to open the door to anyone.”
+$dev.ring.6 = Eine Stimme: „Die Klingel geht wieder? Sehr gut. Danke fürs Testen.“ | A voice: “The bell works again? Very good. Thanks for testing it.”
+$dev.ring.7 = Eine Stimme: „Falls es um den Lärm geht: Das war nebenan.“ | A voice: “If this is about the noise: that was next door.”
+$dev.ring.8 = Eine Stimme: „Komm später wieder, ich habe gerade beide Hände voll.“ | A voice: “Come back later, I've got both hands full.”
+$dev.ring.9 = Drinnen piept ein Droide. Die Tür bleibt zu. | A droid beeps inside. The door stays shut.
+$dev.ring.10 = Eine Stimme: „Hier ist niemand!“ | A voice: “There's nobody here!”
+$dev.ring.night.1 = Eine müde Stimme: „Weißt du, wie spät es ist?“ | A tired voice: “Do you know what time it is?”
+$dev.ring.night.2 = Eine Stimme: „Komm morgen wieder. Ich schlafe schon.“ | A voice: “Come back tomorrow. I'm asleep already.”
+$dev.ring.night.3 = Eine Stimme: „Nachts mache ich nicht auf. Das weiß hier jeder.“ | A voice: “I don't open the door at night. Everyone here knows that.”
+$dev.ring.none.1 = Es summt. Niemand antwortet. | It buzzes. Nobody answers.
+$dev.ring.none.2 = Das Licht am Türfeld blinkt kurz. Niemand ist da. | The light on the door panel blinks for a moment. Nobody is in.
+$dev.ring.none.3 = Es knackt im Lautsprecher, dann ist es still. | The speaker crackles, then falls silent.

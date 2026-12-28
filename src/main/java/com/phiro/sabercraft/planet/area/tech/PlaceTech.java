@@ -20,7 +20,7 @@ public final class PlaceTech {
 	/** The upper town: the hall, the school, the well. */
 	public static void upper(Canvas c) {
 		TechKit kit = new TechKit(c, 3402);
-		kit.projector(219.5, 100, 243.4, 90.0F, TechProps.GLOBE);
+		kit.projector(219.5, 100, 243.4, 90.0F, TechProps.GLOBE, TechProps.CHART, TechProps.NEWS);
 		kit.stand("guide_post", 221.4, 100, 240.9, 0.0F, 2);
 		kit.stand("condenser", 207.4, 100, 233.0, 0.0F, 2);
 		kit.stand("terminal", 221.6, 100, 226.4, 180.0F, 1);
@@ -38,6 +38,7 @@ public final class PlaceTech {
 		kit.stand("terminal", 455.4, 112, 232.4, 180.0F, 2);
 		// What the watch sees from up here: the beam's sweep and a chart of the sea floor.
 		kit.stand("holo_stand", 472.6, 125, 229.6, 150.0F, TechProps.CHART + 8);
+		kit.turns(TechProps.GLOBE, TechProps.SHIP);
 		Facades houses = new Facades(kit, 459, 214, 486, 240);
 		houses.doors(112, 113, 1.0);
 		houses.walls(112, 131, 0.1, 3.4);
@@ -46,7 +47,7 @@ public final class PlaceTech {
 	/** Mistwharf: masts that comb the fog, and what the water is sold with. */
 	public static void mistwharf(Canvas c) {
 		TechKit kit = new TechKit(c, 3404);
-		kit.projector(541.6, 78, 404.4, 90.0F, TechProps.FISH);
+		kit.projector(541.6, 78, 404.4, 90.0F, TechProps.FISH, TechProps.PRICES);
 		kit.stand("guide_post", 533.4, 78, 398.4, 0.0F, 3);
 		kit.stand("condenser", 533.4, 78, 409.4, 0.0F, 0);
 		kit.stand("fog_mast", 555.4, 77, 413.4, 0.0F, 2);
@@ -67,7 +68,7 @@ public final class PlaceTech {
 	/** Station Dusk: a chart in its lobby. */
 	public static void dusk(Canvas c) {
 		TechKit kit = new TechKit(c, 3406);
-		kit.projector(664.4, 140, 101.4, 0.0F, TechProps.GLOBE);
+		kit.projector(664.4, 140, 101.4, 0.0F, TechProps.GLOBE, TechProps.SHIP);
 	}
 
 	/** The gauge station: what it measures is seen. */

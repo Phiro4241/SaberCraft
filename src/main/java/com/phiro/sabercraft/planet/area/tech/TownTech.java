@@ -31,10 +31,10 @@ public final class TownTech {
 
 	/** The dry dock: what one sees first when one comes down the ship's ramp. */
 	private static void dock(TechKit kit) {
-		// The table of routes, straight before the ramp; other pictures can be asked for (Devices).
-		kit.projector(307.4, 80, 229.4, -90.0F, TechProps.ROUTES);
+		// The table of routes, straight before the ramp; other pictures can be asked for, see voyage.Devices.
+		kit.projector(307.4, 80, 229.4, -90.0F, TechProps.ROUTES, TechProps.CHART, TechProps.SHIP);
 		// Cargo and power on the west side.
-		kit.stand("loading_arm", 308.0, 80, 213.9, 0.0F, 1);
+		kit.stand("loading_arm", 309.7, 80, 213.5, 0.0F, 1);
 		kit.against("cell_rack", 306, 80, 211, EAST, 1);
 		kit.stand("crate_lit", 309.9, 80, 215.7, 8.0F, 7);
 		// The fuel place in the south.
@@ -52,8 +52,8 @@ public final class TownTech {
 	/** Behind the gate and on the square before the bell tower. */
 	private static void square(TechKit kit) {
 		kit.stand("guide_post", 286.4, 87, 234.6, 0.0F, 0);
-		kit.projector(282.6, 87, 236.0, -90.0F, TechProps.NEWS);
-		kit.against("condenser", 262, 87, 241, EAST, 1);
+		kit.projector(282.6, 87, 236.0, -90.0F, TechProps.NEWS, TechProps.GLOBE);
+		kit.against("condenser", 262, 87, 242, EAST, 1);
 	}
 
 	/** The market and the bar at its end. */

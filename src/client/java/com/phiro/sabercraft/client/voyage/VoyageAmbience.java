@@ -110,6 +110,14 @@ public final class VoyageAmbience {
 		return mark == null ? 0.0F : VoyagePlaces.share(mark.at().distanceTo(a.at), full, none);
 	}
 
+	private static float machines(Around a, VoyageMachines.Kind kind, double full, double none) {
+		return VoyageMachines.share(a.at, kind, full, none);
+	}
+
+	private static Function<Around, @Nullable Vec3> machine(VoyageMachines.Kind kind, double within) {
+		return a -> VoyageMachines.nearest(a.at, kind, within);
+	}
+
 	private static final List<Layer> LAYERS = List.of(
 			// The air: over the land, on the plain, in the canyon, the fog itself, the salt in a storm, the weather behind a wall.
 			new Layer("wind_high", a -> a.open * (1.0F - a.canyon) * (float) (0.12 + 0.55 * Mth.clamp((a.y - 82.0) / 34.0, 0.0, 1.0) + 0.45 * a.weather), null),
@@ -130,7 +138,12 @@ public final class VoyageAmbience {
 			new Layer("children_far", a -> a.near(2.0, 34.0, "quarter.houses", "area.uppertown") * a.day(8.5, 17.5) * a.outside(0.1F) * a.peace * 0.55F, zone("quarter.houses", "area.uppertown")),
 			new Layer("mill_turn", a -> square(spotNear(a, 3.0, 34.0, "spin.wind.")) * a.outside(0.2F), spot(34.0, "spin.wind.")),
 			new Layer("fire_loop", a -> square(spotNear(a, 1.0, 13.0, "ribs.fire", "light.stove")) * 0.8F, spot(13.0, "ribs.fire", "light.stove")),
-			new Layer("imp_air", a -> a.near(0.0, 3.0, "in.dusk", "in.fort", "in.gauge") * 0.9F, null));
+			new Layer("imp_air", a -> a.near(0.0, 3.0, "in.dusk", "in.fort", "in.gauge") * 0.9F, null),
+			// The machines of the harbours, each from where it stands: only what is near is heard, and softly.
+			new Layer("tech_hum", a -> square(machines(a, VoyageMachines.Kind.POWER, 1.0, 11.0)) * 0.8F, machine(VoyageMachines.Kind.POWER, 11.0)),
+			new Layer("tech_light", a -> square(machines(a, VoyageMachines.Kind.LIGHT, 1.0, 9.0)) * 0.9F, machine(VoyageMachines.Kind.LIGHT, 9.0)),
+			new Layer("tech_mast", a -> square(machines(a, VoyageMachines.Kind.MAST, 3.0, 20.0)) * (0.35F + 0.65F * a.weather) * a.outside(0.1F), machine(VoyageMachines.Kind.MAST, 20.0)),
+			new Layer("tech_drives", a -> square(a.near(0.0, 60.0, "quarter.dock")) * a.outside(0.15F) * a.peace * 0.6F, zone("quarter.dock")));
 
 	/** A single sound now and then: how likely and loud it is here (0: not at all), the pause (ticks, at full level), where from. */
 	private record Call(String sound, float volume, int least, int most, Level level, Function<Around, @Nullable Vec3> from) {
@@ -157,6 +170,11 @@ public final class VoyageAmbience {
 			new Call("steam", 0.5F, 260, 900, a -> a.near(0.0, 8.0, "quarter.dock") * a.day(6.5, 18.5) * a.peace * a.open, around(9.0, 22.0, 1.0, 3.0)),
 			new Call("strider_call", 0.8F, 800, 2400, a -> a.open * a.day(5.5, 20.0) * spotNear(a, 40.0, 110.0, "herd."), spot(110.0, "herd.")),
 			new Call("ray_song", 0.7F, 700, 2400, a -> a.open * a.night() * (a.tide > 50.0F && a.y < 92.0 ? 0.9F : 0.0F), around(24.0, 44.0, -4.0, 16.0)),
+			// A relay, a motor, two machines that tell each other something: long rests between them.
+			new Call("tech_relay", 0.5F, 240, 900, a -> machines(a, VoyageMachines.Kind.POWER, 2.0, 11.0), machine(VoyageMachines.Kind.POWER, 11.0)),
+			new Call("tech_servo", 0.4F, 500, 1700, a -> machines(a, VoyageMachines.Kind.MOTOR, 4.0, 18.0) * a.outside(0.2F), machine(VoyageMachines.Kind.MOTOR, 18.0)),
+			new Call("tech_code", 0.35F, 600, 2200, a -> machines(a, VoyageMachines.Kind.SCREEN, 2.0, 10.0), machine(VoyageMachines.Kind.SCREEN, 10.0)),
+			new Call("tech_vent", 0.35F, 700, 2400, a -> machines(a, VoyageMachines.Kind.VENT, 3.0, 14.0) * a.outside(0.2F), machine(VoyageMachines.Kind.VENT, 14.0)),
 			// The great ones, far out in the fog.
 			new Call("singer_deep", 1.0F, 1500, 4600, a -> a.night() * (a.tide > 55.0F ? a.outside(0.25F) : 0.0F) * (1.0F - a.near(0.0, 1.0, "in.dusk", "in.fort")), around(90.0, 130.0, 10.0, 0.0)),
 			new Call("singer_call", 0.9F, 2000, 5600, a -> a.night() * (a.tide > 55.0F ? a.outside(0.2F) : 0.0F) * (1.0F - a.near(0.0, 1.0, "in.dusk", "in.fort")), around(100.0, 150.0, 10.0, 0.0)));

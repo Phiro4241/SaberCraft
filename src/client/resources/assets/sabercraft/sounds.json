@@ -3180,6 +3180,165 @@
       }
     ]
   },
+  "voyage.tech_hum": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_hum",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "voyage.tech_light": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_light",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "voyage.tech_mast": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_mast",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "voyage.tech_drives": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_drives",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.tech_relay": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_relay1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_relay2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_relay3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.tech_servo": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_servo1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/tech_servo2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/tech_servo3",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.tech_code": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_code1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_code2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_code3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_code4",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_code5",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.tech_vent": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_vent1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/tech_vent2",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.tech_holo": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_holo",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.tech_ring": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_ring"
+      }
+    ]
+  },
+  "voyage.tech_answer": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_answer1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_answer2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/tech_answer3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.tech_radio": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_radio1"
+      },
+      {
+        "name": "sabercraft:voyage/tech_radio2"
+      },
+      {
+        "name": "sabercraft:voyage/tech_radio3"
+      }
+    ]
+  },
+  "voyage.tech_vend": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_vend"
+      }
+    ]
+  },
+  "voyage.tech_tap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tech_tap",
+        "attenuation_distance": 12
+      }
+    ]
+  },
   "voyage.force_echo": {
     "sounds": [
       {
