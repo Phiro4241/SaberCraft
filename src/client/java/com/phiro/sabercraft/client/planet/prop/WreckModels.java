@@ -381,6 +381,8 @@ final class WreckModels {
 			float chance = Noise.hash(bay, row, side, 342);
 			boolean gone0 = Ship.brokenFrame(bay, side, row - 0.1);
 			boolean gone1 = Ship.brokenFrame(bay + 1, side, row - 0.1);
+			// (One end has to hang on a frame.)
+			boolean torn = chance < 0.3 && !gone0;
 
 			if (gone0 && gone1 || chance < 0.14 && row != Ship.ROWS) {
 				continue;
@@ -388,8 +390,8 @@ final class WreckModels {
 
 			double[] o = Ship.skin(u0, row, side, -0.3);
 			double a = gone0 ? u0 + 1.7 : u0;
-			double b = gone1 ? u1 - 2.0 : chance < 0.3 ? u1 - 1.4 : u1;
-			double sag = chance < 0.3 ? -0.5 : 0.0;
+			double b = gone1 ? u1 - 2.0 : torn ? u1 - 1.4 : u1;
+			double sag = torn ? -0.5 : 0.0;
 			Vector3f from = local(p.at(a, o[0], o[1] + (gone0 ? -0.6 : 0)), foot);
 			Vector3f to = local(p.at(b, o[0], o[1] + sag), foot);
 			double thick = row == Ship.ROWS ? 0.42 : 0.2;

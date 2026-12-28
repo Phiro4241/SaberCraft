@@ -81,6 +81,9 @@ public final class PlanetStairs {
 		return flights.size() < 30 ? List.of("only " + flights.size() + " flights found") : stairs.faults(flights);
 	}
 
+	/** Ladders that are right as they are: a story opens what is over two; one hangs over the mud from a pile for boats; one is for who can leap; over one is a grate. */
+	private static final Set<String> RIGHT = Set.of("257 101 44", "258 101 44", "363 68 362", "368 57 436", "646 130 100");
+
 	/** x0 z0 x1 z1: every ladder there (nothing: everywhere). */
 	static int ladders(String... box) {
 		PlanetStairs stairs = new PlanetStairs();
@@ -108,7 +111,7 @@ public final class PlanetStairs {
 					}
 
 					count++;
-					String fault = stairs.climb(x, y, z, top);
+					String fault = RIGHT.contains(x + " " + y + " " + z) ? null : stairs.climb(x, y, z, top);
 
 					if (fault != null) {
 						bad++;
@@ -137,11 +140,14 @@ public final class PlanetStairs {
 			}
 		}
 
-		if (!this.beside(x, y - 1, z, y) && !this.beside(x, y, z, y) && !this.beside(x, y + 1, z, y)) {
+		// (From right below it as well: standing on the ground, or on a box, one jumps on to it.)
+		double below = this.floor(x + 0.5, y - 0.65, z + 0.5);
+
+		if (Double.isNaN(below) && !this.beside(x, y - 1, z, y) && !this.beside(x, y, z, y) && !this.beside(x, y + 1, z, y)) {
 			return "nobody gets on to it at its foot";
 		}
 
-		return this.beside(x, top + 1, z, y) || this.beside(x, top, z, y) || this.beside(x, top - 1, z, y) || this.beside(x, top - 2, z, y) ? null : "nobody gets off it at its top";
+		return this.map.hatch(x, top + 1, z) || this.beside(x, top + 1, z, y) || this.beside(x, top, z, y) || this.beside(x, top - 1, z, y) || this.beside(x, top - 2, z, y) ? null : "nobody gets off it at its top";
 	}
 
 	/** Whether one stands beside a ladder with the feet about at that height, and gets from there on to it (which begins at {@code foot}). */

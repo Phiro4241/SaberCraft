@@ -267,6 +267,98 @@ public final class PitFinder {
 		return reached;
 	}
 
+	/** All one reaches from there. */
+	private BitSet reach(OsmaraMap map, String[] marks) {
+		BitSet reached = new BitSet(this.cells.length);
+		ArrayDeque<Integer> todo = new ArrayDeque<>();
+		IntConsumer add = to -> {
+			if (!reached.get(to)) {
+				reached.set(to);
+				todo.add(to);
+			}
+		};
+
+		for (String name : marks) {
+			this.near(map.mark(name).at(), 0, add);
+		}
+
+		while (!todo.isEmpty()) {
+			int from = todo.poll();
+			this.ways(from / HIGH / WIDE, from % HIGH + LOW, from / HIGH % WIDE, add);
+		}
+
+		return reached;
+	}
+
+	/** The cells round a place where one can stand. */
+	private void near(net.minecraft.world.phys.Vec3 at, int far, IntConsumer to) {
+		int y = (int) Math.floor(at.y + 0.3);
+
+		for (int x = (int) Math.floor(at.x) - far; x <= Math.floor(at.x) + far; x++) {
+			for (int z = (int) Math.floor(at.z) - far; z <= Math.floor(at.z) + far; z++) {
+				for (int d = -1; d <= 1; d++) {
+					if (!Double.isNaN(this.feet(x, y + d, z))) {
+						to.accept(index(x, y + d, z));
+					}
+				}
+			}
+		}
+	}
+
+	/** Every named place of the map (what is to be found, where people stand and scenes play): which of them nobody gets to on foot? */
+	static int reach(String only) {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		Set<String> opened = opened(map);
+		String[] marks = FROM.split(",");
+		List<PitFinder> worlds = List.of(new PitFinder(map, Set.of(), false), new PitFinder(map, opened, false), new PitFinder(map, opened, true));
+		List<BitSet> reached = worlds.parallelStream().map(world -> world.reach(map, marks)).toList();
+		String[] how = {"from the start", "when something is open", "with a leap", "NEVER"};
+		Map<String, List<String>> told = new java.util.TreeMap<>();
+		int bad = 0;
+
+		for (OsmaraMap.Mark mark : map.marks()) {
+			if (!mark.name().startsWith(only)) {
+				continue;
+			}
+
+			int i = 0;
+
+			for (; i < worlds.size(); i++) {
+				BitSet at = reached.get(i);
+				// (On the spot itself; only where nobody can stand on it, beside it.)
+				int[] there = new int[2];
+				worlds.get(i).near(mark.at(), 0, cell -> there[at.get(cell) ? 1 : 0]++);
+
+				if (there[0] + there[1] == 0) {
+					worlds.get(i).near(mark.at(), 1, cell -> there[at.get(cell) ? 1 : 0]++);
+				}
+
+				if (there[1] > 0) {
+					break;
+				}
+			}
+
+			bad += i == 3 ? 1 : 0;
+			told.computeIfAbsent(how[i], k -> new ArrayList<>()).add(String.format(Locale.ROOT, "%s %.1f %.1f %.1f", mark.name(), mark.at().x, mark.at().y, mark.at().z));
+		}
+
+		told.forEach((k, list) -> {
+			System.out.println("REACH " + k + ": " + list.size());
+
+			if (!k.equals(how[0])) {
+				list.forEach(line -> System.out.println("REACH    " + line));
+			}
+		});
+		return bad == 0 ? 0 : 1;
+	}
+
+	/** What stands open by and by: a room one leaves through a door that opens later is no pit. */
+	private static Set<String> opened(OsmaraMap map) {
+		return map.overlays().stream().filter(name -> name.startsWith("open.") || name.contains(".open") || name.contains(".door.") && !name.endsWith("shut") || name.contains(".cell.")
+				|| name.endsWith(".broken") || name.endsWith(".gone") || name.equals("dusk.rope")).collect(Collectors.toSet());
+	}
+
 	private static boolean way(int[][] ways, BitSet out, int i) {
 		if (out.get(ways[0][i]) || !out.get(ways[1][i])) {
 			return false;
@@ -282,9 +374,7 @@ public final class PitFinder {
 		OsmaraMap map = OsmaraMap.get();
 		map.buildAll();
 		String[] marks = (args.length > 1 ? args[1] : FROM).split(",");
-		// What stands open by and by: a room one leaves through a door that opens later is no pit.
-		Set<String> opened = map.overlays().stream().filter(name -> name.startsWith("open.") || name.contains(".open") || name.contains(".door.") && !name.endsWith("shut") || name.contains(".cell.")
-				|| name.endsWith(".broken") || name.endsWith(".gone") || name.equals("dusk.rope")).collect(Collectors.toSet());
+		Set<String> opened = opened(map);
 		System.out.println("opened " + new java.util.TreeSet<>(opened));
 		List<BitSet> found = new ArrayList<>();
 

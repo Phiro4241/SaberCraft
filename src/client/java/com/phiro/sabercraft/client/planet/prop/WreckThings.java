@@ -490,6 +490,26 @@ final class WreckThings {
 
 			k.end();
 		}
+
+		// The girder under the ridge, a lamp on a rod from it.
+		k.mat(CommonTiles.PAINT, 0xFF7F9690);
+
+		for (double u = 2.05; u < 7.5; u += 0.55) {
+			k.beam(0, ridge(u), BRIDGE_U - u, 0, ridge(u + 0.55), BRIDGE_U - u - 0.55, 0.36, 0.20);
+		}
+
+		k.mat(CommonTiles.STEEL, 0xFFA8A498).tube(0.022, 6, false, 0, ridge(6.2), BRIDGE_U - 6.2, 0, 4.4, BRIDGE_U - 6.2);
+		k.at(0, 4.4, BRIDGE_U - 6.2, 0);
+		lamp(k);
+		k.end();
+	}
+
+	/** Where the bridge's prop stands along the ship. */
+	private static final double BRIDGE_U = 4.6;
+
+	/** How high the bridge's lining is under the ridge, from its floor. */
+	private static double ridge(double u) {
+		return Ship.lining(u, Ship.ROWS - 0.1, 1, 0.95)[1] - Ship.MAIN;
 	}
 
 	/** The luggage room's wall (its back at z = 0): twenty-eight hooks in four rows, a picture over each; one small bundle. */

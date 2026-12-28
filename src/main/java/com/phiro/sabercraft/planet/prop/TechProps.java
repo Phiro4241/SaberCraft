@@ -99,7 +99,7 @@ public final class TechProps {
 		frame.form(2, 1, -1.22, 0, -0.5, -1.0, 2.3, -0.36, 1.0, 0, -0.5, 1.22, 2.3, -0.36);
 		add("wall_panel", -0.2, 0.75, -0.5, 0.2, 1.4, -0.36);
 		add("wall_screen", -0.5, 0.7, -0.5, 0.5, 1.5, -0.36);
-		add("wall_fins", -0.45, 0, -0.5, 0.45, 0.8, -0.28);
+		add("wall_fins", -0.45, 0, -0.5, 0.45, 0.8, -0.32);
 		add("wall_plate");
 		add("wall_strip");
 		add("wall_box", -0.42, 0, -0.5, 0.42, 0.95, -0.16);

@@ -103,7 +103,7 @@ final class HousesMarket {
 		c.air(285, top, 251);
 		TownKit.mark(c, "roofs.1", 286.5, top, 249.0, 0);
 		// From the alley one gets up as well, over crates and a drainpipe with rungs.
-		Building.ladder(c, 290, y + 2, 244, E, top);
+		Building.ladder(c, 290, y + 1, 244, E, top);
 		c.air(289, top, 244);
 		c.prop("crate_stack", 290.6, y - 1, 244.7, 90, 0);
 		TownKit.house(c, 1, 286.5, y, 241.8, 180, 285.4, y, 246.4, 30);
@@ -238,8 +238,10 @@ final class HousesMarket {
 		TownKit.against(c, "wardrobe", 262, b, 265, E, 0, 2);
 		Building.light(c, 264, b + 2, 265, 6);
 		// The attic: a bedroll, a candle burnt last week, a list of names.
-		Building.ladder(c, 266, b, 267, W, top - 1);
-		c.set(266, top - 1, 267, Canvas.facing(Blocks.LADDER, W));
+		// (Up a post, not up the wall: there the roof is too low to get off it.)
+		c.fill(266, b, 267, 266, top - 2, 267, TownKit.BEAM);
+		Building.ladder(c, 265, b, 267, W, top - 1);
+		c.set(265, top - 1, 267, Canvas.facing(Blocks.LADDER, W));
 		c.prop("bedroll", 262.9, top, 265.0, 180, 0);
 		c.prop("candles", 263.6, top, 263.7, 0, 1);
 		Building.light(c, 264, top + 1, 265, 8);

@@ -566,9 +566,7 @@ final class SitesHarbour {
 
 		// A way up at the shelf's end: rungs on the first pier behind the wagon do not reach the ground any more.
 		for (int y = 57; y <= 76; y++) {
-			if (y < 66 || y > 68) {
-				c.set(368, y, 436, Canvas.facing(Blocks.LADDER, Direction.WEST));
-			}
+			c.set(368, y, 436, Canvas.facing(Blocks.LADDER, Direction.WEST));
 		}
 
 		c.fill(369, 53, 436, 369, 76, 436, stone);

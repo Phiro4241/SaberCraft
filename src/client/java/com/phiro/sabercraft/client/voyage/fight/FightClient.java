@@ -286,9 +286,11 @@ public final class FightClient {
 	private static void leap(Minecraft client) {
 		LocalPlayer player = client.player;
 		boolean jump = client.options.keyJump.isDown();
-		airTicks = player.onGround() ? 0 : airTicks + 1;
+		// (Whoever hangs on a ladder has a hold as well.)
+		boolean held = player.onGround() || player.onClimbable();
+		airTicks = held ? 0 : airTicks + 1;
 
-		if (player.onGround()) {
+		if (held) {
 			leapt = false;
 		}
 

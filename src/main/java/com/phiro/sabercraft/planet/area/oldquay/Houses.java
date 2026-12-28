@@ -378,8 +378,9 @@ final class Houses {
 		c.set(278, F + 2, 347, OsmaraBlocks.MASONRY.stairs(W));
 		c.fill(276, F + 3, 345, 276, F + 3, 345, OsmaraBlocks.MASONRY.full());
 		Building.chimney(c, 276, top, 345, ridge - top + 2, s, 5);
-		c.clear(281, F + 4, 348, 281, F + 4, 348);
-		Building.ladder(c, 281, F, 348, N, up);
+		// (Up a post, not up the wall: there the roof is too low to get off it.)
+		c.fill(280, F, 348, 280, F + 3, 348, OsmaraBlocks.BOATWOOD.full());
+		Building.ladder(c, 280, F, 347, N, F + 4);
 		age(c, x0, F, z0, x1, ridge + 1, z1, top, 0.4, 0.14, 3452);
 		Changes.drift(c, 282.8, 343.4, 1.4, 1.4, 0.13, F + 1);
 		Building.join(c, x0 - 1, F, z0 - 1, x1 + 3, ridge + 2, z1 + 1);

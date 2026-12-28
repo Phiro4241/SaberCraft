@@ -272,6 +272,8 @@ final class Wild {
 		c.clear(156, y + 12, 78, 155, y + 13, 78);
 		c.fill(157, y, 80, 157, y + 5, 80, Blocks.AIR);
 		Building.ladder(c, 157, y, 80, Direction.EAST, y + 5);
+		// (Room to step off it.)
+		c.clear(157, y + 6, 80, 157, y + 7, 80);
 		c.prop("rubble_big", 166.4, Land.ground(c, 166.4, 74.0), 74.0, 40, 1);
 		c.prop("rubble", 164.6, Land.ground(c, 164.6, 70.6), 70.6, 0, 3);
 		c.prop("rubble", 169.4, Land.ground(c, 169.4, 77.0), 77.0, 80, 4);

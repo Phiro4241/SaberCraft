@@ -83,6 +83,30 @@ final class RaceGear {
 		return low;
 	}
 
+	/** How far from its middle the post of a gate stands (not on a way or another course that runs beside this one); NaN: there is no room for one. */
+	private static double post(Ground g, Track track, double along, int side) {
+		for (double wide = Races.HALF + 1.2; wide < 10.0; wide += 0.6) {
+			if (room(g, track, track.beside(along, side * wide), along)) {
+				return wide;
+			}
+		}
+
+		return Double.NaN;
+	}
+
+	/** Whether something of another place stands there, or the edge of a pool. */
+	private static boolean gone(double[] at) {
+		for (double[] spot : GONE) {
+			if (Math.hypot(at[0] - spot[0], at[1] - spot[1]) < 1.0) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static final double[][] GONE = {{464.4, 541.9}, {608.6, 304.4}, {464.3, 514.1}, {466.9, 563.6}, {468.3, 571.3}};
+
 	private static double towards(double[] from, double[] to) {
 		return Math.toDegrees(Math.atan2(-(to[0] - from[0]), to[1] - from[1]));
 	}
@@ -96,14 +120,9 @@ final class RaceGear {
 			double along = track.nearest(gates[i][0], gates[i][1]);
 
 			for (int side = -1; side <= 1; side += 2) {
-				double wide = Races.HALF + 1.2;
+				double wide = post(g, track, along, side);
 
-				// (Not on a way or another course that runs beside this one.)
-				while (wide < 10.0 && !room(g, track, track.beside(along, side * wide), along)) {
-					wide += 0.6;
-				}
-
-				if (wide >= 10.0) {
+				if (Double.isNaN(wide)) {
 					continue;
 				}
 
@@ -118,8 +137,11 @@ final class RaceGear {
 					}
 				}
 
-				g.put("w_race_pole", at[0], at[1], track.yaw(along) + (side > 0 ? 0 : 180), n + 3 * i);
-				g.take(at[0], at[1], 1.0, 2);
+
+				if (!gone(at)) {
+					g.put("w_race_pole", at[0], at[1], track.yaw(along) + (side > 0 ? 0 : 180), n + 3 * i);
+					g.take(at[0], at[1], 1.0, 2);
+				}
 			}
 		}
 
@@ -167,7 +189,7 @@ final class RaceGear {
 				double low = low(g, at, yaw, 0.15);
 
 				// (Not in the small pool of the flats that reaches up to the edge of the third course.)
-				if (!roped && room(g, track, at, along) && Math.hypot(at[0] - 463.0, at[1] - 556.0) > 4.2) {
+				if (!roped && !gone(at) && room(g, track, at, along) && Math.hypot(at[0] - 463.0, at[1] - 556.0) > 4.2) {
 					g.c.prop("w_race_stake", at[0], low, at[1], (float) yaw, side < 0 ? 0 : 1);
 				}
 			}
@@ -240,11 +262,24 @@ final class RaceGear {
 		}
 	}
 
+	/** The post beside the start that the flags hang on: the one of the first gate, or one of their own where that one found no room. */
+	private static double[] flagged(Ground g, Track track, int n, int side) {
+		double wide = post(g, track, 0.0, side);
+
+		if (!Double.isNaN(wide)) {
+			return track.beside(0.0, side * wide);
+		}
+
+		double[] at = track.beside(0.0, side * (Races.HALF + 1.2));
+		g.put("w_race_pole", at[0], at[1], track.yaw(0.0) + (side > 0 ? 0 : 180), n);
+		return at;
+	}
+
 	/** Where a course starts: flags over it, a box with the times, benches, a barrel or two. */
 	private static void start(Ground g, int n, double[][] gates, int side) {
 		Track track = Races.track(g, gates);
-		double[] a = track.beside(0, 6.6);
-		double[] b = track.beside(0, -6.6);
+		double[] a = flagged(g, track, n, 1);
+		double[] b = flagged(g, track, n, -1);
 
 		// A line of dark and pale squares across it, two rows.
 		for (int x = (int) gates[0][0] - 8; x <= gates[0][0] + 8; x++) {

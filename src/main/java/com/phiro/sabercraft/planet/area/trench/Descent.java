@@ -42,6 +42,7 @@ public final class Descent {
 		frame(c);
 		stairs(c);
 		escape(c);
+		rungs(c);
 		Building.join(c, 629, FOOT - 2, 292, 662, 62, 324);
 		c.mark("trench.lift.top", 648.5, TOP, 305, -90);
 		c.mark("trench.lift.mid", 648.5, MID, 305, -90);
@@ -50,6 +51,17 @@ public final class Descent {
 		c.mark("trench.lift.b", X, FOOT, B, 0);
 		c.mark("trench.lift.c", X, FOOT, C, 0);
 		c.mark("travel.trench", 640.1, TOP, 308.5, -90);
+	}
+
+	/** A ladder all the way, behind the northern line, for when nothing runs: where the rock steps back it hangs on a post. */
+	private static void rungs(Canvas c) {
+		for (int y = FOOT; y < TOP; y++) {
+			if (c.isAir(647, y, 297)) {
+				c.set(647, y, 297, LOG);
+			}
+		}
+
+		Building.ladder(c, 648, FOOT, 297, Direction.EAST, TOP - 1);
 	}
 
 	/** The strips between and beside the cages (first and last cell from north to south). */
@@ -220,9 +232,6 @@ public final class Descent {
 
 		Building.lamp(c, "lantern_hung", 652.5, top - 0.02, 304.9, 0);
 		Building.lamp(c, "lantern_hung", 652.5, top - 0.02, 310.9, 0);
-		// A ladder all the way, behind the northern line, for when nothing runs.
-		c.clear(648, FOOT, 297, 648, TOP - 1, 297);
-		Building.ladder(c, 648, FOOT, 297, Direction.EAST, TOP - 1);
 	}
 
 	/** Half way: a deck on the natural ledge, the miners' rooms in the rock behind it. */

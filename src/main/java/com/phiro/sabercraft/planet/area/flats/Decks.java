@@ -121,7 +121,8 @@ public final class Decks {
 
 		// The bulkheads.
 		across(BOW, 2.05, -3.5, 5.0, Style.BRIDGE);
-		across(BOW, 7.6, MAIN, CEILING, Style.BRIDGE, new Gap(-1.0, 1.0, 0.0, 2.35));
+		// (The bridge is as high as the ship: its wall reaches up to the one on the upper floor.)
+		across(BOW, 7.6, MAIN, UPPER, Style.BRIDGE, new Gap(-1.0, 1.0, 0.0, 2.35));
 		across(BOW, 12.4, MAIN, CEILING, Style.CABIN, new Gap(-1.15, 1.15, 0.0, 2.45));
 		across(BOW, AFT, MAIN, CEILING, Style.CABIN, new Gap(-2.9, -0.6, 0.0, 2.6));
 		add(new Panel(Kind.WALL, BOW, 7.6, 12.4, 1.7, 1.7, MAIN, CEILING, 0, Style.CABIN, List.of(new Gap(9.2, 10.7, 0.0, 2.35))));

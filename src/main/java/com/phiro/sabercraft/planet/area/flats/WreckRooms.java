@@ -159,7 +159,6 @@ final class WreckRooms {
 		put(c, BOW, "wreck_sheet", 7.47, -2.3, MAIN + 1.4, 0, 2);
 		thing(c, BOW, "machine_tall", 7.05, 2.7, MAIN, 0, 1);
 		thing(c, BOW, "kettle", 3.0, 1.35, MAIN + 0.68, 40, 1);
-		put(c, BOW, "wreck_lamp", 6.2, 0.0, MAIN + 3.4, 0, 0);
 	}
 
 	/** Under the roof: a walk, a wall with a loose panel, the room with the hooks behind it. */

@@ -217,6 +217,8 @@ final class SitesShelf {
 		int hz = 34;
 		int hy = Make.pad(g, hx + 2.5, hz + 2, 4.0, 3.0);
 		hut = hy;
+		// (The path before it: what is laid for it would fill the hut's corner and stand before its door.)
+		Routes.path(g, y - 3.4, new double[] {354, 48.8}, new double[] {366, 44}, new double[] {378, 43.4}, new double[] {385, 40.6}, new double[] {387, 38.6});
 		c.fill(hx, hy, hz, hx + 5, hy + 3, hz + 4, concrete);
 		c.clear(hx + 1, hy, hz + 1, hx + 4, hy + 2, hz + 3);
 		c.clear(hx + 5, hy, hz + 2, hx + 5, hy + 1, hz + 2);
@@ -231,7 +233,6 @@ final class SitesShelf {
 		Make.lookAt(g, "listeners", hx + 3.5, hy, hz + 3.4, 180);
 		Make.findAt(g, 3, hx + 2.6, hy, hz + 2.2, 90);
 		g.takeBox(hx - 2, hz - 2, hx + 9, hz + 7, 2);
-		Routes.path(g, y - 3.4, new double[] {354, 48.8}, new double[] {366, 44}, new double[] {378, 43.4}, new double[] {385, 40.6}, new double[] {387, 38.6});
 		boardwalk(g, y);
 		Make.keep(g, face, mz, 12.0);
 	}

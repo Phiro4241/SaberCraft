@@ -78,7 +78,7 @@ final class School {
 		a.mark("upper.school", 1.9, 0, 4.0, -90).mark("upper.school.kid.1", 4.4, 0, 1.9, 90).mark("upper.school.kid.2", 4.4, 0, 3.9, 90).mark("upper.school.kid.3", 6.2, 0, 5.9, 90);
 		// The loft: pillows, books, a lamp, and what no grown-up is to find.
 		At loft = new At(c, x1 - 3, top, z0 + 1);
-		loft.p("cushions", 1.2, 0, 3.2, 0, 0).p("books_stack", 0.6, 0, 4.6, 20, 0).p("shelf_books", 1.2, 0, 7.5, 180, 4).p("toy_boat", 1.6, 0, 5.6, 60, 1).p("chest", 0.7, 0, 1.6, 0, 0).p("sign_scratch", 1.5, 0.7, 6.9 + 0.6, 180, 0);
+		loft.p("cushions", 1.2, 0, 3.2, 0, 0).p("books_stack", 0.6, 0, 4.6, 20, 0).p("shelf_books", 1.2, 0, 7.5, 180, 4).p("toy_boat", 1.6, 0, 5.6, 60, 1).p("chest", 2.3, 0, 1.9, 0, 0).p("sign_scratch", 1.5, 0.7, 6.9 + 0.6, 180, 0);
 		loft.l("lantern", 1.7, 0, 4.4, 0, 0);
 		loft.mark("find.upper.5", 1.2, 0, 2.6, 0);
 		c.zone("in.upper.school", x0, y - 0.5, z0, x1 + 1, top + 5, z1 + 1, true);

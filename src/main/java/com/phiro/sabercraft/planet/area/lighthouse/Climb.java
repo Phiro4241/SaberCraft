@@ -128,6 +128,9 @@ public final class Climb {
 		upper(c, rock);
 		crane(c, rock);
 		boards(c);
+		// Over the second flight: the lowest stone of the way above it (one would knock one's head there), and what the paving has left of the drift.
+		c.air(455, 65, 238);
+		c.air(452, 62, 237);
 	}
 
 	private static void drifts(Rock rock) {
