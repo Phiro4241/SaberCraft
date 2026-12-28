@@ -22,7 +22,7 @@ import com.phiro.sabercraft.voyage.Actor;
  * each kind sounds of its own work, and never do several begin at the same moment. They say nothing by
  * themselves in films and while somebody speaks.
  */
-final class VoyageMachines {
+final class VoyageDroids {
 	/** From where on one hears nothing of them (blocks), and so many of them run on at a time at most. */
 	private static final double NEAR = 13.0;
 	private static final int LOOPS = 3;
@@ -74,7 +74,7 @@ final class VoyageMachines {
 	/** When the last small sound of any of them began. */
 	private static int last;
 
-	private VoyageMachines() {
+	private VoyageDroids() {
 	}
 
 	static void clear() {
