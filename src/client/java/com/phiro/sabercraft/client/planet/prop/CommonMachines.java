@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.planet.prop;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.prop.CommonProps;
 
@@ -168,27 +169,24 @@ final class CommonMachines {
 		}
 	}
 
-	/** A box where cables meet; by variant shut, open with its inside showing, or with a lamp. */
+	/** The harbour's switch boxes: shut with a warning, open with its breakers, or with a lamp that says it runs. */
 	private static void junctionBox(Kit k) {
 		int kind = k.kind(3);
-		int paint = k.pick(1, Kit.GREY, Kit.SEA, Kit.OCHRE, Kit.SALT);
-		k.mat(CommonTiles.PAINT, paint).bev(-0.26, 0.2, -0.5, 0.26, 0.86, -0.3, 0.02, Kit.ALL);
+		int paint = k.pick(1, 0xFFB9BCB4, 0xFF9CBCAE, 0xFFD8BC80, Tech.SAND);
+		k.mat(TechTiles.ENAMEL, paint).bev(-0.26, 0.2, -0.5, 0.26, 0.86, -0.3, 0.02, Kit.ALL);
 
 		if (kind == 1) {
-			k.mat(CommonTiles.SWITCHES).onSouth(-0.22, 0.24, 0.22, 0.82, -0.297, 0, 0, 1, 1);
-			k.mat(CommonTiles.PAINT, paint).at(-0.26, 0, -0.29, -110).box(0, 0.21, 0, 0.5, 0.85, 0.02).end();
+			k.mat(TechTiles.BREAKERS).onSouth(-0.23, 0.23, 0.23, 0.83, -0.297, 0, 0, 1, 1);
+			k.mat(TechTiles.ENAMEL, paint).at(-0.26, 0, -0.29, -110).box(0, 0.21, 0, 0.5, 0.85, 0.02).end();
 			k.mat(CommonTiles.CABLES).tube(0.013, 4, false, 0.1, 0.4, -0.29, 0.14, 0.2, -0.2, 0.05, 0.05, -0.22);
 		} else {
-			k.mat(CommonTiles.PAINT, Kit.shade(paint, 1.08)).bev(-0.23, 0.23, -0.3, 0.23, 0.83, -0.275, 0.012, Kit.SIDES | Kit.UP);
-			k.mat(CommonTiles.HAZARD).onSouth(-0.16, 0.5, 0.16, 0.72, -0.273, 0, 0, 0.5, 0.34);
-			k.mat(CommonTiles.IRON).box(0.16, 0.36, -0.28, 0.2, 0.46, -0.25);
-
-			if (kind == 2) {
-				k.mat(InteriorAtlas.WHITE, 0xFF7CF0B0).bright().onSouth(-0.18, 0.32, -0.13, 0.37, -0.272, 0, 0, 1, 1).lit();
-			}
+			k.mat(TechTiles.HATCH, Kit.shade(paint, 1.06)).onSouth(-0.24, 0.22, 0.24, 0.84, -0.297, 0.05, 0.05, 0.95, 0.95);
+			k.mat(TechTiles.STICKERS).onSouth(-0.18, 0.64, -0.02, 0.76, -0.294, 0.03, 0.06, 0.47, 0.42);
+			Tech.dot(k, kind == 2 ? Tech.TEAL : Tech.AMBER, kind == 2 ? Tech.SWELLS : Tech.SLOW, 0.17, 0.75, -0.294, 0.022);
+			k.mat(TechTiles.GRAPHITE).box(0.17, 0.36, -0.3, 0.2, 0.48, -0.262);
 		}
 
-		k.mat(CommonTiles.PAINT, 0xFF50545A);
+		k.mat(TechTiles.GRAPHITE);
 
 		for (int i = 0; i < 3; i++) {
 			k.tube(0.024, 5, false, -0.14 + i * 0.13, 0.84, -0.44, -0.14 + i * 0.13, 1.0, -0.46);
@@ -452,7 +450,7 @@ final class CommonMachines {
 
 		if (kind == 0) {
 			k.mat(CommonTiles.PAINT, 0xFF303438).bev(-0.38, 1.2, 0.4, 0.38, 1.8, 0.43, 0.015, Kit.ALL);
-			k.mat(CommonTiles.SCREEN).bright().onSouth(-0.33, 1.25, 0.33, 1.75, 0.433, 0, 0, 1, 1).lit();
+			k.mat(k.pick(9, TechTiles.TEXT, TechTiles.WAVE, TechTiles.RADAR)).bright().onSouth(-0.33, 1.25, 0.33, 1.75, 0.433, 0, 0, 1, 1).lit();
 			k.mat(CommonTiles.SWITCHES).onSouth(-0.38, 0.72, 0.38, 1.14, 0.404, 0, 0, 1, 0.9);
 			k.mat(CommonTiles.LOUVRE, paint).onSouth(-0.36, 0.16, 0.36, 0.62, 0.404, 0, 0, 1, 1);
 		} else if (kind == 1) {
@@ -498,7 +496,7 @@ final class CommonMachines {
 		// The screen on the back edge.
 		k.at(kind == 1 ? -0.3 : 0, 0.98, -0.36, k.r(3, -8, 8), -8, 0);
 		k.mat(CommonTiles.PAINT, 0xFFC8C0B0).bev(-0.32, 0, -0.1, 0.32, 0.46, 0.08, 0.04);
-		k.mat(CommonTiles.SCREEN, kind == 2 ? 0xFF707070 : 0xFFFFFFFF);
+		k.mat(kind == 2 ? TechTiles.GLASSY : k.pick(9, TechTiles.TEXT, TechTiles.RADAR, TechTiles.TIDE, TechTiles.WAVE));
 
 		if (kind != 2) {
 			k.bright();
@@ -567,7 +565,7 @@ final class CommonMachines {
 				k.bar(-0.25, 5.8, 0.25 + i * 0.22, 0.25, 5.8, 0.25 + i * 0.22, 0.012, 0.012, 4);
 			}
 
-			k.mat(InteriorAtlas.WHITE, 0xFFFF4430).bright().ball(0, 7.24, 0, 0.05, 6, 4).lit();
+			Tech.beacon(k, Tech.RED, Tech.TWICE, 0, 7.18, 0, 0.045);
 			k.mat(CommonTiles.PAINT, Kit.GREY).bev(-0.16, 0.7, 0.24, 0.16, 1.2, 0.42, 0.02, Kit.ALL).mat(CommonTiles.CABLES).tube(0.02, 5, false, 0.1, 0.72, 0.3, 0.12, 0.2, 0.36, 0.4, 0.03, 0.6);
 		} else {
 			k.mat(CommonTiles.IRON).lathe(7, 0.2, 0, 0.2, 0.05, 0.05, 0.1);
@@ -629,45 +627,60 @@ final class CommonMachines {
 		k.mat(CommonTiles.CABLES).soft(0.022, 5, 0.05, y - 0.2, -0.14, 0.1, 0.4, -0.2, 0.2, 0.03, -0.4, 0.5, 0.03, -0.8);
 	}
 
-	/** A post for wires, 6 high; they hang at y 5.55, x -0.8, 0 and 0.8. */
+	/** A mast for the lines of light, 6 high; they hang at y 5.55, x -0.8, 0 and 0.8. By variant with a transformer, a warning, or a lamp alone. */
 	private static void powerPole(Kit k) {
 		int kind = k.kind(3);
-		k.mat(CommonTiles.BOARD_GREY, 0xFFD8CCB8).bar(0, 0, 0, k.r(1, -0.12, 0.12), 6.0, 0, 0.13, 0.09, 8);
-		k.mat(CommonTiles.BOARD_BROWN).box(-0.95, 5.3, -0.05, 0.95, 5.42, 0.05).box(-0.6, 4.7, 0.05, 0.6, 4.8, 0.13);
-		k.mat(CommonTiles.IRON).beam(-0.6, 5.32, 0, 0, 4.86, 0, 0.03, 0.03).beam(0.6, 5.32, 0, 0, 4.86, 0, 0.03, 0.03);
+		k.mat(TechTiles.GRAPHITE).box(-0.24, 0, -0.24, 0.24, 0.07, 0.24, Kit.STAND);
+		k.mat(TechTiles.ENAMEL, 0xFFC4C6BC).bev(-0.14, 0.07, -0.14, 0.14, 1.15, 0.14, 0.03);
+		k.mat(TechTiles.HATCH, 0xFFC4C6BC).onSouth(-0.11, 0.42, 0.11, 0.82, 0.144, 0.08, 0.05, 0.92, 0.95);
+		k.mat(TechTiles.STICKERS).onSouth(-0.09, 0.9, 0.09, 1.04, 0.144, 0.03, 0.06, 0.47, 0.42);
+		k.mat(TechTiles.ENAMEL, 0xFFA9ADA6).staves(8, 0.11, 1.15, 0.075, 5.8);
+		k.mat(TechTiles.GRAPHITE);
+
+		for (double y : new double[] {1.13, 3.0, 4.6}) {
+			double r = 0.125 - (y - 1.15) * 0.0075;
+			k.lathe(8, r - 0.02, y, r, y + 0.02, r, y + 0.1, r - 0.02, y + 0.12);
+		}
+
+		// Two arms of sheet, hung from the head.
+		k.mat(TechTiles.ENAMEL, 0xFFC4C6BC).box(-0.95, 5.3, -0.05, 0.95, 5.42, 0.05).box(-0.6, 4.7, 0.05, 0.6, 4.8, 0.13);
+		k.mat(TechTiles.GRAPHITE).beam(-0.6, 5.42, 0, 0, 5.74, 0, 0.025, 0.025).beam(0.6, 5.42, 0, 0, 5.74, 0, 0.025, 0.025).lathe(6, 0.075, 5.78, 0.1, 5.8, 0.1, 5.86, 0, 5.88);
 
 		for (double x : new double[] {-0.8, 0.8, 0.3}) {
-			k.mat(CommonTiles.PAINT, 0xFF7FB0A0).at(x, 5.42, 0).lathe(7, 0.035, 0, 0.055, 0.03, 0.03, 0.06, 0.055, 0.09, 0.03, 0.12, 0, 0.14).end();
+			k.mat(TechTiles.CERAMIC).scale(0.34).at(x, 5.42, 0).lathe(7, 0.035, 0, 0.06, 0.03, 0.035, 0.06, 0.06, 0.09, 0.03, 0.12, 0, 0.14).end();
 		}
 
 		for (double x : new double[] {-0.5, 0.5}) {
-			k.mat(CommonTiles.PAINT, 0xFF7FB0A0).at(x, 4.8, 0.09).lathe(7, 0.03, 0, 0.05, 0.03, 0.03, 0.05, 0, 0.1).end();
+			k.mat(TechTiles.CERAMIC).scale(0.34).at(x, 4.8, 0.09).lathe(7, 0.03, 0, 0.05, 0.03, 0.03, 0.05, 0, 0.1).end();
 		}
 
 		if (kind == 0) {
-			k.mat(CommonTiles.PIPE, Kit.GREY).at(0.28, 3.6, 0).lathe(10, 0.2, 0, 0.22, 0.04, 0.22, 0.7, 0.16, 0.78, 0, 0.8).end();
-			k.mat(CommonTiles.IRON).box(0, 3.75, -0.04, 0.2, 3.82, 0.04).box(0, 4.15, -0.04, 0.2, 4.22, 0.04);
-			k.mat(CommonTiles.CABLES).tube(0.015, 4, false, 0.28, 4.4, 0.05, 0.36, 4.7, 0.05, 0.5, 4.86, 0.09);
-		} else if (kind == 1) {
-			k.at(0, 0, 0.13);
-			k.mat(CommonTiles.POSTERS_A).quarter(k.kind(4), -0.13, 1.4, 0.13, 1.72, 0.0);
+			// The transformer: a can with fins, coils under its lid.
+			k.at(0.32, 3.5, 0);
+			k.mat(TechTiles.CASING, 0xFF9CB4AC).bev(-0.2, 0, -0.19, 0.2, 0.62, 0.19, 0.03, Kit.ALL);
+			Tech.fins(k, -0.15, 0.08, 0.15, 0.54, 0.194);
+			k.mat(TechTiles.COIL).scale(0.4).lathe(8, 0.12, 0.62, 0.12, 0.74).mat(TechTiles.GRAPHITE).lathe(8, 0.15, 0.74, 0.15, 0.78, 0, 0.79);
+			Tech.lamp(k, Tech.TEAL, Tech.SWELLS, 0.13, 0.62, 0.1, 0.17, 0.67, 0.14, Kit.STAND);
 			k.end();
+			k.mat(TechTiles.GRAPHITE).box(0, 3.62, -0.04, 0.14, 3.7, 0.04).box(0, 3.98, -0.04, 0.14, 4.06, 0.04);
+			k.mat(CommonTiles.CABLES).tube(0.015, 4, false, 0.32, 4.28, 0.0, 0.38, 4.6, 0.05, 0.5, 4.86, 0.09);
+		} else if (kind == 1) {
+			k.mat(CommonTiles.POSTERS_A).at(0, 0, 0.13).quarter(k.kind(4), -0.13, 1.4, 0.13, 1.72, 0.0).end();
 		}
 
-		k.mat(CommonTiles.IRON);
+		Tech.beacon(k, Tech.RED, Tech.TWICE, 0, 5.87, 0, 0.035);
+		k.mat(TechTiles.GRAPHITE);
 
 		for (int i = 0; i < 7; i++) {
-			k.bar(i % 2 == 0 ? -0.24 : 0, 2.0 + i * 0.42, 0, i % 2 == 0 ? 0 : 0.24, 2.0 + i * 0.42, 0, 0.014, 0.014, 4);
+			k.box(i % 2 == 0 ? -0.24 : 0.05, 2.0 + i * 0.42, -0.014, i % 2 == 0 ? -0.05 : 0.24, 2.03 + i * 0.42, 0.014);
 		}
-
-		k.mat(CommonTiles.ROCK).rock(0.2, 0, 0.1, 0.2, 0.18, 0.18, 3, true).rock(-0.2, 0, 0.12, 0.18, 0.16, 0.2, 8, true).rock(0, 0, -0.22, 0.22, 0.15, 0.17, 5, true);
 	}
 
-	/** A water tank on four legs, 4 high, for roofs and yards. */
+	/** A water tank on four legs, 4 high, for roofs and yards: moulded with ribs or of plates, a dome with a valve and a lamp, a glass that shows how full it is. */
 	private static void waterTank(Kit k) {
 		int kind = k.kind(2);
-		int paint = k.pick(1, Kit.TEAL, 0xFFC09070, Kit.SALT, Kit.SEA);
-		k.mat(CommonTiles.IRON);
+		int paint = k.pick(1, 0xFF8FB8AE, 0xFFC09070, Tech.SAND, 0xFF9CBCA0);
+		k.mat(TechTiles.GRAPHITE);
 
 		for (int c = 0; c < 4; c++) {
 			double sx = c == 0 || c == 3 ? -1 : 1;
@@ -676,24 +689,28 @@ final class CommonMachines {
 			double nz = c % 2 == 0 ? sz : -sz;
 			k.beam(sx * 0.85, 0, sz * 0.85, sx * 0.62, 1.9, sz * 0.62, 0.09, 0.09).beam(sx * 0.82, 0.2, sz * 0.82, nx * 0.66, 1.6, nz * 0.66, 0.035, 0.035);
 			k.beam(sx * 0.76, 0.75, sz * 0.76, nx * 0.76, 0.75, nz * 0.76, 0.045, 0.045);
+			k.box(sx * 0.85 - 0.1, 0, sz * 0.85 - 0.1, sx * 0.85 + 0.1, 0.04, sz * 0.85 + 0.1, Kit.STAND);
 		}
 
-		k.mat(CommonTiles.WOOD_GREY).box(-0.85, 1.9, -0.85, 0.85, 1.98, 0.85);
+		k.box(-0.85, 1.9, -0.85, 0.85, 1.98, 0.85);
 
 		if (kind == 0) {
-			k.mat(CommonTiles.WOOD_GREY, 0xFFE0D4C4).scale(1.6).staves(16, 0.8, 1.98, 0.76, 3.5);
-			k.mat(CommonTiles.IRON);
-
-			for (double y : new double[] {2.15, 2.6, 3.05, 3.35}) {
-				double r = 0.8 - (y - 1.98) * 0.026;
-				k.lathe(16, r, y, r + 0.012, y + 0.01, r + 0.012, y + 0.05, r, y + 0.06);
-			}
+			k.mat(TechTiles.RIBBED, paint).scale(0.8).lathe(16, 0.74, 1.98, 0.79, 2.04, 0.79, 3.4, 0.74, 3.46);
+			Tech.sprayWall(k, "" + (1 + k.kind(9)), Tech.INK, 0, 2.45, 0.8, 0.5);
 		} else {
-			k.mat(CommonTiles.PAINT_PANEL, paint).lathe(16, 0.78, 1.98, 0.8, 2.02, 0.8, 3.45, 0.78, 3.5);
+			k.mat(TechTiles.CASING, paint).lathe(16, 0.78, 1.98, 0.8, 2.02, 0.8, 3.42, 0.76, 3.46);
 			k.sign((int) (k.r(3) * 16), 0xFFF4ECD8, 0, 2.8, 0.806, 0.5);
 		}
 
-		k.mat(CommonTiles.CORRUGATED, 0xFFC0A890).lathe(16, 0.9, 3.48, 0.9, 3.5, 0, 3.95).mat(CommonTiles.PAINT, 0xFF50483F).lathe(16, 0.0, 3.47, 0.9, 3.48);
+		k.mat(TechTiles.GRAPHITE).lathe(16, 0.8, 2.66, 0.825, 2.68, 0.825, 2.74, 0.8, 2.76).lathe(16, 0.84, 3.4, 0.86, 3.42, 0.86, 3.48, 0.8, 3.5);
+		k.mat(TechTiles.ENAMEL, Kit.shade(paint, 0.9)).lathe(16, 0.82, 3.49, 0.7, 3.68, 0.42, 3.84, 0.14, 3.9).mat(CommonTiles.PAINT, 0xFF50483F).lathe(16, 0.0, 3.47, 0.8, 3.48);
+		k.mat(TechTiles.GRAPHITE).lathe(8, 0.15, 3.88, 0.15, 3.98, 0.1, 4.02, 0, 4.03);
+		Tech.beacon(k, Tech.TEAL, Tech.SLOW, 0.4, 3.83, 0.2, 0.03);
+		// The glass with the water in it.
+		k.at(0, 0, 0, 40);
+		k.mat(TechTiles.GRAPHITE).box(-0.06, 2.1, 0.78, 0.06, 2.16, 0.86).box(-0.06, 3.2, 0.78, 0.06, 3.26, 0.86);
+		k.mat(TechTiles.PLASMA, 0xFFB8D8E8).bright().box(-0.025, 2.16, 0.81, 0.025, 2.16 + k.r(8, 0.35, 0.95), 0.85, Kit.SIDES).lit();
+		k.glass(TechTiles.GLASSY, 0xA8C8C8, 90).box(-0.035, 2.16, 0.8, 0.035, 3.2, 0.86, Kit.SIDES).lit().end();
 		k.mat(CommonTiles.PIPE, 0xFFB88060).tube(0.05, 7, false, 0.3, 1.95, 0.3, 0.3, 1.6, 0.3, 0.42, 1.5, 0.42, 0.75, 1.4, 0.75, 0.86, 1.3, 0.9, 0.86, 0.02, 0.92);
 		k.mat(CommonTiles.PAINT, Kit.RED).at(0.86, 0.9, 0.98).hoop(0, 0, 0.02, 0.07, 0.012, 8, 4, 2).end();
 	}

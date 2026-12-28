@@ -7,6 +7,7 @@ public final class PropGroups {
 
 	public static void init() {
 		CommonModels.init();
+		TechModels.init();
 		HarbourModels.init();
 		HomeModels.init();
 		WildsModels.init();

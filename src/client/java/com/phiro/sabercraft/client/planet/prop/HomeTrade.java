@@ -4,6 +4,7 @@ import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
 import com.phiro.sabercraft.client.interior.tiles.HomeTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: where people work and trade indoors and under awnings: the medic's things, bars, a stage, the droid bench, market stalls. */
@@ -419,58 +420,84 @@ final class HomeTrade {
 
 	// --- Market stalls -------------------------------------------------------------------------------------------------------
 
-	/** Four posts, w wide and d deep; h0 the height behind, h1 in front. */
-	private static void posts(Kit k, double w, double d, double h0, double h1, int tile, int colour) {
-		k.mat(tile, colour);
-
+	/** Four posts of enamelled sheet on graphite feet, w wide and d deep; h0 the height behind, h1 in front; what the goods are lit with, and its box. */
+	private static void posts(Kit k, double w, double d, double h0, double h1, int enamel) {
 		for (int i = 0; i < 4; i++) {
 			double x = (i % 2 == 0 ? -1 : 1) * w / 2;
 			double z = (i < 2 ? -1 : 1) * d / 2;
 			double h = i < 2 ? h0 : h1;
-			k.box(x - 0.035, 0, z - 0.035, x + 0.035, h, z + 0.035, Kit.ALL, 1);
+			k.mat(TechTiles.ENAMEL, enamel).box(x - 0.035, 0.1, z - 0.035, x + 0.035, h, z + 0.035, Kit.SIDES | Kit.UP, 1);
+			k.mat(TechTiles.GRAPHITE).box(x - 0.06, 0, z - 0.06, x + 0.06, 0.1, z + 0.06, Kit.ALL & ~Kit.DOWN).box(x - 0.045, h * 0.55, z - 0.045, x + 0.045, h * 0.55 + 0.05, z + 0.045);
 		}
+
+		k.mat(CommonTiles.STEEL);
 
 		for (int s = -1; s <= 1; s += 2) {
 			k.beam(s * w / 2, h0 - 0.05, -d / 2, s * w / 2, h1 - 0.05, d / 2, 0.05, 0.05);
 		}
 
 		k.box(-w / 2, h0 - 0.08, -d / 2 - 0.025, w / 2, h0 - 0.02, -d / 2 + 0.025).box(-w / 2, h1 - 0.08, d / 2 - 0.025, w / 2, h1 - 0.02, d / 2 + 0.025);
+		stallLight(k, w * 0.32, h1 - 0.08, d / 2 - 0.05);
+		stallBox(k, -w / 2 + 0.035, -d / 2 + 0.035, h0);
 	}
 
-	/** A sloping cloth roof over them, in stripes of two colours, sagging, a scalloped edge in front. */
+	/** A tube of light under a stall's front bar, 2 half long, y: where it hangs. */
+	private static void stallLight(Kit k, double half, double y, double z) {
+		k.mat(TechTiles.GRAPHITE).box(-half - 0.05, y - 0.035, z - 0.035, half + 0.05, y, z + 0.035);
+		k.mat(CommonTiles.LAMP_WARM, 0xFFFFF0D0).bright().box(-half, y - 0.05, z - 0.02, half, y - 0.035, z + 0.02, Kit.ALL & ~Kit.UP).lit();
+	}
+
+	/** The power box on a stall's rear left post (its inner corner at x, z), with a lamp and a cable from the top down to the ground. */
+	private static void stallBox(Kit k, double x, double z, double h) {
+		k.mat(TechTiles.CASING, 0xFFE8E0D0).box(x, 1.2, z - 0.07, x + 0.14, 1.45, z + 0.05);
+		Tech.dot(k, Tech.TEAL, Tech.BURNS, x + 0.1, 1.39, z + 0.052, 0.014);
+		k.mat(TechTiles.BREAKERS).onSouth(x + 0.015, 1.22, x + 0.125, 1.35, z + 0.052, 0, 0, 1, 1);
+		k.mat(CommonTiles.CABLES).tube(0.014, 4, false, x + 0.05, h - 0.08, z, x + 0.05, 1.45, z).tube(0.014, 4, false, x + 0.05, 1.2, z, x + 0.03, 0.5, z, x + 0.04, 0.02, z + 0.03);
+	}
+
+	/** A sloping tarpaulin over them: one colour with a light band across its middle, sagging, a straight hem on a bar in front. */
 	private static void canopy(Kit k, double w, double d, double h0, double h1, int one, int two) {
 		int n = 8;
 		double over = 0.18;
 		double x0 = -w / 2 - over;
 		double wide = w + over * 2;
+		double z = d / 2 + over * 1.6;
+		double edge = h1 + 0.05 + (h1 - h0) * over * 1.6 / d;
 		k.both(true);
 
 		for (int i = 0; i < n; i++) {
 			int g = i;
-			k.mat(CommonTiles.CANVAS, i % 2 == 0 ? one : two);
+			k.mat(CommonTiles.CANVAS, band(i, n, one, two));
 			k.surface(2, 5, (a, b) -> {
 				double t = (g + a) / n;
-				double z = -d / 2 - over + (d + over * 2.6) * b;
-				double q = Math.clamp((z + d / 2) / d, 0.0, 1.0);
-				double y = h0 + 0.05 + (h1 - h0) * (z + d / 2) / d - 0.08 * Math.sin(Math.PI * q) * (0.6 + 0.4 * Math.sin(Math.PI * t));
-				return Kit.p(x0 + wide * t, y, z);
+				double at = -d / 2 - over + (d + over * 2.6) * b;
+				double q = Math.clamp((at + d / 2) / d, 0.0, 1.0);
+				double y = h0 + 0.05 + (h1 - h0) * (at + d / 2) / d - 0.08 * Math.sin(Math.PI * q) * (0.6 + 0.4 * Math.sin(Math.PI * t));
+				return Kit.p(x0 + wide * t, y, at);
 			});
-			double z = d / 2 + over * 1.6;
-			// One flap hangs torn.
-			double drop = k.r(i + 70) < 0.1 ? 0.1 : 0.24;
-			k.surface(4, 2, (a, b) -> Kit.p(x0 + wide * (g + a) / n, h1 + 0.05 + (h1 - h0) * over * 1.6 / d - (b < 0.1 ? 0 : b < 0.7 ? drop * 0.55 : drop * (0.6 + 0.4 * Math.sin(Math.PI * a))), z + 0.02 * b));
+			k.surface(1, 1, (a, b) -> Kit.p(x0 + wide * (g + a) / n, edge - 0.17 * b, z + 0.02 * b));
 		}
 
 		k.both(false);
+		k.mat(CommonTiles.STEEL).bar(x0, edge - 0.17, z + 0.02, x0 + wide, edge - 0.17, z + 0.02, 0.012, 0.012, 4);
 	}
 
-	/** The counter of a stall: boards on trestles, cloth in front down to the ground. */
+	/** The colour of the i-th of n lengths of a tarpaulin: its own, light in one broad band. */
+	private static int band(int i, int n, int light, int own) {
+		return i >= n / 4 && i < n / 2 ? light : i == n / 2 + 1 ? Kit.shade(own, 0.88) : own;
+	}
+
+	/** The counter of a stall: a top of pressed sheet on two graphite stands, cloth in front down to the ground. */
 	private static void counter(Kit k, double w, double z0, double z1, double h, int cloth) {
-		k.mat(CommonTiles.BOARD_GREY).box(-w / 2, h - 0.05, z0, w / 2, h, z1);
+		k.mat(TechTiles.ENAMEL, Tech.SAND).bev(-w / 2, h - 0.05, z0, w / 2, h, z1, 0.012, Kit.ALL);
+		k.mat(TechTiles.GRAPHITE);
 
 		for (int s = -1; s <= 1; s += 2) {
-			k.beam(s * (w / 2 - 0.2), 0, z0 + 0.05, s * (w / 2 - 0.2), h - 0.05, (z0 + z1) / 2, 0.05, 0.05).beam(s * (w / 2 - 0.2), 0, z1 - 0.08, s * (w / 2 - 0.2), h - 0.05, (z0 + z1) / 2, 0.05, 0.05);
+			double x = s * (w / 2 - 0.2);
+			k.box(x - 0.035, 0.05, (z0 + z1) / 2 - 0.05, x + 0.035, h - 0.05, (z0 + z1) / 2 + 0.05, Kit.SIDES).box(x - 0.05, 0, z0 + 0.04, x + 0.05, 0.05, z1 - 0.04).box(x - 0.045, h - 0.09, z0 + 0.05, x + 0.045, h - 0.05, z1 - 0.05);
 		}
+
+		k.box(-w / 2 + 0.2, 0.3, (z0 + z1) / 2 - 0.02, w / 2 - 0.2, 0.36, (z0 + z1) / 2 + 0.02);
 
 		if (cloth != 0) {
 			k.mat(CommonTiles.CANVAS_WORN, cloth).both(true).surface(12, 3, (a, b) -> Kit.p((a - 0.5) * (w + 0.02), h + 0.004 - (h - 0.06) * b, z1 + 0.012 + 0.03 * Math.sin(a * 37) * b)).both(false);
@@ -482,16 +509,16 @@ final class HomeTrade {
 		return of[(int) (k.r(60) * of.length) % of.length];
 	}
 
-	/** A small slate or board with a sign and a price in strokes. */
+	/** A small display that stands among the goods: what it is, and what it costs in running light. */
 	private static void price(Kit k, double x, double y, double z, int sign) {
-		k.at(x, y, z, k.r((int) (x * 40) + 200, -14, 14), -12, 0).mat(CommonTiles.PAINT, 0xFF383C40).box(-0.075, 0, -0.006, 0.075, 0.13, 0.006).sign(sign, 0xFFF0ECD8, -0.035, 0.08, 0.007, 0.07);
-		k.mat(CommonTiles.SCRIPT, 0xFFF0ECD8).onSouth(-0.002, 0.03, 0.07, 0.11, 0.007, 0, 0, 0.5, 0.5).end();
+		k.at(x, y, z, k.r((int) (x * 40) + 200, -14, 14), -12, 0).mat(TechTiles.GRAPHITE).bev(-0.095, 0, -0.02, 0.095, 0.15, 0.006, 0.01, Kit.ALL).sign(sign, 0xFFF0ECD8, -0.045, 0.085, 0.0075, 0.075);
+		k.mat(TechTiles.TICKER).bright().onSouth(-0.002, 0.035, 0.085, 0.125, 0.0075, 0.0, 0, 0.5, 0.75).lit().end();
 	}
 
 	/** Frame, roof and bare table: closed for the day, or for goods of one's own (table 0.9 high). */
 	private static void stallEmpty(Kit k) {
 		int[] c = stripes(k);
-		posts(k, 2.4, 1.3, 2.45, 2.15, CommonTiles.BOARD_GREY, 0xFFFFFFFF);
+		posts(k, 2.4, 1.3, 2.45, 2.15, Tech.SAND);
 		canopy(k, 2.4, 1.3, 2.45, 2.15, c[0], c[1]);
 		counter(k, 2.3, -0.05, 0.6, 0.9, 0);
 		CommonModels.crate(k.at(-0.6, 0, 0.2, 8), 0.6, 0.4, 0.42, CommonTiles.WOOD_GREY, 0xFFFFFFFF, true);
@@ -502,11 +529,11 @@ final class HomeTrade {
 
 	private static void stallFish(Kit k) {
 		int[] c = {0xFFE4E0D4, k.pick(1, 0xFF5C9088, 0xFF587898)};
-		posts(k, 2.4, 1.4, 2.5, 2.2, CommonTiles.BOARD_GREY, 0xFFE0E8E4);
+		posts(k, 2.4, 1.4, 2.5, 2.2, Tech.ENAMELS[1]);
 		canopy(k, 2.4, 1.4, 2.5, 2.2, c[0], c[1]);
 		// A sloping trough of zinc full of ice.
-		k.mat(CommonTiles.WOOD_PAINTED, c[1]).box(-1.15, 0, -0.1, 1.15, 0.62, 0.62);
-		k.sign(0, 0xFFF0ECD8, 0, 0.32, 0.625, 0.42);
+		k.mat(TechTiles.RIBBED, c[1]).box(-1.15, 0.08, -0.1, 1.15, 0.62, 0.62).mat(TechTiles.GRAPHITE).box(-1.12, 0, -0.07, 1.12, 0.08, 0.59, Kit.SIDES).mat(TechTiles.PLATE_DARK).box(-0.3, 0.1, 0.62, 0.3, 0.54, 0.628, Kit.SIDES | Kit.UP);
+		k.sign(0, 0xFFF0ECD8, 0, 0.32, 0.63, 0.4);
 		k.at(0, 0.78, 0.28, 0, 14, 0).mat(CommonTiles.STEEL).box(-1.18, -0.14, -0.44, 1.18, 0.04, -0.41).box(-1.18, -0.14, 0.41, 1.18, 0.04, 0.44).box(-1.18, -0.14, -0.41, -1.15, 0.04, 0.41).box(1.15, -0.14, -0.41, 1.18, 0.04, 0.41);
 		HarbourGoods.onIce(k.at(-0.6, 0.015, 0), 1.08, 0.8, 0.0);
 		k.end();
@@ -585,13 +612,14 @@ final class HomeTrade {
 	/** Spices, tea and salts: a tent with a point, steps with bowls and sacks, bundles of herbs. */
 	private static void stallSpices(Kit k) {
 		int[] c = {0xFFE8C880, k.pick(1, 0xFFB85840, 0xFF9C5878, 0xFFC88838)};
-		k.mat(CommonTiles.BOARD_BROWN);
 
 		for (int i = 0; i < 4; i++) {
 			double x = i % 2 == 0 ? -1.15 : 1.15;
 			double z = i < 2 ? -0.65 : 0.65;
-			k.bar(x, 0, z, x, 2.05, z, 0.035, 0.03, 7).ball(x, 2.1, z, 0.045, 6, 4);
+			k.mat(TechTiles.ENAMEL, Tech.ENAMELS[3]).bar(x, 0.05, z, x, 2.05, z, 0.035, 0.03, 7).mat(TechTiles.GRAPHITE).latheAt(x, 0, z, 8, 0.08, 0, 0.07, 0.05, 0.045, 0.09).latheAt(x, 2.05, z, 7, 0.045, 0, 0.045, 0.05, 0, 0.07);
 		}
+
+		stallBox(k, -1.13, -0.63, 2.02);
 
 		// The roof: four sails to a point.
 		int n = 16;
@@ -599,7 +627,7 @@ final class HomeTrade {
 
 		for (int i = 0; i < n; i++) {
 			int g = i;
-			k.mat(CommonTiles.CANVAS, i % 2 == 0 ? c[0] : c[1]).surface(1, 5, (a, b) -> {
+			k.mat(CommonTiles.CANVAS, i % 4 == 1 ? c[0] : c[1]).surface(1, 5, (a, b) -> {
 				double t = (g + a) / n * 4;
 				int side = (int) Math.min(3, Math.floor(t));
 				double f = t - side;
@@ -621,8 +649,8 @@ final class HomeTrade {
 		k.both(false);
 		k.mat(CommonTiles.STEEL, 0xFFE8C070).latheAt(0, 2.93, 0, 7, 0.05, 0, 0.02, 0.05, 0.045, 0.1, 0, 0.18);
 		// Steps with bowls.
-		k.mat(CommonTiles.WOOD_PAINTED, Kit.shade(c[1], 0.9)).box(-1.05, 0, -0.15, 1.05, 0.7, 0.15).box(-1.05, 0, 0.15, 1.05, 0.42, 0.45);
-		k.mat(CommonTiles.BOARD_BROWN).box(-1.08, 0.7, -0.17, 1.08, 0.74, 0.17).box(-1.08, 0.42, 0.13, 1.08, 0.46, 0.48);
+		k.mat(TechTiles.RIBBED, Kit.shade(c[1], 0.95)).box(-1.05, 0, -0.15, 1.05, 0.7, 0.15).box(-1.05, 0, 0.15, 1.05, 0.42, 0.45);
+		k.mat(TechTiles.ENAMEL, Tech.SAND).bev(-1.08, 0.7, -0.17, 1.08, 0.74, 0.17, 0.01, Kit.ALL).bev(-1.08, 0.42, 0.13, 1.08, 0.46, 0.48, 0.01, Kit.ALL);
 		k.mat(HomeTiles.INLAY).onSouth(-0.5, 0.04, 0, 0.4, 0.452, 0, 0, 1, 1).onSouth(0, 0.04, 0.5, 0.4, 0.452, 0, 0, 1, 1);
 
 		for (int i = 0; i < 7; i++) {
@@ -659,14 +687,14 @@ final class HomeTrade {
 
 	/** Scrap and spare parts: an iron frame, a roof of rusty sheets, a table of finds, tyres, a sign of a cog. */
 	private static void stallScrap(Kit k) {
-		posts(k, 2.4, 1.3, 2.4, 2.25, CommonTiles.IRON, 0xFFFFFFFF);
+		posts(k, 2.4, 1.3, 2.4, 2.25, 0xFFB8B4AC);
 
 		for (int i = 0; i < 4; i++) {
 			k.at(-1.0 + i * 0.67, 2.335 + (i % 2) * 0.025, 0.05, k.r(i, -3, 3), 6.5, 0).mat(CommonTiles.CORRUGATED, k.pick(i + 5, 0xFFFFFFFF, 0xFFC8A088, 0xFF98B0A8, 0xFFE0C0A0)).box(-0.38, -0.01, -0.85, 0.38, 0.012, 0.85).end();
 		}
 
 		k.mat(CommonTiles.PAINT_PANEL, k.pick(1, 0xFF7C9490, 0xFFB07850)).box(-1.12, 0.05, 0.55, 1.12, 0.85, 0.58);
-		k.mat(CommonTiles.IRON).box(-1.18, 0.85, -0.2, 1.18, 0.9, 0.62);
+		k.mat(TechTiles.GRAPHITE).box(-1.18, 0.85, -0.2, 1.18, 0.9, 0.62).box(-1.1, 0, -0.16, -1.02, 0.85, -0.08, Kit.SIDES).box(1.02, 0, -0.16, 1.1, 0.85, -0.08, Kit.SIDES);
 		k.at(0, 0.45, 0.6, 0, 90, 0);
 		CommonModels.gear(k, 0.22, 0.03, CommonTiles.RUST);
 		k.end();
@@ -694,8 +722,13 @@ final class HomeTrade {
 		k.end().mat(CommonTiles.ROPE).bar(0.2, 2.17, 0.6, 0.2, 1.98, 0.6, 0.006, 0.006, 3);
 		k.mat(CommonTiles.PIPE, 0xFFB87850).at(0.75, 1.75, 0.6, 20).soft(0.03, 6, -0.12, -0.14, 0, -0.12, 0.02, 0, 0, 0.08, 0, 0.13, 0.02, 0, 0.13, -0.2, 0).end();
 		// Beside and behind: old wheels, sheets.
-		k.at(1.3, 0.3, 0.35, 90, -14, 0);
-		CommonModels.wheel(k, 0.3);
+		k.at(1.3, 0.3, 0.35, 90, -14, 0).mat(TechTiles.GRAPHITE).hoop(0, 0, 0, 0.26, 0.04, 14, 5, 2).mat(CommonTiles.STEEL).hoop(0, 0, 0, 0.1, 0.03, 10, 4, 2);
+
+		for (int i = 0; i < 9; i++) {
+			double a = Math.toRadians(i * 40);
+			k.quad(Kit.p(Math.cos(a) * 0.1, Math.sin(a) * 0.1, -0.02), Kit.p(Math.cos(a) * 0.24, Math.sin(a) * 0.24, -0.02), Kit.p(Math.cos(a + 0.5) * 0.24, Math.sin(a + 0.5) * 0.24, 0.03), Kit.p(Math.cos(a + 0.5) * 0.1, Math.sin(a + 0.5) * 0.1, 0.03), 0, 0, 0.3, 0.3);
+		}
+
 		k.end();
 		k.mat(CommonTiles.RUST).at(-0.7, 0, -0.5, 6, -10, 0).box(-0.4, 0, -0.012, 0.4, 1.1, 0.012).end();
 		k.mat(CommonTiles.PAINT_PANEL, 0xFF8CA8A0).at(0.1, 0, -0.52, -4, -12, 3).box(-0.35, 0, -0.012, 0.35, 0.95, 0.012).end();
@@ -706,7 +739,7 @@ final class HomeTrade {
 	/** Cloth and clothes: a rail of hanging lengths, bolts on the table, a tailor's figure. */
 	private static void stallCloth(Kit k) {
 		int[] c = {k.pick(1, 0xFFE8DCC4, 0xFFD8C8E0), k.pick(2, 0xFF9C6078, 0xFF587898, 0xFFC87850)};
-		posts(k, 2.5, 1.3, 2.45, 2.3, CommonTiles.BOARD_BROWN, 0xFFE8D0B0);
+		posts(k, 2.5, 1.3, 2.45, 2.3, Tech.ENAMELS[4]);
 		canopy(k, 2.5, 1.3, 2.45, 2.3, c[0], c[1]);
 		counter(k, 1.7, 0.0, 0.62, 0.85, Kit.shade(c[1], 1.1));
 
@@ -762,25 +795,26 @@ final class HomeTrade {
 	/** Sea fruit, roots and kelp in sloping crates, a gabled awning, garlands. */
 	private static void stallFruit(Kit k) {
 		int[] c = {0xFFE8E0C0, k.pick(1, 0xFF7C9858, 0xFFC87840)};
-		k.mat(CommonTiles.BOARD_GREY);
 
 		for (int i = 0; i < 4; i++) {
 			double x = i % 2 == 0 ? -1.2 : 1.2;
 			double z = i < 2 ? -0.65 : 0.65;
-			k.box(x - 0.035, 0, z - 0.035, x + 0.035, 2.1, z + 0.035, Kit.ALL, 1);
+			k.mat(TechTiles.ENAMEL, Tech.ENAMELS[5]).box(x - 0.035, 0.1, z - 0.035, x + 0.035, 2.1, z + 0.035, Kit.SIDES | Kit.UP, 1).mat(TechTiles.GRAPHITE).box(x - 0.06, 0, z - 0.06, x + 0.06, 0.1, z + 0.06, Kit.ALL & ~Kit.DOWN);
 		}
 
-		k.box(-1.35, 2.62, -0.03, 1.35, 2.68, 0.03);
+		stallLight(k, 0.8, 2.04, 0.58);
+		stallBox(k, -1.165, -0.615, 2.08);
+		k.mat(CommonTiles.STEEL).box(-1.35, 2.62, -0.03, 1.35, 2.68, 0.03);
 
 		for (int s = -1; s <= 1; s += 2) {
-			k.box(-1.25, 2.04, s * 0.65 - 0.025, 1.25, 2.1, s * 0.65 + 0.025).beam(s * 1.2, 2.07, -0.65, s * 1.2, 2.65, 0, 0.05, 0.04).beam(s * 1.2, 2.07, 0.65, s * 1.2, 2.65, 0, 0.05, 0.04);
+			k.mat(CommonTiles.STEEL).box(-1.25, 2.04, s * 0.65 - 0.025, 1.25, 2.1, s * 0.65 + 0.025).beam(s * 1.2, 2.07, -0.65, s * 1.2, 2.65, 0, 0.05, 0.04).beam(s * 1.2, 2.07, 0.65, s * 1.2, 2.65, 0, 0.05, 0.04);
 			int g = s;
 			int n = 8;
 			k.both(true);
 
 			for (int i = 0; i < n; i++) {
 				int q = i;
-				k.mat(CommonTiles.CANVAS, i % 2 == 0 ? c[0] : c[1]).surface(2, 4, (a, b) -> {
+				k.mat(CommonTiles.CANVAS, band(i, n, c[0], c[1])).surface(2, 4, (a, b) -> {
 					double x = -1.36 + 2.72 * (q + a) / n;
 
 					if (b > 0.9) {
@@ -796,13 +830,13 @@ final class HomeTrade {
 		}
 
 		// Two rows of sloping crates.
-		k.mat(CommonTiles.WOOD_GREY).box(-1.1, 0, -0.15, 1.1, 0.7, 0.25).box(-1.1, 0, 0.25, 1.1, 0.36, 0.7);
+		k.mat(TechTiles.RIBBED, 0xFFD8D4C8).box(-1.1, 0, -0.15, 1.1, 0.7, 0.25).box(-1.1, 0, 0.25, 1.1, 0.36, 0.7);
 
 		for (int i = 0; i < 8; i++) {
 			double x = -0.8 + (i % 4) * 0.535;
 			double y = i < 4 ? 0.7 : 0.36;
 			double z = i < 4 ? 0.06 : 0.5;
-			k.at(x, y, z, 0, 16, 0).mat(CommonTiles.BOARD_GREY).box(-0.25, 0, -0.2, 0.25, 0.13, -0.18).box(-0.25, 0, 0.18, 0.25, 0.11, 0.2).box(-0.25, 0, -0.18, -0.235, 0.12, 0.18).box(0.235, 0, -0.18, 0.25, 0.12, 0.18);
+			k.at(x, y, z, 0, 16, 0).mat(TechTiles.ENAMEL, Tech.ENAMELS[(i * 2 + k.v) % 3 == 0 ? 1 : (i + k.v) % 3 == 1 ? 3 : 5]).box(-0.25, 0, -0.2, 0.25, 0.13, -0.18).box(-0.25, 0, 0.18, 0.25, 0.11, 0.2).box(-0.25, 0, -0.18, -0.235, 0.12, 0.18).box(0.235, 0, -0.18, 0.25, 0.12, 0.18);
 			int kind = (i + k.v) % 8;
 
 			if (kind == 3) {
@@ -848,19 +882,26 @@ final class HomeTrade {
 		int[] c = stripes(k);
 		int wood = HomeModels.wood(k, 2);
 		// The cart.
-		k.mat(CommonTiles.WOOD_PAINTED, k.pick(1, Kit.RED, Kit.TEAL, Kit.PLUM, Kit.NAVY)).box(-0.95, 0.55, -0.4, 0.95, 0.85, 0.4);
-		k.mat(CommonTiles.BOARD_BROWN, wood).box(-1.02, 0.85, -0.47, 1.02, 0.9, 0.5).box(-1.0, 0.5, -0.42, 1.0, 0.55, 0.42).box(0.75, 0, -0.35, 0.82, 0.5, -0.28, Kit.SIDES, 1).box(0.75, 0, 0.28, 0.82, 0.5, 0.35, Kit.SIDES, 1);
-		k.beam(0.95, 0.6, -0.33, 1.55, 0.72, -0.33, 0.05, 0.05).beam(0.95, 0.6, 0.33, 1.55, 0.72, 0.33, 0.05, 0.05).bar(1.52, 0.715, -0.36, 1.52, 0.715, 0.36, 0.022, 0.022, 6);
+		k.mat(TechTiles.ENAMEL, k.pick(1, Tech.ENAMELS)).box(-0.95, 0.5, -0.4, 0.95, 0.85, 0.4);
+		k.mat(CommonTiles.BOARD_BROWN, wood).box(-1.02, 0.85, -0.47, 1.02, 0.9, 0.5);
+		k.mat(TechTiles.GRAPHITE).bev(-1.0, 0.4, -0.42, 1.0, 0.5, 0.42, 0.03, Kit.ALL);
+		k.mat(CommonTiles.STEEL).beam(0.95, 0.56, -0.33, 1.55, 0.72, -0.33, 0.04, 0.04).beam(0.95, 0.56, 0.33, 1.55, 0.72, 0.33, 0.04, 0.04).bar(1.52, 0.715, -0.36, 1.52, 0.715, 0.36, 0.022, 0.022, 6);
+
+		// It floats when it is pushed; here it stands on four legs that fold out between the two lifters under it.
+		for (int i = 0; i < 4; i++) {
+			double x = i % 2 == 0 ? -0.86 : 0.86;
+			double z = i < 2 ? -0.32 : 0.32;
+			k.mat(CommonTiles.STEEL).box(x - 0.03, 0.04, z - 0.03, x + 0.03, 0.42, z + 0.03, Kit.SIDES).mat(TechTiles.GRAPHITE).box(x - 0.07, 0, z - 0.07, x + 0.07, 0.04, z + 0.07);
+		}
 
 		for (int s = -1; s <= 1; s += 2) {
-			k.at(-0.5, 0.45, s * 0.5, 0, 0, 0);
-			CommonModels.wheel(k, 0.45);
-			k.end();
+			k.mat(TechTiles.CASING, 0xFFD8D4C8).latheAt(s * 0.42, 0.18, 0, 12, 0, 0.02, 0.2, 0.02, 0.27, 0.07, 0.27, 0.16, 0.2, 0.22, 0.12, 0.23);
+			k.mat(TechTiles.GRAPHITE).latheAt(s * 0.42, 0.17, 0, 12, 0.13, 0.035, 0.13, 0.0, 0.19, 0.0, 0.19, 0.035);
 		}
 
-		for (int i = 0; i < 3; i++) {
-			k.mat(HomeTiles.INLAY).onSouth(-0.75 + i * 0.52, 0.57, -0.29 + i * 0.52, 0.83, 0.402, 0, 0, 1, 1);
-		}
+		k.mat(TechTiles.KEYS).onSouth(0.62, 0.56, 0.86, 0.8, 0.402, 0.05, 0.06, 0.95, 0.94);
+		Tech.dot(k, Tech.AMBER, Tech.SLOW, 0.52, 0.76, 0.402, 0.018);
+		Tech.write(k, "CURIOS", Tech.CHALK, -0.64, 0.59, 0.402, 0.13);
 
 		// Steps behind with things.
 		k.mat(CommonTiles.BOARD_BROWN, wood).box(-0.95, 0.9, -0.45, 0.95, 1.12, -0.18).box(-0.9, 1.12, -0.45, 0.9, 1.34, -0.33);
@@ -902,7 +943,7 @@ final class HomeTrade {
 
 		for (int i = 0; i < n; i++) {
 			int g = i;
-			k.mat(CommonTiles.CANVAS, i % 2 == 0 ? c[0] : c[1]).surface(2, 4, (a, b) -> {
+			k.mat(CommonTiles.CANVAS, i % 5 == 0 ? c[0] : c[1]).surface(2, 4, (a, b) -> {
 				double t = -Math.PI * 2 * (g + a) / n;
 				double r = 1.42 * Math.min(1, b / 0.75) * (1 - 0.035 * Math.sin(Math.PI * a));
 				double y = b > 0.9 ? 1.98 - 0.07 * Math.sin(Math.PI * a) : 2.62 - 0.46 * Math.pow(b / 0.75, 1.6);

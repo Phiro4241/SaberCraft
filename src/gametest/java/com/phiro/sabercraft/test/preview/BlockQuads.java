@@ -439,6 +439,23 @@ final class BlockQuads {
 		});
 	}
 
+	/** Which of the lists of {@link #of} a cell shows. */
+	static int pick(BlockState state, int count, int x, int y, int z) {
+		OsmaraBlocks.Cube cube = OsmaraBlocks.cubeOf(state);
+
+		if (cube != null) {
+			return OsmaraBlocks.picture(cube.name(), count, x, y, z);
+		}
+
+		String several = several(OsmaraBlocks.familyOf(state.getBlock()));
+		return several != null ? Math.min(count - 1, OsmaraBlocks.picture(several, OsmaraBlocks.pictures(several), state, x, y, z)) : (int) (com.phiro.sabercraft.planet.Noise.hash(x, y, z, 5) * count);
+	}
+
+	/** The texture of a family there are several pictures of, or null. */
+	private static @Nullable String several(OsmaraBlocks.@Nullable Family family) {
+		return family == null ? null : family.textures.values().stream().filter(own -> OsmaraBlocks.pictures(own) > 1).findFirst().orElse(null);
+	}
+
 	private List<List<Quad>> bake(BlockState state) {
 		OsmaraBlocks.Cube cube = OsmaraBlocks.cubeOf(state);
 		List<List<Quad>> out = new ArrayList<>();
@@ -459,7 +476,24 @@ final class BlockQuads {
 		}
 
 		OsmaraBlocks.Family family = OsmaraBlocks.familyOf(state.getBlock());
-		Map<String, String> swap = family == null ? Map.of() : family.textures;
+		String several = several(family);
+
+		if (several != null) {
+			for (int v = 1; v <= OsmaraBlocks.pictures(several); v++) {
+				Map<String, String> one = new HashMap<>(family.textures);
+				String now = several + "_" + v;
+				one.replaceAll((vanilla, own) -> own.equals(several) ? now : own);
+				out.add(this.bake(state, one).getFirst());
+			}
+
+			return out;
+		}
+
+		return this.bake(state, family == null ? Map.of() : family.textures);
+	}
+
+	private List<List<Quad>> bake(BlockState state, Map<String, String> swap) {
+		List<List<Quad>> out = new ArrayList<>();
 		String[] block = id(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
 		JsonObject json = this.json("assets/" + block[0] + "/blockstates/" + block[1] + ".json");
 

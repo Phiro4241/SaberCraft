@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.planet.prop;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: shapes of the harbour's props: what ships are tied to, bells and buoys, railings and walkways, boards. */
@@ -29,7 +30,7 @@ final class HarbourModels {
 		PropModels.add("fog_horn", Kit.of(HarbourModels::fogHorn));
 		PropModels.add("tide_gauge", Kit.of(HarbourModels::tideGauge));
 		PropModels.add("tide_mark", Kit.of(HarbourModels::tideMark));
-		PropModels.add("harbour_board", Kit.of(HarbourModels::harbourBoard));
+		PropModels.add("harbour_board", TechModels.tech(HarbourModels::harbourBoard));
 		PropModels.add("railing_1", Kit.of(k -> railing(k, 1)));
 		PropModels.add("railing_2", Kit.of(k -> railing(k, 2)));
 		PropModels.add("railing_4", Kit.of(k -> railing(k, 4)));
@@ -531,44 +532,36 @@ final class HarbourModels {
 		k.end();
 	}
 
-	/** The harbour's notice board: a roofed frame of 2.4 with the tide table, arrivals, lost things, a lamp hook. */
+	/** The harbour's notice board: a frame of 2.4 under a visor with the departures, the fog of the day, the coast and, as ever, papers of many hands. */
 	private static void harbourBoard(Kit k) {
-		int paint = k.pick(1, Kit.TEAL, Kit.NAVY, Kit.RED);
+		int paint = k.pick(1, 0xFF7FC0B6, 0xFF7C94B4, 0xFFD07A60);
 
 		for (int s = -1; s <= 1; s += 2) {
-			k.mat(CommonTiles.BOARD_GREY).box(s * 1.25 - 0.07, 0, -0.07, s * 1.25 + 0.07, 2.45, 0.07, Kit.ALL, 1).beam(s * 1.25, 0, -0.55, s * 1.25, 1.1, -0.05, 0.08, 0.08);
+			k.mat(TechTiles.GRAPHITE).box(s * 1.25 - 0.13, 0, -0.16, s * 1.25 + 0.13, 0.05, 0.16, Kit.STAND);
+			k.mat(TechTiles.ENAMEL, 0xFFC4C6BC).bev(s * 1.25 - 0.07, 0.05, -0.07, s * 1.25 + 0.07, 2.72, 0.07, 0.02);
+			k.mat(TechTiles.GRAPHITE).beam(s * 1.25, 0.02, -0.5, s * 1.25, 1.1, -0.05, 0.06, 0.06);
 		}
 
-		k.mat(CommonTiles.WOOD_BROWN).box(-1.18, 0.85, -0.03, 1.18, 2.2, 0.02);
-		k.mat(CommonTiles.WOOD_PAINTED, paint).box(-1.2, 2.18, -0.05, 1.2, 2.27, 0.06).box(-1.2, 0.78, -0.05, 1.2, 0.87, 0.06);
-		// The roof.
-		k.mat(CommonTiles.WOOD_PAINTED, Kit.shade(paint, 0.85));
-
-		for (int s = -1; s <= 1; s += 2) {
-			k.beam(0, 2.78, s * 0.02, 0, 2.5, s * 0.42, 2.9, 0.04);
-		}
-
-		k.mat(CommonTiles.BOARD_GREY).box(-1.47, 2.76, -0.05, 1.47, 2.83, 0.05).beam(-1.25, 2.4, 0, -1.25, 2.74, 0, 0.06, 0.06).beam(1.25, 2.4, 0, 1.25, 2.74, 0, 0.06, 0.06);
-		// Head: the harbour's picture and its script.
-		k.mat(CommonTiles.WOOD_SIGN, Kit.SALT).box(-0.7, 2.2, 0.04, 0.7, 2.47, 0.075);
-		k.mat(CommonTiles.SCRIPT, 0xFF3C4A54).onSouth(-0.42, 2.24, 0.62, 2.43, 0.078, 0, 0, 1, 0.24);
-		k.sign(1, 0xFF3C4A54, -0.56, 2.335, 0.078, 0.22);
-		// Tide table, chart, slates of arrivals, and papers.
-		k.mat(HarbourTiles.LEDGER).at(-0.86, 1.62, 0.028, 0, 0, 1.5).onSouth(-0.24, -0.42, 0.24, 0.42, 0, 0.52, 0, 1, 1).end();
-		k.mat(HarbourTiles.CHART).at(-0.28, 1.72, 0.03, 0, 0, -2).onSouth(-0.28, -0.3, 0.28, 0.3, 0, 0, 0, 1, 1).end();
-
-		for (int i = 0; i < 4; i++) {
-			k.mat(CommonTiles.PAINT, 0xFF3A4042).box(0.14, 1.88 - i * 0.17, 0.02, 0.78, 2.02 - i * 0.17, 0.04);
-			k.mat(CommonTiles.SCRIPT, 0xFFE4E0D0).onSouth(0.17, 1.9 - i * 0.17, 0.75, 2.0 - i * 0.17, 0.042, 0, 0.26 * (i % 3), 0.9, 0.26 * (i % 3) + 0.22);
-		}
-
-		k.at(0.32, 1.12, 0.0);
-		CommonLamps.papers(k, 1.5, 0.42, 7, 0.026);
+		k.mat(TechTiles.GRAPHITE).box(-1.18, 0.8, -0.05, 1.18, 2.27, 0.02);
+		k.mat(TechTiles.PLATE_DARK, paint).box(-1.18, 2.27, -0.05, 1.18, 2.5, 0.05);
+		Tech.write(k, "KEELHAVEN", 0xFFFFF2D8, -0.15, 2.29, 0.054, 0.19);
+		k.sign(1, 0xFFFFF2D8, -1.02, 2.385, 0.054, 0.2);
+		Tech.write(k, "1", 0xFFFFD890, 1.0, 2.29, 0.054, 0.19);
+		// The visor, a row of light under it.
+		k.mat(TechTiles.RIBBED, 0xFFB9C4BE).beam(0, 2.72, -0.22, 0, 2.86, 0.42, 2.9, 0.04);
+		k.mat(TechTiles.GRAPHITE).beam(-1.25, 2.55, 0.04, -1.25, 2.79, 0.3, 0.04, 0.04).beam(1.25, 2.55, 0.04, 1.25, 2.79, 0.3, 0.04, 0.04);
+		Tech.lamp(k, Tech.WHITE, Tech.BURNS, -1.1, 2.735, 0.05, 1.1, 2.75, 0.1, Kit.DOWN | Kit.SOUTH);
+		// Departures; the fog; the coast.
+		k.mat(TechTiles.GLASSY).onSouth(-1.12, 1.24, 0.24, 2.21, 0.023, 0, 0, 1, 0.7);
+		k.mat(TechTiles.BOARD_LEFT).bright().onSouth(-1.1, 1.26, -0.44, 2.19, 0.027, 0, 0, 1, 1).mat(TechTiles.BOARD_RIGHT).onSouth(-0.44, 1.26, 0.22, 2.19, 0.027, 0, 0, 1, 1).lit();
+		Tech.screen(k, TechTiles.TIDE, 0.36, 1.77, 0.72, 2.17, 0.02, 0.03);
+		Tech.screen(k, TechTiles.TEXT, 0.8, 1.77, 1.13, 2.17, 0.02, 0.03);
+		k.mat(HarbourTiles.CHART).at(0.74, 1.47, 0.025, 0, 0, -2).onSouth(-0.36, -0.22, 0.36, 0.22, 0, 0, 0.1, 1, 0.85).end();
+		k.at(0, 1.02, 0.0);
+		CommonLamps.papers(k, 2.2, 0.4, 7, 0.026);
 		k.end();
-		k.mat(CommonTiles.IRON).bow(0.98, 1.95, 0.03, 0.98, 1.8, 0.03, 0, 0, 0.1, 0.012, 4, 4);
-		k.mat(CommonTiles.ROPE).rope(0.98, 1.83, 0.1, 0.95, 1.45, 0.06, 0, 0.012, 3);
-		k.mat(CommonTiles.STEEL, 0xFFE8C070).box(0.92, 1.33, 0.04, 0.98, 1.45, 0.06);
-		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, 1.3, 0, 0.14, 0.45, 0.36, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, -1.2, 0, -0.1, 0.4, 0.3, 2, 50);
+		k.mat(TechTiles.GRAPHITE).box(0.96, 1.3, 0.02, 1.0, 1.34, 0.06);
+		k.cross(CommonTiles.TUFT, 0xFFFFFFFF, 1.42, 0, 0.14, 0.45, 0.36, 2, 10).cross(CommonTiles.TUFT, 0xFFF0E8D0, -1.42, 0, -0.1, 0.4, 0.3, 2, 50);
 	}
 
 	// --- Railings and walkways ------------------------------------------------------------------------------

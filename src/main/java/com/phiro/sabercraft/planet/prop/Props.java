@@ -14,6 +14,7 @@ public final class Props {
 
 		declared = true;
 		CommonProps.declare();
+		TechProps.declare();
 		HarbourProps.declare();
 		HomeProps.declare();
 		WildsProps.declare();

@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.prop.CommonProps;
 
@@ -46,21 +47,23 @@ final class DockModels {
 
 	// --- The lamp ------------------------------------------------------------------------------------
 
-	/** The great lamp's cast-iron post, 7.3 high: eight-sided, waves round its foot, rungs for the one who lights it, a bronze plate. */
+	/** The great lamp's post, 7.3 high: a mast of pressed sheet on a cast foot, four fins that stiffen it, rungs for the one who lights it, a bronze plate. */
 	private static void lampPost(Kit k) {
-		k.mat(CommonTiles.IRON, 0xFFE8ECEC);
-		k.lathe(8, 0.86, 0, 0.86, 0.14, 0.74, 0.2, 0.68, 0.3, 0.68, 0.52, 0.57, 0.62, 0.48, 0.72, 0.48, 1.05, 0.6, 1.12, 0.6, 1.22, 0.43, 1.32, 0.33, 1.5);
-		k.staves(8, 0.31, 1.48, 0.27, 3.3, 0.235, 5.4, 0.21, 6.62);
-		k.mat(CommonTiles.IRON, 0xFFFFFFFF);
-		k.lathe(8, 0.3, 1.95, 0.4, 2.0, 0.4, 2.14, 0.3, 2.2).lathe(8, 0.27, 3.4, 0.35, 3.44, 0.35, 3.56, 0.26, 3.62).lathe(8, 0.23, 5.5, 0.31, 5.54, 0.31, 5.64, 0.22, 5.7);
-		// Its crown: the head rests on it.
-		k.lathe(8, 0.21, 6.55, 0.3, 6.7, 0.26, 6.8, 0.42, 7.05, 0.66, 7.18, 0.66, 7.3, 0, 7.3);
+		k.mat(TechTiles.GRAPHITE);
+		k.lathe(8, 0.86, 0, 0.86, 0.14, 0.72, 0.2, 0.72, 0.5, 0.6, 0.58);
+		k.mat(TechTiles.CASING, 0xFFC4CCC8).lathe(8, 0.58, 0.56, 0.5, 0.72, 0.46, 1.3, 0.33, 1.5);
+		k.mat(TechTiles.ENAMEL, 0xFF8FA8A8).staves(8, 0.31, 1.48, 0.27, 3.3, 0.235, 5.4, 0.21, 6.62);
+		k.mat(TechTiles.GRAPHITE);
+		k.lathe(8, 0.3, 1.95, 0.35, 1.97, 0.35, 2.17, 0.3, 2.2).lathe(8, 0.27, 3.4, 0.32, 3.42, 0.32, 3.58, 0.26, 3.62).lathe(8, 0.23, 5.5, 0.28, 5.52, 0.28, 5.66, 0.22, 5.7);
+		// The table its head rests on.
+		k.lathe(8, 0.21, 6.55, 0.3, 6.7, 0.3, 6.85, 0.66, 7.12, 0.66, 7.3, 0, 7.3);
 
 		for (int i = 0; i < 4; i++) {
-			// Scrolls below the crown, claws at the foot.
+			// Struts under the table, fins at the foot.
 			k.at(0, 0, 0, i * 90 + 45);
-			k.mat(CommonTiles.IRON).tube(0.035, 5, false, 0.2, 6.0, 0, 0.52, 6.1, 0, 0.76, 6.4, 0, 0.74, 6.72, 0, 0.6, 6.94, 0, 0.62, 7.16, 0).ball(0.55, 6.3, 0, 0.065, 6, 4);
-			k.bev(0.6, 0, -0.13, 0.98, 0.16, 0.13, 0.05).bolts(0.88, 0.17, 0, 0.88, 0.17, 0, 1, 0.09);
+			k.mat(CommonTiles.STEEL).beam(0.2, 6.05, 0, 0.6, 7.14, 0, 0.05, 0.07);
+			k.mat(TechTiles.ENAMEL, 0xFF8FA8A8).box(0.4, 0.55, -0.03, 0.56, 1.0, 0.03, Kit.ALL & ~(Kit.WEST | Kit.DOWN));
+			k.mat(TechTiles.GRAPHITE).bev(0.6, 0, -0.13, 0.98, 0.16, 0.13, 0.03).bolts(0.88, 0.17, 0, 0.88, 0.17, 0, 1, 0.09);
 			k.end();
 		}
 
@@ -97,8 +100,8 @@ final class DockModels {
 			double ca = Math.cos(a);
 			double sa = Math.sin(a);
 			k.mat(CommonTiles.IRON, 0xFFFFFFFF).beam(ca * low, 0.2, sa * low, ca * high, h + 0.2, sa * high, 0.08, 0.08);
-			// A tooth of the crown over each edge.
-			k.at(ca * (high + 0.17), h + 0.28, sa * (high + 0.17)).lathe(5, 0.05, 0, 0.06, 0.08, 0.02, 0.16, 0, 0.24).end();
+			// A clamp over each edge.
+			k.at(ca * (high + 0.17), h + 0.28, sa * (high + 0.17)).lathe(4, 0.07, 0, 0.07, 0.05, 0, 0.05).end();
 			boolean out = !lit && i == 5;
 
 			if (!out) {

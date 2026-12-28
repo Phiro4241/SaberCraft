@@ -9,10 +9,12 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 
 import com.phiro.sabercraft.network.PlanetStatePayload;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraWorld;
+import com.phiro.sabercraft.planet.area.tech.TechKit;
 
 /** Phase 34: what the client knows of the planet it is on: its hour, tide and weather, and what is shown there. */
 public final class OsmaraClient {
@@ -41,12 +43,43 @@ public final class OsmaraClient {
 
 	private static void receive(PlanetStatePayload payload) {
 		boolean jump = payload.jump() || !active;
+		Set<String> before = state.overlays();
 		state = payload;
+		redraw(before, payload.overlays());
 
 		if (jump) {
 			hour = hourBefore = payload.hour();
 			tide = tideBefore = payload.tide();
 			weather = weatherBefore = payload.weather();
+		}
+	}
+
+	/**
+	 * A projector's second and third picture ({@link TechKit#turned}) hang on the same kind of block, so nothing changes in the world when one follows the other: their
+	 * sections are drawn anew from here. (Other overlays change blocks.)
+	 */
+	private static void redraw(Set<String> before, Set<String> after) {
+		Minecraft client = Minecraft.getInstance();
+
+		if (before.equals(after) || client.level == null || client.player == null || !Osmara.is(client.level)) {
+			return;
+		}
+
+		BlockPos origin = Osmara.origin(Osmara.index(client.player.getX()));
+
+		for (String name : after) {
+			BlockPos at = before.contains(name) ? null : TechKit.turnedAt(name);
+
+			if (at != null) {
+				int x = SectionPos.blockToSectionCoord(origin.getX() + at.getX());
+				int z = SectionPos.blockToSectionCoord(origin.getZ() + at.getZ());
+
+				for (int y = client.level.getMinSectionY(); y <= client.level.getMaxSectionY(); y++) {
+					if (Math.abs(SectionPos.sectionToBlockCoord(y) - client.player.getY()) < 48.0) {
+						client.level.setSectionRangeDirty(x, y, z, x, y, z);
+					}
+				}
+			}
 		}
 	}
 

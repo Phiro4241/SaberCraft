@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.prop.CommonProps;
 
@@ -35,7 +36,7 @@ final class CommonLamps {
 		PropModels.add("sign_post", Kit.of(CommonLamps::signPost));
 		PropModels.add("poster", Kit.of(CommonLamps::poster));
 		PropModels.add("notices", Kit.of(CommonLamps::notices));
-		PropModels.add("holo_billboard", Kit.of(CommonLamps::holoBillboard));
+		PropModels.add("holo_billboard", TechModels.tech(CommonLamps::holoBillboard));
 		PropModels.add("banner", Kit.of(CommonLamps::banner));
 		PropModels.add("flag_pole", Kit.of(CommonLamps::flagPole));
 		PropModels.add("line_post", Kit.of(CommonLamps::linePost));
@@ -49,18 +50,22 @@ final class CommonLamps {
 
 	// --- Lamps ---------------------------------------------------------------------------------------
 
-	/** A lantern of iron and glass standing on the origin: n sides, r wide, h high (with its cap a third more). */
-	static void lantern(Kit k, int n, double r, double h, boolean lit, int iron) {
-		double low = r * 0.78;
-		k.mat(CommonTiles.IRON, iron).lathe(n, 0, 0, low * 0.7, 0, low * 1.12, h * 0.05, low * 1.12, h * 0.1, low * 0.9, h * 0.13);
-		k.lathe(n, r * 0.94, h * 0.86, r * 1.24, h * 0.9, r * 1.24, h * 0.95, r * 0.62, h * 1.14, r * 0.42, h * 1.16, r * 0.42, h * 1.24, r * 0.5, h * 1.27, 0, h * 1.36);
+	/**
+	 * A lantern standing on the origin: at least n sides, r wide, h high (with its cap a third more). The flame of the harbour in the housing of the harbour's
+	 * makers: a drum of glass between a foot and a round cap of sheet, held by three struts.
+	 */
+	static void lantern(Kit k, int sides, double r, double h, boolean lit, int iron) {
+		int n = Math.max(8, sides);
+		double low = r * 0.93;
+		k.mat(CommonTiles.IRON, iron).lathe(n, 0, 0, low * 1.1, 0, low * 1.16, h * 0.04, low * 1.16, h * 0.12, low * 0.9, h * 0.14);
+		k.mat(CommonTiles.PAINT, Kit.mix(iron, 0xFFB9C4BE, 0.5)).lathe(n, r * 0.94, h * 0.86, r * 1.2, h * 0.88, r * 1.2, h * 0.97, r * 0.95, h * 1.1, r * 0.4, h * 1.2, r * 0.13, h * 1.22, r * 0.13, h * 1.36);
 		k.mat(CommonTiles.IRON, Kit.shade(iron, 1.15));
 
-		for (int i = 0; i < n; i++) {
-			double a = Math.PI * 2 * i / n;
+		for (int i = 0; i < 3; i++) {
+			double a = Math.PI * 2 * i / 3 + 0.4;
 			double c = Math.cos(a);
 			double s = Math.sin(a);
-			k.beam(c * low, h * 0.1, s * low, c * r, h * 0.9, s * r, r * 0.13, r * 0.13);
+			k.beam(c * low * 1.06, h * 0.08, s * low * 1.06, c * r * 1.05, h * 0.9, s * r * 1.05, r * 0.16, r * 0.1);
 		}
 
 		if (lit) {
@@ -78,79 +83,85 @@ final class CommonLamps {
 		}
 
 		k.lit();
-		// A bar across the panes.
-		k.mat(CommonTiles.IRON, iron).lathe(n, (low + r) * 0.485, h * 0.47, (low + r) * 0.505, h * 0.5, (low + r) * 0.485, h * 0.53);
 	}
 
-	/** The cast foot and the shaft of the harbour's street lamps. */
-	private static void column(Kit k, double h) {
-		k.mat(CommonTiles.IRON, 0xFFE0E6E6);
-		k.lathe(8, 0.26, 0, 0.26, 0.1, 0.2, 0.14, 0.17, 0.2, 0.19, 0.5, 0.13, 0.6, 0.155, 0.64, 0.155, 0.7, 0.09, 0.78);
-		k.staves(8, 0.085, 0.76, 0.062, h - 0.25, 0.1, h - 0.2, 0.1, h - 0.14, 0.05, h - 0.06, 0.05, h);
-		k.mat(CommonTiles.IRON, 0xFFFFFFFF).lathe(8, 0.075, 1.5, 0.105, 1.54, 0.105, 1.6, 0.075, 1.64);
-		// The crossbar the lamplighter's ladder leans on; a wave cast into the foot; salt from the winter fogs.
-		k.bar(-0.26, h - 0.42, 0, 0.26, h - 0.42, 0, 0.017, 0.017, 5).ball(-0.27, h - 0.42, 0, 0.03, 6, 4).ball(0.27, h - 0.42, 0, 0.03, 6, 4);
-		k.mat(CommonTiles.RUST).lathe(8, 0.264, 0.0, 0.262, 0.035);
-		k.mat(CommonTiles.STENCIL, 0xFF9AA0A0).quad(Kit.p(-0.05, 0.48, 0.178), Kit.p(-0.05, 0.3, 0.168), Kit.p(0.05, 0.3, 0.168), Kit.p(0.05, 0.48, 0.178), 0.5, 0, 1, 0.5);
+	/** The foot with its lid, the slender shaft and the cable of the harbour's street lamps. */
+	private static void column(Kit k, double h, boolean lit) {
+		int enamel = k.pick(7, 0xFFDAD6C8, 0xFFC2D0CA, 0xFFD6C8AE);
+		k.mat(TechTiles.GRAPHITE).box(-0.23, 0, -0.23, 0.23, 0.05, 0.23, Kit.STAND);
+		k.mat(TechTiles.ENAMEL, enamel).bev(-0.16, 0.05, -0.16, 0.16, 0.7, 0.16, 0.035);
+		k.mat(TechTiles.HATCH, enamel).onSouth(-0.12, 0.14, 0.12, 0.42, 0.164, 0.08, 0.08, 0.92, 0.92);
+		Tech.mark(k, "lamp", Tech.INK, -0.045, 0.49, 0.164, 0.13);
+		Tech.dot(k, lit ? Tech.TEAL : Tech.AMBER, lit ? Tech.BURNS : Tech.SLOW, 0.06, 0.55, 0.166, 0.02);
+		k.mat(TechTiles.GRAPHITE).lathe(8, 0.13, 0.7, 0.1, 0.78, 0.1, 0.84, 0.075, 0.86);
+		k.mat(TechTiles.ENAMEL, Kit.shade(enamel, 0.72)).staves(8, 0.075, 0.84, 0.055, h - 0.16);
+		k.mat(TechTiles.GRAPHITE).lathe(8, 0.085, 1.5, 0.095, 1.53, 0.095, 1.62, 0.08, 1.65).lathe(8, 0.056, h - 0.2, 0.1, h - 0.16, 0.1, h - 0.05, 0.05, h);
+		// The cable goes up outside, where it can be mended.
+		k.mat(CommonTiles.CABLES).tube(0.016, 4, false, 0.05, 0.66, -0.155, 0.05, 0.9, -0.1, 0.045, 1.8, -0.088, 0.03, h - 0.14, -0.072);
 	}
 
 	private static void lampStreet(Kit k, boolean lit) {
-		column(k, 3.1);
-		k.mat(CommonTiles.IRON);
-
-		for (int i = 0; i < 4; i++) {
-			k.at(0, 3.08, 0, i * 90 + 45).bow(0.04, 0, 0, 0.13, 0.14, 0, 0.06, -0.02, 0, 0.012, 4, 4).end();
-		}
-
+		column(k, 3.1, lit);
 		k.at(0, 3.12, 0);
 		lantern(k, 6, 0.2, 0.52, lit, 0xFFFFFFFF);
+		// A broad flat shade over it, on three stays: the light belongs on the street.
+		k.mat(TechTiles.GRAPHITE);
+
+		for (int i = 0; i < 3; i++) {
+			double a = Math.PI * 2 * i / 3;
+			k.beam(Math.cos(a) * 0.13, -0.06, Math.sin(a) * 0.13, Math.cos(a) * 0.3, 0.56, Math.sin(a) * 0.3, 0.03, 0.018);
+		}
+
+		k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).lathe(12, 0.24, 0.53, 0.42, 0.55, 0.4, 0.59, 0.2, 0.655, 0.13, 0.66);
 		k.end();
 	}
 
 	/** Two arms with a lantern each. */
 	private static void lampDouble(Kit k, boolean lit) {
-		column(k, 3.3);
-		k.mat(CommonTiles.IRON).lathe(6, 0.05, 3.28, 0.075, 3.34, 0.03, 3.44, 0, 3.62);
+		column(k, 3.3, lit);
+		k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).bev(-0.9, 3.1, -0.05, 0.9, 3.18, 0.05, 0.02, Kit.ALL);
+		k.mat(TechTiles.GRAPHITE).lathe(6, 0.09, 3.06, 0.09, 3.24, 0.03, 3.3, 0.02, 3.62).beam(-0.42, 3.1, 0, -0.06, 2.8, 0, 0.03, 0.03).beam(0.42, 3.1, 0, 0.06, 2.8, 0, 0.03, 0.03);
+		Tech.beacon(k, lit ? Tech.TEAL : Tech.AMBER, Tech.TWICE, 0, 3.6, 0, 0.022);
 
 		for (int s = -1; s <= 1; s += 2) {
-			k.mat(CommonTiles.IRON);
-			k.tube(0.026, 5, false, s * 0.05, 2.75, 0, s * 0.2, 2.98, 0, s * 0.42, 3.1, 0, s * 0.62, 3.14, 0, s * 0.72, 3.1, 0);
-			k.tube(0.016, 4, false, s * 0.05, 3.12, 0, s * 0.18, 3.26, 0, s * 0.3, 3.2, 0, s * 0.28, 3.1, 0, s * 0.2, 3.12, 0);
-			k.bar(s * 0.7, 3.1, 0, s * 0.7, 2.98, 0, 0.012, 0.012, 4);
-			k.at(s * 0.7, 2.37, 0);
+			k.at(s * 0.7, 2.5, 0);
 			lantern(k, 6, 0.165, 0.45, lit, 0xFFFFFFFF);
 			k.end();
 		}
 	}
 
-	/** A shepherd's crook with a hanging lantern, reaching to the front. */
+	/** A lamp of the roads: a bent pipe with a hanging lantern, reaching to the front, a box with its cell at the foot. */
 	private static void lampCrook(Kit k, boolean lit) {
 		k.mat(CommonTiles.ROCK).rock(0.16, 0, 0.1, 0.2, 0.16, 0.18, 2, true).rock(-0.17, 0, 0.05, 0.18, 0.18, 0.2, 5, true).rock(0.02, 0, -0.2, 0.22, 0.14, 0.16, 7, true);
-		k.mat(CommonTiles.BOARD_GREY).bar(0, 0, 0, 0.03, 1.5, 0, 0.075, 0.06, 7);
-		k.mat(CommonTiles.IRON).lathe(7, 0.075, 1.36, 0.08, 1.4, 0.075, 1.56).lathe(7, 0.08, 1.08, 0.083, 1.11, 0.076, 1.15);
-		k.tube(0.026, 5, false, 0.03, 1.45, 0, 0.02, 2.5, 0, 0.0, 2.72, 0.05, 0, 2.86, 0.2, 0, 2.88, 0.4, 0, 2.78, 0.56, 0, 2.62, 0.6, 0, 2.56, 0.54);
-		k.tube(0.014, 4, false, 0.02, 2.3, 0.0, 0, 2.5, 0.12, 0, 2.68, 0.16, 0, 2.74, 0.1);
-		k.chain(0, 2.6, 0.58, 0.2, 0.05);
+		k.mat(CommonTiles.PIPE, 0xFFC9C6B8).bar(0, 0, 0, 0.03, 1.5, 0, 0.075, 0.06, 7);
+		k.mat(CommonTiles.IRON).lathe(7, 0.075, 1.36, 0.085, 1.4, 0.085, 1.5, 0.06, 1.56);
+		k.tube(0.03, 5, false, 0.03, 1.45, 0, 0.02, 2.5, 0, 0.0, 2.76, 0.06, 0, 2.84, 0.24, 0, 2.8, 0.58);
+		k.bar(0, 2.79, 0.58, 0, 2.42, 0.58, 0.012, 0.012, 4);
 		k.at(0, 1.86, 0.58, 0, k.r(1, -4, 4), k.r(2, -4, 4));
 		lantern(k, 6, 0.16, 0.42, lit, 0xFFF0E0D0);
 		k.end();
-		k.mat(CommonTiles.ROPE).lathe(7, 0.085, 0.86, 0.09, 0.9, 0.084, 1.0);
+		k.mat(TechTiles.ENAMEL, 0xFF9FB0A8).bev(-0.09, 0.78, 0.05, 0.13, 1.1, 0.15, 0.02, Kit.ALL);
+		k.mat(TechTiles.HATCH, 0xFF9FB0A8).onSouth(-0.06, 0.82, 0.1, 1.06, 0.153, 0.08, 0.08, 0.92, 0.92);
+		k.mat(CommonTiles.CABLES).tube(0.013, 4, false, 0.08, 1.1, 0.09, 0.085, 1.35, 0.075, 0.06, 1.9, 0.035, 0.045, 2.5, 0.02);
 	}
 
-	/** On a wall: an iron arm with a lantern; the hand's height of the arm is about 0.9 above the origin. */
+	/** On a wall: an arm of sheet with a lantern; the hand's height of the arm is about 0.9 above the origin. */
 	private static void lampWall(Kit k, boolean lit) {
 		int kind = k.kind(2);
-		k.mat(CommonTiles.IRON).bev(-0.07, 0.36, -0.5, 0.07, 0.96, -0.46, 0.015, Kit.ALL);
+		k.mat(TechTiles.GRAPHITE).bev(-0.08, 0.36, -0.5, 0.08, 0.98, -0.455, 0.015, Kit.ALL & ~Kit.NORTH);
+		Tech.wire(k, -0.5, 0.014, 0.0, 0.97, 0.0, 1.3, 0.12, 1.36);
+		Tech.dot(k, lit ? Tech.TEAL : Tech.AMBER, lit ? Tech.BURNS : Tech.SLOW, 0.045, 0.42, -0.452, 0.012);
 
 		if (kind == 0) {
-			k.tube(0.022, 5, false, 0, 0.5, -0.47, 0, 0.62, -0.3, 0, 0.84, -0.2, 0, 0.94, -0.04, 0, 0.9, 0.08);
-			k.tube(0.013, 4, false, 0, 0.84, -0.47, 0, 0.88, -0.36, 0, 0.8, -0.28, 0, 0.72, -0.33);
+			k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).box(-0.035, 0.84, -0.46, 0.035, 0.9, 0.12);
+			k.mat(TechTiles.GRAPHITE).beam(0, 0.5, -0.46, 0, 0.85, -0.18, 0.03, 0.03);
 			k.at(0, 0.24, 0.06);
 			lantern(k, 6, 0.15, 0.42, lit, 0xFFFFFFFF);
-			k.end().mat(CommonTiles.IRON).bar(0, 0.9, 0.06, 0, 0.8, 0.06, 0.01, 0.01, 4);
+			k.end().mat(CommonTiles.IRON).bar(0, 0.85, 0.06, 0, 0.8, 0.06, 0.012, 0.012, 4);
 		} else {
 			// A tray that carries the lamp from below.
-			k.tube(0.022, 5, false, 0, 0.42, -0.47, 0, 0.36, -0.36, 0, 0.36, -0.24, 0, 0.42, -0.2);
+			k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).box(-0.06, 0.38, -0.46, 0.06, 0.43, -0.08);
+			k.mat(TechTiles.GRAPHITE).beam(0, 0.37, -0.45, 0, 0.39, -0.12, 0.03, 0.04);
 			k.at(0, 0.42, -0.2);
 			lantern(k, 5, 0.155, 0.42, lit, 0xFFF0E0D0);
 			k.end();
@@ -449,49 +460,67 @@ final class CommonLamps {
 
 	// --- Signs and pictures ----------------------------------------------------------------------------
 
-	/** A shop's sign across the street on an iron arm: the picture by variant 0..15 (see {@link Kit#sign}), paint and shape by the rest. */
+	/** What stands under the picture of a hanging sign, by the picture (see {@link Kit#sign}). */
+	private static final String[] TRADES = {"FISH", "SHIPS", "DRINKS", "ENGINES", "BREAD", "HEALER", "TAILOR", "MONEY", "BEDS", "LAMPS", "BELLS", "SHELLS", "TOOLS", "BOATS", "HELP", "MUSIC"};
+
+	/** A shop's sign across the street on an arm of sheet: a lit box or an enamelled plate, its picture by variant 0..15 (see {@link Kit#sign}) and the word for it in the planet's script. */
 	private static void signHanging(Kit k) {
 		int picture = k.v & 15;
 		int more = (k.v >> 4) + picture;
 		int shape = more % 3;
-		int paint = new int[] {Kit.TEAL, Kit.RED, Kit.NAVY, 0xFF6A5238, Kit.SEA, Kit.PLUM}[more % 6];
-		int ink = more % 6 == 3 ? 0xFFF0C878 : 0xFFFFF4DC;
-		k.mat(CommonTiles.IRON).bev(-0.05, 0.6, -0.5, 0.05, 1.02, -0.47, 0.012, Kit.ALL);
-		k.bar(0, 0.92, -0.48, 0, 0.92, 0.48, 0.018, 0.014, 5).ball(0, 0.92, 0.49, 0.03, 6, 4);
-		k.tube(0.012, 4, false, 0, 0.64, -0.47, 0, 0.7, -0.3, 0, 0.84, -0.22, 0, 0.9, -0.05).tube(0.01, 4, false, 0, 0.9, 0.2, 0, 1.0, 0.28, 0, 1.04, 0.18, 0, 0.97, 0.12);
-		k.chain(0, 0.92, -0.12, 0.14, 0.03).chain(0, 0.92, 0.3, 0.14, 0.03);
-		// The board hangs in the plane of the arm; both sides painted.
-		k.at(0, 0.44, 0.09, 90, 0, k.r(3, -2.5, 2.5));
+		int paint = new int[] {0xFF7FC0B6, 0xFFD07A60, 0xFF7C94B4, 0xFFB89468, 0xFF8CBC98, 0xFFA87C92}[more % 6];
+		k.mat(TechTiles.GRAPHITE).bev(-0.06, 0.74, -0.5, 0.06, 1.04, -0.46, 0.012, Kit.ALL & ~Kit.NORTH);
+		k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).box(-0.025, 0.88, -0.46, 0.025, 0.94, 0.46);
+		Tech.wire(k, -0.5, 0.012, 0.03, 1.03, 0.03, 1.22, 0.22, 1.28);
+		k.mat(TechTiles.GRAPHITE).box(-0.012, 0.78, -0.15, 0.012, 0.88, -0.09).box(-0.012, 0.78, 0.27, 0.012, 0.88, 0.33);
+		k.at(0, 0.44, 0.09, 90);
+		boolean light = shape != 1;
+		int ink = light ? 0xFF2E3238 : 0xFFFFF2D8;
 
-		if (shape == 0) {
-			k.mat(CommonTiles.BOARD_BROWN).box(-0.33, 0.29, -0.03, 0.33, 0.35, 0.03).box(-0.33, -0.35, -0.03, 0.33, -0.29, 0.03).box(-0.33, -0.29, -0.03, -0.27, 0.29, 0.03)
-					.box(0.27, -0.29, -0.03, 0.33, 0.29, 0.03);
-			k.mat(CommonTiles.WOOD_SIGN, paint).box(-0.27, -0.29, -0.015, 0.27, 0.29, 0.015, Kit.SOUTH | Kit.NORTH);
-		} else if (shape == 1) {
-			k.at(0, 0, 0, 0, 90, 0);
-			k.mat(CommonTiles.BOARD_BROWN).lathe(14, 0.3, -0.03, 0.36, -0.03, 0.36, 0.03, 0.3, 0.03);
-			k.mat(CommonTiles.WOOD_SIGN, paint).disc(0, 0.02, 0, 0.31, 14, true).disc(0, -0.02, 0, 0.31, 14, false).end();
+		if (shape < 2) {
+			// The box: a frame round two panes.
+			double h = 0.35;
+			k.mat(TechTiles.GRAPHITE).box(-0.33, h - 0.03, -0.05, 0.33, h, 0.05).box(-0.33, -h, -0.05, 0.33, -h + 0.03, 0.05).box(-0.33, -h + 0.03, -0.05, -0.3, h - 0.03, 0.05, Kit.SIDES)
+					.box(0.3, -h + 0.03, -0.05, 0.33, h - 0.03, 0.05, Kit.SIDES);
 		} else {
-			// Cut like a shield, a small roof over it.
-			k.mat(CommonTiles.WOOD_SIGN, paint).poly(java.util.List.of(Kit.p(-0.29, 0.28, 0.018), Kit.p(-0.29, -0.14, 0.018), Kit.p(0, -0.38, 0.018), Kit.p(0.29, -0.14, 0.018),
-					Kit.p(0.29, 0.28, 0.018)), Kit.p(0, 0, 1));
-			k.poly(java.util.List.of(Kit.p(-0.29, 0.28, -0.018), Kit.p(-0.29, -0.14, -0.018), Kit.p(0, -0.38, -0.018), Kit.p(0.29, -0.14, -0.018), Kit.p(0.29, 0.28, -0.018)), Kit.p(0, 0, -1));
-			k.mat(CommonTiles.BOARD_BROWN).beam(-0.3, 0.28, 0, -0.3, -0.15, 0, 0.05, 0.03).beam(0.3, 0.28, 0, 0.3, -0.15, 0, 0.05, 0.03).beam(-0.3, -0.13, 0, 0, -0.39, 0, 0.05, 0.03)
-					.beam(0.3, -0.13, 0, 0, -0.39, 0, 0.05, 0.03);
-			k.beam(-0.37, 0.27, 0, 0.0, 0.39, 0, 0.12, 0.03).beam(0.37, 0.27, 0, 0.0, 0.39, 0, 0.12, 0.03);
+			// A round one with a tongue for the word.
+			k.at(0, 0.05, 0, 0, 90, 0).mat(TechTiles.GRAPHITE).lathe(14, 0.29, -0.05, 0.33, -0.05, 0.33, 0.05, 0.29, 0.05).end();
+			k.box(-0.3, -0.37, -0.03, 0.3, -0.21, 0.03);
 		}
 
-		k.sign(picture, ink, 0, shape == 2 ? 0.02 : 0, 0.032, 0.46);
-		k.at(0, 0, 0, 180).sign(picture, ink, 0, shape == 2 ? 0.02 : 0, 0.032, 0.46).end();
+		k.mat(light ? TechTiles.PLATE_LIT : TechTiles.PLATE_DARK, light ? Kit.mix(paint, 0xFFFFFFFF, 0.45) : paint);
+
+		if (light) {
+			k.bright();
+		}
+
+		if (shape < 2) {
+			k.onSouth(-0.3, -0.32, 0.3, 0.32, 0.035, 0, 0, 1, 1).onNorth(-0.3, -0.32, 0.3, 0.32, -0.035, 0, 0, 1, 1).lit();
+		} else {
+			k.at(0, 0.05, 0, 0, 90, 0).disc(0, 0.035, 0, 0.3, 14, true).disc(0, -0.035, 0, 0.3, 14, false).end().lit();
+		}
+
+		String word = TRADES[picture];
+		double size = Math.min(0.13, 0.56 / word.length() / 0.75);
+
+		for (int side = 0; side < 2; side++) {
+			k.at(0, 0, 0, side * 180);
+			k.sign(picture, ink, 0, shape == 2 ? 0.06 : 0.06, 0.038, 0.42);
+			Tech.write(k, word, shape == 2 ? 0xFFFFE2A8 : ink, 0, shape == 2 ? -0.29 - size / 2 : -0.225 - size / 2, 0.039, size);
+			k.end();
+		}
+
+		Tech.lamp(k, Tech.AMBER, shape == 1 ? Tech.BURNS : Tech.SWELLS, -0.28, shape == 2 ? -0.225 : 0.352, -0.02, 0.28, shape == 2 ? -0.205 : 0.37, 0.02, shape == 2 ? Kit.SOUTH | Kit.NORTH : Kit.STAND);
 		k.end();
 	}
 
-	/** A painted board flat over a door or a window: picture and script; 1.8 wide. */
+	/** A board flat over a door or a window: picture, word and small print; 1.8 wide. */
 	private static void signBoard(Kit k) {
 		int picture = k.v & 15;
 		int more = (k.v >> 4) + picture * 3;
-		int paint = new int[] {Kit.TEAL, Kit.SALT, Kit.RED, Kit.NAVY, Kit.OCHRE, Kit.SEA}[more % 6];
-		int ink = more % 6 == 1 || more % 6 == 4 ? 0xFF4A3C34 : 0xFFFFF2D8;
+		int paint = new int[] {0xFF7FC0B6, 0xFFF4EEDF, 0xFFD07A60, 0xFF7C94B4, 0xFFE0BC74, 0xFF8CBC98}[more % 6];
+		boolean pale = more % 6 == 1 || more % 6 == 4;
+		int ink = pale ? 0xFF3A3A40 : 0xFFFFF2D8;
 
 		// (In the open it stands on two posts.)
 		if (!k.reaches(0, 0.5, -0.45, 0, 0, -1, 0.4)) {
@@ -499,53 +528,67 @@ final class CommonLamps {
 				double down = k.reach(s * 0.62, 0.4, -0.52, 0, -1, 0, 1.6);
 
 				if (down > 0.0) {
-					k.mat(CommonTiles.WOOD_GREY).bar(s * 0.62, 0.36 - down, -0.53, s * 0.62, 0.9, -0.53, 0.05, 0.04, 6);
+					k.mat(TechTiles.GRAPHITE).box(s * 0.62 - 0.04, 0.36 - down, -0.57, s * 0.62 + 0.04, 0.9, -0.5);
 				}
 			}
 		}
 
-		k.at(0, 0.5, -0.5, 0, 0, k.r(1, -1.5, 1.5));
-		k.mat(CommonTiles.WOOD_SIGN, paint).box(-0.88, -0.24, 0.01, 0.88, 0.24, 0.05);
-		k.mat(CommonTiles.BOARD_BROWN).board(-0.93, 0.24, 0, 0.93, 0.3, 0.08).board(-0.93, -0.3, 0, 0.93, -0.24, 0.08).board(-0.94, -0.26, 0, -0.88, 0.26, 0.08).board(0.88, -0.26, 0, 0.94, 0.26, 0.08);
-		k.sign(picture, ink, -0.64, 0, 0.054, 0.4);
-		k.mat(CommonTiles.SCRIPT, ink);
-
-		switch (more % 3) {
-			case 0 -> k.onSouth(-0.38, -0.02, 0.82, 0.18, 0.054, 0, 0, 1, 0.28).onSouth(-0.38, -0.17, 0.5, -0.05, 0.054, 0, 0.3, 1, 0.52);
-			case 1 -> k.onSouth(-0.38, -0.12, 0.8, 0.12, 0.054, 0, 0.3, 1, 0.52);
-			default -> k.onSouth(-0.38, 0.0, 0.8, 0.16, 0.054, 0, 0.53, 1, 0.72).onSouth(-0.38, -0.18, 0.8, -0.04, 0.054, 0, 0.71, 1, 0.88);
-		}
-
-		k.mat(CommonTiles.IRON);
-
-		for (int s = -1; s <= 1; s += 2) {
-			k.box(s * 0.8 - 0.02, 0.18, 0.05, s * 0.8 + 0.02, 0.22, 0.065);
-		}
-
+		k.at(0, 0.5, -0.5);
+		k.mat(TechTiles.GRAPHITE).bev(-0.93, -0.3, 0, 0.93, 0.3, 0.05, 0.02, Kit.ALL & ~Kit.NORTH);
+		k.mat(pale ? TechTiles.ENAMEL : TechTiles.PLATE_DARK, paint).onSouth(-0.89, -0.26, -0.4, 0.26, 0.053, 0, 0, 0.98, 1).onSouth(-0.37, -0.26, 0.89, 0.26, 0.053, 0, 0, 1, 1);
+		k.sign(picture, ink, -0.645, 0, 0.056, 0.42);
+		String word = TRADES[picture];
+		double size = Math.min(0.27, 1.12 / word.length() / 0.75);
+		Tech.write(k, word, ink, 0.26, -0.03 - size * 0.3, 0.057, size);
+		k.mat(CommonTiles.SCRIPT, Kit.mix(ink, paint, 0.3)).onSouth(-0.3, -0.225, 0.62, -0.155, 0.057, 0, 0.53, 1, 0.64);
+		// A shade with a row of light under it.
+		k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).box(-0.95, 0.3, 0.0, 0.95, 0.34, 0.16);
+		Tech.lamp(k, Tech.AMBER, Tech.BURNS, -0.84, 0.285, 0.07, 0.84, 0.3, 0.12, Kit.SOUTH | Kit.DOWN);
 		k.end();
 	}
 
-	/** A post with boards pointing three ways. */
+	/** A post with plates pointing three ways: an arrow and the word of the place. */
 	private static void signPost(Kit k) {
-		k.mat(CommonTiles.BOARD_GREY).bar(0, 0, 0, k.r(1, -0.06, 0.06), 2.5, 0, 0.075, 0.055, 7);
-		k.mat(CommonTiles.ROCK).rock(0.13, 0, 0.06, 0.16, 0.16, 0.15, 2, true).rock(-0.12, 0, 0.08, 0.15, 0.13, 0.15, 9, true).rock(0, 0, -0.14, 0.17, 0.14, 0.13, 6, true);
+		k.mat(TechTiles.GRAPHITE).box(-0.17, 0, -0.17, 0.17, 0.05, 0.17, Kit.STAND);
+		k.mat(TechTiles.ENAMEL, 0xFFC9CCC2).staves(8, 0.07, 0.05, 0.055, 2.44);
+		k.mat(TechTiles.GRAPHITE).lathe(8, 0.075, 0.9, 0.085, 0.93, 0.085, 1.0, 0.075, 1.03);
 		int n = 3 + k.kind(2);
+		String[] places = {"HARBOUR", "MARKET", "SALT ROAD", "LAMP", "SHELTER", "STATION", "WATER"};
+		int first = (int) (k.r(3) * places.length);
 
 		for (int i = 0; i < n; i++) {
-			double y = 2.25 - i * 0.32;
-			k.at(0, y, 0, i * 97 + k.r(10 + i, -25, 25), 0, k.r(20 + i, -5, 5));
-			int paint = k.pick(30 + i, Kit.SALT, Kit.TEAL, Kit.OCHRE, 0xFFC0B098);
-			k.mat(CommonTiles.WOOD_SIGN, paint).box(-0.22, -0.11, 0.06, 0.62, 0.11, 0.1);
-			k.quad(Kit.p(0.62, 0.11, 0.1), Kit.p(0.62, -0.11, 0.1), Kit.p(0.78, 0, 0.1), Kit.p(0.62, 0.11, 0.1), 0, 0, 0.2, 0.3);
-			k.quad(Kit.p(0.62, -0.11, 0.06), Kit.p(0.62, 0.11, 0.06), Kit.p(0.78, 0, 0.06), Kit.p(0.62, -0.11, 0.06), 0, 0, 0.2, 0.3);
-			k.quad(Kit.p(0.62, 0.11, 0.06), Kit.p(0.62, 0.11, 0.1), Kit.p(0.78, 0, 0.1), Kit.p(0.78, 0, 0.06), 0, 0, 0.2, 0.1);
-			k.mat(CommonTiles.SCRIPT, 0xFF4A3C34).onSouth(0.0, -0.06, 0.56, 0.07, 0.104, 0, i % 2 == 0 ? 0.3 : 0.53, 1, i % 2 == 0 ? 0.52 : 0.72);
-			k.sign((int) (k.r(40 + i) * 16), 0xFF4A3C34, -0.1, 0, 0.104, 0.18);
-			k.mat(CommonTiles.IRON).box(-0.02, 0.05, 0.1, 0.02, 0.08, 0.115);
+			double y = 2.25 - i * 0.3;
+			k.at(0, y, 0, i * 97 + k.r(10 + i, -25, 25));
+			plate(k, places[(first + i * 3) % places.length], i);
 			k.end();
 		}
 
-		k.mat(CommonTiles.TUFT, 0xFFFFFFFF).cross(CommonTiles.TUFT, 0xFFFFFFFF, 0.2, 0, -0.1, 0.5, 0.4, 2, 20);
+		Tech.beacon(k, Tech.WHITE, Tech.SWELLS, 0, 2.44, 0, 0.03);
+	}
+
+	/** One plate of a signpost, pointing to +x: cut to an arrow, both sides written. */
+	static void plate(Kit k, String word, int i) {
+		int paint = new int[] {0xFF7FC0B6, 0xFF7C94B4, 0xFFD07A60, 0xFF8CBC98}[i & 3];
+		double w = Math.max(0.52, Tech.width(word, 0.115) + 0.1);
+		k.mat(TechTiles.GRAPHITE).box(-0.09, -0.085, -0.09, 0.09, 0.085, 0.09);
+		k.mat(TechTiles.PLATE_DARK, paint).box(0.09, -0.1, -0.02, 0.09 + w, 0.1, 0.02);
+
+		for (int side = -1; side <= 1; side += 2) {
+			double z = side * 0.02;
+
+			if (side > 0) {
+				k.quad(Kit.p(0.09 + w, 0.1, z), Kit.p(0.09 + w, -0.1, z), Kit.p(0.21 + w, 0, z), Kit.p(0.21 + w, 0, z), 0, 0, 0.3, 0.6);
+			} else {
+				k.quad(Kit.p(0.09 + w, -0.1, z), Kit.p(0.09 + w, 0.1, z), Kit.p(0.21 + w, 0, z), Kit.p(0.21 + w, 0, z), 0, 0, 0.3, 0.6);
+			}
+		}
+
+		k.quad(Kit.p(0.09 + w, 0.1, -0.02), Kit.p(0.09 + w, 0.1, 0.02), Kit.p(0.21 + w, 0, 0.02), Kit.p(0.21 + w, 0, -0.02), 0, 0, 0.3, 0.1);
+		k.quad(Kit.p(0.21 + w, 0, -0.02), Kit.p(0.21 + w, 0, 0.02), Kit.p(0.09 + w, -0.1, 0.02), Kit.p(0.09 + w, -0.1, -0.02), 0, 0, 0.3, 0.1);
+		Tech.write(k, word, 0xFFFFF2D8, 0.1 + w / 2, -0.06, 0.023, 0.115);
+		k.at(0.1 + w / 2, 0, 0, 180);
+		Tech.write(k, word, 0xFFFFF2D8, 0, -0.06, 0.023, 0.115);
+		k.end();
 	}
 
 	/** One poster on a wall; variant 0..7: wanted, voyage, lamp up, music, the wheel, a list, a child's picture, a chart. */
@@ -594,23 +637,36 @@ final class CommonLamps {
 		k.end();
 	}
 
-	/** A projector with a picture of light above it (2 wide, 2.7 high). */
+	/** A projector with a picture of light above it (2 wide, 2.7 high): the cook's fish, the planet with the harbours on it, the news, a freighter. */
 	private static void holoBillboard(Kit k) {
-		int kind = k.kind(2);
-		int tone = new int[] {0xFFFFFFFF, 0xFFFFD8B0, 0xFFC8D8FF}[(k.v >> 1) % 3];
-		k.mat(CommonTiles.PAINT_PANEL, 0xFFB8C0BC).bev(-0.9, 0, -0.24, 0.9, 0.3, 0.24, 0.05);
-		k.mat(CommonTiles.LOUVRE).onSouth(-0.7, 0.06, -0.3, 0.24, 0.244, 0, 0, 1, 1).onNorth(0.2, 0.06, 0.7, 0.24, -0.244, 0, 0, 1, 1);
-		k.mat(CommonTiles.SWITCHES).onSouth(0.3, 0.06, 0.62, 0.24, 0.244, 0, 0, 1, 0.55);
-		k.mat(CommonTiles.IRON);
+		int kind = k.kind(4);
+		int tone = new int[] {0xFFFFFFFF, 0xFFFFE4C8, 0xFFD8E4FF}[Math.floorMod(k.v >> 2, 3)];
+		Tech.casing(k, -0.9, -0.24, 0.9, 0.24, 0.3, 0xFFB9C4BE);
+		k.mat(TechTiles.FINS).scale(0.5).face(Kit.p(-0.7, 0.24, 0.243), Kit.p(0.4, 0, 0), Kit.p(0, -0.16, 0), false).face(Kit.p(0.7, 0.24, -0.243), Kit.p(-0.5, 0, 0), Kit.p(0, -0.16, 0), false);
+		k.mat(TechTiles.KEYS).onSouth(0.3, 0.09, 0.62, 0.25, 0.243, 0, 0, 1, 0.5);
+		Tech.dot(k, Tech.TEAL, Tech.BURNS, 0.74, 0.17, 0.244, 0.02);
 
-		for (int s = -1; s <= 1; s += 2) {
-			k.bev(s * 0.98 - 0.06, 0, -0.1, s * 0.98 + 0.06, 2.75, 0.1, 0.02);
-			k.mat(InteriorAtlas.WHITE, 0xFF8CF0E0).bright().box(s * 0.915 - 0.006, 0.5, -0.03, s * 0.915 + 0.006, 2.6, 0.03, s < 0 ? Kit.EAST : Kit.WEST).lit().mat(CommonTiles.IRON);
+		for (int i = 0; i < 3; i++) {
+			Tech.eye(k, -0.55 + i * 0.55, 0.3, 0, 0.09);
 		}
 
-		k.mat(CommonTiles.PAINT, 0xFFB8C0BC).bev(-1.06, 2.68, -0.13, 1.06, 2.84, 0.13, 0.03, Kit.ALL);
-		k.holo(kind == 0 ? CommonTiles.HOLO_A : CommonTiles.HOLO_B, tone, 235);
-		k.onSouth(-0.86, 0.46, 0.86, 2.6, 0.02, 0, 0, 1, 1).onNorth(-0.86, 0.46, 0.86, 2.6, -0.02, 0, 0, 1, 1).lit();
+		for (int s = -1; s <= 1; s += 2) {
+			k.mat(TechTiles.GRAPHITE).bev(s * 0.98 - 0.05, 0, -0.09, s * 0.98 + 0.05, 2.75, 0.09, 0.02);
+			k.mat(TechTiles.PLASMA).bright().box(s * 0.925 - 0.006, 0.5, -0.025, s * 0.925 + 0.006, 2.6, 0.025, s < 0 ? Kit.EAST : Kit.WEST).lit();
+		}
+
+		k.mat(TechTiles.ENAMEL, 0xFFB9C4BE).bev(-1.06, 2.68, -0.12, 1.06, 2.82, 0.12, 0.03, Kit.ALL);
+		int tile = new int[] {TechTiles.FISH, TechTiles.GLOBE, TechTiles.NEWS, TechTiles.SHIP}[kind];
+		Tech.light(k, tile, tone, 235, -0.84, 0.78, 0.84, 2.46, 0);
+		String word = new String[] {"EAT AT BRINE", "OSMARA", "NEWS", "FREIGHT"}[kind];
+		double size = Math.min(0.24, 1.6 / word.length() / 0.75);
+		k.mat(TechTiles.PLATE_DARK, 0xFF6E7C80).box(-0.94, 0.47, -0.008, 0.94, 0.53 + size, 0.008);
+		k.bright();
+		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.011, size);
+		k.at(0, 0, 0, 180);
+		k.bright();
+		Tech.write(k, word, 0xFFFFD890, 0, 0.5, 0.011, size);
+		k.end().lit();
 		k.mat(CommonTiles.CABLES).soft(0.03, 5, 0.8, 0.12, -0.22, 0.86, 0.05, -0.42, 1.2, 0.03, -0.5, 1.6, 0.03, -0.46);
 	}
 
@@ -714,7 +770,7 @@ final class CommonLamps {
 		k.both(false).end();
 	}
 
-	/** A shop's awning on a wall (origin: the wall cell its frame is screwed to), its front edge 1.35 out and lower; striped. */
+	/** A shop's awning on a wall (origin: the wall cell its frame is screwed to), its front edge 1.35 out and lower: one colour, light at its two ends. */
 	private static void awning(Kit k, double w) {
 		int c = k.pick(1, Kit.TEAL, Kit.RED, Kit.OCHRE, Kit.NAVY, Kit.SEA, Kit.ORANGE);
 		int plain = 0xFFF2EAD8;
@@ -727,15 +783,14 @@ final class CommonLamps {
 
 		for (int i = 0; i < stripes; i++) {
 			double xa = x0 + i * step;
-			k.mat(CommonTiles.CANVAS, i % 2 == 0 ? c : plain);
+			k.mat(CommonTiles.CANVAS, i == 0 || i == stripes - 1 ? plain : c);
 			k.surface(1, 4, (a, b) -> {
 				double x = xa + a * step;
 				double droop = sag * Math.sin(Math.PI * b) * (0.6 + 0.4 * Math.abs(Math.sin((x - x0) / w * Math.PI * 2)));
 				return Kit.p(x, 0.78 - b * 0.55 - droop, -0.49 + b * 1.35);
 			});
-			// The scalloped hem.
-			k.quad(Kit.p(xa, 0.23, 0.86), Kit.p(xa + step * 0.12, 0.06, 0.87), Kit.p(xa + step * 0.88, 0.06, 0.87), Kit.p(xa + step, 0.23, 0.86), 0, 0.6, 0.4, 0.8);
-			k.quad(Kit.p(xa + step * 0.12, 0.06, 0.87), Kit.p(xa + step * 0.35, 0.015, 0.87), Kit.p(xa + step * 0.65, 0.015, 0.87), Kit.p(xa + step * 0.88, 0.06, 0.87), 0, 0.8, 0.4, 0.85);
+			// The hem.
+			k.quad(Kit.p(xa, 0.23, 0.86), Kit.p(xa, 0.08, 0.87), Kit.p(xa + step, 0.08, 0.87), Kit.p(xa + step, 0.23, 0.86), 0, 0.6, 0.4, 0.8);
 		}
 
 		if (patched) {

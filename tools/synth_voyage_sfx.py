@@ -1707,6 +1707,247 @@ def child_call(rng, i):
     return hall(shape(np.pad(x[:end], (0, good_size(end + 2000) - end)), chain(low(2600, 1), high(280))), "wide", .7, 1.6)
 
 
+# --- The harbour's technology --------------------------------------------------------------------------------------------------------------
+
+def relay(rng, high_=1.0):
+    """A relay falls: two dry clicks and the little coil under them."""
+    x = np.zeros(int(.14 * RATE))
+    put(x, .002, metal(.05, 1900 * high_, rng, 12, 5, .010, .3), .8)
+    put(x, .014 + rng.uniform(0, .008), metal(.06, 1350 * high_, rng, 14, 6, .016, .3), 1.0)
+    put(x, .012, thump(.1, 190, rng, .2, .012, .5, (300, 3000)), .35)
+    return x
+
+
+def servo(rng, s, low_, high_, there=.5):
+    """A small motor turns something and stops: its whine follows its speed, its teeth are heard."""
+    t = axis(s)
+    speed = np.clip(curve(t, [(0, 0), (s * .16, .9), (s * there, 1), (s * .86, .82), (s, 0)]) * (1 + .015 * slow_noise(len(t), 9, rng)), 0, 2)
+    f = low_ + (high_ - low_) * speed
+    phase = turn(f)
+    x = sum(np.sin(2 * np.pi * k * phase + k) * a for k, a in ((1, 1), (2, .5), (3, .32), (5, .15), (8, .10)))
+    x += .5 * np.sin(2 * np.pi * phase * .125) * np.sin(2 * np.pi * phase)
+    x += hiss(s, 900, 5200, rng, -2) * .22
+    return shape(np.pad(x * np.sqrt(np.clip(speed, 0, 1)) * edges(len(t), .02, .05), (0, 4096)), chain(high(180), low(3600, 1)))[:len(t)]
+
+
+def coded(rng, notes, unit, base, bright=.25):
+    """What a machine says to another one: a few short tones of its own scale; no tune."""
+    x = np.zeros(int((notes * unit * 1.7 + .3) * RATE))
+    steps = np.array([1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4])
+    at = .01
+
+    for k in range(notes):
+        long = unit * rng.choice([.5, .5, 1, 1.5])
+        t = axis(long + .03)
+        f = base * rng.choice(steps)
+        glide = 1 + (rng.choice([0, 0, .06, -.05]) * t / long)
+        tone = sine(f * glide) + bright * sine(2.003 * f * glide) + bright * .5 * np.sign(sine(f * glide)) * .4
+        put(x, at, tone * edges(len(t), .004, .018) * rng.uniform(.6, 1))
+        at += long + unit * rng.choice([.12, .12, .5])
+
+    return x[:int((at + .15) * RATE)]
+
+
+def static(rng, s, cut=.5):
+    """An open channel: noise that comes and goes, crackling."""
+    x = hiss(s, 500, 4200, rng, -1) * np.clip(.45 + .35 * slow_noise(int(round(s * RATE)), 3, rng), .08, 1.3)
+    return x * cut + grains(s, 16 * s, rng, 1200, 4200, .0015) * .5
+
+
+@sound("tech_hum", loop=26.0, loud=-34, range_=14)
+def tech_hum(rng, i):
+    """A transformer that nobody has serviced for years: its load wanders, sometimes something in it lets go."""
+    s = 26.0
+    a = shape(engine(s, 50, rng, 9, .75, .02, 0, (400, 1600, .03)), low(700, 1))
+    b = shape(engine(s, 100.4, rng, 7, .9, .03, 0, (900, 2400, .05)), chain(high(90), low(1100, 1)))
+    x = a * (.55 + .2 * drift(s, 5, rng)) + b * (.4 + .3 * drift(s, 7, rng))
+
+    for at, h in ((4.3, 1.0), (4.9, 1.1), (15.7, .9), (22.1, 1.0)):
+        around(x, at, relay(rng, h) * .5)
+
+    around(x, 10.6, hiss(1.7, 700, 3800, rng, -2) * arch(axis(1.7), 1.7, .15, .8) * .22)
+    return x
+
+
+@sound("tech_light", loop=22.0, loud=-38, range_=10)
+def tech_light(rng, i):
+    """A picture of light: very thin, a breath with a few high tones in it that never stand still."""
+    s = 22.0
+    t = axis(s)
+    x = hiss(s, 1800, 5200, rng, -2, True) * (.10 + .05 * drift(s, 9, rng))
+
+    for f, level, k in ((311.1, .5, 4), (466.6, .35, 6), (623.4, .25, 9), (933.1, .16, 11), (1246.5, .07, 14)):
+        f = round(f * s) / s
+        x += np.sin(2 * np.pi * f * t + .8 * drift(s, 5, rng)) * level * (.45 + .45 * drift(s, k, rng)) * .45
+
+    for at in (6.2, 6.29, 17.4):
+        around(x, at, grains(.12, 9, rng, 2500, 6000, .002) * .25)
+
+    return x
+
+
+@sound("tech_mast", loop=24.0, loud=-33, range_=24)
+def tech_mast(rng, i):
+    """Wind in stays, rods and dishes: thin tones that come and go with the gusts, a loose thing that taps."""
+    s = 24.0
+    gust = np.clip(.45 + .5 * drift(s, 7, rng), .05, 1.2)
+    x = hiss(s, 260, 1500, rng, -4, True) * gust * .35
+
+    for f, width in ((388, 9), (521, 11), (702, 14), (1046, 22)):
+        x += hiss(s, f - width, f + width, rng, 0, True) * np.clip(gust - .35 + .4 * drift(s, 8, rng), 0, 1) ** 1.6 * .28
+
+    for at in (3.1, 3.42, 3.7, 12.9, 13.3, 19.6):
+        around(x, at, metal(.4, 820 * rng.uniform(.97, 1.03), rng, 14, 6, .09, .3) * rng.uniform(.05, .13))
+
+    return x
+
+
+@sound("tech_drives", loop=30.0, loud=-32, range_=64)
+def tech_drives(rng, i):
+    """Ships' drives somewhere over the docks and behind the roofs: one idles, one runs up and is throttled again."""
+    s = 30.0
+    t = axis(s)
+    x = shape(engine(s, 41, rng, 12, .8, .3, 0, (120, 900, .5)), low(420, 1)) * (.5 + .2 * drift(s, 4, rng))
+    up = np.clip(np.sin(np.pi * np.clip((t - 9) / 14, 0, 1)), 0, 1) ** 1.5
+    f = 118 * (1 + .22 * up)
+    second = sum(np.sin(2 * np.pi * k * turn(f) + k) * k ** -1.0 for k in range(1, 9))
+    x += shape(second * up, low(620, 1)) * .22 + hiss(s, 200, 1300, rng, -3, True) * up * .16
+    return hall_loop(x, "plaza", .5)
+
+
+@sound("tech_relay", .34, 3, range_=12)
+def tech_relay(rng, i):
+    x = np.zeros(int(.9 * RATE))
+
+    for at in ((.01,), (.01, .22), (.01, .13, .52))[i]:
+        put(x, at, relay(rng, (1.0, .9, 1.12)[i]), rng.uniform(.7, 1))
+
+    return hall(x, "metal", .12, .3)
+
+
+@sound("tech_servo", .3, 3, range_=20)
+def tech_servo(rng, i):
+    s = (1.3, .8, 1.9)[i]
+    x = np.zeros(int((s + .9) * RATE))
+    put(x, .02, relay(rng), .3)
+    put(x, .06, servo(rng, s, (120, 160, 95)[i], (430, 560, 340)[i]))
+
+    if i == 1:
+        put(x, s + .14, servo(rng, .45, 150, 500), .8)
+
+    put(x, s + .1, thump(.2, 150, rng, .2, .03, .5, (200, 2500)), .5)
+    return hall(x, "plaza", .16, .4)
+
+
+@sound("tech_code", .26, 5, range_=12)
+def tech_code(rng, i):
+    return hall(shape(coded(rng, (3, 5, 2, 7, 4)[i], (.09, .06, .14, .05, .075)[i], (620, 830, 520, 740, 990)[i]), chain(high(300), low(3400, 1))), "metal", .14, .35)
+
+
+@sound("tech_vent", .3, 2, range_=20)
+def tech_vent(rng, i):
+    """A valve lets off what is too much."""
+    s = (1.8, 1.2)[i]
+    t = axis(s)
+    x = hiss(s, 600, 6500, rng, -2) * arch(t, s, .06, .9) + hiss(s, 120, 500, rng, -2) * arch(t, s, .1, 1.2) * .4
+    put(x, 0, relay(rng, .8), .6)
+    return hall(x, "plaza", .2, .5)
+
+
+@sound("tech_holo", .34, range_=12)
+def tech_holo(rng, i):
+    """The picture falls into itself and another one stands up."""
+    s = 1.0
+    t = axis(s)
+    down = curve(t, [(0, 1250), (.3, 330), (.34, 300), (.75, 940), (1, 960)])
+    level = curve(t, [(0, .0), (.04, 1), (.28, .5), (.33, .1), (.5, .7), (.8, .4), (1, 0)])
+    x = (sine(down) + .5 * sine(down * 1.503) + .2 * sine(down * 2.01)) * level * .4 + hiss(s, 1500, 6500, rng, -2) * level * .25
+    put(x, .01, relay(rng, 1.2), .5)
+    return hall(x, "metal", .2, .5)
+
+
+@sound("tech_ring", .4, range_=16)
+def tech_ring(rng, i):
+    """A bell beside a door: a buzz in two notes, as such bells are when the salt has got into them."""
+    x = np.zeros(int(1.5 * RATE))
+
+    for at, f, long in ((.02, 466, .32), (.42, 370, .48)):
+        t = axis(long)
+        tone = np.sign(sine(f, len(t))) * .3 + sine(f, len(t)) + .4 * sine(f * 2.01, len(t))
+        put(x, at, tone * (.75 + .25 * np.sign(np.sin(2 * np.pi * 47 * t))) * edges(len(t), .004, .05))
+
+    return hall(shape(x, chain(high(250), low(2800, 1))), "room", .22, .5)
+
+
+@sound("tech_answer", .36, 3, range_=12)
+def tech_answer(rng, i):
+    """Somebody behind the door says something into a bad speaker."""
+    base = (128, 205, 165)[i]
+    words = babble(rng, base, (6, 8, 5)[i], 1.0, 1.05)
+    s = len(words) / RATE + .5
+    x = static(rng, s, .10)
+    put(x, 0, relay(rng), .7)
+    put(x, .16, saturate(words * .5, .5), 1.0)
+    put(x, s - .16, relay(rng, .9), .7)
+    return hall(shape(np.pad(x, (0, 4096)), chain(high(420), low(2700, 2))), "metal", .15, .3)
+
+
+@sound("tech_radio", .4, 3, range_=16)
+def tech_radio(rng, i):
+    """The harbour's own channel: somebody looks for it, somebody speaks, tones that say it is over."""
+    s = 5.4
+    t = axis(s)
+    x = static(rng, s, .22) * curve(t, [(0, .2), (.15, 1.5), (.8, 1.1), (1.0, .4), (4.5, .4), (4.7, 1.1), (5.4, 0)])
+    whistle_ = curve(t, [(0, 900), (.35, 2100), (.7, 640), (.95, 1000), (s, 1000)])
+    x += sine(whistle_) * curve(t, [(0, 0), (.1, .22), (.85, .16), (1.0, 0), (s, 0)])
+    at = 1.05
+
+    for syllables in ((7, 5), (5, 9), (8, 4))[i]:
+        words = saturate(babble(rng, (118, 190, 142)[i], syllables, 1.0, 1.15) * .5, .6)
+        put(x, at, words, .85)
+        at += len(words) / RATE + .22
+
+    put(x, min(at + .05, 4.2), coded(rng, 3, .08, 780), .35)
+    put(x, 0, relay(rng), .7)
+    return hall(shape(np.pad(x, (0, 4096)), chain(high(380), low(3000, 2)))[:len(t)] * edges(len(t), .003, .2), "metal", .10, .3)
+
+
+@sound("tech_vend", .5, range_=16)
+def tech_vend(rng, i):
+    """A coin, a motor that thinks about it, something falls into the tray."""
+    x = np.zeros(int(3.0 * RATE))
+    put(x, .02, metal(.5, 2600, rng, 10, 4, .12, .2), .35)
+    put(x, .16, metal(.3, 2100, rng, 10, 4, .08, .2), .25)
+    put(x, .4, relay(rng), .5)
+    put(x, .48, servo(rng, 1.15, 110, 330), .55)
+    put(x, 1.72, thump(.4, 120, rng, .3, .05, .7, (200, 3000)), .9)
+    put(x, 1.73, metal(.5, 640, rng, 26, 9, .10, .2), .5)
+    put(x, 1.93, metal(.4, 720, rng, 22, 9, .07, .2), .25)
+    return hall(x, "room", .16, .4)
+
+
+@sound("tech_tap", .4, range_=12)
+def tech_tap(rng, i):
+    """Water runs from a tank into a cup."""
+    s = 2.0
+    t = axis(s)
+    x = hiss(s, 700, 5200, rng, -2) * curve(t, [(0, 0), (.12, .8), (1.3, .7), (1.5, .12), (1.7, 0), (s, 0)]) * .35
+
+    for k in range(46):
+        # Bubbles, higher as the cup fills.
+        at = .12 + 1.25 * rng.random()
+        f = rng.uniform(420, 700) * (1 + .9 * (at / 1.4))
+        u = axis(.05)
+        put(x, at, np.sin(2 * np.pi * (f * u + 1800 * u ** 2)) * np.exp(-u / .011) * edges(len(u), .001, .01), rng.uniform(.15, .55))
+
+    for at, f in ((1.62, 900), (1.84, 1050)):
+        u = axis(.09)
+        put(x, at, np.sin(2 * np.pi * (f * u + 2600 * u ** 2)) * np.exp(-u / .018), .5)
+
+    put(x, .01, relay(rng, .7), .4)
+    return hall(x, "room", .16, .4)
+
+
 # --- The Force, stones, silence --------------------------------------------------------------------------------------------------------
 
 @sound("force_echo", .5, range_=20)

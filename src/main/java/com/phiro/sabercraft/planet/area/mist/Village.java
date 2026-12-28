@@ -209,7 +209,7 @@ public final class Village {
 		c.prop("planter", 563.6, 77, 431.4, 90, 1);
 		c.prop("barrel_open", 580.0, 76, 432.0, 0, 0);
 		c.prop("mist_fog_funnel", 575.0, 76, 432.0, 0, 0);
-		c.prop("sign_post", 551.6, 78, 398.6, 30, 0);
+		c.prop("sign_post", 551.6, 77.5, 399.35, 30, 0);
 
 		for (int i = 0; i < 5; i++) {
 			c.prop("barrel_open", 566.4 + i * 4, 76, 386.6, 0, 0);

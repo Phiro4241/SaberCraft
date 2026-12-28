@@ -61,11 +61,11 @@ public final class OsmaraModels {
 		}
 
 		if (OsmaraBlocks.anchor(state)) {
-			return new AnchorModel(model, material(baker, "sabercraft:interior/atlas"));
+			return new AnchorModel(model, sheets(baker));
 		}
 
 		if (state.is(Blocks.SNOW)) {
-			return new LayerModel(model, state.getValue(SnowLayerBlock.LAYERS) / 8.0F, baker, material(baker, "sabercraft:interior/atlas"));
+			return new LayerModel(model, state.getValue(SnowLayerBlock.LAYERS) / 8.0F, baker, sheets(baker));
 		}
 
 		OsmaraBlocks.Family family = OsmaraBlocks.familyOf(state.getBlock());
@@ -76,10 +76,15 @@ public final class OsmaraModels {
 		return baker.materials().get(new Material(net.minecraft.resources.Identifier.parse(sprite)), () -> "SaberCraft planet");
 	}
 
+	/** The sheets of the props' tiles: the great one, the one of the machines, the one whose pictures move ({@link com.phiro.sabercraft.client.interior.tiles.TechTiles}). */
+	private static Material.Baked[] sheets(ModelBaker baker) {
+		return new Material.Baked[] {material(baker, "sabercraft:interior/atlas"), material(baker, "sabercraft:interior/tech"), material(baker, "sabercraft:interior/live")};
+	}
+
 	/** The pictures of a cube: sides by variant, top and bottom, and the light on them (or null). */
-	private record Look(Material.Baked[] sides, Material.Baked @Nullable [] glow, Material.@Nullable Baked top) {
+	private record Look(String name, Material.Baked[] sides, Material.Baked @Nullable [] glow, Material.@Nullable Baked top) {
 		int variant(int x, int y, int z) {
-			return this.sides.length == 1 ? 0 : (int) (Noise.hash(x, y, z, 5) * this.sides.length);
+			return OsmaraBlocks.picture(this.name, this.sides.length, x, y, z);
 		}
 	}
 
@@ -97,7 +102,7 @@ public final class OsmaraModels {
 			}
 		}
 
-		return new Look(sides, glow, cube.top() ? material(baker, base + "_top") : null);
+		return new Look(cube.name(), sides, glow, cube.top() ? material(baker, base + "_top") : null);
 	}
 
 	/** Whether the planet is what is being drawn. */
@@ -162,16 +167,31 @@ public final class OsmaraModels {
 		}
 	}
 
+	/** The pictures of one of a family's textures, chosen by the place. */
+	private record Pictures(String name, Material.Baked[] all) {
+		Material.Baked at(BlockPos pos, BlockState state) {
+			return this.all[this.all.length == 1 ? 0 : OsmaraBlocks.picture(this.name, this.all.length, state, Osmara.mapX(pos.getX()), pos.getY(), Osmara.mapZ(pos.getZ()))];
+		}
+	}
+
 	/** Stairs, slabs, doors, fences: the vanilla shapes with other pictures. */
 	private static final class FamilyModel extends WrapperBlockStateModel {
-		private final Map<TextureAtlasSprite, Material.Baked> swap = new IdentityHashMap<>();
+		private final Map<TextureAtlasSprite, Pictures> swap = new IdentityHashMap<>();
 		private final OsmaraBlocks.Family family;
-		private final Map<String, Material.Baked> pictures = new HashMap<>();
+		private final Map<String, Pictures> pictures = new HashMap<>();
 
 		FamilyModel(BlockStateModel model, OsmaraBlocks.Family family, ModelBaker baker) {
 			super(model);
 			this.family = family;
-			family.textures.forEach((vanilla, own) -> this.pictures.put(vanilla, material(baker, SaberCraft.MOD_ID + ":block/osmara/" + own)));
+			family.textures.forEach((vanilla, own) -> {
+				Material.Baked[] all = new Material.Baked[OsmaraBlocks.pictures(own)];
+
+				for (int v = 0; v < all.length; v++) {
+					all[v] = material(baker, SaberCraft.MOD_ID + ":block/osmara/" + own + (all.length > 1 ? "_" + (v + 1) : ""));
+				}
+
+				this.pictures.put(vanilla, new Pictures(own, all));
+			});
 			List<BlockStateModelPart> parts = new ArrayList<>();
 
 			for (int i = 0; i < 8; i++) {
@@ -191,7 +211,7 @@ public final class OsmaraModels {
 			for (BakedQuad quad : quads) {
 				TextureAtlasSprite sprite = quad.materialInfo().sprite();
 				String path = sprite.contents().name().getPath();
-				Material.Baked own = this.pictures.get(path.startsWith("block/") ? path.substring(6) : path);
+				Pictures own = this.pictures.get(path.startsWith("block/") ? path.substring(6) : path);
 
 				if (own != null) {
 					this.swap.put(sprite, own);
@@ -210,24 +230,24 @@ public final class OsmaraModels {
 			this.wrapped.collectParts(random, parts);
 
 			for (BlockStateModelPart part : parts) {
-				this.emit(emitter, part.getQuads(null), null);
+				this.emit(emitter, part.getQuads(null), null, pos, state);
 
 				for (Direction side : Direction.values()) {
 					if (!cull.test(side)) {
-						this.emit(emitter, part.getQuads(side), side);
+						this.emit(emitter, part.getQuads(side), side, pos, state);
 					}
 				}
 			}
 		}
 
-		private void emit(QuadEmitter emitter, List<BakedQuad> quads, @Nullable Direction cull) {
+		private void emit(QuadEmitter emitter, List<BakedQuad> quads, @Nullable Direction cull, BlockPos pos, BlockState state) {
 			for (BakedQuad quad : quads) {
 				emitter.fromBakedQuad(quad).cullFace(cull);
 				TextureAtlasSprite from = quad.materialInfo().sprite();
-				Material.Baked own = this.swap.get(from);
+				Pictures own = this.swap.get(from);
 
 				if (own != null) {
-					TextureAtlasSprite to = own.sprite();
+					TextureAtlasSprite to = own.at(pos, state).sprite();
 					float du = from.getU1() - from.getU0();
 					float dv = from.getV1() - from.getV0();
 
@@ -251,7 +271,7 @@ public final class OsmaraModels {
 
 		@Override
 		public Material.Baked particleMaterial() {
-			return here() && !this.swap.isEmpty() ? this.swap.values().iterator().next() : super.particleMaterial();
+			return here() && !this.swap.isEmpty() ? this.swap.values().iterator().next().all[0] : super.particleMaterial();
 		}
 	}
 
@@ -259,12 +279,12 @@ public final class OsmaraModels {
 	private static final class LayerModel extends WrapperBlockStateModel {
 		private final float height;
 		private final Look[] looks;
-		private final Material.Baked atlas;
+		private final Material.Baked[] sheets;
 
-		LayerModel(BlockStateModel model, float height, ModelBaker baker, Material.Baked atlas) {
+		LayerModel(BlockStateModel model, float height, ModelBaker baker, Material.Baked[] sheets) {
 			super(model);
 			this.height = height;
-			this.atlas = atlas;
+			this.sheets = sheets;
 			this.looks = new Look[OsmaraBlocks.cubes().size()];
 
 			for (OsmaraBlocks.Cube cube : OsmaraBlocks.cubes()) {
@@ -279,7 +299,7 @@ public final class OsmaraModels {
 				return;
 			}
 
-			props(emitter, level, pos, this.atlas);
+			props(emitter, level, pos, this.sheets);
 			BlockPos under = pos.below();
 			OsmaraBlocks.Cube cube = OsmaraBlocks.cubeOf(level.getBlockState(under));
 
@@ -322,11 +342,11 @@ public final class OsmaraModels {
 	}
 
 	private static final class AnchorModel extends WrapperBlockStateModel {
-		private final Material.Baked atlas;
+		private final Material.Baked[] sheets;
 
-		AnchorModel(BlockStateModel model, Material.Baked atlas) {
+		AnchorModel(BlockStateModel model, Material.Baked[] sheets) {
 			super(model);
-			this.atlas = atlas;
+			this.sheets = sheets;
 		}
 
 		@Override
@@ -336,7 +356,7 @@ public final class OsmaraModels {
 				return;
 			}
 
-			props(emitter, level, pos, this.atlas);
+			props(emitter, level, pos, this.sheets);
 		}
 
 		@Override
@@ -352,14 +372,16 @@ public final class OsmaraModels {
 
 	// --- Props -------------------------------------------------------------------------------------
 
-	private static void props(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, Material.Baked atlas) {
+	private static void props(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, Material.Baked[] sheets) {
 		int mx = Osmara.mapX(pos.getX());
 		int mz = Osmara.mapZ(pos.getZ());
 
+		TextureAtlasSprite[] sprites = {sheets[0].sprite(), sheets[1].sprite(), sheets[2].sprite()};
+
 		for (OsmaraMap.Prop prop : OsmaraMap.get().props(mx, pos.getY(), mz)) {
 			if (prop.overlay() == null || OsmaraClient.shown(prop.overlay())) {
-				PropModels.draw(new MeshBuilder(new PropSink(emitter, level, pos, atlas.sprite(), (float) (prop.x() - mx), (float) (prop.y() - pos.getY()),
-						(float) (prop.z() - mz), prop.yaw())), prop);
+				PropModels.draw(new MeshBuilder(new PropSink(emitter, level, pos, sprites, (float) (prop.x() - mx), (float) (prop.y() - pos.getY()),
+						(float) (prop.z() - mz), prop.yaw())).sheets(), prop);
 			}
 		}
 	}
@@ -369,7 +391,7 @@ public final class OsmaraModels {
 		private final QuadEmitter emitter;
 		private final BlockAndTintGetter level;
 		private final BlockPos pos;
-		private final TextureAtlasSprite sprite;
+		private final TextureAtlasSprite[] sprites;
 		private final float x;
 		private final float y;
 		private final float z;
@@ -378,11 +400,11 @@ public final class OsmaraModels {
 		private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 		private final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap lights = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
 
-		PropSink(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, TextureAtlasSprite sprite, float x, float y, float z, float yaw) {
+		PropSink(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, TextureAtlasSprite[] sprites, float x, float y, float z, float yaw) {
 			this.emitter = emitter;
 			this.level = level;
 			this.pos = pos;
-			this.sprite = sprite;
+			this.sprites = sprites;
 			this.x = x;
 			this.y = y;
 			this.z = z;
@@ -414,6 +436,9 @@ public final class OsmaraModels {
 			boolean clear = layer != MeshBuilder.Layer.SOLID;
 			float tx = nx * this.cos - nz * this.sin;
 			float tz = nx * this.sin + nz * this.cos;
+			// (Which sheet it is stands before the point, see MeshBuilder#atlasU.)
+			int sheet = Math.min(2, (int) (p[3] * 0.5F));
+			TextureAtlasSprite sprite = this.sprites[sheet];
 			float shade = bright ? 1.0F : tx * tx * 0.6F + ny * ny * (ny > 0 ? 1.0F : 0.5F) + tz * tz * 0.8F;
 
 			for (int i = 0; i < 4; i++) {
@@ -423,7 +448,7 @@ public final class OsmaraModels {
 				float wy = this.y + p[i * 5 + 1];
 				float wz = this.z + px * this.sin + pz * this.cos;
 				this.emitter.pos(i, wx, wy, wz);
-				this.emitter.uv(i, this.sprite.getU(p[i * 5 + 3]), this.sprite.getV(p[i * 5 + 4]));
+				this.emitter.uv(i, sprite.getU(p[i * 5 + 3] - sheet * 2), sprite.getV(p[i * 5 + 4]));
 				int c = colours[i];
 				// Darker close to the ground, where little light gets.
 				float low = bright ? 1.0F : shade * (0.80F + 0.20F * Math.min(1.0F, Math.max(0.0F, p[i * 5 + 1]) * 2.2F));
@@ -432,7 +457,7 @@ public final class OsmaraModels {
 			}
 
 			this.emitter.cullFace(null).diffuseShade(false).ambientOcclusion(TriState.FALSE).emissive(bright)
-					.chunkLayer(clear ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT).animated(false).tintIndex(-1);
+					.chunkLayer(clear ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT).animated(sheet == 2).tintIndex(-1);
 			this.emitter.emit();
 		}
 	}

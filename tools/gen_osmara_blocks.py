@@ -662,31 +662,66 @@ def _(v):
     return blend(img, (138, 90, 62), np.clip((fbm(488 + v, 4, 3) - 0.62) * 5, 0, 0.6))
 
 
-def plaster(rgb, seed, bare, amount):
+def composite(seed):
+    """What the walls are cast from: grey-brown shelf cement with shell in it, a net of thin steel showing here and there."""
+    img = stone((148, 134, 116), seed, 0.16, 0.12, 6)
+    f = np.ones((N, N))
+    f[3::7, :] *= 0.80
+    f[:, 2::7] *= 0.84
+    mul(img, f)
+    return blend(img, (214, 204, 182), (px(seed + 9) > 0.965) * 0.7)
+
+
+def plaster(rgb, seed, kind):
+    """Smooth coating sprayed on in fields, with a groove between two of them: whole (0), chipped (1), chipped and mended with a plate (2)."""
     img = flat(rgb)
-    mul(img, 1.0 + (fbm(seed, 3, 4) - 0.5) * 0.2 + (px(seed + 1) - 0.5) * 0.05)
-    hole = fbm(seed + 2, 4, 3) + (px(seed + 3) - 0.5) * 0.05
-    under = bricks(bare, seed + 4, 8, 4, tuple(int(c * 0.65) for c in bare), 1, 0.16)
-    m = hole > 1.0 - amount
-    img[m] = under[m]
-    rim = m & ~np.roll(m, 1, 0)
-    mul(img, np.where(rim, 0.62, 1.0))
-    return cracks(img, seed + 6, 3, tuple(int(c * 0.6) for c in rgb), 0.35, 0.7)
+    mul(img, 1.0 + (fbm(seed, 3, 4) - 0.5) * 0.15 + (px(seed + 1) - 0.5) * 0.045)
+    f = np.ones((N, N))
+    # The groove goes on from cell to cell; what the wind carries has run down from it.
+    f[30, :] *= 0.70
+    f[31, :] *= 0.86
+    f[0, :] *= 1.09
+    streak = np.repeat(noise(seed + 7, 16)[:1, :], N, 0) * np.linspace(1.0, 0.0, N)[:, None]
+    f *= 1.0 - np.clip(streak - 0.45, 0, 1) * 0.34
+    mul(img, f)
+    if kind:
+        hole = fbm(seed + 2, 4, 3) + (px(seed + 3) - 0.5) * 0.05
+        under = composite(seed + 4)
+        m = hole > (0.68 if kind == 1 else 0.72)
+        img[m] = under[m]
+        mul(img, np.where(m & ~np.roll(m, 1, 0), 0.62, 1.0))
+        mul(img, np.where(~m & np.roll(m, 1, 0), 1.12, 1.0))
+    if kind == 2:
+        x0, y0, x1, y1 = 5, 9, 22, 22
+        plate = plates((168, 166, 158), seed + 31, 32, 0.16, rivets=False)
+        img[y0:y1, x0:x1] = plate[y0:y1, x0:x1]
+        g = np.ones((N, N))
+        g[y0, x0:x1] = 1.22
+        g[y0:y1, x0] = 1.12
+        g[y1 - 1, x0:x1] = 0.62
+        g[y0:y1, x1 - 1] = 0.72
+        g[y1, x0 + 1:x1 + 1] = 0.72
+        for y in (y0 + 2, y1 - 4):
+            for x in (x0 + 2, x0 + 8, x1 - 4):
+                g[y, x] = 1.3
+                g[y + 1, x] = 0.6
+        mul(img, g)
+    return img
 
 
 @tex("plaster_sand", 3)
 def _(v):
-    return plaster((214, 194, 158), 500 + v * 10, (164, 130, 100), [0.0, 0.33, 0.42][v])
+    return plaster((216, 197, 163), 500 + v * 10, v)
 
 
 @tex("plaster_blue", 3)
 def _(v):
-    return plaster((133, 160, 164), 530 + v * 10, (160, 132, 106), [0.0, 0.33, 0.42][v])
+    return plaster((133, 160, 164), 530 + v * 10, v)
 
 
 @tex("plaster_rose", 2)
 def _(v):
-    return plaster((201, 150, 130), 560 + v * 10, (158, 128, 104), [0.0, 0.36][v])
+    return plaster((201, 150, 130), 560 + v * 10, v)
 
 
 @tex("tiles_sea", 2)
@@ -1055,10 +1090,51 @@ def _(v):
 
 # --- Families --------------------------------------------------------------------------------------
 
-@tex("masonry")
+def slabs(rgb, seed, cuts, groove=0.52, open_below=False, open_right=False):
+    """Walls cast in forms: great slabs with a groove round each and the holes of the ties. cuts: x0, y0, x1, y1 of each and its holes."""
+    img = stone(rgb, seed, 0.12, 0.07, 3)
+    r = rng(seed + 40)
+    f = np.ones((N, N))
+    for x0, y0, x1, y1, ties in cuts:
+        f[y0:y1, x0:x1] *= 1.0 + (r.random() - 0.5) * 0.09
+        f[y0, x0:x1 - 1] *= 1.16
+        f[y0:y1 - 1, x0] *= 1.10
+        f[y1 - 2, x0:x1 - 1] *= 0.86
+        f[y1 - 1, x0:x1] = groove
+        f[y0:y1, x1 - 1] = groove
+        for tx, ty in ties:
+            f[ty:ty + 2, tx:tx + 2] *= 0.58
+            f[ty + 2, tx:tx + 2] *= 1.16
+    # (Where no groove is they grow together with the next cell's: no wall is a chessboard.)
+    if open_below:
+        f[30:32, 1:31] = f[29:30, 1:31]
+    if open_right:
+        f[1:30, 31] = f[1:30, 30]
+    mul(img, f)
+    return img
+
+
+@tex("masonry", 4)
 def _(v):
-    img = bricks((198, 178, 146), 900, 16, 8, (134, 114, 90), 1, 0.16)
-    return blend(img, (226, 218, 200), np.clip((fbm(905, 5, 3) - 0.64) * 5, 0, 0.5))
+    """Shelfstone ground and cast again. The fourth: a slab with a small shaft in it, its lid screwed on."""
+    if v == 0:
+        img = slabs((201, 183, 152), 900, [(0, 0, 32, 32, [(5, 6), (25, 6)])])
+    elif v == 1:
+        img = slabs((198, 180, 148), 901, [(0, 0, 32, 20, [(5, 5)]), (0, 20, 32, 32, [])], open_right=True)
+    elif v == 2:
+        img = slabs((203, 186, 156), 902, [(0, 0, 32, 32, [(5, 24)])], open_below=True)
+    else:
+        img = slabs((201, 183, 152), 903, [(0, 0, 32, 32, [])])
+        lid = plates((150, 148, 140), 9031, 32, 0.2, rivets=False)
+        img[9:23, 8:24] = lid[9:23, 8:24]
+        f = np.ones((N, N))
+        f[8, 7:25] = f[8:24, 7] = 0.6
+        f[23, 7:25] = f[8:24, 24] = 1.2
+        for y in range(12, 21, 2):
+            f[y, 11:21] = 0.5
+            f[y + 1, 11:21] = 1.14
+        mul(img, f)
+    return blend(img, (226, 218, 200), np.clip((fbm(905 + v, 5, 3) - 0.64) * 5, 0, 0.45))
 
 
 @tex("masonry_smooth")
@@ -1066,14 +1142,19 @@ def _(v):
     return edged(stone((206, 187, 155), 910, 0.1, 0.05), 1.08, 0.78)
 
 
+def dark_slabs():
+    """The quay's own dark stone in long blocks, a hand high."""
+    return slabs((94, 96, 101), 920, [(0, 0, 32, 16, [(6, 6)]), (0, 16, 16, 32, []), (16, 16, 32, 32, [(24, 22)])], 0.46)
+
+
 @tex("quay_bricks")
 def _(v):
-    return bricks((92, 94, 98), 920, 16, 8, (52, 54, 58), 1, 0.2)
+    return dark_slabs()
 
 
 @tex("quay_bricks_cracked")
 def _(v):
-    return cracks(bricks((92, 94, 98), 920, 16, 8, (52, 54, 58), 1, 0.2), 925, 4, (34, 36, 40), 0.9, 1.2)
+    return cracks(dark_slabs(), 925, 4, (34, 36, 40), 0.9, 1.2)
 
 
 @tex("quay_bricks_carved")
@@ -1085,19 +1166,32 @@ def _(v):
 
 
 def roof(rgb, seed):
+    """Shells of enamelled sheet: raised seams running down the slope, the lap of one sheet over the next, screws, bare metal where they are worn."""
     img = flat(rgb)
+    mul(img, 1.0 + (fbm(seed, 4, 3) - 0.5) * 0.2 + (px(seed + 1) - 0.5) * 0.06)
     r = rng(seed)
     f = np.ones((N, N))
-    for row in range(4):
-        for col in range(4):
-            tone = 1.0 + (r.random() - 0.5) * 0.34
-            for x in range(8):
-                xx = (col * 8 + x + (4 if row % 2 else 0)) % N
-                drop = int(abs(x - 3.5) > 2.6)
-                for y in range(8):
-                    f[row * 8 + y, xx] = tone * (1.18 - y * 0.035) * (0.55 if y == 7 - drop else 1.0) * (0.72 if x == 7 else 1.0)
-    mul(img, f * (1.0 + (px(seed + 1) - 0.5) * 0.08))
-    return blend(img, (186, 182, 150), np.clip((fbm(seed + 2, 5, 3) - 0.66) * 5, 0, 0.45))
+    for col in range(2):
+        x = col * 16
+        for row in range(2):
+            f[row * 16:(row + 1) * 16, x:x + 16] *= 1.0 + (r.random() - 0.5) * 0.16
+        # The seam: lit on one side, its shadow on the other.
+        f[:, x] *= 1.26
+        f[:, x + 1] *= 1.10
+        f[:, x + 2] *= 0.60
+        # A shallow bead pressed into the sheet.
+        f[:, x + 8] *= 1.09
+        f[:, x + 9] *= 0.88
+    for y in (15, 31):
+        f[y, :] *= 0.56
+        f[(y + 1) % N, :] *= 1.18
+        for x in (5, 12, 21, 28):
+            f[(y - 2) % N, x] *= 1.3
+            f[(y - 1) % N, x] *= 0.74
+    mul(img, f)
+    worn = fbm(seed + 2, 6, 3) + (px(seed + 4) - 0.5) * 0.12
+    blend(img, (150, 146, 138), np.clip((worn - 0.70) * 12, 0, 0.85))
+    return blend(img, (196, 190, 168), np.clip((fbm(seed + 3, 4, 3) - 0.64) * 4, 0, 0.35))
 
 
 @tex("roof_sea")
@@ -1119,25 +1213,89 @@ def log(rgb, seed):
     return mul(img, 0.66 + rows * 0.66 + (px(seed + 2) - 0.5) * 0.1)
 
 
+DOORS = {"driftwood": (196, 184, 158), "boatwood": (92, 122, 120)}
+
+
 def door(rgb, seed, upper):
-    img = planks(rgb, seed, 4, True)
+    """Half a hatch: an enamelled leaf in a steel rim, a pressed field, a slit of glass, a bar to pull."""
+    img = plates(rgb, seed, 32, 0.12, rivets=False, chips=0.30, chip_rgb=(126, 124, 118))
     f = np.ones((N, N))
-    f[:, :2] = f[:, -2:] = 0.7
-    f[(0 if upper else N - 2):(2 if upper else N), :] = 0.7
-    for y in (8, 22):
-        f[y:y + 3, 2:-2] = 0.78
-        f[y, 2:-2] = 1.12
-    mul(img, f)
+    rim = (112, 116, 120)
+    for w in ((slice(None), slice(0, 3)), (slice(None), slice(29, 32)), (slice(0, 3) if upper else slice(29, 32), slice(None))):
+        img[w] = stone(rim, seed + 3, 0.1, 0.06)[w]
+    f[:, 3] = 0.6
+    f[:, 28] = 0.7
+    f[:, 0] = 1.2
     if upper:
-        blend(img, (70, 58, 44), disc(16, 15, 6.4, 0.6))
-        blend(img, (196, 214, 206), disc(16, 15, 5.0, 0.6))
-        f = np.ones((N, N))
-        f[15, 10:22] = 0.4
-        f[9:21, 16] = 0.4
-        mul(img, f)
+        f[3, 3:29] = 0.6
+        f[0, :] = 1.2
+        # Cut corners.
+        for k in range(5):
+            img[3 + k, 3:8 - k] = stone(rim, seed + 3, 0.1, 0.06)[3 + k, 3:8 - k]
+            img[3 + k, 24 + k:29] = stone(rim, seed + 3, 0.1, 0.06)[3 + k, 24 + k:29]
+            f[3 + k, 8 - k] = 0.62
+            f[3 + k, 23 + k] = 0.62
+        # The slit one looks through.
+        img[11:17, 8:24] = stone((54, 60, 64), seed + 5, 0.08, 0.05)[11:17, 8:24]
+        img[12:16, 9:23, :3] = np.array((170, 206, 198)) / 255.0
+        f[12, 9:23] = 0.7
+        f[13:16, 9:12] = 1.12
+        f[17, 8:24] = 1.2
+        f[24, 6:26] = 0.66
+        f[25, 6:26] = 1.16
     else:
-        blend(img, (190, 158, 96), disc(26, 4, 1.8, 0.6))
-    return img
+        f[28, 3:29] = 0.6
+        for y in (8, 20):
+            f[y, 6:26] = 0.66
+            f[y + 1, 6:26] = 1.16
+        f[8:21, 6] = 0.7
+        f[8:21, 25] = 1.14
+        # The bar.
+        img[2:14, 24:26] = stone((168, 168, 162), seed + 6, 0.06, 0.05)[2:14, 24:26]
+        f[2:14, 26] = 0.55
+        # Warning stripes along the foot, nearly trodden off.
+        yy, xx = np.mgrid[0:N, 0:N]
+        stripe = (yy >= 24) & (yy < 28) & (xx > 3) & (xx < 28) & (px(seed + 7) > 0.22)
+        blend(img, (196, 158, 62), (stripe & ((xx + yy) // 4 % 2 == 0)) * 0.8)
+        blend(img, (50, 48, 46), (stripe & ((xx + yy) // 4 % 2 == 1)) * 0.7)
+    return mul(img, f)
+
+
+def louvre(rgb, seed):
+    """A shutter of pressed sheet: slats in a frame, two hinges."""
+    img = plates(rgb, seed, 32, 0.10, rivets=False)
+    f = np.ones((N, N))
+    for y in range(4, 28, 4):
+        f[y, 4:28] = 1.24
+        f[y + 1, 4:28] = 1.05
+        f[y + 2, 4:28] = 0.84
+        f[y + 3, 4:28] = 0.50
+    f[:, 3] = f[3, :] = 0.62
+    f[:, 28] = f[28, :] = 1.12
+    f[0, :] = f[:, 0] = 1.18
+    f[31, :] = f[:, 31] = 0.68
+    return mul(img, f)
+
+
+def ribs(rgb, seed):
+    """A pillar pressed from sheet: four ribs running up it, a joint, screws."""
+    img = stone(rgb, seed, 0.09, 0.05, 3)
+    f = np.ones((N, N))
+    for x in range(0, N, 8):
+        f[:, x] = 0.60
+        f[:, x + 1] = 1.16
+        f[:, x + 2:x + 5] = 1.05
+        f[:, x + 5] = 0.96
+        f[:, x + 6] = 0.86
+        f[:, x + 7] = 0.72
+    f[31, :] *= 0.62
+    f[0, :] *= 1.16
+    for x in (4, 20):
+        f[3, x] *= 1.3
+        f[4, x] *= 0.6
+    mul(img, f)
+    m = fbm(seed + 5, 5, 3) + (px(seed + 6) - 0.5) * 0.16
+    return blend(img, (138, 92, 62), np.clip((m - 0.70) * 9, 0, 0.7))
 
 
 for wood, colour in WOOD.items():
@@ -1155,7 +1313,7 @@ for wood, colour in WOOD.items():
 
         @tex(wood + "_beam")
         def _(v):
-            return log(tuple(min(255, int(c * 1.12)) for c in rgb), s + 8)
+            return ribs((178, 170, 154) if wood == "driftwood" else (96, 108, 106), s + 8)
 
         @tex(wood + "_log_top")
         def _(v):
@@ -1167,14 +1325,16 @@ for wood, colour in WOOD.items():
 
         @tex(wood + "_door_top")
         def _(v):
-            return door(rgb, s + 11, True)
+            return door(DOORS[wood], s + 11, True)
 
         @tex(wood + "_door_bottom")
         def _(v):
-            return door(rgb, s + 12, False)
+            return door(DOORS[wood], s + 12, False)
 
         @tex(wood + "_trapdoor")
         def _(v):
+            if wood == "boatwood":
+                return louvre((88, 116, 114), s + 13)
             img = planks(rgb, s + 13, 4)
             f = np.ones((N, N))
             f[:3, :] = f[-3:, :] = f[:, :3] = f[:, -3:] = 0.74
@@ -1353,7 +1513,9 @@ def main():
     os.makedirs(os.path.dirname(ATLAS), exist_ok=True)
     with open(ATLAS, "w") as f:
         json.dump({"sources": [{"type": "minecraft:directory", "prefix": "block/osmara/", "source": "block/osmara"},
-                               {"type": "minecraft:single", "resource": "sabercraft:interior/atlas"}]}, f, indent=2)
+                               {"type": "minecraft:single", "resource": "sabercraft:interior/atlas"},
+                               {"type": "minecraft:single", "resource": "sabercraft:interior/tech"},
+                               {"type": "minecraft:single", "resource": "sabercraft:interior/live"}]}, f, indent=2)
         f.write("\n")
     size = sum(os.path.getsize(os.path.join(OUT, w + ".png")) for w in written)
     print(len(written), "textures,", size, "bytes")

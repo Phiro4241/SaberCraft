@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.planet.prop;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HomeTiles;
+import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 
 /** Phase 34: furniture: tables, chairs, beds, cupboards and shelves with what people keep in them. */
@@ -144,24 +145,25 @@ final class HomeModels {
 		}
 	}
 
-	/** For many, 2.6 long along x, top at 0.76, on two trestles. */
+	/** For many, 2.6 long along x, top at 0.76: a pressed top in three lengths on two graphite stands. */
 	private static void tableLong(Kit k) {
-		int c = wood(k, 1);
-		k.mat(CommonTiles.BOARD_BROWN, Kit.shade(c, 0.85));
+		int c = Tech.ENAMELS[new int[] {0, 5, 1, 3}[k.kind(4)]];
+		k.mat(TechTiles.GRAPHITE);
 
 		for (int s = -1; s <= 1; s += 2) {
-			double x = s * 1.0;
-			k.bev(x - 0.05, 0, -0.36, x + 0.05, 0.09, 0.36, 0.015).bev(x - 0.05, 0.62, -0.38, x + 0.05, 0.7, 0.38, 0.01, Kit.ALL);
-			k.beam(x, 0.07, -0.24, x, 0.64, 0.2, 0.08, 0.1).beam(x, 0.07, 0.24, x, 0.64, -0.2, 0.08, 0.1);
+			double x = s * 0.95;
+			k.bev(x - 0.06, 0, -0.38, x + 0.06, 0.06, 0.38, 0.015).box(x - 0.045, 0.06, -0.12, x + 0.045, 0.62, 0.12, Kit.SIDES).bev(x - 0.06, 0.6, -0.42, x + 0.06, 0.69, 0.42, 0.02, Kit.ALL);
 		}
 
-		k.box(-1.0, 0.32, -0.03, 1.0, 0.4, 0.03);
-		k.mat(HomeTiles.TABLE_TOP, c);
+		k.mat(CommonTiles.STEEL).box(-0.92, 0.3, -0.03, 0.92, 0.36, 0.03, Kit.ALL & ~(Kit.EAST | Kit.WEST));
 
 		for (int i = 0; i < 3; i++) {
-			double z = -0.47 + i * 0.315;
-			k.mat(HomeTiles.TABLE_TOP, Kit.shade(c, 0.94 + 0.1 * k.r(i + 5))).box(-1.3 + 0.02 * k.r(i), 0.7, z, 1.3 - 0.02 * k.r(i + 3), 0.76, z + 0.305);
+			double x = -1.3 + i * 0.87;
+			k.mat(TechTiles.ENAMEL, Kit.shade(c, 0.95 + 0.07 * k.r(i + 5))).bev(x, 0.69, -0.47, x + 0.86, 0.76, 0.47, 0.018, Kit.ALL);
 		}
+
+		// Worn where the arms lie; a hatch for cables at one end.
+		k.mat(TechTiles.HATCH, c).onTop(1.02, -0.16, 1.24, 0.06, 0.762, 0, 0, 1, 1);
 	}
 
 	/** Low, before a settle: 0.42 high; 1: a ship's hatch with an iron ring, 2: a crate's lid on blocks. */

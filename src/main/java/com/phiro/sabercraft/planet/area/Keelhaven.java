@@ -2,6 +2,7 @@ package com.phiro.sabercraft.planet.area;
 
 import com.phiro.sabercraft.planet.Area;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.area.tech.TownTech;
 import com.phiro.sabercraft.planet.area.town.DockSide;
 import com.phiro.sabercraft.planet.area.town.TownSide;
 
@@ -36,5 +37,6 @@ public final class Keelhaven implements Area {
 	public void build(Canvas c) {
 		TownSide.build(c);
 		DockSide.build(c);
+		TownTech.build(c);
 	}
 }
