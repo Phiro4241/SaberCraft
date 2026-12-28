@@ -44,9 +44,9 @@ public final class Cove7 {
 	/** Everyone who is there. under: Juna still lies below the cloth. */
 	public static void enter(VoyageSession s, boolean cloth) {
 		ship(s, cloth ? CLOTH | DARK : DARK);
-		Actor juna = s.cast("juna", cloth ? Where.map(83.4, 77.0, 459.2, 200.0F) : Where.map(82.4, 77.0, 458.0, -90.0F));
+		Actor juna = s.cast("juna", cloth ? Where.map(83.45, 77.0, 459.08, 200.0F) : Where.map(82.4, 77.0, 458.0, -90.0F));
 		juna.pose(cloth ? Actor.Pose.LIE : Actor.Pose.STAND).act(cloth ? "repair" : "").hold("");
-		s.cast("kesh", Where.map(81.2, 77.0, 450.6, -60.0F)).pose(Actor.Pose.STAND).act("crossed").hold("");
+		s.cast("kesh", Where.map(80.4, 77.0, 450.7, -60.0F)).pose(Actor.Pose.STAND).act("crossed").hold("");
 		s.cast("rorrak", cloth ? Where.map(92.8, 77.0, 459.6, 100.0F) : Where.map(91.6, 77.0, 453.0, 90.0F)).pose(Actor.Pose.STAND).act("").hold("");
 
 		if (cloth) {

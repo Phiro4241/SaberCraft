@@ -22,7 +22,7 @@ public final class Home {
 	/** Round the outside, off the road: x, z. */
 	private static final double[][] WAY = {{304.0, 118.0}, {262.0, 96.0}, {238.0, 128.0}, {258.0, 176.0}, {294.0, 190.0}, {320.0, 186.0}};
 	/** The edge over the basin, looking out: the fort on its cliff to the left, the fog below. */
-	private static final double[] EDGE = {339.6, 181.5, -108.0};
+	private static final double[] EDGE = {339.67, 181.48, -108.0};
 	/** What Elin says on the way (after so many legs). */
 	private static final List<String> SAYS = List.of("m4.ride.fort", "m4.ride.1", "m4.ride.2", "m4.ride.3", "m4.ride.4");
 

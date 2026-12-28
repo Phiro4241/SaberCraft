@@ -266,6 +266,14 @@ public final class Actor {
 		}
 	}
 
+	/** On the way already, but from farther off: first along these points. */
+	void comesBy(List<Vec3> points) {
+		List<Vec3> rest = List.copyOf(this.way);
+		this.way.clear();
+		this.way.addAll(points);
+		this.way.addAll(rest);
+	}
+
 	public void stop() {
 		this.way.clear();
 		this.track = null;

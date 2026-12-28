@@ -93,16 +93,16 @@ final class Seat {
 	}
 
 	static void stage(VoyageSession s, boolean after) {
-		s.cast("dax", ramp(317.0, 228.55, 90.0F)).act(after ? "" : "count");
+		s.cast("dax", ramp(317.0, 228.55, 90.0F)).act(after ? "" : "count").close("falcon");
 		s.cast("rorrak", Where.map(313.4, 80.0, 226.7, -20.0F));
-		s.cast("merrit", ramp(319.9, 229.55, 90.0F)).hold("lantern");
+		s.cast("merrit", ramp(319.9, 229.55, 90.0F)).hold("lantern").close("falcon");
 		s.cast("kestrel", Where.map(309.6, 80.0, 226.4, -80.0F));
 		s.cast("elin", after ? Where.map(313.7, 80.0, 230.6, 120.0F) : Where.map(314.4, 80.0, 231.4, -150.0F)).act(after ? "" : "count");
 		s.cast("wenna", after ? Where.map(313.2, 80.0, 231.4, 110.0F) : Where.map(312.0, 80.0, 232.6, -120.0F)).act(after ? "handhold" : "listen");
 		s.cast("r2v7", Where.map(315.6, 80.0, 233.0, 60.0F));
-		s.cast("pip", ramp(318.7, 229.6, 85.0F));
-		Town.thing(s, "m8.full.0", "child:3", ramp(319.2, 228.6, 90.0F));
-		Town.thing(s, "m8.full.1", "child:11", ramp(320.4, 228.9, 90.0F));
+		s.cast("pip", ramp(318.7, 229.6, 85.0F)).close("falcon");
+		Town.thing(s, "m8.full.0", "child:3", ramp(319.2, 228.6, 90.0F)).close("falcon");
+		Town.thing(s, "m8.full.1", "child:11", ramp(320.4, 228.9, 90.0F)).close("falcon");
 
 		if (!after) {
 			Actor boy = s.cast("m8.boy", "child:9", BOY).named("who.m8.boy");

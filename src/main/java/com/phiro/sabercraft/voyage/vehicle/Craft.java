@@ -35,7 +35,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  */
 public final class Craft {
 	/** A craft that stands or moves somewhere, for its boxes. */
-	public record Standing(String look, int state, double x, double y, double z, float yaw, boolean moves) {
+	public record Standing(String look, int state, double x, double y, double z, float yaw, float scale, boolean moves) {
 	}
 
 	/** Who knows the crafts near a player: the client its drawn ones (set by it), the server its session's. */
@@ -114,7 +114,7 @@ public final class Craft {
 
 				for (Actor a : s.actors()) {
 					if (!a.hidden && a.place.equals(s.place())) {
-						add.accept(new Standing(a.look, a.state, corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.moved > 0.02F));
+						add.accept(new Standing(a.look, a.state, corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.scale, a.moved > 0.02F));
 					}
 				}
 			}
@@ -142,7 +142,9 @@ public final class Craft {
 		// Turned by a right angle a box stays one; else it is cut into small ones first.
 		boolean straight = Math.abs(sin * cos) < 1.0E-3;
 
-		for (double[] b : list) {
+		for (double[] box : list) {
+			double[] b = c.scale == 1.0F ? box : Arrays.stream(box).map(part -> part * c.scale).toArray();
+
 			if (c.y + b[4] < near.minY - 0.7 || c.y + b[1] > near.maxY + 0.7) {
 				continue;
 			}

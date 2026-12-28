@@ -1376,6 +1376,12 @@ public final class VoyageSession {
 		this.cue("fade", tag);
 	}
 
+	/** What nobody should see happen (people who stand somewhere else from then on): in a moment of black. */
+	public void unseen(Runnable what) {
+		this.fade(8, 6, 12, "");
+		this.after(10, what);
+	}
+
 	/** The picture shakes ({@code strength} about 0.2 to 2). */
 	public void shake(double strength, int ticks) {
 		CompoundTag tag = new CompoundTag();

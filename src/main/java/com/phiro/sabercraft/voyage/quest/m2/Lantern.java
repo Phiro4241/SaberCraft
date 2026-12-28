@@ -109,7 +109,8 @@ public final class Lantern {
 				.tide(0.0F)
 				.music("music.voyage_lighthouse")
 				.enter(s -> {
-					Actor wenna = wenna(s, BEAM);
+					// (After a login the player stands where she stood.)
+					Actor wenna = wenna(s, s.restored() ? DOORWAY : BEAM);
 					Climb.basket(s, Climb.EDGE);
 					s.walk(wenna, OUTSIDE, 1.5, () -> wenna.act("lookout"));
 				})

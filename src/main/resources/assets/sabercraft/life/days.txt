@@ -33,6 +33,16 @@
 21.9 town.harbour.desk write:pen+read:book 40-60 | town.harbour.door lookout 15-20
 22.7 town.harbour.bed
 
+= oswin [w.town.tower.fallen, !c2.oswin.dead] home:town.house7.guest1.bed speed:1.0
+0 town.house7.guest1.bed
+6.8 town.square lookout+shakehead 30-50 | town.well.seat think+hum+listen 80-140
+9.5 town.well.seat think+hum+listen 80-140 | town.square lookout+nod 20-35 | town.notice read+shakehead 20-30
+12.2 town.market.table2.seat eat:bread+drink:mug 60-100
+13.3 town.quay.bench.seat think+hum 90-150 | town.quay.edge lookout 30-50
+17.9 town.square lookout+think 40-60 | town.well.seat think+hum 60-90
+19.35 town.market.table2.seat drink:mug+read:letter 50-80 | town.quay.edge lookout+hum 40-70
+22 town.house7.guest1.bed
+
 = oswin [!c2.oswin.dead] home:town.tower.bed speed:1.0
 0 town.tower.bed
 5.8 town.tower.rope think+stretch 30-50 | town.tower.bell lookout 20-30
@@ -247,7 +257,7 @@
 = rorrak home:falcon:couch.1 speed:1.5
 0 falcon:couch.1 sleep 200-300
 6.5 falcon:engine.drive repair:wrench+weld:welder 60-90 | falcon:engine tinker:tool+think 40-60
-9 @320.1,80,205.9,90 ~carry:crate repair:wrench+hammer:hammer 50-80 | town.dock.fuel ~carry:crate stretch+count 30-50 | @315.5,80,226,-90 repair:wrench 40-60 | town.dock.cargo ~carry:crate count 15-20
+9 @320.1,80,205.9,90 ~carry:crate repair:wrench+hammer:hammer 50-80 | town.dock.fuel ~carry:crate stretch+count 30-50 | @314.8,80,226,-90 repair:wrench 40-60 | town.dock.cargo ~carry:crate count 15-20
 9.1 [done:m3, !done:m4] town.workshop.speeder+0.7,-0.7,90 scrub:brush+think 120-200 | @320.1,80,205.9,90 repair:wrench 40-60
 9.1 [done:m10] @313.1,80,221.2,90 !ground think+hum+lookout 160-240 | town.dock.fuel ~carry:crate stretch+count 30-50
 9.2 [done:m8, !done:m10] town.quay.plaza ~carry:timber carry:timber 40-60 | town.quay.south ~carry:timber carry:timber 40-60 | town.quay.north ~carry:timber carry:timber 40-60

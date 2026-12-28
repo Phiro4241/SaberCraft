@@ -243,6 +243,7 @@ public final class Life {
 				rider.scale = 0.74F;
 				rider.pose = Actor.Pose.SIT;
 				rider.attentive = false;
+				rider.close(on.who());
 				s.add(rider);
 				rider.quest = "";
 				this.riders.put(who, on);
@@ -256,7 +257,7 @@ public final class Life {
 				// (Down on their own feet, beside who carried them.)
 				double floor = s.ways(there.place).floor(there.x, there.y, there.z, 3.0);
 				there.at(new Where(there.place, new Vec3(there.x, Double.isNaN(floor) ? under == null ? there.y : under.a.y : floor, there.z), there.yaw));
-				there.pose(Actor.Pose.STAND).act("");
+				there.pose(Actor.Pose.STAND).act("").close();
 			}
 		}
 	}

@@ -285,6 +285,8 @@ final class TownTower {
 		c.set(259, BELL, 245, OsmaraBlocks.BOATWOOD.fence);
 		c.set(261, BELL, 245, OsmaraBlocks.BOATWOOD.fence);
 		c.prop("bench_wood", 256.6, BELL, 251.5, -90, 1);
+		// (Where he has his bread at noon, with the whole harbour before him.)
+		c.prop("crate_small", 261.8, BELL, 252.4, -60, 0);
 		c.prop("broom", 257.3, BELL, 254.0, 200, 0);
 		TownKit.wall(c, "nest_boxes", 264, BELL + 0.0, 246, Direction.WEST, 2);
 		Building.lamp(c, "lantern_hung", 257.5, BELL + 5, 247.5, 0, 0);

@@ -309,7 +309,7 @@ public final class Films7 {
 				.shot(120, Point.at(285.4, 88.1, 244.1), Point.at(282.7, 88.1, 241.5), Point.at(285.1, 88.05, 243.8), Point.at(282.7, 88.1, 241.5)).fov(0.78).without().free()
 				.at(0, s -> {
 					figure(s, "m7.mother", "woman:4", Where.map(282.6, 87.0, 241.5, -40.0F)).act("");
-					figure(s, "m7.kid", "child:3", Where.map(282.2, 87.0, 241.84, -40.0F)).act("handhold");
+					figure(s, "m7.kid", "child:3", Where.map(282.2, 87.0, 241.84, -40.0F)).act("handhold").close("m7.mother");
 				})
 				.radio(6, "thorne", "m7.voice.6")
 				.at(80, s -> with(s, "m7.mother", a -> a.lookAt(new Vec3(282.2, 87.8, 241.84), 60.0F, false)))

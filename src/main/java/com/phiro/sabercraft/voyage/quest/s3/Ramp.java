@@ -85,6 +85,7 @@ final class Ramp {
 						kid.y = Memory.F + 0.84;
 						kid.scale = 0.88F;
 						kid.pose(Actor.Pose.SIT);
+						kid.close("s3.door");
 					}
 
 					s.after(34, () -> Droid.line(s, 501));

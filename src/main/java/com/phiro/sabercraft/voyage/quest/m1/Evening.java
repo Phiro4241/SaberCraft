@@ -320,7 +320,8 @@ public final class Evening {
 				.at(54, s -> s.actor("oswin").pose(Actor.Pose.STAND).hold(""))
 				.shot(150, Point.at(290.4, 85.6, 281.2), Point.at(292.0, 85.6, 282.6), Point.at(290.55, 85.6, 281.35), Point.at(292.0, 85.6, 282.6))
 				.fov(0.85).without()
-				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").facing(118.0F)))
+				// (Up from his stool, which stands behind him.)
+				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").step(0.0, 0.0, 0.5).facing(118.0F)))
 				.say(40, "oswin", "m1.tone.1")
 				// He goes. The door.
 				.shot(130, Point.at(290.3, 87.6, 275.6), Point.at(292.4, 86.3, 278.8), Point.at(290.2, 87.6, 275.3), Point.at(292.3, 86.4, 278.4))

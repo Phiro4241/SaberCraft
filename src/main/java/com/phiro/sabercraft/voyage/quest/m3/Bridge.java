@@ -21,7 +21,7 @@ public final class Bridge {
 	static final Where HIS = Where.map(688.8, 50.5, 477.4, -90.0F);
 	/** Where he came to a stop, a step before it. */
 	static final Where KNEELS = Where.map(687.3, 51.0, 477.45, -90.0F);
-	static final Where BESIDE = Where.map(688.72, 51.0, 478.42, -90.0F);
+	static final Where BESIDE = Where.map(688.8, 51.0, 478.42, -90.0F);
 
 	private Bridge() {
 	}
@@ -60,7 +60,7 @@ public final class Bridge {
 		craft.ride(Track.from(646.0, 51.6, 477.9).to(32, 676.0, 51.6, 477.9).to(14, 688.4, 51.7, 478.2).to(9, 693.0, 49.6, 478.6).to(11, 696.6, 41.0, 479.0).to(12, 698.8, 27.0, 479.2).to(4, 699.4, 21.4, 479.2), null);
 		Actor hale = s.cast("hale", Where.map(646.0, 51.6, 477.9, -90.0F));
 		hale.pose = Actor.Pose.RIDE;
-		hale.ride(Track.from(646.0, 51.6, 477.9).to(32, 676.0, 51.6, 477.9).to(7, 681.4, 51.5, 477.8).to(12, 686.6, 51.0, 477.6).level(), null);
+		hale.ride(Track.from(646.0, 51.6, 477.9).to(32, 676.0, 51.6, 477.9).to(7, 681.4, 51.5, 477.8).to(12, 686.6, 51.07, 477.6).level(), null);
 	}
 
 	/** Off it, on his side, to where there is no more bridge. */

@@ -58,6 +58,7 @@ public final class VoyageClient {
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
 		com.phiro.sabercraft.client.voyage.vehicle.Glass.init();
 		com.phiro.sabercraft.client.voyage.craft.CraftFeel.init();
+		Shoulders.init();
 		com.phiro.sabercraft.client.voyage.flight.FlightClient.init();
 		com.phiro.sabercraft.client.voyage.fight.FightClient.init();
 		com.phiro.sabercraft.client.voyage.ui.Sheets.init();

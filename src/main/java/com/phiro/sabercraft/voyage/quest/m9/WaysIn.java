@@ -296,7 +296,7 @@ public final class WaysIn {
 				.armed()
 				.hour(3.7, true)
 				.enter(s -> {
-					Companions.stay(s, "tamsin", Where.map(653.5, 140.0, 106.4, 180.0F));
+					Companions.stay(s, "tamsin", Where.map(654.65, 140.0, 106.5, 180.0F));
 					Fights.group(Fights.patrol(Fights.foe(s, "rope.1", "storm", Where.of("dusk.patrol.a.2")), "dusk.patrol.a.2", "dusk.patrol.a.1"), "below");
 					// Two who look out of the window, their backs to the ladder.
 					Fights.group(Fights.guard(Fights.foe(s, "rope.2", "storm", Where.map(664.5, 148.0, 91.4, -10.0F))), "gallery");

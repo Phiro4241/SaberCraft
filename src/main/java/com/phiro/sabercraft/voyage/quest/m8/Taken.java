@@ -118,7 +118,7 @@ final class Taken {
 		if (child(s)) {
 			s.cast("elin", ELIN).pose(Actor.Pose.SIT).act("count");
 			s.cast("pip", Where.map(339.3, 86.0, 267.5, -120.0F)).act("handhold");
-			s.cast("wenna", Where.map(343.4, 86.0, 259.7, 20.0F)).act("listen");
+			s.cast("wenna", Where.map(343.4, 86.0, 259.3, 20.0F)).act("listen");
 		} else {
 			s.cast("wenna", Where.map(338.0, 86.0, 266.2, -100.0F)).act("listen");
 			s.cast("elin", Where.map(332.9, 86.0, 266.5, -90.0F)).act("handhold");
@@ -205,7 +205,7 @@ final class Taken {
 					with(s, "jorin", jorin -> {
 						jorin.at(STOPS.facing(20.0F));
 						jorin.hold("");
-						jorin.act("handhold");
+						jorin.act("handhold").close("elin", "wenna");
 					});
 					with(s, "pip", pip -> pip.act(""));
 				})
@@ -244,7 +244,7 @@ final class Taken {
 					with(s, "jorin", jorin -> {
 						jorin.at(STOPS.facing(20.0F));
 						jorin.hold("");
-						jorin.act("handhold");
+						jorin.act("handhold").close("elin", "wenna");
 					});
 				})
 				.say(42, "wenna", "m8.film.wenna1");
@@ -272,7 +272,7 @@ final class Taken {
 	private static void pair(VoyageSession s, String who) {
 		with(s, "jorin", jorin -> {
 			jorin.at(STOPS.facing(180.0F));
-			jorin.act("handhold");
+			jorin.act("handhold").close(who);
 			jorin.ride(Track.from(339.3, 86.0, 262.6).to(50, 340.6, 86.0, 260.6).to(150, 347.4, 86.0, 260.6).to(90, 350.4, 86.0, 263.4).to(160, 357.4, 85.7, 263.8).level(), null);
 		});
 		with(s, who, one -> {

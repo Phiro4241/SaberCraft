@@ -22,7 +22,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.voyage.folk.Sight;
 import com.phiro.sabercraft.voyage.folk.StreetsIdle;
+import com.phiro.sabercraft.voyage.quest.Sit;
 
 /**
  * Development tool, Phase 34: goes through all stages of all quests by itself, each as after a login (everything set up
@@ -68,6 +70,7 @@ public final class StageRun {
 
 	private final VoyageSession s;
 	private final Variant variant;
+	private final Book book;
 	private final Field line;
 	private final Field shown;
 	/** What was found: by its name, with where first and how often. */
@@ -86,12 +89,13 @@ public final class StageRun {
 	private int turn;
 	private long chunk = Long.MIN_VALUE;
 
-	private StageRun(VoyageSession s, Variant variant, Map<String, String> found, Map<String, Integer> times, Set<String> poses) {
+	private StageRun(VoyageSession s, Variant variant, Book book) {
 		this.s = s;
 		this.variant = variant;
-		this.found = found;
-		this.times = times;
-		this.poses = poses;
+		this.book = book;
+		this.found = book.found;
+		this.times = book.times;
+		this.poses = book.poses;
 
 		try {
 			this.line = VoyageTalk.class.getDeclaredField("line");
@@ -110,6 +114,10 @@ public final class StageRun {
 		final Set<String> poses = new TreeSet<>();
 		/** Who had to be moved by {@link Room}: fine for the player, but whoever wrote the scene meant something else. */
 		final Map<String, String> moves = new TreeMap<>();
+		/** Who was suddenly there before the player's eyes. */
+		final Map<String, String> comes = new TreeMap<>();
+		/** The films that were looked at, shot by shot. */
+		final Set<String> films = new TreeSet<>();
 		/** Tell everybody who is there in the end (for a look at one stage). */
 		public boolean who;
 		int stages;
@@ -131,6 +139,9 @@ public final class StageRun {
 			Files.write(out.resolve("stages.txt"), this.lines());
 			Files.write(out.resolve("poses.txt"), this.poses);
 			Files.write(out.resolve("moves.txt"), this.moves.values());
+			Files.write(out.resolve("comes.txt"), this.comes.values());
+			// (Which films no stage shows.)
+			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
 		}
 	}
 
@@ -165,7 +176,7 @@ public final class StageRun {
 		StreetsIdle.await();
 		Variant variant = VARIANTS.get(course);
 		long start = System.nanoTime();
-		StageRun run = new StageRun(s, variant, book.found, book.times, book.poses);
+		StageRun run = new StageRun(s, variant, book);
 		s.listener = run::hears;
 		Room.told = text -> book.moves.computeIfAbsent(text.replaceAll("^MOVED \\S+ ", ""), key -> text + run.where());
 
@@ -305,10 +316,10 @@ public final class StageRun {
 		progress.latest = quest.id;
 		s.progress = progress;
 		s.failing();
-		s.putBack();
-		this.cut = true;
 		this.darkFrom = -1;
 		this.darkTo = -1;
+		s.putBack();
+		this.cut = true;
 		this.since.clear();
 		this.were.clear();
 		this.load();
@@ -417,6 +428,7 @@ public final class StageRun {
 			boolean black = now >= this.darkFrom && now <= this.darkTo;
 
 			if (film != null) {
+				this.book.films.add(film.film.id);
 				int is = film.age() < 1 ? -1 : film.film.shotAt(film.age() - 1);
 				Film.Shot seen = is < 0 ? null : film.film.shots().get(is);
 				this.cut |= is != shot || seen == null || seen.black || seen.fadeIn > 0 && film.age() - seen.from <= 2 || seen.fadeOut > 0 && seen.to - film.age() <= 1;
@@ -514,13 +526,14 @@ public final class StageRun {
 		this.since.keySet().retainAll(now.keySet());
 
 		for (Actor a : s.actors()) {
-			if (!a.hidden && !a.walking() && a.track() == null && s.on(a.place) && a.pose != Actor.Pose.STAND && a.pose != Actor.Pose.RIDE && a.pose != Actor.Pose.DOWN && a.pose != Actor.Pose.SWIM && a.distance(s.pos()) < RADIUS && Stands.someone(a)) {
+			if (!a.hidden && !a.walking() && a.track() == null && s.on(a.place) && a.pose != Actor.Pose.STAND && a.pose != Actor.Pose.RIDE && a.pose != Actor.Pose.DOWN && a.pose != Actor.Pose.SWIM && a.distance(s.pos()) < RADIUS && Stands.someone(a)
+					&& a.close.isEmpty() && a.pos().equals(this.were.get(a.id)) && !Room.carried(s, a)) {
 				this.poses.add(String.format(Locale.ROOT, "%s %s %s %.2f %.2f %.2f %.0f %s %s %s %.2f %s", a.quest.isEmpty() ? "-" : a.quest, a.key, a.look, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "-" : a.act.startsWith("talk") || a.act.equals("listen") ? "talk" : a.act,
 						a.held.isEmpty() ? "-" : a.held, a.scale, a.place));
 			}
 		}
 
-		if (s.has("tmp.sits")) {
+		if (s.has("tmp.sits") || Sit.sits(s)) {
 			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f SIT - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - 0.5, s.pos().z, s.player().getYRot(), s.place()));
 		}
 	}
@@ -535,10 +548,11 @@ public final class StageRun {
 		SaberCraft.LOGGER.info("STAGES there: {} player {} {} {}", this.title, this.s.place(), this.s.pos(), this.s.progress.flags.stream().filter(flag -> flag.startsWith("tmp.")).toList());
 	}
 
-	/** Who is suddenly somewhere else before the player's eyes. */
+	/** Who is suddenly somewhere else before the player's eyes, or there who was not. */
 	private void pops(boolean unseen) {
 		VoyageSession s = this.s;
 		Map<Integer, Vec3> now = new HashMap<>();
+		boolean first = this.were.isEmpty();
 
 		for (Actor a : s.actors()) {
 			if (!Stands.someone(a) || !s.on(a.place)) {
@@ -548,10 +562,14 @@ public final class StageRun {
 			now.put(a.id, a.pos());
 			Vec3 before = this.were.get(a.id);
 
-			if (!unseen && before != null && a.distance(s.pos()) < SEEN && before.distanceTo(s.pos()) < SEEN) {
+			if (!unseen && !first && before == null && s.film == null && a.distance(s.pos()) < SEEN && Sight.seen(s, a.pos())) {
+				this.book.comes.computeIfAbsent(a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), key -> "COMES FROM NOWHERE: " + Stands.tell(a) + String.format(Locale.ROOT, ", %.0f off", a.distance(s.pos())) + this.where());
+			}
+
+			if (!unseen && before != null && (Sight.seen(s, before) || Sight.seen(s, a.pos())) && a.distance(s.pos()) < SEEN && before.distanceTo(s.pos()) < SEEN) {
 				double far = before.distanceTo(a.pos());
 
-				if (far > POPS && a.side != Actor.Side.ENEMY) {
+				if (far > POPS && (Math.hypot(before.x - a.x, before.z - a.z) > 0.6 || far > 1.7) && a.side != Actor.Side.ENEMY && !a.act.equals("land") && !a.act.equals("leap")) {
 					String film = s.film == null ? "" : s.film.film.id + " shot " + s.film.film.shotAt(s.film.age()) + ": ";
 					this.note("pops " + film + a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), film + String.format(Locale.ROOT, "POPS %.1f FROM %.1f %.1f %.1f: ", far, before.x, before.y, before.z) + Stands.tell(a), s.time());
 				}

@@ -112,7 +112,7 @@ public final class Out {
 
 		for (int i = 0; i < 12; i++) {
 			boolean sick = i % 2 == 0;
-			Actor one = s.cast("out." + i, sick ? "patient:" + (3 + i * 5) : "scientist:" + (2 + i), Where.map(661.0 + i % 3 * 1.6, 140.0, 84.0 + i * 1.3, 0.0F));
+			Actor one = s.cast("out." + i, sick ? "patient:" + (3 + i * 5) : "scientist:" + (2 + i), Where.map(665.4 + i % 2 * 0.9, 140.0, 84.0 + i * 1.3, 0.0F));
 			one.attentive = false;
 			int wait = 60 + i * 45;
 			one.hidden = i > 5;

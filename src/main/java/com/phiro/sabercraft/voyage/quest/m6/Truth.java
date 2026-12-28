@@ -12,7 +12,7 @@ import com.phiro.sabercraft.voyage.quest.Sit;
  */
 public final class Truth {
 	/** The second step of the upper flight: she looks at the wall opposite. */
-	private static final Where STEP = Where.map(288.45, 91.04, 359.8, 0.0F);
+	private static final Where STEP = Where.map(288.45, 91.04, 359.87, 0.0F);
 	private static final Where BESIDE = Where.map(287.5, 91.5, 359.8, 0.0F);
 	/** Where one stands who listens. */
 	public static final Where BEFORE = Where.map(290.4, 90.0, 361.2, 115.0F);

@@ -550,16 +550,19 @@ public final class Endings {
 			him.look = "jorin:bare";
 			him.named("who.jorin.named").pose(Actor.Pose.STAND).hold("").act("lookout");
 			him.attentive = false;
+			him.close("m10.home");
 		} else {
 			Actor kestrel = s.cast("kestrel", aboard(1.2, 0.05));
 			kestrel.pose(Actor.Pose.STAND).hold("").act("lookout");
 			kestrel.attentive = false;
+			kestrel.close("m10.home");
 		}
 
 		Actor who = s.cast(elin ? "elin" : "wenna", aboard(0.3, 0.0));
 		who.at(new Where(Where.PLANET, step(0.0, 0.42, 0.25), HEADS));
 		who.pose(Actor.Pose.SIT).act("listen");
 		who.attentive = false;
+		who.close("m10.home");
 	}
 
 	/** Who has stood there all night. */

@@ -721,7 +721,7 @@ public final class Choir {
 		c.mark("choir.jorin", 690.5, Y, 374.0, 0);
 		c.mark("choir.thorne", 694.5, Y, 357.5, 40);
 		// (On the edge of the step, the feet over the one below.)
-		c.mark("choir.thorne.seat", 705.9, Y + 0.5, 335.74, 8);
+		c.mark("choir.thorne.seat", 705.9, Y + 0.5, 335.81, 8);
 		c.disc(x(150, 31.2), Y + 2, z(150, 31.2), 1.0, (x, y, z) -> STONE);
 		c.mark("choir.wenna", x(212, 30), Y + 1, z(212, 30), in(212));
 		c.mark("choir.middle", CX, Y, CZ, 0);

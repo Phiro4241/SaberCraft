@@ -432,7 +432,7 @@ public final class Shore {
 		bo.act("").hold("");
 		bo.talk = "";
 		String[] looks = {"fisher:4", "woman:6", "old:2", "man:9", "fisher:11", "woman:3"};
-		double[][] at = {{533.2, 446.4}, {534.6, 447.0}, {538.6, 447.0}, {540.2, 445.8}, {531.9, 445.4}, {541.4, 444.0}};
+		double[][] at = {{533.0, 445.2}, {534.6, 447.0}, {538.6, 447.0}, {540.2, 445.8}, {531.9, 445.4}, {541.4, 444.0}};
 
 		for (int i = 0; i < looks.length; i++) {
 			Actor one = s.cast("s1.folk." + i, looks[i], Where.map(at[i][0], 76.0, at[i][1], i * 37 % 50 - 25));

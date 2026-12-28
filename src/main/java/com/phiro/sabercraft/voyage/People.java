@@ -63,7 +63,7 @@ public final class People {
 	}
 
 	/** Whether that is the look of somebody: a person, a droid, a beast; not a craft, a rope, a light. */
-	static boolean known(String look) {
+	public static boolean known(String look) {
 		int end = 0;
 
 		while (end < look.length() && look.charAt(end) != ':' && look.charAt(end) != '+') {

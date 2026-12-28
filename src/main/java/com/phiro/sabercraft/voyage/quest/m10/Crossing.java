@@ -144,6 +144,7 @@ public final class Crossing {
 	private static void seat(Boat boat, Actor who, Actor.Pose pose, String act, double left, double up, double ahead) {
 		who.pose(pose).act(act);
 		who.attentive = false;
+		who.close(boat.hull.key);
 		boat.crew.add(new Seat(who, left, up, ahead));
 	}
 

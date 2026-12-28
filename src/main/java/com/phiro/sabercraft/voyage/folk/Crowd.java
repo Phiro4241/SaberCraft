@@ -734,7 +734,7 @@ public final class Crowd {
 		soul.asideX = 0.0;
 		soul.asideZ = 0.0;
 
-		for (double far : new double[] {0.0, 0.7, 1.1, 1.6}) {
+		for (double far : new double[] {0.0, 0.7, 1.1, 1.6, 2.2, 2.9}) {
 			for (int i = 0; i < (far == 0.0 ? 1 : 8); i++) {
 				// (Rather back or to the side than before the others.)
 				double turn = Math.PI + (i % 2 == 0 ? 1 : -1) * (i + 1) / 2 * Math.PI / 4.0;

@@ -123,7 +123,8 @@ final class OnTheRope {
 			from = to;
 		}
 
-		line.head = LOOKS.length * APART * 0.5;
+		// (The last of them where it begins, by the door.)
+		line.head = (LOOKS.length - 1) * APART + 0.1;
 
 		for (int i = 0; i < LOOKS.length; i++) {
 			Actor one = LOOKS[i].contains(":") ? s.cast(key(i), LOOKS[i], START) : s.cast(key(i), START);
@@ -185,12 +186,12 @@ final class OnTheRope {
 		if (!s.has("tmp.m8.go")) {
 			if (s.near(START.at(), 6.0) && !s.has("tmp.m8.asked") && !s.talking()) {
 				s.set("tmp.m8.asked");
-				s.talk("m8.rope", () -> {
+				s.talk("m8.rope", () -> s.unseen(() -> {
 					line(s);
 					s.set("tmp.m8.go");
 					s.music("music.voyage_lullaby");
 					s.hint("hint.m8.rope");
-				}, "merrit", "elin");
+				}), "merrit", "elin");
 			}
 
 			return;

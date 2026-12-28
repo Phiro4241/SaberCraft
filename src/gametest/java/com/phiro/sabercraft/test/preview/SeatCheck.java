@@ -182,6 +182,11 @@ final class SeatCheck {
 					int by = (int) Math.floor(y);
 					int bz = (int) Math.floor(z);
 
+					// (Whoever kneels in the silt has their legs in it.)
+					if (map.at(bx, by, bz).is(net.minecraft.world.level.block.Blocks.SNOW)) {
+						continue;
+					}
+
 					for (AABB box : PlanetFloats.shape(map, null, bx, by, bz)) {
 						if (box.contains(x - bx, y - by, z - bz)) {
 							worst.merge(part.name() + " in block " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(map.at(bx, by, bz).getBlock()).getPath(), most, Math::max);
@@ -218,7 +223,7 @@ final class SeatCheck {
 
 			if (Double.isNaN(top)) {
 				worst.put("NO GROUND under them", 1.0F);
-			} else if (Math.abs(top) > 0.14) {
+			} else if (Math.abs(top) > (map.at((int) Math.floor(at.x), (int) Math.floor(at.y + 0.05), (int) Math.floor(at.z)).is(net.minecraft.world.level.block.Blocks.SNOW) ? 0.3 : 0.14)) {
 				worst.put(String.format(Locale.ROOT, "STANDS %.2f too %s", Math.abs(top), top < 0.0 ? "high" : "low"), 1.0F);
 			}
 		}

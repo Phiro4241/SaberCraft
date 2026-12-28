@@ -202,11 +202,11 @@ public final class Ring {
 		him.power = s.count(count) > 3 ? 0.6F : s.count(count) > 1 ? 0.8F : 1.0F;
 	}
 
-	/** Who was brought here sits on the lowest step, wrapped in his cloak. */
+	/** Who was brought here sits on the floor before the lowest step, wrapped in his cloak. */
 	static Actor taken(VoyageSession s) {
 		boolean elin = Quay.elinTaken(s);
 		Actor who = s.cast(elin ? "elin" : "wenna", "choir.wenna");
-		who.pose(Actor.Pose.SIT).act(elin ? "count" : "listen");
+		who.pose(Actor.Pose.GROUND).act(elin ? "count" : "listen");
 		return who;
 	}
 
