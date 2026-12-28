@@ -302,6 +302,8 @@ public final class Crowd {
 			Soul mate = this.make(s, look(loop.with().get(i), seed + 31 * (i + 1)), from);
 			mate.leader = soul;
 			mate.loop = loop;
+			// (Beside whoever sits they stand.)
+			mate.a.pose = Actor.Pose.STAND;
 			boolean squad = loop.troops();
 			mate.side = squad ? (i % 2 == 0 ? 0.62 : -0.62) : i % 2 == 0 ? 0.72 : -0.72;
 			mate.back = squad ? 1.1 + i / 2 * 1.3 : i < 2 ? 0.15 : 1.0;
@@ -659,6 +661,22 @@ public final class Crowd {
 		return s.level(s.place()).noCollision(new AABB(at.x - 0.24, at.y + 0.15, at.z - 0.24, at.x + 0.24, at.y + 1.6, at.z + 0.24));
 	}
 
+	/** Whether no wall is between the two of them (a table may be). */
+	private static boolean open(Ways ways, Vec3 from, double x, double z) {
+		int steps = Math.max(1, (int) Math.ceil(Math.hypot(x - from.x, z - from.z) * 4.0));
+		double y = from.y;
+
+		for (int i = 1; i <= steps; i++) {
+			y = ways.floor(from.x + (x - from.x) * i / steps, y, from.z + (z - from.z) * i / steps, 0.8);
+
+			if (Double.isNaN(y)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	/** Somebody stands there already (a guard at their post, say): the nearest place round the other one where nobody does. */
 	private void aside(VoyageSession s, Ways ways, Soul soul, double x, double y, double z, double fx, double fz) {
 		soul.asideX = 0.0;
@@ -672,7 +690,8 @@ public final class Crowd {
 				double dz = (fz * Math.cos(turn) + fx * Math.sin(turn)) * far;
 				double floor = ways.floor(x + dx, y, z + dz, 0.7);
 
-				if (!Double.isNaN(floor) && even(s, ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)) {
+				if (!Double.isNaN(floor) && even(s, ways, x + dx, floor, z + dz) && this.life.free(s, soul.a, x + dx, floor, z + dz)
+						&& (soul.leader == null || open(ways, soul.leader.a.pos(), x + dx, z + dz))) {
 					soul.asideX = dx;
 					soul.asideZ = dz;
 					return;
