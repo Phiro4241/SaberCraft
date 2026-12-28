@@ -101,7 +101,7 @@ final class Taken {
 		}
 
 		List<String> looks = List.of("docker:4", "woman:6", "old:7", "fisher:4", "farmer:5", "child:4");
-		double[][] doors = {{280.5, 250.4}, {291.4, 256.8}, {300.0, 270.6}, {312.5, 260.5}, {316.8, 270.4}, {325.7, 259.4}};
+		double[][] doors = {{280.5, 250.4}, {291.4, 256.8}, {300.0, 270.6}, {312.8, 260.7}, {316.8, 270.4}, {325.7, 259.4}};
 
 		for (int i = 0; i < looks.size(); i++) {
 			Vec3 at = new Vec3(doors[i][0], i == 0 ? 87.0 : 86.0, doors[i][1]);
