@@ -275,8 +275,9 @@ final class MarketPlace {
 		c.fill(x0 + 3, G, z0 + 1, x0 + 3, G + 2, z0 + 1, TownKit.TAR_BEAM);
 		c.fill(x0, G + 3, z0, x0 + 3, G + 3, z0 + 1, TownKit.TAR_BEAM);
 		c.fill(x0, G + 3, z0 + 2, x0 + 3, G + 3, z0 + 2, OsmaraBlocks.QUAY.topSlab());
-		c.prop("desk_papers", 299.7, G, 260.55, 180, 1);
-				c.prop("stool", 299.45, G, 259.4, 0, 2);
+		// (Not all the way across: he has to get behind it.)
+		c.prop("desk_papers", 299.5, G, 260.55, 180, 1);
+		c.prop("stool", 299.45, G, 259.4, 0, 2);
 		// He comes and goes by the side nobody sees.
 		c.clear(x0 + 3, G, z0 + 1, x0 + 3, G + 1, z0 + 1);
 		// (Past the foot of the rib, that is.)

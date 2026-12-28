@@ -315,7 +315,7 @@ final class Cemetery {
 		c.prop("tree_wind", 215.4, Land.ground(c, 215.4, 173.0), 173.0, 0, 57);
 		c.prop("tamarisk", 196.4, Land.ground(c, 196.4, 172.6), 172.6, 0, 3);
 		c.prop("bench_wood", 218.6, Land.ground(c, 218.6, 169.8), 169.8, 160, 2);
-		c.mark("cemetery.idle.1", 212.4, Land.ground(c, 212.4, 165.6), 165.6, -30);
+		c.mark("cemetery.idle.1", 212.0, Land.ground(c, 212.0, 164.7), 164.7, -45);
 		c.mark("cemetery.idle.2", 217.0, Land.ground(c, 217.0, 152.0), 152.0, 220);
 		c.mark("cemetery.wall", 189.6, Land.ground(c, 189.6, 158.5), 158.5, 90);
 	}

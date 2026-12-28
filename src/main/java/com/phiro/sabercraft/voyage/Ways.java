@@ -51,7 +51,7 @@ public final class Ways {
 	private static final double DROP = 1.3;
 	private static final double HEAD = 1.75;
 	/** So high over the ground a thing that stands on it has a top one does not walk over; what is lower is a mat or a step, what is higher a roof. */
-	private static final double LOW = 0.28;
+	private static final double LOW = 0.32;
 	private static final double HIGH = 1.4;
 	/** What it costs to go over such a thing all the same, where there is no other way (in blocks of a detour). */
 	private static final double OVER = 20.0;
@@ -272,9 +272,10 @@ public final class Ways {
 		return found.stream().mapToDouble(Double::doubleValue).toArray();
 	}
 
+	/** Whether all of it is so close to the edges that a body in the middle of the column does not touch it. */
 	private static boolean sliver(VoxelShape shape) {
 		for (net.minecraft.world.phys.AABB box : shape.toAabbs()) {
-			if (box.minX < 0.85 && box.maxX > 0.15 && box.minZ < 0.85 && box.maxZ > 0.15) {
+			if (box.minX < 0.78 && box.maxX > 0.22 && box.minZ < 0.78 && box.maxZ > 0.22) {
 				return false;
 			}
 		}
@@ -468,10 +469,16 @@ public final class Ways {
 			List<Vec3> way = this.find(first, last == null ? new Vec3(to.at().x, to.at().y, to.at().z) : last, last == null ? ends : Map.of(), limit, true);
 
 			if (way != null) {
-				best = new ArrayList<>(way.size() + 1);
-				best.add(first);
-				best.addAll(way);
-				break;
+				List<Vec3> all = new ArrayList<>(way.size() + 1);
+				all.add(first);
+				all.addAll(way);
+
+				// (Not over the own chair, where one can get up on its other side.)
+				if (all.stream().noneMatch(p -> this.top(p.x, p.y, p.z))) {
+					return all;
+				}
+
+				best = best == null ? all : best;
 			}
 		}
 
@@ -600,7 +607,8 @@ public final class Ways {
 				int nx = x + SIDES[side][0];
 				int nz = z + SIDES[side][1];
 
-				if (side >= 4 && (Double.isNaN(this.floor(nx + 0.5, y, z + 0.5, STEP)) || Double.isNaN(this.floor(x + 0.5, y, nz + 0.5, STEP)))) {
+				// (Round a corner only where both cells beside it are free, and not a chair or a table.)
+				if (side >= 4 && (Double.isNaN(this.ground(nx + 0.5, y, z + 0.5, STEP)) || Double.isNaN(this.ground(x + 0.5, y, nz + 0.5, STEP)))) {
 					continue;
 				}
 

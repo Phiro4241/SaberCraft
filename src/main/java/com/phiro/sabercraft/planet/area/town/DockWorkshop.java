@@ -152,7 +152,7 @@ final class DockWorkshop {
 
 	private static void around(Canvas c) {
 		c.prop("sign_board", 311.5, Y + 4.1, 249.5, 180.0F, 7);
-		c.prop("scrap_heap", 306.6, Y, 249.0, 10.0F, 3);
+		c.prop("scrap_heap", 308.6, Y, 248.9, 10.0F, 3);
 		c.prop("drum", 314.6, Y, 249.3, 0.0F, 0);
 		c.prop("barrel_open", 315.5, Y, 249.2, 0.0F, 0);
 		c.prop("ladder_leaning", 316.5, Y, 253.6, -90.0F, 1);

@@ -115,7 +115,7 @@ final class DockYard {
 		c.prop("stool", 303.2, y, 232.4, 0.0F, 0);
 		c.prop("crate_small", 302.6, y, 233.5, 12.0F, 1);
 		c.prop("barrel_open", 302.4, y, 230.6, 0.0F, 0);
-		c.prop("kelp_pot", 304.6, y, 233.7, 0.0F, 2);
+		c.prop("kelp_pot", 302.5, y, 231.55, 0.0F, 2);
 		Building.span(c, "span_laundry", 305.9, 88.4, 220.8, 300.55, 88.3, 232.9, 5);
 		// Its roof is level with the street: two chairs, the best seats when a ship comes in.
 		c.prop("chair_arm", 303.1, y + 2.5, 225.0, -75.0F, 2);

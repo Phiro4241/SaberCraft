@@ -27,7 +27,7 @@ final class CantinaHouse {
 	static final int GALLERY = HALL + 6;
 	/** The middle of the bar's boat; its bow looks to the door. */
 	static final double BAR_X = 297.2;
-	static final double BAR_Z = 280.9;
+	static final double BAR_Z = 280.85;
 
 	private CantinaHouse() {
 	}
@@ -156,7 +156,7 @@ final class CantinaHouse {
 		TownKit.mark(c, "cantina.marl", BAR_X + 1.6, HALL, BAR_Z, 130);
 		TownKit.mark(c, "cantina.bar", 296.45, HALL, 278.3, 0);
 		// (None before the bow: whoever sat there had its carved head in theirs. And none between the bow and the stairs: it is the only way from one half of the room to the other.)
-		double[][] stools = {{295.6, 278.7, 0}, {297.6, 278.55, 0}, {299.2, 278.7, 0}, {295.6, 283.0, 180}, {299.0, 283.05, 180}};
+		double[][] stools = {{295.6, 278.7, 0}, {297.6, 278.55, 0}, {299.2, 278.7, 0}, {295.6, 282.94, 180}, {299.0, 282.94, 180}};
 
 		for (int i = 0; i < stools.length; i++) {
 			c.prop("stool_bar", stools[i][0], HALL, stools[i][1], (float) stools[i][2], i);
@@ -193,7 +193,7 @@ final class CantinaHouse {
 		Building.lamp(c, "lamp_oil_hung", 303.3, GALLERY - 2, 279.1, 0, 1);
 		TownKit.wall(c, "lifebuoy", 303, HALL + 1.7, 283, W, 1);
 		c.prop("table_round", 291.2, HALL, 281.9, 0, 0);
-		TownKit.seat(c, "stool", 292.0, HALL, 282.6, 135, 0, "cantina.table4.seat");
+		TownKit.seat(c, "stool", 291.95, HALL, 282.6, 135, 0, "cantina.table4.seat");
 	}
 
 	/** Three planks, a carpet, a stove-pipe for a lamp: everybody who came through played here once. */
@@ -212,20 +212,28 @@ final class CantinaHouse {
 			double x = 291.4 + i * 3.4;
 			c.prop("settle", x - 1.15, HALL, 285.05, -90, 3 + i * 4);
 			c.prop("settle", x + 1.15, HALL, 285.05, 90, 5 + i * 4);
-			c.prop("table_plank", x, HALL, 285.1, 90, i);
+
+			// (A pillar stands right before the second and the third: their tables are small ones, at the wall, or nobody would get out from behind them.)
+			if (i > 0) {
+				c.prop("table_round", x, HALL, 285.4, 0, i);
+			} else {
+				c.prop("table_plank", x, HALL, 285.1, 90, i);
+			}
+
 			c.prop("booth_back", x - 1.28, HALL, 285.05, -90, i);
 			c.prop("booth_back", x + 1.28, HALL, 285.05, 90, i + 1);
 			Building.lamp(c, "lantern_hung", x, GALLERY - 2, 285.0, 0, i);
 			String name = i == 0 ? "cantina.booth" : "cantina.booth" + (i + 1);
-			TownKit.mark(c, name + ".seat", x - 1.03, HALL, 285.1, -90);
-			TownKit.mark(c, (i == 0 ? "cantina.booth1b" : name + "b") + ".seat", x + 1.03, HALL, 285.1, 90);
+			double z = i > 0 ? 285.35 : 285.1;
+			TownKit.mark(c, name + ".seat", x - 1.03, HALL, z, -90);
+			TownKit.mark(c, (i == 0 ? "cantina.booth1b" : name + "b") + ".seat", x + 1.03, HALL, z, 90);
 		}
 
 		TownKit.wall(c, "picture", 291, HALL + 1.6, 285, N, 0);
 		c.prop("candles", 291.4, HALL + 0.77, 285.3, 0, 1);
-		c.prop("meal", 294.5, HALL + 0.77, 284.9, -90, 2);
-		c.prop("cups", 295.0, HALL + 0.77, 285.3, 40, 1);
-		c.prop("ship_model", 298.2, HALL + 0.77, 285.4, 90, 1);
+		c.prop("meal", 294.55, HALL + 0.77, 285.3, -90, 2);
+		c.prop("cups", 295.0, HALL + 0.77, 285.5, 40, 1);
+		c.prop("ship_model", 298.2, HALL + 0.77, 285.7, 0, 1);
 	}
 
 	/** Kitchen and back room. */

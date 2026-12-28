@@ -63,8 +63,8 @@ public final class Evening {
 		s.cast("hesk", "town.cantina.booth2.seat").pose(Actor.Pose.SIT).act("read").hold("datapad");
 		s.cast("oswin", "town.cantina.table4.seat").pose(Actor.Pose.SIT).act("drink").hold("mug");
 		s.cast("rorrak", "town.cantina.booth3.seat").pose(Actor.Pose.SIT).act("eat");
-		s.cast("m1.plates", "prop:plates:0", Where.map(297.8, 84.77, 284.72, 0.0F));
-		s.cast("m1.meal", "prop:meal:0", Where.map(297.78, 84.77, 285.12, -90.0F));
+		s.cast("m1.plates", "prop:plates:0", Where.map(298.02, 84.77, 285.08, 0.0F));
+		s.cast("m1.meal", "prop:meal:0", Where.map(297.92, 84.77, 285.38, -90.0F));
 		s.cast("pip", Where.map(290.25, 84.0, 280.3, -60.0F)).act("talk").hold("shell");
 		s.cast("r2v7", DROID);
 
@@ -96,7 +96,7 @@ public final class Evening {
 					}
 
 					if (!s.has("tmp.dice")) {
-						s.spot("m1.dice", Where.of("town.cantina.booth3b.seat").at().add(-0.8, 1.0, 0.0)).text("m1.dice").radius(0.8F).hold(8).then(x -> x.talk("m1.dice"));
+						s.spot("m1.dice", Where.of("town.cantina.booth3b.seat").at().add(-0.75, 1.0, 0.0)).text("m1.dice").radius(0.8F).hold(8).then(x -> x.talk("m1.dice"));
 					}
 				})
 				.tick(s -> {
@@ -178,7 +178,7 @@ public final class Evening {
 		// (By the anchor under the landing: beside the way out, with an eye on it.)
 		s.cast("kestrel", Where.map(295.35, 84.0, 276.1, 15.0F)).act("type").hold("datapad");
 		s.cast("r2v7", DROID);
-		s.cast("m1.plates", "prop:plates:0", Where.map(297.8, 84.77, 284.72, 0.0F));
+		s.cast("m1.plates", "prop:plates:0", Where.map(298.02, 84.77, 285.08, 0.0F));
 		s.dismiss("m1.meal");
 
 		if (s.has("ch1.opt.prisoner")) {

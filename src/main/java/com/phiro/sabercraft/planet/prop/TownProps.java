@@ -37,13 +37,13 @@ public final class TownProps {
 		double[] bar = new double[20 * 6];
 
 		for (int i = 0; i < 18; i++) {
-			// Nine pieces along each side: from the planks to a little inside of the worktop.
+			// Nine pieces along each side, shorter towards the bow, where it narrows: from the planks to a little inside of the worktop.
 			int k = i % 9;
-			double t0 = 0.02 + (BAR_END - 0.02) * k / 9.0;
-			double t1 = 0.02 + (BAR_END - 0.02) * (k + 1) / 9.0;
-			double w = (barHalf(t0) + barHalf(t1)) / 2.0;
-			double in = Math.max(0.0, w - 0.5);
-			double out = w + 0.05;
+			double t0 = 0.02 + (BAR_END - 0.02) * (1.0 - Math.pow(1.0 - k / 9.0, 1.6));
+			double t1 = 0.02 + (BAR_END - 0.02) * (1.0 - Math.pow(1.0 - (k + 1) / 9.0, 1.6));
+			double w = Math.min(barHalf(t0), barHalf(t1));
+			double in = Math.max(0.0, w - 0.45);
+			double out = w + 0.02;
 			boolean left = i < 9;
 			bar[i * 6] = left ? -out : in;
 			bar[i * 6 + 1] = 0.0;
