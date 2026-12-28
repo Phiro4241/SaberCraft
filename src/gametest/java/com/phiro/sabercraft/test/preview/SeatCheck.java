@@ -181,25 +181,18 @@ final class SeatCheck {
 					}
 				}
 
-				for (int k = 0; k < 45; k++) {
-					double[] p = part.at(k % 3 - 1, k / 9 / 2.0 - 1.0, k / 3 % 3 - 1, head ? Math.min(most, BODY) : most);
-					double x = at.x + scale * (cos * p[0] - sin * p[2]);
-					double y = at.y + scale * p[1];
-					double z = at.z + scale * (sin * p[0] + cos * p[2]);
-					int bx = (int) Math.floor(x);
-					int by = (int) Math.floor(y);
-					int bz = (int) Math.floor(z);
+				// (How deep: so far in from its sides there is still something of it in there.)
+				// (A bed stands along a wall and with its head to one: an arm may lie half in it, feet and hair touch it.)
+				float limb = head ? 0.22F : 0.14F;
 
-					// (Whoever kneels in the silt has their legs in it.)
-					if (map.at(bx, by, bz).is(net.minecraft.world.level.block.Blocks.SNOW)) {
-						continue;
+				for (float in = lies ? head ? 0.13F : part.name().endsWith("arm") ? limb : 0.135F : head ? BODY : most; in < limb; in += 0.02F) {
+					String block = block(map, part, at, scale, cos, sin, in);
+
+					if (block == null) {
+						break;
 					}
 
-					for (AABB box : PlanetFloats.shape(map, null, bx, by, bz)) {
-						if (box.contains(x - bx, y - by, z - bz)) {
-							worst.merge(part.name() + " in block " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(map.at(bx, by, bz).getBlock()).getPath(), most, Math::max);
-						}
-					}
+					worst.merge(part.name() + " in block " + block, in, Math::max);
 				}
 			}
 		}
@@ -217,6 +210,10 @@ final class SeatCheck {
 			} else if (Math.abs(top - Moves.SEAT) > 0.07) {
 				worst.put(String.format(Locale.ROOT, "SITS %.2f too %s", Math.abs(top - Moves.SEAT), top < Moves.SEAT ? "high" : "low"), 1.0F);
 			}
+		}
+
+		if (one.pose == Actor.Pose.LEAN && !leans(map, at, yaw, scale, near, Moves.rail(one.act))) {
+			worst.put("NOTHING to lean on", 1.0F);
 		}
 
 		if (one.pose == Actor.Pose.LIE) {
@@ -335,6 +332,62 @@ final class SeatCheck {
 		}
 
 		return top;
+	}
+
+	/** The block that part of a body is in, so far in from its sides, or null. */
+	private static @org.jspecify.annotations.Nullable String block(OsmaraMap map, PoseCheck.Part part, Vec3 at, double scale, double cos, double sin, float in) {
+		for (int k = 0; k < 45; k++) {
+			double[] p = part.at(k % 3 - 1, k / 9 / 2.0 - 1.0, k / 3 % 3 - 1, in);
+			double x = at.x + scale * (cos * p[0] - sin * p[2]);
+			double y = at.y + scale * p[1];
+			double z = at.z + scale * (sin * p[0] + cos * p[2]);
+			int bx = (int) Math.floor(x);
+			int by = (int) Math.floor(y);
+			int bz = (int) Math.floor(z);
+
+			// (Whoever kneels in the silt has their legs in it.)
+			if (map.at(bx, by, bz).is(net.minecraft.world.level.block.Blocks.SNOW)) {
+				continue;
+			}
+
+			for (AABB box : PlanetFloats.shape(map, null, bx, by, bz)) {
+				if (box.contains(x - bx, y - by, z - bz)) {
+					return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(map.at(bx, by, bz).getBlock()).getPath();
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/** Whether there is what somebody leans on: a rail under their forearms, or a wall behind their back. */
+	private static boolean leans(OsmaraMap map, Vec3 at, double yaw, double scale, List<Object[]> near, boolean rail) {
+		double sin = Math.sin(Math.toRadians(yaw));
+		double cos = Math.cos(Math.toRadians(yaw));
+
+		for (Object[] thing : near) {
+			float[] points = (float[]) thing[1];
+
+			for (int p = 0; p < points.length; p += 3) {
+				if (Math.abs(points[p]) < 0.2 && (rail ? points[p + 1] > 0.9 && points[p + 1] < 1.12 && points[p + 2] > 0.3 && points[p + 2] < 0.56 : points[p + 1] > 1.0 && points[p + 1] < 1.4 && points[p + 2] > -0.4 && points[p + 2] < -0.12)) {
+					return true;
+				}
+			}
+		}
+
+		for (double far = rail ? 0.34 : -0.4; far < (rail ? 0.52 : -0.12); far += 0.03) {
+			double x = at.x - sin * far * scale;
+			double z = at.z + cos * far * scale;
+			double y = at.y + (rail ? 1.0 : 1.2) * scale;
+
+			for (AABB box : PlanetFloats.shape(map, null, (int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z))) {
+				if (box.contains(x - Math.floor(x), y - Math.floor(y), z - Math.floor(z)) && (!rail || Math.floor(y) + box.maxY < at.y + 1.15 * scale)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/** Whether there is no floor under the feet of somebody who sits there: their legs hang over an edge (as {@code Figures.edge} finds in the game). */

@@ -57,7 +57,7 @@ town.dock.corner.seat smoke:pipe+eat:bread+laugh 50-90 | town.idle.12 stretch+ta
 = quay.carry docker,docker,fisher 6-18.5 x3 w2.4
 town.quay.plaza+1.2,-1.4 haul:sack 8-14 | town.harbour.door+1.6,0.4 ~carry:sack stretch+talk 8-14 | town.quay.north+0.8,-1.2 ~carry:crate count 8-14 | town.workshop.door+0,0.6 ~carry:crate knock+talk 8-14
 = quay.smoke docker,old,fisher 7-21.5 x2 w2
-town.quay.edge+-3.4,0.1 !lean+smoke:pipe+lookout 50-90 | town.quay.south+0.6,0 smoke:pipe+think+talk 40-70
+@349.5,86,240.5,-90 smoke:pipe+lookout+crossed 50-90 | town.quay.south+0.6,0 smoke:pipe+think+talk 40-70
 = quay.fish fisher,old,man 5-19 x2 w1.8
 town.bastion.walk+0.6,-0.2 fish:rod 90-160 | town.quay.lift.top+1.4,0 fish:rod 90-160
 = quay.nets fisher,fisher,woman 6-18 x2 w2
@@ -133,7 +133,7 @@ town.house8.wheel.seat tinker+hum 80-140 | town.house8.table.seat drink:mug+thin
 = sisters old:12+old:15 9-19 w1.5
 town.house5.door+0.8,1 talk+point+shakehead 30-60 | town.house5.bench.seat talk+laugh 60-110 | town.market.fruit+1.4,1.6,180 trade+shakehead 20-30
 = mother3 woman:11 6-21 w1.5
-@252.9,99,222.2,-120 cook:ladle+polish:plate 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+0.6,1.6 sweep:broom+wave+lookout 24-44
+@252.9,99,222.2,-120 cook:ladle+polish:plate 40-70 | town.house3.table.seat mend+think 50-90 | town.house3.door+0.6,2.6 sweep:broom+wave+lookout 24-44
 = tag child+child+child 8.5-12,14-18.6 w2.2
 town.commons.play laugh+dance 5-9 *4 | town.idle.10 count+point 3-6 *4 | town.commons.play+-5,2 dance 3-6 *4 | town.wash+-1.6,-2 laugh+wave 3-6 *4 | town.idle.9+1,0 stretch 3-5 *4
 = tag2 child+child 9-12.5,14-18.4 w1.7

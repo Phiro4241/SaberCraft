@@ -144,7 +144,10 @@ public final class Stands {
 				return Double.isNaN(top) ? "OVER NOTHING" : String.format(Locale.ROOT, "HANGS %.2f IN THE AIR", at.y - top);
 			}
 
-			if (top > at.y + 0.13) {
+			// (Beside a step: a heel may be over it.)
+			double under = top > at.y + 0.13 && top < at.y + 0.55 ? Room.top(s, a.place, new AABB(at.x - 0.08, at.y - 1.5, at.z - 0.08, at.x + 0.08, at.y + 0.6, at.z + 0.08), ship ? at.y + 0.05 : Double.MAX_VALUE) : top;
+
+			if (under > at.y + 0.13) {
 				return String.format(Locale.ROOT, "SUNK %.2f INTO THE GROUND", top - at.y);
 			}
 

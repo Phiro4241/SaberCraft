@@ -100,7 +100,7 @@ public final class Films6 {
 						child.act(i % 5 == 1 ? "hug" : i % 5 == 3 ? "warm" : "");
 					}
 
-					Actor boy = figure(s, "m6.boy", "child:2", Where.map(287.95, 86.0, 359.81, -40.0F));
+					Actor boy = figure(s, "m6.boy", "child:2", Where.map(287.95, 86.0, 359.89, -28.0F));
 					boy.pose(Actor.Pose.SIT);
 					boy.named("who.m6.boy");
 					Actor small = figure(s, "m6.small", SMALL, Where.map(288.55, 86.14, 359.78, 34.0F)).close("m6.boy");

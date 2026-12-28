@@ -35,6 +35,10 @@ import com.phiro.sabercraft.voyage.quest.Sit;
 public final class StageRun {
 	/** One course of the story: flags, each with the stage from which on it holds. */
 	private record Variant(String name, Map<String, String> flags, Set<String> done) {
+		/** The stage in which one gets into the station with whoever came along (there are four, and one goes through one of them). */
+		private String way() {
+			return this.flags.containsKey("c2.mate.rorrak") ? "wall" : this.flags.containsKey("c2.mate.tamsin") ? "rope" : this.flags.containsKey("c2.mate.hale") ? "coat" : "gate";
+		}
 	}
 
 	private static Variant variant(String name, String done, String... flags) {
@@ -68,6 +72,8 @@ public final class StageRun {
 	/** Put somewhere else before the player's eyes: further than one goes in a tick. */
 	private static final double POPS = 0.75;
 
+	/** Which way the player sat down (NaN: they do not sit). */
+	private float sat = Float.NaN;
 	private final VoyageSession s;
 	private final Variant variant;
 	private final Book book;
@@ -194,7 +200,7 @@ public final class StageRun {
 			}
 
 			if (fresh && at > 0) {
-				String before = quest + "." + order.get(at - 1);
+				String before = quest + "." + (stage.equals("m9.ward") ? variant.way() : order.get(at - 1));
 				run.title = before + " -> " + stage + " (" + variant.name + ")";
 				run.enter(before);
 				book.ticks += run.goes(before, 30);
@@ -227,7 +233,10 @@ public final class StageRun {
 	}
 
 	/** The stages out of which films come that do not have their name (by how the film's name begins). */
-	private static final Map<String, String> OUT_OF = Map.of("m8.goes", "m8.comes", "m10.down", "m10.farewell", "m10.hush", "m10.hunter", "m10.shell", "m10.hush", "m10.fall", "m10.last", "m10.deep", "m10.edge");
+	private static final Map<String, String> OUT_OF = Map.of("m8.goes", "m8.comes", "m10.down", "m10.down", "m10.rise", "m10.tide", "m10.hush", "m10.hunter", "m10.shell", "m10.hush", "m10.fall", "m10.last", "m10.deep", "m10.edge");
+
+	/** In which course a film can be seen that is not to be seen in all: who has a part in it is there. */
+	private static final Map<String, Integer> IN = Map.of("m10.down", 2);
 
 	/** One film by itself, in the stage it comes out of: the one that is called like it, else the first one of its quest. */
 	public static void film(ServerPlayer player, String id, int course, Book book) {
@@ -239,7 +248,8 @@ public final class StageRun {
 
 		StreetsIdle.await();
 		long start = System.nanoTime();
-		StageRun run = new StageRun(s, VARIANTS.get(course), book);
+		int in = IN.entrySet().stream().filter(entry -> (id + ".").startsWith(entry.getKey() + ".")).map(Map.Entry::getValue).findFirst().orElse(course);
+		StageRun run = new StageRun(s, VARIANTS.get(in), book);
 		s.listener = run::hears;
 		Room.told = text -> book.moves.computeIfAbsent(text.replaceAll("^MOVED \\S+ ", ""), key -> text + run.where());
 
@@ -249,6 +259,8 @@ public final class StageRun {
 			String stage = OUT_OF.entrySet().stream().filter(entry -> (id + ".").startsWith(entry.getKey() + ".")).map(Map.Entry::getValue).findFirst()
 					.orElse(quest + "." + order.stream().filter(name -> (id + ".").startsWith(quest + "." + name + ".")).findFirst().orElse(order.getFirst()));
 			run.title = "film " + id + " out of " + stage + " (" + run.variant.name + ")";
+			// (Nobody is still where the film before left them.)
+			s.actors().clear();
 			run.enter(stage);
 			book.ticks += run.goes(stage, 40);
 
@@ -374,6 +386,7 @@ public final class StageRun {
 		progress.latest = quest.id;
 		s.progress = progress;
 		s.failing();
+		this.sat = Float.NaN;
 		this.darkFrom = -1;
 		this.darkTo = -1;
 		s.putBack();
@@ -595,8 +608,14 @@ public final class StageRun {
 			}
 		}
 
-		if (s.has("tmp.sits") || Sit.sits(s)) {
-			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f SIT - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - 0.5, s.pos().z, s.player().getYRot(), s.place()));
+		// (Their body stays the way they sat down, whichever way they look: see Seat.)
+		boolean sits = s.has("tmp.sits") || Sit.sits(s);
+
+		if (sits) {
+			this.sat = Sit.sits(s) ? s.count(Sit.COUNT) - 1000.0F : Float.isNaN(this.sat) ? s.player().getYRot() : this.sat;
+			this.poses.add(String.format(Locale.ROOT, "%s (player) man:7 %.2f %.2f %.2f %.0f SIT - - 1.00 %s", s.progress.latest, s.pos().x, s.pos().y - 0.5, s.pos().z, this.sat, s.place()));
+		} else {
+			this.sat = Float.NaN;
 		}
 	}
 

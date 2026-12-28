@@ -296,6 +296,8 @@ final class Taken {
 	private static void gone(VoyageSession s, String who) {
 		s.dismiss("jorin");
 		s.dismiss(who);
+		// (Whoever lives here is still there then, until it is told that she went.)
+		with(s, who, one -> one.hidden = true);
 
 		for (int i = 0; i < ROWS.length; i++) {
 			s.dismiss("m8.sits." + i);

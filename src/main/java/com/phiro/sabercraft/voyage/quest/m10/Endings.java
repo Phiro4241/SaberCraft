@@ -428,7 +428,8 @@ public final class Endings {
 					Actor jorin = s.actor("jorin");
 					Vec3 brow = RingFilms.BROW;
 					jorin.stop();
-					jorin.pose(Actor.Pose.STAND).act("");
+					// (On its head: that carries him.)
+					jorin.pose(Actor.Pose.STAND).act("").close("singer");
 					jorin.ride(Track.from(683.6, 13.0, 393.8).to(26, 684.2, 13.0, 396.4).to(24, 684.7, 13.9, 398.8).to(26, brow.x, brow.y, brow.z), () -> {
 						jorin.yaw = 180.0F;
 						jorin.headYaw = 180.0F;

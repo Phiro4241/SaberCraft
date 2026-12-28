@@ -248,8 +248,13 @@ public final class Moves {
 		}
 	}
 
+	/** Whether somebody who leans there does so on a rail before them (up to their waist), and not with the back against a wall. */
+	public static boolean rail(String act) {
+		return act.equals("lookout") || act.equals("think") || act.equals("smoke");
+	}
+
 	private static void lean(Stance s, Motion m) {
-		if (m.act.equals("lookout") || m.act.equals("think") || m.act.equals("smoke") && m.hash(4) < 0.5F) {
+		if (rail(m.act)) {
 			// The forearms on a rail before it.
 			float over = plateau(m, 0.09F, 2);
 			s.hips(over * 0.04F, -0.03F, -0.17F, 22.0F, 0.0F, over * 3.0F);

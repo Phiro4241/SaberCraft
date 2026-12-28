@@ -103,6 +103,7 @@ public final class Room {
 	private boolean through;
 	/** How much air there is to be between two who stand beside each other. */
 	private double air = 0.12;
+	private static final double[] AIR = {0.8, 0.5, 0.3, 0.12};
 	/** What one sees now has nothing to do with what one saw before that tick. */
 	private int cut;
 	/** Black from that tick to that one. */
@@ -156,6 +157,8 @@ public final class Room {
 		}
 
 		boolean first = this.was.isEmpty();
+		// (At a cut everybody is looked at, not one after the other.)
+		boolean blind = this.unseen();
 
 		for (Actor a : s.actors()) {
 			Was before = this.was.get(a.id);
@@ -195,7 +198,7 @@ public final class Room {
 				fresh.add(a);
 			} else if (before.pose != a.pose && (up(before.pose) != up(a.pose) || a.pose == Actor.Pose.SIT)) {
 				(up(a.pose) ? rises : fresh).add(a);
-			} else if (before.walks || s.time() % 10 == a.id % 10) {
+			} else if (before.walks || blind || s.time() % 10 == a.id % 10) {
 				rests.add(a);
 			}
 		}
@@ -706,6 +709,12 @@ public final class Room {
 
 		for (Actor other : people) {
 			if (other != a && !other.walking() && clash(a, other) && (weight(other) > weight(a) || weight(other) == weight(a) && other.id < a.id || other.brain != null)) {
+				// (Before anybody sees it, if they do not come from somewhere just now.)
+				if (this.unseen() && a.moved + a.driven < 0.01F) {
+					this.moves(a, other, "", people);
+					return;
+				}
+
 				Vec3 to = this.free(a, a.pos(), !up(other.pose), false, people);
 
 				if (to != null) {
@@ -759,6 +768,15 @@ public final class Room {
 				double dx = a.x - me.x;
 				double dz = a.z - me.z;
 				double d = Math.hypot(dx, dz);
+
+				// (Whoever walks straight at somebody and does not stop is let by.)
+				double speed = goes.horizontalDistance();
+
+				if (speed > 0.12 && d < 1.2 && d > 0.3 && dx * goes.x + dz * goes.z > 0.85 * d * speed && Math.abs(a.y - me.y) < 1.0 && !a.close.contains("")
+						&& !a.walking() && a.brain == null && weight(a) < 5 && !this.steps.containsKey(a)) {
+					this.aside(a, null, me, new Vec3(me.x + goes.x / speed * 2.0, me.y, me.z + goes.z / speed * 2.0), people);
+					continue;
+				}
 
 				if (d < 0.75 && Math.abs(a.y - me.y) < 1.0 && !a.close.contains("")) {
 					pressed = true;
@@ -838,8 +856,10 @@ public final class Room {
 			double far = Math.hypot(to.x - a.x, to.z - a.z);
 
 			if (far > 0.02) {
-				double k = Math.min(1.0, SIDE_SPEED / far);
-				a.driven = (float) Math.min(far, SIDE_SPEED);
+				// (Quicker out of the way of the player, who does not wait for it.)
+				double speed = step.who == null && !step.back && step.since != Integer.MAX_VALUE ? SIDE_SPEED * 2.0 : SIDE_SPEED;
+				double k = Math.min(1.0, speed / far);
+				a.driven = (float) Math.min(far, speed);
 				a.x = Mth.lerp(k, a.x, to.x);
 				a.y = Mth.lerp(k, a.y, to.y);
 				a.z = Mth.lerp(k, a.z, to.z);
@@ -898,14 +918,16 @@ public final class Room {
 	private @Nullable Vec3 free(@Nullable Actor a, Vec3 from, boolean seat, boolean ahead, List<Actor> people) {
 		this.level = true;
 		this.through = false;
-		this.air = 0.3;
-		Vec3 to = this.search(a, from, seat, ahead, people);
-		this.air = 0.12;
+		Vec3 to = null;
 
-		// (With an arm's length between them, if that is not too far off; else shoulder to shoulder.)
-		if (to == null || to.distanceTo(from) > 1.7) {
-			Vec3 near = this.search(a, from, seat, ahead, people);
-			to = to == null || near != null && near.distanceTo(from) < to.distanceTo(from) - 0.5 ? near : to;
+		// (So far apart that one can talk with one's hands, if that is not too far off; else an arm's length; else shoulder to shoulder.)
+		for (double air : AIR) {
+			this.air = air;
+
+			if (to == null || to.distanceTo(from) > 1.7) {
+				Vec3 near = this.search(a, from, seat, ahead, people);
+				to = to == null || near != null && near.distanceTo(from) < to.distanceTo(from) - 0.5 ? near : to;
+			}
 		}
 
 		if (to == null) {
@@ -1092,8 +1114,11 @@ public final class Room {
 			return false;
 		}
 
-		return this.s.film == null && apart(a, b) > Math.hypot(a.x - b.x, a.z - b.z) && Math.abs(a.y - b.y) < 1.2 || deep(discs(a, a.pos(), a.pose), discs(b, b.pos(), b.pose)) > LEAST;
+		return (this.s.film == null || a.quest.isEmpty() && b.quest.isEmpty()) && apart(a, b) > Math.hypot(a.x - b.x, a.z - b.z) && Math.abs(a.y - b.y) < 1.2 || deep(discs(a, a.pos(), a.pose), discs(b, b.pos(), b.pose)) > LEAST;
 	}
+
+	/** What somebody does with their elbows out. */
+	private static final java.util.Set<String> ELBOWS = java.util.Set.of("cower", "carry", "push", "haul", "stretch");
 
 	/** So far apart two who stand about are at the least (in a film they may stand closer, shoulder to shoulder). */
 	static double apart(Actor a, Actor b) {
@@ -1101,8 +1126,7 @@ public final class Room {
 			return 0.0;
 		}
 
-		// (Whoever cowers has their elbows out.)
-		return Math.min(a.height * a.scale, b.height * b.scale) < 1.4 ? 0.52 : a.act.equals("cower") || b.act.equals("cower") ? 0.86 : 0.7;
+		return Math.min(a.height * a.scale, b.height * b.scale) < 1.4 ? 0.52 : ELBOWS.contains(a.act) || ELBOWS.contains(b.act) ? 0.95 : 0.7;
 	}
 
 	/** Whether somebody is where the player is. */
@@ -1114,7 +1138,7 @@ public final class Room {
 		}
 
 		// (Who only lives here gives them an arm's length; whoever belongs to the scene may stand shoulder to shoulder with them.)
-		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < 0.7 && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
+		return a.quest.isEmpty() && up(a.pose) && !Folk.droid(a.look) && Math.hypot(a.x - me.x, a.z - me.z) < (ELBOWS.contains(a.act) ? 0.95 : 0.7) && Math.abs(a.y - me.y) < 1.2 || deep(discs(a, a.pos(), a.pose), me(me)) > LEAST * 0.5;
 	}
 
 	private static Disc[] me(Vec3 at) {
