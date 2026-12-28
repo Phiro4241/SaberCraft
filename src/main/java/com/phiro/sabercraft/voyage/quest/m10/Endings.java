@@ -393,8 +393,8 @@ public final class Endings {
 				.shot(150, Point.at(349.4, 86.8, 265.6), Point.at(346.9, 86.9, 263.4), Point.at(349.9, 86.9, 266.1), Point.at(346.9, 87.0, 263.4))
 				.fov(0.82).without().free()
 				.at(0, s -> {
-					Actor wenna = s.cast("wenna", Where.map(346.4, 86.0, 264.6, -90.0F));
-					wenna.at(Where.map(346.6, 86.0, 263.6, -80.0F));
+					Actor wenna = s.cast("wenna", Where.map(347.3, 86.0, 262.2, -20.0F));
+					wenna.at(Where.map(347.3, 86.0, 262.2, -20.0F));
 					wenna.pose(Actor.Pose.KNEEL).act("listen");
 				})
 				.say(40, "wenna", "m10.quay.4")
