@@ -119,7 +119,8 @@ final class Astromech extends Machine {
 		float whole = 1.0F - this.heed;
 
 		// The door of his treasure box.
-		boolean open = this.is("open", "count") || whim == 0 && w > 1.0F && w < 6.2F;
+		// (Once more: shut, and open again, so that one really looks.)
+		boolean open = this.is("open") || this.is("count") && this.age > 0.9F || whim == 0 && w > 1.0F && w < 6.2F;
 		this.flap = ease(this.flap, open ? 1.0F : 0.0F, dt * (open ? 5.0F : 7.0F));
 
 		// The dome.
@@ -145,7 +146,8 @@ final class Astromech extends Machine {
 		}
 
 		if (this.is("open", "count")) {
-			low = Math.max(low, 34.0F);
+			// To and fro between what lies in there and who is to admire it.
+			low = Mth.lerp(this.heed > 0.3F ? Mth.clamp(0.5F + 0.9F * Mth.sin(t * 1.1F), 0.0F, 1.0F) : 1.0F, low, 36.0F);
 		} else if (works) {
 			look = Mth.lerp(0.85F, look, -14.0F + 9.0F * Mth.sin(t * 1.3F));
 			low = Mth.lerp(0.8F, low, 12.0F + 5.0F * Mth.sin(t * 2.1F));

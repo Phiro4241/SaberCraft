@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage;
 
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -9,6 +10,7 @@ import java.util.function.Consumer;
  * person's.
  */
 public final class Folk {
+	private static final Set<String> DROIDS = Set.of("repair", "dockdroid", "seventeen", "r2v7", "m31", "lifter", "brush", "courier", "clerk", "lamper", "fogeye", "salvor");
 	private static boolean done;
 
 	private Folk() {
@@ -37,6 +39,8 @@ public final class Folk {
 		resident("merrit", 0.33F, 1.66F, "cane");
 		resident("caro", 0.35F, 1.81F, "");
 		resident("seventeen", 0.46F, 1.8F, "");
+		People.resident("clause", "clerk:0", body(0.34F, 1.85F, ""));
+		People.kind("clerk", body(0.34F, 1.85F, ""));
 		// Who lives farther out, comes and goes, or is met on the way.
 		person("wenna", 0.34F, 1.72F, "cane");
 		person("ilyra", 0.35F, 1.82F, "");
@@ -82,6 +86,12 @@ public final class Folk {
 		kind("dockdroid", 0.46F, 1.85F, "");
 		kind("repair", 0.26F, 0.95F, "");
 		kind("probe", 0.45F, 2.1F, "");
+		kind("lifter", 0.46F, 1.5F, "");
+		kind("brush", 0.26F, 0.45F, "");
+		kind("courier", 0.3F, 1.15F, "");
+		kind("fogeye", 0.4F, 2.1F, "");
+		kind("salvor", 0.5F, 1.0F, "");
+		kind("lamper", 0.33F, 1.9F, "");
 		// The beasts.
 		kind("strider", 0.7F, 3.2F, "");
 		kind("fogjaw", 0.42F, 0.95F, "");
@@ -96,6 +106,14 @@ public final class Folk {
 		kind("anchor", 0.7F, 1.3F, "");
 		kind("oldtooth", 1.0F, 2.3F, "");
 		kind("interrogator", 0.32F, 1.75F, "");
+	}
+
+	/** Whether somebody who looks so is a machine (that goes about by itself, however small it is). */
+	public static boolean droid(String look) {
+		int colon = look.indexOf(':');
+		int plus = look.indexOf('+');
+		int end = colon < 0 ? plus : plus < 0 ? colon : Math.min(colon, plus);
+		return DROIDS.contains(end < 0 ? look : look.substring(0, end));
 	}
 
 	private static Consumer<Actor> body(float radius, float height, String held) {

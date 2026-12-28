@@ -117,6 +117,29 @@ Tik-tik. | Tik-tik.
 Vorsicht. Schwere Last. Vorsicht. Gar keine Last. | Caution. Heavy load. Caution. No load at all.
 Guten Tag. Sie stehen auf einer Markierung. | Good day. You are standing on a marking.
 
+== ~greet.lifter
+Vorsicht hinten. Vorsicht vorn. | Mind your back. Mind your front.
+Ich fahre rückwärts. Ich sage es nur, weil sonst immer alle schreien. | I'm reversing. I only mention it because otherwise everybody screams.
+
+== ~greet.brush
+Füße! | Feet!
+Wisch. Wisch. Füße! | Swish. Swish. Feet!
+
+== ~greet.courier
+Keine Post für dich. Ich habe zweimal nachgesehen. | No post for you. I looked twice.
+Vorsicht, Rad! | Mind the wheel!
+
+== ~greet.fogeye
+[fog] Sichtweite: bis zu dir. Dahinter nichts. | Visibility: as far as you. Nothing beyond that.
+[!fog] Nebel: keiner. Ich bleibe misstrauisch. | Fog: none. I remain suspicious.
+
+== ~greet.salvor
+Ist das deins? Nein? Dann meins. | Is that yours? No? Then it's mine.
+
+== ~greet.lamper
+[night] Bleib im Hellen. Ich mache es so groß, wie es geht. | Stay in the light. I make it as big as I can.
+[!night] Leise. Die Lampen schlafen noch. | Quiet. The lamps are still asleep.
+
 # People who have a name.
 == ~greet.sefa
 Uhrzeit notiert. | Time noted.
@@ -176,6 +199,8 @@ Guten Tag. Ich stehe im Weg, nehme ich an. | Good day. I'm in the way, I take it
 Nummer elf. | Number eleven.
 == ~greet.wenna
 Schritt, Schritt, Zögern, Schritt. Tag. | Step, step, hesitation, step. Hello.
+== ~greet.clause
+Guten Tag. Haben Sie etwas zu unterschreiben? Nein? Schade. | Good day. Do you have anything to sign? No? Pity.
 == ~greet.seventeen
 Guten Tag, Passagier. | Good day, passenger.
 == ~greet.bo
@@ -255,6 +280,34 @@ Tik. | Tik.
 == ~say.dockdroid
 Diese Einheit ist im Dienst. Diese Einheit ist immer im Dienst. Diese Einheit beschwert sich nicht. | This unit is on duty. This unit is always on duty. This unit is not complaining.
 [done:s3] Siebzehn hat uns etwas erzählt. Wir haben es alle gespeichert. | Seventeen told us something. We have all saved it.
+
+== ~say.lifter
+Achthundert Kilo auf einmal. Und dann stellt jemand einen Becher obendrauf und wundert sich. | Eight hundred kilos in one go. And then somebody puts a mug on top and is surprised.
+Unten schwer, oben leicht. Mehr muss man im Leben nicht wissen. | Heavy at the bottom, light at the top. That's all you need to know in life.
+Auf der Kiste steht „oben“. Auf der anderen Seite auch. Dann entscheide ich. | The crate says "this side up". So does the other side. Then it's up to me.
+
+== ~say.brush
+Füße. Füße, bitte. Danke. Füße. | Feet. Feet, please. Thank you. Feet.
+Fleck! ... Nein. Schatten. | Stain! ... No. Shadow.
+
+== ~say.courier
+Stehen bleiben kann ich nicht, sonst falle ich um. Also fass dich kurz. | I can't stand still or I fall over. So keep it short.
+Drei Briefe für die Oberstadt, einer zurück an den Absender. Es ist immer derselbe Absender. | Three letters for the upper town, one back to the sender. It's always the same sender.
+[done:m8, !chapter2.done] Ein paar Türen fehlen. Da lege ich die Briefe eben auf die Schwelle. | A few of the doors are missing. So I just leave the letters on the doorstep.
+
+== ~say.fogeye
+[!fog] Wenig Wind, trockene Luft, der Nebel liegt unten. Da soll er auch bleiben. | Not much wind, dry air, the fog is lying low. Which is where it should stay.
+[fog] Er steigt. Bleib bei den Lampen, bis ich etwas anderes sage. | It's rising. Stay by the lamps until I tell you otherwise.
+Meine Vorhersagen stimmen zu einundneunzig Prozent. Über die anderen neun redet der Hafen heute noch. | My forecasts are right ninety-one per cent of the time. The harbour still talks about the other nine.
+
+== ~say.salvor
+Alles, was liegen bleibt, gehört nach drei Tagen mir. Steh hier also nicht zu lange herum. | Anything left lying about is mine after three days. So don't stand around here too long.
+Im Salz findet man gutes Blech. Und einmal einen Stiefel, in dem noch Geld war. | You find good sheet metal out in the salt. And once a boot with money still in it.
+
+== ~say.lamper
+Jeden Abend dieselben Lampen. Eine davon flackert, wenn sie mich kommen hört. | The same lamps every evening. One of them flickers when it hears me coming.
+Früher hatte ich kurze Beine und eine Leiter. Dann wurde die Leiter gestohlen. | I used to have short legs and a ladder. Then the ladder got stolen.
+[night] Wenn eine ausgeht, sag mir Bescheid. Egal, wie spät es ist. | If one goes out, let me know. No matter how late it is.
 
 # Asleep, or nearly.
 == ~asleep
@@ -382,6 +435,28 @@ Tik-tik-tik. | Tik-tik-tik.
 == ~call.dockdroid
 Kiste elf an Platz elf. Kiste zwölf an Platz elf. Fehler. | Crate eleven to space eleven. Crate twelve to space eleven. Error.
 
+== ~call.lifter
+Links ... links ... nein, das andere Links. | Left ... left ... no, the other left.
+Passt. Passt nicht. Passt. | Fits. Doesn't fit. Fits.
+
+== ~call.brush
+Wisch. Wisch. Fleck! Wisch. | Swish. Swish. Stain! Swish.
+
+== ~call.courier
+Haus vier, Haus fünf, Haus ... wer hat hier die Nummern vertauscht? | House four, house five, house ... who's been swapping the numbers?
+Eilbrief! ... Nein. Rechnung. | Express letter! ... No. A bill.
+
+== ~call.fogeye
+Windstärke zwei. Eine Möwe von links. | Wind force two. One gull, from the left.
+[fog] Er steigt. Alle merken: Er steigt. | It's rising. Everybody take note: it's rising.
+
+== ~call.salvor
+Blech. Blech. Rost. Oh. Kupfer. | Tin. Tin. Rust. Oh. Copper.
+
+== ~call.lamper
+[night] Die erste brennt. Die zweite brennt. Die dritte ... komm schon. | The first one's lit. The second one's lit. The third ... come on.
+[!night] Glas putzen, Docht schneiden, Öl nachfüllen. In dieser Reihenfolge. Leider. | Clean the glass, trim the wick, top up the oil. In that order. Sadly.
+
 == ~call.sefa
 Elf raus, elf rein. So mag ich das. | Eleven out, eleven in. That's how I like it.
 [fog] Wer fehlt? Wer fehlt noch? | Who's missing? Who else is missing?
@@ -408,6 +483,8 @@ Mm-hm-hm, hm ... nein. Hm-hm, hm. | Mm-hm-hm, hm ... no. Hm-hm, hm.
 Der Nächste. ... Keiner? Umso besser. | Next. ... Nobody? All the better.
 == ~call.oda
 So. Jetzt stehst du gerade. | There. Now you're straight.
+== ~call.clause
+Formular sieben verweist auf Formular drei. Formular drei verweist auf mich. | Form seven refers to form three. Form three refers to me.
 == ~call.seventeen
 Passagiere bitte aufrücken. ... Korrektur. | Passengers, please move along. ... Correction.
 == ~call.dax

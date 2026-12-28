@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Folk;
 
 /** Phase 34: someone who lives here, as the residents keep them: with a name and a day, or without one and on a round. */
 public final class Soul {
@@ -109,8 +110,12 @@ public final class Soul {
 	}
 
 	boolean droid() {
-		String kind = this.kind();
-		return kind.equals("repair") || kind.equals("dockdroid") || kind.equals("seventeen") || kind.equals("r2v7") || kind.equals("m31");
+		return Folk.droid(this.a.look);
+	}
+
+	/** Too heavy for stairs and house doors: stays on the floor it works on. */
+	boolean heavy() {
+		return this.kind().equals("lifter");
 	}
 
 	boolean child() {

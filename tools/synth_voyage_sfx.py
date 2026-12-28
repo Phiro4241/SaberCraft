@@ -1704,6 +1704,157 @@ def probe_hum(rng, i):
     return engine(s, 132, rng, 7, 1.1, .12, 3.0, (900, 3500, .08)) + np.sin(2 * np.pi * 1320 * t + 3 * np.sin(2 * np.pi * 2 * t / s)) * .05
 
 
+# --- Droids at their work: all of it small and close, nothing one hears across the street ------------------------------------
+
+@sound("machine_roll", loop=4.0, loud=-31, range_=12)
+def machine_roll(rng, i):
+    """Rubber on stone, a small motor over it."""
+    s = 4.0
+    t = axis(s)
+    road = hiss(s, 60, 420, rng, -3, True) * (.75 + .25 * drift(s, 9, rng)) + hiss(s, 900, 2600, rng, -4, True) * .1
+    tread = np.clip(np.sin(2 * np.pi * 11 * t), 0, 1) ** 3 * hiss(s, 200, 900, rng, -2, True) * .3
+    return road * .7 + tread + engine(s, 176, rng, 6, 1.4, .08, 2.0, (900, 2600, .05)) * .32
+
+
+@sound("machine_fan", loop=4.0, loud=-32, range_=12)
+def machine_fan(rng, i):
+    """Four little fans that hold something up."""
+    s = 4.0
+    t = axis(s)
+    air_ = hiss(s, 260, 1900, rng, -3, True) * (.8 + .2 * np.sin(2 * np.pi * 23 * t))
+    return air_ * .8 + engine(s, 208, rng, 5, 1.5, .1, 3.0, (800, 2400, .06)) * .4 + engine(s, 211, rng, 4, 1.5, .1, 1.0, (800, 2400, .03)) * .3
+
+
+@sound("machine_brush", loop=3.0, loud=-31, range_=12)
+def machine_brush(rng, i):
+    """Bristles round and round on wet stone."""
+    s = 3.0
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for speed, phase, level in ((3, 0, 1), (4, .4, .8)):
+        x += hiss(s, 1100, 6500, rng, -3, True) * (.25 + .75 * np.clip(np.sin(2 * np.pi * (speed * t + phase)), 0, 1) ** 1.5) * level
+
+    return x * .7 + hiss(s, 300, 900, rng, -2, True) * .2 * (.6 + .4 * drift(s, 7, rng))
+
+
+@sound("machine_servo", .22, 4, range_=10)
+def machine_servo(rng, i):
+    """A joint that turns a little and stops."""
+    s = (.34, .5, .26, .62)[i]
+    t = axis(s + .08)
+    top = (540, 460, 640, 400)[i]
+    way = arch(t, s, .4, .5)
+    f = top * (.62 + .38 * way)
+    x = (np.sin(2 * np.pi * turn(f)) + .45 * np.sin(4 * np.pi * turn(f) + 1) + .25 * np.sin(6 * np.pi * turn(f))) * way
+    x += hiss(s + .08, 1500, 5200, rng, -2) * way * .16
+    put(x, s - .02, take("tick", 80 + 3 * i, .5, None, i), .4)
+    return shape(x, low(5200)) * edges(len(t), .008, .05)
+
+
+@sound("machine_chirp", .2, 6, range_=14)
+def machine_chirp(rng, i):
+    """What a droid says to itself: two to five small tones, each droid at its own height."""
+    words = [[(620, .07), (930, .1)], [(880, .05), (880, .05), (700, .12)], [(520, .16)], [(740, .05), (980, .05), (1240, .05), (980, .12)],
+             [(1040, .09), (690, .14)], [(580, .05), (0, .05), (580, .05), (0, .05), (870, .11)]][i]
+    x = np.zeros(int((sum(b for _, b in words) + .2) * RATE))
+    at = .01
+
+    for f, long in words:
+        if f:
+            t = axis(long + .02)
+            bend = f * (1 + .06 * np.sin(np.pi * t / long) * rng.choice([-1, 1]))
+            tone = np.sin(2 * np.pi * turn(bend) + .9 * np.sin(4 * np.pi * turn(bend))) * edges(len(t), .006, .03)
+            put(x, at, tone, rng.uniform(.8, 1))
+
+        at += long + .012
+
+    return hall(shape(x, low(4200)), "room", .12, .25)
+
+
+@sound("machine_lift", .26, 2, range_=14)
+def machine_lift(rng, i):
+    """Oil that pushes a mast up; the chain runs with it."""
+    s = (1.9, 1.5)[i]
+    t = axis(s)
+    way = rise(t, .2) * (1 - rise(t - s + .25, .2))
+    f = curve(t, [(0, 92), (.3, 118), (s - .3, 126 - 34 * i), (s, 84)])
+    x = np.zeros(len(t))
+
+    for k in range(1, 7):
+        x += np.sin(2 * np.pi * k * turn(f) + rng.uniform(0, 6)) * k ** -1.1
+
+    x = x * way * .4 + hiss(s, 700, 3600, rng, -3) * way * .3
+
+    for at in np.arange(.25, s - .25, .085):
+        put(x, at + rng.uniform(0, .01), take("tick", 70, .4, None, int(at * 40)), .16)
+
+    put(x, s - .2, take("clank", 58, .4, None, i), .35)
+    return hall(x * edges(len(t), .02, .08), "room", .1, .25)
+
+
+@sound("machine_winch", .26, 2, range_=14)
+def machine_winch(rng, i):
+    """A thin wire runs off a drum, a magnet bites."""
+    s = (1.7, 1.4)[i]
+    t = axis(s)
+    way = rise(t, .1) * (1 - rise(t - s + .45, .12))
+    x = np.zeros(len(t))
+
+    for at in np.arange(.06, s - .45, .052 - .008 * i):
+        put(x, at, take("tick", 64 + 2 * (int(at * 50) % 2), .5, None, int(at * 31)), .4)
+
+    x += (np.sin(2 * np.pi * turn(curve(t, [(0, 210), (.4, 330), (s, 250)]))) * .25 + hiss(s, 900, 3000, rng, -3) * .16) * way
+    put(x, s - .4, take("clank", 66, .6, None, 3 + i), .6)
+    return hall(x * edges(len(t), .01, .15), "room", .12, .3)
+
+
+@sound("machine_tap", .16, 4, range_=10)
+def machine_tap(rng, i):
+    """A foot with a rubber cup, a little joint after it."""
+    x = np.zeros(int(.3 * RATE))
+    put(x, 0, take("block", 48 + 2 * i, .5, None, i), .5)
+    put(x, .012, take("tick", 62 + i, .4, None, i + 2), .35)
+    t = axis(.3)
+    return shape(x + hiss(.3, 200, 900, rng, -2) * np.exp(-t / .03) * .25, low(3600))
+
+
+@sound("machine_stamp", .24, 2, range_=12)
+def machine_stamp(rng, i):
+    """Ink, paper, done: a stamp comes down on a form."""
+    x = np.zeros(int(.8 * RATE))
+    put(x, .02, take("block", 60, .4, None, i), .25)
+    put(x, .3, take("stomp", 50, .5, None, i), .5)
+    put(x, .302, take("block", 45, .6, None, i + 1), .6)
+    t = axis(.35)
+    put(x, .44, hiss(.35, 1500, 5000, rng, -3) * arch(t, .35, .3) * .16)
+    return shape(x, low(5000))
+
+
+@sound("machine_tink", .16, 3, range_=12)
+def machine_tink(rng, i):
+    """A little glass pane in a lantern of tin, a hinge."""
+    x = np.zeros(int(.9 * RATE))
+    put(x, 0, take("cup", 88 + 3 * i, .5, .7, i), .5)
+    put(x, .09 + .03 * i, take("tick", 76, .5, None, i), .35)
+    t = axis(.28)
+    f = curve(t, [(0, 820 + 90 * i), (.14, 1010 + 60 * i), (.28, 760)])
+    put(x, .22, np.sin(2 * np.pi * turn(f) + .6 * np.sin(2 * np.pi * 57 * t)) * arch(t, .28, .5) * .12)
+    return x * edges(len(x), .001, .3)
+
+
+@sound("machine_bell", .3, 2, range_=18)
+def machine_bell(rng, i):
+    """A bell on a handlebar, twice with the thumb."""
+    x = np.zeros(int(1.6 * RATE))
+
+    for at, level in ((0, 1.0), (.075, .5), (.24 + .05 * i, .85), (.31 + .05 * i, .4)):
+        put(x, at, take("glock", 91, .5, 1.1, i), level * .5)
+        put(x, at, take("glock", 96.4, .4, .8, i), level * .22)
+
+    return x * edges(len(x), .001, .4)
+
+
 @sound("probe_alert", .3, range_=48, subtitle=True)
 def probe_alert(rng, i):
     x = np.zeros(int(1.1 * RATE))

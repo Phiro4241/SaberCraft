@@ -57,7 +57,7 @@ public final class Passing {
 	}
 
 	private static boolean person(Actor a) {
-		return !a.hidden && !a.down() && !a.solid && a.height > 1.0F && a.height < 2.6F && a.radius < 0.7F;
+		return !a.hidden && !a.down() && !a.solid && (a.height > 1.0F || a.height > 0.42F && Folk.droid(a.look)) && a.height < 2.6F && a.radius < 0.7F;
 	}
 
 	private static boolean hinders(Actor a, Actor other) {

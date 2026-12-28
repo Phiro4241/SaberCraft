@@ -97,7 +97,7 @@ import com.phiro.sabercraft.voyage.Where;
  * fight 200 cond                       the same, but it goes on through the breaths between two waves and after a defeat
  * duel ring|hammer|crab|warden|oldtooth [phase]   a great opponent there, the fight begins (flag tmp.won when beaten)
  * wild / bring herd.1                  which animals are about and what they cost;  those of a mark come at once
- * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them
+ * folk / by sefa [3.5 1.5]            who lives near and what it costs;  behind somebody, looking at them (by, cam @, look @: also a kind, as lifter: the nearest)
  * event cart / step broke 30 / events  a small event at once;  until it is at that step (a/b: one of them; "none": over);  which goes on
  * dialogs r.                           every conversation whose name begins so, to its end, with all kinds of answers
  * flights [m1.]                       flies all films (whose name begins so) in a moment: no ship of the story may jump, spin or fly backwards
@@ -410,7 +410,8 @@ public final class VoyagePlay {
 				}
 			}
 			case "talk" -> {
-				this.context.runOnClient(client -> VoyageClient.send("talk", first));
+				String whom = this.compute(s -> who(s, first) == null ? first : who(s, first).key);
+				this.context.runOnClient(client -> VoyageClient.send("talk", whom));
 				this.pause(4);
 
 				if (!this.<Boolean>compute(s -> s.talking() || s.filming())) {
@@ -665,7 +666,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "by" -> this.server(s -> {
-				com.phiro.sabercraft.voyage.Actor actor = s.actor(first);
+				com.phiro.sabercraft.voyage.Actor actor = who(s, first);
 
 				if (actor == null && s.spot(first) != null) {
 					// (A thing to use: a step from it, where one can stand.)
@@ -1367,7 +1368,7 @@ public final class VoyagePlay {
 
 			Vec3 at = this.compute(s -> {
 				if (words[2].startsWith("@")) {
-					var actor = s.actor(words[2].substring(1));
+					var actor = who(s, words[2].substring(1));
 					return actor == null ? null : actor.pos();
 				}
 
@@ -1491,11 +1492,26 @@ public final class VoyagePlay {
 		this.context.waitTicks(2);
 	}
 
+	/** Somebody by their name, else the nearest who looks so ({@code lifter}). */
+	private static com.phiro.sabercraft.voyage.@Nullable Actor who(VoyageSession s, String key) {
+		com.phiro.sabercraft.voyage.Actor best = s.actor(key);
+
+		if (best == null) {
+			for (com.phiro.sabercraft.voyage.Actor actor : s.actors()) {
+				if (actor.place.equals(s.place()) && (actor.look + ":").startsWith(key + ":") && (best == null || actor.distance(s.pos()) < best.distance(s.pos()))) {
+					best = actor;
+				}
+			}
+		}
+
+		return best;
+	}
+
 	/** An actor's chest or a mark, in the world. */
 	private Vec3 point(String at) {
 		return this.compute(s -> {
 			if (at.startsWith("@")) {
-				var actor = s.actor(at.substring(1));
+				var actor = who(s, at.substring(1));
 
 				if (actor == null && s.spot(at.substring(1)) != null) {
 					return s.world(s.spot(at.substring(1)).at);
@@ -1614,7 +1630,7 @@ public final class VoyagePlay {
 			shot = new ArrivalFilm.Shot(at, (float) number(words, 4, 0), (float) number(words, 5, 0));
 		} else {
 			Vec3 at = this.point(words[1]);
-			float yaw = this.compute(s -> words[1].startsWith("@") ? s.actor(words[1].substring(1)).yaw : Where.of(words[1]).yaw());
+			float yaw = this.compute(s -> words[1].startsWith("@") ? who(s, words[1].substring(1)).yaw : Where.of(words[1]).yaw());
 			Vec3 from = new Where("", at, yaw).step(number(words, 2, 0), number(words, 3, 0.4), number(words, 4, 3.0)).at();
 			Vec3 way = at.subtract(from);
 			shot = new ArrivalFilm.Shot(from, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));

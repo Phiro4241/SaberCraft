@@ -216,6 +216,60 @@ a: Diiuu. | Deeoo.
 b: Ich habe eine Dichtung. | I have a gasket.
 a: BWIIP! | BWEEP!
 
+== x.droid.stain
+<<chat docker,man,old brush - ->>
+a: Da, du hast etwas übersehen. | There, you missed a bit.
+b: Fleck? | Stain?
+a: Nein, das ist die Katze. | No, that's the cat.
+b: Fleck. | Stain.
+
+== x.droid.feet
+<<chat woman,fisher brush - ->>
+a: Er sagt immer nur „Füße“. | All it ever says is "feet".
+b: Füße! | Feet!
+a: Siehst du? Heb sie an, dann ist er zufrieden. | See? Just lift them up and it's happy.
+
+== x.droid.fragile
+<<chat docker lifter - ->>
+a: Stell die hier oben drauf. | Put this one on top.
+b: Auf der hier steht „zerbrechlich“. | This one says "fragile".
+a: Und auf der darunter? | And the one below it?
+b: Da stand das auch mal. | It used to say so on that one, too.
+
+== x.droid.bill
+<<chat woman,man,old,docker courier - 6-20>>
+a: Ist etwas für mich dabei? | Anything for me?
+b: Eine Rechnung. | A bill.
+a: Dann bin ich nicht zu Hause. | Then I'm not at home.
+b: Du stehst vor mir. | You're standing in front of me.
+a: Eben. Nicht zu Hause. | Exactly. Not at home.
+
+== x.droid.lap
+[done:m1] <<chat r2v7 courier ->>
+a: Bwiip bwiip? | Bweep bweep?
+b: Nein, du darfst nicht damit fahren. Das bin ich. | No, you can't have a ride on it. That's me.
+a: Diiuu. | Deeoo.
+
+== x.droid.knee
+<<chat fisher,old,docker fogeye - ->>
+a: Und? Kommt der Nebel heute hoch? | Well? Is the fog coming up today?
+b: Zu dreißig Prozent. | Thirty per cent.
+a: Mein Knie sagt siebzig. | My knee says seventy.
+b: Ich notiere das Knie. | I'll make a note of the knee.
+
+== x.droid.hammer
+<<chat docker,man,fisher salvor - ->>
+a: Das ist mein Hammer! | That's my hammer!
+b: Er lag da. | It was lying there.
+a: Ich stand daneben! | I was standing right next to it!
+b: Du lagst nicht. Sonst hätte ich dich auch mitgenommen. | You weren't lying down. Or I'd have taken you as well.
+
+== x.droid.stars
+<<chat child,woman lamper - 18-24>>
+a: Machst du die ganz da oben auch an? | Do you light those right up there, too?
+b: Das sind Sterne. Da reiche ich nicht hin. | Those are stars. I can't reach them.
+a: Noch nicht. | Not yet.
+
 == x.boats
 [done:m10] <<chat fisher,docker fisher,docker,man quarter.quay,quarter.dock 6-21>>
 a: Und das soll schwimmen? | And that's supposed to float?

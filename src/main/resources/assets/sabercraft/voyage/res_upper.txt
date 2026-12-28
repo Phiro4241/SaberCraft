@@ -392,3 +392,51 @@ Wenn du einen Namen suchst: von links nach rechts, und dann mit dem Finger. | If
 [night] Die Tür bleibt nachts auf. Die da drin gehen ja nicht. | The door stays open at night. It's not as if they're leaving.
 [c2.feared>=4] Von dir schnitze ich manchmal den ersten Buchstaben und lege ihn wieder weg. Gib auf dich acht. | Sometimes I carve your first letter and put it away again. Take care of yourself.
 [done:m8] Ich habe heute einen Löffel geschnitzt. Einfach so. Er ist schief. Ich bin sehr stolz. | I carved a spoon today. Just like that. It's crooked. I'm very proud.
+
+# --- Clause, the clerk droid ----------------------------------------------------------------------------------------------
+
+== r.clause.first
+<<about clause 9>>
+clause: Schreibdroide, Baujahr unleserlich. Ich übersetze, beglaubige und hebe auf. Womit darf ich anfangen? | Clerk droid, year of manufacture illegible. I translate, I certify and I keep things. Where may I start?
+* Was übersetzt du? | What do you translate?
+* Was hebst du auf? | What do you keep? -> keep
+clause: Meistens das, was die Leute sagen, in das, was sie meinen. Dafür gibt es kein Formular. Ich habe eines entworfen. | Mostly what people say into what they mean. There is no form for that. I have designed one.
+-> END
+@keep
+clause: Alles. Auch die Einkaufszettel. In hundert Jahren sind das Urkunden. | Everything. Shopping lists as well. In a hundred years those will be historical documents.
+
+== r.clause.forms
+[!done:m4] <<about clause 6>>
+clause: Das Imperium hat mir vierhundert Vordrucke geschickt. Auf jedem fehlt ein Feld. Ich trage das nach. | The Empire has sent me four hundred forms. Every one of them has a box missing. I add it by hand.
+* Welches Feld? | Which box?
+* Liest das jemand? | Does anybody read that? -> read
+clause: „Grund der Einreise“. Vorgesehen war nur „Grund der Festnahme“. | "Reason for entry". They had only provided for "reason for arrest".
+-> END
+@read
+clause: Ein Herr in der Zollfeste. Er schreibt jedes Mal zurück, ich möge aufhören. Es ist ein reger Briefwechsel. | A gentleman at the Customs Fort. He writes back every time, asking me to stop. It is a lively correspondence.
+
+== r.clause.friend
+[done:m1] <<about clause 6>>
+clause: Ihr Astromech war hier. Er wollte sich ins Register eintragen lassen. | Your astromech was here. He wanted to be entered in the register.
+* Und, hast du? | And, did you?
+* Er kann doch gar nicht sprechen. | But he can't even talk. -> talk
+clause: Selbstverständlich. Bei „Beruf“ hat er auf Ihr Bild gezeigt. Ich habe „Freund“ geschrieben. | Of course. Under "occupation" he pointed at a picture of you. I wrote "friend".
+-> END
+@talk
+clause: Er piepst. Ich beherrsche elf Arten von Piepsen. Das war sehr höfliches. | He beeps. I have a command of eleven kinds of beeping. This was the very polite kind.
+
+== r.clause.fire
+[done:m8] <<about clause 7>>
+clause: In der Nacht, als es brannte, habe ich das Register hinausgetragen. Es ist angesengt, aber jeder Name ist noch zu lesen. | On the night of the fire I carried the register outside. It is singed, but every name can still be read.
+* Warum gerade das Register? | Why the register, of all things?
+* Und wie geht es dir? | And how are you? -> you
+clause: Weil darin steht, dass es die Leute gibt. Das vergisst man schnell, wenn es keiner aufschreibt. | Because it says that these people exist. That is quickly forgotten if nobody writes it down.
+-> END
+@you
+clause: Ein Knie klemmt, und mein Schnurrbart ist verbogen. Danke der Nachfrage. Dafür hatte bisher niemand ein Feld. | One knee is stuck, and my moustache is bent. Thank you for asking. Until now, nobody has had a box for that.
+
+== ~r.clause
+Bitte warten Sie. ... Danke. Mehr war es nicht. | Please wait. ... Thank you. That was all.
+Ich schreibe gerade auf, dass Sie hier sind. Fertig. Sie waren hier. | I am just noting down that you are here. Done. You were here.
+[night] Das Amt ist geschlossen. Ich bleibe trotzdem stehen. | The office is closed. I shall go on standing here all the same.
+[done:m10] Seit das Wasser zurück ist, will jeder ein Boot anmelden. Auch Leute ohne Boot. | Since the water came back, everybody wants to register a boat. Even people without a boat.

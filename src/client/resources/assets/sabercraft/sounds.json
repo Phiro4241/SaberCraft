@@ -3552,6 +3552,162 @@
       }
     ]
   },
+  "voyage.machine_roll": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_roll",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.machine_fan": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_fan",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.machine_brush": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_brush",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.machine_servo": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_servo1",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_servo2",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_servo3",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_servo4",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "voyage.machine_chirp": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_chirp1",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_chirp2",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_chirp3",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_chirp4",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_chirp5",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_chirp6",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "voyage.machine_lift": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_lift1",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_lift2",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "voyage.machine_winch": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_winch1",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "sabercraft:voyage/machine_winch2",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "voyage.machine_tap": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_tap1",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_tap2",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_tap3",
+        "attenuation_distance": 10
+      },
+      {
+        "name": "sabercraft:voyage/machine_tap4",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "voyage.machine_stamp": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_stamp1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/machine_stamp2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.machine_tink": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_tink1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/machine_tink2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "sabercraft:voyage/machine_tink3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "voyage.machine_bell": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/machine_bell1",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/machine_bell2",
+        "attenuation_distance": 18
+      }
+    ]
+  },
   "voyage.probe_alert": {
     "subtitle": "subtitles.sabercraft.voyage.probe_alert",
     "sounds": [

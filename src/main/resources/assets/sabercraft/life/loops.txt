@@ -51,7 +51,7 @@ town.idle.11 count:datapad+write:datapad+point 30-50 | town.dock.fuel+1.5,0 writ
 = dock.weld docker,man 7-18 x2 w1.5
 @324,80,204.4,-180 weld:welder 40-70 | @330.5,80,203.5,-180 weld:welder+hammer:hammer 40-70 | @342,80,206.3,90 hammer:hammer+repair:wrench 30-60
 = dock.repair repair,repair,dockdroid 0-24 x2 w1.8
-@330.4,80,206.5,0 repair 20-40 | @326,80.25,238.3,45 repair 20-40 | town.idle.13+1.4,0 think 10-18 | @322.5,80,203.5,-90 repair 20-40
+@330.4,80,206.5,90 repair 20-40 | @326,80.25,238.3,45 repair 20-40 | town.idle.13+1.4,0 think 10-18 | @322.5,80,203.5,-90 repair 20-40
 = dock.edge docker,docker 9-17.5,11.5-13 w1.4
 town.dock.corner.seat smoke:pipe+eat:bread+laugh 50-90 | town.idle.12 stretch+talk 20-40
 = quay.carry docker,docker,fisher 6-18.5 x3 w2.4
@@ -76,6 +76,41 @@ town.quay.club talk+laugh+drink:mug 40-80 | town.idle.18 talk+crossed 30-50
 town.droidyard+1.4,-0.4 repair 40-70 | town.droidyard.bench think 30-60
 = yard.fix man,woman 9-18 w1.2
 town.droidyard.bench tinker:tool+repair:wrench 50-90 | town.droidyard+1.6,1 think+point 14-24
+
+# --- Droids at their work ----------------------------------------------------------------------------------------------------
+
+= lift.dock lifter 0-24 w2.4
+@311.2,80,219.3,-90 haul:crate 9-14 *0.9 | @321.5,80,209.8,180 ~carry:crate haul:crate 9-14 *1.1 | town.idle.13 ~carry:crate haul:crate+think 9-14 *1.1 | @310.3,80,226.5,90 count 8-12 *1.3
+= lift.quay lifter 6-19 w1.6
+town.quay.plaza+1.2,-1.4 haul:crate 9-14 *0.9 | town.quay.north+0.8,-1.2 ~carry:crate haul:crate 9-14 *1.1 | @318.4,86,291.1,90 ~carry:crate haul:crate 9-14 *1.1 | town.quay.plaza+0.6,2 think 8-12 *1.3
+= wash.streets brush 0-24 w2
+town.idle.5 sweep 7-12 *0.7 | town.idle.6 sweep 7-12 *0.7 | town.idle.7 sweep 7-12 *0.7 | town.market.mid+1,0.6 sweep 7-12 *0.7 | town.idle.8 sweep+think 7-12 *0.7
+= wash.quay brush 0-24 w1.4
+town.quay.plaza+-1,2 sweep 7-12 *0.7 | town.idle.19 sweep 7-12 *0.7 | town.quay.plaza+1.2,-1.4 sweep 7-12 *0.7 | town.quay.south+-1,0.6 sweep 7-12 *0.7 | town.idle.20 sweep+think 7-12 *0.7
+= wash.bar brush 1-11 w1.6
+town.cantina.in sweep 8-14 *0.6 | town.cantina.in+-1.6,1 sweep 8-14 *0.6 | town.cantina.in+1,1.2 sweep 8-14 *0.6
+= post.town courier 6.5-19.5 w2.4
+town.harbour.door+0,0.9 trade+think 7-11 *1.8 | town.workshop.door+0,0.6 knock 6-9 *2.1 | town.house5.door+0,0.2 knock 6-9 *2.1 | town.house4.door+0,1 knock 6-9 *2.1 | town.house1.door+0,-1.8,180 knock 6-9 *2.1 | town.notice+0.8,0.3 read 7-11 *2.1 | town.market.mid think 6-9 *2.1
+= post.quay courier 7-18.5 w1.6
+town.quay.gate+0.4,-2 think 7-11 *2.1 | town.quay.south+0.6,0 trade 6-9 *2.1 | town.quay+1.5,-2 read 7-11 *2.1 | town.quay.plaza+0.6,2 trade+think 6-9 *2.1
+= post.up courier 8-18 w1.8
+upper.gate+-1.4,0.4 think 7-11 *1.8 | upper.hall.door+0,1 trade+think 7-11 *2 | upper.idle.6 trade 6-9 *2 | upper.idle.1 think 6-9 *2 | upper.idle.4 read 7-11 *2
+= wash.up brush 0-24 w1.4
+upper.idle.1 sweep 7-12 *0.7 | upper.idle.2 sweep 7-12 *0.7 | upper.square+2,2 sweep 7-12 *0.7 | upper.idle.7 sweep+think 7-12 *0.7
+= eye.quay fogeye 0-24 w1.6
+town.quay.edge+1.2,0 lookout 20-36 *0.9 | town.quay.lamp+1,1 think+lookout 16-26 *0.9 | town.slip.top+0.6,0.4 lookout+write 16-30 *0.9 | town.idle.16 think 12-20 *0.9
+= eye.light fogeye 0-24 w3
+light.garden lookout+think 20-36 *0.9 | light.top lookout+write 20-36 *0.9 | @464.4,112,241,180 think 14-24 *0.9 | @461.6,112,230.4,-90 lookout 16-26 *0.9
+= salvage.yard salvor 0-24 w1.8
+town.droidyard+1.4,-0.4 repair+tinker 20-36 *1 | @317.6,86,291.4,100 count 12-20 *1 | @293.6,86,296.9,-180 tinker+count 14-24 *1 | @315.2,86,291.8,-180 count+tinker 20-36 *1
+= salvage.mist salvor 6-20 w1.4
+mist.work.3 count+tinker 20-36 *0.9 | mist.work.4 count 14-24 *0.9 | mist.work.5 repair+count 20-36 *0.9
+= salvage.trench salvor 0-24 w3 [done:m6]
+trench.mine haul+tinker 20-36 *0.9 | trench.mine+4,2 count 12-20 *0.9 | trench.mine+1,-2.4,180 count 14-24 *0.9
+= lamps.care lamper 7.5-17 w1.4
+town.lamp.2 tinker:tool+think 24-40 | town.market.lamps+0,1.7,180 trade+think 14-24 | town.lamp.3 tinker:tool+stretch 24-40 | town.lamp.9 tinker:tool+stretch 24-40 | town.lamp.8 tinker:tool+hum 24-40
+= lamps.round lamper 20.2-24,0-5.4 w1.8
+town.lamp.1 lookout+think 16-28 | town.lamp.3 tinker:tool+think 16-28 | town.lamp.9 lookout+hum 16-28 | town.lamp.7 think+stretch 16-28 | town.lamp.10 tinker:tool+lookout 16-28
 
 # --- Houses and stairs, the commons ---------------------------------------------------------------------------------------------------
 
@@ -113,9 +148,9 @@ town.dock.gallery lookout+point 30-60 | town.checkpoint+3.4,2.6,-90 lookout+salu
 town.idle.5 sweep:broom+stretch 24-44 | town.house7.door+1.8,1 sweep:broom 20-36 | town.idle.8 sweep:broom+talk 24-40
 = shutters man,woman 18.3-20 x2 w1.8 once
 town.house4.door+3,1.12 open+hum 8-12 | town.house1.door+4.1,-1.92,180 open+hum 8-12 | town.lamp.1 light:torch 6-10
-= lamps old,man 18.4-20.2 w2.2 once
+= lamps lamper,lamper,old 18.4-20.2 w3 once
 town.lamp.1 light:torch 6-9 | town.lamp.2 light:torch 6-9 | town.lamp.4 light:torch 6-9 | town.lamp.3 light:torch 6-9 | town.lamp.9 light:torch 6-9 | town.lamp.8 light:torch 6-9 | town.lamp.7 light:torch 6-9 | town.lamp.10 light:torch 6-9
-= lamps.out old,man 5.6-6.8 w1.6 once
+= lamps.out lamper,old 5.6-6.8 w2 once
 town.lamp.7 stretch+count 6-9 | town.lamp.8 count 6-9 | town.lamp.9 stretch 6-9 | town.lamp.3 count 6-9 | town.lamp.2 count 6-9 | town.lamp.1 stretch 6-9
 = stroll man+woman 17-22.5 x2 w1.7
 town.quay+1.6,1 lookout+listen 30-50 | town.quay.plaza talk+laugh 20-36 | town.slip.top+-1,-1 lookout+talk 24-40 | town.square+1.5,-1 talk 20-36
