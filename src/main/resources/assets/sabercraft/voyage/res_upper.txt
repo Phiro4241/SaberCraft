@@ -5,438 +5,438 @@
 
 == r.ansa.first
 [!done:m8] <<about ansa 9>>
-~: Sie nimmt dein Handgelenk, bevor sie dich ansieht, und zählt. | She takes your wrist before she looks at you, and counts. <<does ansa takehand>>
-ansa: Achtundachtzig im Stehen. Entweder du hast Angst vor Ärzten, oder du bist zu Fuß gekommen. | Eighty-eight, standing still. Either you're afraid of doctors or you walked here.
+~: Ansa greift sofort nach deinem Handgelenk und fühlt den Puls. | Ansa reaches for your wrist at once and takes your pulse. <<does ansa takehand>>
+ansa: Dein Puls ist ziemlich schnell. Hast du Angst vor Ärzten, oder bist du gerannt? | Your pulse is rather fast. Are you afraid of doctors, or have you been running?
 * Beides. | Both.
 * Mir fehlt nichts. | There's nothing wrong with me. -> fine
-ansa: Eine ehrliche Antwort. Die schreibe ich auf, davon habe ich diese Woche erst zwei. | An honest answer. I'll write that down, it's only my second this week.
+ansa: Endlich mal jemand Ehrliches! | Somebody honest at last!
 -> rule
 @fine
-ansa: Das sagen alle. Manche davon tropfen dabei. | Everybody says that. Some of them are dripping at the time.
+ansa: Das sagen alle. Sogar die, die mir gerade den Boden vollbluten. | Everybody says that. Even the ones who are bleeding all over my floor.
 @rule
-ansa: Hier drin gilt eine einzige Regel. Draußen kannst du sein, was du willst. Hier bist du ein Puls. | There is one rule in here. Outside you can be whatever you like. In here you are a pulse.
-* Auch die in Weiß? | Even the ones in white?
+ansa: Hier drin gilt nur eine Regel: Ich behandle jeden, egal auf welcher Seite er steht. | There's only one rule in here: I treat everybody, no matter which side they're on.
+* Auch Sturmtruppler? | Even stormtroopers?
 * Einverstanden. | Fair enough. -> END
-~: Auf dem Haken neben der Tür hängt ein Helm. Er gehört niemandem, der gerade hier ist. | A helmet hangs on the hook by the door. It belongs to nobody who is here right now. <<does ansa look@behind>>
-ansa: Die husten genauso. Der Nebel fragt nicht nach dem Dienstgrad. | They cough just the same. The fog doesn't ask for rank.
+~: Neben der Tür hängt der Helm eines Sturmtrupplers. | A stormtrooper's helmet is hanging by the door. <<does ansa look@behind>>
+ansa: Ja. Vom Nebel werden die genauso krank wie wir. | Yes. The fog makes them just as ill as us.
 
 == r.ansa.after1
 [done:m1, !done:m3] <<about ansa 6>>
-ansa: Pip war hier. Zwei Schürfwunden und eine Geschichte. Die Schürfwunden sind schon zu. | Pip was here. Two grazes and a story. The grazes have closed already.
+ansa: Pip war gestern hier, mit zwei Schrammen und einer langen Geschichte. | Pip was here yesterday, with two grazes and a long story.
 * Und die Geschichte? | And the story?
 * Geht es ihm gut? | Is he all right? -> well
-ansa: Wächst. Gestern waren es drei Nebelhunde. Heute Morgen sieben. Ich beobachte das. | Growing. Yesterday it was three fogjaws. This morning seven. I'm monitoring it.
+ansa: Die wird immer länger. Gestern waren es drei Nebelhunde, heute Morgen schon sieben. | It keeps growing. Yesterday it was three fogjaws, this morning it was seven.
 -> END
 @well
-ansa: Er schläft mit Licht. Das ist keine Krankheit. Das ist hier Allgemeinbildung. | He sleeps with the light on. That isn't an illness. Around here it's general knowledge.
+ansa: Ja. Er schläft nur noch mit Licht. Aber das tun hier fast alle. | Yes. He only sleeps with the light on now. But so does nearly everybody here.
 
 == r.ansa.sleep
 [done:m1] <<about ansa 3 at:town.medic>>
-~: Drei Becher stehen auf dem Tisch. Alle drei sind halb voll und kalt. | There are three mugs on the desk. All of them half full and cold. <<does ansa look@down>>
+~: Auf dem Tisch stehen drei halb volle Becher mit kaltem Tee. | There are three half-full mugs of cold tea on the desk. <<does ansa look@down>>
 * Wann hast du zuletzt geschlafen? | When did you last sleep?
-* Soll ich neuen machen? | Shall I make fresh? -> tea
+* Soll ich dir frischen Tee machen? | Shall I make you some fresh tea? -> tea
 ansa: Was für ein Tag ist heute? | What day is it today?
-~: Du sagst es ihr. Sie rechnet kurz und behält das Ergebnis für sich. | You tell her. She does a quick sum and keeps the result to herself. <<does ansa tally>>
-ansa: Ich höre Leute atmen. Das ist mein Problem. Wenn keiner atmet, liege ich wach, und wenn einer atmet, passe ich auf. <<set res.ansa.sleep>> | I listen to people breathing. That's my trouble. When nobody's breathing I lie awake, and when somebody is, I keep watch.
+~: Du sagst es ihr. Sie rechnet nach und erschrickt. | You tell her. She works it out and looks shocked. <<does ansa tally>>
+ansa: Vor zwei Tagen, glaube ich. Ich bin hier die einzige Ärztin. Wenn ich schlafe, passt niemand auf die Kranken auf. <<set res.ansa.sleep>> | Two days ago, I think. I'm the only doctor here. If I sleep, there's nobody to watch over the patients.
 -> END
 @tea
-~: Du setzt Wasser auf. Als du dich umdrehst, schläft sie im Sitzen, den Stift noch in der Hand. Genau eine Minute lang. | You put water on. When you turn round, she is asleep sitting up, the pen still in her hand. For exactly one minute. <<does ansa nodoff>>
-ansa: Ich habe nachgedacht. <<set res.ansa.sleep; set res.ansa.tea; add c2.kind 1>> | I was thinking.
+~: Als du dich mit dem Tee umdrehst, ist sie im Sitzen eingeschlafen. Nach einer Minute schreckt sie hoch. | When you turn round with the tea, she has fallen asleep sitting up. After a minute she wakes with a start. <<does ansa nodoff>>
+ansa: Ich habe nicht geschlafen! Ich habe nachgedacht! ... Danke für den Tee. <<set res.ansa.sleep; set res.ansa.tea; add c2.kind 1>> | I wasn't asleep! I was thinking! ... Thank you for the tea.
 * Natürlich. | Of course.
 
 == r.ansa.fort
 [done:m1, !done:m4] <<about ansa 4>>
-ansa: Donnerstags gehe ich in die Zollfeste. Man lässt mich untersuchen. Fragen lässt man mich nicht. | On Thursdays I go to the Customs Fort. They let me examine. They don't let me ask.
-* Warum gehst du hin? | Why do you go?
-* Wen untersuchst du da? | Who do you examine there? -> who
-ansa: Weil sonst keiner kommt. Und weil sie mir dafür Ampullen geben, die ich dann hier in Leute spritze, die sie nicht leiden können. Frag mich nicht, ob das aufgeht. | Because otherwise nobody would. And because they pay me in vials, which I bring back here and inject into people they can't stand. Don't ask me whether that adds up.
+ansa: Jeden Donnerstag untersuche ich die Gefangenen in der Zollfeste. Mit ihnen reden darf ich nicht. | Every Thursday I examine the prisoners in the Customs Fort. I'm not allowed to talk to them.
+* Warum hilfst du dem Imperium? | Why do you help the Empire?
+* Wen hält das Imperium dort gefangen? | Who are they holding there? -> who
+ansa: Ich helfe den Gefangenen, nicht dem Imperium. Und als Bezahlung bekomme ich Medikamente. Ohne die könnte ich hier niemanden behandeln. | I'm helping the prisoners, not the Empire. And they pay me in medicine. Without that I couldn't treat anyone here.
 -> END
 @who
-ansa: Leute, die auf dem Blatt eine Nummer haben. Ich schreibe daneben, wie es ihnen geht. Für die Nummer ist in dem Kästchen Platz. Für das andere nicht. | People who have a number on their form. I write down how they are. There's a box for the number. There isn't one for the other thing.
+ansa: Ich kenne nur ihre Nummern. Nach ihren Namen darf ich nicht fragen. Letzten Donnerstag war ein Kind dabei. | I only know their numbers. I'm not allowed to ask their names. Last Thursday there was a child among them.
 
 == r.ansa.after3
 [done:m3, !done:m4] <<about ansa 6>>
-~: Sie zieht dir mit einer Pinzette etwas aus dem Ärmel. Es ist ein Salzkristall, so lang wie ein Fingernagel. | With a pair of tweezers she pulls something out of your sleeve. It is a salt crystal as long as a fingernail. <<does ansa pluck>>
-ansa: Das war auf dem Weg nach innen. | This one was on its way in.
+~: Ansa zieht dir mit einer Pinzette einen langen Salzsplitter aus dem Ärmel. | With a pair of tweezers Ansa pulls a long splinter of salt out of your sleeve. <<does ansa pluck>>
+ansa: Der hätte dich böse verletzen können. | That could have given you a nasty wound.
 * Danke. | Thank you.
 * Kann ich ihn behalten? | Can I keep it? -> keep
-ansa: Trink. Drei Liter. Auf der Ebene merkt man nicht, dass man vertrocknet. Man merkt nur, dass man anfängt, Dinge zu sehen. | Drink. Three litres. On the flats you don't notice yourself drying out. You only notice when you start seeing things.
-* Was, wenn die Dinge echt sind? | What if the things are real?
-ansa: Dann trink vier. | Then drink four.
+ansa: Und trink genug, drei Liter am Tag! Auf der Salzebene trocknet man aus, ohne es zu merken, und dann sieht man Dinge, die gar nicht da sind. | And drink plenty, three litres a day! Out on the salt flats you dry out without noticing, and then you see things that aren't there.
+* Und wenn die Dinge doch da sind? | And what if the things really are there?
+ansa: Dann trink vier Liter. | Then drink four litres.
 -> END
 @keep
-ansa: Das fragen sonst nur Kinder. Hier. Nicht in den Mund. | Usually only children ask that. Here. Not in your mouth.
+ansa: Das fragen mich sonst nur Kinder. Hier, bitte. | Usually only children ask me that. Here you are.
 
 == r.ansa.after4
 [done:m4, !done:m6] <<about ansa 6>>
-~: Sie wäscht sich die Hände. Sie waren schon sauber. Sie wäscht sie noch einmal. | She is washing her hands. They were clean already. She washes them again. <<does ansa wash>>
-ansa: „Transportfähig.“ Das steht unter jedem Blatt aus der Feste. In meiner Schrift. | "Fit for transport." It's at the bottom of every form from the fort. In my handwriting.
-* Du wolltest sie da herausholen. | You were trying to get them out of there.
-* Wusstest du, wohin? | Did you know where to? -> where
-ansa: Ich wollte, dass sie nicht dort sterben. Ich habe nicht gefragt, wo dann. | I wanted them not to die there. I didn't ask where instead.
+~: Ansa wäscht sich die Hände, obwohl sie längst sauber sind. | Ansa is washing her hands, although they have long been clean. <<does ansa wash>>
+ansa: „Transportfähig“ musste ich auf die Zettel der Gefangenen schreiben. Ich habe mir eingeredet, dass das gut für sie ist. | I had to write "fit for transport" on the prisoners' forms. I told myself it was good for them.
+* Du wolltest, dass sie dort herauskommen. | You wanted them to get out of there.
+* Wusstest du, wohin man sie bringt? | Did you know where they were being taken? -> where
+ansa: Ja. Aber ich habe nie gefragt, wohin sie gebracht werden. Das hätte ich tun müssen. | Yes. But I never asked where they were being taken. I should have.
 -> child
 @where
-ansa: Nein. Ich habe auch nicht gefragt. Das ist nicht dasselbe wie nicht wissen. | No. I didn't ask either. That's not the same as not knowing.
+ansa: Nein. Und ich habe auch nicht gefragt. Das werfe ich mir vor. | No. And I didn't ask, either. I blame myself for that.
 @child
-[!c2.taken.elin] ansa: Auf einem der Blätter stand „sechs Jahre“. Sie sitzt jetzt da drüben und zählt meine Tupfer. | One of the forms said "six years old". She's sitting over there now, counting my swabs.
-[c2.hale.saved] ansa: Und der auf Bett eins wacht jedes Mal auf, wenn sie bei zwanzig ist. | And the one in bed one wakes up every time she gets to twenty.
-ansa: Ich schreibe nie wieder etwas unter ein Blatt, das ich nicht laut vorlesen kann. <<set res.ansa.fort>> | I will never again sign anything I couldn't read out loud.
+[!c2.taken.elin] ansa: Auf einem Zettel stand: „weiblich, sechs Jahre“. Das war Elin. Jetzt sitzt sie da drüben und zählt meine Tupfer. | One of the forms said: "female, six years old". That was Elin. Now she's sitting over there, counting my swabs.
+[c2.hale.saved] ansa: Und ihr Vater in Bett eins wird jedes Mal wach, wenn er sie zählen hört. | And her father in bed one wakes up every time he hears her counting.
+ansa: Für das Imperium unterschreibe ich nie wieder etwas. <<set res.ansa.fort>> | I'll never sign anything for the Empire again.
 
 == r.ansa.after6
 [done:m6, !done:m8] <<about ansa 6>>
-ansa: Vierzehn Jahre bin ich hier. Jedes Jahr im selben Monat, in derselben Woche, will die halbe Stadt ein Schlafmittel. | I've been here for fourteen years. Every year, in the same month, in the same week, half the town wants something to help them sleep.
-ansa: Ich habe es für eine Allergie gehalten. | I took it for an allergy.
-* Es ist eine Nacht. | It's a night.
+ansa: Ich bin seit vierzehn Jahren hier. Und jedes Jahr in derselben Woche kann die halbe Stadt nicht schlafen. | I've been here for fourteen years. And every year, in the same week, half the town can't sleep.
+ansa: Ich dachte immer, es wäre eine Allergie. | I always thought it was an allergy.
+* In dieser Woche ist das Meer verschwunden. Und die Kinder. | That's the week the sea disappeared. And the children.
 * Hat dir nie jemand etwas gesagt? | Did nobody ever tell you? -> told
-ansa: Ja. Das hat mir jetzt jemand gesagt. Nach vierzehn Jahren und vier Bechern. | Yes. Somebody has told me now. After fourteen years and four mugs.
+ansa: Ja, das weiß ich jetzt auch. Vierzehn Jahre lang hat mir das niemand gesagt. | Yes, I know that now, too. For fourteen years nobody told me.
 -> dose
 @told
-ansa: Oswin, einmal. Er hat gesagt: „Da hilft nichts, Doktor, da muss man durch, jeder in seinem Haus.“ Ich dachte, er meint Pollen. | Oswin, once. He said: "Nothing helps with that, Doctor, you have to get through it, each in his own house." I thought he meant pollen.
+ansa: Nur Oswin, einmal. „Dagegen gibt es kein Mittel, Doktor“, hat er gesagt. Ich habe nicht verstanden, was er meint. | Only Oswin, once. "There's no cure for that, Doctor," he said. I didn't understand what he meant.
 @dose
-ansa: Und du? Schläfst du? | And you? Are you sleeping?
-* Seit gestern besser. | Better, since yesterday.
+ansa: Und du? Kannst du schlafen, seit du alles weißt? | And you? Can you sleep, now that you know everything?
+* Besser als vorher. | Better than before.
 * Nein. | No. -> no
-ansa: Das ist entweder ein gutes Zeichen oder Schock. Komm morgen wieder, dann wissen wir es. | That's either a good sign or shock. Come back tomorrow and we'll know.
+ansa: Das freut mich. Manchmal hilft die Wahrheit besser als jede Medizin. | I'm glad. Sometimes the truth works better than any medicine.
 -> END
 @no
-~: Sie schiebt dir einen der drei Becher hin. Er ist warm. Jemand muss ihn eben gemacht haben. | She pushes one of the three mugs towards you. It is warm. Somebody must have just made it. <<does ansa slide:mug>>
-ansa: Dann bleib hier sitzen. Ich passe sowieso auf. | Then sit here. I'm keeping watch anyway.
+~: Sie schiebt dir einen Becher mit warmem Tee hin. | She pushes a mug of warm tea towards you. <<does ansa slide:mug>>
+ansa: Dann bleib noch ein bisschen hier sitzen. Ich bin sowieso wach. | Then sit here for a while. I'm awake anyway.
 
 == r.ansa.after8
 [done:m8, !done:m10] <<about ansa 6 at:town.medic.bed3>>
-~: Sie sitzt auf dem Boden, mit dem Rücken an Bett drei. In Bett drei liegt ein Sturmtruppler ohne Helm. Daneben schläft der Fischer, der ihn hergetragen hat. | She is sitting on the floor with her back against bed three. In bed three lies a stormtrooper without a helmet. Next to him sleeps the fisherman who carried him in. <<does ansa look@down>>
-[c2.infirmary] ansa: Siebenundvierzig. Alle in Betten. Weil du die Betten hingestellt hast. Weißt du, wie viel Zeit ein Bett spart? | Forty-seven. All of them in beds. Because you put the beds there. Do you know how much time a bed saves?
-[!c2.infirmary] ansa: Siebenundvierzig. Die meisten auf Türen. Man kann erstaunlich gut auf Türen liegen. | Forty-seven. Most of them on doors. You can lie on a door surprisingly well.
-[c2.oswin.dead] ansa: Und einer, bei dem ich nur noch die Uhr ansehen konnte. Er hat gelächelt, das war das Schlimmste. | And one where all I could do was look at the clock. He was smiling, that was the worst of it.
-~: Sie sagt das im Sitzen. Du hast sie noch nie sitzen sehen. | She says this sitting down. You have never seen her sit. <<does ansa sigh>>
+~: Ansa sitzt erschöpft neben Bett drei auf dem Boden. Im Bett liegt ein Sturmtruppler, und neben ihm schläft der Fischer, der ihn hergetragen hat. | Ansa is sitting on the floor beside bed three, exhausted. There is a stormtrooper in the bed, and next to him sleeps the fisherman who carried him here. <<does ansa look@down>>
+[c2.infirmary] ansa: Siebenundvierzig Verletzte, und alle haben ein Bett! Weil du mir vorher geholfen hast, sie aufzustellen. | Forty-seven wounded, and they've all got a bed! Because you helped me to set them up.
+[!c2.infirmary] ansa: Siebenundvierzig Verletzte. Wir hatten nicht genug Betten, also haben wir Türen ausgehängt und sie darauf gelegt. | Forty-seven wounded. We didn't have enough beds, so we took doors off their hinges and laid them on those.
+[c2.oswin.dead] ansa: Nur Oswin konnte ich nicht mehr helfen. Er hat gelächelt, als er gestorben ist. | Oswin was the only one I couldn't help. He was smiling when he died.
+~: Du hast sie noch nie zuvor sitzen sehen. | You have never seen her sit down before. <<does ansa sigh>>
 * Hast du geschlafen? | Have you slept?
 * Was brauchst du? | What do you need? -> need
-ansa: Ich sitze. Das ist die Vorstufe. | I'm sitting. That's the preliminary stage.
+ansa: Noch nicht. Aber ich sitze immerhin. | Not yet. But at least I'm sitting down.
 -> END
 @need
-ansa: Dass morgen niemand kommt. Nur einen Tag. Setz das bitte auf deine Liste. | For nobody to come tomorrow. Just for a day. Please put that on your list.
+ansa: Einen einzigen Tag, an dem niemand verletzt wird. | One single day when nobody gets hurt.
 
 == r.ansa.after10
 [done:m10] <<about ansa 6 at:town.medic>>
-~: Auf der Tür klebt ein Zettel: „Bin da. Schlafe. Nur bei Blut.“ | There is a note on the door: "I'm in. Asleep. Blood only." <<does ansa rubeyes>>
-ansa: Neun Stunden. Am Stück. Ich bin aufgewacht und habe gedacht, ich bin tot. | Nine hours. In one go. I woke up and thought I was dead.
-* Und? | And?
+~: An der Tür hängt ein Zettel: „Ich schlafe. Bitte nur in Notfällen wecken!“ | There is a note on the door: "I'm asleep. Please wake me only in emergencies!" <<does ansa rubeyes>>
+ansa: Ich habe neun Stunden am Stück geschlafen! Das habe ich seit vierzehn Jahren nicht mehr geschafft. | I slept for nine hours without waking up! I haven't managed that for fourteen years.
+* Und wie fühlt sich das an? | And how does that feel?
 * Steht dir gut. | It suits you. -> suits
-ansa: Dann hat draußen etwas geplätschert. Ich habe zehn Minuten gebraucht, um darauf zu kommen, was das ist. Ich habe das Geräusch noch nie gehört. | Then something was lapping outside. It took me ten minutes to work out what it was. I'd never heard that sound before.
+ansa: Wunderbar! Und dann habe ich draußen ein Plätschern gehört. Das Meer! Ich hatte es noch nie gehört. | Wonderful! And then I heard something lapping outside. The sea! I'd never heard it before.
 -> END
 @suits
-~: Sie sieht in das Glas des Schranks, als würde sie sich eine Zweitmeinung holen. | She looks into the glass of the cabinet as if to get a second opinion. <<does ansa look@aside>>
-ansa: Achtundfünfzig. Dein Puls. Du hast es nicht gemerkt, oder? Ich habe dein Handgelenk schon die ganze Zeit. | Fifty-eight. Your pulse. You didn't notice, did you? I've had your wrist the whole time.
+~: Sie sieht in den Spiegel und lächelt. | She looks in the mirror and smiles. <<does ansa look@aside>>
+ansa: Und dein Puls ist auch endlich normal. Achtundfünfzig. | And your pulse is normal at last, too. Fifty-eight.
 
 == r.ansa.menu
-ansa: Wo tut es weh? | Where does it hurt?
-* Ich brauche etwas für unterwegs. | I need something for the road. <<do shop.ansa>>
+ansa: Hallo. Wo tut es weh? | Hello. Where does it hurt?
+* Ich brauche Medizin für unterwegs. | I need some medicine for the road. <<do shop.ansa>>
 + [res.ansa.tea] Ich mache Tee. | I'll make tea. -> tea
-* Nirgends. | Nowhere.
-ansa: Dann genieß es. Aber leise, die anderen hören zu. | Then enjoy it. But quietly, the others can hear you.
+* Mir geht es gut. | I'm fine.
+ansa: Das höre ich gern. Pass auf dich auf! | I'm glad to hear it. Take care!
 -> END
 @tea
-ansa: Du bist die einzige Person, die hier hereinkommt und etwas dalässt. | You're the only person who comes in here and leaves something behind.
+ansa: Danke! Du bist die einzige Person hier, die sich um MICH kümmert. | Thank you! You're the only person here who takes care of ME.
 
 # --- Tarn --------------------------------------------------------------------------------------------------------------
 
 == r.tarn.first
 [!done:m8] <<about tarn 9>>
-~: Er legt ein Blatt über ein anderes Blatt, ohne hinzusehen. Das kann er sehr schnell. | He lays one sheet over another without looking. He is very quick at it. <<does tarn shuffle:paper>>
-tarn: Tarn Velis. Ich spreche für die Stadt. Meistens leise. | Tarn Velis. I speak for the town. Softly, for the most part.
-* Mit wem? | To whom?
-* Und was sagt die Stadt? | And what does the town say? -> says
-tarn: Mit denen, die lauter sind. Wer lauter spricht als sie, wird gehört. Einmal. | To those who are louder. Whoever speaks louder than they do is heard. Once.
+~: Gouverneur Tarn schiebt schnell ein Schriftstück unter ein anderes. | Governor Tarn quickly slides one document under another. <<does tarn shuffle:paper>>
+tarn: Tarn Velis, Gouverneur von Kielhafen. Ich verhandle für die Stadt mit dem Imperium. | Tarn Velis, Governor of Keelhaven. I negotiate with the Empire on the town's behalf.
+* Warum arbeiten Sie mit denen zusammen? | Why do you work with them?
+* Und was sagen Sie denen? | And what do you tell them? -> says
+tarn: Weil sie Schiffe und Soldaten haben, und wir nicht. Solange ich höflich bin, lassen sie uns leben. | Because they have ships and soldiers, and we don't. As long as I'm polite, they let us live.
 -> close
 @says
-tarn: Sie sagt: „Selbstverständlich.“ Sie sagt es in elf verschiedenen Tonlagen. Ich habe sie mir selbst beigebracht. | It says: "Of course." It says so in eleven different tones of voice. I taught myself all of them.
+tarn: Meistens: „Selbstverständlich.“ So bekommen sie, was sie wollen, und wir behalten den Rest. | "Of course", for the most part. That way they get what they want, and we keep the rest.
 @close
-tarn: Bleiben Sie, solange Sie wollen. Aber tun Sie mir den Gefallen und fallen Sie nicht auf. Es fällt sonst auf mich. | Stay as long as you like. But do me a favour and don't attract attention. It would attract to me.
+tarn: Sie dürfen gern bleiben. Aber fallen Sie bitte nicht auf. Wenn es Ärger gibt, trifft es die ganze Stadt. | You're welcome to stay. But please don't attract attention. If there's trouble, the whole town will suffer for it.
 
 == r.tarn.after1
 [done:m1, !done:m3] <<about tarn 6>>
-tarn: Man hat mir berichtet, in der Cantina sei gestern gesungen worden. | I'm told there was singing in the cantina last night.
-* Gesummt. | Humming.
+tarn: Man hat mir gesagt, dass gestern in Marls Bar das alte Lied gesungen wurde. | I'm told that somebody sang the old song in Marl's bar last night.
+* Es war nur ein Droide. | It was only a droid.
 * Ist das verboten? | Is that forbidden? -> law
-tarn: Dann werde ich schreiben: Gesummt. Danke. Das sind vier Buchstaben weniger Ärger. | Then I shall write: humming. Thank you. That is a good deal less trouble than singing.
-~: Er schreibt nichts. Er wartet, bis du aus der Tür bist, um das Lied nicht wiederzuerkennen. | He writes nothing. He is waiting for you to leave, so that he doesn't have to recognise the song. <<does tarn look@away>>
+tarn: Ein Droide. Das schreibe ich in den Bericht. Das klingt viel harmloser, danke. | A droid. I'll put that in my report. It sounds far more harmless, thank you.
+~: Er sieht aus dem Fenster und vermeidet deinen Blick. | He looks out of the window and avoids your eyes. <<does tarn look@away>>
 -> END
 @law
-tarn: Seit heute. Vorher war es nicht nötig. In zweiundzwanzig Jahren hat es niemand ausprobiert. | As of today. It wasn't necessary before. In twenty-two years nobody had tried.
-~: Seine Hand liegt auf der Schreibtischplatte. Zwei Finger halten einen Takt, bis er es merkt. | His hand is lying on the desk. Two fingers are keeping time, until he notices. <<does tarn drum*2.6, still>>
+tarn: Nicht offiziell. Aber seit zweiundzwanzig Jahren hat es niemand mehr gewagt. | Not officially. But for twenty-two years nobody has dared.
+~: Seine Finger klopfen den Takt des Liedes auf den Tisch. Als er es merkt, hört er auf. | His fingers are tapping the rhythm of the song on the desk. When he notices, he stops. <<does tarn drum*2.6, still>>
 
 == r.tarn.bow
 [done:m1, !done:m6] <<about tarn 3 at:upper.hall.mirror>>
-~: Er steht vor dem Spiegel im Flur und übt eine Verbeugung. Er bricht ab, als er dich sieht. | He is standing at the mirror in the hall, practising a bow. He breaks off when he sees you. <<does tarn bow*2.4, startle>>
-tarn: Zwei Handbreit. Weniger nehmen sie übel. Mehr merken sie sich. | Two hands deep. Any less and they take offence. Any more and they remember it.
+~: Tarn übt vor dem Spiegel eine Verbeugung. Als er dich sieht, richtet er sich schnell auf. | Tarn is practising a bow in front of the mirror. When he sees you, he quickly straightens up. <<does tarn bow*2.4, startle>>
+tarn: Man muss sich genau richtig verbeugen. Zu wenig, und sie sind beleidigt. Zu viel, und sie verlangen es jedes Mal. | One has to bow exactly right. Too little and they're offended. Too much and they'll expect it every time.
 * Wie halten Sie das aus? | How do you bear it?
-* Tut das nicht weh? | Doesn't that hurt? -> hurt
-tarn: Ich zähle. Neunhundertvier Menschen. So viele wohnen hier. Pro Verbeugung alle einmal durch. | I count. Nine hundred and four people. That is how many live here. One bow, and I go through them all.
-tarn: Es dauert länger, als sie denken. Sie halten es für Ehrfurcht. <<set res.tarn.bow>> | It takes longer than they expect. They mistake it for reverence.
+* Ist Ihnen das nicht peinlich? | Doesn't it embarrass you? -> hurt
+tarn: Ich denke dabei an die neunhundertvier Menschen, die hier wohnen. Einen nach dem anderen. | I think of the nine hundred and four people who live here. One after another.
+tarn: Für sie halte ich das aus. <<set res.tarn.bow>> | I can bear it for them.
 -> END
 @hurt
-tarn: Im Rücken? Nein. <<set res.tarn.bow>> | My back? No.
+tarn: Doch. Jedes Mal. Aber es ist besser als Soldaten in unseren Häusern. <<set res.tarn.bow>> | It does. Every time. But it's better than soldiers in our homes.
 
 == r.tarn.after3
 [done:m3, !done:m4] <<about tarn 6>>
-tarn: Sie waren auf der Salzebene. Ich frage nicht. Ich stelle fest, dass ich nicht frage. | You were out on the salt flats. I'm not asking. I am noting that I'm not asking.
-* Da liegt ein Schiff mit einem Namen. | There's a ship out there with a name on it.
+tarn: Sie waren auf der Salzebene. Ich möchte lieber nicht wissen, was Sie dort gefunden haben. | You've been out on the salt flats. I'd rather not know what you found there.
+* Ich habe das Schiff der Kinder gefunden. | I found the children's ship.
 * Dann erzähle ich nichts. | Then I'm not telling. -> silent
-~: Er dreht den Stift um. Das stumpfe Ende nach unten, so kann er nichts schreiben. | He turns his pen upside down. Blunt end first, he can't write anything that way. <<does tarn twist:pen>>
-tarn: Es gibt einen Aktenordner dazu. Er ist leer. Ich habe ihn selbst geleert, auf Anordnung. Den Ordner habe ich behalten. | There is a file about that. It's empty. I emptied it myself, under orders. I kept the folder.
+~: Er legt den Stift weg. | He puts down his pen. <<does tarn twist:pen>>
+tarn: Darüber gab es einmal eine Akte. Ich musste sie auf Befehl vernichten. Nur den leeren Ordner habe ich behalten. | There used to be a file about that. I was ordered to destroy it. I kept only the empty folder.
 -> END
 @silent
-tarn: Danke. Das ist sehr rücksichtsvoll. Ich hatte fast gehofft, Sie wären es nicht. | Thank you. That is most considerate. I had almost hoped you wouldn't be.
+tarn: Danke. ... Obwohl ich mir fast wünsche, dass endlich jemand darüber redet. | Thank you. ... Although I almost wish that somebody would finally talk about it.
 
 == r.tarn.after4
 [done:m4, !done:m6] <<about tarn 6>>
-tarn: Die Zollfeste brennt, und ich habe heute früh drei Beileidsschreiben an das Imperium verfasst. | The Customs Fort is burning, and this morning I composed three letters of condolence to the Empire.
+tarn: Sie haben die Zollfeste angegriffen! Ich habe heute früh drei Entschuldigungsbriefe an das Imperium geschrieben. | You attacked the Customs Fort! I wrote three letters of apology to the Empire this morning.
 * Das meinen Sie nicht ernst. | You don't mean that.
 * Und die Gefangenen? | And the prisoners? -> free
-tarn: Doch. Die Briefe sind der Grund, warum heute noch keine Patrouille Türen eintritt. Morgen wird es ein vierter Brief sein müssen. | I do. Those letters are the reason no patrol is kicking in doors today. Tomorrow it will have to be a fourth.
+tarn: Doch. Nur wegen dieser Briefe durchsuchen sie heute nicht jedes Haus. Aber lange hilft das nicht mehr. | I do. Those letters are the only reason they're not searching every house today. But that won't work for much longer.
 -> last
 @free
-[c2.prisoners>=1] tarn: Welche Gefangenen? Ich sehe hier nur Cousins. Sehr viele Cousins. Die Registratur kommt kaum nach. | What prisoners? All I see are cousins. A great many cousins. The registry can hardly keep up.
-[!c2.prisoners>=1] tarn: Ich habe die Liste. Ich habe sie seit Monaten. Ich habe für jeden dieser Namen „Selbstverständlich“ gesagt. | I have the list. I've had it for months. I said "of course" for every one of those names.
+[c2.prisoners>=1] tarn: Welche Gefangenen? In unserem Melderegister stehen nur ein paar neue Cousins. Sehr viele Cousins. | What prisoners? There are only a few new cousins in our town register. A great many cousins.
+[!c2.prisoners>=1] tarn: Ich kenne die Liste der Gefangenen seit Monaten. Und zu jedem Namen habe ich „Selbstverständlich“ gesagt. | I've known the list of prisoners for months. And to every one of those names I said "Of course".
 @last
-tarn: Ich bin Ihnen nicht dankbar. Ich möchte nur, dass Sie wissen, dass ich heute Nacht gut geschlafen habe. Das ist mir unangenehm. | I'm not grateful to you. I merely want you to know that I slept well last night. I find it embarrassing.
+tarn: Eigentlich müsste ich wütend auf Sie sein. Aber ich habe heute Nacht zum ersten Mal seit Langem gut geschlafen. | I really ought to be angry with you. But last night I slept well for the first time in years.
 
 == r.tarn.after6
 [done:m6, !done:m8] <<about tarn 6 at:upper.tarn.desk>>
-~: Der leere Ordner liegt auf dem Tisch. Er hat ihn aufgeschlagen, als stünde etwas darin. | The empty folder is on the desk. He has opened it as if there were something inside. <<does tarn look@down>>
-tarn: Ich war dreißig. Ich war der Schreiber. Der Sprecher vor mir war krank, also habe ich in jener Nacht an die Türen geklopft. An jede. | I was thirty. I was the clerk. The speaker before me was ill, so I was the one who knocked on the doors that night. On every one of them.
+~: Vor Tarn liegt die leere Akte über die Nacht, in der die Kinder verschwanden. | In front of Tarn lies the empty file about the night the children disappeared. <<does tarn look@down>>
+tarn: Ich war damals dreißig und Schreiber im Rathaus. In jener Nacht habe ich an jede Tür in der Stadt geklopft. | I was thirty then, a clerk in the town hall. That night I knocked on every door in town.
 * Um zu helfen? | To help?
 * Was haben Sie gesagt? | What did you say? -> said
-tarn: Um zu sagen: Bleibt drinnen. | To say: stay inside.
+tarn: Nein. Um allen zu sagen: „Bleibt drinnen und macht nicht auf.“ | No. To tell everybody: "Stay inside and don't open your doors."
 -> boy
 @said
-tarn: „Bleibt drinnen. Es geht vorbei.“ | "Stay inside. It will pass."
+tarn: „Bleibt drinnen und macht nicht auf. Es geht vorbei.“ | "Stay inside and don't open your doors. It will pass."
 @boy
-tarn: Und unten an der Lampe stand ein Junge und hat jedes Mal hochgesehen, wenn eine Tür aufging. Er dachte, es kommt jemand. | And down by the lamp there was a boy, who looked up every time a door opened. He thought somebody was coming.
+tarn: Und am Kai stand Jorin unter der Lampe. Jedes Mal, wenn eine Tür aufging, hat er gehofft, dass ihm jemand hilft. | And Jorin was standing on the quay under the lamp. Every time a door opened, he hoped somebody would help him.
 * Warum sagen Sie mir das? | Why are you telling me?
 * (Gehen.) | (Leave.) -> go
-tarn: Weil ich seitdem jeden Tag Türen offen halte, die niemand braucht. Und weil ich nicht weiß, ob ich es heute anders machen würde. <<set res.tarn.door>> | Because since then I've spent every day holding doors open that nobody needs. And because I don't know whether I would do any better today.
+tarn: Weil Sie eines dieser Kinder sind. Und weil ich nicht weiß, ob ich heute mutiger wäre. <<set res.tarn.door>> | Because you are one of those children. And because I don't know if I would be any braver today.
 -> END
 @go
-~: Als du an der Tür bist, sagt er es noch einmal, aber nicht zu dir. <<set res.tarn.door; does tarn look@down>> | When you are at the door, he says it once more, but not to you.
-tarn: Es geht vorbei. | It will pass.
+~: Hinter dir hörst du ihn leise sprechen. <<set res.tarn.door; does tarn look@down>> | Behind you, you hear him speaking softly.
+tarn: Es geht nicht vorbei. Es ist nie vorbeigegangen. | It doesn't pass. It never has.
 
 == r.tarn.after8
 [done:m8, !done:m10] <<about tarn 6>>
-~: Er trägt einen Eimer. Seine Schuhe sind hin. Es sind sehr gute Schuhe gewesen. | He is carrying a bucket. His shoes are ruined. They used to be very good shoes. <<does tarn look:bucket@down>>
-[c2.gate] tarn: Sechshundert Menschen in meinem Sitzungssaal. Jemand hat in das Goldene Buch gekotzt. Es war der beste Abend, den der Saal je gesehen hat. | Six hundred people in my council chamber. Somebody was sick in the Golden Book. It was the finest evening that chamber has ever seen.
-[!c2.gate] tarn: Ich habe das Tor aufgemacht. Zu spät, aber ich habe es aufgemacht. Schreiben Sie bitte beides auf, falls jemand fragt. | I opened the gate. Too late, but I opened it. If anybody asks, please write down both.
-~: Er steht in Strümpfen da und hat es nicht bemerkt. | He is standing there in his socks and hasn't noticed. <<does tarn look@hands>>
-* Diesmal sind Sie hinausgegangen. | This time you went out.
+~: Tarn trägt einen Eimer Schutt aus dem Rathaus. Seine feinen Schuhe sind ruiniert. | Tarn is carrying a bucket of rubble out of the town hall. His fine shoes are ruined. <<does tarn look:bucket@down>>
+[c2.gate] tarn: Sechshundert Menschen haben in meinem Sitzungssaal Schutz gefunden. Es war die beste Sitzung, die es dort je gab. | Six hundred people found shelter in my council chamber. It was the best meeting we've ever had there.
+[!c2.gate] tarn: Ich habe das Tor zur Oberstadt viel zu spät geöffnet. Aber ich habe es geöffnet. | I opened the gate to the upper town much too late. But I did open it.
+~: Er sieht auf seine schmutzigen Hände. | He looks at his dirty hands. <<does tarn look@hands>>
+* Diesmal sind Sie hinausgegangen, um zu helfen. | This time you went out to help.
 * Ihre Schuhe. | Your shoes. -> shoes
-tarn: Ja. Es ist gar nicht so weit bis zur Lampe. Einundneunzig Schritte. Ich hatte es immer für weiter gehalten. | Yes. It isn't far to the lamp at all. Ninety-one steps. I had always believed it was further.
+tarn: Ja. Es sind nur einundneunzig Schritte bis zur Lampe am Kai. Zweiundzwanzig Jahre lang kam mir das unendlich weit vor. | Yes. It's only ninety-one steps to the lamp on the quay. For twenty-two years it seemed endlessly far to me.
 -> END
 @shoes
-tarn: Ich werde mich in Zukunft nicht mehr so tief verbeugen können. Die Sohle hält das nicht aus. | I shan't be able to bow quite so low in future. The soles won't stand for it.
+tarn: Die Schuhe sind mir egal. Verbeugen muss ich mich darin ja nicht mehr. | Never mind the shoes. I shan't have to bow in them any more.
 
 == r.tarn.after10
 [done:m10] <<about tarn 6>>
-tarn: Ich habe heute früh meinen Rücktritt geschrieben. Dann ist Sefa gekommen und hat ihn durchgelesen. | I wrote my resignation this morning. Then Sefa came and read it through.
+tarn: Ich wollte heute zurücktreten. Sefa hat mein Schreiben gelesen. | I was going to resign today. Sefa read my letter.
 * Und? | And?
 * Was hat sie gesagt? | What did she say?
-tarn: Sie hat zwei Rechtschreibfehler angestrichen und ihn aus dem Fenster geworfen. | She underlined two spelling mistakes and threw it out of the window.
-[c2.jorin.home] tarn: Er ist hier, nicht wahr? Ich muss zu ihm. Ich habe elf Tonlagen, und keine davon passt. | He's here, isn't he? I have to go to him. I have eleven tones of voice, and not one of them fits.
-[c2.jorin.quay / c2.jorin.deep] tarn: Ich wollte ihm etwas sagen. Zweiundzwanzig Jahre lang habe ich daran gefeilt. Jetzt habe ich einen sehr guten Satz und niemanden, der ihn braucht. | I had something to say to him. I've been polishing it for twenty-two years. Now I have a very good sentence and nobody who needs it.
-~: Er zupft an seinen Manschetten und hört damit auf, als er es merkt. | He tugs at his cuffs, and stops when he catches himself. <<does tarn straighten*1.6, still>>
-* Fang mit der Tür an. | Start with the door.
-* Sag es der Stadt. | Say it to the town. -> town
-tarn: Mit der Tür. Ja. Das ist kürzer als alles, was ich habe. | With the door. Yes. That's shorter than anything I've got.
+tarn: Sie hat zwei Rechtschreibfehler angestrichen und es aus dem Fenster geworfen. Ich soll weitermachen, sagt sie. | She underlined two spelling mistakes and threw it out of the window. She says I'm to carry on.
+[c2.jorin.home] tarn: Und Jorin ist wieder hier. Ich muss mich bei ihm entschuldigen. Aber wie fängt man da an? | And Jorin's back. I have to apologise to him. But how does one begin?
+[c2.jorin.quay / c2.jorin.deep] tarn: Ich wollte mich bei Jorin entschuldigen. Jetzt ist es zu spät. | I wanted to apologise to Jorin. Now it's too late.
+~: Er zupft nervös an seinem Ärmel. | He tugs nervously at his sleeve. <<does tarn straighten*1.6, still>>
+* Sagen Sie einfach: „Ich hätte die Tür aufmachen müssen.“ | Just say: "I should have opened the door."
+* Sagen Sie es der ganzen Stadt. | Say it to the whole town. -> town
+tarn: Ja. Das ist einfach und wahr. Danke. | Yes. That's simple and true. Thank you.
 -> END
 @town
-~: Er sieht auf den Platz hinunter. Zum ersten Mal, seit du ihn kennst, steht er ganz gerade. | He looks down at the square. For the first time since you've known him, he is standing perfectly straight. <<does tarn upright@town.square>>
-tarn: In ganzen Sätzen. Du lieber Himmel. | In complete sentences. Good heavens.
+~: Er sieht auf den Platz hinunter und richtet sich auf. | He looks down at the square and straightens up. <<does tarn upright@town.square>>
+tarn: Ja. Es wird Zeit, dass wir alle darüber reden. | Yes. It's time we all talked about it.
 
 == ~r.tarn
-[!done:m6] Selbstverständlich. Worum es auch geht. | Of course. Whatever it is.
-[!done:m8] Ich habe Sie nicht gesehen. Sie mich hoffentlich auch nicht. | I haven't seen you. I trust you haven't seen me either.
-[!done:m8, day] Haben Sie einen Termin? Nein? Wie schön. Dann ist das ein Gespräch. | Do you have an appointment? No? How nice. Then this is a conversation.
-[night] Um diese Zeit antworte ich ehrlich. Fragen Sie mich besser nichts. | At this hour I give honest answers. You'd better not ask me anything.
-[c2.feared>=4] Es gibt Beschwerden über Sie. Ich habe sie sehr sorgfältig verlegt. | There have been complaints about you. I have mislaid them very carefully.
-[c2.kind>=4] Es gibt drei Briefe über Sie. Alle freundlich. Ich wusste nicht, wo man so etwas abheftet. | There are three letters about you. All of them kind. I didn't know where one files that sort of thing.
-[done:m8] Das „Selbstverständlich“ habe ich mir abgewöhnt. Es juckt noch. | I've given up "of course". It still itches.
+[!done:m6] Selbstverständlich. ... Entschuldigung, das sage ich aus Gewohnheit. | Of course. ... I'm sorry, I say that out of habit.
+[!done:m8] Ich habe Sie hier nicht gesehen. So ist es für uns beide sicherer. | I haven't seen you here. It's safer for both of us that way.
+[!done:m8, day] Haben Sie einen Termin? Nein? Das macht nichts, es kommt ja sonst niemand. | Do you have an appointment? No? Never mind, nobody else is coming.
+[night] Es ist spät. Bitte kommen Sie morgen wieder. | It's late. Please come back tomorrow.
+[c2.feared>=4] Es gibt Beschwerden über Sie. Bitte hören Sie auf, die Leute zu erschrecken. | There have been complaints about you. Please stop frightening people.
+[c2.kind>=4] Drei Leute haben mir geschrieben, wie sehr Sie ihnen geholfen haben. So etwas bekomme ich selten zu lesen. | Three people have written to tell me how much you helped them. I don't often get to read things like that.
+[done:m8] Seit der Schlacht habe ich kein einziges Mal mehr „Selbstverständlich“ gesagt. | I haven't said "Of course" once since the battle.
 
 # --- Oda -------------------------------------------------------------------------------------------------------------------
 
 == r.oda.first
 [!done:m8] <<about oda 9>>
-~: Das Messer hält an, mitten in einem Buchstaben. | The knife stops in the middle of a letter. <<does oda still>>
-oda: Moment. Ein halbes R sieht aus wie ein P, und dann hat jemand für immer einen falschen Namen. | One moment. Half an R looks like a P, and then somebody has the wrong name for ever.
-~: Sie schneidet zu Ende, bläst den Staub weg und sieht dich dann erst an. | She finishes the cut, blows the dust away and only then looks at you. <<does oda carve:knife*1.6, blow*1.2, look@you>>
-oda: So. Jetzt du. Hast du jemanden an der Wand? | There. Now you. Do you have anyone on the wall?
+~: Oda schnitzt gerade einen Namen in ein Brett. | Oda is carving a name into a board. <<does oda still>>
+oda: Einen Moment, ich will erst diesen Namen fertig schnitzen. | One moment, I want to finish carving this name first.
+~: Sie schnitzt den letzten Buchstaben, pustet die Späne weg und sieht dich an. | She carves the last letter, blows the shavings away and looks at you. <<does oda carve:knife*1.6, blow*1.2, look@you>>
+oda: Hier hängen die Namen aller, die nicht aus dem Nebel zurückgekommen sind. Suchst du jemanden? | These are the names of everybody who never came back from the fog. Are you looking for somebody?
 * Nein. | No.
 * Ich weiß es nicht. | I don't know. -> unsure
-oda: Dann hast du Glück oder ein schlechtes Gedächtnis. Beides ist hier willkommen. | Then you have good luck or a bad memory. Both are welcome here.
+oda: Dann freu dich. Sieh dich ruhig um. | Then be glad. Feel free to look round.
 -> END
 @unsure
-oda: Das sagen mehr, als du denkst. Setz dich. Lies ein bisschen. Manchmal bleibt man an einem hängen. | More people say that than you'd think. Sit down. Read a little. Sometimes you find one that won't let go.
+oda: Dann setz dich und lies ein bisschen. Vielleicht kommt dir ein Name bekannt vor. | Then sit down and read for a while. Perhaps one of the names will seem familiar.
 
 == r.oda.s2
 [done:m2] <<about oda 8 quest:s2>>
-oda: Draußen auf dem Hang steht ein Stein ohne Namen. Ein Bug, wie die anderen. Ich habe ihn nicht gesetzt. | Out on the slope there's a stone without a name. A ship's bow, like the others. I didn't set it.
-* Wer dann? | Who did, then?
+oda: Draußen auf dem Friedhof steht ein Grabstein ohne Namen. Von mir ist er nicht. | There's a gravestone without a name out in the cemetery. It isn't one of mine.
+* Von wem dann? | Whose is it, then?
 * Vielleicht hat ihn jemand vergessen. | Maybe somebody forgot. -> forgot
-oda: Das weiß ich eben nicht. Aber es liegen immer frische Blumen da, und auf diesem Planeten wachsen kaum welche. | That's just what I don't know. But there are always fresh flowers there, and hardly any grow on this planet.
+oda: Das weiß ich eben nicht. Aber jede Woche liegen dort frische Blumen. | That's just what I don't know. But every week there are fresh flowers on it.
 -> ask
 @forgot
-oda: Vergessene Gräber haben keine frischen Blumen. Dieses hat jede Woche welche. | Forgotten graves don't have fresh flowers. This one gets them every week.
+oda: Nein. Jede Woche liegen dort frische Blumen. Jemand weiß, wer da begraben ist. | No. Every week there are fresh flowers on it. Somebody knows who's buried there.
 @ask
-oda: Ich schnitze seit vierzig Jahren Namen. Einen Stein, der schweigt, vertrage ich schlecht. Findest du heraus, wem er gehört? | I've been carving names for forty years. I don't cope well with a stone that won't talk. Will you find out whose it is?
+oda: Ich schnitze seit vierzig Jahren Namen. Niemand soll hier ohne Namen liegen. Findest du heraus, wem das Grab gehört? | I've been carving names for forty years. Nobody should lie here without one. Will you find out whose grave it is?
 * Ich sehe mich um. | I'll have a look round. -> yes
 * Ein andermal. | Another time.
-oda: Er läuft nicht weg. Das ist das Praktische an ihnen. | It won't run away. That's the handy thing about them.
+oda: Gut. Komm wieder, wenn du Zeit hast. | All right. Come back when you've got time.
 -> END
 @yes
-oda: Gut. Und wenn du es weißt, sag es erst mir. Nicht dem Stein. <<start s2>> | Good. And when you know, tell me first. Not the stone.
+oda: Danke! Fang am besten beim Grab an und sieh nach, wer die Blumen bringt. <<start s2>> | Thank you! You'd better start at the grave and find out who brings the flowers.
 
 == r.oda.after1
 [done:m1, !done:m3] <<about oda 6>>
-oda: Ich hatte schon ein Brett herausgelegt. Für den Kleinen. Ein kurzes, „Pip“ braucht nicht viel. | I had already laid out a board. For the little one. A short one, "Pip" doesn't take up much.
+oda: Als Pip im Nebel war, hatte ich schon ein Brett für seinen Namen bereitgelegt. | When Pip was out in the fog, I'd already laid out a board for his name.
 * Du kannst es wieder weglegen. | You can put it away again.
-* Du bist schnell. | You're quick. -> quick
-~: Sie dreht das Brett um. Auf der Rückseite steht, mit Bleistift: „Frühstück, Eier, Salz“. | She turns the board over. On the back, in pencil, it says: "breakfast, eggs, salt". <<does oda turnover:board>>
-oda: Schon passiert. | Already have.
+* Du hast nicht mehr daran geglaubt, dass er zurückkommt? | You didn't believe he'd come back? -> quick
+~: Sie zeigt dir das Brett. Darauf steht jetzt: „Brot, Eier, Salz“. | She shows you the board. It now says: "bread, eggs, salt". <<does oda turnover:board>>
+oda: Habe ich schon. Es ist jetzt mein Einkaufszettel. | I already have. It's my shopping list now.
 -> END
 @quick
-oda: Ich bin langsam. Deshalb fange ich früh an. Es ist mir jedes Mal eine Freude, ein Brett umsonst gehobelt zu haben. | I'm slow. That's why I start early. It's a joy, every time, to have planed a board for nothing.
+oda: Meistens kommt niemand zurück. Umso schöner, dass du ihn geholt hast. | Mostly they don't. That makes it all the better that you fetched him.
 
 == r.oda.wall
 [done:m1, !done:m6] <<about oda 3 at:names.>>
-~: An der langen Wand ist eine Stelle frei. Vier Reihen, glatt gehobelt, ohne einen Schnitt. | There is an empty patch on the long wall. Four rows, planed smooth, without a single cut.
-* Für wen ist die? | Who is that for?
-* Geht dir das Holz aus? | Running out of wood? -> wood
-oda: Für niemanden. Es ist frei. | For nobody. It's free.
-~: Sie sagt es ein wenig zu schnell für jemanden, der sonst für einen Buchstaben eine Stunde braucht. <<set res.oda.wall; does oda look@aside>> | She says it a little too fast for somebody who otherwise takes an hour over one letter.
+~: Mitten in der Wand voller Namen ist eine große Stelle leer. Dort ist Platz für viele Bretter. | In the middle of the wall of names there is a large empty patch. There is room there for a lot of boards.
+* Für wen ist der Platz? | Who is that space for?
+* Hast du kein Holz mehr? | Have you run out of wood? -> wood
+oda: Für neunundzwanzig Kinder. Aber darüber rede ich nicht gern. | For twenty-nine children. But I don't like talking about that.
+~: Sie wendet sich ab. <<set res.oda.wall; does oda look@aside>> | She turns away.
 -> END
 @wood
-oda: Holz ist genug da. Es fehlt mir an Gewissheit. <<set res.oda.wall>> | There's plenty of wood. What I'm short of is certainty.
+oda: Doch. Aber ich weiß nicht, ob die Menschen, für die der Platz ist, wirklich tot sind. <<set res.oda.wall>> | No, I've got plenty. But I don't know if the people that space is for are really dead.
 
 == r.oda.after3
 [done:m3, !done:m4] <<about oda 6>>
-oda: Du riechst nach dem Wrack. Doch, das riecht man. Kaltes Eisen und Kinderseife. | You smell of the wreck. Oh yes, you can tell. Cold iron and children's soap.
-* Seife? Nach zweiundzwanzig Jahren? | Soap? After twenty-two years?
-* Du warst dort. | You've been there. -> been
-oda: Vielleicht nur bei mir. Ich war einmal da und habe Holz gesucht, für die Wand. Ich habe keins mitgenommen. | Perhaps only to me. I went there once looking for wood, for the wall. I didn't take any.
+oda: Du warst im Wrack, nicht wahr? An deiner Jacke klebt Salz. | You've been in the wreck, haven't you? There's salt on your jacket.
+* Woher weißt du von dem Wrack? | How do you know about the wreck?
+* Warst du auch schon dort? | Have you been there, too? -> been
+oda: Alle hier wissen davon. Es redet nur niemand darüber. | Everybody here knows about it. It's just that nobody talks about it.
 -> END
 @been
-oda: Einmal. Mit Hammer und Meißel, für die Namen am Rumpf. Dann stand ich vor den kleinen Sitzen und bin wieder gegangen. Man schnitzt keinen, von dem man nur die Größe weiß. | Once. With hammer and chisel, to put names on the hull. Then I stood there in front of the little seats and I left. You don't carve someone when all you know is their size.
+oda: Einmal. Ich wollte die Namen der Kinder in den Rumpf schnitzen. Aber ich habe es nicht über mich gebracht. | Once. I wanted to carve the children's names into the hull. But I couldn't bring myself to do it.
 
 == r.oda.after4
 [done:m4, !done:m6] <<about oda 6>>
-oda: Heute standen Leute vor meiner Wand und haben sich selbst gelesen. Mit dem Finger, von links nach rechts. | Today there were people standing at my wall, reading themselves. With one finger, left to right.
-[c2.prisoners>=1] oda: Einer hat gesagt: Das R ist schön geworden. | One of them said: the R came out nicely.
-[!c2.prisoners>=1] oda: Aus der Feste ist jemand heimgekommen, von allein, durch das offene Tor. Er hat mich gefragt, wer das sein soll. | Somebody came home from the fort, on foot, through the open gate. He asked me who that was supposed to be.
-~: Sie fährt mit dem Daumen über einen Buchstaben, den es nicht mehr braucht. | She runs her thumb over a letter nobody needs any more. <<does oda rail>>
+oda: Heute standen Menschen vor der Wand und haben dort ihren eigenen Namen gelesen. Wir hatten sie für tot gehalten! | Today there were people standing at the wall, reading their own names. We'd thought they were dead!
+[c2.prisoners>=1] oda: Einer hat gesagt, sein Name sei mir sehr schön gelungen. | One of them said I'd done his name beautifully.
+[!c2.prisoners>=1] oda: Einer ist von selbst aus der Zollfeste zurückgekommen, weil das Tor offen stand. | One of them came back from the Customs Fort by himself, because the gate was open.
+~: Sie streicht über eines der Bretter. | She runs her hand over one of the boards. <<does oda rail>>
 * Was machst du jetzt mit den Namen? | What will you do with the names now?
 * Was ist das für ein Gefühl? | What does that feel like? -> feel
-oda: Ich habe ein Tuch darübergehängt. Ich weiß, wie man sie ins Holz bekommt. Heraus hat noch nie jemand verlangt. | I've hung a cloth over them. I know how to get them into the wood. Nobody has ever asked for one out again.
+oda: Ich nehme die Bretter ab und schenke sie ihnen. Wer kann schon sein eigenes Namensbrett an die Wand hängen? | I'm taking the boards down and giving them away. How many people get to hang up their own name?
 -> END
 @feel
-oda: Wie ein Splitter, der herauskommt. Tut kurz weh, und dann guckst du dauernd hin. | Like a splinter coming out. It hurts for a second, and then you keep looking at the place.
+oda: Das schönste, das ich in vierzig Jahren hatte. | The best I've had in forty years.
 
 == r.oda.after6
 [done:m6, !done:m8] <<about oda 6 at:names.>>
-~: Sie steht vor der freien Stelle an der Wand. Vier Reihen. Neunundzwanzig hätten Platz. | She is standing in front of the empty patch on the wall. Four rows. There would be room for twenty-nine. <<does oda look@away>>
-oda: Du hast sie gezählt. Man sieht es dir an, deine Lippen bewegen sich. | You've been counting. I can tell, your lips are moving.
-* Warum stehen sie nicht da? | Why aren't they up there?
-* Neunundzwanzig. | Twenty-nine. -> number
-oda: Weil ich nicht lüge. An dieser Wand stehen die, die nicht wiederkommen. Von denen da hat mir das nie jemand beweisen können. | Because I don't lie. This wall is for those who aren't coming back. Nobody has ever been able to prove that to me about these.
+~: Oda steht vor der leeren Stelle in der Wand. Dort wäre Platz für neunundzwanzig Namen. | Oda is standing in front of the empty patch on the wall. There would be room for twenty-nine names. <<does oda look@away>>
+oda: Jetzt weißt du, für wen dieser Platz ist. | Now you know who this space is for.
+* Warum stehen die Kinder nicht an der Wand? | Why aren't the children on the wall?
+* Für uns neunundzwanzig. | For the twenty-nine of us. -> number
+oda: Hier stehen nur Menschen, die nicht wiederkommen. Und bei euch habe ich immer gehofft. | This wall is only for people who aren't coming back. And with you children I always kept hoping.
 -> hand
 @number
-oda: Eines davon war sehr klein. Es hat mir einmal einen Knopf geschenkt, für die Wand. Damit die Namen etwas zum Zumachen haben. | One of them was very small, and gave me a button once, for the wall. So that the names would have something to do themselves up with.
+oda: Ja. Das kleinste Kind hat mir einmal einen Knopf geschenkt. Den habe ich noch. Ich glaube, das warst du. | Yes. The smallest child once gave me a button. I've still got it. I think that was you.
 @hand
-~: Sie nimmt deine Hand und legt sie auf das glatte Holz. Es ist warm, obwohl keine Sonne darauf scheint. | She takes your hand and lays it on the smooth wood. It is warm, although there is no sun on it. <<does oda takehand>>
-oda: Eine Stelle weniger, um die ich mich sorgen muss. <<set res.oda.button>> | One place less for me to worry about.
+~: Sie legt deine Hand auf das glatte, leere Holz. | She lays your hand on the smooth, empty wood. <<does oda takehand>>
+oda: Einen Namen weniger, den ich schnitzen muss. <<set res.oda.button>> | One name less for me to carve.
 
 == r.oda.after8
 [done:m8, !done:m10] <<about oda 6 at:names.>>
-[c2.oswin.dead] ~: Das Brett ist lang. Darauf steht „Oswin Teel“, und darunter, viel kleiner: „Tam, komm rein.“ | It is a long board. It says "Oswin Teel", and beneath it, much smaller: "Tam, come inside." <<does oda look@down>>
-[c2.oswin.dead] oda: Er hat mir den Text vor zwanzig Jahren bezahlt. Ich habe gesagt, das sind zu viele Buchstaben. Er hat gesagt, er hat Zeit. | He paid me for the wording twenty years ago. I told him it was too many letters. He said he had time.
-[!c2.oswin.dead] ~: Sieben Bretter liegen da, gehobelt und leer. Sie stapelt sie weg, eins nach dem anderen. | Seven boards are lying there, planed and blank. She stacks them away, one after another. <<does oda stow:board>>
-[!c2.oswin.dead] oda: Sieben habe ich gestern Abend hingelegt. Vorsichtshalber. Ich brauche keins. Kannst du die nehmen, bitte, ich sehe gerade schlecht. | I laid out seven last night. To be on the safe side. I don't need a single one. Could you take these, please, I can't see very well just now.
-~: Am Boden liegen Späne von einer ganzen Nacht. | The floor is covered in a whole night's shavings.
+[c2.oswin.dead] ~: Auf dem neuen Brett steht „Oswin Teel“. Und darunter, kleiner: „Tam, komm rein.“ | The new board says "Oswin Teel". And beneath it, smaller: "Tam, come inside." <<does oda look@down>>
+[c2.oswin.dead] oda: Diesen Text hat er sich schon vor zwanzig Jahren von mir gewünscht. | He asked me for those words twenty years ago.
+[!c2.oswin.dead] ~: Oda räumt sieben leere Bretter weg. | Oda is putting away seven blank boards. <<does oda stow:board>>
+[!c2.oswin.dead] oda: Die hatte ich vor der Schlacht bereitgelegt, für die Toten. Und ich brauche kein einziges! | I'd laid these out before the battle, for the dead. And I don't need a single one!
+~: Sie wischt sich über die Augen. | She wipes her eyes.
 * (Ihr helfen.) | (Help her.)
 * Das war eine lange Nacht. | It was a long night. -> long
-~: Ihr tragt das Holz zusammen hinein. Es riecht nach Harz und ein bisschen nach Rauch. <<add c2.kind 1; does oda shoulder:plank>> | You carry the wood inside together. It smells of resin and a little of smoke.
+~: Ihr tragt das Holz zusammen hinein. <<add c2.kind 1; does oda shoulder:plank>> | You carry the wood inside together.
 -> END
 @long
-oda: Sie sind alle lang. Diese hatte nur mehr Leute drin. | They are all long. This one just had more people in it.
+oda: Ja. Aber zum ersten Mal war ich dabei nicht allein. | Yes. But for the first time I wasn't alone.
 
 == r.oda.after10
 [done:m10] <<about oda 6>>
-[c2.jorin.home] oda: Er war hier. Er hat vor der freien Stelle gestanden, eine Stunde, und dann hat er gefragt, ob er etwas hobeln darf. | He was here. He stood in front of the empty patch for an hour, and then he asked whether he could plane something.
-[c2.jorin.home] oda: Er hat ruhige Hände. Das sagt man so. Seine sind wirklich ruhig, zum ersten Mal, glaube ich. | He has steady hands. People say that. His really are steady, for the first time, I think.
-[c2.jorin.quay] oda: Ich habe das leere Brett aufgehängt. Das mit dem Namen liegt unter meinem Bett. Falls er es einmal selbst abholen will. | I hung up the blank board. The one with the name is under my bed. In case he ever wants to collect it himself.
-[c2.jorin.deep] oda: Ich war heute früh unten und habe nachgesehen. Sein Name schwimmt noch. Er ist schon ein Stück weiter draußen. | I went down early this morning to look. His name is still afloat. It's a little further out already.
-~: Sie wischt mit dem Ärmel über die Bank, auf der nichts mehr liegt. | She wipes her sleeve across the bench, which has nothing left on it. <<does oda brush>>
-* Und die übrigen? | And the rest?
-* Was machst du mit der Stelle? | What will you do with the patch? -> patch
-oda: Laufen herum. Auf fünfundzwanzig Planeten. Ich hebe mir den Hobel auf. | Walking around. On twenty-five planets. I'm keeping my plane handy.
+[c2.jorin.home] oda: Jorin war hier. Er stand eine Stunde lang vor der leeren Stelle. Und dann hat er gefragt, ob er mir helfen darf. | Jorin was here. He stood in front of the empty patch for an hour. And then he asked if he could help me.
+[c2.jorin.home] oda: Er hat ruhige Hände. Aus ihm wird noch ein guter Schnitzer. | He has steady hands. He'll make a good carver yet.
+[c2.jorin.quay] oda: Ich habe für Jorin ein leeres Brett aufgehängt. Seinen Namen schnitze ich erst, wenn ich sicher weiß, dass er nicht wiederkommt. | I've hung up a blank board for Jorin. I won't carve his name until I know for certain that he isn't coming back.
+[c2.jorin.deep] oda: Ich habe das Brett mit Jorins Namen aufs Wasser gelegt. Heute früh habe ich es noch gesehen, ganz weit draußen. | I laid the board with Jorin's name on the water. I could still see it early this morning, far, far out.
+~: Sie fegt die Späne von der Bank. | She brushes the shavings off the bench. <<does oda brush>>
+* Und die anderen Kinder? | And the other children?
+* Was machst du mit der leeren Stelle in der Wand? | What will you do with the empty patch on the wall? -> patch
+oda: Die leben noch, irgendwo da draußen. Für die schnitze ich nichts. | They're still alive, somewhere out there. I'm not carving anything for them.
 -> END
 @patch
-oda: Ein Fenster. Ich lasse den Zimmermann kommen. Da ist genau so viel Platz, dass man das Wasser sieht. | A window. I'm sending for the carpenter. There's just enough room there to see the water.
+oda: Da kommt ein Fenster hinein. Von dort kann man jetzt das Meer sehen. | I'm having a window put in. You can see the sea from there now.
 
 == ~r.oda
-Leise. Nicht wegen mir. | Quietly. Not on my account.
-Wenn du einen Namen suchst: von links nach rechts, und dann mit dem Finger. | If you're looking for a name: left to right, and then with your finger.
-[!done:m8] Vierhundertelf. Und Platz. Der Platz ist das, was mir Sorgen macht. | Four hundred and eleven. And room for more. It's the room that worries me.
-[active:s2] Der Stein draußen hat heute wieder Blumen. Blaue. | The stone outside has flowers again today. Blue ones.
-[done:s2] Der Stein hat jetzt etwas zu sagen. Man geht anders an ihm vorbei. | The stone has something to say now. You walk past it differently.
-[s2.tam] Drei Buchstaben. So lange habe ich noch für keinen Namen gebraucht. | Three letters. No name has ever taken me so long.
-[s2.jorin, !done:m10] Auf dem Stein steht jetzt einer, der noch frieren kann. Das ist gegen die Regeln. Ich habe die Regeln gemacht. | There's a name on that stone now of somebody who can still be cold. It's against the rules. I made the rules.
-[s2.none] Sie fragen mich, was der Strich heißt. Ich sage: Er heißt, dass da jemand liegt. | They ask me what the stroke stands for. I tell them: it stands for somebody lying there.
-[night] Die Tür bleibt nachts auf. Die da drin gehen ja nicht. | The door stays open at night. It's not as if they're leaving.
-[c2.feared>=4] Von dir schnitze ich manchmal den ersten Buchstaben und lege ihn wieder weg. Gib auf dich acht. | Sometimes I carve your first letter and put it away again. Take care of yourself.
-[done:m8] Ich habe heute einen Löffel geschnitzt. Einfach so. Er ist schief. Ich bin sehr stolz. | I carved a spoon today. Just like that. It's crooked. I'm very proud.
+Bitte sprich hier leise. | Please speak quietly in here.
+Wenn du einen Namen suchst, sag ihn mir. Ich weiß, wo jeder hängt. | If you're looking for a name, tell me. I know where every one of them hangs.
+[!done:m8] Vierhundertelf Namen hängen hier. Ich hoffe, es werden nicht mehr. | There are four hundred and eleven names here. I hope there won't be any more.
+[active:s2] Am Grab ohne Namen liegen heute wieder frische Blumen. | There are fresh flowers on the grave without a name again today.
+[done:s2] Danke, dass du herausgefunden hast, wer in dem Grab liegt. | Thank you for finding out who's in that grave.
+[s2.tam] Drei Buchstaben: Tam. So lange habe ich noch für keinen Namen gebraucht. | Three letters: Tam. No name has ever taken me so long.
+[s2.jorin, !done:m10] Zum ersten Mal habe ich den Namen von jemandem geschnitzt, der noch lebt. | For the first time I've carved the name of somebody who's still alive.
+[s2.none] Alle fragen mich, warum auf dem Grab kein Name steht. Ich sage: Fragt nicht, legt lieber Blumen hin. | Everybody asks me why there's no name on that grave. I tell them: don't ask, bring flowers instead.
+[night] Die Tür hier ist auch nachts offen. Für alle, die nicht schlafen können. | The door here is open at night, too. For everybody who can't sleep.
+[c2.feared>=4] Pass auf dich auf. Für dich will ich kein Brett schnitzen müssen. | Take care of yourself. I don't want to have to carve a board for you.
+[done:m8] Heute habe ich zum ersten Mal seit Jahren keinen Namen geschnitzt, sondern einen Löffel. Er ist furchtbar schief. | Today, for the first time in years, I didn't carve a name. I carved a spoon. It's terribly crooked.
 
 # --- Clause, the clerk droid ----------------------------------------------------------------------------------------------
 
 == r.clause.first
 <<about clause 9>>
-clause: Schreibdroide, Baujahr unleserlich. Ich übersetze, beglaubige und hebe auf. Womit darf ich anfangen? | Clerk droid, year of manufacture illegible. I translate, I certify and I keep things. Where may I start?
+clause: Guten Tag. Ich bin der Schreibdroide des Rathauses. Ich übersetze, beglaubige und bewahre auf. | Good day. I am the town hall's clerk droid. I translate, certify and keep records.
 * Was übersetzt du? | What do you translate?
 * Was hebst du auf? | What do you keep? -> keep
-clause: Meistens das, was die Leute sagen, in das, was sie meinen. Dafür gibt es kein Formular. Ich habe eines entworfen. | Mostly what people say into what they mean. There is no form for that. I have designed one.
+clause: Beschwerden. „Unverschämtheit!“ wird zu „Ich bitte um Prüfung.“ So lesen sie sich besser. | Complaints. "Outrageous!" becomes "I kindly request a review." They read better that way.
 -> END
 @keep
-clause: Alles. Auch die Einkaufszettel. In hundert Jahren sind das Urkunden. | Everything. Shopping lists as well. In a hundred years those will be historical documents.
+clause: Alles. Sogar Einkaufszettel. In hundert Jahren sind das wichtige Zeugnisse. | Everything. Even shopping lists. In a hundred years they will be important historical records.
 
 == r.clause.forms
 [!done:m4] <<about clause 6>>
-clause: Das Imperium hat mir vierhundert Vordrucke geschickt. Auf jedem fehlt ein Feld. Ich trage das nach. | The Empire has sent me four hundred forms. Every one of them has a box missing. I add it by hand.
+clause: Das Imperium hat uns vierhundert Formulare geschickt. Auf jedem fehlt ein Feld, das ich von Hand ergänze. | The Empire has sent us four hundred forms. Every one of them is missing a box, which I add by hand.
 * Welches Feld? | Which box?
 * Liest das jemand? | Does anybody read that? -> read
-clause: „Grund der Einreise“. Vorgesehen war nur „Grund der Festnahme“. | "Reason for entry". They had only provided for "reason for arrest".
+clause: „Grund der Einreise“. Es gab nur „Grund der Festnahme“. | "Reason for entry". There was only "reason for arrest".
 -> END
 @read
-clause: Ein Herr in der Zollfeste. Er schreibt jedes Mal zurück, ich möge aufhören. Es ist ein reger Briefwechsel. | A gentleman at the Customs Fort. He writes back every time, asking me to stop. It is a lively correspondence.
+clause: Ein Offizier in der Zollfeste. Er schreibt jedes Mal zurück, ich solle damit aufhören. | An officer at the Customs Fort. He writes back every time, telling me to stop it.
 
 == r.clause.friend
 [done:m1] <<about clause 6>>
-clause: Ihr Astromech war hier. Er wollte sich ins Register eintragen lassen. | Your astromech was here. He wanted to be entered in the register.
-* Und, hast du? | And, did you?
+clause: Ihr Astromechdroide war hier. Er wollte sich als Einwohner eintragen lassen. | Your astromech droid was here. He wanted to be registered as a resident.
+* Und hast du ihn eingetragen? | And did you register him?
 * Er kann doch gar nicht sprechen. | But he can't even talk. -> talk
-clause: Selbstverständlich. Bei „Beruf“ hat er auf Ihr Bild gezeigt. Ich habe „Freund“ geschrieben. | Of course. Under "occupation" he pointed at a picture of you. I wrote "friend".
+clause: Selbstverständlich. Bei „Beruf“ hat er auf Ihr Bild gezeigt. Da habe ich „Freund“ geschrieben. | Of course. Under "occupation" he pointed at a picture of you. So I wrote "friend".
 -> END
 @talk
-clause: Er piepst. Ich beherrsche elf Arten von Piepsen. Das war sehr höfliches. | He beeps. I have a command of eleven kinds of beeping. This was the very polite kind.
+clause: Er piepst, und ich verstehe Piepsen. Er war sehr höflich. | He beeps, and I understand beeping. He was very polite.
 
 == r.clause.fire
 [done:m8] <<about clause 7>>
-clause: In der Nacht, als es brannte, habe ich das Register hinausgetragen. Es ist angesengt, aber jeder Name ist noch zu lesen. | On the night of the fire I carried the register outside. It is singed, but every name can still be read.
+clause: Als in der Schlacht das Rathaus brannte, habe ich das Einwohnerregister hinausgetragen. Es ist angesengt, aber lesbar. | When the town hall was burning during the battle, I carried out the register of residents. It is singed, but legible.
 * Warum gerade das Register? | Why the register, of all things?
 * Und wie geht es dir? | And how are you? -> you
-clause: Weil darin steht, dass es die Leute gibt. Das vergisst man schnell, wenn es keiner aufschreibt. | Because it says that these people exist. That is quickly forgotten if nobody writes it down.
+clause: Weil darin alle stehen, die hier leben. Wer in keinem Buch steht, verschwindet leicht. | Because it lists everybody who lives here. People who are not in any book can easily disappear.
 -> END
 @you
-clause: Ein Knie klemmt, und mein Schnurrbart ist verbogen. Danke der Nachfrage. Dafür hatte bisher niemand ein Feld. | One knee is stuck, and my moustache is bent. Thank you for asking. Until now, nobody has had a box for that.
+clause: Ein Knie klemmt, und mein Schnurrbart ist verbogen. Danke, dass Sie fragen. Das tut sonst niemand. | One knee is stuck, and my moustache is bent. Thank you for asking. Nobody else does.
 
 == ~r.clause
-Bitte warten Sie. ... Danke. Mehr war es nicht. | Please wait. ... Thank you. That was all.
-Ich schreibe gerade auf, dass Sie hier sind. Fertig. Sie waren hier. | I am just noting down that you are here. Done. You were here.
-[night] Das Amt ist geschlossen. Ich bleibe trotzdem stehen. | The office is closed. I shall go on standing here all the same.
-[done:m10] Seit das Wasser zurück ist, will jeder ein Boot anmelden. Auch Leute ohne Boot. | Since the water came back, everybody wants to register a boat. Even people without a boat.
+Bitte warten Sie einen Moment. ... Danke. Was kann ich für Sie tun? | Please wait a moment. ... Thank you. What can I do for you?
+Ich habe Ihren Besuch notiert. | I have made a note of your visit.
+[night] Das Rathaus ist geschlossen. Ich bin trotzdem hier. Ich schlafe nie. | The town hall is closed. I am here all the same. I never sleep.
+[done:m10] Seit das Meer zurück ist, wollen alle ein Boot anmelden. Auch Leute, die gar keins haben. | Since the sea came back, everybody wants to register a boat. Even people who haven't got one.

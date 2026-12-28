@@ -173,7 +173,7 @@ wenna: Dein linker Schuh quietscht. Wer blind ist, hört gut hin. | Your left sh
 [done:m3, !done:m4] <<about wenna 6>>
 ~: Sie hält dir die offene Hand hin. An deinen Schuhen klebt Salz vom alten Hafen. Das will sie haben. | She holds out her open hand. There is salt from the old harbour on your shoes. That is what she wants. <<does wenna openhand>>
 * (Ihr etwas Salz geben.) | (Give her some of the salt.)
-* Ich war im Wrack der Zweiten Zusage. | I was in the wreck of the Second Promise. -> ship
+* Ich war im Wrack der „Zweites Versprechen“. | I was in the wreck of the Second Promise. -> ship
 ~: Sie zerreibt das Salz zwischen den Fingern und riecht daran. Dann legt sie es vorsichtig auf die Fensterbank. | She rubs the salt between her fingers and smells it. Then she puts it carefully on the windowsill. <<does wenna rubfingers*1.8, smell*1.8, putdown>>
 wenna: Du warst im Wrack. Dort gibt es achtundzwanzig Sitze. So erzählt man es jedenfalls. | You were in the wreck. There are twenty-eight seats in it. Or so people say.
 * Woher weißt du das so genau? | How do you know that so exactly?
