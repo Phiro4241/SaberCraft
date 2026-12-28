@@ -35,7 +35,8 @@ shot droids_yard
 folk
 answers 20 10
 hour 19
-route town.lamp.8 80
+# (Beside the lamp: its own place is the post.)
+route 325.2 86 270.4 80
 wait 200
 shot droids_dusk
 folk

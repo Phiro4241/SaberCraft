@@ -24,9 +24,9 @@ import com.phiro.sabercraft.voyage.vehicle.Craft;
  * player's eyes. Whoever goes a certain round is always the same person.
  */
 public final class Crowd {
-	/** So many people near the player at most, with and without a name (animals have their own measure; whoever walks by with a name comes on top: 40 in all). */
-	/** So many machines among them at a time: one meets them everywhere, but it is a town of people. */
+	/** So many machines among them at a time at most, and never more than one in four: one meets them everywhere, but it is a town of people. */
 	private static final int DROIDS = 5;
+	/** So many people near the player at most, with and without a name (animals have their own measure; whoever walks by with a name comes on top: 40 in all). */
 	static final int MOST = 37;
 	/** That near. */
 	private static final double NEAR = 52.0;
@@ -212,11 +212,13 @@ public final class Crowd {
 			droids += soul.droid() ? 1 : 0;
 		}
 
+		boolean enough = droids >= Mth.clamp(this.wanted(s) / 4, 2, DROIDS);
+
 		for (Loop loop : Loop.all()) {
 			Stop first = loop.stops().getFirst();
 			double far = first.place().at().distanceTo(me);
 
-			if (far > COMES || droids >= DROIDS && Folk.droid(loop.looks().getFirst()) || loop.with().size() >= free || loop.troops() && this.life.watch.rests(s) || !loop.fits(s) || this.count(loop) >= loop.most()) {
+			if (far > COMES || enough && Folk.droid(loop.looks().getFirst()) || loop.with().size() >= free || loop.troops() && this.life.watch.rests(s) || !loop.fits(s) || this.count(loop) >= loop.most()) {
 				continue;
 			}
 
