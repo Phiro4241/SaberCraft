@@ -1240,7 +1240,7 @@ public final class Room {
 		}
 
 		if (ELBOWS.contains(a.act) || ELBOWS.contains(b.act)) {
-			return ELBOWS.contains(a.act) && ELBOWS.contains(b.act) ? 1.05 : 0.95;
+			return ELBOWS.contains(a.act) && ELBOWS.contains(b.act) || a.act.equals("cower") || b.act.equals("cower") ? 1.05 : 0.95;
 		}
 
 		return !a.quest.isEmpty() || !b.quest.isEmpty() ? 0.7 : HANDS.contains(a.act) || HANDS.contains(b.act) ? 0.9 : 0.76;

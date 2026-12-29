@@ -2732,6 +2732,10 @@ public final class VoyagePlay {
 	}
 
 	private boolean test(String cond) {
+		if (cond.startsWith("!spot:")) {
+			return !this.test(cond.substring(1));
+		}
+
 		if (cond.startsWith("spot:")) {
 			return this.compute(s -> s.spot(cond.substring(5)) != null);
 		}
