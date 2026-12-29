@@ -77,7 +77,7 @@ The chapter was then played by hand for the first time, up to the end of the fou
 | Fights and films | A film begins where both stand and the fight goes on where the last picture left it. Ships fly one track, also across cuts. |
 | Race, climb, spyglass, wreck | Built anew. |
 
-Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders` and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
+Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
 
 Saves of the version before go on: the planet is computed at every start and is never part of a save. A hundred saves from all over the chapter, written by the version before, were loaded with this one.
 

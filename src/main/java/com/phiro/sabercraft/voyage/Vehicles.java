@@ -33,6 +33,8 @@ import com.phiro.sabercraft.voyage.vehicle.RideBody;
 public final class Vehicles implements Feature {
 	/** Its key among the actors, and of the thing to use it. */
 	public static final String SPEEDER = "own.speeder";
+	/** From so far off it comes from where it stands, if the player sees it there. */
+	private static final double SEEN = 52.0;
 	private static final String MOUNT = "ride.speeder";
 
 	/** What is going on with vehicles in a session. */
@@ -46,6 +48,9 @@ public final class Vehicles implements Feature {
 		@Nullable Race race;
 		@Nullable Chase chase;
 		boolean parked;
+		/** Called from where the player saw it stand: where it goes as soon as it has turned that way, and how fast it turns by now. */
+		@Nullable Where comes;
+		float turns;
 		/** Who sits behind the player. */
 		@Nullable String with;
 	}
@@ -74,6 +79,7 @@ public final class Vehicles implements Feature {
 
 		if (!r.on) {
 			r.parked = false;
+			r.comes = null;
 		}
 	}
 
@@ -177,15 +183,23 @@ public final class Vehicles implements Feature {
 			return false;
 		}
 
-		// It comes from a little way off, over the ground, and stops there.
-		float yaw = Where.look(here, place) + 90.0F;
 		Vec3 to = s.local(place);
+		Actor stood = s.actor(SPEEDER);
+		// (Who sees it stand there sees it come from there.)
+		Where there = stood != null && !stood.hidden && stood.place.equals(Where.PLANET) && stood.distance(s.pos()) < SEEN && com.phiro.sabercraft.voyage.folk.Sight.seen(s, stood.pos().add(0.0, 0.6, 0.0)) ? stood.where() : null;
+		float yaw = there == null ? Where.look(here, place) + 90.0F : Where.look(there.at(), to);
 		keep(s, to, yaw);
 		r.parked = false;
+		r.comes = null;
 		show(s, r);
 		Actor actor = s.actor(SPEEDER);
 
-		if (actor != null) {
+		if (actor != null && there != null) {
+			actor.at(there);
+			r.comes = new Where(Where.PLANET, to, yaw);
+			r.turns = 0.0F;
+		} else if (actor != null) {
+			// It comes from a little way off, over the ground, and stops there.
 			double a = Math.toRadians(yaw);
 			Vec3 from = to.add(Math.sin(a) * 26.0, 3.0, -Math.cos(a) * 26.0);
 			actor.at(new Where(Where.PLANET, from, yaw));
@@ -194,6 +208,30 @@ public final class Vehicles implements Feature {
 
 		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);
 		return true;
+	}
+
+	/** Round on the spot, off the ground, and over to the player. */
+	private static void comes(VoyageSession s, Riding r, Where to) {
+		Actor actor = s.actor(SPEEDER);
+
+		if (actor == null || r.on) {
+			r.comes = null;
+			return;
+		}
+
+		float left = Mth.wrapDegrees(to.yaw() - actor.yaw);
+
+		if (Math.abs(left) > 1.0F) {
+			r.turns = Math.min(r.turns + 0.8F, 10.0F);
+			actor.yaw += Mth.clamp(left * 0.24F, -r.turns, r.turns) + Math.signum(left) * 0.2F;
+			actor.headYaw = actor.yaw;
+			return;
+		}
+
+		r.comes = null;
+		Vec3 at = actor.pos();
+		int ticks = (int) Mth.clamp(at.distanceTo(to.at()) * 1.7, 26.0, 70.0);
+		actor.ride(Track.flight(at.x, at.y, at.z).to(ticks, to.at().x, to.at().y, to.at().z).starts().stops().level().lift(0, ticks / 3, 1.1).lift(ticks - ticks / 3, ticks, -1.1), null);
 	}
 
 	/**
@@ -279,6 +317,7 @@ public final class Vehicles implements Feature {
 		r.lock = lock;
 		r.age = 0;
 		r.parked = false;
+		r.comes = null;
 		s.unspot(MOUNT);
 
 		if (s.actor(SPEEDER) instanceof Actor actor && !boat) {
@@ -406,6 +445,7 @@ public final class Vehicles implements Feature {
 		// (After a failure or a new start of a stage everything a session kept is gone; the client is told.)
 		Riding r = of(s);
 		r.on = false;
+		r.comes = null;
 		s.player().noPhysics = false;
 		CompoundTag tag = new CompoundTag();
 		tag.putString("what", "off");
@@ -440,6 +480,10 @@ public final class Vehicles implements Feature {
 	public void tick(VoyageSession s) {
 		Riding r = of(s);
 		show(s, r);
+
+		if (r.comes != null) {
+			comes(s, r, r.comes);
+		}
 
 		if (r.race != null && !s.failing() && !r.race.tick(s)) {
 			Race race = r.race;

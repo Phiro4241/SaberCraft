@@ -1,0 +1,12 @@
+# Calls the speeder: out of nowhere the first time, then from where one sees it stand, near and far, before and behind one, and in the middle of its way.
+normal
+enter m2.out has.lamp,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,met.juna,hinted.speeder,hinted.chart,hinted.menu,hinted.journal,hinted.story
+wait 30; at 282.5 86 262.5 0 5; wait 20
+key x 3; wait 70; expect spot:ride.speeder; where
+at 300.5 86 268 80 5; wait 10; shot call_0
+key x 3; wait 6; shot call_1; wait 8; shot call_2; wait 12; shot call_3; wait 16; shot call_4; wait 40; shot call_5
+use ride.speeder; wait 10; expect riding; key shift 3; wait 15
+at 316 86 270 -90 5; wait 10; shot call_6
+look @own.speeder; wait 5; key x 3; wait 12; use ride.speeder; wait 10; expect riding; key shift 3; wait 10
+jumps
+audit

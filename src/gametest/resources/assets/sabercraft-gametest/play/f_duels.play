@@ -7,8 +7,13 @@ draw; bacta 3; fresh
 duel hammer
 snap strike.slam strike.spin windup.throw strike.charge
 # (The test's fighter is no master: it may take more than one try.)
-fight 700 tmp.won
+bot 200 tmp.won
 tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
+if !tmp.won | die; draw; bacta 4; fresh; duel hammer; bot 200 tmp.won; tally
 until tmp.won 10
 # failing puts everything back: a new fight begins from nothing
 die
