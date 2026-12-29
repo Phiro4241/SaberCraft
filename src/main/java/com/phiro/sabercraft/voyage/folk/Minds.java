@@ -60,7 +60,9 @@ final class Minds {
 	}
 
 	private void flee(VoyageSession s, Soul soul, int now) {
-		if (soul.lent || soul.kept || soul.soldier() || soul.droid() && !soul.named || soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER || soul.a.down()) {
+		if (soul.lent || soul.kept || soul.soldier() || soul.droid() && !soul.named || soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER || soul.a.down()
+				|| soul.walker.climbs(s)) {
+			// (Nobody ducks half way up a ladder: up or down first.)
 			return;
 		}
 
@@ -121,7 +123,7 @@ final class Minds {
 
 	/** Looks up for a moment. */
 	void look(VoyageSession s, Soul soul, int ticks) {
-		if (!soul.free(s.time()) || soul.leader != null) {
+		if (!soul.free(s.time()) || soul.leader != null || soul.walker.climbs(s)) {
 			return;
 		}
 

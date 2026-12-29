@@ -180,9 +180,37 @@ public final class Walker {
 		return where.place().equals(s.place()) && Sight.seen(s, where.at());
 	}
 
+	/** Whether it is on a ladder just now, no floor under its feet. */
+	boolean climbs(VoyageSession s) {
+		if (!Where.PLANET.equals(this.a.place) || !s.on(Where.PLANET) || this.a.pose != Actor.Pose.STAND) {
+			return false;
+		}
+
+		Ways ways = s.ways(Where.PLANET);
+		return ways.loaded(this.a.x, this.a.z) && ways.rung(this.a.pos()) && Double.isNaN(ways.floor(this.a.x, this.a.y, this.a.z, 0.3));
+	}
+
 	/** One tick. */
 	void tick(VoyageSession s) {
 		Actor a = this.a;
+
+		if (!a.walking() && (this.phase == Phase.REST ? this.at == null : this.phase == Phase.ASKS || this.phase == Phase.WALKS) && this.climbs(s)) {
+			// (Something stopped it on a ladder: down from there, before anything else.)
+			a.y -= 0.1;
+			a.moved = 0.09F;
+			double floor = s.ways(Where.PLANET).floor(a.x, a.y, a.z, 0.3);
+
+			if (!Double.isNaN(floor)) {
+				a.y = floor;
+			}
+
+			if (this.phase == Phase.ASKS) {
+				this.asked = null;
+				this.phase = Phase.WALKS;
+			}
+
+			return;
+		}
 
 		switch (this.phase) {
 			case REST -> this.stand(s);
