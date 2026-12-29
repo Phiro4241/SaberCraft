@@ -125,7 +125,8 @@ public final class FogWalk {
 					s.cast("pip", Where.of(WRECK).facing(-90.0F)).pose(Actor.Pose.CROUCH).act("cower");
 
 					if (Fights.alive(s, "m1.far") == 0) {
-						Fights.pack(s, "m1.far", "fogjaw", 3, ground(s, 346.4, 62.0, 246.4, 180.0F));
+						// (Whoever begins here: they are where they were on the way out.)
+						Fights.pack(s, "m1.far", "fogjaw", 2, ground(s, 356.0, 62.0, 297.0, 40.0F));
 					}
 
 					s.after(20, () -> s.bark("pip", "m1.wreck.call"));

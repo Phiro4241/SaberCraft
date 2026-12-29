@@ -133,6 +133,26 @@ public abstract class Foe implements Brain {
 		this.homeYaw = yaw;
 	}
 
+	/** The first of the places it is meant to be at while all is calm (its post, its round) that no way leads to from where it is; null: it gets to all of them. */
+	public @Nullable Vec3 cutOff(VoyageSession s) {
+		if (this.round.isEmpty()) {
+			return this.reaches(s, this.home) ? null : this.home;
+		}
+
+		for (Where goal : this.round) {
+			if (!this.reaches(s, goal.at())) {
+				return goal.at();
+			}
+		}
+
+		return null;
+	}
+
+	/** Whether any way leads there from where it is, however long. */
+	public boolean reaches(VoyageSession s, Vec3 to) {
+		return this.actor.pos().distanceToSqr(to) < 1.0 || s.ways(this.actor.place).find(this.actor.pos(), to, this.effort() * 8, this.climbs()) != null;
+	}
+
 	/** Forgets the player. */
 	public void calm() {
 		this.suspicion = 0.0F;

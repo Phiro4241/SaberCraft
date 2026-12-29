@@ -249,7 +249,8 @@ public final class Wards {
 					s.after(16, () -> Dusk.voice(s, "down"));
 					Fights.group(Fights.post(Fights.foe(s, "low.1", "storm", Where.of("dusk.low.3")), Where.of("dusk.low.3")), "low");
 					Fights.group(Fights.patrol(Fights.foe(s, "low.2", "storm", Where.of("dusk.patrol.d.4")), "dusk.patrol.d.4", "dusk.patrol.d.3"), "low");
-					Fights.group(Fights.post(Fights.foe(s, "low.3", "storm", Where.of("dusk.cells.desk")), Where.map(646.4, 130.0, 65.6, 180.0F)), "low");
+					// (Before the door of the cells, which stays shut until the reactor is off.)
+					Fights.group(Fights.foe(s, "low.3", "storm", Where.map(646.4, 130.0, 65.6, 180.0F)), "low");
 					Fights.group(Fights.post(Fights.foe(s, "low.4", "shock", Where.map(648.6, 130.0, 54.0, 140.0F)), Where.map(648.6, 130.0, 54.0, 140.0F)), "low");
 					Healing.place(s, "m9.low", Where.of("dusk.low.2"));
 				})

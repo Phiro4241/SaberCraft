@@ -23,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.voyage.fight.Boss;
+import com.phiro.sabercraft.voyage.fight.Foe;
 import com.phiro.sabercraft.voyage.folk.Sight;
 import com.phiro.sabercraft.voyage.folk.StreetsIdle;
 import com.phiro.sabercraft.voyage.quest.Sit;
@@ -125,6 +127,8 @@ public final class StageRun {
 		final Map<String, String> moves = new TreeMap<>();
 		/** Who was suddenly there before the player's eyes. */
 		final Map<String, String> comes = new TreeMap<>();
+		/** Which opponents had no way to the player (behind a door that opens later: fine; else nobody can finish that fight). */
+		final Map<String, String> shut = new TreeMap<>();
 		/** The films that were looked at, shot by shot. */
 		final Set<String> films = new TreeSet<>();
 		/** Tell everybody who is there in the end (for a look at one stage). */
@@ -149,6 +153,7 @@ public final class StageRun {
 			Files.write(out.resolve("poses.txt"), this.poses);
 			Files.write(out.resolve("moves.txt"), this.moves.values());
 			Files.write(out.resolve("comes.txt"), this.comes.values());
+			Files.write(out.resolve("shut.txt"), this.shut.values());
 			// (Which films nothing has shown.)
 			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
 		}
@@ -462,7 +467,26 @@ public final class StageRun {
 
 	/** So many ticks (those of films and conversations not counted), or until the stage after next. */
 	private int goes(String stage, int most) {
-		return this.goes(stage, most, most * 30);
+		int ticks = this.goes(stage, most, most * 30);
+		this.posts();
+		return ticks;
+	}
+
+	/** Whether everybody who keeps watch can get to where they are meant to, and who is shut off from the player. */
+	private void posts() {
+		for (Actor a : List.copyOf(this.s.actors())) {
+			if (a.hidden || a.down() || !(a.brain instanceof Foe foe) || foe.friendly() || foe.guard || a.brain instanceof Boss || !this.s.on(a.place) || a.distance(this.s.pos()) > 60.0) {
+				continue;
+			}
+
+			Vec3 lost = foe.cutOff(this.s);
+
+			if (lost != null) {
+				this.note("post " + a.key + " " + Mth.floor(lost.x) + " " + Mth.floor(lost.z), String.format(Locale.ROOT, "NO WAY TO ITS POST at %.1f %.1f %.1f: ", lost.x, lost.y, lost.z) + Stands.tell(a), this.s.time());
+			} else if (!foe.reaches(this.s, this.s.pos())) {
+				this.book.shut.computeIfAbsent(a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), key -> "SHUT OFF FROM THE PLAYER: " + Stands.tell(a) + this.where());
+			}
+		}
 	}
 
 	private int goes(String stage, int most, int longest) {
