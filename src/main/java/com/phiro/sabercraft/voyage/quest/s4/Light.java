@@ -109,7 +109,9 @@ public final class Light {
 		craft.x = at.x;
 		craft.y = Math.max(y, Ground.at(at.x, at.z) - 0.3) + 0.6;
 		craft.z = at.z;
-		craft.roll += (Math.clamp((yaw - craft.yaw) * 5.0F, -16.0F, 16.0F) - craft.roll) * 0.2F;
+		// (Towards the edge it comes upright: from there on it goes down level.)
+		float lean = (float) Math.clamp((way.length() - 5.0 - kept.along) / 6.0, 0.0, 1.0);
+		craft.roll += (Math.clamp((yaw - craft.yaw) * 5.0F, -16.0F, 16.0F) * lean - craft.roll) * 0.2F;
 		craft.yaw = yaw;
 		craft.headYaw = yaw;
 		craft.pitch += ((float) -Math.toDegrees(Math.atan2(rise, 8.0)) * 0.7F - craft.pitch) * 0.2F;
@@ -179,7 +181,7 @@ public final class Light {
 			kept.down = true;
 			Actor craft = kept.light;
 			craft.progress = 0.2F;
-			craft.ride(Track.flight(craft.x, craft.y, craft.z).heading(craft.yaw, kept.speed).stops().to(34, 706.0, 58.4, 693.5).to(30, 712.5, 54.6, 692.0).to(34, 719.0, 53.6, 691.0).to(30, 723.2, 53.6, 691.6).level(), null);
+			craft.ride(Track.flight(craft.x, craft.y, craft.z).heading(craft.yaw, kept.speed).stops().to(26, 701.2, 62.8, 690.4).to(28, 711.0, 55.6, 689.0).to(30, 719.0, 53.6, 690.6).to(30, 723.2, 53.6, 691.6).level(), null);
 		}
 	}
 

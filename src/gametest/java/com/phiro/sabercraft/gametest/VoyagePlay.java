@@ -1834,7 +1834,16 @@ public final class VoyagePlay {
 
 		SaberCraft.LOGGER.info("PLAY route from {}: {}", this.compute(VoyageSession::pos), way);
 
-		for (Vec3 next : way) {
+		for (int leg = 0; leg < way.size(); leg++) {
+			Vec3 next = way.get(leg);
+
+			if (this.compute(s -> next.y > s.pos().y + 1.2 && next.subtract(s.pos()).horizontalDistance() < 0.8 && s.ways(s.place()).rung(next))) {
+				// (Up to the floor one steps off to, where that lies a little higher than the last rung.)
+				Vec3 off = leg + 1 < way.size() ? way.get(leg + 1) : next;
+				this.ladder(next, off.y > next.y && off.y < next.y + 1.3 ? off.y : next.y);
+				continue;
+			}
+
 			// (Who stands in that very place is walked round, as anybody would.)
 			boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
 			this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), Math.min(seconds, 25.0), taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
@@ -2021,6 +2030,58 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("did not get to " + to.at() + ":" + way);
+	}
+
+	/** Up a ladder as anybody would: in front of it, eyes on its wall, forwards. */
+	private void ladder(Vec3 rung, double height) {
+		Vec3 foot = this.compute(s -> s.world(rung));
+		var wall = this.context.computeOnClient(client -> {
+			var state = client.level.getBlockState(net.minecraft.core.BlockPos.containing(foot.x, client.player.getY() + 0.2, foot.z));
+			return state.hasProperty(net.minecraft.world.level.block.LadderBlock.FACING) ? state.getValue(net.minecraft.world.level.block.LadderBlock.FACING).getOpposite() : null;
+		});
+
+		if (wall == null) {
+			throw new AssertionError("no ladder at " + rung);
+		}
+
+		double top = this.<Double>compute(s -> s.world(new Vec3(rung.x, height, rung.z)).y);
+		boolean across = wall.getAxis() == net.minecraft.core.Direction.Axis.X;
+
+		try {
+			for (int i = 0; i < 300; i++) {
+				boolean up = this.context.computeOnClient(client -> {
+					client.player.setYRot(wall.toYRot());
+					client.player.setXRot(-30.0F);
+					return client.player.getY() >= top - 0.05;
+				});
+
+				if (up) {
+					SaberCraft.LOGGER.info("PLAY ladder: up at {} after {} ticks", this.compute(VoyageSession::pos), i);
+					return;
+				}
+
+				// (Not quite before its middle: a step to the side.)
+				double off = this.context.computeOnClient(client -> across ? (foot.z - client.player.getZ()) * wall.getStepX() : (foot.x - client.player.getX()) * -wall.getStepZ());
+				this.held(GLFW.GLFW_KEY_D, off > 0.12);
+				this.held(GLFW.GLFW_KEY_A, off < -0.12);
+				this.held(GLFW.GLFW_KEY_W, true);
+				this.context.waitTick();
+			}
+		} finally {
+			this.held(GLFW.GLFW_KEY_W, false);
+			this.held(GLFW.GLFW_KEY_A, false);
+			this.held(GLFW.GLFW_KEY_D, false);
+		}
+
+		throw new AssertionError("does not get up the ladder at " + rung + ", is at " + this.compute(VoyageSession::pos));
+	}
+
+	private void held(int key, boolean down) {
+		if (down) {
+			this.context.getInput().holdKey(key);
+		} else {
+			this.context.getInput().releaseKey(key);
+		}
 	}
 
 	private void door() {
