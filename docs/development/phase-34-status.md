@@ -73,12 +73,12 @@ The chapter was then played by hand for the first time, up to the end of the fou
 | Puzzles | Each says at its beginning what can be used and how the solution is recognised. Places that can be used have a hint of their own, and the hint and the click ask the same condition. |
 | Things in the air | Props look for the ground, table or wall that is really there; ropes and lamps reach what holds them. Scenery of a single scene is part of the check. |
 | Collisions | Hulls, doors, stairs and what one runs into come from the same numbers. A click changes no block of the planet. |
-| People | Nobody is put where somebody is, whoever stands in the way steps aside, and people walk round furniture, vehicles and each other (`voyage/Room`, `voyage/Passing`, `voyage/Ways`). Fighters climb ladders to the top. Seats fit the chair they belong to. |
+| People | Nobody is put where somebody is, whoever stands in the way steps aside, and people walk round furniture, vehicles, thin rails and each other (`voyage/Room`, `voyage/Passing`, `voyage/Ways`). Fighters climb ladders to the top. Seats fit the chair they belong to. |
 | Fights and films | A film begins where both stand and the fight goes on where the last picture left it. Ships fly one track, also across cuts. |
 | Race, climb, spyglass, wreck | Built anew. |
 | Calling the speeder | It comes from where it stands, if there is a free way, and can be used when it is there. |
 
-Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
+Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck), `--thin` (rails between two cells that a walker would not know of) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
 
 Saves of the version before go on: the planet is computed at every start and is never part of a save. A hundred saves from all over the chapter, written by the version before, were loaded with this one.
 
