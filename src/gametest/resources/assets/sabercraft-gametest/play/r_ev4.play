@@ -27,6 +27,8 @@ shot ev_duel_4
 through 1
 step none 10
 expect !c2.threat
+# (A drawn blade brings the watch.)
+draw off
 hour 22.5
 at 262 92 238 -40
 wait 40

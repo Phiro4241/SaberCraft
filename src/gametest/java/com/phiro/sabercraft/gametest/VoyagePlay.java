@@ -716,7 +716,8 @@ public final class VoyagePlay {
 
 				for (int i = 0; !steps.contains(this.<String>compute(s -> com.phiro.sabercraft.voyage.folk.Happenings.of(s).step())); i += 2) {
 					if (i > most) {
-						throw new AssertionError("not at that step: " + this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell));
+						throw new AssertionError("not at that step: " + this.<String>compute(com.phiro.sabercraft.voyage.SmallEvents::tell) + ", threatened " + this.<Boolean>compute(VoyageSession::threatened) + ", "
+								+ this.<String>compute(VoyageBot::tally));
 					}
 
 					this.context.waitTicks(2);
