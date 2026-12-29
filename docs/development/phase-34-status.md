@@ -63,10 +63,28 @@ So the town costs about one and a half times an ordinary overworld to draw, ever
 
 **Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space and goes on afterwards.)
 
-## 4. Not tested, and known limits
+## 4. Rework after the first play tests
+
+The chapter was then played by hand for the first time, up to the end of the fourth mission. What came back was worked on everywhere, not only where it was seen. Without the story, in short:
+
+| What | How |
+| --- | --- |
+| Words | Every text of the chapter was written anew in both languages. Goals say what to do and why, hints name the key and what it does, help comes in steps. Subtitles stay until they can be read. A page of the journal tells the story so far. |
+| Puzzles | Each says at its beginning what can be used and how the solution is recognised. Places that can be used have a hint of their own, and the hint and the click ask the same condition. |
+| Things in the air | Props look for the ground, table or wall that is really there; ropes and lamps reach what holds them. Scenery of a single scene is part of the check. |
+| Collisions | Hulls, doors, stairs and what one runs into come from the same numbers. A click changes no block of the planet. |
+| People | Nobody is put where somebody is, whoever stands in the way steps aside, and people walk round furniture, vehicles and each other (`voyage/Room`, `voyage/Ways`). Seats fit the chair they belong to. |
+| Fights and films | A film begins where both stand and the fight goes on where the last picture left it. Ships fly one track, also across cuts. |
+| Race, climb, spyglass, wreck | Built anew. |
+
+Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders` and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
+
+Saves of the version before go on: the planet is computed at every start and is never part of a save. A hundred saves from all over the chapter, written by the version before, were loaded with this one.
+
+## 5. Not tested, and known limits
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
 - **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
-- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results.
+- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played up to the end of the fourth mission, before the rework.
 - **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.
