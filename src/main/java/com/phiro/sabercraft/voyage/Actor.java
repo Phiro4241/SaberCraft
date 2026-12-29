@@ -368,6 +368,11 @@ public final class Actor {
 		}
 	}
 
+	/** How fast it goes (blocks a tick) when nobody holds it up. */
+	float speed() {
+		return this.way.isEmpty() ? this.moved : this.speed;
+	}
+
 	public boolean walking() {
 		return !this.way.isEmpty() || this.track != null;
 	}

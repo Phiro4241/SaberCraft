@@ -21,6 +21,8 @@ public final class Passing {
 	private static final double SEES = 2.4;
 	/** After so many ticks of going round (three close together, a dead end) one goes straight on. */
 	private static final int PATIENCE = 70;
+	/** For at least so many ticks, then. */
+	private static final int STRAIGHT = 30;
 	/** So near two whose ways cross do not come: one of them waits. */
 	private static final double CROSSES = 0.62;
 	/** After so many whoever only stands about there is asked to make room, see {@link Room}. */
@@ -94,9 +96,10 @@ public final class Passing {
 			return true;
 		}
 
-		// (Whoever only crosses the way is gone in a moment. One goes past the slower one, and keeps beside who is as fast.)
+		// (Whoever only crosses the way is gone in a moment. One goes past the slower one, and of two who are as fast one keeps
+		// beside the other: never both round each other.)
 		double along = Math.cos(Math.toRadians(other.yaw - a.yaw));
-		return along < -0.4 || along > 0.6;
+		return along < -0.4 || along > 0.6 && (other.speed() < a.speed() - 1.0E-4F || other.speed() < a.speed() + 1.0E-4F && other.id < a.id);
 	}
 
 	/** Whether somebody else is just crossing their way so close before them that they had better wait a moment. */
@@ -143,8 +146,8 @@ public final class Passing {
 		}
 
 		if (a.round > PATIENCE) {
-			// (Straight on, until they are out of it.)
-			a.round = taken(s, a, from, end) ? a.round : 0;
+			// (Straight on for a while, and until they are out of it: else two who are both on their way turn round each other for good.)
+			a.round = a.round < PATIENCE + STRAIGHT || taken(s, a, from, end) ? a.round + 1 : 0;
 			return next;
 		}
 

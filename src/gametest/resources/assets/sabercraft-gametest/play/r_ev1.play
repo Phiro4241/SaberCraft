@@ -10,7 +10,7 @@ step comes 5
 wait 60
 by evcarter 6 1.5
 shot ev_cart_1
-step broke 40
+step broke 80
 by evcarter 4.5 1.5
 wait 20
 shot ev_cart_2

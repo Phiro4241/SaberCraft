@@ -6,7 +6,8 @@ normal; skill 5 0.15
 draw; bacta 3; fresh
 duel hammer
 snap strike.slam strike.spin windup.throw strike.charge
-bot 200 tmp.won
+# (The test's fighter is no master: it may take more than one try.)
+fight 700 tmp.won
 tally
 until tmp.won 10
 # failing puts everything back: a new fight begins from nothing

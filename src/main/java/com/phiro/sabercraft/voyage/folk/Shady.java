@@ -398,7 +398,7 @@ final class Shady {
 						this.say(trader, "call");
 						this.to("runs");
 						this.run(thief);
-					} else if (this.since > 1000) {
+					} else if (this.since > 1600) {
 						this.over = true;
 					}
 				}

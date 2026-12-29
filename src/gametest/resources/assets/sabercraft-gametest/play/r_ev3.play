@@ -60,7 +60,7 @@ expect ev.patrol.good
 at 286 86 262 -40
 wait 30
 event thief
-step runs 60
+step runs 90
 shot ev_thief_1
 wait 30
 by evthief 1.6 0

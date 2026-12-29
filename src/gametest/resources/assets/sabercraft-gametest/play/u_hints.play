@@ -1,7 +1,7 @@
 # The hints that are told once: each when it is of use, with the keys as they are set, never over a film or a talk; and the page with all keys.
 normal; ui lang de
 # the first way to the lighthouse: the speeder is told before it, by another key too
-enter m2.out has.lamp,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,met.juna,hinted.chart,hinted.menu,hinted.journal
+enter m2.out has.lamp,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,met.juna,hinted.chart,hinted.menu,hinted.journal,hinted.story
 bind speeder j
 lesson speeder 20 [J]
 wait 15; shot hint_speeder
