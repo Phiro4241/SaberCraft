@@ -59,10 +59,12 @@ public final class Finds implements Feature {
 	/** Things to look at that are not before one who stands on their mark (map space). */
 	private static final Map<String, Vec3> THINGS = Map.of("town.cantina.stage", new Vec3(287.6, 84.9, 282.5), "town.tower.bell", new Vec3(260.9, 112.3, 250.5),
 			"town.roofs.3", new Vec3(288.5, 100.4, 265.4), "wilds.swing", new Vec3(531.2, 60.6, 152.6), "wilds.hermit", new Vec3(441.2, 58.2, 403.5), "farms.barn", new Vec3(133.4, 109.2, 129.4));
-	/** Where a place to look at is once the bell tower has lost its head: by what flag, where one stands. */
 	private static final String FALLEN = "w.town.tower.fallen";
+	/** Where the bell lies once the tower has lost its head. */
 	private static final Vec3 BELL = new Vec3(280.5, 88.0, 237.4);
-	private static final Map<String, Where> MOVED = Map.of("town.tower.bell", Where.map(279.0, 87.0, 239.4, -145.0F), "view.1", Where.map(257.5, 100.5, 249.5, -70.0F));
+	/** The places that are somewhere else once the world has changed there: the tower without its head; what somebody carried out of the burning house. */
+	private static final Map<String, Moved> MOVED = Map.of("town.tower.bell", new Moved(FALLEN, Where.map(279.0, 87.0, 239.4, -145.0F)),
+			"view.1", new Moved(FALLEN, Where.map(257.5, 99.5, 251.5, -70.0F)), "find.mist.2", new Moved("w.mist.burnt", Where.map(534.6, 76.0, 428.6, 30.0F)));
 	/** How many of each there are in all (some come from quests). */
 	public static final Map<String, Integer> ALL = new LinkedHashMap<>();
 	/** Within so many blocks a thing is there, and can be used. */
@@ -186,7 +188,7 @@ public final class Finds implements Feature {
 		Vec3 at = s.pos();
 
 		for (Find find : all()) {
-			double off = find.where.at().distanceToSqr(at);
+			double off = place(s, find.mark).at().distanceToSqr(at);
 			String key = "find." + find.id;
 			boolean got = s.has(find.flag());
 			boolean crate = find.kind.equals("crate");
@@ -238,9 +240,12 @@ public final class Finds implements Feature {
 		}
 	}
 
-	/** Where a named place to look at (or out from) is as the world is now. */
+	/** Where a named place (of a find, to look at, to look out from) is as the world is now. */
 	static Where place(VoyageSession s, String mark) {
-		return MOVED.containsKey(mark) && s.has(FALLEN) ? MOVED.get(mark) : Where.of(mark);
+		return MOVED.get(mark) instanceof Moved moved && s.has(moved.flag) ? moved.where : Where.of(mark);
+	}
+
+	private record Moved(String flag, Where where) {
 	}
 
 	/** Whether nothing a quest needs is just there. */
@@ -340,7 +345,7 @@ public final class Finds implements Feature {
 	}
 
 	private static Actor lay(VoyageSession s, Find find, String key) {
-		Actor actor = new Actor(key, "find:" + find.kind, settled(s, find.where));
+		Actor actor = new Actor(key, "find:" + find.kind, settled(s, place(s, find.mark)));
 		actor.radius = find.kind.equals("crate") ? 0.42F : 0.2F;
 		actor.height = find.kind.equals("crate") ? 0.6F : 0.3F;
 		actor.solid = find.kind.equals("crate");
@@ -372,7 +377,7 @@ public final class Finds implements Feature {
 
 		if (find.need != null && !find.need.test(s)) {
 			say(s, "find." + find.id.substring(find.id.indexOf('.') + 1) + ".no");
-			s.sound("voyage.force_fail", find.where.at(), 0.4F, 1.2F);
+			s.sound("voyage.force_fail", place(s, find.mark).at(), 0.4F, 1.2F);
 			return;
 		}
 
@@ -386,7 +391,7 @@ public final class Finds implements Feature {
 				actor.state = 1;
 			}
 
-			s.sound("voyage.door_wood", find.where.at(), 0.6F, 1.5F);
+			s.sound("voyage.door_wood", place(s, find.mark).at(), 0.6F, 1.5F);
 			s.sound("voyage.ui_coin", null, 0.6F, 1.0F);
 			s.give(find.worth);
 			int told = story(s, find);
@@ -407,7 +412,7 @@ public final class Finds implements Feature {
 			s.remove(actor);
 		}
 
-		s.effect("glow", (s.actor("find." + find.id) instanceof Actor it ? it.pos() : find.where.at()).add(0.0, 0.3, 0.0), 0.7);
+		s.effect("glow", (s.actor("find." + find.id) instanceof Actor it ? it.pos() : place(s, find.mark).at()).add(0.0, 0.3, 0.0), 0.7);
 
 		switch (find.kind) {
 			case "credits" -> {

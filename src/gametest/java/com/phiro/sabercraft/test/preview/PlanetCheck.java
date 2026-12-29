@@ -236,14 +236,14 @@ final class PlanetCheck {
 		int looks = 0;
 
 		for (String key : new java.util.TreeSet<>(com.phiro.sabercraft.voyage.Script.texts(false).keySet())) {
-			if (!key.startsWith(prefix) || map.mark(key.substring(prefix.length())) == null) {
+			if (!key.startsWith(prefix) || map.marks().stream().noneMatch(mark -> mark.name().equals(key.substring(prefix.length())))) {
 				continue;
 			}
 
 			looks++;
-			OsmaraMap.Mark mark = map.mark(key.substring(prefix.length()));
-			double rad = Math.toRadians(mark.yaw());
-			net.minecraft.world.phys.Vec3 seen = new net.minecraft.world.phys.Vec3(mark.x() - Math.sin(rad) * 1.3, mark.y() + 1.1, mark.z() + Math.cos(rad) * 1.3);
+			OsmaraMap.Mark there = map.mark(key.substring(prefix.length()));
+			double rad = Math.toRadians(there.yaw());
+			net.minecraft.world.phys.Vec3 seen = new net.minecraft.world.phys.Vec3(there.x() - Math.sin(rad) * 1.3, there.y() + 1.1, there.z() + Math.cos(rad) * 1.3);
 			java.util.List<OsmaraMap.Prop> near = map.allProps().stream().flatMap(java.util.List::stream).filter(prop -> prop.overlay() == null && seen.distanceToSqr(prop.x(), prop.y(), prop.z()) < 2.9).toList();
 
 			for (String overlay : new java.util.TreeSet<>(map.overlays())) {
@@ -254,7 +254,7 @@ final class PlanetCheck {
 				}).map(prop -> prop.type().id).toList();
 
 				if (!gone.isEmpty()) {
-					System.out.println("LOOK " + mark.name() + " in " + overlay + ": without " + gone + " of " + near.stream().map(prop -> prop.type().id).toList());
+					System.out.println("LOOK " + there.name() + " in " + overlay + ": without " + gone + " of " + near.stream().map(prop -> prop.type().id).toList());
 				}
 			}
 		}

@@ -201,7 +201,7 @@ public final class Travel implements Feature {
 		}
 
 		for (Finds.Find find : Finds.hinted(s)) {
-			marks.add(mark("hint", "", find.where().at()));
+			marks.add(mark("hint", "", Finds.place(s, find.mark()).at()));
 		}
 
 		tag.put("marks", marks);

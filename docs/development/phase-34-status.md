@@ -40,7 +40,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same holds for all 144. Among them:
+**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same holds for all 145. Among them:
 
 - every main mission and side story, each great decision both ways, every end, and the epilogue;
 - the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
@@ -78,7 +78,7 @@ The chapter was then played by hand for the first time, up to the end of the fou
 | Race, climb, spyglass, wreck | Built anew. |
 | Calling the speeder | It comes from where it stands, if there is a free way, and can be used when it is there. |
 
-Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck), `--thin` (rails between two cells that a walker would not know of) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
+Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck), `--thin` (rails between two cells that a walker would not know of), `--after` (what would hang in the air once a mission has changed the world), `--lost` (named places without their floor then) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
 
 Saves of the version before go on: the planet is computed at every start and is never part of a save. A hundred saves from all over the chapter, written by the version before, were loaded with this one.
 

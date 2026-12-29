@@ -21,7 +21,7 @@ import com.phiro.sabercraft.voyage.Where;
 final class Minds {
 	private static final double BLADE = 9.5;
 	/** So near to somebody there is no room for the elbows of one who ducks. */
-	private static final double TIGHT = 1.0;
+	private static final double TIGHT = 1.35;
 
 	private final Life life;
 	private boolean drawn;
