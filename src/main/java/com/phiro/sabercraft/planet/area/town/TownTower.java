@@ -140,6 +140,11 @@ final class TownTower {
 						continue;
 					}
 
+					// (Where the floor above opens nobody may have to step up with the head still under its edge.)
+					if (k == 1 && turn > 0.68 && turn < 0.75) {
+						half = turn < 0.71 ? 30 : 31;
+					}
+
 					int y = FOOT + (half - 1) / 2;
 
 					if (edge) {

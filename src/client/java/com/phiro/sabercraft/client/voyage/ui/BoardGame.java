@@ -172,8 +172,16 @@ final class BoardGame extends GameSheet {
 		Boards.Question question = this.questions.get(this.now);
 		// The question, and which one it is.
 		String number = Words.of("game.board.number", this.now + 1, this.questions.size());
-		ink.middle(number, cx, y0, Ink.tone(DIM, 1.0F), SMALL);
-		float y = y0 + ink.row(SMALL) + (tight ? 0.0F : 3.0F);
+		float y = y0;
+
+		if (tight) {
+			// (Beside what is to be done, so that the cards below have room for their words.)
+			ink.right(number, x1 - 2.0F, y0 - 17.0F, Ink.tone(DIM, 1.0F), SMALL);
+		} else {
+			ink.middle(number, cx, y0, Ink.tone(DIM, 1.0F), SMALL);
+			y += ink.row(SMALL) + 3.0F;
+		}
+
 		float shake = this.wrong < 0.35F ? (float) Math.sin(this.wrong * 60.0F) * (0.35F - this.wrong) * 8.0F : 0.0F;
 		float half = Math.min(170.0F, (x1 - x0) / 2.0F - 6.0F);
 		List<String> rows = ink.split(Words.of(this.key((this.answered ? "a." : "q.") + question.id())), half * 2.0F - 20.0F, BODY);
@@ -335,8 +343,8 @@ final class BoardGame extends GameSheet {
 		int room = Math.clamp((int) ((y0 + h - 1.0F - fy) / ink.row(font)), 0, fact.size());
 
 		for (int k = 0; k < room; k++) {
-			String row = fact.get(k) + (k == room - 1 && room < fact.size() ? " …" : "");
-			ink.text(row, x0 + 6.0F, fy, Ink.tone(WORDS, 0.88F * pale), font);
+			boolean more = k == room - 1 && room < fact.size();
+			ink.text(more ? ink.fit(fact.get(k) + " …", w - 9.0F, font) : fact.get(k), x0 + 6.0F, fy, Ink.tone(WORDS, 0.88F * pale), font);
 			fy += ink.row(font);
 		}
 	}
