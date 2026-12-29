@@ -10,8 +10,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -487,6 +489,55 @@ public final class Canvas {
 		}
 
 		loose.forEach(cell -> this.air(cell.getX(), cell.getY(), cell.getZ()));
+
+		// What stands on such a layer, or on a half step, stands over a gap: the ground comes up to it.
+		Map<BlockPos, BlockState> filled = new HashMap<>();
+
+		for (long chunk : this.own.chunks()) {
+			this.own.cells((int) (chunk >> 32), (int) chunk, (x, y, z, state) -> {
+				int low = half(state) ? y : y - 1;
+				BlockState layer = this.get(x, low, z);
+				BlockState top = this.get(x, low + 1, z);
+
+				if (half(layer) && stands(top)) {
+					BlockState ground = this.get(x, low - 1, z);
+					OsmaraBlocks.Family family = OsmaraBlocks.familyOf(layer.getBlock());
+					BlockState fill = family != null && layer.is(family.slab) ? family.full() : whole(ground) ? ground : whole(top) ? top : null;
+
+					if (fill != null) {
+						filled.put(new BlockPos(x, low, z), fill);
+					}
+				}
+			});
+		}
+
+		filled.forEach((cell, state) -> {
+			BlockState layer = this.get(cell.getX(), cell.getY(), cell.getZ());
+			this.set(cell.getX(), cell.getY(), cell.getZ(), state);
+
+			// (Where the thing goes away some time, one walks on the layer again.)
+			for (OsmaraMap.Built built : this.own == this.base ? this.base.overlays.values() : List.<OsmaraMap.Built>of()) {
+				BlockState then = built.get(cell.getX(), cell.getY() + 1, cell.getZ());
+
+				if (then != null && !stands(then) && built.get(cell.getX(), cell.getY(), cell.getZ()) == null) {
+					built.set(cell.getX(), cell.getY(), cell.getZ(), layer);
+				}
+			}
+		});
+	}
+
+	private static boolean half(BlockState state) {
+		return state.is(Blocks.SNOW) || state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+	}
+
+	private static boolean whole(BlockState state) {
+		return !state.is(Blocks.BARRIER) && !OsmaraBlocks.anchor(state) && Block.isShapeFullBlock(state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+	}
+
+	/** Whether a block reaches down to the bottom of its cell. */
+	private static boolean stands(BlockState state) {
+		return !state.isAir() && !state.is(Blocks.BARRIER) && !state.is(Blocks.LIGHT) && !OsmaraBlocks.anchor(state) && state.getFluidState().isEmpty()
+				&& state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).min(Direction.Axis.Y) < 0.01;
 	}
 
 	/** Whether something thin can lie on what is in a cell. */

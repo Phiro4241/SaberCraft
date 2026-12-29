@@ -1779,6 +1779,18 @@ public final class PlanetFloats {
 
 	/** Thin salt or silt (or a carpet, or a plant) with nothing under it, in one column of a chunk. */
 	private static void layers(OsmaraMap map, List<BlockState> states, short[] cells, int column, int x, int z, Map<String, List<String>> told) {
+		// (What stands on something lower than its cell stands over a gap.)
+		for (int y = 1; y < Osmara.HEIGHT; y++) {
+			BlockState on = states.get(cells[column + y]);
+			BlockState low = states.get(cells[column + y - 1]);
+
+			if (!on.isAir() && !low.isAir() && on.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).min(net.minecraft.core.Direction.Axis.Y) < 0.01
+					&& low.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).max(net.minecraft.core.Direction.Axis.Y) < 0.95) {
+				tell(told, "OVER " + low.getBlock().getDescriptionId().replace("block.minecraft.", "") + ": " + on.getBlock().getDescriptionId().replace("block.minecraft.", ""), x, z,
+						String.format(Locale.ROOT, "%d %d %d (world %d %d %d)", x, y, z, x + 8192, y, z + 8192));
+			}
+		}
+
 		for (int y = 1; y < Osmara.HEIGHT; y++) {
 			if (!lies(states.get(cells[column + y]).getBlock())) {
 				continue;
