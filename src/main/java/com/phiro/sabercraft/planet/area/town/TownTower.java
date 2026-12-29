@@ -144,8 +144,12 @@ final class TownTower {
 
 					if (edge) {
 						if (half > 4) {
-							c.set(x, y, z, OsmaraBlocks.MASONRY.wall.defaultBlockState());
-							c.set(x, y + 1, z, OsmaraBlocks.MASONRY.wall.defaultBlockState());
+							c.set(x, y, z, OsmaraBlocks.MASONRY.block.defaultBlockState());
+							c.set(x, y + 1, z, OsmaraBlocks.MASONRY.block.defaultBlockState());
+
+							if (half % 2 == 0) {
+								c.set(x, y + 2, z, OsmaraBlocks.MASONRY.slab());
+							}
 						}
 
 						continue;
@@ -164,6 +168,14 @@ final class TownTower {
 		for (int i = 0; i < 3; i++) {
 			Building.light(c, CX, FOOT + 5 + i * 5, CZ, 11);
 		}
+
+		// Lamps on the outer wall, a quarter turn from one to the next, each at a hand's height above its step.
+		Building.lamp(c, "lamp_wall", CX + 1.0, FOOT + 4, CZ + 4.0, 180, 0);
+		Building.lamp(c, "lamp_wall", CX - 4.0, FOOT + 6, CZ + 1.0, -90, 1);
+		Building.lamp(c, "lamp_wall", CX - 1.0, FOOT + 8, CZ - 4.0, 0, 0);
+		Building.lamp(c, "lamp_wall", CX + 4.0, FOOT + 10, CZ - 1.0, 90, 1);
+		Building.lamp(c, "lamp_wall", CX + 1.0, FOOT + 13, CZ + 4.0, 180, 1);
+		Building.lamp(c, "lamp_wall", CX - 4.0, FOOT + 15, CZ + 1.0, -90, 0);
 
 		Building.lamp(c, "lantern_hung", CX + 0.5, HOME - 3, CZ + 0.5, 0, 0);
 		Building.span(c, "span_rope", CX, FOOT + 1.2, CZ, CX + 0.12, FOOT + 8, CZ, 1);
