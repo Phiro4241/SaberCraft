@@ -50,6 +50,9 @@ public final class Ways {
 	private static final double JUMP = 1.12;
 	private static final double DROP = 1.3;
 	private static final double HEAD = 1.75;
+	/** Half as wide as a body, and so high up things reach into it. */
+	private static final double BODY = 0.29;
+	private static final double TALL = 1.7;
 	/** So high over the ground a thing that stands on it has a top one does not walk over; what is lower is a mat or a step, what is higher a roof. */
 	private static final double LOW = 0.32;
 	private static final double HIGH = 1.4;
@@ -70,6 +73,8 @@ public final class Ways {
 	private final LongOpenHashSet ladders = new LongOpenHashSet();
 	/** Those floors that are no floors: the tops of tables, chairs, crates, a bar. One goes round them, not over them. */
 	private final LongOpenHashSet tops = new LongOpenHashSet();
+	/** What leaves the middle of a column free and stands in the way all the same: a rail on the line between two cells, a post at a corner. */
+	private final Long2ObjectOpenHashMap<List<AABB>> rails = new Long2ObjectOpenHashMap<>();
 
 	/** What stands about and is no block (a parked speeder, a ship): its boxes by column, wider by half a body. */
 	private final Long2ObjectOpenHashMap<List<AABB>> things = new Long2ObjectOpenHashMap<>();
@@ -99,6 +104,7 @@ public final class Ways {
 		this.doors.clear();
 		this.ladders.clear();
 		this.tops.clear();
+		this.rails.clear();
 	}
 
 	/** Looks now and then what stands about: {@code key} changes when it does. */
@@ -135,6 +141,59 @@ public final class Ways {
 		if (all != null) {
 			for (AABB box : all) {
 				if (x > box.minX && x < box.maxX && z > box.minZ && z < box.maxZ && box.maxY > y + STEP && box.minY < y + HEAD) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/** Whether a rail or a post stands between two cells side by side, or in the corner between them. */
+	private boolean barred(int x, int z, int nx, int nz, double y) {
+		if (this.rails.isEmpty()) {
+			return false;
+		}
+
+		if (x == nx || z == nz) {
+			AABB body = new AABB(Math.min(x, nx) + 0.5 - BODY, y + STEP, Math.min(z, nz) + 0.5 - BODY, Math.max(x, nx) + 0.5 + BODY, y + TALL, Math.max(z, nz) + 0.5 + BODY);
+			return this.rail(x, z, body) || this.rail(nx, nz, body);
+		}
+
+		for (int i = 1; i <= 3; i++) {
+			if (this.barred(x + 0.5 + (nx - x) * i * 0.25, y, z + 0.5 + (nz - z) * i * 0.25)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Whether a rail or a post reaches into a body that stands there. */
+	private boolean barred(double x, double y, double z) {
+		if (this.rails.isEmpty()) {
+			return false;
+		}
+
+		AABB body = new AABB(x - BODY, y + STEP, z - BODY, x + BODY, y + TALL, z + BODY);
+
+		for (int cx = Mth.floor(body.minX); cx <= Mth.floor(body.maxX); cx++) {
+			for (int cz = Mth.floor(body.minZ); cz <= Mth.floor(body.maxZ); cz++) {
+				if (this.rail(cx, cz, body)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private boolean rail(int x, int z, AABB body) {
+		List<AABB> all = this.rails.get(column(x, z));
+
+		if (all != null) {
+			for (AABB box : all) {
+				if (box.intersects(body)) {
 					return true;
 				}
 			}
@@ -291,6 +350,15 @@ public final class Ways {
 			double up = shape.max(Direction.Axis.Y, 0.5, 0.5);
 			double high = up == Double.NEGATIVE_INFINITY ? Double.NaN : y + up;
 			double low = y + shape.min(Direction.Axis.Y);
+
+			// (What stands higher at the side than in the middle.)
+			if (y + shape.max(Direction.Axis.Y) > (Double.isNaN(high) ? y : high + 0.3)) {
+				List<AABB> rails = this.rails.computeIfAbsent(column(x, z), k -> new ArrayList<>());
+
+				for (AABB box : shape.toAabbs()) {
+					rails.add(box.move(x, y - this.origin.getY(), z));
+				}
+			}
 
 			if (Double.isNaN(high) && sliver(shape)) {
 				// (The very edge of something that stands in the next column.)
@@ -453,7 +521,7 @@ public final class Ways {
 			double z = from.z + (to.z - from.z) * i / steps;
 			double next = this.ground(x, y, z, STEP);
 
-			if (Double.isNaN(next) || this.thing(x, next, z) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
+			if (Double.isNaN(next) || this.thing(x, next, z) || this.barred(x, next, z) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
 				return false;
 			}
 
@@ -709,6 +777,11 @@ public final class Ways {
 
 					// (Round a speeder or a ship, unless there is no way but over it.)
 					if (this.thing(nx + 0.5, floor, nz + 0.5) || this.thing((x + nx + 1) * 0.5, floor, (z + nz + 1) * 0.5)) {
+						step += OVER;
+					}
+
+					// (Not through a rail, unless there is no way round it.)
+					if (this.barred(x, z, nx, nz, Math.max(y, floor))) {
 						step += OVER;
 					}
 

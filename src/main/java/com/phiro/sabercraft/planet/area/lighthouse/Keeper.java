@@ -112,7 +112,6 @@ final class Keeper {
 		c.fill(461, GROUND - 1, 230, 464, GROUND - 1, 236, (x, y, z) -> x + z > 692 && x + z < 698 && Noise.hash(x, 3, z, 524) < 0.8 ? stones.at(x, y, z) : null);
 		// The rope begins where the stairs end.
 		c.prop("railing_rope_4", 462.3, GROUND, 232.6, 0, 3);
-		c.prop("railing_rope_2", 461.0, GROUND, 228.2, 90, 5);
 		c.prop("shell_chime", 463.5, ROOM + 1, 225.0, 0, 2);
 		c.set(463, ROOM + 2, 224, OsmaraBlocks.DRIFTWOOD.fence);
 		c.set(463, ROOM + 2, 225, OsmaraBlocks.DRIFTWOOD.fence);

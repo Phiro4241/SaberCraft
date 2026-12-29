@@ -292,6 +292,7 @@ public final class PlanetPreview {
 				case "--reach" -> code = PitFinder.reach(args[++i]);
 				// (Where one has to duck to get on.)
 				case "--brows" -> code = PlanetBrows.run();
+				case "--thin" -> code = PlanetThin.run();
 				case "--stairs" -> {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;
