@@ -109,12 +109,12 @@ public final class Light {
 		craft.x = at.x;
 		craft.y = Math.max(y, Ground.at(at.x, at.z) - 0.3) + 0.6;
 		craft.z = at.z;
-		// (Towards the edge it comes upright: from there on it goes down level.)
+		// (Towards the edge it comes upright and level: that is how it goes down from there.)
 		float lean = (float) Math.clamp((way.metres(way.length() - 2.0 - kept.along) - 8.0) / 10.0, 0.0, 1.0);
 		craft.roll += (Math.clamp((yaw - craft.yaw) * 5.0F, -16.0F, 16.0F) * lean - craft.roll) * 0.2F;
 		craft.yaw = yaw;
 		craft.headYaw = yaw;
-		craft.pitch += ((float) -Math.toDegrees(Math.atan2(rise, 8.0)) * 0.7F - craft.pitch) * 0.2F;
+		craft.pitch += ((float) -Math.toDegrees(Math.atan2(rise, 8.0)) * 0.7F * lean - craft.pitch) * 0.2F;
 		craft.progress = (float) Math.min(1.0, kept.speed / 1.2);
 		craft.moved = (float) kept.speed;
 	}
