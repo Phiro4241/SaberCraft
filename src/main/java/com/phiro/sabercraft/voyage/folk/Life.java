@@ -337,8 +337,12 @@ public final class Life {
 		return this.blocked(s, place) || this.somebody(s, place, who) != null;
 	}
 
-	/** Whether something solid stands there now that does not at other times: barricades, rubble, what a quest has put down. */
+	/** Whether something solid stands there now that does not at other times (barricades, rubble, what a quest has put down), or what bore one there is gone. */
 	private boolean blocked(VoyageSession s, Place place) {
+		if (Ground.gone(Streets.shown(s), place)) {
+			return true;
+		}
+
 		Vec3 at = place.at();
 
 		if (place.kind() != Place.Kind.STAND || !Where.PLANET.equals(place.where().place()) || !s.on(Where.PLANET) || !s.ways(Where.PLANET).loaded(at.x, at.z)) {

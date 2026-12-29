@@ -4,6 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
@@ -184,6 +185,7 @@ final class FortChange {
 			}
 		}
 
+		Lamps.remove(c, 403.5, 109.0, 129.5, 0);
 		c.prop("rubble_big", 404.6, 106, 130.8, 50, 2);
 		c.prop("fort_beam", 404.0, 107.2, 128.4, 70, 2);
 
@@ -197,6 +199,8 @@ final class FortChange {
 				}
 			}
 		}
+
+		Loose.clear(c, 419, 114, 99, 446, 126, 126, true, Blocks.AIR.defaultBlockState());
 
 		// Nobody hangs banners any more; the sign over the gate was taken down with a rope.
 		Lamps.remove(c, 380.5, 113.1, 112.5, 0);

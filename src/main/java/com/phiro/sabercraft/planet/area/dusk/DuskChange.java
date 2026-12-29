@@ -115,6 +115,8 @@ final class DuskChange {
 				}
 			}
 
+			// (The loudspeaker that hung there.)
+			Lamps.remove(c, 611.5, 133.6, 49.4, 0);
 			c.prop("rubble_big", 612.8, LOW, 51.6, 40.0F, 1);
 			c.prop("rubble", 612.4, LOW, 49.0, 0.0F, 0);
 			c.prop("rubble", 607.4, LOW, 52.0, 80.0F, 1);

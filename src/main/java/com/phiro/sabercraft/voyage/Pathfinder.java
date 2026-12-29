@@ -15,6 +15,9 @@ public final class Pathfinder implements Feature {
 	public static final String HUSH = "tmp.places.hush";
 	private static final double SEEN = 150.0;
 
+	/** The viewpoint in the bell tower. */
+	private static final String FIRST = "view.1";
+
 	/** The chart as this session knows it. */
 	private static final class Walked {
 		boolean[] cells = new boolean[0];
@@ -34,11 +37,14 @@ public final class Pathfinder implements Feature {
 	@Override
 	public void begin(VoyageSession session) {
 		for (var mark : OsmaraMap.get().marks("view.")) {
-			String view = mark.name();
+			spot(session, mark.name());
+		}
+	}
 
-			if (!session.has(flag(view))) {
-				session.spot(view, view).text("view").hold(14).radius(1.4F).reach(4.5F).then(s -> look(s, view));
-			}
+	private static void spot(VoyageSession session, String view) {
+		if (!session.has(flag(view))) {
+			Where at = Finds.place(session, view);
+			session.spot(view, at.plus(0.0, 1.1, 0.0)).text("view").hold(14).radius(1.4F).reach(4.5F).then(s -> look(s, view));
 		}
 	}
 
@@ -51,6 +57,11 @@ public final class Pathfinder implements Feature {
 
 		Vec3 at = session.pos();
 		Walked walked = of(session);
+
+		// (Its tower has fallen: one looks out from what is left of it.)
+		if (session.spot(FIRST) instanceof Spot spot && spot.at.distanceToSqr(Finds.place(session, FIRST).at()) > 9.0) {
+			spot(session, FIRST);
+		}
 		int cx = (int) Math.floor(at.x / Places.CELL);
 		int cz = (int) Math.floor(at.z / Places.CELL);
 

@@ -74,6 +74,12 @@ public final class TechKit {
 		c.changedProps().forEach(this::take);
 	}
 
+	/** The room a thing takes where it stands (x, y, z from, to), as far as it has been measured. */
+	public static double @Nullable [] room(OsmaraMap.Prop prop) {
+		double[] size = SIZES.get(prop.type().id);
+		return size == null ? null : bounds(size, prop.x(), prop.y(), prop.z(), prop.yaw());
+	}
+
 	private static Map<String, double[]> sizes() {
 		Map<String, double[]> sizes = new HashMap<>();
 

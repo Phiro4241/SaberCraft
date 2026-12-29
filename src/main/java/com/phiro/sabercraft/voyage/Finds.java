@@ -59,11 +59,17 @@ public final class Finds implements Feature {
 	/** Things to look at that are not before one who stands on their mark (map space). */
 	private static final Map<String, Vec3> THINGS = Map.of("town.cantina.stage", new Vec3(287.6, 84.9, 282.5), "town.tower.bell", new Vec3(260.9, 112.3, 250.5),
 			"town.roofs.3", new Vec3(288.5, 100.4, 265.4), "wilds.swing", new Vec3(531.2, 60.6, 152.6), "wilds.hermit", new Vec3(441.2, 58.2, 403.5), "farms.barn", new Vec3(133.4, 109.2, 129.4));
+	/** Where a place to look at is once the bell tower has lost its head: by what flag, where one stands. */
+	private static final String FALLEN = "w.town.tower.fallen";
+	private static final Vec3 BELL = new Vec3(280.5, 88.0, 237.4);
+	private static final Map<String, Where> MOVED = Map.of("town.tower.bell", Where.map(279.0, 87.0, 239.4, -145.0F), "view.1", Where.map(257.5, 100.5, 249.5, -70.0F));
 	/** How many of each there are in all (some come from quests). */
 	public static final Map<String, Integer> ALL = new LinkedHashMap<>();
 	/** Within so many blocks a thing is there, and can be used. */
 	private static final double NEAR = 58.0;
 	private static final double HAND = 10.0;
+	/** So far down a thing falls whose floor is gone. */
+	private static final double DEEP = 48.0;
 	private static @Nullable List<Find> laid;
 	private static @Nullable List<String> looks;
 
@@ -187,6 +193,13 @@ public final class Finds implements Feature {
 			boolean there = off < NEAR * NEAR && (!got || crate) && (find.when == null || find.when.test(s));
 			Actor actor = s.actor(key);
 
+			if (actor != null && s.time() % 40 == 3 && ground(s, actor.where(), 0.0, 0.0) < -90.0 && below(s, actor.where()) != null) {
+				// (What it lay on has just burnt away or fallen: it is laid anew.)
+				s.remove(actor);
+				s.unspot(key);
+				actor = null;
+			}
+
 			if (!there) {
 				if (actor != null && (got && !crate || off > (NEAR + 12.0) * (NEAR + 12.0))) {
 					s.remove(actor);
@@ -201,6 +214,9 @@ public final class Finds implements Feature {
 				actor.state = got ? 1 : 0;
 			}
 
+			// (It may lie a good way below its mark.)
+			off = actor.pos().distanceToSqr(at);
+
 			if (!got && off < HAND * HAND && s.spot(key) == null) {
 				Vec3 lies = actor.pos().add(0.0, 0.25, 0.0);
 				s.asQuest("", () -> s.spot(key, lies).text("find." + find.kind).hold(crate ? 22 : 0).radius(0.75F).reach(3.4F).then(x -> take(x, find)));
@@ -211,14 +227,20 @@ public final class Finds implements Feature {
 
 		for (String mark : looks()) {
 			String key = "look." + mark;
-			double off = Where.of(mark).at().distanceToSqr(at);
+			Vec3 stands = place(s, mark).at();
+			double off = stands.distanceToSqr(at);
 
-			if (off < HAND * HAND && s.spot(key) == null && !s.has(key) && free(s, Where.of(mark).at())) {
+			if (off < HAND * HAND && s.spot(key) == null && !s.has(key) && free(s, stands)) {
 				s.asQuest("", () -> s.spot(key, ahead(s, mark)).text("look").radius(0.9F).reach(3.6F).secret().then(x -> look(x, key)));
 			} else if (off > (HAND + 4.0) * (HAND + 4.0)) {
 				s.unspot(key);
 			}
 		}
+	}
+
+	/** Where a named place to look at (or out from) is as the world is now. */
+	static Where place(VoyageSession s, String mark) {
+		return MOVED.containsKey(mark) && s.has(FALLEN) ? MOVED.get(mark) : Where.of(mark);
 	}
 
 	/** Whether nothing a quest needs is just there. */
@@ -236,11 +258,15 @@ public final class Finds implements Feature {
 
 	/** What one looks at from a mark: a little before it, as far as nothing is in the way, or the thing itself where that is somewhere else. */
 	private static Vec3 ahead(VoyageSession s, String mark) {
+		if (mark.equals("town.tower.bell") && s.has(FALLEN)) {
+			return BELL;
+		}
+
 		if (THINGS.get(mark) instanceof Vec3 thing) {
 			return thing;
 		}
 
-		Where where = Where.of(mark);
+		Where where = place(s, mark);
 		Vec3 from = s.world(where.at().add(0.0, 1.35, 0.0));
 		double rad = Math.toRadians(where.yaw());
 		Vec3 way = new Vec3(-Math.sin(rad), -0.22, Math.cos(rad));
@@ -283,7 +309,14 @@ public final class Finds implements Feature {
 			}
 		}
 
-		return best == null ? where : where.plus(best.x, best.y, best.z);
+		return best != null ? where.plus(best.x, best.y, best.z) : below(s, where) instanceof Where fallen ? fallen : where;
+	}
+
+	/** Where a thing comes to lie whose floor is gone (after a fire, after the tower's fall): on what is below; null if there is nothing. */
+	private static @Nullable Where below(VoyageSession s, Where where) {
+		Vec3 at = s.world(where.at());
+		var hit = s.level(where.place()).clip(new ClipContext(at, at.add(0.0, -DEEP, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+		return hit.getType() == HitResult.Type.BLOCK && !hit.isInside() ? where.plus(0.0, hit.getLocation().y - at.y, 0.0) : null;
 	}
 
 	/** How much higher than the mark the ground really is there, as one sees it (thin layers count whole); -99 if there is none. */

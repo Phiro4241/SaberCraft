@@ -401,6 +401,20 @@ public final class Canvas {
 		return List.copyOf(this.base.props);
 	}
 
+	/**
+	 * In an overlay: takes things of the base away from the cell they hang on. Whatever else hangs on that cell (a table and the lantern
+	 * on it may share one) is hung up again, so that it does not go with them.
+	 */
+	public void unhang(BlockPos cell, java.util.function.Predicate<OsmaraMap.Prop> gone) {
+		this.set(cell.getX(), cell.getY(), cell.getZ(), Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0));
+
+		for (OsmaraMap.Prop prop : this.base.props) {
+			if (prop.cell() == cell.asLong() && !gone.test(prop)) {
+				this.prop(prop.type(), prop.x(), prop.y(), prop.z(), prop.yaw(), prop.variant());
+			}
+		}
+	}
+
 	/** The props its {@link #overlay}s bring, those so far. */
 	public List<OsmaraMap.Prop> changedProps() {
 		return this.base.overlays.values().stream().flatMap(built -> built.props.stream()).toList();

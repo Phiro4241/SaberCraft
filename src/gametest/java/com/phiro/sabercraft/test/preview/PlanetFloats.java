@@ -539,6 +539,97 @@ public final class PlanetFloats {
 		return 0;
 	}
 
+	/** The changes that lie on one another. */
+	private static final List<String> TOGETHER = List.of("mist.burnt+mist.mended");
+
+	/**
+	 * What hangs in the air once an overlay has changed the world: things whose floor, wall or table it took away, and blocks that hang
+	 * together with nothing any more.
+	 */
+	static int after(String out, String only) throws java.io.IOException {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+		List<OsmaraMap.Prop> props = map.allProps().stream().flatMap(List::stream).toList();
+		List<String> names = new ArrayList<>(new java.util.TreeSet<>(map.overlays()));
+		names.addAll(TOGETHER);
+		int faults = 0;
+
+		try (PrintStream file = new PrintStream(out, java.nio.charset.StandardCharsets.UTF_8)) {
+			for (String name : names) {
+				if (!name.startsWith(only)) {
+					continue;
+				}
+
+				List<String> overlays = List.of(name.split("\\+"));
+				Map<Long, BlockState> changed = new HashMap<>();
+
+				for (String overlay : overlays) {
+					for (long chunk : map.overlayChunks(overlay)) {
+						map.overlay(overlay, (int) (chunk >> 32), (int) chunk, (x, y, z, state) -> changed.put(BlockPos.asLong(x, y, z), state));
+					}
+				}
+
+				if (changed.isEmpty()) {
+					continue;
+				}
+
+				int x0 = Math.max(0, changed.keySet().stream().mapToInt(BlockPos::getX).min().orElseThrow() - 6);
+				int z0 = Math.max(0, changed.keySet().stream().mapToInt(BlockPos::getZ).min().orElseThrow() - 6);
+				int x1 = Math.min(Osmara.SIZE, changed.keySet().stream().mapToInt(BlockPos::getX).max().orElseThrow() + 7);
+				int z1 = Math.min(Osmara.SIZE, changed.keySet().stream().mapToInt(BlockPos::getZ).max().orElseThrow() + 7);
+				List<OsmaraMap.Prop> there = props.stream().filter(p -> p.x() >= x0 && p.x() < x1 && p.z() >= z0 && p.z() < z1)
+						.filter(p -> p.overlay() == null || overlays.contains(p.overlay())).toList();
+				Scene before = new Scene(map, there.stream().filter(p -> p.overlay() == null).toList());
+				List<OsmaraMap.Prop> kept = there.stream().filter(p -> !(changed.get(p.cell()) instanceof BlockState then) || OsmaraBlocks.anchor(then)).toList();
+				List<OsmaraMap.Prop> now = kept.stream().map(p -> new OsmaraMap.Prop(p.type(), p.x(), p.y(), p.z(), p.yaw(), p.variant(), p.cell(), name)).toList();
+				Scene scene = new Scene(map, now);
+				Map<String, List<String>> told = new TreeMap<>();
+
+				for (int i = 0; i < now.size(); i++) {
+					List<Placed> was = before.byProp.get(kept.get(i));
+
+					for (Placed p : scene.byProp.get(now.get(i))) {
+						if (!p.held && (was == null || was.get(p.number).held)) {
+							tell(told, "FLOATS " + p.prop.type().id, p.prop, String.format(Locale.ROOT, "piece %d/%d, hangs on %s", p.number + 1, p.of, BlockPos.of(p.prop.cell()).toShortString()));
+						}
+					}
+				}
+
+				// (Several things may hang on one cell: whoever takes away one of them must hang the others up again.)
+				Map<Long, List<OsmaraMap.Prop>> gone = new TreeMap<>();
+				there.stream().filter(p -> p.overlay() == null && !kept.contains(p)).forEach(p -> gone.computeIfAbsent(p.cell(), k -> new ArrayList<>()).add(p));
+
+				for (List<OsmaraMap.Prop> together : gone.values()) {
+					for (OsmaraMap.Prop p : together) {
+						boolean again = now.stream().anyMatch(n -> n.type().id.startsWith(p.type().id) && Math.abs(n.x() - p.x()) + Math.abs(n.y() - p.y()) + Math.abs(n.z() - p.z()) < 0.3);
+
+						if (together.size() > 1 && !again) {
+							tell(told, "(gone together) " + p.type().id, p, "with " + together.stream().map(o -> o.type().id).toList());
+						}
+					}
+				}
+
+				Map<String, List<String>> old = new TreeMap<>();
+				blocks(map, List.of(), x0, z0, x1, z1, before.grid, old);
+				blocks(map, overlays, x0, z0, x1, z1, scene.grid, told);
+				file.println("==== " + name + " (" + x0 + " " + z0 + " to " + x1 + " " + z1 + "), " + now.size() + " things");
+
+				for (Map.Entry<String, List<String>> entry : told.entrySet()) {
+					List<String> lines = entry.getValue().stream().filter(line -> !old.getOrDefault(entry.getKey(), List.of()).contains(line)).sorted().toList();
+
+					if (!lines.isEmpty()) {
+						file.println("== " + entry.getKey() + " (" + lines.size() + ")");
+						lines.forEach(line -> file.println("   " + line));
+						faults += entry.getKey().startsWith("BLOCKS by things") || entry.getKey().startsWith("(") ? 0 : lines.size();
+					}
+				}
+			}
+		}
+
+		System.out.println("AFTER: " + faults + " things or blocks hang in the air after a change");
+		return faults == 0 ? 0 : 1;
+	}
+
 	/** What is wrong, by what it is and the kind of thing. {@code all}: also what only stands badly. */
 	private static Map<String, List<String>> measure(String[] area, boolean all) {
 		long start = System.nanoTime();
@@ -656,7 +747,7 @@ public final class PlanetFloats {
 
 		time("how things stand", start);
 		start = System.nanoTime();
-		blocks(map, (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
+		blocks(map, List.of(), (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
 		time("blocks", start);
 		return told;
 	}
@@ -1504,7 +1595,13 @@ public final class PlanetFloats {
 			return NOTHING;
 		}
 
-		BlockState state = overlay == null ? null : map.overlaid(overlay, x, y, z);
+		BlockState state = null;
+
+		// (Several one after the other: what comes later lies on top.)
+		for (String one : overlay == null ? new String[0] : overlay.split("\\+")) {
+			state = map.overlaid(one, x, y, z) instanceof BlockState then ? then : state;
+		}
+
 		state = state == null ? map.at(x, y, z) : state;
 		return SHAPES.computeIfAbsent(state, s -> !visible(s) ? NOTHING : s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs().toArray(AABB[]::new));
 	}
@@ -1523,6 +1620,12 @@ public final class PlanetFloats {
 
 				for (int x = at[0]; x <= at[3]; x++) {
 					BlockState state = map.at(x, y, z);
+
+					for (String overlay : PlanetPreview.shown == null ? List.<String>of() : PlanetPreview.shown) {
+						if (map.overlaid(overlay, x, y, z) instanceof BlockState then) {
+							state = then;
+						}
+					}
 
 					if (!visible(state)) {
 						out.append(state.is(Blocks.BARRIER) ? 'o' : state.is(Blocks.LIGHT) ? '*' : OsmaraBlocks.anchor(state) ? ',' : state.getFluidState().isEmpty() ? '.' : '~');
@@ -1669,7 +1772,7 @@ public final class PlanetFloats {
 	 * Groups of blocks that hang together with nothing that reaches the ground. What lies whole and without a gap on the bottom of the
 	 * map is the ground; only what is above it is gone through.
 	 */
-	private static void blocks(OsmaraMap map, int x0, int z0, int x1, int z1, Map<Long, List<Placed>> grid, Map<String, List<String>> told) {
+	private static void blocks(OsmaraMap map, List<String> overlays, int x0, int z0, int x1, int z1, Map<Long, List<Placed>> grid, Map<String, List<String>> told) {
 		int w = x1 - x0;
 		int d = z1 - z0;
 		int h = Osmara.HEIGHT;
@@ -1683,7 +1786,7 @@ public final class PlanetFloats {
 		for (int cx = x0 >> 4; cx < x1 + 15 >> 4; cx++) {
 			for (int cz = z0 >> 4; cz < z1 + 15 >> 4; cz++) {
 				Arrays.fill(cells, (short) 0);
-				map.chunk(cx, cz, (x, y, z, state) -> cells[((x & 15) << 4 | z & 15) * h + y] = index.computeIfAbsent(state, s -> {
+				map.chunk(cx, cz, overlays, (x, y, z, state) -> cells[((x & 15) << 4 | z & 15) * h + y] = index.computeIfAbsent(state, s -> {
 					if (!visible(s) || s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty()) {
 						return (short) 0;
 					}
@@ -1797,7 +1900,7 @@ public final class PlanetFloats {
 					boolean held = false;
 
 					for (int i : some) {
-						held |= holds(grid, i / h / d + x0, i % h, i / h % d + z0);
+						held |= holds(!overlays.isEmpty(), grid, i / h / d + x0, i % h, i / h % d + z0);
 					}
 
 					tell(told, "BLOCKS " + (held ? "by things " : "alone ") + lowest.getBlock().getDescriptionId(), x, z, String.format(Locale.ROOT, "%d %d %d (world %d %d %d): %d blocks, lowest %s", x, y, z, x + 8192, y, z + 8192,
@@ -1824,14 +1927,14 @@ public final class PlanetFloats {
 		return false;
 	}
 
-	private static boolean holds(Map<Long, List<Placed>> grid, int x, int y, int z) {
+	private static boolean holds(boolean after, Map<Long, List<Placed>> grid, int x, int y, int z) {
 		for (int i = 0; i < 8; i++) {
 			double px = x + (i & 1);
 			double py = y + (i >> 1 & 1);
 			double pz = z + (i >> 2);
 
 			for (Placed p : grid.getOrDefault(BlockPos.asLong(cell(px), cell(py), cell(pz)), List.of())) {
-				if (p.held && p.prop.overlay() == null && meet(new double[] {x, y, z, x + 1, y + 1, z + 1}, p.box, 0.02) && inside(p.points, x, y, z)) {
+				if (p.held && (after || p.prop.overlay() == null) && meet(new double[] {x, y, z, x + 1, y + 1, z + 1}, p.box, 0.02) && inside(p.points, x, y, z)) {
 					return true;
 				}
 			}

@@ -281,7 +281,10 @@ public final class VoyagePlay {
 		SaberCraft.LOGGER.info("JUMPS {}: {}", name, VoyageJumps.told());
 
 		if (!this.problems.isEmpty()) {
-			throw new AssertionError(String.join("\n", this.problems));
+			String all = String.join("\n", this.problems);
+			// (The next script begins without them.)
+			this.problems.clear();
+			throw new AssertionError(all);
 		}
 	}
 

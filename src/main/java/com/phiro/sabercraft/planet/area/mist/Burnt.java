@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 
 /** Phase 34: the overlay {@code mist.burnt}: the jetty and the outer houses after a fire: charred poles, boards that end in the air, black ribs of roofs. */
@@ -28,6 +29,8 @@ final class Burnt {
 		burn(c, 523, 432, 551, 449, 76, JETTY);
 		burn(c, 506, 419, 524, 433, 76, 0.42F);
 		burn(c, 572, 392, 592, 412, 76, 0.52F);
+		// (A pole that broke in two, a rafter with no wall under it: nothing of that hangs on in the air.)
+		Loose.clear(c, 500, 72, 386, 598, 94, 456, true, MistKit.AIR);
 		singe(c, 533, 424, 539, 431, 75, 0.5F);
 		singe(c, 546, 423, 552, 434, 76, 0.45F);
 		singe(c, 505, 416, 510, 418, 75, 0.6F);

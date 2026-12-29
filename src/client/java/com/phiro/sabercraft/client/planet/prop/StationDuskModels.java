@@ -350,7 +350,7 @@ final class StationDuskModels {
 
 	// --- The great hall ------------------------------------------------------------------------------
 
-	/** The rail under the ceiling: 0 a bend of 22.5 degrees (radius 10.5, +z outward), 1 a straight piece, 4 along x. It hangs from 1.5 above. */
+	/** The rail under the ceiling: 0 a bend of 22.5 degrees (radius 10.5, +z outward), 1 a straight piece, 4 along x. It hangs from the ceiling, 2.5 above. */
 	private static void rail(Kit k) {
 		int kind = k.kind(2);
 		double big = 10.5;
@@ -380,7 +380,7 @@ final class StationDuskModels {
 			double t = s * half * 0.5;
 			double x = kind == 1 ? s * 1.2 : Math.sin(t) * big;
 			double z = kind == 1 ? 0 : Math.cos(t) * big - big;
-			k.box(x - 0.12, 0.6, z - 0.12, x + 0.12, 1.6, z + 0.12).box(x - 0.22, 1.42, z - 0.22, x + 0.22, 1.56, z + 0.22);
+			k.box(x - 0.12, 0.6, z - 0.12, x + 0.12, 2.6, z + 0.12).box(x - 0.22, 2.38, z - 0.22, x + 0.22, 2.52, z + 0.22);
 		}
 
 		k.mat(HomeTiles.COPPER);
@@ -396,7 +396,7 @@ final class StationDuskModels {
 		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.2, 0.2, -0.3, 2.4, 0.32, 0.3).box(-0.2, -0.3, -0.3, 2.4, -0.18, 0.3);
 		k.mat(ImperialTiles.RACK).box(-0.2, -0.18, -0.08, 2.4, 0.2, 0.08);
 		k.end();
-		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.42, 0.4, -0.12, -0.18, 1.6, 0.12);
+		k.mat(ImperialTiles.ARMOUR_DARK).box(-0.42, 0.4, -0.12, -0.18, 2.6, 0.12);
 		k.mat(CommonTiles.CABLES).soft(0.04, 5, -0.2, 1.4, 0.1, 0.1, 0.4, 0.3, -0.1, -0.8, 0.2, 0.2, -1.7, 0.35);
 	}
 

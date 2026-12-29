@@ -8,7 +8,7 @@ wait 60; shot d1_board; expect !m8.owed
 # lamps
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14
 at 279.6 86 263.9 100 5; wait 60; talk bexa; through 1 1 1; until at:m8.lamps 5; wait 20; shot d1_lamps1
-at 277 86 260.9 118 6; wait 20; talk nilo; wait 10; shot d1_lamps2; through 1 1 1; until m8.l.wicks 3
+at 277 86 260.9 118 6; wait 10; by nilo 1.7; wait 10; talk nilo; wait 10; shot d1_lamps2; through 1 1 1; until m8.l.wicks 3
 at 279.6 86 263.9 100 5; wait 10; talk bexa; through 2; until m8.l.oil 3
 at 292.0 86 262.6 -50 -10; wait 40; use light.town.lamp.3; until m8.lamp.3 8; wait 24; shot d1_lamps3
 at 271.4 86 268.0; wait 30; use light.town.lamp.4; until m8.lamp.4 8

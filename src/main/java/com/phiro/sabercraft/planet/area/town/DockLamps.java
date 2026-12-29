@@ -3,6 +3,7 @@ package com.phiro.sabercraft.planet.area.town;
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -83,10 +84,10 @@ final class DockLamps {
 
 			// The cell it hangs on, then its dead twin on the next one.
 			boolean small = lamp.id.equals("lamp_wall") || lamp.id.equals("lamp_cage") || lamp.id.startsWith("lantern");
-			c.set(x, foot, z, DockKit.NOTHING);
+			c.unhang(new BlockPos(x, foot, z), prop -> prop.type().id.equals(lamp.id));
 
 			if (small) {
-				c.set(x, foot + 1, z, DockKit.NOTHING);
+				c.unhang(new BlockPos(x, foot + 1, z), prop -> prop.type().id.equals(lamp.id));
 			}
 
 			c.prop(lamp.id + "_off", lamp.x, y, lamp.z, lamp.yaw, lamp.variant);

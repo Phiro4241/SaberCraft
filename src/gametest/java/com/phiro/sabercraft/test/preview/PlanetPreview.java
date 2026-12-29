@@ -67,8 +67,10 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --look x,y,z[,far] out.png             the same, from wherever one sees that point well
  * --cells x0 y0 z0 x1 y1 z1              prints what is in these cells, floor by floor from above (north up)
  * --floats out.txt [x0 z0 x1 z1]         what stands on nothing, hovers, juts out (all of the map or a part of it)
+ * --after out.txt [overlay]              what hangs in the air once an overlay has changed the world
  * --fit out.txt kind ...                 the declared boxes of these kinds without the air in them
  * --tight                                named places where whoever stands there stands in something
+ * --lost                                 the named places that lose their floor or their chair to each overlay
  * --plan x0,z0,x1,z1,feet                a floor plan in letters, the things and named places on it (see PlanetPlan)
  * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
  * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
@@ -270,6 +272,7 @@ public final class PlanetPreview {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
 				}
+				case "--after" -> code |= PlanetFloats.after(args[++i], i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "");
 				case "--seats" -> {
 					code = SeatCheck.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
@@ -293,6 +296,7 @@ public final class PlanetPreview {
 				// (Where one has to duck to get on.)
 				case "--brows" -> code = PlanetBrows.run();
 				case "--thin" -> code = PlanetThin.run();
+				case "--lost" -> PlanetCheck.lost();
 				case "--stairs" -> {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;

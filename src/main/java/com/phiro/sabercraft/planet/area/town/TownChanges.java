@@ -5,6 +5,7 @@ import static com.phiro.sabercraft.planet.area.town.TownKit.G;
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Canvas.Paint;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
@@ -112,7 +113,7 @@ final class TownChanges {
 			}
 		}
 
-		c.set(cell.getX(), cell.getY(), cell.getZ(), TownKit.NOTHING);
+		c.unhang(cell, prop -> prop == p);
 		c.prop(PropType.of(p.type().id + "_off"), p.x(), p.y(), p.z(), p.yaw(), p.variant());
 	}
 
@@ -200,8 +201,14 @@ final class TownChanges {
 			}
 		}
 
+		// (The strings of lamps that hung on that cloth went with it.)
+		for (int[] cell : new int[][] {{273, 92, 253}, {275, 92, 258}, {278, 93, 259}}) {
+			c.set(cell[0], cell[1], cell[2], TownKit.NOTHING);
+		}
+
 		// The net maker's corner, the sisters' roof, the cantina's front, the gate house.
 		hole(c, 289.5, G + 7.0, 251.0, 2.6, 11);
+		c.set(288, 92, 249, TownKit.NOTHING);
 		c.prop("rubble_big", 290.8, G, 254.4, 40, 1);
 		hole(c, 301.0, G + 6.0, 254.0, 2.4, 12);
 		c.prop("rubble", 301.4, G, 257.6, 0, 4);
@@ -248,6 +255,9 @@ final class TownChanges {
 				}
 			}
 		}
+
+		c.set(260, 107, 248, TownKit.NOTHING);
+		Loose.clear(c, cx - 12, BREAK - 6, cz - 12, cx + 7, BREAK + 12, cz + 12, false, TownKit.AIR);
 
 		// The point of the spire: a boat again, hanging from the stump over the landing; one goes up to the hill under its keel.
 		double[] from = {260.4, BREAK + 2.6, 247.5};

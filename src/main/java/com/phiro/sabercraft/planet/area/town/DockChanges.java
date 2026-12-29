@@ -3,11 +3,18 @@ package com.phiro.sabercraft.planet.area.town;
 import static com.phiro.sabercraft.planet.area.town.DockKit.AIR;
 import static com.phiro.sabercraft.planet.area.town.DockKit.NOTHING;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.planet.area.tech.TechKit;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -120,10 +127,13 @@ public final class DockChanges {
 		// A hole in the dock's wall, one in the gate's roof, one in the workshop.
 		crater(c, 292.5, 88.5, 226.0, 2.3);
 		crater(c, 296.5, 96.5, 233.0, 2.6);
+		Loose.clear(c, 289, 88, 226, 304, 104, 240, true, AIR);
 		crater(c, 315.4, 88.0, 252.4, 1.7);
 		crater(c, 326.6, 91.5, 257.0, 2.2);
 		crater(c, 312.5, 88.6, 268.6, 1.8);
 		crater(c, 313.6, 91.4, 259.2, 1.9);
+		// (What hung on the wall of the dock's office.)
+		c.set(289, 88, 226, NOTHING);
 		c.prop("rubble_big", 294.8, 86, 226.4, 0.0F, 1);
 		c.prop("rubble", 317.2, 86, 252.4, 0.0F, 9);
 		c.prop("rubble_big", 324.0, 86, 260.0, 60.0F, 7);
@@ -172,6 +182,7 @@ public final class DockChanges {
 
 	/** {@code town.water}: a hand of water: round the pad in the dock, in hollows of the slip's foot, in pools on the sea floor. */
 	public static void water(Canvas c) {
+		Set<Long> dry = dry(c);
 		// By its edge a little chair somebody has whittled.
 		c.prop("chair_little", 312.55, 80, 222.1, 90.0F, 3);
 
@@ -180,7 +191,7 @@ public final class DockChanges {
 				double d = Math.hypot(x + 0.5 - DockYard.PAD_X, z + 0.5 - DockYard.PAD_Z);
 
 				if (d > 12.6 && !(x < 313 && z > 224) && !(x < 314 && z > 232)) {
-					shallow(c, x, 79, z);
+					shallow(c, dry, x, 79, z);
 				}
 			}
 		}
@@ -190,7 +201,7 @@ public final class DockChanges {
 				int y = c.top(x, z, 72);
 
 				if (y < 72 && y > 55 && DockKit.NOISE.fbm(x * 1.0, z * 1.0, 7.0, 2) > 0.02) {
-					shallow(c, x, y, z);
+					shallow(c, dry, x, y, z);
 				}
 			}
 		}
@@ -198,6 +209,8 @@ public final class DockChanges {
 
 	/** {@code town.water}, beyond the town: wide shallow sheets of it on the level places before the quays. */
 	public static void sea(Canvas c) {
+		Set<Long> dry = dry(c);
+
 		for (int x = 353; x <= 428; x++) {
 			for (int z = 204; z <= 420; z++) {
 				if (x < 373 && z > 321) {
@@ -207,17 +220,46 @@ public final class DockChanges {
 				int y = c.top(x, z, 72);
 
 				if (y < 72 && y > 50 && DockKit.NOISE.fbm(x * 1.0, z * 1.0, 11.0, 2) > (z > 262 && z < 324 ? -0.34 : -0.06)) {
-					shallow(c, x, y, z);
+					shallow(c, dry, x, y, z);
 				}
 			}
 		}
 	}
 
+	/**
+	 * The cells whose ground stays dry, because something stands or is painted on it that would lie on the water otherwise: a trolley,
+	 * an arrow. (What is large goes down into it.)
+	 */
+	private static Set<Long> dry(Canvas c) {
+		Set<Long> dry = new HashSet<>();
+
+		for (OsmaraMap.Prop p : c.props()) {
+			double[] room = TechKit.room(p);
+
+			if (room == null || Math.min(room[3] - room[0], room[5] - room[2]) > 3.5 || Math.abs(p.y() - Math.rint(p.y())) > 0.15) {
+				continue;
+			}
+
+			for (int x = (int) Math.floor(room[0] - 0.2); x <= room[3] + 0.2; x++) {
+				for (int z = (int) Math.floor(room[2] - 0.2); z <= room[5] + 0.2; z++) {
+					dry.add(BlockPos.asLong(x, (int) Math.rint(p.y()) - 1, z));
+				}
+			}
+		}
+
+		// (A lit crate and a trolley, which come with the town's technology once all this is built.)
+		for (int[] at : new int[][] {{340, 233}, {341, 233}, {340, 234}, {341, 234}, {316, 236}, {317, 236}, {318, 236}, {316, 237}, {317, 237}, {318, 237}}) {
+			dry.add(BlockPos.asLong(at[0], 79, at[1]));
+		}
+
+		return dry;
+	}
+
 	/** Water a hand deep instead of the ground's topmost block, where all round it is solid (the water never runs). */
-	private static void shallow(Canvas c, int x, int y, int z) {
+	private static void shallow(Canvas c, Set<Long> dry, int x, int y, int z) {
 		BlockState wet = OsmaraBlocks.QUAY.slab().setValue(BlockStateProperties.WATERLOGGED, true);
 
-		if (OsmaraBlocks.cubeOf(c.get(x, y, z)) == null && c.get(x, y, z) != OsmaraBlocks.QUAY.full() || c.open(x, y - 1, z) || !c.open(x, y + 1, z)) {
+		if (dry.contains(BlockPos.asLong(x, y, z)) || OsmaraBlocks.cubeOf(c.get(x, y, z)) == null && c.get(x, y, z) != OsmaraBlocks.QUAY.full() || c.open(x, y - 1, z) || !c.open(x, y + 1, z)) {
 			return;
 		}
 
@@ -285,5 +327,8 @@ public final class DockChanges {
 	public static void shut(Canvas c) {
 		c.clear(343, DockBasin.FLOOR, 203, 346, 91, 236);
 		DockBasin.gates(c, true);
+		// (The cables on the leaf that has run out of its recess.)
+		c.set(342, 83, 205, NOTHING);
+		c.set(342, 83, 208, NOTHING);
 	}
 }

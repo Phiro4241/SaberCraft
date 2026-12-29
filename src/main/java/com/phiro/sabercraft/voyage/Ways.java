@@ -323,7 +323,7 @@ public final class Ways {
 	}
 
 	/** What a cell of the map collides with (as the world has it, see the mixin of the block states). */
-	private static VoxelShape solid(OsmaraMap map, Set<String> shown, BlockState state, int x, int y, int z, BlockPos.MutableBlockPos pos) {
+	public static VoxelShape solid(OsmaraMap map, Set<String> shown, BlockState state, int x, int y, int z, BlockPos.MutableBlockPos pos) {
 		boolean anchor = OsmaraBlocks.anchor(state);
 
 		if (anchor || state.is(Blocks.BARRIER) || state.is(Blocks.SNOW)) {

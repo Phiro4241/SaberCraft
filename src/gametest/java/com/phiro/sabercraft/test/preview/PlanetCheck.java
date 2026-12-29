@@ -217,4 +217,48 @@ final class PlanetCheck {
 		System.out.println(faults + " faults");
 		return faults == 0 ? 0 : 1;
 	}
+
+	/** Which places people go to lose what bears them while an overlay is shown: for looking through, residents keep away from them by themselves. */
+	static void lost() throws java.io.IOException {
+		for (String overlay : new java.util.TreeSet<>(OsmaraMap.get().overlays())) {
+			java.util.List<String> names = OsmaraMap.get().marks().stream().map(mark -> com.phiro.sabercraft.voyage.folk.Place.of(mark.name())).filter(java.util.Objects::nonNull)
+					.filter(place -> com.phiro.sabercraft.voyage.folk.Ground.gone(java.util.Set.of(overlay), place)).map(com.phiro.sabercraft.voyage.folk.Place::name).sorted().toList();
+
+			if (!names.isEmpty()) {
+				System.out.println("LOST " + overlay + ": " + String.join(" ", names));
+			}
+		}
+
+		// What one looks at from a mark ("look.<mark>" in the texts): what stands there goes with an overlay.
+		OsmaraMap map = OsmaraMap.get();
+		com.phiro.sabercraft.voyage.OfflineScript.read(java.nio.file.Path.of(System.getProperty("preview.root", ".")));
+		String prefix = com.phiro.sabercraft.voyage.Script.PREFIX + "look.";
+		int looks = 0;
+
+		for (String key : new java.util.TreeSet<>(com.phiro.sabercraft.voyage.Script.texts(false).keySet())) {
+			if (!key.startsWith(prefix) || map.mark(key.substring(prefix.length())) == null) {
+				continue;
+			}
+
+			looks++;
+			OsmaraMap.Mark mark = map.mark(key.substring(prefix.length()));
+			double rad = Math.toRadians(mark.yaw());
+			net.minecraft.world.phys.Vec3 seen = new net.minecraft.world.phys.Vec3(mark.x() - Math.sin(rad) * 1.3, mark.y() + 1.1, mark.z() + Math.cos(rad) * 1.3);
+			java.util.List<OsmaraMap.Prop> near = map.allProps().stream().flatMap(java.util.List::stream).filter(prop -> prop.overlay() == null && seen.distanceToSqr(prop.x(), prop.y(), prop.z()) < 2.9).toList();
+
+			for (String overlay : new java.util.TreeSet<>(map.overlays())) {
+				java.util.List<String> gone = near.stream().filter(prop -> {
+					net.minecraft.core.BlockPos cell = net.minecraft.core.BlockPos.of(prop.cell());
+					var then = map.overlaid(overlay, cell.getX(), cell.getY(), cell.getZ());
+					return then != null && !com.phiro.sabercraft.planet.OsmaraBlocks.anchor(then);
+				}).map(prop -> prop.type().id).toList();
+
+				if (!gone.isEmpty()) {
+					System.out.println("LOOK " + mark.name() + " in " + overlay + ": without " + gone + " of " + near.stream().map(prop -> prop.type().id).toList());
+				}
+			}
+		}
+
+		System.out.println("LOOK: " + looks + " places to look at");
+	}
 }
