@@ -61,6 +61,17 @@ All 57 client test classes were green as well, run in groups; 52 of them are old
 
 So the town costs about one and a half times an ordinary overworld to draw, everything else about as much or less, and the server far less.
 
+Before and after the rework (section 4), the same twelve places, each version twice and one game at a time, small window, a frame in milliseconds:
+
+| Where | Before | After |
+| --- | --- | --- |
+| An ordinary overworld | 21.8 | 19.5 |
+| Harbour town: square, market, quay | 31.3, 33.0, 20.8 | 33.5, 33.8, 21.3 |
+| Inside a full house, the square by night | 28.9, 29.2 | 28.0, 29.1 |
+| Six other places | 8.2 to 24.5 | 8.3 to 24.6 |
+
+Two runs of the same version often differ by a fifth, so there is no difference to be seen; at most the square costs a little more (7 %). A server tick took between 0.8 and 2.5 ms on the planet, mostly a little over 1 ms with both.
+
 **Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space and goes on afterwards.)
 
 ## 4. Rework after the first play tests
