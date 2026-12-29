@@ -469,6 +469,11 @@ public abstract class Foe implements Brain {
 		return 2600;
 	}
 
+	@Override
+	public boolean climbing() {
+		return this.body.climbing();
+	}
+
 	/** Whether it goes up and down ladders. */
 	protected boolean climbs() {
 		return false;

@@ -446,7 +446,7 @@ public final class Room {
 	private static final java.util.Set<String> FLIES = java.util.Set.of("leap", "dive", "fall", "fly", "drop", "hang", "climb", "swim");
 
 	private static boolean flies(Actor a) {
-		return FLIES.contains(a.act) || a.look.startsWith("probe") || a.look.startsWith("interrogator");
+		return FLIES.contains(a.act) || a.look.startsWith("probe") || a.look.startsWith("interrogator") || a.brain != null && a.brain.climbing();
 	}
 
 	/** Somebody was put there: their feet on the floor, a seat under them, nothing solid in them. */

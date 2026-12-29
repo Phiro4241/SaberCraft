@@ -7,6 +7,11 @@ public interface Brain {
 	/** Every tick while the actor is in the player's place and not {@link Actor#down()}. */
 	void tick(VoyageSession session, Actor actor);
 
+	/** Whether it is on a ladder just now, hand over hand. */
+	default boolean climbing() {
+		return false;
+	}
+
 	/** What hit it: a stroke of the saber, a bolt sent back, a throw, the Force, a fall, something else. */
 	enum Kind {
 		SABER, BOLT, FORCE, THROWN, BLAST, FALL
