@@ -1239,6 +1239,11 @@ public final class Room {
 			return a.quest.isEmpty() && b.quest.isEmpty() && (a.act.equals("cower") || b.act.equals("cower")) ? 0.95 : 0.52;
 		}
 
+		if (a.act.equals("cower") && b.act.equals("cower")) {
+			// (Bent down towards each other, head to head.)
+			return 1.4;
+		}
+
 		if (ELBOWS.contains(a.act) || ELBOWS.contains(b.act)) {
 			return ELBOWS.contains(a.act) && ELBOWS.contains(b.act) || a.act.equals("cower") || b.act.equals("cower") ? 1.05 : 0.95;
 		}

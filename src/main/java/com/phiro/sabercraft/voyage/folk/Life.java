@@ -34,7 +34,7 @@ public final class Life {
 	/** The same for two who both stand. */
 	private static final double STANDS = 0.8;
 	/** The same beside somebody who holds their arms over their head: their elbows stick out. */
-	private static final double COWERS = 1.15;
+	private static final double COWERS = 1.45;
 	final Crowd crowd = new Crowd(this);
 	final Minds minds = new Minds(this);
 	final Chatter chatter = new Chatter(this);
