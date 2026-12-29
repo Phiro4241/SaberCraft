@@ -124,7 +124,10 @@ final class TownTower {
 			for (int z = 246; z <= 254; z++) {
 				double d = oct(x, z);
 
-				if (d > 4.1 || d < 1.9) {
+				// (A low wall along the open side, so that nobody who runs up falls down the shaft; its middle stays free for the ropes.)
+				boolean edge = d < 1.9 && d > 0.6;
+
+				if (d > 4.1 || d < 1.9 && !edge) {
 					continue;
 				}
 
@@ -138,6 +141,16 @@ final class TownTower {
 					}
 
 					int y = FOOT + (half - 1) / 2;
+
+					if (edge) {
+						if (half > 4) {
+							c.set(x, y, z, OsmaraBlocks.MASONRY.wall.defaultBlockState());
+							c.set(x, y + 1, z, OsmaraBlocks.MASONRY.wall.defaultBlockState());
+						}
+
+						continue;
+					}
+
 					c.set(x, y, z, half % 2 == 1 ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.MASONRY.topSlab());
 				}
 			}
@@ -149,25 +162,12 @@ final class TownTower {
 		Building.lamp(c, "lantern", CX + 1.2, FOOT, CZ + 0.9, 40, 1);
 
 		for (int i = 0; i < 3; i++) {
-			int y = FOOT + 5 + i * 5;
-			double a = 2.3 + i * 2.1;
-			Building.light(c, CX + Math.cos(a) * 1.0, y, CZ + Math.sin(a) * 1.0, 11);
+			Building.light(c, CX, FOOT + 5 + i * 5, CZ, 11);
 		}
 
 		Building.lamp(c, "lantern_hung", CX + 0.5, HOME - 3, CZ + 0.5, 0, 0);
 		Building.span(c, "span_rope", CX, FOOT + 1.2, CZ, CX + 0.12, FOOT + 8, CZ, 1);
 		Building.span(c, "span_rope", CX + 0.12, FOOT + 8, CZ, CX, HOME - 1.2, CZ, 1);
-		// A rope to hold on to, from hook to hook along the open side.
-		double turns = (HOME - FOOT) / (double) rise;
-		int hooks = 8;
-
-		for (int i = 0; i < hooks; i++) {
-			double a = i * turns / hooks;
-			double b = (i + 1) * turns / hooks;
-			double fa = (a + 0.1) * Math.PI * 2.0;
-			double fb = (b + 0.1) * Math.PI * 2.0;
-			Building.span(c, "span_rope", CX + Math.cos(fa) * 2.05, FOOT + a * rise + 1.1, CZ + Math.sin(fa) * 2.05, CX + Math.cos(fb) * 2.05, FOOT + b * rise + 1.1, CZ + Math.sin(fb) * 2.05, 1);
-		}
 	}
 
 	private static void windows(Canvas c, Style s) {

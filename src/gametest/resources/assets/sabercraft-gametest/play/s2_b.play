@@ -25,12 +25,12 @@ through 1 1
 reach s2.echo 20
 stage s2.carve
 wait 60
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 80
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 90
 shot s2b_carve1
-use s2.hook
+until spot:s2.hook 20; use s2.hook
 wait 30
 shot s2b_carve2
 reach s2.after 20
@@ -71,11 +71,11 @@ use s2.book
 reach s2.echo 30
 stage s2.carve
 wait 60
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 80
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 90
-use s2.lay
+until spot:s2.lay 20; use s2.lay
 wait 30
 shot s2b_lay
 talking 15

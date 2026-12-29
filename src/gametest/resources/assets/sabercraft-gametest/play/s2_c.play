@@ -72,7 +72,7 @@ wait 40
 shot s2c_bo_kneels
 stage s2.carve
 wait 60
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 80
 quit
 wait 20
@@ -80,12 +80,12 @@ again
 wait 60
 expect at:s2.carve
 shot s2c_carve_again
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 80
-use s2.stroke
+until spot:s2.stroke 20; use s2.stroke
 wait 100
 shot s2c_choice
-use s2.hook
+until spot:s2.hook 20; use s2.hook
 reach s2.after 20
 wait 60
 quit

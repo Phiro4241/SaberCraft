@@ -49,6 +49,21 @@ public final class HudArt {
 	/** The same from another height on (a boss's strength stands over it). */
 	public static void goals(Ink ink, float y, String title, String goal, List<String> parts, boolean[] done, float fresh, float time) {
 		float wide = Math.min(176.0F, ink.width * 0.34F);
+		float all = 12.0F + ink.split(goal, wide, Ink.TEXT).size() * 10.0F;
+
+		for (String part : parts) {
+			all += ink.split(part, wide - 4.0F, Ink.TEXT).size() * 10.0F + 2.0F;
+		}
+
+		// (Where it would reach down to the hints: wider, the parts in smaller letters, and of what is done already only its first line.)
+		boolean close = all > ink.height * 0.48F;
+
+		if (close) {
+			wide = Math.min(200.0F, ink.width * 0.42F);
+		}
+
+		float size = close ? Sheet.SMALL : Ink.TEXT;
+		float step = ink.row(size);
 		List<String> rows = ink.split(goal, wide, Ink.TEXT);
 		List<List<String>> lists = new ArrayList<>();
 		float w = ink.width(title, Ink.TEXT);
@@ -58,13 +73,13 @@ public final class HudArt {
 			w = Math.max(w, ink.width(row, Ink.TEXT));
 		}
 
-		for (String part : parts) {
-			List<String> some = ink.split(part, wide - 4.0F, Ink.TEXT);
+		for (int i = 0; i < parts.size(); i++) {
+			List<String> some = close && done[i] ? List.of(ink.fit(parts.get(i), wide - 4.0F, size)) : ink.split(parts.get(i), wide - 4.0F, size);
 			lists.add(some);
-			h += some.size() * 10.0F + 2.0F;
+			h += some.size() * step + 2.0F;
 
 			for (String row : some) {
-				w = Math.max(w, ink.width(row, Ink.TEXT) + 4.0F);
+				w = Math.max(w, ink.width(row, size) + 4.0F);
 			}
 		}
 
@@ -107,8 +122,8 @@ public final class HudArt {
 			}
 
 			for (String row : lists.get(i)) {
-				ink.text(row, x + 4.0F, at, done[i] ? Ink.tone(Sheet.DIM, 0.85F) : Ink.tone(0xBDCFCB, 1.0F), Ink.TEXT);
-				at += 10.0F;
+				ink.text(row, x + 4.0F, at, done[i] ? Ink.tone(Sheet.DIM, 0.85F) : Ink.tone(0xBDCFCB, 1.0F), size);
+				at += step;
 			}
 		}
 	}

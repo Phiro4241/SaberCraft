@@ -203,7 +203,7 @@ final class BoardGame extends GameSheet {
 
 		y += sh + (tight ? 4.0F : 9.0F);
 		// Below everything: what is to be done, what was wrong, what a thing tells.
-		float foot = tight ? 27.0F : 40.0F;
+		float foot = tight ? 21.0F : 40.0F;
 		int n = this.cards.size();
 		int across = n <= 6 ? 3 : 4;
 		int down = (n + across - 1) / across;
