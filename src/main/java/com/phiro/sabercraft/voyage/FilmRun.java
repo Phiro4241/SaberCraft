@@ -24,7 +24,7 @@ final class FilmRun {
 	private int event;
 	private boolean over;
 	private boolean placed;
-	private @Nullable Vec3 stand;
+	private @Nullable Where stand;
 	boolean skipping;
 	private int lookedAt = -1;
 	private @Nullable Vec3 camera;
@@ -105,13 +105,17 @@ final class FilmRun {
 			Kit.hands(this.session, false);
 		}
 
-		this.stand = this.session.pos();
+		this.stand = this.here();
 	}
 
 	/** Behind a cut of the camera the player stands somewhere else: from there on that is their place in the picture. */
 	void stand(Where at) {
 		this.session.tp(at);
-		this.stand = this.session.pos();
+		this.stand = this.here();
+	}
+
+	private Where here() {
+		return new Where(this.session.place(), this.session.pos(), this.session.player().getYRot());
 	}
 
 	/** The client has the world round the player and the black before the first picture. */
@@ -149,10 +153,15 @@ final class FilmRun {
 			return;
 		}
 
-		if (this.stand != null && this.session.pos().distanceToSqr(this.stand) > 0.04 && this.film.stand(this.session) != null) {
-			// Pushed or fallen: back to the place in the picture.
-			Vec3 at = this.session.world(this.stand);
-			player.teleportTo(at.x, at.y, at.z);
+		if (this.stand != null && this.film.stand(this.session) != null) {
+			if (!this.session.on(this.stand.place())) {
+				// (Something else that goes on has taken the player to another place: the picture is still here.)
+				this.session.tp(this.stand);
+			} else if (this.session.pos().distanceToSqr(this.stand.at()) > 0.04) {
+				// Pushed or fallen: back to the place in the picture.
+				Vec3 at = this.session.world(this.stand.at());
+				player.teleportTo(at.x, at.y, at.z);
+			}
 		}
 
 		player.setDeltaMovement(Vec3.ZERO);

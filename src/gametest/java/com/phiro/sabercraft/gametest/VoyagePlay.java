@@ -1016,7 +1016,6 @@ public final class VoyagePlay {
 		this.context.waitTicks(1);
 	}
 
-	/** Every stage by itself, a few in each tick of the game. */
 	/** Files of the chapter as somebody left them (another version, too): each is gone on with; the story has to be where it was, the player on their feet, and the land as it is now. */
 	private void saves(java.nio.file.Path folder, String prefix) {
 		List<java.nio.file.Path> files;
@@ -1083,7 +1082,10 @@ public final class VoyagePlay {
 				net.minecraft.world.phys.AABB body = player.getBoundingBox().deflate(0.05);
 				boolean stuck = !s.filming() && !player.isPassenger() && !s.level().noCollision(player, body.setMinY(body.minY + 0.25));
 				double floor = s.ways(s.place()).floor(s.pos().x, s.pos().y + 0.3, s.pos().z, 1.6);
-				return (stuck ? " stuck" : "") + (Double.isNaN(floor) && !s.filming() && s.on(Where.PLANET) && !player.isPassenger() ? " no floor" : "");
+				// (On a lift, in the basket and in the boat one stands on what moves, not on the land.)
+				boolean stands = player.onGround() || player.isPassenger() || com.phiro.sabercraft.voyage.Vehicles.riding(s)
+						|| com.phiro.sabercraft.voyage.vehicle.Craft.onLift(s);
+				return (stuck ? " stuck" : "") + (Double.isNaN(floor) && !stands && !s.filming() && s.on(Where.PLANET) ? " no floor" : "");
 			}));
 			// (And behind the film, where one is running: does one stand well there?)
 			if (this.<Boolean>compute(VoyageSession::filming)) {
@@ -1109,6 +1111,7 @@ public final class VoyagePlay {
 		}
 	}
 
+	/** Every stage by itself, a few in each tick of the game. */
 	private void stages(String[] words) {
 		String which = words.length > 1 ? words[1] : "all";
 		boolean every = words.length < 3 || words[2].equals("all");
