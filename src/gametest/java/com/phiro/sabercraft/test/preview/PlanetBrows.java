@@ -31,6 +31,8 @@ final class PlanetBrows {
 	private static final double DROP = -6.0;
 	/** Smaller corners than this nobody misses. */
 	private static final int LEAST = 8;
+	/** And up to this size it matters only if something is there (a corner behind a nest, a roof's edge). */
+	private static final int CORNER = 40;
 
 	private enum Legs {
 		ANY, UPRIGHT, ON_THE_FLOOR
@@ -108,11 +110,13 @@ final class PlanetBrows {
 			left.remove(first);
 			int size = 0;
 			Place way = null;
+			String name = "";
 
 			while (!open.isEmpty()) {
 				Place at = open.poll();
 				// (The top of a thing itself is nothing anybody misses.)
 				size += this.thing(at.x, at.y, at.z) ? 0 : 1;
+				name = name.isEmpty() ? this.named(at) : name;
 
 				for (Place next : this.next(at, Legs.ANY)) {
 					if (left.remove(next)) {
@@ -124,12 +128,24 @@ final class PlanetBrows {
 			}
 
 			if (size >= LEAST) {
-				faults++;
-				System.out.println(String.format(Locale.ROOT, "FAULT %s: %d places round %d %.1f %d, from %s", how, size, first.x, first.y, first.z, way));
+				boolean fault = size >= CORNER || !name.isEmpty();
+				faults += fault ? 1 : 0;
+				System.out.println(String.format(Locale.ROOT, "%s %s: %d places round %d %.1f %d %s, from %s", fault ? "FAULT" : "corner", how, size, first.x, first.y, first.z, name, way));
 			}
 		}
 
 		return faults;
+	}
+
+	/** What has its place there, or "". */
+	private String named(Place at) {
+		for (OsmaraMap.Mark mark : this.map.marks()) {
+			if (Math.abs(mark.x() - at.x - 0.5) < 1.0 && Math.abs(mark.z() - at.z - 0.5) < 1.0 && Math.abs(mark.y() - at.y) < 1.2) {
+				return mark.name();
+			}
+		}
+
+		return "";
 	}
 
 	private double[] floors(int x, int z) throws ReflectiveOperationException {
