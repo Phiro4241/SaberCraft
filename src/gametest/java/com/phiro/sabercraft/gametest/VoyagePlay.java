@@ -2659,8 +2659,13 @@ public final class VoyagePlay {
 			}
 
 			if (this.test(until)) {
-				SaberCraft.LOGGER.info("PLAY won, fallen {} times", falls);
-				return;
+				// (The last bolt may still be on its way when the last of them falls.)
+				this.context.waitTicks(8);
+
+				if (!this.<Boolean>compute(VoyageSession::failing)) {
+					SaberCraft.LOGGER.info("PLAY won, fallen {} times", falls);
+					return;
+				}
 			}
 
 			if (this.<Boolean>compute(VoyageSession::failing)) {
