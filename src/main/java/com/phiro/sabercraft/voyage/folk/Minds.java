@@ -6,7 +6,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Folk;
 import com.phiro.sabercraft.voyage.Kit;
+import com.phiro.sabercraft.voyage.Room;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
@@ -18,6 +20,8 @@ import com.phiro.sabercraft.voyage.Where;
  */
 final class Minds {
 	private static final double BLADE = 9.5;
+	/** So near to somebody there is no room for the elbows of one who ducks. */
+	private static final double TIGHT = 1.0;
 
 	private final Life life;
 	private boolean drawn;
@@ -90,6 +94,29 @@ final class Minds {
 		if (s.every("life.scream", 30)) {
 			this.life.chatter.say(s, soul, soul.child() ? "react.flee.child" : "react.flee");
 		}
+	}
+
+	private static boolean ducks(Actor a) {
+		return a.act.equals("cower") || a.act.equals("clutch");
+	}
+
+	/** Bent down with the hands over the ears; where many crowd together and there is no room for one's elbows, upright with the arms about oneself. */
+	private void duck(VoyageSession s, Actor a) {
+		if (a.act.equals("clutch")) {
+			return;
+		}
+
+		boolean tight = false;
+		boolean droid = Folk.droid(a.look);
+
+		for (Actor other : s.actors()) {
+			tight |= !droid && other != a && Room.body(other) && other.place.equals(a.place) && !other.walking() && Math.abs(other.y - a.y) < 1.2 && Math.hypot(other.x - a.x, other.z - a.z) < TIGHT;
+		}
+
+		// (Whoever ducks already has a moment to get out of the way first.)
+		int since = tight && a.act.equals("cower") ? (int) a.memory("tight") + 1 : 0;
+		a.remember("tight", since);
+		a.act(tight && (since == 0 || since > 15) ? "clutch" : "cower");
 	}
 
 	/** Looks up for a moment. */
@@ -467,18 +494,18 @@ final class Minds {
 					if (soul.walker.at() == null) {
 						soul.mood = Soul.Mood.COWER;
 						soul.moodUntil = now + 200;
-					} else if (!a.act.equals("cower") && !a.act.equals("lookout") && this.life.apart(s, soul)) {
+					} else if (!ducks(a) && !a.act.equals("lookout") && this.life.apart(s, soul)) {
 						// (Others have run to the same door: a step on, not into them.)
 						soul.moodStep = 1;
 					} else if (soul.moodUntil - now < 60 && !a.act.equals("lookout")) {
 						a.act("lookout");
 					} else if (soul.moodUntil - now >= 60) {
-						a.act("cower");
+						this.duck(s, a);
 					}
 				}
 			}
 			case COWER -> {
-				a.act("cower");
+				this.duck(s, a);
 			}
 			case CAT -> {
 				Vec3 cat = new Vec3(a.memory("cat.x"), a.memory("cat.y"), a.memory("cat.z"));

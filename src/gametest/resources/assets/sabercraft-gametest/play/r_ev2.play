@@ -16,8 +16,11 @@ wait 10
 shot ev_cat_2
 use ev.cat.take
 step follows/home/talks 5
+# (The child may still be on the way to its place: to where it stands then, the cat comes along.)
+wait 120
 by evkid 4 1.5
 wait 40
+by evkid 4 1.5
 step talks 80
 shot ev_cat_3
 through 2

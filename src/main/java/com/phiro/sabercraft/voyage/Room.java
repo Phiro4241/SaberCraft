@@ -301,7 +301,7 @@ public final class Room {
 
 	/** What one can do just as well a step farther on. */
 	private static final java.util.Set<String> IDLE = java.util.Set.of("", "talk", "listen", "think", "crossed", "lookout", "warm", "nod", "wave", "point", "shrug", "laugh", "cry", "cheer", "drink", "eat", "serve", "read", "hold", "ready", "salute",
-			"shiver", "clap", "whisper", "shout", "hips", "plead", "hug", "look", "fear", "cower");
+			"shiver", "clap", "whisper", "shout", "hips", "plead", "hug", "look", "fear", "cower", "clutch");
 
 	// --- Who is somewhere else at once ---------------------------------------------------------------------------------------------
 

@@ -628,6 +628,19 @@ final class Acts {
 				s.v[Stance.SHRUG_L] = 0.03F;
 				s.face(1.0F, -1.0F, 0.0F, Mth.sin(t * 0.7F) > -0.3F ? 1.0F : 0.0F);
 			}
+			case "clutch" -> {
+				float shiver = Mth.sin(t * 31.0F) * 0.003F;
+
+				// Frightened, but with others so near that there is only room for one's own arms about oneself.
+				s.hand(-1, 0.03F, 1.24F + shiver, 0.42F).belongs(-1, 0.0F, 0.0F).hangs(-1, 0.0F).elbow(-1, 1.0F, -0.35F, 0.2F).wrist(-1, -0.95F, 0.15F, -0.1F, 0.0F, 0.9F, 0.0F).open(-1, 1.0F);
+				s.hand(1, 0.01F, 1.08F + shiver, 0.44F).belongs(1, 0.0F, 0.0F).hangs(1, 0.0F).elbow(1, 1.0F, -0.35F, 0.2F).wrist(1, -0.95F, 0.0F, -0.1F, 0.0F, 0.9F, 0.0F).open(1, 1.0F);
+				s.add(Stance.BACK_PITCH, 9.0F);
+				s.v[Stance.HEAD_PITCH] = 14.0F + shiver * 200.0F;
+				s.v[Stance.LOOK] = 0.4F;
+				s.v[Stance.SHRUG_R] = 0.04F;
+				s.v[Stance.SHRUG_L] = 0.04F;
+				s.face(1.0F, -1.0F, 0.0F, Mth.sin(t * 0.7F) > 0.6F ? 1.0F : 0.0F);
+			}
 			case "handsup" -> {
 				float tremble = Mth.sin(t * 17.0F) * 0.004F;
 
