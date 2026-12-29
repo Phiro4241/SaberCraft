@@ -194,7 +194,7 @@ public final class Walker {
 	void tick(VoyageSession s) {
 		Actor a = this.a;
 
-		if (!a.walking() && (this.phase == Phase.REST ? this.at == null : this.phase == Phase.ASKS || this.phase == Phase.WALKS) && this.climbs(s)) {
+		if (!a.walking() && (this.phase == Phase.REST ? this.at == null || !near(a.pos(), this.at.at(), 0.3) : this.phase == Phase.ASKS || this.phase == Phase.WALKS) && this.climbs(s)) {
 			// (Something stopped it on a ladder: down from there, before anything else.)
 			a.y -= 0.1;
 			a.moved = 0.09F;
