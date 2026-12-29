@@ -37,6 +37,11 @@ final class Rock {
 		double at(double x, double y, double z);
 	}
 
+	/** Some of the cells. */
+	interface Cells {
+		boolean is(int x, int y, int z);
+	}
+
 	/** Clouds in the plane, about -1..1; {@code size}: of the largest forms. */
 	static double cloud(double x, double z, double size) {
 		return A.fbm(x, z, size, 3);
@@ -180,6 +185,11 @@ final class Rock {
 	 * walls, a round top; the floor climbs evenly between the points (half steps are laid where it climbs).
 	 */
 	static void passage(Canvas c, double half, double high, double wild, double... p) {
+		passage(c, (x, y, z) -> true, half, high, wild, p);
+	}
+
+	/** {@link #passage}, cut only where {@code may} says so: what stands before the rock stays as it is. */
+	static void passage(Canvas c, Cells may, double half, double high, double wild, double... p) {
 		for (int i = 0; i + 5 < p.length; i += 3) {
 			double ax = p[i];
 			double ay = p[i + 1];
@@ -211,6 +221,10 @@ final class Rock {
 					int feet = (int) Math.floor(floor + 0.25);
 
 					for (int y = y0; y <= y1; y++) {
+						if (!may.is(x, y, z)) {
+							continue;
+						}
+
 						double up = (y + 0.5 - floor) / high;
 						double n = rough(x, y, z) * wild;
 						double wide = half * Math.sqrt(Math.max(0.0, 1.0 - Math.max(0.0, up) * Math.max(0.0, up) * 0.9)) + n;

@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.planet.area.trench;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,6 +10,7 @@ import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.prop.TrenchProps;
 
 /**
@@ -819,13 +821,38 @@ public final class Choir {
 		});
 		// A wall that gives way: from the lift's foot straight onto the gallery.
 		c.overlay("choir.wall.broken", () -> {
-			Rock.passage(c, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333);
+			smashed(c);
+			// (The rock begins at 321: the lift's posts, its floor and the lamp before it are none.)
+			Rock.passage(c, (x, y, z) -> z > 320, 2.8, 5.0, 0.8, 657, 21, 321, 661, 21, 327, 664.5, 21, 333);
 			// (What broke open there still glows, and shows the way.)
 			Rock.glows(c, 651, 20, 318, 669, 28, 335, 0.3F);
 			Rock.glow(c, 657.6, 23, 321.4, 12);
 			Rock.glow(c, 659.4, 23, 324.6, 13);
 			Rock.glow(c, 662.6, 23, 329.6, 13);
 		});
+	}
+
+	/** What stood before that wall when it gave way: the wagon of salt and the winch lie about in pieces. */
+	private static void smashed(Canvas c) {
+		for (OsmaraMap.Prop p : c.props()) {
+			if (p.x() > 657 && p.x() < 662 && p.z() > 319 && p.z() < 323 && (p.type().id.equals("salt_wagon") || p.type().id.equals("winch"))) {
+				c.unhang(BlockPos.of(p.cell()), prop -> prop == p);
+			}
+		}
+
+		for (int x = 656; x <= 663; x++) {
+			for (int z = 319; z <= 323; z++) {
+				for (int y = Descent.FOOT; y <= Descent.FOOT + 3; y++) {
+					if (c.get(x, y, z).is(Blocks.BARRIER)) {
+						c.air(x, y, z);
+					}
+				}
+			}
+		}
+
+		// (At the sides: the way through is open.)
+		c.prop("salt_heap", 659.2, Descent.FOOT, 319.9, 30, 0);
+		c.prop("scrap_heap", 654.6, Descent.FOOT, 319.8, 70, 3);
 	}
 
 	static void build(Canvas c) {

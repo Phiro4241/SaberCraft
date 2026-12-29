@@ -82,12 +82,20 @@ final class OldQuayModels {
 		}
 	}
 
+	/** The post on that side is thinner than the wall on the other: straps of iron reach over to it. */
+	private static void hinges(Kit k) {
+		for (int i = 0; i < 2; i++) {
+			k.mat(CommonTiles.IRON).box(2.44, 0.56 + i * 1.7, -0.045, 2.78, 0.69 + i * 1.7, 0.045);
+		}
+	}
+
 	/** The gate shut: two leaves, chains through the bars, a padlock, a plate with the harbour's sign; faded flowers, ribbons. */
 	private static void gate(Kit k) {
 		leaf(k.at(-2.47, 0, 0));
 		k.end();
 		leaf(k.at(2.47, 0, 0, 180));
 		k.end();
+		hinges(k);
 		// Chains crosswise, and one round the middle posts.
 		chained(k, -1.55, 1.72, 0.075, 1.3, 1.45, 0.075, 0.24, 0.13);
 		chained(k, -0.95, 1.22, 0.085, 1.5, 1.72, 0.085, 0.16, 0.13);
@@ -151,8 +159,9 @@ final class OldQuayModels {
 	private static void gateOpen(Kit k) {
 		leaf(k.at(-2.47, 0, 0, 84));
 		k.end();
-		leaf(k.at(2.5, 0, 0, 180 - 78));
+		leaf(k.at(2.47, 0, 0, 180 - 78));
 		k.end();
+		hinges(k);
 		HarbourModels.links(k, -0.6, 0, 0.2, 0.5, 0.035, 0.45, 0.3, 14);
 		k.mat(OldquayTiles.FLOWERS_OLD).both(true).onTop(-1.6, 0.1, -0.6, 0.7, 0.03, 0, 0, 1, 1).both(false);
 	}

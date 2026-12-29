@@ -1,10 +1,13 @@
 package com.phiro.sabercraft.planet;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -452,16 +455,53 @@ public final class Canvas {
 	 * drawn from there: without one nobody would see it, though one would still bump into it.)
 	 */
 	void finish() {
+		this.settle();
 		this.hang();
 
 		for (Map.Entry<String, OsmaraMap.Built> entry : this.base.overlays.entrySet()) {
 			this.own = entry.getValue();
 			this.overlay = entry.getKey();
+			this.settle();
 			this.hang();
 		}
 
 		this.own = this.base;
 		this.overlay = null;
+	}
+
+	/** Thin salt or silt whose ground was dug away, or built over with a half step, does not stay in the air. */
+	private void settle() {
+		List<BlockPos> loose = new ArrayList<>();
+		Map<BlockState, Boolean> bears = new HashMap<>();
+
+		for (long chunk : this.own.chunks()) {
+			this.own.cells((int) (chunk >> 32), (int) chunk, (x, y, z, state) -> {
+				if (state.is(Blocks.SNOW)) {
+					if (!this.bears(bears, this.get(x, y - 1, z), x, y - 1, z)) {
+						loose.add(new BlockPos(x, y, z));
+					}
+				} else if (!this.bears(bears, state, x, y, z) && this.own.read(x, y + 1, z) == null && this.get(x, y + 1, z).is(Blocks.SNOW)) {
+					loose.add(new BlockPos(x, y + 1, z));
+				}
+			});
+		}
+
+		loose.forEach(cell -> this.air(cell.getX(), cell.getY(), cell.getZ()));
+	}
+
+	/** Whether something thin can lie on what is in a cell. */
+	private boolean bears(Map<BlockState, Boolean> known, BlockState state, int x, int y, int z) {
+		if (state.is(Blocks.BARRIER) || OsmaraBlocks.anchor(state)) {
+			if (!this.shaped(x, y, z)) {
+				return state.is(Blocks.BARRIER);
+			}
+
+			List<AABB> boxes = this.own.boxes.get(BlockPos.asLong(x, y, z));
+			boxes = boxes == null ? this.base.boxes.get(BlockPos.asLong(x, y, z)) : boxes;
+			return boxes != null && boxes.stream().anyMatch(box -> box.maxY > 0.9);
+		}
+
+		return known.computeIfAbsent(state, s -> s.getFluidState().isEmpty() && s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).max(Direction.Axis.Y) > 0.99);
 	}
 
 	private void hang() {

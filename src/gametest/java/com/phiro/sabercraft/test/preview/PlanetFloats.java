@@ -1771,6 +1771,32 @@ public final class PlanetFloats {
 
 	// --- Blocks ------------------------------------------------------------------------------------------------------
 
+	/** What needs a floor: thin layers, carpets, plants. */
+	private static boolean lies(net.minecraft.world.level.block.Block block) {
+		return block == Blocks.SNOW || block instanceof net.minecraft.world.level.block.CarpetBlock || block instanceof net.minecraft.world.level.block.VegetationBlock
+				|| block instanceof net.minecraft.world.level.block.BasePressurePlateBlock || block instanceof net.minecraft.world.level.block.BaseRailBlock;
+	}
+
+	/** Thin salt or silt (or a carpet, or a plant) with nothing under it, in one column of a chunk. */
+	private static void layers(OsmaraMap map, List<BlockState> states, short[] cells, int column, int x, int z, Map<String, List<String>> told) {
+		for (int y = 1; y < Osmara.HEIGHT; y++) {
+			if (!lies(states.get(cells[column + y]).getBlock())) {
+				continue;
+			}
+
+			BlockState under = states.get(cells[column + y - 1]);
+
+			boolean thing = under.isAir() && map.at(x, y - 1, z).is(Blocks.BARRIER);
+			VoxelShape shape = thing ? map.shape(x, y - 1, z) : under.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+
+			if (shape != null && shape.max(net.minecraft.core.Direction.Axis.Y) < (thing ? 0.9 : 0.99)) {
+				String name = states.get(cells[column + y]).getBlock().getDescriptionId().replace("block.minecraft.", "");
+				tell(told, "LAYERS " + name + " on " + (thing ? "a thing" : under.isAir() ? "nothing" : under.getBlock().getDescriptionId()), x, z,
+						String.format(Locale.ROOT, "%d %d %d (world %d %d %d)", x, y, z, x + 8192, y, z + 8192));
+			}
+		}
+	}
+
 	/**
 	 * Groups of blocks that hang together with nothing that reaches the ground. What lies whole and without a gap on the bottom of the
 	 * map is the ground; only what is above it is gone through.
@@ -1804,6 +1830,7 @@ public final class PlanetFloats {
 					int z = (cz << 4 | i & 15) - z0;
 
 					if (x >= 0 && z >= 0 && x < w && z < d) {
+						layers(map, states, cells, i * h, x + x0, z + z0, told);
 						int from = 0;
 						int to = h;
 
