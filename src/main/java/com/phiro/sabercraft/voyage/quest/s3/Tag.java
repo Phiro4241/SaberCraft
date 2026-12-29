@@ -214,7 +214,8 @@ final class Tag {
 		double x = Math.clamp(next.x, WEST, EAST);
 		double z = Math.clamp(next.z, NORTH, SOUTH);
 
-		if (!free(s, x, z)) {
+		// (Whoever is in something already comes out of it as they like.)
+		if (!free(s, x, z) && free(s, kid.x, kid.z)) {
 			x = free(s, x, kid.z) ? x : kid.x;
 			z = x == kid.x && free(s, x, z) ? z : kid.z;
 		}
@@ -236,7 +237,7 @@ final class Tag {
 
 	/** Whether a child can stand there: on the floor, with nothing in the way. */
 	private static boolean free(VoyageSession s, double x, double z) {
-		return !Double.isNaN(s.ways(s.place()).ground(x, Memory.F, z, 0.3));
+		return !Double.isNaN(s.ways(s.place()).ground(x, Memory.F, z, 0.3)) && !s.ways(s.place()).touches(x, Memory.F, z);
 	}
 
 	/** How far it is from there to the nearest of the others. */

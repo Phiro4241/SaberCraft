@@ -9,12 +9,14 @@ import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Ways;
 
@@ -25,6 +27,9 @@ import com.phiro.sabercraft.voyage.Ways;
 final class PlanetThin {
 	private static final double STEP = 0.62;
 	private static final double HALF = 0.28;
+	/** What stands about and is higher than this over the ground is gone round, not stepped over. */
+	private static final double LOW = 0.32;
+	private static final double LEGS = 0.2;
 
 	private record Edge(int x, int z, int dx, int dz, double y) {
 		private double middleX() {
@@ -42,8 +47,10 @@ final class PlanetThin {
 	private final Method floors;
 	private final Method solid;
 	private final Method barred;
+	private final Method stubbed;
 	/** How many such steps there are; {@code found} has those that {@link Ways} does not know of. */
 	private int known;
+	private int low;
 
 	private PlanetThin() throws ReflectiveOperationException {
 		this.floors = Ways.class.getDeclaredMethod("floors", int.class, int.class);
@@ -52,6 +59,8 @@ final class PlanetThin {
 		this.solid.setAccessible(true);
 		this.barred = Ways.class.getDeclaredMethod("barred", int.class, int.class, int.class, int.class, double.class);
 		this.barred.setAccessible(true);
+		this.stubbed = Ways.class.getDeclaredMethod("stubbed", int.class, int.class, int.class, int.class, double.class);
+		this.stubbed.setAccessible(true);
 	}
 
 	static int run() {
@@ -62,6 +71,7 @@ final class PlanetThin {
 		}
 	}
 
+	@SuppressWarnings("unchecked")
 	private int look() throws ReflectiveOperationException {
 		this.map.buildAll();
 		List<Edge> found = new ArrayList<>();
@@ -99,7 +109,13 @@ final class PlanetThin {
 			System.out.printf("THIN %5.1f %5.1f %5.1f  %2d  %s%n", first.middleX(), first.y, first.middleZ(), size, this.named(first));
 		}
 
-		System.out.println(through + " steps looked at, " + this.known + " with something thin in between, " + found.size() + " of which a walker would not notice, at " + places + " places");
+		for (String name : new String[] {"rails", "stubs"}) {
+			java.lang.reflect.Field field = Ways.class.getDeclaredField(name);
+			field.setAccessible(true);
+			System.out.println(name + ": " + ((it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<List<AABB>>) field.get(this.ways)).values().stream().mapToInt(List::size).sum() + " boxes");
+		}
+
+		System.out.println(through + " steps looked at, " + this.known + " with something thin in between (" + this.low + " of them low), " + found.size() + " of which a walker would not notice, at " + places + " places");
 		return places == 0 ? 0 : 1;
 	}
 
@@ -128,12 +144,18 @@ final class PlanetThin {
 							looked++;
 							double y = Math.max(a, b);
 
-							if (this.blocked(new AABB(x + 0.5 - HALF, y + STEP, z + 0.5 - HALF, x + dx + 0.5 + HALF, Math.min(a, b) + 1.7, z + dz + 0.5 + HALF))) {
-								if ((boolean) this.barred.invoke(this.ways, x, z, x + dx, z + dz, y)) {
-									this.known++;
-								} else {
-									found.add(new Edge(x, z, dx, dz, y));
-								}
+							boolean high = this.blocked(new AABB(x + 0.5 - HALF, y + STEP, z + 0.5 - HALF, x + dx + 0.5 + HALF, Math.min(a, b) + 1.7, z + dz + 0.5 + HALF), false);
+							boolean low = !high && this.blocked(new AABB(x + 0.5 - LEGS, y + LOW, z + 0.5 - LEGS, x + dx + 0.5 + LEGS, y + STEP, z + dz + 0.5 + LEGS), true);
+
+							if (!high && !low) {
+								continue;
+							}
+
+							if ((boolean) (high ? this.barred : this.stubbed).invoke(this.ways, x, z, x + dx, z + dz, y)) {
+								this.known++;
+								this.low += low ? 1 : 0;
+							} else {
+								found.add(new Edge(x, z, dx, dz, y));
 							}
 						}
 					}
@@ -144,11 +166,16 @@ final class PlanetThin {
 		return looked;
 	}
 
-	private boolean blocked(AABB body) throws ReflectiveOperationException {
+	/** {@code things}: only what stands about, no steps and slabs. */
+	private boolean blocked(AABB body, boolean things) throws ReflectiveOperationException {
 		for (BlockPos cell : BlockPos.betweenClosed(Mth.floor(body.minX), Mth.floor(body.minY) - 1, Mth.floor(body.minZ), Mth.floor(body.maxX), Mth.floor(body.maxY), Mth.floor(body.maxZ))) {
 			BlockState state = this.map.at(cell.getX(), cell.getY(), cell.getZ());
 
 			if (state == null || state.isAir() || Ways.door(state) || state.getBlock() instanceof LadderBlock || !state.getFluidState().isEmpty()) {
+				continue;
+			}
+
+			if (things && !OsmaraBlocks.anchor(state) && !state.is(Blocks.BARRIER)) {
 				continue;
 			}
 

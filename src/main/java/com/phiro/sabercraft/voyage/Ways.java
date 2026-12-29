@@ -52,12 +52,15 @@ public final class Ways {
 	private static final double HEAD = 1.75;
 	/** Half as wide as a body, and so high up things reach into it. */
 	private static final double BODY = 0.29;
+	private static final double LEGS = 0.2;
 	private static final double TALL = 1.7;
 	/** So high over the ground a thing that stands on it has a top one does not walk over; what is lower is a mat or a step, what is higher a roof. */
 	private static final double LOW = 0.32;
 	private static final double HIGH = 1.4;
 	/** What it costs to go over such a thing all the same, where there is no other way (in blocks of a detour). */
 	private static final double OVER = 20.0;
+	/** And to go with one's legs through the edge of something low. */
+	private static final double ROUND = 3.0;
 	private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
 	/** (Null: read from the map.) */
@@ -75,6 +78,8 @@ public final class Ways {
 	private final LongOpenHashSet tops = new LongOpenHashSet();
 	/** What leaves the middle of a column free and stands in the way all the same: a rail on the line between two cells, a post at a corner. */
 	private final Long2ObjectOpenHashMap<List<AABB>> rails = new Long2ObjectOpenHashMap<>();
+	/** The same of what stands about, however low: one could stride over it, and goes round it where that is no trouble (a bench, a crate). */
+	private final Long2ObjectOpenHashMap<List<AABB>> stubs = new Long2ObjectOpenHashMap<>();
 
 	/** What stands about and is no block (a parked speeder, a ship): its boxes by column, wider by half a body. */
 	private final Long2ObjectOpenHashMap<List<AABB>> things = new Long2ObjectOpenHashMap<>();
@@ -105,6 +110,7 @@ public final class Ways {
 		this.ladders.clear();
 		this.tops.clear();
 		this.rails.clear();
+		this.stubs.clear();
 	}
 
 	/** Looks now and then what stands about: {@code key} changes when it does. */
@@ -157,7 +163,7 @@ public final class Ways {
 
 		if (x == nx || z == nz) {
 			AABB body = new AABB(Math.min(x, nx) + 0.5 - BODY, y + STEP, Math.min(z, nz) + 0.5 - BODY, Math.max(x, nx) + 0.5 + BODY, y + TALL, Math.max(z, nz) + 0.5 + BODY);
-			return this.rail(x, z, body) || this.rail(nx, nz, body);
+			return touches(this.rails, x, z, body) || touches(this.rails, nx, nz, body);
 		}
 
 		for (int i = 1; i <= 3; i++) {
@@ -175,11 +181,38 @@ public final class Ways {
 			return false;
 		}
 
-		AABB body = new AABB(x - BODY, y + STEP, z - BODY, x + BODY, y + TALL, z + BODY);
+		return touches(this.rails, new AABB(x - BODY, y + STEP, z - BODY, x + BODY, y + TALL, z + BODY));
+	}
 
-		for (int cx = Mth.floor(body.minX); cx <= Mth.floor(body.maxX); cx++) {
-			for (int cz = Mth.floor(body.minZ); cz <= Mth.floor(body.maxZ); cz++) {
-				if (this.rail(cx, cz, body)) {
+	/** Whether the legs of whoever stands there are in something low. */
+	private boolean stubbed(double x, double y, double z) {
+		return !this.stubs.isEmpty() && touches(this.stubs, new AABB(x - LEGS, y + LOW, z - LEGS, x + LEGS, y + STEP, z + LEGS));
+	}
+
+	/** The same on the way from one cell to the next. */
+	private boolean stubbed(int x, int z, int nx, int nz, double y) {
+		for (int i = 0; i <= 4 && !this.stubs.isEmpty(); i++) {
+			if (this.stubbed(x + 0.5 + (nx - x) * i * 0.25, y, z + 0.5 + (nz - z) * i * 0.25)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** Whether somebody there would stand in something that stands about: a rail, a post, a bench, a crate. */
+	public boolean touches(double x, double y, double z) {
+		this.floors(Mth.floor(x - BODY), Mth.floor(z - BODY));
+		this.floors(Mth.floor(x + BODY), Mth.floor(z - BODY));
+		this.floors(Mth.floor(x - BODY), Mth.floor(z + BODY));
+		this.floors(Mth.floor(x + BODY), Mth.floor(z + BODY));
+		return this.barred(x, y, z) || this.stubbed(x, y, z);
+	}
+
+	private static boolean touches(Long2ObjectOpenHashMap<List<AABB>> things, AABB body) {
+		for (int x = Mth.floor(body.minX); x <= Mth.floor(body.maxX); x++) {
+			for (int z = Mth.floor(body.minZ); z <= Mth.floor(body.maxZ); z++) {
+				if (touches(things, x, z, body)) {
 					return true;
 				}
 			}
@@ -188,8 +221,8 @@ public final class Ways {
 		return false;
 	}
 
-	private boolean rail(int x, int z, AABB body) {
-		List<AABB> all = this.rails.get(column(x, z));
+	private static boolean touches(Long2ObjectOpenHashMap<List<AABB>> things, int x, int z, AABB body) {
+		List<AABB> all = things.get(column(x, z));
 
 		if (all != null) {
 			for (AABB box : all) {
@@ -351,21 +384,21 @@ public final class Ways {
 			double high = up == Double.NEGATIVE_INFINITY ? Double.NaN : y + up;
 			double low = y + shape.min(Direction.Axis.Y);
 
+			boolean prop = OsmaraBlocks.anchor(state) || state.is(Blocks.BARRIER);
+
 			// (What stands higher at the side than in the middle.)
 			if (y + shape.max(Direction.Axis.Y) > (Double.isNaN(high) ? y : high + 0.3)) {
-				List<AABB> rails = this.rails.computeIfAbsent(column(x, z), k -> new ArrayList<>());
+				this.beside(this.rails, x, y, z, shape);
+			}
 
-				for (AABB box : shape.toAabbs()) {
-					rails.add(box.move(x, y - this.origin.getY(), z));
-				}
+			if (prop) {
+				this.beside(this.stubs, x, y, z, shape);
 			}
 
 			if (Double.isNaN(high) && sliver(shape)) {
 				// (The very edge of something that stands in the next column.)
 				continue;
 			}
-
-			boolean prop = OsmaraBlocks.anchor(state) || state.is(Blocks.BARRIER);
 
 			if (!prop && !Double.isNaN(high) && !Double.isNaN(thing)) {
 				if (thing - high > LOW && thing - high < HIGH) {
@@ -385,6 +418,14 @@ public final class Ways {
 
 		Collections.reverse(found);
 		return found.stream().mapToDouble(Double::doubleValue).toArray();
+	}
+
+	private void beside(Long2ObjectOpenHashMap<List<AABB>> things, int x, int y, int z, VoxelShape shape) {
+		List<AABB> all = things.computeIfAbsent(column(x, z), k -> new ArrayList<>());
+
+		for (AABB box : shape.toAabbs()) {
+			all.add(box.move(x, y - this.origin.getY(), z));
+		}
 	}
 
 	/** Whether all of it is so close to the edges that a body in the middle of the column does not touch it. */
@@ -529,6 +570,31 @@ public final class Ways {
 		}
 
 		return Math.abs(y - to.y) < 0.8;
+	}
+
+	/** The same, with nothing low in the way of the legs, either. */
+	private boolean smooth(Vec3 from, Vec3 to) {
+		if (!this.straight(from, to)) {
+			return false;
+		}
+
+		double length = Math.hypot(to.x - from.x, to.z - from.z);
+		int steps = this.stubs.isEmpty() ? 0 : Math.max(1, (int) Math.ceil(length * 3.0));
+		double y = from.y;
+
+		// (Where one starts and where one ends one stands as one was put.)
+		for (int i = 1; i < steps; i++) {
+			double x = from.x + (to.x - from.x) * i / steps;
+			double z = from.z + (to.z - from.z) * i / steps;
+			double next = this.ground(x, y, z, STEP);
+			y = Double.isNaN(next) ? y : next;
+
+			if (this.stubbed(x, y, z)) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -683,7 +749,7 @@ public final class Ways {
 		Vec3 to = end;
 		boolean one = ends.isEmpty();
 
-		if (one && from.distanceToSqr(end) < 3600.0 && this.straight(from, end)) {
+		if (one && from.distanceToSqr(end) < 3600.0 && this.smooth(from, end)) {
 			return this.follow(from, end);
 		}
 
@@ -783,6 +849,8 @@ public final class Ways {
 					// (Not through a rail, unless there is no way round it.)
 					if (this.barred(x, z, nx, nz, Math.max(y, floor))) {
 						step += OVER;
+					} else if (this.stubbed(x, z, nx, nz, Math.max(y, floor))) {
+						step += ROUND;
 					}
 
 					// Not along walls and edges when there is room.
@@ -849,7 +917,7 @@ public final class Ways {
 			int next = at + 1;
 
 			for (int far = Math.min(points.size() - 1, at + 14); far > at + 1; far--) {
-				if (this.straight(points.get(at), points.get(far))) {
+				if (this.smooth(points.get(at), points.get(far))) {
 					next = far;
 					break;
 				}
