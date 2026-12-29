@@ -148,6 +148,8 @@ public final class Films7 {
 		return Film.of("m7.off").stand(s -> Where.of("cove.pad.out")).music("music.voyage_dawn")
 				// The rock face, a curtain of old sails, and then somebody comes through it.
 				.shot(58, Point.at(94.5, 71.0, 519.0), Point.at(87.5, 79.0, 490.0), Point.at(93.0, 69.5, 517.0), Point.at(89.0, 86.0, 498.0)).fov(0.9, 1.05).ease(Film.Ease.IN).fadeIn(4).white().free().without()
+				// (It does not stand on its place in the cave any more.)
+				.at(0, s -> s.dismiss(SHIP))
 				.at(6, s -> craft(s, SHIP, "petrel:0", Where.PLANET, Track.flight(87.5, 79.0, 456.0).to(26, 87.5, 78.6, 486.0).to(18, 88.6, 80.0, 511.0).to(26, 104.0, 90.0, 562.0).to(24, 142.0, 98.0, 606.0)))
 				.show(24, s -> {
 					s.sound("voyage.engine_pass", new Vec3(88.0, 78.0, 500.0), 3.0F, 1.0F);
