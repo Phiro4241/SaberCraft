@@ -1,5 +1,7 @@
 # Over an edge, things to strike to pieces, bacta, rest, what a place does to a great opponent, a crab turned over.
 enter - skill.push,skill.pull
+# (At night, so that nobody of the town stands where the pit is dug.)
+hour 2
 at 280.5 86 262.5 0 5
 wait 20
 draw

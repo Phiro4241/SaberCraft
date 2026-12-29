@@ -300,12 +300,14 @@ public class OldTooth extends Boss {
 		double floor = s.ways(a.place).floor(a.x, a.y, a.z, 3.0);
 		double ground = Double.isNaN(floor) ? this.to.y : floor;
 		this.body.rest();
-		this.body.ground = a.y - ground < 0.5;
+		double left = a.y - ground;
+		this.body.ground = left < 0.15;
 
 		if (this.body.ground) {
 			a.y = ground;
 		} else {
-			this.body.vy = -0.3;
+			// (The end of the leap goes on down as fast as it came.)
+			this.body.vy = left < 0.8 ? -0.5 : -0.3;
 		}
 	}
 
