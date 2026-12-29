@@ -53,7 +53,10 @@ route town.slip.foot 60; route 340.5 66.5 287.8 60
 until at:m1.lift 30
 fight 200 tmp.there
 wait 40; shot way_lift
-route 338.4 67 286.6 40; walk 338.4 67 288.0 8; walk 335.0 67.36 288.0 8
+route 338.4 67 286.6 40; walk 338.4 67 288.0 8; walk 335.0 67.36 288.0 8; wait 80
+# (Whoever is caught on the last few steps has to hold out once more.)
+if at:m1.lift | fight 200 tmp.there; wait 10; route 338.4 67 286.6 40; walk 338.4 67 288.0 8; walk 335.0 67.36 288.0 8; wait 80
+if at:m1.lift | fight 200 tmp.there; wait 10; route 338.4 67 286.6 40; walk 338.4 67 288.0 8; walk 335.0 67.36 288.0 8; wait 80
 until at:m1.up 30
 until at:m1.home 60
 wait 10; skip; wait 10
