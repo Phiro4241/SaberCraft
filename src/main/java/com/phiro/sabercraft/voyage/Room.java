@@ -39,7 +39,7 @@ import com.phiro.sabercraft.voyage.vehicle.Craft;
 public final class Room {
 	/** So far two bodies may reach into each other's room before it counts. */
 	private static final double LEAST = 0.09;
-	/** What is looked after: those so near to the player. */
+	/** What is looked after: those so near to the player, or to the camera of a film. */
 	private static final double NEAR = 64.0;
 	/** Farther than one goes in a tick. */
 	private static final double JUMP = 0.8;
@@ -173,7 +173,7 @@ public final class Room {
 			boolean walks = a.walking() || a.quest.isEmpty() && a.between;
 			now.put(a.id, new Was(a.place, a.pos(), a.yaw, a.hidden, a.pose, walks));
 
-			if (!body(a) || !s.on(a.place) || a.distance(s.pos()) > NEAR) {
+			if (!body(a) || !s.on(a.place) || s.seenFrom(a) > NEAR) {
 				continue;
 			}
 

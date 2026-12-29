@@ -26,6 +26,21 @@ final class FilmRun {
 	private boolean placed;
 	private @Nullable Vec3 stand;
 	boolean skipping;
+	private int lookedAt = -1;
+	private @Nullable Vec3 camera;
+	private final Point.Stage stage = new Point.Stage() {
+		@Override
+		public Vec3 feet(String key) {
+			Actor actor = key.isEmpty() ? null : FilmRun.this.session.actor(key);
+			return actor == null ? FilmRun.this.session.pos() : actor.pos();
+		}
+
+		@Override
+		public float yaw(String key) {
+			Actor actor = key.isEmpty() ? null : FilmRun.this.session.actor(key);
+			return actor == null ? FilmRun.this.session.player().getYRot() : actor.yaw;
+		}
+	};
 
 	FilmRun(VoyageSession session, Film film, String quest, @Nullable Runnable then) {
 		this.session = session;
@@ -37,6 +52,27 @@ final class FilmRun {
 	/** How far it is (ticks; below 0: it has not begun yet). */
 	int age() {
 		return this.age;
+	}
+
+	/** Where the camera is now (null before the first picture, and where it is the player's own eyes). */
+	@Nullable Vec3 camera() {
+		if (this.age < 0) {
+			return null;
+		}
+
+		if (this.lookedAt != this.age) {
+			this.lookedAt = this.age;
+			this.camera = null;
+
+			for (Film.Shot shot : this.film.shots()) {
+				if (this.age >= shot.from && this.age < shot.to && !shot.eyes && !shot.black) {
+					double t = (this.age - shot.from) / (double) (shot.to - shot.from);
+					this.camera = shot.camera.in(this.stage).lerp(shot.cameraEnd.in(this.stage), t);
+				}
+			}
+		}
+
+		return this.camera;
 	}
 
 	void begin() {

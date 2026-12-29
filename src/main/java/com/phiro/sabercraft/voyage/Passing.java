@@ -14,7 +14,8 @@ public final class Passing {
 	/** So far from somebody's middle one goes past them, and past somebody who comes towards one. */
 	private static final double WIDE = 0.85;
 	private static final double MEETS = 0.7;
-	private static final double NEAR = 48.0;
+	/** So far off nobody sees it. */
+	private static final double NEAR = 64.0;
 	/** Where somebody else has one's place, one stops so far before it. */
 	private static final double BEFORE = 0.95;
 	/** From so far off one sees that it is taken, and looks for another beside it. */
@@ -35,7 +36,7 @@ public final class Passing {
 	static void walked(VoyageSession s, Actor a, Vec3 from, float yaw) {
 		Vec3 end = a.goal();
 
-		if (end == null || !person(a) || a.distance(s.pos()) > NEAR) {
+		if (end == null || !person(a) || s.seenFrom(a) > NEAR) {
 			return;
 		}
 

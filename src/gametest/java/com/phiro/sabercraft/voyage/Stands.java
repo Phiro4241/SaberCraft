@@ -36,7 +36,7 @@ public final class Stands {
 		List<Actor> people = new ArrayList<>();
 
 		for (Actor actor : s.actors()) {
-			if (someone(actor) && s.on(actor.place) && (moving || rests(actor)) && actor.distance(s.pos()) < radius) {
+			if (someone(actor) && s.on(actor.place) && (moving || rests(actor)) && s.seenFrom(actor) < radius) {
 				people.add(actor);
 			}
 		}

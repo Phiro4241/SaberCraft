@@ -160,6 +160,13 @@ public final class VoyageSession {
 		return this.local(this.player().position());
 	}
 
+	/** How far somebody is from where one sees them: from the player, or in a film from its camera, if that is nearer. */
+	double seenFrom(Actor a) {
+		Vec3 camera = this.film == null ? null : this.film.camera();
+		double far = a.distance(this.pos());
+		return camera == null ? far : Math.min(far, a.distance(camera));
+	}
+
 	public Vec3 eye() {
 		return this.local(this.player().getEyePosition());
 	}

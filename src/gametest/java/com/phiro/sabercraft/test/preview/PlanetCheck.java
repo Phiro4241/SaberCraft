@@ -186,6 +186,35 @@ final class PlanetCheck {
 		return faults == 0 ? 0 : 1;
 	}
 
+	/** Named places a little above what is under them: whoever is put there hangs in the air until their first step. */
+	static void hanging() {
+		OsmaraMap map = OsmaraMap.get();
+		map.buildAll();
+
+		for (OsmaraMap.Mark mark : map.marks()) {
+			int x = (int) Math.floor(mark.at().x);
+			int z = (int) Math.floor(mark.at().z);
+			double floor = Double.NEGATIVE_INFINITY;
+
+			for (int y = (int) Math.floor(mark.at().y + 0.01); y > mark.at().y - 3.0; y--) {
+				net.minecraft.world.phys.shapes.VoxelShape shape = map.shape(x, y, z);
+				shape = shape == null ? map.at(x, y, z).getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO) : shape;
+
+				for (net.minecraft.world.phys.AABB box : shape.toAabbs()) {
+					if (y + box.maxY <= mark.at().y + 0.3 && mark.at().x - x > box.minX - 0.25 && mark.at().x - x < box.maxX + 0.25 && mark.at().z - z > box.minZ - 0.25 && mark.at().z - z < box.maxZ + 0.25) {
+						floor = Math.max(floor, y + box.maxY);
+					}
+				}
+			}
+
+			double above = mark.at().y - floor;
+
+			if (above > 0.15 && above < 1.05) {
+				System.out.println(String.format(java.util.Locale.ROOT, "HANGS %.2f %s %.2f %.2f %.2f", above, mark.name(), mark.at().x, mark.at().y, mark.at().z));
+			}
+		}
+	}
+
 	/** Whether one can stand at places (lines of {@code x y z what}): prints those in a block or without a floor, with the height that would be right. */
 	static int feet(java.nio.file.Path file) {
 		OsmaraMap map = OsmaraMap.get();

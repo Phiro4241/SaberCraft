@@ -297,6 +297,7 @@ public final class PlanetPreview {
 				case "--brows" -> code = PlanetBrows.run();
 				case "--thin" -> code = PlanetThin.run();
 				case "--lost" -> PlanetCheck.lost();
+				case "--hanging" -> PlanetCheck.hanging();
 				case "--stairs" -> {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;
