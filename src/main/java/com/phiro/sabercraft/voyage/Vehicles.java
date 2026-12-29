@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -183,7 +184,7 @@ public final class Vehicles implements Feature {
 		ServerLevel level = s.level();
 		Vec3 here = s.world(s.pos());
 
-		if (room != null && room.indoors() || !level.canSeeSky(net.minecraft.core.BlockPos.containing(here.add(0.0, 1.5, 0.0)))) {
+		if (room != null && room.indoors() || !open(s, level, here)) {
 			s.hint("hint.speeder.inside");
 			return false;
 		}
@@ -223,6 +224,24 @@ public final class Vehicles implements Feature {
 
 		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);
 		return true;
+	}
+
+	/** Whether somebody there is out of doors: the sky above them, or a few steps on (under a sail, a rope with laundry, a tree). */
+	private static boolean open(VoyageSession s, ServerLevel level, Vec3 here) {
+		Vec3 head = here.add(0.0, 1.5, 0.0);
+		int sky = level.canSeeSky(BlockPos.containing(head)) ? 2 : 0;
+
+		for (int i = 0; i < 16 && sky < 2; i++) {
+			double a = Math.toRadians(i * 45.0);
+			double far = i < 8 ? 2.5 : 4.5;
+			Vec3 there = head.add(Math.sin(a) * far, 0.0, Math.cos(a) * far);
+
+			if (level.canSeeSky(BlockPos.containing(there)) && Sight.clear(s, s.local(head), s.local(there))) {
+				sky++;
+			}
+		}
+
+		return sky >= 2;
 	}
 
 	/** How high it has to go from where it stands to the player, or 0: something is in between, and nobody sees it there. */

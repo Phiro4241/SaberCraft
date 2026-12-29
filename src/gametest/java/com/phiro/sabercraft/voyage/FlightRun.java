@@ -14,6 +14,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import com.phiro.sabercraft.voyage.folk.Sight;
 
 import com.phiro.sabercraft.planet.OsmaraMap;
 
@@ -68,6 +69,13 @@ public final class FlightRun {
 		shot = "";
 	}
 
+	/** Whether the player looks that way, with nothing in between. */
+	private static boolean watched(VoyageSession s, Vec3 at) {
+		Vec3 eye = s.eye();
+		Vec3 to = at.add(0.0, 0.8, 0.0).subtract(eye);
+		return to.length() < 6.0 || to.normalize().dot(s.player().getLookAngle()) > 0.35 && (Sight.clear(s, eye, at.add(0.0, 0.8, 0.0)) || Sight.clear(s, eye, at.add(0.0, 1.8, 0.0)));
+	}
+
 	/** All craft now against a tick ago. */
 	private static void look(VoyageSession s, String where, @Nullable Film film, int age, Map<String, String> found) {
 		boolean cut = !where.equals(shot);
@@ -120,8 +128,8 @@ public final class FlightRun {
 				continue;
 			}
 
-			if (was.move == null || speed > AWAY && was.track != actor.track()) {
-				// (Or taken from far away for something new.)
+			if (was.move == null || was.track != actor.track() && (speed > AWAY || film == null && speed > CUT && !watched(s, was.at) && !watched(s, at))) {
+				// (Or taken from far away for something new, or from where nobody sees it to where nobody sees it.)
 				WERE.put(actor.key, new Was(actor.place, at, null, actor.yaw, actor.pitch, actor.roll, actor.track()));
 				continue;
 			}
