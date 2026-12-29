@@ -47,7 +47,7 @@ draw; bot 60 at:m4.stroud2; die; wait 20
 # (Whoever loses meets him again, a little more tired each time.)
 bot 240 at:m4.stroud2; tally; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; wait 60; bot 240 at:m4.stroud2; tally
 until at:m4.stroud2 5
-bot 300 at:m4.after; tally; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; tally
+bot 300 at:m4.after; tally; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; wait 60; bot 300 at:m4.after; tally
 until at:m4.after 20
 quit; wait 40; again; expect at:m4.after
 wait 20; by stroud 2.4 0; talk stroud; shot m4_after; through 3
