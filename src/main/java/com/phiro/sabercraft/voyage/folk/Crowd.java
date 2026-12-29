@@ -28,6 +28,8 @@ public final class Crowd {
 	private static final int DROIDS = 5;
 	/** So many people near the player at most, with and without a name (animals have their own measure; whoever walks by with a name comes on top: 40 in all). */
 	static final int MOST = 37;
+	/** So many run to the same door before the next ones look for another. */
+	private static final int ROOM = 3;
 	/** That near. */
 	private static final double NEAR = 52.0;
 	private static final String KEY = "folk.";
@@ -422,13 +424,15 @@ public final class Crowd {
 		return all;
 	}
 
-	/** The nearest room to run or go to, null: none within that. */
+	/** The nearest room to run to, null: none within that. One that others have filled already is as good as farther off. */
 	@Nullable Place nearest(Vec3 at, double within) {
 		Place best = null;
 		double least = within;
 
 		for (Place place : doors()) {
-			double d = place.at().distanceTo(at) + Math.abs(place.at().y - at.y) * 1.5;
+			long there = this.life.souls().stream().filter(soul -> soul.mood == Soul.Mood.FLEE).map(soul -> soul.walker.busy() ? soul.walker.goal() : soul.walker.at())
+					.filter(goal -> goal != null && goal.at().distanceToSqr(place.at()) < 9.0).count();
+			double d = place.at().distanceTo(at) + Math.abs(place.at().y - at.y) * 1.5 + Math.max(0, there - ROOM) * 14.0;
 
 			if (d < least) {
 				least = d;

@@ -200,6 +200,12 @@ public final class VoyagePlay {
 		this.loose = false;
 		VoyageAudit.begin();
 		VoyageJumps.begin();
+		// (The one before may have taken pictures without it.)
+		this.context.runOnClient(client -> {
+			if (client.gui.hud.isHidden()) {
+				client.gui.hud.toggle();
+			}
+		});
 		boolean soft = false;
 		boolean lost = false;
 
