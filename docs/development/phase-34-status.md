@@ -40,7 +40,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-**Results before the pull request.** Each of the 120 scripts ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. Among them:
+**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same holds for all 143. Among them:
 
 - every main mission and side story, each great decision both ways, every end, and the epilogue;
 - the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
@@ -73,9 +73,10 @@ The chapter was then played by hand for the first time, up to the end of the fou
 | Puzzles | Each says at its beginning what can be used and how the solution is recognised. Places that can be used have a hint of their own, and the hint and the click ask the same condition. |
 | Things in the air | Props look for the ground, table or wall that is really there; ropes and lamps reach what holds them. Scenery of a single scene is part of the check. |
 | Collisions | Hulls, doors, stairs and what one runs into come from the same numbers. A click changes no block of the planet. |
-| People | Nobody is put where somebody is, whoever stands in the way steps aside, and people walk round furniture, vehicles and each other (`voyage/Room`, `voyage/Ways`). Seats fit the chair they belong to. |
+| People | Nobody is put where somebody is, whoever stands in the way steps aside, and people walk round furniture, vehicles and each other (`voyage/Room`, `voyage/Passing`, `voyage/Ways`). Fighters climb ladders to the top. Seats fit the chair they belong to. |
 | Fights and films | A film begins where both stand and the fight goes on where the last picture left it. Ships fly one track, also across cuts. |
 | Race, climb, spyglass, wreck | Built anew. |
+| Calling the speeder | It comes from where it stands, if there is a free way, and can be used when it is there. |
 
 Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a script plays (somebody inside somebody, in the air, moved without a cut), and `PlanetPreview` has `--floats`, `--clash`, `--seats`, `--stairs`, `--ladders`, `--brows` (places one would have to duck) and `--reach` for the whole map. `PlanetGameTest` clicks every kind of block. The scripts `way1`, `way2` and `way3` use keys and the mouse alone, from the menu to the end of the third mission.
 

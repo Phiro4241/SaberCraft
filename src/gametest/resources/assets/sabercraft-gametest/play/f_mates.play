@@ -17,7 +17,7 @@ tell kestrel
 prop down kestrel
 wait 10
 shot f_down
-look @kestrel; hold w; wait 22; let w
+by kestrel 1.6 0; look @kestrel; wait 5
 tell kestrel
 use mate.kestrel
 wait 30
