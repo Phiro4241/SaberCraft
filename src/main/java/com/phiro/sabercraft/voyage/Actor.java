@@ -114,6 +114,8 @@ public final class Actor {
 	private int blocked;
 	/** For how many ticks it has been going round somebody, see {@link Passing}. */
 	int round;
+	/** For how many ticks it has waited for somebody to cross. */
+	int yielded;
 	private @Nullable Track track;
 	private int trackAge;
 	/** Hit just now: the reaction shown and since when. */

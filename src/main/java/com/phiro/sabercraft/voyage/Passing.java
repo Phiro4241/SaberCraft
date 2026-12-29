@@ -26,6 +26,10 @@ public final class Passing {
 	private static final int STRAIGHT = 30;
 	/** So near two whose ways cross do not come: one of them waits. */
 	private static final double CROSSES = 0.62;
+	/** Not even who may go first comes so near to somebody who does not see them. */
+	private static final double CLOSE = 0.5;
+	/** So many ticks somebody waits for others to cross at most: an old man with a stick needs them. */
+	private static final int WAITS = 40;
 	/** After so many whoever only stands about there is asked to make room, see {@link Room}. */
 	private static final int ASKS = 14;
 
@@ -110,13 +114,14 @@ public final class Passing {
 		}
 
 		for (Actor other : s.actors()) {
-			if (other == a || other.id > a.id || other.moved < 0.004F || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3 || Room.near(a, other) || hinders(a, other)) {
+			if (other == a || other.moved < 0.004F || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3 || Room.near(a, other) || hinders(a, other)) {
 				continue;
 			}
 
 			double far = Math.hypot(next.x - other.x, next.z - other.z);
 
-			if (far < CROSSES && far < Math.hypot(from.x - other.x, from.z - other.z)) {
+			// (One of the two waits, the other goes on; whoever has stopped holds nobody up.)
+			if (far < (other.id > a.id ? CLOSE : CROSSES) && far < Math.hypot(from.x - other.x, from.z - other.z)) {
 				return true;
 			}
 		}
@@ -152,10 +157,12 @@ public final class Passing {
 			return next;
 		}
 
-		if (a.round <= ASKS && yields(s, a, from, next)) {
-			a.round += 2;
+		if (a.yielded < WAITS && yields(s, a, from, next)) {
+			a.yielded++;
 			return from;
 		}
+
+		a.yielded = Math.max(0, a.yielded - 1);
 
 		for (Actor other : s.actors()) {
 			if (!hinders(a, other) || goal(other, end)) {
