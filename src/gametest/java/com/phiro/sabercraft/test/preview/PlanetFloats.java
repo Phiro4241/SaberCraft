@@ -67,6 +67,7 @@ public final class PlanetFloats {
 	/** (Keep it short: what can be held is held.) */
 	private static final List<Allowed> ALLOWED = List.of(
 			new Allowed("^FLOATS mist_gutter_\\d .* 0\\.03x0\\.04x0\\.03 ", null, "drops that fall from a gutter"),
+			new Allowed("^FLOATS quay_lamp_head_lit .*piece 2/2", null, "the fire in the lamp"),
 			new Allowed("^ENDS +span_wire ", new double[] {558, 764, 561, 768}, "a fishing line ends in the water"),
 			new Allowed("^BLOCKS alone ", new double[] {572, 597, 575, 600}, "bone inside the great skull, which is a thing"),
 			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {340, 530, 470, 610}, "the wreck: it lies aslant and its things hold on to one another; each one looked at in pictures"));
@@ -551,6 +552,8 @@ public final class PlanetFloats {
 		map.buildAll();
 		List<OsmaraMap.Prop> props = map.allProps().stream().flatMap(List::stream).toList();
 		List<String> names = new ArrayList<>(new java.util.TreeSet<>(map.overlays()));
+		// (What only ever comes on top of something else is looked at with that.)
+		TOGETHER.forEach(both -> names.remove(both.substring(both.indexOf('+') + 1)));
 		names.addAll(TOGETHER);
 		int faults = 0;
 
@@ -617,7 +620,7 @@ public final class PlanetFloats {
 				for (Map.Entry<String, List<String>> entry : told.entrySet()) {
 					List<String> lines = entry.getValue().stream().filter(line -> !old.getOrDefault(entry.getKey(), List.of()).contains(line)).sorted().toList();
 
-					if (!lines.isEmpty()) {
+					if (!lines.isEmpty() && !entry.getKey().startsWith("(right)")) {
 						file.println("== " + entry.getKey() + " (" + lines.size() + ")");
 						lines.forEach(line -> file.println("   " + line));
 						faults += entry.getKey().startsWith("BLOCKS by things") || entry.getKey().startsWith("(") ? 0 : lines.size();

@@ -151,7 +151,7 @@ final class OldQuayModels {
 	private static void gateOpen(Kit k) {
 		leaf(k.at(-2.47, 0, 0, 84));
 		k.end();
-		leaf(k.at(2.47, 0, 0, 180 - 78));
+		leaf(k.at(2.5, 0, 0, 180 - 78));
 		k.end();
 		HarbourModels.links(k, -0.6, 0, 0.2, 0.5, 0.035, 0.45, 0.3, 14);
 		k.mat(OldquayTiles.FLOWERS_OLD).both(true).onTop(-1.6, 0.1, -0.6, 0.7, 0.03, 0, 0, 1, 1).both(false);
