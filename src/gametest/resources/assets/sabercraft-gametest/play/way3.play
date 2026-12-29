@@ -10,15 +10,17 @@ until at:m3.arrive 10
 wait 10; skip
 until at:m3.search 10
 wait 30; where; shot way3_wreck
-meet tamsin; through 1 1
-expect m3.tamsin.along
+# (Who opened her door back then has her along from the start. For everybody else she turns up at the third trace, on top of the wreck.)
+if ch1.opt.prisoner | meet tamsin; through 1 1; expect m3.tamsin.along
 route 372.4 52 550.5 40; look at 371.2 53.2 556; wait 10; aims m3.ramp; click; wait 30; expect wreck.ramp
 walk 371.5 52.5 554.5; walk 371.4 54.8 560.8; walk 372.4 55.1 565.2
 walk 378 55.5 565.3; walk 382.4 55.8 565.4; look at 383.5 56.6 567.5; wait 10; aims m3.belts; click; wait 30; expect wreck.belts
 walk 384.2 55.8 563.6; walk 386 55.8 563.6; walk 386.2 55.9 565.7; climb 384 60.2 565.4 14
 walk 378 59.9 565; walk 370.6 59.5 564.7; look at 368.4 59.9 564.8; wait 10; aims m3.log; click; wait 30; expect wreck.log
 walk 378 59.9 565; walk 383.6 60.2 565.4; walk 386 56 565.8 8; wait 20
-walk 386.6 55.8 563.6; walk 390 54.5 564; route 420 53 573 40; walk 424.3 55.8 573.8; walk 427.6 57.1 574
+walk 386.6 55.8 563.6; walk 390 54.5 564; route 420 53 573 40; wait 10
+if at:m3.tamsin | heard 10; shot way3_above; through 1 3 1 1 2 1 1; until at:m3.search 10; wait 20; route 420 53 573 40
+walk 424.3 55.8 573.8; walk 427.6 57.1 574
 walk 429 57.4 574.4; look at 430.4 58 576; wait 10; aims m3.cups; click; wait 30; expect wreck.cups
 route 434.5 52 574.5 30; route wreck.scorch 40; look at 443.3 57.1 583; wait 10; aims m3.scorch; click; wait 40; expect wreck.scorch
 until at:m3.board 20
@@ -42,6 +44,7 @@ until at:m3.hale 20
 wait 40; meet hale; shot way3_hale; through 1 1 1 1 1 1 1 1 1 1 1 2 1
 until at:m3.legs 10
 heard 20; shot way3_legs; through 1 1 1
+if !ch1.opt.prisoner | heard 20; shot way3_end; through 1 1 1 1
 until done:m3 40
 until at:m4.ready 20
 wait 60; shot way3_after

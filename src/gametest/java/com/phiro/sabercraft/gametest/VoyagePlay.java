@@ -220,6 +220,12 @@ public final class VoyagePlay {
 				parts = all.split(";");
 			}
 
+			if (text.startsWith("if ") && !lost) {
+				// (if ch1.opt.prisoner | meet tamsin; through 1 1: only for a story that went that way.)
+				int bar = text.indexOf('|');
+				parts = this.test(text.substring(3, bar).strip()) ? text.substring(bar + 1).split(";") : new String[0];
+			}
+
 			for (String part : parts) {
 				String command = part.strip();
 
@@ -333,7 +339,7 @@ public final class VoyagePlay {
 			}
 			case "resume" -> {
 				// (Goes on where the script before it ended; alone it begins there.)
-				if (!this.test("at:" + first)) {
+				if (this.host.computeOnServer(server -> Voyage.session(server.getPlayerList().getPlayers().getFirst())) == null || !this.test("at:" + first)) {
 					SaberCraft.LOGGER.info("PLAY not there by itself, begins at {}", first);
 					this.enter(first, words.length > 2 ? words[2] : "");
 
