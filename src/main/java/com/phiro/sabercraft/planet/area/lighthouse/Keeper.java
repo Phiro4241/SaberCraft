@@ -453,7 +453,7 @@ final class Keeper {
 	private static void marks(Canvas c) {
 		c.mark("light.top", 459.5, GROUND, 230.5, -100);
 		c.mark("light.door", 463.5, GROUND, 226.5, -90);
-		c.mark("light.room", 469.5, ROOM, 226.5, -90);
+		c.mark("light.room", 470.5, ROOM, 227.5, -90);
 		c.mark("light.table.seat", 469.8, ROOM, 228.3, 45);
 		c.mark("light.table.seat2", 468.2, ROOM, 230.4, -135);
 		c.mark("light.table", 470.5, ROOM, 230.0, 70);
