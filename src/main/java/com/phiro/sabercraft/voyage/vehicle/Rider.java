@@ -100,17 +100,20 @@ public final class Rider {
 			this.finished = true;
 		}
 
-		if (!level.isLoaded(BlockPos.containing(this.body.pos()))) {
-			double on = Math.min(this.pace, this.limit) * 0.5;
+		Vec3 on = this.body.pos();
+
+		// (Land that is still being made counts as loaded already, but it bears nobody yet.)
+		if (level.getChunkSource().getChunkNow(Mth.floor(on.x) >> 4, Mth.floor(on.z) >> 4) == null) {
+			double far = Math.min(this.pace, this.limit) * 0.5;
 
 			// (Who has stopped stays where they are, and not on the road.)
-			if (on <= 0.0) {
+			if (far <= 0.0) {
 				this.show(s);
 				return;
 			}
 
 			// Far from everybody: it goes along its side of the line, nobody sees how.
-			this.along += on;
+			this.along += far;
 			Vec3 to = this.beside(this.along);
 			OsmaraMap map = OsmaraMap.get();
 			double y = Math.max(to.y, map.surface((int) to.x, (int) to.z) + 1.0);

@@ -6,7 +6,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -129,7 +128,8 @@ public final class Stands {
 		ServerLevel level = s.level(a.place);
 		Vec3 at = s.world(a.pos());
 
-		if (!level.isLoaded(BlockPos.containing(at))) {
+		// (Not {@code isLoaded}: that is true already while the land there is still being made.)
+		if (level.getChunkSource().getChunkNow(Mth.floor(at.x) >> 4, Mth.floor(at.z) >> 4) == null) {
 			return null;
 		}
 
