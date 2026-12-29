@@ -66,7 +66,7 @@ wait 20; meet m2.mirror; wait 20; ui solve
 until at:m2.seen 20
 wait 20; skip; wait 10; through 1 1 1 1
 until at:m2.lesson 15
-heard 15; through 1 1 1 1
+meet wenna 60; through 1 1 1 1
 until at:m2.echo 10
 wait 20; meet echo.m2.gallery; wait 300; shot way2_echo
 until at:m2.after 60

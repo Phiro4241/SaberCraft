@@ -37,7 +37,8 @@ public final class PlaceTech {
 		kit.stand("fog_mast", 461.4, 112, 233.6, 0.0F, 1);
 		kit.stand("terminal", 455.4, 112, 232.4, 180.0F, 2);
 		// What the watch sees from up here: the beam's sweep and a chart of the sea floor.
-		kit.stand("holo_stand", 472.6, 125, 229.6, 150.0F, TechProps.CHART + 8);
+		// (At the wall: the way to the stair up to the lens is one step wide.)
+		kit.stand("holo_stand", 473.5, 125, 231.4, 180.0F, TechProps.CHART + 8);
 		kit.turns(TechProps.GLOBE, TechProps.SHIP);
 		Facades houses = new Facades(kit, 459, 214, 486, 240);
 		houses.doors(112, 113, 1.0);

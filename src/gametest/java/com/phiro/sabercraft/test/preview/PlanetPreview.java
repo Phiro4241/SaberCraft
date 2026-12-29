@@ -290,6 +290,8 @@ public final class PlanetPreview {
 				case "--poses" -> com.phiro.sabercraft.client.voyage.figure.PoseCheck.run(args[++i], Float.parseFloat(args[++i]));
 				case "--planes" -> code = CraftPlanes.run(quads, args[++i], args[++i]);
 				case "--reach" -> code = PitFinder.reach(args[++i]);
+				// (Where one has to duck to get on.)
+				case "--brows" -> code = PlanetBrows.run();
 				case "--stairs" -> {
 					code = PlanetStairs.run(java.util.Arrays.copyOfRange(args, i + 1, args.length));
 					i = args.length;
