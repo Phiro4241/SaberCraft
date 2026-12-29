@@ -22,12 +22,14 @@ final class Tag {
 	private static final int[] KILOS = {27, 33, 24, 30, 22, 36, 25};
 	private static final int CATCHES = 3;
 	/** Where they may run. */
-	private static final double WEST = 334.5;
+	private static final double WEST = 336.0;
 	private static final double EAST = 355.6;
 	private static final double NORTH = 358.8;
 	private static final double SOUTH = 365.6;
 	private static final Vec3 CRATE = new Vec3(349.6, Memory.F, 364.8);
 	private static final double RISE = 0.82;
+	/** So far from one another at least. */
+	private static final double APART = 0.66;
 
 	private static final class Game {
 		Vec3 last = AT.at();
@@ -57,7 +59,13 @@ final class Tag {
 
 					for (int i = 0; i < KIDS; i++) {
 						double angle = i * 0.9 + 0.3;
-						Memory.figure(s, "s3.kid." + i, "child:" + LOOKS[i], 344.0 + Math.cos(angle) * 5.5, Math.clamp(362.2 + Math.sin(angle) * 3.2, NORTH, SOUTH), 0.0F, "child", KILOS[i]);
+						double far = 1.0;
+
+						while (far > 0.3 && !free(s, 344.0 + Math.cos(angle) * 5.5 * far, Math.clamp(362.2 + Math.sin(angle) * 3.2 * far, NORTH, SOUTH))) {
+							far -= 0.1;
+						}
+
+						Memory.figure(s, "s3.kid." + i, "child:" + LOOKS[i], 344.0 + Math.cos(angle) * 5.5 * far, Math.clamp(362.2 + Math.sin(angle) * 3.2 * far, NORTH, SOUTH), 0.0F, "child", KILOS[i]);
 					}
 
 					Memory.crate(s, "s3.box", 1, CRATE.x, CRATE.y, CRATE.z, 8.0F);
@@ -191,24 +199,59 @@ final class Tag {
 		double step = Math.min(far, speed / 20.0);
 		Vec3 next = kid.pos().add(way.x / far * step, 0.0, way.z / far * step);
 
-		// (Not through one another.)
+		// (Not through one another, and round what stands there.)
 		for (int k = 0; k < KIDS; k++) {
 			Actor other = k == i ? null : s.actor("s3.kid." + k);
 
-			if (other != null && other.pos().subtract(next).horizontalDistance() < 0.62) {
+			if (other != null && other.pos().subtract(next).horizontalDistance() < APART) {
 				Vec3 apart = next.subtract(other.pos());
-				double d = Math.max(0.05, apart.horizontalDistance());
-				next = next.add(apart.x / d * 0.05, 0.0, apart.z / d * 0.05);
+				double d = apart.horizontalDistance();
+				double by = Math.min(0.2, APART - d);
+				next = d < 0.05 ? next.add(i < k ? by : -by, 0.0, 0.0) : next.add(apart.x / d * by, 0.0, apart.z / d * by);
 			}
 		}
 
-		kid.x = Math.clamp(next.x, WEST, EAST);
-		kid.z = Math.clamp(next.z, NORTH, SOUTH);
+		double x = Math.clamp(next.x, WEST, EAST);
+		double z = Math.clamp(next.z, NORTH, SOUTH);
+
+		if (!free(s, x, z)) {
+			x = free(s, x, kid.z) ? x : kid.x;
+			z = x == kid.x && free(s, x, z) ? z : kid.z;
+		}
+
+		// (Whoever has no room left waits until there is some.)
+		double room = room(s, i, x, z);
+
+		if (room >= APART - 0.1 || room >= room(s, i, kid.x, kid.z)) {
+			kid.x = x;
+			kid.z = z;
+		}
+
 		Memory.turns(kid, afraid ? Where.look(Vec3.ZERO, way) : Where.look(kid.pos(), me), 24.0F);
 
 		if (!kid.act.isEmpty()) {
 			kid.act("");
 		}
+	}
+
+	/** Whether a child can stand there: on the floor, with nothing in the way. */
+	private static boolean free(VoyageSession s, double x, double z) {
+		return !Double.isNaN(s.ways(s.place()).ground(x, Memory.F, z, 0.3));
+	}
+
+	/** How far it is from there to the nearest of the others. */
+	private static double room(VoyageSession s, int i, double x, double z) {
+		double least = 9.0;
+
+		for (int k = 0; k < KIDS; k++) {
+			Actor other = k == i ? null : s.actor("s3.kid." + k);
+
+			if (other != null) {
+				least = Math.min(least, Math.hypot(other.x - x, other.z - z));
+			}
+		}
+
+		return least;
 	}
 
 	// --- Caught --------------------------------------------------------------------------------------------------------------------------

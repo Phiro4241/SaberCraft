@@ -1844,6 +1844,11 @@ public final class VoyagePlay {
 				continue;
 			}
 
+			if (this.compute(s -> next.y < s.pos().y - 1.2 && next.subtract(s.pos()).horizontalDistance() < 0.8 && s.ways(s.place()).rung(next.add(0.0, 0.5, 0.0)))) {
+				this.down(next);
+				continue;
+			}
+
 			// (Who stands in that very place is walked round, as anybody would.)
 			boolean taken = this.compute(s -> s.actors().stream().anyMatch(x -> !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(next) < 0.8));
 			this.go(new Where(this.compute(VoyageSession::place), next, 0.0F), Math.min(seconds, 25.0), taken ? next == way.getLast() ? 1.0 : 1.45 : 0.3, true);
@@ -2074,6 +2079,42 @@ public final class VoyagePlay {
 		}
 
 		throw new AssertionError("does not get up the ladder at " + rung + ", is at " + this.compute(VoyageSession::pos));
+	}
+
+	/** Down a ladder: over the hole, and then one slides down it. */
+	private void down(Vec3 foot) {
+		Vec3 goal = this.compute(s -> s.world(foot));
+
+		try {
+			for (int i = 0; i < 300; i++) {
+				double left = this.context.computeOnClient(client -> {
+					Vec3 ahead = goal.subtract(client.player.position());
+
+					if (client.player.getY() <= goal.y + 0.3) {
+						return -1.0;
+					}
+
+					if (ahead.horizontalDistance() > 0.12) {
+						client.player.setYRot((float) Math.toDegrees(Math.atan2(-ahead.x, ahead.z)));
+					}
+
+					client.player.setXRot(50.0F);
+					return ahead.horizontalDistance();
+				});
+
+				if (left < 0.0) {
+					SaberCraft.LOGGER.info("PLAY ladder: down at {} after {} ticks", this.compute(VoyageSession::pos), i);
+					return;
+				}
+
+				this.held(GLFW.GLFW_KEY_W, left > 0.12);
+				this.context.waitTick();
+			}
+		} finally {
+			this.held(GLFW.GLFW_KEY_W, false);
+		}
+
+		throw new AssertionError("does not get down the ladder to " + foot + ", is at " + this.compute(VoyageSession::pos));
 	}
 
 	private void held(int key, boolean down) {
