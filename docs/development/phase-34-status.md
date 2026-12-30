@@ -40,7 +40,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same holds for all 145. Among them:
+**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same held for all 145, and after the second rework (section 5) for all 153. Among them:
 
 - every main mission and side story, each great decision both ways, every end, and the epilogue;
 - the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
@@ -103,7 +103,7 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 | Space | A flight has a planet with its atmosphere, a sun, a fleet at several distances and other ships at work; a collision throws the ship, sounds and shakes. |
 | The freighter from inside | Its windows show the sky the ship is in: the ground, space, hyperspace (`client/voyage/flight/SpaceWindows`). The hull is solid all round; signs and lights lead to the ramp; seats, beds and chairs fit every body. |
 | Things in the air | The search now knows layers over nothing and blocks with a gap below, and runs over the whole map, also after each change a mission makes. |
-| Speeder | It comes over the ground on a way it finds for itself and waits where a road leads to. |
+| Speeder | It comes over the ground on a way it finds for itself and waits where a road leads to; it stays where one already stands beside it, and after a journey on the chart it waits by the nearest road. |
 | Climbing | Hands and feet on rungs, nets and ledges; ladders can be left at the top and begun from there. |
 | Music | It follows what goes on (danger, alarm, fight, grief), with crossfades; ships are heard only where they are. |
 | Guidance | One goal at a time, said in general first. Whoever does not get on for about forty seconds is told the way and sees the marker. Where one may choose between several things, a small light shows each of them. |

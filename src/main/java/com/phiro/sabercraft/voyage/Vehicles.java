@@ -470,7 +470,7 @@ public final class Vehicles implements Feature {
 		float left = Mth.wrapDegrees(Where.look(actor.pos(), way.get(Math.min(5, way.size() - 1))) - actor.yaw);
 
 		if (Math.abs(left) > 1.0F) {
-			r.turns = Math.min(r.turns + 0.8F, 10.0F);
+			r.turns = Math.min(r.turns + 0.8F, 8.0F);
 			actor.yaw += Mth.clamp(left * 0.24F, -r.turns, r.turns) + Math.signum(left) * 0.2F;
 			actor.headYaw = actor.yaw;
 			return;
