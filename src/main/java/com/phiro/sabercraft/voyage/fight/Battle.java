@@ -7,6 +7,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -120,7 +122,12 @@ public final class Battle {
 	public static boolean watched(VoyageSession s, Vec3 at) {
 		Vec3 to = at.add(0.0, 1.0, 0.0).subtract(s.eye());
 		return to.length() < 60.0 && to.normalize().dot(s.player().getLookAngle()) > 0.5
-				&& (Senses.clear(s, s.eye(), at.add(0.0, 1.0, 0.0)) || Senses.clear(s, s.eye(), at.add(0.0, 1.75, 0.0)));
+				&& (open(s, at.add(0.0, 1.0, 0.0)) || open(s, at.add(0.0, 1.75, 0.0)));
+	}
+
+	/** Whether the player could see that point from here (through panes, and past what one only bumps into). */
+	private static boolean open(VoyageSession s, Vec3 at) {
+		return s.level().clip(new ClipContext(s.world(s.eye()), s.world(at), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, s.player())).getType() == HitResult.Type.MISS;
 	}
 
 	/** One who suspects nothing, from behind: the use key takes them down. */

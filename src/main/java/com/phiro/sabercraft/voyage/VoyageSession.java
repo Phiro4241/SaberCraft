@@ -1130,7 +1130,7 @@ public final class VoyageSession {
 	public Actor stays(String key, Where where, double near) {
 		Actor actor = this.actors.get(key);
 
-		if (this.restored() || actor == null || actor.hidden || actor.down() || actor.pose != Actor.Pose.STAND || actor.place != where.place() || actor.distance(where.at()) > near) {
+		if (this.restored() || actor == null || actor.hidden || actor.down() || actor.pose != Actor.Pose.STAND || !actor.place.equals(where.place()) || actor.distance(where.at()) > near) {
 			return this.cast(key, where);
 		}
 
