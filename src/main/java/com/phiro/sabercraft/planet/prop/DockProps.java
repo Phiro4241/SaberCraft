@@ -43,6 +43,7 @@ public final class DockProps {
 		PropType.declare("engine_telegraph", -0.18, 0, -0.18, 0.18, 1.15, 0.18);
 		PropType.declare("dock_telescope", -0.2, 0, -0.2, 0.2, 1.2, 0.2);
 		PropType.declare("harbour_book", -0.35, 0, -0.25, 0.35, 1.05, 0.25);
+		PropType.declare("plan_table", -0.6, 0, -0.42, 0.6, 0.77, 0.42);
 		PropType.declare("dock_letters");
 		PropType.declare("gate_gear");
 		// The checkpoint.

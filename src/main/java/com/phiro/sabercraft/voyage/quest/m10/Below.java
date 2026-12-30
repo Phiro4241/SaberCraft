@@ -104,7 +104,7 @@ public final class Below {
 		s.cast("rorrak", Where.map(656.4, 21.0, 309.4, -70.0F)).act("crossed");
 
 		if (Dusk.here(s, "tamsin")) {
-			s.cast("tamsin", Where.map(653.9, 21.0, 307.4, -60.0F)).hold("rope");
+			s.cast("tamsin", Where.map(654.6, 21.0, 307.0, -60.0F)).hold("rope");
 		}
 
 		if (Quay.haleRides(s)) {

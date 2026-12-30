@@ -268,17 +268,17 @@ final class Taken {
 				.fadeOut(24);
 	}
 
-	/** The two of them round the plinth and off the edge, where the fog carries him; he on the outer side. */
+	/** The two of them round the plinth, between two bollards and off the edge, where the fog carries him; he on the outer side. */
 	private static void pair(VoyageSession s, String who) {
 		with(s, "jorin", jorin -> {
 			jorin.at(STOPS.facing(180.0F));
 			jorin.act("handhold").close(who);
-			jorin.ride(Track.from(339.3, 86.0, 262.6).to(50, 340.6, 86.0, 260.6).to(150, 347.4, 86.0, 260.6).to(90, 350.4, 86.0, 263.4).to(160, 357.4, 85.7, 263.8).level(), null);
+			jorin.ride(Track.from(339.3, 86.0, 262.6).to(50, 340.6, 86.0, 260.6).to(150, 347.4, 86.0, 260.6).to(66, 349.55, 86.0, 262.45).to(180, 357.4, 85.7, 262.7).level(), null);
 		});
 		with(s, who, one -> {
 			one.at(Where.map(339.6, 86.0, 263.6, 180.0F));
 			one.act("handhold");
-			one.ride(Track.from(339.8, 86.0, 263.2).to(50, 340.4, 86.0, 261.4).to(150, 347.0, 86.0, 261.4).to(90, 349.8, 86.0, 264.2).to(160, 357.4, 85.7, 264.6).level(), null);
+			one.ride(Track.from(339.8, 86.0, 263.2).to(50, 340.4, 86.0, 261.4).to(150, 347.0, 86.0, 261.4).to(66, 349.8, 86.0, 263.25).to(180, 357.4, 85.7, 263.5).level(), null);
 		});
 	}
 
@@ -288,7 +288,7 @@ final class Taken {
 			int number = i;
 			with(s, "m8.sits." + i, jaw -> s.after(4 + (ROWS.length - number) * 6, () -> {
 				jaw.pose(Actor.Pose.STAND);
-				s.walk(jaw, Where.map(350.6, 86.0, 262.6 + number % 4 * 0.9, -90.0F), 3.4, () -> s.dismiss(jaw.key));
+				s.walk(jaw, Where.map(350.4, 86.0, 262.1 + number % 4 * 0.5, -90.0F), 3.4, () -> s.dismiss(jaw.key));
 			}));
 		}
 	}

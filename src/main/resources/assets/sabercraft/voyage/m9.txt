@@ -90,7 +90,7 @@ sefa: Das hoffe ich. Vor zweiundzwanzig Jahren haben wir uns auch darauf verlass
 @after
 kestrel: Jorin bringt sie zum Chor hinunter. Er braucht sie, damit das Lied vollständig ist. Aber solange der Kern nicht läuft, passiert ihr dort nichts. | Jorin's taking her down to the Choir. He needs her to complete the song. But as long as the core isn't running, nothing will happen to her there.
 [c2.fleet.station] mira: Die Flotte gibt uns einen einzigen Schuss. Damit zerstört sie die Geschütze vor der Station. Danach sind wir auf uns gestellt. | The fleet is giving us a single shot. It'll destroy the guns outside the station. After that we're on our own.
-[c2.fleet.wait] mira: Die Flotte wartet bis morgen Mittag. Bis dahin müssen wir fertig sein, sonst schießt sie doch. | The fleet will wait until noon. We have to be finished by then, or it will fire after all.
+[c2.fleet.wait] mira: Die Flotte wartet bis heute Mittag. Bis dahin müssen wir fertig sein, sonst schießt sie doch. | The fleet will wait until noon. We have to be finished by then, or it will fire after all.
 [c2.mira.left] mira: Von der Flotte dürft ihr nichts erwarten. Um zwölf Uhr schießt sie. Bis dahin müssen wir fertig sein. | Don't expect anything from the fleet. It fires at twelve. We have to be finished by then.
 kestrel: In der Station sind vierzig Soldaten. Zu zweit kommt man unbemerkt hinein, mit mehr Leuten nicht. | There are forty soldiers in the station. Two people can get in unnoticed, but no more than that.
 kestrel: Es gibt vier Wege hinein, und jeder von uns kennt einen davon. Sprich mit allen und entscheide, wen du mitnimmst. | There are four ways in, and each of us knows one of them. Talk to everybody and decide who you're taking.

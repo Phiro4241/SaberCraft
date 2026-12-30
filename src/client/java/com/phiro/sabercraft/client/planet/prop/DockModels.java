@@ -4,6 +4,7 @@ import org.joml.Vector3f;
 
 import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.HarbourTiles;
+import com.phiro.sabercraft.client.interior.tiles.HomeTiles;
 import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
 import com.phiro.sabercraft.planet.prop.CommonProps;
@@ -31,6 +32,7 @@ final class DockModels {
 		PropModels.add("engine_telegraph", Kit.of(DockModels::telegraph));
 		PropModels.add("dock_telescope", Kit.of(DockModels::telescope));
 		PropModels.add("harbour_book", Kit.of(DockModels::book));
+		PropModels.add("plan_table", Kit.of(DockModels::plan));
 		PropModels.add("dock_letters", Kit.of(DockModels::letters));
 		PropModels.add("gate_gear", Kit.of(DockModels::gear));
 		PropModels.add("checkpoint_barrier", Kit.of(k -> barrier(k, false)));
@@ -376,6 +378,25 @@ final class DockModels {
 
 		k.mat(HarbourTiles.BRONZE).lathe(7, 0.07, 1.08, 0.07, 1.2, 0, 1.2);
 		k.at(0, 1.3, 0, 0, 90, 0).lathe(8, 0, -0.62, 0.035, -0.62, 0.035, -0.4, 0.05, -0.4, 0.05, -0.05, 0.062, -0.05, 0.062, 0.45, 0.085, 0.5, 0.085, 0.62, 0, 0.62).end();
+	}
+
+	/**
+	 * A small table with a sea chart over it, on that what the kitchen had: a plate, and a sugar bowl
+	 * with its lid on, where a town and a station would have been shown.
+	 */
+	private static void plan(Kit k) {
+		k.mat(CommonTiles.WOOD_BROWN).bev(-0.6, 0.72, -0.42, 0.6, 0.77, 0.42, 0.015).box(-0.52, 0.62, -0.34, 0.52, 0.72, 0.34);
+
+		for (int s = -1; s <= 1; s += 2) {
+			for (int e = -1; e <= 1; e += 2) {
+				k.bar(s * 0.5, 0, e * 0.32, s * 0.5, 0.64, e * 0.32, 0.03, 0.038, 6);
+			}
+		}
+
+		k.mat(HarbourTiles.CHART).both(true).at(0, 0.775, 0, 3).onTop(-0.56, -0.39, 0.56, 0.39, 0, 0, 0, 1, 1).end().both(false);
+		HomeKitchen.plate(k, -0.24, 0.777, 0.1, 0.13, 0);
+		k.mat(HomeTiles.CROCKERY, 0xFFB8D8D0).scale(0.45).latheAt(0.27, 0.777, -0.13, 12, 0.05, 0, 0.08, 0.025, 0.088, 0.07, 0.07, 0.1, 0.076, 0.105, 0.05, 0.13, 0.014, 0.138).scale(0)
+				.ball(0.27, 0.925, -0.13, 0.02, 7, 5);
 	}
 
 	/** The harbour book on its stand: a line in it is still open. */

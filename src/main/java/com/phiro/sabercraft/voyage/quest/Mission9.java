@@ -70,7 +70,7 @@ public final class Mission9 {
 						along.at(Where.map(314.6, 80.0, 231.0, 90.0F));
 					}
 
-					along.pose(Actor.Pose.STAND).act("");
+					along.pose(Actor.Pose.STAND).act("").hold("");
 					s.walk(along, Where.map(314.6, 80.0, 231.0, 90.0F), 2.2, null);
 				})
 				.talk("dax", "m9.dax")
@@ -113,7 +113,8 @@ public final class Mission9 {
 
 	/** The harbour office and the quay at three in the morning: whoever is still there. */
 	private static void office(VoyageSession s) {
-		s.cast("kestrel", Where.map(325.4, 86.0, 254.6, 120.0F)).act("think");
+		s.showNow("town.office.plan", true);
+		s.cast("kestrel", Where.map(322.9, 86.0, 253.2, 0.0F)).hold("spoon").act("think");
 		s.cast("sefa", "town.harbour.desk.seat").pose(Actor.Pose.SIT).act("write");
 		s.cast("mira", Where.map(322.3, 86.0, 255.3, -90.0F)).act("crossed");
 		s.cast("dax", Where.map(314.8, 80.0, 226.0, -90.0F)).act("repair");

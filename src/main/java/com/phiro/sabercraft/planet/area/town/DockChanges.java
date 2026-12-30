@@ -33,6 +33,8 @@ public final class DockChanges {
 		c.overlay("town.lamps.out", () -> lampsOut(c));
 		c.overlay("town.checkpoint.gone", () -> checkpointGone(c));
 		c.overlay("town.barricades", () -> barricades(c));
+		// (What the harbour office plans on before the ninth mission.)
+		c.overlay("town.office.plan", () -> c.prop("plan_table", 323.0, 86, 254.1, 0.0F, 0));
 		c.overlay("town.damaged", () -> damaged(c));
 		c.overlay("town.water", () -> water(c));
 		c.overlay("town.festive", () -> festive(c));
