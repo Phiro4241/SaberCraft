@@ -383,7 +383,7 @@ final class VoyageJumps {
 			if (before == null && !OTHERS.isEmpty()) {
 				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, when(s, stage, one.getValue()))));
 			} else if (before != null && before.distanceTo(one.getValue()) > 0.9) {
-				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), faces(s, before) || faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
+				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), SIGHT.containsKey(one.getKey()) && faces(s, before) || faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
 						one.getValue().z, before.x, before.y, before.z, when(s, stage, one.getValue()))));
 			}
 		}
