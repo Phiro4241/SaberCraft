@@ -56,6 +56,8 @@ final class VoyageTalk {
 	private final Map<String, String> moods = new HashMap<>();
 	/** Who has turned to the player. */
 	private final Set<String> turned = new HashSet<>();
+	/** Who is on the way round to the player with their eyes elsewhere. */
+	private final Set<String> round = new HashSet<>();
 	private int at;
 	private Script.@Nullable Say line;
 	/** The line whose answers are offered: the one that is said, or another way of saying it. */
@@ -142,7 +144,11 @@ final class VoyageTalk {
 					actor.yaw = Mth.approachDegrees(actor.yaw, (float) actor.memory("talk.seat"), 7.0F);
 				}
 
-				if (actor.show != null && actor.show.looks()) {
+				if (actor.show != null && actor.show.lowers() && this.comesRound(actor)) {
+					// (Nobody only lowers their eyes who still has their back to whoever they talk to.)
+					actor.lookAt(this.session.eye(), 14.0F, true);
+					actor.show.again(this.session, actor);
+				} else if (actor.show != null && actor.show.looks()) {
 					// (For a moment something else is worth a look.)
 					this.turned.remove(actor.key);
 				} else {
@@ -169,16 +175,39 @@ final class VoyageTalk {
 		}
 	}
 
-	/** Whether the body comes round as well: at the beginning, and when the player walks round further than the neck goes. */
-	private boolean turns(Actor actor) {
-		if (actor.pose != Actor.Pose.STAND || actor.walking() || STAYS.contains(actor.act)) {
+	/** Whether they are on the way round to the player, from further off than the neck goes. */
+	private boolean comesRound(Actor actor) {
+		if (this.stays(actor)) {
 			return false;
 		}
 
-		Vec3 to = this.session.pos().subtract(actor.pos());
-		float off = Math.abs(Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-to.x, to.z)) - actor.yaw));
+		if (this.off(actor) > (this.round.contains(actor.key) ? 8.0F : 70.0F)) {
+			this.round.add(actor.key);
+			return true;
+		}
 
-		if (off > (this.turned.contains(actor.key) ? 50.0F : 5.0F)) {
+		this.round.remove(actor.key);
+		return false;
+	}
+
+	/** Whether they stay as they are, whoever talks to them. */
+	private boolean stays(Actor actor) {
+		return actor.pose != Actor.Pose.STAND || actor.walking() || STAYS.contains(actor.act);
+	}
+
+	/** How far the player is from straight before them. */
+	private float off(Actor actor) {
+		Vec3 to = this.session.pos().subtract(actor.pos());
+		return Math.abs(Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-to.x, to.z)) - actor.yaw));
+	}
+
+	/** Whether the body comes round as well: at the beginning, and when the player walks round further than the neck goes. */
+	private boolean turns(Actor actor) {
+		if (this.stays(actor)) {
+			return false;
+		}
+
+		if (this.off(actor) > (this.turned.contains(actor.key) ? 50.0F : 5.0F)) {
 			this.turned.remove(actor.key);
 			return true;
 		}

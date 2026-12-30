@@ -25,6 +25,8 @@ public final class Show {
 	/** Blocks a tick, for a step or two. */
 	private static final double STEP = 0.05;
 	private static final List<String> MOVES = List.of("shift", "stepback", "closer", "retreat", "circle", "go", "glide");
+	/** Looks for which nobody keeps their back to whoever they talk to. */
+	private static final List<String> LOWERED = List.of("down", "hands", "belt", "aside", "past");
 
 	/** One of the things done. {@code ticks} 0: as long as it takes. */
 	record Part(String act, String thing, String at, int ticks) {
@@ -61,6 +63,8 @@ public final class Show {
 	/** Where they look, null: nowhere in particular. */
 	private @Nullable Vec3 look;
 	private boolean body;
+	/** What stood behind the @ of that look. */
+	private String looksTo = "";
 	/** Where they stood when it began, NaN: they have not left it. */
 	private double homeX = Double.NaN;
 	private double homeZ;
@@ -261,6 +265,17 @@ public final class Show {
 		return this.look != null;
 	}
 
+	/** Whether it is only the eyes that leave whoever they talk to: lowered, at their own hands, a little to the side. */
+	boolean lowers() {
+		return this.look != null && LOWERED.contains(this.looksTo);
+	}
+
+	/** The same look from how they stand now. */
+	void again(VoyageSession s, Actor actor) {
+		this.turn = this.looksTo.equals("aside") ? -this.turn : this.turn;
+		this.face(s, actor, this.looksTo);
+	}
+
 	/** The next line: only what was put down stays out of the hands. */
 	void rest(Actor actor) {
 		this.keep(actor);
@@ -327,6 +342,7 @@ public final class Show {
 		Vec3 eye = actor.eye();
 		Vec3 me = s.eye();
 		float to = yaw(actor, me);
+		this.looksTo = at;
 		this.body = false;
 		// (Who lowers the eyes beside whoever they talk to does not turn the face away with it.)
 		float half = actor.yaw + Mth.clamp(Mth.wrapDegrees(to - actor.yaw) * 0.5F, -42.0F, 42.0F);

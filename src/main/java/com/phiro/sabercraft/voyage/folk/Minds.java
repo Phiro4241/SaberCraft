@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.voyage.folk;
 
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -22,6 +23,8 @@ final class Minds {
 	private static final double BLADE = 9.5;
 	/** So near to somebody there is no room for the elbows of one who ducks. */
 	private static final double TIGHT = 1.35;
+	/** Those who have seen worse: they take cover, but do not lie on the ground with their hands over their ears. */
+	private static final Set<String> BRAVE = Set.of("rorrak", "dax", "kestrel", "tamsin", "hale", "sefa", "marl", "bo", "rusk", "kesh");
 
 	private final Life life;
 	private boolean drawn;
@@ -99,12 +102,22 @@ final class Minds {
 	}
 
 	private static boolean ducks(Actor a) {
-		return a.act.equals("cower") || a.act.equals("clutch");
+		return a.act.equals("cower") || a.act.equals("clutch") || BRAVE.contains(a.key) && a.pose == Actor.Pose.CROUCH;
 	}
 
 	/** Bent down with the hands over the ears; where many crowd together and there is no room for one's elbows, upright with the arms about oneself. */
 	private void duck(VoyageSession s, Actor a) {
 		if (a.act.equals("clutch")) {
+			return;
+		}
+
+		if (BRAVE.contains(a.key)) {
+			// (Out of the line of fire, but with open eyes.)
+			if (a.pose == Actor.Pose.STAND) {
+				a.act("");
+				a.pose = Actor.Pose.CROUCH;
+			}
+
 			return;
 		}
 

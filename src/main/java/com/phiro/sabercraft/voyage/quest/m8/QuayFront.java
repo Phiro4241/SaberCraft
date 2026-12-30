@@ -9,6 +9,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.Residents;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -58,6 +59,8 @@ final class QuayFront {
 
 	private static void post(VoyageSession s) {
 		Town.clear(s);
+		// (More than an hour has gone by since they all stood here together: everyone has gone to their place meanwhile.)
+		Residents.settle(s);
 		Night.lamps(s, true);
 		Lamps.put(s, Town.lamp(7), true);
 		Lamps.put(s, Town.lamp(8), true);
