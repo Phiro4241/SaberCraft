@@ -17,6 +17,7 @@ import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Healing;
 
 /** Phase 34: what every stage of that night has in common: the hour, the fog, the lamps, the bell, those who run, help after failures. */
@@ -224,10 +225,15 @@ final class Night {
 	/** One of the crew at their post: there at once if they were somewhere out of sight, else they walk. */
 	static void posted(VoyageSession s, String key, Where where) {
 		Actor actor = s.actor(key);
+		// (Whoever looks at that post does not see them turn up out of nothing: they come from where the player has been.)
+		Vec3 from = s.restored() || !Battle.watched(s, where.at()) ? null : Companions.step(s);
+		Where begins = from == null ? where : new Where(where.place(), from, Where.look(from, where.at()));
 
-		if (actor != null && actor.distance(where.at()) > 9.0 && !s.near(actor.pos(), 15.0)) {
+		if (actor == null && from != null) {
+			s.cast(key, begins);
+		} else if (actor != null && actor.distance(where.at()) > 9.0 && !s.near(actor.pos(), 15.0)) {
 			actor.stop();
-			actor.at(where);
+			actor.at(begins);
 		}
 
 		Companions.stay(s, key, where);

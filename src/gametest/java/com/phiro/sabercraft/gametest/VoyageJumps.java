@@ -357,7 +357,9 @@ final class VoyageJumps {
 
 	/** In which stage, how long it has gone on (ticks), and how far off the player is. */
 	private static String when(VoyageSession s, String stage, Vec3 at) {
-		return String.format(Locale.ROOT, "%s; age %d, %.0f off", stage, s.age(), at.distanceTo(s.pos()));
+		int[] age = new int[1];
+		s.asQuest(stage.contains(".") ? stage.substring(0, stage.indexOf('.')) : stage, () -> age[0] = s.age());
+		return String.format(Locale.ROOT, "%s; age %d, %.0f off", stage, age[0], at.distanceTo(s.pos()));
 	}
 
 	/** Everybody who does not fight a duel: suddenly there, gone, or elsewhere while the player looks that way. */

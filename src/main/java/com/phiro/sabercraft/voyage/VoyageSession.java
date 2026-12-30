@@ -35,6 +35,7 @@ import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
 import com.phiro.sabercraft.story.StoryDifficulty;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /**
@@ -1586,6 +1587,11 @@ public final class VoyageSession {
 		this.cue("fade", tag);
 	}
 
+	/** Whether the player sees nothing just now: it is black, or they have only just come here. */
+	public boolean blind() {
+		return this.room.unseen();
+	}
+
 	/** What nobody should see happen (people who stand somewhere else from then on): in a moment of black. */
 	public void unseen(Runnable what) {
 		this.fade(8, 6, 12, "");
@@ -2023,10 +2029,11 @@ public final class VoyageSession {
 			}
 
 			if (actor.down()) {
-				// Gone when nobody looks, at the latest after two minutes.
+				// Gone when nobody looks, after two minutes also close by.
 				double fell = actor.memory("fell");
 
-				if (fell > 0.0 && !Residents.keeps(this, actor.key) && (this.ticks - fell > 2400 || this.ticks - fell > 300 && actor.distance(feet) > 40.0)) {
+				if (fell > 0.0 && !Residents.keeps(this, actor.key) && this.ticks - fell > (actor.distance(feet) > 40.0 ? 300 : 2400)
+						&& !Battle.watched(this, actor.pos())) {
 					this.actors.remove(actor.key);
 				}
 

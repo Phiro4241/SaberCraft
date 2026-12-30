@@ -12,6 +12,7 @@ import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 
 /** Phase 34: what the eighth mission does with the town: what has been built by now, people carrying, places on the ground. */
 final class Town {
@@ -21,12 +22,16 @@ final class Town {
 	private Town() {
 	}
 
-	/** Everyone and everything of the mission is given back, besides these. */
+	/**
+	 * Everyone and everything of the mission is given back, besides these. (Who lies beaten before the player's
+	 * eyes stays there: {@code moveActors} takes them once nobody looks.)
+	 */
 	static void clear(VoyageSession s, String... keep) {
 		Set<String> kept = Set.of(keep);
+		boolean seen = !s.restored() && !s.filming() && !s.blind();
 
 		for (Actor actor : List.copyOf(s.actors())) {
-			if (actor.quest.equals(Afternoon.ID) && !kept.contains(actor.key)) {
+			if (actor.quest.equals(Afternoon.ID) && !kept.contains(actor.key) && !(seen && actor.down() && actor.memory("fell") > 0.0 && Battle.watched(s, actor.pos()))) {
 				s.dismiss(actor.key);
 			}
 		}

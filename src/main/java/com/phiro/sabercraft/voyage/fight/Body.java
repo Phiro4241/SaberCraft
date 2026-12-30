@@ -105,6 +105,18 @@ public final class Body {
 		this.rungs.addAll(points);
 	}
 
+	/** Climbs up there from where it is (up out of the fog, over an edge). */
+	public void up(Vec3 top) {
+		this.rest();
+		this.ground = false;
+		this.shore = top;
+	}
+
+	/** Whether it is on its way up over an edge. */
+	public boolean coming() {
+		return this.shore != null;
+	}
+
 	public boolean thrown() {
 		return this.vx * this.vx + this.vz * this.vz > 0.0025 || !this.ground;
 	}

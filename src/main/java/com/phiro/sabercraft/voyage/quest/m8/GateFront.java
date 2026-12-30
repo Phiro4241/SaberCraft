@@ -249,7 +249,14 @@ final class GateFront {
 				}
 
 				s.shake(0.8, 30);
-				s.after(16, () -> s.set("tmp.m8.beaten"));
+				// (With the last lamp it is black for a moment. After that one stands where all have run to: in the middle of the market.)
+				s.after(8, () -> s.unseen(() -> {
+					if (s.pos().distanceTo(Darkness.MIDDLE) > 1.6) {
+						s.put(new Where(Where.PLANET, Darkness.MIDDLE, 90.0F));
+					}
+
+					s.set("tmp.m8.beaten");
+				}));
 			});
 		}
 	}

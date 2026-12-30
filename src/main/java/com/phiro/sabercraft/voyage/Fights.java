@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -367,6 +368,53 @@ public final class Fights implements Feature {
 		Actor actor = foe(s, key, kind, where);
 		FightData.of(s).squad(group).expect(-1);
 		attack(group(actor, group));
+
+		if (there == null && WILD.contains(kind) && !s.room.unseen() && Battle.watched(s, where.at())) {
+			outOfTheFog(s, actor);
+		}
+	}
+
+	/** So far below the edge a beast is when it begins to come up, and so high it stands there. */
+	private static final double DEEP = 2.7;
+	private static final double HIGH = 1.1;
+
+	/** A beast that would stand before the player's eyes all at once comes up over the nearest edge instead, out of the fog below it (if there is one). */
+	private static void outOfTheFog(VoyageSession s, Actor actor) {
+		Foe foe = brain(actor);
+		Vec3 at = actor.pos();
+
+		if (foe == null || !actor.place.equals(Where.PLANET) || s.fogHeight() < at.y - DEEP + HIGH) {
+			return;
+		}
+
+		Ways ways = s.ways(actor.place);
+		Vec3 corner = Vec3.atLowerCornerOf(s.origin(actor.place));
+
+		for (double far = 1.0; far <= 8.0; far += 0.5) {
+			for (int k = 0; k < 20; k++) {
+				double dx = Math.cos(k * Math.PI / 10.0);
+				double dz = Math.sin(k * Math.PI / 10.0);
+				Vec3 low = at.add(dx * far, -DEEP, dz * far);
+
+				if (low.add(0.0, DEEP, 0.0).distanceTo(s.pos()) < 3.0 || !s.level(actor.place).noCollision(new AABB(low.x - 0.35, low.y, low.z - 0.35, low.x + 0.35, at.y + 1.0, low.z + 0.35).move(corner))) {
+					continue;
+				}
+
+				// (The edge is where there is ground again on the way back.)
+				for (double back = far - 0.4; back > 0.0 && back > far - 1.6; back -= 0.2) {
+					double floor = ways.ground(at.x + dx * back, at.y, at.z + dz * back, 0.6);
+
+					if (!Double.isNaN(floor)) {
+						Vec3 top = new Vec3(at.x + dx * (back - 0.3), floor, at.z + dz * (back - 0.3));
+						actor.at(new Where(Where.PLANET, low, Where.look(low, top)));
+						foe.body.up(top);
+						s.sound("voyage.jaw_growl", low, 0.8F, 0.8F);
+						s.effect("fogpuff", low.add(0.0, HIGH, 0.0), 1.2);
+						return;
+					}
+				}
+			}
+		}
 	}
 
 	/** Whether somebody still stands where the next one is to begin. */

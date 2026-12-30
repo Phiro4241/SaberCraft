@@ -62,8 +62,9 @@ public final class WaysIn {
 
 	// --- The gate -------------------------------------------------------------------------------------
 
-	/** Behind the corner of the store: from the gate nobody sees them begin. */
-	private static final List<Where> LATE = List.of(Where.map(701.6, 140.0, 101.6, 0.0F), Where.map(703.4, 140.0, 102.2, 0.0F));
+	/** Behind the corner of the store and in the hangar beside its door: from the gate nobody sees them begin. */
+	private static final List<Where> LATE = List.of(Where.map(701.6, 140.0, 101.6, 0.0F), Where.map(703.4, 140.0, 102.2, 0.0F),
+			Where.map(706.2, 140.0, 84.6, 0.0F), Where.map(706.0, 140.0, 82.8, 0.0F));
 
 	private static final class Gate {
 		boolean works;

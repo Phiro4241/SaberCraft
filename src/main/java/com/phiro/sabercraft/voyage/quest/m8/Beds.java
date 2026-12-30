@@ -81,7 +81,8 @@ final class Beds {
 	/** Those who offered themselves to be practised on. */
 	private static void patients(VoyageSession s) {
 		s.cast("ansa", WARD).act("write");
-		s.cast("pip", "town.medic.bed1.bed").pose(Actor.Pose.LIE);
+		// (He has thrown himself down on the floor for it, where everybody has to see him.)
+		s.cast("pip", Where.map(282.1, 87.0, 221.0, 90.0F)).pose(Actor.Pose.LIE);
 		s.cast("merrit", Where.map(283.78, 87.18, 219.5, -90.0F)).pose(Actor.Pose.SIT);
 		s.cast("wenna", HEARS).act("listen");
 
