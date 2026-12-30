@@ -298,13 +298,9 @@ final class TowerFront {
 			}
 		}
 
-		vosk.brain = null;
-		vosk.side = Actor.Side.NEUTRAL;
-		vosk.safe = true;
-		vosk.health = vosk.maxHealth;
+		Fights.rest(s, vosk);
 		vosk.at(SITS);
-		vosk.pose(Actor.Pose.GROUND).act("");
-		vosk.hold("");
+		vosk.pose(Actor.Pose.GROUND);
 		vosk.talks = true;
 		s.put(FACES);
 

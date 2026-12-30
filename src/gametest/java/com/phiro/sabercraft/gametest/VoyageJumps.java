@@ -165,8 +165,26 @@ final class VoyageJumps {
 			if (s != null) {
 				look(s);
 				talk(s);
+				parts(s);
 			}
 		}
+	}
+
+	private static java.util.Set<String> done = java.util.Set.of();
+
+	/** What has got its tick keeps it: told ({@code UNDONE ...}) when a part of the goal is open again within the same stage. */
+	private static void parts(VoyageSession s) {
+		java.util.Set<String> parts = com.phiro.sabercraft.voyage.Stands.parts(s);
+
+		for (String part : done) {
+			String stage = part.substring(0, part.indexOf('/'));
+
+			if (!parts.contains(part) && stage.substring(stage.indexOf('.') + 1).equals(s.progress().quests.get(stage.substring(0, stage.indexOf('.'))))) {
+				SaberCraft.LOGGER.info("UNDONE {}", part);
+			}
+		}
+
+		done = parts;
 	}
 
 	private static int talked;

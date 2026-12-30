@@ -78,6 +78,25 @@ public final class Stands {
 		return now;
 	}
 
+	/** The parts of what is to be done now that count as done, as {@code quest.stage/part}. */
+	public static java.util.Set<String> parts(VoyageSession s) {
+		java.util.Set<String> all = new java.util.TreeSet<>();
+
+		s.progress().quests.forEach((id, at) -> {
+			Quest quest = Quests.get(id);
+			Quest.Stage stage = quest == null ? null : quest.get(at);
+
+			if (stage != null) {
+				stage.parts.forEach((part, done) -> {
+					if (done.test(s)) {
+						all.add(id + "." + at + "/" + part);
+					}
+				});
+			}
+		});
+		return all;
+	}
+
 	/** Whether the player is in somebody (their own body where it is drawn, as in a film). */
 	public static @Nullable String player(VoyageSession s) {
 		if (Vehicles.riding(s) || !s.player().isAlive()) {
