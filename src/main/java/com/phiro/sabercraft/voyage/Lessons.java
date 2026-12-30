@@ -63,7 +63,7 @@ public final class Lessons implements Feature {
 
 	/** A moment of its own (a memory, a speech): nothing on the screen but itself, whatever there is to learn can wait. */
 	private static boolean apart(VoyageSession s) {
-		return s.stages().stream().anyMatch(stage -> stage.silent && !stage.travels());
+		return Force.listening(s) || s.stages().stream().anyMatch(stage -> stage.silent && !stage.travels());
 	}
 
 	/** How far it is to what is to be done; 0: nowhere. */
