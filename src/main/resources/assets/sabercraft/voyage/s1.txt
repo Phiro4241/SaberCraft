@@ -16,7 +16,7 @@ $goal.s1.tow = Das Tier zieht euer Boot. Bleib dran: nicht zu nah, sonst trifft 
 $goal.s1.bank = Ein junger Tiefsänger ist gestrandet und hängt im Netz. Entscheide, was mit ihm geschieht, bevor der Nebel weg ist. | A young deepsinger is stranded and caught in the net. Decide what happens to it before the fog is gone.
 $goal.s1.home = Fahr mit Bo nach Hause. | Head home with Bo.
 $goal.s1.end = Setz dich zu Bo. | Sit down with Bo.
-$goal.s1.end.landed = Bring das Boot an den Steg. | Bring the boat in to the jetty.
+$goal.s1.end.landed = Bo steht mit dem ganzen Dorf auf dem Steg. Geh zu ihm. | Bo is standing on the jetty with the whole village. Go to him.
 
 $s1.over = Kurz vor der Flut | Just before the tide
 $s1.boards = Vierzig Bretter später | Forty boards later

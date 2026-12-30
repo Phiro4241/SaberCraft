@@ -239,7 +239,8 @@ public final class Shore {
 
 		quest.stage("end")
 				.at(s -> s.has("s1.free") ? Where.map(534.4, 76.0, 442.6, 110.0F) : Where.map(537.2, 76.0, 441.2, 0.0F))
-				.goal(s -> s.has("s1.free") ? SEAT.at().add(0.0, 0.6, 0.0) : null)
+				.goal(s -> s.has("s1.free") ? SEAT.at().add(0.0, 0.6, 0.0) : s.has("tmp.s1.told") || s.actor("bo") == null ? null : s.actor("bo").eye())
+				.words(s -> s.has("s1.free") ? "" : "landed")
 				.held()
 				.hour(4.9, true)
 				.weather(0.0F)
@@ -439,11 +440,7 @@ public final class Shore {
 			one.name = "";
 			one.attentive = i % 3 == 1;
 
-			if (i % 2 == 0) {
-				one.hold("lantern");
-			} else {
-				one.hold("bucket");
-			}
+			one.hold(List.of("knife", "bucket", "lantern").get(i % 3));
 		}
 
 		Actor kid = s.cast("s1.kid", "child:5", Where.map(535.4, 76.0, 445.2, -20.0F));

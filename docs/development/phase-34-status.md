@@ -109,6 +109,7 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 | Guidance | One goal at a time, said in general first. Whoever does not get on for about forty seconds is told the way and sees the marker. Where one may choose between several things, a small light shows each of them. |
 | Reading time | Cards between missions wait for the reader, the story stands still meanwhile, and lines stay by their length. |
 | People | Sit, lie, kneel and lean where there is something to do it on; turn towards whom they speak to; say only what can be seen. Whoever a scene needs somewhere else walks there or the picture goes dark. |
+| Coming and going | Whoever enters comes round a corner, through a door or up over an edge, and whoever leaves is out of sight first, or it happens in a moment of black (`VoyageSession.blind`); what lies beaten stays while one looks at it. `VoyageJumps` writes down every exception, with its distance and age. |
 | Ways | Whoever plans a way asks for headroom where one has to jump or drop. `stages` tells for every stage whether one can walk to its marker as the world stands then (`stages/ways.txt`); barriers built in a mission leave the gap the words promise. |
 | Things spoken of | What a hint, a note or a person speaks of lies or hangs there to be seen (`planet/prop/FoundProps`, `FoundThings`), and the hint sits on it. |
 | Clothes, seats, hands | What a line says somebody wears, holds or sits on is what is drawn (`VoyageSession.dress`, `ShowCheck`). |
