@@ -71,6 +71,8 @@ public final class VoyageHud implements HudElement {
 		/** Ticks it has been on the screen, -1: it waits; and for how long there has been quiet by now. */
 		int age = -1;
 		int quiet;
+		/** For how long nothing but what people say has kept it waiting. */
+		int patience;
 
 		Lesson(String id, String key, boolean fight) {
 			this.id = id;
@@ -294,9 +296,12 @@ public final class VoyageHud implements HudElement {
 				&& !com.phiro.sabercraft.client.voyage.flight.FlightClient.flying();
 
 		if (lesson.age < 0) {
-			boolean busy = title != null || hint != null || !lines.isEmpty() || SheetHud.thinking() || com.phiro.sabercraft.client.voyage.vehicle.RideHud.telling();
+			boolean busy = title != null || hint != null || calling() || SheetHud.thinking() || com.phiro.sabercraft.client.voyage.vehicle.RideHud.telling();
 			boolean fight = VoyageClient.state().getBooleanOr("fight", false);
-			lesson.quiet = free && !busy && (lesson.fight || !fight) ? lesson.quiet + 1 : 0;
+			boolean may = free && !busy && (lesson.fight || !fight);
+			// (In a full street somebody always says something: for that it waits a while only.)
+			lesson.patience = may ? lesson.patience + 1 : 0;
+			lesson.quiet = may && (lines.isEmpty() || lesson.patience > 160) ? lesson.quiet + 1 : 0;
 
 			if (lesson.quiet > (lesson.fight ? 4 : 20)) {
 				lesson.age = 0;
