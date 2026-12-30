@@ -779,8 +779,8 @@ public final class VoyageHud implements HudElement {
 		}
 
 		// (In a cockpit what is to be done stands at the top, in the middle.)
-		// (And in a race its board does.)
-		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : com.phiro.sabercraft.client.voyage.vehicle.RideGame.started() && com.phiro.sabercraft.client.voyage.vehicle.RideGame.on() ? 32.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
+		// (And in a race its board does, in a chase how far ahead they are.)
+		float y = (com.phiro.sabercraft.client.voyage.flight.FlightClient.flying() ? 25.0F : com.phiro.sabercraft.client.voyage.vehicle.RideGame.board() ? 32.0F : 9.0F) + com.phiro.sabercraft.client.voyage.fight.FightClient.foot();
 		HudArt.hush();
 		LOW.clear();
 		spoken = false;

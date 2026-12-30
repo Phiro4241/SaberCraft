@@ -24,6 +24,8 @@ import com.phiro.sabercraft.client.story.StoryClient;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageHud;
+import com.phiro.sabercraft.client.voyage.flight.FlightClient;
+import com.phiro.sabercraft.client.voyage.vehicle.RideGame;
 
 /**
  * Phase 28: the card of the one-time hints ({@link Hints}). They were Minecraft's own toasts, at
@@ -168,10 +170,11 @@ public final class HintCard implements HudElement {
 
 	/**
 	 * The second chapter: a film, a place's name in the middle of the picture, hands that hold no blade (what the hints are
-	 * about), or lines of its own that reach up to where the card stands (in a small window).
+	 * about), a race or a flight, or lines of its own that reach up to where the card stands (in a small window).
 	 */
 	private static boolean busy() {
 		return VoyageClient.active() && (FilmPlayer.running() || VoyageHud.titled() || VoyageClient.has("tmp.bound") || VoyageClient.has("tmp.unarmed")
+				|| RideGame.on() || FlightClient.flying()
 				|| VoyageHud.lowest() > 0.0F && VoyageHud.lowest() < TOP + 2 * GAP + 44);
 	}
 

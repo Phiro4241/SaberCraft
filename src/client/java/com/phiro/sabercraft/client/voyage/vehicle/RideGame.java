@@ -131,6 +131,11 @@ public final class RideGame {
 		return time > 0;
 	}
 
+	/** Whether something stands at the top of the picture for it: the board of a race, or how far ahead they are. */
+	public static boolean board() {
+		return racing && started() || chasing;
+	}
+
 	/** Whose course it is. */
 	public static String name() {
 		return name;
