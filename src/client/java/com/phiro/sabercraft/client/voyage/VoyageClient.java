@@ -57,6 +57,7 @@ public final class VoyageClient {
 		VoyageScreens.init();
 		com.phiro.sabercraft.client.voyage.vehicle.RideClient.init();
 		com.phiro.sabercraft.client.voyage.vehicle.Glass.init();
+		com.phiro.sabercraft.client.voyage.climb.Climbing.register();
 		com.phiro.sabercraft.client.voyage.craft.CraftFeel.init();
 		Shoulders.init();
 		ClientTickEvents.END_CLIENT_TICK.register(com.phiro.sabercraft.client.voyage.vehicle.Seat::tick);

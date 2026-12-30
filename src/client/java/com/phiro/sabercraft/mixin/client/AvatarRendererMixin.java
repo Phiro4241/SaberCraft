@@ -55,6 +55,13 @@ public abstract class AvatarRendererMixin {
 			com.phiro.sabercraft.client.voyage.vehicle.RiderPose.extract(state, posture);
 		}
 
+		com.phiro.sabercraft.client.voyage.climb.ClimbPose climb = posture != null ? null : com.phiro.sabercraft.client.voyage.climb.Climbing.pose((net.minecraft.world.entity.Entity) avatar, partialTicks);
+		((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState) state).setData(com.phiro.sabercraft.client.voyage.climb.Climbing.POSE, climb);
+
+		if (climb != null) {
+			com.phiro.sabercraft.client.voyage.climb.Climbing.extract(state, climb);
+		}
+
 		OutfitClient.Look look = OutfitClient.look(avatar.getUUID());
 
 		// A character's cape belongs to the costume: it shows even when the player turned the
@@ -74,6 +81,13 @@ public abstract class AvatarRendererMixin {
 		if (!state.chestEquipment.has(DataComponents.GLIDER)) {
 			state.chestEquipment = ItemStack.EMPTY;
 		}
+	}
+
+	/** Phase 34: one's own hand is straight, whoever climbed before one's eyes. */
+	@Inject(method = "renderHand", at = @At("HEAD"))
+	private void sabercraft$straightHand(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int lightCoords,
+			net.minecraft.resources.Identifier skinTexture, net.minecraft.client.model.geom.ModelPart arm, boolean hasSleeve, CallbackInfo info) {
+		com.phiro.sabercraft.client.voyage.climb.Bent.straighten();
 	}
 
 	/** Phase 10: blasters are held with both hands and aimed, like a loaded crossbow. */

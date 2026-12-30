@@ -243,7 +243,7 @@ public final class Mission4 {
 				.at("fort.gate")
 				.held()
 				.hour(19.3, true).weather(0.3F)
-				.music("music.voyage_fort")
+				.music("music.voyage_omen")
 				.goal("@hale")
 				.enter(s -> {
 					s.showNow("fort.gate.open", true);
@@ -418,6 +418,7 @@ public final class Mission4 {
 				.at(s -> Yard.STAIR)
 				.held().armed()
 				.hour(DARK, true).weather(0.3F)
+				.music("music.voyage_omen")
 				.goal("@stroud")
 				.enter(s -> {
 					if (s.has("m4.stroud.talked")) {
@@ -441,6 +442,7 @@ public final class Mission4 {
 				.at(s -> Where.map(412.0, 106.0, 111.0, 80.0F))
 				.held().armed()
 				.hour(DARK, true).weather(0.3F)
+				.music("music.voyage_omen")
 				.goal("@stroud")
 				.enter(s -> {
 					Yard.shut(s);

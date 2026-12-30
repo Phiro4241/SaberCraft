@@ -57,7 +57,7 @@ public final class Mission7 {
 				.at(s -> Morning.among())
 				.held()
 				.hour(5.6, true)
-				.music("none")
+				.music("music.voyage_grave")
 				.enter(s -> {
 					Morning.awake(s);
 					s.after(s.restored() ? 30 : 8, () -> s.talk("m7.hold", s::next, "mira", "dax", "kestrel", "rorrak", "elin", "hale", "tamsin"));
@@ -88,6 +88,7 @@ public final class Mission7 {
 				.goal("@juna")
 				.held()
 				.hour(7.0, true)
+				.music("~vigil")
 				.enter(s -> Cove7.enter(s, true))
 				.talk("juna", "m7.juna")
 				.talk("kesh", "m7.kesh")
@@ -101,6 +102,7 @@ public final class Mission7 {
 				.goal(s -> s.has("m7.sheet") ? Cove7.left() : null)
 				.held()
 				.hour(7.1, true)
+				.music("~vigil")
 				.enter(s -> {
 					Cove7.coil(s);
 
@@ -140,6 +142,7 @@ public final class Mission7 {
 				.at("cove.pad")
 				.held()
 				.hour(7.3, true)
+				.music("music.voyage_space")
 				.enter(Sortie::cave)
 				.tick(Sortie::tick);
 
@@ -149,6 +152,7 @@ public final class Mission7 {
 				.at("cove.pad")
 				.held()
 				.hour(8.4, true)
+				.music("music.voyage_space")
 				.enter(Sortie::sky)
 				.tick(Sortie::tick);
 
@@ -176,7 +180,7 @@ public final class Mission7 {
 				.held()
 				.hour(11.2, true)
 				.tide(0.3F)
-				.music("none")
+				.music("~grave,vigil")
 				.enter(LastHour::enter)
 				.leave(Sit::up)
 				.talk("juna", s -> s.has("m7.back") ? "m7.juna.after" : "m7.back")
@@ -200,7 +204,7 @@ public final class Mission7 {
 	/** What goes on in town while the boats fill: the same whether one still looks for something or is on the way. */
 	private static Quest.Stage town(Quest.Stage stage) {
 		return stage
-				.music("music.voyage_dawn")
+				.music("~vigil")
 				.enter(s -> {
 					Harbour7.enter(s);
 					bench(s);

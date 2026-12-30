@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageTraffic;
 import com.phiro.sabercraft.client.voyage.vehicle.RideSound;
 import com.phiro.sabercraft.client.voyage.vehicle.Seat;
 import com.phiro.sabercraft.voyage.vehicle.Craft;
@@ -244,7 +245,7 @@ public final class CraftFeel {
 			Vec3 eye = client.gameRenderer.mainCamera().position();
 			Vec3 at = Vec3.atLowerCornerOf(ActorScene.origin()).add(now.x, now.y + (ship ? 3.0 : 1.0), now.z);
 			s.at(ship ? eye.add(at.subtract(eye).scale(0.14)) : at);
-			s.set(!works(now, ship) ? 0.0 : ship ? 0.35 + 0.55 * now.memory[1] : Math.min(1.0, speed * 14.0), ship ? 0.80 + 0.25 * Math.min(1.0, speed) + 0.02 * Math.floorMod(id, 7) : 0.9 + speed);
+			s.set(!works(now, ship) ? 0.0 : ship ? (0.35 + 0.55 * now.memory[1]) * (now.key().startsWith("sky.") ? VoyageTraffic.share() : 1.0F) : Math.min(1.0, speed * 14.0), ship ? 0.80 + 0.25 * Math.min(1.0, speed) + 0.02 * Math.floorMod(id, 7) : 0.9 + speed);
 		});
 		VOICES.put(id, voice);
 		client.getSoundManager().play(voice);

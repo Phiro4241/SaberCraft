@@ -418,7 +418,7 @@ public final class Skies implements Feature {
 				this.pass(s, sky, "tie", middle.add(way.z * (i * 9 - 4), i * 2 - 6, -way.x * (i * 9 - 4)), way.scale(-1.0), 4.2, 0.9);
 			}
 
-			s.after(30, () -> s.sound("voyage.tie_pass", s.pos().add(way.x * 10.0, 14.0, way.z * 10.0), 1.0F, 1.0F));
+			s.after(30, () -> s.passes("voyage.tie_pass", s.pos().add(way.x * 10.0, 14.0, way.z * 10.0), 1.0F, 1.0F));
 		} else if (empire && kind < 25) {
 			this.pass(s, sky, "shuttle", middle, way, 1.5, 0.6);
 		} else if (kind < 62) {
@@ -426,6 +426,17 @@ public final class Skies implements Feature {
 		} else {
 			this.pass(s, sky, "skiff:" + s.random.nextInt(12), middle.add(0.0, -14.0, 0.0), s.random.nextBoolean() ? way : way.scale(-1.0), 1.5, 1.0);
 		}
+	}
+
+	/** For the tests: two of the Empire's fighters come by over the player now, with their sound. */
+	public static void passForTest(VoyageSession s) {
+		Skies skies = new Skies();
+
+		for (int i = 0; i < 2; i++) {
+			skies.pass(s, sky(s), "tie", s.pos().add(i * 9 - 4, i * 2 - 6, 0.0), new Vec3(0.0, 0.0, 1.0), 4.2, 0.9);
+		}
+
+		s.after(30, () -> s.passes("voyage.tie_pass", s.pos().add(0.0, 14.0, 10.0), 1.0F, 1.0F));
 	}
 
 	/** One goes by: from far on this side to far on that one. */
@@ -445,7 +456,7 @@ public final class Skies implements Feature {
 		f.gone = true;
 
 		if (look.startsWith("freighter") && middle.distanceTo(s.pos()) < 110.0) {
-			s.after(ticks(far - 90.0, speed), () -> s.sound("voyage.freighter_pass", s.pos().add(0.0, 12.0, 0.0), 0.8F, 0.9F + s.random.nextFloat() * 0.2F));
+			s.after(ticks(far - 90.0, speed), () -> s.passes("voyage.freighter_pass", s.pos().add(0.0, 12.0, 0.0), 0.8F, 0.9F + s.random.nextFloat() * 0.2F));
 		}
 	}
 

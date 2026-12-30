@@ -28,6 +28,7 @@
     "LivingEntityRendererMixin",
     "LocalPlayerMixin",
     "MinecraftMixin",
+    "ModelPartAccessor",
     "MouseHandlerMixin",
     "MusicManagerMixin",
     "PlayerRideMixin",

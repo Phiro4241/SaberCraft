@@ -257,6 +257,14 @@ public final class FilmPlayer {
 
 	/** The camera now, or null: the game's own. */
 	public static ArrivalFilm.@Nullable Shot camera(float partial) {
+		if (testFollow != null) {
+			// (Beside the player, wherever they go.)
+			Vec3 at = Minecraft.getInstance().player.getPosition(partial);
+			Vec3 from = at.add(testFollow[0]);
+			Vec3 way = at.add(testFollow[1]).subtract(from);
+			return new ArrivalFilm.Shot(from, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
+		}
+
 		if (testCamera != null) {
 			return testCamera;
 		}
@@ -337,7 +345,7 @@ public final class FilmPlayer {
 	/** Whether the player is seen from outside now. */
 	public static boolean outside(float partial) {
 		Film.Shot shot = running ? shot(partial) : null;
-		return testCamera != null || shot != null && !shot.eyes && !shot.black;
+		return testCamera != null || testFollow != null || shot != null && !shot.eyes && !shot.black;
 	}
 
 	/** Whether the player's own body is left out of the picture. */
@@ -556,6 +564,14 @@ public final class FilmPlayer {
 	/** A camera of its own for a picture (null: none). */
 	public static void cameraForTest(ArrivalFilm.@Nullable Shot shot) {
 		testCamera = shot;
+		testFollow = null;
+	}
+
+	private static Vec3 @Nullable [] testFollow;
+
+	/** For the tests: the camera stays beside the player: from there, looking at that (both relative to the feet). */
+	public static void followForTest(Vec3 from, Vec3 to) {
+		testFollow = new Vec3[] {from, to};
 	}
 
 	public static @Nullable Film filmForTest() {

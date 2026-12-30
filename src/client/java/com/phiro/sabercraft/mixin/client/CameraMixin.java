@@ -151,6 +151,21 @@ public abstract class CameraMixin {
 		CockpitView.Pose pose = CockpitView.pose(this.entity, partialTicks);
 
 		if (pose == null) {
+			// Phase 34: whoever climbs hangs at arm's length before the rungs, and moves with every pull.
+			com.phiro.sabercraft.client.voyage.climb.ClimbPose climb = com.phiro.sabercraft.client.voyage.climb.Climbing.pose(this.entity, partialTicks);
+
+			if (climb != null) {
+				boolean moves = net.minecraft.client.Minecraft.getInstance().options.bobView().get();
+				Vec3 at = ((net.minecraft.client.Camera) (Object) this).position();
+
+				if (moves) {
+					this.sabercraft$lean(climb.viewLean);
+				}
+
+				this.setPosition(at.add(moves ? new Vec3(climb.view.x, climb.viewUp, climb.view.z) : climb.calm));
+				return;
+			}
+
 			// Phase 34: from somebody who stands right before one's eyes the view draws back a little while they talk.
 			float back = com.phiro.sabercraft.client.voyage.TalkScreen.back(partialTicks);
 

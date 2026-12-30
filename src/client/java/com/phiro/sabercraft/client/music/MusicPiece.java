@@ -26,7 +26,7 @@ import net.minecraft.util.valueproviders.ConstantFloat;
  * that one really plays (the sound engine starts a stream a few ticks later), so that no gap opens.
  */
 final class MusicPiece extends AbstractTickableSoundInstance {
-	private final float fadeInStep;
+	private float fadeInStep;
 	private float gain;
 	private float fadeOutStep;
 	private float master = 1.0F;
@@ -128,6 +128,13 @@ final class MusicPiece extends AbstractTickableSoundInstance {
 		this.waitFor = next;
 		this.pendingOut = ticks;
 		this.waited = 0;
+	}
+
+	/** Phase 34: a piece on its way out is wanted again: it comes back up from where it is instead of beginning anew. */
+	void comeBack(float ticks) {
+		this.waitFor = null;
+		this.fadeOutStep = 0.0F;
+		this.fadeInStep = 1.0F / Math.max(1.0F, ticks);
 	}
 
 	boolean fadingOut() {

@@ -99,7 +99,7 @@ public final class VoyageMusic {
 			Map.entry("dusk", 104), Map.entry("flats", 109), Map.entry("fort", 101), Map.entry("gauge", 111), Map.entry("highlands", 110),
 			Map.entry("house", 95), Map.entry("keelhaven", 120), Map.entry("keelhaven_night", 116), Map.entry("lighthouse", 111), Map.entry("market", 99),
 			Map.entry("mistwharf", 100), Map.entry("names", 116), Map.entry("oldquay", 104), Map.entry("quay", 102), Map.entry("ribs", 108),
-			Map.entry("ruins", 106), Map.entry("trench", 120));
+			Map.entry("ruins", 106), Map.entry("trench", 120), Map.entry("omen", 87), Map.entry("vigil", 108), Map.entry("grave", 89));
 
 	/** Pieces that come and go with a fight, whoever asks for them. */
 	private static final Set<String> FIGHTS = Set.of("fight_1", "fight_2", "creatures", "tide", "space", "chase", "race", "boss_stroud", "boss_crab", "boss_warden",
@@ -109,6 +109,8 @@ public final class VoyageMusic {
 	/** Pieces with an end: played once, then silence until something else is asked for. */
 	private static final Set<String> ONCE = Set.of("lullaby", "truth", "farewell", "dawn", "hale", "elin", "credits", "sting_danger", "sting_clear", "sting_find", "sting_place",
 			"sting_tide");
+	/** Pieces for what is serious (they can lie over a place, too). */
+	private static final Set<String> SERIOUS = Set.of("omen", "vigil", "grave");
 	private static final Set<String> BEASTS = Set.of("strider", "ray", "fogjaw", "crab", "crabmother", "oldtooth", "calf", "singer");
 
 	/** Ticks: how long one must be somewhere before it counts; how long an area holds at least; a fight after the last sign of it; the quiet after it. */
@@ -118,6 +120,7 @@ public final class VoyageMusic {
 	private static final int FIGHT_HOLD = 70;
 	private static final int AFTER_FIGHT = 420;
 	private static final int AFTER_STORY = 160;
+	private static final int BREATH = 110;
 	/** How long before its end a piece begins to fade. */
 	private static final int TAIL = 100;
 
@@ -138,8 +141,11 @@ public final class VoyageMusic {
 	private static boolean fighting;
 	private static String fightPiece = "";
 	private static long fightSeen;
+	private static long breath;
 	private static long signalled = -10000;
 	private static double tideBefore;
+	/** What the story lays over every place for a while ({@code ~name}): one of these instead of the place's own pieces, with the same pauses. */
+	private static @Nullable Place cast;
 
 	private VoyageMusic() {
 	}
@@ -159,6 +165,17 @@ public final class VoyageMusic {
 		return piece != null && piece.startsWith(PREFIX) && ONCE.contains(piece.substring(PREFIX.length()));
 	}
 
+	/** Whether the story itself has just asked for a piece of its own, or for silence: something that matters goes on. */
+	static boolean told() {
+		String asked = VoyageClient.active() ? name(VoyageSounds.piece()) : "";
+		return !asked.isEmpty() && !asked.startsWith("~") && (!SECONDS.containsKey(asked) || SERIOUS.contains(asked));
+	}
+
+	/** Whether a serious mood lies over the place. */
+	static boolean serious() {
+		return cast != null;
+	}
+
 	/** Whether there is a fight now, as the music hears it. */
 	static boolean fighting() {
 		return fighting;
@@ -173,15 +190,18 @@ public final class VoyageMusic {
 		fighting = false;
 		quietUntil = 0;
 		tideBefore = 0.0;
+		cast = null;
 	}
 
 	/** The name of a piece without what stands before it (quests may leave that out). */
 	private static String name(String piece) {
 		// (A script's empty quotes, or a slip of the pen in one, are no piece: as the place has it.)
 		String name = piece.replace("\"", "").strip();
+		String over = name.startsWith("~") ? "~" : "";
+		name = name.substring(over.length());
 		name = name.startsWith("music.") ? name.substring(6) : name;
 		name = name.startsWith("voyage_") ? name.substring(7) : name;
-		return Identifier.isValidPath(name) ? name : "";
+		return Identifier.isValidPath(name.replace(',', '_')) && !name.isEmpty() ? over + name : "";
 	}
 
 	static void tick(Minecraft client) {
@@ -196,13 +216,29 @@ public final class VoyageMusic {
 
 		time++;
 		String asked = name(VoyageSounds.piece());
+		cast(asked);
+
+		if (asked.startsWith("~")) {
+			asked = "";
+		}
+
 		boolean film = FilmPlayer.running();
 		boolean combat = FIGHTS.contains(asked);
 
 		if (!asked.isEmpty() && !combat || film && FilmPlayer.music() != null) {
 			// The story knows what it wants.
-			wanted = asked.isEmpty() || asked.equals("none") ? null : asked;
-			mood = film ? "film" : "story";
+			if (fighting && !film) {
+				// The danger is over: a breath of quiet before it goes on.
+				breath = time + BREATH;
+
+				if (SIGNALLED.contains(fightPiece)) {
+					sting("sting_clear", 0.8F);
+				}
+			}
+
+			boolean waits = !film && time < breath;
+			wanted = waits || asked.isEmpty() || asked.equals("none") ? null : asked;
+			mood = waits ? "after" : film ? "film" : "story";
 			fighting = false;
 			chosen = null;
 			quietUntil = time + AFTER_STORY;
@@ -277,7 +313,31 @@ public final class VoyageMusic {
 		wanted = chosen;
 	}
 
+	/** The mood the story gives to wherever one is; {@code ~vigil} or, one after the other, {@code ~vigil,grave}. */
+	private static void cast(String asked) {
+		// (A film has its own; what lies over the places goes on after it.)
+		if (FilmPlayer.running()) {
+			return;
+		}
+
+		String names = asked.startsWith("~") ? asked.substring(1) : "";
+
+		if (!names.equals(cast == null ? "" : cast.zone())) {
+			cast = names.isEmpty() ? null : new Place(names, List.of(names.split(",")), List.of(names.split(",")), false);
+
+			if (chosen != null && (cast == null || !cast.day().contains(chosen))) {
+				chosen = null;
+			}
+
+			quietUntil = Math.min(quietUntil, time + 60);
+		}
+	}
+
 	private static List<String> list(Place place) {
+		if (cast != null) {
+			return cast.day();
+		}
+
 		return night ? place.night() : place.day();
 	}
 

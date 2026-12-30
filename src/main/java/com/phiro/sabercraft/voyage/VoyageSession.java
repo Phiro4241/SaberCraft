@@ -1439,6 +1439,15 @@ public final class VoyageSession {
 
 	/** A sound at a point of the player's place. */
 	public void sound(String id, @Nullable Vec3 at, float volume, float pitch) {
+		this.sounds("sound", id, at, volume, pitch);
+	}
+
+	/** One of the ships that merely go by up there: heard only where and when it does not disturb. */
+	public void passes(String id, Vec3 at, float volume, float pitch) {
+		this.sounds("sky", id, at, volume, pitch);
+	}
+
+	private void sounds(String cue, String id, @Nullable Vec3 at, float volume, float pitch) {
 		CompoundTag tag = new CompoundTag();
 		tag.putString("id", id);
 		tag.putFloat("volume", volume);
@@ -1448,7 +1457,7 @@ public final class VoyageSession {
 			put(tag, this.world(at));
 		}
 
-		this.cue("sound", tag);
+		this.cue(cue, tag);
 	}
 
 	/** Something to be seen at a point (a client effect by its name: {@code dust}, {@code sparks}, {@code blast}...). */
@@ -1491,9 +1500,19 @@ public final class VoyageSession {
 		this.music = piece;
 	}
 
+	/** Pieces of the story's own that go with a fight as they are (by the last word of their name). */
+	private static final java.util.Set<String> FIGHTS = java.util.Set.of("1", "2", "3", "creatures", "tide", "space", "chase", "race", "stroud", "crab", "warden");
+
+	/** For the tests: what the music was told last. */
+	public String musicTold() {
+		return this.musicNow == null ? "" : this.musicNow;
+	}
+
 	private void tellMusic() {
 		Quest.Stage by = this.ruling(stage -> stage.music != null);
-		String want = !this.overMusic.isEmpty() ? this.overMusic : !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : this.fightMusic;
+		String told = !this.music.isEmpty() ? this.music : by != null && by.music != null ? by.music : "";
+		// (A fight breaks into whatever plays, but not into a silence that is meant.)
+		String want = !this.overMusic.isEmpty() ? this.overMusic : this.fightMusic.isEmpty() || told.endsWith("none") || FIGHTS.contains(told.substring(told.lastIndexOf('_') + 1)) ? told : this.fightMusic;
 
 		if (!want.equals(this.musicNow)) {
 			this.musicNow = want;

@@ -322,6 +322,16 @@ public final class VoyageAmbience {
 		tidy(client);
 	}
 
+	/** Where the ear is, on the map. */
+	static Vec3 ear() {
+		return AROUND.at;
+	}
+
+	/** How much of what is up in the sky gets to the ear: all of it in the open, very little in a house, nothing further in or down. */
+	static float sky() {
+		return Math.max(AROUND.open, AROUND.house * 0.1F);
+	}
+
 	/** Takes in where the ear is and how things are there. */
 	private static void look(Minecraft client) {
 		Vec3 eye = client.gameRenderer.mainCamera().position();

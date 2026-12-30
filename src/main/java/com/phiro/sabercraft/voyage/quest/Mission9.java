@@ -40,6 +40,7 @@ public final class Mission9 {
 					return s.has("m9.plan") || kestrel == null ? null : kestrel.pos().add(0.0, 2.3, 0.0);
 				})
 				.hour(3.0)
+				.music("~grave,vigil")
 				.enter(Mission9::office)
 				.talk("kestrel", s -> s.has("m9.plan") ? "m9.kestrel" : "m9.plan")
 				.talk("sefa", "m9.sefa")
@@ -59,6 +60,7 @@ public final class Mission9 {
 		quest.stage("go")
 				.at("town.harbour.door")
 				.goal("@dax")
+				.music("~vigil")
 				.enter(Mission9::office)
 				.enter(s -> {
 					String mate = Dusk.mate(s);
@@ -160,6 +162,7 @@ public final class Mission9 {
 				.goal(s -> Where.of(s.pos().y < 139.0 ? "dusk.low.3" : "dusk.hall.4").at().add(0.0, 1.6, 0.0))
 				.held()
 				.hour(4.4, true)
+				.music("music.voyage_omen")
 				.enter(s -> {
 					Dusk.opened(s, 5, 6, 7, 8, 9);
 					Dusk.shut(s, 3);
@@ -189,6 +192,7 @@ public final class Mission9 {
 				.at("dusk.warden.in")
 				.held()
 				.hour(4.4, true)
+				.music("music.voyage_omen")
 				.enter(s -> {
 					Dusk.opened(s, 5, 6, 7, 8, 9);
 					s.show("dusk.door.4", true);

@@ -44,6 +44,29 @@ public abstract class ItemInHandRendererMixin {
 			int lightCoords, CallbackInfo ci) {
 		if (ShipClient.hidesPilot(player) || com.phiro.sabercraft.client.voyage.vehicle.Seat.bare() || com.phiro.sabercraft.client.voyage.quest.DroidEye.on()) {
 			ci.cancel();
+			return;
+		}
+
+		// Phase 34: whoever climbs needs both hands; what they held goes down out of view, and comes back up.
+		float away = com.phiro.sabercraft.client.voyage.climb.Climbing.away(frameInterp);
+
+		if (away > 0.95F) {
+			ci.cancel();
+		} else if (away > 0.0F) {
+			poseStack.pushPose();
+			poseStack.translate(0.0F, -0.9F * away, 0.0F);
+			this.sabercraft$lowered = true;
+		}
+	}
+
+	@org.spongepowered.asm.mixin.Unique
+	private boolean sabercraft$lowered;
+
+	@Inject(method = "submitHandsWithItems", at = @At("RETURN"))
+	private void sabercraft$handsUp(float frameInterp, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, LocalPlayer player, int lightCoords, CallbackInfo ci) {
+		if (this.sabercraft$lowered) {
+			this.sabercraft$lowered = false;
+			poseStack.popPose();
 		}
 	}
 

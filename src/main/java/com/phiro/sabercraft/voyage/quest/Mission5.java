@@ -193,6 +193,7 @@ public final class Mission5 {
 				.goal("ruin.lintel")
 				.held()
 				.hour(12.0, true)
+				.music("music.voyage_omen")
 				.enter(Lintel::enter)
 				.tick(Lintel::tick);
 

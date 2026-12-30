@@ -203,6 +203,7 @@ public final class Tea {
 				.goal(s -> Where.of("dusk.observation.console").at().add(0.0, 1.3, 0.0))
 				.held()
 				.hour(4.9, true)
+				.music("music.voyage_grave")
 				.enter(s -> {
 					room(s);
 					s.show("dusk.core.gone", true);

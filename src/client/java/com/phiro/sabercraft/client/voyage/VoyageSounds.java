@@ -18,6 +18,7 @@ public final class VoyageSounds {
 	}
 
 	static void init() {
+		VoyageTraffic.init();
 		VoyageClient.on("sound", tag -> play(tag.getStringOr("id", ""), tag.getFloatOr("volume", 1.0F), tag.getFloatOr("pitch", 1.0F), VoyageClient.at(tag)));
 		VoyageClient.on("music", tag -> piece = tag.getStringOr("piece", ""));
 	}
@@ -31,6 +32,7 @@ public final class VoyageSounds {
 
 	static void tick(Minecraft client) {
 		VoyageMusic.tick(client);
+		VoyageTraffic.tick(client);
 		VoyageAmbience.tick(client);
 		VoyageDroids.tick(client);
 	}

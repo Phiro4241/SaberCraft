@@ -148,6 +148,7 @@ public final class VoyagePlay {
 	private static ArrivalFilm.@Nullable Shot camera;
 
 	public VoyagePlay(ClientGameTestContext context, TestServerContext host) {
+		listens = this;
 		this.context = context;
 		this.host = host;
 	}
@@ -298,6 +299,38 @@ public final class VoyagePlay {
 	private int[] frame = {854, 480};
 
 	/** A picture; this frame is drawn in any case, and a small window is large for as long as it takes. */
+	private List<String> musicBefore = List.of();
+	private String musicWanted = "";
+	private volatile String stageNow = "";
+	private static @org.jspecify.annotations.Nullable VoyagePlay listens;
+
+	static {
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			if (listens != null) {
+				listens.music(client);
+			}
+		});
+	}
+
+	/** Notes whatever changes in the music, and whether two pieces can be heard over each other. */
+	private void music(Minecraft client) {
+		List<String> levels = com.phiro.sabercraft.client.music.StoryMusic.levelsForTest();
+		List<String> names = levels.stream().map(level -> level.substring(0, level.indexOf(' '))).toList();
+		long loud = levels.stream().filter(level -> Integer.parseInt(level.substring(level.indexOf(' ') + 1)) > 30).count();
+
+		if (loud > 1) {
+			SaberCraft.LOGGER.warn("PLAY music: two at once: {}", levels);
+		}
+
+		String wanted = com.phiro.sabercraft.client.voyage.VoyageMusic.describe();
+
+		if (!names.equals(this.musicBefore) || !wanted.equals(this.musicWanted)) {
+			SaberCraft.LOGGER.info("PLAY music: {} {} at tick {}, wanted {}", this.stageNow, levels, client.level == null ? 0 : client.level.getGameTime(), wanted);
+			this.musicBefore = names;
+			this.musicWanted = wanted;
+		}
+	}
+
 	private void picture(String name) {
 		this.picture(TestScreenshotOptions.of(name).withSize(this.frame[0], this.frame[1]));
 	}
@@ -416,6 +449,24 @@ public final class VoyagePlay {
 					this.picture(first);
 				}
 			}
+			// strip name 12 1: so many pictures, one after so many ticks, nothing left out between them.
+			case "strip" -> {
+				Sparse.full(true);
+				this.context.waitTicks(4);
+
+				for (int i = 0; i < (int) number(words, 2, 8); i++) {
+					this.context.takeScreenshot(TestScreenshotOptions.of(first + "_" + (char) ('a' + i / 26) + (char) ('a' + i % 26)).withSize(this.frame[0], this.frame[1]));
+					this.context.waitTicks((int) number(words, 3, 1));
+				}
+
+				Sparse.full(false);
+			}
+			// follow 2 1.4 1 [0 1 0]: the camera goes along beside the player.
+			case "follow" -> {
+				Vec3 from = new Vec3(number(words, 1, 0), number(words, 2, 1), number(words, 3, 0));
+				Vec3 to = new Vec3(number(words, 4, 0), number(words, 5, 1), number(words, 6, 0));
+				this.context.runOnClient(client -> FilmPlayer.followForTest(from, to));
+			}
 			// frame 640 480 [2]: how large the window and its pictures are from now on (and how large the letters; alone: as always).
 			case "frame" -> {
 				this.frame = new int[] {(int) number(words, 1, 854), (int) number(words, 2, 480)};
@@ -508,6 +559,26 @@ public final class VoyagePlay {
 				// (Where answers are offered one of them has to be taken.)
 				if (this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk && talk.answersForTest() == 0)) {
 					this.say(-1);
+				}
+			}
+			case "sky" -> {
+				this.server(com.phiro.sabercraft.voyage.Skies::passForTest);
+				float most = 0.0F;
+				String last = "";
+
+				for (int i = 0; i < 10; i++) {
+					this.context.waitTicks(10);
+					last = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageTraffic.told());
+
+					if (last.endsWith("2") || last.endsWith("1")) {
+						most = Math.max(most, Float.parseFloat(last.split(" ")[1]));
+					}
+				}
+
+				SaberCraft.LOGGER.info("PLAY sky over {}: heard at most {}, now {}", first, most, last);
+
+				if (words.length > 2 && (first.equals("heard") ? most < number(words, 2, 0.5) : most > number(words, 2, 0.05))) {
+					throw new IllegalStateException("a fly-by is " + (first.equals("heard") ? "not heard" : "heard") + ": at most " + most);
 				}
 			}
 			case "through" -> this.through(words);

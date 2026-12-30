@@ -1873,6 +1873,30 @@
       }
     ]
   },
+  "music.voyage_omen": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/omen",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_vigil": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/vigil",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_grave": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/grave",
+        "stream": true
+      }
+    ]
+  },
   "music.voyage_oldquay": {
     "sounds": [
       {

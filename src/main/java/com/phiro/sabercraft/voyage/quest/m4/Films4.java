@@ -87,7 +87,7 @@ public final class Films4 {
 	private static Film alarm() {
 		return Film.of("m4.alarm")
 				.stand(s -> Yard.STAIR)
-				.music("none")
+				.music("music.voyage_omen")
 				.at(0, s -> {
 					Yard.empty(s);
 					s.showNow("fort.alarm", false);

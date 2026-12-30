@@ -21,7 +21,7 @@ from voyage_audio import look  # noqa: E402
 from voyage_audio.core import db, limit, read_ogg, true_peaks, write_loop, write_ogg  # noqa: E402
 from voyage_audio.themes import PIECES  # noqa: E402
 
-for module in ("harbour", "basin", "empire", "fights", "heart"):
+for module in ("harbour", "basin", "empire", "fights", "heart", "shadow"):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voyage_audio", module + ".py")):
         __import__("voyage_audio." + module)
 

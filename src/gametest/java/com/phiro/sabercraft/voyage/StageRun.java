@@ -202,6 +202,7 @@ public final class StageRun {
 			run.enter(stage);
 			book.ticks += run.goes(stage, ticks);
 			book.stages++;
+			com.phiro.sabercraft.SaberCraft.LOGGER.info("MUSIC {} [{}] in {} {} {} {}", stage, s.musicTold(), s.place(), s.zone("area."), s.zone("quarter."), s.zone("in."));
 
 			if (book.who) {
 				run.who();

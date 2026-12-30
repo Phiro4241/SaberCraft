@@ -161,6 +161,7 @@ public final class Afternoon {
 		quest.stage("ready")
 				.goal(s -> Where.of("town.quay.lamp").at().add(0.0, 2.4, 0.0))
 				.talk("sefa", "m8.list")
+				.music("~vigil")
 				.enter(s -> {
 					board(s);
 					s.set("m8.owed", TASKS.stream().anyMatch(task -> task.helped.test(s)));
@@ -192,6 +193,7 @@ public final class Afternoon {
 				.goal(Afternoon::nearest)
 				.words(s -> Integer.toString(left(s)))
 				.hour(Double.NaN, true)
+				.music("~vigil")
 				.enter(Afternoon::begin)
 				.tick(Afternoon::tick)
 				.talk("sefa", s -> over(s) ? "m8.sefa.over" : "m8.sefa.board");

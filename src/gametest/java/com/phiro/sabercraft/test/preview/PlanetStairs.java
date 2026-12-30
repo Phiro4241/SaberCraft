@@ -26,6 +26,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.phiro.sabercraft.planet.Holds;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
@@ -123,8 +124,44 @@ public final class PlanetStairs {
 			}
 		}
 
-		System.out.println(count + " ladders, " + bad + " faults");
+		int hidden = 0;
+
+		// What can be climbed and shows nothing itself (nets, rope ladders, roots): hands need something they can be seen to hold.
+		for (int x = in[0]; x <= in[2]; x++) {
+			for (int z = in[1]; z <= in[3]; z++) {
+				for (int y = 1; Osmara.land(x, z) && y < Osmara.HEIGHT - 3; y++) {
+					if (!stairs.hidden(x, y, z)) {
+						continue;
+					}
+
+					int top = y;
+
+					while (stairs.hidden(x, top + 1, z)) {
+						top++;
+					}
+
+					hidden++;
+
+					for (int at = y; at <= top; at++) {
+						if (!Holds.seen(x, at, z, y, top)) {
+							bad++;
+							System.out.println("FAULT nothing for the hands at " + x + " " + at + " " + z + " of " + y + " to " + top);
+							break;
+						}
+					}
+
+					y = top;
+				}
+			}
+		}
+
+		System.out.println(count + " ladders, " + hidden + " other holds, " + bad + " faults");
 		return bad == 0 ? 0 : 1;
+	}
+
+	private boolean hidden(int x, int y, int z) {
+		BlockState state = this.map.at(x, y, z);
+		return state != null && (state.is(Blocks.TWISTING_VINES) || state.is(Blocks.TWISTING_VINES_PLANT));
 	}
 
 	private boolean ladder(int x, int y, int z) {
