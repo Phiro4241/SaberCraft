@@ -67,7 +67,7 @@ jorin: ... Er erinnert sich noch an das Lied? | ... He still remembers the song?
 ~: Für einen Moment lächelt er. <<set c2.jorin.corin; does jorin almost*1.8, still>> | For a moment he smiles.
 -> say2
 @back
-jorin: Nach neunzehn Stunden. Zwei Stunden vorher hatten mich die Soldaten gefunden. <<set tmp.said.back>> | After nineteen hours. The soldiers had found me two hours before.
+jorin: Nach neunzehn Stunden. Kurz vorher hatten mich die Soldaten gefunden. <<set tmp.said.back>> | After nineteen hours. The soldiers had found me just before that.
 @say2
 jorin: Sonst noch etwas? | Anything else?
 + [c2.lamp.lit, !tmp.said.lamp] Die Lampe am Kai brennt für dich. | The lamp on the quay is burning for you. -> lit

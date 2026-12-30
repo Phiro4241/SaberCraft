@@ -529,7 +529,7 @@ public final class VoyageSession {
 	private int filmed = -1000;
 	/** The mission that was finished last, and when: its successor's card says so. */
 	private String over = "";
-	private int overAt;
+	private int overAt = -1000;
 	/** So long until the words of a fade have the picture for themselves (0: none are on their way). */
 	private int wordsIn;
 	private String words = "";
@@ -700,7 +700,8 @@ public final class VoyageSession {
 		this.save();
 
 		if (q.main()) {
-			this.after(40, this::nextMain);
+			// (After a film straight away: the card of the next one comes before the world is seen again.)
+			this.after(this.ticks - this.filmed <= 2 ? 1 : 40, this::nextMain);
 		}
 	}
 

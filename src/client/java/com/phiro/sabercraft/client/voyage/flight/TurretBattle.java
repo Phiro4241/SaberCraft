@@ -585,16 +585,31 @@ final class TurretBattle extends Battle {
 	}
 
 	/** How the star destroyers lie (turned, nose down, leaning) and how large each one is. */
-	private static final float[][] FLEET = {{118.0F, 4.0F, -16.0F, 1.7F}, {32.0F, -2.0F, -12.0F, 1.3F}, {-14.0F, -2.0F, 10.0F, 1.15F}, {6.0F, 7.0F, -5.0F, 2.5F}};
+	static final float[][] FLEET = {{118.0F, 4.0F, -16.0F, 1.7F}, {32.0F, -2.0F, -12.0F, 1.3F}, {-14.0F, -2.0F, 10.0F, 1.15F}, {6.0F, 7.0F, -5.0F, 2.5F}};
 
 	/**
 	 * Where the star destroyers are: one ahead to the right, across the way, one on either side, and the
 	 * flagship behind, above the Falcon: it comes closer and closer, one looks up at its belly.
 	 */
 	private Vec3[] fleet(float partial) {
-		double on = 1.0 - Math.exp(-(this.time + partial) / 2600.0);
-		return new Vec3[] {new Vec3(-300.0 + 60.0 * on, 62.0, 590.0 - 45.0 * on), new Vec3(-395.0 + 15.0 * on, 54.0, 0.0 + 100.0 * on), new Vec3(405.0 - 15.0 * on, 84.0, -260.0 + 110.0 * on),
-				new Vec3(-120.0 + 40.0 * on, 285.0 - 15.0 * on, -940.0 + 190.0 * on)};
+		Vec3[] at = new Vec3[FLEET.length];
+
+		for (int i = 0; i < at.length; i++) {
+			at[i] = fleet(i, this.time + partial);
+		}
+
+		return at;
+	}
+
+	/** One of them, so many ticks after the battle began. */
+	static Vec3 fleet(int which, double time) {
+		double on = 1.0 - Math.exp(-time / 2600.0);
+		return switch (which) {
+			case 0 -> new Vec3(-300.0 + 60.0 * on, 62.0, 590.0 - 45.0 * on);
+			case 1 -> new Vec3(-395.0 + 15.0 * on, 54.0, 100.0 * on);
+			case 2 -> new Vec3(405.0 - 15.0 * on, 84.0, -260.0 + 110.0 * on);
+			default -> new Vec3(-120.0 + 40.0 * on, 285.0 - 15.0 * on, -940.0 + 190.0 * on);
+		};
 	}
 
 	/** The two at its sides fire at the Falcon now and then, and miss: pairs of bolts that pass over it or under it. */

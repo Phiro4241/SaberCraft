@@ -120,6 +120,13 @@ public final class FalconVisuals implements InteriorVisuals {
 		b.sun(null, 0.0F).white().worldLight();
 		hatch(b);
 		InteriorClient.Jump jump = InteriorClient.jump(plot.origin(), plot.level());
+
+		if (jump == null && com.phiro.sabercraft.client.voyage.flight.SpaceWindows.jumping()) {
+			// (Phase 34: the second chapter begins on the way through hyperspace, however long one walks about there.)
+			FalconJump.draw(b, new InteriorClient.Jump(com.phiro.sabercraft.network.InteriorJumpPayload.TUNNEL, 0L, 1), 0.5F, seconds);
+			return;
+		}
+
 		FalconJump.draw(b, jump, jump != null ? InteriorClient.progress(jump, plot.level(), partial) : 0.0F, seconds);
 	}
 

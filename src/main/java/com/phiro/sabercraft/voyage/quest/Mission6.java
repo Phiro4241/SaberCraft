@@ -282,8 +282,12 @@ public final class Mission6 {
 		Sit.down(s, Supper.seat());
 		s.sound("voyage.cloth_flap", null, 0.4F, 1.2F);
 		s.after(16, () -> s.talk("m6.supper", () -> {
-			s.set("m6.ate");
-			Sit.up(s, Supper.up());
+			// (Everybody gets up, clears the table and stands about: a moment of black is as long as that takes.)
+			s.fade(10, 14, 18, "");
+			s.after(12, () -> {
+				s.set("m6.ate");
+				Sit.up(s, Supper.up());
+			});
 		}, "dax", "mira", "kestrel", "rorrak", "elin", "tamsin"));
 	}
 

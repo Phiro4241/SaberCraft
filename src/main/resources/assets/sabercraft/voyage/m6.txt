@@ -157,10 +157,10 @@ elin: Du siehst traurig aus. | You look sad.
 dax: Jetzt? Draußen ist Flut. | Now? The tide's in.
 * Ich bleibe oben auf dem Kai. | I'll stay up on the quay.
 * Ich weiß. | I know.
-dax: Na gut. Dann nimm eine Lampe mit. Wir warten auf dich. <<set m6.ate>> | All right. Take a lamp with you, then. We'll wait up for you.
+dax: Na gut. Dann nimm eine Lampe mit. Wir warten auf dich. | All right. Take a lamp with you, then. We'll wait up for you.
 -> END
 @up
-~: Dax will dich aufhalten, aber Mira legt ihm die Hand auf den Arm. <<set m6.ate; does dax almost*1.4, still; does mira rest@dax>> | Dax wants to stop you, but Mira lays a hand on his arm.
+~: Dax will dich aufhalten, aber Mira legt ihm die Hand auf den Arm. <<does dax almost*1.4, still; does mira rest@dax>> | Dax wants to stop you, but Mira lays a hand on his arm.
 
 # --- Those who stayed at the table, if one turns round once more.
 == m6.after.dax
@@ -203,7 +203,7 @@ sefa: Ich komme jeden Abend hierher. Bisher war es immer dunkel. | I come here e
 @line
 ~: Sie schlägt das alte Hafenbuch auf. | She opens the old harbour book. <<does sefa read:book>>
 sefa: Hier steht es: „Ilyra Voss, mit achtundzwanzig Kindern. Abgefahren.“ Zurückgekommen ist nie jemand. | Here it is: "Ilyra Voss, with twenty-eight children. Departed." Nobody ever came back.
-* Ilyra Voss? Ich trage ihr Lichtschwert. Wer war sie? | Ilyra Voss? I carry her lightsaber. Who was she?
+* Ilyra Voss! Ich trage ihr Lichtschwert. Aber wer war sie wirklich? | Ilyra Voss! I carry her lightsaber. But who was she really?
 * Ich kenne ihre Stimme aus einer Botschaft. Hast du sie gekannt? | I know her voice from a message. Did you know her? -> knew
 sefa: Dann ist das da ihr Schwert ... Sie hat das Kaihaus geleitet. Eine Jedi, die sich hier versteckt hat. Das wussten alle, und keiner hat darüber geredet. | So that's her blade you have there ... She ran the Quay House. A Jedi in hiding. Everybody knew it, and nobody talked about it. <<mood sefa sad>>
 -> go

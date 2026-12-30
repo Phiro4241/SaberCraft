@@ -441,6 +441,12 @@ public final class VoyagePlay {
 			case "meet" -> this.meet(first, number(words, 2, 20.0));
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
+			// around name x y z yaw [size [smaller]]: the six sides of the world seen from that point of the map, as the main menu wants them.
+			case "around" -> {
+				Vec3 at = new Vec3(number(words, 2, 0.0), number(words, 3, 0.0), number(words, 4, 0.0));
+				new Around(this.context, still -> this.host.runOnServer(server -> server.tickRateManager().setFrozen(still)))
+						.take(at, (float) number(words, 5, 0.0), (int) number(words, 6, 512), (int) number(words, 7, 1), first);
+			}
 			case "shot" -> {
 				this.context.waitTicks(1);
 				this.feet();

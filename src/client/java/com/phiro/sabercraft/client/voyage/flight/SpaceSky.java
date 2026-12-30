@@ -107,13 +107,18 @@ public final class SpaceSky {
 		}
 
 		CameraRenderState camera = context.levelState().cameraRenderState;
-		FRAME.x = camera.pos.x - base.x;
-		FRAME.y = camera.pos.y - base.y;
-		FRAME.z = camera.pos.z - base.z;
-		FRAME.seconds = client.level.getGameTime() % 20480L / 20.0 + client.getDeltaTracker().getGameTimeDeltaPartialTick(false) / 20.0;
+		paint(target, camera.pos.subtract(base), camera.viewRotationMatrix, client.level.getGameTime() % 20480L / 20.0 + client.getDeltaTracker().getGameTimeDeltaPartialTick(false) / 20.0);
+	}
+
+	/** Draws it as seen from a point of the arena, wherever nothing stands before it. */
+	static void paint(RenderTarget target, Vec3 eye, Matrix4fc view, double seconds) {
+		FRAME.x = eye.x;
+		FRAME.y = eye.y;
+		FRAME.z = eye.z;
+		FRAME.seconds = seconds;
 		FRAME.zeroToOne = RenderSystem.getDevice().getDeviceInfo().isZZeroToOne();
-		FRAME.camera(new Matrix4f(PROJECTION).mul(camera.viewRotationMatrix));
-		FRAME.pixel = 2.0F / (target.height * Math.abs(camera.projectionMatrix.m11()));
+		FRAME.camera(new Matrix4f(PROJECTION).mul(view));
+		FRAME.pixel = 2.0F / (target.height * Math.abs(PROJECTION.m11()));
 		FRAME.flash = flash;
 		FRAME.colour = flashColour;
 		pass.draw(target, FRAME::write);

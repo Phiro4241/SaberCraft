@@ -7,6 +7,7 @@ import java.util.Map;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -148,6 +149,12 @@ public final class VoyageHud implements HudElement {
 
 	static void init() {
 		HudElementRegistry.addLast(SaberCraft.id("voyage"), new VoyageHud());
+		// (The lines under a place's name lie in the middle of the picture, and the crosshair in the middle of them.)
+		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, vanilla -> (graphics, delta) -> {
+			if (!titled()) {
+				vanilla.extractRenderState(graphics, delta);
+			}
+		});
 		VoyageClient.on("hint", tag -> hint = new Passing("hint", tag.getStringOr("key", ""), "", Math.max(90, needed(tag.getStringOr("key", "")) + 16)));
 		VoyageClient.on("lesson", tag -> {
 			String id = tag.getStringOr("id", "");

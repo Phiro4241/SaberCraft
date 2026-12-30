@@ -59,6 +59,7 @@ public final class FlightClient implements Seat.Holder {
 		VoyageClient.on("flight", FlightClient::word);
 		SpaceSky.init();
 		FlightScene.init();
+		SpaceWindows.init();
 		FlightHud.init();
 		ClientTickEvents.END_CLIENT_TICK.register(FlightClient::tick);
 	}

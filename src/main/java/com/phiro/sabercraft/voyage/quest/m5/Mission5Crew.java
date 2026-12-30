@@ -25,7 +25,7 @@ public final class Mission5Crew {
 		s.cast("elin", "falcon:couch.1").pose(Actor.Pose.SIT).act("write").hold("drawing");
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("tinker");
 		s.cast("mira", "falcon:hold.north").act("read").hold("datapad");
-		s.cast("dax", Where.falcon(24.4, 7.0, 34.4, -60.0F)).act("weigh");
+		s.cast("dax", Where.falcon(23.7, 7.0, 26.8, 70.0F)).act("weigh");
 		s.cast("rorrak", "falcon:galley").act("cook");
 		s.cast("m31", Where.falcon(17.6, 7.0, 32.2, 150.0F));
 

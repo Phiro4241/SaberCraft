@@ -65,10 +65,10 @@ public final class GraveFilms {
 
 					// (Nine flowers, whoever is there.)
 					if (end.equals("jorin.wenna")) {
-						s.actor("wenna").at(by(s, 195.6, 148.9, Grave.STONE)).pose(Actor.Pose.STAND).act("talk");
+						s.actor("wenna").at(by(s, 194.6, 148.3, Grave.STONE)).pose(Actor.Pose.STAND).act("talk");
 						s.actor("bo").at(by(s, 196.6, 147.0, Grave.STONE)).pose(Actor.Pose.STAND).act("");
 					} else if (s.actor("bo") != null) {
-						s.actor("bo").at(by(s, 195.4, 148.7, Grave.STONE)).pose(Actor.Pose.KNEEL).act("pray");
+						s.actor("bo").at(by(s, 194.3, 148.2, Grave.STONE)).pose(Actor.Pose.KNEEL).act("pray");
 					}
 
 					s.dismiss("oswin");

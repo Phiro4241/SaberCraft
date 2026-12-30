@@ -136,6 +136,12 @@ public final class HudArt {
 		float wide = keyWide + 6.0F + ink.width(words, Ink.TEXT);
 		float x = Math.round(cx - wide / 2.0F);
 		float y = cy + 18.0F;
+
+		// (A long list of what is to be done reaches down beside the crosshair: the words end before it.)
+		if (y - 4.0F < goalsFoot && x + wide + 12.0F > goalsLeft) {
+			x = Math.round(Math.max(8.0F, goalsLeft - wide - 12.0F));
+		}
+
 		int mid = Ink.tone(0x04141A, 0.66F);
 		int none = Ink.tone(0x04141A, 0.0F);
 		ink.sweep(x - 22.0F, y - 4.0F, x - 2.0F, y + 11.0F, none, mid);

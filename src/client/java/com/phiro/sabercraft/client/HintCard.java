@@ -21,6 +21,9 @@ import net.minecraft.util.Util;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.story.StoryClient;
+import com.phiro.sabercraft.client.voyage.FilmPlayer;
+import com.phiro.sabercraft.client.voyage.VoyageClient;
+import com.phiro.sabercraft.client.voyage.VoyageHud;
 
 /**
  * Phase 28: the card of the one-time hints ({@link Hints}). They were Minecraft's own toasts, at
@@ -118,7 +121,7 @@ public final class HintCard implements HudElement {
 		// A screen open (a dialog, a menu, the inventory), a film, a mission's title card or the HUD
 		// hidden: the card waits.
 		if (client.player == null || client.gui.screen() != null || client.gui.hud.isHidden() || com.phiro.sabercraft.client.story.StoryCinema.active()
-				|| StoryClient.titleShowing()) {
+				|| StoryClient.titleShowing() || busy()) {
 			last = null;
 			return;
 		}
@@ -161,6 +164,11 @@ public final class HintCard implements HudElement {
 			graphics.text(client.font, line, x + 18, ty, 0xFFFFFFFF, false);
 			ty += 12;
 		}
+	}
+
+	/** The second chapter: a film, a place's name in the middle of the picture, or hands that hold no blade (what the hints are about). */
+	private static boolean busy() {
+		return VoyageClient.active() && (FilmPlayer.running() || VoyageHud.titled() || VoyageClient.has("tmp.bound") || VoyageClient.has("tmp.unarmed"));
 	}
 
 	/**

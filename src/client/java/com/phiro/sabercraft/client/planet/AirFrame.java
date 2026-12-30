@@ -49,6 +49,8 @@ public final class AirFrame {
 	/** Whether depth in the picture runs 0..1 (else -1..1). */
 	public boolean zeroToOne = true;
 	public boolean sky = true;
+	/** Whether the sun in the picture throws rays across it: not where six pictures have to fit together all round. */
+	public boolean rays = true;
 	/** Size of a pixel in radians. */
 	public float pixel = 0.002F;
 	/** How far the wind has carried the dust. */
@@ -115,7 +117,7 @@ public final class AirFrame {
 		float sx = 0.5F;
 		float sy = 0.5F;
 
-		if (seen.w > 0.05F && sun.y > -0.09F) {
+		if (this.rays && seen.w > 0.05F && sun.y > -0.09F) {
 			sx = seen.x / seen.w * 0.5F + 0.5F;
 			sy = seen.y / seen.w * 0.5F + 0.5F;
 			float outside = Math.max(Math.max(-sx, sx - 1.0F), Math.max(-sy, sy - 1.0F));

@@ -35,7 +35,7 @@ import com.phiro.sabercraft.voyage.fight.Boss;
  * What was found is told in the log ({@code JUMP ...}); the play command {@code jumps} fails if there was anything.
  *
  * <p>Of everybody else it is only told ({@code SEEN ...}, for whoever looks after that place) when they are suddenly there, gone
- * or elsewhere before the player's eyes.
+ * or elsewhere before the player's eyes, or ({@code TURNED ...}) where the player only happens to look the other way.
  */
 final class VoyageJumps {
 	/** How far a fighter may be moved behind the black after a film (blocks): a step to one side. */
@@ -248,7 +248,8 @@ final class VoyageJumps {
 				if (counts) {
 					tell(jump.told());
 				} else {
-					SaberCraft.LOGGER.info("SEEN {} {}", jump.who, jump.where);
+					// (TURNED: somebody who looks the other way in that moment would have seen it.)
+					SaberCraft.LOGGER.info("{} {} {}", jump.most > 0.0 ? "TURNED" : "SEEN", jump.who, jump.where);
 				}
 
 				all.remove();
@@ -275,16 +276,16 @@ final class VoyageJumps {
 			Vec3 before = OTHERS.get(one.getKey());
 
 			if (before == null && !OTHERS.isEmpty()) {
-				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
 			} else if (before != null && before.distanceTo(one.getValue()) > 0.9) {
-				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
+				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), faces(s, before) || faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
 						one.getValue().z, before.x, before.y, before.z, on)));
 			}
 		}
 
 		for (Map.Entry<String, Vec3> one : SIGHT.entrySet()) {
 			if (!here.containsKey(one.getKey()) && !FIGHTERS.contains(one.getKey()) && one.getValue().distanceTo(s.pos()) < NEAR - 2.0) {
-				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly gone from %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly gone from %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
 			}
 		}
 
@@ -294,13 +295,13 @@ final class VoyageJumps {
 		SIGHT.putAll(seen);
 	}
 
-	private static boolean sees(VoyageSession s, Vec3 eye) {
+	private static boolean faces(VoyageSession s, Vec3 eye) {
 		Vec3 to = eye.subtract(s.eye());
+		return to.length() <= 0.5 || to.normalize().dot(s.player().getViewVector(1.0F)) >= 0.62;
+	}
 
-		if (to.length() > 0.5 && to.normalize().dot(s.player().getViewVector(1.0F)) < 0.62) {
-			return false;
-		}
-
+	/** Nothing is between them, whichever way the player looks. */
+	private static boolean sees(VoyageSession s, Vec3 eye) {
 		return s.level().clip(new net.minecraft.world.level.ClipContext(s.world(s.eye()), s.world(eye), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()))
 				.getType() == net.minecraft.world.phys.HitResult.Type.MISS;
 	}

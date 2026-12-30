@@ -178,6 +178,8 @@ public final class Arrival {
 
 	private static void alarm(VoyageSession s) {
 		s.unset("tmp.manned");
+		s.set("m1.out");
+		s.set("tmp.hunted");
 		s.cast("dax", "falcon:pilot").pose(Actor.Pose.SIT).act("steer");
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("type");
 		s.cast("rorrak", "falcon:engine.drive").act("repair").hold("wrench");
@@ -268,6 +270,7 @@ public final class Arrival {
 	}
 
 	private static void turret(VoyageSession s) {
+		s.set("m1.out");
 		s.cast("dax", "falcon:pilot").pose(Actor.Pose.SIT).act("steer");
 		s.cast("mira", "falcon:copilot").pose(Actor.Pose.SIT).act("type");
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("type");
@@ -355,6 +358,7 @@ public final class Arrival {
 				// Out of the jump, over the edge of the planet.
 				.shot(140, Point.at(13.0, 127.0, -34.0), Point.at(-26.0, 96.0, 300.0), Point.at(10.0, 125.0, -30.0), Point.at(-26.0, 98.0, 300.0))
 				.free().without().fadeIn(18).white()
+				.at(0, s -> s.set("m1.out"))
 				// (One flight through all shots: out of the jump, slower and slower, and on over the planet.)
 				.at(0, s -> ship(s, Track.flight(5.0, 121.0, -262.0).to(8, 4.6, 120.2, -74.0).to(8, 4.0, 119.6, -2.0).to(8, 3.2, 119.1, 30.0).to(16, 1.8, 118.4, 56.0).to(100, -8.0, 116.0, 128.0).to(210, -26.0, 110.5, 250.0).to(210, -48.0, 104.0, 372.0)))
 				.show(10, s -> s.sound("voyage.engine_pass", null, 1.0F, 0.8F))

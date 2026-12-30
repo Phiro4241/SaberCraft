@@ -127,6 +127,7 @@ public final class OsmaraAir {
 		f.wind = Weather.wind(partial);
 		f.zeroToOne = RenderSystem.getDevice().getDeviceInfo().isZZeroToOne();
 		f.camera(new Matrix4f(PROJECTION).mul(camera.viewRotationMatrix), (float) target.width / target.height);
+		f.rays = !camera.isPanoramicMode;
 		f.pixel = 2.0F / (target.height * Math.abs(camera.projectionMatrix.m11()));
 		f.rooms.clear();
 		Vec3 eye = new Vec3(f.x, f.y, f.z);

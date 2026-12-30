@@ -76,7 +76,7 @@ final class Yard {
 		c.prop("shrub_dry", 289.0, F, 348.0, 0, 2);
 		c.prop("tuft_flower", 291.4, F, 347.9, 0, 0);
 		c.prop("tuft", 296.6, F, 350.8, 0, 1);
-		c.prop("pad_number", 294.0, F, 349.6, 180, 3 + (2 << 2));
+		c.prop("pad_number", 294.0, F, 349.6, 0, 3 + (2 << 2));
 		c.prop("lantern_off", 291.5, F + 1, 347.5, 0, 0);
 	}
 
