@@ -1873,30 +1873,6 @@
       }
     ]
   },
-  "music.voyage_omen": {
-    "sounds": [
-      {
-        "name": "sabercraft:music/voyage/omen",
-        "stream": true
-      }
-    ]
-  },
-  "music.voyage_vigil": {
-    "sounds": [
-      {
-        "name": "sabercraft:music/voyage/vigil",
-        "stream": true
-      }
-    ]
-  },
-  "music.voyage_grave": {
-    "sounds": [
-      {
-        "name": "sabercraft:music/voyage/grave",
-        "stream": true
-      }
-    ]
-  },
   "music.voyage_oldquay": {
     "sounds": [
       {
@@ -2205,6 +2181,30 @@
     "sounds": [
       {
         "name": "sabercraft:music/voyage/sting_tide",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_omen": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/omen",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_vigil": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/vigil",
+        "stream": true
+      }
+    ]
+  },
+  "music.voyage_grave": {
+    "sounds": [
+      {
+        "name": "sabercraft:music/voyage/grave",
         "stream": true
       }
     ]
@@ -3808,6 +3808,22 @@
       }
     ]
   },
+  "voyage.force_catch": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_catch",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.force_hold": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/force_hold",
+        "attenuation_distance": 20
+      }
+    ]
+  },
   "voyage.force_fail": {
     "sounds": [
       {
@@ -4235,6 +4251,18 @@
       }
     ]
   },
+  "voyage.rifle_ready": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/rifle_ready1",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/rifle_ready2",
+        "attenuation_distance": 22
+      }
+    ]
+  },
   "voyage.machine_stamp": {
     "sounds": [
       {
@@ -4651,6 +4679,14 @@
       {
         "name": "sabercraft:voyage/flight_crash",
         "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.ship_ram": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ship_ram",
+        "attenuation_distance": 96
       }
     ]
   },

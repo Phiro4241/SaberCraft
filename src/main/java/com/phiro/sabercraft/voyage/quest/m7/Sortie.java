@@ -103,6 +103,7 @@ public final class Sortie {
 		radio.must("turbines", "kesh", "m7.s3.turbines");
 		radio.must("collapse", "kesh", "m7.s3.collapse");
 		radio.may("hunter", "kesh", "m7.s3.hunter");
+		radio.may("hunter.above", "kesh", "m7.s3.above");
 		radio.may("hunter.crash", "kesh", "m7.s3.crash");
 		radio.must("mate.hit", "kesh", "m7.s3.hit");
 		radio.must("wreck.out", "kesh", "m7.s3.out");

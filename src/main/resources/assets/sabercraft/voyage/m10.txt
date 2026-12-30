@@ -290,7 +290,7 @@ $m10.lift.hale = Sag Elin, dass ich hier oben auf sie warte. | Tell Elin I'm wai
 
 == m10.trooper
 ~: Ein Soldat sitzt auf dem Boden. Seinen Helm hat er neben sich gelegt. | A trooper is sitting on the ground. He has put his helmet down beside him. <<does trooper look@down>>
-trooper: Direktorin Thorne hat gesagt, wir können nach Hause gehen. | Director Thorne told us we could go home.
+trooper: Direktorin Thorne hat gesagt, wir können nach Hause gehen. | Director Thorne told us we could go home. <<mood trooper low>>
 * Dann geh nach Hause. | Then go home.
 * Und wo ist das? | And where is that? -> where
 trooper: Ja. Das mache ich. | Yes. I'll do that.

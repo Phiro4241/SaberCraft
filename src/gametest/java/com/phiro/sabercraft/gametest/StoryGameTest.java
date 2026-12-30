@@ -129,6 +129,8 @@ public class StoryGameTest implements FabricClientGameTest {
 	/** Every text in German and English: the mod's files alike, every dialog line and answer there. */
 	private void languages() {
 		List<String> missing = this.context.computeOnClient(client -> SaberLanguage.missingForTest());
+		// Phase 34: the signs aboard the Falcon are drawn letter by letter.
+		missing.addAll(com.phiro.sabercraft.client.interior.FalconSigns.unwritten());
 		check(missing.isEmpty(), "texts only in one language: " + missing.stream().limit(10).toList());
 		List<String> keys = new ArrayList<>(StoryTesting.dialogKeys());
 		keys.addAll(StoryTesting.otherKeys());

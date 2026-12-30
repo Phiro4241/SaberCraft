@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
-import com.phiro.sabercraft.client.voyage.craft.Fighters;
+import com.phiro.sabercraft.client.voyage.craft.Ties;
 
 /**
  * Phase 34: a fight in space, reckoned by the player's own client twenty times a second and drawn in
@@ -447,8 +447,8 @@ abstract class Battle {
 
 	void drawShip(MeshBuilder b, Ship ship, int detail, float seconds) {
 		switch (ship.kind) {
-			case TIE -> Fighters.tie(b, 0, 1.0F, detail, seconds);
-			case RAM -> Fighters.tie(b, 1, 1.0F, detail, seconds);
+			case TIE -> Ties.fighter(b, 0, 1.0F, detail, seconds);
+			case RAM -> Ties.fighter(b, 1, 1.0F, detail, seconds);
 			default -> {
 			}
 		}

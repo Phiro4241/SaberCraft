@@ -8,6 +8,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.SaberCraft;
+import com.phiro.sabercraft.client.planet.Puffs;
 
 /** Phase 34: what is seen for a moment in the second chapter (dust, sparks, blasts...) and the shaking of the picture. */
 public final class VoyageEffects {
@@ -31,7 +32,11 @@ public final class VoyageEffects {
 	}
 
 	static void init() {
-		VoyageClient.on("effect", tag -> show(tag.getStringOr("name", ""), VoyageClient.at(tag), tag.getDoubleOr("size", 1.0)));
+		VoyageClient.on("effect", tag -> {
+			Puffs.carry(tag.getDoubleOr("vx", 0.0), tag.getDoubleOr("vy", 0.0), tag.getDoubleOr("vz", 0.0));
+			show(tag.getStringOr("name", ""), VoyageClient.at(tag), tag.getDoubleOr("size", 1.0));
+			Puffs.carry(0.0, 0.0, 0.0);
+		});
 		VoyageClient.on("shake", tag -> shake((float) tag.getDoubleOr("strength", 0.5), tag.getIntOr("ticks", 10)));
 	}
 

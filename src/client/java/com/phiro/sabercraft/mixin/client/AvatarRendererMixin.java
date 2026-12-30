@@ -62,6 +62,14 @@ public abstract class AvatarRendererMixin {
 			com.phiro.sabercraft.client.voyage.climb.Climbing.extract(state, climb);
 		}
 
+		// Phase 34: the hand stretched out to what the Force holds.
+		float[] force = posture != null || climb != null ? null : com.phiro.sabercraft.client.voyage.fight.ForceHand.pose(avatar, partialTicks);
+		((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState) state).setData(com.phiro.sabercraft.client.voyage.fight.ForceHand.POSE, force);
+
+		if (force != null) {
+			com.phiro.sabercraft.client.voyage.fight.ForceHand.extract(state, force);
+		}
+
 		OutfitClient.Look look = OutfitClient.look(avatar.getUUID());
 
 		// A character's cape belongs to the costume: it shows even when the player turned the

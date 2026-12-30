@@ -93,6 +93,8 @@ public final class FlightPreview {
 		this.battle = switch (what) {
 			case "turret" -> new TurretBattle(out, 1.0F, 5L, List.of("tie:3 left", "tie:4 wait:6 ram:1 front", "tie:3 behind ram:2"), 0);
 			case "turret2" -> new TurretBattle(out, 1.0F, 6L, List.of("tie:3 left", "tie:4 wait:3 ram:1 front", "tie:3 behind ram:2"), 1);
+			// (Nobody shoots: it gets through.)
+			case "ram" -> new TurretBattle(out, 1.0F, 5L, List.of("ram:1 front"), 0);
 			case "cave" -> new SortieBattle(out, hard, seed, List.of("cave"), 0);
 			case "convoy" -> new SortieBattle(out, hard, seed, SORTIE, 0);
 			case "gate" -> new SortieBattle(out, hard, seed, SORTIE, 1);
@@ -171,11 +173,11 @@ public final class FlightPreview {
 		}
 
 		if (best == null) {
-			return new Eye2(0.0F, -8.0F, false);
+			return new Eye2(this.yaw, Math.min(this.pitch, -4.0F), false);
 		}
 
 		Vec3 to = Battle.lead(eye, best.pos(), best.moved(), 15.0).subtract(eye);
-		return new Eye2((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), to.length() < 220.0);
+		return new Eye2((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), to.length() < 220.0 && best.kind != Ship.Kind.RAM);
 	}
 
 	/** From beside the first ship of a kind, instead of the pilot's place (null: from there). */
@@ -200,6 +202,11 @@ public final class FlightPreview {
 			// (LOOK_30_-8: from where one sits, turned by so much and so much up.)
 			if (words[0].equals("LOOK")) {
 				eye = new Battle.Eye(eye.at(), Float.parseFloat(words[1]), Float.parseFloat(words[2]), 0.0F);
+			}
+
+			// (AT_10_60_-300_180_-8: from any place, turned by so much and so much up.)
+			if (words[0].equals("AT")) {
+				eye = new Battle.Eye(new Vec3(Double.parseDouble(words[1]), Double.parseDouble(words[2]), Double.parseDouble(words[3])), Float.parseFloat(words[4]), Float.parseFloat(words[5]), 0.0F);
 			}
 
 			double far = words.length > 1 ? Double.parseDouble(words[1]) : 30.0;

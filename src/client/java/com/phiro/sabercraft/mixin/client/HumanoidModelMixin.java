@@ -48,6 +48,13 @@ public abstract class HumanoidModelMixin {
 
 		if (climb != null) {
 			climb.apply((HumanoidModel<?>) (Object) this);
+			return;
+		}
+
+		float[] force = ((FabricRenderState) state).getData(com.phiro.sabercraft.client.voyage.fight.ForceHand.POSE);
+
+		if (force != null) {
+			com.phiro.sabercraft.client.voyage.fight.ForceHand.apply((HumanoidModel<?>) (Object) this, state.mainArm, force);
 		}
 	}
 }

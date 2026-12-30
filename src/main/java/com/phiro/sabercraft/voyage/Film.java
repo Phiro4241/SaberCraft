@@ -294,7 +294,7 @@ public final class Film {
 	public static int reading(String key) {
 		int german = Script.texts(true).getOrDefault(Script.PREFIX + key, "").length();
 		int english = Script.texts(false).getOrDefault(Script.PREFIX + key, "").length();
-		return Math.min(150, 26 + (int) (Math.max(german, english) * 1.25));
+		return Math.min(260, 26 + (int) (Math.max(german, english) * 1.25));
 	}
 
 	public Film title(int at, int ticks, String key, String under) {

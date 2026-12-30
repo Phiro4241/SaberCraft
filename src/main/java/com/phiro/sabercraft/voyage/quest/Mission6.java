@@ -377,7 +377,8 @@ public final class Mission6 {
 		});
 		s.spot("m6.bed", Where.of("falcon:bunk").plus(-1.6, 0.9, 0.0)).text("m6.bed").radius(1.0F).hold(10).then(x -> {
 			x.unspot("m6.bed");
-			x.fade(24, 50, 10, "");
+			// (Black until the card of the next morning is there.)
+			x.fade(24, 90, 10, "");
 			x.after(40, () -> x.next("m6", "home"));
 		});
 	}

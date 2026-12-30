@@ -81,7 +81,7 @@ public final class FalconVisuals implements InteriorVisuals {
 	public List<SoundSpot> sounds() {
 		return List.of(new SoundSpot("ship.hyperdrive_hum", DRIVE_X, FLOOR + 2.5, DRIVE_Z, 0.7F, 16.0F),
 				new SoundSpot("ship.falcon_consoles", 43.0, FLOOR + 1.8, 20.0, 0.45F, 9.0F),
-				new SoundSpot("ship.falcon_consoles", 26.5, FLOOR + 1.8, 31.5, 0.4F, 9.0F));
+				new SoundSpot("ship.falcon_consoles", 24.6, FLOOR + 1.8, 34.3, 0.4F, 9.0F));
 	}
 
 	/**
@@ -118,6 +118,7 @@ public final class FalconVisuals implements InteriorVisuals {
 		guns(b, InteriorClient.aim(plot, true, partial), true);
 		guns(b, InteriorClient.aim(plot, false, partial), false);
 		b.sun(null, 0.0F).white().worldLight();
+		hatch(b);
 		InteriorClient.Jump jump = InteriorClient.jump(plot.origin(), plot.level());
 		FalconJump.draw(b, jump, jump != null ? InteriorClient.progress(jump, plot.level(), partial) : 0.0F, seconds);
 	}
@@ -605,11 +606,7 @@ public final class FalconVisuals implements InteriorVisuals {
 		// The hatch at the back end, lit from inside.
 		b.layer(Layer.GLOW).fullBright().colour(0xFFFFF0D0).fit(InteriorAtlas.FAL_CEILING_LIGHT_GLOW);
 		b.rect(34.0F, 6.0F, z1 + 0.02F, 3.0F, 0, 0, 0, -3.0F, 0);
-		// Seen from the ramp: the closed outer hatch, with a lamp strip over it.
-		b.layer(Layer.SOLID).worldLight().sun(null, 1.0F).white().fit(InteriorAtlas.FAL_HATCH);
-		// Phase 17: right on the barriers that close the hatch (it stood more than a block behind them).
-		// Phase 25: up to the wall over it (a slit under the lamp strip showed the stars outside).
-		b.rect(37.0F, 6.0F, 42.02F, -3.0F, 0, 0, 0, -3.0F, 0);
+		// (Seen from the ramp: the closed outer hatch, see hatch(), with a lamp strip over it.)
 		// Phase 25: only the tile's lit middle (its dark edges looked like a slot round the lamp).
 		b.layer(Layer.GLOW).fullBright().colour(0xFFFFD9A0).fit(InteriorAtlas.FAL_CEILING_LIGHT_GLOW, 0.25F, 0.25F, 0.75F, 0.75F);
 		b.rect(36.6F, 6.0F, 42.0F, -2.2F, 0, 0, 0, -0.12F, 0);
@@ -619,6 +616,18 @@ public final class FalconVisuals implements InteriorVisuals {
 		// A docking ring on the outer side.
 		b.tile(InteriorAtlas.FAL_HULL_GREEBLE, 2.0F);
 		b.cylinder(new Vector3f(x1, 7.5F, 35.5F), new Vector3f(0.8F, 0, 0), 3.0F, 2.8F, 16, 2.0F, false, true);
+	}
+
+	/** The outer hatch at the foot of the ramp: closed in flight, open while the ship stands on the ground (Phase 34). */
+	private static void hatch(MeshBuilder b) {
+		if (com.phiro.sabercraft.client.planet.Outside.aboard()) {
+			return;
+		}
+
+		// Phase 17: right on the barriers that close the hatch (it stood more than a block behind them).
+		// Phase 25: up to the wall over it (a slit under the lamp strip showed the stars outside).
+		b.layer(Layer.SOLID).worldLight().sun(null, 1.0F).white().fit(InteriorAtlas.FAL_HATCH);
+		b.rect(37.0F, 6.0F, 42.02F, -3.0F, 0, 0, 0, -3.0F, 0);
 	}
 
 	// --- Turrets, dish, engines ------------------------------------------------------------------

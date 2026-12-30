@@ -2030,6 +2030,45 @@ def force_lamplight(rng, i):
     return hall(x, "cathedral", .4, 1.2)
 
 
+@sound("force_catch", .95, range_=40)
+def force_catch(rng, i):
+    """A hand goes out, and tons of stone that were falling stop: the air is drawn in, everything lands at once on nothing, and hums."""
+    s = 3.4
+    t = axis(s)
+    at = .30
+    # The air goes there first ...
+    x = moving(hiss(s, 60, 8000, rng, -3), lambda a, f: 1 / (1 + (np.log2(np.maximum(f, 20) / np.interp(a, [0, at, at + .12, 1.4, s], [160, 2400, 420, 190, 120])) / 1.0) ** 4)) \
+        * np.where(t < at, (t / at) ** 2.4, np.exp(-(t - at) / .42)) * 1.1
+    # ... then the weight comes down on it, soft, but with everything it has, and the hand gives a little.
+    put(x, at, np.sin(2 * np.pi * turn(curve(axis(2.6), [(0, 74), (.12, 41), (.8, 33), (2.6, 36)]))) * np.exp(-axis(2.6) / .7), 1.3)
+    put(x, at, thump(1.2, 44, rng, .7, .3, .35), .7)
+    # Tones under strain, a little apart from each other, so that they beat.
+    strain = np.clip((t - at) / .25, 0, 1) * np.exp(-np.clip(t - at - 1.4, 0, 9) / .7) * (1 + .22 * slow_noise(len(t), 9, rng))
+    x += sum(sine(np.full(len(t), f)) * g for f, g in ((73.4, .5), (74.6, .4), (110.0, .28), (147.6, .16), (220.6, .07))) * strain * .5
+
+    # Grit runs off the stone.
+    for k in range(26):
+        put(x, at + .08 + 1.9 * rng.uniform(0, 1) ** 1.6, hiss(.05, 900 + 2600 * rng.uniform(), 7000, rng, -2) * np.exp(-axis(.05) / .010), .10 + .16 * rng.uniform())
+
+    return hall(saturate(x, .7), "cathedral", .22, 1.0)
+
+
+@sound("force_hold", loop=6.0, loud=-24, range_=20)
+def force_hold(rng, i):
+    """What the hand holds up without touching it: a low, trembling hum, and air that streams round it."""
+    s = 6.0
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for f, g in ((55.0, .34), (82.5, .30), (110.0, .42), (110.0 + 1 / 1.5, .36), (165.0, .30), (220.0, .20), (220.0 + 5 / 6, .18), (330.0, .09), (440.5, .04)):
+        f = round(f * s) / s
+        x += np.sin(2 * np.pi * f * t) * g
+
+    x *= 1 + .16 * np.sin(2 * np.pi * t * 7) + .10 * np.sin(2 * np.pi * t * 11 + 1.0)
+    x += hiss(s, 220, 1700, rng, -3, True) * np.clip(drift(s, 7, rng), 0, 1) * .55
+    return hall_loop(x * .8, "hall", .3)
+
+
 @sound("force_fail", .4, range_=12)
 def force_fail(rng, i):
     return force_wave(rng, .6, .12, [(0, 300), (.12, 700), (.6, 120)], (80, 95, 45), 0, "room")
@@ -2420,6 +2459,21 @@ def machine_tap(rng, i):
     return shape(x + hiss(.3, 200, 900, rng, -2) * np.exp(-t / .03) * .25, low(3600))
 
 
+@sound("rifle_ready", .5, 2, range_=22)
+def rifle_ready(rng, i):
+    """A rifle goes up: cloth and plates, the bolt back and forth, then the coil that begins to sing."""
+    s = 1.05
+    t = axis(s)
+    x = hiss(s, 300, 3200, rng, -3) * np.exp(-((t - .08) / .06) ** 2) * .35
+    put(x, .2, metal(.16, 640 + 60 * i, rng, 16, 34, .3), .8)
+    put(x, .21, thump(.1, 170, rng, .3, .03, .5, (300, 4200)), .8)
+    put(x, .33 + .02 * i, metal(.2, 470 + 40 * i, rng, 16, 26, .3), 1.0)
+    put(x, .335 + .02 * i, thump(.12, 120, rng, .3, .03, .5, (200, 3600)), 1.0)
+    rise = np.clip((t - .42) / .3, 0, 1)
+    x += sine(curve(t, [(0, 700), (.42, 700), (s, 2300 + 200 * i)])) * rise * np.exp(-np.clip(t - .7, 0, None) * 7) * .13
+    return hall(x, "hall", .16, .3)
+
+
 @sound("machine_stamp", .24, 2, range_=12)
 def machine_stamp(rng, i):
     """Ink, paper, done: a stamp comes down on a form."""
@@ -2797,6 +2851,28 @@ def flight_crash(rng, i):
         put(x, at + rng.uniform(0, .05), take("clank", rng.uniform(44, 70), .8, None, int(at * 10)), .5)
 
     return hall(saturate(x, .7), "plaza", .3, .7)
+
+
+@sound("ship_ram", .95, range_=96)
+def ship_ram(rng, i):
+    """A fighter goes into the hull of a freighter: one hard blow, the plates give, what is left of it rattles off along her."""
+    s = 3.2
+    t = axis(s)
+    # The blow: at once, low, and a second one when the hull swings back.
+    x = np.sin(2 * np.pi * turn(curve(t, [(0, 92), (.09, 44), (.5, 30), (s, 26)]))) * np.exp(-t / .34) * 1.5
+    x += thump(s, 48, rng, 1.5, .25, 1.0, (60, 4500))
+    put(x, .19, thump(1.4, 36, rng, .8, .2, .5), .5)
+    # Plates that tear, a short while, and glass.
+    x += metal(s, 118, rng, 52, 20, .8) * np.exp(-t / .5) * .8
+    x += hiss(s, 700, 9000, rng, -2) * (np.exp(-t / .045) + .55 * np.exp(-t / .32) * np.clip(1 + slow_noise(len(t), 38, rng), 0, 2.4)) * .6
+    put(x, .03, creak(rng, .9, 190, 4200), .55)
+
+    for at in (.16, .27, .44, .58, .83, 1.12, 1.5):
+        put(x, at + rng.uniform(0, .04), take("clank", rng.uniform(42, 68), .8, None, int(at * 10)), .5 * (1.15 - at * .5))
+
+    # The hull groans after it.
+    x += np.sin(2 * np.pi * turn(curve(t, [(0, 58), (1.0, 47), (s, 52)]))) * arch(t, s, .3, 1.8) * .16
+    return hall(saturate(x, .85), "room", .16, .6)
 
 
 @sound("flight_scrape", .5, 2, range_=24)

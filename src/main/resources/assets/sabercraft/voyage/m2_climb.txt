@@ -4,8 +4,10 @@ $who.hanne = Hanne Rook | Hanne Rook
 
 $goal.m2.out = Fahr mit dem Speeder zum blinden Leuchtturm. | Take the speeder to the blind lighthouse.
 $goal.m2.foot = Der Damm ist eingestürzt. Steig am Felsen hinauf, den roten Wimpeln nach. | The causeway has collapsed. Climb the rock and follow the red pennants.
-$goal.m2.ledge = Über das Boot zum Holzturm, die Leitern hinauf und an der Wand entlang zur Höhle. | Cross the boat to the timber tower, climb the ladders and follow the wall to the cave.
-$goal.m2.last = Hinter der Höhle das Netz hinauf, dann die letzte Treppe. | Climb the net beyond the cave, then take the last stairs.
+$goal.m2.ledge = Steig weiter hinauf zum Leuchtturm. | Keep climbing towards the lighthouse.
+$goal.m2.ledge.way = Über das Boot zum Holzturm, die Leitern hinauf und an der Wand entlang zur Höhle. | Cross the boat to the timber tower, climb the ladders and follow the wall to the cave.
+$goal.m2.last = Steig weiter hinauf zum Leuchtturm. Es ist nicht mehr weit. | Keep climbing towards the lighthouse. It's not far now.
+$goal.m2.last.way = Hinter der Höhle das Netz hinauf, dann die letzte Treppe. | Climb the net beyond the cave, then take the last stairs.
 $goal.m2.top = Sprich mit der Frau, die da oben fegt. | Talk to the woman sweeping up there.
 
 $use.m2.wheel = Rad aus dem Schlick heben | Lift the wheel out of the mud

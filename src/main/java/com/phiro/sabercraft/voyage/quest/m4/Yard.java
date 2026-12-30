@@ -30,6 +30,14 @@ public final class Yard {
 	}
 
 	public static void init() {
+		// (He does not stop where the film left him: he comes up to them while he speaks.)
+		Hooks.on("m4.closer", s -> {
+			Actor captain = s.actor("stroud");
+
+			if (captain != null) {
+				s.walk(captain, Where.map(411.3, 106.0, 109.2, -106.0F), 1.5, null);
+			}
+		});
 		Hooks.on("m4.child", s -> {
 			Companions.leave(s, "elin");
 			s.walk("elin", "fort.guardroom", 2.2, () -> s.dismiss("elin"));

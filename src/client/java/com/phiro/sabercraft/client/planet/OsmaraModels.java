@@ -105,9 +105,9 @@ public final class OsmaraModels {
 		return new Look(cube.name(), sides, glow, cube.top() ? material(baker, base + "_top") : null);
 	}
 
-	/** Whether the planet is what is being drawn. */
+	/** Whether the planet is what is being drawn (also when it is drawn for the windows of a ship). */
 	private static boolean here() {
-		return OsmaraClient.active();
+		return OsmaraClient.active() || OutsideMesh.working();
 	}
 
 	private static final class CubeModel extends WrapperBlockStateModel {

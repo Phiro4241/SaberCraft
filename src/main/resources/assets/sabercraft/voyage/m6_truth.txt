@@ -29,10 +29,10 @@ wenna: Den zweiten Namen hat er selbst eingeritzt. Er hat gesagt, er gehört neb
 
 == m6.wenna.who
 wenna: Jorin. So heißt der Mann, den ihr Schattenklinge nennt. | Jorin. That's the name of the man you call the Shadowblade.
-* Du bist Ilyra Voss. | You're Ilyra Voss.
+* Du bist Ilyra Voss. Ich trage dein Lichtschwert. | You're Ilyra Voss. I carry your lightsaber.
 * Er wollte wissen, ob du immer noch so furchtbaren Tee kochst. | He wanted to know if you still make such terrible tea. -> tea
 * Wer bist du wirklich? | Who are you really? -> who
-wenna: Ja. Ich habe das Kaihaus geleitet. Ich habe euch alle großgezogen, dich und ihn auch. | Yes. I ran the Quay House. I raised you all, you and him, too.
+wenna: Ja. Ich hab es gleich am ersten Tag gehört. Ich habe das Kaihaus geleitet und euch alle großgezogen, dich und ihn auch. | Yes. I heard it on the very first day. I ran the Quay House and raised you all, you and him, too.
 -> talked
 @who
 wenna: Ilyra Voss. Ich habe das Kaihaus geleitet und euch alle großgezogen, dich und ihn auch. | Ilyra Voss. I ran the Quay House and raised you all, you and him, too.
@@ -97,6 +97,9 @@ wenna: Ja. Damit du am Leben bleibst. Ich weiß nicht, ob es richtig war. | Yes.
 * Und was war mit Jorin? | And what about Jorin?
 wenna: Vor zwei Jahren hat Jorin mich gefunden. Er sollte mich töten. Einen Moment lang hab ich mich einfach nur gefreut, dass er lebt. | Two years ago Jorin found me. He'd been sent to kill me. For a moment I was simply happy that he was alive.
 wenna: Er konnte es nicht. Er hat mir das Augenlicht genommen und gesagt: „Dann musst du den leeren Kai nicht mehr sehen.“ | He couldn't do it. He took my sight and said: "Now you won't have to look at the empty quay any more."
+wenna: Mein Lichtschwert hat er dem Imperium gebracht. Ich hatte kurz vorher eine Botschaft hineingesprochen, für einen von euch. | He took my lightsaber to the Empire. Shortly before that I'd spoken a message into it, for one of you.
+~: Sie streckt die Hand aus, bis ihre Finger den Griff an deinem Gürtel berühren. <<does wenna touch>> | She holds out her hand until her fingers touch the hilt on your belt.
+wenna: Und jetzt trägst ausgerechnet du es. | And of all people, it's you who carries it now.
 ~: Sie sagt es ganz ruhig. Sie ist ihm nicht böse. | She says it quite calmly. She isn't angry with him. <<does wenna still>>
 
 == m6.wenna.choice

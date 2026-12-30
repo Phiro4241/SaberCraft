@@ -2,17 +2,15 @@ package com.phiro.sabercraft.client.voyage.flight;
 
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.client.voyage.craft.Destroyer;
+
 /**
  * Phase 34: a large ship or the relay as something to bump into: boxes and drums in its own measure, turned
  * about the upright axis and made larger.
  */
-final class Hulk {
-	/** x0 y0 z0 x1 y1 z1. */
-	static final double[][] CRUISER = {{-16, -11, -86, 16, 12, -42}, {-7.4, -7, -44, 7.4, 7.5, 38}, {-24, -5.4, 38, 24, 5.6, 48}, {-31, -4.6, 48, 31, 5.0, 78}, {-3, -30, -26, 3, -6, 26}, {-9, 11, -80, 9, 16, -50}, {-5.5, 15, -76, 5.5, 21, -60},
-			{-2.2, 20, -73, 2.2, 27, -67}, {-12, 26, -75, 12, 30.5, -63}};
-	/** With its bow torn off. */
-	static final double[][] WRECK = {{-16, -11, -84, 16, 12, -42}, {-7.4, -7, -44, 7.4, 7.5, 38}, {-24, -5.4, 38, 24, 5.6, 48}, {-30, -4.6, 48, 30, 5.0, 66}, {-3, -30, -26, 3, -6, 26}, {-9, 11, -80, 9, 16, -50}, {-5.5, 15, -76, 5.5, 21, -60},
-			{-2.2, 20, -73, 2.2, 27, -67}, {-12, 26, -75, 12, 30.5, -63}};
+class Hulk {
+	/** A star destroyer: it knows its own shape. */
+	static final double[][] DESTROYER = {};
 	/** Drums along z: r0 (hollow) r1 z0 z1. */
 	static final double[][] STATION = {{8, 46, -96, -84}, {0, 58, -84, 60}, {0, 50, 60, 74}, {0, 40, 74, 92}, {13, 31, 92, 110}, {13, 23, 110, 131}, {103, 113, -46, -34}, {79, 89, 18, 30}};
 
@@ -44,6 +42,11 @@ final class Hulk {
 	@org.jspecify.annotations.Nullable Vec3 touch(Vec3 world, double room) {
 		Vec3 p = this.in(world);
 		double m = room / this.scale;
+
+		if (this.parts == DESTROYER) {
+			org.joml.Vector3f way = Destroyer.touch((float) p.x, (float) p.y, (float) p.z, (float) m);
+			return way == null ? null : this.out(way.x * this.scale, way.y * this.scale, way.z * this.scale);
+		}
 
 		for (double[] q : this.parts) {
 			if (q.length == 6) {

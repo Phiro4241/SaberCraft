@@ -17,6 +17,22 @@ final class Samples {
 	static Sheet sheet(String name, String how, SheetPreview host) {
 		return switch (name) {
 			case "icons" -> new IconSheet();
+			// (card:m7 or card:m7+m6 = the one before was just finished; card:~m8.fell = words between two scenes)
+			case "card" -> {
+				CompoundTag tag = new CompoundTag();
+				String[] parts = how.split("\\+");
+
+				if (how.startsWith("~")) {
+					tag.putString("words", how.substring(1));
+				} else {
+					tag.putString("quest", parts[0]);
+					tag.putInt("number", Integer.parseInt(parts[0].substring(1)));
+					tag.putString("done", parts.length > 1 ? parts[1] : "");
+				}
+
+				yield new StoryCard(tag, true, () -> {
+				});
+			}
 			case "hud" -> new HudSheet(how);
 			case "talk" -> new TalkSheet(how);
 			case "chart", "journal", "finds", "abilities", "looks" -> {

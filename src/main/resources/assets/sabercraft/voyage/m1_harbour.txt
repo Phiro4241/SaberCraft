@@ -1,6 +1,7 @@
 # Mission 1, second part: the harbour in its last light. (Phase 34)
 
-$goal.m1.landed = Eine Frau kommt auf dich zu. Sprich mit ihr. | A woman is coming your way. Talk to her.
+$goal.m1.landed = Ihr seid gelandet. Finde heraus, wo ihr hier seid. | You have landed. Find out where you are.
+$goal.m1.landed.way = Eine Frau kommt auf dich zu. Sprich mit ihr. | A woman is coming your way. Talk to her.
 $goal.m1.town = Sieh dir Kielhafen an, bevor es dunkel wird. | Have a look around Keelhaven before it gets dark.
 
 == m1.sefa.wait
@@ -141,7 +142,7 @@ sefa: Seht euch ruhig um. Aber denkt an die Glocke: Bei sieben Schlägen geht ih
 
 # The boy at the gate.
 == m1.denn
-denn: Halt. Die Papiere, bitte. Und lass dir ruhig Zeit, mein Kollege guckt zu. | Halt. Your papers, please. And take your time, my colleague's watching.
+denn: Halt. Die Papiere. Und keine schnellen Bewegungen. Mein Kollege hat heute schon zwei Leute abgeführt. | Halt. Your papers. And no sudden moves. My colleague has already taken two people away today.
 * Bitte sehr. | Here you are.
 * Welche hättest du denn gern? | Which ones would you like?
 ~: Er hält deinen Ausweis falsch herum und tut so, als würde er lesen. Er macht das noch nicht lange. | He holds your ID upside down and pretends to read it. He hasn't been doing this for long. <<does denn read:card>>
@@ -149,7 +150,7 @@ denn: Halt. Die Papiere, bitte. Und lass dir ruhig Zeit, mein Kollege guckt zu. 
 [!m1.hail.salt] denn: Hier steht, ihr handelt mit Landmaschinen. | It says here you trade in farm machinery.
 * Stimmt genau. | That's right.
 * Das hat Dax ausgefüllt. | Dax filled that in.
-~: Dann bemerkt er den Griff deines Lichtschwerts am Gürtel. | Then he notices the hilt of your lightsaber on your belt. <<does denn look@belt>>
+~: Dann bemerkt er den Griff deines Lichtschwerts am Gürtel. Hinter ihm sieht der Truppler zu euch herüber. | Then he notices the hilt of your lightsaber on your belt. Behind him, the trooper is looking over at you. <<does denn look@belt>>
 denn: Und was ist das? | And what's that?
 * Eine Taschenlampe. | A torch. -> torch
 * Ein Erbstück. | An heirloom. -> heirloom
@@ -157,16 +158,16 @@ denn: Und was ist das? | And what's that?
 @torch
 denn: Eine Taschenlampe. Aha. | A torch. I see.
 ~: Er weiß ganz genau, dass das keine Taschenlampe ist. | He knows perfectly well that it isn't a torch. <<does denn look@belt>>
-denn: Gut. Abends braucht man hier eine. <<set m1.denn.torch>> | Good. You need one round here at night.
+denn: Dann lass sie bloß stecken. Für so eine Taschenlampe wird man hier erschossen. | Then keep it well hidden. People get shot for a torch like that round here. <<set m1.denn.torch>>
 -> bell
 @heirloom
 denn: Von wem hast du das? | Who did you get it from?
 * Das weiß ich selbst nicht so genau. | I'm not too sure myself.
 * Das ist eine lange Geschichte. | It's a long story.
-denn: Dann steck es weg, bevor mein Leutnant es sieht. Der würde es dir abnehmen. <<set m1.denn.heirloom>> | Then put it away before my lieutenant sees it. He'd take it off you.
+denn: Steck es weg, sofort! Wenn mein Leutnant das sieht, kann ich nichts mehr für dich tun. | Put it away, right now! If my lieutenant sees that, there's nothing more I can do for you. <<set m1.denn.heirloom>>
 -> bell
 @jacket
-denn: Schon gut. Ich hab nichts gesehen. <<set m1.denn.jacket>> | It's all right. I didn't see anything.
+denn: Ich hab nichts gesehen. Und du bist mir nie begegnet, ist das klar? | I didn't see anything. And you never met me, is that clear? <<set m1.denn.jacket>>
 ~: Er schreibt nichts davon auf. | He doesn't write any of it down. <<does denn still>>
 @bell
 denn: Willkommen in Kielhafen. Und wenn die Glocke läutet, geh bitte von der Straße. | Welcome to Keelhaven. And when the bell rings, please get off the street.

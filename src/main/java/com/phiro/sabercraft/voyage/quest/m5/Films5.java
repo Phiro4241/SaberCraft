@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Track;
@@ -70,29 +71,68 @@ public final class Films5 {
 				.show(10, s -> s.sound("voyage.grate", Lintel.high().at(), 0.8F, 0.6F))
 				.show(18, s -> s.effect("dust", Lintel.high().at().add(-1.4, 0.0, -1.4), 0.7))
 				.show(34, s -> s.effect("dust", Lintel.high().at().add(1.6, 0.0, -1.0), 1.0))
-				.shot(18, Point.at(732.7, 25.0, 256.0), Point.at(734.2, 26.2, 260.6)).fov(0.9).shake(0.5)
+				// It breaks loose, right over him.
+				.shot(20, Point.at(735.5, 24.7, 257.5), Point.at(734.0, 26.7, 260.8)).fov(0.96).shake(0.5)
 				.at(1, s -> {
 					s.show("ruin.lintel.gone", true);
 					Actor slab = s.cast("m5.slab", "stone:lintel", Lintel.high());
 					slab.attentive = false;
-					slab.ride(Track.from(734.5, 29.0, 261.0).to(3, 734.5, 28.6, 261.0).to(7, 734.5, 25.25, 261.0), null);
+					slab.ride(Track.from(734.5, 29.0, 261.0).to(4, 734.5, 28.7, 261.0).to(9, 734.5, 27.6, 261.0).to(8, 734.5, 26.6, 261.0), null);
+					with(s, "rusk", a -> a.act("wardoff"));
 				})
 				.show(2, s -> s.sound("voyage.door_stone", Lintel.high().at(), 1.6F, 0.7F))
-				.at(8, s -> Sit.gesture(s, 1))
-				.show(10, s -> s.sound("voyage.force_pull", null, 1.0F, 0.6F))
-				.show(10, s -> s.effect("dust", Lintel.low().at(), 2.2))
-				// It hangs there. A hand.
-				.shot(56, Point.by("", -1.9, 1.75, 2.3), Point.by("", -0.2, 1.36, 0.3), Point.by("", -1.6, 1.7, 2.1), Point.by("", -0.2, 1.36, 0.3)).fov(0.72).grey(0.55)
-				.show(2, s -> s.sound("voyage.heartbeat", null, 1.2F, 0.9F))
-				.show(28, s -> s.sound("voyage.heartbeat", null, 1.2F, 0.9F))
-				.shot(66, Point.at(735.7, 24.7, 257.4), Point.near("rusk", 0.0, 1.0, 0.0), Point.at(735.5, 24.6, 257.7), Point.near("rusk", 0.0, 1.05, 0.0)).fov(0.6).grey(0.3)
-				.say(4, "rusk", "m5.trap.5")
-				.shot(80, Point.by("", 1.5, 2.0, -2.3), Point.at(734.2, 25.4, 260.6), Point.by("", 1.3, 1.95, -2.0), Point.at(734.2, 25.4, 260.6)).fov(0.84).grey(0.15)
+				.show(3, s -> s.effect("dust", Lintel.high().at().add(0.0, -0.4, -1.2), 1.8))
+				.say(4, "rusk", "m5.trap.4")
+				// The hand goes out, before one has thought about it.
+				.shot(15, Point.by("", -1.35, 1.22, 2.0), Point.by("", 0.18, 1.36, 0.4), Point.by("", -1.25, 1.24, 1.85), Point.by("", 0.18, 1.36, 0.4)).fov(0.86)
+				.at(2, s -> s.count(Force.HAND, 2))
+				.show(9, s -> s.sound("voyage.force_catch", null, 1.5F, 1.0F))
+				// Over that hand: what falls there runs into something that nobody sees, and stops.
+				.shot(50, Point.by("", 0.92, 1.72, -0.95), Point.at(734.1, 25.5, 260.6), Point.by("", 0.86, 1.70, -0.80), Point.at(734.1, 25.7, 260.6)).fov(0.74)
+				.at(0, s -> with(s, "m5.slab", a -> a.ride(Track.from(734.5, 26.6, 261.0).to(3, 734.5, 25.55, 261.0).to(4, 734.5, 25.10, 261.0).to(6, 734.5, 25.25, 261.0).to(37, 734.5, 25.22, 261.0), null)))
+				.show(3, s -> s.shake(1.0, 12))
+				.show(3, s -> s.effect("dust", Lintel.low().at().add(0.0, 0.0, -1.3), 2.4))
+				.show(4, s -> s.effect("debris", Lintel.low().at().add(0.0, 0.2, -1.4), 1.4))
+				.show(5, Lintel::floats)
+				.show(17, Lintel::floats)
+				.show(29, Lintel::floats)
+				.show(41, Lintel::floats)
+				// From behind him, below the stone, both at once: the hand out there rises, and the edge overhead rises with it.
+				.shot(64, Point.at(734.6, 24.86, 262.2), Point.at(734.2, 25.36, 255.4), Point.at(734.5, 24.86, 262.0), Point.at(734.3, 25.42, 255.4)).fov(0.7)
+				.at(12, s -> {
+					s.count(Force.HAND, 3);
+					with(s, "m5.slab", a -> a.ride(Track.from(734.5, 25.22, 261.0).to(16, 734.5, 25.72, 261.0).to(26, 734.5, 25.80, 261.0), null));
+				})
+				.show(12, s -> s.sound("voyage.grate", Lintel.low().at(), 0.9F, 0.7F))
+				.show(4, Lintel::floats)
+				.show(16, Lintel::floats)
+				.show(28, Lintel::floats)
+				.show(40, Lintel::floats)
+				.show(52, Lintel::floats)
+				.show(6, s -> s.sound("voyage.heartbeat", null, 1.0F, 0.9F))
+				.show(34, s -> s.sound("voyage.heartbeat", null, 1.0F, 0.9F))
+				.at(56, s -> s.count(Force.HAND, 2))
+				// He looks at the stone, and then at the one who is holding it.
+				.shot(70, Point.at(735.7, 24.7, 257.4), Point.near("rusk", 0.0, 1.0, 0.0), Point.at(735.5, 24.6, 257.7), Point.near("rusk", 0.0, 1.05, 0.0)).fov(0.6)
+				.at(0, s -> with(s, "m5.slab", a -> a.at(Where.map(734.5, 25.6, 261.0, 0.0F))))
+				.at(14, s -> with(s, "rusk", a -> a.act("kneelhurt")))
+				.say(10, "rusk", "m5.trap.5")
+				.show(8, Lintel::floats)
+				.show(30, Lintel::floats)
+				.show(52, Lintel::floats)
+				// It is heavy.
+				.shot(44, Point.by("", -1.05, 1.44, 1.7), Point.by("", 0.12, 1.42, 0.3), Point.by("", -0.95, 1.46, 1.55), Point.by("", 0.12, 1.42, 0.3)).fov(0.66).shake(0.1)
+				.show(4, s -> s.sound("voyage.heartbeat", null, 1.3F, 1.0F))
+				.show(26, s -> s.sound("voyage.heartbeat", null, 1.3F, 1.0F))
+				.show(20, s -> s.sound("voyage.grate", Lintel.low().at(), 0.6F, 0.6F))
+				.shot(84, Point.by("", -1.35, 2.0, -2.3), Point.at(734.2, 25.4, 260.6), Point.by("", -1.2, 1.95, -2.0), Point.at(734.2, 25.4, 260.6)).fov(0.84)
+				.at(2, s -> with(s, "m5.slab", a -> a.ride(Track.from(734.5, 25.6, 261.0).to(60, 734.5, 26.375, 261.0), null)))
 				.say(4, "rusk", "m5.trap.6")
-				.at(78, s -> {
-					Sit.gesture(s, 0);
-					s.dismiss("m5.slab");
-				});
+				.show(4, Lintel::floats)
+				.show(24, Lintel::floats)
+				.show(44, Lintel::floats)
+				.show(64, Lintel::floats)
+				.at(82, s -> s.dismiss("m5.slab"));
 	}
 
 	/** Lights that breathe. Then the rock in the middle turns out to have been looking for some time. */

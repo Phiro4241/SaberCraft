@@ -23,6 +23,13 @@ $ui.tracked = Wird als Ziel angezeigt | Shown as your goal
 $ui.show = Auf der Karte zeigen | Show on the chart
 $ui.mission = Mission {0} | Mission {0}
 
+# The card of a mission, and words between two scenes.
+$card.done = Mission abgeschlossen: {0} | Mission complete: {0}
+$card.mission = Mission {0} | Mission {0}
+$card.key = Leertaste | Space
+$card.go = Weiter | Continue
+$card.away = [Enter] Ausblenden | [Enter] Dismiss
+
 # The chart.
 $map.sea = Das stille Meer | The Silent Sea
 $map.drawing = Die Karte wird gezeichnet ... | Drawing the chart ...

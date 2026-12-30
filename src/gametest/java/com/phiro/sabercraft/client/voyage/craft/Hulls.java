@@ -57,7 +57,7 @@ public final class Hulls {
 
 		all.put("shuttle", b -> Fighters.shuttle(b, 0.0F, 1.0F, 0.0F, 2, 0.0F));
 		all.put("xwing", b -> Fighters.xwing(b, 0xB8402E, 0.0F, 1.0F, 0.0F, 2, 0.0F, false));
-		all.put("tie", b -> Fighters.tie(b, 0, 0.0F, 2, 0.0F));
+		all.put("tie", b -> Ties.fighter(b, 0, 0.0F, 2, 0.0F));
 		all.put("petrel", b -> {
 			b.translate(0.0, Stormcraft.PETREL_HIGH, 0.0);
 			Stormcraft.petrel(b, 0, 1.0F, 0.0F, 2, 0.0F, 0.0F, false);

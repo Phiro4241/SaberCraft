@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage;
 
+import com.phiro.sabercraft.interior.FalconInterior;
+
 /**
  * Phase 34: the spots aboard the Falcon the second chapter speaks of ({@code falcon:hold}), in the
  * space of the ship's plot (see {@link com.phiro.sabercraft.interior.FalconInterior}).
@@ -21,7 +23,7 @@ final class Aboard {
 		// The main hold: before the couch, at the game table, at the engineering station.
 		spot("hold", 21.5, 28.5, 150.0F);
 		spot("hold.table", 19.2, 24.8, -35.0F);
-		spot("hold.station", 24.2, 31.5, -90.0F);
+		spot("hold.station", 22.8, 32.7, -47.0F);
 		spot("hold.ladder", 20.5, 33.2, 180.0F);
 		spot("hold.north", 21.0, 25.2, 0.0F);
 		spot("hold.east", 24.6, 28.0, 90.0F);
@@ -31,7 +33,7 @@ final class Aboard {
 		spot("couch.0", 16.93, 29.93, 170.0F);
 		spot("couch.1", 15.86, 29.89, -165.0F);
 		spot("couch.2", 14.91, 29.39, -140.0F);
-		spot("station.seat", 25.5, 31.5, -90.0F);
+		spot("station.seat", FalconInterior.STATION_X, FalconInterior.STATION_Z, FalconInterior.STATION_YAW);
 		spot("pilot", 42.5, 21.7, 180.0F);
 		spot("copilot", 45.5, 21.7, 180.0F);
 		spot("cockpit.left", 42.5, 24.5, 180.0F);

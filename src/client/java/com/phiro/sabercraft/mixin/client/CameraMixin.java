@@ -166,11 +166,12 @@ public abstract class CameraMixin {
 				return;
 			}
 
-			// Phase 34: from somebody who stands right before one's eyes the view draws back a little while they talk.
+			// Phase 34: from somebody who stands right before one's eyes the view draws back a little while they talk, and sinks a little before who threatens.
 			float back = com.phiro.sabercraft.client.voyage.TalkScreen.back(partialTicks);
+			double under = com.phiro.sabercraft.client.voyage.TalkScreen.under(partialTicks);
 
-			if (back > 0.01F && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
-				this.setPosition(((net.minecraft.client.Camera) (Object) this).position().subtract(new Vec3(this.forwards).scale(back)));
+			if ((back > 0.01F || under > 0.005) && this.entity == net.minecraft.client.Minecraft.getInstance().player) {
+				this.setPosition(((net.minecraft.client.Camera) (Object) this).position().subtract(new Vec3(this.forwards).scale(back)).subtract(0.0, under, 0.0));
 			}
 
 			return;

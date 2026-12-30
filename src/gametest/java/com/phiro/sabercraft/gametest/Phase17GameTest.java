@@ -147,7 +147,7 @@ public class Phase17GameTest implements FabricClientGameTest {
 
 	/** The dimmer: five steps on both ships, each darker than the one before, back to full light. */
 	private static void lights(ClientGameTestContext context, TestServerContext server, UUID self, BlockPos falcon, BlockPos destroyer) {
-		dimmer(context, server, self, falcon, "falcon", new BlockPos(27, FalconInterior.FLOOR + 2, 31), new Vec3(23.5, 7, 34.5), 140, 5);
+		dimmer(context, server, self, falcon, "falcon", Phase16GameTest.lamps(FalconInterior.CONSOLES), new Vec3(23.5, 7, 34.5), 140, 5);
 		dimmer(context, server, self, destroyer, "star_destroyer", new BlockPos(DestroyerInterior.BRIDGE_X0 + 4, DestroyerInterior.DECK + 1,
 				DestroyerInterior.WINDOW_Z + 2), new Vec3(40.5, DestroyerInterior.DECK + 1, 92.5), 180, 10);
 	}

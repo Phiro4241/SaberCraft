@@ -21,6 +21,7 @@ public final class Features {
 			new Shops(),
 			new Games(),
 			new Travel(),
+			new Gangway(),
 			new Lamps(),
 			new Devices(),
 			new Call(),

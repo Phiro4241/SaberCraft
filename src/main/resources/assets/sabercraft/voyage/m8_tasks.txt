@@ -108,17 +108,17 @@ bexa: Zwei Lampen am Platz, zwei am Markt, eine in der Gasse, eine an der große
 
 == m8.lamps.guard
 [m8.l.round] -> END
-m8.guard: Halt. Diese Lampe bleibt aus. | Stop. That lamp stays dark.
+m8.guard: Halt! Weg von der Lampe, oder ich schieße! | Halt! Get away from that lamp or I'll shoot!
 * Wer sagt das? | Says who?
 * Warum? | Why?
-m8.guard: Befehl von heute Mittag. Nach acht Uhr dürfen in der Stadt keine Lampen mehr brennen. | Orders since noon. No lamps to be lit in town after eight o'clock.
-~: Er sieht nicht glücklich dabei aus. | He doesn't look happy about it.
+m8.guard: Befehl von heute Mittag. Wer nach acht Uhr eine Lampe anzündet, wird erschossen. | Orders since noon. Anyone who lights a lamp after eight o'clock gets shot.
+~: Das Gewehr zittert in seinen Händen. | The rifle is shaking in his hands.
 * Und wo bist du heute Nacht, wenn der Nebel kommt? | And where will you be tonight when the fog comes?
 * Hast du mal ins Hafenbecken gesehen? | Have you looked into the harbour basin? -> down
 m8.guard: Unten im Container am Dock. | Down in the container by the dock.
 @down
 ~: Ihr seht beide zum Hafen. Der Nebel steht schon wieder höher. | You both look toward the harbour. The fog has risen again. <<does m8.guard look@360/76/276>>
-m8.guard: Weißt du was? Ich drehe jetzt meine Runde. Was hier inzwischen passiert, sehe ich nicht. | You know what? I'm going on my rounds now. Whatever happens here in the meantime, I won't see it.
+m8.guard: ... Ich drehe jetzt meine Runde. Was hier inzwischen passiert, sehe ich nicht. <<mood m8.guard low>> | ... I'm going on my rounds now. Whatever happens here in the meantime, I won't see it.
 * Gute Runde. | Have a good round.
 * Danke. | Thank you. -> thanks
 m8.guard: Mach sie ordentlich hell. | Make it a good bright one. <<set m8.l.round>>

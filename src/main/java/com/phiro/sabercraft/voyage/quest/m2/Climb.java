@@ -103,6 +103,7 @@ public final class Climb {
 				.until(s -> s.count("tmp.way") >= FIRST.size() || s.pos().y > 88.0);
 
 		quest.stage("ledge")
+				.brief()
 				.at("light.climb.3")
 				.goal(s -> way(s, SECOND))
 				.held()
@@ -126,6 +127,7 @@ public final class Climb {
 				.until(s -> s.count("tmp.way") >= SECOND.size() || s.pos().y > 101.0);
 
 		quest.stage("last")
+				.brief()
 				.at("light.climb.7")
 				.goal(s -> way(s, LAST))
 				.held()

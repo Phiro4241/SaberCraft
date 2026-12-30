@@ -62,6 +62,8 @@ $view.highlands.about = Bis hierher kam das Wasser nie, und der Nebel nur in sch
 $use.view = Aussicht genießen | Take in the view
 
 $map.on_the_way = Unterwegs | On the way
+$use.ramp.leave = Den Falken verlassen | Leave the Falcon
+$use.ramp.board = An Bord gehen | Go aboard
 $map.travel.not_now = Du kannst gerade nicht reisen. | You can't travel right now.
 $map.travel.enemies = Du kannst nicht reisen, solange dich jemand verfolgt. | You can't travel while somebody is chasing you.
 $map.travel.quest = Du kannst jetzt nicht weg. Deine Mission geht erst hier weiter. | You can't leave now. Your mission continues here first.

@@ -103,6 +103,12 @@ final class ForceScene {
 		return ledge;
 	}
 
+	/** How heavy what the player holds with it looks (0: nothing, 0.2: a crate, 1: a stone as big as a gate). */
+	static float weight() {
+		ActorView actor = told.getBooleanOr("held", false) ? ActorScene.actor(told.getIntOr("aim", 0)) : null;
+		return actor == null ? 0.0F : Mth.clamp(actor.def.radius() * actor.def.height() * actor.def.scale() * 0.4F, 0.15F, 1.0F);
+	}
+
 	static void shone() {
 		shine = 1.0F;
 	}
@@ -241,7 +247,14 @@ final class ForceScene {
 			brackets(b, aimed, eye, held ? 0.55F + 0.2F * Mth.sin(time * 0.3F) : 0.8F, held ? 0.5F : 0.22F);
 
 			if (held) {
-				tether(b, aimed, eye, time);
+				tether(b, aimed, partial, eye, time, 1.0F);
+			}
+		} else if (FilmPlayer.running() && VoyageClient.count(com.phiro.sabercraft.voyage.Force.HAND) > 1) {
+			// (In a film as well: between the hand that is stretched out and the stone it stopped.)
+			ActorView slab = ActorScene.actor("m5.slab");
+
+			if (slab != null) {
+				tether(b, slab, partial, eye, time, 0.6F);
 			}
 		}
 
@@ -318,21 +331,28 @@ final class ForceScene {
 	}
 
 	/** The air between the hand and what it holds. */
-	private static void tether(MeshBuilder b, ActorView actor, Vec3 eye, float time) {
-		Vec3 look = Minecraft.getInstance().player.getViewVector(1.0F);
-		Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize();
-		Vec3 hand = eye.add(look.scale(0.7)).add(side.scale(-0.45)).subtract(0.0, 0.4, 0.0);
+	private static void tether(MeshBuilder b, ActorView actor, float partial, Vec3 eye, float time, float much) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		Vec3 look = player.getViewVector(partial);
+		Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize().scale(player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1.0 : -1.0);
+		boolean own = Minecraft.getInstance().options.getCameraType().isFirstPerson() && !FilmPlayer.running();
+		// (Before one's own eyes where the hand of the view is, from outside where the arm of the figure ends.)
+		Vec3 hand = own ? eye.add(look.scale(0.7)).add(side.scale(-0.45)).subtract(0.0, 0.4, 0.0)
+				: player.getPosition(partial).subtract(Vec3.atLowerCornerOf(ActorScene.origin())).add(0.0, 1.36, 0.0).add(side.scale(-0.32)).add(look.scale(0.72));
 		Vec3 to = new Vec3(actor.x, actor.y + actor.def.height() * actor.def.scale() * 0.5, actor.z);
 		Vec3 up = new Vec3(0.0, 1.0, 0.0);
 
 		for (int thread = 0; thread < 3; thread++) {
-			Vec3 last = hand;
+			// (Not strings out of the palm: they begin and end as nothing, beside one another.)
+			double off = thread * Math.PI * 2.0 / 3.0 + time * 0.04;
+			Vec3 from = hand.add(side.scale(Math.cos(off) * 0.16)).add(up.scale(Math.sin(off) * 0.16));
+			Vec3 last = from;
 
-			for (int i = 1; i <= 10; i++) {
-				float t = i / 10.0F;
-				float wave = Mth.sin(t * Mth.PI) * 0.16F;
-				Vec3 next = hand.lerp(to, t).add(side.scale(Mth.sin(time * 0.35F + t * 7.0F + thread * 2.1F) * wave)).add(up.scale(Mth.cos(time * 0.28F + t * 6.0F + thread * 2.1F) * wave));
-				FightScene.streak(b, last, next, eye, 0.008F, Math.round(90.0F * (1.0F - 0.5F * t)) << 24 | PALE);
+			for (int i = 1; i <= 12; i++) {
+				float t = i / 12.0F;
+				float wave = Mth.sin(t * Mth.PI) * 0.2F;
+				Vec3 next = from.lerp(to, t).add(side.scale(Mth.sin(time * 0.35F + t * 7.0F + thread * 2.1F) * wave)).add(up.scale(Mth.cos(time * 0.28F + t * 6.0F + thread * 2.1F) * wave));
+				FightScene.streak(b, last, next, eye, 0.006F, Math.round(58.0F * much * Mth.sin((t - 0.5F / 12.0F) * Mth.PI)) << 24 | PALE);
 				last = next;
 			}
 		}

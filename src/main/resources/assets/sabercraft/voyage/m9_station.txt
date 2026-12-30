@@ -185,7 +185,7 @@ hale: Nein. Sag ihr, dass es mir leidtut. | No. Tell her I'm sorry.
 
 == m9.stroud
 ~: Captain Stroud, der Kommandant der Zollfeste. Er hat weder Hammer noch Schild, aber er steht so aufrecht wie immer. | Captain Stroud, the commander of the Customs Fort. He has neither hammer nor shield, but he stands as straight as ever. <<does stroud upright>>
-stroud: Captain Varrik Stroud. Entschuldigen Sie, dass ich nicht salutiere. Die Decke ist zu niedrig. | Captain Varrik Stroud. Forgive me for not saluting. The ceiling is too low.
+stroud: Captain Varrik Stroud. Entschuldigen Sie, dass ich nicht salutiere. Die Decke ist zu niedrig. | Captain Varrik Stroud. Forgive me for not saluting. The ceiling is too low. <<mood stroud plain>>
 * Warum sitzen Sie hier? | Why are you in here?
 * Sie haben ein Kind eingesperrt. | You locked up a child. -> child
 stroud: Ich sollte Kinder hierherbringen lassen. Ich habe mich geweigert. | I was supposed to have children brought here. I refused.
@@ -209,19 +209,19 @@ stroud: Von hier führt ein Tunnel zum Landefeld. Ich halte ihn für Sie offen. 
 
 == m9.thorne
 ~: Zwei Stühle, ein Tisch, zwei Tassen Tee. Er ist noch heiß. Sie hat dich erwartet. | Two chairs, one table, two cups of tea. It's still hot. She has been expecting you. <<does thorne present@down>>
-thorne: Nehmen Sie bitte diesen Stuhl. Der andere knarrt. | Please take this chair. The other one creaks.
+thorne: Setzen Sie sich. Die Tür hinter Ihnen ist verriegelt. Es stört uns also niemand. | Sit down. The door behind you is locked. So nobody will disturb us. <<sound story.latch>>
 * (Hinsetzen.) | (Sit down.) <<do m9.sit>>
 * Ich bleibe stehen. | I'll stand. -> stand
-thorne: Danke. So redet es sich leichter. | Thank you. It's easier to talk like this.
+thorne: Vernünftig. Mit den meisten in diesem Raum musste ich anders sprechen. | Sensible. With most people in this room I had to talk differently.
 -> warden
 @stand
-thorne: Wie Sie möchten. | As you wish.
+thorne: Wie Sie möchten. Es ändert nichts. | As you wish. It changes nothing.
 @warden
 thorne: Sie haben meinen Wärter zerstört. In elf Jahren hat er niemanden verletzt. Er sollte nur verhindern, dass Kranke weglaufen. | You have destroyed my Warden. In eleven years it never hurt anybody. It was only there to stop patients running away.
 * Mich wollte er umbringen. | It tried to kill me.
 * Wo ist das Herz? | Where's the heart? -> heart
 * Das sind Gefangene, keine Kranken. | They're prisoners, not patients. -> inside
-thorne: Das tut mir leid. Dafür habe ich ihn nicht gebaut. | I'm sorry about that. It isn't what I built it for.
+thorne: Weil Sie sich gewehrt haben. Das tun alle, am Anfang. | Because you fought back. They all do, at first.
 -> sleep
 @heart
 thorne: Der Kern steht hinter Ihnen. Sie können ihn gleich haben. Hören Sie mir vorher nur zu. | The core is behind you. You can have it in a moment. Just hear me out first.
@@ -239,10 +239,10 @@ thorne: Alle Kinder aus dem Kaihaus schlafen schlecht. Corin hat einundzwanzig J
 * ... | ... -> ship
 @taps
 ~: Sie stellt die Tasse ab, ohne getrunken zu haben. | She puts down her cup without having drunk. <<does thorne putdown:cup>>
-thorne: Das hat mir niemand gemeldet. | Nobody reported that to me.
+thorne: Das hat mir niemand gemeldet. Dafür wird sich jemand verantworten müssen. | Nobody reported that to me. Somebody will have to answer for it.
 * Dann wissen Sie es jetzt. | Well, now you know.
 * Vielleicht hatten Ihre Leute Angst vor Ihnen. | Perhaps your people were afraid of you. -> afraid
-thorne: ... Danke. | ... Thank you.
+thorne: Ja. Und morgen früh wird er auch das vergessen haben. | Yes. And by tomorrow morning he'll have forgotten that as well.
 -> ship
 @afraid
 thorne: Vor mir? | Of me?
@@ -295,7 +295,7 @@ thorne: Ich möchte Ihnen zeigen, was ich meine. Zünden Sie bitte Ihr Lichtschw
 * Warum sollte ich? | Why should I?
 thorne: Ich schalte die Macht in diesem Raum ab. Nur für drei Sekunden. Dann wissen Sie, wie sich die Stille anfühlt. | I'm going to switch off the Force in this room. Just for three seconds. Then you'll know what the Silence feels like.
 
-$m9.count = Sie möchten nicht? Gut. Dann hören Sie einfach nur hin. | You'd rather not? Very well. Then just listen.
+$m9.count = Das war keine Bitte. Dann hören Sie eben ohne Lichtschwert hin. | That wasn't a request. Then listen without a lightsaber.
 
 == m9.after
 thorne: Das war die Stille. | That was the Silence. <<mood thorne low>>

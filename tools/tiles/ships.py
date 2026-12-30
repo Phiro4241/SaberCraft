@@ -559,3 +559,179 @@ def _():
         a = np.maximum(a, np.clip(1 - np.abs(((u % 1) - 0.5)) * 9, 0, 1))
     img[..., 3] = 0.16 + 0.7 * a
     return img
+
+
+# --- Imperial: the great wedges, their fighters, the inside of a dead one -------------------------------
+
+
+@tile("wedge_plate", "a star destroyer's armour: large plates of pale greys, fine seams (white, to be tinted)")
+def _():
+    img = _panels(4601, (222, 224, 228), 5, 0.15, 0.76)
+    r = rng(4603)
+    # Smaller plates let into the large ones, a few of them darker.
+    for _i in range(11):
+        w, h = int(3 + r.random() * 9), int(2 + r.random() * 5)
+        x, y = int(r.random() * (TILE - w)), int(r.random() * (TILE - h))
+        rect(img, x, y, x + w, y + h, factor=0.80 + 0.14 * r.random())
+        line_h(img, y, 0.8, x, x + w)
+    for _i in range(26):
+        x, y = int(r.random() * (TILE - 3)), int(r.random() * TILE)
+        rect(img, x, y, x + 1 + int(r.random() * 3), y + 1, factor=0.62)
+    stain(img, 4605, 0.10, 4, (0.82, 0.82, 0.84))
+    return img
+
+
+WEDGE_ROWS = (7, 8, 15, 23, 24, 39, 47, 48, 55)
+
+
+@tile("wedge_fine", "the walls of a star destroyer's city: bands of small plates, dark slits (white, to be tinted)")
+def _():
+    img = _panels(4611, (212, 214, 219), 6, 0.14, 0.8)
+    r = rng(4613)
+    for y in (5, 21, 37, 53):
+        rect(img, 0, y, TILE, y + 5, factor=0.70)
+        line_h(img, y, 0.70)
+        line_h(img, y + 5, 1.08)
+    for x in (10, 42):
+        rect(img, x, 0, x + 2, TILE, factor=0.86)
+    for _i in range(18):
+        w, h = int(2 + r.random() * 5), int(1 + r.random() * 4)
+        x, y = int(r.random() * (TILE - w)), int(r.random() * (TILE - h))
+        rect(img, x, y, x + w, y + h, factor=0.70 + 0.5 * r.random())
+        line_h(img, min(TILE - 1, y + h), 0.66, x, x + w)
+    return img
+
+
+@tile("wedge_glow", "glow: the many small windows of a star destroyer's city (white, to be tinted)")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    img[..., 1] = 0.95
+    img[..., 2] = 0.84
+    a = np.zeros((TILE, TILE))
+    r = rng(4621)
+    for y in WEDGE_ROWS:
+        for x in range(1, TILE - 1):
+            if r.random() < 0.20:
+                a[y, x] = 0.45 + 0.55 * r.random()
+    img[..., 3] = a
+    return img
+
+
+@tile("wedge_lights", "glow: a few single lights on a star destroyer's armour (white, to be tinted)")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    img[..., 1] = 0.95
+    img[..., 2] = 0.86
+    a = np.zeros((TILE, TILE))
+    r = rng(4631)
+    for _i in range(9):
+        a[int(r.random() * TILE), int(r.random() * TILE)] = 0.5 + 0.5 * r.random()
+    img[..., 3] = a
+    return img
+
+
+@tile("solar", "a fighter's wing: nearly black cells in fine ribs that run along u")
+def _():
+    img = grain(solid((38, 41, 50)), 4641, 0.10)
+    for y in range(0, TILE, 4):
+        line_h(img, y, 1.75)
+        line_h(img, y + 1, 1.15)
+        line_h(img, y + 3, 0.62)
+    for x in range(0, TILE, 16):
+        line_v(img, x, 1.5)
+        line_v(img, x + 1, 0.7)
+    stain(img, 4643, 0.2, 4, (0.7, 0.72, 0.8))
+    return img
+
+
+@tile("tie_hull", "a fighter's hull: cold blue grey plates, vents, soot (white, to be tinted)")
+def _():
+    img = _panels(4651, (196, 202, 212), 5, 0.14, 0.62)
+    r = rng(4653)
+    for (x, y) in ((6, 9), (38, 40), (44, 12)):
+        for k in range(4):
+            rect(img, x, y + k * 3, x + 11, y + k * 3 + 1, factor=0.5)
+            rect(img, x, y + k * 3 + 1, x + 11, y + k * 3 + 2, factor=1.12)
+    for _i in range(12):
+        rivet(img, int(r.random() * 62), int(r.random() * 62), 1.15, 0.7)
+    stain(img, 4655, 0.24, 4, (0.7, 0.7, 0.72))
+    scratches(img, 4657, 10, 1.15, 9)
+    return img
+
+
+@tile("tie_window", "a fighter's round window from ahead: dark glass, a small ring, eight spokes (alpha outside)")
+def _():
+    yy, xx = np.mgrid[0:TILE, 0:TILE]
+    dx, dy = xx + 0.5 - 32, yy + 0.5 - 32
+    d = np.sqrt(dx ** 2 + dy ** 2)
+    img = solid((14, 17, 23))
+    # A cold shine across the glass.
+    shine = np.clip(1.0 - np.abs(dx + dy + 14) / 13.0, 0, 1) * 0.16 + np.clip(1.0 - d / 32.0, 0, 1) * 0.05
+    for c, k in enumerate((0.75, 0.9, 1.1)):
+        img[..., c] = np.clip(img[..., c] + shine * k, 0, 1)
+    metal = (150, 157, 168)
+    frame = (d > 28.2) | ((d > 9.0) & (d < 12.4))
+    a = np.arctan2(dy, dx)
+    turn = np.abs(((a + math.pi / 8) % (math.pi / 4)) - math.pi / 8)
+    frame |= (d > 11.0) & (turn * d < 1.55)
+    light = 0.86 + 0.22 * np.clip(-(dx + dy) / 45.0, -1, 1)
+    for c in range(3):
+        img[..., c] = np.where(frame, metal[c] / 255.0 * light, img[..., c])
+    edge = (d > 12.4) & (d < 13.4) | (d > 27.2) & (d < 28.2)
+    img[..., :3] *= np.where(edge, 0.55, 1.0)[..., None]
+    img[..., 3] = np.where(d < 31.6, 1.0, 0.0)
+    return img
+
+
+@tile("corridor", "a corridor of a star destroyer laid open: grey wall panels, tall lamps, a black skirting")
+def _():
+    img = grain(solid((150, 154, 160)), 4661, 0.05)
+    for x in range(0, TILE, 16):
+        rect(img, x, 6, x + 16, 52, factor=0.96 + 0.05 * (x // 16 % 2))
+        line_v(img, x, 0.55, 4, 54)
+        line_v(img, x + 1, 1.2, 4, 54)
+        rect(img, x + 6, 10, x + 11, 46, rgb=(92, 97, 105))
+        bevel(img, x + 6, 10, x + 11, 46, 0.7, 1.2)
+    rect(img, 0, 0, TILE, 5, rgb=(70, 73, 80))
+    line_h(img, 5, 0.5)
+    rect(img, 0, 53, TILE, TILE, rgb=(38, 40, 46))
+    line_h(img, 53, 1.7)
+    line_h(img, 58, 1.35)
+    stain(img, 4663, 0.45, 4, (0.45, 0.42, 0.40))
+    scratches(img, 4665, 14, 0.7, 12)
+    return img
+
+
+@tile("corridor_glow", "glow: the tall lamps in it, some of them out (white, to be tinted)")
+def _():
+    img = np.ones((TILE, TILE, 4))
+    a = np.zeros((TILE, TILE))
+    for i, k in enumerate((1.0, 0.0, 0.8, 0.45)):
+        a[11:45, i * 16 + 7:i * 16 + 10] = k
+    a[27:29, :] = 0.0
+    img[..., 3] = a
+    return img
+
+
+@tile("decks", "a great ship cut through: floors one over the other, rooms, shafts, torn edges (white, to be tinted)")
+def _():
+    img = grain(solid((58, 60, 66)), 4671, 0.12)
+    r = rng(4673)
+    y = 0
+    while y < TILE:
+        h = int(6 + r.random() * 6)
+        x = 0
+        while x < TILE:
+            w = int(5 + r.random() * 13)
+            k = 0.45 + 0.75 * r.random()
+            rect(img, x, y, min(TILE, x + w), min(TILE, y + h), factor=k)
+            rect(img, x, y, x + 1, min(TILE, y + h), rgb=(136, 139, 146))
+            if r.random() < 0.3:
+                rect(img, x + 2, min(TILE - 1, y + h - 4), min(TILE, x + 5), min(TILE, y + h - 1), rgb=(112, 114, 120))
+            x += w
+        rect(img, 0, y, TILE, y + 1, rgb=(176, 179, 186))
+        rect(img, 0, y + 1, TILE, y + 2, rgb=(84, 86, 92))
+        y += h
+    n = fbm(4675, 4, 5)
+    shade(img, np.clip(1.25 - 0.9 * n, 0.4, 1.15))
+    return img

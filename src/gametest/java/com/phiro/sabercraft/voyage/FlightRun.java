@@ -140,11 +140,13 @@ public final class FlightRun {
 				found.put("jerk " + name, String.format(Locale.ROOT, "JERKS FROM %.2f TO %.2f BLOCKS A TICK", was.move.length(), speed) + tell);
 			}
 
-			if (turned > TURN) {
+			boolean thrown = actor.track() != null && actor.track().thrown();
+
+			if (turned > TURN && !thrown) {
 				found.put("turn " + name, String.format(Locale.ROOT, "SPINS BY %.1f IN A TICK", turned) + tell);
 			}
 
-			if (Math.abs(Mth.wrapDegrees(actor.roll - was.roll)) > LEAN || Math.abs(actor.pitch - was.pitch) > LEAN) {
+			if (!thrown && (Math.abs(Mth.wrapDegrees(actor.roll - was.roll)) > LEAN || Math.abs(Mth.wrapDegrees(actor.pitch - was.pitch)) > LEAN)) {
 				found.put("lean " + name, String.format(Locale.ROOT, "TIPS BY %.1f AND %.1f IN A TICK", actor.roll - was.roll, actor.pitch - was.pitch) + tell);
 			}
 

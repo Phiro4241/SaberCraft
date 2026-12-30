@@ -34,6 +34,10 @@ public final class Track {
 	private double speedFrom = Double.NaN;
 	/** What it rises or sinks beside its path: from tick, to tick, by how much. */
 	private final List<double[]> lifts = new ArrayList<>();
+	/** What throws it about without changing its path: at which tick, yaw, pitch, roll. */
+	private final List<double[]> knocks = new ArrayList<>();
+	/** From which tick on it turns over and over, and how fast (pitch, roll; degrees a tick). */
+	private double @Nullable [] tumble;
 	private @Nullable Flying flying;
 
 	private Track() {
@@ -83,6 +87,23 @@ public final class Track {
 	public Track lift(int from, int to, double by) {
 		this.lifts.add(new double[] {from, Math.max(from + 1, to), by});
 		return this;
+	}
+
+	/** At that tick something hits it: it is thrown round by so many degrees, swings back and over, and comes to rest. */
+	public Track knock(int at, double yaw, double pitch, double roll) {
+		this.knocks.add(new double[] {at, yaw, pitch, roll});
+		return this;
+	}
+
+	/** From that tick on nobody steers it any more: it turns over and over (degrees a tick). */
+	public Track tumble(int from, double pitch, double roll) {
+		this.tumble = new double[] {from, pitch, roll};
+		return this;
+	}
+
+	/** Whether something throws it about on the way ({@link #knock}, {@link #tumble}): it may turn and tip as no pilot would let it. */
+	public boolean thrown() {
+		return this.tumble != null || !this.knocks.isEmpty();
 	}
 
 	/** Whether it is a ship's flight (the nose is where the path says from the first tick on). */
@@ -200,6 +221,29 @@ public final class Track {
 
 	/** Yaw, pitch and roll (degrees) at that time. {@code yaw}: the one before, kept while it stands. */
 	public float[] way(float time, float yaw) {
+		float[] way = this.lies(time, yaw);
+
+		for (double[] knock : this.knocks) {
+			double since = time - knock[0];
+
+			if (since > 0.0) {
+				double much = since < 2.5 ? since / 2.5 : Math.exp((2.5 - since) / 15.0) * Math.cos((since - 2.5) * 0.19);
+				way[0] = Mth.wrapDegrees(way[0] + (float) (knock[1] * much));
+				way[1] += (float) (knock[2] * much);
+				way[2] += (float) (knock[3] * much);
+			}
+		}
+
+		if (this.tumble != null && time > this.tumble[0]) {
+			way[1] = Mth.wrapDegrees(way[1] + (float) (this.tumble[1] * (time - this.tumble[0])));
+			way[2] = Mth.wrapDegrees(way[2] + (float) (this.tumble[2] * (time - this.tumble[0])));
+		}
+
+		return way;
+	}
+
+	/** The same without what is done to it. */
+	private float[] lies(float time, float yaw) {
 		if (!Float.isNaN(this.tiltFrom)) {
 			return new float[] {yaw, Mth.lerp((float) Mth.smoothstep(Mth.clamp(time / Math.max(1.0F, this.times.getLast()), 0.0F, 1.0F)), this.tiltFrom, this.tiltTo), 0.0F};
 		}

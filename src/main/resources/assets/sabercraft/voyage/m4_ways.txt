@@ -65,73 +65,74 @@ hale: Ohne dich komme ich nicht an meine Tochter heran. Warum sollte ich dich ve
 kestrel^: Ich sehe dir genau zu, Hale. | I'm watching you closely, Hale.
 hale: Das würde ich an deiner Stelle auch tun. | In your place, I'd do the same.
 ~: Die Handschellen schließen nicht richtig. Er hat eine Büroklammer hineingesteckt, damit du jederzeit herauskommst. <<do m4.bound; does hale present@down>> | The binders don't quite close. He's stuck a paper clip in them so that you can get out at any time.
-hale: Hände nach vorn. Und mach ein Gesicht, als hätte ich dir gerade den Tag verdorben. | Hands in front. And look as if I'd just ruined your day.
-* So? | Like this?
-* So sehe ich immer aus. | I always look like this.
-hale: Perfekt. Bleib dicht neben mir, und überlass mir das Reden. <<set m4.bound>> | Perfect. Stay close to me, and leave the talking to me.
+hale: Hände nach vorn, Blick nach unten. Wenn sie uns durchschauen, erschießen sie uns beide. | Hands in front, eyes down. If they see through us, they'll shoot us both.
+* Verstanden. | Understood.
+* Und dann holen wir Elin. | And then we get Elin.
+hale: Ja. Bleib dicht neben mir, und überlass mir das Reden. <<set m4.bound>> | Yes. Stay close to me, and leave the talking to me.
 
 $m4.side.near = Bleib neben mir, nicht hinter mir. | Stay next to me, not behind me.
 $m4.side.1 = Die Wachen sehen nur auf die Handschellen, nicht auf dein Gesicht. Gut so. | The guards only look at the binders, not at your face. Good.
 $m4.side.2 = Ich habe hier vier Jahre lang Gefangene gebracht. Echte. Darauf bin ich nicht stolz. | I brought prisoners in here for four years. Real ones. I'm not proud of it.
 
 == m4.sergeant
-~: Der Sergeant am Tor liest in einer Liste. Er sieht nicht auf. | The sergeant at the gate is reading a list. He doesn't look up. <<does officer read:list>>
-officer: Lieutenant. Sie stehen nicht auf der Liste. | Lieutenant. You're not on the list.
-hale: Ich schreibe die Listen, Sergeant. | I'm the one who writes the lists, Sergeant.
-officer: Und wer ist das? | And who's that?
-hale: Mein Gefangener. | My prisoner.
+~: Der Sergeant am Tor hält euch mit der Hand auf. Hinter ihm heben zwei Truppler die Gewehre. | The sergeant at the gate holds up a hand to stop you. Behind him, two troopers raise their rifles. <<does officer halt; do m4.guns>>
+officer: Stehen bleiben! Sie sind nicht angekündigt, Lieutenant. | Halt! You're not expected, Lieutenant.
+hale: Ein Gefangener für den Zellentrakt. Machen Sie auf, Sergeant. | A prisoner for the cell block. Open up, Sergeant.
+officer: Von einem Gefangenen weiß ich nichts. Wer ist das? | I don't know about any prisoner. Who is this?
 * (Nichts sagen.) | (Say nothing.) -> word
-* Ich wollte nur etwas verzollen. | I only wanted to declare something. -> duty
-* Er hat mich auf dem Fischmarkt verhaftet. Ich hatte nicht mal Fisch. | He arrested me at the fish market. I didn't even have any fish.
-officer: Es gibt hier seit zwanzig Jahren keinen Fisch mehr. | There hasn't been any fish here for twenty years.
-hale: Sehen Sie? Genau das macht es so verdächtig. | You see? That's exactly what makes it so suspicious.
+* Niemand. Ich habe nichts getan. | Nobody. I haven't done anything. -> duty
+* Fragen Sie doch den Lieutenant. | Why don't you ask the Lieutenant?
+~: Er packt dich am Kragen und sieht dir ins Gesicht. | He grabs you by the collar and looks you in the face. <<does officer loom>>
+officer: Ich habe dich gefragt. | I asked you.
+hale: Ein Schmuggler. Für den Sicherheitsdienst, nicht für Sie. Hände weg, Sergeant. | A smuggler. For the Security Bureau, not for you. Hands off, Sergeant.
 -> word
 @duty
-officer: Was denn? | Declare what?
-* Ein schlechtes Gewissen. | A guilty conscience.
-* Nichts. Deshalb hat es so lange gedauert. | Nothing. That's why it took so long.
-hale: So geht das schon den ganzen Weg. Ich habe Kopfschmerzen, Sergeant. | It's been like this the whole way. I have a headache, Sergeant.
+officer: Das sagen sie alle. Wissen Sie, was wir mit Rebellen machen, die sich hier einschleichen? | They all say that. Do you know what we do with rebels who sneak in here?
+* Nein. | No.
+* Ich bin kein Rebell. | I'm not a rebel.
+officer: Wir stellen sie an diese Mauer. Letzte Woche waren es zwei. | We put them up against this wall. Last week it was two of them.
 @word
-officer: Die Parole bitte, Lieutenant. | The password, please, Lieutenant.
-~: Hale verzieht keine Miene. Aber seine Hand drückt deinen Arm. Er kennt die Parole nicht. | Hale doesn't bat an eyelid. But his hand squeezes your arm. He doesn't know the password. <<does officer still>>
+officer: Die Parole, Lieutenant. Sofort. | The password, Lieutenant. Right now.
+~: Hale verzieht keine Miene. Aber seine Hand drückt deinen Arm. Er kennt die Parole nicht. | Hale doesn't bat an eyelid. But his hand squeezes your arm. He doesn't know the password. <<see hale; does officer still>>
 * [m4.tip.denn] (Stolpern und Hale zuflüstern:) Trockene Füße. | (Stumble and whisper to Hale:) Dry feet. -> known
 * (Abwarten, was Hale tut.) | (Wait and see what Hale does.)
 hale: Wie heißen Sie, Sergeant? | What's your name, Sergeant?
 officer: Orlo, Sir. | Orlo, sir.
-hale: Sergeant Orlo. Sie halten also einen Offizier des Sicherheitsdienstes auf. Schreiben Sie das bitte in Ihre Liste, mit Uhrzeit. Ich unterschreibe es Ihnen gern. | Sergeant Orlo. So you're holding up an officer of the Security Bureau. Please put that on your list, with the time. I'll be glad to sign it.
-~: Der Sergeant sieht seine Liste an. Dann den Stift. Dann das Tor. | The sergeant looks at his list. Then at the pen. Then at the gate. <<does officer read:list*1.4, write*1.2, look@fort.gate>>
-officer: Schon gut, Lieutenant. Gehen Sie durch. <<do m4.gate.open>> | That's all right, Lieutenant. Go ahead.
+hale: Sergeant Orlo. Direktorin Thorne wartet seit einer Stunde auf diesen Gefangenen. Rufen Sie sie an, und sagen Sie ihr, dass es an Ihnen liegt. Ich warte. | Sergeant Orlo. Director Thorne has been waiting for this prisoner for an hour. Call her and tell her that you're the reason. I'll wait.
+~: Der Sergeant sieht das Funkgerät an. Er fasst es nicht an. Dann winkt er den beiden hinter ihm. | The sergeant looks at the radio. He doesn't touch it. Then he waves to the two behind him. <<does officer read:list*1.4, look@fort.gate>>
+officer: Gehen Sie durch, Lieutenant. Aber ich trage es ein. Mit Uhrzeit. <<do m4.gate.open>> | Go ahead, Lieutenant. But I'm writing it down. With the time.
 -> END
 @known
-hale: „Trockene Füße“, Sergeant. | "Dry feet", Sergeant.
-officer: Danke, Lieutenant. Gehen Sie durch. | Thank you, Lieutenant. Go ahead.
+hale: „Trockene Füße“, Sergeant. Und jetzt nehmen Sie die Gewehre herunter. | "Dry feet", Sergeant. And now lower those rifles.
+officer: ... Danke, Lieutenant. Gehen Sie durch. | ... Thank you, Lieutenant. Go ahead. <<mood officer plain>>
 hale: Woher wusstest du das? ... Egal. Danke. <<do m4.gate.open; set m4.word>> | How did you know that? ... Never mind. Thank you.
 
 == m4.meet
 stroud: Lieutenant Hale. Man hat mir gesagt, Sie sind auf der Tenebris umgekommen. | Lieutenant Hale. They told me you died on the Tenebris.
 hale: Da hat man Sie falsch informiert, Captain. | You were misinformed, Captain.
 ~: Captain Stroud sieht nicht Hale an. Er sieht deine Hände an. | Captain Stroud isn't looking at Hale. He's looking at your hands. <<does stroud look@belt>>
-stroud: Solche Schwielen bekommt man vom Schwertkampf. | You get calluses like that from fighting with a sword.
+stroud: Solche Schwielen bekommt man vom Schwertkampf. Nicht vom Schmuggeln. | You get calluses like that from fighting with a sword. Not from smuggling.
 * Vom Rudern. | From rowing. -> row
-* (Die Hände ruhig halten.) | (Keep your hands still.)
-stroud: Keine Antwort. Auch gut. | No answer. Fine by me.
+* (Seinem Blick standhalten.) | (Hold his gaze.)
+stroud: Sie schweigen. Das ist klüger als eine Lüge. | You keep quiet. That's wiser than a lie.
 -> five
 @row
 stroud: Auf einem Meer ohne Wasser. | On a sea without water.
-* Es dauert auch ewig. | It does take forever.
-* Deshalb die Schwielen. | Hence the calluses.
-~: Stroud lächelt beinahe. | Stroud almost smiles. <<does stroud smile>>
+* Früher war es voll. | It used to be full.
+* Ich rudere, wo ich will. | I row wherever I like.
+~: Er kommt einen Schritt näher. Sein Schatten fällt auf dich. | He takes a step closer. His shadow falls on you.
+stroud: Lügen Sie mich nicht noch einmal an. | Don't lie to me again.
 @five
-stroud: Hale, ich weiß, warum Sie hier sind. Das Mädchen in Zelle E hat Ihre Augen. | Hale, I know why you're here. The girl in cell E has your eyes.
-stroud: Ich gehe jetzt einmal um den Hof. Dafür brauche ich fünf Minuten. Was so lange da unten passiert, sehe ich nicht. | I'm going to walk once round the yard now. That takes me five minutes. What happens down there in the meantime, I won't see.
+stroud: Ich weiß, warum Sie hier sind, Hale. Das Mädchen in Zelle E hat Ihre Augen. | I know why you're here, Hale. The girl in cell E has your eyes.
 ~: Hale bringt kein Wort heraus. | Hale can't get a word out. <<does hale almost>>
-stroud: Danach muss ich meine Arbeit tun. Wegtreten, Lieutenant. <<set m4.stroud.met>> | After that I have to do my job. Dismissed, Lieutenant.
+stroud: Ich gehe jetzt einmal um den Hof. Das dauert fünf Minuten. Danach löse ich Alarm aus. | I'm going to walk once round the yard now. That takes five minutes. After that, I'll sound the alarm.
+stroud: Wen ich dann noch in meiner Feste finde, den töte ich. Auch Sie, Lieutenant. Wegtreten. <<set m4.stroud.met>> | Anyone I still find in my fort after that, I'll kill. That includes you, Lieutenant. Dismissed.
 
 == m4.down
-~: Unten sitzt ein Truppler vor einem leeren Becher. | Downstairs a trooper is sitting behind an empty mug.
-hale: Holen Sie sich einen Kaffee. | Get yourself a coffee.
-storm: Wir haben keinen Kaffee, Lieutenant. | We don't have any coffee, Lieutenant.
-hale: Dann suchen Sie welchen. Das ist ein Befehl. | Then go and find some. That's an order. <<do m4.coffee>>
+~: Unten steht ein Truppler vor den Zellen Wache. | Downstairs a trooper is standing guard in front of the cells.
+hale: Abtreten. Den Gefangenen verhöre ich allein. | Dismissed. I'll interrogate the prisoner alone.
+storm: Ich darf meinen Posten nicht verlassen, Lieutenant. | I'm not allowed to leave my post, Lieutenant.
+hale: Wollen Sie zusehen? Dann bleiben Sie. Danach verhöre ich allerdings auch Sie. | Do you want to watch? Then stay. But afterwards I'll be interrogating you as well. <<do m4.coffee>>
 ~: Er wartet, bis die Schritte weg sind. Dann gibt er dir dein Lichtschwert zurück. <<do m4.saber; does hale look@away*1.6, offer:hilt>> | He waits until the footsteps are gone. Then he gives you back your lightsaber.
 hale: Elin sitzt am Ende des Gangs, hinter der runden Tür. Du musst allein gehen. | Elin's at the end of the corridor, behind the round door. You have to go alone.
 * Komm mit. | Come with me.
@@ -150,7 +151,7 @@ $m4.mess.2 = Der Küchendroide, wie immer. | The kitchen droid, as always.
 $m4.mess.3 = Gestern war es besser. | It was better yesterday.
 $m4.mess.4 = Das ist ja völlig versalzen! Wasser! | It's pure salt! Water!
 $m4.guard.1 = Hast du gehört? Der Captain will mehr Wachen. | Heard that? The captain wants more guards.
-$m4.guard.2 = Wogegen denn? Gegen die Möwen? | Against what? The gulls?
+$m4.guard.2 = Wer einen Fremden durchlässt, landet selbst in der Zelle, hat er gesagt. Also Augen auf. | He said anyone who lets a stranger through ends up in a cell himself. So keep your eyes open.
 $m4.guard.3 = Morgen früh kommt ein Transport von der Station. Sie holen das Kind ab. | There's a transport coming from the station tomorrow morning. They're picking up the child.
 $m4.guard.4 = So viel Aufwand für ein Kind? | All that fuss for one kid?
 $m4.guard.5 = Frag mich nicht. Direktorin Thorne will es so. | Don't ask me. Director Thorne wants it that way.

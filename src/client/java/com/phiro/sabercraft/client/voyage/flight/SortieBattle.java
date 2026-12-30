@@ -19,9 +19,10 @@ import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
 import com.phiro.sabercraft.client.voyage.craft.Blockade;
-import com.phiro.sabercraft.client.voyage.craft.Capital;
+import com.phiro.sabercraft.client.voyage.craft.Destroyer;
 import com.phiro.sabercraft.client.voyage.craft.Haulers;
 import com.phiro.sabercraft.client.voyage.craft.Stormcraft;
+import com.phiro.sabercraft.client.voyage.craft.Ties;
 
 /**
  * Phase 34: the sortie through the blockade, one long way along +z. A stage is a string, its first word says
@@ -104,7 +105,7 @@ final class SortieBattle extends PilotBattle {
 	private @Nullable Ship mate;
 	/** The line to the one who is towed: 0 none .. 1 fast. */
 	float line;
-	private double fire = -1.0;
+	double fire = -1.0;
 	private int flak;
 	private int clung;
 	/** The black one. */
@@ -112,7 +113,11 @@ final class SortieBattle extends PilotBattle {
 	private float song;
 	private int gone;
 
+	/** The star destroyers that keep watch behind the fence: where, turned (degrees), how large. */
+	private static final double[][] FLEET = {{-880.0, 230.0, 1240.0, 22.0, 3.0}, {900.0, -260.0, 1600.0, -152.0, 3.0}, {-1500.0, 420.0, 2650.0, 84.0, 3.0}, {1080.0, 330.0, 4050.0, -66.0, 3.0}};
 	private final Route wreck;
+	private final Wreckage wreckage;
+	private final Hunters hunters;
 	private final Route ear;
 	private final Route cave;
 	private double hall0;
@@ -142,19 +147,14 @@ final class SortieBattle extends PilotBattle {
 		this.wreck = wreck();
 		this.ear = this.ear();
 		this.cave = cave();
-		this.hulks.add(new Hulk(new Vec3(-420.0, 130.0, 1360.0), 38.0, 2.0, Hulk.CRUISER));
-		this.hulks.add(new Hulk(new Vec3(470.0, -70.0, 1480.0), -148.0, 2.0, Hulk.CRUISER));
-		this.hulks.add(new Hulk(new Vec3(-640.0, 210.0, 2560.0), 80.0, 2.0, Hulk.CRUISER));
-		this.hulks.add(new Hulk(new Vec3(560.0, 120.0, 3650.0), -65.0, 2.0, Hulk.CRUISER));
 
-		// (Round and coarse, for those who only want to keep away.)
-		for (Hulk hulk : this.hulks) {
-			this.large.add(new double[] {hulk.at.x, hulk.at.y, hulk.at.z, 95.0});
+		for (double[] f : FLEET) {
+			this.hulks.add(new Hulk(new Vec3(f[0], f[1], f[2]), f[3], f[4], Hulk.DESTROYER));
 		}
 
-		for (int i = 0; i < 17; i++) {
-			this.large.add(new double[] {0.0, 14.0, 1510.0 + i * 130.0, 66.0});
-		}
+		this.wreckage = new Wreckage(this.wreck);
+		this.hunters = new Hunters(this, this.wreck);
+		this.hulks.add(this.wreckage);
 
 		for (int side = -1; side <= 1; side += 2) {
 			for (int k = -2; k <= 2; k++) {
@@ -206,6 +206,17 @@ final class SortieBattle extends PilotBattle {
 			}
 		}
 
+		// Where one looks into the ships: z from and to, side (0: a little above the left, on over the top), how many, how deep.
+		double[][] open = {{1620, 1656, 11, 2, 15}, {1722, 1750, 4, 3, 16}, {1828, 1866, 1, 2, 14}, {1912, 1938, 8, 2, 13}, {2228, 2264, 5, 1, 15}, {2330, 2362, 8, 2, 14}, {2442, 2480, 10, 2, 15}, {2560, 2592, 5, 1, 16}, {2648, 2690, 8, 2, 14},
+				{3188, 3212, 5, 2, 14}, {3268, 3302, 10, 3, 16}, {3352, 3378, 2, 2, 14}, {3428, 3460, 4, 3, 15}};
+
+		for (double[] o : open) {
+			w.gash(o[0], o[1], (int) o[2], (int) o[3], (float) o[4], false);
+		}
+
+		// (The hall was a hangar.)
+		w.gash(2978, 3130, 10, 3, 30.0F, true);
+		w.gash(2978, 3130, 4, 3, 30.0F, true);
 		w.gates.add(new Route.Gate(w.find(new Vec3(6.0, 44.0, 1782.0)).along(), 0.5F, 6.4F, 6.4F, 100.0F, 0.0F));
 		w.gates.add(new Route.Gate(w.find(new Vec3(4.0, 10.0, 3182.0)).along(), 1.4F, 6.0F, 9.0F, 90.0F, 0.0F));
 		w.gates.add(new Route.Gate(w.find(new Vec3(-20.0, 30.0, 3398.0)).along(), 0.3F, 5.8F, 5.8F, 100.0F, 0.0F));
@@ -282,6 +293,16 @@ final class SortieBattle extends PilotBattle {
 		return false;
 	}
 
+	/** For those who fly in it: something worth a word has happened. */
+	void told(String event) {
+		this.once(event);
+	}
+
+	/** Whether the wreck is coming down behind the player. */
+	boolean falling() {
+		return this.fire > 0.0;
+	}
+
 	private void phase(int phase) {
 		this.phase = phase;
 		this.phaseTime = 0;
@@ -332,6 +353,15 @@ final class SortieBattle extends PilotBattle {
 				f.up = f.y;
 				this.ships.add(f);
 			}
+		}
+
+		if (first && s.part == Part.CONVOY) {
+			// It lies there from the beginning, and blinks.
+			Ship a = new Ship(Ship.Kind.ANGLER, true, new Vec3(120.0, 26.0, 672.0), 90.0F, 0.0F);
+			a.mode = Ship.Mode.HOLD;
+			a.number = this.hard < 0.9F ? 4 : 6;
+			this.ships.add(a);
+			this.lockGate(s.has.contains("codes"));
 		}
 
 		switch (s.part) {
@@ -386,7 +416,7 @@ final class SortieBattle extends PilotBattle {
 			}
 			case CONVOY -> {
 				for (Ship ship : this.ships) {
-					if (ship.kind == Ship.Kind.ANGLER && ship.mode == Ship.Mode.HOLD) {
+					if (ship.kind == Ship.Kind.ANGLER && ship.mode == Ship.Mode.HOLD && this.told.contains("bait")) {
 						return new Mark(ship.pos().add(0.0, 3.0, 0.0), "signal", 0x8CF0A8);
 					}
 				}
@@ -472,7 +502,7 @@ final class SortieBattle extends PilotBattle {
 	}
 
 	private int foes() {
-		return this.count(x -> x.foe && x.dying == 0 && x.kind != Ship.Kind.MINE && x.kind != Ship.Kind.LOCK && x.kind != Ship.Kind.WINCH && x.kind != Ship.Kind.REED);
+		return this.count(x -> x.foe && x.dying == 0 && x.mode != Ship.Mode.AWAY && x.kind != Ship.Kind.MINE && x.kind != Ship.Kind.LOCK && x.kind != Ship.Kind.WINCH && x.kind != Ship.Kind.REED);
 	}
 
 	// --- What a stage wants ----------------------------------------------------------------------------------
@@ -522,11 +552,8 @@ final class SortieBattle extends PilotBattle {
 			this.pair(new Vec3(-130.0, 30.0, z + 290.0));
 		}
 
-		if (z > 455.0 && this.once("bait")) {
-			Ship a = new Ship(Ship.Kind.ANGLER, true, new Vec3(120.0, 26.0, z + 215.0), 90.0F, 0.0F);
-			a.mode = Ship.Mode.HOLD;
-			a.number = this.hard < 0.9F ? 4 : 6;
-			this.ships.add(a);
+		if (z > 455.0) {
+			this.once("bait");
 		}
 
 		if (z > 660.0 && this.once("second")) {
@@ -566,7 +593,17 @@ final class SortieBattle extends PilotBattle {
 		return best;
 	}
 
+	/** What is on its posts from the beginning: the locks, and the winch that nobody has thought of yet. */
 	private void lockGate(boolean codes) {
+		if (this.count(x -> x.kind == Ship.Kind.WINCH) > 0) {
+			return;
+		}
+
+		Ship w = new Ship(Ship.Kind.WINCH, true, new Vec3(-GATE + 14.0, 34.0, FENCE - 10.0), 0.0F, 0.0F);
+		w.mode = Ship.Mode.STILL;
+		w.goal = new Vec3(1.0, 0.0, 0.0);
+		this.ships.add(w);
+
 		if (!codes) {
 			for (int side = -1; side <= 1; side += 2) {
 				Ship l = new Ship(Ship.Kind.LOCK, true, new Vec3(side * (GATE - 17.0), side * 18.0 + 6.0, FENCE - 4.0), 0.0F, 0.0F);
@@ -621,11 +658,12 @@ final class SortieBattle extends PilotBattle {
 
 			// The last of them has the harpoon in its side before it is through.
 			if (last != null && before <= 1 && last.z > FENCE - 96.0 && this.once("harpoon")) {
-				Ship w = new Ship(Ship.Kind.WINCH, true, new Vec3(-GATE + 14.0, 34.0, FENCE - 10.0), 0.0F, 0.0F);
-				w.mode = Ship.Mode.STILL;
-				w.goal = new Vec3(1.0, 0.0, 0.0);
-				this.ships.add(w);
-				this.winch = w;
+				for (Ship ship : this.ships) {
+					if (ship.kind == Ship.Kind.WINCH) {
+						this.winch = ship;
+					}
+				}
+
 				this.hooked = last;
 				this.hook = 1.0F;
 				last.mode = Ship.Mode.STILL;
@@ -707,8 +745,8 @@ final class SortieBattle extends PilotBattle {
 					this.once("gap");
 				}
 
-				if (at.z > 2170.0) {
-					this.once("trench");
+				if (at.z > 2170.0 && this.once("trench")) {
+					this.hunters.dive(this.hangar(at.add(-900.0, 0.0, -900.0)));
 				}
 
 				if (at.z > 2960.0 && this.once("turbines")) {
@@ -719,8 +757,10 @@ final class SortieBattle extends PilotBattle {
 					this.collapse();
 				}
 
-				if (this.along > 300.0 && this.along < this.wreck.length() - 700.0 && this.phaseTime % 230 == 60) {
-					this.hunters();
+				this.hunters.mark(this.me.pos(), this.along);
+
+				if (this.along > 130.0 && this.along < this.wreck.length() - 600.0 && this.phaseTime % 140 == 80) {
+					this.hunters.come();
 				}
 
 				if (at.z > 3330.0 && m != null && this.once("mate.hit")) {
@@ -753,16 +793,28 @@ final class SortieBattle extends PilotBattle {
 					this.school(5, this.me.pos().add(-150.0, 90.0, 220.0), null);
 				}
 
+				Ship help = this.boat(5);
+
+				if (help == null) {
+					// It has seen what happened, and is on its way already: a light far off at first.
+					Vec3 end = this.wreck.at(this.wreck.length());
+					Vec3 at = end.add(520.0, 150.0, 1050.0);
+					Vec3 to = end.add(170.0, 46.0, 470.0);
+					Vec3 way = to.subtract(at);
+					help = new Ship(Ship.Kind.BOAT, false, at, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), 0.0F);
+					help.number = 5;
+					help.goal = to;
+					help.mode = Ship.Mode.STILL;
+					this.ships.add(help);
+				}
+
 				if (this.line >= 1.0F) {
 					this.phase(3);
 					this.out.event("mate.line");
 					this.out.sound("voyage.flight_lock", null, 0.9, 0.7);
-					Vec3 at = this.me.pos().add(this.me.ahead().scale(330.0)).add(0.0, 14.0, 0.0);
-					Ship boat = new Ship(Ship.Kind.BOAT, false, at.add(120.0, 40.0, 160.0), 150.0F, 0.0F);
-					boat.number = 5;
-					boat.goal = at;
-					boat.mode = Ship.Mode.STILL;
-					this.ships.add(boat);
+					// (Towards her, so that there is still a way to go.)
+					Vec3 to = help.pos().subtract(this.me.pos());
+					help.goal = this.me.pos().add(to.normalize().scale(Math.min(to.length(), 330.0)));
 				}
 			}
 			case 3 -> {
@@ -836,28 +888,6 @@ final class SortieBattle extends PilotBattle {
 			this.flak = 9;
 			this.burstAt(this.me.pos().add(this.speed.scale(3.0)).add(this.random.nextGaussian() * 6.0, 6.0 + this.random.nextGaussian() * 6.0, this.random.nextGaussian() * 6.0), 2.4);
 		}
-	}
-
-	private void hunters() {
-		for (int i = 0; i < 2; i++) {
-			double at = this.along - 58.0 - i * 14.0;
-
-			if (at < 20.0) {
-				return;
-			}
-
-			Ship ship = new Ship(Ship.Kind.SPRAT, true, this.wreck.at(at), this.me.yaw, 0.0F);
-			ship.mode = Ship.Mode.LANE;
-			ship.along = at;
-			ship.speed = 2.4;
-			ship.cool = 50 + i * 12;
-			ship.skill = 0.35F;
-			ship.number = i;
-			this.ships.add(ship);
-		}
-
-		this.once("hunter");
-		this.out.sound("voyage.tie_pass", this.wreck.at(Math.max(0.0, this.along - 50.0)), 1.1, 1.25);
 	}
 
 	/** It comes down behind one. */
@@ -994,7 +1024,7 @@ final class SortieBattle extends PilotBattle {
 					this.out.flash(0.35, 0xFF6040);
 
 					for (int i = 0; i < (this.hard < 0.9F ? 5 : 7); i++) {
-						this.chaser(this.hall0 - 6.0 - i * 7.0);
+						this.chaser(this.hall0 - 46.0 - i * 11.0);
 					}
 				}
 			}
@@ -1013,6 +1043,9 @@ final class SortieBattle extends PilotBattle {
 					this.blade = new Ship(Ship.Kind.BLADE, false, this.ear.at(this.exit + 90.0), 0.0F, 0.0F);
 					this.blade.mode = Ship.Mode.SCRIPT;
 					this.blade.along = this.exit + 90.0;
+					Vec3 look = this.me.pos().subtract(this.blade.pos());
+					this.blade.yaw = this.blade.yaw0 = (float) Math.toDegrees(Math.atan2(-look.x, look.z));
+					this.blade.pitch = this.blade.pitch0 = (float) -Math.toDegrees(Math.atan2(look.y, look.horizontalDistance()));
 					this.ships.add(this.blade);
 				}
 			}
@@ -1225,6 +1258,12 @@ final class SortieBattle extends PilotBattle {
 
 			if (ship.dying > 0 && ship.mode != Ship.Mode.STILL) {
 				ship.go();
+				this.hunters.wall(ship);
+				continue;
+			}
+
+			if (ship.foe && ship.mode == Ship.Mode.AWAY && ship.kind != Ship.Kind.CLEANER) {
+				this.depart(ship);
 				continue;
 			}
 
@@ -1238,7 +1277,9 @@ final class SortieBattle extends PilotBattle {
 				case BLADE -> this.shadow(ship);
 				case SPRAT -> {
 					if (ship.mode == Ship.Mode.LANE) {
-						this.lane(ship);
+						this.hunters.fly(ship);
+					} else if (ship.mode == Ship.Mode.EVADE) {
+						this.hunters.swoop(ship);
 					} else if (ship.mode == Ship.Mode.CHASE) {
 						this.chase(ship);
 					}
@@ -1249,18 +1290,96 @@ final class SortieBattle extends PilotBattle {
 		}
 	}
 
+	// Where they come from and where they go ...
+
+	/** Whether one could see something there just now. */
+	boolean seen(Vec3 at) {
+		Eye eye = this.eye(1.0F);
+		Vec3 to = at.subtract(eye.at());
+		double far = to.length();
+		return far < 20.0 || to.scale(1.0 / far).dot(new Vec3(eye.ahead())) > 0.40;
+	}
+
+	/** Below the hangar of the star destroyer that is nearest to a place (but not next to the player). */
+	private Vec3 hangar(Vec3 near) {
+		Vec3 best = null;
+
+		for (double[] f : FLEET) {
+			Vec3 at = new Vec3(f[0], f[1] - 62.0, f[2]);
+
+			if (at.distanceTo(this.me.pos()) > 420.0 && (best == null || at.distanceTo(near) < best.distanceTo(near))) {
+				best = at;
+			}
+		}
+
+		return best == null ? near.add(0.0, 500.0, 900.0) : best;
+	}
+
+	/** Where some of them can come from: that place, if nobody looks there; else from their ship, and that takes them a moment. */
+	private Vec3 from(Vec3 place) {
+		return this.seen(place) ? this.hangar(place) : place;
+	}
+
+	/** They are quick as long as it is far. */
+	static double hurry(double far) {
+		return Math.max(0.0, Math.min(13.0, (far - 210.0) * 0.022));
+	}
+
+	/** Not through the fence: over it, or below. */
+	private Vec3 over(Vec3 from, Vec3 to) {
+		if ((from.z - FENCE) * (to.z - FENCE) >= 0.0 || this.part() == Part.WRECK || this.part() == Part.RELAY) {
+			return to;
+		}
+
+		double y = Mth.lerp((FENCE - from.z) / (to.z - from.z), from.y, to.y);
+
+		if (Math.abs(y) > 118.0) {
+			return to;
+		}
+
+		return new Vec3(Mth.lerp(0.7, from.x, to.x), from.y >= 0.0 ? 150.0 : -150.0, FENCE);
+	}
+
+	/** Home, faster and faster; gone when it is out of sight, or a dot before its own ship. */
+	private void depart(Ship ship) {
+		if (ship.goal != null && ship.distance(ship.goal) < 60.0) {
+			ship.goal = null;
+		}
+
+		Vec3 home = this.hangar(ship.pos());
+		Vec3 to = this.over(ship.pos(), ship.goal == null ? home : ship.goal);
+		ship.steer(to.subtract(ship.pos()), ship.kind == Ship.Kind.ANGLER ? 2.2F : 3.2F);
+		ship.pace = Math.min(8.0, 2.6 + ++ship.timer * 0.035);
+		this.keepOff(ship);
+		ship.go();
+		double far = ship.distance(this.me);
+
+		if (far > 1300.0 || ship.distance(home) < 110.0 && far > 400.0 || far > 130.0 && (!this.seen(ship.pos()) || this.within && this.route != null && !this.route.sky(this.along))) {
+			ship.dead = true;
+			this.ships.remove(ship);
+		}
+	}
+
+	/** It has had enough. */
+	private void away(Ship ship, @Nullable Vec3 over) {
+		ship.mode = Ship.Mode.AWAY;
+		ship.timer = 0;
+		ship.goal = over;
+	}
+
 	// Schools ...
 
-	private void school(int count, Vec3 at, @Nullable Ship target) {
+	private void school(int count, Vec3 place, @Nullable Ship target) {
+		Vec3 at = this.from(place);
 		Vec3 to = (target == null ? this.me.pos() : target.pos()).subtract(at);
 		Ship head = new Ship(Ship.Kind.SPRAT, true, at, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
-		head.speed = head.pace = 3.0;
+		head.speed = head.pace = 3.0 + hurry(to.length());
 		School s = new School(head);
 		s.target = target;
 
 		for (int i = 0; i < count; i++) {
-			Ship ship = new Ship(Ship.Kind.SPRAT, true, at.add(this.random.nextGaussian() * 12.0, this.random.nextGaussian() * 12.0, this.random.nextGaussian() * 12.0), head.yaw, head.pitch);
-			ship.speed = ship.pace = 3.0;
+			Ship ship = new Ship(Ship.Kind.SPRAT, true, at.add(this.random.nextGaussian() * 12.0, this.random.nextGaussian() * 6.0, this.random.nextGaussian() * 12.0), head.yaw, head.pitch);
+			ship.speed = ship.pace = head.speed;
 			ship.number = i;
 			ship.skill = 0.32F + (this.hard - 1.0F) * 0.4F;
 			ship.cool = 20 + this.random.nextInt(50);
@@ -1302,24 +1421,19 @@ final class SortieBattle extends PilotBattle {
 		Vec3 moved = s.target == null ? this.speed : s.target.moved();
 
 		if (home) {
-			s.mode = 3;
-			h.pace = 3.8;
-			h.steer(h.pos().subtract(this.me.pos()).normalize().add(0.0, 0.5, 0.0), 2.4F);
-
-			if (++s.timer > 150) {
-				for (Ship ship : s.all) {
-					ship.dead = true;
-					this.ships.remove(ship);
-				}
-
-				this.schools.remove(s);
-				return;
+			// Each to its side, and home.
+			for (Ship ship : s.all) {
+				double side = ship.number % 2 == 0 ? 1.0 : -1.0;
+				this.away(ship, ship.pos().add(ship.ahead().scale(150.0)).add(side * (50.0 + ship.number * 9.0), 60.0, 0.0));
 			}
+
+			this.schools.remove(s);
+			return;
 		} else {
 			switch (s.mode) {
 				case 0 -> {
-					h.pace = 2.7;
-					h.steer(lead(h.pos(), at, moved, 3.0).subtract(h.pos()), 3.4F);
+					h.pace = 2.7 + hurry(h.distance(at));
+					h.steer(this.over(h.pos(), lead(h.pos(), at, moved, 3.0)).subtract(h.pos()), 3.4F);
 
 					if (h.distance(at) < 34.0) {
 						s.mode = 1;
@@ -1337,7 +1451,7 @@ final class SortieBattle extends PilotBattle {
 				}
 				default -> {
 					h.pace = 3.0;
-					h.steer((h.goal == null ? at : h.goal).subtract(h.pos()), 3.6F);
+					h.steer(this.over(h.pos(), h.goal == null ? at : h.goal).subtract(h.pos()), 3.6F);
 
 					if (--s.timer <= 0 || h.goal != null && h.distance(h.goal) < 40.0) {
 						s.mode = 0;
@@ -1354,16 +1468,20 @@ final class SortieBattle extends PilotBattle {
 		Vec3 right = new Vec3(-Math.cos(a), 0.0, -Math.sin(a));
 		Vec3 ahead = h.ahead();
 		Vec3 up = right.cross(ahead);
-		double wide = 1.0 + s.scare * 0.09;
+		// The leader, and behind him one to each side, in pairs: close while they come, wide before they fire. Once through
+		// they part to both sides, and so they do when one of them is hit.
+		double far = h.distance(at);
+		double wide = (s.mode == 0 ? Mth.clamp(15.0 - (far - 90.0) * 0.05, 7.5, 15.0) : 15.0 + Math.min(34.0, (s.mode == 1 ? 24 - s.timer : 134 - s.timer) * 0.55)) * (1.0 + s.scare * 0.035);
 
 		for (int i = 0; i < s.all.size(); i++) {
 			Ship ship = s.all.get(i);
-			double turn = s.age * 0.055 + ship.number * 2.4;
-			double r = (5.0 + ship.number % 3 * 3.6) * wide;
-			Vec3 spot = h.pos().add(right.scale(Math.cos(turn) * r)).add(up.scale(Math.sin(turn) * r * 0.75)).subtract(ahead.scale(ship.number * 2.6 - 6.0)).add(ahead.scale(14.0));
+			int row = (i + 1) / 2;
+			double side = i == 0 ? 0.0 : i % 2 == 0 ? -1.0 : 1.0;
+			double sway = Math.sin(ship.age * 0.045 + ship.id * 1.7) * 1.6;
+			Vec3 spot = h.pos().add(right.scale(side * (row * wide * 0.8 + 2.0) + sway)).add(up.scale((row % 2 == 0 ? 3.5 : -3.0) * (i == 0 ? 0.0 : 1.0) + Math.cos(ship.age * 0.038 + ship.id) * 1.4 + side * s.scare * 0.35)).subtract(ahead.scale(row * 6.5 - 4.0)).add(ahead.scale(14.0));
 			Vec3 to = spot.subtract(ship.pos());
-			ship.steer(to, 7.5F);
-			ship.pace = Mth.clamp(h.speed + (to.length() - 14.0) * 0.06, 1.4, 4.6);
+			this.pass(ship, to);
+			ship.pace = Mth.clamp(h.speed + (to.length() - 14.0) * 0.06, 1.4, Math.max(4.6, h.speed + 2.4));
 			this.keepOff(ship);
 			ship.go();
 
@@ -1376,7 +1494,24 @@ final class SortieBattle extends PilotBattle {
 		}
 	}
 
-	private void fire(Ship ship, Vec3 at, Vec3 moved, double far, boolean mine) {
+	/** Turns to where it wants to go, but not into the player's ship. */
+	private void pass(Ship ship, Vec3 to) {
+		Vec3 d = this.me.pos().subtract(ship.pos());
+		double far = d.length();
+		Vec3 on = ship.moved().subtract(this.speed);
+		double t = Mth.clamp(d.dot(on) / Math.max(0.01, on.lengthSqr()), 0.0, 16.0);
+		Vec3 miss = on.scale(t).subtract(d);
+
+		if (far < 60.0 && far > 0.1 && t > 0.0 && miss.length() < 9.0) {
+			// (Which way it goes by is the way it is going by already.)
+			Vec3 by = miss.length() < 0.5 ? new Vec3(0.0, 1.0, 0.0) : miss.normalize();
+			ship.steer(ship.ahead().scale(20.0).add(by.scale(16.0)), (float) (6.0 / Math.max(1.0, ship.speed / 3.4)));
+		} else {
+			ship.steer(to, (float) (7.5 / Math.max(1.0, ship.speed / 3.4)));
+		}
+	}
+
+	void fire(Ship ship, Vec3 at, Vec3 moved, double far, boolean mine) {
 		if (--ship.cool > 0 || far > 150.0 || far < 10.0 || ship.off(at) > 13.0 || this.won > 0 || this.dead) {
 			return;
 		}
@@ -1403,7 +1538,8 @@ final class SortieBattle extends PilotBattle {
 
 	// ... nets ...
 
-	private void pair(Vec3 at) {
+	private void pair(Vec3 place) {
+		Vec3 at = this.from(place);
 		Pair p = new Pair(at);
 
 		for (int i = 0; i < 2; i++) {
@@ -1441,22 +1577,12 @@ final class SortieBattle extends PilotBattle {
 
 			for (Ship ship : p.of) {
 				if (!ship.dead && ship.dying == 0) {
-					ship.mode = Ship.Mode.AWAY;
-					ship.pace = 3.4;
-					ship.steer(ship.pos().subtract(this.me.pos()).normalize().add(0.2, 0.6, 0.0), 2.4F);
-					ship.go();
-
-					if (++ship.timer > 130) {
-						ship.dead = true;
-						this.ships.remove(ship);
-					}
+					ship.speed = Math.max(ship.speed, 1.2);
+					this.away(ship, ship.pos().add(ship.ahead().scale(140.0)).add(ship == a ? -70.0 : 70.0, 90.0, 0.0));
 				}
 			}
 
-			if ((a.dead || !this.ships.contains(a)) && (b.dead || !this.ships.contains(b))) {
-				this.pairs.remove(p);
-			}
-
+			this.pairs.remove(p);
 			return;
 		}
 
@@ -1475,7 +1601,7 @@ final class SortieBattle extends PilotBattle {
 		double wide = p.caught ? 10.5 : 14.0;
 
 		if (!p.caught) {
-			p.at = p.at.add(to.normalize().scale(Math.min(far, far > 140.0 ? 1.9 : 1.05 + 0.2 * this.hard)));
+			p.at = p.at.add(this.over(p.at, p.at.add(to)).subtract(p.at).normalize().scale(Math.min(far, far > 140.0 ? 1.9 + hurry(far) : 1.05 + 0.2 * this.hard)));
 
 			if (far < 9.0) {
 				p.caught = true;
@@ -1504,10 +1630,12 @@ final class SortieBattle extends PilotBattle {
 			double side = i == 0 ? -1.0 : 1.0;
 			Vec3 spot = p.at.add(right.scale(side * (wide + Math.sin(p.age * 0.05) * 1.5))).add(0.0, Math.sin(p.age * 0.07 + i) * 2.0 + (p.caught ? 3.0 : 0.0), 0.0);
 			Vec3 on = spot.subtract(ship.pos());
-			double l = Math.min(on.length(), 2.6);
+			double l = Math.min(on.length(), 2.6 + hurry(far));
 
 			if (on.length() > 0.01) {
-				Vec3 step = on.normalize().scale(l);
+				// (They are heavy enough not to change their way from one moment to the next.)
+				Vec3 step = (p.age < 2 ? on.normalize().scale(l) : ship.goal == null ? ship.moved() : ship.goal).scale(0.86).add(on.normalize().scale(l * 0.14));
+				ship.goal = step;
 				ship.x += step.x;
 				ship.y += step.y;
 				ship.z += step.z;
@@ -1642,7 +1770,6 @@ final class SortieBattle extends PilotBattle {
 					return;
 				}
 
-				ship.pace = 1.0;
 				ship.steer(new Vec3(ship.left < 0.0 ? -0.6 : 0.6, -0.35, -0.8), 1.4F);
 				ship.go();
 
@@ -1650,7 +1777,9 @@ final class SortieBattle extends PilotBattle {
 					this.sparks.trail(ship.pos().add(0.0, 3.0, 0.0), ship.moved(), 1.8);
 				}
 
-				if (ship.timer > 420) {
+				ship.pace = Math.min(3.0, 1.0 + ship.timer * 0.004);
+
+				if (ship.timer > 200 && ship.distance(this.me) > 160.0 && !this.seen(ship.pos()) || ship.distance(this.me) > 1300.0) {
 					ship.dead = true;
 					this.ships.remove(ship);
 				}
@@ -1660,13 +1789,17 @@ final class SortieBattle extends PilotBattle {
 					// Whoever turned round once more: it comes, and waits.
 					Vec3 to = ship.goal.subtract(ship.pos());
 					double far = to.length();
-					double step = Math.min(3.2, far * 0.045);
+					ship.speed += (Math.min(3.2, far * 0.03) - ship.speed) * 0.05;
 
 					if (far > 0.5) {
-						Vec3 on = to.normalize().scale(step);
+						Vec3 on = to.normalize().scale(Math.min(far, ship.speed));
 						ship.x += on.x;
 						ship.y += on.y;
 						ship.z += on.z;
+					}
+
+					if (far > 24.0) {
+						ship.yaw = Mth.wrapDegrees(ship.yaw + Mth.clamp(Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-to.x, to.z)) - ship.yaw) * 0.04F, -1.2F, 1.2F));
 					}
 				}
 			}
@@ -1687,6 +1820,11 @@ final class SortieBattle extends PilotBattle {
 
 	private void wing(Ship ship) {
 		ship.health = Math.min(ship.most, ship.health + 0.1F);
+
+		if (ship != this.mate && ship.target != null) {
+			this.aboard(ship, ship.target);
+			return;
+		}
 
 		if (this.part() == Part.WRECK) {
 			this.lead(ship);
@@ -1734,6 +1872,22 @@ final class SortieBattle extends PilotBattle {
 		}
 	}
 
+	/** Alongside the boat, and gone with it. */
+	private void aboard(Ship ship, @Nullable Ship boat) {
+		if (boat == null || boat.dead) {
+			ship.dead = true;
+			return;
+		}
+
+		Vec3 to = boat.pos().add(0.0, 7.5, 0.0).subtract(ship.pos());
+		double k = Math.min(1.0, 0.03 + ship.timer++ * 0.0035);
+		ship.x += to.x * k;
+		ship.y += to.y * k;
+		ship.z += to.z * k;
+		ship.roll *= 0.9F;
+		ship.pitch *= 0.9F;
+	}
+
 	private void beside(Ship ship, double side) {
 		double a = Math.toRadians(this.me.yaw);
 		Vec3 right = new Vec3(-Math.cos(a), 0.0, -Math.sin(a));
@@ -1758,20 +1912,13 @@ final class SortieBattle extends PilotBattle {
 	private void lead(Ship ship) {
 		if (this.phase >= 2) {
 			if (this.phase == 4) {
-				// Alongside the boat, and gone with it.
-				Ship boat = ship.target;
+				this.aboard(ship, ship.target);
+				return;
+			}
 
-				if (boat != null && !boat.dead) {
-					Vec3 to = boat.pos().add(0.0, 7.5, 0.0).subtract(ship.pos());
-					ship.x += to.x * 0.08;
-					ship.y += to.y * 0.08;
-					ship.z += to.z * 0.08;
-					ship.roll *= 0.9F;
-					ship.pitch *= 0.9F;
-				} else {
-					ship.dead = true;
-				}
-
+			if (this.phase == 2 && ship.mode == Ship.Mode.LANE) {
+				// (She was quicker than he: he comes out after her.)
+				this.ahead(ship);
 				return;
 			}
 
@@ -1787,26 +1934,7 @@ final class SortieBattle extends PilotBattle {
 				ship.pitch += (this.me.pitch - ship.pitch) * 0.08F;
 				ship.roll *= 0.93F;
 			} else {
-				if (ship.mode != Ship.Mode.STILL) {
-					ship.mode = Ship.Mode.STILL;
-					Vec3 out = this.wreck.at(this.wreck.length()).add(26.0, 6.0, 120.0);
-					ship.x = ship.x0 = out.x;
-					ship.y = ship.y0 = out.y;
-					ship.z = ship.z0 = out.z;
-				}
-
-				double slow = this.phaseTime < 60 ? 1.1 - this.phaseTime * 0.012 : 0.38;
-				ship.x += 0.24 * slow;
-				ship.y -= 0.17 * slow;
-				ship.z += 0.95 * slow;
-				ship.roll += 7.0F * (1.0F - this.line);
-				ship.pitch += 1.7F * (1.0F - this.line);
-				ship.yaw += 2.6F * (1.0F - this.line);
-				ship.pitch = Mth.wrapDegrees(ship.pitch);
-
-				if (ship.pitch < ship.pitch0 - 180.0F) {
-					ship.pitch0 -= 360.0F;
-				}
+				this.adrift(ship);
 			}
 
 			if (this.time % 3 == 0) {
@@ -1820,31 +1948,65 @@ final class SortieBattle extends PilotBattle {
 			// To the mouth, a little before the player.
 			Vec3 mouth = this.wreck.at(0.0);
 			double left = this.me.pos().distanceTo(mouth);
-			double lead = Math.min(60.0, left * 0.5);
-			Vec3 at = this.me.pos().lerp(mouth, Math.min(1.0, lead / Math.max(1.0, left))).add(-6.0, 3.0, 0.0);
+			Vec3 at = (left > 58.0 ? this.me.pos().lerp(mouth, 58.0 / left) : this.wreck.at(58.0 - left)).add(-5.0, 3.0, 0.0);
 			Vec3 to = at.subtract(ship.pos());
 			ship.steer(to.add(mouth.subtract(this.me.pos()).normalize().scale(60.0)), 4.0F);
 			ship.pace = Mth.clamp(this.me.speed + to.dot(ship.ahead()) * 0.05, 0.5, 6.0);
 			this.keepOut(ship);
 			ship.go();
-			ship.along = 0.0;
-			ship.left = 0.0;
-			ship.up = 0.0;
 			return;
 		}
 
+		if (ship.mode == Ship.Mode.STILL) {
+			this.adrift(ship);
+			return;
+		}
+
+		this.ahead(ship);
+	}
+
+	/** Without a drive: on the way it had, slower and slower, turning over and over. */
+	private void adrift(Ship ship) {
+		Vec3 slow = new Vec3(0.09, -0.06, 0.36);
+		ship.goal = slow.add((ship.goal == null ? slow : ship.goal).subtract(slow).scale(0.984));
+		ship.x += ship.goal.x;
+		ship.y += ship.goal.y;
+		ship.z += ship.goal.z;
+		ship.roll += 7.0F * (1.0F - this.line);
+		ship.pitch += 1.7F * (1.0F - this.line);
+		ship.yaw += 2.6F * (1.0F - this.line);
+		ship.pitch = Mth.wrapDegrees(ship.pitch);
+
+		if (ship.pitch < ship.pitch0 - 180.0F) {
+			ship.pitch0 -= 360.0F;
+		}
+	}
+
+	/** Through the wreck a little ahead of the player, and out of it. */
+	private void ahead(Ship ship) {
+		if (ship.mode != Ship.Mode.LANE) {
+			Route.Place p = this.wreck.find(ship.pos());
+			ship.mode = Ship.Mode.LANE;
+			ship.along = p.along();
+			ship.left = p.left();
+			ship.up = p.up();
+			ship.timer = 0;
+		}
+
 		double gap = ship.along - this.along;
-		ship.mode = Ship.Mode.LANE;
-		ship.pace = Mth.clamp(this.me.speed + (54.0 - gap) * 0.045, 0.9, 4.6);
+		ship.pace = Mth.clamp(this.me.speed + (54.0 - gap) * 0.045, this.phase == 2 ? 2.2 : 0.9, 4.6);
 		ship.speed += (ship.pace - ship.speed) * 0.12;
 		ship.along += ship.speed;
 
 		if (ship.along > this.wreck.length() - 6.0) {
-			ship.along = this.wreck.length() - 6.0;
+			ship.mode = Ship.Mode.STILL;
+			ship.goal = this.wreck.way(ship.along).scale(Math.min(2.8, ship.speed));
+			this.adrift(ship);
+			return;
 		}
 
 		double[] lane = this.wreck.lane(ship.along + 8.0);
-		this.glide(ship, this.wreck, lane[0], lane[1], 0.2);
+		this.glide(ship, this.wreck, lane[0], lane[1], Math.min(0.2, 0.01 + ship.timer++ * 0.004));
 
 		if (ship.number == 2) {
 			ship.roll += 14.0F;
@@ -1879,7 +2041,13 @@ final class SortieBattle extends PilotBattle {
 		if (ship.mode == Ship.Mode.HOLD) {
 			ship.y += Math.sin(ship.age * 0.04) * 0.02;
 
-			if (far < 135.0 || ship.hit < 5 || ship.age > 330) {
+			if (far < 135.0 || ship.hit < 5) {
+				this.once("bait");
+			}
+
+			ship.timer += this.told.contains("bait") ? 1 : 0;
+
+			if (ship.timer > 330 || ship.timer > 45 && (far < 135.0 || ship.hit < 45)) {
 				ship.mode = Ship.Mode.RUN;
 				ship.timer = 0;
 				ship.goal = new Vec3(-90.0, 2.0, ship.z + 6.0);
@@ -1891,7 +2059,11 @@ final class SortieBattle extends PilotBattle {
 		}
 
 		ship.open = Math.min(1.0F, ship.open + 0.05F);
-		ship.timer++;
+
+		if (++ship.timer == 70) {
+			this.out.event("angler");
+		}
+
 		Vec3 goal = ship.goal == null ? ship.pos() : ship.goal;
 		ship.steer(goal.subtract(ship.pos()), 2.0F);
 		ship.pace = 1.25;
@@ -1948,7 +2120,7 @@ final class SortieBattle extends PilotBattle {
 			}
 		}
 
-		if (m.age > 1500) {
+		if (m.age > 1500 && toMe > 120.0 && !this.seen(m.pos())) {
 			m.dead = true;
 			this.ships.remove(m);
 		}
@@ -2030,7 +2202,7 @@ final class SortieBattle extends PilotBattle {
 					}
 				}
 
-				if (!this.within || Math.abs(this.along - ship.along) > 260.0) {
+				if ((!this.within || Math.abs(this.along - ship.along) > 260.0) && (far > 90.0 || !this.seen(ship.pos()))) {
 					ship.dead = true;
 					this.ships.remove(ship);
 				}
@@ -2079,7 +2251,10 @@ final class SortieBattle extends PilotBattle {
 			ship.goal = this.ear.at(this.hall + this.random.nextGaussian() * 22.0, Math.cos(turn) * 40.0, Math.sin(turn) * 40.0);
 		}
 
-		ship.steer((mine || ship.goal == null ? lead(ship.pos(), at, this.speed, 5.6) : ship.goal).subtract(ship.pos()), 5.0F);
+		Route.Place in0 = this.ear.find(ship.pos());
+		boolean tube = in0.along() < this.hall0 && this.along > this.hall0;
+		// (Up the last bend first, after that straight at them.)
+		ship.steer((tube ? this.ear.at(in0.along() + 22.0) : mine || ship.goal == null ? lead(ship.pos(), at, this.speed, 5.6) : ship.goal).subtract(ship.pos()), tube ? 8.0F : 5.0F);
 		ship.pace = this.hall() ? 1.7 : 2.6;
 		ship.go();
 		Route.Place p = this.ear.find(ship.pos());
@@ -2130,7 +2305,29 @@ final class SortieBattle extends PilotBattle {
 	}
 
 	/** Steers past the large things. */
-	private void keepOff(Ship ship) {
+	void keepOff(Ship ship) {
+		for (Hulk hulk : this.hulks) {
+			Vec3 out = hulk.touch(ship.pos(), 34.0);
+
+			if (out != null) {
+				double room = 34.0 - out.length();
+				Vec3 away = out.normalize();
+				Vec3 on = ship.ahead();
+				double into = on.dot(away);
+
+				if (into < 0.4) {
+					ship.steer(on.subtract(away.scale(into)).add(away.scale(0.5 + (34.0 - room) * 0.03)), 4.4F);
+				}
+
+				if (room < 2.0) {
+					double push = Math.min(0.7, (2.0 - room) * 0.2);
+					ship.x += away.x * push;
+					ship.y += away.y * push;
+					ship.z += away.z * push;
+				}
+			}
+		}
+
 		for (double[] l : this.large) {
 			Vec3 d = ship.pos().subtract(l[0], l[1], l[2]);
 			double room = d.length() - l[3];
@@ -2155,44 +2352,10 @@ final class SortieBattle extends PilotBattle {
 
 	private void keepOut(Ship ship) {
 		for (Hulk hulk : this.hulks) {
-			Vec3 d = ship.pos().subtract(hulk.at);
+			Vec3 out = hulk.touch(ship.pos(), 60.0);
 
-			if (d.length() < 110.0) {
-				ship.steer(d, 3.0F);
-			}
-		}
-	}
-
-	/** One of theirs in the tunnel, behind the player. */
-	private void lane(Ship ship) {
-		if (this.route != this.wreck || !this.within) {
-			ship.dead = true;
-			this.ships.remove(ship);
-			return;
-		}
-
-		double gap = ship.along - this.along;
-		ship.pace = Mth.clamp(this.me.speed + (-34.0 - ship.number * 12.0 - gap) * 0.05, 0.8, 4.2);
-		ship.speed += (ship.pace - ship.speed) * 0.10;
-		this.fire(ship, this.me.pos(), this.speed, Math.abs(gap), true);
-		double before = ship.along;
-		ship.along += ship.speed;
-
-		if (ship.along > this.wreck.length() - 4.0 || ship.along < 6.0 || gap < -190.0) {
-			ship.dead = true;
-			this.ships.remove(ship);
-			return;
-		}
-
-		double[] lane = this.wreck.lane(ship.along + 6.0);
-		this.glide(ship, this.wreck, lane[0] + Math.sin(ship.age * 0.08 + ship.id) * 2.2, lane[1] + Math.cos(ship.age * 0.06 + ship.id * 2.0) * 2.2, 0.16);
-
-		// They do not know the way.
-		for (Route.Bar bar : this.wreck.bars) {
-			if (bar.along() > before && bar.along() <= ship.along && this.random.nextInt(8) == 0) {
-				this.burst(ship);
-				this.once("hunter.crash");
-				return;
+			if (out != null) {
+				ship.steer(ship.ahead().add(out.normalize()), 4.0F);
 			}
 		}
 	}
@@ -2203,7 +2366,8 @@ final class SortieBattle extends PilotBattle {
 	boolean open(Ship ship) {
 		return switch (ship.kind) {
 			case REED -> ship.number < 9 && ship.open > 0.5F && this.hall();
-			case LOCK, WINCH -> true;
+			case LOCK -> this.part() == Part.GATE;
+			case WINCH -> ship == this.winch;
 			case ANGLER -> ship.mode != Ship.Mode.HOLD;
 			default -> true;
 		};
@@ -2222,6 +2386,10 @@ final class SortieBattle extends PilotBattle {
 
 				return;
 			}
+		} else if ((ship.kind == Ship.Kind.LOCK || ship.kind == Ship.Kind.WINCH) && !this.open(ship)) {
+			// (Not yet: too much armour is before it while the gate is on guard.)
+			this.sparks.hit(at, Vec3.ZERO, 0xE8E0C8, false);
+			return;
 		} else if (ship.kind == Ship.Kind.MATE || ship.kind == Ship.Kind.BLADE) {
 			// (They come home.)
 			this.sparks.hit(at, ship.moved(), RED_BOLT, true);
@@ -2284,8 +2452,6 @@ final class SortieBattle extends PilotBattle {
 			this.out.shake(0.35, 12);
 			this.sparks.flash(ship.pos(), 14.0, 0xFFC090, 12);
 			this.out.event("lock." + this.count(s -> s.kind == Ship.Kind.LOCK));
-		} else if (ship.kind == Ship.Kind.ANGLER) {
-			this.out.event("angler");
 		}
 	}
 
@@ -2404,9 +2570,13 @@ final class SortieBattle extends PilotBattle {
 			this.rope(b, from, from.lerp(to, Math.min(1.0, this.line * 1.6)), 0.10F, this.phase == 3 ? 0.4 : 2.4, 0xE8D8B0, 0x000000, eye);
 		}
 
+		if (part == Part.GATE || part == Part.WRECK) {
+			this.wreckage.drift(b, eye.at(), (this.time + partial) / 20.0F);
+		}
+
 		if (!this.within && part != Part.CAVE && part != Part.RELAY) {
 			this.fence(b, eye, partial);
-			this.exchange(b, eye, new Vec3(-420.0, 130.0, 1360.0), new Vec3(-1500.0, 420.0, 700.0), 1, 1.0F, partial);
+			this.exchange(b, eye, new Vec3(FLEET[0][0], FLEET[0][1], FLEET[0][2]), new Vec3(-2100.0, 520.0, 500.0), 1, 1.0F, partial);
 		}
 
 		if (this.within && this.route != null) {
@@ -2502,8 +2672,8 @@ final class SortieBattle extends PilotBattle {
 		for (int i = 0; i < 2; i++) {
 			Ship ship = p.of[i];
 			Matrix4f lie = new Matrix4f().rotateY((float) Math.toRadians(-ship.yaw)).rotateX((float) Math.toRadians(ship.pitch)).rotateZ((float) Math.toRadians(ship.roll));
-			top[i] = ship.pos(partial).add(new Vec3(lie.transformPosition(Stormcraft.sickle(ship.number, 1, 1.0F))));
-			low[i] = ship.pos(partial).add(new Vec3(lie.transformPosition(Stormcraft.sickle(ship.number, -1, 1.0F))));
+			top[i] = ship.pos(partial).add(new Vec3(lie.transformPosition(Ties.claw(ship.number, 1))));
+			low[i] = ship.pos(partial).add(new Vec3(lie.transformPosition(Ties.claw(ship.number, -1))));
 		}
 
 		b.layer(Layer.LIGHT).fullBright();
@@ -2698,12 +2868,12 @@ final class SortieBattle extends PilotBattle {
 				boolean whole = this.part() != Part.WRECK || this.phase < 2 && ship.number != 2;
 				Stormcraft.petrel(b, 1, 0.0F, whole ? 0.9F : 0.0F, detail, more, Mth.clamp(ship.roll / 60.0F, -1.0F, 1.0F), whole || this.time / 4 % 3 == 0);
 			}
-			case SPRAT -> Stormcraft.sprat(b, 0.9F, detail, more);
+			case SPRAT -> Ties.fighter(b, 0, 0.9F, detail, more);
 			case ANGLER -> {
 				b.scale(1.35F, 1.35F, 1.35F);
-				Stormcraft.angler(b, ship.mode == Ship.Mode.HOLD ? 0.0F : 1.0F, Math.min(4, ship.number), detail, more);
+				Ties.bomber(b, ship.mode == Ship.Mode.HOLD ? 0.0F : 1.0F, Math.min(4, ship.number), ship.mode == Ship.Mode.HOLD && more % 1.2F < 0.5F ? 1.0F : 0.0F, detail, more);
 			}
-			case NETTER -> Stormcraft.netter(b, ship.number, 1.0F, detail, more);
+			case NETTER -> Ties.netter(b, ship.number, 1.0F, detail, more);
 			case MINE -> Stormcraft.mine(b, detail, ship.open);
 			case CLEANER -> Stormcraft.cleaner(b, ship.open, detail, more);
 			case LOCK -> {
@@ -2739,10 +2909,9 @@ final class SortieBattle extends PilotBattle {
 		boolean sees = !this.within || this.route != null && this.route.sky(this.along) || this.won > 0;
 
 		if (sees) {
-			double[] turns = {38.0, -148.0, 80.0, -65.0};
-
-			for (int i = 0; i < 4; i++) {
-				kept.draw("cruiser.c", b -> Capital.cruiser(b, 0.0F, false), pose(this.hulks.get(i).at).rotateY((float) Math.toRadians(turns[i])).scale(2.0F));
+			for (int i = 0; i < FLEET.length; i++) {
+				double[] f = FLEET[i];
+				kept.draw("fleet." + i, b -> Destroyer.whole(b.rotateY((float) f[3]).scale((float) f[4], (float) f[4], (float) f[4])), pose(new Vec3(f[0], f[1], f[2])));
 			}
 
 			for (int i = 1; i <= 8; i++) {
@@ -2755,11 +2924,9 @@ final class SortieBattle extends PilotBattle {
 				}
 			}
 
-			if (eye.at().z < 3950.0) {
-				for (int from = 0; from < this.wreck.rings - 1; from += 40) {
-					int first = from;
-					kept.draw("wreck.hull." + from, b -> this.wreck.hull(b, first, first + 40), new Matrix4f());
-				}
+			for (int i = 0; i < 3; i++) {
+				int number = i;
+				kept.draw("wreckage." + i, b -> this.wreckage.draw(b, number), new Matrix4f());
 			}
 
 			if (eye.at().z > 1200.0) {
@@ -2832,7 +2999,7 @@ final class SortieBattle extends PilotBattle {
 			}
 			case GATE -> {
 				for (Ship ship : this.ships) {
-					if (ship.kind == Ship.Kind.LOCK || ship.kind == Ship.Kind.WINCH) {
+					if (ship.kind == Ship.Kind.LOCK || ship == this.winch) {
 						ship.dying = 1;
 					}
 				}

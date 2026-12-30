@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.world.level.MoonPhase;
 
+import com.phiro.sabercraft.client.planet.Outside;
 import com.phiro.sabercraft.client.sky.PlanetCelestials;
 import com.phiro.sabercraft.client.sky.PlanetSky;
 import com.phiro.sabercraft.client.sky.SpaceSky;
@@ -57,7 +58,8 @@ public abstract class SkyRendererMixin {
 
 	@Inject(method = "renderEndSky", at = @At("TAIL"))
 	private void sabercraft$drawSpaceSkyInEnd(CallbackInfo info) {
-		if (SpaceSky.active()) {
+		// Phase 34: a ship that stands on the ground has no space round it.
+		if (!Outside.draw(this.renderTarget) && SpaceSky.active()) {
 			SpaceSky.renderEnd(this.renderTarget);
 		}
 	}

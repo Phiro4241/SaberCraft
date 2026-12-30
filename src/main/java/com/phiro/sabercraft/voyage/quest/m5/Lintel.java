@@ -67,7 +67,14 @@ public final class Lintel {
 		Movable stone = Force.movable(s, "m5.lintel", "stone:lintel", low(), 1.15).size(1.4, 2.0).rail(high().at(), null).again().sinks(s.count("help.m5.lintel") > 1 ? 0.7 : 1.15);
 		stone.share(0.3);
 		Lessons.known(s, "skill.pull");
+		// (The hand is still out from the film, until they hold it themselves.)
+		s.count(Force.HAND, 2);
 		s.after(10, () -> s.hint("hint.skill.pull"));
+	}
+
+	/** Small stones and dust round the great one leave the ground, as long as it is held. */
+	static void floats(VoyageSession s) {
+		s.effect("lifted", new Vec3(X, 24.05, Z - 1.6), 2.6);
 	}
 
 	public static void tick(VoyageSession s) {
@@ -83,8 +90,12 @@ public final class Lintel {
 		}
 
 		if (!s.has("tmp.gripped")) {
-			// Nobody knows what holds it. It will not hold long.
+			// Their hand holds it, but only just.
 			stone.share(0.3 + Math.sin(s.time() * 0.9) * 0.012);
+
+			if (s.time() % 14 == 0) {
+				floats(s);
+			}
 
 			if (s.time() % 9 == 0) {
 				s.effect("dust", new Vec3(X - 2.5 + s.random.nextDouble() * 5.0, stone.actor.y, Z - 1.5 + s.random.nextDouble() * 2.5), 0.4);
@@ -92,9 +103,12 @@ public final class Lintel {
 
 			if (stone.held()) {
 				s.set("tmp.gripped");
+				s.count(Force.HAND, 0);
+				s.sound("voyage.force_catch", null, 0.8F, 1.15F);
 				s.bark("rusk", "m5.hold.1");
 			} else if (s.add("tmp.wait", 1) == 240) {
 				s.set("tmp.gripped");
+				s.count(Force.HAND, 0);
 				s.hint("hint.skill.pull");
 			}
 
@@ -103,6 +117,21 @@ public final class Lintel {
 
 		if (s.time() % 26 == 0) {
 			s.sound("voyage.heartbeat", null, 0.8F, 1.0F);
+		}
+
+		if (stone.held()) {
+			// It hangs on the hand: what lies about there rises with it, grit runs off it, and the view trembles.
+			if (s.time() % 12 == 0) {
+				floats(s);
+			}
+
+			if (s.time() % 17 == 0) {
+				s.effect("dust", new Vec3(X - 2.4 + s.random.nextDouble() * 4.8, stone.actor.y, Z - 1.5), 0.45);
+			}
+
+			if (s.time() % 8 == 0) {
+				s.shake(0.10, 10);
+			}
 		}
 
 		if (stone.held() && stone.share() > 0.42) {
@@ -137,6 +166,7 @@ public final class Lintel {
 
 	private static void out(VoyageSession s) {
 		s.set("m5.rusk.out");
+		s.count(Force.HAND, 0);
 		s.bark("rusk", "m5.hold.3");
 		s.after(16, () -> {
 			ForceData.of(s).movables.remove("m5.lintel");

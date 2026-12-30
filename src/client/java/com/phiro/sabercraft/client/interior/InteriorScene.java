@@ -79,6 +79,8 @@ public final class InteriorScene {
 	public static final int ANIM_SHIMMER = 6;
 	/** Phase 16: a lamp, dimmed with the ship's lights. */
 	public static final int ANIM_LAMP = 7;
+	/** Phase 34: a row of low lamps: a soft light runs along it while the ship stands on the ground, else they only glimmer. */
+	public static final int ANIM_WAY = 8;
 
 	private static final List<InteriorVisuals> VISUALS = List.of(new FalconVisuals(), new DestroyerVisuals());
 	private static final Map<String, Integer> PLOTS = new HashMap<>();
@@ -87,6 +89,8 @@ public final class InteriorScene {
 	private static int lastQuads;
 	private static int lastCells;
 	private static long buildNanos;
+	/** Phase 34: the language the signs aboard were written in. */
+	private static String written = "";
 
 	private InteriorScene() {
 	}
@@ -112,6 +116,13 @@ public final class InteriorScene {
 				MODELS.clear();
 				InteriorSounds.stopAll();
 			} else {
+				String language = com.phiro.sabercraft.client.lang.SaberLanguage.effective();
+
+				if (!language.equals(written)) {
+					written = language;
+					MODELS.clear();
+				}
+
 				InteriorSounds.tick(client, MODELS.values());
 			}
 		});
@@ -269,6 +280,7 @@ public final class InteriorScene {
 		// but the ships are drawn from far off, and one saw the Falcon (or another player's ship)
 		// out in the distance through the Star Destroyer's bridge windows.
 		BlockPos inside = ShipInteriors.originAt(camera.x, camera.z);
+		Mesh.daylight = com.phiro.sabercraft.client.planet.Outside.hull();
 
 		for (Map.Entry<String, Integer> entry : PLOTS.entrySet()) {
 			String[] parts = entry.getKey().split("/", 2);
@@ -513,6 +525,14 @@ public final class InteriorScene {
 			}
 			case ANIM_SLOW -> 0.35F + 0.65F * (0.5F + 0.5F * Mth.sin(seconds * 1.2F + (seed & 7)));
 			case ANIM_SHIMMER -> 0.85F + 0.15F * Mth.sin(seconds * 3.0F + (seed & 15) * 0.4F);
+			case ANIM_WAY -> {
+				if (Mesh.daylight == null) {
+					yield 0.16F;
+				}
+
+				float t = Mth.positiveModulo(seconds * 0.7F - quad / 9.0F, 1.0F);
+				yield 0.26F + 0.6F * (float) Math.pow(0.5F + 0.5F * Mth.cos(t * Mth.TWO_PI), 3.0);
+			}
 			default -> 1.0F;
 		};
 	}

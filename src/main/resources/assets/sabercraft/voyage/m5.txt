@@ -9,29 +9,35 @@ $goal.m5.legend.book = Trag dich bei Sefa ins Hafenbuch ein | Sign Sefa's harbou
 $goal.m5.road = Fahr mit dem Speeder zum alten Salzlift am Graben. | Take the speeder to the old salt lift at the Trench.
 $goal.m5.winch = Sprich mit deiner Begleitung am Salzlift. | Talk to whoever is waiting for you at the salt lift.
 $goal.m5.winch.kick = Tritt gegen die Winde, damit der Lift anspringt. | Kick the winch to get the lift going.
-$goal.m5.lift = Steig in den Lift. | Get into the lift.
+$goal.m5.lift = Fahr hinunter in den Graben. | Ride down into the Trench.
+$goal.m5.lift.way = Steig in den Lift. | Get into the lift.
 $goal.m5.lift.ride = Fahr hinunter in den Graben. | Ride down into the Trench.
 $goal.m5.forest = Geh durch den versteinerten Tangwald zum Eingang der Ruinen. | Go through the petrified kelp forest to the entrance of the ruins.
 $goal.m5.forest.camp = Sieh dir das Lager des Tauchers an | Look at the diver's camp
 $goal.m5.stones = Berühr die Steine in derselben Reihenfolge, in der sie im Nachhall geklungen haben. | Touch the stones in the same order in which they rang in the echo.
 $goal.m5.stones.echo = Die Tür ist zu. Hör dir den Nachhall vor den Steinen an. | The door is shut. Listen to the echo in front of the stones.
 $goal.m5.stones.last = Die Stimme lässt den letzten Ton weg. Berühr den Stein, der ihn singt. | The voice leaves out the last note. Touch the stone that sings it.
-$goal.m5.stones.open = Die Tür ist offen. Geh hindurch. | The door is open. Go through.
-$goal.m5.lintel = Geh weiter in die nächste Halle. | Go on into the next hall.
+$goal.m5.stones.open = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.stones.open.way = Die Tür ist offen. Geh hindurch. | The door is open. Go through.
+$goal.m5.lintel = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.lintel.way = Geh weiter in die nächste Halle. | Go on into the next hall.
 $goal.m5.hold = Halt den Stein mit der Macht hoch, bis der Taucher frei ist. Halte dazu {pull} gedrückt. | Hold the stone up with the Force until the diver is free. Keep {pull} pressed.
 $goal.m5.hold.push = Der Stein kippt! Stoß ihn mit der Macht weg: {push} | The stone is tipping! Push it away with the Force: {push}
 $goal.m5.hold.rusk = Sprich mit dem Taucher. | Talk to the diver.
-$goal.m5.piers = Geh über die drei Pfeiler auf die andere Seite. | Cross the chasm on the three piers.
+$goal.m5.piers = Folge dem Lied auf die andere Seite des Abgrunds. | Follow the song to the other side of the chasm.
+$goal.m5.piers.way = Geh über die drei Pfeiler auf die andere Seite. | Cross the chasm on the three piers.
 $goal.m5.piers.1 = Stoß den Steinklotz die Rille entlang ({push}). Sein Gewicht hebt den Pfeiler im Abgrund. | Push the stone block along its groove ({push}). Its weight raises the pier in the chasm.
 $goal.m5.piers.2 = Zieh den zweiten Klotz in seinen Ring ({pull}) und stoß ihn dann die Rille entlang ({push}). | Pull the second block into its ring ({pull}), then push it along the groove ({push}).
-$goal.m5.piers.3 = Jetzt der dritte Klotz. | Now the third block.
+$goal.m5.piers.3 = Heb auch den dritten Pfeiler an. | Raise the third pier as well.
 $goal.m5.piers.4 = Zieh den echten dritten Klotz vom Schutthaufen in den letzten Ring ({pull}) und stoß ihn die Rille entlang ({push}). | Pull the real third block down from the rubble into the last ring ({pull}), then push it along the groove ({push}).
 $goal.m5.light = Dreh die Spiegel. Wo der Lichtstrahl entlangläuft, entsteht eine Brücke. | Turn the mirrors. Wherever the beam of light goes, a bridge appears.
 $goal.m5.light.push = Der letzte Spiegel klemmt. Stoß ihn mit der Macht an: {push} | The last mirror is stuck. Give it a push with the Force: {push}
-$goal.m5.light.door = Geh über die Lichtbrücken zur offenen Tür. | Cross the bridges of light to the open door.
+$goal.m5.light.door = Folge dem Lied tiefer in die Ruinen. | Follow the song deeper into the ruins.
+$goal.m5.light.door.way = Geh geduckt über die Lichtbrücken zur offenen Tür. Wer im Lichtstrahl steht, lässt die Brücken verschwinden. | Cross the bridges of light to the open door, and stay low. If you stand in the beam, the bridges disappear.
 $goal.m5.mother = Besiege die Klippenmutter. Lock sie gegen die Säulen. | Defeat the Cliffmother. Lure her into the pillars.
 $goal.m5.mercy = Die Klippenmutter ist besiegt. Verschone sie, oder töte sie. | The Cliffmother is beaten. Spare her, or kill her.
-$goal.m5.climb = Kletter hinauf. Oben summt jemand das Lied. | Climb up. Somebody up there is humming the song.
+$goal.m5.climb = Oben summt jemand das Lied. Finde heraus, wer es ist. | Somebody up there is humming the song. Find out who it is.
+$goal.m5.climb.way = Kletter hinauf. Oben summt jemand das Lied. | Climb up. Somebody up there is humming the song.
 $goal.m5.ring = Sprich mit der Schattenklinge. | Talk to the Shadowblade.
 $goal.m5.quake = Der Nebel steigt! Lauf zurück zum Lift! | The fog is rising! Run back to the lift!
 $goal.m5.cages = Spring von Korb zu Korb nach oben, bevor der Nebel dich einholt. | Jump from cage to cage, up to the top, before the fog catches you.
@@ -77,9 +83,9 @@ elin: Ich hab es nicht gesehen. Ich höre es. Das Lied, das ich gesummt hab, kom
 elin: Weil in dem Lied ein Ton fehlt. Das Lied, das ich gesummt hab, kommt von diesen Steinen. | Because there's a note missing in the song. The song I was humming comes from those stones. <<mood elin low>>
 @middle
 ~: In der Mitte des Kreises hat sie einen kleinen Menschen gemalt, mit einem roten Strich in der Hand. | In the middle of the ring she has drawn a small person with a red line in his hand. <<does elin present@down>>
-* Wer ist das? | Who is that?
+* Ist das die Schattenklinge? | Is that the Shadowblade?
 * Ist er immer da? | Is he always there? -> always
-elin: Der Mann mit dem roten Licht. Der vor meiner Zelle gestanden hat. | The man with the red light. The one who stood outside my cell.
+elin: Ja, der Mann mit dem roten Licht. Er hat vor meiner Zelle gestanden. | Yes, the man with the red light. He stood outside my cell.
 @always
 elin: Er sitzt seit drei Tagen dort unten und singt. Ich glaube, er wartet auf jemanden. | He's been sitting down there for three days, singing. I think he's waiting for somebody.
 elin: In der Feste hat er mich gefragt, ob ich Angst hab. Ich hab Ja gesagt. | In the fort he asked me if I was scared. I said yes.
@@ -164,9 +170,9 @@ tamsin: Ich weiß. Ich komme trotzdem. Ich warte am Lift auf dich. | I know. I'm
 == m5.hale
 ~: Hale liegt verbunden im Bett und versucht, wie ein Offizier auszusehen. | Hale is lying in bed, all bandaged up, trying to look like an officer.
 hale: Elin sagt, du willst hinunter zu dem Steinkreis. Zu ihm. | Elin says you want to go down to that ring of stones. To him.
-* Was weißt du über den Mann mit dem roten Licht? | What do you know about the man with the red light?
+* Ich hab schon gegen ihn gekämpft. Was weißt du über ihn? | I've already fought him. What do you know about him?
 * Ruh dich aus. | Get some rest. -> rest
-hale: Man nennt ihn die Schattenklinge. Seinen richtigen Namen kennt im Imperium niemand. Man sagt nur, dass er als Kind zu ihnen kam. | They call him the Shadowblade. Nobody in the Empire knows his real name. They only say he came to them as a child.
+hale: Nicht viel mehr als du. Seinen richtigen Namen kennt im Imperium niemand. Man sagt nur, dass er als Kind zu ihnen kam. | Not much more than you do. Nobody in the Empire knows his real name. They only say he came to them as a child.
 hale: Und dass er nie lügt. Hör dir also an, was er zu sagen hat. Und dann lauf. | And that he never lies. So listen to what he has to say. And then run.
 -> END
 @rest

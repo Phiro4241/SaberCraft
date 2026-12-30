@@ -91,6 +91,7 @@ import com.phiro.sabercraft.voyage.Where;
  * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
+ * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
@@ -151,6 +152,8 @@ public final class VoyagePlay {
 		listens = this;
 		this.context = context;
 		this.host = host;
+		// (Nobody reads the cards of the missions here, unless the script says so: cards read.)
+		com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = true;
 	}
 
 	/** Where the planet round the player is not as the map with what the story shows on it (but doors, which open and shut). */
@@ -603,6 +606,10 @@ public final class VoyagePlay {
 				}
 			}
 			case "reel" -> this.reel(first, (int) number(words, 2, 40));
+			// dark m8.fell 10 20 12: into black with these words, there, and out (ticks).
+			case "dark" -> this.server(s -> s.fade((int) number(words, 2, 10), (int) number(words, 3, 20), (int) number(words, 4, 12), first));
+			// cards read: they stay as for a player; cards hasty: they go by themselves at once (as at the beginning).
+			case "cards" -> com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = first.equals("hasty");
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
 					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
 			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
@@ -1005,6 +1012,17 @@ public final class VoyagePlay {
 					com.phiro.sabercraft.client.voyage.VoyageAmbience.describe()));
 			case "threat" -> this.server(s -> s.threat((int) number(words, 1, 100.0)));
 			case "where" -> SaberCraft.LOGGER.info("PLAY {}", this.describe());
+			// Which card or sheet has the picture, how black it is, and whether the story waits for it.
+			case "picture" -> {
+				String shown = this.context.computeOnClient(client -> {
+					var sheet = com.phiro.sabercraft.client.voyage.ui.SheetScreen.shown();
+					return (sheet == null ? String.valueOf(client.gui.screen()) : sheet.getClass().getSimpleName()) + ", black " + com.phiro.sabercraft.client.voyage.VoyageHud.blackForTest();
+				});
+				SaberCraft.LOGGER.info("PICTURE {}, {}", shown, this.host.computeOnServer(server -> {
+					VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
+					return s == null ? "no story" : "reading " + s.reading() + ", film " + s.filming() + ", talk " + s.talking() + ", quests " + s.progress().quests;
+				}));
+			}
 			default -> throw new IllegalArgumentException("no such command");
 		}
 	}
@@ -2676,6 +2694,10 @@ public final class VoyagePlay {
 	/** Pictures of the running film, as many as a contact sheet needs; the ticks of the film in their names. */
 	private void reel(String name, int every) {
 		int next = 0;
+
+		for (int i = 0; i < 100 && !this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
+			this.context.waitTick();
+		}
 
 		for (int i = 0; i < 4000 && this.context.computeOnClient(client -> FilmPlayer.running()); i++) {
 			int age = this.context.computeOnClient(client -> FilmPlayer.ageForTest());

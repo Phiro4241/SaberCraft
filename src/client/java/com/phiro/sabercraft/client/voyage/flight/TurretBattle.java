@@ -16,8 +16,8 @@ import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
 import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
+import com.phiro.sabercraft.client.voyage.craft.Destroyer;
 import com.phiro.sabercraft.client.voyage.craft.Falcon;
-import com.phiro.sabercraft.client.voyage.craft.Fleet;
 
 /**
  * Phase 34: at the Falcon's upper guns. The arena's zero is the gunner's eye; the ship lies under it, its
@@ -50,6 +50,13 @@ final class TurretBattle extends Battle {
 	private float pitch0;
 	private int lurch;
 	private float lurchTo;
+	/** The blow of something that has run into her: ticks since then (below 0: none), where it struck, and how it throws her about. */
+	private int blow = -1;
+	private Vec3 struck = Vec3.ZERO;
+	private float blowRoll;
+	private float blowPitch;
+	private float swung;
+	private float nodded;
 	private float yaw;
 	private float aimYaw;
 	private float aimPitch;
@@ -249,6 +256,55 @@ final class TurretBattle extends Battle {
 		float want = 4.5F * Mth.sin(this.time * 0.021F) + 2.0F * Mth.sin(this.time * 0.053F) + (this.lurch > 0 ? this.lurchTo : 0.0F);
 		this.roll += (want - this.roll) * 0.045F;
 		this.pitch += (2.5F * Mth.sin(this.time * 0.017F + 1.0F) + (this.lurch > 0 ? -3.0F : 0.0F) - this.pitch) * 0.05F;
+
+		if (this.blow >= 0) {
+			// Thrown over in two ticks; she swings back and beyond, and comes to rest.
+			float t = this.blow++;
+			float much = t < 2.0F ? (t + 1.0F) / 2.0F : (float) Math.exp((1.0F - t) / 13.0F) * Mth.cos((t - 1.0F) * 0.21F);
+			this.roll += this.blowRoll * much - this.swung;
+			this.pitch += this.blowPitch * much - this.nodded;
+			this.swung = this.blowRoll * much;
+			this.nodded = this.blowPitch * much;
+
+			if (t % 2.0F == 0.0F && t < 90.0F) {
+				this.sparks.trail(this.struck, DRIFT, 1.5 - t * 0.010);
+			}
+
+			if (t < 14.0F && t % 3.0F == 0.0F) {
+				this.sparks.shower(this.struck, new Vec3(0.0, 0.16, -0.2), 5);
+			}
+
+			if (t > 100.0F) {
+				this.blow = -1;
+				this.swung = 0.0F;
+				this.nodded = 0.0F;
+			}
+		}
+	}
+
+	/** One of them flies into her, at full speed: here it is torn to pieces, and she feels it. */
+	private void rammed(Ship ship) {
+		// (On the hull below the guns, on the side it has come from.)
+		Vec3 from = ship.pos().multiply(1.0, 0.0, 1.0);
+		from = from.lengthSqr() < 0.01 ? new Vec3(0.0, 0.0, -1.0) : from.normalize();
+		this.struck = SHIP.add(from.x * 7.5, 4.6, from.z * 7.5);
+		Vec3 on = ship.ahead();
+		ship.dead = true;
+		this.sparks.blast(this.struck.add(0.0, 1.0, 0.0), on.scale(0.4), 1.9);
+		this.sparks.shower(this.struck, on.scale(0.45).add(0.0, 0.35, 0.0), 34);
+		// Its pieces fly on over the hull, past the guns.
+		this.sparks.pieces(this.struck.add(0.0, 1.4, 0.0), on.scale(ship.pace * 0.55).add(0.0, 0.22, 0.0), 1.5, 9);
+		this.out.sound("voyage.ship_ram", null, 1.0, 1.0);
+		this.out.flash(0.18, 0xFFDCA8);
+		this.wound(24.0F * this.hard, this.struck);
+		this.out.shake(1.5, 20);
+		this.blow = 0;
+		this.swung = 0.0F;
+		this.nodded = 0.0F;
+		this.blowRoll = (float) (from.x > 0.0 ? 1.0 : -1.0) * (8.0F + 9.0F * (float) Math.abs(from.x));
+		this.blowPitch = (float) from.z * 8.0F;
+		this.lurch = -40;
+		this.out.event("rammed");
 	}
 
 	private void guns(boolean fire) {
@@ -353,7 +409,8 @@ final class TurretBattle extends Battle {
 			// Straight at the ship, swaying; it means to hit.
 			double sway = Math.min(26.0, far * 0.16);
 			Vec3 aim = new Vec3(Math.sin(ship.age * 0.07 + ship.id) * sway, 1.0 + Math.max(0.0, Math.cos(ship.age * 0.09 + ship.id) * sway * 0.6), Math.cos(ship.age * 0.05 + ship.id) * sway);
-			ship.pace = far > 200.0 ? 2.6 : 1.75 + 0.25 * this.hard;
+			// (The last bit it puts everything into it.)
+			ship.pace = far > 200.0 ? 2.6 : far > 64.0 ? 1.8 + 0.25 * this.hard : 2.5 + 0.25 * this.hard;
 			ship.steer(aim.subtract(ship.pos()), 4.2F);
 			ship.go();
 
@@ -361,11 +418,8 @@ final class TurretBattle extends Battle {
 				this.out.sound("voyage.flight_alarm", null, 0.55, 1.0 + 0.4 * (1.0 - far / 190.0));
 			}
 
-			if (far < 12.0) {
-				this.burst(ship);
-				this.wound(24.0F * this.hard, ship.pos());
-				this.out.shake(1.0, 26);
-				this.out.event("rammed");
+			if (far < 11.0) {
+				this.rammed(ship);
 			}
 
 			return busy;
@@ -523,23 +577,27 @@ final class TurretBattle extends Battle {
 		Matrix4f lie = new Matrix4f().rotateZ((float) Math.toRadians(roll)).rotateX((float) Math.toRadians(nod)).translate((float) SHIP.x, (float) SHIP.y, (float) SHIP.z);
 		kept.draw("falcon", b -> Falcon.draw(b, 0.0F, 1.0F, 1.0F, true, 2, 1.0F), lie);
 		Vec3[] at = this.fleet(partial);
-		kept.draw("fleet.carrier", b -> Fleet.carrier(b.scale(1.35F, 1.35F, 1.35F).rotateY(122.0F).rotateX(6.0F).rotateZ(-34.0F)), pose(at[0]));
-		kept.draw("fleet.escort.a", b -> Fleet.escort(b.scale(1.2F, 1.2F, 1.2F).rotateY(32.0F).rotateX(-2.0F).rotateZ(-27.0F)), pose(at[1]));
-		kept.draw("fleet.escort.b", b -> Fleet.escort(b.scale(1.2F, 1.2F, 1.2F).rotateY(-4.0F).rotateX(-2.0F).rotateZ(27.0F)), pose(at[2]));
-		kept.draw("fleet.flagship", b -> Fleet.flagship(b.scale(1.35F, 1.35F, 1.35F).rotateY(8.0F).rotateX(5.0F).rotateZ(-24.0F)), pose(at[3]));
+
+		for (int i = 0; i < FLEET.length; i++) {
+			float[] f = FLEET[i];
+			kept.draw("fleet." + i, b -> Destroyer.whole(b.rotateY(f[0]).rotateX(f[1]).rotateZ(f[2]).scale(f[3], f[3], f[3])), pose(at[i]));
+		}
 	}
 
+	/** How the star destroyers lie (turned, nose down, leaning) and how large each one is. */
+	private static final float[][] FLEET = {{118.0F, 4.0F, -16.0F, 1.7F}, {32.0F, -2.0F, -12.0F, 1.3F}, {-14.0F, -2.0F, 10.0F, 1.15F}, {6.0F, 7.0F, -5.0F, 2.5F}};
+
 	/**
-	 * Where the great ships are: the carrier ahead to the right, an escort on either side, the flagship behind.
-	 * They stand where the sun lights the side that is seen, and close in on the Falcon ever more slowly.
+	 * Where the star destroyers are: one ahead to the right, across the way, one on either side, and the
+	 * flagship behind, above the Falcon: it comes closer and closer, one looks up at its belly.
 	 */
 	private Vec3[] fleet(float partial) {
 		double on = 1.0 - Math.exp(-(this.time + partial) / 2600.0);
-		return new Vec3[] {new Vec3(-262.0 + 60.0 * on, 58.0, 520.0 - 45.0 * on), new Vec3(-345.0 + 15.0 * on, 54.0, 20.0 + 100.0 * on), new Vec3(345.0 - 15.0 * on, 72.0, -230.0 + 110.0 * on),
-				new Vec3(-600.0 + 90.0 * on, 105.0, -640.0 + 50.0 * on)};
+		return new Vec3[] {new Vec3(-300.0 + 60.0 * on, 62.0, 590.0 - 45.0 * on), new Vec3(-395.0 + 15.0 * on, 54.0, 0.0 + 100.0 * on), new Vec3(405.0 - 15.0 * on, 84.0, -260.0 + 110.0 * on),
+				new Vec3(-120.0 + 40.0 * on, 285.0 - 15.0 * on, -940.0 + 190.0 * on)};
 	}
 
-	/** The escorts fire at the Falcon now and then, and miss: pairs of bolts that pass over it or under it. */
+	/** The two at its sides fire at the Falcon now and then, and miss: pairs of bolts that pass over it or under it. */
 	private void salvos(MeshBuilder b, Eye eye, float partial) {
 		Vec3[] at = this.fleet(partial);
 		b.layer(Layer.LIGHT).fullBright();
@@ -557,7 +615,7 @@ final class TurretBattle extends Battle {
 					continue;
 				}
 
-				Vec3 from = at[ship].add((i % 2 - 0.5) * 5.0, 9.0, 20.0 - i * 8.0);
+				Vec3 from = at[ship].add((i % 2 - 0.5) * 5.0, 26.0, 20.0 - i * 8.0);
 				Vec3 way = past.add(0.0, i / 2 * 7.0, i / 2 * 12.0).subtract(from).normalize();
 				streak(b, from.add(way.scale(t)), way, 20.0F, 0.75F, GREEN_BOLT, eye);
 			}

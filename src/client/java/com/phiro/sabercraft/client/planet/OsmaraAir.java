@@ -136,6 +136,11 @@ public final class OsmaraAir {
 		painted = true;
 	}
 
+	/** Paints the air over a picture of the planet that is not the world the player is in. */
+	static void paint(RenderTarget target, AirFrame frame) {
+		pass.draw(target, frame::write);
+	}
+
 	/** For the tests: whether the air was painted since the last question. */
 	public static boolean painted() {
 		boolean was = painted;

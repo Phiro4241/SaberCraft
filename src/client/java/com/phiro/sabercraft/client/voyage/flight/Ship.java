@@ -74,6 +74,11 @@ final class Ship {
 	double along;
 	double left;
 	double up;
+	/** ... and how fast it moves across just now. */
+	double slideLeft;
+	double slideUp;
+	/** What it is at within its mode. */
+	int step;
 	/** 0..1: shutters, claws, whatever it opens. */
 	float open;
 	float open0;

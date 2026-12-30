@@ -53,12 +53,13 @@ public final class Harbour {
 	/** One of the Empire's by the gate: there from the start, so that nobody on a round of their own takes that post first. */
 	private static void guard(VoyageSession s) {
 		if (s.actor("m1.guard") == null) {
-			s.cast("m1.guard", "storm:2", Where.of("town.checkpoint.guard2")).act("crossed");
+			s.cast("m1.guard", "storm:2", Where.of("town.checkpoint.guard2")).act("ready");
 		}
 	}
 
 	public static void stages(Quest quest) {
 		quest.stage("landed")
+				.plain()
 				.at("falcon.outside")
 				.goal("@sefa")
 				.held()

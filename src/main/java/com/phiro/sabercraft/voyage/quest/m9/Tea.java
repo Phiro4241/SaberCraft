@@ -64,6 +64,7 @@ public final class Tea {
 
 	private static void rise(Quest quest) {
 		quest.stage("rise")
+				.brief()
 				.at("dusk.warden.out")
 				.goal(s -> s.pos().y < 155.0 ? Where.of("dusk.deck.2").at().add(0.0, 1.6, 0.0)
 						: s.pos().y < 157.4 ? Where.of("dusk.deck.door").at().add(0.0, 1.6, 0.0) : Where.of("dusk.thorne").at().add(0.0, 1.6, 0.0))

@@ -26,7 +26,9 @@ public final class AirEffects {
 		ActorScene.layer(Motes::draw);
 		ActorScene.layer(Puffs::draw);
 		VoyageEffects.add("dust", (level, at, size) -> cloud(level, at, size, 9, DUST, 0.55, 0.05, 26, 0.0));
+		VoyageEffects.add("smoke", AirEffects::smoke);
 		VoyageEffects.add("sparks", AirEffects::sparks);
+		VoyageEffects.add("flame", AirEffects::flame);
 		VoyageEffects.add("blast", AirEffects::blast);
 		VoyageEffects.add("splash", AirEffects::splash);
 		VoyageEffects.add("steam", AirEffects::steam);
@@ -44,6 +46,9 @@ public final class AirEffects {
 		VoyageEffects.add("bubble", AirEffects::bubbles);
 		VoyageEffects.add("fogpuff", AirEffects::fogpuff);
 		VoyageEffects.add("shockwave", AirEffects::shockwave);
+		VoyageEffects.add("mist", (level, at, size) -> cloud(level, at, size * 1.5, 14, 0xDCE6E6, 0.4, 0.035, 34, 0.006));
+		VoyageEffects.add("electric", AirEffects::electric);
+		VoyageEffects.add("lifted", AirEffects::lifted);
 	}
 
 	/** A great light far below: many soft shines on each other, each turned a little further, so that no corner is left. */
@@ -75,6 +80,30 @@ public final class AirEffects {
 		}
 	}
 
+	/** What a fire leaves behind it: hangs there, spreads and is gone. */
+	private static void smoke(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+		int n = Puffs.count(3);
+
+		for (int i = 0; i < n; i++) {
+			int grey = 0x4A + random.nextInt(0x28);
+			Puffs.add(at.add(spread(random) * 0.22 * size, spread(random) * 0.18 * size, spread(random) * 0.22 * size), CLOUDS[random.nextInt(3)]).speed(spread(random) * 0.02, 0.008 + spread(random) * 0.015, spread(random) * 0.02)
+					.drag(0.98).size(size * 0.22, size * (0.75 + 0.55 * random.nextDouble())).life(38 + random.nextInt(26)).in(2).turn(random.nextInt(360), spread(random) * 1.4)
+					.colour(grey << 16 | grey - 4 << 8 | grey - 9).alpha(0.55);
+		}
+	}
+
+	/** A tongue of fire out of a torn place, for a moment: many of them, one after the other, are a fire. */
+	private static void flame(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+		Puffs.add(at, EffectsTiles.DOT).light().size(size * 1.1, size * 0.7).life(6).colour(0xE0702A).alpha(0.55);
+
+		for (int i = 0; i < 2; i++) {
+			Puffs.add(at.add(spread(random) * 0.2 * size, 0.1 * size, spread(random) * 0.2 * size), EffectsTiles.FLARE).light().speed(spread(random) * 0.03 * size, 0.05 * size, spread(random) * 0.03 * size)
+					.size(size * (0.45 + 0.2 * random.nextDouble()), size * 0.16).life(5 + random.nextInt(4)).turn(random.nextInt(360), spread(random) * 9.0).colour(i == 0 ? 0xFFD890 : 0xFF8A34);
+		}
+	}
+
 	private static void sparks(ClientLevel level, Vec3 at, double size) {
 		RandomSource random = level.getRandom();
 		int n = Puffs.count(16 * Math.sqrt(size) + 4);
@@ -84,6 +113,37 @@ public final class AirEffects {
 			double v = 0.10 + 0.22 * random.nextDouble();
 			Puffs.add(at, EffectsTiles.STREAK).light().speed(spread(random) * v * size, (random.nextDouble() * 1.1 - 0.15) * v * size, spread(random) * v * size).gravity(0.016).drag(0.95)
 					.size(0.018, 0.008).stretch(1.6).life(9 + random.nextInt(16)).colour(i % 3 == 0 ? 0xFFF0C8 : 0xFFAE50).bounce();
+		}
+	}
+
+	/** What lies about where the Force holds something great: small stones and dust leave the ground, hang there and turn. ({@code size}: how far round.) */
+	private static void lifted(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+		int n = Puffs.count(5);
+
+		for (int i = 0; i < n; i++) {
+			int grey = 0x5C + random.nextInt(0x26);
+			Puffs.add(at.add(spread(random) * size, random.nextDouble() * 0.3, spread(random) * size * 0.6), EffectsTiles.SHARD).solid().speed(spread(random) * 0.004, 0.022 + 0.022 * random.nextDouble(), spread(random) * 0.004).drag(0.985)
+					.size(0.045 + 0.06 * random.nextDouble(), 0.02).life(56 + random.nextInt(34)).turn(random.nextInt(360), spread(random) * 5.0).colour(grey << 16 | grey - 6 << 8 | grey - 14);
+		}
+
+		for (int i = 0; i < Puffs.count(7); i++) {
+			Puffs.add(at.add(spread(random) * size, random.nextDouble() * 1.2, spread(random) * size * 0.6), EffectsTiles.DOT).light().speed(spread(random) * 0.006, 0.010 + 0.012 * random.nextDouble(), spread(random) * 0.006).drag(0.99)
+					.size(0.022 + 0.02 * random.nextDouble(), 0.01).life(44 + random.nextInt(30)).in(8).colour(0xB9C8D2).alpha(0.7);
+		}
+	}
+
+	/** A short circuit: a cold flash and thin blue sparks that fly out straight and are gone at once. */
+	private static void electric(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+		int n = Puffs.count(14 * Math.sqrt(size) + 3);
+		Puffs.add(at, EffectsTiles.STAR).light().size(0.55 * size, 0.15).life(4).colour(0xBFE6FF).turn(random.nextInt(90), 0.0);
+
+		for (int i = 0; i < n; i++) {
+			double v = 0.12 + 0.26 * random.nextDouble();
+			Vec3 from = at.add(spread(random) * 0.2 * size, spread(random) * 0.3 * size, spread(random) * 0.2 * size);
+			Puffs.add(from, EffectsTiles.STREAK).light().speed(spread(random) * v * Math.sqrt(size), spread(random) * v * Math.sqrt(size), spread(random) * v * Math.sqrt(size)).gravity(0.004).drag(0.86)
+					.size(0.016, 0.006).stretch(1.9).life(5 + random.nextInt(9)).colour(i % 3 == 0 ? 0xF0FAFF : 0x7CC8FF).bounce();
 		}
 	}
 

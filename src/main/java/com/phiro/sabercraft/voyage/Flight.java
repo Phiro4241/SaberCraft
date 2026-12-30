@@ -59,7 +59,7 @@ public final class Flight implements Feature {
 		 * {@code fence}; gate: {@code gate.codes}, {@code lock.N}, {@code gate.open}, {@code harpoon},
 		 * {@code harpoon.cut}, {@code boat.taken}, {@code boat.through}, {@code boats.N} (so many came through);
 		 * wreck: {@code wreck.go}, {@code wreck.in}, {@code gap}, {@code trench}, {@code turbines}, {@code collapse},
-		 * {@code flak}, {@code hunter}, {@code hunter.crash}, {@code mate.hit}, {@code wreck.out}, {@code mate.near},
+		 * {@code flak}, {@code hunter}, {@code hunter.above}, {@code hunter.crash}, {@code mate.hit}, {@code wreck.out}, {@code mate.near},
 		 * {@code mate.sprats}, {@code mate.line}, {@code mate.safe}; relay: {@code relay.go}, {@code quiet},
 		 * {@code relay.in}, {@code shutters}, {@code cleaners}, {@code cleaners.off}, {@code hall}, {@code reed.N} (N
 		 * are left), {@code silence}, {@code song}, {@code trapped}, {@code blade}, {@code blade.done},

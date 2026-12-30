@@ -47,7 +47,7 @@ Hier liegt einer von uns! | One of ours is lying here!
 == ~foe.mandown
 Wir verlieren Leute! | We're losing people!
 Abstand halten! | Keep your distance!
-Der war gut in Form! | He was in good shape!
+Jetzt keine Gefangenen mehr! | No prisoners now!
 
 == ~foe.call
 Verstärkung! Sofort! | Backup! Now!

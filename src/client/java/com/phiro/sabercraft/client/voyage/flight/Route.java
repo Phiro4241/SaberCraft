@@ -15,7 +15,7 @@ import com.phiro.sabercraft.client.interior.tiles.EffectsTiles;
 import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
 
 /**
- * Phase 34: a way through the inside of something large: the torn hull of a cruiser or the shafts of the
+ * Phase 34: a way through the inside of something large: the wrecks of three star destroyers or the shafts of the
  * relay. A line with a wall round it, ribs, beams across, doors that slide and rings that close; it knows
  * how it is drawn and what a ship in it touches. Places on it: how far along (blocks), to the left and up.
  */
@@ -56,6 +56,13 @@ final class Route {
 		}
 	}
 
+	/** From one ring to another, from one side on so many, so deep; bay: what lies behind is a hangar. */
+	record Gash(int from, int to, int side, int sides, float deep, boolean bay) {
+		boolean has(int ring, int s) {
+			return ring >= this.from && ring < this.to && Math.floorMod(s - this.side, SIDES) < this.sides;
+		}
+	}
+
 	/** Where something is on the way. */
 	record Place(double along, double left, double up) {
 		double out() {
@@ -80,6 +87,8 @@ final class Route {
 	boolean dark;
 	final List<Bar> bars = new ArrayList<>();
 	final List<Gate> gates = new ArrayList<>();
+	/** Where the wall is ripped away on purpose and one looks into the ship. */
+	final List<Gash> gashes = new ArrayList<>();
 	/** How far the way out (a gate with a negative period) is open: 0..1. */
 	float exit;
 	/** A way past everything: left and up at each ring. */
@@ -180,8 +189,10 @@ final class Route {
 	}
 
 	Vec3 at(double along, double left, double up) {
-		int k = (int) Mth.clamp(Math.round(along / STEP), 0, this.rings - 1);
-		return this.at(along).add(this.left[k].scale(left)).add(this.up[k].scale(up));
+		// (Between two rings the frame turns gently, or whatever flies by it would twitch.)
+		double i = Mth.clamp(along / STEP, 0.0, this.rings - 1.001);
+		int k = (int) i;
+		return this.at(along).add(this.left[k].lerp(this.left[k + 1], i - k).normalize().scale(left)).add(this.up[k].lerp(this.up[k + 1], i - k).normalize().scale(up));
 	}
 
 	/** Where a point is on the way, sought near a place it was at before. */
@@ -208,6 +219,29 @@ final class Route {
 		return new Place(along, off.dot(this.left[k]), off.dot(this.up[k]));
 	}
 
+	/** Rips the wall open: places on the line by their z. */
+	void gash(double z0, double z1, int side, int sides, float deep, boolean bay) {
+		int from = 0;
+		int to = 0;
+
+		for (int i = 0; i < this.rings; i++) {
+			from = this.at[i].z < z0 ? i + 1 : from;
+			to = this.at[i].z < z1 ? i + 1 : to;
+		}
+
+		this.gashes.add(new Gash(from, to, side, sides, deep, bay));
+	}
+
+	private @org.jspecify.annotations.Nullable Gash gash(int ring, int side) {
+		for (Gash g : this.gashes) {
+			if (g.has(ring, side)) {
+				return g;
+			}
+		}
+
+		return null;
+	}
+
 	private int ring(double along) {
 		return (int) Mth.clamp(Math.round(along / STEP), 0, this.rings - 1);
 	}
@@ -223,9 +257,21 @@ final class Route {
 		return this.torn[ring] > 0.6F || this.open[ring] > 0.3F;
 	}
 
+	/** How far to each side of the upright the wall is cut away there (radians). */
+	float sector(int ring) {
+		return this.open[ring] * 1.75F;
+	}
+
+	/** Where the wall really ends beside such an opening: with a whole piece (radians from the upright). */
+	double rim(int ring) {
+		double piece = Math.PI * 2.0 / SIDES;
+		int last = Mth.floor((Math.PI * 0.5 - this.sector(ring)) / piece + 1.0E-4);
+		return Math.PI * 0.5 - (last + 0.5) * piece;
+	}
+
 	/** Whether that way (left, up) the wall is cut away. */
 	private boolean open(int ring, double left, double up) {
-		return this.open[ring] > 0.02F && up > 0.0 && Math.abs(Math.atan2(left, up)) < this.open[ring] * 1.75;
+		return this.open[ring] > 0.02F && up > 0.0 && Math.abs(Math.atan2(left, up)) < this.sector(ring);
 	}
 
 	/** How far from the middle a beam is just now. */
@@ -319,6 +365,52 @@ final class Route {
 		return least;
 	}
 
+	/**
+	 * Bends a wish (left, up) for a place on the way so that it leads past the beams and through the doors within
+	 * so many blocks on, where they will be by then; sees: which of them it notices from afar.
+	 */
+	void round(double along, double[] to, double reach, double speed, double size, double time, java.util.function.Predicate<Bar> sees) {
+		for (Bar bar : this.bars) {
+			double far = bar.along - along;
+
+			if (far < -3.0 || far > reach || far > 9.0 && !sees.test(bar) || !this.live(bar, time) && far > 20.0) {
+				continue;
+			}
+
+			double nx = -Math.sin(bar.angle);
+			double ny = Math.cos(bar.angle);
+			double off = this.off(bar, time + Math.max(0.0, far) / Math.max(0.5, speed));
+			double d = to[0] * nx + to[1] * ny - off;
+			double need = bar.half + size + 1.6;
+
+			if (Math.abs(d) < need) {
+				double side = d >= 0.0 ? 1.0 : -1.0;
+				double room = this.wide(bar.along) - size - 1.0;
+
+				if (Math.abs(off + side * need) > room) {
+					side = -side;
+				}
+
+				double push = off + side * need - (d + off);
+				to[0] += nx * push;
+				to[1] += ny * push;
+			}
+		}
+
+		for (Gate gate : this.gates) {
+			double far = gate.along - along;
+
+			if (far > -3.0 && far < reach) {
+				double nx = -Math.sin(gate.angle);
+				double ny = Math.cos(gate.angle);
+				double d = to[0] * nx + to[1] * ny;
+				double push = Mth.clamp(d, -1.0, 1.0) - d;
+				to[0] += nx * push;
+				to[1] += ny * push;
+			}
+		}
+	}
+
 	private float gap(Gate gate, double time) {
 		return gate.gap(gate.period < 0.0F ? this.exit : time);
 	}
@@ -381,7 +473,7 @@ final class Route {
 	private boolean there(int ring, int side) {
 		double a = Math.PI * 2.0 * (side + 1.0) / SIDES;
 
-		if (this.torn[ring] > 0.97F || this.open(ring, Math.cos(a), Math.sin(a))) {
+		if (this.torn[ring] > 0.97F || this.open(ring, Math.cos(a), Math.sin(a)) || this.gash(ring, side) != null) {
 			return false;
 		}
 
@@ -492,6 +584,10 @@ final class Route {
 
 			for (int s = 0; s < SIDES; s++) {
 				if (!this.there(i, s)) {
+					if (this.style == Style.WRECK) {
+						this.room(b, i, s);
+					}
+
 					// (Torn: what is behind the wall shows its edge.)
 					if (this.torn[i] < 0.55F && this.there(i, s + 1)) {
 						b.fit(ShipsTiles.PLATE).colour(this.lit(i, 0x6A6660));
@@ -509,7 +605,8 @@ final class Route {
 				Vector3f t = this.corner(i, s + 1, 0.0);
 				Vector3f in = middle.toVector3f().sub(new Vector3f(p).add(r).mul(0.5F)).normalize();
 				int h = Math.floorMod(i * 7 + s * 13 + this.seed, 11);
-				int tile = cave ? ShipsTiles.ROCK : station ? h < 7 ? ShipsTiles.STATION : ShipsTiles.CAPITAL_TRENCH : this.torn[i] > 0.12F && h < 4 ? ShipsTiles.BURNT : h < 8 ? ShipsTiles.INNER : ShipsTiles.CAPITAL_TRENCH;
+				int tile = cave ? ShipsTiles.ROCK : station ? h < 7 ? ShipsTiles.STATION : ShipsTiles.CAPITAL_TRENCH : this.metal(i, h);
+				int tint = cave ? 0xB4AEA4 : station ? 0xF0E4CC : METALS[Math.floorMod(i / 13 * 5 + this.seed, METALS.length)];
 				float shade = 0.82F + 0.06F * (h % 4) + (float) in.y * 0.10F;
 				int parts = Math.max(1, Math.round(p.distance(t) / 9.0F));
 
@@ -518,7 +615,14 @@ final class Route {
 					Vector3f t1 = new Vector3f(p).lerp(t, (k + 1) / (float) parts);
 					Vector3f q1 = new Vector3f(q).lerp(r, k / (float) parts);
 					Vector3f r1 = new Vector3f(q).lerp(r, (k + 1) / (float) parts);
-					b.layer(Layer.SOLID).fit(tile).colour(Sparks.shade(this.lit(i, cave ? 0xB4AEA4 : station ? 0xF0E4CC : 0xC8C4BC), shade));
+
+					if (tile == ShipsTiles.BURNT) {
+						// (Burnt metal has holes: what lies behind it.)
+						Vector3f o = new Vector3f(in).mul(-0.12F);
+						b.layer(Layer.SOLID).fit(ShipsTiles.DECKS).colour(Sparks.shade(this.lit(i, tint), 0.45F)).quad(new Vector3f(p1).add(o), new Vector3f(q1).add(o), new Vector3f(r1).add(o), new Vector3f(t1).add(o), 0, 0, 0.5F, 0.375F, in);
+					}
+
+					b.layer(Layer.SOLID).fit(tile).colour(Sparks.shade(this.lit(i, tint), shade));
 					b.twoSided(this.torn[i] > 0.1F).quad(p1, q1, r1, t1, 0, 0, 1, 1, in).twoSided(false);
 
 					if (station && !this.dark && tile == ShipsTiles.STATION && s % 3 == 0) {
@@ -562,12 +666,222 @@ final class Route {
 				this.beam(b, bar, ring, bar.off);
 			}
 		}
+
+		for (Gash g : this.gashes) {
+			if (g.bay && g.from >= from && g.from < to) {
+				this.racks(b, g);
+			}
+		}
+	}
+
+	/** What the walls of the wrecks are made of, from one compartment to the next: grey, rusty, bluish, brownish. */
+	private static final int[] METALS = {0xC8C8CA, 0xC4B29C, 0xB0BCC8, 0xD0CCC0, 0xB8A690};
+
+	private int metal(int ring, int h) {
+		if (this.torn[ring] > 0.12F && h < 3) {
+			return ShipsTiles.BURNT;
+		}
+
+		return switch (ring / 13 % 4) {
+			case 0 -> h < 7 ? ShipsTiles.INNER : ShipsTiles.CAPITAL_TRENCH;
+			case 1 -> h < 5 ? ShipsTiles.WEDGE_FINE : h < 9 ? ShipsTiles.INNER : ShipsTiles.RUST;
+			case 2 -> h < 6 ? ShipsTiles.CAPITAL_TRENCH : h < 9 ? ShipsTiles.INNER : ShipsTiles.PLATE;
+			default -> h < 4 ? ShipsTiles.DECKS : h < 8 ? ShipsTiles.INNER : ShipsTiles.CAPITAL_TRENCH;
+		};
+	}
+
+	/** How deep it goes behind a missing piece of the wall; 0: the wall is there, or open space is behind it. */
+	private float deep(int ring, int side) {
+		double a = Math.PI * 2.0 * (side + 1.0) / SIDES;
+
+		if (ring < 0 || ring >= this.rings - 1 || !Wreckage.within(this.at[ring].z) || !Wreckage.within(this.at[ring + 1].z) || this.torn[ring] > 0.97F || this.open(ring, Math.cos(a), Math.sin(a)) || this.there(ring, side)) {
+			return 0.0F;
+		}
+
+		Gash g = this.gash(ring, side);
+		return g == null ? Wreckage.ROOMS : g.deep;
+	}
+
+	/** What one sees where the wall is gone: rooms, corridors and decks of the ship, dark, some with a lamp that still burns. */
+	private void room(MeshBuilder b, int i, int s) {
+		float deep = this.deep(i, s);
+
+		if (deep <= 0.0F) {
+			return;
+		}
+
+		Gash g = this.gash(i, s);
+		int h = Math.floorMod(i / 3 * 37 + s * 13 + this.seed * 5, 101);
+		float dim = g == null ? 0.62F : 0.84F;
+		Vector3f middle = this.at[i].lerp(this.at[i + 1], 0.5).toVector3f();
+		Vector3f p = this.corner(i, s, deep);
+		Vector3f q = this.corner(i + 1, s, deep);
+		Vector3f r = this.corner(i + 1, s + 1, deep);
+		Vector3f t = this.corner(i, s + 1, deep);
+		Vector3f in = new Vector3f(middle).sub(new Vector3f(p).add(r).mul(0.5F)).normalize();
+		int kind = g != null ? h % 4 == 3 ? ShipsTiles.DECKS : ShipsTiles.CORRIDOR : h % 3 == 0 ? ShipsTiles.CORRIDOR : h % 3 == 1 ? ShipsTiles.DECKS : ShipsTiles.CAPITAL_TRENCH;
+		// (The tiles stand upright on the walls: their foot is where down is.)
+		boolean left = p.y > t.y;
+		int light = this.lit(i, 0xC0BEB8);
+		b.layer(Layer.SOLID).fullBright().fit(kind).colour(Sparks.shade(light, dim));
+		this.upright(b, p, q, r, t, left, i, in);
+
+		if (kind == ShipsTiles.CORRIDOR && !this.dark && (g != null ? h % 5 < 3 : h % 4 == 0)) {
+			b.layer(Layer.GLOW).fit(ShipsTiles.CORRIDOR_GLOW).colour(h % 7 < 2 ? 0xB04028 : h % 7 < 5 ? 0xC09A60 : 0x88A8B8);
+			this.upright(b, p, q, r, t, left, i, in);
+			b.layer(Layer.SOLID);
+		}
+
+		// Its four sides, where the next one is not as deep.
+		int[][] next = {{i, s - 1}, {i, s + 1}, {i - 1, s}, {i + 1, s}};
+
+		for (int n = 0; n < 4; n++) {
+			float other = this.deep(next[n][0], next[n][1]);
+
+			if (other >= deep - 0.1F) {
+				// A deck runs through between two open cells.
+				if (n == 1 && (g != null || h % 2 == 0)) {
+					this.deck(b, i, s + 1, 1.5F + h % 4 * 0.6F, deep, light, dim);
+				}
+
+				continue;
+			}
+
+			int r0 = n == 3 ? i + 1 : i;
+			int r1 = n == 2 ? i : i + 1;
+			int s0 = n == 1 ? s + 1 : s;
+			int s1 = n == 0 ? s : s + 1;
+			Vector3f a = this.corner(r0, s0, other);
+			Vector3f c = n < 2 ? this.corner(r1, s0, other) : this.corner(r0, s1, other);
+			Vector3f d = n < 2 ? this.corner(r1, s0, deep) : this.corner(r0, s1, deep);
+			Vector3f e = this.corner(r0, s0, deep);
+			Vector3f to = new Vector3f(middle).add(new Vector3f(p).add(r).mul(0.5F)).mul(0.5F).sub(new Vector3f(a).add(d).mul(0.5F));
+			b.fit(n < 2 ? ShipsTiles.CAPITAL_TRENCH : ShipsTiles.DECKS).colour(Sparks.shade(light, dim * 0.86F)).quad(a, c, d, e, 0, 0, 0.6F, 1, to);
+		}
+	}
+
+	/** A picture on the back wall of a room, the right way up. */
+	private void upright(MeshBuilder b, Vector3f p, Vector3f q, Vector3f r, Vector3f t, boolean left, int i, Vector3f in) {
+		// (p, q: one long edge, t, r: the other; a room is two rings wide, its picture too.)
+		float u0 = i % 2 * 0.5F;
+
+		if (left) {
+			b.quad(p, q, r, t, u0, 0, u0 + 0.5F, 1, in);
+		} else {
+			b.quad(p, q, r, t, u0, 1, u0 + 0.5F, 0, in);
+		}
+	}
+
+	/** The floor between two decks, its torn edge bright. */
+	private void deck(MeshBuilder b, int i, int s, float from, float to, int light, float dim) {
+		Vector3f a = this.corner(i, s, from);
+		Vector3f c = this.corner(i + 1, s, from);
+		Vector3f d = this.corner(i + 1, s, to);
+		Vector3f e = this.corner(i, s, to);
+		b.fit(ShipsTiles.CAPITAL_TRENCH).colour(Sparks.shade(light, dim * 0.95F)).twoSided(true).quad(a, c, d, e, 0, 0, 0.6F, 1, new Vector3f(0.0F, 1.0F, 0.0F)).twoSided(false);
+		b.fit(ShipsTiles.PLATE).colour(Sparks.shade(light, 1.15F)).pipe(0.22F, 4, a.x, a.y, a.z, c.x, c.y, c.z);
+	}
+
+	/** What hangs in the hangars: racks with fighters nobody will fly again, two of them fallen. */
+	private void racks(MeshBuilder b, Gash g) {
+		for (int i = g.from + 2; i < g.to - 1; i += 4) {
+			double turn = Math.PI * 2.0 * (g.side + (g.sides + 1) * 0.5) / SIDES;
+			double side = Math.cos(turn) < 0.0 ? -1.0 : 1.0;
+			boolean fell = (i - g.from) / 4 % 3 == 1;
+			double far = this.wide[i] + g.deep * 0.50;
+			Vec3 at = this.at[i].add(this.left[i].scale(side * far)).add(0.0, fell ? -this.wide[i] * 0.52 : 7.0, 0.0);
+			int light = this.lit(i, 0xC8CCD4);
+			b.push().translate(at.x, at.y, at.z);
+
+			if (fell) {
+				b.rotateY(30.0F + i % 7 * 20.0F).rotateZ(28.0F).rotateX(14.0F);
+			} else {
+				b.rotateY(side > 0.0 ? 90.0F : -90.0F);
+				b.layer(Layer.SOLID).fullBright().fit(ShipsTiles.PLATE).colour(Sparks.shade(light, 0.7F)).pipe(0.35F, 4, -1.5F, 2.0F, 0.0F, -1.5F, 26.0F, 0.0F).pipe(0.35F, 4, 1.5F, 2.0F, 0.0F, 1.5F, 26.0F, 0.0F).pipe(0.5F, 4, -5.0F, 5.0F, 0.0F, 5.0F, 5.0F, 0.0F);
+			}
+
+			b.layer(Layer.SOLID).worldLight().white();
+			com.phiro.sabercraft.client.voyage.craft.Ties.fighter(b, 0, 0.0F, 1, 0.0F);
+			b.pop();
+			b.layer(Layer.SOLID).fullBright().white();
+		}
+	}
+
+	/** Where an old warning light is, or -1. */
+	private int warning(int ring) {
+		if (this.style != Style.WRECK || ring % 9 != 4 || this.torn[ring] > 0.6F) {
+			return -1;
+		}
+
+		for (int k = 0; k < SIDES; k++) {
+			int s = Math.floorMod(ring * 5 + k * 5, SIDES);
+
+			if (this.there(ring, s)) {
+				return s;
+			}
+		}
+
+		return -1;
+	}
+
+	/** The warning lights that still come and go, and the small things that drift about in here. */
+	private void alive(MeshBuilder b, double time, Vec3 eye) {
+		float seconds = (float) time / 20.0F;
+
+		for (int i = 0; i < this.rings - 1; i++) {
+			double far = this.at[i].distanceTo(eye);
+
+			if (far > 300.0) {
+				continue;
+			}
+
+			int s = this.warning(i);
+			float on = s < 0 ? 0.0F : Wreckage.flicker(seconds, i * 1.7F);
+
+			if (on > 0.04F) {
+				Vector3f u = this.way[i].toVector3f();
+				Vector3f m = new Vector3f(this.corner(i, s, -0.5)).lerp(this.corner(i, s + 1, -0.5), 0.5F);
+				Vector3f v = new Vector3f(this.corner(i, s + 1, 0.0)).sub(this.corner(i, s, 0.0)).normalize();
+				Vector3f in = this.at[i].toVector3f().sub(m).normalize();
+				b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Sparks.shade(0xFF6A48, on)).can(m, new Vector3f(in).mul(0.45F), 0.42F, 0.30F, 6, 1.0F, false, true);
+				b.layer(Layer.LIGHT).twoSided(true).fit(EffectsTiles.DOT).colour(Sparks.shade(0xE03018, on * 0.75F));
+				// Its shine on the wall, and round it.
+				Sparks.board(b, m.x, m.y, m.z, 6.5F, 0.0F, u, v, in);
+				Sparks.board(b, m.x + in.x, m.y + in.y, m.z + in.z, 2.6F, 0.0F, this.left[i].toVector3f(), this.up[i].toVector3f(), this.way[i].toVector3f().negate());
+				b.twoSided(false).layer(Layer.SOLID);
+			}
+
+			if (far > 130.0 || this.torn[i] > 0.9F) {
+				continue;
+			}
+
+			for (int k = 0; k < 2; k++) {
+				int h = (i * 73856093 ^ k * 19349663 ^ this.seed * 83492791) >>> 3;
+				double turn = h % 628 / 100.0 + seconds * 0.02 * (h % 5 - 2);
+				double r = this.wide[i] * (0.62 + (h >> 5) % 30 / 100.0);
+				float size = 0.14F + (h >> 9) % 10 * 0.045F;
+				Vec3 at = this.at[i].add(this.way[i].scale((h >> 7) % 5 + Math.sin(seconds * 0.3 + h % 9))).add(this.left[i].scale(Math.cos(turn) * r)).add(this.up[i].scale(Math.sin(turn) * r));
+				b.push().translate(at.x, at.y, at.z).rotateY(h % 360 + seconds * (h % 50 - 25)).rotateX(h % 271 + seconds * (h % 34 - 17));
+				b.layer(Layer.SOLID).fullBright().fit(h % 3 == 0 ? ShipsTiles.RUST : h % 3 == 1 ? ShipsTiles.PLATE : ShipsTiles.WEDGE_FINE).colour(this.lit(i, 0xB8B4AC));
+
+				if (h % 4 == 0) {
+					b.pipe(size * 0.2F, 4, 0.0F, 0.0F, -size * 2.4F, size * 0.6F, 0.0F, size * 2.0F);
+				} else {
+					b.box(-size, -size * 0.3F, -size * 0.7F, size, size * 0.3F, size * 0.7F);
+				}
+
+				b.pop();
+			}
+		}
+
+		b.layer(Layer.SOLID).worldLight().white();
 	}
 
 	/** The two ends of a beam that far off the middle. */
 	private Vec3[] ends(Bar bar, double off) {
 		float r = this.wide(bar.along);
-		double reach = Math.sqrt(Math.max(1.0, r * r - off * off)) + 1.0;
+		// (In the wrecks they go on into the rooms behind the wall, or onto the slopes of the trench.)
+		double reach = Math.sqrt(Math.max(1.0, r * r - off * off)) + (this.style == Style.WRECK ? 13.0 : 1.0);
 		double c = Math.cos(bar.angle);
 		double s = Math.sin(bar.angle);
 		return new Vec3[] {this.at(bar.along, -s * off - c * reach, c * off - s * reach), this.at(bar.along, -s * off + c * reach, c * off + s * reach)};
@@ -693,8 +1007,12 @@ final class Route {
 		this.spine = line;
 	}
 
-	/** Whether a place outside is in the hull round it: the way out of it, or null. (Not where one comes in.) */
+	/** Whether a place outside is in the hull round it: the way out of it, or null. (Not where one comes in. The wrecks are something to bump into of their own, see {@link Wreckage}.) */
 	@org.jspecify.annotations.Nullable Vec3 crust(Vec3 p, double size) {
+		if (this.style == Style.WRECK) {
+			return null;
+		}
+
 		this.outside();
 		int best = -1;
 		double least = Double.MAX_VALUE;
@@ -803,35 +1121,6 @@ final class Route {
 			}
 		}
 
-		// Its bones stand out where it broke.
-		for (int i = Math.max(1, from); i < Math.min(to, this.rings - 1); i++) {
-			boolean end = this.torn[i] <= 0.9F && (this.torn[i - 1] > 0.9F || this.torn[i + 1] > 0.9F);
-
-			if (!end || station) {
-				continue;
-			}
-
-			float away = this.torn[i - 1] > 0.9F ? -1.0F : 1.0F;
-			Random r = new Random(i * 131L + this.seed);
-			b.layer(Layer.SOLID).worldLight();
-
-			for (int k = 0; k < 26; k++) {
-				double a = r.nextDouble() * Math.PI * 2.0;
-
-				if (this.open(i, Math.cos(a), Math.sin(a))) {
-					continue;
-				}
-
-				double far = this.wide[i] + r.nextDouble() * (this.thick[i] - this.wide[i]);
-				Vec3 at = this.spine[i].lerp(this.at[i], 0.5).add(this.left[i].scale(Math.cos(a) * far)).add(this.up[i].scale(Math.sin(a) * far));
-				Vec3 on = at.add(this.way[i].scale(away * (4.0 + r.nextDouble() * 15.0))).add(r.nextGaussian() * 2.0, r.nextGaussian() * 2.0, r.nextGaussian() * 2.0);
-				Vec3 tip = on.add(this.way[i].scale(away * r.nextDouble() * 6.0)).add(r.nextGaussian() * 3.5, r.nextGaussian() * 3.5, 0.0);
-				at = at.subtract(this.way[i].scale(away * 5.0));
-				b.fit(k % 3 == 0 ? ShipsTiles.RUST : ShipsTiles.PLATE).colour(k % 4 == 0 ? 0x8A7060 : 0x7A7C80).pipe(0.3F + r.nextFloat() * 0.6F, 4, (float) at.x, (float) at.y, (float) at.z, (float) on.x, (float) on.y, (float) on.z, (float) tip.x, (float) tip.y,
-						(float) tip.z);
-			}
-		}
-
 		b.layer(Layer.SOLID).worldLight().white();
 	}
 
@@ -849,6 +1138,13 @@ final class Route {
 
 		for (int s = 0; s < SIDES; s++) {
 			if (!station && this.torn[i] > 0.3F && Math.floorMod(i * 3 + s * 7 + this.seed, 9) < 3) {
+				continue;
+			}
+
+			double a = Math.PI * 2.0 * (s + 1.0) / SIDES;
+
+			if (!station && (this.open(i, Math.cos(a), Math.sin(a)) && Math.floorMod(i * 7 + s * 5, 11) < 5 || !thick && this.gash(i, s) != null)) {
+				// (Over the trench most of its frames are broken.)
 				continue;
 			}
 
@@ -882,6 +1178,10 @@ final class Route {
 
 	/** The doors and whatever else moves. */
 	void moving(MeshBuilder b, double time, Vec3 eye, double see) {
+		if (this.style == Style.WRECK) {
+			this.alive(b, time, eye);
+		}
+
 		for (Bar bar : this.bars) {
 			int ring = (int) Mth.clamp(bar.along / STEP, 0, this.rings - 1);
 

@@ -99,6 +99,9 @@ final class Mesh {
 	 * Writes the quads. {@code alphaAnim}: animation changes the alpha (translucent layers) instead
 	 * of the brightness (additive glow).
 	 */
+	/** Phase 34: the light of the hour on the ship's own hull while it stands on a planet (null: in space, the sun on it). */
+	static float @Nullable [] daylight;
+
 	void emit(PoseStack.Pose pose, VertexConsumer buffer, Animator animator, boolean alphaAnim) {
 		this.emit(pose, buffer, animator, alphaAnim, 1.0F, 1.0F);
 	}
@@ -149,6 +152,10 @@ final class Mesh {
 				if (tint != null && (raw & INSIDE) != 0) {
 					int k = this.ints[i + 8] == LIGHT_WORLD ? 0 : 3;
 					colour = tint(colour, tint[k], tint[k + 1], tint[k + 2]);
+				}
+
+				if (daylight != null && (raw & INSIDE) == 0 && this.ints[i + 8] == LIGHT_FULL) {
+					colour = tint(colour, daylight[0], daylight[1], daylight[2]);
 				}
 
 				buffer.addVertex(this.point.x, this.point.y, this.point.z, colour, this.floats[o + 3], this.floats[o + 4], OverlayTexture.NO_OVERLAY,

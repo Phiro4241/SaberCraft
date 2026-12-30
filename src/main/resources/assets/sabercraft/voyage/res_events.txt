@@ -450,16 +450,16 @@ Bitte. Die Kinder warten. | Please. The children are waiting.
 == ~ev.patrol.blade
 Klinge! KLINGE! Runter damit! | Blade! BLADE! Drop it!
 == ~ev.patrol.takes
-Der Korb ist beschlagnahmt. Beschwerden nur schriftlich. | The basket is confiscated. Complaints in writing only.
+Der Korb ist beschlagnahmt. Noch ein Wort, und du kommst mit. | The basket is confiscated. One more word and you're coming with us.
 == ~ev.patrol.alone
 Es war doch nur Brot ... | It was only bread ...
 == ~ev.patrol.busy
 Weitergehen. Das ist eine Amtshandlung. | Move along. This is official business.
 
 == ev.patrol.talk
-evtroop1: Abstand. Hier wird kontrolliert. | Keep back. Inspection in progress.
-evporter: Es ist BROT. | It's BREAD.
-evtroop1: Das behaupten sie alle. | That's what they all say.
+evtroop1: Zurück! Noch ein Schritt, und du bist der Nächste. | Get back! One more step and you're next.
+evporter: Bitte! Es ist doch nur Brot! | Please! It's only bread!
+evtroop1: Das hat der Mann gestern auch gesagt. Den hat seitdem niemand mehr gesehen. | That's what the man yesterday said, too. Nobody's seen him since.
 * [credits>=15] Was kostet der Stempel von heute? (15 Credits) | How much is today's stamp? (15 credits) -> to2
 * Euer Hauptmann sucht euch! Er steht am Tor und schreit. | Your captain's looking for you! He's at the gate, shouting. -> to3
 * [c2.feared>=5] Ihr wisst, wer ich bin. | You know who I am. -> to4
@@ -467,7 +467,7 @@ evtroop1: Das behaupten sie alle. | That's what they all say.
 * Ich hab nichts gesehen. | I didn't see anything. -> to6
 @to2
 ~: Die beiden Soldaten sehen sich an. Dann steckt einer das Geld ein. <<give -15; set tmp.ev.free; does evtroop1 look@other*1.4, pocket>> | The two soldiers look at each other. Then one of them pockets the money.
-evtroop1: Ach, da ist ja der Stempel! Alles in Ordnung. | Oh, there's the stamp! Everything's in order.
+evtroop1: Diesmal reicht das. Nächstes Mal nehmen wir ihn mit. | That'll do this time. Next time we're taking him with us.
 -> END
 @to3
 [ev.patrol.lied] -> again
@@ -479,10 +479,10 @@ evtroop1: Schnell, zum Tor! | Quick, to the gate!
 -> END
 @to4
 ~: Der hintere Soldat weicht einen Schritt zurück. <<set tmp.ev.free; does evtroop1 stepback>> | The soldier at the back takes a step away from you.
-evtroop1: ... Brot. Eindeutig Brot. Schönen Tag noch. | ... Bread. Definitely bread. Have a nice day.
+evtroop1: ... Wir gehen. Ganz ruhig. Wir gehen ja schon. | ... We're going. Easy now. We're going.
 -> END
 @to5
-evtroop1: Ganz schlechte Idee. <<set tmp.ev.fight>> | Very bad idea.
+evtroop1: Klinge! Schießt! <<set tmp.ev.fight>> | Blade! Open fire!
 -> END
 @to6
 ~: Der Träger sieht dich enttäuscht an. Er hatte auf deine Hilfe gehofft. | The porter looks at you, disappointed. He'd been hoping for your help. <<does evporter look@you>>
@@ -496,7 +496,7 @@ evtroop1: Das hast du letztes Mal auch gesagt! Und am Tor war niemand! | That's 
 evtroop1: So lasse ich mit mir reden. <<give -15; set tmp.ev.free>> | Now you're talking.
 -> END
 @to8
-evtroop1: Ganz schlechte Idee. <<set tmp.ev.fight>> | Very bad idea.
+evtroop1: Klinge! Schießt! <<set tmp.ev.fight>> | Blade! Open fire!
 -> END
 @to9
 evtroop1: War es nicht. | It wasn't.
@@ -517,7 +517,7 @@ evporter: Mach ich. Und morgen gehe ich einen anderen Weg. | I will. And tomorro
 == ~ev.inspection.officer
 Was ist in der Kiste? „Verschiedenes“ ist keine Antwort. | What's in the crate? "Miscellaneous" is not an answer.
 Sie brauchen Formular sieben B. Das hier ist sieben A! | You need form seven B. This one is seven A!
-Ich habe sehr viel Zeit, wissen Sie. | I have plenty of time, you know.
+Auf Schmuggel steht der Tod. Also überlegen Sie sich gut, was Sie mir erzählen. | Smuggling carries the death penalty. So think carefully about what you tell me.
 == ~ev.inspection.docker
 Da sind Schrauben drin, Herr Offizier. Und ... äh ... größere Schrauben. | There are screws in it, officer. And ... er ... bigger screws.
 Der Schlüssel? Den habe ich ... äh ... verlegt. | The key? I've ... er ... mislaid it.

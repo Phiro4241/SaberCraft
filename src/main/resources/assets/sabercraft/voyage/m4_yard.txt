@@ -3,48 +3,49 @@
 # --- The alarm ---
 $m4.alarm.1 = Papa ist da oben, über dem Tor. | Daddy's up there, above the gate.
 $m4.alarm.2 = Feste, hier Kontrollraum. Zelle E ist offen. Wiederhole: Zelle E ist offen! | All posts, control. Cell E is open. Repeat: cell E is open!
-$m4.alarm.3 = Tor zu. | Shut the gate.
-$m4.alarm.4 = Das Tor klemmt, Captain. | The gate's stuck, Captain.
-$m4.alarm.5 = Natürlich klemmt es. Dann mache ich das hier selbst. | Of course it is. Then I'll handle this myself.
+$m4.alarm.3 = Tor zu. Niemand verlässt diesen Hof. | Shut the gate. Nobody leaves this yard.
+$m4.alarm.4 = Das Tor klemmt, Captain! | The gate's stuck, Captain!
+$m4.alarm.5 = Dann stelle ich mich davor. | Then I'll stand in front of it myself.
 
 == m4.stroud
-stroud: Das Kind soll in die Wachstube gehen. Da ist es warm, und ihm passiert nichts. | The child should go to the guardroom. It's warm in there, and nothing will happen to her.
-elin: Ich bleibe bei Nummer elf. | I'm staying with number eleven.
-stroud: Hier wird gleich gekämpft, Kleine. | There's going to be a fight, little one.
-* Geh ruhig, Elin. Ich hol dich da ab. | It's all right, Elin. I'll come and get you there.
+stroud: Keinen Schritt weiter. Das hier ist zu Ende. | Not one step further. This ends here. <<do m4.closer>>
+elin: Nummer elf? Ich hab Angst. | Number eleven? I'm scared.
+stroud: Das Kind geht in die Wachstube. Sofort. Ich schlage nicht zu, solange sie neben Ihnen steht. Danach schon. | The child goes into the guardroom. Now. I won't swing while she's standing next to you. After that, I will. <<does stroud point>>
+* Geh, Elin. Mach die Tür zu. Ich hole dich da raus. | Go, Elin. Shut the door. I'll come and get you out of there.
 * Sie bleibt bei mir. | She stays with me. -> stay
-elin: Wie lange dauert das? | How long will it take?
-* Zähl bis fünfhundert. | Count to five hundred.
-* Nicht lange. | Not long.
-elin: Ich zähle bis fünfhundert. <<do m4.child>> | I'll count to five hundred.
+elin: Und wenn du nicht kommst? | And what if you don't come?
+* Ich komme. Zähl bis fünfhundert. | I'll come. Count to five hundred.
+* Dann holt dich dein Vater. Er ist gleich da oben. | Then your father will get you. He's right up there.
+elin: Ich zähle bis fünfhundert. Dann musst du da sein. <<do m4.child>> | I'll count to five hundred. You have to be there by then.
 -> man
 @stay
-stroud: Dann könnte ich sie treffen. Das will ich nicht, und du auch nicht. | Then I might hit her. I don't want that, and neither do you.
-elin: Er hat recht. Ich warte da drin und zähle bis fünfhundert. <<do m4.child>> | He's right. I'll wait in there and count to five hundred.
+stroud: Dieser Hammer schlägt durch Panzerplatten. Soll sie danebenstehen, wenn ich aushole? | This hammer goes through armour plating. Do you want her standing there when I swing it?
+elin: Ich geh schon. Ich zähle bis fünfhundert. Dann musst du da sein. <<do m4.child>> | I'm going. I'll count to five hundred. You have to be there by then.
 @man
-~: Er wartet, bis die Tür zu ist. Erst dann nimmt er den Hammer von der Schulter. | He waits until the door has closed. Only then does he take the hammer off his shoulder. <<does stroud look@behind*1.6, crouch>>
-[m4.stroud.met] stroud: Ich habe euch fünf Minuten gegeben. Sie sind um. | I gave you five minutes. They're over.
-stroud: Wie heißen Sie? | What's your name?
+~: Er wartet, bis die Tür zufällt. Dann nimmt er den Hammer von der Schulter. | He waits until the door falls shut. Then he takes the hammer off his shoulder. <<does stroud look@behind*1.6, loom>>
+[m4.stroud.met] stroud: Ich habe Ihnen fünf Minuten gegeben. Sie hätten laufen sollen. | I gave you five minutes. You should have run.
+stroud: Ihr Name. Für den Bericht. | Your name. For the report.
 * {player}. | {player}.
-* Spielt das eine Rolle? | Does it matter?
-stroud: Varrik Stroud. Ich kommandiere diese Feste. | Varrik Stroud. I'm in command of this fort.
-+ [m4.log] Sie haben neunmal um Versetzung gebeten, Captain. | You've asked for a transfer nine times, Captain. -> nine
-* Sie müssen das nicht tun. | You don't have to do this.
-* Lassen Sie uns gehen. | Let us go.
-stroud: Wenn ich Sie gehen lasse, bekommen meine Leute morgen einen neuen Captain. Einen, der Kinder in kalte Zellen sperrt. | If I let you go, my men will have a new captain tomorrow. One who puts children in cold cells.
+* Von mir erfahren Sie nichts. | You'll get nothing out of me.
+stroud: Captain Varrik Stroud. Aus dieser Feste ist noch niemand entkommen. Sie sind heute nicht der Erste. | Captain Varrik Stroud. Nobody has ever escaped from this fort. You won't be the first today.
++ [m4.log] Neun Gesuche um Versetzung, Captain. Sie wollen das hier doch selbst nicht. | Nine requests for a transfer, Captain. You don't want this any more than I do. -> nine
+* Gehen Sie mir aus dem Weg. Ich sage es nur einmal. | Get out of my way. I'm only saying this once.
+* Sie sperren Kinder ein. Und das nennen Sie Dienst? | You lock up children. And you call that duty?
+stroud: Wenn das Mädchen durch dieses Tor kommt, erschießt das Imperium morgen jeden Dritten meiner Leute. Ich habe es schon erlebt. | If that girl gets through this gate, the Empire will shoot every third one of my men tomorrow. I've seen it done.
+stroud: Sie kommen hier nicht vorbei. Nicht lebend. | You're not getting past me. Not alive.
 -> fight
 @nine
-~: Damit hat er nicht gerechnet. | He wasn't expecting that. <<does stroud startle>>
-stroud: Zehnmal. Das zehnte Gesuch liegt noch auf meinem Tisch. | Ten times. The tenth request is still on my desk.
-* Dann schicken Sie es ab. | Then send it.
-* Warum gehen Sie nicht einfach? | Why don't you just leave?
-stroud: Weil ich noch nie weggelaufen bin. | Because I've never run away from anything.
-stroud: Truppler, Sie halten sich raus. Alle. Das hier mache ich allein. <<set m4.alone>> | Troopers, you stay out of this. All of you. I'll do this alone.
+~: Einen Augenblick lang sagt er nichts. Dann wird sein Blick hart. | For a moment he says nothing. Then his eyes harden. <<does stroud startle>>
+stroud: Zehn. Das zehnte liegt auf meinem Tisch. Und Sie haben also in meinen Papieren gewühlt. | Ten. The tenth is on my desk. So you've been going through my papers.
+* Dann hören Sie auf, für die zu kämpfen. | Then stop fighting for them.
+* Sie haben Angst vor denen. | You're afraid of them.
+stroud: Ich bin noch nie weggelaufen. Vor denen nicht, und vor Ihnen auch nicht. | I've never run away. Not from them, and not from you.
+stroud: Truppler, Waffen runter! Wer sich einmischt, bekommt es mit mir zu tun. Das hier ist mein Kampf. <<set m4.alone>> | Troopers, lower your weapons! Anyone who interferes answers to me. This fight is mine.
 @fight
-~: Er hebt den Schild. <<set m4.stroud.talked; does stroud still>> | He raises his shield.
+~: Er hebt den Schild und kommt auf dich zu. <<set m4.stroud.talked; does stroud still>> | He raises his shield and comes towards you.
 
 == m4.after
-stroud: Gut. Das war's. Sie haben gewonnen. | All right. That's that. You've won.
+stroud: ... Genug. Sie haben gewonnen. Das ist hier noch keinem gelungen. | ... Enough. You've won. Nobody has ever managed that here. <<mood stroud low>>
 ~: Er legt den Hammer weg und bleibt am Boden sitzen. | He puts the hammer aside and stays down on the ground. <<does stroud look@down>>
 stroud: Hören Sie zu. Der Transport kommt nicht erst morgen. Ich habe ihn gerufen, als der Alarm losging. Er ist gleich hier, mit zwei Kompanien. | Listen. The transport isn't coming tomorrow. I called it when the alarm went off. It'll be here any minute, with two companies.
 stroud: Das war meine Pflicht. Sie zu warnen ist es nicht. Ich tue es trotzdem. | That was my duty. Warning you isn't. I'm doing it anyway.
@@ -134,7 +135,7 @@ hale: Elin fährt mit dir, {player}. Du bist von uns allen am besten auf dem Spe
 hale: Ich habe versucht, dir auf der Salzebene zu entkommen. Es hat nicht funktioniert. <<do m4.kestrel.goes>> | I tried to get away from you out on the salt flats. It didn't work.
 
 # --- What Hale says over the loudspeakers while they fight ---
-$m4.fight.coupling.1 = Das war Eigentum der Zollbehörde. Mach ruhig weiter. | That was customs property. Do carry on.
+$m4.fight.coupling.1 = Das hat ihm wehgetan! Noch einmal! | That hurt him! Do it again!
 $m4.fight.coupling.2 = Vorsicht, die Kupplungen stehen unter Strom! | Careful, those couplings are live!
 $m4.fight.tip.1 = Wenn er anstürmt, geh zur Seite. Er kann auf diesem Boden nicht bremsen. | When he charges, step aside. He can't stop on this floor.
 $m4.fight.tip.2 = Die Kupplungen stehen unter Strom, und er trägt viel Metall. Lock ihn dagegen! | Those couplings are live, and he's wearing a lot of metal. Lure him into one!

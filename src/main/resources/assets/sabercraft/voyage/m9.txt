@@ -26,10 +26,12 @@ $goal.m9.down = Thornes Räume bleiben verriegelt, solange der Reaktor läuft. G
 $goal.m9.reactor = Schalte die fünf Knoten am Reaktor ab. Nimm immer den, der hell leuchtet. | Shut down the five nodes on the reactor. Always go for the one that's glowing brightly.
 $goal.m9.cell = In den Zellen sitzt noch jemand. Sieh nach. | There's still somebody in the cells. Go and see.
 $goal.m9.cell.notes = Lies das Wachbuch auf dem Pult | Read the guard's log on the desk
-$goal.m9.hall = Geh durch die große Halle. Der Weg zu Thorne führt nach oben. | Go through the great hall. The way to Thorne leads up from there.
+$goal.m9.hall = Such den Weg hinauf zu Thorne. | Find the way up to Thorne.
+$goal.m9.hall.way = Geh durch die große Halle. Der Weg zu Thorne führt nach oben. | Go through the great hall. The way to Thorne leads up from there.
 $goal.m9.warden = Der Wärter hängt an vier Ankern an der Decke. Zerstör die Anker, dann stürzt er ab. | The Warden hangs from four anchors on the ceiling. Destroy the anchors and it will fall.
 $goal.m9.cage = Der Wärter hat dich mit sich eingesperrt. Besiege ihn. | The Warden has locked you in with it. Defeat it.
-$goal.m9.rise = Der Weg nach oben ist frei. Geh zu Thorne. | The way up is clear. Go to Thorne.
+$goal.m9.rise = Stell Thorne zur Rede. | Confront Thorne.
+$goal.m9.rise.way = Der Weg nach oben ist frei. Geh zu Thorne. | The way up is clear. Go to Thorne.
 $goal.m9.chairs = Sprich mit Thorne. | Talk to Thorne.
 $goal.m9.light = Thorne will dir die Stille zeigen. Zünde dein Lichtschwert. | Thorne wants to show you the Silence. Ignite your lightsaber.
 $goal.m9.choice = Thorne ist mit dem Kern geflohen, und der Reaktor überhitzt. Entscheide am Pult, was mit den Menschen in der Station geschieht. | Thorne has fled with the core, and the reactor is overheating. Decide at the console what happens to the people in the station.
@@ -325,8 +327,8 @@ deskofficer: Moment mal. Das Gesicht kenne ich. Vom Fahndungsplakat in unserem P
 ~: Er sieht dich lange an. Du starrst auf seine Schuhe. | He looks at you for a long time. You stare at his shoes. <<does deskofficer look@you>>
 -> two
 @joke
-deskofficer: Das sagen alle. | Everybody says that.
-~: Er lacht. | He laughs. <<does deskofficer laugh>>
+deskofficer: Das hat der Letzte auch gesagt. Heute weiß er nicht einmal mehr, wie er heißt. | That's what the last one said, too. Today he doesn't even know his own name.
+~: Er lächelt dabei nicht. | He isn't smiling. <<does deskofficer look@you>>
 -> two
 @lie
 deskofficer: Ach nein? | Oh no?
@@ -342,11 +344,11 @@ deskofficer: Nachts kommen hier sonst nur Patienten an. Gehört der Gefangene au
 hale: Das streiten am Anfang alle ab. | They all deny it in the beginning.
 -> three
 @music
-~: Er stellt die Tasse ab und ist auf einmal sehr freundlich. | He puts down his mug, and all at once he is very kind. <<does hale putdown:mug>>
+~: Er stellt die Tasse ab und ist auf einmal sehr freundlich. | He puts down his mug, and all at once he is very kind. <<does deskofficer putdown:mug; mood deskofficer warm>>
 deskofficer: Das hört hier auf, versprochen. Meine Schwester hatte das auch. | It'll stop here, I promise. My sister had that too.
 -> three
 @tea
-deskofficer: Tee haben wir. | Tea we have.
+deskofficer: Tee gibt es nach der Behandlung. Falls Sie ihn dann noch halten können. | There's tea after the treatment. If you can still hold a cup by then.
 @three
 deskofficer: Eine Frage noch, Lieutenant. Auf der Tenebris gab es auch einen Hale. Sind Sie mit ihm verwandt? | One more question, Lieutenant. There was a Hale on the Tenebris as well. Are you related to him?
 ~: Hale hält den Atem an. | Hale holds his breath. <<does deskofficer sigh>>

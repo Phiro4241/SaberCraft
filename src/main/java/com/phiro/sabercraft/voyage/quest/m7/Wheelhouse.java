@@ -28,7 +28,7 @@ public final class Wheelhouse {
 	/** What hangs about up there. */
 	static void sky(VoyageSession s) {
 		thing(s, "m7.hulk.1", "hulk:1", Where.space(-150.0, 96.0, 330.0, 64.0F)).roll = 24.0F;
-		thing(s, "m7.hulk.2", "hulk:1", Where.space(210.0, 150.0, 420.0, -40.0F)).roll = -38.0F;
+		thing(s, "m7.hulk.2", "hulk:2", Where.space(210.0, 150.0, 420.0, -40.0F)).roll = -38.0F;
 		thing(s, "m7.fence.1", "fence", Where.space(330.0, 40.0, 560.0, 0.0F));
 		thing(s, "m7.fence.2", "fence", Where.space(180.0, 40.0, 640.0, 0.0F));
 		thing(s, "m7.fence.3", "fence", Where.space(20.0, 40.0, 690.0, 0.0F));

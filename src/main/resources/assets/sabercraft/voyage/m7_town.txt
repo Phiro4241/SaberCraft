@@ -85,7 +85,7 @@ m7.tilde: Es hat mir nur nie jemand offen gesagt. Alle reden immer nur vorsichti
 m7.tilde: Den Koffer trage ich selbst. Den habe ich seit Jahren jeden Morgen hierhergetragen. <<do m7.tilde.goes>> | I'll carry the suitcase myself. I've carried it here every morning for years.
 -> END
 @stay
-m7.tilde: Danke. Sie sind der Erste, der mich das selbst entscheiden lässt. | Thank you. You're the first to let me decide that for myself.
+m7.tilde: Danke. Das hat mich bisher niemand selbst entscheiden lassen. | Thank you. Nobody else has let me decide that for myself.
 ~: Sie rückt ein Stück zur Seite, damit du dich setzen kannst, wenn du magst. <<set m7.tilde.stayed; does m7.tilde shift>> | She moves over a little, so you can sit down if you like.
 
 == m7.tilde.after

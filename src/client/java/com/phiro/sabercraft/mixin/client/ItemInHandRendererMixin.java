@@ -67,7 +67,11 @@ public abstract class ItemInHandRendererMixin {
 		if (this.sabercraft$lowered) {
 			this.sabercraft$lowered = false;
 			poseStack.popPose();
+			return;
 		}
+
+		// Phase 34: the free hand, stretched out to what the Force holds.
+		com.phiro.sabercraft.client.voyage.fight.ForceHand.submit(poseStack, submitNodeCollector, player, lightCoords, frameInterp);
 	}
 
 	@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)

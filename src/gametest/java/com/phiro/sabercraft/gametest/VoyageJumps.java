@@ -276,7 +276,7 @@ final class VoyageJumps {
 
 			if (before == null && !OTHERS.isEmpty()) {
 				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
-			} else if (before != null && before.distanceTo(one.getValue()) > 2.5) {
+			} else if (before != null && before.distanceTo(one.getValue()) > 0.9) {
 				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), 0.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
 						one.getValue().z, before.x, before.y, before.z, on)));
 			}

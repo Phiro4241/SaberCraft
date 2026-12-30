@@ -23,13 +23,19 @@ final class VoyageTalk {
 	private static final float NECK = 70.0F;
 	private static final float SEAT = 75.0F;
 	/** What nobody lets go of to talk: how they are, not what they are busy with. */
-	private static final Set<String> STAYS = Set.of("cower", "handsup", "handhold", "kneelhurt", "sit_floor", "sleep", "cry", "hug", "pray", "carry", "push", "haul");
+	private static final Set<String> STAYS = Set.of("cower", "handsup", "handhold", "kneelhurt", "wardoff", "sit_floor", "sleep", "cry", "hug", "pray", "carry", "push", "haul");
 	/** How somebody stands (or sits) who listens: they come back to it after every line of their own. */
-	private static final Set<String> STANDS = Set.of("crossed", "hips");
+	private static final Set<String> STANDS = Set.of("crossed", "hips", "loom", "ease");
 	/** What a script can say about how somebody speaks, instead of what the line itself tells. */
-	private static final Set<String> MOODS = Set.of("ask", "loud", "low", "sad", "warm", "plain");
+	private static final Set<String> MOODS = Set.of("ask", "loud", "low", "sad", "warm", "plain", "hard");
+	/** Who speaks to others as one who gives orders or threatens, as long as the script says nothing else ({@code mood}), and stands like that while others speak. */
+	private static final Set<String> HARD = Set.of("stroud", "officer", "trooper", "storm", "vane", "thorne");
 	/** What a script has somebody do along with a line: with the next line it is over. */
-	private static final Set<String> GESTURES = Set.of("laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "beckon", "salute", "stretch", "touch", "knock", "open");
+	private static final Set<String> GESTURES = Set.of("laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "beckon", "salute", "stretch", "touch", "knock", "open", "halt");
+
+	/** Told of every line of somebody who stands nowhere (for tests). */
+	static java.util.function.Consumer<String> UNSEEN = line -> {
+	};
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
@@ -301,8 +307,21 @@ final class VoyageTalk {
 	@Nullable Actor who(String name) {
 		Actor actor = this.session.actor(name);
 
-		if (actor != null || name.isEmpty() || this.here.size() != 1 || People.all().containsKey(name)) {
+		if (actor != null || name.isEmpty()) {
 			return actor;
+		}
+
+		// (Somebody without a name, called by what they are: the officer at the gate is whoever takes part and is one.)
+		for (String key : this.here) {
+			Actor one = this.session.actor(key);
+
+			if (one != null && kind(one).equals(name)) {
+				return one;
+			}
+		}
+
+		if (this.here.size() != 1 || People.all().containsKey(name)) {
+			return null;
 		}
 
 		for (Script.Step step : this.talk.steps()) {
@@ -314,6 +333,11 @@ final class VoyageTalk {
 		return this.session.actor(this.here.getFirst());
 	}
 
+	private static String kind(Actor actor) {
+		int colon = actor.look.indexOf(':');
+		return colon < 0 ? actor.look : actor.look.substring(0, colon);
+	}
+
 	/** Told by the script: from now on they speak like that ({@code plain}: as each line tells). */
 	void mood(String who, String mood) {
 		Actor actor = this.who(who);
@@ -323,11 +347,21 @@ final class VoyageTalk {
 		}
 	}
 
+	private String mood(String key) {
+		Actor actor = this.session.actor(key);
+		return this.moods.getOrDefault(key, HARD.contains(key) || actor != null && HARD.contains(kind(actor)) ? "hard" : "plain");
+	}
+
 	/** The act of whoever says that line: a question goes with other hands than a shout. */
 	private String speech(Script.Say say, String key) {
-		String mood = this.moods.getOrDefault(key, "plain");
+		String mood = this.mood(key);
 		String text = Script.texts(false).getOrDefault(Script.PREFIX + this.talk.id() + "." + say.number(), "");
 		String own = text.endsWith("?") ? "ask" : text.endsWith("!") || text.endsWith("!\"") ? "loud" : text.endsWith("…") || text.endsWith("...") ? "low" : "plain";
+
+		if (mood.equals("hard")) {
+			return own.equals("loud") ? "talk.fury" : "talk.hard";
+		}
+
 		String is = mood.equals("plain") || mood.equals("warm") && own.equals("ask") ? own : mood;
 		return is.equals("plain") ? "talk" : "talk." + is;
 	}
@@ -367,6 +401,11 @@ final class VoyageTalk {
 		}
 
 		Actor speaker = this.who(say.speaker());
+
+		if (speaker == null && !say.speaker().isEmpty() && say.voice() == Script.Voice.HERE) {
+			UNSEEN.accept(this.talk.id() + "." + say.number() + " by " + say.speaker());
+		}
+
 		CompoundTag tag = new CompoundTag();
 		tag.putString("key", this.talk.id() + "." + say.number());
 		tag.putString("speaker", say.speaker());
@@ -414,7 +453,7 @@ final class VoyageTalk {
 			} else if (actor.act.isEmpty() || actor.act.startsWith("talk") || actor.act.equals("listen") || STANDS.contains(actor.act) || GESTURES.contains(actor.act)) {
 				boolean speaks = speaker != null && key.equals(speaker.key);
 				String stands = this.work.getOrDefault(key, "");
-				actor.act(speaks ? this.speech(say, key) : STANDS.contains(stands) ? stands : "listen");
+				actor.act(speaks ? this.speech(say, key) : STANDS.contains(stands) ? stands : this.mood(key).equals("hard") ? "ease" : "listen");
 			}
 		}
 
@@ -426,7 +465,7 @@ final class VoyageTalk {
 	private @Nullable Actor about(Script.Say say) {
 		for (Script.Command command : say.commands()) {
 			if (command.word().equals("does") || command.word().equals("see")) {
-				Actor actor = this.session.actor(command.arg(0));
+				Actor actor = this.who(command.arg(0));
 
 				if (actor != null && !actor.hidden && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) <= REACH + 12.0
 						&& (!actor.place.equals(Where.PLANET) || com.phiro.sabercraft.voyage.fight.Senses.sees(this.session, actor.pos().add(0.0, 1.4 * actor.scale, 0.0)))) {
@@ -499,7 +538,7 @@ final class VoyageTalk {
 					actor.show.end(this.session, actor);
 				}
 
-				if (actor.act.startsWith("talk") || actor.act.equals("listen") || STANDS.contains(actor.act) && this.work.containsKey(key) || this.gestures.contains(key)) {
+				if (actor.act.startsWith("talk") || actor.act.equals("listen") || STANDS.contains(actor.act) && (this.work.containsKey(key) || actor.act.equals("ease") && this.mood(key).equals("hard")) || this.gestures.contains(key)) {
 					actor.act("");
 				}
 

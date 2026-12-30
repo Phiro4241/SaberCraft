@@ -34,6 +34,7 @@ public final class OsmaraClient {
 		OsmaraWorld.seen = OsmaraClient::overlays;
 		OsmaraModels.init();
 		OsmaraAir.init();
+		Outside.init();
 		AirEffects.init();
 		ClientPlayNetworking.registerGlobalReceiver(PlanetStatePayload.TYPE, (payload, context) -> receive(payload));
 		ClientTickEvents.START_CLIENT_TICK.register(OsmaraClient::tick);
@@ -100,7 +101,11 @@ public final class OsmaraClient {
 		tideBefore = tide;
 		weatherBefore = weather;
 
-		if (!now || client.isPaused()) {
+		if (!client.isPaused()) {
+			Outside.tick(client);
+		}
+
+		if (!now && !Outside.aboard() || client.isPaused()) {
 			return;
 		}
 
@@ -111,6 +116,11 @@ public final class OsmaraClient {
 		tide += Math.clamp(to.tide() - tide, -0.06F, 0.06F);
 		weather += Math.clamp(to.weather() - weather, -0.004F, 0.004F);
 		state = to.later();
+
+		if (!now) {
+			return;
+		}
+
 		OsmaraAir.tick();
 		Weather.tick(client);
 		FogSea.tick(client);

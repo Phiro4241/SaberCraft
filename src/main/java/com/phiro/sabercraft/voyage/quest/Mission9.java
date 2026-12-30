@@ -158,6 +158,7 @@ public final class Mission9 {
 
 	private static void hall(Quest quest) {
 		quest.stage("hall")
+				.brief()
 				.at("dusk.hall.3")
 				.goal(s -> Where.of(s.pos().y < 139.0 ? "dusk.low.3" : "dusk.hall.4").at().add(0.0, 1.6, 0.0))
 				.held()

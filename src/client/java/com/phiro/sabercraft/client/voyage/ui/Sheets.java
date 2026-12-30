@@ -38,6 +38,7 @@ public final class Sheets {
 		VoyageScreens.add("game", tag -> SheetScreen.of(GameSheet.of(tag)));
 		VoyageScreens.add("shop", tag -> SheetScreen.of(new ShopSheet(tag)));
 		VoyageScreens.add("book", tag -> SheetScreen.of(Book.page(tag.getStringOr("page", ""))));
+		VoyageScreens.add("card", tag -> SheetScreen.of(new StoryCard(tag, com.phiro.sabercraft.client.voyage.VoyageHud.black(), com.phiro.sabercraft.client.voyage.VoyageHud::afterCard)));
 		VoyageClient.on("chart", Book::told);
 		VoyageClient.on("learnt", AbilitiesSheet::learnt);
 		VoyageClient.on("shop", tag -> {

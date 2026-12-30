@@ -17,6 +17,8 @@ public final class Route {
 	private static final int EFFORT = 9000;
 	private static final int OFTEN = 20;
 	private static final double FAR = 26.0;
+	/** Farther off than any house is large. */
+	private static final double ELSEWHERE = 160.0;
 
 	private @Nullable List<Vec3> way;
 	private @Nullable Vec3 goal;
@@ -29,6 +31,11 @@ public final class Route {
 
 	/** Where the marker stands for somebody who wants to get there. */
 	public static Vec3 to(VoyageSession s, Vec3 goal) {
+		// (Of a house one is not even near, because one is aboard the ship: no way there to be looked for.)
+		if (s.pos().distanceToSqr(goal) > ELSEWHERE * ELSEWHERE) {
+			return goal.add(0.0, 1.4, 0.0);
+		}
+
 		Route route = s.data(Route.class, Route::new);
 		boolean other = route.goal == null || route.goal.distanceToSqr(goal) > 1.0;
 

@@ -78,6 +78,26 @@ public final class ShipsTiles {
 	public static final int ROCK = 564;
 	/** glow: a coupling's or a shield's cells (white, to be tinted) */
 	public static final int SHIELD = 565;
+	/** a star destroyer's armour: large plates of pale greys, fine seams (white, to be tinted) */
+	public static final int WEDGE_PLATE = 566;
+	/** the walls of a star destroyer's city: bands of small plates, dark slits (white, to be tinted) */
+	public static final int WEDGE_FINE = 567;
+	/** glow: the many small windows of a star destroyer's city (white, to be tinted) */
+	public static final int WEDGE_GLOW = 568;
+	/** glow: a few single lights on a star destroyer's armour (white, to be tinted) */
+	public static final int WEDGE_LIGHTS = 569;
+	/** a fighter's wing: nearly black cells in fine ribs that run along u */
+	public static final int SOLAR = 570;
+	/** a fighter's hull: cold blue grey plates, vents, soot (white, to be tinted) */
+	public static final int TIE_HULL = 571;
+	/** a fighter's round window from ahead: dark glass, a small ring, eight spokes (alpha outside) */
+	public static final int TIE_WINDOW = 572;
+	/** a corridor of a star destroyer laid open: grey wall panels, tall lamps, a black skirting */
+	public static final int CORRIDOR = 573;
+	/** glow: the tall lamps in it, some of them out (white, to be tinted) */
+	public static final int CORRIDOR_GLOW = 574;
+	/** a great ship cut through: floors one over the other, rooms, shafts, torn edges (white, to be tinted) */
+	public static final int DECKS = 575;
 
 	private ShipsTiles() {
 	}

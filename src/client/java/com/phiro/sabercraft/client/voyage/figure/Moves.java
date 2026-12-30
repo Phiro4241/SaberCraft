@@ -78,7 +78,7 @@ public final class Moves {
 
 		return switch (m.act) {
 			case "sit_floor" -> Actor.Pose.GROUND;
-			case "pray", "scrub", "kneelhurt" -> Actor.Pose.KNEEL;
+			case "pray", "scrub", "kneelhurt", "wardoff" -> Actor.Pose.KNEEL;
 			case "cower" -> Actor.Pose.CROUCH;
 			default -> Actor.Pose.STAND;
 		};

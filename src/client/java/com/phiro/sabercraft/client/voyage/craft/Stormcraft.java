@@ -51,14 +51,14 @@ public final class Stormcraft {
 
 	static void previewFoes(MeshBuilder b) {
 		b.translate(-6.0, 4.0, 0.0);
-		sprat(b, 0.8F, 2, 1.0F);
+		Ties.fighter(b, 0, 0.8F, 2, 1.0F);
 		b.translate(8.0, 0.0, 0.0);
-		angler(b, 0.8F, 3, 2, 1.0F);
+		Ties.bomber(b, 0.8F, 3, 1.0F, 2, 1.0F);
 	}
 
 	static void previewNetter(MeshBuilder b) {
 		b.translate(-5.0, 4.0, 0.0);
-		netter(b, 1, 0.8F, 2, 1.0F);
+		Ties.netter(b, 1, 0.8F, 2, 1.0F);
 		b.translate(6.0, 0.0, 0.0);
 		cleaner(b, 0.6F, 2, 1.0F);
 		b.translate(4.5, 0.0, 0.0);
@@ -699,158 +699,6 @@ public final class Stormcraft {
 
 	private static float[] oval(float z, float y, float rx, float ry) {
 		return Loft.half(z, 0.0F, y + ry, rx * 0.70F, y + ry * 0.72F, rx, y, rx * 0.70F, y - ry * 0.72F, 0.0F, y - ry);
-	}
-
-	/** A sprat: small, one eye, never alone. Its tail beats as it flies. */
-	public static void sprat(MeshBuilder b, float power, int detail, float seconds) {
-		b.push();
-		b.layer(Layer.SOLID).worldLight().colour(STEEL);
-
-		if (detail == 0) {
-			b.fit(ShipsTiles.FIGHTER_DARK).box(-0.5, -0.8, -1.6, 0.5, 0.8, 2.2);
-		} else {
-			float[][] body = {oval(-2.0F, 0.0F, 0.20F, 0.42F), oval(-0.9F, 0.0F, 0.52F, 0.86F), oval(0.7F, 0.0F, 0.66F, 1.0F), oval(2.0F, -0.04F, 0.50F, 0.70F), oval(2.55F, -0.06F, 0.36F, 0.46F)};
-			Loft.skin(b, 1.0F, new int[] {ShipsTiles.FIGHTER, ShipsTiles.FIGHTER_DARK}, 3, body);
-			Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[4], true);
-			Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[0], false);
-			// Gills.
-			b.colour(DARK).fit(ShipsTiles.FIGHTER_DARK);
-
-			for (int side = -1; side <= 1; side += 2) {
-				for (int i = 0; i < 3; i++) {
-					b.box(side > 0 ? 0.52 : -0.68, -0.5, 0.85 - i * 0.34, side > 0 ? 0.68 : -0.52, 0.45, 0.97 - i * 0.34);
-				}
-			}
-		}
-
-		float beat = (float) Math.sin(seconds * 13.0) * 17.0F;
-		b.push().translate(0.0, 0.0, -1.8).rotateY(beat);
-		b.colour(STEEL).fit(ShipsTiles.FIGHTER);
-
-		for (int side = -1; side <= 1; side += 2) {
-			Vector3f n = new Vector3f(side, 0.0F, 0.0F);
-			float x = side * 0.045F;
-
-			for (int up = -1; up <= 1; up += 2) {
-				b.polyFacing(List.of(new Vector3f(x, 0.0F, 0.1F), new Vector3f(x, up * 0.35F, 0.0F), new Vector3f(x, up * 1.75F, -1.55F), new Vector3f(x, up * 0.35F, -0.95F), new Vector3f(x, 0.0F, -0.72F)), n);
-			}
-		}
-
-		b.colour(0xA83A2E).fit(ShipsTiles.PLATE_PAINT).box(-0.055, 1.30, -1.50, 0.055, 1.62, -1.18).box(-0.055, -1.62, -1.50, 0.055, -1.30, -1.18);
-		b.pop();
-		// Side fins, swept back, a gun under each.
-		b.colour(STEEL).fit(ShipsTiles.FIGHTER);
-
-		for (int side = -1; side <= 1; side += 2) {
-			float s = side;
-			b.prism(new float[] {s * 0.55F, -0.6F, s * 0.55F, 0.9F, s * 1.95F, -0.7F, s * 1.75F, -1.25F}, -0.05F, 0.05F, true, true);
-
-			if (detail > 0) {
-				b.fit(ShipsTiles.FIGHTER_DARK).pipe(0.07F, 5, s * 1.2F, -0.12F, -0.6F, s * 1.2F, -0.12F, 1.7F).fit(ShipsTiles.FIGHTER);
-			}
-		}
-
-		// The eye: cold white, a red ring about it.
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(0xFF4030);
-		Loft.disc(b, 0.0F, 0.02F, 2.57F, 0.36F, true);
-		b.colour(COLD);
-		Loft.disc(b, 0.0F, 0.02F, 2.585F, 0.24F, true);
-		float flicker = 0.9F + 0.1F * (float) Math.sin(seconds * 43.0);
-		Loft.halo(b, 0.0F, 0.0F, -2.2F, 0.8F + 0.5F * power, Speeder.shade(0xFF4A38, 0.6F * power * flicker));
-		Loft.halo(b, 0.0F, 0.0F, 2.75F, 0.75F, 0x5A7088);
-		b.pop();
-		b.layer(Layer.SOLID).worldLight().white();
-	}
-
-	/** An angler: a fat hull with a lower jaw, a lure on a rod before it, mines under its belly (so many are left). */
-	public static void angler(MeshBuilder b, float power, int mines, int detail, float seconds) {
-		b.push();
-		b.layer(Layer.SOLID).worldLight().colour(0x59626B);
-		float[][] body = {oval(-4.2F, 0.1F, 0.7F, 0.7F), oval(-2.6F, 0.2F, 1.7F, 1.5F), oval(-0.2F, 0.3F, 2.4F, 2.1F), oval(1.9F, 0.55F, 2.1F, 1.7F), oval(3.3F, 0.95F, 1.45F, 0.95F)};
-		Loft.skin(b, 1.5F, new int[] {ShipsTiles.FIGHTER, ShipsTiles.CAPITAL, ShipsTiles.FIGHTER_DARK}, 9, body);
-		Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[4], true);
-		Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[0], false);
-		// The jaw.
-		b.push().translate(0.0, -0.75, 0.9).rotateX(12.0F + 3.0F * (float) Math.sin(seconds * 1.3));
-		b.colour(DARK).fit(ShipsTiles.CAPITAL_TRENCH).prism(new float[] {-1.9F, 0.0F, -1.35F, 3.0F, -0.5F, 3.7F, 0.5F, 3.7F, 1.35F, 3.0F, 1.9F, 0.0F}, -0.35F, 0.05F, true, true);
-
-		if (detail > 0) {
-			b.colour(0xC8CED6).fit(ShipsTiles.FIGHTER);
-
-			for (int i = 0; i < 7; i++) {
-				float t = -1.0F + i / 3.0F;
-				float x = t * 1.45F;
-				float z = 3.45F - Math.abs(t) * 1.1F;
-				b.can(new Vector3f(x, 0.0F, z), new Vector3f(0.0F, 0.75F + 0.2F * (i % 2), 0.12F), 0.13F, 0.02F, 4, 1.0F, false, false);
-			}
-		}
-
-		b.pop();
-		// Light in its throat.
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.CAPITAL_TRENCH_GLOW).colour(0xFF5A42).box(-1.1, -0.25, 3.28, 1.1, 0.55, 3.36);
-		b.layer(Layer.SOLID).worldLight().colour(0x59626B);
-		// The rod, and what hangs on it.
-		float bob = 0.18F * (float) Math.sin(seconds * 2.3);
-		b.fit(ShipsTiles.PLATE).pipe(0.09F, 5, 0.0F, 1.9F, 1.6F, 0.0F, 3.6F, 2.8F, 0.0F, 3.9F + bob, 4.8F, 0.0F, 3.1F + bob, 5.9F);
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(COLD).sphere(new Vector3f(0.0F, 2.9F + bob, 5.95F), 0.30F, 8, 6);
-		Loft.halo(b, 0.0F, 2.9F + bob, 5.95F, 2.3F, 0x7C98B8);
-		b.colour(0x59626B);
-
-		for (int side = -1; side <= 1; side += 2) {
-			// Small eyes, stubby fins, an engine on each.
-			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(0xFF4030).box(side * 1.62 - 0.12, 1.02, 2.7, side * 1.62 + 0.12, 1.26, 2.92);
-			b.layer(Layer.SOLID).worldLight().colour(0x59626B).fit(ShipsTiles.FIGHTER).prism(new float[] {side * 2.0F, -1.8F, side * 2.0F, 0.6F, side * 3.8F, -1.2F, side * 3.6F, -2.6F}, 0.1F, 0.3F, true, true);
-			b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(side * 2.7F, -0.1F, -2.9F), new Vector3f(0.0F, 0.0F, 2.2F), 0.42F, 0.50F, 8, 2.0F, false, true);
-			Loft.halo(b, side * 2.7F, -0.1F, -3.0F, 1.0F, Speeder.shade(0xFF5038, 0.75F * power));
-			b.colour(0x59626B);
-		}
-
-		for (int i = 0; i < Math.min(mines, 4); i++) {
-			b.push().translate(i % 2 == 0 ? -0.7 : 0.7, -2.2, -1.9 + i / 2 * 1.7).scale(0.55F, 0.55F, 0.55F);
-			mine(b, Math.min(detail, 1), 0.0F);
-			b.pop();
-		}
-
-		b.pop();
-		b.layer(Layer.SOLID).worldLight().white();
-	}
-
-	/** One of two that carry a net between them; side: at which of its sides (-1, 1) the net begins. */
-	public static void netter(MeshBuilder b, int side, float power, int detail, float seconds) {
-		b.push();
-		b.layer(Layer.SOLID).worldLight().colour(STEEL);
-		float[][] body = {oval(-3.0F, 0.0F, 0.35F, 0.35F), oval(-1.4F, 0.0F, 0.85F, 0.62F), oval(1.2F, 0.0F, 0.80F, 0.58F), oval(2.9F, 0.0F, 0.30F, 0.26F)};
-		Loft.skin(b, 1.2F, new int[] {ShipsTiles.FIGHTER}, 5, body);
-		Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[3], true);
-		Loft.cap(b, ShipsTiles.FIGHTER_DARK, body[0], false);
-		// Two sickles, one over and one under it, that hold the net's edge.
-		int parts = detail > 0 ? 7 : 3;
-
-		for (int up = -1; up <= 1; up += 2) {
-			for (int i = 0; i < parts; i++) {
-				Vector3f p = sickle(side, up, i / (float) parts);
-				Vector3f q = sickle(side, up, (i + 1) / (float) parts);
-				float r = 0.24F - 0.17F * i / parts;
-				b.fit(i % 2 == 0 ? ShipsTiles.FIGHTER : ShipsTiles.FIGHTER_DARK).pipe(r, 6, p.x, p.y, p.z, q.x, q.y, q.z);
-			}
-
-			Vector3f tip = sickle(side, up, 1.0F);
-			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(0xFFB0A0).box(tip.x - 0.13, tip.y - 0.13, tip.z - 0.13, tip.x + 0.13, tip.y + 0.13, tip.z + 0.13);
-			Loft.halo(b, tip.x, tip.y, tip.z, 1.0F, 0xA83A2C);
-			b.colour(STEEL);
-		}
-
-		b.colour(0xA83A2E).fit(ShipsTiles.PLATE_PAINT).prism(new float[] {-side * 0.7F, -1.6F, -side * 0.7F, 0.7F, -side * 2.1F, -0.9F, -side * 1.9F, -2.0F}, -0.06F, 0.06F, true, true);
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(COLD).box(-0.34, 0.30, 1.75, 0.34, 0.42, 2.0);
-		Loft.halo(b, 0.0F, 0.0F, -3.2F, 1.0F, Speeder.shade(0xFF5038, 0.8F * power));
-		b.pop();
-		b.layer(Layer.SOLID).worldLight().white();
-	}
-
-	/** Where its sickles go: t 0..1 from the hull to the tip. */
-	public static Vector3f sickle(int side, int up, float t) {
-		double a = Math.toRadians(190.0 - 150.0 * t);
-		return new Vector3f(side * (0.5F + 2.6F * t), up * (0.35F + 3.3F * (float) Math.sin(Math.min(1.0, t * 1.15) * Math.PI * 0.5)), (float) (-Math.cos(a) * 1.9 - 1.5));
 	}
 
 	/** A mine; near 0..1: how soon it goes off. */

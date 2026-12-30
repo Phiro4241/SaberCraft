@@ -30,9 +30,9 @@ public final class Fighters {
 
 	static void previewTie(MeshBuilder b) {
 		b.translate(0.0, 3.5, 0.0);
-		tie(b, 0, 0.8F, 2, 1.0F);
+		Ties.fighter(b, 0, 0.8F, 2, 1.0F);
 		b.translate(9.0, 0.0, 0.0);
-		tie(b, 1, 0.8F, 2, 1.0F);
+		Ties.fighter(b, 1, 0.8F, 2, 1.0F);
 	}
 
 	static void previewShuttle(MeshBuilder b) {
@@ -204,90 +204,6 @@ public final class Fighters {
 		float back = -3.35F + 0.30F * t;
 		float front = -0.70F - 0.65F * t;
 		return new Vector3f(s * 5.6F * t, y, front + (back - front) * v);
-	}
-
-	/** A TIE; kind 0: the usual one, 1: one built to ram (a red prow of iron, its wings bent forward). */
-	public static void tie(MeshBuilder b, int kind, float power, int detail, float seconds) {
-		b.layer(Layer.SOLID).worldLight();
-		int metal = kind == 1 ? 0x8A7E78 : 0x9AA4B0;
-		b.colour(metal).fit(ShipsTiles.FIGHTER);
-
-		if (detail > 0) {
-			b.sphere(new Vector3f(0.0F, 0.0F, 0.0F), 1.05F, detail > 1 ? 14 : 8, detail > 1 ? 9 : 6);
-		} else {
-			b.box(-0.85, -0.85, -0.85, 0.85, 0.85, 0.85);
-		}
-
-		// Window with its spokes.
-		b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(0.0F, 0.0F, 0.72F), new Vector3f(0.0F, 0.0F, 0.32F), 0.80F, 0.66F, 8, 3.0F, false, false);
-		b.white().fit(ShipsTiles.CANOPY).can(new Vector3f(0.0F, 0.0F, 0.9F), new Vector3f(0.0F, 0.0F, 0.14F), 0.68F, 0.50F, 8, 3.0F, false, true);
-
-		if (kind == 1) {
-			b.fit(ShipsTiles.RUST).can(new Vector3f(0.0F, -0.1F, 0.8F), new Vector3f(0.0F, -0.1F, 1.9F), 0.62F, 0.05F, 6, 2.0F, false, false);
-			b.fit(ShipsTiles.PLATE_PAINT).colour(0xC83A26);
-
-			for (int i = 0; i < 6; i++) {
-				double a = i * Math.PI / 3.0;
-				b.pipe(0.07F, 4, (float) Math.cos(a) * 0.9F, (float) Math.sin(a) * 0.9F, 0.2F, (float) Math.cos(a) * 0.35F, (float) Math.sin(a) * 0.35F - 0.1F, 1.9F);
-			}
-		}
-
-		b.colour(metal);
-
-		for (int side = -1; side <= 1; side += 2) {
-			b.fit(ShipsTiles.FIGHTER_DARK).can(new Vector3f(side * 0.9F, 0.0F, 0.0F), new Vector3f(side * 1.55F, 0.0F, 0.0F), 0.46F, 0.24F, detail > 1 ? 10 : 6, 2.0F, false, false);
-			b.push().translate(side * 2.5, 0.0, 0.0);
-
-			if (kind == 1) {
-				b.rotateY(side * -14.0F);
-			}
-
-			solar(b, metal, kind, detail);
-			b.pop();
-		}
-
-		b.white();
-		// Two small engines, red.
-		float flicker = 0.9F + 0.1F * (float) Math.sin(seconds * 41.0);
-		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Speeder.shade(kind == 1 ? 0xFFC060 : 0xFF5A48, 0.4F + 0.6F * power * flicker));
-		Loft.disc(b, -0.34F, -0.1F, -1.06F, 0.15F, false);
-		Loft.disc(b, 0.34F, -0.1F, -1.06F, 0.15F, false);
-		Loft.halo(b, 0.0F, -0.1F, -1.2F, 0.9F + 0.6F * power, Speeder.shade(kind == 1 ? 0xFF9A40 : 0xFF3A28, 0.55F * (0.3F + 0.7F * power) * flicker));
-
-		if (kind == 1 && seconds % 0.5F < 0.22F) {
-			Loft.halo(b, 0.0F, -0.2F, 2.7F, 1.3F, 0xD03018);
-		}
-	}
-
-	/** A six-cornered wing: dark fields in a frame. */
-	private static void solar(MeshBuilder b, int metal, int kind, int detail) {
-		float h = 2.75F;
-		float w = 2.05F;
-		float[][] p = {{0.0F, w * 1.15F}, {h, w * 0.62F}, {h, -w * 0.62F}, {0.0F, -w * 1.15F}, {-h, -w * 0.62F}, {-h, w * 0.62F}};
-
-		for (int face = -1; face <= 1; face += 2) {
-			b.colour(kind == 1 ? 0x4A2A26 : 0x23272E).fit(ShipsTiles.FIGHTER_DARK);
-
-			for (int i = 0; i < 6; i++) {
-				float[] a = p[i];
-				float[] c = p[(i + 1) % 6];
-				b.polyFacing(java.util.List.of(new Vector3f(face * 0.04F, 0.0F, 0.0F), new Vector3f(face * 0.04F, a[0], a[1]), new Vector3f(face * 0.04F, c[0], c[1])), new Vector3f(face, 0.0F, 0.0F));
-			}
-		}
-
-		b.colour(metal).fit(ShipsTiles.FIGHTER);
-
-		for (int i = 0; i < 6; i++) {
-			float[] a = p[i];
-			float[] c = p[(i + 1) % 6];
-			b.pipe(0.10F, 4, 0.0F, a[0], a[1], 0.0F, c[0], c[1]);
-
-			if (detail > 0) {
-				b.pipe(0.075F, 4, 0.0F, a[0] * 0.15F, a[1] * 0.15F, 0.0F, a[0], a[1]);
-			}
-		}
-
-		b.can(new Vector3f(-0.12F, 0.0F, 0.0F), new Vector3f(0.24F, 0.0F, 0.0F), 0.52F, 0.52F, 6, 2.0F, true, true);
 	}
 
 	/** A shuttle of the Empire: three wings, the lower two fold up to land. fly 0..1: wings down; legs, power 0..1. */

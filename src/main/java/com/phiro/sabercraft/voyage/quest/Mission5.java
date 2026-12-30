@@ -127,6 +127,7 @@ public final class Mission5 {
 				.until("tmp.runs");
 
 		quest.stage("lift")
+				.plain("")
 				.words(s -> s.has("tmp.rides") ? "ride" : null)
 				.at(s -> Where.map(648.5, 47.0, 304.6, -90.0F))
 				.goal(s -> s.has("tmp.rides") ? null : Where.map(652.0, 47.6, 302.0, 0.0F).at())
@@ -164,6 +165,7 @@ public final class Mission5 {
 		// --- The halls ----------------------------------------------------------------------------------------------------------------
 
 		quest.stage("stones")
+				.plain("open")
 				.words(SingStones::words)
 				.at("ruin.gate.in")
 				.goal(SingStones::goal)
@@ -174,6 +176,7 @@ public final class Mission5 {
 				.tick(SingStones::tick);
 
 		quest.stage("lintel")
+				.plain()
 				.at("ruin.door1")
 				.goal("ruin.lintel")
 				.held()
@@ -185,7 +188,7 @@ public final class Mission5 {
 				})
 				.until(s -> s.pos().x > 727.5 && s.pos().z > 250.6 && s.pos().z < 262.0);
 
-		quest.stage("trapped").empty().silent().held().film("m5.trapped");
+		quest.stage("trapped").empty().silent().held().enter(Lintel::rusk).film("m5.trapped");
 
 		quest.stage("hold")
 				.words(s -> s.has("m5.rusk.out") ? s.has("tmp.flung") || s.has("w.ruin.lintel.broken") ? "rusk" : "push" : null)
@@ -198,6 +201,7 @@ public final class Mission5 {
 				.tick(Lintel::tick);
 
 		quest.stage("piers")
+				.plain("")
 				.words(Piers::words)
 				.at("ruin.lintel.beyond")
 				.goal(Piers::goal)
@@ -223,6 +227,7 @@ public final class Mission5 {
 				});
 
 		quest.stage("light")
+				.plain("door")
 				.words(LightHall::words)
 				.at("ruin.hall3")
 				.goal(LightHall::goal)
@@ -259,6 +264,7 @@ public final class Mission5 {
 				.tick(Mother::mercy);
 
 		quest.stage("climb")
+				.plain()
 				.at("ruin.arena")
 				.goal("ruin.climb")
 				.held()
@@ -523,12 +529,14 @@ public final class Mission5 {
 		Cages.clear(s);
 		Cages.calm(s);
 		Mission5Crew.after(s);
-		Sit.down(s, Where.map(645.2, 47.0, 310.4, -150.0F));
 
+		// (Who comes back once all has been said stands: nobody would help them up.)
 		if (s.has("m5.above")) {
 			ends(s);
 			return;
 		}
+
+		Sit.down(s, Where.map(645.2, 47.0, 310.4, -150.0F));
 
 		s.after(34, () -> {
 			String who = Mission5Crew.tamsin(s) ? "tamsin" : "dax";

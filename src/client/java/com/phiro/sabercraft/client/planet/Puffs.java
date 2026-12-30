@@ -30,7 +30,19 @@ public final class Puffs {
 
 	private static final Vector3f UP = new Vector3f(0.0F, 1.0F, 0.0F);
 
+	/** Where the thing flies to on which it happens now (blocks a tick): what comes of it goes along. */
+	private static double carryX;
+	private static double carryY;
+	private static double carryZ;
+
 	private Puffs() {
+	}
+
+	/** Everything that is added from now on goes along with something that flies that fast (0 0 0: with nothing). */
+	public static void carry(double x, double y, double z) {
+		carryX = x;
+		carryY = y;
+		carryZ = z;
 	}
 
 	/** One of them. Places are world coordinates, times ticks, sizes blocks (half a side). */
@@ -44,6 +56,9 @@ public final class Puffs {
 		private double vx;
 		private double vy;
 		private double vz;
+		private double cx;
+		private double cy;
+		private double cz;
 		private float gravity;
 		private float drag = 0.96F;
 		private float from = 0.2F;
@@ -169,6 +184,9 @@ public final class Puffs {
 		p.x = p.x0 = x;
 		p.y = p.y0 = y;
 		p.z = p.z0 = z;
+		p.cx = carryX;
+		p.cy = carryY;
+		p.cz = carryZ;
 		p.tile = tile;
 		ALL.add(p);
 		return p;
@@ -230,6 +248,10 @@ public final class Puffs {
 			p.vx *= p.drag;
 			p.vy *= p.drag;
 			p.vz *= p.drag;
+			// (The air, or nothing, holds it back a little.)
+			p.cx *= 0.975;
+			p.cy *= 0.975;
+			p.cz *= 0.975;
 
 			if (p.bounce) {
 				CELL.set(Mth.floor(p.x + p.vx), Mth.floor(p.y + p.vy), Mth.floor(p.z + p.vz));
@@ -248,9 +270,9 @@ public final class Puffs {
 				}
 			}
 
-			p.x += p.vx;
-			p.y += p.vy;
-			p.z += p.vz;
+			p.x += p.vx + p.cx;
+			p.y += p.vy + p.cy;
+			p.z += p.vz + p.cz;
 			p.roll += p.spin;
 		}
 	}

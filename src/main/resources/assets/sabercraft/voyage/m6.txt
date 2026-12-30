@@ -203,9 +203,9 @@ sefa: Ich komme jeden Abend hierher. Bisher war es immer dunkel. | I come here e
 @line
 ~: Sie schlägt das alte Hafenbuch auf. | She opens the old harbour book. <<does sefa read:book>>
 sefa: Hier steht es: „Ilyra Voss, mit achtundzwanzig Kindern. Abgefahren.“ Zurückgekommen ist nie jemand. | Here it is: "Ilyra Voss, with twenty-eight children. Departed." Nobody ever came back.
-* Wer war Ilyra Voss? | Who was Ilyra Voss?
-* Hast du sie gekannt? | Did you know her? -> knew
-sefa: Sie hat das Kaihaus geleitet. Eine Jedi, die sich hier versteckt hat. Das wussten alle, und keiner hat darüber geredet. | She ran the Quay House. A Jedi in hiding. Everybody knew it, and nobody talked about it. <<mood sefa sad>>
+* Ilyra Voss? Ich trage ihr Lichtschwert. Wer war sie? | Ilyra Voss? I carry her lightsaber. Who was she?
+* Ich kenne ihre Stimme aus einer Botschaft. Hast du sie gekannt? | I know her voice from a message. Did you know her? -> knew
+sefa: Dann ist das da ihr Schwert ... Sie hat das Kaihaus geleitet. Eine Jedi, die sich hier versteckt hat. Das wussten alle, und keiner hat darüber geredet. | So that's her blade you have there ... She ran the Quay House. A Jedi in hiding. Everybody knew it, and nobody talked about it. <<mood sefa sad>>
 -> go
 @knew
 sefa: Ja. Sie war eine Jedi und hat sich hier versteckt. Jeden Winter hat sie mir Tee geschenkt. Er war furchtbar. | Yes. She was a Jedi, hiding here. She gave me tea every winter. It was terrible.

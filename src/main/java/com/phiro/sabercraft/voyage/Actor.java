@@ -314,6 +314,11 @@ public final class Actor {
 		this.roll = way[2];
 	}
 
+	/** How far, and where to, its track takes it in the next tick. */
+	public Vec3 going() {
+		return this.track == null ? Vec3.ZERO : this.track.at(this.trackAge + 1).subtract(this.track.at(this.trackAge));
+	}
+
 	/** The track it is on now, null: none. */
 	public @Nullable Track track() {
 		return this.track;

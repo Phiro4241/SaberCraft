@@ -134,6 +134,14 @@ final class Sparks {
 		}
 	}
 
+	/** Torn-off plates that turn over and over. */
+	void pieces(Vec3 at, Vec3 way, double size, int count) {
+		for (int i = 0; i < count; i++) {
+			One o = this.add(Sort.CHIP, at.add(this.any(0.4)), way.scale(0.7 + 0.6 * this.random.nextDouble()).add(this.any(0.12)), (float) (size * (0.25 + 0.75 * this.random.nextDouble())), 0.0F, 0xFFFFFF, 50 + this.random.nextInt(40));
+			o.spin = (this.random.nextFloat() - 0.5F) * 46.0F;
+		}
+	}
+
 	/** Light that swells and is gone: a core that bursts. */
 	void flash(Vec3 at, double size, int colour, int life) {
 		this.add(Sort.FLASH, at, Vec3.ZERO, (float) size, 0.06F, colour, life);

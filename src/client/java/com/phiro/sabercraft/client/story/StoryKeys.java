@@ -96,6 +96,13 @@ public final class StoryKeys {
 			return true;
 		}
 
+		// Phase 34: Enter puts large words in the picture away, and does nothing else then.
+		if (screen == null && action == GLFW.GLFW_PRESS && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) && com.phiro.sabercraft.client.voyage.VoyageHud.putAway()) {
+			HELD.add(key);
+			swallowed++;
+			return true;
+		}
+
 		if (QUIET.contains(key) && action == GLFW.GLFW_REPEAT) {
 			// Held since a film or a box: its repeats do not reach the game (each one a click there).
 			swallowed++;

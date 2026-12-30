@@ -37,6 +37,8 @@ import com.phiro.sabercraft.voyage.force.Movable;
  * </pre>
  */
 public final class Force implements Feature {
+	/** The player's hand is out without a key: 1 stretched out, 2 against a great weight (told to the client; films, and what follows on them). */
+	public static final String HAND = "tmp.hand";
 	private static final float PUSH_COST = 20.0F;
 	private static final float PULL_COST = 14.0F;
 	private static final float LEAP_COST = 14.0F;

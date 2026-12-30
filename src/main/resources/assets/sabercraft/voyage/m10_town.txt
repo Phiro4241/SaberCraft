@@ -334,7 +334,7 @@ corin: Jorin hat immer gewettet, dass du es bis zehn schaffst. Ich glaube, er ha
 
 == m10.end.stroud
 ~: Captain Stroud hält ganz allein ein Boot fest, damit Bo es reparieren kann. | Captain Stroud is holding up a boat all by himself so that Bo can repair it. <<does stroud look@down>>
-stroud: Morgen stelle ich mich der Flotte. Ich habe Kinder eingesperrt, dafür werde ich geradestehen. | Tomorrow I'm going to turn myself in to the fleet. I locked up children, and I'll answer for that.
+stroud: Morgen stelle ich mich der Flotte. Ich habe Kinder eingesperrt, dafür werde ich geradestehen. | Tomorrow I'm going to turn myself in to the fleet. I locked up children, and I'll answer for that. <<mood stroud plain>>
 * Und heute? | And today?
 * Weiß Elin davon? | Does Elin know? -> whom
 stroud: Heute hilft es mehr, wenn ich Boote halte. | Today I'm more use holding up boats.

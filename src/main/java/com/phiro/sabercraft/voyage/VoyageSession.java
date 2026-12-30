@@ -103,6 +103,7 @@ public final class VoyageSession {
 	private final Map<Integer, String> toldLook = new HashMap<>();
 	private String spotsTold = "";
 	private @Nullable Vec3 markerTold;
+	private final OwnWay ownWay = new OwnWay();
 
 	VoyageSession(UUID player, MinecraftServer server, VoyageProgress progress, int index, BlockPos falcon) {
 		this.player = player;
@@ -479,6 +480,13 @@ public final class VoyageSession {
 			return;
 		}
 
+		if (q.main() && !quest.equals(this.read) && !Vehicles.riding(this)) {
+			// (First its card, as soon as nobody speaks any more; the mission begins once that has been read.)
+			this.announced = quest;
+			this.announcedAt = this.ticks;
+			return;
+		}
+
 		this.progress.quests.put(quest, "");
 
 		if (q.main()) {
@@ -500,10 +508,88 @@ public final class VoyageSession {
 			CompoundTag tag = new CompoundTag();
 			tag.putString("quest", quest);
 			tag.putInt("number", q.number);
+			tag.putBoolean("read", quest.equals(this.read));
 			this.cue("quest", tag);
 		}
 
 		this.go(quest, q.first().id);
+	}
+
+	// --- Words that have the picture for themselves ------------------------------------------------------------------
+
+	/** Nobody has to read faster than this (ticks): a card stays until the player puts it away. */
+	private static final int NO_HURRY = 20 * 60 * 60;
+	/** The main mission whose card comes next (empty: none), and the one whose card was put away last. */
+	private String announced = "";
+	private int announcedAt;
+	private String read = "";
+	/** Until when somebody said something in passing. */
+	private int heard;
+	/** When a film was running last: a mission that ends with one goes over into its card without a look at the world. */
+	private int filmed = -1000;
+	/** The mission that was finished last, and when: its successor's card says so. */
+	private String over = "";
+	private int overAt;
+	/** So long until the words of a fade have the picture for themselves (0: none are on their way). */
+	private int wordsIn;
+	private String words = "";
+	private int wordsStay;
+	/** So long the story waits at most for somebody who reads; 0: nobody does. */
+	private int reading;
+
+	/** Whether the story stands still because the player reads. */
+	public boolean reading() {
+		return this.reading > 0;
+	}
+
+	/**
+	 * Before anything else of a tick: whether all has to wait. Nothing goes on meanwhile, no time passes for what
+	 * is to come: however long somebody reads, everything after it happens as it was meant to.
+	 */
+	private boolean waits() {
+		if (this.reading > 0) {
+			if (--this.reading == 0) {
+				this.goOn();
+			}
+
+			return true;
+		}
+
+		if (this.wordsIn > 0 && --this.wordsIn == 0) {
+			CompoundTag tag = new CompoundTag();
+			tag.putString("words", this.words);
+			tag.putInt("stay", this.wordsStay);
+			this.open("card", tag);
+			this.reading = 1200;
+			return true;
+		}
+
+		if (!this.announced.isEmpty() && this.film == null && this.talk == null && this.wordsIn == 0
+				&& (this.ticks >= this.heard || this.ticks - this.announcedAt > 200 || this.announcedAt - this.filmed <= 2)) {
+			Quest q = Quests.get(this.announced);
+			CompoundTag tag = new CompoundTag();
+			tag.putString("quest", this.announced);
+			tag.putInt("number", q == null ? 0 : q.number);
+			tag.putString("done", this.ticks - this.overAt < 400 ? this.over : "");
+			this.open("card", tag);
+			this.reading = NO_HURRY;
+			return true;
+		}
+
+		return false;
+	}
+
+	/** It has been read (or put away). */
+	private void goOn() {
+		this.reading = 0;
+
+		if (this.failing > 0) {
+			this.failing = 1;
+		} else if (!this.announced.isEmpty()) {
+			this.read = this.announced;
+			this.announced = "";
+			this.start(this.read);
+		}
 	}
 
 	/** Goes to a stage of a quest. */
@@ -514,6 +600,12 @@ public final class VoyageSession {
 		if (next == null) {
 			SaberCraft.LOGGER.warn("Voyage: no stage {}.{}", quest, stage);
 			return;
+		}
+
+		if (q.main() && !this.announced.isEmpty()) {
+			// (Another way into a mission: nothing is left to be announced.)
+			this.announced = "";
+			this.reading = 0;
 		}
 
 		this.leaveStage(quest);
@@ -585,6 +677,11 @@ public final class VoyageSession {
 		// (The light of its last film does not shine into the next story.)
 		if (this.shownBy.entrySet().removeIf(shown -> shown.getValue().equals(quest) && this.progress.flags.remove("tmp.w." + shown.getKey()))) {
 			this.worldDirty = true;
+		}
+
+		if (q.main()) {
+			this.over = quest;
+			this.overAt = this.ticks;
 		}
 
 		if (!q.secret) {
@@ -861,7 +958,7 @@ public final class VoyageSession {
 		this.planet(false);
 	}
 
-	private Quest.@Nullable Stage ruling(java.util.function.Predicate<Quest.Stage> says) {
+	Quest.@Nullable Stage ruling(java.util.function.Predicate<Quest.Stage> says) {
 		Quest.Stage found = null;
 
 		for (Quest.Stage stage : this.stages()) {
@@ -1000,6 +1097,25 @@ public final class VoyageSession {
 			// (On his own wheels again, wherever he stood before.)
 			actor.state = 0;
 		}
+	}
+
+	/**
+	 * The same for somebody who may be about already from the scene before: they go on from where they are (nobody is
+	 * put a step further before the player's eyes), and only whoever is not there, or too far off, is put there.
+	 */
+	public Actor stays(String key, Where where, double near) {
+		Actor actor = this.actors.get(key);
+
+		if (this.restored() || actor == null || actor.hidden || actor.down() || actor.pose != Actor.Pose.STAND || actor.place != where.place() || actor.distance(where.at()) > near) {
+			return this.cast(key, where);
+		}
+
+		actor.act("");
+		actor.close();
+		actor.attentive = true;
+		actor.talks = true;
+		actor.quest = this.current;
+		return actor;
 	}
 
 	public Actor cast(String key, String where) {
@@ -1262,6 +1378,7 @@ public final class VoyageSession {
 		tag.putInt("actor", actor != null && !radio ? actor.id : 0);
 		tag.putString("name", actor != null ? actor.name : "who." + speaker);
 		this.cue("line", tag);
+		this.heard = this.ticks + Film.reading(tag.getStringOr("key", "")) + 16;
 	}
 
 	/** A line from a pool of calls ({@code == ~pool}) that fits now; false: none does. */
@@ -1407,8 +1524,22 @@ public final class VoyageSession {
 		return this.current;
 	}
 
-	/** Into black, a moment there, and out again (ticks), with words in it (a text key or empty). */
+	/**
+	 * Into black, a moment there, and out again (ticks), with words in it (a text key or empty). Words stay for as long
+	 * as it takes to read them, or until the player puts them away; the story waits for that ({@link #waits}).
+	 */
 	public void fade(int in, int stay, int out, String words) {
+		if (!words.isEmpty() && words.equals(this.read + ".next") && this.stageAge.getOrDefault(this.read, 0) < 5) {
+			// (That stood on the card of the mission a moment ago.)
+			words = "";
+		}
+
+		if (!words.isEmpty() && this.film == null) {
+			this.words = words;
+			this.wordsIn = in + 2;
+			this.wordsStay = stay + in / 2;
+		}
+
 		CompoundTag tag = new CompoundTag();
 		tag.putInt("in", in);
 		tag.putInt("stay", stay);
@@ -1462,10 +1593,22 @@ public final class VoyageSession {
 
 	/** Something to be seen at a point (a client effect by its name: {@code dust}, {@code sparks}, {@code blast}...). */
 	public void effect(String name, Vec3 at, double size) {
+		this.effect(name, at, size, Vec3.ZERO);
+	}
+
+	/** The same on something that flies: {@code along} is how far it gets in a tick, and what comes of it goes along. */
+	public void effect(String name, Vec3 at, double size, Vec3 along) {
 		CompoundTag tag = new CompoundTag();
 		tag.putString("name", name);
 		tag.putDouble("size", size);
 		put(tag, this.world(at));
+
+		if (along.lengthSqr() > 0.0) {
+			tag.putDouble("vx", along.x);
+			tag.putDouble("vy", along.y);
+			tag.putDouble("vz", along.z);
+		}
+
 		this.cue("effect", tag);
 	}
 
@@ -1613,6 +1756,9 @@ public final class VoyageSession {
 		this.spots.clear();
 		this.actors.clear();
 		this.data.clear();
+		this.announced = "";
+		this.reading = 0;
+		this.wordsIn = 0;
 		this.music = "";
 		this.fightMusic = "";
 		this.overMusic = "";
@@ -1668,8 +1814,14 @@ public final class VoyageSession {
 
 	void tick() {
 		ServerPlayer player = this.player();
-		this.ticks++;
 		this.progress.ticks++;
+
+		if (this.waits()) {
+			player.setDeltaMovement(0.0, Math.min(0.0, player.getDeltaMovement().y), 0.0);
+			return;
+		}
+
+		this.ticks++;
 
 		if (this.failing > 0) {
 			if (--this.failing == 0) {
@@ -1688,6 +1840,7 @@ public final class VoyageSession {
 		this.clock();
 
 		if (this.film != null) {
+			this.filmed = this.ticks;
 			this.film.tick();
 		}
 
@@ -1884,6 +2037,17 @@ public final class VoyageSession {
 			this.tellActors(player);
 		}
 
+		Quest.Stage stage = this.stage(this.shown());
+
+		if (stage != null) {
+			boolean plain = stage.plain(this);
+			Goal goal = plain ? this.goal(stage) : null;
+
+			if (this.ownWay.tick(this, plain ? stage.line(this) : null, goal == null || !goal.place.equals(this.place) ? null : goal.at)) {
+				this.dirty = true;
+			}
+		}
+
 		Vec3 marker = this.marker();
 
 		if (this.ticks % 5 == 0 && (marker == null) != (this.markerTold == null) || marker != null && this.markerTold != null && marker.distanceToSqr(this.markerTold) > 0.25
@@ -1908,15 +2072,46 @@ public final class VoyageSession {
 
 	/** Where what is to be done is, or null. */
 	@Nullable Vec3 marker() {
-		Quest.Stage stage = this.stage(this.shown());
+		Goal goal = this.shownGoal();
+		return goal == null ? null : goal.at;
+	}
 
-		if (stage == null || stage.goal == null) {
+	/** Something to go to: where it is, and in which place. */
+	record Goal(Vec3 at, String place) {
+	}
+
+	/** Where what is to be done in a stage is, or null: nothing says. */
+	@Nullable Goal goal(Quest.Stage stage) {
+		if (stage.goalOver) {
+			// (Somebody one speaks to: wherever they are, aboard or outside.)
+			Actor actor = this.actor(stage.goalWho);
+			return actor == null ? null : new Goal(actor.pos().add(0.0, actor.height * actor.scale + 0.4, 0.0), actor.place);
+		}
+
+		if (stage.goal == null) {
 			return null;
 		}
 
 		Vec3[] at = new Vec3[1];
 		this.as(stage.quest.id, () -> at[0] = stage.goal.apply(this));
-		return at[0];
+		return at[0] == null ? null : new Goal(at[0], stage.goalPlace);
+	}
+
+	/** The same of the quest that is shown, for the marker: over the ramp if it is on its other side. */
+	private @Nullable Goal shownGoal() {
+		Quest.Stage stage = this.stage(this.shown());
+		Goal goal = stage == null ? null : this.goal(stage);
+
+		if (goal == null || !stage.marked && stage.plain(this) && !this.ownWay.told(stage.line(this))) {
+			return null;
+		}
+
+		if (goal.place.equals(this.place)) {
+			return this.on(Where.FALCON) ? new Goal(Gangway.towards(this, goal.at), this.place) : goal;
+		}
+
+		Vec3 door = Gangway.door(this, goal.place);
+		return door == null ? goal : new Goal(door, this.place);
 	}
 
 	private void tellActors(ServerPlayer player) {
@@ -2108,8 +2303,8 @@ public final class VoyageSession {
 			Quest.Stage stage = quest.get(entry.getValue());
 
 			if (stage != null && !stage.silent) {
-				String more = stage.words == null ? null : stage.words.apply(this);
-				q.putString("goal", more == null ? stage.text() : stage.text() + "." + more);
+				String line = stage.line(this);
+				q.putString("goal", stage.plain(this) && this.ownWay.told(line) ? line + ".way" : line);
 				ListTag parts = new ListTag();
 				stage.parts.forEach((id, done) -> {
 					if (stage.shown.containsKey(id) && !stage.shown.get(id).test(this)) {
@@ -2135,14 +2330,13 @@ public final class VoyageSession {
 		tag.put("journal", strings(this.progress.journal));
 		tag.put("places", strings(this.progress.places));
 		tag.put("people", strings(this.progress.people.stream().map(key -> key.equals("jorin") && (this.has("c2.names") || this.has("c2.jorin.home")) ? "jorin.named" : key).toList()));
-		Vec3 marker = this.marker();
-		this.markerTold = marker;
+		Goal marker = this.shownGoal();
+		this.markerTold = marker == null ? null : marker.at;
 
 		if (marker != null) {
-			Quest.Stage stage = this.stage(this.shown());
 			CompoundTag at = new CompoundTag();
-			put(at, marker);
-			at.putString("place", stage == null ? this.place : stage.goalPlace);
+			put(at, marker.at);
+			at.putString("place", marker.place);
 			tag.put("marker", at);
 		}
 
@@ -2156,6 +2350,14 @@ public final class VoyageSession {
 	// --- What the player does --------------------------------------------------------------------------------------------------------
 
 	void action(String action, String text, CompoundTag data) {
+		if (action.equals("read")) {
+			if (this.reading > 0) {
+				this.goOn();
+			}
+
+			return;
+		}
+
 		if (this.failing > 0) {
 			return;
 		}

@@ -122,6 +122,8 @@ public final class Quest {
 		String goalPlace = Where.PLANET;
 		/** Whoever it leads to ({@code @who}), or none: they speak of it before anything else. */
 		String goalWho = "";
+		/** Whether the marker is over {@link #goalWho} (not somewhere else, said later). */
+		boolean goalOver;
 		/** Its text on the screen ({@code goal.<quest>.<stage>}), or none. */
 		boolean silent;
 		@Nullable Consumer<VoyageSession> enter;
@@ -138,6 +140,10 @@ public final class Quest {
 		final Map<String, Predicate<VoyageSession>> shown = new HashMap<>();
 		/** What follows its key in the text on the screen (null: nothing), for a stage whose words change. */
 		@Nullable Function<VoyageSession, String> words;
+		/** Whether the way on is plain (null: no), and with which of its words (none: with all). */
+		@Nullable List<String> plain;
+		/** The marker is there from the beginning nevertheless. */
+		boolean marked;
 		/** The hour set when it begins (NaN: as it is) and whether the clock stands still. */
 		double hour = Double.NaN;
 		boolean still;
@@ -177,6 +183,7 @@ public final class Quest {
 			if (where.startsWith("@")) {
 				String key = where.substring(1);
 				this.goalWho = key;
+				this.goalOver = true;
 				this.goal = session -> {
 					Actor actor = session.actor(key);
 					return actor == null || !actor.place.equals(session.place()) ? null : actor.pos().add(0.0, actor.height * actor.scale + 0.4, 0.0);
@@ -184,12 +191,14 @@ public final class Quest {
 				return this;
 			}
 
+			this.goalOver = false;
 			this.goalPlace = where.startsWith("falcon:") ? Where.FALCON : Where.PLANET;
 			this.goal = session -> Where.of(where).at().add(0.0, 1.0, 0.0);
 			return this;
 		}
 
 		public Stage goal(Function<VoyageSession, @Nullable Vec3> where) {
+			this.goalOver = false;
 			this.goal = where;
 			return this;
 		}
@@ -263,6 +272,38 @@ public final class Quest {
 		public Stage words(Function<VoyageSession, String> words) {
 			this.words = words;
 			return this;
+		}
+
+		/**
+		 * How it goes on is plain to see (a door that has just opened, somebody who comes up to one): its text says only what one is after, and there is no marker. Who does not
+		 * get on for a while reads {@code goal.<quest>.<stage>.way} instead, and has the marker too.
+		 *
+		 * @param when only while its text is one of these ({@link #words}; none: always, "": while it is the one without words)
+		 */
+		public Stage plain(String... when) {
+			this.plain = List.of(when);
+			return this;
+		}
+
+		/** The same, but the marker shows the way from the beginning (a long climb, a house with many rooms). */
+		public Stage brief(String... when) {
+			this.marked = true;
+			return this.plain(when);
+		}
+
+		/** The text on the screen now, without what is added for those who do not get on. */
+		String line(VoyageSession session) {
+			String more = this.words == null ? null : this.words.apply(session);
+			return more == null ? this.text() : this.text() + "." + more;
+		}
+
+		boolean plain(VoyageSession session) {
+			if (this.plain == null || this.plain.isEmpty()) {
+				return this.plain != null;
+			}
+
+			String more = this.words == null ? null : this.words.apply(session);
+			return this.plain.contains(more == null ? "" : more);
 		}
 
 		public Stage hour(double hour) {

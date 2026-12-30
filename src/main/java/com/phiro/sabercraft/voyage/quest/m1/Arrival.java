@@ -18,6 +18,10 @@ import com.phiro.sabercraft.voyage.Where;
 public final class Arrival {
 	/** The ship as it is seen from outside in the films in space. */
 	private static final String SHIP = "m1.ship";
+	/** The fighter that rams her: when it strikes in the film (ticks from its beginning), and where its middle is then. */
+	private static final String RAM = "m1.tie0";
+	private static final int BLOW = 68;
+	private static final Vec3 STRUCK = new Vec3(-4.4, 127.0, -6.0);
 	/** The turret's groups. */
 	private static final List<String> WAVES = List.of("tie:3 left", "tie:2 right wait:6 / tie:2 above", "tie:3 front wait:7 ram:1", "tie:2 behind wait:5 ram:2");
 
@@ -308,27 +312,39 @@ public final class Arrival {
 		tie.ride(track, then);
 	}
 
-	/** Smoke and sparks behind the ship while it falls. */
-	private static void trail(VoyageSession s, String key, double size) {
+	/** What the ramming has left of the fighter. */
+	private static void broken(VoyageSession s, String key, String look, Track track) {
+		Vec3 at = track.at(0.0F);
+		Actor piece = s.cast(key, look, Where.space(at.x, at.y, at.z, 0.0F));
+		piece.attentive = false;
+		piece.ride(track, null);
+	}
+
+	/** Where it has struck her: on top of the hull, behind on the right (to be turned with her). */
+	private static final Vec3 WOUND = new Vec3(-4.8, 5.8, -5.0);
+
+	private static void wound(VoyageSession s, String key, String effect, double size) {
 		Actor ship = s.actor(key);
 
 		if (ship != null) {
-			double yaw = Math.toRadians(ship.yaw);
-			Vec3 back = ship.pos().add(Math.sin(yaw) * 7.0 + Math.cos(yaw) * 5.0, 1.6, -Math.cos(yaw) * 7.0 + Math.sin(yaw) * 5.0);
-			s.effect("steam", back, size);
-
-			if (s.random.nextInt(3) == 0) {
-				s.effect("embers", back, size * 0.6);
-			}
+			// (The nose down is a positive pitch, her left side down a negative roll.)
+			Vec3 at = WOUND.zRot((float) -Math.toRadians(ship.roll)).xRot((float) -Math.toRadians(ship.pitch)).yRot((float) -Math.toRadians(ship.yaw));
+			s.effect(effect, ship.pos().add(at), size, ship.going().scale(effect.equals("smoke") ? 0.62 : 1.0));
 		}
 	}
 
-	private static Film trailing(Film film, String key, int from, int to, int step, double size) {
+	/** Smoke and sparks behind the ship while it falls. */
+	private static void trailing(Film film, String key, int from, int to, int step, double size) {
 		for (int t = from; t < to; t += step) {
-			film.show(t, s -> trail(s, key, size));
-		}
+			film.show(t, s -> {
+				wound(s, key, "smoke", size);
+				wound(s, key, "flame", size * 0.55);
 
-		return film;
+				if (s.random.nextInt(3) == 0) {
+					wound(s, key, "embers", size * 0.6);
+				}
+			});
+		}
 	}
 
 	public static List<Film> films() {
@@ -377,30 +393,77 @@ public final class Arrival {
 				.stand(s -> Where.space(0.0, 120.0, 0.0, 0.0F))
 				.end("falcon.outside")
 				.music("none")
-				.shot(78, Point.at(13.0, 121.0, 46.0), Point.near(SHIP, 0.0, 1.0, 0.0), Point.at(12.0, 120.5, 44.0), Point.near(SHIP, 0.0, 1.0, 0.0))
-				.free().without().fadeIn(6)
+				// Over the shoulder of the last one: it is hit, it does not turn away any more, and she grows and grows in front of it.
+				.shot(46, Point.by(RAM, 3.4, 2.6, -10.5), Point.by(RAM, -2.0, -2.6, 40.0), Point.by(RAM, 2.8, 2.2, -8.5), Point.near(SHIP, 1.0, 1.0, 0.0))
+				.free().without().fadeIn(6).shake(0.12)
 				.at(0, s -> {
-					// (The same flight in the next shot: struck, it falls off to one side and gathers speed.)
-					ship(s, Track.flight(0.0, 121.0, -34.0).to(52, 0.4, 120.2, 0.0).to(30, -1.2, 118.6, 20.0).to(36, -8.0, 108.0, 52.0).to(40, -20.0, 86.0, 98.0).to(40, -36.0, 58.0, 156.0));
-					fighter(s, "m1.tie0", Track.flight(34.0, 146.0, -190.0).to(52, 4.0, 123.0, -5.0), null);
+					// (One flight through all three pictures: she runs straight ahead, is struck from behind on her right, and falls off to that side.)
+					ship(s, Track.flight(-0.6, 121.6, -84.0).to(BLOW, 0.4, 120.2, 0.0).to(15, -2.0, 119.0, 18.0).to(17, -6.6, 113.6, 37.0).to(36, -19.0, 95.0, 80.0).to(40, -37.0, 64.0, 134.0).to(40, -58.0, 24.0, 196.0)
+							.knock(BLOW, 9.0, 13.0, 30.0));
+					fighter(s, RAM, Track.flight(33.0, 148.0, -206.0).to(24, 26.0, 142.0, -146.0).to(22, 15.0, 134.4, -84.0).to(BLOW - 46, STRUCK.x, STRUCK.y, STRUCK.z).knock(6, -5.0, 3.0, 24.0).knock(26, 6.0, -3.0, -34.0), null);
 				})
 				.radio(0, "dax", "m1.hit.1")
-				.at(52, s -> {
-					s.effect("blast", new Vec3(4.5, 122.0, -3.0), 3.0);
-					s.effect("sparks", new Vec3(3.0, 121.0, 0.0), 2.5);
-					s.effect("debris", new Vec3(4.0, 122.0, -2.0), 2.0);
-					s.dismiss("m1.tie0");
+				.show(4, s -> s.sound("voyage.tie_pass", null, 0.7F, 0.9F))
+				// From above on her other side: it comes down on her back from behind, and it does not miss.
+				.shot(52, Point.at(-15.5, 130.0, 25.0), Point.near(SHIP, 2.0, 2.4, -9.0), Point.at(-15.0, 129.0, 26.0), Point.near(SHIP, 1.0, 1.0, 1.0))
+				.free().without()
+				.show(2, s -> s.sound("voyage.tie_pass", null, 1.0F, 1.08F))
+				.at(BLOW - 46, s -> {
+					s.dismiss(RAM);
+					broken(s, "m1.wreck", "tie:2", Track.flight(STRUCK.x, STRUCK.y + 0.3, STRUCK.z).to(5, -3.0, 128.6, 2.0).to(14, 1.0, 133.4, 25.0).to(18, 0.0, 134.6, 56.0).to(14, -4.0, 132.0, 80.0).tumble(0, 17.0, 11.0));
+					broken(s, "m1.wing", "tie:3", Track.flight(STRUCK.x + 1.4, STRUCK.y + 0.3, STRUCK.z).to(6, 2.0, 129.0, 3.0).to(12, 9.0, 131.4, 24.0).to(20, 18.0, 134.0, 62.0).tumble(0, -13.0, 23.0));
 				})
-				.show(52, s -> {
-					s.sound("voyage.speeder_crash");
-					s.shake(1.4, 18);
+				.show(BLOW - 46, s -> {
+					s.sound("voyage.ship_ram");
+					s.shake(1.3, 14);
+					wound(s, SHIP, "blast", 1.7);
+					wound(s, SHIP, "debris", 2.2);
 				})
+				// What the blow has torn open goes along with her: fire first, then sparks, then smoke.
+				.show(BLOW - 44, s -> wound(s, SHIP, "blast", 1.1))
+				.show(BLOW - 41, s -> wound(s, SHIP, "sparks", 1.8))
+				.show(BLOW - 39, s -> wound(s, SHIP, "debris", 1.4))
+				.show(BLOW - 36, s -> wound(s, SHIP, "sparks", 1.3))
+				.show(BLOW - 31, s -> wound(s, SHIP, "sparks", 1.0))
+				.at(50, s -> s.dismiss("m1.wing"))
 				// Down, whether one wants to or not.
-				.shot(110, Point.by(SHIP, -12.0, 9.0, -24.0), Point.by(SHIP, 2.0, -6.0, 20.0), Point.by(SHIP, -8.0, 11.0, -20.0), Point.by(SHIP, 2.0, -22.0, 40.0))
+				.shot(110, Point.by(SHIP, -13.0, 18.0, -22.0), Point.by(SHIP, 1.0, 1.0, 2.0), Point.by(SHIP, -9.0, 19.5, -17.0), Point.by(SHIP, 1.0, -2.0, 6.0))
 				.free().without().shake(0.35).fadeOut(12).white()
 				.radio(10, "dax", "m1.hit.2")
+				.at(14, s -> {
+					Actor wreck = s.actor("m1.wreck");
+
+					if (wreck != null && !s.skipping()) {
+						s.effect("blast", wreck.pos(), 3.2);
+						s.sound("voyage.flight_kill", null, 0.7F, 0.9F);
+					}
+
+					s.dismiss("m1.wreck");
+				})
+				.show(27, s -> {
+					wound(s, SHIP, "blast", 0.9);
+					s.sound("voyage.flight_hull", null, 0.8F, 0.8F);
+					s.shake(0.5, 8);
+				})
 				.at(108, s -> s.dismiss(SHIP));
-		trailing(hit, SHIP, -24, 106, 3, 1.6);
+
+		// (Told from the last picture: the fighter burns already when it comes, she from the moment of the blow.)
+		for (int t = -96; t < BLOW - 98; t += 2) {
+			boolean fire = t % 6 == 0;
+			hit.show(t, s -> {
+				Actor tie = s.actor(RAM);
+
+				if (tie != null) {
+					s.effect("smoke", tie.pos().add(0.7, 0.5, -1.2), 1.1);
+
+					if (fire) {
+						s.effect("sparks", tie.pos().add(0.7, 0.4, -1.0), 0.6);
+					}
+				}
+			});
+		}
+
+		trailing(hit, SHIP, BLOW - 98 + 2, 106, 2, 1.8);
 
 		Film dive = Film.of("m1.dive")
 				.stand(s -> Where.map(342.4, 86.0, 268.4, -90.0F))

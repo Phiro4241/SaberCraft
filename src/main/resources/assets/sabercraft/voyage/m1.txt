@@ -30,10 +30,10 @@ kestrel: Du hast gezählt. Bis neun, dann hast du aufgehört. | You were countin
 kestrel: Mit diesem Gerät hat Nachtschatten dich gesucht. Ich dachte, es sucht nach Menschen. Aber es sucht nach einem Ton. | This is the device Nightshade used to look for you. I thought it was looking for people. But it's looking for a note.
 * Nach einem Ton? | A note?
 * Was hat das mit mir zu tun? | What does that have to do with me? -> sing
-kestrel: Der Kristall in deinem Lichtschwert gibt einen Ton ab. Ganz leise. Hör mal. <<sound voyage.tone_near>> | The crystal in your lightsaber gives off a note. Very quietly. Listen.
+kestrel: Der Kristall von Ilyra Voss, der in deinem Lichtschwert, gibt einen Ton ab. Ganz leise. Hör mal. <<sound voyage.tone_near>> | Ilyra Voss's crystal, the one in your lightsaber, gives off a note. Very quietly. Listen.
 -> second
 @sing
-kestrel: Es geht um den Kristall in deinem Lichtschwert. Er gibt einen Ton ab, ganz leise. Hör mal. <<sound voyage.tone_near>> | It's the crystal in your lightsaber. It gives off a note, very quietly. Listen.
+kestrel: Es geht um den Kristall von Ilyra Voss, den in deinem Lichtschwert. Er gibt einen Ton ab, ganz leise. Hör mal. <<sound voyage.tone_near>> | It's Ilyra Voss's crystal, the one in your lightsaber. It gives off a note, very quietly. Listen.
 @second
 kestrel: Und den hier hab ich heute Nacht empfangen. Der kommt nicht von dir. <<sound voyage.tone_far>> | And I picked this one up last night. It isn't coming from you.
 ~: Es ist genau derselbe Ton, nur viel weiter weg. | It's exactly the same note, only much further away. <<does kestrel hark>>

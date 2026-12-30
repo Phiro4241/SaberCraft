@@ -7,7 +7,7 @@ wait 10; talk hale; through 1 2 1
 until at:m4.walk 10
 at 374 ~105 118.6 -110 0; wait 100; shot m4c_gate
 quit; wait 40; again; expect at:m4.walk
-at 374 ~105 118.6 -110 0; wait 100; at 376.6 106 113.4 -90 0
+at 374 ~105 118.6 -110 0; wait 100; at 373.4 106 114.9 -90 0
 heard 20; shot m4c_sergeant; through 2 1 1
 expect m4.word
 until at:m4.meet 10

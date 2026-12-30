@@ -67,10 +67,7 @@ public final class VoyageLinks {
 			}
 		}
 
-		if (session.has("falcon.landed") && Where.known("falcon.outside") && !session.filming() && session.every("tmp.ramp", 60)) {
-			session.travel(Where.of("falcon.outside"), null);
-		}
-
+		Gangway.leave(session);
 		return true;
 	}
 

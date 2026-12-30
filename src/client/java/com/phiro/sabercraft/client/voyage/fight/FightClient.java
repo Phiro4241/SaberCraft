@@ -124,6 +124,7 @@ public final class FightClient {
 		FightHud.tick(client);
 		FightScene.tick(client);
 		ForceScene.tick(client);
+		ForceHand.tick(client, pullHeld, ForceScene.weight());
 		carry(client);
 		fists(client);
 		leap(client);
@@ -142,6 +143,7 @@ public final class FightClient {
 		FightFx.clear();
 		FightScene.clear();
 		ForceScene.clear();
+		ForceHand.clear();
 	}
 
 	// --- Keys ---------------------------------------------------------------------------------------------------
@@ -157,6 +159,7 @@ public final class FightClient {
 
 		if (clicked(SaberAbilityClient.PUSH_KEY) && free && VoyageClient.has("skill.push")) {
 			force("push", 0);
+			ForceHand.push();
 		}
 
 		clicked(SaberAbilityClient.PULL_KEY);

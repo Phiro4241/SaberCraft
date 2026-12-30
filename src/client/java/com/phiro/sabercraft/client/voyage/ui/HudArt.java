@@ -200,8 +200,8 @@ public final class HudArt {
 		ink.pop();
 	}
 
-	/** Large engraved words in the upper third, a plumb line under them, and smaller ones below. */
-	public static void title(Ink ink, String words, @Nullable String under, float in, float time) {
+	/** Large engraved words in the upper third, a plumb line under them, and smaller ones below. Returns where those end. */
+	public static float title(Ink ink, String words, @Nullable String under, float in, float time) {
 		float slow = in * in * (3.0F - 2.0F * in);
 		float size = 2.0F;
 		float air = 3.0F;
@@ -246,6 +246,8 @@ public final class HudArt {
 			ink.middle(row, cx, at, Ink.tone(0xC2D0CE, slow), Ink.TEXT);
 			at += 11.0F;
 		}
+
+		return at;
 	}
 
 	/** A voice in the ear, at the top left. Returns where the next one may begin. */
@@ -409,6 +411,17 @@ public final class HudArt {
 		}
 
 		ink.pop();
+	}
+
+	/** The nearest point at which something of that half width does not stand in the words of the goals. */
+	public static float[] besideGoals(float x, float y, float half) {
+		float left = goalsLeft - 26.0F - half;
+
+		if (x <= left || y - 8.0F >= goalsFoot) {
+			return new float[] {x, y};
+		}
+
+		return x - left < goalsFoot + 8.0F - y ? new float[] {left, y} : new float[] {x, goalsFoot + 8.0F};
 	}
 
 	/** Where the list of what is to be done ends, at the bottom. */

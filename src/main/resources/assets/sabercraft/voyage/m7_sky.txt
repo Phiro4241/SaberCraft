@@ -3,7 +3,7 @@
 # --- The boats.
 $m7.s1.go = Drei Boote mit hundertsechsundzwanzig Leuten. Halt uns die Jäger vom Leib, bis wir am Zaun sind. | Three boats, a hundred and twenty-six people. Keep the fighters off us until we reach the fence.
 $m7.s1.go2 = Wir sind bei euch. Die kommen nicht an uns vorbei. | We're with you. Nothing's getting past us.
-$m7.s1.sprats = Da sind sie! Kleine Jäger, und zwar viele! | There they are! Small fighters, and lots of them!
+$m7.s1.sprats = Da sind sie! TIE-Jäger, und zwar viele! | There they are! TIE fighters, and lots of them!
 $m7.s1.first = War das ein Treffer? Das klang wie ein Treffer! | Was that a hit? That sounded like a hit!
 $m7.s1.first2 = Juna, bitte halt den Kanal frei. | Juna, keep this channel clear, please.
 $m7.s1.nets = Die zwei da spannen ein Netz zwischen sich! Die wollen unsere Boote einfangen! | Those two are stretching a net between them! They're trying to catch our boats!
@@ -14,7 +14,7 @@ $m7.s1.bait = Da blinkt ein Rettungsboot. Jemand ruft um Hilfe! | There's a life
 $m7.s1.bait2 = Flieg nicht hin! Den Notruf senden sie auf meinem alten Kanal. Das ist eine Falle. | Stay away! They're sending that distress call on my old channel. It's a trap.
 $m7.s1.awake = Mira hatte recht, das ist KEIN Rettungsboot! | Mira was right, that is NOT a lifeboat!
 $m7.s1.mines = Halt dich von den runden Dingern fern. Das sind Minen. | Stay away from those round things. They're mines.
-$m7.s1.angler = Ein großes Kanonenboot! Schieß auf die Lampe am Bug, da ist es verwundbar! | A big gunboat! Shoot at the lamp on its bow, that's its weak spot!
+$m7.s1.angler = Das ist ein TIE-Bomber! Schieß ihn ab, bevor er die Boote erreicht! | It's a TIE bomber! Shoot it down before it gets to the boats!
 $m7.s1.second = Da kommt die zweite Welle! | Here comes the second wave!
 $m7.s1.hit = Wir haben ein Loch im Rumpf! Frau Harms hat ihren Mantel hineingestopft, das hält erst einmal. | We've got a hole in the hull! Mrs Harms has stuffed her coat into it. That'll hold for now.
 $m7.s1.hit2 = Wir sind getroffen, aber wir fliegen noch! | We're hit, but we're still flying!
@@ -43,12 +43,13 @@ $m7.s2.out3 = Alle drei sind durch! Ich danke euch! | All three are through! Tha
 $m7.s3.go = Jetzt zum Ohr. Es liegt hinter den drei Wracks. Außen herum sehen sie euch sofort. Fliegt also mitten hindurch. | Now for the Ear. It's behind the three wrecks. If you go round, they'll spot you at once. So fly straight through.
 $m7.s3.go2 = Mitten durch? Na gut. Bleib dicht an meinem Licht. | Straight through? All right. Stay close to my light.
 $m7.s3.in = Das ist die „Zuversicht“, eins von unseren Schiffen. Letzten Winter hat Vane hier drei Schiffe verloren. Er spricht nie darüber. | That's the "Confidence", one of our ships. Vane lost three ships here last winter. He never talks about it.
-$m7.s3.gap = Hier fehlt ein Stück vom Schiff. Schau nach vorn und halt sie gerade! | There's a piece of the ship missing here. Eyes front and keep her steady!
+$m7.s3.gap = Hier ist das erste Wrack zu Ende. Das zweite liegt direkt vor dir, halt sie gerade! | That's the end of the first wreck. The second one's dead ahead, keep her steady!
 $m7.s3.trench = Hier ist es oben offen. Jetzt können sie uns auch sehen. | It's open at the top here. That means they can see us too.
-$m7.s3.turbines = Da vorn drehen sich noch Turbinen. Pass die Lücke ab! | There are turbines still turning up ahead. Time it for the gap!
+$m7.s3.turbines = Da vorn gehen die Schotten noch auf und zu. Pass den richtigen Moment ab! | The bulkheads up ahead are still opening and closing. Wait for the right moment!
 $m7.s3.collapse = Hinter uns bricht alles zusammen! Flieg, so schnell du kannst! | Everything's collapsing behind us! Fly as fast as you can!
 $m7.s3.flak = Die Geschütze sind automatisch. Sie schießen immer noch auf alles, was sich bewegt. | Those guns are automatic. They're still shooting at anything that moves.
 $m7.s3.hunter = Du hast einen hinter dir! Lass ihn gegen ein Trümmerteil fliegen! | You've got one behind you! Let him fly into the wreckage!
+$m7.s3.above = Da kommen TIE-Jäger von oben! | TIE fighters, coming down from above!
 $m7.s3.crash = Ha! Der ist weg! | Ha! He's gone!
 $m7.s3.hit = Ich bin getroffen. Mein Antrieb ist hin. | I'm hit. My engine's dead.
 $m7.s3.out = Ich treibe ab. Flieg weiter, das Ohr ist wichtiger. | I'm drifting. Keep going, the Ear matters more.
@@ -91,27 +92,27 @@ $m7.tall.3 = ... Verzeihung. Das Hologramm ist noch für Häfen eingestellt. Ich
 
 == m7.vane
 ~: Jetzt steht er auf deinem Armaturenbrett und ist nicht größer als eine Tasse. <<does vane upright>> | Now he's standing on your dashboard, no bigger than a mug.
-vane: Wir versuchen seit elf Tagen, dieses Relais auszuschalten. Und Sie schaffen das mit ... was fliegen Sie da eigentlich? | We've been trying to take out that relay for eleven days. And you manage it in ... what is that you're flying, exactly?
-* Ein Rettungsboot. | A rescue boat.
+vane: Unbekanntes Schiff, meine Geschütze sind auf Sie gerichtet. An diesem Relais sind in elf Tagen vier meiner Piloten gestorben. Wer sind Sie? | Unidentified ship, my guns are trained on you. In eleven days, four of my pilots have died at that relay. Who are you?
+* Ein Rettungsboot aus dem Graben. | A rescue boat from the Trench.
 * Ich habe jemanden für Sie in der Leitung. | I've got someone on the line for you. -> line
 * Um zwölf Uhr schießen Sie auf eine Stadt. Darüber müssen wir reden. | At twelve you're going to fire on a town. We need to talk about that. -> clock
-vane: Ein Rettungsboot. Erstaunlich. | A rescue boat. Remarkable.
-~: Er notiert sich das tatsächlich. | He actually makes a note of it. <<does vane write>>
+vane: Ein Rettungsboot. Und das soll ich Ihnen glauben? | A rescue boat. And you expect me to believe that?
+~: Er hebt eine Hand, und hinter ihm verstummen alle. Die Geschütze bleiben auf dich gerichtet. | He raises a hand, and everyone behind him falls silent. The guns stay trained on you. <<does vane halt>>
 -> line
 @clock
-vane: Der Befehl steht. Aber Sie haben sich ein paar Minuten verdient. Reden Sie. | The order stands. But you've earned yourself a few minutes. Talk.
+vane: Der Befehl steht. Sie haben das Relais zerstört, dafür bekommen Sie zwei Minuten. Reden Sie. | The order stands. You destroyed the relay, and that buys you two minutes. Talk.
 @line
 mira^: Kommodore. Hier spricht Lieutenant Sen. | Commodore. This is Lieutenant Sen.
 ~: Er richtet sich auf und zieht seine Jacke glatt. | He draws himself up and straightens his jacket. <<does mira straighten>>
-vane: Sen! Wir hielten Sie für tot. Ich habe Ihrer Mutter schon geschrieben. | Sen! We thought you were dead. I've already written to your mother.
+vane: Sen! Wir hielten Sie für tot. Ich habe Ihrer Mutter schon geschrieben. | Sen! We thought you were dead. I've already written to your mother. <<mood vane low>>
 mira^: Dann schreiben Sie ihr bitte noch einmal, Sir. | Then please write to her again, sir.
 vane: Ja. | Yes.
 ~: Er braucht einen Moment, bis er weiterreden kann. | It takes him a moment before he can go on. <<does vane still>>
-vane: Das tue ich sehr gern. | I'll be very glad to.
+vane: Das tue ich sehr gern. | I'll be very glad to. <<mood vane plain>>
 [m7.boats>=3] vane: Ihre drei Boote sind bei uns in Sicherheit. Alle an Bord sind wohlauf. An meinem Befehl ändert das aber nichts. | Your three boats are safe with us. Everyone aboard is well. But that doesn't change my orders.
 [m7.boats<3] vane: Die Boote, die durchgekommen sind, sind bei uns in Sicherheit. Auf die anderen schießt niemand. An meinem Befehl ändert das aber nichts. | The boats that got through are safe with us. Nobody will fire on the others. But that doesn't change my orders.
 [m7.taken] vane: Eines Ihrer Boote hatte das Imperium schon eingefangen. Wir haben es zurückgeholt. | The Empire had already caught one of your boats. We took it back.
-vane: Um zwölf Uhr beschieße ich den Graben, um den Chor zu zerstören. Nennen Sie mir einen Grund, es nicht zu tun. | At twelve o'clock I bombard the Trench to destroy the Choir. Give me a reason not to.
+vane: Um zwölf Uhr beschieße ich den Graben und zerstöre den Chor. Wer dann noch dort ist, stirbt. Nennen Sie mir einen Grund, es nicht zu tun. | At twelve o'clock I bombard the Trench and destroy the Choir. Anyone still there then will die. Give me a reason not to. <<mood vane hard>>
 @case
 vane: Ich höre. | I'm listening.
 + In der Stadt am Graben wohnen neunhundertvier Menschen. | Nine hundred and four people live in the town by the Trench. -> people
@@ -123,7 +124,7 @@ vane: Ich höre. | I'm listening.
 @people
 [m7.side.mira] -> page
 [m7.mira.ok] -> page
-vane: Auf meiner Karte steht: vierhundert. | My chart says four hundred.
+vane: Auf meiner Karte steht: vierhundert. Vierhundert gegen eine ganze Galaxis. Diese Rechnung habe ich längst gemacht. | My chart says four hundred. Four hundred against a whole galaxy. I did that sum a long time ago.
 ~: Mira holt Luft, sagt dann aber nichts. Ihr habt nicht besprochen, wie sie es ihm erklären soll. | Mira takes a breath, but then says nothing. You never talked about how she should explain it to him.
 -> case
 @page
@@ -167,7 +168,7 @@ vane: Von hier aus sieht man keine Stadt. Das macht es leichter, zu schießen. U
 -> case
 @once
 ~: Er dreht einen Stift zwischen den Fingern und legt ihn wieder hin. | He turns a pen between his fingers and puts it down again. <<does vane pickup:pen*1.6, look@hands>>
-vane: Ja. Letzten Winter, genau hier. Jemand bat mich, noch eine Nacht zu warten. Ich habe gewartet, und das Imperium kam uns zuvor. | Yes. Last winter, right here. Somebody asked me to wait one more night. I waited, and the Empire struck first.
+vane: Ja. Letzten Winter, genau hier. Jemand bat mich, noch eine Nacht zu warten. Ich habe gewartet, und das Imperium kam uns zuvor. | Yes. Last winter, right here. Somebody asked me to wait one more night. I waited, and the Empire struck first. <<mood vane low>>
 vane: Ich habe drei Schiffe verloren, mit allen an Bord. Sie sind heute Morgen durch die Wracks geflogen. | I lost three ships with everyone aboard. You flew through the wrecks this morning.
 * Das tut mir leid. | I'm sorry.
 * Wer hatte Sie darum gebeten? | Who asked you to? -> who
@@ -175,10 +176,10 @@ vane: Ich habe drei Schiffe verloren, mit allen an Bord. Sie sind heute Morgen d
 vane: Danke. Aber deshalb warte ich nicht gern ein zweites Mal. | Thank you. But that's why I don't like waiting a second time.
 -> ask
 @who
-vane: Mein Sohn. Er war auf dem dritten Schiff. | My son. He was on the third ship.
+vane: Mein Sohn. Er war auf dem dritten Schiff. | My son. He was on the third ship. <<mood vane sad>>
 @ask
 ~: Für Kestrel ist die Flotte eine Rechenmaschine. Dieser Mann sieht eher aus, als hätte er seit Monaten nicht geschlafen. | To Kestrel the fleet is an adding machine. This man looks more as if he hasn't slept in months.
-vane: Also gut. Was verlangen Sie von mir? | Very well. What are you asking of me?
+vane: Also gut. Was verlangen Sie von mir? | Very well. What are you asking of me? <<mood vane hard>>
 * Warten Sie bis morgen Mittag. Bis dahin halten wir Thorne selbst auf. | Wait until noon tomorrow. By then we'll have stopped Thorne ourselves. -> wait
 * Schießen Sie auf Thornes Station statt auf den Graben. | Fire on Thorne's station instead of the Trench. -> station
 * Nichts. Über neunhundert Menschenleben verhandle ich nicht. | Nothing. I don't bargain over nine hundred lives. -> refuse
@@ -193,9 +194,9 @@ vane: Ihre Gründe sind gut, aber sie reichen mir nicht, um alles zu riskieren. 
 ~: Er sieht zu einer Uhr hinüber, die du nicht sehen kannst. | He looks across at a clock you can't see. <<does vane look@aside>>
 vane: Einverstanden. Sie haben bis morgen, zwölf Uhr. Keine Minute länger. | Agreed. You have until twelve o'clock tomorrow. Not a minute longer.
 mira^: Hätte ich das bitte schriftlich, Sir? | Might I have that in writing, sir?
-vane: Ich habe Sie wirklich gut ausgebildet. <<set c2.fleet.wait>> | I really did train you well.
+vane: Ich habe Sie wirklich gut ausgebildet. <<set c2.fleet.wait>> | I really did train you well. <<mood vane plain>>
 ~: Er schreibt den Befehl auf und hält ihn hoch, damit du ihn lesen kannst. | He writes the order down and holds it up for you to read. <<does vane write*2.6, showpage:paper>>
-vane: Halten Sie Thorne auf. Sonst muss ich morgen tun, was ich heute nicht tue. | Stop Thorne. Otherwise tomorrow I'll have to do what I'm not doing today.
+vane: Halten Sie Thorne auf. Sonst muss ich morgen tun, was ich heute nicht tue. | Stop Thorne. Otherwise tomorrow I'll have to do what I'm not doing today. <<mood vane hard>>
 -> flicker
 @station
 vane: Die Station steht auf dem Kamm über Nebelsteg. Wir müssen uns erst einschießen. Der erste Schuss wird sie verfehlen. | The station stands on the ridge above Mistwharf. We'd have to find our range first. The first shot will miss it.

@@ -37,22 +37,6 @@ final class FightFx {
 	static void init() {
 		VoyageClient.on("strike", FightFx::strike);
 		VoyageClient.on("focus", tag -> focusAge = 0);
-		VoyageEffects.add("sparks", (level, at, size) -> sparks(level, at, (int) Math.round(10 * size), 0.22 * size, 0xFFD28C));
-		VoyageEffects.add("dust", (level, at, size) -> dust(level, at, (int) Math.round(14 * size), 0.5 * size));
-		VoyageEffects.add("blast", (level, at, size) -> {
-			level.addParticle(ParticleTypes.EXPLOSION, at.x, at.y + 0.4, at.z, 0.0, 0.0, 0.0);
-			sparks(level, at, (int) Math.round(20 * size), 0.4 * size, 0xFFB45A);
-			dust(level, at, (int) Math.round(16 * size), 0.8 * size);
-		});
-		VoyageEffects.add("mist", (level, at, size) -> {
-			RandomSource random = level.getRandom();
-
-			for (int i = 0; i < Math.round(26 * size); i++) {
-				level.addParticle(random.nextBoolean() ? ParticleTypes.CLOUD : ParticleTypes.POOF, at.x + random.nextGaussian() * 0.3 * size, at.y + random.nextGaussian() * 0.5 * size,
-						at.z + random.nextGaussian() * 0.3 * size, random.nextGaussian() * 0.03, random.nextGaussian() * 0.02, random.nextGaussian() * 0.03);
-			}
-		});
-		VoyageEffects.add("electric", (level, at, size) -> sparks(level, at, (int) Math.round(18 * size), 0.35 * size, 0x9CD8FF));
 	}
 
 	static void clear() {

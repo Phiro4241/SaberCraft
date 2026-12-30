@@ -21,7 +21,7 @@ $who.till = Till | Till
 $who.pell = Tobb | Tobb
 
 == m4.wim
-wim: Ist es schon Morgen? | Is it morning already?
+wim: Ist es schon Morgen? Morgens holen sie immer einen ab. | Is it morning already? They always come for somebody in the morning.
 * Noch nicht. | Not yet.
 * Nein. Aber du kannst gehen. | No. But you can go.
 wim: Ich hab auf dem Kai eine Lampe angezündet und die Lampensteuer nicht bezahlt. Vierzig Credits, oder Zelle. | I lit a lamp on the quay and didn't pay the lamp tax. Forty credits, or a cell.
@@ -38,14 +38,14 @@ wim: Brennt sie denn noch, meine Lampe? | Is it still burning, my lamp?
 
 == m4.jesk
 ~: Ein junger Mann in Uniformhose. Die Jacke hat man ihm abgenommen. | A young man in uniform trousers. They've taken his jacket. <<does jesk look@you>>
-jesk: Ich bleibe hier. Ich hab gegen einen Befehl verstoßen. | I'm staying here. I disobeyed an order. <<mood jesk low>>
+jesk: Ich bleibe hier. Ich hab einen Befehl missachtet. Morgen früh kommen sie von der Station und erschießen mich dafür. | I'm staying here. I disobeyed an order. Tomorrow morning they're coming from the station to shoot me for it. <<mood jesk low>>
 * Warum sitzt du hier? | What are you in for?
 * Du bist einer von ihnen. | You're one of them.
 jesk: Ich hatte Nachtwache bei der kleinen Elin. Ich hab ihr die Tür aufgemacht. | I was on night watch outside little Elin's cell. I opened her door.
 jesk: Nicht zum Weglaufen. Sie wollte nur einmal den Himmel sehen. Wir waren vier Minuten draußen. | Not so she could run away. She just wanted to see the sky once. We were outside for four minutes.
 * Und dafür sitzt du? | And they locked you up for that?
 * Komm mit. | Come with us.
-jesk: Ich hab einen Eid geschworen. Ich kann nicht einfach weglaufen. | I swore an oath. I can't just run away.
+jesk: Ich hab einen Eid geschworen. Und wenn ich weglaufe, holen sie meinen Bruder. | I swore an oath. And if I run, they'll come for my brother.
 * Aufstehen, Gefreiter. Das ist ein Befehl. | On your feet, Private. That's an order. -> order
 * Hast du die vier Minuten bereut? | Are you sorry about those four minutes? -> sky
 * Gut. Dann bleib. | Fine. Stay, then.
@@ -69,7 +69,7 @@ brook: Du hast „rechts“ gesagt und nach links gezeigt. | You said right and 
 * Soll ich später wiederkommen? | Should I come back later?
 till: Wir wollten eine Kiste Medizin am Zoll vorbeischmuggeln. | We were trying to smuggle a crate of medicine past customs.
 brook: Wir haben sie dem Zoll direkt vor die Füße getragen. | We carried it right to the customs men's feet.
-till: Weil jemand nicht zuhört. | Because somebody doesn't listen.
+till: Weil jemand nicht zuhört. Jetzt kriegen wir zehn Jahre Strafmine. | Because somebody doesn't listen. Now we're getting ten years in the penal mines.
 * Wenn das Tor aufgeht, lauft geradeaus. | When the gate opens, run straight ahead.
 * Helft dem alten Wim beim Laufen. | Help old Wim along. <<set m4.wim.carried>>
 ~: Sie sehen sich an. Diesmal sind sie sich einig. <<do m4.free.dockers; does till look@other; does brook look@till>> | They look at each other. This time they agree.

@@ -55,6 +55,15 @@ final class Acts {
 		reach(s, 1, x, y, z);
 	}
 
+	/** Feet apart, one of them a little ahead: nobody pushes them over. */
+	private static void planted(Stance s, float still, float wide, float ahead, int first) {
+		for (int side = -1; side <= 1; side += 2) {
+			int f = Stance.foot(side);
+			s.v[f] = Mth.lerp(still, s.v[f], side * wide);
+			s.v[f + 2] = Mth.lerp(still, s.v[f + 2], side == first ? ahead : -ahead * 0.6F);
+		}
+	}
+
 	private static void nods(Stance s, Motion m, float every, float deep) {
 		float c = round(m, every);
 		float k = Motion.bell(0.05F, 0.12F, 0.3F, 0.42F, c);
@@ -702,6 +711,47 @@ final class Acts {
 					}
 				}
 			}
+			case "halt" -> {
+				// The palm held out against whoever comes, the chest behind it: not one step further.
+				float firm = Mth.sin(t * 2.1F) * 0.006F;
+				s.hand(hand, 0.17F, 1.4F, 0.5F + firm).belongs(hand, 0.0F, 0.0F).hangs(hand, 0.0F).elbow(hand, 0.65F, -0.8F, -0.1F).wrist(hand, 0.02F, 1.0F, -0.16F, -1.0F, 0.08F, 0.06F).open(hand, 1.0F);
+				s.add(Stance.BACK_YAW, hand * -7.0F);
+				s.add(Stance.HEAD_YAW, hand * 7.0F);
+				s.add(Stance.BACK_PITCH, 2.5F);
+				planted(s, still, 0.15F, 0.1F, -hand);
+				s.face(-0.8F, -0.6F, 0.0F, 0.1F);
+			}
+			case "loom" -> {
+				// Close to somebody: bent towards them, the chin down, the fists shut.
+				float breath = Mth.sin(t * 1.5F);
+				s.add(Stance.BACK_PITCH, 9.0F + breath * 0.8F);
+				s.add(Stance.HEAD_PITCH, 5.0F);
+				s.v[Stance.SHRUG_R] = 0.022F;
+				s.v[Stance.SHRUG_L] = 0.022F;
+
+				for (int side = -1; side <= 1; side += 2) {
+					if ((side > 0 ? m.right : m.left) == null) {
+						s.hand(side, 0.345F, 0.86F + breath * 0.004F, 0.1F).belongs(side, 0.0F, 0.0F).hangs(side, 0.5F).elbow(side, 0.75F, 0.0F, -0.7F).open(side, 0.0F);
+					}
+				}
+
+				planted(s, still, 0.17F, 0.13F, 1);
+				s.v[Stance.LOOK] = 1.0F;
+				s.face(-1.0F, -0.8F, 0.0F, 0.25F);
+			}
+			case "ease" -> {
+				// As they stand on parade: feet apart, hands behind the back, eyes ahead.
+				for (int side = -1; side <= 1; side += 2) {
+					if ((side > 0 ? m.right : m.left) == null) {
+						s.hand(side, 0.05F, 0.98F, -0.265F).belongs(side, 0.0F, 0.0F).hangs(side, 0.0F).elbow(side, 1.0F, -0.1F, -0.4F).wrist(side, -1.0F, -0.15F, -0.1F, 0.0F, 0.3F, -1.0F).open(side, 0.7F);
+					}
+				}
+
+				s.add(Stance.BACK_PITCH, -3.0F);
+				s.add(Stance.HEAD_PITCH, -2.0F);
+				planted(s, still, 0.17F, 0.0F, 1);
+				s.face(-0.55F, -0.35F, 0.0F, 0.15F);
+			}
 			case "kneelhurt" -> {
 				float pant = Mth.sin(t * 4.2F);
 				s.v[Stance.BACK_PITCH] = 27.0F + pant * 2.5F;
@@ -711,6 +761,17 @@ final class Acts {
 				s.hand(1, 0.3F, 0.07F, 0.26F).belongs(1, 1.0F, 0.0F).hangs(1, 0.0F).elbow(1, 0.6F, 0.1F, -0.6F).wrist(1, 0.1F, 0.0F, 1.0F, -1.0F, 0.0F, 0.0F).open(1, 1.0F);
 				s.v[Stance.LOOK] = 0.6F;
 				s.face(-0.9F, -0.8F, pant > 0.3F ? 1.0F : 0.0F, 0.0F);
+			}
+			case "wardoff" -> {
+				// On one knee, one hand on the ground, the other arm over the head against what comes from above.
+				float pant = Mth.sin(t * 5.6F);
+				s.v[Stance.BACK_PITCH] = 13.0F + pant * 1.6F;
+				s.v[Stance.BACK_ROLL] = 9.0F;
+				s.v[Stance.HEAD_PITCH] = -24.0F - pant * 1.5F;
+				s.hand(-1, 0.10F, 1.30F + pant * 0.006F, 0.27F).belongs(-1, 0.0F, 0.0F).hangs(-1, 0.0F).elbow(-1, 0.85F, 0.25F, 0.45F).wrist(-1, -0.5F, 0.35F, 0.2F, 0.0F, 1.0F, 0.35F).open(-1, 1.0F);
+				s.hand(1, 0.33F, 0.07F, 0.12F).belongs(1, 1.0F, 0.0F).hangs(1, 0.0F).elbow(1, 0.6F, 0.1F, -0.6F).wrist(1, 0.1F, 0.0F, 1.0F, -1.0F, 0.0F, 0.0F).open(1, 1.0F);
+				s.v[Stance.LOOK] = 0.3F;
+				s.face(1.0F, -1.0F, 0.6F, 0.0F);
 			}
 			case "sit_floor" -> {
 			}
@@ -875,6 +936,10 @@ final class Acts {
 
 	private static final Mood PLAIN = new Mood(1.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.18F);
 	private static final java.util.Map<String, Mood> MOODS = java.util.Map.of(
+			// One who gives orders, or threatens: the chin down, the brows too, few gestures, and each of them means it.
+			"hard", new Mood(0.6F, 0.85F, 4.0F, 3.0F, -1.0F, -0.45F, 0.34F),
+			// The same one, shouting.
+			"fury", new Mood(1.15F, 1.45F, 1.0F, 8.0F, -1.0F, -0.45F, 0.1F),
 			// A question: open hands, the head aside, the brows up.
 			"ask", new Mood(0.85F, 1.0F, -2.0F, 3.0F, 0.6F, 0.1F, 0.22F),
 			// Called out, or in anger: large, quick, leaning into it.
@@ -921,7 +986,7 @@ final class Acts {
 		s.add(Stance.HEAD_PITCH, m.wander(m.t * 1.3F, 63) * 4.5F * lively + beat * 1.2F);
 		s.add(Stance.HEAD_ROLL, m.wander(m.t * 0.8F, 64) * 6.0F * lively + (mood.brow > 0.5F && mood.smile > 0.0F ? 4.0F : 0.0F));
 		s.add(Stance.HEAD_YAW, m.wander(m.t * 0.7F, 65) * 6.0F * lively);
-		s.v[Stance.BROW] = mood.brow + m.wander(m.t * 0.9F, 66) * 0.6F;
+		s.v[Stance.BROW] = mood.brow + m.wander(m.t * 0.9F, 66) * (mood.brow < -0.9F ? 0.1F : 0.6F);
 		s.v[Stance.SMILE] += mood.smile;
 
 		if (mood.smile < -0.5F && m.wander(m.t * 0.4F, 67) > 0.35F) {
@@ -937,6 +1002,30 @@ final class Acts {
 	}
 
 	private static final ThreadLocal<Stance> WAS = ThreadLocal.withInitial(Stance::new);
+
+	/** What the hands of somebody do who does not ask twice: a finger at whoever is meant, a cut through the air, a fist; else behind the back. */
+	private static void orders(Stance s, Motion m, float pick, float beat, int side, boolean both) {
+		planted(s, m.still, 0.15F, 0.07F, -side);
+
+		if (pick < 0.0F || pick > 0.82F) {
+			if (both) {
+				for (int hand = -1; hand <= 1; hand += 2) {
+					s.hand(hand, 0.05F, 0.98F, -0.265F).belongs(hand, 0.0F, 0.0F).hangs(hand, 0.0F).elbow(hand, 1.0F, -0.1F, -0.4F).wrist(hand, -1.0F, -0.15F, -0.1F, 0.0F, 0.3F, -1.0F).open(hand, 0.7F);
+				}
+			}
+		} else if (pick < 0.32F) {
+			float a = Mth.clamp(m.turn, -50.0F, 50.0F) * Mth.DEG_TO_RAD;
+			float far = 0.55F + 0.035F * Math.max(0.0F, beat);
+			s.hand(side, (0.16F * side + Mth.sin(a) * far) * side, 1.33F, Mth.cos(a) * far).hangs(side, 0.0F).belongs(side, 0.0F, 0.0F).elbow(side, 0.6F, -0.8F, -0.1F).wrist(side, Mth.sin(a) * side, 0.06F, Mth.cos(a), -0.6F, 0.75F, 0.0F).open(side, 1.0F);
+			s.add(Stance.BACK_YAW, side * -6.0F);
+		} else if (pick < 0.6F) {
+			reach(s, side, 0.2F, 1.12F - 0.05F * Math.max(0.0F, beat), 0.4F).elbow(side, 0.6F, -0.8F, -0.2F).wrist(side, -0.15F, 0.05F, 1.0F, 0.1F, 1.0F, 0.0F).open(side, 1.0F);
+			s.add(Stance.BACK_YAW, side * -4.0F);
+		} else {
+			reach(s, side, 0.13F, 1.24F - 0.03F * Math.max(0.0F, beat), 0.3F).elbow(side, 0.6F, -0.9F, -0.1F).wrist(side, -0.35F, 0.85F, 0.25F, -0.7F, -0.2F, 0.5F).open(side, 0.0F);
+			s.add(Stance.BACK_PITCH, 3.0F);
+		}
+	}
 
 	private static void gesture(Stance s, Motion m, int n, float beat, boolean right, boolean left, Mood mood) {
 		// (Some of the time the hands rest: more so for whoever speaks low, less so for the lively.)
@@ -954,6 +1043,11 @@ final class Acts {
 			if (!right) {
 				return;
 			}
+		}
+
+		if (mood.brow < -0.9F) {
+			orders(s, m, pick, beat, side, right && left);
+			return;
 		}
 
 		if (pick < 0.0F) {

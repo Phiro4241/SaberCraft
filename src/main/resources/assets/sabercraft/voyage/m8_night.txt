@@ -130,18 +130,18 @@ $m8.land.2 = Es ist oben gelandet. Und jemand schließt gerade das Tor am Kontro
 ~: Vor dem verschlossenen Tor drängen sich Leute und klopfen. Drinnen steht Denn mit dem Schlüssel. | People are crowding outside the locked gate, knocking. Inside stands Denn with the key.
 m8.officer: Das Tor bleibt zu, Korporal, bis unsere Leute den Turm haben. | The gate stays shut, Corporal, until our men have taken the tower.
 denn: Aber da draußen stehen Leute, Sir. Da ist meine alte Lehrerin. | But there are people out there, sir. That's my old teacher.
-m8.officer: Das geht Sie nichts an. | That's none of your business.
+m8.officer: Dann hätte sie früher kommen sollen. Wer dieses Tor öffnet, wird erschossen. | Then she should have come sooner. Anyone who opens this gate will be shot.
 * Denn, mach das Tor auf. | Denn, open the gate.
 * Machen Sie das Tor auf, Lieutenant! | Open that gate, Lieutenant! -> open
 ~: Denn sieht zu dir, dann zu den Leuten draußen. | Denn looks at you, then at the people outside. <<does m8.officer look@you*1.4, look@denn*1.2, look@you>>
 -> now
 @open
-m8.officer: Ich habe meine Befehle. Und Sie haben hier gar nichts zu sagen. | I have my orders. And you have no say here whatsoever.
+m8.officer: Noch ein Schritt, und meine Leute schießen. Auf Sie, und auf die da draußen. | One more step and my men will fire. At you, and at them out there.
 @now
 [!m8.denn] -> shut
 ~: Denn nimmt seinen Helm ab. | Denn takes off his helmet. <<does denn unhelm>>
 denn: Nein, Sir. Das mache ich nicht mehr mit. | No, sir. I'm not going along with this any more.
-m8.officer: Setzen Sie den Helm wieder auf, Aro! | Put that helmet back on, Aro!
+m8.officer: Setzen Sie den Helm wieder auf, Aro! Auf Befehlsverweigerung steht der Tod! | Put your helmet back on, Aro! The penalty for disobeying an order is death!
 ~: Unter seinem Brustpanzer sieht man den Ärmel der Fischerjacke. | The sleeve of the fisherman's jacket is showing under his breastplate.
 denn: Ich bin hier zu Hause. Das sind meine Nachbarn. | This is my home. These are my neighbours.
 ~: Er dreht den Schlüssel um, und das Tor geht auf. <<set m8.gate.turned; does denn turnkey>> | He turns the key and the gate opens.
@@ -176,7 +176,7 @@ $m8.memory.3 = Ganz hoch. Damit die anderen dich sehen. | Right up high. So that
 m8.ring.1: Ich lebe noch. | I'm still alive.
 m8.ring.0: Du blutest. Zeig mir dein Bein. | You're bleeding. Show me your leg.
 ~: Ein anderer Soldat lässt langsam sein Gewehr sinken. | Another soldier slowly lowers his rifle. <<does m8.ring.1 lower>>
-m8.ring.4: Müssen wir jetzt noch auf euch schießen? | Do we still have to shoot at you now?
+m8.ring.4: Müssen wir jetzt noch auf euch schießen? | Do we still have to shoot at you now? <<mood m8.ring.4 low>>
 * Das entscheidest du. | That's up to you.
 * Ihr könntet uns helfen, die Lampen anzuzünden. | You could help us light the lamps. -> lamps
 m8.ring.4: Dann nicht. Unsere eigenen Leute haben uns hier im Dunkeln stehen lassen. | Then no. Our own side left us standing here in the dark.
@@ -223,7 +223,7 @@ $m8.tower.6 = Der Schutzkeller! Der Nebel kommt durch die Wand! Da sind die Kind
 
 == m8.vosk
 ~: Der Offizier sitzt an der Mauer und ruft in sein Funkgerät. Es rauscht nur. | The officer is sitting against the wall, calling into his radio. There's only static. <<does m8.vosk hark:comlink>>
-m8.vosk: Bodentrupp an Shuttle! Holen Sie uns ab! | Ground team to shuttle! Pick us up!
+m8.vosk: Bodentrupp an Shuttle! Holen Sie uns ab! | Ground team to shuttle! Pick us up! <<mood m8.vosk low>>
 kestrel: Das Shuttle ist vor zehn Minuten gestartet. Ohne Sie. | The shuttle took off ten minutes ago. Without you.
 m8.vosk: Nein. Sie holen uns ab. So steht es im Plan. | No. They're coming back for us. That's the plan.
 * Es tut mir leid. | I'm sorry.

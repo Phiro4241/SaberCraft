@@ -5,13 +5,13 @@
 ~: Er hört auf zu summen, dreht sich aber nicht um. | He stops humming, but he doesn't turn round. <<does jorin still>>
 jorin: Ich habe dich an deinen Schritten erkannt. Du bist gewachsen. | I knew you by your footsteps. You've grown.
 * Dreh dich um. | Turn around.
-* Kennen wir uns? | Do we know each other? -> know
+* Wir kennen uns nur von der „Tenebris“. | We only know each other from the Tenebris. -> know
 * (Nichts sagen.) | (Say nothing.) -> quiet
 * [!c2.jorin.fought] (Zuschlagen.) | (Strike.) -> END <<do m5.disarm>>
-jorin: Gleich. Ich will dich nicht erschrecken. | In a moment. I don't want to frighten you.
+jorin: Gleich. Nimm erst die Hand vom Schwert. Du weißt, dass ich schneller bin. | In a moment. First take your hand off your sword. You know I'm faster.
 -> END
 @know
-jorin: Von früher. Du warst fünf, ich war elf. Du hast es vergessen. | From long ago. You were five, I was eleven. You've forgotten.
+jorin: Nein. Schon viel länger. Du warst fünf, ich war elf. Du hast es vergessen. | No. Since long before that. You were five, I was eleven. You've forgotten.
 -> END
 @quiet
 jorin: Du sagst nichts, wenn du Angst hast. Das war schon früher so. | You go quiet when you're scared. You always did.
@@ -32,7 +32,7 @@ jorin: Ja. Neun. Bei der zehnten bin ich stehen geblieben. Du erinnerst dich als
 jorin: Du bist nur bis zur neunten gekommen. Bei der zehnten hab ich dich auf das Schiff gesetzt. | You only got as far as nine. At the tenth one, I put you on the ship.
 
 == m5.ring.sit
-jorin: Setz dich zu mir. Ich tue dir nichts. | Sit down with me. I won't hurt you. <<mood jorin low>>
+jorin: Setz dich zu mir. Heute tue ich dir nichts. | Sit down with me. I won't hurt you today. <<mood jorin low>>
 * Warum sollte ich dir glauben? | Why should I believe you?
 * (Dich setzen.) | (Sit down.) -> sit
 * (Stehen bleiben.) | (Stay standing.) -> stand
@@ -42,7 +42,7 @@ jorin: Weil ich dich auf der Tenebris hätte töten können. Ich habe es nicht g
 ~: Er rückt zur Seite und macht dir Platz. <<set c2.jorin.sat; do m5.sit; does jorin shift>> | He shifts over and makes room for you.
 -> gift
 @stand
-jorin: Dann bleib stehen. Die meisten tun das. | Then stay standing. Most people do.
+jorin: Dann bleib stehen. Das tun alle, die Angst vor mir haben. | Then stay standing. Everyone who's afraid of me does.
 @gift
 * [got.m5.glove] (Ihm seinen Handschuh geben.) | (Give him his glove.) -> glove
 * Worauf wartest du hier seit drei Tagen? | What have you been waiting for down here, these three days?
@@ -172,7 +172,7 @@ jorin: Weil ich Angst vor der Antwort habe. <<set c2.jorin.lamp>> | Because I'm 
 # What he says once he has taken the blade.
 == m5.ring.disarmed
 ~: Er schaltet dein Lichtschwert aus und legt es zwischen euch auf den Stein. | He switches off your lightsaber and lays it on the stone between you. <<does jorin lay:hilt>>
-jorin: Du ziehst die rechte Schulter hoch, bevor du zuschlägst. Das sieht man kommen. | You raise your right shoulder before you strike. One can see it coming.
+jorin: Du ziehst die rechte Schulter hoch, bevor du zuschlägst. Jeden anderen hätte das den Arm gekostet. | You raise your right shoulder before you strike. It would have cost anyone else their arm.
 * Dann bring es zu Ende. | Then finish it.
 * Gib es mir zurück. | Give it back. -> back
 * (Nichts sagen.) | (Say nothing.) -> back
@@ -183,7 +183,7 @@ jorin: Da liegt es. Nimm es mit, wenn du gehst. Aber hör mir erst zu. | There i
 
 == m5.ring.again
 ~: Er hält dein Handgelenk fest, ohne auch nur aufzustehen. | He catches your wrist without even standing up. <<does jorin still>>
-jorin: Lass es. Ich will nur reden. | Don't. I only want to talk.
+jorin: Lass es. Beim nächsten Mal vergesse ich, dass ich nur reden wollte. | Don't. Next time I'll forget that I only wanted to talk.
 
 $m5.quake.1 = Der Boden bebt. Das war ich nicht. | The ground is shaking. That wasn't me.
 $m5.quake.2 = Die Flut. Sie kommt viel zu früh. Das ist Thornes Werk. | The tide. It's far too early. This is Thorne's doing.

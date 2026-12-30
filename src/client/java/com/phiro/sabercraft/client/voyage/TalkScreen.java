@@ -72,6 +72,12 @@ public final class TalkScreen extends Screen {
 	private static float backWanted;
 	/** How much too near they still are then (0 to 1): the picture does not close in on them as well. */
 	private static float tight;
+	/** How threatening it is just now (0 to 1): the picture closes in on whoever speaks like that, from further below, and its edges go dark. */
+	private static float tense;
+	private static float tenseBefore;
+	private static float tenseWanted;
+	/** So much lower one's eyes are then (blocks). */
+	private static final double UNDER = 0.34;
 	private static int lines;
 	/** The line that waits for the player (null: none), and for how long nothing has been seen of it. */
 	private static @Nullable CompoundTag waits;
@@ -245,6 +251,10 @@ public final class TalkScreen extends Screen {
 		com.phiro.sabercraft.client.voyage.vehicle.Seat.View seat = com.phiro.sabercraft.client.voyage.vehicle.Seat.view(1.0F);
 		Vec3 way = at.subtract(seat != null && !seat.outside() ? seat.at() : com.phiro.sabercraft.client.voyage.vehicle.Seat.sits()
 				? client.player.getEyePosition().subtract(0.0, com.phiro.sabercraft.client.voyage.vehicle.RiderPose.LOW, 0.0) : client.player.getEyePosition());
+		String act = to.act();
+		boolean near = seat == null && !com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() && way.length() > 1.2;
+		tenseWanted = !near ? 0.0F : act.equals("talk.fury") ? 1.0F : act.equals("talk.hard") ? 0.8F : act.equals("loom") || act.equals("ease") ? 0.6F : 0.0F;
+		way = way.add(0.0, UNDER * tense, 0.0);
 		wanted = close(way.length());
 		backWanted = seat != null || com.phiro.sabercraft.client.voyage.vehicle.Seat.sits() ? 0.0F : (float) behind(client, to, corner, way);
 		tight += (Mth.clamp((float) (1.7 - way.length() - backWanted) / 0.6F, 0.0F, 1.0F) - tight) * Math.min(1.0F, 0.14F * passed);
@@ -310,11 +320,17 @@ public final class TalkScreen extends Screen {
 		closer += (wanted - closer) * 0.14F;
 		backBefore = back;
 		back += (backWanted - back) * 0.14F;
+		tenseBefore = tense;
+		// (Slowly in, so that one feels it before one sees it.)
+		tense += Mth.clamp(tenseWanted - tense, -0.03F, 0.02F);
 
 		if (open == 0) {
 			back = 0.0F;
 			backBefore = 0.0F;
 			backWanted = 0.0F;
+			tense = 0.0F;
+			tenseBefore = 0.0F;
+			tenseWanted = 0.0F;
 			tight = 0.0F;
 			wanted = 0.0F;
 			closer = 0.0F;
@@ -327,12 +343,22 @@ public final class TalkScreen extends Screen {
 
 	/** A little light on whoever one talks to, however dark it is. */
 	static int light(float partial) {
-		return Math.round(LIGHT * Mth.lerp(partial, openBefore, open) / 10.0F);
+		return Math.round((LIGHT + 2.0F * tense(partial)) * Mth.lerp(partial, openBefore, open) / 10.0F);
 	}
 
 	/** The picture closes in a little while one talks. */
 	public static float fov(float partial) {
-		return 1.0F - (0.12F * (1.0F - tight) + 0.24F * Mth.lerp(partial, closerBefore, closer)) * in(partial);
+		return 1.0F - (0.12F * (1.0F - tight) + 0.24F * Mth.lerp(partial, closerBefore, closer) + 0.12F * tense(partial)) * in(partial);
+	}
+
+	private static float tense(float partial) {
+		float t = Mth.lerp(partial, tenseBefore, tense);
+		return t * t * (3.0F - 2.0F * t);
+	}
+
+	/** How much lower the view is before somebody who threatens (blocks): one looks up at them. */
+	public static double under(float partial) {
+		return tense == 0.0F && tenseBefore == 0.0F ? 0.0 : UNDER * tense(partial) * in(partial);
 	}
 
 	/** How far the view has drawn back from somebody who stands right before one's eyes (blocks). */
@@ -479,6 +505,13 @@ public final class TalkScreen extends Screen {
 
 		for (int i = 0; i < this.lit.length; i++) {
 			this.lit[i] += ((i == this.selected ? 1.0F : 0.0F) - this.lit[i]) * Math.min(1.0F, passed * 0.45F);
+		}
+
+		int dark = Math.round(116.0F * tense(a)) << 24;
+
+		if (dark != 0) {
+			graphics.fillGradient(0, 0, this.width, this.height / 3, dark, 0);
+			graphics.fillGradient(0, this.height / 2, this.width, this.height, 0, dark);
 		}
 
 		GameInk ink = new GameInk(graphics);

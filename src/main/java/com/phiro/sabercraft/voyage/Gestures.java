@@ -128,6 +128,9 @@ public final class Gestures {
 				# --- Both hands
 				crossed 2.4 acts,on
 				hips 2.4 acts,on
+				halt 2.4 acts
+				loom 2.4 acts,on
+				ease 2.4 acts,on
 				think 2.6 acts,on
 				talk 2.4 acts,on
 				explain 2.4 acts,on

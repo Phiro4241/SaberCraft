@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m4;
 
+import java.util.List;
+
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
@@ -293,6 +295,64 @@ public final class Ways {
 	// --- The gate ------------------------------------------------------------------------------------------------
 
 	/** Bound, without a blade, beside him; nobody thinks anything of it. */
+	/** The sergeant steps into the gateway before anybody is through it, and the one from the road takes his place beside it. */
+	public static void stops(VoyageSession s) {
+		Actor sergeant = s.actor("g.gate.2");
+		Actor man = s.actor("g.court");
+
+		if (sergeant != null) {
+			Fights.post(sergeant, Where.map(377.9, 106.0, 113.1, 90.0F));
+		}
+
+		if (man != null) {
+			Fights.guard(Fights.patrol(man, List.of(Where.map(376.4, 106.0, 116.9, 120.0F))));
+		}
+	}
+
+	/** Rifles at whoever comes with him, until the sergeant has made up his mind. */
+	public static void guns(VoyageSession s) {
+		for (String key : List.of("g.gate.1", "g.court")) {
+			Actor man = s.actor(key);
+
+			if (man != null) {
+				man.brain = null;
+				man.stop();
+				man.lookAt(s.eye(), 360.0F, true);
+				man.act("aim");
+				s.sound("voyage.rifle_ready", man.eye(), 1.0F, 1.0F);
+			}
+		}
+	}
+
+	/** He speaks to them himself: no guard any more for as long as it takes, but somebody who looks at them. */
+	public static void asks(VoyageSession s) {
+		Actor sergeant = s.actor("g.gate.2");
+
+		if (sergeant != null) {
+			sergeant.brain = null;
+			sergeant.stop();
+			sergeant.act("");
+		}
+	}
+
+	/** They may pass: the rifles go down, he steps out of the way. */
+	public static void lets(VoyageSession s) {
+		for (String key : List.of("g.gate.1", "g.court")) {
+			Actor man = s.actor(key);
+
+			if (man != null && man.act.equals("aim")) {
+				man.act("ready");
+			}
+		}
+
+		Actor sergeant = s.actor("g.gate.2");
+
+		if (sergeant != null) {
+			sergeant.brain = null;
+			s.walk(sergeant, Where.map(377.2, 106.0, 110.9, 60.0F), 1.5, null);
+		}
+	}
+
 	public static void bound(VoyageSession s) {
 		s.set("tmp.unarmed");
 		s.set("tmp.bound");

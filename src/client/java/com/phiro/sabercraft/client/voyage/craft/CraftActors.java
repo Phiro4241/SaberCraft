@@ -3,6 +3,7 @@ package com.phiro.sabercraft.client.voyage.craft;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.interior.Still;
 import com.phiro.sabercraft.client.planet.Weather;
 import com.phiro.sabercraft.client.voyage.ActorModels;
 import com.phiro.sabercraft.client.voyage.ActorScene;
@@ -53,7 +54,15 @@ public final class CraftActors {
 			// (state 8: its wings open for a fight.)
 			Fighters.xwing(b, STRIPES[Math.floorMod(number(a), STRIPES.length)], soft(a, 3, (a.state() & 8) != 0 ? 1.0F : 0.0F, 0.9F), 1.0F - legs(a), a.memory[1], detail, a.time, a.memory[0] > 0.02F);
 		});
-		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> Fighters.tie(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time));
+		// tie:0 as it is built, :1 one that rams, :2 what is left of one, :3 its wing.
+		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> {
+			if (number(a) > 1) {
+				Ties.broken(b, number(a) - 2, detail, a.time);
+				return;
+			}
+
+			Ties.fighter(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time);
+		});
 		// petrel:0 the player's, :1 the racer's. State 16: a cloth lies over her, 32: it is being drawn off, 64: her lamp is dark, 128: one sits in her, 256: somebody works on her from below.
 		ActorModels.add("petrel", 416.0F, 8.0F, (b, a, detail) -> {
 			fly(a, 0.7F);
@@ -76,8 +85,8 @@ public final class CraftActors {
 			b.translate(0.0, 0.0, 0.0).scale(2.1F, 2.1F, 2.1F);
 			Stormcraft.blade(b, 1.0F, detail, a.time);
 		});
-		// hulk:0 a cruiser of the blockade, :1 a wreck of one; fence: a post of what hangs round the planet.
-		ActorModels.add("hulk", 1024.0F, 120.0F, (b, a, detail) -> Capital.cruiser(b, 0.0F, number(a) == 1));
+		// hulk:0 a star destroyer of the blockade, :1 the greater part of a dead one, :2 its bow; fence: a post of what hangs round the planet.
+		ActorModels.add("hulk", 1024.0F, 200.0F, (b, a, detail) -> Still.draw(b, a.def.id(), number(a) == 1 ? Destroyer::stern : number(a) == 2 ? Destroyer::bow : Destroyer::whole));
 		ActorModels.add("fence", 1024.0F, 80.0F, (b, a, detail) -> Blockade.post(b, true));
 		// (Its state: how high the wheel hangs over which its rope runs, Craft.wheel. lift:1: the tray on the crane of the customs fort.)
 		ActorModels.add("lift", 160.0F, 16.0F, (b, a, detail) -> {

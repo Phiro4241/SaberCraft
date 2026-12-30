@@ -148,7 +148,7 @@ public final class VoyageHud implements HudElement {
 
 	static void init() {
 		HudElementRegistry.addLast(SaberCraft.id("voyage"), new VoyageHud());
-		VoyageClient.on("hint", tag -> hint = new Passing("hint", tag.getStringOr("key", ""), "", 90));
+		VoyageClient.on("hint", tag -> hint = new Passing("hint", tag.getStringOr("key", ""), "", Math.max(90, needed(tag.getStringOr("key", "")) + 16)));
 		VoyageClient.on("lesson", tag -> {
 			String id = tag.getStringOr("id", "");
 
@@ -157,8 +157,8 @@ public final class VoyageHud implements HudElement {
 				lesson = id.isEmpty() ? null : new Lesson(id, tag.getStringOr("key", ""), tag.getBooleanOr("fight", false));
 			}
 		});
-		VoyageClient.on("toast", tag -> toasts.add(new Passing(tag.getStringOr("kind", ""), tag.getStringOr("key", ""), "", 100)));
-		VoyageClient.on("title", tag -> title = new Passing("title", tag.getStringOr("key", ""), tag.getStringOr("under", ""), 110));
+		VoyageClient.on("toast", tag -> toasts.add(toast(tag.getStringOr("kind", ""), tag.getStringOr("key", ""))));
+		VoyageClient.on("title", tag -> title = large("title", tag.getStringOr("key", ""), tag.getStringOr("under", "")));
 		VoyageClient.on("line", tag -> {
 			Passing line = new Passing(tag.getBooleanOr("radio", false) ? "radio" : "bark", tag.getStringOr("key", ""), tag.getStringOr("who", ""),
 					com.phiro.sabercraft.voyage.Film.reading(tag.getStringOr("key", "")) + 20);
@@ -193,13 +193,59 @@ public final class VoyageHud implements HudElement {
 			String quest = tag.getStringOr("quest", "");
 
 			if (tag.getBooleanOr("done", false)) {
-				toasts.add(new Passing(main ? "main.done" : "side.done", "quest." + quest, "", 130));
-			} else if (main) {
-				title = new Passing("quest", "quest." + quest, "", 120);
-			} else {
-				toasts.add(new Passing("side", "quest." + quest, "", 130));
+				toasts.add(toast(main ? "main.done" : "side.done", "quest." + quest));
+			} else if (!main) {
+				toasts.add(toast("side", "quest." + quest));
+			} else if (!tag.getBooleanOr("read", false)) {
+				// (Without a card before it: the player is on their way somewhere.)
+				title = large("quest", "quest." + quest, "quest." + quest + ".about");
 			}
 		});
+	}
+
+	/** How long that text is to be read, in the language it is shown in (ticks). */
+	private static int needed(String key) {
+		return key.isEmpty() || !Script.has(key) ? 0 : com.phiro.sabercraft.voyage.Reading.ticks(VoyageClient.text(key).getString());
+	}
+
+	/** (Its first word says what kind of news it is.) */
+	private static Passing toast(String kind, String key) {
+		int letters = VoyageClient.text("toast." + kind).getString().length() + VoyageClient.text(key).getString().length();
+		return new Passing(kind, key, "", Math.max(100, com.phiro.sabercraft.voyage.Reading.ticks(letters) + 16));
+	}
+
+	private static Passing large(String kind, String key, String under) {
+		int letters = VoyageClient.text(key).getString().length() + (under.isEmpty() || !Script.has(under) ? 0 : VoyageClient.text(under).getString().length());
+		return new Passing(kind, key, under, Math.max(110, com.phiro.sabercraft.voyage.Reading.ticks(letters) + 32));
+	}
+
+	/** Whether the picture is black by now: a fade, or the end of a film. */
+	public static boolean black() {
+		return blackForTest() > 0.95F || FilmPlayer.afterglow(0.0F) > 0.8F;
+	}
+
+	/** Out of the card of a mission: the picture stays black until the server says what comes, then the world comes back. */
+	public static void afterCard() {
+		if (fadeAge < 0) {
+			fadeIn = 0;
+			fadeStay = 8;
+			fadeOut = 18;
+			fadeWords = "";
+			fadeAge = 0;
+		}
+
+		// (What the card said of the mission before does not have to be said again.)
+		toasts.removeIf(toast -> toast.kind.equals("main.done"));
+	}
+
+	/** Enter: large words that have been read go at once. Returns whether there were any. */
+	public static boolean putAway() {
+		if (title == null || waited > 0 || title.age < 10 || title.age > title.length - 16) {
+			return false;
+		}
+
+		title.age = title.length - 16;
+		return true;
 	}
 
 	/** Whether somebody says something in passing just now. */
@@ -294,7 +340,8 @@ public final class VoyageHud implements HudElement {
 			}
 		}
 
-		if (fadeAge >= 0 && ++fadeAge > fadeIn + fadeStay + fadeOut) {
+		// (While words are read in it the picture stays black.)
+		if (fadeAge >= 0 && !(fadeAge >= fadeIn && com.phiro.sabercraft.client.voyage.ui.SheetScreen.shown() instanceof com.phiro.sabercraft.client.voyage.ui.StoryCard) && ++fadeAge > fadeIn + fadeStay + fadeOut) {
 			fadeAge = -1;
 		}
 
@@ -535,6 +582,11 @@ public final class VoyageHud implements HudElement {
 			y = height / 2.0F + (speeder ? 22.0F : -6.0F);
 		}
 
+		// (Nor in the words that say what is to be done: at their edge then.)
+		float[] free = HudArt.besideGoals(x, y, 12.0F);
+		x = free[0];
+		y = free[1];
+
 		// (Not across large words.)
 		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
 		float strong = across ? Math.max(1.0F - 2.0F * titled(partial), 0.0F) : 1.0F;
@@ -657,8 +709,11 @@ public final class VoyageHud implements HudElement {
 
 	private static void passing(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
 		if (title != null && waited == 0) {
-			String under = title.kind.equals("quest") ? title.key + ".about" : title.under;
-			HudArt.title(ink, VoyageClient.text(title.key).getString(), !under.isEmpty() && Script.has(under) ? VoyageClient.text(under).getString() : "", titled(partial), time);
+			float below = HudArt.title(ink, VoyageClient.text(title.key).getString(), !title.under.isEmpty() && Script.has(title.under) ? VoyageClient.text(title.under).getString() : "", titled(partial), time);
+
+			if (title.length > 150) {
+				ink.middle(VoyageClient.text("card.away").getString(), width / 2.0F, below + 3.0F, Ink.tone(Sheet.DIM, titled(partial) * Mth.clamp((title.age - 30.0F) / 20.0F, 0.0F, 0.9F)), Sheet.SMALL);
+			}
 		}
 
 		// (In a cockpit what is to be done stands at the top, in the middle.)
@@ -807,6 +862,11 @@ public final class VoyageHud implements HudElement {
 
 	/** Black over everything: a fade, and the way back out of a film. */
 	private static void cover(GuiGraphicsExtractor graphics, Font font, int width, int height, float partial) {
+		// (This is drawn over the screens too. A card that is black all over by itself would never be seen.)
+		if (com.phiro.sabercraft.client.voyage.ui.SheetScreen.shown() instanceof com.phiro.sabercraft.client.voyage.ui.StoryCard card && card.covers()) {
+			return;
+		}
+
 		float black = FilmPlayer.afterglow(partial);
 
 		if (curtain >= 0) {
@@ -825,7 +885,9 @@ public final class VoyageHud implements HudElement {
 			graphics.fill(0, 0, width, height, alpha << 24);
 
 			if (!fadeWords.isEmpty() && fadeAge >= 0 && alpha > 8) {
-				graphics.centeredText(font, VoyageClient.text(fadeWords), width / 2, height / 2 - 5, alpha << 24 | 0xD8D4CA);
+				GameInk ink = new GameInk(graphics);
+				com.phiro.sabercraft.client.voyage.ui.StoryCard.line(ink, VoyageClient.text(fadeWords).getString(), black);
+				ink.layer();
 			}
 		}
 	}

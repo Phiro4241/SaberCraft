@@ -44,7 +44,9 @@ public final class Mission4 {
 		Yard.init();
 		Home.init();
 		Hooks.on("m4.bound", s -> Ways.bound(s));
+		Hooks.on("m4.guns", Ways::guns);
 		Hooks.on("m4.gate.open", s -> {
+			Ways.lets(s);
 			s.showNow("fort.gate.open", true);
 			s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.7F);
 		});
@@ -199,6 +201,7 @@ public final class Mission4 {
 				.until(s -> false);
 
 		quest.stage("cliff")
+				.brief("pipe", "climb")
 				.at("fort.cliff")
 				.held()
 				.hour(19.2, true).weather(0.3F)
@@ -225,7 +228,8 @@ public final class Mission4 {
 					Garrison.outside(s);
 					Ways.bound(s);
 					Actor hale = s.cast("hale", Where.of("fort.road").step(-1.2, 0.0, 0.8));
-					s.after(30, () -> s.walk(hale, Where.map(378.4, 106.0, 113.4, -90.0F), 1.5, () -> s.set("tmp.there")));
+					s.after(30, () -> s.walk(hale, Where.map(375.0, 106.0, 113.7, -90.0F), 1.5, () -> s.set("tmp.there")));
+					Ways.stops(s);
 					s.after(60, () -> s.bark("hale", "m4.side.1"));
 					s.after(190, () -> s.bark("hale", "m4.side.2"));
 				})
@@ -234,6 +238,8 @@ public final class Mission4 {
 
 					if (s.has("tmp.there") && !s.has("tmp.asked") && s.near(s.actor("hale").pos(), 5.0)) {
 						s.set("tmp.asked");
+						s.music("music.voyage_omen");
+						Ways.asks(s);
 						s.talk("m4.sergeant", () -> s.after(24, () -> s.go(ID, "meet")), "hale", "g.gate.2");
 					}
 				})
@@ -250,9 +256,9 @@ public final class Mission4 {
 					Garrison.outside(s);
 					Garrison.yard(s);
 					Ways.bound(s);
-					Actor hale = s.cast("hale", Where.map(380.6, 106.0, 113.4, -90.0F));
+					Actor hale = s.stays("hale", Where.map(380.6, 106.0, 113.4, -90.0F), 9.0);
 					Actor stroud = s.cast("stroud", "fort.yard.boss");
-					stroud.act("lookout");
+					stroud.act("ease");
 					s.walk(hale, Where.map(404.2, 106.0, 114.0, -120.0F), 1.6, () -> s.set("tmp.there"));
 					s.after(150, () -> s.walk(stroud, Where.map(406.4, 106.0, 112.4, 90.0F), 1.7, () -> s.set("tmp.came")));
 				})
@@ -275,10 +281,10 @@ public final class Mission4 {
 				.enter(s -> {
 					Garrison.yard(s);
 					Ways.bound(s);
-					s.cast("g.coffee", "storm:7", Where.of("fort.cells")).act("sleep");
-					Actor hale = s.cast("hale", Where.map(404.2, 106.0, 114.0, -90.0F));
+					s.cast("g.coffee", "storm:7", Where.of("fort.cells")).act("ready");
+					Actor hale = s.stays("hale", Where.map(404.2, 106.0, 114.0, -90.0F), 6.0);
 					s.walk(hale, Where.map(420.8, 99.0, 111.6, 90.0F), 1.8, () -> s.set("tmp.there"));
-					Actor stroud = s.cast("stroud", Where.map(406.4, 106.0, 112.4, 90.0F));
+					Actor stroud = s.stays("stroud", Where.map(406.4, 106.0, 112.4, 90.0F), 6.0);
 					s.walk("stroud", "fort.patrol.a.1", 1.2, () -> s.walk(stroud, Where.of("fort.patrol.a.2"), 1.2, null));
 				})
 				.tick(s -> {
