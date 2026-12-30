@@ -119,7 +119,8 @@ public final class Battle {
 	/** Whether the player looks at that place now. */
 	public static boolean watched(VoyageSession s, Vec3 at) {
 		Vec3 to = at.add(0.0, 1.0, 0.0).subtract(s.eye());
-		return to.length() < 60.0 && to.normalize().dot(s.player().getLookAngle()) > 0.5 && Senses.clear(s, s.eye(), at.add(0.0, 1.0, 0.0));
+		return to.length() < 60.0 && to.normalize().dot(s.player().getLookAngle()) > 0.5
+				&& (Senses.clear(s, s.eye(), at.add(0.0, 1.0, 0.0)) || Senses.clear(s, s.eye(), at.add(0.0, 1.75, 0.0)));
 	}
 
 	/** One who suspects nothing, from behind: the use key takes them down. */
