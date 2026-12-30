@@ -17,14 +17,21 @@ import org.jspecify.annotations.Nullable;
  * or a slope, and what it hangs from is not always as high as thought. How far each has to move until it touches is measured from the models
  * themselves by a tool ({@code PlanetPreview --settle}, see {@code PlanetFloats} in the tests) and kept in {@code assets/sabercraft/planet/settle.txt}:
  * {@code type x y z dx dy dz}, the place as the area gives it. What goes from one point to another (a rope, a string of flags) is made fast at both
- * ends: such a line also says how it is turned then and its variant (see {@code CommonProps.span}). A line that fits nothing any more does nothing.
+ * ends: such a line also says how it is turned then and its variant (see {@code CommonProps.span}). {@code type x y z gone}: there is no footing for it. A line that fits nothing any more does nothing.
+ *
+ * <p>{@code apart.txt} beside it moves things by a hair ({@code type x y z dx dy dz}, the place as it is after all that): what lies exactly in the
+ * plane of a wall or of its neighbour flickers. Also measured ({@code PlanetPreview --apart}, see {@code PlanetFlicker}).
  */
 final class Settle {
 	/** How a thing moves; for what goes between two points also its new yaw and variant (else null). */
 	record Move(Vec3 by, @Nullable Float yaw, int variant) {
 	}
 
-	private static final Map<String, Move> MOVES = read();
+	/** (Something strewn about that found no footing where chance had put it: it is not there.) */
+	static final Move GONE = new Move(Vec3.ZERO, null, 0);
+
+	private static final Map<String, Move> MOVES = Boolean.getBoolean("sabercraft.unsettled") ? Map.of() : read("settle");
+	private static final Map<String, Move> HAIRS = Boolean.getBoolean("sabercraft.unsettled") || Boolean.getBoolean("sabercraft.unparted") ? Map.of() : read("apart");
 
 	private Settle() {
 	}
@@ -33,19 +40,21 @@ final class Settle {
 		return MOVES.isEmpty() ? null : MOVES.get(key(type, x, y, z));
 	}
 
+	/** By how little a thing is moved so that it does not flicker (null: not at all). */
+	static @Nullable Vec3 hair(String type, double x, double y, double z) {
+		Move move = HAIRS.isEmpty() ? null : HAIRS.get(key(type, x, y, z));
+		return move == null ? null : move.by();
+	}
+
 	private static String key(String type, double x, double y, double z) {
 		return type + " " + Math.round(x * 100.0) + " " + Math.round(y * 100.0) + " " + Math.round(z * 100.0);
 	}
 
-	private static Map<String, Move> read() {
+	/** (Off while the tool measures anew: see above.) */
+	private static Map<String, Move> read(String name) {
 		Map<String, Move> moves = new HashMap<>();
 
-		// (Off while the tool measures anew.)
-		if (Boolean.getBoolean("sabercraft.unsettled")) {
-			return moves;
-		}
-
-		try (InputStream in = Settle.class.getResourceAsStream("/assets/sabercraft/planet/settle.txt")) {
+		try (InputStream in = Settle.class.getResourceAsStream("/assets/sabercraft/planet/" + name + ".txt")) {
 			if (in == null) {
 				return moves;
 			}
@@ -55,7 +64,9 @@ final class Settle {
 			for (String line = reader.readLine(); line != null; line = reader.readLine()) {
 				String[] words = line.strip().split(" ");
 
-				if (words.length == 7 || words.length == 9) {
+				if (words.length == 5) {
+					moves.put(key(words[0], Double.parseDouble(words[1]), Double.parseDouble(words[2]), Double.parseDouble(words[3])), GONE);
+				} else if (words.length == 7 || words.length == 9) {
 					Vec3 by = new Vec3(Double.parseDouble(words[4]), Double.parseDouble(words[5]), Double.parseDouble(words[6]));
 					boolean turned = words.length == 9;
 					moves.put(key(words[0], Double.parseDouble(words[1]), Double.parseDouble(words[2]), Double.parseDouble(words[3])),

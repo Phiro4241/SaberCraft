@@ -1,0 +1,7 @@
+# the table aboard by itself: out of the bunk, to the table, and down on the bench with the use key
+enter m6.supper
+wait 90; shot iso_1
+round? m6.sit
+walk 11.5 7 25.4 8; wait 5; shot iso_1b
+meet m6.sit 60; wait 6; shot iso_2
+heard 10; through 2

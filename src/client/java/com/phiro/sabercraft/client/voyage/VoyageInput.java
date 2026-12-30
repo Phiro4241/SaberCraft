@@ -96,8 +96,11 @@ public final class VoyageInput {
 
 	private static @Nullable Target find(Minecraft client, float partial) {
 		ActorScene.place(partial);
-		Vec3 eye = client.player.getEyePosition(partial);
-		Vec3 view = client.player.getViewVector(partial);
+		return find(client, client.player.getEyePosition(partial), client.player.getViewVector(partial));
+	}
+
+	/** What somebody with their eyes there would talk to or use, looking that way. */
+	public static @Nullable Target find(Minecraft client, Vec3 eye, Vec3 view) {
 		Vec3 to = eye.add(view.scale(8.0));
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 		Target best = null;

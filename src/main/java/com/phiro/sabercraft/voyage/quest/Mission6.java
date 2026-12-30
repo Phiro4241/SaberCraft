@@ -369,7 +369,7 @@ public final class Mission6 {
 		box.attentive = false;
 		box.talks = false;
 		s.cast("dax", Where.map(314.6, 79.96, 229.0, 70.0F)).pose(Actor.Pose.SIT).act("tinker");
-		s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
+		Sleepers.sleeps(s, "elin", "falcon:bunk.north");
 		Supper.late(s);
 		s.spot("m6.plate", Supper.seat().plus(0.0, 0.5, -1.2)).text("m6.look").radius(0.7F).then(x -> {
 			x.unspot("m6.plate");

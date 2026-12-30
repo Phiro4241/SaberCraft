@@ -169,6 +169,17 @@ public final class PlanetPreview {
 					view(eye, Math.toDegrees(Math.atan2(-to.x, to.z)), -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), 70.0, args[++i]);
 					done(args[i], start);
 				}
+				case "--aboard" -> {
+					// (In the space of the ship's plot, see Aboard: people with --stand.)
+					double[] c = Arrays.stream(args[++i].split(",")).mapToDouble(Double::parseDouble).toArray();
+					aboard(new Vec3(c[0], c[1], c[2]), c[3], c[4], c.length > 5 ? c[5] : 75.0, args[++i]);
+					done(args[i], start);
+				}
+				case "--sits" -> {
+					for (String look : args[++i].split(",")) {
+						ActorSheet.sits(look);
+					}
+				}
 				case "--at" -> {
 					String[] parts = args[++i].split(",");
 					OsmaraMap.Mark mark = OsmaraMap.get().mark(parts[0]);
@@ -272,6 +283,20 @@ public final class PlanetPreview {
 					code = PlanetFloats.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
 				}
+				case "--way" -> {
+					code = TreadCheck.way(args[i + 1], args[i + 2], args[i + 3]);
+					i += 3;
+				}
+				case "--hollow" -> code = TreadCheck.hollow(args[++i]);
+				case "--treads" -> {
+					code = TreadCheck.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
+				case "--apart" -> code = PlanetFlicker.apart(args[++i]);
+				case "--flicker" -> {
+					code = PlanetFlicker.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
+					i = args.length;
+				}
 				case "--after" -> code |= PlanetFloats.after(args[++i], i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "");
 				case "--seats" -> {
 					code = SeatCheck.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
@@ -313,6 +338,20 @@ public final class PlanetPreview {
 					} else {
 						com.phiro.sabercraft.client.voyage.craft.Hulls.write(java.nio.file.Path.of(args[i]));
 					}
+				}
+				case "--props" -> {
+					// (Every thing with its place, to compare before and after a change.)
+					OsmaraMap map = OsmaraMap.get();
+					map.buildAll();
+					Files.write(Path.of(args[++i]), map.allProps().stream().flatMap(List::stream)
+							.map(p -> String.format(java.util.Locale.ROOT, "%s v%d %s %.2f %.2f yaw %.0f y %.3f", p.type().id, p.variant(), p.overlay(), p.x(), p.z(), p.yaw(), p.y())).sorted().toList());
+				}
+				case "--hullwalk" -> {
+					// (A craft's name or "all", then from how many cells on a place is told.)
+					String craft = args[++i];
+					java.util.List<String> told = com.phiro.sabercraft.client.voyage.craft.Hulls.walk(craft.equals("all") ? "" : craft, Double.parseDouble(args[++i]));
+					told.forEach(System.out::println);
+					code |= told.isEmpty() ? 0 : 1;
 				}
 				case "--plan" -> {
 					int[] at = Arrays.stream(args[++i].split(",")).mapToInt(Integer::parseInt).toArray();
@@ -548,6 +587,28 @@ public final class PlanetPreview {
 				done(file, start);
 			}
 		}
+	}
+
+	private static final List<BlockQuads.Quad> ROOMS = new ArrayList<>();
+
+	/** The Falcon's rooms with the people in them ({@code --stand}). */
+	private static void aboard(Vec3 eye, double yaw, double pitch, double fov, String out) throws Exception {
+		if (ROOMS.isEmpty()) {
+			com.phiro.sabercraft.client.interior.AboardPeek.rooms(new MeshBuilder(sink(ROOMS, 0.0, 0.0, 0.0, 0.0F)), 3.0F);
+		}
+
+		Raster raster = new Raster(width, height, eye, yaw, pitch, fov, new Sky(13.0, -1.0, false));
+
+		for (BlockQuads.Quad quad : ROOMS) {
+			float shade = quad.bright ? 1.0F : shade(quad) * 0.85F;
+			raster.quad(quad.xyz, quad.uv, quad.texture, quad.tint, new float[] {shade, shade, shade, shade}, quad.bright, !quad.shade);
+		}
+
+		for (String stand : STANDS) {
+			ActorSheet.stand(stand, raster, atlas, eye, at -> 0.95);
+		}
+
+		save(raster.finish(), width, height, out);
 	}
 
 	private static void view(Vec3 eye, double yaw, double pitch, double fov, String out) throws Exception {

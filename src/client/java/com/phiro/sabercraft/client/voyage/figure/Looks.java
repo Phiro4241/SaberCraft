@@ -596,13 +596,27 @@ final class Looks {
 		return w.done();
 	}
 
-	/** His helmet; {@code slit}: how red it still glows. */
+	/** His helmet on his head; {@code slit}: how red it still glows. */
 	private static void helmet(Tailor t, Build b, int slit) {
+		t.on(Rig.HEAD);
+		mask(t, b, slit);
+	}
+
+	/** The body the one in black has: his helmet is made to its measure, wherever it is. */
+	static Build shadow() {
+		return new Build().size(1.05F).broad(1.05F);
+	}
+
+	/**
+	 * The helmet itself, on the bone the tailor is at, its lower rim at 0: the very same on his head, in his hands ({@code helm} in {@link Things})
+	 * and where he has left it.
+	 */
+	static void mask(Tailor t, Build b, int slit) {
 		float g = 0.014F;
 		float hw = b.headW + g;
 		float d = b.headD + g;
 		float h = b.headH + g;
-		t.all().on(Rig.HEAD).white().tile(Folk2Tiles.SHADOW_MASK).box(-hw, -0.014F, -d, hw, h, d, Tailor.FRONT);
+		t.all().white().tile(Folk2Tiles.SHADOW_MASK).box(-hw, -0.014F, -d, hw, h, d, Tailor.FRONT);
 		t.tile(Folk2Tiles.SHADOW_PLATE).box(-hw, -0.014F, -d, hw, h, d, Tailor.ALL & ~Tailor.FRONT);
 		// The jaw comes forward; the brow lies over the slit.
 		t.near().part(Folk2Tiles.SHADOW_MASK, 0.4F, 0.56F, 0.6F, 0.95F).block(-0.05F, -0.03F, d - 0.004F, 0.05F, h * 0.4F, d + 0.035F, 0.012F, 0.016F, 0.0F, 0.006F, Tailor.ALL & ~Tailor.BACK);
@@ -618,7 +632,7 @@ final class Looks {
 	private static FigureModel jorin(String v) {
 		boolean bare = v.equals("bare");
 		boolean broken = v.equals("broken");
-		Build b = new Build().size(1.05F).broad(1.05F);
+		Build b = shadow();
 
 		if (v.equals("helmet")) {
 			b.life = 0.0F;

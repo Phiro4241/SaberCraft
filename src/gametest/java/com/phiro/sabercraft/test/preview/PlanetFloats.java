@@ -70,7 +70,18 @@ public final class PlanetFloats {
 			new Allowed("^FLOATS quay_lamp_head_lit .*piece 2/2", null, "the fire in the lamp"),
 			new Allowed("^ENDS +span_wire ", new double[] {558, 764, 561, 768}, "a fishing line ends in the water"),
 			new Allowed("^BLOCKS alone ", new double[] {572, 597, 575, 600}, "bone inside the great skull, which is a thing"),
-			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS)", new double[] {340, 530, 470, 610}, "the wreck: it lies aslant and its things hold on to one another; each one looked at in pictures"));
+			new Allowed("^(FLOATS|ENDS|HOVERS|JUTS|BLOCKS|STANDS|EDGE)", new double[] {340, 530, 470, 610}, "the wreck: it lies aslant and its things hold on to one another; each one looked at in pictures"),
+			new Allowed("^STANDS +anchor ", new double[] {243, 242, 245, 245}, "it stands on a socket of its own"),
+			new Allowed("^STANDS +boat_row ", new double[] {565, 758, 568, 761}, "it hangs on its ropes"),
+			new Allowed("^STANDS +container ", new double[] {304, 241, 307, 244}, "it hangs on the crane"),
+			new Allowed("^STANDS +holo_sign ", new double[] {294, 272, 297, 275}, "it hangs on the wall"),
+			new Allowed("^STANDS +hull_segment ", new double[] {321, 203, 324, 206}, "it hangs in chains"),
+			new Allowed("^STANDS +salt_wagon ", new double[] {375, 435, 379, 438}, "it stands on its rails"),
+			new Allowed("^STANDS +tamarisk ", new double[] {221, 267, 224, 270}, "it grows out of a planter"),
+			new Allowed("^STANDS +scrap_big ", new double[] {73, 645, 76, 648}, "it leans on a slope"),
+			new Allowed("^STANDS +(candles|lantern) ", new double[] {161, 103, 394, 143}, "it stands on something small"),
+			new Allowed("^STANDS +(crate_stack|sacks) ", new double[] {288, 237, 301, 241}, "a barricade: one thing on the other"),
+			new Allowed("^STANDS +oq_thing ", new double[] {299, 354, 306, 363}, "blankets and pillows on the beds"));
 
 	/** (What sticks to a wall, hangs, or lies only on its ends or its feet by its nature: how far it is to the ground says nothing of it.) */
 	private static final java.util.regex.Pattern FREE = java.util.regex.Pattern.compile(
@@ -198,6 +209,100 @@ public final class PlanetFloats {
 			return least > 90 ? 0 : least;
 		}
 
+		/**
+		 * Whether a thing really stands: its foot (not some corner of it) rests on something that can carry it, and its middle is over what it rests on.
+		 * A railing, a fence, a rod or a chain carries nothing that is wider than a post; what only touches something beside it does not stand. Null: it stands.
+		 */
+		@org.jspecify.annotations.Nullable String stance(OsmaraMap.Prop prop) {
+			List<Placed> own = this.byProp.get(prop);
+			if (SWIMS.matcher(prop.type().id).matches() && own.stream().anyMatch(p -> wet(this.map, prop.overlay(), p.points))) {
+				return null;
+			}
+
+			double foot = own.stream().mapToDouble(p -> p.box[1]).min().orElse(0);
+			double cos = Math.cos(Math.toRadians(prop.yaw()));
+			double sin = Math.sin(Math.toRadians(prop.yaw()));
+			// (As it is turned: from, to of the foot, then of what carries it.)
+			double[] all = {1e9, 1e9, -1e9, -1e9};
+			double[] on = {1e9, 1e9, -1e9, -1e9};
+			List<double[]> rests = new ArrayList<>();
+			int count = 0;
+			double least = 99;
+			double mx = 0.0;
+			double mz = 0.0;
+			double weight = 0.0;
+			boolean leans = false;
+			List<double[]> feet = new ArrayList<>();
+
+			for (Placed p : own) {
+				leans |= p.contact != 0 && p.box[4] > foot + 0.35 && (p.contact & (SIDE | ABOVE | INSIDE)) != 0;
+
+				for (int q = 0; q < p.quads.length; q += 12) {
+					double w = length(p.quads, q / 3, q / 3 + 1) * length(p.quads, q / 3 + 1, q / 3 + 2) + 1.0E-6;
+					mx += w * (p.quads[q] + p.quads[q + 3] + p.quads[q + 6] + p.quads[q + 9]) / 4.0;
+					mz += w * (p.quads[q + 2] + p.quads[q + 5] + p.quads[q + 8] + p.quads[q + 11]) / 4.0;
+					weight += w;
+				}
+
+				for (int i = 0; p.box[1] < foot + 0.03 && i < p.points.length; i += 3) {
+					if (p.points[i + 1] < foot + 0.03) {
+						double x = p.points[i];
+						double z = p.points[i + 2];
+						double u = (x - prop.x()) * cos + (z - prop.z()) * sin;
+						double v = -(x - prop.x()) * sin + (z - prop.z()) * cos;
+						all[0] = Math.min(all[0], u);
+						all[1] = Math.min(all[1], v);
+						all[2] = Math.max(all[2], u);
+						all[3] = Math.max(all[3], v);
+						feet.add(new double[] {x, p.points[i + 1], z, u, v});
+					}
+				}
+			}
+
+			boolean wide = Math.max(all[2] - all[0], all[3] - all[1]) > 0.42;
+
+			for (double[] f : feet) {
+				double under = below(this.map, this.grid, prop, own, f[0], f[1], f[2], wide);
+				count++;
+				least = Math.min(least, under);
+
+				if (under < 0.07) {
+					rests.add(new double[] {f[0], f[2]});
+					on[0] = Math.min(on[0], f[3]);
+					on[1] = Math.min(on[1], f[4]);
+					on[2] = Math.max(on[2], f[3]);
+					on[3] = Math.max(on[3], f[4]);
+				}
+			}
+
+			if (count == 0) {
+				return null;
+			}
+
+			if (rests.isEmpty()) {
+				return String.format(Locale.ROOT, "foot at %.3f, %s", foot, least > 90 ? "nothing under it" : String.format(Locale.ROOT, "%.2f over what is below", least));
+			}
+
+			double[] middle = {mx / weight, mz / weight};
+			double off = outside(rests, middle);
+			double size = Math.max(all[2] - all[0], all[3] - all[1]);
+
+			// (With all of its foot on the ground a thing may well lean over: a mast with a flag, flowers against a stone.)
+			if (off > 0.05 + size * 0.05 && !leans && rests.size() < count * 0.75) {
+				return String.format(Locale.ROOT, "foot at %.3f, its middle is %.2f beside what it rests on (%d %% of its foot)", foot, off, rests.size() * 100 / count);
+			}
+
+			for (int k = 0; k < 2; k++) {
+				double has = all[k + 2] - all[k];
+
+				if (has > 0.3 && on[k + 2] - on[k] < has * 0.4 && !leans) {
+					return String.format(Locale.ROOT, "foot at %.3f, rests on a strip of %.2f only (its foot is %.2f there)", foot, on[k + 2] - on[k], has);
+				}
+			}
+
+			return null;
+		}
+
 		/** What part of the foot of a thing would rest on something if it stood a little beside. */
 		private double rests(OsmaraMap.Prop prop, List<Placed> own, double foot, double dx, double dz) {
 			int count = 0;
@@ -263,6 +368,43 @@ public final class PlanetFloats {
 			}
 
 			return null;
+		}
+
+		/** Where a thing that does not stand goes: down to what is below, or beside, as little as it takes. An empty array: no such place is near. */
+		double[] steady(OsmaraMap.Prop prop) {
+			List<Placed> own = this.byProp.get(prop);
+			double foot = own.stream().mapToDouble(p -> p.box[1]).min().orElse(0);
+			double now = this.rests(prop, own, foot, 0.0, 0.0);
+
+			if (now == 0.0) {
+				double down = this.free(prop, own, 0, -1, 0, 2.3);
+
+				if (down > 0.02 && down < 2.3) {
+					return new double[] {0.0, -down, 0.0};
+				}
+			}
+
+			for (double by = 0.06; by < 1.0; by += 0.06) {
+				double[] best = null;
+				double most = Math.max(now + 0.1, by < 0.5 ? 0.92 : 0.8);
+
+				for (int i = 0; i < 16; i++) {
+					double dx = Math.cos(Math.PI * i / 8) * by;
+					double dz = Math.sin(Math.PI * i / 8) * by;
+					double rests = this.rests(prop, own, foot, dx, dz);
+
+					if (rests > most && this.room(prop, own, foot + 0.03, dx, dz)) {
+						most = rests;
+						best = new double[] {dx, 0.0, dz};
+					}
+				}
+
+				if (best != null) {
+					return best;
+				}
+			}
+
+			return new double[0];
 		}
 
 		/** Whether a thing touches nothing beside it there (over {@code from}) that it does not touch now. */
@@ -512,6 +654,34 @@ public final class PlanetFloats {
 		}
 	}
 
+	/** (They carry nothing wide.) */
+	private static final java.util.regex.Pattern RODS = java.util.regex.Pattern.compile("(railing.*|mist_rail.*|dusk_rail.*|span_.*|guide_rope.*|.*chain.*|rope.*|.*_rope|line_post|ladder.*|rungs.*|cable.*|tuft.*|fence.*)");
+
+	/** (Built in: they hold in walls, beams and rock, or hang in ropes that are part of them.) */
+	private static final java.util.regex.Pattern BUILT = java.util.regex.Pattern.compile(
+			"(wreck_(panel|skin|frame|bay|seats|glow|cables|mark|bench|sheet|lamp|rail|hooks|core|bridge|engine)|ribs_(rib|vertebra)|whale_.*|dusk_.*|stalactite|cove_(hang|flow|rags.*|basket)|names_.*|w_(kelp|saltfall|target)|kelp_crown"
+					+ "|mist_(davit|brace|net.*|bridge|gutter.*|lamp.*|bowsprit|yard|school|lift|stake|boat|kids_boat|fish_row)|ship_frame|truss_.*|door_cords|flag_pole|fort_(duct|tray|cot)|oq_boom.*|gauge_(horn|boat|life)|awning_.*|boat_on_ropes|well_(gear|pulley)|holo_anchor|flats_drip"
+					+ "|dish|lamp_crook|slate_board|bottle_shelf|oq_gate)");
+
+	/** (Strewn about by the thousand: where one of them finds no footing there is none.) */
+	private static final java.util.regex.Pattern SCATTERED = java.util.regex.Pattern.compile("(w_(drift|meadow|violet)|shells|ribs_bone|bones|rock_.*|flats_slabs|skull|tuft.*|scrap_heap|crab_moult)");
+
+	/** Whether nothing is asked of how a thing stands: it hangs, sticks to a wall, is built in or lies as it likes. */
+	private static boolean carried(Scene scene, OsmaraMap.Prop prop) {
+		return scene.byProp.get(prop).isEmpty() || !stands(prop) || FREE.matcher(prop.type().id).matches() || BUILT.matcher(prop.type().id).matches();
+	}
+
+	/** What does not stand where it should (see {@link Scene#stance}): kind and place. */
+	private static void stances(Scene scene, List<OsmaraMap.Prop> props, Map<String, List<String>> told) {
+		List<String> words = props.parallelStream().map(prop -> carried(scene, prop) ? "" : java.util.Objects.requireNonNullElse(scene.stance(prop), "")).toList();
+
+		for (int i = 0; i < props.size(); i++) {
+			if (!words.get(i).isEmpty()) {
+				tell(told, "STANDS " + props.get(i).type().id, props.get(i), words.get(i) + scene.look(props.get(i)));
+			}
+		}
+	}
+
 	/** What hangs in the air on the whole planet (without what may): empty if all is well. For the tests. */
 	public static List<String> faults() {
 		List<String> faults = measure(new String[0], false).entrySet().stream().filter(e -> !e.getKey().startsWith("(") && !e.getKey().startsWith("BLOCKS by things"))
@@ -532,7 +702,7 @@ public final class PlanetFloats {
 			}
 		}
 
-		for (String kind : List.of("LOST", "FLOATS", "ENDS", "HOVERS", "JUTS", "EDGE", "BLOCKS alone", "BLOCKS by things", "(right)")) {
+		for (String kind : List.of("LOST", "STANDS", "FLOATS", "ENDS", "HOVERS", "JUTS", "EDGE", "BLOCKS alone", "BLOCKS by things", "(right)")) {
 			System.out.println(kind + ": " + told.entrySet().stream().filter(e -> e.getKey().startsWith(kind)).mapToInt(e -> e.getValue().size()).sum() + " in "
 					+ told.keySet().stream().filter(k -> k.startsWith(kind)).count() + " kinds");
 		}
@@ -748,6 +918,7 @@ public final class PlanetFloats {
 			}
 		}
 
+		stances(scene, props, told);
 		time("how things stand", start);
 		start = System.nanoTime();
 		blocks(map, List.of(), (int) x0, (int) z0, (int) x1, (int) z1, grid, told);
@@ -939,8 +1110,12 @@ public final class PlanetFloats {
 		OsmaraMap.Prop[] now = first.toArray(OsmaraMap.Prop[]::new);
 		Map<OsmaraMap.Prop, String> why = new java.util.IdentityHashMap<>();
 
-		for (int round = 0; round < 6; round++) {
+		java.util.Set<Integer> gone = new java.util.HashSet<>();
+		Map<OsmaraMap.Prop, String> left5 = new java.util.IdentityHashMap<>();
+
+		for (int round = 0; round < 7; round++) {
 			OsmaraMap.Prop[] then = now.clone();
+			left5.clear();
 			Scene scene = new Scene(map, List.of(then));
 			Map<OsmaraMap.Prop, Integer> index = new java.util.IdentityHashMap<>();
 
@@ -953,11 +1128,27 @@ public final class PlanetFloats {
 			// (When all have come down, what stands over an edge is moved in, one after the other.)
 			Map<OsmaraMap.Prop, double[]> ledges = new java.util.IdentityHashMap<>();
 
+			if (round > 1) {
+				List<double[]> found = java.util.Arrays.stream(then).parallel().map(p -> carried(scene, p) ? null : scene.stance(p) == null ? null : scene.steady(p)).toList();
+
+				for (int i = 0; i < then.length; i++) {
+					if (found.get(i) != null && found.get(i).length == 3) {
+						ledges.put(then[i], found.get(i));
+					} else if (found.get(i) != null && round > 4) {
+						if (SCATTERED.matcher(then[i].type().id).matches()) {
+							gone.add(i);
+						} else {
+							left5.put(then[i], scene.stance(then[i]) + scene.look(then[i]));
+						}
+					}
+				}
+			}
+
 			if (round == 2 || round == 3) {
 				List<double[]> found = java.util.Arrays.stream(then).parallel().map(p -> LINES.matcher(p.type().id).matches() ? null : scene.ledge(p)).toList();
 
 				for (int i = 0; i < then.length; i++) {
-					if (found.get(i) != null) {
+					if (found.get(i) != null && !ledges.containsKey(then[i])) {
 						ledges.put(then[i], found.get(i));
 					}
 				}
@@ -988,9 +1179,9 @@ public final class PlanetFloats {
 						now[i] = by(prop, 0.0, -gap, 0.0);
 						moved++;
 					} else if (ledges.get(prop) instanceof double[] in) {
-						now[i] = by(prop, in[0], 0.0, in[2]);
+						now[i] = by(prop, in[0], in[1], in[2]);
 						moved++;
-						System.out.printf(Locale.ROOT, "  in %s %.2f %.2f %.2f by %.2f %.2f%n", prop.type().id, prop.x(), prop.y(), prop.z(), in[0], in[2]);
+						System.out.printf(Locale.ROOT, "  in %s %.2f %.2f %.2f by %.2f %.2f %.2f%n", prop.type().id, prop.x(), prop.y(), prop.z(), in[0], in[1], in[2]);
 					}
 
 					continue;
@@ -1037,18 +1228,21 @@ public final class PlanetFloats {
 				}
 			}
 
-			if (moved == 0) {
+			if (moved == 0 && round > 4) {
 				break;
 			}
 		}
 
+		why.putAll(left5);
 		List<String> lines = new ArrayList<>();
 
 		for (int i = 0; i < now.length; i++) {
 			OsmaraMap.Prop a = first.get(i);
 			OsmaraMap.Prop b = now[i];
 
-			if (a != b) {
+			if (gone.contains(i)) {
+				lines.add(String.format(Locale.ROOT, "%s %.2f %.2f %.2f gone", a.type().id, a.x(), a.y(), a.z()));
+			} else if (a != b) {
 				String turned = a.variant() == b.variant() && a.yaw() == b.yaw() ? "" : String.format(Locale.ROOT, " %.2f %d", b.yaw(), b.variant());
 				lines.add(String.format(Locale.ROOT, "%s %.2f %.2f %.2f %.3f %.3f %.3f%s", a.type().id, a.x(), a.y(), a.z(), b.x() - a.x(), b.y() - a.y(), b.z() - a.z(), turned));
 			}
@@ -1070,6 +1264,26 @@ public final class PlanetFloats {
 	private static boolean stands(OsmaraMap.Prop prop) {
 		String id = prop.type().id;
 		return !HANGS.matcher(id).matches() && !SPANS.matcher(id).matches() && !EDGES.matcher(id).matches() && !sticks(prop);
+	}
+
+	/** How far a point is outside of what a rope round these points would enclose. */
+	private static double outside(List<double[]> points, double[] at) {
+		double worst = 0.0;
+
+		// (From every side: how far the point sticks out over all of them.)
+		for (int i = 0; i < 36; i++) {
+			double dx = Math.cos(Math.PI * i / 18);
+			double dz = Math.sin(Math.PI * i / 18);
+			double most = -1e9;
+
+			for (double[] p : points) {
+				most = Math.max(most, p[0] * dx + p[1] * dz);
+			}
+
+			worst = Math.max(worst, at[0] * dx + at[1] * dz - most);
+		}
+
+		return worst;
 	}
 
 	private static double size(List<Placed> own) {
@@ -1495,7 +1709,7 @@ public final class PlanetFloats {
 
 	// --- On the map --------------------------------------------------------------------------------------------------
 
-	private static List<Placed> place(OsmaraMap map, OsmaraMap.Prop prop) {
+	static List<Placed> place(OsmaraMap map, OsmaraMap.Prop prop) {
 		List<Placed> out = new ArrayList<>();
 		List<Piece> pieces = pieces(prop);
 		double cos = Math.cos(Math.toRadians(prop.yaw()));
@@ -1719,12 +1933,21 @@ public final class PlanetFloats {
 
 	/** How far it is down from a point to the next thing one sees (0: it is in it; 99: nothing for a long way). */
 	private static double below(OsmaraMap map, Map<Long, List<Placed>> grid, OsmaraMap.Prop prop, List<Placed> own, double x, double y, double z) {
+		return below(map, grid, prop, own, x, y, z, false);
+	}
+
+	/** {@code wide}: only what can carry something wide (no railing, no rod, no rope). */
+	private static double below(OsmaraMap map, Map<Long, List<Placed>> grid, OsmaraMap.Prop prop, List<Placed> own, double x, double y, double z, boolean wide) {
 		double best = 99;
 		int bx = (int) Math.floor(x);
 		int bz = (int) Math.floor(z);
 
 		for (int by = (int) Math.floor(y + 0.01); by > y - 9 && best > 90; by--) {
 			for (AABB box : shape(map, prop.overlay(), bx, by, bz)) {
+				if (wide && Math.min(box.maxX - box.minX, box.maxZ - box.minZ) < 0.3) {
+					continue;
+				}
+
 				if (x - bx >= box.minX - 0.01 && x - bx <= box.maxX + 0.01 && z - bz >= box.minZ - 0.01 && z - bz <= box.maxZ + 0.01 && by + box.minY <= y + 0.01) {
 					best = Math.min(best, Math.max(0.0, y - by - box.maxY));
 				}
@@ -1733,7 +1956,7 @@ public final class PlanetFloats {
 
 		for (int cy = cell(y); cy >= cell(y - Math.min(best, 3.0)); cy--) {
 			for (Placed other : grid.getOrDefault(BlockPos.asLong(cell(x), cy, cell(z)), List.of())) {
-				if (own.contains(other) || !together(prop, other.prop) || x < other.box[0] - 0.02 || x > other.box[3] + 0.02 || z < other.box[2] - 0.02 || z > other.box[5] + 0.02) {
+				if (own.contains(other) || wide && RODS.matcher(other.prop.type().id).matches() || !together(prop, other.prop) || x < other.box[0] - 0.02 || x > other.box[3] + 0.02 || z < other.box[2] - 0.02 || z > other.box[5] + 0.02) {
 					continue;
 				}
 

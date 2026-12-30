@@ -40,6 +40,7 @@ public final class TalkScreen extends Screen {
 	private String voice = "HERE";
 	private int line = -1;
 	private int actor;
+	private int about;
 	private int partner;
 	private List<Answer> answers = List.of();
 	private String words = "";
@@ -72,6 +73,9 @@ public final class TalkScreen extends Screen {
 	/** How much too near they still are then (0 to 1): the picture does not close in on them as well. */
 	private static float tight;
 	private static int lines;
+	/** The line that waits for the player (null: none), and for how long nothing has been seen of it. */
+	private static @Nullable CompoundTag waits;
+	private static int unseen;
 
 	private TalkScreen() {
 		super(Component.empty());
@@ -84,6 +88,8 @@ public final class TalkScreen extends Screen {
 
 	private static void line(CompoundTag tag) {
 		Minecraft client = Minecraft.getInstance();
+		waits = tag;
+		unseen = 0;
 		TalkScreen screen = client.gui.screen() instanceof TalkScreen talk ? talk : new TalkScreen();
 		screen.read(tag);
 		lines++;
@@ -94,6 +100,7 @@ public final class TalkScreen extends Screen {
 	}
 
 	static void close() {
+		waits = null;
 		Speech.ends();
 		Minecraft client = Minecraft.getInstance();
 
@@ -109,6 +116,7 @@ public final class TalkScreen extends Screen {
 		this.voice = tag.getStringOr("voice", "HERE");
 		this.line = tag.getIntOr("line", 0);
 		this.actor = tag.getIntOr("actor", 0);
+		this.about = tag.getIntOr("about", 0);
 		this.partner = tag.getIntOr("partner", 0);
 		List<Answer> list = new ArrayList<>();
 		ListTag all = tag.getListOrEmpty("answers");
@@ -215,7 +223,7 @@ public final class TalkScreen extends Screen {
 		}
 	}
 
-	/** Each frame while it is open: the view turns gently to who speaks. */
+	/** Each frame while it is open: the view turns gently to who speaks, or to whom the line tells about. */
 	private void view() {
 		Minecraft client = Minecraft.getInstance();
 		long now = net.minecraft.util.Util.getMillis();
@@ -226,7 +234,7 @@ public final class TalkScreen extends Screen {
 			return;
 		}
 
-		ActorView to = ActorScene.actor(this.actor != 0 ? this.actor : this.partner);
+		ActorView to = ActorScene.actor(this.actor != 0 ? this.actor : this.about != 0 ? this.about : this.partner);
 
 		if (to == null) {
 			return;
@@ -291,6 +299,13 @@ public final class TalkScreen extends Screen {
 	}
 
 	static void tickAll(Minecraft client) {
+		// (Another screen came in between, as when one is taken elsewhere: the conversation goes on all the same.)
+		unseen = waits != null && client.gui.screen() == null && !FilmPlayer.running() ? unseen + 1 : 0;
+
+		if (unseen > 8 && waits != null) {
+			line(waits);
+		}
+
 		closerBefore = closer;
 		closer += (wanted - closer) * 0.14F;
 		backBefore = back;

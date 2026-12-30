@@ -106,6 +106,9 @@ final class SmallThings {
 		to.add("goggles", fore, 0, t -> t.mid().tint(0x7A5230).tile(PeopleTiles.LEATHER).box(-0.07, -0.03, 0.02, 0.09, 0.03, 0.05).near().tint(0x9AD0D8).tile(PeopleTiles.LENS).box(-0.06, -0.022, 0.05, 0.002, 0.022, 0.056).box(
 				0.018, -0.022, 0.05, 0.08, 0.022, 0.056).tint(0x3A2A20).plain().bar(-0.07, 0.0, 0.03, -0.05, -0.1, 0.0, 0.006).bar(0.09, 0.0, 0.03, 0.06, -0.1, 0.0, 0.006));
 		to.add("helmet", Things.Hold.LOAD, 2, helmet(0xD8D4C8, 0xC8602E));
+		// A boot, held by its shaft.
+		to.add("boot", fore, 0, t -> t.mid().tint(0x2C221A).tile(PeopleTiles.BOOT_SMOOTH).box(-0.055, -0.2, -0.035, 0.075, 0.09, 0.095).box(-0.052, -0.29, -0.04, 0.072, -0.2, 0.19).near().tint(0x14100C).plain().box(-0.058, -0.305, -0.045,
+				0.078, -0.285, 0.196).box(-0.043, 0.0905, -0.023, 0.063, 0.092, 0.083));
 		to.add("binders", down, 0, t -> t.mid().tint(0x5A6066).tile(PeopleTiles.METAL).box(-0.07, -0.035, 0.02, 0.0, 0.035, 0.06).box(0.03, -0.035, 0.02, 0.1, 0.035, 0.06).near().glow(InteriorScene.ANIM_BLINK).tint(
 				0xFF5A3A).plain().box(0.008, -0.008, 0.034, 0.022, 0.008, 0.048));
 		// --- Longer ones

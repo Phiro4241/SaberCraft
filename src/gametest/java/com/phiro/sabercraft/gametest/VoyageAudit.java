@@ -79,6 +79,21 @@ final class VoyageAudit {
 		return THROUGH.values().stream().mapToInt(i -> i).sum() + " ticks in which somebody walked through somebody" + text;
 	}
 
+	/** Where people go on foot ({@code TREAD who place x y z overlays}), for {@code PlanetPreview --treads}: whether they go through or over what stands there. */
+	private static void treads(VoyageSession s) {
+		for (Actor a : s.actors()) {
+			if (!a.hidden && a.moved > 0.004F && Where.PLANET.equals(a.place) && !a.key.startsWith("sky.") && !a.solid && person(a) && a.distance(s.pos()) < 32.0) {
+				String name = a.key.startsWith("folk.") || a.quest.isEmpty() ? a.key : a.quest + ":" + a.key;
+
+				if (TREADS.add(name + " " + Math.round(a.x * 5) + " " + Math.round(a.y * 5) + " " + Math.round(a.z * 5))) {
+					SaberCraft.LOGGER.info("TREAD {} {} {}", name, String.format(Locale.ROOT, "%.2f %.2f %.2f", a.x, a.y, a.z), String.join(",", s.overlays()));
+				}
+			}
+		}
+	}
+
+	private static final Set<String> TREADS = new java.util.HashSet<>();
+
 	private static void through(VoyageSession s) {
 		List<Actor> people = new ArrayList<>();
 
@@ -115,6 +130,10 @@ final class VoyageAudit {
 			for (String fault : FlightRun.tick(s)) {
 				TOLD.put("flight " + fault, fault);
 				SaberCraft.LOGGER.warn("AUDIT {}", fault);
+			}
+
+			if (server.getTickCount() % 3 == 0) {
+				treads(s);
 			}
 
 			if (!s.filming()) {

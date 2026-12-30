@@ -201,8 +201,14 @@ public final class Hulls {
 				if (Math.abs(x - r[0]) < r[4] + 0.25 && z < r[2] + 0.1 && z > r[2] - r[3] - 0.3) {
 					List<float[]> list = solid.get((long) piece.x << 32 | piece.z & 0xFFFFFFFFL);
 
-					if (piece.at[0] < 2.45F && piece.at[1] < 4.0F || Math.abs(x - r[0]) < r[4] && z < r[2] - 1.0 && z > r[2] - 6.1) {
+					boolean shaft = Math.abs(x - r[0]) < r[4] && z < r[2] - 1.0 && z > r[2] - 6.1;
+					// (The shaft it closes is hollow up to its ceiling; over that there is the roof.)
+					float ceiling = (float) Craft.ceiling(z);
+
+					if (piece.at[0] < 2.45F && piece.at[1] < 4.0F || shaft && piece.at[1] < ceiling + 0.1F) {
 						list.remove(piece.at);
+					} else if (shaft) {
+						piece.at[0] = Math.max(piece.at[0], ceiling);
 					}
 				}
 			}
@@ -334,6 +340,32 @@ public final class Hulls {
 			}
 		}
 
+		return bad;
+	}
+
+	/**
+	 * Walks, jumps and drops everywhere at every craft, straight and turned: one line per place where one gets into what
+	 * is seen. Small places (an edge, a corner) count from so many cells on.
+	 */
+	public static List<String> walk(String only, double least) {
+		List<String> bad = new ArrayList<>();
+		// (What is made by hand has ropes, beams and arms over one's head, only those are asked for by name.)
+		Map<String, Consumer<MeshBuilder>> all = new LinkedHashMap<>(crafts());
+
+		if (!only.isEmpty()) {
+			all.putAll(byHand());
+		}
+
+		all.forEach((name, draw) -> {
+			if (only.isEmpty() || name.startsWith(only)) {
+				String kind = name.contains(".") ? name.substring(0, name.indexOf('.')) : name;
+				int number = kind.equals("falcon") || !name.contains(".") ? 0 : Integer.parseInt(name.substring(name.indexOf('.') + 1));
+
+				for (float yaw : new float[] {0.0F, 35.0F}) {
+					bad.addAll(HullWalk.check(name, kind, number, name.endsWith("down") ? 1 : 0, draw, yaw, least));
+				}
+			}
+		});
 		return bad;
 	}
 

@@ -55,12 +55,12 @@ public final class Ways {
 	private static final double LEGS = 0.2;
 	private static final double TALL = 1.7;
 	/** So high over the ground a thing that stands on it has a top one does not walk over; what is lower is a mat or a step, what is higher a roof. */
-	private static final double LOW = 0.32;
+	private static final double LOW = 0.22;
 	private static final double HIGH = 1.4;
 	/** What it costs to go over such a thing all the same, where there is no other way (in blocks of a detour). */
-	private static final double OVER = 20.0;
+	private static final double OVER = 32.0;
 	/** And to go with one's legs through the edge of something low. */
-	private static final double ROUND = 3.0;
+	private static final double ROUND = 8.0;
 	private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
 	/** (Null: read from the map.) */
@@ -547,6 +547,20 @@ public final class Ways {
 		}
 
 		return best;
+	}
+
+	/**
+	 * What a walker finds in a cell on that floor, as a sign (for the tools): "." free, "s" something low at the legs, "r" a rail or a post,
+	 * "T" the top of a piece of furniture, "D" a door, "#" nothing to stand on.
+	 */
+	public char sign(int x, double y, int z) {
+		double floor = this.floor(x + 0.5, y, z + 0.5, 0.7);
+
+		if (Double.isNaN(floor)) {
+			return '#';
+		}
+
+		return this.door(x, floor, z) ? 'D' : this.top(x, floor, z) ? 'T' : this.barred(x + 0.5, floor, z + 0.5) ? 'r' : this.stubbed(x + 0.5, floor, z + 0.5) ? 's' : '.';
 	}
 
 	/** Whether one can go straight from one point to another. */

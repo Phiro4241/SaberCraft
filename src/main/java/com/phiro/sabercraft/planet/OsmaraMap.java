@@ -174,7 +174,7 @@ public final class OsmaraMap {
 
 			this.section(x >> 4, y >> 4, z >> 4, true)[cell(x, y, z)] = (short) id;
 
-			if (!state.is(Blocks.BARRIER) && !OsmaraBlocks.anchor(state) && !this.boxes.isEmpty()) {
+			if (!state.is(Blocks.BARRIER) && !OsmaraBlocks.anchor(state) && !state.is(Blocks.SNOW) && !this.boxes.isEmpty()) {
 				this.boxes.remove(BlockPos.asLong(x, y, z));
 			}
 		}

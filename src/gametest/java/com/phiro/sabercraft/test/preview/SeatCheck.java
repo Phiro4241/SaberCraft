@@ -37,7 +37,7 @@ final class SeatCheck {
 	private static final float HEAD = 0.05F;
 	private static final float BODY = 0.075F;
 	private static final float PILLOW = 0.19F;
-	private static final Map<OsmaraMap.Prop, float[]> SURFACES = new HashMap<>();
+	private static final Map<OsmaraMap.Prop, float[]> SURFACES = new java.util.concurrent.ConcurrentHashMap<>();
 
 	private SeatCheck() {
 	}
@@ -536,7 +536,7 @@ final class SeatCheck {
 	}
 
 	/** Points on the surfaces of a prop, four centimetres apart. */
-	private static float[] surface(OsmaraMap.Prop prop) {
+	static float[] surface(OsmaraMap.Prop prop) {
 		return SURFACES.computeIfAbsent(prop, key -> {
 			PropModels.Model model = PropModels.of(prop.type().id);
 

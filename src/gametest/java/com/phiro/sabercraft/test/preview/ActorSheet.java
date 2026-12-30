@@ -320,6 +320,46 @@ final class ActorSheet {
 		}), 2, eye);
 	}
 
+	/** How somebody sits: how far before them their shins come down (what a seat must not reach), and how far their back is behind them. */
+	static void sits(String look) {
+		OfflineActor actor = new OfflineActor(look, 7, 100.0F);
+		actor.pose = Actor.Pose.SIT;
+		actor.act = "";
+		actor.held = "";
+		MeshBuilder none = new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+		});
+
+		for (int i = 0; i < 80; i++) {
+			actor.frame(1.0F / 40.0F);
+			actor.draw(none, 0, Vec3.ZERO);
+		}
+
+		float[] legs = {9.0F, -9.0F, 9.0F};
+		float[] back = {9.0F, 0.0F};
+		actor.view.x = actor.view.y = actor.view.z = 0.0;
+		actor.view.yaw = 0.0F;
+		actor.draw(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+			for (int i = 0; i < 4; i++) {
+				for (int k = 0; k <= 8; k++) {
+					int n = (i + 1) % 4 * 5;
+					float y = Mth.lerp(k / 8.0F, p[i * 5 + 1], p[n + 1]);
+					float z = Mth.lerp(k / 8.0F, p[i * 5 + 2], p[n + 2]);
+
+					if (y < 0.40F) {
+						legs[0] = Math.min(legs[0], z);
+						legs[1] = Math.max(legs[1], z);
+						legs[2] = Math.min(legs[2], y);
+					} else if (y < 1.0F) {
+						back[0] = Math.min(back[0], z);
+					}
+
+					back[1] = Math.max(back[1], y);
+				}
+			}
+		}), 2, new Vec3(0, 1, 3));
+		System.out.printf(Locale.ROOT, "SITS %-12s legs %.2f..%.2f lowest %.2f back %.2f top %.2f scale %.2f%n", look, legs[0], legs[1], legs[2], back[0], back[1], actor.view.def.scale());
+	}
+
 	private static float[] ages(String age) {
 		int dash = age.indexOf('-');
 

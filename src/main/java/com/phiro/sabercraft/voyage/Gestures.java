@@ -192,6 +192,7 @@ public final class Gestures {
 				shoulder 3.0 hold,thing > .5 back=2 look=.6
 				unhelm 1.9 once,thing > 0 gone > .45 B=temples o.6 head=6 > .8 B=temples+.01/.22/.06 o.6 take > 1.4 B=load o.6
 				puton 1.8 once,thing > .5 B=temples+.01/.22/.06 o.6 > .95 B=temples o.6 head=5 gone > 1.4 B=temples+0/-.06/0 o.6 head=-3
+				takeoff 3.1 once,thing > .25 B=temples+0/-.06/0 o.6 head=4 > 1.15 B=temples+0/-.06/0 o.6 head=6 > 1.65 B=temples+.01/.24/.07 o.6 head=-4 > 2.25 B=load+0/.2/.05 o.6 head=6 > 2.8 B=load+0/.08/0 o.6 head=9
 				turnhelmet 2.8 hold,thing > .45 B=load+0/.08/0~y,.012,.7 o.6 head=17 look=.4
 				dice 2.3 once > .35 B=clasp~x,.02,4.5 o.4 smile=.3 > 1 B=clasp~x,.02,4.5 o.4 smile=.3 > 1.25 F=table+0/.1/.1 o1 back=8 head=9 > 1.9 F=table+0/.12/.06 o1 back=7 head=13 look=.5
 				# --- With the legs

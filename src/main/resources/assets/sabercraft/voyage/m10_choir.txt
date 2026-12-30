@@ -76,11 +76,11 @@ jorin: Sonst noch etwas? | Anything else?
 + [!tmp.said.back] Wenna ist damals zurückgekommen. | Wenna did come back for you. -> back
 * Komm mit mir nach Hause. | Come home with me.
 * (Dein Lichtschwert ziehen.) | (Draw your lightsaber.) -> blade
-~: Er schüttelt den Kopf und setzt den Helm auf. | He shakes his head and puts on the helmet. <<does jorin puton:helmet>>
+~: Er schüttelt den Kopf und setzt den Helm auf. | He shakes his head and puts on the helmet. <<does jorin puton:helm; do m10.puton>>
 jorin: Wenn ich mitkomme, sterben die anderen. Geh mir aus dem Weg. | If I come with you, the others will die. Get out of my way.
 -> last
 @blade
-~: Er setzt den Helm auf. | He puts on the helmet. <<does jorin puton:helmet>>
+~: Er setzt den Helm auf. | He puts on the helmet. <<does jorin puton:helm; do m10.puton>>
 @last
 [c2.jorin.fought] jorin: Letztes Mal hast du die rechte Schulter hochgezogen. Mal sehen, ob du dazugelernt hast. | Last time you raised your right shoulder. Let's see whether you've learned anything.
 [!c2.jorin.fought] jorin: Ich habe dir damals meinen Platz gegeben, kleines Licht. Diesen hier gebe ich nicht her. | I gave you my seat back then, little light. This place I'm keeping.

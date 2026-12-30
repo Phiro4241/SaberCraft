@@ -1,0 +1,11 @@
+# out of one mission into the next with somebody still talking to one: the table aboard has to answer all the same
+enter m5.above
+wait 60; heard 60; through 1
+until m5.above 20
+wait 4; by rusk; wait 4; talk rusk; speaks 3; shot talk_1
+wait 300; shot talk_1b; through 1; until at:m6.supper 60
+wait 60; shot talk_2
+walk 11.5 7 25.4 8; wait 5
+meet m6.sit 60; wait 30; shot talk_3
+speaks 5
+heard 10; through 2

@@ -190,7 +190,7 @@ final class Bridge {
 		c.prop("salt_heap", 699.6, c.ground(699.6, 479.7, 28), 479.7, 0);
 		c.prop("track_4", 694.0, c.ground(694.0, 474.5, 28) - 0.05, 474.5, 40, 1);
 		c.prop("rubble_big", 706.8, c.ground(706.8, 470.6, 28), 470.6, 0);
-		c.prop("rubble_big", 702.0, c.ground(702.0, 470.0, 28), 470.0, 80);
+		c.prop("rubble_big", 699.2, c.ground(699.2, 467.4, 28), 467.4, 80);
 
 		for (int i = 0; i < 46; i++) {
 			int x = 690 + (int) (Noise.hash(i, 1, 0, 866) * 20);

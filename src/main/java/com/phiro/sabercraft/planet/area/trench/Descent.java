@@ -323,7 +323,7 @@ public final class Descent {
 		c.prop("salt_wagon", 660.2, FOOT, 321.8, 78, 2);
 		c.prop("crate_stack", 650.0, FOOT, 320.0, 0, 2);
 		c.prop("sacks", 652.4, FOOT, 319.9, 20, 1);
-		c.prop("barrel_lying", 662.5, FOOT, 297.2, 40);
+		c.prop("barrel_lying", 664.6, c.ground(664.6, 298.4, 26), 298.4, 40);
 		c.prop("chain_pile", 657.6, FOOT, 301.0, 0);
 		c.prop("winch", 657.8, FOOT, 319.6, 180);
 	}

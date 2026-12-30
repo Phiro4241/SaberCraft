@@ -121,7 +121,7 @@ jorin: Die Frau, die uns großgezogen hat. Ihren Namen sage ich nicht. | The wom
 jorin: Die ganze Nacht und den halben nächsten Tag. Dann kam jemand. Aber es war das Imperium. | All night and half the next day. Then somebody came. But it was the Empire.
 
 == m5.ring.list
-~: Er dreht seinen Helm in den Händen. | He turns his helmet in his hands. <<does jorin turnhelmet:helmet>>
+~: Er dreht seinen Helm in den Händen. | He turns his helmet in his hands. <<does jorin turnhelmet:helm>>
 * Und warum jagst du heute die anderen Kinder? | And why are you hunting the other children now?
 * Was willst du von mir? | What do you want from me? -> want
 jorin: Ich jage sie nicht. Ich hole sie nach Hause. Alle, die damals auf dem Schiff waren. | I'm not hunting them. I'm bringing them home. Everybody who was on that ship.

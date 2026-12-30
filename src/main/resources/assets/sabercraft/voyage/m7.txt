@@ -42,14 +42,14 @@ $m7.see.tamsin = Tamsin hat sich so hingelegt, dass sie die Tür sehen kann. Heu
 $m7.see.cups = Drei volle Becher Kaffee, alle kalt. Mira hat wohl die ganze Nacht hier gesessen. | Three full mugs of coffee, all cold. Mira must have been sitting here all night.
 
 == m7.mira
-~: Mira ist schon angezogen, mit zugeknöpftem Kragen und geputzten Stiefeln. Geschlafen hat sie offenbar nicht. <<does mira look@down>> | Mira is already dressed, collar buttoned, boots polished. She clearly hasn't slept.
+~: Mira sitzt am Spieltisch. Sie ist schon angezogen, mit zugeknöpftem Kragen und geputzten Stiefeln. Geschlafen hat sie offenbar nicht. <<does mira look@down>> | Mira is sitting at the games table. She's already dressed, collar buttoned, boots polished. She clearly hasn't slept.
 mira: Gut, dass du wach bist. Ich muss dir etwas sagen, bevor die anderen aufstehen. | Good, you're awake. There's something I have to tell you before the others get up.
 * (Dich zu ihr setzen.) | (Sit down with her.) -> sit
 * Ich höre. | I'm listening.
 mira: Das hätte ich schon viel früher tun müssen. | I should have done this a long time ago.
 -> say
 @sit
-~: Du setzt dich neben sie. Eine Weile sagt sie nichts. | You sit down beside her. For a while she says nothing. <<does mira look@down>>
+~: Du setzt dich neben sie. Eine Weile sagt sie nichts. <<do m7.beside; does mira look@down>> | You sit down beside her. For a while she says nothing.
 @say
 mira: Ich habe die halbe Nacht geübt, wie ich anfange. Es wird nicht besser. | I spent half the night practising how to begin. It isn't getting any better.
 ~: Sie legt die Hand auf ihre Brusttasche. Das hat sie gestern Abend auch schon getan. <<does mira pocket>> | She puts her hand on her breast pocket. She did the same thing last night.
@@ -80,7 +80,7 @@ $m7.order.5 = Verlassen Sie mit Ihren Leuten bis elf Uhr den Planeten. Ich wiede
 == m7.hold
 ~: Die Durchsage beginnt von vorn. Kestrel reißt das Kabel aus der Wand. | The message starts over. Kestrel rips the cable out of the wall. <<does kestrel yank>>
 kestrel: Ich hatte den Funk auf alle Lautsprecher gelegt, falls sich Jorin noch einmal meldet. | I'd put the radio through to every speaker, in case Jorin called again.
-~: Dax steht im Gang, einen Stiefel am Fuß, den anderen in der Hand. | Dax is standing in the corridor with one boot on and the other in his hand. <<does dax look@mira>>
+~: Dax ist aufgesprungen, einen Stiefel am Fuß, den anderen unter dem Arm. | Dax has jumped up, one boot on, the other under his arm. <<does dax look@mira>>
 dax: Seit wann weißt du das? | How long have you known about this?
 mira: Um zwölf Uhr. Uns bleiben noch sechs Stunden, und ... | It's at twelve. That leaves us six hours, and ...
 dax: Das habe ich nicht gefragt. Seit wann du das weißt, will ich wissen. | That's not what I asked. I want to know how long you've known.

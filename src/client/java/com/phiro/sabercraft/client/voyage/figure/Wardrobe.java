@@ -630,6 +630,18 @@ final class Wardrobe {
 
 	/** Boots or shoes: the shaft {@code high} up the shin (0: shoes), the sole darker. */
 	Wardrobe boots(int shaft, int colour, float g, float high) {
+		return this.boots(shaft, colour, g, high, 0);
+	}
+
+	/** {@code from} {@link Rig#LEG}: only the left one; the right foot has nothing but a grey sock. */
+	Wardrobe boots(int shaft, int colour, float g, float high, int from) {
+		if (from > 0) {
+			float foot = this.b.footL * 0.86F;
+			this.t.solid().all().mirror(false).on(Rig.FOOT_R).tint(0xB4B0A4).tile(PeopleTiles.WOOL).block(-this.b.footW * 0.9F, -Build.ANKLE * this.b.footL / 0.24F, -this.b.shinW * 0.96F, this.b.footW * 0.9F, 0.03F,
+					foot - this.b.shinW, 0.01F, 0.0F, 0.0F, 0.03F, Tailor.ALL);
+			this.t.on(Rig.SHIN_R).block(-this.b.shinW * 1.02F, -this.b.leg * 0.44F, -this.b.shinW * 1.02F, this.b.shinW * 1.02F, -this.b.leg * 0.24F, this.b.shinW * 1.02F, 0.0F, 0.0F, 0.0F, 0.0F, Tailor.SIDES);
+		}
+
 		Tailor t = this.t.solid().all();
 		float l = this.b.footL;
 		float ankle = Build.ANKLE * l / 0.24F;
@@ -637,7 +649,7 @@ final class Wardrobe {
 		float s = this.b.shinW + g;
 		float w = this.b.footW + g * 0.5F;
 
-		for (int k = 0; k <= Rig.LEG; k += Rig.LEG) {
+		for (int k = from; k <= Rig.LEG; k += Rig.LEG) {
 			t.tint(colour).mirror(k != 0);
 
 			if (high > 0.0F) {

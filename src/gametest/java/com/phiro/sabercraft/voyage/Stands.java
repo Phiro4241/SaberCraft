@@ -123,6 +123,36 @@ public final class Stands {
 		return String.format(Locale.ROOT, "%s (%s) at %s %.2f %.2f %.2f yaw %.0f, %s%s%s", a.key, a.look, a.place, a.x, a.y, a.z, a.yaw, a.pose, a.act.isEmpty() ? "" : " " + a.act, (a.walking() ? " walks" : a.moved + a.driven > 0.01F ? " goes" : "") + (a.quest.isEmpty() ? "" : ", of " + a.quest));
 	}
 
+	/** Where a body on its knees or on the ground touches it, besides the middle: beside and before the origin, and what it is. */
+	private record Limb(double side, double front, String name) {
+	}
+
+	private static final List<Limb> KNEELS = List.of(new Limb(0.12, 0.0, "KNEE"), new Limb(-0.12, 0.0, "KNEE"), new Limb(0.12, 0.33, "FOOT"), new Limb(-0.12, 0.33, "FOOT"),
+			new Limb(0.12, -0.36, "TOES"), new Limb(-0.12, -0.36, "TOES"));
+	private static final List<Limb> SITS_LOW = List.of(new Limb(0.12, 0.3, "LEG"), new Limb(-0.12, 0.3, "LEG"), new Limb(0.12, 0.55, "FOOT"), new Limb(-0.12, 0.55, "FOOT"));
+
+	/** Whether a knee, a foot or the toes of whoever kneels or sits on the ground hang in the air or are in it, or null. */
+	private static @Nullable String limbs(VoyageSession s, Actor a, Vec3 at, boolean ship) {
+		List<Limb> limbs = a.pose == Actor.Pose.KNEEL ? KNEELS : a.pose == Actor.Pose.GROUND ? SITS_LOW : List.of();
+		double rad = Math.toRadians(a.yaw);
+
+		for (Limb limb : limbs) {
+			double x = at.x + (-Math.sin(rad) * limb.front - Math.cos(rad) * limb.side) * a.scale;
+			double z = at.z + (Math.cos(rad) * limb.front - Math.sin(rad) * limb.side) * a.scale;
+			double top = Room.top(s, a.place, new AABB(x - 0.04, at.y - 1.5, z - 0.04, x + 0.04, at.y + 0.6, z + 0.04), ship ? at.y + 0.05 : Double.MAX_VALUE);
+
+			if (Double.isNaN(top) || top < at.y - 0.15) {
+				return limb.name + " IN THE AIR";
+			}
+
+			if (top > at.y + 0.2) {
+				return String.format(Locale.ROOT, "%s %.2f IN SOMETHING", limb.name, top - at.y);
+			}
+		}
+
+		return null;
+	}
+
 	/** What is wrong with the place somebody at rest is in, or null. */
 	public static @Nullable String stands(VoyageSession s, Actor a) {
 		ServerLevel level = s.level(a.place);
@@ -163,6 +193,12 @@ public final class Stands {
 
 			if (!(ship && a.look.startsWith("prop:")) && Room.walled(s, at, a)) {
 				return "IN A WALL";
+			}
+
+			String limb = strides || a.brain != null ? null : limbs(s, a, at, ship);
+
+			if (limb != null) {
+				return limb;
 			}
 		} else if (a.pose == Actor.Pose.SIT) {
 			// (Aboard, unseen lids over the seats keep the player off them: they are no part of the seat.)

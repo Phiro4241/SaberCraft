@@ -80,7 +80,7 @@ public final class Films7 {
 					a.react(8, a.yaw, s.time());
 				}))
 				.at(66, s -> with(s, "kestrel", a -> a.act("type")))
-				.shot(132, Point.at(18.5, 8.75, 27.9), Point.at(15.9, 7.95, 30.3), Point.at(18.2, 8.65, 28.2), Point.at(15.9, 8.05, 30.3)).fov(0.8).free()
+				.shot(132, Point.at(17.6, 8.8, 26.9), Point.at(14.95, 8.0, 29.35), Point.at(17.3, 8.7, 27.2), Point.at(14.95, 8.05, 29.35)).fov(0.8).free()
 				.at(0, s -> with(s, "dax", a -> {
 					a.act("");
 					a.react(8, a.yaw, s.time());
@@ -93,7 +93,7 @@ public final class Films7 {
 					a.pose(Actor.Pose.STAND).act("");
 				}))
 				// Everybody hears it, and everybody looks the same way.
-				.shot(92, Point.at(21.0, 8.9, 25.0), Point.at(20.6, 8.2, 33.0), Point.at(20.4, 8.8, 25.6), Point.at(20.4, 8.2, 33.0)).fov(0.9).free()
+				.shot(92, Point.at(23.6, 8.95, 29.4), Point.at(18.4, 8.1, 27.0), Point.at(23.0, 8.85, 29.1), Point.at(18.3, 8.15, 27.0)).fov(0.9).free()
 				.at(0, Morning::awake)
 				.radio(2, "m7.fleet", "m7.order.4")
 				.shot(122, Point.by("mira", 0.35, 1.62, 1.55), Point.by("mira", 0.0, 1.52, 0.0), Point.by("mira", 0.2, 1.58, 0.95), Point.by("mira", 0.0, 1.52, 0.0)).fov(0.66).free()

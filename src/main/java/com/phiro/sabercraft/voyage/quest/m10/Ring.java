@@ -42,6 +42,15 @@ public final class Ring {
 	}
 
 	public static void stages(Quest quest) {
+		// (The moment the helmet is down over his face it is on his head, and no longer in his hands.)
+		com.phiro.sabercraft.voyage.Hooks.on("m10.puton", s -> s.after(19, () -> {
+			Actor jorin = s.actor("jorin");
+
+			if (jorin != null) {
+				jorin.look = "jorin";
+				jorin.hold("");
+			}
+		}));
 		quest.stage("ring")
 				.at("choir.way")
 				.goal("@jorin")
@@ -53,7 +62,7 @@ public final class Ring {
 					Vehicles.off(s);
 					place(s, s.has("tmp.awake"), 0);
 					Actor jorin = s.cast("jorin", "jorin:bare", Where.map(X, Y, Z, 180.0F));
-					jorin.hold("").act("listen");
+					jorin.hold("helm").act("listen");
 					taken(s);
 
 					if (s.has("m10.awake")) {

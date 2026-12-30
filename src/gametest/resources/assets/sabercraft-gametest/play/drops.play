@@ -1,0 +1,5 @@
+# Onto lifts and cages that go up and down, from low and high, at any moment and onto their edges: one never falls through.
+enter - falcon.landed
+lang de; tough
+at 420 60 470 0 0; wait 20
+drops 54

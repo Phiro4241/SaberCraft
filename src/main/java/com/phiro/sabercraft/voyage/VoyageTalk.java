@@ -53,6 +53,10 @@ final class VoyageTalk {
 	private Script.Say asks;
 	private List<Script.Answer> shown = List.of();
 	private boolean over;
+	/** What the player was told last. */
+	private @Nullable CompoundTag told;
+	/** Where it began. */
+	private final String place;
 
 	VoyageTalk(VoyageSession session, Script.Talk talk, String quest, List<String> people, @Nullable Runnable then) {
 		this.session = session;
@@ -60,6 +64,7 @@ final class VoyageTalk {
 		this.quest = quest;
 		this.people = people;
 		this.then = then;
+		this.place = session.place();
 	}
 
 	boolean with(String key) {
@@ -138,7 +143,7 @@ final class VoyageTalk {
 		}
 
 		// Taken away, the player or all of the others (put in another place by something else): it is over. Those who only left the scene are no reason.
-		boolean away = false;
+		boolean away = !this.here.isEmpty() && !this.place.equals(this.session.place());
 
 		for (String key : this.here) {
 			Actor actor = this.session.actor(key);
@@ -370,6 +375,12 @@ final class VoyageTalk {
 		tag.putInt("line", say.number());
 		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && speaker.distance(this.session.pos()) <= REACH + 12.0 && say.voice() == Script.Voice.HERE ? speaker.id : 0);
 
+		Actor about = say.speaker().isEmpty() ? this.about(say) : null;
+
+		if (about != null) {
+			tag.putInt("about", about.id);
+		}
+
 		if (!this.people.isEmpty()) {
 			Actor partner = this.session.actor((this.here.isEmpty() ? this.people : this.here).getFirst());
 			tag.putInt("partner", partner == null || !partner.place.equals(this.session.place()) ? 0 : partner.id);
@@ -407,7 +418,31 @@ final class VoyageTalk {
 			}
 		}
 
+		this.told = tag;
 		this.session.cue("talk", tag);
+	}
+
+	/** Whom a line without a speaker tells about: the first in it who does something ({@code <<does dax ...>>}), if they are near enough to be seen. */
+	private @Nullable Actor about(Script.Say say) {
+		for (Script.Command command : say.commands()) {
+			if (command.word().equals("does") || command.word().equals("see")) {
+				Actor actor = this.session.actor(command.arg(0));
+
+				if (actor != null && !actor.hidden && actor.place.equals(this.session.place()) && actor.distance(this.session.pos()) <= REACH + 12.0
+						&& (!actor.place.equals(Where.PLANET) || com.phiro.sabercraft.voyage.fight.Senses.sees(this.session, actor.pos().add(0.0, 1.4 * actor.scale, 0.0)))) {
+					return actor;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/** The player uses something or speaks to somebody, so they do not see that a conversation is open: the line is told once more. */
+	void remind() {
+		if (this.told != null && !this.over) {
+			this.session.cue("talk", this.told);
+		}
 	}
 
 	/** The player has read the line. */

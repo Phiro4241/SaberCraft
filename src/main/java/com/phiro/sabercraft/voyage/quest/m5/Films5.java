@@ -194,11 +194,13 @@ public final class Films5 {
 				.show(26, s -> s.sound("voyage.grate", Ring.SEAT.at(), 0.3F, 1.9F))
 				.show(34, s -> s.sound("voyage.breath", Ring.SEAT.at(), 0.9F, 0.8F))
 				.black(16)
-				.at(4, s -> with(s, "jorin", a -> {
+				// (The hood is back. He lifts the helmet off his head, and it stays in his hands.)
+				.at(1, s -> with(s, "jorin", a -> {
 					a.look = "jorin:bare";
-					a.act("").hold("helm");
+					a.hold("helm").act("takeoff");
 				}))
 				.shot(150, Point.by("jorin", -0.95, 1.36, 1.9), Point.by("jorin", 0.0, 1.28, 0.0), Point.by("jorin", -0.75, 1.34, 1.72), Point.by("jorin", 0.0, 1.3, 0.0)).fov(0.58).fadeIn(8)
+				.at(48, s -> with(s, "jorin", a -> a.act("")))
 				.show(40, s -> s.sound("voyage.lullaby_hum", Ring.SEAT.at(), 0.5F, 0.8F));
 	}
 

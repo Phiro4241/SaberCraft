@@ -240,10 +240,10 @@ public final class Films4 {
 				.stand("falcon:quarters")
 				.music("music.voyage_elin")
 				.at(0, s -> {
-					s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
+					s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
 					s.cast("kestrel", "falcon:quarters.table").act("crossed");
 				})
-				.shot(130, Point.from("falcon:bunk", 1.2, 1.5, 2.0), Point.near("elin", 0.0, 0.3, 0.0), Point.from("falcon:bunk", 1.0, 1.3, 1.7), Point.near("elin", 0.0, 0.3, 0.0))
+				.shot(130, Point.at(7.6, 8.75, 23.8), Point.near("elin", -0.3, 0.25, 0.0), Point.at(7.15, 8.6, 23.6), Point.near("elin", -0.3, 0.25, 0.0))
 				.without()
 				.fadeIn(26)
 				.shot(130, Point.near("kestrel", 1.4, 1.5, 1.2), Point.near("kestrel", 0.0, 1.5, 0.0), Point.near("kestrel", 1.2, 1.5, 1.05), Point.near("kestrel", 0.0, 1.5, 0.0))

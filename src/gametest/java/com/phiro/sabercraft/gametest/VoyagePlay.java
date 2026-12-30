@@ -1,8 +1,10 @@
 package com.phiro.sabercraft.gametest;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -740,6 +742,7 @@ public final class VoyagePlay {
 			}
 			case "hulls" -> {
 				List<String> bad = com.phiro.sabercraft.client.voyage.craft.Hulls.check();
+				bad.addAll(com.phiro.sabercraft.client.voyage.craft.Hulls.walk("", 40.0));
 
 				if (!bad.isEmpty()) {
 					throw new AssertionError("one bumps into what is not there (PlanetPreview --hulls <file> writes it anew): " + String.join("; ", bad));
@@ -860,6 +863,8 @@ public final class VoyagePlay {
 					throw new AssertionError(found.size() + " jumps: " + String.join(" ## ", found));
 				}
 			}
+			case "drops" -> this.drops((int) number(words, 1, 24));
+			case "round?" -> this.round(first);
 			case "bacta" -> this.server(s -> s.count("bacta", (int) number(words, 1, 3)));
 			case "snap" -> {
 				VoyageBot.SNAPS.clear();
@@ -1443,6 +1448,148 @@ public final class VoyagePlay {
 		}
 	}
 
+	/** From where round a thing it can be used, and what answers instead from elsewhere: every place somebody fits, looking straight at it. */
+	private void round(String key) {
+		Vec3 thing = this.compute(s -> s.world(s.spot(key).at));
+		List<Vec3> free = this.compute(s -> {
+			List<Vec3> found = new ArrayList<>();
+			var player = s.player();
+			double base = s.world(s.pos()).y;
+
+			for (double x = -4.0; x <= 4.0; x += 0.25) {
+				for (double z = -4.0; z <= 4.0; z += 0.25) {
+					for (double y : new double[] {0.0, 0.5, 1.0}) {
+						Vec3 feet = new Vec3(thing.x + x, base + y, thing.z + z);
+						var box = player.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(feet);
+
+						if (s.level().noCollision(player, box.deflate(0.02)) && !s.level().noCollision(player, box.move(0.0, -0.55, 0.0))) {
+							found.add(feet);
+							break;
+						}
+					}
+				}
+			}
+
+			return found;
+		});
+		Map<String, Integer> answers = new java.util.TreeMap<>();
+		StringBuilder map = new StringBuilder();
+		this.context.runOnClient(client -> {
+			Map<String, Character> signs = new HashMap<>();
+			Map<String, String> at = new HashMap<>();
+
+			for (Vec3 feet : free) {
+				Vec3 eye = feet.add(0.0, 1.62, 0.0);
+				var target = com.phiro.sabercraft.client.voyage.VoyageInput.find(client, eye, thing.subtract(eye).normalize());
+				String told = target == null ? "nothing" : target.thing() != null ? target.thing().id() : target.actor().key();
+				answers.merge(told, 1, Integer::sum);
+				char sign = told.equals(key) ? '#' : target == null ? '.' : signs.computeIfAbsent(told, t -> (char) ('a' + signs.size()));
+				at.put(Math.round((feet.x - thing.x) * 4) + " " + Math.round((feet.z - thing.z) * 4), String.valueOf(sign));
+			}
+
+			for (int z = -16; z <= 16; z++) {
+				map.append('\n');
+
+				for (int x = -16; x <= 16; x++) {
+					map.append(x == 0 && z == 0 ? "X" : at.getOrDefault(x + " " + z, " "));
+				}
+			}
+
+			map.append("\n").append(signs);
+		});
+		SaberCraft.LOGGER.info("PLAY round {}: {}{}", key, answers, map);
+	}
+
+	/**
+	 * Three lifts in the open air that go up and down at different speeds, and the player dropped onto them from low and high, onto the middle, an edge and a
+	 * corner, at any moment of their way: every time one has to land on it.
+	 */
+	private void drops(int count) {
+		double[][] lifts = {{-7.0, 4.6, 62}, {0.0, 3.6, 24}, {7.0, 11.0, 70}};
+		double[] heights = {2.2, 3.0, 4.0, 7.0, 13.0, 24.0};
+		double[][] places = {{0.7, 0.4}, {1.6, 0.0}, {-1.7, 1.7}, {0.0, 2.05}, {-2.1, -0.5}, {1.2, -1.5}};
+		Vec3 middle = this.compute(s -> s.pos());
+		double y = middle.y + 30.0;
+
+		for (int i = 0; i < lifts.length; i++) {
+			double[] lift = lifts[i];
+			String key = "drop." + i;
+			this.server(s -> this.shuttles(s, s.cast(key, "lift", Where.map(middle.x + lift[0], y, middle.z, 0.0F)), y, lift[1], (int) lift[2]));
+		}
+
+		this.pause(10);
+		List<String> through = new ArrayList<>();
+		int landed = 0;
+
+		for (int i = 0; i < count; i++) {
+			String key = "drop." + i % 3;
+			double high = heights[(i / 3) % 6];
+			double[] place = places[(i / 3 + i / 18) % 6];
+			this.server(s -> {
+				com.phiro.sabercraft.voyage.Actor lift = s.actor(key);
+				s.tp(new Where(Where.PLANET, new Vec3(lift.x + place[0], lift.y + high, lift.z + place[1]), 0.0F));
+				s.player().resetFallDistance();
+				s.player().setHealth(s.player().getMaxHealth());
+			});
+			this.pause(3 + i % 7);
+			String told = "";
+			double most = 0.0;
+			double stood = 0.0;
+
+			for (int t = 0; t < 70 && told.isEmpty(); t++) {
+				this.pause(1);
+				double[] now = this.context.computeOnClient(client -> {
+					com.phiro.sabercraft.client.voyage.ActorView lift = com.phiro.sabercraft.client.voyage.ActorScene.actor(key);
+					double feet = client.player.getY() - com.phiro.sabercraft.client.voyage.ActorScene.origin().getY();
+					return new double[] {lift == null ? 0.0 : feet - lift.y, client.player.onGround() ? 1.0 : 0.0, client.player.getDeltaMovement().y};
+				});
+				most = Math.min(most, now[2]);
+
+				// (On its floor or on a rail.)
+				if (now[1] > 0.5 && (Math.abs(now[0]) < 0.3 || Math.abs(now[0] - 1.1) < 0.3 || Math.abs(now[0] - 2.9) < 0.3)) {
+					told = "landed";
+					stood = now[0];
+				} else if (now[0] < -0.9) {
+					told = "through";
+				}
+			}
+
+			if (told.equals("landed")) {
+				// (And stays on it.)
+				this.pause(12);
+				double feet = this.context.computeOnClient(client -> client.player.getY() - com.phiro.sabercraft.client.voyage.ActorScene.origin().getY() - com.phiro.sabercraft.client.voyage.ActorScene.actor(key).y);
+				told = Math.abs(feet - stood) < 0.6 ? "landed" : "through later";
+			}
+
+			if (told.equals("landed")) {
+				landed++;
+			} else {
+				through.add(String.format(Locale.ROOT, "%s from %.1f at %.1f %.1f, %.2f a tick: %s", key, high, place[0], place[1], -most, told.isEmpty() ? "nowhere" : told));
+			}
+		}
+
+		SaberCraft.LOGGER.info("PLAY drops: {} of {} landed; {}", landed, count, through);
+
+		for (int i = 0; i < lifts.length; i++) {
+			String key = "drop." + i;
+			this.server(s -> s.dismiss(key));
+		}
+
+		if (!through.isEmpty()) {
+			throw new AssertionError(through.size() + " of " + count + " times one fell through a lift: " + String.join("; ", through));
+		}
+	}
+
+	private void shuttles(com.phiro.sabercraft.voyage.VoyageSession s, com.phiro.sabercraft.voyage.Actor lift, double from, double by, int ticks) {
+		lift.attentive = false;
+		lift.safe = true;
+		lift.ride(com.phiro.sabercraft.voyage.Track.from(lift.x, lift.y, lift.z).rest(6).to(ticks, lift.x, lift.y > from + 0.1 ? from : from + by, lift.z), () -> {
+			if (s.actor(lift.key) == lift) {
+				this.shuttles(s, lift, from, by, ticks);
+			}
+		});
+	}
+
 	/** Adds a mark to the running game's map (areas that are not built yet). */
 	@SuppressWarnings("unchecked")
 	private void mark(String[] words) {
@@ -1925,6 +2072,7 @@ public final class VoyagePlay {
 			Vec3 thing = actor != null ? actor.pos().add(0.0, 1.2, 0.0) : s.spot(key).at;
 			com.phiro.sabercraft.voyage.Ways ways = s.ways(s.place());
 			List<Vec3> found = new ArrayList<>();
+			int[] why = new int[4];
 
 			for (double far : actor != null ? new double[] {2.0, 1.6, 2.6} : new double[] {1.6, 1.1, 2.2, 2.8}) {
 				for (int turn : new int[] {0, 25, -25, 50, -50, 80, -80, 110, -110, 145, -145, 180}) {
@@ -1932,11 +2080,22 @@ public final class VoyagePlay {
 					double floor = ways.floor(at.x, actor != null ? actor.y : thing.y, at.z, 2.0);
 					Vec3 on = new Vec3(at.x, floor, at.z);
 
-					if (!Double.isNaN(floor) && free(s, on, thing) && ways.find(s.pos(), on, 90000) != null
-							&& s.actors().stream().noneMatch(x -> x != actor && !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(on) < 0.8)) {
+					if (Double.isNaN(floor)) {
+						why[0]++;
+					} else if (!free(s, on, thing)) {
+						why[1]++;
+					} else if (ways.find(s.pos(), on, 90000) == null) {
+						why[2]++;
+					} else if (s.actors().stream().anyMatch(x -> x != actor && !x.hidden && x.place.equals(s.place()) && x.pos().distanceTo(on) < 0.8)) {
+						why[3]++;
+					} else {
 						found.add(on);
 					}
 				}
+			}
+
+			if (found.isEmpty()) {
+				SaberCraft.LOGGER.info("PLAY no place before {} from {}: {} without a floor, {} without room or sight, {} without a way, {} taken", key, s.pos(), why[0], why[1], why[2], why[3]);
 			}
 
 			return found;

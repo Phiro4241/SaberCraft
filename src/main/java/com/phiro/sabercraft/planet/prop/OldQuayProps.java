@@ -37,6 +37,7 @@ public final class OldQuayProps {
 		PropType.declare("oq_thing");
 		PropType.declare("oq_hideout", -0.9, 0, -0.45, 0.9, 0.12, 0.4);
 		PropType.declare("oq_blanket");
+		PropType.declare("sleep_cover");
 		PropType.declare("oq_slate");
 		PropType.declare("oq_school_desk", -0.5, 0, -0.35, 0.5, 0.68, 0.1, -0.45, 0, 0.3, 0.45, 0.4, 0.55);
 		PropType.declare("oq_wash", -1.4, 0, -0.5, 1.4, 0.72, 0.0);

@@ -214,6 +214,13 @@ public final class Craft {
 		}
 	}
 
+	/** The boxes of a craft that stands at zero turned like that, as a player bumps into them. */
+	public static List<double[]> placed(String kind, int number, int state, float yaw) {
+		List<VoxelShape> shapes = new ArrayList<>();
+		boxes(new Standing(kind + ":" + number, state, 0.0, 0.0, 0.0, yaw, 1.0F, false), new AABB(-20.0, -5.0, -20.0, 20.0, 30.0, 20.0), shapes);
+		return shapes.stream().map(VoxelShape::bounds).map(b -> new double[] {b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ}).toList();
+	}
+
 	/** The boxes of a kind (x0 y0 z0 x1 y1 z1); state as for its model. */
 	public static double[][] list(String kind, int number, int state) {
 		return switch (kind) {
@@ -288,8 +295,43 @@ public final class Craft {
 			list.add(new double[] {RAMP[0] - RAMP[4], Math.max(0.0, y - 0.22), z0, RAMP[0] + RAMP[4], y, z1});
 		}
 
-		list.add(new double[] {RAMP[0] - RAMP[4], 2.2, RAMP[2] - 1.1, RAMP[0] + RAMP[4], 5.0, RAMP[2] - 0.9});
+		// The shaft it closes: the door at its upper end, the wall at its lower one, both sides, the ceiling.
+		double x0 = RAMP[0] - RAMP[4];
+		double x1 = RAMP[0] + RAMP[4];
+		double in = RAMP[2] - 1.0;
+		double out = RAMP[2] - 6.1;
+		list.add(new double[] {x0, 2.2, in - 0.1, x1, 5.2, in + 0.1});
+		list.add(new double[] {x0, 2.85, out - 0.12, x1, ceiling(out) + 0.3, out});
+
+		for (int i = 0; i < 6; i++) {
+			double z1 = in + (out - in) * i / 6.0;
+			double z0 = in + (out - in) * (i + 1) / 6.0;
+			list.add(new double[] {x0 - 0.12, 2.55, z0, x0, ceiling(z1) + 0.1, z1});
+			list.add(new double[] {x1, 2.55, z0, x1 + 0.12, ceiling(z1) + 0.1, z1});
+			list.add(new double[] {x0, ceiling((z0 + z1) / 2.0), z0, x1, ceiling(z1) + 0.2, z1});
+		}
+
+		// The two rams that hold it.
+		double lower = Math.asin((RAMP[1] - 0.10) / RAMP[3]);
+		double[] top = {3.0, RAMP[2] - 1.4};
+		double[] foot = {RAMP[1] - Math.sin(lower) * 3.4, RAMP[2] - Math.cos(lower) * 3.4};
+
+		for (int i = 0; i < 8; i++) {
+			double y1 = top[0] + (foot[0] - top[0]) * i / 8.0;
+			double y0 = top[0] + (foot[0] - top[0]) * (i + 1) / 8.0;
+			double z1 = top[1] + (foot[1] - top[1]) * i / 8.0;
+			double z0 = top[1] + (foot[1] - top[1]) * (i + 1) / 8.0;
+			list.add(new double[] {x0 - 0.1, y0 - 0.05, z0, x0, y1 + 0.05, z1});
+			list.add(new double[] {x1, y0 - 0.05, z0, x1 + 0.1, y1 + 0.05, z1});
+		}
+
 		return list.toArray(new double[0][]);
+	}
+
+	/** How high the shaft of the Falcon's ramp is there (its ceiling comes down towards the rim, ribs hang from it). */
+	public static double ceiling(double z) {
+		double part = Math.clamp((RAMP[2] - 1.0 - z) / 5.1, 0.0, 1.0);
+		return 4.77 - 0.5 * part;
 	}
 
 	/** Parts of a block in which a lift is told how high its wheel hangs. */

@@ -26,6 +26,7 @@ import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.OsmaraWorld;
+import com.phiro.sabercraft.test.preview.PlanetFlicker;
 import com.phiro.sabercraft.test.preview.PlanetFloats;
 
 /**
@@ -45,6 +46,7 @@ public class PlanetGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			OsmaraMap.get().buildAll();
 			floats();
+			flickers();
 			clicks(context, world);
 			world.getServer().runCommand("gamemode spectator @a");
 			context.runOnClient(client -> hide(client, true));
@@ -115,6 +117,17 @@ public class PlanetGameTest implements FabricClientGameTest {
 
 		if (!faults.isEmpty()) {
 			throw new AssertionError(faults.size() + " things on the planet hang in the air:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
+		}
+	}
+
+	/** Nothing larger than a hand lies in exactly the plane of something else that looks the same way: it would flicker. */
+	private static void flickers() {
+		long start = System.nanoTime();
+		List<String> faults = PlanetFlicker.faults(0.8);
+		SaberCraft.LOGGER.info("PHASE34 {} things flicker, looked for {} s", faults.size(), String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1.0E9));
+
+		if (!faults.isEmpty()) {
+			throw new AssertionError(faults.size() + " things on the planet flicker:\n" + String.join("\n", faults.subList(0, Math.min(40, faults.size()))));
 		}
 	}
 

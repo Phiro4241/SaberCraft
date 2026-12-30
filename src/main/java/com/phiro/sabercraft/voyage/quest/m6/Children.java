@@ -12,16 +12,16 @@ public final class Children {
 	/** The flag from which on one can read what is written there. */
 	public static final String SEEN = "c2.names";
 	public static final int COUNT = 29;
-	/** The notch without a name. */
-	public static final int BARE = 19;
+	/** The notch without a name: the topmost. */
+	public static final int BARE = 28;
 	/** The name that stands at the lowest notch beside the player's. */
 	public static final String BESIDE = "Jorin";
 	/** Two of them did not live to be found. */
 	public static final List<String> DEAD = List.of("Wim", "Orla");
 
 	/** From the second lowest notch upwards. */
-	private static final String[] NAMES = {"Mio", "Ilka", "Pell", "Nessa", "Tavi", "Wim", "Lune", "Kaja", "Fenn", "Sanna", "Toma", "Isk", "Edda", "Corin", "Rilla", "Bress", "Orla", "Jost", "", "Yara", "Devin", "Marit", "Quill", "Hanno", "Sorrel",
-			"Bren", "Olin", "Rohn"};
+	private static final String[] NAMES = {"Mio", "Ilka", "Pell", "Nessa", "Tavi", "Wim", "Lune", "Kaja", "Fenn", "Sanna", "Toma", "Isk", "Edda", "Corin", "Rilla", "Bress", "Orla", "Jost", "Yara", "Devin", "Marit", "Quill", "Hanno", "Sorrel",
+			"Bren", "Olin", "Rohn", ""};
 
 	private Children() {
 	}

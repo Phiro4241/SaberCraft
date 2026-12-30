@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.client.interior.Apart;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -65,13 +66,27 @@ public final class PropModels {
 		PLACE.set(prop);
 
 		try {
-			model.draw(b, prop.variant());
+			String key = prop.type().id + " " + prop.variant();
+			boolean asked = ASKED.get();
+			ASKED.set(false);
+			float[] known = APART.get(key);
+			float[] found = Apart.draw(b, known, () -> model.draw(b, prop.variant()));
+
+			// (What lies as the ground does is another one everywhere.)
+			if (known == null && !ASKED.get()) {
+				APART.put(key, found);
+			}
+
+			ASKED.set(asked || ASKED.get());
 		} finally {
 			PLACE.remove();
 		}
 
 		return true;
 	}
+
+	/** What of a prop lies on something else of it, by its kind and variant (see {@link Apart}). */
+	private static final Map<String, float[]> APART = new java.util.concurrent.ConcurrentHashMap<>();
 
 	/** Whether a shape asked for the ground since this was called last (then it looks different in every place). */
 	public static boolean asked() {

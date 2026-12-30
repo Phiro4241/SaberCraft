@@ -96,9 +96,9 @@ kestrel: Die Kleine zählt sogar im Schlaf. Immer bis vierzehn, dann von vorn. |
 * Lässt sie die Neun aus? | Does she skip the nine?
 * Sie zählt, wenn sie Angst hat. | She counts when she's scared.
 ~: Kestrel hält eine Decke im Arm und bleibt damit im Gang stehen. | Kestrel is holding a blanket and has stopped in the corridor with it. <<does kestrel present>>
-kestrel: Ich hab noch nie ein Kind zugedeckt. Legt man die einfach drüber? | I've never tucked in a child before. Do you just put it on top?
+kestrel: Ich hab noch nie ein Kind zugedeckt. Legt man die einfach drüber? <<do m4.blanket>> | I've never tucked in a child before. Do you just put it on top?
 * Einfach drüber. | Just on top.
 * Leise. | Quietly.
-~: Sie deckt Elin zu, ganz vorsichtig. <<set m4.home; does kestrel lay:blanket>> | She tucks Elin in, very gently.
+~: Sie deckt Elin zu, ganz vorsichtig. <<set m4.home; do m4.tucks; does kestrel lay:blanket>> | She tucks Elin in, very gently.
 
 $m4.ride.k.road = Nehmt nicht die Straße, da kommen ihre Truppen. Fahrt außen herum, ohne Licht. | Don't take the road, their troops are coming down it. Go round the outside, no lights.

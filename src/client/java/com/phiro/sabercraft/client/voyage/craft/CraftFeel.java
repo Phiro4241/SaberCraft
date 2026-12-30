@@ -25,10 +25,14 @@ public final class CraftFeel {
 	private static double high;
 	/** Half as wide as the floor of a lift. */
 	private static final double FLOOR = 2.0;
+	/** So far from its middle one still has a foot on it. */
+	private static final double EDGE = 2.28;
 	/** Where every ship and lift was a tick ago. */
 	private static final Map<Integer, Vec3> BEFORE = new HashMap<>();
 	private static final Map<Integer, RideSound> VOICES = new HashMap<>();
 	private static final Map<Integer, Double> SPEED = new HashMap<>();
+	/** How high over each lift the player's feet were a tick ago. */
+	private static final Map<Integer, Double> OVER = new HashMap<>();
 
 	private CraftFeel() {
 	}
@@ -58,6 +62,7 @@ public final class CraftFeel {
 				BEFORE.clear();
 				VOICES.clear();
 				SPEED.clear();
+				OVER.clear();
 			}
 
 			return;
@@ -66,6 +71,7 @@ public final class CraftFeel {
 		BEFORE.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		VOICES.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		SPEED.keySet().removeIf(id -> ActorScene.actor(id) == null);
+		OVER.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		boolean carried = false;
 
 		for (ActorView a : ActorScene.actors()) {
@@ -91,6 +97,8 @@ public final class CraftFeel {
 			if (before != null && !Seat.taken() && moved < 2.0 && carry(player, a, now, before)) {
 				carried = true;
 			}
+
+			OVER.put(id, player.getY() - Vec3.atLowerCornerOf(ActorScene.origin()).y - now.y);
 		}
 
 		if (!carried) {
@@ -98,7 +106,7 @@ public final class CraftFeel {
 		}
 	}
 
-	/** The floor of a lift takes the player along (a tick ahead, as what is drawn goes from tick to tick). */
+	/** A lift takes along whoever stands on its floor or on its rails (a tick ahead, as what is drawn goes from tick to tick). */
 	private static boolean carry(LocalPlayer player, ActorView a, Vec3 now, Vec3 before) {
 		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 		double angle = Math.toRadians(-a.yaw);
@@ -107,21 +115,34 @@ public final class CraftFeel {
 		double x = dx * Math.cos(angle) - dz * Math.sin(angle);
 		double z = dx * Math.sin(angle) + dz * Math.cos(angle);
 		double feet = player.getY() - corner.y - now.y;
+		Vec3 step = now.subtract(before);
 
-		if (Math.abs(x) > 2.25 || Math.abs(z) > 2.25 || feet < -1.2 || feet > 1.0) {
+		if (Math.abs(x) > EDGE || Math.abs(z) > EDGE) {
 			return false;
 		}
 
-		Vec3 step = now.subtract(before);
+		boolean known = lift == a.def.id();
+		// (A floor that comes up while one falls has passed the feet between two ticks, however fast it all goes: that is a landing too.)
+		Double over = OVER.get(a.def.id());
+		double top = over == null || player.onGround() || player.getAbilities().flying ? Double.NaN : crossed(a, x, z, over, feet);
+		boolean met = !Double.isNaN(top);
+
+		if (!met) {
+			top = under(a, x, z, feet);
+
+			if (Double.isNaN(top)) {
+				return false;
+			}
+		}
+
+		feet -= top;
 
 		if ((Math.abs(x) > FLOOR || Math.abs(z) > FLOOR) && ledge(player, step.y > 0.0 ? 0.06 : 1.05)) {
 			// (Stepped off already, onto or down to a ledge beside it: it goes on alone.)
 			return false;
 		}
 
-		boolean known = lift == a.def.id();
-
-		if (!player.onGround() && !(known && player.getDeltaMovement().y < 0.05 && feet < 0.5) || feet > 0.6 && !known) {
+		if (!met && (!player.onGround() && !(known && player.getDeltaMovement().y < 0.05 && feet < 0.5) || feet > 0.6 && !known)) {
 			return known;
 		}
 
@@ -131,7 +152,7 @@ public final class CraftFeel {
 			return true;
 		}
 
-		Vec3 to = new Vec3(player.getX() + step.x, corner.y + now.y + step.y, player.getZ() + step.z);
+		Vec3 to = new Vec3(player.getX() + step.x, corner.y + now.y + top + step.y, player.getZ() + step.z);
 
 		if (!fits(player, to)) {
 			// (A floor's edge or a beam in the way: a small step inwards, or one would be pulled into it.)
@@ -148,6 +169,42 @@ public final class CraftFeel {
 		player.setOnGround(true);
 		player.resetFallDistance();
 		return true;
+	}
+
+	/** The highest part of a lift that went past the feet of somebody falling since the tick before (heights over its zero; NaN: none). */
+	private static double crossed(ActorView a, double x, double z, double over, double feet) {
+		double best = Double.NaN;
+
+		for (double[] box : boxes(a)) {
+			// (No deeper in it than its boards are thick: nobody gets there but from above.)
+			if (above(box, x, z) && over >= box[4] - 0.3 && feet < box[4] && !(best > box[4])) {
+				best = box[4];
+			}
+		}
+
+		return best;
+	}
+
+	/** The part of a lift that somebody stands on, or hangs a little over (NaN: none). */
+	private static double under(ActorView a, double x, double z, double feet) {
+		double best = Double.NaN;
+
+		for (double[] box : boxes(a)) {
+			// (Up to a step deep in it: it came up a little faster than one was told.)
+			if (above(box, x, z) && feet > box[4] - (box[4] < 0.5 ? 1.2 : 0.35) && feet < box[4] + 1.0 && !(best > box[4])) {
+				best = box[4];
+			}
+		}
+
+		return best;
+	}
+
+	private static double[][] boxes(ActorView a) {
+		return Craft.list(a.model, Craft.number(a.def.look()), a.state());
+	}
+
+	private static boolean above(double[] box, double x, double z) {
+		return x + 0.29 > box[0] && x - 0.29 < box[3] && z + 0.29 > box[2] && z - 0.29 < box[5];
 	}
 
 	/** Whether no block is in the player's way at this place. */

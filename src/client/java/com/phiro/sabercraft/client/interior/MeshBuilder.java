@@ -51,7 +51,7 @@ public final class MeshBuilder {
 
 	private static final float INSET = 0.5F / InteriorAtlas.TILE;
 
-	private final Sink sink;
+	private Sink sink;
 	private final Deque<Matrix4f> stack = new ArrayDeque<>();
 	private Matrix4f matrix = new Matrix4f();
 	private final Matrix3f normalMatrix = new Matrix3f();
@@ -87,6 +87,15 @@ public final class MeshBuilder {
 	private int quads;
 
 	public MeshBuilder(Sink sink) {
+		this.sink = sink;
+	}
+
+	/** Where the quads go now (see {@link Apart}). */
+	Sink sink() {
+		return this.sink;
+	}
+
+	void sink(Sink sink) {
 		this.sink = sink;
 	}
 

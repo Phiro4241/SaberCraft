@@ -27,10 +27,10 @@ final class Aboard {
 		spot("hold.east", 24.6, 28.0, 90.0F);
 		spot("hold.south", 21.5, 34.6, 180.0F);
 		spot("hold.west", 15.4, 33.4, -120.0F);
-		// The seats (their occupants sit, see Actor.Pose.SIT).
-		spot("couch.0", 16.98, 30.21, 170.0F);
-		spot("couch.1", 15.79, 30.16, -165.0F);
-		spot("couch.2", 14.73, 29.61, -140.0F);
+		// The seats (their occupants sit, see Actor.Pose.SIT): so far forward on the couch that their legs come down before it.
+		spot("couch.0", 16.93, 29.93, 170.0F);
+		spot("couch.1", 15.86, 29.89, -165.0F);
+		spot("couch.2", 14.91, 29.39, -140.0F);
 		spot("station.seat", 25.5, 31.5, -90.0F);
 		spot("pilot", 42.5, 21.7, 180.0F);
 		spot("copilot", 45.5, 21.7, 180.0F);

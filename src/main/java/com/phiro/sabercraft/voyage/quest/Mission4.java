@@ -48,6 +48,22 @@ public final class Mission4 {
 			s.showNow("fort.gate.open", true);
 			s.sound("voyage.door_heavy", Where.of("fort.gate").at(), 2.0F, 0.7F);
 		});
+		Hooks.on("m4.blanket", s -> s.asQuest("m4", () -> {
+			Actor kestrel = s.actor("kestrel");
+
+			if (kestrel != null) {
+				kestrel.hold("blanket");
+				s.walk(kestrel, Where.falcon(7.35, 7.0, 22.75, 90.0F), 1.7, null);
+			}
+		}));
+		Hooks.on("m4.tucks", s -> s.asQuest("m4", () -> s.after(16, () -> {
+			Sleepers.cover(s, "elin");
+			Actor kestrel = s.actor("kestrel");
+
+			if (kestrel != null) {
+				kestrel.hold("");
+			}
+		})));
 		Hooks.on("m4.coffee", s -> s.walk("g.coffee", "fort.vaults", 1.7, () -> s.dismiss("g.coffee")));
 		Hooks.on("m4.saber", s -> {
 			s.unset("tmp.unarmed");
@@ -560,7 +576,11 @@ public final class Mission4 {
 				.goal("@kestrel")
 				.enter(s -> {
 					ruined(s);
-					s.cast("elin", "falcon:bunk").pose(Actor.Pose.LIE).act("sleep");
+					s.cast("elin", "falcon:bunk.north").pose(Actor.Pose.LIE).act("sleep");
+
+					if (s.has("m4.home")) {
+						Sleepers.cover(s, "elin");
+					}
 					s.cast("kestrel", "falcon:quarters.table").act("crossed");
 					s.dismiss("dax");
 				})
@@ -572,7 +592,8 @@ public final class Mission4 {
 
 	/** On the wreck above the fort, a field glass at his eyes. */
 	private static Actor hale(VoyageSession s) {
-		Actor hale = s.cast("hale", Where.map(373.0, 135.0, 84.4, -50.0F));
+		// (A step back from the edge: his front foot is a third of a block before him.)
+		Actor hale = s.cast("hale", Where.map(372.3, 135.0, 83.9, -50.0F));
 		hale.pose = Actor.Pose.KNEEL;
 		hale.act("lookout").hold("binoculars");
 		return hale;

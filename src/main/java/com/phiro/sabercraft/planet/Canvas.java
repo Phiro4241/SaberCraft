@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Phase 34: what an {@link Area} builds with (map space). Cells it does not touch keep the land (or
@@ -126,13 +127,26 @@ public final class Canvas {
 	public double ground(double x, double z, int from) {
 		int xx = (int) Math.floor(x);
 		int zz = (int) Math.floor(z);
-		int y = this.top(xx, zz, from) + 1;
+		int y = Math.min(from, Osmara.HEIGHT - 1);
+
+		// (What only stands in the way there is no ground: the room that a railing or a thing takes, a fence, bars.)
+		while (y > 0 && (this.open(xx, y, zz) || !this.carries(this.get(xx, y, zz)))) {
+			y--;
+		}
+
+		y++;
 		BlockState state = this.get(xx, y, zz);
 		return state.is(Blocks.SNOW) ? y + (state.getValue(BlockStateProperties.LAYERS) - 1) / 8.0 : y;
 	}
 
 	public double ground(double x, double z) {
 		return this.ground(x, z, Osmara.HEIGHT - 1);
+	}
+
+	/** Whether one can stand on such a block, and things too: not on the room a thing takes, nor on something as thin as a fence. */
+	private boolean carries(BlockState state) {
+		return !state.is(Blocks.BARRIER) && !(state.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock) && !(state.getBlock() instanceof net.minecraft.world.level.block.WallBlock)
+				&& !(state.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock) && !(state.getBlock() instanceof net.minecraft.world.level.block.ChainBlock);
 	}
 
 	/** The highest solid cell now, looking down from {@code from}. */
@@ -351,6 +365,10 @@ public final class Canvas {
 	public boolean prop(PropType type, double x, double y, double z, float yaw, int variant) {
 		Settle.Move move = Settle.move(type.id, x, y, z);
 
+		if (move == Settle.GONE) {
+			return false;
+		}
+
 		if (move != null) {
 			x += move.by().x;
 			y += move.by().y;
@@ -380,7 +398,8 @@ public final class Canvas {
 		this.anchor(cell);
 		OsmaraMap.Prop prop = new OsmaraMap.Prop(type, x, y, z, yaw, variant, BlockPos.asLong(cell[0], cell[1], cell[2]),
 				this.overlay);
-		this.own.props.add(prop);
+		Vec3 hair = Settle.hair(type.id, x, y, z);
+		this.own.props.add(hair == null ? prop : new OsmaraMap.Prop(type, x + hair.x, y + hair.y, z + hair.z, yaw, variant, prop.cell(), this.overlay));
 
 		for (AABB box : type.solid(prop)) {
 			this.solid(box);
@@ -459,16 +478,47 @@ public final class Canvas {
 	void finish() {
 		this.settle();
 		this.hang();
+		this.firm();
 
 		for (Map.Entry<String, OsmaraMap.Built> entry : this.base.overlays.entrySet()) {
 			this.own = entry.getValue();
 			this.overlay = entry.getKey();
 			this.settle();
 			this.hang();
+			this.firm();
 		}
 
 		this.own = this.base;
 		this.overlay = null;
+	}
+
+	/**
+	 * Whatever was cleared, laid or built after a thing had been put there may have taken what the thing collides with: whoever sees a bench has
+	 * to bump into it, and people walk round it.
+	 */
+	private void firm() {
+		for (OsmaraMap.Prop prop : List.copyOf(this.own.props)) {
+			BlockPos cell = BlockPos.of(prop.cell());
+
+			if (!OsmaraBlocks.anchor(this.get(cell.getX(), cell.getY(), cell.getZ()))) {
+				continue;
+			}
+
+			for (AABB box : prop.type().solid(prop)) {
+				this.solid(box, true);
+			}
+		}
+	}
+
+	private boolean held(int x, int y, int z, AABB part) {
+		for (AABB box : this.own.boxes.getOrDefault(BlockPos.asLong(x, y, z), List.of())) {
+			if (box.minX <= part.minX + 0.001 && box.minY <= part.minY + 0.001 && box.minZ <= part.minZ + 0.001 && box.maxX >= part.maxX - 0.001
+					&& box.maxY >= part.maxY - 0.001 && box.maxZ >= part.maxZ - 0.001) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/** Thin salt or silt whose ground was dug away, or built over with a half step, does not stay in the air. */
@@ -552,7 +602,9 @@ public final class Canvas {
 			return boxes != null && boxes.stream().anyMatch(box -> box.maxY > 0.9);
 		}
 
-		return known.computeIfAbsent(state, s -> s.getFluidState().isEmpty() && s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).max(Direction.Axis.Y) > 0.99);
+		// (The whole of its top: over the lower half of a stair such a layer would lie in the air.)
+		return known.computeIfAbsent(state, s -> s.getFluidState().isEmpty()
+				&& (s.is(Blocks.SNOW) || Block.isFaceFull(s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO), Direction.UP)));
 	}
 
 	private void hang() {
@@ -616,10 +668,21 @@ public final class Canvas {
 
 	/** Makes a box (map space) solid without showing anything: its cells collide with exactly this shape. */
 	public void solid(AABB box) {
+		this.solid(box, false);
+	}
+
+	/** {@code again}: it was said before, and only what has gone since is said anew. */
+	private void solid(AABB box, boolean again) {
 		for (int x = (int) Math.floor(box.minX + 1.0E-4); x <= (int) Math.floor(box.maxX - 1.0E-4); x++) {
 			for (int y = (int) Math.floor(box.minY + 1.0E-4); y <= (int) Math.floor(box.maxY - 1.0E-4); y++) {
 				for (int z = (int) Math.floor(box.minZ + 1.0E-4); z <= (int) Math.floor(box.maxZ - 1.0E-4); z++) {
 					BlockState state = this.get(x, y, z);
+					AABB part = new AABB(Math.max(0.0, box.minX - x), Math.max(0.0, box.minY - y), Math.max(0.0, box.minZ - z), Math.min(1.0, box.maxX - x), Math.min(1.0, box.maxY - y),
+							Math.min(1.0, box.maxZ - z));
+
+					if (again && this.held(x, y, z, part)) {
+						continue;
+					}
 
 					if (state.isAir() || state.is(Blocks.LIGHT)) {
 						this.set(x, y, z, Blocks.BARRIER);
@@ -635,8 +698,7 @@ public final class Canvas {
 						continue;
 					}
 
-					this.own.shape(x, y, z, new AABB(Math.max(0.0, box.minX - x), Math.max(0.0, box.minY - y), Math.max(0.0, box.minZ - z),
-							Math.min(1.0, box.maxX - x), Math.min(1.0, box.maxY - y), Math.min(1.0, box.maxZ - z)));
+					this.own.shape(x, y, z, part);
 				}
 			}
 		}

@@ -17,6 +17,8 @@ public final class Supper {
 	private static final double Z = 27.5;
 	private static final double DECK = 7.0;
 	private static final double TOP = 7.77;
+	/** So far from the middle one sits on the couch, the legs before it. */
+	private static final double COUCH = 2.47;
 	/** Over the middle of the table; nothing of the ship is there. */
 	private static final BlockPos LAMP = new BlockPos(16, 9, 27);
 	/**
@@ -104,8 +106,8 @@ public final class Supper {
 
 	/** Before the food is on the table for all of them, and while they eat. */
 	public static void people(VoyageSession s) {
-		s.cast("mira", round(MIRA, 2.75, DECK)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
-		s.cast("kestrel", round(KESTREL, 2.75, DECK)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
+		s.cast("mira", round(MIRA, COUCH, DECK)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
+		s.cast("kestrel", round(KESTREL, COUCH, DECK)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
 		s.cast("dax", round(DAX, 2.35, DECK)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
 		s.cast("elin", round(ELIN, 2.35, DECK + 0.08)).pose(Actor.Pose.SIT).act("eat").hold("spoon");
 		s.cast("rorrak", round(RORRAK, 2.5, DECK)).act("serve").hold("ladle");
@@ -119,7 +121,7 @@ public final class Supper {
 	/** Those who stay when one gets up. */
 	public static void after(VoyageSession s) {
 		s.cast("mira", round(ELIN + 13.5, 2.15, DECK)).pose(Actor.Pose.STAND).act("serve").hold("");
-		s.cast("kestrel", round(KESTREL, 2.75, DECK)).pose(Actor.Pose.SIT).act("think").hold("");
+		s.cast("kestrel", round(KESTREL, COUCH, DECK)).pose(Actor.Pose.SIT).act("think").hold("");
 		s.cast("dax", round(DAX, 2.35, DECK)).pose(Actor.Pose.SIT).act("").hold("mug");
 		s.cast("elin", Where.falcon(22.4, DECK, 29.4, 100.0F)).pose(Actor.Pose.STAND).act("").hold("");
 		s.cast("rorrak", "falcon:galley").act("polish").hold("plate");

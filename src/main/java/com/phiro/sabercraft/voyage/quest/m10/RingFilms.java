@@ -242,7 +242,7 @@ public final class RingFilms {
 					thorne.pose(Actor.Pose.STAND).hold("core");
 					Actor jorin = s.cast("jorin", "jorin:bare", Where.map(689.6, 16.0, Z, -90.0F));
 					jorin.look = "jorin:bare";
-					jorin.hold("").act("listen");
+					jorin.hold("helm").act("listen");
 				})
 				.show(6, s -> s.sound("voyage.tone_far", new Vec3(X, 20.0, Z), 1.4F, 0.8F))
 				.shot(150, Point.at(687.6, 17.35, 357.4), Point.at(691.3, 17.35, 360.6), Point.at(688.2, 17.4, 357.2), Point.at(691.3, 17.4, 360.6))

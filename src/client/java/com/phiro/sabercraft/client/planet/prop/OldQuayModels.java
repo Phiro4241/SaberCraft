@@ -39,6 +39,7 @@ final class OldQuayModels {
 		PropModels.add("oq_thing", Kit.of(OldQuayThings::thing));
 		PropModels.add("oq_hideout", Kit.of(OldQuayModels::hideout));
 		PropModels.add("oq_blanket", Kit.of(OldQuayModels::blanket));
+		PropModels.add("sleep_cover", Kit.of(OldQuayModels::cover));
 		PropModels.add("oq_slate", Kit.of(OldQuayModels::slate));
 		PropModels.add("oq_school_desk", Kit.of(OldQuayModels::schoolDesk));
 		PropModels.add("oq_wash", Kit.of(OldQuayModels::wash));
@@ -643,6 +644,27 @@ final class OldQuayModels {
 		k.mat(HomeTiles.QUILT, 0xFFE8D8C8).both(true).surface(9, 6, (a, b) -> {
 			double lift = Math.max(0, a - 0.62) * b;
 			return Kit.p(-0.9 + 1.7 * a - lift * 0.8, 1.54 - 0.05 * 4 * a * (1 - a) - 1.45 * b + lift * 1.6, 0.05 * Math.sin(a * 19) * (0.3 + b * 0.7) + lift * 0.4);
+		}).both(false);
+	}
+
+	/** A blanket over somebody who lies on their back, their head to -z (1: over a child); the middle of the bed is where it is put. */
+	private static void cover(Kit k) {
+		boolean child = (k.v & 1) == 1;
+		double from = child ? -0.28 : -0.36;
+		double to = child ? 0.62 : 1.02;
+		int tone = child ? 0xFFE0B878 : k.pick(1, 0xFF8FA6A0, 0xFFB08A78, 0xFF9A98B0);
+		k.mat(HomeTiles.QUILT, tone).both(true).surface(12, 12, (a, b) -> {
+			double x = a * 2.0 - 1.0;
+			// (Over the chest, the hips, the knees, the feet.)
+			double high = 0.27 - 0.07 * Math.sin(b * Math.PI) + 0.012 * Math.sin(b * 17.0 + a * 5.0);
+			double y = Math.max(0.012, high * (1.0 - Math.pow(Math.abs(x), 2.6)));
+			return Kit.p(x * (0.43 + 0.01 * Math.sin(b * 11.0)), y, from + (to - from) * b + 0.015 * Math.sin(a * 13.0));
+		});
+		// The hem, turned over below the chin.
+		k.mat(CommonTiles.PAINT, 0xFFEDE6D6).surface(12, 2, (a, b) -> {
+			double x = a * 2.0 - 1.0;
+			double y = Math.max(0.02, 0.285 * (1.0 - Math.pow(Math.abs(x), 2.6)));
+			return Kit.p(x * 0.44, y, from - 0.01 + 0.13 * b);
 		}).both(false);
 	}
 

@@ -335,7 +335,7 @@ final class FortLand {
 		c.prop("cushions", 370.3, 135, 84.3, 0, 2);
 		c.prop("crate_small", 368.6, 135, 80.6, 10, 2);
 		c.prop("tarp_heap", 370.4, 129, 80.6, 90, 1);
-		c.prop("engine_nacelle", 369.5, 116.2, 87.2, 8, 1);
+		c.prop("engine_nacelle", 361.6, c.ground(361.6, 95.4), 95.4, 38, 1);
 		c.prop("bedroll", 367.8, 120, 83.4, 90, 0);
 		c.prop("lantern_off", 367.6, 121, 84.4, 30, 0);
 		c.prop("crate_small", 367.5, 121, 85.3, 10, 1);

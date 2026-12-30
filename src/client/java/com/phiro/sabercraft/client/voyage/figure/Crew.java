@@ -18,7 +18,7 @@ final class Crew {
 	static void all(Map<String, Figures.Maker> to) {
 		to.put("kestrel", v -> kestrel());
 		to.put("mira", v -> mira());
-		to.put("dax", v -> dax());
+		to.put("dax", Crew::dax);
 		to.put("rorrak", v -> rorrak());
 		to.put("tamsin", v -> tamsin());
 		to.put("hale", Crew::hale);
@@ -68,7 +68,8 @@ final class Crew {
 		return w.done();
 	}
 
-	private static FigureModel dax() {
+	/** {@code sock}: with one boot only, the other is wherever he has it. */
+	private static FigureModel dax(String v) {
 		Build b = new Build();
 		b.swagger = 0.8F;
 		b.pistol = true;
@@ -80,7 +81,7 @@ final class Crew {
 		// (The waistcoat's back is black.)
 		w.behind(PeopleTiles.BACK, 0x2E2E32, 0.004F);
 		w.sleeves(InteriorAtlas.CREW_SMUGGLER_ARM, WHITE, 0.004F, 0.9F).hands(0);
-		w.legs(InteriorAtlas.CREW_SMUGGLER_LEGS, WHITE, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x2C221A, 0.012F, 0.86F);
+		w.legs(InteriorAtlas.CREW_SMUGGLER_LEGS, WHITE, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x2C221A, 0.012F, 0.86F, v.equals("sock") ? Rig.LEG : 0);
 		// The waistcoat hangs open.
 		Tailor t = w.t;
 

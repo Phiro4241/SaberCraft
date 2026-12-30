@@ -304,7 +304,8 @@ final class HouseRooms {
 		this.lamp("lamp_oil_hung", 294.2, y + 2, 357.5, 0, 1);
 		this.lamp("lamp_wall", 292.6, y + 1.3, 361.5, 180, 0);
 		this.put("rug_long", 294.0, y, 357.6, 0, 2);
-		this.put("settle", 291.4, y, 361.6, 180, 5);
+		// (Clear of the foot of the stairs: whoever comes down has to get past.)
+		this.put("settle", 294.2, y, 361.6, 180, 5);
 		this.put("chest", 296.9, y, 353.7, 0, 0);
 		this.put("toy_boat", 296.7, y + 0.86, 353.7, 20, 2);
 		this.put("picture", 290.3, y + 1.2, 361.5, 180, 4);

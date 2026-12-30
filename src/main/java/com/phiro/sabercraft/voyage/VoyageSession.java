@@ -67,6 +67,8 @@ public final class VoyageSession {
 	/** Notes for one stage only ({@link Quest#tidy()}), by the quest whose code made them. */
 	private final Map<String, Set<String>> notes = new HashMap<>();
 	private final List<Later> later = new ArrayList<>();
+	/** Something that was put off runs now. */
+	private boolean late;
 	private final Map<String, Ways> ways = new HashMap<>();
 
 	private record Later(int at, String quest, Runnable then) {
@@ -527,6 +529,12 @@ public final class VoyageSession {
 		Quest q = Quests.get(quest);
 
 		if (q == null || !stage.equals(this.progress.quests.get(quest))) {
+			return;
+		}
+
+		if (this.late && this.talk != null) {
+			// (By the clock, while somebody is still speaking with the player: that is heard to its end first.)
+			this.as(quest, () -> this.after(12, () -> this.next(quest, stage)));
 			return;
 		}
 
@@ -1670,7 +1678,13 @@ public final class VoyageSession {
 
 		for (Later later : List.copyOf(this.later)) {
 			if (later.at <= this.ticks && this.later.remove(later)) {
-				this.as(later.quest, later.then);
+				this.late = true;
+
+				try {
+					this.as(later.quest, later.then);
+				} finally {
+					this.late = false;
+				}
 			}
 		}
 
@@ -1755,7 +1769,7 @@ public final class VoyageSession {
 		this.planet(true);
 	}
 
-	private Set<String> overlays() {
+	public Set<String> overlays() {
 		Set<String> shown = new java.util.TreeSet<>();
 
 		for (String flag : this.progress.flags) {
@@ -2170,7 +2184,12 @@ public final class VoyageSession {
 	private void speak(String key) {
 		Actor actor = this.actor(key);
 
-		if (actor == null || this.talk != null || this.film != null || !this.speaks(actor) || actor.pos().distanceTo(this.pos()) > SPEAK) {
+		if (this.talk != null) {
+			this.talk.remind();
+			return;
+		}
+
+		if (actor == null || this.film != null || !this.speaks(actor) || actor.pos().distanceTo(this.pos()) > SPEAK) {
 			return;
 		}
 
@@ -2205,7 +2224,12 @@ public final class VoyageSession {
 	private void use(String id) {
 		Spot spot = this.spots.get(id);
 
-		if (spot == null || this.talk != null || this.film != null || !spot.place.equals(this.place) || this.eye().distanceTo(spot.at) > spot.reach + spot.radius + 1.5) {
+		if (this.talk != null) {
+			this.talk.remind();
+			return;
+		}
+
+		if (spot == null || this.film != null || !spot.place.equals(this.place) || this.eye().distanceTo(spot.at) > spot.reach + spot.radius + 1.5) {
 			return;
 		}
 
@@ -2313,8 +2337,8 @@ public final class VoyageSession {
 			case "dismiss" -> this.dismiss(first);
 			case "hint" -> this.hint(first);
 			case "do" -> Hooks.run(first, this);
-			case "about", "chat" -> {
-				// (Whose conversation it is: read by the residents.)
+			case "about", "chat", "see" -> {
+				// (Whose conversation it is: read by the residents. Whom a line without a speaker tells about: read by the conversation.)
 			}
 			default -> SaberCraft.LOGGER.warn("Voyage: no command {}", command.word());
 		}
