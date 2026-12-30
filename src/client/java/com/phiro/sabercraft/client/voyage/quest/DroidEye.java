@@ -21,6 +21,7 @@ import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageHud;
+import com.phiro.sabercraft.client.voyage.ui.HudArt;
 import com.phiro.sabercraft.voyage.Script;
 
 /**
@@ -204,6 +205,11 @@ public final class DroidEye implements HudElement {
 			}
 
 			y += high + 5;
+		}
+
+		if (!ROWS.isEmpty()) {
+			// (What the others say keeps off it, too: below it, not above, where his number stands.)
+			HudArt.taken(20.0F, 18.0F, 40.0F + ROWS.stream().mapToInt(row -> row[2]).max().orElse(0), y);
 		}
 	}
 }
