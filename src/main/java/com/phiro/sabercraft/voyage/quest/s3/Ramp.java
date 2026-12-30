@@ -119,7 +119,7 @@ final class Ramp {
 		s.after(60, () -> {
 			if (woman != null) {
 				// She has twenty-seven others to see to.
-				s.walk(woman, Where.map(DOOR.x + 0.6, Memory.F + 0.42, DOOR.z, -90.0F), 1.5, () -> s.dismiss("s3.woman"));
+				s.walk(woman, Where.map(DOOR.x + 0.6, Memory.F + 0.42, DOOR.z, -90.0F), 1.5, () -> s.gone("s3.woman"));
 			}
 		});
 		Side.spot(s, "s3.up", new Vec3(DOOR.x - 1.4, Memory.F + 1.5, DOOR.z)).text("s3.up").radius(1.6F).reach(3.6F).hold(24).then(Ramp::up);

@@ -117,7 +117,7 @@ final class Plea {
 		who.pose(Actor.Pose.STAND).act("");
 		who.lookAt(s.eye(), 60.0F, true);
 		s.bark(who.key, "m8.thanks." + plea.id);
-		s.after(44, () -> s.walk(who, plea.home, 4.4, () -> s.dismiss(who.key)));
+		s.after(44, () -> s.walk(who, plea.home, 4.4, () -> s.gone(who.key)));
 
 		for (Actor other : List.copyOf(s.actors())) {
 			if (other.key.startsWith(plea.key() + ".jaws") && !other.down()) {

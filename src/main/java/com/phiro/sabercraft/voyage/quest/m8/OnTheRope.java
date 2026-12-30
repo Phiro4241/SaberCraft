@@ -12,6 +12,7 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 
 /**
  * Phase 34: the fog comes through the cellar wall, so the children have to go to the only place that
@@ -269,12 +270,24 @@ final class OnTheRope {
 
 		Vec3 me = s.pos();
 		Vec3 away = one.pos().subtract(me);
-		Where from = Town.near(s, one.pos(), 9.5, away.lengthSqr() < 1.0 ? 180.0F : 160.0F);
+		Where from = null;
+
+		// (From where the player does not look just now.)
+		for (float turn : new float[] {away.lengthSqr() < 1.0 ? 180.0F : 160.0F, -140.0F, 110.0F, -110.0F, 180.0F}) {
+			Where there = Town.near(s, one.pos(), 9.5, turn);
+
+			if (there != null && (from == null || Battle.watched(s, from.at()) && !Battle.watched(s, there.at()))) {
+				from = there;
+			}
+		}
+
 		Where place = from == null ? new Where(Where.PLANET, one.pos().add(6.0, 0.0, 0.0), 0.0F) : from;
 		int count = number == 0 || Night.help(s) ? 1 : 2;
 
-		for (Actor jaw : Fights.pack(s, "m8.r" + number, "fogjaw", count, place)) {
-			Fights.prey(jaw, one);
+		for (int i = 0; i < count; i++) {
+			String key = "m8.r" + number + "." + i;
+			// (One after the other out of the same corner.)
+			s.after(i * 14, () -> Fights.prey(Fights.group(Fights.creature(s, key, "fogjaw", place), "m8.r" + number), one));
 		}
 
 		s.set("tmp.m8.after." + after);
@@ -314,7 +327,7 @@ final class OnTheRope {
 				Fights.prey(other, null);
 				Fights.calm(other);
 				other.safe = true;
-				s.walk(other, Town.away(s, other.pos(), s.pos(), 14.0), 6.0, () -> s.dismiss(other.key));
+				Town.leaves(s, other, s.pos(), 14.0, 6.0, 3);
 			}
 		}
 

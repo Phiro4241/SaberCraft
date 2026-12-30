@@ -307,7 +307,7 @@ final class Shift {
 			man.name = "who.s3.foreman";
 			man.name = "who.s3.foreman";
 			s.sound("voyage.bell_low", new Vec3(345.0, 90.0, 340.0), 0.8F, 1.0F);
-			s.walk(man, Where.map(333.0, Memory.F, 359.6, 90.0F), 2.3, () -> s.dismiss("s3.foreman"));
+			s.walk(man, Where.map(333.0, Memory.F, 359.6, 90.0F), 2.3, () -> s.gone("s3.foreman"));
 			s.after(34, () -> s.bark("s3.foreman", "s3.shift"));
 		});
 		s.after(150, () -> Droid.line(s, 109));

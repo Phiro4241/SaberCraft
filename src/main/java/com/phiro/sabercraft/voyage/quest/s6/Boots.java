@@ -210,7 +210,7 @@ public final class Boots {
 			Actor actor = s.actor(key);
 
 			if (actor != null) {
-				s.walk(actor, Where.map(447.0, 60.8, 33.5, -90.0F), 1.9, () -> s.dismiss(key));
+				s.walk(actor, Where.map(447.0, 60.8, 33.5, -90.0F), 1.9, () -> s.gone(key));
 			}
 		}
 	}

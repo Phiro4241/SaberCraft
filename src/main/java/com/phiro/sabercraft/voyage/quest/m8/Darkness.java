@@ -409,7 +409,7 @@ final class Darkness {
 					Actor one = s.actor("m8.stairs." + i);
 
 					if (one != null) {
-						s.after(20 + i * 8, () -> s.walk(one, Where.of("upper.square"), 3.8, () -> s.dismiss(one.key)));
+						s.after(20 + i * 8, () -> s.walk(one, Where.of("upper.square"), 3.8, () -> s.gone(one.key)));
 					}
 				}
 			}

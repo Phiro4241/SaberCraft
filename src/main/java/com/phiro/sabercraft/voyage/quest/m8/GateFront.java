@@ -148,7 +148,7 @@ final class GateFront {
 		vosk.hold("pistol");
 		vosk.act("point");
 		s.after(10, () -> s.bark("m8.officer", "m8.land.5"));
-		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
+		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.gone("m8.officer")));
 		// (They have only just come round the corner: a moment to see the box and those behind the field.)
 		Fights.truce(s, 80);
 		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 2), MEN);

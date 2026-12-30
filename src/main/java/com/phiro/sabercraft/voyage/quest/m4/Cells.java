@@ -204,7 +204,7 @@ public final class Cells {
 				int k = n++;
 				actor.talk("");
 				s.after(10 + k * 16, () -> s.walk(actor, Where.of("fort.cells.stair"), speed, () -> {
-					s.walk(actor, Where.map(372.0 + k, 105.0, 119.0 + k * 0.5, 40.0F), speed, () -> s.dismiss(who));
+					s.walk(actor, Where.map(372.0 + k, 105.0, 119.0 + k * 0.5, 40.0F), speed, () -> s.gone(who));
 
 					if (k == 0) {
 						s.bark(who, "m4.gate.wim");

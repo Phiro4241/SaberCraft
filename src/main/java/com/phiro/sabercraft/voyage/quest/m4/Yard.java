@@ -219,7 +219,7 @@ public final class Yard {
 			man.stop();
 			man.act("");
 			String in = man.z < 112.0 ? "fort.mess" : "fort.power";
-			s.walk(man, Where.of(in), 2.6, () -> s.dismiss(man.key));
+			s.walk(man, Where.of(in), 2.6, () -> s.gone(man.key));
 		}
 	}
 

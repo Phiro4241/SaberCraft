@@ -196,7 +196,7 @@ final class QuayFront {
 		if (first == null || s.restored() || !Battle.watched(s, first.pos())) {
 			s.dismiss("m8.first");
 		} else if (!first.down()) {
-			s.walk(first, Town.away(s, first.pos(), s.pos(), 12.0), 6.0, () -> s.dismiss("m8.first"));
+			s.walk(first, Town.away(s, first.pos(), s.pos(), 12.0), 6.0, () -> s.gone("m8.first"));
 		}
 	}
 

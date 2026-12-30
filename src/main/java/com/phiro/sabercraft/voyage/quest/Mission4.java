@@ -66,7 +66,7 @@ public final class Mission4 {
 				kestrel.hold("");
 			}
 		})));
-		Hooks.on("m4.coffee", s -> s.walk("g.coffee", "fort.vaults", 1.7, () -> s.dismiss("g.coffee")));
+		Hooks.on("m4.coffee", s -> s.walk("g.coffee", "fort.vaults", 1.7, () -> s.gone("g.coffee")));
 		Hooks.on("m4.saber", s -> {
 			s.unset("tmp.unarmed");
 			s.unset("tmp.bound");

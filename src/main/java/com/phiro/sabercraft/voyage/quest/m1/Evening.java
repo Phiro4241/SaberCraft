@@ -232,7 +232,7 @@ public final class Evening {
 		// (Out of the door and on, to one side or the other.)
 		int i = LEAVE.indexOf(key);
 		Where on = i % 2 == 0 ? Where.map(307.5 - i * 0.3, 86.0, 270.8 + i % 3 * 0.5, -90.0F) : Where.map(283.2 + i * 0.3, 86.0, 270.6 + i % 3 * 0.5, 90.0F);
-		s.walk(actor, on, 1.15 + s.random.nextFloat() * 0.35, () -> s.dismiss(key));
+		s.walk(actor, on, 1.15 + s.random.nextFloat() * 0.35, () -> s.gone(key));
 	}
 
 	private static void room(VoyageSession s) {

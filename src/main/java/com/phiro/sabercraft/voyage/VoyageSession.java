@@ -1174,6 +1174,27 @@ public final class VoyageSession {
 		}
 	}
 
+	/** Somebody has got where they went: they are no longer about as soon as nobody looks at them there. */
+	public void gone(String key) {
+		Actor actor = this.actors.get(key);
+
+		if (actor != null) {
+			this.gone(actor, 200);
+		}
+	}
+
+	private void gone(Actor actor, int more) {
+		if (this.actors.get(actor.key) != actor) {
+			return;
+		}
+
+		if (more <= 0 || this.film != null || this.blind() || !actor.place.equals(this.place) || !Battle.watched(this, actor.pos())) {
+			this.dismiss(actor.key);
+		} else {
+			this.after(10, () -> this.gone(actor, more - 1));
+		}
+	}
+
 	/** Everyone and everything a quest had is given back. */
 	void release(String quest) {
 		for (Actor actor : List.copyOf(this.actors.values())) {

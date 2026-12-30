@@ -278,7 +278,7 @@ final class Night {
 
 				s.after(50, () -> {
 					s.dismiss(key);
-					s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.dismiss(bearer.key));
+					s.walk(bearer, Where.of("town.medic"), 3.0, () -> s.gone(bearer.key));
 				});
 			}
 		});
