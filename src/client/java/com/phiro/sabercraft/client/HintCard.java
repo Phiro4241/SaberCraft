@@ -166,9 +166,13 @@ public final class HintCard implements HudElement {
 		}
 	}
 
-	/** The second chapter: a film, a place's name in the middle of the picture, or hands that hold no blade (what the hints are about). */
+	/**
+	 * The second chapter: a film, a place's name in the middle of the picture, hands that hold no blade (what the hints are
+	 * about), or lines of its own that reach up to where the card stands (in a small window).
+	 */
 	private static boolean busy() {
-		return VoyageClient.active() && (FilmPlayer.running() || VoyageHud.titled() || VoyageClient.has("tmp.bound") || VoyageClient.has("tmp.unarmed"));
+		return VoyageClient.active() && (FilmPlayer.running() || VoyageHud.titled() || VoyageClient.has("tmp.bound") || VoyageClient.has("tmp.unarmed")
+				|| VoyageHud.lowest() > 0.0F && VoyageHud.lowest() < TOP + 2 * GAP + 44);
 	}
 
 	/**
