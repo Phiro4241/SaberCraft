@@ -107,17 +107,11 @@ public final class Loose {
 		return false;
 	}
 
-	/** In an overlay: takes a thing of the base away that stands at a place, wherever it hangs, and leaves the light of its cell. */
+	/** In an overlay: takes a thing of the base away that stands at a place, wherever it hangs (not one that shares its cell with something solid: that cell is an anchor again at once). */
 	public static void take(Canvas c, String id, double x, double y, double z) {
 		for (OsmaraMap.Prop prop : c.props()) {
 			if (prop.type().id.equals(id) && Math.abs(prop.x() - x) < 0.3 && Math.abs(prop.y() - y) < 0.3 && Math.abs(prop.z() - z) < 0.3) {
-				BlockPos cell = BlockPos.of(prop.cell());
-				BlockState there = c.get(cell.getX(), cell.getY(), cell.getZ());
-				c.unhang(cell, other -> other == prop);
-
-				if (there.is(Blocks.LIGHT)) {
-					c.set(cell.getX(), cell.getY(), cell.getZ(), there);
-				}
+				c.unhang(BlockPos.of(prop.cell()), other -> other == prop);
 			}
 		}
 	}

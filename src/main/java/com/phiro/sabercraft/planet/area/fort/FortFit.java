@@ -257,7 +257,7 @@ final class FortFit {
 		hall.lamp("lamp_cage", 401.5, 1.7, 113.9, 90, 0).lamp("lamp_cage", 391.5, 1.7, 118.5, -90, 2).lamp("lantern", 393.1, 0.45, 103.2, 0, 0).w("fort_arms", 113.6, 2.2, 1);
 		Works.glow(c, 392, 102, 99, 400, 121, 6, 12);
 		// (Somebody's things: they were to be thrown away long ago.)
-		hall.in("stool", 393.4, 0, 105.9, 20, 1).in("found_box", 393.4, 0.46, 105.9, 200, 0).in("found_lists", 393.4, 0.62, 102.6, 20, 0);
+		hall.in("stool", 393.4, 0, 105.9, 20, 1).in("found_box", 393.4, 0.52, 105.9, 200, 0).in("found_lists", 393.4, 0.62, 102.6, 20, 0);
 		hall.e("fort_papers", 100.6, 1.4, 2).in("vines_hung", 392.5, 3, 119.5, 0, 0);
 
 		l.alarm(401.5, 101.6, 109.6, 90);

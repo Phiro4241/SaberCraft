@@ -6,7 +6,6 @@ import net.minecraft.world.phys.AABB;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
-import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
@@ -428,14 +427,10 @@ final class Kelp {
 		c.prop("dive_bell", 644.6, y, 264.6, 20, 0);
 		c.prop("dive_suit", 639.4, y, 272.6, 170, 0);
 		c.prop("air_pump", 642.4, y, 273.0, 200, 0);
-		// (The tripod over it is a thing of its own: the kettle can be taken off.)
+		// (The tripod over it is a thing of its own; the kettle belongs to the mission: it can be taken off.)
 		c.prop("campfire", 640.6, y, 268.6, 0, 0);
 		c.prop("found_kettle", 640.6, y, 268.6, 0, 0);
-		c.mark("trench.rusk.kettle", 640.6, y + 0.74, 268.6, 0);
-		c.overlay("trench.kettle.off", () -> {
-			Loose.take(c, "found_kettle", 640.6, y, 268.6);
-			c.prop("found_kettle", 640.6, y, 268.6, 0, 1);
-		});
+		c.mark("trench.rusk.kettle", 640.6, y, 268.6, 0);
 		// (On the lid of the crate, the helmet beside it.)
 		c.prop("bench_note", 635.86, y + 0.905, 270.62, 75, 0);
 		c.mark("trench.rusk.note", 635.86, y + 0.93, 270.62, 75);

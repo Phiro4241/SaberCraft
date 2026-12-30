@@ -356,21 +356,17 @@ final class FoundThings {
 		k.beam(x0, y0, 0.003, x1, y1, 0.003, 0.011, 0.004);
 	}
 
-	/** Three bars leaning together over a fire, a hook on a chain: the kettle hangs from it (0), or stands on the ground beside (1). */
+	/** 0: three bars leaning together over a fire, a hook on a chain. 1: the kettle as it hangs from that hook. 2: the kettle on the ground beside. */
 	private static void kettle(Kit k) {
-		k.mat(CommonTiles.BOARD_GREY);
-
-		for (int i = 0; i < 3; i++) {
-			double a = i * 2.094 + 0.5;
-			k.bar(Math.cos(a) * 0.72, 0, Math.sin(a) * 0.72, -Math.cos(a) * 0.06, 1.42, -Math.sin(a) * 0.06, 0.026, 0.02, 5);
+		if (k.v == 0) {
+			tripod(k);
+			return;
 		}
 
-		k.mat(CommonTiles.IRON).bar(0, 1.3, 0, 0, 0.98, 0, 0.007, 0.007, 4).bar(0, 0.98, 0, 0.03, 0.95, 0, 0.007, 0.007, 4);
-
 		if (k.v == 1) {
-			k.at(0.92, 0, 0.5, 40);
-		} else {
 			k.at(0, 0.62, 0, 25);
+		} else {
+			k.at(0.92, 0, 0.5, 40);
 		}
 
 		int iron = 0xFF4C545C;
@@ -387,6 +383,17 @@ final class FoundThings {
 		}
 
 		k.end();
+	}
+
+	private static void tripod(Kit k) {
+		k.mat(CommonTiles.BOARD_GREY);
+
+		for (int i = 0; i < 3; i++) {
+			double a = i * 2.094 + 0.5;
+			k.bar(Math.cos(a) * 0.72, 0, Math.sin(a) * 0.72, -Math.cos(a) * 0.06, 1.42, -Math.sin(a) * 0.06, 0.026, 0.02, 5);
+		}
+
+		k.mat(CommonTiles.IRON).bar(0, 1.3, 0, 0, 0.98, 0, 0.007, 0.007, 4).bar(0, 0.98, 0, 0.03, 0.95, 0, 0.007, 0.007, 4);
 	}
 
 	/** A sick person's card in a metal clip, hung over the foot of a bed (its hook at the top, its face to +z). */

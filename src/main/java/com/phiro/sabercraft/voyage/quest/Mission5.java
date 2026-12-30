@@ -448,11 +448,13 @@ public final class Mission5 {
 		});
 
 
+		kettle(s);
+
 		if (!s.has("c2.kettle")) {
-			s.spot("m5.kettle", Where.of("trench.rusk.kettle").at()).text("m5.kettle").radius(0.8F).then(x -> {
+			s.spot("m5.kettle", Where.of("trench.rusk.kettle").at().add(0.0, 0.74, 0.0)).text("m5.kettle").radius(0.8F).then(x -> {
 				x.unspot("m5.kettle");
 				x.set("c2.kettle");
-				x.show("trench.kettle.off", true);
+				kettle(x);
 				x.sound("voyage.steam", fire.at(), 0.6F, 1.2F);
 				x.bark("me", "m5.camp.kettle");
 			});
@@ -465,6 +467,12 @@ public final class Mission5 {
 		if (s.every("m5.kelp", 240)) {
 			s.sound("voyage.kelp_hum", s.pos().add(s.random.nextDouble() * 20.0 - 10.0, 4.0, s.random.nextDouble() * 20.0 - 10.0), 1.0F, 0.9F + s.random.nextFloat() * 0.2F);
 		}
+	}
+
+	/** The kettle on its hook over the diver's fire, or on the ground beside it once somebody has taken it off. */
+	private static void kettle(VoyageSession s) {
+		s.dismiss("m5.pot");
+		s.cast("m5.pot", s.has("c2.kettle") ? "prop:found_kettle:2" : "prop:found_kettle:1", Where.of("trench.rusk.kettle"));
 	}
 
 	/** A few words the diver chalked onto a flat stone and set up by the way (the mark has the name of the text). */
