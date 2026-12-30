@@ -78,6 +78,8 @@ public final class FogWalk {
 					quiet(s);
 					Actor sefa = s.cast("sefa", Where.map(311.0, 86.0, 274.2, -50.0F)).hold("lantern");
 					sefa.act("lookout");
+					// (She has her say as well: over to where he is going to stand.)
+					s.after(30, () -> s.walk(sefa, Where.map(324.6, 86.0, 272.6, -70.0F), 3.4, () -> sefa.act("")));
 					Actor marl = s.cast("marl", "town.cantina.door").hold("lantern");
 					s.after(10, () -> s.bark("marl", "m1.marl.call"));
 					s.walk(marl, Where.map(326.4, 86.0, 270.2, -70.0F), 4.7, () -> marl.act("lookout"));

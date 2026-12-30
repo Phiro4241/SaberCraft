@@ -119,6 +119,9 @@ public final class Fights implements Feature {
 		}
 
 		Ways ways = s.ways(where.place());
+		Where seen = null;
+		// (If the first of them begins out of the player's sight, so do the others.)
+		boolean open = Battle.watched(s, where.at());
 
 		for (int turn = 0; turn < 12; turn++) {
 			double angle = (index + turn * 0.37) * Math.PI * 2.0 / Math.max(1, count - 1);
@@ -127,11 +130,17 @@ public final class Fights implements Feature {
 			double floor = ways.floor(at.x, at.y, at.z, 1.2);
 
 			if (!Double.isNaN(floor)) {
-				return new Where(where.place(), new Vec3(at.x, floor, at.z), where.yaw());
+				Where there = new Where(where.place(), new Vec3(at.x, floor, at.z), where.yaw());
+
+				if (open || !Battle.watched(s, there.at())) {
+					return there;
+				}
+
+				seen = seen == null ? there : seen;
 			}
 		}
 
-		return where;
+		return seen == null ? where : seen;
 	}
 
 	/**

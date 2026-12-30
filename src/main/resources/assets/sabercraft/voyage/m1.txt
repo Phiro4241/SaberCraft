@@ -89,6 +89,7 @@ dax: Na ja, es gab Streit. Mit einem alten Freund. Reden wir über was anderes. 
 dax: Wie kommst du denn darauf, dass ich jemandem Geld schulde? | What makes you think I owe anybody money?
 dax: ... Marl, dem Wirt. Vierhundert Credits. Und eine Entschuldigung, die ist schwieriger. | ... Marl, the landlord. Four hundred credits. And an apology, which is harder.
 @rorrak
+~: Aus dem Maschinenraum brummt es laut durch den Gang. | A loud growl comes down the corridor from the engine room.
 rorrak: Hrrraugh. Wruff. | Hrrraugh. Wruff.
 dax: Rorrak freut sich auf einen Tag am Meer. Ich hab ihm noch nicht gesagt, dass es dort keins mehr gibt. <<set m1.dax>> | Rorrak's looking forward to a day at the seaside. I haven't told him yet that there's no sea left.
 -> END
