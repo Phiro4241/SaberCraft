@@ -229,7 +229,8 @@ $m8.tied.3 = Drei! Geh nicht so nah an den Rand! | Three! Don't go so close to t
 $m8.tied.4 = Vier! Nur noch eins! | Four! Just one more!
 $m8.tied.5 = Fünf! Bleib drauf, ich ziehe euch ran! | Five! Stay on, I'll pull you in!
 $m8.fell = Du bist in den Nebel gefallen. Die Leiter führt wieder nach oben. | You've fallen into the fog. The ladder leads back up.
-$m8.fell.1 = Alles in Ordnung? Hier unten ist es weich. Versuch es gleich noch mal! | Are you all right? It's soft down there. Have another go!
+$m8.fell.boat = Du bist in den Nebel gefallen und kletterst zurück ins Boot. | You've fallen into the fog and climb back into the boat.
+$m8.fell.1 = Alles in Ordnung? Da unten ist es weich. Versuch es gleich noch mal! | Are you all right? It's soft down there. Have another go!
 $m8.fell.2 = Drück in der Luft noch mal ab! Du kannst doch zweimal springen! | Kick off again in mid-air! You can jump twice, can't you?
 $m8.ducks = Sieht aus wie eine Entenfamilie. Papa hätte gelacht. | They look like a family of ducks. Dad would have laughed.
 

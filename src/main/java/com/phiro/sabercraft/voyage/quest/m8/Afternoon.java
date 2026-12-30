@@ -25,6 +25,8 @@ public final class Afternoon {
 	static final double DARK = 18.9;
 	/** What there is to spend; one thing costs two, or one with help. */
 	static final int LIGHT = 10;
+	/** How high the fog stands at the beginning: at the foot of the slipway. */
+	private static final float LOW = 0.74F;
 
 	/** One of the eight: who asks for it, where they stand, what is set when it is done, who makes it go faster. */
 	record Task(String id, String done, String who, Where at, Predicate<VoyageSession> helped) {
@@ -74,14 +76,14 @@ public final class Afternoon {
 	static void clock(VoyageSession s) {
 		int light = s.count("m8.light");
 		double hour = hour(light);
+		// (First: whoever comes back to it finds the fog where it was.)
+		s.tideHold(LOW + 0.016F * Math.min(LIGHT, light));
 
 		if (s.restored() || Math.abs(s.hour() - hour) > 2.0) {
 			s.hour(hour);
 		} else if (s.hour() < hour - 0.01) {
 			s.hourTo(hour, 170);
 		}
-
-		s.tideHold(0.74F + 0.016F * Math.min(LIGHT, light));
 	}
 
 	/** While one is at something the light goes on by itself, but never further than it costs. */
@@ -179,13 +181,23 @@ public final class Afternoon {
 					if (s.near("town.quay.lamp", 7.0) && !s.has("tmp.m8.hail")) {
 						s.set("tmp.m8.hail");
 
-						// (Whatever the hour was: from here on it is that afternoon.)
-						if (Math.abs(s.hour() - FROM) > 0.2) {
+						// (Whatever the hour was: from here on it is that afternoon, and the fog lies at the foot of the slipway.)
+						if (Math.abs(s.hour() - FROM) > 0.2 || Math.abs(s.tide() - LOW) > 0.1F) {
 							s.fade(12, 14, 16, "");
-							s.after(14, () -> s.hour(FROM));
+							s.after(14, () -> {
+								s.tideHold(LOW);
+								s.hour(FROM);
+								s.tideNow();
+							});
+						} else {
+							s.tideHold(LOW);
 						}
 
 						s.after(34, () -> s.bark("sefa", "m8.ready.3"));
+					} else if (s.has("tmp.m8.hail") && !s.near("town.quay.lamp", 48.0)) {
+						// Gone again without a word: that afternoon can wait.
+						s.unset("tmp.m8.hail");
+						s.tideFree();
 					}
 				})
 				.until("m8.list");

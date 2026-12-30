@@ -113,7 +113,8 @@ public final class OsmaraClient {
 		// The clock runs on between the server's words, and is drawn gently to what it said.
 		double off = wrap(to.hour() - hour);
 		hour = hour + to.speed() + (Math.abs(off) < 0.05 ? off * 0.02 : off * 0.04);
-		tide += Math.clamp(to.tide() - tide, -0.06F, 0.06F);
+		// (Never slower than the server lets it rise: what floats on it would hang in the air.)
+		tide += Math.clamp((to.tide() - tide) * 0.2F, -0.1F, 0.1F);
 		weather += Math.clamp(to.weather() - weather, -0.004F, 0.004F);
 		state = to.later();
 

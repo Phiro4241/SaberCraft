@@ -180,7 +180,8 @@ final class VoyageSteps {
 
 				if (aired == 0) {
 					this.key(GLFW.GLFW_KEY_SPACE, i >= run);
-					aired = !now.ground && i > run ? 1 : 0;
+					// (Only a step down is not a jump.)
+					aired = !now.ground && now.speed.y > 0.1 ? 1 : 0;
 				} else {
 					aired++;
 					again |= now.speed.y < 0.12;

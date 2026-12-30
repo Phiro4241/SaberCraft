@@ -6,6 +6,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -44,6 +45,7 @@ final class Moorings {
 				// (Crabs would sit on the first boat.)
 				.enter(s -> Wildlife.quiet(s, true))
 				.leave(s -> Wildlife.quiet(s, false))
+				.leave(s -> decks(s, false))
 				.talk("juna", "m8.boats.juna")
 				.talk("tamsin", "m8.boats.tamsin")
 				.part("tied", s -> s.count("m8.tied") >= LIE.length)
@@ -122,6 +124,7 @@ final class Moorings {
 		int tied = s.count("m8.tied");
 
 		if (tied < LIE.length && TOP - now(s, tied).y < 0.6 && s.spot("m8.tie." + tied) == null) {
+			decks(s, true);
 			s.spot("m8.tie." + tied, at(tied).add(0.0, 0.9, 0.0)).text("m8.tie").hold(16).radius(1.3F).reach(3.2F).then(x -> {
 				x.unspot("m8.tie." + tied);
 				x.count("m8.tied", tied + 1);
@@ -129,6 +132,25 @@ final class Moorings {
 				x.overhear("juna", "m8.tied." + (tied + 1));
 				knots(x);
 			});
+		}
+	}
+
+	/** The leap finds their decks (it carries further than from one to the next, and past them). */
+	private static void decks(VoyageSession s, boolean there) {
+		if (there == s.has("tmp.m8.decks")) {
+			return;
+		}
+
+		s.set("tmp.m8.decks", there);
+
+		for (int i = 0; i < LIE.length; i++) {
+			Vec3 deck = at(i).add(0.0, 0.5, 0.0);
+
+			if (there) {
+				Force.ledge(s, deck);
+			} else {
+				Force.noLedge(s, deck);
+			}
 		}
 	}
 
@@ -144,7 +166,7 @@ final class Moorings {
 			// Beside it: back up to the last one that is tied.
 			if (s.pos().y < now(s, 0).y - 3.2 && s.pos().x > 338.0 && !s.has("tmp.m8.fell")) {
 				s.set("tmp.m8.fell");
-				s.fade(6, 8, 12, "m8.fell");
+				s.fade(6, 8, 12, "m8.fell.boat");
 				s.after(9, () -> {
 					int back = Math.max(0, s.count("m8.tied") - 1);
 					s.tp(new Where(Where.PLANET, now(s, back).add(0.0, 0.6, 0.0), Where.look(at(back), at(Math.min(LIE.length - 1, back + 1)))));
@@ -158,6 +180,7 @@ final class Moorings {
 
 		if (!s.has("tmp.m8.pull")) {
 			s.set("tmp.m8.pull");
+			decks(s, false);
 			s.sound("voyage.engine_pass", Where.of("town.slip.foot").at(), 0.8F, 1.3F);
 			s.after(24, () -> {
 				s.sound("voyage.boat_loop", at(0), 1.4F, 0.9F);

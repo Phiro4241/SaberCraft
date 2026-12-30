@@ -107,6 +107,10 @@ public final class Force implements Feature {
 		ForceData.of(s).ledges.add(at);
 	}
 
+	public static void noLedge(VoyageSession s, Vec3 at) {
+		ForceData.of(s).ledges.remove(at);
+	}
+
 	/** Whether the light of the blade held up falls on that place. */
 	public static boolean shines(VoyageSession s, Vec3 at) {
 		return ForceData.of(s).shining >= 0 && at.distanceToSqr(s.pos()) < 36.0;
