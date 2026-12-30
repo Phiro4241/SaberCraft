@@ -46,6 +46,11 @@ public record Where(String place, Vec3 at, float yaw) {
 		return name.startsWith("falcon:") ? ABOARD.containsKey(name.substring(7)) : OsmaraMap.get().hasMark(name);
 	}
 
+	/** Whether a point is one of the ship's own space (its rooms lie at small numbers, the land at large ones). */
+	static boolean isAboard(Vec3 at) {
+		return at.x < 64.0 && at.z < 64.0 && at.y < 24.0;
+	}
+
 	public static Where map(double x, double y, double z, float yaw) {
 		return new Where(PLANET, new Vec3(x, y, z), yaw);
 	}

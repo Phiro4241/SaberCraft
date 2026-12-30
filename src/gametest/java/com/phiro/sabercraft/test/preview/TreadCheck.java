@@ -133,7 +133,7 @@ final class TreadCheck {
 
 			com.phiro.sabercraft.voyage.Ways ways = com.phiro.sabercraft.voyage.Ways.over(part[3].equals("-") ? Set.of() : new HashSet<>(List.of(part[3].split(","))));
 			net.minecraft.world.phys.Vec3 before = point(part[1]);
-			List<net.minecraft.world.phys.Vec3> way = ways.find(before, point(part[2]), 60000);
+			List<net.minecraft.world.phys.Vec3> way = ways.find(before, point(part[2]), 600000);
 			double length = 0.0;
 			StringBuilder up = new StringBuilder();
 

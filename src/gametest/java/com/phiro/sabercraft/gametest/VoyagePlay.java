@@ -2137,7 +2137,8 @@ public final class VoyagePlay {
 
 	/** Goes to somebody (or to a thing to use) on foot, looks at them and presses the use key: all as a player does it. */
 	private void meet(String key, double seconds) {
-		boolean person = this.compute(s -> who(s, key) != null);
+		// (A thing to use may lie on a prop that goes by the same name.)
+		boolean person = this.compute(s -> s.spot(key) == null && who(s, key) != null);
 		String saw = "no place to stand";
 
 		// (Whoever walks meanwhile is gone after.)
@@ -2161,7 +2162,7 @@ public final class VoyagePlay {
 	/** Where one can stand to speak to somebody (or to use something), the best place first. */
 	private List<Vec3> places(String key) {
 		return this.compute(s -> {
-			com.phiro.sabercraft.voyage.Actor actor = who(s, key);
+			com.phiro.sabercraft.voyage.Actor actor = s.spot(key) == null ? who(s, key) : null;
 
 			if (actor == null && s.spot(key) == null) {
 				throw new IllegalStateException("nobody and nothing by that name: " + key);

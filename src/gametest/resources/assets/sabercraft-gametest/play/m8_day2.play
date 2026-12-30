@@ -55,7 +55,7 @@ run set m8.b.3
 run set m8.on.barricades
 until at:m8.barricades 3
 at 287 86 262.2 -90 5; wait 50; shot d2_bar1
-at 305.6 86.0 262.6 -46.0 14.7; wait 10; hold j; wait 14; look 59.0 14.0; until m8.b.4 8; release
+at 305.6 86.0 262.6 -46.0 14.7; wait 10; hold j; wait 14; at 304.2 86.0 264.4 31.3 14.9; until m8.b.4 8; release
 until at:m8.afternoon 25; expect c2.barricades; expect m8.light=5
 
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=5,m8.light=5

@@ -1262,10 +1262,19 @@ public final class VoyageSession {
 		return ways;
 	}
 
-	/** Lays out a thing to use for the quest whose code runs (gone when its stage is over). */
+	/**
+	 * Lays out a thing to use for the quest whose code runs (gone when its stage is over). It lies ashore
+	 * or aboard by where that point is, not by where the player is: a stage also begins while they are in
+	 * their ship, as after a break they took there.
+	 */
 	public Spot spot(String id, Vec3 at) {
-		Spot spot = new Spot(id, this.place, at);
-		return this.spot(spot);
+		String place = this.place;
+
+		if (!place.equals(Where.SPACE)) {
+			place = Where.isAboard(at) ? Where.FALCON : Where.PLANET;
+		}
+
+		return this.spot(new Spot(id, place, at));
 	}
 
 	public Spot spot(String id, String where) {
