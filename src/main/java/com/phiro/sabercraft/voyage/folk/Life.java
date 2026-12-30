@@ -474,6 +474,15 @@ public final class Life {
 
 	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
 	public void settle(VoyageSession s) {
+		if (ready()) {
+			// (Also those a quest brought in by itself and has just given back.)
+			for (String who : Day.all().keySet()) {
+				if (s.actor(who) != null) {
+					this.cast(s, who, true);
+				}
+			}
+		}
+
 		for (Soul soul : List.copyOf(this.souls.values())) {
 			if (!soul.named || s.actor(soul.key) != soul.a || this.lend(soul)) {
 				continue;
