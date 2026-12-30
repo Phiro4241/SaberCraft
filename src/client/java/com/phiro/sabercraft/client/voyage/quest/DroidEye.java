@@ -37,6 +37,8 @@ public final class DroidEye implements HudElement {
 	}
 
 	private static final List<Written> LINES = new ArrayList<>();
+	/** Where his words stood last: from the left, from above, how wide. */
+	private static final List<int[]> ROWS = new ArrayList<>();
 	private static int shown;
 
 	private DroidEye() {
@@ -106,7 +108,8 @@ public final class DroidEye implements HudElement {
 	private static void labels(GuiGraphicsExtractor graphics, Minecraft client, int width, int height) {
 		Vec3 eye = ActorScene.eye();
 		List<ActorView> named = new ArrayList<>();
-		List<int[]> taken = new ArrayList<>();
+		// (Nor on what he has written.)
+		List<int[]> taken = new ArrayList<>(ROWS);
 
 		for (ActorView actor : ActorScene.actors()) {
 			if (actor.def.name().startsWith("s3.tag.")) {
@@ -169,6 +172,7 @@ public final class DroidEye implements HudElement {
 		// (Up on the left: low in the picture stand what others say and what one may do.)
 		int most = Math.min(230, width / 2 - 40);
 		int y = 38;
+		ROWS.clear();
 
 		for (int i = 0; i < LINES.size(); i++) {
 			Written written = LINES.get(i);
@@ -188,6 +192,7 @@ public final class DroidEye implements HudElement {
 
 			for (int row = 0; row < rows.size(); row++) {
 				int wide = font.width(rows.get(row));
+				ROWS.add(new int[] {29, y + row * 11, wide});
 				graphics.fill(29, y + row * 11 - 2, 29 + wide + 6, y + row * 11 + 9, alpha * 5 / 8 << 24 | 0x140E06);
 				graphics.text(font, rows.get(row), 32, y + row * 11, alpha << 24 | AMBER, false);
 			}
