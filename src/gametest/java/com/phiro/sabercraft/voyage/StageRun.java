@@ -308,7 +308,7 @@ public final class StageRun {
 
 			Ways ways = s.on(Where.PLANET) ? this.book.maps.computeIfAbsent(Set.copyOf(s.overlays()), Ways::over) : s.ways(s.place());
 			double floor = ways.floor(goal.at().x, goal.at().y - 1.6, goal.at().z, 3.0);
-			Vec3 to = new Vec3(goal.at().x, Double.isNaN(floor) ? goal.at().y - 1.6 : floor, goal.at().z);
+			Vec3 to = beside(s, ways, new Vec3(goal.at().x, Double.isNaN(floor) ? goal.at().y - 1.6 : floor, goal.at().z));
 			String before = this.told();
 			s.tp(new Where(goal.place(), to, s.player().getYRot()));
 			this.cut = true;
@@ -330,6 +330,24 @@ public final class StageRun {
 				return;
 			}
 		}
+	}
+
+	/** Where one would stand to speak to whoever is there: a step before them, not in their place. */
+	private static Vec3 beside(VoyageSession s, Ways ways, Vec3 at) {
+		if (s.actors().stream().noneMatch(a -> !a.hidden && s.on(a.place) && a.radius > 0.0F && a.pos().distanceTo(at) < 0.9)) {
+			return at;
+		}
+
+		for (int i = 0; i < 8; i++) {
+			Vec3 to = at.add(Math.cos(i * Math.PI / 4.0) * 1.3, 0.0, Math.sin(i * Math.PI / 4.0) * 1.3);
+			double floor = ways.ground(to.x, at.y, to.z, 0.6);
+
+			if (!Double.isNaN(floor) && !ways.touches(to.x, floor, to.z) && s.actors().stream().noneMatch(a -> !a.hidden && s.on(a.place) && a.pos().distanceTo(to) < 0.9)) {
+				return new Vec3(to.x, floor, to.z);
+			}
+		}
+
+		return at;
 	}
 
 	private String told() {
