@@ -763,10 +763,11 @@ public final class Life {
 		soul.walker.go(s, home, this.alarm ? 3.8 : soul.speed * 1.3, Stop.Acted.NONE, () -> this.rests(s, soul));
 	}
 
-	/** Home before their time: by night they sleep, by day they lie awake there; whatever they were busy with has stayed where it was. */
+	/** Home before their time: by night they sleep, by day (and while the town is in danger) they lie awake there; whatever they were busy with has stayed where it was. */
 	private void rests(VoyageSession s, Soul soul) {
 		boolean lies = soul.a.pose == Actor.Pose.LIE;
-		soul.act(new Stop.Acted(!lies ? "" : s.hour() > 21.0 || s.hour() < 7.0 ? "sleep" : "listen", "_"));
+		boolean sleeps = (s.hour() > 21.0 || s.hour() < 7.0) && !this.alarm && !s.active("m8");
+		soul.act(new Stop.Acted(!lies ? "" : sleeps ? "sleep" : "listen", "_"));
 
 		if (lies) {
 			soul.a.held = "";
