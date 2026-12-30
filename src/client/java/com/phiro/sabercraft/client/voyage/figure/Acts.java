@@ -547,6 +547,13 @@ final class Acts {
 
 				s.v[Stance.BROW] = 0.2F;
 			}
+			case "aloft" -> {
+				// A lantern as high as the arm goes, so that others see it from afar. (A little before the shoulder: it hangs clear of the arm.)
+				reach(s, -1, 0.44F, 1.9F + 0.008F * Mth.sin(t * 1.3F), 0.33F).elbow(-1, 0.95F, -0.35F, 0.0F).wrist(-1, 0.0F, 0.35F, 1.0F, 0.0F, 1.0F, 0.0F);
+				s.add(Stance.SHRUG_R, 0.07F);
+				s.add(Stance.BACK_ROLL, 5.0F);
+				s.v[Stance.BROW] = 0.2F;
+			}
 			case "lookout" -> {
 				float scan = Moves.plateau(m, 0.2F, 49) * 32.0F;
 				s.add(Stance.HEAD_YAW, scan * 0.7F);

@@ -255,7 +255,8 @@ public class Phase32GameTest implements FabricClientGameTest {
 			boolean on = this.context.computeOnClient(client -> StoryClient.endedForTest());
 			int credit = this.context.computeOnClient(client -> StoryHud.creditAgeForTest());
 
-			if (on && age < 50 && credit >= 0) {
+			// (The age the text itself had when the credit was first drawn: on a slow machine many ticks go by between two questions.)
+			if (credit >= 0 && credit < 50) {
 				early = credit;
 			}
 

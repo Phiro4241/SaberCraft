@@ -388,7 +388,7 @@ final class DockModels {
 	 * with its lid on, where a town and a station would have been shown.
 	 */
 	private static void plan(Kit k) {
-		k.mat(CommonTiles.WOOD_BROWN).bev(-0.6, 0.72, -0.42, 0.6, 0.77, 0.42, 0.015).box(-0.52, 0.62, -0.34, 0.52, 0.72, 0.34);
+		k.mat(CommonTiles.WOOD_BROWN).bev(-0.6, 0.72, -0.42, 0.6, 0.77, 0.42, 0.015, Kit.ALL).box(-0.52, 0.62, -0.34, 0.52, 0.72, 0.34);
 
 		for (int s = -1; s <= 1; s += 2) {
 			for (int e = -1; e <= 1; e += 2) {

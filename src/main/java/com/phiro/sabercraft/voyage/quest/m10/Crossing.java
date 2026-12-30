@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
@@ -25,6 +27,11 @@ public final class Crossing {
 	private static final float FAST = 0.66F;
 	/** Up to here nobody gets, however fast, before what is under them has shown itself. */
 	private static final double WAITS = 578.0;
+	/** Where the others lie when one sets out: on open fog beside and behind the player. */
+	private static final double[][] LIE = {{357.5, 270.5}, {355.0, 290.0}, {356.0, 262.0}, {366.0, 294.0}, {363.0, 255.0}, {361.0, 300.0}, {370.0, 248.5}, {372.0, 303.0}};
+	/** How far ahead a boat looks for rocks (blocks), and how far it turns within a tick (degrees). */
+	private static final int AHEAD = 13;
+	private static final double TURN = 3.2;
 
 	/** Somebody in a boat: where they stand or sit in it. */
 	private record Seat(Actor who, double left, double up, double ahead) {
@@ -37,6 +44,9 @@ public final class Crossing {
 		final double back;
 		final double side;
 		double speed;
+		/** Where it is going (radians, 0 = east, growing southwards), and to which side it last went round something. */
+		double course;
+		int round = 1;
 
 		Boat(Actor hull, double back, double side) {
 			this.hull = hull;
@@ -116,7 +126,8 @@ public final class Crossing {
 		}
 
 		for (Boat boat : sail.boats) {
-			Vec3 to = place(sail, boat, s.pos());
+			int at = sail.boats.indexOf(boat) - 1;
+			Vec3 to = at < 0 ? place(sail, boat, s.pos()) : new Vec3(LIE[at][0], 0.0, LIE[at][1]);
 			boat.hull.x = to.x;
 			boat.hull.y = fog();
 			boat.hull.z = to.z;
@@ -161,12 +172,27 @@ public final class Crossing {
 		double dz = to.z - hull.z;
 		double off = Math.hypot(dx, dz);
 		double wanted = sail.beat == 2 || sail.beat == 3 ? Math.min(0.03, off * 0.02) : Math.min(FAST, off * 0.055);
-		boat.speed += Mth.clamp(wanted - boat.speed, -0.012, 0.012);
+
+		if (dx * sail.way.x + dz * sail.way.z < 0.0) {
+			// (Its place is still behind it: it lies there until the others are far enough ahead.)
+			wanted = 0.0;
+		}
+
+		double course = off > 0.4 ? course(boat, Math.atan2(dz, dx), off) : Double.NaN;
+
+		if (Double.isNaN(course)) {
+			wanted = 0.0;
+		} else {
+			double turn = Math.toRadians(TURN);
+			boat.course += Mth.clamp(Math.toRadians(Mth.wrapDegrees(Math.toDegrees(course - boat.course))), -turn, turn);
+		}
+
+		boat.speed += Mth.clamp(wanted - boat.speed, wanted == 0.0 ? -0.03 : -0.012, 0.012);
 
 		if (off > 0.4) {
-			hull.x += dx / off * boat.speed;
-			hull.z += dz / off * boat.speed;
-			float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+			hull.x += Math.cos(boat.course) * boat.speed;
+			hull.z += Math.sin(boat.course) * boat.speed;
+			float yaw = (float) Math.toDegrees(boat.course) - 90.0F;
 
 			if (boat.speed > 0.05) {
 				hull.yaw += Mth.clamp(Mth.wrapDegrees(yaw - hull.yaw), -1.6F, 1.6F);
@@ -178,6 +204,46 @@ public final class Crossing {
 		hull.driven = (float) boat.speed;
 		hull.headYaw = hull.yaw;
 		carry(s, boat);
+	}
+
+	/** The way there, round whatever stands out of the fog (NaN: there is none just now). */
+	private static double course(Boat boat, double there, double off) {
+		double needed = Math.min(AHEAD, off);
+
+		if (open(boat, there) >= needed) {
+			return there;
+		}
+
+		for (int i = 1; i <= 10; i++) {
+			for (int side = 1; side >= -1; side -= 2) {
+				double other = there + Math.toRadians(i * 11.0) * boat.round * side;
+
+				if (open(boat, other) >= Math.min(needed, 8.0)) {
+					boat.round *= side;
+					return other;
+				}
+			}
+		}
+
+		return Double.NaN;
+	}
+
+	/** How far a boat gets in that direction before it touches something. */
+	private static double open(Boat boat, double course) {
+		double x = Math.cos(course);
+		double z = Math.sin(course);
+
+		for (int far = 2; far <= AHEAD; far++) {
+			for (double wide = -1.6; wide <= 1.7; wide += 1.6) {
+				BlockState state = OsmaraMap.get().at(Mth.floor(boat.hull.x + x * far - z * wide), Mth.floor(fog() + 0.1), Mth.floor(boat.hull.z + z * far + x * wide));
+
+				if (state != null && !state.isAir() && state.blocksMotion()) {
+					return far - 1.0;
+				}
+			}
+		}
+
+		return AHEAD;
 	}
 
 	private static void carry(VoyageSession s, Boat boat) {

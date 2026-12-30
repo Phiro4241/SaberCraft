@@ -141,8 +141,8 @@ final class Taken {
 
 	static Film comes() {
 		Film film = Film.of("m8.comes").stand(s -> PLAYER).end(s -> PLAYER).music("none");
-		// Out over the edge: nothing. A step, and one that is heavier.
-		film.shot(110, Point.at(339.4, 88.0, 259.9), Point.at(355.0, 87.0, 264.0), Point.at(339.8, 87.9, 260.0), Point.at(355.0, 87.0, 264.0)).without().fadeIn(12)
+		// Out over the edge: nothing. A step, and one that is heavier. (Seen from well above the fog: right at its surface there is only a flat wall of colour.)
+		film.shot(110, Point.at(338.6, 89.7, 259.7), Point.at(355.0, 86.9, 264.0), Point.at(339.2, 89.4, 259.8), Point.at(355.0, 86.9, 264.0)).without().fadeIn(12)
 				.at(0, s -> with(s, "jorin", jorin -> {
 					jorin.at(Where.map(366.0, 86.0, 265.0, 90.0F));
 					jorin.ride(Track.from(366.0, 86.0, 265.0).to(170, COMES.at().x, 86.0, COMES.at().z).to(52, CORNER.at().x, 86.0, CORNER.at().z).level(), null);

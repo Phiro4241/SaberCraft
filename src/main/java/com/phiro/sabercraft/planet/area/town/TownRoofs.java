@@ -27,7 +27,7 @@ final class TownRoofs {
 		TownKit.mark(c, "roofs.2", 279.0, MarketPlace.planks(13.4), 260.4, 180);
 		MarketWhale.Spot s = MarketWhale.at(24.1);
 		TownKit.mark(c, "roofs.3", s.x(), MarketPlace.planks(24.1), s.z(), 85);
-		c.prop("look_bird", 288.5, 99.72, 265.245, 180, 0);
+		c.prop("look_bird", 288.5, 99.72, 265.372, 180, 0);
 
 		// Over the cloth stall to the gulls: it hangs through and swings.
 		double[] d = {275.4, MarketPlace.planks(9.4), 259.0};

@@ -510,6 +510,8 @@ public final class RingFilms {
 				.free()
 				.at(0, s -> {
 					s.showNow("choir.singer", true);
+					// (The one at the last stone stood on a plate that goes down now.)
+					s.dismiss("m10.kid");
 					Actor jorin = s.actor("jorin");
 					jorin.brain = null;
 					jorin.at(Where.map(693.4, 16.0, 369.5, -5.0F));

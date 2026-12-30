@@ -104,7 +104,7 @@ final class Field {
 		lie(c, "boat_row", 407.4, 618.8, 0.3, 10, 0, -10, 7);
 		lie(c, "boat_fishing_broken", 352.4, 616.4, 0.5, 60, 0, 0, 2);
 		lie(c, "hull_bow", 394.4, 633.6, 0.9, 200, 20, 10, 0);
-		lie(c, "boat_row_broken", 330.4, 606.8, 0.15, 65, 0, 10, 1);
+		lie(c, "boat_row_broken", 321.2, 612.0, 0.15, 65, 0, 10, 1);
 		Leaning.firm(c, "mast", 390.4, Y, 611.4, 30, 10, -20, 2.5, 3);
 		Leaning.firm(c, "mast", 402.6, c.ground(402.6, 634.0, Y + 1), 634.0, 70, -10, 10, 3.0, 1);
 		Leaning.firm(c, "tide_gauge", 396.6, Y, 620.8, 20, 0, 10, 1.6, 0);

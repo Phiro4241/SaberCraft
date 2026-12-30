@@ -199,10 +199,57 @@ public final class Grid {
 				continue;
 			}
 
-			actor.y = step(s, actor, floor);
+			Vec3 even = actor.key.contains(".craft.") ? null : even(s, new Vec3(actor.x, floor, actor.z));
+
+			if (even != null) {
+				actor.x = even.x;
+				actor.y = even.y;
+				actor.z = even.z;
+			} else {
+				actor.y = step(s, actor, floor);
+			}
 		}
 
 		return all;
+	}
+
+	/** As near as can be, where both feet find the same ground and nothing is in the way (null: nowhere within two steps). */
+	private static @Nullable Vec3 even(VoyageSession s, Vec3 at) {
+		for (int far = 0; far <= 6; far++) {
+			for (int i = 0; i < (far == 0 ? 1 : 12); i++) {
+				double x = at.x + Math.cos(i * Math.PI / 6.0) * far * 0.25;
+				double z = at.z + Math.sin(i * Math.PI / 6.0) * far * 0.25;
+				double top = top(s, x, at.y, z);
+				boolean even = !Double.isNaN(top);
+
+				for (int corner = 0; even && corner < 4; corner++) {
+					even = Math.abs(top(s, x + (corner % 2 == 0 ? -0.26 : 0.26), at.y, z + (corner < 2 ? -0.26 : 0.26)) - top) < 0.07;
+				}
+
+				if (even && s.level().noCollision(new AABB(s.world(new Vec3(x - 0.28, top + 0.08, z - 0.28)), s.world(new Vec3(x + 0.28, top + 1.75, z + 0.28))))) {
+					return new Vec3(x, top, z);
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/** The highest thing at that very point one could step up or down to from there (NaN: nothing). */
+	private static double top(VoyageSession s, double x, double y, double z) {
+		Vec3 at = s.world(new Vec3(x, y, z));
+		AABB line = new AABB(at.x - 0.01, at.y - 1.1, at.z - 0.01, at.x + 0.01, at.y + 0.62, at.z + 0.01);
+		double top = Double.NaN;
+
+		for (VoxelShape shape : s.level().getBlockCollisions(null, line)) {
+			for (AABB part : shape.toAabbs()) {
+				if (part.intersects(line) && part.maxY < at.y + 0.62 && !(part.maxY <= top)) {
+					top = part.maxY;
+				}
+			}
+		}
+
+		return top - at.y + y;
 	}
 
 	/** With one foot on a step they stand on it, not in it: the highest thing under both their feet that one could step up to. */

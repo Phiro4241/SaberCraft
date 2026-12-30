@@ -1018,7 +1018,8 @@ public final class PlanetFloats {
 			".*(hung|chain|chime|chandelier|curtain|ceiling|ribbons|vines|kelp_line|kelp_hang|names_float|bell_great$|crane_hook|fort_magnet|rope_ladder|mist_floats|mist_rope|mist_pulley).*");
 	private static final java.util.regex.Pattern STICKS = java.util.regex.Pattern.compile(
 			"(porthole|map_wall|clock_wall|poster|picture|photos|sign_scratch|sign_board|relief|lamp_cage|lamp_wall|shelf_.*|mooring_ring|pipe_valve|fan_wall|vent_wall|crest_banner|fort_alarm|notices|medicine_cabinet|junction_box|dusk_picto|"
-					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit|kite|wall_arms)(_off|_on|_lit)?");
+					+ "fort_spot|sign_hanging|buoys_hung|pots_hung|exhaust|dusk_drawers|pipe_\\d|pipe_up_\\d|pipe_bend|cable_\\d|cable_up_\\d|cable_bend|gauge_lamp|gauge_battery|cove_chart_seven|names_board|lichen|gate_gear|gears_wall|tide_gauge|fort_tally|lifebuoy|kelp_branch|coat_rack|air_unit|kite|wall_arms|"
+					+ "found_(chart|keypad|notch)|look_(bird|rota|sign))(_off|_on|_lit)?");
 	/** (Somebody sits, lies or looks into them at a mark: they stay.) */
 	private static final java.util.regex.Pattern SEATS = java.util.regex.Pattern.compile(
 			"(chair.*|stool.*|bed.*|bench.*|cushion.*|settle|.*sofa.*|fort_(chair|cot)|desk.*|chest|w_.*|wreck_.*|.*console.*|cove_puddle|salt_plant|tuft.*|.*_fish_row|mist_(stake|lamp).*|line_post|lamp_(crook|street|double).*|landing_post.*|gauge_life|barrel_lying|dusk_(camera|halo).*)");

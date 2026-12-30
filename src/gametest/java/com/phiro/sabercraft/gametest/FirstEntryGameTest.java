@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import org.lwjgl.glfw.GLFW;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.lang.SaberLanguage;
@@ -94,7 +95,13 @@ public class FirstEntryGameTest implements FabricClientGameTest {
 					last = System.currentTimeMillis();
 				}
 
-				if (i > 440 && !context.computeOnClient(client -> FilmPlayer.running())) {
+				if (i == 440) {
+					// The card of the mission stays until one has read it and goes on.
+					context.getInput().pressKey(GLFW.GLFW_KEY_SPACE);
+					last = System.currentTimeMillis();
+				}
+
+				if (i > 480 && !context.computeOnClient(client -> FilmPlayer.running())) {
 					break;
 				}
 			}

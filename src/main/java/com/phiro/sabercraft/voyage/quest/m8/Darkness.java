@@ -516,12 +516,12 @@ final class Darkness {
 					}
 				})
 				.say(8, "m8.then.boy", "m8.memory.2");
-		film.shot(120, Point.at(306.2, 84.7, 348.3), Point.at(306.6, 85.3, 346.2), Point.at(306.2, 84.7, 348.2), Point.at(306.6, 85.55, 346.2)).fov(0.7).grey(0.3).without()
+		film.shot(120, Point.at(306.2, 84.7, 348.6), Point.at(306.5, 85.0, 346.2), Point.at(306.2, 84.7, 348.5), Point.at(306.5, 85.16, 346.2)).fov(0.7).grey(0.3).without()
 				.at(6, s -> {
 					Actor boy = s.actor("m8.then.boy");
 
 					if (boy != null) {
-						boy.pose(Actor.Pose.STAND).act("handsup");
+						boy.pose(Actor.Pose.STAND).act("aloft");
 					}
 				})
 				.show(26, s -> s.sound("voyage.lamp_on", ROAD.add(0.0, 1.4, 0.0), 0.8F, 1.2F))

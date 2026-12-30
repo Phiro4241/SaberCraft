@@ -18,7 +18,7 @@ import com.phiro.sabercraft.voyage.Gestures;
 public final class PoseCheck {
 	private static final String[] ACTS = {"", "talk", "talk.ask", "talk.loud", "talk.low", "talk.sad", "talk.warm", "talk.hard", "talk.fury", "listen", "laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "crossed", "hips", "read", "write",
 			"type", "tinker", "repair", "weld", "hammer", "sweep", "scrub", "steer", "drink", "eat", "cook", "pour", "serve", "carry", "push", "fish", "mend", "crank", "play", "sing", "dance", "pray", "light", "lookout",
-			"sleep", "cry", "hug", "cower", "clutch", "handsup", "hum", "count", "salute", "kneelhurt", "wardoff", "halt", "loom", "ease", "sit_floor", "whistle", "paint", "open", "touch", "knock", "beckon", "stretch", "warm", "smoke", "trade", "weigh"};
+			"sleep", "cry", "hug", "cower", "clutch", "handsup", "aloft", "hum", "count", "salute", "kneelhurt", "wardoff", "halt", "loom", "ease", "sit_floor", "whistle", "paint", "open", "touch", "knock", "beckon", "stretch", "warm", "smoke", "trade", "weigh"};
 
 	private PoseCheck() {
 	}
