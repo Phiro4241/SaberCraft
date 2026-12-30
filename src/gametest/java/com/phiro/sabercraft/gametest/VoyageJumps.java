@@ -312,8 +312,13 @@ final class VoyageJumps {
 		}
 	}
 
+	/** In which stage, how long it has gone on (ticks), and how far off the player is. */
+	private static String when(VoyageSession s, String stage, Vec3 at) {
+		return String.format(Locale.ROOT, "%s; age %d, %.0f off", stage, s.age(), at.distanceTo(s.pos()));
+	}
+
 	/** Everybody who does not fight a duel: suddenly there, gone, or elsewhere while the player looks that way. */
-	private static void others(VoyageSession s, String on) {
+	private static void others(VoyageSession s, String stage) {
 		Map<String, Vec3> here = new HashMap<>();
 		Map<String, Vec3> seen = new HashMap<>();
 
@@ -331,16 +336,16 @@ final class VoyageJumps {
 			Vec3 before = OTHERS.get(one.getKey());
 
 			if (before == null && !OTHERS.isEmpty()) {
-				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly there at %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, when(s, stage, one.getValue()))));
 			} else if (before != null && before.distanceTo(one.getValue()) > 0.9) {
 				SEEN.add(new Jump(now, one.getKey(), before, one.getValue(), faces(s, before) || faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly at %.1f %.1f %.1f instead of %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y,
-						one.getValue().z, before.x, before.y, before.z, on)));
+						one.getValue().z, before.x, before.y, before.z, when(s, stage, one.getValue()))));
 			}
 		}
 
 		for (Map.Entry<String, Vec3> one : SIGHT.entrySet()) {
 			if (!here.containsKey(one.getKey()) && !FIGHTERS.contains(one.getKey()) && one.getValue().distanceTo(s.pos()) < NEAR - 2.0) {
-				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly gone from %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, on)));
+				SEEN.add(new Jump(now, one.getKey(), one.getValue(), one.getValue(), faces(s, one.getValue()) ? 0.0 : 1.0, String.format(Locale.ROOT, "is suddenly gone from %.1f %.1f %.1f (%s)", one.getValue().x, one.getValue().y, one.getValue().z, when(s, stage, one.getValue()))));
 			}
 		}
 

@@ -19,6 +19,17 @@ public final class Hooks {
 		}
 	}
 
+	/** Somebody takes off what they wear and hold already ({@code <<hold ...>>}): so many ticks later it is no longer on them, but in their hands. */
+	public static void off(String name, String key, String thing, int after, String look) {
+		on(name, session -> session.after(after, () -> {
+			Actor actor = session.actor(key);
+
+			if (actor != null && actor.held.equals(thing)) {
+				actor.look = look;
+			}
+		}));
+	}
+
 	static void run(String name, VoyageSession session) {
 		Consumer<VoyageSession> then = ALL.get(name);
 

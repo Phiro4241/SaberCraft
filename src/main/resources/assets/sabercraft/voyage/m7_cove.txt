@@ -39,7 +39,7 @@ $m7.cloth.4 = Sie heißt „Sturmvogel“. Seit er tot ist, stand sie hier. | Sh
 $m7.cloth.5 = Ich hab sie repariert. Und ein paar Kanonen hat sie jetzt auch. | I fixed her up. And now she's got a few guns as well.
 
 == m7.juna.coil
-~: Niemand lacht. Kesh nimmt sogar seine Schutzbrille ab. | Nobody laughs. Kesh even takes his goggles off. <<does kesh look@down>>
+~: Niemand lacht. Kesh nimmt sogar seine Schutzbrille ab. | Nobody laughs. Kesh even takes his goggles off. <<hold kesh goggles; do m7.goggles; does kesh unhelm, look@down>>
 * Sie ist schön. | She's beautiful.
 * Fliegt sie auch? | Does she fly? -> fly
 juna: Ja, oder? Hat ja auch nur vier Jahre gedauert. | She is, isn't she? It only took me four years.

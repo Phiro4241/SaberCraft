@@ -470,6 +470,17 @@ public final class Fights implements Feature {
 		}
 	}
 
+	/** Whoever has not discovered the player yet does not get further than wondering, for this tick. */
+	public static void wonder(VoyageSession s) {
+		for (Squad squad : FightData.of(s).squads.values()) {
+			for (Foe foe : squad.men) {
+				if (!foe.awake()) {
+					foe.suspicion = Math.min(foe.suspicion, 0.5F);
+				}
+			}
+		}
+	}
+
 	/** Whether two are enemies of each other. */
 	public static boolean foes(Actor a, Actor b) {
 		return a.side == Actor.Side.FRIEND && (b.side == Actor.Side.ENEMY || b.side == Actor.Side.WILD)

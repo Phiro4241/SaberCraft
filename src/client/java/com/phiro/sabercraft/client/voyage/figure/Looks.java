@@ -805,7 +805,12 @@ final class Looks {
 		}
 
 		Kin.head(w, Kin.TIDE, 0x3A78C0, 0);
-		w.goggles(0x2A2422, true);
+
+		// (off: they are in his hands.)
+		if (!v.equals("off")) {
+			w.goggles(0x2A2422, true);
+		}
+
 		return w.done();
 	}
 

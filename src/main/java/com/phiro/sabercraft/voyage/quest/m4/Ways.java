@@ -103,6 +103,8 @@ public final class Ways {
 	public static void lift(VoyageSession s) {
 		s.show("fort.crate.away", true);
 		s.tp(Where.map(X0, 105.17, Z, -90.0F));
+		// (Whoever has just climbed in has not been seen doing it: in there nobody could get away.)
+		Fights.calmAll(s);
 		int hangs = s.has("m4.tip.juna") ? 60 : 130;
 		Actor tray = s.cast("m4.tray", "lift:1", Where.map(X0, 105.0, Z, 0.0F));
 		// (Its cable ends at the crane's arm.)
@@ -142,6 +144,11 @@ public final class Ways {
 		}
 
 		Vec3 pos = s.pos();
+
+		// (While it moves, only those two find anybody in it, and only whoever stands up while it hangs.)
+		if (!s.has("tmp.spotted")) {
+			Fights.wonder(s);
+		}
 
 		// Out of it after all: over the wall one is where one is.
 		if (s.age() > 40 && (Math.abs(pos.x - tray.x) > 2.4 || Math.abs(pos.z - tray.z) > 2.4)) {

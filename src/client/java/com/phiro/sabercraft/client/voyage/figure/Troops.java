@@ -306,8 +306,14 @@ final class Troops {
 		w.armband(1, PeopleTiles.TRIM, 0x3FA79A, 0.026F, 0.5F, 0.78F);
 		w.t.near().on(Rig.UPPER_L).tint(0x3FA79A).cloth(PeopleTiles.LINEN).box(b.armW + 0.026F, -b.upper * 1.05F, -0.02F, b.armW + 0.034F, -b.upper * 0.6F, 0.012F).all();
 		w.collar(PeopleTiles.CANVAS, 0x2A2C30, 0.04F, -0.01F);
-		w.covered = !v.equals("bare");
+		// (off: the helmet is in his hands, bare: at his belt.)
+		boolean off = v.equals("off");
+		w.covered = !v.equals("bare") && !off;
 		w.head(PeopleTiles.FACE_CHILD, 0, 1, 0, 1.0F).hair(Wardrobe.MESSY);
+
+		if (off) {
+			return w.done();
+		}
 
 		if (v.equals("bare")) {
 			w.atBelt("helmet", -b.hipW - 0.1F, 0.0F, true);

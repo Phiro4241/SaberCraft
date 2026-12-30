@@ -139,12 +139,12 @@ m8.officer: Dann hätte sie früher kommen sollen. Wer dieses Tor öffnet, wird 
 m8.officer: Noch ein Schritt, und meine Leute schießen. Auf Sie, und auf die da draußen. | One more step and my men will fire. At you, and at them out there.
 @now
 [!m8.denn] -> shut
-~: Denn nimmt seinen Helm ab. | Denn takes off his helmet. <<does denn unhelm>>
+~: Denn nimmt seinen Helm ab. | Denn takes off his helmet. <<hold denn helmet; do m8.unhelm; does denn unhelm>>
 denn: Nein, Sir. Das mache ich nicht mehr mit. | No, sir. I'm not going along with this any more.
 m8.officer: Setzen Sie den Helm wieder auf, Aro! Auf Befehlsverweigerung steht der Tod! | Put your helmet back on, Aro! The penalty for disobeying an order is death!
 ~: Unter seinem Brustpanzer sieht man den Ärmel der Fischerjacke. | The sleeve of the fisherman's jacket is showing under his breastplate.
 denn: Ich bin hier zu Hause. Das sind meine Nachbarn. | This is my home. These are my neighbours.
-~: Er dreht den Schlüssel um, und das Tor geht auf. <<set m8.gate.turned; does denn turnkey>> | He turns the key and the gate opens.
+~: Er dreht den Schlüssel um, und das Tor geht auf. <<do m8.belt; set m8.gate.turned; does denn turnkey>> | He turns the key and the gate opens.
 -> END
 @shut
 denn: ... Ja, Sir. | ... Yes, sir.

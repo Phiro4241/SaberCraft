@@ -202,7 +202,7 @@ final class OnTheRope {
 			return;
 		}
 
-		if (s.has("tmp.m8.there")) {
+		if (s.has("tmp.m8.last")) {
 			return;
 		}
 
@@ -254,7 +254,9 @@ final class OnTheRope {
 		}
 
 		if (line.head >= line.length - 0.05) {
-			s.set("tmp.m8.there");
+			s.set("tmp.m8.last");
+			// (Black for a moment: they are aboard, and the player stands before the ramp.)
+			s.unseen(() -> s.set("tmp.m8.there"));
 		}
 	}
 

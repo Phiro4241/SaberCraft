@@ -35,6 +35,7 @@ public final class Morning {
 		Hooks.on("m7.goes", Morning::goes);
 		Hooks.on("m7.tilde.goes", Harbour7::goes);
 		Hooks.on("m7.out", Cove7::out);
+		Hooks.off("m7.goggles", "kesh", "goggles", 16, "kesh:off");
 	}
 
 	public static boolean tamsin(VoyageSession s) {

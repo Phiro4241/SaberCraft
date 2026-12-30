@@ -77,6 +77,7 @@ final class Seat {
 			return;
 		}
 
+		s.put(PLAYER);
 		s.after(24, () -> s.talk("m8.seat", () -> {
 			s.set("tmp.m8.full");
 			hand(s);
