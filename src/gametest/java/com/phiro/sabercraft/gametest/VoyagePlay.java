@@ -1760,7 +1760,8 @@ public final class VoyagePlay {
 				float off = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(aim.x - here.x), aim.z - here.z)) - b.yaw);
 				double bend = course.bend(along[0]);
 				double top = net.minecraft.util.Mth.clamp(1.9 - bend / 60.0, 0.55, 2.0) * skill;
-				boolean go = b.speed() < top;
+				// (Off the road one turns round first, before one drives into what is there.)
+				boolean go = b.speed() < top && !(trail && Math.abs(off) > 65.0F);
 				boolean boost = bend < 26.0 * skill && Math.abs(off) < 14.0 && b.speed() < top;
 				com.phiro.sabercraft.client.voyage.vehicle.RideClient.drive = new net.minecraft.world.entity.player.Input(go, b.speed() > top + 0.3, off < -3.0F, off > 3.0F, false, false, boost);
 			});
