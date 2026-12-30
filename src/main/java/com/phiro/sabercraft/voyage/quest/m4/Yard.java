@@ -243,7 +243,7 @@ public final class Yard {
 	public static void turns(VoyageSession s) {
 		Actor actor = s.actor("stroud");
 
-		if (actor != null && !s.talking() && actor.distance(s.pos()) < 9.0) {
+		if (actor != null && !s.filming() && actor.distance(s.pos()) < 9.0) {
 			boolean behind = Math.abs(Mth.wrapDegrees(Where.look(actor.pos(), s.pos()) - actor.yaw)) > 40.0F;
 			actor.lookAt(s.eye(), 3.0F, behind);
 		}

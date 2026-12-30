@@ -28,6 +28,8 @@ final class Tag {
 	private static final double SOUTH = 365.6;
 	private static final Vec3 CRATE = new Vec3(349.6, Memory.F, 364.8);
 	private static final double RISE = 0.82;
+	/** Further away than this they come after him on a way of their own. */
+	private static final double FAR = 9.0;
 	/** So far from one another at least. */
 	private static final double APART = 0.66;
 
@@ -131,7 +133,7 @@ final class Tag {
 		for (int i = 0; i < KIDS; i++) {
 			Actor kid = s.actor("s3.kid." + i);
 
-			if (kid != null && i != game.held) {
+			if (kid != null && i != game.held && !follows(s, game, kid, i, me)) {
 				goes(s, game, kid, i, me);
 			}
 		}
@@ -154,11 +156,62 @@ final class Tag {
 		}
 	}
 
+	/** He has gone off somewhere else and stands still there: they come after him, round every corner. */
+	private static boolean follows(VoyageSession s, Game game, Actor kid, int i, Vec3 me) {
+		double off = kid.pos().subtract(me).horizontalDistance();
+
+		if (kid.walking()) {
+			if (off < 3.4 || game.still == 0) {
+				kid.stop();
+				return false;
+			}
+
+			return true;
+		}
+
+		if (off < FAR || !game.up && game.still < 34 + i * 9 || (s.time() + i * 5) % 40 != 0) {
+			return false;
+		}
+
+		Vec3 beside = open(s, me, ahead(s, i), 2.2);
+
+		if (beside == null) {
+			return false;
+		}
+
+		s.walk(kid, new Where(Where.PLANET, beside, Where.look(beside, me)), 3.4, null);
+		return true;
+	}
+
+	/** Where he looks, and to both sides of it, each at a place of their own. */
+	private static double ahead(VoyageSession s, int i) {
+		Vec3 ahead = Droid.ahead(s);
+		return Math.atan2(ahead.z, ahead.x) + (i - KIDS / 2) * 0.62;
+	}
+
+	/** A place on the floor so far from him, in that direction or the nearest to it where one can stand (he may look out over the edge). */
+	private static @Nullable Vec3 open(VoyageSession s, Vec3 me, double angle, double round) {
+		for (int turn = 0; turn < 7; turn++) {
+			for (int side = -1; side <= 1; side += 2) {
+				double x = me.x + Math.cos(angle + side * turn * 0.45) * round;
+				double z = me.z + Math.sin(angle + side * turn * 0.45) * round;
+
+				if (free(s, x, z)) {
+					return new Vec3(x, Memory.F, z);
+				}
+			}
+		}
+
+		return null;
+	}
+
 	private static void goes(VoyageSession s, Game game, Actor kid, int i, Vec3 me) {
 		double off = kid.pos().subtract(me).horizontalDistance();
 		boolean afraid = game.still < 12 && !game.up;
 		double speed;
 		Vec3 to;
+		// (They run about on the quay, but they come to wherever he stands.)
+		boolean comes = false;
 
 		if (afraid && off < 6.5) {
 			// Away, and round him where there is no more room.
@@ -175,11 +228,11 @@ final class Tag {
 			// One foot before the other.
 			double angle = i * Math.PI * 2.0 / KIDS + 0.4;
 			double round = game.up ? 2.3 : Math.max(1.15, 3.4 - (game.still - 34) * 0.016);
-			Vec3 ahead = Droid.ahead(s);
 			// (The bold ones come from ahead, where he sees them.)
-			double front = Math.atan2(ahead.z, ahead.x) + (i - KIDS / 2) * 0.62 + (game.up ? s.time() * 0.02 : 0.0);
-			angle = i < 5 || game.up ? front : angle;
-			to = new Vec3(me.x + Math.cos(angle) * round, Memory.F, me.z + Math.sin(angle) * round);
+			angle = i < 5 || game.up ? ahead(s, i) + (game.up ? s.time() * 0.02 : 0.0) : angle;
+			Vec3 open = game.up ? null : open(s, me, angle, round);
+			to = open != null ? open : new Vec3(me.x + Math.cos(angle) * round, Memory.F, me.z + Math.sin(angle) * round);
+			comes = open != null;
 			speed = game.up ? 3.0 : off > 4.0 ? 2.2 : 0.9;
 		} else {
 			// They look, and shift from one leg to the other.
@@ -187,7 +240,7 @@ final class Tag {
 			return;
 		}
 
-		to = new Vec3(Math.clamp(to.x, WEST, EAST), Memory.F, Math.clamp(to.z, NORTH, SOUTH));
+		to = comes ? to : new Vec3(Math.clamp(to.x, WEST, EAST), Memory.F, Math.clamp(to.z, NORTH, SOUTH));
 		Vec3 way = to.subtract(kid.pos());
 		double far = way.horizontalDistance();
 
@@ -211,8 +264,9 @@ final class Tag {
 			}
 		}
 
-		double x = Math.clamp(next.x, WEST, EAST);
-		double z = Math.clamp(next.z, NORTH, SOUTH);
+		// (Who is outside already comes back by and by, and not all at once.)
+		double x = comes ? next.x : Math.clamp(next.x, Math.min(WEST, kid.x), Math.max(EAST, kid.x));
+		double z = comes ? next.z : Math.clamp(next.z, Math.min(NORTH, kid.z), Math.max(SOUTH, kid.z));
 
 		// (Whoever is in something already comes out of it as they like.)
 		if (!free(s, x, z) && free(s, kid.x, kid.z)) {
@@ -260,6 +314,9 @@ final class Tag {
 	private static @Nullable Actor nearest(VoyageSession s, Game game, Vec3 me) {
 		Actor best = null;
 		double least = 1.85;
+		Actor beside = null;
+		double nearest = 1.85;
+		int second = -1;
 		Vec3 ahead = Droid.ahead(s);
 
 		for (int i = 0; i < KIDS; i++) {
@@ -276,7 +333,17 @@ final class Tag {
 				least = off;
 				best = kid;
 				game.near = i;
+			} else if (off < nearest) {
+				nearest = off;
+				beside = kid;
+				second = i;
 			}
+		}
+
+		// (Nobody can come before him where he looks out over the edge: then whoever stands beside him.)
+		if (best == null && beside != null && game.still > 100) {
+			game.near = second;
+			return beside;
 		}
 
 		return best;

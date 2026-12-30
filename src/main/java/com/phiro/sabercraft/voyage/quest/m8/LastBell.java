@@ -40,7 +40,8 @@ final class LastBell {
 				.music("music.voyage_tide")
 				.goal(LastBell::way)
 				.enter(s -> {
-					Town.clear(s);
+					// (What was thrown out lies there, and the last two of the children stand in the hatch while one runs off.)
+					Town.clear(s, Seat.left());
 					Night.lamps(s, true);
 					Night.bell(s, 4);
 					oswin(s);

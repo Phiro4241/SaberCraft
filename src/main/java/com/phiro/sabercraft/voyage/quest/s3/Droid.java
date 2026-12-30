@@ -156,7 +156,8 @@ final class Droid {
 			feet.safe = me;
 		} else if (me.y < Memory.F - 0.7 && feet.safe != null) {
 			// (It is a memory of the quay. Below its edge there is nothing of it.)
-			s.tp(new Where(Where.PLANET, new Vec3(feet.safe.x + (347.0 - feet.safe.x) * 0.12, feet.safe.y, feet.safe.z + (362.0 - feet.safe.z) * 0.2), s.player().getYRot()));
+			Vec3 in = new Vec3(347.0 - feet.safe.x, 0.0, 362.0 - feet.safe.z);
+			s.tp(new Where(Where.PLANET, feet.safe.add(in.scale(Math.min(1.0, 2.0 / Math.max(0.1, in.length())))), s.player().getYRot()));
 			feet.last = null;
 			line(s, 90);
 		}

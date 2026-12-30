@@ -23,15 +23,21 @@ final class Town {
 	}
 
 	/**
-	 * Everyone and everything of the mission is given back, besides these. (Who lies beaten before the player's
-	 * eyes stays there: {@code moveActors} takes them once nobody looks.)
+	 * Everyone and everything of the mission is given back, besides these. (Whoever lies beaten and whatever lies
+	 * about before the player's eyes stays there until the next time: nothing vanishes while one looks at it.)
 	 */
 	static void clear(VoyageSession s, String... keep) {
 		Set<String> kept = Set.of(keep);
 		boolean seen = !s.restored() && !s.filming() && !s.blind();
 
 		for (Actor actor : List.copyOf(s.actors())) {
-			if (actor.quest.equals(Afternoon.ID) && !kept.contains(actor.key) && !(seen && actor.down() && actor.memory("fell") > 0.0 && Battle.watched(s, actor.pos()))) {
+			if (!actor.quest.equals(Afternoon.ID) || kept.contains(actor.key)) {
+				continue;
+			}
+
+			boolean lies = actor.down() && actor.memory("fell") > 0.0 || actor.look.startsWith("prop:") && actor.track() == null;
+
+			if (!seen || !lies || !Battle.watched(s, actor.pos())) {
 				s.dismiss(actor.key);
 			}
 		}

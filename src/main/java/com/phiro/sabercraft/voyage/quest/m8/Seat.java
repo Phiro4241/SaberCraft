@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage.quest.m8;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -122,6 +123,17 @@ final class Seat {
 		}
 
 		lies(s, 20, MACHINE, SMALL, END.x, END.z).pitch = 80.0F;
+	}
+
+	/** Who and what is still to be seen at the ramp when the player leaves it. */
+	static String[] left() {
+		List<String> left = new ArrayList<>(List.of("m8.full.0", "m8.full.1", "m8.thing.20"));
+
+		for (int i = 0; i < THINGS.length; i++) {
+			left.add("m8.thing." + i);
+		}
+
+		return left.toArray(new String[0]);
 	}
 
 	private static Actor lies(VoyageSession s, int number, String look, float scale, double x, double z) {

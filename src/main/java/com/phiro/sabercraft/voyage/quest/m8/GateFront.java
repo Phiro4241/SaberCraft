@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.m8;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +25,8 @@ final class GateFront {
 	private static final Where START = Where.map(281.8, 87.0, 241.4, -100.0F);
 	/** The way through the gatehouse, and the field that shuts it. */
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
+	/** Where all of them come by on their way in. */
+	private static final Vec3 THROUGH = new Vec3(300.5, 86.0, 239.5);
 	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
 	/** His two men behind him: there to be seen while he talks, and the first to come when it is over. */
@@ -189,12 +193,22 @@ final class GateFront {
 
 		s.sound("voyage.steps_crowd", GATE, 1.8F, 1.1F);
 
+		// (Whoever stands nearest to the way through goes first, or the others would have to go through them.)
+		List<Actor> waiting = new ArrayList<>();
+
 		for (int i = 0; i < LOOKS.size(); i++) {
 			Actor one = s.actor("m8.wait." + i);
 
 			if (one != null) {
-				s.after(1 + i * 9, () -> Night.off(s, one, IN));
+				waiting.add(one);
 			}
+		}
+
+		waiting.sort(Comparator.comparingDouble(one -> one.distance(THROUGH)));
+
+		for (int i = 0; i < waiting.size(); i++) {
+			Actor one = waiting.get(i);
+			s.after(1 + i * 9, () -> Night.off(s, one, IN));
 		}
 
 		s.after(20, () -> s.bark("m8.wait.0", "m8.land.in"));

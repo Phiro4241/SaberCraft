@@ -186,25 +186,30 @@ public final class Cells {
 		actor.act(who.equals("pell") ? "eat" : who.equals("jesk") ? "lookout" : who.equals("wim") ? "warm" : "crossed");
 	}
 
-	/** They run out under the gate, one after the other. */
+	/** They run up from the cells, over the yard and out under the gate, one after the other: whoever is nearest to the stair first. */
 	public static void out(VoyageSession s) {
 		int n = 0;
 
-		for (Cell cell : CELLS) {
+		for (int c : new int[] {2, 1, 3, 0}) {
+			Cell cell = CELLS.get(c);
+
 			if (!s.has("m4.freed." + cell.id)) {
 				continue;
 			}
 
-			for (String who : cell.people) {
+			for (int i = cell.people.size() - 1; i >= 0; i--) {
+				String who = cell.people.get(i);
+				Actor actor = s.actor(who) != null && !s.restored() ? s.actor(who) : put(s, who, place(cell, i));
+				double speed = who.equals("wim") ? 2.9 : 4.6;
 				int k = n++;
-				s.after(10 + k * 16, () -> {
-					Actor actor = put(s, who, Where.map(399.4 + (k % 2) * 1.1, 106.0, 111.4 + (k % 3) * 0.8, 90.0F));
-					s.walk(actor, Where.map(372.0 + k, 105.0, 119.0 + k * 0.5, 40.0F), who.equals("wim") ? 2.9 : 4.6, () -> s.dismiss(who));
+				actor.talk("");
+				s.after(10 + k * 16, () -> s.walk(actor, Where.of("fort.cells.stair"), speed, () -> {
+					s.walk(actor, Where.map(372.0 + k, 105.0, 119.0 + k * 0.5, 40.0F), speed, () -> s.dismiss(who));
 
 					if (k == 0) {
 						s.bark(who, "m4.gate.wim");
 					}
-				});
+				}));
 			}
 		}
 	}
