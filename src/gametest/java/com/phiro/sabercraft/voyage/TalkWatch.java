@@ -10,4 +10,9 @@ public final class TalkWatch {
 	public static void listen(Consumer<String> told) {
 		VoyageTalk.UNSEEN = told;
 	}
+
+	/** Of every line without a speaker in which somebody does something whom one cannot see from here. */
+	public static void blind(Consumer<String> told) {
+		VoyageTalk.BLIND = told;
+	}
 }

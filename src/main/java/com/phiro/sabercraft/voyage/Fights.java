@@ -326,8 +326,10 @@ public final class Fights implements Feature {
 			int number = s.add("tmp.wave." + group, 1);
 			Where where = order.get(i % order.size());
 			int turn = i / order.size();
-			// Beasts beside each other out of the fog; soldiers one after the other out of the same cover.
-			Where from = WILD.contains(kind) ? about(s, where, turn, 6) : where;
+			// Beasts beside each other out of the fog; soldiers one after the other out of cover, this one first, else any other.
+			List<Where> covers = new ArrayList<>(order);
+			java.util.Collections.rotate(covers, -(i % order.size()));
+			List<Where> from = WILD.contains(kind) ? List.of(about(s, where, turn, 6)) : covers;
 
 			if (turn == 0) {
 				come(s, group, number, kind, from, LURK);
@@ -341,25 +343,25 @@ public final class Fights implements Feature {
 	private static final int LURK = 60;
 
 	/** One of a wave begins: soldiers only where nobody looks just now, as long as that can be waited for. */
-	private static void come(VoyageSession s, String group, int number, String kind, Where where, int patience) {
+	private static void come(VoyageSession s, String group, int number, String kind, List<Where> covers, int patience) {
 		String key = group + ".w" + number;
 		Actor there = s.actor(key);
+
+		Where where = covers.getFirst();
 
 		if (there != null && !there.down()) {
 			// (Already to be seen, see {@link #waiting}.)
 			where = there.where();
 		} else if (!WILD.contains(kind)) {
-			boolean taken = taken(s, where);
+			List<Where> free = covers.stream().filter(cover -> !taken(s, cover)).toList();
+			Where hidden = free.stream().filter(cover -> s.room.unseen() || !Battle.watched(s, cover.at())).findFirst().orElse(null);
 
-			if (patience > 0 && (taken || !s.room.unseen() && Battle.watched(s, where.at()))) {
-				Where from = where;
-				s.after(4, () -> come(s, group, number, kind, from, patience - 4));
+			if (hidden == null && patience > 0) {
+				s.after(4, () -> come(s, group, number, kind, covers, patience - 4));
 				return;
 			}
 
-			if (taken) {
-				where = about(s, where, number, 6);
-			}
+			where = hidden != null ? hidden : !free.isEmpty() ? free.getFirst() : about(s, where, number, 6);
 		}
 
 		Actor actor = foe(s, key, kind, where);

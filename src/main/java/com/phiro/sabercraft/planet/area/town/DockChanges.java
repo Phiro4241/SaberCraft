@@ -108,7 +108,7 @@ public final class DockChanges {
 		c.prop("container", 322.0, y, 261.3, 95.0F, 1);
 		c.prop("anchor_big", 323.8, y, 267.6, 10.0F, 1);
 		c.prop("table_plank", 324.8, y, 265.8, 88.0F, 0);
-		c.prop("sacks", 325.2, y, 263.4, 90.0F, 1);
+		c.prop("sacks", 323.6, y, 263.0, 5.0F, 1);
 
 		for (double[] at : new double[][] {{308.6, 278.4}, {321.0, 266.8}, {300.8, 240.6}}) {
 			Building.lamp(c, "campfire", at[0], y, at[1], 0.0F, 1);

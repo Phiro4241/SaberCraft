@@ -287,7 +287,8 @@ final class Night {
 			s.after(1 + i * apart, () -> {
 				Actor one = Town.thing(s, group + "." + number, looks.get(number), way.get(0));
 				one.hold(loads[Math.floorMod(number * 3 + looks.size(), loads.length)]);
-				leg(s, one, way, 1);
+				// (Never faster than whoever runs before them: they would run inside each other for the whole way.)
+				leg(s, one, way, 1, Math.max(4.2, 4.8 - 0.06 * number));
 			});
 		}
 	}
@@ -295,14 +296,14 @@ final class Night {
 	/** Somebody who has stood waiting runs all of that way and is gone at its end. */
 	static void off(VoyageSession s, Actor one, List<Where> way) {
 		one.act("");
-		leg(s, one, way, 0);
+		leg(s, one, way, 0, 4.2 + one.id % 4 * 0.2);
 	}
 
-	private static void leg(VoyageSession s, Actor one, List<Where> way, int next) {
+	private static void leg(VoyageSession s, Actor one, List<Where> way, int next, double speed) {
 		if (next >= way.size()) {
 			s.dismiss(one.key);
 		} else {
-			s.walk(one, way.get(next).plus((one.id % 3 - 1) * 0.6, 0.0, (one.id % 2) * 0.6), 4.2 + one.id % 4 * 0.2, () -> leg(s, one, way, next + 1));
+			s.walk(one, way.get(next).plus((one.id % 3 - 1) * 0.6, 0.0, (one.id % 2) * 0.6), speed, () -> leg(s, one, way, next + 1, speed));
 		}
 	}
 

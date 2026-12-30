@@ -125,6 +125,8 @@ public final class SideBounties {
 					look(s, "helmet", HELMET, "s6.helmet", 0.7F, 3.4F);
 				})
 				.tick(s -> {
+					Boots.prints(s);
+
 					if (s.has("s6.saw.hatch") && s.has("s6.saw.tank") && s.has("s6.helmet") && !s.timer("s6.reads")) {
 						Finds.say(s, "s6.a.boots");
 						s.next();

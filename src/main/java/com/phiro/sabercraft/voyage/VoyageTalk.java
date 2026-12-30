@@ -36,6 +36,9 @@ final class VoyageTalk {
 	/** Told of every line of somebody who stands nowhere (for tests). */
 	static java.util.function.Consumer<String> UNSEEN = line -> {
 	};
+	/** Told of every line in which somebody does something whom one cannot see from here (for tests). */
+	static java.util.function.Consumer<String> BLIND = line -> {
+	};
 
 	private final VoyageSession session;
 	private final Script.Talk talk;
@@ -418,6 +421,10 @@ final class VoyageTalk {
 
 		if (about != null) {
 			tag.putInt("about", about.id);
+		} else if (say.speaker().isEmpty()) {
+			// (Somebody does something in it, and nobody of them can be seen from here.)
+			say.commands().stream().filter(command -> command.word().equals("does") || command.word().equals("see")).findFirst()
+					.ifPresent(command -> BLIND.accept(this.talk.id() + "." + say.number() + " about " + command.arg(0)));
 		}
 
 		if (!this.people.isEmpty()) {

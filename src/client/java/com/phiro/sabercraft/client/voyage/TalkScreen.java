@@ -532,9 +532,9 @@ public final class TalkScreen extends Screen {
 		return this.key;
 	}
 
-	/** Who speaks, or else is spoken to (0: nobody who is here). */
+	/** Who speaks, or else whom the line tells about, or who is spoken to (0: nobody who is here). */
 	public int speakerForTest() {
-		return this.actor != 0 ? this.actor : this.partner;
+		return this.actor != 0 ? this.actor : this.about != 0 ? this.about : this.partner;
 	}
 
 	public int answersForTest() {

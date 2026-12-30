@@ -63,14 +63,22 @@ public final class Boots {
 		return new Vec3(x, Double.isNaN(floor) ? top : floor, z);
 	}
 
-	/** What of the two trails is near enough to be seen lies there. */
+	/** What of the two trails is near enough to be seen lies there: from the start, whether one knows yet whose they are or not. */
+	public static void prints(VoyageSession s) {
+		if (s.time() % 10 == 2 && s.on(Where.PLANET)) {
+			lay(s, "s6.boot.", WAY, 0);
+			lay(s, "s6.left.", OTHER, 1);
+		}
+	}
+
+	/** The player follows them. */
 	public static void trail(VoyageSession s) {
+		prints(s);
+
 		if (s.time() % 10 != 2 || !s.on(Where.PLANET)) {
 			return;
 		}
 
-		lay(s, "s6.boot.", WAY, 0);
-		lay(s, "s6.left.", OTHER, 1);
 		double[] end = at(OTHER, length(OTHER));
 
 		if (!s.has("s6.a.left") && s.near(new Vec3(end[0], s.pos().y, end[1]), 4.0)) {

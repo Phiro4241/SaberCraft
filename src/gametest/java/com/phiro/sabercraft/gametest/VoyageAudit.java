@@ -58,6 +58,7 @@ final class VoyageAudit {
 	static void init() {
 		ServerTickEvents.END_SERVER_TICK.register(VoyageAudit::tick);
 		com.phiro.sabercraft.voyage.TalkWatch.listen(line -> SaberCraft.LOGGER.info("NOBODY says {}", line));
+		com.phiro.sabercraft.voyage.TalkWatch.blind(line -> SaberCraft.LOGGER.info("BLIND {}", line));
 	}
 
 	static void begin() {

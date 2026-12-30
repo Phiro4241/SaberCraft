@@ -62,9 +62,9 @@ public final class Cove7 {
 		thing(s, "m7.tools", "prop:floor_tools", cloth ? Where.map(87.15, 77.0, 457.7, 8.0F) : Where.map(82.6, 77.0, 459.7, 100.0F));
 		Actor juna = s.cast("juna", cloth ? under.plus(0.0, BOARD, 0.0) : Where.map(82.4, 77.0, 458.0, -90.0F));
 		juna.pose(cloth ? Actor.Pose.LIE : Actor.Pose.STAND).act(cloth ? "repair" : "").hold("");
-		// (He leans against a crate, very much at ease.)
-		thing(s, "m7.crate", "prop:crate_metal:1", Where.map(79.9, 77.0, 450.4, 120.0F));
-		s.cast("kesh", Where.map(80.75, 77.0, 450.9, -60.0F)).pose(Actor.Pose.LEAN).act("crossed").hold("");
+		// (He leans against a crate, very much at ease: beside Juna, not behind her.)
+		thing(s, "m7.crate", "prop:crate_metal:1", Where.map(79.85, 77.0, 455.9, 120.0F));
+		s.cast("kesh", Where.map(80.7, 77.0, 456.4, -60.0F)).pose(Actor.Pose.LEAN).act("crossed").hold("");
 		s.cast("rorrak", cloth ? Where.map(92.8, 77.0, 460.4, 100.0F) : Where.map(91.6, 77.0, 453.0, 90.0F)).pose(Actor.Pose.STAND).act("").hold("");
 
 		if (cloth) {
