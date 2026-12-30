@@ -2213,8 +2213,8 @@ public final class VoyageSession {
 				continue;
 			}
 
-			// (Told again as soon as they look different or are called something else.)
-			String seen = actor.look + '\n' + actor.name;
+			// (Told again as soon as they look different, are called something else, or are nothing to bump into any more.)
+			String seen = actor.look + (actor.radius > 0.0F ? '\n' : '\r') + actor.name;
 
 			if (!this.told.contains(actor.id) || !seen.equals(this.toldLook.get(actor.id))) {
 				this.told.add(actor.id);

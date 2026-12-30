@@ -271,6 +271,11 @@ final class Ramp {
 		Vec3 me = s.pos();
 		Actor small = s.actor("s3.small");
 
+		if (small != null) {
+			// (Who sits on one's arm does not push one back.)
+			small.radius = night.carries ? 0.0F : 0.27F;
+		}
+
 		if (night.carries && small != null) {
 			// On his arm, the head at his neck.
 			double yaw = Math.toRadians(s.player().getYRot());

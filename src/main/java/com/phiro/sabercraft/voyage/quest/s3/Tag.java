@@ -455,6 +455,8 @@ final class Tag {
 		boy.x = me.x + ahead.x * 1.12 + game.going.x * 3.5;
 		boy.z = me.z + ahead.z * 1.12 + game.going.z * 3.5;
 		boy.y = me.y + 0.42 + rise * 0.55 + Math.sin(s.time() * 0.2) * 0.015;
+		// (Who is in one's arms does not push one back.)
+		boy.radius = 0.0F;
 		boy.pose(Actor.Pose.SIT);
 		boy.yaw = s.player().getYRot() + (game.lifted > 200 ? 180.0F : 150.0F);
 		boy.headYaw = boy.yaw;
