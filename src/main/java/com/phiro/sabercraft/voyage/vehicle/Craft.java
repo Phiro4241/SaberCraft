@@ -54,7 +54,7 @@ public final class Craft {
 	public static final int SKIFFS = 2;
 	private static final double[][] NONE = new double[0][];
 	/** The hulls, made from the models that are drawn (see the tool that writes the file). */
-	private static final String FILE = "/assets/" + SaberCraft.MOD_ID + "/voyage/hulls.txt";
+	private static final String FILE = "/assets/" + SaberCraft.MOD_ID + "/planet/hulls.txt";
 	private static volatile @Nullable Map<String, double[][]> hulls;
 
 	private Craft() {

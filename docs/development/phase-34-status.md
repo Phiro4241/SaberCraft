@@ -99,7 +99,7 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 
 | What | How |
 | --- | --- |
-| Capital ships, fighters | New models with real proportions, windows, engines and depth; hulls to run into come from the same model (`voyage/hulls.txt`, written by `PlanetPreview --hulls`). |
+| Capital ships, fighters | New models with real proportions, windows, engines and depth; hulls to run into come from the same model (`planet/hulls.txt`, written by `PlanetPreview --hulls`). |
 | Space | A flight has a planet with its atmosphere, a sun, a fleet at several distances and other ships at work; a collision throws the ship, sounds and shakes. |
 | The freighter from inside | Its windows show the sky the ship is in: the ground, space, hyperspace (`client/voyage/flight/SpaceWindows`). The hull is solid all round; signs and lights lead to the ramp; seats, beds and chairs fit every body. |
 | Things in the air | The search now knows layers over nothing and blocks with a gap below, and runs over the whole map, also after each change a mission makes. |
@@ -109,6 +109,8 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 | Guidance | One goal at a time, said in general first. Whoever does not get on for about forty seconds is told the way and sees the marker. Where one may choose between several things, a small light shows each of them. |
 | Reading time | Cards between missions wait for the reader, the story stands still meanwhile, and lines stay by their length. |
 | People | Sit, lie, kneel and lean where there is something to do it on; turn towards whom they speak to; say only what can be seen. Whoever a scene needs somewhere else walks there or the picture goes dark. |
+| Ways | Whoever plans a way asks for headroom where one has to jump or drop. `stages` tells for every stage whether one can walk to its marker as the world stands then (`stages/ways.txt`); barriers built in a mission leave the gap the words promise. |
+| Clothes, seats, hands | What a line says somebody wears, holds or sits on is what is drawn (`VoyageSession.dress`, `ShowCheck`). |
 | Title menu | A slow panorama of a real place of the planet, taken in the game (`client/menu/TitlePanorama`, `textures/gui/title/town_0..5.png`; the play command `around` takes the six sides). Buttons and the choice of the chapter are as they were. |
 
 New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not.

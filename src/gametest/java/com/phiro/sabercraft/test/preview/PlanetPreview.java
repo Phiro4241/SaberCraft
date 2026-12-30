@@ -288,6 +288,7 @@ public final class PlanetPreview {
 					code = TreadCheck.way(args[i + 1], args[i + 2], args[i + 3]);
 					i += 3;
 				}
+				case "--ways" -> code = TreadCheck.ways(args[++i]);
 				case "--hollow" -> code = TreadCheck.hollow(args[++i]);
 				case "--drive" -> code |= drive(args[++i], i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "");
 				case "--treads" -> {

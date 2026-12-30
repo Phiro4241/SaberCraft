@@ -76,6 +76,8 @@ public final class Ways {
 	private final LongOpenHashSet ladders = new LongOpenHashSet();
 	/** Those floors that are no floors: the tops of tables, chairs, crates, a bar. One goes round them, not over them. */
 	private final LongOpenHashSet tops = new LongOpenHashSet();
+	/** How much room there is over a floor, where it is not enough to come up from it or down to it by a whole step: an awning, a beam. */
+	private final Long2DoubleOpenHashMap room = new Long2DoubleOpenHashMap();
 	/** What leaves the middle of a column free and stands in the way all the same: a rail on the line between two cells, a post at a corner. */
 	private final Long2ObjectOpenHashMap<List<AABB>> rails = new Long2ObjectOpenHashMap<>();
 	/** The same of what stands about, however low: one could stride over it, and goes round it where that is no trouble (a bench, a crate). */
@@ -109,6 +111,7 @@ public final class Ways {
 		this.doors.clear();
 		this.ladders.clear();
 		this.tops.clear();
+		this.room.clear();
 		this.rails.clear();
 		this.stubs.clear();
 	}
@@ -410,6 +413,11 @@ public final class Ways {
 
 			if (!Double.isNaN(high) && ceiling - high >= HEAD) {
 				found.add(high - this.origin.getY());
+
+				if (ceiling - high < HEAD + DROP) {
+					this.room.put(node(x, z, eighths(high - this.origin.getY())), ceiling - high);
+				}
+
 				thing = prop ? high : Double.NaN;
 			}
 
@@ -482,6 +490,16 @@ public final class Ways {
 	/** Whether that floor of a column is the top of a table, a chair, a crate: nothing one walks over. */
 	private boolean top(double x, double floor, double z) {
 		return !this.tops.isEmpty() && this.tops.contains(node(Mth.floor(x), Mth.floor(z), eighths(floor)));
+	}
+
+	/** Whether one bumps one's head in getting from a floor to another a step away: over the lower of the two there is no room for whoever still stands on the higher. */
+	private boolean bumps(int x, int z, double y, int nx, int nz, double floor) {
+		if (this.room.isEmpty() || Math.abs(floor - y) <= STEP) {
+			return false;
+		}
+
+		double over = floor > y ? this.room.getOrDefault(node(x, z, eighths(y)), 99.0) : this.room.getOrDefault(node(nx, nz, eighths(floor)), 99.0);
+		return over < Math.abs(floor - y) + HEAD;
 	}
 
 	/** The same as {@link #floor}, but only ground to walk on: NaN over a table, unless one stands on it already. */
@@ -858,7 +876,7 @@ public final class Ways {
 					double step = side >= 4 ? 1.4142 : 1.0;
 
 					if (Math.abs(rise) > STEP) {
-						step += 3.0;
+						step += this.bumps(x, z, y, nx, nz, floor) ? OVER : 3.0;
 					}
 
 					if (this.top(nx, floor, nz)) {

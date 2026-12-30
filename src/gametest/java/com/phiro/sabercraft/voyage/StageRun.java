@@ -129,6 +129,9 @@ public final class StageRun {
 		final Map<String, String> comes = new TreeMap<>();
 		/** Which opponents had no way to the player (behind a door that opens later: fine; else nobody can finish that fight). */
 		final Map<String, String> shut = new TreeMap<>();
+		/** Whether one can walk from where a stage begins to where its marker points (no way: it is to be leapt, climbed or ridden to; else something stands in the way). */
+		final Map<String, String> ways = new TreeMap<>();
+		private final Map<Set<String>, Ways> maps = new HashMap<>();
 		/** The films that were looked at, shot by shot. */
 		final Set<String> films = new TreeSet<>();
 		/** Tell everybody who is there in the end (for a look at one stage). */
@@ -154,6 +157,7 @@ public final class StageRun {
 			Files.write(out.resolve("moves.txt"), this.moves.values());
 			Files.write(out.resolve("comes.txt"), this.comes.values());
 			Files.write(out.resolve("shut.txt"), this.shut.values());
+			Files.write(out.resolve("ways.txt"), this.ways.values());
 			// (Which films nothing has shown.)
 			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
 		}
@@ -200,8 +204,10 @@ public final class StageRun {
 			int at = order.indexOf(stage.substring(quest.length() + 1));
 			run.title = stage + " (" + variant.name + ")";
 			run.enter(stage);
+			Vec3 from = s.pos();
 			book.ticks += run.goes(stage, ticks);
 			book.stages++;
+			run.way(stage, from);
 			com.phiro.sabercraft.SaberCraft.LOGGER.info("MUSIC {} [{}] in {} {} {} {}", stage, s.musicTold(), s.place(), s.zone("area."), s.zone("quarter."), s.zone("in."));
 
 			if (book.who) {
@@ -232,6 +238,50 @@ public final class StageRun {
 			}
 		} finally {
 			run.stops(start);
+		}
+	}
+
+	/** The way on foot over the planet, as it is in that stage, from where it begins to its marker. */
+	private void way(String stage, Vec3 from) {
+		String quest = stage.substring(0, stage.indexOf('.'));
+		String now = this.s.progress.quests.get(quest);
+		Quest.Stage at = now == null ? null : Quests.get(quest).get(now);
+		VoyageSession.Goal goal = at == null || !stage.equals(quest + "." + now) ? null : this.s.goal(at);
+
+		if (goal == null || !goal.place().equals(Where.PLANET) || !this.s.place().equals(Where.PLANET) || goal.at().distanceTo(from) < 3.0) {
+			return;
+		}
+
+		Set<String> shown = Set.copyOf(this.s.overlays());
+		Ways ways = this.book.maps.computeIfAbsent(shown, Ways::over);
+		double floor = ways.floor(goal.at().x, goal.at().y - 1.0, goal.at().z, 3.0);
+		Vec3 to = new Vec3(goal.at().x, Double.isNaN(floor) ? goal.at().y - 1.0 : floor, goal.at().z);
+		List<Vec3> way = ways.beside(new Where(Where.PLANET, from, 0.0F), false, new Where(Where.PLANET, to, 0.0F), Double.isNaN(floor), 90000);
+		StringBuilder text = new StringBuilder(String.format(Locale.ROOT, "%s: %.1f %.1f %.1f to %.1f %.1f %.1f ", this.title, from.x, from.y, from.z, to.x, to.y, to.z));
+
+		if (way == null) {
+			text.append("NONE");
+		} else {
+			Vec3 before = from;
+			double length = 0.0;
+
+			for (Vec3 point : way) {
+				length += point.distanceTo(before);
+
+				if (ways.thing(Mth.floor(point.x), point.y, Mth.floor(point.z))) {
+					text.append(String.format(Locale.ROOT, "OVER %.1f %.1f %.1f ", point.x, point.y, point.z));
+				}
+
+				before = point;
+			}
+
+			text.append(String.format(Locale.ROOT, "%.0f blocks", length));
+		}
+
+		this.book.ways.put(this.title, text.toString());
+
+		if (way == null || text.indexOf("OVER") > 0) {
+			com.phiro.sabercraft.SaberCraft.LOGGER.info("WAYS {}", text);
 		}
 	}
 

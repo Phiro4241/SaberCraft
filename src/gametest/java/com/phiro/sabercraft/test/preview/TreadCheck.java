@@ -119,6 +119,42 @@ final class TreadCheck {
 		return 0;
 	}
 
+	/** Many ways at once, a line each ({@code name x,y,z x,y,z overlay,overlay}): how long they are, or that there is none. */
+	static int ways(String file) throws java.io.IOException {
+		OsmaraMap.get().buildAll();
+		int none = 0;
+
+		for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(file))) {
+			String[] part = line.trim().split("\\s+");
+
+			if (part.length < 4) {
+				continue;
+			}
+
+			com.phiro.sabercraft.voyage.Ways ways = com.phiro.sabercraft.voyage.Ways.over(part[3].equals("-") ? Set.of() : new HashSet<>(List.of(part[3].split(","))));
+			net.minecraft.world.phys.Vec3 before = point(part[1]);
+			List<net.minecraft.world.phys.Vec3> way = ways.find(before, point(part[2]), 60000);
+			double length = 0.0;
+			StringBuilder up = new StringBuilder();
+
+			for (net.minecraft.world.phys.Vec3 at : way == null ? List.<net.minecraft.world.phys.Vec3>of() : way) {
+				length += at.distanceTo(before);
+
+				// (Where one has to jump, or to get over something.)
+				if (at.y - before.y > 0.62 || ways.thing((int) Math.floor(at.x), at.y, (int) Math.floor(at.z))) {
+					up.append(String.format(Locale.ROOT, " %.1f,%.1f,%.1f", at.x, at.y, at.z));
+				}
+
+				before = at;
+			}
+
+			none += way == null ? 1 : 0;
+			System.out.println("WAY " + part[0] + ": " + (way == null ? "NONE" : String.format(Locale.ROOT, "%.0f blocks", length)) + (up.isEmpty() ? "" : ", over" + up));
+		}
+
+		return none;
+	}
+
 	/** One way as people take it ({@code x,y,z x,y,z overlay,overlay}, "-": none), and what lies on it. */
 	static int way(String from, String to, String overlays) {
 		OsmaraMap map = OsmaraMap.get();

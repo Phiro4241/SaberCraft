@@ -2219,7 +2219,10 @@ public final class VoyagePlay {
 		this.context.waitTicks(6);
 		String saw = this.context.computeOnClient(client -> {
 			var target = com.phiro.sabercraft.client.voyage.VoyageInput.target(client, 1.0F);
-			return target == null ? "nothing" : target.thing() != null ? target.thing().id() : target.actor() == null ? "?" : target.actor().key();
+			// (And where it is instead, for whoever has to find out why.)
+			String known = com.phiro.sabercraft.client.voyage.VoyageInput.things().stream().filter(thing -> thing.id().equals(key)).findFirst()
+					.map(thing -> String.format(Locale.ROOT, "%.1f away, reach %.1f", thing.at().distanceTo(client.player.getEyePosition()), thing.reach() + thing.radius())).orElse("not told to the client");
+			return target == null ? String.format(Locale.ROOT, "nothing (yaw %.0f, pitch %.0f; it is %s)", client.player.getYRot(), client.player.getXRot(), known) : target.thing() != null ? target.thing().id() : target.actor() == null ? "?" : target.actor().key();
 		});
 
 		if (!saw.equals(this.compute(s -> person ? who(s, key).key : key))) {

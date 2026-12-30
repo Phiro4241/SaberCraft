@@ -16,7 +16,7 @@ public final class OfflineScript {
 		Script.has("");
 
 		try (Stream<Path> files = Files.list(root.resolve("src/main/resources/assets/sabercraft/voyage"))) {
-			for (Path file : files.filter(path -> path.toString().endsWith(".txt") && !path.endsWith("hulls.txt")).sorted().toList()) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".txt")).sorted().toList()) {
 				Script.read(file.getFileName().toString(), Files.readAllLines(file));
 			}
 		}

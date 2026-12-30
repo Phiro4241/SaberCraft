@@ -43,13 +43,16 @@ final class TownChanges {
 		c.prop("sacks", 287.4, q, 239.4, 70, 0);
 		c.prop("barrel", 287.6, q, 235.0, 0, 1);
 		c.prop("lantern", 287.6, q + 1.0, 235.0, 0, 0);
-		// Across the market's end.
-		c.prop("barricade", 301.6, G, 263.4, 92, 1);
-		c.prop("crate_wood", 301.4, G, 266.2, 10, 0);
-		c.prop("crate_wood", 301.3, G, 267.3, -8, 3);
-		c.prop("crate_small", 301.4, G + 0.9, 266.4, 30, 1);
-		c.prop("tarp_heap", 299.8, G, 261.6, 80, 1);
-		c.prop("sacks", 300.4, G, 265.8, 90, 2);
+		// Across the market's end: what was pushed there by the Force, the rest around and on top of it, a gap at its side here, too.
+		c.prop("crate_imperial", 301.4, G, 263.0, 90, 1);
+		c.prop("wardrobe", 301.4, G, 264.55, -90, 0);
+		c.prop("stove_iron_off", 301.4, G, 265.85, -90, 0);
+		c.prop("anchor", 302.5, G, 267.2, -90, 0);
+		c.prop("barricade", 302.65, G, 264.3, 92, 1);
+		c.prop("crate_wood", 301.3, G, 267.1, 10, 0);
+		c.prop("crate_small", 301.4, G + 0.87, 267.1, 30, 1);
+		c.prop("sacks", 300.1, G, 267.2, 90, 2);
+		c.prop("tarp_heap", 299.75, G, 264.1, 90, 1);
 		// What stands ready behind them.
 		c.prop("bucket", 286.6, q, 240.8, 0, 1);
 		c.prop("bucket", 286.0, q, 241.2, 40, 1);

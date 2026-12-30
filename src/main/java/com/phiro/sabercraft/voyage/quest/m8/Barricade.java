@@ -25,10 +25,10 @@ final class Barricade {
 	}
 
 	private static final List<Load> LOADS = List.of(
-			new Load(1, "crate:2", Where.map(296.6, 86.0, 258.2, 10.0F), Where.map(301.4, 86.0, 262.0, 0.0F), 1.0, 0.7, 1.3),
-			new Load(2, "prop:wardrobe", Where.map(290.4, 86.0, 266.8, 180.0F), Where.map(301.4, 86.0, 263.6, -90.0F), 1.2, 0.6, 2.2),
-			new Load(3, "prop:stove_iron", Where.map(292.8, 86.0, 259.4, 0.0F), Where.map(301.4, 86.0, 265.2, -90.0F), 1.5, 0.55, 1.2),
-			new Load(4, "prop:anchor", Where.map(308.4, 86.0, 265.3, 30.0F), Where.map(302.6, 86.0, 264.4, -90.0F), 1.7, 0.7, 1.5));
+			new Load(1, "prop:crate_imperial:1", Where.map(296.6, 86.0, 258.2, 100.0F), Where.map(301.4, 86.0, 263.0, 90.0F), 1.0, 0.7, 0.9),
+			new Load(2, "prop:wardrobe", Where.map(290.4, 86.0, 266.8, 180.0F), Where.map(301.4, 86.0, 264.55, -90.0F), 1.2, 0.6, 2.2),
+			new Load(3, "prop:stove_iron", Where.map(292.8, 86.0, 259.4, 0.0F), Where.map(301.4, 86.0, 265.85, -90.0F), 1.5, 0.55, 1.2),
+			new Load(4, "prop:anchor", Where.map(308.4, 86.0, 265.3, 30.0F), Where.map(302.5, 86.0, 267.2, -90.0F), 1.7, 0.7, 1.5));
 
 	/** Where those stand who hand things on. */
 	private static final List<Where> ROW = List.of(
