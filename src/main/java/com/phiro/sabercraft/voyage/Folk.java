@@ -106,6 +106,11 @@ public final class Folk {
 		kind("anchor", 0.7F, 1.3F, "");
 		kind("oldtooth", 1.0F, 2.3F, "");
 		kind("interrogator", 0.32F, 1.75F, "");
+
+		// What lies in one's hands or goes along with one is nothing to bump into.
+		for (String look : new String[] {"droidarms", "carried", "line", "carve", "fogglow"}) {
+			kind(look, 0.0F, 0.1F, "");
+		}
 	}
 
 	/** Whether somebody who looks so is a machine (that goes about by itself, however small it is). */
