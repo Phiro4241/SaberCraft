@@ -17,7 +17,7 @@ ansa: Das sagen alle. Sogar die, die mir gerade den Boden vollbluten. | Everybod
 ansa: Hier drin gilt nur eine Regel: Ich behandle jeden, egal auf welcher Seite er steht. | There's only one rule in here: I treat everybody, no matter which side they're on.
 * Auch Sturmtruppler? | Even stormtroopers?
 * Einverstanden. | Fair enough. -> END
-~: Neben der Tür hängt der Helm eines Sturmtrupplers. | A stormtrooper's helmet is hanging by the door. <<does ansa look@behind>>
+~: Sie überlegt keine Sekunde. | She doesn't have to think about it. <<does ansa nod>>
 ansa: Ja. Vom Nebel werden die genauso krank wie wir. | Yes. The fog makes them just as ill as us.
 
 == r.ansa.after1

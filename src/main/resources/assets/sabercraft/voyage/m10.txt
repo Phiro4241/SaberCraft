@@ -154,7 +154,7 @@ hale: Ja. Ich habe ihr versprochen, dass ich nicht mehr weggehe. | Yes. I've pro
 hale: Diesmal halte ich mein Versprechen. | This time I'll keep my promise.
 
 == m10.elin
-~: Elin sitzt am Sockel der Lampe und trägt drei Jacken übereinander. | Elin is sitting at the foot of the lamp, wearing three jackets on top of each other. <<does elin look@down>>
+~: Elin sitzt am Sockel der Lampe. Ihr ist kalt, aber sie will nicht reingehen. | Elin is sitting at the foot of the lamp. She's cold, but she won't go inside. <<does elin look@down>>
 [c2.glove.back, !m10.glove] -> glove
 elin: Wie viele seid ihr, wenn ihr wiederkommt? | How many of you will there be when you come back?
 * Einer mehr. | One more.
@@ -185,7 +185,7 @@ elin: Ich habe Taschen. Und Papa. | I've got pockets. And Daddy.
 [c2.ilyra.forgive] wenna: Genau hier hat Jorin auf mich gewartet. Heute warte ich auf ihn. | This is exactly where Jorin waited for me. Today I'm waiting for him.
 [c2.ilyra.blame] wenna: Du bist mir noch böse, und das ist in Ordnung. Ich warte hier auf Jorin. Diesmal gehe ich nicht weg. | You're still angry with me, and that's all right. I'm waiting here for Jorin. This time I'm not leaving.
 [c2.ilyra.silent] wenna: Du hast mir noch nicht gesagt, was du über mich denkst. Lass dir Zeit. Ich warte hier auf Jorin. | You still haven't told me what you think of me. Take your time. I'm waiting here for Jorin.
-~: Sie hat keinen Mantel an und zittert. | She isn't wearing a coat, and she's shivering. <<does wenna cold>>
+~: Sie zittert vor Kälte. | She's shivering with cold. <<does wenna cold>>
 * Soll ich ihm etwas von dir ausrichten? | Shall I give him a message from you?
 * Du frierst. | You're freezing. -> cold
 * [!c2.lamp.lit] (Die Lampe anzünden.) | (Light the lamp.) -> lamp
@@ -289,7 +289,7 @@ $m10.lift.rorrak = Rrruh. | Rrruh.
 $m10.lift.hale = Sag Elin, dass ich hier oben auf sie warte. | Tell Elin I'm waiting for her up here.
 
 == m10.trooper
-~: Ein Soldat sitzt auf dem Boden. Seinen Helm hat er neben sich gelegt. | A trooper is sitting on the ground. He has put his helmet down beside him. <<does trooper look@down>>
+~: Ein Soldat sitzt auf dem Boden. Seine Rüstung hat er ausgezogen. | A trooper is sitting on the ground. He has taken off his armour. <<does trooper look@down>>
 trooper: Direktorin Thorne hat gesagt, wir können nach Hause gehen. | Director Thorne told us we could go home. <<mood trooper low>>
 * Dann geh nach Hause. | Then go home.
 * Und wo ist das? | And where is that? -> where

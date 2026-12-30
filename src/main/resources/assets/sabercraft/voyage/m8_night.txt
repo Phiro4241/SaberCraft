@@ -222,7 +222,7 @@ $m8.tower.5 = Eine Ladung haben wir übersehen! Der Turm steht noch, aber nicht 
 $m8.tower.6 = Der Schutzkeller! Der Nebel kommt durch die Wand! Da sind die Kinder drin! | The shelter! The fog's coming through the wall! The children are in there!
 
 == m8.vosk
-~: Der Offizier sitzt an der Mauer und ruft in sein Funkgerät. Es rauscht nur. | The officer is sitting against the wall, calling into his radio. There's only static. <<does m8.vosk hark:comlink>>
+~: Der Offizier sitzt auf dem Boden und ruft in sein Funkgerät. Es rauscht nur. | The officer is sitting on the ground, calling into his radio. There's only static. <<does m8.vosk hark:comlink>>
 m8.vosk: Bodentrupp an Shuttle! Holen Sie uns ab! | Ground team to shuttle! Pick us up! <<mood m8.vosk low>>
 kestrel: Das Shuttle ist vor zehn Minuten gestartet. Ohne Sie. | The shuttle took off ten minutes ago. Without you.
 m8.vosk: Nein. Sie holen uns ab. So steht es im Plan. | No. They're coming back for us. That's the plan.

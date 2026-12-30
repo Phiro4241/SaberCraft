@@ -287,6 +287,11 @@ public final class Afternoon {
 
 	/** Whoever asks for it is where they are to be found (not taken away from under the player's eyes). */
 	private static Actor stand(VoyageSession s, Task task) {
+		if (task.id.equals("gate") && !finished(s, task)) {
+			// (He sits at his desk over a sheet of paper.)
+			return s.cast(task.who, "upper.tarn.desk.seat").pose(Actor.Pose.SIT);
+		}
+
 		Actor who = s.actor(task.who);
 
 		if (who != null && who.quest.equals(ID) && who.distance(task.at.at()) < 14.0 && who.pose == Actor.Pose.STAND && !s.restored()) {

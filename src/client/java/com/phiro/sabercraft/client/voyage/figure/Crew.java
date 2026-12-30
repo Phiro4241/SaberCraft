@@ -17,7 +17,7 @@ final class Crew {
 
 	static void all(Map<String, Figures.Maker> to) {
 		to.put("kestrel", v -> kestrel());
-		to.put("mira", v -> mira());
+		to.put("mira", Crew::mira);
 		to.put("dax", Crew::dax);
 		to.put("rorrak", v -> rorrak());
 		to.put("tamsin", v -> tamsin());
@@ -51,7 +51,9 @@ final class Crew {
 		return w.done();
 	}
 
-	private static FigureModel mira() {
+	/** {@code plain}: she has torn off the badges of her rank, and her collar is open. */
+	private static FigureModel mira(String v) {
+		boolean plain = v.equals("plain");
 		Build b = new Build().broad(0.95F);
 		b.rest = 1;
 		b.life = 0.85F;
@@ -63,7 +65,29 @@ final class Crew {
 		w.t.mid().white().on(Rig.CHEST).part(InteriorAtlas.CREW_REBEL_SUIT, 0.18F, 0.0F, 0.82F, 0.47F).block(-b.chestW * 0.7F, b.torso * 0.52F, b.chestD, b.chestW * 0.7F, b.torso * 1.01F, b.chestD + 0.026F, 0.012F, 0.0F,
 				0.01F, 0.0F, Tailor.ALL & ~Tailor.BACK).all();
 		w.t.near().tint(0x3A3A3C).tile(PeopleTiles.HOSE).on(Rig.CHEST).bar(-0.06F, b.torso * 0.6F, b.chestD + 0.03F, -b.chestW - 0.01F, b.torso * 0.4F, 0.05F, 0.014F).all();
-		w.collar(PeopleTiles.CANVAS, 0xE07A2E, 0.05F, 0.0F).belt(0x35383C, 0.014F, false);
+		w.belt(0x35383C, 0.014F, false);
+
+		if (plain) {
+			// The collar lies flat on both sides.
+			for (int side = -1; side <= 1; side += 2) {
+				w.t.near().tint(0xE07A2E).cloth(PeopleTiles.CANVAS).on(Rig.CHEST).block(side * 0.09F - 0.05F, b.torso * 0.9F, b.chestD + 0.02F, side * 0.09F + 0.05F, b.torso * 1.02F, b.chestD + 0.045F, 0.0F, 0.0F, 0.02F, 0.0F, Tailor.ALL);
+			}
+
+			w.t.all().white();
+		} else {
+			w.collar(PeopleTiles.CANVAS, 0xE07A2E, 0.05F, 0.0F);
+			// The badge of her rank: a plate with four studs.
+			float x = b.chestW * 0.42F;
+			float y = b.torso * 0.76F;
+			w.bit(Rig.CHEST, 0xC8CCD0, x - 0.055F, y, b.chestD + 0.024F, x + 0.055F, y + 0.07F, b.chestD + 0.036F);
+
+			for (int i = 0; i < 4; i++) {
+				float u = x - 0.024F + i % 2 * 0.048F;
+				float h = y + 0.019F + i / 2 * 0.032F;
+				w.bit(Rig.CHEST, i < 2 ? 0xC03A2E : 0x2E5AA8, u - 0.014F, h - 0.011F, b.chestD + 0.034F, u + 0.014F, h + 0.011F, b.chestD + 0.044F);
+			}
+		}
+
 		known(w, InteriorAtlas.STORY_MIRA_FACE, 0, 0, 0, 1.0F).hair(Wardrobe.BUN);
 		return w.done();
 	}
@@ -174,11 +198,13 @@ final class Crew {
 
 	private static FigureModel hale(String v) {
 		boolean plain = v.equals("plain");
+		boolean jacket = v.equals("jacket");
+		boolean gown = v.equals("gown") || jacket;
 		Build b = new Build().broad(0.95F);
-		b.life = 0.6F;
-		b.tempo = 0.9F;
-		b.pistol = true;
-		b.rest = plain ? 2 : 1;
+		b.life = gown ? 0.5F : 0.6F;
+		b.tempo = gown ? 0.8F : 0.9F;
+		b.pistol = !gown;
+		b.rest = plain || gown ? 2 : 1;
 		Wardrobe w = new Wardrobe(b).colours(0xF6D8C6, 0xD9C99C, 0x6A8AA0);
 
 		if (plain) {
@@ -187,6 +213,17 @@ final class Crew {
 			w.legs(PeopleTiles.TROUSERS, 0x3E4146, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x26262A, 0.01F, 0.8F);
 			w.coat(PeopleTiles.COAT, PeopleTiles.COAT_BACK, 0x626A72, 0x3E4146, 0.024F, 0.08F, 1.4F).sleeves(PeopleTiles.SLEEVE, 0x626A72, 0.018F, 1.0F).hands(0);
 			w.collar(PeopleTiles.FELT, 0x626A72, 0.08F, 0.024F).scarf(PeopleTiles.WOOL, 0x7E2E34, 0.3F, true);
+		} else if (gown) {
+			// Out of the sick bay: its gown, bare shins, his own boots, and later a fisherman's jacket over it.
+			w.legs(PeopleTiles.LINEN, 0xDCE4EC, 0.0F, 0.86F).bareLegs(0.6F, false).boots(PeopleTiles.BOOT_SMOOTH, 0x26262A, 0.01F, 0.3F);
+			w.trunk(PeopleTiles.GOWN, PeopleTiles.BACK, 0xDCE4EC, 0.014F, 1.02F, 0.02F).skirt(PeopleTiles.LINEN, 0xDCE4EC, 0.018F, 0.46F, 0.035F);
+
+			if (jacket) {
+				w.coat(PeopleTiles.COAT, PeopleTiles.COAT_BACK, 0x4E6A62, 0x3E4146, 0.034F, 0.1F, 0.5F).sleeves(PeopleTiles.SLEEVE, 0x4E6A62, 0.022F, 1.0F).hands(0);
+				w.collar(PeopleTiles.FELT, 0x4E6A62, 0.07F, 0.026F);
+			} else {
+				w.sleeves(PeopleTiles.SLEEVE, 0xDCE4EC, 0.018F, 0.45F).bareArm(-1, 0.45F).bareArm(1, 0.45F).hands(0);
+			}
 		} else {
 			suit(w, InteriorAtlas.CREW_UNIFORM_TUNIC, InteriorAtlas.CREW_UNIFORM_LIMB, InteriorAtlas.CREW_UNIFORM_LIMB, 0x34343A);
 			w.boots(PeopleTiles.BOOT_SMOOTH, 0x1C1C20, 0.012F, 0.9F).hands(0x1E1E22).collar(PeopleTiles.FELT, 0x3A3A40, 0.045F, -0.004F);
@@ -194,10 +231,10 @@ final class Crew {
 			w.t.near().on(Rig.CHEST).white().part(InteriorAtlas.CREW_UNIFORM_TUNIC, 0.15F, 0.14F, 0.46F, 0.30F).sheet(-b.chestW * 0.7F, b.torso * 0.69F, -b.chestW * 0.08F, b.torso * 0.86F, b.chestD + 0.003F, true, false).all();
 		}
 
-		w.covered = !plain;
+		w.covered = !plain && !gown;
 		known(w, InteriorAtlas.STORY_HALE_FACE, 1, 0, 2, 1.05F).hair(Wardrobe.CROP);
 
-		if (!plain) {
+		if (!plain && !gown) {
 			cap(w, 0x34343A);
 		}
 

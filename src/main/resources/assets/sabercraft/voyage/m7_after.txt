@@ -56,7 +56,7 @@ dax: Morgen. Falls es ein Morgen gibt. | Tomorrow. If there is one.
 dax: Setz dich. Es ist noch Kaffee da. Aber glaub mir, den willst du nicht. | Sit down. There's coffee left. But believe me, you don't want it.
 
 == m7.kesh.after
-~: Kesh trägt den Arm in einer Schlinge, die er aus seinem Schal gemacht hat. | Kesh has his arm in a sling he's made out of his scarf. <<does kesh showhand>>
+~: Kesh hat sich seinen Schal um den verletzten Arm gebunden. | Kesh has tied his scarf round his injured arm. <<does kesh showhand>>
 kesh: War schön, neben dir zu fliegen. | It was good, flying beside you.
 * Fand ich auch. | I thought so too.
 * Dein Gleiter ist hin. | Your racer's gone. -> ship

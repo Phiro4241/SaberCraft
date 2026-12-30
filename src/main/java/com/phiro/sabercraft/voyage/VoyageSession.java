@@ -1089,6 +1089,7 @@ public final class VoyageSession {
 			actor.talks = true;
 		}
 
+		this.dress(actor);
 		this.called(actor);
 		actor.quest = this.current;
 		return actor;
@@ -1104,6 +1105,20 @@ public final class VoyageSession {
 		} else if (actor.key.equals("m31")) {
 			// (On his own wheels again, wherever he stood before.)
 			actor.state = 0;
+		}
+	}
+
+	/** What some of them wear by now: what people say of their clothes is to be seen on them. */
+	public void dress(Actor actor) {
+		switch (actor.key) {
+			// (He took his uniform off before he came, and puts it on once more for a single errand. While he is in the sick bay he wears its gown.)
+			case "hale" -> actor.look = this.current.equals("m9") ? "hale" : this.done("m4") && !this.done("m7") ? "hale:gown" : "hale:plain";
+			case "denn" -> actor.look = this.done("m10") ? "denn:plain" : this.has("c2.denn.free") ? "denn:bare" : "denn";
+			case "mira" -> actor.look = this.has("c2.mira.left") ? "mira:plain" : "mira";
+			// (His hands are hurt until he has been out with somebody who does the pulling.)
+			case "bo" -> actor.look = this.done("s1") || this.done("m8") ? "bo" : "bo:bound";
+			default -> {
+			}
 		}
 	}
 

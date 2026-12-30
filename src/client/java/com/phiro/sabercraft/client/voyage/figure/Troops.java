@@ -276,7 +276,7 @@ final class Troops {
 
 	/**
 	 * A local boy in their uniform: the white armour a size too big, an open helmet, and a teal ribbon
-	 * of the harbour round one arm that no rule allows. {@code bare}: without the helmet.
+	 * of the harbour round one arm that no rule allows. {@code bare}: without the helmet; {@code plain}: without all of it.
 	 */
 	static FigureModel denn(String v) {
 		Build b = new Build().size(0.98F).broad(0.92F);
@@ -284,6 +284,24 @@ final class Troops {
 		b.life = 1.15F;
 		b.mood = 0.0F;
 		b.poke = 0.01F;
+
+		if (v.equals("plain")) {
+			// His own things again: a shirt with the sleeves up, braces, and the ribbon where it always was.
+			Wardrobe w = new Wardrobe(b).colours(0xDDA982, 0x7A5232, 0x4E7A6A);
+			w.shirt(PeopleTiles.SHIRT, PeopleTiles.BACK, 0xD8CFBA).belt(0x4A3626, 0.012F, false);
+			w.legs(PeopleTiles.TROUSERS, 0x4C5A5E, 0.0F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x4A3A2E, 0.012F, 0.45F);
+			w.sleeves(PeopleTiles.SLEEVE, 0xD8CFBA, 0.014F, 0.55F).bareArm(-1, 0.55F).bareArm(1, 0.55F).hands(0);
+			w.armband(1, PeopleTiles.TRIM, 0x3FA79A, 0.026F, 0.5F, 0.78F);
+
+			for (int side = -1; side <= 1; side += 2) {
+				w.t.near().tint(0x6A4A34).cloth(PeopleTiles.LEATHER).on(Rig.CHEST).box(side * b.chestW * 0.5F - 0.022F, 0.0F, -b.chestD - 0.012F, side * b.chestW * 0.5F + 0.022F, b.torso + 0.012F, b.chestD + 0.012F);
+			}
+
+			w.t.all().white();
+			w.head(PeopleTiles.FACE_CHILD, 0, 1, 0, 1.0F).hair(Wardrobe.MESSY);
+			return w.done();
+		}
+
 		Wardrobe w = armour(new Wardrobe(b).colours(0xDDA982, 0x7A5232, 0x4E7A6A), 0xF2F0EA);
 		w.armband(1, PeopleTiles.TRIM, 0x3FA79A, 0.026F, 0.5F, 0.78F);
 		w.t.near().on(Rig.UPPER_L).tint(0x3FA79A).cloth(PeopleTiles.LINEN).box(b.armW + 0.026F, -b.upper * 1.05F, -0.02F, b.armW + 0.034F, -b.upper * 0.6F, 0.012F).all();

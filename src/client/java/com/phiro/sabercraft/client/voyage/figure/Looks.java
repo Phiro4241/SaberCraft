@@ -19,7 +19,7 @@ final class Looks {
 		to.put("oswin", v -> oswin());
 		to.put("juna", v -> juna());
 		to.put("marl", v -> marl());
-		to.put("bo", v -> bo());
+		to.put("bo", Looks::bo);
 		to.put("oda", v -> oda());
 		to.put("pip", v -> pip());
 		to.put("ansa", v -> ansa());
@@ -39,7 +39,7 @@ final class Looks {
 		to.put("jorin", Looks::jorin);
 		to.put("corin", v -> corin());
 		to.put("rusk", Looks::rusk);
-		to.put("kesh", v -> kesh());
+		to.put("kesh", Looks::kesh);
 		to.put("twin", Looks::twin);
 		Crew.all(to);
 		Troops.all(to);
@@ -154,7 +154,9 @@ final class Looks {
 	}
 
 	/** The last one who fishes the deep fog: yellow oilskins, a sou'wester, a lamp on the chest, a hook. */
-	private static FigureModel bo() {
+	/** {@code bound}: both hands in bandages. */
+	private static FigureModel bo(String v) {
+		boolean bound = v.equals("bound");
 		Build b = new Build().size(1.06F).broad(1.16F).old(0.2F);
 		b.swagger = 0.8F;
 		b.rest = 0;
@@ -163,7 +165,7 @@ final class Looks {
 		w.legs(PeopleTiles.OILSKIN, 0x5A6A5A, 0.004F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x3E4A42, 0.02F, 1.0F);
 		w.over(PeopleTiles.JACKET, PeopleTiles.OILSKIN, 0xE0AC34, 0.026F, 0.0F);
 		w.tails(PeopleTiles.OILSKIN, PeopleTiles.OILSKIN, 0xD9A430, 0x6A5A3A, 0.028F, 0.006F, 1.45F);
-		w.sleeves(PeopleTiles.OILSKIN, 0xE0AC34, 0.022F, 1.0F).hands(0x5A4634);
+		w.sleeves(PeopleTiles.OILSKIN, 0xE0AC34, 0.022F, 1.0F).hands(bound ? 0xE6DECC : 0x5A4634);
 		w.belt(0x4A3A2A, 0.036F, false).atBelt("hook", -0.12F, 0.04F, false).atBelt("rope", 0.13F, 0.04F, false).atBelt("flask", 0.12F, 0.04F, true);
 		w.mantle(Folk2Tiles.TIDE_CAPE, 0xE0AC34, 0.032F, 0.6F, false);
 		w.head(PeopleTiles.FACE_OLD, 1, 2, 0, 1.4F).under().hair(Wardrobe.CROP).beard(Wardrobe.FULL).souwester(0xE0AC34);
@@ -781,7 +783,8 @@ final class Looks {
 	}
 
 	/** The fastest on the flats: one of the tide folk in red, a high blue fin, a white scarf that never hangs still. */
-	private static FigureModel kesh() {
+	/** {@code sling}: his scarf round the arm that was hit. */
+	private static FigureModel kesh(String v) {
 		Build b = Kin.body(new Build().size(1.0F).broad(0.9F), Kin.TIDE);
 		b.life = 1.2F;
 		b.tempo = 1.1F;
@@ -793,7 +796,14 @@ final class Looks {
 		w.sleeves(Folk2Tiles.RACER_LIMB, 0xD04A32, 0.008F, 1.0F).hands(0x2E2A2C);
 		w.legs(Folk2Tiles.RACER_LIMB, 0xD04A32, 0.004F, 1.0F).boots(PeopleTiles.BOOT_SMOOTH, 0x2E2A2C, 0.016F, 0.7F).kneePads(PeopleTiles.PLATE, 0xE8E2D4);
 		w.pad(-1, PeopleTiles.PLATE, 0xE8E2D4, 0.016F, 0.06F).pad(1, PeopleTiles.PLATE, 0xE8E2D4, 0.016F, 0.06F);
-		w.scarf(PeopleTiles.LINEN, 0xF0EADC, 0.75F, false);
+
+		if (v.equals("sling")) {
+			w.armband(1, PeopleTiles.LINEN, 0xF0EADC, 0.03F, 0.35F, 0.95F);
+			w.t.solid().mid().tint(0xF0EADC).cloth(PeopleTiles.LINEN).on(Rig.UPPER_L).block(b.armW + 0.02F, -b.upper * 1.45F, -0.05F, b.armW + 0.045F, -b.upper * 0.6F, 0.05F, 0.0F, 0.0F, 0.02F, 0.0F, Tailor.ALL).all().white();
+		} else {
+			w.scarf(PeopleTiles.LINEN, 0xF0EADC, 0.75F, false);
+		}
+
 		Kin.head(w, Kin.TIDE, 0x3A78C0, 0);
 		w.goggles(0x2A2422, true);
 		return w.done();

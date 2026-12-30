@@ -49,8 +49,10 @@ final class Tarn {
 		} else if (s.restored()) {
 			s.cast("tarn", BALCONY).act("lookout");
 		} else {
-			Actor tarn = s.cast("tarn", "upper.tarn.desk");
-			s.walk(tarn, BALCONY, 1.8, () -> tarn.act("lookout"));
+			// Up from his desk, and out of the door in front of it.
+			Actor known = s.actor("tarn");
+			Actor tarn = known == null ? s.cast("tarn", "upper.tarn.desk") : known.pose(Actor.Pose.STAND);
+			s.walk(tarn, Where.of("upper.tarn.desk"), 1.4, () -> s.walk(tarn, BALCONY, 1.8, () -> tarn.act("lookout")));
 		}
 	}
 

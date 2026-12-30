@@ -174,7 +174,7 @@ m8.owner: Der ist von meiner Mutter. | It was my mother's.
 * Darf ich ihn trotzdem nehmen? | May I take it all the same?
 * (Warten.) | (Wait.)
 m8.owner: Als das Imperium die Kinder holte, hat sie zwei darin versteckt. Zwei Tage lang. | When the Empire came for the children, she hid two of them in it. For two whole days.
-~: Sie öffnet ihn, nimmt den letzten Mantel heraus und zieht ihn an. | She opens it, takes out the last coat and puts it on. <<does m8.owner give:jacket>>
+~: Sie öffnet ihn, nimmt den letzten Mantel heraus und drückt ihn an sich. | She opens it, takes out the last coat and hugs it to her. <<does m8.owner cradle:jacket>>
 m8.owner: Nimm ihn mit. Heute soll er noch einmal jemanden beschützen. <<set m8.b.coat>> | Take it. Tonight it can protect somebody one more time.
 
 == m8.barricades.owner.again

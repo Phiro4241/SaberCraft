@@ -89,7 +89,7 @@ dax: Ja. Das bin ich. | Yes. I did.
 dax: Sag das bitte noch mal, wenn Marl dabei ist. | Could you say that again when Marl's around?
 
 == m10.end.kestrel
-~: Vor Kestrel liegt die Liste mit den fünfundzwanzig Kindern aus dem Kaihaus. Neben jedem Namen steht jetzt ein Ort. | In front of Kestrel is the list of the twenty-five children from the Quay House. Next to every name there's now a place. <<does kestrel look@down>>
+~: Kestrel hat die Liste mit den fünfundzwanzig Kindern aus dem Kaihaus. Neben jedem Namen steht jetzt ein Ort. | Kestrel has the list of the twenty-five children from the Quay House. Next to every name there's now a place. <<does kestrel look@down>>
 kestrel: Fünfundzwanzig Leute, verstreut über die ganze Galaxis. Und keiner von ihnen weiß, woher er kommt. | Twenty-five people, scattered all over the galaxy. And not one of them knows where they come from.
 * Dann sagen wir es ihnen. | Then we'll tell them.
 * Vielleicht wollen sie es gar nicht wissen. | Maybe they don't want to know. -> not
@@ -316,7 +316,7 @@ ansa: Gern. Und jetzt geh, sonst untersuche ich dich auch noch. | You're welcome
 ansa: Heute Abend. Versprochen. | Tonight. I promise.
 
 == m10.end.nurse
-~: Die Pflegerin aus der Station sitzt auf der Kaimauer. Sie hat die Schuhe ausgezogen. | The nurse from the station is sitting on the quay wall. She has taken off her shoes. <<does nurse look@down>>
+~: Die Pflegerin aus der Station sitzt am Rand des Kais und schaut aufs Wasser. | The nurse from the station is sitting at the edge of the quay, looking out over the water. <<does nurse look@down>>
 nurse: Der Mann aus Bett vier hat heute seine Tochter erkannt. Er hat geweint. | The man from bed four recognised his daughter today. He cried.
 ~: Sie lächelt dabei. | She's smiling as she says it.
 
@@ -388,7 +388,7 @@ $m10.hook.9 = Nicht nur einen. Sieben. | Not just one. Seven.
 $m10.hook.10 = ... Und sie singen die zweite Strophe. | ... And they're singing the second verse.
 
 == m10.supper
-~: Es riecht nach verbrannten Pfannkuchen. Alle sitzen schon, und in der Mitte haben sie dir einen Platz freigehalten. | It smells of burnt pancakes. Everybody's already sitting down, and they've kept you a seat in the middle.
+~: Es riecht nach verbrannten Pfannkuchen. Alle haben sich um den Tisch versammelt, und in der Mitte haben sie dir einen Platz freigehalten. | It smells of burnt pancakes. Everybody has gathered round the table, and they've kept you a seat in the middle.
 * (Dich setzen.) | (Sit down.) <<set tmp.m10.sat>>
 * (Noch einen Moment draußen bleiben.) | (Stay outside a moment longer.)
 

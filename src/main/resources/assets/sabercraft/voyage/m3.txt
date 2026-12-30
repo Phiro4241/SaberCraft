@@ -97,7 +97,7 @@ farmer: Guten Tag! Wenn Sie Salz brauchen, nehmen Sie sich ruhig etwas. | Good d
 * Ich bin wegen des Schiffs hier. | I'm here about the ship.
 * Schön ruhig hier. | Nice and quiet out here. -> quiet
 @ship
-~: Er nimmt den Hut ab und sieht zum Wrack hinüber. | He takes off his hat and looks over at the wreck.
+~: Er sieht lange zum Wrack hinüber. | He takes a long look at the wreck.
 farmer: Mein Vater hat gesehen, wie es gekommen ist. Er hat immer gesagt: Das ist nicht abgestürzt, das ist gelandet. Aber ihm hat keiner geglaubt. | My father saw it come in. He always said: that didn't crash, that landed. But nobody believed him.
 * Und dann? | And then?
 farmer: Dann ist eine Frau ausgestiegen, ganz allein. Sie ist mit einer Lampe in der Hand in Richtung Stadt gelaufen. | Then a woman got out, all alone. She walked off towards town with a lamp in her hand.

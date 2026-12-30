@@ -123,7 +123,7 @@ mira: Nein. Heute Nacht war ich zum ersten Mal genau da, wo ich sein wollte. | N
 mira: Wenn du zurück bist. | When you're back.
 
 == m9.elin
-~: Elin sitzt am Sockel der Lampe und hat Dr. Reiks Jacke an. | Elin is sitting at the foot of the lamp, wearing Dr Reik's jacket. <<does elin dangle>>
+~: Elin sitzt am Sockel der Lampe. Seit Wenna weg ist, will sie nicht mehr reingehen. | Elin is sitting at the foot of the lamp. She has refused to go inside since Wenna left. <<does elin dangle>>
 elin: Wenna hat gesagt, ich soll ihre Hand loslassen. | Wenna told me to let go of her hand.
 elin: Ich wollte nicht. Da hat sie losgelassen. | I didn't want to. So she let go of mine.
 * Wir holen sie zurück. | We'll bring her back.
@@ -235,7 +235,7 @@ tamsin: In Ordnung. Dann sitze ich im Falken am Geschütz und decke euren Rückw
 == m9.hale
 [c2.mate.hale] -> chosen
 [c2.mate.kestrel / c2.mate.rorrak / c2.mate.tamsin] -> other
-~: Hale trägt wieder seine alte Uniform. Das Blut hat jemand fast ganz herausgewaschen. | Hale is wearing his old uniform again. Somebody has washed out nearly all of the blood.
+~: Hale trägt wieder seine alte Uniform. Man sieht ihm an, wie unwohl er sich darin fühlt. | Hale is wearing his old uniform again. You can see how uncomfortable he feels in it.
 hale: Ich würde den Personaleingang nehmen. Wir klingeln einfach. | I would use the staff entrance. We simply ring the bell.
 * Und dann lassen sie dich rein? | And they'll just let you in?
 * Und was mache ich? | And what do I do? -> me

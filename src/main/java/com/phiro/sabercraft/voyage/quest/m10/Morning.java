@@ -241,6 +241,8 @@ public final class Morning {
 			put(s, "denn", 323.6, 86.0, 267.4, 60.0F, "lookout").hold("rope");
 		}
 
+		s.actor("denn").look = "denn:plain";
+
 		put(s, "tarn", 310.5, 86.0, 265.3, -96.0F, "crossed");
 		put(s, "marl", 319.0, 86.0, 265.2, 200.0F, "serve");
 		put(s, "merrit", 316.4, 86.0, 265.0, -30.0F, "drink").hold("mug");

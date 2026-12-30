@@ -723,7 +723,7 @@ bo: Das ist ein gutes Boot. | She's a good boat.
 
 == r.bo.after10
 [done:m10] <<about bo 6 at:@310.6>>
-~: Bo hat die Stiefel ausgezogen und steht bis zu den Knöcheln im Wasser. | Bo has taken off his boots and is standing in the water up to his ankles.
+~: Bo sieht aufs Wasser hinaus und lächelt in seinen Bart. | Bo is looking out over the water, smiling into his beard. <<does bo smile>>
 bo: Hrm. | Hrm.
 * Hrm. | Hrm.
 * Ist das Wasser kalt? | Is the water cold? -> cold
