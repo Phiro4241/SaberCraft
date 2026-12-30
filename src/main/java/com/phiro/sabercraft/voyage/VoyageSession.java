@@ -1179,19 +1179,20 @@ public final class VoyageSession {
 		Actor actor = this.actors.get(key);
 
 		if (actor != null) {
-			this.gone(actor, 200);
+			this.gone(actor, actor.pos(), 200);
 		}
 	}
 
-	private void gone(Actor actor, int more) {
-		if (this.actors.get(actor.key) != actor) {
+	private void gone(Actor actor, Vec3 at, int more) {
+		// (Unless they have been called on for something else meanwhile.)
+		if (this.actors.get(actor.key) != actor || actor.walking() || actor.distance(at) > 0.6) {
 			return;
 		}
 
 		if (more <= 0 || this.film != null || this.blind() || !actor.place.equals(this.place) || !Battle.watched(this, actor.pos())) {
 			this.dismiss(actor.key);
 		} else {
-			this.after(10, () -> this.gone(actor, more - 1));
+			this.after(10, () -> this.gone(actor, at, more - 1));
 		}
 	}
 

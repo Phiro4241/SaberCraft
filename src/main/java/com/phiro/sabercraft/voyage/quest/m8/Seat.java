@@ -104,7 +104,7 @@ final class Seat {
 		s.cast("r2v7", Where.map(315.6, 80.0, 233.0, 60.0F));
 		s.cast("pip", ramp(318.7, 229.6, 85.0F)).close("falcon");
 		Town.thing(s, "m8.full.0", "child:3", ramp(319.2, 228.6, 90.0F)).close("falcon");
-		Town.thing(s, "m8.full.1", "child:11", ramp(320.4, 228.9, 90.0F)).close("falcon");
+		Town.thing(s, "m8.full.1", "child:11", ramp(320.4, 228.58, 90.0F)).close("falcon");
 
 		if (!after) {
 			Actor boy = s.cast("m8.boy", "child:9", BOY).named("who.m8.boy");
