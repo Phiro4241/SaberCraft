@@ -152,7 +152,7 @@ public final class Supper {
 		Actor plate = s.actor("m6.plate.6");
 
 		if (plate != null) {
-			Where to = round(EMPTY - 4.0, 0.98, TOP);
+			Where to = round(EMPTY - 11.0, 1.06, TOP);
 			plate.ride(Track.from(plate.x, plate.y, plate.z).to(9, to.at().x, to.at().y, to.at().z), null);
 			s.sound("voyage.grate", plate.pos(), 0.25F, 2.0F);
 		}

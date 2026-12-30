@@ -27,6 +27,7 @@ public final class VoyageCredits {
 	private static final int OUT = 22;
 	/** From one column to the other. */
 	private static final int WIDE = 232;
+	private static final int DOTS = 34;
 
 	private record Row(String name, String state) {
 	}
@@ -105,10 +106,18 @@ public final class VoyageCredits {
 	private static void book(GuiGraphicsExtractor graphics, Font font, int width, int height, float t, float all) {
 		int high = 24 + rows.size() * 17;
 		int y = (height - high) / 2;
-		int left = (width - WIDE) / 2;
-		veil(graphics, width, height, WIDE / 2 + 16, 92, in(t, 0) * all * 0.62F);
+		int wide = WIDE;
+
+		// As wide as its longest line needs, with a few dots left between the name and what is written behind it.
+		for (Row row : rows) {
+			wide = Math.max(wide, font.width(row.name.equals("me") ? own() : words(row.name)) + font.width(words(row.state)) + DOTS);
+		}
+
+		wide = Math.min(wide, width - 16);
+		int left = (width - wide) / 2;
+		veil(graphics, width, height, wide / 2 + 16, 92, in(t, 0) * all * 0.62F);
 		tracked(graphics, font, words(head), width / 2.0F, y, 1.0F, 2, GOLD, in(t, 0) * all);
-		rule(graphics, width / 2, y + 13, Math.round(WIDE / 2.0F * in(t, 4)), in(t, 4) * all * 0.8F);
+		rule(graphics, width / 2, y + 13, Math.round(wide / 2.0F * in(t, 4)), in(t, 4) * all * 0.8F);
 		y += 24;
 
 		for (int i = 0; i < rows.size(); i++) {
@@ -122,7 +131,7 @@ public final class VoyageCredits {
 				graphics.text(font, name, left, y + slide, colour(CREAM, in));
 				// What is behind the name comes after it, as if somebody were still writing.
 				float later = in(t, 14 + i * STEP + 9) * all;
-				int right = left + WIDE - font.width(state);
+				int right = left + wide - font.width(state);
 				int dot = font.width(".") + 3;
 
 				for (int x = left + font.width(name) + 6; x < right - 5; x += dot) {

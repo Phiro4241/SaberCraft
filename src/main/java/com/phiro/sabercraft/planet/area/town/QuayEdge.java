@@ -258,7 +258,7 @@ final class QuayEdge {
 		c.prop("toy_boat", 342.4, 86.5, 264.1, 120.0F, 1);
 		c.prop("toy_boat", 343.6, 87.0, 266.5, 10.0F, 4);
 		c.prop("shells", 341.6, 86, 265.8, 0.0F, 2);
-		c.prop("candles_off", 345.7, 87.0, 266.45, 0.0F, 0);
+		c.prop("candles_off", 345.4, 87.0, 266.15, 0.0F, 0);
 		c.prop("kelp_pot", 341.7, 86, 262.7, 0.0F, 2);
 		c.prop("doll", 345.6, 87.0, 262.5, 170.0F, 3);
 		c.prop("lifebuoy", 344.5, 88.2, 265.3, 0.0F, 0);

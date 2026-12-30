@@ -110,10 +110,11 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 | Reading time | Cards between missions wait for the reader, the story stands still meanwhile, and lines stay by their length. |
 | People | Sit, lie, kneel and lean where there is something to do it on; turn towards whom they speak to; say only what can be seen. Whoever a scene needs somewhere else walks there or the picture goes dark. |
 | Ways | Whoever plans a way asks for headroom where one has to jump or drop. `stages` tells for every stage whether one can walk to its marker as the world stands then (`stages/ways.txt`); barriers built in a mission leave the gap the words promise. |
+| Things spoken of | What a hint, a note or a person speaks of lies or hangs there to be seen (`planet/prop/FoundProps`, `FoundThings`), and the hint sits on it. |
 | Clothes, seats, hands | What a line says somebody wears, holds or sits on is what is drawn (`VoyageSession.dress`, `ShowCheck`). |
 | Title menu | A slow panorama of a real place of the planet, taken in the game (`client/menu/TitlePanorama`, `textures/gui/title/town_0..5.png`; the play command `around` takes the six sides). Buttons and the choice of the chapter are as they were. |
 
-New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not.
+New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not. `things` photographs everything that can be used in a stage and tells what stands beside the point the hint sits on. `stages` also writes `stages/far.txt`: people to talk to and things to use that nobody can walk up to or see from there. Without the game, `PlanetPreview --piled` looks for furniture that stands on furniture or turns its back to whoever uses it.
 
 ## 6. Not tested, and known limits
 

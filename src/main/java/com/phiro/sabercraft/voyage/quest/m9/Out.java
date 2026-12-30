@@ -23,7 +23,7 @@ public final class Out {
 	static final Vec3 RAMP = new Vec3(RAMP_X, 140.0, RAMP_Z);
 
 	/** How long one has (ticks). */
-	private static final int TIME = 1500;
+	private static final int TIME = 1700;
 	private static final Vec3 LOBBY = new Vec3(668.0, 140.0, 95.0);
 
 	private static final class Run {
@@ -73,9 +73,9 @@ public final class Out {
 			s.add("help.m9.run", 1);
 		}
 
-		run.left = TIME + (s.count("help.m9.run") > 1 ? 400 : 0) + switch (s.difficulty()) {
+		run.left = TIME + (s.count("help.m9.run") > 0 ? 400 : 0) + switch (s.difficulty()) {
 			case EASY -> 300;
-			case HARD -> -160;
+			case HARD -> -300;
 			default -> 0;
 		};
 		Dusk.opened(s, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15);

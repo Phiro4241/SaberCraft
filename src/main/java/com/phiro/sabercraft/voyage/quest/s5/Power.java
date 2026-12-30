@@ -21,7 +21,7 @@ public final class Power {
 	private static final Vec3 ENGINE = new Vec3(161.7, 39.4, 634.3);
 	private static final Vec3 TANK = new Vec3(161.95, 39.35, 632.3);
 	private static final Vec3 CANS = new Vec3(165.7, 38.3, 631.8);
-	private static final Vec3 FLAP = new Vec3(158.9, 41.1, 634.5);
+	private static final Vec3 FLAP = new Vec3(158.85, 41.45, 634.5);
 
 	private Power() {
 	}
