@@ -222,6 +222,8 @@ public final class Films5 {
 				.show(0, s -> s.effect("sparks", s.pos().add(0.3, 1.4, 0.6), 1.0))
 				.show(1, s -> s.sound("story.clash_big", null, 0.9F, 1.3F))
 				.shot(26, Point.at(688.2, 17.5, 377.9), Point.at(689.75, 16.55, 376.5), Point.at(688.3, 17.4, 377.8), Point.at(689.75, 16.55, 376.5)).fov(0.6)
+				// (He has sat down again by then, beside the picture.)
+				.at(0, s -> Ring.jorin(s, s.count("m5.ring") >= 4))
 				.at(1, Ring::blade)
 				.show(1, s -> s.sound("voyage.lift_stop", Ring.SEAT.at(), 0.6F, 2.0F));
 	}

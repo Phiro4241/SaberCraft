@@ -9,8 +9,8 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
@@ -202,12 +202,10 @@ public final class Chase {
 			s.sound("voyage.speeder_throw", from, 0.8F, 1.0F);
 		}
 
-		OsmaraMap map = OsmaraMap.get();
-
 		for (Crate c : List.copyOf(this.crates)) {
 			c.age++;
 			Actor a = c.actor;
-			double floor = map.surface((int) Math.floor(a.x), (int) Math.floor(a.z)) + 1.0;
+			double floor = Ground.at(a.x, a.z);
 			c.v = c.v.add(0.0, -0.035, 0.0);
 			a.x += c.v.x;
 			a.y += c.v.y;

@@ -1739,6 +1739,11 @@ public final class VoyagePlay {
 
 			rode[0] |= !state.equals("over");
 
+			// (The story took it over: they have got there.)
+			if (trail && along[0] > course.length() * 0.8 && this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideClient.body() == null)) {
+				break;
+			}
+
 			// (Before it is green nobody drives; whoever is shown the course says that they are ready.)
 			if (this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.vehicle.RideGame.waitsForTest())) {
 				this.context.waitTick();

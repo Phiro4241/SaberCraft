@@ -8,10 +8,10 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.oldquay.HeightMarks;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
@@ -27,6 +27,10 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
  */
 public final class Morning {
 	private static final Where FOOT = Where.map(341.4, 66.0, 291.4, -108.0F);
+	/** The pool below the harbour, as deep as a bath for her; her young on the ground before it, or before Rusk at the foot of the steps. */
+	private static final Where BATH = Where.map(367.5, 61.0, 302.0, 150.0F);
+	private static final double[][] HATCHED = {{342.5, 288.4, 100.0}, {343.7, 288.6, 80.0}, {342.6, 289.5, 130.0}, {344.5, 289.4, 110.0}};
+	private static final double[][] YOUNG = {{361.5, 292.5, 140.0}, {363.5, 291.5, 60.0}, {366.0, 293.1, 95.0}, {368.4, 290.4, 20.0}};
 	/** On the quay, the great lamp and the water before one: where everything stays open afterwards. */
 	private static final Where AFTER = Where.map(330.0, 86.0, 261.5, -82.0F);
 	private static final String STILL = "tmp.m10.evening";
@@ -322,17 +326,16 @@ public final class Morning {
 
 		if (!Below.spared(s)) {
 			for (int i = 0; i < 4; i++) {
-				small(s, i, rusk.pos().add(-0.3 + i * 0.75 % 1.6, 0.0, 1.0 + i * 0.35), 150.0F + i * 24.0F);
+				small(s, i, Ground.point(HATCHED[i][0], HATCHED[i][1]), (float) HATCHED[i][2]);
 			}
 
 			return;
 		}
 
-		Vec3 sits = floor(s, 372.0, 296.0);
 		Actor mother = s.actor("mother");
 
 		if (mother == null) {
-			mother = s.cast("mother", "crabmother", new Where(Where.PLANET, sits, 95.0F));
+			mother = s.cast("mother", "crabmother", BATH);
 		}
 
 		Below.calm(mother);
@@ -340,7 +343,7 @@ public final class Morning {
 		mother.act("sleep");
 
 		for (int i = 0; i < 4; i++) {
-			small(s, i, floor(s, 362.0 + i % 2 * 2.6, 290.0 + i * 3.1), 60.0F + i * 40.0F);
+			small(s, i, Ground.point(YOUNG[i][0], YOUNG[i][1]), (float) YOUNG[i][2]);
 		}
 	}
 
@@ -355,10 +358,6 @@ public final class Morning {
 		crab.attentive = false;
 		crab.safe = true;
 		crab.act(n % 2 == 0 ? "wave" : "eat");
-	}
-
-	private static Vec3 floor(VoyageSession s, double x, double z) {
-		return new Vec3(x, OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0, z);
 	}
 
 	private static void tick(VoyageSession s) {

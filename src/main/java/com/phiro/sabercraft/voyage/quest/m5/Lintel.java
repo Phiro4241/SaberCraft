@@ -57,7 +57,7 @@ public final class Lintel {
 			if (s.has("w.ruin.lintel.broken")) {
 				s.after(20, () -> speaks(s));
 			} else {
-				tips(s, s.count("help.m5.tip") > 0 ? TIPS + 100 : TIPS);
+				tips(s, s.count("help.m5.tip") > 0 ? TIPS + 100 : TIPS, 0.0);
 			}
 
 			return;
@@ -171,16 +171,20 @@ public final class Lintel {
 		s.after(16, () -> {
 			ForceData.of(s).movables.remove("m5.lintel");
 			ForceData.of(s).held = null;
+			Actor held = s.actor("m5.lintel");
+			double off = held == null ? 0.0 : held.y - HIGH;
 			s.dismiss("m5.lintel");
-			tips(s, TIPS);
+			tips(s, TIPS, off);
 		});
 	}
 
 	/** It has lost its hold: it leans, and leans further, towards those who stand before it. */
-	private static void tips(VoyageSession s, int ticks) {
+	private static void tips(VoyageSession s, int ticks, double off) {
 		s.set("skill.push");
 		Actor slab = s.cast("m5.slab", "stone:lintel", high());
 		slab.attentive = false;
+		// (It was held a little lower or higher than it leans from: it gets there by and by.)
+		slab.y += off;
 		s.sound("voyage.door_stone", high().at(), 1.3F, 0.8F);
 		s.bark("rusk", "m5.hold.4");
 		Lessons.known(s, "skill.push");
@@ -192,7 +196,7 @@ public final class Lintel {
 				if (!s.has("tmp.flung")) {
 					double t = now / (double) ticks;
 					slab.pitch = (float) (-34.0 * t * t);
-					slab.y = HIGH - 1.1 * t * t;
+					slab.y = HIGH - 1.1 * t * t + off * Math.max(0.0, 1.0 - now / 14.0);
 					slab.z = Z - 1.3 * t;
 
 					if (now % 12 == 0) {
