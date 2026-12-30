@@ -962,6 +962,14 @@ public final class VoyagePlay {
 					throw new AssertionError(found.size() + " blocks are otherwise than shown: " + String.join("; ", found.subList(0, Math.min(8, found.size()))));
 				}
 			}
+			// A change to the world there and back, tick by tick: what stands and what is seen of it must still be the last of them.
+			case "flip" -> {
+				for (int i = 1; i <= (int) number(words, 2, 40); i++) {
+					boolean on = i % 2 == 0;
+					this.server(s -> s.showNow(first, on));
+					this.context.waitTicks(1);
+				}
+			}
 			case "jumps" -> {
 				List<String> found = VoyageJumps.found();
 

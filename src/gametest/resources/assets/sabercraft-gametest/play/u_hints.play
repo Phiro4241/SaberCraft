@@ -3,7 +3,7 @@ normal; ui lang de
 # the first way to the lighthouse: the speeder is told before it, by another key too
 enter m2.out has.lamp,falcon.landed,has.speeder,seen.ride.speeder,seen.ride.free,met.juna,hinted.chart,hinted.menu,hinted.journal,hinted.story
 bind speeder j
-lesson speeder 20 [J]
+lesson speeder 40 [J]
 wait 15; shot hint_speeder
 frame 640 480 2; shot hint_speeder_small; frame
 expect !hinted.speeder
@@ -16,7 +16,7 @@ lesson none 6
 # no key at all: it says where to set one
 bind speeder none
 run unset hinted.speeder
-lesson speeder 30 [keine Taste]
+lesson speeder 40 [keine Taste]
 wait 15; shot hint_unbound; frame 640 480 2; shot hint_unbound_small; frame
 bind speeder default
 until hinted.speeder 20
@@ -25,21 +25,21 @@ run unset hinted.speeder
 key x 3; wait 10; expect hinted.speeder
 # a talk comes: the hint waits, and all of it stands there afterwards
 run unset hinted.speeder
-lesson speeder 30
+lesson speeder 40
 ui book keys; wait 5; shot keys_de; lesson none 2; ui close
-lesson speeder 10
+lesson speeder 40
 until hinted.speeder 20
 # the first look at the chart, on the way through the town
 enter m2.ask has.lamp,falcon.landed,has.speeder,seen.ride.speeder,met.juna,hinted.speeder
-lesson chart 20 [M]
+lesson chart 40 [M]
 shot hint_chart; until hinted.chart 20
 # a game that is long past all of it
 enter - falcon.landed,has.speeder,seen.ride.speeder,has.lamp,skill.push,skill.pull
 done m1 m2 m3
 run set hinted.menu; set hinted.journal; set hinted.travel; set hinted.chart; set hinted.speeder
 at 361.5 ~ 303 -135 12; wait 20
-lesson skill.pull 20; until hinted.skill.pull 20
-lesson skill.push 30
+lesson skill.pull 40; until hinted.skill.pull 20
+lesson skill.push 40
 until hinted.skill.push 20
 # the page with all keys
 bind guard k; bind swapOffhand none
