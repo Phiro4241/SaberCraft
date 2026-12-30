@@ -1,0 +1,19 @@
+# On to a cage in the very moment it rests on top and is about to go down again: it stays under one's feet.
+enter m5.rise c2.hale.saved,skills,m5.elin,m5.rusk,m5.rusk.out,m5.winch,c2.jorin.spoke,has.lamp
+at 652 35 305 0 0; wait 10
+hop cageB 652 308 34.35 34.8
+hop cageB 652 304.9 38.9 39.1
+hop cageB 652 308 38.97 39.03; where
+hop cageB 652 310.9 42.9 43.1
+hop cageC 652 314 42.55 42.65; where
+until at:m5.above 20
+# (And once more, later: the cage has been down and up again meanwhile.)
+enter m5.rise c2.hale.saved,skills,m5.elin,m5.rusk,m5.rusk.out,m5.winch,c2.jorin.spoke,has.lamp
+at 652 35 305 0 0; wait 10
+hop cageB 652 308 34.35 34.8
+hop cageB 652 304.9 38.9 39.1; wait 70
+hop cageB 652 308 38.6 39.0; where
+hop cageB 652 310.9 42.9 43.1; wait 60
+hop cageC 652 314 42.55 42.65; where
+until at:m5.above 20
+log

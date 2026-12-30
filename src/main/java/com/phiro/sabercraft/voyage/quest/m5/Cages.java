@@ -161,7 +161,7 @@ public final class Cages {
 		Actor cage = s.actor(key);
 
 		if (cage != null) {
-			cage.endRide();
+			// (From where it is just now. Nobody ends its ride before: that would put it where the ride was to end, with whoever stands on it.)
 			goes(s, key, job, Math.abs(cage.y - low) > Math.abs(cage.y - high) ? low : high);
 		}
 	}
@@ -302,7 +302,6 @@ public final class Cages {
 			s.set("tmp.last");
 			of(s).jobs.remove("cageC");
 			Actor last = s.actor("cageC");
-			last.endRide();
 			last.ride(Track.from(X, last.y, C).rest(6).to(slow(s, 50), X, 45.6, C), () -> {
 				s.sound("voyage.rope_creak", last.pos(), 1.6F, 0.6F);
 				s.sound("voyage.lift_stop", last.pos(), 1.4F, 0.6F);
@@ -318,7 +317,6 @@ public final class Cages {
 		Actor last = s.actor("cageC");
 
 		if (last != null) {
-			last.endRide();
 			last.ride(Track.from(last.x, last.y, last.z).to(10, last.x, last.y - 3.0, last.z).to(16, last.x, FOOT, last.z), () -> s.dismiss("cageC"));
 		}
 	}

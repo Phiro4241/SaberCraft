@@ -433,11 +433,11 @@ public final class Vehicles implements Feature {
 		Track track = Track.flight(points.getFirst().x, points.getFirst().y, points.getFirst().z).bank(0.4);
 
 		for (int i = 1; i < points.size(); i++) {
-			double slow = 1.0 + Math.max(bend(points, i - 1), bend(points, i)) / 70.0;
-			track.to(Math.max(2, (int) Math.round(points.get(i).distanceTo(points.get(i - 1)) / pace * Math.min(slow, 2.4) * (i == points.size() - 1 ? 1.7 : 1.0))), points.get(i).x, points.get(i).y, points.get(i).z);
+			double slow = 1.0 + Math.max(bend(points, i - 1), bend(points, i)) / 50.0;
+			track.to(Math.max(2, (int) Math.round(points.get(i).distanceTo(points.get(i - 1)) / pace * Math.min(slow, 3.0) * (i == points.size() - 1 ? 1.7 : 1.0))), points.get(i).x, points.get(i).y, points.get(i).z);
 		}
 
-		actor.ride((starts ? track.starts() : track).stops(), then);
+		actor.ride((starts ? track.starts().heading(actor.yaw, Double.NaN) : track).stops(), then);
 	}
 
 	/** By how much its way bends at a point, degrees. */

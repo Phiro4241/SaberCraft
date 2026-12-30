@@ -5,8 +5,8 @@ wait 30
 # (It stands beside one as the way begins: called there it stays.)
 look @own.speeder; wait 5; shot call_here; key x 3; wait 6; expect spot:ride.speeder
 # (Left in a corner no road leads to, it comes out of there: one sees it all the way.)
-at 311.5 86 273.5 90 5; ride speeder; wait 10; ride off; wait 10
-at 321.5 86 265.5 0 5; wait 5; look @own.speeder; wait 5; shot call_out0; key x 3; wait 6; expect !spot:ride.speeder; shot call_out1; wait 10; shot call_out2; wait 14; shot call_out3; until spot:ride.speeder 10; shot call_out4; where
+at 314.9 86 273.5 90 5; ride speeder; wait 10; ride off; wait 10
+at 313.5 86 267.5 0 5; wait 5; look @own.speeder; wait 5; shot call_out0; key x 3; wait 6; expect !spot:ride.speeder; shot call_out1; wait 10; shot call_out2; wait 14; shot call_out3; until spot:ride.speeder 10; shot call_out4; where
 # (Under a rope with flags it can come.)
 at 282.5 86 262.5 0 5; wait 20
 key x 3; wait 4; expect !spot:ride.speeder; shot call_a; wait 30; shot call_b; until spot:ride.speeder 8; shot call_c; where
