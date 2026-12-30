@@ -281,7 +281,7 @@ final class Ramp {
 
 		if (small != null) {
 			// (Who sits on one's arm does not push one back.)
-			small.radius = night.carries ? 0.0F : 0.27F;
+			small.radius = night.carries || night.sits && night.held < 10 ? 0.0F : 0.27F;
 		}
 
 		if (night.sits && small != null && night.held <= 40) {
