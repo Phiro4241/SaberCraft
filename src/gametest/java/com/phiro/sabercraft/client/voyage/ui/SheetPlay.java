@@ -61,7 +61,11 @@ public final class SheetPlay {
 				context.runOnClient(client -> client.gui.setScreen(Chapters.screen(null)));
 				context.waitTicks(10);
 			}
-			case "finish" -> server.run(s -> s.finish(first));
+			case "finish" -> server.run(s -> {
+				// (Nobody goes on talking about it: the next mission waits until all has been said.)
+				s.hush();
+				s.finish(first);
+			});
 			case "replay" -> {
 				String[] is = {""};
 				server.run(s -> is[0] = s.progress().replay.isEmpty() ? "-" : s.progress().replay);
