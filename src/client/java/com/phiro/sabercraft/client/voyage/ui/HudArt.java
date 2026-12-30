@@ -32,6 +32,8 @@ public final class HudArt {
 	/** The left edge and the foot of what is to be done as last drawn (words said near by keep clear of it). */
 	private static float goalsLeft = Float.MAX_VALUE;
 	private static float goalsFoot;
+	/** The same as a share of the picture's width. */
+	private static float goalsFrom = 1.0F;
 
 	/** Nothing stands at the top right now. */
 	public static void noGoals() {
@@ -87,6 +89,7 @@ public final class HudArt {
 		float line = x - 8.5F;
 		breath(ink, line - 34.0F, y - 6.0F, ink.width, y + h + 3.0F, 0.62F, true);
 		goalsLeft = line - 8.0F;
+		goalsFrom = (line - 14.0F) / ink.width;
 		goalsFoot = y + h + 3.0F;
 
 		if (fresh > 0.0F) {
@@ -447,6 +450,11 @@ public final class HudArt {
 		}
 
 		return x - left < goalsFoot + 8.0F - y ? new float[] {left, y} : new float[] {x, goalsFoot + 8.0F};
+	}
+
+	/** Where what is to be done begins, as a share of the picture's width (1: nothing stands there). */
+	public static float goalsFrom() {
+		return goalsLeft == Float.MAX_VALUE ? 1.0F : goalsFrom;
 	}
 
 	/** Where the list of what is to be done ends, at the bottom. */

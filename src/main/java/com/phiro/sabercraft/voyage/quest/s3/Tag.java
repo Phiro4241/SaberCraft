@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage.quest.s3;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import org.jspecify.annotations.Nullable;
@@ -427,7 +428,7 @@ final class Tag {
 		Game game = s.data(Game.class, Game::new);
 		s.unspot("s3.lift");
 		s.dismiss("s3.box");
-		Droid.lifts(s, "crate_wood:1");
+		Droid.lifts(s, "crate_wood:1", CRATE, 8.0F);
 		s.sound("voyage.winch", null, 0.5F, 0.8F);
 		s.sound("voyage.house_creak", s.pos(), 0.6F, 1.2F);
 		game.up = true;
@@ -452,8 +453,9 @@ final class Tag {
 		double rise = Math.min(1.0, game.lifted / 16.0);
 		// (Where he will be when the client shows it: on the way, that is a little further on.)
 		game.going = game.going.lerp(me.subtract(game.last), 0.25);
-		boy.x = me.x + ahead.x * 1.12 + game.going.x * 3.5;
-		boy.z = me.z + ahead.z * 1.12 + game.going.z * 3.5;
+		double in = Droid.eased(game.lifted);
+		boy.x = Mth.lerp(in, CRATE.x, me.x + ahead.x * 1.12 + game.going.x * 3.5);
+		boy.z = Mth.lerp(in, CRATE.z, me.z + ahead.z * 1.12 + game.going.z * 3.5);
 		boy.y = me.y + 0.42 + rise * 0.55 + Math.sin(s.time() * 0.2) * 0.015;
 		// (Who is in one's arms does not push one back.)
 		boy.radius = 0.0F;

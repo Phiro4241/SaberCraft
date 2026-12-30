@@ -221,7 +221,7 @@ final class Shift {
 		sounds(s, line);
 
 		if (line.part == Part.NOTHING) {
-			Droid.lifts(s, "");
+			Droid.lifts(s);
 
 			if (line.put == 0) {
 				Droid.line(s, 110);
@@ -229,7 +229,7 @@ final class Shift {
 				s.hourTo(6.3, 1250);
 			}
 		} else {
-			Droid.lifts(s, "crate_wood:" + line.put % 4);
+			Droid.lifts(s, "crate_wood:" + line.put % 4, GIVES.add(0.0, -0.4, -0.35), across(0));
 		}
 
 		s.unspot("s3.take");
@@ -239,14 +239,21 @@ final class Shift {
 	private static void puts(VoyageSession s) {
 		Line line = s.data(Line.class, Line::new);
 		line.mine = false;
-		Droid.empty(s);
 		sounds(s, line);
+
+		if (line.part != Part.WORK) {
+			Droid.empty(s);
+		}
 
 		if (line.part == Part.WORK) {
 			int at = line.put;
-			Memory.crate(s, "s3.put." + at, at % 4, 339.7 - at % 3 * 1.05, Memory.F + at / 3 * 0.9, 364.25 + (at / 3 % 2) * 0.12, at * 37 % 14 - 7);
-			s.sound("voyage.door_wood", PALLET, 0.7F, 0.62F);
-			s.effect("dust", new Vec3(PALLET.x, Memory.F + 0.1, PALLET.z), 0.35);
+			Vec3 to = new Vec3(339.7 - at % 3 * 1.05, Memory.F + at / 3 * 0.9, 364.25 + (at / 3 % 2) * 0.12);
+			float yaw = at * 37 % 14 - 7;
+			Droid.puts(s, "crate_wood:" + at % 4, to, yaw, () -> {
+				Memory.crate(s, "s3.put." + at, at % 4, to.x, to.y, to.z, yaw);
+				s.sound("voyage.door_wood", PALLET, 0.7F, 0.62F);
+				s.effect("dust", new Vec3(PALLET.x, Memory.F + 0.1, PALLET.z), 0.35);
+			});
 			line.put++;
 
 			switch (line.put) {

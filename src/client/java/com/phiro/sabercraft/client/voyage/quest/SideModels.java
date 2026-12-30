@@ -25,7 +25,7 @@ import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
  * boat); progress 0 hangs slack, 1 is as taut as it gets. {@code fogglow:<colour>[:<lights>[:<apart>]]}:
  * lights that swim in the fog, in a row from its place backwards; progress: how bright.
  * {@code hatch}: the lit door of a ship in the fog, its ramp down (progress 1) or shut (0).
- * {@code carried:<prop>[:<variant>]}: a prop in the player's own arms, wherever its actor is.
+ * {@code carried:<prop>[:<variant>[:x:y:z:yaw]]}: a prop in the player's own arms, wherever its actor is; on the way there from that place while its progress is less than 1.
  * {@code droidarms:<0|1>}: the arms of a loading droid before the player's eyes (1: the left one from
  * another droid); its state: 0 idle, 1 carrying, 2 on a rope, 3 on a rope with one arm, 4 held out;
  * its progress: how far the rope is pulled in.
@@ -97,8 +97,18 @@ final class SideModels {
 		// (It sways a little, as whoever carries it does.)
 		double sway = Math.sin(a.time * 2.1) * 0.012;
 		Vec3 at = eye.add(-Math.sin(yaw) * 0.98, -1.32 + sway + Math.sin(Math.toRadians(-camera.xRot())) * 0.35, Math.cos(yaw) * 0.98);
-		b.push().rotateY(a.yaw).translate((float) (at.x - a.x), (float) (at.y - a.y), (float) (at.z - a.z)).rotateY(-camera.yRot());
 		String[] parts = a.variant.split(":");
+		float turned = camera.yRot();
+		float in = Mth.clamp(a.progress(), 0.0F, 1.0F);
+
+		if (in < 1.0F && parts.length > 5) {
+			// (On its way from where it stood into the arms, or out of them to where it will stand.)
+			float t = in * in * (3.0F - 2.0F * in);
+			at = new Vec3(Double.parseDouble(parts[2]), Double.parseDouble(parts[3]), Double.parseDouble(parts[4])).lerp(at, t).add(0.0, Math.sin(Math.PI * t) * 0.2, 0.0);
+			turned = Mth.rotLerp(t, Float.parseFloat(parts[5]), turned);
+		}
+
+		b.push().rotateY(a.yaw).translate((float) (at.x - a.x), (float) (at.y - a.y), (float) (at.z - a.z)).rotateY(-turned);
 		var model = com.phiro.sabercraft.client.planet.PropModels.of(parts[0]);
 
 		if (model != null) {

@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage.quest.s3;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
@@ -29,6 +30,11 @@ final class Ramp {
 
 	private static final class Night {
 		boolean carries;
+		/** Where the small one was before the arms had it, or before it was let go. */
+		Vec3 from = SMALL;
+		/** How long it has been on its way into the arms, or out of them. */
+		int held;
+		boolean sits;
 		int strokes;
 		float shut;
 		boolean waits;
@@ -100,11 +106,18 @@ final class Ramp {
 				.tick(Ramp::tick);
 	}
 
+	/** Where the small one is now. */
+	private static Vec3 small(VoyageSession s) {
+		Actor small = s.actor("s3.small");
+		return small == null ? SMALL : small.pos();
+	}
+
 	private static void lifts(VoyageSession s) {
 		Night night = s.data(Night.class, Night::new);
 		s.unspot("s3.small");
 		night.carries = true;
-		Droid.lifts(s, "");
+		night.from = small(s);
+		Droid.lifts(s);
 		s.sound("voyage.cloth_flap", null, 0.6F, 1.0F);
 		s.sound("voyage.heartbeat", null, 0.7F, 1.35F);
 		Droid.line(s, 503);
@@ -138,15 +151,10 @@ final class Ramp {
 		});
 		s.after(118, () -> {
 			Night night = s.data(Night.class, Night::new);
+			night.from = small(s);
 			night.carries = false;
-			Actor small = s.actor("s3.small");
-
-			if (small != null) {
-				// The last place on the left.
-				small.at(new Where(Where.PLANET, DOOR.add(0.75, 0.84, -1.0), 40.0F)).pose(Actor.Pose.SIT).act("").close("s3.door");
-				small.headPitch = 0.0F;
-			}
-
+			night.sits = true;
+			night.held = 0;
 			Droid.empty(s);
 			s.bark("s3.small", "s3.ramp.2");
 			s.sound("voyage.voice_high_1", DOOR.add(1.5, 1.2, 0.0), 1.0F, 1.2F);
@@ -276,17 +284,33 @@ final class Ramp {
 			small.radius = night.carries ? 0.0F : 0.27F;
 		}
 
-		if (night.carries && small != null) {
+		if (night.sits && small != null && night.held <= 40) {
+			// The last place on the left.
+			Vec3 seat = DOOR.add(0.75, 0.84, -1.0);
+			small.pose(Actor.Pose.SIT);
+
+			if (++night.held == 10) {
+				small.at(new Where(Where.PLANET, seat, 40.0F)).pose(Actor.Pose.SIT).act("").close("s3.door");
+				small.headPitch = 0.0F;
+			} else if (night.held < 10) {
+				Vec3 at = night.from.lerp(seat, Droid.eased(night.held));
+				small.x = at.x;
+				small.y = at.y + Math.sin(Math.PI * night.held / 9.0) * 0.18;
+				small.z = at.z;
+				Memory.turns(small, 40.0F, 24.0F);
+			}
+		} else if (night.carries && small != null) {
 			// On his arm, the head at his neck.
 			double yaw = Math.toRadians(s.player().getYRot());
 			Vec3 ahead = new Vec3(-Math.sin(yaw), 0.0, Math.cos(yaw));
 			Vec3 left = new Vec3(Math.cos(yaw), 0.0, Math.sin(yaw));
 			Vec3 at = me.add(ahead.scale(0.62)).add(left.scale(0.3));
-			small.x = at.x;
-			small.y = me.y + 0.62 + Math.sin(s.time() * 0.11) * 0.01;
-			small.z = at.z;
+			double in = Droid.eased(++night.held);
+			small.x = Mth.lerp(in, night.from.x, at.x);
+			small.y = Mth.lerp(in, night.from.y, me.y + 0.62 + Math.sin(s.time() * 0.11) * 0.01);
+			small.z = Mth.lerp(in, night.from.z, at.z);
 			small.pose(Actor.Pose.SIT);
-			small.yaw = s.player().getYRot() + 180.0F;
+			Memory.turns(small, s.player().getYRot() + 180.0F, in < 1.0 ? 24.0F : 180.0F);
 			small.headYaw = small.yaw - 30.0F;
 			small.headPitch = 14.0F;
 		}

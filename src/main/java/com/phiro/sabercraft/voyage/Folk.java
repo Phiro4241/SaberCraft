@@ -108,7 +108,7 @@ public final class Folk {
 		kind("interrogator", 0.32F, 1.75F, "");
 
 		// What lies in one's hands or goes along with one is nothing to bump into.
-		for (String look : new String[] {"droidarms", "carried", "line", "carve", "fogglow"}) {
+		for (String look : new String[] {"droidarms", "carried", "line", "carve", "fogglow", "thing"}) {
 			kind(look, 0.0F, 0.1F, "");
 		}
 	}

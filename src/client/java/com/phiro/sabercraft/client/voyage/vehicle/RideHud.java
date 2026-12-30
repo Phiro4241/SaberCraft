@@ -587,7 +587,8 @@ public final class RideHud implements HudElement {
 	/** How far ahead they are: a lamp on a line, red where one loses them. */
 	private static void chase(GuiGraphicsExtractor graphics, Font font, int width, float partial) {
 		int half = 80;
-		int middle = width / 2;
+		// (In a small window what is to be done reaches up to it: then it stands beside that.)
+		int middle = Math.max(half + 12, Math.min(width / 2, Math.round(width * com.phiro.sabercraft.client.voyage.ui.HudArt.goalsFrom()) - half - 10));
 		int y = 13;
 		float share = Mth.clamp(RideGame.gapShown / Math.max(1.0F, RideGame.limit), 0.0F, 1.0F);
 		boolean danger = share > 0.72F;

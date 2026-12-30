@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.voyage.quest.s3;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -35,6 +36,9 @@ final class Droid {
 	static final int ROPE = 2;
 	static final int ONE_ARM = 3;
 	static final int OUT = 4;
+	/** So long a thing is on its way into his arms, or out of them. */
+	private static final int TAKES = 9;
+	private static final String DOWN = "s3.down";
 	private static final Identifier ID = SaberCraft.id("voyage_droid");
 	private static final Set<UUID> NOW = new HashSet<>();
 
@@ -48,6 +52,8 @@ final class Droid {
 		double way;
 		/** Where he stood last with the quay under him. */
 		@Nullable Vec3 safe;
+		/** What becomes of the thing he sets down as soon as it stands. */
+		@Nullable Runnable stands;
 	}
 
 	private Droid() {
@@ -128,7 +134,7 @@ final class Droid {
 	static void tick(VoyageSession s) {
 		Vec3 me = s.pos();
 
-		for (String key : new String[] {"s3.arms", "s3.load", "s3.rope"}) {
+		for (String key : new String[] {"s3.arms", "s3.load", DOWN, "s3.rope"}) {
 			Actor actor = s.actor(key);
 
 			if (actor != null) {
@@ -139,6 +145,20 @@ final class Droid {
 		}
 
 		Feet feet = s.data(Feet.class, Feet::new);
+		Actor load = s.actor("s3.load");
+		Actor down = s.actor(DOWN);
+
+		if (load != null && load.progress < 1.0F) {
+			load.progress = Math.min(1.0F, load.progress + 1.0F / TAKES);
+		}
+
+		if (down != null) {
+			down.progress -= 1.0F / TAKES;
+
+			if (down.progress <= 0.0F) {
+				stands(s, feet);
+			}
+		}
 
 		if (feet.last != null) {
 			double step = me.subtract(feet.last).horizontalDistance();
@@ -202,15 +222,47 @@ final class Droid {
 		}
 	}
 
-	/** He holds that prop in his arms ({@code crate_wood:1}); empty: nothing, but as if. */
-	static void lifts(VoyageSession s, String prop) {
+	/** He holds nothing, but as if. */
+	static void lifts(VoyageSession s) {
 		arms(s, CARRY);
+	}
 
-		if (!prop.isEmpty()) {
-			Actor load = s.cast("s3.load", "carried:" + prop, new Where(Where.PLANET, s.pos(), 0.0F));
-			load.attentive = false;
-			load.name = "";
+	/** He takes that prop ({@code crate_wood:1}) into his arms, from there. */
+	static void lifts(VoyageSession s, String prop, Vec3 from, float yaw) {
+		arms(s, CARRY);
+		load(s, "s3.load", prop, from, yaw).progress = 0.0F;
+	}
+
+	/** He sets that prop down there. Then it stands, and is somebody else's. */
+	static void puts(VoyageSession s, String prop, Vec3 to, float yaw, Runnable stands) {
+		Feet feet = s.data(Feet.class, Feet::new);
+		stands(s, feet);
+		empty(s);
+		load(s, DOWN, prop, to, yaw).progress = 1.0F;
+		feet.stands = stands;
+	}
+
+	private static void stands(VoyageSession s, Feet feet) {
+		Runnable stands = feet.stands;
+		feet.stands = null;
+		s.dismiss(DOWN);
+
+		if (stands != null) {
+			stands.run();
 		}
+	}
+
+	private static Actor load(VoyageSession s, String key, String prop, Vec3 other, float yaw) {
+		Actor load = s.cast(key, String.format(Locale.ROOT, "carried:%s:%.2f:%.2f:%.2f:%.0f", prop, other.x, other.y, other.z, yaw), new Where(Where.PLANET, s.pos(), 0.0F));
+		load.attentive = false;
+		load.name = "";
+		return load;
+	}
+
+	/** Out of a place into his arms, or back: how far it is after so many ticks, 0 to 1. */
+	static double eased(int ticks) {
+		double t = Math.min(1.0, ticks / (double) TAKES);
+		return t * t * (3.0 - 2.0 * t);
 	}
 
 	static void empty(VoyageSession s) {
