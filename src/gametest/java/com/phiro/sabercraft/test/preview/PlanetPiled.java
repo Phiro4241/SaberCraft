@@ -13,7 +13,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 
 /**
  * Looks for furniture on furniture: a whole desk set upon a table (where only its papers were meant), a chair
- * upon a crate; and for chairs at the back of a desk, whose drawers and letters look the other way.
+ * upon a crate; for chairs at the back of a desk, whose drawers and letters look the other way; and for what
+ * belongs in a yard and stands on the roof above it.
  */
 final class PlanetPiled {
 	/** What stands on the floor of a room, as tall as somebody's knee at least. */
@@ -22,6 +23,9 @@ final class PlanetPiled {
 	private static final Pattern DESKS = Pattern.compile("desk_papers|desk_.*|school_desk|harmonium|workbench|console.*");
 	private static final Pattern CHAIRS = Pattern.compile("chair_wood|chair_arm|stool|stool_.*");
 	private static final Pattern PILED = Pattern.compile("crate.*|barrel.*|sack.*|basket.*|canister.*|drum.*|container.*|scrap.*|books.*|pot.*|wreck.*|oq_boat.*|tire.*");
+
+	/** What belongs on the ground or on a floor. */
+	private static final Pattern GROUND = Pattern.compile("bench.*|chair.*|stool.*|bucket|barrel.*|oars|crate.*|table_.*|chest|basket|sack.*|trough|boat_row|wash_tub|kelp_pot|crop_.*|broom|workbench|campfire|desk.*|bed.*|rug.*|cushions|kettle|soup_pot|scarecrow|sign_board");
 
 	private PlanetPiled() {
 	}
@@ -99,9 +103,37 @@ final class PlanetPiled {
 			}
 		}
 
+		for (OsmaraMap.Prop prop : props) {
+			if (GROUND.matcher(prop.type().id).matches() && perched(map, prop)) {
+				told.computeIfAbsent("PERCHED " + prop.type().id, unused -> new ArrayList<>()).add(place(prop));
+				found++;
+			}
+		}
+
 		told.forEach((what, places) -> System.out.println(what + "  x" + places.size() + "  " + String.join(" | ", places.subList(0, Math.min(8, places.size())))));
 		System.out.println("piled or turned: " + found);
 		return 0;
+	}
+
+	/** Whether a thing of a yard or a room stands on top of a roof or a wall: nearly all round it one would fall. */
+	private static boolean perched(OsmaraMap map, OsmaraMap.Prop prop) {
+		int falls = 0;
+
+		for (int i = 0; i < 16; i++) {
+			double a = i * Math.PI / 8;
+			int x = (int) Math.floor(prop.x() + Math.cos(a) * 2.4);
+			int z = (int) Math.floor(prop.z() + Math.sin(a) * 2.4);
+			int y = (int) Math.floor(prop.y() + 0.6);
+			int deep = 0;
+
+			while (deep < 4 && !map.at(x, y - deep, z).blocksMotion()) {
+				deep++;
+			}
+
+			falls += deep >= 4 ? 1 : 0;
+		}
+
+		return falls >= 9;
 	}
 
 	private static boolean together(OsmaraMap.Prop a, OsmaraMap.Prop b) {

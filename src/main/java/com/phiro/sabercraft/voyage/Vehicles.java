@@ -202,16 +202,17 @@ public final class Vehicles implements Feature {
 		}
 
 		// (Called again while it stands there: it is shown once more.)
-		r.waits = to.distanceTo(me) > 13.0 || Math.abs(to.y - me.y) > 3.0 || !Sight.seen(s, to.add(0.0, 0.9, 0.0));
+		Actor stood = s.actor(SPEEDER);
+		boolean there = stood != null && !stood.hidden && stood.place.equals(Where.PLANET);
+		boolean stays = there && stood.track() == null && stood.pos().distanceTo(to) < 5.0;
+		// (Where it stays and that is a good way off, one is told why nothing moves.)
+		r.waits = to.distanceTo(me) > (stays ? 7.0 : 13.0) || Math.abs(to.y - me.y) > 3.0 || !Sight.seen(s, to.add(0.0, 0.9, 0.0));
 
 		if (r.waits) {
 			s.hint("hint.speeder.waits");
 		}
 
-		Actor stood = s.actor(SPEEDER);
-		boolean there = stood != null && !stood.hidden && stood.place.equals(Where.PLANET);
-
-		if (there && stood.track() == null && stood.pos().distanceTo(to) < 5.0) {
+		if (stays) {
 			s.sound("voyage.speeder_loop", stood.pos(), 0.5F, 1.1F);
 			s.dirty();
 			return true;
@@ -224,7 +225,8 @@ public final class Vehicles implements Feature {
 
 		if (way == null && seen) {
 			// (No way from there to here: it drives off, and comes by another road.)
-			away = Drive.get().way(from.at(), 12.0, 50.0, unseen(s));
+			away = Drive.get().way(from.at(), 12.0, 50.0, unseen(s, true));
+			away = away != null ? away : Drive.get().way(from.at(), 12.0, 50.0, unseen(s, false));
 			away = away == null ? null : away.reversed();
 		}
 
@@ -284,15 +286,16 @@ public final class Vehicles implements Feature {
 		return null;
 	}
 
-	/** Where nobody sees it (looked at now and then only: it is asked very often). */
-	private static java.util.function.Predicate<Vec3> unseen(VoyageSession s) {
+	/** Where nobody sees it, not even through a net or a railing if that can be had (looked at now and then only: it is asked very often). */
+	private static java.util.function.Predicate<Vec3> unseen(VoyageSession s, boolean strict) {
 		int[] asked = {0};
-		return at -> asked[0]++ % 4 == 0 && asked[0] < 1200 && !Sight.seen(s, at.add(0.0, 1.0, 0.0));
+		return at -> asked[0]++ % 4 == 0 && asked[0] < 1200 && !Sight.seen(s, at) && !(strict && Sight.glimpsed(s, at));
 	}
 
 	/** The way it comes, from out of sight if it can. */
 	private static List<Vec3> comes(VoyageSession s, Vec3 to) {
-		List<Vec3> way = Drive.get().way(to, 24.0, 46.0, unseen(s));
+		List<Vec3> way = Drive.get().way(to, 24.0, 46.0, unseen(s, true));
+		way = way != null ? way : Drive.get().way(to, 24.0, 46.0, unseen(s, false));
 
 		for (double least = 34.0; way == null && least > 5.0; least -= 9.0) {
 			way = Drive.get().way(to, least, 46.0, at -> true);

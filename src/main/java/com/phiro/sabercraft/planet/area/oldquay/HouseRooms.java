@@ -224,6 +224,11 @@ final class HouseRooms {
 		this.put("meal", 302.2, t, 363.05, 180, 3);
 		this.put("meal", 305.3, t, 363.1, 180, 1);
 		this.put("doll", 304.3, y + 0.46, 362.3, 0, 13);
+
+		if (!this.then) {
+			this.put("look_words", 304.75, t, 363.08, 180, 0);
+		}
+
 		this.lamp("lamp_table", 303.3, t, 363.6, 0, 1);
 		this.lamp("lamp_oil_hung", 303.5, y + 3, 361.5, 0, 1);
 		this.put("sink", 300.6, y, 366.5, 180, 0);

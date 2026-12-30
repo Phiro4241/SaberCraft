@@ -252,6 +252,7 @@ final class QuayEdge {
 				: OsmaraBlocks.QUAY.stairs(a < x ? Direction.EAST : a > x ? Direction.WEST : b < z ? Direction.SOUTH : Direction.NORTH));
 		c.prop("quay_lamp_post", LAMP_X, LAMP_Y, LAMP_Z, -90.0F, 0);
 		c.prop("quay_lamp_head", LAMP_X, LAMP_Y + 7.3, LAMP_Z, -90.0F, 0);
+		c.prop("look_shine", LAMP_X - 0.432, LAMP_Y + 0.9, LAMP_Z + 0.179, 67.5F, 0);
 		// What people have put there.
 		Building.lamp(c, "lantern", 342.7, 86.5, 265.4, 30.0F, 0);
 		Building.lamp(c, "candles", 342.6, 86.5, 263.3, 70.0F, 1);

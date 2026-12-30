@@ -188,7 +188,7 @@ final class Berth {
 		c.prop("oq_barrier", 323.2, F, 369.4, 160, 2);
 		c.prop("nest", 326.5, F + 5.5, 373.5, 0, 2);
 		Building.railing(c, Blocks.IRON_BARS.defaultBlockState(), 0.35, new int[] {312, F, 378}, new int[] {317, F, 378});
-		c.mark("oldquay.crane", 324.6, F, 370.8, 0);
+		c.mark("oldquay.crane", 324.6, F, 371.7, 0);
 	}
 
 	// --- The wreck -------------------------------------------------------------------------------------

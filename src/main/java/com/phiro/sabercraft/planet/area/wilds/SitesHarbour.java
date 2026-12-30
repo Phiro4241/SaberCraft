@@ -102,6 +102,7 @@ final class SitesHarbour {
 		c.zone("in.wilds.anchor", x - 2, y, z - 2, x + 3, y + 4, z + 3, true);
 		g.again(x - 11, z - 7, x + 11, z + 7);
 		Building.lamp(c, "lamp_wall", x + 1.6, y + 1.6, z + 4.5, 0, 1);
+		c.prop("look_mat", x + 0.5, y, z + 4.55, 0, 0);
 		g.put("lifebuoy", x + 3.6, z + 4.4, 200, 1);
 		g.put("kelp_pot", x - 1.2, z + 4.7, 0, 2);
 		g.put("bench_wood", x - 3.4, z + 5.2, 0, 1);
@@ -137,7 +138,7 @@ final class SitesHarbour {
 			}
 		}
 
-		c.prop("sign_board", 407.6, y, 327.4, 40, 2);
+		c.prop("sign_board", 407.6, y, 327.4, -50, 2);
 		c.prop("chest", 407.4, y, 329.4, 60, 1);
 		Building.lamp(c, "lamp_crook", 409.4, y, 334.0, 200, 1);
 		c.prop("cushions", 413.4, y + 0.45, 331.25, 0, 1);
@@ -232,7 +233,7 @@ final class SitesHarbour {
 			n++;
 		}
 
-		g.put("sign_board", 436.4, 322.6, 200, 3);
+		g.put("sign_board", 436.4, 322.6, -35, 3);
 		Make.look(g, "buoys", 437.4, 324.0, 150);
 		Make.find(g, 14, 452.4, 296.4, 200);
 	}
@@ -259,7 +260,9 @@ final class SitesHarbour {
 		Building.lamp(c, "stove_iron", x + 1.7, y, z + 1.6, -45, 2);
 		c.prop("bed_box", x + 1.9, y, z + 6.6, -90, 1);
 		c.prop("table_plank", x + 3.4, y, z + 3.9, 90, 2);
+		c.prop("look_cards", x + 3.4, y + 0.76, z + 3.7, 180, 0);
 		c.prop("chair_wood", x + 4.4, y, z + 4.1, 80, 1);
+		c.prop("look_card", x + 4.3, y, z + 4.0, 20, 0);
 		c.prop("shelf_books", x + 3.5, y + 1.2, z + 1.5, 0, 4);
 		c.prop("net_table", x + 4.6, y, z + 7.2, 180, 1);
 		c.prop("shelf_shells", x + 1.5, y + 1.2, z + 4.4, -90, 1);
@@ -269,10 +272,11 @@ final class SitesHarbour {
 		g.put("boat_row", x + 10.4, z + 1.0, 20, 3);
 		g.put("crop_kale", x + 10.2, z + 5.6, 0, 1);
 		g.put("crop_kale", x + 10.2, z + 7.7, 0, 5);
-		g.put("oars", x + 7.4, z + 0.6, -90, 1);
-		g.put("barrel", x + 7.5, z + 7.6, 0, 3);
-		g.put("bucket", x + 7.6, z + 6.4, 40, 1);
-		g.put("bench_wood", x + 7.6, z + 2.4, -90, 2);
+		// (Before the boat's side, not on top of it.)
+		c.prop("oars", x + 8.35, y, z + 0.8, -90, 1);
+		c.prop("barrel", x + 8.7, y, z + 7.6, 0, 3);
+		c.prop("bucket", x + 8.8, y, z + 6.6, 40, 1);
+		c.prop("bench_wood", x + 8.6, y, z + 2.2, -90, 2);
 		g.put("scarecrow", x + 12.2, z + 6.8, -60, 1);
 		g.put("smoke_rack", x + 3.2, z - 3.6, 10, 1);
 		g.put("w_pole", x + 9.4, z - 3.0, 0, 2);

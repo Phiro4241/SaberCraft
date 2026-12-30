@@ -94,7 +94,8 @@ final class Outskirts {
 		c.prop("candles_off", cx, c.ground(cx, cz), cz, 0, 0);
 		c.prop("shells", cx + 0.8, c.ground(cx + 0.8, cz + 0.4), cz + 0.4, 0, 3);
 		c.prop("wind_bells", cx + 8.8, c.ground(cx + 8.8, cz + 0.5), cz + 0.5, 90, 4);
-		c.mark("upper.stones", cx + 2.4, c.ground(cx + 2.4, cz), cz, 90);
+		// (Before the carved one.)
+		c.mark("upper.stones", cx + 3.2, c.ground(cx + 3.2, cz + 2.06), cz + 2.06, -57);
 		c.mark("find.upper.7", cx - 4.4, c.ground(cx - 4.4, cz - 2.0), cz - 2.0, 60);
 	}
 

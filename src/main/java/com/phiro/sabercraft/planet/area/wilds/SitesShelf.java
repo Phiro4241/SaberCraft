@@ -340,6 +340,8 @@ final class SitesShelf {
 		Make.lamp(g, "campfire", 85.6, 329.0, 0, 2);
 		g.put("bench_wood", 84.0, 327.4, 330, 1);
 		g.put("bedroll", 88.8, 326.0, 90, 2);
+		g.put("bedroll", 88.9, 327.2, 90, 1);
+		g.put("kettle", 86.5, 329.4, 40, 0);
 		g.put("canisters", 90.6, 328.6, 0, 1);
 		Make.look(g, "fold", 86.4, 328.2, 150);
 		Make.find(g, 8, 89.8, 325.6, 90);
@@ -390,7 +392,8 @@ final class SitesShelf {
 		c.prop("rubble_big", 157.0, y, 48.4, 20, 1);
 		c.prop("rubble", 148.6, y, 49.4, 70, 2);
 		c.prop("w_boulder", 160.2, g.feet(160, 50), 50.4, 20, 6);
-		Make.look(g, "giant", 141.5, 49.6, 180);
+		g.put("look_chisel", 141.5, 51.4, 30, 0);
+		Make.look(g, "giant", 141.7, 53.0, 180);
 		Make.find(g, 9, 136.4, 40.4, 300);
 		g.takeBox(130, 34, 162, 56, 2);
 	}

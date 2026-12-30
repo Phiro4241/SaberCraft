@@ -48,7 +48,7 @@ public final class Valley {
 		mark(c, "ribs.cave", 566.5, 625.5, 37, 20);
 		mark(c, "ribs.cave.pool", 566.5, 631.5, 37, 80);
 		mark(c, "ribs.camp", 626.5, 616.5, 60, -90);
-		mark(c, "ribs.fire", 631.5, 616.5, 60, 180);
+		mark(c, "ribs.fire", 627.4, 614.9, 60, 90);
 		mark(c, "ribs.tent", 637.5, 612.5, 60, 60);
 		mark(c, "ribs.garden", 640.5, 670.5, 60, 0);
 		mark(c, "ribs.den", 600.5, 684.5, 60, 0);

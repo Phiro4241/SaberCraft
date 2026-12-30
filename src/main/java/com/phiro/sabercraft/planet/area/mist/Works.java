@@ -161,6 +161,7 @@ final class Works {
 		Building.lamp(c, "campfire", 569.9, y, 379.5, 0, 1);
 		c.prop("smoke_rack", 571.7, y, 377.6, -30, 2);
 		c.prop("smoke_rack", 572.3, y, 381.0, 90, 5);
+		c.prop("look_sign", 571.86, y + 2.0, 381.0, 90, 0);
 		c.prop("fish_table", 568.4, y, 382.2, 180, 1);
 		c.prop("fish_crate", 567.6, y, 377.6, 30, 0);
 		c.prop("fish_crate", 568.6, y, 377.5, 0, 2);
@@ -170,7 +171,7 @@ final class Works {
 		c.prop("fish_rack", 564.2, y, 377.6, 0, 1);
 		c.prop("sign_hanging", 565.5, y + 2.6, 381.9, 90, 0);
 		c.mark("mist.smoke.door", 564.6, y, 380.5, 90);
-		c.mark("mist.smoke", 568.2, y, 380.4, -90);
+		c.mark("mist.smoke", 569.3, y, 380.9, -90);
 		c.zone("in.mist.smoke", 566, y - 1, 376, 574, top + 6, 384, true);
 	}
 

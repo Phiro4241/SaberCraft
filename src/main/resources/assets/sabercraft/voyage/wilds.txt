@@ -21,7 +21,7 @@ $look.wilds.mirror = Ein großer Hörspiegel aus Beton. Damit hat man Schiffe fr
 $look.wilds.listeners = Im Wachbuch steht für jede Nacht dasselbe: „Schiffe in der Ferne gehört.“ Seit zweiundzwanzig Jahren steht da: „Nichts mehr.“ | The logbook says the same for every night: "Heard ships in the distance." For the last twenty-two years it has said: "Nothing any more."
 $look.wilds.graves = Zwei Grabsteine mit demselben Datum. Auf dem einen steht: „Sie wollte schwimmen.“ Auf dem anderen: „Er wollte sie retten.“ | Two gravestones with the same date. One says: "She wanted to swim." The other: "He tried to save her."
 $look.wilds.summit = Das Gipfelbuch. Letzter Eintrag: „Schöne Aussicht, aber das Meer fehlt.“ Darunter in einer anderen Schrift: „Ist mir auch schon aufgefallen.“ | The summit book. Last entry: "Lovely view, but the sea is missing." Below it in another hand: "I noticed that too."
-$look.wilds.fold = Der Kessel ist noch warm. Daneben liegen zwei Decken, eine davon voller Hundehaare. | The kettle is still warm. There are two blankets beside it, one of them covered in dog hair.
+$look.wilds.fold = Der Kessel ist noch warm. Unter dem Boot liegen zwei Schlafmatten, eine davon voller Hundehaare. | The kettle is still warm. There are two bedrolls under the boat, one of them covered in dog hair.
 $look.wilds.giant = Jemand hat einen Riesen aus dem Fels gemeißelt, aber nur bis zu den Knien. Der Meißel liegt noch da. | Somebody has carved a giant out of the rock, but only down to the knees. The chisel is still lying there.
 
 # --- In the old harbour --------------------------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ $look.wilds.frontrow = Ein Schild: „Der Nebel kommt jeden Abend. Bitte bringen
 $look.wilds.buoy = Eine Warnboje. Früher hat sie rot geblinkt. | A warning buoy. It used to flash red.
 $look.wilds.buoys = „Fahrwasser. Ankern verboten.“ Jetzt liegen alle Bojen auf dem Trockenen. | "Fairway. No anchoring." Now all the buoys are lying on dry ground.
 $look.wilds.hermit = Ein Schild an der Tür: „Bin zu Hause.“ Auf der Rückseite steht: „Bin auch zu Hause, will aber keinen Besuch.“ | A sign on the door: "I'm at home." On the back it says: "Also at home, but no visitors, please."
-$look.wilds.hermit.table = Ein Kartenspiel, das nicht aufgehen kann. Die fehlende Karte steckt unter dem wackligen Tischbein. | A game of patience that can't be solved. The missing card is wedged under the wobbly table leg.
+$look.wilds.hermit.table = Ein Kartenspiel, das nicht aufgehen kann. Die fehlende Karte liegt unter dem Stuhl. | A game of patience that can't be solved. The missing card is lying under the chair.
 $look.wilds.whale = Das Skelett eines jungen Tiers. Jemand gießt regelmäßig die Blumen, die daneben wachsen. | The skeleton of a young animal. Somebody regularly waters the flowers growing beside it.
 $look.wilds.swing = Eine Schaukel am Felsen. Das Brett ist alt, aber das Seil ist ganz neu. | A swing on the rock. The board is old, but the rope is brand new.
 $look.wilds.table = Der Tisch ist für zwei gedeckt. Eine Tasse ist benutzt, die andere steht noch umgedreht da. | The table is laid for two. One cup has been used, the other is still upside down.
@@ -44,7 +44,7 @@ $look.wilds.ferry.saloon = Die Fähre ist auf dem Trockenen liegen geblieben, al
 
 # --- The north -----------------------------------------------------------------------------------------------------------
 
-$look.wilds.coldbox = Eine Kiste mit Wasserflaschen: „Nimm dir eine, wenn du Durst hast. Wenn du eine übrig hast, stell sie rein.“ Es sind noch elf. | A crate of water bottles: "Take one if you're thirsty. If you have one to spare, leave it here." There are eleven left.
+$look.wilds.coldbox = Ein Kühlschrank voller Wasserflaschen. An der Tür steht: „Nimm dir eine, wenn du Durst hast. Wenn du eine übrig hast, stell sie rein.“ | A fridge full of water bottles. The door says: "Take one if you're thirsty. If you have one to spare, leave it here."
 $look.wilds.crash = Ein abgestürzter Jäger. In der offenen Luke brütet jetzt eine Möwe. | A crashed fighter. A gull is now nesting in the open hatch.
 $look.wilds.crash.helmet = Der Pilot hat Helm und Handschuhe ordentlich hingelegt. Seine Fußspuren führen weg, aber nicht in Richtung der Zollfeste. | The pilot put down the helmet and gloves neatly. The footprints lead away, but not towards the Customs Fort.
 $look.wilds.birds = „Möwenheim. Einwohner: genug.“ Jedes Vogelhaus hat eine Nummer. Haus sieben ist zu vermieten. | "Gullhaven. Population: enough." Every birdhouse has a number. Number seven is to let.
@@ -56,7 +56,7 @@ $look.wilds.barrier = Ein Schild: „Ende des Küstengebiets. Weitergehen verbot
 
 $look.wilds.saltfall = Hier rieselt Salz herunter wie ein Wasserfall. Dahinter spürst du einen kühlen Luftzug. | Salt is pouring down here like a waterfall. You can feel a cool draught from behind it.
 $look.wilds.saltroom = Figuren aus Salz. Eine sieht aus wie der unfertige Riese aus dem Steinbruch, aber diese hier hat Beine. | Figures made of salt. One looks like the unfinished giant from the quarry, but this one has legs.
-$look.wilds.orchard = Ein Obstgarten, ganz von Salz überzogen. An der Leiter hängt noch ein halb voller Korb. | An orchard, completely crusted with salt. There's still a half-full basket hanging on the ladder.
+$look.wilds.orchard = Ein Obstgarten, ganz von Salz überzogen. Neben der Leiter steht noch ein halb voller Korb. | An orchard, completely crusted with salt. There's still a half-full basket beside the ladder.
 $look.wilds.small = Jemand hat die ganze Stadt als Modell nachgebaut, so wie sie früher war, mit Wasser im Hafen und drei Schiffen. | Somebody has built a model of the whole town as it used to be, with water in the harbour and three ships.
 $look.wilds.labyrinth = Ein Schild: „Folge den Muscheln, dann findest du den Weg.“ Darunter: „Folge nicht den Knochen.“ | A sign: "Follow the shells and you'll find the way." Below it: "Don't follow the bones."
 $look.wilds.labyrinth.middle = In der Mitte steht noch ein wenig Wasser. Es bewegt sich, obwohl kein Wind weht. | There's still a little water in the middle. It's moving, although there's no wind.
@@ -69,12 +69,12 @@ $look.wilds.watch = Ein Dienstplan mit nur einem Namen. Frühschicht, Spätschic
 
 # --- The west ------------------------------------------------------------------------------------------------------------
 
-$look.wilds.pod = Eine Rettungskapsel. Am Funkgerät klebt ein Zettel: „Falls ihr mich doch noch sucht: Ich wohne jetzt nebenan.“ | An escape pod. There's a note on the radio: "In case you're still looking for me: I live next door now."
+$look.wilds.pod = Eine Rettungskapsel. Über dem Regal klebt ein Zettel: „Falls ihr mich doch noch sucht: Ich wohne jetzt nebenan.“ | An escape pod. There's a note stuck up above the shelf: "In case you're still looking for me: I live next door now."
 $look.wilds.pod.days = Siebzehn Steine, einer für jeden Tag des Wartens. Danach hat jemand aufgehört zu zählen und einen Garten angelegt. | Seventeen stones, one for each day of waiting. After that somebody stopped counting and planted a garden.
 $look.wilds.nose = Eine Ladeliste: „400 Stiefel, alle links“. | A cargo list: "400 boots, all left".
 $look.wilds.nose.trail = Auch diese Stiefel sind alle für den linken Fuß. Die rechten waren wohl auf einem anderen Schiff. | These boots are all for the left foot too. The right ones must have been on another ship.
 $look.wilds.boatcave = Ein wunderschönes, selbst gebautes Boot. Es ist vier Schritt breit. | A beautiful home-made boat. It's four paces wide.
-$look.wilds.boatcave.door = An der Wand sind Striche. Jemand hat den Ausgang dreimal nachgemessen. Er ist nur drei Schritt breit. | There are marks on the wall. Somebody measured the way out three times. It's only three paces wide.
+$look.wilds.boatcave.door = Auf dem Boden sind Kreidestriche. Jemand hat den Ausgang dreimal nachgemessen. Er ist nur drei Schritt breit. | There are chalk lines on the ground. Somebody measured the way out three times. It's only three paces wide.
 $look.wilds.boatcave.outside = In einen Stein neben dem Eingang ist geritzt: „Nächstes Mal erst messen.“ | Scratched into a stone beside the entrance: "Measure first next time."
 
 # --- The courses ---------------------------------------------------------------------------------------------------------

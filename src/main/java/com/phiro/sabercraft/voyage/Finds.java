@@ -57,8 +57,14 @@ public final class Finds implements Feature {
 					"credits.54:7", "credits.55:9", "credits.56:8", "credits.57:5", "credits.58:11", "credits.59:4", "credits.60:6", "credits.61:7", "credits.62:5", "credits.63:6",
 					"credits.64:8", "crate.22:20", "credits.65:10", "credits.66:7", "credits.67:5", "crate.23:22", "crate.24:26", "crate.25:20", "credits.68:9"}};
 	/** Things to look at that are not before one who stands on their mark (map space). */
-	private static final Map<String, Vec3> THINGS = Map.of("town.cantina.stage", new Vec3(287.6, 84.9, 282.5), "town.tower.bell", new Vec3(260.9, 112.3, 250.5),
-			"town.roofs.3", new Vec3(288.5, 100.4, 265.4), "wilds.swing", new Vec3(531.2, 60.6, 152.6), "wilds.hermit", new Vec3(441.2, 58.2, 403.5), "farms.barn", new Vec3(133.4, 109.2, 129.4));
+	private static final Map<String, Vec3> THINGS = Map.ofEntries(thing("town.cantina.stage", 287.6, 84.9, 282.5), thing("town.tower.bell", 260.9, 112.3, 250.5), thing("town.roofs.3", 288.5, 99.75, 265.2),
+			thing("town.quay.lamp", 344.0, 88.95, 264.72), thing("town.medic.desk", 287.25, 87.85, 225.0), thing("upper.school", 200.75, 101.3, 254.9), thing("upper.tarn.desk", 227.5, 109.9, 214.25),
+			thing("cemetery.tree", 200.75, 106.1, 158.3), thing("house.kitchen.table", 304.75, 85.8, 363.05), thing("cove.map", 87.5, 78.9, 425.75), thing("cove.bunk", 74.7, 78.36, 435.6),
+			thing("gauge.window", 160.2, 45.75, 632.5), thing("mist.smoke", 571.8, 78.64, 381.0), thing("wreck.galley", 428.95, 57.25, 579.3), thing("farms.barn", 133.4, 109.2, 129.4),
+			thing("wilds.swing", 531.2, 60.6, 152.6), thing("wilds.hermit", 441.2, 58.2, 403.5), thing("wilds.hermit.table", 436.4, 55.82, 402.7), thing("wilds.fold", 86.5, 100.25, 329.35),
+			thing("wilds.giant", 141.5, 110.8, 51.4), thing("wilds.frontrow", 407.22, 78.7, 327.07), thing("wilds.buoys", 436.1, 58.3, 322.2), thing("wilds.anchor", 398.5, 67.1, 358.5),
+			thing("wilds.pod", 65.9, 64.3, 570.9), thing("wilds.boatcave.door", 31.6, 68.1, 489.3), thing("wilds.labyrinth", 535.9, 54.7, 533.05), thing("wilds.watch", 260.2, 73.55, 720.95),
+			thing("wilds.crash", 547.9, 60.5, 63.4), thing("wilds.orchard", 213.2, 53.8, 505.4));
 	private static final String FALLEN = "w.town.tower.fallen";
 	/** Where the bell lies once the tower has lost its head. */
 	private static final Vec3 BELL = new Vec3(280.5, 88.0, 237.4);
@@ -261,6 +267,10 @@ public final class Finds implements Feature {
 		return true;
 	}
 
+	private static Map.Entry<String, Vec3> thing(String mark, double x, double y, double z) {
+		return Map.entry(mark, new Vec3(x, y, z));
+	}
+
 	/** What one looks at from a mark: a little before it, as far as nothing is in the way, or the thing itself where that is somewhere else. */
 	private static Vec3 ahead(VoyageSession s, String mark) {
 		if (mark.equals("town.tower.bell") && s.has(FALLEN)) {
@@ -274,7 +284,8 @@ public final class Finds implements Feature {
 		Where where = place(s, mark);
 		Vec3 from = s.world(where.at().add(0.0, 1.35, 0.0));
 		double rad = Math.toRadians(where.yaw());
-		Vec3 way = new Vec3(-Math.sin(rad), -0.22, Math.cos(rad));
+		// (The boards of the races hang higher than what lies about.)
+		Vec3 way = new Vec3(-Math.sin(rad), mark.startsWith("wilds.race.") ? 0.24 : -0.22, Math.cos(rad));
 		var hit = s.level(where.place()).clip(new ClipContext(from, from.add(way.scale(1.9)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
 		double far = hit.getType() == HitResult.Type.BLOCK ? Math.max(0.3, hit.getLocation().distanceTo(from) - 0.2) : 1.7;
 		return where.at().add(0.0, 1.35, 0.0).add(way.scale(far));

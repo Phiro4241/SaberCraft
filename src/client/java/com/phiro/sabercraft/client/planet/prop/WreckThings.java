@@ -410,6 +410,14 @@ final class WreckThings {
 		}
 
 		k.mat(CommonTiles.PIPE, 0xFFC8B08A).tube(0.03, 6, false, 1.68, 0.9, 0.08, 1.68, 1.6, 0.08);
+		// A rail before the sinks, and on it a cloth hung up to dry.
+		k.mat(CommonTiles.STEEL).bar(-1.3, 0.8, 0.68, -0.62, 0.8, 0.68, 0.012, 0.012, 6);
+
+		for (int s = 0; s < 2; s++) {
+			k.bar(-1.3 + s * 0.68, 0.8, 0.68, -1.3 + s * 0.68, 0.8, 0.56, 0.012, 0.012, 5);
+		}
+
+		k.mat(HomeTiles.LINEN, 0xFFE8DCC8).both(true).surface(6, 7, (a, b) -> Kit.p(-1.16 + 0.42 * a, b < 0.15 ? 0.815 : 0.815 - 0.46 * (b - 0.15), b < 0.15 ? 0.66 + 0.27 * b : 0.7 + 0.012 * Math.sin(a * 14) * b), null, 0, 0, 1, 1).both(false);
 	}
 
 	// --- Core, bridge, engines ---------------------------------------------------------------------------

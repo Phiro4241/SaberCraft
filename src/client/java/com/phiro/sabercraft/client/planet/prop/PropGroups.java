@@ -28,5 +28,6 @@ public final class PropGroups {
 		Gauge9Models.init();
 		CoveModels.init();
 		FoundThings.init();
+		LookThings.init();
 	}
 }

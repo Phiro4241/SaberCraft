@@ -331,7 +331,7 @@ final class WreckRooms {
 		mark(c, "wreck.nave", NAVE, 42.0, 0.0, -4.0, 180);
 		mark(c, "wreck.hold", STERN, 66.4, 0.0, -4.0, 180);
 		mark(c, "wreck.walk", STERN, 66.4, -4.8, MAIN, 90);
-		mark(c, "wreck.galley", STERN, 61.0, -4.0, MAIN, 60);
+		mark(c, "wreck.galley", STERN, 60.6, 3.95, MAIN, 90);
 		mark(c, "wreck.cups", STERN, 59.6, 1.6, MAIN, 180);
 		mark(c, "wreck.core", STERN, 72.0, -1.0, MAIN, 90);
 		mark(c, "wreck.engine", STERN, 74.4, -4.4, MAIN, 180);

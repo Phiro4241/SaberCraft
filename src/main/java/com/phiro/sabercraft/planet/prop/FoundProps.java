@@ -35,6 +35,17 @@ final class FoundProps {
 		PropType.declare("found_shavings");
 		PropType.declare("found_tapes", -0.45, 0, -0.26, 0.45, 0.8, 0.26);
 		PropType.declare("found_photo");
+		// What one is told on looking closely: a spot worn bright, a bird cut into a post, a sign on two cords, words in a table top,
+		// a chisel left lying, a game of cards and the card it lacks, a doormat, a rota on a wall.
+		PropType.declare("look_shine");
+		PropType.declare("look_bird");
+		PropType.declare("look_sign");
+		PropType.declare("look_words");
+		PropType.declare("look_chisel");
+		PropType.declare("look_cards");
+		PropType.declare("look_card");
+		PropType.declare("look_mat");
+		PropType.declare("look_rota");
 		// Before the droids' shed: a folding grille, pushed aside or drawn shut.
 		PropType.declare("fort_grille", -1.0, 0, -0.05, -0.72, 3.1, 0.05);
 		PropType.declare("fort_grille_shut", -1.0, 0, -0.06, 1.0, 3.1, 0.06);

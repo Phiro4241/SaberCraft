@@ -153,7 +153,7 @@ final class SitesSouth {
 			}
 		}
 
-		Make.look(g, "orchard", 212.6, 504.4, 20);
+		Make.look(g, "orchard", 213.0, 507.6, 170);
 		Make.find(g, 21, 218.2, 514.0, 250);
 		g.takeBox(192, 494, 230, 526, 1);
 	}
@@ -298,7 +298,7 @@ final class SitesSouth {
 		double w = Math.toRadians(180.0);
 		int crown = c.top((int) Math.floor(x - Math.sin(w) * 12.8), (int) Math.floor(z + Math.cos(w) * 12.8), y + 12) + 1;
 		Make.findAt(g, 40, x - Math.sin(w) * 12.8, crown, z + Math.cos(w) * 12.8, 0);
-		Make.lookAt(g, "labyrinth", x, y, z + 18.6, 180);
+		Make.look(g, "labyrinth", x + 2.0, z + 21.2, 180);
 		Make.lookAt(g, "labyrinth.middle", x - 1.2, y, z + 2.5, 200);
 		c.prop("sign_board", x + 2.4, y, z + 19.0, 0, 6);
 		g.takeBox(510, 491, 557, 538, 2);
@@ -519,6 +519,7 @@ final class SitesSouth {
 		c.prop("bed_box", x + 1.9, y, z + 1.6, 0, 1);
 		c.prop("table_side", x + 3.6, y, z + 4.4, 0, 2);
 		c.prop("radio", x + 3.6, y + 0.62, z + 4.4, 180, 1);
+		c.prop("look_rota", x + 4.2, y + 1.55, z + 4.995, 180, 0);
 		Building.lamp(c, "stove_small", x + 4.4, y, z + 1.4, 0, 1);
 		Building.lamp(c, "lantern_hung", x + 3.0, y + 2.9, z + 3.0, 0, 1);
 		c.zone("in.wilds.watch", x + 1, y, z + 1, x + 5, y + 3, z + 5, true);
