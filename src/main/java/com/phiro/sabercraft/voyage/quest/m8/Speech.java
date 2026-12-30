@@ -54,7 +54,7 @@ final class Speech {
 		s.talk("m8.dusk", () -> s.film("m8.speech", x -> x.go(Afternoon.ID, "quay")), "sefa", "tarn", "dax", "marl", "mira", "juna", "ansa", "elin");
 	}
 
-	/** Everyone who is anybody, in a half circle round a crate on which nobody stands. */
+	/** Everyone who is anybody, in a half circle round a crate on which nobody stands: from where the player is nobody who speaks is behind another. */
 	static void gathered(VoyageSession s) {
 		Town.clear(s);
 		Town.built(s);
@@ -67,7 +67,7 @@ final class Speech {
 		stands(s, "rorrak", 332.6, 267.4, "", "");
 		stands(s, "mira", 336.2, 267.4, "", "");
 		stands(s, "juna", 333.2, 262.0, "wrench", "");
-		stands(s, "ansa", 334.6, 263.2, "", "crossed");
+		stands(s, "ansa", 334.1, 262.6, "", "crossed");
 		stands(s, "kestrel", 331.2, 262.0, "", "crossed");
 		stands(s, "bo", 337.75, 262.0, "", "");
 		stands(s, "wenna", 338.0, 267.8, "", "listen");
@@ -82,7 +82,7 @@ final class Speech {
 		}
 
 		if (s.has("c2.gate")) {
-			stands(s, "tarn", 334.7, 265.8, "letter", "");
+			stands(s, "tarn", 335.2, 265.8, "letter", "");
 		}
 
 		for (int i = 0; i < CROWD.length; i++) {

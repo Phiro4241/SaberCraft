@@ -292,6 +292,12 @@ final class Night {
 		}
 	}
 
+	/** Somebody who has stood waiting runs all of that way and is gone at its end. */
+	static void off(VoyageSession s, Actor one, List<Where> way) {
+		one.act("");
+		leg(s, one, way, 0);
+	}
+
 	private static void leg(VoyageSession s, Actor one, List<Where> way, int next) {
 		if (next >= way.size()) {
 			s.dismiss(one.key);

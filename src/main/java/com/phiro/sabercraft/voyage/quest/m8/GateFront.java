@@ -26,7 +26,7 @@ final class GateFront {
 	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
 	/** His two men behind him: there to be seen while he talks, and the first to come when it is over. */
-	private static final List<Where> MEN = List.of(Where.map(295.4, 86.0, 237.2, 90.0F), Where.map(295.0, 86.0, 240.6, 90.0F));
+	private static final List<Where> MEN = List.of(Where.map(297.8, 86.0, 236.9, 90.0F), Where.map(295.0, 86.0, 240.6, 90.0F));
 	/** Where their shuttle comes down. */
 	private static final Where STANDS = Where.map(314.5, 104.6, 202.0, 142.0F);
 	/** From here one sees the two of them through the field. */
@@ -35,7 +35,7 @@ final class GateFront {
 	private static final Where FUSE = Where.map(293.5, 87.6, 236.5, 0.0F);
 	/** Those who want in, and where they run then. */
 	private static final List<String> LOOKS = List.of("woman:4", "child:12", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
-	private static final List<Where> IN = List.of(Where.map(301.4, 86.0, 238.6, 90.0F), Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
+	private static final List<Where> IN = List.of(Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
 	private static final Where BACK = Where.map(301.4, 86.0, 232.4, 0.0F);
 	/** Up the stairs from the dock, round the corner: from the town side of the gate nobody sees them begin. */
 	private static final List<Where> COME = List.of(Where.map(301.5, 86.0, 233.0, 0.0F), Where.map(305.5, 83.0, 232.6, 0.0F), Where.map(305.4, 83.0, 230.6, 0.0F));
@@ -190,11 +190,14 @@ final class GateFront {
 		s.sound("voyage.steps_crowd", GATE, 1.8F, 1.1F);
 
 		for (int i = 0; i < LOOKS.size(); i++) {
-			s.dismiss("m8.wait." + i);
+			Actor one = s.actor("m8.wait." + i);
+
+			if (one != null) {
+				s.after(1 + i * 9, () -> Night.off(s, one, IN));
+			}
 		}
 
-		Night.run(s, "m8.in", LOOKS, IN, 11);
-		s.after(20, () -> s.bark("m8.in.0", "m8.land.in"));
+		s.after(20, () -> s.bark("m8.wait.0", "m8.land.in"));
 	}
 
 	private static void fights(VoyageSession s) {
