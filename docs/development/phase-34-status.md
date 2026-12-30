@@ -72,7 +72,7 @@ Before and after the rework (section 4), the same twelve places, each version tw
 
 Two runs of the same version often differ by a fifth, so there is no difference to be seen; at most the square costs a little more (7 %). A server tick took between 0.8 and 2.5 ms on the planet, mostly a little over 1 ms with both.
 
-**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space and goes on afterwards.)
+**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space, or looks out of the ship's windows there, and goes on afterwards.)
 
 ## 4. Rework after the first play tests
 
@@ -114,7 +114,7 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 | Clothes, seats, hands | What a line says somebody wears, holds or sits on is what is drawn (`VoyageSession.dress`, `ShowCheck`). |
 | Title menu | A slow panorama of a real place of the planet, taken in the game (`client/menu/TitlePanorama`, `textures/gui/title/town_0..5.png`; the play command `around` takes the six sides). Buttons and the choice of the chapter are as they were. |
 
-New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not. `things` photographs everything that can be used in a stage and tells what stands beside the point the hint sits on. `stages` also writes `stages/far.txt`: people to talk to and things to use that nobody can walk up to or see from there. Without the game, `PlanetPreview --piled` looks for furniture that stands on furniture or turns its back to whoever uses it.
+New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not. `reload` leaves the world and opens it again from the disk; the script `u_reload` does so while a mission's card is open and in the middle of a film, a fight, a flight, a ride and a talk. `things` photographs everything that can be used in a stage and tells what stands beside the point the hint sits on. `stages` also writes `stages/far.txt`: people to talk to and things to use that nobody can walk up to or see from there. Without the game, `PlanetPreview --piled` looks for furniture that stands on furniture or turns its back to whoever uses it.
 
 ## 6. Not tested, and known limits
 

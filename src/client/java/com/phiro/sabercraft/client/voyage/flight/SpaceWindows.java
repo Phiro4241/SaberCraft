@@ -51,8 +51,8 @@ public final class SpaceWindows {
 		LevelRenderEvents.COLLECT_SUBMITS.register(SpaceWindows::submit);
 	}
 
-	/** Whether the player is aboard of her in space. */
-	private static boolean aboard() {
+	/** Whether the player is aboard of her in space (a shader pack rests then as well, see {@code IrisPipelineMixin}: it would draw its own sky behind the windows). */
+	public static boolean aboard() {
 		return VoyageClient.active() && VoyageClient.state().getStringOr("place", "").equals(Where.FALCON) && !VoyageClient.has("falcon.landed");
 	}
 
