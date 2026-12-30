@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.InteriorScene;
 import com.phiro.sabercraft.client.interior.tiles.Folk2Tiles;
+import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
 
 /**
@@ -357,11 +358,23 @@ final class Things {
 			t.near().tint(0x7A5A38).tile(PeopleTiles.WOOD).box(-0.22, 0.1, -0.15, 0.22, 0.14, 0.17, Tailor.SIDES).box(-0.22, -0.13, -0.15, 0.22, -0.09, 0.17, Tailor.SIDES);
 			t.far().tint(0xB08A56).tile(PeopleTiles.CRATE).box(-0.21, -0.14, -0.14, 0.21, 0.16, 0.16);
 		}).carry(2);
-		// The large grey ones a line of loading droids hands on (the same as they stand on the pile).
+		// The large grey ones a line of loading droids hands on (as they stand on the pile, a little smaller).
 		add("crate_dock", Hold.LOAD, t -> {
-			t.mid().tint(0xB9B3A6).tile(PeopleTiles.CRATE).box(-0.31, -0.24, -0.13, 0.31, 0.32, 0.44);
-			t.near().tint(0x6E675C).tile(PeopleTiles.WOOD).box(-0.32, 0.26, -0.14, 0.32, 0.32, 0.45, Tailor.SIDES).box(-0.32, -0.24, -0.14, 0.32, -0.18, 0.45, Tailor.SIDES);
-			t.far().tint(0xA8A296).tile(PeopleTiles.CRATE).box(-0.31, -0.24, -0.13, 0.31, 0.32, 0.44);
+			t.mid().tint(0xDCDCDC).tile(CommonTiles.WOOD_GREY).box(-0.36, -0.27, -0.1, 0.36, 0.37, 0.54);
+			t.far().tint(0xDCDCDC).tile(CommonTiles.WOOD_GREY).box(-0.38, -0.3, -0.12, 0.38, 0.38, 0.56);
+			t.near().white().tile(CommonTiles.BOARD_GREY);
+
+			for (double x : new double[] {-0.34, 0.34}) {
+				for (double z : new double[] {-0.08, 0.52}) {
+					t.box(x - 0.045, -0.3, z - 0.045, x + 0.045, 0.4, z + 0.045);
+				}
+			}
+
+			for (double y : new double[] {-0.26, 0.28}) {
+				t.box(-0.3, y, -0.12, 0.3, y + 0.08, 0.56).box(-0.38, y, -0.04, 0.38, y + 0.08, 0.48);
+			}
+
+			t.bar(-0.28, -0.17, 0.55, 0.28, 0.28, 0.55, 0.036, 0.014);
 		}).carry(2);
 		// Half a bar counter, broken off at one end: for somebody who is strong enough.
 		add("counter", Hold.LOAD, t -> {

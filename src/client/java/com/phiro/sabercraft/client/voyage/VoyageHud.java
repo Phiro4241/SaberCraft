@@ -90,6 +90,8 @@ public final class VoyageHud implements HudElement {
 	private static @Nullable Passing title;
 	/** Whether what comes over the radio reaches to where large words stand, and for how long those have waited by now. */
 	private static boolean spoken;
+	/** How far down it reached in the last picture (0: nothing comes over the radio). */
+	private static float radio;
 	private static int waited;
 	private static final List<Passing> toasts = new ArrayList<>();
 	private static final List<Passing> lines = new ArrayList<>();
@@ -777,6 +779,7 @@ public final class VoyageHud implements HudElement {
 		HudArt.hush();
 		LOW.clear();
 		spoken = false;
+		float foot = 0.0F;
 
 		for (Passing line : lines) {
 			CompoundTag tag = speakers.get(line);
@@ -792,10 +795,13 @@ public final class VoyageHud implements HudElement {
 				String words = VoyageClient.text(line.key).getString();
 				spoken |= title != null && HudArt.reaches(ink, name, words, y, VoyageClient.text(title.key).getString());
 				y = HudArt.radio(ink, name, words, colour(line.under, true), y, in, time);
+				foot = y;
 			} else {
 				bark(ink, client, width, height, line, tag, in);
 			}
 		}
+
+		radio = foot;
 
 		if (title == null && SheetHud.above() <= 0.0F && !toasts.isEmpty()) {
 			Passing toast = toasts.getFirst();
@@ -848,6 +854,11 @@ public final class VoyageHud implements HudElement {
 		}
 
 		return null;
+	}
+
+	/** How far down what comes over the radio reaches (0: nobody calls). */
+	public static float radio() {
+		return VoyageClient.active() && !lines.isEmpty() ? radio : 0.0F;
 	}
 
 	/** What someone near says, over their head. */

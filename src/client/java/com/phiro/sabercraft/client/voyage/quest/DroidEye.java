@@ -172,7 +172,7 @@ public final class DroidEye implements HudElement {
 
 		// (Up on the left: low in the picture stand what others say and what one may do.)
 		int most = Math.min(230, width / 2 - 40);
-		int y = 38;
+		int y = Math.max(38, (int) VoyageHud.radio() + 4);
 		ROWS.clear();
 
 		for (int i = 0; i < LINES.size(); i++) {

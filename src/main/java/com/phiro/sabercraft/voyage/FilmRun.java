@@ -221,14 +221,26 @@ final class FilmRun {
 
 		Where end = this.film.end(this.session);
 
+		// (Somewhere else: it stays black until those who live there are there.)
+		boolean far = end != null && (!end.place().equals(this.session.place()) || end.at().distanceTo(this.session.pos()) > 20.0);
+
 		if (end != null) {
 			this.session.put(end);
 		}
 
 		this.close();
 
+		if (far) {
+			this.session.fade(0, 9, 10, "");
+		}
+
 		if (this.then != null) {
 			this.then.run();
+
+			if (far && this.session.film != null) {
+				// (Straight into the next one, which comes out of black by itself.)
+				this.session.fade(0, 0, 1, "");
+			}
 		}
 	}
 
