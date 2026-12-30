@@ -19,9 +19,9 @@ public final class Power {
 	private static final String[] SWITCHES = {LIGHT, HORNS, NINE};
 	private static final Vec3 WHEEL = new Vec3(160.6, 39.2, 635.0);
 	private static final Vec3 ENGINE = new Vec3(161.7, 39.4, 634.3);
-	private static final Vec3 TANK = new Vec3(160.5, 39.3, 632.1);
+	private static final Vec3 TANK = new Vec3(161.95, 39.35, 632.3);
 	private static final Vec3 CANS = new Vec3(165.7, 38.3, 631.8);
-	private static final Vec3 FLAP = new Vec3(158.8, 40.3, 634.6);
+	private static final Vec3 FLAP = new Vec3(158.9, 41.1, 634.5);
 
 	private Power() {
 	}

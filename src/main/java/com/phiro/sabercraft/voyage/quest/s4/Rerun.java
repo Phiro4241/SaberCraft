@@ -36,7 +36,7 @@ public final class Rerun implements Feature {
 				if (!may || !s.near(board.at(), 9.0)) {
 					s.unspot("s4.read.c");
 				} else if (s.spot("s4.read.c") == null) {
-					s.asQuest("", () -> s.spot("s4.read.c", board.at().add(0.0, 1.0, 0.0)).text("s4.board").radius(0.8F).reach(3.4F).then(x -> Finds.say(x, "s4.board.c.new")));
+					s.asQuest("", () -> s.spot("s4.read.c", Grid.board(id)).text("s4.board").radius(0.8F).reach(3.4F).then(x -> Finds.say(x, "s4.board.c.new")));
 				}
 			}
 

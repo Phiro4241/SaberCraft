@@ -38,6 +38,12 @@ public final class Grid {
 	private Grid() {
 	}
 
+	/** The board with the best times of a course, where it is read: a step on from where one stands before it. */
+	static Vec3 board(String id) {
+		Where before = Where.of("wilds.race." + id);
+		return before.at().add(Vec3.directionFromRotation(0.0F, before.yaw()).scale(0.85)).add(0.0, 1.35, 0.0);
+	}
+
 	/** Beside a course: so many blocks along it, so many to the right, looking at the line. */
 	public static Where beside(Course course, double blocks, double side) {
 		double along = blocks / 2.0;
@@ -109,8 +115,7 @@ public final class Grid {
 			kept.up = true;
 			kept.settled = false;
 			set(s, id, riders);
-			Vec3 board = Where.of("wilds.race." + id).at();
-			s.spot("s4.board." + id, board.add(0.0, 1.0, 0.0)).text("s4.board").radius(0.9F).reach(3.6F);
+			s.spot("s4.board." + id, board(id)).text("s4.board").radius(0.9F).reach(3.6F);
 		} else if (kept.up && off > from * 1.25) {
 			kept.up = false;
 			clear(s);

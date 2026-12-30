@@ -258,6 +258,8 @@ final class TownTower {
 		c.prop("fog_horn", 264.6, HOME, 253.2, -90, 2);
 		Building.lamp(c, "lantern_hung", 259.5, HOME + 2, 248.8, 0, 1);
 		Building.light(c, 261.5, HOME + 2, 252.5, 10);
+		// How tall his son was, cut into the wood beside the ladder.
+		c.prop("found_notch", 259.4, HOME + 1.78, 245.004, 0, 0);
 		// Up to the bell.
 		Building.ladder(c, 260, HOME, 245, Direction.SOUTH, BELL - 1);
 		TownKit.mark(c, "tower.home", 258.6, HOME, 250.4, 90);

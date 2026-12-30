@@ -30,6 +30,7 @@ final class FoundProps {
 		PropType.declare("found_chart");
 		PropType.declare("found_drawing");
 		PropType.declare("found_strokes");
+		PropType.declare("found_notch");
 		PropType.declare("found_words");
 		PropType.declare("found_shavings");
 		PropType.declare("found_tapes", -0.45, 0, -0.26, 0.45, 0.8, 0.26);

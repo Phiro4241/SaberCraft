@@ -21,7 +21,7 @@ public final class Leads {
 	private static final Vec3 PRINTS = new Vec3(537.6, 53.0, 320.4);
 	private static final Vec3 TIN = new Vec3(471.75, 114.0, 232.35);
 	private static final Vec3 LETTER = new Vec3(303.0, 86.0, 366.25);
-	private static final Vec3 NOTCH = new Vec3(258.7, 106.75, 245.7);
+	private static final Vec3 NOTCH = new Vec3(259.4, 106.75, 245.1);
 	private static final Vec3 BOOK = new Vec3(259.95, 105.79, 253.35);
 	/** Where his tower's bell lies when the tower has fallen: there he sits by day, there his notebook was put. */
 	private static final Where BELL = Where.map(281.9, 87.0, 235.6, 38.0F);

@@ -257,7 +257,7 @@ public final class SideBounties {
 					Wildlife.quiet(s, true);
 					Tooth.after(s);
 					s.spot("s6.net", s.actor("s6.net").pos().add(0.0, 0.4, 0.0)).text("s6.net").radius(1.1F).reach(3.6F).hold(14);
-					s.spot("s6.nest", Where.of("ribs.den.hole").at().add(0.3, 0.5, -0.6)).text("s6.look").radius(0.9F).reach(4.0F).secret();
+					s.spot("s6.nest", Where.of("ribs.den.hole").at().add(-0.3, 0.55, 2.7)).text("s6.look").radius(0.9F).reach(4.0F).secret();
 				})
 				.use("s6.nest", s -> {
 					s.unspot("s6.nest");

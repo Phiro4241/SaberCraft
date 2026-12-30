@@ -30,6 +30,7 @@ final class FoundThings {
 		PropModels.add("found_chart", Kit.of(FoundThings::chart));
 		PropModels.add("found_drawing", Kit.of(FoundThings::drawing));
 		PropModels.add("found_strokes", Kit.of(FoundThings::strokes));
+		PropModels.add("found_notch", Kit.of(FoundThings::notch));
 		PropModels.add("found_words", Kit.of(FoundThings::words));
 		PropModels.add("found_shavings", Kit.of(FoundThings::shavings));
 		PropModels.add("found_tapes", Kit.of(FoundThings::tapes));
@@ -450,14 +451,23 @@ final class FoundThings {
 		k.mat(CommonTiles.PAINT, colour).beam(x0, y0, 0.0045, x1, y1, 0.0045, 0.007, 0.002);
 	}
 
-	/** Strokes of chalk on a wall, as many as the variant says (faces +z). */
+	/** Strokes of dark blue chalk on a pale wall, drawn by hand, as many as the variant says (faces +z). */
 	private static void strokes(Kit k) {
-		k.mat(CommonTiles.PAINT, 0xFFFCFCF4);
+		k.mat(CommonTiles.PAINT, 0xFF2C4A78);
 
 		for (int i = 0; i < Math.clamp(k.v, 1, 9); i++) {
-			double x = i * 0.055;
-			k.beam(x - 0.006, -0.07, 0.003, x + 0.006, 0.07, 0.003, 0.013, 0.004);
+			double x = i * 0.1 + k.r(i, -0.01, 0.01);
+			double lean = k.r(i + 9, -0.014, 0.014);
+			double long_ = 0.12 + k.r(i + 4, -0.012, 0.012);
+			k.beam(x - lean, -long_, 0.004, x + lean, long_, 0.004, 0.026, 0.006);
 		}
+	}
+
+	/** How tall somebody was: a notch cut into the wood, a line on either side of it, and two rows carved below (faces +z). */
+	private static void notch(Kit k) {
+		k.mat(CommonTiles.PAINT, 0xFFD8BC8C).box(-0.15, -0.012, 0, 0.15, 0.012, 0.003);
+		k.mat(CommonTiles.PAINT, 0xFF20160E).box(-0.17, -0.005, 0, 0.13, 0.005, 0.005).beam(0.05, 0.028, 0.004, 0.13, 0, 0.004, 0.012, 0.004);
+		k.mat(CommonTiles.SCRIPT, 0xFF20160E).onSouth(-0.15, -0.16, 0.15, -0.03, 0.004, 0, 0, 1, 0.55);
 	}
 
 	/** Three planks on two posts against a wall, 2 wide: big painted letters, and under them tallies, five by five (faces +z). */

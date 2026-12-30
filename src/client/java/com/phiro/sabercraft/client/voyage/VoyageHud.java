@@ -459,7 +459,7 @@ public final class VoyageHud implements HudElement {
 
 		waited = 0;
 
-		if (spoken) {
+		if (spoken || SheetHud.above() > 0.0F) {
 			words.age = Math.max(words.age, words.length - Math.min(16, words.age));
 		}
 
