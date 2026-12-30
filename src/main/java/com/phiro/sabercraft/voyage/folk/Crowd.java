@@ -487,24 +487,6 @@ public final class Crowd {
 			}
 		}
 
-		// Back along its trail, then to the side.
-		Vec3 base = at;
-		double left = soul.back;
-
-		for (int i = soul.trail.size() - 1; i > 0 && left > 0.0; i--) {
-			Vec3 p = soul.trail.get(i);
-			Vec3 q = soul.trail.get(i - 1);
-			double d = p.distanceTo(q);
-
-			if (d >= left) {
-				base = p.lerp(q, left / d);
-				left = 0.0;
-			} else {
-				left -= d;
-				base = q;
-			}
-		}
-
 		// (Whoever leads and stands may turn to them, look about: their own place does not go round with that.)
 		boolean goes = leader.walker.busy() && l.goal() != null;
 
@@ -526,10 +508,8 @@ public final class Crowd {
 		double rad = Math.toRadians(soul.heading);
 		double fx = -Math.sin(rad);
 		double fz = Math.cos(rad);
-
-		if (left > 0.01) {
-			base = base.subtract(fx * left, 0.0, fz * left);
-		}
+		// Back along its trail, then to the side.
+		Vec3 base = trail(soul, at, soul.back, fx, fz);
 
 		if (!first && (goes ? soul.stood != null : !at.equals(soul.stood))) {
 			// (Come to rest, or off the other way: each stays on the side they stand on, nobody goes through another to the
@@ -574,12 +554,14 @@ public final class Crowd {
 				behind += one.leader == leader && one.back <= soul.back + 0.1 ? 0.75 : 0.0;
 			}
 
-			x = base.x - fx * behind;
-			z = base.z - fz * behind;
-			floor = near ? ways.floor(x, base.y, z, 0.8) : base.y;
+			// (Along the way they came: on a stair or round a corner there is nothing straight behind.)
+			Vec3 last = trail(soul, at, soul.back + behind, fx, fz);
+			x = last.x;
+			z = last.z;
+			floor = near ? ways.floor(x, last.y, z, 0.8) : last.y;
 
 			if (Double.isNaN(floor)) {
-				floor = base.y;
+				floor = last.y;
 			}
 		}
 
@@ -679,6 +661,27 @@ public final class Crowd {
 			soul.actUntil = s.time() + 80 + s.random.nextInt(140);
 			a.lookAt(l.eye(), 60.0F, !soul.soldier());
 		}
+	}
+
+	/** The point so far back on the way the one before them came; where that is not known yet, straight back from there. */
+	private static Vec3 trail(Soul soul, Vec3 at, double back, double fx, double fz) {
+		Vec3 base = at;
+		double left = back;
+
+		for (int i = soul.trail.size() - 1; i > 0 && left > 0.0; i--) {
+			Vec3 p = soul.trail.get(i);
+			Vec3 q = soul.trail.get(i - 1);
+			double d = p.distanceTo(q);
+
+			if (d >= left) {
+				return p.lerp(q, left / d);
+			}
+
+			left -= d;
+			base = q;
+		}
+
+		return left > 0.01 ? base.subtract(fx * left, 0.0, fz * left) : base;
 	}
 
 	/** Whether one stands level there: not half in a bench or on the edge of a step. */
