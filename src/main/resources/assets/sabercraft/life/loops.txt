@@ -305,4 +305,4 @@ mist.tree.2.seat talk+eat:bread 60-100 | mist.tree.3.seat listen+smoke:pipe 60-1
 = ward.trooper storm:bare 0-24 w9 [done:m8, !done:m10]
 town.medic.bed3.bed sleep 300-400
 = ward.fisher fisher:12 0-24 w9 [done:m8, !done:m10]
-@286.5,87,219.75,-90 !ground sleep 300-400
+@286.4,87,218.55,0 !ground sleep 300-400

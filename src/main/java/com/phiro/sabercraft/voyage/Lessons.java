@@ -61,6 +61,11 @@ public final class Lessons implements Feature {
 		return s.on(Where.PLANET);
 	}
 
+	/** A moment of its own (a memory, a speech): nothing on the screen but itself, whatever there is to learn can wait. */
+	private static boolean apart(VoyageSession s) {
+		return s.stages().stream().anyMatch(stage -> stage.silent && !stage.travels());
+	}
+
 	/** How far it is to what is to be done; 0: nowhere. */
 	private static double goal(VoyageSession s) {
 		var at = s.marker();
@@ -93,7 +98,7 @@ public final class Lessons implements Feature {
 
 		if (told.asked != null) {
 			// (One that waits for quiet makes way as soon as a fight begins: that has its own.)
-			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s) && !Vehicles.playing(s) && told.asked.fight == fight) {
+			if (!s.has("hinted." + told.asked.id) && told.asked.when.test(s) && !Vehicles.playing(s) && told.asked.fight == fight && (fight || !apart(s))) {
 				return;
 			}
 
@@ -102,7 +107,7 @@ public final class Lessons implements Feature {
 			cue(s, "", "", false);
 		}
 
-		if (s.filming() || s.talking() || Vehicles.playing(s)) {
+		if (s.filming() || s.talking() || Vehicles.playing(s) || !fight && apart(s)) {
 			return;
 		}
 
