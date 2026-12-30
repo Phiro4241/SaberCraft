@@ -128,7 +128,50 @@ final class VoyageJumps {
 		return FOUND.size() + " jumps of " + (FIGHTERS.isEmpty() ? "nobody" : String.join(" ", FIGHTERS)) + ", " + moved + " ticks looked at";
 	}
 
+	private static Vec3 stood = Vec3.ZERO;
+	private static Vec3 began = Vec3.ZERO;
+	private static int drifts;
+
+	/** The player goes nowhere without a key: told ({@code DRIFT ...}) when they are moved over the ground all the same. */
+	private static void drift(Minecraft client) {
+		var player = client.player;
+
+		if (player == null) {
+			return;
+		}
+
+		Vec3 at = player.position();
+		double step = at.subtract(stood).horizontalDistance();
+		boolean keys = client.options.keyUp.isDown() || client.options.keyDown.isDown() || client.options.keyLeft.isDown() || client.options.keyRight.isDown();
+
+		if (step > 0.012 && step < 1.0 && !keys && !film && player.onGround() && !player.isPassenger()) {
+			if (drifts++ == 0) {
+				began = stood;
+			}
+		} else {
+			if (drifts > 14 && stood.distanceTo(began) > 0.8) {
+				Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+				StringBuilder near = new StringBuilder();
+
+				for (ActorView a : ActorScene.actors()) {
+					double off = Math.hypot(a.x + corner.x - stood.x, a.z + corner.z - stood.z);
+
+					if (off < 1.2) {
+						near.append(String.format(Locale.ROOT, " %s %.2f", a.key(), off));
+					}
+				}
+
+				SaberCraft.LOGGER.info(String.format(Locale.ROOT, "DRIFT of the player by %.1f within %d ticks, to %.1f %.1f %.1f, beside%s", stood.distanceTo(began), drifts, stood.x - corner.x, stood.y - corner.y, stood.z - corner.z, near));
+			}
+
+			drifts = 0;
+		}
+
+		stood = at;
+	}
+
 	private static void client(Minecraft client) {
+		drift(client);
 		int at = FilmPlayer.shotForTest();
 		black = Math.max(FilmPlayer.blackForTest(), VoyageHud.blackForTest());
 		film = FilmPlayer.running();

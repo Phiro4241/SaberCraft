@@ -376,4 +376,4 @@ hale: Schade. | Pity.
 == m9.sketch
 ~: An der Tafel hängt eine Zeichnung von Elin: ein Haus, ein Turm und vier Leute. Der vierte hat ein rotes Licht. | One of Elin's drawings is pinned to the board: a house, a tower and four people. The fourth has a red light.
 ~: Etwas abseits hat sie einen Mann mit Aktentasche gemalt: ihren Vater. | A little to one side she has drawn a man with a briefcase: her father.
-sefa: Nimm sie mit. Vielleicht triffst du ihn da oben. | Take it with you. Perhaps you'll meet him up there.
+~: Du nimmst sie mit. Vielleicht triffst du ihn da oben. | You take it with you. Perhaps you'll meet him up there.

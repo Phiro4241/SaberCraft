@@ -49,7 +49,7 @@ where
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.lamps,c2.barricades,c2.boats,c2.town=3,m8.light=6
 at 283.9 87 233.4 180 5; wait 60; shot d1_inf0; at 286.0 87 224.6 -90 10; wait 10; talk ansa; through 1 1 1; until at:m8.infirmary 5
 tp town.checkpoint.store 0 0 1.4; wait 30; shot d1_inf1; use m8.store; wait 20; ui solve; until m8.i.open 6; wait 90; shot d1_inf2
-at 284.4 87 226.6 180 8; wait 100; shot d1_inf3; at 284.4 87 223.6 180 8; wait 30; shot d1_inf4; talk ansa; through 1 2 1 1 1
+at 284.4 87 226.6 180 8; wait 100; shot d1_inf3; at 284.4 87 221.7 -105 8; wait 30; shot d1_inf4; talk ansa; through 1 2 1 1 1
 until at:m8.afternoon 25; expect c2.infirmary; expect m8.light=8
 wait 60; at 284 87 228.4 180 8; wait 10; shot d1_inf5
 # the gate above: and with it the light is gone

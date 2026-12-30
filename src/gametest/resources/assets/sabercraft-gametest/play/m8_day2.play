@@ -69,7 +69,7 @@ until at:m8.afternoon 25; expect c2.boats; expect m8.light=6
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,c2.boats,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=6,m8.light=6
 run set m8.on.infirmary
 until at:m8.infirmary 3; run set m8.i.open
-at 284.4 87 223.6 180 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1
+at 284.4 87 221.7 -105 8; wait 50; shot d2_inf; talk ansa; through 2 1 2 1 1
 until at:m8.afternoon 25; expect c2.infirmary; expect m8.light=7
 
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,c2.boats,c2.infirmary,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=7,m8.light=7

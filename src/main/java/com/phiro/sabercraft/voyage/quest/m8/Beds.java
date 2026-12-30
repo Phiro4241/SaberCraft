@@ -23,8 +23,11 @@ final class Beds {
 	/** The locker in there with the padlock on it. */
 	private static final Vec3 LOCK = new Vec3(293.95, 87.1, 243.2);
 	private static final Where DOOR = Where.of("town.medic");
-	/** Between the beds, where she gives her lesson. */
-	private static final Where WARD = Where.map(284.6, 87.0, 221.4, 20.0F);
+	/** At the end of the ward, where she gives her lesson: whoever speaks to her stands between the beds and sees all of them. */
+	private static final Where WARD = Where.map(287.7, 87.0, 221.3, 85.0F);
+	/** The third one, so near to her that she can tie a ribbon on him, and beside him who hears that something is wrong. */
+	private static final Where THIRD = Where.map(286.6, 87.0, 220.5, 40.0F);
+	private static final Where HEARS = Where.map(285.55, 87.0, 220.45, -80.0F);
 	/** Where the new beds are put for the time being. */
 	private static final double[] PLACES = {279.6, 281.3, 286.0};
 
@@ -80,12 +83,12 @@ final class Beds {
 		s.cast("ansa", WARD).act("write");
 		s.cast("pip", "town.medic.bed1.bed").pose(Actor.Pose.LIE);
 		s.cast("merrit", Where.map(283.78, 87.18, 219.5, -90.0F)).pose(Actor.Pose.SIT);
-		s.cast("wenna", Where.map(286.4, 87.0, 221.0, 80.0F)).act("listen");
+		s.cast("wenna", HEARS).act("listen");
 
 		if (s.has("c2.hale.saved")) {
-			s.cast("hale", Where.map(281.6, 87.0, 221.0, -80.0F)).act("crossed");
+			s.cast("hale", THIRD).act("crossed");
 		} else {
-			s.cast("m8.docker", "docker:5", Where.map(281.6, 87.0, 221.0, -80.0F)).named("who.m8.docker").act("crossed");
+			s.cast("m8.docker", "docker:5", THIRD).named("who.m8.docker").act("crossed");
 		}
 	}
 
