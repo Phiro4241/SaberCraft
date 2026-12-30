@@ -171,7 +171,7 @@
 0 town.cabin.bed
 7.4 town.cabin.table.seat drink:mug+think 50-80
 9 town.market.table2.seat talk+laugh+point 90-150 | town.market.mid talk+point 25-40
-12.4 town.market.soup+0.4,1.6,180 eat:bread+nod 40-60
+12.4 town.well.seat eat:bread+drink:mug 40-60
 13.4 town.well.seat talk+hum+point 90-150 | town.commons.table.seat talk+laugh 80-130
 17 town.quay.bench2.seat think+hum 70-110
 19.2 town.cantina.booth.seat talk+drink:mug+laugh 120-180
