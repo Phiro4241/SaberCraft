@@ -12,6 +12,7 @@ import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Foe;
 
 /**
@@ -159,7 +160,7 @@ final class QuayFront {
 	private static void slip(VoyageSession s) {
 		Night.lamps(s, true);
 		Lamps.put(s, Town.lamp(9), true);
-		s.dismiss("m8.first");
+		off(s);
 		Night.posted(s, "mira", Where.map(317.4, 86.0, 272.6, 60.0F));
 
 		// Bo's boat lies below in the fog, between them and what is out there.
@@ -183,6 +184,17 @@ final class QuayFront {
 		}
 
 		s.after(boats ? 210 : 170, () -> crab(s));
+	}
+
+	/** The first of the beasts, if it still sits there: back into the fog. */
+	private static void off(VoyageSession s) {
+		Actor first = s.actor("m8.first");
+
+		if (first == null || s.restored() || !Battle.watched(s, first.pos())) {
+			s.dismiss("m8.first");
+		} else if (!first.down()) {
+			s.walk(first, Town.away(s, first.pos(), s.pos(), 12.0), 6.0, () -> s.dismiss("m8.first"));
+		}
 	}
 
 	private static void crab(VoyageSession s) {
@@ -231,7 +243,8 @@ final class QuayFront {
 
 			Actor net = s.actor("m8.net");
 
-			if (s.has("tmp.m8.netted") && net != null && s.age() % 2 == 0 && s.every("m8.nets.on", 2)) {
+			// (Not while it still comes down: it would be here and there at once.)
+			if (s.has("tmp.m8.netted") && net != null && net.track() == null) {
 				net.x = crab.x;
 				net.z = crab.z;
 				net.yaw = crab.yaw;

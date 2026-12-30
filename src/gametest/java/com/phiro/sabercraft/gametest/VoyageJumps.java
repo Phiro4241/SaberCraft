@@ -407,6 +407,11 @@ final class VoyageJumps {
 
 	/** Nothing is between them, whichever way the player looks. */
 	private static boolean sees(VoyageSession s, Vec3 eye) {
+		// (Under the fog nobody is seen from above it, and not far within it either.)
+		if (s.on(com.phiro.sabercraft.voyage.Where.PLANET) && eye.y < s.fogHeight() - 0.2 && (s.eye().y > s.fogHeight() + 0.2 || eye.distanceTo(s.eye()) > 14.0)) {
+			return false;
+		}
+
 		return s.level().clip(new net.minecraft.world.level.ClipContext(s.world(s.eye()), s.world(eye), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()))
 				.getType() == net.minecraft.world.phys.HitResult.Type.MISS;
 	}

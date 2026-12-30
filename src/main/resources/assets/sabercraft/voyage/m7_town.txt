@@ -49,7 +49,7 @@ sefa: Ich habe es schon mit Schimpfen versucht. Vielleicht hört sie auf dich. <
 [!m7.coil] sefa: Juna ist nicht in der Werkstatt. Sie hat dir einen Zettel auf die Werkbank gelegt. | Juna isn't in the workshop. She left a note for you on the workbench.
 
 == m7.tilde
-~: Neben der alten Frau stehen ein gepackter Koffer und auf der Bank ein Männerhut. | A packed suitcase stands beside the old woman, and a man's hat lies on the bench.
+~: Neben der alten Frau steht ein gepackter Koffer, und auf der Bank liegt ein Männerhut. | A packed suitcase stands beside the old woman, and a man's hat lies on the bench.
 m7.tilde: Sie kommen sicher wegen des Bootes. | I expect you've come about the boat.
 * Es wartet nur noch auf Sie. | It's only waiting for you.
 * Darf ich mich setzen? | May I sit down? -> sit

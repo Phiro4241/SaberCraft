@@ -475,10 +475,11 @@ public final class Life {
 	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
 	public void settle(VoyageSession s) {
 		for (Soul soul : List.copyOf(this.souls.values())) {
-			if (!soul.named || soul.lent || this.lend(soul)) {
+			if (!soul.named || s.actor(soul.key) != soul.a || this.lend(soul)) {
 				continue;
 			}
 
+			this.back(soul);
 			soul.mood = Soul.Mood.NONE;
 			soul.held = 0;
 			soul.entry = null;
@@ -634,6 +635,22 @@ public final class Life {
 		return true;
 	}
 
+	/** A quest has given them back: on with their own day. */
+	private void back(Soul soul) {
+		if (soul.lent) {
+			soul.lent = false;
+			soul.walker.elsewhere();
+			soul.entry = null;
+			soul.until = 0;
+			soul.held = 0;
+			soul.a.talks = true;
+			soul.a.attentive = true;
+			soul.a.mark = 0;
+			soul.a.side = Actor.Side.NEUTRAL;
+			soul.a.hold(soul.holds);
+		}
+	}
+
 	private void soul(VoyageSession s, Soul soul, int now) {
 		Actor a = soul.a;
 
@@ -646,18 +663,7 @@ public final class Life {
 			return;
 		}
 
-		if (soul.lent) {
-			soul.lent = false;
-			soul.walker.elsewhere();
-			soul.entry = null;
-			soul.until = 0;
-			soul.held = 0;
-			a.talks = true;
-			a.attentive = true;
-			a.mark = 0;
-			a.side = Actor.Side.NEUTRAL;
-			a.hold(soul.holds);
-		}
+		this.back(soul);
 
 		if (s.talking() && s.talking(soul.key)) {
 			soul.held = Math.max(soul.held, now + 20);

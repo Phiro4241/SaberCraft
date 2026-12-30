@@ -89,7 +89,7 @@ dax: Falls es heute Nacht ganz schlimm wird: Der Falke ist startklar. <<set m8.d
 dax: Vierzig Leute. Ich habe es noch einmal nachgemessen. | Forty people. I measured it again.
 
 == m8.rorrak
-~: Rorrak trägt eine halbe Theke vorbei. | Rorrak is carrying half a bar counter past you. <<does rorrak work>>
+~: Rorrak trägt eine halbe Theke auf den Armen. | Rorrak is carrying half a bar counter in his arms. <<does rorrak look@down>>
 rorrak: Hrraa. Wruh. | Hrraa. Wruh.
 * Ist das Marls Theke? | Is that Marl's bar?
 * Brauchst du Hilfe? | Need a hand? -> hand

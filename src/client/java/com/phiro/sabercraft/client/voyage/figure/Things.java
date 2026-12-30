@@ -357,6 +357,14 @@ final class Things {
 			t.near().tint(0x7A5A38).tile(PeopleTiles.WOOD).box(-0.22, 0.1, -0.15, 0.22, 0.14, 0.17, Tailor.SIDES).box(-0.22, -0.13, -0.15, 0.22, -0.09, 0.17, Tailor.SIDES);
 			t.far().tint(0xB08A56).tile(PeopleTiles.CRATE).box(-0.21, -0.14, -0.14, 0.21, 0.16, 0.16);
 		}).carry(2);
+		// Half a bar counter, broken off at one end: for somebody who is strong enough.
+		add("counter", Hold.LOAD, t -> {
+			t.mid().tint(0x8A5A34).tile(PeopleTiles.WOOD).box(-0.4, -0.34, -0.02, 0.4, 0.15, 0.13);
+			t.tint(0xB8844E).box(-0.46, 0.15, -0.09, 0.42, 0.2, 0.19);
+			t.near().tint(0x6A4226).box(-0.36, -0.28, 0.13, -0.13, 0.1, 0.145).box(-0.09, -0.28, 0.13, 0.14, 0.1, 0.145).box(0.18, -0.28, 0.13, 0.37, 0.1, 0.145);
+			// (The broken end: splinters.)
+			t.tint(0xD8AC74).box(0.4, -0.1, 0.0, 0.47, -0.05, 0.1).box(0.4, 0.04, 0.02, 0.45, 0.1, 0.12).box(0.4, -0.27, 0.03, 0.49, -0.21, 0.09).box(0.42, 0.155, -0.02, 0.5, 0.19, 0.06);
+		}).carry(2);
 		// The helmet of the one in black, taken off: the same one, its slit nearly out, its face towards whoever is before him.
 		add("helm", Hold.LOAD, t -> {
 			Build b = Looks.shadow();
@@ -376,6 +384,13 @@ final class Things {
 					.bar(0.1, -0.06, 0.0, 0.16, -0.25, 0.0, 0.011);
 			t.near().tint(0xC8512E).tile(PeopleTiles.FELT).box(-0.1, -0.28, -0.05, -0.02, -0.215, 0.03).tint(0xE0B23E).box(0.0, -0.28, -0.1, 0.08, -0.22, -0.02).tint(0x6F9A4A)
 					.box(-0.03, -0.28, 0.02, 0.07, -0.2, 0.1).tint(0xC8512E).box(0.06, -0.28, 0.0, 0.12, -0.23, 0.06);
+		}).carry(1);
+		// A small leather suitcase by its handle, with brass at the corners (the prop {@code oq_suitcase}, in somebody's hand).
+		add("suitcase", Hold.DOWN, t -> {
+			t.mid().tint(0xA07048).tile(PeopleTiles.LEATHER).block(-0.075, -0.37, -0.21, 0.075, -0.075, 0.21, 0.012, 0.012, 0.012, 0.012, Tailor.ALL);
+			t.near().tint(0x5A3C2C).tile(PeopleTiles.LEATHER).bar(0.0, -0.075, -0.07, 0.0, -0.015, -0.045, 0.012).bar(0.0, -0.015, -0.045, 0.0, -0.015, 0.045, 0.013).bar(0.0, -0.015, 0.045, 0.0, -0.075, 0.07, 0.012);
+			t.tint(0x6A4630).box(-0.079, -0.372, -0.13, 0.079, -0.07, -0.105, Tailor.SIDES).box(-0.079, -0.372, 0.105, 0.079, -0.07, 0.13, Tailor.SIDES);
+			t.tint(0xC9A24A).tile(PeopleTiles.METAL).box(-0.083, -0.15, -0.135, 0.083, -0.11, -0.1).box(-0.083, -0.15, 0.1, 0.083, -0.11, 0.135);
 		}).carry(1);
 		add("fish", Hold.DOWN, t -> {
 			// Held by the tail, its head down.

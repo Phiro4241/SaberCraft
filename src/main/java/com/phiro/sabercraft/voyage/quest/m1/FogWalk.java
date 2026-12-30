@@ -19,6 +19,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.Wildlife;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.folk.Sight;
 import com.phiro.sabercraft.voyage.vehicle.Craft;
 
@@ -45,6 +46,23 @@ public final class FogWalk {
 		Ways ways = s.ways(Where.PLANET);
 		double floor = s.on(Where.PLANET) && ways.loaded(x, z) ? ways.floor(x, near, z, 9.0) : Double.NaN;
 		return Where.map(x, Double.isNaN(floor) ? Ground.at(x, z) : floor, z, yaw);
+	}
+
+	/** Where the pack comes from on the way back: behind the wreck, and so far off that the fog still hides them. */
+	private static Where comes(VoyageSession s) {
+		Where near = ground(s, 354.6, 62.0, 250.6, 90.0F);
+		Vec3 out = near.at().subtract(s.pos());
+		double off = Math.max(0.1, out.horizontalDistance());
+
+		for (double far = 0.0; far <= 12.0; far += 2.0) {
+			Where there = ground(s, near.at().x + out.x / off * far, 62.0, near.at().z + out.z / off * far, 90.0F);
+
+			if ((off + far > 19.0 || !Battle.watched(s, there.at())) && Math.abs(there.at().y - near.at().y) < 3.0 && s.ways(Where.PLANET).find(there.at(), near.at(), 4000) != null) {
+				return there;
+			}
+		}
+
+		return near;
 	}
 
 	public static void stages(Quest quest) {
@@ -165,7 +183,7 @@ public final class FogWalk {
 
 					if (Fights.alive(s, "m1.pack") == 0) {
 						s.after(60, () -> {
-							Fights.pack(s, "m1.pack", "fogjaw", most, ground(s, 354.6, 62.0, 250.6, 90.0F));
+							Fights.pack(s, "m1.pack", "fogjaw", most, comes(s));
 							Fights.raise(s, "m1.pack");
 							Fights.raise(s, "m1.far");
 						});

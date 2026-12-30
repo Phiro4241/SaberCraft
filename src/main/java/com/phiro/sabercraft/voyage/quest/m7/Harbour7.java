@@ -211,7 +211,7 @@ public final class Harbour7 {
 		}
 
 		tilde.at(TILDE.step(0.0, 0.0, 0.7));
-		tilde.pose(Actor.Pose.STAND).act("").hold("sack");
+		tilde.pose(Actor.Pose.STAND).act("").hold("suitcase");
 		s.walk(tilde, new Where(Where.PLANET, PLANK.add(-2.6, 0.0, 0.0), -90.0F), 1.0, () -> aboard(s, tilde, null));
 	}
 }

@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Lamps;
+import com.phiro.sabercraft.voyage.Residents;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Ways;
@@ -40,6 +41,11 @@ final class Town {
 			if (!seen || !lies || !Battle.watched(s, actor.pos())) {
 				s.dismiss(actor.key);
 			}
+		}
+
+		if (s.blind() || s.restored()) {
+			// (Whoever is not needed any more is at home, and does not first walk through the middle of what comes now.)
+			Residents.settle(s);
 		}
 	}
 
