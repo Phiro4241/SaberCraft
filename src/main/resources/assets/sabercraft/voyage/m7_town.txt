@@ -112,7 +112,7 @@ dax: Danke. Und Mira ... nein. Das sage ich ihr später selbst. <<set m7.dax>> |
 dax: Leute rausbringen, absetzen, zurückkommen. So schwer kann das nicht sein. | Get them out, set them down, come back. It can't be that hard.
 
 == m7.mira.town
-~: Neben ihr liegen drei zerknüllte Blätter. Auf dem vierten steht nur: „Sehr geehrter Kommodore“. <<does mira look@down>> | Three crumpled sheets lie beside her. The fourth just says: "Dear Commodore".
+~: Mira schreibt an ihrer Rede für die Flotte. Auf dem Blatt steht bisher nur: „Sehr geehrter Kommodore“. <<does mira look@down>> | Mira is writing her speech to the fleet. So far the page just says: "Dear Commodore".
 mira: Ich habe vielleicht vier Minuten mit ihm. Wenn ich dann das Falsche sage, sterben neunhundert Menschen. | I'll have maybe four minutes with him. If I say the wrong thing, nine hundred people die.
 * Du kennst ihn doch. Was ist ihm wichtig? | You know him. What matters to him? -> remind
 * Und wenn er Nein sagt? | And if he says no? -> no

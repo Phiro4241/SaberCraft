@@ -62,7 +62,7 @@ public final class LastHour {
 		}
 
 		if (Morning.tamsin(s)) {
-			s.cast("tamsin", Where.map(335.4, 86.0, 246.6, -60.0F)).pose(Actor.Pose.STAND).act("eat").hold("bread");
+			s.cast("tamsin", Where.map(335.4, 86.0, 246.6, -60.0F)).pose(Actor.Pose.STAND).act("eat").hold("apple");
 		}
 
 		if (!s.has("m7.tilde.aboard")) {

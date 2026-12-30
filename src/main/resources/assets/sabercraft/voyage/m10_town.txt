@@ -98,7 +98,7 @@ kestrel: Einem nach dem anderen. Wir fangen mit einer Bäckerin auf Corellia an.
 @not
 kestrel: Dann fragen wir sie. Das hat bisher noch niemand getan. | Then we'll ask them. Nobody has ever done that before.
 @hale
-[c2.hale.dead] ~: Neben der Liste steht Hales Aktentasche. Sie hat sie noch nicht geöffnet. | Next to the list is Hale's briefcase. She hasn't opened it yet. <<does kestrel look@down>>
+[c2.hale.dead] ~: Kestrel hat auch Hales Aktentasche behalten. Sie hat sie noch nicht geöffnet. | Kestrel has kept Hale's briefcase too. She hasn't opened it yet. <<does kestrel look@down>>
 [c2.hale.dead] kestrel: Ich war so wütend auf ihn. Und jetzt würde ich ihm gern noch etwas sagen. | I was so angry with him. And now there's something I wish I could tell him.
 [!c2.hale.dead] kestrel: Hale hat mir heute Morgen Kaffee gebracht. Ich habe ihn getrunken. Mehr sage ich dazu nicht. | Hale brought me coffee this morning. I drank it. That's all I'm going to say about it.
 kestrel: Komm heute Abend zum Essen aufs Schiff. Ich habe etwas aufgenommen, das ihr hören müsst. | Come to the ship for supper tonight. I've recorded something you all need to hear.

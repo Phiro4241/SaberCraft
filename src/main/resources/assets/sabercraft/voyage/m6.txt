@@ -192,7 +192,7 @@ $m6.m31.4 = Ich warte vor der Tür. Das hier ist deine Geschichte, nicht meine. 
 $m6.m31.5 = Du warst zwei Stunden da drin. Ich hab mir Sorgen gemacht. | You were in there for two hours. I was worried.
 
 == m6.sefa
-~: Sefa steht im Schlafrock am Gitter zum Alten Kai, den Schlüsselbund in der Hand. | Sefa is standing at the gate to the Old Quay in her dressing gown, holding her keys.
+~: Sefa steht mit einer Laterne am Gitter zum Alten Kai. | Sefa is standing at the gate to the Old Quay with a lantern.
 sefa: Da drüben brennt Licht. Im Kaihaus, dem alten Kinderheim. | There's a light on over there. In the Quay House, the old children's home. <<mood sefa low>>
 * Wer wohnt da? | Who lives there?
 * Und deshalb stehst du im Schlafrock hier? | And that's why you're out here in your dressing gown? -> gown

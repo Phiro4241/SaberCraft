@@ -118,7 +118,7 @@ ansa: Einen einzigen Tag, an dem niemand verletzt wird. | One single day when no
 
 == r.ansa.after10
 [done:m10] <<about ansa 6 at:town.medic>>
-~: An der Tür hängt ein Zettel: „Ich schlafe. Bitte nur in Notfällen wecken!“ | There is a note on the door: "I'm asleep. Please wake me only in emergencies!" <<does ansa rubeyes>>
+~: Ansa reibt sich den Schlaf aus den Augen. | Ansa is rubbing the sleep from her eyes. <<does ansa rubeyes>>
 ansa: Ich habe neun Stunden am Stück geschlafen! Das habe ich seit vierzehn Jahren nicht mehr geschafft. | I slept for nine hours without waking up! I haven't managed that for fourteen years.
 * Und wie fühlt sich das an? | And how does that feel?
 * Steht dir gut. | It suits you. -> suits

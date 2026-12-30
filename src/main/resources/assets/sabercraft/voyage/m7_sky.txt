@@ -103,7 +103,7 @@ vane: Ein Rettungsboot. Und das soll ich Ihnen glauben? | A rescue boat. And you
 vane: Der Befehl steht. Sie haben das Relais zerstört, dafür bekommen Sie zwei Minuten. Reden Sie. | The order stands. You destroyed the relay, and that buys you two minutes. Talk.
 @line
 mira^: Kommodore. Hier spricht Lieutenant Sen. | Commodore. This is Lieutenant Sen.
-~: Er richtet sich auf und zieht seine Jacke glatt. | He draws himself up and straightens his jacket. <<does mira straighten>>
+~: Er richtet sich auf und zieht seine Jacke glatt. | He draws himself up and straightens his jacket. <<does vane straighten>>
 vane: Sen! Wir hielten Sie für tot. Ich habe Ihrer Mutter schon geschrieben. | Sen! We thought you were dead. I've already written to your mother. <<mood vane low>>
 mira^: Dann schreiben Sie ihr bitte noch einmal, Sir. | Then please write to her again, sir.
 vane: Ja. | Yes.

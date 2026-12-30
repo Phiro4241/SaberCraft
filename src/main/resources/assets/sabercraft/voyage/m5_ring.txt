@@ -200,7 +200,7 @@ $m5.cage.4 = Ich bin hier oben! Weiter, nicht nach unten sehen! | I'm up here! K
 
 # --- Above.
 == m5.above.tamsin
-~: Eine Hand packt dich und zieht dich nach oben. Tamsin sitzt schwer atmend neben dir. | A hand grabs you and pulls you up. Tamsin is sitting beside you, breathing hard. <<does tamsin pant>>
+~: Eine Hand packt dich und zieht dich nach oben. Tamsin kniet schwer atmend neben dir. | A hand grabs you and pulls you up. Tamsin is kneeling beside you, breathing hard. <<does tamsin pant>>
 tamsin: Dreimal ziehen, hab ich gesagt! | Tug three times, I said!
 * Ich hatte die Hände voll. | I had my hands full.
 * Hab ich das nicht? | Didn't I? -> often

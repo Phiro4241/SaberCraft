@@ -121,7 +121,7 @@ rorrak: Rruh. | Rruh.
 m31: Er sagt, du bist sein Freund. Das sagt er sonst nur zu Dax. | He says you are his friend. Usually he only says that to Dax.
 
 == m10.tamsin
-~: Tamsin hat sich zwei Seile umgehängt. | Tamsin has slung two ropes over her shoulder. <<does tamsin look@down>>
+~: Tamsin prüft ein langes Seil. | Tamsin is checking a long rope. <<does tamsin look@down>>
 tamsin: Ich warte oben am Schacht. Wenn der Aufzug ausfällt, zieh dreimal am Seil. Dann hole ich dich hoch. | I'll be waiting at the top of the shaft. If the lift fails, tug the rope three times. Then I'll pull you up.
 * Und wenn ich nicht ziehen kann? | And if I can't tug it?
 * Dreimal. Verstanden. | Three times. Got it. -> three

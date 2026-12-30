@@ -157,7 +157,7 @@ wenna: Nein. Aber es erklärt vielleicht, warum sie nicht aufhört. | No. But pe
 wenna: Heute Nacht wird jede Hand gebraucht. Auch die von einer blinden alten Frau. | Every pair of hands will be needed tonight. Even a blind old woman's.
 
 == m7.tamsin.after
-~: Tamsin sitzt auf der Mauer und isst einen Apfel. Dir wirft sie auch einen zu. | Tamsin is sitting on the wall eating an apple. She throws you one as well. <<does tamsin eat:apple*2.2, toss:apple@you>>
+~: Tamsin isst einen Apfel. Dir wirft sie auch einen zu. | Tamsin is eating an apple. She throws you one as well. <<does tamsin eat:apple*2.2, toss:apple@you>>
 tamsin: Nach der Durchsage wollten vier Leute wegrennen. Dann hat Bexa ihren Suppenstand aufgemacht. | After that announcement four people wanted to make a run for it. Then Bexa opened her soup stall.
 * Und die vier? | And the four?
 * (Den Apfel essen.) | (Eat the apple.)

@@ -196,14 +196,14 @@ rorrak: Wrruh! | Wrruh!
 
 == r.rorrak.after10
 [done:m10] <<about rorrak 6 at:@313>>
-~: Er hat Elins kleinen Stuhl an den Rand des Beckens gestellt und sitzt daneben auf dem Boden. Von hier sieht man am besten, wie das Wasser steigt. | He has put Elin's little chair at the edge of the basin and is sitting beside it on the ground. This is the best place to watch the water rise. <<does rorrak look@down>>
+~: Rorrak sitzt auf dem Boden und schaut zum Hafenbecken. Er kann sich an dem Wasser nicht sattsehen. | Rorrak is sitting on the ground, looking at the harbour. He can't get enough of all that water. <<does rorrak look@down>>
 rorrak: Hrrraaa ... {player}. | Hrrraaa ... {player}.
 * Du kannst meinen Namen sagen. | You can say my name.
 * (Dich danebensetzen.) | (Sit down beside him.) -> water
 ~: Er sieht überrascht aus und versucht es gleich noch einmal, leiser. Diesmal klingt es fast richtig. Er brummt zufrieden. | He looks surprised and tries it again at once, more quietly. This time it sounds almost right. He rumbles contentedly. <<does rorrak hum>>
 -> END
 @water
-~: Er legt dir die Hand auf den Kopf. Eine kleine Welle reicht bis zum Stuhlbein und läuft wieder zurück. Ihr sitzt da, bis jemand zum Essen ruft. | He puts his hand on your head. A small wave reaches the leg of the chair and runs back again. The two of you sit there until somebody calls you to dinner. <<does rorrak pat>>
+~: Er legt dir die Hand auf den Kopf. Ihr sitzt da, bis jemand zum Essen ruft. | He puts his hand on your head. The two of you sit there until somebody calls you to dinner. <<does rorrak pat>>
 
 == ~r.rorrak
 Hrrrm. | Hrrrm.
@@ -228,7 +228,7 @@ mira: Damit mir keiner nachschenkt. <<set res.mira.glass>> | So that nobody pour
 
 == r.mira.names
 [done:m1, !done:m7] <<about mira 3 at:falcon:hold.table>>
-~: Vor ihr liegt ein Stapel angefangener Briefe. Keiner davon ist fertig. | There is a stack of letters in front of her. She has started every one of them and finished none. <<does mira look@down>>
+~: Mira hat heute schon vier Briefe angefangen. Keiner davon ist fertig. | Mira has started four letters today. She hasn't finished any of them. <<does mira look@down>>
 * An wen? | Who are they to?
 * Ich störe. | I'm interrupting. -> stay
 mira: An die Familien meiner Leute, die gefallen sind. Einer geht an einen Hund. Sein Besitzer hatte sonst niemanden, und die Nachbarin will ihn dem Hund vorlesen. | To the families of the people I lost. One of them is to a dog. His owner had nobody else, and the neighbour wants to read it to him.
@@ -237,7 +237,7 @@ mira: Etwas, das stimmt. Dass er jeden Morgen gesungen hat und dass es furchtbar
 -> END
 @stay
 mira: Nein, bleib ruhig. Das sind Briefe an die Familien meiner Gefallenen. Es geht leichter, wenn jemand da ist. <<set res.mira.letters>> | No, please stay. They're letters to the families of the people I lost. It's easier with somebody here.
-~: Sie schreibt einen ganzen Satz, während du dasitzt. Es ist der erste heute. | She writes a whole sentence while you sit there. It is the first one today. <<does mira write>>
+~: Sie schreibt einen Brief zu Ende, während du dasitzt. Es ist der erste heute. | She finishes a letter while you sit there. It's the first one today. <<does mira write>>
 
 == r.mira.after3
 [done:m3, !done:m4] <<about mira 6>>
@@ -256,7 +256,7 @@ mira: Elin wollte heute wissen, wie viele Leute ich unter mir habe. | Elin wante
 * Was hast du gesagt? | What did you say?
 * Und? Wie viele? | Well? How many?
 mira: Neunundzwanzig, habe ich gesagt. Dann hat sie gefragt, wie viele es am Anfang waren. Es waren mehr. | Twenty-nine, I said. Then she asked how many there were at the start. There were more.
-~: Vor ihr steht ein Glas, mit der Öffnung nach oben. Elin hat Buntstifte hineingestellt. | In front of her is a glass, the right way up. Elin has put crayons in it. <<does mira look@down>>
+~: Sie dreht ein leeres Glas in den Händen. | She turns an empty glass in her hands. <<does mira twist:glass>>
 mira: Sie hat gesagt: „Dann musst du besser aufpassen.“ Das hat mir noch kein Vorgesetzter so deutlich gesagt. | She said: "Then you need to take better care of them." No superior officer has ever put it to me that plainly.
 
 == r.mira.after6
@@ -300,7 +300,7 @@ mira: Genau das! Ich habe eine Stunde lang ein Huhn gehalten. | Exactly that! I 
 
 == r.mira.after10
 [done:m10] <<about mira 6 at:town.cantina,falcon:hold.table>>
-~: Das Glas steht richtig herum. Es ist sogar etwas drin. | The glass is the right way up. There is even something in it.
+~: Mira hat ein volles Glas in der Hand. | Mira has a full glass in her hand. <<does mira cradle:glass>>
 [c2.mira.left] mira: Sefa hat mir eine Stelle angeboten, mit eigenem Schreibtisch und Blick auf den Hafen. Ich soll alle Schiffe eintragen, die ankommen. | Sefa has offered me a job, with my own desk and a view of the harbour. I'm to write down every ship that arrives.
 [!c2.mira.left] mira: Die Flotte will einen Bericht. Ich bin auf Seite vierzig und immer noch bei der Notlandung. | The fleet wants a report. I'm on page forty and still haven't got past the crash landing.
 ~: Vor ihr stehen zwei Tassen. Eine schiebt sie dir hin, die andere hebt sie. | There are two cups in front of her. She pushes one over to you and raises the other. <<does mira raise:cup>>
@@ -361,7 +361,7 @@ kestrel: Trotzdem: Drei Leute sind verschwunden, weil er es unterschrieben hat. 
 
 == r.kestrel.after4
 [done:m4, !done:m6] <<about kestrel 6 at:falcon:station>>
-~: Unter dem Technikplatz hat sich Elin aus einer Decke ein Lager gebaut. Mittendrin liegt ein Schraubenzieher. | Elin has made herself a den out of a blanket under the engineering station. There is a screwdriver in the middle of it.
+~: Kestrel sucht ihren Schraubenzieher. Elin hat ihn sich zum Spielen ausgeliehen. | Kestrel is looking for her screwdriver. Elin has borrowed it to play with. <<does kestrel search>>
 kestrel: Sie hat mich gefragt, warum mein Vogel kein Nest hat. | She asked me why my bird hasn't got a nest.
 * Was hast du ihr gesagt? | What did you tell her?
 * Sie stellt gute Fragen. | She asks good questions. -> danger
@@ -386,10 +386,10 @@ kestrel: Verdammt. | Damn.
 
 == r.kestrel.after8
 [done:m8, !done:m10] <<about kestrel 6 at:falcon:station>>
-[c2.taken.elin] ~: Neben ihrem Platz steht Elins kleiner Stuhl. Sie hat ihr Funkgerät daraufgestellt, damit er nicht leer ist. | Elin's little chair is standing beside her station. She has put her radio on it so that it isn't empty.
+[c2.taken.elin] ~: Kestrel sieht immer wieder zu dem Platz hinüber, an dem Elin sonst malt. | Kestrel keeps looking over at the place where Elin usually draws. <<does kestrel look@aside>>
 [c2.taken.elin] kestrel: Ich hätte die Tür verriegeln müssen. Türen sind mein Beruf. Und ausgerechnet diese habe ich vergessen. | I should have bolted the door. Doors are my job. And that's the one I forgot.
-[c2.taken.wenna] ~: Elin schläft unter ihrem Tisch, mit dem Kopf auf ihrem Fuß. Kestrel sitzt seit vier Stunden so. | Elin is asleep under her desk with her head on Kestrel's foot. Kestrel has been sitting like that for four hours. <<does kestrel still>>
-[c2.taken.wenna] kestrel: Leise. Mein Fuß ist seit Stunden eingeschlafen, aber sie braucht ihn als Kissen. | Quietly. My foot went to sleep hours ago, but she's using it as a pillow.
+[c2.taken.wenna] ~: Kestrel hat dunkle Ringe unter den Augen. Sie hat die ganze Nacht auf Elin aufgepasst. | Kestrel has dark rings under her eyes. She has watched over Elin all night. <<does kestrel rubeyes>>
+[c2.taken.wenna] kestrel: Elin schläft nur noch, wenn jemand neben ihr sitzt. Also habe ich mich neben sie gesetzt. | Elin only sleeps if somebody's sitting beside her now. So I sat down beside her.
 ~: Während sie redet, lässt sie die Schiffstür nicht aus den Augen. | She doesn't take her eyes off the ship's door while she talks. <<does kestrel look@away>>
 * Wir holen sie zurück. | We'll get them back.
 * Hast du etwas gefunden? | Have you found something? -> found

@@ -49,9 +49,9 @@ hale: Siebenundzwanzig, alles Kinder ohne Herkunft. Ich hätte nachfragen müsse
 
 == r.hale.after8
 [done:m8, c2.hale.saved, !done:m10] <<about hale 6 at:falcon:hold.table>>
-[c2.taken.elin] ~: Vor Hale liegen Elins Kieselsteine in einer Reihe. Seit ihrer Entführung rührt er sich kaum. | Elin's pebbles are lying in a row in front of Hale. He has hardly moved since she was taken. <<does hale look@down>>
+[c2.taken.elin] ~: Hale hält einen von Elins Kieselsteinen fest. Seit ihrer Entführung rührt er sich kaum. | Hale is holding on to one of Elin's pebbles. He has hardly moved since she was taken. <<does hale look@down>>
 [c2.taken.elin] hale: Der Sucher hat sie an der Hand genommen und ist gegangen. Nicht grob, ganz ruhig. Ich habe es gesehen und konnte nichts tun. | The Seeker took her by the hand and walked away. Not roughly, quite calmly. I saw it and couldn't do a thing.
-[c2.taken.wenna] ~: Elin ist auf Hales Schoß eingeschlafen. | Elin has fallen asleep on Hale's lap. <<does hale still>>
+[c2.taken.wenna] ~: Hale hat seit dem Angriff kaum geschlafen. | Hale has hardly slept since the attack. <<does hale rubeyes>>
 [c2.taken.wenna] hale: Wenna ist mit dem Sucher gegangen, damit er Elin hierlässt. Ich konnte mich nicht einmal bei ihr bedanken. | Wenna went with the Seeker so that he'd leave Elin here. I never even got to thank her.
 ~: Er sieht zu dir auf. | He looks up at you. <<does hale look@you>>
 * Wir holen sie da raus. | We'll get her out of there.
@@ -73,7 +73,7 @@ hale: Nein. Aber ich habe es Elin versprochen, und diesmal halte ich mein Verspr
 @pebble
 ~: Elin steht hinter ihm und schüttelt den Kopf. | Elin is standing behind him, shaking her head. <<does elin shakehead>>
 elin: Lass sie kaputt, Papa. Ich springe da so gern drüber. | Leave it broken, Daddy. I like jumping over it.
-~: Er nickt sehr ernst und steckt den Leim wieder ein. | He nods very gravely and puts the glue away again. <<does elin nod*1.4, pocket>>
+~: Er nickt sehr ernst und steckt den Leim wieder ein. | He nods very gravely and puts the glue away again. <<does hale nod*1.4, pocket>>
 
 == ~r.hale
 [!done:m4] Ich warte hier, bis ihr mich braucht. | I'll wait here until you need me.
