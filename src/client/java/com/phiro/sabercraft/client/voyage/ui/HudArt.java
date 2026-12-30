@@ -306,7 +306,8 @@ public final class HudArt {
 	}
 
 	/** The way: a small lamp where it is, or at the edge with a pointer to the side one has to turn to. */
-	public static void marker(Ink ink, float x, float y, boolean seen, String far, float strong, float time) {
+	public static void marker(Ink ink, float x, float y, boolean seen, String far, float strong, float time, boolean speeder) {
+		int light = speeder ? 0x6FD6F2 : Sheet.LAMP;
 		float beat = 0.5F + 0.5F * (float) Math.sin(time * 2.4F);
 		boolean behind = false;
 
@@ -316,15 +317,22 @@ public final class HudArt {
 		}
 
 		ink.push().pale(behind ? strong * 0.3F : strong);
-		ink.glow(x, y, 9.0F + 2.0F * beat, Ink.tone(Sheet.LAMP, 0.38F));
+		ink.glow(x, y, 9.0F + 2.0F * beat, Ink.tone(light, 0.38F));
 		ink.diamond(x, y, 5.0F, Ink.tone(0x04141A, 0.7F));
-		ink.path(new float[] {x, y - 5.0F, x + 5.0F, y, x, y + 5.0F, x - 5.0F, y}, true, 1.0F, Ink.tone(Sheet.LAMP, 1.0F));
-		ink.diamond(x, y, 2.0F, Ink.tone(Sheet.LAMP, 1.0F));
+		ink.path(new float[] {x, y - 5.0F, x + 5.0F, y, x, y + 5.0F, x - 5.0F, y}, true, 1.0F, Ink.tone(light, 1.0F));
+
+		if (speeder) {
+			// (A nose, a seat, two fins: small and seen from above.)
+			ink.path(new float[] {x, y - 2.8F, x, y + 1.6F}, false, 1.6F, Ink.tone(light, 1.0F));
+			ink.path(new float[] {x - 1.8F, y + 2.0F, x, y + 0.6F, x + 1.8F, y + 2.0F}, false, 1.0F, Ink.tone(light, 1.0F));
+		} else {
+			ink.diamond(x, y, 2.0F, Ink.tone(light, 1.0F));
+		}
 
 		if (!seen) {
 			float side = x < ink.width / 2.0F ? -1.0F : 1.0F;
 			float tip = x + side * (10.0F + beat);
-			ink.path(new float[] {tip - side * 3.0F, y - 3.5F, tip, y, tip - side * 3.0F, y + 3.5F}, false, 1.2F, Ink.tone(Sheet.LAMP, 0.9F));
+			ink.path(new float[] {tip - side * 3.0F, y - 3.5F, tip, y, tip - side * 3.0F, y + 3.5F}, false, 1.2F, Ink.tone(light, 0.9F));
 		}
 
 		if (!behind) {

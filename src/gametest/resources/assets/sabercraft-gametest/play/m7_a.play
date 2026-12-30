@@ -3,7 +3,7 @@ enter m7.wake ch1.opt.prisoner,c2.hale.saved,c2.codes
 lang de
 wait 90; shot m7a_wake
 tp falcon:hold 0 0 0; wait 20; shot m7a_table
-tp falcon:couch.0 1.6 0 0.4; wait 5; use m7.see.dax; wait 20; shot m7a_boot
+tp falcon:hold.west 0 0 0; wait 5; use m7.see.dax; wait 20; shot m7a_boot
 tp falcon:hold 0 0 0; wait 5; talk mira; talking 20; shot m7a_mira; through 1 1
 until at:m7.order 20
 wait 10; skip

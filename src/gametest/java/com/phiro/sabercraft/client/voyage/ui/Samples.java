@@ -358,8 +358,8 @@ final class Samples {
 				}
 				default -> {
 					HudArt.prompt(this.ink, "Rechte Maustaste", "Lampe entzünden", true, 0.63F);
-					HudArt.marker(this.ink, this.ink.width * 0.3F, this.ink.height * 0.4F, true, "84 m", 0.85F, this.time);
-					HudArt.marker(this.ink, this.ink.width - 16.0F, this.ink.height * 0.5F, false, "212 m", 0.7F, this.time);
+					HudArt.marker(this.ink, this.ink.width * 0.3F, this.ink.height * 0.4F, true, "84 m", 0.85F, this.time, false);
+					HudArt.marker(this.ink, this.ink.width - 16.0F, this.ink.height * 0.5F, false, "212 m", 0.7F, this.time, true);
 					HudArt.low(this.ink, "Halte [H], um die Handlampe zu heben. Im Nebel hält sie manches fern.", in, 0.0F);
 					HudArt.toast(this.ink, "done", "Aufgabe erledigt", "Vierzig Fässer, ein Loch und die Frage, wer es gebohrt hat", 0.0F, 0.0F, in, this.time);
 				}

@@ -43,6 +43,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --backs                                shows faces seen from behind in magenta (what is inside out or one-sided)
  * --sample area class#method             first builds a static method(Canvas) into an area (to try something out)
  * --actor "look,act,held,pose,age,speed[,yaw] [key=value..]" out.png   an actor (a strip: age 0-2/8), see {@link ActorSheet}
+ * --drive picture [file]      where a speeder can go (grey) and wait (green), red: heights over it that it cannot reach; file: written anew
  * --stand "look,act,held,pose,age,x,y,z,yaw[,pitch,head,headpitch,progress,state]"   an actor in the views after it ("-": none any more)
  * --actors [columns] file out.png        many of them, a line each (a picture is an eighth as wide, half as high as --size)
  * --who key look,act,held,...            somebody who stands there like --stand, and whom a film may follow (key -: the player)
@@ -288,6 +289,7 @@ public final class PlanetPreview {
 					i += 3;
 				}
 				case "--hollow" -> code = TreadCheck.hollow(args[++i]);
+				case "--drive" -> code |= drive(args[++i], i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "");
 				case "--treads" -> {
 					code = TreadCheck.run(args[i + 1], java.util.Arrays.copyOfRange(args, i + 2, args.length));
 					i = args.length;
@@ -496,6 +498,49 @@ public final class PlanetPreview {
 		}
 
 		save(shaded, w, h, out);
+	}
+
+	private static int drive(String picture, String file) throws java.io.IOException {
+		com.phiro.sabercraft.voyage.vehicle.Drive drive = com.phiro.sabercraft.voyage.vehicle.Drive.reckon();
+		int size = com.phiro.sabercraft.planet.Osmara.SIZE;
+		short[] roofs = OsmaraMap.get().roofs();
+		BufferedImage image = new BufferedImage(size * 2, size * 2, BufferedImage.TYPE_INT_RGB);
+
+		for (int z = 0; z < size; z++) {
+			for (int x = 0; x < size; x++) {
+				int y = Math.max(OsmaraMap.get().surface(x, z), roofs[z * size + x]);
+				int next = Math.max(OsmaraMap.get().surface(Math.min(size - 1, x + 1), z), roofs[z * size + Math.min(size - 1, x + 1)]);
+				int grey = Math.clamp(40 + y + (y - next) * 12, 0, 255);
+				int kind = drive.kind(x, z);
+				int colour = kind == 2 ? grey / 2 << 16 | Math.min(255, grey + 40) << 8 | grey / 2 : kind == 1 ? Math.min(255, grey + 50) << 16 | Math.min(255, grey + 50) << 8 | grey / 2 : grey / 2 << 16 | grey / 2 << 8 | grey * 2 / 3;
+
+				for (int i = 0; i < 4; i++) {
+					image.setRGB(x * 2 + i % 2, z * 2 + i / 2, colour);
+				}
+			}
+		}
+
+		for (OsmaraMap.Mark mark : OsmaraMap.get().marks()) {
+			if (mark.name().startsWith("travel.")) {
+				var at = drive.places(mark.at(), 3.0, 60.0, 1);
+				System.out.printf(java.util.Locale.ROOT, "%-28s %6.1f %5.1f %6.1f %s waits at %s%n", mark.name(), mark.x(), mark.y(), mark.z(), drive.on(mark.at()) ? "on the road" : "off it     ", at);
+			}
+		}
+
+		ImageIO.write(image, "png", new java.io.File(picture));
+		ImageIO.write(image.getSubimage(440, 380, 320, 420), "png", new java.io.File(picture.replace(".png", "_town.png")));
+
+		if (!file.isEmpty()) {
+			try (var out = java.nio.file.Files.newOutputStream(java.nio.file.Path.of(file))) {
+				drive.write(out);
+			}
+
+			return 0;
+		}
+
+		int off = drive.differs(com.phiro.sabercraft.voyage.vehicle.Drive.get());
+		System.out.println("cells that differ from the file: " + off);
+		return off > 0 ? 1 : 0;
 	}
 
 	private static int average(BlockState state, float hash) {

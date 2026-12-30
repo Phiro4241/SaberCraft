@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.client.voyage.craft;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -376,77 +378,245 @@ public final class Stormcraft {
 		}
 	}
 
-	/** What holds the cloth up that lies over her: x, y, z (her middle is zero). */
-	private static final float[][] TENT = {{0.0F, 1.80F, 1.1F}, {0.0F, 1.80F, -0.9F}, {0.0F, 3.42F, -4.0F}, {0.0F, 1.14F, 5.5F}, {3.35F, 1.95F, 1.3F}, {3.35F, 1.95F, -1.2F}, {3.35F, 1.45F, -2.9F}, {3.35F, 0.75F, 3.6F}, {5.2F, 1.15F, -0.6F}, {7.0F, 0.34F, -2.2F},
-			{0.7F, 0.95F, 3.0F}, {1.8F, 0.55F, -4.4F}, {0.0F, 3.10F, -3.1F}, {1.9F, 0.95F, 0.3F}, {1.9F, 0.95F, -1.6F}, {6.0F, 0.80F, -1.4F}};
+	/** Where her cloth hangs over: half its outline as seen from above, from the bow to the stern (x, z). */
+	private static final float[][] RIM = {{0.0F, 6.0F}, {0.75F, 5.75F}, {3.7F, 3.95F}, {7.35F, -0.75F}, {7.35F, -2.5F}, {3.6F, -3.35F}, {2.45F, -5.1F}, {0.0F, -5.25F}};
+	private static final int ROUND = 72;
+	private static final int IN = 9;
+	private static final int DOWN = 5;
+	/** The map of how high the cloth lies: from x -10 and z -16, a value every quarter of a block. */
+	private static final float CELL = 0.25F;
+	private static final int WIDE = 81;
+	private static final int LONG = 101;
+	private static final float SLOPE = 0.42F;
+	private static float @Nullable [] tent;
+	/** x and z of the outline, all the way round. */
+	private static final float[][] EDGE = edge();
 
-	private static float tent(float x, float z) {
-		float high = -PETREL_HIGH + 0.03F;
+	private static float[][] edge() {
+		List<float[]> all = new ArrayList<>(List.of(RIM));
 
-		for (float[] t : TENT) {
-			float dx = Math.abs(x) - t[0];
-			float dz = z - t[2];
-			float far = (float) Math.sqrt(dx * dx + dz * dz);
-			far = Math.max(0.0F, far - (t[1] > 3.0F ? 0.35F : 0.95F));
-			high = Math.max(high, t[1] + 0.12F - far * 0.50F - far * far * 0.16F);
+		for (int i = RIM.length - 2; i > 0; i--) {
+			all.add(new float[] {-RIM[i][0], RIM[i][1]});
 		}
 
+		float[] far = new float[all.size() + 1];
+
+		for (int i = 0; i < all.size(); i++) {
+			float[] p = all.get(i);
+			float[] q = all.get((i + 1) % all.size());
+			far[i + 1] = far[i] + (float) Math.hypot(q[0] - p[0], q[1] - p[1]);
+		}
+
+		float[][] edge = new float[ROUND][];
+
+		for (int i = 0, k = 0; i < ROUND; i++) {
+			float at = far[all.size()] * i / ROUND;
+
+			while (far[k + 1] < at) {
+				k++;
+			}
+
+			float t = (at - far[k]) / (far[k + 1] - far[k]);
+			float[] p = all.get(k);
+			float[] q = all.get((k + 1) % all.size());
+			edge[i] = new float[] {p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t};
+		}
+
+		return edge;
+	}
+
+	/** How high a cloth lies that is stretched over everything she has (her middle is zero). */
+	private static float[] tent() {
+		if (tent != null) {
+			return tent;
+		}
+
+		float[] high = new float[WIDE * LONG];
+		Arrays.fill(high, -PETREL_HIGH);
+		petrel(new MeshBuilder((layer, p, nx, ny, nz, colours, mode, fixed, anim, samples) -> {
+			if (layer != Layer.SOLID) {
+				return;
+			}
+
+			for (int i = 0; i <= 12; i++) {
+				for (int k = 0; k <= 12; k++) {
+					float u = i / 12.0F;
+					float v = k / 12.0F;
+					float[] at = new float[3];
+
+					for (int n = 0; n < 3; n++) {
+						at[n] = (p[n] * (1.0F - u) + p[5 + n] * u) * (1.0F - v) + (p[15 + n] * (1.0F - u) + p[10 + n] * u) * v;
+					}
+
+					int x = Math.round((at[0] + 10.0F) / CELL);
+					int z = Math.round((at[2] + 16.0F) / CELL);
+
+					// (A little wider than it is: the cloth is stiff.)
+					for (int c = 0; c < 25; c++) {
+						int bx = x + c % 5 - 2;
+						int bz = z + c / 5 - 2;
+
+						if (bx >= 0 && bx < WIDE && bz >= 0 && bz < LONG) {
+							high[bz * WIDE + bx] = Math.max(high[bz * WIDE + bx], at[1]);
+						}
+					}
+				}
+			}
+		}), 0, 1.0F, 0.0F, 1, 0.0F, 0.0F, true);
+
+		// From every height a slope down to all sides: once from this corner, once from the other.
+		for (int way = 1; way >= -1; way -= 2) {
+			for (int n = 0; n < high.length; n++) {
+				int c = way > 0 ? n : high.length - 1 - n;
+				int x = c % WIDE;
+				int z = c / WIDE;
+
+				for (int[] by : new int[][] {{-1, 0}, {0, -1}, {-1, -1}, {1, -1}, {-2, -1}, {2, -1}, {-1, -2}, {1, -2}}) {
+					int bx = x + by[0] * way;
+					int bz = z + by[1] * way;
+
+					if (bx >= 0 && bx < WIDE && bz >= 0 && bz < LONG) {
+						high[c] = Math.max(high[c], high[bz * WIDE + bx] - SLOPE * CELL * (float) Math.hypot(by[0], by[1]));
+					}
+				}
+			}
+		}
+
+		tent = high;
 		return high;
 	}
 
-	/** An old sail over her. pulled 0..1: it is drawn off over her stern. */
+	private static float tent(float x, float z) {
+		float[] high = tent();
+		float fx = Mth.clamp((x + 10.0F) / CELL, 0.0F, WIDE - 1.001F);
+		float fz = Mth.clamp((z + 16.0F) / CELL, 0.0F, LONG - 1.001F);
+		int ix = (int) fx;
+		int iz = (int) fz;
+		float u = fx - ix;
+		float v = fz - iz;
+		int at = iz * WIDE + ix;
+		return Math.max(-PETREL_HIGH, (high[at] * (1.0F - u) + high[at + 1] * u) * (1.0F - v) + (high[at + WIDE] * (1.0F - u) + high[at + WIDE + 1] * u) * v);
+	}
+
+	/**
+	 * An old sail over her, cut so that it hangs down to the hip all round; on the side where somebody works under her
+	 * it is thrown back over the wing. pulled 0..1: it is drawn off over her stern.
+	 */
 	public static void drape(MeshBuilder b, float pulled, float seconds) {
 		if (pulled >= 1.0F) {
 			return;
 		}
 
-		int nx = 26;
-		int nz = 22;
-		Vector3f[][] at = new Vector3f[nx + 1][nz + 1];
+		Vector3f[][] at = new Vector3f[ROUND][IN + DOWN + 1];
 		float way = pulled * pulled * 15.0F;
+		float ground = -PETREL_HIGH + 0.03F;
 
-		for (int i = 0; i <= nx; i++) {
-			for (int k = 0; k <= nz; k++) {
-				float x = (-9.1F + 18.2F * i / nx) * (1.0F - 0.45F * pulled);
-				float z = Math.max(-9.5F - (k % 3) * 0.35F, -7.6F + 15.4F * k / nz - way);
-				float fold = 0.07F * (float) (Math.sin(x * 2.9F + k * 0.7F) + Math.sin(z * 2.3F - i * 0.9F)) * (1.0F + 3.0F * pulled);
-				float high = tent(x, z);
-				float ground = -PETREL_HIGH + 0.03F;
-				high = Math.max(ground, high + 0.12F + Math.abs(fold));
+		for (int i = 0; i < ROUND; i++) {
+			float ex = EDGE[i][0];
+			float ez = EDGE[i][1];
+			float spine = Mth.clamp(ez * 0.8F, -4.05F, 4.4F);
+			float out = (float) Math.hypot(ex, ez - spine);
+			float nx = ex / out;
+			float nz = (ez - spine) / out;
+			// (To the right of her bow, left as one looks at it: there it is thrown back.)
+			float open = Mth.clamp(1.6F - 0.42F * (float) Math.hypot(ex + 3.4F, ez - 3.6F), 0.0F, 1.0F);
+			float rim = tent(ex, ez) + 0.12F;
+			float hem = Mth.lerp(open, -PETREL_HIGH + 1.12F + 0.10F * (float) Math.sin(i * 0.9) + 0.06F * (float) Math.sin(i * 2.3), rim - 0.22F);
 
-				if (z < -7.5F) {
-					high += Math.abs((float) Math.sin(i * 1.7F + k * 2.1F)) * 0.9F * pulled;
+			for (int k = 0; k <= IN + DOWN; k++) {
+				float x;
+				float y;
+				float z;
+
+				if (k <= IN) {
+					float t = k / (float) IN;
+					x = ex * t;
+					z = spine + (ez - spine) * t;
+					y = 0.12F + 0.03F * (float) (Math.sin(x * 2.9F + z) + Math.sin(z * 2.3F - x)) * t;
+				} else {
+					// What hangs down, in folds.
+					float t = (k - IN) / (float) DOWN;
+					float fold = (0.05F + 0.16F * t) * (float) (Math.sin(i * 1.5707963) * 0.7 + Math.sin(i * 0.73) * 0.4) * (1.0F - 0.6F * open);
+					float bulge = 0.10F + 0.14F * (float) Math.sqrt(t) + fold;
+					x = ex + nx * bulge;
+					z = ez + nz * bulge;
+					y = (hem - rim) * t;
 				}
 
-				at[i][k] = new Vector3f(x + fold * 0.6F, high + (high > ground + 0.2F ? 0.10F * pulled * (float) Math.sin(seconds * 9.0F + k) : 0.0F), z);
+				float over = k <= IN ? tent(x, z) : rim;
+
+				if (pulled > 0.0F) {
+					float gone = Mth.clamp(pulled * 2.4F, 0.0F, 1.0F);
+					x *= 1.0F - 0.45F * pulled;
+					z = Math.max(-9.5F - (k % 3) * 0.35F, z - way);
+					over = Mth.lerp(gone, over, tent(x, z));
+					y = Mth.lerp(gone * 0.7F, y, 0.12F) + 0.10F * gone * (float) Math.sin(seconds * 9.0F + k + i);
+
+					if (z < -5.5F) {
+						// (Behind her it falls to the ground, in a heap.)
+						float fall = Mth.clamp((-5.5F - z) / 2.2F, 0.0F, 1.0F);
+						over = Mth.lerp(fall, over, ground + Math.abs((float) Math.sin(i * 1.7F + k * 2.1F)) * 0.8F * pulled);
+						y *= 1.0F - fall;
+					}
+				}
+
+				at[i][k] = new Vector3f(x, Math.max(ground, over + y), z);
 			}
 		}
 
 		b.layer(Layer.SOLID).worldLight().twoSided(true).fit(ShipsTiles.CANVAS);
 
-		for (int i = 0; i < nx; i++) {
-			for (int k = 0; k < nz; k++) {
-				Vector3f p = at[i][k];
-				Vector3f q = at[i + 1][k];
-				Vector3f r = at[i + 1][k + 1];
-				Vector3f t = at[i][k + 1];
+		for (int i = 0; i < ROUND; i++) {
+			Vector3f[] one = at[i];
+			Vector3f[] two = at[(i + 1) % ROUND];
 
-				if (Math.max(Math.max(p.y, q.y), Math.max(r.y, t.y)) < -PETREL_HIGH + 0.06F && pulled < 0.4F && (i * 7 + k * 3) % 4 != 0) {
+			for (int k = 0; k < IN + DOWN; k++) {
+				Vector3f p = one[k];
+				Vector3f q = two[k];
+				Vector3f r = two[k + 1];
+				Vector3f t = one[k + 1];
+				Vector3f n = new Vector3f(r).sub(p).cross(new Vector3f(q).sub(t));
+
+				if (n.lengthSquared() < 1.0E-8F) {
 					continue;
 				}
 
-				Vector3f n = new Vector3f(r).sub(p).cross(new Vector3f(q).sub(t)).normalize();
+				n.normalize();
+				Vector3f away = new Vector3f((p.x + r.x) * 0.5F, k < IN ? 4.0F : 0.0F, k < IN ? 0.0F : (p.z + r.z) * 0.5F);
 
-				if (n.y < 0.0F) {
+				if (n.dot(away) < 0.0F) {
 					n.negate();
 				}
 
-				boolean patch = (i / 4 * 5 + k / 5 * 3) % 7 == 0;
-				b.colour(patch ? 0xA88F6A : 0xC4B596).quad(p, q, r, t, 0.0F, 0.0F, 1.0F, 1.0F, n);
+				boolean patch = (i / 6 * 5 + k / 4 * 3) % 7 == 0;
+				int colour = k == IN + DOWN - 1 ? 0x9A7B52 : patch ? 0xA88F6A : 0xC4B596;
+				float u1 = k < IN ? 0.35F + 0.65F * k / IN : 1.0F;
+				b.colour(colour).quad(p, q, r, t, 0.0F, 0.0F, u1, 1.0F, n);
 			}
 		}
 
 		b.twoSided(false).white();
+	}
+
+	/** The flap in her keel open, and what somebody lying under it is at: a pump on its last two hoses. (her middle is zero) */
+	public static void belly(MeshBuilder b, float seconds) {
+		float swing = 0.8F * (float) Math.sin(seconds * 1.3F);
+		b.layer(Layer.SOLID).worldLight();
+		b.fit(ShipsTiles.INTAKE).colour(0x14171A).box(-0.30, -0.93, 1.05, 0.30, -0.86, 2.05).white();
+		// The flap hangs from its hinge.
+		b.push().translate(0.0, -0.92, 1.02).rotateX(82.0F + swing * 0.4F);
+		b.fit(ShipsTiles.PLATE_PAINT).colour(PAINTS[0][2]).box(-0.31, -0.02, 0.0, 0.31, 0.02, 0.56).fit(ShipsTiles.PLATE).colour(0xB8B4AC).box(-0.25, 0.02, 0.06, 0.25, 0.035, 0.50).white();
+		b.pop();
+		b.push().translate(0.02, -0.92, 1.72).rotateZ(swing);
+		b.fit(ShipsTiles.FIGHTER_DARK).white().pipe(0.028F, 5, -0.10F, 0.02F, -0.05F, -0.15F, -0.18F, -0.02F, -0.09F, -0.32F, 0.0F).colour(0xB25A34).pipe(0.024F, 5, 0.12F, 0.02F, 0.10F, 0.17F, -0.16F, 0.05F, 0.10F, -0.32F, 0.02F);
+		b.fit(ShipsTiles.PLATE).colour(0xC8C2B4).box(-0.17, -0.50, -0.11, 0.17, -0.31, 0.11);
+		b.fit(ShipsTiles.BRASS).white().can(new Vector3f(-0.10F, -0.44F, 0.0F), new Vector3f(0.0F, -0.12F, 0.0F), 0.055F, 0.045F, 7, 1.0F, true, true).can(new Vector3f(0.17F, -0.41F, 0.0F), new Vector3f(0.07F, 0.0F, 0.0F), 0.05F, 0.05F, 7, 1.0F, true, true);
+		b.pop();
+		// A lamp clipped to the edge.
+		b.fit(ShipsTiles.PLATE).colour(0x4A5058).box(0.30, -1.02, 1.90, 0.36, -0.88, 1.98).white();
+		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(0xFFE2A8).box(0.27, -1.12, 1.87, 0.39, -1.02, 2.01);
+		Loft.halo(b, 0.33F, -1.08F, 1.94F, 0.85F, 0xA87A3E);
+		b.layer(Layer.SOLID).worldLight().white();
 	}
 
 	static void previewDrape(MeshBuilder b) {

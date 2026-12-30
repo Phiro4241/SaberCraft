@@ -5,6 +5,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -16,6 +17,9 @@ public final class Cove7 {
 	static final int CLOTH = 16;
 	static final int DRAWN = 32;
 	static final int DARK = 64;
+	static final int OPEN = 256;
+	/** How high one lies on the board. */
+	private static final double BOARD = 0.112;
 	/** The engines, seen from where she stands: in the bend of each wing. */
 	private static final Vec3 LEFT = PAD.at().add(3.35, 3.3, 0.6);
 	private static final Vec3 RIGHT = PAD.at().add(-3.35, 3.3, 0.6);
@@ -35,23 +39,37 @@ public final class Cove7 {
 	static Actor ship(VoyageSession s, int state) {
 		Actor ship = s.cast(SHIP, "petrel:0", PAD);
 		ship.attentive = false;
-		ship.solid = false;
+		ship.solid = true;
 		ship.state = state;
 		ship.progress = 0.0F;
 		return ship;
 	}
 
-	/** Everyone who is there. under: Juna still lies below the cloth. */
+	/** What lies about: a board on wheels to lie on, and tools. */
+	private static Actor thing(VoyageSession s, String key, String look, Where where) {
+		Actor thing = s.cast(key, look, where);
+		thing.attentive = false;
+		thing.talks = false;
+		thing.solid = false;
+		return thing;
+	}
+
+	/** Everyone who is there. under: Juna still lies on her board below the keel, her boots to the bow. */
 	public static void enter(VoyageSession s, boolean cloth) {
-		ship(s, cloth ? CLOTH | DARK : DARK);
-		Actor juna = s.cast("juna", cloth ? Where.map(83.45, 77.0, 459.08, 200.0F) : Where.map(82.4, 77.0, 458.0, -90.0F));
+		ship(s, cloth ? CLOTH | DARK | OPEN : DARK);
+		Where under = Where.map(86.5, 77.0, 458.2, 0.0F);
+		thing(s, "m7.board", "prop:creeper_board", cloth ? under : Where.map(88.9, 77.0, 461.6, 64.0F));
+		thing(s, "m7.tools", "prop:floor_tools", cloth ? Where.map(87.15, 77.0, 457.7, 8.0F) : Where.map(82.6, 77.0, 459.7, 100.0F));
+		Actor juna = s.cast("juna", cloth ? under.plus(0.0, BOARD, 0.0) : Where.map(82.4, 77.0, 458.0, -90.0F));
 		juna.pose(cloth ? Actor.Pose.LIE : Actor.Pose.STAND).act(cloth ? "repair" : "").hold("");
-		s.cast("kesh", Where.map(80.4, 77.0, 450.7, -60.0F)).pose(Actor.Pose.STAND).act("crossed").hold("");
-		s.cast("rorrak", cloth ? Where.map(92.8, 77.0, 459.6, 100.0F) : Where.map(91.6, 77.0, 453.0, 90.0F)).pose(Actor.Pose.STAND).act("").hold("");
+		// (He leans against a crate, very much at ease.)
+		thing(s, "m7.crate", "prop:crate_metal:1", Where.map(79.9, 77.0, 450.4, 120.0F));
+		s.cast("kesh", Where.map(80.75, 77.0, 450.9, -60.0F)).pose(Actor.Pose.LEAN).act("crossed").hold("");
+		s.cast("rorrak", cloth ? Where.map(92.8, 77.0, 460.4, 100.0F) : Where.map(91.6, 77.0, 453.0, 90.0F)).pose(Actor.Pose.STAND).act("").hold("");
 
 		if (cloth) {
 			// (A rope at the edge of the cloth, over the wing.)
-			s.actor("rorrak").pulls("haul", new Vec3(90.0, 80.0, 459.1));
+			s.actor("rorrak").pulls("haul", new Vec3(90.35, 79.9, 460.15));
 		}
 
 		looks(s);
@@ -75,15 +93,32 @@ public final class Cove7 {
 		}
 	}
 
-	/** She crawls out from under it. */
+	/** She pushes herself off, rolls out under the bow, feet first, and gets up. */
 	public static void out(VoyageSession s) {
 		Actor juna = s.actor("juna");
+		Actor board = s.actor("m7.board");
 
-		if (juna != null && juna.pose == Actor.Pose.LIE) {
-			juna.at(Where.map(82.6, 77.0, 459.6, 60.0F));
-			juna.pose(Actor.Pose.STAND).act("");
-			s.sound("voyage.cloth_flap", juna.pos(), 0.6F, 1.1F);
+		if (juna == null || board == null || juna.pose != Actor.Pose.LIE || juna.track() != null) {
+			return;
 		}
+
+		// (Whoever stands before the bow does not get the board against the shins.)
+		Vec3 me = s.pos();
+		double end = Math.abs(me.x - juna.x) < 0.9 && me.z > juna.z ? Math.min(461.6, Math.max(460.4, me.z - 1.5)) : 461.6;
+		int ticks = 26;
+		juna.act("");
+		s.sound("voyage.board_roll", juna.pos(), 0.7F, 1.0F);
+		board.ride(Track.from(board.x, board.y, board.z).to(ticks, board.x, board.y, end).stops(), null);
+		juna.ride(Track.from(juna.x, juna.y, juna.z).to(ticks, juna.x, juna.y, end).stops(), () -> {
+			juna.pose(Actor.Pose.GROUND);
+			s.after(9, () -> {
+				if (juna.pose == Actor.Pose.GROUND) {
+					juna.pose(Actor.Pose.STAND).act("");
+					juna.at(Where.map(juna.x - 0.1, 77.0, juna.z + 0.35, 0.0F));
+					s.after(16, () -> s.walk(juna, Where.map(85.2, 77.0, juna.z + 0.7, 0.0F), 1.6, null));
+				}
+			});
+		});
 	}
 
 	// --- The coil -------------------------------------------------------------------------------------------------------
@@ -268,7 +303,7 @@ public final class Cove7 {
 		}
 
 		// She lifts herself a hand's breadth off the ground.
-		ship.ride(com.phiro.sabercraft.voyage.Track.from(ship.x, PAD.at().y, ship.z).to(60, ship.x, PAD.at().y + 0.22, ship.z), null);
+		ship.ride(Track.from(ship.x, PAD.at().y, ship.z).to(60, ship.x, PAD.at().y + 0.22, ship.z), null);
 		s.after(100, () -> s.talk("m7.whistle", s::next, "juna", "kesh", "rorrak"));
 	}
 

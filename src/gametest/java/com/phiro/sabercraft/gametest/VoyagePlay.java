@@ -1892,7 +1892,9 @@ public final class VoyagePlay {
 				client.player.setXRot(pitch);
 			});
 		} else {
-			Vec3 point = this.point(at).add(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0));
+			// (own.speeder: wherever it stands or drives just now.)
+			Vec3 base = at.equals("own.speeder") ? this.compute(s -> s.world(new Vec3(s.count("speeder.x") / 10.0, s.count("speeder.y") / 10.0 + 0.8, s.count("speeder.z") / 10.0))) : this.point(at);
+			Vec3 point = base.add(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0));
 			this.context.runOnClient(client -> face(client, point));
 		}
 

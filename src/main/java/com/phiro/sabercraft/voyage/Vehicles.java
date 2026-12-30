@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -16,6 +17,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.folk.Sight;
 import com.phiro.sabercraft.voyage.vehicle.Chase;
 import com.phiro.sabercraft.voyage.vehicle.Course;
+import com.phiro.sabercraft.voyage.vehicle.Drive;
 import com.phiro.sabercraft.voyage.vehicle.Race;
 import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
@@ -35,15 +37,15 @@ import com.phiro.sabercraft.voyage.vehicle.RideBody;
 public final class Vehicles implements Feature {
 	/** Its key among the actors, and of the thing to use it. */
 	public static final String SPEEDER = "own.speeder";
-	/** From so far off it comes from where it stands, if the player sees it there. */
+	/** From so far off (and a little more) it comes from where it stands. */
 	private static final double SEEN = 52.0;
 	/** So near its place one can get on, though it still glides in. */
 	private static final double NEAR = 2.5;
-	/** How high it goes over what stands in its way. */
-	private static final double[] LIFTS = {1.1, 3.0, 6.0};
-	/** The sides it comes from when it stood far off (from beside the player first, then from behind), and how high above the ground. */
+	/** How it stands when no way leads to its place: across the player's view first, then along it. */
 	private static final int[] SIDES = {0, 180, -25, 205, -50, 230};
-	private static final double[] HEIGHTS = {3.0, 7.0, 12.0};
+	/** So far off it can wait for somebody out of doors, and for somebody in a house. */
+	private static final double REACH = 50.0;
+	private static final double INDOORS = 40.0;
 	private static final String MOUNT = "ride.speeder";
 
 	/** What is going on with vehicles in a session. */
@@ -57,10 +59,12 @@ public final class Vehicles implements Feature {
 		@Nullable Race race;
 		@Nullable Chase chase;
 		boolean parked;
-		/** Called from where the player saw it stand: where it goes as soon as it has turned that way, and how fast it turns by now. */
-		@Nullable Where comes;
+		/** Called from where it stood: the way it goes as soon as it has turned that way (and the one after it), and how fast it turns by now. */
+		@Nullable List<Vec3> way;
+		@Nullable List<Vec3> then;
 		float turns;
-		double lift;
+		/** It could not come all the way: a mark shows where it is. */
+		boolean waits;
 		/** On its way to there: nobody can get on yet. */
 		@Nullable Vec3 due;
 		/** Who sits behind the player. */
@@ -91,7 +95,8 @@ public final class Vehicles implements Feature {
 
 		if (!r.on) {
 			r.parked = false;
-			r.comes = null;
+			r.way = null;
+			r.then = null;
 			r.due = null;
 		}
 	}
@@ -172,7 +177,11 @@ public final class Vehicles implements Feature {
 		s.dirty();
 	}
 
-	/** Calls the speeder to the player. Returns whether it came (outside, with room, not in a fight). */
+	/**
+	 * Calls the speeder. It stays on the ground: it comes to the player where there is a road or open country, and
+	 * waits at the nearest such place, with a mark over it, for whoever stands on a roof, in a house, in an alley.
+	 * Returns whether it came (not in a fight, not where there is none far and wide).
+	 */
 	public static boolean call(VoyageSession s) {
 		Riding r = of(s);
 
@@ -180,122 +189,187 @@ public final class Vehicles implements Feature {
 			return false;
 		}
 
-		OsmaraMap.Zone room = OsmaraMap.get().zone(s.pos(), "");
-		ServerLevel level = s.level();
-		Vec3 here = s.world(s.pos());
+		Vec3 me = s.pos();
+		OsmaraMap.Zone room = OsmaraMap.get().zone(me, "");
+		boolean inside = room != null && room.indoors();
+		Vec3 to = waits(s, me, inside ? INDOORS : REACH);
 
-		if (room != null && room.indoors() || !open(s, level, here)) {
-			s.hint("hint.speeder.inside");
+		if (to == null) {
+			s.hint(inside ? "hint.speeder.inside" : "hint.speeder.room");
+			// (The mark of an earlier call would send them back to where they came from.)
+			r.waits = false;
 			return false;
 		}
 
-		Vec3 place = RideBody.room(level, here, s.player().getYRot(), 3.0, 9.0);
+		// (Called again while it stands there: it is shown once more.)
+		r.waits = to.distanceTo(me) > 13.0 || Math.abs(to.y - me.y) > 3.0 || !Sight.seen(s, to.add(0.0, 0.9, 0.0));
 
-		if (place == null) {
-			s.hint("hint.speeder.room");
-			return false;
+		if (r.waits) {
+			s.hint("hint.speeder.waits");
 		}
 
-		Vec3 to = s.local(place);
 		Actor stood = s.actor(SPEEDER);
-		// (Who sees it stand there sees it come from there; and whoever knows it is just behind them hears it come from there.)
-		double lift = stood == null || stood.hidden || !stood.place.equals(Where.PLANET) || stood.distance(s.pos()) > SEEN ? 0.0 : lift(s, stood.pos(), to);
-		Where there = lift > 0.0 ? stood.where() : null;
-		float yaw = there != null ? Where.look(there.at(), to) : side(s, to, Where.look(here, place) + 90.0F);
+		boolean there = stood != null && !stood.hidden && stood.place.equals(Where.PLANET);
+
+		if (there && stood.track() == null && stood.pos().distanceTo(to) < 5.0) {
+			s.sound("voyage.speeder_loop", stood.pos(), 0.5F, 1.1F);
+			s.dirty();
+			return true;
+		}
+
+		boolean seen = there && stood.distance(me) < SEEN * 1.8 && Sight.seen(s, stood.pos().add(0.0, 0.6, 0.0));
+		Where from = there ? stood.where() : null;
+		List<Vec3> way = there && stood.distance(me) < SEEN * 1.5 ? Drive.get().way(from.at(), to, 95.0) : null;
+		List<Vec3> away = null;
+
+		if (way == null && seen) {
+			// (No way from there to here: it drives off, and comes by another road.)
+			away = Drive.get().way(from.at(), 12.0, 50.0, unseen(s));
+			away = away == null ? null : away.reversed();
+		}
+
+		List<Vec3> comes = way != null ? way : comes(s, to);
+		float yaw = comes.size() < 2 ? side(s, to, Where.look(me, to) + 90.0F) : Where.look(comes.get(Math.max(0, comes.size() - 4)), to);
 		keep(s, to, yaw);
 		r.parked = false;
-		r.comes = null;
 		r.due = to;
+		r.turns = 0.0F;
 		s.unspot(MOUNT);
 		show(s, r);
 		Actor actor = s.actor(SPEEDER);
 
-		if (actor != null && there != null) {
-			actor.at(there);
-			r.comes = new Where(Where.PLANET, to, yaw);
-			r.turns = 0.0F;
-			r.lift = lift;
-		} else if (actor != null) {
-			// It comes from a little way off, over the ground, and stops there.
-			Vec3 from = afar(s, to, yaw);
-			actor.at(new Where(Where.PLANET, from, yaw));
-			actor.ride(Track.flight(from.x, from.y, from.z).to(44, to.x, to.y, to.z).stops().level(), null);
+		if (actor != null && (way != null || away != null)) {
+			actor.at(from);
+			r.way = way != null ? way : away;
+			r.then = way != null ? null : comes;
+		} else if (actor != null && comes.size() > 1) {
+			r.way = null;
+			drive(actor, comes, false, null);
 		}
 
 		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);
+		s.dirty();
 		return true;
 	}
 
-	/** Whether somebody there is out of doors: the sky above them, or a few steps on (under a sail, a rope with laundry, a tree). */
-	private static boolean open(VoyageSession s, ServerLevel level, Vec3 here) {
-		Vec3 head = here.add(0.0, 1.5, 0.0);
-		int sky = level.canSeeSky(BlockPos.containing(head)) ? 2 : 0;
+	/** Where it can wait for somebody there: the nearest place that is free, or null. */
+	private static @Nullable Vec3 waits(VoyageSession s, Vec3 me, double reach) {
+		ServerLevel level = s.level();
+		RideBody probe = new RideBody(false);
+		Vec3 ahead = me.add(Vec3.directionFromRotation(0.0F, s.player().getYRot()).scale(Drive.get().on(me) ? 4.0 : 0.0));
 
-		for (int i = 0; i < 16 && sky < 2; i++) {
-			double a = Math.toRadians(i * 45.0);
-			double far = i < 8 ? 2.5 : 4.5;
-			Vec3 there = head.add(Math.sin(a) * far, 0.0, Math.cos(a) * far);
+		for (Vec3 place : Drive.get().places(ahead, 0.0, reach, 60)) {
+			Vec3 world = s.world(place);
 
-			if (level.canSeeSky(BlockPos.containing(there)) && Sight.clear(s, s.local(head), s.local(there))) {
-				sky++;
+			// (From a tower one looks down on it; out of a cave there is no way up to it.)
+			if (Math.abs(place.y - me.y) > (reach > INDOORS ? 75.0 : 14.0) || place.distanceToSqr(me) < 8.0 || !level.hasChunk(Mth.floor(world.x) >> 4, Mth.floor(world.z) >> 4)) {
+				continue;
+			}
+
+			boolean free = true;
+
+			for (int turn = 0; turn < 4 && free; turn++) {
+				free = probe.fits(level, world.x, world.y + RideBody.SPEEDER.hover(), world.z, turn * 45.0F);
+			}
+
+			for (Actor actor : s.actors()) {
+				free &= actor.hidden || actor.key.equals(SPEEDER) || !actor.place.equals(Where.PLANET) || actor.distance(place) > 1.8 + actor.radius;
+			}
+
+			if (free) {
+				return place.add(0.0, RideBody.SPEEDER.hover(), 0.0);
 			}
 		}
 
-		return sky >= 2;
+		return null;
 	}
 
-	/** How high it has to go from where it stands to the player, or 0: something is in between, and nobody sees it there. */
-	private static double lift(VoyageSession s, Vec3 from, Vec3 to) {
-		for (double lift : LIFTS) {
-			if (Sight.clear(s, from.add(0.0, lift, 0.0), to.add(0.0, lift, 0.0))) {
-				return lift;
-			}
+	/** Where nobody sees it (looked at now and then only: it is asked very often). */
+	private static java.util.function.Predicate<Vec3> unseen(VoyageSession s) {
+		int[] asked = {0};
+		return at -> asked[0]++ % 4 == 0 && asked[0] < 1200 && !Sight.seen(s, at.add(0.0, 1.0, 0.0));
+	}
+
+	/** The way it comes, from out of sight if it can. */
+	private static List<Vec3> comes(VoyageSession s, Vec3 to) {
+		List<Vec3> way = Drive.get().way(to, 24.0, 46.0, unseen(s));
+
+		for (double least = 34.0; way == null && least > 5.0; least -= 9.0) {
+			way = Drive.get().way(to, least, 46.0, at -> true);
 		}
 
-		return Sight.seen(s, from.add(0.0, 0.6, 0.0)) ? LIFTS[0] : 0.0;
+		return way == null ? List.of(to) : way;
 	}
 
-	/** Which way it flies when it comes from far off: where nothing stands in between, if there is such a way. */
+	/** Along the ground, slower where it bends, and it stops at the end. */
+	private static void drive(Actor actor, List<Vec3> way, boolean starts, @Nullable Runnable then) {
+		List<Vec3> points = new ArrayList<>();
+		double hover = RideBody.SPEEDER.hover();
+
+		for (int i = 0; i < way.size(); i += 5) {
+			// (Over the steps, not down each of them.)
+			double y = 0.0;
+			int n = 0;
+
+			for (int k = Math.max(0, i - 2); k <= Math.min(way.size() - 1, i + 2); k++) {
+				y += way.get(k).y;
+				n++;
+			}
+
+			points.add(new Vec3(way.get(i).x, Math.max(y / n, way.get(i).y) + hover, way.get(i).z));
+		}
+
+		Vec3 end = way.getLast();
+
+		if (points.size() > 1 && points.getLast().distanceToSqr(end) < 6.0) {
+			points.removeLast();
+		}
+
+		points.add(end.add(0.0, hover, 0.0));
+
+		if (starts) {
+			points.set(0, actor.pos());
+		}
+
+		double length = 0.0;
+
+		for (int i = 1; i < points.size(); i++) {
+			length += points.get(i).distanceTo(points.get(i - 1));
+		}
+
+		double pace = Mth.clamp(length / 62.0, 0.38, 1.05);
+		Track track = Track.flight(points.getFirst().x, points.getFirst().y, points.getFirst().z).bank(0.4);
+
+		for (int i = 1; i < points.size(); i++) {
+			track.to(Math.max(2, (int) Math.round(points.get(i).distanceTo(points.get(i - 1)) / pace * (i == points.size() - 1 ? 1.7 : 1.0))), points.get(i).x, points.get(i).y, points.get(i).z);
+		}
+
+		actor.ride((starts ? track.starts() : track).stops(), then);
+	}
+
+	/** Which way it stands when it comes out of nowhere: where nothing stands in between, if there is such a way. */
 	private static float side(VoyageSession s, Vec3 to, float across) {
-		for (double height : HEIGHTS) {
-			for (int side : SIDES) {
-				if (Sight.clear(s, from(to, across + side, height), to.add(0.0, 1.0, 0.0))) {
-					return Mth.wrapDegrees(across + side);
-				}
+		for (int side : SIDES) {
+			double a = Math.toRadians(across + side);
+
+			if (Sight.clear(s, to.add(Math.sin(a) * 6.0, 1.0, -Math.cos(a) * 6.0), to.add(0.0, 1.0, 0.0))) {
+				return Mth.wrapDegrees(across + side);
 			}
 		}
 
 		return Mth.wrapDegrees(across);
 	}
 
-	/** Where it begins that way: as low as it can. */
-	private static Vec3 afar(VoyageSession s, Vec3 to, float yaw) {
-		for (double height : HEIGHTS) {
-			Vec3 from = from(to, yaw, height);
-
-			if (Sight.clear(s, from, to.add(0.0, 1.0, 0.0))) {
-				return from;
-			}
-		}
-
-		return from(to, yaw, HEIGHTS[0]);
-	}
-
-	private static Vec3 from(Vec3 to, float yaw, double height) {
-		double a = Math.toRadians(yaw);
-		return to.add(Math.sin(a) * 26.0, height, -Math.cos(a) * 26.0);
-	}
-
-	/** Round on the spot, off the ground, and over to the player. */
-	private static void comes(VoyageSession s, Riding r, Where to) {
+	/** Round on the spot, off the ground, and along its way. */
+	private static void comes(VoyageSession s, Riding r, List<Vec3> way) {
 		Actor actor = s.actor(SPEEDER);
 
-		if (actor == null || r.on) {
-			r.comes = null;
+		if (actor == null || r.on || way.size() < 2) {
+			r.way = null;
 			return;
 		}
 
-		float left = Mth.wrapDegrees(to.yaw() - actor.yaw);
+		float left = Mth.wrapDegrees(Where.look(actor.pos(), way.get(Math.min(5, way.size() - 1))) - actor.yaw);
 
 		if (Math.abs(left) > 1.0F) {
 			r.turns = Math.min(r.turns + 0.8F, 10.0F);
@@ -304,10 +378,14 @@ public final class Vehicles implements Feature {
 			return;
 		}
 
-		r.comes = null;
-		Vec3 at = actor.pos();
-		int ticks = (int) Mth.clamp(at.distanceTo(to.at()) * 1.7, 26.0, 70.0);
-		actor.ride(Track.flight(at.x, at.y, at.z).to(ticks, to.at().x, to.at().y, to.at().z).starts().stops().level().lift(0, ticks / 3, r.lift).lift(ticks - ticks / 3, ticks, -r.lift), null);
+		r.way = null;
+		List<Vec3> then = r.then;
+		r.then = null;
+		drive(actor, way, true, then == null ? null : () -> {
+			if (!r.on && r.due != null) {
+				drive(actor, then, false, null);
+			}
+		});
 	}
 
 	/**
@@ -393,7 +471,8 @@ public final class Vehicles implements Feature {
 		r.lock = lock;
 		r.age = 0;
 		r.parked = false;
-		r.comes = null;
+		r.way = null;
+		r.then = null;
 		r.due = null;
 		s.unspot(MOUNT);
 
@@ -542,7 +621,8 @@ public final class Vehicles implements Feature {
 		// (After a failure or a new start of a stage everything a session kept is gone; the client is told.)
 		Riding r = of(s);
 		r.on = false;
-		r.comes = null;
+		r.way = null;
+		r.then = null;
 		r.due = null;
 		s.player().noPhysics = false;
 		CompoundTag tag = new CompoundTag();
@@ -579,8 +659,13 @@ public final class Vehicles implements Feature {
 		Riding r = of(s);
 		show(s, r);
 
-		if (r.comes != null) {
-			comes(s, r, r.comes);
+		if (r.way != null) {
+			comes(s, r, r.way);
+		}
+
+		if (r.waits && (r.on || !s.on(Where.PLANET) || s.pos().distanceTo(due(s)) < 4.5)) {
+			r.waits = false;
+			s.dirty();
 		}
 
 		if (r.due != null) {
@@ -635,6 +720,20 @@ public final class Vehicles implements Feature {
 		// Where it is found if the game ends now.
 		if (!r.boat && r.age % 40 == 0) {
 			keep(s, s.pos(), player.getYRot());
+		}
+	}
+
+	/** Where it stands or will stand. */
+	private static Vec3 due(VoyageSession s) {
+		return new Vec3(s.count("speeder.x") / 10.0, s.count("speeder.y") / 10.0, s.count("speeder.z") / 10.0);
+	}
+
+	@Override
+	public void state(VoyageSession s, CompoundTag state) {
+		if (of(s).waits && s.on(Where.PLANET)) {
+			CompoundTag at = new CompoundTag();
+			VoyageSession.put(at, due(s).add(0.0, 1.1, 0.0));
+			state.put("speeder", at);
 		}
 	}
 

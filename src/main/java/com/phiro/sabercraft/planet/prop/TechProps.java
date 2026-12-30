@@ -126,6 +126,9 @@ public final class TechProps {
 		add("cooker", -0.41, 0, -0.4, 0.41, 1.3, 0.34);
 		add("crate_lit", -0.62, 0, -0.42, 0.62, 0.86, 0.42);
 		add("tool_trolley", -0.5, 0, -0.28, 0.5, 0.95, 0.28);
+		// What one lies on under a ship, and what lies beside it.
+		add("creeper_board");
+		add("floor_tools");
 		add("loading_arm", -0.5, 0, -0.5, 0.5, 1.0, 0.5, -0.2, 1.0, -0.2, 0.2, 2.1, 0.2);
 		add("sled_open", -1.5, 0, -0.55, 1.5, 0.95, 0.55);
 		add("scan_gate", -1.65, 0, -0.2, -1.3, 2.6, 0.2, 1.3, 0, -0.2, 1.65, 2.6, 0.2);

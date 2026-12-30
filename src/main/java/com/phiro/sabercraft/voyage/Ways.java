@@ -456,6 +456,16 @@ public final class Ways {
 
 	private static final double[] NONE = {};
 
+	/** Every height in a column on which there is room to stand, low to high. */
+	public double[] levels(int x, int z) {
+		return this.floors(x, z);
+	}
+
+	/** Whether that height is the top of a thing (a table, a crate), not of the ground. */
+	public boolean thing(int x, double floor, int z) {
+		return this.top(x, floor, z);
+	}
+
 	/** The floor at that place nearest to a height, or NaN when there is none within reach. */
 	public double floor(double x, double y, double z, double reach) {
 		double best = Double.NaN;

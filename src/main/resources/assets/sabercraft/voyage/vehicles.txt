@@ -2,8 +2,9 @@
 
 $use.ride.speeder = Aufsteigen | Get on
 $hint.speeder.call = Mit {speeder} rufst du deinen Speeder, mit {use} steigst du auf. | Press {speeder} to call your speeder and {use} to get on.
-$hint.speeder.inside = Hier drin hört dich kein Speeder. Geh nach draußen. | No speeder can hear you in here. Go outside.
-$hint.speeder.room = Hier ist zu wenig Platz für deinen Speeder. | There isn't enough room for your speeder here.
+$hint.speeder.inside = Hier drin kann dein Speeder dich nicht erreichen. Geh nach draußen und ruf ihn noch einmal. | Your speeder can't reach you in here. Go outside and call it again.
+$hint.speeder.room = In der Nähe gibt es keinen Weg, auf dem dein Speeder fahren kann. Geh näher an eine Straße. | There's no way for your speeder to drive anywhere near here. Get closer to a road.
+$hint.speeder.waits = Bis zu dir kommt dein Speeder nicht. Er wartet an der blauen Markierung. | Your speeder can't get right up to you. It's waiting at the blue marker.
 $hint.chase.far = Der Abstand wird zu groß. Bleib dran. | The gap is getting too wide. Stay close.
 $fail.lost = Du hast die Spur verloren. | You have lost the trail.
 

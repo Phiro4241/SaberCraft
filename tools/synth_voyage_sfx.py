@@ -1210,6 +1210,22 @@ def cloth_flap(rng, i):
     return x
 
 
+@sound("board_roll", .4, 2, range_=18)
+def board_roll(rng, i):
+    # Six small wheels over plates: a rumble that runs out, a click at every seam, the board's own rattle.
+    s = 1.5
+    t = axis(s)
+    speed = curve(t, [(0, .1), (.18, 1), (.9, .8), (1.35, .1), (s, 0)])
+    x = hiss(s, 70, 420, rng, -5) * speed * .5 + hiss(s, 900, 3200, rng, -3) * speed ** 2 * .10
+    seams = np.cumsum(rng.uniform(.10, .15, 9))
+
+    for k, at in enumerate(seams[seams < 1.25]):
+        for late, loud in ((0, 1), (.028, .6)):
+            put(x, at + late, hiss(.05, 500, 3800, rng, -3) * fall(axis(.05), .010), loud * rng.uniform(.5, .9) * float(np.interp(at, t, speed)))
+
+    return x * np.clip((s - t) / .12, 0, 1)
+
+
 @sound("rope_creak", .35, 4, range_=16)
 def rope_creak(rng, i):
     return creak(rng, (1.1, .8, 1.5, 1.9)[i], (300, 420, 240, 190)[i])

@@ -12,7 +12,7 @@ $m7.see.list = An der Wand steht: „Aus dem Nebel gerettet: 212 Leute.“ Das h
 $m7.see.bunk = Auf dem Kissen liegen Metallspäne. Juna schläft wohl öfter hier als zu Hause. | There are metal shavings on the pillow. It looks as if Juna sleeps here more often than at home.
 
 == m7.juna
-~: Unter einer großen Plane steht ein Schiff. Zwei Stiefel ragen darunter hervor. | A ship is standing under a large tarpaulin. Two boots are sticking out from under it.
+~: Unter einer großen Plane steht ein Schiff. Juna liegt auf einem Rollbrett darunter und sieht nur deine Stiefel. | A ship is standing under a large tarpaulin. Juna is lying underneath on a creeper board, and all she can see of you is your boots.
 juna: Rorrak, bist du das? Gib mir mal die Zange. | Rorrak, is that you? Pass me the pliers.
 * Ich hab die Spule. | I've got the coil.
 * Ich hab leider die glänzende genommen. | I'm afraid I brought the shiny one. -> joke
@@ -21,7 +21,7 @@ juna: Die große? | The big one?
 * Die, die auf dem Zettel stand. | The one on the note.
 -> out
 @joke
-~: Es scheppert, und Juna kriecht hastig unter der Plane hervor. <<do m7.out>> | There's a clang, and Juna scrambles out from under the tarpaulin.
+~: Es scheppert, und Juna rollt hastig unter dem Schiff hervor. <<do m7.out>> | There's a clang, and Juna comes rolling out from under the ship.
 juna: Was? Mit der glänzenden fliegt sie keinen Meter! | What? She won't fly a metre with the shiny one!
 ~: Dann sieht sie die große Spule in deiner Hand und atmet auf. | Then she sees the big coil in your hand and breathes again. <<does juna sigh>>
 @out

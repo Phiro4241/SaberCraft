@@ -42,6 +42,8 @@ final class TechModels {
 		PropModels.add("cooker", tech(TechModels::cooker));
 		PropModels.add("crate_lit", tech(TechModels::crateLit));
 		PropModels.add("tool_trolley", tech(TechModels::toolTrolley));
+		PropModels.add("creeper_board", tech(TechModels::creeperBoard));
+		PropModels.add("floor_tools", tech(TechModels::floorTools));
 		PropModels.add("loading_arm", tech(TechModels::loadingArm));
 		PropModels.add("sled_open", tech(TechModels::sledOpen));
 		PropModels.add("scan_gate", tech(TechModels::scanGate));
@@ -603,6 +605,42 @@ final class TechModels {
 	}
 
 	/** A mechanic's trolley: drawers, tools that lie on it, a cell, a lamp on a bent arm. */
+	/** A board on six small wheels, padded, with a rest for the head: the feet lie to +z. */
+	private static void creeperBoard(Kit k) {
+		for (int i = 0; i < 6; i++) {
+			double x = i % 2 == 0 ? -0.23 : 0.23;
+			double z = -0.74 + i / 2 * 0.62;
+			k.mat(CommonTiles.IRON).at(x, 0.035, z, 0, 0, 90).lathe(7, 0.0, -0.018, 0.035, -0.018, 0.035, 0.018, 0, 0.018).end();
+			k.mat(CommonTiles.STEEL).box(x - 0.025, 0.05, z - 0.03, x + 0.025, 0.075, z + 0.03);
+		}
+
+		k.mat(CommonTiles.PAINT, 0xFFB4532C).bev(-0.29, 0.07, -0.86, 0.29, 0.095, 0.62, 0.012, Kit.ALL);
+		k.mat(CommonTiles.PAINT, 0xFF2C3034).bev(-0.25, 0.095, -0.56, 0.25, 0.112, 0.58, 0.012, Kit.ALL).bev(-0.17, 0.095, -0.84, 0.17, 0.135, -0.62, 0.02, Kit.ALL);
+	}
+
+	/** A cloth with wrenches in a row, a tin of bolts, an oil can. */
+	private static void floorTools(Kit k) {
+		k.mat(CommonTiles.PAINT, 0xFF5A4636).box(-0.32, 0, -0.42, 0.24, 0.012, 0.42);
+		k.mat(CommonTiles.STEEL);
+
+		for (int i = 0; i < 5; i++) {
+			double z = -0.32 + i * 0.13;
+			double l = 0.13 + i * 0.022;
+			k.box(-l, 0.012, z - 0.012, l, 0.03, z + 0.012).box(-l - 0.05, 0.012, z - 0.028, -l, 0.034, z + 0.028).box(l, 0.012, z - 0.024, l + 0.04, 0.034, z + 0.024);
+		}
+
+		k.mat(CommonTiles.PAINT, 0xFF8A2E22).box(-0.12, 0.012, 0.31, 0.04, 0.05, 0.36).mat(CommonTiles.STEEL).box(0.04, 0.02, 0.325, 0.2, 0.035, 0.345);
+		k.mat(CommonTiles.IRON).latheAt(0.4, 0, -0.2, 9, 0.085, 0, 0.09, 0.09);
+		k.mat(CommonTiles.STEEL, 0xFFE0B060);
+
+		for (int i = 0; i < 5; i++) {
+			double a = i * 1.26;
+			k.box(0.4 + Math.cos(a) * 0.045 - 0.016, 0.085, -0.2 + Math.sin(a) * 0.045 - 0.016, 0.4 + Math.cos(a) * 0.045 + 0.016, 0.105, -0.2 + Math.sin(a) * 0.045 + 0.016);
+		}
+
+		k.mat(CommonTiles.PAINT, 0xFF3E6A5C).latheAt(0.42, 0, 0.16, 9, 0.075, 0, 0.075, 0.13, 0.02, 0.19).mat(CommonTiles.STEEL).bar(0.42, 0.18, 0.16, 0.55, 0.27, 0.2, 0.01, 0.006, 5);
+	}
+
 	private static void toolTrolley(Kit k) {
 		int enamel = enamel(k.v + 2);
 

@@ -174,7 +174,7 @@ public final class Travel implements Feature {
 
 		if (s.has("has.speeder") && !Vehicles.riding(s)) {
 			Actor speeder = s.actor(Vehicles.SPEEDER);
-			marks.add(mark("speeder", "", speeder != null ? speeder.pos() : new Vec3(s.count("speeder.x"), s.count("speeder.y"), s.count("speeder.z"))));
+			marks.add(mark("speeder", "", speeder != null ? speeder.pos() : new Vec3(s.count("speeder.x") / 10.0, s.count("speeder.y") / 10.0, s.count("speeder.z") / 10.0)));
 		}
 
 		for (Quest.Stage stage : s.stages()) {

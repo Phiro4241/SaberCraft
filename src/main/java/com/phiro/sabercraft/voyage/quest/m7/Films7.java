@@ -108,10 +108,10 @@ public final class Films7 {
 		return Film.of("m7.cloth").stand(s -> Where.map(83.6, 77.0, 465.0, 160.0F)).end(s -> Where.map(83.6, 77.0, 463.4, 150.0F)).music("music.voyage_dawn")
 				.at(0, s -> {
 					Cove7.enter(s, true);
-					Cove7.out(s);
+					with(s, "m7.board", a -> a.at(Where.map(88.9, 77.0, 461.6, 64.0F)));
 					// Behind her stern, each at a rope to a corner of the cloth.
-					with(s, "juna", a -> a.at(Where.map(83.4, 77.0, 445.0, 0.0F)).pulls("haul", new Vec3(83.6, 77.5, 448.2)));
-					with(s, "rorrak", a -> a.at(Where.map(89.6, 77.0, 445.0, 0.0F)).pulls("haul", new Vec3(89.4, 77.5, 448.2)));
+					with(s, "juna", a -> a.at(Where.map(84.0, 77.0, 446.4, 0.0F)).pose(Actor.Pose.STAND).pulls("haul", new Vec3(84.4, 78.3, 450.7)));
+					with(s, "rorrak", a -> a.at(Where.map(89.0, 77.0, 446.4, 0.0F)).pulls("haul", new Vec3(88.6, 78.3, 450.7)));
 				})
 				// From below: a sail, and something in it.
 				.shot(96, Point.at(pad.x + 3.4, pad.y + 0.7, pad.z + 9.4), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0), Point.at(pad.x + 2.2, pad.y + 0.8, pad.z + 8.6), Point.at(pad.x, pad.y + 2.6, pad.z + 1.0)).fov(0.86).fadeIn(10).free().without()

@@ -497,14 +497,22 @@ public final class VoyageHud implements HudElement {
 		return at == null || !marker.getStringOr("place", "").equals(VoyageClient.state().getStringOr("place", "")) ? null : at.add(Vec3.atLowerCornerOf(ActorScene.origin()));
 	}
 
-	/** A small lamp in the direction of what is to be done, and how far it is. */
+	/** A small lamp in the direction of what is to be done, and how far it is; a blue one over one's own speeder where it waits. */
 	private static void marker(GameInk ink, Minecraft client, int width, int height, float partial, float time) {
-		Vec3 at = marker();
+		Vec3 waits = VoyageClient.at(VoyageClient.state().getCompoundOrEmpty("speeder"));
 
-		if (at == null) {
-			return;
+		if (waits != null) {
+			marker(ink, client, width, height, partial, time, waits.add(Vec3.atLowerCornerOf(ActorScene.origin())), true);
 		}
 
+		Vec3 at = marker();
+
+		if (at != null) {
+			marker(ink, client, width, height, partial, time, at, false);
+		}
+	}
+
+	private static void marker(GameInk ink, Minecraft client, int width, int height, float partial, float time, Vec3 at, boolean speeder) {
 		double distance = at.distanceTo(client.player.getEyePosition(partial));
 
 		if (distance < 3.0) {
@@ -524,13 +532,14 @@ public final class VoyageHud implements HudElement {
 			Vec3 to = at.subtract(client.player.getEyePosition(partial));
 			float turn = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-to.x, to.z)) - client.player.getViewYRot(partial));
 			x = width / 2.0F + Mth.clamp(turn / 60.0F, -1.0F, 1.0F) * (width / 2.0F - 16.0F);
-			y = height / 2.0F - 6.0F;
+			y = height / 2.0F + (speeder ? 22.0F : -6.0F);
 		}
 
 		// (Not across large words.)
 		boolean across = title != null && Math.abs(x - width / 2.0F) < width * 0.38F && y > height * 0.16F && y < height * 0.46F;
 		float strong = across ? Math.max(1.0F - 2.0F * titled(partial), 0.0F) : 1.0F;
-		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F) * strong, time);
+		strong *= Mth.clamp((float) (distance - 3.0) / 4.0F, 0.0F, 1.0F) * (seen ? 0.85F : 0.7F);
+		HudArt.marker(ink, x, y, seen, Math.round(distance) + " m", speeder ? strong * 0.85F : strong, time, speeder);
 	}
 
 	/** Small lights on what can be used near by. */

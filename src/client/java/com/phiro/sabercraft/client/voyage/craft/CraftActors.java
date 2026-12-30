@@ -54,7 +54,7 @@ public final class CraftActors {
 			Fighters.xwing(b, STRIPES[Math.floorMod(number(a), STRIPES.length)], soft(a, 3, (a.state() & 8) != 0 ? 1.0F : 0.0F, 0.9F), 1.0F - legs(a), a.memory[1], detail, a.time, a.memory[0] > 0.02F);
 		});
 		ActorModels.add("tie", 320.0F, 5.0F, (b, a, detail) -> Fighters.tie(b, a.variant.equals("ram") || number(a) == 1 ? 1 : 0, 0.7F + 0.3F * a.progress(), detail, a.time));
-		// petrel:0 the player's, :1 the racer's. State 16: a cloth lies over her, 32: it is being drawn off, 64: her lamp is dark, 128: one sits in her.
+		// petrel:0 the player's, :1 the racer's. State 16: a cloth lies over her, 32: it is being drawn off, 64: her lamp is dark, 128: one sits in her, 256: somebody works on her from below.
 		ActorModels.add("petrel", 416.0F, 8.0F, (b, a, detail) -> {
 			fly(a, 0.7F);
 			b.translate(0.0, Stormcraft.PETREL_HIGH, 0.0);
@@ -62,6 +62,10 @@ public final class CraftActors {
 
 			if ((a.state() & 128) != 0) {
 				Stormcraft.wheelhouse(b, new float[] {0.86F, 0.62F, 0.1F}, false, false, 6.0F * Mth.sin(a.time * 0.4F), 2.0F * Mth.sin(a.time * 0.7F), a.time);
+			}
+
+			if ((a.state() & 256) != 0) {
+				Stormcraft.belly(b, a.time);
 			}
 
 			if ((a.state() & 48) != 0) {
