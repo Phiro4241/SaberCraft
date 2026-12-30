@@ -422,6 +422,12 @@ public final class Walker {
 			this.ask(s);
 		};
 
+		if (ship && taken(s, a, RAMP[aboard ? 1 : 0], aboard ? 90.0F : -90.0F)) {
+			// (One behind the other, and nobody up while somebody comes down: a moment later.)
+			this.arrived = true;
+			return;
+		}
+
 		if (aboard) {
 			a.at(ship ? new Where(Where.PLANET, RAMP[1], 90.0F) : Where.of("falcon.outside"));
 
@@ -430,9 +436,9 @@ public final class Walker {
 				return;
 			}
 
-			// Down it, then on as if it had come to its foot by itself.
+			// Down it and a step to the side (somebody may be waiting to go up), then on from there.
 			this.phase = Phase.WALKS;
-			a.walk(List.of(RAMP[0], Where.of("falcon.outside").at()), 1.3F, Float.NaN, () -> this.ask(s));
+			a.walk(List.of(RAMP[0], Where.of("falcon.outside").at().add(-0.2, 0.0, 1.1)), 1.3F, Float.NaN, () -> this.ask(s));
 			return;
 		}
 
@@ -442,6 +448,23 @@ public final class Walker {
 		} else {
 			on.run();
 		}
+	}
+
+	/** Whether somebody is on the ramp just now who comes towards one, or has only just set out there. */
+	private static boolean taken(VoyageSession s, Actor a, Vec3 start, float yaw) {
+		for (Actor other : s.actors()) {
+			if (other == a || other.hidden || !other.walking() || !Where.PLANET.equals(other.place) || Math.abs(other.z - RAMP[0].z) > 1.2) {
+				continue;
+			}
+
+			boolean on = other.x > RAMP[0].x - 0.6 && other.x < RAMP[1].x + 0.6 && other.y > RAMP[0].y - 0.2 && other.y < RAMP[1].y + 0.4;
+
+			if (on && (Math.abs(Mth.wrapDegrees(other.yaw - yaw)) > 90.0F || other.pos().distanceTo(start) < 1.6)) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private void done() {
