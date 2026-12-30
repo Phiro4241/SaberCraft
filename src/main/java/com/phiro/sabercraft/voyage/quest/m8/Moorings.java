@@ -19,7 +19,11 @@ import com.phiro.sabercraft.voyage.Wildlife;
 final class Moorings {
 	private static final String ID = "boats";
 	private static final float TIDE = 0.86F;
-	private static final double TOP = VoyageSession.tideHeight(TIDE) + 0.25;
+	/** How much higher they lie than the fog. */
+	private static final double OVER = 0.25;
+	private static final double TOP = VoyageSession.tideHeight(TIDE) + OVER;
+	/** How fast the fog comes up to where they can be reached. */
+	private static final float RISE = 0.0012F;
 	/** Where they lie: x, z, yaw. The first one can be stepped on from the slipway. */
 	private static final double[][] LIE = {{341.6, 284.4, 70.0}, {346.4, 280.4, 20.0}, {351.8, 282.6, 100.0}, {356.6, 287.2, 60.0}, {353.0, 292.4, -20.0}};
 	/** Where they end up, one behind the other along the slipway. */
@@ -35,7 +39,6 @@ final class Moorings {
 
 	static void stages(Quest quest) {
 		Afternoon.at(quest, ID, Afternoon.task(ID))
-				.tide(TIDE)
 				.goal(Moorings::way)
 				.enter(Moorings::begin)
 				// (Crabs would sit on the first boat.)
@@ -49,6 +52,11 @@ final class Moorings {
 
 	private static Vec3 at(int boat) {
 		return new Vec3(LIE[boat][0], TOP, LIE[boat][1]);
+	}
+
+	/** Where it lies now, on the fog. */
+	private static Vec3 now(VoyageSession s, int boat) {
+		return new Vec3(LIE[boat][0], VoyageSession.tideHeight(s.tide()) + OVER, LIE[boat][1]);
 	}
 
 	private static void begin(VoyageSession s) {
@@ -72,16 +80,48 @@ final class Moorings {
 
 		knots(s);
 
-		if (!s.restored()) {
+		if (s.restored()) {
+			s.tideHold(TIDE);
+			s.tideNow();
+		} else {
 			s.hint("hint.m8.boats");
+		}
+
+		floats(s);
+	}
+
+	/** The fog comes up the slipway now, and the boats with it. */
+	private static void rises(VoyageSession s) {
+		if (s.tide() < TIDE - 1.0E-4F) {
+			s.tideHold(Math.min(TIDE, s.tide() + RISE));
+			floats(s);
+			knots(s);
 		}
 	}
 
-	/** The next one to be tied. */
+	private static void floats(VoyageSession s) {
+		double at = VoyageSession.tideHeight(s.tide()) + OVER;
+
+		for (int i = 0; i < LIE.length; i++) {
+			Actor boat = s.actor("m8.boat." + i);
+
+			if (boat != null) {
+				boat.y = at;
+			}
+		}
+
+		Actor tamsin = first(s) > 0 ? s.actor("tamsin") : null;
+
+		if (tamsin != null) {
+			tamsin.y = at + 0.5;
+		}
+	}
+
+	/** The next one to be tied, as soon as they lie as high as they will. */
 	private static void knots(VoyageSession s) {
 		int tied = s.count("m8.tied");
 
-		if (tied < LIE.length) {
+		if (tied < LIE.length && TOP - now(s, tied).y < 0.6 && s.spot("m8.tie." + tied) == null) {
 			s.spot("m8.tie." + tied, at(tied).add(0.0, 0.9, 0.0)).text("m8.tie").hold(16).radius(1.3F).reach(3.2F).then(x -> {
 				x.unspot("m8.tie." + tied);
 				x.count("m8.tied", tied + 1);
@@ -98,14 +138,16 @@ final class Moorings {
 	}
 
 	private static void tick(VoyageSession s) {
+		rises(s);
+
 		if (s.count("m8.tied") < LIE.length) {
 			// Beside it: back up to the last one that is tied.
-			if (s.pos().y < TOP - 3.2 && s.pos().x > 338.0 && !s.has("tmp.m8.fell")) {
+			if (s.pos().y < now(s, 0).y - 3.2 && s.pos().x > 338.0 && !s.has("tmp.m8.fell")) {
 				s.set("tmp.m8.fell");
 				s.fade(6, 8, 12, "m8.fell");
 				s.after(9, () -> {
 					int back = Math.max(0, s.count("m8.tied") - 1);
-					s.tp(new Where(Where.PLANET, at(back).add(0.0, 0.6, 0.0), Where.look(at(back), at(Math.min(LIE.length - 1, back + 1)))));
+					s.tp(new Where(Where.PLANET, now(s, back).add(0.0, 0.6, 0.0), Where.look(at(back), at(Math.min(LIE.length - 1, back + 1)))));
 					s.unset("tmp.m8.fell");
 				});
 				s.after(26, () -> s.overhear("juna", s.add("tmp.m8.falls", 1) % 2 == 1 ? "m8.fell.1" : "m8.fell.2"));

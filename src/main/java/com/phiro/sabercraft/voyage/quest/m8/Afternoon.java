@@ -1,6 +1,8 @@
 package com.phiro.sabercraft.voyage.quest.m8;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
 import net.minecraft.util.Mth;
@@ -191,6 +193,7 @@ public final class Afternoon {
 		Quest.Stage hub = quest.stage("afternoon")
 				.at("town.quay")
 				.goal(Afternoon::nearest)
+				.choices(Afternoon::open)
 				.words(s -> Integer.toString(left(s)))
 				.hour(Double.NaN, true)
 				.music("~vigil")
@@ -289,6 +292,21 @@ public final class Afternoon {
 		Actor board = s.cast("m8.board", "prop:slate_board", Where.map(340.2, 86.0, 260.9, 40.0F));
 		board.attentive = false;
 		board.talks = false;
+	}
+
+	/** All that can still be done, and where they are who ask for it. */
+	private static Map<String, Vec3> open(VoyageSession s) {
+		Map<String, Vec3> open = new LinkedHashMap<>();
+
+		if (!over(s)) {
+			for (Task task : TASKS) {
+				if (!finished(s, task)) {
+					open.put(task.id, task.at.at().add(0.0, 2.3, 0.0));
+				}
+			}
+		}
+
+		return open;
 	}
 
 	private static @Nullable Vec3 nearest(VoyageSession s) {

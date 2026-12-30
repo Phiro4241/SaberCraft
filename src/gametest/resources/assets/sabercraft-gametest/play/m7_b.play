@@ -2,7 +2,7 @@
 enter m7.cove m7.coil,m7.tilde.stayed
 lang de
 wait 40; shot m7b_cove
-at 83.6 77 463.4 150 5; wait 20; shot m7b_cloth; talk juna; talking 20; wait 20; shot m7b_juna; through 2 2
+at 83.4 77 462.4 -145 20; wait 20; shot m7b_cloth; talk juna; talking 20; wait 20; shot m7b_juna; through 2 2
 until at:m7.cloth 20
 wait 10; skip
 until at:m7.coil 20

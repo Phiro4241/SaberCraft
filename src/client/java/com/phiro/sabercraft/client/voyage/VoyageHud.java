@@ -563,6 +563,54 @@ public final class VoyageHud implements HudElement {
 
 		if (at != null) {
 			marker(ink, client, width, height, partial, time, at, false);
+			choices(ink, client, width, height, partial, at);
+		}
+	}
+
+	/** Of several things one may begin with, those the marker does not show: a small light each, and what it is where one looks at it. */
+	private static void choices(GameInk ink, Minecraft client, int width, int height, float partial, Vec3 marked) {
+		Vec3 eye = client.player.getEyePosition(partial);
+		float[] best = null;
+		String words = "";
+		float near = 34.0F;
+
+		if (title != null) {
+			return;
+		}
+
+		for (net.minecraft.nbt.Tag tag : VoyageClient.state().getListOrEmpty("choices")) {
+			CompoundTag choice = (CompoundTag) tag;
+			Vec3 at = VoyageClient.at(choice);
+
+			if (at == null) {
+				continue;
+			}
+
+			at = at.add(Vec3.atLowerCornerOf(ActorScene.origin()));
+			double distance = at.distanceTo(eye);
+			float[] on = distance < 5.0 ? null : project(client, at, width, height);
+
+			if (on == null || on[0] < 14.0F || on[0] > width - 14.0F || on[1] < 14.0F || on[1] > height - 50.0F || HudArt.besideGoals(on[0], on[1], 6.0F)[0] != on[0]
+					|| HudArt.besideGoals(on[0], on[1], 6.0F)[1] != on[1]) {
+				continue;
+			}
+
+			float off = (float) Math.hypot(on[0] - width / 2.0F, on[1] - height / 2.0F);
+			boolean led = at.distanceToSqr(marked) < 0.01;
+
+			if (!led) {
+				HudArt.choice(ink, on[0], on[1], off < 34.0F ? 0.95F : 0.55F);
+			}
+
+			if (off < near) {
+				near = off;
+				best = on;
+				words = goalWords(choice.getStringOr("key", "")) + (led ? "" : ", " + Math.round(distance) + " m");
+			}
+		}
+
+		if (best != null) {
+			HudArt.chosen(ink, words, best[0], best[1]);
 		}
 	}
 

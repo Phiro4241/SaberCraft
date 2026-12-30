@@ -15,7 +15,7 @@ tp town.workshop.bench 0 0 -0.6; wait 20; use m7.note; talking 20; through; wait
 until at:m7.way 20
 wait 20; tp cove.path.foot 0 0 0
 until at:m7.cove 20
-at 83.6 77 463.4 150 5; wait 20; talk juna; talking 20; through 2 2
+at 83.4 77 462.4 -145 20; wait 20; talk juna; talking 20; through 2 2
 until at:m7.cloth 20
 wait 10; skip
 until at:m7.coil 20

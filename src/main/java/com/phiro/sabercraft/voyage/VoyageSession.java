@@ -918,12 +918,19 @@ public final class VoyageSession {
 		return by != null ? by.tide : tideAt(this.progress.hour);
 	}
 
-	private record TideHold(float tide) {
+	private record TideHold(float tide, boolean film) {
 	}
 
-	/** Holds the fog at a height until {@link #tideFree} (besides what the stage says). */
+	/** Holds the fog at a height until {@link #tideFree} (besides what the stage says); in a film: until that is over. */
 	public void tideHold(float tide) {
-		this.data.put(TideHold.class, new TideHold(tide));
+		this.data.put(TideHold.class, new TideHold(tide, this.film != null));
+	}
+
+	/** A film is over: the fog is as the stage and the hour want it again. */
+	void tideAfterFilm() {
+		if (this.data.get(TideHold.class) instanceof TideHold hold && hold.film) {
+			this.tideFree();
+		}
 	}
 
 	public void tideFree() {
@@ -2115,6 +2122,24 @@ public final class VoyageSession {
 		return door == null ? goal : new Goal(door, this.place);
 	}
 
+	/** Where each of the things is that one may choose between now, with its line in the list. */
+	private ListTag choices() {
+		ListTag choices = new ListTag();
+		Quest.Stage stage = this.stage(this.shown());
+
+		if (stage == null || stage.choices == null || !stage.goalPlace.equals(this.place)) {
+			return choices;
+		}
+
+		this.as(stage.quest.id, () -> stage.choices.apply(this).forEach((part, where) -> {
+			CompoundTag one = new CompoundTag();
+			put(one, where);
+			one.putString("key", stage.text() + "." + part);
+			choices.add(one);
+		}));
+		return choices;
+	}
+
 	private void tellActors(ServerPlayer player) {
 		if (this.listener != null || !ServerPlayNetworking.canSend(player, VoyageActorsPayload.TYPE)) {
 			return;
@@ -2340,6 +2365,8 @@ public final class VoyageSession {
 			at.putString("place", marker.place);
 			tag.put("marker", at);
 		}
+
+		tag.put("choices", this.choices());
 
 		for (Feature feature : Features.all()) {
 			feature.state(this, tag);

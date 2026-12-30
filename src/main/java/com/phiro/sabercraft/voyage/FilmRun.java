@@ -245,6 +245,7 @@ final class FilmRun {
 
 		if (this.session.film == this) {
 			this.session.film = null;
+			this.session.tideAfterFilm();
 		}
 
 		CompoundTag tag = new CompoundTag();

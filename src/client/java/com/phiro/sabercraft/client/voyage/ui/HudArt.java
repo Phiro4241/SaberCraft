@@ -350,6 +350,25 @@ public final class HudArt {
 		ink.pop();
 	}
 
+	/** One of several things to begin with: a small light where it is. */
+	public static void choice(Ink ink, float x, float y, float strong) {
+		ink.push().pale(strong);
+		ink.glow(x, y, 6.0F, Ink.tone(Sheet.LAMP, 0.30F));
+		ink.diamond(x, y, 3.4F, Ink.tone(0x04141A, 0.7F));
+		ink.path(new float[] {x, y - 3.4F, x + 3.4F, y, x, y + 3.4F, x - 3.4F, y}, true, 0.9F, Ink.tone(Sheet.LAMP, 1.0F));
+		ink.pop();
+	}
+
+	/** What the light is that one looks at: over it, on dark glass. */
+	public static void chosen(Ink ink, String words, float x, float y) {
+		float half = ink.width(words, Ink.TEXT) / 2.0F + 5.0F;
+		float right = y - 22.0F < goalsFoot ? goalsLeft - 4.0F : ink.width - 4.0F;
+		float cx = Math.max(half + 4.0F, Math.min(x, right - half));
+		int glass = Ink.tone(0x04141A, 0.62F);
+		ink.glass(cx - half, y - 22.0F, cx + half, y - 9.0F, 3.0F, glass, glass);
+		ink.middle(words, cx, y - 19.0F, Ink.tone(Sheet.LAMP, 0.95F), Ink.TEXT);
+	}
+
 	/** Where words over heads stand already in this picture. */
 	private static final List<float[]> SAID = new ArrayList<>();
 	/** Where low lines, notices and calls stand: words over heads keep off them (in the picture after). */

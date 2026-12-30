@@ -93,10 +93,30 @@ Checks that came with it and stay: `VoyageAudit` and `VoyageJumps` watch while a
 
 Saves of the version before go on: the planet is computed at every start and is never part of a save. A hundred saves from all over the chapter, written by the version before, were loaded with this one.
 
-## 5. Not tested, and known limits
+## 5. Second rework
+
+Played by hand up to the beginning of the eighth mission, the chapter came back with 32 points. Each was worked on where it was seen and looked for everywhere else. Without the story, in short:
+
+| What | How |
+| --- | --- |
+| Capital ships, fighters | New models with real proportions, windows, engines and depth; hulls to run into come from the same model (`voyage/hulls.txt`, written by `PlanetPreview --hulls`). |
+| Space | A flight has a planet with its atmosphere, a sun, a fleet at several distances and other ships at work; a collision throws the ship, sounds and shakes. |
+| The freighter from inside | Its windows show the sky the ship is in: the ground, space, hyperspace (`client/voyage/flight/SpaceWindows`). The hull is solid all round; signs and lights lead to the ramp; seats, beds and chairs fit every body. |
+| Things in the air | The search now knows layers over nothing and blocks with a gap below, and runs over the whole map, also after each change a mission makes. |
+| Speeder | It comes over the ground on a way it finds for itself and waits where a road leads to. |
+| Climbing | Hands and feet on rungs, nets and ledges; ladders can be left at the top and begun from there. |
+| Music | It follows what goes on (danger, alarm, fight, grief), with crossfades; ships are heard only where they are. |
+| Guidance | One goal at a time, said in general first. Whoever does not get on for about forty seconds is told the way and sees the marker. Where one may choose between several things, a small light shows each of them. |
+| Reading time | Cards between missions wait for the reader, the story stands still meanwhile, and lines stay by their length. |
+| People | Sit, lie, kneel and lean where there is something to do it on; turn towards whom they speak to; say only what can be seen. Whoever a scene needs somewhere else walks there or the picture goes dark. |
+| Title menu | A slow panorama of a real place of the planet, taken in the game (`client/menu/TitlePanorama`, `textures/gui/title/town_0..5.png`; the play command `around` takes the six sides). Buttons and the choice of the chapter are as they were. |
+
+New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not.
+
+## 6. Not tested, and known limits
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
 - **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
-- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played up to the end of the fourth mission, before the rework.
+- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played up to the end of the seventh mission, before the second rework (section 5).
 - **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.

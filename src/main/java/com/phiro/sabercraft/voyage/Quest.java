@@ -124,6 +124,8 @@ public final class Quest {
 		String goalWho = "";
 		/** Whether the marker is over {@link #goalWho} (not somewhere else, said later). */
 		boolean goalOver;
+		/** Where one goes for each of its parts, if one may choose between them (null: they are not shown one by one). */
+		@Nullable Function<VoyageSession, Map<String, Vec3>> choices;
 		/** Its text on the screen ({@code goal.<quest>.<stage>}), or none. */
 		boolean silent;
 		@Nullable Consumer<VoyageSession> enter;
@@ -200,6 +202,12 @@ public final class Quest {
 		public Stage goal(Function<VoyageSession, @Nullable Vec3> where) {
 			this.goalOver = false;
 			this.goal = where;
+			return this;
+		}
+
+		/** Of several things one begins with whichever one likes: where each of them is (by its part), besides the marker. */
+		public Stage choices(Function<VoyageSession, Map<String, Vec3>> where) {
+			this.choices = where;
 			return this;
 		}
 

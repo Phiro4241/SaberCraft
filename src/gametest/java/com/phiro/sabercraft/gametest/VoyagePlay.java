@@ -54,6 +54,7 @@ import com.phiro.sabercraft.voyage.Where;
  * heard [seconds] [hale]               waits until somebody speaks to the player (going along with that one)
  * walk 450.5 62 231.5 [12] [sneak]    on foot, with the keys, straight there (up steps as well);  see {@link VoyageSteps}
  * jump 455 70 245 [0.3] [walk]         runs off and jumps at the edge (so much before it), comes down there or it is a mistake
+ * leap 346.4 70 280.4 [4]              runs so many ticks, jumps, and jumps again in the air: from one boat to the next
  * climb 454 78 226 [14]                up a net, a ladder, rungs, until the feet are up there;  calm [20]: waits for the lull after a gust, holding on
  * gust [20]                            waits until a gust blows where the player stands (to walk or jump right into it);  vel: where, and how fast
  * go town.quay [seconds]               walks there (keys held, straight on), at most so long;  go x z [seconds]: to that point (or x,y,z)
@@ -419,7 +420,7 @@ public final class VoyagePlay {
 			case "look" -> this.look(words);
 			case "stone" -> this.stone(words);
 			case "vel" -> SaberCraft.LOGGER.info("PLAY vel {}", this.context.<String, RuntimeException>computeOnClient(client -> client.player.position() + " " + client.player.getDeltaMovement()));
-			case "walk", "jump", "climb", "calm", "gust" -> this.steps(words);
+			case "walk", "jump", "leap", "climb", "calm", "gust" -> this.steps(words);
 			case "go" -> {
 				String[] exact = first.split(",");
 
@@ -3059,6 +3060,7 @@ public final class VoyagePlay {
 		switch (words[0]) {
 			case "walk" -> steps.walk(goal, origin, number(words, 4, 12.0), command(words, 5).equals("sneak"));
 			case "jump" -> steps.jump(goal, origin, number(words, 4, 0.0), !command(words, 5).equals("walk"));
+			case "leap" -> steps.leap(goal, origin, (int) number(words, 4, 4.0));
 			case "climb" -> steps.climb(goal, origin, number(words, 4, 14.0));
 			case "gust" -> steps.gust(number(words, 1, 20.0));
 			default -> steps.calm(number(words, 1, 20.0));
@@ -3112,8 +3114,8 @@ public final class VoyagePlay {
 	private String describe() {
 		return this.host.computeOnServer(server -> {
 			VoyageSession s = Voyage.session(server.getPlayerList().getPlayers().getFirst());
-			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
-					s.pos().y, s.pos().z, s.hour(), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.brain != null
+			return s == null ? "not in the chapter" : String.format(Locale.ROOT, "%s at %.1f %.1f %.1f, hour %.1f, fog at %.1f, quests %s, flags %s, counts %s, actors %s", s.place(), s.pos().x,
+					s.pos().y, s.pos().z, s.hour(), VoyageSession.tideHeight(s.tide()), s.progress().quests, s.progress().flags, s.progress().counts, s.actors().stream().map(a -> a.brain != null
 							? String.format(Locale.ROOT, "%s(%.0f %.0f %.0f %s%s)", a.key, a.x, a.y, a.z, a.act, a.down() ? " down" : "") : a.key).toList());
 		});
 	}

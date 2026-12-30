@@ -55,6 +55,7 @@ final class VoyageSteps {
 	}
 
 	private void none() {
+		this.key(GLFW.GLFW_KEY_S, false);
 		this.key(GLFW.GLFW_KEY_W, false);
 		this.key(GLFW.GLFW_KEY_SPACE, false);
 		this.key(GLFW.GLFW_KEY_LEFT_CONTROL, false);
@@ -160,6 +161,74 @@ final class VoyageSteps {
 		}
 
 		throw new AssertionError("never came down at " + tell(goal, origin));
+	}
+
+	/** Runs so many ticks, jumps, and once more in the air at the top of it: from one thing that floats to the next. */
+	void leap(Vec3 goal, Vec3 origin, int run) {
+		Vec3 from = this.at(goal, 0.0).pos;
+		int aired = 0;
+		boolean again = false;
+
+		try {
+			this.key(GLFW.GLFW_KEY_W, true);
+			this.key(GLFW.GLFW_KEY_LEFT_CONTROL, true);
+
+			for (int i = 0; i < 160; i++) {
+				At now = this.at(goal, 0.0);
+				double left = goal.subtract(now.pos).horizontalDistance();
+				boolean past = goal.subtract(from).horizontal().normalize().dot(goal.subtract(now.pos).horizontal()) < now.speed.horizontalDistance() * 2.0;
+
+				if (aired == 0) {
+					this.key(GLFW.GLFW_KEY_SPACE, i >= run);
+					aired = !now.ground && i > run ? 1 : 0;
+				} else {
+					aired++;
+					again |= now.speed.y < 0.12;
+					// Where it carries one by itself: then one lets go, and a little too far means pulling back.
+					double carried = carried(now.pos.y - goal.y, now.speed);
+					boolean far = past || carried > left;
+					// (Let go of it in between, and only pressed again where it would not reach.)
+					this.key(GLFW.GLFW_KEY_SPACE, again && !far && left - carried > 1.2);
+					this.key(GLFW.GLFW_KEY_W, !far && left > 0.2);
+					this.key(GLFW.GLFW_KEY_S, past || carried > left + 0.4);
+
+					if (now.ground) {
+						SaberCraft.LOGGER.info("PLAY leap: {} -> {}, wanted {}", tell(from, origin), tell(now.pos, origin), tell(goal, origin));
+						this.none();
+						this.context.waitTicks(3);
+
+						if (Math.abs(now.pos.y - goal.y) > 1.2 || left > 2.2) {
+							throw new AssertionError("leapt to " + tell(now.pos, origin) + " instead of " + tell(goal, origin));
+						}
+
+						return;
+					}
+				}
+
+				this.context.waitTick();
+			}
+		} finally {
+			this.none();
+		}
+
+		throw new AssertionError("never came down at " + tell(goal, origin) + ", is at " + tell(this.at(goal, 0.0).pos, origin));
+	}
+
+	/** How far somebody in the air still comes without a key, until they are as low as that. */
+	private static double carried(double above, Vec3 speed) {
+		double y = above;
+		double fall = speed.y;
+		double way = 0.0;
+		double pace = speed.horizontalDistance();
+
+		for (int i = 0; i < 80 && (y > 0.0 || fall > 0.0); i++) {
+			y += fall;
+			way += pace;
+			fall = (fall - 0.08) * 0.98;
+			pace *= 0.91;
+		}
+
+		return way;
 	}
 
 	/** Up a net, a ladder, rungs: towards the wall and up, until the feet are where they should be. */
