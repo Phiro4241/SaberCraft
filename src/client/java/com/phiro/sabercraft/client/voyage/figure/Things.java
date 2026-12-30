@@ -357,6 +357,12 @@ final class Things {
 			t.near().tint(0x7A5A38).tile(PeopleTiles.WOOD).box(-0.22, 0.1, -0.15, 0.22, 0.14, 0.17, Tailor.SIDES).box(-0.22, -0.13, -0.15, 0.22, -0.09, 0.17, Tailor.SIDES);
 			t.far().tint(0xB08A56).tile(PeopleTiles.CRATE).box(-0.21, -0.14, -0.14, 0.21, 0.16, 0.16);
 		}).carry(2);
+		// The large grey ones a line of loading droids hands on (the same as they stand on the pile).
+		add("crate_dock", Hold.LOAD, t -> {
+			t.mid().tint(0xB9B3A6).tile(PeopleTiles.CRATE).box(-0.31, -0.24, -0.13, 0.31, 0.32, 0.44);
+			t.near().tint(0x6E675C).tile(PeopleTiles.WOOD).box(-0.32, 0.26, -0.14, 0.32, 0.32, 0.45, Tailor.SIDES).box(-0.32, -0.24, -0.14, 0.32, -0.18, 0.45, Tailor.SIDES);
+			t.far().tint(0xA8A296).tile(PeopleTiles.CRATE).box(-0.31, -0.24, -0.13, 0.31, 0.32, 0.44);
+		}).carry(2);
 		// Half a bar counter, broken off at one end: for somebody who is strong enough.
 		add("counter", Hold.LOAD, t -> {
 			t.mid().tint(0x8A5A34).tile(PeopleTiles.WOOD).box(-0.4, -0.34, -0.02, 0.4, 0.15, 0.13);

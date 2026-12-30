@@ -178,7 +178,7 @@ final class Shift {
 				Memory.turns(unit, across(i) + want, over ? 3.0F : 16.0F);
 			}
 
-			String held = has && line.part != Part.NOTHING && !over ? "crate" : "";
+			String held = has && line.part != Part.NOTHING && !over ? "crate_dock" : "";
 
 			if (!unit.held.equals(held)) {
 				unit.hold(held);
@@ -229,7 +229,7 @@ final class Shift {
 				s.hourTo(6.3, 1250);
 			}
 		} else {
-			Droid.lifts(s, "crate_wood:" + line.put % 4, GIVES.add(0.0, -0.4, -0.35), across(0));
+			Droid.lifts(s, "crate_wood:0", GIVES.add(0.0, -0.4, -0.35), across(0));
 		}
 
 		s.unspot("s3.take");
@@ -249,8 +249,8 @@ final class Shift {
 			int at = line.put;
 			Vec3 to = new Vec3(339.7 - at % 3 * 1.05, Memory.F + at / 3 * 0.9, 364.25 + (at / 3 % 2) * 0.12);
 			float yaw = at * 37 % 14 - 7;
-			Droid.puts(s, "crate_wood:" + at % 4, to, yaw, () -> {
-				Memory.crate(s, "s3.put." + at, at % 4, to.x, to.y, to.z, yaw);
+			Droid.puts(s, "crate_wood:0", to, yaw, () -> {
+				Memory.crate(s, "s3.put." + at, 0, to.x, to.y, to.z, yaw);
 				s.sound("voyage.door_wood", PALLET, 0.7F, 0.62F);
 				s.effect("dust", new Vec3(PALLET.x, Memory.F + 0.1, PALLET.z), 0.35);
 			});
