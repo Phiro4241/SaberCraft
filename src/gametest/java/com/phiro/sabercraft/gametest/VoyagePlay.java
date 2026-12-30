@@ -169,47 +169,49 @@ public final class VoyagePlay {
 		com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = true;
 	}
 
-	/** Where the planet round the player is not as the map with what the story shows on it (but doors, which open and shut). */
+	/** Where the planet round the player is not as the map with what the story shows on it (but doors, which open and shut): in the world, and as the player sees it. */
 	private List<String> stands(int far) {
-		return this.compute(s -> {
-			List<String> found = new ArrayList<>();
-			net.minecraft.server.level.ServerLevel level = s.level(Where.PLANET);
-			net.minecraft.world.level.ChunkPos me = s.player().chunkPosition();
+		if (!this.compute(s -> s.on(Where.PLANET))) {
+			return new ArrayList<>();
+		}
 
-			if (!s.on(Where.PLANET)) {
-				return found;
-			}
+		List<String> found = this.compute(s -> stands(s.player().chunkPosition(), far, "", s.level(Where.PLANET).getChunkSource()::getChunkNow));
+		found.addAll(this.context.computeOnClient(client -> stands(client.player.chunkPosition(), far, "seen: ",
+				(x, z) -> client.level.getChunkSource().getChunk(x, z, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, false))));
+		return found;
+	}
 
-			int index = com.phiro.sabercraft.planet.Osmara.index(s.player().getBlockX());
-			net.minecraft.core.BlockPos origin = com.phiro.sabercraft.planet.Osmara.origin(index);
+	private static List<String> stands(net.minecraft.world.level.ChunkPos me, int far, String where, java.util.function.BiFunction<Integer, Integer, net.minecraft.world.level.chunk.@Nullable LevelChunk> chunks) {
+		List<String> found = new ArrayList<>();
+		int index = com.phiro.sabercraft.planet.Osmara.index(me.getMinBlockX());
+		net.minecraft.core.BlockPos origin = com.phiro.sabercraft.planet.Osmara.origin(index);
 
-			for (int cx = me.x() - far; cx <= me.x() + far; cx++) {
-				for (int cz = me.z() - far; cz <= me.z() + far; cz++) {
-					net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+		for (int cx = me.x() - far; cx <= me.x() + far; cx++) {
+			for (int cz = me.z() - far; cz <= me.z() + far; cz++) {
+				net.minecraft.world.level.chunk.LevelChunk chunk = chunks.apply(cx, cz);
 
-					if (chunk == null) {
-						continue;
-					}
+				if (chunk == null) {
+					continue;
+				}
 
-					java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> wanted = new java.util.HashMap<>();
-					OsmaraMap.get().chunk(cx - (origin.getX() >> 4), cz - (origin.getZ() >> 4), com.phiro.sabercraft.planet.OsmaraWorld.shown(index), (x, y, z, state) -> wanted.put(new net.minecraft.core.BlockPos(x, y, z), state));
+				java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> wanted = new java.util.HashMap<>();
+				OsmaraMap.get().chunk(cx - (origin.getX() >> 4), cz - (origin.getZ() >> 4), com.phiro.sabercraft.planet.OsmaraWorld.shown(index), (x, y, z, state) -> wanted.put(new net.minecraft.core.BlockPos(x, y, z), state));
 
-					for (int y = 0; y < com.phiro.sabercraft.planet.Osmara.HEIGHT; y++) {
-						for (int i = 0; i < 256; i++) {
-							net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos((cx << 4) - origin.getX() + (i & 15), y, (cz << 4) - origin.getZ() + (i >> 4));
-							net.minecraft.world.level.block.state.BlockState is = chunk.getBlockState(at.offset(origin));
-							net.minecraft.world.level.block.state.BlockState should = wanted.getOrDefault(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+				for (int y = 0; y < com.phiro.sabercraft.planet.Osmara.HEIGHT; y++) {
+					for (int i = 0; i < 256; i++) {
+						net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos((cx << 4) - origin.getX() + (i & 15), y, (cz << 4) - origin.getZ() + (i >> 4));
+						net.minecraft.world.level.block.state.BlockState is = chunk.getBlockState(at.offset(origin));
+						net.minecraft.world.level.block.state.BlockState should = wanted.getOrDefault(at, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
 
-							if (is != should && is.getBlock() != should.getBlock()) {
-								found.add(at.toShortString() + " " + is.getBlock() + " for " + should.getBlock());
-							}
+						if (is != should && (is.getBlock() != should.getBlock() || is.is(net.minecraft.world.level.block.Blocks.LIGHT))) {
+							found.add(where + at.toShortString() + " " + is.getBlock() + " for " + should.getBlock());
 						}
 					}
 				}
 			}
+		}
 
-			return found;
-		});
+		return found;
 	}
 
 	/** Plays it all. What fails is thrown at the end of the first failing command. */
