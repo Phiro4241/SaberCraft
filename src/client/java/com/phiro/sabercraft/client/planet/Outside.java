@@ -157,7 +157,9 @@ public final class Outside {
 		float weather = OsmaraClient.weather(1.0F);
 		float grey = OsmaraSky.grey();
 		Set<String> overlays = Set.copyOf(OsmaraClient.overlays());
-		OutsideMesh old = mesh != null && mesh.overlays.equals(overlays) ? mesh : null;
+		var models = client.getModelManager().getBlockStateModelSet();
+		// (Other resource packs: other pictures in other places on the sheet.)
+		OutsideMesh old = mesh != null && mesh.models == models && mesh.overlays.equals(overlays) ? mesh : null;
 		double later = Math.abs(hour - litAt);
 
 		boolean again = corners == null && OutsidePlain.wanted();
@@ -166,7 +168,6 @@ public final class Outside {
 			return;
 		}
 
-		var models = client.getModelManager().getBlockStateModelSet();
 		var colours = client.getBlockColors();
 		float gamma = client.options.gamma().get().floatValue();
 		Thread thread = new Thread(() -> {

@@ -84,6 +84,8 @@ final class OutsideMesh {
 	final Quads clear = new Quads();
 	/** The overlays that were shown when it was worked out. */
 	final Set<String> overlays;
+	/** The models it was drawn with. */
+	final BlockStateModelSet models;
 	private final int x0;
 	private final int z0;
 	private final Vec3 middle;
@@ -96,7 +98,8 @@ final class OutsideMesh {
 	private boolean[] dense = new boolean[256];
 	private byte[] damp = new byte[256];
 
-	private OutsideMesh(Vec3 middle, List<Vec3> eyes, Set<String> overlays) {
+	private OutsideMesh(BlockStateModelSet models, Vec3 middle, List<Vec3> eyes, Set<String> overlays) {
+		this.models = models;
 		this.middle = middle;
 		this.eyes = eyes;
 		this.overlays = overlays;
@@ -112,7 +115,7 @@ final class OutsideMesh {
 
 	/** {@code middle}: what the places of the corners are measured from; {@code eyes}: from where one looks (the planet's map). */
 	static OutsideMesh make(BlockStateModelSet models, BlockColors colours, Vec3 middle, List<Vec3> eyes, Set<String> overlays) {
-		OutsideMesh mesh = new OutsideMesh(middle, eyes, Set.copyOf(overlays));
+		OutsideMesh mesh = new OutsideMesh(models, middle, eyes, Set.copyOf(overlays));
 		worker = Thread.currentThread();
 
 		try {

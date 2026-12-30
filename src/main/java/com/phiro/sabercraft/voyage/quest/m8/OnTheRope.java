@@ -23,7 +23,7 @@ final class OnTheRope {
 	/** The way: from the cantina over the market and the square, through the gatehouse, down to the ship. */
 	private static final List<Vec3> WAY = List.of(
 			new Vec3(291.5, 86.0, 271.4), new Vec3(289.4, 86.0, 263.0), new Vec3(274.5, 86.0, 255.5), new Vec3(277.5, 87.0, 243.5), new Vec3(284.4, 87.0, 241.4),
-			new Vec3(292.5, 86.0, 239.5), new Vec3(301.5, 86.0, 238.5), new Vec3(305.6, 83.0, 230.8), new Vec3(311.4, 80.0, 229.4));
+			new Vec3(292.5, 86.0, 239.5), new Vec3(301.5, 86.0, 238.5), new Vec3(305.4, 83.0, 232.9), new Vec3(311.4, 80.0, 229.4));
 	private static final String[] LOOKS = {"elin", "child:3", "child:8", "pip", "child:11", "child:5", "child:14", "merrit"};
 	private static final double APART = 1.35;
 	private static final double SPEED = 0.098;
