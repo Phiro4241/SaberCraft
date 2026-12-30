@@ -204,10 +204,12 @@ public final class FalconInterior extends InteriorPlan {
 
 	/** Phase 18: the height of the couch's cushion over the floor, and where its back begins (radius from the table). */
 	public static final double COUCH_SEAT = 0.45;
+	/** Where in the couch's depth its back begins, 0 (the edge at the table) to 1. */
+	public static final double COUCH_LEAN = 0.5;
 	/** Phase 19: the height of the couch's back and of the game table's top (as drawn). */
 	public static final double COUCH_TOP = 1.15;
 	public static final double TABLE_TOP = 0.77;
-	public static final double COUCH_BACK = COUCH_IN + (COUCH_OUT - COUCH_IN) * 0.72;
+	public static final double COUCH_BACK = COUCH_IN + (COUCH_OUT - COUCH_IN) * COUCH_LEAN;
 
 	/** Phase 18: whether a point (plot space) is in the couch's back, seen from above. */
 	public static boolean inCouchBack(double x, double z) {

@@ -367,8 +367,8 @@ final class FalconRooms {
 		Vector3f o0 = new Vector3f(tx + Mth.cos(a0 * Mth.DEG_TO_RAD) * rOut, 0, tz + Mth.sin(a0 * Mth.DEG_TO_RAD) * rOut);
 		Vector3f o1 = new Vector3f(tx + Mth.cos(a1 * Mth.DEG_TO_RAD) * rOut, 0, tz + Mth.sin(a1 * Mth.DEG_TO_RAD) * rOut);
 		// (A thick back: whoever sits there with their legs before the seat leans on it.)
-		Vector3f m0 = new Vector3f(i0).lerp(o0, 0.5F);
-		Vector3f m1 = new Vector3f(i1).lerp(o1, 0.5F);
+		Vector3f m0 = new Vector3f(i0).lerp(o0, (float) COUCH_LEAN);
+		Vector3f m1 = new Vector3f(i1).lerp(o1, (float) COUCH_LEAN);
 		// The seat.
 		b.polyFacing(java.util.List.of(y(i0, seat), y(i1, seat), y(m1, seat), y(m0, seat)), new Vector3f(0, 1, 0));
 		b.polyFacing(java.util.List.of(y(i0, seat), y(i1, seat), y(i1, Y0), y(i0, Y0)), new Vector3f(i0.x + i1.x - 2 * tx, 0, i0.z + i1.z - 2 * tz).negate());
@@ -383,7 +383,7 @@ final class FalconRooms {
 		float s = Mth.sin(a * Mth.DEG_TO_RAD);
 		Vector3f i = new Vector3f(tx + c * 2.4F, 0, tz + s * 2.4F);
 		Vector3f o = new Vector3f(tx + c * 3.25F, 0, tz + s * 3.25F);
-		Vector3f m = new Vector3f(i).lerp(o, 0.5F);
+		Vector3f m = new Vector3f(i).lerp(o, (float) COUCH_LEAN);
 		float seat = Y0 + 0.45F;
 		float back = Y0 + 1.15F;
 		// The tangent round the table: the way the angle grows.

@@ -17,6 +17,10 @@ public interface InteriorVisuals {
 	/** Everything that stands still. */
 	void build(MeshBuilder b);
 
+	/** What stands still, but is not always there: a hatch that is shut in flight (Phase 34; for checks, it is drawn with what moves). */
+	default void shut(MeshBuilder b) {
+	}
+
 	/** Everything that moves, at that time in seconds. */
 	default void animate(MeshBuilder b, float seconds) {
 	}

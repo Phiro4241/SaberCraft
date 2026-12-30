@@ -625,6 +625,11 @@ public final class FalconVisuals implements InteriorVisuals {
 		b.cylinder(new Vector3f(x1, 7.5F, 35.5F), new Vector3f(0.8F, 0, 0), 3.0F, 2.8F, 16, 2.0F, false, true);
 	}
 
+	@Override
+	public void shut(MeshBuilder b) {
+		hatch(b);
+	}
+
 	/** The outer hatch at the foot of the ramp: closed in flight, open while the ship stands on the ground (Phase 34). */
 	private static void hatch(MeshBuilder b) {
 		if (com.phiro.sabercraft.client.planet.Outside.aboard()) {
