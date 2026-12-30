@@ -10,6 +10,7 @@ import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.quest.Side;
 
 /**
@@ -48,9 +49,12 @@ final class Tag {
 		int lifted;
 		double carried;
 		boolean boy;
+		boolean sits;
 		boolean up;
 		boolean am;
 		int called;
+		/** How often they have asked whether he sleeps. */
+		int calls;
 		int near = -1;
 	}
 
@@ -154,8 +158,9 @@ final class Tag {
 		} else if (game.still == 90 && game.called == 3) {
 			game.called = 4;
 			Droid.line(s, 206);
-		} else if (game.still > 0 && game.still % 130 == 0 && game.caught < CATCHES) {
-			s.bark("s3.kid." + s.random.nextInt(KIDS), "s3.tag2.6");
+		} else if (game.still > 0 && game.still % 130 == 0 && game.caught < CATCHES && s.every("s3.calling", 460)) {
+			// (One of the three things children say to somebody who does not move, never the same again and again.)
+			s.bark("s3.kid." + s.random.nextInt(KIDS), "s3.tag2." + new int[] {6, 4, 5}[game.calls++ % 3]);
 		}
 	}
 
@@ -411,18 +416,63 @@ final class Tag {
 
 	// --- Up here it does not count ---------------------------------------------------------------------------------------------------------
 
+	/** One more comes running from where nobody looks just now, and climbs onto the crate. */
 	private static void boy(VoyageSession s, Game game) {
 		game.boy = true;
-		Actor boy = Memory.figure(s, "s3.boy", "child:2", CRATE.x, CRATE.z, Where.look(CRATE, s.pos()), "boy", 31);
-		perch(boy, CRATE, 8.0F, boy.yaw);
+		Vec3 from = new Vec3(EAST - 0.6, Memory.F, 361.6);
+
+		for (double[] at : new double[][] {{355.0, 361.6}, {344.0, 361.0}, {354.4, 359.6}, {338.0, 361.0}, {346.4, 365.0}, {337.0, 364.6}}) {
+			if (free(s, at[0], at[1]) && !Battle.watched(s, new Vec3(at[0], Memory.F, at[1]))) {
+				from = new Vec3(at[0], Memory.F, at[1]);
+				break;
+			}
+		}
+
+		Vec3 beside = CRATE.add(from.subtract(CRATE).normalize().scale(1.05));
+		Actor boy = Memory.figure(s, "s3.boy", "child:2", from.x, from.z, Where.look(from, CRATE), "boy", 31);
+		boy.radius = 0.0F;
+		s.walk(boy, new Where(Where.PLANET, beside, Where.look(beside, CRATE)), 4.2, () -> climbs(s, game));
+		// (Should anybody keep him from it.)
+		s.after(140, () -> climbs(s, game));
+	}
+
+	private static void climbs(VoyageSession s, Game game) {
+		Actor boy = s.actor("s3.boy");
+
+		if (boy == null || game.sits) {
+			return;
+		}
+
+		game.sits = true;
+		boy.stop();
+		Vec3 from = boy.pos();
+		perch(boy, CRATE, 8.0F, Where.look(CRATE, s.pos()));
+		Vec3 seat = boy.pos();
 		s.sound("voyage.door_wood", CRATE, 0.6F, 1.3F);
-		s.after(16, () -> {
+
+		for (int i = 0; i <= 9; i++) {
+			double t = i / 9.0;
+			Runnable hop = () -> {
+				Vec3 now = from.lerp(seat, t);
+				boy.x = now.x;
+				boy.y = now.y + Math.sin(Math.PI * t) * 0.35;
+				boy.z = now.z;
+			};
+
+			if (i == 0) {
+				hop.run();
+			} else {
+				s.after(i, hop);
+			}
+		}
+
+		s.after(24, () -> {
 			// Something small, against his head.
 			s.sound("droid.step", s.pos(), 0.7F, 1.9F);
 			s.shake(0.25, 6);
 			Droid.line(s, 213);
 		});
-		s.after(60, () -> {
+		s.after(64, () -> {
 			boy.act("wave");
 			s.bark("s3.boy", "s3.tag2.10");
 		});

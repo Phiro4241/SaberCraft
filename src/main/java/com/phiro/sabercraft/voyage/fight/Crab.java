@@ -4,6 +4,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 
 /**
@@ -41,7 +42,9 @@ public final class Crab extends Foe {
 		Actor a = this.actor;
 
 		if (this.rock) {
-			boolean near = a.distance(s.pos()) < (s.player().isShiftKeyDown() ? WAKES * 0.45 : WAKES) && !s.has("tmp.unseen");
+			// (Whoever drives past is gone before it has its legs out: then it stays a rock.)
+			boolean past = Vehicles.riding(s) && s.player().getKnownMovement().horizontalDistance() > 0.2;
+			boolean near = a.distance(s.pos()) < (s.player().isShiftKeyDown() ? WAKES * 0.45 : WAKES) && !past && !s.has("tmp.unseen");
 
 			if (near || this.relentless) {
 				this.wake(s);
