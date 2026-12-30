@@ -47,12 +47,12 @@ dax: Ich trau niemandem, der auf meinem Schiff erst den Stuhl abwischt, bevor er
 [ch1.trust.hale] dax: Du hast ihm schon mal vertraut. Ich sag das nicht als Vorwurf. Na ja, doch, eigentlich schon. | You trusted him once before. I'm not blaming you. Well, actually, I am a bit.
 
 == r.dax.seat
-[done:m3] <<about dax 4>>
+[done:m3] <<about dax 4 sits>>
 dax: Ich erzähl dir jetzt was, und du machst keinen Spruch. Die Sprüche mache ich. | I'm going to tell you something, and you're not going to make a joke. I make the jokes.
 * Versprochen. | Promise.
 * Kommt drauf an. | Depends. -> END
 dax: Als ich neun war, wurde unsere Station geräumt. Es gab nur noch ein Schiff und viel zu viele Leute. Ich hatte keinen Platz. Da ist ein Mann aufgestanden und hat gesagt: Nimm meinen, ich nehme das nächste Schiff. | When I was nine, our station was evacuated. There was one ship left and far too many people. I didn't have a seat. Then a man got up and said: take mine, I'll catch the next ship.
-~: Er klopft auf die Armlehne neben sich, als säße der Mann noch da. | He pats the armrest beside him as if the man were still sitting there. <<does dax pat>>
+~: Er klopft auf den Platz neben sich, als säße der Mann noch da. | He pats the seat beside him as if the man were still sitting there. <<does dax pat>>
 * Und kam das nächste Schiff? | And did the next ship come?
 * Wie hieß er? | What was his name? -> name
 dax: Nein. Es gab kein nächstes. Und ich glaube, das hat er gewusst. <<set res.dax.seat>> | No. There was no next ship. And I think he knew that.

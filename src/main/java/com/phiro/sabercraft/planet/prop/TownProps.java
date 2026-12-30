@@ -68,6 +68,10 @@ public final class TownProps {
 		}
 
 		PropType.declare("boat_bar", bar);
+		PropType.declare("ship_plate");
+		PropType.declare("cold_tea");
+		PropType.declare("two_glasses");
+		PropType.declare("spy_receiver");
 		PropType.declare("holo_anchor");
 		PropType.declare("bell_great");
 		PropType.declare("well_pulley");

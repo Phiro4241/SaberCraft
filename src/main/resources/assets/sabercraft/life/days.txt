@@ -218,6 +218,7 @@
 0 upper.house4.bed
 6.8 upper.house4.table.seat eat:bread+read:letter 50-80
 8 upper.tarn.desk.seat write:pen+read:letter+think 80-130 | upper.tarn.desk read:letter+think 30-50 | upper.registry write:pen+read:book 30-50 | upper.hall.mirror nod+think 40-60 ?!done:m6 | upper.balcony lookout+think 25-40
+8.1 [done:m8, !done:m10] upper.square ~carry:bucket stretch+think 40-60 | upper.hall.mirror look+think 15-25 | upper.square+1,2 ~carry:bucket talk+nod 30-45 | upper.tarn.desk.seat write:pen+think 50-80
 11.8 upper.square talk+nod 30-45 | upper.gate talk+lookout 25-40 | town.checkpoint+1.6,1 talk+nod 30-45 ?!done:m8
 13 upper.hall.seat eat:bread+think 40-60
 13.8 upper.tarn.desk.seat write:pen+think 80-130 | upper.registry write:pen 30-50 | upper.hall.mirror nod+think 40-60 ?!done:m6 | upper.tarn.guest talk+nod 30-45 | upper.balcony lookout 25-40

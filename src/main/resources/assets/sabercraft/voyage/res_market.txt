@@ -520,14 +520,14 @@ caro: Jeden Abend! Außer, wenn die Gäste mit Bechern werfen. | Every evening! 
 caro: Ich war auf Tournee, acht Planeten in neun Tagen. Dann ging hier unser Transporter kaputt. Ich habe zum ersten Mal seit Jahren ausgeschlafen und bin geblieben. | I was on tour, eight planets in nine days. Then our transport broke down here. I had my first good night's sleep in years, and I stayed.
 
 == r.caro.after3
-[done:m3, !done:m4] <<about caro 6>>
+[done:m3, !done:m4] <<about caro 6 at:town.cantina.stool4>>
 caro: Du warst auf der Salzebene! Wie klingt es da draußen? | You've been out on the salt flats! What does it sound like there?
 * Ganz still. | It's completely quiet.
 * In der Hitze knackt das Salz. | The salt cracks in the heat. -> crack
 caro: Richtige Stille! Hier in der Bar habe ich die schon lange nicht mehr gehört. | Real quiet! I haven't heard that in this bar for a long time.
 -> END
 @crack
-~: Sie klopft das Knacken auf dem Tisch nach. Es klingt genau so. | She taps out the cracking on the table. It sounds exactly like it. <<does caro drum>>
+~: Sie klopft das Knacken auf der Theke nach. Es klingt genau so. | She taps out the cracking on the bar. It sounds exactly like it. <<does caro drum>>
 
 == r.caro.after4
 [done:m4, !done:m6] <<about caro 6>>

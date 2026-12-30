@@ -257,7 +257,7 @@ merrit: Komm morgen wieder vorbei. Ich kenne noch viele Geschichten über diese 
 
 == m1.town.juna
 [m1.juna] -> again
-~: Jemand liegt unter einem halb zerlegten Speeder. Nur die Stiefel schauen heraus. | Somebody's lying under a half-dismantled speeder. All you can see is a pair of boots.
+~: Vor der Werkstatt steht eine junge Mechanikerin und wischt sich mit einem Lappen das Öl von den Händen. | A young mechanic is standing in front of the workshop, wiping the oil off her hands with a rag.
 juna: Ich hab schon zu! Komm morgen wieder. Außer es brennt. | I'm closed! Come back tomorrow. Unless something's on fire.
 * Unser Schiff brennt ein bisschen. | Our ship's on fire a little.
 * Ich wollte nur mal schauen. | I just wanted a look. -> look

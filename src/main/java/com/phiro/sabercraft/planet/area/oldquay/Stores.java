@@ -142,7 +142,7 @@ final class Stores {
 		// Number after number, tied up and labelled: the luggage.
 		c.prop("oq_board", 320.6, F, 340.4, 180, 1);
 		c.prop("table_plank", 320.4, F, 338.4, 180, 0);
-		c.prop("desk_papers", 320.2, F + 0.76, 338.4, 180, 1);
+		c.prop("desk_things", 320.2, F + 0.76, 338.4, 0, 1);
 		c.prop("stool", 320.3, F, 339.3, 0, 0);
 		luggage(c, 317.8, 322.4, 329.6, 330.8);
 		luggage(c, 323.4, 327.2, 329.6, 331.9);
@@ -324,7 +324,7 @@ final class Stores {
 		Building.weather(c, x0, F, z0, x1, top, z1, 0.6, 3482);
 		Building.join(c, x0 - 1, F, z0 - 2, x1 + 1, top + 2, z1 + 1);
 		c.prop("table_plank", 328.9, F, 363.6, 90, 0);
-		c.prop("desk_papers", 328.9, F + 0.76, 363.3, 90, 0);
+		c.prop("desk_things", 328.9, F + 0.76, 363.3, 90, 0);
 		c.prop("radio", 328.95, F + 0.76, 364.2, 90, 1);
 		c.prop("chair_wood", 327.9, F, 363.6, -80, 2);
 		c.prop("oq_papers", 328.4, F, 364.8, 30, 4);

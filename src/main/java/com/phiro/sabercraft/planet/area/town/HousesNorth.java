@@ -72,7 +72,8 @@ final class HousesNorth {
 		c.set(280, y + 1, 222, Blocks.GLASS_PANE);
 		c.set(281, y + 1, 222, Blocks.GLASS_PANE);
 		c.set(287, y + 1, 222, Blocks.GLASS_PANE);
-		c.prop("desk_papers", 287.2, y, 225.2, 90, 0);
+		c.prop("desk_papers", 287.2, y, 225.2, -90, 0);
+		c.prop("cold_tea", 287.3, y + 0.785, 225.62, 60, 0);
 		TownKit.seat(c, "chair_wood", 288.2, y, 225.2, 90, 2, "medic.desk.seat");
 		TownKit.mark(c, "medic.desk", 288.3, y, 224.0, 90);
 		TownKit.wall(c, "medicine_cabinet", 289, y + 1.1, 226, W, 0);

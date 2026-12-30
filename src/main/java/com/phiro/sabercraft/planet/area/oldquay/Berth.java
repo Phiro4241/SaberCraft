@@ -107,7 +107,7 @@ final class Berth {
 
 		c.prop("oq_board", 341.4, F, 357.7, 0, 0);
 		c.prop("table_plank", 343.6, F, 358.1, 0, 0);
-		c.prop("desk_papers", 343.4, F + 0.76, 358.1, 0, 2);
+		c.prop("desk_things", 343.4, F + 0.76, 358.1, 0, 2);
 		c.prop("oq_papers", 344.6, F, 359.2, 60, 2);
 		c.prop("oq_papers", 350.8, F, 360.4, 10, 6);
 		c.prop("oq_papers", 354.2, F, 364.6, 0, 1);

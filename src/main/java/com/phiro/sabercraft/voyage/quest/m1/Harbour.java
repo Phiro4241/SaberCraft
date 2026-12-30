@@ -156,10 +156,12 @@ public final class Harbour {
 		s.cast("denn", Where.map(299.6, 86.0, 236.6, -80.0F)).act("read").hold("datapad");
 		guard(s);
 		// The market packs up.
-		s.cast("nilo", Where.of("town.market.nilo.front").facing(-60.0F)).act("carry").hold("crate");
+		// (Side by side, and not a word between them.)
+		Where pasks = Where.of("town.market.bexa.front");
+		s.cast("nilo", pasks.step(1.25, 0.0, 0.1).facing(pasks.yaw() + 25.0F)).act("carry").hold("crate");
 		s.cast("bexa", "town.market.bexa.front").act("count");
 		s.cast("merrit", "town.quay.bench.seat").pose(Actor.Pose.SIT).act("smoke");
-		s.cast("juna", Where.of("town.workshop.gate").step(0.0, 0.0, 1.0)).act("scrub").hold("tool");
+		s.cast("juna", Where.of("town.workshop.gate").step(0.0, 0.0, 1.0)).act("wipe").hold("rag");
 
 		if (!s.has("met.pip")) {
 			s.cast("pip", Where.map(326.0, 86.0, 266.6, 90.0F)).act("whistle");

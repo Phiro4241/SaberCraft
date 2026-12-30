@@ -179,6 +179,9 @@ final class CantinaHouse {
 		Building.span(c, "span_nets", 293.8, GALLERY + 3.6, 275.6, 300.4, GALLERY + 3.4, 281.6, 2);
 		TownKit.wall(c, "figurehead", 289, HALL + 2, 284, S, 1);
 
+		// Behind the bar, where everybody on the stools looks: the name plate of a ship Marl does not have any more.
+		c.prop("ship_plate", 297.5, HALL + 2.05, 283.98, 180, 0);
+
 		// Tables in the corners.
 		c.prop("table_round", 288.1, HALL, 276.3, 0, 1);
 		c.prop("cups", 288.2, HALL + 0.77, 276.2, 0, 1);

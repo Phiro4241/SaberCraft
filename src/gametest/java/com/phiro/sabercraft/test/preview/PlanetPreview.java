@@ -324,6 +324,7 @@ public final class PlanetPreview {
 				// (Where one has to duck to get on.)
 				case "--brows" -> code = PlanetBrows.run();
 				case "--thin" -> code = PlanetThin.run();
+				case "--piled" -> code = PlanetPiled.run();
 				case "--lost" -> PlanetCheck.lost();
 				case "--hanging" -> PlanetCheck.hanging();
 				case "--stairs" -> {

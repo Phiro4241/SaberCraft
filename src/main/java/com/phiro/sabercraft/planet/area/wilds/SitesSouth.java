@@ -480,7 +480,7 @@ final class SitesSouth {
 		g.put("tent", x - 3.6, z + 1.6, 250, 2);
 		g.put("w_tripod", x + 2.6, z - 2.2, 200, 1);
 		g.put("table_plank", x + 0.6, z + 1.8, 0, 1);
-		g.c.prop("desk_papers", x + 0.6, g.feet(x, z) + 0.78, z + 1.8, 0, 2);
+		g.c.prop("desk_things", x + 0.6, g.feet(x, z) + 0.77, z + 1.8, 0, 2);
 		g.put("stool", x + 0.6, z + 3.0, 180, 2);
 		g.put("chest", x - 1.6, z + 3.6, 20, 2);
 		g.put("campfire_off", x - 0.6, z - 1.8, 0, 1);

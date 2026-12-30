@@ -65,7 +65,7 @@ final class School {
 
 		At a = new At(c, x0 + 1, y, z0 + 1);
 		// Desks in two rows and a half, looking to the board on the west ... and out of the window.
-		a.p("slate_board", 0.7, 0, 3.9, -90, 0).p("globe_sea", 0.8, 0, 6.6, 0, 1).p("desk_papers", 1.4, 0, 1.4, -90, 0).p("chair_wood", 0.6, 0, 1.4, -90, 1);
+		a.p("slate_board", 0.7, 0, 3.9, -90, 0).p("globe_sea", 0.8, 0, 6.6, 0, 1).p("desk_papers", 1.4, 0, 1.4, 90, 0).p("chair_wood", 0.6, 0, 1.4, -90, 1);
 		a.p("school_desk", 3.6, 0, 1.9, 90, 0).p("school_desk", 3.6, 0, 3.9, 90, 1).p("school_desk", 3.6, 0, 5.9, 90, 2);
 		a.p("school_desk", 5.4, 0, 3.9, 90, 3).p("school_desk", 5.4, 0, 5.9, 90, 5);
 		a.l("stove_small", 5.6, 0, 7.2, 180, 1).p("basket", 4.4, 0, 7.4, 0, 1);

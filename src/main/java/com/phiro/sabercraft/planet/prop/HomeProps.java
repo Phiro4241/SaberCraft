@@ -119,6 +119,7 @@ public final class HomeProps {
 		PropType.declare("harmonium", -0.62, 0, -0.32, 0.62, 1.05, 0.33);
 		PropType.declare("net_table", -0.75, 0, -0.35, 0.75, 0.76, 0.35);
 		PropType.declare("desk_papers", -0.7, 0, -0.35, 0.7, 0.78, 0.33);
+		PropType.declare("desk_things");
 		PropType.declare("radio");
 
 		// The medic, bars, the stage, the droid bench.

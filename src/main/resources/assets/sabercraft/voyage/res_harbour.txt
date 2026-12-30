@@ -374,7 +374,7 @@ juna: Erst mal nirgendwohin. Hier brauchen jetzt alle Boote, und keiner weiß, w
 -> END
 @stay
 juna: Nur, bis alle hier ein Boot haben! Danach fliege ich. Vielleicht. | Only till everybody's got a boat! Then I'll go. Perhaps.
-~: Hinter ihr steht unter einer Plane ein halb fertiges Boot mit viel zu vielen Triebwerken. | Behind her, under a tarpaulin, is a half-finished boat with far too many engines.
+~: Sie zeigt dir ihre Zeichnung: ein Boot mit viel zu vielen Triebwerken. | She shows you her drawing: a boat with far too many engines. <<does juna showpage:drawing>>
 
 == r.juna.menu
 ~: Juna schraubt weiter, während sie redet. | Juna goes on working while she talks. <<does juna work>>

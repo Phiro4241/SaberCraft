@@ -154,7 +154,7 @@ tarn: Meistens: „Selbstverständlich.“ So bekommen sie, was sie wollen, und 
 tarn: Sie dürfen gern bleiben. Aber fallen Sie bitte nicht auf. Wenn es Ärger gibt, trifft es die ganze Stadt. | You're welcome to stay. But please don't attract attention. If there's trouble, the whole town will suffer for it.
 
 == r.tarn.after1
-[done:m1, !done:m3] <<about tarn 6>>
+[done:m1, !done:m3] <<about tarn 6 at:upper.tarn.desk>>
 tarn: Man hat mir gesagt, dass gestern in Marls Bar das alte Lied gesungen wurde. | I'm told that somebody sang the old song in Marl's bar last night.
 * Es war nur ein Droide. | It was only a droid.
 * Ist das verboten? | Is that forbidden? -> law
@@ -203,7 +203,7 @@ tarn: Eigentlich müsste ich wütend auf Sie sein. Aber ich habe heute Nacht zum
 
 == r.tarn.after6
 [done:m6, !done:m8] <<about tarn 6 at:upper.tarn.desk>>
-~: Vor Tarn liegt die leere Akte über die Nacht, in der die Kinder verschwanden. | In front of Tarn lies the empty file about the night the children disappeared. <<does tarn look@down>>
+~: Tarn hält die Akte über die Nacht, in der die Kinder verschwanden. Sie ist leer. | Tarn is holding the file about the night the children disappeared. It is empty. <<does tarn look:tome@down>>
 tarn: Ich war damals dreißig und Schreiber im Rathaus. In jener Nacht habe ich an jede Tür in der Stadt geklopft. | I was thirty then, a clerk in the town hall. That night I knocked on every door in town.
 * Um zu helfen? | To help?
 * Was haben Sie gesagt? | What did you say? -> said

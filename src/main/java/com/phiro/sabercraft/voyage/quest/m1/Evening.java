@@ -66,6 +66,9 @@ public final class Evening {
 		s.cast("rorrak", "town.cantina.booth3.seat").pose(Actor.Pose.SIT).act("eat");
 		s.cast("m1.plates", "prop:plates:0", Where.map(298.02, 84.77, 285.08, 0.0F));
 		s.cast("m1.meal", "prop:meal:0", Where.map(297.92, 84.77, 285.38, -90.0F));
+		s.cast("m1.glasses", "prop:two_glasses", Where.map(303.1, 84.77, 283.3, 0.0F));
+		s.cast("m1.receiver", "prop:spy_receiver", Where.map(288.33, 90.42, 281.25, 90.0F));
+		s.cast("m1.supper", "prop:meal:0", Where.map(288.38, 90.42, 280.8, 90.0F));
 		s.cast("pip", Where.map(290.25, 84.0, 280.3, -60.0F)).act("talk").hold("shell");
 		s.cast("r2v7", DROID);
 
@@ -181,6 +184,8 @@ public final class Evening {
 		s.cast("r2v7", DROID);
 		s.cast("m1.plates", "prop:plates:0", Where.map(298.02, 84.77, 285.08, 0.0F));
 		s.dismiss("m1.meal");
+		s.dismiss("m1.receiver");
+		s.dismiss("m1.supper");
 
 		if (s.has("ch1.opt.prisoner")) {
 			s.cast("tamsin", "town.cantina.stool4.seat").pose(Actor.Pose.SIT).act("crossed");

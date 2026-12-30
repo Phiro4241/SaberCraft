@@ -53,6 +53,7 @@ final class HomeThings {
 		PropModels.add("harmonium", Kit.of(HomeThings::harmonium));
 		PropModels.add("net_table", Kit.of(HomeThings::netTable));
 		PropModels.add("desk_papers", Kit.of(HomeThings::desk));
+		PropModels.add("desk_things", Kit.of(HomeThings::onDesk));
 		PropModels.add("radio", Kit.of(HomeThings::radio));
 		PropModels.add("holo_table", Kit.of(k -> holoTable(k, true)));
 		PropModels.add("holo_table_off", Kit.of(k -> holoTable(k, false)));
@@ -953,6 +954,18 @@ final class HomeThings {
 		}
 
 		k.mat(HomeTiles.TABLE_TOP, c).bev(-0.7, 0.72, -0.35, 0.7, 0.78, 0.33, 0.012, Kit.ALL);
+		papers(k);
+	}
+
+	/** The same without the desk under it: what lies upon a table somebody writes at. */
+	private static void onDesk(Kit k) {
+		k.at(0, -0.78, 0);
+		papers(k);
+		k.end();
+	}
+
+	private static void papers(Kit k) {
+		int c = HomeModels.wood(k, 1);
 		k.mat(CommonTiles.LEATHER, 0xFF5C7C70).onTop(-0.38, -0.12, 0.3, 0.3, 0.783, 0, 0, 0.9, 0.7);
 
 		for (int i = 0; i < 6; i++) {

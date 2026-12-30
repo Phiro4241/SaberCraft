@@ -137,7 +137,7 @@ elin: Heute haben schon hundertneunzehn Leute geweint. Aber die meisten vor Freu
 
 == r.elin.after10
 [done:m10] <<about elin 6>>
-~: Elin hat ein kleines Heft. Auf dem Umschlag steht: „WER RAUSFÄHRT UND WER WIEDERKOMMT“. | Elin has a small notebook. The cover says: "WHO GOES OUT AND WHO COMES BACK". <<does elin look@hands>>
+~: Elin hat ein kleines Heft. Auf dem Umschlag steht: „WER RAUSFÄHRT UND WER WIEDERKOMMT“. | Elin has a small notebook. The cover says: "WHO GOES OUT AND WHO COMES BACK". <<does elin look:book@down>>
 elin: Sefa schreibt die Schiffe auf, und ich darf die Möwen aufschreiben! | Sefa writes down the ships, and I'm allowed to write down the gulls!
 * Wie viele sind es? | How many are there?
 * Und die Schiffe? | And the ships? -> ships
@@ -174,7 +174,7 @@ wenna: Dein linker Schuh quietscht. Wer blind ist, hört gut hin. | Your left sh
 ~: Sie hält dir die offene Hand hin. An deinen Schuhen klebt Salz vom alten Hafen. Das will sie haben. | She holds out her open hand. There is salt from the old harbour on your shoes. That is what she wants. <<does wenna openhand>>
 * (Ihr etwas Salz geben.) | (Give her some of the salt.)
 * Ich war im Wrack der „Zweites Versprechen“. | I was in the wreck of the Second Promise. -> ship
-~: Sie zerreibt das Salz zwischen den Fingern und riecht daran. Dann legt sie es vorsichtig auf die Fensterbank. | She rubs the salt between her fingers and smells it. Then she puts it carefully on the windowsill. <<does wenna rubfingers*1.8, smell*1.8, putdown>>
+~: Sie zerreibt das Salz zwischen den Fingern und riecht daran. Dann steckt sie es vorsichtig in ihre Tasche. | She rubs the salt between her fingers and smells it. Then she puts it carefully in her pocket. <<does wenna rubfingers*1.8, smell*1.8, pocket>>
 wenna: Du warst im Wrack. Dort gibt es achtundzwanzig Sitze. So erzählt man es jedenfalls. | You were in the wreck. There are twenty-eight seats in it. Or so people say.
 * Woher weißt du das so genau? | How do you know that so exactly?
 wenna: Ich bin alt. Alte Leute wissen so etwas. Und jetzt trink deinen Tee. | I'm old. Old people know that kind of thing. Now drink your tea.
@@ -194,7 +194,7 @@ wenna: Nein. Eine Lampe im Fenster ist ein Versprechen: Hier wartet jemand auf d
 ~: Mehr will sie dazu nicht sagen. | She won't say any more about it.
 
 == r.wenna.after4
-[done:m4, !done:m6] <<about wenna 6>>
+[done:m4, !done:m6] <<about wenna 6 at:light.table>>
 wenna: Ich habe gestern ein Kind singen gehört. Ein Mädchen, sechs oder sieben Jahre alt. | I heard a child singing yesterday. A girl, six or seven years old.
 * Das kannst du von hier oben hören? | You can hear that from up here?
 * Sie heißt Elin. | Her name's Elin. -> elin

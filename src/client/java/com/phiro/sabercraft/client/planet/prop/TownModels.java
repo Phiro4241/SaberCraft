@@ -19,6 +19,10 @@ final class TownModels {
 
 	static void init() {
 		PropModels.add("boat_bar", Kit.of(TownModels::boatBar));
+		PropModels.add("ship_plate", Kit.of(TownModels::shipPlate));
+		PropModels.add("cold_tea", Kit.of(TownModels::coldTea));
+		PropModels.add("two_glasses", Kit.of(TownModels::twoGlasses));
+		PropModels.add("spy_receiver", Kit.of(TownModels::receiver));
 		PropModels.add("holo_anchor", Kit.of(TownModels::holoAnchor));
 		PropModels.add("bell_great", Kit.of(TownModels::bellGreat));
 		PropModels.add("well_pulley", Kit.of(TownModels::wellPulley));
@@ -58,6 +62,68 @@ final class TownModels {
 		double y = keel + (r - keel) * (1 - Math.pow(Math.cos(a), 0.85));
 		double z = (t - 0.5) * TownProps.BAR_LONG + (s - 1) * 0.75 * Math.pow(Math.max(0.0, (t - 0.6) / 0.4), 2);
 		return Kit.p(side * x, y, z - (t > 0.92 ? in : 0));
+	}
+
+	/** The name plate of a ship that is gone: riveted sheet on two hooks, a strip of cloth tape right over the name, so that only the edges of the letters look out. */
+	private static void shipPlate(Kit k) {
+		k.mat(CommonTiles.STEEL, 0xFFC8B088).bev(-0.49, 0, 0.012, 0.49, 0.3, 0.04, 0.012);
+		k.mat(CommonTiles.PAINT, 0xFF8C3E30).box(-0.45, 0.04, 0.04, 0.45, 0.26, 0.046, Kit.SOUTH);
+
+		for (int i = 0; i < 4; i++) {
+			double x = i % 2 == 0 ? -0.478 : 0.46;
+			double y = i < 2 ? 0.014 : 0.268;
+			k.mat(CommonTiles.STEEL, 0xFFF0E0B8).box(x, y, 0.04, x + 0.018, y + 0.018, 0.05);
+		}
+
+		// The letters: what is left of them above and below the tape.
+		for (int i = 0; i < 12; i++) {
+			double x = -0.41 + i * 0.07;
+			k.mat(CommonTiles.PAINT, 0xFFF0E0B8).box(x, 0.06, 0.046, x + 0.026 + 0.026 * k.r(i), 0.24, 0.05, Kit.SOUTH);
+		}
+
+		k.at(0, 0.15, 0.052, 0, 0, 1.6).mat(CommonTiles.CANVAS, 0xFFB8B0A0).box(-0.45, -0.056, 0, 0.42, 0.052, 0.006).end();
+		k.at(0.08, 0.142, 0.058, 0, 0, -2.4).mat(CommonTiles.CANVAS, 0xFFC8C0AC).box(-0.28, -0.046, 0, 0.38, 0.05, 0.005).end();
+
+		// The hooks it hangs from.
+		for (int s = -1; s <= 1; s += 2) {
+			k.mat(CommonTiles.STEEL, 0xFF6C6458).bar(s * 0.36, 0.29, 0.026, s * 0.36, 0.39, 0.0, 0.009, 0.009, 4);
+		}
+	}
+
+	/** A full glass and beside it an empty one, turned upside down. */
+	private static void twoGlasses(Kit k) {
+		k.mat(CommonTiles.STEEL, 0xFFC4D8DC).latheAt(-0.075, 0, 0.0, 10, 0.03, 0, 0.034, 0.004, 0.041, 0.115, 0.037, 0.115);
+		k.mat(CommonTiles.WATER_DARK, 0xFFE0A048).disc(-0.075, 0.1, 0.0, 0.037, 10, true);
+		k.mat(CommonTiles.STEEL, 0xFFC4D8DC).latheAt(0.075, 0, 0.02, 10, 0.041, 0, 0.034, 0.111, 0.03, 0.115, 0, 0.115);
+	}
+
+	/** A small receiver somebody built herself, and at the edge of the table a bird, scratched into the wood a moment ago: the shavings still lie there. */
+	private static void receiver(Kit k) {
+		k.mat(CommonTiles.PAINT, 0xFF4A5250).bev(-0.09, 0, -0.055, 0.09, 0.05, 0.055, 0.008);
+		k.mat(CommonTiles.STEEL, 0xFFB8BCB8).box(-0.07, 0.05, -0.035, 0.0, 0.056, 0.035).latheAt(0.05, 0.05, 0.02, 8, 0.016, 0, 0.016, 0.014, 0, 0.014);
+		k.mat(CommonTiles.STEEL, 0xFFD8D8D0).bar(0.075, 0.05, -0.04, 0.12, 0.27, -0.07, 0.004, 0.003, 4);
+		k.mat(CommonTiles.PAINT, 0xFFFFB040).box(0.03, 0.05, -0.02, 0.042, 0.06, -0.008);
+
+		// The bird: two strokes for the wings, one for the body; pale, fresh wood.
+		k.at(0.0, 0.003, 0.2).mat(CommonTiles.PAINT, 0xFFF0D8A8);
+		k.bar(-0.055, 0, -0.02, -0.02, 0, -0.035, 0.0035, 0.0035, 3).bar(-0.02, 0, -0.035, 0.0, 0, 0.0, 0.0035, 0.0035, 3);
+		k.bar(0.055, 0, -0.02, 0.02, 0, -0.035, 0.0035, 0.0035, 3).bar(0.02, 0, -0.035, 0.0, 0, 0.0, 0.0035, 0.0035, 3).bar(0.0, 0, 0.0, 0.0, 0, 0.03, 0.0035, 0.0035, 3);
+
+		for (int i = 0; i < 7; i++) {
+			k.at(k.r(i, -0.09, 0.09), 0.002, k.r(i + 9, -0.05, 0.05), k.r(i + 20, 0, 360)).box(-0.012, 0, -0.003, 0.012, 0.004, 0.003).end();
+		}
+
+		k.end();
+	}
+
+	/** Three mugs of tea that went cold half full, on a desk. */
+	private static void coldTea(Kit k) {
+		double[][] at = {{-0.13, 0.05}, {0.02, -0.08}, {0.15, 0.06}};
+
+		for (int i = 0; i < at.length; i++) {
+			HomeKitchen.cup(k, at[i][0], 0, at[i][1], 1 + i * 2, true);
+			k.mat(CommonTiles.WATER_DARK, 0xFFA07040).disc(at[i][0], 0.05, at[i][1], 0.034, 8, true);
+		}
 	}
 
 	/** A fishing boat that carries a bar round its gunwale; whoever pours stands in it and gets in over the stern. Its mast holds the bottles. */
