@@ -275,9 +275,9 @@ public final class Room {
 		return pose != Actor.Pose.SIT && pose != Actor.Pose.LIE && pose != Actor.Pose.GROUND;
 	}
 
-	/** Whether that is somebody (or a droid) with a body: beasts, ships and what flies have their own rules. */
+	/** Whether that is somebody (or a droid) with a body: beasts, ships, what flies and who is in somebody's arms (no radius) have their own rules. */
 	public static boolean body(Actor a) {
-		return !a.hidden && !a.down() && !a.solid && a.pose != Actor.Pose.SWIM && a.side != Actor.Side.WILD && a.radius < 0.7F && a.height < 2.6F && (a.height > 1.0F || Folk.droid(a.look)) && !a.look.endsWith(":helmet") && People.known(a.look);
+		return !a.hidden && !a.down() && !a.solid && a.radius > 0.0F && a.pose != Actor.Pose.SWIM && a.side != Actor.Side.WILD && a.radius < 0.7F && a.height < 2.6F && (a.height > 1.0F || Folk.droid(a.look)) && !a.look.endsWith(":helmet") && People.known(a.look);
 	}
 
 	/** Who stays where they are: the more, the less one can ask it of them to stand somewhere else. */
