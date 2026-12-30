@@ -27,7 +27,8 @@ import com.phiro.sabercraft.client.render.ShaderCompat;
 /**
  * Phase 34: the view out of the ship ({@link Outside}) in its plain form, for players with a shader pack: the same
  * piece of the planet and a sky of a few colours, drawn as things in the world like any other, large and far enough
- * off that the ship stands before them. (The pack does the light and the haze.)
+ * off that the ship stands before them. (The pack does the light and the haze.) With an Iris that lets the pack rest
+ * aboard ({@code IrisPipelineMixin}) the full view is drawn instead.
  */
 final class OutsidePlain {
 	/** So many times as large and as far as it is: what is right behind a window stays behind it. */

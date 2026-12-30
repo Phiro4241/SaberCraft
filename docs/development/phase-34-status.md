@@ -72,7 +72,7 @@ Before and after the rework (section 4), the same twelve places, each version tw
 
 Two runs of the same version often differ by a fifth, so there is no difference to be seen; at most the square costs a little more (7 %). A server tick took between 0.8 and 2.5 ms on the planet, mostly a little over 1 ms with both.
 
-**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space, or looks out of the ship's windows there, and goes on afterwards.)
+**Sodium** 0.9.4: fourteen places of the planet by day and night, a ship and a film were photographed with and without it. The pictures are the same. **Iris** 1.11.4 with the shader pack Complementary Reimagined r5.10.1: eleven of these places, a film, a flight and the way back to the ground were photographed, without a fault in the picture. (A pack knows only the sky of a world with ground, so it rests while one flies through space or is aboard the ship, where it would draw a violet sky behind every window, and goes on afterwards.)
 
 ## 4. Rework after the first play tests
 
