@@ -8,7 +8,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -108,6 +107,7 @@ public final class SpaceWindows {
 		PoseStack pose = context.poseStack();
 		pose.pushPose();
 		pose.mulPose(turn(seconds));
+		MeshPainter.Look look = MeshPainter.Look.of(client);
 
 		for (int i = 0; i < TurretBattle.FLEET.length; i++) {
 			MeshPainter painter = FLEET.get(i);
@@ -123,7 +123,11 @@ public final class SpaceWindows {
 			pose.pushPose();
 			pose.translate(at.x, at.y, at.z);
 			pose.scale(NEAR, NEAR, NEAR);
-			painter.submit(context.submitNodeCollector(), pose, (float) seconds, false);
+
+			if (FlightScene.seen(painter.box(), pose.last().pose(), Vec3.ZERO, look)) {
+				painter.submitSeen(context.submitNodeCollector(), pose, (float) seconds, look);
+			}
+
 			pose.popPose();
 		}
 

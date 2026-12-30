@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.tiles.TechTiles;
 import com.phiro.sabercraft.client.planet.PropModels;
+import com.phiro.sabercraft.client.voyage.flight.FlightPreview;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.OsmaraMap;
@@ -76,6 +77,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
  * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
+ * --seen convoy,gate,wreck,relay,turret  whether the pictures of these fights in space miss anything one would see
  * </pre>
  */
 public final class PlanetPreview {
@@ -277,6 +279,7 @@ public final class PlanetPreview {
 
 					PlanetFloats.cells(at);
 				}
+				case "--seen" -> code |= FlightPreview.seen(args[++i]);
 				case "--settle" -> code = PlanetFloats.settle(args[++i], args[++i]);
 				case "--loose" -> code = PlanetFloats.loose(args[++i]);
 				case "--mark-loose" -> markLoose = true;

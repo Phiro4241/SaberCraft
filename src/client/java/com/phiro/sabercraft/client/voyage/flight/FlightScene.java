@@ -57,11 +57,7 @@ final class FlightScene {
 		MeshPainter free = new MeshPainter();
 		battle.draw(free.pen().space(SpaceSky.SUN, AMBIENT), eye, partial);
 		quads = free.quads();
-		float wide = (float) client.getWindow().getWidth() / Math.max(1, client.getWindow().getHeight());
-		double half = Math.toRadians(client.gameRenderer.mainCamera().getFov() * 0.5);
-		// Half the angle from corner to corner of the picture.
-		double corner = Math.atan(Math.tan(half) * Math.sqrt(1.0 + wide * wide)) + 0.05;
-		Vector3f ahead = eye.ahead();
+		MeshPainter.Look look = MeshPainter.Look.of(client, eye.ahead());
 		battle.kept((name, maker, lie) -> {
 			MeshPainter painter = KEPT.get(name);
 
@@ -71,14 +67,14 @@ final class FlightScene {
 				KEPT.put(name, painter);
 			}
 
-			if (painter.isEmpty() || !seen(painter.box(), lie, eye.at(), ahead, corner)) {
+			if (painter.isEmpty() || !seen(painter.box(), lie, eye.at(), look)) {
 				return;
 			}
 
 			quads += painter.quads();
 			pose.pushPose();
 			pose.mulPose(lie);
-			painter.submit(context.submitNodeCollector(), pose, seconds, false);
+			painter.submitSeen(context.submitNodeCollector(), pose, seconds, look);
 			pose.popPose();
 		}, eye, partial);
 
@@ -90,7 +86,7 @@ final class FlightScene {
 	}
 
 	/** Whether anything of a box can be in the picture. */
-	private static boolean seen(float[] box, Matrix4f lie, Vec3 eye, Vector3f ahead, double corner) {
+	static boolean seen(float[] box, Matrix4f lie, Vec3 eye, MeshPainter.Look look) {
 		Vector3f middle = lie.transformPosition(new Vector3f((box[0] + box[3]) * 0.5F, (box[1] + box[4]) * 0.5F, (box[2] + box[5]) * 0.5F));
 		double scale = Math.sqrt(lie.m00() * lie.m00() + lie.m01() * lie.m01() + lie.m02() * lie.m02());
 		double r = 0.5 * scale * Math.sqrt(sq(box[3] - box[0]) + sq(box[4] - box[1]) + sq(box[5] - box[2]));
@@ -103,8 +99,8 @@ final class FlightScene {
 			return true;
 		}
 
-		double off = Math.acos(Mth.clamp((dx * ahead.x + dy * ahead.y + dz * ahead.z) / far, -1.0, 1.0));
-		return off - Math.asin(r / far) < corner;
+		double off = Math.acos(Mth.clamp((dx * look.ahead().x + dy * look.ahead().y + dz * look.ahead().z) / far, -1.0, 1.0));
+		return off - Math.asin(r / far) < look.corner();
 	}
 
 	private static double sq(double v) {

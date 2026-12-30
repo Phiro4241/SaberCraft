@@ -4,6 +4,10 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+
+import org.joml.Vector3f;
+
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
@@ -77,6 +81,36 @@ public final class MeshPainter {
 			boolean alpha = layer == MeshBuilder.Layer.GLASS || layer == MeshBuilder.Layer.HOLO;
 			collector.submitCustomGeometry(pose, InteriorScene.renderType(layer), (at, buffer) -> mesh.emit(at, buffer, (anim, quad) -> InteriorScene.factor(anim, quad, seconds),
 					alpha));
+		});
+	}
+
+	/** The way the camera looks, half the angle from corner to corner of its picture and the angle of one pixel (radians). */
+	public record Look(Vector3f ahead, double corner, double pixel) {
+		/** That of the game's camera; {@code ahead}: the way it looks. */
+		public static Look of(Minecraft client, Vector3f ahead) {
+			double high = Math.tan(Math.toRadians(client.gameRenderer.mainCamera().getFov() * 0.5));
+			double wide = (double) client.getWindow().getWidth() / Math.max(1, client.getWindow().getHeight());
+			return new Look(ahead, Math.atan(high * Math.sqrt(1.0 + wide * wide)) + 0.05, high * 2.0 / Math.max(1, client.getWindow().getHeight()));
+		}
+
+		public static Look of(Minecraft client) {
+			return of(client, new Vector3f(client.gameRenderer.mainCamera().forwardVector()));
+		}
+	}
+
+	/**
+	 * As {@link #submit} for a large thing that stays as it is: only what the eye can see of it is worked out for the
+	 * picture. The pose must lead to the camera (it is at zero).
+	 */
+	public void submitSeen(SubmitNodeCollector collector, PoseStack pose, float seconds, Look look) {
+		this.meshes.forEach((layer, mesh) -> {
+			if (mesh.isEmpty()) {
+				return;
+			}
+
+			boolean alpha = layer == MeshBuilder.Layer.GLASS || layer == MeshBuilder.Layer.HOLO;
+			collector.submitCustomGeometry(pose, InteriorScene.renderType(layer), (at, buffer) -> mesh.emit(at, buffer, (anim, quad) -> InteriorScene.factor(anim, quad, seconds),
+					alpha, 1.0F, 1.0F, null, Mesh.Sight.of(at.pose(), layer != MeshBuilder.Layer.SOLID, look)));
 		});
 	}
 }

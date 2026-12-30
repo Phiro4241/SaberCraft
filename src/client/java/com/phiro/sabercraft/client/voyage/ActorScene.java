@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshPainter;
+import com.phiro.sabercraft.client.interior.Still;
 import com.phiro.sabercraft.client.render.ShaderCompat;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 
@@ -208,6 +209,7 @@ public final class ActorScene {
 		com.phiro.sabercraft.client.voyage.figure.Figures.level(level, origin);
 		MeshPainter painter = new MeshPainter();
 		MeshBuilder b = painter.pen();
+		Still.begin();
 		drawn = 0;
 
 		for (ActorView actor : ACTORS.values()) {
@@ -241,15 +243,17 @@ public final class ActorScene {
 			}
 		}
 
-		if (painter.isEmpty()) {
-			return;
-		}
-
-		painter.light(level, origin, Math.max(FilmPlayer.light(partial), TalkScreen.light(partial)));
 		PoseStack pose = context.poseStack();
+		float seconds = (level.getGameTime() % 72000L + partial) / 20.0F;
 		pose.pushPose();
 		pose.translate(corner.x - camera.x, corner.y - camera.y, corner.z - camera.z);
-		painter.submit(context.submitNodeCollector(), pose, (level.getGameTime() % 72000L + partial) / 20.0F, shadow);
+		Still.submit(context.submitNodeCollector(), pose, seconds, shadow ? null : MeshPainter.Look.of(client));
+
+		if (!painter.isEmpty()) {
+			painter.light(level, origin, Math.max(FilmPlayer.light(partial), TalkScreen.light(partial)));
+			painter.submit(context.submitNodeCollector(), pose, seconds, shadow);
+		}
+
 		pose.popPose();
 	}
 

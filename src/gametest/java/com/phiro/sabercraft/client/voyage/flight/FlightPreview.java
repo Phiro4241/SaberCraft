@@ -1,15 +1,20 @@
 package com.phiro.sabercraft.client.voyage.flight;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.interior.MeshPainter;
+import com.phiro.sabercraft.client.interior.SeenCheck;
 
 /** Phase 34: plays a fight in space without the game, for its pictures. Only for the preview tool. */
 public final class FlightPreview {
@@ -228,5 +233,51 @@ public final class FlightPreview {
 		Battle.Eye from = eye;
 		this.battle.kept((name, maker, pose) -> maker.accept(new MeshBuilder(sink).space(SpaceSky.SUN, FlightScene.AMBIENT).multiply(new Matrix4f(pose))), from, 1.0F);
 		return new Picture(eye.at(), eye.yaw(), eye.pitch(), eye.roll(), this.battle.fov(1.0F), quads);
+	}
+
+	/** Whether anything one would see is left out of the large ships and wrecks of these fights (see {@link SeenCheck}): four pictures of each, 1920 by 1080. */
+	public static int seen(String fights) {
+		int width = 1920;
+		int height = 1080;
+		int faults = 0;
+
+		for (String fight : fights.split(",")) {
+			FlightPreview play = new FlightPreview(fight);
+			Map<String, MeshPainter> kept = new HashMap<>();
+
+			for (int i = 0; i < 4; i++) {
+				play.on(i == 0 ? 60 : 110, false, false);
+				Battle.Eye eye = play.battle.eye(1.0F);
+				double fov = Math.toRadians(70.0 * play.battle.fov(1.0F));
+				MeshPainter.Look look = new MeshPainter.Look(eye.ahead(), Math.atan(Math.tan(fov * 0.5) * Math.hypot(1.0, (double) width / height)) + 0.05, Math.tan(fov * 0.5) * 2.0 / height);
+				Matrix4f view = new Matrix4f().lookAlong(eye.ahead(), new Vector3f(0.0F, 1.0F, 0.0F));
+				SeenCheck all = new SeenCheck(width, height, fov);
+				SeenCheck some = new SeenCheck(width, height, fov);
+				play.battle.kept((name, maker, lie) -> {
+					MeshPainter painter = kept.computeIfAbsent(name, n -> {
+						MeshPainter made = new MeshPainter();
+						maker.accept(made.pen().space(SpaceSky.SUN, FlightScene.AMBIENT));
+						return made;
+					});
+
+					if (painter.isEmpty()) {
+						return;
+					}
+
+					Matrix4f pose = new Matrix4f().translate((float) -eye.at().x, (float) -eye.at().y, (float) -eye.at().z).mul(lie);
+					all.draw(painter, pose, view, look, false);
+
+					if (FlightScene.seen(painter.box(), lie, eye.at(), look)) {
+						some.draw(painter, pose, view, look, true);
+					}
+				}, eye, 1.0F);
+				SeenCheck.Difference d = all.to(some);
+				boolean fault = d.pixels() > 200 || d.patch() > 4;
+				faults += fault ? 1 : 0;
+				System.out.println((fault ? "FAULT " : "") + fight + " " + play.time() + ": " + d.left() + " of " + d.quads() + " quads, " + d.pixels() + " pixels differ, at most " + d.patch() + " side by side");
+			}
+		}
+
+		return faults == 0 ? 0 : 1;
 	}
 }
