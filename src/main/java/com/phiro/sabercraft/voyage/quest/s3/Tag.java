@@ -28,7 +28,9 @@ final class Tag {
 	private static final double NORTH = 358.8;
 	private static final double SOUTH = 365.6;
 	private static final Vec3 CRATE = new Vec3(349.6, Memory.F, 364.8);
-	private static final double RISE = 0.82;
+	/** How high its lid is, and how high somebody's seat is above where they sit. */
+	private static final double LID = 0.72;
+	private static final double SEAT = 0.5;
 	/** Further away than this they come after him on a way of their own. */
 	private static final double FAR = 9.0;
 	/** So far from one another at least. */
@@ -408,7 +410,7 @@ final class Tag {
 	private static void boy(VoyageSession s, Game game) {
 		game.boy = true;
 		Actor boy = Memory.figure(s, "s3.boy", "child:2", CRATE.x, CRATE.z, Where.look(CRATE, s.pos()), "boy", 31);
-		boy.y = CRATE.y + RISE;
+		perch(boy, CRATE, 8.0F, boy.yaw);
 		s.sound("voyage.door_wood", CRATE, 0.6F, 1.3F);
 		s.after(16, () -> {
 			// Something small, against his head.
@@ -439,6 +441,22 @@ final class Tag {
 		s.after(90, () -> s.bark("s3.kid.4", "s3.tag2.12"));
 	}
 
+	/** He sits on the lid of the crate that stands (or is held) there and is turned like that, his feet over the edge he looks to. */
+	private static void perch(Actor boy, Vec3 crate, float turned, float yaw) {
+		double off = Math.toRadians(yaw - turned);
+		double edge = Math.min(0.49 / Math.max(0.01, Math.abs(Math.sin(off))), 0.37 / Math.max(0.01, Math.abs(Math.cos(off))));
+		double out = Math.max(0.0, edge - 0.26);
+		double rad = Math.toRadians(yaw);
+		boy.x = crate.x - Math.sin(rad) * out;
+		boy.y = crate.y + LID - SEAT;
+		boy.z = crate.z + Math.cos(rad) * out;
+		// (He stays up there: nobody sets him down on the floor, and he pushes nobody back who holds him.)
+		boy.radius = 0.0F;
+		boy.pose(Actor.Pose.SIT);
+		boy.yaw = yaw;
+		boy.headYaw = yaw;
+	}
+
 	/** The boy sits on the crate, the crate is in his arms, and he may go wherever he likes with both. */
 	private static void carries(VoyageSession s, Game game, Vec3 me) {
 		Actor boy = s.actor("s3.boy");
@@ -450,18 +468,14 @@ final class Tag {
 		}
 
 		Vec3 ahead = Droid.ahead(s);
-		double rise = Math.min(1.0, game.lifted / 16.0);
 		// (Where he will be when the client shows it: on the way, that is a little further on.)
 		game.going = game.going.lerp(me.subtract(game.last), 0.25);
 		double in = Droid.eased(game.lifted);
-		boy.x = Mth.lerp(in, CRATE.x, me.x + ahead.x * 1.12 + game.going.x * 3.5);
-		boy.z = Mth.lerp(in, CRATE.z, me.z + ahead.z * 1.12 + game.going.z * 3.5);
-		boy.y = me.y + 0.42 + rise * 0.55 + Math.sin(s.time() * 0.2) * 0.015;
-		// (Who is in one's arms does not push one back.)
-		boy.radius = 0.0F;
-		boy.pose(Actor.Pose.SIT);
-		boy.yaw = s.player().getYRot() + (game.lifted > 200 ? 180.0F : 150.0F);
-		boy.headYaw = boy.yaw;
+		// (The crate is in his arms as the eye of the player sees it: a little higher where he looks up.)
+		double high = Droid.HOLDS + Math.sin(Math.toRadians(-s.player().getXRot())) * 0.35;
+		Vec3 arms = new Vec3(me.x + ahead.x * 0.98 + game.going.x * 3.5, me.y + high, me.z + ahead.z * 0.98 + game.going.z * 3.5);
+		float yaw = s.player().getYRot();
+		perch(boy, CRATE.lerp(arms, in).add(0.0, Math.sin(Math.PI * in) * 0.2, 0.0), yaw, yaw + (game.lifted > 200 ? 180.0F : 150.0F));
 
 		if (game.lifted % 60 == 30) {
 			s.sound("voyage.voice_high_" + (1 + s.random.nextInt(4)), boy.eye(), 0.8F, 1.0F);

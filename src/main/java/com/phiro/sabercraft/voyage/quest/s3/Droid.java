@@ -38,6 +38,8 @@ final class Droid {
 	static final int OUT = 4;
 	/** So long a thing is on its way into his arms, or out of them. */
 	private static final int TAKES = 9;
+	/** How high above his feet what he carries has its underside. */
+	static final double HOLDS = 0.3;
 	private static final String DOWN = "s3.down";
 	private static final Identifier ID = SaberCraft.id("voyage_droid");
 	private static final Set<UUID> NOW = new HashSet<>();

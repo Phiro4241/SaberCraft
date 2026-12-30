@@ -1353,7 +1353,7 @@ public final class PlanetFloats {
 	}
 
 	/** What is seen of a prop, as its model has it: neither turned nor moved. */
-	static List<float[]> local(OsmaraMap.Prop prop) {
+	public static List<float[]> local(OsmaraMap.Prop prop) {
 		return quads(prop.type().id, b -> PropModels.draw(b, prop));
 	}
 

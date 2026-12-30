@@ -1,12 +1,12 @@
 # When everything is over: the world goes on, and any mission can be told once more without losing the story.
 soft
 enter m4.home c2.hale.saved,c2.tamsin,c2.corin,c2.stroud.free,c2.taken.elin,c2.lamp.lit,c2.jorin.home,c2.town=6,skills,has.lamp
-wait 40; ui finish m4; wait 60; expect at:m5.morning; skip; wait 20
-ui finish m5; wait 60; expect at:m6.supper
+wait 40; ui finish m4; until at:m5.morning 300; skip; wait 20
+ui finish m5; until at:m6.supper 300
 run add m5.ring 7; run add m5.mirrors 3; run add m5.mother.phase 3; run set c2.jorin.spoke
-ui finish m6; wait 60; skip
+ui finish m6; until active:m7 300; skip
 run add m6.truth.at 7; run add m6.things 4; run add m6.looks 3
-ui finish m7; wait 60; skip; ui finish m8; wait 60; skip; ui finish m9; wait 60; skip
+ui finish m7; until active:m8 300; skip; ui finish m8; until active:m9 300; skip; ui finish m9; until active:m10 300; skip
 expect at:m10.farewell
 stage m10.pages; skip; wait 40
 until chapter2.done 60

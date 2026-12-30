@@ -50,6 +50,7 @@ final class FilmWatch {
 		if (film == null) {
 			if (client.player.tickCount % 40 == 0) {
 				ActorScene.actors().forEach(actor -> settled(client, actor));
+				ActorScene.actors().forEach(FilmWatch::inside);
 			}
 
 			return;
@@ -139,6 +140,63 @@ final class FilmWatch {
 		if (Math.abs(off) > 0.22 && !(sits && off < -0.44) && actor.x != 0.0 && TOLD.add("settled " + actor.key() + Math.round(actor.x) + "/" + Math.round(actor.z))) {
 			SaberCraft.LOGGER.info("STANDS {} {} {}", actor.key(), off == 9.0 ? "over nothing" : String.format(Locale.ROOT, "%.2f off", off),
 					String.format(Locale.ROOT, "(%.2f %.2f %.2f, %s %s, %s, %.1f m)", actor.x, actor.y, actor.z, actor.pose, actor.act(), actor.model, actor.distance));
+		}
+	}
+
+	private static final java.util.Map<String, net.minecraft.world.phys.AABB> BOXES = new java.util.HashMap<>();
+
+	/** How much room a thing takes, its front looking south; nothing, if there is no such thing. */
+	private static net.minecraft.world.phys.AABB box(String variant) {
+		return BOXES.computeIfAbsent(variant, name -> {
+			String[] parts = name.split(":");
+			var type = com.phiro.sabercraft.planet.PropType.of(parts[0]);
+			double[] box = {99, 99, 99, -99, -99, -99};
+
+			if (type != null) {
+				for (float[] q : com.phiro.sabercraft.test.preview.PlanetFloats.local(new com.phiro.sabercraft.planet.OsmaraMap.Prop(type, 0, 0, 0, 0.0F, parts.length > 1 ? Integer.parseInt(parts[1]) : 0, 0L, null))) {
+					for (int i = 0; i < q.length; i++) {
+						box[i % 3] = Math.min(box[i % 3], q[i]);
+						box[3 + i % 3] = Math.max(box[3 + i % 3], q[i]);
+					}
+				}
+			}
+
+			return box[0] > box[3] ? new net.minecraft.world.phys.AABB(0, 0, 0, 0, 0, 0) : new net.minecraft.world.phys.AABB(box[0], box[1], box[2], box[3], box[4], box[5]);
+		});
+	}
+
+	/** Outside the films: nobody who is near stands or sits in the middle of a thing the story has put there. */
+	private static void inside(ActorView who) {
+		boolean sits = who.pose == Actor.Pose.SIT;
+
+		if (!sits && who.pose != Actor.Pose.STAND || who.model.equals("prop") || who.distance > 24.0 || who.def.height() > 2.6F || who.def.height() < 0.9F || who.speed > 0.02F) {
+			return;
+		}
+
+		for (ActorView thing : ActorScene.actors()) {
+			if (!thing.model.equals("prop") || Math.hypot(thing.x - who.x, thing.z - who.z) > 2.5) {
+				continue;
+			}
+
+			net.minecraft.world.phys.AABB box;
+
+			try {
+				box = box(thing.variant);
+			} catch (RuntimeException none) {
+				continue;
+			}
+
+			double yaw = Math.toRadians(thing.yaw);
+			double dx = who.x - thing.x;
+			double dz = who.z - thing.z;
+			double x = dx * Math.cos(yaw) + dz * Math.sin(yaw);
+			double z = -dx * Math.sin(yaw) + dz * Math.cos(yaw);
+			double low = Math.max(who.y + (sits ? 0.62 : 0.25), thing.y + box.minY);
+			double high = Math.min(who.y + who.def.height() * 0.8, thing.y + box.maxY);
+
+			if (x > box.minX + 0.08 && x < box.maxX - 0.08 && z > box.minZ + 0.08 && z < box.maxZ - 0.08 && high - low > 0.2 && TOLD.add("inside " + who.key() + thing.key())) {
+				SaberCraft.LOGGER.info("INSIDE {} is in {} ({}) {}", who.key(), thing.key(), thing.variant, String.format(Locale.ROOT, "(%.2f %.2f %.2f, %s %s, %.1f m)", who.x, who.y, who.z, who.pose, who.act(), who.distance));
+			}
 		}
 	}
 
