@@ -1,0 +1,15 @@
+# The soldier and the gate above, as somebody plays them: with keys, mouse and the use key alone.
+small
+normal
+lang de
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.lamps,c2.boats,c2.town=2,m8.light=2,c2.hale.saved 306.5,86,240
+wait 60
+meet denn 120; shot w8_d0; through 1 1 1; until at:m8.denn 5
+meet m8.hedda 90; through 1 1 1; until m8.d.jacket 3
+meet m8.table 90; wait 60; shot w8_d1; talking 14; wait 12; through 1; until at:m8.afternoon 25; expect m8.denn; where; shot w8_d2
+meet tarn 180; shot w8_g0; through 1 1 1; until at:m8.gate 5; wait 40; where; shot w8_g1
+meet tarn 90; through 1 1 1; until m8.g.seen 3; wait 60; shot w8_g2
+wait 200; meet m8.mother 60; through 1; shot w8_g3; meet tarn 60; through 3 1 1; until m8.g.key 3; wait 60; shot w8_g4
+until at:m8.afternoon 25; expect c2.gate; where
+audit
+log
