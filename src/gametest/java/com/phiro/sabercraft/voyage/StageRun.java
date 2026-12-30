@@ -340,7 +340,8 @@ public final class StageRun {
 
 		for (int i = 0; i < 8; i++) {
 			Vec3 to = at.add(Math.cos(i * Math.PI / 4.0) * 1.3, 0.0, Math.sin(i * Math.PI / 4.0) * 1.3);
-			double floor = ways.ground(to.x, at.y, to.z, 0.6);
+			// (Whoever sits may do so higher than one stands before them.)
+			double floor = ways.ground(to.x, at.y, to.z, 1.1);
 
 			if (!Double.isNaN(floor) && !ways.touches(to.x, floor, to.z) && s.actors().stream().noneMatch(a -> !a.hidden && s.on(a.place) && a.pos().distanceTo(to) < 0.9)) {
 				return new Vec3(to.x, floor, to.z);
