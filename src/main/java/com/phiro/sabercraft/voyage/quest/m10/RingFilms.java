@@ -154,7 +154,8 @@ public final class RingFilms {
 					Actor trooper = s.actor("trooper");
 
 					if (trooper != null) {
-						trooper.lookAt(new Vec3(678.0, 34.0, 304.6), 60.0F, true);
+						// (Only the head: he sits in a narrow place.)
+						trooper.lookAt(new Vec3(678.0, 34.0, 304.6), 60.0F, false);
 					}
 				})
 				.shot(112, Point.at(688.4, 21.9, 306.9), Point.at(678.0, 27.0, 304.6), Point.at(687.6, 21.7, 306.7), Point.at(678.0, 22.4, 304.6))

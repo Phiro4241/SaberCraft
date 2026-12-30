@@ -17,6 +17,8 @@ import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 public final class Below {
 	private static final String ID = Quay.ID;
 	static final Where FOOT = Where.map(659.5, 21.0, 306.0, -80.0F);
+	/** Behind the hole in the wall, where one has the whole ring before one's eyes. */
+	private static final Vec3 INSIDE = new Vec3(668.5, 20.6, 337.5);
 
 	private Below() {
 	}
@@ -41,7 +43,7 @@ public final class Below {
 
 		quest.stage("way")
 				.at(s -> FOOT)
-				.goal(s -> s.has("w.choir.wall.broken") ? s.pos().z < 320.0 ? new Vec3(657.6, 22.8, 321.0) : new Vec3(664.5, 22.6, 333.0) : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
+				.goal(s -> s.has("w.choir.wall.broken") ? s.pos().z < 320.0 ? new Vec3(657.6, 22.8, 321.0) : INSIDE : Where.of("choir.gate").at().add(0.0, 1.6, 0.0))
 				.held()
 				.hour(5.95, true)
 				.tide(Quay.TIDE)
@@ -74,7 +76,7 @@ public final class Below {
 
 		quest.stage("guard")
 				.at(s -> FOOT)
-				.goal(s -> s.has("tmp.m10.cleared") ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : null)
+				.goal(s -> s.has("tmp.m10.cleared") ? s.pos().z < 319.0 ? Where.of("choir.gate.in").at().add(0.0, 1.6, 0.0) : Where.of("choir.gate.in").at().add(0.0, 1.0, 6.5) : null)
 				.held()
 				.armed()
 				.hour(5.95, true)
