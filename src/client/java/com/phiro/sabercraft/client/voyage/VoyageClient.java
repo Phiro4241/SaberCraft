@@ -108,6 +108,15 @@ public final class VoyageClient {
 	}
 
 	private static void tick(Minecraft client) {
+		if (client.level == null) {
+			// (Back at the title. What the end of a connection leaves to do for the next tick the game may throw away, so it is seen to here, too.)
+			if (!state.isEmpty() || FilmPlayer.running()) {
+				reset();
+			}
+
+			return;
+		}
+
 		if (client.player == null) {
 			return;
 		}

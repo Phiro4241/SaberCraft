@@ -263,7 +263,7 @@ $m8.rope.cry.4 = Da hinten ist einer! | There's one back there!
 # --- The ship.
 
 == m8.seat
-~: Im Frachtraum stehen die Kinder dicht an dicht. | The children are standing packed together in the hold.
+~: Im Frachtraum stehen die Kinder dicht an dicht. | The children are standing packed together in the hold. <<see dax>>
 dax: Achtunddreißig. Neununddreißig. Rück noch ein Stück, ja, so. Vierzig. | Thirty-eight. Thirty-nine. Budge up a bit, that's it. Forty.
 ~: Er sieht noch einmal die Rampe hinunter und erschrickt. | He looks down the ramp once more, and his face falls. <<does dax tally*2.0, look@down>>
 elin: Einundvierzig. Einer fehlt noch. | Forty-one. There's one more.

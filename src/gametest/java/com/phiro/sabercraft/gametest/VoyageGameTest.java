@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 
@@ -41,9 +42,17 @@ public class VoyageGameTest implements FabricClientGameTest {
 		VoyageJumps.init();
 
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
-		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()) {
+		TestSingleplayerContext[] world = {context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()};
+
+		try {
 			context.waitTicks(20);
-			VoyagePlay play = new VoyagePlay(context, world.getServer());
+			VoyagePlay play = new VoyagePlay(context, world[0].getServer(), () -> {
+				TestWorldSave save = world[0].getWorldSave();
+				world[0].close();
+				context.waitTicks(10);
+				world[0] = save.open();
+				return world[0].getServer();
+			});
 			List<String> failures = new ArrayList<>();
 
 			for (String[] script : scripts()) {
@@ -56,12 +65,14 @@ public class VoyageGameTest implements FabricClientGameTest {
 				}
 			}
 
-			world.getServer().runOnServer(server -> com.phiro.sabercraft.voyage.Voyage.leave(server.getPlayerList().getPlayers().getFirst()));
+			world[0].getServer().runOnServer(server -> com.phiro.sabercraft.voyage.Voyage.leave(server.getPlayerList().getPlayers().getFirst()));
 			context.waitTicks(20);
 
 			if (!failures.isEmpty()) {
 				throw new AssertionError(String.join("\n", failures));
 			}
+		} finally {
+			world[0].close();
 		}
 	}
 

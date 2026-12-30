@@ -192,8 +192,12 @@ public final class Life {
 			soul.speed = day.speed();
 
 			if (Walker.near(actor.pos(), place.at(), 0.1)) {
-				soul.walker.put(place);
-				this.take(s, soul, place);
+				if (first == null) {
+					this.puts(s, soul, place);
+				} else {
+					soul.walker.put(place);
+					this.take(s, soul, place);
+				}
 
 				if (first != null && entry != null) {
 					soul.entry = entry;
@@ -459,6 +463,15 @@ public final class Life {
 		}
 	}
 
+	/** At home at once; where somebody is there already, a step beside them. */
+	private void puts(VoyageSession s, Soul soul, Place home) {
+		this.leave(soul);
+		Place beside = this.isTaken(s, home, soul.key) ? this.beside(s, soul, home) : null;
+		Place place = beside == null ? home : beside;
+		soul.walker.put(place);
+		this.take(s, soul, place);
+	}
+
 	/** Everyone at once where the hour has them (behind black, after a jump of the clock). */
 	public void settle(VoyageSession s) {
 		for (Soul soul : List.copyOf(this.souls.values())) {
@@ -476,14 +489,14 @@ public final class Life {
 				Place home = soul.day == null ? null : soul.day.home();
 
 				if (home != null) {
-					soul.walker.put(home);
+					this.puts(s, soul, home);
 					this.rests(s, soul);
 					soul.now = null;
 				}
 			} else if (stop == null) {
 				// (Every place of this hour is somebody else's.)
 				if (soul.day != null && soul.day.home() != null) {
-					soul.walker.put(soul.day.home());
+					this.puts(s, soul, soul.day.home());
 					this.rests(s, soul);
 					soul.now = null;
 				}
@@ -596,7 +609,7 @@ public final class Life {
 				Place home = soul.day.home();
 
 				if (home != null && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
-					soul.walker.put(home);
+					this.puts(s, soul, home);
 				}
 			}
 		}
@@ -723,7 +736,7 @@ public final class Life {
 
 		if (soul.walker.lost() > 1 && this.unseen(s, soul.a.where()) && this.unseen(s, home.where())) {
 			// (No way there: they are home as soon as nobody looks.)
-			soul.walker.put(home);
+			this.puts(s, soul, home);
 			this.rests(s, soul);
 			return;
 		}

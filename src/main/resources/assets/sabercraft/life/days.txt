@@ -354,7 +354,7 @@
 0 town.medic.bed1.bed
 9 town.medic think+lookout 40-60 | town.medic.bed1.bed sleep 100-160 | town.quay.bench.seat think 80-120
 
-= elin [done:m4, !c2.taken.elin / done:m9] home:falcon:hold.table speed:1.5
+= elin [done:m4, !c2.taken.elin / done:m9] home:falcon:hold.north speed:1.5
 0 falcon:couch.1 sleep 200-300
 7 falcon:hold.table write:drawing+hum 80-130 | falcon:hold.north count+hum 20-35
 9.5 [!done:m8 / done:m9] @285.4,87,224.7,-90 write:drawing+count 50-80 | town.medic.in count+hum 20-30 | town.medic.bed1+-0.7,0.2 think+hum 40-60 ?c2.hale.saved
@@ -380,9 +380,9 @@
 17.6 [done:m7] town.quay.bench.seat hum+think 90-140 | town.quay.edge+-2.6,0 think 40-60
 21 house.kitchen.seat drink:cup+think 90-140
 
-= jorin [chapter2.done, c2.jorin.home] home:house.kitchen.seat speed:1.2 look:jorin:bare
+= jorin [chapter2.done, c2.jorin.home] home:house.jetty speed:1.2 look:jorin:bare
 0 house.jetty think 100-160 | house.kitchen.seat sleep 160-240
 6 house.garden tinker:tool+think 60-90 | house.dining sweep:broom+think 50-80
 9.4 town.quay.south haul:rope+think 60-100 | town.quay.bench2.seat think+listen 90-140 | town.quay.gate ~carry:crate stretch+lookout 30-50
 17.6 town.quay.bench2.seat hum+think 90-140 | town.quay.lamp+-0.9,0.5 light:torch+think 40-60
-21 house.kitchen.seat drink:cup+think 90-140
+21 house.kitchen drink:cup+think 90-140 | house.kitchen.seat drink:cup+think 90-140

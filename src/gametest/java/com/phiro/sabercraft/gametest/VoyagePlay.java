@@ -98,7 +98,7 @@ import com.phiro.sabercraft.voyage.Where;
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
- * hud on|off / stage quest.stage / die / quit (the chapter) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
+ * hud on|off / stage quest.stage / die / quit (the chapter) / reload (the whole world: saved, closed, read from the disk again) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
  * hunts foe1 / carry foe1 x y z        it knows where the player is and comes;  it stands there at once
@@ -139,7 +139,9 @@ import com.phiro.sabercraft.voyage.Where;
  */
 public final class VoyagePlay {
 	private final ClientGameTestContext context;
-	private final TestServerContext host;
+	private TestServerContext host;
+	/** Out to the title and into the same world again. */
+	private final java.util.function.Supplier<TestServerContext> reopen;
 	private final List<String> problems = new ArrayList<>();
 	private final java.util.Set<String> noted = new java.util.HashSet<>();
 	/** Goes on after what fails (for a long look at many things in one run). */
@@ -153,10 +155,16 @@ public final class VoyagePlay {
 	private boolean small;
 	private static ArrivalFilm.@Nullable Shot camera;
 
+	/** On a server that nobody leaves. */
 	public VoyagePlay(ClientGameTestContext context, TestServerContext host) {
+		this(context, host, () -> host);
+	}
+
+	public VoyagePlay(ClientGameTestContext context, TestServerContext host, java.util.function.Supplier<TestServerContext> reopen) {
 		listens = this;
 		this.context = context;
 		this.host = host;
+		this.reopen = reopen;
 		// (Nobody reads the cards of the missions here, unless the script says so: cards read.)
 		com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = true;
 	}
@@ -378,7 +386,7 @@ public final class VoyagePlay {
 		String[] words = command.split("\\s+");
 		String first = words.length > 1 ? words[1] : "";
 
-		if (java.util.Set.of("enter", "stage", "quit", "again").contains(words[0])) {
+		if (java.util.Set.of("enter", "stage", "quit", "again", "reload").contains(words[0])) {
 			VoyageJumps.fresh();
 		}
 
@@ -740,6 +748,12 @@ public final class VoyagePlay {
 				}
 
 				this.loaded();
+			}
+			case "reload" -> {
+				// (As a player does it who ends the game for today: the world is saved, closed and read from the disk again.)
+				this.host = this.reopen.get();
+				this.loaded();
+				VoyageJumps.fresh();
 			}
 			case "monkey" -> this.monkey((int) (number(words, 1, 8.0) * 20.0), (long) number(words, 2, 1.0));
 			case "die" -> {

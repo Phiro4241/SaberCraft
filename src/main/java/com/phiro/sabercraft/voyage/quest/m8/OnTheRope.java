@@ -172,6 +172,7 @@ final class OnTheRope {
 			double step = one.pos().distanceTo(at);
 			// (The line is drawn straight from step to step: their feet are on the stairs, also where they stop.)
 			double floor = s.ways(Where.PLANET).ground(at.x, at.y, at.z, 0.62);
+			floor = Double.isNaN(floor) ? s.ways(Where.PLANET).ground(at.x, at.y, at.z, 1.1) : floor;
 			double y = Double.isNaN(floor) ? at.y : floor;
 			one.x = at.x;
 			one.y = jump ? y : one.y + Mth.clamp(y - one.y, -0.1, 0.1);

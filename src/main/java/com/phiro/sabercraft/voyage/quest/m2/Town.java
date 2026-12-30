@@ -54,7 +54,8 @@ public final class Town {
 
 		quest.stage("tower")
 				.at("town.tower.foot")
-				.goal(s -> s.pos().y > 103.0 ? RINGER.at() : s.pos().y > 90.0 ? Where.of("town.tower.home").at() : Where.of("town.tower.foot").at())
+				.goal(s -> s.pos().y > 103.0 ? RINGER.at() : s.pos().y > 90.0 ? Where.of("town.tower.home").at()
+						: s.near("town.tower.foot", 2.6) ? Where.of("town.tower.ladder").at().add(0.0, -14.0, 0.0) : Where.of("town.tower.foot").at())
 				.held()
 				.hour(NOON, true)
 				.tide(0.0F)
