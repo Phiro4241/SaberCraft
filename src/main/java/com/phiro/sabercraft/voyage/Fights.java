@@ -326,7 +326,8 @@ public final class Fights implements Feature {
 			int number = s.add("tmp.wave." + group, 1);
 			Where where = order.get(i % order.size());
 			int turn = i / order.size();
-			Where from = about(s, where, turn, 6);
+			// Beasts beside each other out of the fog; soldiers one after the other out of the same cover.
+			Where from = WILD.contains(kind) ? about(s, where, turn, 6) : where;
 
 			if (turn == 0) {
 				come(s, group, number, kind, from, LURK);
@@ -347,15 +348,34 @@ public final class Fights implements Feature {
 		if (there != null && !there.down()) {
 			// (Already to be seen, see {@link #waiting}.)
 			where = there.where();
-		} else if (patience > 0 && !WILD.contains(kind) && !s.room.unseen() && Battle.watched(s, where.at())) {
-			Where from = where;
-			s.after(4, () -> come(s, group, number, kind, from, patience - 4));
-			return;
+		} else if (!WILD.contains(kind)) {
+			boolean taken = taken(s, where);
+
+			if (patience > 0 && (taken || !s.room.unseen() && Battle.watched(s, where.at()))) {
+				Where from = where;
+				s.after(4, () -> come(s, group, number, kind, from, patience - 4));
+				return;
+			}
+
+			if (taken) {
+				where = about(s, where, number, 6);
+			}
 		}
 
 		Actor actor = foe(s, key, kind, where);
 		FightData.of(s).squad(group).expect(-1);
 		attack(group(actor, group));
+	}
+
+	/** Whether somebody still stands where the next one is to begin. */
+	private static boolean taken(VoyageSession s, Where where) {
+		for (Actor other : s.actors()) {
+			if (other.place.equals(where.place()) && !other.down() && other.pos().distanceToSqr(where.at()) < 0.8) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/** Those of a wave who are to be seen in their places before it begins: they stand there and look on, until {@link #wave} is called for them. */

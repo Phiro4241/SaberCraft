@@ -65,7 +65,14 @@ final class QuayFront {
 		s.actor("mira").hold("pistol");
 		Night.defender(s, "m8.d1", "docker:4", "thug", "harpoon", Where.map(326.6, 86.0, 262.6, -90.0F));
 		Night.defender(s, "m8.d2", "woman:5", "thug", "broom", Where.map(326.2, 86.0, 267.6, -90.0F));
-		Night.defender(s, "m8.d3", "fisher:4", "gunman", "rifle", Where.map(323.6, s.has("c2.barricades") ? 88.5 : 86.0, 262.0, -90.0F));
+		boolean high = s.has("c2.barricades");
+		Actor shot = Night.defender(s, "m8.d3", "fisher:4", "gunman", "rifle", Where.map(323.6, high ? 88.5 : 86.0, high ? 261.6 : 262.0, -90.0F));
+
+		if (high) {
+			// On top of the container there is no room to step aside.
+			Fights.guard(shot);
+		}
+
 		Actor sefa = s.cast("sefa", Where.map(318.6, 86.0, 263.2, -70.0F));
 		sefa.hold("book");
 		sefa.act("write");
