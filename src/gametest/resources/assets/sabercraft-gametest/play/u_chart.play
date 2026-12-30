@@ -14,6 +14,10 @@ wait 10
 ui press travel
 ui is none
 wait 60
+# (Whoever travels on the speeder has it with them: it waits where a road comes nearest, at the foot of the lift and not on the planks of the wharf.)
+ui found mistwharf; ride speeder; wait 10; expect riding
+key m 2; wait 10; ui press place.mistwharf; wait 10; ui press travel; wait 80; ui is none
+expect !riding; shot chart_wharf; tp mist.landing; wait 20; meet ride.speeder 60; wait 10; expect riding; shot chart_speeder; ride off; wait 10
 key m 2
 wait 10
 ui press ship.go

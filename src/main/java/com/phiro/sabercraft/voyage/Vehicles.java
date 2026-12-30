@@ -65,6 +65,8 @@ public final class Vehicles implements Feature {
 		float turns;
 		/** It could not come all the way: a mark shows where it is. */
 		boolean waits;
+		/** When it was called and could not get away from where it stands. */
+		int stuck = -1000;
 		/** On its way to there: nobody can get on yet. */
 		@Nullable Vec3 due;
 		/** Who sits behind the player. */
@@ -98,6 +100,15 @@ public final class Vehicles implements Feature {
 			r.way = null;
 			r.then = null;
 			r.due = null;
+		}
+	}
+
+	/** They rode to somewhere (behind black): it stands where a road comes nearest to there. Is there none far and wide, it stays where it was. */
+	public static void arrive(VoyageSession s, Where where) {
+		List<Vec3> places = Drive.get().places(where.at(), 2.4, 60.0, 1);
+
+		if (!places.isEmpty()) {
+			park(s, new Where(Where.PLANET, places.getFirst(), where.yaw()));
 		}
 	}
 
@@ -204,30 +215,40 @@ public final class Vehicles implements Feature {
 		// (Called again while it stands there: it is shown once more.)
 		Actor stood = s.actor(SPEEDER);
 		boolean there = stood != null && !stood.hidden && stood.place.equals(Where.PLANET);
-		boolean stays = there && stood.track() == null && stood.pos().distanceTo(to) < 5.0;
-		// (Where it stays and that is a good way off, one is told why nothing moves.)
-		r.waits = to.distanceTo(me) > (stays ? 7.0 : 13.0) || Math.abs(to.y - me.y) > 3.0 || !Sight.seen(s, to.add(0.0, 0.9, 0.0));
+		boolean still = there && stood.track() == null && r.way == null;
+		boolean seen = there && stood.distance(me) < SEEN * 1.8 && Sight.seen(s, stood.pos().add(0.0, 0.6, 0.0));
+
+		// (It stands before them already: they only have to get on.)
+		if (still && (stood.pos().distanceTo(to) < 5.0 || seen && stood.distance(me) < 4.2)) {
+			return stays(s, r, stood);
+		}
+
+		Where from = there ? stood.where() : null;
+		List<Vec3> out = there && (seen || stood.distance(me) < SEEN * 1.5) ? out(s, stood) : null;
+		Vec3 road = out == null ? null : out.getLast();
+		List<Vec3> way = road != null && stood.distance(me) < SEEN * 1.5 ? Drive.get().way(road, to, 95.0) : null;
+		List<Vec3> away = null;
+
+		if (way == null && seen && road != null) {
+			// (No way from there to here: it drives off, and comes by another road.)
+			away = Drive.get().way(road, 12.0, 50.0, unseen(s, true));
+			away = away != null ? away : Drive.get().way(road, 12.0, 50.0, unseen(s, false));
+			away = away == null ? null : away.reversed();
+		}
+
+		way = joined(out, way);
+		away = joined(out, away);
+
+		if (still && seen && way == null && away == null && s.time() - r.stuck > 300) {
+			// (It cannot get away from there, and nothing vanishes before their eyes. Whoever calls once more cannot get to it either.)
+			r.stuck = s.time();
+			return stays(s, r, stood);
+		}
+
+		r.waits = to.distanceTo(me) > 13.0 || Math.abs(to.y - me.y) > 3.0 || !Sight.seen(s, to.add(0.0, 0.9, 0.0));
 
 		if (r.waits) {
 			s.hint("hint.speeder.waits");
-		}
-
-		if (stays) {
-			s.sound("voyage.speeder_loop", stood.pos(), 0.5F, 1.1F);
-			s.dirty();
-			return true;
-		}
-
-		boolean seen = there && stood.distance(me) < SEEN * 1.8 && Sight.seen(s, stood.pos().add(0.0, 0.6, 0.0));
-		Where from = there ? stood.where() : null;
-		List<Vec3> way = there && stood.distance(me) < SEEN * 1.5 ? Drive.get().way(from.at(), to, 95.0) : null;
-		List<Vec3> away = null;
-
-		if (way == null && seen) {
-			// (No way from there to here: it drives off, and comes by another road.)
-			away = Drive.get().way(from.at(), 12.0, 50.0, unseen(s, true));
-			away = away != null ? away : Drive.get().way(from.at(), 12.0, 50.0, unseen(s, false));
-			away = away == null ? null : away.reversed();
 		}
 
 		List<Vec3> comes = way != null ? way : comes(s, to);
@@ -252,6 +273,74 @@ public final class Vehicles implements Feature {
 		s.sound("voyage.speeder_loop", to, 0.8F, 1.1F);
 		s.dirty();
 		return true;
+	}
+
+	/** It stands well where it stands. If that is a good way off, one is told why nothing moves. */
+	private static boolean stays(VoyageSession s, Riding r, Actor stood) {
+		Vec3 me = s.pos();
+		Vec3 at = stood.pos();
+		r.waits = at.distanceTo(me) > 7.0 || Math.abs(at.y - me.y) > 3.0 || !Sight.seen(s, at.add(0.0, 0.4, 0.0));
+
+		if (r.waits) {
+			s.hint("hint.speeder.waits");
+		}
+
+		s.sound("voyage.speeder_loop", at, 0.5F, 1.1F);
+		s.dirty();
+		return true;
+	}
+
+	/**
+	 * How it gets from where it stands to a road: straight on where it has room and nobody stands, six points, the last one
+	 * on the road; only that one if it stands on a road already; null: it is shut in.
+	 */
+	private static @Nullable List<Vec3> out(VoyageSession s, Actor stood) {
+		Vec3 from = stood.pos();
+
+		if (Drive.get().on(from)) {
+			return List.of(from);
+		}
+
+		RideBody probe = new RideBody(false);
+
+		for (Vec3 road : Drive.get().beside(from, 14.0, 90)) {
+			int steps = Math.max(2, Mth.ceil(road.distanceTo(from) / 0.6));
+			float yaw = Where.look(from, road);
+			boolean free = true;
+
+			for (int k = 1; k <= steps && free; k++) {
+				Vec3 at = from.lerp(road, k / (double) steps);
+				Vec3 world = s.world(at);
+				free = at.distanceTo(s.pos()) > 1.5 && probe.fits(s.level(), world.x, world.y + RideBody.SPEEDER.hover(), world.z, yaw);
+
+				for (Actor actor : s.actors()) {
+					free &= actor == stood || actor.hidden || !actor.place.equals(Where.PLANET) || actor.distance(at) > 0.9 + actor.radius;
+				}
+			}
+
+			if (free) {
+				List<Vec3> way = new ArrayList<>();
+
+				for (int k = 0; k <= 5; k++) {
+					way.add(from.lerp(road, k / 5.0));
+				}
+
+				return way;
+			}
+		}
+
+		return null;
+	}
+
+	/** First to the road, then along it. */
+	private static @Nullable List<Vec3> joined(@Nullable List<Vec3> out, @Nullable List<Vec3> way) {
+		if (out == null || way == null || out.size() < 2) {
+			return way;
+		}
+
+		List<Vec3> all = new ArrayList<>(out);
+		all.addAll(way.subList(Math.min(1, way.size() - 1), way.size()));
+		return all;
 	}
 
 	/** Where it can wait for somebody there: the nearest place that is free, or null. */
@@ -344,10 +433,16 @@ public final class Vehicles implements Feature {
 		Track track = Track.flight(points.getFirst().x, points.getFirst().y, points.getFirst().z).bank(0.4);
 
 		for (int i = 1; i < points.size(); i++) {
-			track.to(Math.max(2, (int) Math.round(points.get(i).distanceTo(points.get(i - 1)) / pace * (i == points.size() - 1 ? 1.7 : 1.0))), points.get(i).x, points.get(i).y, points.get(i).z);
+			double slow = 1.0 + Math.max(bend(points, i - 1), bend(points, i)) / 70.0;
+			track.to(Math.max(2, (int) Math.round(points.get(i).distanceTo(points.get(i - 1)) / pace * Math.min(slow, 2.4) * (i == points.size() - 1 ? 1.7 : 1.0))), points.get(i).x, points.get(i).y, points.get(i).z);
 		}
 
 		actor.ride((starts ? track.starts() : track).stops(), then);
+	}
+
+	/** By how much its way bends at a point, degrees. */
+	private static double bend(List<Vec3> points, int i) {
+		return i < 1 || i > points.size() - 2 ? 0.0 : Math.abs(Mth.wrapDegrees(Where.look(points.get(i), points.get(i + 1)) - Where.look(points.get(i - 1), points.get(i))));
 	}
 
 	/** Which way it stands when it comes out of nowhere: where nothing stands in between, if there is such a way. */

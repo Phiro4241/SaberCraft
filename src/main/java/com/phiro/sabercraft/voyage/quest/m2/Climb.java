@@ -49,14 +49,14 @@ public final class Climb {
 
 	public static void stages(Quest quest) {
 		quest.stage("out")
-				.at(s -> Where.map(318.0, 86.0, 272.0, 90.0F))
+				.at(s -> Where.map(318.5, 86.0, 267.6, 124.0F))
 				.goal("travel.lighthouse")
 				.hour(OUT, true)
 				.tide(0.0F)
 				.music("music.voyage_basin")
 				.enter(s -> {
 					Harbour.docked(s);
-					Vehicles.park(s, Where.map(314.9, 86.0, 273.5, 90.0F));
+					Vehicles.park(s, Where.map(315.5, 86.0, 265.5, -90.0F));
 					cart(s);
 					basket(s, LOW);
 					s.after(200, () -> s.radio("dax", "m2.out.dax"));

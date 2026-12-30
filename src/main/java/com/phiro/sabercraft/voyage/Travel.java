@@ -72,7 +72,7 @@ public final class Travel implements Feature {
 			Vehicles.off(s);
 
 			if (ride) {
-				Vehicles.park(s, beside(where));
+				Vehicles.arrive(s, where);
 			}
 
 			if (!s.still() && hours > 0.0) {
@@ -118,10 +118,6 @@ public final class Travel implements Feature {
 	/** Aboard again: up the ramp. */
 	private static Where ship(VoyageSession s) {
 		return Where.of(Where.known("falcon:ramp") ? "falcon:ramp" : "falcon:hold");
-	}
-
-	private static Where beside(Where where) {
-		return where.step(2.6, 0.0, 1.0);
 	}
 
 	/** Where the player is on the chart (aboard: where the ship stands). */

@@ -232,7 +232,7 @@ $crystal.mute.about = Grau, mit sieben Kanten. Er gibt keinen Ton von sich und p
 
 $look.town.well = Der Brunnen ist bis zum Grund ausgetrocknet. Unten liegen Münzen, und die meisten sind neu. | The well is dry right down to the bottom. There are coins down there, and most of them are new.
 $look.town.notice = „Entlaufen: Katze, grau, eine Flosse.“ Darunter hat jemand geschrieben: „Hier ist eine Katze. Wer vermisst sie?“ | "Missing: cat, grey, one fin." Below it somebody has written: "There's a cat here. Who's missing one?"
-$look.town.quay.lamp = Eine alte Eisenlampe. Am Pfosten ist eine blanke Stelle, etwa auf Hüfthöhe. Hier hat sich oft ein Kind festgehalten. | An old iron lamp. There's a shiny spot on the post at about hip height. A child used to hold on here a lot.
+$look.town.quay.lamp = Eine alte Eisenlampe. Am Pfosten ist eine blanke Stelle. Hier ist oft ein Kind auf den Sockel geklettert und hat sich festgehalten. | An old iron lamp. There's a shiny spot on the post. A child often climbed onto the base here and held on to it.
 $look.town.harbour.board = Ankunft, Abfahrt, Ladung. Unter „Wetter“ steht seit zweiundzwanzig Jahren dasselbe Wort: „Nebel“. | Arrivals, departures, cargo. Under "Weather" it has said the same word for twenty-two years: "Fog".
 $look.town.cantina.stage = Trommeln, eine Laute und ein Glas für Trinkgeld. Darin liegt ein Zettel: „Danke, ihr könnt jetzt aufhören.“ | Drums, a lute and a jar for tips. There's a note in it: "Thanks, you can stop now."
 $look.town.cantina.back = Hier stehen die Flaschen, die noch nicht bezahlt sind. Auf einer klebt ein Zettel: „Dax, 400 Credits“. | This is where the bottles nobody has paid for are kept. One has a label on it: "Dax, 400 credits".

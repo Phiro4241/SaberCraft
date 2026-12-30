@@ -60,7 +60,7 @@ public final class Finds implements Feature {
 	private static final Map<String, Vec3> THINGS = Map.ofEntries(thing("town.cantina.stage", 287.6, 84.9, 282.5), thing("town.tower.bell", 260.9, 112.3, 250.5), thing("town.roofs.3", 288.5, 99.75, 265.2),
 			thing("town.quay.lamp", 344.0, 88.95, 264.72), thing("town.medic.desk", 287.25, 87.85, 225.0), thing("upper.school", 200.75, 101.3, 254.9), thing("upper.tarn.desk", 227.5, 109.9, 214.25),
 			thing("cemetery.tree", 200.75, 106.1, 158.3), thing("house.kitchen.table", 304.75, 85.8, 363.05), thing("cove.map", 87.5, 78.9, 425.75), thing("cove.bunk", 74.7, 78.36, 435.6),
-			thing("gauge.window", 160.2, 45.75, 632.5), thing("mist.smoke", 571.8, 78.64, 381.0), thing("wreck.galley", 428.95, 57.25, 579.3), thing("farms.barn", 133.4, 109.2, 129.4),
+			thing("gauge.window", 160.2, 45.75, 632.5), thing("mist.smoke", 571.9, 78.64, 381.0), thing("wreck.galley", 428.95, 57.25, 579.3), thing("farms.barn", 133.4, 109.2, 129.4),
 			thing("wilds.swing", 531.2, 60.6, 152.6), thing("wilds.hermit", 441.2, 58.2, 403.5), thing("wilds.hermit.table", 436.4, 55.82, 402.7), thing("wilds.fold", 86.5, 100.25, 329.35),
 			thing("wilds.giant", 141.5, 110.8, 51.4), thing("wilds.frontrow", 407.22, 78.7, 327.07), thing("wilds.buoys", 436.1, 58.3, 322.2), thing("wilds.anchor", 398.5, 67.1, 358.5),
 			thing("wilds.pod", 65.9, 64.3, 570.9), thing("wilds.boatcave.door", 31.6, 68.1, 489.3), thing("wilds.labyrinth", 535.9, 54.7, 533.05), thing("wilds.watch", 260.2, 73.55, 720.95),

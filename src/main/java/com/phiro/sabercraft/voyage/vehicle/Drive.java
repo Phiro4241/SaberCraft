@@ -155,6 +155,27 @@ public final class Drive {
 		return best;
 	}
 
+	/** The ground of the roads round a point beside them (a yard, a landing), the nearest first. */
+	public List<Vec3> beside(Vec3 at, double most, int count) {
+		List<Vec3> all = new ArrayList<>();
+		int r = Mth.ceil(most);
+
+		for (int x = Mth.floor(at.x) - r; x <= Mth.floor(at.x) + r; x++) {
+			for (int z = Mth.floor(at.z) - r; z <= Mth.floor(at.z) + r; z++) {
+				for (int l = 0; l < LAYERS && inside(x, z); l++) {
+					Vec3 cell = this.at(index(x, z, l));
+
+					if (this.high[index(x, z, l)] > 0 && Math.abs(cell.y - at.y) < 3.0 && cell.distanceTo(at) <= most) {
+						all.add(cell);
+					}
+				}
+			}
+		}
+
+		all.sort(java.util.Comparator.comparingDouble(at::distanceToSqr));
+		return all.size() > count ? all.subList(0, count) : all;
+	}
+
 	/**
 	 * A way for it to a place, along the ground: from as near as {@code least} to as far as {@code most} blocks off,
 	 * and there from where {@code hidden} says that nobody sees it begin; null: there is none that long.
