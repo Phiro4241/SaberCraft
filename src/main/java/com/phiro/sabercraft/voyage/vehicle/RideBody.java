@@ -73,6 +73,9 @@ public final class RideBody {
 	public double ground = Double.NEGATIVE_INFINITY;
 	public boolean boosting;
 	private int sinceJump = 20;
+	/** How long somebody has been driving it without it getting anywhere, and how long it still backs out because of that. */
+	private int still;
+	private int backing;
 	/** Where it may go (soft walls), null: everywhere. */
 	public @Nullable AABB bounds;
 
@@ -192,6 +195,8 @@ public final class RideBody {
 
 		this.tilt(level, surface);
 		this.air = this.flying ? this.air + 1 : 0;
+		this.still = (throttle != 0.0 || steer != 0.0) && Math.hypot(this.x - this.x0, this.z - this.z0) < 0.01 ? this.still + 1 : 0;
+		this.backing = this.still > 4 ? 16 : Math.max(0, this.backing - 1);
 	}
 
 	private void step(Level level, Surface surface, double throttle, double steer, double dt) {
@@ -439,7 +444,8 @@ public final class RideBody {
 			}
 		}
 
-		if (this.speed() < 0.08) {
+		// (Also one that pushes against a step it cannot get up: it has speed, but gets nowhere.)
+		if (this.speed() < 0.08 || this.backing > 0) {
 			this.backsOut(level, this.boxes(this.x, this.y, this.z, this.yaw), to);
 		}
 
@@ -448,9 +454,9 @@ public final class RideBody {
 
 	/** Wedged in with its nose or its tail where it is to turn: a little nearer in each moment to the next place with room for it, back first. */
 	private void backsOut(Level level, AABB[] boxes, float to) {
-		List<VoxelShape> shapes = shapes(level, around(boxes).inflate(2.4));
+		List<VoxelShape> shapes = shapes(level, around(boxes).inflate(3.6));
 
-		for (double far = 0.5; far <= 1.9; far += 0.2) {
+		for (double far = 0.5; far <= 3.1; far += 0.2) {
 			for (int k = 0; k < 16; k++) {
 				double a = Math.toRadians(this.yaw + 180.0F + (k % 2 == 0 ? 1 : -1) * (k + 1) / 2 * 22.5F);
 				double dx = -Math.sin(a) * far;

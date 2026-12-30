@@ -1766,7 +1766,7 @@ public final class VoyagePlay {
 			});
 
 			if (trail && i % 40 == 0) {
-				SaberCraft.LOGGER.info("PLAY drives: {} at {}", this.context.computeOnClient(client -> String.format(java.util.Locale.ROOT, "%.0f of %d", along[0], course.length())), this.compute(s -> s.pos().toString()));
+				SaberCraft.LOGGER.info("PLAY drives: {} at {}", this.context.computeOnClient(client -> String.format(java.util.Locale.ROOT, "%.0f of %d, heading %.0f, %.2f fast,", along[0], course.length(), com.phiro.sabercraft.client.voyage.vehicle.RideClient.body() == null ? 0.0F : com.phiro.sabercraft.client.voyage.vehicle.RideClient.body().yaw, com.phiro.sabercraft.client.voyage.vehicle.RideClient.body() == null ? 0.0 : com.phiro.sabercraft.client.voyage.vehicle.RideClient.body().speed())), this.compute(s -> s.pos().toString()));
 			} else if (i % 200 == 0) {
 				SaberCraft.LOGGER.info("PLAY drives: {}", state);
 			}

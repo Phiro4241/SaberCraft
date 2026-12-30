@@ -79,7 +79,7 @@ public final class FogWalk {
 					Actor sefa = s.cast("sefa", Where.map(311.0, 86.0, 274.2, -50.0F)).hold("lantern");
 					sefa.act("lookout");
 					// (She has her say as well: over to where he is going to stand.)
-					s.after(30, () -> s.walk(sefa, Where.map(324.6, 86.0, 272.6, -70.0F), 3.4, () -> sefa.act("")));
+					s.after(30, () -> s.walk(sefa, Where.map(326.5, 86.0, 267.9, -80.0F), 3.4, () -> sefa.act("")));
 					Actor marl = s.cast("marl", "town.cantina.door").hold("lantern");
 					s.after(10, () -> s.bark("marl", "m1.marl.call"));
 					s.walk(marl, Where.map(326.4, 86.0, 270.2, -70.0F), 4.7, () -> marl.act("lookout"));
@@ -259,8 +259,20 @@ public final class FogWalk {
 
 	/** Those who wait at the head of the slip. */
 	private static void above(VoyageSession s) {
-		s.cast("sefa", Where.map(311.0, 86.0, 274.2, -60.0F)).act("lookout").hold("lantern");
-		s.cast("marl", Where.map(312.4, 86.0, 274.2, -60.0F)).act("lookout").hold("lantern");
+		waits(s, "sefa", Where.map(311.0, 86.0, 274.2, -60.0F), 2.4);
+		waits(s, "marl", Where.map(312.4, 86.0, 274.2, -60.0F), 1.8);
+	}
+
+	/** (Who has just been talking to the player goes there on foot, Marl with his bad leg a little slower.) */
+	private static void waits(VoyageSession s, String key, Where where, double speed) {
+		Actor actor = s.actor(key);
+
+		if (actor != null && !s.restored() && actor.distance(where.at()) < 30.0 && (Battle.watched(s, actor.pos()) || Battle.watched(s, where.at()))) {
+			actor.hold("lantern");
+			s.walk(actor, where, speed, () -> actor.act("lookout"));
+		} else {
+			s.cast(key, where).act("lookout").hold("lantern");
+		}
 	}
 
 	/** How often one was put back at a place (after two times it gets easier). */
