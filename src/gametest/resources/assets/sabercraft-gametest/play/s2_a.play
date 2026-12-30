@@ -80,6 +80,8 @@ through 1 1 1 1
 until s2.lamp 5
 tp town.tower.home
 wait 60
+by s2.notch 1.7
+wait 5
 use s2.notch
 wait 20
 shot s2a_notch

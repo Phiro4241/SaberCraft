@@ -12,7 +12,9 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Ways;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 
 /** Phase 34: what the side quests share: whether they may have somebody now, thoughts one after the other, a foot on the ground. */
 public final class Side {
@@ -135,5 +137,35 @@ public final class Side {
 		Vec3 from = new Vec3(x, y + 1.6, z);
 		HitResult hit = s.level().clip(new ClipContext(s.world(from), s.world(from.subtract(0.0, 6.0, 0.0)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, s.player()));
 		return Where.map(x, hit.getType() == HitResult.Type.MISS ? y : y + 1.6 - (s.world(from).y - hit.getLocation().y), z, yaw);
+	}
+
+	/** Where somebody can begin to come from on foot without the player seeing them appear: that place, or if it is in view another one about as far from where they go. */
+	public static Where unseen(VoyageSession s, Where wanted, Vec3 to) {
+		if (!Battle.watched(s, wanted.at())) {
+			return wanted;
+		}
+
+		Ways ways = s.ways(wanted.place());
+		double from = Math.atan2(wanted.at().z - to.z, wanted.at().x - to.x);
+		double far = Math.max(14.0, wanted.at().distanceTo(to));
+
+		for (int i = 0; i < 48; i++) {
+			int k = i % 16;
+			double angle = from + (k % 2 == 0 ? 1 : -1) * (k + 1) / 2 * Math.PI / 8.0;
+			double x = to.x + Math.cos(angle) * (far + i / 16 * 5.0);
+			double z = to.z + Math.sin(angle) * (far + i / 16 * 5.0);
+
+			if (!ways.loaded(x, z)) {
+				continue;
+			}
+
+			Vec3 at = new Vec3(x, ways.floor(x, to.y, z, 4.0), z);
+
+			if (!Double.isNaN(at.y) && at.distanceTo(s.pos()) > 8.0 && !Battle.watched(s, at) && ways.find(at, to, 4000) != null) {
+				return new Where(wanted.place(), at, Where.look(at, to));
+			}
+		}
+
+		return wanted;
 	}
 }

@@ -439,7 +439,33 @@ public final class RideBody {
 			}
 		}
 
+		if (this.speed() < 0.08) {
+			this.backsOut(level, this.boxes(this.x, this.y, this.z, this.yaw), to);
+		}
+
 		this.turning *= 0.3F;
+	}
+
+	/** Wedged in with its nose or its tail where it is to turn: a little nearer in each moment to the next place with room for it, back first. */
+	private void backsOut(Level level, AABB[] boxes, float to) {
+		List<VoxelShape> shapes = shapes(level, around(boxes).inflate(2.4));
+
+		for (double far = 0.5; far <= 1.9; far += 0.2) {
+			for (int k = 0; k < 16; k++) {
+				double a = Math.toRadians(this.yaw + 180.0F + (k % 2 == 0 ? 1 : -1) * (k + 1) / 2 * 22.5F);
+				double dx = -Math.sin(a) * far;
+				double dz = Math.cos(a) * far;
+				double part = 0.07 / far;
+
+				if (free(this.boxes(this.x + dx, this.y, this.z + dz, to), shapes) && free(this.boxes(this.x + dx * part, this.y, this.z + dz * part, this.yaw), shapes)) {
+					this.x += dx * part;
+					this.z += dz * part;
+					this.vx = 0.0;
+					this.vz = 0.0;
+					return;
+				}
+			}
+		}
 	}
 
 	/** Moves it one part of a tick, along walls rather than into them. */

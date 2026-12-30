@@ -15,7 +15,6 @@ import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
-import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.force.Movable;
 
 /**
@@ -240,7 +239,7 @@ final class Darkness {
 			if (jaw != null) {
 				Fights.calm(jaw);
 				s.sound("voyage.jaw_yelp", jaw.eye(), 1.0F, 0.8F + i * 0.06F);
-				flees(s, jaw, 15.0, 3);
+				Town.leaves(s, jaw, MIDDLE, 15.0, 6.0, 3);
 			}
 		}
 
@@ -255,17 +254,6 @@ final class Darkness {
 		}
 
 		s.after(90, () -> s.talk("m8.square", () -> s.set("tmp.m8.seen"), "m8.ring.0", "m8.ring.1", "m8.ring.4"));
-	}
-
-	/** Away from the light, and on until nobody sees them any more. */
-	private static void flees(VoyageSession s, Actor jaw, double far, int more) {
-		s.walk(jaw, Town.away(s, jaw.pos(), MIDDLE, far), 6.0, () -> {
-			if (more > 0 && Battle.watched(s, jaw.pos())) {
-				flees(s, jaw, 9.0, more - 1);
-			} else {
-				s.dismiss(jaw.key);
-			}
-		});
 	}
 
 	// --- From lamp to lamp -----------------------------------------------------------------------------------------------

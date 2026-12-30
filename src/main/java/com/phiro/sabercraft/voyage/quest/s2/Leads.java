@@ -233,11 +233,12 @@ public final class Leads {
 					return;
 				}
 
-				Actor comes = s.cast("bo", Side.ground(s, 551.0, 54.0, 329.0, 130.0F));
+				Where to = Side.ground(s, 534.6, 53.4, 318.2, 150.0F);
+				Actor comes = s.cast("bo", Side.unseen(s, Side.ground(s, 551.0, 54.0, 329.0, 130.0F), to.at()));
 				comes.hold("bucket");
 				comes.talk = "";
 				Side.think(s, "s2.whale.comes");
-				s.walk(comes, Side.ground(s, 534.6, 53.4, 318.2, 150.0F), 1.5, () -> {
+				s.walk(comes, to, 1.5, () -> {
 					comes.act("pour");
 					s.sound("voyage.water_drip", comes.pos(), 0.7F, 0.8F);
 					s.after(70, () -> s.set("tmp.s2.poured"));

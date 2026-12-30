@@ -7,7 +7,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
+import com.phiro.sabercraft.voyage.People;
 import com.phiro.sabercraft.voyage.Residents;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -38,8 +40,20 @@ final class Town {
 
 			boolean lies = actor.down() && actor.memory("fell") > 0.0 || actor.look.startsWith("prop:") && actor.track() == null;
 
-			if (!seen || !lies || !Battle.watched(s, actor.pos())) {
+			if (!seen || !Battle.watched(s, actor.pos())) {
 				s.dismiss(actor.key);
+			} else if (!lies) {
+				if (actor.key.startsWith("m8.") && People.known(actor.look) && actor.side != Actor.Side.ENEMY && !actor.down() && actor.pose != Actor.Pose.RIDE && actor.track() == null) {
+					// (Whoever is still on their feet goes on foot.)
+					Fights.calm(actor);
+					actor.safe = true;
+					actor.talk = "";
+					actor.talks = false;
+					actor.pose(Actor.Pose.STAND).act("");
+					leaves(s, actor, s.pos(), 13.0, 3.6, 3);
+				} else {
+					s.dismiss(actor.key);
+				}
 			}
 		}
 
@@ -47,6 +61,17 @@ final class Town {
 			// (Whoever is not needed any more is at home, and does not first walk through the middle of what comes now.)
 			Residents.settle(s);
 		}
+	}
+
+	/** Away from there, and on until nobody sees them any more: only then are they gone. */
+	static void leaves(VoyageSession s, Actor actor, Vec3 from, double far, double speed, int more) {
+		s.walk(actor, away(s, actor.pos(), from, far), speed, () -> {
+			if (more > 0 && Battle.watched(s, actor.pos())) {
+				leaves(s, actor, from, 9.0, speed, more - 1);
+			} else if (s.actor(actor.key) == actor) {
+				s.dismiss(actor.key);
+			}
+		});
 	}
 
 	/** A place on the ground so far away from a point, about in that direction of the player's look, or none. */
