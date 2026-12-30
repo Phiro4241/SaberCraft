@@ -124,9 +124,9 @@ public final class Wards {
 		Dusk.staff(s, "helper", "scientist:9", "dusk.treatment", "type");
 		Actor round = Dusk.staff(s, "rounds", "scientist:4", "dusk.ward.bed11", "read");
 		round.hold("datapad");
-		s.spot("m9.bed.1", Where.of("dusk.ward.bed1").at().add(-0.6, 1.0, 0.0)).text("m9.bed");
-		s.spot("m9.bed.2", Where.of("dusk.ward.bed9").at().add(0.6, 1.0, 0.0)).text("m9.bed");
-		s.spot("m9.bed.3", Where.of("dusk.ward.bed12").at().add(0.6, 1.0, 0.0)).text("m9.bed");
+		s.spot("m9.bed.1", Where.of("dusk.ward.bed1").at().add(-1.42, 0.5, 0.0)).text("m9.bed").radius(0.7F);
+		s.spot("m9.bed.2", Where.of("dusk.ward.bed9").at().add(1.42, 0.5, 0.0)).text("m9.bed").radius(0.7F);
+		s.spot("m9.bed.3", Where.of("dusk.ward.bed12").at().add(1.42, 0.5, 0.0)).text("m9.bed").radius(0.7F);
 	}
 
 	/** A finger on a bed frame: one hears it long before one sees who it is. */
@@ -163,9 +163,9 @@ public final class Wards {
 					people(s);
 					Dusk.staff(s, "lab", "scientist:15", "dusk.lab.desk", "type").pose(Actor.Pose.SIT);
 					s.after(20, () -> Dusk.say(s, "corin"));
-					s.spot("m9.file", Where.of("dusk.archive.desk").at().add(0.0, 1.0, -0.8)).text("m9.file");
-					s.spot("m9.tapes", new Vec3(648.6, 141.4, 24.6)).text("m9.tapes");
-					s.spot("m9.table", Where.of("dusk.archive.desk").at().add(1.4, 1.0, -0.8)).text("m9.file");
+					s.spot("m9.file", new Vec3(641.45, 140.86, 27.95)).text("m9.file");
+					s.spot("m9.tapes", new Vec3(647.85, 140.75, 23.8)).text("m9.tapes");
+					s.spot("m9.table", new Vec3(642.92, 140.88, 23.35)).text("m9.file");
 					echo(s);
 
 					if (s.has("w.dusk.door.9")) {
@@ -293,11 +293,16 @@ public final class Wards {
 						hale.side(Actor.Side.NEUTRAL);
 						s.spot("m9.cell", new Vec3(637.4, 131.3, 67.0)).text("m9.cell").hold(20);
 					} else {
-						Actor stroud = s.cast("stroud", "dusk.hale");
+						// (Behind the pane: whoever comes speaks to him through it, and may then open it.)
+						Actor stroud = s.cast("stroud", new Where(Where.PLANET, new Vec3(635.5, Where.of("dusk.hale").at().y, 67.0), -90.0F));
 						stroud.hold("");
+
+						if (!s.has("m9.stroud")) {
+							s.spot("m9.pane", new Vec3(637.05, 131.55, 67.0)).text("m9.pane").radius(0.9F);
+						}
 					}
 
-					s.spot("m9.notes", Where.of("dusk.cells.desk").at().add(0.7, 1.0, 0.0)).text("m9.notes");
+					s.spot("m9.notes", new Vec3(641.45, 130.88, 61.4)).text("m9.notes");
 				})
 				.talk("hale", s -> !left(s) ? null : s.has("m9.notes") || s.has("m9.drawing") ? "m9.found" : "m9.lost")
 				.talk("stroud", "m9.stroud")
@@ -305,6 +310,7 @@ public final class Wards {
 					Dusk.open(s, 12);
 					s.unspot("m9.cell");
 				})
+				.use("m9.pane", s -> s.talk("m9.stroud"))
 				.use("m9.notes", s -> s.talk(left(s) ? "m9.notes.hale" : "m9.notes.stroud"))
 				.part("notes", "m9.notes")
 				.until(s -> !s.talking() && (left(s) ? s.has("c2.hale.found") || s.has("c2.hale.dead") : s.has("m9.stroud")));

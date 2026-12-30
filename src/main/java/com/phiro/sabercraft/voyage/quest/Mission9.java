@@ -2,6 +2,8 @@ package com.phiro.sabercraft.voyage.quest;
 
 import java.util.List;
 
+import net.minecraft.world.phys.Vec3;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Film;
@@ -143,7 +145,9 @@ public final class Mission9 {
 		}
 
 		if (!s.has("m9.drawing")) {
-			s.spot("m9.drawing", Where.of("town.harbour.board").at().add(0.0, 1.5, 0.3)).text("m9.drawing");
+			// (Pinned to the notice board, between the papers.)
+			s.cast("m9.sheet", "prop:found_drawing", Where.map(319.39, 87.02, 259.32, 20.0F));
+			s.spot("m9.drawing", new Vec3(319.37, 87.05, 259.42)).text("m9.drawing").radius(0.6F);
 		}
 	}
 
@@ -151,6 +155,7 @@ public final class Mission9 {
 		s.talk("m9.sketch", () -> {
 			s.set("m9.drawing");
 			s.unspot("m9.drawing");
+			s.dismiss("m9.sheet");
 			s.sound("voyage.ui_note");
 		});
 	}

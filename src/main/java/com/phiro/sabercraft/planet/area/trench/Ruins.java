@@ -199,6 +199,7 @@ final class Ruins {
 
 		dust(c, 682, z0 - 2, 692, z0 + 2, Y, 0.16, 3);
 		c.mark("ruin.gate", 671.5, c.ground(671.5, z0 + 0.5, 30), z0 + 0.5, -90);
+		Kelp.chalk(c, 3, 669.9, c.ground(669.9, z0 + 1.8, 30), z0 + 1.8, 90);
 		c.mark("ruin.gate.in", 684.5, Y, z0 + 0.5, -90);
 	}
 
@@ -583,6 +584,7 @@ final class Ruins {
 		c.mark("ruin.lintel", NX + 0.5, Y, 257.0, 0);
 		c.mark("ruin.lintel.under", NX - 0.5, Y, 260.6, 90);
 		c.mark("ruin.lintel.beyond", NX + 0.5, Y, 265.5, 180);
+		Kelp.chalk(c, 4, 736.4, Y, 267.6, 180);
 	}
 
 	private static void chasm(Canvas c) {

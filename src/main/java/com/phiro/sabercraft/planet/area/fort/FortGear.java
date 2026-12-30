@@ -150,6 +150,8 @@ final class FortGear {
 			c.prop("fort_cradle", 394.6 + i * 1.7, 104, 77.7, 0, i == 0 ? 1 : 2 * i);
 		}
 
+		c.prop("fort_grille", 395.0, 104, 80.7, 0, 0);
+		c.prop("fort_grille", 398.0, 104, 80.7, 0, 0);
 		Works.light(c, 395, 106, 79, 10);
 
 		c.prop("droid_bench", 401.6, 104, 81.0, -90, 3);

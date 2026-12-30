@@ -217,7 +217,8 @@ public final class Climb {
 	}
 
 	private static void gifts(VoyageSession s) {
-		s.spot("m2.gifts", LOW.add(-0.6, 0.6, 0.9)).text("m2.gifts").hold(12).then(x -> {
+		s.cast("m2.presents", "prop:found_gifts", new Where(Where.PLANET, LOW.add(-0.6, 0.0, 0.9), 110.0F));
+		s.spot("m2.gifts", LOW.add(-0.6, 0.2, 0.9)).text("m2.gifts").hold(12).then(x -> {
 			x.unspot("m2.gifts");
 			x.set("m2.gifts");
 			Finds.say(x, "m2.thought.gifts");

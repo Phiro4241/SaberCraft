@@ -339,6 +339,8 @@ final class DuskFit {
 			boolean west = b[2] < 0;
 			double head = west ? 623.5 : 635.5;
 			c.prop("dusk_bed", b[0], y, b[1], (float) b[2], (int) b[3] + 6 * i);
+			// (The card of whoever lies there, over the foot of the bed.)
+			c.prop("found_chart", b[0] + (west ? 1.125 : -1.125), y + 0.66, b[1], (float) b[2], 0);
 			c.prop("dusk_halo", head, y + 1.75, b[1], (float) b[2], i % 3);
 
 			if (i % 3 != 2) {
@@ -533,6 +535,8 @@ final class DuskFit {
 		}
 
 		c.prop("dusk_reading", 643.0, y, 23.2, 0.0F);
+		c.prop("found_ledger", 642.92, y + 0.797, 23.32, 3.0F, 0);
+		c.prop("found_tapes", 647.75, y, 23.8, 90.0F, 0);
 		c.prop("dusk_chair", 643.2, y, 24.4, 180.0F, 0);
 		c.prop("dusk_reading", 641.6, y, 27.8, 0.0F);
 		c.prop("dusk_chair", 641.4, y, 29.0, 180.0F, 1);

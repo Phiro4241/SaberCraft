@@ -20,7 +20,7 @@ until at:m9.cell 20
 wait 20; shot m9l_8
 tp dusk.cells.desk 1.2 0 0; use m9.notes; wait 30; shot m9l_9; through
 tp dusk.hale.door -0.4 0 0; look @stroud; wait 20; shot m9l_10
-talk stroud; wait 40; shot m9l_11; through 1 1
+meet m9.pane 30; wait 40; shot m9l_11; through 1 1
 expect c2.stroud.free
 until at:m9.hall 10
 enter m9.cell c2.mate.kestrel,c2.hale.left,c2.taken.elin,m9.drawing,skills

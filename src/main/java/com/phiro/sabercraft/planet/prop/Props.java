@@ -33,5 +33,6 @@ public final class Props {
 		StationDuskProps.declare();
 		Gauge9Props.declare();
 		CoveProps.declare();
+		FoundProps.declare();
 	}
 }

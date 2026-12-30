@@ -33,6 +33,9 @@ final class DockModels {
 		PropModels.add("dock_telescope", Kit.of(DockModels::telescope));
 		PropModels.add("harbour_book", Kit.of(DockModels::book));
 		PropModels.add("plan_table", Kit.of(DockModels::plan));
+		PropModels.add("bench_note", Kit.of(DockModels::benchNote));
+		PropModels.add("coil_big", Kit.of(k -> coil(k, 0.105, 0.17, 0xFFB87048, 0xFF5C5448)));
+		PropModels.add("coil_shiny", Kit.of(k -> coil(k, 0.05, 0.1, 0xFFFFE0A0, 0xFFF4F8FC)));
 		PropModels.add("dock_letters", Kit.of(DockModels::letters));
 		PropModels.add("gate_gear", Kit.of(DockModels::gear));
 		PropModels.add("checkpoint_barrier", Kit.of(k -> barrier(k, false)));
@@ -397,6 +400,21 @@ final class DockModels {
 		HomeKitchen.plate(k, -0.24, 0.777, 0.1, 0.13, 0);
 		k.mat(HomeTiles.CROCKERY, 0xFFB8D8D0).scale(0.45).latheAt(0.27, 0.777, -0.13, 12, 0.05, 0, 0.08, 0.025, 0.088, 0.07, 0.07, 0.1, 0.076, 0.105, 0.05, 0.13, 0.014, 0.138).scale(0)
 				.ball(0.27, 0.925, -0.13, 0.02, 7, 5);
+	}
+
+	/** A sheet torn from a block, written on in a hurry; whoever left it laid a spanner on it. */
+	private static void benchNote(Kit k) {
+		k.at(0, 0.002, 0, 8).mat(CommonTiles.CANVAS, 0xFFF8F0DC).both(true).onTop(-0.13, -0.16, 0.13, 0.16, 0, 0, 0, 1, 1).both(false);
+		k.mat(CommonTiles.SCRIPT, 0xFF30343C).onTop(-0.11, -0.14, 0.11, 0.13, 0.002, 0, 0, 1, 1).end();
+	}
+
+	/** A coil of wire between two discs, standing. */
+	private static void coil(Kit k, double r, double h, int wire, int disc) {
+		k.mat(CommonTiles.STEEL, disc).lathe(12, r, 0, r, h * 0.12, 0, h * 0.12);
+		k.mat(CommonTiles.PIPE, wire).latheAt(0, h * 0.12, 0, 12, r * 0.8, 0, r * 0.86, h * 0.12, r * 0.8, h * 0.25, r * 0.86, h * 0.38, r * 0.8, h * 0.5, r * 0.86, h * 0.64, r * 0.8, h * 0.76);
+		k.mat(CommonTiles.STEEL, disc).latheAt(0, h * 0.88, 0, 12, r, 0, r, h * 0.12, r * 0.25, h * 0.12, r * 0.25, h * 0.2, 0, h * 0.2);
+		// Two ends of the wire stand out.
+		k.mat(CommonTiles.PIPE, wire).bar(r * 0.8, h * 0.3, 0, r * 1.25, h * 0.55, r * 0.3, r * 0.05, r * 0.05, 4);
 	}
 
 	/** The harbour book on its stand: a line in it is still open. */

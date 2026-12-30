@@ -99,12 +99,13 @@ public final class Tea {
 					host(s);
 					s.unset("m9.sat");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));
-					s.spot("m9.photo", new Vec3(663.2, 159.3, 76.4)).text("m9.photo").secret();
+					s.spot("m9.photo", new Vec3(663.2, 158.2, 76.7)).text("m9.photo").secret();
 				})
 				.use("m9.photo", s -> {
 					s.set("m9.photo");
 					s.unspot("m9.photo");
-					s.sound("story.latch", new Vec3(663.2, 159.3, 76.4), 0.5F, 1.3F);
+					s.show("dusk.photo.turned", true);
+					s.sound("story.latch", new Vec3(663.2, 158.2, 76.7), 0.5F, 1.3F);
 					s.talk("m9.picture");
 				})
 				.tick(s -> {

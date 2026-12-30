@@ -214,8 +214,8 @@ public final class Morning {
 			put(s, "stroud", 345.8, 65.5, 289.75, 180.0F, "push").hold("");
 		}
 
-		// (In the pool at the foot of the slip: the hand of water that has come.)
-		s.cast("rorrak", Where.map(343.6, 65.0, 290.5, -60.0F)).act("think");
+		// (In the pool at the foot of the slip: the hand of water that has come. He stands on its floor.)
+		s.cast("rorrak", Where.map(343.5, 64.5, 290.5, -60.0F)).act("think");
 		s.cast("m31", new Where(Where.PLANET, new Vec3(341.2, 66.0, 288.5), -60.0F));
 		hatched(s);
 
@@ -378,7 +378,7 @@ public final class Morning {
 				elin.hold("knife");
 			}
 
-			s.spot("m10.frame", Where.of("house.frame").at().add(0.5, 1.3, 0.0)).text("m10.frame").radius(0.9F);
+			s.spot("m10.frame", com.phiro.sabercraft.planet.area.oldquay.HeightMarks.at(0.0, 1.3, 0.08)).text("m10.frame").radius(0.9F);
 		}
 
 		if (s.has("m10.frame")) {

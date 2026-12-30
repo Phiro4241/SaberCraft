@@ -23,6 +23,9 @@ public final class Cells {
 			new Cell(5, "pell", List.of("pell")));
 	private static final String[][] LOOKS = {{"wim", "old:3"}, {"jesk", "man:5"}, {"till", "docker:1"}, {"brook", "docker:4"}, {"pell", "fisher:2"}};
 
+	/** The fire in the mess room. */
+	private static final Vec3 FIRE = new Vec3(414.3, 106.35, 91.0);
+
 	private Cells() {
 	}
 
@@ -82,7 +85,8 @@ public final class Cells {
 		if (s.has("m4.code")) {
 			doors(s);
 		} else {
-			s.spot("m4.code", "fort.switch.cells");
+			// (The keypad on the wall by the stairs.)
+			s.spot("m4.code", new Vec3(421.5, 100.45, 110.15));
 		}
 	}
 
@@ -268,35 +272,36 @@ public final class Cells {
 	/** The corners nobody has to look into. */
 	public static void corners(VoyageSession s) {
 		if (!s.has("m4.stew")) {
-			s.spot("m4.stew", Where.of("fort.mess").at().add(3.6, 1.0, -2.2)).radius(1.0F);
+			s.spot("m4.stew", new Vec3(414.3, 106.8, 91.0)).radius(0.7F);
 		}
 
 		if (!s.has("m4.log")) {
-			s.spot("m4.log", Where.of("fort.office.seat").at().add(-1.3, 1.16, 0.0)).radius(0.8F);
+			s.spot("m4.log", new Vec3(434.7, 118.88, 112.66)).radius(0.5F);
 		}
 
 		if (!s.has("m4.lists")) {
-			s.spot("m4.lists", Where.of("fort.evidence").at().add(-1.0, 1.1, -1.4)).radius(0.9F);
+			s.spot("m4.lists", new Vec3(393.4, 99.75, 102.6)).radius(0.6F);
 		} else if (!s.has("m4.lists.burnt")) {
-			s.spot("m4.lists.burn", Where.of("fort.mess.fire.seat").at().add(1.4, 1.24, 0.6)).radius(1.2F);
+			s.spot("m4.lists.burn", FIRE).radius(0.7F);
 		}
 
 		if (!s.has("m4.pebbles")) {
-			s.spot("m4.pebbles", Where.of("fort.evidence").at().add(1.4, 1.0, -1.2)).radius(0.9F);
+			s.spot("m4.pebbles", new Vec3(393.4, 99.55, 105.9)).radius(0.5F);
 		}
 
 		if (!s.has("m4.power")) {
-			s.spot("m4.power", "fort.switch.power").hold(24);
+			s.spot("m4.power", new Vec3(415.4, 107.0, 127.45)).hold(24);
 		}
 
 		if (!s.has("m4.shed")) {
-			s.spot("m4.shed", "fort.distract.kennel").hold(16).radius(1.0F);
+			s.spot("m4.shed", new Vec3(396.5, 105.2, 81.05)).hold(16).radius(0.9F);
 		}
 
-		s.spot("m4.noise.generator", "fort.distract.generator").then(x -> noise(x, "generator", "voyage.hammer", 20.0));
-		s.spot("m4.noise.bell", "fort.distract.bell").then(x -> noise(x, "bell", "voyage.bell_low", 34.0));
-		s.spot("m4.noise.radio", "fort.distract.radio").then(x -> noise(x, "radio", "story.radio", 16.0));
+		s.spot("m4.noise.generator", new Vec3(386.3, 104.9, 80.4)).then(x -> noise(x, "generator", "voyage.hammer", 20.0));
+		s.spot("m4.noise.bell", new Vec3(423.5, 108.3, 115.4)).then(x -> noise(x, "bell", "voyage.bell_low", 34.0));
+		s.spot("m4.noise.radio", new Vec3(403.4, 113.1, 94.55)).then(x -> noise(x, "radio", "story.radio", 16.0));
 		s.showNow("fort.dark", s.has("m4.power"));
+		s.show("fort.shed.shut", s.has("m4.shed"));
 	}
 
 	private static void noise(VoyageSession s, String what, String sound, double far) {
@@ -333,7 +338,7 @@ public final class Cells {
 		s.unspot("m4.lists.burn");
 		Finds.say(s, "m4.lists.2");
 		s.sound("voyage.lamp_on", s.pos(), 1.0F, 0.7F);
-		s.effect("sparks", Where.of("fort.mess.fire.seat").at().add(1.4, 1.24, 0.6), 0.8);
+		s.effect("sparks", FIRE, 0.8);
 	}
 
 	public static void pebbles(VoyageSession s) {
@@ -355,6 +360,7 @@ public final class Cells {
 	public static void shed(VoyageSession s) {
 		s.set("m4.shed");
 		s.unspot("m4.shed");
+		s.show("fort.shed.shut", true);
 		Finds.say(s, "m4.shed.1");
 		s.sound("voyage.probe_hum", s.pos(), 0.7F, 0.8F);
 	}

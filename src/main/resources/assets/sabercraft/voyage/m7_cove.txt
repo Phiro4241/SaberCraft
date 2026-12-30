@@ -8,7 +8,7 @@ $use.m7.board = Einsteigen | Climb in
 $use.m7.see = Ansehen | Look
 
 $m7.see.photo = Ein Foto: Juna als kleines Kind neben ihrem Vater. Beide sind voller Öl und lachen. | A photo: Juna as a small child beside her father. They're both covered in oil and laughing.
-$m7.see.list = An der Wand steht: „Aus dem Nebel gerettet: 212 Leute.“ Das hat Junas Vater geschrieben. Aus dem letzten Einsatz kam er selbst nicht zurück. | On the wall it says: "Rescued from the fog: 212 people." Juna's father wrote that. He didn't come back from his last trip himself.
+$m7.see.list = Auf dem Brett an der Wand steht: „Aus dem Nebel gerettet: 212 Leute.“ Das hat Junas Vater geschrieben. Aus dem letzten Einsatz kam er selbst nicht zurück. | The board on the wall says: "Rescued from the fog: 212 people." Juna's father wrote that. He didn't come back from his last trip himself.
 $m7.see.bunk = Auf dem Kissen liegen Metallspäne. Juna schläft wohl öfter hier als zu Hause. | There are metal shavings on the pillow. It looks as if Juna sleeps here more often than at home.
 
 == m7.juna

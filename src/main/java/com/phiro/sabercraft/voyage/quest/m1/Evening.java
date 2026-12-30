@@ -30,6 +30,8 @@ public final class Evening {
 	private static final Where DROID = Where.map(290.3, 84.0, 283.5, 70.0F);
 	/** In front of the stage, when it is he who knows the tune. */
 	private static final Where TUNE = Where.map(289.95, 84.0, 282.3, 90.0F);
+	/** Where the die lies on the corner table. */
+	private static final Where DIE = Where.map(298.5, 84.77, 285.42, -60.0F);
 	/** Who goes when it has gone quiet, one after another. */
 	private static final List<String> LEAVE = List.of("m1.guest.town.cantina.booth.seat", "bo", "m1.guest.town.cantina.booth1b.seat", "pip", "hesk", "m1.guest.town.cantina.stool1.seat", "rorrak",
 			"m1.guest.town.cantina.booth3b.seat", "m1.guest.town.cantina.table1.seat");
@@ -100,7 +102,8 @@ public final class Evening {
 					}
 
 					if (!s.has("tmp.dice")) {
-						s.spot("m1.dice", Where.of("town.cantina.booth3b.seat").at().add(-0.75, 1.0, 0.0)).text("m1.dice").radius(0.8F).hold(8).then(x -> x.talk("m1.dice"));
+						s.cast("m1.die", "prop:found_die:" + Math.max(1, s.count("tmp.die")), DIE);
+						s.spot("m1.dice", DIE.at().add(0.0, 0.1, 0.0)).text("m1.dice").radius(0.7F).hold(8).then(x -> x.talk("m1.dice"));
 					}
 				})
 				.tick(s -> {
@@ -235,18 +238,18 @@ public final class Evening {
 	private static void room(VoyageSession s) {
 		Harbour.docked(s);
 		LEAVE.forEach(s::dismiss);
-		s.spot("m1.window", Where.of("town.cantina.room").at().add(0.6, 1.3, 2.6)).text("m1.window").hold(10).then(x -> {
+		s.spot("m1.window", Where.map(295.5, 91.9, 290.7, 0.0F).at()).text("m1.window").hold(10).then(x -> {
 			x.unspot("m1.window");
 			x.set("m1.window");
 			Finds.say(x, "m1.thought.window");
 		});
-		s.spot("m1.pillow", Where.of("town.cantina.room.bed").at().add(0.3, 0.7, 0.9)).text("m1.pillow").hold(10).then(x -> {
+		s.spot("m1.pillow", Where.of("town.cantina.room.bed").at().add(0.0, 0.35, -0.75)).text("m1.pillow").hold(10).then(x -> {
 			x.unspot("m1.pillow");
 			x.set("m1.shell.lent");
 			x.sound("voyage.lullaby_hum");
 			Finds.say(x, "m1.thought.pillow");
 		});
-		s.spot("m1.bed", Where.of("town.cantina.room.bed").at().add(0.0, 0.7, -0.6)).text("m1.bed").radius(1.0F).hold(24).then(x -> {
+		s.spot("m1.bed", Where.of("town.cantina.room.bed").at().add(0.0, 0.3, 0.5)).text("m1.bed").radius(0.9F).hold(24).then(x -> {
 			x.unspot("m1.bed");
 			x.film("m1.red", VoyageSession::next);
 		});
@@ -274,6 +277,8 @@ public final class Evening {
 	}
 
 	private static void show(VoyageSession s, int die) {
+		s.cast("m1.die", "prop:found_die:" + die, DIE);
+
 		for (int i = 1; i <= 6; i++) {
 			s.set("tmp.die." + i, i == die);
 		}

@@ -115,7 +115,7 @@ $use.m4.power = Den Hauptschalter umlegen | Throw the main switch
 $use.m4.shed = Den Schuppen verriegeln | Bolt the shed
 $use.m4.pebbles = Eine Schachtel mit der Aufschrift „Hale, E.“ | A box marked "Hale, E."
 $use.m4.lamp = Zeichnungen an der Wand ansehen | Look at the drawings on the wall
-$use.m4.noise.generator = Gegen den Generator treten | Kick the generator
+$use.m4.noise.generator = Gegen den Trafo treten | Kick the transformer
 $use.m4.noise.bell = An der Glocke ziehen | Ring the bell
 $use.m4.noise.radio = Das Funkgerät aufdrehen | Turn up the radio
 $use.m4.lever = Den Hebel festklemmen | Wedge the lever
@@ -296,8 +296,8 @@ hale: Weil Elin jedes Mal darüberspringt und „neun“ ruft. Das wollte ich ih
 hale: Genau. Merk es dir gut. Sie ist sehr genau in solchen Dingen. | Exactly. Keep it in mind. She's very particular about these things.
 @go
 [m4.saw.power] hale: Der Hauptschalter ist an der Südseite des Hofs. Ohne Strom sehen die Wachen nichts. Dann geht allerdings auch der Magnetkran nicht mehr. | The main switch is on the south side of the yard. Without power, the guards can't see a thing. But then the magnet crane won't work either.
-[m4.saw.mess] hale: In der Küche steht der Eintopf auf dem Herd, und das Salz gleich daneben. Versalz ihn, und die halbe Mannschaft ist beschäftigt. | In the kitchen the stew's on the stove, with the salt right next to it. Ruin it, and half the garrison will have other things to worry about.
-[m4.saw.shed] hale: Und wenn du am Schuppen vorbeikommst, schieb den Riegel vor. Dann können sie uns die Droiden nicht hinterherschicken. | And if you pass the shed, slide the bolt shut. Then they can't send the droids after us.
+[m4.saw.mess] hale: In der Küche hängt der Eintopf über dem Feuer, und das Salz steht gleich daneben. Versalz ihn, und die halbe Mannschaft ist beschäftigt. | In the kitchen the stew's hanging over the fire, with the salt right next to it. Ruin it, and half the garrison will have other things to worry about.
+[m4.saw.shed] hale: Und wenn du am Schuppen vorbeikommst, zieh das Gitter zu und schieb den Riegel vor. Dann können sie uns die Droiden nicht hinterherschicken. | And if you pass the shed, pull the grille across and bolt it. Then they can't send the droids after us.
 [c2.hale.cold] hale: Du musst mich nicht mögen. Hol nur meine Tochter da raus. | You don't have to like me. Just get my daughter out of there.
 [c2.hale.heard] hale: Du hast mir auf der Brücke zugehört. Das hätte nicht jeder getan. Danke. | You listened to me on the bridge. Not everybody would have. Thank you.
 hale: Ich warte unten an der Straße, falls du mit mir durch das Tor willst. | I'll be waiting down by the road, in case you want to go through the gate with me.

@@ -9,6 +9,7 @@ import static com.phiro.sabercraft.planet.area.dusk.Plans.Z;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.fort.Lamps;
 import net.minecraft.core.Direction;
@@ -215,7 +216,11 @@ final class DuskHeart {
 		at(c, "dusk_lamp", 116.0, 9.8, y, 0, 0);
 		Building.light(c, Plans.x(116.0, 9.8), y + 2, Plans.z(116.0, 9.8), 11);
 		// A small frame on the floor by the window, turned to the wall.
-		c.prop("photos", X - 4.8, y, Z + 10.8, 8.0F, 4096 + 3);
+		c.prop("found_photo", X - 4.8, y, Z + 10.8, 8.0F, 1);
+		c.overlay("dusk.photo.turned", () -> {
+			Loose.take(c, "found_photo", X - 4.8, y, Z + 10.8);
+			c.prop("found_photo", X - 4.8, y, Z + 10.8, 184.0F, 1);
+		});
 		c.prop("dusk_waves", X + 5.8, y + 0.9, Z - 9.4, -30.0F);
 		// Steps from the deck to the door.
 		Soft.way(c, X, Z, 47.6, 10.6, 12.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.full());
@@ -275,6 +280,8 @@ final class DuskHeart {
 		DuskFit.wall(c, "dusk_speaker", 633.0, y + 3.2, 61.6, Direction.WEST, 0);
 		// The guard's corner.
 		c.prop("dusk_reading", 641.6, y, 61.4, 90.0F);
+		c.prop("found_ledger", 641.46, y + 0.797, 61.3, 94.0F, 0);
+		c.prop("bench_note", 641.44, y + 0.792, 62.12, 84.0F, 0);
 		c.prop("dusk_chair", 640.2, y, 61.6, -90.0F, 0);
 		c.prop("fort_rack", 639.6, y, 73.8, 180.0F, 0);
 		c.prop("dusk_plant", 638.0, y, 59.8, 0.0F, 0);

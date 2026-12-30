@@ -119,7 +119,7 @@ final class FortFit {
 	private static void mess(Canvas c, Lamps l) {
 		Room mess = new Room(c, 401, 106, 86, 413, 96);
 		mess.in("fort_table", 405.6, 0, 88.6, 0, 1).in("fort_table", 409.6, 0, 88.6, 0, 0).in("fort_table", 405.6, 0, 92.4, 0, 2).in("fort_table", 409.6, 0, 92.4, 0, 3);
-		mess.in("campfire", 414.4, 0, 90.9, 0, 0).light(413, 1, 90, 13).in("chair_arm", 412.4, 0, 92.8, -134, 0).in("chair_arm", 412.6, 0, 88.8, -40, 1).in("rug_round", 412.0, 0, 90.9, 0, 0);
+		mess.in("campfire", 414.4, 0, 90.9, 0, 0).in("found_stew", 414.4, 0, 90.9, -90, 0).light(413, 1, 90, 13).in("chair_arm", 412.4, 0, 92.8, -134, 0).in("chair_arm", 412.6, 0, 88.8, -40, 1).in("rug_round", 412.0, 0, 90.9, 0, 0);
 
 		Works.glow(c, 402, 109, 87, 413, 96, 4, 13);
 
@@ -190,7 +190,7 @@ final class FortFit {
 		// Above the office: glass, a desk with its back to the sea, a rest for a hammer.
 		Room office = new Room(c, 427, 118, 107, 438, 118);
 		office.in("fort_desk", 434.6, 0, 112.5, 90, 0).in("fort_chair", 435.9, 0, 112.5, 80, 0).in("fort_hammer", 432.5, 0, 117.2, 180, 0).in("fort_wheel", 432.4, 3.0, 118.6, 180, 0);
-		office.lamp("holo_table", 430.6, 0, 113.9, 40, 0).in("fort_console", 436.6, 0, 115.6, 128, 1).in("fort_banner", 429.6, 3.9, 117.2, 210, 0).in("fort_things", 434.8, 0.784, 113.3, 90, 0);
+		office.lamp("holo_table", 430.6, 0, 113.9, 40, 0).in("fort_console", 436.6, 0, 115.6, 128, 1).in("fort_banner", 429.6, 3.9, 117.2, 210, 0).in("fort_things", 434.8, 0.784, 113.3, 90, 0).in("found_ledger", 434.7, 0.806, 112.66, -96, 0);
 		Works.glow(c, 428, 121, 109, 436, 117, 4, 15);
 	}
 
@@ -227,6 +227,9 @@ final class FortFit {
 		c.prop("fort_chair", 420.4, 99, 114.5, 190, 0);
 		c.prop("fort_things", 419.9, 99.784, 113.4, 0, 3);
 		c.prop("fort_roster", 409.5, 101.0, 110.5, 0, 1);
+		// (The bell of the tower: whoever comes in from the wall passes under its rope.)
+		c.prop("bell_hung", 423.5, 109, 115.4, 0, 1);
+		c.prop("found_keypad", 421.5, 100.45, 110.01, 0, 0);
 		l.alarm(415.5, 101.6, 110.5, 0);
 		l.alarm(403.5, 101.6, 110.5, 0);
 		c.prop("lifebuoy", 403.5, 100.4, 114.5, 180, 1);
@@ -253,6 +256,8 @@ final class FortFit {
 		hall.in("bones", 400.4, 0, 119.6, 0, 0).in("crab_pots", 400.7, 0, 117.4, 90, 2).in("boat_row_upturned", 395.8, 0, 116.0, 20, 1).in("fort_tray", 399.5, 4.0, 112.5, 0, 0).in("fort_tray", 397.5, 4.0, 112.5, 0, 1);
 		hall.lamp("lamp_cage", 401.5, 1.7, 113.9, 90, 0).lamp("lamp_cage", 391.5, 1.7, 118.5, -90, 2).lamp("lantern", 393.1, 0.45, 103.2, 0, 0).w("fort_arms", 113.6, 2.2, 1);
 		Works.glow(c, 392, 102, 99, 400, 121, 6, 12);
+		// (Somebody's things: they were to be thrown away long ago.)
+		hall.in("stool", 393.4, 0, 105.9, 20, 1).in("found_box", 393.4, 0.46, 105.9, 200, 0).in("found_lists", 393.4, 0.62, 102.6, 20, 0);
 		hall.e("fort_papers", 100.6, 1.4, 2).in("vines_hung", 392.5, 3, 119.5, 0, 0);
 
 		l.alarm(401.5, 101.6, 109.6, 90);

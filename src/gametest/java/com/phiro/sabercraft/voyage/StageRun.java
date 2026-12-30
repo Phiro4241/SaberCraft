@@ -131,6 +131,8 @@ public final class StageRun {
 		final Map<String, String> shut = new TreeMap<>();
 		/** Whether one can walk from where a stage begins to where its marker points (no way: it is to be leapt, climbed or ridden to; else something stands in the way). */
 		final Map<String, String> ways = new TreeMap<>();
+		/** Whom the story wants one to speak to and what it wants one to use, but one cannot get there or not see it (behind a door that opens later: fine). */
+		final Map<String, String> far = new TreeMap<>();
 		private final Map<Set<String>, Ways> maps = new HashMap<>();
 		/** The films that were looked at, shot by shot. */
 		final Set<String> films = new TreeSet<>();
@@ -157,6 +159,7 @@ public final class StageRun {
 			Files.write(out.resolve("moves.txt"), this.moves.values());
 			Files.write(out.resolve("comes.txt"), this.comes.values());
 			Files.write(out.resolve("shut.txt"), this.shut.values());
+			Files.write(out.resolve("far.txt"), this.far.values());
 			Files.write(out.resolve("ways.txt"), this.ways.values());
 			// (Which films nothing has shown.)
 			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
@@ -520,6 +523,7 @@ public final class StageRun {
 	private int goes(String stage, int most) {
 		int ticks = this.goes(stage, most, most * 30);
 		this.posts();
+		this.reached();
 		return ticks;
 	}
 
@@ -537,6 +541,72 @@ public final class StageRun {
 			} else if (!foe.reaches(this.s, this.s.pos())) {
 				this.book.shut.computeIfAbsent(a.key + " " + Mth.floor(a.x) + " " + Mth.floor(a.z), key -> "SHUT OFF FROM THE PLAYER: " + Stands.tell(a) + this.where());
 			}
+		}
+	}
+
+	/** Whether the player can walk up to everybody the story has something to say with, and to everything that is to be used, and sees them from there. */
+	private void reached() {
+		VoyageSession s = this.s;
+
+		if (s.film != null || s.talk != null || s.place().equals(Where.SPACE)) {
+			return;
+		}
+
+		for (Actor a : List.copyOf(s.actors())) {
+			if (s.on(a.place) && !a.hidden && a.side != Actor.Side.ENEMY && a.distance(s.pos()) < 90.0 && s.conversation(a) != null) {
+				this.reached("who " + a.key, a.pos().add(0.0, 1.1, 0.0), a.y, 4.4, 1.4);
+			}
+		}
+
+		for (Spot spot : s.spots()) {
+			if (s.on(spot.place) && !spot.quest.isEmpty() && s.near(spot.at, 90.0)) {
+				this.reached("thing " + spot.id, spot.at, spot.at.y - 1.0, spot.reach + spot.radius, spot.radius + 0.7);
+			}
+		}
+	}
+
+	private void reached(String key, Vec3 to, double feet, double reach, double slack) {
+		VoyageSession s = this.s;
+		Ways ways = s.on(Where.PLANET) ? this.book.maps.computeIfAbsent(Set.copyOf(s.overlays()), Ways::over) : s.ways(s.place());
+		boolean seen = false;
+		int asked = 0;
+
+		for (double far : new double[] {1.5, 2.3, 3.1, 0.8, 3.9}) {
+			for (int turn = 0; turn < 360; turn += 30) {
+				Vec3 at = to.add(Math.cos(Math.toRadians(turn)) * far, 0.0, Math.sin(Math.toRadians(turn)) * far);
+				double floor = ways.floor(at.x, feet, at.z, 2.4);
+
+				if (Double.isNaN(floor)) {
+					continue;
+				}
+
+				Vec3 on = new Vec3(at.x, floor, at.z);
+				Vec3 eye = s.world(on).add(0.0, 1.62, 0.0);
+				Vec3 end = s.world(to);
+
+				if (eye.distanceTo(end) > reach || !s.level().noCollision(s.player(), s.player().getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(s.world(on)).deflate(0.02))) {
+					continue;
+				}
+
+				net.minecraft.world.phys.HitResult hit = s.level().clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+						net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()));
+
+				if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS && hit.getLocation().distanceTo(end) > slack) {
+					continue;
+				}
+
+				seen = true;
+
+				if (asked++ < 5 && ways.find(s.pos(), on, 90000) != null) {
+					return;
+				}
+			}
+		}
+
+		String text = String.format(Locale.ROOT, "%s %s at %.1f %.1f %.1f", seen ? "NO WAY TO" : "NOWHERE TO SEE", key, to.x, to.y, to.z) + this.where();
+
+		if (this.book.far.putIfAbsent(this.title + " " + key, text) == null) {
+			SaberCraft.LOGGER.info("FAR {}", text);
 		}
 	}
 

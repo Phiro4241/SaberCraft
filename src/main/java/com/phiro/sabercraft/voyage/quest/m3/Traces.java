@@ -148,7 +148,7 @@ public final class Traces {
 		thought(s, "seat", Ship.BOW.at(18.4, -2.3, Ship.MAIN + 0.5), 0.8F, 2.4F);
 
 		if (!s.has("m3.well")) {
-			s.spot("m3.well", Where.of("flats.well").at().add(0.0, 1.0, 0.0)).radius(1.2F).then(x -> {
+			s.spot("m3.well", Where.of("flats.well").at().add(-1.9, 0.9, 0.1)).radius(1.0F).then(x -> {
 				x.set("m3.well");
 				x.unspot("m3.well");
 				x.sound("voyage.water_drip", x.pos(), 1.0F, 0.6F);

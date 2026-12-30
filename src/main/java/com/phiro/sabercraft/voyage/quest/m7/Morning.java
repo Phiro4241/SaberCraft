@@ -80,7 +80,10 @@ public final class Morning {
 	public static void looks(VoyageSession s) {
 		look(s, "dax", Where.of("falcon:couch.2").at().add(0.0, 0.9, 0.0));
 		look(s, "kestrel", Where.of("falcon:station.seat").at().add(0.0, 0.9, 0.0));
-		look(s, "elin", Where.of("falcon:bunk.north").at().add(0.6, 0.8, 0.6));
+		// (Two strokes of chalk on the wall behind her bunk.)
+		Vec3 wall = new Vec3(6.05, 8.22, 22.02);
+		s.cast("m7.strokes", "prop:found_strokes:2", new Where(Where.FALCON, wall, 0.0F));
+		look(s, "elin", wall.add(0.03, 0.0, 0.06));
 		look(s, "rorrak", new Vec3(20.6, DECK + 1.0, 41.6));
 		look(s, "cups", new Vec3(17.0, 7.95, 26.7));
 

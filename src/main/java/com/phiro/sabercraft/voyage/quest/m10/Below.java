@@ -52,7 +52,7 @@ public final class Below {
 					s.show("choir.wall.broken", false);
 					holders(s, false);
 					s.showNow("choir.gate.lamps", true);
-					trooper(s, Where.map(680.3, 20.0, 311.5, 90.0F));
+					trooper(s, Where.map(678.9, 20.0, 311.3, 90.0F));
 				})
 				.talk("trooper", "m10.trooper")
 				.tick(s -> {

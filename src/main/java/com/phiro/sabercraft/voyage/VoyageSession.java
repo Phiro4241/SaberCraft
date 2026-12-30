@@ -1301,6 +1301,11 @@ public final class VoyageSession {
 		return this.spots.get(id);
 	}
 
+	/** Everything there is to use just now. */
+	public List<Spot> spots() {
+		return List.copyOf(this.spots.values());
+	}
+
 	/** What a feature keeps for this session. */
 	@SuppressWarnings("unchecked")
 	public <T> T data(Class<T> type, Supplier<T> fresh) {
@@ -2246,7 +2251,7 @@ public final class VoyageSession {
 	}
 
 	/** The conversation a quest has with them now, or null: first of all the one that sends the player to them. */
-	private Quest.@Nullable Stage conversation(Actor actor) {
+	Quest.@Nullable Stage conversation(Actor actor) {
 		Quest.Stage other = null;
 
 		for (Quest.Stage stage : this.stages()) {

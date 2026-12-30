@@ -76,9 +76,9 @@ public final class Cove7 {
 	}
 
 	private static void looks(VoyageSession s) {
-		look(s, "photo", Where.of("cove.work").at().add(0.0, 1.3, -0.6));
-		look(s, "list", Where.of("cove.radio").at().add(-0.4, 1.5, 0.0));
-		look(s, "bunk", Where.of("cove.bunk").at().add(0.0, 0.4, 0.0));
+		look(s, "photo", Where.of("cove.photo").at());
+		look(s, "list", Where.of("cove.words").at());
+		look(s, "bunk", Where.of("cove.bunk").at().add(0.0, 0.3, -0.7));
 	}
 
 	private static void look(VoyageSession s, String what, Vec3 at) {

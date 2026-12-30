@@ -216,7 +216,7 @@ public final class Mission5 {
 						s.walk("rusk", "ruin.door1", 1.6, () -> s.dismiss("rusk"));
 					}
 
-					note(s, "m5.chalk.4", Where.map(737.6, 24.7, 266.4, 0.0F));
+					note(s, "m5.chalk.4");
 					Piers.enter(s);
 				})
 				.tick(Piers::tick)
@@ -436,21 +436,23 @@ public final class Mission5 {
 	}
 
 	private static void forest(VoyageSession s) {
-		note(s, "m5.chalk.1", Where.of("trench.crabs").plus(-1.6, 0.9, 0.4));
-		note(s, "m5.chalk.2", Where.of("trench.kelp").plus(1.4, 1.0, -1.0));
-		note(s, "m5.chalk.3", Where.of("ruin.gate").plus(-1.6, 1.0, 1.8));
+		note(s, "m5.chalk.1");
+		note(s, "m5.chalk.2");
+		note(s, "m5.chalk.3");
 		Fights.foe(s, "m5.shell.1", "limecrab", Where.of("trench.crabs"));
 		Fights.foe(s, "m5.shell.2", "limecrab", Where.of("trench.crabs").plus(4.4, 0.0, -5.0));
 		Where fire = Where.of("trench.rusk.fire");
-		s.spot("m5.note", Where.of("trench.rusk").plus(-0.6, 0.9, 0.8).at()).text("m5.note").radius(0.8F).then(x -> {
+		s.spot("m5.note", Where.of("trench.rusk.note").at()).text("m5.note").radius(0.6F).then(x -> {
 			x.bark("rusk", "m5.camp.note");
 			x.set("m5.camp");
 		});
 
+
 		if (!s.has("c2.kettle")) {
-			s.spot("m5.kettle", fire.plus(0.0, 0.6, 0.0).at()).text("m5.kettle").radius(0.8F).then(x -> {
+			s.spot("m5.kettle", Where.of("trench.rusk.kettle").at()).text("m5.kettle").radius(0.8F).then(x -> {
 				x.unspot("m5.kettle");
 				x.set("c2.kettle");
+				x.show("trench.kettle.off", true);
 				x.sound("voyage.steam", fire.at(), 0.6F, 1.2F);
 				x.bark("me", "m5.camp.kettle");
 			});
@@ -465,9 +467,9 @@ public final class Mission5 {
 		}
 	}
 
-	/** A few words somebody wrote there. */
-	private static void note(VoyageSession s, String key, Where where) {
-		s.spot(key, where.at()).text("m5.note").radius(0.8F).reach(3.2F).then(x -> x.bark("me", key));
+	/** A few words the diver chalked onto a flat stone and set up by the way (the mark has the name of the text). */
+	private static void note(VoyageSession s, String key) {
+		s.spot(key, Where.of("trench" + key.substring(2)).at().add(0.0, 0.42, 0.0)).text("m5.note").radius(0.6F).reach(3.4F).then(x -> x.bark("me", key));
 	}
 
 	/** Two more memories, for those who stop at them. */

@@ -34,8 +34,11 @@ public final class Nodes {
 	private Nodes() {
 	}
 
+	/** Where one takes hold of a node: at its side, between it and the place to stand. */
 	private static Vec3 node(int n) {
-		return Where.of("dusk.reactor.node" + n).at().add(0.0, 1.2, 0.0);
+		Vec3 stand = Where.of("dusk.reactor.node" + n).at();
+		Vec3 out = stand.subtract(new Vec3(668.0, stand.y, 66.0)).normalize();
+		return stand.add(out.scale(0.7)).add(0.0, 1.2, 0.0);
 	}
 
 	public static void stages(Quest quest) {

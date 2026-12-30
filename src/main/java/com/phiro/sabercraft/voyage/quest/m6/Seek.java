@@ -23,7 +23,7 @@ public final class Seek {
 
 	private static final List<Hide> HIDES = List.of(
 			new Hide("stairs", new Vec3(288.7, 85.55, 354.2), Where.map(287.75, 85.0, 354.2, -90.0F), Where.map(290.9, 85.0, 355.2, -70.0F)),
-			new Hide("table", new Vec3(308.3, 85.5, 357.2), Where.map(308.4, 85.0, 355.9, 62.0F), Where.map(304.3, 85.0, 358.4, 90.0F)),
+			new Hide("table", new Vec3(308.3, 85.45, 356.5), Where.map(308.4, 85.0, 355.9, 62.0F), Where.map(304.3, 85.0, 358.4, 90.0F)),
 			new Hide("kitchen", new Vec3(302.4, 85.5, 365.7), Where.map(302.6, 85.0, 365.7, 170.0F), Where.map(302.2, 85.0, 361.2, 180.0F)),
 			new Hide("pantry", new Vec3(288.8, 85.5, 363.5), Where.map(288.3, 85.0, 363.6, -120.0F), Where.map(290.5, 85.0, 361.2, -90.0F)));
 	private static final Where WALL = Where.map(296.45, 85.0, 354.75, 180.0F);

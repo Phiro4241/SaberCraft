@@ -17,6 +17,13 @@ final class FortChange {
 		doors(c);
 		c.overlay("fort.alarm", lamps::ring);
 		c.overlay("fort.dark", () -> lamps.out(1.0, 1));
+		// (The grilles before the droids' shed, drawn shut and bolted.)
+		c.overlay("fort.shed.shut", () -> {
+			for (int x = 395; x <= 398; x += 3) {
+				Loose.take(c, "fort_grille", x, 104, 80.7);
+				c.prop("fort_grille_shut", x, 104, 80.75, 0, 0);
+			}
+		});
 		yard(c);
 		crane(c);
 		c.overlay("fort.ruined", () -> ruin(c, lamps));

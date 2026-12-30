@@ -36,10 +36,10 @@ public final class House {
 			new Thing("hideout", new Vec3(288.7, 85.7, 354.1)));
 	private static final List<Thing> OUTSIDE = List.of(
 			new Thing("feast", new Vec3(280.7, 85.0, 334.2)),
-			new Thing("trunk", new Vec3(296.6, 84.7, 330.6)),
+			new Thing("trunk", new Vec3(298.55, 84.6, 333.1)),
 			new Thing("bread", new Vec3(281.4, 85.1, 345.2)),
 			new Thing("lamps", new Vec3(318.2, 85.0, 361.4)),
-			new Thing("luggage", new Vec3(324.4, 84.8, 332.2)),
+			new Thing("luggage", new Vec3(324.9, 84.7, 331.8)),
 			new Thing("view", new Vec3(350.4, 99.9, 342.0)),
 			new Thing("ash", new Vec3(356.4, 85.6, 359.5)),
 			new Thing("case", new Vec3(356.5, 84.4, 360.9)));

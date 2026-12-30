@@ -319,6 +319,7 @@ public final class Den {
 	private static void living(Canvas c) {
 		// Bunks in the niche to the north-west.
 		c.prop("cove_bunk", 74.6, Y, 436.2, 0, 1);
+		c.prop("found_shavings", 74.6, Y + 0.605, 435.4, 0, 0);
 		c.mark("cove.bunk", 74.6, Y + 0.45, 436.4, 0);
 		c.mark("cove.bunk.stand", 75.9, Y, 437.2, 60);
 		c.prop("cove_bunk", 77.4, Y, 436.0, 0, 6);
@@ -367,6 +368,8 @@ public final class Den {
 
 	private static void workshop(Canvas c) {
 		c.prop("workbench", 100.6, Y, 438.6, 0, 2);
+		c.prop("found_photo", 99.98, Y + 0.92, 438.32, -14, 0);
+		c.mark("cove.photo", 99.98, Y + 1.05, 438.36, -14);
 		wall(c, "tool_rack", 100.6, Y + 1.5, 440.5, Direction.NORTH, 7);
 		c.prop("droid_bench", 104.4, Y, 440.4, 50, 2);
 		Building.light(c, 104.4, Y + 2, 441.4, 11);
@@ -387,6 +390,9 @@ public final class Den {
 
 	private static void radio(Canvas c) {
 		c.prop("cove_radio", 61.6, Y, 454.0, -90, 0);
+		// (Whom they brought home out of the fog, counted.)
+		c.prop("found_words", 60.35, Y, 451.7, -84, 0);
+		c.mark("cove.words", 60.4, Y + 1.5, 451.7, -84);
 		Building.light(c, 62.5, Y + 2, 454.0, 8);
 		c.prop("chair_wood", 62.7, Y, 454.0, 90, 2);
 		c.mark("cove.radio", 63.4, Y, 454.0, 90);

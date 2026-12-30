@@ -32,6 +32,8 @@ public final class Arrival {
 	/** Feet above this are in the upper dome, below the other in the lower one (aboard). */
 	private static final double UP = 11.7;
 	private static final double DOWN = 4.5;
+	/** Where the wall at the heads of the bunks is (aboard). */
+	private static final double WALL = 4.012;
 
 	private Arrival() {
 	}
@@ -49,13 +51,28 @@ public final class Arrival {
 		if (s.has("ch1.opt.prisoner")) {
 			s.cast("tamsin", "falcon:couch.1").pose(Actor.Pose.SIT).act("drink").hold("mug");
 		}
+
+		things(s);
+	}
+
+	/** What lies about aboard on this journey. */
+	private static void things(VoyageSession s) {
+		Where bunk = Where.of("falcon:bunk");
+		s.cast("m1.marks", "prop:found_marks", new Where(Where.FALCON, new Vec3(WALL, bunk.at().y + 1.5, 24.5), -90.0F));
+		s.cast("m1.valve", "prop:pipe_valve:2", Where.of("falcon:hold.west").step(0.0, 1.0, -0.76));
+
+		if (s.has("ch1.opt.prisoner")) {
+			s.cast("m1.tin", "prop:found_tin", new Where(Where.FALCON, new Vec3(6.5, bunk.at().y + 1.0, 39.55), 180.0F));
+		} else {
+			s.cast("m1.blanket", "prop:found_blanket", Where.of("falcon:couch.1").step(0.0, 0.45, -0.23));
+		}
 	}
 
 	/** Small things one may find aboard. */
 	private static void corners(VoyageSession s) {
 		if (s.has("ch1.opt.prisoner")) {
 			if (s.has("m1.tamsin") && !s.has("m1.coffee")) {
-				s.spot("m1.coffee", "falcon:medbay").text("m1.coffee").hold(16).then(x -> {
+				s.spot("m1.coffee", s.actor("m1.tin").pos().add(0.0, 0.2, 0.0)).text("m1.coffee").hold(16).then(x -> {
 					x.set("m1.coffee");
 					x.unspot("m1.coffee");
 					x.sound("voyage.ui_item");
@@ -64,7 +81,7 @@ public final class Arrival {
 				});
 			}
 		} else if (!s.has("m1.seat")) {
-			s.spot("m1.seat", "falcon:couch.1").text("m1.seat").hold(10).then(x -> {
+			s.spot("m1.seat", s.actor("m1.blanket").pos().add(0.0, 0.15, 0.0)).text("m1.seat").hold(10).then(x -> {
 				x.set("m1.seat");
 				x.unspot("m1.seat");
 				Finds.say(x, "m1.thought.seat");
@@ -72,7 +89,7 @@ public final class Arrival {
 		}
 
 		if (!s.has("m1.scratch")) {
-			s.spot("m1.scratch", Where.of("falcon:bunk").step(0.0, 1.5, -1.2).at()).text("m1.scratch").hold(10).then(x -> {
+			s.spot("m1.scratch", s.actor("m1.marks").pos().add(0.1, 0.0, 0.0)).text("m1.scratch").hold(10).then(x -> {
 				x.set("m1.scratch");
 				x.unspot("m1.scratch");
 				Finds.say(x, "m1.thought.scratch");
@@ -184,6 +201,7 @@ public final class Arrival {
 		s.cast("kestrel", "falcon:station.seat").pose(Actor.Pose.SIT).act("type");
 		s.cast("rorrak", "falcon:engine.drive").act("repair").hold("wrench");
 		s.cast("r2v7", "falcon:hold.north");
+		things(s);
 		Actor mira = s.cast("mira", "falcon:tube");
 		s.walk(mira, Where.of("falcon:copilot"), 4.4, () -> mira.pose(Actor.Pose.SIT).act("type"));
 
@@ -199,7 +217,7 @@ public final class Arrival {
 		s.spot("m1.gunseat", Where.of("falcon:gunner.seat").at().add(0.0, 0.7, 0.0)).text("m1.gunseat").radius(0.9F).then(Arrival::man);
 
 		if (!s.has("m1.pipe")) {
-			s.spot("m1.pipe", Where.of("falcon:hold.west").at().add(0.0, 1.5, 0.0)).text("m1.pipe").hold(34).then(x -> {
+			s.spot("m1.pipe", Where.of("falcon:hold.west").step(0.0, 1.5, -0.45)).text("m1.pipe").hold(34).then(x -> {
 				x.set("m1.pipe");
 				x.unspot("m1.pipe");
 				x.sound("voyage.steam", x.pos(), 0.7F, 0.6F);
@@ -261,7 +279,7 @@ public final class Arrival {
 		}
 
 		if (!s.has("m1.pipe") && s.every("tmp.pipe", 5)) {
-			s.effect("steam", Where.of("falcon:hold.west").at().add(0.0, 1.7, 0.0), 0.9);
+			s.effect("steam", Where.of("falcon:hold.west").step(0.25, 1.6, -0.5).at(), 0.9);
 		}
 
 		if (s.age() == 700 || s.age() == 1500) {

@@ -20,6 +20,11 @@ public final class Mission7 {
 	public static final String ID = "m7";
 	private static final Where COVE = Where.of("cove.path.foot");
 
+	/** On Juna's workbench: under the spanner, and in front of the machine. */
+	private static final Where NOTE = Where.map(308.53, 86.922, 256.6, -90.0F);
+	private static final Where BIG = Where.map(308.7, 86.92, 255.84, -90.0F);
+	private static final Where SHINY = Where.map(308.76, 86.92, 256.27, -90.0F);
+
 	private Mission7() {
 	}
 
@@ -218,6 +223,14 @@ public final class Mission7 {
 
 	/** On Juna's workbench: a note, a coil and a prettier one. */
 	private static void bench(VoyageSession s) {
+		// (What there is to read and to take lies there to be seen: the note under the spanner at the left end, the coils in front.)
+		s.cast("m7.paper", "prop:bench_note", NOTE);
+		s.cast("m7.shiny", "prop:coil_shiny", SHINY);
+
+		if (!s.has("m7.coil")) {
+			s.cast("m7.big", "prop:coil_big", BIG);
+		}
+
 		if (s.has("m7.coil")) {
 			if (!s.has("m7.on.way")) {
 				s.set("m7.on.way");
@@ -229,10 +242,9 @@ public final class Mission7 {
 		}
 
 		// (With their place: the player is still aboard when this stage begins.)
-		Where at = Where.of("town.workshop.bench").step(0.0, 1.0, 0.9);
 
 		if (!s.has("m7.note")) {
-			s.spot("m7.note", at).text("m7.note").radius(0.8F).then(x -> x.talk("m7.note", () -> {
+			s.spot("m7.note", NOTE.step(0.0, 0.08, 0.0)).text("m7.note").radius(0.5F).then(x -> x.talk("m7.note", () -> {
 				x.set("m7.note");
 				x.unspot("m7.note");
 				bench(x);
@@ -240,15 +252,14 @@ public final class Mission7 {
 			return;
 		}
 
-		Where left = Where.of("town.workshop.bench").step(0.55, 1.0, 0.9);
-		Where right = Where.of("town.workshop.bench").step(-0.55, 1.0, 0.9);
-		s.spot("m7.coil", left).text("m7.coil").radius(0.4F).hold(6).then(x -> {
+		s.spot("m7.coil", BIG.step(0.0, 0.1, 0.0)).text("m7.coil").radius(0.26F).hold(6).then(x -> {
+			x.dismiss("m7.big");
 			x.unspot("m7.coil");
 			x.unspot("m7.pretty");
 			x.item("m7.coil");
 			x.set("m7.coil");
 		});
-		s.spot("m7.pretty", right).text("m7.pretty").radius(0.4F).then(x -> {
+		s.spot("m7.pretty", SHINY.step(0.0, 0.06, 0.0)).text("m7.pretty").radius(0.22F).then(x -> {
 			x.unspot("m7.pretty");
 			x.bark("me", "m7.pretty");
 		});

@@ -27,5 +27,6 @@ public final class PropGroups {
 		StationDuskModels.init();
 		Gauge9Models.init();
 		CoveModels.init();
+		FoundThings.init();
 	}
 }

@@ -1,6 +1,7 @@
 package com.phiro.sabercraft.gametest;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -29,10 +30,12 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageEffects;
 import com.phiro.sabercraft.client.voyage.quest.GaleClient;
 import com.phiro.sabercraft.planet.OsmaraMap;
+import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Cond;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Quests;
 import com.phiro.sabercraft.voyage.Script;
+import com.phiro.sabercraft.voyage.Spot;
 import com.phiro.sabercraft.voyage.Voyage;
 import com.phiro.sabercraft.voyage.VoyageProgress;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -62,6 +65,7 @@ import com.phiro.sabercraft.voyage.Where;
  * stone 680.3 18 367.9 676.7 19.3 370.5 m10.notes>=1    from there the Force pushes at that point, again and again until the condition holds
  * meet sefa | m2.engine [seconds]      goes there the same way, looks at them (or at that thing) and presses the use key, as a player does
  * hop cageB  652 308 27.7 28.4         waits until that figure's height is between the two, then walks to x z
+ * things name [prefix]                 a picture of each thing the story has laid out to be used here, from close by
  * cam x y z yaw pitch / cam @who left up forward / cam mark left up forward    the camera there; cam off
  * shot name                            a picture (screenshots/name.png)
  * wait 40 / until cond [seconds]       ticks; until a condition of the script holds (fails otherwise)
@@ -442,6 +446,7 @@ public final class VoyagePlay {
 			case "meet" -> this.meet(first, number(words, 2, 20.0));
 			case "hop" -> this.step(first, number(words, 2, 0), number(words, 3, 0), number(words, 4, -999.0), number(words, 5, 999.0));
 			case "cam" -> this.camera(words);
+			case "things" -> this.things(first, words.length > 2 ? words[2] : "");
 			// around name x y z yaw [size [smaller]]: the six sides of the world seen from that point of the map, as the main menu wants them.
 			case "around" -> {
 				Vec3 at = new Vec3(number(words, 2, 0.0), number(words, 3, 0.0), number(words, 4, 0.0));
@@ -1998,7 +2003,7 @@ public final class VoyagePlay {
 	}
 
 	/** Somebody by their name, else the nearest who looks so ({@code lifter}). */
-	private static com.phiro.sabercraft.voyage.@Nullable Actor who(VoyageSession s, String key) {
+	private static @Nullable Actor who(VoyageSession s, String key) {
 		com.phiro.sabercraft.voyage.Actor best = s.actor(key);
 
 		if (best == null) {
@@ -2429,6 +2434,81 @@ public final class VoyagePlay {
 			this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
 			this.context.waitTicks(4);
 		}
+	}
+
+	/** A picture of each thing the story has laid out to be used, from close by, with that point in the middle: whether there is anything to be seen. */
+	private void things(String name, String prefix) {
+		List<Spot> spots = this.compute(s -> s.spots().stream().filter(spot -> !spot.quest.isEmpty() && spot.id.startsWith(prefix) && s.on(spot.place) && s.near(spot.at, 60.0)).toList());
+
+		boolean hidden = this.context.computeOnClient(client -> client.gui.hud.isHidden());
+
+		if (!hidden) {
+			this.context.runOnClient(client -> client.gui.hud.toggle());
+		}
+
+		for (Spot spot : spots) {
+			Vec3 at = this.point("@" + spot.id);
+			ArrivalFilm.Shot shot = this.context.computeOnClient(client -> {
+				Vec3 eye = client.player.getEyePosition();
+				double first = Math.atan2(eye.z - at.z, eye.x - at.x);
+
+				for (double far : new double[] {1.5, 0.9}) {
+					for (int i = 0; i < 24; i++) {
+						double turn = first + (i % 2 == 0 ? i : -i - 1) / 2 * Math.toRadians(30.0);
+						double tilt = Math.toRadians(i < 12 ? 32.0 : 60.0);
+						Vec3 from = at.add(Math.cos(turn) * Math.cos(tilt) * far, Math.sin(tilt) * far, Math.sin(turn) * Math.cos(tilt) * far);
+						Vec3 way = at.subtract(from);
+
+						if (client.level.clip(new net.minecraft.world.level.ClipContext(from, at.subtract(way.normalize().scale(0.35)), net.minecraft.world.level.ClipContext.Block.VISUAL,
+								net.minecraft.world.level.ClipContext.Fluid.NONE, client.player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS && client.level.getBlockState(net.minecraft.core.BlockPos.containing(from)).isAir()) {
+							return new ArrivalFilm.Shot(from, (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
+						}
+					}
+				}
+
+				return null;
+			});
+			SaberCraft.LOGGER.info("PLAY thing {} at {} ({}){} beside {}", spot.id, spot.at, spot.text, shot == null ? " no place to see it from" : "", this.compute(s -> beside(s, spot)));
+
+			if (shot != null) {
+				this.context.runOnClient(client -> FilmPlayer.cameraForTest(shot));
+				this.context.waitTicks(3);
+				this.picture(name + "_" + spot.id.replace('.', '_'));
+			}
+		}
+
+		this.context.runOnClient(client -> {
+			FilmPlayer.cameraForTest(null);
+
+			if (!hidden) {
+				client.gui.hud.toggle();
+			}
+		});
+	}
+
+	/** What stands or lies nearest to a thing one is to use: the three closest, with how far they are off. */
+	private static String beside(VoyageSession s, Spot spot) {
+		record Near(String name, Vec3 off) {
+		}
+
+		List<Near> near = new ArrayList<>();
+
+		if (spot.place.equals(Where.PLANET)) {
+			for (List<OsmaraMap.Prop> cell : OsmaraMap.get().allProps()) {
+				for (OsmaraMap.Prop prop : cell) {
+					near.add(new Near(prop.type().id + (prop.overlay() == null ? "" : "[" + prop.overlay() + "]"), new Vec3(prop.x(), prop.y(), prop.z()).subtract(spot.at)));
+				}
+			}
+		}
+
+		for (Actor actor : s.actors()) {
+			if (actor.place.equals(spot.place) && !actor.hidden) {
+				near.add(new Near("*" + actor.key, actor.pos().subtract(spot.at)));
+			}
+		}
+
+		near.sort(Comparator.comparingDouble(n -> n.off.lengthSqr()));
+		return near.stream().limit(4).map(n -> String.format(Locale.ROOT, "%s %.1f/%.1f/%.1f", n.name, n.off.x, n.off.y, n.off.z)).toList().toString();
 	}
 
 	private void camera(String[] words) {

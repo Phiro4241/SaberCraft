@@ -6,6 +6,7 @@ import net.minecraft.world.phys.AABB;
 
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 
@@ -61,6 +62,8 @@ final class Kelp {
 		camp(c);
 		c.mark("trench.kelp", 658.5, c.ground(658.5, 277.5, 40), 277.5, 0);
 		c.mark("trench.crabs", 668.5, c.ground(668.5, 291.5, 40), 291.5, 180);
+		chalk(c, 1, 666.7, c.ground(666.7, 290.9, 40), 290.9, 150);
+		chalk(c, 2, 659.9, c.ground(659.9, 276.5, 40), 276.5, 105);
 	}
 
 	private static void trunk(Canvas c, double x, double z, double high, double r, double east, double south, int seed) {
@@ -425,7 +428,17 @@ final class Kelp {
 		c.prop("dive_bell", 644.6, y, 264.6, 20, 0);
 		c.prop("dive_suit", 639.4, y, 272.6, 170, 0);
 		c.prop("air_pump", 642.4, y, 273.0, 200, 0);
-		c.prop("campfire", 640.6, y, 268.6, 0);
+		// (The tripod over it is a thing of its own: the kettle can be taken off.)
+		c.prop("campfire", 640.6, y, 268.6, 0, 0);
+		c.prop("found_kettle", 640.6, y, 268.6, 0, 0);
+		c.mark("trench.rusk.kettle", 640.6, y + 0.74, 268.6, 0);
+		c.overlay("trench.kettle.off", () -> {
+			Loose.take(c, "found_kettle", 640.6, y, 268.6);
+			c.prop("found_kettle", 640.6, y, 268.6, 0, 1);
+		});
+		// (On the lid of the crate, the helmet beside it.)
+		c.prop("bench_note", 635.86, y + 0.905, 270.62, 75, 0);
+		c.mark("trench.rusk.note", 635.86, y + 0.93, 270.62, 75);
 		Rock.glow(c, 640.6, y + 1, 268.6, 13);
 		c.prop("crate_metal", 635.6, y, 270.4, 100, 1);
 		c.prop("dive_helmet", 635.6, y + 0.9, 270.4, -60, 0);
@@ -442,5 +455,11 @@ final class Kelp {
 		c.mark("trench.rusk", 639.2, y, 270.0, 90);
 		c.mark("trench.rusk.fire", 642.5, y, 268.6, 90);
 		c.mark("trench.rusk.talk", 641.0, y, 266.4, 0);
+	}
+
+	/** Words in chalk on a flat stone by the way, for whoever comes after (what they say stands in the texts of the mission). */
+	static void chalk(Canvas c, int number, double x, double y, double z, float yaw) {
+		c.prop("found_slate", x, y, z, yaw, number);
+		c.mark("trench.chalk." + number, x, y, z, yaw);
 	}
 }

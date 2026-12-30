@@ -183,12 +183,13 @@ public final class Morning {
 	// --- In the room and the workshop -------------------------------------------------------------------------------
 
 	private static void corners(VoyageSession s) {
-		s.spot("m2.salt", Where.map(291.0, 86.6, 270.6, 0.0F).at()).text("m2.salt").hold(12).then(x -> {
+		s.cast("m2.paw", "prop:found_paw", Where.map(291.0, 86.0, 270.6, 150.0F));
+		s.spot("m2.salt", Where.map(291.0, 86.15, 270.6, 0.0F).at()).text("m2.salt").hold(12).then(x -> {
 			x.unspot("m2.salt");
 			x.sound("voyage.salt_crunch", x.pos(), 0.7F, 1.0F);
 			Finds.say(x, "m2.thought.salt");
 		});
-		s.spot("m2.water", Where.of("town.well").at().add(0.0, 0.9, 0.0)).text("m2.water").hold(12).then(x -> {
+		s.spot("m2.water", Where.of("town.well").at().add(0.0, 1.05, -1.8)).text("m2.water").hold(12).then(x -> {
 			x.unspot("m2.water");
 			x.sound("voyage.water_drip", x.pos(), 1.0F, 1.0F);
 			Finds.say(x, "m2.thought.water");

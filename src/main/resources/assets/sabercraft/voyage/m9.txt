@@ -54,6 +54,7 @@ $use.m9.tapes = Bänder ansehen | Look at the tapes
 $use.m9.notes = Die Notizen lesen | Read the notes
 $use.m9.node = Abschalten | Shut down
 $use.m9.cell = Zelle öffnen | Open the cell
+$use.m9.pane = Durch die Scheibe sprechen | Speak through the glass
 $use.m9.console = Gegensprechanlage | Intercom
 $use.m9.photo = Das Bild umdrehen | Turn the picture round
 $use.m9.rope = Klettern | Climb
