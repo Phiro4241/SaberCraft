@@ -164,7 +164,44 @@ final class VoyageJumps {
 
 			if (s != null) {
 				look(s);
+				talk(s);
 			}
+		}
+	}
+
+	private static int talked;
+
+	/** Whoever is spoken with has to be in sight: told ({@code HIDDEN ...}) when something stands before them, or they are far off. */
+	private static void talk(VoyageSession s) {
+		talked = s.talking() && !s.filming() ? talked + 1 : 0;
+
+		if (talked != 24) {
+			return;
+		}
+
+		StringBuilder out = new StringBuilder();
+
+		for (Actor actor : s.actors()) {
+			if (!s.talking(actor.key) || actor.hidden || !actor.place.equals(s.place())) {
+				continue;
+			}
+
+			Vec3 eye = actor.eye();
+			double off = eye.distanceTo(s.eye());
+
+			if (off > 24.0) {
+				continue;
+			}
+
+			if (off < 9.0 && com.phiro.sabercraft.voyage.fight.Senses.clear(s, s.eye(), eye)) {
+				return;
+			}
+
+			out.append(String.format(Locale.ROOT, " %s at %.1f %.1f %.1f (%.1f off, %s)", actor.key, actor.pos().x, actor.pos().y, actor.pos().z, off, com.phiro.sabercraft.voyage.fight.Senses.clear(s, s.eye(), eye) ? "in sight" : "behind something"));
+		}
+
+		if (!out.isEmpty()) {
+			SaberCraft.LOGGER.info("HIDDEN in {}:{}, the player at {} {} {}", stage, out, s.pos().x, s.pos().y, s.pos().z);
 		}
 	}
 

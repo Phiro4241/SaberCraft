@@ -161,7 +161,16 @@ public final class Below {
 		if (s.has("tmp.m10.long") || Fights.alive(s, "m10.guard") <= left) {
 			s.set("tmp.m10.second");
 			Fights.wave(s, "m10.guard", "elite", s.count("help.m10.guard") > 0 ? 1 : 2, List.of(Where.of("choir.gate.in"), Where.map(692.5, 21.0, 323.0, 180.0F)));
-			s.after(20, () -> s.bark("m10.guard.w1", "m10.gate.order2"));
+			s.after(20, () -> order(s, 5));
+		}
+	}
+
+	/** The first of them gives his order, as soon as he has come (he may still wait round the corner). */
+	private static void order(VoyageSession s, int tries) {
+		if (s.actor("m10.guard.w1") != null) {
+			s.bark("m10.guard.w1", "m10.gate.order2");
+		} else if (tries > 0) {
+			s.after(14, () -> order(s, tries - 1));
 		}
 	}
 

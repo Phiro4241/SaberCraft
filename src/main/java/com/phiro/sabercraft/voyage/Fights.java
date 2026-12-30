@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -50,6 +51,9 @@ public final class Fights implements Feature {
 		});
 	}
 
+	/** The beasts among the kinds: they come out of the fog, whoever looks. */
+	private static final Set<String> WILD = Set.of("fogjaw", "limecrab");
+
 	// --- Placing them ------------------------------------------------------------------------------------------
 
 	/**
@@ -63,8 +67,8 @@ public final class Fights implements Feature {
 	/** The same with another look ({@code docker:4}; empty: as the kind has it). */
 	public static Actor foe(VoyageSession s, String key, String kind, String look, Where where) {
 		FoeKind k = FoeKind.of(kind);
-		boolean beast = kind.equals("fogjaw") || kind.equals("limecrab");
-		Actor actor = s.cast(key, look.isEmpty() ? k.look() + ":" + Math.floorMod(key.hashCode(), 997) : look, where);
+		boolean beast = WILD.contains(kind);
+		Actor actor = s.cast(key, look.isEmpty() ? look(key, kind) : look, where);
 		fit(actor, k, beast ? Actor.Side.WILD : Actor.Side.ENEMY);
 		Foe foe = switch (kind) {
 			case "probe" -> new Probe(actor, k);
@@ -322,18 +326,51 @@ public final class Fights implements Feature {
 			int number = s.add("tmp.wave." + group, 1);
 			Where where = order.get(i % order.size());
 			int turn = i / order.size();
-			Runnable come = () -> {
-				Actor actor = foe(s, group + ".w" + number, kind, about(s, where, turn, 6));
-				squad.expect(-1);
-				attack(group(actor, group));
-			};
+			Where from = about(s, where, turn, 6);
 
-			if (i < order.size()) {
-				come.run();
+			if (turn == 0) {
+				come(s, group, number, kind, from, LURK);
 			} else {
-				s.after(turn * 14, come);
+				s.after(turn * 14, () -> come(s, group, number, kind, from, LURK));
 			}
 		}
+	}
+
+	/** So long one of a wave waits (ticks) for the player to look away from where they begin. */
+	private static final int LURK = 60;
+
+	/** One of a wave begins: soldiers only where nobody looks just now, as long as that can be waited for. */
+	private static void come(VoyageSession s, String group, int number, String kind, Where where, int patience) {
+		String key = group + ".w" + number;
+		Actor there = s.actor(key);
+
+		if (there != null && !there.down()) {
+			// (Already to be seen, see {@link #waiting}.)
+			where = there.where();
+		} else if (patience > 0 && !WILD.contains(kind) && !s.room.unseen() && Battle.watched(s, where.at())) {
+			Where from = where;
+			s.after(4, () -> come(s, group, number, kind, from, patience - 4));
+			return;
+		}
+
+		Actor actor = foe(s, key, kind, where);
+		FightData.of(s).squad(group).expect(-1);
+		attack(group(actor, group));
+	}
+
+	/** Those of a wave who are to be seen in their places before it begins: they stand there and look on, until {@link #wave} is called for them. */
+	public static void waiting(VoyageSession s, String group, String kind, int count, List<Where> places) {
+		for (int i = 0; i < Math.min(count, places.size()); i++) {
+			String key = group + ".w" + (i + 1);
+			Actor actor = s.cast(key, look(key, kind), places.get(i));
+			fit(actor, FoeKind.of(kind), Actor.Side.NEUTRAL);
+			actor.talks = false;
+			actor.safe = true;
+		}
+	}
+
+	private static String look(String key, String kind) {
+		return FoeKind.of(kind).look() + ":" + Math.floorMod(key.hashCode(), 997);
 	}
 
 	// --- What one asks of them --------------------------------------------------------------------------------------

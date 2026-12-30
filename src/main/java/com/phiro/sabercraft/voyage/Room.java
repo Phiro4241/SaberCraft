@@ -124,7 +124,7 @@ public final class Room {
 	}
 
 	/** Whether nobody can see now who is moved: the player has only just come here, or it is dark. */
-	private boolean unseen() {
+	boolean unseen() {
 		int now = this.s.time();
 		return now <= this.cut || now >= this.darkFrom && now <= this.darkTo || this.shot() instanceof Film.Shot shot && this.s.film.age() - shot.from <= 1;
 	}

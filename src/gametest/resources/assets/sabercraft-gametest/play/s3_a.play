@@ -105,7 +105,7 @@ look @s3.kid.0
 wait 6
 shot s3a_tag3
 hold w
-wait 60
+wait 24
 shot s3a_run
 release w
 wait 160

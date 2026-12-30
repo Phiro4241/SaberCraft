@@ -25,6 +25,8 @@ final class GateFront {
 	private static final Vec3 GATE = new Vec3(299.6, 86.0, 238.5);
 	private static final Where DENN = Where.map(296.9, 86.0, 238.3, 90.0F);
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
+	/** His two men behind him: there to be seen while he talks, and the first to come when it is over. */
+	private static final List<Where> MEN = List.of(Where.map(295.4, 86.0, 237.2, 90.0F), Where.map(295.0, 86.0, 240.6, 90.0F));
 	/** Where their shuttle comes down. */
 	private static final Where STANDS = Where.map(314.5, 104.6, 202.0, 142.0F);
 	/** From here one sees the two of them through the field. */
@@ -35,7 +37,8 @@ final class GateFront {
 	private static final List<String> LOOKS = List.of("woman:4", "child:12", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
 	private static final List<Where> IN = List.of(Where.map(301.4, 86.0, 238.6, 90.0F), Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
 	private static final Where BACK = Where.map(301.4, 86.0, 232.4, 0.0F);
-	private static final List<Where> COME = List.of(Where.map(301.4, 86.0, 236.6, 90.0F), Where.map(301.6, 86.0, 239.4, 90.0F), Where.map(303.4, 86.0, 241.4, 90.0F));
+	/** Up the stairs from the dock, round the corner: from the town side of the gate nobody sees them begin. */
+	private static final List<Where> COME = List.of(Where.map(301.5, 86.0, 233.0, 0.0F), Where.map(305.5, 83.0, 232.6, 0.0F), Where.map(305.4, 83.0, 230.6, 0.0F));
 
 	private GateFront() {
 	}
@@ -76,6 +79,7 @@ final class GateFront {
 		Actor officer = s.cast("m8.officer", "officer:2", VOSK).named("who.m8.officer");
 		officer.hold("pistol");
 		officer.act("point");
+		Fights.waiting(s, "m8.g1", "storm", Night.wave(s, 2), MEN);
 		waiting(s);
 		Night.vial(s, 1, 130);
 
@@ -143,7 +147,7 @@ final class GateFront {
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.dismiss("m8.officer")));
 		// (They have only just come round the corner: a moment to see the box and those behind the field.)
 		Fights.truce(s, 80);
-		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 2), List.of(Where.map(293.8, 86.0, 238.4, 90.0F), Where.map(294.6, 86.0, 240.4, 90.0F)));
+		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 2), MEN);
 		Night.posted(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 
 		if (Afternoon.tamsin(s)) {

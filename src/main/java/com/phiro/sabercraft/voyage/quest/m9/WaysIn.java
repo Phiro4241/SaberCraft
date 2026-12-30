@@ -62,6 +62,9 @@ public final class WaysIn {
 
 	// --- The gate -------------------------------------------------------------------------------------
 
+	/** Behind the corner of the store: from the gate nobody sees them begin. */
+	private static final List<Where> LATE = List.of(Where.map(701.6, 140.0, 101.6, 0.0F), Where.map(703.4, 140.0, 102.2, 0.0F));
+
 	private static final class Gate {
 		boolean works;
 		int done;
@@ -138,7 +141,7 @@ public final class WaysIn {
 			Dusk.say(s, "gate.3");
 		} else if (gate.done == 150 && !gate.second) {
 			gate.second = true;
-			Fights.wave(s, "late", "storm", 3, "dusk.patrol.a.3");
+			Fights.wave(s, "late", "storm", 3, LATE);
 			Dusk.say(s, "gate.4");
 		} else if (gate.done >= LOCK || gate.second && gate.done > 260 && Fights.cleared(s, "late")) {
 			gate.over = 0;

@@ -13,6 +13,7 @@ import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Battle;
 import com.phiro.sabercraft.voyage.fight.Mate;
 import com.phiro.sabercraft.voyage.force.Movable;
 
@@ -29,6 +30,12 @@ final class TowerFront {
 			new Charge("a", Where.map(270.2, 87.0, 245.6, 0.0F), 1150),
 			new Charge("b", Where.map(270.6, 86.0, 252.6, 40.0F), 1700),
 			new Charge("c", Where.map(266.4, 87.0, 241.8, 80.0F), 1450));
+	/** Where his men are when it begins. */
+	private static final List<Where> STARTS = List.of(Where.map(272.8, 86.0, 251.6, -90.0F), Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F));
+	/** Where he sits when it is over: at the foot of the tower, and the player and Kestrel before him. */
+	private static final Where SITS = Where.map(271.6, 87.0, 249.4, 180.0F);
+	private static final Where FACES = Where.map(271.3, 87.0, 246.8, 0.0F);
+	private static final Where BESIDE = Where.map(273.4, 87.0, 247.4, 42.0F);
 	private static final Where WELL = Where.of("town.well");
 	/** The side nobody has looked at. */
 	private static final Vec3 BACK = new Vec3(255.4, 91.0, 255.0);
@@ -58,6 +65,17 @@ final class TowerFront {
 		Town.clear(s);
 		Night.lamps(s, true);
 
+		if (s.restored() || STARTS.stream().noneMatch(at -> Battle.watched(s, at.at())) && CHARGES.stream().noneMatch(charge -> Battle.watched(s, charge.at.at()))) {
+			lay(s);
+		} else {
+			// (Whoever looks that way just now does not see them turn up out of nothing.)
+			s.unseen(() -> lay(s));
+		}
+	}
+
+	private static void lay(VoyageSession s) {
+		s.set("tmp.m8.laid");
+
 		for (Charge charge : charges(s)) {
 			Movable movable = Force.movable(s, "m8.charge." + charge.id, "prop:canisters", charge.at, 0.6).size(0.5, 0.9);
 			movable.actor.attentive = false;
@@ -73,8 +91,8 @@ final class TowerFront {
 		Fights.calm(vosk);
 		// (They still have their backs turned: long enough to get hold of the first of the charges.)
 		Fights.truce(s, 80);
-		Fights.wave(s, "m8.t", "shock", 1, List.of(Where.map(272.8, 86.0, 251.6, -90.0F)));
-		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, List.of(Where.map(273.4, 87.0, 245.0, -90.0F), Where.map(269.6, 86.0, 254.6, -90.0F)));
+		Fights.wave(s, "m8.t", "shock", 1, STARTS.subList(0, 1));
+		Fights.wave(s, "m8.t", "storm", Night.help(s) ? 1 : 2, STARTS.subList(1, 3));
 		Night.posted(s, "mira", Where.map(282.2, 87.0, 239.8, 60.0F));
 		s.overhear("mira", "m8.tower.1");
 		Night.vial(s, 2, 200);
@@ -208,6 +226,10 @@ final class TowerFront {
 	}
 
 	private static void tick(VoyageSession s) {
+		if (!s.has("tmp.m8.laid")) {
+			return;
+		}
+
 		boolean all = true;
 
 		for (Charge charge : charges(s)) {
@@ -262,17 +284,33 @@ final class TowerFront {
 				return;
 			}
 
-			// He sits up; there is nothing left for him to do.
-			s.after(60, () -> {
-				vosk.brain = null;
-				vosk.side = Actor.Side.NEUTRAL;
-				vosk.safe = true;
-				vosk.health = vosk.maxHealth;
-				vosk.pose(Actor.Pose.GROUND).act("");
-				vosk.hold("");
-				vosk.talks = true;
-			});
+			// He sits up; there is nothing left for him to do. (Wherever he fell and wherever the player is: in a moment of
+			// black they are where the two see each other.)
+			s.after(50, () -> s.unseen(() -> beaten(s, vosk)));
 			s.after(90, () -> s.talk("m8.vosk", () -> last(s), "m8.vosk", "mira", "kestrel"));
+		}
+	}
+
+	private static void beaten(VoyageSession s, Actor vosk) {
+		for (Actor actor : List.copyOf(s.actors())) {
+			if (actor.down() && actor.key.startsWith("m8.t.") && (actor.distance(SITS.at()) < 2.4 || actor.distance(FACES.at()) < 1.6 || actor.distance(BESIDE.at()) < 1.6)) {
+				s.dismiss(actor.key);
+			}
+		}
+
+		vosk.brain = null;
+		vosk.side = Actor.Side.NEUTRAL;
+		vosk.safe = true;
+		vosk.health = vosk.maxHealth;
+		vosk.at(SITS);
+		vosk.pose(Actor.Pose.GROUND).act("");
+		vosk.hold("");
+		vosk.talks = true;
+		s.put(FACES);
+
+		if (s.actor("kestrel") != null) {
+			s.actor("kestrel").at(BESIDE);
+			Companions.stay(s, "kestrel", BESIDE);
 		}
 	}
 

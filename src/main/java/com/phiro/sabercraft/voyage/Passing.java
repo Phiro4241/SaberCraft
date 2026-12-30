@@ -64,7 +64,8 @@ public final class Passing {
 		Ways ways = s.ways(a.place);
 
 		if (a.leaveOut((point, after) -> taken(s, a, point, last) && ways.straight(now, after))) {
-			a.lead(ways.follow(now, a.next()));
+			// (Without those points on the straight line that lie in somebody's place again: they would never be reached.)
+			a.lead(ways.follow(now, a.next()).stream().filter(point -> !taken(s, a, point, last) || point.equals(a.next())).toList());
 		}
 
 		Vec3 slid = slide(s, a, from, now, a.next(), end);
