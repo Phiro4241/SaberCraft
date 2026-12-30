@@ -574,7 +574,7 @@ public final class Endings {
 			s.show("town.quay.lamp.lit", true);
 		}
 
-		s.cast("dax", Where.map(343.4, 88.0, 264.5, -90.0F)).act("lookout");
+		s.cast("dax", Where.map(343.65, 88.0, 264.5, -90.0F)).act("lookout");
 		s.cast("sefa", Where.map(347.5, 86.0, 261.7, -90.0F)).hold("book");
 
 		if (elin) {

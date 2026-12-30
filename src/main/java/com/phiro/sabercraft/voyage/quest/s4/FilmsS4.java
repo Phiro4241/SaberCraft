@@ -111,7 +111,7 @@ public final class FilmsS4 {
 				.at(0, s -> kneels(s, "scrub"))
 				.show(10, s -> s.sound("voyage.chair_scrape", Board.JUNA.at(), 0.4F, 1.6F))
 				.say(26, "juna", "s4.film.1")
-				.shot(104, Point.at(425.9, 54.0, 461.9), Point.at(428.2, 53.4, 462.2), Point.at(425.6, 54.2, 461.5), Point.at(428.2, 53.4, 462.2)).fov(0.62).without()
+				.shot(104, Point.at(425.9, 54.3, 461.9), Point.at(428.2, 54.02, 462.2), Point.at(425.6, 54.4, 461.5), Point.at(428.2, 54.02, 462.2)).fov(0.62).without()
 				.say(10, "kesh", "s4.film.2")
 				.shot(58, Point.at(422.3, 54.4, 457.9), Point.at(424.1, 53.9, 456.6), Point.at(422.5, 54.6, 456.9), Point.at(424.1, 54.0, 456.7)).fov(0.62).without()
 				.at(0, s -> kneels(s, "write"))

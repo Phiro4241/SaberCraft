@@ -76,7 +76,7 @@ public final class Quay {
 		}
 
 		// By the lamp: those who stay.
-		s.cast("dax", Where.map(343.4, 88.0, 264.5, 90.0F)).act("crossed");
+		s.cast("dax", Where.map(343.65, 88.0, 264.5, 90.0F)).act("crossed");
 		Actor sefa = s.cast("sefa", Where.map(338.4, 86.0, 262.8, 100.0F));
 		sefa.hold("book");
 		sefa.act("write");
