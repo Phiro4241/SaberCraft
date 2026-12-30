@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.quest.m3;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Sight;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.Vehicles;
@@ -110,7 +111,7 @@ public final class Ridge {
 
 	/** On the bare ground there. */
 	public static Where ground(double x, double z, double yaw) {
-		return Where.map(x, com.phiro.sabercraft.planet.OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0, z, (float) yaw);
+		return Where.map(x, Ground.at(x, z), z, (float) yaw);
 	}
 
 	/** (For the film: he runs down the back of the ridge to his speeder.) */

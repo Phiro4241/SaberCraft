@@ -115,7 +115,7 @@ public final class Town {
 			s.set("tmp.tarn.left");
 			tarn.pose(Actor.Pose.STAND).act("").hold("datapad");
 			s.sound("voyage.ui_coin", tarn.pos(), 0.7F, 0.8F);
-			s.walk(tarn, Where.of("town.gate.west"), 1.7, () -> s.dismiss("tarn"));
+			s.walk(tarn, Where.of("town.gate.west"), 1.7, () -> s.gone("tarn"));
 		}
 
 		int asked = asked(s);

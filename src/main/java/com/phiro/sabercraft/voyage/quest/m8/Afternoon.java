@@ -153,9 +153,9 @@ public final class Afternoon {
 		Where past = Town.near(s, me, 15.0, 20.0F);
 
 		if (past != null) {
-			s.walk(pip, past, 4.6, () -> s.dismiss("pip"));
+			s.walk(pip, past, 4.6, () -> s.gone("pip"));
 		} else {
-			s.after(120, () -> s.dismiss("pip"));
+			s.after(120, () -> s.gone("pip"));
 		}
 	}
 

@@ -294,6 +294,10 @@ final class Tag {
 
 	/** Whether a child can stand there: on the floor, with nothing in the way. */
 	private static boolean free(VoyageSession s, double x, double z) {
+		if (s.actor("s3.box") != null && Math.hypot(x - CRATE.x, z - CRATE.z) < 0.8) {
+			return false;
+		}
+
 		return !Double.isNaN(s.ways(s.place()).ground(x, Memory.F, z, 0.3)) && !s.ways(s.place()).touches(x, Memory.F, z);
 	}
 

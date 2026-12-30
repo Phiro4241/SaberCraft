@@ -5,10 +5,10 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.planet.area.flats.Ship;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Help;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Route;
@@ -41,7 +41,7 @@ public final class Traces {
 	/** Under the nose, where the ground is. */
 	static Vec3 crust() {
 		Vec3 nose = Ship.BOW.at(3.4, 0.0, -3.0);
-		return new Vec3(nose.x, OsmaraMap.get().surface((int) Math.floor(nose.x), (int) Math.floor(nose.z)) + 1.0, nose.z);
+		return new Vec3(nose.x, Ground.at(nose.x, nose.z), nose.z);
 	}
 
 	public static void init() {

@@ -106,7 +106,7 @@ public final class Roofs {
 		Actor wenna = s.actor("wenna");
 
 		if (wenna != null) {
-			s.after(60, () -> s.dismiss("wenna"));
+			s.after(60, () -> s.gone("wenna"));
 		}
 	}
 

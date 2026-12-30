@@ -213,7 +213,7 @@ public final class Mission5 {
 					s.show("ruin.lintel.broken", true);
 
 					if (s.actor("rusk") != null) {
-						s.walk("rusk", "ruin.door1", 1.6, () -> s.dismiss("rusk"));
+						s.walk("rusk", "ruin.door1", 1.6, () -> s.gone("rusk"));
 					}
 
 					note(s, "m5.chalk.4");
@@ -366,7 +366,7 @@ public final class Mission5 {
 	}
 
 	private static void off(VoyageSession s, String key, int wait, double speed) {
-		s.after(wait, () -> s.walk(key, "town.gate.west", speed, () -> s.dismiss(key)));
+		s.after(wait, () -> s.walk(key, "town.gate.west", speed, () -> s.gone(key)));
 	}
 
 	private static void winch(VoyageSession s) {

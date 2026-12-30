@@ -288,7 +288,7 @@ final class Taken {
 			int number = i;
 			with(s, "m8.sits." + i, jaw -> s.after(4 + (ROWS.length - number) * 6, () -> {
 				jaw.pose(Actor.Pose.STAND);
-				s.walk(jaw, Where.map(350.4, 86.0, 262.1 + number % 4 * 0.5, -90.0F), 3.4, () -> s.dismiss(jaw.key));
+				s.walk(jaw, Where.map(350.4, 86.0, 262.1 + number % 4 * 0.5, -90.0F), 3.4, () -> s.gone(jaw.key));
 			}));
 		}
 	}

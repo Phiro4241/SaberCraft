@@ -133,7 +133,7 @@ public final class Cages {
 					s.player().hurtServer(s.level(), s.level().damageSources().generic(), 3.0F);
 				}
 
-				s.after(60, () -> s.dismiss(key));
+				s.after(60, () -> s.gone(key));
 			});
 		});
 	}
@@ -225,7 +225,7 @@ public final class Cages {
 				s.after(slow(s, 76), () -> snaps(s, first));
 			});
 			// He takes the miners' ladder, as he always does.
-			s.after(70, () -> s.walk("rusk", "trench.escape.1", 2.4, () -> s.dismiss("rusk")));
+			s.after(70, () -> s.walk("rusk", "trench.escape.1", 2.4, () -> s.gone("rusk")));
 		}
 
 		if (s.pos().y > 31.6 && !s.has("tmp.third")) {

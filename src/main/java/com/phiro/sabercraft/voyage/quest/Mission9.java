@@ -186,11 +186,11 @@ public final class Mission9 {
 					if (s.has("c2.hale.found")) {
 						Actor hale = s.cast("hale", "dusk.low.3");
 						hale.look = "hale:plain";
-						s.walk(hale, Where.of("dusk.low.1"), 1.4, () -> s.dismiss("hale"));
+						s.walk(hale, Where.of("dusk.low.1"), 1.4, () -> s.gone("hale"));
 					} else if (s.has("c2.stroud.free")) {
 						Actor stroud = s.cast("stroud", "dusk.low.3");
 						stroud.hold("");
-						s.walk(stroud, Where.of("dusk.low.1"), 1.8, () -> s.dismiss("stroud"));
+						s.walk(stroud, Where.of("dusk.low.1"), 1.8, () -> s.gone("stroud"));
 					}
 				})
 				.until(s -> s.near("dusk.hall.4", 3.6));

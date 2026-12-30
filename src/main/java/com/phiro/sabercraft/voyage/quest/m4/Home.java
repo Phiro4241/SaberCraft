@@ -4,11 +4,11 @@ import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
 
-import com.phiro.sabercraft.planet.OsmaraMap;
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Brain;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
+import com.phiro.sabercraft.voyage.Ground;
 import com.phiro.sabercraft.voyage.Hooks;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.Vehicles;
@@ -30,7 +30,7 @@ public final class Home {
 	}
 
 	static Where ground(double x, double z, double yaw) {
-		return Where.map(x, OsmaraMap.get().surface((int) Math.floor(x), (int) Math.floor(z)) + 1.0, z, (float) yaw);
+		return Where.map(x, Ground.at(x, z), z, (float) yaw);
 	}
 
 	public static Where road() {

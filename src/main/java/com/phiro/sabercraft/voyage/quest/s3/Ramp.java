@@ -24,6 +24,8 @@ final class Ramp {
 	private static final Vec3 SMALL = new Vec3(343.96, Memory.F, 363.62);
 	private static final Vec3 BOY = new Vec3(349.7, Memory.F, 359.3);
 	private static final double FOG = 84.7;
+	/** Whoever sits on the benches in there (their tops are 0.84 up) is there. */
+	private static final double BENCH = 0.34;
 	/** How often the lever goes down: at the second he stops. */
 	private static final int STROKES = 5;
 	private static final int WALLS = 8;
@@ -88,7 +90,8 @@ final class Ramp {
 						}
 
 						Actor kid = Memory.figure(s, "s3.aboard." + i, "child:" + (10 + i * 3), DOOR.x + 0.95 + i / 2 * 0.86, DOOR.z + (i % 2 == 0 ? 1.02 : -1.02), i % 2 == 0 ? 180.0F : 0.0F, "", 0);
-						kid.y = Memory.F + 0.84;
+						kid.y = Memory.F + BENCH;
+						kid.radius = 0.0F;
 						kid.scale = 0.88F;
 						kid.pose(Actor.Pose.SIT);
 						kid.close("s3.door");
@@ -281,12 +284,12 @@ final class Ramp {
 
 		if (small != null) {
 			// (Who sits on one's arm does not push one back.)
-			small.radius = night.carries || night.sits && night.held < 10 ? 0.0F : 0.27F;
+			small.radius = night.carries || night.sits ? 0.0F : 0.27F;
 		}
 
 		if (night.sits && small != null && night.held <= 40) {
 			// The last place on the left.
-			Vec3 seat = DOOR.add(0.75, 0.84, -1.0);
+			Vec3 seat = DOOR.add(0.75, BENCH, -1.0);
 			small.pose(Actor.Pose.SIT);
 
 			if (++night.held == 10) {

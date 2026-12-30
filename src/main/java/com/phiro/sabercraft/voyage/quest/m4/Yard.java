@@ -40,7 +40,7 @@ public final class Yard {
 		});
 		Hooks.on("m4.child", s -> {
 			Companions.leave(s, "elin");
-			s.walk("elin", "fort.guardroom", 2.2, () -> s.dismiss("elin"));
+			s.walk("elin", "fort.guardroom", 2.2, () -> s.gone("elin"));
 		});
 	}
 
