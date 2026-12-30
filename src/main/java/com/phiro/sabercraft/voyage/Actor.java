@@ -431,10 +431,28 @@ public final class Actor {
 		return this.way.getLast();
 	}
 
-	/** Leaves out the next points of its way as long as that holds for them; never the last one. */
-	void leaveOut(java.util.function.Predicate<Vec3> which) {
-		while (this.way.size() > 1 && which.test(this.way.getFirst())) {
-			this.way.removeFirst();
+	/** Leaves out the next points of its way as long as that holds for them and the one after; never the last one. Whether it left out any. */
+	boolean leaveOut(java.util.function.BiPredicate<Vec3, Vec3> which) {
+		boolean any = false;
+
+		while (this.way.size() > 1) {
+			Vec3 first = this.way.removeFirst();
+
+			if (!which.test(first, this.way.getFirst())) {
+				this.way.addFirst(first);
+				break;
+			}
+
+			any = true;
+		}
+
+		return any;
+	}
+
+	/** Goes by these points first (the last of them is the next one of its way). */
+	void lead(List<Vec3> points) {
+		for (int i = points.size() - 2; i >= 0; i--) {
+			this.way.addFirst(points.get(i));
 		}
 	}
 

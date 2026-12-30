@@ -18,8 +18,8 @@ public final class Harbour7 {
 	private static final Vec3 PLANK = new Vec3(352.0, 86.0, 265.5);
 	/** She stands where nobody gets past her. */
 	public static final Where SEFA = Where.map(348.8, 86.0, 267.3, 70.0F);
-	/** The way of the row, from the plank back along the quay. */
-	private static final double[][] ROW = {{349.7, 265.5}, {347.0, 265.6}, {346.7, 262.2}, {345.2, 261.5}, {328.0, 261.8}};
+	/** The way of the row, from the plank back along the quay, round the bollard that stands there. */
+	private static final double[][] ROW = {{349.7, 265.5}, {347.0, 265.6}, {346.7, 262.2}, {345.2, 261.5}, {340.4, 261.5}, {338.5, 262.45}, {336.4, 261.5}, {328.0, 261.6}};
 	private static final Where TILDE = Where.of("town.quay.bench.seat");
 	private static final String[] FOLK = {"old:3", "woman:7", "child:4", "man:5", "old:1", "woman:2", "child:9", "man:11", "old:6", "woman:12"};
 

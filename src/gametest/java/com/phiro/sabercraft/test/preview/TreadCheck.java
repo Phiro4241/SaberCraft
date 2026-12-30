@@ -242,9 +242,9 @@ final class TreadCheck {
 						}
 
 						if (in > 3) {
-							deep.merge("through " + prop.type().id + "|" + String.format(Locale.ROOT, "thing at %.2f %.2f %.2f yaw %.0f%s", prop.x(), prop.y(), prop.z(), prop.yaw(), prop.type().solid(prop).isEmpty() ? " SOFT" : ""), (double) in, Double::sum);
+							deep.merge("through " + prop.type().id + "|" + String.format(Locale.ROOT, "thing at %.2f %.2f %.2f yaw %.0f%s", prop.x(), prop.y(), prop.z(), prop.yaw(), firm(prop, t)), (double) in, Double::sum);
 						} else if (under > 3 && over(map, t) > 0.28) {
-							deep.merge("over " + prop.type().id + "|" + String.format(Locale.ROOT, "thing at %.2f %.2f %.2f yaw %.0f%s", prop.x(), prop.y(), prop.z(), prop.yaw(), prop.type().solid(prop).isEmpty() ? " SOFT" : ""), (double) under, Double::sum);
+							deep.merge("over " + prop.type().id + "|" + String.format(Locale.ROOT, "thing at %.2f %.2f %.2f yaw %.0f%s", prop.x(), prop.y(), prop.z(), prop.yaw(), firm(prop, t)), (double) under, Double::sum);
 						}
 					}
 				}
@@ -252,6 +252,13 @@ final class TreadCheck {
 		}
 
 		return deep.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse("");
+	}
+
+	/** SOFT: nothing of it is solid. HARD: the one who goes there is in the midst of what is. Else it is only drawn wider than it is. */
+	private static String firm(OsmaraMap.Prop prop, Tread t) {
+		List<net.minecraft.world.phys.AABB> boxes = prop.type().solid(prop);
+		net.minecraft.world.phys.AABB body = new net.minecraft.world.phys.AABB(t.x - 0.1, t.y + 0.3, t.z - 0.1, t.x + 0.1, t.y + 1.5, t.z + 0.1);
+		return boxes.isEmpty() ? " SOFT" : boxes.stream().anyMatch(body::intersects) ? " HARD" : "";
 	}
 
 	/** How high over the next block below. */

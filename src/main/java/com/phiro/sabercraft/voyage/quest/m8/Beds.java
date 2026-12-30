@@ -10,6 +10,7 @@ import com.phiro.sabercraft.voyage.Games;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.folk.Sight;
 
 /**
  * Phase 34: the infirmary. Camp beds out of a store that is locked, carried through the town by two
@@ -19,11 +20,19 @@ import com.phiro.sabercraft.voyage.Where;
 final class Beds {
 	private static final String ID = "infirmary";
 	private static final Where STORE = Where.of("town.checkpoint.store");
+	/** The locker in there with the padlock on it. */
+	private static final Vec3 LOCK = new Vec3(293.95, 87.1, 243.2);
 	private static final Where DOOR = Where.of("town.medic");
 	/** Between the beds, where she gives her lesson. */
 	private static final Where WARD = Where.map(284.6, 87.0, 221.4, 20.0F);
 	/** Where the new beds are put for the time being. */
 	private static final double[] PLACES = {279.6, 281.3, 286.0};
+
+	private static final List<String> CARRIERS = List.of("docker:2", "woman:2", "man:5", "docker:8", "farmer:4", "woman:8");
+	/** The store's door, before it, and a few steps on. */
+	private static final Where DOORWAY = Where.map(295.5, 86.0, 241.4, 180.0F);
+	private static final Where OUT = Where.map(294.6, 86.0, 240.2, 120.0F);
+	private static final Where ON = Where.map(293.0, 86.0, 240.4, 90.0F);
 
 	private Beds() {
 	}
@@ -38,8 +47,9 @@ final class Beds {
 				.use("m8.store", s -> Games.open(s, "slice", "m8.store", 2, x -> {
 					x.set("m8.i.open");
 					x.unspot("m8.store");
-					x.sound("voyage.door_heavy", STORE.at(), 1.0F, 1.1F);
-					x.after(12, () -> carried(x));
+					x.sound("voyage.door_heavy", LOCK, 1.0F, 1.1F);
+					// (They come in while it is black for a moment, and are on their way out with the first bed.)
+					x.after(12, () -> x.unseen(() -> carried(x)));
 				}))
 				.part("beds", "m8.i.open")
 				.part("ribbons", s -> s.has("m8.i.taught"), s -> s.has("m8.i.open"))
@@ -50,7 +60,7 @@ final class Beds {
 		s.cast("ansa", "town.medic.desk").act("write");
 
 		if (!s.has("m8.i.open")) {
-			s.spot("m8.store", STORE.at().add(0.0, 1.2, 0.0)).text("m8.store").radius(0.9F);
+			s.spot("m8.store", LOCK).text("m8.store").radius(0.8F);
 			s.cast("wenna", Crew.WENNA).act("listen");
 
 			if (s.has("c2.hale.saved")) {
@@ -79,25 +89,38 @@ final class Beds {
 		}
 	}
 
-	/** Four beds on their way through the town, each between two people. */
+	/** Three beds on their way through the town, each between two people. */
 	private static void carried(VoyageSession s) {
-		List<String> looks = List.of("docker:2", "woman:2", "man:5", "docker:8", "farmer:4", "woman:8");
 		s.bark("me", "m8.beds.go");
+		carry(s, 0);
+	}
 
-		for (int i = 0; i < 3; i++) {
-			int bed = i;
-			// (One after the other: the store has one door.)
-			s.after(10 + i * 90, () -> {
-				Actor front = Town.thing(s, "m8.front." + bed, looks.get(bed * 2), STORE.plus(-1.0, 0.0, 0.6));
-				Actor back = Town.thing(s, "m8.back." + bed, looks.get(bed * 2 + 1), STORE.plus(0.4, 0.0, 0.2));
-				Town.thing(s, "m8.bed." + bed, "prop:fort_cot", STORE);
-				// (The bed hangs between the two: who goes ahead has it behind them.)
-				front.act("").hold("none");
-				back.act("carry").hold("none");
-				Where goal = Where.map(PLACES[bed], 87.0, 225.2, 180.0F);
-				s.walk(front, goal, 1.9, null);
-				s.after(16, () -> s.walk(back, goal.plus(0.0, 0.0, 1.8), 1.9, null));
-			});
+	private static void carry(VoyageSession s, int bed) {
+		// Out of the door of the store with it; if somebody stands in the way there, a few steps on.
+		boolean near = s.pos().distanceTo(OUT.at()) < 1.4 || s.pos().distanceTo(DOORWAY.at()) < 1.4;
+		Actor front = Town.thing(s, "m8.front." + bed, CARRIERS.get(bed * 2), near ? ON : OUT);
+		Actor back = Town.thing(s, "m8.back." + bed, CARRIERS.get(bed * 2 + 1), near ? OUT : DOORWAY);
+		Town.thing(s, "m8.bed." + bed, "prop:fort_cot", near ? ON : OUT);
+		// (The bed hangs between the two: who goes ahead has it behind them.)
+		front.act("").hold("none");
+		back.act("carry").hold("none");
+		Where goal = Where.map(PLACES[bed], 87.0, 225.2, 180.0F);
+		s.walk(front, goal, 1.9, null);
+		s.walk(back, goal.plus(0.0, 0.0, 1.8), 1.9, null);
+
+		if (bed + 1 < PLACES.length) {
+			s.after(90, () -> next(s, bed + 1));
+		}
+	}
+
+	/** The next ones come when those before them are well on their way and nobody looks at the store's door. */
+	private static void next(VoyageSession s, int bed) {
+		Actor before = s.actor("m8.back." + (bed - 1));
+
+		if (before != null && before.distance(DOORWAY.at()) < 5.0 || s.pos().distanceTo(OUT.at()) < 14.0 && Sight.clear(s, s.eye(), OUT.at().add(0.0, 1.2, 0.0)) || s.pos().distanceTo(DOORWAY.at()) < 3.0) {
+			s.after(10, () -> next(s, bed));
+		} else {
+			carry(s, bed);
 		}
 	}
 
@@ -113,9 +136,15 @@ final class Beds {
 				bed.y = middle.y + 0.55;
 				bed.z = middle.z;
 
-				if (front.distance(back.pos()) > 0.4) {
+				double apart = front.distance(back.pos());
+
+				if (apart > 0.4) {
 					bed.yaw = Where.look(back.pos(), front.pos());
 				}
+
+				// (They have one bed in their hands: whoever is held up holds up the other.)
+				front.waits = back.walking() && apart > 2.1;
+				back.waits = front.walking() && apart < 1.35;
 
 				front.act(front.walking() ? "carry" : "");
 				back.act(back.walking() ? "carry" : "");
@@ -134,6 +163,6 @@ final class Beds {
 	}
 
 	private static @Nullable Vec3 way(VoyageSession s) {
-		return s.has("m8.i.open") ? WARD.at().add(0.0, 2.2, 0.0) : STORE.at().add(0.0, 1.8, 0.0);
+		return s.has("m8.i.open") ? WARD.at().add(0.0, 2.2, 0.0) : LOCK.add(0.0, 0.9, 0.0);
 	}
 }

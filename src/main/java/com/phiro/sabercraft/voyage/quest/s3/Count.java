@@ -27,7 +27,7 @@ final class Count {
 	private static final int BOY = 28;
 	private static final Vec3 WOMAN = new Vec3(348.6, Memory.F, 361.6);
 	private static final Vec3 STACK = new Vec3(339.7, Memory.F, 365.7);
-	private static final Vec3 BEHIND = new Vec3(339.9, Memory.F, 366.75);
+	private static final Vec3 BEHIND = new Vec3(339.45, Memory.F, 367.5);
 	private static final double FOG = 84.9;
 
 	private static final class Row {
@@ -146,7 +146,7 @@ final class Count {
 			s.talk("s3.report", "s3.woman");
 		}
 
-		if (row.hidden && !row.found && boy != null && me.distanceTo(BEHIND) < 3.3) {
+		if (row.hidden && !row.found && boy != null && me.distanceTo(BEHIND) < 3.9) {
 			row.found = true;
 			boy.name = "s3.tag.boy";
 			boy.act("");

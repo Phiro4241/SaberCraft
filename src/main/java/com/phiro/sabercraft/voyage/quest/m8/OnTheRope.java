@@ -20,10 +20,11 @@ import com.phiro.sabercraft.voyage.Where;
  */
 final class OnTheRope {
 	private static final Where START = Where.map(291.6, 86.0, 270.6, 180.0F);
-	/** The way: from the cantina over the market and the square, through the gatehouse, down to the ship. */
+	/** The way: from the cantina over the market and the square, round the handcart, through the gaps in what bars the street, through the gatehouse, down to the ship. */
 	private static final List<Vec3> WAY = List.of(
-			new Vec3(291.5, 86.0, 271.4), new Vec3(289.4, 86.0, 263.0), new Vec3(274.5, 86.0, 255.5), new Vec3(277.5, 87.0, 243.5), new Vec3(284.4, 87.0, 241.4),
-			new Vec3(292.5, 86.0, 239.5), new Vec3(301.5, 86.0, 238.5), new Vec3(305.4, 83.0, 232.9), new Vec3(311.4, 80.0, 229.4));
+			new Vec3(291.5, 86.0, 271.4), new Vec3(289.4, 86.0, 263.0), new Vec3(274.5, 86.0, 255.5), new Vec3(277.4, 87.0, 243.5), new Vec3(278.4, 87.0, 241.3),
+			new Vec3(280.6, 87.0, 240.9), new Vec3(286.8, 87.0, 242.2), new Vec3(289.4, 87.0, 242.6), new Vec3(290.6, 86.5, 241.3), new Vec3(292.5, 86.0, 239.4),
+			new Vec3(295.5, 86.0, 238.5), new Vec3(299.6, 86.0, 239.5), new Vec3(301.5, 86.0, 238.5), new Vec3(305.4, 83.0, 232.9), new Vec3(311.4, 80.0, 229.4));
 	private static final String[] LOOKS = {"elin", "child:3", "child:8", "pip", "child:11", "child:5", "child:14", "merrit"};
 	private static final double APART = 1.35;
 	private static final double SPEED = 0.098;

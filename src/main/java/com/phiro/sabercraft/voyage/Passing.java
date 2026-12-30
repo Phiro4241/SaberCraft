@@ -57,10 +57,16 @@ public final class Passing {
 			}
 		}
 
-		// (What lies in somebody's place is left out: the next point is behind them.)
+		// (What lies in somebody's place is left out: the next point is behind them. But only once one can go straight on to
+		// that from here, or they would cut the corner through what they had gone round.)
 		Vec3 last = end;
-		a.leaveOut(point -> taken(s, a, point, last));
 		Vec3 now = a.pos();
+		Ways ways = s.ways(a.place);
+
+		if (a.leaveOut((point, after) -> taken(s, a, point, last) && ways.straight(now, after))) {
+			a.lead(ways.follow(now, a.next()));
+		}
+
 		Vec3 slid = slide(s, a, from, now, a.next(), end);
 
 		if (slid != now) {
@@ -218,16 +224,21 @@ public final class Passing {
 		// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
 		double side = (gx * -nz + gz * nx) / length;
 
-		for (int turn : new int[] {side > 0.08 ? 1 : -1, side > 0.08 ? -1 : 1}) {
+		int first = side > 0.08 ? 1 : -1;
+		Ways ways = s.ways(a.place);
+
+		// (Rather to the side where nothing else stands, no crate and no rail; where there is something on both, along the nearer one.)
+		for (int i = 0; i < 4; i++) {
+			int turn = i % 2 == 0 ? first : -first;
 			double ring = Math.max(d, Math.min(wide, d + 0.05));
 			double x = nx * ring - nz * turn * step;
 			double z = nz * ring + nx * turn * step;
 			double l = Math.hypot(x, z);
 			x = ox + x / l * ring;
 			z = oz + z / l * ring;
-			double floor = s.ways(a.place).ground(x, from.y, z, 0.62);
+			double floor = ways.ground(x, from.y, z, 0.62);
 
-			if (!Double.isNaN(floor)) {
+			if (!Double.isNaN(floor) && (i > 1 || !ways.touches(x, floor, z))) {
 				return new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
 			}
 		}
@@ -267,7 +278,8 @@ public final class Passing {
 
 		double nx = other.x + dx / d * WIDE;
 		double nz = other.z + dz / d * WIDE;
-		double floor = s.ways(a.place).ground(nx, y, nz, 0.3);
-		return Double.isNaN(floor) ? behind : new Vec3(nx, floor, nz);
+		Ways ways = s.ways(a.place);
+		double floor = ways.ground(nx, y, nz, 0.3);
+		return Double.isNaN(floor) || ways.touches(nx, floor, nz) ? behind : new Vec3(nx, floor, nz);
 	}
 }

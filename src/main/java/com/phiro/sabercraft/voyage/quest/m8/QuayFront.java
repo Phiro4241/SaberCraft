@@ -23,11 +23,13 @@ final class QuayFront {
 	private static final Where START = Where.map(322.6, 86.0, 264.8, -90.0F);
 	private static final List<Where> OUT = List.of(
 			Where.map(338.4, 86.0, 263.4, 90.0F), Where.map(340.2, 86.0, 266.2, 90.0F), Where.map(336.8, 86.0, 265.2, 90.0F), Where.map(326.6, 86.0, 274.6, 150.0F));
-	private static final Plea.Case FISHER = new Plea.Case("fisher", "fisher:6", "rod", Where.map(329.0, 86.0, 287.0, 60.0F), Where.of("town.market.quay"), 2, Where.map(330.4, 86.0, 292.6, 170.0F));
+	/** Behind the gap beside what bars the market's end. */
+	private static final Where BEHIND = Where.map(298.6, 86.0, 262.3, 100.0F);
+	private static final Plea.Case FISHER = new Plea.Case("fisher", "fisher:6", "rod", Where.map(329.0, 86.0, 287.0, 60.0F), BEHIND, 2, Where.map(330.4, 86.0, 292.6, 170.0F));
 	/** At the head of the slipway, where the gap is that the barricade leaves. */
 	private static final Where SLIP = Where.map(308.5, 86.0, 277.2, -90.0F);
 	/** Where those from below come up, and where they run to. */
-	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), Where.map(312.5, 85.0, 277.2, 90.0F), SLIP, Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(305.6, 86.0, 268.6, 180.0F), Where.of("town.market.quay"), Where.of("town.market.mid"));
+	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), Where.map(312.5, 85.0, 277.2, 90.0F), SLIP, Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(305.6, 86.0, 268.6, 180.0F), BEHIND, Where.of("town.market.mid"));
 
 	private QuayFront() {
 	}

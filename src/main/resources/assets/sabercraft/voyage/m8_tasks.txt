@@ -9,7 +9,7 @@ $goal.m8.barricades.placed = Schieb vier schwere Möbelstücke mit der Macht an 
 $goal.m8.boats = Verbinde fünf Boote mit einem Seil, damit Bo sie alle zusammen ziehen kann. | Tie five boats together so that Bo can tow them all at once.
 $goal.m8.boats.tied = Spring von Boot zu Boot und mach jedes fest | Jump from boat to boat and tie each one up
 $goal.m8.infirmary = Besorg Dr. Reik mehr Betten für die Verletzten. | Get Dr Reik more beds for the wounded.
-$goal.m8.infirmary.beds = Brich das Schloss am Lager beim Kontrollpunkt auf | Pick the lock on the store by the checkpoint
+$goal.m8.infirmary.beds = Knack das Schloss am Schrank im Lager neben dem Kontrollpunkt | Pick the lock on the locker in the store next to the checkpoint
 $goal.m8.infirmary.ribbons = Geh zurück zu Dr. Reik und lern, wer zuerst Hilfe braucht | Go back to Dr Reik and learn who needs help first
 $goal.m8.gate = Überrede Tarn, das Tor zur Oberstadt zu öffnen, damit die Leute dort Schutz finden. | Persuade Tarn to open the gate to the upper town so that people can shelter there.
 $goal.m8.gate.view = Sprich mit Tarn auf dem Balkon | Talk to Tarn on the balcony
@@ -250,19 +250,19 @@ juna: Ich habe in den Nebel runtergesehen. Es war schlimm. Aber nicht so schlimm
 ~: Dr. Reik zählt ihre Betten. Damit ist sie schnell fertig. <<set m8.met.infirmary; does ansa tally@down>> | Dr Reik is counting her beds. It doesn't take her long.
 ansa: Fünf Betten. Und heute Nacht wird es viel mehr Verletzte geben. | Five beds. And tonight there'll be a lot more wounded than that.
 @ask
-ansa: Im Lager am Kontrollpunkt stehen vierzig Feldbetten, die niemand benutzt. Die hätte ich gern. | There are forty camp beds in the store by the checkpoint that nobody uses. I'd like to have them.
+ansa: Im Lager am Kontrollpunkt steht ein Schrank voller Feldbetten, die niemand benutzt. Die hätte ich gern. | There's a locker full of camp beds in the store by the checkpoint, and nobody uses them. I'd like to have them.
 * Ich frage höflich danach. | I'll ask for them nicely. -> yes
 * Ich hole sie. | I'll fetch them. -> yes
 * Später. | Later.
 ansa: Gut. Aber vergiss es nicht. | All right. But don't forget.
 -> END
 @yes
-ansa: Fragen bringt nichts. Das Lager ist abgeschlossen, du musst das Schloss knacken. <<set m8.on.infirmary>> | Asking won't help. The store is locked. You'll have to pick the lock.
+ansa: Fragen bringt nichts. Der Schrank ist abgeschlossen, du musst das Schloss knacken. <<set m8.on.infirmary>> | Asking won't help. The locker is locked. You'll have to pick the lock.
 
 == m8.infirmary.wait
-ansa: Das Lager steht direkt neben dem Kontrollpunkt. | The store's right next to the checkpoint.
+ansa: Das Lager ist direkt neben dem Kontrollpunkt. Der Schrank steht gleich rechts an der Wand. | The store's right next to the checkpoint. The locker is on the right as you go in.
 
-$m8.beds.go = Drei Leute vom Nachbartisch legen ihre Karten weg und tragen die Betten hinüber. | Three people at the next table put down their cards and carry the beds across.
+$m8.beds.go = Ein paar Leute aus dem Hafen haben mitgeholfen und tragen die Betten zur Krankenstation. | A few people from the harbour have come to help and are carrying the beds to the infirmary.
 
 == m8.infirmary.ribbons
 ansa: Heute Nacht bekommt jeder Verletzte ein Band. Rot heißt: sofort helfen. Gelb: bald. Grün: Das kann warten. Üben wir das kurz. | Tonight every casualty gets a ribbon. Red means help at once. Yellow means soon. Green can wait. Let's practise that quickly.

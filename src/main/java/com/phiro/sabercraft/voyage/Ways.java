@@ -973,7 +973,7 @@ public final class Ways {
 	}
 
 	/** A straight piece with the ground's height at each block. */
-	private List<Vec3> follow(Vec3 from, Vec3 to) {
+	List<Vec3> follow(Vec3 from, Vec3 to) {
 		List<Vec3> points = new ArrayList<>();
 		int steps = Math.max(1, (int) Math.ceil(Math.hypot(to.x - from.x, to.z - from.z)));
 		double y = from.y;

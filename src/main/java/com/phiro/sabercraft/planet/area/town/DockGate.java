@@ -105,7 +105,8 @@ final class DockGate {
 		Building.door(c, Building.Door.PLAIN, 295, y, 241, Direction.NORTH, s, 2);
 		c.fill(293, y, 245, 293, 91, 245, Canvas.facing(Blocks.LADDER, Direction.EAST));
 		against(c, "chest", 296, y, 245, Direction.WEST, 0.0, 1);
-		against(c, "wardrobe", 293, y, 243, Direction.EAST, -0.3, 2);
+		// (Locked: what is in there is wanted once.)
+		against(c, "fort_locker", 293, y, 243, Direction.EAST, -0.2, 1);
 		c.prop("lute", 296.5, y, 243.6, 90.0F, 0);
 		c.prop("fish_crate", 296.44, y, 242.52, 4.0F, 3);
 		// (In the corner: people come and go through here.)
@@ -114,6 +115,7 @@ final class DockGate {
 		wall(c, "notices", 296, y + 1.3, 244, Direction.WEST, 3);
 		Building.lamp(c, "lamp_cage", 294.5, y + 1.8, 245.5, 180.0F, 3);
 		c.mark("town.checkpoint.store", 295.4, y, 243.0, 180);
+		c.mark("town.checkpoint.locker", 294.6, y, 243.2, 90);
 		c.zone("in.dock.gate", 293, y - 1, 242, 297, y + 10, 246, true);
 	}
 

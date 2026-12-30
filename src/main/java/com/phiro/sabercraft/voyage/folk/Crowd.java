@@ -562,8 +562,8 @@ public final class Crowd {
 		double z = base.z + fx * side;
 		double floor = near ? ways.floor(x, base.y, z, 0.7) : base.y;
 
-		if (Double.isNaN(floor)) {
-			// (No room beside: close behind.)
+		if (Double.isNaN(floor) || near && goes && ways.touches(x, floor, z)) {
+			// (No room beside, or something stands there, a board, a desk: close behind.)
 			x = base.x - fx * 0.7;
 			z = base.z - fz * 0.7;
 			floor = near ? ways.floor(x, base.y, z, 0.8) : base.y;
