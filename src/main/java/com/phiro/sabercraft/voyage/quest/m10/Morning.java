@@ -174,7 +174,7 @@ public final class Morning {
 
 		if (!s.has("m10.book")) {
 			Actor sefa = s.actor("sefa");
-			return sefa == null ? null : me.y < 79.5 && me.z > 274.0 ? Where.of("town.slip.middle").at().add(0.0, 1.6, 0.0)
+			return sefa == null ? null : me.y < 77.0 && me.z > 274.0 ? Where.of("town.slip.middle").at().add(0.0, 1.6, 0.0)
 					: me.y < 85.0 && me.z > 270.0 ? Where.of("town.slip.top").at().add(0.0, 1.6, 0.0) : sefa.pos().add(0.0, 2.3, 0.0);
 		} else if (me.x > 300.0 && me.z < 312.0) {
 			return Where.of("town.gate.south").at().add(0.0, 1.8, 0.0);

@@ -99,7 +99,7 @@ public final class Mission6 {
 
 		quest.stage("quay")
 				.at("oldquay.gate.out")
-				.goal("house.door")
+				.goal(s -> Where.of(s.near("house.door", 2.5) ? "house.hall" : "house.door").at().add(0.0, 1.2, 0.0))
 				.hour(21.5)
 				.tide(0.7F)
 				.music("music.voyage_oldquay")
