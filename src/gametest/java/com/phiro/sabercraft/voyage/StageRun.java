@@ -133,6 +133,8 @@ public final class StageRun {
 		final Map<String, String> ways = new TreeMap<>();
 		/** Whom the story wants one to speak to and what it wants one to use, but one cannot get there or not see it (behind a door that opens later: fine). */
 		final Map<String, String> far = new TreeMap<>();
+		/** Markers one can stand at, and nothing comes of it: nobody to speak to, nothing to use, and the marker leads no further. */
+		final Map<String, String> quiet = new TreeMap<>();
 		private final Map<Set<String>, Ways> maps = new HashMap<>();
 		/** The films that were looked at, shot by shot. */
 		final Set<String> films = new TreeSet<>();
@@ -161,6 +163,7 @@ public final class StageRun {
 			Files.write(out.resolve("shut.txt"), this.shut.values());
 			Files.write(out.resolve("far.txt"), this.far.values());
 			Files.write(out.resolve("ways.txt"), this.ways.values());
+			Files.write(out.resolve("quiet.txt"), this.quiet.values());
 			// (Which films nothing has shown.)
 			Files.write(out.resolve("films.txt"), Films.all().stream().map(film -> film.id).filter(id -> !this.films.contains(id)).toList());
 		}
@@ -211,6 +214,7 @@ public final class StageRun {
 			book.ticks += run.goes(stage, ticks);
 			book.stages++;
 			run.way(stage, from);
+			run.marked(stage);
 			com.phiro.sabercraft.SaberCraft.LOGGER.info("MUSIC {} [{}] in {} {} {} {}", stage, s.musicTold(), s.place(), s.zone("area."), s.zone("quarter."), s.zone("in."));
 
 			if (book.who) {
@@ -286,6 +290,69 @@ public final class StageRun {
 		if (way == null || text.indexOf("OVER") > 0) {
 			com.phiro.sabercraft.SaberCraft.LOGGER.info("WAYS {}", text);
 		}
+	}
+
+	/** Whether something comes of it when one goes where the marker is: it leads on, or there is somebody to speak to or something to do. */
+	private void marked(String stage) {
+		VoyageSession s = this.s;
+		String quest = stage.substring(0, stage.indexOf('.'));
+		String name = stage.substring(quest.length() + 1);
+
+		for (int i = 0; i < 16; i++) {
+			Quest.Stage at = s.stage(quest);
+			VoyageSession.Goal goal = at == null || !name.equals(s.progress.quests.get(quest)) || s.film != null || s.talk != null ? null : s.goal(at);
+
+			if (goal == null || !s.on(goal.place())) {
+				return;
+			}
+
+			Ways ways = s.on(Where.PLANET) ? this.book.maps.computeIfAbsent(Set.copyOf(s.overlays()), Ways::over) : s.ways(s.place());
+			double floor = ways.floor(goal.at().x, goal.at().y - 1.6, goal.at().z, 3.0);
+			Vec3 to = new Vec3(goal.at().x, Double.isNaN(floor) ? goal.at().y - 1.6 : floor, goal.at().z);
+			String before = this.told();
+			s.tp(new Where(goal.place(), to, s.player().getYRot()));
+			this.cut = true;
+			this.load();
+			this.goes(stage, 30, 900);
+
+			if (s.film != null || s.talk != null || !name.equals(s.progress.quests.get(quest)) || !before.equals(this.told()) || this.something()) {
+				return;
+			}
+
+			VoyageSession.Goal next = s.goal(at);
+
+			if (next == null) {
+				return;
+			}
+
+			if (next.at().distanceTo(goal.at()) < 1.5) {
+				this.book.quiet.put(this.title, String.format(Locale.ROOT, "%s: nothing at %.1f %.1f %.1f (floor %.1f)%s", this.title, goal.at().x, goal.at().y, goal.at().z, floor, Double.isNaN(floor) ? " NO FLOOR" : ""));
+				return;
+			}
+		}
+	}
+
+	private String told() {
+		return this.s.progress.flags.hashCode() + " " + this.s.progress.counts.hashCode();
+	}
+
+	/** Whether the player has something before them to speak to, use, fight, pull or push. */
+	private boolean something() {
+		VoyageSession s = this.s;
+
+		for (Actor a : s.actors()) {
+			if (s.on(a.place) && !a.hidden && (a.side == Actor.Side.ENEMY ? !a.down() && a.distance(s.pos()) < 24.0 : a.distance(s.pos()) < 5.5 && s.conversation(a) != null)) {
+				return true;
+			}
+		}
+
+		for (Spot spot : s.spots()) {
+			if (s.on(spot.place) && !spot.quest.isEmpty() && s.near(spot.at, spot.reach + spot.radius + 2.2)) {
+				return true;
+			}
+		}
+
+		return com.phiro.sabercraft.voyage.force.ForceData.of(s).movables.values().stream().anyMatch(movable -> movable.middle().distanceTo(s.eye()) < 14.0);
 	}
 
 	/** Which films no stage has shown so far (they come later in one: after a conversation, at a choice, at the end). */
