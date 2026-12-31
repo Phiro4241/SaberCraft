@@ -14,7 +14,7 @@ public interface Brain {
 
 	/** What hit it: a stroke of the saber, a bolt sent back, a throw, the Force, a fall, something else. */
 	enum Kind {
-		SABER, BOLT, FORCE, THROWN, BLAST, FALL
+		SABER, FIST, BOLT, FORCE, THROWN, BLAST, FALL
 	}
 
 	/** A hit: its kind, how hard, where it came from, whether it was a full stroke. */

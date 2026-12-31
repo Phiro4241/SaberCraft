@@ -410,6 +410,17 @@ final class Things {
 			t.all().tint(0x141216).plain().box(-b.headW * 0.92F, -0.016F, -b.headD * 0.92F, b.headW * 0.92F, -0.0145F, b.headD * 0.92F, Tailor.BOTTOM);
 			t.white().move(first, 0.0, -b.headH * 0.5, 0.0);
 		}).carry(2);
+		// The half of it that comes off: brow, cheek and side of his left, its edge jagged, the slit in it dead. (Lying on its side.)
+		add("helmpiece", Hold.LOAD, t -> {
+			Build b = Looks.shadow();
+			float w = b.headW + 0.014F;
+			float h = b.headH;
+			t.all().white().part(Folk2Tiles.SHADOW_MASK, 0.55F, 0.0F, 1.0F, 0.3F).box(-h * 0.5F, 0.0, -w * 0.5F, -h * 0.2F, 0.02, w * 0.5F);
+			t.part(Folk2Tiles.SHADOW_MASK, 0.62F, 0.3F, 1.0F, 0.62F).box(-h * 0.2F, 0.0, -w * 0.38F, h * 0.12F, 0.02, w * 0.5F);
+			t.part(Folk2Tiles.SHADOW_MASK, 0.5F, 0.62F, 1.0F, 1.0F).box(h * 0.12F, 0.0, -w * 0.55F, h * 0.42F, 0.02, w * 0.5F);
+			t.tile(Folk2Tiles.SHADOW_PLATE).box(-h * 0.5F, 0.0, w * 0.5F, h * 0.42F, b.headD * 0.9F, w * 0.5F + 0.016F);
+			t.near().tint(0x1C0A0A).plain().box(-h * 0.13F, 0.0205, -w * 0.3F, -h * 0.08F, 0.022, w * 0.34F).solid();
+		}).carry(1);
 		add("sack", Hold.SHOULDER, t -> t.all().tint(0xB8A47C).tile(PeopleTiles.CANVAS).block(-0.16, -0.12, -0.34, 0.16, 0.1, 0.1, 0.05, 0.05, 0.03, 0.05, Tailor.ALL).near().tint(0x8A7448)
 				.tile(PeopleTiles.ROPE).box(-0.05, -0.03, 0.09, 0.05, 0.05, 0.16));
 		add("basket", Hold.DOWN, t -> {

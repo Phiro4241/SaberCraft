@@ -106,6 +106,7 @@ public final class Gestures {
 				rubeyes 2.4 once > .45 F=eyes~x,.016,2.2 o.4 lids=1 head=11 > 1.9 F=eyes~x,.016,2.2 o.4 lids=1 head=11
 				wipenose 1.4 once > .35 F=nose~x,.02,2 o.3 head=5 > 1 F=nose~x,.02,2 o.3 head=5
 				wipebrow 1.6 once > .4 F=brow+.05/0/0 o.6 lids=1 head=6 > 1.2 F=brow+-.04/0/0 o.6 lids=1 head=6
+				feelface 3.0 hold > .5 O=eyes+.06/-.03/.02 o.9 head=5 back=3 brow=.4 > 1.4 O=eyes+.07/-.08/.02~y,.02,1 o.9 head=7 back=3 brow=.4 > 2.4 O=near o.6 head=12 look=.5 back=3
 				rubneck 2.4 once > .5 F=neck~y,.018,1.8 o.8 tilt=9/0/7 > 1.9 F=neck~y,.018,1.8 o.8 tilt=9/0/7
 				scratchhead 2.0 once > .45 F=crown~z,.018,3 o.6 tilt=5/0/-5 brow=.4 > 1.6 F=crown~z,.018,3 o.6 tilt=5/0/-5 brow=.4
 				collar 1.8 once > .4 F=collar~y,.012,2 o.3 head=-4 > 1.4 F=collar~y,.012,2 o.3 head=-4
@@ -169,6 +170,9 @@ public final class Gestures {
 				offer 2.4 hold,thing > .5 F=out back=4 brow=.2
 				overhang 3.0 hold,thing > .5 F=out+.02/.06/.1 back=3 brow=-.3
 				letslip 2.2 hold,thing > 0 F=out+.02/.06/.1 back=3 brow=-.3 > .14 F=out+.02/-.1/.12 back=7 brow=.6 > .5 F=out+.02/-.08/.12~x,.02,1 back=6 brow=-.2 > 1.3 F=out+.02/.04/.1 back=3 brow=-.5
+				askhand 3.0 hold > .5 F=out+.02/-.07/.03 o1 back=3 brow=.2 > 1.4 F=out+.02/-.06/.05 o1 back=4 head=2
+				layfloor 2.0 once,thing,crouch > .8 B=floor o.6 head=16 look=.4 > 1.15 B=floor o.6 head=16 look=.4 gone > 1.5 B=floor+0/.12/-.04 o.8 head=10
+				takefloor 2.0 once,thing,crouch > 0 gone > .7 B=floor o.7 head=15 look=.4 > 1.0 B=floor o.6 head=15 look=.4 take > 1.7 B=load o.6
 				raise 1.9 once,thing > .5 F=toast head=-4 smile=.4 > 1.4 F=toast head=-4 smile=.4
 				sip 2.0 once,thing > .5 F=sip head=2 > .85 F=sip head=-9 lids=1 > 1.3 F=sip head=-9 lids=1 > 1.6 F=near
 				smell 1.9 once,thing > .5 F=sip+0/.05/.04 head=5 lids=1 > 1.4 F=sip+0/.05/.04 head=3 lids=1 back=-3

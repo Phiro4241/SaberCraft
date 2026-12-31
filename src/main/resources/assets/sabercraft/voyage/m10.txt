@@ -28,9 +28,9 @@ $place.m10.boat = Bos Boot | Bo's boat
 $hint.m10.boat = Halte auf das Licht zu | Steer for the light
 $hint.m10.stop = Lass alle Tasten los und lass das Boot treiben | Let go of all keys and let the boat drift
 $hint.m10.fists = Ohne Lichtschwert: {attack} schlagen, {guard} abwehren, {dash} ausweichen | Without your lightsaber: {attack} to strike, {guard} to block, {dash} to dodge
-$hint.m10.pillar = Sieh den leuchtenden Stein an und drück {push} | Look at the glowing stone and press {push}
-$hint.m10.plate = Steig auf die erhöhte Platte. Dort trifft dich die Welle nicht. | Get up on the raised slab. The wave can't hit you there.
-$hint.m10.child = Ein Kind steht mit einer Laterne vor dem nächsten Stein | A child with a lantern is standing in front of the next stone
+$hint.m10.pillar = Vor dem leuchtenden Stein hebt sich eine Platte. Steig hinauf, sieh den Stein an und drück {push} | A slab rises in front of the glowing stone. Get up on it, look at the stone and press {push}
+$hint.m10.plate = Auf der Platte trifft dich Jorins Welle nicht. Wenn ihr Rand blinkt, versinkt sie gleich. | On the slab Jorin's wave can't hit you. When its edge blinks, it's about to sink.
+$hint.m10.child = Das Kind mit der Laterne steht auf der Platte vor dem nächsten Stein | The child with the lantern is standing on the slab in front of the next stone
 
 $use.m10.boat = Ins Boot steigen | Get into the boat
 $use.m10.frame = Den Türrahmen ansehen | Look at the door frame

@@ -3181,6 +3181,121 @@ def heartbeat(rng, i):
     return take("heart", 60, .9)
 
 
+# --- Without blades -------------------------------------------------------------------------------------------------------
+
+@sound("fist_swing", .34, 3, range_=16)
+def fist_swing(rng, i):
+    """An arm in a sleeve goes through the air: short, dark, no hum in it."""
+    s = .34
+    t = axis(s)
+    up = arch(t, .26 + i * .02, .1)
+    x = hiss(s, 140, 1100 + i * 160, rng, -3) * up
+    return x + hiss(s, 900, 3000, rng, -5) * arch(t, .16, .05) * .22
+
+
+@sound("fist_hit", .62, 3, range_=20)
+def fist_hit(rng, i):
+    """Knuckles on cloth and what is under it."""
+    s = .42
+    t = axis(s)
+    x = thump(s, 92 + i * 9, rng, .7, .06, .8, (160, 1900))
+    return x + hiss(s, 700, 3200, rng, -4) * np.exp(-t / .014) * .5
+
+
+@sound("fist_heavy", .78, 2, range_=28)
+def fist_heavy(rng, i):
+    """The same with all one's weight behind it."""
+    s = .7
+    t = axis(s)
+    x = thump(s, 62 + i * 6, rng, .9, .11, 1.0, (110, 1700))
+    put(x, .012, thump(.4, 150, rng, .5, .035, .9, (300, 3000)), .5)
+    return x + hiss(s, 600, 2800, rng, -4) * np.exp(-t / .02) * .45
+
+
+@sound("fist_block", .5, 3, range_=18)
+def fist_block(rng, i):
+    """Caught with the forearm: dull, and a sleeve."""
+    s = .36
+    t = axis(s)
+    x = thump(s, 128 + i * 14, rng, .35, .035, .6, (220, 1500))
+    return x + hiss(s, 400, 2100, rng, -4) * arch(t, .1, .03) * .3
+
+
+@sound("helm_crack", .8, range_=40, subtitle=True)
+def helm_crack(rng, i):
+    """A mask gives: the blow, a dry report through the shell of it, and a large piece that falls and rocks to rest on stone."""
+    s = 2.3
+    x = thump(s, 74, rng, .8, .09, 1.0, (130, 2400))
+    put(x, .015, metal(.9, 410, rng, 24, 9, .16, .1), .55)
+
+    for at in (.02, .05, .085, .13):
+        put(x, at, thump(.2, rng.uniform(300, 620), rng, .3, .012, 1.6, (1200, 7800)), .55)
+
+    for k, at in enumerate((.62, .86, 1.03, 1.15, 1.235, 1.3)):
+        put(x, at, metal(.5, rng.uniform(780, 900), rng, 14, 7, .09, .12), .5 * .72 ** k)
+        put(x, at, thump(.2, 240, rng, .3, .015, .6, (500, 3500)), .32 * .72 ** k)
+
+    x += grains(s, 70, rng, 1900, 7200, .003, lambda r: .08 + r.beta(1.2, 3.4) * .7) * .22
+    return hall(x, "plaza", .22, .9)
+
+
+@sound("helm_split", .7, 2, range_=30, subtitle=True)
+def helm_split(rng, i):
+    """The first crack in it: the blow and a short dry report, nothing falls yet."""
+    s = .9
+    x = thump(s, 88, rng, .7, .06, .8, (160, 2400)) * .8
+
+    for at in (.012, .05 + i * .012, .11):
+        put(x, at, thump(.2, rng.uniform(420, 760), rng, .3, .01, 1.7, (1500, 8200)), .6)
+
+    return x + grains(s, 26, rng, 2100, 7200, .003, lambda r: .05 + r.beta(1.2, 3.4) * .6) * .2
+
+
+@sound("hilt_dead", .42, 2, range_=16, subtitle=True)
+def hilt_dead(rng, i):
+    """The switch of a hilt, and nothing comes: a click, a spark that does not catch, a click."""
+    s = .7
+    x = np.zeros(int(s * RATE))
+
+    for at, much in ((.0, 1.0), (.045, .5), (.42, .8), (.46, .4)):
+        put(x, at, modal([1900, 3150, 5400], [1, .6, .35], [.012, .008, .005], .12, 0), much)
+
+    t = axis(.26)
+    put(x, .07, hiss(.26, 900, 5200, rng, -2) * np.exp(-t / .05) * np.clip(slow_noise(len(t), 70, rng), 0, 2), .28)
+    return x
+
+
+@sound("ring_drop", .66, range_=30, subtitle=True)
+def ring_drop(rng, i):
+    """A heavy ring of metal let fall on stone: it strikes, turns on its edge faster and faster, and lies."""
+    s = 2.6
+    x = metal(s, 330, rng, 26, 10, .42, .1) * .9 + thump(s, 120, rng, .4, .04, .7, (300, 3200)) * .7
+    at, gap = .34, .24
+
+    while gap > .022:
+        put(x, at, metal(.5, 345 + rng.uniform(-9, 9), rng, 18, 9, .13, .11), .18 + gap * 1.5)
+        at += gap
+        gap *= .86
+
+    return hall(x, "plaza", .2, .9)
+
+
+@sound("crystal_wakes", .6, range_=36, subtitle=True)
+def crystal_wakes(rng, i):
+    """A crystal in a hilt hears a stone sing, and answers: the stone's own note, very small and high, rising out of a flicker."""
+    s = 2.4
+    t = axis(s)
+    up = curve(t, [(0, 0), (.25, .12), (1.3, .75), (1.8, 1), (s, 0)])
+    x = np.zeros(len(t))
+
+    for k, (f, much) in enumerate(((880, 1), (1320, .5), (1760, .42), (2640, .2), (3520, .1))):
+        x += sine(f * (1 + .0016 * np.sin(2 * np.pi * (4.6 + k * .3) * t))) * much
+
+    flicker = np.clip(.45 + 1.1 * slow_noise(len(t), 22, rng), 0, 1.4)
+    steady = np.clip((t - .9) / .7, 0, 1)
+    return hall(x * up * (flicker * (1 - steady) + steady), "plaza", .3, 1.0)
+
+
 # --- Writing ---------------------------------------------------------------------------------------------------------------------------------------------
 
 def make(name, take_=0):

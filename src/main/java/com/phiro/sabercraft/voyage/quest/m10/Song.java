@@ -15,8 +15,8 @@ import com.phiro.sabercraft.voyage.fight.Waves;
 
 /**
  * Phase 34: the third part of the duel: the song, played by pushing the five great stones between
- * his strokes. The first five notes he knows too: the next stone glows, and the floor before it has
- * risen, out of his waves' way. Then he does not know how it goes on, and nothing glows; but one of
+ * his strokes. The first five notes he knows too: the next stone glows, and the floor before it
+ * rises, out of his waves' way. Then he does not know how it goes on, and nothing glows; but one of
  * those who were there stands at the right stone and waves. Every note makes him forget himself for
  * a moment; his strength never falls below what is still to be played.
  */
@@ -29,6 +29,9 @@ final class Song extends RingDuelist {
 	/** How long he stands open after a note. */
 	private static final int LOST = 46;
 	private static final double PLATE = 2.7;
+	/** So long the light shows where a plate will come, and so long one blinks before it sinks. */
+	private static final int COMES = 26;
+	private static final int SINKS = 40;
 	private static final String PLAYED = "m10.notes";
 
 	private static final class Tune {
@@ -39,7 +42,13 @@ final class Song extends RingDuelist {
 		int wrong;
 		boolean waved;
 		boolean over;
+		/** Which plates are to be up, since when each has been on its way (or has held), whether somebody has stood on this one. */
+		final boolean[] wanted = new boolean[6];
+		final int[] moves = new int[6];
+		boolean stood;
 	}
+
+	private boolean sung;
 
 	Song(VoyageSession s, Actor actor) {
 		super(s, actor);
@@ -53,6 +62,12 @@ final class Song extends RingDuelist {
 	/** The share of his strength he keeps until the next note. */
 	private static float keeps(int at) {
 		return TOP - (TOP - LEAST) * (at + 1) / (NOTES.length + 1);
+	}
+
+	/** Once the last note has sounded nothing begins any more. */
+	@Override
+	public String music() {
+		return this.sung ? "none" : super.music();
 	}
 
 	@Override
@@ -89,42 +104,95 @@ final class Song extends RingDuelist {
 		tune.since = 0;
 		tune.wrong = 0;
 		tune.waved = false;
-		boolean known = tune.at < KNOWN;
 
+		// A plate always belongs to the stone behind it, and there is never more than the one that is needed.
 		for (int i = 1; i <= 5; i++) {
-			s.showNow("choir.tone." + i, known && i == NOTES[tune.at]);
-			rise(s, i, known ? i == NOTES[tune.at] : tune.at % 2 == 1 || i % 2 == 0);
+			boolean due = i == NOTES[tune.at];
+			s.showNow("choir.tone." + i, due && tune.at < KNOWN);
+
+			if (due != tune.wanted[i]) {
+				tune.wanted[i] = due;
+				tune.moves[i] = 0;
+			}
 		}
 	}
 
-	/** The floor before a stone goes up or down; whoever stands there goes with it. */
-	private static void rise(VoyageSession s, int stone, boolean up) {
-		String overlay = "choir.rise." + stone;
+	/** Where the floor before a stone is on its way: first the light shows where, then it comes up; before it sinks it blinks. */
+	private static void plate(VoyageSession s, Tune tune, int i) {
+		String rise = "choir.rise." + i;
+		boolean up = s.has("tmp.w." + rise);
+		Vec3 floor = middle(i);
+		Vec3 stone = Ring.at(Ring.angle(i), 15.6, 0.0);
+		int age = tune.moves[i]++;
 
-		if (s.has("tmp.w." + overlay) == up) {
+		if (tune.wanted[i] != up) {
+			if (age == 0) {
+				Fx.draw(s, up ? "plate.sinks" : "plate.comes", floor.add(0.0, up ? 2.0 : 0.0, 0.0), stone, PLATE, up ? SINKS : COMES, up ? 0xFFA860 : 0xFFD88A);
+
+				if (up) {
+					s.sound("voyage.pillar_sink", floor, 0.5F, 1.4F);
+				} else {
+					s.sound("voyage.crystal_wakes", floor, 0.5F, 0.8F);
+				}
+			} else if (up && age == SINKS) {
+				s.showNow(rise, false);
+				s.sound("voyage.pillar_sink", floor, 1.0F, 1.0F);
+				s.effect("dust", floor.add(0.0, 0.4, 0.0), 2.6);
+			} else if (!up && age == COMES) {
+				s.showNow("choir.half." + i, true);
+				s.sound("voyage.pillar_rise", floor, 1.0F, 1.0F);
+				s.effect("dust", floor.add(0.0, 0.8, 0.0), 2.6);
+				lifts(s, floor, 1.0);
+			} else if (!up && age >= COMES + 8) {
+				s.showNow(rise, true);
+				s.showNow("choir.half." + i, false);
+				s.effect("dust", floor.add(0.0, 1.6, 0.0), 2.2);
+				lifts(s, floor, 2.0);
+				tune.moves[i] = 0;
+				tune.stood = false;
+			}
+
 			return;
 		}
 
-		Vec3 middle = Ring.at(Ring.angle(stone), com.phiro.sabercraft.planet.area.trench.Choir.RISE, 0.0);
-		s.showNow(overlay, up);
-		s.sound(up ? "voyage.pillar_rise" : "voyage.pillar_sink", middle, 1.0F, 1.0F);
-		s.effect("dust", middle.add(0.0, up ? 1.6 : 0.4, 0.0), 2.6);
+		if (up && age % 40 == 0) {
+			// Its edge shines for as long as it holds.
+			Fx.draw(s, "plate.holds", floor.add(0.0, 2.0, 0.0), stone, PLATE, 41, 0xFFE8B0);
+		}
 
-		if (up) {
-			ServerPlayer player = s.player();
-			double high = lift(s.pos(), middle);
+		if (up && s.pos().y > Ring.Y + 1.9 && Math.hypot(s.pos().x - floor.x, s.pos().z - floor.z) < PLATE + 0.3 && !s.filming()) {
+			// Whoever stands on it wakes the stone behind it: the light runs from one to the other.
+			if (!tune.stood || s.every("m10.link", 60)) {
+				Fx.draw(s, "plate.link", floor.add(0.0, 2.0, 0.0), Ring.at(Ring.angle(i), 16.4, 2.6), PLATE, 34, 0xFFE8B0);
 
-			if (high > 0.0) {
-				Vec3 to = s.world(new Vec3(s.pos().x, Ring.Y + high, s.pos().z));
-				player.teleportTo(s.level(), to.x, to.y, to.z, java.util.Set.of(Relative.X_ROT, Relative.Y_ROT), 0.0F, 0.0F, false);
-			}
-
-			for (Actor actor : s.actors()) {
-				double much = lift(actor.pos(), middle);
-
-				if (much > 0.0 && !actor.key.startsWith("kid.")) {
-					actor.y = Ring.Y + much;
+				if (!tune.stood) {
+					tune.stood = true;
+					s.sound("voyage.stone_" + i, stone.add(0.0, 2.0, 0.0), 0.45F, 1.0F);
+					s.effect("glow", Ring.at(Ring.angle(i), 16.0, 3.0), 2.4);
 				}
+			}
+		}
+	}
+
+	private static Vec3 middle(int stone) {
+		return Ring.at(Ring.angle(stone), com.phiro.sabercraft.planet.area.trench.Choir.RISE, 0.0);
+	}
+
+	/** Whoever stands there goes up with it. */
+	private static void lifts(VoyageSession s, Vec3 middle, double most) {
+		ServerPlayer player = s.player();
+		double high = Math.min(most, lift(s.pos(), middle));
+
+		if (high > 0.0 && s.pos().y < Ring.Y + high) {
+			Vec3 to = s.world(new Vec3(s.pos().x, Ring.Y + high, s.pos().z));
+			player.teleportTo(s.level(), to.x, to.y, to.z, java.util.Set.of(Relative.X_ROT, Relative.Y_ROT), 0.0F, 0.0F, false);
+		}
+
+		for (Actor actor : s.actors()) {
+			double much = Math.min(most, lift(actor.pos(), middle));
+
+			if (much > 0.0 && !actor.key.startsWith("kid.") && actor.y < Ring.Y + much) {
+				actor.y = Ring.Y + much;
 			}
 		}
 	}
@@ -184,13 +252,14 @@ final class Song extends RingDuelist {
 			int near = number - KNOWN;
 			s.after(30, () -> {
 				s.sound("voyage.singer_deep", new Vec3(690.0, -30.0 + near * 14.0, 402.0), 2.2F, 0.7F + near * 0.08F);
-				s.shake(0.5 + near * 0.3, 40);
+				s.shake(0.3 + near * 0.1, 12);
 				s.effect("dust", new Vec3(684.0 + near * 6.0, Ring.Y + 1.0, 386.0), 3.0);
 			});
 		}
 
 		if (tune.at >= NOTES.length) {
 			tune.over = true;
+			him.sung = true;
 			him.halt();
 			jorin.act("stagger");
 			s.overMusic("none");
@@ -217,6 +286,10 @@ final class Song extends RingDuelist {
 		}
 
 		tune.since++;
+
+		for (int i = 1; i <= 5; i++) {
+			plate(s, tune, i);
+		}
 
 		if (tune.at < KNOWN) {
 			return;

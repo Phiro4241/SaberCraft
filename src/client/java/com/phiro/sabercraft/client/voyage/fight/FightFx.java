@@ -75,6 +75,50 @@ final class FightFx {
 		VoyageSounds.play(id, volume, pitch * (0.96F + random.nextFloat() * 0.08F), at);
 	}
 
+	/** The same without a blade in anybody's hand: no light, no sparks, none of the sounds a blade makes. Returns whether that was all. */
+	private static boolean fists(ClientLevel level, String what, Vec3 at) {
+		switch (what) {
+			case "hit" -> {
+				sound("voyage.fist_hit", 0.9F, 1.05F, at);
+				hit(false);
+				VoyageEffects.shake(0.16F, 3);
+			}
+			case "hit_heavy", "hit_riposte" -> {
+				sound("voyage.fist_heavy", 1.0F, what.equals("hit_heavy") ? 1.0F : 0.86F, at);
+				VoyageEffects.show("dust", at, 0.35);
+				hit(true);
+				VoyageEffects.shake(what.equals("hit_heavy") ? 0.4F : 0.6F, 6);
+			}
+			case "parried", "blocked" -> {
+				sound("voyage.fist_block", 0.9F, 1.0F, at);
+				VoyageEffects.shake(0.18F, 4);
+			}
+			case "strained" -> {
+				sound("voyage.fist_block", 1.0F, 0.8F, at);
+				VoyageEffects.shake(0.4F, 7);
+			}
+			case "perfect" -> {
+				sound("voyage.fist_block", 1.0F, 1.25F, at);
+				sound("voyage.fist_swing", 0.7F, 1.2F, at);
+				flash(0xE8F0FF, 0.1F, 5);
+				VoyageEffects.shake(0.25F, 5);
+			}
+			case "guard_break", "clash" -> {
+				sound("voyage.fist_heavy", 1.1F, 0.8F, at);
+				VoyageEffects.shake(0.9F, 10);
+			}
+			case "shield_break", "armour" -> sound("voyage.fist_heavy", 0.8F, 1.15F, at);
+			case "armour_soft" -> {
+			}
+			case "dodged" -> sound("voyage.fist_swing", 0.8F, 0.9F, at);
+			default -> {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	private static void strike(CompoundTag tag) {
 		ClientLevel level = Minecraft.getInstance().level;
 		Vec3 at = VoyageClient.at(tag);
@@ -84,6 +128,10 @@ final class FightFx {
 		}
 
 		int value = tag.getIntOr("value", 0);
+
+		if (FightClient.fists() && fists(level, tag.getStringOr("what", ""), at)) {
+			return;
+		}
 
 		switch (tag.getStringOr("what", "")) {
 			case "hit" -> {
@@ -104,11 +152,6 @@ final class FightFx {
 				hit(true);
 				flash(0xCFFFD0, 0.14F, 5);
 				VoyageEffects.shake(0.5F, 7);
-			}
-			case "hit_fist" -> {
-				sound("story.armour_hit", 0.7F, 0.8F, at);
-				hit(value > 0);
-				VoyageEffects.shake(0.2F, 4);
 			}
 			case "parried" -> {
 				sound("saber.parry", 0.9F, 0.95F, at);

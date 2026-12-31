@@ -3,6 +3,7 @@ package com.phiro.sabercraft.client.voyage.figure;
 import java.util.HashMap;
 import java.util.Map;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
@@ -18,6 +19,7 @@ import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.voyage.ActorModels;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.fight.HeldBlades;
 
 /**
  * Phase 34: everyone who walks on two legs in the second chapter. A look is a body ({@link Build})
@@ -51,6 +53,8 @@ public final class Figures {
 		}
 
 		ActorModels.add("echo", Figures::draw);
+		// laid:helm: something people hold, lying on the floor by itself.
+		ActorModels.add("laid", Figures::laid);
 		Droids.init();
 		Voices.init();
 	}
@@ -392,6 +396,62 @@ public final class Figures {
 	private static final float[] GRIP = new float[3];
 	private static final float[] SIDE = new float[3];
 
+	/** The same thing somebody held a moment ago, where they put it down: its lowest point on the ground. */
+	private static void laid(MeshBuilder b, ActorView a, int detail) {
+		Things.Thing thing = Things.of(a.variant);
+
+		if (thing == null) {
+			return;
+		}
+
+		if (thing.hold == Things.Hold.RING) {
+			laidRing(b, a, thing);
+			return;
+		}
+
+		java.util.Arrays.fill(LAID, 0.0F);
+
+		for (int bone = 0; bone < Rig.COUNT; bone++) {
+			LAID[bone * Rig.N] = 1.0F;
+			LAID[bone * Rig.N + 4] = 1.0F;
+			LAID[bone * Rig.N + 8] = 1.0F;
+			LAID[bone * Rig.N + 10] = -thing.model(-1).lowest();
+		}
+
+		FigureModel.Pen pen = PEN;
+		pen.take(b, LAID, Rig.COUNT);
+		pen.light = light(a, 0.3F, new BlockPos.MutableBlockPos());
+		pen.echo = false;
+		pen.sent = false;
+		pen.groups = 1;
+		pen.tall = 0.5F;
+		thing.model(-1).draw(b, pen, detail);
+	}
+
+	/** A ring saber on the floor: it rests on the end of its grip and on the edge of the ring. Its blades stand out of it as far as the actor's progress says. */
+	private static void laidRing(MeshBuilder b, ActorView a, Things.Thing thing) {
+		float up = a.progress() > 0.0F ? Math.min(1.0F, a.progress()) * 0.12F : 0.0F;
+		FIST[0] = 0.0F;
+		FIST[1] = 0.19F - 0.105F * 0.595F + up;
+		FIST[2] = -0.105F * 0.804F;
+		GRIP[0] = 0.0F;
+		GRIP[1] = 0.595F;
+		GRIP[2] = 0.804F;
+		SIDE[0] = 1.0F;
+		SIDE[1] = 0.0F;
+		SIDE[2] = 0.0F;
+		Vec3 eye = ActorScene.eye();
+		float lit = thing.is("ringstaff") ? 0.0F : Mth.clamp(a.progress(), 0.0F, 1.0F);
+
+		if (lit > 0.02F) {
+			ActorScene.shine(b, 0.0F, 0.25F, 0.0F, thing.colour, 5.0, 0.9 * lit);
+		}
+
+		CrewActors.ringSaber(b, FIST, GRIP, SIDE, 0.0F, lit, lit, thing.colour, 0.0F, new Vector3f((float) eye.x, (float) eye.y, (float) eye.z));
+	}
+
+	private static final float[] LAID = new float[Rig.COUNT * Rig.N];
+
 	private static void thing(MeshBuilder b, Motion m, Things.Thing thing, int side, FigureModel.Pen pen, int detail) {
 		if (thing.hold == Things.Hold.RING) {
 			ring(b, m, thing, side, pen);
@@ -449,14 +509,21 @@ public final class Figures {
 			m.ringAngle += (Math.round(m.ringAngle / Mth.PI) * Mth.PI - m.ringAngle) * Math.min(1.0F, m.dt * 8.0F);
 		}
 
-		boolean lit = !thing.is("ringstaff");
+		float left = HeldBlades.length(0.0F);
+		boolean lit = !thing.is("ringstaff") && left > 0.0F && !HeldBlades.dim();
+
+		if (m.act.equals("lock") && m.spin < 0.5F) {
+			HeldBlades.ring(b, Vec3.atLowerCornerOf(ActorScene.origin()), FIST, GRIP, SIDE, 0.105F, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+			m.ringAngle = 0.0F;
+		}
+
 
 		if (lit && m.bladeOut > 0.1F) {
 			ActorScene.shine(b, FIST[0], FIST[1], FIST[2], thing.colour, 6.5, 1.1 * m.bladeOut);
 		}
 
 		float blur = Mth.clamp((m.spin - 6.0F) / 14.0F, 0.0F, 1.0F);
-		CrewActors.ringSaber(b, FIST, GRIP, SIDE, m.ringAngle, lit ? m.bladeOut : 0.0F, lit ? Mth.clamp(m.bladeOut * 1.6F - 0.6F, 0.0F, 1.0F) : 0.0F, thing.colour, lit ? blur : 0.0F,
+		CrewActors.ringSaber(b, FIST, GRIP, SIDE, m.ringAngle, lit ? m.bladeOut * left : 0.0F, lit ? Mth.clamp(m.bladeOut * 1.6F - 0.6F, 0.0F, 1.0F) * left : 0.0F, thing.colour, lit ? blur : 0.0F,
 				new Vector3f((float) eye.x, (float) eye.y, (float) eye.z));
 	}
 }

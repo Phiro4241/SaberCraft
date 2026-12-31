@@ -4941,6 +4941,114 @@
       }
     ]
   },
+  "voyage.fist_swing": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fist_swing1"
+      },
+      {
+        "name": "sabercraft:voyage/fist_swing2"
+      },
+      {
+        "name": "sabercraft:voyage/fist_swing3"
+      }
+    ]
+  },
+  "voyage.fist_hit": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fist_hit1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/fist_hit2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/fist_hit3",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.fist_heavy": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fist_heavy1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "sabercraft:voyage/fist_heavy2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "voyage.fist_block": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/fist_block1",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/fist_block2",
+        "attenuation_distance": 18
+      },
+      {
+        "name": "sabercraft:voyage/fist_block3",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "voyage.helm_crack": {
+    "subtitle": "subtitles.sabercraft.voyage.helm_crack",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/helm_crack",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voyage.helm_split": {
+    "subtitle": "subtitles.sabercraft.voyage.helm_split",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/helm_split1",
+        "attenuation_distance": 30
+      },
+      {
+        "name": "sabercraft:voyage/helm_split2",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "voyage.hilt_dead": {
+    "subtitle": "subtitles.sabercraft.voyage.hilt_dead",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/hilt_dead1"
+      },
+      {
+        "name": "sabercraft:voyage/hilt_dead2"
+      }
+    ]
+  },
+  "voyage.ring_drop": {
+    "subtitle": "subtitles.sabercraft.voyage.ring_drop",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/ring_drop",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "voyage.crystal_wakes": {
+    "subtitle": "subtitles.sabercraft.voyage.crystal_wakes",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/crystal_wakes",
+        "attenuation_distance": 36
+      }
+    ]
+  },
   "voyage.voice_low": {
     "sounds": [
       {

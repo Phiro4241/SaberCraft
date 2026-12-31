@@ -63,6 +63,10 @@ final class Deep extends Beast {
 	private float nuzzles;
 	private float bank;
 	private float head;
+	/** Its way up and its turning, as slowly as so much weight takes them on. */
+	private float climbs;
+	private float turns;
+	private float effort;
 
 	Deep(ActorView a) {
 		super(a, COUNT);
@@ -397,14 +401,19 @@ final class Deep extends Beast {
 		this.sleeps = this.to(this.sleeps, lives && this.does("sleep"), 0.6F, 0.8F);
 		this.nuzzles = this.to(this.nuzzles, lives && this.does("nuzzle"), 1.4F, 1.4F);
 		float go = Math.min(1.0F, this.speed * (this.calf ? 0.5F : 1.6F));
+		this.effort = this.calf ? go : ease(this.effort, go, dt * 0.6F);
+		go = this.effort;
 		this.wave += dt * (this.calf ? 1.5F + go * 1.8F + this.thrash * 5.0F : 0.55F + go * 0.45F);
-		this.bank = ease(this.bank, Mth.clamp(this.turn * (this.calf ? 0.3F : 2.2F), -30.0F, 30.0F), dt * (this.calf ? 2.0F : 0.6F));
+		// (Sixty blocks of it: a degree more in the middle is half a block at the brow. So it never takes anything on at once.)
+		this.climbs = this.calf ? this.rise : ease(this.climbs, Mth.clamp(this.rise, -0.4F, 0.4F), dt * 0.7F);
+		this.turns = this.calf ? this.turn : ease(this.turns, Mth.clamp(this.turn, -12.0F, 12.0F), dt * 0.9F);
+		this.bank = ease(this.bank, Mth.clamp(this.turns * (this.calf ? 0.3F : 2.2F), -30.0F, 30.0F), dt * (this.calf ? 2.0F : 0.6F));
 		float strong = (0.35F + go * 0.65F + this.thrash * 0.7F) * (1.0F - this.sleeps * 0.6F) * (1.0F - this.down);
-		float bend = Mth.clamp(-this.turn * (this.calf ? 0.1F : 0.8F), -9.0F, 9.0F);
+		float bend = Mth.clamp(-this.turns * (this.calf ? 0.1F : 0.8F), -9.0F, 9.0F);
 		Bones b = this.bones;
 		float net = this.calf && (state & NETTED) != 0 ? 1.0F : 0.0F;
 		b.one(SPINE, 0.0F, sin(t * 0.5F * slow + this.own(1) * 6.0F) * 0.14F - sin(this.wave) * 0.08F * strong, 0.9F);
-		b.pitch(SPINE, sin(this.wave + 0.5F) * 3.2F * strong - Mth.clamp(this.rise * (this.calf ? 14.0F : 60.0F), -28.0F, 28.0F) + this.thrash * sin(t * 5.3F) * 7.0F);
+		b.pitch(SPINE, sin(this.wave + 0.5F) * 3.2F * strong - (this.calf ? Mth.clamp(this.rise * 14.0F, -28.0F, 28.0F) : Mth.clamp(this.climbs * 30.0F, -12.0F, 12.0F)) + this.thrash * sin(t * 5.3F) * 7.0F);
 		b.roll(SPINE, this.bank + sin(t * 0.33F * slow + this.own(2) * 6.0F) * 4.0F + this.thrash * sin(t * 4.1F + 1.0F) * 16.0F + this.down * 60.0F + this.nuzzles * 14.0F);
 		b.yaw(SPINE, this.thrash * sin(t * 3.7F) * 10.0F);
 

@@ -50,6 +50,8 @@ public final class ActorScene {
 	private static int clientTime;
 	private static float gap = 2.0F;
 	private static double drawnAt = -1.0;
+	/** The even clock of the great ones ({@link ActorClock}). */
+	private static final ActorClock CLOCK = new ActorClock();
 	private static int drawn;
 	/** Where the camera is in the frame being drawn, relative to {@link #origin}. */
 	private static Vec3 eye = Vec3.ZERO;
@@ -114,6 +116,7 @@ public final class ActorScene {
 	}
 
 	static void clear() {
+		CLOCK.clear();
 		ACTORS.clear();
 		DEFS.clear();
 	}
@@ -162,6 +165,7 @@ public final class ActorScene {
 		float passed = drawnAt < 0.0 ? 0.0F : (float) Mth.clamp(clock - drawnAt, 0.0, 4.0);
 		drawnAt = clock;
 		float share = Mth.clamp((clientTime + partial) / gap, 0.0F, 1.0F);
+		double shown = CLOCK.frame(serverTime, clientTime + partial, gap, passed);
 		float time = (float) (clock % 72000.0) / 20.0F;
 
 		for (ActorView a : ACTORS.values()) {
@@ -171,7 +175,7 @@ public final class ActorScene {
 			double dy = to.y() - from.y();
 			double dz = to.z() - from.z();
 			// Put somewhere else: there at once.
-			float s = dx * dx + dy * dy + dz * dz > 36.0 * Math.max(1.0F, a.def.scale()) ? 1.0F : share;
+			float s = dx * dx + dy * dy + dz * dz > 36.0 * Math.max(1.0F, a.def.scale()) ? 1.0F : a.heavy() ? ActorClock.share(shown, a.lastAt, a.nowAt) : share;
 			a.share = s;
 			a.x = from.x() + dx * s;
 			a.y = from.y() + dy * s;

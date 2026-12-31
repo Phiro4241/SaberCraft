@@ -79,6 +79,8 @@ public abstract class Boss extends Foe {
 	private static final int HITS_PER_OPENING = 3;
 	private static final int OPENING_LEAST = 12;
 	private static final int WINDUP_LEAST = 9;
+	/** So long after its end its bar and its piece stay (then what follows has begun). */
+	private static final int AFTER = 40;
 	private static final double WINDUP_TEMPO = 0.6;
 	/** What comes back to the player between two phases (not on the hard way). */
 	private static final float BREATH = 4.0F;
@@ -370,8 +372,9 @@ public abstract class Boss extends Foe {
 		return this.state != State.WAIT && this.state != State.BEATEN;
 	}
 
+	/** Its piece, from the first look to what follows its end: nothing else begins in between. */
 	public String music() {
-		return this.awake() ? this.piece : "";
+		return this.awake() || this.state == State.BEATEN && this.t < AFTER ? this.piece : "";
 	}
 
 	// --- For beasts and machines (a fencer has no need of these) -----------------------------------------------
@@ -841,10 +844,15 @@ public abstract class Boss extends Foe {
 
 	/** Its blow falls now. */
 	protected Blow.Outcome land(VoyageSession s, Blow blow) {
-		s.sound("saber.swing", this.actor.eye(), 1.0F, 0.82F + s.random.nextFloat() * 0.12F);
+		s.sound(this.swish(), this.actor.eye(), 1.0F, 0.82F + s.random.nextFloat() * 0.12F);
 		Blow.Outcome outcome = blow.land(s, this.actor, s.difficulty().bossDamage * this.power, s.difficulty().bossStrain);
 		this.came(s, blow, outcome);
 		return outcome;
+	}
+
+	/** How a blow of its sounds in the air. */
+	protected String swish() {
+		return "saber.swing";
 	}
 
 	/** What became of a blow of its. */
@@ -1011,7 +1019,7 @@ public abstract class Boss extends Foe {
 
 		if (this.poise <= 0.0F) {
 			this.guardBreaks(s);
-		} else if (this.parries >= 4 && hit.kind() == Kind.SABER) {
+		} else if (this.parries >= 4 && (hit.kind() == Kind.SABER || hit.kind() == Kind.FIST)) {
 			this.parries = 0;
 			this.answerAt = this.clock + 3;
 		}
@@ -1094,6 +1102,8 @@ public abstract class Boss extends Foe {
 			d.count("beaten");
 			d.truceUntil = s.time() + 100;
 			this.squad.clear(s);
+			// (It is over: nobody is hunted any more, and no piece for a hunt begins.)
+			s.threatOff();
 			return;
 		}
 
@@ -1272,7 +1282,7 @@ public abstract class Boss extends Foe {
 
 	/** Whether the bar is to be shown (from the beginning until a moment after the end). */
 	boolean barred() {
-		return this.state != State.BEATEN || this.t < 40;
+		return this.state != State.BEATEN || this.t < AFTER;
 	}
 
 	/** Whether the player stands behind the guard for long (moves against that are worth more). */

@@ -604,6 +604,31 @@ final class Looks {
 		mask(t, b, slit);
 	}
 
+	/** Where his left half of it will come off: a split from the brow down past the eye to the jaw, and two that run out from it. */
+	private static void cracks(Tailor t, Build b) {
+		float h = b.headH + 0.014F;
+		float d = b.headD + 0.014F;
+		float[][] steps = {{0.03F, 0.98F, 0.045F, 0.86F}, {0.015F, 0.87F, 0.045F, 0.85F}, {0.015F, 0.86F, 0.03F, 0.74F}, {0.03F, 0.745F, 0.075F, 0.725F}, {0.062F, 0.73F, 0.077F, 0.6F}, {0.03F, 0.6F, 0.077F, 0.58F},
+				{0.03F, 0.59F, 0.045F, 0.42F}, {0.045F, 0.43F, 0.09F, 0.41F}, {0.077F, 0.42F, 0.092F, 0.26F}, {0.05F, 0.27F, 0.092F, 0.25F}, {0.05F, 0.26F, 0.065F, 0.0F},
+				{0.077F, 0.66F, 0.13F, 0.64F}, {0.118F, 0.65F, 0.133F, 0.54F}, {0.09F, 0.34F, 0.14F, 0.32F}};
+		t.near().on(Rig.HEAD).tint(0x08070A).plain();
+
+		for (float[] s : steps) {
+			// (Over the brow and the jaw too, which stand out a little.)
+			t.box(s[0], s[3] * h, d - 0.002F, s[2], s[1] * h, d + 0.0245F, Tailor.FRONT);
+		}
+
+		t.tint(0xC8BFC8);
+
+		for (float[] s : steps) {
+			if (s[1] - s[3] > 0.05F) {
+				t.box(s[0] - 0.006F, s[3] * h, d - 0.002F, s[0], s[1] * h, d + 0.024F, Tailor.FRONT);
+			}
+		}
+
+		t.solid();
+	}
+
 	/** The body the one in black has: his helmet is made to its measure, wherever it is. */
 	static Build shadow() {
 		return new Build().size(1.05F).broad(1.05F);
@@ -628,7 +653,8 @@ final class Looks {
 
 	/**
 	 * The one in black, as before and more so: crossed layers, plates on one shoulder, a torn cape, the
-	 * mask with its red slit. {@code bare}: without mask and hood. {@code broken}: half the mask gone.
+	 * mask with its red slit. {@code bare}: without mask and hood. {@code cracked}: the mask split by blows
+	 * from the left eye down; {@code broken}: that half of it gone.
 	 * {@code helmet}: nothing but the mask, for where he has left it.
 	 */
 	private static FigureModel jorin(String v) {
@@ -700,6 +726,11 @@ final class Looks {
 		} else if (!bare) {
 			w.head(PeopleTiles.FACE_SCAR, -1, -1, -1, 0.0F);
 			helmet(t, b, 0xB02820);
+
+			if (v.equals("cracked")) {
+				cracks(t, b);
+			}
+
 			w.hood(Folk2Tiles.SHADOW_CLOTH, black, 0x16141A, 0.045F);
 		}
 

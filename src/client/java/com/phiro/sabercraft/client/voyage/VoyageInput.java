@@ -221,6 +221,10 @@ public final class VoyageInput {
 			return;
 		}
 
+		if (FightClient.fists()) {
+			FightClient.swings();
+		}
+
 		VoyageClient.send("strike", "");
 	}
 

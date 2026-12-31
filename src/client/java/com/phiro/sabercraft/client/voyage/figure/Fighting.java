@@ -73,6 +73,7 @@ final class Fighting {
 				s.toward(to, low);
 			}
 			case "block" -> block(s, m, still);
+			case "lock" -> lock(s, m, still);
 			case "cast" -> {
 				ready(s, m, still);
 				float k = Motion.step(0.0F, 0.18F, m.age);
@@ -220,6 +221,10 @@ final class Fighting {
 			case "bash", "shield", "butt" -> "bash";
 			case "kick" -> "kick";
 			case "punch", "claw", "grab" -> "punch";
+			case "jab" -> "jab";
+			case "hook" -> "hook";
+			case "lowsweep" -> "lowsweep";
+			case "tackle" -> "tackle";
 			case "throw", "saberthrow", "toss" -> "throw";
 			case "rise", "uppercut", "rising" -> "rise";
 			case "leap", "dive" -> "leap";
@@ -438,6 +443,45 @@ final class Fighting {
 				s.foot(-1, 0.13F, 0.4F, 0.12F, 30.0F, 5.0F, 8.0F);
 				two = false;
 			}
+			case "jab" -> {
+				// The left hand, short: hardly drawn back.
+				s.hand(1, 0.2F, 1.28F, 0.14F).hangs(1, 0.0F).elbow(1, 0.6F, -0.5F, -0.6F).wrist(1, 0.0F, 0.1F, 1.0F, -0.6F, 0.7F, 0.0F).open(1, 0.0F);
+				s.add(Stance.BACK_YAW, 22.0F);
+				s.add(Stance.HEAD_YAW, -20.0F);
+				two = false;
+			}
+			case "hook" -> {
+				// The whole arm out to the side, the shoulder behind it.
+				s.hand(-1, 0.56F, 1.28F, -0.16F).hangs(-1, 0.0F).elbow(-1, 0.75F, 0.25F, -0.6F).wrist(-1, 0.3F, 0.2F, 0.9F, -0.4F, 0.8F, 0.0F).open(-1, 0.0F);
+				s.add(Stance.BACK_YAW, -48.0F);
+				s.add(Stance.BACK_ROLL, 6.0F);
+				s.add(Stance.HEAD_YAW, 42.0F);
+				s.add(Stance.HIP_YAW, -14.0F * still);
+				s.add(Stance.HIP_Y, -0.05F * still);
+				two = false;
+			}
+			case "lowsweep" -> {
+				// Down on the left leg, the right one far behind.
+				s.add(Stance.HIP_Y, -0.3F);
+				s.add(Stance.HIP_YAW, -26.0F);
+				s.back(24.0F, -8.0F, 0.0F);
+				s.head(-20.0F, 30.0F, 0.0F);
+				s.foot(-1, 0.42F, Build.ANKLE + 0.02F, -0.36F, 0.0F, 30.0F, 24.0F);
+				s.foot(1, 0.1F, Build.ANKLE, 0.12F, 0.0F, 6.0F, 4.0F);
+				s.hand(1, 0.3F, 0.62F, 0.34F).hangs(1, 0.0F).elbow(1, 0.7F, -0.3F, -0.5F).open(1, 0.8F);
+				two = false;
+			}
+			case "tackle" -> {
+				// The left shoulder ahead, low, both arms before the chest.
+				s.add(Stance.HIP_Y, -0.13F * still);
+				s.add(Stance.HIP_Z, -0.1F * still);
+				s.back(26.0F, -30.0F, 0.0F);
+				s.add(Stance.HEAD_YAW, 26.0F);
+				s.add(Stance.HEAD_PITCH, -18.0F);
+				s.hand(-1, 0.06F, 1.12F, 0.24F).hangs(-1, 0.0F).elbow(-1, 0.8F, -0.6F, -0.2F).open(-1, 0.0F);
+				s.hand(1, 0.02F, 1.2F, 0.3F).hangs(1, 0.0F).elbow(1, 0.8F, -0.4F, 0.4F).open(1, 0.0F);
+				two = false;
+			}
 			case "punch" -> {
 				s.hand(-1, 0.31F, 1.2F, -0.08F).hangs(-1, 0.0F).elbow(-1, 0.6F, -0.1F, -0.9F).wrist(-1, 0.0F, 0.1F, 1.0F, -0.6F, 0.7F, 0.0F);
 				s.add(Stance.BACK_YAW, -34.0F);
@@ -553,6 +597,41 @@ final class Fighting {
 				s.add(Stance.HEAD_PITCH, 16.0F);
 				two = false;
 			}
+			case "jab" -> {
+				s.hand(1, 0.02F, 1.42F, 0.62F).hangs(1, 0.0F).elbow(1, 0.7F, -0.6F, 0.0F).wrist(1, 0.0F, 0.0F, 1.0F, -0.95F, 0.2F, 0.0F).open(1, 0.0F);
+				s.add(Stance.BACK_YAW, -26.0F);
+				s.add(Stance.BACK_PITCH, 7.0F);
+				s.add(Stance.HEAD_YAW, 23.0F);
+				two = false;
+			}
+			case "hook" -> {
+				s.hand(-1, -0.2F, 1.4F, 0.46F).hangs(-1, 0.0F).elbow(-1, 0.9F, -0.05F, 0.3F).wrist(-1, -0.9F, 0.0F, 0.4F, 0.0F, 1.0F, 0.0F).open(-1, 0.0F);
+				s.add(Stance.BACK_YAW, 32.0F);
+				s.add(Stance.BACK_ROLL, -3.0F);
+				s.add(Stance.BACK_PITCH, 6.0F);
+				s.add(Stance.HEAD_YAW, -32.0F);
+				s.add(Stance.HIP_YAW, 18.0F * still);
+				two = false;
+			}
+			case "lowsweep" -> {
+				s.add(Stance.HIP_Y, -0.32F);
+				s.add(Stance.HIP_YAW, 34.0F);
+				s.back(20.0F, 10.0F, 0.0F);
+				s.head(-20.0F, -34.0F, 0.0F);
+				s.foot(-1, -0.1F, Build.ANKLE + 0.05F, 0.74F, -10.0F, -40.0F, 60.0F);
+				s.foot(1, 0.12F, Build.ANKLE, -0.04F, 0.0F, 10.0F, 6.0F);
+				s.hand(1, 0.34F, 0.4F, -0.1F).hangs(1, 0.0F).elbow(1, 0.7F, 0.0F, -0.8F).open(1, 1.0F);
+				two = false;
+			}
+			case "tackle" -> {
+				s.add(Stance.HIP_Y, -0.16F * still);
+				s.back(29.0F, -30.0F, 0.0F);
+				s.add(Stance.HEAD_YAW, 26.0F);
+				s.add(Stance.HEAD_PITCH, -20.0F);
+				s.hand(-1, 0.06F, 1.16F, 0.36F).hangs(-1, 0.0F).elbow(-1, 0.9F, -0.4F, -0.1F).open(-1, 0.0F);
+				s.hand(1, -0.02F, 1.26F, 0.46F).hangs(1, 0.0F).elbow(1, 0.9F, -0.1F, 0.6F).open(1, 0.0F);
+				two = false;
+			}
 			case "punch" -> {
 				s.hand(-1, 0.03F, 1.36F, 0.63F).hangs(-1, 0.0F).elbow(-1, 0.7F, -0.6F, 0.0F).wrist(-1, 0.0F, 0.0F, 1.0F, -0.95F, 0.2F, 0.0F);
 				s.add(Stance.BACK_YAW, 32.0F);
@@ -596,10 +675,12 @@ final class Fighting {
 
 	private static void strike(Stance s, Motion m, String kind, float still) {
 		boolean slow = m.right != null && m.right.is("archammer");
-		float len = slow ? 0.24F : 0.17F;
+		float len = slow ? 0.24F : kind.equals("lowsweep") ? 0.3F : 0.17F;
 		float go = Mth.clamp(m.age / len, 0.0F, 1.0F);
 		go *= go * (3.0F - 2.0F * go);
-		float home = Motion.step(len + 0.32F, len + 0.75F, m.age);
+		// (Who runs into somebody stays like that for as long as they run.)
+		float stays = kind.equals("tackle") ? 0.55F : 0.0F;
+		float home = Motion.step(len + 0.32F + stays, len + 0.75F + stays, m.age);
 		ready(s, m, still);
 		Stance from = A.get();
 		Stance to = B.get();
@@ -614,7 +695,7 @@ final class Fighting {
 		s.toward(to, go);
 		float arc = Mth.sin(go * Mth.PI);
 
-		if (!kind.equals("thrust") && !kind.equals("punch") && !kind.equals("kick") && !kind.equals("bash")) {
+		if (!kind.equals("thrust") && !kind.equals("punch") && !kind.equals("jab") && !kind.equals("kick") && !kind.equals("bash") && !kind.equals("lowsweep") && !kind.equals("tackle")) {
 			s.v[Stance.HAND_R + 2] += arc * 0.3F;
 
 			if (kind.equals("overhead") || kind.equals("leap")) {
@@ -637,6 +718,18 @@ final class Fighting {
 		if (home > 0.0F) {
 			s.toward(rest, home);
 		}
+	}
+
+	/** Blade against blade: both hands behind it, the weight ahead, neither gives way. */
+	private static void lock(Stance s, Motion m, float still) {
+		fighter(s, still, 0.12F);
+		float press = Mth.sin(m.t * 6.2F) * 0.5F + 0.5F;
+		s.add(Stance.BACK_PITCH, 13.0F + 3.0F * press);
+		s.add(Stance.HIP_Z, (0.05F + 0.02F * press) * still);
+		s.v[Stance.BROW] = -1.0F;
+		s.hand(-1, 0.19F, 1.30F, 0.44F + 0.015F * press).hangs(-1, 0.0F).belongs(-1, 0.0F, 0.0F).elbow(-1, 0.9F, -0.4F, -0.1F);
+		Carry.blade(s, m, -1, -0.7F, 0.75F, 0.1F);
+		grip(s, m, 1.0F);
 	}
 
 	private static void block(Stance s, Motion m, float still) {

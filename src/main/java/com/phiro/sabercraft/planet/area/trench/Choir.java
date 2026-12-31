@@ -610,6 +610,8 @@ public final class Choir {
 			double px = x(a, RISE);
 			double pz = z(a, RISE);
 			int seed = 20 + i;
+			// (On its way up it is half as high for a moment.)
+			c.overlay("choir.half." + (i + 1), () -> c.disc(px, Y, pz, 2.7, (x, y, z) -> STONE));
 			c.overlay("choir.rise." + (i + 1), () -> {
 				c.disc(px, Y, pz, 3.7, (x, y, z) -> Math.hypot(x + 0.5 - px, z + 0.5 - pz) > 2.7 ? OsmaraBlocks.CHOIR_RELIEF.state() : STONE);
 				c.disc(px, Y + 1, pz, 2.7, (x, y, z) -> {

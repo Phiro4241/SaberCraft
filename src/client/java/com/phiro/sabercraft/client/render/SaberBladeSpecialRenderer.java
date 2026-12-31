@@ -109,6 +109,7 @@ public final class SaberBladeSpecialRenderer implements SpecialModelRenderer<Bla
 		boolean shader = SaberRenderTypes.beams();
 		poseStack.pushPose();
 		this.applyBladeTransform(poseStack);
+		com.phiro.sabercraft.client.voyage.fight.HeldBlades.drawn(poseStack);
 		// Haze first, then the opaque core on top of it, so the core stays white instead of being
 		// tinted by the haze in front of it. The additive bloom comes last.
 		submitNodeCollector.order(0).submitCustomGeometry(

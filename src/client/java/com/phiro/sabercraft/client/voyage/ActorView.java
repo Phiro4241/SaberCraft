@@ -94,6 +94,11 @@ public final class ActorView {
 		}
 	}
 
+	/** Whether it is so large that the least jump of it is seen: it goes by an even clock. */
+	boolean heavy() {
+		return this.model.equals("singer");
+	}
+
 	public String key() {
 		return this.def.key();
 	}
@@ -147,7 +152,7 @@ public final class ActorView {
 	}
 
 	public float progress() {
-		return this.last.progress() + (this.now.progress() - this.last.progress()) * this.share;
+		return this.last.progress() + (this.now.progress() - this.last.progress()) * net.minecraft.util.Mth.clamp(this.share, 0.0F, 1.0F);
 	}
 
 	public int react() {

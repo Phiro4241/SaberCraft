@@ -125,6 +125,7 @@ final class FightScene {
 						}
 					}
 				}
+				case "plate.comes", "plate.holds", "plate.sinks", "plate.link" -> plate(b, drawn.what, from, to, (float) drawn.size, drawn.age + partial, drawn.ticks, eye, drawn.colour);
 				case "pulse" -> pulse(b, from, (float) drawn.size, t, drawn.colour);
 				default -> {
 				}
@@ -285,6 +286,57 @@ final class FightScene {
 			if (trail == 0) {
 				streak(b, at, at.add(along.scale(0.98)), eye, 0.024F, 0xFFFFFFFF);
 				streak(b, at, at.subtract(along.scale(0.28)), eye, 0.03F, 0xFF8A8A90);
+			}
+		}
+	}
+
+	/** The floor before a singing stone: where it will rise, that it holds, that it is about to sink, and what binds it to its stone. */
+	private static void plate(MeshBuilder b, String what, Vec3 at, Vec3 stone, float radius, float age, int ticks, Vec3 eye, int rgb) {
+		float t = Mth.clamp(age / ticks, 0.0F, 1.0F);
+
+		switch (what) {
+			case "plate.comes" -> {
+				// The light comes out of the stone, runs round the edge, and fills it.
+				Vec3 way = at.subtract(stone);
+				Vec3 edge = at.subtract(way.normalize().scale(radius));
+				float runs = Math.min(1.0F, t * 3.0F);
+				Vec3 up = new Vec3(0.0, 0.07, 0.0);
+				streak(b, stone.add(up), stone.lerp(edge, runs).add(up), eye, 0.07F, 0xE0000000 | rgb);
+				float round = Mth.clamp((t - 0.3F) / 0.4F, 0.0F, 1.0F) * 180.0F;
+				float from = (float) Math.toDegrees(Math.atan2(-way.z, -way.x));
+
+				if (round > 1.0F) {
+					sector(b, at.add(0.0, 0.02, 0.0), radius - 0.12F, radius, from - round, from + round, 30, 0xE8000000 | rgb);
+					sector(b, at, 0.0F, radius, from - round, from + round, 30, Math.round(70.0F * t) << 24 | rgb);
+				}
+			}
+			case "plate.holds" -> {
+				float in = 0.85F + 0.15F * Mth.sin(age * 0.2F);
+				sector(b, at.add(0.0, 0.01, 0.0), radius - 0.16F, radius - 0.04F, 0.0F, 360.0F, 40, Math.round(210.0F * in) << 24 | rgb);
+			}
+			case "plate.sinks" -> {
+				// Faster and faster.
+				boolean on = Mth.sin(age * age * 0.022F + age * 0.35F) > -0.1F;
+
+				if (on) {
+					sector(b, at.add(0.0, 0.01, 0.0), radius - 0.3F, radius - 0.04F, 0.0F, 360.0F, 40, 0xF0000000 | rgb);
+					sector(b, at, 0.0F, radius, 0.0F, 360.0F, 40, 0x38000000 | rgb);
+				}
+			}
+			default -> {
+				float out = 1.0F - t;
+				Vec3 edge = at.add(stone.subtract(at).multiply(1.0, 0.0, 1.0).normalize().scale(radius));
+
+				for (int i = 0; i < 3; i++) {
+					float head = t * 1.6F - i * 0.22F;
+
+					if (head > 0.0F && head < 1.3F) {
+						Vec3 to = edge.lerp(stone, Math.min(1.0F, head));
+						streak(b, edge.lerp(stone, Mth.clamp(head - 0.3F, 0.0F, 1.0F)), to, eye, 0.06F, Math.round(230.0F * Math.min(1.0F, out * 2.0F)) << 24 | rgb);
+					}
+				}
+
+				sector(b, at.add(0.0, 0.01, 0.0), 0.0F, radius, 0.0F, 360.0F, 40, Math.round(60.0F * out) << 24 | rgb);
 			}
 		}
 	}

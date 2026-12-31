@@ -38,6 +38,11 @@ public final class Sitting implements Seat.Holder {
 		int told = here ? VoyageClient.count(Sit.COUNT) : 0;
 		this.gesture = here && told == 0 ? VoyageClient.count(Sit.GESTURE) : 0;
 
+		if (this.gesture >= Sit.FISTS) {
+			// (Those are the business of FilmPose.)
+			this.gesture = 0;
+		}
+
 		if (this.gesture != 0) {
 			this.yaw = client.player.getYRot();
 

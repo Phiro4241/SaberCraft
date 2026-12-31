@@ -58,6 +58,7 @@ public final class FightClient {
 	private static final Map<Integer, Vec3> WAS = new HashMap<>();
 	private static final Identifier WADES = SaberCraft.id("voyage_wades");
 	private static int slipAge = 100;
+	private static int swingAge = 100;
 
 	private FightClient() {
 	}
@@ -104,6 +105,11 @@ public final class FightClient {
 	}
 
 	private static void tick(Minecraft client) {
+		if (!client.isPaused()) {
+			HeldBlades.tick(client);
+			FilmPose.tick(client);
+		}
+
 		if (!VoyageClient.active() || client.player == null || client.level == null) {
 			if (!told.isEmpty()) {
 				clear();
@@ -201,6 +207,7 @@ public final class FightClient {
 		}
 
 		slipAge++;
+		swingAge++;
 	}
 
 	/** The attack key with an empty hand while someone is after the player: the blade first. */
@@ -213,6 +220,14 @@ public final class FightClient {
 	/** Whether the player fights with bare hands now. */
 	public static boolean fists() {
 		return VoyageClient.has("tmp.fists");
+	}
+
+	/** An arm goes through the air (not at every click of whoever clicks away). */
+	public static void swings() {
+		if (swingAge > 8) {
+			swingAge = 0;
+			FightFx.sound("voyage.fist_swing", 0.7F, 1.1F, null);
+		}
 	}
 
 	/** The dash key without a blade. */
@@ -231,7 +246,7 @@ public final class FightClient {
 			Vec3 way = new Vec3(look.x * ahead + look.z * side, 0.0, look.z * ahead - look.x * side).normalize().scale(0.72);
 			player.setDeltaMovement(way.x, 0.16, way.z);
 			VoyageClient.send("slip", "");
-			FightFx.sound("saber.dash", 0.5F, 0.8F, null);
+			FightFx.sound("voyage.fist_swing", 0.8F, 0.8F, null);
 		}
 	}
 

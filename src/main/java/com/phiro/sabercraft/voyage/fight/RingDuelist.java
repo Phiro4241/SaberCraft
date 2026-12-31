@@ -16,7 +16,7 @@ import com.phiro.sabercraft.voyage.VoyageSession;
  * <li>{@link Style#HUNTER}: combinations of sweeps, blows and thrusts, the ring whirling round him,
  * thrown and coming back, a rush, a push against whoever hides behind the guard, a leap, and steps
  * through the fog from which he comes out beside one;</li>
- * <li>{@link Style#SILENCE}: no blades, no Force: fists, feet and half a staff. Slow, heavy, with
+ * <li>{@link Style#SILENCE}: no blades, no Force: nothing but fists, feet and a shoulder. Slow, heavy, with
  * breath to be drawn between; one braces, slips aside, steps over the low sweep;</li>
  * <li>{@link Style#TIDE}: everything once more, faster and in longer combinations, and blows on the
  * ground that send waves out.</li>
@@ -54,17 +54,17 @@ public class RingDuelist extends Boss {
 	private static final Move STEP = new Move(new Blow("mist", 9, 0.0, 0.0, 0.0F, 0.0F, 0.0, 0), 0.8, 3.0, 14.0, 230, 0, 0);
 
 	private static final Move PUNCH = new Move(new Blow("punch", 15, 2.3, 45.0, 2.5F, 0.09F, 0.35, 0), 1.2, 0.0, 3.2, 20, 26);
-	private static final Move JAB = new Move(new Blow("punch", 11, 2.3, 45.0, 2.0F, 0.08F, 0.3, 0), 0.0, 0.0, 3.2, 0, 26);
+	private static final Move JAB = new Move(new Blow("jab", 11, 2.3, 45.0, 2.0F, 0.08F, 0.3, 0), 0.0, 0.0, 3.2, 0, 26);
 	private static final Move KICK = new Move(new Blow("kick", 17, 2.6, 40.0, 3.0F, 0.14F, 0.9, 0), 0.9, 0.0, 3.6, 40, 30);
 	private static final Move FOOT = new Move(new Blow("lowsweep", 19, 2.8, 100.0, 2.5F, 0.0F, 0.3, 0, Blow.LOW | Blow.BREAKS), 0.8, 0.0, 3.4, 90, 32);
 	private static final Move GRAB = new Move(new Blow("grab", 21, 2.1, 50.0, 4.0F, 0.0F, 1.0, 0, Blow.BREAKS), 0.5, 0.0, 3.2, 150, 36, 6);
-	private static final Move STAFF = new Move(new Blow("swing", 18, 3.1, 60.0, 3.5F, 0.17F, 0.5, 0), 0.9, 1.4, 4.2, 50, 32);
-	private static final Move DIVE = new Move(new Blow("rush", 19, 1.4, 180.0, 3.0F, 0.15F, 0.8, 0), 1.0, 4.5, 11.0, 90, 34, 6);
+	private static final Move HOOK = new Move(new Blow("hook", 18, 2.5, 70.0, 3.5F, 0.17F, 0.5, 0), 0.9, 0.0, 3.4, 50, 32);
+	private static final Move DIVE = new Move(new Blow("tackle", 19, 1.4, 180.0, 3.0F, 0.15F, 0.8, 0), 1.0, 4.5, 11.0, 90, 34, 6);
 
 	private static final Move TIDAL = new Move(new Blow("slam", 24, 3.2, 180.0, 5.0F, 0.0F, 0.8, 0, Blow.BREAKS | Blow.LOW), 1.0, 0.0, 12.0, 170, 40, 0);
 
 	private static final List<Move> HUNTS = List.of(SWEEP, THRUST, OVERHEAD, SPIN, THROW, RUSH, PALM, SLAM, STEP);
-	private static final List<Move> SILENT = List.of(PUNCH, KICK, FOOT, GRAB, STAFF, DIVE);
+	private static final List<Move> SILENT = List.of(PUNCH, KICK, FOOT, GRAB, HOOK, DIVE);
 	private static final List<Move> TIDES = List.of(SWEEP, THRUST, OVERHEAD, SPIN, THROW, RUSH, PALM, TIDAL, STEP);
 
 	// The ring on its way.
@@ -127,7 +127,12 @@ public class RingDuelist extends Boss {
 		this.soft = this.style == Style.SILENCE ? 2.6F : 1.0F;
 		this.rest = this.style == Style.SILENCE ? 34 : this.style == Style.TIDE ? 15 : 20;
 		this.stands = this.style == Style.SILENCE ? 2.9 : 3.6;
-		this.actor.hold(this.style == Style.SILENCE ? "ringstaff" : "ringsaber");
+		this.actor.hold(this.style == Style.SILENCE ? "" : "ringsaber");
+	}
+
+	@Override
+	protected String swish() {
+		return this.style == Style.SILENCE ? "voyage.fist_swing" : super.swish();
 	}
 
 	@Override
@@ -136,7 +141,7 @@ public class RingDuelist extends Boss {
 		boolean late = this.actor.health < this.actor.maxHealth * 0.84F;
 
 		if (this.style == Style.SILENCE) {
-			return move == PUNCH ? roll < 4 ? List.of(JAB, KICK) : roll < 8 ? List.of(JAB) : List.of(STAFF) : List.of();
+			return move == PUNCH ? roll < 4 ? List.of(JAB, KICK) : roll < 8 ? List.of(JAB) : List.of(HOOK) : List.of();
 		}
 
 		if (this.style == Style.TIDE) {
@@ -191,9 +196,10 @@ public class RingDuelist extends Boss {
 			case "throw" -> s.sound("saber.dark.swing", at, 1.0F, 0.55F);
 			case "palm" -> s.sound("force.grip", at, 1.0F, 0.8F);
 			case "slam" -> s.sound("saber.dark.swing", at, 1.0F, 0.45F);
-			case "rush" -> s.sound(this.style == Style.SILENCE ? "voyage.breath" : "saber.dark.ignite", at, 0.8F, 1.4F);
+			case "rush" -> s.sound("saber.dark.ignite", at, 0.8F, 1.4F);
+			case "tackle" -> s.sound("voyage.breath", at, 1.0F, 1.2F);
 			case "mist" -> s.sound("saber.dash", at, 0.6F, 0.6F);
-			case "punch", "kick", "lowsweep", "grab", "swing" -> s.sound("voyage.breath", at, 1.0F, move.blow().is(Blow.BREAKS) ? 0.75F : 1.0F);
+			case "punch", "jab", "hook", "kick", "lowsweep", "grab" -> s.sound("voyage.breath", at, 1.0F, move.blow().is(Blow.BREAKS) ? 0.75F : 1.0F);
 			default -> s.sound("saber.dark.swing", at, 0.8F, move.name().equals("overhead") ? 0.62F : 0.78F);
 		}
 
@@ -211,7 +217,7 @@ public class RingDuelist extends Boss {
 					this.aim = this.beyond(s.pos().add(FightData.of(s).aimWay.scale(6.0)), 3.0);
 				}
 			}
-			case "rush" -> {
+			case "rush", "tackle" -> {
 				if (left == move.lock()) {
 					this.aim = this.beyond(s.pos(), 2.6);
 				}
@@ -264,7 +270,7 @@ public class RingDuelist extends Boss {
 		return switch (move.name()) {
 			case "spin" -> this.whirls(s, move, age);
 			case "throw" -> this.flung(s, move, age);
-			case "rush" -> this.rushes(s, move, age);
+			case "rush", "tackle" -> this.rushes(s, move, age);
 			case "palm" -> this.pushes(s, move, age);
 			case "slam" -> this.slams(s, move, age);
 			case "mist" -> this.vanishes(s, age);
@@ -375,7 +381,7 @@ public class RingDuelist extends Boss {
 		double speed = 0.72 * this.tempo;
 
 		if (age == 1) {
-			s.sound("saber.dash", a.eye(), 1.0F, 0.8F);
+			s.sound(this.style == Style.SILENCE ? "voyage.fist_swing" : "saber.dash", a.eye(), 1.0F, 0.8F);
 		}
 
 		if (flat > 0.5) {

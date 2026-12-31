@@ -7,11 +7,14 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.fight.Blades;
 import com.phiro.sabercraft.voyage.fight.Fx;
+import com.phiro.sabercraft.voyage.quest.Sit;
 import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 
 /** Phase 34: the films from the lift down to the last stroke; how it ends is in {@link Endings}. */
@@ -24,6 +27,14 @@ public final class RingFilms {
 	private static final double X = Ring.X;
 	private static final double Z = Ring.Z;
 	/** Where the player stands when each of these is over: they go there with the cut to its last shot, which does not show them. */
+	/** Where the two blades touch. */
+	private static final Vec3 MET = new Vec3(X, 17.65, 360.5);
+	/** The tick of the blow that breaks the helmet, where, and where the piece of it comes to lie. */
+	private static final int BREAKS = 10 + Sit.PUNCH_LANDS;
+	private static final Vec3 FACE = new Vec3(690.4, 17.6, 361.0);
+	private static final Vec3 PIECE = new Vec3(689.6, 16.0, 360.7);
+	private static final Vec3 DROP = Ring.DROPPED;
+	private static final Where SEATED = Where.map(X, 16.0, 357.7, 0.0F);
 	private static final Where HUSHED = Where.map(X, 16.0, 357.4, 0.0F);
 	private static final Where SHELLED = Where.map(X, 16.0, 355.6, 0.0F);
 	private static final Where RISEN = Where.map(X, 16.0, 356.0, 0.0F);
@@ -263,27 +274,52 @@ public final class RingFilms {
 				.fov(0.72)
 				.say(10, "thorne", "m10.awake.3")
 				.say(78, "jorin", "m10.awake.4")
-				.shot(196, Point.at(690.8, 16.5, 353.4), Point.at(690.8, 17.7, 361.4), Point.at(690.8, 16.6, 355.2), Point.at(690.8, 17.7, 361.4))
+				// He puts the helmet down before he says it: he will need both hands, and his own face.
+				.shot(214, Point.at(690.4, 16.7, 354.2), Point.at(690.7, 17.3, 361.0), Point.at(690.6, 17.0, 355.8), Point.at(690.8, 17.4, 361.0))
 				.fov(0.9)
-				.at(8, s -> s.actor("jorin").act("talk"))
-				.say(8, "jorin", "m10.awake.5")
-				.at(60, s -> s.walk(s.actor("jorin"), Where.map(690.1, 16.0, Z, -90.0F), 0.8, null))
-				.at(150, s -> s.actor("jorin").act("beckon"))
-				.shot(130, Point.at(689.1, 17.55, 358.7), Point.at(692.1, 17.5, 360.6), Point.at(689.4, 17.55, 358.6), Point.at(692.1, 17.5, 360.6))
+				.at(0, s -> s.actor("jorin").at(Where.map(689.6, 16.0, Z, -160.0F)).act("!layfloor"))
+				.at(23, s -> {
+					Actor helmet = s.cast(HELMET, "laid:helm", Where.map(689.76, 16.0, 360.02, -160.0F));
+					helmet.radius = 0.0F;
+					helmet.attentive = false;
+					helmet.safe = true;
+					s.actor("jorin").hold("");
+				})
+				.show(23, s -> s.sound("story.latch", new Vec3(689.8, 16.2, 360.0), 0.7F, 0.7F))
+				.at(42, s -> s.actor("jorin").act(""))
+				.at(46, s -> s.walk(s.actor("jorin"), Where.map(690.78, 16.0, Z, -90.0F), 0.9, () -> s.actor("jorin").act("talk")))
+				.say(36, "jorin", "m10.awake.5")
+				// One hand, held out once. He waits; she looks at it for a while.
+				.shot(104, Point.at(690.5, 17.65, 358.2), Point.at(691.45, 17.25, 360.5), Point.at(690.9, 17.6, 358.4), Point.at(691.5, 17.25, 360.5))
+				.lit(9)
+				.fov(0.74)
+				.at(0, s -> {
+					Actor jorin = s.actor("jorin");
+					jorin.at(Where.map(690.78, 16.0, Z, -90.0F));
+					jorin.act("!askhand");
+				})
+				.at(20, s -> s.actor("thorne").lookAt(new Vec3(691.3, 16.9, Z), 60.0F, false))
+				.at(84, s -> s.actor("thorne").lookAt(new Vec3(690.78, 17.65, Z), 60.0F, false))
+				.say(4, "jorin", "m10.awake.5b")
+				.shot(130, Point.at(690.35, 17.75, 358.9), Point.at(692.1, 17.4, 360.5), Point.at(690.45, 17.75, 359.0), Point.at(692.1, 17.42, 360.5))
 				.lit(9)
 				.fov(0.7)
 				.say(6, "thorne", "m10.awake.6")
-				.say(70, "jorin", "m10.awake.7")
-				.shot(132, Point.at(691.0, 17.75, 358.1), Point.at(691.05, 17.42, 360.5), Point.at(691.1, 17.7, 358.4), Point.at(691.0, 17.44, 360.5))
+				.say(74, "jorin", "m10.awake.7")
+				.shot(150, Point.at(691.4, 17.75, 358.1), Point.at(691.45, 17.2, 360.5), Point.at(691.45, 17.7, 358.4), Point.at(691.45, 17.24, 360.5))
 				.lit(9)
-				.fov(0.62)
-				.at(30, s -> {
-					s.actor("thorne").hold("").act("beckon");
-					s.actor("jorin").hold("core");
+				.fov(0.64)
+				.say(6, "thorne", "m10.awake.8")
+				.at(36, s -> s.actor("thorne").act("!give"))
+				// (He takes it the moment she lets go.)
+				.at(43, s -> s.actor("jorin").hold("core").act("!take"))
+				.show(58, s -> s.sound("voyage.arc_charge", new Vec3(691.4, 17.0, 360.5), 0.7F, 1.4F))
+				.at(62, s -> s.actor("thorne").hold(""))
+				.at(76, s -> {
+					s.actor("thorne").act("");
+					s.actor("jorin").act("");
 				})
-				.show(30, s -> s.sound("voyage.arc_charge", new Vec3(691.0, 17.0, 360.5), 0.7F, 1.4F))
-				.say(8, "thorne", "m10.awake.8")
-				.say(84, "jorin", "m10.awake.9")
+				.say(90, "jorin", "m10.awake.9")
 				.shot(150, Point.at(690.5, 33.0, 340.0), Point.at(690.5, 16.0, 361.0), Point.at(690.5, 29.0, 338.0), Point.at(690.5, 17.0, 362.0))
 				.free()
 				.at(0, s -> {
@@ -311,10 +347,20 @@ public final class RingFilms {
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.stop();
-					jorin.pose(Actor.Pose.STAND);
+					jorin.pose(Actor.Pose.STAND).hold("helm").act("!takefloor");
 					jorin.at(Where.map(X, 16.0, Z, 180.0F));
-				});
+					Actor helmet = s.actor(HELMET);
+
+					if (helmet != null) {
+						helmet.at(Where.map(X, 16.0, Z - 0.46, 180.0F));
+					}
+				})
+				// (The helmet is in his hands again.)
+				.at(20, s -> s.away(HELMET))
+				.at(44, s -> s.actor("jorin").act("listen"));
 	}
+
+	private static final String HELMET = "m10.helmet";
 
 	// --- The light goes ---------------------------------------------------------------------------------------------------
 
@@ -324,34 +370,59 @@ public final class RingFilms {
 				.end(s -> HUSHED)
 				.music("none")
 				.great()
-				.shot(76, Point.at(687.7, 17.3, 361.0), Point.at(690.5, 17.4, 360.6), Point.at(688.1, 17.35, 360.8), Point.at(690.5, 17.45, 360.6))
+				// Blade against blade, and they really touch: both go through one point.
+				.shot(88, Point.at(688.0, 17.45, 361.0), Point.at(690.5, 17.4, 360.6), Point.at(688.5, 17.5, 360.8), Point.at(690.5, 17.45, 360.6))
 				.fov(0.8)
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.brain = null;
-					jorin.at(Where.map(X, 16.0, 361.6, 180.0F));
-					jorin.pose(Actor.Pose.STAND).hold("ringsaber").act("block");
+					jorin.at(Where.map(X, 16.0, 361.35, 180.0F));
+					jorin.pose(Actor.Pose.STAND).hold("ringsaber").act("lock");
 				})
-				.show(0, s -> s.sound("story.blade_lock", new Vec3(X, 17.4, 360.6), 1.2F, 1.0F))
-				.show(2, s -> s.effect("sparks", new Vec3(X, 17.4, 360.6), 0.8))
-				.show(22, s -> s.effect("sparks", new Vec3(X, 17.4, 360.6), 0.8))
-				.show(44, s -> s.effect("sparks", new Vec3(X, 17.4, 360.6), 0.8))
-				.shot(120, Point.at(691.3, 17.75, 359.0), Point.at(690.5, 17.65, 361.6), Point.at(691.2, 17.75, 359.2), Point.at(690.5, 17.65, 361.6))
+				.at(4, s -> Blades.meet(s, MET))
+				.at(42, s -> Blades.meet(s, MET.add(0.0, 0.0, -0.1)))
+				.at(66, s -> Blades.meet(s, MET.add(0.0, 0.0, 0.05)))
+				.shot(120, Point.at(691.9, 17.6, 359.7), Point.at(690.5, 17.6, 361.2), Point.at(691.7, 17.65, 359.8), Point.at(690.5, 17.65, 361.2))
 				.fov(0.72, 0.66)
 				.say(6, "jorin", "m10.hush.1")
-				.show(10, s -> s.effect("sparks", new Vec3(X, 17.3, 360.6), 0.6))
-				.shot(104, Point.at(690.5, 31.0, 338.6), Point.at(X, 16.4, 361.0), Point.at(690.5, 27.0, 337.6), Point.at(X, 16.8, 361.4))
+				.at(60, s -> Blades.meet(s, MET.add(0.0, 0.0, -0.08)))
+				.shot(84, Point.at(690.5, 31.0, 338.6), Point.at(X, 16.4, 361.0), Point.at(690.5, 27.6, 337.8), Point.at(X, 16.8, 361.4))
 				.free().ease(Film.Ease.EVEN)
-				.at(12, s -> s.actor("jorin").act("cast"))
-				.at(30, s -> {
-					s.showNow("choir.awake", false);
-					s.actor("jorin").hold("ringstaff").act("");
-				})
+				.at(30, s -> s.showNow("choir.awake", false))
 				.show(26, s -> s.sound("voyage.silence_on", null, 1.4F, 1.0F))
 				.show(30, s -> s.shake(1.0, 20))
 				.show(31, s -> Fx.draw(s, "ring", new Vec3(X, 16.1, 361.0), new Vec3(X, 16.1, 361.0), 24.0, 26, 0x20242C))
-				.show(70, s -> s.sound("voyage.heartbeat", null, 1.0F, 0.8F))
-				.shot(116, Point.by("thorne", 0.9, 1.15, 2.7), Point.by("thorne", -0.35, 0.86, 0.0), Point.by("thorne", 0.7, 1.12, 2.4), Point.by("thorne", -0.4, 0.86, 0.0))
+				.show(64, s -> s.sound("voyage.heartbeat", null, 1.0F, 0.8F))
+				// The crystals in the hilts live by the same Force: both blades flicker, and go out.
+				.shot(96, Point.at(688.7, 17.55, 360.3), Point.at(690.5, 17.4, 360.6), Point.at(688.9, 17.5, 360.4), Point.at(690.5, 17.35, 360.6))
+				.fov(0.76).free().grey(0.15)
+				.at(10, Blades::die)
+				.show(10, s -> s.sound("voyage.hilt_dead", MET, 1.3F, 1.0F))
+				.show(10 + Blades.DIES, s -> s.sound("voyage.hilt_dead", MET, 0.7F, 0.7F))
+				.at(12 + Blades.DIES, s -> {
+					Blades.part(s);
+					s.actor("jorin").hold("ringstaff").act("!lower");
+				})
+				.say(46, "jorin", "m10.hush.dead")
+				.shot(104, Point.at(686.9, 17.0, 360.0), Point.at(690.5, 16.95, 360.6), Point.at(687.4, 17.05, 360.1), Point.at(690.5, 17.0, 360.6))
+				.fov(0.84).free().grey(0.2)
+				.at(0, s -> s.actor("jorin").at(Where.map(X, 16.0, 361.7, 180.0F)))
+				.at(8, s -> {
+					Actor jorin = s.actor("jorin");
+					jorin.hold("").act("");
+					Actor ring = Ring.dropped(s, "ringstaff");
+					ring.ride(Track.from(690.15, 17.0, 361.35).to(6, Ring.DROPPED.x, Ring.DROPPED.y, Ring.DROPPED.z).level(), null);
+				})
+				.show(14, s -> s.sound("voyage.ring_drop", Ring.DROPPED, 1.2F, 1.0F))
+				.at(26, s -> {
+					Kit.hands(s, false);
+					Blades.wake(s);
+				})
+				.at(34, s -> s.actor("jorin").act("ready"))
+				.at(44, s -> Sit.gesture(s, Sit.FISTS))
+				.show(36, s -> s.sound("voyage.breath", new Vec3(X, 17.5, 361.7), 1.2F, 0.9F))
+				.say(38, "jorin", "m10.hush.fists")
+				.shot(100, Point.by("thorne", 0.9, 1.15, 2.7), Point.by("thorne", -0.35, 0.86, 0.0), Point.by("thorne", 0.7, 1.12, 2.4), Point.by("thorne", -0.4, 0.86, 0.0))
 				.fov(0.82).grey(0.35)
 				.at(0, s -> Ring.sits(s).act("listen"))
 				.say(10, "thorne", "m10.hush.2")
@@ -364,8 +435,14 @@ public final class RingFilms {
 				.say(62, "m10.isa", "m10.hush.4")
 				.say(134, "thorne", "m10.hush.5")
 				.at(140, s -> s.actor("thorne").act("handhold"))
-				.shot(130, Point.at(690.5, 20.4, 341.0), Point.at(X, 17.0, 362.0), Point.at(690.5, 18.0, 345.0), Point.at(X, 17.6, 362.0))
-				.free().grey(0.25);
+				.shot(210, Point.at(690.5, 20.4, 341.0), Point.at(X, 17.0, 362.0), Point.at(690.5, 17.9, 346.0), Point.at(X, 17.4, 362.0))
+				.free().grey(0.25)
+				.at(0, s -> {
+					s.stand(HUSHED);
+					s.actor("jorin").at(Where.map(X, 16.0, 363.6, 180.0F));
+				})
+				.say(70, "me", "m10.hush.6")
+				.say(142, "jorin", "m10.hush.7");
 
 		for (int i = 0; i < 9; i++) {
 			int part = i;
@@ -379,19 +456,13 @@ public final class RingFilms {
 			film.show(8 + i * 11, s -> s.sound("voyage.force_echo", Where.of("choir.echo." + (1 + part * 3)).at(), 0.7F, 0.8F + part * 0.05F));
 		}
 
-		return film.shot(110, Point.at(687.4, 17.2, 358.4), Point.at(690.5, 17.2, 362.2), Point.at(688.0, 17.3, 357.8), Point.at(690.5, 17.2, 362.4))
+		return film.shot(70, Point.at(687.4, 17.2, 358.4), Point.at(690.5, 17.2, 362.2), Point.at(688.0, 17.3, 357.8), Point.at(690.5, 17.2, 362.4))
 				.fov(0.86).grey(0.12)
-				.at(0, s -> {
-					s.stand(HUSHED);
-					Actor jorin = s.actor("jorin");
-					jorin.at(Where.map(X, 16.0, 363.6, 180.0F));
-					jorin.act("ready");
-				})
 				.show(4, s -> s.sound("voyage.breath", new Vec3(X, 17.5, 363.6), 1.4F, 0.9F))
-				.show(60, s -> s.sound("voyage.breath", null, 1.2F, 1.1F));
+				.show(40, s -> s.sound("voyage.breath", null, 1.2F, 1.1F))
+				.at(69, s -> Sit.gesture(s, 0));
 	}
 
-	/** Whom she waits for, on the step beside her. */
 	static void isa(VoyageSession s, float strong) {
 		Where seat = Where.of("choir.thorne.seat");
 		Actor isa = Ring.echo(s, "m10.isa", "echo:child:9", seat.step(-0.95, 0.0, 0.0), strong);
@@ -402,29 +473,89 @@ public final class RingFilms {
 	/** On the ground; a shell rolls; one of them picks it up, and a whole town sings out of tune. */
 	private static Film shell() {
 		return Film.of("m10.shell")
-				.stand(s -> Where.map(X, 16.0, 359.0, 0.0F))
+				.stand(s -> Where.map(X, 16.0, 359.95, 0.0F))
 				.end(s -> SHELLED)
 				.music("none")
 				.great()
-				.shot(128, Point.at(692.3, 16.5, 356.9), Point.at(690.3, 17.4, 361.6), Point.at(692.1, 16.6, 357.2), Point.at(690.3, 17.4, 361.6))
-				.fov(0.86).grey(0.3).free()
+				// The blow, and what it does, in one picture.
+				.shot(62, Point.at(688.0, 17.45, 360.2), Point.at(690.5, 17.4, 360.8), Point.at(688.3, 17.5, 360.4), Point.at(690.5, 17.45, 360.9))
+				.fov(0.8).grey(0.2).free()
 				.at(0, s -> {
 					Actor jorin = s.actor("jorin");
 					jorin.brain = null;
-					jorin.at(Where.map(X, 16.0, 361.8, 180.0F));
+					jorin.at(Where.map(X, 16.0, 361.35, 180.0F));
+					jorin.look = "jorin:cracked";
+					jorin.pose(Actor.Pose.STAND).hold("").act("ready");
+					Ring.dropped(s, "ringstaff");
+					Sit.gesture(s, Sit.FISTS);
+				})
+				.at(10, s -> Sit.gesture(s, Sit.PUNCH))
+				.show(14, s -> s.sound("voyage.fist_swing", new Vec3(X, 17.5, 360.4), 1.0F, 1.0F))
+				.at(BREAKS, s -> {
+					Actor jorin = s.actor("jorin");
 					jorin.look = "jorin:broken";
-					jorin.pose(Actor.Pose.STAND).hold("ringstaff").act("");
+					jorin.act("stagger");
+					jorin.react(3, 180.0F, s.time());
+					Actor piece = s.cast("m10.piece", "laid:helmpiece", Where.map(PIECE.x, PIECE.y, PIECE.z, 70.0F));
+					piece.radius = 0.0F;
+					piece.ride(Track.from(690.35, 17.62, 361.0).to(4, 690.0, 17.85, 360.95).to(8, PIECE.x, PIECE.y, PIECE.z).level(), null);
 				})
-				.say(10, "jorin", "m10.shell.1")
-				.show(4, s -> s.sound("voyage.breath", null, 1.2F, 0.8F))
-				.shot(134, Point.at(695.3, 16.6, 354.9), Point.at(693.2, 16.6, 357.6), Point.at(695.5, 16.8, 354.5), Point.at(693.2, 16.95, 357.6))
-				.fov(0.8).grey(0.25).without().free()
+				.show(BREAKS, s -> {
+					s.sound("voyage.fist_heavy", FACE, 1.2F, 0.9F);
+					s.sound("voyage.helm_crack", FACE, 1.4F, 1.0F);
+					s.effect("debris", FACE, 0.45);
+					s.shake(0.7, 9);
+				})
+				.show(BREAKS + 12, s -> s.sound("voyage.helm_split", PIECE, 0.6F, 1.5F))
+				// His hand goes to where the mask was.
+				.shot(100, Point.at(689.35, 17.6, 359.75), Point.at(690.5, 17.55, 361.35), Point.at(689.45, 17.62, 359.9), Point.at(690.5, 17.6, 361.35))
+				.fov(0.72, 0.66).grey(0.2).lit(7)
+				.at(0, s -> s.actor("jorin").act("!feelface"))
+				.show(6, s -> s.sound("voyage.breath", new Vec3(X, 17.5, 361.3), 1.2F, 0.8F))
+				.say(24, "jorin", "m10.shell.0")
+				.shot(124, Point.at(693.5, 16.75, 357.6), Point.at(690.6, 17.0, 359.2), Point.at(693.7, 16.7, 357.2), Point.at(690.6, 16.95, 359.0))
+				.fov(0.86).grey(0.25).free()
 				.at(0, s -> {
-					// It has rolled out of the bag; the smallest of them kneels down to it.
-					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.6, 205.0F), 1.0F);
-					kid.pose(Actor.Pose.KNEEL).hold("shell");
+					s.actor("jorin").act("ready");
+					Sit.gesture(s, Sit.FISTS);
 				})
-				.show(2, s -> s.sound("voyage.salt_crunch", new Vec3(693.4, 16.0, 357.4), 0.8F, 1.5F))
+				.at(8, s -> s.actor("jorin").act("strike.punch"))
+				.at(12, s -> {
+					Sit.gesture(s, Sit.THROWN);
+					s.pace(new Vec3(X, 16.0, 357.7), 9);
+				})
+				.show(12, s -> {
+					s.sound("voyage.fist_heavy", new Vec3(X, 17.0, 360.0), 1.2F, 0.8F);
+					s.shake(0.8, 10);
+				})
+				.at(22, s -> {
+					Sit.gesture(s, 0);
+					Sit.down(s, SEATED);
+					s.actor("jorin").act("");
+				})
+				.show(22, s -> {
+					s.sound("voyage.fist_block", new Vec3(X, 16.2, 357.7), 1.0F, 0.7F);
+					s.effect("dust", new Vec3(X, 16.1, 357.7), 0.8);
+				})
+				// (Out of the bag at the player's side.)
+				.at(26, s -> {
+					Actor shell = s.cast("m10.shell", "laid:shell", Where.map(693.4, 16.0, 357.4, 60.0F));
+					shell.radius = 0.0F;
+					shell.ride(Track.from(690.95, 16.1, 357.6).to(26, 693.4, 16.0, 357.4).level(), null);
+				})
+				.show(27, s -> s.sound("voyage.salt_crunch", new Vec3(692.0, 16.0, 357.4), 0.8F, 1.5F))
+				.say(40, "jorin", "m10.shell.1")
+				.shot(134, Point.at(694.75, 16.55, 356.0), Point.at(693.35, 16.4, 357.6), Point.at(694.9, 16.75, 355.8), Point.at(693.35, 16.6, 357.6))
+				.fov(0.8).grey(0.2).without().free().lit(8)
+				.at(0, s -> {
+					// The smallest of them kneels down to it and picks it up.
+					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.75, 205.0F), 1.0F);
+					kid.pose(Actor.Pose.KNEEL).act("");
+				})
+				.at(18, s -> {
+					s.dismiss("m10.shell");
+					s.actor("m10.kid").hold("shell");
+				})
 				.at(40, s -> s.actor("m10.kid").pose(Actor.Pose.STAND).act("listen"))
 				.show(44, s -> s.sound("voyage.sea_memory", new Vec3(693.4, 17.0, 357.4), 1.0F, 1.0F))
 				.say(56, "pip", "m10.shell.2")
@@ -442,21 +573,56 @@ public final class RingFilms {
 				})
 				.show(74, s -> s.sound("voyage.stone_4", Ring.at(Ring.angle(4), 16.8, 2.0), 2.0F, 1.0F))
 				.show(77, s -> Fx.draw(s, "ring", Ring.at(Ring.angle(4), 14.8, 0.1), Ring.at(Ring.angle(4), 14.8, 0.1), 14.0, 30, 0xFFD88A))
-				.shot(128, Point.at(689.2, 17.7, 359.6), Point.at(690.5, 17.65, 361.8), Point.at(689.5, 17.7, 359.8), Point.at(690.5, 17.65, 361.8))
+				// First the Force: what lies on the floor lifts off it, and the player gets up.
+				.shot(112, Point.at(688.5, 16.7, 360.2), Point.at(690.5, 16.75, 357.7), Point.at(688.3, 16.95, 360.4), Point.at(690.5, 17.05, 357.7))
+				.fov(0.8).free().lit(7)
+				.show(0, s -> sing(s, 0))
+				.show(4, s -> {
+					s.effect("lifted", new Vec3(X, 16.1, 358.2), 2.2);
+					s.sound("voyage.force_echo", new Vec3(X, 17.0, 357.7), 1.2F, 1.0F);
+				})
+				.show(6, s -> Fx.draw(s, "ring", new Vec3(X, 16.1, 357.7), new Vec3(X, 16.1, 357.7), 4.0, 24, 0xFFD88A))
+				.show(30, s -> s.effect("lifted", new Vec3(689.8, 16.1, 358.6), 1.8))
+				.say(14, "me", "m10.shell.force")
+				.at(66, s -> Sit.up(s, Where.map(X, 16.0, 357.7, 0.0F)))
+				// What he makes of it.
+				.shot(128, Point.at(689.2, 17.6, 359.6), Point.at(690.5, 17.6, 361.35), Point.at(689.4, 17.62, 359.7), Point.at(690.5, 17.62, 361.35))
 				.fov(0.7, 0.62)
 				.at(6, s -> s.actor("jorin").act("listen"))
 				.show(0, s -> sing(s, 0))
 				.say(18, "jorin", "m10.shell.6")
 				.say(96, "jorin", "m10.shell.7")
-				.shot(92, Point.at(686.6, 16.9, 356.8), Point.at(690.5, 17.4, 361.4), Point.at(686.9, 17.0, 355.8), Point.at(690.5, 17.5, 361.4))
-				.fov(0.95)
-				.at(0, s -> s.stand(SHELLED))
-				.show(0, s -> s.sound("saber.ignite", null, 1.0F, 1.0F))
-				.at(10, s -> s.actor("jorin").hold("ringsaber").act("cast"))
-				.show(10, s -> s.sound("saber.dark.ignite", new Vec3(X, 17.4, 361.8), 1.4F, 0.9F))
-				.show(12, s -> s.shake(1.2, 24))
-				.say(14, "jorin", "m10.shell.8")
-				.at(91, s -> {
+				// Then the crystals: they hear the stone too. The ring on the floor glows, and flies into his hand.
+				.shot(104, Point.at(DROP.x + 1.5, 16.5, DROP.z - 1.3), Point.at(DROP.x, 16.35, DROP.z), Point.at(DROP.x + 1.3, 16.65, DROP.z - 1.2), Point.at(DROP.x - 0.1, 16.5, DROP.z))
+				.fov(0.84).free()
+				.at(0, s -> {
+					s.stand(SHELLED);
+					s.actor("jorin").act("");
+				})
+				.at(12, s -> Ring.dropped(s, "ringsaber").progress = 0.12F)
+				.show(12, s -> {
+					s.sound("voyage.crystal_wakes", DROP, 1.4F, 1.0F);
+					s.effect("electric", DROP.add(0.0, 0.2, 0.0), 0.5);
+				})
+				.at(34, s -> Ring.dropped(s, "ringsaber").progress = 0.3F)
+				.say(18, "me", "m10.shell.blade")
+				.at(88, s -> {
+					s.actor("jorin").act("pull");
+					Ring.dropped(s, "ringsaber").ride(Track.from(DROP.x, DROP.y, DROP.z).to(10, 690.2, 17.1, 361.2).level(), null);
+				})
+				.show(88, s -> s.sound("voyage.force_pull", DROP, 1.0F, 1.0F))
+				.shot(100, Point.at(685.6, 17.3, 357.4), Point.at(690.5, 17.2, 358.7), Point.at(685.9, 17.25, 357.0), Point.at(690.5, 17.2, 358.7))
+				.fov(0.95).free()
+				.at(0, s -> {
+					s.dismiss(Ring.RING);
+					s.dismiss("m10.piece");
+					s.actor("jorin").hold("ringsaber").act("cast");
+				})
+				.show(0, s -> s.sound("saber.dark.ignite", new Vec3(X, 17.4, 361.4), 1.4F, 0.9F))
+				.at(12, s -> Kit.hands(s, true))
+				.show(4, s -> s.shake(1.0, 20))
+				.say(16, "jorin", "m10.shell.8")
+				.at(99, s -> {
 					Actor kid = s.actor("m10.kid");
 
 					if (kid != null) {
@@ -520,6 +686,7 @@ public final class RingFilms {
 
 					for (int i = 1; i <= 5; i++) {
 						s.showNow("choir.rise." + i, false);
+						s.showNow("choir.half." + i, false);
 						s.showNow("choir.tone." + i, true);
 					}
 
@@ -528,7 +695,6 @@ public final class RingFilms {
 					}
 				})
 				.show(8, s -> s.sound("voyage.singer_deep", new Vec3(690.0, 4.0, 397.0), 2.4F, 0.6F))
-				.show(20, s -> s.shake(0.7, 80))
 				.show(50, s -> s.sound("voyage.quake", null, 0.7F, 0.8F))
 				// Down into the black water: first a few strings of light, then what they are strung on.
 				.shot(150, Point.at(690.4, 20.4, 385.0), Point.at(690.0, 3.0, 399.0), Point.at(690.4, 19.2, 385.8), Point.at(690.0, 9.0, 402.0))
@@ -547,7 +713,8 @@ public final class RingFilms {
 				.at(84, s -> s.effect("spray", new Vec3(690.0, 7.0, 399.0), 8.0))
 				.at(110, s -> s.effect("spray", new Vec3(690.0, 10.0, 399.0), 9.0))
 				.show(70, s -> s.sound("voyage.geyser", new Vec3(690.0, 5.0, 397.0), 2.0F, 0.6F))
-				.show(72, s -> s.shake(1.8, 70))
+				// (One short blow as it breaks the water; the rest of its weight is in how slowly it comes.)
+				.show(72, s -> s.shake(0.9, 16))
 				// Two small ones on a stone floor, and between them it does not stop coming up.
 				.shot(196, Point.at(690.5, 16.8, 361.0), Point.at(690.3, 19.0, 392.0), Point.at(690.5, 16.7, 363.2), Point.at(690.1, 27.0, 393.0))
 				.free().fov(0.68, 0.76)
@@ -558,7 +725,6 @@ public final class RingFilms {
 				.at(6, s -> s.effect("spray", new Vec3(690.0, 14.0, 393.0), 9.0))
 				.at(34, s -> s.effect("spray", new Vec3(690.0, 18.0, 393.0), 9.0))
 				.at(96, s -> s.actor("singer").lookAt(new Vec3(690.5, 12.0, 372.0), 60.0F, false))
-				.show(4, s -> s.shake(1.4, 90))
 				.show(40, s -> s.sound("voyage.sea_memory", null, 1.2F, 0.8F))
 				.show(120, s -> s.sound("voyage.breath", new Vec3(690.0, 24.0, 392.0), 2.0F, 0.4F))
 				.shot(134, Point.at(695.5, 17.0, 373.0), Point.at(693.4, 17.1, 369.4), Point.at(695.2, 17.0, 372.8), Point.at(693.4, 17.15, 369.4))
@@ -575,7 +741,6 @@ public final class RingFilms {
 				.show(12, s -> s.sound("voyage.singer_call", new Vec3(690.0, 30.0, 392.0), 3.0F, 0.8F))
 				.show(24, s -> s.sound("voyage.choir_awake", new Vec3(X, 18.0, Z), 1.6F, 0.9F))
 				.show(24, s -> Fx.draw(s, "ring", new Vec3(690.0, 16.2, 386.0), new Vec3(690.0, 16.2, 386.0), 40.0, 44, 0xFFD88A))
-				.show(18, s -> s.shake(0.8, 90))
 				.shot(210, Point.by("thorne", 0.6, 1.2, 2.3), Point.by("thorne", -0.4, 0.94, 0.0), Point.by("thorne", 0.9, 1.35, 3.1), Point.by("thorne", -0.4, 0.92, 0.0))
 				.fov(0.8).free()
 				.at(0, s -> {
@@ -615,7 +780,8 @@ public final class RingFilms {
 		return Film.of("m10.fall")
 				.stand(s -> Where.map(686.0, 16.0, 384.2, 20.0F))
 				.end(s -> FALLEN)
-				.music("none")
+				// (One piece from the last fight to the last talk.)
+				.music("music.voyage_truth")
 				.great()
 				.shot(58, Point.at(692.4, 18.2, 386.4), Point.at(684.4, 16.6, 390.0), Point.at(692.0, 18.0, 387.0), Point.at(683.6, 16.6, 391.2))
 				.free()

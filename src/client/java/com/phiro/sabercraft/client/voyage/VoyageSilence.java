@@ -27,7 +27,7 @@ public final class VoyageSilence {
 
 	/** Whether the blade in that hand is out because of it. */
 	public static boolean quenches(LivingEntity entity, InteractionHand hand) {
-		return left > 0 && entity == Minecraft.getInstance().player;
+		return (left > 0 || com.phiro.sabercraft.client.voyage.fight.HeldBlades.dead()) && entity == Minecraft.getInstance().player;
 	}
 
 	private static void begin(int ticks) {

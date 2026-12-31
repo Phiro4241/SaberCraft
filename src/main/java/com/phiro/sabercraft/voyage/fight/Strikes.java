@@ -151,7 +151,7 @@ public final class Strikes {
 			return;
 		}
 
-		float took = Fights.hit(s, actor, new Brain.Hit(Brain.Kind.SABER, damage, s.pos(), heavy));
+		float took = Fights.hit(s, actor, new Brain.Hit(s.has("tmp.fists") ? Brain.Kind.FIST : Brain.Kind.SABER, damage, s.pos(), heavy));
 
 		if (took > 0.0F) {
 			d.count("hit");

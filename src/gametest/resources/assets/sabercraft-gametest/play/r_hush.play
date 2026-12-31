@@ -1,0 +1,7 @@
+# The two blades meet, everything goes silent, and what becomes of the blades; the helmet breaks; why the Force and the blades come back.
+lang de
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 40; tough; draw; wait 10
+at 694 16 352 -120 0; film m10.hush; reel hush 6
+enter m10.hush c2.taken.elin,m10.awake,skills
+wait 60; tough; shot fists_1; film m10.shell; reel shell 6

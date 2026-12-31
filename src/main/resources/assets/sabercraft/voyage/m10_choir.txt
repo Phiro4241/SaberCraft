@@ -5,7 +5,8 @@ $m10.awake.1 = Der Kern ist da, Jorin. Wenn der Chor singt, verstummt die Macht.
 $m10.awake.2 = Und meine Geschwister sterben dabei. Das haben Sie mir verschwiegen. | And my brothers and sisters will die for it. You kept that from me.
 $m10.awake.3 = Ich hätte es Ihnen sagen müssen. | I should have told you.
 $m10.awake.4 = Ja. | Yes.
-$m10.awake.5 = Geben Sie mir den Kern. Ich kenne alle siebenundzwanzig Stimmen auswendig. Ich singe das Lied allein. Dann muss von den anderen niemand sterben. | Give me the core. I know all twenty-seven voices by heart. I'll sing the song alone. Then none of the others has to die.
+$m10.awake.5 = Ich kenne alle siebenundzwanzig Stimmen auswendig. Ich singe das Lied allein. Dann muss von den anderen niemand sterben. | I know all twenty-seven voices by heart. I'll sing the song alone. Then none of the others has to die.
+$m10.awake.5b = Geben Sie mir den Kern. | Give me the core.
 $m10.awake.6 = Das überleben Sie nicht. | You won't survive that.
 $m10.awake.7 = Das weiß ich. | I know that.
 $m10.awake.8 = Es tut nicht weh. Das verspreche ich Ihnen. | It doesn't hurt. I promise you that.
@@ -95,10 +96,14 @@ $m10.h.6 = Ich will dich nicht verletzen! Hör auf! | I don't want to hurt you! 
 $m10.h.low = Du kannst kaum noch stehen. Gib auf. | You can hardly stand. Give up.
 
 $m10.hush.1 = Es fängt an. Gleich ist es still, für immer. | It's starting. In a moment it will be quiet, for good.
+$m10.hush.dead = Ohne die Macht schweigen auch die Kristalle in den Lichtschwertern. | Without the Force, the crystals in the lightsabers fall silent, too.
+$m10.hush.fists = Dann eben mit den Fäusten. | Then we'll use our fists.
 $m10.hush.2 = Endlich. Ich höre nichts mehr. | At last. I can't hear anything any more.
 $m10.hush.3 = Isa? Bist du das? | Isa? Is that you?
 $m10.hush.4 = Du kannst jetzt loslassen, Mama. | You can let go now, Mum.
 $m10.hush.5 = Nein, mein Schatz. Diesmal bleibe ich bei dir. | No, sweetheart. This time I'm staying with you.
+$m10.hush.6 = Das sind die Kinder vom Schiff! Die Steine erinnern sich an sie. | Those are the children from the ship! The stones remember them.
+$m10.hush.7 = Gleich zählen sie ab. So haben wir damals geprüft, ob alle da sind. | They're about to count off. That's how we used to check that everyone was there.
 
 $m10.s.1 = Keine Macht mehr, und keine Lichtschwerter. Nur noch wir beide. | No more Force, and no more lightsabers. Just the two of us.
 $m10.s.2 = Du kannst das nicht mehr aufhalten. | You can't stop this any more.
@@ -115,13 +120,16 @@ $m10.k.8 = Acht. | Eight.
 $m10.k.9 = Neun. | Nine.
 $m10.k.who = Es fehlt noch einer! Jorin fehlt! | One's still missing! Jorin's missing!
 
+$m10.shell.0 = Das war ein guter Schlag, kleines Licht. | That was a good punch, little light.
 $m10.shell.1 = Wehr dich nicht mehr. Gleich ist es vorbei. | Stop struggling. It'll be over in a moment.
 $m10.shell.2 = Nimmt die schon auf? | Is it recording yet?
 $m10.shell.3 = Ja, Pip. Und jetzt alle zusammen! | Yes, Pip. And now, all together!
 $m10.shell.4 = Welche Strophe? | Which verse?
 $m10.shell.5 = Es gibt nur eine, Bo. | There's only one, Bo.
+$m10.shell.force = Der Stein singt wieder. Und ich spüre die Macht! | The stone is singing again. And I can feel the Force!
 $m10.shell.6 = Das ist unser Lied. Aber bei uns hört es hier auf. Die singen ja noch weiter! | That's our song. But this is where ours stops. They're still singing!
 $m10.shell.7 = Mach das aus. | Turn it off.
+$m10.shell.blade = Die Kristalle hören den Stein auch. Mein Lichtschwert geht wieder! | The crystals can hear the stone, too. My lightsaber works again!
 $m10.shell.8 = MACH DAS AUS! | TURN IT OFF!
 
 $m10.t.1 = Lass die Steine in Ruhe! | Leave the stones alone!

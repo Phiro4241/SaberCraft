@@ -6,12 +6,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.fight.Fx;
 import com.phiro.sabercraft.voyage.fight.RingDuelist;
+import com.phiro.sabercraft.voyage.quest.Sit;
 
 /**
  * Phase 34: the ring of stones: what is said there, and a duel of three parts. In the first he
@@ -28,6 +30,10 @@ public final class Ring {
 	static final int KIDS = 27;
 	/** How far they reach from the middle. */
 	static final double WIDE = 14.6;
+
+	/** His ring where it fell when the Force went out. */
+	static final String RING = "m10.ring";
+	static final Vec3 DROPPED = new Vec3(692.3, Y, 362.2);
 
 	private Ring() {
 	}
@@ -120,9 +126,13 @@ public final class Ring {
 						kid(s, i, 0.42F);
 					}
 
+					// (Both are without a blade: the player's hangs on the belt, his ring lies where it fell.)
+					Kit.hands(s, false);
+					Sit.gesture(s, 0);
+					dropped(s, "ringstaff");
 					Actor jorin = jorin(s, "jorin", 363.6);
-					jorin.hold("ringstaff");
-					RingDuelist him = duel(s, new RingDuelist(s, jorin), 2);
+					jorin.hold("");
+					RingDuelist him = duel(s, new Bare(s, jorin), 2);
 					helps(s, him, "help.m10.hush");
 					him.film(3, "m10.shell").turn(3, VoyageSession::next);
 					him.begin(s, "who.jorin");
@@ -188,6 +198,7 @@ public final class Ring {
 		for (int i = 1; i <= 5; i++) {
 			s.showNow("choir.tone." + i, !awake && (lit >> i & 1) != 0);
 			s.showNow("choir.rise." + i, false);
+			s.showNow("choir.half." + i, false);
 		}
 	}
 
@@ -323,6 +334,46 @@ public final class Ring {
 			if (kid != null) {
 				kid.lookAt(s.eye(), 3.0F, false);
 			}
+		}
+	}
+
+	/** The ring on the floor ({@code ringstaff}: dead; {@code ringsaber}: awake again, as bright as its progress). */
+	static Actor dropped(VoyageSession s, String thing) {
+		Actor ring = s.actor(RING);
+		String look = "laid:" + thing;
+
+		if (ring == null) {
+			ring = s.cast(RING, look, new Where(Where.PLANET, DROPPED, 118.0F));
+			ring.name = "";
+			ring.attentive = false;
+			ring.safe = true;
+			ring.radius = 0.0F;
+		}
+
+		ring.look = look;
+		return ring;
+	}
+
+	/** Without a blade: half-way through, a blow leaves a crack in the helmet; the last one breaks it ({@code m10.shell}). */
+	private static final class Bare extends RingDuelist {
+		private static final float CRACKS = (ENDS[0] + ENDS[1]) / 2.0F;
+
+		Bare(VoyageSession s, Actor actor) {
+			super(s, actor);
+		}
+
+		@Override
+		public float struck(VoyageSession s, Actor a, Hit hit) {
+			float damage = super.struck(s, a, hit);
+
+			if (damage > 0.0F && a.look.equals("jorin") && a.health - damage < a.maxHealth * CRACKS) {
+				a.look = "jorin:cracked";
+				s.sound("voyage.helm_split", a.eye(), 1.3F, 1.0F);
+				s.effect("debris", a.eye(), 0.3);
+				s.shake(0.5, 8);
+			}
+
+			return damage;
 		}
 	}
 
