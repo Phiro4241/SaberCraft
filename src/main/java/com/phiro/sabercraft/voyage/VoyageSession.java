@@ -2156,7 +2156,8 @@ public final class VoyageSession {
 			}
 
 			if (actor.brain == null && here && !actor.walking() && free && actor.attentive && this.talk == null) {
-				if (actor.distance(feet) < 5.0) {
+				// (Whoever cowers in the middle of a fight does not turn after everybody who runs past.)
+				if (actor.distance(feet) < 5.0 && !actor.act.equals("cower")) {
 					actor.lookAt(this.eye(), 7.0F, false);
 				} else {
 					actor.lookAhead(5.0F);
