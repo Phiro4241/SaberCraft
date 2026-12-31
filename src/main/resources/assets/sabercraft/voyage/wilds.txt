@@ -79,6 +79,6 @@ $look.wilds.boatcave.outside = In einen Stein neben dem Eingang ist geritzt: „
 
 # --- The courses ---------------------------------------------------------------------------------------------------------
 
-$look.wilds.race.a = Hafenrunde. Auf der Tafel stehen Bestzeiten. Zwei Namen wechseln sich ständig ab. | Harbour Round. The board lists the best times. Two names keep taking turns at the top.
-$look.wilds.race.b = Riffkante. Ein Warnschild: „Vorsicht! Rechts geht es in den Graben.“ | Reef Edge. A warning sign: "Careful! The Trench is on your right."
-$look.wilds.race.c = Nachtfahrt. Auf der Tafel steht: „Gefahren wird ohne Licht.“ | Night Run. The board says: "Race with your lights off."
+$look.wilds.race.a = Hafenrunde. Auf der Tafel stehen Bestzeiten. Zwei Namen wechseln sich ständig ab. Darunter steht: „Mitfahren? Frag Juna.“ | Harbour Round. The board lists the best times. Two names keep taking turns at the top. Below them it says: "Want to race? Ask Juna."
+$look.wilds.race.b = Riffkante. Ein Warnschild: „Vorsicht! Rechts geht es in den Graben.“ Darunter steht: „Mitfahren? Frag Juna.“ | Reef Edge. A warning sign: "Careful! The Trench is on your right." Below it: "Want to race? Ask Juna."
+$look.wilds.race.c = Nachtfahrt. Auf der Tafel steht: „Gefahren wird ohne Licht. Mitfahren? Frag Juna.“ | Night Run. The board says: "Race with your lights off. Want to race? Ask Juna."
