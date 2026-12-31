@@ -52,7 +52,9 @@ public class FirstMenuGameTest implements FabricClientGameTest {
 			context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 		}
 
-		long open = this.watch(context, begins, "go.2", 600);
+		// (Without a world there is no chapter to go on with: the sheet itself has to answer.)
+		String sought = context.computeOnClient(FirstMenuGameTest::worlds) ? "go.2" : "page.worlds";
+		long open = this.watch(context, begins, sought, 600);
 		say("the chapters answer " + open + " ms after the click");
 		context.waitTicks(10);
 		context.takeScreenshot("first_menu");
@@ -79,6 +81,9 @@ public class FirstMenuGameTest implements FabricClientGameTest {
 			context.waitForScreen(TitleScreen.class);
 			context.waitFor(client -> client.getSingleplayerServer() == null || client.getSingleplayerServer().isStopped(), 1200);
 			context.waitTicks(20);
+		} else {
+			context.setScreen(TitleScreen::new);
+			context.waitForScreen(TitleScreen.class);
 		}
 	}
 
@@ -104,6 +109,14 @@ public class FirstMenuGameTest implements FabricClientGameTest {
 		if (took > 120 || !is.equals(was)) {
 			say((System.nanoTime() - begins) / 1000000L + " ms: " + is + (took > 120 ? " (a tick of " + took + " ms)" : ""));
 			was = is;
+		}
+	}
+
+	private static boolean worlds(Minecraft client) {
+		try (Stream<Path> all = Files.list(client.gameDirectory.toPath().resolve("saves"))) {
+			return all.anyMatch(Files::isDirectory);
+		} catch (IOException e) {
+			return false;
 		}
 	}
 

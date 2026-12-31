@@ -15,12 +15,15 @@ until at:m9.gate 20
 wait 50; draw; win 60 tmp.m9.quiet
 at 680 140 108.5 90 0; wait 40; win 60 tmp.m9.gate
 until at:m9.ward 60
+# (Whoever is beaten here stays so when the next part begins again after a defeat.)
+wait 40; at 649 140 73 130 5; wait 20; draw; win 120 tmp.cleared.house; draw off; wait 160
 wait 40; tp dusk.ward 1 0 6; look 0 5; wait 40; shot mFa_3
 tp dusk.ward.nurse 1.4 0 1; look @nurse; talk nurse; wait 40; shot mFa_4; through 1 1 1 1 1
 tp dusk.corin 0 0 1; look @corin; wait 40; talk corin; wait 40; next; answer 1; answer 1; wait 20; through 1 1 1
 until at:m9.archive 10
 die; wait 60; shot mFa_5
 expect at:m9.archive
+expect !there:house.door; expect !there:house.officer; expect there:north.door
 tp dusk.hall.3 0 0 -8; wait 20; tp dusk.archive 14 0 -3; look 90 5
 draw; win 90 tmp.cleared.north; route dusk.post.8 30; until tmp.m9.archive 20
 tp dusk.archive 1 0 -1; wait 30; use m9.file; through; by m9.table 1.6; wait 6; use m9.table; through

@@ -77,6 +77,11 @@ public class VoyageGameTest implements FabricClientGameTest {
 			throw new AssertionError(String.join("\n", lanes.stream().filter(line -> line.startsWith("FAULT")).toList()));
 		}
 
+		// (And nothing stands in a passage.)
+		if ((only.isEmpty() || only.contains("checks")) && com.phiro.sabercraft.voyage.PastCheck.all(lanes::add) > 0) {
+			throw new AssertionError(String.join("\n", lanes));
+		}
+
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		TestSingleplayerContext[] world = {context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()};
 

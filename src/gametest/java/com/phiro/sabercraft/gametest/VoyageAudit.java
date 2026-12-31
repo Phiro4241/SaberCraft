@@ -145,11 +145,16 @@ final class VoyageAudit {
 				continue;
 			}
 
-			double[] legs = LEGS.computeIfAbsent(a.key, k -> new double[] {0.0, a.x, a.y, a.z, s.time()});
+			double[] legs = LEGS.computeIfAbsent(a.key, k -> new double[] {0.0, a.x, a.y, a.z, s.time(), 0.0});
 			legs[0] += a.moved;
+			// (Tick by tick: whoever steps to and fro in a fight comes back to where they were, but not on the spot.)
+			legs[5] += Math.sqrt(Mth.square(a.x - legs[1]) + Mth.square(a.y - legs[2]) + Mth.square(a.z - legs[3]));
+			legs[1] = a.x;
+			legs[2] = a.y;
+			legs[3] = a.z;
 
 			if (s.time() - legs[4] >= 16) {
-				double way = Math.sqrt(Mth.square(a.x - legs[1]) + Mth.square(a.y - legs[2]) + Mth.square(a.z - legs[3]));
+				double way = legs[5];
 
 				if (legs[0] > 0.5 && way < legs[0] * 0.3) {
 					String what = a.key + " (" + a.look + ") walks on the spot";
@@ -160,7 +165,7 @@ final class VoyageAudit {
 									.map(x -> String.format(Locale.ROOT, "%s %.2f off at %.2f %.2f %.2f%s", x.key, x.distance(a.pos()), x.x, x.y, x.z, x.down() ? " down" : "")).toList());
 				}
 
-				LEGS.put(a.key, new double[] {0.0, a.x, a.y, a.z, s.time()});
+				LEGS.put(a.key, new double[] {0.0, a.x, a.y, a.z, s.time(), 0.0});
 			}
 		}
 	}

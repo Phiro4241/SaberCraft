@@ -36,20 +36,27 @@ final class Sentries {
 		final Map<String, String> work = new HashMap<>();
 	}
 
-	/** One of them at what they do there: from one stage to the next they go on from where they are, and whoever was beaten stays so until it begins anew. */
+	/**
+	 * One of them at what they do there: from one stage to the next they go on from where they are. Whoever was beaten in an earlier stage stays so, also when this
+	 * one begins again after a defeat; whoever was beaten in this one is there again then.
+	 */
 	private static void post(VoyageSession s, String key, String kind, String group, Where at, Consumer<Actor> duty) {
+		String down = "m9.down." + key;
+		String gone = "m9.gone." + key;
 		Actor before = s.restored() ? null : s.actor(key);
 
-		if (before == null && !s.restored() && s.has("m9.down." + key)) {
+		if (!s.restored() && s.has(down)) {
+			s.set(gone);
+		}
+
+		if (s.has(gone)) {
 			return;
 		}
 
-		if (before == null || !before.down()) {
-			s.unset("m9.down." + key);
-			Actor man = Fights.group(Fights.foe(s, key, kind, before == null || before.hidden ? at : before.where()), group);
-			Fights.then(man, x -> x.set("m9.down." + key));
-			duty.accept(Fights.post(man, at));
-		}
+		s.unset(down);
+		Actor man = Fights.group(Fights.foe(s, key, kind, before == null || before.hidden ? at : before.where()), group);
+		Fights.then(man, x -> x.set(down));
+		duty.accept(Fights.post(man, at));
 	}
 
 	/** Before the ward and in the ring round the reactor. */

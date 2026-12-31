@@ -76,6 +76,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --plan x0,z0,x1,z1,feet                a floor plan in letters, the things and named places on it (see PlanetPlan)
  * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
  * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
+ * --open                                 the ways that have to stay open (see PastCheck)
+ * --past list.txt ways.txt               whether one still gets past what was moved out of a wall (see TreadCheck; run with and without -Dsabercraft.unfreed=true)
  * --free out.txt left.txt                moves what sticks in a wall out of it (planet/out.txt)
  * --inside out.txt [x0 z0 x1 z1]         props that stick in a wall, a roof or a ceiling
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
@@ -294,6 +296,8 @@ public final class PlanetPreview {
 					i += 3;
 				}
 				case "--ways" -> code = TreadCheck.ways(args[++i]);
+				case "--open" -> code = com.phiro.sabercraft.voyage.PastCheck.all(System.out::println);
+				case "--past" -> code = TreadCheck.past(args[++i], args[++i]);
 				case "--hollow" -> code = TreadCheck.hollow(args[++i]);
 				case "--drive" -> code |= drive(args[++i], i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "");
 				case "--treads" -> {

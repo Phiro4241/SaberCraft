@@ -70,6 +70,13 @@ public final class Wards {
 
 					Dusk.follow(s, false);
 					people(s);
+
+					if (!s.restored()) {
+						// (Nobody here has been beaten yet.)
+						s.forget("m9.down.");
+						s.forget("m9.gone.");
+					}
+
 					Sentries.house(s);
 					s.after(50, () -> Dusk.voice(s, "ward"));
 					s.after(170, () -> Dusk.say(s, "ring"));

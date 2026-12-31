@@ -119,6 +119,54 @@ final class TreadCheck {
 		return 0;
 	}
 
+	/**
+	 * Whether one still gets past whatever was moved out of a wall ({@code planet/out.txt}, the first file): from all sides of each of them to all the others, a line for each way
+	 * and how long it is. Run once with {@code -Dsabercraft.unfreed=true} and once without, and compared: a way that is gone or much longer now is blocked.
+	 */
+	static int past(String list, String out) throws java.io.IOException {
+		OsmaraMap.get().buildAll();
+		List<String> all = java.nio.file.Files.readAllLines(java.nio.file.Path.of(list));
+		com.phiro.sabercraft.voyage.Ways ways = com.phiro.sabercraft.voyage.Ways.over(Set.of());
+		List<String> lines = new java.util.ArrayList<>();
+
+		for (String line : all) {
+			String[] words = line.split(" ");
+			double x = Double.parseDouble(words[1]);
+			double y = Double.parseDouble(words[2]);
+			double z = Double.parseDouble(words[3]);
+			List<net.minecraft.world.phys.Vec3> round = new java.util.ArrayList<>();
+
+			for (int i = 0; i < 16; i++) {
+				double far = i % 2 == 0 ? 3.0 : 5.0;
+				double px = Math.floor(x + Math.sin(i * Math.PI / 8.0) * far) + 0.5;
+				double pz = Math.floor(z + Math.cos(i * Math.PI / 8.0) * far) + 0.5;
+				double floor = ways.floor(px, y, pz, 1.6);
+				round.add(Double.isNaN(floor) ? null : new net.minecraft.world.phys.Vec3(px, floor, pz));
+			}
+
+			for (int i = 0; i < round.size(); i++) {
+				for (int k = i + 1; k < round.size(); k++) {
+					if (round.get(i) != null && round.get(k) != null) {
+						List<net.minecraft.world.phys.Vec3> way = ways.find(round.get(i), round.get(k), 4000);
+						double length = 0.0;
+						net.minecraft.world.phys.Vec3 before = round.get(i);
+
+						for (net.minecraft.world.phys.Vec3 at : way == null ? List.<net.minecraft.world.phys.Vec3>of() : way) {
+							length += at.distanceTo(before);
+							before = at;
+						}
+
+						lines.add(String.format(Locale.ROOT, "%s %s %s %s | %.1f,%.2f,%.1f %.1f,%.2f,%.1f | %.0f", words[0], words[1], words[2], words[3], round.get(i).x, round.get(i).y, round.get(i).z,
+								round.get(k).x, round.get(k).y, round.get(k).z, way == null ? -1.0 : length));
+					}
+				}
+			}
+		}
+
+		java.nio.file.Files.write(java.nio.file.Path.of(out), lines);
+		return 0;
+	}
+
 	/** Many ways at once, a line each ({@code name x,y,z x,y,z overlay,overlay}): how long they are, or that there is none. */
 	static int ways(String file) throws java.io.IOException {
 		OsmaraMap.get().buildAll();
