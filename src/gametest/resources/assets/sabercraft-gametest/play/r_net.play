@@ -10,4 +10,4 @@ wait 4; key j 3; wait 14; shot net_3a; until tmp.m8.rises=0 5; wait 10; shot net
 cam 303.6 88.2 279.2 -90 4; wait 3; key j 3; wait 14; shot net_c4a; until m8.n.left 5; until m8.n.right 5; wait 20; shot net_c4; cam off
 wait 10; shot net_4; audit
 until at:m8.afternoon 25; expect c2.nets; expect m8.light=3
-at 306.0 86 279.2 -90 -20; wait 30; shot net_5; walk 314 86 277.2; look 306 -25; wait 5; shot net_6; audit
+at 306.0 86 279.2 -90 -20; wait 30; shot net_5; walk 314 84.5 277.2; look 306 -25; wait 5; shot net_6; audit

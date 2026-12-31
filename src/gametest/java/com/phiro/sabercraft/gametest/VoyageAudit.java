@@ -229,7 +229,7 @@ final class VoyageAudit {
 		Map<String, Vec3> now = new HashMap<>();
 
 		for (Actor a : s.actors()) {
-			if (!a.hidden && !a.down() && a.walking() && !a.key.startsWith("sky.") && s.on(a.place) && person(a) && a.distance(s.pos()) < NEAR) {
+			if (!a.hidden && !a.down() && a.walking() && !a.key.startsWith("sky.") && !a.look.startsWith("prop:") && s.on(a.place) && person(a) && a.distance(s.pos()) < NEAR) {
 				Vec3 before = WENT.get(a.key);
 				now.put(a.key, a.pos());
 

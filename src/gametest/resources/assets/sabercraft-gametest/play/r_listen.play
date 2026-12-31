@@ -8,7 +8,7 @@ enter m9.chairs c2.mate.kestrel,c2.hale.left,c2.hale.found,c2.taken.elin,m9.isa,
 at 670.6 158 74 100 5; until tmp.m9.tea 10; heard; wait 10; next; listen on 1 2 2 1 1 1 1 1 1; until at:m9.light 10
 heard 40; listen on 2 2 1 2 1
 enter m10.ring c2.taken.elin,m9.isa,m9.corin.tap,m10.glove,c2.lamp.lit,skills
-reel awake 40; wait 30; talk jorin; listen on 1 1 1 1 1 1 1
+watch 90; at 690.5 16 357 0 0; speaks 30; wait 10; listen on 1 1 1 1 1 1 1
 lang en
 enter m8.comes c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,m8.elin.aboard,c2.lamp.lit,done:s3
 wait 10; skip; talking 20; wait 20; shot listen_quay; listen on 2 1 1 1
