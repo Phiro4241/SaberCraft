@@ -96,6 +96,8 @@ import com.phiro.sabercraft.voyage.Where;
  * ride speeder|boat|off|race|chase|along|hold|follow ...   see there
  * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
+ * marks travel.                        whoever is set down at a place whose name begins so stands free
+ * veil on|off                          wide veils of light and mist under a shader pack (off, as a rule; the land is painted anew)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
@@ -605,6 +607,14 @@ public final class VoyagePlay {
 					throw new AssertionError("does not hold: " + cond);
 				}
 			}
+			case "marks" -> {
+				// (Where one is set down: nobody may arrive half in a shell or a rock.)
+				List<String> shut = this.compute(session -> com.phiro.sabercraft.voyage.Stands.shut(session, first));
+
+				if (!shut.isEmpty()) {
+					throw new AssertionError(shut.size() + " places one would be stuck in: " + String.join("; ", shut));
+				}
+			}
 			case "talk" -> {
 				String whom = this.compute(s -> who(s, first) == null ? first : who(s, first).key);
 				this.context.runOnClient(client -> VoyageClient.send("talk", whom));
@@ -837,6 +847,13 @@ public final class VoyagePlay {
 				}
 
 				SaberCraft.LOGGER.info("PLAY lamps {}: {} painted", first, this.context.<Integer, RuntimeException>computeOnClient(client -> com.phiro.sabercraft.client.planet.Shine.drawnForTest()));
+			}
+			case "veil" -> {
+				this.context.runOnClient(client -> {
+					com.phiro.sabercraft.client.planet.OsmaraModels.bare = first.equals("off");
+					client.levelExtractor.allChanged();
+				});
+				this.pause(60);
 			}
 			case "quit" -> this.server(s -> {
 				// (A script that only plays something on the side: no main mission is to begin when it comes back.)

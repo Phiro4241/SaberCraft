@@ -288,7 +288,7 @@ public final class Lantern {
 					}
 
 					Where at = Where.of("light.mirror." + n);
-					s.spot("m2.mirror", at.step(0.0, 1.3, 1.0).at()).text("m2.mirror").radius(1.1F).hold(8).then(x -> {
+					s.spot("m2.mirror", at.step(0.0, 1.3, 1.28).at()).text("m2.mirror").radius(1.1F).hold(8).then(x -> {
 						Games.open(x, "lens", "m2.lens." + n, n, done -> {
 							done.unspot("m2.mirror");
 							done.sound("voyage.game_ok");

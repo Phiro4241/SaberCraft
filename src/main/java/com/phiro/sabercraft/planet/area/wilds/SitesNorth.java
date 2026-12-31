@@ -95,7 +95,7 @@ final class SitesNorth {
 			g.put("w_lying", 540.0 - i * 2.8, 58.4 - i * 1.5, 118, 4 + 8 * i);
 		}
 
-		Make.look(g, "crash", 546.2, 62.2, -60);
+		Make.look(g, "crash", 545.5, 62.5, -60);
 		Make.lookAt(g, "crash.helmet", 543.0, g.feet(543, 61), 62.2, 140);
 		Make.find(g, 23, 545.4, 66.8, 230);
 		g.take(x, z, 5.0, 2);

@@ -61,7 +61,7 @@ public final class Stands {
 					boolean stand = !close(a, b) && s.film == null && a.brain == null && b.brain == null && a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND && rests(a) && rests(b);
 
 					if (clash.deep() > (close(a, b) ? 0.22F : DEEP) || stand && far < Math.min(0.7, Room.apart(a, b)) - 0.02 && Math.abs(a.y - b.y) < 1.2) {
-						now.put("two " + a.key + " " + b.key, String.format(Locale.ROOT, "TWO IN ONE PLACE (%s %.2f, %.2f apart): ", clash.what(), clash.deep(), Math.hypot(a.x - b.x, a.z - b.z)) + tell(a) + " | " + tell(b));
+						now.put((passes(a) || passes(b) ? "two passing " : "two ") + a.key + " " + b.key, String.format(Locale.ROOT, "TWO IN ONE PLACE (%s %.2f, %.2f apart): ", clash.what(), clash.deep(), Math.hypot(a.x - b.x, a.z - b.z)) + tell(a) + " | " + tell(b));
 					}
 				}
 			}
@@ -125,6 +125,28 @@ public final class Stands {
 	public static boolean stuck(VoyageSession s) {
 		AABB body = s.player().getBoundingBox().deflate(0.05);
 		return s.player().isAlive() && !s.player().isPassenger() && !s.has("tmp.sits") && !Sit.sits(s) && !s.level().noCollision(s.player(), body.setMinY(body.minY + 0.25));
+	}
+
+	/** The named places of the planet whose name begins so where a player set down would stand in something firm, as the world is now. */
+	public static List<String> shut(VoyageSession s, String prefix) {
+		List<String> shut = new ArrayList<>();
+
+		for (com.phiro.sabercraft.planet.OsmaraMap.Mark mark : com.phiro.sabercraft.planet.OsmaraMap.get().marks(prefix)) {
+			Where at = Where.of(mark.name());
+			Vec3 feet = s.world(at.at());
+			AABB body = new AABB(feet.x - 0.25, feet.y + 0.3, feet.z - 0.25, feet.x + 0.25, feet.y + 1.75, feet.z + 0.25);
+
+			if (!s.level().noCollision(s.player(), body)) {
+				shut.add(String.format(Locale.ROOT, "%s (%.2f %.2f %.2f)", mark.name(), mark.x(), mark.y(), mark.z()));
+			}
+		}
+
+		return shut;
+	}
+
+	/** Whether somebody of the town is just on their way. */
+	private static boolean passes(Actor a) {
+		return a.quest.isEmpty() && a.walking();
 	}
 
 	private static boolean rests(Actor a) {

@@ -338,7 +338,7 @@ final class WreckRooms {
 		mark(c, "wreck.scorch", STERN, 74.6, 11.4, -4.0, -90);
 		c.mark("wreck.ridge", 344.5, c.ground(344.5, 601.5, 68), 601.5, -118);
 		c.mark("wreck.ridge.back", 332.5, c.ground(332.5, 594.5, 68), 594.5, 30);
-		c.mark("travel.wreck", 384.5, c.ground(384.5, 541.5), 541.5, -20);
+		c.mark("travel.wreck", 386.5, c.ground(386.5, 541.7), 541.7, -20);
 		c.zone("area.wreck", 352, 48, 544, 458, 74, 594, false);
 		c.zone("in.wreck", 362, 53, 559.4, 386.6, 66, 571.0, true);
 		c.zone("in.wreck", 426, 53, 568.8, 447.5, 66, 580.4, true);

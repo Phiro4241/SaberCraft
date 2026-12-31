@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
+import com.phiro.sabercraft.client.render.ShaderCompat;
 import com.phiro.sabercraft.planet.Noise;
 import com.phiro.sabercraft.planet.Osmara;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
@@ -386,6 +387,33 @@ public final class OsmaraModels {
 		}
 	}
 
+	/**
+	 * With a shader pack wide veils of light and mist are left out. How thin they are stands in the colour of their corners, and packs do not read that of the
+	 * land: a ray of light would be a white wall. (They bring a haze and a glow of their own.) Tests switch it.
+	 */
+	public static boolean bare = true;
+
+	/** Whether a face is such a veil: shining, clear, and wider than the halo of a small lamp. */
+	public static boolean veil(MeshBuilder.Layer layer, float[] p, int[] colours, int lightMode) {
+		float size = shining(layer, p, lightMode);
+		return size > 40.0F || size > 4.5F && ((colours[0] | colours[1] | colours[2] | colours[3]) >>> 24 & 0x80) == 0;
+	}
+
+	/** How large a shining, clear face is, in blocks squared (0 = it is none). */
+	public static float shining(MeshBuilder.Layer layer, float[] p, int lightMode) {
+		if (layer == MeshBuilder.Layer.SOLID || layer == MeshBuilder.Layer.LIGHT || lightMode != 1 && layer != MeshBuilder.Layer.GLOW && layer != MeshBuilder.Layer.HOLO) {
+			return 0.0F;
+		}
+
+		float ax = p[5] - p[0];
+		float ay = p[6] - p[1];
+		float az = p[7] - p[2];
+		float bx = p[15] - p[0];
+		float by = p[16] - p[1];
+		float bz = p[17] - p[2];
+		return (float) Math.sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz));
+	}
+
 	/** Takes a prop's quads, turns them to their place and gives each the light of where it is. */
 	private static final class PropSink implements MeshBuilder.Sink {
 		private final QuadEmitter emitter;
@@ -428,7 +456,7 @@ public final class OsmaraModels {
 
 		@Override
 		public void quad(MeshBuilder.Layer layer, float[] p, float nx, float ny, float nz, int[] colours, int lightMode, int fixedLight, int anim, int[] samples) {
-			if (layer == MeshBuilder.Layer.LIGHT) {
+			if (layer == MeshBuilder.Layer.LIGHT || bare && veil(layer, p, colours, lightMode) && ShaderCompat.shaderPackInUse()) {
 				return;
 			}
 

@@ -405,6 +405,35 @@ public final class PlanetPreview {
 
 					Files.write(Path.of(args[++i]), gone.stream().sorted().toList());
 				}
+				case "--veils" -> {
+					// (Every kind of thing with wide veils of light or mist: a shader pack gets those thinner, see OsmaraModels#veil.)
+					OsmaraMap map = OsmaraMap.get();
+					map.buildAll();
+					java.util.Map<String, float[]> veils = new java.util.TreeMap<>();
+
+					for (OsmaraMap.Prop prop : map.allProps().stream().flatMap(List::stream).toList()) {
+						String kind = prop.type().id;
+						float[] most = veils.computeIfAbsent(kind, k -> new float[4]);
+						most[0]++;
+
+						if (most[0] > 60) {
+							continue;
+						}
+
+						PropModels.draw(new MeshBuilder((layer, q, nx, ny, nz, colours, lightMode, fixedLight, anim, samples) -> {
+							float size = com.phiro.sabercraft.client.planet.OsmaraModels.shining(layer, q, lightMode);
+							int alpha = java.util.Arrays.stream(colours).map(c -> c >>> 24).max().orElse(0);
+							int at = com.phiro.sabercraft.client.planet.OsmaraModels.veil(layer, q, colours, lightMode) ? 1 : 2;
+
+							if (size > most[at] && (at == 1 || alpha < 128)) {
+								most[at] = size;
+							}
+						}).sheets(), prop);
+					}
+
+					Files.write(Path.of(args[++i]), veils.entrySet().stream().filter(e -> e.getValue()[1] > 0.0F || e.getValue()[2] > 1.0F)
+							.map(e -> String.format(java.util.Locale.ROOT, "%s: %.0f of them, left out up to %.1f square, thin ones that stay up to %.1f", e.getKey(), e.getValue()[0], e.getValue()[1], e.getValue()[2])).toList());
+				}
 				case "--hullwalk" -> {
 					// (A craft's name or "all", then from how many cells on a place is told.)
 					String craft = args[++i];

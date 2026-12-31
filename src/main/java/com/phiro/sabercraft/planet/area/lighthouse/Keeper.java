@@ -462,9 +462,10 @@ final class Keeper {
 		c.mark("light.shop", 474.5, SHOP, 228.5, -45);
 		c.mark("light.watch", 475.0, WATCH, 226.5, 135);
 		c.mark("light.lens", 469.8, LAMP, 226.5, -90);
-		c.mark("light.mirror.1", MX - 2.35, LAMP, MZ + 2.35, 45);
-		c.mark("light.mirror.2", MX - 2.35, LAMP, MZ - 2.35, 135);
-		c.mark("light.mirror.3", MX + 2.35, LAMP, MZ - 2.35, -135);
+		// (A step from each, clear of what one bumps into.)
+		c.mark("light.mirror.1", MX - 2.15, LAMP, MZ + 2.15, 45);
+		c.mark("light.mirror.2", MX - 2.15, LAMP, MZ - 2.15, 135);
+		c.mark("light.mirror.3", MX + 2.15, LAMP, MZ - 2.15, -135);
 		c.mark("light.gallery", 465.5, LAMP, 229.5, 78);
 		c.mark("light.gallery.north", 472.5, LAMP, 219.6, 180);
 		c.mark("light.behind", MX + 8.4, BEHIND, MZ + 0.1, -90);

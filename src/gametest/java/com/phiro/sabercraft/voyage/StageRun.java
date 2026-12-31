@@ -863,8 +863,8 @@ public final class StageRun {
 		}
 
 		for (Map.Entry<String, String> entry : now.entrySet()) {
-			// (Two of the town who pass each other behind it all: once more a moment later.)
-			if (once && entry.getKey().startsWith("two ") && !entry.getValue().contains(", of ")) {
+			// (Two of the town who pass each other behind it all, or one of them who has to squeeze past somebody: once more a moment later.)
+			if (once && (entry.getKey().startsWith("two passing ") || entry.getKey().startsWith("two ") && !entry.getValue().contains(", of "))) {
 				this.passing.putIfAbsent(entry.getKey(), s.time() + 7);
 				continue;
 			}

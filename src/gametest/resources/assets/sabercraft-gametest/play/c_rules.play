@@ -3,6 +3,7 @@ quick window; lang de; sounds log on
 # the cage comes down for the fight and goes up again when it is over: one gets out on foot
 easy
 enter m9.cage c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+marks travel.
 until boss 40; expect tmp.w.dusk.warden.cage
 win 240 at:m9.rise; wait 70; expect !tmp.w.dusk.warden.cage; expect !tmp.w.dusk.warden.lift
 route dusk.deck.2 60; sounds fair

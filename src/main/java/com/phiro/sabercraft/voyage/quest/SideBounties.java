@@ -299,7 +299,7 @@ public final class SideBounties {
 				.part("night", s -> false);
 
 		quest.stage("bucket")
-				.at(s -> Where.of("town.well.seat").plus(0.0, 0.0, 0.0))
+				.at(s -> Where.of("town.well.seat").step(0.0, 0.0, 0.9))
 				.goal(s -> null)
 				.held()
 				.empty()

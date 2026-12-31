@@ -108,7 +108,7 @@ public final class Mission3 {
 
 		// (Only if nobody opened her door, back then.)
 		quest.stage("tamsin")
-				.at(s -> Ridge.ground(420.0, 578.0, 57.0))
+				.at(s -> Ridge.ground(420.0, 579.5, 57.0))
 				.held()
 				.hour(11.0, true).weather(0.0F)
 				.music("none")
