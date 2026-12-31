@@ -260,26 +260,35 @@ public final class Ring {
 
 		if (!s.has("tmp.m10.first") && s.pos().z > 338.6) {
 			s.set("tmp.m10.first");
-			// (On the side one looks to.)
-			boolean left = s.player().getLookAngle().x > 0.0;
-			int near = left ? 13 : 16;
-			int next = left ? 12 : 17;
-			kid(s, near, 0.7F).lookAt(s.eye(), 90.0F, true);
-			s.sound("voyage.force_echo", Where.of("choir.echo." + near).at(), 0.8F, 0.9F);
+			// Ahead of the player, one to each side of the way to the middle: so both stand in the picture wherever one has come in.
+			Vec3 here = s.pos();
+			Vec3 way = new Vec3(Ring.X - here.x, 0.0, Ring.Z - here.z).normalize();
+			Vec3 side = new Vec3(-way.z, 0.0, way.x);
+			// (The nearer one to the left: the hand is on the right.)
+			Vec3 near = here.add(way.scale(5.8)).add(side.scale(-2.1));
+			Vec3 next = here.add(way.scale(7.8)).add(side.scale(2.7));
+			first(s, 1, near, 1.8F).lookAt(s.eye(), 90.0F, true);
+			s.effect("glow", near.add(0.0, 0.8, 0.0), 1.4);
+			s.sound("voyage.force_echo", near, 0.8F, 0.9F);
 			s.after(16, () -> {
-				kid(s, next, 0.5F).lookAt(s.eye(), 90.0F, true);
-				s.sound("voyage.force_echo", Where.of("choir.echo." + next).at(), 0.6F, 1.0F);
+				first(s, 2, next, 1.7F).lookAt(s.eye(), 90.0F, true);
+				s.effect("glow", next.add(0.0, 0.8, 0.0), 1.4);
+				s.sound("voyage.force_echo", next, 0.6F, 1.0F);
 			});
-			s.after(22, () -> s.bark("me", "m10.first"));
+			s.after(26, () -> s.bark("me", "m10.first"));
 			s.after(130, () -> {
-				kid(s, near, 0.3F);
-				kid(s, next, 0.25F);
+				first(s, 1, near, 1.0F);
+				first(s, 2, next, 1.0F);
 			});
 			s.after(146, () -> {
-				s.away("kid." + near);
-				s.away("kid." + next);
+				s.away("kid.first.1");
+				s.away("kid.first.2");
 			});
 		}
+	}
+
+	private static Actor first(VoyageSession s, int which, Vec3 at, float strong) {
+		return echo(s, "kid.first." + which, "echo:child:" + (which * 9 + 31), new Where(Where.PLANET, new Vec3(at.x, Ring.Y, at.z), 0.0F), strong);
 	}
 
 	/** One of those who were on the ship, as the stones remember them; the broken stone remembers nobody. */

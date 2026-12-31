@@ -12,28 +12,32 @@ enter m9.plan ch1.opt.prisoner,c2.hale.saved,c2.taken.elin,c2.fleet.wait,m9.plan
 wait 60; talk kestrel; wait 20; answer 1; wait 10; next; wait 70
 point 2; twice left 2; wait 20; expect !c2.mate.kestrel; line kestrel.6; answer 2; through; expect !c2.mate.kestrel; expect at:m9.plan
 talk kestrel; wait 20; answer 1; wait 10; next; wait 70; answer 2; wait 60; answer 1; wait 20; expect c2.mate.kestrel; through
-# guards who know nothing until the officer has seen somebody and called; the house stays awake after a new beginning, and is asleep in another game
+# guards who know nothing until the officer has seen somebody and called; begun anew from the last saved point they know nothing again
 enter m9.ward c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
 wait 40; expect !m9.woken; tough; hp 200
 route 649 140 73 20; look @house.officer; until tmp.called.house 40; wait 10; expect m9.woken
 # (the pause in the middle of it: nothing begins, and nothing is there twice afterwards)
-key escape; wait 30; sounds held; key escape; wait 20; sounds fair
-tough off; quit; wait 20; again; wait 40; expect m9.woken; expect at:m9.ward; sounds fair
-enter m9.ward c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
-wait 60; expect !m9.woken
+key escape; wait 6; sounds anew; wait 30; sounds held; key escape; wait 20; sounds fair
+tough off; quit; wait 20; again; wait 40; expect at:m9.ward; expect !m9.woken; expect !tmp.w.dusk.alarm; sounds fair
+# (a house that has been woken stays so from one task to the next: there is one more before the archive)
+enter m9.archive c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,m9.woken
+wait 40; expect there:north.staff
+enter m9.archive c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+wait 40; expect there:north.door; expect !there:north.staff
 # the power of the station off and on again at the wrong moment, saved without it: the goal always says what is to be done
 enter - falcon.landed,has.speeder,seen.ride.speeder,s5.oil,s5.air,s5.saw.note
 done m1 m2 m3
 wait 20; hour 19; at 181 ~ 634 90 10; wait 20; stage s5.hatch; wait 20; expect at:s5.hatch
 at 163.7 38 636 -5 5; wait 10; use s5.switch.nine; use s5.switch.light; wait 5; at 162.2 38 635.4 90 5; use s5.wheel; wait 30; expect s5.runs
-at 163.7 38 636 -5 5; use s5.switch.nine; reach s5.nine 12; wait 10; expect !w.gauge.power; goal nine.board 164.2 39 638.6; sounds fair
+at 163.7 38 636 -5 5; use s5.switch.nine; wait 40; expect at:s5.hatch; goal s5.hatch; use s5.switch.nine; reach s5.nine 12
+wait 10; use s5.switch.nine; wait 20; expect !w.gauge.power; goal nine.board 164.2 39 638.6; sounds fair
 quit; wait 30; again; wait 40; expect at:s5.nine; goal nine.board
 at 163.7 38 636 -5 5; wait 5; use s5.switch.nine; wait 40; goal s5.nine 172.5 39 627.5; sounds fair
 # a recorded line in the pause: it stands still, goes on once, and is silent as soon as one has left
 enter m2.echo has.lamp,falcon.landed,pip.saved,met.pip,met.marl,met.sefa,met.denn,met.oswin,m1.pip.owed,m1.pasks
-wait 40; use echo.m2.gallery; voice m2.echo.1 20; key escape; wait 40; sounds held; key escape; wait 5; sounds fair; voice m2.echo.2 20; quit; voice - 1; wait 10
+wait 40; use echo.m2.gallery; voice m2.echo.1 20; key escape; wait 6; sounds anew; wait 40; sounds held; key escape; wait 5; sounds fair; voice m2.echo.2 20; quit; voice - 1; wait 10
 # the last fight: the pause, and a defeat
 enter m10.hunter c2.taken.elin,m10.awake,skills
-wait 60; tough; bot 3 never; key escape; wait 40; sounds held; key escape; wait 20; sounds fair
+wait 60; tough; bot 3 never; key escape; wait 6; sounds anew; wait 40; sounds held; key escape; wait 20; sounds fair
 tough off; die; wait 90; expect at:m10.hunter; sounds fair
 sounds log off; quick off

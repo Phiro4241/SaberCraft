@@ -132,10 +132,34 @@ Played by hand up to the beginning of the eighth mission, the chapter came back 
 
 New in the scripts: `stages all all` goes through every stage in every course of the story and looks where everybody is (more than two thousand times), `hulls` compares what is seen with what one bumps into, `around` takes a panorama, `leap` jumps from boat to boat; `cards read|hasty` plays with somebody who reads and somebody who does not. `reload` leaves the world and opens it again from the disk; the script `u_reload` does so while a mission's card is open and in the middle of a film, a fight, a flight, a ride and a talk. `stands` compares every block an overlay changes with what stands there, on the server and in the game that is played, and `flip` changes a place there and back in every tick. `things` photographs everything that can be used in a stage and tells what stands beside the point the hint sits on. `stages` also writes `stages/far.txt`: people to talk to and things to use that nobody can walk up to or see from there. Without the game, `PlanetPreview --piled` looks for furniture that stands on furniture, turns its back to whoever uses it, or landed on a roof instead of in the yard below.
 
-## 6. Not tested, and known limits
+## 6. Third rework
+
+Played by hand to the end of the main story, the chapter came back with 33 points. Without the story, in short:
+
+| What | How |
+| --- | --- |
+| A mission that did not go on | The flight route and the ship that belongs to it are kept on one leash: whoever strays is called back, the goal never lies where the ship cannot get to (`StrayCheck`, `LaneCheck`, `AimCheck`). |
+| A fight that did not end | The arena, its cage and its way out hang on one state; a defeat, a pause and a loaded game find the same one again. |
+| Menu and double clicks | The chapter menu no longer waits for the planet to be built; two clicks in a row answer one question only (`StoryClicks`). |
+| Hits and what one feels of them | Blows are swept against moving targets, enemies flash, stagger and cry out; after a hit there is a breath before the next one can land. |
+| Things in walls | 480 props moved out of walls; the check `--inside` looks for more. |
+| Lamps | Lamps, flames and blades light what is near them without a shader pack (`client/planet/Glow`, `client/voyage/Shine`). |
+| Flicker | Faces on one plane, glass, and water are drawn apart; `drift` in the scripts looks for the rest. |
+| Voices | Lines of films and memories are spoken, in German and English, where a recording exists; subtitle, lips and the length of the picture follow the recording (`docs/development/voices.md` lists what is missing). They have a volume of their own. |
+| Sound that goes on | What belongs to a movement ends with it (`Beds`), what belongs to a place stops when one leaves it, nothing begins a second time after a pause. `sounds fair` and `sounds held` in a script fail otherwise (`SoundWatch`). |
+| Guards | They stand by a plan, sleep, wake one another, search and calm down again; the goal says what the alarm changes. |
+| Fights against several | Only so many strike at a time, and blind clicking no longer decides a fight against people who know what they do; `mash` in a script measures it. |
+| Power of a station | One place decides what is missing; goal, marker and what happens ask the same one. |
+| Large bodies | They glide at every frame rate (`ActorClock`, checked by `ClockCheck` from 24 to 240 pictures a second). |
+| Two blades | They meet in one point, whichever way the player looks and whichever hand holds the blade (`HeldBlades`). |
+| Free play | One message after the end credits, open tasks on the chart, races again and again from the board at their start, with best times. |
+
+`c_rules` plays the rules behind these points in every build: the release of the arena, power off and on at the wrong moment, the choice of a companion, alarm and calm, and sounds over pause, defeat and leaving.
+
+## 7. Not tested, and known limits
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
 - **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
-- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played up to the end of the seventh mission, before the second rework (section 5).
+- **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played to the end of the main story, before the third rework (section 6).
 - **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.

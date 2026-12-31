@@ -100,7 +100,7 @@ import com.phiro.sabercraft.voyage.Where;
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * voice m2.echo.3 [20]                 waits until that recorded line is heard (its end; -: until nobody speaks);  every one is in the log with its length
- * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins;  sounds fair | held: nothing there twice, nothing begun in the pause (held: and it is the pause)
+ * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins;  sounds fair | held: nothing there twice, nothing begun in the pause (held: and it is the pause; anew: counted from here on)
  * trace dax|off                        where somebody is and what they do, every half second, in the log
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
@@ -736,6 +736,7 @@ public final class VoyagePlay {
 					this.context.waitTick();
 				}
 			}
+			case "hand" -> this.context.runOnClient(client -> client.options.mainHand().set(first.equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT));
 			case "view" -> this.context.runOnClient(client -> client.options.setCameraType(switch (first) {
 				case "back" -> CameraType.THIRD_PERSON_BACK;
 				case "front" -> CameraType.THIRD_PERSON_FRONT;
@@ -1170,6 +1171,8 @@ public final class VoyagePlay {
 			case "sounds" -> this.context.runOnClient(client -> {
 				if (first.equals("log")) {
 					SoundWatch.log(client, words[2].equals("on"));
+				} else if (first.equals("anew")) {
+					SoundWatch.anew();
 				} else if (first.equals("fair") || first.equals("held")) {
 					List<String> wrong = SoundWatch.wrong(client);
 
@@ -2077,7 +2080,7 @@ public final class VoyagePlay {
 			}
 
 			if (!this.album.isEmpty() && i % this.every == this.every / 2) {
-				this.context.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "%s_%02d", this.album, this.taken++)).withSize(this.frame[0], this.frame[1]));
+				this.picture(TestScreenshotOptions.of(String.format(Locale.ROOT, "%s_%02d", this.album, this.taken++)).withSize(this.frame[0], this.frame[1]));
 			}
 
 			seen.add(now);
@@ -3327,7 +3330,7 @@ public final class VoyagePlay {
 
 			int now = this.<Integer>compute(s -> s.age());
 
-			if (now < age) {
+			if (now < age || this.<Boolean>compute(s -> s.failing())) {
 				end = "beaten";
 				break;
 			}

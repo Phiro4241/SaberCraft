@@ -311,7 +311,7 @@ public final class Evening {
 				.at(14, s -> s.actor("marl").act(""))
 				.shot(56, Point.at(302.1, 85.3, 279.4), Point.mark("town.cantina.table3.seat", 0.0, 1.0, 0.0), Point.at(302.2, 85.3, 279.3), Point.mark("town.cantina.table3.seat", 0.0, 1.0, 0.0))
 				.fov(0.85)
-				.at(10, s -> s.actor("bo").act("").hold(""))
+				.at(10, s -> s.actor("bo").act(""))
 				// The string.
 				.shot(70, Point.from("town.cantina.stage", 1.0, 1.35, 1.9), Point.from("town.cantina.stage", 0.0, 1.1, 0.0), Point.from("town.cantina.stage", 0.8, 1.3, 1.7), Point.from("town.cantina.stage", 0.0, 1.1, 0.0))
 				.fov(0.8).without()
@@ -327,11 +327,11 @@ public final class Evening {
 					}
 				})
 				.show(50, s -> s.sound("voyage.chair_scrape", null, 0.9F, 1.0F))
-				.at(54, s -> s.actor("oswin").pose(Actor.Pose.STAND).hold(""))
+				.at(54, s -> s.actor("oswin").pose(Actor.Pose.STAND))
 				.shot(150, Point.at(290.4, 85.6, 281.2), Point.at(292.0, 85.6, 282.6), Point.at(290.55, 85.6, 281.35), Point.at(292.0, 85.6, 282.6))
 				.fov(0.85).without()
 				// (Up from his stool, which stands behind him.)
-				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").step(0.0, 0.0, 0.5).facing(118.0F)))
+				.at(0, s -> s.cast("oswin", Where.of("town.cantina.table4.seat").step(0.0, 0.0, 0.5).facing(118.0F)).hold(""))
 				.say(40, "oswin", "m1.tone.1")
 				// He goes. The door.
 				.shot(130, Point.at(290.3, 87.6, 275.6), Point.at(292.4, 86.3, 278.8), Point.at(290.2, 87.6, 275.3), Point.at(292.3, 86.4, 278.4))

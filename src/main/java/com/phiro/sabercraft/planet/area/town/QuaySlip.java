@@ -148,10 +148,10 @@ public final class QuaySlip {
 		}
 
 		// The cradle at its head, a boat on it that was to go in the next day.
-		c.prop("slip_cradle", 313.4, surface(313.4) - 0.1, 279.5, 90.0F, 0);
-		c.prop("boat_fishing", 313.5, surface(313.4) + 0.5, 279.5, -90.0F, 1);
+		c.prop("slip_cradle", 314.1, surface(314.1) - 0.1, 279.5, 90.0F, 0);
+		c.prop("boat_fishing", 314.2, surface(314.1) + 0.5, 279.5, -90.0F, 1);
 		c.prop("winch", 308.2, 86, 279.5, -90.0F, 2);
-		DockKit.line(c, "span_wire", 308.9, 86.6, 279.5, 310.6, 86.4, 279.5);
+		DockKit.line(c, "span_wire", 308.9, 86.6, 279.5, 311.3, 86.1, 279.5);
 		// Another one down at the edge of the fog: it hauls in what lies adrift (see m8.Raft).
 		c.prop("winch", 341.0, surface(341.0), 281.5, -90.0F, 2);
 	}
@@ -161,8 +161,8 @@ public final class QuaySlip {
 		c.prop("barrel_open", 309.6, 86, 276.4, 0.0F, 4);
 		c.prop("ladder_leaning", 311.6, 85.5, 276.5, 0.0F, 2);
 		c.prop("workbench", 307.6, 86, 282.0, 90.0F, 2);
-		c.prop("shore_prop", 312.4, surface(312.4), 281.6, 0.0F, 0);
-		c.prop("shore_prop", 315.4, surface(315.4), 281.8, 0.0F, 1);
+		c.prop("shore_prop", 313.1, surface(313.1), 281.6, 0.0F, 0);
+		c.prop("shore_prop", 316.1, surface(316.1), 281.8, 0.0F, 1);
 		// Crabs live between the stones, further down than anyone goes.
 		int[][] holes = {{329, 276}, {333, 282}, {337, 276}, {340, 282}, {336, 281}};
 

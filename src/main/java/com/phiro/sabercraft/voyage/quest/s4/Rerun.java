@@ -3,6 +3,7 @@ package com.phiro.sabercraft.voyage.quest.s4;
 import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Feature;
 import com.phiro.sabercraft.voyage.Finds;
@@ -16,6 +17,8 @@ import com.phiro.sabercraft.voyage.vehicle.Race;
 public final class Rerun implements Feature {
 	/** Once it is done the courses are open. */
 	public static final String QUEST = "s4";
+	/** Set once the new line on the board of the last course has been read. */
+	private static final String READ = "s4.read.c";
 	private static final List<String> COURSES = List.of("a", "b", "c");
 
 	/** For the chart: the starts, with the player's best time (ticks; 0: none). */
@@ -40,31 +43,59 @@ public final class Rerun implements Feature {
 			return;
 		}
 
-		boolean may = s.done(QUEST) && s.on(Where.PLANET) && s.tide() < 0.3F && !Vehicles.playing(s) && !s.filming() && !s.failing();
+		boolean could = s.done(QUEST) && s.on(Where.PLANET) && !Vehicles.playing(s) && !s.filming() && !s.failing();
 
-		if (may) {
+		if (could) {
 			for (Quest.Stage stage : s.stages()) {
-				may &= stage.travels();
+				could &= stage.travels();
 			}
 		}
 
+		boolean may = could && s.tide() < 0.3F;
+
 		for (String id : COURSES) {
-			String key = "s4.again." + id;
 			Where board = Where.of("wilds.race." + id);
+			boolean here = may && s.near(board.at(), 24.0);
+			// (On one board there is something new to read first.)
+			boolean read = !id.equals("c") || s.has(READ);
 
-			if (id.equals("c")) {
-				if (!may || !s.near(board.at(), 9.0)) {
-					s.unspot("s4.read.c");
-				} else if (s.spot("s4.read.c") == null) {
-					s.asQuest("", () -> s.spot("s4.read.c", Grid.board(id)).text("s4.board").radius(0.8F).reach(3.4F).then(x -> Finds.say(x, "s4.board.c.new")));
-				}
+			if (!here || read) {
+				s.unspot("s4.read.c");
+			} else if (id.equals("c") && s.spot("s4.read.c") == null) {
+				s.asQuest("", () -> s.spot("s4.read.c", Grid.board(id)).text("s4.board").radius(0.8F).reach(3.4F).then(x -> {
+					x.set(READ);
+					Finds.say(x, "s4.board.c.new");
+				}));
 			}
 
-			if (!may || !s.near(board.at(), 24.0)) {
-				s.unspot(key);
-			} else if (s.spot(key) == null) {
-				s.asQuest("", () -> s.spot(key, Grid.beside(Grid.course(id), 0.0, -5.9).at().add(0.0, 1.0, 0.0)).text("s4.again").radius(0.9F).reach(4.0F).hold(8).then(x -> ride(x, id)));
+			// (In the fog nobody rides: the board says why.)
+			String note = "s4.board.fog." + id;
+
+			if (!could || may || !s.near(board.at(), 24.0)) {
+				s.unspot(note);
+			} else if (s.spot(note) == null) {
+				s.unspot("look.wilds.race." + id);
+				s.asQuest("", () -> s.spot(note, Grid.board(id)).text("s4.board").radius(0.9F).reach(4.0F).then(x -> Finds.say(x, "s4.fog")));
 			}
+
+			// At the board, where the chart sends one, and at the line itself.
+			start(s, id, "s4.board.ride." + id, here && read, Grid.board(id));
+			start(s, id, "s4.again." + id, here, Grid.beside(Grid.course(id), 0.0, -5.9).at().add(0.0, 1.0, 0.0));
+		}
+	}
+
+	private static void start(VoyageSession s, String id, String key, boolean may, Vec3 at) {
+		if (!may) {
+			s.unspot(key);
+		} else if (s.spot(key) == null) {
+			if (key.startsWith("s4.board.") && !s.has("look.wilds.race." + id)) {
+				// (What stood on that board in passing gives way to what one can do there.)
+				s.set("look.wilds.race." + id);
+				s.unspot("look.wilds.race." + id);
+				s.add("looks", 1);
+			}
+
+			s.asQuest("", () -> s.spot(key, at).text("s4.again").radius(0.9F).reach(4.0F).hold(8).then(x -> ride(x, id)));
 		}
 	}
 
@@ -73,6 +104,7 @@ public final class Rerun implements Feature {
 
 		for (String key : COURSES) {
 			s.unspot("s4.again." + key);
+			s.unspot("s4.board.ride." + key);
 		}
 
 		s.fade(6, 8, 14, "");
@@ -89,12 +121,13 @@ public final class Rerun implements Feature {
 			return;
 		}
 
-		boolean better = before > 0 && result.ticks() <= before - 6;
-
-		if (better) {
+		if (before == 0) {
+			s.radio("juna", "s4.free.first");
+		} else if (result.ticks() >= before) {
+			s.radio("juna", "s4.free.not");
+		} else {
 			s.give(15);
+			s.radio("juna", "s4.free.better");
 		}
-
-		s.radio("juna", better ? "s4.free.better" : "s4.free.not");
 	}
 }

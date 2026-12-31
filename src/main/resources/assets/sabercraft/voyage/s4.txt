@@ -506,4 +506,5 @@ $ware.paint.7.about = Der Lack der Zwillinge. | The twins' paint.
 $s4.free.kesh = Diesmal bremse ich nicht. Versprochen. | I won't brake this time. I promise.
 $s4.free.juna = Diesmal ohne das Licht. Nur du und ich. | Without the light this time. Just you and me.
 $s4.free.better = Schneller als beim letzten Mal! Hier, das haben die Zuschauer für dich gesammelt. | Faster than last time! Here, the spectators had a collection for you.
+$s4.free.first = Schönes Rennen! Das ist jetzt deine Bestzeit auf dieser Strecke. | Nice race! That's your best time on this course now.
 $s4.free.not = Schönes Rennen! Aber deine Bestzeit hast du nicht geschlagen. | Nice race! But you didn't beat your best time.

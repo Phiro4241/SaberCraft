@@ -263,6 +263,13 @@ public final class Room {
 		}
 
 		this.steps(people);
+
+		// (Whoever is held back by somebody or something does not march on the spot: the legs go as far as they get.)
+		for (Actor a : people) {
+			if (a.brain != null && !a.brain.climbing()) {
+				a.moved = Math.min(a.moved, (float) Math.hypot(a.x - a.beganX, a.z - a.beganZ));
+			}
+		}
 	}
 
 	/** Whether somebody of the town is on the move without a way of their own: beside whoever leads them, or up from a chair. */

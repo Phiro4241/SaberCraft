@@ -72,6 +72,9 @@ public final class Actor {
 	/** Whether an answer would come now, and when that was asked last ({@link VoyageSession#speaks}). */
 	boolean answers;
 	int answersAt;
+	/** Where it was when this tick began. */
+	double beganX;
+	double beganZ;
 	/** Whether it turns its head to a player who stands near. */
 	public boolean attentive = true;
 	/** Takes no damage. */

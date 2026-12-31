@@ -20,7 +20,7 @@ tp dusk.hall.3 0 0 -8; wait 20; tp dusk.archive 14 0 -3; look 90 5; wait 20; sho
 draw; win 90 tmp.cleared.north; route dusk.post.8 30; until tmp.m9.archive 20
 tp dusk.archive 1 0 -1; wait 50; look dusk.archive.desk; shot m9i_10
 use m9.file; wait 40; shot m9i_11; through
-use m9.table; through
+by m9.table 1.6; wait 6; use m9.table; through
 look 644 141 25
 at 647 140 27.6 140 5; wait 5; shot m9i_12
 use echo.m9.isa; wait 60; look @echo.m9.isa.isa; shot m9i_13

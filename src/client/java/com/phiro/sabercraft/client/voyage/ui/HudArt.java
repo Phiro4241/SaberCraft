@@ -223,8 +223,9 @@ public final class HudArt {
 		boolean tall = ink.engravedWidth(words, size, air) > ink.width - 24.0F;
 		float w = tall ? Math.min(ink.width - 24.0F, ink.width(words, 1.5F)) : ink.engravedWidth(words, size, air);
 		float cx = ink.width / 2.0F;
-		float y = Math.round(ink.height * 0.24F);
 		List<String> rows = under == null || under.isEmpty() ? List.of() : ink.split(under, Math.min(320.0F, ink.width - 60.0F), Ink.TEXT);
+		// (A second line below makes it begin higher: what stands under it keeps clear of the crosshair.)
+		float y = Math.round(ink.height * 0.24F) - Math.max(0, rows.size() - 1) * 11.0F;
 		float high = size * 9.0F;
 		float low = y + high + 12.0F + rows.size() * 11.0F;
 		int none = Ink.tone(0x04141A, 0.0F);

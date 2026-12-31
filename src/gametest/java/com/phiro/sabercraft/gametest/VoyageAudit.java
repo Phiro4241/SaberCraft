@@ -154,8 +154,10 @@ final class VoyageAudit {
 				if (legs[0] > 0.5 && way < legs[0] * 0.3) {
 					String what = a.key + " (" + a.look + ") walks on the spot";
 					TOLD.put("march " + a.key, what);
-					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: legs {}, way {}, act {}, wants to go to {}, film {}, brain {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
-							String.format(Locale.ROOT, "%.2f", legs[0]), String.format(Locale.ROOT, "%.2f", way), a.act, a.goal(), s.filming(), a.brain != null, s.stages().stream().map(Object::toString).toList());
+					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: legs {}, way {}, act {}, wants to go to {}, film {}, brain {}, beside {}", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
+							String.format(Locale.ROOT, "%.2f", legs[0]), String.format(Locale.ROOT, "%.2f", way), a.act, a.goal(), s.filming(), a.brain != null,
+							s.actors().stream().filter(x -> x != a && x.place.equals(a.place) && x.distance(a.pos()) < 1.6)
+									.map(x -> String.format(Locale.ROOT, "%s %.2f off at %.2f %.2f %.2f%s", x.key, x.distance(a.pos()), x.x, x.y, x.z, x.down() ? " down" : "")).toList());
 				}
 
 				LEGS.put(a.key, new double[] {0.0, a.x, a.y, a.z, s.time()});

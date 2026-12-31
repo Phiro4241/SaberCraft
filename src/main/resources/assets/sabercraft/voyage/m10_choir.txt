@@ -95,7 +95,7 @@ $m10.h.5 = Geh nach Hause, kleines Licht. Bitte. | Go home, little light. Please
 $m10.h.6 = Ich will dich nicht verletzen! Hör auf! | I don't want to hurt you! Stop!
 $m10.h.low = Du kannst kaum noch stehen. Gib auf. | You can hardly stand. Give up.
 
-$m10.first = Ein Kind? So eine Erinnerung habe ich schon im Schiff gesehen. | A child? I saw a memory just like that aboard the ship.
+$m10.first = Kinder? So eine Erinnerung habe ich schon im Schiff gesehen. | Children? I saw a memory just like that aboard the ship.
 $m10.hush.1 = Es fängt an. Gleich ist es still, für immer. | It's starting. In a moment it will be quiet, for good.
 $m10.hush.dead = Ohne die Macht schweigen auch die Kristalle in den Lichtschwertern. | Without the Force, the crystals in the lightsabers fall silent, too.
 $m10.hush.fists = Dann eben mit den Fäusten. | Then we'll use our fists.

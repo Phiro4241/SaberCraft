@@ -97,13 +97,12 @@ public final class DockChanges {
 		c.prop("sacks", 299.8, y + 0.45, 238.1, 84.0F, 1);
 		c.prop("crate_stack", 299.6, y, 234.6, 95.0F, 0);
 		c.prop("barrel", 298.55, y, 236.3, 0.0F, 1);
-		// 4: at the head of the slip, from wall to wall.
-		c.prop("boat_row_upturned", 310.4, y, 281.3, 180.0F, 2);
-		c.prop("boat_row_upturned", 310.7, y + 0.7, 280.8, 184.0F, 0);
-		c.prop("cargo_pallet", 310.5, y, 279.0, 98.0F, 1);
-		c.prop("sacks", 309.2, y, 282.2, 90.0F, 2);
-		c.prop("crab_pots", 308.9, y, 280.9, -90.0F, 2);
-		c.fill(311, y - 1, 278, 311, y, 281, (x, yy, z) -> c.isAir(x, yy, z) && z % 2 == 0 ? OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState() : null);
+		// 4: at the head of the slip, beside the boat on it (what stands there leaves the line of Bo's net free, x 310.2).
+		c.prop("crate_stack", 311.7, c.ground(311.7, 282.3), 282.3, 86.0F, 1);
+		c.prop("cargo_pallet", 311.6, c.ground(311.6, 281.2), 281.2, 98.0F, 1);
+		c.prop("sacks", 309.0, y, 280.2, 90.0F, 2);
+		c.prop("crab_pots", 308.9, y, 281.2, -90.0F, 2);
+		c.fill(312, y - 2, 281, 312, y, 283, (x, yy, z) -> c.isAir(x, yy, z) && z % 2 != 0 ? OsmaraBlocks.DRIFTWOOD.fence.defaultBlockState() : null);
 		// Along the plaza, towards the mole.
 		c.prop("container", 322.0, y, 261.3, 95.0F, 1);
 		c.prop("anchor_big", 323.8, y, 267.6, 10.0F, 1);

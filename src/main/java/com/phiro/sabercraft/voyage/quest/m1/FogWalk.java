@@ -536,7 +536,13 @@ public final class FogWalk {
 				.say(28, "pip", "m1.home.2")
 				.shot(120, Point.at(326.4, 87.5, 289.7), Point.at(329.0, 86.9, 287.4), Point.at(326.9, 87.3, 289.3), Point.at(329.0, 86.9, 287.4))
 				.at(6, s -> s.walk(s.actor("pip"), Where.map(329.35, 86.0, 287.45, 90.0F), 3.3, null))
-				.at(10, s -> s.actor("marl").pose(Actor.Pose.KNEEL).hold(""))
+				// (Her lantern goes to the ground beside her.)
+				.at(10, s -> {
+					s.actor("marl").pose(Actor.Pose.KNEEL).hold("");
+					Actor light = s.cast("m1.home.light", "prop:lantern", Where.map(328.7, 86.0, 287.95, 0.0F));
+					light.attentive = false;
+					light.radius = 0.0F;
+				})
 				.at(26, s -> {
 					s.cast("pip", Where.map(329.35, 86.0, 287.45, 90.0F)).act("hug").close("marl");
 					s.actor("marl").act("hug");
@@ -544,6 +550,7 @@ public final class FogWalk {
 				// She counts them back in.
 				.shot(110, Point.at(325.6, 87.8, 291.0), Point.at(327.8, 87.4, 293.2), Point.at(325.9, 87.7, 290.7), Point.at(327.8, 87.4, 293.2))
 				.fov(0.85)
+				.at(0, s -> s.dismiss("m1.home.light"))
 				.at(4, s -> s.actor("sefa").act("write"))
 				.say(20, "sefa", "m1.home.3")
 				.fadeOut(12);

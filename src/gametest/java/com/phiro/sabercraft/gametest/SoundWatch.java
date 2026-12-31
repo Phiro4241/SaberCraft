@@ -61,6 +61,11 @@ final class SoundWatch {
 		}
 	}
 
+	/** (What the server said just before the game stood still still comes in: that is not meant.) */
+	static void anew() {
+		PAUSED.clear();
+	}
+
 	/** What is wrong with what is heard now: something that began in the pause, a loop or a voice there twice. */
 	static List<String> wrong(Minecraft client) {
 		List<String> wrong = new ArrayList<>(PAUSED.stream().map(sound -> "began in the pause: " + sound).toList());

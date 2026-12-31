@@ -2110,6 +2110,9 @@ public final class VoyageSession {
 				actor.actSince = this.ticks;
 			}
 
+			actor.beganX = actor.x;
+			actor.beganZ = actor.z;
+
 			if (actor.down()) {
 				// Gone when nobody looks, after two minutes also close by.
 				double fell = actor.memory("fell");
