@@ -77,6 +77,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
  * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
  * --open                                 the ways that have to stay open (see PastCheck)
+ * --blocks list.txt out.txt              the blocks round what was moved out of a wall (run with and without -Dsabercraft.unfreed=true): none of them may be gone
  * --past list.txt ways.txt               whether one still gets past what was moved out of a wall (see TreadCheck; run with and without -Dsabercraft.unfreed=true)
  * --free out.txt left.txt                moves what sticks in a wall out of it (planet/out.txt)
  * --inside out.txt [x0 z0 x1 z1]         props that stick in a wall, a roof or a ceiling
@@ -296,6 +297,27 @@ public final class PlanetPreview {
 					i += 3;
 				}
 				case "--ways" -> code = TreadCheck.ways(args[++i]);
+				case "--blocks" -> {
+					// (To compare: run with and without -Dsabercraft.unfreed=true.)
+					java.util.TreeSet<String> cells = new java.util.TreeSet<>();
+					OsmaraMap.get().buildAll();
+
+					for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of(args[++i]))) {
+						String[] w = line.split(" ");
+
+						for (int k = 0; k < 2; k++) {
+							int x = (int) Math.floor(Double.parseDouble(w[1]) + k * Double.parseDouble(w[4]));
+							int y = (int) Math.floor(Double.parseDouble(w[2]) + k * Double.parseDouble(w[5]));
+							int z = (int) Math.floor(Double.parseDouble(w[3]) + k * Double.parseDouble(w[6]));
+
+							for (net.minecraft.core.BlockPos at : net.minecraft.core.BlockPos.betweenClosed(x - 3, y - 2, z - 3, x + 3, y + 4, z + 3)) {
+								cells.add(at.getX() + " " + at.getY() + " " + at.getZ() + " " + OsmaraMap.get().at(at.getX(), at.getY(), at.getZ()));
+							}
+						}
+					}
+
+					java.nio.file.Files.write(java.nio.file.Path.of(args[++i]), cells);
+				}
 				case "--open" -> code = com.phiro.sabercraft.voyage.PastCheck.all(System.out::println);
 				case "--past" -> code = TreadCheck.past(args[++i], args[++i]);
 				case "--hollow" -> code = TreadCheck.hollow(args[++i]);

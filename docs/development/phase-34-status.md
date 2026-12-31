@@ -142,7 +142,7 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 | A fight that did not end | The arena, its cage and its way out hang on one state; a defeat, a pause and a loaded game find the same one again. |
 | Menu and double clicks | The chapter menu no longer waits for the planet to be built; two clicks in a row answer one question only (`StoryClicks`). |
 | Hits and what one feels of them | Blows are swept against moving targets, enemies flash, stagger and cry out; after a hit there is a breath before the next one can land. |
-| Things in walls | 418 props moved out of walls (`planet/out.txt`); the check `--inside` looks for more. None of them may stand in a passage now: `--past` compares all ways round them before and after, `PastCheck` walks the ones that were shut once in every build. |
+| Things in walls | 413 props moved out of walls (`planet/out.txt`); the check `--inside` looks for more. None of them may stand in a passage now: `--past` compares all ways round them before and after, `PastCheck` walks the ones that were shut once in every build. |
 | Lamps | Lamps, flames and blades light what is near them without a shader pack (`client/planet/Glow`, `client/voyage/Shine`). |
 | Flicker | Faces on one plane, glass, and water are drawn apart; `drift` in the scripts looks for the rest. |
 | Voices | Lines of films and memories are spoken, in German and English, where a recording exists; subtitle, lips and the length of the picture follow the recording (`docs/development/voices.md` lists what is missing). They have a volume of their own. |

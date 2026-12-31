@@ -164,9 +164,10 @@ final class TownTunnels {
 		TownKit.vault(c, 274, y, 287, 283, y + 4, 294, Canvas.worn(371, 0.25F, OsmaraBlocks.QUAY_BLOCK, OsmaraBlocks.HULL_RUST, OsmaraBlocks.QUAY), Canvas.worn(372, 0.3F, OsmaraBlocks.DECK_PLATE, OsmaraBlocks.GRATING), BRICK);
 		c.clear(272, y, 292, 273, y + 2, 293);
 		c.fill(272, y - 1, 292, 273, y - 1, 293, OsmaraBlocks.QUAY_BLOCK);
-		TownKit.against(c, "machine_tall", 275, y, 287, S, 0, 0);
-		TownKit.against(c, "machine_tall", 278, y, 287, S, 0, 1);
-		TownKit.against(c, "machine_tall", 281, y, 287, S, 0, 2);
+		// (Beside the way to the smugglers, not in its posts.)
+		TownKit.against(c, "machine_tall", 280, y, 287, S, 0, 0);
+		TownKit.against(c, "machine_tall", 281, y, 287, S, 0, 1);
+		TownKit.against(c, "machine_tall", 282, y, 287, S, 0, 2);
 		c.prop("generator", 281.4, y, 293.2, 180, 1);
 		c.prop("machine_block", 276.5, y, 293.6, 180, 0);
 		c.prop("machine_block", 277.5, y, 293.6, 180, 1);

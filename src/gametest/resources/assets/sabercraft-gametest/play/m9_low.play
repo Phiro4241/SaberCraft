@@ -2,6 +2,8 @@
 enter m9.down c2.mate.rorrak,c2.hale.saved,c2.taken.elin,skills
 lang de
 draw; wait 40; shot m9l_1
+# (Those who come down from the hall first, or they follow one to the door of the reactor.)
+win 120 tmp.cleared.ring
 tp dusk.low.3 0 0 -12; wait 10; tp dusk.low.3 -1 0 -3; wait 20; shot m9l_2
 # (As somebody would: who falls begins again.)
 tp dusk.low.3 -1 0 -2; win 200 tmp.cleared.low; tally

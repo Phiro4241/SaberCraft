@@ -139,7 +139,7 @@ final class Yard {
 		on(c, "barrel_open", 298.4, 368.8, 0, 1);
 		on(c, "planter", 303.6, 368.6, 0, 0);
 		on(c, "planter", 291.8, 368.6, 0, 2);
-		on(c, "oq_boots", 297.4, 368.7, 0, 6);
+		on(c, "oq_boots", 301.2, 368.7, 0, 6);
 
 		// The way from the garden door to the beds.
 		for (int z = 369; z <= 377; z++) {
