@@ -3043,6 +3043,11 @@ public final class VoyagePlay {
 	}
 
 	private void watch(int most) {
+		// (What was just said or done may begin one a moment later, and on a busy machine the picture comes later still.)
+		for (int i = 0; i < 100 && !this.context.computeOnClient(client -> FilmPlayer.running()) && (i < 8 || this.<Boolean>compute(VoyageSession::filming)); i++) {
+			this.context.waitTick();
+		}
+
 		for (int i = 0; i < most; i++) {
 			if (!this.context.computeOnClient(client -> FilmPlayer.running())) {
 				return;
