@@ -1953,6 +1953,12 @@ public final class VoyageSession {
 				this.putBack();
 			} else {
 				player.setDeltaMovement(Vec3.ZERO);
+
+				if (this.failing == FALLING - 1) {
+					// (While it grows dark everybody stays where they are: with their legs still.)
+					this.actors.values().forEach(actor -> actor.moved = 0.0F);
+					this.tellActors(player);
+				}
 			}
 
 			return;
