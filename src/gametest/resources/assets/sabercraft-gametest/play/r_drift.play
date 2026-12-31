@@ -1,6 +1,6 @@
 # What flickers by itself in the streets while the fog stands at the ground: the camera creeps, the world does not move.
 enter m8.slip c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
-skills; hp 60; key f1; wait 60; hud off
+skills; hp 60; wait 60; hud off
 drift d00 318 87.6 274 0 12; drift d01 318 87.6 274 90 12; drift d02 318 87.6 274 180 12; drift d03 318 87.6 274 -90 12
 drift d04 309 87.6 270 0 12; drift d05 309 87.6 270 90 12; drift d06 309 87.6 270 180 12; drift d07 309 87.6 270 -90 12
 drift d08 303.6 87.6 262 0 12; drift d09 303.6 87.6 262 90 12; drift d10 303.6 87.6 262 180 12; drift d11 303.6 87.6 262 -90 12
