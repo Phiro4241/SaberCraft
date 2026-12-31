@@ -55,9 +55,12 @@ public final class Dusk {
 		}
 	}
 
-	/** The voice in the ceiling. */
+	/** The voice in the ceiling. (Whoever has been defeated and starts a part again has heard it already.) */
 	public static void voice(VoyageSession s, String what) {
-		s.radio("thorne", "m9.voice." + what);
+		if (!s.has("m9.told." + what)) {
+			s.set("m9.told." + what);
+			s.radio("thorne", "m9.voice." + what);
+		}
 	}
 
 	/** Whoever came along walks with the player from here, quietly or ready to fight. */
