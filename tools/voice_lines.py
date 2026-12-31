@@ -127,13 +127,23 @@ def cut(y, begin, end, before, after):
     """The line with a little air round it: cut where it is quietest between its neighbours."""
     e = energy(y)
     s = int(RATE * 0.005) / RATE  # what one step really is: whole samples (else the places drift away in a long take)
-    lo = max(before if before is not None else 0.0, begin - 0.22)
-    a, b = int(lo / s), max(int(lo / s) + 1, int((begin + 0.02) / s))
-    a = a + len(e[a:b]) - 1 - int(np.argmin(e[a:b][::-1]))
-    hi = min(after if after is not None else len(y) / RATE, end + 0.45)
-    c, d = int((end - 0.06) / s), max(int((end - 0.06) / s) + 1, int(hi / s))
-    d = min(d, len(e))
-    c = c + int(np.argmin(e[c:d])) if d > c else len(e)
+    # (Over the length of a deep voice's swing: within one of them it is quiet for a moment, too.)
+    e = np.sqrt(np.convolve(e * e, np.ones(5) / 5, 'same'))
+    quiet = 0.12 * np.sqrt(np.mean(e[int(begin / s):int(end / s) + 1] ** 2))
+    # (Where one is in the middle of a sound between the two marks, they stand a little beside the pause: it is looked for beyond them.)
+    for more in (0.0, 0.06, 0.12, 0.2, 0.3):
+        lo = max(before - min(more, 0.16) if before is not None else 0.0, begin - 0.22 - more)
+        a, b = int(lo / s), max(int(lo / s) + 1, int((begin + 0.02) / s))
+        a = a + len(e[a:b]) - 1 - int(np.argmin(e[a:b][::-1]))
+        if e[a] < quiet:
+            break
+    for more in (0.0, 0.06, 0.12):
+        hi = min(after + more if after is not None else len(y) / RATE, end + 0.45)
+        c, d = int((end - 0.06 - more / 2) / s), max(int((end - 0.06) / s) + 1, int(hi / s))
+        d = min(d, len(e))
+        c = c + int(np.argmin(e[c:d])) if d > c else len(e)
+        if c >= len(e) or e[c] < quiet:
+            break
     x = y[int(a * s * RATE):int((c + 1) * s * RATE)].copy()
     # Silence at both ends goes (a voice begins with its picture).
     e = energy(x)
