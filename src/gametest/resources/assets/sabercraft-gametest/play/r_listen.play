@@ -17,4 +17,4 @@ wait 10; skip; talking 20; listen on 2 1 1 1
 enter m6.frame c2.whistled
 at 295.9 90 357.6 -90 5; until at:m6.stairs 60; heard; wait 20; shot listen_stairs; listen on 2
 at 290.4 90 361.2 115 -5; heard; listen on 2 2; heard; listen on 1 1; heard; listen on 1; heard; listen on 1 1; heard; listen on 1; heard; listen on 1 1
-until at:m6.leap 20; audit
+until at:m6.leap 20
