@@ -38,7 +38,7 @@ import com.phiro.sabercraft.voyage.vehicle.Craft;
  */
 public final class Room {
 	/** So far two bodies may reach into each other's room before it counts. */
-	private static final double LEAST = 0.09;
+	public static final double LEAST = 0.09;
 	/** What is looked after: those so near to the player, or to the camera of a film. */
 	private static final double NEAR = 64.0;
 	/** Farther than one goes in a tick. */

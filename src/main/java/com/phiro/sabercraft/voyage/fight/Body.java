@@ -203,6 +203,7 @@ public final class Body {
 		double r = Math.max(0.28, a.radius * a.scale * 0.85);
 
 		if (this.step(s, ways, a, wx, wz, r)) {
+			this.offWall(s, ways, a);
 			return;
 		}
 
@@ -216,6 +217,27 @@ public final class Body {
 		}
 
 		this.blocked = true;
+	}
+
+	/** Whoever goes close along a wall keeps their shoulder out of it. */
+	private void offWall(VoyageSession s, Ways ways, Actor a) {
+		if (!this.ground || a.radius * a.scale > 0.6 || this.room(s, a, a.x, a.y + STEP, a.z)) {
+			return;
+		}
+
+		for (double far : new double[] {0.04, 0.09, 0.15}) {
+			for (int i = 0; i < 4; i++) {
+				double x = a.x + (i == 0 ? far : i == 1 ? -far : 0.0);
+				double z = a.z + (i == 2 ? far : i == 3 ? -far : 0.0);
+				double floor = ways.floor(x, a.y, z, STEP);
+
+				if (!Double.isNaN(floor) && !this.shuts(a, x, floor, z) && this.room(s, a, x, a.y + STEP, z)) {
+					a.x = x;
+					a.z = z;
+					return;
+				}
+			}
+		}
 	}
 
 	private boolean step(VoyageSession s, Ways ways, Actor a, double dx, double dz, double r) {

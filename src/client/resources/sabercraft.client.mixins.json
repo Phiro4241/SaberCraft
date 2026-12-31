@@ -29,6 +29,7 @@
     "KeyMappingMixin",
     "LanguageManagerMixin",
     "LightmapRenderStateExtractorMixin",
+    "LivingEntityAccessor",
     "LivingEntityRendererMixin",
     "LocalPlayerMixin",
     "MinecraftMixin",

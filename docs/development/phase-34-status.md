@@ -40,7 +40,7 @@ Chapter 2 is played by scripts in the real game (`VoyageGameTest`, commands in `
 - `PlanetGameTest`: the planet itself. `ChapterMenuGameTest`: the choice of the chapter, with a chapter 1 file from long ago. `FirstEntryGameTest`: the very first way in, with nothing computed yet.
 - `PlanetPreview` (not a test) draws places, films and people without starting the game and looks for faults (`--check`: things in the air, marks inside walls, ways that lead nowhere; `--films`: lines too short to read, cameras inside walls).
 
-**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same held for all 145, after the second rework (section 5) for all 154, and after the third (section 6) for all 203. Among them:
+**Results before the pull request.** Each of the 120 scripts of that time ended without a fault on the merged state (two or three games at a time, over a day and a half); what a later change touched was played again. After the rework (section 4) the same held for all 145, after the second rework (section 5) for all 154, and after the third (section 6) for all 204. Among them:
 
 - every main mission and side story, each great decision both ways, every end, and the epilogue;
 - the whole chapter in two halves that overlap (missions 1 to 8, missions 8 to 10 up to the last picture of the credits), each half in one save;
@@ -154,6 +154,7 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 | Power of a station | One place decides what is missing; goal, marker and what happens ask the same one. |
 | Large bodies | They glide at every frame rate (`ActorClock`, checked by `ClockCheck` from 24 to 240 pictures a second). |
 | Two blades | They meet in one point, whichever way the player looks and whichever hand holds the blade (`HeldBlades`). |
+| Leaps from boat to boat | A jump begun just as the feet meet something low goes on instead of ending as a step on it (`LocalPlayerMixin`, only in the second chapter). |
 | Free play | One message after the end credits, open tasks on the chart, races again and again from the board at their start, with best times. |
 
 `c_rules` plays the rules behind these points in every build: the release of the arena, power off and on at the wrong moment, the choice of a companion, alarm and calm, and sounds over pause, defeat and leaving.

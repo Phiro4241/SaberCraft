@@ -60,8 +60,15 @@ public final class Stands {
 
 					boolean stand = !close(a, b) && s.film == null && a.brain == null && b.brain == null && a.pose == Actor.Pose.STAND && b.pose == Actor.Pose.STAND && rests(a) && rests(b);
 
+					// (Nor is a sleeve between somebody of the town and somebody of the story of whom one goes past: no more than the game itself lets be.)
+					boolean passing = passes(a, b) || passes(b, a);
+
+					if (passing && far > 0.5 && clash.deep() <= Room.LEAST) {
+						continue;
+					}
+
 					if (clash.deep() > (close(a, b) ? 0.22F : DEEP) || stand && far < Math.min(0.7, Room.apart(a, b)) - 0.02 && Math.abs(a.y - b.y) < 1.2) {
-						now.put((passes(a) || passes(b) ? "two passing " : "two ") + a.key + " " + b.key, String.format(Locale.ROOT, "TWO IN ONE PLACE (%s %.2f, %.2f apart): ", clash.what(), clash.deep(), Math.hypot(a.x - b.x, a.z - b.z)) + tell(a) + " | " + tell(b));
+						now.put((passing ? "two passing " : "two ") + a.key + " " + b.key, String.format(Locale.ROOT, "TWO IN ONE PLACE (%s %.2f, %.2f apart): ", clash.what(), clash.deep(), Math.hypot(a.x - b.x, a.z - b.z)) + tell(a) + " | " + tell(b));
 					}
 				}
 			}
@@ -144,9 +151,9 @@ public final class Stands {
 		return shut;
 	}
 
-	/** Whether somebody of the town is just on their way. */
-	private static boolean passes(Actor a) {
-		return a.quest.isEmpty() && a.walking();
+	/** Whether that one is just on their way, and one of the two lives in the town. */
+	private static boolean passes(Actor a, Actor b) {
+		return a.walking() && (a.quest.isEmpty() || b.quest.isEmpty());
 	}
 
 	private static boolean rests(Actor a) {

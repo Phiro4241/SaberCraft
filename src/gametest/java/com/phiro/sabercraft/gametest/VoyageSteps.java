@@ -180,6 +180,7 @@ final class VoyageSteps {
 				boolean past = goal.subtract(from).horizontal().normalize().dot(goal.subtract(now.pos).horizontal()) < now.speed.horizontalDistance() * 2.0;
 
 				if (aired == 0) {
+					arc.append(String.format(java.util.Locale.ROOT, " %.1f/%.1f%s%.2f", goal.subtract(now.pos).horizontalDistance(), now.pos.y - goal.y, now.ground ? "on" : "off", now.speed.y));
 					this.key(GLFW.GLFW_KEY_SPACE, i >= run);
 					// (Only a step down is not a jump.)
 					aired = !now.ground && now.speed.y > 0.1 ? 1 : 0;

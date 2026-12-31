@@ -24,6 +24,9 @@ public final class Passing {
 	private static final int PATIENCE = 70;
 	/** For at least so many ticks, then. */
 	private static final int STRAIGHT = 30;
+	/** Shoulder to shoulder: so near one squeezes past somebody then, and only where that does not help either one goes on regardless. */
+	private static final double SQUEEZE = 0.52;
+	private static final int SQUEEZES = 60;
 	/** So often (ticks) it is looked whether whoever goes round somebody gets on at all. */
 	private static final int HOLDS = 10;
 	/** So near two whose ways cross do not come: one of them waits. */
@@ -163,7 +166,7 @@ public final class Passing {
 		if (a.round > PATIENCE) {
 			// (Straight on for a while, and until they are out of it: else two who are both on their way turn round each other for good.)
 			a.round = a.round < PATIENCE + STRAIGHT || taken(s, a, from, end) ? a.round + 1 : 0;
-			return next;
+			return a.round > PATIENCE + SQUEEZES ? next : squeeze(s, a, from, next, to, end, step);
 		}
 
 		if (a.yielded < WAITS && yields(s, a, from, next)) {
@@ -213,6 +216,23 @@ public final class Passing {
 
 			a.roundX = from.x;
 			a.roundZ = from.z;
+		}
+
+		return now;
+	}
+
+	/** Straight on, but between those who stand there and not through them. */
+	private static Vec3 squeeze(VoyageSession s, Actor a, Vec3 from, Vec3 next, Vec3 to, Vec3 end, double step) {
+		Vec3 now = next;
+
+		for (Actor other : s.actors()) {
+			if (other.moved < 0.004F && hinders(a, other) && !goal(other, end)) {
+				double wide = room(other.pos(), SQUEEZE, end);
+
+				if (Math.hypot(now.x - other.x, now.z - other.z) < wide) {
+					now = round(s, a, from, now, to, other.x, other.z, wide, step);
+				}
+			}
 		}
 
 		return now;
