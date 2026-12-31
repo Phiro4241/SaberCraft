@@ -4,7 +4,7 @@ quick window
 normal
 resume m3.ready ch1.opt.prisoner,ch1.trust.hale,falcon.landed,has.lamp,has.speeder,skill.echo 431.5,48.8,235.5
 wait 60; shot way3_ready
-key x 3; wait 80; meet ride.speeder 60; wait 20
+key x 3; until spot:ride.speeder 12; wait 5; meet ride.speeder 60; wait 20
 ride trail 0.7 180 418.5 243.5 412.4 265.8 404.7 288.8 404 312 389.6 334.7 380.8 359.5 378 372 381.4 393.1 391.1 415.6 396.6 440.1 399.1 465.3 400 478 395 510 386 534
 until at:m3.arrive 10
 wait 10; skip

@@ -157,7 +157,7 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 | Leaps from boat to boat | A jump begun just as the feet meet something low goes on instead of ending as a step on it (`LocalPlayerMixin`, only in the second chapter). |
 | Free play | One message after the end credits, open tasks on the chart, races again and again from the board at their start, with best times. |
 
-`c_rules` plays the rules behind these points in every build: the release of the arena, power off and on at the wrong moment, the choice of a companion, alarm and calm, and sounds over pause, defeat and leaving.
+`c_rules` plays the rules behind these points in every build: the release of the arena, power off and on at the wrong moment, the choice of a companion, alarm and calm, and sounds over pause, defeat and leaving. Every script fails when a text of the chapter was asked for that does not exist.
 
 Measured side by side with the version before, a picture costs the same on average over 13 places of the chapter (market +2 ms, choir -3 ms, the others within 1 to 2 ms). The light of the lamps costs about 0.6 ms at the square by night. As before, this was a computer without a graphics card; only the comparison counts.
 
