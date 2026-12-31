@@ -199,6 +199,8 @@
   "sabercraft.option.planet.description": "Turns the Overworld sky into a Star Wars planet: sky and fog colors, haze, moons, suns and particles. Terrain and world generation stay the same. \"Off\" = normal sky.",
   "sabercraft.option.planet_particles": "Snow and ash",
   "sabercraft.option.planet_particles.description": "Snowflakes on Hoth and falling ash on Mustafar, only under the open sky.",
+  "sabercraft.option.lamp_light": "Lamp light",
+  "sabercraft.option.lamp_light.description": "In the second chapter, lamps, fires and lightsabers light up what is around them, with soft shadows and a gleam on metal. Turning this off helps weak graphics cards. With a shader pack, the pack does the lighting.",
   "sabercraft.option.planet_horizon": "Horizon and details",
   "sabercraft.option.planet_horizon.description": "A far landscape on the horizon (dunes, giant trees, ice mountains, volcanoes with lava and smoke, hills) and details in the sky: air traffic over Coruscant, an aurora over Hoth, clouds over Naboo. Only painted into the sky; the terrain is not changed.",
   "sabercraft.option.planet_shader_tint": "Planet tint with shaders",

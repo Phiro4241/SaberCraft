@@ -143,7 +143,7 @@ final class TurretBattle extends Battle {
 		}
 
 		// (The guns go with the ship, which leans: the look is reckoned in its frame.)
-		Vec3 to = lead(Vec3.ZERO, best.pos(), best.moved(), BOLT);
+		Vec3 to = meet(Vec3.ZERO, best.pos(), best.moved(), BOLT);
 		Quaternionf lie = new Quaternionf().rotateZ((float) Math.toRadians(this.roll)).rotateX((float) Math.toRadians(this.pitch)).invert();
 		return new Vec3(lie.transform(to.toVector3f()));
 	}
@@ -326,12 +326,16 @@ final class TurretBattle extends Battle {
 			Vec3 at = w[0].scale(3.4).add(right.scale(side * 1.02)).add(w[1].scale((pair == 0 ? 1 : -1) * side * 0.62));
 			Bolt bolt = this.shoot(null, at, far.subtract(at), BOLT, 8.0F, false, RED_BOLT);
 			bolt.life = 26;
+			bolt.fine = this.fine;
 			bolt.longer = 6.5F;
 		}
 
 		this.out.sound("voyage.flight_turret", null, 0.55, 0.94 + this.random.nextDouble() * 0.12);
 		this.out.shake(0.03, 3);
 	}
+
+	/** Whom the last shot was aimed at very well. */
+	private @Nullable Ship fine;
 
 	/** Where the bolts go: a target very near the line of the guns is met by itself. */
 	private Vec3 assist(Vec3 way) {
@@ -343,8 +347,8 @@ final class TurretBattle extends Battle {
 				continue;
 			}
 
-			Vec3 lead = lead(Vec3.ZERO, ship.pos(), ship.moved(), BOLT);
-			double off = Math.toDegrees(Math.acos(Mth.clamp(lead.normalize().dot(way), -1.0, 1.0)));
+			Vec3 lead = meet(Vec3.ZERO, ship.pos(), ship.moved(), BOLT);
+			double off = off(Vec3.ZERO, way, ship, lead) - near(Vec3.ZERO, ship);
 
 			if (off < least && lead.length() < 330.0) {
 				least = off;
@@ -352,7 +356,14 @@ final class TurretBattle extends Battle {
 			}
 		}
 
-		return best == null ? way.scale(240.0) : way.scale(240.0).lerp(lead(Vec3.ZERO, best.pos(), best.moved(), BOLT).normalize().scale(240.0), 0.86);
+		if (best == null) {
+			this.fine = null;
+			return way.scale(240.0);
+		}
+
+		Vec3 lead = meet(Vec3.ZERO, best.pos(), best.moved(), BOLT);
+		this.fine = fine(Vec3.ZERO, way, best, lead) ? best : null;
+		return this.fine != null ? lead : helped(Vec3.ZERO, way, best, lead);
 	}
 
 	// --- They come -----------------------------------------------------------------------------------
@@ -565,7 +576,7 @@ final class TurretBattle extends Battle {
 		this.drawShips(b, eye, partial);
 		this.drawBolts(b, eye, partial);
 		Vector3f[] s = eye.sides();
-		this.sparks.draw(b, partial, s[0], s[1]);
+		this.sparks.draw(b, partial, s[0], s[1], eye.at());
 		this.salvos(b, eye, partial);
 		this.frame(b, eye, partial);
 	}
@@ -584,11 +595,13 @@ final class TurretBattle extends Battle {
 		}
 	}
 
+	/** The one way they are all turned: a squadron, level and side by side, in the middle of which the Falcon came out. */
+	private static final float HEADING = 14.0F;
 	/** How the star destroyers lie (turned, nose down, leaning) and how large each one is. */
-	static final float[][] FLEET = {{118.0F, 4.0F, -16.0F, 1.7F}, {32.0F, -2.0F, -12.0F, 1.3F}, {-14.0F, -2.0F, 10.0F, 1.15F}, {6.0F, 7.0F, -5.0F, 2.5F}};
+	static final float[][] FLEET = {{HEADING, 0.0F, 0.0F, 1.7F}, {HEADING, 0.0F, 0.0F, 1.3F}, {HEADING, 0.0F, 0.0F, 1.15F}, {HEADING, 0.0F, 0.0F, 2.5F}};
 
 	/**
-	 * Where the star destroyers are: one ahead to the right, across the way, one on either side, and the
+	 * Where the star destroyers are: one ahead to the right, one on either side, and the
 	 * flagship behind, above the Falcon: it comes closer and closer, one looks up at its belly.
 	 */
 	private Vec3[] fleet(float partial) {

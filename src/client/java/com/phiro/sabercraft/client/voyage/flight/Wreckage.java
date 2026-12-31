@@ -42,6 +42,8 @@ final class Wreckage extends Hulk {
 	private static final float PLATE_X = 32.0F;
 	private static final float PLATE_Z = 38.0F;
 	private static final float PIT = 9.0F;
+	/** How thick the armour is where one sees its edge. */
+	private static final float PLATE = 2.4F;
 	private static final float ROW = 20.0F;
 
 	private static final Destroyer.Look LOOK = Destroyer.Look.DEAD;
@@ -394,16 +396,14 @@ final class Wreckage extends Hulk {
 					hull(b).colour(tint);
 				}
 
-				b.twoSided(end || tile == ShipsTiles.BURNT).tile(tile, tile == ShipsTiles.BURNT ? 15.0F : tone % 2 == 0 ? 38.0F : 27.0F);
+				float size = tile == ShipsTiles.BURNT ? 15.0F : tone % 2 == 0 ? 38.0F : 27.0F;
 
 				if (end) {
-					// (No longer flat: two halves.)
-					b.polyFacing(List.of(c[0], c[1], c[2]), out).polyFacing(List.of(c[0], c[2], c[3]), out);
+					// (No longer flat, and one sees how thick it is.)
+					slab(b, c, out, PLATE, tile, size, tint);
 				} else {
-					b.polyFacing(List.of(c), out);
+					b.twoSided(tile == ShipsTiles.BURNT).tile(tile, size).polyFacing(List.of(c), out).twoSided(false);
 				}
-
-				b.twoSided(false);
 
 				if (h % 13 == 5) {
 					// A housing, a hatch, the foot of a gun.
@@ -429,10 +429,16 @@ final class Wreckage extends Hulk {
 
 		int kind = h % 5;
 		hull(b).colour(shade(kind == 0 ? 0x8A7A6C : kind < 3 ? 0x74777D : 0x9A9CA0, Math.min(1.0F, soot + 0.1F))).tile(kind == 0 ? ShipsTiles.RUST : kind == 1 ? ShipsTiles.INNER : kind == 2 ? ShipsTiles.CAPITAL_TRENCH : ShipsTiles.DECKS, kind == 1 ? 11.0F : 26.0F);
-		b.polyFacing(List.of(d), out);
+		int last = Mth.ceil((PARTS[k].to - PARTS[k].from) / PLATE_Z) - 1;
+		// (At a break one looks in below it.)
+		b.twoSided(j == 0 || j == last).polyFacing(List.of(d), out).twoSided(false);
 		int[][] next = {{i, j - 1}, {i + 1, j}, {i, j + 1}, {i - 1, j}};
 
 		for (int n = 0; n < 4; n++) {
+			if (next[n][1] < 0 || next[n][1] > last) {
+				continue;
+			}
+
 			if (next[n][0] >= 0 && gone(k, side, up, next[n][0], next[n][1])) {
 				continue;
 			}
@@ -445,7 +451,11 @@ final class Wreckage extends Hulk {
 			}
 
 			Vector3f to = new Vector3f(c[0]).add(c[1]).add(c[2]).add(c[3]).mul(0.25F).sub(new Vector3f(p).add(q).mul(0.5F));
-			b.colour(0x6A6C72).tile(ShipsTiles.CAPITAL_TRENCH, 14.0F).polyFacing(List.of(p, q, d[(n + 1) % 4], d[n]), to);
+			// The armour, as thick as it is, and what carries it.
+			Vector3f p1 = new Vector3f(p).lerp(d[n], PLATE / PIT);
+			Vector3f q1 = new Vector3f(q).lerp(d[(n + 1) % 4], PLATE / PIT);
+			b.colour(shade(0xA6A8AE, Math.min(1.0F, soot + 0.15F))).tile(ShipsTiles.PLATE, 12.0F).polyFacing(List.of(p, q, q1, p1), to);
+			b.colour(0x5E6066).tile(ShipsTiles.CAPITAL_TRENCH, 14.0F).twoSided(j == 0 || j == last).polyFacing(List.of(p1, q1, d[(n + 1) % 4], d[n]), to).twoSided(false);
 		}
 
 		// Girders across it, one of them hanging loose.
@@ -520,6 +530,8 @@ final class Wreckage extends Hulk {
 			}
 		}
 
+		boolean[][] open = new boolean[columns * 2][high - low];
+
 		for (int j = low; j < high; j++) {
 			for (int i = -columns; i < columns; i++) {
 				float x0 = Mth.clamp(i * CELL, -half, half);
@@ -528,20 +540,29 @@ final class Wreckage extends Hulk {
 				float y1 = y0 + DECK;
 				float mx = (x0 + x1) * 0.5F;
 				float my = (y0 + y1) * 0.5F;
+				open[i + columns][j - low] = x1 - x0 >= 0.5F && y0 <= Math.max(p.roof(x0, at), p.roof(x1, at)) && y1 >= Math.min(p.keel(x0, at), p.keel(x1, at)) && Math.hypot(mx - hole.x, my - hole.y) >= room + 1.0F
+						&& (k != 1 || Math.abs(mx) >= this.trench(mx < 0.0F ? -1 : 1, ring, my) + 2.0F);
+			}
+		}
 
-				if (x1 - x0 < 0.5F || y0 > Math.max(p.roof(x0, at), p.roof(x1, at)) || y1 < Math.min(p.keel(x0, at), p.keel(x1, at)) || Math.hypot(mx - hole.x, my - hole.y) < room + 1.0F) {
+		for (int j = low; j < high; j++) {
+			for (int i = -columns; i < columns; i++) {
+				int m = i + columns;
+				int n = j - low;
+
+				if (!open[m][n]) {
 					continue;
 				}
 
-				if (k == 1 && Math.abs(mx) < this.trench(mx < 0.0F ? -1 : 1, ring, my) + 2.0F) {
-					continue;
-				}
-
+				float x0 = Mth.clamp(i * CELL, -half, half);
+				float x1 = Mth.clamp((i + 1) * CELL, -half, half);
+				float y0 = j * DECK;
+				float y1 = y0 + DECK;
 				float a0 = Math.max(y0, p.keel(x0, at));
 				float a1 = Math.max(y0, p.keel(x1, at));
 				float c0 = Math.max(a0, Math.min(y1, p.roof(x0, at)));
 				float c1 = Math.max(a1, Math.min(y1, p.roof(x1, at)));
-				float d = deep[i + columns][j - low];
+				float d = deep[m][n];
 				float z = at - to * d;
 				int h = hash(k * 2 + (start ? 1 : 0), i, j, 13);
 				int kind = h % 12;
@@ -565,22 +586,58 @@ final class Wreckage extends Hulk {
 					hull(b);
 				}
 
-				if (d > 1.5F && a0 == y0 && a1 == y0) {
-					// The floor of this deck still reaches out, its edge bright where it tore.
-					b.colour(shade(0x7A7C82, dark)).tile(ShipsTiles.CAPITAL_TRENCH, 16.0F).twoSided(true).polyFacing(List.of(new Vector3f(x0, y0, z), new Vector3f(x1, y0, z), new Vector3f(x1, y0, at), new Vector3f(x0, y0, at)), new Vector3f(0.0F, 1.0F, 0.0F)).twoSided(false);
+				// Its floor: as deep as the deeper one of the two decks it parts, and thick where it broke off.
+				boolean under = n > 0 && open[m][n - 1];
+				boolean cut = a0 != y0 || a1 != y0;
+				floor(b, x0, x1, a0, a1, at, at - to * (cut || !under ? d : Math.max(d, deep[m][n - 1])), dark, h);
+
+				if (n + 1 >= high - low || !open[m][n + 1]) {
+					// (Nothing above it but the back, or the way: its ceiling.)
+					floor(b, x0, x1, c0 - THICK, c1 - THICK, at, z, dark, h >> 3);
 				}
 
-				b.colour(0xAEB0B6).fit(ShipsTiles.PLATE).polyFacing(List.of(new Vector3f(x0, a0 - 0.5F, at + to * 0.05F), new Vector3f(x1, a1 - 0.5F, at + to * 0.05F), new Vector3f(x1, a1 + 0.5F, at + to * 0.05F), new Vector3f(x0, a0 + 0.5F, at + to * 0.05F)), out);
+				// Its walls: between two rooms, and to where there is none.
+				for (int side = 0; side < 2; side++) {
+					int o = m + (side == 0 ? -1 : 1);
+					boolean next = o >= 0 && o < columns * 2 && open[o][n];
 
-				if (i + 1 < columns && Math.abs(deep[i + 1 + columns][j - low] - d) > 3.0F) {
-					float z1 = at - to * deep[i + 1 + columns][j - low];
-					b.colour(shade(0x86888E, dark)).tile(ShipsTiles.CORRIDOR, DECK * 0.5F).twoSided(true).polyFacing(List.of(new Vector3f(x1, a1, z), new Vector3f(x1, a1, z1), new Vector3f(x1, c1, z1), new Vector3f(x1, c1, z)), new Vector3f(1.0F, 0.0F, 0.0F)).twoSided(false);
+					if (next && side == 0) {
+						continue;
+					}
+
+					float wall = side == 0 ? x0 : x1;
+					float lower = side == 0 ? a0 : a1;
+					float upper = side == 0 ? c0 : c1;
+					float far = next ? Math.max(d, deep[o][n]) : d;
+					// (Here and there a wall still stands as far as the break.)
+					float near = !next ? 0.0F : h % 4 == 1 ? (h >> 5) % 7 : Math.min(d, deep[o][n]);
+
+					if (!next && Math.abs(wall) > half - 1.0F) {
+						// (At the seam round the edge: as far in as that is set back.)
+						wall -= Math.signum(wall) * 14.2F;
+
+						if (wall > x1 || wall < x0) {
+							wall = side == 0 ? x0 + 0.6F : x1 - 0.6F;
+						}
+					}
+
+					if (far - near > 0.6F && upper - lower > 0.5F) {
+						partition(b, wall, lower, upper, at - to * near, at - to * far, to, shade(0x86888E, dark));
+					}
+				}
+
+				if (h % 7 == 3 && d > 9.0F && !cut && c0 - a0 > 9.0F) {
+					// What stood in there: a machine, a cupboard, a row of consoles.
+					float w = 1.4F + (h >> 7) % 4 * 0.6F;
+					float mx = (x0 + x1) * 0.5F + (h >> 4) % 5 - 2.0F;
+					float mz = at - to * (d - 2.2F);
+					b.colour(shade((h >> 9) % 3 == 0 ? 0x8E7462 : 0x9A9CA2, dark)).tile(ShipsTiles.INNER, 9.0F).box(mx - w, a0 + THICK, mz - 2.0F, mx + w, a0 + THICK + 2.5F + (h >> 6) % 5, mz + 2.0F, MeshBuilder.ALL & ~MeshBuilder.DOWN);
 				}
 			}
 		}
 
 		// The mouth of the way: a torn collar round it, so that nothing gapes.
-		collar(b, hole, room, at - to * 0.4F, to);
+		this.collar(b, k, ring, hole, room, at + to * 0.9F, to);
 		Random r = new Random(at > 0 ? (long) at * 31L : 1L);
 
 		for (int n = 0; n < 40; n++) {
@@ -602,6 +659,53 @@ final class Wreckage extends Hulk {
 		hull(b).white();
 	}
 
+	/** Half as thick are the floors and walls between the decks. */
+	private static final float THICK = 0.65F;
+
+	/** A floor from the break inwards, seen from above, from below, and where it tore. */
+	private static void floor(MeshBuilder b, float x0, float x1, float a0, float a1, float at, float back, float dark, int h) {
+		if (Math.abs(at - back) > 0.8F) {
+			b.colour(shade(0x7A7C82, dark)).tile(ShipsTiles.CAPITAL_TRENCH, 16.0F).polyFacing(List.of(new Vector3f(x0, a0 + THICK, back), new Vector3f(x1, a1 + THICK, back), new Vector3f(x1, a1 + THICK, at), new Vector3f(x0, a0 + THICK, at)), new Vector3f(0.0F, 1.0F, 0.0F));
+			b.colour(shade(0x64666C, dark)).tile(ShipsTiles.DECKS, 30.0F).polyFacing(List.of(new Vector3f(x0, a0 - THICK, back), new Vector3f(x1, a1 - THICK, back), new Vector3f(x1, a1 - THICK, at), new Vector3f(x0, a0 - THICK, at)), new Vector3f(0.0F, -1.0F, 0.0F));
+		}
+
+		// (The edge: bright metal, lower here and there where it is bent.)
+		b.colour(h % 6 == 0 ? 0x8A7466 : 0xAEB0B6).fit(ShipsTiles.PLATE).polyFacing(List.of(new Vector3f(x0, a0 - THICK, at), new Vector3f(x1, a1 - THICK, at), new Vector3f(x1, a1 + THICK, at), new Vector3f(x0, a0 + THICK, at)), new Vector3f(0.0F, 0.0F, at - back));
+	}
+
+	/** A wall between two rooms, seen from both and where it tore. */
+	private static void partition(MeshBuilder b, float x, float y0, float y1, float near, float far, float to, int colour) {
+		for (int side = -1; side <= 1; side += 2) {
+			float at = x + side * THICK;
+			b.colour(colour).tile(ShipsTiles.CORRIDOR, DECK * 0.5F).polyFacing(List.of(new Vector3f(at, y0, near), new Vector3f(at, y0, far), new Vector3f(at, y1, far), new Vector3f(at, y1, near)), new Vector3f(side, 0.0F, 0.0F));
+		}
+
+		b.colour(0xA2A4AA).fit(ShipsTiles.PLATE).polyFacing(List.of(new Vector3f(x - THICK, y0, near), new Vector3f(x + THICK, y0, near), new Vector3f(x + THICK, y1, near), new Vector3f(x - THICK, y1, near)), new Vector3f(0.0F, 0.0F, to));
+	}
+
+	/** A plate with its thickness: its face, its back, and the edge all round (corners in order; bent across one half). */
+	private static void slab(MeshBuilder b, Vector3f[] c, Vector3f out, float thick, int tile, float size, int colour) {
+		Vector3f[] d = new Vector3f[4];
+
+		for (int n = 0; n < 4; n++) {
+			d[n] = new Vector3f(c[n]).add(new Vector3f(out).mul(-thick));
+		}
+
+		Vector3f back = new Vector3f(out).negate();
+		hull(b).colour(colour).tile(tile, size).polyFacing(List.of(c[0], c[1], c[2]), out).polyFacing(List.of(c[0], c[2], c[3]), out);
+		b.colour(shade(colour, 0.62F)).tile(ShipsTiles.INNER, 18.0F).polyFacing(List.of(d[0], d[1], d[2]), back).polyFacing(List.of(d[0], d[2], d[3]), back);
+		b.colour(0xA6A8AE).tile(ShipsTiles.PLATE, 12.0F);
+		Vector3f m = new Vector3f(c[0]).add(c[1]).add(c[2]).add(c[3]).mul(0.25F);
+
+		for (int n = 0; n < 4; n++) {
+			Vector3f q = c[(n + 1) % 4];
+
+			if (c[n].distanceSquared(q) > 0.2F) {
+				b.polyFacing(List.of(c[n], q, d[(n + 1) % 4], d[n]), new Vector3f(c[n]).add(q).mul(0.5F).sub(m));
+			}
+		}
+	}
+
 	/** A cell of a deck: low corners first; what a tile shows of it: a corridor, or three small decks out of eight. */
 	private static void picture(MeshBuilder b, int tile, int h, Vector3f[] c, Vector3f out) {
 		float u = tile == ShipsTiles.DECKS ? h % 2 * 0.5F : 0.0F;
@@ -609,22 +713,42 @@ final class Wreckage extends Hulk {
 		b.fit(tile).quad(c[0], c[1], c[2], c[3], u, tile == ShipsTiles.DECKS ? v + 0.375F : 1.0F, tile == ShipsTiles.DECKS ? u + 0.5F : 1.0F, v, out);
 	}
 
-	private static void collar(MeshBuilder b, Vector3f at, float r, float z, float to) {
+	/** Torn plates round the mouth of the way, bent out, each with its thickness; behind them the shaft it runs in. */
+	private void collar(MeshBuilder b, int k, int ring, Vector3f at, float r, float z, float to) {
 		int n = 24;
+		float in = this.way.wide[ring] - 1.0F;
 
 		for (int i = 0; i < n; i++) {
 			float a = Mth.TWO_PI * i / n;
 			float c = Mth.TWO_PI * (i + 1) / n;
-			float more = 15.0F + hash(i, 3, (int) z, 1) % 5;
-			Vector3f[] q = {new Vector3f(at.x + Mth.cos(a) * r, at.y + Mth.sin(a) * r, z), new Vector3f(at.x + Mth.cos(c) * r, at.y + Mth.sin(c) * r, z), new Vector3f(at.x + Mth.cos(c) * (r + more), at.y + Mth.sin(c) * (r + more), z), new Vector3f(at.x + Mth.cos(a) * (r + more), at.y + Mth.sin(a) * (r + more), z)};
-			Vector3f out = new Vector3f(0.0F, 0.0F, to);
+			float mid = (a + c) * 0.5F;
 
-			if (i % 3 == 0) {
-				behind(b, out, 0.5F, q);
+			if (k == 1) {
+				float x = at.x + Mth.cos(mid) * (r + 6.0F);
+				float y = at.y + Mth.sin(mid) * (r + 6.0F);
+
+				if (Math.abs(x) < this.trench(x < 0.0F ? -1 : 1, ring, y) + 4.0F) {
+					continue;
+				}
 			}
 
-			hull(b).colour(i % 5 == 0 ? 0x6E625A : 0x808288).tile(i % 3 == 0 ? ShipsTiles.BURNT : ShipsTiles.CAPITAL_TRENCH, 14.0F);
-			b.twoSided(true).polyFacing(List.of(q), out).twoSided(false);
+			// The shaft: what one sees behind the walls where they are gone.
+			Vector3f p = new Vector3f(at.x + Mth.cos(a) * r, at.y + Mth.sin(a) * r, z);
+			Vector3f q = new Vector3f(at.x + Mth.cos(c) * r, at.y + Mth.sin(c) * r, z);
+			hull(b).colour(0x5C5E64).tile(i % 4 == 1 ? ShipsTiles.DECKS : ShipsTiles.CAPITAL_TRENCH, 22.0F);
+			b.polyFacing(List.of(p, q, new Vector3f(q).add(0.0F, 0.0F, -to * 34.0F), new Vector3f(p).add(0.0F, 0.0F, -to * 34.0F)), new Vector3f(-Mth.cos(mid), -Mth.sin(mid), 0.0F));
+			int h = hash(i, 3, (int) z, 1);
+
+			// (Two plates one behind the other: the outer one bent, the inner one closes what lies between it and the way.)
+			for (int row = 0; row < 2; row++) {
+				float r0 = row == 0 ? in : r - 1.0F;
+				float r1 = row == 0 ? r + 2.0F : r + 14.0F + h % 7;
+				float up = row == 0 ? -2.6F : -0.4F;
+				float bent = row == 0 ? 0.0F : (h >> 4) % 5 * 1.3F;
+				Vector3f[] s = {new Vector3f(at.x + Mth.cos(a) * r0, at.y + Mth.sin(a) * r0, z + to * (up + bent)), new Vector3f(at.x + Mth.cos(c) * r0, at.y + Mth.sin(c) * r0, z + to * (up + bent * 0.7F)), new Vector3f(at.x + Mth.cos(c) * r1, at.y + Mth.sin(c) * r1, z + to * up), new Vector3f(at.x + Mth.cos(a) * r1, at.y + Mth.sin(a) * r1, z + to * up)};
+				int tile = row == 1 && i % 6 == 0 ? ShipsTiles.RUST : row == 1 && h % 3 == 0 ? ShipsTiles.WEDGE_PLATE : ShipsTiles.CAPITAL_TRENCH;
+				slab(b, s, new Vector3f(0.0F, 0.0F, to), row == 0 ? 1.2F : 1.8F, tile, tile == ShipsTiles.WEDGE_PLATE ? 27.0F : 14.0F, row == 0 ? 0x66686E : i % 5 == 0 ? 0x7E7066 : 0x94969C);
+			}
 		}
 	}
 
@@ -787,21 +911,17 @@ final class Wreckage extends Hulk {
 			}
 		}
 
-		// A rack under the roof with a fighter in it; one of them has come down.
+		// The rack its fighters stood in, a second one behind it; one of them lies on the floor before it.
 		float mz = (z0 + z1) * 0.5F;
-		b.colour(0x7E8086).box(Math.min(side * (x0 + 6.0F), side * (x1 - 4.0F)), y1 - 3.0, mz - 1.0, Math.max(side * (x0 + 6.0F), side * (x1 - 4.0F)), y1 - 1.0, mz + 1.0);
 
 		for (int n = 0; n < 2; n++) {
-			boolean fell = row % 4 == 2 && n == 0;
-			float x = side * (x0 + 16.0F + n * 26.0F);
-			b.push().translate(x, fell ? y0 + 7.0 : y1 - 12.0, mz).rotateY(fell ? 40.0F : side * 90.0F);
+			b.push().translate(side * (x0 + 22.0F + n * 30.0F), y0 + 0.6, mz).rotateY(side > 0 ? -90.0F : 90.0F);
+			Racks.rack(b, row * 5 + n + (side > 0 ? 100 : 0), 2, 3, n == 0 ? 55 : 35, false, colour -> colour);
+			b.pop();
+		}
 
-			if (fell) {
-				b.rotateZ(24.0F).rotateX(12.0F);
-			} else {
-				hull(b).colour(0x5E6066).fit(ShipsTiles.PLATE).pipe(0.4F, 4, 0.0F, 3.0F, 0.0F, 0.0F, 10.0F, 0.0F);
-			}
-
+		if (row % 4 == 2) {
+			b.push().translate(side * (x0 + 8.0F), y0 + 3.4, mz + 2.0F).rotateY(40.0F).rotateZ(24.0F).rotateX(12.0F);
 			hull(b).white();
 			Ties.fighter(b, 0, 0.0F, 1, 0.0F);
 			b.pop();

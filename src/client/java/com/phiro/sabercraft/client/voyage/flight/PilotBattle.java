@@ -477,6 +477,7 @@ abstract class PilotBattle extends Battle {
 				Vec3 at = this.me.pos().add(muzzle.x, muzzle.y, muzzle.z);
 				Bolt bolt = this.shoot(null, at, to.subtract(at), GUN, 8.0F, false, GOLD_BOLT);
 				bolt.life = 32;
+				bolt.fine = this.fine;
 				bolt.longer = 5.0F;
 				bolt.along = this.along;
 				this.sparks.flash(at.add(this.speed), 1.1, 0xFFE0A0, 2);
@@ -530,6 +531,10 @@ abstract class PilotBattle extends Battle {
 		this.held = in.torpedo();
 	}
 
+	/** Whom the last shot was aimed at very well. */
+	private @Nullable Ship fine;
+
+	/** Where a shot goes: whoever flies very near the line of the sight is met by itself. */
 	private Vec3 assist(Vec3 eye, Vec3 way) {
 		Ship best = null;
 		double least = 4.8 - (this.hard - 1.0) * 3.0;
@@ -539,19 +544,24 @@ abstract class PilotBattle extends Battle {
 				continue;
 			}
 
-			Vec3 lead = lead(this.me.pos(), ship.pos(), ship.moved(), GUN).subtract(eye);
-			double off = Math.toDegrees(Math.acos(Mth.clamp(lead.normalize().dot(way), -1.0, 1.0)));
-			// (Whoever aims at it directly means it too.)
-			Vec3 here = ship.pos().subtract(eye);
-			off = Math.min(off, Math.toDegrees(Math.acos(Mth.clamp(here.normalize().dot(way), -1.0, 1.0))) * 1.25);
+			Vec3 lead = meet(this.me.pos(), ship.pos(), ship.moved(), GUN);
+			double off = off(eye, way, ship, lead) - near(eye, ship);
 
-			if (off < least && lead.length() < 300.0) {
+			if (off < least && lead.distanceTo(eye) < 300.0) {
 				least = off;
 				best = ship;
 			}
 		}
 
-		return best == null ? eye.add(way.scale(190.0)) : lead(this.me.pos(), best.pos(), best.moved(), GUN);
+		this.fine = null;
+
+		if (best == null) {
+			return eye.add(way.scale(190.0));
+		}
+
+		Vec3 lead = meet(this.me.pos(), best.pos(), best.moved(), GUN);
+		this.fine = fine(eye, way, best, lead) ? best : null;
+		return this.fine != null ? lead : helped(eye, way, best, lead);
 	}
 
 	/** Whether nothing keeps the shield from coming back. */

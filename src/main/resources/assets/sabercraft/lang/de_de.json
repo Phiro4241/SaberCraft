@@ -199,6 +199,8 @@
   "sabercraft.option.planet.description": "Verwandelt den Himmel der Oberwelt in einen Star-Wars-Planeten: Himmels- und Nebelfarben, Dunst, Monde, Sonnen und Partikel. Gelände und Weltgenerierung bleiben unverändert. „Aus“ = normaler Himmel.",
   "sabercraft.option.planet_particles": "Schnee und Asche",
   "sabercraft.option.planet_particles.description": "Schneeflocken auf Hoth und fallende Asche auf Mustafar, nur unter freiem Himmel.",
+  "sabercraft.option.lamp_light": "Licht der Lampen",
+  "sabercraft.option.lamp_light.description": "Im zweiten Kapitel werfen Lampen, Feuer und Lichtschwerter ihr Licht dorthin, wo sie hängen: mit weichen Schatten und Glanz auf Metall. Ausschalten hilft schwachen Grafikkarten. Mit einem Shaderpaket übernimmt das Paket die Beleuchtung.",
   "sabercraft.option.planet_horizon": "Horizont und Details",
   "sabercraft.option.planet_horizon.description": "Ferne Landschaft am Horizont (Dünen, Riesenbäume, Eisberge, Vulkane mit Lava und Rauch, Hügel) und Details am Himmel: Luftverkehr über Coruscant, Polarlicht über Hoth, Wolken über Naboo. Nur in den Himmel gemalt, das Gelände bleibt unverändert.",
   "sabercraft.option.planet_shader_tint": "Planetenfarbe mit Shadern",

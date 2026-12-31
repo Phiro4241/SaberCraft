@@ -78,7 +78,8 @@ void main() {
 	float faces = dot(n, l);
 	float facing = clamp(faces * 0.86 + 0.14, 0.0, 1.0);
 	float edge = 1.0 - far * far / (reach * reach);
-	float falls = edge * edge / (0.35 + 0.30 * far * far) * 1.35;
+	float wide = far * 7.0 / reach;
+	float falls = edge * edge / (0.35 + 0.30 * wide * wide) * 1.35;
 	float light = falls * facing;
 
 	if (light * Tone[lamp].a < 0.004) {

@@ -84,6 +84,8 @@ abstract class Battle {
 		boolean show;
 		@Nullable Ship target;
 		@Nullable Ship from;
+		/** Whom it was aimed at very well. */
+		@Nullable Ship fine;
 		/** In a tunnel: about how far along. */
 		double along;
 
@@ -121,6 +123,8 @@ abstract class Battle {
 	/** A hit of the player's: since when, and whether it was the last one needed (for the HUD). */
 	int scored = 999;
 	boolean scoredKill;
+	/** And it was well aimed. */
+	boolean scoredFine;
 	private boolean lowTold;
 	/** Where the player looks in this frame (the picture must not wait for the next tick); not known: as in the last tick. */
 	private float liveYaw = Float.NaN;
@@ -232,6 +236,75 @@ abstract class Battle {
 		return at;
 	}
 
+	/** The same for a gun on the player's side: its bolts are a tick on their way when they are first looked at. */
+	static Vec3 meet(Vec3 from, Vec3 target, Vec3 moved, double bolt) {
+		Vec3 at = target;
+
+		for (int i = 0; i < 4; i++) {
+			at = target.add(moved.scale(Math.max(0.0, at.distanceTo(from) / bolt - 1.0)));
+		}
+
+		return at;
+	}
+
+	/**
+	 * How far (degrees) somebody aims past a ship that flies by: past its track, from where it was a moment ago to where
+	 * a bolt meets it. Whoever follows it with the sight, or aims a little ahead of it, means it.
+	 */
+	static double off(Vec3 eye, Vec3 way, Ship ship, Vec3 lead) {
+		return Math.toDegrees(Math.acos(Mth.clamp(track(eye, way, ship, lead).normalize().dot(way), -1.0, 1.0)));
+	}
+
+	/** The place on its track that lies nearest to the line of the sight, seen from the eye. */
+	private static Vec3 track(Vec3 eye, Vec3 way, Ship ship, Vec3 lead) {
+		Vec3 from = ship.pos().subtract(ship.moved().scale(LATE)).subtract(eye);
+		Vec3 to = lead.subtract(eye);
+		Vec3 best = to;
+		double most = -2.0;
+
+		for (int i = 0; i <= 12; i++) {
+			Vec3 at = from.lerp(to, i / 12.0);
+			double on = at.normalize().dot(way);
+
+			if (on > most) {
+				most = on;
+				best = at;
+			}
+		}
+
+		return best;
+	}
+
+	/** Where to send a bolt that is to meet it: not quite there if one aimed past its track. */
+	static Vec3 helped(Vec3 eye, Vec3 way, Ship ship, Vec3 lead) {
+		Vec3 on = track(eye, way, ship, lead);
+		return lead.add(way.scale(on.dot(way)).subtract(on).scale(LEFT));
+	}
+
+	/** So much is left of what one aims past the track of a ship. */
+	private static final double LEFT = 0.35;
+	/** What is near is large, and quick across the sight: so much further (degrees) one may aim past it. */
+	static double near(Vec3 eye, Ship ship) {
+		return Math.min(4.0, Math.toDegrees(ship.kind.radius / Math.max(12.0, ship.distance(eye))));
+	}
+
+	/** So many ticks somebody's hand is behind their eye. */
+	private static final double LATE = 5.0;
+	/** Whoever aims as well as that (degrees) at the point where the bolt meets it does more harm. */
+	static final double FINE = 1.5;
+	private static final float FINER = 1.5F;
+
+	static boolean fine(Vec3 eye, Vec3 way, Ship ship, Vec3 lead) {
+		if (ship.kind == Ship.Kind.LOCK || ship.kind == Ship.Kind.WINCH || ship.kind == Ship.Kind.REED || ship.kind == Ship.Kind.MINE) {
+			// (That is no art.)
+			return false;
+		}
+
+		Vec3 to = lead.subtract(eye);
+		double off = Math.toDegrees(Math.acos(Mth.clamp(to.normalize().dot(way), -1.0, 1.0)));
+		return off < Math.max(FINE, Math.toDegrees(ship.kind.radius * 0.7 / Math.max(1.0, to.length())));
+	}
+
 	private void bolts() {
 		for (Bolt bolt : List.copyOf(this.bolts)) {
 			if (bolt.torpedo) {
@@ -272,7 +345,8 @@ abstract class Battle {
 
 				double r = ship.kind.radius * 0.8 + (bolt.foe ? 0.0 : 1.1) + (bolt.torpedo ? 2.0 : 0.0);
 
-				if (near(a, b, ship.pos()) < r && (met == null || ship.pos().distanceToSqr(a) < met.pos().distanceToSqr(a))) {
+				// (Both move in this tick: seen from the ship, or a bolt well aimed goes past whatever is quick.)
+				if (near(a.add(ship.moved()), b, ship.pos()) < r && (met == null || ship.pos().distanceToSqr(a) < met.pos().distanceToSqr(a))) {
 					met = ship;
 				}
 			}
@@ -281,7 +355,9 @@ abstract class Battle {
 				this.bolts.remove(bolt);
 				Vec3 way = b.subtract(a).normalize();
 				Vec3 at = a.add(way.scale(Math.max(0.0, met.pos().subtract(a).dot(way) - met.kind.radius * 0.7)));
-				this.strike(met, bolt.damage, at, bolt.from == null, bolt.torpedo);
+				boolean fine = bolt.fine == met && bolt.fine != null;
+				this.scoredFine = bolt.from == null && fine;
+				this.strike(met, fine ? bolt.damage * FINER : bolt.damage, at, bolt.from == null, bolt.torpedo);
 			} else if (this.blocked(bolt, a, b)) {
 				this.bolts.remove(bolt);
 			}
@@ -339,7 +415,8 @@ abstract class Battle {
 		if (mine) {
 			this.scored = 0;
 			this.scoredKill = ship.health <= 0.0F;
-			this.out.sound(this.scoredKill ? "voyage.flight_kill" : "voyage.flight_hit", null, 0.55, 1.0);
+			this.out.sound(this.scoredKill ? "voyage.flight_kill" : "voyage.flight_hit", null, this.scoredFine ? 0.7 : 0.55, this.scoredFine ? 1.3 : 1.0);
+			this.sparks.flash(at, Math.min(3.4, ship.kind.radius * 0.9), this.scoredFine ? 0xFFE9A8 : 0xFFFFFF, 3);
 		}
 
 		if (ship.health <= 0.0F) {

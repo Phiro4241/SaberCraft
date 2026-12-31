@@ -772,6 +772,53 @@ public final class Destroyer {
 		return where + (Math.floorMod(i * 7919 + (int) seed * 104729, 97) / 97.0F - 0.5F) * 34.0F;
 	}
 
+	/** How thick the armour is, and how high a deck, where one looks into them. */
+	private static final float ARMOUR = 1.5F;
+	private static final float DECK = 7.0F;
+
+	/** The rooms of one column of the cut, deck over deck, each as deep as it broke, with floors and walls that have an edge. */
+	private static void rooms(MeshBuilder b, float x0, float x1, float z, int column, boolean toBow, long seed) {
+		float to = toBow ? 1.0F : -1.0F;
+		Vector3f out = new Vector3f(0.0F, 0.0F, to);
+		float low = Math.min(keel(x0, z), keel(x1, z));
+		float high = Math.max(roof(x0, z), roof(x1, z));
+
+		for (int j = Mth.floor(low / DECK); j * DECK < high; j++) {
+			float a0 = Math.max(j * DECK, keel(x0, z));
+			float a1 = Math.max(j * DECK, keel(x1, z));
+			float c0 = Math.min((j + 1) * DECK, roof(x0, z));
+			float c1 = Math.min((j + 1) * DECK, roof(x1, z));
+
+			if (c0 - a0 < 0.2F && c1 - a1 < 0.2F) {
+				continue;
+			}
+
+			c0 = Math.max(a0, c0);
+			c1 = Math.max(a1, c1);
+			int h = Math.floorMod((column * 73856093 ^ j * 19349663 ^ (int) seed * 83492791) >> 4, 9973);
+			float back = z - to * (2.5F + h % 11);
+			float dark = 1.0F - Math.abs(back - z) * 0.03F;
+			boolean corridor = h % 4 == 1;
+			hull(b).colour(shade(h % 9 == 0 ? 0xA88C76 : 0xB4B4B8, dark)).fit(corridor ? ShipsTiles.CORRIDOR : ShipsTiles.DECKS);
+			float v = corridor ? 0.0F : h % 6 / 8.0F;
+			b.quad(new Vector3f(x0, a0, back), new Vector3f(x1, a1, back), new Vector3f(x1, c1, back), new Vector3f(x0, c0, back), 0.0F, corridor ? 1.0F : v + 0.25F, corridor ? 1.0F : 0.5F, v, out);
+
+			if (corridor && h % 3 == 0) {
+				b.layer(Layer.GLOW).fullBright().colour(0xA07C48).fit(ShipsTiles.CORRIDOR_GLOW).quad(new Vector3f(x0, a0, back), new Vector3f(x1, a1, back), new Vector3f(x1, c1, back), new Vector3f(x0, c0, back), 0.0F, 1.0F, 1.0F, 0.0F, out);
+				hull(b);
+			}
+
+			b.colour(shade(0x86888E, dark)).tile(ShipsTiles.CAPITAL_TRENCH, 12.0F);
+			b.polyFacing(List.of(new Vector3f(x0, a0, back), new Vector3f(x1, a1, back), new Vector3f(x1, a1, z), new Vector3f(x0, a0, z)), new Vector3f(0.0F, 1.0F, 0.0F));
+			b.colour(shade(0x66686E, dark)).polyFacing(List.of(new Vector3f(x0, c0, back), new Vector3f(x1, c1, back), new Vector3f(x1, c1, z), new Vector3f(x0, c0, z)), new Vector3f(0.0F, -1.0F, 0.0F));
+			b.colour(shade(0x767880, dark)).polyFacing(List.of(new Vector3f(x0, a0, back), new Vector3f(x0, c0, back), new Vector3f(x0, c0, z), new Vector3f(x0, a0, z)), new Vector3f(1.0F, 0.0F, 0.0F));
+			b.polyFacing(List.of(new Vector3f(x1, a1, back), new Vector3f(x1, c1, back), new Vector3f(x1, c1, z), new Vector3f(x1, a1, z)), new Vector3f(-1.0F, 0.0F, 0.0F));
+			// (Where floor and wall tore.)
+			b.colour(0xA2A4AA).fit(ShipsTiles.PLATE).polyFacing(List.of(new Vector3f(x0, a0 - 0.35F, z), new Vector3f(x1, a1 - 0.35F, z), new Vector3f(x1, a1 + 0.35F, z), new Vector3f(x0, a0 + 0.35F, z)), out);
+			b.polyFacing(List.of(new Vector3f(x0 - 0.3F, a0, z), new Vector3f(x0 + 0.3F, a0, z), new Vector3f(x0 + 0.3F, c0, z), new Vector3f(x0 - 0.3F, c0, z)), out);
+		}
+	}
+
 	/** The cut through it: floors one over the other, beams and pipes that stand out. toBow: whether one looks at it from the bow's side. */
 	private static void section(MeshBuilder b, Look look, End end, boolean toBow, long seed) {
 		Random random = new Random(seed);
@@ -789,17 +836,20 @@ public final class Destroyer {
 
 			float a = Mth.clamp(x0, -w, w);
 			float c = Mth.clamp(x1, -w, w);
-			float in = toBow ? -3.0F : 3.0F;
-			hull(b).colour(0xB4B4B8).tile(ShipsTiles.DECKS, 16.0F);
-			b.polyFacing(List.of(new Vector3f(a, keel(a, z), z + in), new Vector3f(c, keel(c, z), z + in), new Vector3f(c, roof(c, z), z + in), new Vector3f(a, roof(a, z), z + in)), out);
+			rooms(b, a, c, z, i, toBow, seed);
+			// The armour over and under them, as thick as it is.
+			float front = z + out.z * 0.06F;
+			hull(b).colour(0xB0B2B8).tile(ShipsTiles.PLATE, 8.0F);
+			b.polyFacing(List.of(new Vector3f(a, roof(a, z) - ARMOUR, front), new Vector3f(c, roof(c, z) - ARMOUR, front), new Vector3f(c, roof(c, z), front), new Vector3f(a, roof(a, z), front)), out);
+			b.polyFacing(List.of(new Vector3f(a, keel(a, z), front), new Vector3f(c, keel(c, z), front), new Vector3f(c, keel(c, z) + ARMOUR, front), new Vector3f(a, keel(a, z) + ARMOUR, front)), out);
 
 			// The wall of a step to the next one.
 			float next = end.at((i + 1.5F) * 14.0F);
 
 			if (x1 < w && Math.abs(next - z) > 0.5F) {
-				float n0 = Math.min(next, z) - 3.0F;
-				float n1 = Math.max(next, z) + 3.0F;
-				b.colour(0x8E8E92).twoSided(true).polyFacing(List.of(new Vector3f(x1, keel(x1, n0), n0), new Vector3f(x1, keel(x1, n1), n1), new Vector3f(x1, roof(x1, n1), n1), new Vector3f(x1, roof(x1, n0), n0)), new Vector3f(1.0F, 0.0F, 0.0F)).twoSided(false);
+				float n0 = Math.min(next, z);
+				float n1 = Math.max(next, z);
+				b.colour(0x8E8E92).tile(ShipsTiles.CAPITAL_TRENCH, 16.0F).twoSided(true).polyFacing(List.of(new Vector3f(x1, keel(x1, n0), n0), new Vector3f(x1, keel(x1, n1), n1), new Vector3f(x1, roof(x1, n1), n1), new Vector3f(x1, roof(x1, n0), n0)), new Vector3f(1.0F, 0.0F, 0.0F)).twoSided(false);
 			}
 
 			for (int k = 0; k < 7; k++) {

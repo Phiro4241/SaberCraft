@@ -52,13 +52,14 @@ final class Parlour {
 		MistKit.seat(c, "stool", 534.4, y, 393.9, 90, 0, "tavern.2.seat");
 		c.prop("cups", 533.3, y + 0.76, 393.8, 0, 2);
 		c.prop("candles", 533.6, y + 0.76, 394.0, 0, 1);
-		c.prop("table_long", 540.0, y, 394.1, 0, 1);
-		c.prop("bench_wood", 540.0, y, 393.2, 0, 2);
-		c.mark("mist.tavern.3.seat", 539.6, y, 393.2, 0);
-		c.mark("mist.tavern.4.seat", 540.5, y, 393.2, 0);
-		c.prop("fish_plate", 539.5, y + 0.76, 394.0, 0, 0);
-		c.prop("cups", 540.6, y + 0.76, 394.1, 0, 0);
-		c.prop("bread", 540.1, y + 0.76, 394.2, 10, 2);
+		// (Between two ribs of the hull.)
+		c.prop("table_long", 541.2, y, 394.1, 0, 1);
+		c.prop("bench_wood", 541.2, y, 393.2, 0, 2);
+		c.mark("mist.tavern.3.seat", 540.8, y, 393.2, 0);
+		c.mark("mist.tavern.4.seat", 541.7, y, 393.2, 0);
+		c.prop("fish_plate", 540.7, y + 0.76, 394.0, 0, 0);
+		c.prop("cups", 541.8, y + 0.76, 394.1, 0, 0);
+		c.prop("bread", 541.3, y + 0.76, 394.2, 10, 2);
 		MistKit.against(c, "stove_iron", 539, y, 388, Direction.SOUTH, 1);
 		c.prop("chair_arm", 541.4, y, 388.7, 20, 1);
 		c.mark("mist.tavern.5.seat", 541.37, y, 388.79, 20);

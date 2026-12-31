@@ -59,6 +59,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
 public final class Shine {
 	/** At most so many lamps in one picture; the shader's lists are as long. */
 	private static final int MOST = 40;
+	private static final float SCREENS = 12.0F;
 	private static final int BYTES = 64 * 2 + 16 * 2 + 16 * 3 * MOST;
 	private static final int WARM = 0xFFB46C;
 	private static final int COLD = 0xD6E6FF;
@@ -146,7 +147,7 @@ public final class Shine {
 
 	/** How much weaker the plain light of the cells is while the lamps are painted (1: as ever). */
 	public static float plain() {
-		return on() ? 1.0F - 0.3F * takes : 1.0F;
+		return on() ? 1.0F - 0.24F * takes : 1.0F;
 	}
 
 	static void tick(Minecraft client) {
@@ -229,6 +230,12 @@ public final class Shine {
 			}
 
 			float wide = Mth.sqrt(glow.area());
+			if (glow.area() > 60.0F && !prop.type().id.startsWith("kelp")) {
+				// (A great light: the heart of a machine, the lamp of the quay.)
+				add(found, new Source(px, py, pz, glow.colour(), 17.0F, 2.1F));
+				continue;
+			}
+
 			add(found, new Source(px, py, pz, glow.colour(), Math.max(Math.min(8.0F, 2.6F + 2.8F * wide), most * 0.68F), Math.max(Math.min(0.9F, 0.3F + 0.4F * wide), most == 0 ? 0.0F : 0.3F + most * 0.055F)));
 		}
 
@@ -252,7 +259,7 @@ public final class Shine {
 
 			if (!lamp(bx - ox, by, bz - oz)) {
 				int bright = state.is(Blocks.LIGHT) ? state.getValue(BlockStateProperties.LEVEL) : state.getLightEmission();
-				add(found, new Source(bx + 0.5, by + 0.5, bz + 0.5, tone(bx - ox, by, bz - oz), 2.0F + bright * 0.5F, 0.2F + bright * 0.04F));
+				add(found, new Source(bx + 0.5, by + 0.5, bz + 0.5, tone(bx - ox, by, bz - oz), 2.0F + bright * 0.5F, 0.25F + bright * 0.045F));
 			}
 		}
 
@@ -272,7 +279,7 @@ public final class Shine {
 			double dz = one.z - other.z;
 
 			if (one.colour == other.colour && dx * dx + dy * dy + dz * dz < 4.5) {
-				found.set(i, new Source((one.x + other.x) / 2.0, (one.y + other.y) / 2.0, (one.z + other.z) / 2.0, one.colour, Math.max(one.reach, other.reach) + 0.4F, Math.min(1.3F, Math.max(one.strength, other.strength) + 0.1F)));
+				found.set(i, new Source((one.x + other.x) / 2.0, (one.y + other.y) / 2.0, (one.z + other.z) / 2.0, one.colour, Math.max(one.reach, other.reach) + 0.4F, Math.min(1.35F, Math.max(one.strength, other.strength) + 0.1F)));
 				return;
 			}
 		}
@@ -348,7 +355,7 @@ public final class Shine {
 		TO.set(OsmaraAir.projection()).mul(camera.viewRotationMatrix);
 		List<Picked> picked = new ArrayList<>();
 		// (By day, out in the open, a lamp hardly shows.)
-		float sky = Mth.clamp(1.0F - level.getSkyDarken() / 11.0F, 0.0F, 1.0F);
+		float sky = Mth.clamp((OsmaraSky.number(OsmaraClient.hour(partial), 0) - 0.34F) / 0.6F, 0.0F, 1.0F);
 
 		for (Section section : SECTIONS.values()) {
 			for (Source one : section.lights) {
@@ -394,6 +401,24 @@ public final class Shine {
 
 		picked.sort((a, b) -> Float.compare(b.worth, a.worth));
 		int count = Math.min(MOST, picked.size());
+		float all = 0.0F;
+
+		// (Not more than so many whole pictures painted over each other: the least of them fade out before that.)
+		for (int i = 0; i < count; i++) {
+			Picked p = picked.get(i);
+			float far = p.x * p.x + p.y * p.y + p.z * p.z;
+			all += Math.min((p.x1 - p.x0) * (p.y1 - p.y0) * 0.25F, p.of.reach * p.of.reach / Math.max(far, 0.1F));
+
+			if (all > SCREENS - 1.0F) {
+				if (all >= SCREENS) {
+					count = i;
+					break;
+				}
+
+				picked.set(i, new Picked(p.of, p.x, p.y, p.z, p.share * (SCREENS - all), p.worth, p.x0, p.y0, p.x1, p.y1));
+			}
+		}
+
 		paint(context.gameRenderer().mainRenderTarget(), picked, count, seconds);
 		drawn = count;
 	}
@@ -432,7 +457,8 @@ public final class Shine {
 	}
 
 	private static void pick(List<Picked> picked, Source one, float x, float y, float z, float share) {
-		float r = one.reach;
+		// (The last of its reach is too dim to be seen.)
+		float r = one.reach * 0.88F;
 		float far = Mth.sqrt(x * x + y * y + z * z);
 		float x0 = -1.0F;
 		float y0 = -1.0F;

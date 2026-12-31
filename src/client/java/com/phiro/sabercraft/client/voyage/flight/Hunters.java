@@ -96,7 +96,16 @@ final class Hunters {
 		SortieBattle b = this.of;
 
 		if (b.route != r || !b.within) {
-			this.leave(ship);
+			if (r.sky(ship.along) || ship.along > r.length() - 24.0) {
+				this.leave(ship);
+			} else if (b.fire > 0.0 || b.phase >= 2) {
+				// (She is out, and it comes down on whoever is still in there.)
+				b.burst(ship);
+			} else {
+				ship.dead = true;
+				b.ships.remove(ship);
+			}
+
 			return;
 		}
 
@@ -306,6 +315,12 @@ final class Hunters {
 	/** High over the way she is going to fly. */
 	private Vec3 above() {
 		double on = Math.min(this.way.length() - 10.0, this.of.along + 150.0);
+
+		// (Where it is open: what comes down from there does not come through a roof.)
+		while (on > this.of.along + 50.0 && !(this.way.sky(on) && this.way.sky(on + 24.0) && Wreckage.within(this.way.at(on + 24.0).z))) {
+			on -= 10.0;
+		}
+
 		return this.way.at(on).add(0.0, 135.0, 0.0);
 	}
 

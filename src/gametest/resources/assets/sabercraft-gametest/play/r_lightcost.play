@@ -1,0 +1,15 @@
+# Phase 34: what the light of the lamps costs (Shine), at the square by night and in fog with fire
+enter -
+hour 22.5
+at 276 87 241 -139 4
+wait 50
+lamps off
+perf
+lamps on
+perf
+tide 0.95
+wait 30
+lamps off
+perf
+lamps on
+perf

@@ -155,12 +155,14 @@ final class FlightHud implements HudElement {
 		if (b.scored < 7) {
 			float a = 1.0F - (b.scored + partial) / 7.0F;
 			int far = b.scoredKill ? 9 : 6;
+			int hit = b.scoredKill ? 0xFF5038 : b.scoredFine ? 0xFFD050 : 0xFFFFFF;
 
 			for (int i = 0; i < 4; i++) {
 				pose.pushMatrix();
 				pose.translate(cx + 0.5F, cy + 0.5F);
 				pose.rotate((float) (Math.PI / 2.0 * i));
-				g.fill(0, -far - 3, 1, -far + 1, with(a, b.scoredKill ? 0xFF5038 : 0xFFFFFF));
+				g.fill(-1, -far - 5, 2, -far + 2, with(a * 0.55F, 0x0A1018));
+				g.fill(0, -far - 4, 1, -far + 1, with(a, hit));
 				pose.popMatrix();
 			}
 		}
@@ -232,6 +234,14 @@ final class FlightHud implements HudElement {
 			boolean thing = ship.kind == Ship.Kind.LOCK || ship.kind == Ship.Kind.WINCH || ship.kind == Ship.Kind.REED;
 			boolean mine = ship.kind == Ship.Kind.MINE;
 
+			if (sortie != null && ship.kind == Ship.Kind.REED && ship.number < 9 && !sortie.blind() && !sortie.open(ship) && sortie.hall() && in) {
+				// (Shut: it is there, but nothing gets through; its brackets lie closed round it.)
+				float size = Mth.clamp((float) (ship.kind.radius * 1.2 * height / far), 5.0F, 40.0F);
+				this.bracket(g, p[0], p[1], size, with(ship.hit < 6 ? 0.9F : 0.45F, 0x9CB4C4));
+				g.fill(Math.round(p[0]) - 4, Math.round(p[1]), Math.round(p[0]) + 5, Math.round(p[1]) + 1, with(0.6F, 0x9CB4C4));
+				continue;
+			}
+
 			if (sortie != null && (sortie.blind() || !sortie.open(ship) || ship.kind == Ship.Kind.CLEANER) || mine && far > 150.0 || far > 460.0) {
 				continue;
 			}
@@ -249,7 +259,13 @@ final class FlightHud implements HudElement {
 					continue;
 				}
 
-				this.bracket(g, p[0], p[1], size, with(a, colour));
+				// (Just hit: the brackets light up and spring apart.)
+				boolean hit = ship.hit < 6;
+				this.bracket(g, p[0], p[1], hit ? size + 3.0F - ship.hit * 0.5F : size, hit ? with(1.0F, 0xFFFFFF) : with(a, colour));
+
+				if (ship.hit < 50 && ship.kind != Ship.Kind.SPRAT && ship.most > 0.0F) {
+					this.bar(g, Math.round(p[0]) - 12, Math.round(p[1] - size) - 6, 24, ship.health / ship.most, hit ? 0xFFFFFF : colour);
+				}
 
 				if (caught) {
 					this.caught(g, client.font, sortie, ship, p, size, far, partial);
@@ -258,7 +274,7 @@ final class FlightHud implements HudElement {
 				// Where to aim to meet it.
 				if (!thing && far < 260.0) {
 					Vec3 from = sortie == null ? Vec3.ZERO : sortie.me.pos(partial);
-					float[] lead = on(client, Battle.lead(from, at, ship.moved(), sortie == null ? 15.0 : PilotBattle.GUN), eye, width, height);
+					float[] lead = on(client, Battle.meet(from, at, ship.moved(), sortie == null ? 15.0 : PilotBattle.GUN), eye, width, height);
 
 					if (lead != null && Math.hypot(lead[0] - p[0], lead[1] - p[1]) > 4.0) {
 						this.diamond(g, lead[0], lead[1], 3, with(a, 0xFFD8A0));

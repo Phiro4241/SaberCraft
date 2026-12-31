@@ -121,6 +121,33 @@ final class VoyageAudit {
 		}
 	}
 
+	/** Up in space, in films as well: no ship flies through one of the large ones. */
+	private static void hulls(VoyageSession s) {
+		for (Actor hulk : s.actors()) {
+			if (hulk.hidden || !hulk.look.startsWith("hulk:")) {
+				continue;
+			}
+
+			for (Actor a : s.actors()) {
+				String kind = a.look.split(":")[0];
+
+				if (a == hulk || a.hidden || !Set.of("falcon", "freighter", "shuttle", "xwing", "tie", "petrel", "needle").contains(kind)) {
+					continue;
+				}
+
+				double wide = switch (kind) {
+					case "freighter" -> 12.0;
+					case "falcon" -> 14.0;
+					default -> 7.0;
+				};
+
+				if (com.phiro.sabercraft.client.voyage.flight.LaneCheck.inside(new Vec3(a.x, a.y, a.z), wide * a.scale, new Vec3(hulk.x, hulk.y, hulk.z), hulk.yaw, hulk.scale, hulk.look.charAt(5) - '0') && TOLD.put("hull " + a.key + hulk.key, a.key + " flies through " + hulk.key) == null) {
+					SaberCraft.LOGGER.warn("AUDIT {} flies through {} at {} {} {}", a.key, hulk.key, Math.round(a.x), Math.round(a.y), Math.round(a.z));
+				}
+			}
+		}
+	}
+
 	private static void tick(MinecraftServer server) {
 		if (!on || server.getPlayerList().getPlayers().isEmpty()) {
 			return;
@@ -137,6 +164,8 @@ final class VoyageAudit {
 			if (server.getTickCount() % 3 == 0) {
 				treads(s);
 			}
+
+			hulls(s);
 
 			if (!s.filming()) {
 				through(s);

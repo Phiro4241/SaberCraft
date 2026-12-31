@@ -61,6 +61,8 @@ final class Ship {
 	int dying;
 	Mode mode = Mode.HOLD;
 	int timer;
+	/** For how many ticks it has been inside a hull. */
+	int stuck;
 	@Nullable Ship target;
 	@Nullable Vec3 goal;
 	int burst;

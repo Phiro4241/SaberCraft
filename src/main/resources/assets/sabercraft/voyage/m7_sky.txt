@@ -62,13 +62,13 @@ $m7.s3.safe = Ich habe ihn. Er blutet und redet ununterbrochen, also geht es ihm
 $m7.s3.safe2 = Links neben dir ist jetzt keiner mehr. Pass gut auf dich auf. | There's nobody on your left now. Take good care of yourself.
 
 # --- The Ear.
-$m7.s4.go = Ab hier hört uns das Ohr. Hör gut zu: Drinnen sind vier große Zungen aus Metall. Zerschieß sie, wenn sie ... | From here the Ear can hear us. Listen: inside there are four big metal reeds. Shoot them when they ...
-$m7.s4.quiet = ... hörst du mich? ... die Zungen ... nur wenn sie offen ... | ... can you hear me? ... the reeds ... only when they're open ...
+$m7.s4.go = Ab hier hört uns das Ohr. Hör gut zu: Drinnen stehen vier große Sendeplatten hinter Klappen. Schieß auf sie, sobald sie ... | From here the Ear can hear us. Listen: inside there are four big transmitter plates behind shutters. Shoot them as soon as they ...
+$m7.s4.quiet = ... hörst du mich? ... die Platten ... nur wenn die Klappen offen ... | ... can you hear me? ... the plates ... only when the shutters are open ...
 $m7.s4.in = Kestrels Funk ist weg. Jetzt bin ich allein. | I've lost Kestrel's signal. I'm on my own now.
 $m7.s4.shut = Vor mir schließt sich etwas. | Something's closing up ahead.
 $m7.s4.cling = Da hat sich etwas am Rumpf festgebissen! | Something's got its teeth into the hull!
 $m7.s4.off = Weg ist es. | Got rid of it.
-$m7.s4.hall = Das sind die vier Zungen. Durch die läuft jeder Funkspruch, der den Planeten verlässt. | Those are the four reeds. Every signal that leaves the planet runs through them.
+$m7.s4.hall = Das sind die vier Sendeplatten. Über die läuft jeder Funkspruch, der den Planeten verlässt. | Those are the four transmitter plates. Every signal that leaves the planet runs through them.
 $m7.s4.silence = Alles ist aus. Sogar mein Antrieb. | Everything's gone dead. Even my engines.
 $m7.s4.song = Das ist unser Lied. Wieso spielt eine Abhörstation unser Lied? | That's our song. Why is a listening station playing our song?
 $m7.s4.song2 = Sie hat es aufgezeichnet. Sie haben die ganze Zeit nach diesem Lied gesucht. Nach uns. | It recorded it. All this time they've been listening for this song. For us.

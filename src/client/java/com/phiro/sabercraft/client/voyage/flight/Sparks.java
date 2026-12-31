@@ -17,6 +17,8 @@ import com.phiro.sabercraft.client.interior.tiles.ShipsTiles;
 /** Phase 34: fire, sparks, scrap and rings of light where something is hit in space. */
 final class Sparks {
 	private static final int MOST = 420;
+	/** No flash or cloud is wider than this part of its distance (each way from its middle). */
+	private static final float WIDEST = 0.42F;
 	private static final int[] PUFFS = {EffectsTiles.PUFF_A, EffectsTiles.PUFF_B, EffectsTiles.PUFF_C};
 
 	private enum Sort {
@@ -175,7 +177,8 @@ final class Sparks {
 	}
 
 	/** right and up: those of the camera. */
-	void draw(MeshBuilder b, float partial, Vector3f right, Vector3f up) {
+	/** (What goes up right before one's eyes stays small enough to see past it: who comes next, and the way.) */
+	void draw(MeshBuilder b, float partial, Vector3f right, Vector3f up, Vec3 eye) {
 		Vector3f to = new Vector3f(right).cross(up).negate();
 
 		for (One o : this.all) {
@@ -188,17 +191,18 @@ final class Sparks {
 			float x = (float) (o.x + o.vx * (partial - 1.0F));
 			float y = (float) (o.y + o.vy * (partial - 1.0F));
 			float z = (float) (o.z + o.vz * (partial - 1.0F));
+			float most = (float) eye.distanceTo(new Vec3(x, y, z)) * WIDEST;
 
 			switch (o.sort) {
 				case FLASH -> {
 					float k = (1.0F - t) * (1.0F - t);
 					b.layer(Layer.LIGHT).fullBright().fit(EffectsTiles.DOT).colour(shade(o.colour, k));
-					board(b, x, y, z, o.size * (1.0F + o.grows * age), o.turn, right, up, to);
+					board(b, x, y, z, Math.min(most, o.size * (1.0F + o.grows * age)), o.turn, right, up, to);
 				}
 				case FIRE -> {
 					float k = (1.0F - t);
 					int hot = mix(0xFFF0C0, mix(o.colour, 0x8A2A10, Math.min(1.0F, t * 1.2F)), Math.min(1.0F, t * 3.0F));
-					float r = o.size * (0.5F + 0.9F * (float) Math.sqrt(t) + o.grows * age);
+					float r = Math.min(most * 0.8F, o.size * (0.5F + 0.9F * (float) Math.sqrt(t) + o.grows * age));
 					b.layer(Layer.HOLO).fullBright().fit(PUFFS[o.tile]).colourAlpha(Math.round(Math.min(1.0F, k * 1.5F) * 235.0F) << 24 | hot);
 					board(b, x, y, z, r, o.turn, right, up, to);
 					b.layer(Layer.LIGHT).fit(EffectsTiles.DOT).colour(shade(hot, k * 0.35F));
@@ -207,7 +211,7 @@ final class Sparks {
 				case SMOKE -> {
 					float k = (float) Math.sin(Math.PI * Math.sqrt(t)) * 0.5F;
 					b.layer(Layer.HOLO).fullBright().fit(PUFFS[o.tile]).colourAlpha(Math.round(k * 255.0F) << 24 | o.colour);
-					board(b, x, y, z, o.size * (0.6F + 0.9F * t + o.grows * age * 0.3F), o.turn, right, up, to);
+					board(b, x, y, z, Math.min(most * 0.8F, o.size * (0.6F + 0.9F * t + o.grows * age * 0.3F)), o.turn, right, up, to);
 				}
 				case RING -> {
 					float k = (1.0F - t) * (1.0F - t);

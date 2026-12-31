@@ -27,7 +27,7 @@ public final class RibValleyProps {
 		PropType.declare("ribs_rack", -1.2, 1, -0.2, 1.2, 2, -0.05, -1.2, 0, -0.15, 1.2, 1, 0.1);
 		PropType.declare("ribs_totem", -0.45, 0, -0.45, 0.45, 0.6, 0.55, -0.2, 0.6, -0.2, 0.25, 2.9, 0.25, -0.4, 1.3, -0.35, 0.35, 1.9, 0.5, -0.35, 2.25, -0.25, 0.35, 2.8, 0.55);
 		PropType.declare("ribs_trophy", -0.15, 0.0, -0.15, 0.15, 1.9, 0.15);
-		PropType.declare("ribs_tripod");
+		PropType.declare("ribs_tripod", -0.55, 0, -0.55, 0.55, 1.2, 0.55);
 		PropType.declare("ribs_post", -0.2, 0.0, -0.25, 0.2, 2.6, 0.15);
 		PropType.declare("ribs_post_off", -0.2, 0.0, -0.25, 0.2, 2.6, 0.15);
 		PropType.declare("ribs_nest");

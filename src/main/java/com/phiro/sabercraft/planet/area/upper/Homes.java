@@ -74,13 +74,13 @@ final class Homes {
 		a.l("lantern_hung", -0.9, 2, 1.4, 0, 2).mark("upper.house1.in", 1.6, 0, 1.0, 90).mark("upper.house1.table.seat", -1.9, 0, 1.6, -90);
 		// Middle: a bed under charts.
 		At b = a.up(4);
-		b.p("bed_wood", -2.6, 0, 1.4, 0, 1).p("table_side", -1.4, 0, 0.6, 0, 1).l("lamp_table", -1.4, 0.62, 0.6, 0, 1).p("wardrobe", 0.4, 0, 3.9, 180, 0).p("map_wall", -3.6, 1.2, -1.4, -90, 2).p("chest", -1.0, 0, -3.2, 0, 1).p("clock_wall", -0.6, 1.4, -3.9, 0, 0);
+		b.p("bed_wood", -2.6, 0, 1.4, 0, 1).p("table_side", -1.4, 0, 0.6, 0, 1).l("lamp_table", -1.4, 0.62, 0.6, 0, 1).p("wardrobe", 0.4, 0, 3.9, 180, 0).p("map_wall", -3.6, 1.2, 0.0, -90, 2).p("chest", -1.0, 0, -3.2, 0, 1).p("clock_wall", -0.6, 1.4, -3.9, 0, 0);
 		b.p("rug_round", -0.6, 0.01, 1.6, 0, 1).p("books_stack", -3.2, 0, -0.4, 60, 2).p("picture", 1.4, 1.2, 3.8, 160, 3).l("lantern_hung", 1.2, 2, 1.4, 0, 0);
 		b.mark("upper.house1.bed", -2.6, 0.55, 1.4, 0);
 		// Top: the world as it was. Light from all sides.
 		At t = a.up(8);
 		t.p("table_long", -1.4, 0, 1.2, 90, 2).p("globe_sea", -3.0, 0, -1.6, 0, 0).p("upper_telescope", 0.2, 0, 3.0, 0, 0).p("upper_telescope", -3.2, 0, 2.2, 60, 0).p("desk_papers", -0.6, 0, -2.9, 0, 0).p("stool", -0.6, 0, -1.7, 180, 1);
-		t.p("map_wall", 3.1, 1.0, 2.6, 135, 0).p("books_stack", -1.4, 0.77, 0.4, 0, 0).p("shells", -1.3, 0.77, 2.0, 0, 1).p("basket", 2.2, 0, 3.0, 0, 3).l("lantern", -1.4, 0.77, 1.4, 0, 0).l("lamp_oil_hung", 0.0, 4, 0.0, 0, 1);
+		t.p("books_stack", -1.4, 0.77, 0.4, 0, 0).p("shells", -1.3, 0.77, 2.0, 0, 1).p("basket", 2.2, 0, 3.0, 0, 3).l("lantern", -1.4, 0.77, 1.4, 0, 0).l("lamp_oil_hung", 0.0, 4, 0.0, 0, 1);
 		t.p("sign_scratch", -3.9, 0.3, 0.0, -90, 1).mark("find.upper.3", -2.6, 0, -0.4, 90).mark("upper.house1.maps", 0.2, 0, 1.4, 90);
 		c.mark("upper.house1.door", 192.6, y, 211.5, 90);
 		c.zone("in.upper.house1", 181, y - 0.5, 207, 190, y + 13, 216, true);

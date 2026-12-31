@@ -182,7 +182,7 @@ public final class FlightPreview {
 			return new Eye2(this.yaw, Math.min(this.pitch, -4.0F), false);
 		}
 
-		Vec3 to = Battle.lead(eye, best.pos(), best.moved(), 15.0).subtract(eye);
+		Vec3 to = Battle.meet(eye, best.pos(), best.moved(), 15.0).subtract(eye);
 		return new Eye2((float) Math.toDegrees(Math.atan2(-to.x, to.z)), (float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())), to.length() < 220.0 && best.kind != Ship.Kind.RAM);
 	}
 

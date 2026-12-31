@@ -1,0 +1,7 @@
+# The way up, as its films show it: nobody flies through anybody, no clouds of the world below up there.
+enter m7.off c2.hale.saved
+lang de
+wait 4; shots r_off 1
+shots r_boats 3
+shots r_rise 4
+film m7.tall; shots r_tall 1

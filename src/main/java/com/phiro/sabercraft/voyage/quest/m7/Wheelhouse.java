@@ -25,13 +25,20 @@ public final class Wheelhouse {
 		return thing;
 	}
 
-	/** What hangs about up there. */
+	/**
+	 * What hangs about up there, as it is in the fight that follows: two whole ships, level and side by side, the
+	 * chain of posts between them, and behind that the broken one in one line, its bow in front of the rest. All
+	 * of it well beyond everything that flies in the films ({@code FilmLanes} looks after that).
+	 */
 	static void sky(VoyageSession s) {
-		thing(s, "m7.hulk.1", "hulk:1", Where.space(-150.0, 96.0, 330.0, 64.0F)).roll = 24.0F;
-		thing(s, "m7.hulk.2", "hulk:2", Where.space(210.0, 150.0, 420.0, -40.0F)).roll = -38.0F;
-		thing(s, "m7.fence.1", "fence", Where.space(330.0, 40.0, 560.0, 0.0F));
-		thing(s, "m7.fence.2", "fence", Where.space(180.0, 40.0, 640.0, 0.0F));
-		thing(s, "m7.fence.3", "fence", Where.space(20.0, 40.0, 690.0, 0.0F));
+		thing(s, "m7.hulk.3", "hulk:0", Where.space(-400.0, 172.0, 720.0, 180.0F));
+		thing(s, "m7.hulk.4", "hulk:0", Where.space(400.0, 172.0, 720.0, 180.0F));
+		thing(s, "m7.hulk.1", "hulk:1", Where.space(0.0, 120.0, 840.0, 180.0F)).roll = 7.0F;
+		thing(s, "m7.hulk.2", "hulk:2", Where.space(6.0, 116.0, 800.0, 180.0F)).roll = -4.0F;
+
+		for (int i = 0; i < 4; i++) {
+			thing(s, "m7.fence." + (i + 1), "fence", Where.space(-240.0 + i * 160.0, 64.0, 580.0, 0.0F));
+		}
 	}
 
 	static Actor ship(VoyageSession s, boolean inside) {

@@ -84,13 +84,13 @@ public final class OsmaraSky {
 			return number(hour, 0) * (1.0F - 0.25F * OsmaraClient.weather(partial)) * (1.0F - 0.4F * grey);
 		}
 
-		// (Where the air is painted over the picture, its own stars and clouds are in it.)
+		// (Where the air is painted over the picture, its own stars and clouds are in it. Out in space there are none, whatever draws the sky there.)
 		if (attribute == EnvironmentAttributes.STAR_BRIGHTNESS) {
 			return OsmaraAir.painting() ? 0.0F : number(hour, 1) * (1.0F - closed(partial));
 		}
 
 		if (attribute == EnvironmentAttributes.CLOUD_COLOR) {
-			return OsmaraAir.painting() ? 0 : fade(argb(hour, 4), 1.0F - 0.9F * closed(partial));
+			return OsmaraAir.painting() || OsmaraClient.space() ? 0 : fade(argb(hour, 4), 1.0F - 0.9F * closed(partial));
 		}
 
 		if (attribute == EnvironmentAttributes.FOG_START_DISTANCE) {

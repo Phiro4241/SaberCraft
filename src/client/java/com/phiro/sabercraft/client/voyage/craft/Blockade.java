@@ -36,9 +36,9 @@ public final class Blockade {
 
 	static void previewReed(MeshBuilder b) {
 		b.space(SpaceSky.SUN, 0.5F).scale(0.35F, 0.35F, 0.35F).translate(-10.0, 4.0, 0.0);
-		reed(b, 1.0F, 0.3F, false, 1.0F, false);
+		reed(b, 1.0F, 0.3F, 0.0F, 1.0F, 0.6F, false);
 		b.translate(24.0, 0.0, 0.0);
-		reed(b, 0.0F, 0.0F, false, 1.0F, false);
+		reed(b, 0.0F, 0.0F, 0.0F, 1.0F, 1.0F, false);
 	}
 
 	static void previewFork(MeshBuilder b) {
@@ -175,63 +175,184 @@ public final class Blockade {
 	}
 
 	/**
-	 * A reed of the relay: it stands from the wall (at -y) into the hall and sounds. open 0..1: how far its
-	 * shutters are open; swing: how far it swings now (-1..1); dead: burnt, still.
+	 * A transmitter plate of the relay: it stands on a foot bolted to the wall (at -y) and reaches into the hall. A thick
+	 * copper plate in a steel frame, with lamps down its edges, inside four armoured shutters on hinges.
+	 *
+	 * @param open   0..1: how far its shutters are open
+	 * @param swing  how far the plate swings now (-1..1)
+	 * @param struck 1..0: it was hit just now
+	 * @param health 1..0: so many of its lamps still burn
+	 * @param dead   burnt and broken off, its shutters hang
 	 */
-	public static void reed(MeshBuilder b, float open, float swing, boolean struck, float seconds, boolean dead) {
-		b.layer(Layer.SOLID).fullBright().colour(dead ? 0x3A3C40 : 0x8C9098).fit(ShipsTiles.CAPITAL_TRENCH).can(new Vector3f(0.0F, -12.0F, 0.0F), new Vector3f(0.0F, 7.0F, 0.0F), 7.0F, 5.4F, 12, 4.0F, false, true);
-		// The tongue: a long thin plate of copper, clamped at its foot.
-		int parts = 6;
-		Vector3f[] line = new Vector3f[parts + 1];
+	public static void reed(MeshBuilder b, float open, float swing, float struck, float seconds, float health, boolean dead) {
+		int steel = dead ? 0x3C3E42 : 0x8C9098;
+		int copper = dead ? 0x4A3C32 : Speeder.shade(0xFFDCA8, 0.86F + 0.14F * struck);
+		b.layer(Layer.SOLID).fullBright();
+		// The foot: a block on the wall, fins that carry it, bolts, a collar round the plate.
+		b.colour(dead ? 0x34363A : 0x6E7278).fit(ShipsTiles.CAPITAL_TRENCH).can(new Vector3f(0.0F, -14.0F, 0.0F), new Vector3f(0.0F, 4.0F, 0.0F), 10.0F, 9.2F, 12, 5.0F, false, true);
+		b.colour(steel).fit(ShipsTiles.PLATE).can(new Vector3f(0.0F, -10.0F, 0.0F), new Vector3f(0.0F, 4.0F, 0.0F), 7.4F, 6.4F, 12, 4.0F, false, true);
+		b.colour(dead ? 0x3A342C : 0xC89A3C).fit(ShipsTiles.STRIPES).can(new Vector3f(0.0F, -6.0F, 0.0F), new Vector3f(0.0F, 0.9F, 0.0F), 7.0F, 7.0F, 12, 3.0F, true, true);
 
-		for (int i = 0; i <= parts; i++) {
-			float t = i / (float) parts;
-			line[i] = new Vector3f(swing * 1.9F * t * t, -5.0F + 15.0F * t, 0.0F);
-		}
+		for (int i = 0; i < 8; i++) {
+			b.push().rotateY(45.0F * i);
 
-		b.fit(ShipsTiles.COPPER).colour(dead ? 0x4A4038 : struck ? 0xFFFFFF : 0xF0C890);
-
-		for (int i = 0; i < parts; i++) {
-			float w0 = 2.0F + 0.8F * i / parts;
-			float w1 = 2.0F + 0.8F * (i + 1) / parts;
-
-			for (int face = -1; face <= 1; face += 2) {
-				Vector3f o = new Vector3f(face * 0.28F, 0.0F, 0.0F);
-				b.quad(new Vector3f(line[i + 1]).add(o).add(0.0F, 0.0F, -w1), new Vector3f(line[i + 1]).add(o).add(0.0F, 0.0F, w1), new Vector3f(line[i]).add(o).add(0.0F, 0.0F, w0), new Vector3f(line[i]).add(o).add(0.0F, 0.0F, -w0), 0, 0, 1, 1,
-						new Vector3f(face, 0.0F, 0.0F));
-				Vector3f z = new Vector3f(0.0F, 0.0F, face);
-				b.quad(new Vector3f(line[i + 1]).add(0.28F, 0.0F, face * w1), new Vector3f(line[i + 1]).add(-0.28F, 0.0F, face * w1), new Vector3f(line[i]).add(-0.28F, 0.0F, face * w0), new Vector3f(line[i]).add(0.28F, 0.0F, face * w0), 0, 0, 0.2F, 1, z);
-			}
-		}
-
-		if (!dead) {
-			// It is seen twice where it turns round, as every string is.
-			b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.STREAK);
-
-			for (int k = -1; k <= 1; k += 2) {
-				b.colour(Speeder.shade(0xFFC070, 0.35F + 0.35F * open));
-				b.quad(new Vector3f(k * 2.1F, 10.0F, -2.8F), new Vector3f(k * 2.1F, 10.0F, 2.8F), new Vector3f(0.0F, -5.0F, 2.0F), new Vector3f(0.0F, -5.0F, -2.0F), 0.2F, 0.1F, 0.8F, 0.9F, new Vector3f(k, 0.0F, 0.0F));
-			}
-
-			b.twoSided(false).layer(Layer.GLOW).fit(ShipsTiles.LAMP).colour(Speeder.shade(0xFFC878, 0.45F + 0.55F * open)).can(new Vector3f(0.0F, -5.4F, 0.0F), new Vector3f(0.0F, 0.7F, 0.0F), 3.4F, 3.0F, 12, 1.0F, false, true);
-			Loft.halo(b, 0.0F, 2.0F, 0.0F, 6.0F + 8.0F * open, Speeder.shade(0xC87A38, 0.25F + 0.6F * open));
-		}
-
-		// Its shutters: four staves that lie round it, and stand away from it when it breathes out.
-		for (int i = 0; i < 4; i++) {
-			b.push().rotateY(45.0F + 90.0F * i).translate(0.0, -5.0, 3.4).rotateX(dead ? 64.0F + i * 9.0F : open * 58.0F);
-			b.layer(Layer.SOLID).fullBright().colour(dead ? 0x45484C : 0xC8C6BC).fit(ShipsTiles.STATION);
-			b.quad(new Vector3f(-3.6F, 0.0F, 0.6F), new Vector3f(3.6F, 0.0F, 0.6F), new Vector3f(2.2F, 17.0F, -1.6F), new Vector3f(-2.2F, 17.0F, -1.6F), 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, 1.0F));
-			b.colour(dead ? 0x34363A : 0x74787C).fit(ShipsTiles.CAPITAL_TRENCH).quad(new Vector3f(-3.6F, 0.0F, 0.0F), new Vector3f(3.6F, 0.0F, 0.0F), new Vector3f(2.2F, 17.0F, -2.2F), new Vector3f(-2.2F, 17.0F, -2.2F), 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, -1.0F));
-
-			for (int side = -1; side <= 1; side += 2) {
-				b.quad(new Vector3f(side * 3.6F, 0.0F, 0.6F), new Vector3f(side * 3.6F, 0.0F, 0.0F), new Vector3f(side * 2.2F, 17.0F, -2.2F), new Vector3f(side * 2.2F, 17.0F, -1.6F), 0, 0, 0.2F, 1, new Vector3f(side, 0.0F, 0.0F));
+			if (i % 2 == 0) {
+				b.colour(steel).tile(ShipsTiles.PLATE, 8.0F).box(-0.6, -14.0, 5.6, 0.6, -6.6, 8.6);
+				b.colour(dead ? 0x2E3034 : 0x4A4E54).fit(ShipsTiles.PLATE).pipe(0.55F, 6, 3.4F, -10.4F, 6.4F, 5.2F, -11.0F, 9.6F, 5.8F, -14.0F, 11.4F);
+			} else {
+				b.colour(dead ? 0x44464A : 0xB8BABE).fit(ShipsTiles.PLATE).box(-0.7, -10.2, 7.8, 0.7, -9.3, 9.2);
 			}
 
 			b.pop();
 		}
 
+		// The plate: thick copper, bars across it, a steel frame round it.
+		int parts = dead ? 3 : 6;
+		Vector3f[] line = new Vector3f[7];
+
+		for (int i = 0; i <= 6; i++) {
+			float t = i / 6.0F;
+			line[i] = new Vector3f(dead ? 3.4F * t * t : swing * 1.6F * t * t, -5.4F + 15.4F * t, 0.0F);
+		}
+
+		for (int i = 0; i < parts; i++) {
+			float w = 2.5F;
+			// (Where it broke off: slanting.)
+			Vector3f up0 = new Vector3f(line[i + 1]);
+			Vector3f up1 = new Vector3f(line[i + 1]);
+
+			if (dead && i == parts - 1) {
+				up0.add(0.5F, 1.8F, 0.0F);
+				up1.add(-0.4F, -1.4F, 0.0F);
+			}
+
+			slab(b.colour(i % 2 == 0 ? copper : Speeder.shade(copper, 0.9F)), ShipsTiles.COPPER, line[i], line[i], up0, up1, w, 0.5F);
+			// Its frame.
+			b.colour(dead ? 0x34363A : Speeder.shade(0xD8DADE, 0.8F + 0.2F * struck)).fit(ShipsTiles.PLATE);
+
+			for (int side = -1; side <= 1; side += 2) {
+				Vector3f p = new Vector3f(line[i]).add(0.0F, 0.0F, side * w);
+				Vector3f q = new Vector3f(side < 0 ? up0 : up1).add(0.0F, 0.0F, side * w);
+				b.pipe(0.72F, 4, p.x, p.y, p.z, q.x, q.y, q.z);
+			}
+
+			if (i > 0) {
+				b.pipe(0.62F, 4, line[i].x, line[i].y, -w - 0.4F, line[i].x, line[i].y, w + 0.4F);
+			}
+		}
+
+		if (!dead) {
+			b.pipe(0.8F, 4, line[6].x, line[6].y, -3.2F, line[6].x, line[6].y, 3.2F);
+			// Down each edge its lamps: as many burn as it still has strength for.
+			int lit = Math.max(1, (int) Math.ceil(health * 5.0F));
+			int colour = health > 0.67F ? 0xFFB648 : health > 0.34F ? 0xFF8030 : 0xFF4028;
+			boolean on = health > 0.34F || seconds * 5.0F % 2.0F < 1.2F;
+
+			for (int i = 0; i < 5; i++) {
+				Vector3f m = new Vector3f(line[i]).lerp(line[i + 1], 0.75F);
+				boolean burns = i < lit && on;
+
+				for (int side = -1; side <= 1; side += 2) {
+					for (int face = -1; face <= 1; face += 2) {
+						b.layer(burns ? Layer.GLOW : Layer.SOLID).fullBright().fit(ShipsTiles.LAMP).colour(burns ? Speeder.shade(colour, 0.5F + 0.5F * open) : 0x2A2622);
+						b.box(m.x + face * 0.55F - 0.25F, m.y - 0.75F, side * 1.65F - 0.4F, m.x + face * 0.55F + 0.25F, m.y + 0.75F, side * 1.65F + 0.4F);
+					}
+				}
+			}
+
+			// It is seen twice where it turns round, as every string is.
+			b.layer(Layer.LIGHT).fullBright().twoSided(true).fit(EffectsTiles.STREAK);
+
+			for (int k = -1; k <= 1; k += 2) {
+				b.colour(Speeder.shade(colour, 0.30F + 0.40F * open));
+				b.quad(new Vector3f(k * 1.9F, 10.0F, -2.8F), new Vector3f(k * 1.9F, 10.0F, 2.8F), new Vector3f(0.0F, -5.0F, 2.0F), new Vector3f(0.0F, -5.0F, -2.0F), 0.2F, 0.1F, 0.8F, 0.9F, new Vector3f(k, 0.0F, 0.0F));
+			}
+
+			b.twoSided(false).layer(Layer.GLOW).fit(ShipsTiles.LAMP).colour(Speeder.shade(colour, 0.45F + 0.55F * open)).can(new Vector3f(0.0F, -5.1F, 0.0F), new Vector3f(0.0F, 0.6F, 0.0F), 3.6F, 3.2F, 12, 1.0F, false, true);
+			Loft.halo(b, 0.0F, 3.0F, 0.0F, 5.0F + 11.0F * open, Speeder.shade(colour, 0.18F + 0.62F * open));
+
+			if (struck > 0.0F) {
+				Loft.halo(b, 0.0F, 4.0F, 0.0F, 17.0F, Speeder.shade(0xFFFFFF, 0.85F * struck));
+			}
+		} else {
+			// (Embers in the break.)
+			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Speeder.shade(0xFF5020, 0.45F + 0.25F * (float) Math.sin(seconds * 3.0F)));
+			b.box(line[3].x - 0.5F, line[3].y - 0.3F, -1.6F, line[3].x + 0.4F, line[3].y + 0.2F, 0.4F);
+		}
+
+		// Its shutters: together they shut to a tower with a lid, and stand away from it when it breathes out.
+		for (int i = 0; i < 4; i++) {
+			if (dead && i == 2) {
+				// (That one has been torn off.)
+				continue;
+			}
+
+			b.push().rotateY(45.0F + 90.0F * i).translate(0.0, -5.4, 4.6).rotateX(dead ? 72.0F + i * 14.0F : open * 60.0F);
+			shutter(b, dead, dead ? 0.0F : open);
+			b.pop();
+		}
+
 		b.layer(Layer.SOLID).worldLight().white();
+	}
+
+	/** A slab between two heights: its middle below and above (left and right edge may differ there), half as wide (z) and half as thick (x). */
+	private static void slab(MeshBuilder b, int tile, Vector3f low0, Vector3f low1, Vector3f up0, Vector3f up1, float wide, float thick) {
+		b.fit(tile);
+
+		for (int face = -1; face <= 1; face += 2) {
+			b.quad(new Vector3f(up0).add(face * thick, 0.0F, -wide), new Vector3f(up1).add(face * thick, 0.0F, wide), new Vector3f(low1).add(face * thick, 0.0F, wide), new Vector3f(low0).add(face * thick, 0.0F, -wide), 0, 0, 1, 1, new Vector3f(face, 0.0F, 0.0F));
+			Vector3f u = face < 0 ? up0 : up1;
+			Vector3f l = face < 0 ? low0 : low1;
+			b.quad(new Vector3f(u).add(thick, 0.0F, face * wide), new Vector3f(u).add(-thick, 0.0F, face * wide), new Vector3f(l).add(-thick, 0.0F, face * wide), new Vector3f(l).add(thick, 0.0F, face * wide), 0, 0, 0.2F, 1, new Vector3f(0.0F, 0.0F, face));
+		}
+
+		b.quad(new Vector3f(up0).add(-thick, 0.0F, -wide), new Vector3f(up0).add(thick, 0.0F, -wide), new Vector3f(up1).add(thick, 0.0F, wide), new Vector3f(up1).add(-thick, 0.0F, wide), 0, 0, 0.2F, 1, new Vector3f(0.0F, 1.0F, 0.0F));
+	}
+
+	/** One shutter: it stands on its hinge at the origin, its outer side towards +z, and gets narrower upwards. */
+	private static void shutter(MeshBuilder b, boolean dead, float open) {
+		float high = 17.6F;
+		// (Half as wide below and above; how far out its faces lie there.)
+		float w0 = 4.6F;
+		float w1 = 2.9F;
+		float lean = -1.7F;
+		float thick = 0.9F;
+		int pale = dead ? 0x4A4A4A : 0xD2CDC0;
+		int inner = dead ? 0x2C2E32 : 0x5C6066;
+		b.layer(Layer.SOLID).fullBright();
+		Vector3f[] out = {new Vector3f(-w0, 0.0F, 0.0F), new Vector3f(w0, 0.0F, 0.0F), new Vector3f(w1, high, lean), new Vector3f(-w1, high, lean)};
+		Vector3f[] in = {new Vector3f(-w0 + thick, 0.0F, -thick), new Vector3f(w0 - thick, 0.0F, -thick), new Vector3f(w1 - thick, high, lean - thick), new Vector3f(-w1 + thick, high, lean - thick)};
+		b.colour(pale).fit(ShipsTiles.STATION).quad(out[3], out[2], out[1], out[0], 0, 0, 1, 1, new Vector3f(0.0F, 0.1F, 1.0F));
+		b.colour(inner).fit(ShipsTiles.INNER).quad(in[2], in[3], in[0], in[1], 0, 0, 1, 1, new Vector3f(0.0F, 0.0F, -1.0F));
+		b.colour(dead ? 0x3A3C40 : 0x9A9CA0).fit(ShipsTiles.PLATE);
+
+		for (int e = 0; e < 4; e++) {
+			int n = (e + 1) % 4;
+			Vector3f m = new Vector3f(out[e]).add(out[n]).mul(0.5F).sub(0.0F, high * 0.5F, 0.0F);
+			b.polyFacing(java.util.List.of(out[e], out[n], in[n], in[e]), m);
+		}
+
+		// Ribs on its back, a red band, the hinge it turns on.
+		for (int side = -1; side <= 1; side += 2) {
+			b.colour(dead ? 0x3A3C40 : 0x8A8E94).fit(ShipsTiles.PLATE).pipe(0.5F, 4, side * w0 * 0.55F, 0.4F, 0.2F, side * w1 * 0.55F, high - 0.6F, lean + 0.2F);
+		}
+
+		for (int k = 0; k < 2; k++) {
+			float y = 4.6F + k * 7.6F;
+			float t = y / high;
+			float w = w0 + (w1 - w0) * t;
+			b.colour(dead ? 0x3E2A26 : RED).fit(ShipsTiles.PLATE).box(-w + 0.15F, y, lean * t - 0.2F, w - 0.15F, y + 1.3F, lean * t + 0.35F);
+		}
+
+		b.colour(dead ? 0x34363A : 0x70747A).fit(ShipsTiles.PLATE).pipe(0.85F, 8, -w0 * 0.8F, 0.0F, -0.3F, w0 * 0.8F, 0.0F, -0.3F);
+		// The lid: a quarter of it on each of them.
+		b.colour(dead ? 0x3A3A3A : 0xB4B0A4).fit(ShipsTiles.PLATE).twoSided(true);
+		b.polyFacing(java.util.List.of(new Vector3f(-w1, high, lean), new Vector3f(w1, high, lean), new Vector3f(0.0F, high + 0.7F, lean - w1)), new Vector3f(0.0F, 1.0F, 0.0F)).twoSided(false);
+
+		if (!dead) {
+			// (One sees from afar which of them still sends: a slit of light down its back.)
+			b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.LAMP).colour(Speeder.shade(0xFFB648, 0.35F + 0.65F * open)).box(-0.35F, 2.0F, lean * 0.45F - 0.4F, 0.35F, high - 2.4F, 0.12F, MeshBuilder.SOUTH);
+		}
 	}
 
 	/** One of the forks that stand on the relay and take up every voice: two tines on a foot, so high. */

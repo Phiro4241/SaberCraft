@@ -51,6 +51,18 @@ public class VoyageGameTest implements FabricClientGameTest {
 			throw new AssertionError(String.join("\n", astray.stream().filter(line -> line.startsWith("FAULT")).toList()));
 		}
 
+		// (And nobody flies through a hull, or through the walls of the wreck.)
+		List<String> lanes = new java.util.ArrayList<>();
+
+		if ((only.isEmpty() || only.contains("r_stray")) && com.phiro.sabercraft.client.voyage.flight.LaneCheck.all(lanes::add) > 0) {
+			throw new AssertionError(String.join("\n", lanes));
+		}
+
+		// (And one hits what flies across in front of one.)
+		if ((only.isEmpty() || only.contains("r_stray")) && com.phiro.sabercraft.client.voyage.flight.AimCheck.all(lanes::add) > 0) {
+			throw new AssertionError(String.join("\n", lanes.stream().filter(line -> line.startsWith("FAULT")).toList()));
+		}
+
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		TestSingleplayerContext[] world = {context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()};
 

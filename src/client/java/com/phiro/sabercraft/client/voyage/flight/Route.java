@@ -782,29 +782,27 @@ final class Route {
 		b.fit(ShipsTiles.PLATE).colour(Sparks.shade(light, 1.15F)).pipe(0.22F, 4, a.x, a.y, a.z, c.x, c.y, c.z);
 	}
 
-	/** What hangs in the hangars: racks with fighters nobody will fly again, two of them fallen. */
+	/** What stands in the hangars: racks with the fighters nobody will fly again, some of the berths empty. */
 	private void racks(MeshBuilder b, Gash g) {
+		double turn = Math.PI * 2.0 * (g.side + (g.sides + 1) * 0.5) / SIDES;
+		double side = Math.cos(turn) < 0.0 ? -1.0 : 1.0;
+
 		for (int i = g.from + 2; i < g.to - 1; i += 4) {
-			double turn = Math.PI * 2.0 * (g.side + (g.sides + 1) * 0.5) / SIDES;
-			double side = Math.cos(turn) < 0.0 ? -1.0 : 1.0;
-			boolean fell = (i - g.from) / 4 % 3 == 1;
-			double far = this.wide[i] + g.deep * 0.50;
-			Vec3 at = this.at[i].add(this.left[i].scale(side * far)).add(0.0, fell ? -this.wide[i] * 0.52 : 7.0, 0.0);
+			// (Between the two decks of the middle row: from the lower to the upper one.)
+			double far = this.wide[i] + g.deep * 0.42;
+			double low = -far * Math.tan(Math.PI / SIDES) + 0.7;
+			Vec3 at = this.at[i].add(this.left[i].scale(side * far)).add(0.0, low, 0.0);
 			int light = this.lit(i, 0xC8CCD4);
-			b.push().translate(at.x, at.y, at.z);
-
-			if (fell) {
-				b.rotateY(30.0F + i % 7 * 20.0F).rotateZ(28.0F).rotateX(14.0F);
-			} else {
-				b.rotateY(side > 0.0 ? 90.0F : -90.0F);
-				b.layer(Layer.SOLID).fullBright().fit(ShipsTiles.PLATE).colour(Sparks.shade(light, 0.7F)).pipe(0.35F, 4, -1.5F, 2.0F, 0.0F, -1.5F, 26.0F, 0.0F).pipe(0.35F, 4, 1.5F, 2.0F, 0.0F, 1.5F, 26.0F, 0.0F).pipe(0.5F, 4, -5.0F, 5.0F, 0.0F, 5.0F, 5.0F, 0.0F);
-			}
-
-			b.layer(Layer.SOLID).worldLight().white();
-			com.phiro.sabercraft.client.voyage.craft.Ties.fighter(b, 0, 0.0F, 1, 0.0F);
+			b.push().translate(at.x, at.y, at.z).rotateY(side > 0.0 ? -90.0F : 90.0F);
+			Racks.rack(b, i * 7 + (side > 0.0 ? 1 : 2), 2, 3, 52, true, colour -> tint(colour, light));
 			b.pop();
 			b.layer(Layer.SOLID).fullBright().white();
 		}
+	}
+
+	/** A colour in that light. */
+	private static int tint(int colour, int light) {
+		return (colour >> 16 & 255) * (light >> 16 & 255) / 200 << 16 | (colour >> 8 & 255) * (light >> 8 & 255) / 200 << 8 | (colour & 255) * (light & 255) / 200;
 	}
 
 	/** Where an old warning light is, or -1. */
