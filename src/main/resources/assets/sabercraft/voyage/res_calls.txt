@@ -729,6 +729,9 @@ Verdammt. Eben war da noch jemand. | Damn. There was somebody there a second ago
 == ~watch.stop
 Stehen bleiben! | Stop!
 Hiergeblieben! | Stay right there!
+== ~watch.wanted
+Da ist der Jedi! Feuer! | There's the Jedi! Open fire!
+Das Gesicht aus dem Funkspruch! Schießt! | That's the face from the radio call! Shoot!
 == ~watch.fire
 Feuer! | Open fire!
 Verstärkung! Hier ist ein Jedi! | Backup! There's a Jedi here!
@@ -743,9 +746,10 @@ storm: Hände hoch! Eine falsche Bewegung, und ich schieße! Was hast du unter d
 * (Zum Lichtschwert greifen.) | (Reach for the lightsaber.) -> draw
 @lamp
 ~: Der zweite Soldat stellt sich hinter dich. Du hörst, wie er sein Gewehr entsichert. | The second soldier steps behind you. You hear him take the safety off his rifle. <<sound voyage.rifle_ready; does storm look@you>>
-storm: Eine Lampe, die summt? | A lamp that hums?
+storm: Eine Lampe, die summt? Zeig her. | A lamp that hums? Show me.
 * Billiges Modell. | It's a cheap model.
-storm: ... Verschwinde. Aber dein Gesicht merke ich mir. <<set c2.watch.lied>> | ... Get out of here. But I'll remember your face.
+~: Er greift schon nach deinem Mantel. Da knackt sein Funkgerät: „Alle Streifen zum Kai! Schmuggler, drei Boote!“ | He's already reaching for your coat. Then his radio crackles: "All patrols to the quay! Smugglers, three boats!" <<sound voyage.comm_in; does storm listen>>
+storm: Glück gehabt. Aber dein Gesicht merke ich mir. <<set c2.watch.lied>> | You got lucky. But I'll remember your face.
 -> END
 @lamp2
 storm: Die Ausrede kenne ich schon. Zwei Tage Arrest hat sie mich gekostet! | I've heard that excuse before. It cost me two days under arrest!
@@ -761,7 +765,8 @@ storm: Das reicht für heute. Morgen kostet es das Doppelte. Weitergehen. | That
 ~: Er durchsucht dich und findet dein Lichtschwert. Er wird ganz still. | He searches you and finds your lightsaber. He goes very quiet. <<does storm search>>
 * Ist das ein Problem? | Is that a problem?
 ~: Er sieht seinen Kameraden an, dann die leere Straße. Sein Finger liegt am Abzug. Dann gibt er es dir ganz langsam zurück. | He looks at his comrade, then at the empty street. His finger is on the trigger. Then, very slowly, he gives it back to you. <<does storm look@other*1.3, look@away*1.3, look@down>>
-storm: Der letzte Jedi, den wir gestellt haben, hat vier von uns umgebracht. Nimm das und verschwinde, bevor ich es mir anders überlege. | The last Jedi we cornered killed four of us. Take this and go, before I change my mind.
+storm: Der letzte Jedi hat vier von uns umgebracht. Seitdem haben wir Befehl, erst Verstärkung zu rufen. Und genau das mache ich jetzt. | The last Jedi killed four of us. Since then our orders are to call for backup first. And that's exactly what I'm going to do now.
+storm: Du hast eine Minute. Danach schießt jede Streife in der Stadt auf dich. <<do watch.report>> | You've got one minute. After that, every patrol in town will shoot at you.
 -> END
 @draw
 storm: Ein Lichtschwert! Feuer! | A lightsaber! Open fire! <<do watch.fight>>

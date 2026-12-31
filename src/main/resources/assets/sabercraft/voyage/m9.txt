@@ -51,6 +51,7 @@ $use.m9.drawing = Die Zeichnung ansehen | Look at the drawing
 $use.m9.wall = Mit dagegendrücken | Push against it together
 $use.m9.bed = Krankenblatt lesen | Read the chart
 $use.m9.file = Akte lesen | Read the file
+$use.m9.letter = Brief lesen | Read the letter
 $use.m9.tapes = Bänder ansehen | Look at the tapes
 $use.m9.notes = Die Notizen lesen | Read the notes
 $use.m9.node = Abschalten | Shut down
@@ -357,8 +358,9 @@ deskofficer: Ach nein? | Oh no?
 hale: Der Gefangene lügt schlecht. Das werden Sie noch merken. | The prisoner is a bad liar. You'll find that out.
 @two
 deskofficer: Haben Sie einen Transportschein? | Do you have a transport order?
-hale: Den hat Direktorin Thorne. Fragen Sie sie gern. Aber sie schläft um diese Zeit. | Director Thorne has it. By all means ask her. But she's asleep at this hour.
-deskofficer: Nachts kommen hier sonst nur Patienten an. Gehört der Gefangene auch dazu? | Usually only patients arrive here at night. Is the prisoner one of those, too?
+hale: Nein. In Kielhafen ist seit gestern Nacht niemand mehr, der einen ausstellt. Aber was steht unten auf dem Plakat? | No. Since last night there's nobody left in Keelhaven to issue one. But what does it say at the bottom of that poster?
+deskofficer: „Lebend zu Direktorin Thorne bringen, zu jeder Uhrzeit.“ Das ist ihr eigener Befehl, ja. | "Bring to Director Thorne alive, at any hour." That is her own order, yes.
+deskofficer: Nachts kommen hier sonst nur Patienten an, die Stimmen hören. Gehört der Gefangene auch dazu? | Usually only patients who hear voices arrive here at night. Is the prisoner one of those, too?
 * Ich höre ein Lied, das niemand spielt. | I hear a song nobody's playing. -> music
 * Nein. | No. <<add tmp.m9.doubt>>
 * Er hat mir einen Tee versprochen. | He promised me tea. -> tea
@@ -388,10 +390,10 @@ hale: Au. Ja, entfernt verwandt. Wir reden in der Familie nicht über ihn. | Ow.
 deskofficer: Dann ist es gut, dass Sie den Täter haben. | Then it's a good thing you've caught whoever did it.
 @end
 [tmp.m9.doubt>=2] -> trouble
-deskofficer: Den Gang hinunter und dann links. Und bitte leise, auf Station eins schlafen alle. <<set m9.coat.in>> | Down the corridor, then left. And quietly, please, everybody's asleep on ward one.
+deskofficer: Den Gang hinunter und dann links. Ich melde Sie der Direktorin, sobald sie wach ist. Und bitte leise, auf Station eins schlafen alle. <<set m9.coat.in>> | Down the corridor, then left. I'll tell the Director you're here as soon as she's awake. And quietly, please, everybody's asleep on ward one.
 -> END
 @trouble
-deskofficer: Einen Moment. Ich rufe lieber kurz oben an. <<set m9.coat.fight>> | One moment. I think I'll just call upstairs.
+deskofficer: Das passt alles nicht zusammen. Warten Sie hier, ich rufe die Wache. <<set m9.coat.fight>> | None of this adds up. Wait here, I'm calling the guard.
 hale: Schade. | Pity.
 
 == m9.sketch

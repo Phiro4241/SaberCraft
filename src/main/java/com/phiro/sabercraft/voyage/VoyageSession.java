@@ -1163,7 +1163,7 @@ public final class VoyageSession {
 		if (actor != null) {
 			actor.quest = "";
 
-			if (Residents.keeps(this, key)) {
+			if (Residents.keeps(this, key) && !(this.film != null && this.stranded(actor))) {
 				actor.brain = null;
 				actor.stop();
 				actor.act("");
@@ -1171,6 +1171,24 @@ public final class VoyageSession {
 			} else {
 				this.actors.remove(key);
 			}
+		}
+	}
+
+	/** Far from where a resident would be now: nobody walks that way back in the middle of a picture. */
+	private boolean stranded(Actor actor) {
+		Where home = Residents.where(this, actor.key);
+		return home == null || !home.place().equals(actor.place) || home.at().distanceTo(actor.pos()) > 64.0;
+	}
+
+	/**
+	 * They have gone in somewhere (up a ramp, through a door) and are not to be seen out here any more, whoever they are. (A
+	 * resident who is only dismissed stays standing where they were until nobody looks; see {@link #dismiss}.)
+	 */
+	public void away(String key) {
+		Actor actor = this.actors.get(key);
+
+		if (actor != null) {
+			this.remove(actor);
 		}
 	}
 
@@ -1562,6 +1580,13 @@ public final class VoyageSession {
 	public void stand(Where at) {
 		if (this.film != null) {
 			this.film.stand(at);
+		}
+	}
+
+	/** In a film: the player walks to there from where they stand in it, in so many ticks. */
+	public void pace(Vec3 to, int ticks) {
+		if (this.film != null) {
+			this.film.pace(to, ticks);
 		}
 	}
 

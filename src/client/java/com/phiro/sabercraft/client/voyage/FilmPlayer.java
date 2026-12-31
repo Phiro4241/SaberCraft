@@ -46,6 +46,10 @@ public final class FilmPlayer {
 	private static boolean running;
 	private static int age;
 	private static int waited;
+	/** A step within the picture: so many ticks still, to there. */
+	private static int pace;
+	private static double paceX;
+	private static double paceZ;
 	private static int afterglow;
 	private static boolean hudHidden;
 	private static boolean skipped;
@@ -64,6 +68,11 @@ public final class FilmPlayer {
 		VoyageClient.on("film", tag -> begin(tag.getStringOr("id", ""), tag.getIntOr("dip", 9), tag.getBooleanOr("skips", true)));
 		VoyageClient.on("film.placed", tag -> placed = true);
 		VoyageClient.on("film.go", tag -> go());
+		VoyageClient.on("film.pace", tag -> {
+			paceX = tag.getDoubleOr("x", 0.0);
+			paceZ = tag.getDoubleOr("z", 0.0);
+			pace = tag.getIntOr("ticks", 0);
+		});
 		VoyageClient.on("film.end", tag -> end());
 	}
 
@@ -155,6 +164,14 @@ public final class FilmPlayer {
 		if (placed && film.stands() && client.player != null && !client.player.isPassenger()) {
 			// (Held where the picture wants them, also in a boat that is only drawn: nobody sinks out of it.)
 			client.player.setDeltaMovement(Vec3.ZERO);
+
+			// A step or two within the picture: on their own feet, so that the legs go with it.
+			if (pace > 0 && running) {
+				client.player.setDeltaMovement((paceX - client.player.getX()) / pace, 0.0, (paceZ - client.player.getZ()) / pace);
+				pace--;
+			}
+		} else {
+			pace = 0;
 		}
 
 		if (dip > 0) {

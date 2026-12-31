@@ -167,6 +167,8 @@ public final class Gestures {
 				take 1.6 hold,thing > 0 gone > .55 F=out o1 back=5 > .75 F=out take back=5 > 1.3 F=near
 				give 2.0 once,thing > .55 F=out back=6 > 1.1 F=out back=6 gone > 1.4 F=out o1 back=4
 				offer 2.4 hold,thing > .5 F=out back=4 brow=.2
+				overhang 3.0 hold,thing > .5 F=out+.02/.06/.1 back=3 brow=-.3
+				letslip 2.2 hold,thing > 0 F=out+.02/.06/.1 back=3 brow=-.3 > .14 F=out+.02/-.1/.12 back=7 brow=.6 > .5 F=out+.02/-.08/.12~x,.02,1 back=6 brow=-.2 > 1.3 F=out+.02/.04/.1 back=3 brow=-.5
 				raise 1.9 once,thing > .5 F=toast head=-4 smile=.4 > 1.4 F=toast head=-4 smile=.4
 				sip 2.0 once,thing > .5 F=sip head=2 > .85 F=sip head=-9 lids=1 > 1.3 F=sip head=-9 lids=1 > 1.6 F=near
 				smell 1.9 once,thing > .5 F=sip+0/.05/.04 head=5 lids=1 > 1.4 F=sip+0/.05/.04 head=3 lids=1 back=-3

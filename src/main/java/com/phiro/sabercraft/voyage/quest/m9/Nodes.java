@@ -80,6 +80,11 @@ public final class Nodes {
 		}
 	}
 
+	/** It runs as it always has: for whoever is on the way to it. */
+	static void calm(VoyageSession s) {
+		heart(s).state = 0;
+	}
+
 	/** What the strain does to the hall: it trembles, dust comes down, sparks fly from the frame, steam from the pipes. */
 	private static void shudders(VoyageSession s, Ring ring) {
 		int off = Math.min(4, ring.off);

@@ -120,6 +120,11 @@ corin: Danke, mir geht es gut. <<mood corin low; set m9.corin.tap; set m9.corin>
 ~: „Der Chor. Verbrauch je Stimme.“ Eine Tabelle mit siebenundzwanzig Namen: die Kinder aus dem Kaihaus. Die letzte Spalte heißt „Rest“. | "The Choir. Consumption per voice." A table with twenty-seven names: the children from the Quay House. The last column is headed "Remainder".
 ~: Bei jedem Namen steht dort eine Null. Wer für den Chor singt, überlebt es nicht. <<set m9.files>> | Next to every name it says zero. Nobody who sings for the Choir will survive it.
 
+== m9.file.4
+~: Ein Brief aus dem Palast des Imperators: „Das Projekt Chor ist genehmigt. Es soll Jedi auf dem Schlachtfeld die Macht nehmen. Der Imperator erwartet jeden Monat einen Bericht.“ | A letter from the Emperor's palace: "Project Choir is approved. It is to take the Force from Jedi on the battlefield. The Emperor expects a report every month."
+~: Daneben liegt Thornes Antwort. Einen Satz hat sie durchgestrichen: „Der Chor unterscheidet nicht zwischen Jedi und Sith, und seine Reichweite hat keine Grenze.“ | Beside it is Thorne's reply. She has crossed out one sentence: "The Choir makes no distinction between Jedi and Sith, and its range has no limit."
+~: Der Imperator weiß also nicht, was er hier bezahlt. <<set m9.order>> | So the Emperor doesn't know what he is paying for here.
+
 $m9.isa.1 = Mama? Habe ich wieder etwas angezündet? | Mum? Did I set something on fire again?
 $m9.isa.2 = Nein, mein Schatz. Alles ist gut. Ich halte deine Hände. | No, sweetheart. Everything's all right. I'm holding your hands.
 $m9.isa.3 = Lass nicht los, wenn ich schlafe. | Don't let go when I'm asleep.
@@ -278,7 +283,9 @@ thorne: Dann helfen Sie mir. Der Chor kann die Macht in der ganzen Galaxis zum S
 @ask
 thorne: Niemanden. Das werfe ich mir vor. Aber der Chor kann die Macht in der ganzen Galaxis zum Schweigen bringen. Das ist wichtiger. | Nobody. I do reproach myself for that. But the Choir can silence the Force all over the galaxy. That matters more.
 @isa
-thorne: Keine Jedi mehr, keine Sith und keine Jäger. Und kein Kind, das im Schlaf sein Elternhaus anzündet und sich danach nicht mehr traut, die Augen ... | No more Jedi, no more Sith and no more hunters. And no child who burns down her own home in her sleep, and after that doesn't dare to close her ...
+thorne: Sie fragen sich, warum mir der Imperator dafür eine Station baut. Er glaubt, der Chor trifft nur Jedi. So steht es in meinen Berichten. | You're wondering why the Emperor built me a station for this. He believes the Choir only affects Jedi. That's what it says in my reports.
+thorne: Aber er benutzt die Macht selbst. Ich stand einmal mit ihm in einem Raum, und alle meine Messgeräte schlugen aus. Der Chor wird sie auch ihm nehmen. | But he uses the Force himself. I once stood in a room with him, and every one of my instruments went off the scale. The Choir will take it from him, too. <<does thorne look@you>>
+thorne: Danach gibt es keine Jedi mehr, keine Sith und keine Jäger. Und kein Kind, das im Schlaf sein Elternhaus anzündet und sich danach nicht mehr traut, die Augen ... | After that there will be no more Jedi, no more Sith and no more hunters. And no child who burns down her own home in her sleep, and after that doesn't dare to close her ...
 ~: Sie bricht ab und sieht zu einem Bild hinüber. Es steht mit dem Gesicht zur Wand. | She breaks off and looks across at a picture. It has been turned to face the wall. <<does thorne look@aside>>
 * [m9.isa] Sie sprechen von Isa. | You're talking about Isa. -> name
 * [m9.photo] Das ist Ihre Tochter auf dem Bild. | That's your daughter in the picture. -> name
@@ -347,8 +354,11 @@ jorin^: Komm nicht hierher. Ich bringe das allein zu Ende. | Don't come here. I'
 ~: Das Funkgerät geht aus. <<sound voyage.comm_out; does thorne look@down>> | The comlink goes dark.
 
 $m9.core.1 = Dann bringe ich den Kern eben selbst zum Chor. | Then I shall take the core to the Choir myself.
-$m9.core.2 = Bleiben Sie stehen! Wenn ich den Kern fallen lasse, sind wir beide tot. | Stay where you are! If I drop the core, we both die.
-$m9.core.3 = Ohne den Kern überhitzt der Reaktor. In wenigen Minuten brennt die ganze Station. Bitte lassen Sie meine Patienten nicht im Stich. | Without the core the reactor will overheat. In a few minutes the whole station will be burning. Please don't abandon my patients.
+$m9.core.2 = Keinen Schritt weiter! Unter uns liegt der Reaktor. | Not one step further! The reactor is right below us.
+$m9.core.2b = Wenn ich den Kern fallen lasse, sind wir alle tot. Auch meine Patienten. | If I drop the core, we all die. My patients too.
+$m9.core.2c = So ist es vernünftig. Leben Sie wohl. | That is sensible of you. Farewell.
+$m9.core.3 = Sie haben die Knoten abgeschaltet. Ohne den Kern kühlt den Reaktor jetzt nichts mehr. | You shut down the nodes. Without the core there's nothing left to cool the reactor.
+$m9.core.4 = In wenigen Minuten brennt die ganze Station. Lassen Sie meine Patienten nicht im Stich. | In a few minutes the whole station will be on fire. Don't abandon my patients.
 
 == m9.choice
 nurse^: Hier ist Station eins! Es wird heiß, und die Türen gehen nicht auf! Direktorin? | This is ward one! It's getting hot, and the doors won't open! Director?

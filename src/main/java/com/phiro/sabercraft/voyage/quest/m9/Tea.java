@@ -50,6 +50,12 @@ public final class Tea {
 		}
 	}
 
+	/** What she means to leave with: it stands on the deck behind the glass from the beginning. */
+	static Actor shuttle(VoyageSession s) {
+		Actor shuttle = s.actor("m9.shuttle");
+		return shuttle != null ? shuttle : s.cast("m9.shuttle", "shuttle", DuskFilms.SHUTTLE);
+	}
+
 	public static void stages(Quest quest) {
 		rise(quest);
 		talk(quest);
@@ -74,6 +80,7 @@ public final class Tea {
 					room(s);
 					Keeper.rises(s);
 					Keeper.wreck(s);
+					shuttle(s);
 					s.showNow("dusk.dark", true);
 					Dusk.follow(s, false);
 					host(s);
@@ -98,6 +105,7 @@ public final class Tea {
 				.music("music.voyage_thorne")
 				.enter(s -> {
 					room(s);
+					shuttle(s);
 					Keeper.open(s);
 					host(s);
 					s.unset("m9.sat");
@@ -129,6 +137,7 @@ public final class Tea {
 				.music("music.voyage_thorne")
 				.enter(s -> {
 					room(s);
+					shuttle(s);
 					Actor thorne = host(s);
 					thorne.hold("").act("listen");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));

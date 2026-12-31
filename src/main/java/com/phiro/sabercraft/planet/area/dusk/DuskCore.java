@@ -227,6 +227,8 @@ final class DuskCore {
 			double a = (Soft.angle(X, Z, x + 0.5, z + 0.5) + 7.5) % 30.0;
 			return a < 3.4 ? null : r < 12.6 ? Blocks.GLASS.defaultBlockState() : Blocks.AIR.defaultBlockState();
 		});
+		// (The eye goes through both floors: from up here one looks down into the hall.)
+		Soft.fill(c, Plan.circle(X, Z, 3.0), 154, TOP - 2, Blocks.AIR);
 		Soft.roof(c, Plan.circle(X, Z, 14.6), 164, Soft.shoulder(4.0, 9.0, 0.0), Soft.white(163, 40));
 		Soft.cove(c, room, 164, 2.0, 4.0);
 	}

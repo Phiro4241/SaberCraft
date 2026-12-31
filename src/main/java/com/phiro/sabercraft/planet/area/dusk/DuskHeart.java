@@ -7,12 +7,15 @@ import static com.phiro.sabercraft.planet.area.dusk.Plans.TOP;
 import static com.phiro.sabercraft.planet.area.dusk.Plans.X;
 import static com.phiro.sabercraft.planet.area.dusk.Plans.Z;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+
 import com.phiro.sabercraft.planet.Building;
 import com.phiro.sabercraft.planet.Canvas;
+import com.phiro.sabercraft.planet.Canvas.Paint;
 import com.phiro.sabercraft.planet.Loose;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
 import com.phiro.sabercraft.planet.area.fort.Lamps;
-import net.minecraft.core.Direction;
 
 /** Phase 34: what stands in the middle and below: the great hall with its rails, the reactor's nodes, the room on top, cells, laundry, pumps and stores. */
 public final class DuskHeart {
@@ -215,6 +218,24 @@ public final class DuskHeart {
 
 	// --- On top --------------------------------------------------------------------------------------
 
+	/** The way out to her shuttle: which way it lies from the middle of the room (degrees). */
+	static final double DECK_DOOR = 249.0;
+
+	private static void steps(Canvas c, double angle) {
+		Soft.way(c, X, Z, angle, 10.6, 12.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.full());
+		Soft.way(c, X, Z, angle, 11.6, 14.6, 1.6, TOP, TOP + 2, Soft.AIR);
+		Soft.way(c, X, Z, angle, 12.6, 13.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.slab());
+		Soft.way(c, X, Z, angle, 13.6, 14.8, 1.6, DECK, DECK, (px, py, pz) -> OsmaraBlocks.STEEL.full());
+		Soft.way(c, X, Z, angle, 13.6, 14.8, 1.6, DECK + 1, DECK + 2, Soft.AIR);
+		Soft.way(c, X, Z, angle, 14.8, 16.0, 1.6, DECK, DECK, (px, py, pz) -> OsmaraBlocks.STEEL.slab());
+		deckDoor(c, (px, py, pz) -> Blocks.STAINED_GLASS.lightBlue().defaultBlockState());
+	}
+
+	/** The leaf of that door ({@code Soft.AIR}: open). */
+	static void deckDoor(Canvas c, Paint leaf) {
+		Soft.way(c, X, Z, DECK_DOOR, 11.6, 12.6, 1.6, TOP, TOP + 2, leaf);
+	}
+
 	private static void observation(Canvas c, Lamps lamps) {
 		int y = TOP;
 
@@ -250,6 +271,8 @@ public final class DuskHeart {
 			c.prop("found_photo", X - 4.8, y, Z + 10.8, 184.0F, 1);
 		});
 		c.prop("dusk_waves", X + 5.8, y + 0.9, Z - 9.4, -30.0F);
+		// In the north-west a door of glass, shut, with steps to where her shuttle stands.
+		steps(c, DECK_DOOR);
 		// Steps from the deck to the door.
 		Soft.way(c, X, Z, 47.6, 10.6, 12.6, 1.6, DECK + 1, DECK + 1, (px, py, pz) -> OsmaraBlocks.STEEL.full());
 		Soft.way(c, X, Z, 47.6, 11.0, 14.6, 1.6, TOP, TOP + 2, Soft.AIR);

@@ -117,7 +117,7 @@ final class DuskGear {
 		for (int i = 0; i < 12; i++) {
 			double angle = i * 30.0;
 
-			if (i == 0 || i == 5 || i == 8) {
+			if (i == 0 || i == 5 || i == 10) {
 				c.prop("dusk_buttress", Plans.x(angle, 16.6), DECK, Plans.z(angle, 16.6), Soft.yaw(angle));
 			}
 		}

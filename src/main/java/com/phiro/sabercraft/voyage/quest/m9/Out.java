@@ -239,4 +239,82 @@ public final class Out {
 			});
 		});
 	}
+
+	/** Everybody who may be waiting at the ramp: whoever came along, and those who were found in there. */
+	static final java.util.List<String> CREW = java.util.List.of("kestrel", "rorrak", "tamsin", "hale", "stroud", "corin");
+
+	/** Who goes aboard there as the story stands, in the order in which they go up; whoever came along sees the others in first. */
+	public static java.util.List<String> crew(VoyageSession s) {
+		java.util.List<String> crew = new java.util.ArrayList<>();
+
+		if (s.has("c2.corin")) {
+			crew.add("corin");
+		}
+
+		if (s.has("c2.hale.found")) {
+			crew.add("hale");
+		}
+
+		if (s.has("c2.stroud.free")) {
+			crew.add("stroud");
+		}
+
+		crew.remove(Dusk.mate(s));
+		crew.add(Dusk.mate(s));
+		return crew;
+	}
+
+	/** One behind the other: across the pad, up the ramp and in; whoever is inside is not out here any more. */
+	public static void boards(VoyageSession s) {
+		java.util.List<String> crew = crew(s);
+
+		for (int i = 0; i < crew.size(); i++) {
+			String who = crew.get(i);
+			// (Whoever is last has just so far to go that all of them are in when the picture ends.)
+			double from = WAY - BOARDING * PACE + 2.1 * (crew.size() - 1 - i);
+			Actor one = s.cast(who, at(from));
+			one.at(at(from));
+			one.close("m9.falcon").pose(Actor.Pose.STAND).act("");
+			one.attentive = false;
+
+			if (who.equals("stroud")) {
+				one.hold("");
+			}
+
+			Track track = Track.from(at(from).at().x, at(from).at().y, at(from).at().z);
+
+			for (double on = from; on < WAY; on += 5 * PACE) {
+				Vec3 at = at(Math.min(WAY, on + 5 * PACE)).at();
+				track.to(5, at.x, at.y, at.z);
+			}
+
+			one.ride(track.walks(), () -> s.away(who));
+		}
+	}
+
+	/** Across the pad to the foot of the ramp, up to its hinge, and on into the ship. */
+	private static final double[][] STEPS = {{692.0, 140.0, 106.9}, {699.5, 140.0, 106.0}, {702.6, 140.05, 103.6}, {709.0, 142.72, 103.6}, {711.8, 142.75, 103.6}};
+	private static final double WAY = 21.1;
+	/** So many ticks until everybody is in, and how far one gets in each of them. */
+	static final int BOARDING = 100;
+	private static final double PACE = 0.13;
+
+	private static Where at(double on) {
+		double left = Math.max(0.0, on);
+
+		for (int i = 0; i < STEPS.length - 1; i++) {
+			Vec3 a = new Vec3(STEPS[i][0], STEPS[i][1], STEPS[i][2]);
+			Vec3 b = new Vec3(STEPS[i + 1][0], STEPS[i + 1][1], STEPS[i + 1][2]);
+			double far = a.distanceTo(b);
+
+			if (left <= far || i == STEPS.length - 2) {
+				Vec3 at = a.lerp(b, Math.min(1.0, left / far));
+				return Where.map(at.x, at.y, at.z, -90.0F);
+			}
+
+			left -= far;
+		}
+
+		throw new IllegalStateException();
+	}
 }

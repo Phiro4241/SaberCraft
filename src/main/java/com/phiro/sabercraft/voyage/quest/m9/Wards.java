@@ -172,6 +172,7 @@ public final class Wards {
 					Dusk.staff(s, "lab", "scientist:15", "dusk.lab.desk", "type").pose(Actor.Pose.SIT);
 					s.after(20, () -> Dusk.say(s, "corin"));
 					s.spot("m9.file", new Vec3(641.45, 140.86, 27.95)).text("m9.file");
+					s.spot("m9.letter", new Vec3(642.35, 140.86, 28.03)).text("m9.letter");
 					s.spot("m9.tapes", new Vec3(647.85, 140.75, 23.8)).text("m9.tapes");
 					s.spot("m9.table", new Vec3(642.92, 140.88, 23.35)).text("m9.file");
 					echo(s);
@@ -203,6 +204,14 @@ public final class Wards {
 					}
 				})
 				.use("m9.file", s -> s.talk("m9.file.1"))
+				.use("m9.letter", s -> {
+					boolean first = !s.has("m9.order");
+					s.talk("m9.file.4", () -> {
+						if (first) {
+							s.after(10, () -> Dusk.say(s, "letter"));
+						}
+					});
+				})
 				.use("m9.tapes", s -> s.talk("m9.file.2"))
 				.use("m9.table", s -> s.talk("m9.file.3"))
 				.part("file", "m9.file")
@@ -256,6 +265,7 @@ public final class Wards {
 					Dusk.follow(s, true);
 					Dusk.alarm(s);
 					people(s);
+					Nodes.calm(s);
 					s.sound("story.siren");
 					s.after(16, () -> Dusk.voice(s, s.has(Sentries.WOKEN) ? "again" : "down"));
 					Sentries.leave(s);
@@ -272,6 +282,7 @@ public final class Wards {
 
 					Healing.place(s, "m9.low", Where.of("dusk.low.2"));
 				})
+				.tick(s -> Nodes.hums(s, (int) s.time(), 0))
 				.until(s -> {
 					// (Whoever got there past them unseen need not go back for them.)
 					boolean there = !s.threatened() && s.near("dusk.reactor.door", 5.0);

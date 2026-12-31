@@ -41,6 +41,8 @@ public final class AirEffects {
 		});
 		// (Light from far below that shines through the top of the fog.)
 		VoyageEffects.add("deeplight", AirEffects::deeplight);
+		// (Red light and heat out of a shaft, with sparks in it: something below burns.)
+		VoyageEffects.add("furnace", AirEffects::furnace);
 		VoyageEffects.add("ring", (level, at, size) -> Puffs.add(at, EffectsTiles.RING).light().size(size * 0.2, size * 1.8).life(24).in(2).colour(0xBFEFE6).alpha(0.8));
 		VoyageEffects.add("lampflare", AirEffects::lampflare);
 		VoyageEffects.add("glint", AirEffects::glint);
@@ -63,6 +65,21 @@ public final class AirEffects {
 			double wide = size * (0.35 + 0.65 * i / (n - 1.0));
 			Puffs.add(at.add(0.0, i * 0.02, 0.0), EffectsTiles.DOT).light().flat().size(wide * 0.8, wide).life(90).in(40).turn(i * 37.0, i % 2 == 0 ? 0.12 : -0.12).colour(0x6FE6D8).alpha(0.09);
 		}
+	}
+
+	private static void furnace(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+
+		for (int i = 0; i < 5; i++) {
+			Puffs.add(at.add(0.0, i * size * 0.22, 0.0), EffectsTiles.DOT).light().flat().size(size * (1.9 - i * 0.2), size * (2.0 - i * 0.2)).life(36).in(12).turn(random.nextInt(360), 0.2).colour(0xFF5A28).alpha(0.16 - i * 0.022);
+		}
+
+		for (int i = Puffs.count(6); i > 0; i--) {
+			Puffs.add(at.add(spread(random) * size * 0.6, 0.0, spread(random) * size * 0.6), EffectsTiles.DOT).light().speed(spread(random) * 0.01, 0.05 + random.nextDouble() * 0.06, spread(random) * 0.01).drag(0.985)
+					.size(0.05, 0.02).life(34 + random.nextInt(20)).in(3).colour(0xFFB060).alpha(0.9);
+		}
+
+		Shine.flash(at.add(0.0, size * 0.5, 0.0), 0xFF5A28, 4.0 + size * 2.6, 0.9, 34);
 	}
 
 	private static double spread(RandomSource random) {

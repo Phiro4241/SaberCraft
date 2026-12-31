@@ -15,10 +15,15 @@ import com.phiro.sabercraft.voyage.Where;
 
 /**
  * Phase 34: the patrols of the Empire in the streets: who draws a blade before their eyes is told to
- * put it away, then asked (conversation {@code watch.search}); who does not is shot at.
+ * put it away, then asked (conversation {@code watch.search}); who does not is shot at. A soldier who has found the
+ * blade on somebody and let them go does as they are ordered: a minute later all patrols know the face, and for some
+ * minutes they shoot at sight.
  */
 public final class Watch {
 	private static final double SEES = 15.0;
+	/** What a soldier gives whom they let go before calling the others (ticks), and how long those then look out. */
+	private static final int HEAD_START = 1200;
+	private static final int WANTED = 3600;
 
 	private enum State {
 		CALM, WARNS, COMES, ASKS
@@ -34,6 +39,10 @@ public final class Watch {
 	/** They have asked once: not again so soon. */
 	private int asked = -99999;
 	private boolean fight;
+	/** All patrols have been told of the player: from then, until then. */
+	private int wantedFrom = -1;
+	private int wantedUntil = -1;
+	private boolean told;
 
 	Watch(Life life) {
 		this.life = life;
@@ -42,6 +51,12 @@ public final class Watch {
 	/** What the conversations of the patrols can have done. */
 	public static void hooks() {
 		Hooks.on("watch.fight", s -> Life.of(s).watch.fight = true);
+		Hooks.on("watch.report", s -> {
+			Watch watch = Life.of(s).watch;
+			watch.wantedFrom = s.time() + HEAD_START;
+			watch.wantedUntil = watch.wantedFrom + WANTED;
+			watch.told = false;
+		});
 	}
 
 	/** Whether patrols go their round now. */
@@ -71,11 +86,22 @@ public final class Watch {
 		this.first = null;
 	}
 
+	/** Whether the patrols shoot at sight now. */
+	private boolean wanted(int now) {
+		return now >= this.wantedFrom && now < this.wantedUntil;
+	}
+
 	void tick(VoyageSession s) {
 		int now = s.time();
 
+		if (this.wanted(now) && !this.told) {
+			this.told = true;
+			s.sound("voyage.comm_in");
+			s.hint("hint.wanted");
+		}
+
 		if (this.state == State.CALM) {
-			if (now % 5 == 2 && Kit.drawn(s) && s.on(Where.PLANET) && !s.talking() && !s.filming() && !s.threatened() && !this.life.sport && !this.life.indoors(s) && !this.life.quiet) {
+			if (now % 5 == 2 && (Kit.drawn(s) || this.wanted(now)) && s.on(Where.PLANET) && !s.talking() && !s.filming() && !s.threatened() && !this.life.sport && !this.life.indoors(s) && !this.life.quiet) {
 				this.look(s, now);
 			}
 
@@ -228,6 +254,16 @@ public final class Watch {
 
 			if (!this.squad.contains(first)) {
 				this.squad.add(first);
+			}
+
+			if (this.wanted(now)) {
+				// (They know the face: no questions.)
+				this.wantedUntil = now;
+				this.life.chatter.say(s, first, "watch.wanted");
+				this.strike(s, List.copyOf(this.squad));
+				this.squad = new ArrayList<>();
+				this.first = null;
+				return;
 			}
 
 			this.state = State.WARNS;

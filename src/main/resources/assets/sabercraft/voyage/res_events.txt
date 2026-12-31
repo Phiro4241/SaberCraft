@@ -471,11 +471,11 @@ evtroop1: Diesmal reicht das. Nächstes Mal nehmen wir ihn mit. | That'll do thi
 -> END
 @to3
 [ev.patrol.lied] -> again
-evtroop1: Er schreit? | He's shouting?
-* Er hat etwas vom Latrinenputzen gesagt. | He said something about scrubbing latrines. -> to1
+evtroop1: Er schreit? Warum funkt er uns nicht an? | He's shouting? Why doesn't he radio us?
+* Sein Funkgerät liegt im Hafenbecken. Er will eures. | His radio's at the bottom of the harbour. He wants yours. -> to1
 @to1
 ~: Beide richten sich sofort kerzengerade auf. <<set tmp.ev.free; set ev.patrol.lied; does evtroop1 upright>> | Both of them snap bolt upright at once.
-evtroop1: Schnell, zum Tor! | Quick, to the gate!
+evtroop1: Schon wieder! Schnell, zum Tor, sonst putzen wir die Latrinen! | Not again! Quick, to the gate, or we'll be scrubbing latrines!
 -> END
 @to4
 ~: Der hintere Soldat weicht einen Schritt zurück. <<set tmp.ev.free; does evtroop1 stepback>> | The soldier at the back takes a step away from you.

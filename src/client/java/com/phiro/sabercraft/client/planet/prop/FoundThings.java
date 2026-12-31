@@ -35,6 +35,7 @@ final class FoundThings {
 		PropModels.add("found_shavings", Kit.of(FoundThings::shavings));
 		PropModels.add("found_tapes", Kit.of(FoundThings::tapes));
 		PropModels.add("found_photo", Kit.of(FoundThings::photo));
+		PropModels.add("found_letter", Kit.of(FoundThings::letter));
 		PropModels.add("fort_grille", Kit.of(k -> grille(k, 0.24)));
 		PropModels.add("fort_grille_shut", Kit.of(k -> grille(k, 1.96)));
 	}
@@ -206,6 +207,19 @@ final class FoundThings {
 		k.mat(CommonTiles.SCRIPT, 0xFF2C3038).onTop(-0.2, -0.13, -0.02, 0.13, 0.0415, 0, 0, 1, 1).onTop(0.02, -0.13, 0.2, 0.05, 0.0495, 0, 0, 1, 0.7);
 		k.mat(CommonTiles.PAINT, 0xFFA83830).box(-0.012, 0.03, -0.15, 0.004, 0.0505, 0.2);
 		k.mat(CommonTiles.STEEL).bar(0.05, 0.056, 0.1, 0.19, 0.056, 0.03, 0.006, 0.004, 5);
+	}
+
+	/** A letter on heavy paper, folded twice, with a dark seal; beside it the draft of the answer, one line of it crossed out in red. */
+	private static void letter(Kit k) {
+		k.at(-0.075, 0.0055, 0, 6).mat(CommonTiles.CANVAS, 0xFFF8F2E0).box(-0.11, 0, -0.16, 0.11, 0.004, 0.16);
+		k.mat(CommonTiles.CANVAS, 0xFFDCD2B8).box(-0.11, 0.004, -0.055, 0.11, 0.0055, -0.052).box(-0.11, 0.004, 0.052, 0.11, 0.0055, 0.055);
+		k.mat(CommonTiles.PAINT, 0xFF20242C).disc(0, 0.006, -0.125, 0.022, 12, true);
+		k.mat(CommonTiles.SCRIPT, 0xFF20242C).onTop(-0.09, -0.09, 0.09, 0.08, 0.0058, 0, 0, 1, 0.8);
+		k.mat(CommonTiles.PAINT, 0xFF8C1F1C).latheAt(0.05, 0.004, 0.12, 12, 0.03, 0, 0.032, 0.006, 0.02, 0.009, 0.0, 0.008).end();
+		k.at(0.09, 0, 0.02, -9).mat(CommonTiles.CANVAS, 0xFFFFFFFF).box(-0.105, 0, -0.15, 0.105, 0.003, 0.15);
+		k.mat(CommonTiles.SCRIPT, 0xFF2A4468).onTop(-0.09, -0.13, 0.09, 0.11, 0.0036, 0, 0, 1, 1);
+		k.mat(CommonTiles.PAINT, 0xFFC02820).box(-0.045, 0.0036, 0.028, 0.09, 0.0046, 0.034).box(-0.045, 0.0036, 0.044, 0.07, 0.0046, 0.05);
+		k.mat(CommonTiles.STEEL).bar(0.02, 0.009, 0.135, 0.14, 0.009, 0.05, 0.005, 0.004, 5).end();
 	}
 
 	/** Three bundles of lists, tied up, the uppermost with a stamp on it. */

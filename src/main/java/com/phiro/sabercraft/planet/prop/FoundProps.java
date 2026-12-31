@@ -35,6 +35,8 @@ final class FoundProps {
 		PropType.declare("found_shavings");
 		PropType.declare("found_tapes", -0.45, 0, -0.26, 0.45, 0.8, 0.26);
 		PropType.declare("found_photo");
+		// A letter with a seal and the draft of its answer, one line of it crossed out.
+		PropType.declare("found_letter");
 		// What one is told on looking closely: a spot worn bright, a bird cut into a post, a sign on two cords, words in a table top,
 		// a chisel left lying, a game of cards and the card it lacks, a doormat, a rota on a wall.
 		PropType.declare("look_shine");

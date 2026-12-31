@@ -95,6 +95,9 @@ final class DuskChange {
 		hall(c);
 		reactor(c);
 		c.overlay("dusk.sealed", () -> seal(c));
+		// The door to her shuttle; the middle of the glass floor slid aside, over the hall and the reactor.
+		c.overlay("dusk.deck.north", () -> DuskHeart.deckDoor(c, Soft.AIR));
+		c.overlay("dusk.hatch", () -> Soft.fill(c, Soft.Plan.circle(X, Z, 1.9), TOP - 1, TOP - 1, Blocks.AIR));
 		c.overlay("dusk.core.gone", () -> Lamps.remove(c, X, TOP, Z - 7.4, 0));
 	}
 

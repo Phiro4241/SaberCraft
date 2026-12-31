@@ -1,0 +1,7 @@
+# The reactor in all its states, seen from beside it: calm, two nodes off, four off, dying, dark; and the hall, the room on top and the way out afterwards.
+lang de
+enter m9.down c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+run set tmp.cleared.ring
+wait 20; at 668 130 78 180 -8; wait 40; shot re_before
+enter m9.reactor c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin
+at 668 130 79 180 -12; wait 50; shot re_calm

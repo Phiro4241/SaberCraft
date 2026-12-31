@@ -25,6 +25,10 @@ final class FilmRun {
 	private boolean over;
 	private boolean placed;
 	private @Nullable Where stand;
+	private Vec3 paceFrom = Vec3.ZERO;
+	private @Nullable Vec3 paceTo;
+	private int paceSince;
+	private int paceTicks = 1;
 	boolean skipping;
 	private int lookedAt = -1;
 	private @Nullable Vec3 camera;
@@ -114,6 +118,43 @@ final class FilmRun {
 		this.stand = this.here();
 	}
 
+	/** Within the picture the player takes a step or two on their own feet: to there (as the map has it), in so many ticks. */
+	void pace(Vec3 to, int ticks) {
+		if (this.stand == null || this.age < 0) {
+			return;
+		}
+
+		this.paceFrom = this.stand.at();
+		this.paceTo = to;
+		this.paceSince = this.age;
+		this.paceTicks = Math.max(1, ticks);
+		Vec3 there = this.session.world(to);
+		CompoundTag tag = new CompoundTag();
+		tag.putDouble("x", there.x);
+		tag.putDouble("z", there.z);
+		tag.putInt("ticks", this.paceTicks);
+		this.session.cue("film.pace", tag);
+	}
+
+	/** Where the player has to be now while that goes on, and how far off they may be. */
+	private double paces() {
+		if (this.paceTo == null || this.stand == null) {
+			return 0.04;
+		}
+
+		double t = Math.min(1.0, (this.age - this.paceSince) / (double) this.paceTicks);
+		this.stand = new Where(this.stand.place(), this.paceFrom.lerp(this.paceTo, t), this.stand.yaw());
+
+		if (this.age > this.paceSince + this.paceTicks + 8) {
+			this.paceTo = null;
+			this.stand = this.here();
+			return 0.04;
+		}
+
+		// (The client walks them, so that the legs move; it is a moment behind or ahead.)
+		return 1.4;
+	}
+
 	private Where here() {
 		return new Where(this.session.place(), this.session.pos(), this.session.player().getYRot());
 	}
@@ -153,11 +194,13 @@ final class FilmRun {
 			return;
 		}
 
+		double off = this.paces();
+
 		if (this.stand != null && this.film.stand(this.session) != null) {
 			if (!this.session.on(this.stand.place())) {
 				// (Something else that goes on has taken the player to another place: the picture is still here.)
 				this.session.tp(this.stand);
-			} else if (this.session.pos().distanceToSqr(this.stand.at()) > 0.04) {
+			} else if (this.session.pos().distanceToSqr(this.stand.at()) > off) {
 				// Pushed or fallen: back to the place in the picture.
 				Vec3 at = this.session.world(this.stand.at());
 				player.teleportTo(at.x, at.y, at.z);

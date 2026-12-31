@@ -1,0 +1,14 @@
+# Who goes aboard before the ship leaves the station, with everybody who can come along and everybody who can be found there.
+lang de
+enter m9.out c2.mate.rorrak,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,c2.corin,c2.thorne.open,c2.stroud.free
+reel m9.out.open 8
+wait 60
+enter m9.out c2.mate.kestrel,c2.hale.left,c2.hale.found,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,m9.corin,c2.corin,c2.thorne.seal
+reel m9.out.seal 16
+wait 60
+enter m9.out c2.mate.tamsin,ch1.opt.prisoner,c2.hale.saved,c2.fleet.wait,skills,m9.nurse,c2.thorne.seal,c2.corin
+wait 30; shot out_tamsin_1; wait 20; shot out_tamsin_2; wait 90; shot out_tamsin_3; skip
+wait 60
+enter m9.out c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills,m9.nurse,c2.thorne.seal,c2.stroud.free
+wait 30; shot out_hale_1; wait 20; shot out_hale_2; wait 90; shot out_hale_3; skip
+wait 60; audit

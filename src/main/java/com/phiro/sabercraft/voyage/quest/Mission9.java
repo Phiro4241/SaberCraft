@@ -290,9 +290,6 @@ public final class Mission9 {
 	}
 
 	private static void aboard(VoyageSession s) {
-		// (On their way up the ramp.)
-		s.cast(Dusk.mate(s), Where.map(Out.RAMP_X + 1.4, 140.59, Out.RAMP_Z - 0.6, -90.0F)).close("m9.falcon");
-		s.cast("corin", Where.map(Out.RAMP_X + 2.4, 141.02, Out.RAMP_Z + 0.5, -90.0F)).close("m9.falcon");
 		Actor falcon = s.cast("m9.falcon", "falcon", Out.PAD);
 		falcon.state = 1;
 	}

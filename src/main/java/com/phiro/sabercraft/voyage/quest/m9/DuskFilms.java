@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
+import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -260,78 +261,183 @@ public final class DuskFilms {
 				.fadeOut(4);
 	}
 
-	/** She takes it out of its place, and the light goes with it. */
+	/** Where she stands at the opened floor, the core in her outstretched hand over it, and where the player stands across from her. */
+	private static final Where HATCH = Where.map(668.0, 158.0, 63.62, 0.0F);
+	private static final Vec3 OVER = new Vec3(668.1, 158.9, 64.25);
+	private static final Vec3 SHAFT = new Vec3(668.0, 154.6, 66.0);
+
+	/**
+	 * She takes it out of its place, and what the threat is can be seen in one picture before anybody gives way to it: the hand,
+	 * the core that hangs from it, the open floor with the burning reactor far below, and the player across from her, who puts the
+	 * blade away. Then she goes, and one sees where and with what; nothing of it happens behind a black picture.
+	 */
 	private static Film core() {
 		return Film.of("m9.core")
 				.stand(s -> Where.map(669.4, 158.0, 71.4, 175.0F))
 				.end(s -> Where.map(669.2, 158.0, 70.4, 150.0F))
 				.music("music.voyage_thorne")
 				.great()
-				.shot(84, Point.at(661.4, 159.5, 69.6), Point.at(667.6, 159.2, 72.4), Point.at(661.8, 159.6, 68.4), Point.at(668.0, 159.4, 68.6))
+				.shot(66, Point.at(661.4, 159.5, 69.6), Point.at(667.6, 159.2, 70.4), Point.at(661.9, 159.6, 67.6), Point.at(668.0, 159.3, 64.6))
 				.fadeIn(8)
 				.at(0, s -> {
-					Tea.host(s).hold("cup");
-				})
-				.at(14, s -> {
+					Tea.shuttle(s);
+					Tea.host(s).hold("");
 					Actor thorne = s.actor("thorne");
-					thorne.at(Where.map(666.4, 158.0, 71.8, 180.0F));
-					thorne.pose(Actor.Pose.STAND).hold("").act("");
+					thorne.at(Where.map(666.5, 158.0, 70.4, 180.0F));
+					thorne.pose(Actor.Pose.STAND).act("");
 				})
-				.at(30, s -> s.walk(s.actor("thorne"), Where.map(668.0, 158.0, 60.2, 180.0F), 1.5, null))
-				.shot(112, Point.at(664.9, 159.3, 56.6), Point.at(668.0, 159.5, 60.0), Point.at(665.5, 159.4, 57.2), Point.at(668.0, 159.6, 60.2))
+				.at(4, s -> s.walk(s.actor("thorne"), Where.map(667.6, 158.0, 60.4, 180.0F), 2.3, null))
+				.say(8, "thorne", "m9.core.1")
+				.shot(72, Point.at(664.9, 159.3, 56.6), Point.at(668.0, 159.4, 60.0), Point.at(665.4, 159.4, 57.2), Point.at(668.0, 159.5, 60.2))
 				.fov(0.82, 0.74)
-				.at(0, s -> s.actor("thorne").act("warm"))
-				.say(12, "thorne", "m9.core.1")
-				.show(92, s -> s.sound("voyage.arc_charge", new Vec3(668.0, 159.0, 58.6), 1.0F, 0.7F))
-				.shot(120, Point.at(669.7, 159.8, 66.6), Point.at(668.05, 159.4, 61.0), Point.at(669.3, 159.65, 65.2), Point.at(668.05, 159.45, 61.0))
-				.fov(0.72, 0.68).free()
 				.at(0, s -> {
-					s.show("dusk.core.gone", true);
 					Actor thorne = s.actor("thorne");
-					thorne.at(Where.map(668.0, 158.0, 61.0, 0.0F));
-					thorne.act("").hold("core");
+					thorne.at(Where.map(668.0, 158.0, 59.9, 180.0F));
+					thorne.act("warm");
+				})
+				.show(6, s -> s.sound("voyage.arc_charge", new Vec3(668.0, 159.0, 58.6), 1.0F, 0.7F))
+				.at(30, s -> {
+					s.show("dusk.core.gone", true);
+					s.showNow("dusk.alarm", true);
+					s.actor("thorne").act("").hold("core");
 					s.sound("ship.power_down");
 				})
-				.say(16, "thorne", "m9.core.2")
-				.black(46)
-				.at(0, s -> {
-					s.showNow("dusk.dark", true);
-					s.dismiss("thorne");
-					s.sound("voyage.coupling_burst", new Vec3(668.0, 159.0, 60.0), 0.8F, 0.6F);
+				.show(44, s -> {
+					s.sound("voyage.door_imp", SHAFT, 1.4F, 0.6F);
+					s.sound("voyage.steam", SHAFT, 1.0F, 0.8F);
 				})
-				.show(18, s -> s.sound("voyage.door_imp"))
-				// Two chairs, and behind the windows somebody who does not look back.
-				.shot(150, Point.at(668.3, 159.8, 64.4), Point.at(668.0, 160.0, 80.0), Point.at(668.2, 159.6, 66.4), Point.at(668.0, 160.4, 82.0))
-				.fadeIn(16).without().free().fov(0.88, 0.78)
+				// One picture for all of it: down past her hand into the shaft, and back until the player is in it too.
+				.shot(64, Point.at(665.7, 160.5, 64.0), Point.at(668.1, 158.3, 65.0), Point.at(661.9, 161.5, 66.9), Point.at(668.0, 158.4, 66.3))
+				.ease(Film.Ease.SMOOTH).free().fov(0.8, 0.86)
 				.at(0, s -> {
-					Actor shuttle = s.cast("m9.shuttle", "shuttle", Where.map(704.0, 143.0, 112.0, 60.0F));
+					s.showNow("dusk.hatch", true);
+					Actor thorne = s.actor("thorne");
+					thorne.at(HATCH);
+					thorne.hold("corehand").act("!overhang");
+					Kit.hands(s, true);
+					s.stand(Where.map(668.7, 158.0, 70.3, 176.0F));
+				})
+				.show(0, s -> s.effect("furnace", SHAFT, 1.5))
+				.show(20, s -> s.effect("furnace", SHAFT, 1.5))
+				.show(40, s -> s.effect("furnace", SHAFT, 1.6))
+				.say(6, "thorne", "m9.core.2")
+				.show(34, s -> s.pace(new Vec3(668.5, 158.0, 68.9), 16))
+				.glide(176, Point.at(662.5, 161.0, 66.7), Point.at(668.0, 158.6, 66.1))
+				.free().fov(0.86, 0.74)
+				.show(0, s -> s.effect("furnace", SHAFT, 1.6))
+				// Her fingers open for a moment, and close again.
+				.at(8, s -> s.actor("thorne").act("!letslip"))
+				.show(10, s -> {
+					s.sound("voyage.arc_charge", OVER, 1.0F, 1.5F);
+					s.effect("electric", OVER, 0.7);
+					s.effect("furnace", SHAFT, 2.0);
+					s.shake(0.35, 8);
+				})
+				.at(18, s -> Kit.hands(s, false))
+				.at(24, s -> com.phiro.sabercraft.voyage.quest.Sit.gesture(s, 1))
+				.show(30, s -> s.pace(new Vec3(668.7, 158.0, 70.5), 22))
+				.show(36, s -> s.effect("furnace", SHAFT, 1.5))
+				.say(40, "thorne", "m9.core.2b")
+				.at(52, s -> s.actor("thorne").act("!overhang"))
+				.show(58, s -> s.effect("furnace", SHAFT, 1.5))
+				.show(80, s -> s.effect("furnace", SHAFT, 1.6))
+				.show(102, s -> s.effect("furnace", SHAFT, 1.5))
+				.show(124, s -> s.effect("furnace", SHAFT, 1.6))
+				.show(146, s -> s.effect("furnace", SHAFT, 1.5))
+				// The open floor lies between them; behind her a door, and behind that her ship.
+				.shot(84, Point.at(670.6, 160.1, 72.2), Point.at(666.0, 158.9, 59.0), Point.at(670.3, 160.0, 71.4), Point.at(664.6, 159.0, 56.0))
+				.fov(0.84, 0.76)
+				.at(0, s -> {
+					com.phiro.sabercraft.voyage.quest.Sit.gesture(s, 0);
+					s.stand(Where.map(668.7, 158.0, 70.5, 170.0F));
+					Actor thorne = s.actor("thorne");
+					thorne.at(Where.map(667.4, 158.0, 62.6, 0.0F));
+					thorne.act("").hold("core");
+				})
+				.show(0, s -> s.effect("furnace", SHAFT, 1.5))
+				.say(4, "thorne", "m9.core.2c")
+				.at(18, s -> {
+					s.showNow("dusk.deck.north", true);
+					s.walk(s.actor("thorne"), Where.map(663.8, 158.0, 55.0, 159.0F), 2.9, null);
+				})
+				.show(18, s -> s.sound("voyage.door_imp", new Vec3(663.6, 159.0, 54.4), 1.2F, 1.0F))
+				.show(30, s -> s.effect("furnace", SHAFT, 1.6))
+				.show(56, s -> s.effect("furnace", SHAFT, 1.5))
+				.shot(66, Point.at(667.6, 158.2, 48.2), Point.at(662.0, 157.4, 51.6), Point.at(667.2, 158.0, 47.7), Point.at(660.8, 157.8, 51.2))
+				.without().free().fov(0.86, 0.8)
+				.at(0, s -> {
+					s.showNow("dusk.deck.north", false);
+					s.sound("voyage.door_heavy", new Vec3(663.6, 159.0, 54.4), 1.2F, 1.1F);
+					s.actor("thorne").ride(Track.from(663.4, 158.0, 53.9).to(9, 662.95, 157.0, 52.6).to(9, 662.5, 156.1, 51.4).to(7, 662.0, 156.0, 50.7).to(9, 661.0, 156.8, 51.0).to(12, 659.9, 157.5, 51.4).walks(), () -> s.dismiss("thorne"));
+				})
+				.at(46, s -> s.dismiss("thorne"))
+				.at(48, s -> {
+					Actor shuttle = Tea.shuttle(s);
 					shuttle.state = 2;
-					shuttle.ride(Track.flight(704.0, 143.0, 112.0).to(46, 688.0, 153.0, 113.0).to(54, 666.0, 160.6, 113.0).to(54, 636.0, 167.0, 119.0).to(50, 590.0, 173.0, 142.0), null);
+					shuttle.ride(Track.flight(SHUTTLE.at().x, SHUTTLE.at().y, SHUTTLE.at().z).heading(SHUTTLE.yaw(), 0.0).to(44, 659.4, 164.2, 51.2).to(36, 672.0, 168.0, 44.6).to(34, 698.0, 171.0, 30.0).to(40, 742.0, 176.0, 22.0).to(60, 830.0, 184.0, 40.0), null);
 				})
-				.show(4, s -> s.sound("ship.flyby_heavy", new Vec3(670.0, 160.0, 100.0), 1.4F, 0.8F))
-				.radio(40, "thorne", "m9.core.3")
-				.fadeOut(10);
+				.show(48, s -> s.sound("ship.flyby_heavy", SHUTTLE.at(), 1.5F, 0.8F))
+				.shot(122, Point.at(671.4, 160.0, 73.4), Point.at(661.5, 161.2, 54.0), Point.at(671.1, 159.9, 72.8), Point.at(672.0, 162.6, 50.0))
+				.free().fov(0.9, 0.84)
+				.show(0, s -> s.effect("furnace", SHAFT, 1.6))
+				.show(26, s -> s.effect("furnace", SHAFT, 1.7))
+				.show(52, s -> s.effect("furnace", SHAFT, 1.8))
+				.radio(12, "thorne", "m9.core.3")
+				// What she left behind burns below the player's feet.
+				.shot(112, Point.at(671.3, 162.6, 70.2), Point.at(668.0, 155.0, 65.4), Point.at(670.4, 162.0, 69.2), Point.at(668.0, 153.0, 65.8))
+				.free().fov(0.9, 0.8)
+				.at(0, s -> s.stand(Where.map(668.5, 158.0, 69.6, 176.0F)))
+				.show(0, s -> {
+					s.effect("furnace", SHAFT, 2.0);
+					s.sound("voyage.reactor_fail", SHAFT, 1.2F, 0.7F);
+				})
+				.show(24, s -> s.effect("furnace", SHAFT, 2.1))
+				.show(48, s -> s.effect("furnace", SHAFT, 2.2))
+				.show(50, s -> s.shake(0.5, 24))
+				.show(72, s -> s.effect("furnace", SHAFT, 2.3))
+				.show(96, s -> s.effect("furnace", SHAFT, 2.4))
+				.radio(4, "thorne", "m9.core.4")
+				.fadeOut(8);
 	}
+
+	/** Her ship on the deck: its ramp lies before the steps of the north-western door. */
+	static final Where SHUTTLE = Where.map(657.86, 156.0, 52.21, -111.0F);
 
 	/** Up and away, and what the sky does then. */
 	private static Film out(boolean open) {
 		Film film = Film.of(open ? "m9.out.open" : "m9.out.seal")
-				.stand(s -> Where.map(Out.RAMP_X - 0.6, 140.0, Out.RAMP_Z, -90.0F))
+				// (Beside the ramp, one hand towards the ship: in with all of you.)
+				.stand(s -> Where.map(700.9, 140.0, 102.4, -77.0F))
 				.end("falcon.outside")
 				.music("none")
-				.shot(64, Point.at(694.6, 141.4, 108.4), Point.at(702.8, 141.5, 103.6), Point.at(695.4, 141.6, 109.4), Point.at(703.4, 142.0, 103.4))
+				.sheathed()
+				.shot(Out.BOARDING - 22, Point.at(698.6, 141.7, 110.4), Point.at(703.6, 141.3, 103.2), Point.at(699.6, 141.7, 110.2), Point.at(704.6, 141.6, 103.0))
+				.at(0, s -> {
+					com.phiro.sabercraft.voyage.quest.Sit.gesture(s, 1);
+					Out.boards(s);
+				})
 				.radio(8, "dax", "m9.out.1")
-				.radio(48, "me", "m9.out.2")
+				.glide(58, Point.at(700.2, 141.7, 109.8), Point.at(705.0, 141.7, 103.0))
+				.at(0, s -> {
+					com.phiro.sabercraft.voyage.quest.Sit.gesture(s, 0);
+				})
+				.show(18, s -> s.pace(new Vec3(Out.RAMP_X - 0.2, 140.0, Out.RAMP_Z), 26))
+				.radio(4, "me", "m9.out.2")
 				.shot(120, Point.at(676, 146, 128), Point.at(710, 143, 99), Point.at(672, 154, 134), Point.near("m9.falcon", 0.0, 0.0, 0.0))
 				.free().without().fov(0.95, 1.0)
 				.at(0, s -> {
+					Out.CREW.forEach(s::away);
 					Actor falcon = s.actor("m9.falcon") != null ? s.actor("m9.falcon") : s.cast("m9.falcon", "falcon", Out.PAD);
+					falcon.state = 0;
+				})
+				// (The ramp shuts first.)
+				.at(14, s -> {
+					Actor falcon = s.actor("m9.falcon");
 					falcon.state = 2;
 					falcon.ride(Track.flight(712.0, 140.0, 99.0).heading(-90.0, 0.0).to(52, 735.0, 143.0, 101.0).to(32, 766.0, 150.0, 126.0).to(30, 758.0, 157.0, 176.0).to(32, 708.0, 162.0, 216.0).to(40, 640.0, 167.0, 270.0).to(56, 556.0, 173.0, 346.0).lift(4, 62, 12.0), null);
-					s.dismiss("corin");
-					s.dismiss(Dusk.mate(s));
 				})
-				.show(4, s -> s.sound("voyage.falcon_start", new Vec3(712.0, 142.0, 99.0), 2.0F, 1.0F));
+				.show(2, s -> s.sound("voyage.door_heavy", new Vec3(705.0, 141.0, 103.6), 1.4F, 1.1F))
+				.show(12, s -> s.sound("voyage.falcon_start", new Vec3(712.0, 142.0, 99.0), 2.0F, 1.0F));
 
 		if (open) {
 			film.at(6, s -> {
@@ -360,7 +466,7 @@ public final class DuskFilms {
 				.show(78, s -> below(s, 60.0))
 				.show(100, s -> below(s, 70.0))
 				.show(122, s -> below(s, 74.0))
-				.radio(26, "kestrel", "m9.out.4")
+				.radio(26, "me", "m9.out.4")
 				.show(90, s -> s.sound("voyage.singer_deep"))
 				.fadeOut(20);
 	}
