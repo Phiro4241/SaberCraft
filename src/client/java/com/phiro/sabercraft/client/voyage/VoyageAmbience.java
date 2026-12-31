@@ -363,7 +363,7 @@ public final class VoyageAmbience {
 
 	/** Decides how loud each loop is to be; the loudest get a voice (and their second one). */
 	private static void mix(Minecraft client) {
-		float share = volume * (FilmPlayer.running() ? 0.7F : 1.0F);
+		float share = volume * (FilmPlayer.running() ? 0.7F : 1.0F) * VoyageVoices.surroundings();
 		List<Wish> wishes = new ArrayList<>();
 
 		for (Layer layer : LAYERS) {

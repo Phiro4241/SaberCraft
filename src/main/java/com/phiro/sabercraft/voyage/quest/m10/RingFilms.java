@@ -436,12 +436,18 @@ public final class RingFilms {
 				.say(134, "thorne", "m10.hush.5")
 				.at(140, s -> s.actor("thorne").act("handhold"))
 				// Who it is that stands there: first a few of them near by, one after the other, then what they look at.
-				.shot(120, Point.at(707.7, 17.05, 350.7), Point.at(709.9, 16.8, 354.4), Point.at(707.2, 17.05, 351.5), Point.at(710.0, 16.8, 355.6))
+				// (A handful of them stand together for this picture; from the next on each has the place of its stone.)
+				.shot(120, Point.at(705.7, 17.0, 350.3), Point.at(708.4, 16.75, 353.7), Point.at(706.3, 17.0, 350.6), Point.at(708.5, 16.75, 353.8))
 				.fov(0.8).grey(0.2).free()
 				.at(0, s -> {
 					s.stand(HUSHED);
 					s.actor("jorin").at(Where.map(X, 16.0, 363.6, 180.0F));
 				})
+				.at(4, s -> near(s, 0))
+				.at(14, s -> near(s, 1))
+				.at(24, s -> near(s, 2))
+				.at(34, s -> near(s, 3))
+				.at(44, s -> near(s, 4))
 				.say(44, "me", "m10.hush.6");
 
 		for (int i = 0; i < 9; i++) {
@@ -459,6 +465,11 @@ public final class RingFilms {
 
 		film.shot(110, Point.at(689.6, 18.2, 336.9), Point.at(690.6, 16.9, 352.0), Point.at(690.0, 17.9, 337.6), Point.at(690.5, 16.9, 354.0))
 				.free().grey(0.25)
+				.at(0, s -> {
+					for (int i = 0; i < NEAR.length; i++) {
+						s.dismiss("m10.near." + i);
+					}
+				})
 				.say(16, "jorin", "m10.hush.7");
 
 		return film.shot(70, Point.at(687.4, 17.2, 358.4), Point.at(690.5, 17.2, 362.2), Point.at(688.0, 17.3, 357.8), Point.at(690.5, 17.2, 362.4))
@@ -471,6 +482,14 @@ public final class RingFilms {
 				.show(4, s -> s.sound("voyage.breath", new Vec3(X, 17.5, 363.6), 1.4F, 0.9F))
 				.show(40, s -> s.sound("voyage.breath", null, 1.2F, 1.1F))
 				.at(69, s -> Sit.gesture(s, 0));
+	}
+
+	/** Where the five stand that are seen close: which child, and its place. */
+	private static final double[][] NEAR = {{3, 708.3, 353.2, 100}, {5, 709.5, 353.9, 96}, {1, 707.5, 354.5, 118}, {7, 708.9, 355.0, 108}, {6, 709.6, 352.6, 88}};
+
+	private static void near(VoyageSession s, int i) {
+		double[] one = NEAR[i];
+		Ring.echo(s, "m10.near." + i, "echo:child:" + (int) one[0], Where.map(one[1], 16.0, one[2], (float) one[3]), 0.85F).act("listen");
 	}
 
 	static void isa(VoyageSession s, float strong) {
@@ -555,11 +574,12 @@ public final class RingFilms {
 				})
 				.show(27, s -> s.sound("voyage.salt_crunch", new Vec3(692.0, 16.0, 357.4), 0.8F, 1.5F))
 				.say(40, "jorin", "m10.shell.1")
-				.shot(134, Point.at(694.75, 16.55, 356.0), Point.at(693.35, 16.4, 357.6), Point.at(694.9, 16.75, 355.8), Point.at(693.35, 16.6, 357.6))
+				// (He stands beside it in the picture, not behind it.)
+				.shot(134, Point.at(692.9, 16.55, 355.2), Point.at(692.7, 16.45, 357.6), Point.at(693.05, 16.75, 354.95), Point.at(692.75, 16.65, 357.6))
 				.fov(0.8).grey(0.2).without().free().lit(8)
 				.at(0, s -> {
 					// The smallest of them kneels down to it and picks it up.
-					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.75, 205.0F), 1.0F);
+					Actor kid = Ring.echo(s, "m10.kid", "echo:child:5", Where.map(693.4, 16.0, 357.75, 172.0F), 1.0F);
 					kid.pose(Actor.Pose.KNEEL).act("");
 				})
 				.at(18, s -> {

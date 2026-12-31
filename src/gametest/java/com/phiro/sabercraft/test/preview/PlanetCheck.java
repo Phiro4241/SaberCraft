@@ -137,9 +137,18 @@ final class PlanetCheck {
 		return !state.blocksMotion() || com.phiro.sabercraft.planet.OsmaraBlocks.anchor(state);
 	}
 
-	/** Whether the words of every film can be read: prints those that are over (the next one, the film's end) too soon. */
-	static int films() throws ReflectiveOperationException, java.io.IOException {
-		int faults = 0;
+	/** All lines of the films: which film, who says it, and its key. */
+	static void lines() throws ReflectiveOperationException, java.io.IOException {
+		words();
+
+		for (com.phiro.sabercraft.voyage.Film film : com.phiro.sabercraft.voyage.Films.all()) {
+			for (com.phiro.sabercraft.voyage.Film.Line line : film.lines()) {
+				System.out.println("LINE " + film.id + " " + (line.speaker().isEmpty() ? "-" : line.speaker()) + " " + line.key().substring(line.key().startsWith("sabercraft.v.") ? 13 : 0));
+			}
+		}
+	}
+
+	private static void words() throws ReflectiveOperationException, java.io.IOException {
 		// (Without the game's loader the words have to be read by hand.)
 		Class<?> script = com.phiro.sabercraft.voyage.Script.class;
 		java.lang.reflect.Field read = script.getDeclaredField("read");
@@ -153,6 +162,12 @@ final class PlanetCheck {
 				lines.invoke(null, file.getFileName().toString(), java.nio.file.Files.readAllLines(file));
 			}
 		}
+	}
+
+	/** Whether the words of every film can be read: prints those that are over (the next one, the film's end) too soon. */
+	static int films() throws ReflectiveOperationException, java.io.IOException {
+		int faults = 0;
+		words();
 
 		for (com.phiro.sabercraft.voyage.Film film : com.phiro.sabercraft.voyage.Films.all()) {
 			for (com.phiro.sabercraft.voyage.Film.Line line : film.lines()) {

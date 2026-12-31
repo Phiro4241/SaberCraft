@@ -52,6 +52,12 @@ public class MusicMenuScreen extends SaberMenuScreen {
 			this.initSaberCraft(config);
 		}
 
+		// Phase 34: the voices of the second chapter, in both music modes.
+		this.slider(config.starWarsMode() ? 1 : 0, 4, "sabercraft.option.voice_volume", 0.0F, 1.0F, config.voiceVolume, SaberMenuScreen::percent, v -> {
+			config.voiceVolume = v;
+			ImmersionConfig.save();
+		});
+
 		this.closeButton();
 	}
 

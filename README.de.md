@@ -274,6 +274,7 @@ Die JAR liegt dann in `build/libs/`. Ideen, Fehlerberichte und Pull Requests sin
 ## Lizenz und Rechtliches
 
 - Der Code von SaberCraft und seine eigenen Inhalte (Modelle, Texturen, Geräusche, Musik, Icon und Banner, alle von den Skripten in [`tools/`](tools/) erzeugt) stehen unter der [MIT-Lizenz](LICENSE), © 2026 Phiro4241.
+- Die gesprochenen Zeilen des zweiten Story-Kapitels (`sounds/voice/`) sind mit ElevenLabs ([elevenlabs.io](https://elevenlabs.io)) im kostenlosen Tarif entstanden. Sie stehen **nicht** unter der MIT-Lizenz und dürfen nur nicht kommerziell und mit dieser Nennung verwendet und weitergegeben werden. Einzelheiten: [docs/development/voices.md](docs/development/voices.md) (Englisch).
 - Die Lizenz gewährt **keine Rechte an Star Wars** oder anderen Marken, Namen, Figuren oder Designs von Lucasfilm Ltd. oder The Walt Disney Company. Namen wie Star Wars, Darth Vader, R2-D2 oder X-Wing und Figuren nach dem Vorbild der Filme werden nur verwendet, um zu beschreiben, worum es in der Mod geht, und unterliegen weiter diesen Rechten. Die Geschichte *Nachtschatten*, ihre Figuren und Dialoge sind eigene Werke.
 - SaberCraft enthält keine Filmaufnahmen, Samples, Filmmusik oder Filmbilder. Der Musikmodus spielt nur Dateien, die Spieler selbst auf ihrem Rechner hinzufügen.
 - Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Screenshots zeigen Minecrafts eigene Texturen, die die MIT-Lizenz nicht abdeckt.

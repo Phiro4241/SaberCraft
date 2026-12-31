@@ -111,6 +111,8 @@
   "sabercraft.option.music.description": "Eigene Musik je nach Lage statt der normalen Spielmusik. Aus = normale Minecraft-Musik.",
   "sabercraft.option.music_volume": "Lautstärke",
   "sabercraft.option.music_volume.description": "Eigene Lautstärke der SaberCraft-Musik, zusätzlich zum Musik-Regler von Minecraft.",
+  "sabercraft.option.voice_volume": "Lautstärke der Stimmen",
+  "sabercraft.option.voice_volume.description": "Lautstärke der gesprochenen Texte in Rückblicken und Filmszenen von Kapitel 2, zusätzlich zum Regler „Stimme/Sprache“ von Minecraft. Untertitel erscheinen immer.",
   "sabercraft.option.music_crossfade": "Überblendung",
   "sabercraft.option.music_crossfade.description": "Wie lange ein Stück aus- und das nächste einblendet.",
   "sabercraft.option.music_user_files": "Eigene Dateien",

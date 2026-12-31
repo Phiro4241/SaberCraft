@@ -174,10 +174,10 @@ $s2.three.all = Wennas Stein für das Kind. Und davor ein Toter, den Bo kennt. I
 
 $s2.echo.1 = So. | There.
 $s2.echo.2 = Hier liegt niemand. Aber wenn du je zurückkommst, sollst du sehen, dass ich dich nicht vergessen habe. | Nobody's lying here. But if you ever come back, you'll see that I didn't forget you.
-$s2.echo.3 = Da steht schon ein Stein. Ohne Namen. | There's already a stone here. No name on it.
-$s2.echo.4 = Hier fällt es keinem auf, mein Junge. | Nobody will notice you here, my lad.
+$s2.echo.3 = Da steht schon ein Stein. Ohne Namen. | There's already a stone there. No name on it.
+$s2.echo.4 = Hier fällt es keinem auf, mein Junge. | Nobody will notice it here, my boy.
 $s2.echo.5 = Sieben Schläge ... | Seven strokes ...
-$s2.echo.6 = Hör auf, Oswin. Bitte hör auf. | Stop it, Oswin. Please stop.
+$s2.echo.6 = Hör auf, Oswin. Bitte hör auf. | Stop, Oswin. Please stop.
 $s2.echo.sleeve = Aus dem Segeltuch hängt ein grüner Ärmel. Oswins Jacke! Der Tote ist Tam. | A green sleeve is hanging out of the sailcloth. Oswin's jacket! The dead man is Tam.
 
 == s2.bo

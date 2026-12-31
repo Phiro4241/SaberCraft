@@ -122,7 +122,7 @@ public final class StoryMusic {
 			client.getSoundManager().play(again);
 		}
 
-		float volume = ImmersionConfig.get().musicVolume * client.getMusicVolume();
+		float volume = ImmersionConfig.get().musicVolume * client.getMusicVolume() * com.phiro.sabercraft.client.voyage.VoyageVoices.music();
 
 		if (current != null) {
 			// Phase 26: the tense bed under her words before the duel sits low too.

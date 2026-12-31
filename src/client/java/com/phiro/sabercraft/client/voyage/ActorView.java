@@ -151,7 +151,7 @@ public final class ActorView {
 	public String act() {
 		String act = this.now.act();
 
-		if (act.startsWith("talk") && Speech.said(this.id)) {
+		if (act.startsWith("talk") && (Speech.said(this.id) || VoyageVoices.said(this.id))) {
 			return "listen";
 		}
 

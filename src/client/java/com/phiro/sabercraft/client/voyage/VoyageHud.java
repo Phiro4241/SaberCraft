@@ -177,6 +177,7 @@ public final class VoyageHud implements HudElement {
 			lines.add(line);
 			speakers.put(line, tag);
 			said++;
+			VoyageVoices.line(line.key, tag.getIntOr("actor", 0));
 
 			if (line.kind.equals("radio")) {
 				VoyageSounds.play("story.radio", 0.45F, 1.0F, null);

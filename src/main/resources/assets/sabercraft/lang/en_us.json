@@ -111,6 +111,8 @@
   "sabercraft.option.music.description": "Own music for the situation instead of the normal game music. Off = normal Minecraft music.",
   "sabercraft.option.music_volume": "Volume",
   "sabercraft.option.music_volume.description": "Own volume of the SaberCraft music, on top of Minecraft's music slider.",
+  "sabercraft.option.voice_volume": "Voice volume",
+  "sabercraft.option.voice_volume.description": "Volume of the spoken lines in the flashbacks and film scenes of chapter 2, on top of Minecraft's Voice/Speech slider. Subtitles are always shown.",
   "sabercraft.option.music_crossfade": "Crossfade",
   "sabercraft.option.music_crossfade.description": "How long one piece fades out and the next fades in.",
   "sabercraft.option.music_user_files": "Your files",

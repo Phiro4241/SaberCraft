@@ -31,11 +31,13 @@ public final class VoyageSounds {
 		piece = "";
 		VoyageMusic.clear();
 		Beds.clear();
+		VoyageVoices.clear();
 		VoyageAmbience.clear();
 		VoyageDroids.clear();
 	}
 
 	static void tick(Minecraft client) {
+		VoyageVoices.tick();
 		VoyageMusic.tick(client);
 		Beds.tick();
 		VoyageTraffic.tick(client);

@@ -5124,5 +5124,1573 @@
         "attenuation_distance": 12
       }
     ]
+  },
+  "voice.de.m1.dream.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m1.dream.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m1.dream.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m1.dream.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m1.dream.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m1.dream.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m1.dream.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m1.dream.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m1.dream.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m1.dream.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m1.dream.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m1.dream.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m1.dream.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m1.dream.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m1.dream.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m1.dream.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m1.dream.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m1.dream.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m1.dream.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m1.dream.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.fall.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.fall.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.fall.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.fall.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.dead": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.dead",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.dead": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.dead",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.hush.fists": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.hush.fists",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.hush.fists": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.hush.fists",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.rise.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.rise.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.rise.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.rise.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.rise.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.rise.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.rise.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.rise.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.rise.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.rise.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.rise.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.rise.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.0": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.0",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.0": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.0",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m10.shell.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m10.shell.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m10.shell.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m10.shell.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m2.echo.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m2.echo.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m2.echo.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m2.echo.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m2.echo.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m2.echo.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m2.echo.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m2.echo.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m2.echo.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m2.echo.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m2.echo.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m2.echo.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m2.echo.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m2.echo.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m2.echo.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m2.echo.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m2.echo.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m2.echo.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m2.echo.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m2.echo.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.10": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.10",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.10": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.10",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.11": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.11",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.11": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.11",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.12": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.12",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.12": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.12",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.13": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.13",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.13": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.13",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.14": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.14",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.14": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.14",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.15": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.15",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.15": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.15",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.16": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.16",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.16": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.16",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m3.seats.9": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m3.seats.9",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m3.seats.9": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m3.seats.9",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m4.boy.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m4.boy.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m4.boy.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m4.boy.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m4.boy.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m4.boy.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m4.boy.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m4.boy.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m4.boy.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m4.boy.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m4.boy.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m4.boy.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo1.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo1.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo1.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo1.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo2.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo2.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo2.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo2.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo2.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo2.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo2.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo2.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo2.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo2.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo2.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo2.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo2.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo2.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo2.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo2.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo2.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo2.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo2.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo2.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m5.echo3.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m5.echo3.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m5.echo3.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m5.echo3.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.10": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.10",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.10": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.10",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.11": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.11",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.11": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.11",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.8": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.8",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.night.9": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.night.9",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.night.9": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.night.9",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.whistle.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.whistle.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.whistle.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.whistle.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.whistle.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.whistle.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.whistle.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.whistle.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.whistle.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.whistle.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.whistle.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.whistle.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.whistle.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.whistle.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.whistle.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.whistle.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m6.whistle.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m6.whistle.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m6.whistle.7": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m6.whistle.7",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m8.memory.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m8.memory.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m8.memory.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m8.memory.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m8.memory.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m8.memory.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m8.memory.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m8.memory.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m8.memory.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m8.memory.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m8.memory.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m8.memory.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.m9.isa.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/m9.isa.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.m9.isa.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/m9.isa.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.1": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.1",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.2": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.2",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.3": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.3",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.4": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.4",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.5": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.5",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.de.s2.echo.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/de/s2.echo.6",
+        "attenuation_distance": 34
+      }
+    ]
+  },
+  "voice.en.s2.echo.6": {
+    "sounds": [
+      {
+        "name": "sabercraft:voice/en/s2.echo.6",
+        "attenuation_distance": 34
+      }
+    ]
   }
 }

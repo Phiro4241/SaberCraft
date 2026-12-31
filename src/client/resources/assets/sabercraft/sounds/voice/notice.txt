@@ -1,0 +1,2 @@
+The recordings in this folder were made with ElevenLabs (https://elevenlabs.io) on its free plan.
+They are not covered by the MIT License of SaberCraft: non-commercial use only, with the attribution "elevenlabs.io".

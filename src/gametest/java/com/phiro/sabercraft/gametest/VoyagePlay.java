@@ -99,6 +99,7 @@ import com.phiro.sabercraft.voyage.Where;
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
+ * voice m2.echo.3 [20]                 waits until that recorded line is heard (its end; -: until nobody speaks);  every one is in the log with its length
  * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins
  * trace dax|off                        where somebody is and what they do, every half second, in the log
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
@@ -347,6 +348,7 @@ public final class VoyagePlay {
 			SaberCraft.LOGGER.warn("PLAY music: two at once: {}", levels);
 		}
 
+		this.voices(client);
 		String wanted = com.phiro.sabercraft.client.voyage.VoyageMusic.describe();
 
 		if (!names.equals(this.musicBefore) || !wanted.equals(this.musicWanted)) {
@@ -354,6 +356,29 @@ public final class VoyagePlay {
 			this.musicBefore = names;
 			this.musicWanted = wanted;
 		}
+	}
+
+	private String spoken = "";
+	private String spokenLast = "";
+
+	/** Notes every spoken line: when it begins, and how far it came. */
+	private void voices(Minecraft client) {
+		List<String> says = com.phiro.sabercraft.client.voyage.VoyageVoices.saysForTest();
+		String now = says.isEmpty() ? "" : says.getFirst();
+		String who = now.isEmpty() ? "" : now.substring(0, now.indexOf(' '));
+
+		if (!who.equals(this.spoken)) {
+			if (!this.spoken.isEmpty()) {
+				SaberCraft.LOGGER.info("PLAY voice: over {}", this.spokenLast);
+			}
+
+			if (!now.isEmpty()) {
+				SaberCraft.LOGGER.info("PLAY voice: {} at tick {}, film {}", now, client.level == null ? 0 : client.level.getGameTime(), FilmPlayer.ageForTest());
+			}
+		}
+
+		this.spoken = who;
+		this.spokenLast = now;
 	}
 
 	private void picture(String name) {
@@ -1128,6 +1153,19 @@ public final class VoyagePlay {
 				this.window(this.small);
 			}
 			// sounds log on|off: every sound that begins, into the log;  sounds: what has a channel just now, and whether the game stands still.
+			// Waits until that line is heard (its end; -: until nobody speaks).
+			case "voice" -> {
+				int most = (int) (20 * number(words, 2, 20.0));
+				int waited = 0;
+
+				while (first.equals("-") != this.spoken.isEmpty() || !first.equals("-") && !this.spoken.endsWith("." + first)) {
+					if (waited++ > most) {
+						throw new AssertionError("nobody says it, but: " + (this.spoken.isEmpty() ? "nothing" : this.spoken));
+					}
+
+					this.context.waitTick();
+				}
+			}
 			case "sounds" -> this.context.runOnClient(client -> {
 				if (first.equals("log")) {
 					SoundWatch.log(client, words[2].equals("on"));

@@ -86,6 +86,7 @@ public final class FilmPlayer {
 		}
 
 		TalkScreen.close();
+		VoyageVoices.stop();
 
 		if (film == null) {
 			hudHidden = client.gui.hud.isHidden();
@@ -128,6 +129,7 @@ public final class FilmPlayer {
 		}
 
 		Minecraft client = Minecraft.getInstance();
+		VoyageVoices.stop();
 		film = null;
 		musicNow = null;
 		running = false;
@@ -193,6 +195,12 @@ public final class FilmPlayer {
 		}
 
 		age++;
+
+		for (Film.Line line : film.lines()) {
+			if (line.from() == age - 1 && !skipped) {
+				VoyageVoices.film(line);
+			}
+		}
 	}
 
 	private static boolean there(Minecraft client) {
@@ -438,6 +446,7 @@ public final class FilmPlayer {
 			if (film != null && running && age >= SKIP_AFTER && !skipped && StoryKeys.skipsFilm(event)) {
 				if (skips || letGo && age - askedAt < ASKS) {
 					skipped = true;
+					VoyageVoices.stop();
 					VoyageClient.send("film.skip", film.id);
 				} else if (age - askedAt >= ASKS) {
 					askedAt = age;

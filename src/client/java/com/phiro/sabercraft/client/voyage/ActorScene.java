@@ -182,7 +182,7 @@ public final class ActorScene {
 			a.z = from.z() + dz * s;
 			a.yaw = Mth.rotLerp(s, from.yaw(), to.yaw());
 			a.head = Mth.rotLerp(s, from.head(), to.head());
-			a.headPitch = Mth.rotLerp(s, from.headPitch(), to.headPitch());
+			a.headPitch = Mth.rotLerp(s, from.headPitch(), to.headPitch()) + VoyageVoices.nod(a, partial);
 			a.pitch = Mth.rotLerp(s, from.pitch(), to.pitch());
 			a.roll = Mth.rotLerp(s, from.roll(), to.roll());
 			a.speed += (a.legs(to.speed(), passed, clientTime > gap + 3) - a.speed) * Math.min(1.0F, passed * 0.35F);

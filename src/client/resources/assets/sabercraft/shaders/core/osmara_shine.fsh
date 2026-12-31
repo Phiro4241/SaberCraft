@@ -136,7 +136,11 @@ void main() {
 	vec3 own = mix(vec3(0.50, 0.49, 0.47), scene / max(bright, 0.004) * 0.50, smoothstep(0.004, 0.05, bright));
 	vec3 add = (scene * 1.25 + own * 0.16 * smoothstep(0.0, 0.10, bright + 0.02)) * light;
 	add += vec3(gleam * falls * 0.30) * smoothstep(0.0, 0.2, faces + 0.05);
-	add *= Tone[lamp].rgb * Tone[lamp].a * Air.z;
+	// (A strong colour, a blade's, pales where it falls bright: a face beside it keeps its own colours.)
+	vec3 tone = Tone[lamp].rgb;
+	float most = max(tone.r, max(tone.g, tone.b));
+	float strong = smoothstep(0.60, 0.90, 1.0 - min(tone.r, min(tone.g, tone.b)) / max(most, 0.01)) * smoothstep(0.15, 1.3, falls * Tone[lamp].a);
+	add *= mix(tone, vec3(most), 0.62 * strong) * (1.0 - 0.48 * strong) * Tone[lamp].a * Air.z;
 	// (What shines by itself stays as it is, and nothing burns out.)
 	add *= 1.0 - smoothstep(0.55, 0.98, top);
 	add = add / (1.0 + luma(add) * 1.6);

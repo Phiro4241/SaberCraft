@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Voices;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -28,7 +29,8 @@ import com.phiro.sabercraft.voyage.Where;
  * it (the use key at its place). Then the flag {@code echo.<id>} is set and {@code then} is called.
  */
 public final class EchoScene {
-	private record Step(int at, Consumer<VoyageSession> what) {
+	/** ({@code says}: the line said in it, or empty.) */
+	private record Step(int at, Consumer<VoyageSession> what, String says) {
 	}
 
 	/** How many ticks a figure takes to appear and to fade ({@link Actor#progress}: how much of it is there). */
@@ -50,9 +52,50 @@ public final class EchoScene {
 	}
 
 	private EchoScene step(int at, int long_, Consumer<VoyageSession> what) {
-		this.steps.add(new Step(at, what));
+		return this.step(at, long_, what, "");
+	}
+
+	private EchoScene step(int at, int long_, Consumer<VoyageSession> what, String says) {
+		this.steps.add(new Step(at, what, says));
 		this.last = Math.max(this.last, at + long_);
 		return this;
+	}
+
+	/** Between the words of one and the next. */
+	private static final int BREATH = 7;
+
+	/**
+	 * Nobody speaks into another's words: where a recording takes longer than the scene leaves it, everything from the next line on
+	 * comes so much later (also its end).
+	 */
+	void settle() {
+		List<Step> lines = new ArrayList<>(this.steps.stream().filter(step -> !step.says.isEmpty()).sorted(java.util.Comparator.comparingInt(Step::at)).toList());
+		int later = 0;
+
+		for (int i = 0; i < lines.size(); i++) {
+			int at = lines.get(i).at + later;
+			int spoken = Voices.ticks(lines.get(i).says);
+
+			if (spoken == 0) {
+				continue;
+			}
+
+			if (i + 1 < lines.size()) {
+				int next = lines.get(i + 1).at + later;
+				int more = at + spoken + BREATH - next;
+
+				if (more > 0) {
+					this.steps.replaceAll(step -> step.at >= next ? new Step(step.at + more, step.what, step.says) : step);
+					this.last += more;
+					this.lasts += this.lasts > 0 ? more : 0;
+					later += more;
+				}
+			} else if (this.lasts > 0) {
+				this.lasts = Math.max(this.lasts, at + spoken + BREATH + FADE);
+			} else {
+				this.last = Math.max(this.last, at + spoken);
+			}
+		}
 	}
 
 	private String key(String name) {
@@ -124,12 +167,12 @@ public final class EchoScene {
 
 	/** They say a line ({@code key} of a script); it stands over them. */
 	public EchoScene say(int at, String name, String key) {
-		return this.step(at, 70, s -> s.bark(this.key(name), key));
+		return this.step(at, 70, s -> s.bark(this.key(name), key), key);
 	}
 
 	/** A voice without a body. */
 	public EchoScene voice(int at, String who, String key) {
-		return this.step(at, 70, s -> s.radio(who, key));
+		return this.step(at, 70, s -> s.radio(who, key), key);
 	}
 
 	public EchoScene sound(int at, String id) {
@@ -172,9 +215,13 @@ public final class EchoScene {
 
 	/** One tick; true: it is over. */
 	public boolean tick(VoyageSession s) {
+		if (this.age == 0) {
+			this.settle();
+		}
+
 		int now = this.age++;
 
-		for (Step step : this.steps) {
+		for (Step step : List.copyOf(this.steps)) {
 			if (step.at == now) {
 				s.asQuest(this.point.quest, () -> step.what.accept(s));
 			}

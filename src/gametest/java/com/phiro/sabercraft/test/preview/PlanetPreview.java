@@ -319,6 +319,8 @@ public final class PlanetPreview {
 					i = args.length;
 				}
 				case "--films" -> code = PlanetCheck.films();
+				// (Every line of the films with whoever says it: tools/voice_lines.py wants them.)
+				case "--lines" -> PlanetCheck.lines();
 				case "--leaps" -> code = LeapCheck.run();
 				case "--acts" -> code = WorkCheck.run(args[++i]);
 				case "--gestures" -> code = com.phiro.sabercraft.voyage.ShowCheck.run();

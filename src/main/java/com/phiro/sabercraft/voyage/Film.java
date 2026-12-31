@@ -290,11 +290,17 @@ public final class Film {
 		return this;
 	}
 
-	/** How long a text stays to be read (ticks, by its longer language). */
+	/** How long a text stays to be read (ticks, by its longer language), and as long as whoever speaks it takes. */
 	public static int reading(String key) {
 		int german = Script.texts(true).getOrDefault(Script.PREFIX + key, "").length();
 		int english = Script.texts(false).getOrDefault(Script.PREFIX + key, "").length();
-		return Math.min(260, 26 + (int) (Math.max(german, english) * 1.25));
+		return Math.max(Math.min(260, 26 + (int) (Math.max(german, english) * 1.25)), spoken(key));
+	}
+
+	/** How long a voice needs for it, with a breath after it (0: nobody speaks it). */
+	static int spoken(String key) {
+		int voice = Voices.ticks(key);
+		return voice == 0 ? 0 : voice + 8;
 	}
 
 	public Film title(int at, int ticks, String key, String under) {
@@ -328,7 +334,7 @@ public final class Film {
 		for (int i = 0; i < this.lines.size(); i++) {
 			Line line = this.lines.get(i);
 			int next = i + 1 < this.lines.size() ? this.lines.get(i + 1).from : this.length;
-			int more = (int) Math.ceil(reading(line.key) * ENOUGH) - (next - line.from);
+			int more = Math.max((int) Math.ceil(reading(line.key) * ENOUGH), spoken(line.key)) - (next - line.from);
 
 			if (more > 0) {
 				this.stretch(line.from, next, more);

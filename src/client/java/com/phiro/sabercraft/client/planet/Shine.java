@@ -471,6 +471,7 @@ public final class Shine {
 
 				int side = (hand == net.minecraft.world.InteractionHand.MAIN_HAND) == (player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT) ? 1 : -1;
 				Vec3 at;
+				double strength = 0.9;
 
 				if (player == client.getCameraEntity() && client.options.getCameraType().isFirstPerson()) {
 					Vec3 look = player.getViewVector(partial);
@@ -479,9 +480,11 @@ public final class Shine {
 				} else {
 					double yaw = Math.toRadians(Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot));
 					at = player.getPosition(partial).add(-Math.sin(yaw) * 0.6 - Math.cos(yaw) * 0.4 * side, player.getBbHeight() * 0.75, Math.cos(yaw) * 0.6 - Math.sin(yaw) * 0.4 * side);
+					// (Seen from outside, two who cross their blades stand in it: they keep the colours of their clothes.)
+					strength = 0.5;
 				}
 
-				here(at, com.phiro.sabercraft.client.effect.SaberEffects.style(player.getItemInHand(hand)).glowColor(), 6.5, 0.9 * state.extension(partial) * (1.0 + state.flare(partial)));
+				here(at, com.phiro.sabercraft.client.effect.SaberEffects.style(player.getItemInHand(hand)).glowColor(), 6.5, strength * state.extension(partial) * (1.0 + state.flare(partial)));
 			}
 		}
 	}
