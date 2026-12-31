@@ -23,6 +23,9 @@ public final class StoryCard extends Glass {
 	private final int number;
 	private final String done;
 	private final String words;
+	/** After the story: what there is still to be done, or null. */
+	private final net.minecraft.nbt.@org.jspecify.annotations.Nullable ListTag free;
+	private final boolean race;
 	/** Seconds after which it goes by itself; 0: never. */
 	private final float until;
 	/** It was black already when it came. */
@@ -38,6 +41,8 @@ public final class StoryCard extends Glass {
 		this.number = tag.getIntOr("number", 0);
 		this.done = tag.getStringOr("done", "");
 		this.words = tag.getStringOr("words", "");
+		this.free = tag.contains("free") ? tag.getListOrEmpty("free") : null;
+		this.race = tag.getBooleanOr("race", false);
 		this.dark = dark || !this.words.isEmpty();
 		this.after = after;
 		// (Part of the time the black before and after it gives already.)
@@ -66,7 +71,9 @@ public final class StoryCard extends Glass {
 		float black = this.dark ? 1.0F : this.opening(0.0F, 0.45F);
 		ink.fill(0.0F, 0.0F, ink.width, ink.height, Ink.tone(0x000000, black));
 
-		if (this.mission()) {
+		if (this.free != null) {
+			this.free(this.free);
+		} else if (this.mission()) {
 			this.card();
 		} else {
 			line(ink, Words.of(this.words), 1.0F);
@@ -170,6 +177,57 @@ public final class StoryCard extends Glass {
 		}
 
 		this.goesOn(this.opening(over ? 1.6F : 1.1F, 0.6F) * (0.82F + 0.18F * (float) Math.sin(this.time * 3.0F)));
+		ink.pop();
+	}
+
+	/** The story is over: the coast stays open, and there is this left to be done on it. */
+	private void free(net.minecraft.nbt.ListTag open) {
+		Ink ink = this.ink;
+		float gone = this.away < 0.0F ? 1.0F : Math.clamp(1.0F - (this.time - this.away) / 0.2F, 0.0F, 1.0F);
+		float cx = ink.width / 2.0F;
+		float wide = Math.min(368.0F, ink.width - 36.0F);
+		List<String> about = even(ink, Words.of(open.isEmpty() ? "card.free.all" : "card.free.about"), Math.min(320.0F, wide));
+		List<String> last = even(ink, Words.of(this.race ? "card.free.race" : "card.free.map"), Math.min(320.0F, wide));
+		float high = 38.0F + about.size() * 12.0F + (open.isEmpty() ? 0.0F : 8.0F + open.size() * 14.0F) + 8.0F + last.size() * 12.0F;
+		float y = Math.max(6.0F, Math.round((ink.height - 18.0F - high) / 2.0F));
+		ink.push().pale(gone);
+		float in = this.opening(0.2F, 0.7F);
+		ink.middle(Words.of("card.free"), cx, y, Ink.tone(0xF4EFE4, in), 2.0F);
+		y += 23.0F;
+		float half = 30.0F + 60.0F * in;
+		ink.thread(cx - half, cx + half, y, Ink.tone(LAMP, 0.7F * in));
+		ink.glow(cx, y, 9.0F, Ink.tone(LAMP, 0.35F * in));
+		ink.diamond(cx, y + ink.dot / 2.0F, 2.6F, Ink.tone(LAMP, in));
+		y += 14.0F;
+
+		for (int i = 0; i < about.size(); i++) {
+			ink.middle(about.get(i), cx, y, Ink.tone(0xD0DAD6, this.opening(0.6F + i * 0.12F, 0.5F)), BODY);
+			y += 12.0F;
+		}
+
+		y += open.isEmpty() ? 0.0F : 8.0F;
+
+		for (int i = 0; i < open.size(); i++) {
+			CompoundTag one = open.getCompoundOrEmpty(i);
+			float at = this.opening(1.0F + i * 0.1F, 0.4F);
+			String where = one.contains("x") ? ChartSheet.nearest((float) one.getDoubleOr("x", 0.0), (float) one.getDoubleOr("z", 0.0)) : "";
+			String asks = one.getBooleanOr("begun", false) ? Words.of("card.free.begun") : ChartSheet.asks(one);
+			String place = where.isEmpty() || one.getStringOr("who", "").isEmpty() && !one.getBooleanOr("begun", false) ? "" : "  \u00b7  " + Words.of("place." + where);
+			float x0 = cx - wide / 2.0F;
+			Icons.draw(ink, "side", x0, y - 1.0F, 9.0F, Ink.tone(TEAL, at), this.time);
+			ink.text(ink.fit(Words.of("quest." + one.getStringOr("quest", "")), wide * 0.38F, BODY), x0 + 14.0F, y, Ink.tone(0xFFE7BF, at), BODY);
+			ink.right(ink.fit(asks + place, wide * 0.56F, BODY), cx + wide / 2.0F, y, Ink.tone(0xBFE9DF, at), BODY);
+			y += 14.0F;
+		}
+
+		y += 8.0F;
+
+		for (String row : last) {
+			ink.middle(row, cx, y, Ink.tone(DIM, this.opening(1.5F, 0.5F)), BODY);
+			y += 12.0F;
+		}
+
+		this.goesOn(this.opening(1.8F, 0.6F) * (0.82F + 0.18F * (float) Math.sin(this.time * 3.0F)));
 		ink.pop();
 	}
 

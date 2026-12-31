@@ -565,6 +565,22 @@ public final class Falcon {
 		float high = 4.86F;
 		float low = 4.36F;
 		int parts = 4;
+		// What glows leaves no trace in the depth: behind it all stands a dark shell, or the water and the lamps outside would
+		// be seen through the walls and through the door.
+		// (The five pieces overlap at the edges.)
+		float back = 0.02F;
+		float over = 0.05F;
+		b.layer(Layer.SOLID).worldLight().fit(FAL_METAL_DARK).colour(0x5A544A);
+		b.quad(new Vector3f(x0 - back, high + over, in + over), new Vector3f(x0 - back, low + over, out - over), new Vector3f(x0 - back, 2.2F, out - over), new Vector3f(x0 - back, 2.2F, in + over), 0, 0, 1, 1,
+				new Vector3f(1.0F, 0.0F, 0.0F));
+		b.quad(new Vector3f(x1 + back, high + over, in + over), new Vector3f(x1 + back, low + over, out - over), new Vector3f(x1 + back, 2.2F, out - over), new Vector3f(x1 + back, 2.2F, in + over), 0, 0, 1, 1,
+				new Vector3f(-1.0F, 0.0F, 0.0F));
+		b.quad(new Vector3f(x0 - over, high + back, in + over), new Vector3f(x1 + over, high + back, in + over), new Vector3f(x1 + over, low + back, out - over), new Vector3f(x0 - over, low + back, out - over), 0, 0, 1, 1,
+				new Vector3f(0.0F, -1.0F, 0.0F));
+		b.quad(new Vector3f(x0 - over, low + over, out - back), new Vector3f(x1 + over, low + over, out - back), new Vector3f(x1 + over, 2.8F, out - back), new Vector3f(x0 - over, 2.8F, out - back), 0, 0, 1, 1,
+				new Vector3f(0.0F, 0.0F, 1.0F));
+		b.quad(new Vector3f(x0 - over, high + over, in + back), new Vector3f(x1 + over, high + over, in + back), new Vector3f(x1 + over, 2.2F, in + back), new Vector3f(x0 - over, 2.2F, in + back), 0, 0, 1, 1,
+				new Vector3f(0.0F, 0.0F, -1.0F));
 		b.layer(Layer.GLOW).fullBright();
 
 		for (int i = 0; i < parts; i++) {
@@ -575,8 +591,8 @@ public final class Falcon {
 			// Darker towards the ground.
 			int shade = Speeder.shade(0xB4A894, 0.86F - 0.11F * i);
 			b.fit(FAL_WALL_PAD).colour(shade);
-			b.quad(new Vector3f(x0, y0, z0), new Vector3f(x0, y1, z1), new Vector3f(x0, 3.29F, z1), new Vector3f(x0, 3.29F, z0), 0, 0, 1, 1, new Vector3f(1.0F, 0.0F, 0.0F));
-			b.quad(new Vector3f(x1, y0, z0), new Vector3f(x1, y1, z1), new Vector3f(x1, 3.29F, z1), new Vector3f(x1, 3.29F, z0), 0, 0, 1, 1, new Vector3f(-1.0F, 0.0F, 0.0F));
+			b.quad(new Vector3f(x0, y0, z0), new Vector3f(x0, y1, z1), new Vector3f(x0, 3.30F, z1), new Vector3f(x0, 3.30F, z0), 0, 0, 1, 1, new Vector3f(1.0F, 0.0F, 0.0F));
+			b.quad(new Vector3f(x1, y0, z0), new Vector3f(x1, y1, z1), new Vector3f(x1, 3.30F, z1), new Vector3f(x1, 3.30F, z0), 0, 0, 1, 1, new Vector3f(-1.0F, 0.0F, 0.0F));
 			b.fit(FAL_CEILING).colour(Speeder.shade(shade, 0.8F));
 			b.quad(new Vector3f(x0, y0, z0), new Vector3f(x1, y0, z0), new Vector3f(x1, y1, z1), new Vector3f(x0, y1, z1), 0, 0, 1, 1, new Vector3f(0.0F, -1.0F, 0.0F));
 			// A rib at every joint, a lamp between two.

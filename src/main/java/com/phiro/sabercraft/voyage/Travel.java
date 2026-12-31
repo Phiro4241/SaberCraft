@@ -200,6 +200,8 @@ public final class Travel implements Feature {
 			marks.add(mark("hint", "", Finds.place(s, find.mark()).at()));
 		}
 
+		com.phiro.sabercraft.voyage.quest.FreePlay.marks(s, marks::add);
+		com.phiro.sabercraft.voyage.quest.s4.Rerun.marks(s, marks::add);
 		tag.put("marks", marks);
 		s.cue("chart", tag);
 	}

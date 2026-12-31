@@ -435,29 +435,39 @@ public final class RingFilms {
 				.say(62, "m10.isa", "m10.hush.4")
 				.say(134, "thorne", "m10.hush.5")
 				.at(140, s -> s.actor("thorne").act("handhold"))
-				.shot(210, Point.at(690.5, 20.4, 341.0), Point.at(X, 17.0, 362.0), Point.at(690.5, 17.9, 346.0), Point.at(X, 17.4, 362.0))
-				.free().grey(0.25)
+				// Who it is that stands there: first a few of them near by, one after the other, then what they look at.
+				.shot(120, Point.at(707.7, 17.05, 350.7), Point.at(709.9, 16.8, 354.4), Point.at(707.2, 17.05, 351.5), Point.at(710.0, 16.8, 355.6))
+				.fov(0.8).grey(0.2).free()
 				.at(0, s -> {
 					s.stand(HUSHED);
 					s.actor("jorin").at(Where.map(X, 16.0, 363.6, 180.0F));
 				})
-				.say(70, "me", "m10.hush.6")
-				.say(142, "jorin", "m10.hush.7");
+				.say(44, "me", "m10.hush.6");
 
 		for (int i = 0; i < 9; i++) {
 			int part = i;
-			film.at(8 + i * 11, s -> {
+			film.at(6 + i * 9, s -> {
 				for (int k = 1; k <= Ring.KIDS; k++) {
-					if (k % 9 == part) {
-						Ring.kid(s, k, 0.42F);
+					// (Those in the picture first.)
+					if ((k + 1) % 9 == part) {
+						Ring.kid(s, k, 0.6F);
 					}
 				}
 			});
-			film.show(8 + i * 11, s -> s.sound("voyage.force_echo", Where.of("choir.echo." + (1 + part * 3)).at(), 0.7F, 0.8F + part * 0.05F));
+			film.show(6 + i * 9, s -> s.sound("voyage.force_echo", Where.of("choir.echo." + (8 + part)).at(), 0.7F, 0.8F + part * 0.05F));
 		}
+
+		film.shot(110, Point.at(689.6, 18.2, 336.9), Point.at(690.6, 16.9, 352.0), Point.at(690.0, 17.9, 337.6), Point.at(690.5, 16.9, 354.0))
+				.free().grey(0.25)
+				.say(16, "jorin", "m10.hush.7");
 
 		return film.shot(70, Point.at(687.4, 17.2, 358.4), Point.at(690.5, 17.2, 362.2), Point.at(688.0, 17.3, 357.8), Point.at(690.5, 17.2, 362.4))
 				.fov(0.86).grey(0.12)
+				.at(0, s -> {
+					for (int k = 1; k <= Ring.KIDS; k++) {
+						Ring.kid(s, k, 0.42F);
+					}
+				})
 				.show(4, s -> s.sound("voyage.breath", new Vec3(X, 17.5, 363.6), 1.4F, 0.9F))
 				.show(40, s -> s.sound("voyage.breath", null, 1.2F, 1.1F))
 				.at(69, s -> Sit.gesture(s, 0));
@@ -619,7 +629,11 @@ public final class RingFilms {
 					s.actor("jorin").hold("ringsaber").act("cast");
 				})
 				.show(0, s -> s.sound("saber.dark.ignite", new Vec3(X, 17.4, 361.4), 1.4F, 0.9F))
-				.at(12, s -> Kit.hands(s, true))
+				.at(12, s -> {
+					s.unset("tmp.fists");
+					Kit.fit(s);
+					Kit.hands(s, true);
+				})
 				.show(4, s -> s.shake(1.0, 20))
 				.say(16, "jorin", "m10.shell.8")
 				.at(99, s -> {
@@ -809,7 +823,7 @@ public final class RingFilms {
 					s.effect("dust", new Vec3(683.0, 15.0, 392.6), 5.0);
 				})
 				.show(26, s -> s.sound("voyage.pillar_sink", new Vec3(683.0, 14.0, 392.0), 2.0F, 0.7F))
-				.show(28, s -> s.shake(1.4, 40))
+				.show(28, s -> s.shake(1.1, 22))
 				.shot(150, Point.at(684.9, 18.0, 386.2), Point.at(683.9, 14.2, 392.4), Point.at(684.8, 17.7, 387.0), Point.at(684.0, 14.8, 393.0))
 				.lit(9)
 				.fov(0.94).free().without()

@@ -199,8 +199,13 @@ public final class Crossing {
 			}
 		}
 
+		// (The player's boat may have run into it.)
+		double[] pushed = com.phiro.sabercraft.voyage.vehicle.Floats.adrift(s, hull.key);
+		hull.x += pushed[0];
+		hull.z += pushed[1];
 		hull.y = fog() + Math.sin((s.time() + hull.id * 17) * 0.055) * 0.07;
-		hull.roll = (float) Math.sin((s.time() + hull.id * 29) * 0.041) * 2.4F;
+		hull.roll = (float) (Math.sin((s.time() + hull.id * 29) * 0.041) * 2.4 + pushed[3]);
+		hull.pitch = (float) pushed[2];
 		hull.driven = (float) boat.speed;
 		hull.headYaw = hull.yaw;
 		carry(s, boat);
@@ -348,7 +353,6 @@ public final class Crossing {
 					beat(sail);
 					s.music("none");
 					s.sound("voyage.singer_deep", me.add(-6.0, -14.0, 0.0), 1.6F, 0.62F);
-					s.shake(0.5, 40);
 					s.after(46, () -> s.radio("kestrel", "m10.sea.4"));
 					s.after(110, () -> s.radio("kestrel", "m10.sea.5"));
 					s.after(170, () -> {
@@ -435,7 +439,8 @@ public final class Crossing {
 		}
 
 		if (t == 150) {
-			s.shake(0.8, 50);
+			// (Once, short: the boat is lifted. All the rest of its weight is in how slowly it goes by.)
+			s.shake(0.5, 14);
 			s.sound("voyage.sea_memory", at, 1.6F, 0.6F);
 			Vehicles.push(s, new Vec3(0.0, 0.05, -Math.signum(at.z - me.z) * 0.07), 0.0);
 		} else if (t == 210) {
@@ -446,7 +451,6 @@ public final class Crossing {
 		} else if (t == 330) {
 			singer.act("sing");
 			s.sound("voyage.singer_call", at.add(20.0, 4.0, 0.0), 2.4F, 0.8F);
-			s.shake(0.4, 60);
 		} else if (t == 420) {
 			s.music("music.voyage_choir");
 			beat(sail);

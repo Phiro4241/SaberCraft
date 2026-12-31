@@ -24,6 +24,8 @@ public final class Passing {
 	private static final int PATIENCE = 70;
 	/** For at least so many ticks, then. */
 	private static final int STRAIGHT = 30;
+	/** So often (ticks) it is looked whether whoever goes round somebody gets on at all. */
+	private static final int HOLDS = 10;
 	/** So near two whose ways cross do not come: one of them waits. */
 	private static final double CROSSES = 0.62;
 	/** Not even who may go first comes so near to somebody who does not see them. */
@@ -170,6 +172,7 @@ public final class Passing {
 		}
 
 		a.yielded = Math.max(0, a.yielded - 1);
+		boolean asked = false;
 
 		for (Actor other : s.actors()) {
 			if (!hinders(a, other) || goal(other, end)) {
@@ -185,6 +188,7 @@ public final class Passing {
 			if (a.round > ASKS && a.round % 12 == 0 && other.moved < 0.004F && s.room.asks(other, a, to)) {
 				// (Past them there is no way: they make room.)
 				a.round = Math.min(a.round, PATIENCE - 24);
+				asked = true;
 			}
 
 			now = round(s, a, from, now, to, other.x, other.z, wide, step);
@@ -198,6 +202,19 @@ public final class Passing {
 		}
 
 		a.round = now == next ? Math.max(0, a.round - 1) : a.round + 1;
+
+		if (a.round == 0) {
+			a.goesBy = 0;
+		} else if (now != next && a.round % HOLDS == 1) {
+			// (To and fro between two, before a gap too narrow for this: that is no going round, it is walking on the spot. Straight on, then.)
+			if (a.round > HOLDS && !asked && Math.hypot(from.x - a.roundX, from.z - a.roundZ) < step * HOLDS * 0.3) {
+				a.round = PATIENCE + 1;
+			}
+
+			a.roundX = from.x;
+			a.roundZ = from.z;
+		}
+
 		return now;
 	}
 
@@ -225,7 +242,8 @@ public final class Passing {
 		// Along the circle, to the side that is nearer to where one goes; straight ahead of them, to one's own right.
 		double side = (gx * -nz + gz * nx) / length;
 
-		int first = side > 0.08 ? 1 : -1;
+		// (Once chosen it stays the same side: where there is no room on one of them they would turn round at every step.)
+		int first = a.goesBy != 0 ? a.goesBy : side > 0.08 ? 1 : -1;
 		Ways ways = s.ways(a.place);
 
 		// (Rather to the side where nothing else stands, no crate and no rail; where there is something on both, along the nearer one.)
@@ -240,6 +258,7 @@ public final class Passing {
 			double floor = ways.ground(x, from.y, z, 0.62);
 
 			if (!Double.isNaN(floor) && (i > 1 || !ways.touches(x, floor, z))) {
+				a.goesBy = turn;
 				return new Vec3(x, from.y + Mth.clamp(floor - from.y, -0.25, 0.2), z);
 			}
 		}

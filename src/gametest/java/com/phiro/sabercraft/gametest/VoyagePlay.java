@@ -99,6 +99,8 @@ import com.phiro.sabercraft.voyage.Where;
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
+ * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins
+ * trace dax|off                        where somebody is and what they do, every half second, in the log
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
  * strip name 12 1 / drift name x y z yaw pitch [6]   pictures of consecutive ticks;  the same with the world standing still and the camera creeping along
@@ -816,6 +818,7 @@ public final class VoyagePlay {
 				s.progress().finished |= this.aside;
 				Voyage.leave(s.player());
 			});
+			case "trace" -> VoyageAudit.traced = first.equals("off") ? "" : first;
 			case "loose" -> this.loose = first.equals("on");
 			case "again" -> {
 				this.host.runOnServer(server -> Voyage.enter(server.getPlayerList().getPlayers().getFirst(), "continue"));
@@ -1124,6 +1127,14 @@ public final class VoyagePlay {
 						(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
 				this.window(this.small);
 			}
+			// sounds log on|off: every sound that begins, into the log;  sounds: what has a channel just now, and whether the game stands still.
+			case "sounds" -> this.context.runOnClient(client -> {
+				if (first.equals("log")) {
+					SoundWatch.log(client, words[2].equals("on"));
+				} else {
+					SaberCraft.LOGGER.info("PLAY sounds{}: {}", client.isPaused() ? " (paused)" : "", SoundWatch.now(client));
+				}
+			});
 			case "sound" -> this.context.runOnClient(client -> SaberCraft.LOGGER.info("PLAY sound: music {}, engine {} ({} audible), around: {}", com.phiro.sabercraft.client.voyage.VoyageMusic.describe(),
 					com.phiro.sabercraft.client.music.StoryMusic.playing(), com.phiro.sabercraft.client.music.StoryMusic.audibleForTest(),
 					com.phiro.sabercraft.client.voyage.VoyageAmbience.describe()));
@@ -1494,6 +1505,82 @@ public final class VoyagePlay {
 	// --- The player ------------------------------------------------------------------------------------------
 
 	/** ride speeder|boat|off|call|fog|where, ride race x z x z ... [with rivals], ride chase x z x z ... */
+	/** Drives a boat into something that floats and tells what came of it. */
+	private void into(String[] words) {
+		double yaw = Math.toRadians(Double.parseDouble(words[3]));
+		double far = Double.parseDouble(words[4]);
+		int ticks = Integer.parseInt(words[5]);
+		double beside = number(words, 6, 0.0);
+		boolean fast = words.length > 7 && words[7].equals("fast");
+		net.minecraft.world.phys.Vec3 at = this.compute(s -> s.actor(words[2]).pos());
+		double fx = -Math.sin(yaw);
+		double fz = Math.cos(yaw);
+		double x = at.x - fx * far - fz * beside;
+		double z = at.z - fz * far + fx * beside;
+		this.server(s -> s.tp(new com.phiro.sabercraft.voyage.Where(com.phiro.sabercraft.voyage.Where.PLANET, new net.minecraft.world.phys.Vec3(x, s.pos().y, z), (float) Math.toDegrees(yaw))));
+		this.context.waitTicks(8);
+		this.hold("w", true);
+
+		if (fast) {
+			this.hold("ctrl", true);
+		}
+
+		double nearest = 99.0;
+		double most = 0.0;
+		double pushed = 0.0;
+		double hit = 0.0;
+		double through = -99.0;
+		StringBuilder way = new StringBuilder();
+
+		for (int i = 0; i < ticks; i++) {
+			this.context.waitTick();
+			net.minecraft.world.phys.Vec3 now = this.compute(s -> s.actor(words[2]).pos());
+			double[] b = this.context.computeOnClient(client -> {
+				var body = com.phiro.sabercraft.client.voyage.vehicle.RideClient.body();
+				var corner = net.minecraft.world.phys.Vec3.atLowerCornerOf(com.phiro.sabercraft.client.voyage.ActorScene.origin());
+				return new double[] {body.x - corner.x, body.z - corner.z, body.speed(), body.hit, body.yaw};
+			});
+			double a = Math.toRadians(b[4]);
+			// (From the boat's middle line to the other's middle.)
+			double t = Math.clamp((now.x - b[0]) * -Math.sin(a) + (now.z - b[1]) * Math.cos(a), -1.9, 1.9);
+			double off = Math.hypot(now.x - b[0] + Math.sin(a) * t, now.z - b[1] - Math.cos(a) * t);
+
+			if (words.length > 8 && words[8].equals("after")) {
+				// (It goes on meanwhile: steered towards it, as far as it can still be aimed.)
+				double wish = Math.toDegrees(Math.atan2(-(now.x - b[0]), now.z - b[1]));
+				double turn = net.minecraft.util.Mth.wrapDegrees(wish - b[4]);
+				boolean aims = Math.hypot(now.x - b[0], now.z - b[1]) > 4.5;
+				this.hold("d", aims && turn > 4.0);
+				this.hold("a", aims && turn < -4.0);
+			}
+
+			nearest = Math.min(nearest, off);
+			most = Math.max(most, b[2]);
+			hit = Math.max(hit, b[3]);
+			pushed = Math.max(pushed, now.distanceTo(at));
+			through = Math.max(through, (b[0] - now.x) * fx + (b[1] - now.z) * fz);
+
+			if (i % 10 == 0) {
+				way.append(String.format(java.util.Locale.ROOT, " %.1f/%.2f", off, b[2]));
+			}
+		}
+
+		this.hold("w", false);
+		this.hold("a", false);
+		this.hold("d", false);
+
+		if (fast) {
+			this.hold("ctrl", false);
+		}
+
+		SaberCraft.LOGGER.info("PLAY into {}: nearest {}, fastest {}, hardest knock {}, pushed {}, got past by {}; off/speed{}", words[2], String.format(java.util.Locale.ROOT, "%.2f", nearest), String.format(java.util.Locale.ROOT, "%.2f", most),
+				String.format(java.util.Locale.ROOT, "%.3f", hit), String.format(java.util.Locale.ROOT, "%.2f", pushed), String.format(java.util.Locale.ROOT, "%.1f", through), way);
+
+		if (nearest < 1.35) {
+			throw new AssertionError("the boat went through " + words[2] + ": " + nearest);
+		}
+	}
+
 	private void ride(String[] words) {
 		String what = words.length > 1 ? words[1] : "";
 
@@ -1511,6 +1598,9 @@ public final class VoyagePlay {
 				});
 				SaberCraft.LOGGER.info("PLAY ride " + text);
 			}
+			// ride into s1.buoy 90 8 200 3 [w]: from eight blocks off, so that it lies in that direction (yaw), 3 blocks beside the middle, at full throttle for
+			// 200 ticks; tells how near it came, how fast it was, how far the other was pushed; ride into ... near<=x and so on: see the log.
+			case "into" -> this.into(words);
 			case "race", "chase" -> {
 				java.util.List<String> rivals = new java.util.ArrayList<>();
 				double[] xz = new double[words.length - 2];

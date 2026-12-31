@@ -888,6 +888,19 @@ public final class Vehicles implements Feature {
 				call(s);
 				return true;
 			}
+			case "ride.bump" -> {
+				int id = data.getIntOr("id", -1);
+
+				for (Actor actor : r.on && r.boat && !s.filming() ? s.actors() : java.util.List.<Actor>of()) {
+					if (actor.id == id && com.phiro.sabercraft.voyage.vehicle.Floats.is(actor.look) && actor.distance(s.pos()) < 9.0) {
+						Vec3 way = new Vec3(data.getDoubleOr("x", 0.0), 0.0, data.getDoubleOr("z", 0.0)).normalize();
+						com.phiro.sabercraft.voyage.vehicle.Floats.push(s, actor, way, Mth.clamp(data.getDoubleOr("speed", 0.0), 0.0, 0.7));
+						break;
+					}
+				}
+
+				return true;
+			}
 			case "ride.hit" -> {
 				if (r.on && !s.filming()) {
 					float hard = Mth.clamp(data.getFloatOr("speed", 0.0F), 0.0F, 2.0F) - 0.75F;

@@ -185,7 +185,7 @@ public final class ActorScene {
 			a.headPitch = Mth.rotLerp(s, from.headPitch(), to.headPitch());
 			a.pitch = Mth.rotLerp(s, from.pitch(), to.pitch());
 			a.roll = Mth.rotLerp(s, from.roll(), to.roll());
-			a.speed += (to.speed() - a.speed) * Math.min(1.0F, passed * 0.35F);
+			a.speed += (a.legs(to.speed(), passed, clientTime > gap + 3) - a.speed) * Math.min(1.0F, passed * 0.35F);
 			a.walked += a.speed * passed;
 			a.time = time;
 			a.actAge = to.actAge() + clientTime + partial;

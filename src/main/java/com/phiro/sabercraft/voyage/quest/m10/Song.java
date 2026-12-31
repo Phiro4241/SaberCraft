@@ -95,7 +95,11 @@ final class Song extends RingDuelist {
 
 		next(s);
 		s.after(30, () -> s.hint("hint.m10.pillar"));
-		s.after(260, () -> s.hint("hint.m10.plate"));
+		s.after(260, () -> {
+			if (s.at("m10.tide")) {
+				s.hint("hint.m10.plate");
+			}
+		});
 	}
 
 	/** What comes now: the light goes to it, the floor before it rises and sinks elsewhere. */

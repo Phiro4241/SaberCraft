@@ -79,6 +79,7 @@ public final class Ring {
 					}
 				})
 				.tick(s -> {
+					remembers(s);
 					Actor jorin = s.actor("jorin");
 
 					if (jorin != null && s.has("m10.awake") && !s.filming() && !s.talking() && !s.has("tmp.m10.said") && jorin.distance(s.pos()) < 4.4) {
@@ -126,7 +127,8 @@ public final class Ring {
 						kid(s, i, 0.42F);
 					}
 
-					// (Both are without a blade: the player's hangs on the belt, his ring lies where it fell.)
+					// (Both are without a blade: the player's has gone out and is put away, his ring lies where it fell.)
+					Kit.fit(s);
 					Kit.hands(s, false);
 					Sit.gesture(s, 0);
 					dropped(s, "ringstaff");
@@ -245,6 +247,39 @@ public final class Ring {
 
 	static void sleeps(VoyageSession s) {
 		sits(s).act("sleep");
+	}
+
+	/**
+	 * On the way in the stones show for the first time what they keep: one of the children from the ship, for a moment, beside
+	 * the player's way (as in the ship itself). Whoever has seen that knows them again when all of them stand there.
+	 */
+	private static void remembers(VoyageSession s) {
+		if (!s.has("m10.awake") || s.filming() || s.talking()) {
+			return;
+		}
+
+		if (!s.has("tmp.m10.first") && s.pos().z > 338.6) {
+			s.set("tmp.m10.first");
+			// (On the side one looks to.)
+			boolean left = s.player().getLookAngle().x > 0.0;
+			int near = left ? 13 : 16;
+			int next = left ? 12 : 17;
+			kid(s, near, 0.7F).lookAt(s.eye(), 90.0F, true);
+			s.sound("voyage.force_echo", Where.of("choir.echo." + near).at(), 0.8F, 0.9F);
+			s.after(16, () -> {
+				kid(s, next, 0.5F).lookAt(s.eye(), 90.0F, true);
+				s.sound("voyage.force_echo", Where.of("choir.echo." + next).at(), 0.6F, 1.0F);
+			});
+			s.after(22, () -> s.bark("me", "m10.first"));
+			s.after(130, () -> {
+				kid(s, near, 0.3F);
+				kid(s, next, 0.25F);
+			});
+			s.after(146, () -> {
+				s.away("kid." + near);
+				s.away("kid." + next);
+			});
+		}
 	}
 
 	/** One of those who were on the ship, as the stones remember them; the broken stone remembers nobody. */

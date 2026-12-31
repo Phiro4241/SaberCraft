@@ -65,6 +65,51 @@ public final class ActorView {
 		this.poseBefore = this.pose;
 	}
 
+	/** How far it has really got of late and how far its legs would have gone (blocks a tick, both fading alike), and where it was in the last frame. */
+	private double gotX;
+	private double gotY;
+	private double gotZ;
+	private double went;
+	private double wasX = Double.NaN;
+	private double wasY;
+	private double wasZ;
+
+	/**
+	 * How fast its legs are to go: as fast as it is said to go, but not where it gets no further (held up by somebody, to and fro before a gap), nor when no
+	 * word of it has come for a while ({@code silent}): nobody walks on the spot. {@code passed}: ticks since the last frame.
+	 */
+	float legs(float told, float passed, boolean silent) {
+		double dx = this.x - this.wasX;
+		double dy = this.y - this.wasY;
+		double dz = this.z - this.wasZ;
+		boolean jumped = Double.isNaN(this.wasX) || dx * dx + dy * dy + dz * dz > 2.25;
+		this.wasX = this.x;
+		this.wasY = this.y;
+		this.wasZ = this.z;
+
+		if (jumped || passed <= 0.0F) {
+			return silent ? 0.0F : told;
+		}
+
+		double fade = Math.min(1.0, passed * 0.12);
+		this.gotX += (dx / passed - this.gotX) * fade;
+		this.gotY += (dy / passed - this.gotY) * fade;
+		this.gotZ += (dz / passed - this.gotZ) * fade;
+		this.went += (told - this.went) * fade;
+
+		if (silent) {
+			return 0.0F;
+		}
+
+		if (this.went < 0.008) {
+			return told;
+		}
+
+		double share = Math.sqrt(this.gotX * this.gotX + this.gotY * this.gotY + this.gotZ * this.gotZ) / this.went;
+		double legs = Math.clamp((share - 0.22) / 0.40, 0.0, 1.0);
+		return told * (float) (legs * legs * (3.0 - 2.0 * legs));
+	}
+
 	/** Great opponents show what a blow does to them in ways of their own. */
 	private static final java.util.Set<String> GREAT = java.util.Set.of("stroud", "crabmother", "oldtooth", "jorin", "warden");
 	/** For so long whoever was hurt is red (ticks), as every creature of the game. */

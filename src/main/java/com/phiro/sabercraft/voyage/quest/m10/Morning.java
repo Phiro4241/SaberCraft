@@ -424,7 +424,8 @@ public final class Morning {
 				.at(0, s -> s.actor("kestrel").act("tinker"))
 				.say(14, "kestrel", "m10.hook.2")
 				.say(120, "kestrel", "m10.hook.3")
-				.at(176, s -> s.music("none"))
+				// (Gone before she plays it: nothing may lie over what is on the recording.)
+				.show(120, s -> s.filmMusic("none"))
 				.show(190, s -> s.sound("voyage.comm_in", null, 0.9F, 1.0F))
 				// Three seconds; then the ones that should not be there.
 				.shot(246, Point.at(17.9, 8.3, 28.5), Point.at(18.6, 8.3, 26.6), Point.at(18.1, 8.35, 28.0), Point.at(18.6, 8.42, 26.6))

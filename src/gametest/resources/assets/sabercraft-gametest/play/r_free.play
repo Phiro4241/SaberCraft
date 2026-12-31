@@ -1,0 +1,19 @@
+# After the end titles: what is told once, what the chart shows, that it is told only once; the races once more.
+lang de; cards read
+enter m10.pages c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 s1 s4
+wait 40; skip; wait 50; shot free_card; wait 60; shot free_card2; key space 3; wait 30; shot free_after
+expect free.told
+ui found keelhaven uppertown names mistwharf saltflats oldquay farms ribvalley
+talk sefa; wait 20; through 1 1 1; talk dax; wait 20; through 1 1 1
+ui book chart; wait 40; ui ids; shot free_chart
+ui press offer.s2; wait 20; shot free_offer; ui press offer.s5; wait 20; shot free_offer5
+ui press race.a; wait 20; shot free_race
+ui close; wait 10; quit; wait 30; again; wait 100; shot free_again
+enter m10.pages c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+done m1 m2 m3 m4 m5 m6 m7 m8 m9 s1 s2 s3 s4 s5 s6
+wait 40; skip; wait 90; shot free_all; key space 3; wait 30
+lang en
+enter m10.pages c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+done m1 m2 m3 m4 m5 m6 m7 m8 m9
+wait 40; skip; wait 90; shot free_en; key space 3; wait 30

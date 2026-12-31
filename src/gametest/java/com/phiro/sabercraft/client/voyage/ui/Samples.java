@@ -294,11 +294,11 @@ final class Samples {
 		if (!how.startsWith("new")) {
 			marks.add(mark("speeder", "", 330, 420));
 			marks.add(mark("side", "s1", 556, 410));
-			marks.add(mark("person", "sefa", 300, 250));
-			marks.add(mark("person", "juna", 280, 240));
-			marks.add(mark("person", "bexa", 262, 262));
-			marks.add(mark("person", "nilo", 268, 258));
-			marks.add(mark("person", "wenna", 474, 236));
+			marks.add(mark("person", "who.sefa", 300, 250));
+			marks.add(mark("person", "who.juna", 280, 240));
+			marks.add(mark("person", "who.bexa", 262, 262));
+			marks.add(mark("person", "who.nilo", 268, 258));
+			marks.add(mark("person", "who.wenna", 474, 236));
 			marks.add(mark("hint", "", 230, 300));
 			marks.add(mark("hint", "", 190, 220));
 		}

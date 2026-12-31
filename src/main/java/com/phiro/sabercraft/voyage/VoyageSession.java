@@ -580,6 +580,12 @@ public final class VoyageSession {
 		return false;
 	}
 
+	/** A card of its own (the story waits for whoever reads it). */
+	public void card(CompoundTag tag) {
+		this.open("card", tag);
+		this.reading = NO_HURRY;
+	}
+
 	/** It has been read (or put away). */
 	private void goOn() {
 		this.reading = 0;
@@ -1753,6 +1759,13 @@ public final class VoyageSession {
 	/** The piece of music asked for while the stage lasts (empty: as the place has it, {@code none}: silence). */
 	public void music(String piece) {
 		this.music = piece;
+	}
+
+	/** From here on the film that runs has that piece ({@code none}: silence) instead of the one it began with; what follows it has its own again. */
+	public void filmMusic(String piece) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("piece", piece);
+		this.cue("film.music", tag);
 	}
 
 	/** Pieces of the story's own that go with a fight as they are (by the last word of their name). */

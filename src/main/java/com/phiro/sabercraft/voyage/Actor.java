@@ -116,6 +116,10 @@ public final class Actor {
 	private int blocked;
 	/** For how many ticks it has been going round somebody, see {@link Passing}. */
 	int round;
+	/** To which side it goes round them (1, -1; 0: not yet chosen), and where it was when it was last looked whether it gets on. */
+	int goesBy;
+	double roundX;
+	double roundZ;
 	/** For how many ticks it has waited for somebody to cross. */
 	int yielded;
 	private @Nullable Track track;

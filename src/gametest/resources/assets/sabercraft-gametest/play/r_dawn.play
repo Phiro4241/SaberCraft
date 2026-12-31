@@ -1,0 +1,7 @@
+# The way home with the lamp on the quay still dark: who mends it, and whether anybody walks on the spot; then the morning.
+lang de
+enter m10.dawn c2.taken.wenna,c2.jorin.home,c2.tamsin,c2.corin,skills,falcon.landed
+audit; reel dawn 10
+until at:m10.morning 60
+at 338 86 266 -90 5; wait 60; look @dax; wait 20; shot mo_2; wait 100; shot mo_3
+audit

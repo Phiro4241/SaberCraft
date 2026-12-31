@@ -23,6 +23,8 @@ public final class VoyageSounds {
 		VoyageClient.on("sound", tag -> play(tag.getStringOr("id", ""), tag.getFloatOr("volume", 1.0F), tag.getFloatOr("pitch", 1.0F), VoyageClient.at(tag), tag.getIntOr("ticks", 0)));
 		VoyageClient.on("unsound", tag -> Beds.end(tag.getStringOr("id", "")));
 		VoyageClient.on("music", tag -> piece = tag.getStringOr("piece", ""));
+		// (From one picture of a film on: another piece than the film began with.)
+		VoyageClient.on("film.music", tag -> FilmPlayer.music(tag.getStringOr("piece", "")));
 	}
 
 	static void clear() {

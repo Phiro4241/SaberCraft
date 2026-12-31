@@ -4561,6 +4561,22 @@
       }
     ]
   },
+  "voyage.boat_knock": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/boat_knock1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/boat_knock2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "sabercraft:voyage/boat_knock3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
   "voyage.fire_loop": {
     "sounds": [
       {

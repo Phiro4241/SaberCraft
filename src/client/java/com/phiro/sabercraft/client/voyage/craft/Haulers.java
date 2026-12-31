@@ -101,6 +101,9 @@ public final class Haulers {
 		Loft.disc(b, 0.0F, 0.0F, 0.0F, r * 1.02F, true);
 		b.pop();
 		float flicker = 0.93F + 0.07F * (float) Math.sin(seconds * 29.0 + x);
+		// (Dark behind it: through the glow alone one would see the water beyond the ship.)
+		b.fit(ShipsTiles.RUST).colour(0x3A342E);
+		Loft.disc(b, x, y, z - r * 0.48F + 0.03F, r * 0.74F, false);
 		b.layer(Layer.GLOW).fullBright().fit(ShipsTiles.JET_GLOW).colour(Speeder.shade(0xFFC890, 0.10F + 0.9F * power * flicker));
 		Loft.disc(b, x, y, z - r * 0.48F, r * 0.74F, false);
 

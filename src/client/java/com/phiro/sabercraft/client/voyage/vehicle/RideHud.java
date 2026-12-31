@@ -373,7 +373,7 @@ public final class RideHud implements HudElement {
 		raised = raisedTo > raised ? raisedTo : Math.max(raisedTo, raised - 4.0F);
 	}
 
-	static String time(int ticks) {
+	public static String time(int ticks) {
 		int hundredths = Math.max(0, ticks) * 5;
 		return hundredths / 6000 + ":" + String.format("%02d", hundredths / 100 % 60) + comma() + hundredths / 10 % 10;
 	}

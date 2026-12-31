@@ -76,6 +76,9 @@ public final class RideBody {
 	/** How long somebody has been driving it without it getting anywhere, and how long it still backs out because of that. */
 	private int still;
 	private int backing;
+	/** What floats about near a boat (told by whoever knows it before each tick), and what it touched hardest in the last one. */
+	public List<Floats.Floater> floats = List.of();
+	public Floats.@Nullable Bump bump;
 	/** Where it may go (soft walls), null: everywhere. */
 	public @Nullable AABB bounds;
 
@@ -176,6 +179,7 @@ public final class RideBody {
 		this.pitch0 = this.pitch;
 		this.roll0 = this.roll;
 		this.hit = 0.0;
+		this.bump = null;
 		this.landed = 0.0;
 		this.sinceJump++;
 		this.boosting = boost && throttle > 0.0;
@@ -247,6 +251,51 @@ public final class RideBody {
 
 		this.hang(level, surface, dt);
 		this.move(level, dt);
+
+		for (Floats.Floater one : this.boat ? this.floats : List.<Floats.Floater>of()) {
+			this.touches(level, one);
+		}
+	}
+
+	/** A buoy or another boat: it takes way off this one, turns it aside and never lets it through; how it gives way itself is the business of whoever moves it. */
+	private void touches(Level level, Floats.Floater other) {
+		Vec3 f = this.ahead();
+		double a = Math.toRadians(other.yaw());
+		double[] near = Floats.nearest(this.x, this.z, f.x, f.z, this.tune.reach, other.x(), other.z(), -Math.sin(a), Math.cos(a), other.half());
+		double far = Math.hypot(near[0], near[1]);
+		double room = this.tune.half + 0.05 + other.wide();
+
+		if (far >= room) {
+			return;
+		}
+
+		// (From it to this one; right on top of it: back the way it came.)
+		double nx = far > 0.01 ? near[0] / far : -f.x;
+		double nz = far > 0.01 ? near[1] / far : -f.z;
+		double in = (other.vx() - this.vx) * nx + (other.vz() - this.vz) * nz;
+
+		if (in > 0.0) {
+			this.vx += nx * in * other.heavy();
+			this.vz += nz * in * other.heavy();
+			this.hit = Math.max(this.hit, in * other.heavy());
+
+			if (this.bump == null || in > this.bump.speed()) {
+				this.bump = new Floats.Bump(other.id(), in, -nx, -nz);
+			}
+
+			// (Struck at the bow it swings away from what it struck; dead ahead to the side it leans to already.)
+			double aside = f.x * nz - f.z * nx;
+			double lever = near[2] / this.tune.reach;
+			this.turning += (float) (Math.signum(Math.abs(aside) > 0.02 ? aside : this.turning >= 0.0F ? 1.0 : -1.0) * lever * Math.min(1.0, 0.35 + Math.abs(aside)) * Math.min(1.6, in * 7.0));
+		}
+
+		// Out of it, a little in each moment, and never into a wall.
+		double out = Math.min(room - far, 0.12);
+		AABB[] boxes = this.boxes(this.x, this.y, this.z, this.yaw);
+		List<VoxelShape> shapes = shapes(level, around(boxes).inflate(0.05).expandTowards(nx * out, 0.0, nz * out));
+		double[] moved = shapes.isEmpty() || !free(boxes, shapes) ? new double[] {nx * out, nz * out} : this.across(boxes, shapes, nx * out, nz * out, Math.abs(nx) >= Math.abs(nz));
+		this.x += moved[0];
+		this.z += moved[1];
 	}
 
 	/** The spring over the ground: looks at what is below and a little ahead. */

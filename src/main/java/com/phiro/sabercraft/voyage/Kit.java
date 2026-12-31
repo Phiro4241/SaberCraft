@@ -21,7 +21,7 @@ public final class Kit {
 		ServerPlayer player = session.player();
 		player.getInventory().clearContent();
 
-		if (!session.has("unarmed") && !session.has("tmp.unarmed")) {
+		if (!session.has("unarmed") && !session.has("tmp.unarmed") && !session.has("tmp.fists")) {
 			player.getInventory().setItem(0, saber(session));
 		}
 

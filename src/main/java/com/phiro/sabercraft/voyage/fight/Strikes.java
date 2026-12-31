@@ -40,8 +40,8 @@ public final class Strikes {
 	public static void strike(VoyageSession s) {
 		ServerPlayer player = s.player();
 		FightData d = FightData.of(s);
-		boolean blade = Kit.drawn(s);
-		boolean fists = !blade && s.has("tmp.fists");
+		boolean fists = s.has("tmp.fists");
+		boolean blade = !fists && Kit.drawn(s);
 
 		if (s.filming() || s.talking() || s.failing() || !blade && !fists || d.thrown != null || Blow.guardTicks(s) >= 0 || player.isSpectator()) {
 			return;

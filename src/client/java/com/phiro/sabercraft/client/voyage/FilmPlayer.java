@@ -93,6 +93,7 @@ public final class FilmPlayer {
 
 		dark = film != null || afterglow > AFTERGLOW / 2;
 		film = next;
+		musicNow = null;
 		dipLength = dipTicks;
 		dip = dipTicks;
 		placed = false;
@@ -128,6 +129,7 @@ public final class FilmPlayer {
 
 		Minecraft client = Minecraft.getInstance();
 		film = null;
+		musicNow = null;
 		running = false;
 		afterglow = AFTERGLOW;
 		VoyageCredits.clear();
@@ -232,7 +234,16 @@ public final class FilmPlayer {
 
 	/** The music the film wants: null: none of its own. */
 	public static @Nullable String music() {
-		return film == null ? null : film.music;
+		return film == null ? null : musicNow != null ? musicNow : film.music;
+	}
+
+	private static @Nullable String musicNow;
+
+	/** The film that runs goes on with that piece ({@code none}: silence); the next one begins with its own again. */
+	static void music(String piece) {
+		if (film != null) {
+			musicNow = piece;
+		}
 	}
 
 	// --- The camera ----------------------------------------------------------------------------------------

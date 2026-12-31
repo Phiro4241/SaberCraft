@@ -124,6 +124,92 @@ final class VoyageAudit {
 	/** Where whoever goes somewhere was two seconds ago. */
 	private static final Map<String, Vec3> WENT = new HashMap<>();
 
+	/** The last second of everybody's steps: how far the legs went, and from where. */
+	private static final Map<String, double[]> LEGS = new HashMap<>();
+	private static final Map<String, double[]> TURNS = new HashMap<>();
+
+	/** Whoever moves their legs comes further by as much: nobody walks on the spot (told once each: {@code MARCH ...}). */
+	private static long heard = -1L;
+
+	private static void marches(VoyageSession s) {
+		if (s.time() == heard) {
+			// (Nothing goes on while a card is read.)
+			return;
+		}
+
+		heard = s.time();
+
+		for (Actor a : s.actors()) {
+			if (a.hidden || a.down() || a.key.startsWith("sky.") || !s.on(a.place) || !person(a) || a.distance(s.pos()) > NEAR * 2.0) {
+				LEGS.remove(a.key);
+				continue;
+			}
+
+			double[] legs = LEGS.computeIfAbsent(a.key, k -> new double[] {0.0, a.x, a.y, a.z, s.time()});
+			legs[0] += a.moved;
+
+			if (s.time() - legs[4] >= 16) {
+				double way = Math.sqrt(Mth.square(a.x - legs[1]) + Mth.square(a.y - legs[2]) + Mth.square(a.z - legs[3]));
+
+				if (legs[0] > 0.5 && way < legs[0] * 0.3) {
+					String what = a.key + " (" + a.look + ") walks on the spot";
+					TOLD.put("march " + a.key, what);
+					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: legs {}, way {}, act {}, wants to go to {}, film {}, brain {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
+							String.format(Locale.ROOT, "%.2f", legs[0]), String.format(Locale.ROOT, "%.2f", way), a.act, a.goal(), s.filming(), a.brain != null, s.stages().stream().map(Object::toString).toList());
+				}
+
+				LEGS.put(a.key, new double[] {0.0, a.x, a.y, a.z, s.time()});
+			}
+		}
+	}
+
+	/** Somebody's every half second is written down (play command: trace name). */
+	static String traced = "";
+
+	private static void trace(VoyageSession s) {
+		Actor a = traced.isEmpty() || s.time() % 10 != 0 ? null : s.actor(traced);
+
+		if (a != null) {
+			SaberCraft.LOGGER.info("TRACE {} {} {} yaw {} moved {} act '{}' pose {} quest '{}' goal {} film {} hidden {} stages {}", a.key, a.place, String.format(Locale.ROOT, "%.2f %.2f %.2f", a.x, a.y, a.z), Math.round(a.yaw), String.format(Locale.ROOT, "%.3f", a.moved), a.act, a.pose, a.quest,
+					a.goal(), s.filming(), a.hidden, s.stages().stream().map(Object::toString).toList());
+		}
+	}
+
+	/** Nobody who stands turns to and fro all the time: their feet step after the body, and that looks like walking on the spot. */
+	private static void turns(VoyageSession s) {
+		for (Actor a : s.actors()) {
+			if (a.hidden || a.down() || a.walking() || a.moved > 0.001F || a.brain != null || !s.on(a.place) || !person(a) || a.distance(s.pos()) > NEAR * 2.0) {
+				TURNS.remove(a.key);
+				continue;
+			}
+
+			// (The body's yaw now; how far it has turned in all; since when; which way last; how often it has turned round.)
+			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, s.time(), 0.0, 0.0});
+			double d = Mth.wrapDegrees(a.yaw - t[0]);
+			t[0] = a.yaw;
+			t[1] += Math.abs(d);
+
+			if (Math.abs(d) > 0.4) {
+				if (d * t[3] < 0.0) {
+					t[4]++;
+				}
+
+				t[3] = d;
+			}
+
+			if (s.time() - t[2] >= 60) {
+				if (t[1] > 100.0 && t[4] >= 3) {
+					String what = a.key + " (" + a.look + ") turns to and fro";
+					TOLD.put("turns " + a.key, what);
+					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: {} degrees in {} ticks, {} times round, act {}, film {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
+							Math.round(t[1]), s.time() - (long) t[2], Math.round(t[4]), a.act, s.filming(), s.stages().stream().map(Object::toString).toList());
+				}
+
+				TURNS.remove(a.key);
+			}
+		}
+	}
+
 	/** Whoever is on their way comes further: within two seconds at least a step. */
 	private static void stuck(VoyageSession s) {
 		Map<String, Vec3> now = new HashMap<>();
@@ -193,6 +279,9 @@ final class VoyageAudit {
 			}
 
 			hulls(s);
+			marches(s);
+			turns(s);
+			trace(s);
 
 			if (!s.filming()) {
 				through(s);

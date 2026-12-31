@@ -14,6 +14,7 @@ import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
+import com.phiro.sabercraft.voyage.vehicle.Floats;
 
 /**
  * Phase 34: out there in the dark: who is loud sees nothing. Two nets to haul (the boat has to stay
@@ -83,11 +84,13 @@ final class Night {
 
 		if (buoy != null) {
 			double t = s.time() * 0.07;
-			buoy.x = at.x + Math.sin(t * 0.6) * 0.15;
-			buoy.y = at.y - 0.35 + Math.sin(t) * 0.09 + restless * Math.sin(t * 9.0) * 0.12;
-			buoy.z = at.z + Math.cos(t * 0.5) * 0.15;
-			buoy.roll = (float) (Math.sin(t * 0.8) * 7.0 + restless * Math.sin(t * 7.0) * 14.0);
-			buoy.pitch = (float) (Math.cos(t * 0.7) * 6.0);
+			// (Run into, it swings on its chain and comes back.)
+			double[] pushed = Floats.moored(s, key);
+			buoy.x = at.x + Math.sin(t * 0.6) * 0.15 + pushed[0];
+			buoy.y = at.y - 0.35 + Math.sin(t) * 0.09 + restless * Math.sin(t * 9.0) * 0.12 - Math.min(0.3, Math.hypot(pushed[0], pushed[1]) * 0.14);
+			buoy.z = at.z + Math.cos(t * 0.5) * 0.15 + pushed[1];
+			buoy.roll = (float) (Math.sin(t * 0.8) * 7.0 + restless * Math.sin(t * 7.0) * 14.0 + pushed[3]);
+			buoy.pitch = (float) (Math.cos(t * 0.7) * 6.0 + pushed[2]);
 		}
 	}
 
@@ -260,7 +263,16 @@ final class Night {
 	private static void drifts(VoyageSession s, Haul haul, Vec3 me, double off) {
 		Sea.Trim trim = Sea.trim(s);
 		boolean ends = off > FAR + 2.5;
-		Vec3 way = ends ? new Vec3(haul.at.x - me.x, 0.0, haul.at.z - me.z).normalize() : haul.drift.normalize();
+		Vec3 there = new Vec3(haul.at.x - me.x, 0.0, haul.at.z - me.z).normalize();
+		Vec3 way = ends ? there : haul.drift.normalize();
+		double into = way.dot(there);
+
+		if (!ends && into > 0.2) {
+			// (Past the buoy, not against it: leaning on it the boat would lie still by itself.)
+			Vec3 past = way.subtract(there.scale(into));
+			way = (past.lengthSqr() > 0.02 ? past.normalize() : new Vec3(-there.z, 0.0, there.x)).scale(0.92).subtract(there.scale(off < 4.6 ? 0.39 : 0.0)).normalize();
+		}
+
 		double most = ends ? DRIFT * 2.0 : DRIFT;
 		double along = trim.way.dot(way) * trim.speed;
 		Vehicles.drag(s, along < most ? way.scale(Math.min(haul.drift.length() * (ends ? 2.0 : 1.0), (most - along) * 0.12)) : Vec3.ZERO, 0.03);

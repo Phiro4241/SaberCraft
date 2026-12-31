@@ -94,8 +94,10 @@ final class ChartSheet extends Book {
 			float x = (float) mark.getDoubleOr("x", 0.0);
 			float z = (float) mark.getDoubleOr("z", 0.0);
 			String name = switch (kind) {
-				case "main", "side" -> Words.of("quest." + id);
-				case "person" -> Words.of("who." + id);
+				case "main", "side", "offer" -> Words.of("quest." + id);
+				case "race" -> Words.of("map.race." + id);
+				// (Told by the whole key of the name they go by now: some have two.)
+				case "person" -> Words.of(id.startsWith("who.") ? id : "who." + id);
 				default -> Words.of("ui.mark." + kind);
 			};
 			out.add(new Thing(kind + "." + id + (kind.equals("hint") ? i : ""), kind, kind.equals("hint") ? "unknown" : kind, x, z, name, mark));
@@ -282,7 +284,7 @@ final class ChartSheet extends Book {
 		String tracked = this.host.state().getStringOr("tracked", "");
 
 		// Hints first (they lie under everything), then people, places, the ship, the ways of the story.
-		for (String kind : List.of("hint", "person", "place", "speeder", "ship", "side", "main")) {
+		for (String kind : List.of("hint", "person", "place", "speeder", "ship", "race", "offer", "side", "main")) {
 			for (Thing thing : this.things) {
 				if (!thing.kind.equals(kind)) {
 					continue;
@@ -363,7 +365,7 @@ final class ChartSheet extends Book {
 		float r = small ? 4.0F : place ? 7.6F : 6.6F;
 		boolean at = this.box(thing.id, x - r, y - r, x + r, y + r, () -> this.choose(thing.id));
 		float on = Math.max(this.lit("mark." + thing.id, at || chosen), 0.0F);
-		int tone = thing.kind.equals("ship") || thing.kind.equals("speeder") ? 0xF3D9A6 : thing.kind.equals("person") ? 0xBFE9DF : thing.kind.equals("hint") ? TEAL : SALT;
+		int tone = thing.kind.equals("ship") || thing.kind.equals("speeder") || thing.kind.equals("race") ? 0xF3D9A6 : thing.kind.equals("offer") ? TEAL : thing.kind.equals("person") ? 0xBFE9DF : thing.kind.equals("hint") ? TEAL : SALT;
 
 		if (on > 0.01F) {
 			ink.glow(x, y, r * 2.4F, Ink.tone(LAMP, 0.38F * on));
@@ -691,10 +693,18 @@ final class ChartSheet extends Book {
 		Ink ink = this.ink;
 		float off = this.area("about", x0, y0, x1, y1);
 		float y = this.title(thing.kind.equals("hint") ? "unknown" : thing.kind, thing.name, x0, x1 - 4.0F, y0 - off, thing.kind.equals("hint") ? TEAL : 0xF3D9A6);
-		String about = thing.kind.equals("person") ? "about." + thing.tag.getStringOr("id", "") : "ui.mark." + thing.kind + ".about";
+		String about = thing.kind.equals("offer") ? "quest." + thing.tag.getStringOr("id", "") + ".about" : thing.kind.equals("person") ? "about." + person(thing.tag.getStringOr("id", "")) : "ui.mark." + thing.kind + ".about";
 
 		if (Words.has(about)) {
 			y = ink.block(this.withKeys(Words.of(about)), x0, y, x1 - x0 - 5.0F, Ink.tone(WORDS, 0.95F), SMALL) + 4.0F;
+		}
+
+		if (thing.kind.equals("offer")) {
+			// (Not begun yet: whom to ask, or how else one hears of it.)
+			y = this.fact("side", asks(thing.tag), x0, x1, y, TEAL);
+		} else if (thing.kind.equals("race")) {
+			int best = thing.tag.getIntOr("best", 0);
+			y = this.fact("clock", best > 0 ? Words.of("map.race.best", com.phiro.sabercraft.client.voyage.vehicle.RideHud.time(best)) : Words.of("map.race.none"), x0, x1, y, DIM);
 		}
 
 		String near = nearest(thing.x, thing.z);
@@ -704,6 +714,18 @@ final class ChartSheet extends Book {
 		}
 
 		this.endArea("about", y);
+	}
+
+	/** Whom to ask for a side quest, or how else one hears of it. */
+	static String asks(CompoundTag offer) {
+		String who = offer.getStringOr("who", "");
+		return who.isEmpty() ? Words.of("map.offer." + offer.getStringOr("quest", offer.getStringOr("id", ""))) : Words.of("map.offer", Words.of("who." + who));
+	}
+
+	/** Whom a name is of (a mark tells the name by its key; some have a second one). */
+	static String person(String name) {
+		String key = name.startsWith("who.") ? name.substring(4) : name;
+		return key.contains(".") ? key.substring(0, key.indexOf('.')) : key;
 	}
 
 	private float fact(String icon, String words, float x0, float x1, float y, int tone) {

@@ -2825,6 +2825,20 @@ def wood_break(rng, i):
     return x + grains(s, 90, rng, 1500, 6500, .003, lambda r: r.beta(1.3, 3)) * .4
 
 
+@sound("boat_knock", .8, 3, range_=32)
+def boat_knock(rng, i):
+    """A boat's hull runs against something that floats: the hollow body, the planks, a creak after it."""
+    s = 1.25
+    f = (88, 101, 79)[i]
+    x = thump(s, f, rng, .28, .06, .5, (90, 900)) * .8
+    # (The hull's own notes: few and short, like a drum of boards.)
+    x += modal([f * 1.9, f * 2.75, f * 4.1, f * 6.3], [1, .7, .45, .2], [.16, .11, .07, .035], s, 0) * .55
+    put(x, .012 + .01 * i, take("block", (41, 45, 38)[i], .8, None, i), .55)
+    put(x, .13 + .05 * i, take("block", (48, 43, 46)[i], .45, None, i + 3), .28)
+    put(x, .2, creak(rng, .7, 220, 1900), .22)
+    return x
+
+
 @sound("fire_loop", loop=10.0, loud=-24, range_=24)
 def fire_loop(rng, i):
     s = 10.0

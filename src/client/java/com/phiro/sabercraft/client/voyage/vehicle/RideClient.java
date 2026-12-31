@@ -16,11 +16,13 @@ import net.minecraft.world.phys.Vec3;
 import com.phiro.sabercraft.client.planet.FogSea;
 import com.phiro.sabercraft.client.planet.OsmaraClient;
 import com.phiro.sabercraft.client.voyage.ActorScene;
+import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageEffects;
 import com.phiro.sabercraft.client.voyage.VoyageInput;
 import com.phiro.sabercraft.client.voyage.VoyageSounds;
 import com.phiro.sabercraft.planet.Osmara;
+import com.phiro.sabercraft.voyage.vehicle.Floats;
 import com.phiro.sabercraft.voyage.vehicle.RideBody;
 
 /**
@@ -59,6 +61,8 @@ public final class RideClient implements Seat.Holder {
 	private static boolean said;
 	private static boolean leaving;
 	private static int hurt;
+	/** When the server was last told what the boat has struck. */
+	private static int knocked;
 	private static boolean boosting;
 	private static Input keys = Input.EMPTY;
 
@@ -158,6 +162,7 @@ public final class RideClient implements Seat.Holder {
 		gas = true;
 		said = true;
 		since = 0;
+		knocked = -10;
 		left = null;
 		RideCamera.snap();
 		Seat.take(SELF);
@@ -289,6 +294,7 @@ public final class RideClient implements Seat.Holder {
 		// (Without its lamp one sees nothing but the fog's own light: there it lies higher still.)
 		double high = b.boat ? VoyageClient.has("tmp.boat.dark") ? 0.75 : 0.3 : 0.0;
 		RideBody.Surface surface = b.boat || fog ? (x, z) -> FogSea.top(x, z, 1.0F) + high : RideBody.Surface.NONE;
+		b.floats = b.boat ? floats(b) : java.util.List.of();
 		b.tick(level, surface, throttle, steer, boost, free && keys.jump());
 		power0 = power;
 		boolean revs = hold && keys.forward() && VoyageInput.free(client);
@@ -322,6 +328,44 @@ public final class RideClient implements Seat.Holder {
 
 		shift = down;
 		start(client);
+	}
+
+	/** Buoys and other boats near this one. */
+	private static java.util.List<Floats.Floater> floats(RideBody b) {
+		java.util.List<Floats.Floater> near = new java.util.ArrayList<>(2);
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+
+		for (ActorView a : ActorScene.actors()) {
+			if (Floats.is(a.def.look()) && Math.abs(corner.x + a.x - b.x) < 9.0 && Math.abs(corner.z + a.z - b.z) < 9.0 && Math.abs(corner.y + a.y - b.y) < 3.0) {
+				near.add(Floats.of(a.def.id(), a.def.look(), corner.x + a.x, corner.z + a.z, a.yaw, a.speed));
+			}
+		}
+
+		return near;
+	}
+
+	/** Wood on iron, wood on wood: what one hears and feels of it, and what it has struck is told. */
+	private static void knocks(RideBody b) {
+		Floats.Bump bump = b.bump;
+
+		if (bump != null && bump.speed() > 0.03 && since - knocked > 5) {
+			knocked = since;
+			CompoundTag tag = new CompoundTag();
+			tag.putInt("id", bump.id());
+			tag.putDouble("x", bump.x());
+			tag.putDouble("z", bump.z());
+			tag.putDouble("speed", bump.speed());
+			VoyageClient.send("ride.bump", "", tag);
+		}
+
+		if (b.hit > 0.045 && hurt <= 0) {
+			float hard = (float) Math.min(1.0, b.hit / 0.4);
+			Vec3 at = bump == null ? b.pos().add(b.ahead().scale(2.4)) : b.pos().add(bump.x() * 1.6, 0.0, bump.z() * 1.6);
+			VoyageSounds.play("voyage.boat_knock", 0.35F + 0.65F * hard, 1.12F - 0.22F * hard, at);
+			VoyageEffects.shake(0.25F + 0.9F * hard, 8);
+			VoyageEffects.show("fogpuff", at.add(0.0, 0.3, 0.0), 0.7 + hard);
+			hurt = 9;
+		}
 	}
 
 	/** Before a race: the word that one is ready, and the throttle opened too soon. */
@@ -375,12 +419,14 @@ public final class RideClient implements Seat.Holder {
 
 	/** Hits, landings, boosts: what one feels of them. */
 	private static void felt(Minecraft client, ClientLevel level, RideBody b) {
-		if (b.hit > 0.22) {
+		if (b.boat) {
+			knocks(b);
+		} else if (b.hit > 0.22) {
 			float hard = (float) Math.min(1.6, b.hit);
 			VoyageEffects.shake(0.5F + hard * 1.2F, 9);
 
 			if (hurt <= 0) {
-				Vec3 front = b.pos().add(b.ahead().scale(b.boat ? 2.4 : 1.3)).add(0.0, 0.6, 0.0);
+				Vec3 front = b.pos().add(b.ahead().scale(1.3)).add(0.0, 0.6, 0.0);
 				VoyageSounds.play("voyage.speeder_crash", 0.35F + 0.5F * Math.min(1.0F, hard), 1.05F - 0.2F * hard, b.pos());
 				VoyageEffects.show("sparks", front, 0.5 + hard * 0.7);
 				VoyageEffects.show("dust", front, 0.4 + hard * 0.5);

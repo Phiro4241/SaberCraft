@@ -481,9 +481,6 @@ def jorin_1():
     drums.beat("taiko@31", ["X.......X.......", "X.........x....."], step=.25, vel=.9, dyn=[(0, .9), (20, .5), (28, 1), (40, 1)])
     drums.beat("taiko@40", ["......x.....x.x.", "......x..x..x.xx"], 12, 8, step=.25, vel=.74, spread=.5)
     drums.beat("taiko@40", ["......x.....x.x.", "......x..x..x.xx"], 32, 8, step=.25, vel=.8, spread=.5)
-    ring = p.bus("ring", -9, "metal", .5)
-    # The ring of his blade: round once a bar.
-    ring.texture(lambda s, r: bowed_metal(s, 62, r, .003, 6, 1.0))
     fx = p.bus("fx", -9, "hall", .3)
 
     for bar in (4, 12, 32):
@@ -495,27 +492,17 @@ def jorin_1():
 
 @piece("jorin_2", "D (63: half of 126)", "the duel, second part: silence")
 def jorin_2():
-    """No Force, no blades, no music. Two people breathing; a heart; once a child, far away, who does not know the end of the song."""
-    p = Piece("jorin_2", 63, 4, 20, loudness=-29, human=.03, ceiling=-6, quality=0.0, contour=[(0, -2), (8, 0), (12, 1), (20, -2)])
+    """No Force, no blades, hardly any music. A heart; once a child, far away, who does not know the end of the song. (Nobody breathes in it and no wind blows: the music goes on while the game stands still, and a noise that comes and goes all the time then belongs to nobody.)"""
+    p = Piece("jorin_2", 63, 4, 20, loudness=-31, human=.03, ceiling=-6, quality=0.0, contour=[(0, -2), (8, 0), (12, 1), (20, -2)])
     beat = p.bus("heart", 0, "room", .15)
     beat.beat("heart", ["X...X...", "X...X...", "X...X...", "X...x..."], step=.5, vel=.75, human=.012)
-    from .instruments import inhale
-    air_ = p.bus("breath", 0, "room", .2)
-
-    for bar in range(0, 20):
-        # In, and out again longer; two people, never together.
-        side, first = (-.35, .2) if bar % 2 == 0 else (.4, 1.1)
-        rng = air_.rng
-        air_.add(p.at(bar * 4 + first), inhale(.8 + .15 * rng.random(), rng, .95 if bar % 2 else 1.1), .9, side)
-        air_.add(p.at(bar * 4 + first + 1.15), inhale(1.3 + .2 * rng.random(), rng, .7 if bar % 2 else .85)[::-1], .75, side)
-
     p.bus("sub", -5, "deep", .4).play("sub", "D2:4~ | D2:4 | D2:4 | D2:4 |", 0, .4, times=5)
     child = p.bus("child", -3, "deep", 1.0, pan=.15, dry=.35)
     child.play("child", "A4:1 D5 C5:.5 A4 G4:1~ | G4:3' r:1 |", 6, .4)
     child.play("child", "F4:1 G4 A4:2~ | A4:3' r:1 |", 12, .4)
     child.play("child", "A4:1 D5 E5:.5 F5 E5:1~ | E5:3' r:1 |", 16, .4)
     p.bus("glass", -8, "deep", .9).play("glass", "r:4 | r:4 | D5:4~ | D5:4' | r:4 | r:4 | r:4 | r:4 | A4:4~ | A4:4' | r:4 | r:4 | r:4 | r:4 | Eb5:4~ | D5:4' | r:4 | r:4 | r:4 | r:4 |", 0, .35)
-    p.bus("fog", -7, "wide", .2).texture(lambda s, r: air(s, r, 90, 700, .1, 1.0))
+    p.bus("sordino", -7, "deep", .6, hp=90, lp=1400).pad("sordino", p.set("Dm | Dm | Dm | Dm | Bb/D | Bb/D | Dm | Dm | Gm/D | Gm/D | Dm | Dm | Bb/D | F/D | Dm | Dm | Eb/D | Dm | Dm | Dm", 3, 48, 64), vel=.3, dyn=[(0, .4), (8, .9), (12, .5), (17, 1), (20, .4)])
     return p
 
 

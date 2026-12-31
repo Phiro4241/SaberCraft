@@ -1,0 +1,13 @@
+# The sounds of the last fight: what goes on in the pause, after it, from phase to phase, at death, at the way out of the arena. Nothing may play twice, nothing go on in the pause but music.
+lang de
+enter m10.hunter c2.taken.elin,m10.awake,skills
+wait 60; sounds log on; tough
+win 14 never; sounds
+key escape; wait 30; sounds; wait 60; sounds
+key escape; wait 20; sounds
+win 10 never; sounds; tough off; die; wait 12; sounds; wait 80; sounds
+expect at:m10.hunter
+tough; win 300 at:m10.hush; wait 10; sounds
+key escape; wait 30; sounds; key escape; wait 10
+win 300 at:m10.tide; wait 40; sounds
+sounds log off; quit; wait 40; sounds
