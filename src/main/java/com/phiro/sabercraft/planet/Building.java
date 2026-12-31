@@ -1572,6 +1572,17 @@ public final class Building {
 
 	/** Where a lamp prop shines: its height, how far before its foot, how bright. */
 	public static double[] shine(String id) {
+		double[] at = shines(id);
+
+		if (at == null) {
+			throw new IllegalArgumentException("Not a lamp: " + id);
+		}
+
+		return at;
+	}
+
+	/** The same, or null for what is no lamp. */
+	public static double @org.jspecify.annotations.Nullable [] shines(String id) {
 		return switch (id) {
 			case "lamp_street" -> new double[] {3.4, 0.0, 14};
 			case "lamp_double" -> new double[] {3.0, 0.0, 15};
@@ -1596,7 +1607,7 @@ public final class Building {
 			case "stage_set" -> new double[] {0.6, 1.3, 11};
 			case "stall_curios" -> new double[] {1.4, 0.8, 10};
 			case "droid_bench" -> new double[] {1.4, 0.0, 10};
-			default -> throw new IllegalArgumentException("Not a lamp: " + id);
+			default -> null;
 		};
 	}
 

@@ -183,11 +183,13 @@ public final class VoyageHud implements HudElement {
 			}
 		});
 		VoyageClient.on("fade", tag -> {
+			// (It is dark already, or getting so: it goes on from there, and never flares up in between.)
+			float dark = darkness();
 			fadeIn = tag.getIntOr("in", 10);
 			fadeStay = tag.getIntOr("stay", 10);
 			fadeOut = tag.getIntOr("out", 10);
 			fadeWords = tag.getStringOr("key", "");
-			fadeAge = 0;
+			fadeAge = Math.round(fadeIn * dark);
 		});
 		VoyageClient.on("curtain", tag -> {
 			curtain = tag.getBooleanOr("shut", false) ? 0 : -1;
@@ -965,10 +967,11 @@ public final class VoyageHud implements HudElement {
 
 	/** For the tests: how black a fade makes the picture (0 to 1). */
 	public static float blackForTest() {
-		if (curtain >= 0) {
-			return 1.0F;
-		}
+		return curtain >= 0 ? 1.0F : darkness();
+	}
 
+	/** How dark a fade makes the picture just now (0 to 1). */
+	private static float darkness() {
 		if (fadeAge < 0) {
 			return 0.0F;
 		}

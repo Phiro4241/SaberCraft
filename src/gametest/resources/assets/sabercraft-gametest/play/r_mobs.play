@@ -1,0 +1,8 @@
+# Phase 34, fourth round, point 6: how an enemy takes a stroke, side by side with a mob of the game itself (measured: how far it is thrown, when it is red),
+# quick clicking against strokes with a rest, and fogjaws at a house, at a wall, round a corner.
+normal
+lang de; quick window
+enter - falcon.landed,c2.kind=2,skills
+at 268.5 87 239.5 -90 0; draw; hour 12; wait 40; tough 5
+compare zombie storm fogjaw thug
+kills storm 6 3; kills storm 16 3; kills thug 6 2; kills thug 16 2; kills fogjaw 6 3; kills fogjaw 16 3

@@ -2,10 +2,12 @@ package com.phiro.sabercraft.voyage.fight;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Vehicles;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Ways;
 
 /**
  * Phase 34: a limecrab: a rock until someone steps near. Its shell stops everything from in front;
@@ -18,9 +20,13 @@ public final class Crab extends Foe {
 	/** It runs home sideways. */
 	public static final int SIDLES = 4;
 	private static final double WAKES = 5.0;
+	/** So much higher or lower somebody is out of its reach. */
+	private static final double REACH = 3.2;
 
 	private boolean rock = true;
 	private int over;
+	/** For how long the player has been out of its reach. */
+	private int apart;
 
 	public Crab(Actor actor, FoeKind kind) {
 		super(actor, kind);
@@ -30,6 +36,16 @@ public final class Crab extends Foe {
 
 	public boolean asleep() {
 		return this.rock;
+	}
+
+	@Override
+	protected Ways.@Nullable Shut shut(VoyageSession s) {
+		return Rooms.shut(s, this.actor, this.home);
+	}
+
+	@Override
+	public boolean hands() {
+		return false;
 	}
 
 	@Override
@@ -44,7 +60,7 @@ public final class Crab extends Foe {
 		if (this.rock) {
 			// (Whoever drives past is gone before it has its legs out: then it stays a rock.)
 			boolean past = Vehicles.riding(s) && s.player().getKnownMovement().horizontalDistance() > 0.2;
-			boolean near = a.distance(s.pos()) < (s.player().isShiftKeyDown() ? WAKES * 0.45 : WAKES) && !past && !s.has("tmp.unseen");
+			boolean near = a.distance(s.pos()) < (s.player().isShiftKeyDown() ? WAKES * 0.45 : WAKES) && Math.abs(a.y - s.pos().y) <= REACH && !past && !s.has("tmp.unseen");
 
 			if (near || this.relentless) {
 				this.wake(s);
@@ -67,7 +83,10 @@ public final class Crab extends Foe {
 		Vec3 at = s.pos();
 		double distance = Math.hypot(at.x - a.x, at.z - a.z);
 
-		if (distance > 16.0 && !this.relentless || at.distanceTo(this.home) > 22.0 && !this.relentless) {
+		// (Up on the quay or down in the basin: it does not get there. After a moment it gives up, and nobody has anything to fear from it.)
+		this.apart = Math.abs(at.y - a.y) > REACH ? this.apart + 1 : 0;
+
+		if (!this.relentless && (distance > 16.0 || at.distanceTo(this.home) > 22.0 || this.apart > 30)) {
 			// Back to its place, and a rock again.
 			a.state |= SIDLES;
 
@@ -84,7 +103,11 @@ public final class Crab extends Foe {
 		}
 
 		a.state &= ~SIDLES;
-		s.threat(50);
+
+		if (this.apart == 0) {
+			s.threat(50);
+		}
+
 		// It turns slowly: go round it.
 		this.face(s.eye(), 3.2F);
 		double off = Math.abs(Mth.wrapDegrees(Body.yaw(at.x - a.x, at.z - a.z) - a.yaw));

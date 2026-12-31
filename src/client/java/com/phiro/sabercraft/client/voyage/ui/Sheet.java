@@ -118,6 +118,8 @@ public abstract class Sheet {
 	private String pressed = "";
 	private float pressedAgo = 9.0F;
 	private boolean closing;
+	/** Something was pressed, and what came of it has not been drawn yet. */
+	private boolean answered;
 
 	// --- What a screen says of itself ------------------------------------------------------------------------------
 
@@ -193,6 +195,7 @@ public abstract class Sheet {
 	public final void begin(Host host) {
 		this.host = host;
 		this.closing = false;
+		this.answered = false;
 	}
 
 	public final void render(Ink ink, float mouseX, float mouseY, float passed) {
@@ -241,6 +244,7 @@ public abstract class Sheet {
 		this.draw();
 		ink.layer();
 		this.before = this.boxes;
+		this.answered = false;
 		this.areas.values().removeIf(area -> !area.seen);
 	}
 
@@ -273,11 +277,32 @@ public abstract class Sheet {
 
 	private void press(Box box) {
 		this.pressed = box.id;
+		this.answered = true;
 		this.pressedAgo = 0.0F;
 
 		if (box.then != null) {
 			box.then.run();
 		}
+	}
+
+	/** What can be clicked on just now, as a number: another one when the page has changed. (0: quick clicks belong to it, as in the small games.) */
+	public final int stands() {
+		if (this.quick()) {
+			return System.identityHashCode(this);
+		}
+
+		int stands = System.identityHashCode(this);
+
+		for (Box box : this.before) {
+			stands = stands * 31 + box.id.hashCode();
+		}
+
+		return stands;
+	}
+
+	/** Whether one clicks here as quickly as one can, whatever changes meanwhile. */
+	protected boolean quick() {
+		return false;
 	}
 
 	public final void ticked() {
@@ -346,6 +371,11 @@ public abstract class Sheet {
 
 	public final boolean mouseDown(float x, float y, int button) {
 		if (this.closing) {
+			return true;
+		}
+
+		if (this.answered && !this.quick()) {
+			// (Whoever clicks again now still means what is no longer there.)
 			return true;
 		}
 
@@ -624,6 +654,12 @@ public abstract class Sheet {
 		this.byKeys = true;
 		this.press(box);
 		return true;
+	}
+
+	/** Where that thing is (its corners), or null: it is not there, or does nothing. */
+	public final float @Nullable [] boxForTest(String id) {
+		Box box = this.find(id);
+		return box == null || box.then == null && box.hold <= 0 ? null : new float[] {box.x0, box.y0, box.x1, box.y1};
 	}
 
 	public final List<String> boxesForTest() {

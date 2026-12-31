@@ -424,7 +424,7 @@ final class StationDuskModels {
 		k.mat(ImperialTiles.SCORCH).onTop(-1.7, -1.7, 1.7, 1.7, 0.02, 0, 0, 1, 1);
 	}
 
-	/** An eighth of the cage (radius 5, +z outward), 6 high: a rail below, a rail above, bars of light. */
+	/** An eighth of the cage (radius 5, +z outward), 6 high: a rail below, a rail above, bars of light (1: dark, as it hangs under the ceiling). */
 	private static void cage(Kit k) {
 		double big = 5.0;
 		double half = Math.toRadians(22.5);
@@ -434,7 +434,13 @@ final class StationDuskModels {
 			double len = big * Math.tan(half / 4.0) + 0.03;
 			k.at(Math.sin(t) * big, 0, Math.cos(t) * big - big, Math.toDegrees(t));
 			k.mat(ImperialTiles.ARMOUR_DARK).box(-len, 0, -0.22, len, 0.3, 0.22).box(-len, 5.7, -0.22, len, 6.0, 0.22).box(-0.08, 0.3, -0.08, 0.08, 5.7, 0.08);
-			k.holo(ImperialTiles.CAGE_GLOW, 0xA0E8F0, 130).both(true).onSouth(-len, 0.3, len, 5.7, 0, 0, 0, 1, 1).both(false).lit();
+
+			if (k.v == 1) {
+				k.mat(CommonTiles.STEEL).box(-len * 0.55, 0.3, -0.03, -len * 0.55 + 0.06, 5.7, 0.03).box(len * 0.55 - 0.06, 0.3, -0.03, len * 0.55, 5.7, 0.03);
+			} else {
+				k.holo(ImperialTiles.CAGE_GLOW, 0xA0E8F0, 130).both(true).onSouth(-len, 0.3, len, 5.7, 0, 0, 0, 1, 1).both(false).lit();
+			}
+
 			k.end();
 		}
 	}
@@ -455,7 +461,10 @@ final class StationDuskModels {
 		}
 
 		k.mat(ImperialTiles.SHELL, STONE).lathe(12, 0.9, 0.5, 1.5, 0.6, 1.5, 0.95, 0.9, 1.1);
-		k.mat(ImperialTiles.CAGE_GLOW, 0xFFA0E8F0).bright().lathe(12, 0.0, 0.48, 0.9, 0.5).lit();
+
+		if (k.v != 1) {
+			k.mat(ImperialTiles.CAGE_GLOW, 0xFFA0E8F0).bright().lathe(12, 0.0, 0.48, 0.9, 0.5).lit();
+		}
 	}
 
 	// --- What watches and talks ----------------------------------------------------------------------

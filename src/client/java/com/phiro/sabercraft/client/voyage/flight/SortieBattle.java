@@ -120,6 +120,14 @@ final class SortieBattle extends PilotBattle {
 	private final Hunters hunters;
 	private final Route ear;
 	private final Route cave;
+	/** Where one comes from on the way to the wreck, and to the relay. */
+	private static final Vec3 OFF_WRECK = new Vec3(0.0, 40.0, 1130.0);
+	private static final Vec3 OFF_RELAY = new Vec3(40.0, 60.0, 4080.0);
+	private static final int GREEN = 0x8CF0A8;
+	private static final int AMBER = 0xFFC46A;
+	final Leash leash = new Leash(this);
+	/** Turned to here by somebody else than the player: yaw and pitch, once. */
+	private float @Nullable [] turned;
 	private double hall0;
 	private double hall1;
 	private double hall;
@@ -395,45 +403,164 @@ final class SortieBattle extends PilotBattle {
 	/** Where to go or look for now: what the arrow of the HUD points at. */
 	@Nullable Mark mark() {
 		switch (this.part()) {
+			case CAVE -> {
+				return this.within ? null : new Mark(this.cave.at(30.0), "cave", AMBER);
+			}
 			case WRECK -> {
 				if (this.phase == 2 && this.mate != null) {
-					return new Mark(this.mate.pos(), "mate", 0x8CF0A8);
+					return new Mark(this.mate.pos(), "mate", GREEN);
 				}
 
 				if (this.phase == 3) {
 					Ship boat = this.boat(5);
-					return boat == null ? null : new Mark(boat.pos().add(0.0, -6.0, 0.0), "lee", 0x8CF0A8);
+					return boat == null ? null : new Mark(boat.pos().add(0.0, -6.0, 0.0), "lee", GREEN);
 				}
 
-				return this.within || this.phase > 1 ? null : new Mark(this.wreck.at(this.me.z < 1420.0 ? 0.0 : 30.0), "wreck", 0xFFC46A);
+				return this.within && this.phase > 0 || this.phase > 1 ? null : new Mark(this.wreck.at(this.me.z < 1420.0 || this.within ? 0.0 : 30.0), "wreck", AMBER);
 			}
 			case RELAY -> {
-				if (this.phase == 0 && !this.within) {
-					return new Mark(this.ear.at(this.me.z < EAR.z - 130.0 ? 0.0 : 30.0), "relay", 0xFFC46A);
+				if (this.phase <= 1 && !this.within) {
+					return new Mark(this.ear.at(this.me.z < EAR.z - 130.0 ? 0.0 : 30.0), "relay", AMBER);
 				}
 
-				return this.phase == 5 ? new Mark(this.ear.at(this.ear.length()), "out", 0x8CE0FF) : null;
+				return this.phase == 5 || !this.within ? new Mark(this.ear.at(this.ear.length()), "out", 0x8CE0FF) : null;
 			}
-			case CONVOY -> {
+			default -> {
+				Vec3 boats = this.fleet();
+				double far = boats == null ? 0.0 : this.me.distance(boats);
+				Ship first = null;
+
+				if (this.leash.strayed()) {
+					return boats == null ? new Mark(new Vec3(0.0, 10.0, FENCE), "gate", GREEN) : new Mark(boats.add(0.0, 6.0, 0.0), "boats", GREEN);
+				}
+
+				// What is to be shot now, if one is not right in front of it.
 				for (Ship ship : this.ships) {
-					if (ship.kind == Ship.Kind.ANGLER && ship.mode == Ship.Mode.HOLD && this.told.contains("bait")) {
-						return new Mark(ship.pos().add(0.0, 3.0, 0.0), "signal", 0x8CF0A8);
+					boolean wanted = ship.kind == Ship.Kind.LOCK && this.part() == Part.GATE || ship.kind == Ship.Kind.WINCH && ship == this.winch && this.hooked != null;
+
+					if (wanted && ship.dying == 0 && (first == null || ship.distance(this.me) < first.distance(this.me))) {
+						first = ship;
 					}
 				}
 
-				return null;
-			}
-			default -> {
-				return null;
+				if (first != null) {
+					return new Mark(first.pos(), first.kind == Ship.Kind.LOCK ? "lock" : "winch", 0xFFD060);
+				}
+
+				for (Ship ship : this.ships) {
+					if (ship.kind == Ship.Kind.ANGLER && ship.mode == Ship.Mode.HOLD && this.told.contains("bait") && far < 240.0) {
+						return new Mark(ship.pos().add(0.0, 3.0, 0.0), "signal", GREEN);
+					}
+				}
+
+				return far > 150.0 ? new Mark(boats.add(0.0, 6.0, 0.0), "boats", GREEN) : null;
 			}
 		}
+	}
+
+	/** Where the player belongs just now: with the boats, on the way to what comes next. Null: there is no way to lose it here. */
+	@Nullable Vec3 home() {
+		if (this.within || this.won > 0) {
+			return null;
+		}
+
+		return switch (this.part()) {
+			case CAVE -> this.cave.at(0.0);
+			case CONVOY, GATE -> {
+				Vec3 boats = this.fleet();
+				yield boats == null ? new Vec3(0.0, 10.0, FENCE) : boats;
+			}
+			case WRECK -> switch (this.phase) {
+				case 0, 1 -> Leash.on(OFF_WRECK, this.wreck.at(0.0), this.me.pos(), 1.0);
+				case 2 -> this.mate == null ? null : this.mate.pos();
+				case 3 -> {
+					Ship boat = this.boat(5);
+					yield boat == null ? null : boat.pos();
+				}
+				default -> null;
+			};
+			case RELAY -> this.phase <= 1 ? Leash.on(OFF_RELAY, this.ear.at(0.0), this.me.pos(), 1.0) : this.ear.at(this.ear.length());
+		};
+	}
+
+	/** The autopilot has brought her back: near the others, turned to where it goes on, as fast as one flies there. */
+	void fetch() {
+		Vec3 to = null;
+
+		switch (this.part()) {
+			case CAVE -> this.place(new Vec3(0.0, 0.0, -20.0), 0.0F);
+			case CONVOY, GATE -> {
+				double last = FENCE - 60.0;
+
+				for (Ship ship : this.ships) {
+					if (ship.kind == Ship.Kind.BOAT && ship.number < 5 && (ship.mode == Ship.Mode.LANE || ship == this.hooked)) {
+						last = Math.min(last, ship.z);
+					}
+				}
+
+				// (One that hangs behind in a net does not hold up the rest.)
+				Vec3 boats = this.fleet();
+				this.place(new Vec3(0.0, 26.0, Math.max(-60.0, Math.max(last - 76.0, boats == null ? -60.0 : boats.z - 130.0))), 0.0F);
+			}
+			case WRECK -> {
+				Ship boat = this.boat(5);
+
+				if (this.phase == 2 && this.mate != null) {
+					// Before him, on the side where there is nothing.
+					Vec3 side = boat == null || boat.goal == null ? new Vec3(0.3, 0.1, 1.0) : boat.goal.subtract(this.mate.pos());
+					this.place(this.mate.pos().add(side.normalize().scale(120.0)), 0.0F);
+					to = this.mate.pos();
+				} else if (this.phase == 3 && boat != null) {
+					Vec3 was = this.me.pos();
+					this.place(boat.pos().add(was.subtract(boat.pos()).normalize().scale(220.0)), 0.0F);
+					to = boat.pos();
+
+					if (this.mate != null) {
+						this.mate.shift(this.me.pos().subtract(was));
+					}
+				} else {
+					this.place(Leash.on(OFF_WRECK, this.wreck.at(0.0), this.me.pos(), 0.7), 0.0F);
+					to = this.wreck.at(10.0);
+				}
+			}
+			case RELAY -> {
+				if (this.phase <= 1) {
+					this.place(Leash.on(OFF_RELAY, this.ear.at(0.0), this.me.pos(), 0.7), 0.0F);
+					to = this.ear.at(10.0);
+				} else {
+					this.along = this.phase == 5 ? this.exit + 8.0 : this.hall0 + 10.0;
+					this.place(this.ear.at(this.along), 0.0F);
+					to = this.ear.at(this.along + 20.0);
+					this.within = true;
+				}
+			}
+		}
+
+		Vec3 way = to == null ? new Vec3(0.0, 0.0, 1.0) : to.subtract(this.me.pos());
+		float yaw = (float) Math.toDegrees(Math.atan2(-way.x, way.z));
+		float pitch = (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance()));
+		this.head(yaw, pitch);
+		this.turned = new float[] {yaw, pitch};
+		this.bolts.removeIf(bolt -> bolt.foe);
+
+		if (this.mate != null && this.mate.number == 1 && this.part() != Part.RELAY) {
+			this.mate.shift(this.me.pos().add(-15.0, 3.0, 4.0).subtract(this.mate.pos()));
+			this.mate.yaw = this.mate.yaw0 = yaw;
+		}
+	}
+
+	/** Which way somebody else has turned the player's look since the last time this was asked. */
+	float @Nullable [] turned() {
+		float[] t = this.turned;
+		this.turned = null;
+		return t;
 	}
 
 	/** The key of what there is to do. */
 	String task() {
 		return switch (this.part()) {
 			case CAVE -> "cave";
-			case CONVOY -> "convoy";
+			case CONVOY -> this.phase == 1 && this.close() > 2 ? "clear" : "convoy";
 			case GATE -> this.hooked != null ? "hook" : this.gate < 0.5F ? this.stages.get(this.stage).has.contains("codes") ? "wait" : "locks" : "gate";
 			case WRECK -> switch (this.phase) {
 				case 0 -> "wreck.go";
@@ -501,10 +628,6 @@ final class SortieBattle extends PilotBattle {
 		return null;
 	}
 
-	private int foes() {
-		return this.count(x -> x.foe && x.dying == 0 && x.mode != Ship.Mode.AWAY && x.kind != Ship.Kind.MINE && x.kind != Ship.Kind.LOCK && x.kind != Ship.Kind.WINCH && x.kind != Ship.Kind.REED);
-	}
-
 	// --- What a stage wants ----------------------------------------------------------------------------------
 
 	@Override
@@ -516,6 +639,7 @@ final class SortieBattle extends PilotBattle {
 		this.phaseTime++;
 		this.stageTime++;
 		this.gate0 = this.gate;
+		this.leash.tick();
 		this.cleaners();
 
 		switch (this.part()) {
@@ -564,21 +688,43 @@ final class SortieBattle extends PilotBattle {
 			}
 		}
 
-		if (z >= FENCE - 80.0) {
+		if (z > FENCE - 150.0) {
 			this.once("near.gate");
+		}
+
+		if (this.moored()) {
 			this.phase = 1;
-			boolean netted = false;
 
-			for (Pair p : this.pairs) {
-				netted |= p.caught;
-			}
-
-			if (!netted && (this.foes() <= 2 || this.stageTime > 3400) || this.phaseTime > 3000) {
+			// (Those that are still about are shot down first; but nobody waits for ever.)
+			if (this.close() <= 2 || this.phaseTime > 900) {
 				this.next();
 			}
 		} else {
+			this.phase = 0;
 			this.phaseTime = 0;
 		}
+	}
+
+	/** How many are after the boats or the player just now. */
+	int close() {
+		Vec3 boats = this.fleet();
+		return this.count(x -> x.foe && x.dying == 0 && x.mode != Ship.Mode.AWAY && (x.kind == Ship.Kind.SPRAT || x.kind == Ship.Kind.NETTER || x.kind == Ship.Kind.ANGLER && x.mode != Ship.Mode.HOLD)
+				&& (x.distance(this.me) < 460.0 || boats != null && x.distance(boats) < 460.0));
+	}
+
+	/** The middle of the boats that are still on their way. */
+	private @Nullable Vec3 fleet() {
+		Vec3 sum = Vec3.ZERO;
+		int n = 0;
+
+		for (Ship ship : this.ships) {
+			if (ship.kind == Ship.Kind.BOAT && ship.number < 5 && (ship.mode == Ship.Mode.LANE || ship == this.hooked)) {
+				sum = sum.add(ship.pos());
+				n++;
+			}
+		}
+
+		return n == 0 ? null : sum.scale(1.0 / n);
 	}
 
 	private @Nullable Ship boat() {
@@ -736,7 +882,12 @@ final class SortieBattle extends PilotBattle {
 					this.out.event("wreck.go");
 				}
 
-				this.barrage(this.phaseTime > 420);
+				if (!this.within) {
+					this.barrage(this.phaseTime > 420 && !this.leash.strayed());
+				} else if (this.along < this.wreck.length() * 0.45) {
+					// (Whoever came in at the far end has turned round.)
+					this.entered(this.wreck);
+				}
 			}
 			case 1 -> {
 				Vec3 at = this.wreck.at(this.along);
@@ -1162,6 +1313,12 @@ final class SortieBattle extends PilotBattle {
 	@Override
 	void entered(Route r) {
 		if (r == this.wreck && this.phase == 0) {
+			if (this.along > this.wreck.length() * 0.45) {
+				// The far end is no way in: it does not count, and the arrow still shows the other one.
+				this.told("wreck.behind");
+				return;
+			}
+
 			this.phase(1);
 			this.pace = 1.08;
 			this.out.event("wreck.in");
@@ -1176,6 +1333,10 @@ final class SortieBattle extends PilotBattle {
 		if (r == this.cave) {
 			this.next();
 		} else if (r == this.wreck) {
+			if (this.phase == 0) {
+				return;
+			}
+
 			this.phase(2);
 			this.pace = 1.0;
 			this.fire = -1.0;
@@ -1706,7 +1867,7 @@ final class SortieBattle extends PilotBattle {
 		switch (ship.mode) {
 			case LANE -> {
 				Part part = this.part();
-				double stop = part == Part.GATE && this.phase >= 1 ? 1.0E9 : FENCE - 78.0 - ship.number * 34.0;
+				double stop = part == Part.GATE && this.phase >= 1 ? 1.0E9 : this.berth(ship);
 
 				if (part == Part.GATE && this.phase >= 1) {
 					// One after the other through the middle.
@@ -1804,6 +1965,30 @@ final class SortieBattle extends PilotBattle {
 				}
 			}
 		}
+	}
+
+	/** Where that boat waits before the gate: the first of those that are left at the front, the others behind it. */
+	private double berth(Ship boat) {
+		int before = 0;
+
+		for (Ship other : this.ships) {
+			if (other.kind == Ship.Kind.BOAT && other.mode == Ship.Mode.LANE && other.number < boat.number) {
+				before++;
+			}
+		}
+
+		return FENCE - 78.0 - before * 34.0;
+	}
+
+	/** Whether all boats that are left lie before the gate. */
+	private boolean moored() {
+		for (Ship ship : this.ships) {
+			if (ship.kind == Ship.Kind.BOAT && ship.mode == Ship.Mode.LANE && ship.z < this.berth(ship) - 6.0) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private @Nullable Pair netted(Ship boat) {
@@ -3103,7 +3288,20 @@ final class SortieBattle extends PilotBattle {
 
 		Mark mark = this.mark();
 
-		if (mark != null && !mark.key.equals("signal")) {
+		if (part == Part.WRECK && this.phase <= 1) {
+			if (me.z > 1470.0) {
+				// Not through the hull: out to the side first, and round.
+				this.pilotTurn = new Vec3(me.x < 0.0 ? -230.0 : 230.0, 60.0, Math.abs(me.x) < 170.0 ? me.z : 1240.0);
+			} else if (this.pilotTurn != null) {
+				this.pilotTurn = me.z < 1290.0 ? null : new Vec3(0.0, 30.0, 1210.0);
+			}
+
+			if (this.pilotTurn != null) {
+				return this.pilotTurn;
+			}
+		}
+
+		if (mark != null && !mark.key.equals("signal") && !(mark.key.equals("boats") && !this.leash.strayed())) {
 			return mark.at();
 		}
 

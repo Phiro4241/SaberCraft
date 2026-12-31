@@ -549,6 +549,11 @@ public final class TalkScreen extends Screen {
 		}
 	}
 
+	/** Which line stands there, and whether it stands there whole. */
+	public int stands() {
+		return lines * 2 + (this.typing() ? 0 : 1);
+	}
+
 	public static int linesForTest() {
 		return lines;
 	}

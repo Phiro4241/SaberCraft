@@ -76,6 +76,8 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  * --plan x0,z0,x1,z1,feet                a floor plan in letters, the things and named places on it (see PlanetPlan)
  * --sizes out.txt                        how much room every kind of prop takes (assets/sabercraft/planet/sizes.txt, see PropRoom)
  * --clash out.txt [x0 z0 x1 z1]          technology that sticks in something else
+ * --free out.txt left.txt                moves what sticks in a wall out of it (planet/out.txt)
+ * --inside out.txt [x0 z0 x1 z1]         props that stick in a wall, a roof or a ceiling
  * --ghosts out.txt [x0 z0 x1 z1]         where one bumps into the air, and what one walks through
  * --seen convoy,gate,wreck,relay,turret  whether the pictures of these fights in space miss anything one would see
  * </pre>
@@ -370,6 +372,11 @@ public final class PlanetPreview {
 					String out = args[++i];
 					code = PropRoom.clash(out, i + 4 < args.length && !args[i + 1].startsWith("--") ? new String[] {args[++i], args[++i], args[++i], args[++i]} : new String[0]);
 				}
+				case "--inside" -> {
+					String out = args[++i];
+					code = PropRoom.inside(out, i + 4 < args.length && !args[i + 1].startsWith("--") ? new String[] {args[++i], args[++i], args[++i], args[++i]} : new String[0]);
+				}
+				case "--free" -> code = PropRoom.free(args[++i], args[++i]);
 				case "--feet" -> code = PlanetCheck.feet(java.nio.file.Path.of(args[++i]));
 				default -> throw new IllegalArgumentException(args[i]);
 			}

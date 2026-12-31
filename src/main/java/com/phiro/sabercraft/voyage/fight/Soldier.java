@@ -54,6 +54,8 @@ public class Soldier extends Foe {
 	private boolean raised;
 	private int parries;
 	private int callAt = -1;
+	/** It gets out of reach until then. */
+	private int awayUntil = -1000;
 	private boolean strafeLeft;
 	protected Target target = Target.PLAYER;
 
@@ -75,6 +77,27 @@ public class Soldier extends Foe {
 	@Override
 	protected boolean climbs() {
 		return true;
+	}
+
+	@Override
+	protected boolean swings() {
+		return true;
+	}
+
+	@Override
+	protected void cries(VoyageSession s, boolean loud) {
+		boolean helmet = this.is("storm") || this.is("shock") || this.is("heavy") || this.is("scout") || this.is("elite");
+		// (Everybody has a voice of their own.)
+		float voice = 0.92F + Math.floorMod(this.actor.key.hashCode(), 9) * 0.02F;
+		s.sound(helmet ? "voyage.grunt_helmet" : "voyage.grunt", this.actor.eye(), loud ? 0.9F : 0.55F, voice + random(s).nextFloat() * 0.05F);
+	}
+
+	/** Struck twice in a row whoever has a gun gets out of the blade's reach first. */
+	@Override
+	protected void answers(VoyageSession s) {
+		if (this.kind.gun() != null && this.weight() < 1.5 && !this.guard) {
+			this.awayUntil = this.stunned + 16;
+		}
 	}
 
 	@Override
@@ -242,6 +265,18 @@ public class Soldier extends Foe {
 			return;
 		}
 
+		if (this.now < this.awayUntil && distance < 5.0) {
+			Vec3 back = a.pos().add((a.x - at.x) / Math.max(0.2, distance) * 1.6, 0.0, (a.z - at.z) / Math.max(0.2, distance) * 1.6);
+			this.face(this.target.eye(s), 20.0F);
+
+			if (s.ways(a.place).straight(a.pos(), this.ground(s, back, back))) {
+				this.step(s, back, this.kind.run() * 0.9);
+				return;
+			}
+
+			this.awayUntil = this.now;
+		}
+
 		if (this.kind.gun() == null || this.shield > 0.0F || this.is("elite")) {
 			this.closeIn(s, at, distance);
 		} else {
@@ -403,7 +438,7 @@ public class Soldier extends Foe {
 
 		FightData d = FightData.of(s);
 
-		if (this.now < d.truceUntil || this.now - d.blowAt < 8) {
+		if (this.now < d.truceUntil || this.now - d.blowAt < 8 || Blow.mercy(s)) {
 			return false;
 		}
 

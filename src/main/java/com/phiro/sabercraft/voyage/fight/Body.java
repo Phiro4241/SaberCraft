@@ -51,6 +51,8 @@ public final class Body {
 	public Vec3 middle = Vec3.ZERO;
 	/** Whether it may hop up a block. */
 	public boolean hops = true;
+	/** Where it does not go though there is a floor, neither on its own feet nor thrown there (null: anywhere). */
+	public Ways.@Nullable Shut shut;
 	private double highest = Double.NaN;
 	private int falling;
 	private int wet;
@@ -222,7 +224,7 @@ public final class Body {
 		double z = a.z + dz;
 		double floor = this.floor(ways, x, a.y, z);
 
-		if (Double.isNaN(floor)) {
+		if (Double.isNaN(floor) || this.shuts(a, x, floor, z)) {
 			return false;
 		}
 
@@ -250,6 +252,11 @@ public final class Body {
 		a.x = x;
 		a.z = z;
 		return true;
+	}
+
+	/** Whether it comes to where it does not go (and is not there already). */
+	private boolean shuts(Actor a, double x, double floor, double z) {
+		return this.shut != null && this.shut.at(x, floor, z) && !this.shut.at(a.x, a.y, a.z);
 	}
 
 	private double floor(Ways ways, double x, double y, double z) {
@@ -309,13 +316,25 @@ public final class Body {
 	private boolean free(VoyageSession s, Ways ways, Actor a, double x, double z) {
 		double floor = ways.floor(x, a.y, z, STEP);
 
+		if (this.shuts(a, x, Double.isNaN(floor) ? a.y : floor, z)) {
+			return false;
+		}
+
 		if (!Double.isNaN(floor)) {
-			return true;
+			// (Its flanks do not go into the wall beside the floor either, unless they are in it.)
+			double y = Math.max(a.y, floor) + STEP;
+			return this.room(s, a, x, y, z) || !this.room(s, a, a.x, y, a.z);
 		}
 
 		double r = Math.max(0.2, Math.min(0.45, a.radius * a.scale * 0.8));
 		double low = this.ground ? STEP : 0.05;
 		AABB box = new AABB(x - r, a.y + low, z - r, x + r, a.y + Math.max(low + 0.3, a.height * a.scale * 0.9), z + r);
+		return s.level(a.place).noCollision(box.move(Vec3.atLowerCornerOf(s.origin(a.place))));
+	}
+
+	private boolean room(VoyageSession s, Actor a, double x, double y, double z) {
+		double r = Math.max(0.2, Math.min(0.3, a.radius * a.scale * 0.8));
+		AABB box = new AABB(x - r, y, z - r, x + r, Math.max(y + 0.15, a.y + a.height * a.scale * 0.85), z + r);
 		return s.level(a.place).noCollision(box.move(Vec3.atLowerCornerOf(s.origin(a.place))));
 	}
 

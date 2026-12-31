@@ -189,6 +189,14 @@ public final class FlightClient implements Seat.Holder {
 		since++;
 		Battle.Input in = free ? input(client, player) : new Battle.Input(player.getYRot(), player.getXRot(), 0.0F, 0.0F, false, false, false, false, inside(client));
 		b.tick(auto ? b.helped(in) : in);
+		float[] turned = b instanceof SortieBattle sortie ? sortie.turned() : null;
+
+		if (turned != null) {
+			player.setYRot(turned[0]);
+			player.setXRot(turned[1]);
+			player.yRotO = player.getYRot();
+			player.xRotO = player.getXRot();
+		}
 
 		if (b.outcome == Battle.Outcome.LOST) {
 			if (++dark >= DARK) {
@@ -262,7 +270,7 @@ public final class FlightClient implements Seat.Holder {
 	/** 0..1: how black the screen is between two tries. */
 	static float dark(float part) {
 		Battle b = battle;
-		return b == null ? 0.0F : Mth.clamp((dark + (b.outcome == Battle.Outcome.LOST ? part : -part)) / (DARK - 2.0F), 0.0F, 1.0F);
+		return b == null ? 0.0F : b instanceof SortieBattle sortie && sortie.leash.dark(part) > 0.0F ? sortie.leash.dark(part) : Mth.clamp((dark + (b.outcome == Battle.Outcome.LOST ? part : -part)) / (DARK - 2.0F), 0.0F, 1.0F);
 	}
 
 	// --- What is heard and felt ------------------------------------------------------------------------

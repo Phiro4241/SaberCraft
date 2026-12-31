@@ -1,0 +1,21 @@
+# The cage of the keeper: it comes down, and once the keeper is beaten it goes up again; one gets out on foot and up to the next goal.
+enter m9.cage c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+easy
+lang de
+reel cage_down 9
+expect tmp.w.dusk.warden.cage
+win 240 at:m9.rise
+until at:m9.rise 20
+wait 10; shot arena_1; wait 12; shot arena_1b; wait 14; shot arena_1c; wait 14; shot arena_1d
+wait 40; shot arena_2
+expect !tmp.w.dusk.warden.cage
+expect !tmp.w.dusk.warden.lift
+stands 1
+look @warden; wait 4; shot arena_wreck_1; wait 30; shot arena_wreck_2
+route dusk.deck.2 60
+shot arena_3
+route dusk.deck.door 40
+route dusk.observation 30
+until at:m9.chairs 20
+shot arena_4
+audit

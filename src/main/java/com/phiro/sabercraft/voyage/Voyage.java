@@ -612,12 +612,12 @@ public final class Voyage {
 		tag.putLong("ticks", progress.ticks);
 		ListTag main = new ListTag();
 
-		for (Quest quest : Quests.main()) {
+		for (String mission : Missions.MAIN) {
 			CompoundTag one = new CompoundTag();
-			one.putString("id", quest.id);
-			one.putInt("number", quest.number);
-			one.putBoolean("open", progress.snapshots.containsKey(quest.id));
-			one.putBoolean("done", VoyageProgress.DONE.equals(progress.quests.get(quest.id)));
+			one.putString("id", mission);
+			one.putInt("number", main.size() + 1);
+			one.putBoolean("open", progress.snapshots.containsKey(mission));
+			one.putBoolean("done", VoyageProgress.DONE.equals(progress.quests.get(mission)));
 			main.add(one);
 		}
 

@@ -2528,6 +2528,11 @@ public final class VoyageSession {
 		}
 	}
 
+	/** What was used last, and when: twice within so many ticks is once. */
+	private static final int TWICE = 5;
+	private String used = "";
+	private int usedAt;
+
 	private void use(String id) {
 		Spot spot = this.spots.get(id);
 
@@ -2539,6 +2544,14 @@ public final class VoyageSession {
 		if (spot == null || this.film != null || !spot.place.equals(this.place) || this.eye().distanceTo(spot.at) > spot.reach + spot.radius + 1.5) {
 			return;
 		}
+
+		if (id.equals(this.used) && this.ticks - this.usedAt < TWICE) {
+			// (The second half of a double click: it was used already.)
+			return;
+		}
+
+		this.used = id;
+		this.usedAt = this.ticks;
 
 		for (Quest.Stage stage : this.stages()) {
 			Consumer<VoyageSession> use = stage.uses.get(id);

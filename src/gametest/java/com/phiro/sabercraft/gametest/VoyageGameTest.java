@@ -39,7 +39,17 @@ public class VoyageGameTest implements FabricClientGameTest {
 		OsmaraMap.get().buildAll();
 		FilmWatch.init();
 		VoyageAudit.init();
+		com.phiro.sabercraft.voyage.RoomLog.init();
 		VoyageJumps.init();
+
+		// (Reckoned without the world: whoever loses the way in the sortie finds back.)
+		List<String> astray = new ArrayList<>();
+
+		String only = System.getenv().getOrDefault("VOYAGE_PLAY", "");
+
+		if ((only.isEmpty() || only.contains("r_stray")) && com.phiro.sabercraft.client.voyage.flight.StrayCheck.all(astray::add) > 0) {
+			throw new AssertionError(String.join("\n", astray.stream().filter(line -> line.startsWith("FAULT")).toList()));
+		}
 
 		// (VOYAGE_LAND: an ordinary overworld instead of the flat one of tests, to compare with.)
 		TestSingleplayerContext[] world = {context.worldBuilder().setUseConsistentSettings(System.getenv("VOYAGE_LAND") == null).create()};

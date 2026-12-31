@@ -1,0 +1,15 @@
+# Phase 34, fourth round, point 6: fogjaws and houses. Whoever goes into a house is not followed; nobody runs on the spot, sticks in a wall, or jumps from place to place.
+normal
+lang de; quick window
+enter - falcon.landed,c2.kind=2,skills
+# in the middle of the open place: they come round and bite
+at 272.5 87 239.5 -90 0; draw; hour 22; wait 20; tough on; foe fogjaw 2; rouse
+prowl 160; where; tell foe1; tell foe2; shot hounds_open
+# into the house at the south side of the place, by its door
+route 286.5 87 248.0; prowl 60 foe out; shot hounds_in; tell foe1; tell foe2
+prowl 200 foe out; tell foe1; tell foe2; shot hounds_in2
+# out again: they are there
+route 286.5 87 241.5; prowl 120; tell foe1; shot hounds_out
+# behind a wall: a corner of the house between them
+at 278.2 87 243.2 -90 0; wait 100; prowl 160; tell foe1; tell foe2; shot hounds_corner
+tough off

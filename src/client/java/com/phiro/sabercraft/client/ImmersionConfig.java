@@ -62,6 +62,13 @@ public final class ImmersionConfig {
 	@SerializedName("planet_transition_seconds")
 	public float planetTransitionSeconds = 2.0F;
 
+	/**
+	 * Phase 34: in the second chapter each lamp lights what is round it from where it hangs, with soft shadows and a gleam on metal. Without a shader pack only (packs do
+	 * this themselves).
+	 */
+	@SerializedName("lamp_light")
+	public boolean lampLight = true;
+
 	/** Background music of SaberCraft, instead of the vanilla music. */
 	@SerializedName("music")
 	public boolean music = true;

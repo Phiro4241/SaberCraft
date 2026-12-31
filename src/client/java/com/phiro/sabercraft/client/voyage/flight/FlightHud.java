@@ -65,6 +65,11 @@ final class FlightHud implements HudElement {
 			}
 
 			this.task(graphics, client.font, b, sortie, width, height, partial);
+
+			if (live && sortie != null) {
+				this.strayed(graphics, client.font, sortie, width, height, partial);
+			}
+
 			this.hurt(graphics, b, eye, width, height, partial);
 
 			if (live) {
@@ -291,7 +296,15 @@ final class FlightHud implements HudElement {
 					g.centeredText(client.font, words, x, y + 9, with(0.7F, 0xF4EFE4));
 				}
 			} else {
-				this.arrow(g, mark.at(), eye, width, height, mark.colour(), 1.0F, b, partial);
+				float[] tip = this.arrow(g, mark.at(), eye, width, height, mark.colour(), 1.0F, b, partial);
+
+				if (tip != null) {
+					// (Its name on the inner side of the arrow, so that it never leaves the picture.)
+					int x = Math.round(tip[0] - tip[2] * 34.0F);
+					int y = Math.round(tip[1] - tip[3] * 18.0F);
+					g.centeredText(client.font, VoyageClient.text("flight.mark." + mark.key()), x, y - 9, with(0.95F, mark.colour()));
+					g.centeredText(client.font, Math.round(far) + " m", x, y + 1, with(0.8F, 0xF4EFE4));
+				}
 			}
 		}
 	}
@@ -355,8 +368,8 @@ final class FlightHud implements HudElement {
 		g.fill(x, y, x + Math.round(wide * Mth.clamp(value, 0.0F, 1.0F)), y + 2, with(0.95F, colour));
 	}
 
-	/** Which way something out of the picture is: an arrow on an oval round the sight. */
-	private void arrow(GuiGraphicsExtractor g, Vec3 at, Battle.Eye eye, int width, int height, int colour, float a, Battle b, float partial) {
+	/** Which way something out of the picture is: an arrow on an oval round the sight. Where it is, and which way it points. */
+	private float @Nullable [] arrow(GuiGraphicsExtractor g, Vec3 at, Battle.Eye eye, int width, int height, int colour, float a, Battle b, float partial) {
 		var sides = eye.sides();
 		var d = at.subtract(eye.at()).toVector3f();
 		double x = d.dot(sides[0]);
@@ -364,7 +377,7 @@ final class FlightHud implements HudElement {
 		double l = Math.hypot(x, y);
 
 		if (l < 1.0E-3) {
-			return;
+			return null;
 		}
 
 		x /= l;
@@ -381,6 +394,27 @@ final class FlightHud implements HudElement {
 		}
 
 		pose.popMatrix();
+		return new float[] {(float) (width / 2.0 + x * width * 0.30), (float) (height / 2.0 - y * height * 0.34), (float) x, (float) -y};
+	}
+
+	/** The wrong way: said so that nobody can miss it, with how long it is until one is taken back. */
+	private void strayed(GuiGraphicsExtractor g, Font font, SortieBattle sortie, int width, int height, float partial) {
+		if (!sortie.leash.strayed()) {
+			return;
+		}
+
+		int middle = width / 2;
+		int y = height / 4 - 6;
+		int left = sortie.leash.seconds();
+		float a = 0.8F + 0.2F * (float) Math.sin((sortie.time + partial) * 0.3);
+		SortieBattle.Mark mark = sortie.mark();
+		RideHud.big(g, font, VoyageClient.text("flight.stray"), middle, y, 1.5F, with(a, 0xFFB060));
+
+		if (left > 0) {
+			g.centeredText(font, RideHud.words("flight.stray.count", left), middle, y + 18, with(0.95F, 0xF4EFE4));
+		} else if (mark != null) {
+			g.centeredText(font, VoyageClient.text("flight.stray.turn." + mark.key()), middle, y + 18, with(0.95F, 0xF4EFE4));
+		}
 	}
 
 	// --- The ship ------------------------------------------------------------------------------------
@@ -444,6 +478,7 @@ final class FlightHud implements HudElement {
 
 			switch (task) {
 				case "convoy" -> more = Integer.toString(sortie.boats);
+				case "clear" -> more = Integer.toString(sortie.close());
 				case "locks" -> more = Integer.toString(b.count(s -> s.kind == Ship.Kind.LOCK));
 				case "reeds" -> more = Integer.toString(b.count(s -> s.kind == Ship.Kind.REED && s.number < 9));
 				case "hook" -> colour = 0xFF7A50;

@@ -58,9 +58,12 @@ public final class SideGauge {
 					Count.rooms(s);
 					Power.tick(s);
 
-					if (s.has(Power.RUNS) && s.has(Power.NINE) && s.every("s5.wakes", 200)) {
+					if (Power.awake(s) && !s.has("tmp.s5.wakes")) {
+						s.set("tmp.s5.wakes");
 						s.after(50, () -> {
-							if (s.at("s5.hatch") && s.has(Power.RUNS) && s.has(Power.NINE)) {
+							s.unset("tmp.s5.wakes");
+
+							if (s.at("s5.hatch") && Power.awake(s)) {
 								s.radio("nine", s.has(Power.LIGHT) ? "s5.wakes" : "s5.wakes.dark");
 								s.next();
 							}
@@ -84,21 +87,23 @@ public final class SideGauge {
 
 		Quest.Stage nine = quest.stage("nine")
 				.at("gauge.core")
-				.goal("gauge.core")
+				.goal(s -> goal(s, false, Where.of("gauge.core").at().add(0.0, 1.0, 0.0)))
+				.words(s -> Power.missing(s, false))
 				.music("none")
 				.enter(SideGauge::station)
 				.tick(s -> {
 					Power.tick(s);
 
-					if (awake(s) && s.near("gauge.core", 3.4) && !s.talking() && s.every("s5.core", 120)) {
-						s.talk("s5.core");
+					if (Power.awake(s) && s.near("gauge.core", 3.4) && !s.talking() && s.every("s5.core", 120)) {
+						s.talk("s5.core", "nine");
 					}
 				});
 		power(nine);
 
 		Quest.Stage tape = quest.stage("tape")
 				.at("gauge.core")
-				.goal(s -> TAPE)
+				.goal(s -> goal(s, false, TAPE))
+				.words(s -> Power.missing(s, false))
 				.music("none")
 				.enter(s -> {
 					station(s);
@@ -112,10 +117,16 @@ public final class SideGauge {
 						s.sound("voyage.musicbox_stuck", TAPE, 0.25F, 0.5F);
 					}
 				})
-				.use("s5.core", s -> s.talk("s5.core.again"))
+				.use("s5.core", s -> {
+					if (Power.awake(s)) {
+						s.talk("s5.core.again", "nine");
+					} else {
+						Finds.say(s, "s5.core.dark");
+					}
+				})
 				.use("s5.tape", s -> {
-					if (!awake(s)) {
-						Finds.say(s, "s5.engine.nine");
+					if (!Power.awake(s)) {
+						Finds.say(s, "s5.core.dark");
 						return;
 					}
 
@@ -123,14 +134,18 @@ public final class SideGauge {
 					s.sound("voyage.grate", TAPE, 0.4F, 1.6F);
 					s.after(18, () -> {
 						s.sound("voyage.comm_in", TAPE, 0.6F, 0.6F);
-						s.talk("s5.tape");
+						s.talk("s5.tape", "nine");
 					});
 				});
 		power(tape);
 
 		Quest.Stage horns = quest.stage("horns")
 				.at("gauge.core")
-				.goal("gauge.board")
+				.goal(s -> goal(s, true, Where.of("gauge.board").at().add(0.0, 1.0, 0.0)))
+				.words(s -> {
+					String missing = Power.missing(s, true);
+					return "board".equals(missing) && s.has(Power.NINE) ? null : missing;
+				})
 				.music("none")
 				.enter(SideGauge::station)
 				.tick(s -> {
@@ -157,6 +172,7 @@ public final class SideGauge {
 				.weather(0.0F)
 				.music("none")
 				.enter(s -> {
+					Power.voice(s, false);
 					Wildlife.quiet(s, true);
 					Count.again(s);
 					s.after(24, () -> s.radio("nine", s.restored() ? "s5.out" : "s5.horns.on"));
@@ -296,14 +312,17 @@ public final class SideGauge {
 		return quest;
 	}
 
-	private static boolean awake(VoyageSession s) {
-		return s.has(Power.RUNS) && s.has(Power.NINE);
+	/** Where to go next down there: to her, or first to whatever keeps her silent. */
+	private static Vec3 goal(VoyageSession s, boolean horns, Vec3 to) {
+		String missing = Power.missing(s, horns);
+		return missing == null ? to : Power.place(s, missing);
 	}
 
 	/** The station as it is by now, for every stage in it. */
 	private static void station(VoyageSession s) {
 		Power.shows(s);
 		Power.things(s);
+		Power.voice(s, Power.awake(s));
 	}
 
 	private static void looks(VoyageSession s) {

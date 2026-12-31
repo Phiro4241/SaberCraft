@@ -45,6 +45,10 @@ public final class ChaptersSheet extends Glass {
 		default boolean known() {
 			return true;
 		}
+
+		/** Asks once more how far one is (nothing has come yet). */
+		default void ask() {
+		}
 	}
 
 	private record Mission(String id, int number, String name, String about, boolean open, boolean done, boolean now) {
@@ -149,6 +153,18 @@ public final class ChaptersSheet extends Glass {
 		}
 
 		return false;
+	}
+
+	/** How long nothing is known yet (ticks): it is asked for again now and then. */
+	private int unknown;
+
+	@Override
+	protected void tick() {
+		this.unknown = this.known(1) && this.known(2) ? 0 : this.unknown + 1;
+
+		if (this.unknown > 0 && this.unknown % 60 == 0) {
+			this.link.ask();
+		}
 	}
 
 	// --- What is done ---------------------------------------------------------------------------------------------------
@@ -418,9 +434,19 @@ public final class ChaptersSheet extends Glass {
 		}
 
 		ink.text(ink.fit(this.status(chapter), x1 - x0, tight ? SMALL : BODY), x0, y, Ink.tone(started ? 0xFFE7BF : DIM, 1.0F), tight ? SMALL : BODY);
+
+		if (!known) {
+			// (It is being looked up: a light runs along behind the words.)
+			float from = x0 + ink.width(this.status(chapter), tight ? SMALL : BODY) + 9.0F;
+
+			for (int i = 0; i < 3; i++) {
+				this.lamp(from + i * 8.0F, y + 3.5F, 2.0F, Math.max(0.0F, (float) Math.sin(this.time * 6.0F - i * 1.1F)));
+			}
+		}
+
 		y = y1 - lower;
 		boolean in = this.active(chapter);
-		String main = in ? Words.of("chap.on") : started ? Words.of(this.finished(chapter) && chapter == 2 ? "chap.walk" : "chap.go") : Words.of("chap.begin");
+		String main = !known ? Words.of("chap.wait") : in ? Words.of("chap.on") : started ? Words.of(this.finished(chapter) && chapter == 2 ? "chap.walk" : "chap.go") : Words.of("chap.begin");
 		this.button("go." + chapter, main, x0, y, x1, y + button, true, !known ? null : in ? this::close : () -> this.go(chapter, "go"));
 		y = y1 - row;
 		float third = (x1 - x0 - 8.0F) / 3.0F;

@@ -135,6 +135,18 @@ abstract class PilotBattle extends Battle {
 		this.speed = this.me.ahead().scale(CRUISE);
 	}
 
+	/** Turned there at once, with nothing left of where she came from. */
+	void head(float yaw, float pitch) {
+		this.me.yaw = this.me.yaw0 = this.aimYaw = this.aimYaw0 = yaw;
+		this.me.pitch = this.me.pitch0 = this.aimPitch = this.aimPitch0 = pitch;
+		this.me.roll = this.me.roll0 = 0.0F;
+		this.turnYaw = this.turnPitch = 0.0F;
+		this.sway = this.sway0 = this.lift = this.lift0 = 0.0F;
+		this.rolling = 0;
+		this.speed = this.me.ahead().scale(CRUISE);
+		this.threads.clear();
+	}
+
 	@Override
 	void step(Input in) {
 		this.inside = in.inside();

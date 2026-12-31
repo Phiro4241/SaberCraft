@@ -154,15 +154,12 @@ final class DuskChange {
 		}
 
 		c.overlay("dusk.warden.cage", () -> {
-			for (int i = 0; i < 8; i++) {
-				double angle = i * 45.0;
-				c.prop("dusk_cage", Plans.x(angle, 5.0), GROUND, Plans.z(angle, 5.0), Soft.yaw(angle));
-			}
-
-			Lamps.remove(c, X, 151.0, Z, 0);
-			c.prop("dusk_cage_lid", X, GROUND + 6.0, Z, 0.0F);
+			DuskHeart.cageGone(c);
+			DuskHeart.cage(c, GROUND, 0);
 			Building.light(c, X, GROUND + 5, Z, 13);
 		});
+		// It is on its way, up or down.
+		c.overlay("dusk.warden.lift", () -> DuskHeart.cageGone(c));
 	}
 
 	private static void reactor(Canvas c) {

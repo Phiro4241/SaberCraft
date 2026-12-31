@@ -29,6 +29,9 @@ public final class Strikes {
 	private static final int GAP = 5;
 	private static final int RESTED = 16;
 	private static final double REACH = 3.1;
+	/** What a stroke does that comes as soon as it may, and from when on one from above counts as a full one. */
+	private static final float HASTE = 0.12F;
+	private static final int SWUNG = 10;
 
 	private Strikes() {
 	}
@@ -51,7 +54,9 @@ public final class Strikes {
 		}
 
 		boolean falls = !player.onGround() && player.getDeltaMovement().y < -0.08 && player.getVehicle() == null;
-		boolean heavy = gap >= RESTED || falls || player.isSprinting();
+		// (As with every weapon of this game: what counts is the time since the last stroke. Clicking away is worth little.)
+		boolean heavy = gap >= RESTED || falls && gap >= SWUNG;
+		boolean great = gap >= RESTED || falls || player.isSprinting();
 		d.lastStroke = s.time();
 		d.count(heavy ? "stroke.heavy" : "stroke.light");
 		boolean riposte = s.time() <= d.riposteUntil;
@@ -60,20 +65,31 @@ public final class Strikes {
 		double cone = fists ? 0.55 : wide ? 0.1 : 0.5;
 		List<Actor> near = targets(s, reach, cone);
 		int most = fists ? 1 : heavy ? wide ? 4 : 3 : wide ? 2 : 1;
-		float damage = fists ? heavy ? FIST * 1.7F : FIST : heavy ? HEAVY : LIGHT;
+		float damage = fists ? heavy ? FIST * 1.7F : FIST : heavy ? HEAVY : HEAVY * strength(gap);
+		// (Great opponents have a measure of their own: a light stroke and a full one.)
+		float measured = fists ? great ? FIST * 1.7F : FIST : great ? HEAVY : LIGHT;
 
 		if (riposte) {
 			d.riposteUntil = -100;
 			damage *= s.has("up.riposte") ? 1.7F : 1.2F;
+			measured *= s.has("up.riposte") ? 1.7F : 1.2F;
 		}
 
 		for (int i = 0; i < Math.min(most, near.size()); i++) {
-			one(s, near.get(i), i == 0 ? damage : damage * 0.7F, heavy, riposte);
+			boolean boss = near.get(i).brain instanceof Boss;
+			float own = boss ? measured : damage;
+			one(s, near.get(i), i == 0 ? own : own * 0.7F, boss ? great : heavy, riposte);
 		}
 
 		if (blade && falls && s.has("up.air") && player.fallDistance > 0.3) {
 			air(s, near);
 		}
+	}
+
+	/** How much of a full stroke one is that comes so many ticks after the last. */
+	static float strength(int gap) {
+		float t = Mth.clamp((float) gap / RESTED, 0.0F, 1.0F);
+		return HASTE + (1.0F - HASTE) * t * t;
 	}
 
 	/** Everyone a stroke reaches, the one looked at first. */

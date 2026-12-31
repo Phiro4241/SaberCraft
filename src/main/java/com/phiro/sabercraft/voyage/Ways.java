@@ -604,7 +604,7 @@ public final class Ways {
 			double z = from.z + (to.z - from.z) * i / steps;
 			double next = this.ground(x, y, z, STEP);
 
-			if (Double.isNaN(next) || this.thing(x, next, z) || this.barred(x, next, z) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
+			if (Double.isNaN(next) || this.shut != null && this.shut.at(x, next, z) || this.thing(x, next, z) || this.barred(x, next, z) || Double.isNaN(this.ground(x + sx, next, z + sz, STEP)) || Double.isNaN(this.ground(x - sx, next, z - sz, STEP))) {
 				return false;
 			}
 
@@ -672,6 +672,50 @@ public final class Ways {
 
 		return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, goalY, to.z), Map.of(), limit, climbs);
 	}
+
+	/**
+	 * The way there, or if there is none (a wall between, somebody up on a roof) the way as near to it as one gets: so nobody has to run against the wall
+	 * that is between. Null: not a step nearer than where one stands.
+	 */
+	public @org.jspecify.annotations.Nullable List<Vec3> approach(Vec3 from, Vec3 to, int limit, boolean climbs, @org.jspecify.annotations.Nullable Shut shut) {
+		double startY = this.floor(from.x, from.y, from.z, 1.6);
+		this.shut = shut;
+
+		try {
+			if (Double.isNaN(startY)) {
+				return this.find(from, to, limit, climbs);
+			}
+
+			double goalY = this.floor(to.x, to.y, to.z, 2.5);
+			this.nearest = true;
+			return this.find(new Vec3(from.x, startY, from.z), new Vec3(to.x, Double.isNaN(goalY) ? to.y : goalY, to.z), Map.of(), limit, climbs);
+		} finally {
+			this.nearest = false;
+			this.shut = null;
+		}
+	}
+
+	/** Places somebody does not go to though there is a floor. */
+	public interface Shut {
+		boolean at(double x, double floor, double z);
+	}
+
+	/** Whose way is looked for just now: where they do not go. */
+	private @org.jspecify.annotations.Nullable Shut shut;
+
+	/** Whether one can go straight from one point to another without coming to where one does not go. */
+	public boolean straight(Vec3 from, Vec3 to, @org.jspecify.annotations.Nullable Shut shut) {
+		this.shut = shut;
+
+		try {
+			return this.straight(from, to);
+		} finally {
+			this.shut = null;
+		}
+	}
+
+	/** Set while {@link #approach} searches: a way that ends short of the goal is one too. */
+	private boolean nearest;
 
 	/** The nearest place beside one where there is a floor to stand on, a step away at most; null: none. */
 	private @org.jspecify.annotations.Nullable Vec3 aside(Vec3 from) {
@@ -809,6 +853,8 @@ public final class Ways {
 		costs.defaultReturnValue(Double.MAX_VALUE);
 		costs.put(start, 0.0);
 		open.add(new Open(start, 0.0, false));
+		long closest = start;
+		double least = off(start, end);
 
 		while (!open.isEmpty() && done.size() < limit) {
 			Open next0 = open.poll();
@@ -824,6 +870,11 @@ public final class Ways {
 
 			if (one && node == goal) {
 				return this.trace(came, start, goal, from, end);
+			}
+
+			if (this.nearest && off(node, end) < least) {
+				least = off(node, end);
+				closest = node;
 			}
 
 			if (!one && ends.containsKey(node)) {
@@ -869,7 +920,7 @@ public final class Ways {
 				for (double floor : this.floors(nx, nz)) {
 					double rise = floor - y;
 
-					if (rise > JUMP || rise < -DROP || side >= 4 && Math.abs(rise) > STEP) {
+					if (rise > JUMP || rise < -DROP || side >= 4 && Math.abs(rise) > STEP || this.shut != null && this.shut.at(nx + 0.5, floor, nz + 0.5)) {
 						continue;
 					}
 
@@ -921,7 +972,12 @@ public final class Ways {
 			}
 		}
 
-		return null;
+		return this.nearest && closest != start && least < off(start, end) - 0.7 ? this.trace(came, start, closest, from, new Vec3(nodeX(closest) + 0.5, nodeY(closest), nodeZ(closest) + 0.5)) : null;
+	}
+
+	/** How far a place looked at is from a point (up and down counts more: the floor below is not near). */
+	private static double off(long node, Vec3 at) {
+		return Math.hypot(nodeX(node) + 0.5 - at.x, nodeZ(node) + 0.5 - at.z) + Math.abs(nodeY(node) - at.y) * 1.5;
 	}
 
 	private int narrow(int x, double y, int z) {

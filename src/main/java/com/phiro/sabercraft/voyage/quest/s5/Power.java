@@ -2,6 +2,8 @@ package com.phiro.sabercraft.voyage.quest.s5;
 
 import net.minecraft.world.phys.Vec3;
 
+import org.jspecify.annotations.Nullable;
+
 import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Finds;
 import com.phiro.sabercraft.voyage.VoyageSession;
@@ -22,6 +24,9 @@ public final class Power {
 	private static final Vec3 TANK = new Vec3(161.95, 39.35, 632.3);
 	private static final Vec3 CANS = new Vec3(165.7, 38.3, 631.8);
 	private static final Vec3 FLAP = new Vec3(158.85, 41.45, 634.5);
+	private static final Vec3 BOARD = new Vec3(164.24, 39.05, 638.6);
+	/** The stages in which one has met her already and needs her awake. */
+	private static final String[] MET = {"s5.nine", "s5.tape", "s5.horns"};
 
 	private Power() {
 	}
@@ -136,8 +141,62 @@ public final class Power {
 		return closed(s) == 2 && s.has(NINE);
 	}
 
+	/** Whether she can be heard down there. */
+	public static boolean awake(VoyageSession s) {
+		return s.has(RUNS) && s.has(NINE);
+	}
+
+	/**
+	 * What is still to be done before she can be heard ({@code horns}: outside as well): {@code oil}, {@code air}, {@code board} or {@code wheel}; null if nothing is.
+	 * The marker, the words of the goal and what happens all ask this one, so they cannot say different things.
+	 */
+	public static @Nullable String missing(VoyageSession s, boolean horns) {
+		if (awake(s) && (!horns || s.has(HORNS))) {
+			return null;
+		} else if (!s.has("s5.oil")) {
+			return "oil";
+		} else if (!s.has("s5.air")) {
+			return "air";
+		}
+
+		return !s.has(RUNS) && set(s) && (!horns || s.has(HORNS)) ? "wheel" : "board";
+	}
+
+	/** Where that is done. */
+	public static Vec3 place(VoyageSession s, String missing) {
+		return switch (missing) {
+			case "oil" -> s.has("s5.can") ? TANK : CANS;
+			case "air" -> FLAP;
+			case "wheel" -> WHEEL;
+			default -> BOARD;
+		};
+	}
+
+	private static boolean met(VoyageSession s) {
+		for (String stage : MET) {
+			if (s.at(stage)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/** She speaks out of the horn on the machine: it shows there, and one is turned to it. */
+	public static void voice(VoyageSession s, boolean there) {
+		if (!there) {
+			s.dismiss("nine");
+		} else if (s.actor("nine") == null) {
+			Actor nine = s.cast("nine", "nine", Where.map(172.5, 38.0, 624.1, 0.0F));
+			nine.name = "who.nine.machine";
+			nine.attentive = false;
+			nine.radius = 0.0F;
+		}
+	}
+
 	/** One of the three knives. With the third the fuse goes; with one alone the engine has nothing to do and stops. */
 	public static void flip(VoyageSession s, String which) {
+		boolean before = awake(s);
 		s.set(which, !s.has(which));
 		s.sound("voyage.ui_tick", at(0), 0.9F, s.has(which) ? 0.7F : 0.55F);
 		s.sound("voyage.grate", at(0), 0.25F, 1.9F);
@@ -155,6 +214,26 @@ public final class Power {
 
 		things(s);
 		shows(s);
+		changed(s, before, !s.has(RUNS));
+	}
+
+	/** Her power has gone or come back while one was busy with her: that is said ({@code told}: why has been said already). */
+	private static void changed(VoyageSession s, boolean before, boolean told) {
+		if (!met(s) || awake(s) == before) {
+			return;
+		}
+
+		voice(s, !before);
+
+		if (before && !told) {
+			Finds.say(s, "s5.core.silent");
+		} else if (!before && !s.has(HORNS)) {
+			s.after(24, () -> {
+				if (met(s) && awake(s) && !s.talking()) {
+					s.radio("nine", "s5.wakes.again");
+				}
+			});
+		}
 	}
 
 	private static void bang(VoyageSession s) {
@@ -201,6 +280,7 @@ public final class Power {
 	}
 
 	private static void runs(VoyageSession s) {
+		boolean before = awake(s);
 		s.set(RUNS);
 		s.sound("voyage.ship_start", ENGINE, 0.35F, 0.6F);
 		s.sound("voyage.lamp_on", ENGINE, 1.0F, 0.7F);
@@ -208,6 +288,7 @@ public final class Power {
 		s.shake(0.12, 16);
 		things(s);
 		shows(s);
+		changed(s, before, false);
 
 		if (!s.has(NINE)) {
 			s.after(40, () -> Finds.say(s, "s5.engine.nine"));

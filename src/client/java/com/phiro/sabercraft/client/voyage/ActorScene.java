@@ -44,6 +44,8 @@ public final class ActorScene {
 	private static final List<Layer> LAYERS = new ArrayList<>();
 	private static final Set<String> MISSING = new HashSet<>();
 	private static BlockPos origin = BlockPos.ZERO;
+	/** Whether what is drawn now stands in the world (and not on a sheet). */
+	private static boolean shines;
 	private static long serverTime;
 	private static int clientTime;
 	private static float gap = 2.0F;
@@ -211,6 +213,7 @@ public final class ActorScene {
 		MeshBuilder b = painter.pen();
 		Still.begin();
 		drawn = 0;
+		shines = !shadow;
 
 		for (ActorView actor : ACTORS.values()) {
 			double dx = actor.x - eye.x;
@@ -236,6 +239,8 @@ public final class ActorScene {
 			draw(b, actor, actor.distance < 22.0 * near ? 2 : actor.distance < 52.0 * near ? 1 : 0);
 		}
 
+		shines = false;
+
 		if (!shadow) {
 			for (Layer layer : LAYERS) {
 				b.layer(MeshBuilder.Layer.SOLID).worldLight().white().anim(0).twoSided(false).noLight();
@@ -255,6 +260,14 @@ public final class ActorScene {
 		}
 
 		pose.popPose();
+	}
+
+	/** Something an actor holds shines at that point (of the present space of the builder): it lights what is round it ({@link com.phiro.sabercraft.client.planet.Shine}). */
+	public static void shine(MeshBuilder b, float x, float y, float z, int colour, double reach, double strength) {
+		if (shines) {
+			org.joml.Vector3f at = b.point(x, y, z);
+			com.phiro.sabercraft.client.planet.Shine.here(new Vec3(origin.getX() + at.x, origin.getY() + at.y, origin.getZ() + at.z), colour, reach, strength);
+		}
 	}
 
 	/** Draws one actor where it is. */
@@ -277,6 +290,8 @@ public final class ActorScene {
 			b.scale(scale, scale, scale);
 		}
 
+		b.hurt(actor.hurt());
+
 		if (model == null) {
 			if (MISSING.add(actor.model)) {
 				SaberCraft.LOGGER.warn("Voyage: no model {}", actor.model);
@@ -287,6 +302,7 @@ public final class ActorScene {
 			model.draw(b, actor, detail);
 		}
 
+		b.hurt(false);
 		b.pop();
 	}
 

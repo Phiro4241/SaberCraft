@@ -183,4 +183,9 @@ abstract class GameSheet extends Glass {
 		float d = (to - from) % 360.0F;
 		return d > 180.0F ? d - 360.0F : d < -180.0F ? d + 360.0F : d;
 	}
+
+	@Override
+	protected boolean quick() {
+		return true;
+	}
 }

@@ -28,6 +28,9 @@ public record Blow(String name, int windup, double reach, double arc, float dama
 	/** Below this share of the stamina the guard shakes. */
 	public static final float UNSTABLE = 0.35F;
 
+	/** For so long after a blow has hurt the player nobody else's does (ticks, by the difficulty): a moment to get out of it, as with any creature of this game. */
+	private static final int[] MERCY = {16, 12, 8};
+
 	public enum Outcome {
 		MISSED, BESIDE, DODGED, BLOCKED, STRAINED, PERFECT, BROKEN, HURT;
 
@@ -75,7 +78,17 @@ public record Blow(String name, int windup, double reach, double arc, float dama
 			return Outcome.MISSED;
 		}
 
+		if (!(by.brain instanceof Boss) && mercy(s)) {
+			d.count("mercy");
+			return Outcome.MISSED;
+		}
+
 		return this.fall(s, by.pos(), at, power, weight);
+	}
+
+	/** Whether the player has only just been hurt. */
+	static boolean mercy(VoyageSession s) {
+		return s.time() - FightData.of(s).hurtAt < MERCY[s.difficulty().ordinal()];
 	}
 
 	/** It has reached the player, from that side ({@code at}: where one sees it): dodged, on the guard, or it hurts. */

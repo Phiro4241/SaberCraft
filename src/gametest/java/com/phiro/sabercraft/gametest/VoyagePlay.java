@@ -73,15 +73,16 @@ import com.phiro.sabercraft.voyage.Where;
  * talk sefa / use spot / answer 2 / next / through [n n n]   speaks, uses, answers; through: to the end, with these answers in turn
  * speaks [seconds]                     waits until somebody begins to speak by themselves
  * shots name [2]                       watches the film that runs (or begins) and takes so many pictures of every shot
- * talking [seconds]                    waits until a conversation begins
+ * talking [seconds]                    waits until a conversation begins;  line m2.sefa.1: that line stands there now (its end; -: none)
  * film id / watch / skip               a film from the beginning; waits for its end; the skip key
  * reel name [40]                       a picture of the running film every so many ticks, until it ends;  lang de|en
  * aims look.town.well                  fails unless the player points at that thing now (or the end of its name: aims .well)
+ * goal nine.board 164 39 638.6        fails unless the goal shown has these words (the end of its key) and its marker is there (point of the map)
  * sees fort.gate fort.crane/0/12/0      whether they can be seen from here (dx dy dz)
  * run set x; give 20                   commands of the script
  * hour 19.5 / tide 0.8 / weather 1     the hour, the fog, the weather at once
  * monkey 8 [seed]                      somebody plays who listens to nobody: walks, jumps, strikes, answers anything, skips, for so many seconds
- * key space 5 / attack / click         a key held for some ticks; the attack key; the use key
+ * key space 5 / attack / click         a key held for some ticks; the attack key; the use key;  twice right|left [2]: a double click, with so many ticks between
  * smash s6.probe 12 cond               strikes at that thing, wherever it goes, at most so often, until the condition holds
  * cast key look x y z [yaw act held pose]     somebody at a point of the map (- for nothing);  walkto key x y z [blocks a second]
  * sound / threat 100                   what music and ambience play now (into the log); somebody is after the player
@@ -96,8 +97,10 @@ import com.phiro.sabercraft.voyage.Where;
  * times 10 | a ; b                     those commands, so many times;  until spot:<id>  waits for something to use
  * loose on|off                         what fails is only noted from here on (a picture, a line in the log)
  * lang de|en / again                   the language of the words; back into the chapter after quit, as saved (or straight away: as after a login)
+ * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
+ * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
  * hud on|off / stage quest.stage / die / quit (the chapter) / reload (the whole world: saved, closed, read from the disk again) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
@@ -627,6 +630,22 @@ public final class VoyagePlay {
 					throw new AssertionError("points at " + at);
 				}
 			}
+			case "goal" -> {
+				String told = this.context.computeOnClient(client -> {
+					CompoundTag state = VoyageClient.state();
+					CompoundTag quest = com.phiro.sabercraft.client.voyage.VoyageHud.tracked();
+					String key = quest == null ? "" : quest.getStringOr("goal", "");
+					Vec3 at = VoyageClient.at(state.getCompoundOrEmpty("marker"));
+					return key + (at == null ? " nowhere" : String.format(Locale.ROOT, " %.1f %.1f %.1f", at.x, at.y, at.z));
+				});
+				SaberCraft.LOGGER.info("PLAY goal is {}", told);
+				String[] is = told.split(" ");
+
+				if (!is[0].endsWith(first) || words.length > 4 && (is.length < 4
+						|| new Vec3(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0)).distanceTo(new Vec3(number(is, 1, 0), number(is, 2, 0), number(is, 3, 0))) > 1.5)) {
+					throw new AssertionError("the goal is " + told);
+				}
+			}
 			case "reel" -> this.reel(first, (int) number(words, 2, 40));
 			// dark m8.fell 10 20 12: into black with these words, there, and out (ticks).
 			case "dark" -> this.server(s -> s.fade((int) number(words, 2, 10), (int) number(words, 3, 20), (int) number(words, 4, 12), first));
@@ -634,6 +653,7 @@ public final class VoyagePlay {
 			case "cards" -> com.phiro.sabercraft.client.voyage.ui.StoryCard.hastyForTest = first.equals("hasty");
 			case "lang" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.lang.SaberLanguage.set(first.equals("de") ? com.phiro.sabercraft.client.lang.SaberLanguage.GERMAN
 					: com.phiro.sabercraft.client.lang.SaberLanguage.ENGLISH));
+			case "skin" -> SkinLayerGameTest.loud(this.context, first.equals("slim"));
 			case "run" -> this.server(s -> s.run(Script.parse(command.substring(4))));
 			case "hour" -> this.server(s -> s.hour(Double.parseDouble(first)));
 			case "tide" -> this.server(s -> {
@@ -704,6 +724,24 @@ public final class VoyagePlay {
 				}
 			}
 			case "click" -> this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+			// line sefa.1: this line of a conversation stands there now; line -: none does.
+			case "line" -> {
+				String stands = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.keyForTest() : "-");
+				SaberCraft.LOGGER.info("PLAY line {}", stands);
+
+				if (!stands.endsWith(first)) {
+					throw new AssertionError("the line is " + stands);
+				}
+			}
+			// twice right 2: a double click, so many ticks from the first press to the second.
+			case "twice" -> {
+				int button = first.equals("left") ? GLFW.GLFW_MOUSE_BUTTON_LEFT : GLFW.GLFW_MOUSE_BUTTON_RIGHT;
+				int before = com.phiro.sabercraft.client.story.StoryClicks.keptForTest();
+				this.context.getInput().pressMouse(button);
+				this.context.waitTicks((int) number(words, 2, 2));
+				this.context.getInput().pressMouse(button);
+				SaberCraft.LOGGER.info("PLAY double click: {} kept", com.phiro.sabercraft.client.story.StoryClicks.keptForTest() - before);
+			}
 			case "hud" -> this.context.runOnClient(client -> {
 				if (client.gui.hud.isHidden() == first.equals("on")) {
 					client.gui.hud.toggle();
@@ -733,6 +771,14 @@ public final class VoyagePlay {
 				}
 			}
 			case "air" -> this.context.runOnClient(client -> com.phiro.sabercraft.client.planet.OsmaraAir.plain = first.equals("off"));
+			case "lamps" -> {
+				if (!first.isEmpty()) {
+					this.context.runOnClient(client -> com.phiro.sabercraft.client.ImmersionConfig.get().lampLight = first.equals("on"));
+					this.pause(25);
+				}
+
+				SaberCraft.LOGGER.info("PLAY lamps {}: {} painted", first, this.context.<Integer, RuntimeException>computeOnClient(client -> com.phiro.sabercraft.client.planet.Shine.drawnForTest()));
+			}
 			case "quit" -> this.server(s -> {
 				// (A script that only plays something on the side: no main mission is to begin when it comes back.)
 				this.aside = !s.progress().finished && s.progress().quests.entrySet().stream().allMatch(quest -> quest.getValue().equals("done") || !quest.getKey().startsWith("m"));
@@ -989,6 +1035,9 @@ public final class VoyagePlay {
 				VoyageBot.errs = number(words, 2, 0.2);
 			}
 			case "tally" -> SaberCraft.LOGGER.info("PLAY tally {}", this.<String>compute(VoyageBot::tally));
+			case "compare" -> this.compare(words);
+			case "kills" -> this.kills(words);
+			case "prowl" -> this.prowl((int) number(words, 1, 100), words.length > 2 ? words[2] : "foe", words.length > 3 && words[3].equals("out"));
 			case "tallied" -> {
 				int is = this.<Integer>compute(s -> com.phiro.sabercraft.voyage.fight.FightData.of(s).tally.getOrDefault(first, 0));
 
@@ -2923,6 +2972,164 @@ public final class VoyagePlay {
 	}
 
 	// --- Fights --------------------------------------------------------------------------------------------------
+
+	/** Phase 34: a full stroke at each of them, at a mob of the game as well: how far it is thrown back, tick by tick ({@code compare zombie storm fogjaw}). */
+	private void compare(String[] words) {
+		Vec3 home = this.compute(s -> s.player().position());
+
+		for (int k = 1; k < words.length; k++) {
+			String kind = words[k];
+			boolean own = !List.of("zombie", "wolf", "skeleton", "husk").contains(kind);
+			this.server(s -> {
+				ServerPlayer player = s.player();
+				player.teleportTo(home.x, home.y, home.z);
+				Vec3 at = s.pos().add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(2.2));
+
+				if (own) {
+					com.phiro.sabercraft.voyage.Kit.hands(s, true);
+					var actor = com.phiro.sabercraft.voyage.Fights.foe(s, "foe" + s.add("tmp.foes", 1), kind, new Where(s.place(), at, player.getYRot() + 180.0F));
+					com.phiro.sabercraft.voyage.Fights.group(actor, "test");
+				}
+			});
+
+			if (!own) {
+				Vec3 to = home.add(this.<Vec3>compute(s -> Vec3.directionFromRotation(0.0F, s.player().getYRot())).scale(2.2));
+				this.host.runCommand(String.format(java.util.Locale.ROOT, "execute in sabercraft:osmara run summon %s %.2f %.2f %.2f {PersistenceRequired:1b,Tags:[\"cmp\"]}", kind, to.x, to.y, to.z));
+			}
+
+			this.context.waitTicks(6);
+			StringBuilder line = new StringBuilder();
+			double[] from = this.spot(own);
+
+			for (int t = 0; t < 16; t++) {
+				if (t == 0) {
+					this.server(s -> {
+						if (own) {
+							com.phiro.sabercraft.voyage.fight.Strikes.strike(s);
+						} else {
+							mob(s).ifPresent(mob -> s.player().attack(mob));
+						}
+					});
+				} else {
+					this.context.waitTick();
+				}
+
+				double[] now = this.spot(own);
+
+				if (now == null || from == null) {
+					line.append(" gone");
+					break;
+				}
+
+				line.append(String.format(java.util.Locale.ROOT, " %.2f/%.2f", Math.hypot(now[0] - from[0], now[2] - from[2]), now[1] - from[1]));
+
+				if (t == 4) {
+					Sparse.full(true);
+					this.context.takeScreenshot("compare_" + kind);
+					Sparse.full(false);
+				}
+			}
+
+			SaberCraft.LOGGER.info("PLAY compare {}: back/up by tick{}", kind, line);
+			this.server(s -> {
+				mob(s).ifPresent(net.minecraft.world.entity.Entity::discard);
+				s.actors().stream().filter(a -> a.key.startsWith("foe")).toList().forEach(a -> s.remove(a));
+			});
+			this.context.waitTicks(10);
+		}
+	}
+
+	private static java.util.Optional<net.minecraft.world.entity.Mob> mob(VoyageSession s) {
+		return s.player().level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, s.player().getBoundingBox().inflate(16.0), mob -> mob.entityTags().contains("cmp")).stream().findFirst();
+	}
+
+	private double @Nullable [] spot(boolean own) {
+		return this.compute(s -> {
+			if (!own) {
+				return mob(s).map(mob -> new double[] {mob.getX(), mob.getY(), mob.getZ()}).orElse(null);
+			}
+
+			return s.actors().stream().filter(a -> a.key.startsWith("foe") && !a.down()).findFirst().map(a -> new double[] {a.x, a.y, a.z}).orElse(null);
+		});
+	}
+
+	/**
+	 * Phase 34: watches everybody whose key begins like that for so many ticks: whether one jumps from place to place, stands in a block,
+	 * runs on the spot; {@code out}: nobody may get into a room of people.
+	 */
+	private void prowl(int ticks, String keys, boolean out) {
+		Map<String, double[]> seen = new java.util.TreeMap<>();
+
+		for (int t = 0; t < ticks; t++) {
+			this.server(s -> {
+				for (Actor a : s.actors()) {
+					if (!a.key.startsWith(keys) || a.brain == null || a.down()) {
+						continue;
+					}
+
+					double[] w = seen.computeIfAbsent(a.key, k -> new double[] {a.x, a.y, a.z, 0, 0, 0, 0, 0, a.x, a.z, 99, 0});
+					double step = Math.hypot(a.x - w[0], a.z - w[2]);
+					w[3] = Math.max(w[3], step);
+					w[11] = Math.max(w[11], Math.abs(a.y - w[1]));
+					double r = Math.min(0.28, a.radius * 0.8);
+					var box = new net.minecraft.world.phys.AABB(a.x - r, a.y + 0.65, a.z - r, a.x + r, a.y + Math.max(0.8, a.height * a.scale * 0.8), a.z + r).move(Vec3.atLowerCornerOf(s.origin()));
+
+					if (!s.player().level().noCollision(box)) {
+						if (w[4]++ == 0) {
+							SaberCraft.LOGGER.info("PLAY {} sticks at {} in {}", a.key, a.pos(), net.minecraft.core.BlockPos.betweenClosedStream(box).map(at -> s.player().level().getBlockState(at)).filter(state -> !state.isAir()).distinct().toList());
+						}
+					}
+
+					if (com.phiro.sabercraft.voyage.fight.Rooms.at(a.x, a.y, a.z) != null) {
+						w[5]++;
+					}
+
+					if (a.moved > 0.05F && step < 0.012) {
+						w[6]++;
+					}
+
+					w[7] += step;
+					w[10] = Math.min(w[10], a.pos().distanceTo(s.pos()));
+					w[0] = a.x;
+					w[1] = a.y;
+					w[2] = a.z;
+				}
+			});
+		}
+
+		seen.forEach((key, w) -> SaberCraft.LOGGER.info("PLAY watch {}: {} ticks, went {}, longest step {} (up {}), in a block {}, in a room {}, on the spot {}, nearest {}", key, ticks, String.format(java.util.Locale.ROOT, "%.1f", w[7]),
+				String.format(java.util.Locale.ROOT, "%.2f", w[3]), String.format(java.util.Locale.ROOT, "%.2f", w[11]), (int) w[4], (int) w[5], (int) w[6], String.format(java.util.Locale.ROOT, "%.1f", w[10])));
+
+		if (out && seen.values().stream().anyMatch(w -> w[5] > 0)) {
+			throw new AssertionError("somebody got into a room of people");
+		}
+	}
+
+	/** Phase 34: what mere clicking is worth ({@code kills storm 6 [count]}: a click every six ticks, no guard): how long it takes and what it costs. */
+	private void kills(String[] words) {
+		int gap = (int) number(words, 2, 6);
+		this.foe(new String[] {"foe", words[1], words.length > 3 ? words[3] : "1"});
+		this.server(s -> {
+			s.player().setHealth(s.player().getMaxHealth());
+			VoyageBot.fresh(s);
+		});
+		this.context.waitTicks(3);
+		VoyageBot bot = new VoyageBot(this.context, this::state, () -> "");
+		int ticks = 0;
+		int strokes = 0;
+
+		// (Healed over and over, so that what it costs can be counted.)
+		while (ticks < 1200 && this.<Boolean>compute(s -> s.actors().stream().anyMatch(a -> a.key.startsWith("foe") && !a.down()))) {
+			ticks += Math.max(1, bot.clicks(gap, 10));
+			strokes += bot.strokes;
+			this.server(s -> s.player().setHealth(s.player().getMaxHealth()));
+			ticks++;
+		}
+
+		SaberCraft.LOGGER.info("PLAY kills {} x{} with a click every {}: {} ticks, {} strokes, {}", words[1], words.length > 3 ? words[3] : "1", gap, ticks, strokes, this.<String>compute(VoyageBot::tally).split(", cost")[0]);
+		this.server(s -> s.actors().stream().filter(a -> a.key.startsWith("foe")).toList().forEach(a -> s.remove(a)));
+		this.context.waitTicks(10);
+	}
 
 	private void foe(String[] words) {
 		this.server(s -> com.phiro.sabercraft.voyage.Kit.hands(s, true));

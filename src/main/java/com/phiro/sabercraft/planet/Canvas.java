@@ -380,6 +380,14 @@ public final class Canvas {
 			}
 		}
 
+		Vec3 out = Settle.out(type.id, x, y, z);
+
+		if (out != null) {
+			x += out.x;
+			y += out.y;
+			z += out.z;
+		}
+
 		int cx = (int) Math.floor(x);
 		int cy = (int) Math.floor(y + 0.001);
 		int cz = (int) Math.floor(z);
@@ -540,6 +548,19 @@ public final class Canvas {
 
 		loose.forEach(cell -> this.air(cell.getX(), cell.getY(), cell.getZ()));
 
+		// Under water there is water, down to the ground: no hole with air in it.
+		List<BlockPos> holes = new ArrayList<>();
+
+		for (long chunk : this.own.chunks()) {
+			this.own.cells((int) (chunk >> 32), (int) chunk, (x, y, z, state) -> {
+				if (state.is(Blocks.WATER) && y > 1 && this.isAir(x, y - 1, z) && !this.isAir(x, y - 2, z)) {
+					holes.add(new BlockPos(x, y - 1, z));
+				}
+			});
+		}
+
+		holes.forEach(cell -> this.set(cell.getX(), cell.getY(), cell.getZ(), Blocks.WATER));
+
 		// What stands on such a layer, or on a half step, stands over a gap: the ground comes up to it.
 		Map<BlockPos, BlockState> filled = new HashMap<>();
 
@@ -684,7 +705,10 @@ public final class Canvas {
 						continue;
 					}
 
-					if (state.isAir() || state.is(Blocks.LIGHT)) {
+					if (state.is(Blocks.LIGHT) && !state.getFluidState().isEmpty()) {
+						// (A light in the water: the water stays, or there would be a hole in it.)
+						this.set(x, y, z, OsmaraBlocks.ANCHOR_WET);
+					} else if (state.isAir() || state.is(Blocks.LIGHT)) {
 						this.set(x, y, z, Blocks.BARRIER);
 
 						// (A light that was there first shines from above it: a bench under a lamp is a bench.)

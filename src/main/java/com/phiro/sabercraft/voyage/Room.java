@@ -343,6 +343,10 @@ public final class Room {
 			return;
 		}
 
+		if (told != null) {
+			told.accept("BLACK FOR " + who(a));
+		}
+
 		this.blinked = s.time();
 		s.fade(0, 3, 12, "");
 	}

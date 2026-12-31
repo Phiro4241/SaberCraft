@@ -110,6 +110,11 @@ public final class DialogScreen extends Screen {
 		this.onClose();
 	}
 
+	/** Phase 34: which line stands there, and whether it stands there whole. */
+	int stands() {
+		return shownLines * 2 + (this.typing() ? 0 : 1);
+	}
+
 	private boolean typing() {
 		return this.shown < this.words.length();
 	}

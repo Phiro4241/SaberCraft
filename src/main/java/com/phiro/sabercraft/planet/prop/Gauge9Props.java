@@ -39,6 +39,7 @@ public final class Gauge9Props {
 		PropType.declare("gauge_lamp");
 		PropType.declare("gauge_lamp_off");
 		PropType.declare("gauge_spark");
+		PropType.declare("gauge_voice");
 		// The cellar.
 		PropType.declare("gauge_bulkhead");
 		PropType.declare("gauge_glass");

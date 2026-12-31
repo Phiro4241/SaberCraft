@@ -39,6 +39,7 @@ final class GaugeThings {
 		PropModels.add("gauge_paper", Kit.of(GaugeThings::paper));
 		PropModels.add("gauge_lamp", Kit.of(k -> lamp(k, true)));
 		PropModels.add("gauge_lamp_off", Kit.of(k -> lamp(k, false)));
+		PropModels.add("gauge_voice", Kit.of(GaugeThings::voice));
 		PropModels.add("gauge_spark", Kit.of(GaugeThings::spark));
 		PropModels.add("gauge_sign", Kit.of(GaugeThings::sign));
 		PropModels.add("gauge_hatch", Kit.of(GaugeThings::hatch));
@@ -536,6 +537,22 @@ final class GaugeThings {
 		if (on) {
 			k.holo(CommonTiles.GLOW_SPOT, 0x9AF4E0, 40).quad(Kit.p(-1.3, 3.0, 0.1), Kit.p(-1.3, 0.45, 0.1), Kit.p(1.3, 0.45, 0.1), Kit.p(1.3, 3.0, 0.1), 0, 0, 1, 1).lit();
 		}
+	}
+
+	/** What shows on the machine while it speaks, four moments of it: the light in its window beats, and rings come out of the horn. */
+	private static void voice(Kit k) {
+		int n = k.kind(4);
+		int[] glow = {120, 200, 150, 235};
+		k.holo(CommonTiles.GLOW_SPOT, 0x9AF4E0, glow[n]).quad(Kit.p(-1.0, 2.72, 0.12), Kit.p(-1.0, 0.72, 0.12), Kit.p(1.0, 0.72, 0.12), Kit.p(1.0, 2.72, 0.12), 0, 0, 1, 1).lit();
+		k.at(1.16, 2.5, -0.2, -14, -8, 0).b.rotateX(90.0F);
+		k.holo(CommonTiles.GLOW_SPOT, 0xFFE2A0, glow[(n + 1) % 4]).disc(0, 0.5, 0, 0.33, 14, true).lit();
+
+		for (int i = 0; i < 3; i++) {
+			double far = (i + n / 4.0) / 3.0;
+			k.holo(CommonTiles.PAINT, 0xFFE2A0, (int) (190 * (1.0 - far))).both(true).hoop(0, 0.6 + far * 0.62, 0, 0.3 + far * 0.3, 0.012, 20, 4, 1).both(false).lit();
+		}
+
+		k.end();
 	}
 
 	/** A cabinet with two reels of tape (1.1 wide, 2.4 high, back at z -0.5). */

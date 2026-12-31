@@ -3,6 +3,10 @@ package com.phiro.sabercraft.client.voyage.climb;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import net.minecraft.client.model.geom.ModelPart;
@@ -93,15 +97,35 @@ public final class Bent {
 			}
 		}
 
-		// (A box always has as many faces as it was asked for: two are enough for ten.)
-		for (int i = 0; i < faces.size(); i += 6) {
-			ModelPart.Cube box = new ModelPart.Cube(0, 0, cube.minX, cube.minY, cube.minZ, cube.maxX - cube.minX, cube.maxY - cube.minY, cube.maxZ - cube.minZ, 0.0F, 0.0F, 0.0F, false, 64.0F, 64.0F, java.util.EnumSet.allOf(Direction.class));
+		into.add(new Limb(cube, faces));
+	}
 
-			for (int k = 0; k < 6; k++) {
-				box.polygons[k] = faces.get(Math.min(i + k, faces.size() - 1));
+	/**
+	 * A limb that is bent: it draws its own faces. (Not left to the game's box: Sodium replaces how a box is drawn and goes by the corner of the skin the box was
+	 * made with, not by its faces. There every bent limb was a straight box with the head's picture on it.)
+	 */
+	private static final class Limb extends ModelPart.Cube {
+		private final ModelPart.Polygon[] faces;
+
+		private Limb(ModelPart.Cube from, List<ModelPart.Polygon> faces) {
+			super(0, 0, from.minX, from.minY, from.minZ, from.maxX - from.minX, from.maxY - from.minY, from.maxZ - from.minZ, 0.0F, 0.0F, 0.0F, false, 64.0F, 64.0F, java.util.EnumSet.noneOf(Direction.class));
+			this.faces = faces.toArray(ModelPart.Polygon[]::new);
+		}
+
+		@Override
+		public void compile(PoseStack.Pose pose, VertexConsumer builder, int light, int overlay, int colour) {
+			Matrix4f matrix = pose.pose();
+			Vector3f normal = new Vector3f();
+			Vector3f at = new Vector3f();
+
+			for (ModelPart.Polygon face : this.faces) {
+				pose.transformNormal(face.normal(), normal);
+
+				for (ModelPart.Vertex v : face.vertices()) {
+					matrix.transformPosition(v.x() / 16.0F, v.y() / 16.0F, v.z() / 16.0F, at);
+					builder.addVertex(at.x(), at.y(), at.z(), colour, v.u(), v.v(), overlay, light, normal.x(), normal.y(), normal.z());
+				}
 			}
-
-			into.add(box);
 		}
 	}
 

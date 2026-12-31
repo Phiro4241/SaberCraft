@@ -1,0 +1,35 @@
+# Whoever turns round in the middle of the sortie and flies off is told where the others are, finds back alone, and is
+# taken back by the autopilot if not; then it goes on to its end without a new try. With mouse and keys.
+enter m7.sortie m7.tilde.aboard
+lang de
+wait 90
+mouse 700 0 20
+hold w
+wait 260; shot stray_1; fly where
+# Back by hand: turned round again, towards the arrow.
+mouse 1100 60 24
+wait 200; shot stray_2; fly where
+release w
+# And now away for good.
+mouse -900 -160 20
+hold w ctrl
+wait 260; shot stray_3; fly where
+wait 200; shot stray_4; fly where
+wait 60; shot stray_5; fly where
+wait 60; shot stray_6; fly where
+release
+fly auto on
+until flight.m7.sky>=1 260
+shot stray_7; fly where
+fly auto off
+# Off again while the gate is still shut.
+mouse 800 0 20
+hold w ctrl
+wait 300; shot stray_8; fly where
+wait 160; shot stray_9; fly where
+release
+fly auto on
+until flight.m7.sky>=2 200
+fly where
+fly auto off
+expect tmp.never=0

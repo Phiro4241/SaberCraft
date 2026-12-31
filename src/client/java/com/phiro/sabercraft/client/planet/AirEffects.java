@@ -34,7 +34,10 @@ public final class AirEffects {
 		VoyageEffects.add("steam", AirEffects::steam);
 		VoyageEffects.add("spray", AirEffects::spray);
 		VoyageEffects.add("saltburst", AirEffects::saltburst);
-		VoyageEffects.add("glow", (level, at, size) -> Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.7, size * 1.1).life(34).in(9).colour(0xFFD9A0).alpha(0.9));
+		VoyageEffects.add("glow", (level, at, size) -> {
+			Puffs.add(at, EffectsTiles.DOT).light().size(size * 0.7, size * 1.1).life(34).in(9).colour(0xFFD9A0).alpha(0.9);
+			Shine.flash(at, 0xFFD9A0, 3.0 + size * 2.0, 0.7, 34);
+		});
 		// (Light from far below that shines through the top of the fog.)
 		VoyageEffects.add("deeplight", AirEffects::deeplight);
 		VoyageEffects.add("ring", (level, at, size) -> Puffs.add(at, EffectsTiles.RING).light().size(size * 0.2, size * 1.8).life(24).in(2).colour(0xBFEFE6).alpha(0.8));
@@ -96,6 +99,7 @@ public final class AirEffects {
 	/** A tongue of fire out of a torn place, for a moment: many of them, one after the other, are a fire. */
 	private static void flame(ClientLevel level, Vec3 at, double size) {
 		RandomSource random = level.getRandom();
+		Shine.flash(at, 0xFF8A40, 3.5 + 2.5 * Math.sqrt(size), 0.9, 9);
 		Puffs.add(at, EffectsTiles.DOT).light().size(size * 1.1, size * 0.7).life(6).colour(0xE0702A).alpha(0.55);
 
 		for (int i = 0; i < 2; i++) {
@@ -106,6 +110,7 @@ public final class AirEffects {
 
 	private static void sparks(ClientLevel level, Vec3 at, double size) {
 		RandomSource random = level.getRandom();
+		Shine.flash(at, 0xFFC070, 3.0 + 1.5 * Math.sqrt(size), 0.8, 8);
 		int n = Puffs.count(16 * Math.sqrt(size) + 4);
 		Puffs.add(at, EffectsTiles.STAR).light().size(0.5 * size, 0.1).life(5).colour(0xFFE2B0).turn(random.nextInt(90), 0.0);
 
@@ -136,6 +141,7 @@ public final class AirEffects {
 	/** A short circuit: a cold flash and thin blue sparks that fly out straight and are gone at once. */
 	private static void electric(ClientLevel level, Vec3 at, double size) {
 		RandomSource random = level.getRandom();
+		Shine.flash(at, 0x9CD4FF, 4.0 + 2.5 * Math.sqrt(size), 1.4, 5);
 		int n = Puffs.count(14 * Math.sqrt(size) + 3);
 		Puffs.add(at, EffectsTiles.STAR).light().size(0.55 * size, 0.15).life(4).colour(0xBFE6FF).turn(random.nextInt(90), 0.0);
 
@@ -149,6 +155,7 @@ public final class AirEffects {
 
 	private static void blast(ClientLevel level, Vec3 at, double size) {
 		RandomSource random = level.getRandom();
+		Shine.flash(at, 0xFFAA58, 6.0 + 6.0 * Math.sqrt(size), 2.4, 16);
 		Puffs.add(at, EffectsTiles.DOT).light().size(size * 2.6, size * 1.2).life(9).colour(0xFFC078);
 		Puffs.add(at, EffectsTiles.FLARE).light().size(size * 0.7, size * 1.9).life(7).colour(0xFFE6B8).turn(random.nextInt(360), 3.0);
 		Puffs.add(at, EffectsTiles.FLARE).light().size(size * 0.5, size * 1.4).life(10).colour(0xFF8A3C).turn(random.nextInt(360), -4.0);
@@ -224,6 +231,7 @@ public final class AirEffects {
 	}
 
 	private static void lampflare(ClientLevel level, Vec3 at, double size) {
+		Shine.flash(at, 0xFFD9A0, 5.0 + 4.0 * size, 1.5, 18);
 		Puffs.add(at, EffectsTiles.DOT).light().size(size * 3.0, size * 3.6).life(16).in(2).colour(0xFFCE8A).alpha(0.8);
 		Puffs.add(at, EffectsTiles.STAR).light().size(size * 1.2, size * 1.9).life(13).in(2).colour(0xFFF2D8);
 		Puffs.add(at, EffectsTiles.RING).light().size(size * 0.4, size * 4.0).life(18).colour(0xFFD9A0).alpha(0.35);

@@ -72,6 +72,7 @@ public final class MeshBuilder {
 	private int fixedLight;
 	private int anim;
 	private boolean twoSided;
+	private int hurt;
 	private boolean fit;
 	private float subU0;
 	private float subV0;
@@ -132,6 +133,11 @@ public final class MeshBuilder {
 	 */
 	public Vector3f toLocal(Vector3f base) {
 		return new Matrix4f(this.matrix).invert().transformPosition(new Vector3f(base));
+	}
+
+	/** Phase 34: where a point of the present space lies in the builder's own base space. */
+	public Vector3f point(float x, float y, float z) {
+		return this.matrix.transformPosition(new Vector3f(x, y, z));
 	}
 
 	/** Multiplies the transform by a basis: x to {@code right}, y to {@code up}, z to {@code back}. */
@@ -263,6 +269,12 @@ public final class MeshBuilder {
 	private boolean inside;
 
 	/** Phase 17: whether the next shapes belong to the rooms (they dim with the ship's lights). */
+	/** Phase 34: everything from here on belongs to somebody who has just been hurt: it flashes red, as the game's own creatures do. */
+	public MeshBuilder hurt(boolean hurt) {
+		this.hurt = hurt ? Mesh.HURT : 0;
+		return this;
+	}
+
 	public MeshBuilder inside(boolean inside) {
 		this.inside = inside;
 		return this;
@@ -940,7 +952,7 @@ public final class MeshBuilder {
 			}
 		}
 
-		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light, anim,
+		this.sink.quad(layer, corners, nx, ny, nz, cornerColours, light == -2 ? Mesh.LIGHT_WORLD : light == -1 ? Mesh.LIGHT_FULL : Mesh.LIGHT_FIXED, light, anim | this.hurt,
 				this.samples);
 		this.quads++;
 	}
@@ -1073,7 +1085,7 @@ public final class MeshBuilder {
 		this.samples[12] = Mth.floor(centre.x + n.x * 0.55F);
 		this.samples[13] = Mth.floor(centre.y + n.y * 0.55F);
 		this.samples[14] = Mth.floor(centre.z + n.z * 0.55F);
-		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.colours, this.lightMode, this.fixedLight, this.inside ? this.anim | Mesh.INSIDE : this.anim, this.samples);
+		this.sink.quad(this.layer, this.xyzuv, n.x, n.y, n.z, this.colours, this.lightMode, this.fixedLight, (this.inside ? this.anim | Mesh.INSIDE : this.anim) | this.hurt, this.samples);
 		this.quads++;
 	}
 }

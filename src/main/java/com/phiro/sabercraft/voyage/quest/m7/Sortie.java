@@ -143,6 +143,13 @@ public final class Sortie {
 		// Whenever.
 		radio.may("hull.low", "juna", "m7.s.low");
 		radio.may("shield.gone", "kesh", "m7.s.shield");
+
+		for (int i = 1; i <= 4; i++) {
+			radio.may("stray." + i, i == 4 ? "kestrel" : "kesh", "m7.s.stray");
+		}
+
+		radio.may("fetched", "dax", "m7.s.fetched");
+		radio.may("wreck.behind", "kesh", "m7.s.behind");
 		fight.on("again", () -> {
 			radio.quiet();
 			radio.say(fight.tries() == 2 ? "juna" : "kesh", fight.tries() < 2 ? "m7.s.again" : fight.tries() == 2 ? "m7.s.again2" : "m7.s.again3");

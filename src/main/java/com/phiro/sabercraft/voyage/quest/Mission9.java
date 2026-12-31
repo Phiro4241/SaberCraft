@@ -14,6 +14,7 @@ import com.phiro.sabercraft.voyage.fight.Healing;
 import com.phiro.sabercraft.voyage.fight.Warden;
 import com.phiro.sabercraft.voyage.quest.m9.Dusk;
 import com.phiro.sabercraft.voyage.quest.m9.DuskFilms;
+import com.phiro.sabercraft.voyage.quest.m9.Keeper;
 import com.phiro.sabercraft.voyage.quest.m9.Nodes;
 import com.phiro.sabercraft.voyage.quest.m9.Out;
 import com.phiro.sabercraft.voyage.quest.m9.Tea;
@@ -258,7 +259,7 @@ public final class Mission9 {
 	}
 
 	private static void caged(VoyageSession s) {
-		s.showNow("dusk.warden.cage", true);
+		Keeper.shut(s);
 		Warden warden = warden(s);
 		warden.from(3);
 		warden.beaten(VoyageSession::next);
@@ -266,6 +267,7 @@ public final class Mission9 {
 	}
 
 	private static void arena(VoyageSession s) {
+		Keeper.open(s);
 		Dusk.opened(s, 5, 6, 7, 8, 9);
 		s.show("dusk.door.3", false);
 		s.show("dusk.door.4", false);

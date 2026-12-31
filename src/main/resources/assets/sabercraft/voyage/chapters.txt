@@ -11,6 +11,7 @@ $chap.2.about = Auf dem Planeten Osmara ist vor zweiundzwanzig Jahren über Nach
 $chap.loading = Kapitel wird geladen ... | Loading the chapter ...
 $chap.failed = Das hat nicht geklappt. Bitte versuch es noch einmal. | That didn't work. Please try again.
 $chap.state.unknown = Wird geladen | Loading
+$chap.wait = Einen Moment … | One moment …
 $chap.state.none = In dieser Welt gibt es keine Geschichte | There is no story in this world
 $chap.state.new = Noch nicht begonnen | Not begun yet
 $chap.state.at = Mission {0} von {1}: {2} | Mission {0} of {1}: {2}

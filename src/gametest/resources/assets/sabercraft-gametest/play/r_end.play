@@ -1,0 +1,9 @@
+# After the end titles: whoever one should talk to stays there to be talked to; nobody runs from what is not there.
+enter m10.pages c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+lang de; quick window
+wait 40; skip; wait 60
+expect chapter2.done,done:m10
+where; folk; shot end_1; look -90 0; wait 20; shot end_2; look 90 0; wait 20; shot end_3; look 0 0; wait 20; shot end_4
+wait 1200; where; shot end_5; events
+wait 1200; shot end_6; events
+quit; wait 30; again; wait 100; where; shot end_7; wait 1200; events

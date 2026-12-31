@@ -12,7 +12,7 @@ import com.phiro.sabercraft.client.voyage.ActorModels;
 /**
  * Phase 34: things a mission needs as actors. {@code prop:<id>} or {@code prop:<id>:<variant>} is any
  * prop of the land, so that it can be carried, moved or taken away; {@code stone:<kind>} see
- * {@link MovingStones}; {@code hat}; {@code crumpled} is three sheets of a letter that did not work
+ * {@link MovingStones}; {@code hat}; {@code dusk_cage} and {@code dusk_cage:dark} is the cage of a hall; {@code crumpled} is three sheets of a letter that did not work
  * out; {@code hilt} and {@code hilt:lit} is a lightsaber that nobody holds.
  */
 public final class QuestModels {
@@ -32,10 +32,32 @@ public final class QuestModels {
 				model.draw(b, colon < 0 ? 0 : number(a.variant.substring(colon + 1)));
 			}
 		});
+		ActorModels.add("nine", 32.0F, 3.4F, (b, a, detail) -> {
+			if (a.act().startsWith("talk")) {
+				// (She stands before the machine, the light is on it.)
+				b.push().translate(0.0F, 0.0F, -1.15F);
+				PropModels.of("gauge_voice").draw(b, Math.floorMod((int) (a.time * 0.34F), 4));
+				b.pop();
+			}
+		});
+		ActorModels.add("dusk_cage", 72.0F, 7.0F, (b, a, detail) -> cage(b, a.variant.equals("dark") ? 1 : 0));
 		ActorModels.add("hilt", 48.0F, 1.4F, (b, a, detail) -> MovingStones.hilt(b, a.variant.equals("lit")));
 		ActorModels.add("hat", 48.0F, 0.5F, (b, a, detail) -> hat(b));
 		ActorModels.add("crumpled", 32.0F, 0.6F, (b, a, detail) -> crumpled(b));
 		ActorModels.add("stone", 96.0F, 4.5F, (b, a, detail) -> MovingStones.draw(b, a.variant, detail));
+	}
+
+	/** A cage of eight sides and a lid, all of it at once: up under its ceiling, or down. */
+	private static void cage(MeshBuilder b, int variant) {
+		for (int i = 0; i < 8; i++) {
+			b.push().rotateY(i * 45.0F).translate(0.0F, 0.0F, 5.0F);
+			PropModels.of("dusk_cage").draw(b, variant);
+			b.pop();
+		}
+
+		b.push().translate(0.0F, 6.0F, 0.0F);
+		PropModels.of("dusk_cage_lid").draw(b, variant);
+		b.pop();
 	}
 
 	/** A gentleman's hat, size fifty-eight, brushed every morning. */

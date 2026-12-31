@@ -422,6 +422,44 @@ final class VoyageBot {
 		}
 	}
 
+	/** Phase 34: only walks up and clicks every so many ticks, no guard, no step aside: what mere clicking is worth. How long until nobody is left. */
+	int clicks(int gap, int most) {
+		int tick = 0;
+		int strokes = 0;
+
+		try {
+			for (; tick < most; tick++, this.clicked++) {
+				Sight sight = this.context.computeOnClient(VoyageBot::look);
+
+				if (sight == null) {
+					break;
+				}
+
+				if (sight.distance > 2.7) {
+					this.only(GLFW.GLFW_KEY_W);
+				} else {
+					this.only();
+
+					if (this.clicked >= gap) {
+						this.clicked = 0;
+						strokes++;
+						this.context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
+					}
+				}
+
+				this.context.waitTick();
+			}
+		} finally {
+			this.release();
+		}
+
+		this.strokes = strokes;
+		return tick;
+	}
+
+	int strokes;
+	private int clicked = 100;
+
 	/** To a place before the nearest pillar, so that it stands behind one. */
 	private Vec3 lure(Sight sight) {
 		Vec3 best = null;

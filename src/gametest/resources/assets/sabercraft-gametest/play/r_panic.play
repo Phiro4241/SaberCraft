@@ -1,0 +1,14 @@
+# After the end titles: somebody down at the slip has woken a crab. Nobody up on the quay runs from it, and whoever is spoken to answers (at once, and once).
+enter m10.pages c2.lamp.lit,c2.hale.saved,c2.tamsin,c2.jorin.home,skills,m10.book,m10.frame,falcon.landed,has.speeder
+lang de; quick window
+wait 40; skip; wait 60; expect chapter2.done,done:m10
+folk; tell sefa; shot panic_0
+tp crabs.town.1 0 0 -7; wait 60; shot panic_1; look crabs.town.1; wait 20; shot panic_2; where
+# close enough for it to wake, then up again
+tp crabs.town.1 0 0 -3; wait 60; shot panic_3; sound
+at 334 86 268 0 0; wait 40; sound; folk; shot panic_4; tell sefa
+by sefa; wait 5; talk sefa; talk sefa; talk sefa; talking 3; shot panic_5; tell sefa; through 1 1 1; wait 20
+wait 200; sound; folk; shot panic_6; tell sefa
+# real danger on the quay itself: they do run; one cry however often one asks; as soon as it is over they talk again
+at 326 86 264 0 0; foe storm 1 333 86 266; rouse; wait 40; tell sefa; shot panic_7; talk sefa; talk sefa; talk sefa; tell sefa
+bot 60; tell foe1; wait 120; tell foe1; tell sefa; by sefa; wait 5; shot panic_8; talk sefa; wait 30; shot panic_9; tell sefa; by oda; wait 5; talk oda; talking 3; shot panic_10

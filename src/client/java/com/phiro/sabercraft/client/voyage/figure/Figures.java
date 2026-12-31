@@ -389,10 +389,15 @@ public final class Figures {
 					b.layer(MeshBuilder.Layer.GLOW).fullBright().colourAlpha(0x90FFF2D0).fit(0).box(-0.018F, 0.11F, -0.018F, 0.018F, 0.11F + Things.BLADE * out, 0.018F);
 				} else {
 					CrewActors.blade(b, 0.11F, 0.11F + Things.BLADE * out * hum, thing.colour);
+					ActorScene.shine(b, 0.0F, 0.11F + Things.BLADE * out * 0.55F, 0.0F, thing.colour, 6.0, 0.95 * out);
 				}
 
 				b.pop();
 			}
+		} else if (thing.name.startsWith("lantern")) {
+			int o = (side < 0 ? Rig.ITEM_R : Rig.ITEM_L) * Rig.N;
+			float[] w = m.rig.m;
+			ActorScene.shine(b, w[o + 9], w[o + 10] - 0.27F, w[o + 11], thing.colour == 0 ? 0xFFB46C : thing.colour, 6.5, 0.8);
 		}
 	}
 
@@ -417,6 +422,11 @@ public final class Figures {
 		}
 
 		boolean lit = !thing.is("ringstaff");
+
+		if (lit && m.bladeOut > 0.1F) {
+			ActorScene.shine(b, FIST[0], FIST[1], FIST[2], thing.colour, 6.5, 1.1 * m.bladeOut);
+		}
+
 		float blur = Mth.clamp((m.spin - 6.0F) / 14.0F, 0.0F, 1.0F);
 		CrewActors.ringSaber(b, FIST, GRIP, SIDE, m.ringAngle, lit ? m.bladeOut : 0.0F, lit ? Mth.clamp(m.bladeOut * 1.6F - 0.6F, 0.0F, 1.0F) : 0.0F, thing.colour, lit ? blur : 0.0F,
 				new Vector3f((float) eye.x, (float) eye.y, (float) eye.z));

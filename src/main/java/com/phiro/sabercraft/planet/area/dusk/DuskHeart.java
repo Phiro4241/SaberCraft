@@ -47,6 +47,29 @@ final class DuskHeart {
 
 	// --- The great hall ------------------------------------------------------------------------------
 
+	/** Where the keeper's cage hangs while nobody is in it. */
+	public static final double CAGE_UP = 145.0;
+
+	/** The cage, its foot at that height; 1: without its light. */
+	static void cage(Canvas c, double y, int variant) {
+		for (int i = 0; i < 8; i++) {
+			double angle = i * 45.0;
+			c.prop("dusk_cage", Plans.x(angle, 5.0), y, Plans.z(angle, 5.0), Soft.yaw(angle), variant);
+		}
+
+		c.prop("dusk_cage_lid", X, y + 6.0, Z, 0.0F, variant);
+	}
+
+	/** (In an overlay.) It does not hang under the ceiling any more. */
+	static void cageGone(Canvas c) {
+		for (int i = 0; i < 8; i++) {
+			double angle = i * 45.0;
+			Lamps.remove(c, Plans.x(angle, 5.0), CAGE_UP, Plans.z(angle, 5.0), 0);
+		}
+
+		Lamps.remove(c, X, CAGE_UP + 6.0, Z, 0);
+	}
+
 	private static void hall(Canvas c, Lamps lamps) {
 		int y = GROUND;
 
@@ -65,7 +88,7 @@ final class DuskHeart {
 			at(c, "dusk_anchor_rod", angle, ANCHOR, y + 8.0, 0, 0);
 		}
 
-		c.prop("dusk_cage_lid", X, 151.0, Z, 0.0F);
+		cage(c, CAGE_UP, 1);
 
 		// What it needs: probes in their racks, cables, tanks; behind these one can stand.
 		for (double angle : new double[] {22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5}) {

@@ -24,10 +24,10 @@ public final class FlightPreview {
 	public record Picture(Vec3 at, float yaw, float pitch, float roll, double fov, List<Quad> quads) {
 	}
 
-	private final Battle battle;
+	final Battle battle;
 	private final List<String> events = new ArrayList<>();
-	private float yaw;
-	private float pitch;
+	float yaw;
+	float pitch;
 	private int number;
 
 	private static final List<String> SORTIE = List.of("convoy 3", "gate 3", "wreck", "relay");
@@ -104,6 +104,7 @@ public final class FlightPreview {
 			case "convoy" -> new SortieBattle(out, hard, seed, SORTIE, 0);
 			case "gate" -> new SortieBattle(out, hard, seed, SORTIE, 1);
 			case "codes" -> new SortieBattle(out, hard, seed, List.of("convoy 3 codes", "gate 3 codes", "wreck", "relay"), 1);
+			case "codes0" -> new SortieBattle(out, hard, seed, List.of("convoy 3 codes", "gate 3 codes", "wreck", "relay"), 0);
 			case "wreck" -> new SortieBattle(out, hard, seed, SORTIE, 2);
 			case "relay" -> new SortieBattle(out, hard, seed, SORTIE, 3);
 			default -> throw new IllegalArgumentException(what);

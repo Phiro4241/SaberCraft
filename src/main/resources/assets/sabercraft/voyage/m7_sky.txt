@@ -81,6 +81,9 @@ $m7.s4.out = Ich höre wieder etwas! Dreißig Schiffe! Mira, das ist deine Flott
 # --- Whenever.
 $m7.s.low = Was ist das für ein Geräusch? Die Hülle hält nicht mehr viel aus! | What's that noise? The hull can't take much more!
 $m7.s.shield = Dein Schild ist weg! Weich aus, bis er wieder da ist! | Your shield's gone! Dodge until it's back!
+$m7.s.stray = Wo willst du hin? Du bist viel zu weit weg. Folge dem Pfeil zurück! | Where are you going? You're much too far out. Follow the arrow back!
+$m7.s.fetched = Ich habe deinen Autopiloten übernommen. Jetzt bist du wieder da, wo du gebraucht wirst. | I took over your autopilot. Now you're back where you're needed.
+$m7.s.behind = Das ist die Rückseite. Der Weg hinein ist auf der anderen Seite, beim Pfeil. | That's the back of it. The way in is on the other side, by the arrow.
 $m7.s.again = Das versuchen wir gleich noch einmal. | Let's try that again right away.
 $m7.s.again2 = Mein Vater hat auch nie beim ersten Mal getroffen. Noch einmal! | My father never got it right first time either. Again!
 $m7.s.again3 = Lass dir Zeit. Beim nächsten Mal klappt es. | Take your time. You'll get it on the next go.

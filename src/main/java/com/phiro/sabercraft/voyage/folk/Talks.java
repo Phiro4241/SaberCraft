@@ -167,7 +167,7 @@ final class Talks {
 			return life.chatter.words(s, soul, "asleep");
 		}
 
-		if (soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER) {
+		if (life.minds.afraid(s, soul)) {
 			return life.chatter.words(s, soul, soul.child() ? "react.flee.child" : "react.flee");
 		}
 
@@ -205,10 +205,17 @@ final class Talks {
 			return true;
 		}
 
-		if (soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER) {
-			life.chatter.say(s, soul, soul.child() ? "react.flee.child" : "react.flee");
+		if (life.minds.afraid(s, soul)) {
+			// (One cry, not another one for every press of the key.)
+			if (now - soul.spoke > 60) {
+				soul.spoke = now;
+				life.chatter.say(s, soul, soul.child() ? "react.flee.child" : "react.flee");
+			}
+
 			return true;
 		}
+
+		life.minds.calms(s, soul);
 
 		if (!soul.named) {
 			if (now - soul.spoke > 30) {

@@ -410,7 +410,7 @@ final class Warden extends Beast {
 		float floor = this.falls;
 		float hang = 1.0F - floor;
 		float walk = Math.min(1.0F, this.speed) * floor;
-		float jerk = this.failing * (Sculptor.hash(this.seed, Mth.floor(t * 13.0F)) - 0.5F);
+		float jerk = this.failing * this.life() * (Sculptor.hash(this.seed, Mth.floor(t * 13.0F)) - 0.5F);
 		Bones b = this.bones;
 		float high = Mth.lerp(floor, 0.95F, 1.75F - this.sag * 0.5F - this.down * 1.15F + sin(t * 1.3F) * 0.04F + Math.abs(sin(feet.phase() * Mth.TWO_PI)) * 0.08F * walk);
 		float crouch = this.does("windup.slam") || this.does("windup.stab") ? w * 0.3F : 0.0F;
@@ -422,7 +422,7 @@ final class Warden extends Beast {
 		this.spin += dt * (6.0F + this.alert * 20.0F + this.angry * 46.0F + (this.act.contains("spin") ? 360.0F : 0.0F)) * (1.0F - this.down) * (sleeps ? 0.0F : 1.0F);
 		b.yaw(RING, this.spin % 360.0F);
 		b.pitch(RING, -90.0F);
-		this.flaps = ease(this.flaps, this.failing + (this.hit > 0.0F ? 0.7F : 0.0F), dt * 6.0F);
+		this.flaps = ease(this.flaps, this.failing * this.life() + (this.hit > 0.0F ? 0.7F : 0.0F), dt * 6.0F);
 
 		for (int i = 0; i < 3; i++) {
 			b.child(RING, FLAP + i, 0.0F, 0.0F, i == 0 ? 0.0F : 0.02F * sin(t * 17.0F + i * 2.0F) * this.flaps);
@@ -482,7 +482,7 @@ final class Warden extends Beast {
 		look.deep[FIELD] = 0.6F;
 		look.rate[FIELD] = -1.8F;
 		look.bright[WOUNDS] = (0.55F + 0.45F * this.failing) * (1.0F - this.down * 0.8F);
-		look.deep[WOUNDS] = 0.6F;
+		look.deep[WOUNDS] = 0.6F * this.life();
 		look.rate[WOUNDS] = 0.9F;
 	}
 

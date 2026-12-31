@@ -124,6 +124,16 @@ final class Ship {
 		this.hit++;
 	}
 
+	/** Somewhere else at once, without a way between. */
+	void shift(Vec3 by) {
+		this.x += by.x;
+		this.y += by.y;
+		this.z += by.z;
+		this.x0 = this.x;
+		this.y0 = this.y;
+		this.z0 = this.z;
+	}
+
 	double distance(Ship other) {
 		return Math.sqrt(sq(other.x - this.x) + sq(other.y - this.y) + sq(other.z - this.z));
 	}

@@ -23,6 +23,8 @@ import com.phiro.sabercraft.voyage.Where;
 
 /** Phase 34: the life of the coast in one session: who is where, and what goes on among them. */
 public final class Life {
+	/** Hears of everybody who takes fright, and at what (for the tests). */
+	public static java.util.function.@Nullable Consumer<String> told;
 	/** Everyone, by the name of their actor. */
 	final Map<String, Soul> souls = new LinkedHashMap<>();
 	/** Who has which place. (Asked by where it is, not by its name: one bench has several names.) */

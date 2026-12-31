@@ -240,6 +240,7 @@ static final int CHECKPOINT_TICKS = 60;
 		StoryCinema.init();
 		// Phase 31: the keys of the story's screens do nothing else while held.
 		StoryKeys.init();
+		StoryClicks.init();
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> reset());
 		HudElementRegistry.addLast(SaberCraft.id("story"), new StoryHud());
 		// Phase 28: Minecraft's status effects (top right) under the mission panel while it shows.

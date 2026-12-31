@@ -156,13 +156,14 @@ public final class DuskFilms {
 				.show(6, s -> s.effect("sparks", new Vec3(668.0, 142.4, 66.0), 1.2))
 				.show(26, s -> s.sound("voyage.probe_alert", new Vec3(668.0, 141.0, 66.0), 1.4F, 0.5F))
 				.show(30, s -> s.sound("voyage.winch", new Vec3(668.0, 148.0, 66.0), 1.4F, 0.6F))
-				.shot(74, Point.at(676.4, 147.2, 56.6), Point.at(667.6, 141.4, 65.0), Point.at(675.4, 146.6, 55.6), Point.at(667.6, 141.4, 64.8))
+				.shot(82, Point.at(676.4, 147.2, 56.6), Point.at(667.6, 141.4, 65.0), Point.at(675.4, 146.6, 55.6), Point.at(667.6, 141.4, 64.8))
 				.free().fov(0.9, 0.84)
 				.at(0, s -> {
-					s.showNow("dusk.warden.cage", true);
+					Keeper.falls(s);
 					s.actor("warden").act("scan");
 				})
-				.show(0, s -> {
+				.at(9, Keeper::shut)
+				.show(9, s -> {
 					s.sound("voyage.crab_slam", new Vec3(668.0, 141.0, 66.0), 1.5F, 0.7F);
 					s.sound("voyage.door_heavy", new Vec3(668.0, 141.0, 66.0), 1.5F, 0.6F);
 					s.effect("dust", new Vec3(664.4, 140.4, 62.4), 2.6);
@@ -170,7 +171,7 @@ public final class DuskFilms {
 					s.effect("dust", new Vec3(671.6, 140.4, 62.4), 2.6);
 					s.shake(1.6, 22);
 				})
-				.radio(14, "thorne", "m9.voice.cage")
+				.radio(22, "thorne", "m9.voice.cage")
 				.shot(40, Point.by("", 1.1, 2.0, -0.8), Point.near("warden", 0.0, 0.9, 0.0), Point.by("", 0.9, 1.9, -0.6), Point.near("warden", 0.0, 1.0, 0.0))
 				.at(6, s -> s.actor("warden").act("ready"))
 				.fadeOut(4);

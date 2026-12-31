@@ -40,7 +40,7 @@ final class Doors {
 		int now = s.time();
 
 		for (Actor a : s.actors()) {
-			if (a.moved < 0.01F || a.hidden || !a.place.equals(Where.PLANET) || a.side == Actor.Side.WILD || a.solid || a.distance(me) > NEAR) {
+			if (a.moved < 0.01F || a.hidden || !a.place.equals(Where.PLANET) || a.side == Actor.Side.WILD || a.brain instanceof com.phiro.sabercraft.voyage.fight.Foe foe && !foe.hands() || a.solid || a.distance(me) > NEAR) {
 				continue;
 			}
 

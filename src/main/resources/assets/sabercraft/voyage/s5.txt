@@ -11,8 +11,20 @@ $goal.s5.hatch.air = Öffne die Luftklappe | Open the air flap
 $goal.s5.hatch.board = Schalte am Sicherungskasten „Neun“ und einen weiteren Schalter ein, aber nicht alle drei | At the fuse box, switch on "Nine" and one other switch, but not all three
 $goal.s5.hatch.wheel = Dreh am Schwungrad | Turn the flywheel
 $goal.s5.nine = Der Strom ist an. Geh in den Raum hinter dem Maschinenraum. Von dort kommt die Stimme. | The power's on. Go into the room behind the engine room. That's where the voice is coming from.
+$goal.s5.nine.board = Die Stimme hat keinen Strom mehr. Schalte am Sicherungskasten „Neun“ und einen weiteren Schalter ein, aber nicht alle drei. | The voice has lost its power. At the fuse box, switch on "Nine" and one other switch, but not all three.
+$goal.s5.nine.wheel = Der Generator steht still. Dreh am Schwungrad, damit die Stimme wieder Strom bekommt. | The generator has stopped. Turn the flywheel to give the voice power again.
+$goal.s5.nine.oil = Der Generator hat kein Öl. Fülle den Tank auf. | The generator has no oil. Fill the tank.
+$goal.s5.nine.air = Öffne die Luftklappe im Maschinenraum, damit der Generator läuft. | Open the air flap in the engine room so the generator can run.
 $goal.s5.tape = Löse das klemmende Band Nummer sieben, damit Neun die letzte Aufnahme von Harun abspielen kann. | Free tape number seven, which is stuck, so that Nine can play the last recording of Harun.
+$goal.s5.tape.board = Neun hat keinen Strom mehr. Schalte am Sicherungskasten „Neun“ und einen weiteren Schalter ein, aber nicht alle drei. | Nine has lost its power. At the fuse box, switch on "Nine" and one other switch, but not all three.
+$goal.s5.tape.wheel = Der Generator steht still. Dreh am Schwungrad, damit Neun wieder Strom bekommt. | The generator has stopped. Turn the flywheel to give Nine power again.
+$goal.s5.tape.oil = Der Generator hat kein Öl. Fülle den Tank auf. | The generator has no oil. Fill the tank.
+$goal.s5.tape.air = Öffne die Luftklappe im Maschinenraum, damit der Generator läuft. | Open the air flap in the engine room so the generator can run.
 $goal.s5.horns = Schalte am Sicherungskasten „Licht“ aus und „Hörner“ ein. Dann kannst du Neun auch draußen hören. | At the fuse box, switch "Lights" off and "Horns" on. Then you'll be able to hear Nine outside, too.
+$goal.s5.horns.board = Neun hat keinen Strom mehr. Schalte am Sicherungskasten „Neun“ und „Hörner“ ein und lass „Licht“ aus. | Nine has lost its power. At the fuse box, switch on "Nine" and "Horns" and leave "Lights" off.
+$goal.s5.horns.wheel = Die Schalter stehen richtig, aber der Generator steht still. Dreh am Schwungrad. | The switches are set correctly, but the generator has stopped. Turn the flywheel.
+$goal.s5.horns.oil = Der Generator hat kein Öl. Fülle den Tank auf. | The generator has no oil. Fill the tank.
+$goal.s5.horns.air = Öffne die Luftklappe im Maschinenraum, damit der Generator läuft. | Open the air flap in the engine room so the generator can run.
 $goal.s5.steps = Geh hinaus in den Nebel und folge Neuns Stimme zum letzten Messpfahl. Je höher die Zahl, desto näher bist du. | Go out into the fog and follow Nine's voice to the last gauge. The higher the number, the closer you are.
 $goal.s5.last = Hier ist Harun vor elf Jahren sitzen geblieben. Sieh dich um. | This is where Harun stayed sitting eleven years ago. Look around.
 $goal.s5.last.level = Lies den Wasserstand am Messpfahl ab | Read the water level on the gauge
@@ -24,6 +36,7 @@ $goal.s5.sea.stone = Nimm den gelben Stein von der Bank. | Take the yellow stone
 
 $who.nine.voice = Stimme | Voice
 $who.nine = Neun | Nine
+$who.nine.machine = Neun, die Rechenmaschine | Nine, the computer
 $who.harun = Der Pegelwart | The gauge keeper
 
 $use.s5.radio = Am Regler drehen | Turn the dial
@@ -90,8 +103,12 @@ $s5.air.open = Die Klappe geht auf. Frische Luft strömt herein. | The flap open
 
 $s5.wakes = Guten Abend, Harun. Sie sind spät. | Good evening, Harun. You are late.
 $s5.wakes.dark = Guten Abend, Harun. Sie sind spät. Und Sie haben vergessen, das Licht einzuschalten. | Good evening, Harun. You are late. And you have forgotten to switch the lights on.
+$s5.wakes.again = Da bin ich wieder. Ohne Strom ist es hier sehr still. | I am back. It is very quiet in here without power.
+$s5.core.silent = Die Lampen an der Maschine gehen aus, und die Stimme verstummt. Ohne Strom kann Neun nicht sprechen. | The lights on the machine go out, and the voice falls silent. Without power Nine can't speak.
+$s5.core.dark = Die Maschine ist dunkel. Ohne Strom tut sich hier nichts. | The machine is dark. Without power nothing will happen here.
 
 == s5.core
+~: Der Sessel vor der Maschine ist leer. Die Stimme kommt aus dem Trichter über dem leuchtenden Schirm. | The armchair in front of the machine is empty. The voice is coming from the horn above the glowing screen.
 nine: Sie haben sich um viertausendachtzehn Abende verspätet, Harun. Ich habe für Sie das Licht brennen lassen, bis kein Öl mehr da war. | You are four thousand and eighteen evenings late, Harun. I kept the lights on for you until there was no more oil.
 * Ich bin nicht Harun. | I'm not Harun.
 * Wer bist du? | Who are you? -> who

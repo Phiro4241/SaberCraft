@@ -41,8 +41,7 @@ import com.phiro.sabercraft.network.StoryActionPayload;
 import com.phiro.sabercraft.network.StoryStatePayload;
 import com.phiro.sabercraft.network.VoyageActionPayload;
 import com.phiro.sabercraft.planet.OsmaraWorld;
-import com.phiro.sabercraft.voyage.Quest;
-import com.phiro.sabercraft.voyage.Quests;
+import com.phiro.sabercraft.voyage.Missions;
 import com.phiro.sabercraft.voyage.Script;
 
 /**
@@ -198,6 +197,12 @@ public final class Chapters {
 		}
 
 		@Override
+		public void ask() {
+			StoryClient.send(StoryActionPayload.STATE, "", 0);
+			VoyageClient.send("state", "");
+		}
+
+		@Override
 		public void act(int chapter, String what, String text, List<String> before) {
 			send(chapter, what, text, before);
 
@@ -235,37 +240,41 @@ public final class Chapters {
 		private String name = "";
 		private boolean looked;
 
-		Title() {
-			Minecraft client = Minecraft.getInstance();
-
-			try {
-				var source = client.getLevelSource();
-				source.loadLevelSummaries(source.findLevelCandidates()).thenAcceptAsync(this::found, client).exceptionally(error -> {
-					SaberCraft.LOGGER.warn("Could not look through the worlds", error);
-					this.looked = true;
-					return null;
-				});
-			} catch (Exception error) {
-				SaberCraft.LOGGER.warn("Could not look through the worlds", error);
-				this.looked = true;
-			}
+		/** What was found in the worlds' files. */
+		private record Found(String id, String name, CompoundTag first, CompoundTag second) {
 		}
 
-		private void found(List<LevelSummary> worlds) {
-			this.looked = true;
-			UUID player = Minecraft.getInstance().getUser().getProfileId();
+		/** (All of it away from the thread that draws: the screen answers and moves meanwhile.) */
+		Title() {
+			Minecraft client = Minecraft.getInstance();
+			UUID player = client.getUser().getProfileId();
+			var source = client.getLevelSource();
+			java.util.concurrent.CompletableFuture.supplyAsync(source::findLevelCandidates, net.minecraft.util.Util.ioPool()).thenCompose(source::loadLevelSummaries)
+					.thenApplyAsync(worlds -> find(worlds, player), net.minecraft.util.Util.ioPool()).whenCompleteAsync((found, error) -> {
+						if (error != null) {
+							SaberCraft.LOGGER.warn("Could not look through the worlds", error);
+						} else if (found != null) {
+							this.id = found.id;
+							this.name = found.name;
+							this.first = found.first;
+							this.second = found.second;
+						}
+
+						this.looked = true;
+					}, client);
+		}
+
+		private static @Nullable Found find(List<LevelSummary> worlds, UUID player) {
 			LevelSummary last = worlds.stream().filter(world -> !world.isDisabled() && !world.requiresManualConversion())
 					.max(Comparator.<LevelSummary>comparingInt(world -> story(world, player) ? 1 : 0).thenComparingLong(LevelSummary::getLastPlayed)).orElse(null);
 
 			if (last == null) {
-				return;
+				return null;
 			}
 
-			this.id = last.getLevelId();
-			this.name = last.getLevelName();
 			Path folder = folder(last.getLevelId());
-			this.first = first(read(folder.resolve(player + ".json")));
-			this.second = second(read(folder.resolve(player + ".ch2.json")), read(folder.resolve(player + ".ch2.replay.json")));
+			return new Found(last.getLevelId(), last.getLevelName(), first(read(folder.resolve(player + ".json"))),
+					second(read(folder.resolve(player + ".ch2.json")), read(folder.resolve(player + ".ch2.replay.json"))));
 		}
 
 		private static Path folder(String level) {
@@ -317,12 +326,12 @@ public final class Chapters {
 			tag.putString("replay", again.has("replay") ? again.get("replay").getAsString() : "");
 			ListTag main = new ListTag();
 
-			for (Quest quest : Quests.main()) {
+			for (String mission : Missions.MAIN) {
 				CompoundTag one = new CompoundTag();
-				one.putString("id", quest.id);
-				one.putInt("number", quest.number);
-				one.putBoolean("open", save.get("snapshots") instanceof JsonObject open && open.has(quest.id));
-				one.putBoolean("done", save.get("quests") instanceof JsonObject quests && quests.has(quest.id) && quests.get(quest.id).getAsString().equals("done"));
+				one.putString("id", mission);
+				one.putInt("number", main.size() + 1);
+				one.putBoolean("open", save.get("snapshots") instanceof JsonObject open && open.has(mission));
+				one.putBoolean("done", save.get("quests") instanceof JsonObject quests && quests.has(mission) && quests.get(mission).getAsString().equals("done"));
 				main.add(one);
 			}
 

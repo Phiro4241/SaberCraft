@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import com.phiro.sabercraft.voyage.Actor;
+import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Folk;
 import com.phiro.sabercraft.voyage.Kit;
 import com.phiro.sabercraft.voyage.Room;
@@ -23,6 +24,8 @@ final class Minds {
 	private static final double BLADE = 9.5;
 	/** So near to somebody there is no room for the elbows of one who ducks. */
 	private static final double TIGHT = 1.35;
+	/** So near somebody who is after the player has to be for others to run. */
+	private static final double FEARED = 34.0;
 	/** Those who have seen worse: they take cover, but do not lie on the ground with their hands over their ears. */
 	private static final Set<String> BRAVE = Set.of("rorrak", "dax", "kestrel", "tamsin", "hale", "sefa", "marl", "bo", "rusk", "kesh");
 
@@ -33,6 +36,8 @@ final class Minds {
 	private int waved;
 	private boolean danger;
 	private int dangerUntil = -1;
+	/** Shots have only just been fired: until then everybody has reason enough. */
+	private int scaredUntil = -1;
 	private Vec3 dangerAt = Vec3.ZERO;
 	private Vec3 before = Vec3.ZERO;
 	private double pace;
@@ -50,6 +55,7 @@ final class Minds {
 		int now = s.time();
 		this.dangerAt = at;
 		this.dangerUntil = Math.max(this.dangerUntil, now + ticks);
+		this.scaredUntil = now + 60;
 
 		for (Soul soul : this.life.near(s, 90.0)) {
 			if (soul.a.distance(at) < radius) {
@@ -62,6 +68,47 @@ final class Minds {
 		return this.danger;
 	}
 
+	/** Whether somebody has that one to fear: not from far off, and not from down in the fog while they stand on the quay. */
+	private static boolean near(Actor hunter, Soul soul) {
+		return hunter.distance(soul.a.pos()) < FEARED && Math.abs(hunter.y - soul.a.y) < 11.0;
+	}
+
+	private static boolean scared(Soul soul) {
+		return soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER;
+	}
+
+	/**
+	 * Whether somebody still has a reason to run or to duck. If not (nobody is after the player any more, or only far away), whoever is spoken to answers like at any
+	 * other time ({@link #calms}).
+	 */
+	boolean afraid(VoyageSession s, Soul soul) {
+		if (!scared(soul)) {
+			return false;
+		}
+
+		Actor hunter = Fights.hunter(s);
+		return hunter != null && near(hunter, soul) || s.time() < this.scaredUntil;
+	}
+
+	/** Nothing to fear any more: back to themselves. */
+	void calms(VoyageSession s, Soul soul) {
+		if (scared(soul)) {
+			this.ends(soul);
+			soul.held = s.time() + 40;
+		}
+	}
+
+	private void ends(Soul soul) {
+		soul.mood = Soul.Mood.NONE;
+		soul.moodUntil = 0;
+
+		if (soul.a.pose == Actor.Pose.CROUCH) {
+			soul.a.pose = Actor.Pose.STAND;
+		}
+
+		soul.a.act("");
+	}
+
 	private void flee(VoyageSession s, Soul soul, int now) {
 		if (soul.lent || soul.kept || soul.soldier() || soul.droid() && !soul.named || soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER || soul.a.down()
 				|| soul.walker.climbs(s)) {
@@ -71,6 +118,11 @@ final class Minds {
 
 		if (soul.a.pose == Actor.Pose.LIE || !soul.a.place.equals(s.place())) {
 			return;
+		}
+
+		if (Life.told != null) {
+			Actor hunter = Fights.hunter(s);
+			Life.told.accept(soul.key + " takes fright at " + (hunter == null ? "nothing" : hunter.key + " (" + hunter.look + ", " + hunter.quest + ") " + hunter.pos()) + ", " + (int) soul.a.distance(s.pos()) + " from the player at " + s.pos());
 		}
 
 		soul.leader = null;
@@ -190,10 +242,13 @@ final class Minds {
 
 		if (fight) {
 			this.dangerUntil = Math.max(this.dangerUntil, now + 120);
+			Actor hunter = now % 8 == 0 ? Fights.hunter(s) : null;
 
-			if (now % 8 == 0) {
+			if (hunter != null) {
 				for (Soul soul : this.life.near(s, 34.0)) {
-					this.flee(s, soul, now);
+					if (near(hunter, soul)) {
+						this.flee(s, soul, now);
+					}
 				}
 			}
 
@@ -538,19 +593,18 @@ final class Minds {
 			}
 		}
 
-		boolean scared = soul.mood == Soul.Mood.FLEE || soul.mood == Soul.Mood.COWER;
+		boolean scared = scared(soul);
+
+		if (scared && now >= this.dangerUntil && soul.moodUntil > now + 90) {
+			// (It is over: they do not wait behind their doors for half a minute more.)
+			soul.moodUntil = now + 30 + s.random.nextInt(60);
+		}
 
 		if (now < soul.moodUntil || scared && now < this.dangerUntil) {
 			return;
 		}
 
-		soul.mood = Soul.Mood.NONE;
-
-		if (a.pose == Actor.Pose.CROUCH) {
-			a.pose = Actor.Pose.STAND;
-		}
-
-		a.act("");
+		this.ends(soul);
 		// Back to what it was about.
 		Stop stop = soul.now;
 		soul.now = null;

@@ -1,0 +1,10 @@
+# Double clicks as people make them: they begin a talk once and skip no line, they turn one page, they strike twice in a fight.
+enter - done:m1,falcon.landed,c2.kind=2,skills
+lang de; quick window; hour 11; wait 40
+by sefa; wait 10; twice right 2; talking 3; line .0; shot twice_1
+# typed to the end by the first click, not turned by the second
+wait 30; twice right 2; wait 2; line .0; wait 14; twice left 3; wait 4; line .1; shot twice_2
+wait 6; through 1 1 1 1; wait 20; line -
+# a third press right after the end begins nothing new
+# a click counts in a fight, however quick
+at 334 86 268 180 0; draw; wait 20; tough 5; foe storm 1; rouse; wait 10; twice left 4; wait 20; shot twice_3; bot 30

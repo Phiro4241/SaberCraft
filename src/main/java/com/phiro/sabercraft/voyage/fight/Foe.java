@@ -32,6 +32,9 @@ public abstract class Foe implements Brain {
 	/** With {@link #WARNED}: no guard holds what comes. */
 	public static final int BREAKS = 1 << 24;
 
+	/** So many ticks from the first move of an arm until the blow has arrived. */
+	private static final int SWING = 2;
+
 	public final Actor actor;
 	public final FoeKind kind;
 	public final Body body = new Body();
@@ -78,6 +81,8 @@ public abstract class Foe implements Brain {
 	protected double wantX;
 	protected double wantZ;
 	private @Nullable List<Vec3> way;
+	/** The way it has ends before it is there: something is between (a wall, a height), and nobody walks through that. */
+	private boolean cut;
 	private Vec3 wayTo = Vec3.ZERO;
 	private int wayAt = -1000;
 	private boolean direct;
@@ -224,6 +229,7 @@ public abstract class Foe implements Brain {
 		}
 
 		if (!this.floats()) {
+			this.body.shut = this.shut(s);
 			boolean gone = this.body.tick(s, a, this.wantX, this.wantZ);
 			this.fallen(s, gone);
 		}
@@ -315,7 +321,12 @@ public abstract class Foe implements Brain {
 				this.squad.rouse(s, s.pos());
 			}
 
-			if (this.sees) {
+			// (An animal of the wilds down in the basin, while one stands up on the quay: no danger to anybody.)
+			boolean below = this.actor.quest.isEmpty() && this.kind.gun() == null && Math.abs(this.actor.y - s.pos().y) > 6.0;
+
+			if (below) {
+				return;
+			} else if (this.sees) {
 				s.threat(60);
 			} else if (this.relentless && this.actor.distance(s.pos()) < 40.0) {
 				s.threat(60);
@@ -508,27 +519,28 @@ public abstract class Foe implements Brain {
 
 		if (flat <= near && Math.abs(goal.y - a.y) < 2.2) {
 			this.way = null;
+			this.cut = false;
 			this.stuck = 0;
 			return true;
 		}
 
 		Ways ways = s.ways(a.place);
+		Ways.Shut shut = this.shut(s);
 
 		if ((this.now + a.id) % 6 == 0 || goal.distanceToSqr(this.wayTo) > 9.0 && this.way == null) {
-			this.direct = flat < 34.0 && ways.straight(a.pos(), goal);
+			this.direct = flat < 34.0 && ways.straight(a.pos(), goal, shut);
 		}
 
 		if (this.direct) {
 			this.way = null;
+			this.cut = false;
 			this.wayTo = goal;
-		} else if ((this.way == null || goal.distanceToSqr(this.wayTo) > 6.0) && this.now - this.wayAt > 24 && FightData.of(s).mayPath(s)) {
+		} else if ((this.way == null || goal.distanceToSqr(this.wayTo) > 6.0 || this.cut && this.now - this.wayAt > 70) && this.now - this.wayAt > (this.way == null ? 8 : 24) && FightData.of(s).mayPath(s)) {
 			this.wayAt = this.now;
 			this.wayTo = goal;
-			this.way = ways.find(a.pos(), goal, this.effort(), this.climbs());
-
-			if (this.way != null) {
-				this.way = new ArrayList<>(this.way);
-			}
+			this.way = ways.approach(a.pos(), goal, this.effort(), this.climbs(), shut);
+			this.cut = this.way == null || this.way.isEmpty() || this.way.getLast().distanceToSqr(goal) > 4.0 && Math.hypot(this.way.getLast().x - goal.x, this.way.getLast().z - goal.z) > 0.8;
+			this.way = this.way == null ? new ArrayList<>() : new ArrayList<>(this.way);
 		}
 
 		Vec3 point = goal;
@@ -550,6 +562,18 @@ public abstract class Foe implements Brain {
 			if (!way.isEmpty()) {
 				point = way.getFirst();
 			}
+
+			if (this.cut && (way.isEmpty() || way.size() == 1 && Math.hypot(point.x - a.x, point.z - a.z) < 0.5)) {
+				// (As near as it gets: it stands there and looks, it does not run on the spot against a wall.)
+				this.stuck = 0;
+				this.pacesAt = null;
+				this.waits(s, goal);
+				return false;
+			}
+		} else if (!this.direct) {
+			// (It has not thought about it yet.)
+			this.waits(s, goal);
+			return false;
 		}
 
 		this.step(s, point, speed);
@@ -569,6 +593,25 @@ public abstract class Foe implements Brain {
 		}
 
 		return false;
+	}
+
+	/** Whether it can open a door. */
+	public boolean hands() {
+		return true;
+	}
+
+	/** Nothing leads any nearer to where it wants to go just now. */
+	protected void waits(VoyageSession s, Vec3 goal) {
+		if (!this.faced) {
+			this.face(goal.add(0.0, 1.0, 0.0), 9.0F);
+		}
+
+		this.faced = false;
+	}
+
+	/** Where it does not go though there is a floor (a beast: through doors, into people's rooms); null: anywhere. */
+	protected Ways.@Nullable Shut shut(VoyageSession s) {
+		return null;
 	}
 
 	/** At a ladder on its way: on to it, up or down to where it can stand again. */
@@ -612,7 +655,7 @@ public abstract class Foe implements Brain {
 
 	/** Whether it knows of no way to where it wants to go. */
 	protected final boolean noWay() {
-		return !this.direct && this.way == null;
+		return !this.direct && (this.way == null || this.cut);
 	}
 
 	/** Stuck again at the same spot (on a cart, between crates): the other side next time, and at last a hop out of it. */
@@ -640,9 +683,8 @@ public abstract class Foe implements Brain {
 		if (way != null) {
 			for (Vec3 at : way) {
 				if (at.distanceTo(a.pos()) > 1.3 && at.y < a.y + 0.6) {
-					a.x = at.x;
-					a.y = at.y;
-					a.z = at.z;
+					// (It climbs out, for everybody to see; it is not suddenly there.)
+					this.body.up(at);
 					break;
 				}
 			}
@@ -817,6 +859,11 @@ public abstract class Foe implements Brain {
 				}
 			}
 
+			if (left == SWING && this.swings()) {
+				// (So that what one sees arrives when it hurts, not a moment later.)
+				a.act("strike." + blow.name());
+			}
+
 			if (left <= 0) {
 				this.struck = true;
 				a.act("strike." + blow.name());
@@ -829,6 +876,11 @@ public abstract class Foe implements Brain {
 			this.next = this.now + s.difficulty().ticks(this.kind.rest() + random(s).nextInt(Math.max(1, this.kind.rest())), s.difficulty().cooldown);
 			this.cancel();
 		}
+	}
+
+	/** Whether its arm needs a moment from the end of the wind-up until it has reached the player. */
+	protected boolean swings() {
+		return false;
 	}
 
 	/** The blow falls. */
@@ -919,36 +971,78 @@ public abstract class Foe implements Brain {
 		return Math.abs(Mth.wrapDegrees(from - this.actor.yaw)) <= wide;
 	}
 
+	/**
+	 * What a hit does to it besides hurting, as with everything that lives in this game: it is thrown back a little by each one, by a full stroke off its feet
+	 * for a moment. A full stroke (or enough small ones) makes it stagger too, so that it does nothing for a moment; quick strokes one after the other do not
+	 * hold it for ever: after the second time it stands firm, gets out of reach and answers.
+	 */
 	private void shake(VoyageSession s, Hit hit, float damage, float from) {
 		Actor a = this.actor;
-		this.shaken += damage * (hit.heavy() ? 1.4F : 1.0F);
+		int now = s.time();
+		this.shaken += damage * (hit.heavy() ? 1.4F : 0.8F);
 		boolean winding = this.blow != null && !this.struck;
 
-		if (s.time() - this.staggerAt > 70) {
+		if (now - this.staggerAt > 70) {
 			this.staggers = 0;
 		}
 
-		if (s.time() < this.firm || this.shaken < this.kind.poise() || winding && !hit.heavy() && this.kind.poise() > 5.0F) {
-			a.react(1, from, s.time());
+		if (now < this.firm || this.shaken < this.kind.poise() || winding && !hit.heavy() && this.kind.poise() > 5.0F) {
+			a.react(1, from, now);
+			this.knock(hit, false);
+			this.cry(s, false);
 			return;
 		}
 
 		this.shaken = 0.0F;
 		this.staggers++;
-		this.staggerAt = s.time();
-		a.react(hit.heavy() ? 3 : 1, from, s.time());
-		this.stun(s, hit.heavy() ? 15 : 9);
+		this.staggerAt = now;
+		a.react(hit.heavy() ? 3 : 1, from, now);
+		this.stun(s, hit.heavy() ? 13 : 8);
+		this.knock(hit, hit.heavy());
+		this.cry(s, true);
 
-		if (!this.body.held) {
-			this.body.push(a, hit.from(), hit.heavy() ? 0.3 : 0.14, 0.0);
-		}
-
-		if (this.staggers >= 3) {
+		if (this.staggers >= 2) {
 			// Not for ever: now it stands firm and answers.
 			this.staggers = 0;
-			this.firm = s.time() + 50;
+			this.firm = now + 55;
 			this.next = Math.min(this.next, this.stunned);
+			this.answers(s);
 		}
+	}
+
+	private void cry(VoyageSession s, boolean loud) {
+		if (s.time() - this.criedAt >= 9 && this.actor.health > 0.0F) {
+			this.criedAt = s.time();
+			this.cries(s, loud);
+		}
+	}
+
+	private int criedAt = -1000;
+
+	/** What one hears of it when it is hurt. */
+	protected void cries(VoyageSession s, boolean loud) {
+	}
+
+	/** Thrown back by a hit. */
+	private void knock(Hit hit, boolean far) {
+		if (this.body.held || this.body.climbing() || hit.kind() == Kind.FALL) {
+			return;
+		}
+
+		double share = 1.0 / Math.max(1.0, this.weight() * this.weight());
+
+		if (far) {
+			// (Measured beside a zombie: it is thrown two blocks by the same stroke, whoever wears armour a little less.)
+			this.body.push(this.actor, hit.from(), 0.27 * share, this.body.ground ? 0.28 * share : 0.0);
+		} else if (hit.kind() != Kind.BOLT) {
+			this.body.push(this.actor, hit.from(), 0.2 * share, this.body.ground ? 0.14 * share : 0.0);
+		} else {
+			this.body.push(this.actor, hit.from(), 0.16 * share, 0.0);
+		}
+	}
+
+	/** It has been struck twice in a row and has had enough of it. */
+	protected void answers(VoyageSession s) {
 	}
 
 	@Override

@@ -19,7 +19,10 @@ import org.jspecify.annotations.Nullable;
  * {@code type x y z dx dy dz}, the place as the area gives it. What goes from one point to another (a rope, a string of flags) is made fast at both
  * ends: such a line also says how it is turned then and its variant (see {@code CommonProps.span}). {@code type x y z gone}: there is no footing for it. A line that fits nothing any more does nothing.
  *
- * <p>{@code apart.txt} beside it moves things by a hair ({@code type x y z dx dy dz}, the place as it is after all that): what lies exactly in the
+ * <p>{@code out.txt} beside it moves things out of walls, roofs and each other ({@code type x y z dx dy dz}, the place as it is once it stands). Also
+ * measured ({@code PlanetPreview --free}, see {@code PropRoom}).
+ *
+ * <p>{@code apart.txt} moves things by a hair ({@code type x y z dx dy dz}, the place as it is after all that): what lies exactly in the
  * plane of a wall or of its neighbour flickers. Also measured ({@code PlanetPreview --apart}, see {@code PlanetFlicker}).
  */
 final class Settle {
@@ -33,11 +36,19 @@ final class Settle {
 	private static final Map<String, Move> MOVES = Boolean.getBoolean("sabercraft.unsettled") ? Map.of() : read("settle");
 	private static final Map<String, Move> HAIRS = Boolean.getBoolean("sabercraft.unsettled") || Boolean.getBoolean("sabercraft.unparted") ? Map.of() : read("apart");
 
+	private static final Map<String, Move> OUT = Boolean.getBoolean("sabercraft.unsettled") || Boolean.getBoolean("sabercraft.unfreed") ? Map.of() : read("out");
+
 	private Settle() {
 	}
 
 	static @Nullable Move move(String type, double x, double y, double z) {
 		return MOVES.isEmpty() ? null : MOVES.get(key(type, x, y, z));
+	}
+
+	/** How far a thing is moved out of the wall it would stick in (null: it stands free). */
+	static @Nullable Vec3 out(String type, double x, double y, double z) {
+		Move move = OUT.isEmpty() ? null : OUT.get(key(type, x, y, z));
+		return move == null ? null : move.by();
 	}
 
 	/** By how little a thing is moved so that it does not flicker (null: not at all). */

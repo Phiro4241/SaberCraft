@@ -454,6 +454,20 @@ public final class Fights implements Feature {
 
 	// --- What one asks of them --------------------------------------------------------------------------------------
 
+	/** The nearest one that is after the player now, on its feet and in the same place, or null. */
+	public static @Nullable Actor hunter(VoyageSession s) {
+		Actor nearest = null;
+
+		for (Actor actor : s.actors()) {
+			if (actor.brain instanceof com.phiro.sabercraft.voyage.fight.Foe foe && !foe.friendly() && foe.awake() && !actor.down() && !actor.hidden && actor.place.equals(s.place())
+					&& (nearest == null || actor.distance(s.pos()) < nearest.distance(s.pos()))) {
+				nearest = actor;
+			}
+		}
+
+		return nearest;
+	}
+
 	/** Whether everyone of the group is beaten (and there was someone, and nobody new of that name has come since). */
 	public static boolean cleared(VoyageSession s, String group) {
 		return s.has("tmp.cleared." + group) && alive(s, group) == 0;

@@ -32,6 +32,10 @@ final class Mesh {
 	static final int LIGHT_FIXED = 2;
 	/** Phase 17: a bit of the animation int: the quad is part of the rooms (dimmed with the ship's lights). */
 	static final int INSIDE = 1 << 16;
+	/** Phase 34: a bit of the animation int: whoever this belongs to has just been hurt (the red of the game's own creatures). */
+	static final int HURT = 1 << 17;
+
+	private static final int RED = OverlayTexture.pack(0, OverlayTexture.RED_OVERLAY_V);
 
 	float[] floats = new float[FLOATS * 64];
 	int[] ints = new int[INTS * 64];
@@ -266,7 +270,7 @@ final class Mesh {
 					colour = tint(colour, daylight[0], daylight[1], daylight[2]);
 				}
 
-				buffer.addVertex(this.point.x, this.point.y, this.point.z, colour, this.floats[o + 3], this.floats[o + 4], OverlayTexture.NO_OVERLAY,
+				buffer.addVertex(this.point.x, this.point.y, this.point.z, colour, this.floats[o + 3], this.floats[o + 4], (raw & HURT) == 0 ? OverlayTexture.NO_OVERLAY : RED,
 						this.ints[i + 4 + v], this.normal.x, this.normal.y, this.normal.z);
 			}
 		}

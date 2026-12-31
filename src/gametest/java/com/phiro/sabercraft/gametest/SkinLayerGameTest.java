@@ -290,6 +290,37 @@ public class SkinLayerGameTest implements FabricClientGameTest {
 				"the test skin is in use (" + (slim ? "slim" : "wide") + ")");
 	}
 
+	/**
+	 * For pictures of one's own figure: every part has a colour of its own, the head with its hair is red all over (and yellow in its second layer), so that a
+	 * limb with the wrong picture on it is seen at once. Arms are green to blue from the shoulder to the hand, their second layer has white stripes.
+	 */
+	static void loud(ClientGameTestContext context, boolean slim) {
+		context.runOnClient(client -> {
+			NativeImage image = testSkin(slim);
+			fill(image, 0, 0, 32, 16, 0xFFE01010);
+			fill(image, 32, 0, 64, 16, 0xFFFFD800);
+
+			for (int y = 16; y < 64; y++) {
+				for (int x = 0; x < 64; x++) {
+					int down = y % 16;
+
+					if (y >= 32 && !(x >= 16 && x < 48 && y >= 48)) {
+						// (The second layer: rings, open between them.)
+						image.setPixel(x, y, down % 4 == 0 ? 0xFFFFFFFF : 0);
+					} else if (image.getPixel(x, y) != 0) {
+						boolean arm = y < 32 ? x >= 40 : x >= 32;
+						boolean leg = y < 32 ? x < 16 : x < 32;
+						image.setPixel(x, y, arm ? 0xFF000000 | 255 - down * 14 << 8 | down * 16 : leg ? 0xFF602090 + down * 4 : 0xFF707070);
+					}
+				}
+			}
+
+			register(client, slim ? SLIM_SKIN : WIDE_SKIN, image);
+			register(client, CAPE, testCape());
+		});
+		useOwnSkin(context, slim);
+	}
+
 	/** A skin with a skin-colored base and a fully magenta second layer. */
 	private static NativeImage testSkin(boolean slim) {
 		NativeImage image = new NativeImage(64, 64, true);

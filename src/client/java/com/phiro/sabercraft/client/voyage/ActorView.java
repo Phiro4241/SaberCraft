@@ -65,7 +65,22 @@ public final class ActorView {
 		this.poseBefore = this.pose;
 	}
 
+	/** Great opponents show what a blow does to them in ways of their own. */
+	private static final java.util.Set<String> GREAT = java.util.Set.of("stroud", "crabmother", "oldtooth", "jorin", "warden");
+	/** For so long whoever was hurt is red (ticks), as every creature of the game. */
+	private static final int RED = 9;
+	private long hurtAt = -1000L;
+
+	/** Whether it has just lost health. */
+	public boolean hurt() {
+		return this.nowAt - this.hurtAt < RED && !GREAT.contains(this.model);
+	}
+
 	void receive(VoyageActorsPayload.Snap snap, long at) {
+		if (snap.health() < this.now.health() - 0.01F) {
+			this.hurtAt = at;
+		}
+
 		this.last = this.now;
 		this.lastAt = this.nowAt;
 		this.now = snap;

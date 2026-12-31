@@ -72,6 +72,8 @@ public final class Tea {
 				.hour(4.6, true)
 				.enter(s -> {
 					room(s);
+					Keeper.rises(s);
+					Keeper.wreck(s);
 					s.showNow("dusk.dark", true);
 					Dusk.follow(s, false);
 					host(s);
@@ -96,6 +98,7 @@ public final class Tea {
 				.music("music.voyage_thorne")
 				.enter(s -> {
 					room(s);
+					Keeper.open(s);
 					host(s);
 					s.unset("m9.sat");
 					Companions.stay(s, Dusk.mate(s), Where.of("dusk.deck.door"));

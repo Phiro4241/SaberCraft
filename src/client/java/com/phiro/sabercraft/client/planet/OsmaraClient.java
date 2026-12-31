@@ -34,6 +34,7 @@ public final class OsmaraClient {
 		OsmaraWorld.seen = OsmaraClient::overlays;
 		OsmaraModels.init();
 		OsmaraAir.init();
+		Shine.init();
 		Outside.init();
 		AirEffects.init();
 		ClientPlayNetworking.registerGlobalReceiver(PlanetStatePayload.TYPE, (payload, context) -> receive(payload));
@@ -123,6 +124,7 @@ public final class OsmaraClient {
 		}
 
 		OsmaraAir.tick();
+		Shine.tick(client);
 		Weather.tick(client);
 		FogSea.tick(client);
 		Motes.tick(client);

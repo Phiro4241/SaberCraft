@@ -16,6 +16,10 @@ public final class Quests {
 
 	static {
 		com.phiro.sabercraft.voyage.quest.QuestList.all().forEach(Quests::add);
+
+		if (!main().stream().map(quest -> quest.id).toList().equals(Missions.MAIN)) {
+			throw new IllegalStateException("The main missions are not those of Missions");
+		}
 	}
 
 	private static void add(Quest quest) {

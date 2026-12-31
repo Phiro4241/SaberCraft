@@ -2689,6 +2689,48 @@
       }
     ]
   },
+  "voyage.grunt": {
+    "subtitle": "subtitles.sabercraft.voyage.grunt",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/grunt1",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/grunt2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/grunt3",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "sabercraft:voyage/grunt4",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "voyage.grunt_helmet": {
+    "subtitle": "subtitles.sabercraft.voyage.grunt_helmet",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/grunt_helmet1",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/grunt_helmet2",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/grunt_helmet3",
+        "attenuation_distance": 22
+      },
+      {
+        "name": "sabercraft:voyage/grunt_helmet4",
+        "attenuation_distance": 22
+      }
+    ]
+  },
   "voyage.jaw_yelp": {
     "subtitle": "subtitles.sabercraft.voyage.jaw_yelp",
     "sounds": [

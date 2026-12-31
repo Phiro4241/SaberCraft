@@ -63,6 +63,9 @@ abstract class Beast {
 	private double driftX;
 	private double driftZ;
 	private float still;
+	/** What is dead comes to rest: 0 while it lives and falls, 1 when nothing on it moves any more. */
+	private float rest;
+	private float beat;
 
 	Beast(ActorView a, int bones) {
 		this.seed = Math.abs(a.seed() * 31 + a.model.hashCode());
@@ -106,6 +109,11 @@ abstract class Beast {
 		return bump(in, 0.0F, length);
 	}
 
+	/** How much is left in it: 1 as long as it lives, 0 once it lies still. */
+	float life() {
+		return 1.0F - this.rest;
+	}
+
 	/** Easing towards {@code on}, faster in than out. */
 	float to(float value, boolean on, float in, float out) {
 		return !this.begun ? on ? 1.0F : 0.0F : ease(value, on ? 1.0F : 0.0F, this.dt * (on ? in : out));
@@ -124,7 +132,10 @@ abstract class Beast {
 		float now = a.time;
 		this.dt = this.begun ? Mth.clamp(now - this.clock, 0.0F, 0.1F) : 0.0F;
 		this.clock = now;
-		this.t = now + (this.seed % 977) * 0.13F;
+		// (Everything that moves by itself goes by this clock: it runs out in what lies dead.)
+		this.rest = !this.dead || this.down < 1.0F ? 0.0F : Math.min(1.0F, this.rest + this.dt * 0.9F);
+		this.beat = !this.begun || !this.dead ? now + (this.seed % 977) * 0.13F : this.beat + this.dt * (1.0F - this.rest);
+		this.t = this.beat;
 		this.scale = a.def.scale() * this.size;
 		double dx = a.x - this.lastX;
 		double dy = a.y - this.lastY;
@@ -193,6 +204,7 @@ abstract class Beast {
 
 		if (!this.begun) {
 			this.down = this.dead ? 1.0F : 0.0F;
+			this.rest = this.down;
 		}
 
 		if (this.dead) {

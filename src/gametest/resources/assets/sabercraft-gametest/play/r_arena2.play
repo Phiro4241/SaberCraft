@@ -1,0 +1,35 @@
+# The same after a skipped film, after a defeat in the cage, after leaving the world in it and after it: nobody is ever left inside.
+enter m9.cage c2.mate.rorrak,c2.hale.left,c2.taken.elin,skills
+easy
+lang de
+wait 20
+skip
+wait 30
+expect at:m9.cage
+expect tmp.w.dusk.warden.cage
+expect !tmp.w.dusk.warden.lift
+stands 1
+die
+wait 30
+expect tmp.w.dusk.warden.cage
+reload
+wait 40
+expect at:m9.cage
+expect tmp.w.dusk.warden.cage
+stands 1
+win 240 at:m9.rise
+until at:m9.rise 20
+wait 20
+quit; wait 40; again
+wait 40
+expect !tmp.w.dusk.warden.cage
+stands 1
+shot arena2_1
+look @warden; wait 4; shot arena2_2
+reload
+wait 40
+expect !tmp.w.dusk.warden.cage
+route dusk.deck.2 60
+route dusk.deck.door 40
+route dusk.observation 30
+until at:m9.chairs 20

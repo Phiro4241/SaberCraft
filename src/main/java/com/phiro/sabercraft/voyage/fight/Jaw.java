@@ -1,5 +1,7 @@
 package com.phiro.sabercraft.voyage.fight;
 
+import java.util.List;
+
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -9,11 +11,15 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Force;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.VoyageSession;
+import com.phiro.sabercraft.voyage.Ways;
 
 /**
  * Phase 34: a fogjaw. The pack circles in the fog, comes nearer, one of them (never all) ducks and
  * leaps; the others go on circling. Light keeps them off: they do not enter the shine of a lamp,
  * and a blade just lit makes them start back for a moment. Alone at last, they run.
+ *
+ * <p>They stay out in the open: not through a door, not into people's rooms. Whoever stands behind a wall or in a house is waited for round about, and after
+ * a while (if nothing else drives them) they lose interest.
  */
 public final class Jaw extends Foe {
 	/** Bit of {@link Actor#state}: the fog stands over it, it swims. */
@@ -30,6 +36,15 @@ public final class Jaw extends Foe {
 	/** Somebody else it is after (null: the player). */
 	private @Nullable Actor prey;
 	private static final int BITE = 34;
+	/** Which way it goes round just now (null: neither way is free), and when it looks again. */
+	private double drift = Double.NaN;
+	private int looksAt;
+	/** It cannot get at them: where it waits, until when, and until when it does not try again. */
+	private @Nullable Vec3 lair;
+	private int lairUntil;
+	private int shutOut;
+	private Vec3 shutAt = Vec3.ZERO;
+	private int pressedAt;
 
 	public Jaw(Actor actor, FoeKind kind) {
 		super(actor, kind);
@@ -76,6 +91,30 @@ public final class Jaw extends Foe {
 	@Override
 	protected double weight() {
 		return 0.8;
+	}
+
+	@Override
+	protected Ways.@Nullable Shut shut(VoyageSession s) {
+		return Rooms.shut(s, this.actor, this.home);
+	}
+
+	@Override
+	public boolean hands() {
+		return false;
+	}
+
+	@Override
+	protected void cries(VoyageSession s, boolean loud) {
+		s.sound("voyage.jaw_yelp", this.actor.eye(), loud ? 0.8F : 0.5F, 1.12F + random(s).nextFloat() * 0.25F);
+	}
+
+	/** Struck twice it springs back out of reach, and comes again. */
+	@Override
+	protected void answers(VoyageSession s) {
+		this.pressing = false;
+		this.ring = 6.5;
+		this.next = s.time() + 30 + random(s).nextInt(16);
+		this.body.push(this.actor, s.pos(), 0.22, this.body.ground ? 0.26 : 0.0);
 	}
 
 	@Override
@@ -140,6 +179,18 @@ public final class Jaw extends Foe {
 			s.sound(random(s).nextInt(3) == 0 ? "voyage.jaw_bark" : "voyage.jaw_growl", a.eye(), 0.8F, 0.85F + random(s).nextFloat() * 0.3F);
 		}
 
+		// (Whoever comes out again, or down from there, is seen at once.)
+		if (this.shutOut > this.now && this.shutAt.distanceToSqr(at) > 6.0 && Math.floorMod(this.now + a.id, 8) == 0 && !this.shut(s).at(at.x, at.y, at.z) && Senses.clear(s, a.eye(), target.eye(s))) {
+			this.shutOut = this.now;
+			this.next = Math.min(this.next, this.now + 10);
+		}
+
+		if (this.shutOut > this.now) {
+			this.pressing = false;
+			this.lurk(s, at, target);
+			return;
+		}
+
 		int most = Math.max(1, s.difficulty().ordinal() + 1);
 		boolean turn = this.pressing || !lit && this.now >= this.next && this.squad.pressing(a) < most && this.ring < 6.5;
 
@@ -149,17 +200,29 @@ public final class Jaw extends Foe {
 			return;
 		}
 
+		if (!this.pressing) {
+			this.pressedAt = this.now;
+		}
+
 		this.pressing = true;
 
 		if (distance > 5.2 || target.player() && !Senses.sees(s, a.eye())) {
 			this.go(s, at, this.kind.run() * 0.9, 1.0);
+
+			if (this.noWay() && this.now - this.pressedAt > 30 || this.now - this.pressedAt > 200) {
+				// (A wall, a house, a roof: no way in. It does not run against that for ever.)
+				this.shutOut = this.now + 90 + random(s).nextInt(80);
+				this.shutAt = at;
+				this.lair = null;
+			}
+
 			return;
 		}
 
 		this.face(target.eye(s), 16.0F);
 		FightData d = FightData.of(s);
 
-		if (this.now >= this.next && (!target.player() || this.now - d.blowAt >= 9)) {
+		if (this.now >= this.next && (!target.player() || this.now - d.blowAt >= 9 && !Blow.mercy(s))) {
 			this.begin(s, this.kind.blows().get(distance > 2.2 ? 0 : 1));
 			s.sound("voyage.jaw_growl", a.eye(), 1.0F, 1.25F);
 		}
@@ -200,21 +263,91 @@ public final class Jaw extends Foe {
 
 	private void round(VoyageSession s, Vec3 at, double distance, double wanted) {
 		Actor a = this.actor;
-		double dx = (a.x - at.x) / distance;
-		double dz = (a.z - at.z) / distance;
 
-		if (this.body.blocked || (this.now + a.id * 31) % 140 == 0) {
+		if (distance > wanted + 6.0) {
+			if (this.go(s, at, this.kind.run(), wanted) || !this.noWay()) {
+				return;
+			}
+
+			this.shutOut = this.now + 90 + random(s).nextInt(80);
+			this.shutAt = at;
+			return;
+		}
+
+		if ((this.now + a.id * 31) % 140 == 0) {
 			this.left = !this.left;
 		}
 
-		double side = this.left ? 1.0 : -1.0;
 		double out = Mth.clamp((wanted - distance) * 0.5, -1.2, 1.2);
-		Vec3 to = new Vec3(a.x + dx * out * 3.0 - dz * side * 2.5, a.y, a.z + dz * out * 3.0 + dx * side * 2.5);
 
-		if (distance > wanted + 6.0) {
-			this.go(s, at, this.kind.run(), wanted);
-		} else {
-			this.step(s, to, this.kind.run() * 0.62);
+		if (this.now >= this.looksAt || this.body.blocked) {
+			// Which way is free: first the one it is going, outwards or inwards as it likes, then just round, then the other way about.
+			this.looksAt = this.now + 5;
+			this.drift = Double.NaN;
+			Ways ways = s.ways(a.place);
+			Ways.Shut shut = this.shut(s);
+
+			for (int i = 0; i < 6 && Double.isNaN(this.drift); i++) {
+				double way = i % 3 == 0 ? out : i % 3 == 1 ? 0.0 : -out;
+				Vec3 to = this.beside(at, distance, way);
+
+				if (ways.straight(a.pos(), this.ground(s, to, to), shut)) {
+					this.drift = way;
+				} else if (i == 2) {
+					this.left = !this.left;
+				}
+			}
+		}
+
+		if (Double.isNaN(this.drift)) {
+			// A corner: out of it, to some other place round about.
+			this.lurk(s, at, this.target(s));
+			return;
+		}
+
+		this.step(s, this.beside(at, distance, this.drift), this.kind.run() * 0.62);
+	}
+
+	/** A few steps on round whoever it hunts, and so much further out. */
+	private Vec3 beside(Vec3 at, double distance, double out) {
+		Actor a = this.actor;
+		double dx = (a.x - at.x) / distance;
+		double dz = (a.z - at.z) / distance;
+		double side = this.left ? 1.0 : -1.0;
+		return new Vec3(a.x + dx * out * 2.0 - dz * side * 2.2, a.y, a.z + dz * out * 2.0 + dx * side * 2.2);
+	}
+
+	/** Waits for them where it can stand: goes to one place round about and to another, and looks at where they are. */
+	private void lurk(VoyageSession s, Vec3 at, Target target) {
+		Actor a = this.actor;
+
+		if ((this.lair == null || this.now > this.lairUntil) && FightData.of(s).mayPath(s)) {
+			Ways ways = s.ways(a.place);
+			Ways.Shut shut = this.shut(s);
+			this.lair = a.pos();
+			this.lairUntil = this.now + 60 + random(s).nextInt(80);
+
+			for (int i = 0; i < 5; i++) {
+				double turn = Math.atan2(a.z - at.z, a.x - at.x) + (random(s).nextDouble() - 0.5) * 2.6;
+				double off = 6.0 + random(s).nextDouble() * 5.0;
+				Vec3 to = this.ground(s, new Vec3(at.x + Math.cos(turn) * off, a.y, at.z + Math.sin(turn) * off), at);
+
+				if (to == at || shut.at(to.x, to.y, to.z)) {
+					continue;
+				}
+
+				List<Vec3> way = ways.approach(a.pos(), to, 500, false, shut);
+
+				if (way != null && !way.isEmpty() && way.getLast().distanceTo(to) < 1.5) {
+					this.lair = to;
+					break;
+				}
+			}
+		}
+
+		if (this.lair == null || this.go(s, this.lair, this.kind.run() * 0.5, 0.8)) {
+			this.face(target.eye(s), 8.0F);
+			this.faced = false;
 		}
 	}
 

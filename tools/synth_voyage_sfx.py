@@ -738,6 +738,32 @@ def jaw_bite(rng, i):
     return x
 
 
+def grunt(rng, i):
+    """Somebody who has been struck: air knocked out of them, hardly a voice."""
+    long = (.24, .19, .28, .21)[i]
+    t = axis(long)
+    base = (128, 142, 118, 135)[i]
+    pitch = curve(t, [(0, base * 1.05), (long * .2, base * 1.3), (long, base * .78)])
+    mouth = curve(t, [(0, 480), (long * .3, (680, 610, 640, 560)[i]), (long, 420)])
+    x = throat(pitch, [(mouth, 130, 1), (mouth * 1.75, 190, .55), (2450, 380, .22), (3500, 600, .1)], rng, .9, .42, .85) * arch(t, long, .16, .55)
+    return x + .16 * hiss(long, 500, 4200, rng, -2) * arch(t, long, .3, .8)
+
+
+@sound("grunt", .4, 4, range_=20, subtitle=True)
+def grunt_(rng, i):
+    return grunt(rng, i)
+
+
+@sound("grunt_helmet", .4, 4, range_=22, subtitle=True)
+def grunt_helmet(rng, i):
+    """The same out of a helmet's little loudspeaker, with the click of its switch behind."""
+    x = shape(grunt(rng, i), chain(high(420), low(3100)))
+    x = saturate(x / max(1e-6, np.abs(x).max()), 1.0)
+    y = np.concatenate([x, np.zeros(int(.07 * RATE))])
+    put(y, len(x) / RATE + .012, hiss(.012, 1400, 5200, rng) * np.linspace(1, 0, int(.012 * RATE)), .12)
+    return y
+
+
 @sound("jaw_yelp", .35, 2, range_=24, subtitle=True)
 def jaw_yelp(rng, i):
     t = axis(.42)
