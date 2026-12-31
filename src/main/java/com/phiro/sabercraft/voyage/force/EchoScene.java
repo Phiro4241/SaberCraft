@@ -98,6 +98,14 @@ public final class EchoScene {
 		}
 	}
 
+	/** For the tests: when each line begins, and when the scene is over ({@code ""}). */
+	List<java.util.Map.Entry<String, Integer>> linesForTest() {
+		List<java.util.Map.Entry<String, Integer>> lines = new ArrayList<>();
+		this.steps.stream().filter(step -> !step.says.isEmpty()).sorted(java.util.Comparator.comparingInt(Step::at)).forEach(step -> lines.add(java.util.Map.entry(step.says, step.at)));
+		lines.add(java.util.Map.entry("", this.lasts > 0 ? this.lasts : this.last));
+		return lines;
+	}
+
 	private String key(String name) {
 		return "echo." + this.point.id + "." + name;
 	}

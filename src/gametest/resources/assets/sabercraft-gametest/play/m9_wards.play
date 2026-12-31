@@ -17,7 +17,7 @@ through 1 1 1
 expect m9.corin.tap
 until at:m9.archive 10
 tp dusk.hall.3 0 0 -8; wait 20; tp dusk.archive 14 0 -3; look 90 5; wait 20; shot m9i_9
-until tmp.m9.archive 20
+draw; win 90 tmp.cleared.north; route dusk.post.8 30; until tmp.m9.archive 20
 tp dusk.archive 1 0 -1; wait 50; look dusk.archive.desk; shot m9i_10
 use m9.file; wait 40; shot m9i_11; through
 use m9.table; through

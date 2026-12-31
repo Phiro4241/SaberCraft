@@ -178,6 +178,7 @@ Before Phase 13 the cooldowns were shorter (B1 5 s, Chopper 15 s, BB-8 20 s, pro
 | `planet_transition_seconds` | `2.0` | Seconds a newly chosen planet takes to fade in over the old sky. |
 | `music` | `true` | Background music of SaberCraft, instead of the vanilla music. |
 | `music_volume` | `0.6` | Volume of the SaberCraft music, 0..1, on top of the master and music sliders. |
+| `voice_volume` | `1.0` | Volume of the spoken lines of Chapter 2 (films and memories), 0..1, on top of the master and "Voice/Speech" sliders. `0` leaves only the subtitles. Menu: **Music**. |
 | `music_user_files` | `true` | Also play your own `.ogg` files from `config/sabercraft/music/<mood>/`. |
 | `music_crossfade_seconds` | `4.0` | Length of the crossfade between two pieces, in seconds. |
 | `music_stingers` | `true` | A short piece once after a won fight (victory) and when you fall (defeat), in both music modes. In the Star Wars mode only if there are files in `victory/` or `defeat/`. |

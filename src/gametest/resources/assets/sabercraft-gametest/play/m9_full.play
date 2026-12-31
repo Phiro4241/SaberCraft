@@ -22,7 +22,7 @@ until at:m9.archive 10
 die; wait 60; shot mFa_5
 expect at:m9.archive
 tp dusk.hall.3 0 0 -8; wait 20; tp dusk.archive 14 0 -3; look 90 5
-until tmp.m9.archive 20
+draw; win 90 tmp.cleared.north; route dusk.post.8 30; until tmp.m9.archive 20
 tp dusk.archive 1 0 -1; wait 30; use m9.file; through; use m9.table; through
 at 647 140 27.6 140 5; wait 5; use echo.m9.isa
 until m9.isa 40

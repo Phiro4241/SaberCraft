@@ -100,7 +100,7 @@ import com.phiro.sabercraft.voyage.Where;
  * skin wide|slim                       one's own figure with a loud skin: red hair, magenta second layer, blue and green limbs (nothing red may be seen on a limb)
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * voice m2.echo.3 [20]                 waits until that recorded line is heard (its end; -: until nobody speaks);  every one is in the log with its length
- * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins
+ * sounds / sounds log on|off           what has a channel in the sound engine now;  every sound as it begins;  sounds fair | held: nothing there twice, nothing begun in the pause (held: and it is the pause)
  * trace dax|off                        where somebody is and what they do, every half second, in the log
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
@@ -1166,9 +1166,20 @@ public final class VoyagePlay {
 					this.context.waitTick();
 				}
 			}
+			// (sounds fair: nothing has begun in the pause, no loop and no voice is there twice; sounds held: the same, and it is the pause.)
 			case "sounds" -> this.context.runOnClient(client -> {
 				if (first.equals("log")) {
 					SoundWatch.log(client, words[2].equals("on"));
+				} else if (first.equals("fair") || first.equals("held")) {
+					List<String> wrong = SoundWatch.wrong(client);
+
+					if (first.equals("held") != client.isPaused()) {
+						wrong.add(client.isPaused() ? "the game stands still" : "the game goes on");
+					}
+
+					if (!wrong.isEmpty()) {
+						throw new AssertionError(String.join("; ", wrong));
+					}
 				} else {
 					SaberCraft.LOGGER.info("PLAY sounds{}: {}", client.isPaused() ? " (paused)" : "", SoundWatch.now(client));
 				}
@@ -1250,7 +1261,7 @@ public final class VoyagePlay {
 	private static int key(String name) {
 		return switch (name) {
 			case "space" -> GLFW.GLFW_KEY_SPACE;
-			case "esc" -> GLFW.GLFW_KEY_ESCAPE;
+			case "esc", "escape" -> GLFW.GLFW_KEY_ESCAPE;
 			case "enter" -> GLFW.GLFW_KEY_ENTER;
 			case "shift" -> GLFW.GLFW_KEY_LEFT_SHIFT;
 			case "ctrl" -> GLFW.GLFW_KEY_LEFT_CONTROL;
@@ -1258,7 +1269,13 @@ public final class VoyagePlay {
 			case "up" -> GLFW.GLFW_KEY_UP;
 			case "down" -> GLFW.GLFW_KEY_DOWN;
 			case "alt" -> GLFW.GLFW_KEY_LEFT_ALT;
-			default -> name.toUpperCase(Locale.ROOT).charAt(0);
+			default -> {
+				if (name.length() != 1) {
+					throw new AssertionError("no such key: " + name);
+				}
+
+				yield name.toUpperCase(Locale.ROOT).charAt(0);
+			}
 		};
 	}
 

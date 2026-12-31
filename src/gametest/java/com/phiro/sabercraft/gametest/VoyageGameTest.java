@@ -26,7 +26,7 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  */
 public class VoyageGameTest implements FabricClientGameTest {
 	/** The menu's chapters, a mission from its first to its last stage with its boss, a side quest's end, the ways of the town, how a film is skipped, and what is checked without playing. */
-	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay", "u_skip", "checks");
+	private static final List<String> SHORT = List.of("u_chapters", "m3b", "u_replay", "u_skip", "c_rules", "checks");
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -49,6 +49,20 @@ public class VoyageGameTest implements FabricClientGameTest {
 
 		if ((only.isEmpty() || only.contains("r_stray")) && com.phiro.sabercraft.client.voyage.flight.StrayCheck.all(astray::add) > 0) {
 			throw new AssertionError(String.join("\n", astray.stream().filter(line -> line.startsWith("FAULT")).toList()));
+		}
+
+		// (Every recorded line has its words, its file and its time.)
+		List<String> spoken = new ArrayList<>();
+
+		if ((only.isEmpty() || only.contains("r_voices")) && com.phiro.sabercraft.voyage.force.VoiceCheck.all(spoken::add) > 0) {
+			throw new AssertionError(String.join("\n", spoken));
+		}
+
+		// (The large ones glide, whatever the frame rate.)
+		List<String> clock = new ArrayList<>();
+
+		if ((only.isEmpty() || only.contains("r_rise")) && com.phiro.sabercraft.client.voyage.ClockCheck.all(clock::add) > 0) {
+			throw new AssertionError(String.join("\n", clock));
 		}
 
 		// (And nobody flies through a hull, or through the walls of the wreck.)

@@ -68,7 +68,7 @@ public final class VoyageVoices {
 	}
 
 	static boolean german() {
-		return Minecraft.getInstance().getLanguageManager().getSelected().startsWith("de");
+		return com.phiro.sabercraft.client.lang.SaberLanguage.effective().startsWith("de");
 	}
 
 	/** Whoever speaks falls silent. */

@@ -762,7 +762,8 @@ final class DuskFit {
 		c.prop("dusk_case", 688.4, y, 36.0, 0.0F, 2);
 		c.prop("dusk_plant", 690.4, y, 32.8, 0.0F, 3);
 		wall(c, "bookcase", 694.0, y, 40.6, Direction.WEST, 0);
-		wall(c, "picture", 694.0, y + 1.3, 37.4, Direction.WEST, 0);
+		// (Beside the glass case, not before it: that is no wall.)
+		c.prop("picture", 686.5, y + 1.3, 37.6, Building.yaw(Direction.EAST), 0);
 		c.prop("dusk_lamp", 698.6, y, 42.6, 0.0F);
 		Building.light(c, 698.6, y + 2, 42.6, 11);
 		wall(c, "bookcase", 694.0, y, 42.6, Direction.WEST, 1);

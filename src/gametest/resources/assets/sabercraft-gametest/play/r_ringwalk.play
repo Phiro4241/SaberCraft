@@ -1,0 +1,7 @@
+# The way into the round after the film of the waking: beside the way two of the children stand for a moment, as in the ship (whoever has seen that knows them again later); then the talk.
+lang de
+enter m10.ring c2.taken.elin,m9.isa,skills
+wait 20; skip; wait 40; where; shot first_0; wait 80; where
+look @jorin; hold w; wait 20; where; shot first_1; until tmp.m10.first 6; where; release; wait 14; shot first_2; wait 10; shot first_3
+wait 60; shot first_4; wait 60; shot first_5
+look @jorin; hold w; until tmp.m10.said 12; release; wait 30; shot first_6; audit

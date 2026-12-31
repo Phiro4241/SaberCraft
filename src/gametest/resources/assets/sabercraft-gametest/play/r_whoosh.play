@@ -1,13 +1,16 @@
-# The sounds of the last fight: what goes on in the pause, after it, from phase to phase, at death, at the way out of the arena. Nothing may play twice, nothing go on in the pause but music.
+# The sounds of the last fight: what goes on in the pause, after it, from phase to phase, at death, at the way out of the arena. Nothing may play twice, nothing begin in the pause.
 lang de
 enter m10.hunter c2.taken.elin,m10.awake,skills
 wait 60; sounds log on; tough
-win 14 never; sounds
-key escape; wait 30; sounds; wait 60; sounds
-key escape; wait 20; sounds
-win 10 never; sounds; tough off; die; wait 12; sounds; wait 80; sounds
+bot 3 never; sounds fair; sounds
+key escape; wait 30; sounds held; sounds; wait 60; sounds held; sounds
+key escape; wait 20; sounds fair; sounds
+bot 3 never; sounds fair; tough off; die; wait 12; sounds fair; sounds; wait 80; sounds fair; sounds
 expect at:m10.hunter
-tough; win 300 at:m10.hush; wait 10; sounds
-key escape; wait 30; sounds; key escape; wait 10
-win 300 at:m10.tide; wait 40; sounds
+tough; win 300 at:m10.hush; wait 10; sounds fair; sounds
+win 300 at:m10.tide; wait 40; sounds fair; sounds
+# (in the second half of the song, and unarmed at the end)
+bot 3 never; key escape; wait 40; sounds held; sounds; key escape; wait 20; sounds fair; sounds
+enter m10.last c2.taken.elin,m10.awake,skills
+wait 60; tough; bot 2 never; key escape; wait 40; sounds held; sounds; key escape; wait 20; sounds fair; sounds
 sounds log off; quit; wait 40; sounds
