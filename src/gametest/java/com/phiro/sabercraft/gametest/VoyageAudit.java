@@ -193,6 +193,13 @@ final class VoyageAudit {
 			// (The body's yaw now; how far it has turned in all; since when; which way last; how often it has turned round.)
 			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, s.time(), 0.0, 0.0});
 			double d = Mth.wrapDegrees(a.yaw - t[0]);
+
+			if (Math.abs(d) > 45.0) {
+				// (Put there anew, as when the next stage begins behind the black.)
+				TURNS.remove(a.key);
+				continue;
+			}
+
 			t[0] = a.yaw;
 			t[1] += Math.abs(d);
 

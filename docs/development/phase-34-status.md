@@ -147,7 +147,7 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 | Shader packs | With a pack in use, wide veils of light and mist are left out (`OsmaraModels.veil`, `--veils` lists them): packs do not read how thin a face of the land is, and a ray of light was a white wall. |
 | Where one is set down | Going through all stages, `stages` also tells where the player would stand in something firm (`Stands.stuck`), and `marks travel.` looks at every place one can travel to. |
 | Flicker | Faces on one plane, glass, and water are drawn apart; `drift` in the scripts looks for the rest. |
-| Voices | Lines of films and memories are spoken, in German and English, where a recording exists; subtitle, lips and the length of the picture follow the recording (`docs/development/voices.md` lists what is missing). They have a volume of their own. |
+| Voices | 543 lines each in German and English: the films, the memories and the main conversations (`docs/development/voices.md` lists them, who speaks, and what is still only written). Subtitle, lips and the length of the picture follow the recording; radio, loudspeakers, droids, shells and halls each sound their own way. They have a volume of their own. `listen` in a script waits for every line of a conversation and fails if one is not heard to its end. |
 | Sound that goes on | What belongs to a movement ends with it (`Beds`), what belongs to a place stops when one leaves it, nothing begins a second time after a pause. `sounds fair` and `sounds held` in a script fail otherwise (`SoundWatch`). |
 | Guards | They stand by a plan, sleep, wake one another, search and calm down again; the goal says what the alarm changes. |
 | Fights against several | Only so many strike at a time. Clicking blindly still wins against one to three plain soldiers, but costs half to three quarters of the health; against heavier ones and mixed groups it loses more often than not (`mash` in a script measures it). |
@@ -162,6 +162,6 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
 - **A real graphics card.** Every picture and every measurement comes from a computer that draws with its processor. Frame rates on a player's machine were not measured.
-- **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), not heard by anybody.
+- **Listening.** Music and sounds were measured (loudness, peaks, loops without a click, when each begins and ends), and speech recognition compared every recorded line with its text; nobody has heard them.
 - **How long it takes and how hard it is** for somebody who plays it for the first time. The scripts know the way, and their fighter is not a person; the difficulty levels were tuned by its results. By hand it was played to the end of the main story, before the third rework (section 6).
 - **Other shader packs, and other mods** beside Fabric API, Mod Menu, YACL, Sodium and Iris.
