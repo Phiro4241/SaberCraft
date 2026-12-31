@@ -182,26 +182,32 @@ final class VoyageAudit {
 		}
 	}
 
+	/** Which way they looked, tick by tick (for the log). */
+	private static final Map<String, StringBuilder> YAWS = new HashMap<>();
+
 	/** Nobody who stands turns to and fro all the time: their feet step after the body, and that looks like walking on the spot. */
 	private static void turns(VoyageSession s) {
 		for (Actor a : s.actors()) {
 			if (a.hidden || a.down() || a.walking() || a.moved > 0.001F || a.brain != null || !s.on(a.place) || !person(a) || a.distance(s.pos()) > NEAR * 2.0) {
 				TURNS.remove(a.key);
+				YAWS.remove(a.key);
 				continue;
 			}
 
-			// (The body's yaw now; how far it has turned in all; since when; which way last; how often it has turned round.)
-			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, s.time(), 0.0, 0.0});
+			// (The body's yaw now; how far it has turned in all; within how many ticks; which way last; how often it has turned round.)
+			double[] t = TURNS.computeIfAbsent(a.key, k -> new double[] {a.yaw, 0.0, 0.0, 0.0, 0.0});
 			double d = Mth.wrapDegrees(a.yaw - t[0]);
 
 			if (Math.abs(d) > 45.0) {
 				// (Put there anew, as when the next stage begins behind the black.)
 				TURNS.remove(a.key);
+				YAWS.remove(a.key);
 				continue;
 			}
 
 			t[0] = a.yaw;
 			t[1] += Math.abs(d);
+			YAWS.computeIfAbsent(a.key, k -> new StringBuilder()).append(' ').append(Math.round(a.yaw));
 
 			if (Math.abs(d) > 0.4) {
 				if (d * t[3] < 0.0) {
@@ -211,15 +217,17 @@ final class VoyageAudit {
 				t[3] = d;
 			}
 
-			if (s.time() - t[2] >= 60) {
-				if (t[1] > 100.0 && t[4] >= 3) {
+			// (Counted here: the time of a stage stands still while a film runs.)
+			if (++t[2] >= 60.0) {
+				if (t[1] > 100.0 && t[4] >= 3 || t[1] > 45.0 && t[4] >= 5) {
 					String what = a.key + " (" + a.look + ") turns to and fro";
 					TOLD.put("turns " + a.key, what);
-					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: {} degrees in {} ticks, {} times round, act {}, film {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
-							Math.round(t[1]), s.time() - (long) t[2], Math.round(t[4]), a.act, s.filming(), s.stages().stream().map(Object::toString).toList());
+					SaberCraft.LOGGER.warn("AUDIT MARCH {} at {} {} {}: {} degrees in {} ticks, {} times round, act {}, film {} (stages {}):{}", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z),
+							Math.round(t[1]), Math.round(t[2]), Math.round(t[4]), a.act, s.filming(), s.stages().stream().map(Object::toString).toList(), YAWS.get(a.key));
 				}
 
 				TURNS.remove(a.key);
+				YAWS.remove(a.key);
 			}
 		}
 	}

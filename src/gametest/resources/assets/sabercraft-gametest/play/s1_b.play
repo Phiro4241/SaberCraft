@@ -83,6 +83,7 @@ wait 120
 shot s1b_home4
 reach s1.end 60
 wait 60
+goal s1.end
 shot s1b_end0
 use s1.sit
 talking 10

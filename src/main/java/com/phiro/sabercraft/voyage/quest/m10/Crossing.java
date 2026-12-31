@@ -44,6 +44,8 @@ public final class Crossing {
 		final double back;
 		final double side;
 		double speed;
+		/** How fast its bow is turning (degrees a tick). */
+		float turning;
 		/** Where it is going (radians, 0 = east, growing southwards), and to which side it last went round something. */
 		double course;
 		int round = 1;
@@ -194,9 +196,12 @@ public final class Crossing {
 			hull.z += Math.sin(boat.course) * boat.speed;
 			float yaw = (float) Math.toDegrees(boat.course) - 90.0F;
 
-			if (boat.speed > 0.05) {
-				hull.yaw += Mth.clamp(Mth.wrapDegrees(yaw - hull.yaw), -1.6F, 1.6F);
-			}
+			// (A bow is slow to begin a turn and slow to end it: the way round a rock is looked for anew every tick.)
+			float turn = boat.speed > 0.05 ? Mth.clamp(Mth.wrapDegrees(yaw - hull.yaw) * 0.08F, -1.6F, 1.6F) : 0.0F;
+			boat.turning += Mth.clamp(turn - boat.turning, -0.14F, 0.14F);
+			hull.yaw += boat.turning;
+		} else {
+			boat.turning = 0.0F;
 		}
 
 		// (The player's boat may have run into it.)

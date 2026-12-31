@@ -3,9 +3,11 @@ package com.phiro.sabercraft.gametest;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -22,6 +24,7 @@ import org.lwjgl.glfw.GLFW;
 
 import com.phiro.sabercraft.SaberCraft;
 import com.phiro.sabercraft.client.interior.ArrivalFilm;
+import com.phiro.sabercraft.client.lang.SaberLanguage;
 import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.client.voyage.FilmPlayer;
@@ -311,6 +314,13 @@ public final class VoyagePlay {
 		SaberCraft.LOGGER.info("PLAY {}: {}", name, VoyageAudit.through());
 		SaberCraft.LOGGER.info("JUMPS {}: {}", name, VoyageJumps.told());
 
+		// (An empty line on the screen where a text is missing.)
+		List<String> silent = SaberLanguage.askedInVainForTest().stream().filter(key -> key.startsWith(Script.PREFIX) && TOLD.add(key)).sorted().toList();
+
+		if (!silent.isEmpty()) {
+			this.problems.add(name + ": no text for " + String.join(", ", silent));
+		}
+
 		if (!this.problems.isEmpty()) {
 			String all = String.join("\n", this.problems);
 			// (The next script begins without them.)
@@ -319,6 +329,8 @@ public final class VoyagePlay {
 		}
 	}
 
+	/** Keys without a text that a script has been told of already. */
+	private static final Set<String> TOLD = new HashSet<>();
 	/** Pictures while a hand steers: their name, how many ticks apart, how many there are. */
 	private String album = "";
 	private int every = 60;

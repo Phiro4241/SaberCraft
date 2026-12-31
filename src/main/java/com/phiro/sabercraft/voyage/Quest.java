@@ -276,7 +276,7 @@ public final class Quest {
 			return this.part(id, session -> session.has(flag));
 		}
 
-		/** Its text on the screen changes: {@code goal.<quest>.<stage>.<what this gives>}. */
+		/** Its text on the screen changes: {@code goal.<quest>.<stage>.<what this gives>} (null or "": {@code goal.<quest>.<stage>}). */
 		public Stage words(Function<VoyageSession, String> words) {
 			this.words = words;
 			return this;
@@ -301,8 +301,8 @@ public final class Quest {
 
 		/** The text on the screen now, without what is added for those who do not get on. */
 		String line(VoyageSession session) {
-			String more = this.words == null ? null : this.words.apply(session);
-			return more == null ? this.text() : this.text() + "." + more;
+			String more = this.word(session);
+			return more.isEmpty() ? this.text() : this.text() + "." + more;
 		}
 
 		boolean plain(VoyageSession session) {
@@ -310,8 +310,12 @@ public final class Quest {
 				return this.plain != null;
 			}
 
+			return this.plain.contains(this.word(session));
+		}
+
+		private String word(VoyageSession session) {
 			String more = this.words == null ? null : this.words.apply(session);
-			return this.plain.contains(more == null ? "" : more);
+			return more == null ? "" : more;
 		}
 
 		public Stage hour(double hour) {

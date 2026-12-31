@@ -240,7 +240,7 @@ public final class Shore {
 		quest.stage("end")
 				.at(s -> s.has("s1.free") ? Where.map(534.4, 76.0, 442.6, 110.0F) : Where.map(537.2, 76.0, 441.2, 0.0F))
 				.goal(s -> s.has("s1.free") ? SEAT.at().add(0.0, 0.6, 0.0) : s.has("tmp.s1.told") || s.actor("bo") == null ? null : s.actor("bo").eye())
-				.words(s -> s.has("s1.free") ? "" : "landed")
+				.words(s -> s.has("s1.free") ? null : "landed")
 				.held()
 				.hour(4.9, true)
 				.weather(0.0F)
