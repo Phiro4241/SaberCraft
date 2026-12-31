@@ -94,8 +94,8 @@ public final class Wards {
 					Sentries.tick(s);
 					taps(s);
 				})
-				.talk("nurse", "m9.nurse")
-				.talk("corin", "m9.corin")
+				.talk("nurse", s -> Sentries.roused(s) ? "m9.nurse.later" : "m9.nurse")
+				.talk("corin", s -> Sentries.roused(s) ? "m9.corin.later" : "m9.corin")
 				.talk("oldpatient", "m9.oldpatient")
 				.use("m9.bed.1", s -> s.talk("m9.bed.1"))
 				.use("m9.bed.2", s -> s.talk("m9.bed.2"))

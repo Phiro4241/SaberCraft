@@ -99,9 +99,14 @@ final class Sentries {
 		}
 	}
 
+	/** There is fighting in the house: nobody has time for a talk. */
+	static boolean roused(VoyageSession s) {
+		return Fights.alarm(s, HOUSE) && !Fights.cleared(s, HOUSE) || Fights.alarm(s, NORTH) && !Fights.cleared(s, NORTH);
+	}
+
 	static void tick(VoyageSession s) {
 		State state = s.data(State.class, State::new);
-		boolean roused = Fights.alarm(s, HOUSE) && !Fights.cleared(s, HOUSE) || Fights.alarm(s, NORTH) && !Fights.cleared(s, NORTH);
+		boolean roused = roused(s);
 		talk(s, state, roused);
 
 		// Whoever came along keeps quiet as long as the player does, and helps as soon as it is no longer quiet.
@@ -145,7 +150,10 @@ final class Sentries {
 			}
 
 			if (roused) {
-				state.work.put(key, one.act);
+				if (!one.act.equals("cower")) {
+					state.work.put(key, one.act);
+				}
+
 				one.act("cower");
 			} else if (state.work.containsKey(key)) {
 				one.act(state.work.remove(key));

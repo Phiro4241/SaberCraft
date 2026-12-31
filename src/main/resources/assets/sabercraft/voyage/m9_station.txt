@@ -43,6 +43,15 @@ nurse: Weil ich glaube, dass wir hier etwas falsch machen. | Because I think tha
 @again
 nurse: Corin ist im hinteren Zimmer. Sei bitte leise. | Corin's in the back room. Please be quiet.
 
+# (While there is shooting in the house.)
+== m9.nurse.later
+nurse: Nicht jetzt! Erst müssen die Soldaten weg sein. | Not now! Not while the soldiers are here.
+-> END
+
+== m9.corin.later
+corin: Da draußen wird geschossen. Komm wieder, wenn es ruhig ist. | They're shooting out there. Come back when it's quiet.
+-> END
+
 == m9.oldpatient
 oldpatient: Schön ruhig hier, nicht wahr? | Nice and quiet here, isn't it?
 * Ja. | Yes.

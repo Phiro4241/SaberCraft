@@ -567,13 +567,14 @@ public final class Falcon {
 		int parts = 4;
 		// What glows leaves no trace in the depth: behind it all stands a dark shell, or the water and the lamps outside would
 		// be seen through the walls and through the door.
-		// (The five pieces overlap at the edges.)
+		// (The five pieces overlap at the edges. At the sides they end in the skirts round the opening: whoever stands beside the ramp
+		// would have them before the eyes.)
 		float back = 0.02F;
 		float over = 0.05F;
 		b.layer(Layer.SOLID).worldLight().fit(FAL_METAL_DARK).colour(0x5A544A);
-		b.quad(new Vector3f(x0 - back, high + over, in + over), new Vector3f(x0 - back, low + over, out - over), new Vector3f(x0 - back, 2.2F, out - over), new Vector3f(x0 - back, 2.2F, in + over), 0, 0, 1, 1,
+		b.quad(new Vector3f(x0 - back, high + over, in + over), new Vector3f(x0 - back, low + over, out - over), new Vector3f(x0 - back, 2.6F, out - over), new Vector3f(x0 - back, 2.6F, in + over), 0, 0, 1, 1,
 				new Vector3f(1.0F, 0.0F, 0.0F));
-		b.quad(new Vector3f(x1 + back, high + over, in + over), new Vector3f(x1 + back, low + over, out - over), new Vector3f(x1 + back, 2.2F, out - over), new Vector3f(x1 + back, 2.2F, in + over), 0, 0, 1, 1,
+		b.quad(new Vector3f(x1 + back, high + over, in + over), new Vector3f(x1 + back, low + over, out - over), new Vector3f(x1 + back, 2.6F, out - over), new Vector3f(x1 + back, 2.6F, in + over), 0, 0, 1, 1,
 				new Vector3f(-1.0F, 0.0F, 0.0F));
 		b.quad(new Vector3f(x0 - over, high + back, in + over), new Vector3f(x1 + over, high + back, in + over), new Vector3f(x1 + over, low + back, out - over), new Vector3f(x0 - over, low + back, out - over), 0, 0, 1, 1,
 				new Vector3f(0.0F, -1.0F, 0.0F));
