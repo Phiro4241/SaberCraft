@@ -196,7 +196,8 @@ final class OnTheRope {
 
 			Vec3 at = line.point(line.head - i * APART);
 			Vec3 ahead = line.point(line.head - i * APART + 0.7);
-			double step = one.pos().distanceTo(at);
+			// (On the stairs the line is above or below their feet: only how far they get counts for the legs.)
+			double step = Math.hypot(at.x - one.x, at.z - one.z);
 			// (The line is drawn straight from step to step: their feet are on the stairs, also where they stop.)
 			double floor = s.ways(Where.PLANET).ground(at.x, at.y, at.z, 0.62);
 			floor = Double.isNaN(floor) ? s.ways(Where.PLANET).ground(at.x, at.y, at.z, 1.1) : floor;
