@@ -145,6 +145,8 @@ public final class Room {
 		List<Actor> rests = new ArrayList<>();
 		List<Actor> rises = new ArrayList<>();
 		List<Actor> passers = new ArrayList<>();
+		List<Actor> strollers = new ArrayList<>();
+		List<Actor> cast = new ArrayList<>();
 		Map<Integer, Was> now = new HashMap<>();
 
 		// (A film ends as it begins: with a cut.)
@@ -186,8 +188,8 @@ public final class Room {
 			people.add(a);
 
 			if (walks || a.pose == Actor.Pose.RIDE) {
-				if (blind && s.film != null && a.quest.isEmpty() && a.walking() && a.track() == null) {
-					passers.add(a);
+				if (a.quest.isEmpty() && a.walking() && a.track() == null) {
+					(blind && s.film != null ? passers : strollers).add(a);
 				}
 
 				continue;
@@ -207,6 +209,10 @@ public final class Room {
 				rests.add(a);
 			} else if (put || before.at.distanceTo(a.pos()) > (a.moved + a.driven > 0.01F || before.walks ? JUMP : 0.15)) {
 				fresh.add(a);
+
+				if (put && !a.quest.isEmpty()) {
+					cast.add(a);
+				}
 			} else if (before.pose != a.pose && (up(before.pose) != up(a.pose) || a.pose == Actor.Pose.SIT) || before.walks && !up(a.pose)) {
 				(up(a.pose) ? rises : fresh).add(a);
 			} else if (before.walks || blind || s.film != null || s.time() % 10 == a.id % 10) {
@@ -238,6 +244,13 @@ public final class Room {
 
 		for (Actor a : passers) {
 			this.passes(a, people);
+		}
+
+		// (Somebody of the story is put there in the very moment in which somebody of the town goes past.)
+		for (Actor a : strollers) {
+			if (cast.stream().anyMatch(b -> Math.hypot(a.x - b.x, a.z - b.z) < 0.9)) {
+				this.passes(a, people);
+			}
 		}
 
 		if (moved || s.talk != null && !this.talked) {
@@ -771,7 +784,7 @@ public final class Room {
 		}
 	}
 
-	/** Somebody of the town is just on their way through the place a film cuts to: beside those it shows, not in them. */
+	/** Somebody of the town is just on their way through the place a film cuts to, or somebody of the story is put: beside those, not in them. */
 	private void passes(Actor a, List<Actor> people) {
 		Actor in = null;
 

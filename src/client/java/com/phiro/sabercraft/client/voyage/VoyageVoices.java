@@ -79,6 +79,15 @@ public final class VoyageVoices {
 		}
 	}
 
+	/** A line that is listened to again in the book (empty: enough of it). */
+	public static void again(String key) {
+		if (key.isEmpty()) {
+			talked();
+		} else {
+			talk(key, 0);
+		}
+	}
+
 	/** How long the recording of a line is that would be heard now (ticks; 0: it is only read). */
 	public static int heard(String key) {
 		return ImmersionConfig.get().voiceVolume <= 0.0F || Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.VOICE) <= 0.0F ? 0 : Voices.ticks(key, german());

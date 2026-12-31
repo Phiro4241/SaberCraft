@@ -13,6 +13,7 @@ import net.minecraft.util.Util;
 
 import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageSounds;
+import com.phiro.sabercraft.client.voyage.VoyageVoices;
 
 /**
  * Phase 34: puts a {@link Sheet} on the screen of the game. The world goes on behind it; the bar,
@@ -197,6 +198,16 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 
 		var event = kind.equals("box") ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value() : net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.value();
 		Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(event, Math.clamp(pitch, 0.5F, 2.0F), volume));
+	}
+
+	@Override
+	public void voice(String key) {
+		VoyageVoices.again(key);
+	}
+
+	@Override
+	public float spoken(String key) {
+		return VoyageVoices.heard(key) / 20.0F;
 	}
 
 	@Override

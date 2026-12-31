@@ -25,6 +25,15 @@ public abstract class Sheet {
 		default void note(String kind, float pitch, float volume) {
 		}
 
+		/** Says a line that has a recording (empty: falls silent). */
+		default void voice(String key) {
+		}
+
+		/** How long the recording of a line takes (seconds; 0: it is only read). */
+		default float spoken(String key) {
+			return 0.0F;
+		}
+
 		/** Tells the server what the player does. */
 		void send(String action, String text, CompoundTag data);
 

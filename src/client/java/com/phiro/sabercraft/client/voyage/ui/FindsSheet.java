@@ -20,6 +20,8 @@ final class FindsSheet extends Book {
 	private String chosen = kept;
 	/** Since when a shell speaks (below 0: silent). */
 	private float speaks = -1.0F;
+	/** Which of its lines was begun last. */
+	private int said;
 
 	@Override
 	protected String id() {
@@ -117,7 +119,7 @@ final class FindsSheet extends Book {
 			this.click();
 			this.chosen = on ? "" : id;
 			kept = this.chosen;
-			this.speaks = -1.0F;
+			this.quiet();
 			this.glideFrom("page", 0.0F);
 			this.top("text");
 		});
@@ -179,9 +181,12 @@ final class FindsSheet extends Book {
 			bottom -= 21.0F;
 			this.button("play", Words.of(this.speaks >= 0.0F ? "ui.shell.stop" : "ui.shell.play"), x0, this.by1 - 17.0F, this.bx1, this.by1, true, () -> {
 				this.click();
-				this.speaks = this.speaks >= 0.0F ? -1.0F : 0.0F;
 
 				if (this.speaks >= 0.0F) {
+					this.quiet();
+				} else {
+					this.speaks = 0.0F;
+					this.said = 0;
 					this.host.sound("voyage.sea_memory", 0.6F, 1.0F);
 					this.top("text");
 				}
@@ -254,16 +259,37 @@ final class FindsSheet extends Book {
 		float from = 0.4F;
 
 		for (int i = 1; i <= lines; i++) {
-			String words = Words.of("shell." + n + "." + i);
+			String key = "shell." + n + "." + i;
+			String words = Words.of(key);
+
+			// (Whoever has a recording is heard once more, too.)
+			if (this.said < i && this.speaks >= from) {
+				this.said = i;
+				this.host.voice(key);
+			}
+
 			float in = this.speaks < 0.0F ? 0.85F : Math.clamp((this.speaks - from) / 0.7F, 0.0F, 1.0F);
 			y = ink.block(words, x0, y, this.bx1 - x0 - 6.0F, Ink.tone(WORDS, in), BODY) + 3.0F;
-			from += 1.6F + words.length() * 0.055F;
+			from += Math.max(1.6F + words.length() * 0.055F, this.host.spoken(key) + 0.6F);
 		}
 
 		if (this.speaks > from + 1.0F) {
-			this.speaks = -1.0F;
+			this.quiet();
 		}
 
 		return y;
+	}
+
+	/** The shell is put down. */
+	private void quiet() {
+		if (this.speaks >= 0.0F) {
+			this.speaks = -1.0F;
+			this.host.voice("");
+		}
+	}
+
+	@Override
+	protected void gone() {
+		this.quiet();
 	}
 }
