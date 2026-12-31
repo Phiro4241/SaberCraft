@@ -1,2 +1,3 @@
-The recordings in this folder were made with ElevenLabs (https://elevenlabs.io) on its free plan.
-They are not covered by the MIT License of SaberCraft: non-commercial use only, with the attribution "elevenlabs.io".
+The recordings in this folder were made with ElevenLabs (https://elevenlabs.io). They are not covered by the MIT License of SaberCraft.
+Some were made on its free plan: non-commercial use only, with the attribution "elevenlabs.io". The others were made on a paid plan.
+Which is which: docs/development/voices.md in the repository of SaberCraft.

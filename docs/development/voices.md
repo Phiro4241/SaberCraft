@@ -2,119 +2,99 @@
 
 Written by `tools/voice_lines.py`. The recordings are part of the mod and play without a network; no access data is stored anywhere in this repository.
 
-- **Made with:** ElevenLabs (elevenlabs.io), model `eleven_v4`, free plan. Its terms ask for the attribution "elevenlabs.io" and allow non-commercial use only. The recordings are therefore **not** covered by the MIT License. For any commercial use (paid downloads, content behind a paywall) they have to be recorded anew on a paid plan.
+- **Made with:** ElevenLabs (elevenlabs.io), model `eleven_v4`. They are **not** covered by the MIT License of the code; the terms of ElevenLabs count, and those depend on the plan a recording was made on:
+  - **Paid plan (Starter):** 890 recordings. They may be used commercially, too, and need no attribution.
+  - **Free plan:** 196 recordings, made before. Non-commercial use only, with the attribution "elevenlabs.io"; a later subscription does not change that. For any commercial use (paid downloads, content behind a paywall) these have to be recorded anew.
+  - As long as recordings of the second kind are in the mod, their terms count for the mod as a whole.
 - **Who speaks:** adult voices only; the young figures are spoken by young adult voices, as in dubbing. The figure of the player has no voice on purpose.
-- **In the game:** `VoyageVoices` plays a line with its picture (films) or at the figure that says it (memories). Loudness: "Voices" in the music menu, besides the slider for voices of the game itself. Subtitles stay as they are and always last at least as long as the recording.
-- **Texts and takes belong together:** `voices.txt` keeps a mark of the words of every line. If a text is changed, its old recording is no longer played (test `VoicesTest`), and the line belongs on the list below again.
+- **In the game:** `VoyageVoices` plays a line with its picture (films), in the window of a conversation (`TalkScreen`), at the figure that says it (memories, calls), over the radio or out of a shell. Whoever goes on in a conversation before the end of a line ends its recording. Loudness: "Voices" in the music menu, besides the slider for voices of the game itself. Subtitles stay as they are and always last at least as long as the recording.
+- **Texts and takes belong together:** `voices.txt` keeps a mark of the words of every line. If a text is changed, its old recording is no longer played (test `VoiceCheck`), and the line belongs on the list below again. In two lines the recording leaves out the name of the player, which no recording can know.
 
 ## Making more
 
 1. Speak the missing lines, one take per voice, with the voices below, so that everybody keeps the voice they have.
-2. Put the takes into a folder outside of the repository (`raw/<take>.mp3`), note where each line begins and ends in `cuts.txt`.
-3. Run `tools/voice_lines.py FOLDER`: it cuts, evens out the loudness, adds the room and writes everything the game needs, and this list.
+2. Put the takes into a folder outside of the repository (`raw/<take>.mp3`), note where each line begins and ends in `cuts.txt`, and which takes were made on a paid plan in `paid.txt`.
+3. Run `tools/voice_lines.py FOLDER`: it cuts, evens out the loudness, adds the sound of the place and writes everything the game needs, and this list.
 
-## Spoken
+## Spoken: made on the paid plan
 
 | Voice | Language | Lines |
 | --- | --- | --- |
-| Dennis Hoffmann (`ACMp1hg7ZfMxI58VUD5N`) | de | `m6.night.3`, `m6.night.5` |
+| Achim (`1AE3v0DPQUkbdMdUf6T8`) | de | `s1.strand.1`, `s1.strand.2`, `s1.free.1`, `s1.free.2`, `s1.free.3`, `s1.black.1`, `s2.none.2`, `s2.none.4` |
+| Annabell Clear warm female (`NgJT2MH21QwkYX8nxGmP`) | de | `m9.choice.0`, `m9.choice.1`, `m9.choice.3`, `m9.choice.4`, `m9.choice.5`, `m9.choice.7`, `m9.choice.8`, `m9.choice.9`, `m9.choice.10`, `m9.choice.11`, `m9.choice.13` |
+| Christian Warm Authentic (`A3zVAMPSHAGDmSEDcIbz`) | de | `m1.home.1` |
+| Christoph Cold German precision (`ndyktyz9kUWVz5ifOP2H`) | de | `m3.bridge.1`, `m4.arrive.1`, `m4.arrive.2`, `m4.arrive.3`, `m4.arrive.4`, `m4.alarm.4`, `m4.left.2`, `m4.left.4`, `m4.left.6`, `m4.saved.3`, `m4.saved.5`, `m4.saved.7`, `m10.lift.hale`, `m8.jorin.elin.15` |
+| Clara West Documentary Journalism (`p3PXBllUMbQE3CpehWbA`) | de | `m7.noon.wait.1`, `m7.noon.wait.3`, `m7.noon.station.1`, `m7.noon.station.3`, `m7.noon.refuse.1` |
+| Daniel Conversational Podcast (`K8Fi559G4NntrHtqsKhK`) | de | `m7.off.2`, `s4.film.2` |
+| Dennis Hoffmann Mature (`ACMp1hg7ZfMxI58VUD5N`) | de | `m1.arrive.4`, `m4.alarm.2`, `m7.order.1`, `m7.order.2`, `m7.order.3`, `m7.order.4`, `m7.order.5` |
+| Emily E 90s Mystery Series (`pPxEiQyhsrf0EeoDNm25`) | de | `m1.wake.1`, `m1.arrive.2`, `m1.dive.2`, `m3.arrive.k`, `m4.arrive.5`, `m4.sleep.1`, `m7.noon.station.2`, `m7.noon.refuse.3`, `m7.noon.refuse.5`, `m10.lift.kestrel`, `m10.gate.shut`, `m10.mother.1`, `m10.mother.2`, `m10.mother.3`, `m10.deep.1`, `m10.deep.3`, `m10.hook.2`, `m10.hook.3`, `m10.hook.5`, `m10.hook.7` |
+| Eva Noir (`4MuEX3QivfST6ceCzwHf`) | de | `m9.thorne.1`, `m9.thorne.2`, `m9.thorne.3`, `m9.thorne.4`, `m9.thorne.5`, `m9.thorne.6`, `m9.thorne.8`, `m9.thorne.9`, `m9.thorne.11`, `m9.thorne.12`, `m9.thorne.13`, `m9.thorne.15`, `m9.thorne.16`, `m9.thorne.17`, `m9.thorne.18`, `m9.thorne.20`, `m9.thorne.21`, `m9.thorne.22`, `m9.thorne.23`, `m9.thorne.24`, `m9.thorne.25`, `m9.thorne.26`, `m9.thorne.28`, `m9.thorne.29`, `m9.thorne.31`, `m9.thorne.32`, `m9.thorne.33`, `m9.voice.ward`, `m9.voice.woken`, `m9.voice.quiet`, `m9.voice.again`, `m9.voice.down`, `m9.voice.reactor`, `m9.voice.hall`, `m9.voice.cage`, `m9.voice.rise`, `m7.voice.1`, `m7.voice.2`, `m7.voice.2b`, `m7.voice.3`, `m7.voice.4`, `m7.voice.4b`, `m7.voice.5`, `m7.voice.6`, `m7.voice.7`, `m9.flight.2`, `m9.core.1`, `m9.core.2`, `m9.core.2b`, `m9.core.2c`, `m9.core.3`, `m9.core.4`, `m10.awake.1`, `m10.awake.3`, `m10.awake.6`, `m10.awake.8`, `m9.after.0`, `m9.after.1`, `m9.after.2`, `m9.after.4`, `m9.after.5`, `m9.after.7`, `m9.after.8`, `m9.after.9`, `m9.after.11`, `m9.after.13`, `m9.after.17`, `m9.after.20` |
+| Friedrich Warm Mature German Male (`xnSx1kqbdexKyZjk3726`) | de | `m1.tone.1`, `m2.tower.1`, `m2.tower.2`, `m2.tower.3`, `m8.film.oswin1`, `m8.film.oswin2`, `m8.film.tam` |
+| Hannah Warm lively conversational (`zvyy63RNSf5TkjmNRMDJ`) | de | `m1.home.2`, `shell.3.1`, `shell.3.2`, `shell.3.3` |
+| Irene Wise Confident (`6BJSwM3QRbAChpMT6OLF`) | de | `m8.jorin.wenna.12`, `m8.jorin.wenna.15`, `m8.jorin.wenna.18`, `m8.jorin.wenna.20`, `m8.jorin.wenna.21`, `m8.jorin.wenna.22`, `m6.wenna.1`, `m6.wenna.3`, `m6.wenna.4`, `m6.wenna.5`, `m6.wenna.6`, `m6.wenna.9`, `m6.wenna.who.0`, `m6.wenna.who.1`, `m6.wenna.who.2`, `m6.wenna.who.4`, `m6.wenna.who.5`, `m6.wenna.who.7`, `m6.wenna.who.9`, `m6.wenna.us.0`, `m6.wenna.us.1`, `m6.wenna.us.2`, `m6.wenna.us.3`, `m6.wenna.us.4`, `m6.wenna.us.5`, `m6.wenna.us.6`, `m6.wenna.us.8`, `m6.wenna.choice.1`, `m6.wenna.choice.2`, `m6.wenna.choice.4`, `m6.wenna.choice.6`, `m6.wenna.night.2`, `m6.wenna.night.3`, `m6.wenna.night.4`, `m6.wenna.night.5`, `m6.wenna.night.6`, `m6.wenna.night.7`, `m6.wenna.back.0`, `m6.wenna.back.1`, `m6.wenna.back.3`, `m6.wenna.back.4`, `m6.wenna.back.5`, `m6.wenna.back.7`, `m6.wenna.back.8`, `m6.wenna.him.0`, `m6.wenna.him.1`, `m6.wenna.him.2`, `m6.wenna.him.3`, `m6.wenna.him.5`, `m6.wenna.him.6`, `m6.wenna.him.7`, `m6.lamp.1`, `m6.lamp.2`, `m6.lamp.4`, `m6.lamp.5`, `m6.lamp.6`, `m6.lamp.8`, `m6.lamp.lit.0`, `m6.lamp.lit.3`, `m6.lamp.lit.5`, `m6.lamp.lit.7`, `m6.lamp.dark.0`, `m6.lamp.dark.2`, `m6.lamp.dark.4`, `m6.lamp.dark.5`, `m2.top.1`, `m2.light.1`, `m2.light.2`, `m8.film.name`, `m8.film.wenna1`, `m8.film.wenna2`, `m8.film.wenna3`, `m10.awake.wenna`, `m10.quay.4`, `m10.home.wenna`, `m10.quay.wenna`, `m10.deep.wenna`, `m10.hook.10`, `s2.none.1`, `s2.none.3` |
+| Jonas Trustworthy Friendly (`9HyzfgpuRn1BjENFYeCI`) | de | `m5.trap.1`, `m5.trap.2`, `m5.trap.3`, `m5.trap.4`, `m5.trap.5`, `m5.trap.6` |
+| Kai Friendly German Assistant (`Lpyy3sUOCv1eykfuAxty`) | de | `s3.next.2`, `s3.next.3`, `s3.next.4`, `s3.next.5`, `s3.beat.6` |
+| Kimi Reliable Friend (`oZ93adalcGPeqhpETMt5`) | de | `m3.arrive.1`, `m3.arrive.2`, `m3.glint.3`, `m10.lift.tamsin` |
+| Lisa (`fnEWQRqybvtowAMZuhpV`) | de | `m1.home.3`, `m7.off.4`, `m7.noon.refuse.2`, `m8.speech.1`, `m8.speech.2`, `m8.speech.3`, `m8.speech.4`, `m8.film.eight`, `m8.film.sefa`, `m8.jorin.elin.2`, `m8.jorin.wenna.2` |
+| Lorenz Beck Deep Warm Captivating (`ouunbG5xVVZXKLq4Cigw`) | de | `m7.tall.1`, `m7.tall.2`, `m7.tall.3`, `m7.noon.refuse.4`, `m9.flight.strike` |
+| Lucy Fennek Young Anime Cartoon (`mYQowu6GUlbnKXMXxuTG`) | de | `m4.room.1`, `m4.room.2`, `m4.room.3`, `m4.alarm.1`, `m4.left.1`, `m4.left.3`, `m4.left.5`, `m4.left.7`, `m4.saved.1`, `m4.saved.2`, `m4.saved.4`, `m4.saved.6`, `m8.film.elin`, `m8.film.elin1`, `m8.film.elin2`, `m8.film.elin3`, `m8.jorin.elin.18`, `m8.jorin.elin.20`, `m8.jorin.elin.23`, `m8.jorin.elin.24`, `m8.jorin.wenna.10`, `m8.jorin.wenna.19`, `m10.awake.elin`, `m10.home.elin`, `m10.quay.elin`, `m10.deep.elin`, `m10.deep.2`, `m10.hook.9` |
+| Merle Fresh and Natural (`QXHnki3JKYlV5gTqZISB`) | de | `m2.start.1`, `m2.start.2`, `m7.cloth.1`, `m7.cloth.2`, `m7.cloth.3`, `m7.cloth.4`, `m7.cloth.5`, `m7.off.1`, `s4.film.1`, `s4.film.3` |
+| Philipp (`FFxOzjvwsscARJlhbn9n`) | de | `m10.jorin.6`, `m10.jorin.7`, `m10.jorin.8`, `m10.jorin.9`, `m10.jorin.10`, `m10.jorin.13`, `m10.jorin.14`, `m10.jorin.17`, `m10.jorin.18`, `m10.jorin.20`, `m10.jorin.22`, `m10.jorin.23`, `m10.jorin.25`, `m5.ring.face.0`, `m5.ring.face.1`, `m5.ring.face.3`, `m5.ring.face.4`, `m5.ring.face.5`, `m5.ring.face.6`, `m5.ring.face.7`, `m5.ring.face.9`, `m5.ring.face.10`, `m5.ring.face.11`, `m5.ring.list.1`, `m5.ring.list.2`, `m5.ring.list.4`, `m5.ring.list.5`, `m5.ring.tea.0`, `m5.ring.tea.1`, `m5.ring.tea.3`, `m5.ring.tea.4`, `m5.ring.tea.5`, `m5.ring.tea.6`, `m5.ring.tea.7`, `m5.ring.tea.8`, `m5.ring.tea.9`, `m5.ring.tea.10`, `m5.ring.tea.11`, `m5.ring.disarmed.1`, `m5.ring.disarmed.2`, `m5.ring.disarmed.3`, `m5.ring.again.1`, `m5.ring.1`, `m5.ring.2`, `m5.ring.3`, `m5.ring.4`, `m5.ring.lamps.0`, `m5.ring.lamps.1`, `m5.ring.lamps.3`, `m5.ring.lamps.4`, `m5.ring.sit.0`, `m5.ring.sit.1`, `m5.ring.sit.3`, `m5.ring.sit.4`, `m5.ring.sit.5`, `m5.ring.sit.7`, `m5.ring.sit.8`, `m5.ring.sit.10`, `m5.ring.sit.11`, `m5.ring.sit.12`, `m5.ring.song.0`, `m5.ring.song.1`, `m5.ring.song.2`, `m5.ring.song.5`, `m5.quake.1`, `m5.quake.2`, `m5.quake.3`, `m5.quake.5`, `m10.awake.2`, `m10.awake.4`, `m10.awake.5`, `m10.awake.5b`, `m10.awake.7`, `m10.awake.9`, `m10.home.1`, `m10.quay.1`, `m10.quay.2`, `m10.home.2`, `m10.home.3`, `m10.home.4`, `m10.home.5`, `m10.jorin.1`, `m10.jorin.2`, `m10.jorin.4`, `m10.jorin.5`, `m10.jorin.27`, `m10.jorin.28`, `m8.jorin.elin.5`, `m8.jorin.wenna.4`, `m8.jorin.elin.7`, `m8.jorin.wenna.5`, `m8.jorin.elin.16`, `m10.edge.1`, `m10.edge.2`, `m10.edge.5`, `m10.edge.6`, `m10.edge.9`, `m10.edge.10`, `m10.edge.14`, `m10.edge.16`, `m10.edge.17`, `m10.edge.19`, `m9.after.15`, `m9.after.18`, `m9.after.19`, `m9.after.22`, `m9.after.23`, `m8.jorin.elin.1`, `m8.jorin.wenna.1`, `m8.jorin.elin.3`, `m8.jorin.wenna.3`, `m8.jorin.elin.9`, `m8.jorin.wenna.7`, `m8.jorin.elin.11`, `m8.jorin.elin.12`, `m8.jorin.elin.14`, `m8.jorin.wenna.11`, `m8.jorin.elin.19`, `m8.jorin.elin.21`, `m8.jorin.elin.25`, `m8.jorin.wenna.8`, `m8.jorin.wenna.14`, `m8.jorin.wenna.17` |
+| Tim Dark German Documentary Narrator (`wA27YdIdSd63EF6hvj7b`) | de | `m4.alarm.3`, `m4.alarm.5` |
+| Vincent Berg Friendly Expressive (`JYudphO8UYOu2c2dTwFg`) | de | `m1.arrive.1`, `m1.arrive.3`, `m1.hit.1`, `m1.hit.2`, `m1.dive.1`, `m7.off.3`, `m7.noon.wait.2`, `m7.noon.wait.4`, `m7.noon.station.4`, `m8.film.dax1`, `m8.film.dax2`, `m8.film.dax3`, `m9.out.1`, `m9.out.3`, `m9.flight.1`, `m9.flight.3`, `m10.home.6`, `m10.home.7`, `m10.quay.3`, `m10.hook.1`, `m10.hook.4`, `m10.hook.6`, `m10.hook.8` |
+| Alana Cute (`IC2dswjsAMlYyzCWTr7j`) | en | `m4.room.1`, `m4.room.2`, `m4.room.3`, `m4.alarm.1`, `m4.left.1`, `m4.left.3`, `m4.left.5`, `m4.left.7`, `m4.saved.1`, `m4.saved.2`, `m4.saved.4`, `m4.saved.6`, `m8.film.elin`, `m8.film.elin1`, `m8.film.elin2`, `m8.film.elin3`, `m8.jorin.elin.18`, `m8.jorin.elin.20`, `m8.jorin.elin.23`, `m8.jorin.elin.24`, `m8.jorin.wenna.10`, `m8.jorin.wenna.19`, `m10.awake.elin`, `m10.home.elin`, `m10.quay.elin`, `m10.deep.elin`, `m10.deep.2`, `m10.hook.9` |
+| Ann Hawes Genuine Clean Stately (`InPfT8SCsBWmxrEUIkkQ`) | en | `m8.jorin.wenna.12`, `m8.jorin.wenna.15`, `m8.jorin.wenna.18`, `m8.jorin.wenna.20`, `m8.jorin.wenna.21`, `m8.jorin.wenna.22`, `m6.wenna.1`, `m6.wenna.3`, `m6.wenna.4`, `m6.wenna.5`, `m6.wenna.6`, `m6.wenna.9`, `m6.wenna.who.0`, `m6.wenna.who.1`, `m6.wenna.who.2`, `m6.wenna.who.4`, `m6.wenna.who.5`, `m6.wenna.who.7`, `m6.wenna.who.9`, `m6.wenna.us.0`, `m6.wenna.us.1`, `m6.wenna.us.2`, `m6.wenna.us.3`, `m6.wenna.us.4`, `m6.wenna.us.5`, `m6.wenna.us.6`, `m6.wenna.us.8`, `m6.wenna.choice.1`, `m6.wenna.choice.2`, `m6.wenna.choice.4`, `m6.wenna.choice.6`, `m6.wenna.him.0`, `m6.wenna.him.1`, `m6.wenna.him.2`, `m6.wenna.him.3`, `m6.wenna.him.5`, `m6.wenna.him.6`, `m6.wenna.him.7`, `m6.lamp.1`, `m6.lamp.2`, `m6.lamp.4`, `m6.lamp.5`, `m6.lamp.6`, `m6.lamp.8`, `m6.lamp.lit.0`, `m6.lamp.lit.3`, `m6.lamp.lit.5`, `m6.lamp.lit.7`, `m6.lamp.dark.0`, `m6.lamp.dark.2`, `m6.lamp.dark.4`, `m6.lamp.dark.5`, `m2.top.1`, `m2.light.1`, `m2.light.2`, `m8.film.name`, `m8.film.wenna1`, `m8.film.wenna2`, `m8.film.wenna3`, `m10.awake.wenna`, `m10.quay.4`, `m10.home.wenna`, `m10.quay.wenna`, `m10.deep.wenna`, `m10.hook.10`, `s2.none.1`, `s2.none.3`, `m6.wenna.night.2`, `m6.wenna.night.3`, `m6.wenna.night.4`, `m6.wenna.night.5`, `m6.wenna.night.6`, `m6.wenna.night.7`, `m6.wenna.back.0`, `m6.wenna.back.1`, `m6.wenna.back.3`, `m6.wenna.back.4`, `m6.wenna.back.5`, `m6.wenna.back.7`, `m6.wenna.back.8` |
+| Aurora (`36vXZVpHB6kztsgZIQYZ`) | en | `m9.thorne.1`, `m9.thorne.2`, `m9.thorne.3`, `m9.thorne.4`, `m9.thorne.5`, `m9.thorne.6`, `m9.thorne.8`, `m9.thorne.9`, `m9.thorne.11`, `m9.thorne.12`, `m9.thorne.13`, `m9.thorne.15`, `m9.thorne.16`, `m9.thorne.17`, `m9.thorne.18`, `m9.thorne.20`, `m9.thorne.21`, `m9.thorne.22`, `m9.thorne.23`, `m9.thorne.24`, `m9.thorne.25`, `m9.thorne.26`, `m9.thorne.28`, `m9.thorne.29`, `m9.thorne.31`, `m9.thorne.32`, `m9.thorne.33`, `m9.after.0`, `m9.after.1`, `m9.after.2`, `m9.after.4`, `m9.after.5`, `m9.after.7`, `m9.after.8`, `m9.after.9`, `m9.after.11`, `m9.after.13`, `m9.after.17`, `m9.after.20`, `m9.voice.ward`, `m9.voice.woken`, `m9.voice.quiet`, `m9.voice.again`, `m9.voice.down`, `m9.voice.reactor`, `m9.voice.hall`, `m9.voice.cage`, `m9.voice.rise`, `m7.voice.1`, `m7.voice.2`, `m7.voice.2b`, `m7.voice.3`, `m7.voice.4`, `m7.voice.4b`, `m7.voice.5`, `m7.voice.6`, `m7.voice.7`, `m9.flight.2`, `m9.core.1`, `m9.core.2`, `m9.core.2b`, `m9.core.2c`, `m9.core.3`, `m9.core.4`, `m10.awake.1`, `m10.awake.3`, `m10.awake.6`, `m10.awake.8` |
+| Blue Low Calm with Grit (`YGWwh1G8pUwWmJyCCpma`) | en | `m1.home.3`, `m7.off.4`, `m7.noon.refuse.2`, `m8.speech.1`, `m8.speech.2`, `m8.speech.3`, `m8.speech.4`, `m8.film.eight`, `m8.film.sefa`, `m8.jorin.elin.2`, `m8.jorin.wenna.2`, `m10.shell.3`, `m10.shell.5` |
+| Boopy Grounded Unhurried Candid (`MO0Ze9GpM5eA6krKIZXD`) | en | `m1.wake.1`, `m1.arrive.2`, `m1.dive.2`, `m3.arrive.k`, `m4.arrive.5`, `m4.sleep.1`, `m7.noon.station.2`, `m7.noon.refuse.3`, `m7.noon.refuse.5`, `m10.lift.kestrel`, `m10.gate.shut`, `m10.mother.1`, `m10.mother.2`, `m10.mother.3`, `m10.deep.1`, `m10.deep.3`, `m10.hook.2`, `m10.hook.3`, `m10.hook.5`, `m10.hook.7` |
+| Callum (`N2lVS1w4EtoT3dr4eOWO`) | en | `m10.jorin.6`, `m10.jorin.7`, `m10.jorin.8`, `m10.jorin.9`, `m10.jorin.10`, `m10.jorin.13`, `m10.jorin.14`, `m10.jorin.17`, `m10.jorin.18`, `m10.jorin.20`, `m10.jorin.22`, `m10.jorin.23`, `m10.jorin.25`, `m5.ring.face.0`, `m5.ring.face.1`, `m5.ring.face.3`, `m5.ring.face.4`, `m5.ring.face.5`, `m5.ring.face.6`, `m5.ring.face.7`, `m5.ring.face.9`, `m5.ring.face.10`, `m5.ring.face.11`, `m5.ring.list.1`, `m5.ring.list.2`, `m5.ring.list.4`, `m5.ring.list.5`, `m5.ring.tea.0`, `m5.ring.tea.1`, `m5.ring.tea.3`, `m5.ring.tea.4`, `m5.ring.tea.5`, `m5.ring.tea.6`, `m5.ring.tea.7`, `m5.ring.tea.8`, `m5.ring.tea.9`, `m5.ring.tea.10`, `m5.ring.tea.11`, `m5.ring.disarmed.1`, `m5.ring.disarmed.2`, `m5.ring.disarmed.3`, `m5.ring.again.1`, `m5.ring.1`, `m5.ring.2`, `m5.ring.3`, `m5.ring.4`, `m5.ring.lamps.0`, `m5.ring.lamps.1`, `m5.ring.lamps.3`, `m5.ring.lamps.4`, `m5.ring.sit.0`, `m5.ring.sit.1`, `m5.ring.sit.3`, `m5.ring.sit.4`, `m5.ring.sit.5`, `m5.ring.sit.7`, `m5.ring.sit.8`, `m5.ring.sit.10`, `m5.ring.sit.11`, `m5.ring.sit.12`, `m5.ring.song.0`, `m5.ring.song.1`, `m5.ring.song.2`, `m5.ring.song.5`, `m5.quake.1`, `m5.quake.2`, `m5.quake.3`, `m5.quake.5`, `m10.awake.2`, `m10.awake.4`, `m10.awake.5`, `m10.awake.5b`, `m10.awake.7`, `m10.awake.9`, `m10.home.1`, `m10.quay.1`, `m10.quay.2`, `m10.home.2`, `m10.home.3`, `m10.home.4`, `m10.home.5`, `m10.jorin.1`, `m10.jorin.2`, `m10.jorin.4`, `m10.jorin.5`, `m10.jorin.27`, `m10.jorin.28`, `m8.jorin.elin.5`, `m8.jorin.wenna.4`, `m8.jorin.elin.7`, `m8.jorin.wenna.5`, `m8.jorin.elin.16`, `m8.jorin.elin.1`, `m8.jorin.wenna.1`, `m8.jorin.elin.3`, `m8.jorin.wenna.3`, `m8.jorin.elin.9`, `m8.jorin.wenna.7`, `m8.jorin.elin.11`, `m8.jorin.elin.12`, `m8.jorin.elin.14`, `m8.jorin.wenna.11`, `m8.jorin.elin.19`, `m8.jorin.elin.21`, `m8.jorin.elin.25`, `m8.jorin.wenna.8`, `m8.jorin.wenna.14`, `m8.jorin.wenna.17`, `m10.edge.1`, `m10.edge.2`, `m10.edge.5`, `m10.edge.6`, `m10.edge.9`, `m10.edge.10`, `m10.edge.14`, `m10.edge.16`, `m10.edge.17`, `m10.edge.19`, `m9.after.15`, `m9.after.18`, `m9.after.19`, `m9.after.22`, `m9.after.23` |
+| Chris Charming Down to Earth (`iP95p4xoKVk53GoZ742B`) | en | `m1.arrive.1`, `m1.arrive.3`, `m1.hit.1`, `m1.hit.2`, `m1.dive.1`, `m7.off.3`, `m7.noon.wait.2`, `m7.noon.wait.4`, `m7.noon.station.4`, `m8.film.dax1`, `m8.film.dax2`, `m8.film.dax3`, `m9.out.1`, `m9.out.3`, `m9.flight.1`, `m9.flight.3`, `m10.home.6`, `m10.home.7`, `m10.quay.3`, `m10.hook.1`, `m10.hook.4`, `m10.hook.6`, `m10.hook.8` |
+| Daniel Steady Broadcaster (`onwK4e9ZLuTAKqWW03F9`) | en | `m1.arrive.4`, `m4.alarm.2`, `m7.order.1`, `m7.order.2`, `m7.order.3`, `m7.order.4`, `m7.order.5` |
+| Eric Smooth Trustworthy (`cjVigY5qzO86Huf0OWal`) | en | `s3.next.2`, `s3.next.3`, `s3.next.4`, `s3.next.5`, `s3.beat.6` |
+| George (`JBFqnCBsd6RMkjVDRZzb`) | en | `s1.strand.1`, `s1.strand.2`, `s1.free.1`, `s1.free.2`, `s1.free.3`, `s1.black.1`, `s2.none.2`, `s2.none.4` |
+| Jennifer Modern British SaaS Tech (`qir4D1CAS4qU6nh06VsM`) | en | `m7.noon.wait.1`, `m7.noon.wait.3`, `m7.noon.station.1`, `m7.noon.station.3`, `m7.noon.refuse.1` |
+| Lily Wolff Expressive (`19zDYinUcBBGtTI5U2nI`) | en | `m1.home.2`, `shell.3.1`, `shell.3.2`, `shell.3.3` |
+| Matt Laid back Down to earth Mechanic (`CstwvhyDlAhhaYha7OiM`) | en | `m5.trap.1`, `m5.trap.2`, `m5.trap.3`, `m5.trap.4`, `m5.trap.5`, `m5.trap.6` |
+| Melissa Warm Calm and Reassuring (`GG5irvlPHX1wHJzYUMBK`) | en | `m9.choice.0`, `m9.choice.1`, `m9.choice.3`, `m9.choice.4`, `m9.choice.5`, `m9.choice.7`, `m9.choice.8`, `m9.choice.9`, `m9.choice.10`, `m9.choice.11`, `m9.choice.13` |
+| Oscar Warm Articulate British (`dnsylYyTy4qlKsGFlCSW`) | en | `m3.bridge.1`, `m4.arrive.1`, `m4.arrive.2`, `m4.arrive.3`, `m4.arrive.4`, `m4.alarm.4`, `m4.left.2`, `m4.left.4`, `m4.left.6`, `m4.saved.3`, `m4.saved.5`, `m4.saved.7`, `m10.lift.hale`, `m8.jorin.elin.15` |
+| Robert The Storyteller (`RiFSgMZdg6attl0uys33`) | en | `m1.tone.1`, `m2.tower.1`, `m2.tower.2`, `m2.tower.3`, `m8.film.oswin1`, `m8.film.oswin2`, `m8.film.tam` |
+| Roger Laid Back Casual Resonant (`CwhRBWXzGAHq8TQ4Fs17`) | en | `m7.off.2`, `s4.film.2` |
+| Sascha Podcast (`Tq8WB3GxBpIMobeifvt2`) | en | `m2.start.1`, `m2.start.2`, `m7.cloth.1`, `m7.cloth.2`, `m7.cloth.3`, `m7.cloth.4`, `m7.cloth.5`, `m7.off.1`, `s4.film.1`, `s4.film.3` |
+| The Storyteller Warm Canadian Wit (`cIaGjRPqr8N4uGlfP5B0`) | en | `m1.home.1` |
+| Vaughan Deep British Thriller Narrator (`Ha8a0TANrA1N2lCdMITD`) | en | `m7.tall.1`, `m7.tall.2`, `m7.tall.3`, `m7.noon.refuse.4`, `m9.flight.strike` |
+| Veldez Deep Warm Detroit Born (`2nKWY7dpcnI0jLbvTRjs`) | en | `m4.alarm.3`, `m4.alarm.5` |
+| Vera Warm Northerner (`ior9rxBcEWRZcj0Oigg9`) | en | `m3.arrive.1`, `m3.arrive.2`, `m3.glint.3`, `m10.lift.tamsin` |
+
+## Spoken: made on the free plan
+
+| Voice | Language | Lines |
+| --- | --- | --- |
 | Achim (`1AE3v0DPQUkbdMdUf6T8`) | de | `s2.echo.3`, `s2.echo.4`, `s2.echo.5`, `s2.echo.6`, `m10.shell.4` |
-| Trixi (`Igbv47LyIpSi4uRxWzlV`) | de | `m5.echo3.1`, `m5.echo3.3`, `m5.echo3.5`, `m6.night.8`, `m6.night.9`, `m6.night.11`, `m1.dream.1`, `m1.dream.3`, `m1.dream.4`, `m1.dream.5`, `m6.whistle.1`, `m6.whistle.3`, `m6.whistle.5`, `m6.whistle.7`, `m8.memory.2`, `m8.memory.3`, `m5.echo2.1`, `m5.echo2.3`, `m5.echo2.5`, `m5.echo1.6`, `m4.boy.1`, `m4.boy.2`, `m4.boy.3` |
+| Dennis Hoffmann (`ACMp1hg7ZfMxI58VUD5N`) | de | `m6.night.3`, `m6.night.5` |
+| Eva Noir (`4MuEX3QivfST6ceCzwHf`) | de | `m9.isa.2`, `m9.isa.4`, `m9.isa.6`, `m10.hush.2`, `m10.hush.3`, `m10.hush.5` |
 | Katja (`19XBIXVDTRBpMrO8uObd`) | de | `m5.echo3.2`, `m5.echo3.4`, `m5.echo3.6`, `m6.night.1`, `m6.night.2`, `m6.night.4`, `m6.night.6`, `m6.night.7`, `m2.echo.1`, `m2.echo.2`, `m2.echo.3`, `m2.echo.4`, `m2.echo.5`, `m3.seats.1`, `m3.seats.9`, `m3.seats.11`, `m3.seats.13`, `m3.seats.15`, `m5.echo1.1`, `m5.echo1.3`, `m5.echo1.5`, `m5.echo1.7`, `s2.echo.1`, `s2.echo.2` |
-| Lotte (`Hd5gIq4mVkoFXV4qmsRZ`) | de | `m9.isa.1`, `m9.isa.3`, `m9.isa.5`, `m10.hush.4`, `m3.seats.3`, `m3.seats.5`, `m3.seats.8` |
-| Philipp (`FFxOzjvwsscARJlhbn9n`) | de | `m10.hush.1`, `m10.hush.dead`, `m10.hush.fists`, `m10.hush.7`, `m10.shell.0`, `m10.shell.1`, `m10.shell.6`, `m10.shell.7`, `m10.shell.8`, `m10.rise.1`, `m10.rise.2`, `m10.rise.3`, `m10.fall.1` |
 | Lisa (`fnEWQRqybvtowAMZuhpV`) | de | `m10.shell.3`, `m10.shell.5` |
 | Lola (`N6qqKFFNwjlxdW6BXD71`) | de | `m1.dream.2`, `m6.whistle.4`, `m6.night.10`, `m8.memory.1`, `m5.echo2.2`, `m5.echo2.4`, `m5.echo1.2`, `m5.echo1.4`, `m3.seats.2`, `m3.seats.4`, `m3.seats.6`, `m3.seats.7`, `m3.seats.10`, `m3.seats.12`, `m3.seats.14`, `m3.seats.16`, `m10.shell.2` |
-| Eva Noir (`4MuEX3QivfST6ceCzwHf`) | de | `m9.isa.2`, `m9.isa.4`, `m9.isa.6`, `m10.hush.2`, `m10.hush.3`, `m10.hush.5` |
+| Lotte (`Hd5gIq4mVkoFXV4qmsRZ`) | de | `m9.isa.1`, `m9.isa.3`, `m9.isa.5`, `m10.hush.4`, `m3.seats.3`, `m3.seats.5`, `m3.seats.8` |
+| Philipp (`FFxOzjvwsscARJlhbn9n`) | de | `m10.hush.1`, `m10.hush.dead`, `m10.hush.fists`, `m10.hush.7`, `m10.shell.0`, `m10.shell.1`, `m10.shell.6`, `m10.shell.7`, `m10.shell.8`, `m10.rise.1`, `m10.rise.2`, `m10.rise.3`, `m10.fall.1` |
+| Trixi (`Igbv47LyIpSi4uRxWzlV`) | de | `m5.echo3.1`, `m5.echo3.3`, `m5.echo3.5`, `m6.night.8`, `m6.night.9`, `m6.night.11`, `m1.dream.1`, `m1.dream.3`, `m1.dream.4`, `m1.dream.5`, `m6.whistle.1`, `m6.whistle.3`, `m6.whistle.5`, `m6.whistle.7`, `m8.memory.2`, `m8.memory.3`, `m5.echo2.1`, `m5.echo2.3`, `m5.echo2.5`, `m5.echo1.6`, `m4.boy.1`, `m4.boy.2`, `m4.boy.3` |
+| Aurora (`36vXZVpHB6kztsgZIQYZ`) | en | `m9.isa.2`, `m9.isa.4`, `m9.isa.6`, `m10.hush.2`, `m10.hush.3`, `m10.hush.5` |
+| Callum (`N2lVS1w4EtoT3dr4eOWO`) | en | `m10.hush.1`, `m10.hush.dead`, `m10.hush.fists`, `m10.hush.7`, `m10.shell.0`, `m10.shell.1`, `m10.shell.6`, `m10.shell.7`, `m10.shell.8`, `m10.rise.1`, `m10.rise.2`, `m10.rise.3`, `m10.fall.1` |
 | Daniel (`onwK4e9ZLuTAKqWW03F9`) | en | `m6.night.3`, `m6.night.5` |
 | George (`JBFqnCBsd6RMkjVDRZzb`) | en | `s2.echo.3`, `s2.echo.4`, `s2.echo.5`, `s2.echo.6`, `m10.shell.4` |
+| Jessica (`cgSgspJ2msm6clMCkdW9`) | en | `m1.dream.2`, `m6.whistle.4`, `m6.night.10`, `m8.memory.1`, `m5.echo2.2`, `m5.echo2.4`, `m5.echo1.2`, `m5.echo1.4`, `m3.seats.2`, `m3.seats.4`, `m3.seats.6`, `m3.seats.7`, `m3.seats.10`, `m3.seats.12`, `m3.seats.14`, `m3.seats.16`, `m10.shell.2` |
 | Molly Cool (`3bUrWTGKpFFyKPbUmLBj`) | en | `m1.dream.1`, `m1.dream.3`, `m1.dream.4`, `m1.dream.5`, `m6.whistle.1`, `m6.whistle.3`, `m6.whistle.5`, `m6.whistle.7`, `m8.memory.2`, `m8.memory.3`, `m5.echo2.1`, `m5.echo2.3`, `m5.echo2.5`, `m5.echo1.6`, `m4.boy.1`, `m4.boy.2`, `m4.boy.3`, `m5.echo3.1`, `m5.echo3.3`, `m5.echo3.5`, `m6.night.8`, `m6.night.9`, `m6.night.11` |
 | Olive (`IJJySUEVLg9C7TLap4r6`) | en | `m2.echo.1`, `m2.echo.2`, `m2.echo.3`, `m2.echo.4`, `m2.echo.5`, `m3.seats.1`, `m3.seats.9`, `m3.seats.11`, `m3.seats.13`, `m3.seats.15`, `m5.echo1.1`, `m5.echo1.3`, `m5.echo1.5`, `m5.echo1.7`, `m5.echo3.2`, `m5.echo3.4`, `m5.echo3.6`, `s2.echo.1`, `s2.echo.2`, `m6.night.1`, `m6.night.2`, `m6.night.4`, `m6.night.6`, `m6.night.7` |
 | Selah (`XuyFzfn8qRx4FGXpE3n9`) | en | `m9.isa.1`, `m9.isa.3`, `m9.isa.5`, `m10.hush.4`, `m3.seats.3`, `m3.seats.5`, `m3.seats.8` |
-| Callum (`N2lVS1w4EtoT3dr4eOWO`) | en | `m10.hush.1`, `m10.hush.dead`, `m10.hush.fists`, `m10.hush.7`, `m10.shell.0`, `m10.shell.1`, `m10.shell.6`, `m10.shell.7`, `m10.shell.8`, `m10.rise.1`, `m10.rise.2`, `m10.rise.3`, `m10.fall.1` |
-| Jessica (`cgSgspJ2msm6clMCkdW9`) | en | `m1.dream.2`, `m6.whistle.4`, `m6.night.10`, `m8.memory.1`, `m5.echo2.2`, `m5.echo2.4`, `m5.echo1.2`, `m5.echo1.4`, `m3.seats.2`, `m3.seats.4`, `m3.seats.6`, `m3.seats.7`, `m3.seats.10`, `m3.seats.12`, `m3.seats.14`, `m3.seats.16`, `m10.shell.2` |
-| Aurora (`36vXZVpHB6kztsgZIQYZ`) | en | `m9.isa.2`, `m9.isa.4`, `m9.isa.6`, `m10.hush.2`, `m10.hush.3`, `m10.hush.5` |
-
-Recorded in the other language, still missing in English: `m10.shell.3`, `m10.shell.5`.
 
 ## Not spoken yet
 
-These lines have their subtitles only (in both languages). `me` is the player and stays without a voice.
+These lines are only written (in both languages). `me` is the player and stays without a voice, and so do lines that nobody says, but that are written there or tell what happens.
 
-- m1.dream: `m1.wake.1`
-- m1.arrive: `m1.arrive.1`, `m1.arrive.2`, `m1.arrive.3`, `m1.arrive.4`
-- m1.hit: `m1.hit.1`, `m1.hit.2`
-- m1.dive: `m1.dive.1`, `m1.dive.2`
-- m1.home: `m1.home.1`, `m1.home.2`, `m1.home.3`
-- m1.tone: `m1.tone.1`
-- m2.start: `m2.start.1`, `m2.start.2`
-- m2.tower: `m2.tower.1`, `m2.tower.2`, `m2.tower.3`
-- m2.top: `m2.top.1`
-- m2.light: `m2.light.1`, `m2.light.2`
-- m3.arrive.tamsin: `m3.arrive.1`, `m3.arrive.2`
-- m3.arrive.alone: `m3.arrive.k`
-- m3.glint: `m3.glint.3`
-- m3.bridge: `m3.bridge.1`
-- m4.arrive: `m4.arrive.1`, `m4.arrive.2`, `m4.arrive.3`, `m4.arrive.4`, `m4.arrive.5`
-- m4.elin: `m4.room.1`, `m4.room.2`, `m4.room.3`
-- m4.alarm: `m4.alarm.1`, `m4.alarm.2`, `m4.alarm.3`, `m4.alarm.4`, `m4.alarm.5`
-- m4.left: `m4.left.1`, `m4.left.2`, `m4.left.3`, `m4.left.4`, `m4.left.5`, `m4.left.6`, `m4.left.7`
-- m4.saved: `m4.saved.1`, `m4.saved.2`, `m4.saved.3`, `m4.saved.4`, `m4.saved.5`, `m4.saved.6`, `m4.saved.7`
-- m4.sleep: `m4.sleep.1`
-- m5.trapped: `m5.trap.1`, `m5.trap.2`, `m5.trap.3`, `m5.trap.4`, `m5.trap.5`, `m5.trap.6`
-- m5.spared: `m5.mother.spared`
-- m5.killed: `m5.mother.killed`
-- m5.tremor: `m5.quake.1`, `m5.quake.2`, `m5.quake.3`, `m5.quake.5`
-- m6.frame: `m6.frame.1`, `m6.frame.2`, `m6.frame.3`
-- m7.order: `m7.order.1`, `m7.order.2`, `m7.order.3`, `m7.order.4`, `m7.order.5`
-- m7.cloth: `m7.cloth.1`, `m7.cloth.2`, `m7.cloth.3`, `m7.cloth.4`, `m7.cloth.5`
-- m7.off: `m7.off.1`, `m7.off.2`
-- m7.boats: `m7.off.3`, `m7.off.4`
-- m7.tall: `m7.tall.1`, `m7.tall.2`, `m7.tall.3`
-- m7.voice: `m7.voice.1`, `m7.voice.2`, `m7.voice.2b`, `m7.voice.3`, `m7.voice.4`, `m7.voice.4b`, `m7.voice.5`, `m7.voice.6`, `m7.voice.7`
-- m7.noon.wait: `m7.noon.wait.1`, `m7.noon.wait.2`, `m7.noon.wait.3`, `m7.noon.wait.4`
-- m7.noon.station: `m7.noon.station.1`
-- m7.noon.blast: `m7.noon.station.2`, `m7.noon.station.3`, `m7.noon.station.4`
-- m7.noon.refuse: `m7.noon.refuse.1`, `m7.noon.refuse.2`, `m7.noon.refuse.3`, `m7.noon.refuse.4`, `m7.noon.refuse.5`
-- m8.seat: `m8.film.dax1`, `m8.film.dax2`, `m8.film.rorrak`, `m8.film.dax3`, `m8.film.elin`, `m8.film.word`
-- m8.speech: `m8.speech.1`, `m8.speech.2`, `m8.speech.3`, `m8.speech.4`
-- m8.both: `m8.film.oswin1`, `m8.film.oswin2`
-- m8.alone: `m8.film.tam`, `m8.film.eight`
-- m8.comes: `m8.film.sefa`
-- m8.goes.elin: `m8.film.elin1`, `m8.film.name`, `m8.film.elin2`
-- m8.goes.wenna: `m8.film.wenna1`, `m8.film.elin3`, `m8.film.wenna2`, `m8.film.wenna3`
-- m9.cage: `m9.voice.cage`
-- m9.core: `m9.core.1`, `m9.core.2`, `m9.core.2b`, `m9.core.2c`, `m9.core.3`, `m9.core.4`
-- m9.out.open: `m9.out.1`, `m9.out.3`
-- m9.flight.kestrel: `m9.flight.1`, `m9.flight.2`, `m9.flight.3`
-- m9.flight.kestrel.strike: `m9.flight.strike`
-- m10.down: `m10.lift.kestrel`, `m10.lift.rorrak`
-- m10.down.t: `m10.lift.tamsin`
-- m10.down.h: `m10.lift.hale`
-- m10.mother: `m10.gate.shut`, `m10.mother.1`, `m10.mother.2`, `m10.mother.3`
-- m10.awake.elin: `m10.awake.1`, `m10.awake.2`, `m10.awake.3`, `m10.awake.4`, `m10.awake.5`, `m10.awake.5b`, `m10.awake.6`, `m10.awake.7`, `m10.awake.8`, `m10.awake.9`, `m10.awake.elin`
-- m10.awake.wenna: `m10.awake.wenna`
-- m10.home.elin: `m10.home.1`, `m10.home.elin`
-- m10.quay.elin: `m10.quay.1`, `m10.quay.2`, `m10.quay.elin`
-- m10.deep.elin: `m10.deep.elin`
-- m10.dawn.home.elin.lit: `m10.home.2`, `m10.home.3`, `m10.home.4`
-- m10.dawn.home.elin: `m10.home.5`, `m10.home.6`, `m10.home.7`
-- m10.dawn.quay.elin: `m10.quay.3`, `m10.quay.4`
-- m10.dawn.deep.elin: `m10.deep.1`, `m10.deep.2`, `m10.deep.3`
-- m10.home.wenna: `m10.home.wenna`
-- m10.quay.wenna: `m10.quay.wenna`
-- m10.deep.wenna: `m10.deep.wenna`
-- m10.hook: `m10.hook.1`, `m10.hook.2`, `m10.hook.3`, `m10.hook.4`, `m10.hook.5`, `m10.hook.6`, `m10.hook.7`, `m10.hook.8`, `m10.hook.9`, `m10.hook.10`
-- s1.strand: `s1.strand.1`, `s1.strand.2`
-- s1.free: `s1.free.1`, `s1.free.2`, `s1.free.3`
-- s1.black: `s1.black.1`
-- s2.light: `s2.none.1`, `s2.none.2`, `s2.none.3`, `s2.none.4`
-- s3.see.swing: `s3.next.2`
-- s3.see.anchor: `s3.next.3`
-- s3.see.clock: `s3.next.4`
-- s3.see.none: `s3.next.5`
-- s3.out: `s3.line.511`, `s3.line.512`, `s3.line.513`
-- s3.last: `s3.beat.6`
-- s4.board: `s4.film.1`, `s4.film.2`, `s4.film.3`, `s4.film.4`
+- m8.seat: `m8.film.rorrak`, `m8.film.word`
+- m10.down: `m10.lift.rorrak`
+- voices in shells: `shell.1.1`, `shell.1.2`, `shell.1.3`, `shell.2.1`, `shell.2.2`, `shell.2.3`, `shell.4.1`, `shell.4.2`, `shell.4.3`, `shell.4.4`, `shell.5.1`, `shell.5.2`, `shell.5.3`, `shell.6.1`, `shell.6.2`, `shell.6.3`, `shell.7.1`, `shell.7.2`, `shell.7.3`, `shell.8.1`, `shell.8.2`, `shell.8.3`, `shell.8.4`, `shell.9.1`, `shell.9.2`, `shell.9.3`, `shell.10.1`, `shell.10.2`, `shell.10.3`, `shell.11.1`, `shell.11.2`, `shell.11.3`, `shell.11.4`, `shell.12.1`, `shell.12.2`, `shell.12.3`, `shell.12.4`, `shell.12.5`
+- all conversations but these: `m10.edge`, `m10.jorin`, `m5.ring`, `m5.ring.again`, `m5.ring.disarmed`, `m5.ring.face`, `m5.ring.lamps`, `m5.ring.list`, `m5.ring.sit`, `m5.ring.song`, `m5.ring.tea`, `m6.lamp`, `m6.lamp.dark`, `m6.lamp.lit`, `m6.wenna`, `m6.wenna.back`, `m6.wenna.choice`, `m6.wenna.him`, `m6.wenna.night`, `m6.wenna.us`, `m6.wenna.who`, `m8.jorin.elin`, `m8.jorin.wenna`, `m9.after`, `m9.choice`, `m9.thorne`
+- calls in passing (over the radio and in the street), but those above
 
-99 lines are spoken, 215 of the films are not.
+543 lines are spoken; of the films 3 are not.

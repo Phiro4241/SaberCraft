@@ -667,6 +667,7 @@ public final class VoyagePlay {
 				}
 			}
 			case "through" -> this.through(words);
+			case "listen" -> this.listen(words);
 			case "talking" -> this.talking((int) (number(words, 1, 20.0) * 20.0));
 			case "heard" -> this.heard((int) (number(words, 1, 30.0) * 20.0), words.length > 2 ? words[2] : "");
 			case "film" -> {
@@ -2957,6 +2958,59 @@ public final class VoyagePlay {
 		if (!wrong.isEmpty()) {
 			throw new AssertionError(String.join("; ", wrong));
 		}
+	}
+
+	/** Has a conversation (listen id [answers]) and lets everybody finish: a line with a recording has to be heard from its beginning to its end, and nobody goes on speaking afterwards. */
+	private void listen(String[] words) {
+		if (!words[1].equals("on")) {
+			this.server(s -> s.talk(words[1]));
+			this.talking(400);
+		}
+
+		int turn = 2;
+		int heard = 0;
+
+		for (int i = 0; i < 200; i++) {
+			String key = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.keyForTest() : "");
+
+			if (key.isEmpty()) {
+				break;
+			}
+
+			int ticks = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageVoices.heard(key));
+			List<String> says = this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageVoices.saysForTest());
+
+			// (Where somebody else has opened it, the first line may be over by now.)
+			boolean late = i == 0 && words[1].equals("on");
+
+			if (ticks > 0 ? says.isEmpty() && !late || !says.isEmpty() && !says.getFirst().contains("." + key + " ") : !says.isEmpty()) {
+				throw new AssertionError(key + " (" + ticks + " ticks) is shown, but heard is " + says);
+			}
+
+			for (int wait = 0; wait < ticks * 4 && !this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageVoices.saysForTest().isEmpty()); wait++) {
+				this.context.waitTick();
+			}
+
+			if (ticks > 0) {
+				heard++;
+
+				if (!this.context.computeOnClient(client -> com.phiro.sabercraft.client.voyage.VoyageVoices.saysForTest().isEmpty())) {
+					throw new AssertionError(key + " does not come to its end");
+				}
+			}
+
+			int answers = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.answersForTest() : -1);
+
+			if (answers <= 0) {
+				this.say(-1);
+			} else {
+				this.say(Math.clamp((int) number(words, turn++, 1), 1, answers) - 1);
+			}
+
+			this.context.waitTicks(2);
+		}
+
+		SaberCraft.LOGGER.info("PLAY listened: {} lines heard", heard);
 	}
 
 	private void through(String[] words) {

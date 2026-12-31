@@ -1,7 +1,7 @@
 # Those who stream through the gate, and the fight for the way they take.
 enter m8.landing m8.gate.turned,c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,done:s3
 skills; fresh; fight 120 tmp.m8.second; until !there:m8.wait.0 20; until !there:m8.wait.5 20; until !there:m8.wait.7 20
-fight 150 tmp.m8.through; shot gate_4; fight 150 tmp.m8.beaten; tally; audit
+fight 150 tmp.m8.through; shot gate_4; fight 150 tmp.m8.beaten/at:m8.dark; tally; audit
 # Without a barricade two of them come round over the quay.
 enter m8.landing m8.gate.turned,c2.lamps,c2.boats,c2.nets,c2.bell,c2.gate,c2.town=6
-skills; fresh; fight 120 tmp.m8.second; wait 150; shot gate_5; fight 200 tmp.m8.beaten; tally; audit
+skills; fresh; fight 120 tmp.m8.second; wait 150; shot gate_5; fight 200 tmp.m8.beaten/at:m8.dark; tally; audit

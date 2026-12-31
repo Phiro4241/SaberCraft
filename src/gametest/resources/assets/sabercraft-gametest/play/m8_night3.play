@@ -13,7 +13,7 @@ at 325.2 86 270.4; wait 10; use light.town.lamp.8; wait 50
 until tmp.m8.plea.fisher 30; at 327.4 86 284.4 -32 6; wait 4; shot night3_fisher
 bot 60 m8.saved.fisher; tally; wait 10; bot 60 at:m8.slip; until at:m8.slip 40
 until tmp.m8.crab 25; wait 50; shot night3_crab
-bot 150 tmp.m8.calm; tally; until at:m8.gatehouse 40
+win 300 tmp.m8.calm; tally; until at:m8.gatehouse 40
 at 289 87 239 -90 3; talking 10; wait 6; shot night3_gate
 through 1 1 1; until at:m8.landing 8
 wait 10; at 291.4 86.0 239.2 -143.1 -7.8; wait 6; key j 3; until m8.gate.open 6

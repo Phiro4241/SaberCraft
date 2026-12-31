@@ -44,6 +44,8 @@ public final class TalkScreen extends Screen {
 	private int partner;
 	private List<Answer> answers = List.of();
 	private String words = "";
+	/** How long somebody is heard saying it (ticks; 0: it is only read). */
+	private int spoken;
 	private float shown;
 	private int pause;
 	private int blip;
@@ -115,6 +117,7 @@ public final class TalkScreen extends Screen {
 	static void close() {
 		waits = null;
 		Speech.ends();
+		VoyageVoices.talked();
 		Minecraft client = Minecraft.getInstance();
 
 		if (client.gui.screen() instanceof TalkScreen) {
@@ -141,7 +144,9 @@ public final class TalkScreen extends Screen {
 
 		this.answers = list;
 		this.words = VoyageClient.text(this.key).getString();
-		Speech.begins(this.actor, this.words.length());
+		this.spoken = VoyageVoices.heard(this.key);
+		Speech.begins(this.actor, this.words.length(), this.spoken);
+		VoyageVoices.talk(this.key, this.actor);
 		this.shown = 0.0F;
 		this.pause = 0;
 		this.blip = 0;
@@ -238,7 +243,7 @@ public final class TalkScreen extends Screen {
 			}
 		}
 
-		if (!this.scene() && (int) this.shown - this.blip >= 3) {
+		if (!this.scene() && this.spoken == 0 && (int) this.shown - this.blip >= 3) {
 			this.blip = (int) this.shown;
 			VoyageSounds.ui("story.blip", this.radio() ? 0.10F : 0.14F, VoyageHud.pitch(this.speaker) * (0.97F + (this.blip * 7 % 5) * 0.015F));
 		}

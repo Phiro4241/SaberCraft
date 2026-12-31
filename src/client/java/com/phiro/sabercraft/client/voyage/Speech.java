@@ -10,10 +10,10 @@ final class Speech {
 	private Speech() {
 	}
 
-	/** A line of the conversation begins: so many letters, said by that actor (0: by nobody who is here). */
-	static void begins(int actor, int letters) {
+	/** A line of the conversation begins: so many letters, said by that actor (0: by nobody who is here), and how long one hears them say it (ticks; 0: not at all). */
+	static void begins(int actor, int letters, int spoken) {
 		who = actor;
-		until = Util.getMillis() + Math.max(1300L, 500L + letters * 55L);
+		until = Util.getMillis() + (spoken > 0 ? spoken * 50L + 100L : Math.max(1300L, 500L + letters * 55L));
 	}
 
 	static void ends() {

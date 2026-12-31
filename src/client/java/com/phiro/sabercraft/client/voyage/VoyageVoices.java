@@ -54,6 +54,36 @@ public final class VoyageVoices {
 		say(key, who, false);
 	}
 
+	/**
+	 * A line of a conversation: whoever spoke before it falls silent, whether this one has a recording or not. (The same
+	 * line shown once more, because another screen came in between, goes on being said.)
+	 */
+	static void talk(String key, int actor) {
+		if (now != null && !now.goes && now.talk && now.key.equals(key)) {
+			return;
+		}
+
+		stop();
+		spoke = 0;
+		say(key, actor == 0 ? null : ActorScene.actor(actor), false);
+
+		if (now != null) {
+			now.talk = true;
+		}
+	}
+
+	/** The conversation is over, or goes on without whoever just spoke. */
+	static void talked() {
+		if (now != null && now.talk) {
+			stop();
+		}
+	}
+
+	/** How long the recording of a line is that would be heard now (ticks; 0: it is only read). */
+	public static int heard(String key) {
+		return ImmersionConfig.get().voiceVolume <= 0.0F || Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.VOICE) <= 0.0F ? 0 : Voices.ticks(key, german());
+	}
+
 	private static void say(String key, @Nullable ActorView who, boolean film) {
 		boolean german = german();
 
@@ -143,6 +173,7 @@ public final class VoyageVoices {
 		private final boolean german;
 		private int nods;
 		private int age;
+		private boolean talk;
 		private boolean goes;
 		private float share = 1.0F;
 

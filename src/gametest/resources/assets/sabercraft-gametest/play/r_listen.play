@@ -1,0 +1,17 @@
+# Whoever has a recording is heard in the window of a conversation, from the first word to the last, and nobody speaks into anybody else.
+lang de
+enter m5.ring c2.mother.spared,c2.tamsin,c2.mate.tamsin,skills
+at 690.4 16 371 0 0; heard; wait 20; shot talks_ring; listen on 2
+heard; listen on 2; heard; listen on 2 1 2; heard; listen on 3; heard; listen on 2 1 2; heard; listen on 2 1
+heard; listen on 2 1 2 1
+enter m9.chairs c2.mate.kestrel,c2.hale.left,c2.hale.found,c2.taken.elin,m9.isa,m9.files,m9.corin.tap,m9.corin,skills
+at 670.6 158 74 100 5; until tmp.m9.tea 10; heard; wait 10; next; listen on 1 2 2 1 1 1 1 1 1; until at:m9.light 10
+heard 40; listen on 2 2 1 2 1
+enter m10.ring c2.taken.elin,m9.isa,m9.corin.tap,m10.glove,c2.lamp.lit,skills
+reel awake 40; wait 30; talk jorin; listen on 1 1 1 1 1 1 1
+lang en
+enter m8.comes c2.lamps,c2.barricades,c2.boats,c2.nets,c2.bell,c2.gate,c2.infirmary,c2.town=7,m8.elin.aboard,c2.lamp.lit,done:s3
+wait 40; heard 60; wait 20; shot talks_quay; listen on 2 1 1 1
+enter m6.stairs
+at 290.4 90 361.2 115 -5; heard; wait 20; shot talks_stairs; listen on 1 1 1 1; heard; listen on 1 1; heard; listen on 1; heard; listen on 1 1; heard; listen on 1; heard; listen on 1 1
+until at:m6.leap 20; audit

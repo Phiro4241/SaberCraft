@@ -104,7 +104,7 @@ public final class DuskFilms {
 			film.shot(130, Point.at(742, 170, 150), Point.at(700, 141, 100), Point.at(736, 166, 144), Point.at(690, 141, 100))
 					.free().without()
 					.at(0, s -> gone(s))
-					.radio(4, "mira", "m9.flight.strike");
+					.radio(4, "vane", "m9.flight.strike");
 
 			double[][] hits = {{698, 104}, {682, 109}, {712, 99}, {660, 109}, {722, 104}};
 
