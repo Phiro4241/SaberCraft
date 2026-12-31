@@ -784,12 +784,12 @@ public final class Room {
 		}
 	}
 
-	/** Somebody of the town is just on their way through the place a film cuts to, or somebody of the story is put: beside those, not in them. */
+	/** Somebody of the town is just on their way through the place a film cuts to, or somebody of the story is put: beside those who stand there, not in them. */
 	private void passes(Actor a, List<Actor> people) {
 		Actor in = null;
 
 		for (Actor other : people) {
-			if (!other.quest.isEmpty() && !near(a, other) && Math.abs(a.y - other.y) < 1.2 && Math.hypot(a.x - other.x, a.z - other.z) < 0.9) {
+			if (other != a && (!other.quest.isEmpty() || !other.walking() && !other.between) && !near(a, other) && Math.abs(a.y - other.y) < 1.2 && Math.hypot(a.x - other.x, a.z - other.z) < 0.9) {
 				in = other;
 				break;
 			}

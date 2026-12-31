@@ -764,7 +764,7 @@ public final class StageRun {
 				}
 			}
 
-			this.pops(this.cut || jumped || black || now < this.darkTo && now >= this.darkFrom);
+			this.pops(this.cut || jumped || black || s.room.unseen() || now < this.darkTo && now >= this.darkFrom);
 			this.cut = false;
 
 			if (all % 5 == 0) {

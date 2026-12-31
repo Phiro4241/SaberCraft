@@ -85,6 +85,50 @@ public final class Passing {
 				a.yaw = Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(from.x - slid.x, slid.z - from.z)), 16.0F);
 			}
 		}
+
+		if (a.quest.isEmpty()) {
+			elbows(s, a, from, end);
+		}
+	}
+
+	/** Two of whom neither has made way in time (they came round a corner, one leads a child by the hand) go apart while they go on. */
+	private static void elbows(VoyageSession s, Actor a, Vec3 from, Vec3 end) {
+		double gx = a.x - from.x;
+		double gz = a.z - from.z;
+		double step = Math.hypot(gx, gz);
+
+		if (step < 0.01) {
+			return;
+		}
+
+		for (Actor other : s.actors()) {
+			if (other == a || !person(other) || !other.place.equals(a.place) || Math.abs(other.y - a.y) > 1.3 || Room.near(a, other) || goal(other, end)) {
+				continue;
+			}
+
+			double x = a.x - other.x;
+			double z = a.z - other.z;
+			double far = Math.hypot(x, z);
+			double wide = room(other.pos(), SQUEEZE + 0.04, end);
+
+			if (far >= wide) {
+				continue;
+			}
+
+			// (Only to the side: nobody is held up by this.)
+			double side = (z * gx - x * gz) / step;
+			double push = Math.min(0.045, wide - far) * (Math.abs(side) > 0.02 ? Math.signum(side) : a.id > other.id ? 1.0 : -1.0);
+			double nx = a.x - gz / step * push;
+			double nz = a.z + gx / step * push;
+			Ways ways = s.ways(a.place);
+			double floor = ways.ground(nx, a.y, nz, 0.3);
+
+			if (!Double.isNaN(floor) && !ways.touches(nx, floor, nz)) {
+				a.x = nx;
+				a.z = nz;
+				return;
+			}
+		}
 	}
 
 	/** Whether somebody stands in that point of a way. */
