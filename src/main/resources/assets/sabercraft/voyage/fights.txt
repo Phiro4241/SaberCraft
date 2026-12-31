@@ -21,7 +21,8 @@ $hint.takedown = Schleiche dich von hinten an und drücke {use}, um jemanden lau
 $hint.wanted = Alle Streifen suchen dich jetzt und schießen sofort. Geh ihnen ein paar Minuten aus dem Weg. | Every patrol is looking for you now and will shoot on sight. Keep out of their way for a few minutes.
 $fight.no_bacta = Du hast kein Bacta mehr. | You have no bacta left.
 $fight.well = Du bist nicht verletzt. | You're not hurt.
-$fight.no_rest = Hier kannst du dich gerade nicht ausruhen. | You can't rest here right now.
+$fight.no_rest = Du kannst dich erst ausruhen, wenn niemand mehr hinter dir her ist. | You can only rest once nobody is after you any more.
+$fight.no_echo = Du kannst das Echo erst ansehen, wenn niemand mehr hinter dir her ist. | You can only watch the echo once nobody is after you any more.
 $fail.fall = Du bist abgestürzt. | You fell to your death.
 
 == ~foe.spot

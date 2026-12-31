@@ -429,8 +429,12 @@ public final class Force implements Feature {
 	private static void listen(VoyageSession s, EchoPoint point) {
 		ForceData d = ForceData.of(s);
 
-		if (d.scene != null || s.threatened()) {
-			s.hint("fight.no_rest");
+		if (d.scene != null) {
+			return;
+		}
+
+		if (s.threatened()) {
+			s.hint("fight.no_echo");
 			return;
 		}
 
