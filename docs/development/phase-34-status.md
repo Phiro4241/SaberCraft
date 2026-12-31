@@ -158,6 +158,8 @@ Played by hand to the end of the main story, the chapter came back with 33 point
 
 `c_rules` plays the rules behind these points in every build: the release of the arena, power off and on at the wrong moment, the choice of a companion, alarm and calm, and sounds over pause, defeat and leaving.
 
+Measured side by side with the version before, a picture costs the same on average over 13 places of the chapter (market +2 ms, choir -3 ms, the others within 1 to 2 ms). The light of the lamps costs about 0.6 ms at the square by night. As before, this was a computer without a graphics card; only the comparison counts.
+
 ## 7. Not tested, and known limits
 
 - **Two people on one server for long.** Two real games were on one server once: each player has a planet, a story, people and enemies of their own by design. Both were in the chapter at different hours, one played a part of a mission while the other stood and walked, one left and came back; neither disturbed the other. Longer than those minutes, or over a real network, was not tried.
