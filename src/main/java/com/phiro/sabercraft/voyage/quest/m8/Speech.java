@@ -6,6 +6,7 @@ import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Film;
 import com.phiro.sabercraft.voyage.Point;
 import com.phiro.sabercraft.voyage.Quest;
+import com.phiro.sabercraft.voyage.StepUp;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 
@@ -13,6 +14,8 @@ import com.phiro.sabercraft.voyage.Where;
 final class Speech {
 	/** Where she stands in the end: on a crate beneath the lamp. */
 	static final Where CRATE = Where.map(338.6, 86.0, 264.7, 90.0F);
+	/** From where she steps up on it. */
+	private static final Where BEFORE = Where.map(338.6, 86.0, 264.7 - StepUp.CRATE, 0.0F);
 	static final Where PLAYER = Where.map(333.6, 86.0, 264.9, -90.0F);
 	/** The crowd in rows across the mole: look, x, z, what they hold. */
 	private static final Object[][] CROWD = {
@@ -59,8 +62,7 @@ final class Speech {
 		Town.clear(s);
 		Town.built(s);
 		Vec3 crate = CRATE.at();
-		Actor box = Town.thing(s, "m8.crate", "crate:1", Where.map(crate.x, 86.0, crate.z, 12.0F));
-		box.scale = 0.8F;
+		Town.thing(s, "m8.crate", "crate:3", Where.map(crate.x, 86.0, crate.z, 0.0F));
 		stands(s, "sefa", 336.8, 262.2, "book", "");
 		stands(s, "marl", 335.6, 262.3, "", "crossed");
 		stands(s, "dax", 334.3, 266.4, "", "hips");
@@ -106,19 +108,22 @@ final class Speech {
 	/** The shortest speech this town has ever heard. */
 	static Film film() {
 		Film film = Film.of("m8.speech").stand(s -> PLAYER).end(s -> PLAYER).music("music.voyage_farewell");
-		film.shot(84, Point.at(326.4, 88.9, 262.0), Point.at(338.4, 87.4, 264.8), Point.at(328.0, 88.7, 262.4), Point.at(338.4, 87.6, 264.8)).without()
+		film.shot(40, Point.at(326.4, 88.9, 262.0), Point.at(338.4, 87.4, 264.8), Point.at(327.0, 88.8, 262.1), Point.at(338.4, 87.5, 264.8)).without()
 				.at(6, s -> {
 					Actor sefa = s.actor("sefa");
 
 					if (sefa != null) {
-						s.walk(sefa, Where.map(338.0, 86.0, 263.7, 0.0F), 1.1, () -> up(s));
+						s.walk(sefa, BEFORE, 1.3, () -> StepUp.begin(s, sefa, () -> sefa.yaw = CRATE.yaw()));
 					}
-				})
-				.show(58, s -> s.sound("voyage.chair_scrape", CRATE.at(), 0.7F, 1.0F));
+				});
+		// Up on it: one foot, a push, the other foot.
+		film.shot(80, Point.at(336.9, 87.4, 266.7), Point.at(338.6, 86.9, 264.2), Point.at(336.8, 87.6, 266.6), Point.at(338.6, 87.5, 264.5)).fov(0.9).without()
+				.show(12, s -> s.sound("voyage.chair_scrape", CRATE.at(), 0.7F, 1.0F))
+				.show(34, s -> s.sound("voyage.chair_scrape", CRATE.at(), 0.6F, 0.85F));
 		film.shot(120, Point.at(336.2, 87.6, 265.9), Point.at(338.6, 88.35, 264.7), Point.at(336.4, 87.7, 265.7), Point.at(338.6, 88.4, 264.7)).fov(0.72).without()
 				.at(0, Speech::up)
 				.say(22, "sefa", "m8.speech.1");
-		film.shot(96, Point.at(339.7, 89.0, 263.9), Point.at(332.0, 87.2, 265.4), Point.at(339.8, 89.1, 264.2), Point.at(332.0, 87.2, 265.0)).fov(0.86)
+		film.shot(96, Point.at(341.4, 89.4, 263.4), Point.at(332.0, 87.0, 265.2), Point.at(341.5, 89.5, 263.8), Point.at(332.0, 87.0, 265.0)).fov(0.86)
 				.say(8, "sefa", "m8.speech.2");
 		film.shot(116, Point.at(336.6, 87.9, 263.5), Point.at(338.6, 88.45, 264.7), Point.at(336.8, 87.95, 263.6), Point.at(338.6, 88.45, 264.7)).fov(0.62).without()
 				.say(6, "sefa", "m8.speech.3");
@@ -148,7 +153,7 @@ final class Speech {
 
 		if (sefa != null) {
 			sefa.arriveNow();
-			sefa.at(CRATE.plus(0.0, 0.8, 0.0));
+			sefa.at(CRATE.plus(0.0, StepUp.HIGH, 0.0));
 			sefa.act("");
 		}
 	}

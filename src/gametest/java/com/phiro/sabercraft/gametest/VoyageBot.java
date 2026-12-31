@@ -32,6 +32,16 @@ final class VoyageBot {
 	/** Ticks until it acts on what it sees, and how often it does the wrong thing. */
 	static int delay = 6;
 	static double errs = 0.2;
+	private String acted = "";
+	private int actedFor;
+
+	/** So many looks in a row it has done that by now. */
+	private int since(String act) {
+		this.actedFor = act.equals(this.acted) ? this.actedFor + 1 : 0;
+		this.acted = act;
+		return this.actedFor;
+	}
+
 	/** What it takes a picture of once, the next time it sees it ({@code snap strike.slam ...}). */
 	static final Set<String> SNAPS = new HashSet<>();
 
@@ -85,7 +95,7 @@ final class VoyageBot {
 					continue;
 				}
 
-				if (sight.act != null && !SNAPS.isEmpty() && (!sight.act.startsWith("windup") || sight.progress > 0.6F) && SNAPS.remove(sight.act)) {
+				if (sight.act != null && !SNAPS.isEmpty() && (sight.act.startsWith("windup") ? sight.progress > 0.6F : this.since(sight.act) >= 5) && SNAPS.remove(sight.act)) {
 					// (Also where the world is painted in some frames only.)
 					Sparse.full(true);
 					this.context.takeScreenshot("bot_" + sight.act.replace('.', '_'));
@@ -333,13 +343,13 @@ final class VoyageBot {
 		Vec3 go = null;
 		boolean run = false;
 
-		if (act.startsWith("windup.") && sight.breaks || act.equals("strike.charge") || act.equals("strike.pull")) {
+		if (act.startsWith("windup.") && sight.breaks || act.equals("strike.charge") || act.equals("strike.pull") || act.equals("strike.gaze")) {
 			// Out of its way.
-			boolean across = act.endsWith("charge") || act.endsWith("pounce");
-			double left = sight.progress > 0.0F ? (1.0 - sight.progress) * 26.0 : 0.0;
+			boolean across = act.endsWith("charge") || act.endsWith("pounce") || act.endsWith("gaze");
+			double left = sight.progress > 0.0F ? (1.0 - sight.progress) * (act.endsWith("gaze") ? 48.0 : 26.0) : 0.0;
 			go = across ? new Vec3(-away.z, 0.0, away.x).scale(tick / 90 % 2 == 0 ? 1.0 : -1.0) : away;
 
-			if (across && !act.startsWith("strike") && left > 9.0) {
+			if (across && !act.startsWith("strike") && left > (act.endsWith("gaze") ? 13.0 : 9.0)) {
 				go = this.lure(sight);
 			}
 

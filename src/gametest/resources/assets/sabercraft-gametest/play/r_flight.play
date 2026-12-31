@@ -1,0 +1,10 @@
+# To Station Dusk with each of the four: the way there, where the Falcon lets one off, and that it is gone afterwards.
+lang de
+enter m9.flight c2.mate.kestrel,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+reel kestrel 12; wait 20; shot kestrel_there; audit
+enter m9.flight c2.mate.rorrak,c2.hale.saved,c2.taken.elin,c2.fleet.station,skills
+reel rorrak 14; wait 20; shot rorrak_there
+enter m9.flight c2.mate.hale,c2.hale.saved,c2.taken.elin,c2.fleet.wait,skills
+reel hale 14; wait 20; shot hale_there
+enter m9.flight c2.mate.tamsin,c2.hale.saved,c2.tamsin,c2.taken.elin,c2.fleet.wait,skills
+wait 160; reel tamsin 14; wait 20; shot tamsin_there; audit

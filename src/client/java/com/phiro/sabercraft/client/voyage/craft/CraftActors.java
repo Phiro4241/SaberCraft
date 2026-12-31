@@ -36,7 +36,11 @@ public final class CraftActors {
 			}
 		});
 		ActorModels.add("fogboat", 160.0F, 3.4F, (b, a, detail) -> Boats.fogboat(b, Math.min(1.0F, a.speed * 2.0F), Lamps.on(), detail, a.time, 0.0F));
-		ActorModels.add("skiff", 200.0F, 6.0F, (b, a, detail) -> Boats.skiff(b, number(a), Math.min(1.0F, a.speed * 1.5F), Lamps.on(), detail, a.time));
+		ActorModels.add("skiff", 200.0F, 6.0F, (b, a, detail) -> {
+			// (state 1: it comes without a light, and its engines are nearly out.)
+			boolean dark = (a.state() & 1) != 0;
+			Boats.skiff(b, number(a), dark ? -0.6F : Math.min(1.0F, a.speed * 1.5F), Lamps.on() && !dark, detail, a.time);
+		});
 		ActorModels.add("falcon", 416.0F, 18.0F, (b, a, detail) -> {
 			fly(a, 0.35F);
 			Falcon.draw(b, soft(a, 3, (a.state() & 1) != 0 && a.memory[0] < 0.4F ? 1.0F : 0.0F, 0.6F), legs(a), a.memory[1], Lamps.on() || a.memory[0] > 0.1F, detail, a.time);

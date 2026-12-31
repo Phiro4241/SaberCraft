@@ -361,6 +361,12 @@ public final class Moves {
 		float legK = b.leg / Build.HIP;
 		float hip = b.thighW * 1.02F + 0.01F;
 		float over = plateau(m, 0.06F, 3);
+
+		if (m.act.equals("spent")) {
+			spent(s, m, (hip - b.leg) / legK);
+			return;
+		}
+
 		s.hips(0.0F, (hip - b.leg) / legK, -0.06F, -9.0F, 0.0F, over * 1.5F);
 		s.back(18.0F, 0.0F, over * -3.0F);
 		s.head(-9.0F, 0.0F, 0.0F);
@@ -380,6 +386,18 @@ public final class Moves {
 			s.hand(-1, 0.02F, 1.0F, 0.43F).hangs(-1, 0.0F).elbow(-1, 1.0F, -0.2F, -0.1F).wrist(-1, -0.9F, 0.0F, 0.35F, 0.0F, 1.0F, 0.0F);
 			s.hand(1, 0.0F, 0.97F, 0.455F).hangs(1, 0.0F).elbow(1, 1.0F, -0.2F, -0.1F).wrist(1, -0.9F, 0.0F, 0.35F, 0.0F, 1.0F, 0.0F);
 		}
+	}
+
+	/** Sat down where the legs gave way, the back against something: one leg out before him, the other knee up with an arm over it, a hand on the ground beside him. */
+	private static void spent(Stance s, Motion m, float down) {
+		float breath = Mth.sin(m.t * 2.1F + m.own * 5.0F);
+		s.hips(0.0F, down, -0.04F, -17.0F, 0.0F, 0.0F);
+		s.back(8.0F + breath * 1.4F, 0.0F, 0.0F);
+		s.head(6.0F, 0.0F, 0.0F);
+		s.foot(-1, 0.12F, Build.ANKLE + 0.04F, 0.70F, -58.0F, 16.0F, 6.0F);
+		s.foot(1, 0.10F, Build.ANKLE, 0.36F, 0.0F, 9.0F, 7.0F);
+		s.hand(-1, 0.33F, 0.755F, -0.02F).hangs(-1, 0.0F).elbow(-1, 0.7F, -0.1F, -0.8F).wrist(-1, 0.25F, -0.35F, 0.9F, 0.0F, 1.0F, 0.3F).open(-1, 0.9F);
+		s.hand(1, 0.12F, 1.05F, 0.40F).hangs(1, 0.0F).elbow(1, 0.9F, -0.2F, -0.3F).wrist(1, -0.35F, -0.45F, 0.85F, 0.0F, 0.9F, 0.4F).open(1, 0.1F);
 	}
 
 	/** On the back; the actor's place is the middle of the bed, its head lies behind (where its back looks). */

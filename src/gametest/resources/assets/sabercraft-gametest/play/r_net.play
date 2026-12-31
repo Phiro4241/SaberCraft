@@ -1,0 +1,13 @@
+# The net: four knots, then up with it: Bo on the left rope, the player on the right one, four pulls.
+resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=2,m8.light=2
+at 292.6 86 299.6; look @bo; wait 60; talk bo; wait 6; through 1 1 1; until at:m8.nets 5; expect m8.holes=2
+at 299.6 86.0 293.4 0 5; wait 10; at 301.4 86.0 294.8 90.0 0.6; wait 10; use m8.hole.2; until m8.holes=3 5
+at 293.9 86.0 296.0 0 13.1; wait 10; use m8.hole.3; until m8.holes=4 5; wait 40
+at 304.4 86.0 280.6 -100 -4; until tmp.m8.hoist 40; wait 30; shot net_0; cam 303.6 88.2 279.2 -90 4; wait 3; shot net_c0; cam off
+at 307.2 86.0 281.2 -55 -12; wait 10; shot net_0h; key j 3; wait 8; shot net_1a; wait 16; shot net_1b; until tmp.m8.rises=0 5; wait 10; shot net_1
+cam 312.8 87.6 274.0 62 0; wait 3; shot net_c1; key j 3; wait 10; shot net_c2a; wait 12; shot net_c2b; until tmp.m8.rises=0 5; wait 10; shot net_c2; cam off
+wait 4; key j 3; wait 14; shot net_3a; until tmp.m8.rises=0 5; wait 10; shot net_3
+cam 303.6 88.2 279.2 -90 4; wait 3; key j 3; wait 14; shot net_c4a; until m8.n.left 5; until m8.n.right 5; wait 20; shot net_c4; cam off
+wait 10; shot net_4; audit
+until at:m8.afternoon 25; expect c2.nets; expect m8.light=3
+at 306.0 86 279.2 -90 -20; wait 30; shot net_5; walk 314 86 277.2; look 306 -25; wait 5; shot net_6; audit

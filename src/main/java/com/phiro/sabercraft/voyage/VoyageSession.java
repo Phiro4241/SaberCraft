@@ -1638,6 +1638,28 @@ public final class VoyageSession {
 		this.sounds("sound", id, at, volume, pitch);
 	}
 
+	/** Something that goes on for so many ticks (a beam, a motor); asked for again in time it simply goes on. */
+	public void hum(String id, @Nullable Vec3 at, float volume, float pitch, int ticks) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", id);
+		tag.putFloat("volume", volume);
+		tag.putFloat("pitch", pitch);
+		tag.putInt("ticks", ticks);
+
+		if (at != null) {
+			put(tag, this.world(at));
+		}
+
+		this.cue("sound", tag);
+	}
+
+	/** What went on by itself ends now. */
+	public void unhum(String id) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", id);
+		this.cue("unsound", tag);
+	}
+
 	/** One of the ships that merely go by up there: heard only where and when it does not disturb. */
 	public void passes(String id, Vec3 at, float volume, float pitch) {
 		this.sounds("sky", id, at, volume, pitch);

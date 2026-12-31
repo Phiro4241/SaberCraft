@@ -12,9 +12,9 @@ layout(std140) uniform Shine {
 	mat4 Back;
 	vec4 Frame;
 	vec4 Air;
-	vec4 Rect[40];
-	vec4 Place[40];
-	vec4 Tone[40];
+	vec4 Rect[48];
+	vec4 Place[48];
+	vec4 Tone[48];
 };
 
 in vec2 texCoord;

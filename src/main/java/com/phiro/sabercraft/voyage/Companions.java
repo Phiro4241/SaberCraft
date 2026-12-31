@@ -166,6 +166,9 @@ public final class Companions implements Feature {
 
 			if (!fights) {
 				mate.actor.hold("");
+			} else if (mate.actor.held.isEmpty()) {
+				// (Out with it again.)
+				mate.actor.hold(mate.kind.held());
 			}
 		}
 	}

@@ -17,8 +17,8 @@ import com.phiro.sabercraft.planet.Swell;
  * paints the same air.
  */
 public final class AirFrame {
-	private static final int ROOMS = 6;
-	private static final int LAMPS = 16;
+	static final int ROOMS = 12;
+	private static final int LAMPS = 20;
 	private static final int BEASTS = 4;
 	/** Bytes of the block "Air". */
 	public static final int BYTES = 64 + 16 * (17 + ROOMS * 2 + LAMPS * 3 + BEASTS * 2);

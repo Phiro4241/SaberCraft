@@ -11,6 +11,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import com.phiro.sabercraft.voyage.vehicle.Craft;
+
 /**
  * Phase 34: someone (or something) of the second chapter: a resident, a companion, an enemy, a
  * creature. Not an entity: the server moves it, the client draws it ({@code look} names its model).
@@ -348,7 +350,8 @@ public final class Actor {
 
 		Vec3 at = track.at(this.trackAge);
 		float[] way = track.way(this.trackAge, this.yaw);
-		this.moved = (float) at.distanceTo(this.pos());
+		// (Whoever has feet walks as far as they go over the ground, and not at all in a lift or on a deck.)
+		this.moved = track.carried() ? 0.0F : (float) (Craft.vessel(this.look) ? at.distanceTo(this.pos()) : Math.hypot(at.x - this.x, at.z - this.z));
 		this.x = at.x;
 		this.y = at.y;
 		this.z = at.z;

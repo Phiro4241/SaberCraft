@@ -2548,6 +2548,52 @@ def probe_alert(rng, i):
     return hall(x, "metal", .2, .3)
 
 
+@sound("reactor_calm", loop=6.0, loud=-22, range_=48, subtitle=True)
+def reactor_calm(rng, i):
+    """It runs well: a deep, even hum, a slow swell, a clean overtone."""
+    s = 6.0
+    t = axis(s)
+    x = engine(s, 55, rng, 10, 1.0, .05, 1.0, (200, 1100, .05))
+    x += np.sin(2 * np.pi * 220 * t) * .10 * swing(s, 2) + np.sin(2 * np.pi * 330 * t) * .05 * swing(s, 3)
+    return x * (.8 + .2 * np.sin(2 * np.pi * 2 * t / s))
+
+
+@sound("reactor_strain", loop=4.0, loud=-20, range_=48, subtitle=True)
+def reactor_strain(rng, i):
+    """It carries too much: two tones that grind against each other, a tremble, metal that complains."""
+    s = 4.0
+    t = axis(s)
+    x = engine(s, 82.5, rng, 26, .7, .16, 3.0, (500, 3600, .25))
+    x += np.sin(2 * np.pi * 587.5 * t + 3 * np.sin(2 * np.pi * 6 * t)) * .09 + np.sin(2 * np.pi * 622.5 * t) * .08
+    x *= .72 + .28 * np.sin(2 * np.pi * 7 * t) * swing(s, 2)
+
+    for k in range(3):
+        around(x, k * 1.3 + .4, take("clank", 44 + 3 * k, .5, None, k) * .5)
+
+    return saturate(x, .5) + spark(rng, s, True) * .08
+
+
+@sound("reactor_fail", .85, range_=96, subtitle=True)
+def reactor_fail(rng, i):
+    """It goes out: a crack, the tone falls away under it, one blow after the other as the rings let go, then only iron that cools."""
+    s = 6.0
+    t = axis(s)
+    f = curve(t, [(0, 165), (.4, 150), (2.3, 34), (s, 22)])
+    die = np.where(t < 2.2, 1.0 - .25 * t / 2.2, .75 * np.exp(-(t - 2.2) / .35))
+    x = sum(np.sin(2 * np.pi * k * turn(f)) / k ** .9 for k in range(1, 20)) * .4 * die
+    x *= 1 - .5 * np.clip(t / 2.2, 0, 1) * (np.sin(2 * np.pi * turn(curve(t, [(0, 17), (2.3, 5), (s, 5)]))) > .2)
+    x += thump(s, 44, rng, 1.0, .3, 1.0, (60, 6000)) * 1.1 + spark(rng, s) * fall(t, .02, .6) * .5
+
+    for k, at in enumerate((.75, 1.25, 1.7, 2.2)):
+        put(x, at, thump(1.6, 52 - 4 * k, rng, .8, .2, .8, (70, 3000)) * (.45 + .15 * k))
+        put(x, at + .02, take("clank", 50 - 3 * k, .9, None, k) * .6)
+
+    for at in (3.1, 3.6, 4.3, 5.2):
+        put(x, at, take("clank", rng.uniform(66, 82), .4, None, int(at * 10)) * .22)
+
+    return hall(saturate(x * .7, .5), "plaza", .4, .9)
+
+
 @sound("warden_step", .75, 3, range_=48)
 def warden_step(rng, i):
     x = thump(1.0, (50, 46, 54)[i], rng, .4, .13, .5) + metal(1.0, (150, 135, 165)[i], rng, 24, 9, .22) * .6
@@ -2560,6 +2606,45 @@ def warden_step(rng, i):
 def warden_beam(rng, i):
     x = engine(3.0, 110, rng, 30, .45, .08, 0, (2000, 9000, .3))
     return saturate(shape(x, chain(bell(900, 6), bell(2600, 6))) * .3, .6) * (1 + .15 * np.sin(2 * np.pi * 24 * axis(3.0)))
+
+
+@sound("warden_charge", .6, range_=48, subtitle=True)
+def warden_charge(rng, i):
+    """Light gathers in its eye: a tone that climbs for as long as one has to get out of the way."""
+    s = 1.95
+    t = axis(s)
+    up = np.clip(t / 1.85, 0, 1)
+    f = curve(t, [(0, 120), (1.0, 330), (1.85, 760), (s, 780)])
+    x = sum(np.sin(2 * np.pi * k * turn(f) + .6 * np.sin(2 * np.pi * k * .5 * turn(f))) / k ** 1.2 for k in range(1, 9)) * up ** 1.6 * .45
+    x *= 1 + .35 * up * np.sin(2 * np.pi * turn(curve(t, [(0, 6), (1.85, 34), (s, 34)])))
+    x += hiss(s, 1200, 9000, rng) * up ** 3 * .35 + spark(rng, s) * up ** 2 * .25
+    return hall(x * edges(len(t), .05, .03), "metal", .2, .4)
+
+
+@sound("warden_lock", .5, range_=48)
+def warden_lock(rng, i):
+    """It has made up its mind: two hard clicks and a tone that no longer climbs."""
+    s = .7
+    t = axis(s)
+    x = (np.sin(2 * np.pi * 1510 * t) + .5 * np.sin(2 * np.pi * 3020 * t)) * edges(len(t), .003, .25) * .35 * (1 + .4 * np.sign(np.sin(2 * np.pi * 26 * t)))
+
+    for k in range(2):
+        put(x, k * .07, take("clank", 76 - 4 * k, .8, None, k) * .7)
+
+    return hall(x, "metal", .2, .3)
+
+
+@sound("warden_gaze", .8, range_=64, subtitle=True)
+def warden_gaze(rng, i):
+    """The beam itself: a crack, then it tears along its line and dies away."""
+    s = 1.6
+    t = axis(s)
+    burn = np.where(t < .75, 1.0, np.exp(-(t - .75) / .13)) * np.clip(t / .008, 0, 1)
+    f = curve(t, [(0, 190), (.12, 118), (.75, 104), (s, 40)])
+    x = sum(np.sin(2 * np.pi * k * turn(f) + k * .4) / k ** .8 for k in range(1, 22)) * .3 * burn
+    x += hiss(s, 1400, 11000, rng) * burn * .5 * (1 + .5 * np.sin(2 * np.pi * 31 * t))
+    x = saturate(x, 1.0) + thump(s, 46, rng, 1.0, .16, 1.0, (70, 7000)) * 1.0 + spark(rng, s) * burn * .4
+    return hall(x * edges(len(t), .001, .2), "metal", .3, .7)
 
 
 @sound("warden_rail", loop=3.0, loud=-23, range_=48)
@@ -2624,6 +2709,95 @@ def comm_out(rng, i):
     put(x, .0, sine(np.full(int(.05 * RATE), 1568.)) * edges(int(.05 * RATE), .003, .01), .5)
     put(x, .08, sine(np.full(int(.07 * RATE), 1047.)) * edges(int(.07 * RATE), .003, .03), .5)
     return x + hiss(.3, 900, 5000, rng) * fall(t, .04, .15) * .25
+
+
+def pebbles(seconds, count, rng, a=1.1, b=2.6, low_=260, high_=2600):
+    """Stones that strike stones: many short, dull, hollow knocks, thick at first and then fewer."""
+    x = np.zeros(int(round(seconds * RATE)))
+
+    for at in rng.beta(a, b, count) * (seconds - .35):
+        f = low_ * (high_ / low_) ** rng.beta(1.2, 2.4)
+        big = (low_ / f) ** .55
+        put(x, at, modal([f, f * 1.73, f * 2.61], [1, .55, .3], [.02 + .05 * big, .012 + .02 * big, .01], .25, 0) + hiss(.25, f * .7, min(9000, f * 6), rng) * fall(axis(.25), .006 + .012 * big) * .5,
+            rng.uniform(.15, 1) * big)
+
+    return x
+
+
+@sound("wall_crack", .75, 3, range_=64, subtitle=True)
+def wall_crack(rng, i):
+    """A wall gives: a dry report through the whole of it, and what comes loose trickles down."""
+    s = 2.4
+    x = thump(s, 58, rng, .5, .09, 1.2, (120, 5200))
+
+    for k, at in enumerate(np.cumsum(rng.uniform(.025, .11, 5))):
+        put(x, at, thump(.4, rng.uniform(90, 240), rng, .4, .02, 1.4, (400, 7500)), .7 / (1 + k * .5))
+
+    x += pebbles(s, 60, rng, 1.6, 3.0) * .4 + grains(s, 260, rng, 1400, 6500, .003, lambda r: r.beta(1.8, 3)) * .14
+    return hall(x, "plaza", .3, 1.0)
+
+
+@sound("tower_groan", loud=-17, range_=128, subtitle=True, quality=3)
+def tower_groan(rng, i):
+    """Something very large and very heavy begins to lean: beams that bend, stone that grinds on stone, lower and lower."""
+    s = 4.6
+    t = axis(s)
+    up = curve(t, [(0, .15), (1.2, .5), (3.4, 1), (4.2, .9), (s, 0)])
+    x = hiss(s, 30, 260, rng, -2) * np.clip(.7 + .5 * slow_noise(len(t), 9, rng), 0, 2) * up
+    x += throat(curve(t, [(0, 86), (2.0, 74), (3.6, 52), (s, 46)]), [(210, 60, 1), (430, 90, .7), (980, 200, .3)], rng, .5, .1) / 3 * up * np.clip(.6 + .7 * slow_noise(len(t), 5, rng), 0, 2)
+
+    for at in np.sort(rng.beta(1.8, 1.2, 9)) * 3.6:
+        put(x, at, creak(rng, rng.uniform(.4, .9), rng.uniform(120, 260), 1900), rng.uniform(.25, .6))
+
+    x += grains(s, 420, rng, 500, 4200, .005, lambda r: r.beta(2.2, 1.4)) * .3
+    return hall(x, "plaza", .35, 1.4)
+
+
+@sound("rubble_fall", .7, 2, range_=64, subtitle=True)
+def rubble_fall(rng, i):
+    s = 2.8
+    t = axis(s)
+    x = pebbles(s, 170, rng, 1.2, 2.8, 170, 2200) * .55 + hiss(s, 60, 700, rng, -3) * arch(t, s, .16, 1.2) * .5
+
+    for at in rng.beta(1.2, 2.4, 6) * 1.6:
+        put(x, at, thump(.5, rng.uniform(48, 95), rng, .5, .07, .8, (90, 2200)), rng.uniform(.3, .8))
+
+    return hall(x + grains(s, 380, rng, 900, 6000, .003, lambda r: r.beta(1.3, 2.4)) * .12, "plaza", .3, 1.0)
+
+
+@sound("tower_crash", .92, range_=192, subtitle=True, quality=4)
+def tower_crash(rng, i):
+    """The point of the tower strikes: the ground takes it, timber splinters, all the stones come after, dust rolls away over it."""
+    s = 6.2
+    t = axis(s)
+    x = thump(s, 34, rng, .9, .42, .7, (40, 1400)) * 1.25
+    put(x, .05, thump(1.2, 62, rng, .6, .12, 1.0, (150, 5200)), .9)
+
+    for at in np.concatenate([rng.uniform(.0, .35, 6), rng.uniform(.3, 1.1, 5)]):
+        put(x, at, creak(rng, .35, 240, 3600), .35)
+        put(x, at, thump(.4, rng.uniform(110, 260), rng, .4, .03, 1.2, (300, 6000)), rng.uniform(.25, .6))
+
+    late = pebbles(s, 330, rng, 1.15, 4.2, 150, 2600) * .5
+    x += late + hiss(s, 45, 900, rng, -4) * curve(t, [(0, 0), (.08, 1), (.9, .55), (3.0, .16), (s, 0)]) * .8
+    x += grains(s, 900, rng, 800, 6500, .003, lambda r: r.beta(1.2, 4)) * .16
+    return hall(saturate(x, .25), "plaza", .4, 1.8)
+
+
+@sound("bell_fallen", .8, range_=128, subtitle=True)
+def bell_fallen(rng, i):
+    """The bell strikes the paving: a cracked, choked clang, once more as it rolls over, and a grinding until it lies."""
+    s = 5.2
+    t = axis(s)
+    x = np.zeros(len(t))
+
+    for at, gain, dull in ((.0, 1.0, .5), (.55, .55, .34), (.86, .3, .22)):
+        ring = tide_bell(47, 3.4, .95, rng, "plaza", .15, .14)
+        n = len(ring)
+        put(x, at, ring * np.exp(-axis(n / RATE)[:n] / dull), gain)
+        put(x, at, thump(.6, 74, rng, .5, .06, 1.1, (160, 4200)), gain * .8)
+
+    x += hiss(s, 180, 2600, rng, -3) * curve(t, [(0, 0), (.9, 0), (1.1, .16), (1.9, .06), (2.3, 0), (s, 0)])
+    return hall(x, "plaza", .3, 1.2)
 
 
 @sound("glass_break", .7, 2, range_=32)

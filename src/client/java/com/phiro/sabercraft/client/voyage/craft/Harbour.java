@@ -2,6 +2,8 @@ package com.phiro.sabercraft.client.voyage.craft;
 
 import org.joml.Vector3f;
 
+import com.phiro.sabercraft.voyage.StepUp;
+import com.phiro.sabercraft.client.interior.tiles.CommonTiles;
 import com.phiro.sabercraft.client.interior.InteriorAtlas;
 import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.MeshBuilder.Layer;
@@ -96,6 +98,12 @@ public final class Harbour {
 	public static void crate(MeshBuilder b, int kind, int detail) {
 		b.layer(Layer.SOLID).worldLight().white();
 
+		if (kind == 3) {
+			stand(b, detail);
+			b.white();
+			return;
+		}
+
 		switch (Math.floorMod(kind, 3)) {
 			case 0 -> {
 				b.fit(ShipsTiles.CRATE).box(-0.5, 0.0, -0.5, 0.5, 1.0, 0.5);
@@ -113,6 +121,66 @@ public final class Harbour {
 				b.fit(ShipsTiles.CARGO).colour(0x7E9A96).box(-0.55, 0.0, -1.0, 0.55, 0.85, 1.0);
 				b.white().fit(ShipsTiles.NET).box(-0.57, 0.35, -1.02, 0.57, 0.90, 0.35);
 			}
+		}
+
+		b.white();
+	}
+
+	/**
+	 * A stout crate one can stand on: boards on a frame, iron round the corners, rope handles, a low step before it (at -z). Its
+	 * measures are those of {@link com.phiro.sabercraft.voyage.StepUp}.
+	 */
+	private static void stand(MeshBuilder b, int detail) {
+		float w = 0.8F;
+		float d = 0.63F;
+		float h = (float) StepUp.HIGH;
+		boards(b, -w, -d, w, d, 0.0F, h, 5, 3, detail);
+		b.fit(CommonTiles.IRON);
+
+		for (int x = -1; x <= 1; x += 2) {
+			for (int z = -1; z <= 1; z += 2) {
+				// An angle of iron up every edge, over the top's corner and under it, with its bolts.
+				float ex = x * (w + 0.012F);
+				float ez = z * (d + 0.012F);
+				b.box(Math.min(ex, ex - x * 0.13F), 0.0, Math.min(ez, ez - z * 0.02F), Math.max(ex, ex - x * 0.13F), h + 0.008, Math.max(ez, ez - z * 0.02F));
+				b.box(Math.min(ex, ex - x * 0.02F), 0.0, Math.min(ez, ez - z * 0.13F), Math.max(ex, ex - x * 0.02F), h + 0.008, Math.max(ez, ez - z * 0.13F));
+
+				if (detail > 1) {
+					for (int i = 0; i < 3; i++) {
+						double y = 0.1 + i * 0.21;
+						b.box(ex - x * 0.075 - 0.016, y - 0.016, ez - 0.012 * (z < 0 ? 1 : 0), ex - x * 0.075 + 0.016, y + 0.016, ez + 0.012 * (z > 0 ? 1 : 0));
+						b.box(ex - 0.012 * (x < 0 ? 1 : 0), y - 0.016, ez - z * 0.075 - 0.016, ex + 0.012 * (x > 0 ? 1 : 0), y + 0.016, ez - z * 0.075 + 0.016);
+					}
+				}
+			}
+
+			// A handle of rope at either end.
+			b.fit(ShipsTiles.ROPE).pipe(0.022F, 5, x * (w + 0.01F), 0.43F, -0.17F, x * (w + 0.06F), 0.36F, -0.13F, x * (w + 0.075F), 0.32F, 0.0F, x * (w + 0.06F), 0.36F, 0.13F, x * (w + 0.01F), 0.43F, 0.17F);
+			b.fit(CommonTiles.IRON);
+		}
+
+		// The step.
+		float z = (float) (StepUp.STEP - StepUp.CRATE);
+		boards(b, -0.45F, z - 0.2F, 0.45F, z + 0.19F, 0.0F, (float) StepUp.LOW, 2, 2, detail);
+	}
+
+	/** A box of boards: dark within, a frame at the edges, boards with gaps between them on top and round the sides. */
+	private static void boards(MeshBuilder b, float x0, float z0, float x1, float z1, float y0, float y1, int across, int up, int detail) {
+		b.fit(CommonTiles.BOARD_BROWN).colour(0xFF4A3A2C).box(x0 + 0.03, y0, z0 + 0.03, x1 - 0.03, y1 - 0.035, z1 - 0.03);
+		int[] tints = {0xFFE8D8C0, 0xFFD8C4A6, 0xFFF2E4CC, 0xFFCDB898, 0xFFE0CCAE};
+		float top = (z1 - z0) / across;
+
+		for (int i = 0; i < across; i++) {
+			b.colour(tints[i % 5]).box(x0, y1 - 0.04, z0 + i * top + 0.006, x1, y1, z0 + (i + 1) * top - 0.006);
+		}
+
+		float high = (y1 - 0.045F - y0) / up;
+
+		for (int i = 0; i < up; i++) {
+			double a = y0 + i * high + 0.006;
+			double c = y0 + (i + 1) * high - 0.006;
+			b.colour(tints[(i + 2) % 5]).box(x0 + 0.004, a, z0 + 0.004, x1 - 0.004, c, z0 + 0.032).box(x0 + 0.004, a, z1 - 0.032, x1 - 0.004, c, z1 - 0.004);
+			b.colour(tints[(i + 4) % 5]).box(x0 + 0.004, a, z0 + 0.034, x0 + 0.032, c, z1 - 0.034).box(x1 - 0.032, a, z0 + 0.034, x1 - 0.004, c, z1 - 0.034);
 		}
 
 		b.white();

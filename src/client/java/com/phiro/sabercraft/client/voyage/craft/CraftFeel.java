@@ -17,6 +17,7 @@ import com.phiro.sabercraft.client.voyage.VoyageClient;
 import com.phiro.sabercraft.client.voyage.VoyageTraffic;
 import com.phiro.sabercraft.client.voyage.vehicle.RideSound;
 import com.phiro.sabercraft.client.voyage.vehicle.Seat;
+import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.vehicle.Craft;
 
 /** Phase 34: what the player feels of ships and lifts: they are solid, a lift takes one along, engines and winches are heard. */
@@ -32,6 +33,8 @@ public final class CraftFeel {
 	private static final Map<Integer, Vec3> BEFORE = new HashMap<>();
 	private static final Map<Integer, RideSound> VOICES = new HashMap<>();
 	private static final Map<Integer, Double> SPEED = new HashMap<>();
+	/** Where every boat with a deck to stand on was a tick ago: x, y, z, yaw. */
+	private static final Map<Integer, double[]> DECKS = new HashMap<>();
 	/** How high over each lift the player's feet were a tick ago. */
 	private static final Map<Integer, Double> OVER = new HashMap<>();
 
@@ -47,7 +50,8 @@ public final class CraftFeel {
 			Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
 
 			for (ActorView a : ActorScene.actors()) {
-				to.accept(new Craft.Standing(a.def.look(), a.state(), corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.def.scale(), a.speed > 0.05F));
+				to.accept(new Craft.Standing(a.def.look(), a.state(), corner.x + a.x, corner.y + a.y, corner.z + a.z, a.yaw, a.pitch, a.def.scale(),
+						a.speed > 0.05F && !deck(a)));
 			}
 		};
 		ClientTickEvents.END_CLIENT_TICK.register(CraftFeel::tick);
@@ -61,6 +65,7 @@ public final class CraftFeel {
 
 			if (!VoyageClient.active()) {
 				BEFORE.clear();
+				DECKS.clear();
 				VOICES.clear();
 				SPEED.clear();
 				OVER.clear();
@@ -70,12 +75,23 @@ public final class CraftFeel {
 		}
 
 		BEFORE.keySet().removeIf(id -> ActorScene.actor(id) == null);
+		DECKS.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		VOICES.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		SPEED.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		OVER.keySet().removeIf(id -> ActorScene.actor(id) == null);
 		boolean carried = false;
 
 		for (ActorView a : ActorScene.actors()) {
+			if (deck(a)) {
+				double[] was = DECKS.put(a.def.id(), new double[] {a.x, a.y, a.z, a.yaw});
+
+				if (was != null && !Seat.taken() && player.getVehicle() == null) {
+					aboard(player, a, was);
+				}
+
+				continue;
+			}
+
 			boolean ship = a.model.equals("falcon") || a.model.equals("freighter") || a.model.equals("shuttle") || a.model.equals("skiff") || a.model.equals("xwing");
 
 			if (!ship && !a.model.equals("lift")) {
@@ -104,6 +120,53 @@ public final class CraftFeel {
 
 		if (!carried) {
 			lift = 0;
+		}
+	}
+
+	/** Whether it is a boat one stands on, wherever it goes. */
+	public static boolean deck(ActorView a) {
+		return a.flag(VoyageActorsPayload.SOLID) && Craft.carries(a.def.look());
+	}
+
+	/** A boat takes along whoever stands on its deck, also round with it when it turns. */
+	private static void aboard(LocalPlayer player, ActorView a, double[] was) {
+		if (Math.abs(a.x - was[0]) + Math.abs(a.y - was[1]) + Math.abs(a.z - was[2]) < 1.0E-5 && Math.abs(a.yaw - was[3]) < 1.0E-3 || player.getDeltaMovement().y > 0.05 || player.getAbilities().flying) {
+			return;
+		}
+
+		Vec3 corner = Vec3.atLowerCornerOf(ActorScene.origin());
+		double dx = player.getX() - corner.x - was[0];
+		double dz = player.getZ() - corner.z - was[2];
+
+		if (Math.hypot(dx, dz) > 4.5 || new Vec3(a.x - was[0], a.y - was[1], a.z - was[2]).lengthSqr() > 4.0) {
+			return;
+		}
+
+		double old = Math.toRadians(was[3]);
+		double left = dx * Math.cos(old) + dz * Math.sin(old);
+		double ahead = -dx * Math.sin(old) + dz * Math.cos(old);
+		double steep = -Math.sin(Math.toRadians(a.pitch));
+		double feet = player.getY() - corner.y - was[1] - ahead * steep;
+		double top = Double.NaN;
+
+		for (double[] box : boxes(a)) {
+			if (above(box, left, ahead) && Math.abs(feet - box[4]) < 0.26 && !(top > box[4])) {
+				top = box[4];
+			}
+		}
+
+		if (Double.isNaN(top)) {
+			return;
+		}
+
+		double now = Math.toRadians(a.yaw);
+		Vec3 to = new Vec3(corner.x + a.x + left * Math.cos(now) - ahead * Math.sin(now), corner.y + a.y + top + ahead * steep, corner.z + a.z + left * Math.sin(now) + ahead * Math.cos(now));
+
+		if (fits(player, to)) {
+			player.setPos(to.x, to.y, to.z);
+			player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.0, 1.0));
+			player.setOnGround(true);
+			player.resetFallDistance();
 		}
 	}
 

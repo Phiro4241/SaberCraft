@@ -653,6 +653,7 @@ final class Tailor {
 	}
 
 	FigureModel done() {
+		Layers.part(this.count, this.bones, this.places, this.shown, new float[][] {this.restX, this.restY, this.restZ});
 		int[][] details = new int[3][];
 
 		for (int d = 0; d < 3; d++) {

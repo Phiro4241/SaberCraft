@@ -67,6 +67,8 @@ public final class Voyage {
 	}
 
 	public static void init() {
+		// (Whoever only clicks away does not catch bolts by it: that takes a stroke of its own, or the guard.)
+		com.phiro.sabercraft.ability.SaberAbilities.swingTurns(player -> !(session(player) instanceof VoyageSession s) || !com.phiro.sabercraft.voyage.fight.FightData.of(s).isHasty());
 		Aboard.init();
 		Folk.init();
 		ServerTickEvents.END_SERVER_TICK.register(Voyage::tick);

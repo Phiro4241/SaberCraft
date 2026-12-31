@@ -342,7 +342,8 @@ public final class FightClient {
 		List<VoxelShape> all = null;
 
 		for (ActorView actor : ActorScene.actors()) {
-			if (actor.flag(VoyageActorsPayload.SOLID)) {
+			// (A boat has a deck of its own shape, and takes one along by itself: CraftFeel.)
+			if (actor.flag(VoyageActorsPayload.SOLID) && !Craft.carries(actor.def.look())) {
 				AABB box = box(actor);
 
 				if (box.intersects(area.inflate(1.0E-7))) {
@@ -370,7 +371,7 @@ public final class FightClient {
 		AABB me = player.getBoundingBox();
 
 		for (ActorView actor : ActorScene.actors()) {
-			if (actor.flag(VoyageActorsPayload.SOLID)) {
+			if (actor.flag(VoyageActorsPayload.SOLID) && !Craft.carries(actor.def.look())) {
 				AABB box = box(actor);
 				Vec3 now = new Vec3(actor.x, actor.y, actor.z);
 				Vec3 was = WAS.put(actor.id, now);

@@ -28,8 +28,8 @@ resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted
 at 292.6 86 299.6; look @bo; wait 60; talk bo; wait 6; shot d2_nets0; through 1 1 1; until at:m8.nets 5; expect m8.holes=2
 at 299.6 86.0 293.4 0 5; wait 10; shot d2_nets1; at 301.4 86.0 294.8 90.0 0.6; wait 10; use m8.hole.2; until m8.holes=3 5
 at 293.9 86.0 296.0 0 13.1; wait 10; use m8.hole.3; until m8.holes=4 5; wait 100
-at 306.8 86.0 277.2 -117.9 -8.6; wait 30; shot d2_nets2; key j 3; until m8.n.left 5; at 306.8 86.0 281.2 -62.1 -8.6; wait 10; key j 3; until m8.n.right 5; wait 60
-at 305.6 86.0 275.0 -47.6 -5.3; wait 5; shot d2_nets3
+at 304.4 86.0 280.6 -100 -4; until tmp.m8.hoist 40; wait 30; shot d2_nets2; at 307.2 86.0 281.2 -55 -12; wait 10
+key j 3; wait 20; until tmp.m8.rises=0 5; wait 10; key j 3; wait 20; until tmp.m8.rises=0 5; wait 10; key j 3; wait 20; until tmp.m8.rises=0 5; wait 10; key j 3; until m8.n.left 5; until m8.n.right 5; wait 20; shot d2_nets3
 until at:m8.afternoon 25; expect c2.nets; expect m8.light=3
 
 # the others: what is different with help
@@ -60,10 +60,10 @@ until at:m8.afternoon 25; expect c2.barricades; expect m8.light=5
 
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=5,m8.light=5
 run set m8.on.boats
-until at:m8.boats 3; at 341.6 75.4 284.4 -100 15; wait 50; expect m8.tied=2; shot d2_boats; talk tamsin; through 1
-at 351.8 75.4 282.6 -45 10; wait 10; use m8.tie.2; until m8.tied=3 5
-at 356.6 75.4 287.2 40 10; wait 10; use m8.tie.3; until m8.tied=4 5
-at 353.0 75.4 292.4 160 5; wait 10; use m8.tie.4; until m8.tied=5 5
+until at:m8.boats 3; at 343.4 70 280.4 -90 10; until spot:m8.tie.2 30; expect m8.tied=2; shot d2_boats; talk tamsin; through 1
+at 361.0 70.8 285.4 -80 5; wait 10; use m8.tie.2; until m8.tied=3 5
+leap 366.6 70.7 284.2 3; wait 6; use m8.tie.3; until m8.tied=4 5
+leap 372.4 70.7 280.4 3; wait 6; use m8.tie.4; until m8.tied=5 5
 until at:m8.afternoon 25; expect c2.boats; expect m8.light=6
 
 resume m8.afternoon hinted.skill.push,hinted.skill.pull,hinted.skill.leap,hinted.skill.echo,hint.echo,skill.push,skill.pull,skill.leap,skill.echo,m8.list,m8.told,m8.called=14,c2.bell,c2.nets,c2.lamps,c2.barricades,c2.boats,m8.denn,done:s1,done:s2,done:s3,c2.hale.saved,c2.tamsin,c2.prisoners=3,res.tarn.door,res.denn.next,c2.town=6,m8.light=6

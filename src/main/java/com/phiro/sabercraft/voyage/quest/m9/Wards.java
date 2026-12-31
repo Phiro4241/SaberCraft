@@ -64,8 +64,13 @@ public final class Wards {
 						s.show("dusk.wall.broken", true);
 					}
 
+					if (s.restored()) {
+						s.unset(Sentries.WOKEN);
+					}
+
 					Dusk.follow(s, false);
 					people(s);
+					Sentries.house(s);
 					s.after(50, () -> Dusk.voice(s, "ward"));
 					s.after(170, () -> Dusk.say(s, "ring"));
 
@@ -79,6 +84,7 @@ public final class Wards {
 						s.after(30, () -> Dusk.say(s, "ward"));
 					}
 
+					Sentries.tick(s);
 					taps(s);
 				})
 				.talk("nurse", "m9.nurse")
@@ -161,6 +167,8 @@ public final class Wards {
 					Dusk.opened(s, 7, 8);
 					Dusk.follow(s, false);
 					people(s);
+					Sentries.house(s);
+					Sentries.north(s);
 					Dusk.staff(s, "lab", "scientist:15", "dusk.lab.desk", "type").pose(Actor.Pose.SIT);
 					s.after(20, () -> Dusk.say(s, "corin"));
 					s.spot("m9.file", new Vec3(641.45, 140.86, 27.95)).text("m9.file");
@@ -174,8 +182,11 @@ public final class Wards {
 				})
 				.tick(s -> {
 					taps(s);
+					Sentries.tick(s);
+					Actor guard = s.actor("north.door");
 
-					if (!s.has("tmp.m9.archive") && !s.has("tmp.m9.picking") && s.near("dusk.post.8", 7.0)) {
+					// (Not while somebody stands before it.)
+					if (!s.has("tmp.m9.archive") && !s.has("tmp.m9.picking") && s.near("dusk.post.8", 7.0) && (guard == null || guard.down()) && !s.threatened()) {
 						s.set("tmp.m9.picking");
 						Companions.task(s, Dusk.mate(s), Where.of("dusk.post.8").step(0.0, 0.0, 0.3), Dusk.mate(s).equals("rorrak") ? "push" : "tinker", 50, () -> {
 							Dusk.open(s, 9);
@@ -246,12 +257,19 @@ public final class Wards {
 					Dusk.alarm(s);
 					people(s);
 					s.sound("story.siren");
-					s.after(16, () -> Dusk.voice(s, "down"));
+					s.after(16, () -> Dusk.voice(s, s.has(Sentries.WOKEN) ? "again" : "down"));
+					Sentries.leave(s);
+					Sentries.red(s);
 					Fights.group(Fights.post(Fights.foe(s, "low.1", "storm", Where.of("dusk.low.3")), Where.of("dusk.low.3")), "low");
 					Fights.group(Fights.patrol(Fights.foe(s, "low.2", "storm", Where.of("dusk.patrol.d.4")), "dusk.patrol.d.4", "dusk.patrol.d.3"), "low");
 					// (Before the door of the cells, which stays shut until the reactor is off.)
 					Fights.group(Fights.foe(s, "low.3", "storm", Where.map(646.4, 130.0, 65.6, 180.0F)), "low");
 					Fights.group(Fights.post(Fights.foe(s, "low.4", "shock", Where.map(648.6, 130.0, 54.0, 140.0F)), Where.map(648.6, 130.0, 54.0, 140.0F)), "low");
+
+					if (s.has(Sentries.WOKEN)) {
+						Fights.group(Fights.patrol(Fights.foe(s, "low.5", "storm", Where.of("dusk.patrol.d.2")), "dusk.patrol.d.2", "dusk.patrol.d.3"), "low");
+					}
+
 					Healing.place(s, "m9.low", Where.of("dusk.low.2"));
 				})
 				.until(s -> {
@@ -260,7 +278,9 @@ public final class Wards {
 					return Fights.cleared(s, "low") ? there : there && !Fights.alarm(s, "low") && s.add("tmp.m9.past", 1) > 40;
 				})
 				.leave(s -> {
-					for (int i = 1; i <= 4; i++) {
+					Sentries.leave(s);
+
+					for (int i = 1; i <= 5; i++) {
 						Actor left = s.actor("low." + i);
 
 						if (left != null && !left.down()) {

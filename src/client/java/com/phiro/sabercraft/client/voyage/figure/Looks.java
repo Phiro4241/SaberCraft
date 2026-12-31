@@ -59,7 +59,7 @@ final class Looks {
 		w.legs(PeopleTiles.TROUSERS, 0x4C4A46, 0.0F, 1.0F).boots(PeopleTiles.BOOT, 0x4A3424, 0.014F, 0.75F);
 		w.belt(0x5A3A26, 0.012F, false);
 		w.coat(PeopleTiles.COAT, PeopleTiles.COAT_BACK, 0x2C5A60, 0x9A4E36, 0.028F, 0.07F, 1.3F);
-		w.sleeve(-1, PeopleTiles.SLEEVE, 0x2C5A60, 0.022F, 1.0F).hand(-1, 0).cuffs(0x9A4E36, 0.028F, 0.72F, 1.0F);
+		w.sleeve(-1, PeopleTiles.SLEEVE, 0x2C5A60, 0.022F, 1.0F).hand(-1, 0).cuff(-1, 0x9A4E36, 0.028F, 0.72F, 1.0F);
 		// The other sleeve ends above the metal.
 		w.metalArm(1, 0xFFFFFF).sleeve(1, PeopleTiles.SLEEVE, 0x2C5A60, 0.03F, 0.18F);
 		w.collar(PeopleTiles.FELT, 0x2C5A60, 0.07F, 0.03F).scarf(PeopleTiles.WOOL, 0xD9C9A4, 0.0F, true);

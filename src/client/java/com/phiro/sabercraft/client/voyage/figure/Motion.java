@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage.figure;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
 import com.phiro.sabercraft.network.VoyageActorsPayload;
 import com.phiro.sabercraft.voyage.Actor;
@@ -26,6 +27,12 @@ final class Motion {
 	float age;
 	float poseAge;
 	String act = "";
+	/** Whose hand it holds: on which side they are (1: at the left), whether they are taller, and how far out and ahead the hands meet (blocks). */
+	int mate = 1;
+	boolean mateTall;
+	float mateOut = 0.45F;
+	float mateAhead = 0.05F;
+	private float mateAsked = -1.0F;
 	String held = "";
 	/** A gesture while they talk: it begins at its beginning ({@link #age}), not somewhere in its round. */
 	boolean show;
@@ -211,6 +218,11 @@ final class Motion {
 			this.flow(fight ? 0.09F : act.startsWith("windup") ? 0.16F : 0.34F);
 			changed = true;
 			this.act = act;
+		}
+
+		if (act.equals("handhold") && (changed || Math.abs(t - this.mateAsked) > 0.2F)) {
+			this.mateAsked = t;
+			this.mate(a);
 		}
 
 		if (!held.equals(this.held) || changed || !this.begun || a.pose != this.pose) {
@@ -461,7 +473,8 @@ final class Motion {
 			moved = 0.0F;
 		}
 
-		this.speed = a.speed * 20.0F;
+		// (Whoever climbs is moved by their legs, step by step: see Acts.)
+		this.speed = a.act().equals("stepup") ? 0.0F : a.speed * 20.0F;
 		boolean walks = this.pose == Actor.Pose.STAND || this.pose == Actor.Pose.CROUCH || this.pose == Actor.Pose.LEAN;
 		float leg = this.b.leg * a.def.scale();
 		float goal = walks ? smooth((this.speed - 0.08F) / 0.7F) : 0.0F;
@@ -648,5 +661,46 @@ final class Motion {
 		}
 
 		return this.restStyle;
+	}
+
+	/** Who stands beside it, whose hand it can take: whoever holds one out too, else whoever is nearest. */
+	private void mate(ActorView a) {
+		ActorView with = null;
+		double best = 4.0;
+
+		for (ActorView o : ActorScene.actors()) {
+			if (o == a || !(o.kept instanceof Motion) || Math.abs(o.y - a.y) > 1.2) {
+				continue;
+			}
+
+			double far = (o.x - a.x) * (o.x - a.x) + (o.z - a.z) * (o.z - a.z) + (o.act().equals("handhold") ? 0.0 : 1.0);
+
+			if (far < best) {
+				best = far;
+				with = o;
+			}
+		}
+
+		if (with == null || !(with.kept instanceof Motion other)) {
+			this.mateTall = this.b.height() < 1.4F;
+			return;
+		}
+
+		float yaw = a.yaw * Mth.DEG_TO_RAD;
+		double left = (with.x - a.x) * Mth.cos(yaw) + (with.z - a.z) * Mth.sin(yaw);
+		double ahead = (with.z - a.z) * Mth.cos(yaw) - (with.x - a.x) * Mth.sin(yaw);
+		this.mateTall = this.b.height() < other.b.height() * 0.82F;
+
+		if (Math.abs(left) > 0.15 && (left > 0.0) != this.mate > 0) {
+			this.mate = -this.mate;
+			this.flow(0.3F);
+		}
+
+		// (Half way between the two: beside them, or before them where they stand face to face.)
+		double scale = Math.max(0.4, a.def.scale());
+		double half = Math.max(0.01, Math.hypot(left, ahead));
+		double reach = Mth.clamp(half * 0.5 / scale, 0.30, 0.52);
+		this.mateOut = (float) Math.max(0.1, left * this.mate / half * reach);
+		this.mateAhead = (float) Mth.clamp(ahead / half * reach, -0.12, 0.5);
 	}
 }

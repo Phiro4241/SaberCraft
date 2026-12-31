@@ -40,6 +40,8 @@ final class TowerFront {
 	/** The side nobody has looked at. */
 	private static final Vec3 BACK = new Vec3(255.4, 91.0, 255.0);
 
+	private static final Vec3 BELL = Where.of("town.tower.bell").at();
+
 	private TowerFront() {
 	}
 
@@ -332,9 +334,14 @@ final class TowerFront {
 		s.after(24, () -> {
 			s.effect("blast", BACK, 3.0);
 			s.sound("voyage.flight_blast", BACK, 4.0F, 0.7F);
-			s.shake(1.2, 40);
+			s.shake(1.0, 26);
+			// (From here on there is a hole in the wall at the tower's back.)
+			s.show(TowerFall.CRACKED, true);
+			s.effect("debris", BACK.add(0.6, 1.6, -0.6), 3.0);
+			s.effect("dust", BACK.add(0.0, 1.0, 0.0), 4.0);
 		});
-		s.after(40, () -> s.sound("voyage.stone_wrong", BACK, 2.0F, 0.5F));
+		s.after(34, () -> s.sound("voyage.rubble_fall", BACK, 4.0F, 0.9F));
+		s.after(52, () -> s.sound("voyage.tower_groan", BELL, 5.0F, 1.1F));
 		s.after(86, () -> s.overhear("oswin", "m8.tower.4"));
 		s.after(96, () -> Night.bell(s, 1));
 		s.after(150, () -> s.bark("kestrel", "m8.tower.5"));

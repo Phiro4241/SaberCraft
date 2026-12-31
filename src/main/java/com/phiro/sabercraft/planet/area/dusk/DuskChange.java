@@ -163,6 +163,10 @@ final class DuskChange {
 	}
 
 	private static void reactor(Canvas c) {
+		// Its column: only the frame (what burns in it moves, see the client's ReactorHeart), or dead for good.
+		c.overlay("dusk.core.bare", () -> column(c, 1));
+		c.overlay("dusk.core.dead", () -> column(c, 2));
+
 		for (int i = 0; i < 5; i++) {
 			double angle = DuskHeart.NODES[i];
 			c.overlay("dusk.node." + (i + 1) + ".off", () -> {
@@ -172,6 +176,13 @@ final class DuskChange {
 				c.prop("dusk_node_off", x, LOW, z, Soft.yaw(angle + 180.0));
 				c.air((int) Math.floor(Plans.x(angle, DuskHeart.NODE - 1.4)), LOW + 2, (int) Math.floor(Plans.z(angle, DuskHeart.NODE - 1.4)));
 			});
+		}
+	}
+
+	private static void column(Canvas c, int variant) {
+		for (int part = 0; part < 2; part++) {
+			Lamps.remove(c, X, 120 + part * 8, Z, 0);
+			c.prop("dusk_core_column", X, 120 + part * 8, Z, part * 24.0F, variant);
 		}
 	}
 

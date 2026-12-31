@@ -131,7 +131,7 @@ public final class OsmaraAir {
 		f.pixel = 2.0F / (target.height * Math.abs(camera.projectionMatrix.m11()));
 		f.rooms.clear();
 		Vec3 eye = new Vec3(f.x, f.y, f.z);
-		rooms.stream().filter(r -> away(r, eye) < 80.0 * 80.0).sorted((a, b) -> Double.compare(away(a, eye), away(b, eye))).limit(6).forEach(f.rooms::add);
+		rooms.stream().filter(r -> away(r, eye) < 80.0 * 80.0).sorted((a, b) -> Double.compare(away(a, eye), away(b, eye))).limit(AirFrame.ROOMS).forEach(f.rooms::add);
 		FogSea.fill(f, origin, partial);
 		pass.draw(target, f::write);
 		painted = true;

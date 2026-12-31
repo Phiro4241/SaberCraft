@@ -25,6 +25,8 @@ import com.phiro.sabercraft.planet.Swell;
  * a place, which lamps shine into it and who swims in it. {@link OsmaraAir} paints it.
  */
 public final class FogSea {
+	/** So many lanterns shine in the fog at most. */
+	private static final int STEADY = 14;
 	private static final int REACH = 3;
 	private static final Map<Long, List<AirFrame.Lamp>> FOUND = new HashMap<>();
 	private static final List<AirFrame.Lamp> NOW = new ArrayList<>();
@@ -61,7 +63,7 @@ public final class FogSea {
 
 	/** A flame of a lamp is seen there (the planet's map); the cell with its light may lie over the lantern. */
 	public static void flame(Vec3 at) {
-		if (FLAMES.size() < 12) {
+		if (FLAMES.size() < 64) {
 			FLAMES.add(at);
 		}
 	}
@@ -153,7 +155,8 @@ public final class FogSea {
 	static void fill(AirFrame frame, @Nullable BlockPos origin, float partial) {
 		frame.lamps.clear();
 		frame.beasts.clear();
-		frame.lamps.addAll(NOW);
+		// (The beams have places of their own, or a torch would put out a lantern.)
+		NOW.stream().sorted(Comparator.comparingDouble(l -> away(l, frame))).limit(6).forEach(frame.lamps::add);
 		List<AirFrame.Lamp> near = new ArrayList<>();
 
 		for (List<AirFrame.Lamp> list : FOUND.values()) {
@@ -165,14 +168,11 @@ public final class FogSea {
 		}
 
 		near.sort(Comparator.comparingDouble(l -> away(l, frame)));
+		// (They come and go softly at the edge of what is counted: as far as the first for which there is no place.)
+		double edge = near.size() > STEADY ? Math.min(62.0, Math.sqrt(away(near.get(STEADY), frame))) : 62.0;
 
-		for (AirFrame.Lamp l : near) {
-			if (frame.lamps.size() >= 14) {
-				break;
-			}
-
-			// (They come and go softly at the edge of what is counted.)
-			float fade = (float) Mth.clamp((62.0 - Math.sqrt(away(l, frame))) / 14.0, 0.0, 1.0);
+		for (AirFrame.Lamp l : near.subList(0, Math.min(STEADY, near.size()))) {
+			float fade = (float) Mth.clamp((edge - Math.sqrt(away(l, frame))) / Math.min(14.0, 2.0 + edge * 0.2), 0.0, 1.0);
 			Vec3 at = new Vec3(l.x(), l.y(), l.z());
 
 			for (Vec3 there : FLAMES) {

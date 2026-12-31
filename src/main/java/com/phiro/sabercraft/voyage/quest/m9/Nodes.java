@@ -2,6 +2,7 @@ package com.phiro.sabercraft.voyage.quest.m9;
 
 import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.voyage.Actor;
 import com.phiro.sabercraft.voyage.Companions;
 import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Quest;
@@ -14,6 +15,8 @@ import com.phiro.sabercraft.voyage.fight.Fx;
  * Phase 34: the ring under the station. Five nodes stand round it; one after the other lies open and
  * can be shut down with a steady hand. Meanwhile a discharge runs round the ring from arc to arc, seen
  * and heard before it strikes, and faster with every node; and somebody always comes down the stairs.
+ * What burns in the column says how the plant does: quiet and blue while all five feed it, amber and red
+ * the fewer have to carry all of it, then it goes out.
  */
 public final class Nodes {
 	private static final int[] ORDER = {3, 1, 4, 2, 5};
@@ -22,16 +25,76 @@ public final class Nodes {
 	private static final double WIDE = 2.9;
 	private static final float HURTS = 4.0F;
 	private static final int[] STEP = {26, 23, 20, 18, 16};
+	/** So many ticks the light in it takes to go out. */
+	private static final int DIES = 46;
 
 	private static final class Ring {
 		int off;
 		int next = 90;
 		int arc;
 		int over = -1;
+		int clock;
 		boolean first;
 	}
 
+	private static final String HEART = "reactor.heart";
+	/** The foot of the column. */
+	private static final Vec3 FOOT = new Vec3(668.0, 120.0, 66.0);
+	private static final Vec3 MIDDLE = new Vec3(668.0, 131.6, 66.0);
+
 	private Nodes() {
+	}
+
+	/** What burns in it, as it does now. */
+	private static Actor heart(VoyageSession s) {
+		Actor heart = s.actor(HEART);
+
+		if (heart == null) {
+			heart = s.cast(HEART, "dusk_heart", new Where(Where.PLANET, FOOT, 0.0F));
+			heart.radius = 0.0F;
+			heart.attentive = false;
+			heart.safe = true;
+			s.showNow("dusk.core.bare", true);
+		}
+
+		Ring ring = s.data(Ring.class, Ring::new);
+		int state = ring.over < 0 ? Math.min(4, ring.off) : ring.over < DIES ? 5 : 6;
+
+		for (int i = 0; i < ring.off; i++) {
+			state |= 4 << ORDER[i];
+		}
+
+		heart.state = ring.off < 5 ? state | ORDER[ring.off] << 8 : state;
+		return heart;
+	}
+
+	/** How it sounds (called every tick by whoever is near): it hums while it runs well, it howls and shudders while it carries too much. */
+	static void hums(VoyageSession s, int clock, int off) {
+		if (clock % 20 == 0) {
+			float strain = Math.min(4, off) / 4.0F;
+			s.hum("voyage.reactor_calm", MIDDLE, 1.5F * (1.0F - 0.6F * strain), 1.0F + 0.3F * strain, 40);
+
+			if (off > 0) {
+				s.hum("voyage.reactor_strain", MIDDLE, 0.5F + 1.2F * strain, 0.8F + 0.35F * strain, 40);
+			}
+		}
+	}
+
+	/** What the strain does to the hall: it trembles, dust comes down, sparks fly from the frame, steam from the pipes. */
+	private static void shudders(VoyageSession s, Ring ring) {
+		int off = Math.min(4, ring.off);
+
+		if (off < 2 || ring.clock % (off == 4 ? 34 : off == 3 ? 52 : 80) != 0) {
+			return;
+		}
+
+		s.shake(0.12 + 0.07 * off, 14);
+		double angle = s.random.nextDouble() * Math.PI * 2.0;
+		Vec3 wall = MIDDLE.add(Math.cos(angle) * 15.0, 4.0, Math.sin(angle) * 15.0);
+		s.effect("dust", wall, 0.9);
+		s.effect("sparks", MIDDLE.add(Math.cos(angle + 2.0) * 3.4, 0.4, Math.sin(angle + 2.0) * 3.4), 1.2 + 0.4 * off);
+		s.effect("steam", MIDDLE.add(Math.cos(angle + 4.0) * 16.2, -0.6, Math.sin(angle + 4.0) * 16.2), 1.0);
+		s.sound("voyage.wall_crack", wall, 0.35F + 0.1F * off, 0.8F + 0.3F * s.random.nextFloat());
 	}
 
 	/** Where one takes hold of a node: at its side, between it and the place to stand. */
@@ -67,6 +130,7 @@ public final class Nodes {
 						s.show("dusk.node." + ORDER[i] + ".off", i < ring.off);
 					}
 
+					heart(s);
 					Dusk.opened(s, 5);
 					Dusk.alarm(s);
 					Dusk.follow(s, true);
@@ -110,23 +174,46 @@ public final class Nodes {
 		}
 
 		if (ring.off < 5) {
+			heart(s);
 			node(s);
+
+			if (ring.off == 2 || ring.off == 4) {
+				s.after(50, () -> Dusk.say(s, ring.off < 4 ? "strain" : "last"));
+			}
+
 			return;
 		}
 
 		ring.over = 0;
+		heart(s);
 		s.music("none");
-		s.sound("ship.power_down");
-		s.shake(1.2, 40);
+		s.unhum("voyage.reactor_calm");
+		s.unhum("voyage.reactor_strain");
+		s.sound("voyage.reactor_fail", MIDDLE, 2.2F, 1.0F);
+		s.effect("electric", MIDDLE.add(0.0, 2.0, 0.0), 3.0);
+		s.shake(1.4, 50);
 	}
 
 	private static void tick(VoyageSession s) {
 		Ring ring = s.data(Ring.class, Ring::new);
+		ring.clock++;
+
+		if (ring.over < 0) {
+			hums(s, ring.clock, ring.off);
+			shudders(s, ring);
+		}
 
 		if (ring.over >= 0) {
 			ring.over++;
 
-			if (ring.over == 30) {
+			if (ring.over < DIES && ring.over % 9 == 4) {
+				s.effect("sparks", MIDDLE.add(s.random.nextGaussian() * 1.5, 3.0 - ring.over * 0.12, s.random.nextGaussian() * 1.5), 2.0);
+			}
+
+			if (ring.over == DIES) {
+				// (With it goes every lamp of the house.)
+				heart(s);
+				s.show("dusk.core.dead", true);
 				s.showNow("dusk.alarm", false);
 				s.showNow("dusk.dark", true);
 				Fights.truce(s, 200);
@@ -138,7 +225,7 @@ public final class Nodes {
 						s.walk(actor, Where.of("dusk.low.1"), 4.4, () -> s.remove(actor));
 					}
 				}
-			} else if (ring.over == 100) {
+			} else if (ring.over == DIES + 72) {
 				s.set("tmp.m9.dark");
 			}
 

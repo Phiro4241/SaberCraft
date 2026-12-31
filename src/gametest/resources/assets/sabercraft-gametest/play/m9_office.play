@@ -13,7 +13,7 @@ talk hale; wait 40; shot m9_hale2; through 2 2
 tp town.harbour.door 0 0 2; look @rorrak; wait 10; shot m9_rorrak
 talk rorrak; wait 30; through 3
 tp town.quay.lamp -1.5 0 1.5; look @wenna; wait 10; shot m9_wenna
-tp town.harbour.guest; talk kestrel; wait 10; through 1 2
+tp town.harbour.guest; talk kestrel; wait 10; through 1 2 1
 wait 10
 expect c2.mate.kestrel
 expect at:m9.go

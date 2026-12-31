@@ -15,16 +15,21 @@ import com.phiro.sabercraft.planet.area.fort.Lamps;
 import net.minecraft.core.Direction;
 
 /** Phase 34: what stands in the middle and below: the great hall with its rails, the reactor's nodes, the room on top, cells, laundry, pumps and stores. */
-final class DuskHeart {
+public final class DuskHeart {
 	/** Where the reactor's five nodes stand (degrees), and how far out. */
 	static final double[] NODES = {18.0, 90.0, 162.0, 234.0, 306.0};
-	static final double NODE = 15.7;
-	static final double ROD = 10.9;
+	public static final double NODE = 15.7;
+	public static final double ROD = 10.9;
 	/** What holds the rails in the great hall: four anchors. */
 	static final double[] ANCHORS = {45.0, 135.0, 225.0, 315.0};
 	static final double ANCHOR = 12.3;
 	static final double RAIL = 10.5;
 	static final double RAIL_UP = 151.5;
+
+	/** The way from the middle to a node (1 to 5): degrees, 0 is east, 90 south. */
+	public static double nodeAngle(int n) {
+		return NODES[n - 1];
+	}
 
 	private DuskHeart() {
 	}

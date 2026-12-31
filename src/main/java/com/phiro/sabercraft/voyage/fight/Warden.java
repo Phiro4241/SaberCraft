@@ -24,6 +24,8 @@ import com.phiro.sabercraft.voyage.Where;
  * the guard). Then it hangs low and hot for a while: strokes count;</li>
  * <li>probes it throws: pushed or struck they fly back and stun it;</li>
  * <li>a leap down from the rail onto whoever stands under it, with a wave along the floor;</li>
+ * <li>a beam out of its eye: it gathers light, its thin line follows the player, then it stands still for
+ * a moment and burns along it. Its eye is hot afterwards and lies open;</li>
  * <li>from the second third a field that draws one to it, and a blow at its end.</li>
  * </ul>
  *
@@ -49,30 +51,40 @@ public class Warden extends Boss {
 	public static final int CAGED = 64;
 	public static final int PULLS = 128;
 	public static final int ARM = 1 << 8;
+	/** Its beams turn to the left (else to the right). */
+	public static final int LEFT = 1 << 14;
 	/** On an anchor: it lies open, one can strike it. */
 	public static final int EXPOSED = 1;
 
 	/** How long its beams are, and how high they run. */
 	private static final double BEAM = 15.0;
+	/** How much larger it is drawn than it was built (see the client's). */
+	private static final float SIZE = 1.2F;
 	private static final double HIGH_UP = 5.6;
 	private static final int BLUE = 0x9CD8FF;
 	private static final int RED = 0xFF5A3C;
 
-	private static final Move LOW = new Move(new Blow("low", 36, BEAM, 180.0, 3.5F, 0.0F, 0.5, 0, Blow.BREAKS), 1.2, 0.0, 26.0, 90, 48, 6);
-	private static final Move HIGH = new Move(new Blow("high", 36, BEAM, 180.0, 4.0F, 0.28F, 0.6, 0), 1.0, 0.0, 26.0, 90, 48, 6);
-	private static final Move THROW = new Move(new Blow("throw", 26, 1.0, 180.0, 4.0F, 0.22F, 0.8, 0), 1.2, 4.0, 40.0, 110, 0, 4);
-	private static final Move DROP = new Move(new Blow("slam", 30, 3.0, 180.0, 6.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.1, 0.0, 12.0, 110, 40, 10);
-	private static final Move PULL = new Move(new Blow("pull", 28, 3.0, 180.0, 5.5F, 0.0F, 1.2, 0, Blow.BREAKS), 1.2, 3.0, 20.0, 240, 46, 6);
+	private static final Move LOW = new Move(new Blow("low", 38, BEAM, 180.0, 4.5F, 0.0F, 0.5, 0, Blow.BREAKS), 1.2, 0.0, 26.0, 90, 48, 6);
+	private static final Move HIGH = new Move(new Blow("high", 38, BEAM, 180.0, 5.0F, 0.28F, 0.6, 0), 1.0, 0.0, 26.0, 90, 48, 6);
+	private static final Move THROW = new Move(new Blow("throw", 26, 1.0, 180.0, 4.5F, 0.22F, 0.8, 0), 1.2, 4.0, 40.0, 110, 0, 4);
+	private static final Move DROP = new Move(new Blow("slam", 30, 3.0, 180.0, 7.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.1, 0.0, 12.0, 110, 40, 10);
+	private static final Move PULL = new Move(new Blow("pull", 28, 3.0, 180.0, 6.5F, 0.0F, 1.2, 0, Blow.BREAKS), 1.2, 3.0, 20.0, 240, 46, 6);
 
-	private static final Move STAB = new Move(new Blow("stab", 16, 2.7, 32.0, 4.0F, 0.2F, 0.5, 0), 1.3, 0.0, 4.6, 10, 26, 4);
-	private static final Move JAB = new Move(new Blow("stab", 12, 2.7, 32.0, 3.5F, 0.18F, 0.4, 0), 0.0, 0.0, 6.0, 0, 28, 4);
-	private static final Move SPIN = new Move(new Blow("spin", 24, 2.4, 180.0, 3.0F, 0.17F, 0.9, 0), 0.8, 0.0, 6.0, 170, 46, 0);
-	private static final Move LEAP = new Move(new Blow("slam", 24, 2.8, 180.0, 6.0F, 0.0F, 1.0, 0, Blow.BREAKS), 1.2, 3.0, 16.0, 110, 42, 8);
-	private static final Move SCYTHE = new Move(new Blow("low", 26, BEAM, 180.0, 3.5F, 0.0F, 0.5, 0, Blow.BREAKS), 0.9, 0.0, 16.0, 170, 40, 5);
+	private static final Move STAB = new Move(new Blow("stab", 16, 2.7, 32.0, 4.5F, 0.2F, 0.5, 0), 1.3, 0.0, 4.6, 10, 26, 4);
+	private static final Move JAB = new Move(new Blow("stab", 12, 2.7, 32.0, 4.0F, 0.18F, 0.4, 0), 0.0, 0.0, 6.0, 0, 28, 4);
+	private static final Move SPIN = new Move(new Blow("spin", 24, 2.4, 180.0, 3.5F, 0.17F, 0.9, 0), 0.8, 0.0, 6.0, 170, 46, 0);
+	private static final Move LEAP = new Move(new Blow("slam", 24, 2.8, 180.0, 6.5F, 0.0F, 1.0, 0, Blow.BREAKS), 1.2, 3.0, 16.0, 110, 42, 8);
+	private static final Move SCYTHE = new Move(new Blow("low", 28, BEAM, 180.0, 4.5F, 0.0F, 0.5, 0, Blow.BREAKS), 0.9, 0.0, 16.0, 170, 40, 5);
 
-	private static final List<Move> FIRST = List.of(LOW, HIGH, THROW, DROP);
-	private static final List<Move> SECOND = List.of(LOW, HIGH, THROW, DROP, PULL);
-	private static final List<Move> LAST = List.of(STAB, SPIN, LEAP, SCYTHE);
+	/** Out of its eye: so far it reaches, so near its line one is burnt, so long it burns. */
+	private static final double GAZE_FAR = 24.0;
+	private static final double GAZE_WIDE = 0.72;
+	private static final int GAZE_BURNS = 15;
+	private static final Move GAZE = new Move(new Blow("gaze", 48, GAZE_FAR, 180.0, 7.0F, 0.0F, 1.1, 0, Blow.BREAKS), 1.2, 2.0, 40.0, 190, 56, 13);
+
+	private static final List<Move> FIRST = List.of(LOW, HIGH, THROW, DROP, GAZE);
+	private static final List<Move> SECOND = List.of(LOW, HIGH, THROW, DROP, PULL, GAZE);
+	private static final List<Move> LAST = List.of(STAB, SPIN, LEAP, SCYTHE, GAZE);
 
 	private static final class Anchor {
 		final Actor actor;
@@ -314,6 +326,7 @@ public class Warden extends Boss {
 				case "low", "high" -> 0.0;
 				case "slam" -> this.state == State.WINDUP ? 6.6 : 0.0;
 				case "pull" -> 1.1;
+				case "gaze" -> 1.5;
 				default -> 4.2;
 			};
 			case TURN -> 6.4;
@@ -337,7 +350,7 @@ public class Warden extends Boss {
 				this.angle += side * pace;
 
 				if (this.moved++ % 9 == 0) {
-					s.sound("voyage.warden_rail", a.eye().add(0.0, 3.0, 0.0), 0.7F, 0.9F + s.random.nextFloat() * 0.2F);
+					s.hum("voyage.warden_rail", a.eye().add(0.0, 3.0, 0.0), 0.7F, 0.9F + s.random.nextFloat() * 0.2F, 34);
 				}
 			}
 		}
@@ -415,15 +428,20 @@ public class Warden extends Boss {
 
 		switch (move.name()) {
 			case "low", "high" -> {
-				s.sound("voyage.warden_rail", at, 1.2F, move.name().equals("low") ? 0.7F : 1.1F);
+				s.hum("voyage.warden_rail", at, 1.2F, move.name().equals("low") ? 0.7F : 1.1F, move.blow().windup() + 10);
 				s.sound("voyage.arc_charge", at, 0.8F, move.name().equals("low") ? 0.7F : 1.2F);
 				this.turns = s.random.nextBoolean() ? 1 : -1;
+				this.actor.state = this.turns > 0 ? this.actor.state | LEFT : this.actor.state & ~LEFT;
 				this.swept = 0.0;
 			}
 			case "throw" -> s.sound("voyage.probe_alert", at, 1.1F, 0.9F);
-			case "pull" -> s.sound("voyage.warden_field", at, 1.2F, 0.8F);
+			case "gaze" -> {
+				s.sound("voyage.warden_charge", at, 1.5F, 1.0F);
+				this.gazed = false;
+			}
+			case "pull" -> s.hum("voyage.warden_field", at, 1.2F, 0.8F, move.blow().windup() + 14);
 			case "slam" -> {
-				s.sound("voyage.warden_rail", at, 1.4F, 0.6F);
+				s.hum("voyage.warden_rail", at, 1.4F, 0.6F, move.blow().windup() + 6);
 				Vec3 middle = this.middle();
 				this.goal = this.sound(Math.atan2(s.pos().z - middle.z, s.pos().x - middle.x));
 			}
@@ -458,6 +476,22 @@ public class Warden extends Boss {
 					this.sides[1] = this.beside(s, -90.0F);
 				}
 			}
+			case "gaze" -> {
+				// Its line follows the player, and stands still for the last moment.
+				if (left > move.lock()) {
+					Vec3 from = this.lens();
+					Vec3 to = s.pos().add(0.0, 0.85, 0.0).subtract(from);
+					float yaw = Body.yaw(to.x, to.z);
+					float pitch = (float) -Math.toDegrees(Math.atan2(to.y, Math.max(0.6, to.horizontalDistance())));
+					float quick = age < 8 ? 30.0F : 7.5F;
+					a.yaw = Mth.approachDegrees(a.yaw, yaw, quick);
+					a.headPitch = Mth.approach(a.headPitch, Mth.clamp(pitch, -30.0F, 60.0F), quick);
+				} else if (left == move.lock()) {
+					s.sound("voyage.warden_lock", this.lens(), 1.4F, 1.0F);
+				}
+
+				a.headYaw = a.yaw;
+			}
 			case "slam" -> {
 				if (left == move.lock()) {
 					if (this.fallen) {
@@ -489,6 +523,7 @@ public class Warden extends Boss {
 			case "low", "high" -> this.sweeps(s, move, age);
 			case "throw" -> this.hurls(s, age);
 			case "pull" -> this.pulls(s, move, age);
+			case "gaze" -> this.burns(s, move, age);
 			case "slam" -> this.fallen ? this.leaps(s, move, age) : this.drops(s, move, age);
 			case "spin" -> this.whirls(s, move, age);
 			default -> super.active(s, move, age);
@@ -503,6 +538,67 @@ public class Warden extends Boss {
 		return outcome;
 	}
 
+	/** Where its eye is. */
+	private Vec3 lens() {
+		return this.actor.pos().add(0.0, (this.fallen ? 1.19 : 0.39) * SIZE, 0.0);
+	}
+
+	private boolean gazed;
+	private double gazeEnds;
+
+	/** Along the line it has shown. */
+	private boolean burns(VoyageSession s, Move move, int age) {
+		Actor a = this.actor;
+		Vec3 from = this.lens();
+		Vec3 way = Vec3.directionFromRotation(a.headPitch, a.yaw);
+
+		if (age == 1) {
+			Vec3 far = from.add(way.scale(GAZE_FAR));
+			var hit = s.level().clip(new net.minecraft.world.level.ClipContext(s.world(from), s.world(far), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+					net.minecraft.world.level.ClipContext.Fluid.NONE, s.player()));
+			this.gazeEnds = hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? GAZE_FAR : hit.getLocation().distanceTo(s.world(from));
+			Vec3 end = from.add(way.scale(Math.max(0.0, this.gazeEnds - 0.15)));
+			s.sound("voyage.warden_gaze", from, 1.7F, 1.0F);
+			s.sound("ship.small_blast", end, 1.4F, 0.8F);
+			s.effect("blast", end, 0.9);
+			s.effect("sparks", end, 2.0);
+			s.shake(1.1, 16);
+			a.react(7, a.yaw, s.time());
+		} else if (age % 4 == 0 && age < GAZE_BURNS) {
+			Vec3 end = from.add(way.scale(Math.max(0.0, this.gazeEnds - 0.15)));
+			s.effect("sparks", end, 1.2);
+
+			if (age % 8 == 0) {
+				s.effect("embers", end, 0.7);
+			}
+		}
+
+		if (!this.gazed && age <= GAZE_BURNS) {
+			Vec3 low = s.pos().add(0.0, 0.2, 0.0);
+			Vec3 high = s.pos().add(0.0, s.player().getBbHeight() - 0.15, 0.0);
+			double along = Mth.clamp(low.lerp(high, 0.5).subtract(from).dot(way), 0.0, this.gazeEnds + 0.4);
+			Vec3 on = from.add(way.scale(along));
+			Vec3 near = new Vec3(low.x, Mth.clamp(on.y, low.y, high.y), low.z);
+
+			if (on.distanceTo(near) < GAZE_WIDE) {
+				this.gazed = true;
+				Blow.Outcome outcome = move.blow().fall(s, from, near, s.difficulty().bossDamage * this.power, s.difficulty().bossStrain);
+
+				if (outcome == Blow.Outcome.HURT || outcome == Blow.Outcome.BROKEN) {
+					s.effect("electric", near, 1.4);
+					s.effect("sparks", near, 1.4);
+				} else if (outcome == Blow.Outcome.PERFECT) {
+					// Straight back into its eye.
+					s.effect("blast", from, 0.8);
+					this.came(s, move.blow(), outcome);
+					return false;
+				}
+			}
+		}
+
+		return age >= GAZE_BURNS + 3;
+	}
+
 	/** Round once (from the second third on almost twice). */
 	private boolean sweeps(VoyageSession s, Move move, int age) {
 		Actor a = this.actor;
@@ -512,9 +608,9 @@ public class Warden extends Boss {
 
 		if (age == 1) {
 			this.hitAt = -1000;
-			s.sound("voyage.warden_beam", a.eye(), 1.4F, low ? 0.8F : 1.15F);
+			s.hum("voyage.warden_beam", a.eye(), 1.4F, low ? 0.8F : 1.15F, 30);
 		} else if (age % 16 == 0) {
-			s.sound("voyage.warden_beam", a.eye(), 0.9F, low ? 0.8F : 1.15F);
+			s.hum("voyage.warden_beam", a.eye(), 1.1F, low ? 0.8F : 1.15F, 30);
 		}
 
 		a.yaw = Mth.wrapDegrees(a.yaw + (float) (this.turns * step));
@@ -573,7 +669,7 @@ public class Warden extends Boss {
 			probe.health(1000.0F).body(0.45F, 0.9F);
 			probe.brain = new Hurled(this, at, s.pos().add(0.0, 1.0, 0.0).subtract(at).normalize());
 			probe.act("aim");
-			s.sound("voyage.probe_hum", at, 1.2F, 1.3F);
+			s.hum("voyage.probe_hum", at, 1.2F, 1.3F, 24);
 		}
 
 		return age >= most * 14 + 6;
@@ -615,7 +711,11 @@ public class Warden extends Boss {
 			a.progress = Math.min(1.0F, this.age / 30.0F);
 
 			if (this.age % 6 == 0) {
-				s.sound(this.back ? "voyage.probe_hum" : "voyage.probe_alert", this.at, 0.7F, this.back ? 1.8F : 1.3F + this.age * 0.006F);
+				if (this.back) {
+					s.hum("voyage.probe_hum", this.at, 0.7F, 1.8F, 24);
+				} else {
+					s.sound("voyage.probe_alert", this.at, 0.7F, 1.3F + this.age * 0.006F);
+				}
 			}
 
 			if (this.back && off < 1.6) {
@@ -844,7 +944,7 @@ public class Warden extends Boss {
 		}
 
 		if (age % 8 == 1) {
-			s.sound("voyage.warden_rail", this.actor.eye(), 1.0F, 1.5F);
+			s.hum("voyage.warden_rail", this.actor.eye(), 1.0F, 1.5F, 34);
 		}
 
 		if (distance <= move.blow().reach() + 0.85 && age - this.hitAt >= 17) {
@@ -934,7 +1034,7 @@ public class Warden extends Boss {
 			a.act("shake");
 
 			if (age % 8 == 1) {
-				s.sound("voyage.warden_rail", a.eye(), 1.3F, 0.5F);
+				s.hum("voyage.warden_rail", a.eye(), 1.3F, 0.5F, 44);
 				s.effect("sparks", a.eye().add(0.0, 2.0, 0.0), 1.6);
 				s.shake(0.4, 8);
 			}

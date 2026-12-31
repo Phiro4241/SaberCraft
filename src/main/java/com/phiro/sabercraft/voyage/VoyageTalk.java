@@ -33,6 +33,9 @@ final class VoyageTalk {
 	/** What a script has somebody do along with a line: with the next line it is over. */
 	private static final Set<String> GESTURES = Set.of("laugh", "shrug", "nod", "shakehead", "point", "wave", "think", "beckon", "salute", "stretch", "touch", "knock", "open", "halt");
 
+	/** The label of a line that asks once more before something is decided for good: nobody answers it by accident. */
+	private static final String SURE = "sure";
+
 	/** Told of every line of somebody who stands nowhere (for tests). */
 	static java.util.function.Consumer<String> UNSEEN = line -> {
 	};
@@ -444,6 +447,11 @@ final class VoyageTalk {
 		tag.putString("name", speaker != null && !speaker.name.isEmpty() ? speaker.name : say.speaker().isEmpty() ? "" : "who." + say.speaker());
 		tag.putString("voice", say.voice().name());
 		tag.putInt("line", say.number());
+
+		if (this.talk.labels().getOrDefault(SURE, -1) == this.at - 1) {
+			tag.putBoolean("sure", true);
+		}
+
 		tag.putInt("actor", speaker != null && speaker.place.equals(this.session.place()) && speaker.distance(this.session.pos()) <= REACH + 12.0 && say.voice() == Script.Voice.HERE ? speaker.id : 0);
 
 		Actor about = say.speaker().isEmpty() ? this.about(say) : null;

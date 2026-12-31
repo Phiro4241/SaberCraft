@@ -168,6 +168,7 @@ final class VoyageSteps {
 		Vec3 from = this.at(goal, 0.0).pos;
 		int aired = 0;
 		boolean again = false;
+		StringBuilder arc = new StringBuilder();
 
 		try {
 			this.key(GLFW.GLFW_KEY_W, true);
@@ -184,6 +185,7 @@ final class VoyageSteps {
 					aired = !now.ground && now.speed.y > 0.1 ? 1 : 0;
 				} else {
 					aired++;
+					arc.append(String.format(java.util.Locale.ROOT, " %.1f/%.1f", goal.subtract(now.pos).horizontalDistance(), now.pos.y - goal.y));
 					again |= now.speed.y < 0.12;
 					// Where it carries one by itself: then one lets go, and a little too far means pulling back.
 					double carried = carried(now.pos.y - goal.y, now.speed);
@@ -199,7 +201,7 @@ final class VoyageSteps {
 						this.context.waitTicks(3);
 
 						if (Math.abs(now.pos.y - goal.y) > 1.2 || left > 2.2) {
-							throw new AssertionError("leapt to " + tell(now.pos, origin) + " instead of " + tell(goal, origin));
+							throw new AssertionError("leapt to " + tell(now.pos, origin) + " instead of " + tell(goal, origin) + ", left/above:" + arc);
 						}
 
 						return;

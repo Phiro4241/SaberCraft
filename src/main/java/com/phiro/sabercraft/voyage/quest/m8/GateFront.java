@@ -31,6 +31,10 @@ final class GateFront {
 	private static final Where VOSK = Where.map(293.4, 86.0, 239.8, 110.0F);
 	/** His two men behind him: there to be seen while he talks, and the first to come when it is over. */
 	private static final List<Where> MEN = List.of(Where.map(297.8, 86.0, 236.9, 90.0F), Where.map(295.0, 86.0, 240.6, 90.0F));
+	/** The same and a third, who has kept his back to the wall of the passage. */
+	private static final List<Where> THREE = List.of(MEN.get(0), MEN.get(1), Where.map(298.2, 86.0, 240.4, 90.0F));
+	/** Where nothing bars the end of the market: from the quay through it, and into the backs of whoever holds the gate. */
+	private static final List<Where> FLANK = List.of(Where.map(305.6, 86.0, 266.8, 90.0F), Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(308.0, 86.0, 262.8, 90.0F));
 	/** Where their shuttle comes down. */
 	private static final Where STANDS = Where.map(314.5, 104.6, 202.0, 142.0F);
 	/** From here one sees the two of them through the field. */
@@ -39,7 +43,7 @@ final class GateFront {
 	private static final Where FUSE = Where.map(293.5, 87.6, 236.5, 0.0F);
 	/** Those who want in, and where they run then. */
 	private static final List<String> LOOKS = List.of("woman:4", "child:12", "docker:6", "man:2", "old:4", "child:9", "farmer:1", "woman:7");
-	private static final List<Where> IN = List.of(Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Where.of("town.market.bexa.front"));
+	private static final List<Where> IN = List.of(Where.map(292.0, 86.0, 239.4, 90.0F), Where.map(278.0, 87.0, 243.6, 90.0F), Where.of("town.market"), Night.SHELTER, Night.WITHIN);
 	private static final Where BACK = Where.map(301.4, 86.0, 232.4, 0.0F);
 	/** Up the stairs from the dock, round the corner: from the town side of the gate nobody sees them begin. */
 	private static final List<Where> COME = List.of(Where.map(301.5, 86.0, 233.0, 0.0F), Where.map(305.5, 83.0, 232.6, 0.0F), Where.map(305.4, 83.0, 230.6, 0.0F));
@@ -151,7 +155,7 @@ final class GateFront {
 		s.after(80, () -> s.walk(vosk, BACK, 4.4, () -> s.gone("m8.officer")));
 		// (They have only just come round the corner: a moment to see the box and those behind the field.)
 		Fights.truce(s, 80);
-		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 2), MEN);
+		Fights.wave(s, "m8.g1", "storm", Night.wave(s, 3), THREE);
 		Night.posted(s, "rorrak", Where.map(284.4, 87.0, 241.4, -90.0F));
 
 		if (Afternoon.tamsin(s)) {
@@ -208,22 +212,28 @@ final class GateFront {
 
 		for (int i = 0; i < waiting.size(); i++) {
 			Actor one = waiting.get(i);
-			s.after(1 + i * 9, () -> Night.off(s, one, IN));
+			s.after(1 + i * 14, () -> Exodus.go(s, one, IN, 4.2 + one.id % 4 * 0.15));
 		}
 
 		s.after(20, () -> s.bark("m8.wait.0", "m8.land.in"));
 	}
 
 	private static void fights(VoyageSession s) {
+		Exodus.tick(s);
+
 		if (!s.has("tmp.m8.second") && Fights.alive(s, "m8.g1") == 0 && s.has("m8.gate.open") && s.age() > 160) {
 			s.set("tmp.m8.second");
 			boolean held = s.has("c2.barricades");
 			s.bark("marl", held ? "m8.land.held" : "m8.land.through");
-			s.after(56, () -> {
-				Fights.wave(s, "m8.g2", "storm", Night.wave(s, 2), COME);
-			});
+			s.after(56, () -> Fights.wave(s, "m8.g2", "storm", Night.wave(s, held ? 3 : 2), COME));
+
+			if (!held) {
+				// Two more come in from behind: that is what the barricade would have been for.
+				s.after(110, () -> Fights.wave(s, "m8.g2", "storm", Night.wave(s, 2), FLANK));
+			}
+
 			// (The one with the staff walks. He has never had to run.)
-			s.after(130, () -> {
+			s.after(150, () -> {
 				if (!Night.help(s)) {
 					Fights.wave(s, "m8.g2", "shock", 1, COME);
 				}
@@ -232,22 +242,23 @@ final class GateFront {
 			});
 		}
 
-		// (Nothing in their way: one more, but only when the others lie there.)
+		// The last of them, when the others lie there: one with a heavy gun, and somebody who keeps his side free.
 		if (s.has("tmp.m8.through") && !s.has("tmp.m8.last") && Fights.alive(s, "m8.g2") == 0) {
 			s.set("tmp.m8.last");
-			boolean more = !s.has("c2.barricades") && !Night.help(s) && s.difficulty() != StoryDifficulty.EASY;
-
-			if (more) {
-				s.after(40, () -> {
-					Fights.wave(s, "m8.g2", "storm", 1, COME);
-					s.set("tmp.m8.third");
-				});
-			} else {
+			boolean heavy = !Night.help(s) && s.difficulty() != StoryDifficulty.EASY;
+			Night.vial(s, 1, 10);
+			s.after(50, () -> {
+				Fights.wave(s, "m8.g2", "storm", 1, COME);
+				s.timer("m8.last", 40);
 				s.set("tmp.m8.third");
+			});
+
+			if (heavy) {
+				s.after(66, () -> Fights.wave(s, "m8.g2", "heavy", 1, COME));
 			}
 		}
 
-		if (s.has("tmp.m8.third") && !s.has("tmp.m8.dying") && s.age() > 260 && Fights.cleared(s, "m8.g2") && Fights.alive(s, "m8.g1") == 0) {
+		if (s.has("tmp.m8.third") && !s.has("tmp.m8.dying") && !s.timer("m8.last") && s.age() > 260 && Fights.cleared(s, "m8.g2") && Fights.alive(s, "m8.g1") == 0) {
 			s.set("tmp.m8.dying");
 			s.music("none");
 			s.after(46, () -> s.bark("marl", "m8.land.3"));

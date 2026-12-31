@@ -50,6 +50,13 @@ public final class TalkScreen extends Screen {
 	private int age;
 	private int sent = -1;
 	private int selected;
+	/** Whether this line asks once more before something is decided for good. */
+	private boolean sure;
+	/** Whether a key is down (it says so again and again as long as it is: that is no new press). */
+	private boolean holding;
+	/** So long the answers stand there before one of them can be taken (ticks): a second click meant for the line before is none for them. */
+	private static final int LOOK = 5;
+	private static final int LOOK_SURE = 14;
 	private long looked = net.minecraft.util.Util.getMillis();
 	private final List<int[]> boxes = new ArrayList<>();
 	/** When the line stood there whole (ticks of this screen), and how much each answer glows. */
@@ -139,12 +146,20 @@ public final class TalkScreen extends Screen {
 		this.pause = 0;
 		this.blip = 0;
 		this.sent = -1;
-		this.selected = 0;
+		this.sure = tag.getBooleanOr("sure", false);
+		// (Of two answers the harmless one is lit up first.)
+		this.selected = this.sure ? Math.max(0, list.size() - 1) : 0;
+		this.wholeAt = this.age;
 		this.boxes.clear();
 	}
 
 	private boolean typing() {
 		return this.shown < this.words.length();
+	}
+
+	/** Whether an answer may be taken now: they have been there to be read. */
+	private boolean asked() {
+		return this.age - this.wholeAt >= (this.sure ? LOOK_SURE : LOOK);
 	}
 
 	private boolean scene() {
@@ -225,7 +240,7 @@ public final class TalkScreen extends Screen {
 
 		if (!this.scene() && (int) this.shown - this.blip >= 3) {
 			this.blip = (int) this.shown;
-			VoyageSounds.play("story.blip", this.radio() ? 0.10F : 0.14F, VoyageHud.pitch(this.speaker) * (0.97F + (this.blip * 7 % 5) * 0.015F), null);
+			VoyageSounds.ui("story.blip", this.radio() ? 0.10F : 0.14F, VoyageHud.pitch(this.speaker) * (0.97F + (this.blip * 7 % 5) * 0.015F));
 		}
 	}
 
@@ -374,7 +389,16 @@ public final class TalkScreen extends Screen {
 	// --- Input ---------------------------------------------------------------------------------------------------
 
 	@Override
+	public boolean keyReleased(KeyEvent event) {
+		this.holding = false;
+		return super.keyReleased(event);
+	}
+
+	@Override
 	public boolean keyPressed(KeyEvent event) {
+		boolean held = this.holding;
+		this.holding = true;
+
 		if (this.sent >= 0) {
 			if (event.isEscape() && this.sent > 40) {
 				close();
@@ -401,13 +425,17 @@ public final class TalkScreen extends Screen {
 		int digit = event.getDigit();
 
 		if (digit >= 1 && digit <= this.answers.size()) {
-			this.go(digit - 1);
+			if (!held && this.asked()) {
+				this.go(digit - 1);
+			}
 		} else if (event.isUp()) {
 			this.selected = (this.selected + this.answers.size() - 1) % this.answers.size();
 		} else if (event.isDown() || event.isCycleFocus()) {
 			this.selected = (this.selected + 1) % this.answers.size();
 		} else if (event.isConfirmation()) {
-			this.go(this.selected);
+			if (!held && this.asked()) {
+				this.go(this.selected);
+			}
 		}
 
 		return true;
@@ -424,7 +452,7 @@ public final class TalkScreen extends Screen {
 		} else if (this.answers.isEmpty()) {
 			this.go(-1);
 		} else {
-			for (int i = 0; i < this.boxes.size(); i++) {
+			for (int i = 0; i < this.boxes.size() && !doubleClick && this.asked(); i++) {
 				int[] box = this.boxes.get(i);
 
 				if (event.x() >= box[0] && event.x() < box[2] && event.y() >= box[1] && event.y() < box[3]) {
@@ -454,7 +482,7 @@ public final class TalkScreen extends Screen {
 
 		if (answer >= 0) {
 			tag.putInt("answer", this.answers.get(answer).number);
-			VoyageSounds.play("story.blip", 0.25F, 1.35F, null);
+			VoyageSounds.ui("story.blip", 0.25F, 1.35F);
 		}
 
 		this.sent = 0;
@@ -539,6 +567,16 @@ public final class TalkScreen extends Screen {
 
 	public int answersForTest() {
 		return this.answers.size();
+	}
+
+	/** Where that answer stands, in the window (null: nowhere). */
+	public int @Nullable [] answerForTest(int answer, int scale) {
+		if (answer < 0 || answer >= this.boxes.size()) {
+			return null;
+		}
+
+		int[] box = this.boxes.get(answer);
+		return new int[] {(box[0] + box[2]) / 2 * scale, (box[1] + box[3]) / 2 * scale};
 	}
 
 	/** Shows the line whole and goes on (or answers). */

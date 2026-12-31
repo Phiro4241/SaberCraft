@@ -22,13 +22,13 @@ $goal.m8.bell.up = Trag das Seil den Turm hinauf und binde es an der Glocke fest
 $goal.m8.bell.ring = Lern läuten: Zieh immer dann, wenn das Seil knarrt | Learn to ring: pull whenever the rope creaks
 $goal.m8.nets = Hilf Bo, ein Netz über die Rampe zu spannen. Es hält große Tiere auf. | Help Bo stretch a net across the slipway. It stops big creatures.
 $goal.m8.nets.holes = Finde die vier Löcher im Netz und flick sie | Find the four holes in the net and mend them
-$goal.m8.nets.hoist = Zieh das Netz links und rechts gleich hoch | Haul the net up evenly, left and right
+$goal.m8.nets.hoist = Zieh das Netz zusammen mit Bo hoch | Haul the net up together with Bo
 
 $hint.m8.lamps = Halte {use} an der Lampe gedrückt, um sie zu füllen und anzuzünden | Hold {use} at the lamp to fill and light it
 $hint.m8.load = Halte {pull} gedrückt, um ein Möbelstück anzuheben. Lass über dem leuchtenden Platz los | Hold {pull} to lift a piece. Let go above the glowing spot
 $hint.m8.boats = Drück in der Luft noch einmal {jump}, dann springst du weiter | Press {jump} again in mid-air to jump further
 $hint.m8.holes = Geh am Netz entlang und such die Löcher | Walk along the net and look for the holes
-$hint.m8.hoist = Mit {pull} ziehst du am Seil. Wechsle zwischen links und rechts ab | Use {pull} to haul on the rope. Switch between left and right
+$hint.m8.hoist = Mit {pull} ziehst du am rechten Seil. Bo zieht am linken mit | Use {pull} to haul on the right-hand rope. Bo hauls on the left one with you
 $hint.m8.pull = Drück {use}, sobald das Seil knarrt | Press {use} as soon as the rope creaks
 
 $use.m8.store = Schloss aufmachen | Pick the lock
@@ -578,12 +578,15 @@ bo: Gut. Dann ziehen wir es hoch. <<set m8.on.nets>> | Good. Then we haul it up.
 bo: Geh am Netz entlang. Vier Löcher. | Walk along the net. Four holes.
 
 == m8.nets.hoist
-bo: Beide Seiten gleich hoch. Mal links ziehen, mal rechts. | Keep both sides level. Pull left, then right.
+bo: Du nimmst das rechte Seil, ich das linke. Wir ziehen zusammen. | You take the right-hand rope, I take the left. We pull together.
 
 $m8.knot.1 = Der ist zu locker. Zieh fester. | That one's too loose. Pull it tighter.
 $m8.knot.2 = Hrm. Gut. | Hrm. Good.
 $m8.knot.3 = Besser. Noch eins. | Better. One more.
 $m8.knot.4 = Das hätte ich nicht gefunden. | I'd have missed that one.
+$m8.nets.pull.1 = Gut so. Und noch mal! | That's it. And again!
+$m8.nets.pull.2 = Hrm. Die Hälfte. | Hrm. Halfway.
+$m8.nets.pull.3 = Einmal noch! | One more!
 $m8.nets.up = Hängt. Da kommt nichts Großes mehr durch. | It's up. Nothing big's getting through there now.
 
 == m8.done.nets

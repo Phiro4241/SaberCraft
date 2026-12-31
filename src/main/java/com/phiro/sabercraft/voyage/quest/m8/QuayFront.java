@@ -10,7 +10,6 @@ import com.phiro.sabercraft.voyage.Fights;
 import com.phiro.sabercraft.voyage.Lamps;
 import com.phiro.sabercraft.voyage.Quest;
 import com.phiro.sabercraft.voyage.Residents;
-import com.phiro.sabercraft.voyage.Track;
 import com.phiro.sabercraft.voyage.VoyageSession;
 import com.phiro.sabercraft.voyage.Where;
 import com.phiro.sabercraft.voyage.fight.Battle;
@@ -31,7 +30,7 @@ final class QuayFront {
 	/** At the head of the slipway, where the gap is that the barricade leaves. */
 	private static final Where SLIP = Where.map(308.5, 86.0, 277.2, -90.0F);
 	/** Where those from below come up, and where they run to. */
-	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), Where.map(312.5, 85.0, 277.2, 90.0F), SLIP, Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(305.6, 86.0, 268.6, 180.0F), BEHIND, Where.of("town.market.mid"));
+	private static final List<Where> UP = List.of(Where.of("town.slip.middle"), Where.map(312.5, 85.0, 277.2, 90.0F), SLIP, Where.map(306.4, 86.0, 274.6, 180.0F), Where.map(305.6, 86.0, 268.6, 180.0F), BEHIND, Night.SHELTER, Night.WITHIN);
 
 	private QuayFront() {
 	}
@@ -181,7 +180,7 @@ final class QuayFront {
 		s.after(110, () -> s.bark("m8.fam.3", "m8.slip.2"));
 
 		if (s.done("s3")) {
-			Actor seventeen = s.cast("seventeen", Where.of("town.slip.middle"));
+			Actor seventeen = s.cast("seventeen", Where.of("town.slip.middle").plus(0.0, 0.0, 1.5));
 			seventeen.hold("crate");
 			s.after(70, () -> s.walk(seventeen, Where.map(306.4, 86.0, 278.6, -60.0F), 2.6, () -> s.bark("seventeen", "m8.slip.17")));
 		}
@@ -218,6 +217,8 @@ final class QuayFront {
 	}
 
 	private static void climbs(VoyageSession s) {
+		Exodus.tick(s);
+
 		if (!s.has("tmp.m8.crab") || s.has("tmp.m8.calm")) {
 			return;
 		}
@@ -228,11 +229,7 @@ final class QuayFront {
 			// The net comes down on it as soon as it is beneath.
 			if (s.has("c2.nets") && !s.has("tmp.m8.netted") && crab.distance(SLIP.at()) < 4.6) {
 				s.set("tmp.m8.netted");
-				Actor net = s.actor("m8.net");
-
-				if (net != null) {
-					net.ride(Track.from(net.x, net.y, net.z).to(8, crab.x, crab.y + 1.1, crab.z).level(), null);
-				}
+				Nets.drop(s, crab);
 
 				s.sound("voyage.cloth_flap", crab.pos(), 1.6F, 0.7F);
 				s.sound("voyage.rope_creak", crab.pos(), 1.6F, 0.8F);
@@ -244,11 +241,17 @@ final class QuayFront {
 				s.hint("hint.m8.net");
 			}
 
-			Actor net = s.actor("m8.net");
+			Actor net = s.actor("m8.net.over");
+
+			if (net != null && net.track() != null) {
+				net.progress = Math.min(1.0F, net.progress + 1.0F / 9.0F);
+			}
 
 			// (Not while it still comes down: it would be here and there at once.)
 			if (s.has("tmp.m8.netted") && net != null && net.track() == null) {
+				net.progress = 1.0F;
 				net.x = crab.x;
+				net.y = crab.y;
 				net.z = crab.z;
 				net.yaw = crab.yaw;
 			}

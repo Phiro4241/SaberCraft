@@ -101,6 +101,7 @@ import com.phiro.sabercraft.voyage.Where;
  * cards read|hasty / dark key in stay out   the cards of the missions stay until a key puts them away (else they go by themselves at once);  into black with words
  * soft                                 from here on a mistake is only noted and the next enter goes on (all are told at the end)
  * lamps on|off                         the light of the lamps on what is round them (Shine), or without;  lamps: how many are painted
+ * strip name 12 1 / drift name x y z yaw pitch [6]   pictures of consecutive ticks;  the same with the world standing still and the camera creeping along
  * hud on|off / stage quest.stage / die / quit (the chapter) / reload (the whole world: saved, closed, read from the disk again) / air on|off (off: as with a shader pack) / cmd say hi / log text / fps / where
  * foe storm 3 [mark|x y z]             enemies of a kind (group "test"), 10 blocks ahead or there;  rouse: they come
  * guard on|off / hp [12] / skills       the guard key held; the health told or set; everything learnt
@@ -125,6 +126,7 @@ import com.phiro.sabercraft.voyage.Where;
  * quick window                         only the tiny window: walks and waits go faster, pictures keep their size
  * easy / normal / hard                 the difficulty; said before an enter it holds for that one and all that follow in this script
  * prop crate a 0 0 6 ...               something set up round the player (see VoyageProps);  tell key: where an actor is, what it does
+ * mash 60 [!]cond                      only runs at the nearest enemy and clicks, until the condition holds or it is beaten: says which (flag tmp.mashed: it was enough)
  * tally                                what the fight was like so far (damage, blows, cost a tick);  fresh: counted anew
  * tallied perfect 2                    fails unless that was counted so often;  skill 5 0.15: how slow and how wrong the bot is
  * bacta 3                              so many charges
@@ -489,6 +491,24 @@ public final class VoyagePlay {
 
 				Sparse.full(false);
 			}
+			// drift name x y z yaw pitch [6]: the world stands still, and the camera creeps along: what flickers then does so by itself.
+			case "drift" -> {
+				Sparse.full(true);
+				this.host.runOnServer(server -> server.tickRateManager().setFrozen(true));
+				Vec3 at = this.compute(s -> s.world(new Vec3(number(words, 2, 0), number(words, 3, 0), number(words, 4, 0))));
+				float yaw = (float) number(words, 5, 0);
+
+				for (int i = 0; i < (int) number(words, 7, 6); i++) {
+					double beside = i * 0.006;
+					ArrivalFilm.Shot shot = new ArrivalFilm.Shot(at.add(Math.cos(Math.toRadians(yaw)) * beside, beside * 0.4, Math.sin(Math.toRadians(yaw)) * beside), yaw + i * 0.02F, (float) number(words, 6, 0));
+					this.context.runOnClient(client -> FilmPlayer.cameraForTest(shot));
+					this.context.waitTicks(i == 0 ? 4 : 1);
+					this.context.takeScreenshot(TestScreenshotOptions.of(first + "_" + (char) ('a' + i / 26) + (char) ('a' + i % 26)).withSize(this.frame[0], this.frame[1]));
+				}
+
+				this.host.runOnServer(server -> server.tickRateManager().setFrozen(false));
+				Sparse.full(false);
+			}
 			// follow 2 1.4 1 [0 1 0]: the camera goes along beside the player.
 			case "follow" -> {
 				Vec3 from = new Vec3(number(words, 1, 0), number(words, 2, 1), number(words, 3, 0));
@@ -732,6 +752,17 @@ public final class VoyagePlay {
 				if (!stands.endsWith(first)) {
 					throw new AssertionError("the line is " + stands);
 				}
+			}
+			// point 2: the mouse on the second answer.
+			case "point" -> {
+				int[] at = this.context.computeOnClient(client -> client.gui.screen() instanceof TalkScreen talk ? talk.answerForTest((int) number(words, 1, 1) - 1, client.getWindow().getGuiScale()) : null);
+
+				if (at == null) {
+					throw new AssertionError("no such answer");
+				}
+
+				this.context.getInput().setCursorPos(at[0], at[1]);
+				this.context.waitTicks(1);
 			}
 			// twice right 2: a double click, so many ticks from the first press to the second.
 			case "twice" -> {
@@ -992,6 +1023,7 @@ public final class VoyagePlay {
 					this.context.waitTicks(10);
 				}
 			}
+			case "mash" -> this.mash(number(words, 1, 60.0), command.split("\\s+", 3)[2]);
 			case "blocks" -> SaberCraft.LOGGER.info("PLAY blocks: {}", this.<String>compute(VoyageAudit::blocks));
 			case "answers" -> this.answers(number(words, 1, 40.0), (int) number(words, 2, 30.0), words.length > 3 && words[3].equals("droids"));
 			case "audit" -> {
@@ -3129,6 +3161,40 @@ public final class VoyagePlay {
 		SaberCraft.LOGGER.info("PLAY kills {} x{} with a click every {}: {} ticks, {} strokes, {}", words[1], words.length > 3 ? words[3] : "1", gap, ticks, strokes, this.<String>compute(VoyageBot::tally).split(", cost")[0]);
 		this.server(s -> s.actors().stream().filter(a -> a.key.startsWith("foe")).toList().forEach(a -> s.remove(a)));
 		this.context.waitTicks(10);
+	}
+
+	/** Phase 34: a real encounter by mere clicking: no guard, no step aside, no healing. Whether that is enough, and what it costs. */
+	private void mash(double seconds, String until) {
+		this.server(VoyageBot::fresh);
+		VoyageBot bot = new VoyageBot(this.context, this::state, () -> "");
+		int from = this.<Integer>compute(s -> s.time());
+		int age = 0;
+		int strokes = 0;
+		String end = "time is up";
+		String cost = "";
+
+		while (this.<Integer>compute(s -> s.time()) - from < seconds * 20.0) {
+			if (this.test(until)) {
+				end = "won";
+				this.server(s -> s.set("tmp.mashed"));
+				break;
+			}
+
+			int now = this.<Integer>compute(s -> s.age());
+
+			if (now < age) {
+				end = "beaten";
+				break;
+			}
+
+			age = now;
+			cost = this.<String>compute(VoyageBot::tally).split(", cost")[0];
+			bot.clicks(6, 10);
+			strokes += bot.strokes;
+			this.context.waitTick();
+		}
+
+		SaberCraft.LOGGER.info("PLAY mash: {} after {} ticks, {} strokes, {}", end, this.<Integer>compute(s -> s.time()) - from, strokes, cost);
 	}
 
 	private void foe(String[] words) {

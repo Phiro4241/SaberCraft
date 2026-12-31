@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
@@ -36,6 +37,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -58,8 +60,12 @@ import com.phiro.sabercraft.planet.OsmaraMap;
  */
 public final class Shine {
 	/** At most so many lamps in one picture; the shader's lists are as long. */
-	private static final int MOST = 40;
-	private static final float SCREENS = 12.0F;
+	private static final int MOST = 48;
+	/** Of them for what is there only for a moment: flashes, blades. They never take a lamp's place, or lamps would go out and on with every stroke. */
+	private static final int BRIEF = 12;
+	/** So many whole pictures may be painted over each other: by the lamps, by what is brief. */
+	private static final float SCREENS = 11.0F;
+	private static final float BRIEFLY = 3.0F;
 	private static final int BYTES = 64 * 2 + 16 * 2 + 16 * 3 * MOST;
 	private static final int WARM = 0xFFB46C;
 	private static final int COLD = 0xD6E6FF;
@@ -80,11 +86,18 @@ public final class Shine {
 	private static final Matrix4f TO = new Matrix4f();
 	private static int turn;
 	private static int drawn;
+	private static final ShineShares SHARES = new ShineShares();
+	private static final Vector3f LOOKED = new Vector3f();
+	private static Vec3 stood = Vec3.ZERO;
+	private static long painted;
 	/** How much of the lamps' own light the plain light of the cells still carries (0: none of it is taken away). */
 	private static float takes;
 
 	/** A light in the world: where, what colour, how far, how strong. */
 	private record Source(double x, double y, double z, int colour, float reach, float strength) {
+		long key() {
+			return (Math.round(this.x * 8.0) * 73856093L ^ Math.round(this.y * 8.0) * 19349663L ^ Math.round(this.z * 8.0) * 83492791L) * 31L + this.colour;
+		}
 	}
 
 	private record Section(List<Source> lights, long until) {
@@ -354,6 +367,7 @@ public final class Shine {
 		float seconds = (level.getGameTime() % 24000L + partial) / 20.0F;
 		TO.set(OsmaraAir.projection()).mul(camera.viewRotationMatrix);
 		List<Picked> picked = new ArrayList<>();
+		List<Picked> brief = new ArrayList<>();
 		// (By day, out in the open, a lamp hardly shows.)
 		float sky = Mth.clamp((OsmaraSky.number(OsmaraClient.hour(partial), 0) - 0.34F) / 0.6F, 0.0F, 1.0F);
 
@@ -382,7 +396,7 @@ public final class Shine {
 			float age = (level.getGameTime() - flash.from + partial) / flash.life;
 
 			if (age >= 0.0F && age < 1.0F) {
-				pick(picked, new Source(flash.at.x, flash.at.y, flash.at.z, flash.colour, flash.reach, flash.strength), (float) (flash.at.x - camera.pos.x), (float) (flash.at.y - camera.pos.y), (float) (flash.at.z - camera.pos.z),
+				pick(brief, new Source(flash.at.x, flash.at.y, flash.at.z, flash.colour, flash.reach, flash.strength), (float) (flash.at.x - camera.pos.x), (float) (flash.at.y - camera.pos.y), (float) (flash.at.z - camera.pos.z),
 						(1.0F - age) * (1.0F - age));
 			}
 		}
@@ -390,37 +404,57 @@ public final class Shine {
 		blades(level, camera.pos, partial);
 
 		for (Source one : HERE) {
-			pick(picked, one, (float) (one.x - camera.pos.x), (float) (one.y - camera.pos.y), (float) (one.z - camera.pos.z), 1.0F);
+			pick(brief, one, (float) (one.x - camera.pos.x), (float) (one.y - camera.pos.y), (float) (one.z - camera.pos.z), 1.0F);
 		}
 
 		HERE.clear();
+
+		// (After a cut or a jump everything is there at once; else a lamp for which there is no more room fades.)
+		Vector3f look = camera.viewRotationMatrix.positiveZ(new Vector3f());
+		boolean cut = camera.pos.distanceToSqr(stood) > 9.0 || look.dot(LOOKED) < 0.8F;
+		long now = Util.getMillis();
+		float past = Mth.clamp((now - painted) / 1000.0F, 0.0F, 0.1F);
+		stood = camera.pos;
+		LOOKED.set(look);
+		painted = now;
+		share(picked, MOST - BRIEF, SCREENS, SHARES, cut ? 1.0F : past * 2.5F);
+		share(brief, BRIEF, BRIEFLY, null, 1.0F);
+		picked.addAll(brief);
 
 		if (picked.isEmpty()) {
 			return;
 		}
 
-		picked.sort((a, b) -> Float.compare(b.worth, a.worth));
-		int count = Math.min(MOST, picked.size());
-		float all = 0.0F;
+		int count = picked.size();
+		paint(context.gameRenderer().mainRenderTarget(), picked, count, seconds);
+		drawn = count;
+	}
 
-		// (Not more than so many whole pictures painted over each other: the least of them fade out before that.)
-		for (int i = 0; i < count; i++) {
+	/** Leaves those for which there is room, the last of them weaker. */
+	private static void share(List<Picked> picked, int most, float screens, @Nullable ShineShares shares, float step) {
+		long[] keys = new long[picked.size()];
+		float[] worth = new float[keys.length];
+		float[] costs = new float[keys.length];
+
+		for (int i = 0; i < keys.length; i++) {
 			Picked p = picked.get(i);
-			float far = p.x * p.x + p.y * p.y + p.z * p.z;
-			all += Math.min((p.x1 - p.x0) * (p.y1 - p.y0) * 0.25F, p.of.reach * p.of.reach / Math.max(far, 0.1F));
+			keys[i] = shares == null ? i : p.of.key();
+			worth[i] = p.worth;
+			costs[i] = Math.min((p.x1 - p.x0) * (p.y1 - p.y0) * 0.25F, p.of.reach * p.of.reach / Math.max(p.x * p.x + p.y * p.y + p.z * p.z, 0.1F));
+		}
 
-			if (all > SCREENS - 1.0F) {
-				if (all >= SCREENS) {
-					count = i;
-					break;
-				}
+		float[] parts = (shares == null ? new ShineShares() : shares).next(keys, worth, costs, most, screens, step);
+		List<Picked> kept = new ArrayList<>();
 
-				picked.set(i, new Picked(p.of, p.x, p.y, p.z, p.share * (SCREENS - all), p.worth, p.x0, p.y0, p.x1, p.y1));
+		for (int i = 0; i < parts.length; i++) {
+			if (parts[i] > 0.004F) {
+				Picked p = picked.get(i);
+				kept.add(parts[i] >= 1.0F ? p : new Picked(p.of, p.x, p.y, p.z, p.share * parts[i], p.worth, p.x0, p.y0, p.x1, p.y1));
 			}
 		}
 
-		paint(context.gameRenderer().mainRenderTarget(), picked, count, seconds);
-		drawn = count;
+		picked.clear();
+		picked.addAll(kept);
 	}
 
 	/** The players' own blades. */
@@ -550,7 +584,8 @@ public final class Shine {
 			back.get(64, out);
 			out.position(128);
 			put(out, zero ? 1.0F : 2.0F, zero ? 0.0F : -1.0F, 1.0F / target.width, 1.0F / target.height);
-			put(out, 0.2F, seconds, takes, count > 24 ? 6.0F : 9.0F);
+			// (Always as many steps towards the lamp: with fewer of them all shadows would jump.)
+			put(out, 0.2F, seconds, takes, 7.0F);
 
 			for (int i = 0; i < MOST; i++) {
 				Picked p = i < count ? picked.get(i) : null;

@@ -1,10 +1,15 @@
 package com.phiro.sabercraft.client.voyage.creature;
 
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
+import com.phiro.sabercraft.client.interior.MeshBuilder;
 import com.phiro.sabercraft.client.interior.tiles.CreaturesTiles;
 import com.phiro.sabercraft.client.interior.tiles.PeopleTiles;
+import com.phiro.sabercraft.client.voyage.ActorScene;
 import com.phiro.sabercraft.client.voyage.ActorView;
+import com.phiro.sabercraft.client.voyage.figure.Figures;
+import com.phiro.sabercraft.client.voyage.figure.Sparks;
 
 /**
  * Phase 34: the machine that keeps a hall: a bell of white enamel that hangs from a carriage on
@@ -17,8 +22,11 @@ import com.phiro.sabercraft.client.voyage.ActorView;
  * cage is shut round the eye; 128 its field pulls; 1 &lt;&lt; (8 + n) arm n (0..5) is torn off. What
  * it holds on to: {@code rail:<y>}, the height of its rail in the place it is in; nothing: no rail.
  *
- * <p>Acts: scan, sleep, wake, windup/strike of low, high (beams from two arms, at the height of the
- * ankle and of the breast), pull, throw, slam, stab, spin, fall, shake; stagger, open, dead.
+ * 1 &lt;&lt; 14 its beams turn to the left (else to the right).
+ *
+ * <p>Acts: scan, sleep, wake, windup/strike of low, high (beams from two arms, amber at the height of
+ * the ankle, blue at that of the breast; thin ones run ahead of them the way they will turn), gaze (one
+ * out of its eye, along yaw and head pitch), pull, throw, slam, stab, spin, fall, shake; stagger, open, dead.
  */
 final class Warden extends Beast {
 	static final int FLOOR = 1;
@@ -28,6 +36,7 @@ final class Warden extends Beast {
 	static final int CAGED = 64;
 	static final int PULLS = 128;
 	static final int ARM = 8;
+	static final int LEFT = 1 << 14;
 
 	private static final int HUB = 0;
 	private static final int RING = 1;
@@ -44,13 +53,21 @@ final class Warden extends Beast {
 	private static final int BEAM = LIMB + ARMS * PARTS;
 	private static final int FLAP = BEAM + 2;
 	private static final int SWIRL = FLAP + 3;
-	private static final int COUNT = SWIRL + 1;
+	/** The beam out of its eye; and what runs ahead of the two others: so many for each. */
+	private static final int GAZE = SWIRL + 1;
+	private static final int GHOST = GAZE + 1;
+	private static final int GHOSTS = 3;
+	private static final int COUNT = GHOST + 2 * GHOSTS;
 
 	private static final float UPPER = 1.55F;
 	private static final float LOWER = 1.75F;
 	private static final float HAND = 0.6F;
 	/** How long its beams are drawn. */
 	private static final float REACH = 15.0F;
+	private static final float FAR = 24.0F;
+	private static final int AMBER = 0xFF9A2C;
+	private static final int BLUE = 0x4FB4FF;
+	private static final int CRIMSON = 0xFF2E3C;
 
 	private static final int CALM = 0;
 	private static final int ALERT = 1;
@@ -60,6 +77,12 @@ final class Warden extends Beast {
 	private static final int BEAMS = 5;
 	private static final int FIELD = 6;
 	private static final int WOUNDS = 7;
+	private static final int RAGE = 8;
+	private static final int HIGHS = 9;
+	private static final int GAZES = 10;
+	private static final int AHEAD = 11;
+	private static final int AHEAD_HIGH = 12;
+	private static final int TIPS_HIGH = 13;
 
 	private static final int HUNG = 1;
 	private static final int SHUTTERS = 2;
@@ -82,6 +105,12 @@ final class Warden extends Beast {
 	private float pull;
 	private float beam;
 	private float lines;
+	private float gaze;
+	private float line;
+	private boolean high;
+	/** How far its beams go before they meet something: left, right, out of its eye. */
+	private final float[] far = {REACH, REACH, FAR};
+	private final float[] ends = new float[9];
 	private float spin;
 	private float sag;
 	private float rail;
@@ -98,6 +127,7 @@ final class Warden extends Beast {
 
 	Warden(ActorView a) {
 		super(a, COUNT);
+		this.size = 1.2F;
 		float[] x = new float[ARMS];
 		float[] z = new float[ARMS];
 		float[] turn = new float[ARMS];
@@ -140,6 +170,7 @@ final class Warden extends Beast {
 			s.tile(CreaturesTiles.WARD_DARK).tint(0xC8CCD4).solid();
 			s.tube(n, 0.8F).ring(RING, -0.42F, 0.62F, 0.7F).ring(RING, -0.3F, 0.84F).ring(RING, 0.3F, 0.86F).ring(RING, 0.62F, 0.6F).ring(RING, 0.92F, 0.34F).ring(RING, 1.05F, 0.3F, 0.7F).done().caps(true, true);
 			shell(s, n);
+			crown(s);
 
 			for (int side = 0; side < 2; side++) {
 				int lid = LID + side;
@@ -178,15 +209,41 @@ final class Warden extends Beast {
 			}
 
 			for (int i = 0; i < 2; i++) {
-				// A beam: a hot core, a wide shine; long, thin, along z.
+				// A beam: a hot core, a wide shine; long, thin, along z. One colour for each height.
 				for (int plane = 0; plane < 2; plane++) {
 					int p = plane;
-					s.tile(CreaturesTiles.GLOW_LINE).glow(BEAMS, 0xFF5A3C, 0.9F).both(true).wave(0.9F, 0.0F);
 					int bone = BEAM + i;
-					s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.24F, bone, out));
-					s.glow(BEAMS, 0xFFE8D0, 1.0F).both(true);
-					s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.09F, bone, out));
+
+					for (int kind = 0; kind < 2; kind++) {
+						int channel = kind == 0 ? BEAMS : HIGHS;
+						s.tile(CreaturesTiles.GLOW_LINE).glow(channel, kind == 0 ? AMBER : BLUE, 0.6F).both(true).wave(0.9F, 0.0F);
+						s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.46F, REACH, bone, out));
+						s.glow(channel, kind == 0 ? 0xFF6A22 : 0x3C8CFF, 1.0F).both(true);
+						s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.24F, REACH, bone, out));
+						s.glow(channel, kind == 0 ? 0xFFF2D8 : 0xEAF6FF, 1.0F).both(true);
+						s.surface(10, 1, 6.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.1F, REACH, bone, out));
+					}
+
+					for (int k = 0; k < GHOSTS; k++) {
+						// The thin ones that run ahead, one after the other.
+						int ghost = GHOST + i * GHOSTS + k;
+
+						for (int kind = 0; kind < 2; kind++) {
+							s.tile(CreaturesTiles.GLOW_LINE).glow(kind == 0 ? AHEAD : AHEAD_HIGH, kind == 0 ? AMBER : BLUE, 0.85F - k * 0.15F).both(true).wave((k + 1) * 0.24F, 0.0F);
+							s.surface(6, 1, 4.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.085F, REACH, ghost, out));
+						}
+					}
 				}
+			}
+
+			for (int plane = 0; plane < 2; plane++) {
+				int p = plane;
+				s.tile(CreaturesTiles.GLOW_LINE).glow(GAZES, CRIMSON, 0.7F).both(true).wave(0.0F, 0.0F);
+				s.surface(12, 1, 8.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.85F, FAR, GAZE, out));
+				s.glow(GAZES, 0xFF5A4A, 1.0F).both(true);
+				s.surface(12, 1, 8.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.46F, FAR, GAZE, out));
+				s.glow(GAZES, 0xFFF0EA, 1.0F).both(true);
+				s.surface(12, 1, 8.0F, 1.0F, (u, v, out) -> beam(p, v, u, 0.22F, FAR, GAZE, out));
 			}
 
 			// The field it draws with: a wall of light under it.
@@ -204,11 +261,60 @@ final class Warden extends Beast {
 		});
 	}
 
-	private static void beam(int plane, float u, float v, float w, int bone, float[] out) {
+	/** What makes it a thing to be afraid of: horns round the mast, plates like a frown over the eye, teeth along the lip. */
+	private static void crown(Sculptor s) {
+		for (int i = 0; i < 6; i++) {
+			// Two short ones before, bent forward; two long ones beside and behind them, bent up.
+			float side = i % 2 == 0 ? 1.0F : -1.0F;
+			int row = i / 2;
+			float a = side * (row == 0 ? 20.0F : row == 1 ? 62.0F : 122.0F) * Mth.DEG_TO_RAD;
+			float x = Mth.sin(a);
+			float z = Mth.cos(a);
+			float k = row == 0 ? 0.72F : row == 1 ? 1.12F : 0.95F;
+			s.tile(CreaturesTiles.WARD_DARK).tint(0xB0B4BE, 0x6A6E78).solid();
+			s.tube(s.fine(7, 5, 4), 0.6F).square(0.3F).ring(HUB, x * 0.7F, 0.42F, z * 0.7F, 0.13F, 0.15F, 0.13F).ring(HUB, x * 1.12F, 0.62F, z * 1.12F, 0.115F, 0.14F, 0.11F)
+					.ring(HUB, x * (1.12F + 0.34F * k), 0.62F + 0.36F * k, z * (1.12F + 0.34F * k), 0.08F, 0.1F, 0.08F)
+					.ring(HUB, x * (1.12F + 0.42F * k), 0.62F + 0.86F * k, z * (1.12F + 0.42F * k), 0.045F, 0.055F, 0.045F).tip(HUB, x * (1.12F + 0.24F * k), 0.62F + 1.36F * k, z * (1.12F + 0.24F * k)).done();
+
+			if (s.mid()) {
+				s.tile(CreaturesTiles.WARD_GLOW).glow(RAGE, 0xFF4A34).both(true).wave(row * 0.2F, 0.0F);
+				s.picture(HUB, x * 1.27F, 0.78F, z * 1.27F, x, 0.0F, z, 0.05F, 0.16F);
+				s.solid();
+			}
+		}
+
+		for (int i = 0; i < 2; i++) {
+			// The frown: two plates that meet deep over the eye and rise to the outside.
+			float d = i == 0 ? 1.0F : -1.0F;
+			s.tile(CreaturesTiles.WARD_SHELL).tint(0xF2F4F8, 0x8A909C).solid().both(true);
+			s.surface(s.fine(6, 4, 3), 2, 1.0F, 1.0F, (u, v, out) -> {
+				float az = d * (0.04F + u * 1.05F);
+				float r = 0.6F + 0.05F * v;
+				float up = 0.17F + u * 0.2F + v * (0.17F + 0.13F * u);
+				out[0] = Mth.sin(az) * r;
+				out[1] = up;
+				out[2] = Mth.cos(az) * r * (1.0F - v * 0.22F);
+				out[3] = EYE;
+			});
+			s.solid().spike(EYE, d * 0.5F, 0.44F, 0.27F, d * 0.78F, 0.72F, 0.12F, 0.06F, 4);
+		}
+
+		int teeth = s.fine(12, 12, 6);
+
+		for (int i = 0; i < teeth; i++) {
+			float a = (i + 0.5F) * Mth.TWO_PI / teeth;
+			float x = Mth.sin(a);
+			float z = Mth.cos(a);
+			float l = i % 2 == 0 ? 0.42F : 0.26F;
+			s.tile(CreaturesTiles.WARD_ROD).tint(0xC8CCD6, 0x7C828E).solid().spike(HUB, x * 1.0F, -0.36F, z * 1.0F, x * (1.0F + l * 0.35F), -0.36F - l, z * (1.0F + l * 0.35F), 0.06F, 4);
+		}
+	}
+
+	private static void beam(int plane, float u, float v, float w, float reach, int bone, float[] out) {
 		float x = (u - 0.5F) * 2.0F * w;
 		out[0] = plane == 0 ? x : 0.0F;
 		out[1] = plane == 0 ? 0.0F : x;
-		out[2] = v * REACH;
+		out[2] = v * reach;
 		out[3] = bone;
 	}
 
@@ -239,6 +345,7 @@ final class Warden extends Beast {
 				float ay = Mth.cos(a);
 				s.tile(CreaturesTiles.WARD_GLOW).glow(SLITS, 0x9CD8FF).both(true).wave(piece / 6.0F, 0.0F);
 				s.picture(bone, ax * 1.0F, ay * 1.0F, 0.12F, ax, ay, 0.0F, 0.0F, 0.0F, 1.0F, 0.2F, 0.12F);
+				s.glow(RAGE, 0xFF3A28).both(true).picture(bone, ax * 1.0F, ay * 1.0F, 0.12F, ax, ay, 0.0F, 0.0F, 0.0F, 1.0F, 0.22F, 0.13F);
 				s.solid();
 			}
 
@@ -326,12 +433,17 @@ final class Warden extends Beast {
 		s.tile(CreaturesTiles.WARD_SHELL).tint(0xF4F6F8, 0xB8BEC8);
 		s.tube(n, 0.8F).square(0.35F).ring(bone + 1, 0.0F, 0.0F, 0.2F, 0.08F, 0.09F, 0.08F, 0.9F).ring(bone + 1, 0.0F, 0.02F, 0.36F, 0.12F, 0.145F, 0.1F).ring(bone + 1, 0.0F, 0.01F, 1.1F, 0.085F, 0.1F, 0.08F).ring(bone + 1, 0.0F, 0.0F, 1.42F, 0.06F, 0.065F, 0.06F, 0.9F).done().caps(true, true);
 
+		// A blade along the outside of its forearm.
+		s.tile(CreaturesTiles.WARD_ROD).tint(0xE4E8EE, 0x8C929E);
+		s.tube(4, 0.5F).ring(bone + 1, 0.0F, 0.1F, 0.22F, 0.02F, 0.03F, 0.02F).ring(bone + 1, 0.0F, 0.27F, 0.5F, 0.022F, 0.11F, 0.1F).ring(bone + 1, 0.0F, 0.26F, 0.95F, 0.018F, 0.1F, 0.1F).tip(bone + 1, 0.0F, 0.34F, 1.55F).done();
+
 		if (s.mid()) {
 			s.tile(CreaturesTiles.WARD_ROD).tint(0x8A9098);
 			s.tube(5, 0.4F).ring(bone, 0.0F, -0.19F, 0.3F, 0.03F, 0.03F, 0.03F).ring(bone, 0.0F, -0.16F, 1.35F, 0.024F, 0.024F, 0.024F).done();
 			s.tube(5, 0.4F).ring(bone + 1, 0.0F, 0.15F, -0.02F, 0.03F, 0.03F, 0.03F).ring(bone + 1, 0.0F, 0.13F, 0.9F, 0.022F, 0.022F, 0.022F).done();
 			s.tile(CreaturesTiles.WARD_GLOW).glow(SLITS, 0x9CD8FF).wave(arm / 6.0F, 0.0F);
-			s.picture(bone, 0.0F, 0.192F, 0.62F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.045F, 0.2F).solid();
+			s.picture(bone, 0.0F, 0.192F, 0.62F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.045F, 0.2F);
+			s.glow(RAGE, 0xFF3A28).wave(arm / 6.0F, 0.0F).picture(bone, 0.0F, 0.192F, 0.62F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.05F, 0.22F).solid();
 		}
 
 		// The wrist, and three fingers that shut to a point.
@@ -339,7 +451,11 @@ final class Warden extends Beast {
 		s.ball(bone + 2, 0.0F, 0.0F, 0.0F, 0.095F, 0.095F, 0.1F, n, s.fine(5, 4, 3));
 		s.tile(CreaturesTiles.WARD_DARK).tint(0xC0C4CC);
 		s.tube(n, 0.4F).ring(bone + 2, 0.04F, 0.06F).ring(bone + 2, 0.12F, 0.095F).ring(bone + 2, 0.22F, 0.09F).done().caps(false, true);
-		s.tile(PeopleTiles.GLOW_SOFT).glow(TIPS, 0xFF7A4A).both(true).picture(bone + 2, 0.0F, 0.0F, 0.28F, 0.0F, 0.0F, 1.0F, 0.2F, 0.2F).picture(bone + 2, 0.0F, 0.0F, 0.28F, 1.0F, 0.0F, 0.0F, 0.2F, 0.2F).picture(bone + 2, 0.0F, 0.0F, 0.28F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.2F, 0.2F);
+
+		for (int kind = 0; kind < 2; kind++) {
+			s.tile(PeopleTiles.GLOW_SOFT).glow(kind == 0 ? TIPS : TIPS_HIGH, kind == 0 ? AMBER : BLUE).both(true).picture(bone + 2, 0.0F, 0.0F, 0.28F, 0.0F, 0.0F, 1.0F, 0.2F, 0.2F).picture(bone + 2, 0.0F, 0.0F, 0.28F, 1.0F, 0.0F, 0.0F, 0.2F, 0.2F).picture(bone + 2, 0.0F, 0.0F, 0.28F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 1.0F, 0.2F, 0.2F);
+		}
+
 		s.tile(CreaturesTiles.WARD_ROD).tint(0xE0E4EA, 0x7C828E).solid();
 
 		for (int k = 0; k < 3; k++) {
@@ -382,6 +498,12 @@ final class Warden extends Beast {
 		this.pull = this.to(this.pull, lives && ((state & PULLS) != 0 || this.does("strike.pull")), 3.0F, 3.0F);
 		this.beam = this.to(this.beam, lives && strikes && beams, 18.0F, 12.0F);
 		this.lines = this.to(this.lines, lives && winds && beams, 4.0F, 14.0F);
+		this.gaze = this.to(this.gaze, lives && this.does("strike.gaze") && a.actAge < 15.0F, 22.0F, 9.0F);
+		this.line = this.to(this.line, lives && this.does("windup.gaze"), 5.0F, 14.0F);
+
+		if (beams) {
+			this.high = this.act.endsWith(".high");
+		}
 		this.sag = this.to(this.sag, lives && (this.does("stagger") || this.does("open") || this.does("stunned")), 6.0F, 2.5F);
 		float w = smooth(this.wind(a, 24.0F));
 
@@ -442,6 +564,7 @@ final class Warden extends Beast {
 		float under = Math.max(0.3F, high - 0.55F - Math.max(this.ground, -4.0F));
 		b.scale(SWIRL, 1.0F, floor > 0.5F ? high - 0.55F : under, 1.0F);
 		this.arms(a, w, winds, strikes, hang);
+		this.gazes(a, w);
 
 		// Its light.
 		int harm = state >> 4 & 3;
@@ -469,15 +592,33 @@ final class Warden extends Beast {
 		look.rate[CALM] = 0.3F;
 		look.deep[ANGRY] = 0.3F;
 		look.rate[ANGRY] = 1.6F + this.failing * 2.0F;
-		look.bright[SLITS] = (sleeps ? 0.12F : 0.8F) * on;
+		look.bright[SLITS] = (sleeps ? 0.12F : 0.8F) * on * (1.0F - this.angry);
 		look.deep[SLITS] = 0.65F;
-		look.rate[SLITS] = 0.3F + this.alert * 0.5F + this.angry * 1.1F;
-		look.bright[TIPS] = Math.max(Math.max(this.lines, this.beam), winds ? w * 0.8F : 0.0F) * on;
-		look.deep[TIPS] = 0.35F;
-		look.rate[TIPS] = 3.0F;
-		look.bright[BEAMS] = Math.max(this.beam, this.lines * 0.22F) * on;
-		look.deep[BEAMS] = 0.22F;
-		look.rate[BEAMS] = 5.0F;
+		look.rate[SLITS] = 0.3F + this.alert * 0.5F;
+		look.bright[RAGE] = 0.95F * on * this.angry;
+		look.deep[RAGE] = 0.55F;
+		look.rate[RAGE] = 1.4F + this.failing * 1.5F;
+		float tips = Math.max(Math.max(this.lines, this.beam), winds && !this.does("windup.gaze") ? w * 0.8F : 0.0F) * on;
+		// (What it lets loose with its hands otherwise has the warm colour.)
+		boolean cold = this.high && (this.beam > 0.02F || this.lines > 0.02F);
+		look.bright[TIPS] = cold ? 0.0F : tips;
+		look.bright[TIPS_HIGH] = cold ? tips : 0.0F;
+		look.deep[TIPS] = look.deep[TIPS_HIGH] = 0.35F;
+		look.rate[TIPS] = look.rate[TIPS_HIGH] = 3.0F;
+		float beam = Math.max(this.beam, this.lines * (0.2F + 0.35F * w)) * on;
+		look.bright[BEAMS] = this.high ? 0.0F : beam;
+		look.bright[HIGHS] = this.high ? beam : 0.0F;
+		look.deep[BEAMS] = look.deep[HIGHS] = 0.22F;
+		look.rate[BEAMS] = look.rate[HIGHS] = 5.0F;
+		float ahead = this.lines * (0.45F + 0.55F * w) * on;
+		look.bright[AHEAD] = this.high ? 0.0F : ahead;
+		look.bright[AHEAD_HIGH] = this.high ? ahead : 0.0F;
+		look.deep[AHEAD] = look.deep[AHEAD_HIGH] = 0.95F;
+		look.rate[AHEAD] = look.rate[AHEAD_HIGH] = 2.4F;
+		// (The thin line stands still and turns white for the last moment.)
+		look.bright[GAZES] = Math.max(this.gaze, this.line * (w > 0.8F ? 1.0F : 0.55F + 0.35F * w)) * on;
+		look.deep[GAZES] = this.gaze > 0.1F ? 0.2F : w > 0.8F ? 0.5F : 0.25F;
+		look.rate[GAZES] = this.gaze > 0.1F ? 6.0F : w > 0.8F ? 7.0F : 2.0F;
 		look.bright[FIELD] = this.pull * on;
 		look.deep[FIELD] = 0.6F;
 		look.rate[FIELD] = -1.8F;
@@ -498,7 +639,7 @@ final class Warden extends Beast {
 			}
 		}
 
-		return Double.isNaN(this.railY) ? 0.0F : (float) Math.max(0.5, this.railY - a.y);
+		return Double.isNaN(this.railY) ? 0.0F : (float) Math.max(0.5, (this.railY - a.y) / this.scale);
 	}
 
 	private void eye(ActorView a, int mood, float w) {
@@ -509,6 +650,12 @@ final class Warden extends Beast {
 		float wander = this.calm * 50.0F + 8.0F;
 		float x = Mth.clamp(Mth.wrapDegrees(a.head - a.yaw), -80.0F, 80.0F) + (Sculptor.hash(this.seed, Mth.floor(t * 0.9F)) - 0.5F) * wander;
 		float y = Mth.lerp(1.0F - this.falls, 0.0F, 26.0F) + Mth.clamp(a.headPitch, -40.0F, 60.0F) + (Sculptor.hash(this.seed + 1, Mth.floor(t * 0.9F)) - 0.5F) * wander * 0.5F;
+
+		if (this.act.endsWith(".gaze")) {
+			// Along its line and nowhere else.
+			x = 0.0F;
+			y = a.headPitch;
+		}
 
 		if (this.does("scan")) {
 			x = sin(t * 1.1F) * 60.0F;
@@ -645,8 +792,8 @@ final class Warden extends Beast {
 					case "strike.stab" -> {
 						if (i == (this.seed & 1)) {
 							gx = 0.0F;
-							gy = 0.9F;
-							gz = 3.6F;
+							gy = 0.8F;
+							gz = 3.1F;
 						}
 					}
 					case "windup.spin", "strike.spin" -> {
@@ -718,9 +865,138 @@ final class Warden extends Beast {
 			if (row == 1) {
 				b.one(BEAM + i % 2, gx, gy, gz);
 				b.yaw(BEAM + i % 2, side * 90.0F);
-				float thin = 0.35F + this.beam * 0.65F + 0.12F * sin(t * 41.0F);
-				b.scale(BEAM + i % 2, thin, thin, 1.0F);
+				float thin = 0.3F + this.beam * 0.7F + 0.1F * sin(t * 41.0F);
+
+				if (this.beam > 0.02F || this.lines > 0.02F) {
+					this.far[i % 2] = this.reach(a, gx, gy, gz, side, 0.0F, 0.0F, REACH, i % 2);
+				}
+
+				b.scale(BEAM + i % 2, thin, thin, this.far[i % 2] / REACH);
+				float turns = (a.state() & LEFT) != 0 ? 1.0F : -1.0F;
+
+				for (int g = 0; g < GHOSTS; g++) {
+					// The way it will turn: from the hand round the middle.
+					float deg = turns * (g + 1) * 11.0F;
+					float v = deg * Mth.DEG_TO_RAD;
+					int ghost = GHOST + i % 2 * GHOSTS + g;
+					b.one(ghost, side * Mth.cos(v) * Math.abs(gx), gy, side * Mth.sin(v) * Math.abs(gx));
+					b.yaw(ghost, side * 90.0F - deg);
+					b.scale(ghost, 1.0F, 1.0F, 0.72F);
+				}
 			}
+		}
+	}
+
+	/** The beam out of its eye. */
+	private void gazes(ActorView a, float w) {
+		Bones b = this.bones;
+		float[] p = new float[3];
+		b.point(EYE, 0.0F, 0.0F, 0.0F, p);
+		b.one(GAZE, p[0], p[1], p[2]);
+		b.pitch(GAZE, a.headPitch);
+
+		if (this.gaze > 0.02F || this.line > 0.02F) {
+			float down = a.headPitch * Mth.DEG_TO_RAD;
+			this.far[2] = this.reach(a, p[0], p[1], p[2], 0.0F, -Mth.sin(down), Mth.cos(down), FAR, 2);
+		}
+
+		float thin = this.gaze > 0.02F ? this.gaze * (0.9F + 0.14F * sin(this.t * 47.0F)) : 0.07F + (w > 0.8F ? 0.08F : 0.0F);
+		b.scale(GAZE, thin, thin, this.far[2] / FAR);
+	}
+
+	/** How far a beam goes from a point of its own space; where it ends is kept. */
+	private float reach(ActorView a, float x, float y, float z, float dx, float dy, float dz, float far, int which) {
+		Vec3 from = new Vec3(a.x + this.worldX(x, z), a.y + y * this.scale, a.z + this.worldZ(x, z));
+		Vec3 way = new Vec3(this.worldX(dx, dz), dy * this.scale, this.worldZ(dx, dz)).normalize();
+		float l = (float) (Figures.reach(from, way, far) / this.scale);
+		// (In the space it is drawn in: a little larger than it is built.)
+		this.ends[which * 3] = (x + dx * l) * this.size;
+		this.ends[which * 3 + 1] = (y + dy * l) * this.size;
+		this.ends[which * 3 + 2] = (z + dz * l) * this.size;
+		return l;
+	}
+
+	/** What its beams do to what is round them: light on the floor and the walls, a white-hot spot where they end, and before that light that gathers. */
+	@Override
+	void more(MeshBuilder b, ActorView a, int detail) {
+		float[] m = this.bones.m;
+		float t = this.t;
+		float w = this.wind(a, 24.0F);
+		int colour = this.high ? BLUE : AMBER;
+
+		if (this.beam > 0.05F || this.lines > 0.05F) {
+			for (int i = 0; i < 2; i++) {
+				int o = (BEAM + i) * Bones.N + 9;
+				int e = i * 3;
+				float ex = this.ends[e];
+				float ey = this.ends[e + 1];
+				float ez = this.ends[e + 2];
+				float k = 0.85F + 0.15F * sin(t * 37.0F + i);
+
+				if (this.beam > 0.05F) {
+					ActorScene.shine(b, m[o], m[o + 1], m[o + 2], colour, 7.0, 1.0 * this.beam * k);
+					ActorScene.shine(b, Mth.lerp(0.5F, m[o], ex), Mth.lerp(0.5F, m[o + 1], ey), Mth.lerp(0.5F, m[o + 2], ez), colour, 6.5, 0.9 * this.beam * k);
+					ActorScene.shine(b, Mth.lerp(0.95F, m[o], ex), ey, Mth.lerp(0.95F, m[o + 2], ez), colour, 6.0, 1.1 * this.beam * k);
+					this.spot(b, ex, ey, ez, colour, this.beam, 0.55F, i);
+				} else {
+					ActorScene.shine(b, m[o], m[o + 1], m[o + 2], colour, 3.0 + 3.0 * w, 0.8 * this.lines * w);
+				}
+
+				float ball = this.lines * (0.12F + 0.3F * w) + this.beam * 0.5F * k;
+				Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, m[o], m[o + 1], m[o + 2], ball, 0.0F, 0xE0000000 | colour);
+				Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, m[o], m[o + 1], m[o + 2], ball * 0.45F, 0.0F, 0xFFFFFFFF);
+			}
+		}
+
+		if (this.gaze > 0.05F || this.line > 0.05F) {
+			int o = GAZE * Bones.N + 9;
+			float x = m[o];
+			float y = m[o + 1];
+			float z = m[o + 2];
+			float ex = this.ends[6];
+			float ey = this.ends[7];
+			float ez = this.ends[8];
+
+			if (this.gaze > 0.05F) {
+				float k = this.gaze * (0.85F + 0.15F * sin(t * 43.0F));
+				ActorScene.shine(b, x, y - 0.3F, z, CRIMSON, 9.0, 1.3 * k);
+				ActorScene.shine(b, Mth.lerp(0.5F, x, ex), Mth.lerp(0.5F, y, ey), Mth.lerp(0.5F, z, ez), 0xFF5A48, 7.0, 1.0 * k);
+				ActorScene.shine(b, Mth.lerp(0.94F, x, ex), Mth.lerp(0.94F, y, ey) + 0.25F, Mth.lerp(0.94F, z, ez), 0xFF8A60, 10.0, 1.6 * k);
+				this.spot(b, ex, ey, ez, CRIMSON, this.gaze, 1.1F, 5);
+			} else {
+				ActorScene.shine(b, x, y - 0.3F, z, CRIMSON, 3.0 + 5.0 * w, 1.1 * w * this.line);
+				// Light that is drawn in from all sides.
+				for (int i = 0; i < 9; i++) {
+					float p = Mth.frac(t * 1.7F + i / 9.0F);
+					int turn = Mth.floor(t * 1.7F + i / 9.0F) * 9 + i;
+					float r = (1.0F - p) * (1.0F - p) * 1.7F;
+					float u = Sculptor.hash(this.seed, turn) * Mth.TWO_PI;
+					float v = (Sculptor.hash(this.seed + 5, turn) - 0.35F) * 1.6F;
+					Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, x + Mth.sin(u) * r, y + v * r, z + 0.55F + Mth.cos(u) * r * 0.6F, 0.05F + 0.05F * p, 0.0F, (int) (230.0F * p * this.line) << 24 | 0xFF7A60);
+				}
+			}
+
+			float glow = this.line * (0.2F + 0.6F * w * w) + this.gaze * 1.1F;
+			float cx = x + (ex - x) / FAR * 0.8F;
+			float cy = y + (ey - y) / FAR * 0.8F;
+			float cz = z + (ez - z) / FAR * 0.8F;
+			Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, cx, cy, cz, glow, 0.0F, 0xE0000000 | CRIMSON);
+			Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, cx, cy, cz, glow * 0.45F, 0.0F, 0xFFFFF4F0);
+		}
+	}
+
+	/** Where a beam burns into something: a white heart, a shine of its colour, splinters of light that fly off. */
+	private void spot(MeshBuilder b, float x, float y, float z, int colour, float on, float size, int which) {
+		float k = 0.8F + 0.2F * sin(this.t * 53.0F + which);
+		Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, x, y, z, size * k, 0.0F, (int) (230.0F * on) << 24 | colour);
+		Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, x, y, z, size * 0.42F * k, 0.0F, (int) (255.0F * on) << 24 | 0xFFFFFF);
+
+		for (int i = 0; i < 7; i++) {
+			float p = Mth.frac(this.t * 2.6F + i / 7.0F);
+			int turn = Mth.floor(this.t * 2.6F + i / 7.0F) * 7 + i + which * 31;
+			float u = Sculptor.hash(this.seed + 1, turn) * Mth.TWO_PI;
+			float r = p * size * 2.2F;
+			Sparks.puff(b, MeshBuilder.Layer.GLOW, PeopleTiles.GLOW_SOFT, x + Mth.sin(u) * r, y + (Sculptor.hash(this.seed + 2, turn) * 1.6F - 0.3F) * r - p * p * 0.5F, z + Mth.cos(u) * r, 0.07F * (1.0F - p) + 0.02F, 0.0F, (int) (255.0F * (1.0F - p) * on) << 24 | 0xFFC890);
 		}
 	}
 }

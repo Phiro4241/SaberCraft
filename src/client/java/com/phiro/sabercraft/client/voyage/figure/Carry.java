@@ -67,6 +67,9 @@ final class Carry {
 					// Too heavy to swing along: its head hangs ahead.
 					s.hand(side, 0.37F, 0.86F + bob, 0.06F + beat).hangs(side, 0.0F).elbow(side, 0.5F, 0.0F, -0.9F);
 					blade(s, m, side, 0.1F, -0.66F, 0.72F);
+				} else if (thing.is("line") && !sits) {
+					// The fist round a rope that runs past the hip.
+					s.hand(side, 0.35F, 0.86F + bob, 0.13F + beat * 0.6F).hangs(side, 0.0F).elbow(side, 0.6F, 0.0F, -0.8F).wrist(side, 0.0F, -0.85F, 0.4F, 0.0F, 0.1F, 1.0F);
 				} else if (sits) {
 					s.hand(side, 0.17F, 0.9F, 0.25F).hangs(side, 0.0F).elbow(side, 0.8F, -0.4F, -0.6F).wrist(side, -0.2F, 0.0F, 1.0F, 0.0F, 1.0F, 0.1F);
 				} else if (thing.carry == 1) {

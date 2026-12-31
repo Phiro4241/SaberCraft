@@ -4,6 +4,7 @@ $quest.m9 = Station Dämmerung | Station Dusk
 $quest.m9.about = Jorin hat eine Geisel zum Chor gebracht. Der Chor bekommt seine Kraft aus Thornes Station auf der Klippe: aus einem Kern, den Kestrel „das Herz“ nennt. Ohne ihn kann Thorne ihren Plan nicht ausführen. Brich mit einem Begleiter in die Station ein und schalte sie ab. | Jorin has taken a hostage to the Choir. The Choir gets its power from Thorne's station up on the cliff: from a core that Kestrel calls "the heart". Without it Thorne can't carry out her plan. Break into the station with one companion and shut it down.
 
 $goal.m9.plan = Im Hafenkontor plant Kestrel den Angriff auf Thornes Station. Geh zu ihr. | Kestrel is planning the attack on Thorne's station in the harbour office. Go and see her.
+$goal.m9.plan.choose = Sprich mit deinen Begleitern. Jeder kennt einen anderen Weg in die Station, und nur einer kann mitkommen. | Talk to your companions. Each of them knows a different way into the station, and only one can come along.
 $goal.m9.plan.kestrel = Kestrel: Sie knackt das Haupttor | Kestrel: she hacks the main gate
 $goal.m9.plan.rorrak = Rorrak: Er bricht durch die Wand der Wäscherei | Rorrak: he breaks through the laundry wall
 $goal.m9.plan.tamsin = Tamsin: Ihr klettert am Seil auf die Galerie | Tamsin: you climb a rope to the gallery
@@ -146,7 +147,7 @@ wenna: An seinen Schritten. Er tritt links etwas fester auf. Das hat er schon mi
 [!m9.plan] -> m9plan
 [c2.mate.kestrel] -> chosen
 [c2.mate.rorrak / c2.mate.tamsin / c2.mate.hale] -> other
-kestrel: Mein Weg geht durchs Haupttor. Davor stehen zwei Geschütze und eine Streife. Ich knacke das Schloss, und du hältst mir den Rücken frei. | My way goes through the main gate. There are two guns and a patrol in front of it. I hack the lock, and you keep them off my back.
+kestrel: Mein Weg geht durchs Haupttor. Davor stehen zwei Geschütze und eine Streife. Ich knacke das Schloss, und du hältst mir den Rücken frei. | My way goes through the main gate. There are two guns and a patrol in front of it. I hack the lock, and you keep them off my back. <<set m9.heard.kestrel>>
 * Warum ausgerechnet durch den Haupteingang? | Why the main entrance, of all places?
 * Schaffst du das Schloss denn? | Can you handle the lock? -> lock
 kestrel: Weil dort keiner mit uns rechnet. Und wenn ich fertig bin, gehorchen die Geschütze uns. | Because nobody expects us there. And once I'm done, those guns will obey us.
@@ -156,14 +157,18 @@ kestrel: Bisher hat noch jedes nachgegeben. Und wenn ich fertig bin, gehorchen d
 @ask
 ~: Sie dreht den Löffel zwischen den Fingern. | She turns the spoon between her fingers. <<does kestrel twiddle:spoon>>
 * Hast du Angst? | Are you scared?
-* Komm mit. | Come with me. -> take <<set c2.mate.kestrel>>
+* Komm mit. | Come with me. -> sure
 * Ich rede erst noch mit den anderen. | I'll talk to the others first. -> later
 kestrel: Ja. Elf Monate lang habe ich beim Imperium so getan, als hätte ich keine. Das muss ich hier zum Glück nicht. | Yes. For eleven months with the Empire I pretended I wasn't. Luckily I don't have to do that here.
-* Dann komm mit. | Then come with me. -> take <<set c2.mate.kestrel>>
+* Dann komm mit. | Then come with me. -> sure
 * Ich rede erst noch mit den anderen. | I'll talk to the others first.
 @later
 kestrel: Mach das. Ich bin hier. | Do that. I'll be here.
 -> END
+@sure
+~: Deine Wahl: Kestrel. Ihr geht durchs Haupttor, und die anderen bleiben hier. | Your choice: Kestrel. You go in through the main gate, and the others stay here.
+* Kestrel mitnehmen | Take Kestrel -> take <<set c2.mate.kestrel>>
+* Zurück | Back -> later
 @take
 kestrel: Gut. Ich hole mein Werkzeug. | Good. I'll get my tools.
 -> END
@@ -179,20 +184,24 @@ kestrel: Warte, zuerst erkläre ich euch den Plan. | Wait, let me explain the pl
 == m9.rorrak
 [c2.mate.rorrak] -> chosen
 [c2.mate.kestrel / c2.mate.tamsin / c2.mate.hale] -> other
-~: Rorrak zerbröselt ein Stück Mörtel in der Faust. Er hat es von der Außenwand der Station mitgebracht. | Rorrak is crumbling a piece of mortar in his fist. He brought it back from the outer wall of the station. <<does rorrak crumble>>
+~: Rorrak zerbröselt ein Stück Mörtel in der Faust. Er hat es von der Außenwand der Station mitgebracht. | Rorrak is crumbling a piece of mortar in his fist. He brought it back from the outer wall of the station. <<does rorrak crumble; set m9.heard.rorrak>>
 rorrak: Hrrroarr. Wuh. | Hrrroarr. Wuh.
 m31: Er sagt, die Wand der Wäscherei ist schlecht gebaut. Zusammen könnt ihr sie einreißen. | He says the laundry wall is badly built. Together you could knock it down.
 * Geht das auch leise? | Can it be done quietly?
-* Komm mit, Großer. | Come along, big fellow. -> take <<set c2.mate.rorrak>>
+* Komm mit, Großer. | Come along, big fellow. -> sure
 * Ich überlege noch. | I'm still thinking. -> later
 ~: Rorrak sieht den Droiden an. Der Droide sieht dich an. | Rorrak looks at the droid. The droid looks at you. <<does rorrak look@m31; does m31 look@you>>
 m31: Nein. | No.
-* Dann eben laut. Komm mit. | Loud, then. Come along. -> take <<set c2.mate.rorrak>>
+* Dann eben laut. Komm mit. | Loud, then. Come along. -> sure
 * Ich überlege noch. | I'm still thinking.
 @later
 rorrak: Rrruh. | Rrruh.
 m31: Er sagt, er wartet. Aber die Wand nicht ewig. | He says he can wait. But that wall can't.
 -> END
+@sure
+~: Deine Wahl: Rorrak. Ihr geht durch die Wand der Wäscherei, und die anderen bleiben hier. | Your choice: Rorrak. You go in through the laundry wall, and the others stay here.
+* Rorrak mitnehmen | Take Rorrak -> take <<set c2.mate.rorrak>>
+* Zurück | Back -> later
 @take
 ~: Rorrak steht auf und klopft dir auf die Schulter. | Rorrak gets up and claps you on the shoulder.
 m31: Er freut sich auf die Wand. | He is looking forward to the wall.
@@ -207,7 +216,7 @@ m31: Er wünscht euch viel Glück. | He wishes you both luck.
 == m9.tamsin
 [c2.mate.tamsin] -> chosen
 [c2.mate.kestrel / c2.mate.rorrak / c2.mate.hale] -> other
-~: Tamsin legt ihre Karabiner ordentlich in eine Reihe. | Tamsin is laying out her carabiners in a neat row. <<does tamsin arrange>>
+~: Tamsin legt ihre Karabiner ordentlich in eine Reihe. | Tamsin is laying out her carabiners in a neat row. <<does tamsin arrange; set m9.heard.tamsin>>
 tamsin: Mein Weg führt über die Galerie, acht Meter über der Eingangshalle. Dort oben stehen nur zwei Wachen. | My way goes over the gallery, eight metres above the entrance hall. There are only two guards up there.
 * Und wie kommen wir da hoch? | And how do we get up there?
 * Traust du dir das zu? | Are you up to it? -> fit
@@ -219,10 +228,15 @@ tamsin: Ich schieße ein Seil hinauf, und wir klettern. Dann nimmt sich jeder ei
 [!c2.tamsin] tamsin: Du hast mich damals aus einer Zelle geholt. Heute geht es mir gut. Lass mich das zurückgeben. | You got me out of a cell that time. I'm fine now. Let me return the favour.
 @ask
 ~: Sie prüft den nächsten Karabiner. | She checks the next carabiner. <<does tamsin arrange>>
-* Komm mit. | Come with me. -> take <<set c2.mate.tamsin>>
+* Komm mit. | Come with me. -> sure
 * Gib mir noch einen Moment. | Give me a moment.
+@later
 tamsin: In Ordnung. Ich packe solange. | All right. I'll keep packing.
 -> END
+@sure
+~: Deine Wahl: Tamsin. Ihr klettert am Seil auf die Galerie, und die anderen bleiben hier. | Your choice: Tamsin. You climb a rope to the gallery, and the others stay here.
+* Tamsin mitnehmen | Take Tamsin -> take <<set c2.mate.tamsin>>
+* Zurück | Back -> later
 @take
 [c2.tamsin] tamsin: Gut. Diesmal gehen wir zusammen hinein und kommen zusammen wieder raus. | Good. This time we go in together and come out together.
 [!c2.tamsin] tamsin: Gut. Diesmal hole ich jemanden da raus. | Good. This time I'm the one getting somebody out.
@@ -236,7 +250,7 @@ tamsin: In Ordnung. Dann sitze ich im Falken am Geschütz und decke euren Rückw
 == m9.hale
 [c2.mate.hale] -> chosen
 [c2.mate.kestrel / c2.mate.rorrak / c2.mate.tamsin] -> other
-~: Hale trägt wieder seine alte Uniform. Man sieht ihm an, wie unwohl er sich darin fühlt. | Hale is wearing his old uniform again. You can see how uncomfortable he feels in it.
+~: Hale trägt wieder seine alte Uniform. Man sieht ihm an, wie unwohl er sich darin fühlt. | Hale is wearing his old uniform again. You can see how uncomfortable he feels in it. <<set m9.heard.hale>>
 hale: Ich würde den Personaleingang nehmen. Wir klingeln einfach. | I would use the staff entrance. We simply ring the bell.
 * Und dann lassen sie dich rein? | And they'll just let you in?
 * Und was mache ich? | And what do I do? -> me
@@ -246,10 +260,15 @@ hale: Du spielst meinen Gefangenen. Sieh einfach niedergeschlagen aus. | You pla
 [c2.taken.elin] hale: Bitte nimm mich mit. Meine Tochter ist da unten bei diesem Mann. Ich kann hier nicht sitzen und warten. | Please take me with you. My daughter is down there with that man. I can't sit here and wait.
 [c2.taken.wenna] hale: Wenna ist für Elin mitgegangen. Dafür schulde ich ihr mehr, als ich bezahlen kann. | Wenna went in Elin's place. I owe her more for that than I can ever repay.
 ~: Er knöpft seine Jacke zu. Seine Hände zittern dabei ein wenig. | He buttons his jacket. His hands are trembling a little. <<does hale straighten>>
-* Komm mit. | Come with me. -> take <<set c2.mate.hale>>
+* Komm mit. | Come with me. -> sure
 * Ich überlege noch. | I'm still thinking.
+@later
 hale: Natürlich. Ich warte hier. | Of course. I'll wait here.
 -> END
+@sure
+~: Deine Wahl: Hale. Er führt dich als seinen Gefangenen hinein, und die anderen bleiben hier. | Your choice: Hale. He takes you in as his prisoner, and the others stay here.
+* Hale mitnehmen | Take Hale -> take <<set c2.mate.hale>>
+* Zurück | Back -> later
 @take
 hale: Danke. Dein Lichtschwert musst du mir geben, bis wir drin sind. Ein Gefangener hat keins. | Thank you. You'll have to give me your lightsaber until we're inside. A prisoner wouldn't have one.
 hale: Ich weiß, dass ich dich einmal verraten habe. Heute nicht. | I know I betrayed you once. Not today.
@@ -280,7 +299,6 @@ dax: Dann rein mit euch, bevor ich es mir anders überlege. <<set m9.go>> | Then
 $m9.flight.1 = Funk aus, Lichter aus. Die Station darf uns nicht bemerken. | Radio off, lights off. The station mustn't notice us.
 $m9.flight.2 = Guten Morgen. Es ist drei Uhr einundvierzig. Bitte seien Sie leise, unsere Patienten schlafen noch. | Good morning. It is three forty-one. Please be quiet, our patients are still asleep.
 $m9.flight.3 = ... Das war Thorne. Sie weiß, dass wir kommen. | ... That was Thorne. She knows we're coming.
-$m9.flight.4 = Ihr habt zwei Minuten, um von der Rampe wegzukommen. Dann verschwinde ich in den Wolken. | You've got two minutes to get clear of the ramp. Then I'm off into the clouds.
 $m9.flight.strike = Hier Vane. Ein Schuss, wie versprochen. Ziehen Sie den Kopf ein. | Vane here. One shot, as promised. Keep your heads down.
 
 # --- Four ways in.
@@ -306,6 +324,9 @@ $m9.tamsin.rope.2 = Das Seil hält. Du zuerst. Und sieh nicht nach unten. | The 
 $m9.tamsin.rope.3 = Zwei Wachen. Der nähere gehört dir. Wenn ich ziele, schlägst du zu. | Two guards. The nearer one's yours. When I take aim, you strike.
 $m9.tamsin.rope.4 = Genau gleichzeitig. Wir sind ein gutes Team. | Exactly at the same moment. We make a good team.
 $m9.tamsin.rope.5 = Sie haben uns bemerkt! Dann eben laut! | They've spotted us! Loud it is, then!
+$m9.watch.1 = Auf Station eins kommt niemand ohne Unterschrift der Direktorin. Verstanden? | Nobody gets into ward one without the director's signature. Understood?
+$m9.watch.2 = Verstanden, Leutnant. Und wenn doch jemand kommt? | Understood, Lieutenant. And if somebody turns up anyway?
+$m9.watch.3 = Dann melden Sie es mir, und ich rufe Verstärkung. Niemand geht hier allein auf jemanden los, der die Macht hat. | Then you report it to me, and I call for backup. Nobody here takes on a Force user alone.
 $m9.guard.1 = Früher habe ich Raumhäfen bewacht. Jetzt bewache ich schlafende Leute. | I used to guard spaceports. Now I guard people who are asleep.
 $m9.guard.2 = Beschwer dich nicht. Hier ist es warm, und es gibt Kuchen. | Don't complain. It's warm here, and there's cake.
 $m9.guard.3 = Ja. Aber hast du mal gesehen, wie die Patienten gucken? | Yes. But have you seen the look on those patients' faces?

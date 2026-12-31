@@ -27,8 +27,8 @@ layout(std140) uniform Air {
 	vec4 Storm;       // amount, how far the wind has come (x, z), 1: the eye is in a room
 	vec4 StormColour; // curtains of light
 	vec4 Counts;      // rooms, lamps, beasts
-	vec4 Rooms[12];   // boxes: low corner, high corner
-	vec4 Lamps[48];   // place, strength; colour, opening (0: shines all round, else cosine); direction, softness
+	vec4 Rooms[24];   // boxes: low corner, high corner
+	vec4 Lamps[60];   // place, strength; colour, opening (0: shines all round, else cosine); direction, softness
 	vec4 Beasts[8];   // place, size; heading (cos, sin), swing, strength
 };
 
@@ -625,7 +625,10 @@ void main() {
 	}
 
 	// Tongues of fog that creep over the ground at the shore (not over the walls of the room the eye is in).
-	if (Sea.x > 0.0 && !open && end >= far && begin < far - 0.6) {
+	// (A room begins right in the face of its wall: what lies hardly behind that still has them, or the wall would flicker.)
+	float outside = 1.0 - smoothstep(0.25, 0.9, far - end);
+
+	if (Sea.x > 0.0 && !open && outside > 0.0 && begin < far - 0.6) {
 		vec3 p = Eye.xyz + way * far;
 		float rise = p.y - Sea.x - swell(p.xz) * 0.6;
 
@@ -633,7 +636,7 @@ void main() {
 			float t = Eye.w / 1024.0;
 			float finger = noise(p.xz * 0.017 + vec2(t * 4.0, -t * 3.0), 0.0).r * 0.7 + noise(p.xz * 0.047 + vec2(-t * 9.0, t * 7.0) + p.y * 0.02, 0.6).g * 0.45;
 			float reach = smoothstep(0.34, 0.95, finger) * 4.6;
-			float a = smoothstep(reach, reach * 0.25 - 0.6, rise) * smoothstep(0.30, 0.62, finger) * 0.72 * smoothstep(0.4, 6.0, far);
+			float a = smoothstep(reach, reach * 0.25 - 0.6, rise) * smoothstep(0.30, 0.62, finger) * 0.72 * smoothstep(0.4, 6.0, far) * outside;
 			vec3 tone = mix(SeaDark.rgb, SeaLit.rgb, 0.62) + SeaGlow.rgb * glowing * 0.55;
 			tone = mix(tone, mist, 1.0 - exp(-far * Horizon.w));
 			colour += tone * a * left;

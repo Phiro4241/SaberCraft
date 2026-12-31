@@ -40,7 +40,7 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 	}
 
 	public static void open(Sheet sheet) {
-		VoyageSounds.play("voyage.ui_open", 0.5F, 1.0F, null);
+		VoyageSounds.ui("voyage.ui_open", 0.5F, 1.0F);
 		open(sheet, null);
 	}
 
@@ -185,13 +185,13 @@ public final class SheetScreen extends Screen implements Sheet.Host {
 
 	@Override
 	public void sound(String id, float volume, float pitch) {
-		VoyageSounds.play(id, volume, pitch, null);
+		VoyageSounds.ui(id, volume, pitch);
 	}
 
 	@Override
 	public void note(String kind, float pitch, float volume) {
 		if (kind.equals("tone")) {
-			VoyageSounds.play("voyage.tone_near", volume, pitch, null);
+			VoyageSounds.ui("voyage.tone_near", volume, pitch);
 			return;
 		}
 

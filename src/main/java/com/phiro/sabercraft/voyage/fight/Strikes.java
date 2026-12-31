@@ -58,6 +58,7 @@ public final class Strikes {
 		boolean heavy = gap >= RESTED || falls && gap >= SWUNG;
 		boolean great = gap >= RESTED || falls || player.isSprinting();
 		d.lastStroke = s.time();
+		d.hasty = gap < SWUNG;
 		d.count(heavy ? "stroke.heavy" : "stroke.light");
 		boolean riposte = s.time() <= d.riposteUntil;
 		boolean wide = blade && s.has("up.wide");

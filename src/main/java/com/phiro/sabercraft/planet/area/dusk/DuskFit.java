@@ -519,7 +519,8 @@ final class DuskFit {
 				}
 			}
 
-			for (int i = 0; i < (level == 0 ? 2 : 4); i++) {
+			// (Below it stands the ladder, above it is the door to the stair.)
+			for (int i = 0; i < (level == 1 ? 4 : 2); i++) {
 				wall(c, "dusk_drawers", 640.0 + i * 2.0, at, 24.0, Direction.SOUTH, i + 2);
 			}
 		}

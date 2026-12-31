@@ -477,6 +477,9 @@ final class Things {
 		}).carry(1);
 		add("hawser", Hold.LOAD, t -> t.mid().tint(0xC2A468).tile(PeopleTiles.ROPE).bar(0.0, 0.0, -0.1, 0.0, 0.02, 0.5, 0.02).bar(0.0, 0.02, 0.5, 0.0, 0.0, 1.2, 0.02).bar(0.0, 0.0, 1.2, 0.0,
 				-0.09, 1.9, 0.02, 0.016).bar(0.0, 0.0, -0.1, -0.12, -0.3, -0.22, 0.02).bar(-0.12, -0.3, -0.22, -0.2, -0.7, -0.24, 0.02, 0.018)).carry(2);
+		// (A rope that others have hold of too: the story draws it, see quest.Lines.)
+		add("line", Hold.DOWN, t -> {
+		});
 		add("bucket", Hold.DOWN, t -> {
 			t.mid().tint(0x9AA6A8).tile(PeopleTiles.METAL).round(0.0, -0.44, 0.0, 0.1, -0.2, 0.135, 8, false, true);
 			t.near().tint(0x6A7678).round(0.0, -0.215, 0.0, 0.138, -0.195, 0.138, 8, false, false).tint(0x4E7F8A).plain().round(0.0, -0.25, 0.0, 0.125, -0.248, 0.125, 8, true, false);

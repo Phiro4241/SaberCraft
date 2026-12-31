@@ -264,9 +264,11 @@ final class DuskWings {
 		tube(c, 653, 25, 655, 27, y, 3, true);
 		c.clear(652, y, 25, 657, y + 2, 27);
 		c.fill(652, y - 1, 25, 657, y - 1, 27, OsmaraBlocks.WARD_TILE);
-		tube(c, 645, 32, 647, 36, y, 3, false);
-		c.clear(645, y, 31, 647, y + 2, 37);
-		c.fill(645, y - 1, 31, 647, y - 1, 37, OsmaraBlocks.WARD_TILE);
+		// From the stair on to the gallery: there it winds past at this height (the floor below lies three blocks above its steps).
+		tube(c, 644, 32, 646, 35, y + 6, 3, false);
+		c.clear(644, y + 6, 31, 646, y + 8, 35);
+		c.fill(644, y + 5, 32, 646, y + 5, 34, OsmaraBlocks.WARD_TILE);
+		c.fill(644, y + 5, 35, 646, y + 5, 35, OsmaraBlocks.STEEL.slab());
 	}
 
 	private static void staff(Canvas c) {

@@ -1,0 +1,15 @@
+# The keeper with all its attacks: seen in time, out of the way, back at it; the same with nothing but clicking.
+enter m9.keeper c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+lang de
+until at:m9.warden 30
+wait 60; shot warden_1
+snap windup.low strike.low windup.high strike.high windup.gaze strike.gaze windup.pull strike.slam
+win 260 at:m9.cage
+tally
+wait 20; shot warden_2
+snap windup.gaze strike.gaze windup.stab windup.spin windup.slam
+win 200 at:m9.rise
+tally
+enter m9.keeper c2.mate.kestrel,c2.hale.left,c2.taken.elin,skills
+until at:m9.warden 30
+mash 70 at:m9.cage

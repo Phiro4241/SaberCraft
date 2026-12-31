@@ -22,6 +22,12 @@ public final class Track {
 	private final List<Float> times = new ArrayList<>();
 	private float bank = 1.0F;
 	private boolean level;
+	/** Somebody goes it on foot: the body turns to where the feet go, and stays upright. */
+	private boolean walks;
+	/** What carries whoever is on this track, where on it they stand (its own space), and what they look at. */
+	private @Nullable Track ship;
+	private Vec3 stands = Vec3.ZERO;
+	private Vec3 looks = Vec3.ZERO;
 	private float tiltFrom = Float.NaN;
 	private float tiltTo;
 	/** A ship's flight: smooth, see {@link Flying}. */
@@ -36,6 +42,8 @@ public final class Track {
 	private final List<double[]> lifts = new ArrayList<>();
 	/** What throws it about without changing its path: at which tick, yaw, pitch, roll. */
 	private final List<double[]> knocks = new ArrayList<>();
+	/** Where it swings round while it hovers: from tick, to tick, by how many degrees. */
+	private final List<double[]> swings = new ArrayList<>();
 	/** From which tick on it turns over and over, and how fast (pitch, roll; degrees a tick). */
 	private double @Nullable [] tumble;
 	private @Nullable Flying flying;
@@ -49,6 +57,23 @@ public final class Track {
 		track.points.add(new Vec3(x, y, z));
 		track.times.add(0.0F);
 		return track;
+	}
+
+	/** Goes with a ship on its flight, standing at a place of its deck (its own space: to its left, up, ahead), and looks at a place of the world all the while. */
+	public static Track aboard(Track ship, double x, double y, double z, Vec3 looks) {
+		Track track = new Track();
+		track.ship = ship;
+		track.stands = new Vec3(x, y, z);
+		track.looks = looks;
+		track.points.add(Vec3.ZERO);
+		track.times.add((float) ship.length());
+		track.points.set(0, track.at(0.0F));
+		return track;
+	}
+
+	/** Whether something else moves whoever is on it: the feet rest. */
+	public boolean carried() {
+		return this.ship != null;
 	}
 
 	/** Begins the flight of a ship at a point. */
@@ -86,6 +111,12 @@ public final class Track {
 	/** (A flight) it rises (or sinks) by so much between two ticks, whatever else it does: off its legs, down onto a pad. */
 	public Track lift(int from, int to, double by) {
 		this.lifts.add(new double[] {from, Math.max(from + 1, to), by});
+		return this;
+	}
+
+	/** (A flight) it swings round between two ticks, by so many degrees, whichever way it flies: a ship that comes up nose first and turns its ramp to the edge. */
+	public Track swing(int from, int to, double by) {
+		this.swings.add(new double[] {from, to, by});
 		return this;
 	}
 
@@ -135,6 +166,12 @@ public final class Track {
 		return this;
 	}
 
+	/** Whoever goes it goes on foot: they look and turn where they go, a little ahead of each corner, and stay upright. */
+	public Track walks() {
+		this.walks = true;
+		return this;
+	}
+
 	/** It keeps its nose level and its yaw (a lift, a hovering ship). */
 	public Track level() {
 		this.level = true;
@@ -167,6 +204,11 @@ public final class Track {
 	}
 
 	public Vec3 at(float time) {
+		if (this.ship != null) {
+			double a = Math.toRadians(this.ship.way(time, 0.0F)[0]);
+			return this.ship.at(time).add(this.stands.x * Math.cos(a) - this.stands.z * Math.sin(a), this.stands.y, this.stands.x * Math.sin(a) + this.stands.z * Math.cos(a));
+		}
+
 		if (this.flight) {
 			return this.flying().at(time);
 		}
@@ -223,6 +265,11 @@ public final class Track {
 	public float[] way(float time, float yaw) {
 		float[] way = this.lies(time, yaw);
 
+		for (double[] swing : this.swings) {
+			double u = Math.clamp((time - swing[0]) / (swing[1] - swing[0]), 0.0, 1.0);
+			way[0] = Mth.wrapDegrees(way[0] + (float) (swing[2] * u * u * u * (u * (u * 6.0 - 15.0) + 10.0)));
+		}
+
 		for (double[] knock : this.knocks) {
 			double since = time - knock[0];
 
@@ -244,6 +291,16 @@ public final class Track {
 
 	/** The same without what is done to it. */
 	private float[] lies(float time, float yaw) {
+		if (this.ship != null) {
+			Vec3 to = this.looks.subtract(this.at(time));
+			return new float[] {Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 6.0F), 0.0F, 0.0F};
+		}
+
+		if (this.walks) {
+			Vec3 go = this.at(time + 4.0F).subtract(this.at(time));
+			return new float[] {go.horizontalDistanceSqr() < 1.0E-3 ? yaw : Mth.approachDegrees(yaw, (float) Math.toDegrees(Math.atan2(-go.x, go.z)), 11.0F), 0.0F, 0.0F};
+		}
+
 		if (!Float.isNaN(this.tiltFrom)) {
 			return new float[] {yaw, Mth.lerp((float) Mth.smoothstep(Mth.clamp(time / Math.max(1.0F, this.times.getLast()), 0.0F, 1.0F)), this.tiltFrom, this.tiltTo), 0.0F};
 		}

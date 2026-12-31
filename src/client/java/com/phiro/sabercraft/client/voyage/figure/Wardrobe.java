@@ -20,6 +20,8 @@ final class Wardrobe {
 	/** How far a skirt stands out before the hips, and how much more for every block down. */
 	private float skirtOut;
 	private float skirtFlare;
+	/** How far down the forearm the sleeves reach, right and left (0 elbow, 1 wrist). */
+	private final float[] sleeve = new float[2];
 	/** The back of their hands. */
 	int handTile = PeopleTiles.HAND;
 	/** Something will be worn over the hair: it stays flat under it. */
@@ -492,6 +494,7 @@ final class Wardrobe {
 		} else {
 			Ring elbow = Tailor.ring(Rig.ELBOW_R + k, 0.0F, (a + f) * 0.5F, -(a + f) * 0.5F, (a + f) * 0.5F);
 			float end = Math.max(0.03F, (to - 0.5F) * 2.0F * wrist);
+			this.sleeve[side < 0 ? 0 : 1] = end / wrist;
 			float e = f * (to > 0.9F ? 0.94F : 1.05F);
 			t.part(tile, 0.0F, 0.0F, 1.0F, to).tube(Tailor.SIDES | Tailor.TOP, top, elbow, Tailor.ring(Rig.FORE_R + k, -end, e, -e, e));
 			t.near().part(tile, 0.0F, 0.85F, 1.0F, 1.0F).on(Rig.FORE_R + k).box(-e, -end, -e, e, -end + 0.01F, e, Tailor.BOTTOM);
@@ -507,14 +510,16 @@ final class Wardrobe {
 
 	/** A turned-up cuff at that place of the forearm (0 elbow, 1 wrist). */
 	Wardrobe cuffs(int colour, float g, float from, float to) {
+		return this.cuff(-1, colour, g, from, to).cuff(1, colour, g, from, to);
+	}
+
+	Wardrobe cuff(int side, int colour, float g, float from, float to) {
 		Tailor t = this.t.solid().tint(colour).near().cloth(PeopleTiles.LINEN);
 		float wrist = this.b.fore - 0.055F;
 		float f = this.b.foreW + g;
-
-		for (int k = 0; k <= Rig.ARM; k += Rig.ARM) {
-			t.on(Rig.FORE_R + k).box(-f, -wrist * to, -f, f, -wrist * from, f);
-		}
-
+		// (Never as long as the sleeve beneath: both ends would lie in one plane there and flicker. It is turned up over the end.)
+		float low = Math.abs(to - this.sleeve[side < 0 ? 0 : 1]) < 0.06F ? this.sleeve[side < 0 ? 0 : 1] + 0.06F : to;
+		t.on(Rig.FORE_R + (side < 0 ? 0 : Rig.ARM)).box(-f, -wrist * low, -f, f, -wrist * from, f);
 		t.all();
 		return this;
 	}

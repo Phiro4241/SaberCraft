@@ -26,6 +26,7 @@ public final class AirEffects {
 		ActorScene.layer(Motes::draw);
 		ActorScene.layer(Puffs::draw);
 		VoyageEffects.add("dust", (level, at, size) -> cloud(level, at, size, 9, DUST, 0.55, 0.05, 26, 0.0));
+		VoyageEffects.add("rubble", AirEffects::rubble);
 		VoyageEffects.add("smoke", AirEffects::smoke);
 		VoyageEffects.add("sparks", AirEffects::sparks);
 		VoyageEffects.add("flame", AirEffects::flame);
@@ -80,6 +81,28 @@ public final class AirEffects {
 			Puffs.add(from, CLOUDS[random.nextInt(3)]).speed(Math.cos(a) * v, lift + speed * 0.25 * random.nextDouble(), Math.sin(a) * v).drag(0.93)
 					.size(size * (0.22 + 0.2 * random.nextDouble()), size * (0.7 + 0.5 * random.nextDouble())).life((int) (life * (0.7 + 0.6 * random.nextDouble()))).in(2)
 					.turn(random.nextInt(360), spread(random) * 2.0).colour(colour).lit(level).alpha(alpha * (0.6 + 0.4 * random.nextDouble()));
+		}
+	}
+
+	/** Masonry comes down: a wall of dust that rolls along the ground on all sides, and a tower of it that climbs and hangs there. */
+	private static void rubble(ClientLevel level, Vec3 at, double size) {
+		RandomSource random = level.getRandom();
+		int n = Puffs.count(12);
+
+		for (int i = 0; i < n; i++) {
+			double a = (i + random.nextDouble()) * Math.PI * 2.0 / n;
+			double v = (0.16 + 0.10 * random.nextDouble()) * Math.sqrt(size);
+			int tone = random.nextInt(3) == 0 ? 0xA79A84 : DUST;
+			Puffs.add(at.add(Math.cos(a) * size * 0.25, 0.2 + random.nextDouble() * size * 0.12, Math.sin(a) * size * 0.25), CLOUDS[random.nextInt(3)]).speed(Math.cos(a) * v, 0.012 + 0.02 * random.nextDouble(), Math.sin(a) * v).drag(0.94)
+					.size(size * 0.22, size * (0.55 + 0.35 * random.nextDouble())).life(58 + random.nextInt(40)).in(2).turn(random.nextInt(360), spread(random) * 1.2).colour(tone).lit(level, 0.42F).alpha(0.62);
+		}
+
+		n = Puffs.count(8);
+
+		for (int i = 0; i < n; i++) {
+			int tone = i % 2 == 0 ? 0xB3A68E : 0x968B78;
+			Puffs.add(at.add(spread(random) * size * 0.4, random.nextDouble() * size * 0.5, spread(random) * size * 0.4), CLOUDS[random.nextInt(3)]).speed(spread(random) * 0.035, 0.05 + 0.07 * random.nextDouble(), spread(random) * 0.035).drag(0.96)
+					.size(size * 0.3, size * (0.75 + 0.45 * random.nextDouble())).life(74 + random.nextInt(50)).in(3).turn(random.nextInt(360), spread(random) * 0.9).colour(tone).lit(level, 0.42F).alpha(0.60);
 		}
 	}
 

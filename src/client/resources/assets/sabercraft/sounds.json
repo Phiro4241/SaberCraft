@@ -4354,6 +4354,33 @@
       }
     ]
   },
+  "voyage.reactor_calm": {
+    "subtitle": "subtitles.sabercraft.voyage.reactor_calm",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/reactor_calm",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.reactor_strain": {
+    "subtitle": "subtitles.sabercraft.voyage.reactor_strain",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/reactor_strain",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.reactor_fail": {
+    "subtitle": "subtitles.sabercraft.voyage.reactor_fail",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/reactor_fail",
+        "attenuation_distance": 96
+      }
+    ]
+  },
   "voyage.warden_step": {
     "sounds": [
       {
@@ -4376,6 +4403,32 @@
       {
         "name": "sabercraft:voyage/warden_beam",
         "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_charge": {
+    "subtitle": "subtitles.sabercraft.voyage.warden_charge",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_charge",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_lock": {
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_lock",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voyage.warden_gaze": {
+    "subtitle": "subtitles.sabercraft.voyage.warden_gaze",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/warden_gaze",
+        "attenuation_distance": 64
       }
     ]
   },
@@ -4424,6 +4477,63 @@
     "sounds": [
       {
         "name": "sabercraft:voyage/comm_out"
+      }
+    ]
+  },
+  "voyage.wall_crack": {
+    "subtitle": "subtitles.sabercraft.voyage.wall_crack",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/wall_crack1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/wall_crack2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/wall_crack3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.tower_groan": {
+    "subtitle": "subtitles.sabercraft.voyage.tower_groan",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tower_groan",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "voyage.rubble_fall": {
+    "subtitle": "subtitles.sabercraft.voyage.rubble_fall",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/rubble_fall1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "sabercraft:voyage/rubble_fall2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "voyage.tower_crash": {
+    "subtitle": "subtitles.sabercraft.voyage.tower_crash",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/tower_crash",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "voyage.bell_fallen": {
+    "subtitle": "subtitles.sabercraft.voyage.bell_fallen",
+    "sounds": [
+      {
+        "name": "sabercraft:voyage/bell_fallen",
+        "attenuation_distance": 128
       }
     ]
   },

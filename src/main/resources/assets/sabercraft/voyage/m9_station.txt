@@ -2,6 +2,9 @@
 
 # --- The voice in the ceiling.
 $m9.voice.ward = Falls Sie mein Besuch sind: Station eins ist links. Bitte setzen Sie sich nicht auf die Betten. | In case you're my visitor: ward one is on the left. Please don't sit on the beds.
+$m9.voice.woken = Sergeant, im Erdgeschoss ist ein Einbrecher. Halten Sie ihn auf, und zwar leise. Meine Patienten schlafen. | Sergeant, there's an intruder on the ground floor. Stop them, and do it quietly. My patients are asleep.
+$m9.voice.quiet = Sergeant? ... Sergeant, bitte melden Sie sich. | Sergeant? ... Sergeant, please come in.
+$m9.voice.again = Unser Einbrecher ist noch immer im Haus. Sergeant, nehmen Sie alle Leute, die Sie haben. Aber auf der Station wird nicht geschossen. | Our intruder is still in the building. Sergeant, take everyone you have. But no shooting on the ward.
 $m9.voice.down = Wir haben Besuch. Liebe Patienten, bitte bleiben Sie liegen. Sergeant, auf der Station wird nicht geschossen. Unten im Reaktor, wenn es sein muss. | We have a visitor. Dear patients, please stay in bed. Sergeant, no shooting on the ward. Down in the reactor, if you must.
 $m9.voice.reactor = Mit dem Reaktor schalten Sie auch die Heizung für zweiundsechzig Kranke ab. Ich dachte, das sollten Sie wissen. | Along with the reactor you're also switching off the heating for sixty-two patients. I thought you ought to know.
 $m9.voice.hall = Das ist der Wärter. Er bewacht den Aufgang zu mir. Bitte laufen Sie nicht weg, sonst hält er Sie für einen Ausbrecher. | That is the Warden. It guards the way up to me. Please don't run, or it will take you for an escaping patient.

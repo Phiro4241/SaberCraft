@@ -261,16 +261,22 @@ final class StationDuskModels {
 		k.mat(HomeTiles.COPPER).lathe(8, 0.09, 1.2, 0.05, 1.27, 0.05, 1.8).ball(0, 1.92, 0, 0.17, 8, 6);
 	}
 
-	/** A ring round the core, its clamps and struts. */
+	/** The column of light in its frame: 0 it burns, 1 only the frame (something else burns in it), 2 dead. */
 	private static void coreColumn(Kit k) {
+		int kind = k.kind(3);
 		int[] colours = {0xFFE9FDFF, 0xFF8FE4F2, 0xFF5CC4DC, 0xFFB6F2FA, 0xFF3FA6C6, 0xFF7BDCEC};
-		k.bright().both(true);
+
+		if (kind == 0) {
+			k.bright();
+		}
+
+		k.both(true);
 
 		// Twelve ribbons of light, wound round each other.
-		for (int i = 0; i < 12; i++) {
+		for (int i = 0; i < (kind == 1 ? 0 : 12); i++) {
 			double a0 = i * Math.PI / 6.0;
 			double wide = Math.PI / 6.0 * (i % 3 == 0 ? 0.62 : 1.04);
-			k.mat(ImperialTiles.SOFT_LAMP, colours[i % 6]);
+			k.mat(ImperialTiles.SOFT_LAMP, kind == 2 ? 0xFF2C3438 : colours[i % 6]);
 			k.surface(2, 18, (a, b) -> {
 				double t = a0 + a * wide + b * 1.9 + 0.12 * Math.sin(b * 9.0 + a0);
 				double r = 1.02 + 0.2 * Math.sin(b * Math.PI * 2.0 + a0 * 2.0);
@@ -278,7 +284,10 @@ final class StationDuskModels {
 			});
 		}
 
-		k.mat(ImperialTiles.SOFT_LAMP, 0xFFF4FFFF).lathe(10, 0.72, 0, 0.72, 7);
+		if (kind != 1) {
+			k.mat(ImperialTiles.SOFT_LAMP, kind == 2 ? 0xFF3A4246 : 0xFFF4FFFF).lathe(10, 0.72, 0, 0.72, 7);
+		}
+
 		k.both(false).lit();
 		k.glass(ImperialTiles.SHELL, 0xBFEFF6, 44).lathe(20, 1.86, 0, 1.86, 7).lit();
 		k.mat(ImperialTiles.ARMOUR_DARK);

@@ -1,0 +1,9 @@
+# The children on the rope: one line from the first hand to the last, in curves, standing and going.
+enter m8.rope c2.lamps,c2.barricades,c2.town=3
+skills; hp 40
+at 291.4 86 267.2 0 5; until tmp.m8.go 5
+at 289 86 267 180 5; wait 6; cam 294.6 87.6 262 60 18; wait 3; shot rope_0; wait 40; shot rope_1; cam off
+at 289 86 267 180 5; until tmp.m8.along>=1 30; bot 20 tmp.m8.along>=2; at 287.6 86 262.6 60 5; bot 20 tmp.m8.along>=2; at 287.6 86 262.6 60 5; until tmp.m8.along>=2 30
+cam @m8.kid.2 3.4 1.2 0.6; wait 3; shot rope_2; wait 20; shot rope_3; cam off
+at 280.6 86 259 60 5; bot 20 tmp.m8.along>=3; at 280.6 86 259 60 5; until tmp.m8.along>=3 30
+at 274.8 86 254.6 150 5; wait 50; look @m8.kid.2; shot rope_4; cam @elin -3.0 1.0 1.4; wait 3; shot rope_5; cam @merrit 3 1.2 -1.4; wait 3; shot rope_6; cam @m8.kid.4 0 5 0.2; wait 3; shot rope_7; cam off

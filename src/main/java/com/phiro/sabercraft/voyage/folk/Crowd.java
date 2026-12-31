@@ -61,7 +61,7 @@ public final class Crowd {
 		Vec3 me = s.pos();
 
 		for (Actor a : s.actors()) {
-			if (!a.hidden && a.place.equals(s.place()) && a.distance(me) < NEAR && !thing(a.look) && a.key.startsWith("wild.") == beasts) {
+			if (!a.hidden && a.place.equals(s.place()) && a.distance(me) < NEAR && !Craft.vessel(a.look) && a.key.startsWith("wild.") == beasts) {
 				n++;
 			}
 		}
@@ -79,13 +79,6 @@ public final class Crowd {
 		}
 
 		return n;
-	}
-
-	private static boolean thing(String look) {
-		return switch (Craft.kind(look)) {
-			case "falcon", "xwing", "tie", "petrel", "needle", "hulk", "fence", "shuttle", "freighter", "skiff", "fogboat", "speeder", "lift", "crate", "lamp", "windwheel", "pennants" -> true;
-			default -> false;
-		};
 	}
 
 	/** How many there are at this hour, here. */

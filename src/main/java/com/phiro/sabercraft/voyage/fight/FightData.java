@@ -49,6 +49,8 @@ public final class FightData {
 
 	// The player's strokes.
 	int lastStroke = -100;
+	/** The last one came straight after another: it finds its mark, but no blade moved like that catches a bolt. */
+	boolean hasty;
 	int row;
 	/** After a perfect parry: strokes until then answer it ({@code up.riposte}). */
 	int riposteUntil = -100;
@@ -93,6 +95,10 @@ public final class FightData {
 	/** Where the player last stood on dry ground, and for how long (ticks) they have been in deep water. */
 	@Nullable Where dry;
 	int wet;
+
+	public boolean isHasty() {
+		return this.hasty;
+	}
 
 	public static FightData of(VoyageSession s) {
 		return s.data(FightData.class, FightData::new);

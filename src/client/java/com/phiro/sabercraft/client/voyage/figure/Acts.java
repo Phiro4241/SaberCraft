@@ -2,6 +2,7 @@ package com.phiro.sabercraft.client.voyage.figure;
 
 import net.minecraft.util.Mth;
 
+import com.phiro.sabercraft.voyage.StepUp;
 import com.phiro.sabercraft.voyage.Actor;
 
 /**
@@ -42,6 +43,37 @@ final class Acts {
 	/** A hand flat ahead of the body, its palm to the side the thumb is not. */
 	private static Stance reach(Stance s, int side, float x, float y, float z) {
 		return s.hand(side, x, y, z).hangs(side, 0.0F).belongs(side, 0.0F, 0.0F).elbow(side, 0.6F, -0.7F, -0.4F);
+	}
+
+	/** On a step and on a crate: the feet are where {@link StepUp} has them, the body goes over whichever carries. */
+	private static void stepUp(Stance s, Motion m) {
+		float t = m.a.progress();
+		float k = Build.HIP / (m.b.leg * m.a.def.scale());
+		double[] body = StepUp.body(t);
+		float low = 0.0F;
+
+		for (int side = -1; side <= 1; side += 2) {
+			double[] foot = StepUp.foot(t, side < 0);
+			float z = (float) (foot[0] - body[0]) * k;
+			float y = (float) (foot[1] - body[1]) * k + Build.ANKLE;
+			float lift = (float) foot[2];
+			// (The one behind rolls off over its toes.)
+			float roll = Math.max(0.0F, -z - 0.12F) * 90.0F;
+			s.foot(side, 0.1F, y + roll * 0.0011F, z, roll - 10.0F * lift * (z > 0.0F ? 1.0F : 0.0F), 5.0F, 6.0F);
+
+			if (lift < 0.35F) {
+				float leg = Build.HIP - Build.ANKLE - 0.004F;
+				low = Math.min(low, y + (float) Math.sqrt(Math.max(0.05F, leg * leg - z * z)) - Build.HIP);
+			}
+		}
+
+		float bend = Mth.sin(Mth.clamp(t, 0.0F, 1.0F) * Mth.PI);
+		s.v[Stance.HIP_Y] = Math.max(-0.2F, low);
+		s.v[Stance.HIP_X] = 0.0F;
+		s.v[Stance.HIP_Z] = 0.03F * bend;
+		s.add(Stance.BACK_PITCH, 12.0F * bend);
+		s.add(Stance.HEAD_PITCH, t < 0.7F ? 12.0F * bend : -4.0F * bend);
+		s.v[Stance.LOOK] = t < 0.7F ? -0.5F : 0.0F;
 	}
 
 	static void crossed(Stance s, Motion m) {
@@ -489,6 +521,16 @@ final class Acts {
 				s.v[Stance.LOOK] = 0.2F;
 				s.v[Stance.BROW] = -0.5F;
 			}
+			case "stepup" -> stepUp(s, m);
+			case "belay" -> {
+				// Holds what hangs on the rope: both fists on it, the weight a little back.
+				float strain = Mth.sin(t * 1.7F) * 0.008F;
+				reach(s, -1, 0.035F, 1.42F + strain, 0.29F).elbow(-1, 0.8F, -0.35F, -0.1F).wrist(-1, -0.6F, 0.2F, 0.6F, 0.0F, 1.0F, 0.0F).open(-1, 0.0F);
+				reach(s, 1, 0.035F, 1.12F + strain, 0.27F).elbow(1, 0.8F, -0.35F, -0.3F).wrist(1, -0.6F, 0.2F, 0.6F, 0.0F, 1.0F, 0.0F).open(1, 0.0F);
+				s.add(Stance.BACK_PITCH, -5.0F);
+				s.add(Stance.HEAD_PITCH, -12.0F);
+				s.v[Stance.LOOK] = 0.5F;
+			}
 			case "crank" -> {
 				// Both cranks of a winch, one up when the other is down; the weight goes over them.
 				float turned = cranked(m);
@@ -668,12 +710,13 @@ final class Acts {
 			}
 			case "handhold" -> {
 				// A child reaches up, a grown one down to the side.
-				boolean small = m.b.height() < 1.4F;
+				boolean small = m.mateTall;
+				int side = m.mate;
 				float swing = Mth.sin(t * 1.7F) * 0.03F * life;
-				s.hand(1, small ? 0.4F : 0.45F, small ? 1.52F : 0.83F, 0.05F + swing).belongs(1, 0.0F, 0.0F).hangs(1, small ? 0.0F : 0.7F).elbow(1, 0.7F, 0.0F, -0.7F).open(1, 0.3F).loose(1);
+				s.hand(side, m.mateOut, small ? 1.46F : 0.83F + Math.max(0.0F, m.mateAhead) * 0.4F, m.mateAhead + swing).belongs(side, 0.0F, 0.0F).hangs(side, small ? 0.0F : 0.7F).elbow(side, 0.7F, 0.0F, -0.7F).open(side, 0.3F).loose(side);
 
 				if (small) {
-					s.add(Stance.BACK_ROLL, 4.0F);
+					s.add(Stance.BACK_ROLL, 4.0F * side);
 				}
 			}
 			case "hum" -> {

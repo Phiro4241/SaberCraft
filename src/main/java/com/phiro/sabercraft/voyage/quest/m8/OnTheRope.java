@@ -28,6 +28,8 @@ final class OnTheRope {
 			new Vec3(295.5, 86.0, 238.5), new Vec3(299.6, 86.0, 239.5), new Vec3(301.5, 86.0, 238.5), new Vec3(305.4, 83.0, 232.9), new Vec3(311.4, 80.0, 229.4));
 	private static final String[] LOOKS = {"elin", "child:3", "child:8", "pip", "child:11", "child:5", "child:14", "merrit"};
 	private static final double APART = 1.35;
+	/** How long the rope is between two of them. */
+	private static final double PIECE = 1.5;
 	private static final double SPEED = 0.098;
 	/** Where along the way something comes (share of it), and after which of them. */
 	private static final double[][] COMES = {{0.16, 6}, {0.36, 2}, {0.55, 5}, {0.74, 6}};
@@ -135,7 +137,7 @@ final class OnTheRope {
 			one.side = Actor.Side.FRIEND;
 			one.safe = false;
 			one.health(Night.help(s) ? 80.0F : 44.0F);
-			one.hold(i == LOOKS.length - 1 ? "lantern" : "hawser");
+			one.hold(i == LOOKS.length - 1 ? "line+lantern" : "line");
 		}
 
 		place(s, line, true);
@@ -158,6 +160,29 @@ final class OnTheRope {
 		}
 
 		return WAY.getLast().add(0.0, 2.0, 0.0);
+	}
+
+	/** The one rope, from the first hand to the last: it begins and ends in a fist. */
+	private static void rope(VoyageSession s) {
+		StringBuilder look = new StringBuilder("line:" + PIECE + "~");
+
+		for (int i = 0; i < LOOKS.length; i++) {
+			look.append(i == 0 ? "" : ">").append(key(i)).append("^r");
+		}
+
+		Actor first = s.actor(key(LOOKS.length / 2));
+
+		if (first != null) {
+			Actor rope = s.actor("m8.rope.line");
+
+			if (rope == null) {
+				rope = Town.thing(s, "m8.rope.line", look.toString(), first.where());
+			}
+
+			rope.x = first.x;
+			rope.y = first.y;
+			rope.z = first.z;
+		}
 	}
 
 	/** Everyone at their place on the rope. */
@@ -186,6 +211,8 @@ final class OnTheRope {
 				one.headYaw = one.yaw;
 			}
 		}
+
+		rope(s);
 	}
 
 	private static void tick(VoyageSession s) {

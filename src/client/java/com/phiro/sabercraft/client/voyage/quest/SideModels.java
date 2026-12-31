@@ -21,8 +21,7 @@ import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
 /**
  * Phase 34: what the side quests need as actors.
  *
- * <p>{@code line:<from>><to>}: a rope between two actors ({@code ride}: the bow of the player's
- * boat); progress 0 hangs slack, 1 is as taut as it gets. {@code fogglow:<colour>[:<lights>[:<apart>]]}:
+ * <p>{@code line:...}: a rope, see {@link Lines}. {@code fogglow:<colour>[:<lights>[:<apart>]]}:
  * lights that swim in the fog, in a row from its place backwards; progress: how bright.
  * {@code hatch}: the lit door of a ship in the fog, its ramp down (progress 1) or shut (0).
  * {@code carried:<prop>[:<variant>[:x:y:z:yaw]]}: a prop in the player's own arms, wherever its actor is; on the way there from that place while its progress is less than 1.
@@ -33,13 +32,14 @@ import com.phiro.sabercraft.client.voyage.vehicle.RideClient;
  * shroud, spade). {@code carve:<name>:<strokes>}: cuts on the free board of the names, the last one as far as progress says.
  */
 final class SideModels {
-	private static final int PIECES = 14;
-
+	
 	private SideModels() {
 	}
 
 	static void init() {
-		ActorModels.add("line", 128.0F, 40.0F, (b, a, detail) -> line(b, a));
+		ActorModels.add("line", 160.0F, 40.0F, (b, a, detail) -> Lines.draw(b, a));
+		ActorModels.add("slipnet", 160.0F, 6.0F, SlipNet::draw);
+		ActorModels.add(com.phiro.sabercraft.voyage.quest.m8.TowerFall.LOOK, 400.0F, 60.0F, (b, a, detail) -> com.phiro.sabercraft.client.planet.TowerPieces.draw(a));
 		ActorModels.add("fogglow", 160.0F, 30.0F, (b, a, detail) -> glow(a));
 		ActorModels.add("hatch", 96.0F, 8.0F, (b, a, detail) -> hatch(b, a));
 		ActorModels.add("carried", 64.0F, 8.0F, (b, a, detail) -> carried(b, a));
@@ -119,7 +119,7 @@ final class SideModels {
 	}
 
 	/** A point of the player's view (to the left, up, ahead), in the space of the actors. */
-	private static Vec3 fromEye(float left, float up, float ahead) {
+	static Vec3 fromEye(float left, float up, float ahead) {
 		var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera();
 		double yaw = Math.toRadians(camera.yRot());
 		double pitch = Math.toRadians(camera.xRot() * PITCH);
@@ -294,63 +294,10 @@ final class SideModels {
 	}
 
 	/** An end of a rope in the plot, null: not there now. */
-	private static @Nullable Vec3 end(String name) {
-		if (name.equals("ride")) {
-			Vec3 bow = RideClient.bow(partial());
-			return bow == null ? null : bow.subtract(Vec3.atLowerCornerOf(ActorScene.origin()));
-		}
 
-		if (name.equals("hands")) {
-			// (In a droid's fists: see arms.)
-			return fromEye(-0.02F, -0.42F, 0.95F);
-		}
 
-		ActorView a = ActorScene.actor(name);
-		return a == null ? null : new Vec3(a.x, a.y + a.def.height() * 0.5, a.z);
-	}
-
-	private static float partial() {
+	static float partial() {
 		return net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
-	}
-
-	private static void line(MeshBuilder b, ActorView a) {
-		int cut = a.variant.indexOf('>');
-
-		if (cut < 0) {
-			return;
-		}
-
-		Vec3 from = end(a.variant.substring(0, cut));
-		Vec3 to = end(a.variant.substring(cut + 1));
-
-		if (from == null || to == null) {
-			return;
-		}
-
-		from = from.subtract(a.x, a.y, a.z);
-		to = to.subtract(a.x, a.y, a.z);
-		float tight = Mth.clamp(a.progress(), 0.0F, 1.0F);
-		double sag = (1.0 - tight) * (1.0 - tight) * from.distanceTo(to) * 0.28;
-		// (Close to breaking it trembles.)
-		double shiver = tight > 0.72F ? (tight - 0.72) * 0.16 * Math.sin(a.time * 44.0) : 0.0;
-		float[] points = new float[(PIECES + 1) * 3];
-
-		for (int i = 0; i <= PIECES; i++) {
-			double t = i / (double) PIECES;
-			double hang = 4.0 * t * (1.0 - t);
-			points[i * 3] = (float) Mth.lerp(t, from.x, to.x);
-			points[i * 3 + 1] = (float) (Mth.lerp(t, from.y, to.y) - hang * sag + hang * shiver * (i % 2 == 0 ? 1.0 : -1.0));
-			points[i * 3 + 2] = (float) Mth.lerp(t, from.z, to.z);
-		}
-
-		b.push().rotateY(a.yaw);
-		int red = (int) Mth.lerp(Math.max(0.0F, tight - 0.55F) / 0.45F, 0xD8, 0xF0);
-		int green = (int) Mth.lerp(Math.max(0.0F, tight - 0.55F) / 0.45F, 0xC8, 0x70);
-		int blue = (int) Mth.lerp(Math.max(0.0F, tight - 0.55F) / 0.45F, 0xA0, 0x48);
-		b.layer(MeshBuilder.Layer.SOLID).worldLight().colour(0xFF000000 | red << 16 | green << 8 | blue).fit(CommonTiles.ROPE);
-		b.pipe(0.035F, 5, points);
-		b.white();
-		b.pop();
 	}
 
 	private static void glow(ActorView a) {

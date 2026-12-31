@@ -1,5 +1,6 @@
 package com.phiro.sabercraft.voyage.quest.m9;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.world.phys.Vec3;
@@ -21,28 +22,87 @@ public final class DuskFilms {
 	}
 
 	public static List<Film> all() {
-		return List.of(flight(false), flight(true), keeper(), cage(), core(), out(true), out(false));
+		List<Film> all = new ArrayList<>(List.of(keeper(), cage(), core(), out(true), out(false)));
+
+		for (String mate : Dusk.MATES) {
+			all.add(flight(mate, false));
+			all.add(flight(mate, true));
+		}
+
+		return all;
 	}
 
-	/** Low over the fog, up along the cliff, the house in its lamps; then two on foot. */
-	private static Film flight(boolean strike) {
-		Film film = Film.of(strike ? "m9.flight.strike" : "m9.flight")
+	/** Where the Falcon lets each of them off: where it hovers there (its ramp to the edge), and the way to it (tick, x, y, z), the last leg; the way it comes nose first. */
+	private record Drop(Where hover, double from, double[][] way, Point[] wide, Point[] foot, double[][] away) {
+	}
+
+	private static Drop drop(String mate) {
+		double[][] south = {{0, 742.0, 116.0, 222.0}, {54, 716.0, 126.0, 178.0}, {44, 699.0, 138.0, 147.0}, {52, 692.6, 140.6, 132.4}};
+		double[][] out = {{46, 692.6, 139.0, 150.0}, {50, 706.0, 126.0, 196.0}, {60, 748.0, 112.0, 272.0}};
+		Point[] cliff = {Point.at(748.0, 157.0, 172.0), Point.at(698.0, 138.0, 136.0), Point.at(738.0, 153.0, 164.0), Point.at(690.0, 141.0, 122.0)};
+		return switch (mate) {
+			// Below the wall of the laundry, on the ledge in the west.
+			case "rorrak" -> new Drop(Where.map(591.0, 131.8, 55.0, 90.0F), -90.0, new double[][] {{0, 592.0, 118.0, 178.0}, {52, 566.0, 125.0, 118.0}, {48, 570.0, 131.0, 74.0}, {50, 591.0, 131.8, 55.0}},
+					new Point[] {Point.at(548.0, 150.0, 18.0), Point.at(588.0, 131.0, 72.0), Point.at(556.0, 147.0, 24.0), Point.at(600.0, 134.0, 54.0)},
+					new Point[] {Point.near("", 3.3, 1.7, -1.7), Point.near("", -6.0, 1.5, 2.2), Point.near("", 3.0, 1.6, -1.6), Point.near("", -7.0, 1.9, 2.4)},
+					new double[][] {{46, 573.0, 130.0, 55.0}, {50, 536.0, 120.0, 72.0}, {60, 470.0, 110.0, 118.0}});
+			// On the slope before the staff's door.
+			case "hale" -> new Drop(Where.map(751.0, 139.4, 36.4, -90.0F), 90.0, new double[][] {{0, 798.0, 128.0, 140.0}, {54, 800.0, 144.0, 82.0}, {46, 780.0, 146.0, 44.0}, {50, 751.0, 139.4, 36.4}},
+					new Point[] {Point.at(786.0, 160.0, -6.0), Point.at(772.0, 142.0, 52.0), Point.at(780.0, 157.0, 0.0), Point.at(742.0, 141.0, 42.0)},
+					new Point[] {Point.near("", -3.3, 1.8, 1.9), Point.near("", 6.0, 1.5, -1.8), Point.near("", -3.0, 1.7, 1.8), Point.near("", 7.0, 2.0, -2.0)},
+					new double[][] {{46, 769.0, 141.0, 36.4}, {50, 800.0, 146.0, 60.0}, {60, 830.0, 128.0, 140.0}});
+			case "tamsin" -> new Drop(Where.map(692.6, 140.6, 132.4, 0.0F), 180.0, south, cliff,
+					new Point[] {Point.near("", -1.2, 1.8, -3.4), Point.near("", 6.0, 1.2, 4.0), Point.near("", -1.0, 1.7, -3.2), Point.near("", 7.0, 1.6, 4.4)}, out);
+			default -> new Drop(Where.map(692.6, 140.6, 132.4, 0.0F), 180.0, south, cliff,
+					new Point[] {Point.near("", -2.9, 1.8, -2.9), Point.near("", 1.8, 1.4, 6.0), Point.near("", -2.6, 1.7, -2.7), Point.near("", 2.0, 1.9, 7.0)}, out);
+		};
+	}
+
+	private static final Vec3[] CHASED = {new Vec3(806.0, 106.0, 342.0), new Vec3(771.0, 108.0, 279.0), new Vec3(742.0, 114.0, 222.0), new Vec3(716.0, 122.0, 170.0)};
+
+	private static Track chased() {
+		return Track.flight(CHASED[0].x, CHASED[0].y, CHASED[0].z).to(50, CHASED[1].x, CHASED[1].y, CHASED[1].z).to(50, CHASED[2].x, CHASED[2].y, CHASED[2].z).to(60, CHASED[3].x, CHASED[3].y, CHASED[3].z);
+	}
+
+	private static Actor falcon(VoyageSession s, Track track) {
+		Vec3 at = track.at(0.0F);
+		Actor falcon = s.cast("m9.falcon", "falcon", Where.map(at.x, at.y, at.z, track.way(0.0F, 0.0F)[0]));
+		falcon.state = 2;
+		falcon.endRide();
+		falcon.ride(track, null);
+		return falcon;
+	}
+
+	private static void gone(VoyageSession s) {
+		Actor falcon = s.actor("m9.falcon");
+
+		if (falcon != null) {
+			s.remove(falcon);
+		}
+	}
+
+	/** Which film shows the flight there. */
+	public static String flown(VoyageSession s) {
+		return "m9.flight." + Dusk.mate(s) + (s.has("c2.fleet.station") ? ".strike" : "");
+	}
+
+	/** Low over the fog towards the house in its lamps; up to the cliff, where it brakes, swings round and lets two off; then these two on foot, and it is gone. */
+	private static Film flight(String mate, boolean strike) {
+		Drop drop = drop(mate);
+		Film film = Film.of("m9.flight." + mate + (strike ? ".strike" : ""))
 				.stand(WaysIn::start)
 				.end(WaysIn::start)
 				.music("music.voyage_dusk")
-				.shot(130, Point.at(714, 122, 214), Point.at(690, 134, 150), Point.at(708, 128, 204), Point.at(668, 150, 80))
+				.shot(120, Point.by("m9.falcon", 9.0, 7.0, -30.0), Point.by("m9.falcon", -1.0, 3.0, 40.0), Point.by("m9.falcon", 5.0, 6.0, -25.0), Point.by("m9.falcon", -1.0, 4.0, 40.0))
 				.free().without().fadeIn(24).fov(0.92, 0.84)
-				.at(0, s -> {
-					Actor falcon = s.cast("m9.falcon", "falcon", Where.map(790.0, 112.0, 300.0, 140.0F));
-					falcon.state = 2;
-					falcon.ride(Track.flight(790.0, 110.0, 300.0).to(50, 724.0, 118.0, 226.0).to(50, 664.0, 126.0, 176.0).to(50, 610.0, 142.0, 118.0).to(60, 560.0, 154.0, 60.0).to(100, 445.0, 196.0, -55.0).to(300, 100.0, 262.0, -400.0), null);
-				})
-				.show(20, s -> s.sound("voyage.falcon_land", new Vec3(700.0, 124.0, 200.0), 2.0F, 1.1F))
-				.radio(34, "dax", "m9.flight.1");
+				.at(0, s -> falcon(s, chased()))
+				.show(6, s -> s.sound("voyage.falcon_land", CHASED[1], 2.0F, 1.1F))
+				.radio(20, "dax", "m9.flight.1");
 
 		if (strike) {
 			film.shot(130, Point.at(742, 170, 150), Point.at(700, 141, 100), Point.at(736, 166, 144), Point.at(690, 141, 100))
 					.free().without()
+					.at(0, s -> gone(s))
 					.radio(4, "mira", "m9.flight.strike");
 
 			double[][] hits = {{698, 104}, {682, 109}, {712, 99}, {660, 109}, {722, 104}};
@@ -61,23 +121,46 @@ public final class DuskFilms {
 			}
 		}
 
-		film.shot(142, Point.at(700, 157, 142), Point.at(668, 150, 92), Point.at(690, 153, 136), Point.at(668, 147, 96))
-				.free().without().ease(Film.Ease.EVEN)
+		film.shot(176, drop.wide[0], drop.wide[1], drop.wide[2], drop.wide[3])
+				.free().without().fov(0.9, 0.8)
+				.at(0, s -> {
+					Vec3 from = new Vec3(drop.way[0][1], drop.way[0][2], drop.way[0][3]);
+					Vec3 last = chased().at(120.0F);
+
+					// (Seen from over there now, and still where it was.)
+					if (!strike && last.distanceTo(from) < 40.0) {
+						from = last;
+					}
+
+					Track in = Track.flight(from.x, from.y, from.z);
+
+					for (int i = 1; i < drop.way.length; i++) {
+						in.to((int) drop.way[i][0], drop.way[i][1], drop.way[i][2], drop.way[i][3]);
+					}
+
+					falcon(s, in.stops().arrives(drop.from).swing(92, 156, 180.0));
+				})
+				.show(70, s -> s.sound("voyage.falcon_land", drop.hover.at(), 2.0F, 1.0F))
 				.radio(12, "thorne", "m9.flight.2")
-				.shot(96, Point.by("", 1.2, 1.8, 3.2), Point.by("", -0.2, 1.4, 0.0), Point.by("", 0.8, 1.5, 2.9), Point.by("", -0.3, 1.5, 0.0))
-				.fov(0.86)
+				.shot(112, drop.foot[0], drop.foot[1], drop.foot[2], drop.foot[3])
+				.fov(0.94)
 				.at(0, s -> {
 					Where me = WaysIn.start(s);
-					Actor mate = s.cast(Dusk.mate(s), beside(s, me));
-					mate.act("lookout");
-					Actor falcon = s.actor("m9.falcon");
+					Actor along = s.cast(Dusk.mate(s), beside(s, me));
+					along.act("lookout");
+					Vec3 at = drop.hover.at();
+					Track out = Track.flight(at.x, at.y, at.z);
 
-					if (falcon != null) {
-						s.remove(falcon);
+					for (double[] leg : drop.away) {
+						out.to((int) leg[0], leg[1], leg[2], leg[3]);
 					}
+
+					falcon(s, out.starts().heading(drop.hover.yaw(), Double.NaN));
 				})
+				.show(2, s -> s.sound("voyage.falcon_start", drop.hover.at(), 1.6F, 1.1F))
 				.radio(8, "dax", "m9.flight.3")
-				.title(34, 60, "quest.m9", "")
+				.title(38, 64, "quest.m9", "")
+				.at(111, s -> gone(s))
 				.fadeOut(10);
 		return film;
 	}

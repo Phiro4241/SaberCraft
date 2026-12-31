@@ -802,6 +802,13 @@ public final class SaberAbilities {
 		}
 	}
 
+	/** Whether a swing alone sends projectiles back just now (else only the stance and the staff whirl do). */
+	private static java.util.function.Predicate<ServerPlayer> swingTurns = player -> true;
+
+	public static void swingTurns(java.util.function.Predicate<ServerPlayer> when) {
+		swingTurns = when;
+	}
+
 	/**
 	 * Called when a projectile hits a player: returns how the saber sends it back, or {@code null}
 	 * if it does not. Needs a lit stance, a swing or the staff whirl, and the projectile coming
@@ -819,7 +826,7 @@ public final class SaberAbilities {
 		long now = player.level().getGameTime();
 		boolean guarding = state != null && state.guarding();
 		boolean whirl = state != null && state.whirl && state.spinStart >= 0;
-		boolean swinging = player.swinging && player.swingTime <= 5;
+		boolean swinging = player.swinging && player.swingTime <= 5 && swingTurns.test(player);
 		Vec3 motion = projectile.getDeltaMovement();
 
 		if (!(guarding || whirl || swinging) || !inFront(player, projectile.position(), FRONT_COS)

@@ -324,6 +324,8 @@ public final class PlanetPreview {
 				case "--gestures" -> code = com.phiro.sabercraft.voyage.ShowCheck.run();
 				// (Whose body cuts into itself: a look, and how much of it nobody minds.)
 				case "--poses" -> com.phiro.sabercraft.client.voyage.figure.PoseCheck.run(args[++i], Float.parseFloat(args[++i]));
+				// (Whose clothes lie in one plane with each other and flicker: looks, or all.)
+				case "--skins" -> code = com.phiro.sabercraft.client.voyage.figure.SkinCheck.run(args[++i]);
 				case "--planes" -> code = CraftPlanes.run(quads, args[++i], args[++i]);
 				case "--reach" -> code = PitFinder.reach(args[++i]);
 				// (Where one has to duck to get on.)

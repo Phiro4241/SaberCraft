@@ -31,6 +31,8 @@ final class TownChanges {
 		c.overlay("town.barricades", () -> barricades(c));
 		lampsOut(c);
 		c.overlay("town.damaged", () -> damaged(c));
+		c.overlay("town.tower.cracked", () -> cracked(c));
+		c.overlay("town.tower.breaks", () -> broken(c));
 		c.overlay("town.tower.fallen", () -> fallen(c));
 		c.overlay("town.festive", () -> festive(c));
 	}
@@ -235,32 +237,7 @@ final class TownChanges {
 
 	/** The tower without its head: open walls above the stair, the bow of the spire across the square's edge, the bell where it struck. */
 	private static void fallen(Canvas c) {
-		int cx = 260;
-		int cz = 250;
-
-		for (int x = cx - 9; x <= cx + 13; x++) {
-			for (int z = cz - 9; z <= cz + 9; z++) {
-				double edge = BREAK + Noise.hash(x / 2, 1, z / 2, 511) * 5.0 - (x > cx ? 2.0 : 0.0);
-
-				for (int y = BREAK - 3; y <= BREAK + 46; y++) {
-					// (The skull and the planks behind it stay.)
-					if (y < edge || x >= 268 || Math.hypot(x + 0.5 - 260.5, z + 0.5 - 250.5) > 9.0 + Math.max(0, x - cx) * 0.4) {
-						continue;
-					}
-
-					BlockState state = c.get(x, y, z);
-
-					if (state.isAir()) {
-						continue;
-					}
-
-					c.set(x, y, z, OsmaraBlocks.anchor(state) ? TownKit.NOTHING : TownKit.AIR);
-				}
-			}
-		}
-
-		c.set(260, 107, 248, TownKit.NOTHING);
-		Loose.clear(c, cx - 12, BREAK - 6, cz - 12, cx + 7, BREAK + 12, cz + 12, false, TownKit.AIR);
+		broken(c);
 
 		// The point of the spire: a boat again, hanging from the stump over the landing; one goes up to the hill under its keel.
 		double[] from = {260.4, BREAK + 2.6, 247.5};
@@ -296,6 +273,63 @@ final class TownChanges {
 		c.prop("rubble", 266.6, TownGround.SQUARE, 235.6, 50, 7);
 		c.prop("rubble", 277.2, TownGround.SQUARE, 241.6, 120, 8);
 		c.prop("rubble", 262.0, G, 258.6, 10, 9);
+		c.prop("rubble", 272.6, TownGround.SQUARE, 239.6, 310, 2);
+		c.prop("rubble", 268.0, TownGround.SQUARE, 239.6, 80, 5);
+		c.prop("rubble", 272.0, TownGround.SQUARE, 244.4, 150, 4);
+		c.prop("rubble", 275.0, TownGround.SQUARE, 236.0, 20, 6);
+	}
+
+	/** Where the charge at its back has torn the shaft open: from the stair one looks out through it, over what is left of the wall. */
+	private static void cracked(Canvas c) {
+		for (int x = 251; x <= 260; x++) {
+			for (int z = 251; z <= 260; z++) {
+				double out = Math.max(Math.max(Math.abs(x - 260.0), Math.abs(z - 250.0)), (Math.abs(x - 260.0) + Math.abs(z - 250.0)) * 0.72);
+
+				if (out <= 4.1 || out > 6.2) {
+					continue;
+				}
+
+				for (int y = TownGround.SQUARE + 4; y <= TownGround.SQUARE + 9; y++) {
+					double d = Math.hypot(Math.hypot(x + 0.5 - 257.0, z + 0.5 - 254.0), (y + 0.5 - 93.4) * 0.8) + (Noise.hash(x, y, z, 541) - 0.5) * 0.9;
+
+					if (d < 2.1) {
+						c.set(x, y, z, TownKit.AIR);
+					} else if (d < 2.7 && !OsmaraBlocks.anchor(c.get(x, y, z)) && c.get(x, y, z).isSolidRender()) {
+						c.set(x, y, z, Noise.hash(x, y, z, 542) < 0.5F ? OsmaraBlocks.MASONRY.slab() : OsmaraBlocks.HULL_RUST.state());
+					}
+				}
+			}
+		}
+	}
+
+	/** The tower without its head, open walls above the stair. */
+	private static void broken(Canvas c) {
+		int cx = 260;
+		int cz = 250;
+
+		for (int x = cx - 9; x <= cx + 13; x++) {
+			for (int z = cz - 9; z <= cz + 9; z++) {
+				double edge = BREAK + Noise.hash(x / 2, 1, z / 2, 511) * 5.0 - (x > cx ? 2.0 : 0.0);
+
+				for (int y = BREAK - 3; y <= BREAK + 46; y++) {
+					// (The skull and the planks behind it stay.)
+					if (y < edge || x >= 268 || Math.hypot(x + 0.5 - 260.5, z + 0.5 - 250.5) > 9.0 + Math.max(0, x - cx) * 0.4) {
+						continue;
+					}
+
+					BlockState state = c.get(x, y, z);
+
+					if (state.isAir()) {
+						continue;
+					}
+
+					c.set(x, y, z, OsmaraBlocks.anchor(state) ? TownKit.NOTHING : TownKit.AIR);
+				}
+			}
+		}
+
+		c.set(260, 107, 248, TownKit.NOTHING);
+		Loose.clear(c, cx - 12, BREAK - 6, cz - 12, cx + 7, BREAK + 12, cz + 12, false, TownKit.AIR);
 	}
 
 	private static boolean open(Canvas c, int x, int y, int z) {

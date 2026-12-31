@@ -152,6 +152,8 @@ public final class QuaySlip {
 		c.prop("boat_fishing", 313.5, surface(313.4) + 0.5, 279.5, -90.0F, 1);
 		c.prop("winch", 308.2, 86, 279.5, -90.0F, 2);
 		DockKit.line(c, "span_wire", 308.9, 86.6, 279.5, 310.6, 86.4, 279.5);
+		// Another one down at the edge of the fog: it hauls in what lies adrift (see m8.Raft).
+		c.prop("winch", 341.0, surface(341.0), 281.5, -90.0F, 2);
 	}
 
 	private static void things(Canvas c) {

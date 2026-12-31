@@ -39,9 +39,10 @@ public final class Mission9 {
 		quest.stage("plan")
 				.at("town.harbour.guest")
 				.goal(s -> {
-					Actor kestrel = s.actor("kestrel");
-					return s.has("m9.plan") || kestrel == null ? null : kestrel.pos().add(0.0, 2.3, 0.0);
+					Actor next = s.has("m9.plan") ? asks(s) : s.actor("kestrel");
+					return next == null ? null : next.pos().add(0.0, 2.3, 0.0);
 				})
+				.words(s -> s.has("m9.plan") ? "choose" : null)
 				.hour(3.0)
 				.music("~grave,vigil")
 				.enter(Mission9::office)
@@ -93,7 +94,7 @@ public final class Mission9 {
 				.silent()
 				.held()
 				.hour(3.6, true)
-				.enter(s -> s.film(s.has("c2.fleet.station") ? "m9.flight.strike" : "m9.flight", x -> x.go(ID, WaysIn.stage(x))));
+				.enter(s -> s.film(DuskFilms.flown(s), x -> x.go(ID, WaysIn.stage(x))));
 
 		WaysIn.stages(quest);
 		Wards.stages(quest);
@@ -112,6 +113,12 @@ public final class Mission9 {
 				.silent();
 
 		return quest;
+	}
+
+	/** The nearest of those who could come along and have not been heard yet. */
+	private static Actor asks(VoyageSession s) {
+		return Dusk.MATES.stream().filter(key -> Dusk.here(s, key) && !s.has("m9.heard." + key)).map(s::actor).filter(java.util.Objects::nonNull)
+				.min(java.util.Comparator.comparingDouble(actor -> actor.distance(s.pos()))).orElse(null);
 	}
 
 	/** The harbour office and the quay at three in the morning: whoever is still there. */

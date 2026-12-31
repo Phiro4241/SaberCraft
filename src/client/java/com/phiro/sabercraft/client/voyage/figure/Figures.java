@@ -106,16 +106,7 @@ public final class Figures {
 	/** Drawn by {@link ActorScene}: the pen stands at the feet, turned the way it looks. */
 	static void draw(MeshBuilder b, ActorView a, int detail) {
 		boolean echo = a.model.equals("echo");
-		Motion m;
-
-		if (a.kept instanceof Motion kept) {
-			m = kept;
-		} else {
-			String look = echo ? a.variant : a.def.look();
-			m = new Motion(model(look), seed(look, a));
-			a.kept = m;
-		}
-
+		Motion m = motion(a);
 		m.update(a);
 		boolean whirls = m.whirl != 0.0F;
 
@@ -177,6 +168,31 @@ public final class Figures {
 		}
 	}
 
+	private static Motion motion(ActorView a) {
+		if (a.kept instanceof Motion kept) {
+			return kept;
+		}
+
+		String look = a.model.equals("echo") ? a.variant : a.def.look();
+		Motion m = new Motion(model(look), seed(look, a));
+		a.kept = m;
+		return m;
+	}
+
+	/** Where somebody's hand is just now (side -1: the right one), in their place's own coordinates; the middle of who has none. */
+	public static Vec3 palm(ActorView a, int side) {
+		if (!has(a.def.look())) {
+			return new Vec3(a.x, a.y + a.def.height() * 0.5, a.z);
+		}
+
+		Motion m = motion(a);
+		m.update(a);
+		int o = (side < 0 ? Rig.PALM_R : Rig.PALM_L) * Rig.N + 9;
+		org.joml.Vector3f p = new org.joml.Vector3f(m.rig.m[o], m.rig.m[o + 1], m.rig.m[o + 2]).mul(a.def.scale());
+		p.rotateZ(a.roll * Mth.DEG_TO_RAD).rotateX(a.pitch * Mth.DEG_TO_RAD).rotateY(-a.yaw * Mth.DEG_TO_RAD);
+		return new Vec3(a.x + p.x, a.y + p.y, a.z + p.z);
+	}
+
 	/** Its own number: from what stands after the look's last colon, else from its key. */
 	private static int seed(String look, ActorView a) {
 		int colon = look.lastIndexOf(':');
@@ -234,6 +250,18 @@ public final class Figures {
 		}
 
 		return Double.NaN;
+	}
+
+	/** How far something thin flies from a point of the place (its own coordinates) along {@code way} before it meets something solid: at most {@code far}. */
+	public static double reach(Vec3 from, Vec3 way, double far) {
+		if (level == null) {
+			return far;
+		}
+
+		Vec3 a = from.add(corner.getX(), corner.getY(), corner.getZ());
+		var hit = level.clip(new net.minecraft.world.level.ClipContext(a, a.add(way.scale(far)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+				net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+		return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? far : hit.getLocation().distanceTo(a);
 	}
 
 	/** What {@link #table} answers without a world, for the contact sheets (NaN: nothing stands there). */

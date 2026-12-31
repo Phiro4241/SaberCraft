@@ -15,7 +15,7 @@ import com.phiro.sabercraft.client.voyage.ActorScene;
  * through it) the beast sets in every frame.
  */
 final class Hide {
-	static final int CHANNELS = 8;
+	static final int CHANNELS = 14;
 	private static final MeshBuilder.Layer[] LAYERS = MeshBuilder.Layer.values();
 
 	/** The body at one distance. */

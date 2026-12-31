@@ -106,6 +106,12 @@ public final class Puffs {
 		}
 
 		/** Colour as it looks in the light of the place where it is (dust, smoke; not what shines). */
+		/** The same, but never darker than so much: something pale and great that catches whatever light there is. */
+		public Puff lit(ClientLevel level, float least) {
+			this.colour = shade(this.colour, Math.max(least, brightness(level, new Vec3(this.x, this.y, this.z))));
+			return this;
+		}
+
 		public Puff lit(ClientLevel level) {
 			this.colour = shade(this.colour, brightness(level, new Vec3(this.x, this.y, this.z)));
 			return this;

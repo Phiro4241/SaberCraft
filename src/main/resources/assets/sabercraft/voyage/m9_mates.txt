@@ -1,29 +1,36 @@
 # Mission 9: what whoever came along says on the way. (Phase 34)
 
 $m9.kestrel.ring = Kein Alarm und kein Geschrei. Nur dieser Seifengeruch. Mir gefällt es hier nicht. | No alarm and no shouting. Just that smell of soap. I don't like it here.
+$m9.kestrel.watch = Drei Wachen, und der Offizier hat ein Funkgerät. Schalte ihn zuerst aus, sonst ruft er Verstärkung. | Three guards, and the officer has a comlink. Take him out first, or he'll call for backup.
 $m9.kestrel.ward = Hast du das gesehen? Sie decken ihre Gefangenen zu, damit sie nicht frieren. | Did you see that? They tuck their prisoners in so they don't get cold.
 $m9.kestrel.corin = Er stand auf unserer Rettungsliste. Ich dachte immer, wir finden ihn vor dem Imperium. | He was on our rescue list. I always thought we'd find him before the Empire did.
 $m9.kestrel.archive = Achtzehnhundert Aufnahmen. Alle von demselben Mädchen? | Eighteen hundred recordings. All of the same girl?
 $m9.kestrel.isa = Sie hat ihre Tochter verloren. Deshalb macht sie das alles. Mir wäre lieber, ich könnte sie einfach hassen. | She lost her daughter. That's why she's doing all this. I'd rather I could simply hate her.
 $m9.kestrel.plan = Thornes Räume sind verriegelt, solange der Reaktor läuft. Schalte unten die fünf Knoten ab, dann geht oben die Tür auf. | Thorne's rooms are locked as long as the reactor's running. Shut down the five nodes below, and the door up there will open.
 $m9.kestrel.reactor = Immer den Knoten, der hell leuchtet! An den anderen bekommst du einen Schlag! | Always the node that's glowing brightly! The others will give you a shock!
+$m9.kestrel.strain = Die übrigen Knoten tragen jetzt die ganze Last. Siehst du, wie sich die Säule verfärbt? | The nodes that are left are carrying the whole load now. See the column changing colour?
+$m9.kestrel.last = Sie glüht rot! Ein Knoten noch, dann geht sie aus! | It's glowing red! One more node and it goes out!
 $m9.kestrel.hall = Die Tür ist zugefallen, und ich bin auf der falschen Seite! Halt durch, bis ich sie offen habe! | The door has slammed shut, and I'm on the wrong side! Hold on until I've got it open!
 $m9.kestrel.door = Ich bleibe hier und halte die Tür offen, damit du zurückkannst. Geh nur. | I'll stay here and keep the door open so you can get back. Go on.
 $m9.kestrel.after = Ich habe den Funkkanal zu Jorin geöffnet, als du dich zu ihr gesetzt hast. Er sollte es selbst hören. War das falsch? | I opened the channel to Jorin when you sat down with her. I wanted him to hear it for himself. Was that wrong?
 $m9.kestrel.run = Lauf! Hier fliegt gleich alles in die Luft! | Run! This whole place is about to blow!
 
 $m9.rorrak.ring = Hrrf. | Hrrf.
+$m9.rorrak.watch = Hrrn. | Hrrn.
 $m9.rorrak.ward = Rrruh. ... Rruh. | Rrruh. ... Rruh.
 $m9.rorrak.corin = Wuh. | Wuh.
 $m9.rorrak.archive = Hrrr. | Hrrr.
 $m9.rorrak.isa = ... | ...
 $m9.rorrak.plan = Hrroar. Hrr. Hrr. Hrr. Hrr. Hrr. | Hrroar. Hrr. Hrr. Hrr. Hrr. Hrr.
 $m9.rorrak.reactor = GRRAH! | GRRAH!
+$m9.rorrak.strain = Hrrrh ... rrau! | Hrrrh ... rraw!
+$m9.rorrak.last = GRRAAUH! | GRRAAWH!
 $m9.rorrak.hall = RRROOOAR! | RRROOOAR!
 $m9.rorrak.door = Hrr. | Hrr.
 $m9.rorrak.after = Wuh. Rrruh wuh? | Wuh. Rrruh wuh?
 $m9.rorrak.run = RRRAAAH! | RRRAAAH!
 $m9.m31.ring = Hier M-31, ich übersetze vom Schiff aus. Er sagt, hier riecht es nach Seife, und das gefällt ihm nicht. | M-31 here, translating from the ship. He says it smells of soap in there, and he does not like it.
+$m9.m31.watch = Er riecht drei Wachen. Schalten Sie den Offizier zuerst aus, sonst ruft er Verstärkung. | He smells three guards. Take out the officer first, or he will call for backup.
 $m9.m31.ward = Er hat gerade einen Patienten wieder zugedeckt. Er möchte nicht, dass ich das übersetze. | He has just put a patient's blanket back. He does not want me to translate that.
 $m9.m31.archive = Er wollte wissen, wie alt das Mädchen auf den Aufnahmen war. Ich habe es ihm gesagt. | He wanted to know how old the girl on the recordings was. I have told him.
 $m9.m31.plan = Er sagt: Schaltet die fünf Knoten im Reaktor ab. Dann öffnet sich oben Thornes Tür. | He says: shut down the five nodes in the reactor. Then Thorne's door upstairs will open.
@@ -32,24 +39,30 @@ $m9.m31.door = Er hält die Tür mit beiden Armen offen. Er bittet Sie, sich zu 
 $m9.m31.after = Er sagt, sein Funkgerät war die ganze Zeit eingeschaltet. Jorin hat alles mitgehört. Er fragt, ob das schlimm ist. | He says his comlink was switched on the whole time. Jorin heard everything. He asks whether that is bad.
 
 $m9.tamsin.ring = Keiner rennt, keiner ruft. Das gefällt mir nicht. | Nobody's running, nobody's shouting. I don't like it.
+$m9.tamsin.watch = Siehst du den Offizier? Nur er kann Verstärkung rufen. Schalte ihn zuerst aus, am besten von hinten. | See the officer? He's the only one who can call for backup. Take him out first, ideally from behind.
 $m9.tamsin.ward = Ich war auch einmal eingesperrt. Aber ich wusste wenigstens, dass ich eine Gefangene bin. Die hier wissen es nicht. | I was locked up once, too. But at least I knew I was a prisoner. These people don't.
 $m9.tamsin.corin = Er lächelt, aber in seinen Augen ist nichts. Lass uns weitergehen. | He's smiling, but there's nothing in his eyes. Let's keep moving.
 $m9.tamsin.archive = Sie hat jede Nacht aufgenommen, in der ihr Kind geschlafen hat? | She recorded every single night her child was asleep?
 $m9.tamsin.isa = Neun Jahre alt. So alt war meine Schwester auch. | Nine years old. That's how old my sister was.
 $m9.tamsin.plan = Thornes Tür hängt am Reaktor. Schalte unten die fünf Knoten ab, dann geht sie auf. | Thorne's door runs off the reactor. Shut down the five nodes below, and it'll open.
 $m9.tamsin.reactor = Nimm den Knoten, der leuchtet! Ich halte dir die Treppe frei! | Take the node that's glowing! I'll keep the stairs clear for you!
+$m9.tamsin.strain = Hörst du das? Die Anlage ist überlastet! Mach weiter, wir müssen ihr den Rest geben! | Hear that? The plant's overloaded! Keep going, we have to finish it off!
+$m9.tamsin.last = Nur noch einer! Bevor uns hier alles um die Ohren fliegt! | Just one left! Before the whole place blows up in our faces!
 $m9.tamsin.hall = Die Tür ist zu, ich komme nicht durch! Ich suche einen anderen Weg! | The door's shut, I can't get through! I'll find another way!
 $m9.tamsin.door = Von hier aus sehe ich das ganze Treppenhaus. An mir kommt keiner vorbei. Geh. | I can see the whole stairwell from here. Nobody gets past me. Go.
 $m9.tamsin.after = Mein Funkgerät war die ganze Zeit eingeschaltet. Jorin hat alles mitgehört. | My comlink was switched on the whole time. Jorin heard everything.
 $m9.tamsin.run = Nach links! Die Treppe hält noch! | Go left! The stairs are still holding!
 
 $m9.hale.ring = Alle sind höflich, und keiner stellt Fragen. So war es in meinem Büro auch. | Everybody is polite, and nobody asks questions. It was just like that in my office.
+$m9.hale.watch = Der Offizier meldet jeden Zwischenfall sofort, so steht es in der Vorschrift. Schalte ihn zuerst aus. | The officer reports any incident at once, it's in the regulations. Take him out first.
 $m9.hale.ward = Auf Thornes Liste war Bett sieben für Elin vorgesehen. Es ist frisch bezogen. | On Thorne's list, bed seven was meant for Elin. It has been freshly made up.
 $m9.hale.corin = Der Bericht über seine Festnahme lag auf meinem Schreibtisch. Ich habe nur die Kommas verbessert. | The report on his arrest was on my desk. All I did was correct the commas.
 $m9.hale.archive = Ich war einmal bei ihr im Büro. Sie war freundlich und vernünftig. Ich habe ihr jedes Wort geglaubt. | I was in her office once. She was kind and reasonable. I believed every word.
 $m9.hale.isa = Für Elin hätte ich vielleicht dasselbe getan. Das macht mir Angst. | For Elin I might have done the same. That frightens me.
 $m9.hale.plan = Thornes Räume bleiben verriegelt, solange der Reaktor läuft. Unten sind fünf Knoten. Sind alle aus, öffnet sich die Tür. | Thorne's rooms stay locked as long as the reactor is running. There are five nodes below. Once they're all off, the door opens.
 $m9.hale.reactor = Nur den Knoten, der hell leuchtet! Die anderen stehen unter Strom! | Only the node that's glowing brightly! The others are live!
+$m9.hale.strain = Der Reaktor ist überlastet. Drei Knoten halten nicht aus, was fünf tragen sollen. | The reactor's overloaded. Three nodes can't bear what five are meant to carry.
+$m9.hale.last = Der letzte Knoten hält ihn nicht mehr lange. Schalte ihn ab, bevor er durchbrennt! | The last node won't hold it for long. Shut it down before it burns through!
 $m9.hale.hall = Die Tür hat sich hinter dir geschlossen. Ich versuche, sie zu öffnen! | The door has closed behind you. I'm trying to open it!
 $m9.hale.door = Ab hier solltest du allein gehen. Mich hat sie schon einmal überzeugt. | You should go on alone from here. She has talked me round once before.
 $m9.hale.after = Ich habe den Funkkanal zu Jorin geöffnet. Er sollte es aus ihrem eigenen Mund hören. | I opened the channel to Jorin. I wanted him to hear it from her own lips.

@@ -121,6 +121,33 @@ final class VoyageAudit {
 		}
 	}
 
+	/** Where whoever goes somewhere was two seconds ago. */
+	private static final Map<String, Vec3> WENT = new HashMap<>();
+
+	/** Whoever is on their way comes further: within two seconds at least a step. */
+	private static void stuck(VoyageSession s) {
+		Map<String, Vec3> now = new HashMap<>();
+
+		for (Actor a : s.actors()) {
+			if (!a.hidden && !a.down() && a.walking() && !a.key.startsWith("sky.") && s.on(a.place) && person(a) && a.distance(s.pos()) < NEAR) {
+				Vec3 before = WENT.get(a.key);
+				now.put(a.key, a.pos());
+
+				if (before != null && before.distanceTo(a.pos()) < 0.4) {
+					String what = a.key + " (" + a.look + ") comes no further";
+
+					if (TOLD.put("stuck " + a.key, what) == null || s.time() % 80 == 0) {
+						SaberCraft.LOGGER.warn("AUDIT {} at {} {} {}, act {}, wants to go to {} (stages {})", what, String.format(Locale.ROOT, "%.2f", a.x), String.format(Locale.ROOT, "%.2f", a.y), String.format(Locale.ROOT, "%.2f", a.z), a.act, a.goal(),
+								s.stages().stream().map(Object::toString).toList());
+					}
+				}
+			}
+		}
+
+		WENT.clear();
+		WENT.putAll(now);
+	}
+
 	/** Up in space, in films as well: no ship flies through one of the large ones. */
 	private static void hulls(VoyageSession s) {
 		for (Actor hulk : s.actors()) {
@@ -169,6 +196,10 @@ final class VoyageAudit {
 
 			if (!s.filming()) {
 				through(s);
+
+				if (server.getTickCount() % 40 == 0) {
+					stuck(s);
+				}
 			}
 		}
 

@@ -30,17 +30,19 @@ public record VoyageActorsPayload(BlockPos origin, long time, List<Def> defs, Li
 	public static final int SOLID = 64;
 	/** The player talks with it: whatever its hands are busy with, it looks up. */
 	public static final int ADDRESSED = 128;
+	/** So long a look may be (a rope that goes through many hands names them all). */
+	private static final int MOST = 512;
 
 	/** Who an actor is: its key, its model, the key of its name, its size and body. */
 	public record Def(int id, String key, String look, String name, float scale, float radius, float height) {
 		private Def(FriendlyByteBuf buf) {
-			this(buf.readVarInt(), buf.readUtf(64), buf.readUtf(96), buf.readUtf(64), buf.readFloat(), buf.readFloat(), buf.readFloat());
+			this(buf.readVarInt(), buf.readUtf(64), buf.readUtf(MOST), buf.readUtf(64), buf.readFloat(), buf.readFloat(), buf.readFloat());
 		}
 
 		private void write(FriendlyByteBuf buf) {
 			buf.writeVarInt(this.id);
 			buf.writeUtf(this.key, 64);
-			buf.writeUtf(this.look, 96);
+			buf.writeUtf(this.look, MOST);
 			buf.writeUtf(this.name, 64);
 			buf.writeFloat(this.scale);
 			buf.writeFloat(this.radius);
