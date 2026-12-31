@@ -121,6 +121,12 @@ public final class Stands {
 		return null;
 	}
 
+	/** Whether the player stands in something firm; a step of the ground a hand high beside the feet is nothing to be stuck in. */
+	public static boolean stuck(VoyageSession s) {
+		AABB body = s.player().getBoundingBox().deflate(0.05);
+		return s.player().isAlive() && !s.player().isPassenger() && !s.has("tmp.sits") && !Sit.sits(s) && !s.level().noCollision(s.player(), body.setMinY(body.minY + 0.25));
+	}
+
 	private static boolean rests(Actor a) {
 		return !a.walking() && a.moved < 0.01F && a.driven < 0.01F && !(a.quest.isEmpty() && a.between);
 	}

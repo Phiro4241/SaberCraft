@@ -1358,9 +1358,7 @@ public final class VoyagePlay {
 
 			faults.append(this.<String>compute(s -> {
 				ServerPlayer player = s.player();
-				// (A step of the ground a hand high beside the feet is nothing to be stuck in.)
-				net.minecraft.world.phys.AABB body = player.getBoundingBox().deflate(0.05);
-				boolean stuck = !s.filming() && !player.isPassenger() && !s.level().noCollision(player, body.setMinY(body.minY + 0.25));
+				boolean stuck = !s.filming() && com.phiro.sabercraft.voyage.Stands.stuck(s);
 				double floor = s.ways(s.place()).floor(s.pos().x, s.pos().y + 0.3, s.pos().z, 1.6);
 				// (On a lift, in the basket and in the boat one stands on what moves, not on the land.)
 				boolean stands = player.onGround() || player.isPassenger() || com.phiro.sabercraft.voyage.Vehicles.riding(s)
@@ -1372,9 +1370,7 @@ public final class VoyagePlay {
 				this.skip();
 				this.context.waitTicks(30);
 				faults.append(this.<String>compute(s -> {
-					ServerPlayer player = s.player();
-					net.minecraft.world.phys.AABB body = player.getBoundingBox().deflate(0.05);
-					return !s.filming() && !player.isPassenger() && !s.level().noCollision(player, body.setMinY(body.minY + 0.25)) ? " stuck after the film" : "";
+					return !s.filming() && com.phiro.sabercraft.voyage.Stands.stuck(s) ? " stuck after the film" : "";
 				}));
 			}
 
@@ -3455,7 +3451,14 @@ public final class VoyagePlay {
 		// (Without falling twice more: a film may lie between. And for a while there may be nobody to fight.)
 		for (int idle = 0; idle < 3 && falls < 8 && this.clock() - quiet < seconds * 20; idle++) {
 			if (this.state()) {
-				new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(seconds, () -> this.test(until));
+				for (int left = seconds; left > 0 && this.state() && !this.test(until); left -= 45) {
+					new VoyageBot(this.context, this::state, () -> this.<String>compute(VoyageBot::tally)).fight(Math.min(left, 45), () -> this.test(until));
+
+					if (this.state() && !this.test(until)) {
+						this.seek();
+					}
+				}
+
 				quiet = this.clock();
 			} else {
 				idle--;
@@ -3497,6 +3500,22 @@ public final class VoyagePlay {
 
 		// (What the script asks next tells whether that was wrong.)
 		SaberCraft.LOGGER.warn("PLAY not won: {} at {}: {}", until, this.<String>compute(s -> s.pos().toString()), this.<String>compute(VoyageBot::tally));
+	}
+
+	/** The bot walks straight at whoever it fights: to one behind a corner or on other stairs it goes round first, as anybody would. */
+	private void seek() {
+		Vec3 to = this.compute(s -> s.actors().stream().filter(a -> a.side == com.phiro.sabercraft.voyage.Actor.Side.ENEMY && !a.down() && !a.safe && a.place.equals(s.place()))
+				.map(com.phiro.sabercraft.voyage.Actor::pos).min(java.util.Comparator.comparingDouble(at -> at.distanceTo(s.pos()))).orElse(null));
+
+		if (to == null || this.<Double>compute(s -> s.pos().distanceTo(to)) < 6.0) {
+			return;
+		}
+
+		try {
+			this.route(to, 8.0);
+		} catch (AssertionError none) {
+			SaberCraft.LOGGER.info("PLAY no way to them: {}", none.getMessage());
+		}
 	}
 
 	/** What the bot may know besides what it sees: whether it goes on. */

@@ -3,16 +3,19 @@ package com.phiro.sabercraft.planet.area.fort;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import com.phiro.sabercraft.planet.Canvas;
 import com.phiro.sabercraft.planet.OsmaraBlocks;
+import com.phiro.sabercraft.planet.OsmaraMap;
 
 /** Phase 34: the Empire's lamps of one place: it remembers where they hang, so that an overlay can put them all out or make the alarm lamps shine. */
 public final class Lamps {
-	private record Lamp(String id, double x, double y, double z, float yaw, int variant, int lx, int ly, int lz, int level) {
+	/** Where its prop really stands, its twin takes exactly that place; and the cell it hangs on. */
+	private record Lamp(String id, double x, double y, double z, float yaw, int variant, BlockPos cell, int lx, int ly, int lz, int level) {
 	}
 
 	private final Canvas c;
@@ -30,17 +33,25 @@ public final class Lamps {
 
 	public void hang(String id, int variant, double x, double y, double z, double yaw, double ahead, double down, int level) {
 		double a = Math.toRadians(yaw);
-		Lamp lamp = new Lamp(id, x, y, z, (float) yaw, variant, (int) Math.floor(x - Math.sin(a) * ahead), (int) Math.floor(y - down), (int) Math.floor(z + Math.cos(a) * ahead), level);
-		this.c.prop(id, x, y, z, lamp.yaw, variant);
+		Lamp lamp = this.lamp(id, id, x, y, z, (float) yaw, variant, (int) Math.floor(x - Math.sin(a) * ahead), (int) Math.floor(y - down), (int) Math.floor(z + Math.cos(a) * ahead), level);
 		Works.light(this.c, lamp.lx, lamp.ly, lamp.lz, level);
 		this.cold.add(lamp);
+	}
+
+	private Lamp lamp(String prop, String id, double x, double y, double z, float yaw, int variant, int lx, int ly, int lz, int level) {
+		if (!this.c.prop(prop, x, y, z, yaw, variant)) {
+			return new Lamp(id, x, y, z, yaw, variant, BlockPos.containing(x, y + 0.001, z), lx, ly, lz, level);
+		}
+
+		OsmaraMap.Prop placed = this.c.placed();
+		return new Lamp(id, placed.x(), placed.y(), placed.z(), yaw, variant, BlockPos.of(placed.cell()), lx, ly, lz, level);
 	}
 
 	/** Light without a lamp of its own: it goes out with the others. */
 	public void field(int x, int y, int z, int level) {
 		if (this.c.isAir(x, y, z)) {
 			Works.light(this.c, x, y, z, level);
-			this.cold.add(new Lamp("", x + 0.5, y, z + 0.5, 0.0F, 0, x, y, z, level));
+			this.cold.add(new Lamp("", x + 0.5, y, z + 0.5, 0.0F, 0, new BlockPos(x, y, z), x, y, z, level));
 		}
 	}
 
@@ -59,14 +70,13 @@ public final class Lamps {
 	/** An alarm lamp: dead until {@link #ring}. */
 	public void alarm(double x, double y, double z, double yaw) {
 		double a = Math.toRadians(yaw);
-		this.alarm.add(new Lamp("fort_alarm", x, y, z, (float) yaw, 0, (int) Math.floor(x - Math.sin(a)), (int) Math.floor(y), (int) Math.floor(z + Math.cos(a)), 7));
-		this.c.prop("fort_alarm_off", x, y, z, (float) yaw, 0);
+		this.alarm.add(this.lamp("fort_alarm_off", "fort_alarm", x, y, z, (float) yaw, 0, (int) Math.floor(x - Math.sin(a)), (int) Math.floor(y), (int) Math.floor(z + Math.cos(a)), 7));
 	}
 
 	/** (In an overlay.) The alarm lamps shine red. */
 	public void ring() {
 		for (Lamp lamp : this.alarm) {
-			remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+			remove(this.c, lamp.cell.getX(), lamp.cell.getY(), lamp.cell.getZ(), 0);
 			this.c.prop("fort_alarm", lamp.x, lamp.y, lamp.z, lamp.yaw, 0);
 			Works.light(this.c, lamp.lx, lamp.ly, lamp.lz, lamp.level);
 		}
@@ -76,7 +86,7 @@ public final class Lamps {
 	public void redden(String... ids) {
 		for (Lamp lamp : this.cold) {
 			if (List.of(ids).contains(lamp.id)) {
-				remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+				remove(this.c, lamp.cell.getX(), lamp.cell.getY(), lamp.cell.getZ(), 0);
 				this.c.prop(lamp.id + "_red", lamp.x, lamp.y, lamp.z, lamp.yaw, lamp.variant);
 			}
 		}
@@ -87,7 +97,7 @@ public final class Lamps {
 		for (Lamp lamp : this.cold) {
 			if (this.c.random((int) lamp.x, (int) lamp.y, (int) lamp.z, seed) < share) {
 				if (!lamp.id.isEmpty()) {
-					remove(this.c, lamp.x, lamp.y, lamp.z, 0);
+					remove(this.c, lamp.cell.getX(), lamp.cell.getY(), lamp.cell.getZ(), 0);
 					this.c.prop(lamp.id + "_off", lamp.x, lamp.y, lamp.z, lamp.yaw, lamp.variant);
 				}
 

@@ -385,6 +385,26 @@ public final class PlanetPreview {
 					Files.write(Path.of(args[++i]), map.allProps().stream().flatMap(List::stream)
 							.map(p -> String.format(java.util.Locale.ROOT, "%s v%d %s %.2f %.2f yaw %.0f y %.3f", p.type().id, p.variant(), p.overlay(), p.x(), p.z(), p.yaw(), p.y())).sorted().toList());
 				}
+				case "--gone" -> {
+					// (What each overlay takes away of the things of the base, to compare before and after things were moved.)
+					OsmaraMap map = OsmaraMap.get();
+					map.buildAll();
+					java.util.List<String> gone = new java.util.ArrayList<>();
+					java.util.List<OsmaraMap.Prop> base = map.allProps().stream().flatMap(List::stream).filter(p -> p.overlay() == null).toList();
+
+					for (String overlay : map.overlays()) {
+						for (OsmaraMap.Prop p : base) {
+							net.minecraft.core.BlockPos cell = net.minecraft.core.BlockPos.of(p.cell());
+
+							if (map.overlaid(overlay, cell.getX(), cell.getY(), cell.getZ()) instanceof net.minecraft.world.level.block.state.BlockState then
+									&& !OsmaraBlocks.anchor(then) && !then.is(net.minecraft.world.level.block.Blocks.SNOW)) {
+								gone.add(String.format(java.util.Locale.ROOT, "%s %s v%d %.2f %.2f %.2f", overlay, p.type().id, p.variant(), p.x(), p.y(), p.z()));
+							}
+						}
+					}
+
+					Files.write(Path.of(args[++i]), gone.stream().sorted().toList());
+				}
 				case "--hullwalk" -> {
 					// (A craft's name or "all", then from how many cells on a place is told.)
 					String craft = args[++i];

@@ -262,7 +262,7 @@ public final class QuaySlip {
 		c.prop("console", 329.5, 86, 291.5, 90.0F, 2);
 		c.prop("sign_hanging", 332.5, 89.4, 284.5, 180.0F, 13);
 		c.prop("winch", 339.6, LIFT_FOOT, 286.4, 90.0F, 2);
-		c.prop("cargo_pallet", 339.6, c.ground(339.6, 289.2), 289.2, 12.0F, 0);
+		c.prop("cargo_pallet", 338.28, c.ground(338.28, 289.2), 289.2, 0.0F, 0);
 		c.mark("town.quay.lift.top", 330.2, 86, 288.0, -90);
 		c.mark("town.quay.lift.foot", 339.6, c.ground(339.6, 287.8), 287.8, 90);
 	}

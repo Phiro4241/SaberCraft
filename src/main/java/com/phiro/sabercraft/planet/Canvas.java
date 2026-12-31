@@ -428,6 +428,11 @@ public final class Canvas {
 		return this.prop(PropType.of(id), x, y, z, yaw, variant);
 	}
 
+	/** What {@link #prop} has just placed, as it really stands (it may have been moved to its footing or out of a wall). */
+	public OsmaraMap.Prop placed() {
+		return this.own.props.getLast();
+	}
+
 	/** The props this area has placed so far (those of the overlays are not among them): for changes that touch many, like lamps that go out. */
 	public List<OsmaraMap.Prop> props() {
 		return List.copyOf(this.base.props);

@@ -96,6 +96,8 @@ public final class StageRun {
 	/** Black until that tick, from that one on. */
 	private int darkFrom = -1;
 	private int darkTo = -1;
+	/** Where this run has put the player last, to see what is at the marker. */
+	private @Nullable Vec3 put;
 	private boolean cut = true;
 	private int turn;
 	private long chunk = Long.MIN_VALUE;
@@ -311,6 +313,7 @@ public final class StageRun {
 			Vec3 to = beside(s, ways, new Vec3(goal.at().x, Double.isNaN(floor) ? goal.at().y - 1.6 : floor, goal.at().z));
 			String before = this.told();
 			s.tp(new Where(goal.place(), to, s.player().getYRot()));
+			this.put = to;
 			this.cut = true;
 			this.load();
 			this.goes(stage, 30, 900);
@@ -851,6 +854,11 @@ public final class StageRun {
 
 			if (me != null) {
 				now.put("player " + Mth.floor(s.pos().x) + " " + Mth.floor(s.pos().z), me);
+			}
+
+			// (Where a stage begins and where a film leaves them, not where this run has put them; on a lift and on whatever moves, that moves with them.)
+			if (!once && film.isEmpty() && (this.put == null || this.put.distanceTo(s.pos()) > 1.0) && !Vehicles.riding(s) && !com.phiro.sabercraft.voyage.vehicle.Craft.onLift(s) && Stands.stuck(s)) {
+				now.put("stuck " + Mth.floor(s.pos().x) + " " + Mth.floor(s.pos().z), String.format(Locale.ROOT, "THE PLAYER IS STUCK at %s %.2f %.2f %.2f", s.place(), s.pos().x, s.pos().y, s.pos().z));
 			}
 		}
 

@@ -297,10 +297,11 @@ public final class DockChanges {
 		Building.lights(c, 330.0, 89.6, 284.8, 322.5, 90.0, 292.0, 2, 12);
 		Building.pole(c, 322.5, 90.0, 292.0);
 		Building.pole(c, 306.4, 90.0, 229.0);
-		Building.pole(c, 330.0, 88.4, 261.4);
+		// (By the first post of the rope: before the lamp by the way one would stand in it.)
+		Building.pole(c, 331.0, 88.4, 261.2);
 		Building.span(c, "span_flags", 298.4, 94.0, 238.5, 306.4, 90.0, 229.0, 2);
 		Building.span(c, "span_flags", 298.4, 94.0, 241.5, 312.0, 90.6, 249.6, 5);
-		Building.span(c, "span_flags", 320.02, 91.4, 257.6, 330.0, 88.4, 261.4, 8);
+		Building.span(c, "span_flags", 320.02, 91.4, 257.6, 331.0, 88.4, 261.2, 8);
 		c.prop("table_long", 317.6, y, 263.3, 0.0F, 1);
 		c.prop("table_long", 320.3, y, 263.4, 2.0F, 2);
 		c.prop("table_long", 317.6, y, 266.8, -3.0F, 3);

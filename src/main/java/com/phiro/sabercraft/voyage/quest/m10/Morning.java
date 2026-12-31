@@ -32,7 +32,7 @@ public final class Morning {
 	private static final double[][] HATCHED = {{342.5, 288.4, 100.0}, {343.7, 288.6, 80.0}, {342.6, 289.5, 130.0}, {344.5, 289.4, 110.0}};
 	private static final double[][] YOUNG = {{361.5, 292.5, 140.0}, {363.5, 291.5, 60.0}, {366.0, 293.1, 95.0}, {368.4, 290.4, 20.0}};
 	/** On the quay, the great lamp and the water before one: where everything stays open afterwards. */
-	private static final Where AFTER = Where.map(330.0, 86.0, 261.5, -82.0F);
+	private static final Where AFTER = Where.map(332.2, 86.0, 263.2, -86.0F);
 	private static final String STILL = "tmp.m10.evening";
 
 	private Morning() {
